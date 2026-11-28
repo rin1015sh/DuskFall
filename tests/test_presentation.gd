@@ -82,7 +82,7 @@ func test_map_view_builds_terrain() -> void:
 	var sorted := Node3D.new()
 	root.add_child(sorted)
 	view.build(g, sorted, {})
-	var floors: ArrayMesh = view._floor_mi.mesh
+	var floors: ArrayMesh = view.chunk_mesh("floor")
 	assert_true(floors.get_surface_count() == 1, "바닥 그물")
 	var verts: PackedVector3Array = floors.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	assert_eq(verts.size(), 12 * 4, "칸마다 네모 하나")
@@ -92,7 +92,7 @@ func test_map_view_builds_terrain() -> void:
 	var uv2: PackedVector2Array = arrs[Mesh.ARRAY_TEX_UV2]
 	assert_eq(uv2.size(), uv.size(), "바닥 변형 b 조각(UV2) — 셰이더가 a·b를 섞는다")
 	assert_true(uv2[0] != uv[0], "기본 돌바닥(floor_flag)은 변형 a·b가 다른 조각")
-	assert_true(view._floor_mi.material_override.shader.resource_path.ends_with("floor.gdshader"))
+	assert_true(view._chunk_mi(Vector2i.ZERO, "floor").material_override.shader.resource_path.ends_with("floor.gdshader"))
 	# 셰이더용 칸 데이터: 높이·바닥 있음, 바닥 조각(종류 경계 섞기)
 	var info: Image = view._info_tex.get_image()
 	assert_eq(info.get_size(), Vector2i(4, 3))
@@ -101,7 +101,7 @@ func test_map_view_builds_terrain() -> void:
 	var cells: Image = view._cells_tex.get_image()
 	var flag_a: Vector2i = view.kit.tile_of("floor_flag.a")["base"]
 	assert_eq(Vector2i(cells.get_pixel(0, 0).r8, cells.get_pixel(0, 0).g8), flag_a, "변형 a 묶음 첫 조각")
-	var faces: ArrayMesh = view._face_mi.mesh
+	var faces: ArrayMesh = view.chunk_mesh("face")
 	assert_true(faces.get_surface_count() == 1, "높은 칸 남쪽 절벽 면")
 	var fv: PackedVector3Array = faces.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	for v: Vector3 in fv:
@@ -119,7 +119,7 @@ func test_map_view_water_edges() -> void:
 	var sorted := Node3D.new()
 	root.add_child(sorted)
 	view.build(g, sorted, {})
-	var verts: PackedVector3Array = view._water_mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var verts: PackedVector3Array = view.chunk_mesh("water").surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	assert_eq(verts.size(), 9 * 4, "물 칸 + 둘레 8칸")
 	var surf: Image = view._surf_tex.get_image()
 	assert_eq(surf.get_pixel(2, 1).b8, 1, "물 칸 팔레트 1")
@@ -144,7 +144,9 @@ func test_natural_terrain_slopes_and_cliffs() -> void:
 	for k in 13:
 		hs.append(t.ground_at(Vector2(1.5 + k * 0.25, 4.0)))
 	assert_true(hs.max() - hs.min() > 0.3, "외곽선이 흔들린다(%.2f)" % (hs.max() - hs.min()))
-	var mesh: ArrayMesh = t.build_floor(func(_p: Vector2) -> float: return 0.0)
+	var zero := PackedFloat32Array()
+	zero.resize(7 * 7)
+	var mesh: ArrayMesh = t.build_floor(zero, Rect2i(0, 0, 6, 6))
 	assert_true(mesh.get_surface_count() == 1, "바닥·절벽 한 그물")
 	assert_true(mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL].size() > 0, "법선(바위 그림 고르기)")
 	# 계단 없는 비탈: 높이 3,3,2,2,1,1,0,0 길을 따라 내려가는 기울기가 고르다(평평한 층이 없다)
@@ -169,7 +171,7 @@ func test_map_view_natural_terrain() -> void:
 	root.add_child(sorted)
 	view.build(g, sorted, {"art": {"terrain": "natural"}})
 	assert_true(view.natural != null, "art.terrain = natural")
-	assert_true(view._floor_mi.mesh.get_surface_count() == 1, "지형 그물(바닥·절벽)")
+	assert_true(view.chunk_mesh("floor").get_surface_count() == 1, "지형 그물(바닥·절벽)")
 	assert_near(view.ground_at(Vector2(1.5, 0.5)), 3.0, 0.3)
 	var ladder := false
 	for n: Node in sorted.get_children():

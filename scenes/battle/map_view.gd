@@ -125,32 +125,43 @@ var grid: Node
 var map: Dictionary = {}
 var kit: RefCounted
 var sorted: Node3D
-## 지형 그물(바닥·벽윗면·벽면) 하나씩
-var _floor_mi: MeshInstance3D
-var _top_mi: MeshInstance3D
-## 폐허 벽 윗면: 칸마다 크기·높이가 다른 윗돌 블록 그물(map_view._ruin_cap — 앞면이 보여 입체), 재질 assets/pixel_decor/ruin_stone.png(돌·이끼)
-var _ruin_top_mi: MeshInstance3D
+## 지형 그물은 덩어리(CHUNK × CHUNK칸)마다 따로: 바뀐 칸이 든 덩어리만 다시 쌓고, 화면 밖 덩어리는 카메라가 그리지 않는다(큰 맵).
+## 덩어리 → {"floor"(바닥)·"top"(벽 윗면)·"face"(벽면)·"rim"(턱 띠)·"ruin"(폐허 윗돌 — map_view._ruin_cap, 재질 assets/pixel_decor/ruin_stone.png)·"water"(표면 판): MeshInstance3D}
+const CHUNK := 16
+var _chunks := {}
 const RUIN_TOP_TEX := "res://assets/pixel_decor/ruin_stone.png"
 ## 윗돌: 높이(벽 윗면 위 유닛 범위), 빠진 돌 확률, 이끼 확률(얼룩 밖), 밝기(윗면·앞면·줄눈)
 const CAP_H := Vector2(0.05, 0.3)
 const CAP_MISSING := 0.08
 const CAP_MOSS := 0.05
 const CAP_SHADE := [0.78, 0.5, 0.22]
-var _face_mi: MeshInstance3D
-var _water_mi: MeshInstance3D
-var _rim_mi: MeshInstance3D
 ## 자연 지형(없으면 블록 지형)
 var natural: RefCounted
 ## 지형 도장이 덮은 칸(바닥 그림 floor) — 규칙 쪽 map_stamps.gd와 같은 계산
 var _stamp_cells := {}
-var _height_key := ""
+## 칸 빛 단계(규칙 light_at)와 그 어둠(V.DARK_ALPHA) — 바뀐 칸만 다시 잰다(_update_light)
+var _light_lv := PackedByteArray()
+var _dark := PackedFloat32Array()
+## 광원 모습("x,y,밝음,어스름" → 개수): 달라진 광원 둘레만 빛을 다시 잰다(들고 다니는 횃불)
+var _src_snap := {}
+## 처음 refresh는 전부 쌓는다
+var _full := true
+## 높이(벽 포함)가 바뀔 때마다 +1(드리운 그림자 다시 계산)
+var _height_rev := 0
+## 칸 데이터 그림(셰이더용 — 바뀐 칸만 고쳐 올린다)
+var _info_img: Image
+var _cells_img: Image
+var _surf_img: Image
 ## 칸 데이터 텍스처(셰이더용): 높이·바닥 있음 / 바닥 조각 / 표면 조각
 var _info_tex: ImageTexture
 var _cells_tex: ImageTexture
 var _surf_tex: ImageTexture
 var _mats := {}  # 이름 → ShaderMaterial
-## 서 있는 큰 소품(나무·천막 등): 캐릭터를 가리면 반투명
+## 서 있는 큰 소품(나무·천막 등): 캐릭터를 가리면 반투명. 칸 묶음별로 나눠 캐릭터 둘레만 본다(큰 맵).
 var _tall_props: Array[Node3D] = []
+const TALL_BUCKET := 8.0
+var _tall_buckets := {}
+var _tall_faded := {}
 ## 둘레가 켜진 자연 지형 맵: 맵 가장자리 벽 칸(규칙상 경계)은 벽으로 그리지 않고 둘레 바닥·숲으로 덮는다
 var _veil := {}
 ## 폐허 벽(바깥 맵의 블록 지형): 벽 높이를 칸마다 들쭉날쭉(그림만), 윗면 밝게, 덩굴·잔해 장식
@@ -159,9 +170,32 @@ var _ruin := false
 var _play := Rect2()
 ## 소품 → 칸(빛 단계 색)
 var _prop_cells := {}
-var _surface_nodes: Array[Node] = []
-## 같은 칸 정보면 지형을 다시 쌓지 않는다
-var _terrain_key := ""
+## 칸 → 그 칸 소품들(빛이 바뀐 칸만 색을 다시 입힌다)
+var _props_at := {}
+## 표면·구름·물체 그림: 칸 → [노드] (바뀐 칸만 다시 만든다)
+var _surf_nodes := {}
+## 물체 그림 표시(칸 → art) — 규칙 쪽이 물체 사전을 그 자리에서 고치기도 해서(상자 열림) 매번 대 본다
+var _obj_sig := {}
+## 표면 그림 묶음(최대 8종 — overlay 셰이더 배열), 판 표면이 깔리는 칸(표면 칸 + 둘레 — 칸 → 겹친 수), 반사 칸 → 바닥 높이
+var _palette: Array[String] = []
+var _water_n := {}
+var _refl_cells := {}
+var _refl_hs := {}
+
+
+## 단계별 시간 재기(tools/perf_map.gd): 켜면 이름 → 누적 ms
+static var profile_on := false
+static var profile: Dictionary = {}
+var _prof_t := 0
+
+
+func _prof(name: String) -> void:
+	if not profile_on:
+		return
+	var now := Time.get_ticks_usec()
+	if name != "":
+		profile[name] = float(profile.get(name, 0.0)) + float(now - _prof_t) / 1000.0
+	_prof_t = now
 
 
 ## 정점·UV·색을 모아 ArrayMesh로
@@ -210,6 +244,7 @@ class MeshBuilder:
 
 func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	grid = g
+	grid.take_changes()  # 맵을 채우며 쌓인 기록은 버린다(처음엔 전부 쌓는다)
 	map = map_data
 	# 드리운 그림자: 해가 있는 맵(밝음·어스름)만, 도트 화면에서
 	Kit3D.cast_strength = 0.0 if art_dots <= 0.0 else {"bright": 0.45, "dim": 0.26}.get(String(map.get("light", "bright")), 0.0)
@@ -217,16 +252,16 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	kit = DungeonKit.open()
 	kit.tileset()
 	_stamp_cells = MapStamps.cells(map)
-	_floor_mi = _mesh_node("floors", FLOOR_SHADER, false)
-	_top_mi = _mesh_node("wall_tops", TERRAIN_SHADER, true)
-	_face_mi = _mesh_node("wall_faces", TERRAIN_SHADER, true)
-	_water_mi = _mesh_node("floors", OVERLAY_SHADER, false, "floors_overlay")
-	_water_mi.layers = PixelView.WATER_LAYER  # 물 전용 층(도트 카메라는 보고 거울 카메라는 안 본다 — 층은 한 비트라도 겹치면 보인다)
+	_make_mat("floors", FLOOR_SHADER, false)
+	_make_mat("wall_tops", TERRAIN_SHADER, true)
+	_make_mat("wall_faces", TERRAIN_SHADER, true)
+	_make_mat("floors", OVERLAY_SHADER, false, "floors_overlay")
 	# 자연 암벽: 키트 벽면 중 바위 그림(wall_cave 등 — cliff_drop은 아래로 꺼지는 낭떠러지라 검다)
 	var rock_f: Array = kit.info("wall_%s" % String(art().get("cliff_rock", "cave"))).get("variants", {}).get("clean", {"frames": [[0, 0, 256, 160]]})["frames"][0]
 	if String(art().get("terrain", "block")) == "natural":
+		_prof("")
 		natural = TerrainNatural.new(grid)
-		_height_key = _make_height_key()
+		_prof("natural_mesh")
 		var fm: ShaderMaterial = _mats["floors"]
 		fm.set_shader_parameter("rock_on", true)
 		fm.set_shader_parameter("rock_tex", kit._sheet("wall_faces"))
@@ -238,15 +273,14 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	rim_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	rim_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	rim_mat.render_priority = 1
-	_rim_mi = MeshInstance3D.new()
-	_rim_mi.material_override = rim_mat
-	_rim_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_rim_mi)
+	_mats["rim"] = rim_mat
+	_init_light()
+	_prof("")
 	_build_props()
 	refresh()
 
 
-func _mesh_node(sheet: String, shader: Shader, cutaway: bool, key: String = "") -> MeshInstance3D:
+func _make_mat(sheet: String, shader: Shader, cutaway: bool, key: String = "") -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	mat.set_shader_parameter("tex", kit._sheet(sheet))
@@ -255,11 +289,55 @@ func _mesh_node(sheet: String, shader: Shader, cutaway: bool, key: String = "") 
 	if shader == OVERLAY_SHADER:
 		mat.render_priority = 1
 	_mats[key if key != "" else sheet] = mat
-	var mi := MeshInstance3D.new()
-	mi.material_override = mat
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
-	return mi
+
+
+const CHUNK_MATS := {"floor": "floors", "top": "wall_tops", "face": "wall_faces", "rim": "rim", "ruin": "ruin_tops", "water": "floors_overlay"}
+
+
+## 덩어리 ch의 그물 칸(종류 kind) — 없으면 만든다. 재질은 맵 전체가 같은 것을 나눠 쓴다.
+func _chunk_mi(ch: Vector2i, kind: String) -> MeshInstance3D:
+	var d: Dictionary = _chunks.get(ch, {})
+	if not d.has(kind):
+		var mi := MeshInstance3D.new()
+		mi.material_override = _mats[CHUNK_MATS[kind]]
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if kind == "water":
+			mi.layers = PixelView.WATER_LAYER  # 물 전용 층(도트 카메라는 보고 거울 카메라는 안 본다 — 층은 한 비트라도 겹치면 보인다)
+		add_child(mi)
+		d[kind] = mi
+		_chunks[ch] = d
+	return d[kind]
+
+
+## 덩어리 그물(테스트·도구용): 없으면 빈 그물
+func chunk_mesh(kind: String, ch := Vector2i.ZERO) -> ArrayMesh:
+	var mi: MeshInstance3D = (_chunks.get(ch, {}) as Dictionary).get(kind, null)
+	return mi.mesh as ArrayMesh if mi != null and mi.mesh != null else ArrayMesh.new()
+
+
+func _chunk_rect(ch: Vector2i) -> Rect2i:
+	var o := ch * CHUNK
+	return Rect2i(o, Vector2i(mini(CHUNK, grid.size.x - o.x), mini(CHUNK, grid.size.y - o.y)))
+
+
+## 칸들(+ 둘레 halo칸)이 든 덩어리 묶음
+func _chunks_of(cells: Dictionary, halo: int) -> Dictionary:
+	var out := {}
+	for c: Vector2i in cells:
+		for dy in range(-halo, halo + 1):
+			for dx in range(-halo, halo + 1):
+				var n: Vector2i = c + Vector2i(dx, dy)
+				if grid.in_bounds(n):
+					out[Vector2i(n.x / CHUNK, n.y / CHUNK)] = true
+	return out
+
+
+func _all_chunks() -> Dictionary:
+	var out := {}
+	for y in range(0, grid.size.y, CHUNK):
+		for x in range(0, grid.size.x, CHUNK):
+			out[Vector2i(x / CHUNK, y / CHUNK)] = true
+	return out
 
 
 func art() -> Dictionary:
@@ -293,6 +371,7 @@ func _sheet_size(sheet: String) -> Vector2:
 
 ## 한 번만: 소품(맵 데이터 art.props)
 func _build_props() -> void:
+	_prof("")
 	for p: Dictionary in art().get("props", []) + MapStamps.props(map):
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
 		var node: Node3D = Kit3D.make(kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0))})
@@ -300,18 +379,24 @@ func _build_props() -> void:
 		sorted.add_child(node)
 		_lay_on_ground(node)
 		_prop_cells[node] = cell
+		_add_prop_at(cell, node)
 		if String(node.get_meta("kit_layer", "stand")) == "stand" and (String(p["id"]).begins_with("tree") or p["id"] in ["tent", "pillar", "gibbet", "statue"]):
 			_tall_props.append(node)
+	_prof("props")
 	if art_dots > 0.0 and not (art().get("scatter", true) is bool and not bool(art().get("scatter", true))):
 		_build_scatter()
+	_prof("scatter")
 	if art_dots > 0.0:
 		_build_surround()
+		_prof("surround")
 		_build_canopy()
+		_prof("canopy")
 		_ruin = natural == null and bool(art().get("ruin", art().get("surround", null) != false)) and String(art().get("wall", "cave")) == "stone"
 		if _ruin:
 			_build_ruin_decor()
 		elif natural == null and bool(art().get("wall_decor", true)):
 			_build_ruin_decor(0.55, false)  # 실내·동굴 벽도 벽면 이끼·뿌리·밑동 잔해(풀은 없이, 조금 덜)
+	_prof("ruin_decor")
 	if natural != null:
 		if bool(art().get("cliff_decor", true)):
 			_build_cliff_decor()
@@ -319,6 +404,7 @@ func _build_props() -> void:
 		for n: Node3D in _prop_cells:
 			if String(n.get_meta("kit_layer", "")) == "stand" and n.get_meta("kit_id", "") != "ladder":
 				_blob_shadow(n)
+	_prof("cliff_climb_blob")
 
 
 static var _blob_tex: Texture2D
@@ -370,8 +456,15 @@ func _add_prop(id: String, variant: String, pos: Vector3, cell: Vector2i, opts: 
 	node.position = pos
 	sorted.add_child(node)
 	_prop_cells[node] = cell
+	_add_prop_at(cell, node)
 	_lay_on_ground(node)
 	return node
+
+
+func _add_prop_at(cell: Vector2i, node: Node3D) -> void:
+	if not _props_at.has(cell):
+		_props_at[cell] = []
+	_props_at[cell].append(node)
 
 
 ## 땅의 기울기(칸 평면 점) — 그려진 바닥에서 잰 법선
@@ -485,7 +578,7 @@ func _build_scatter() -> void:
 		# 덤불 무리: 3칸 크기 얼룩으로 밀도를 0.15~2배(빈 땅과 우거진 곳이 갈리게)
 		want *= _patch(Vector2(c)) if grassy else 1.0
 		var count := int(want) + (1 if _rand(c, Vector2i.ZERO, 91) < want - floorf(want) else 0)
-		var tint := V.light_tint(grid, c)
+		var tint := _tint(c)
 		for i in count:
 			var pt := Vector2(c) + Vector2(_rand(c, Vector2i(i, 1), 13), _rand(c, Vector2i(i, 2), 17)) * 0.9 + Vector2(0.05, 0.05)
 			var id := _pick_weighted(row[1], _rand(c, Vector2i(i, 3), 23))
@@ -720,6 +813,7 @@ func _light_color(id: String) -> Color:
 
 
 func _build_lighting() -> void:
+	# (빛 단계는 _light_lv 캐시 — refresh가 바뀐 칸만 다시 잰다)
 	var w := SURROUND_W if not _play.size.is_zero_approx() else 2
 	var org := Vector2(-w, -w)
 	var cells := Vector2i(grid.size.x + 2 * w, grid.size.y + 2 * w)
@@ -736,11 +830,12 @@ func _build_lighting() -> void:
 	info.fill(Color(base, 0, base))
 	for c: Vector2i in grid.all_cells():
 		var o := (c - Vector2i(org)) * LIGHT_RES
-		info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), Color(float(grid.light_at(c)) * 0.5, 0, float(grid.base_light(c)) * 0.5))
+		info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), Color(float(_light_lv[_ci(c)]) * 0.5, 0, float(grid.base_light(c)) * 0.5))
 	# 광원 빛: 광원 반지름 안 화소만, 광원에서 시야선이 닿는 칸만
 	var glow := Image.create(iw, ih, false, Image.FORMAT_RGB8)
 	var acc := PackedColorArray()
 	acc.resize(iw * ih)
+	var touched := {}  # 빛이 닿은 화소(나머지는 검정 그대로)
 	for src: Dictionary in grid.light_sources:
 		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) else src.get("cell", Vector2i(-99, -99))
 		if not grid.in_bounds(sc):
@@ -766,13 +861,14 @@ func _build_lighting() -> void:
 						continue
 				var k := pow(1.0 - d, 1.6) * boost
 				var i := py * iw + px
+				touched[i] = true
 				var g := acc[i]
 				acc[i] = Color(minf(1.0, g.r + col.r * k), minf(1.0, g.g + col.g * k), minf(1.0, g.b + col.b * k))
-	for i in acc.size():
+	for i: int in touched:
 		if acc[i].r + acc[i].g + acc[i].b > 0.0:
 			glow.set_pixel(i % iw, i / iw, acc[i])
 	# 드리운 그림자: 높이(벽 포함)가 바뀔 때만
-	var hkey := _make_height_key() + str(_ruin)
+	var hkey := "%d%s" % [_height_rev, str(_ruin)]
 	if hkey != _shadow_key or _shadow_tex == null:
 		_shadow_key = hkey
 		_shadow_tex = ImageTexture.create_from_image(_build_shadows(org, iw, ih))
@@ -798,6 +894,13 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 	var img := Image.create(iw, ih, false, Image.FORMAT_L8)
 	img.fill(Color(1, 1, 1))
 	var dir := Vector2(-0.7071, -0.7071)
+	var gw: int = grid.size.x
+	var gh: int = grid.size.y
+	# 칸마다 해를 가리는 높이(벽 = 그려진 벽 윗면, 바닥 = 칸 높이, 덮은 가장자리는 없음 −∞) — 한 번만 잰다
+	var tops := PackedFloat32Array()
+	tops.resize(gw * gh)
+	for c: Vector2i in grid.all_cells():
+		tops[_ci(c)] = -INF if _veil.has(c) else (_vis_top(c) if grid.has_flag(c, "wall") else float(grid.height(c)))
 	for c: Vector2i in grid.all_cells():
 		if grid.has_flag(c, "wall"):
 			continue
@@ -806,8 +909,9 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 		var any := false
 		for dy in range(-4, 1):
 			for dx in range(-4, 1):
-				var q := c + Vector2i(dx, dy)
-				if grid.in_bounds(q) and not _veil.has(q) and (_vis_top(q) if grid.has_flag(q, "wall") else float(grid.height(q))) > h + 0.2:
+				var qx := c.x + dx
+				var qy := c.y + dy
+				if qx >= 0 and qy >= 0 and qx < gw and qy < gh and tops[qy * gw + qx] > h + 0.2:
 					any = true
 		if not any:
 			continue
@@ -818,9 +922,10 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 				var s2 := 0.25
 				while s2 <= 4.0:
 					var q := pt + dir * s2
-					var qc := Vector2i(floori(q.x), floori(q.y))
-					if grid.in_bounds(qc) and not _veil.has(qc):
-						var top := _vis_top(qc) if grid.has_flag(qc, "wall") else float(grid.height(qc))
+					var qx2 := floori(q.x)
+					var qy2 := floori(q.y)
+					if qx2 >= 0 and qy2 >= 0 and qx2 < gw and qy2 < gh and tops[qy2 * gw + qx2] != -INF:
+						var top := tops[qy2 * gw + qx2]
 						if top - h > s2 * SUN_TAN:
 							sh = 0.0 if top - h > s2 * SUN_TAN + 0.35 else 0.5
 							break
@@ -950,7 +1055,7 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 		var low: bool = V.is_low_wall(grid, c)
 		var top := _vis_top(c)
 		var base := V.wall_base(grid, c)
-		var tint := V.light_tint(grid, south if open_south else c)
+		var tint := _tint(south if open_south else c)
 		if open_south and not low:
 			if _rand(c, Vector2i(1, 0), 223) < float(RUIN_DECOR["face"]) * mul and top - base > 1.6:
 				var id := _pick_weighted(RUIN_FACE_ART, _rand(c, Vector2i(2, 0), 227))
@@ -977,7 +1082,7 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 			var q2 := Vector2(c.x + 0.15 + _rand(c, Vector2i(17, 0), 311) * 0.7, c.y + 0.2 + _rand(c, Vector2i(18, 0), 313) * 0.6)
 			var tn2: Node3D = Kit3D.make(dk, "tuft", tv[int(_rand(c, Vector2i(19, 0), 317) * tv.size()) % tv.size()], {"flip": _rand(c, Vector2i(20, 0), 331) < 0.5})
 			tn2.position = Vector3(q2.x, top + CAP_H.y * 0.5, q2.y)
-			Kit3D.tint(tn2, V.light_tint(grid, c) if not open_south else tint)
+			Kit3D.tint(tn2, _tint(c) if not open_south else tint)
 			sorted.add_child(tn2)
 
 
@@ -1071,58 +1176,192 @@ func _prop_pos(cell: Vector2i, dx: float, dy: float) -> Vector3:
 	return Vector3(x, ground_at(Vector2(x, z)) if natural != null else (float(grid.height(cell)) if grid.in_bounds(cell) else 0.0), z)
 
 
-## 칸 데이터가 바뀌면(표면·재질·빛) 다시 그린다.
+## 칸 데이터가 바뀌면(표면·재질·빛·높이·물체) 다시 그린다 — 바뀐 칸(GridWorld.take_changes)과 빛이 달라진 칸이 든 덩어리만.
 func refresh() -> void:
-	var key := _make_terrain_key()
-	if key != _terrain_key:
-		_terrain_key = key
-		_build_terrain()
-		if art_dots > 0.0:
-			_build_lighting()
-	_refresh_surfaces()
-	for n: Node3D in _prop_cells:
-		if is_instance_valid(n):
-			Kit3D.tint(n, V.light_tint(grid, _prop_cells[n]))
+	_prof("")
+	var ch: Dictionary = grid.take_changes()
+	var full := _full
+	_full = false
+	var lit := _update_light(ch)  # 빛 단계가 달라진 칸
+	_prof("light")
+	var dirty := lit.duplicate()  # 지형을 다시 쌓을 칸
+	var tex_cells := {}  # 셰이더 칸 데이터(높이·바닥)를 고칠 칸
+	var height_changed := false
+	for c: Vector2i in ch:
+		var bits: int = ch[c]
+		if bits & (Change.HEIGHT | Change.MATERIAL | Change.FLAG):
+			dirty[c] = true
+			tex_cells[c] = true
+		var wall_flip: bool = bits & Change.FLAG and grid.has_flag(c, "wall") != _was_wall(c)
+		if bits & Change.HEIGHT or wall_flip:
+			height_changed = true
+	if height_changed:
+		_height_rev += 1
+		if natural != null:
+			natural = TerrainNatural.new(grid)  # 높이가 바뀌었다(빛만 바뀌면 그물을 다시 만들지 않는다)
+	var chunks: Dictionary = _all_chunks() if full or (height_changed and natural != null) else _chunks_of(dirty, 1)
+	for k: Vector2i in chunks:
+		_build_chunk(k)
+	if full:
+		_build_cell_textures()
+	elif not tex_cells.is_empty():
+		_update_cell_textures(tex_cells)
+	_prof("terrain")
+	if art_dots > 0.0 and (full or not lit.is_empty() or height_changed or _sources_moved):
+		_build_lighting()
+		_prof("lighting")
+	_refresh_surfaces(ch, lit, full)
+	_prof("surfaces")
+
+	for c: Vector2i in (_props_at if full else lit):
+		for n: Node3D in _props_at.get(c, []):
+			if is_instance_valid(n):
+				Kit3D.tint(n, _tint(c))
+	_prof("prop_tint")
 
 
-func _make_height_key() -> String:
-	var parts := PackedStringArray()
+const Change := preload("res://scripts/rules/grid_world.gd").Change
+## 벽 칸 기록(벽 플래그가 바뀌었는지 — 높이처럼 지형 모양을 바꾼다)
+var _walls := PackedByteArray()
+var _sources_moved := false
+
+
+func _was_wall(c: Vector2i) -> bool:
+	var i: int = c.y * grid.size.x + c.x
+	var now: bool = grid.has_flag(c, "wall")
+	var was := _walls[i] == 1
+	_walls[i] = 1 if now else 0
+	return was
+
+
+func _ci(c: Vector2i) -> int:
+	return c.y * grid.size.x + c.x
+
+
+## 칸 빛 색(V.light_tint와 같다 — 빛 단계 캐시로)
+func _tint(c: Vector2i) -> Color:
+	var k: float = 1.0 - _dark[c.y * grid.size.x + c.x] if grid.in_bounds(c) else 1.0
+	return Color(k, k, k)
+
+
+## 칸 어둠(V.DARK_ALPHA[빛 단계]) — 맵 밖은 0
+func _dk(c: Vector2i) -> float:
+	return _dark[c.y * grid.size.x + c.x]
+
+
+## 빛 단계를 처음부터 잰다(build).
+func _init_light() -> void:
+	var n: int = grid.size.x * grid.size.y
+	_light_lv.resize(n)
+	_dark.resize(n)
+	_walls.resize(n)
 	for c: Vector2i in grid.all_cells():
-		parts.append(str(grid.height(c)))
-	return ",".join(parts)
+		var lv: int = grid.light_at(c)
+		_light_lv[_ci(c)] = lv
+		_dark[_ci(c)] = V.DARK_ALPHA[lv]
+		_walls[_ci(c)] = 1 if grid.has_flag(c, "wall") else 0
+	_src_snap = _source_snapshot()
 
 
-func _make_terrain_key() -> String:
-	var parts := PackedStringArray()
-	for c: Vector2i in grid.all_cells():
-		parts.append("%d%s%d" % [grid.light_at(c), grid.material(c), grid.height(c)])
-	return "".join(parts)
+## 광원 모습 묶음("x,y,밝음,어스름" → 개수). 들고 다니는 광원은 생물 칸.
+func _source_snapshot() -> Dictionary:
+	var out := {}
+	for src: Dictionary in grid.light_sources:
+		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) and grid.creatures().has(src["creature"]) else src.get("cell", Vector2i(-999, -999))
+		var key := "%d,%d,%d,%d" % [sc.x, sc.y, int(src.get("bright", 0)), int(src.get("dim", 0))]
+		out[key] = int(out.get(key, 0)) + 1
+	return out
 
 
-## 칸 모서리(왼위 기준 d)의 어둠 = 둘레 네 칸 평균
-func _corner_dark(dark: Dictionary, c: Vector2i, d: Vector2i) -> float:
+## 빛이 달라질 수 있는 칸만 다시 잰다: 달라진 광원 둘레, 기본 빛·구름이 바뀐 칸, 벽이 바뀐 칸을 비추는 광원 둘레.
+## 돌려줌: 빛 단계가 실제로 달라진 칸 → true
+func _update_light(ch: Dictionary) -> Dictionary:
+	var cand := {}
+	var snap := _source_snapshot()
+	_sources_moved = false
+	var discs: Array = []  # [가운데, 반지름]
+	for key: String in snap:
+		if int(snap[key]) != int(_src_snap.get(key, 0)):
+			discs.append(key)
+	for key: String in _src_snap:
+		if int(_src_snap[key]) != int(snap.get(key, 0)):
+			discs.append(key)
+	_sources_moved = not discs.is_empty()
+	_src_snap = snap
+	var rings: Array = []
+	for key: String in discs:
+		var p: PackedStringArray = key.split(",")
+		rings.append([Vector2i(int(p[0]), int(p[1])), int(p[2]) + int(p[3]) + 1])
+	var wall_changed: Array[Vector2i] = []
+	for c: Vector2i in ch:
+		var bits: int = ch[c]
+		if bits & (Change.LIGHT | Change.CLOUD):
+			cand[c] = true
+		if bits & Change.FLAG:
+			wall_changed.append(c)
+	if not wall_changed.is_empty():
+		for key: String in snap:
+			var p2: PackedStringArray = key.split(",")
+			var sc := Vector2i(int(p2[0]), int(p2[1]))
+			var r := int(p2[2]) + int(p2[3]) + 1
+			for c: Vector2i in wall_changed:
+				if absi(c.x - sc.x) <= r and absi(c.y - sc.y) <= r:
+					rings.append([sc, r])
+					break
+	for ring: Array in rings:
+		var cen: Vector2i = ring[0]
+		var r: int = ring[1]
+		for y in range(maxi(cen.y - r, 0), mini(cen.y + r + 1, grid.size.y)):
+			for x in range(maxi(cen.x - r, 0), mini(cen.x + r + 1, grid.size.x)):
+				cand[Vector2i(x, y)] = true
+	var out := {}
+	for c: Vector2i in cand:
+		if not grid.in_bounds(c):
+			continue
+		var lv: int = grid.light_at(c)
+		var i := _ci(c)
+		if lv != _light_lv[i]:
+			_light_lv[i] = lv
+			_dark[i] = V.DARK_ALPHA[lv]
+			out[c] = true
+	return out
+
+
+## 칸 모서리(왼위 기준 d)의 어둠 = 둘레 네 칸(맵 안) 평균
+func _corner_dark(c: Vector2i, d: Vector2i) -> float:
 	var s := 0.0
 	var n := 0
 	for o: Vector2i in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
 		var k: Vector2i = c + d + o
-		if dark.has(k):
-			s += dark[k]
+		if grid.in_bounds(k):
+			s += _dk(k)
 			n += 1
 	return s / maxi(n, 1)
 
 
-func _corner_cols(dark: Dictionary, c: Vector2i, base: Color) -> Array:
+func _corner_cols(c: Vector2i, base: Color) -> Array:
 	var out := []
 	for d: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-		var k := 1.0 - _corner_dark(dark, c, d)
+		var k := 1.0 - _corner_dark(c, d)
 		out.append(Color(base.r * k, base.g * k, base.b * k, base.a))
 	return out
 
 
-func _build_terrain() -> void:
-	var dark := {}
-	for c: Vector2i in grid.all_cells():
-		dark[c] = V.DARK_ALPHA[grid.light_at(c)]
+## 칸 묶음 rect의 모서리 어둠((w+1) × (h+1), 줄 = 북→남) — 자연 지형 그물이 점마다 쌍선형으로 읽는다
+func _corner_grid(rect: Rect2i) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize((rect.size.x + 1) * (rect.size.y + 1))
+	var i := 0
+	for y in rect.size.y + 1:
+		for x in rect.size.x + 1:
+			out[i] = _corner_dark(rect.position + Vector2i(x, y), Vector2i.ZERO)
+			i += 1
+	return out
+
+
+## 덩어리 하나의 지형 그물(바닥·벽 윗면·벽면·턱 띠·폐허 윗돌)을 다시 쌓는다.
+func _build_chunk(ch: Vector2i) -> void:
+	var rect := _chunk_rect(ch)
 	var floors := MeshBuilder.new()
 	var tops := MeshBuilder.new()
 	var rtops := MeshBuilder.new()
@@ -1139,84 +1378,90 @@ func _build_terrain() -> void:
 	var cliff_frame: Array = kit.info("wall_%s" % art().get("cliff", wall_kind)).get("variants", {}).get("clean", {"frames": [face_frame]})["frames"][0]
 	var t := float(V.T)
 	var rims := MeshBuilder.new()
-	if natural != null and _make_height_key() != _height_key:
-		natural = TerrainNatural.new(grid)  # 높이가 바뀌었다(빛만 바뀌면 그물을 다시 만들지 않는다)
-		_height_key = _make_height_key()
-	for c: Vector2i in grid.all_cells():
-		var x0 := float(c.x)
-		var z0 := float(c.y)
-		var top_c: float = _vis_top(c)
-		var south := c + Vector2i.DOWN
-		var has_south: bool = grid.in_bounds(south)
-		var top_s: float = _vis_top(south) if has_south else top_c
-		# 남쪽 면 밝기: 남쪽이 열린 바닥이면 그 칸(면이 보는 쪽), 아니면 자기 칸
-		var k := 1.0 - float(dark.get(south, dark[c]) if has_south and not grid.has_flag(south, "wall") else dark[c])
-		if _veil.has(c):
-			continue
-		if grid.has_flag(c, "wall"):
-			var mask := 0
-			for bit: Array in [[1, Vector2i.UP], [2, Vector2i.RIGHT], [4, Vector2i.DOWN], [8, Vector2i.LEFT]]:
-				var n: Vector2i = c + (bit[1] as Vector2i)
-				if not grid.in_bounds(n) or grid.has_flag(n, "wall"):
-					mask |= int(bit[0])
-			var tsrc := Rect2(float(top_frame[0]) + (mask % 4) * t, float(top_frame[1]) + (mask / 4) * t, t, t)
-			if _ruin and not _veil.has(c):
-				_ruin_cap(rtops, c, top_c, 1.0 - float(dark[c]))
-			else:
-				tops.quad(_flat_quad(x0, z0, top_c), tsrc, tsize, _corner_cols(dark, c, Color(TOP_SHADE, TOP_SHADE, TOP_SHADE)))
-			if has_south and top_s < top_c:
-				var base: float = V.wall_base(grid, c)
-				var y0 := maxf(top_s, base)
-				var state: String = ["clean", "cracked", "mossy", "damaged"][posmod(c.x * 7 + c.y * 13, 4)]
-				var ff: Array = face_info.get("variants", {}).get(state, {"frames": [face_frame]})["frames"][0]
-				var px := minf((top_c - y0) * V.STEP_PX, float(ff[3]))
-				var src := Rect2(float(ff[0]) + posmod(c.x, 4) * t, float(ff[1]) + float(ff[3]) - px, t, px)
-				_face(faces, x0, z0 + 1.0, y0, top_c, src, wsize, FACE_SHADE, k, not grid.has_flag(south, "wall"))
-				if natural != null and not grid.has_flag(south, "wall"):
-					# 언덕 바닥이 벽 앞에서 기울어도 틈이 없게 벽면을 땅속으로 한 단계 더
-					_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, y0 - 1.0, y0, k, false)
-				if top_s < base:
-					_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, top_s, base, k, false)
-		elif natural == null:
-			var fsrc := _floor_src(c, "a")
-			if fsrc.size.x > 0.0:
-				# 변형 a·b가 모두 있을 때만 섞는다(하나뿐이면 같은 조각 — 섞임 없음)
-				var vs: PackedStringArray = kit.variants(_floor_id(c))
-				var fsrc2 := _floor_src(c, "b", Vector2i(2, 2)) if vs.has("a") and vs.has("b") else fsrc
-				floors.quad(_flat_quad(x0, z0, top_c), fsrc, fsize, _corner_cols(dark, c, Color.WHITE), fsrc2)
-			if has_south and top_s < top_c:
-				_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, top_s, top_c, k, not grid.has_flag(south, "wall"))
-			_rims(rims, c, top_c, 1.0 - float(dark[c]))
+	for cy in range(rect.position.y, rect.end.y):
+		for cx in range(rect.position.x, rect.end.x):
+			_chunk_cell(Vector2i(cx, cy), floors, tops, rtops, faces, rims, [fsize, tsize, wsize, face_info, top_frame, face_frame, cliff_frame, t])
 	if natural != null:
-		_rim_mi.mesh = ArrayMesh.new()  # 둥근 턱·음영이 테두리를 대신한다
-		_floor_mi.mesh = natural.build_floor(func(p: Vector2) -> float: return _dark_point(dark, p))
+		_chunk_mi(ch, "rim").mesh = null  # 둥근 턱·음영이 테두리를 대신한다
+		_chunk_mi(ch, "floor").mesh = natural.build_floor(_corner_grid(rect), rect)
 	else:
-		_rim_mi.mesh = rims.mesh()
-		_floor_mi.mesh = floors.mesh()
-	_build_cell_textures()
-	_top_mi.mesh = tops.mesh()
+		_chunk_mi(ch, "rim").mesh = rims.mesh()
+		_chunk_mi(ch, "floor").mesh = floors.mesh()
+	_chunk_mi(ch, "top").mesh = tops.mesh()
 	if _ruin:
-		if _ruin_top_mi == null:
+		if not _mats.has("ruin_tops"):
 			var rm: ShaderMaterial = (_mats["wall_tops"] as ShaderMaterial).duplicate()
 			rm.set_shader_parameter("tex", load(RUIN_TOP_TEX))
 			_mats["ruin_tops"] = rm
-			_ruin_top_mi = MeshInstance3D.new()
-			_ruin_top_mi.material_override = rm
-			_ruin_top_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(_ruin_top_mi)
-		_ruin_top_mi.mesh = rtops.mesh()
-	_face_mi.mesh = faces.mesh()
+		_chunk_mi(ch, "ruin").mesh = rtops.mesh()
+	_chunk_mi(ch, "face").mesh = faces.mesh()
+
+
+## 칸 하나의 그물 조각을 덩어리 그물들에 더한다. a = [바닥·윗면·벽면 그림 크기, 벽면 정보, 윗면·벽면·절벽 조각, 칸 px]
+func _chunk_cell(c: Vector2i, floors: MeshBuilder, tops: MeshBuilder, rtops: MeshBuilder, faces: MeshBuilder, rims: MeshBuilder, a: Array) -> void:
+	var fsize: Vector2 = a[0]
+	var tsize: Vector2 = a[1]
+	var wsize: Vector2 = a[2]
+	var face_info: Dictionary = a[3]
+	var top_frame: Array = a[4]
+	var face_frame: Array = a[5]
+	var cliff_frame: Array = a[6]
+	var t: float = a[7]
+	var x0 := float(c.x)
+	var z0 := float(c.y)
+	var top_c: float = _vis_top(c)
+	var south := c + Vector2i.DOWN
+	var has_south: bool = grid.in_bounds(south)
+	var top_s: float = _vis_top(south) if has_south else top_c
+	# 남쪽 면 밝기: 남쪽이 열린 바닥이면 그 칸(면이 보는 쪽), 아니면 자기 칸
+	var k := 1.0 - (_dk(south) if has_south and not grid.has_flag(south, "wall") else _dk(c))
+	if _veil.has(c):
+		return
+	if grid.has_flag(c, "wall"):
+		var mask := 0
+		for bit: Array in [[1, Vector2i.UP], [2, Vector2i.RIGHT], [4, Vector2i.DOWN], [8, Vector2i.LEFT]]:
+			var n: Vector2i = c + (bit[1] as Vector2i)
+			if not grid.in_bounds(n) or grid.has_flag(n, "wall"):
+				mask |= int(bit[0])
+		var tsrc := Rect2(float(top_frame[0]) + (mask % 4) * t, float(top_frame[1]) + (mask / 4) * t, t, t)
+		if _ruin and not _veil.has(c):
+			_ruin_cap(rtops, c, top_c, 1.0 - _dk(c))
+		else:
+			tops.quad(_flat_quad(x0, z0, top_c), tsrc, tsize, _corner_cols(c, Color(TOP_SHADE, TOP_SHADE, TOP_SHADE)))
+		if has_south and top_s < top_c:
+			var base: float = V.wall_base(grid, c)
+			var y0 := maxf(top_s, base)
+			var state: String = ["clean", "cracked", "mossy", "damaged"][posmod(c.x * 7 + c.y * 13, 4)]
+			var ff: Array = face_info.get("variants", {}).get(state, {"frames": [face_frame]})["frames"][0]
+			var px := minf((top_c - y0) * V.STEP_PX, float(ff[3]))
+			var src := Rect2(float(ff[0]) + posmod(c.x, 4) * t, float(ff[1]) + float(ff[3]) - px, t, px)
+			_face(faces, x0, z0 + 1.0, y0, top_c, src, wsize, FACE_SHADE, k, not grid.has_flag(south, "wall"))
+			if natural != null and not grid.has_flag(south, "wall"):
+				# 언덕 바닥이 벽 앞에서 기울어도 틈이 없게 벽면을 땅속으로 한 단계 더
+				_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, y0 - 1.0, y0, k, false)
+			if top_s < base:
+				_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, top_s, base, k, false)
+	elif natural == null:
+		var fsrc := _floor_src(c, "a")
+		if fsrc.size.x > 0.0:
+			# 변형 a·b가 모두 있을 때만 섞는다(하나뿐이면 같은 조각 — 섞임 없음)
+			var vs: PackedStringArray = kit.variants(_floor_id(c))
+			var fsrc2 := _floor_src(c, "b", Vector2i(2, 2)) if vs.has("a") and vs.has("b") else fsrc
+			floors.quad(_flat_quad(x0, z0, top_c), fsrc, fsize, _corner_cols(c, Color.WHITE), fsrc2)
+		if has_south and top_s < top_c:
+			_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, top_s, top_c, k, not grid.has_flag(south, "wall"))
+		_rims(rims, c, top_c, 1.0 - _dk(c))
 
 
 ## 점의 어둠: 칸 모서리 값(둘레 네 칸 평균)을 쌍선형으로
-func _dark_point(dark: Dictionary, p: Vector2) -> float:
+func _dark_point(p: Vector2) -> float:
 	var q := Vector2i(floori(p.x), floori(p.y))
 	var u := p.x - q.x
 	var v := p.y - q.y
-	var d00 := _corner_dark(dark, q, Vector2i(0, 0))
-	var d10 := _corner_dark(dark, q, Vector2i(1, 0))
-	var d01 := _corner_dark(dark, q, Vector2i(0, 1))
-	var d11 := _corner_dark(dark, q, Vector2i(1, 1))
+	var d00 := _corner_dark(q, Vector2i(0, 0))
+	var d10 := _corner_dark(q, Vector2i(1, 0))
+	var d01 := _corner_dark(q, Vector2i(0, 1))
+	var d11 := _corner_dark(q, Vector2i(1, 1))
 	return lerpf(lerpf(d00, d10, u), lerpf(d01, d11, u), v)
 
 
@@ -1224,19 +1469,12 @@ func _dark_point(dark: Dictionary, p: Vector2) -> float:
 func _build_cell_textures() -> void:
 	var w: int = grid.size.x
 	var h: int = grid.size.y
-	var info := Image.create(w, h, false, Image.FORMAT_RG8)
-	var cells := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	_info_img = Image.create(w, h, false, Image.FORMAT_RG8)
+	_cells_img = Image.create(w, h, false, Image.FORMAT_RGBA8)
 	for c: Vector2i in grid.all_cells():
-		var wall: bool = grid.has_flag(c, "wall")
-		info.set_pixel(c.x, c.y, Color8(clampi(grid.height(c), 0, 255), 0 if wall else 1, 0))
-		if wall:
-			continue
-		var a := _floor_block(c, "a")
-		var vs: PackedStringArray = kit.variants(_floor_id(c))
-		var b := _floor_block(c, "b") if vs.has("a") and vs.has("b") else a
-		cells.set_pixel(c.x, c.y, Color8(a.x, a.y, b.x, b.y))
-	_info_tex = ImageTexture.create_from_image(info)
-	_cells_tex = ImageTexture.create_from_image(cells)
+		_cell_tex_pixel(c)
+	_info_tex = ImageTexture.create_from_image(_info_img)
+	_cells_tex = ImageTexture.create_from_image(_cells_img)
 	var fm: ShaderMaterial = _mats["floors"]
 	fm.set_shader_parameter("cells", _cells_tex)
 	fm.set_shader_parameter("info", _info_tex)
@@ -1250,6 +1488,25 @@ func _build_cell_textures() -> void:
 	om.set_shader_parameter("info", _info_tex)
 	om.set_shader_parameter("map_size", Vector2i(w, h))
 	om.set_shader_parameter("atlas_px", _sheet_size("floors"))
+
+
+func _update_cell_textures(cells: Dictionary) -> void:
+	for c: Vector2i in cells:
+		_cell_tex_pixel(c)
+	_info_tex.update(_info_img)
+	_cells_tex.update(_cells_img)
+
+
+func _cell_tex_pixel(c: Vector2i) -> void:
+	var wall: bool = grid.has_flag(c, "wall")
+	_info_img.set_pixel(c.x, c.y, Color8(clampi(grid.height(c), 0, 255), 0 if wall else 1, 0))
+	if wall:
+		_cells_img.set_pixel(c.x, c.y, Color(0, 0, 0, 0))
+		return
+	var a := _floor_block(c, "a")
+	var vs: PackedStringArray = kit.variants(_floor_id(c))
+	var b := _floor_block(c, "b") if vs.has("a") and vs.has("b") else a
+	_cells_img.set_pixel(c.x, c.y, Color8(a.x, a.y, b.x, b.y))
 
 
 ## 칸 바닥 변형의 4×4 묶음 첫 조각(조각 단위)
@@ -1334,50 +1591,89 @@ func _floor_src(c: Vector2i, variant: String, shift := Vector2i.ZERO) -> Rect2:
 	return Rect2(Vector2(at) * V.T, Vector2(V.T, V.T))
 
 
-func _refresh_surfaces() -> void:
-	for n in _surface_nodes:
-		if is_instance_valid(n):
-			n.queue_free()
-	_surface_nodes.clear()
-	var water := MeshBuilder.new()
-	var fsize := _sheet_size("floors")
-	var surf := Image.create(grid.size.x, grid.size.y, false, Image.FORMAT_RGBA8)
-	var palette: Array[String] = []
-	var water_cells := {}  # 네모를 깔 칸(표면 칸 + 둘레 — 셰이더가 흔든 가장자리를 그린다)
-	var refl_hs := {}  # 반사 표면 칸 바닥 높이 → 칸 수
-	var refl_cells := {}
-	for c: Vector2i in grid.all_cells():
+## 표면·구름·물체 그림: 바뀐 칸(표면·구름·물체·빛)만 노드를 다시 만들고, 판 표면(물·얼음·진흙 등 — overlay 셰이더) 칸 그림과
+## 판 그물은 바뀐 덩어리만. full이면 전부.
+func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
+	var cells := {}
+	if full or _surf_img == null:
+		full = true
+		_surf_img = Image.create(grid.size.x, grid.size.y, false, Image.FORMAT_RGBA8)
+		for c: Vector2i in grid.all_cells():
+			cells[c] = true
+	else:
+		for c: Vector2i in ch:
+			if int(ch[c]) & (Change.SURFACE | Change.CLOUD | Change.OBJECT):
+				cells[c] = true
+		for c: Vector2i in lit:
+			cells[c] = true
+	# 규칙 쪽이 물체 사전을 그 자리에서 고치기도 한다(상자 열림 art) — 표시가 달라진 칸
+	for c: Vector2i in grid.objects:
+		if String(_obj_sig.get(c, "")) != _obj_art(grid.objects[c]):
+			cells[c] = true
+	for c: Vector2i in _obj_sig:
+		if not grid.objects.has(c):
+			cells[c] = true
+	var water_dirty := {}
+	var pal_full := false
+	var refl_changed := false
+	for c: Vector2i in cells:
+		for n: Node in _surf_nodes.get(c, []):
+			if is_instance_valid(n):
+				n.queue_free()
+		_surf_nodes.erase(c)
+		var nodes: Array[Node] = []
 		var sid: String = grid.surface_id(c)
 		var h: float = float(grid.height(c))
-		var tint := V.light_tint(grid, c)
-		if sid != "" and SURFACE_ART.has(sid):
-			var a: Array = SURFACE_ART[sid]
-			if a[0] == "tile":
-				var info: Dictionary = kit.info(a[1])
-				var f: Array = info.get("variants", {}).values()[0]["frames"][0]
-				if not sid in palette and palette.size() < 8:
-					palette.append(sid)
-				var pi := palette.find(sid)
-				if SURFACE_REFLECT.has(sid):
-					refl_cells[c] = true
-					var gh := snappedf(ground_at(Vector2(c) + Vector2(0.5, 0.5)), 0.25)
-					refl_hs[gh] = int(refl_hs.get(gh, 0)) + 1
-				if pi >= 0:
-					surf.set_pixel(c.x, c.y, Color8(int(f[0]) / V.T, int(f[1]) / V.T, pi + 1, 0))
-					for dy in range(-1, 2):
-						for dx in range(-1, 2):
-							var n := c + Vector2i(dx, dy)
-							if grid.in_bounds(n) and not grid.has_flag(n, "wall"):
-								water_cells[n] = true
+		var tint := _tint(c)
+		# 판 표면(키트 바닥 그림 — overlay 셰이더가 웅덩이처럼 그린다)
+		var tile := ""
+		if sid != "" and SURFACE_ART.has(sid) and SURFACE_ART[sid][0] == "tile":
+			if not sid in _palette:
+				if _palette.size() < 8:
+					_palette.append(sid)
+				else:
+					pal_full = true
+			if sid in _palette:
+				tile = sid
+		var old_px := _surf_img.get_pixel(c.x, c.y)
+		if tile != "":
+			var info: Dictionary = kit.info(SURFACE_ART[tile][1])
+			var f: Array = info.get("variants", {}).values()[0]["frames"][0]
+			_surf_img.set_pixel(c.x, c.y, Color8(int(f[0]) / V.T, int(f[1]) / V.T, _palette.find(tile) + 1, 0))
+		else:
+			_surf_img.set_pixel(c.x, c.y, Color(0, 0, 0, 0))
+		var had := old_px.b8 > 0
+		if had != (tile != ""):
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					var n2 := c + Vector2i(dx, dy)
+					if grid.in_bounds(n2):
+						_water_n[n2] = int(_water_n.get(n2, 0)) + (1 if tile != "" else -1)
+						if int(_water_n[n2]) <= 0:
+							_water_n.erase(n2)
+			water_dirty[c] = true
+		var refl := tile != "" and SURFACE_REFLECT.has(tile)
+		if refl != _refl_cells.has(c):
+			refl_changed = true
+			if refl:
+				var gh := snappedf(ground_at(Vector2(c) + Vector2(0.5, 0.5)), 0.25)
+				_refl_cells[c] = gh
+				_refl_hs[gh] = int(_refl_hs.get(gh, 0)) + 1
 			else:
-				var node: Node3D = Kit3D.make(kit, a[1], a[2])
-				node.position = V.pos(c, h) + Vector3(0, 0.004 if node.rotation.x != 0.0 else 0.0, 0.25)
-				node.position.y = ground_at(Vector2(node.position.x, node.position.z)) + (0.004 if node.rotation.x != 0.0 else 0.0)
-				_lay_on_ground(node)
-				var col: Color = SURFACE_TINT.get(sid, Color.WHITE)
-				Kit3D.tint(node, Color(col.r * tint.r, col.g * tint.g, col.b * tint.b))
-				sorted.add_child(node)
-				_surface_nodes.append(node)
+				var oh: float = _refl_cells[c]
+				_refl_hs[oh] = int(_refl_hs.get(oh, 0)) - 1
+				_refl_cells.erase(c)
+		# 그 밖의 표면(불꽃 등 — 키트 물건)
+		if sid != "" and SURFACE_ART.has(sid) and SURFACE_ART[sid][0] != "tile":
+			var a: Array = SURFACE_ART[sid]
+			var node: Node3D = Kit3D.make(kit, a[1], a[2])
+			node.position = V.pos(c, h) + Vector3(0, 0.004 if node.rotation.x != 0.0 else 0.0, 0.25)
+			node.position.y = ground_at(Vector2(node.position.x, node.position.z)) + (0.004 if node.rotation.x != 0.0 else 0.0)
+			_lay_on_ground(node)
+			var col: Color = SURFACE_TINT.get(sid, Color.WHITE)
+			Kit3D.tint(node, Color(col.r * tint.r, col.g * tint.g, col.b * tint.b))
+			sorted.add_child(node)
+			nodes.append(node)
 		var cid: String = grid.cloud_id(c)
 		if cid != "" and posmod(c.x + c.y, 2) == 0:
 			var m: Node3D = Kit3D.make(kit, "mist", CLOUD_ART.get(cid, "grey"))
@@ -1387,74 +1683,121 @@ func _refresh_surfaces() -> void:
 				(ms as SpriteBase3D).alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 				(ms as SpriteBase3D).modulate = Color(tint.r, tint.g, tint.b, 0.85)
 			add_child(m)
-			_surface_nodes.append(m)
+			nodes.append(m)
 		var obj: Dictionary = grid.object_at(c)
+		_obj_sig.erase(c)
 		if not obj.is_empty():
-			var ref: String = obj.get("art", "barrel.intact")
+			var ref := _obj_art(obj)
+			_obj_sig[c] = ref
 			var on: Node3D = Kit3D.make(kit, ref.get_slice(".", 0), ref.get_slice(".", 1))
 			on.position = V.pos(c, h) + Vector3(0, 0, 0.3)
 			on.position.y = ground_at(Vector2(on.position.x, on.position.z))
 			Kit3D.tint(on, tint)
 			sorted.add_child(on)
-			_surface_nodes.append(on)
-	var dark := {}
-	for c: Vector2i in grid.all_cells():
-		dark[c] = V.DARK_ALPHA[grid.light_at(c)]
-	for c: Vector2i in water_cells:
-		# 어둠은 바닥과 같게 모서리마다 이웃 평균(칸 경계에 어두운 네모가 생기지 않게)
-		if natural == null:
-			water.quad(_flat_quad(c.x, c.y, float(grid.height(c)) + V.LIFT), Rect2(0, 0, 1, 1), fsize, _corner_cols(dark, c, Color.WHITE))
-			continue
-		# 자연 지형: 4×4 조각으로 언덕 면을 따라 깐다
-		const N := 4
-		for qz in N:
-			for qx in N:
-				var ps := []
-				var cs := []
-				for o: Vector2 in [Vector2(qx, qz), Vector2(qx + 1, qz), Vector2(qx + 1, qz + 1), Vector2(qx, qz + 1)]:
-					var pt := Vector2(c) + o / N
-					ps.append(Vector3(pt.x, ground_at(pt) + V.LIFT * 2.0, pt.y))
-					var k := 1.0 - _dark_point(dark, pt)
-					cs.append(Color(k, k, k))
-				water.quad(ps, Rect2(0, 0, 1, 1), fsize, cs)
-	_water_mi.mesh = water.mesh()
-	_surf_tex = ImageTexture.create_from_image(surf)
+			nodes.append(on)
+		if not nodes.is_empty():
+			_surf_nodes[c] = nodes
+	if pal_full:
+		_compact_palette()
+		water_dirty.merge(_water_n)
+	_prof("surf_cells")
+	# 판 그물: 판 칸이 달라졌거나 빛이 달라진 덩어리만(어둠을 정점 색에 굽는다)
+	water_dirty.merge(lit)
+	for k: Vector2i in (_all_chunks() if full else _chunks_of(water_dirty, 1)):
+		_build_water_chunk(k)
+	_prof("surf_water")
+	if full or _surf_tex == null:
+		_surf_tex = ImageTexture.create_from_image(_surf_img)
+	else:
+		_surf_tex.update(_surf_img)
 	var tints := PackedVector4Array()
 	for i in 8:
-		var tc: Color = SURFACE_TINT.get(palette[i], Color(1, 1, 1, 0.92)) if i < palette.size() else Color.WHITE
+		var tc: Color = SURFACE_TINT.get(_palette[i], Color(1, 1, 1, 0.92)) if i < _palette.size() else Color.WHITE
 		tints.append(Vector4(tc.r, tc.g, tc.b, tc.a))
 	var om: ShaderMaterial = _mats["floors_overlay"]
 	om.set_shader_parameter("surf", _surf_tex)
 	om.set_shader_parameter("tints", tints)
-	var refl := PackedFloat32Array()
+	var refl_a := PackedFloat32Array()
 	for i in 8:
-		refl.append(float(SURFACE_REFLECT.get(palette[i], 0.0)) if i < palette.size() else 0.0)
-	om.set_shader_parameter("reflect", refl)
+		refl_a.append(float(SURFACE_REFLECT.get(_palette[i], 0.0)) if i < _palette.size() else 0.0)
+	om.set_shader_parameter("reflect", refl_a)
 	var looks := PackedFloat32Array()
 	var lcols := PackedVector4Array()
 	for i in 8:
-		var lk: Array = SURFACE_LOOK.get(palette[i], [0, Color.WHITE, 0]) if i < palette.size() and art_dots > 0.0 else [0, Color.WHITE, 0]
+		var lk: Array = SURFACE_LOOK.get(_palette[i], [0, Color.WHITE, 0]) if i < _palette.size() and art_dots > 0.0 else [0, Color.WHITE, 0]
 		looks.append(float(lk[0]))
 		var lc: Color = lk[1]
 		lcols.append(Vector4(lc.r, lc.g, lc.b, float(lk[2])))
 	om.set_shader_parameter("look", looks)
 	om.set_shader_parameter("look_col", lcols)
 	# 숲 맵: 아무것도 안 비친 자리도 둘레 숲이 비친 짙은 청록 얼룩(하늘 대신)
-	if not refl_cells.is_empty() and _sky_leafy < 0.0:
+	if not _refl_cells.is_empty() and _sky_leafy < 0.0:
 		_sky_leafy = 1.0 if String(art().get("surround", {}).get("biome", _surround_biome()) if art().get("surround") is Dictionary else _surround_biome()) == "forest" else 0.0
 	om.set_shader_parameter("sky_leafy", maxf(_sky_leafy, 0.0))
 	om.set_shader_parameter("dot_px", art_dots)
 	var best_h := 0.0
 	var best_n := 0
-	for gh: float in refl_hs:
-		if int(refl_hs[gh]) > best_n:
-			best_n = int(refl_hs[gh])
+	for gh: float in _refl_hs:
+		if int(_refl_hs[gh]) > best_n:
+			best_n = int(_refl_hs[gh])
 			best_h = gh
 	if (best_n > 0) != reflect_on or (best_n > 0 and best_h != reflect_h):
 		reflect_on = best_n > 0
 		reflect_h = best_h
 		reflect_version += 1
-	_build_refl_doubles(refl_cells)
+	_prof("surf_misc")
+	if refl_changed or full:
+		_build_refl_doubles(_refl_cells)
+	_prof("surf_refl")
+
+
+static func _obj_art(obj: Dictionary) -> String:
+	return String(obj.get("art", "barrel.intact"))
+
+
+## 판 표면 묶음이 8종을 넘으면: 지금 맵에 있는 것만 남기고 칸 그림을 다시 칠한다
+func _compact_palette() -> void:
+	var seen: Array[String] = []
+	for c: Vector2i in grid.all_cells():
+		var sid: String = grid.surface_id(c)
+		if sid != "" and SURFACE_ART.has(sid) and SURFACE_ART[sid][0] == "tile" and not sid in seen and seen.size() < 8:
+			seen.append(sid)
+	_palette = seen
+	for c: Vector2i in grid.all_cells():
+		var sid: String = grid.surface_id(c)
+		if sid in _palette:
+			var f: Array = kit.info(SURFACE_ART[sid][1]).get("variants", {}).values()[0]["frames"][0]
+			_surf_img.set_pixel(c.x, c.y, Color8(int(f[0]) / V.T, int(f[1]) / V.T, _palette.find(sid) + 1, 0))
+
+
+## 덩어리 하나의 판 표면 그물: 판 칸과 그 둘레(셰이더가 흔든 가장자리를 그린다). 어둠은 바닥과 같게 모서리마다 이웃 평균.
+func _build_water_chunk(ch: Vector2i) -> void:
+	var rect := _chunk_rect(ch)
+	var water := MeshBuilder.new()
+	var fsize := _sheet_size("floors")
+	for cy in range(rect.position.y, rect.end.y):
+		for cx in range(rect.position.x, rect.end.x):
+			var c := Vector2i(cx, cy)
+			if not _water_n.has(c) or grid.has_flag(c, "wall"):
+				continue
+			if natural == null:
+				water.quad(_flat_quad(c.x, c.y, float(grid.height(c)) + V.LIFT), Rect2(0, 0, 1, 1), fsize, _corner_cols(c, Color.WHITE))
+				continue
+			# 자연 지형: 4×4 조각으로 언덕 면을 따라 깐다
+			const N := 4
+			for qz in N:
+				for qx in N:
+					var ps := []
+					var cs := []
+					for o: Vector2 in [Vector2(qx, qz), Vector2(qx + 1, qz), Vector2(qx + 1, qz + 1), Vector2(qx, qz + 1)]:
+						var pt := Vector2(c) + o / N
+						ps.append(Vector3(pt.x, ground_at(pt) + V.LIFT * 2.0, pt.y))
+						var k := 1.0 - _dark_point(pt)
+						cs.append(Color(k, k, k))
+					water.quad(ps, Rect2(0, 0, 1, 1), fsize, cs)
+	if water.verts.is_empty() and not (_chunks.get(ch, {}) as Dictionary).has("water"):
+		return
+	_chunk_mi(ch, "water").mesh = water.mesh()
 
 
 ## 물 반사 짝: 서 있는 키트 판은 그림 아래쪽 바닥 자국(발 아래 줄)만큼 들려 남쪽으로 밀려 있다(Kit3D.footprint_shift — 화면 위치는 같다).
@@ -1517,8 +1860,24 @@ func update_occlusion(actors: Array) -> void:
 		var mat: ShaderMaterial = _mats[key]
 		mat.set_shader_parameter("actors", arr)
 		mat.set_shader_parameter("actor_count", count)
-	for p in _tall_props:
+	# 살펴볼 큰 소품: 캐릭터 둘레 칸 묶음(TALL_BUCKET칸)의 것 + 아직 흐린 것(다른 것은 불투명 그대로라 할 일이 없다)
+	if _tall_buckets.is_empty() and not _tall_props.is_empty():
+		for p in _tall_props:
+			if is_instance_valid(p):
+				var bk := Vector2i(floori(p.position.x / TALL_BUCKET), floori(p.position.z / TALL_BUCKET))
+				if not _tall_buckets.has(bk):
+					_tall_buckets[bk] = []
+				_tall_buckets[bk].append(p)
+	var cand := _tall_faded.duplicate()
+	for a: Array in actors:
+		var ap: Vector3 = a[0]
+		for bx in range(floori((ap.x - 1.2) / TALL_BUCKET), floori((ap.x + 1.2) / TALL_BUCKET) + 1):
+			for bz in range(floori((ap.z + 0.1) / TALL_BUCKET), floori((ap.z + 3.0) / TALL_BUCKET) + 1):
+				for p: Node3D in _tall_buckets.get(Vector2i(bx, bz), []):
+					cand[p] = true
+	for p: Node3D in cand:
 		if not is_instance_valid(p):
+			_tall_faded.erase(p)
 			continue
 		var hide := false
 		for a: Array in actors:
@@ -1532,3 +1891,7 @@ func update_occlusion(actors: Array) -> void:
 			var target := 0.35 if hide else 1.0
 			sp.modulate.a = lerpf(sp.modulate.a, target, 0.25)
 			sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if sp.modulate.a < 0.99 else SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+			if sp.modulate.a < 1.0:
+				_tall_faded[p] = true
+			else:
+				_tall_faded.erase(p)

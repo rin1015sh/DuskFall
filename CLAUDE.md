@@ -29,6 +29,9 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
 - 오토로드: `RulesDB`(JSON 로드·스키마 검사), `Dice`(시드 난수·굴림 로그), `EventBus`(훅 시그널).
 - 노드·스크립트: `GridWorld`(칸 데이터만), `TurnManager`, `SurfaceSystem`, `Creature`, `Resolver`(상태 없음), `ReactionQueue`.
 - 규칙 엔진은 화면 좌표를 모른다. 표현 계층(`scenes/`)은 판정 결과만 구독한다.
+- 큰 맵(2026-11-28): 칸 데이터는 GridWorld set_*·place_object·remove_object로만 바꾼다(바뀐 칸 기록 → `take_changes`). map_view.refresh는 바뀐 칸·빛이 달라진 칸이 든
+  지형 덩어리(CHUNK 16칸)만 다시 쌓고 표면·물체 그림도 바뀐 칸만(물체 사전 art를 그 자리에서 고친 것은 매번 대 봄). 빛 단계는 캐시(_light_lv — 달라진 광원 둘레만 다시 잼).
+  자연 지형 빠른 길(고요한 칸·해 쪽 상자 그림자 0)은 계산한 것과 똑같아야 한다(tests/test_big_map.gd). 측정 `godot --headless --path . -s res://tools/perf_map.gd -- --base=hill_path --tiles=7x11`.
 - 모든 규칙 데이터는 효과 모델로 쓴다: 훅 → 조건 → 대상·범위 → 효과 목록.
   효과 종류는 룰북 8단계 목록 안에서만 쓴다. 새 종류가 필요하면 엔진에 먼저 추가하고 `changes.md`에 기록한다.
 - 효과 모델로 표현이 안 되는 것만 데이터에 `"script": "<id>"`를 달고 `res://scripts/rules/effects/<id>.gd`에 구현한다.

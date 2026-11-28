@@ -30,6 +30,10 @@ var objects: Dictionary = {}
 var light_sources: Array[Dictionary] = []
 ## 생물 → {"cell": 기준 칸(왼쪽 위), "size": 1 또는 2}
 var _placement: Dictionary = {}
+## 바뀐 칸 기록(표현 계층이 바뀐 곳만 다시 그리게 — 규칙 판정에는 쓰지 않는다): 칸 → Change 비트 묶음.
+## 칸 데이터는 아래 set_* · place_object · remove_object로만 바꾼다(직접 고치면 화면이 모른다).
+enum Change { HEIGHT = 1, MATERIAL = 2, FLAG = 4, SURFACE = 8, CLOUD = 16, LIGHT = 32, OBJECT = 64 }
+var _changes: Dictionary = {}
 
 
 func setup(w: int, h: int, material: String = "stone", light: int = Light.BRIGHT) -> Node:
@@ -53,6 +57,7 @@ func setup(w: int, h: int, material: String = "stone", light: int = Light.BRIGHT
 	objects.clear()
 	light_sources.clear()
 	_placement.clear()
+	_changes.clear()
 	return self
 
 
@@ -85,7 +90,9 @@ func height(c: Vector2i) -> int:
 
 
 func set_height(c: Vector2i, h: int) -> void:
-	_height[_i(c)] = h
+	if _height[_i(c)] != h:
+		_height[_i(c)] = h
+		_mark(c, Change.HEIGHT)
 
 
 func material(c: Vector2i) -> String:
@@ -93,7 +100,9 @@ func material(c: Vector2i) -> String:
 
 
 func set_material(c: Vector2i, m: String) -> void:
-	_material[_i(c)] = m
+	if _material[_i(c)] != m:
+		_material[_i(c)] = m
+		_mark(c, Change.MATERIAL)
 
 
 func has_flag(c: Vector2i, f: String) -> bool:
@@ -101,10 +110,13 @@ func has_flag(c: Vector2i, f: String) -> bool:
 
 
 func set_flag(c: Vector2i, f: String, on: bool = true) -> void:
+	if _flags[_i(c)].has(f) == on:
+		return
 	if on:
 		_flags[_i(c)][f] = true
 	else:
 		_flags[_i(c)].erase(f)
+	_mark(c, Change.FLAG)
 
 
 func zones(c: Vector2i) -> PackedStringArray:
@@ -128,6 +140,7 @@ func surface_id(c: Vector2i) -> String:
 
 func set_surface(c: Vector2i, inst: Variant) -> void:
 	_surface[_i(c)] = inst
+	_mark(c, Change.SURFACE)
 
 
 func cloud(c: Vector2i) -> Variant:
@@ -141,6 +154,7 @@ func cloud_id(c: Vector2i) -> String:
 
 func set_cloud(c: Vector2i, inst: Variant) -> void:
 	_cloud[_i(c)] = inst
+	_mark(c, Change.CLOUD)
 
 
 func base_light(c: Vector2i) -> int:
@@ -148,7 +162,9 @@ func base_light(c: Vector2i) -> int:
 
 
 func set_base_light(c: Vector2i, level: int) -> void:
-	_light[_i(c)] = level
+	if _light[_i(c)] != level:
+		_light[_i(c)] = level
+		_mark(c, Change.LIGHT)
 
 
 func all_cells() -> Array[Vector2i]:
@@ -163,6 +179,7 @@ func all_cells() -> Array[Vector2i]:
 
 func place_object(c: Vector2i, obj: Dictionary) -> void:
 	objects[c] = obj.duplicate(true)
+	_mark(c, Change.OBJECT)
 
 
 func object_at(c: Vector2i) -> Dictionary:
@@ -170,7 +187,19 @@ func object_at(c: Vector2i) -> Dictionary:
 
 
 func remove_object(c: Vector2i) -> void:
-	objects.erase(c)
+	if objects.erase(c):
+		_mark(c, Change.OBJECT)
+
+
+func _mark(c: Vector2i, bit: int) -> void:
+	_changes[c] = int(_changes.get(c, 0)) | bit
+
+
+## 지난번 이후 바뀐 칸(칸 → Change 비트)을 돌려주고 비운다. 표현 계층(map_view.refresh)이 부른다.
+func take_changes() -> Dictionary:
+	var out := _changes
+	_changes = {}
+	return out
 
 
 # ---------- 생물 배치 ----------
@@ -279,7 +308,14 @@ func _corner_blocks(c: Vector2i) -> bool:
 ## 들어가는 칸의 이동 비용. 어려운 지형 2배, 오르기는 높이 1단계마다 +1칸(3단계).
 ## mover가 질주한 턴에 능력 태그 dash_ignores_difficult(날랜 발)면 어려운 지형을 1배로.
 func step_cost(from: Vector2i, to: Vector2i, mover: Node = null) -> int:
-	var easy: bool = mover != null and ((mover.has_cap("dash_ignores_difficult") and mover.turn.get("dashed", false)) or mover.has_cap("ignore_difficult_terrain"))
+	return _step_cost(from, to, _ignores_difficult(mover))
+
+
+func _ignores_difficult(mover: Node) -> bool:
+	return mover != null and ((mover.has_cap("dash_ignores_difficult") and mover.turn.get("dashed", false)) or mover.has_cap("ignore_difficult_terrain"))
+
+
+func _step_cost(from: Vector2i, to: Vector2i, easy: bool) -> int:
 	var cost := 2 if is_difficult(to) and not easy else 1
 	if not easy and surface_id(to) != "":
 		cost = maxi(cost, int(RulesDB.get_entry("surface", surface_id(to)).get("move_cost", 0)))  # 무성한 풀(식물 성장 — BG3 속도 1/4): 1칸 4
@@ -320,17 +356,30 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 	var sz := size_of(mover)
 	if start == to:
 		return {"path": [], "cost": 0}
+	# 열린 목록 = 사전(칸 → 추정 비용, 넣은 순번) + 이진 힙(추정 비용, 순번). 같은 비용이면 먼저 넣은 칸
+	# (옛 사전 훑기와 같은 순서 — 같은 비용의 길이 여럿일 때 고르는 길이 같다). 힙의 낡은 항목은 꺼낼 때 버린다.
 	var open := {start: 0}
+	var seq := {start: 0}
+	var next_seq := 1
+	var heap := _Heap.new()
+	heap.push(0, 0, start)
 	var came := {}
 	var g := {start: 0}
 	var wg := {start: 0}  # 가중 비용(실제 비용 + 위험 가중치)
-	while not open.is_empty():
-		var cur: Vector2i = Vector2i.ZERO
-		var best := 1 << 30
-		for c: Vector2i in open.keys():
-			if open[c] < best:
-				best = open[c]
-				cur = c
+	# 걷는 이 성질·생물 자리는 찾는 동안 그대로 — 한 번만 잰다(can_step_sized·step_cost와 같은 판단)
+	var climber: bool = mover.is_climber() and not mover.has_flag("no_climb")
+	var no_climb: bool = mover.has_flag("no_climb")
+	var easy := _ignores_difficult(mover)
+	var occ := {}  # 칸 → 그 칸을 차지한 첫 생물(creature_at과 같은 순서)
+	for cr: Node in _placement.keys():
+		for oc in occupied_cells(cr):
+			if not occ.has(oc):
+				occ[oc] = cr
+	while not heap.empty():
+		var top: Array = heap.pop()
+		var cur: Vector2i = top[2]
+		if not open.has(cur) or int(open[cur]) != int(top[0]) or int(seq[cur]) != int(top[1]):
+			continue
 		if cur == to:
 			var path: Array[Vector2i] = []
 			var c := cur
@@ -341,11 +390,31 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 		open.erase(cur)
 		for d in DIRS_8:
 			var nxt := cur + d
-			if not can_step_sized(cur, nxt, sz, mover, ignore):
+			var ok := true
+			if sz == 1:
+				ok = can_step(cur, nxt, climber, no_climb)
+				if ok:
+					var other: Node = occ.get(nxt)
+					ok = other == null or other == mover or ignore.has(other)
+			else:
+				for c in footprint(cur, sz):
+					if not can_step(c, c + d, climber, no_climb):
+						ok = false
+						break
+				if ok:
+					for c in footprint(nxt, sz):
+						var other2: Node = occ.get(c)
+						if other2 != null and other2 != mover and not ignore.has(other2):
+							ok = false
+							break
+			if not ok:
 				continue
 			var cost: int = g[cur]
-			for c in footprint(nxt, sz):
-				cost = maxi(cost, g[cur] + step_cost(c - d, c, mover))
+			if sz == 1:
+				cost = maxi(cost, g[cur] + _step_cost(cur, nxt, easy))
+			else:
+				for c in footprint(nxt, sz):
+					cost = maxi(cost, g[cur] + _step_cost(c - d, c, easy))
 			if max_cost >= 0 and cost > max_cost:
 				continue
 			var wcost: int = int(wg[cur]) + (cost - int(g[cur])) + int(penalty.get(nxt, 0))
@@ -353,8 +422,70 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 				g[nxt] = cost
 				wg[nxt] = wcost
 				came[nxt] = cur
+				if not open.has(nxt):
+					seq[nxt] = next_seq
+					next_seq += 1
 				open[nxt] = wcost + distance(nxt, to)
+				heap.push(int(open[nxt]), int(seq[nxt]), nxt)
 	return {}
+
+
+## 길찾기 열린 목록 힙: (비용, 순번) 작은 것부터
+class _Heap:
+	var f := PackedInt32Array()
+	var s := PackedInt32Array()
+	var c: Array[Vector2i] = []
+
+	func empty() -> bool:
+		return f.is_empty()
+
+	func _less(i: int, j: int) -> bool:
+		return f[i] < f[j] or (f[i] == f[j] and s[i] < s[j])
+
+	func _swap(i: int, j: int) -> void:
+		var tf := f[i]
+		f[i] = f[j]
+		f[j] = tf
+		var ts := s[i]
+		s[i] = s[j]
+		s[j] = ts
+		var tc := c[i]
+		c[i] = c[j]
+		c[j] = tc
+
+	func push(fv: int, sv: int, cv: Vector2i) -> void:
+		f.append(fv)
+		s.append(sv)
+		c.append(cv)
+		var i := f.size() - 1
+		while i > 0:
+			var p := (i - 1) / 2
+			if not _less(i, p):
+				break
+			_swap(i, p)
+			i = p
+
+	func pop() -> Array:
+		var out := [f[0], s[0], c[0]]
+		var last := f.size() - 1
+		_swap(0, last)
+		f.resize(last)
+		s.resize(last)
+		c.resize(last)
+		var i := 0
+		while true:
+			var l := i * 2 + 1
+			var r := l + 1
+			var m := i
+			if l < last and _less(l, m):
+				m = l
+			if r < last and _less(r, m):
+				m = r
+			if m == i:
+				break
+			_swap(i, m)
+			i = m
+		return out
 
 
 # ---------- 시야 ----------

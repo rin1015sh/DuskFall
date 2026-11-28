@@ -53,45 +53,147 @@ var _steep := PackedFloat32Array()
 var _ao := PackedFloat32Array()
 var _valid := PackedByteArray()
 var _shadow := PackedFloat32Array()
+## 칸 높이·바닥 여부(격자에서 한 번 베낌 — 큰 맵에서 칸마다 사전을 찾지 않게)
+var _gw := 0
+var _gh := 0
+var _hh := PackedInt32Array()
+var _fl := PackedByteArray()
+## 고요한 칸: 둘레 5×5칸이 모두 맵 안 바닥이고 평평하게 채워진(_flat_around) 같은 높이 — 그 칸의 격자 점은 계산할 것 없이
+## 높이 그대로·가파름 0·법선 위(흔들기·다듬기·울퉁불퉁이 모두 그 높이에서 닫힌다 — 결과는 계산한 것과 똑같다)
+var _calm := PackedByteArray()
+## 드리운 그림자 빨리 끝내기: 칸마다 해 쪽(북서) 상자 안 바닥 칸 높이의 최댓값 — 점 높이 이하면 그림자 0
+var _sun_max := PackedInt32Array()
+## 빠른 길 끄기(검사용 — 켠 것과 결과가 같아야 한다)
+static var fast := true
 
 
 func _init(g: Node) -> void:
 	grid = g
+	_gw = grid.size.x
+	_gh = grid.size.y
+	_hh.resize(_gw * _gh)
+	_fl.resize(_gw * _gh)
+	for c: Vector2i in grid.all_cells():
+		_hh[c.y * _gw + c.x] = grid.height(c)
+		_fl[c.y * _gw + c.x] = 0 if grid.has_flag(c, "wall") else 1
 	var n := RES + 1
+	# 비탈 층: 칸 줄마다 나눠 여러 스레드로(_par) — 칸마다 (RES+1)² 높이, 평평하게 채운 칸 표시
+	var parts: Array = _par(&"_band_vh", _gh)
+	var vals: PackedFloat32Array = parts[0]
+	var flatc: PackedByteArray = parts[1]
 	for c: Vector2i in grid.all_cells():
 		if _floor(c):
-			var arr := PackedFloat32Array()
-			arr.resize(n * n)
+			var i0 := (c.y * _gw + c.x) * n * n
+			vh[c] = vals.slice(i0, i0 + n * n)
+			_max_h = maxf(_max_h, float(_hgt(c)))
+	_calm.resize(_gw * _gh)
+	for y in _gh:
+		for x in _gw:
+			var i := y * _gw + x
+			if flatc[i] == 0:
+				continue
+			var ok := true
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					var xx := x + dx
+					var yy := y + dy
+					# 맵 밖·벽 칸이 가까우면 고요하지 않다(경계 점이 벽 윗면 높이를 읽는 자리가 있다)
+					if xx < 0 or yy < 0 or xx >= _gw or yy >= _gh:
+						ok = false
+						continue
+					var j := yy * _gw + xx
+					if _fl[j] == 0 or flatc[j] == 0 or _hh[j] != _hh[i]:
+						ok = false
+			_calm[i] = 1 if ok and fast else 0
+	_build_sun_max()
+	_build_lattice()
+
+
+## 칸 줄 y0..y1의 비탈 층: [칸마다 (RES+1)² 높이(바닥 아니면 0), 평평하게 채운 칸 1]
+func _band_vh(y0: int, y1: int) -> Array:
+	var n := RES + 1
+	var vals := PackedFloat32Array()
+	vals.resize((y1 - y0) * _gw * n * n)
+	var flatc := PackedByteArray()
+	flatc.resize((y1 - y0) * _gw)
+	for y in range(y0, y1):
+		for x in _gw:
+			var c := Vector2i(x, y)
+			if not _floor(c):
+				continue
+			var o := ((y - y0) * _gw + x) * n * n
 			if _flat_around(c):
-				arr.fill(float(grid.height(c)))  # 둘레가 모두 같은 높이(바닥·벽)면 계산할 것 없이 평평
+				for m in n * n:
+					vals[o + m] = float(_hgt(c))  # 둘레가 모두 같은 높이(바닥·벽)면 계산할 것 없이 평평
+				flatc[(y - y0) * _gw + x] = 1
 			else:
 				var comp := _component(c)
 				for iz in n:
 					for ix in n:
-						arr[iz * n + ix] = _smooth_h(c, Vector2(c.x + float(ix) / RES, c.y + float(iz) / RES), comp)
-			vh[c] = arr
-			_max_h = maxf(_max_h, float(grid.height(c)))
-	_build_lattice()
+						vals[o + iz * n + ix] = _smooth_h(c, Vector2(c.x + float(ix) / RES, c.y + float(iz) / RES), comp)
+	return [vals, flatc]
+
+
+## 줄(rows)을 띠 함수 method(j0, j1) → [묶음 배열...]로 계산한다. 띠 함수는 공유 배열을 읽기만 하고 자기 몫 배열을 새로 만든다.
+## (GDScript 스레드로 나눠 보았으나 같은 객체 메서드 호출이 서로 막아 더 느렸다 — 한 줄로 돈다)
+func _par(method: StringName, rows: int) -> Array:
+	return call(method, 0, rows)
+
+
+func _hgt(c: Vector2i) -> int:
+	return _hh[c.y * _gw + c.x]
 
 
 ## 칸 c 둘레(반경 3칸)의 바닥이 모두 c와 같은 높이인가
 func _flat_around(c: Vector2i) -> bool:
-	var h: int = grid.height(c)
+	var h: int = _hgt(c)
 	for dy in range(-3, 4):
 		for dx in range(-3, 4):
 			var o := c + Vector2i(dx, dy)
-			if _floor(o) and grid.height(o) != h:
+			if _floor(o) and _hgt(o) != h:
 				return false
 	return true
 
 
 func _floor(c: Vector2i) -> bool:
-	return grid.in_bounds(c) and not grid.has_flag(c, "wall")
+	return c.x >= 0 and c.y >= 0 and c.x < _gw and c.y < _gh and _fl[c.y * _gw + c.x] == 1
 
 
 ## 걸어서 이어지는 두 칸(바닥이고 높이 차 1 이하)
 func linked(a: Vector2i, b: Vector2i) -> bool:
-	return _floor(a) and _floor(b) and absi(grid.height(a) - grid.height(b)) <= 1
+	return _floor(a) and _floor(b) and absi(_hgt(a) - _hgt(b)) <= 1
+
+
+## 칸마다 해 쪽 상자(북서로 그림자 길이 + 6칸, 남동으로 6칸) 안 바닥 칸 최고 높이. 그려진 면 높이는 둘레 칸 높이의 가중 평균이라
+## (다듬기 0.6 + 흔들기 0.27 + 비탈 층 반경 2.71 + 칸 안 간격 — 5칸 안) 상자 최고 높이를 넘지 않는다.
+## 행·열로 나눈 미끄럼 창 최댓값.
+func _build_sun_max() -> void:
+	var l := SUN.normalized()
+	var rise := l.y / Vector2(l.x, l.z).length()
+	var lo_h := 1 << 30
+	for i in _hh.size():
+		if _fl[i] == 1:
+			lo_h = mini(lo_h, _hh[i])
+	var reach := (_max_h - float(mini(lo_h, int(_max_h))) + PENUMBRA) / rise
+	var back := ceili(reach * 0.7072) + 6
+	var fwd := 6
+	var rowm := PackedInt32Array()
+	rowm.resize(_gw * _gh)
+	for y in _gh:
+		for x in _gw:
+			var m := -(1 << 30)
+			for xx in range(maxi(x - back, 0), mini(x + fwd + 1, _gw)):
+				var j := y * _gw + xx
+				if _fl[j] == 1 and _hh[j] > m:
+					m = _hh[j]
+			rowm[y * _gw + x] = m
+	_sun_max.resize(_gw * _gh)
+	for y in _gh:
+		for x in _gw:
+			var m2 := -(1 << 30)
+			for yy in range(maxi(y - back, 0), mini(y + fwd + 1, _gh)):
+				m2 = maxi(m2, rowm[yy * _gw + x])
+			_sun_max[y * _gw + x] = m2
 
 
 ## 칸 c에서 이어짐으로 닿는 칸들(c 가운데에서 SMOOTH_R + 1.2 안, 그 안으로만 이어 감) — 칸마다 한 번
@@ -124,10 +226,10 @@ func _smooth_h(c: Vector2i, p: Vector2, comp: Array) -> float:
 		if d >= reach:
 			continue
 		var w := 1.0 - d / reach
-		var dh := float(grid.height(g)) - href
+		var dh := float(_hgt(g)) - href
 		w *= w * exp(-dh * dh / (HEIGHT_SIGMA * HEIGHT_SIGMA))
 		sw += w
-		sh += w * grid.height(g)
+		sh += w * _hgt(g)
 	return sh / sw if sw > 0.0 else href
 
 
@@ -149,7 +251,7 @@ func _touch_ref(c: Vector2i, p: Vector2) -> float:
 		i += 1
 	var s := 0.0
 	for g: Vector2i in group:
-		s += grid.height(g)
+		s += _hgt(g)
 	return s / group.size()
 
 
@@ -175,11 +277,14 @@ func _idx(i: int, j: int) -> int:
 
 ## 격자 점 (i, j)에 맞닿은 바닥 칸 하나(없으면 (-1, -1)). 칸 경계 위의 점은 양쪽 칸이 맞닿는다.
 func _touch_floor(i: int, j: int) -> Vector2i:
-	var xs := [i / LR - 1, i / LR] if i % LR == 0 else [i / LR]
-	var zs := [j / LR - 1, j / LR] if j % LR == 0 else [j / LR]
-	for x: int in xs:
-		for z: int in zs:
-			if vh.has(Vector2i(x, z)):
+	# 찾는 순서: x(작은 쪽 먼저) → z(작은 쪽 먼저) — 바닥 칸 = 비탈 층이 있는 칸
+	var x1 := i / LR
+	var z1 := j / LR
+	var x0 := x1 - 1 if i % LR == 0 else x1
+	var z0 := z1 - 1 if j % LR == 0 else z1
+	for x in range(x0, x1 + 1):
+		for z in range(z0, z1 + 1):
+			if x >= 0 and z >= 0 and x < _gw and z < _gh and _fl[z * _gw + x] == 1:
 				return Vector2i(x, z)
 	return Vector2i(-1, -1)
 
@@ -188,17 +293,46 @@ func _touch_floor(i: int, j: int) -> Vector2i:
 func _build_lattice() -> void:
 	LW = grid.size.x * LR + 1
 	LH = grid.size.y * LR + 1
-	var n := LW * LH
-	_h.resize(n)
-	_valid.resize(n)
-	_valid.fill(0)
-	for j in LH:
+	var parts: Array = _par(&"_band_lattice", LH)
+	_valid = parts[0]
+	_h = parts[1]
+	_still = parts[2]
+	# 고르게 다듬기(쓰는 이웃끼리만): 절벽이 가파른 경사로 이어지고 모서리가 둥글어진다
+	for it in RELAX:
+		_h = _par(&"_band_relax", LH)[0]
+	# 가파름·오목 그늘·울퉁불퉁한 자리
+	parts = _par(&"_band_steep", LH)
+	_pos = parts[0]
+	_steep = parts[1]
+	_ao = parts[2]
+	_nrm = _par(&"_band_normals", LH)[0]
+	_build_shadows()
+
+
+## 고요한 칸의 점(다듬어도 그대로 — 다듬기·가파름·법선을 건너뛴다)
+var _still := PackedByteArray()
+
+
+## 격자 줄 j0..j1: [쓰는 점, 흔든 자리의 비탈 층 높이, 고요한 점]
+func _band_lattice(j0: int, j1: int) -> Array:
+	var m := (j1 - j0) * LW
+	var valid := PackedByteArray()
+	valid.resize(m)
+	var hh := PackedFloat32Array()
+	hh.resize(m)
+	var still := PackedByteArray()
+	still.resize(m)
+	for j in range(j0, j1):
 		for i in LW:
-			var k := _idx(i, j)
+			var k := (j - j0) * LW + i
 			var own := _touch_floor(i, j)
 			if own.x < 0:
 				continue
-			_valid[k] = 1
+			valid[k] = 1
+			if _calm[own.y * _gw + own.x] == 1:
+				hh[k] = float(_hh[own.y * _gw + own.x])
+				still[k] = 1
+				continue
 			var p := Vector2(float(i) / LR, float(j) / LR)
 			var w := Vector2(_noise(p * 1.1 + Vector2(11.0, 3.0)), _noise(p * 1.1 + Vector2(47.0, 29.0))) * 2.0 - Vector2.ONE
 			w += (Vector2(_noise(p * 3.3 + Vector2(5.0, 71.0)), _noise(p * 3.3 + Vector2(83.0, 17.0))) * 2.0 - Vector2.ONE) * 0.35
@@ -207,57 +341,94 @@ func _build_lattice() -> void:
 			if not vh.has(qc):
 				# 흔든 자리가 벽·맵 밖이면 맞닿은 바닥 칸 안의 자리로
 				q = Vector2(clampf(p.x, own.x, own.x + 1.0), clampf(p.y, own.y, own.y + 1.0))
-			_h[k] = _cell_ground(q)
-	# 고르게 다듬기(쓰는 이웃끼리만): 절벽이 가파른 경사로 이어지고 모서리가 둥글어진다
-	for it in RELAX:
-		var nh := _h.duplicate()
-		for j in LH:
-			for i in LW:
-				var k := _idx(i, j)
-				if _valid[k] == 0:
-					continue
-				var s := _h[k] * 2.0
-				var cnt := 2.0
-				for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-					var ii := i + o.x
-					var jj := j + o.y
-					if ii >= 0 and jj >= 0 and ii < LW and jj < LH and _valid[_idx(ii, jj)] == 1:
-						s += _h[_idx(ii, jj)]
-						cnt += 1.0
-				nh[k] = s / cnt
-		_h = nh
-	# 가파름·오목 그늘·울퉁불퉁한 자리
-	_pos.resize(n)
-	_steep.resize(n)
-	_ao.resize(n)
-	for j in LH:
+			hh[k] = _cell_ground(q)
+	return [valid, hh, still]
+
+
+## 다듬기 한 번(격자 줄 j0..j1): [새 높이]
+func _band_relax(j0: int, j1: int) -> Array:
+	var nh := _h.slice(j0 * LW, j1 * LW)
+	for j in range(j0, j1):
 		for i in LW:
 			var k := _idx(i, j)
+			if _valid[k] == 0 or _still[k] == 1:
+				continue
+			var s := _h[k] * 2.0
+			var cnt := 2.0
+			# 이웃 순서는 동·서·남·북(합 순서가 같아야 결과가 같다)
+			if i + 1 < LW and _valid[k + 1] == 1:
+				s += _h[k + 1]
+				cnt += 1.0
+			if i > 0 and _valid[k - 1] == 1:
+				s += _h[k - 1]
+				cnt += 1.0
+			if j + 1 < LH and _valid[k + LW] == 1:
+				s += _h[k + LW]
+				cnt += 1.0
+			if j > 0 and _valid[k - LW] == 1:
+				s += _h[k - LW]
+				cnt += 1.0
+			nh[k - j0 * LW] = s / cnt
+	return [nh]
+
+
+## 가파름·오목 그늘·울퉁불퉁한 자리(격자 줄 j0..j1): [자리, 가파름, 오목 그늘]
+func _band_steep(j0: int, j1: int) -> Array:
+	var m := (j1 - j0) * LW
+	var pos := PackedVector3Array()
+	pos.resize(m)
+	var steep := PackedFloat32Array()
+	steep.resize(m)
+	var ao := PackedFloat32Array()
+	ao.resize(m)
+	for j in range(j0, j1):
+		for i in LW:
+			var k := _idx(i, j)
+			var o := k - j0 * LW
 			var p := Vector2(float(i) / LR, float(j) / LR)
 			if _valid[k] == 0:
-				_pos[k] = Vector3(p.x, 0.0, p.y)
+				pos[o] = Vector3(p.x, 0.0, p.y)
 				continue
-			var gx := (_hv(i + 1, j, k) - _hv(i - 1, j, k)) * LR * 0.5
-			var gz := (_hv(i, j + 1, k) - _hv(i, j - 1, k)) * LR * 0.5
+			if _still[k] == 1:
+				ao[o] = 1.0
+				pos[o] = Vector3(p.x, _h[k], p.y)
+				continue
+			var hk := _h[k]
+			var he := _h[k + 1] if i + 1 < LW and _valid[k + 1] == 1 else hk
+			var hw := _h[k - 1] if i > 0 and _valid[k - 1] == 1 else hk
+			var hs := _h[k + LW] if j + 1 < LH and _valid[k + LW] == 1 else hk
+			var hn := _h[k - LW] if j > 0 and _valid[k - LW] == 1 else hk
+			var gx := (he - hw) * LR * 0.5
+			var gz := (hs - hn) * LR * 0.5
 			var st := clampf((Vector2(gx, gz).length() - 1.4) / 1.8, 0.0, 1.0)
-			_steep[k] = st
-			var lap := (_hv(i + 1, j, k) + _hv(i - 1, j, k) + _hv(i, j + 1, k) + _hv(i, j - 1, k)) * 0.25 - _h[k]
-			_ao[k] = clampf(1.0 - maxf(lap, 0.0) * AO_K * LR * 0.25, AO_MIN, 1.0)
+			steep[o] = st
+			var lap := (he + hw + hs + hn) * 0.25 - hk
+			ao[o] = clampf(1.0 - maxf(lap, 0.0) * AO_K * LR * 0.25, AO_MIN, 1.0)
 			var bump := (_noise(p * 1.8 + Vector2(3.1, 9.7)) - 0.5) * 0.7 + (_noise(p * 4.6 + Vector2(17.0, 2.0)) - 0.5) * 0.3
 			var side := Vector2(_noise(p * 2.2 + Vector2(61.0, 7.0)), _noise(p * 2.2 + Vector2(13.0, 91.0))) - Vector2(0.5, 0.5)
-			_pos[k] = Vector3(p.x + side.x * BUMP_XZ * st, _h[k] + bump * BUMP_Y * st, p.y + side.y * BUMP_XZ * st)
-	_nrm.resize(n)
-	for j in LH:
+			pos[o] = Vector3(p.x + side.x * BUMP_XZ * st, _h[k] + bump * BUMP_Y * st, p.y + side.y * BUMP_XZ * st)
+	return [pos, steep, ao]
+
+
+## 법선(격자 줄 j0..j1)
+func _band_normals(j0: int, j1: int) -> Array:
+	var nrm := PackedVector3Array()
+	nrm.resize((j1 - j0) * LW)
+	for j in range(j0, j1):
 		for i in LW:
 			var k := _idx(i, j)
-			if _valid[k] == 0:
-				_nrm[k] = Vector3.UP
+			var o := k - j0 * LW
+			if _valid[k] == 0 or _still[k] == 1:
+				nrm[o] = Vector3.UP
 				continue
-			var ax := _pv(i + 1, j, k) - _pv(i - 1, j, k)
-			var az := _pv(i, j + 1, k) - _pv(i, j - 1, k)
-			var nn := az.cross(ax).normalized()
-			_nrm[k] = nn if nn.y >= 0.0 else -nn
-	_build_shadows()
+			var pk := _pos[k]
+			var pe := _pos[k + 1] if i + 1 < LW and _valid[k + 1] == 1 else pk
+			var pw := _pos[k - 1] if i > 0 and _valid[k - 1] == 1 else pk
+			var ps := _pos[k + LW] if j + 1 < LH and _valid[k + LW] == 1 else pk
+			var pn := _pos[k - LW] if j > 0 and _valid[k - LW] == 1 else pk
+			var nn := (ps - pn).cross(pe - pw).normalized()
+			nrm[o] = nn if nn.y >= 0.0 else -nn
+	return [nrm]
 
 
 ## 이웃 점 높이(쓰지 않는 점이면 자기 높이)
@@ -307,26 +478,50 @@ static func floor_shade(n: Vector3) -> float:
 
 ## 드리운 그림자: 격자 점마다 해 쪽으로 높이를 훑어 빛줄기보다 높으면 그늘(반그림자). 높이만 보므로 한 번만.
 func _build_shadows() -> void:
-	_shadow.resize(LW * LH)
-	_shadow.fill(0.0)
 	# 짝수 점만 훑고 사이 점은 이웃 평균(그림자는 부드러워 4배 덜 훑어도 같다)
-	for j in range(0, LH, 2):
+	_shadow = _par(&"_band_shadow_even", LH)[0]
+	_shadow = _par(&"_band_shadow_fill", LH)[0]
+
+
+const AROUND8: Array[Vector2i] = [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+
+
+## 짝수 점 훑기(격자 줄 j0..j1) — 나머지 점은 0
+func _band_shadow_even(j0: int, j1: int) -> Array:
+	var sh := PackedFloat32Array()
+	sh.resize((j1 - j0) * LW)
+	for j in range(j0, j1):
+		if j % 2 != 0:
+			continue
 		for i in range(0, LW, 2):
-			if _valid[_idx(i, j)] == 1:
-				_shadow[_idx(i, j)] = _trace_shadow(i, j)
-	for j in LH:
+			var k := _idx(i, j)
+			if _valid[k] == 1:
+				# 해 쪽 둘레에 이 점보다 높은 칸이 없으면 그림자 0(훑어도 같다)
+				var cx := mini(i / LR, _gw - 1)
+				var cz := mini(j / LR, _gh - 1)
+				if float(_sun_max[cz * _gw + cx]) <= _h[k]:
+					continue
+				sh[k - j0 * LW] = _trace_shadow(i, j)
+	return [sh]
+
+
+## 사이 점 = 둘레 짝수 점 평균(격자 줄 j0..j1)
+func _band_shadow_fill(j0: int, j1: int) -> Array:
+	var sh := _shadow.slice(j0 * LW, j1 * LW)
+	for j in range(j0, j1):
 		for i in LW:
 			if (i % 2 == 0 and j % 2 == 0) or _valid[_idx(i, j)] == 0:
 				continue
 			var s := 0.0
 			var cnt := 0
-			for o: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			for o: Vector2i in AROUND8:
 				var ii := i + o.x
 				var jj := j + o.y
 				if ii % 2 == 0 and jj % 2 == 0 and ii >= 0 and jj >= 0 and ii < LW and jj < LH and _valid[_idx(ii, jj)] == 1:
 					s += _shadow[_idx(ii, jj)]
 					cnt += 1
-			_shadow[_idx(i, j)] = s / cnt if cnt > 0 else 0.0
+			sh[_idx(i, j) - j0 * LW] = s / cnt if cnt > 0 else 0.0
+	return [sh]
 
 
 func _trace_shadow(i: int, j: int) -> float:
@@ -342,8 +537,22 @@ func _trace_shadow(i: int, j: int) -> float:
 		var q := p + dir * t
 		if q.x < 0.0 or q.y < 0.0 or q.x >= grid.size.x or q.y >= grid.size.y:
 			break
-		if vh.has(Vector2i(floori(q.x), floori(q.y))):
-			var over := ground_at(q) - (y0 + t * rise)
+		var qx := floori(q.x)
+		var qz := floori(q.y)
+		if _fl[qz * _gw + qx] == 1:
+			# ground_at(q)를 그대로 풀어 씀(바닥 칸 안 — 격자 쌍선형, 안 쓰는 점은 기준 점 높이)
+			var fx := clampf(q.x * LR, 0.0, LW - 1.001)
+			var fz := clampf(q.y * LR, 0.0, LH - 1.001)
+			var ii := int(fx)
+			var jj := int(fz)
+			var u := fx - ii
+			var v := fz - jj
+			var k0 := jj * LW + ii
+			var h00 := _h[k0]
+			var h10 := _h[k0 + 1] if _valid[k0 + 1] == 1 else h00
+			var h01 := _h[k0 + LW] if _valid[k0 + LW] == 1 else h00
+			var h11 := _h[k0 + LW + 1] if _valid[k0 + LW + 1] == 1 else h00
+			var over := lerpf(lerpf(h00, h10, u), lerpf(h01, h11, u), v) - (y0 + t * rise)
 			amount = maxf(amount, clampf(over / PENUMBRA, 0.0, 1.0))
 			if amount >= 1.0:
 				break
@@ -357,17 +566,22 @@ func shadow_at(p: Vector2) -> float:
 	return _shadow[_idx(i, j)]
 
 
-## 지형 그물(바닥 + 절벽 한 그물, 점 공유 — 틈 없음): dark_at(점) → 어둠 0..1.
+## 지형 그물(바닥 + 절벽 한 그물, 점 공유 — 틈 없음)의 칸 묶음 rect 한 덩어리(map_view 덩어리). 덩어리 경계의 점은 이웃 덩어리와 같은 자리라 틈이 없다.
+## dark_corner: rect 칸 모서리 어둠((w+1) × (h+1), map_view._corner_grid) — 점마다 쌍선형.
 ## 정점 색 = (바닥/바위 음영을 가파름으로 섞음) × 드리운 그림자 × 오목 그늘 × 빛 단계. 법선은 셰이더가 바위 그림을 고르는 데 쓴다.
-func build_floor(dark_at: Callable) -> ArrayMesh:
-	var map := PackedInt32Array()
-	map.resize(LW * LH)
-	map.fill(-1)
+func build_floor(dark_corner: PackedFloat32Array, rect: Rect2i) -> ArrayMesh:
+	var map := {}  # 격자 점 → 정점 번호(덩어리 안)
 	var verts := PackedVector3Array()
 	var cols := PackedColorArray()
 	var nrms := PackedVector3Array()
 	var idx := PackedInt32Array()
-	for c: Vector2i in vh:
+	var cw := rect.size.x + 1
+	var cells: Array[Vector2i] = []
+	for cy in range(rect.position.y, rect.end.y):
+		for cx in range(rect.position.x, rect.end.x):
+			if vh.has(Vector2i(cx, cy)):
+				cells.append(Vector2i(cx, cy))
+	for c: Vector2i in cells:
 		for qj in LR:
 			for qi in LR:
 				var corner := [Vector2i(qi, qj), Vector2i(qi + 1, qj), Vector2i(qi + 1, qj + 1), Vector2i(qi, qj + 1)]
@@ -376,18 +590,25 @@ func build_floor(dark_at: Callable) -> ArrayMesh:
 					var gi := c.x * LR + o.x
 					var gj := c.y * LR + o.y
 					var k := _idx(gi, gj)
-					if map[k] < 0:
+					if not map.has(k):
 						map[k] = verts.size()
 						verts.append(_pos[k])
 						nrms.append(_nrm[k])
-						var p := Vector2(float(gi) / LR, float(gj) / LR)
+						# 모서리 어둠 쌍선형(칸 안 위치) — 덩어리 오른쪽·아래 끝 점은 마지막 칸의 끝(u = 1)
+						var fx := float(gi) / LR - rect.position.x
+						var fz := float(gj) / LR - rect.position.y
+						var ix := mini(int(fx), rect.size.x - 1)
+						var iz := mini(int(fz), rect.size.y - 1)
+						var u := fx - ix
+						var w := fz - iz
+						var dk := lerpf(lerpf(dark_corner[iz * cw + ix], dark_corner[iz * cw + ix + 1], u), lerpf(dark_corner[(iz + 1) * cw + ix], dark_corner[(iz + 1) * cw + ix + 1], u), w)
 						var st := _steep[k]
 						var sh := lerpf(floor_shade(_nrm[k]), sun_shade(_nrm[k]) * FLOOR_BASE, st)
-						var v: float = (1.0 - float(dark_at.call(p))) * sh * lerpf(1.0, SHADOW, _shadow[k]) * _ao[k]
+						var v: float = (1.0 - dk) * sh * lerpf(1.0, SHADOW, _shadow[k]) * _ao[k]
 						cols.append(Color(v, v, v))
 					vi.append(map[k])
 				idx.append_array(PackedInt32Array([vi[0], vi[1], vi[2], vi[0], vi[2], vi[3]]))
-	_add_skirts(verts, nrms, cols, idx, map)
+	_add_skirts(verts, nrms, cols, idx, map, cells)
 	var m := ArrayMesh.new()
 	if verts.is_empty():
 		return m
@@ -403,8 +624,8 @@ func build_floor(dark_at: Callable) -> ArrayMesh:
 
 ## 가장자리 치맛단: 바닥 칸이 벽·맵 밖과 맞닿은 변에서 그물 끝을 SKIRT만큼 아래로 내린 바위 띠(언덕이 벽 앞에서 끊겨 빈틈이 보이지 않게).
 ## 법선이 옆을 보므로 셰이더가 바위 그림을 입힌다.
-func _add_skirts(verts: PackedVector3Array, nrms: PackedVector3Array, cols: PackedColorArray, idx: PackedInt32Array, map: PackedInt32Array) -> void:
-	for c: Vector2i in vh:
+func _add_skirts(verts: PackedVector3Array, nrms: PackedVector3Array, cols: PackedColorArray, idx: PackedInt32Array, map: Dictionary, cells: Array[Vector2i]) -> void:
+	for c: Vector2i in cells:
 		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 			var nb := c + d
 			if vh.has(nb) or not grid.in_bounds(nb):
@@ -442,14 +663,14 @@ func cliff_edges() -> Array:
 	for c: Vector2i in vh:
 		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 			var n := c + d
-			if vh.has(n) and not linked(c, n) and grid.height(c) > grid.height(n):
+			if vh.has(n) and not linked(c, n) and _hgt(c) > _hgt(n):
 				out.append([c, n])
 	return out
 
 
 ## 높은 칸 c → 이웃 n이 절벽(둘 다 바닥, 이어지지 않음, c가 높음)
 func _is_cliff(c: Vector2i, n: Vector2i) -> bool:
-	return vh.has(c) and vh.has(n) and not linked(c, n) and grid.height(c) > grid.height(n)
+	return vh.has(c) and vh.has(n) and not linked(c, n) and _hgt(c) > _hgt(n)
 
 
 ## 매끄러운 값 잡음(0..1)
