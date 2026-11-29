@@ -383,6 +383,11 @@ func _ready() -> void:
 		var gp: PackedStringArray = args["goto"].split(",")
 		explore.move_to(selected, Vector2i(int(gp[0]), int(gp[1])))
 	_refresh()
+	if args.has("walk"):
+		# 캡처용: --walk=x,y 자유 탐험으로 그 칸(찍은 점 = 칸 안 0.3, 0.7)까지 걷기 시작(--frames로 걷는 중을 찍는다)
+		var wp: PackedStringArray = args["walk"].split(",")
+		explore.take_lead(selected)
+		explore.walk_to(selected, Vector2i(int(wp[0]), int(wp[1])), Vector2(float(wp[0]) + 0.3, float(wp[1]) + 0.7))
 	if args.has("levelup"):
 		for cid: String in str(args["levelup"]).split(","):
 			world["xp"] = 999999  # 시험용: --levelup=클래스,클래스(고른 캐릭터를 그 클래스로 레벨 업 — 멀티클래스 확인)
@@ -448,6 +453,7 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 		if world["grid"].creatures().has(c) and not views.has(c):
 			var v: Node3D = ActorView.new()
 			v.ground = map_view.ground_at
+			v.free_pos = _free_pos
 			v.setup(c, world["grid"])
 			sorted.add_child(v)
 			views[c] = v
@@ -457,6 +463,7 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	explore = Exploration.new()
 	add_child(explore)
 	explore.setup(world, party)
+	explore.live = true  # 자유 탐험(턴 없이 이어 걷기 — Exploration.advance)
 	if minimap != null:
 		minimap.grid = world["grid"]
 
@@ -502,6 +509,9 @@ func _go_camp() -> void:
 
 
 func _begin_battle() -> void:
+	if explore != null:
+		explore.stop_all()
+		explore.pos.clear()  # 전투는 칸 가운데에서(화면은 미끄러져 들어간다)
 	_apply_cam_arg()
 	exploring = false
 	if not world["turns"].in_combat:
@@ -518,6 +528,13 @@ func _begin_battle() -> void:
 
 
 ## 탐험 중 전투가 시작됐으면(발견·적대 행동) 턴제로 넘어간다.
+## 자유 탐험: 화면이 따를 연속 위치(탐험 중 live일 때만 — 전투면 null → 칸 가운데)
+func _free_pos(c: Node) -> Variant:
+	if not exploring or explore == null or not explore.live or world["turns"].in_combat:
+		return null
+	return explore.pos_of(c)
+
+
 func _check_combat() -> void:
 	if exploring and world.has("pending_travel") and not world["turns"].in_combat:
 		var pt: Dictionary = world["pending_travel"]
@@ -591,7 +608,24 @@ func _setup_pixel() -> void:
 ## 화면 점 → 칸(카메라 광선이 처음 닿는 칸 기둥)
 func _pick(screen: Vector2) -> Vector2i:
 	_apply_camera()
-	return V.pick(world["grid"], camera.project_ray_origin(screen), camera.project_ray_normal(screen))
+	var ro := camera.project_ray_origin(screen)
+	var rd := camera.project_ray_normal(screen)
+	var cell: Vector2i = V.pick(world["grid"], ro, rd)
+	# 찍은 점(칸 안 실수 좌표 — 자유 탐험에서 그 자리에 선다): 그 칸 바닥 높이 평면과 광선이 만나는 곳
+	var h := float(world["grid"].height(cell)) if world["grid"].in_bounds(cell) else 0.0
+	if map_view != null and world["grid"].in_bounds(cell):
+		h = map_view.ground_at(Vector2(cell) + Vector2(0.5, 0.5))
+	_last_point = Vector2(cell) + Vector2(0.5, 0.5)
+	if absf(rd.y) > 0.001:
+		var hit := ro + rd * ((h - ro.y) / rd.y)
+		var q := Vector2(hit.x, hit.z - 0.18)
+		if Vector2i(floori(q.x), floori(q.y)) == cell:
+			_last_point = q
+	return cell
+
+
+## 마지막으로 찍은 점(칸 좌표 실수)
+var _last_point := Vector2.ZERO
 
 
 ## 카메라 자세·직교 크기를 cam_target·cam_zoom에 맞춘다.
@@ -722,6 +756,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	router.update(Time.get_ticks_msec())
+	if exploring and dlg == null and explore != null and explore.live and not world["turns"].in_combat:
+		var was: bool = not explore.walks.is_empty()
+		explore.advance(delta)
+		_check_combat()
+		if was and explore.walks.is_empty():
+			_refresh()  # 다 걸었다 — 단축 막대·상태 줄을 새 자리로
 	if exploring and dlg == null and not args.has("shot"):
 		_tick_acc += delta
 		if _tick_acc >= TICK_SEC:
@@ -783,7 +823,15 @@ func _wasd_walk() -> void:
 		d.x -= 1
 	if Input.is_physical_key_pressed(KEY_D):
 		d.x += 1
-	if d == Vector2i.ZERO or views[selected].steps_left() > 1:
+	if d == Vector2i.ZERO:
+		return
+	if explore.live:
+		explore.take_lead(selected)
+		if explore.push_dir(selected, d):
+			follow = true
+			_clear_preview()
+		return
+	if views[selected].steps_left() > 1:
 		return
 	if explore.step_dir(selected, d):
 		follow = true
@@ -1277,6 +1325,14 @@ func _approach(cell: Vector2i) -> bool:
 				best = n
 	if best.x < 0:
 		return false
+	if explore.live:
+		# 자유 탐험: 옆 칸까지 걸어가서 도착하면 같은 행동을 다시(그때는 옆이라 바로 한다)
+		var who: Node = selected
+		explore.take_lead(selected)
+		explore.walk_to(selected, best, Vector2(-1, -1), func() -> void:
+			if selected == who and not world["turns"].in_combat and g.distance(g.cell_of(who), cell) <= 1:
+				_explore_execute(cell))
+		return false
 	explore.move_to(selected, best)
 	return g.distance(g.cell_of(selected), cell) <= 1 and not world["turns"].in_combat
 
@@ -1287,7 +1343,11 @@ func _explore_execute(cell: Vector2i) -> void:
 	_clear_preview()
 	match a.get("kind", ""):
 		"move":
-			explore.move_to(selected, cell)
+			if explore.live:
+				explore.take_lead(selected)
+				explore.walk_to(selected, cell, _last_point if Vector2i(floori(_last_point.x), floori(_last_point.y)) == cell else Vector2(-1, -1))
+			else:
+				explore.move_to(selected, cell)
 		"attack":
 			views[selected].face_toward(cell)
 			explore.hostile_action(selected, a["creature"])
@@ -1993,6 +2053,7 @@ func _refresh() -> void:
 		if is_instance_valid(m) and not views.has(m) and world["grid"].creatures().has(m):
 			var mv: Node3D = ActorView.new()
 			mv.ground = map_view.ground_at
+			mv.free_pos = _free_pos
 			mv.setup(m, world["grid"])
 			sorted.add_child(mv)
 			views[m] = mv

@@ -331,6 +331,20 @@
           "dialogue": {
             "type": "string"
           },
+          "patrol": {
+            "description": "순찰 지점 칸 목록(자유 탐험에서 차례로 돌고 지점마다 잠깐 선다 — 의심·수색이면 멈춤)",
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
           "team": {
             "enum": [
               "party",

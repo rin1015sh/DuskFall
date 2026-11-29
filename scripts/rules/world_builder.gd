@@ -52,6 +52,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.faction = info["faction"]
 		if info.has("dialogue"):
 			c.set_meta("dialogue", info["dialogue"])
+		if info.has("patrol"):
+			c.set_meta("patrol", info["patrol"])
 		grid.place(c, loaded["spawns"][sid], int(c.get_meta("cells", 1)))
 		var zs: PackedStringArray = grid.zones(loaded["spawns"][sid])
 		if not zs.is_empty():

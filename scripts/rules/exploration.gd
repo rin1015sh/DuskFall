@@ -212,13 +212,20 @@ func regroup() -> void:
 				var n := lc + Vector2i(dx, dy)
 				if maxi(absi(dx), absi(dy)) == r and grid.in_bounds(n) and not grid.blocks_movement(n) and not n in near:
 					near.append(n)
+	var taken := {}
 	for o: Node in party:
 		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.creatures().has(o):
 			continue
 		if grid.distance(grid.cell_of(o), lc) <= 2:
 			continue
 		for n: Vector2i in near:
-			if grid.creature_at(n) != null:
+			if grid.creature_at(n) != null or taken.has(n):
+				continue
+			if live:
+				# 자유 탐험: 그 자리까지 걸어온다
+				if walk_to(o, n):
+					taken[n] = true
+					break
 				continue
 			var p: Dictionary = grid.find_path(o, n, -1, party)
 			if p.is_empty():
@@ -423,6 +430,11 @@ func _walk_toward(o: Node, cell: Vector2i, n: int) -> void:
 	var grid: Node = world["grid"]
 	if o.speed() <= 0 or grid.distance(grid.cell_of(o), cell) <= 1:
 		return
+	if live:
+		# 자유 탐험: 마지막 위치까지 실제로 걸어간다(이미 걷는 중이면 그대로)
+		if not walks.has(o):
+			walk_to(o, cell, Vector2(-1, -1), Callable(), NPC_CPS)
+		return
 	var p: Dictionary = grid.find_path(o, cell, -1, [])
 	if p.is_empty():
 		return
@@ -519,3 +531,346 @@ func _request_combat(near: Node, surprised: Array, reason: String, extra: Array 
 		p.sneaking = false
 	if world.get("turns") != null and zone != "":
 		world["turns"].start_combat(zone, surprised, extra)
+
+
+# ======================================================================
+# 자유 탐험 걷기(2026-11-29 — BG3처럼 탐험은 턴 없이 이어 걷는다). 규칙은 칸 그대로:
+#   걷는 길은 칸 가운데를 잇되 모서리를 둥글게 깎은 곡선, 발이 칸 경계(두 칸 가운데의 가운데)를 넘는 순간 grid.move_creature —
+#   함정·원뿔·발견·맵 이동·대화가 실제로 그 자리에 닿았을 때 일어나고, 전투·대화가 열리면 그 자리에서 멈춘다.
+#   멈추는 자리는 찍은 점(규칙상 칸 = 그 점이 든 칸). 전투가 시작되면 모두 칸 가운데로(화면이 미끄러져 들어감).
+# live = false(테스트·시뮬레이션)면 move_to처럼 즉시 옮기는 옛 길을 그대로 쓴다. 화면은 live = true로 켜고 매 프레임 advance(delta).
+# 6초 턴 틱(지속시간·은신 다시 굴림)은 그대로(룰북 5단계 '실시간 규칙').
+# ======================================================================
+
+var live := false
+## 걷는 속도(칸/초): 파티 = 칸당 0.22초, 순찰·수색하는 적은 천천히
+const WALK_CPS := 1.0 / 0.22
+const NPC_CPS := 1.6
+const PATROL_CPS := 1.2
+## 묶인 파티원 대형 간격(리더 발자국을 따라 몇 칸 뒤)
+const FOLLOW_GAP := 1.6
+## 순찰 지점에서 쉬는 시간(초)
+const PATROL_WAIT := 1.5
+## 생물 → 연속 위치(칸 좌표 — 1칸 생물의 칸 가운데 = 칸 + 0.5). 화면(actor_view)이 이것을 따른다.
+var pos := {}
+## 생물 → 걷기 {pts, cum, cells, sw(칸을 바꿀 진행 길이), ci, s, cps, on_arrive, stall}
+var walks := {}
+## 리더 발자국(대형용, 0.25칸마다)
+var _trail := PackedVector2Array()
+var _trail_of: Node = null
+
+
+## 생물이 칸 anchor에 섰을 때의 가운데(큰 생물은 덮는 칸 가운데)
+func center_of(c: Node, anchor: Vector2i) -> Vector2:
+	return Vector2(anchor) + Vector2.ONE * float(world["grid"].size_of(c)) * 0.5
+
+
+## 화면이 따를 연속 위치(걷기 중이 아니면 칸 가운데 — live에서 멈춘 자리는 찍은 점)
+func pos_of(c: Node) -> Vector2:
+	var grid: Node = world["grid"]
+	if pos.has(c) and not in_combat():
+		var p: Vector2 = pos[c]
+		var cell: Vector2i = grid.cell_of(c)
+		var sz: int = grid.size_of(c)
+		# 걷기 밖에서 칸이 바뀌었으면(불러오기·순간이동·밀치기) 옛 자리를 버리고 새 칸 가운데로
+		if walks.has(c) or Rect2(Vector2(cell) - Vector2(0.6, 0.6), Vector2.ONE * float(sz) + Vector2(1.2, 1.2)).has_point(p):
+			return p
+		pos.erase(c)
+	return center_of(c, grid.cell_of(c))
+
+
+func is_walking(c: Node) -> bool:
+	return walks.has(c)
+
+
+## 화면에서 고른 묶인 파티원이 앞장선다(나머지가 그 발자국을 따라 걷는다 — BG3)
+func take_lead(c: Node) -> void:
+	if c in party and linked.get(c, false):
+		leader = c
+
+
+## 칸 to(찍은 점 goal — 없으면 칸 가운데)까지 걸어간다. 도착하면 on_arrive. 걸어서 못 가면 점프로 이어 간다(move_to와 같음).
+## live가 아니면 즉시 move_to. 결과: 출발했는가(또는 이미 거기).
+func walk_to(c: Node, to: Vector2i, goal := Vector2(-1, -1), on_arrive := Callable(), cps := WALK_CPS) -> bool:
+	if in_combat() or c == null or c.dead:
+		return false
+	if not live:
+		var ok: bool = move_to(c, to) > 0 or world["grid"].cell_of(c) == to
+		if ok and on_arrive.is_valid() and world["grid"].cell_of(c) == to:
+			on_arrive.call()
+		return ok
+	var grid: Node = world["grid"]
+	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != c and not o.is_hostile_to(c))
+	var p: Dictionary = {"path": []} if grid.cell_of(c) == to else grid.find_path(c, to, -1, allies)
+	if p.is_empty():
+		var land := _jump_spot(c, to, allies)
+		if land.x < 0 or not jump(c, land):
+			return false
+		pos[c] = center_of(c, land)
+		if grid.cell_of(c) == to:
+			p = {"path": []}
+		else:
+			p = grid.find_path(c, to, -1, allies)
+			if p.is_empty():
+				return false
+	var g := goal if goal.x >= 0.0 else center_of(c, to)
+	_set_walk(c, p["path"], g, on_arrive, cps)
+	return true
+
+
+## 걷기 곡선: 지금 자리 → (칸 경계 M_i → 칸 가운데 C_i를 둥글게 돌아 → M_i+1) … → 마지막 칸 안 goal
+func _set_walk(c: Node, cells: Array, goal: Vector2, on_arrive: Callable, cps: float) -> void:
+	var grid: Node = world["grid"]
+	var start := pos_of(c)
+	var prev := center_of(c, grid.cell_of(c))
+	var pts := PackedVector2Array([start])
+	var sw: Array = []  # 각 칸으로 바꾸는 점의 pts 번호
+	var ctrs: Array = []
+	for cl: Vector2i in cells:
+		ctrs.append(center_of(c, cl))
+	for i in ctrs.size():
+		var a: Vector2 = prev if i == 0 else ctrs[i - 1]
+		var m: Vector2 = (a + ctrs[i]) * 0.5
+		if i == 0:
+			pts.append(m)
+		sw.append(pts.size() - 1)
+		if i + 1 < ctrs.size():
+			var m2: Vector2 = (ctrs[i] + ctrs[i + 1]) * 0.5
+			for k in range(1, 5):
+				var t := k / 4.0
+				pts.append(m.lerp(ctrs[i], t).lerp(ctrs[i].lerp(m2, t), t))  # 칸 가운데를 둥글게(이차 베지에)
+	# 마지막 칸 안 goal(칸 밖이면 칸 안으로)
+	var last_c: Vector2i = cells[cells.size() - 1] if not cells.is_empty() else grid.cell_of(c)
+	var lo := Vector2(last_c) + Vector2(0.15, 0.15)
+	var hi := Vector2(last_c) + Vector2.ONE * float(grid.size_of(c)) - Vector2(0.15, 0.15)
+	pts.append(goal.clamp(lo, hi))
+	var cum := PackedFloat32Array([0.0])
+	for i in range(1, pts.size()):
+		cum.append(cum[i - 1] + pts[i].distance_to(pts[i - 1]))
+	var sws: Array = sw.map(func(i: int) -> float: return cum[i])
+	walks[c] = {"pts": pts, "cum": cum, "cells": cells.duplicate(), "sw": sws, "ci": 0, "s": 0.0, "cps": cps, "on_arrive": on_arrive, "stall": 0.0,
+		"at": grid.cell_of(c)}
+	pos[c] = start
+
+
+static func _point_at(w: Dictionary, s: float) -> Vector2:
+	var pts: PackedVector2Array = w["pts"]
+	var cum: PackedFloat32Array = w["cum"]
+	if s <= 0.0 or pts.size() == 1:
+		return pts[0]
+	for i in range(1, pts.size()):
+		if cum[i] >= s:
+			var seg := cum[i] - cum[i - 1]
+			return pts[i - 1].lerp(pts[i], 0.0 if seg <= 0.0 else (s - cum[i - 1]) / seg)
+	return pts[pts.size() - 1]
+
+
+## 걷기를 멈춘다(그 자리에 선다)
+func stop_walk(c: Node) -> void:
+	walks.erase(c)
+
+
+func stop_all() -> void:
+	walks.clear()
+
+
+## 매 프레임(live): 걷기 진행·대형·순찰. 전투가 시작되면 모두 칸 가운데로, 대화가 열리면 그 자리에 멈춘다.
+func advance(delta: float) -> void:
+	if not live:
+		return
+	if in_combat():
+		if not walks.is_empty() or not pos.is_empty():
+			walks.clear()
+			pos.clear()
+		return
+	if world.has("pending_dialogue") or world.has("pending_travel"):
+		walks.clear()
+		return
+	_update_trail()
+	_update_followers()
+	_update_patrols(delta)
+	for c: Node in walks.keys():
+		if walks.has(c):
+			_step_walk(c, delta)
+		if in_combat() or world.has("pending_dialogue") or world.has("pending_travel"):
+			walks.clear()
+			return
+
+
+func _step_walk(c: Node, delta: float) -> void:
+	var grid: Node = world["grid"]
+	var w: Dictionary = walks[c]
+	if c.dead or c.is_down() or not grid.creatures().has(c):
+		walks.erase(c)
+		return
+	if grid.cell_of(c) != w["at"]:
+		# 걷는 사이 다른 까닭으로 옮겨졌다(밀치기·순간이동) — 걷기를 그만둔다
+		walks.erase(c)
+		pos.erase(c)
+		return
+	var cells: Array = w["cells"]
+	var sws: Array = w["sw"]
+	var s_new: float = float(w["s"]) + float(w["cps"]) * delta
+	while int(w["ci"]) < cells.size() and float(sws[int(w["ci"])]) <= s_new:
+		var nxt: Vector2i = cells[int(w["ci"])]
+		var blocker := _blocker(c, nxt)
+		if blocker != null:
+			if blocker in party and c in party and grid.size_of(blocker) == 1 and grid.size_of(c) == 1 and not walks.has(blocker):
+				# 서 있는 파티원과는 자리를 바꿔 지나간다(좁은 통로)
+				var here: Vector2i = grid.cell_of(c)
+				grid.move_creature(blocker, here)
+				pos[blocker] = center_of(blocker, here)
+			else:
+				# 걷는 중인 상대면 잠깐 기다리고, 오래 막히면(1초) 멈춘다
+				s_new = float(sws[int(w["ci"])]) - 0.001
+				w["stall"] = float(w["stall"]) + delta
+				if float(w["stall"]) > 1.0 or not walks.has(blocker):
+					walks.erase(c)
+					pos[c] = _point_at(w, s_new)
+					return
+				break
+		w["stall"] = 0.0
+		var from: Vector2i = grid.cell_of(c)
+		c.facing = Vector2i(signi(nxt.x - from.x), signi(nxt.y - from.y))
+		grid.move_creature(c, nxt)
+		w["at"] = nxt
+		w["ci"] = int(w["ci"]) + 1
+		if in_combat() or world.has("pending_dialogue") or world.has("pending_travel") or c.dead:
+			pos[c] = _point_at(w, float(sws[int(w["ci"]) - 1]))
+			walks.erase(c)
+			return
+	var total: float = (w["cum"] as PackedFloat32Array)[(w["cum"] as PackedFloat32Array).size() - 1]
+	w["s"] = minf(s_new, total)
+	pos[c] = _point_at(w, float(w["s"]))
+	if float(w["s"]) >= total - 0.0001 and int(w["ci"]) >= cells.size():
+		walks.erase(c)
+		var cb: Callable = w["on_arrive"]
+		if cb.is_valid():
+			cb.call()
+
+
+## 칸 nxt로 들어설 때 막는 다른 생물(큰 생물은 덮을 칸 전부)
+func _blocker(c: Node, nxt: Vector2i) -> Node:
+	var grid: Node = world["grid"]
+	for fc: Vector2i in grid.footprint(nxt, grid.size_of(c)):
+		var o: Node = grid.creature_at(fc)
+		if o != null and o != c:
+			return o
+	return null
+
+
+# ---------- 방향 걷기(WASD·화면 기준) ----------
+
+## 누르고 있는 동안 매 프레임 부른다: 걷기 끝이 가까우면 dir 쪽 다음 칸을 이어 붙인다(멈추지 않고 이어 걷기).
+## 막히면 가로·세로 중 되는 쪽으로(벽을 따라 미끄러짐). 결과: 걷는 중인가.
+func push_dir(c: Node, dir: Vector2i) -> bool:
+	if not live or in_combat() or c == null or c.dead or dir == Vector2i.ZERO:
+		return false
+	var grid: Node = world["grid"]
+	var rest: Array = []
+	var end: Vector2i = grid.cell_of(c)
+	if walks.has(c):
+		var w: Dictionary = walks[c]
+		var total: float = (w["cum"] as PackedFloat32Array)[(w["cum"] as PackedFloat32Array).size() - 1]
+		if total - float(w["s"]) > 0.55:
+			return true
+		rest = (w["cells"] as Array).slice(int(w["ci"]))
+		if not rest.is_empty():
+			end = rest[rest.size() - 1]
+	var tries: Array[Vector2i] = [dir]
+	if dir.x != 0 and dir.y != 0:
+		tries.append(Vector2i(dir.x, 0))
+		tries.append(Vector2i(0, dir.y))
+	for d: Vector2i in tries:
+		var to: Vector2i = end + d
+		if not grid.in_bounds(to) or not grid.can_step_sized(end, to, grid.size_of(c), c, [c]):
+			continue
+		var o := _blocker(c, to)
+		if o != null and not (o in party):
+			continue
+		var cb: Callable = walks[c]["on_arrive"] if walks.has(c) else Callable()
+		_set_walk(c, rest + [to], center_of(c, to), cb, WALK_CPS)
+		return true
+	return walks.has(c)
+
+
+# ---------- 대형(묶인 파티원) ----------
+
+func _update_trail() -> void:
+	if leader == null or not world["grid"].creatures().has(leader):
+		return
+	if _trail_of != leader:
+		_trail_of = leader
+		_trail = PackedVector2Array([pos_of(leader)])
+	var p := pos_of(leader)
+	if _trail.is_empty() or _trail[_trail.size() - 1].distance_to(p) >= 0.25:
+		_trail.append(p)
+		if _trail.size() > 64:
+			_trail = _trail.slice(_trail.size() - 64)
+
+
+## 발자국을 거슬러 dist칸 뒤 점(발자국이 짧으면 가장 오래된 점)
+func _trail_back(dist: float) -> Vector2:
+	var p := pos_of(leader)
+	var acc := 0.0
+	for i in range(_trail.size() - 1, -1, -1):
+		var q := _trail[i]
+		var d := q.distance_to(p)
+		if acc + d >= dist:
+			return p.lerp(q, (dist - acc) / maxf(d, 0.0001))
+		acc += d
+		p = q
+	return p
+
+
+func _update_followers() -> void:
+	if leader == null or (not walks.has(leader) and _trail.size() < 2):
+		return
+	var grid: Node = world["grid"]
+	var k := 0
+	for o: Node in party:
+		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.creatures().has(o):
+			continue
+		k += 1
+		var target := _trail_back(FOLLOW_GAP * k)
+		var tc := Vector2i(floori(target.x), floori(target.y))
+		if not grid.in_bounds(tc) or grid.blocks_movement(tc):
+			continue
+		var here: Vector2 = pos_of(o)
+		if here.distance_to(target) < 0.7:
+			continue
+		if o.get_meta("follow_cell", Vector2i(-99, -99)) == tc and walks.has(o):
+			continue
+		var b := _blocker(o, tc)
+		if b != null and b != o:
+			continue
+		o.set_meta("follow_cell", tc)
+		var far := here.distance_to(target) > FOLLOW_GAP * 2.0
+		walk_to(o, tc, target, Callable(), WALK_CPS * (1.35 if far else 1.0))
+
+
+# ---------- 적 순찰·수색 ----------
+
+## 순찰(맵 생물 patrol — 지점 칸 목록을 차례로 돌고 지점마다 잠깐 선다). 의심·수색 중이면 순찰을 멈춘다.
+func _update_patrols(delta: float) -> void:
+	var grid: Node = world["grid"]
+	for o: Node in grid.creatures():
+		if o.team == "party" or o.dead or o.is_incapacitated() or not o.has_meta("patrol") or walks.has(o):
+			continue
+		var alert := false
+		for p: Node in party:
+			if String(o.awareness.get(p, {}).get("state", "")) != "":
+				alert = true
+		if alert:
+			continue
+		var wait: float = float(o.get_meta("patrol_wait", 0.0)) - delta
+		if wait > 0.0:
+			o.set_meta("patrol_wait", wait)
+			continue
+		var pts: Array = o.get_meta("patrol")
+		if pts.is_empty():
+			continue
+		var i: int = (int(o.get_meta("patrol_i", -1)) + 1) % pts.size()
+		o.set_meta("patrol_i", i)
+		o.set_meta("patrol_wait", PATROL_WAIT)
+		walk_to(o, pts[i], Vector2(-1, -1), Callable(), PATROL_CPS)

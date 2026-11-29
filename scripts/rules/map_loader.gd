@@ -67,6 +67,12 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 		for k: String in ["dialogue", "team", "monster", "faction", "light", "companion"]:
 			if s.has(k):
 				i[k] = s[k]
+		if s.has("patrol"):
+			# 순찰 지점(자유 탐험 — Exploration._update_patrols가 차례로 돈다)
+			var pts: Array = []
+			for q: Array in s["patrol"]:
+				pts.append(_cell(q))
+			i["patrol"] = pts
 		info[s["id"]] = i
 	var traps: Array = []
 	for t: Dictionary in map.get("traps", []):

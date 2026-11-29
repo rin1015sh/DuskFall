@@ -25,6 +25,11 @@ var creature: Node
 var grid: Node
 ## 그려진 바닥 높이(칸 평면 점 → 높이, map_view.ground_at). 없으면 칸 규칙 높이. 자연 지형의 비탈 위에 발을 붙인다.
 var ground: Callable
+## 자유 탐험(2026-11-29): (생물) → 연속 위치 Vector2(칸 좌표) 또는 null. 값이 있으면 칸 사이를 걷지 않고 그 자리를 그대로 따른다
+## (Exploration.pos_of — 둥근 곡선 길·찍은 자리 멈춤). null이 되면(전투 시작) 칸 가운데로 미끄러져 들어간다.
+var free_pos: Callable
+var _free := false
+var _free_move_t := 0.0
 var selected := false
 var current := false
 var sprite: Sprite3D
@@ -304,6 +309,12 @@ func _foot(cell: Vector2i) -> Vector3:
 
 func sync() -> void:
 	var cell: Vector2i = grid.cell_of(creature)
+	if cell != _cell and _free_target() != null:
+		# 자유 탐험: 칸만 기억하고 그림은 _process가 연속 위치를 따른다(한 번에 2칸 넘게면 점프 동작)
+		var dj := cell - _cell
+		if _cell.x >= 0 and maxi(absi(dj.x), absi(dj.y)) >= 2 and maxi(absi(dj.x), absi(dj.y)) <= 6 and _rig != null and _rig.anim in ["idle", "walk"]:
+			play_motion("jump")
+		_cell = cell
 	if cell != _cell:
 		var d := cell - _cell
 		# 한 번에 두 칸 넘게 옮겼으면 점프(걷기는 한 칸씩) — 인형은 도약 동작
@@ -395,12 +406,12 @@ func _place_sprite() -> void:
 		_rig.set_facing(facing)
 		if _rig.anim in ["down", "rise", "jump"]:
 			pass
-		elif not _path.is_empty():
+		elif is_moving():
 			_rig.play("walk")
 		elif _rig.anim == "walk":
 			_rig.play("idle")
 	elif _sheet:
-		var col: int = WALK_CYCLE[int(_walk_t * WALK_FPS) % WALK_CYCLE.size()] if not _path.is_empty() else 2
+		var col: int = WALK_CYCLE[int(_walk_t * WALK_FPS) % WALK_CYCLE.size()] if is_moving() else 2
 		sprite.region_rect = Rect2(Vector2(FRAME.x * col, FRAME.y * facing), Vector2(FRAME))
 	else:
 		sprite.flip_h = facing == 1
@@ -431,7 +442,50 @@ func _apply_color() -> void:
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if col.a < 0.99 else SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 
 
+## 자유 탐험 연속 위치 → 세계 발 자리(그려진 바닥 높이). 자유 탐험이 아니면 null.
+func _free_target() -> Variant:
+	if not free_pos.is_valid() or creature == null:
+		return null
+	var fp: Variant = free_pos.call(creature)
+	if fp == null:
+		return null
+	var p2: Vector2 = fp
+	var t := Vector3(p2.x, 0.0, p2.y + 0.18)
+	if ground.is_valid():
+		t.y = ground.call(Vector2(t.x, t.z))
+	else:
+		var c := Vector2i(floori(p2.x), floori(p2.y))
+		t.y = float(grid.height(c)) if grid.in_bounds(c) else 0.0
+	return t
+
+
 func _process(delta: float) -> void:
+	var ft: Variant = _free_target()
+	if ft != null:
+		var tgt: Vector3 = ft
+		var mv := Vector2(tgt.x - position.x, tgt.z - position.z)
+		if mv.length() > 0.002:
+			_free_move_t = 0.12  # 잠깐 멈칫해도 걷기 동작이 끊기지 않게
+			# 방향: 한쪽 축이 확실히 클 때만 바꾼다(대각선에서 앞뒤로 떨지 않게)
+			if absf(mv.x) > absf(mv.y) * 1.3:
+				_face(Vector2i(signi(int(signf(mv.x))), 0))
+			elif absf(mv.y) > absf(mv.x) * 1.3:
+				_face(Vector2i(0, signi(int(signf(mv.y)))))
+		else:
+			_free_move_t = maxf(0.0, _free_move_t - delta)
+		position = tgt
+		if _free_move_t > 0.0:
+			_walk_t += delta
+		_path.clear()
+		_free = true
+		_place_sprite()
+		_tilt_ground_marks()
+	elif _free:
+		# 자유 탐험이 끝났다(전투 시작): 칸 가운데로 미끄러져 들어간다
+		_free = false
+		_free_move_t = 0.0
+		_cell = grid.cell_of(creature)
+		_path = [_foot(_cell)]
 	if not _path.is_empty():
 		_walk_t += delta
 		var target: Vector3 = _path[0]
@@ -477,7 +531,7 @@ func _tilt_ground_marks() -> void:
 
 
 func is_moving() -> bool:
-	return not _path.is_empty()
+	return not _path.is_empty() or _free_move_t > 0.0
 
 
 ## 아직 걸어야 할 칸 수(WASD 걸음 간격 맞추기)

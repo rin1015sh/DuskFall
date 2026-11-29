@@ -1138,8 +1138,7 @@
     1,
     1
    ],
-   "faction": "vale_wolves"
-  },
+   "faction": "vale_wolves", "patrol": [[25, 107], [20, 102], [28, 99]]},
   {
    "id": "toll_boss",
    "cell": [
@@ -1178,8 +1177,7 @@
     -1,
     1
    ],
-   "faction": "toll_bandits"
-  },
+   "faction": "toll_bandits", "patrol": [[78, 69], [82, 66], [78, 64]]},
   {
    "id": "hollow_boss",
    "cell": [
@@ -1243,8 +1241,7 @@
     0,
     1
    ],
-   "faction": "tower_bandits"
-  },
+   "faction": "tower_bandits", "patrol": [[76, 23], [72, 19], [79, 17], [84, 25]]},
   {
    "id": "grove_spider_a",
    "cell": [
