@@ -1,0 +1,119 @@
+extends "res://tests/test_case.gd"
+## 렉 줄이기(2026-11-29) 화면 쪽: 장식 묶음이 원래 판과 같은 자리·그림 조각·색·흔들림 값을 갖는지,
+## 거울 카메라가 화면에 보이는 물만 덮는지, 인형 창이 자세가 바뀔 때만 다시 그리는지.
+
+const Kit3D := preload("res://scenes/kit/kit3d.gd")
+const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
+const PixelView := preload("res://scenes/battle/pixel_view.gd")
+const V := preload("res://scenes/battle/view3d.gd")
+const DECOR_KIT := "res://assets/pixel_decor/kit.json"
+
+
+func _holders(parent: Node3D) -> Array:
+	var dk: RefCounted = DungeonKit.open(DECOR_KIT)
+	var out: Array = []
+	var i := 0
+	for id: String in ["tuft", "flowers", "pebble", "tuft"]:
+		var vs: PackedStringArray = dk.variants(id)
+		var h: Node3D = Kit3D.make(dk, id, vs[i % vs.size()], {"flip": i % 2 == 1})
+		h.position = Vector3(2.3 + i * 3.1, 0.5 * i, 4.7 + i)
+		Kit3D.tint(h, Color(0.9, 0.8, 0.7))
+		parent.add_child(h)
+		out.append(h)
+		i += 1
+	return out
+
+
+## 묶음 인스턴스 = 원래 판(holder × 판 자세)·그림 조각·뒤집기·색·흔들림 세기
+func test_batch_keeps_sprite_data() -> void:
+	var wind := Kit3D.wind
+	Kit3D.wind = true
+	var parent: Node3D = own(Node3D.new())
+	var hs := _holders(parent)
+	var want: Array = []
+	for h: Node3D in hs:
+		var s: Sprite3D = h.get_meta("sprite")
+		var m := s.material_override as ShaderMaterial
+		want.append([h.transform * s.transform, (s.texture as AtlasTexture).region, s.flip_h, s.modulate,
+			float(m.get_shader_parameter("amp")) if m != null else 0.0])
+	var plan := Kit3D.batch_plan(hs, 16)
+	assert_eq((plan["done"] as Array).size(), hs.size(), "모두 묶임")
+	var got: Array = []
+	for g: Dictionary in plan["groups"]:
+		var fr: PackedVector4Array = g["tb"]["frames"]
+		var pa: PackedVector4Array = g["tb"]["params"]
+		var last := -INF
+		for it: Array in g["items"]:
+			assert_true(float(it[0]) >= last, "먼 것부터")
+			last = it[0]
+			var f: Vector4 = fr[int(it[2])]
+			got.append([it[1], Rect2(f.x, f.y, f.z, f.w), float(it[3]) > 0.5, it[4], pa[int(it[2])].x])
+	assert_eq(got.size(), want.size(), "인스턴스 수")
+	for w: Array in want:
+		var found := false
+		for g: Array in got:
+			if (g[0] as Transform3D).is_equal_approx(w[0]) and g[1] == w[1] and g[2] == w[2] and (g[3] as Color).is_equal_approx(w[3]) and is_equal_approx(g[4], w[4]):
+				found = true
+		assert_true(found, "판 %s 그대로" % str(w[1]))
+	Kit3D.batch(hs, parent, 16)
+	for n: Node in parent.get_children():
+		assert_true(n is MultiMeshInstance3D, "판은 지워지고 묶음만")
+	Kit3D.wind = wind
+
+
+## 물 반사 짝: 서 있는 판은 본 화면 층 + 거울 층(발 들림을 뺀 자리) 두 벌
+func test_batch_reflection_copies() -> void:
+	var parent: Node3D = own(Node3D.new())
+	var hs := _holders(parent)
+	var plan := Kit3D.batch_plan(hs, 16, [PixelView.MAIN_ONLY_LAYER, PixelView.REFL_LAYER])
+	var main := 0
+	var refl := 0
+	for g: Dictionary in plan["groups"]:
+		if int(g["layers"]) == PixelView.MAIN_ONLY_LAYER:
+			main += (g["items"] as Array).size()
+		elif int(g["layers"]) == PixelView.REFL_LAYER:
+			refl += (g["items"] as Array).size()
+	assert_eq(main, hs.size())
+	assert_eq(refl, hs.size())
+
+
+## 거울 카메라: 화면 밖 물이면 끔({}), 보이는 물이면 그 물만 덮는 작은 창(도트 배율은 화면 전체 거울과 같음)
+func test_refl_fit_covers_visible_water() -> void:
+	var pv: Node = own(PixelView.new())
+	var cam_xf := V.camera_transform(Vector3(20, 0, 20))
+	var base := PixelView.mirror_xform(cam_xf, 0.0)
+	var rs := Vector2i(400, 240)
+	var cam_h := 15.0
+	pv._refl_h = 0.0
+	pv._refl_blocks = [[Rect2(500, 500, 8, 8), 0.0, 0.0]]
+	assert_true(pv._refl_fit(base, rs, cam_h).is_empty(), "화면 밖 물 → 거울 끔")
+	pv._refl_blocks = [[Rect2(19, 19, 3, 2), 0.0, 0.0]]
+	var fit: Dictionary = pv._refl_fit(base, rs, cam_h)
+	assert_false(fit.is_empty())
+	var sz: Vector2i = fit["size"]
+	assert_true(sz.x < rs.x and sz.y < rs.y, "작은 창 %s" % sz)
+	assert_true(is_equal_approx(float(sz.y) / float(fit["cam_size"]), float(rs.y) / cam_h), "도트 배율 같음")
+	# 물 칸 네 모서리가 창 안에 든다
+	var xf: Transform3D = fit["xform"]
+	var half := Vector2(float(sz.x) / sz.y * float(fit["cam_size"]), float(fit["cam_size"])) * 0.5
+	for p: Vector3 in [Vector3(19, 0, 19), Vector3(22, 0, 19), Vector3(19, 0, 21), Vector3(22, 0, 21)]:
+		var v := p - xf.origin
+		assert_true(absf(v.dot(xf.basis.x)) <= half.x and absf(v.dot(xf.basis.y)) <= half.y, "물 모서리 %s가 창 안" % p)
+	pv._refl_blocks = []
+	var whole: Dictionary = pv._refl_fit(base, rs, cam_h)
+	assert_true((whole["size"] as Vector2i).x >= rs.x, "묶음 정보가 없으면 화면 전체")
+
+
+## 인형: 같은 박자 안에서는 자세 키가 그대로(창을 다시 그리지 않음), 박자가 넘어가면 바뀐다
+func test_doll_pose_key_changes_on_beat_only() -> void:
+	var Doll := preload("res://scenes/battle/doll_rig.gd")
+	var d: Node = Doll.new()
+	own(d)
+	d.tpl = {}
+	var walk: Dictionary = d.anims().get("walk", {})
+	var fps := float(walk.get("fps", 10.0))
+	var a: String = d._pose_key("walk", 0.01)
+	assert_eq(d._pose_key("walk", 0.5 / fps), a, "같은 박자")
+	assert_true(d._pose_key("walk", 1.2 / fps) != a, "다음 박자")
+	var i0: String = d._pose_key("idle", 0.0)
+	assert_eq(d._pose_key("idle", 0.01), i0, "서 있기(step)는 다음 키까지 그대로")

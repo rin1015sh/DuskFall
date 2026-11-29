@@ -42,6 +42,13 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
   3단계 시범 지역 ashbrook_vale(160×140, 전투 5곳 — 생성 스크립트 없이 JSON이 원본, 대화 bandit_toll, sim_battle av_* 조우).
   큰 맵 AI: SimpleAI._approach는 GridWorld.reachable_from(같은 걸음 판단, 생물 자리·칸 바뀜 번호로 기억)으로 닿지 않는 목표를 거르고,
   걸음 비용은 Combat.move와 같게(큰 생물 = 덮는 칸 중 가장 비싼 칸). find_path는 막힌 도착 칸이면 바로 빈 결과.
+- 렉 줄이기(2026-11-29, 측정 `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` — 프레임 시간·그리기 호출·노드 수·뷰포트별,
+  `--pf_parts=1` 걸음 부분별, `--pf_ui=1`·`--pf_hb=1` UI 조각별 2D 그리기): 시야 원뿔은 대상 칸만(Stealth.cone_fraction = Area.cone_at — 원뿔 전체와 같은 값),
+  라운드 끝 표면은 표면 있는 칸만(GridWorld.layer_cells), 단축 막대는 보이는 내용이 같으면 버튼을 다시 만들지 않음(설명 글은 마우스를 올릴 때 TipButton).
+  맵 소품이 아닌 움직이지 않는 장식(잔풀·꽃·둘레 나무·바위·드리운 그림자)은 map_view._batch_decor → Kit3D.batch로 16칸 덩어리·재질마다 MultiMesh 하나
+  (흔들림 셰이더를 그대로 쓰고 판마다 다르던 값은 재질 조각 표 frames·params를 INSTANCE_CUSTOM 번호로, 반투명이라 먼 것부터 — 서 있는 판은 본 화면 층 + 거울 층(발 들림 뺀 짝) 두 벌).
+  거울 카메라는 화면에 보이는 물(map_view.refl_blocks)만 덮는 창으로 좁히고 물이 없으면 끔(pixel_view._refl_fit). 행동 아이콘은 한 번 그림으로 구워 붙임(ActionIcons.bake),
+  인형 창은 자세가 바뀔 때만 다시 그림(doll_rig._pose_key — fps 박자·step), 미니맵은 보이는 것이 바뀔 때만.
 - 모든 규칙 데이터는 효과 모델로 쓴다: 훅 → 조건 → 대상·범위 → 효과 목록.
   효과 종류는 룰북 8단계 목록 안에서만 쓴다. 새 종류가 필요하면 엔진에 먼저 추가하고 `changes.md`에 기록한다.
 - 효과 모델로 표현이 안 되는 것만 데이터에 `"script": "<id>"`를 달고 `res://scripts/rules/effects/<id>.gd`에 구현한다.

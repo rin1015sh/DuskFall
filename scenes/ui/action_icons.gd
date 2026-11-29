@@ -73,7 +73,69 @@ static func spec(key: String) -> Array:
 	return ["star", FAM["common"]]
 
 
+# ---------- 구운 아이콘(렉 줄이기 2026-11-29) ----------
+# 붓획 아이콘은 선·원 수십 개라 매 프레임 그리면 아이콘 하나에 그리기 호출 ~25번(단축 막대만 600번↑).
+# 처음 한 번 작은 창(SubViewport)에 그려 그림으로 구워 두고, 그다음부터는 그림 한 장(미리 곱한 알파)을 붙인다.
+# 굽기 전·화면이 없는 실행(헤드리스)에서는 붓획을 그대로 그린다.
+static var bake := true
+static var _baked := {}  # 키 → Texture2D
+static var _pending := {}  # 키 → 기다리는 아이콘들
+static var _premult: CanvasItemMaterial
+var baking := false
+
+
+func _bake_key() -> String:
+	return "%s|%s|%dx%d" % [kind, dim, int(size.x), int(size.y)]
+
+
+func _request_bake(key: String) -> void:
+	if _pending.has(key):
+		(_pending[key] as Array).append(weakref(self))
+		return
+	_pending[key] = [weakref(self)]
+	var vp := SubViewport.new()
+	vp.transparent_bg = true
+	vp.size = Vector2i(maxi(int(size.x), 1), maxi(int(size.y), 1))
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var ic: Control = (get_script() as Script).new()
+	ic.kind = kind
+	ic.dim = dim
+	ic.baking = true
+	ic.size = size
+	vp.add_child(ic)
+	get_tree().root.add_child.call_deferred(vp)
+	var done := func() -> void:
+		var img := vp.get_texture().get_image()
+		if img != null and not img.is_empty():
+			_baked[key] = ImageTexture.create_from_image(img)
+		for w: WeakRef in _pending.get(key, []):
+			var o: Object = w.get_ref()
+			if o != null:
+				(o as CanvasItem).queue_redraw()
+		_pending.erase(key)
+		vp.queue_free()
+	# 그 창이 그려진 뒤(두 번째 프레임 끝) 그림을 가져간다
+	var st := {"wait": 2, "fn": null}
+	st["fn"] = func() -> void:
+		st["wait"] = int(st["wait"]) - 1
+		if int(st["wait"]) <= 0:
+			RenderingServer.frame_post_draw.disconnect(st["fn"])
+			done.call()
+	RenderingServer.frame_post_draw.connect(st["fn"])
+
+
 func _draw() -> void:
+	if bake and not baking and size.x >= 1.0 and DisplayServer.get_name() != "headless" and is_inside_tree():
+		var key := _bake_key()
+		if _baked.has(key):
+			if _premult == null:
+				_premult = CanvasItemMaterial.new()
+				_premult.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
+			material = _premult
+			draw_texture(_baked[key], Vector2.ZERO)
+			return
+		_request_bake(key)
+	material = null
 	var sp := spec(kind)
 	_c = size / 2.0
 	_k = minf(size.x, size.y) / 40.0

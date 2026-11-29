@@ -37,6 +37,24 @@ func _initialize() -> void:
 	_scene = load("res://scenes/battle/battle_scene.tscn").instantiate()
 	root.add_child(_scene)
 	print("로딩 %d ms" % (Time.get_ticks_msec() - t0))
+	# 노드 처리 시간(스크립트 _process 전체): 맨 먼저 도는 노드와 맨 나중 도는 노드 사이
+	_first = Marker.new()
+	_first.process_priority = -100000
+	_last = Marker.new()
+	_last.process_priority = 100000
+	root.add_child(_first)
+	root.add_child(_last)
+
+
+class Marker extends Node:
+	var t := 0
+	func _process(_d: float) -> void:
+		t = Time.get_ticks_usec()
+
+
+var _first: Marker
+var _last: Marker
+var _span: PackedFloat64Array = []
 
 
 func _process(_delta: float) -> bool:
@@ -49,6 +67,7 @@ func _process(_delta: float) -> bool:
 	if _n > _warm and _n <= _warm + _frames:
 		_ft.append((now - _t_last) / 1000.0)
 		_proc.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+		_span.append((_last.t - _first.t) / 1000.0)
 		_draw.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 		_obj.append(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
 		_prim.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
@@ -59,12 +78,23 @@ func _process(_delta: float) -> bool:
 			var key := _vp_name(vp)
 			_vp_cpu[key] = float(_vp_cpu.get(key, 0.0)) + RenderingServer.viewport_get_measured_render_time_cpu(rid)
 			_vp_gpu[key] = float(_vp_gpu.get(key, 0.0)) + RenderingServer.viewport_get_measured_render_time_gpu(rid)
+			if _n == _warm + 1:
+				var dc3 := RenderingServer.viewport_get_render_info(rid, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+				var ob3 := RenderingServer.viewport_get_render_info(rid, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME)
+				var dc2 := RenderingServer.viewport_get_render_info(rid, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_CANVAS, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+				print("  뷰포트 %-36s 3D 그리기 %d(물체 %d)  2D 그리기 %d" % [key, dc3, ob3, dc2])
 		if _walk and _n % 40 == 0:
 			_step_walk()
 	_t_last = now
 	if _n == _warm + _frames and "--pf_parts=1" in OS.get_cmdline_user_args():
 		_time_parts()
 	if _n > _warm + _frames:
+		if "--pf_hb=1" in OS.get_cmdline_user_args():
+			if hb_probe():
+				return false
+		if "--pf_ui=1" in OS.get_cmdline_user_args():
+			if _ui_step():
+				return false
 		_report()
 		return true
 	return false
@@ -109,7 +139,7 @@ static func _stats(a: PackedFloat64Array) -> String:
 
 func _report() -> void:
 	print("프레임 시간 ms   ", _stats(_ft))
-	print("스크립트 처리 ms ", _stats(_proc))
+	print("노드 _process ms  ", _stats(_span))
 	print("그리기 호출      ", _stats(_draw))
 	print("물체             ", _stats(_obj))
 	print("삼각형           ", _stats(_prim))
@@ -247,3 +277,99 @@ func _time_parts() -> void:
 			(parts[k] as Callable).call()
 			acc[k] = float(acc.get(k, 0.0)) + (Time.get_ticks_usec() - t0) / 5000.0
 	print("  걸음 뒤: ", acc)
+
+
+## --pf_ui=1: 화면 UI 조각을 하나씩 숨겨 2D 그리기 호출이 얼마나 주는지(맨 위 Control·CanvasLayer 자식마다)
+var _ui_list: Array = []
+var _ui_i := -1
+var _ui_base := -1
+
+
+func _ui_dc() -> int:
+	return RenderingServer.viewport_get_render_info(root.get_viewport_rid(), RenderingServer.VIEWPORT_RENDER_INFO_TYPE_CANVAS, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+
+
+func _ui_step() -> bool:
+	if _ui_i == -1:
+		# 깊이 4까지의 Control(화면 UI 조각)
+		var st: Array = [[_scene, 0]]
+		while not st.is_empty():
+			var e: Array = st.pop_back()
+			var n: Node = e[0]
+			for c: Node in n.get_children():
+				var dep: int = e[1]
+				if c is Control and (c as Control).visible and not (c is SubViewportContainer):
+					dep += 1
+					_ui_list.append(c)
+				if dep < 4 and (c is Control or c is CanvasLayer or c == _scene or c is Node and not (c is Node3D) and not (c is Viewport)):
+					st.append([c, dep])
+		_ui_base = _ui_dc()
+		print("UI 2D 그리기 전체 %d — 숨겼을 때 줄어드는 수:" % _ui_base)
+		_ui_i = 0
+		_frames_wait = 2
+		if not _ui_list.is_empty():
+			(_ui_list[0] as CanvasItem).visible = false
+		return true
+	_frames_wait -= 1
+	if _frames_wait > 0:
+		return true
+	var c: CanvasItem = _ui_list[_ui_i]
+	var d := _ui_base - _ui_dc()
+	if d > 10:
+		print("  %4d  %s (%s) <%s>" % [d, c.name, c.get_class(), c.get_parent().name])
+	c.visible = true
+	_ui_i += 1
+	if _ui_i >= _ui_list.size():
+		return false
+	(_ui_list[_ui_i] as CanvasItem).visible = false
+	_frames_wait = 2
+	return true
+
+
+var _frames_wait := 0
+
+
+## --pf_hb=1: 단축 막대 칸 안 요소 종류별로 숨겨 2D 그리기 호출 비교
+var _hb_step := -1
+var _hb_kinds := ["Label", "ActionIcons", "TextureRect", "Glyph", "CostDot", "Button"]
+func hb_probe() -> bool:
+	var hb: Node = _scene.get("hotbar")
+	if _hb_step == -1:
+		_ui_base = _ui_dc()
+		print("단축 막대 포함 2D 그리기 %d" % _ui_base)
+		_hb_step = 0
+		_frames_wait = 0
+	if _frames_wait > 0:
+		_frames_wait -= 1
+		return true
+	if _hb_step > 0:
+		print("  %-12s 숨기면 −%d" % [_hb_kinds[_hb_step - 1], _ui_base - _ui_dc()])
+		_hb_set(hb, _hb_kinds[_hb_step - 1], true)
+	if _hb_step >= _hb_kinds.size():
+		return false
+	_hb_set(hb, _hb_kinds[_hb_step], false)
+	_hb_step += 1
+	_frames_wait = 2
+	return true
+
+
+func _hb_set(n: Node, kind: String, vis: bool) -> void:
+	for c: Node in n.get_children():
+		var cls: String = c.get_class()
+		var sc: Script = c.get_script()
+		var sname := ""
+		if sc != null:
+			sname = sc.resource_path.get_file().get_basename()
+			if sc.get_global_name() != "":
+				sname = sc.get_global_name()
+		var match_kind := cls == kind
+		if kind == "ActionIcons":
+			match_kind = sc != null and sc.resource_path.contains("action_icons")
+		elif kind == "Glyph" or kind == "CostDot":
+			match_kind = sc != null and cls == "Control" and not sc.resource_path.contains("action_icons") and ((c as Control).size.x < 12) == (kind == "CostDot")
+		if kind == "Button" and c is Button:
+			(c as Button).flat = not vis
+		elif match_kind and c is CanvasItem:
+			(c as CanvasItem).self_modulate.a = 1.0 if vis else 0.0
+			(c as CanvasItem).visible = vis
+		_hb_set(c, kind, vis)

@@ -272,3 +272,197 @@ static func tint(holder: Node3D, col: Color) -> void:
 	var s: Variant = holder.get_meta("sprite", null)
 	if s is SpriteBase3D:
 		(s as SpriteBase3D).modulate = col
+
+
+# ======================================================================
+# 작은 장식 묶어 그리기(렉 줄이기 2026-11-29): 잔풀·꽃·돌멩이·낙엽 판 수만 개를 덩어리마다 MultiMesh 하나로.
+# 그림·흔들림은 원래 판과 같다 — 흔들림 셰이더를 그대로 쓰되, 판마다 다르던 값(그림 조각·뒤집기·세기·잎 방식)은
+# 재질의 조각 표(frames·params)에서 번호로 찾는다(INSTANCE_CUSTOM.x = 번호, .y = 뒤집기). 판 색(빛 단계)은 인스턴스 색.
+# 반투명이라 덩어리 안 순서는 카메라에서 먼 것부터(카메라는 돌지 않는다).
+# ======================================================================
+
+const BATCH_TABLE := 64
+static var _batch_shaders := {}
+## 묶지 않는 것: 사다리(맵 장치)·빛 내는 물건(재질이 따로)
+const BATCH_SKIP := {"ladder": true}
+
+
+## 묶음 셰이더: kind = "prepass"(흔들림, 불투명 부분 깊이 — 외곽선 붙음) | "never"(흔들림, 반투명 패스) | "cast"(드리운 그림자)
+static func _batch_shader(kind: String) -> Shader:
+	if _batch_shaders.has(kind):
+		return _batch_shaders[kind]
+	var expand := """
+	int fi = int(INSTANCE_CUSTOM.x + 0.5);
+	vec4 fr_b = frames[fi];
+	float fl_b = INSTANCE_CUSTOM.y;
+	VERTEX.xy *= fr_b.zw * pixel_size;
+	UV = (fr_b.xy + vec2(fl_b > 0.5 ? 1.0 - UV.x : UV.x, UV.y) * fr_b.zw) / sheet_px;"""
+	var tbl := "uniform vec4 frames[%d];\nuniform vec4 params[%d];\nuniform float pixel_size = 0.03125;\n" % [BATCH_TABLE, BATCH_TABLE]
+	var code: String
+	if kind == "cast":
+		code = CAST_SHADER.code.replace("uniform float strength = 0.3;", "uniform float strength = 0.3;\nuniform vec2 sheet_px = vec2(1.0);\n" + tbl)
+		code = code.replace("void fragment() {", "void vertex() {" + expand + "\n}\n\nvoid fragment() {")
+	else:
+		code = SWAY_SHADER.code
+		if kind == "never":
+			code = code.replace("depth_prepass_alpha", "depth_draw_never")
+		code = code.replace("uniform float amp = 0.03;", "varying flat float amp;")
+		code = code.replace("uniform float leaf = 0.0;", "varying flat float leaf;")
+		code = code.replace("uniform vec4 frame_rect = vec4(0.0, 0.0, 1.0, 1.0);", "varying flat vec4 frame_rect;")
+		code = code.replace("uniform float clump_px = 22.0;", "varying flat float clump_px;")
+		code = code.replace("uniform bool flip_x = false;", "varying flat float flip_f;\n" + tbl)
+		code = code.replace("flip_x", "(flip_f > 0.5)")
+		code = code.replace("void vertex() {", "void vertex() {" + expand + """
+	frame_rect = fr_b;
+	flip_f = fl_b;
+	amp = params[fi].x;
+	leaf = params[fi].y;
+	clump_px = params[fi].z;""")
+	var sh := Shader.new()
+	sh.code = code
+	_batch_shaders[kind] = sh
+	return sh
+
+
+## 판 하나를 묶음 재료로: {tkey, kind, amp, leaf, clump, strength} 또는 {}(묶을 수 없음)
+static func _batch_info(s: Sprite3D) -> Dictionary:
+	var tex := s.texture as AtlasTexture
+	if tex == null or tex.atlas == null or tex.margin != Rect2() or s.billboard != BaseMaterial3D.BILLBOARD_DISABLED:
+		return {}
+	var m := s.material_override as ShaderMaterial
+	var out := {"kind": "never", "amp": 0.0, "leaf": 0.0, "clump": 22.0, "strength": 0.0}
+	if m != null:
+		if m.shader == CAST_SHADER:
+			out["kind"] = "cast"
+			out["strength"] = float(m.get_shader_parameter("strength"))
+		elif m.shader == SWAY_SHADER or m.shader == _sway_shader_nodepth:
+			out["kind"] = "prepass" if m.shader == SWAY_SHADER else "never"
+			out["amp"] = float(m.get_shader_parameter("amp"))
+			out["leaf"] = float(m.get_shader_parameter("leaf"))
+			if float(out["leaf"]) > 0.0:
+				out["clump"] = float(m.get_shader_parameter("clump_px"))
+		else:
+			return {}
+	elif s.alpha_cut != SpriteBase3D.ALPHA_CUT_DISABLED:
+		return {}  # 재질 없는 불투명 잘라 내기 판은 표준 재질 그대로(드묾)
+	out["tkey"] = "%d|%s|%d|%.5f|%.3f" % [tex.atlas.get_rid().get_id(), out["kind"], s.render_priority, s.pixel_size, float(out["strength"])]
+	return out
+
+
+## holders(Kit3D.make 결과, parent 바로 아래 — 판 Sprite와 드리운 그림자 CastShadow만 든 것)를 chunk칸 덩어리마다
+## MultiMeshInstance3D로 바꾼다. 묶은 노드는 지운다. 돌려줌: 묶은 holder 수(묶을 수 없는 것은 그대로).
+## split_layers = [본 화면만 층, 거울만 층]이면 서 있는 판은 두 벌(거울 짝은 발 들림 foot_lift를 뺀 자리 — map_view._build_refl_doubles와 같음),
+## 드리운 그림자는 한 벌(두 카메라 다).
+static func batch(holders: Array, parent: Node3D, chunk: int = 8, split_layers: Array = []) -> int:
+	var plan := batch_plan(holders, chunk, split_layers)
+	for h: Node3D in plan["done"]:
+		h.get_parent().remove_child(h)
+		h.free()
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE
+	for g: Dictionary in plan["groups"]:
+		var items: Array = g["items"]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.mesh = q
+		mm.instance_count = items.size()
+		for i in items.size():
+			var it: Array = items[i]
+			mm.set_instance_transform(i, it[1])
+			mm.set_instance_color(i, it[4])
+			mm.set_instance_custom_data(i, Color(float(it[2]), float(it[3]), 0.0, 0.0))
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "DecorBatch"
+		mi.multimesh = mm
+		mi.material_override = g["tb"]["mat"]
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.custom_aabb = (g["aabb"] as AABB).grow(0.25)
+		mi.layers = int(g["layers"])
+		parent.add_child(mi)
+	return (plan["done"] as Array).size()
+
+
+## 묶음 계획(노드는 건드리지 않음 — 테스트가 본다): {done: 묶을 holder들, groups: [{tb: {mat, frames, params}, items: [[깊이, xform, 조각 번호, 뒤집기, 색]] (먼 것부터), aabb, layers}]}
+static func batch_plan(holders: Array, chunk: int = 8, split_layers: Array = []) -> Dictionary:
+	var groups := {}  # 키 → {tb, items: [[깊이, xform, idx, flip, color]], aabb}
+	var tables := {}  # 재질 키 → {mat, keys, frames, params}
+	var cos_p := cos(V.PITCH)
+	var sin_p := V.SIN_P
+	var done_list: Array = []
+	for h: Node3D in holders:
+		var parts: Array = []
+		var ok := h.get_child_count() > 0
+		for ch: Node in h.get_children():
+			var info: Dictionary = _batch_info(ch as Sprite3D) if ch is Sprite3D and (ch.name == "Sprite" or ch.name == "CastShadow") else {}
+			if info.is_empty() or not (ch as Sprite3D).visible:
+				ok = false
+				break
+			parts.append([ch, info])
+		if not ok:
+			continue
+		for pr: Array in parts:
+			var s: Sprite3D = pr[0]
+			var info: Dictionary = pr[1]
+			var tex := s.texture as AtlasTexture
+			var tkey: String = info["tkey"]
+			while tables.has(tkey) and (tables[tkey]["keys"] as Dictionary).size() >= BATCH_TABLE and not (tables[tkey]["keys"] as Dictionary).has(_frame_key(tex.region, info)):
+				tkey += "+"
+			if not tables.has(tkey):
+				var mat := ShaderMaterial.new()
+				mat.shader = _batch_shader(info["kind"])
+				mat.render_priority = (s.material_override as ShaderMaterial).render_priority if s.material_override != null else s.render_priority
+				mat.set_shader_parameter("texture_albedo", tex.atlas)
+				mat.set_shader_parameter("sheet_px", tex.atlas.get_size())
+				mat.set_shader_parameter("pixel_size", s.pixel_size)
+				if info["kind"] == "cast":
+					mat.set_shader_parameter("strength", info["strength"])
+				tables[tkey] = {"mat": mat, "keys": {}, "frames": [], "params": []}
+			var tb: Dictionary = tables[tkey]
+			var r := tex.region
+			var fkey := _frame_key(r, info)
+			if not (tb["keys"] as Dictionary).has(fkey):
+				tb["keys"][fkey] = (tb["frames"] as Array).size()
+				(tb["frames"] as Array).append(Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
+				(tb["params"] as Array).append(Vector4(info["amp"], info["leaf"], info["clump"], 0.0))
+			var ck := Vector2i(floori(h.position.x / chunk), floori(h.position.z / chunk))
+			var copies: Array = [[1, h.transform * s.transform]]
+			if not split_layers.is_empty() and s.name == "Sprite":
+				var lift: Vector3 = s.get_meta("foot_lift", Vector3.ZERO)
+				var st := s.transform
+				st.origin -= lift
+				copies = [[int(split_layers[0]), h.transform * s.transform], [int(split_layers[1]), h.transform * st]]
+			for cp: Array in copies:
+				var xf: Transform3D = cp[1]
+				var gkey := "%s#%s#%d" % [tkey, ck, cp[0]]
+				if not groups.has(gkey):
+					groups[gkey] = {"tb": tb, "items": [], "aabb": AABB(xf.origin, Vector3.ZERO), "layers": cp[0]}
+				var g: Dictionary = groups[gkey]
+				g["items"].append([xf.origin.y * sin_p + xf.origin.z * cos_p, xf, int(tb["keys"][fkey]), 1.0 if s.flip_h else 0.0, s.modulate])
+				var half := Vector3(r.size.x, r.size.y, 0.0) * s.pixel_size * 0.5
+				var ab: AABB = g["aabb"]
+				for cx: float in [-1.0, 1.0]:
+					for cy: float in [-1.0, 1.0]:
+						ab = ab.expand(xf * Vector3(half.x * cx, half.y * cy, 0.0))
+				g["aabb"] = ab
+		done_list.append(h)
+	for tb: Dictionary in tables.values():
+		var fr := PackedVector4Array(tb["frames"])
+		var pa := PackedVector4Array(tb["params"])
+		fr.resize(BATCH_TABLE)
+		pa.resize(BATCH_TABLE)
+		(tb["mat"] as ShaderMaterial).set_shader_parameter("frames", fr)
+		(tb["mat"] as ShaderMaterial).set_shader_parameter("params", pa)
+		tb["frames"] = fr
+		tb["params"] = pa
+	var out: Array = []
+	for gkey: String in groups:
+		var g: Dictionary = groups[gkey]
+		(g["items"] as Array).sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])  # 먼 것(깊이 작음)부터
+		out.append(g)
+	return {"done": done_list, "groups": out}
+
+
+static func _frame_key(r: Rect2, info: Dictionary) -> String:
+	return "%s|%.5f|%.2f|%.3f" % [r, float(info["amp"]), float(info["leaf"]), float(info["clump"])]

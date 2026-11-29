@@ -212,9 +212,10 @@ func _add_reflection() -> void:
 
 
 ## 물 반사 켜기: on(반사 표면 있음)·거울 높이 h·물 셰이더 재질들(map_view의 floors_overlay)
-func set_reflection(on: bool, h: float, mats: Array) -> void:
+func set_reflection(on: bool, h: float, mats: Array, blocks: Array = []) -> void:
 	_refl_on = on and rvp != null
 	_refl_h = h
+	_refl_blocks = blocks
 	_water_mats.clear()
 	for m: Variant in mats:
 		if m is ShaderMaterial:
@@ -224,6 +225,55 @@ func set_reflection(on: bool, h: float, mats: Array) -> void:
 				(m as ShaderMaterial).set_shader_parameter("refl_tex", rvp.get_texture())
 	if rvp != null:
 		rvp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if _refl_on else SubViewport.UPDATE_DISABLED
+
+
+var _refl_blocks: Array = []
+## 거울 그림 크기를 이 도트 배수로 올려 잡는다(화면을 움직일 때마다 그림 버퍼를 새로 만들지 않게)
+const REFL_QUANT := 16
+
+
+## 거울 카메라를 화면에 보이는 물(반사 칸 묶음)만 덮게 좁힌다 — 물 셰이더는 거울 카메라 행렬로 찾으니 그림은 같고,
+## 물 밖 소품은 그리지 않는다(렉 줄이기 2026-11-29). 도트 격자는 화면 전체 거울과 같은 자리(가운데 기준 1도트 단위).
+## 돌려줌: {} = 화면에 물 없음(거울 끔) | {size, cam_size, xform}. blocks가 비면 화면 전체.
+func _refl_fit(base: Transform3D, rs: Vector2i, cam_h: float) -> Dictionary:
+	var dpu := float(rs.y) / cam_h  # 1유닛 = 거울 몇 도트
+	var hw := float(rs.x) / dpu * 0.5
+	var hh := cam_h * 0.5
+	var lo := Vector2(-hw, -hh)
+	var hi := Vector2(hw, hh)
+	if not _refl_blocks.is_empty():
+		var bx := base.basis.x
+		var by := base.basis.y
+		var any := false
+		var mn := Vector2(INF, INF)
+		var mx := Vector2(-INF, -INF)
+		for b: Array in _refl_blocks:
+			var r: Rect2 = b[0]
+			for y: float in [2.0 * _refl_h - float(b[1]), 2.0 * _refl_h - float(b[2])]:  # 물 셰이더가 찾는 자리 = 물 높이를 거울에 뒤집은 점
+				for cx: float in [r.position.x, r.end.x]:
+					for cz: float in [r.position.y, r.end.y]:
+						var v := Vector3(cx, y, cz) - base.origin
+						var q := Vector2(v.dot(bx), v.dot(by))
+						mn = mn.min(q)
+						mx = mx.max(q)
+			any = true
+		if not any:
+			return {}
+		mn -= Vector2(0.5, 0.5)  # 물결 흔들림 여유
+		mx += Vector2(0.5, 0.5)
+		lo = lo.max(mn)
+		hi = hi.min(mx)
+		if hi.x <= lo.x or hi.y <= lo.y:
+			return {}
+	var x0 := floorf(lo.x * dpu)
+	var y0 := floorf(lo.y * dpu)
+	var nx := int(ceilf(hi.x * dpu) - x0)
+	var ny := int(ceilf(hi.y * dpu) - y0)
+	nx = mini(nx + posmod(-nx, REFL_QUANT), rs.x + REFL_QUANT)
+	ny = mini(ny + posmod(-ny, REFL_QUANT), rs.y + REFL_QUANT)
+	var c := Vector2(x0 + nx * 0.5, y0 + ny * 0.5) / dpu
+	return {"size": Vector2i(maxi(nx, 1), maxi(ny, 1)), "cam_size": float(ny) / dpu,
+		"xform": Transform3D(base.basis, base.origin + base.basis.x * c.x + base.basis.y * c.y)}
 
 
 ## 도트 카메라 자세를 높이 h 거울에 뒤집은 자세(위치는 거울상, 보는 방향은 위로 — 오른손 좌표 그대로)
@@ -325,16 +375,26 @@ func sync() -> void:
 	if _refl_on:
 		# 거울 그림은 그림 도트 해상도(버퍼의 1/blk) — 물결로 흔들리니 충분하다
 		var rs := Vector2i(maxi(lo.x / blk, 1), maxi(lo.y / blk, 1))
-		if rvp.size != rs:
-			rvp.size = rs
-		rcam.transform = mirror_xform(cam.transform, _refl_h)
-		rcam.size = cam.size
+		var base := mirror_xform(cam.transform, _refl_h)
+		var fit := _refl_fit(base, rs, cam.size)
+		rvp.render_target_update_mode = SubViewport.UPDATE_DISABLED if fit.is_empty() else SubViewport.UPDATE_ALWAYS
+		if fit.is_empty():
+			_sync_tail(blk)
+			return
+		if rvp.size != fit["size"]:
+			rvp.size = fit["size"]
+		rcam.transform = fit["xform"]
+		rcam.size = fit["cam_size"]
 		rcam.near = cam.near
 		rcam.far = cam.far
 		var vpm := Projection(rcam.get_camera_projection()) * Projection(rcam.transform.affine_inverse())
 		for m in _water_mats:
 			m.set_shader_parameter("refl_mat", vpm)
 			m.set_shader_parameter("refl_h", _refl_h)
+	_sync_tail(blk)
+
+
+func _sync_tail(blk: int) -> void:
 	if _line != null:
 		_line.set_shader_parameter("ss", float(ss * blk))  # 외곽선 두께 = 그림 1도트
 		_line.set_shader_parameter("depth_range", cam.far - cam.near)

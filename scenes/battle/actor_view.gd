@@ -151,6 +151,7 @@ func _setup_cutout(c: Node) -> void:
 		_rig = Doll.new()
 		_cut_vp.disable_3d = false
 		_cut_vp.own_world_3d = true
+		_cut_vp.render_target_update_mode = SubViewport.UPDATE_ONCE  # 자세가 바뀔 때만 다시 그린다(doll_rig.pose)
 		_cut_vp.msaa_3d = Viewport.MSAA_DISABLED
 	else:
 		_rig = Rig.new()

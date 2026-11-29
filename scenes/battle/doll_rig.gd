@@ -118,6 +118,7 @@ func _build() -> void:
 	for ch in get_children():
 		ch.queue_free()
 	j.clear()
+	_pose_sig = ""
 	var k := _k()
 	# 카메라: 남쪽 위 PITCH°에서 내려다보는 직교, 창 1화소 = 세계 1단위. 발(원점)이 창 아래 foot_px 자리에 오게.
 	# 몸은 배율 k(크기 — 작은 생물·큰 생물)를 받은 노드 아래, 카메라는 배율 밖.
@@ -736,7 +737,43 @@ func has_anim(name: String) -> bool:
 
 
 ## 관절 자세를 정한다: 키 사이를 부드럽게 잇되 fps 박자로 끊어(도트 장면처럼 또박또박), interp step이면 다음 키까지 그대로.
+## 자세가 지난번과 같으면 관절을 건드리지 않고, 다르면 인형 창을 한 번 다시 그리게 한다(렉 줄이기 2026-11-29 —
+## 동작은 fps 박자·step으로 끊기니 창을 매 프레임 그릴 필요가 없다).
+var _pose_sig := ""
+
+
+func _pose_key(name: String, t: float) -> String:
+	var two: bool = j.has("weapon_r") and j["weapon_r"].has_meta("grip2")
+	var nm := name + "_2h" if two and anims().has(name + "_2h") else name
+	if not anims().has(nm):
+		nm = name if anims().has(name) else "idle"
+	var a: Dictionary = anims().get(nm, {})
+	var length := float(a.get("length", 1.0))
+	var tt := fmod(t, length) if bool(a.get("loop", true)) else minf(t, length)
+	var fps := float(a.get("fps", 0.0))
+	var q := ""
+	if fps > 0.0 and tt < length:
+		q = str(int(floorf(tt * fps + 0.0001)))
+	elif str(a.get("interp", "")) == "step":
+		var n := 0
+		for id: String in a.get("keys", {}):
+			for kf: Array in a["keys"][id]:
+				if float(kf[0]) <= tt:
+					n += 1
+		q = "s%d" % n
+	else:
+		q = str(tt)
+	return "%s|%s|%s|%.4f|%d" % [nm, q, str(t >= length), _yaw(name, t), facing]
+
+
 func pose(name: String, t: float) -> void:
+	var sig := _pose_key(name, t)
+	if sig == _pose_sig:
+		return
+	_pose_sig = sig
+	var vp := get_viewport()
+	if vp is SubViewport and (vp as SubViewport).render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+		(vp as SubViewport).render_target_update_mode = SubViewport.UPDATE_ONCE
 	for n: Node3D in j.values():
 		if n.has_meta("rest"):
 			n.rotation = n.get_meta("rest")  # 무기 쥔 각(키가 있으면 아래에서 덮어씀)

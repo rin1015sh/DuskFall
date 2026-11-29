@@ -39,13 +39,15 @@
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등) |
 | 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` |
 | 로딩·갱신 시간 | `godot --headless --path . -s res://tools/perf_map.gd -- --base=<맵 id>` |
+| 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별) |
 | 실제 화면 | `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30` |
 
 밸런스 목표: 단순 AI 시뮬레이션 승률 80%↑(플레이어는 접근로를 고르니 더 잘한다). 같은 AI 기준: 예시 전투 1 100%, hill_path 50%.
 
 ## 4. 성능 예산 (2026-11-29, 이 컨테이너 CPU)
 
-- 160×140 지역 로딩 12.8초 — 자연 지형 계산이 가장 큼(5.3초). 목표는 10초 아래(결정 기다림 — ROADMAP).
+- 160×140 지역 로딩 13.3초 — 자연 지형 계산이 가장 큼(5.4초). 목표는 10초 아래(결정 기다림 — ROADMAP).
+- 프레임마다 그리기 호출 ~570(아이패드 WebGL은 수백이 한계). 장식은 노드로 만들어도 맵 소품이 아니면 _batch_decor가 묶는다 — 새 장식 빌더도 sorted에 Kit3D.make 판(판 Sprite + CastShadow만)으로 넣으면 저절로 묶인다.
 - 플레이 중 갱신은 바뀐 칸만: 0.1 / 6 / 40 ms(바뀐 것 없음 / 표면 / 빛).
 - 칸 데이터는 GridWorld set_*·place_object·remove_object로만 바꾼다(바뀐 칸 기록 — 직접 고치면 화면이 모른다).
 

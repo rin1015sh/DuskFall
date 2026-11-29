@@ -16,8 +16,26 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func _process(_d: float) -> void:
-	queue_redraw()
+## 보이는 것이 바뀔 때만 다시 그린다(가운데 칸·생물 자리·지형/빛·쓰러짐) + 안전하게 0.5초마다 한 번(렉 줄이기 2026-11-29)
+var _sig: Array = []
+var _since := 0.0
+
+
+func _process(d: float) -> void:
+	_since += d
+	var sig: Array = [center_creature.get_instance_id() if center_creature != null else 0, party.size()]
+	if grid != null:
+		sig.append_array([grid._place_rev, grid._terrain_rev])
+		if center_creature != null and grid.creatures().has(center_creature):
+			sig.append(grid.cell_of(center_creature))
+		var dead := 0
+		for o: Node in grid.creatures():
+			dead += 1 if o.dead else 0
+		sig.append(dead)
+	if sig != _sig or _since > 0.5:
+		_sig = sig
+		_since = 0.0
+		queue_redraw()
 
 
 func _draw() -> void:

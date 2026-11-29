@@ -184,6 +184,9 @@ var _obj_sig := {}
 var _palette: Array[String] = []
 var _water_n := {}
 var _refl_cells := {}
+## 반사 칸 묶음(REFL_BLOCK칸 네모마다 [Rect2 xz, 최저 높이, 최고 높이]) — 거울 카메라가 화면에 보이는 물만 그리게(pixel_view)
+var refl_blocks: Array = []
+const REFL_BLOCK := 8
 var _refl_hs := {}
 
 
@@ -282,7 +285,30 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	_prof("")
 	_build_props()
 	_build_bridges()
+	_batch_decor()
 	refresh()
+
+
+## 움직이지 않는 장식(잔풀·꽃·돌멩이·둘레 나무·바위·벽 이끼 등 — 맵 소품이 아닌 것)을 덩어리마다 한 번에 그리게 묶는다(Kit3D.batch — 렉 줄이기, 그림은 같다).
+## 맵 소품(빛 따라 다시 물들이는 것)은 낱개로 둔다.
+static var batch_decor := true
+
+
+func _batch_decor() -> void:
+	if not batch_decor or art_dots <= 0.0:
+		return
+	var keep := {}
+	for lst: Array in _props_at.values():
+		for n: Node3D in lst:
+			keep[n] = true
+	var hs: Array = []
+	for n: Node in sorted.get_children():
+		if not (n is Node3D) or not n.has_meta("kit_id") or Kit3D.BATCH_SKIP.has(String(n.get_meta("kit_id"))) or Kit3D.GLOWING.has(String(n.get_meta("kit_id"))) or keep.has(n):
+			continue
+		hs.append(n)
+	# 물 반사: 묶은 판은 늘 거울용 짝(발을 바닥에 내린 판)을 함께 둔다 — 거울은 화면에 보이는 물만 그리니 물 없는 곳 짝은 그리지 않는다
+	Kit3D.batch(hs, sorted, 16, [PixelView.MAIN_ONLY_LAYER, PixelView.REFL_LAYER] if reflect_doubles else [])
+	_prof("batch_decor")
 
 
 func _make_mat(sheet: String, shader: Shader, cutaway: bool, key: String = "") -> void:
@@ -1771,7 +1797,24 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 	_prof("surf_misc")
 	if refl_changed or full:
 		_build_refl_doubles(_refl_cells)
+		_build_refl_blocks()
 	_prof("surf_refl")
+
+
+func _build_refl_blocks() -> void:
+	var bl := {}
+	for c: Vector2i in _refl_cells:
+		var k := Vector2i(floori(float(c.x) / REFL_BLOCK), floori(float(c.y) / REFL_BLOCK))
+		var gh: float = _refl_cells[c]
+		if not bl.has(k):
+			bl[k] = [Rect2(Vector2(c), Vector2.ONE), gh, gh]
+		else:
+			var b: Array = bl[k]
+			b[0] = (b[0] as Rect2).merge(Rect2(Vector2(c), Vector2.ONE))
+			b[1] = minf(float(b[1]), gh)
+			b[2] = maxf(float(b[2]), gh)
+	refl_blocks = bl.values()
+	reflect_version += 1
 
 
 static func _obj_art(obj: Dictionary) -> String:

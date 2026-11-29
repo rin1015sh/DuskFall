@@ -740,7 +740,7 @@ func _process(delta: float) -> void:
 			pixel.set_lighting(map_view.lighting)
 		if map_view != null and map_view.reflect_version != _refl_ver:
 			_refl_ver = map_view.reflect_version
-			pixel.set_reflection(map_view.reflect_on, map_view.reflect_h, [map_view._mats.get("floors_overlay")])
+			pixel.set_reflection(map_view.reflect_on, map_view.reflect_h, [map_view._mats.get("floors_overlay")], map_view.refl_blocks)
 	var occ: Array = []
 	for c: Node in views.keys():
 		if not c.dead:
