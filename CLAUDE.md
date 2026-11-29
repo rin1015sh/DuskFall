@@ -70,6 +70,14 @@ res://
   docs/           rules/ 룰북, srd/ 원문
 ```
 
+## 기록 (작업 시작·끝에 반드시)
+
+- 시작할 때 `docs/ROADMAP.md`(진행 상황·다음 할 일·결정 기다림)를 본다.
+- 끝날 때: ROADMAP 표·할 일·결정 기다림을 고치고, `docs/DEVLOG.md` 맨 위에 그날 한 덩이(무엇·왜·확인·남은 것)를 더한다.
+- 결정은 갈래별 결정 기록에: 규칙 → `docs/rules/changes.md`, 아트 → `docs/art/ART_DIRECTION.md` 4절, 맵 → `docs/maps/MAP_PIPELINE.md` 5절.
+- 그림 다시 굽는 법은 ART_DIRECTION 3절, 맵 굽기·점검은 MAP_PIPELINE 2·3절. 새 도구를 만들면 그 표에 한 줄.
+- 원칙: **규칙은 격자, 그림은 격자가 아니다**(ART_DIRECTION 2절 원칙 1) — 칸 모양이 화면에 보이면 고친다.
+
 ## 작업 규칙
 
 - 코드·데이터 키·ID는 영어 snake_case. 주석·문서·커밋 메시지는 한국어.
