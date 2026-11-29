@@ -610,6 +610,13 @@ func _build_scatter() -> void:
 		for i in count:
 			var pt := Vector2(c) + Vector2(_rand(c, Vector2i(i, 1), 13), _rand(c, Vector2i(i, 2), 17)) * 0.9 + Vector2(0.05, 0.05)
 			var id := _pick_weighted(row[1], _rand(c, Vector2i(i, 3), 23))
+			if grassy:
+				# 꽃은 무리로(고르게 흩으면 화면이 지글거린다 — 2026-11-29 명암 덩어리): 꽃 얼룩 밖은 잔풀, 안은 꽃을 더
+				var fl := _patch(Vector2(c) * 0.55 + Vector2(77.0, 13.0))
+				if id == "flowers" and fl < 1.35:
+					id = "tuft"
+				elif id == "tuft" and fl > 1.7 and _rand(c, Vector2i(i, 9), 67) < 0.45:
+					id = "flowers"
 			if grassy and edge != Vector2.ZERO and i >= int(float(row[0]) * mul):
 				# 경계 덤불: 맞닿은 쪽 변으로 붙이고 조금 넘어가게
 				id = "tuft"
@@ -830,6 +837,19 @@ const LIGHT_COLORS := [["fire", Color(1.0, 0.6, 0.26)], ["torch", Color(1.0, 0.6
 	["ember", Color(1.0, 0.5, 0.22)], ["camp", Color(1.0, 0.62, 0.3)], ["glow", Color(0.55, 0.78, 1.0)], ["moon", Color(0.7, 0.8, 1.0)],
 	["light", Color(1.0, 0.92, 0.7)], ["carried", Color(1.0, 0.82, 0.5)]]
 var lighting: Dictionary = {}
+
+
+## 화면 명암 덩어리(빛 층 그늘 얼룩) 세기: 해가 드는 바깥 맵만(밝음 1·어스름 0.6), 실내·동굴·어둠은 끔. 맵 art.patches(숫자·false)로 바꾼다.
+func _patch_strength() -> float:
+	var o: Variant = art().get("patches", null)
+	if o is bool:
+		return 1.0 if o else 0.0
+	if o is float or o is int:
+		return float(o)
+	if not (_surround_biome() in ["forest", "rocky", "town"]):
+		return 0.0
+	var k: float = {"bright": 1.0, "dim": 0.6}.get(String(map.get("light", "bright")), 0.0)
+	return k * (0.5 if mini(grid.size.x, grid.size.y) < 60 else 1.0)  # 작은 맵(전투장)은 덩어리가 화면을 다 덮지 않게 반만
 var lighting_version := 0
 
 
@@ -901,6 +921,7 @@ func _build_lighting() -> void:
 		_shadow_key = hkey
 		_shadow_tex = ImageTexture.create_from_image(_build_shadows(org, iw, ih))
 	lighting = {"glow": ImageTexture.create_from_image(glow), "info": ImageTexture.create_from_image(info), "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
+	lighting["patch"] = _patch_strength()
 	lighting_version += 1
 	# 물 그림 층(그림자·빛 반짝임)도 같은 빛 지도를 본다
 	var om: ShaderMaterial = _mats.get("floors_overlay")

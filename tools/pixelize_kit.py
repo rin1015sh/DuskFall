@@ -22,6 +22,12 @@ COLORS = {"floors": 48, "wall_faces": 32, "wall_tops": 24}  # 그 밖 40
 SHADOW_A = 0.45
 SHADOW_RGB = np.array([0.04, 0.035, 0.06])
 KUWAHARA_R = 2
+# 원본이 거의 검은 가는 풀잎 그림(검은 테두리 + 어두운 잎): 쿠와하라·반 크기 평균에서 잎 사이가 메워져 검은 덩어리가 된다(2026-11-29).
+# → 쿠와하라 없이, 알파 0.4로 풀잎을 살리고, 밝기를 풀 색 계단(LIFT_BAND)으로 들어 올리고 채도를 키운다.
+BLADE_LIFT = {"grass_tall", "cattail", "weeds", "reed_thorn"}
+LIFT_BAND = (0.20, 0.46)  # Oklab L = 0.20 + (L / 0.4)^0.8 × 0.46 — 검은 테두리는 짙은 쪽에 남아 풀잎이 갈린다
+# 어두운 침엽수: 쿠와하라는 그대로, 밝기만 조금
+TREE_LIFT = {"tree_pine": 1.3}
 rng = np.random.default_rng(7)
 
 
@@ -79,11 +85,13 @@ def kuwahara(rgba, r, wrap):
     return out
 
 
-def process_frame(img, wrap):
-    # img: float RGBA(0~1) 조각 → 반 크기 미리 곱한 RGBA
+def process_frame(img, wrap, mode=None):
+    # img: float RGBA(0~1) 조각 → 반 크기 미리 곱한 RGBA. mode = ("blade",) | ("tree", k) | None
     h, w, _ = img.shape
     pm = img.copy()
     pm[..., :3] *= pm[..., 3:4]
+    if mode and mode[0] == "blade":
+        return _blade_frame(pm)
     k = kuwahara(pm, KUWAHARA_R, wrap)
     h2, w2 = h // 2, w // 2
     k = k[: h2 * 2, : w2 * 2].reshape(h2, 2, w2, 2, 4).mean((1, 3))
@@ -91,7 +99,40 @@ def process_frame(img, wrap):
     rgb = np.where(a[..., None] > 1e-4, k[..., :3] / np.maximum(a[..., None], 1e-4), 0)
     shadow = (a > 0.12) & (a <= 0.5) & ((rgb @ np.array([0.299, 0.587, 0.114])) < 0.25)
     out_a = np.where(a > 0.5, 1.0, np.where(shadow, SHADOW_A, 0.0))
+    if mode and mode[0] == "tree":
+        lab = oklab(rgb.reshape(-1, 3)).reshape(rgb.shape)
+        lab[..., 0] = np.minimum(lab[..., 0] * mode[1] + 0.03, 0.9)
+        lab[..., 1:] *= 1.1
+        rgb = from_oklab(lab.reshape(-1, 3)).reshape(rgb.shape)
     return np.concatenate([np.clip(rgb, 0, 1), out_a[..., None]], -1)
+
+
+def _blade_frame(pm):
+    # 2×2 덩어리마다 원본의 불투명 화소(풀잎, 알파 0.8↑)가 둘 이상이면 1도트 잎 — 색은 그 잎 화소만 평균
+    # (풀잎 사이에 구운 반투명 그림자까지 세면 덩어리가 꽉 찬다). 나머지 옅은 자리는 그림자 한 단계.
+    h, w, _ = pm.shape
+    h2, w2 = h // 2, w // 2
+    blk = pm[: h2 * 2, : w2 * 2].reshape(h2, 2, w2, 2, 4)
+    alpha = blk[..., 3]
+    op = alpha > 0.8
+    n = op.sum((1, 3))
+    rgb_sum = (blk[..., :3] * op[..., None]).sum((1, 3))
+    rgb = np.where(n[..., None] > 0, rgb_sum / np.maximum(n[..., None], 1) / np.maximum(alpha.max((1, 3))[..., None], 1e-4), 0)
+    lab = oklab(np.clip(rgb, 0, 1).reshape(-1, 3)).reshape(h2, w2, 3)
+    lab[..., 0] = LIFT_BAND[0] + np.clip(lab[..., 0] / 0.4, 0, 1) ** 0.8 * LIFT_BAND[1]
+    # 색: 거의 무채색인 어두운 잎·테두리는 그림의 평균 색조(초록·마른 잎은 누렁)로 최소 채도를 채운다
+    ab = lab[..., 1:]
+    ch = np.hypot(ab[..., 0], ab[..., 1])
+    colored = (ch > 0.015) & (n >= 1)
+    hue = ab[colored].mean(0) if colored.any() else np.array([-0.05, 0.06])
+    hue = hue / max(np.hypot(*hue), 1e-4)
+    own = np.where(ch[..., None] > 0.015, ab / np.maximum(ch[..., None], 1e-4), hue)
+    lab[..., 1:] = own * np.maximum(ch * 2.2, 0.055)[..., None]
+    rgb = np.clip(from_oklab(lab.reshape(-1, 3)).reshape(h2, w2, 3), 0, 1)
+    solid = n >= 2
+    shadow = (alpha.mean((1, 3)) > 0.12) & ~solid
+    out_a = np.where(solid, 1.0, np.where(shadow, SHADOW_A, 0.0))
+    return np.concatenate([rgb, out_a[..., None]], -1)
 
 
 def grade(lab):
@@ -214,6 +255,21 @@ def frames_of(kit, sheet):
     return sorted(out)
 
 
+def frame_modes(kit, sheet):
+    # 조각 네모 → 처리 방식(BLADE_LIFT·TREE_LIFT 그림만)
+    out = {}
+    for id, a in kit["assets"].items():
+        if a.get("sheet") != sheet:
+            continue
+        mode = ("blade",) if id in BLADE_LIFT else (("tree", TREE_LIFT[id]) if id in TREE_LIFT else None)
+        if mode is None:
+            continue
+        for v in a.get("variants", {}).values():
+            for f in v.get("frames", []):
+                out[tuple(int(x) for x in f[:4])] = mode
+    return out
+
+
 def convert(kit, name):
     spec = kit["sheets"][name]
     src = Image.open(os.path.join(ROOT, spec["path"].replace("res://", ""))).convert("RGBA")
@@ -221,11 +277,12 @@ def convert(kit, name):
     H, W, _ = S.shape
     wrap = name in WRAP
     small = []
+    modes = frame_modes(kit, name)
     for (x, y, w, h) in frames_of(kit, name):
         x2, y2 = min(x + w, W), min(y + h, H)
         if x2 - x < 2 or y2 - y < 2:
             continue
-        small.append(((x, y, x2 - x, y2 - y), process_frame(S[y:y2, x:x2], wrap)))
+        small.append(((x, y, x2 - x, y2 - y), process_frame(S[y:y2, x:x2], wrap, modes.get((x, y, w, h)))))
     if not small:
         return
     # 시트 팔레트

@@ -337,6 +337,7 @@ func set_lighting(d: Dictionary) -> void:
 			m.set_shader_parameter("shadow_tex", d["shadow"])
 			m.set_shader_parameter("l_origin", d["origin"])
 			m.set_shader_parameter("l_size", d["size"])
+			m.set_shader_parameter("patch_k", float(d.get("patch", 0.0)))
 
 
 ## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).

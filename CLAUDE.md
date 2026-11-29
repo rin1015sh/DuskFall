@@ -54,6 +54,9 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
   (actor_view.free_pos — 전투면 null이라 칸 가운데로 미끄러짐), push_dir = WASD 이어 걷기(끝 0.55칸 전에 다음 칸을 이어 붙임·벽이면 옆으로), take_lead = 고른 묶인 파티원이 앞장,
   묶인 파티원은 리더 발자국 FOLLOW_GAP 1.6칸 간격 대형, 수색 적은 마지막 위치까지 걷고, 맵 생물 patrol(지점 칸 목록)은 순찰. 행동하려 다가가기(_approach)는 걸어간 뒤 도착 콜백에서 다시 실행.
   live = false(테스트·sim)면 move_to처럼 즉시. 캡처 `--walk=x,y`(--goto 뒤에 걷기 시작). tests/test_free_explore.gd.
+- 아트 정리(2026-11-29, ART_DIRECTION 4절): 빛 층 그늘 얼룩(pixel_light patch_k — map_view._patch_strength: 바깥 맵 밝음 1·어스름 0.6·작은 맵 반·art.patches),
+  꽃은 무리로(_build_scatter 꽃 얼룩), 인형 테두리 빛(doll.gdshader rim·rim_col), 접지 그림자 두 단, 갑옷 위 클래스 색 허리띠, 얼굴 초상 = scenes/ui/pixel_portrait.gd(ui_style.portrait_tex 작은 영역),
+  키트 변환 BLADE_LIFT·TREE_LIFT(tools/pixelize_kit.py). tests/test_art_pass.gd.
 - 모든 규칙 데이터는 효과 모델로 쓴다: 훅 → 조건 → 대상·범위 → 효과 목록.
   효과 종류는 룰북 8단계 목록 안에서만 쓴다. 새 종류가 필요하면 엔진에 먼저 추가하고 `changes.md`에 기록한다.
 - 효과 모델로 표현이 안 되는 것만 데이터에 `"script": "<id>"`를 달고 `res://scripts/rules/effects/<id>.gd`에 구현한다.

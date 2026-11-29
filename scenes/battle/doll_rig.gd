@@ -388,7 +388,10 @@ func _build_gear() -> void:
 			tm.rings = 2
 			_mesh(j["chest"], tm, m, Vector3(0, torso * 0.5 - 0.2, 0), Vector3.ZERO, Vector3(1, 1, (depth + t) / (sh + t)))
 			_ball(j["chest"], sh + t, m, Vector3(0, torso - 0.6, 0), Vector3(1, 0.42, (depth + t) / (sh + t)))
-			_box(j["chest"], Vector3((waist + t) * 2.0 + 0.4, 1.4, (depth + t) * 2.0 * waist / sh + 0.6), _mat(Color("#3a2a1c"), 0, K.LEATHER), Vector3(0, 1.0, 0))  # 허리띠
+			# 허리띠: 갑옷을 입으면 클래스 색 천 띠(2026-11-29 — 멀리서도 누가 누군지 보이게), 기본 옷이면 가죽 띠
+			var sash: bool = not armor.get("clothes", false) and look.has("tunic")
+			var belt_m := _mat(Color(str(look.get("tunic", "#3a2a1c"))).lightened(0.1), 0, K.CLOTH) if sash else _mat(Color("#3a2a1c"), 0, K.LEATHER)
+			_box(j["chest"], Vector3((waist + t) * 2.0 + 0.4, 1.9 if sash else 1.4, (depth + t) * 2.0 * waist / sh + 0.6), belt_m, Vector3(0, 1.0, 0))
 		# 골반·다리: 바지(갑옷이 넓적다리를 덮으면 그 위에 갑옷)
 		_ball(j["hips"], waist + t * 0.6, m_under, Vector3(0, -0.5, 0), Vector3(1.0, 0.72, (depth + t) / (waist + t)))
 		for sd: String in ["r", "l"]:

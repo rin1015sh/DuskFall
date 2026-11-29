@@ -13,6 +13,9 @@ uniform int kind = 0;
 uniform float pat_step = 1.6;
 // 인형 세계 기준 빛 쪽: 왼쪽 위, 살짝 앞(카메라 쪽 +z) — 얼굴·가슴이 그늘에 묻히지 않게(도트 캐릭터 관례)
 uniform vec3 light_dir = vec3(-0.55, 0.75, 0.35);
+// 테두리 빛(2026-11-29 — 캐릭터가 바닥에서 읽히게): 화면 왼쪽 위 쪽 윤곽 가장자리에 따뜻한 빛 한 단(해 색). 0이면 끔.
+uniform float rim = 0.75;
+uniform vec3 rim_col : source_color = vec3(1.0, 0.92, 0.7);
 
 varying vec3 wn;
 varying vec3 lp;
@@ -41,7 +44,7 @@ void fragment() {
 	if (pattern == 4) {
 		ALBEDO = c;
 	} else {
-		c = desat(c, 0.18) * 0.86;  // 맵 색에 맞춰 채도·밝기를 누름
+		c = desat(c, 0.1) * 0.92;  // 맵 색에 맞춰 채도·밝기를 조금 누름(맵보다는 덜 — 캐릭터가 바닥에서 도드라지게)
 		float n = blot(lp);
 		float rough = kind == 3 ? 0.22 : (kind == 0 ? 0.14 : 0.34);
 		float d = dot(normalize(wn), normalize(light_dir)) + (n - 0.5) * rough;
@@ -88,6 +91,13 @@ void fragment() {
 			} else if (pattern == 6) {
 				if (mod(cell.y, 3.0) < 0.5) o *= 0.6;
 			}
+		}
+		// 테두리 빛: 윤곽 가장자리(시선과 거의 직각인 면) 중 화면 왼쪽 위를 향한 곳만 한 단 — 단 경계는 도트로 끊긴다
+		vec3 vn = normalize(NORMAL);
+		float edge = 1.0 - clamp(dot(vn, normalize(VIEW)), 0.0, 1.0);
+		float side = dot(normalize(vn.xy + vec2(1e-4)), normalize(vec2(-0.75, 0.66)));
+		if (rim > 0.0 && edge > 0.45 && side > 0.15) {
+			o = mix(o, max(o, rim_col * (0.55 + dot(c, vec3(0.33)) * 0.5)), rim);
 		}
 		ALBEDO = o;
 	}

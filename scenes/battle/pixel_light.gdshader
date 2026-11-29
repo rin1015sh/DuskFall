@@ -22,7 +22,11 @@ uniform vec3 warm = vec3(1.0, 0.96, 0.88);
 uniform vec3 dusk = vec3(0.86, 0.9, 1.0);
 uniform vec3 night = vec3(0.8, 0.86, 1.0);
 uniform vec3 shade = vec3(0.66, 0.7, 0.84);
-uniform float vignette = 0.16;
+uniform float vignette = 0.22;
+// 명암 덩어리(2026-11-29 — 화면 위계): 맵 크기 잡음으로 햇빛 자리·서늘한 그늘 얼룩(구름 그늘처럼, 움직이지 않음) 2단.
+// 곱하기 판이라 밝게는 못 하니 그늘 자리만 어둡고 차갑게. 0이면 끔(어둠 맵·실내).
+uniform float patch_k = 0.0;
+uniform float patch_scale = 18.0;  // 덩어리 크기(칸)
 uniform float glow_gain = 0.42;
 // 효과 광원(pixel_view.set_dyn_lights): xy = 세계 x·z, z = 반지름(칸), w = 세기 / 색
 uniform vec4 dyn_pos[8];
@@ -31,6 +35,26 @@ uniform int dyn_n = 0;
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
+}
+
+float hash2(vec2 q) {
+	q = fract(q * vec2(0.1031, 0.1030));
+	q += dot(q, q.yx + 33.33);
+	return fract((q.x + q.y) * q.x);
+}
+
+float vnoise(vec2 q) {
+	vec2 i = floor(q);
+	vec2 f = fract(q);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash2(i), hash2(i + vec2(1, 0)), f.x), mix(hash2(i + vec2(0, 1)), hash2(i + vec2(1, 1)), f.x), f.y);
+}
+
+// 그늘 얼룩: 0 = 햇빛, 0.5 = 옅은 그늘, 1 = 그늘 (큰 덩어리 + 가장자리를 흔드는 작은 잡음)
+float patch_of(vec2 p) {
+	vec2 q = p / patch_scale;
+	float n = vnoise(q + vec2(17.3, 4.1)) * 0.62 + vnoise(q * 2.3 + vec2(3.7, 9.2)) * 0.26 + vnoise(p * 0.9) * 0.12;
+	return n < 0.38 ? 1.0 : (n < 0.46 ? 0.5 : 0.0);
 }
 
 void fragment() {
@@ -50,6 +74,11 @@ void fragment() {
 			float sg = texture(shadow_tex, uv).r;
 			float sh = sg > 0.66 ? 1.0 : (sg > 0.33 ? 0.55 : 0.0);  // 그림자 두 단계
 			outc = tint * mix(shade, vec3(1.0), sh);
+			if (patch_k > 0.0) {
+				vec3 gl = texture(glow_tex, uv).rgb;
+				float pk = patch_of(p) * patch_k * (1.0 - clamp(max(max(gl.r, gl.g), gl.b) * 2.5, 0.0, 1.0));  // 광원 빛 안은 그늘 얼룩을 걷는다
+				outc *= mix(vec3(1.0), vec3(0.68, 0.75, 0.9), pk);  // 그늘 얼룩: 어둡고 서늘하게(드리운 그림자보다 옅게)
+			}
 		} else {
 			// 효과 광원: 둘레를 3단계로 끊어 더한다(빛 웅덩이와 같은 도트 경계)
 			for (int k = 0; k < 8; k++) {

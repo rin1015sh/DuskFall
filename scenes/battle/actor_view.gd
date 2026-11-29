@@ -253,8 +253,9 @@ func _build_ground_marks() -> void:
 	var rad: float = 0.34 * grid.size_of(creature)
 	if _disc == null:
 		var gr := Gradient.new()
-		gr.offsets = PackedFloat32Array([0.0, 0.92, 1.0])
-		gr.colors = PackedColorArray([Color(0, 0, 0, 0.35), Color(0, 0, 0, 0.35), Color(0, 0, 0, 0)])
+		# 접지 그림자 두 단(2026-11-29 — 발이 바닥을 딛고 서 보이게): 발밑 가운데 짙게, 둘레 옅게
+		gr.offsets = PackedFloat32Array([0.0, 0.52, 0.56, 0.92, 1.0])
+		gr.colors = PackedColorArray([Color(0, 0, 0, 0.52), Color(0, 0, 0, 0.52), Color(0, 0, 0, 0.32), Color(0, 0, 0, 0.32), Color(0, 0, 0, 0)])
 		var gt := GradientTexture2D.new()
 		gt.gradient = gr
 		gt.fill = GradientTexture2D.FILL_RADIAL

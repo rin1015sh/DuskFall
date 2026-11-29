@@ -157,6 +157,9 @@ static func theme() -> Theme:
 
 ## 걷기 시트 앞모습에서 얼굴·상반신을 잘라 초상으로 쓴다(전용 초상 그림이 없어서).
 static func portrait_tex(c: Node, region: Rect2 = Rect2(144 + 14, 6, 44, 44)) -> Texture2D:
+	if load("res://scripts/rules/cutout.gd").enabled_for(c) and region.size.y < 100 and load("res://scenes/battle/cutout_rig.gd").pixel:
+		# 도트 화면 얼굴 초상: 코드로 그린 도트 흉상(scenes/ui/pixel_portrait.gd — 이목구비·머리카락·클래스 색 바탕)
+		return load("res://scenes/ui/pixel_portrait.gd").texture_for(c)
 	if load("res://scripts/rules/cutout.gd").enabled_for(c):
 		# 컷아웃(룰북 1단계): 숨은 앞모습 그림에서 얼굴(작은 영역) 또는 전신(큰 영역)을 잘라 쓴다
 		var tex: Texture2D = load("res://scenes/battle/cutout_portraits.gd").texture_for(c)
