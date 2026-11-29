@@ -186,13 +186,64 @@ func _time_parts() -> void:
 			for c: Node in sc.get("party"):
 				sc.get("party_box").add_child(sc.call("_party_card", c)),
 		"hotbar": func() -> void: sc.get("hotbar").show_for(w, sel, true, sc.call("_explore_buttons")),
+		" hb.list_for": func() -> void: load("res://scripts/rules/actions.gd").list_for(w, sel, true),
+		" hb.unavail+tip": func() -> void:
+			var A: Variant = load("res://scripts/rules/actions.gd")
+			var AI: Variant = load("res://scenes/ui/action_info.gd")
+			var l: Dictionary = A.list_for(w, sel, true)
+			for sec: String in l.keys():
+				for k: String in l[sec]:
+					A.unavailable(w, sel, k, true)
+					AI.tooltip(w, sel, k, true),
 		"update_log": func() -> void: sc.call("_update_log"),
-		"map_view.refresh": func() -> void: sc.get("map_view").refresh(),
+		"map_view.refresh": func() -> void:
+			var mv: Node = sc.get("map_view")
+			mv.profile_on = true
+			mv.refresh()
+			mv.profile_on = false
+			pass,
 		"explore.tick": func() -> void: sc.get("explore").tick(),
+		" turns.tick": func() -> void: w["turns"].tick(),
+		"  begin_turn*": func() -> void:
+			for c: Node in w["grid"].creatures():
+				if not c.dead:
+					w["turns"].begin_turn(c),
+		"  turn_end sig": func() -> void:
+			for c: Node in w["grid"].creatures():
+				root.get_node("EventBus").on_turn_end.emit(c),
+		"  tick_cond": func() -> void:
+			for c: Node in w["grid"].creatures():
+				c.tick_conditions(),
+		"  surfaces.end_round": func() -> void: w["surfaces"].end_round(),
+		"  round_start sig": func() -> void: root.get_node("EventBus").on_round_start.emit(),
+		"  round_end sig": func() -> void: root.get_node("EventBus").on_round_end.emit(),
+		" zone_rewards": func() -> void: sc.get("explore").check_zone_rewards(),
+		" decay": func() -> void: sc.get("explore")._decay_awareness(),
 		"_refresh 전체": func() -> void: sc.call("_refresh"),
+		"걸음+_refresh": func() -> void:
+			var mv: Node = sc.get("map_view")
+			mv.profile.clear()
+			mv.profile_on = true
+			var t0 := Time.get_ticks_usec()
+			sc.get("explore").step_dir(sel, Vector2i(_walk_dir, 0))
+			var t1 := Time.get_ticks_usec()
+			_walk_dir = -_walk_dir
+			sc.call("_refresh")
+			mv.profile_on = false
+			print("    걸음 %.1f ms, _refresh %.1f ms " % [(t1 - t0) / 1000.0, (Time.get_ticks_usec() - t1) / 1000.0], mv.profile),
 	}
 	for k: String in parts.keys():
 		var t0 := Time.get_ticks_usec()
 		for i in 5:
 			(parts[k] as Callable).call()
 		print("  %-18s %.2f ms" % [k, (Time.get_ticks_usec() - t0) / 5000.0])
+	# 걸음 바로 뒤 부분별(걸음마다 무엇이 비싼가)
+	var acc := {}
+	for i in 5:
+		sc.get("explore").step_dir(sel, Vector2i(_walk_dir, 0))
+		_walk_dir = -_walk_dir
+		for k: String in ["views.sync", "order+party", "hotbar", "map_view.refresh"]:
+			var t0 := Time.get_ticks_usec()
+			(parts[k] as Callable).call()
+			acc[k] = float(acc.get(k, 0.0)) + (Time.get_ticks_usec() - t0) / 5000.0
+	print("  걸음 뒤: ", acc)

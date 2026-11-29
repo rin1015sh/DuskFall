@@ -64,24 +64,51 @@ static func cov_line(grid: Node, origin: Vector2i, toward: Vector2, n: int, half
 ## 칸 → 덮인 비율(PARTIAL 미만은 넣지 않는다)
 static func _cover(grid: Node, origin: Vector2i, box: Rect2i, inside: Callable) -> Dictionary:
 	var out := {}
-	var step := 1.0 / SAMPLES
 	for y in range(box.position.y, box.end.y):
 		for x in range(box.position.x, box.end.x):
 			var cell := Vector2i(x, y)
-			if grid != null and (not grid.in_bounds(cell) or grid.has_flag(cell, "wall")):
-				continue
-			var hit := 0
-			for sy in SAMPLES:
-				for sx in SAMPLES:
-					if inside.call(Vector2(x + (sx + 0.5) * step, y + (sy + 0.5) * step)):
-						hit += 1
-			var f := float(hit) / (SAMPLES * SAMPLES)
-			if f < PARTIAL:
-				continue
-			if grid != null and cell != origin and not grid.has_line_of_sight(origin, cell, true):
-				continue
-			out[cell] = f
+			var f := _cover_cell(grid, origin, cell, inside)
+			if f > 0.0:
+				out[cell] = f
 	return out
+
+
+## 칸 하나의 덮인 비율(_cover와 같은 판단 — 맵 밖·벽·PARTIAL 미만·시작점에서 시야 막힘이면 0)
+static func _cover_cell(grid: Node, origin: Vector2i, cell: Vector2i, inside: Callable) -> float:
+	if grid != null and (not grid.in_bounds(cell) or grid.has_flag(cell, "wall")):
+		return 0.0
+	var step := 1.0 / SAMPLES
+	var hit := 0
+	for sy in SAMPLES:
+		for sx in SAMPLES:
+			if inside.call(Vector2(cell.x + (sx + 0.5) * step, cell.y + (sy + 0.5) * step)):
+				hit += 1
+	if hit == 0:
+		return 0.0
+	var f := float(hit) / (SAMPLES * SAMPLES)
+	if f < PARTIAL:
+		return 0.0
+	if grid != null and cell != origin and not grid.has_line_of_sight(origin, cell, true):
+		return 0.0
+	return f
+
+
+## 원뿔이 칸 하나를 덮는 비율(cov_cone(...)[cell]과 같은 값 — 원뿔 전체를 재지 않고 그 칸만)
+static func cone_at(grid: Node, origin: Vector2i, toward: Vector2, n: int, cell: Vector2i, half: float = CONE_HALF) -> float:
+	if cell == origin or maxi(absi(cell.x - origin.x), absi(cell.y - origin.y)) > n + 1:
+		return 0.0
+	var o := Vector2(origin) + Vector2(0.5, 0.5)
+	var d := (toward - o)
+	if d.length() < 0.01:
+		return 0.0
+	d = d.normalized()
+	var length := n + 0.5
+	var cos_h := cos(half)
+	return _cover_cell(grid, origin, cell,
+		func(p: Vector2) -> bool:
+			var v := p - o
+			var l := v.length()
+			return l > 0.001 and l <= length and v.dot(d) / l >= cos_h)
 
 
 ## 생물이 범위에 덮인 정도: 점유 칸 중 가장 많이 덮인 비율(0이면 밖)

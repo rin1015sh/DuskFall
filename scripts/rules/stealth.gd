@@ -40,8 +40,20 @@ static func cone_cells(grid: Node, observer: Node) -> Array[Vector2i]:
 
 
 ## 대상이 원뿔에 덮인 정도(0이면 밖, FULL 미만이면 원뿔 가장자리에 걸침)
+## 원뿔 전체를 재지 않고 대상이 차지한 칸만 잰다(cone_coverage와 같은 값 — tests/test_perf_rules.gd).
 static func cone_fraction(grid: Node, observer: Node, target: Node) -> float:
-	return Area.creature_cover(grid, cone_coverage(grid, observer), target)
+	var o: Vector2i = grid.cell_of(observer)
+	var f := Vector2(observer.facing).normalized()
+	if f == Vector2.ZERO:
+		f = Vector2(0, 1)
+	var toward := Vector2(o) + Vector2(0.5, 0.5) + f
+	var n := int(observer.sight_tiles)
+	var best := 0.0
+	for cell: Vector2i in grid.occupied_cells(target):
+		var v := Area.cone_at(grid, o, toward, n, cell, CONE_HALF)
+		if v > best and grid.has_line_of_sight(o, cell):
+			best = v
+	return best
 
 
 static func in_cone(grid: Node, observer: Node, target: Node) -> bool:

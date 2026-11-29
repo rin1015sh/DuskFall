@@ -22,6 +22,8 @@ var _material: Array[String] = []
 var _flags: Array[Dictionary] = []
 var _surface: Array = []  # null 또는 {"id", "turns_left", "source", "dc"}
 var _cloud: Array = []
+## 표면이나 구름이 있는 칸 번호(라운드 끝 처리가 맵 전체를 훑지 않게 — layer_cells)
+var _layered := {}
 var _light := PackedInt32Array()
 var _zones: Array[PackedStringArray] = []
 ## 칸 → 물체
@@ -51,6 +53,7 @@ func setup(w: int, h: int, material: String = "stone", light: int = Light.BRIGHT
 	_flags.clear()
 	_surface.clear()
 	_cloud.clear()
+	_layered.clear()
 	_zones.clear()
 	for i in n:
 		_material.append(material)
@@ -143,7 +146,9 @@ func surface_id(c: Vector2i) -> String:
 
 
 func set_surface(c: Vector2i, inst: Variant) -> void:
-	_surface[_i(c)] = inst
+	var i := _i(c)
+	_surface[i] = inst
+	_note_layer(i)
 	_mark(c, Change.SURFACE)
 
 
@@ -157,7 +162,9 @@ func cloud_id(c: Vector2i) -> String:
 
 
 func set_cloud(c: Vector2i, inst: Variant) -> void:
-	_cloud[_i(c)] = inst
+	var i := _i(c)
+	_cloud[i] = inst
+	_note_layer(i)
 	_mark(c, Change.CLOUD)
 
 
@@ -169,6 +176,23 @@ func set_base_light(c: Vector2i, level: int) -> void:
 	if _light[_i(c)] != level:
 		_light[_i(c)] = level
 		_mark(c, Change.LIGHT)
+
+
+func _note_layer(i: int) -> void:
+	if _surface[i] != null or _cloud[i] != null:
+		_layered[i] = true
+	else:
+		_layered.erase(i)
+
+
+## 표면이나 구름이 있는 칸(all_cells와 같은 줄 순서)
+func layer_cells() -> Array[Vector2i]:
+	var ids: Array = _layered.keys()
+	ids.sort()
+	var out: Array[Vector2i] = []
+	for i: int in ids:
+		out.append(Vector2i(i % size.x, i / size.x))
+	return out
 
 
 func all_cells() -> Array[Vector2i]:

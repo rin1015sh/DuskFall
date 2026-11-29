@@ -142,16 +142,56 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 	portrait.hp_ratio = clampf(float(c.hp) / maxf(c.hp_max, 1), 0.0, 1.0)
 	portrait.tooltip_text = "%s · %d%s" % [c.label(), c.level, UiText.t("lv")]
 	portrait.queue_redraw()
-	_draw_weapons(c)
 	_draw_resources(c, explore)
-	_draw_tabs(world, c, explore)
-	_draw_sections(world, c, explore)
+	# 버튼(무기·탭·행동 칸)은 보이는 내용이 바뀔 때만 다시 만든다(걸음마다 다시 만들면 렉 — 2026-11-29).
+	# 설명 글(툴팁)은 마우스를 올릴 때 그때 상태로 만든다(TipButton).
+	var lists: Dictionary = Actions.list_for(world, c, explore)
+	var sig := _signature(world, c, explore, lists)
+	if sig != _sig or not _built:
+		_sig = sig
+		_built = true
+		_draw_weapons(c)
+		_draw_tabs(world, c, explore, lists)
+		_draw_sections(world, c, explore, lists)
 	var eg: Control = end_button.get_node("Glyph")
 	eg.kind = ("eye_open" if c.sneaking else "eye") if explore else "hourglass"
 	eg.queue_redraw()
 	end_button.tooltip_text = (UiText.t("sneak_on") if c.sneaking else UiText.t("sneak_off")) if explore else UiText.t("end_turn")
 	side_button.visible = explore
 	side_button.tooltip_text = UiText.t("camp")
+
+
+var _sig := ""
+var _built := false
+
+
+## 버튼 모양을 정하는 것만 모은 글(같으면 버튼을 그대로 둔다)
+func _signature(world: Dictionary, c: Node, explore: bool, lists: Dictionary) -> String:
+	var parts: Array = [c.get_instance_id(), c.class_id, explore, tab, selected_key, c.active_set, c.weapon_sets.get("melee", {}).get("main", ""),
+		c.weapon_sets.get("ranged", {}).get("main", ""), UiText.lang]
+	for e: Dictionary in _explore_buttons:
+		parts.append([e.get("id", ""), e.get("text", ""), e.get("pressed", false), e.get("disabled", false), e.get("tip", "")])
+	for pv: Dictionary in Actions.passives(c):
+		parts.append([pv["id"], pv["state"]])
+	for sec: String in lists.keys():
+		parts.append(sec)
+		for key: String in lists[sec]:
+			var d := Actions.def_of(key)
+			var count := -1
+			if d.has("item"):
+				count = int(c.inventory.get(d["item"], 0))
+			elif d.get("resource", "") != "":
+				count = c.resource(d["resource"])
+			parts.append([key, Actions.unavailable(world, c, key, explore) != "", count])
+	return var_to_str(parts)
+
+
+## 설명 글을 마우스를 올릴 때 만드는 버튼
+class TipButton extends Button:
+	var tip_fn: Callable
+
+	func _get_tooltip(_at: Vector2) -> String:
+		return tip_fn.call() if tip_fn.is_valid() else tooltip_text
 
 
 func _draw_weapons(c: Node) -> void:
@@ -214,11 +254,10 @@ func _draw_resources(c: Node, explore: bool) -> void:
 	slots_label.text = "   ".join(pips)
 
 
-func _draw_tabs(world: Dictionary, c: Node, explore: bool) -> void:
+func _draw_tabs(world: Dictionary, c: Node, explore: bool, lists: Dictionary) -> void:
 	for ch in tabs_row.get_children():
 		ch.queue_free()
 	slot_keys = []
-	var lists: Dictionary = Actions.list_for(world, c, explore)
 	for id: String in TABS:
 		if id == "explore" and not explore:
 			continue
@@ -239,7 +278,7 @@ func _draw_tabs(world: Dictionary, c: Node, explore: bool) -> void:
 		tabs_row.add_child(b)
 
 
-func _draw_sections(world: Dictionary, c: Node, explore: bool) -> void:
+func _draw_sections(world: Dictionary, c: Node, explore: bool, lists: Dictionary) -> void:
 	for ch in sections.get_children():
 		ch.queue_free()
 	if tab == "passives":
@@ -278,7 +317,6 @@ func _draw_sections(world: Dictionary, c: Node, explore: bool) -> void:
 			g.add_child(b)
 		sections.add_child(g)
 		return
-	var lists: Dictionary = Actions.list_for(world, c, explore)
 	var order: Array = ["common", "class", "spells", "items"] if tab == "all" else [tab]
 	var first := true
 	for sec: String in order:
@@ -305,7 +343,7 @@ func _draw_sections(world: Dictionary, c: Node, explore: bool) -> void:
 func _slot(world: Dictionary, c: Node, key: String, explore: bool) -> Control:
 	var d := Actions.def_of(key)
 	var why := Actions.unavailable(world, c, key, explore)
-	var b := Button.new()
+	var b := TipButton.new()
 	b.custom_minimum_size = SLOT
 	b.focus_mode = Control.FOCUS_NONE
 	slot_keys.append(key)
@@ -354,8 +392,8 @@ func _slot(world: Dictionary, c: Node, key: String, explore: bool) -> Control:
 		cl.position = Vector2(SLOT.x - 13, SLOT.y - 19)
 		cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(cl)
-	var tip := ActionInfo.tooltip(world, c, key, explore)
-	b.tooltip_text = tip
+	b.tip_fn = func() -> String: return ActionInfo.tooltip(world, c, key, explore) if is_instance_valid(c) else ""
+	b.tooltip_text = " "  # 자리만(실제 글은 _get_tooltip)
 	b.pressed.connect(func() -> void: action_chosen.emit(key))
 	return b
 
