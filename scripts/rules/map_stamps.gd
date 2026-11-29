@@ -96,9 +96,15 @@ static func apply(grid: Node, map: Dictionary, presets: Dictionary = {}) -> void
 static func check(map: Dictionary, presets: Dictionary) -> PackedStringArray:
 	var errs := PackedStringArray()
 	var rows: Array = map.get("rows", [])
-	var w: int = String(rows[0]).length() if not rows.is_empty() else 0
-	for i in map.get("stamps", []).size():
-		var st: Dictionary = map["stamps"][i]
+	var w: int = String(rows[0]).length() if not rows.is_empty() else int(map.get("size", [0, 0])[0])
+	var h: int = rows.size() if not rows.is_empty() else int(map.get("size", [0, 0])[1])
+	# 맵 stamps와 도형 층의 stamp(layers[].type = "stamp")
+	var all: Array = map.get("stamps", []).duplicate()
+	for layer: Dictionary in map.get("layers", []):
+		if String(layer.get("type", "")) == "stamp":
+			all.append(layer)
+	for i in all.size():
+		var st: Dictionary = all[i]
 		var pid := str(st.get("preset", ""))
 		if not presets.has(pid):
 			errs.append("stamps[%d]: 지형 프리셋 '%s'가 없다" % [i, pid])
@@ -109,7 +115,7 @@ static func check(map: Dictionary, presets: Dictionary) -> PackedStringArray:
 		var sz := size_of(pre)
 		for corner: Vector2i in [Vector2i.ZERO, Vector2i(sz.x - 1, 0), Vector2i(0, sz.y - 1), sz - Vector2i.ONE]:
 			var c := place(st, pre, corner)
-			if c.x < 0 or c.y < 0 or c.x >= w or c.y >= rows.size():
+			if c.x < 0 or c.y < 0 or c.x >= w or c.y >= h:
 				errs.append("stamps[%d]: 프리셋 '%s'가 지도 밖으로 나간다(%d, %d)" % [i, pid, c.x, c.y])
 				break
 	return errs

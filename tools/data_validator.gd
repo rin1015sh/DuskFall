@@ -89,6 +89,7 @@ func run() -> bool:
 	info.append("JSON %d개 검사" % loader.files_loaded)
 	_check_refs()
 	_check_stamps()
+	_check_map_reach()
 	_check_class_builds()
 	_check_caps()
 	_check_magic_items()
@@ -255,6 +256,37 @@ func _check_stamps() -> void:
 			for ch: String in String(row):
 				if ch != "." and ch != " " and not pre.get("legend", {}).has(ch):
 					errors.append("%s: terrain_preset '%s' 글자 '%s'가 범례에 없다" % [entries["terrain_preset"][id]["file"], id, ch])
+
+
+# ---------- 3-1b. 맵 도달 가능성(경고): 시작 자리에서 걸어서·뛰어내려 닿지 않는 생물 자리·이동 칸·전투 구역 ----------
+
+func _check_map_reach() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or not tree.root.has_node("RulesDB"):
+		return
+	var db: Node = tree.root.get_node("RulesDB")
+	if db.ids("surface").is_empty():
+		db.reload()  # 검증 도구는 오토로드 _ready 전에 돈다(표면·지형 프리셋이 필요하다)
+	# 규칙 스크립트는 RulesDB(오토로드)를 쓰므로 실행 중에 불러온다
+	var GW: GDScript = load("res://scripts/rules/grid_world.gd")
+	var SS: GDScript = load("res://scripts/rules/surface_system.gd")
+	var ML: GDScript = load("res://scripts/rules/map_loader.gd")
+	var MC: GDScript = load("res://scripts/rules/map_check.gd")
+	for id: String in entries.get("map", {}).keys():
+		var rec: Dictionary = entries["map"][id]
+		var grid: Node = GW.new()
+		var surf: Node = SS.new()
+		surf.setup(grid)
+		ML.load_into(grid, surf, rec["entry"])
+		var r: Dictionary = MC.run(grid, rec["entry"])
+		for u: Array in r["unreached"]:
+			warnings.append("%s: map '%s' %s %s에 걸어서 닿지 않는다(점프만으로는 대체 경로가 아니다)" % [rec["file"], id, u[0], str(u[1])])
+		for u: Array in r["big_blocked"]:
+			warnings.append("%s: map '%s' %s에 2×2 생물이 지나갈 길이 없다" % [rec["file"], id, u[0]])
+		if int(r["isolated"]) > 0:
+			info.append("map '%s': 걸어서 닿지 않는 바닥 칸 %d" % [id, r["isolated"]])
+		grid.free()
+		surf.free()
 
 
 # ---------- 3. ID 참조 ----------

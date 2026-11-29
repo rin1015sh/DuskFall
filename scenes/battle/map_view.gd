@@ -23,6 +23,7 @@ const OVERLAY_SHADER := preload("res://scenes/battle/overlay.gdshader")
 const FLOOR_SHADER := preload("res://scenes/battle/floor.gdshader")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
+const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 ## 자연 지형 장식: 절벽 위(풀·덤불·작은 바위)·절벽 아래(바위·이끼 바위) — [키트 id, 변형, 확률]
 const CLIFF_TOP_DECOR := [["grass_tall", "a", 0.22], ["grass_tall", "c", 0.14], ["bush", "a", 0.06], ["rock", "small_a", 0.08]]
 const CLIFF_FOOT_DECOR := [["rock", "medium_a", 0.12], ["rock", "small_b", 0.12], ["boulder_mossy", "a", 0.04], ["grass_tall", "b", 0.1]]
@@ -137,8 +138,8 @@ const CAP_MOSS := 0.05
 const CAP_SHADE := [0.78, 0.5, 0.22]
 ## 자연 지형(없으면 블록 지형)
 var natural: RefCounted
-## 지형 도장이 덮은 칸(바닥 그림 floor) — 규칙 쪽 map_stamps.gd와 같은 계산
-var _stamp_cells := {}
+## 맵 칸 표(scripts/rules/map_shapes.gd — 규칙 쪽과 같은 굽기): 칸 바닥 그림·층이 만든 소품
+var _table := {}
 ## 칸 빛 단계(규칙 light_at)와 그 어둠(V.DARK_ALPHA) — 바뀐 칸만 다시 잰다(_update_light)
 var _light_lv := PackedByteArray()
 var _dark := PackedFloat32Array()
@@ -251,7 +252,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	sorted = sorted_layer
 	kit = DungeonKit.open()
 	kit.tileset()
-	_stamp_cells = MapStamps.cells(map)
+	_table = MapShapes.bake(map) if not map.is_empty() else {}
 	_make_mat("floors", FLOOR_SHADER, false)
 	_make_mat("wall_tops", TERRAIN_SHADER, true)
 	_make_mat("wall_faces", TERRAIN_SHADER, true)
@@ -348,20 +349,11 @@ func _floor_id(c: Vector2i) -> String:
 	var mat: String = grid.material(c)
 	if mat == "burnt_ground":
 		return "ground_ash"
-	if _stamp_cells.has(c) and (_stamp_cells[c] as Dictionary).has("floor"):
-		return _stamp_cells[c]["floor"]
-	var ch := _legend_char(c)
-	var floors: Dictionary = art().get("floors", {})
-	if floors.has(ch):
-		return floors[ch]
+	if not _table.is_empty() and c.x < int(_table["w"]) and c.y < int(_table["h"]):
+		var f: String = _table["floor"][c.y * int(_table["w"]) + c.x]
+		if f != "":
+			return f
 	return MATERIAL_FLOORS.get(mat, "floor_flag")
-
-
-func _legend_char(c: Vector2i) -> String:
-	var rows: Array = map.get("rows", [])
-	if c.y < rows.size() and c.x < String(rows[c.y]).length():
-		return String(rows[c.y])[c.x]
-	return ""
 
 
 func _sheet_size(sheet: String) -> Vector2:
@@ -372,7 +364,7 @@ func _sheet_size(sheet: String) -> Vector2:
 ## 한 번만: 소품(맵 데이터 art.props)
 func _build_props() -> void:
 	_prof("")
-	for p: Dictionary in art().get("props", []) + MapStamps.props(map):
+	for p: Dictionary in art().get("props", []) + MapStamps.props(map) + (_table.get("props", []) as Array):
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
 		var node: Node3D = Kit3D.make(kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0))})
 		node.position = _prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))

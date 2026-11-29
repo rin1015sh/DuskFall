@@ -1,34 +1,34 @@
 extends RefCounted
 ## 맵 데이터(data/maps/<id>.json)를 GridWorld·SurfaceSystem에 채운다(룰북 8단계 '무기와 맵 칸').
-## 글자 지도 + 범례 판. 생물 배치(spawns)는 돌려주기만 하고, 생물을 만드는 쪽이 놓는다.
+## 글자 지도·도형 층·도장(map_shapes.gd가 칸 표로 굽는다). 생물 배치(spawns)는 돌려주기만 하고, 생물을 만드는 쪽이 놓는다.
 
 const LIGHT := {"bright": 2, "dim": 1, "dark": 0}
-const MapStamps := preload("res://scripts/rules/map_stamps.gd")
+const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
 
 ## 결과: {"spawns": {spawn id: Vector2i}, "spawn_info": {spawn id: {"facing", "dialogue", "team"}},
 ##        "traps": [...], "examines": [...]} — 함정·살펴보기는 world["traps"]·world["examines"]에 넣는다(Interact).
 static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary:
-	var rows: Array = map["rows"]
-	var w: int = rows[0].length()
-	grid.setup(w, rows.size(), "stone", LIGHT.get(map.get("light", "bright"), 2))
-	var legend: Dictionary = map["legend"]
-	var water: Array = []
-	for y in rows.size():
+	# 글자 지도·도형 층·도장을 칸 표로 굽고(map_shapes.gd) 격자에 옮긴다
+	var tb: Dictionary = MapShapes.bake(map)
+	var w: int = tb["w"]
+	grid.setup(w, int(tb["h"]), MapShapes.DEFAULT_MATERIAL, LIGHT.get(map.get("light", "bright"), 2))
+	for y in int(tb["h"]):
 		for x in w:
-			var key: String = rows[y][x]
+			var i := y * w + x
 			var cell := Vector2i(x, y)
-			var l: Dictionary = legend.get(key, {})
-			if l.has("material"):
-				grid.set_material(cell, l["material"])
-			if l.has("height"):
-				grid.set_height(cell, l["height"])
-			for f: String in l.get("flags", []):
-				grid.set_flag(cell, f)
-			if l.has("surface"):
-				water.append([cell, l["surface"]])
-	# 지형 도장(프리셋): 글자 지도를 덮어쓴다(높이·재질·플래그·빛)
-	MapStamps.apply(grid, map)
+			if tb["material"][i] != MapShapes.DEFAULT_MATERIAL:
+				grid.set_material(cell, tb["material"][i])
+			if tb["height"][i] != 0:
+				grid.set_height(cell, tb["height"][i])
+	for i: int in tb["flags"]:
+		for f: String in tb["flags"][i]:
+			grid.set_flag(Vector2i(i % w, i / w), f)
+	for i: int in tb["light"]:
+		grid.set_base_light(Vector2i(i % w, i / w), int(tb["light"][i]))
+	var water: Array = []
+	for i: int in tb["surface"]:
+		water.append([Vector2i(i % w, i / w), tb["surface"][i]])
 	for item: Array in water:
 		# 맵에 배치한 표면은 영구(4단계 물: 맵 배치는 영구)
 		surfaces.place_surface([item[0]], item[1], {"turns": -1})
@@ -43,6 +43,10 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 			for flag: String in fr["flags"]:
 				grid.set_flag(c, flag)
 	for z: Dictionary in map.get("zones", []):
+		if z.has("points"):
+			for i: int in MapShapes._region_cells(tb, MapShapes._points(z["points"]), 0.0, 0):
+				grid.add_zone(Vector2i(i % w, i / w), z["id"])
+			continue
 		var r: Array = z["rect"]
 		for y in range(r[1], r[1] + r[3]):
 			for x in range(r[0], r[0] + r[2]):

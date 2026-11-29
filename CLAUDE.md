@@ -32,6 +32,10 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
 - 큰 맵(2026-11-28): 칸 데이터는 GridWorld set_*·place_object·remove_object로만 바꾼다(바뀐 칸 기록 → `take_changes`). map_view.refresh는 바뀐 칸·빛이 달라진 칸이 든
   지형 덩어리(CHUNK 16칸)만 다시 쌓고 표면·물체 그림도 바뀐 칸만(물체 사전 art를 그 자리에서 고친 것은 매번 대 봄). 빛 단계는 캐시(_light_lv — 달라진 광원 둘레만 다시 잼).
   자연 지형 빠른 길(고요한 칸·해 쪽 상자 그림자 0)은 계산한 것과 똑같아야 한다(tests/test_big_map.gd). 측정 `godot --headless --path . -s res://tools/perf_map.gd -- --base=hill_path --tiles=7x11`.
+- 맵 굽기(2026-11-29): 맵은 글자 지도(rows + legend) 또는 도형 층(size + seed + layers — fill·region·path·river·wall·stamp·flags·light·scatter)으로 쓰고
+  scripts/rules/map_shapes.gd가 칸 표(높이·재질·바닥 그림·플래그·표면·빛·층 소품)로 굽는다 — map_loader(규칙)와 map_view(바닥 그림·소품)가 같은 표를 읽는다.
+  region edge slope = 비탈 띠 자동(이웃 높이 차 ≤ 1), path grade = 칸마다 1단계 이하로 깎고 채움. 맵 점검 scripts/rules/map_check.gd(데이터 검증 경고 — 걸어서 닿지 않는 곳),
+  미리보기 `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png>`. 시범 맵 forest_ford.
 - 모든 규칙 데이터는 효과 모델로 쓴다: 훅 → 조건 → 대상·범위 → 효과 목록.
   효과 종류는 룰북 8단계 목록 안에서만 쓴다. 새 종류가 필요하면 엔진에 먼저 추가하고 `changes.md`에 기록한다.
 - 효과 모델로 표현이 안 되는 것만 데이터에 `"script": "<id>"`를 달고 `res://scripts/rules/effects/<id>.gd`에 구현한다.
@@ -50,7 +54,7 @@ res://
   data/content/   spells.json weapons.json armor.json items.json feats.json backgrounds.json species.json shops.json terrain_presets.json
   data/classes/   <class>.json
   data/monsters/  <monster>.json
-  data/maps/      <map>.json
+  data/maps/      <map>.json(글자 지도 또는 도형 층 — scripts/rules/map_shapes.gd)
   data/dialogues/ <dialogue>.json (대화 노드·판정·효과)
   data/schema/    <kind>.schema.json
   scripts/rules/  엔진 코드, effects/ 스크립트 효과

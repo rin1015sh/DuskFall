@@ -1,18 +1,19 @@
 {
-  "$comment": "맵 파일 스키마(룰북 8단계 '무기와 맵 칸': 레이어별 2차원 배열). 첫 판: 글자 지도 + 범례.",
+  "$comment": "맵 파일 스키마(룰북 8단계 '무기와 맵 칸'). 글자 지도(rows + legend) 또는 도형 층(size + layers — scripts/rules/map_shapes.gd가 칸 표로 굽는다). 둘 다 써도 된다(글자 지도가 맨 아래층).",
   "type": "object",
   "required": [
     "schema",
     "id",
     "name",
-    "legend",
-    "rows",
     "source"
   ],
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "map_v1"
+      "enum": [
+        "map_v1",
+        "map_v2"
+      ]
     },
     "id": {
       "type": "string",
@@ -150,8 +151,7 @@
       "items": {
         "type": "object",
         "required": [
-          "id",
-          "rect"
+          "id"
         ],
         "additionalProperties": false,
         "properties": {
@@ -166,8 +166,32 @@
               "type": "integer",
               "minimum": 0
             }
+          },
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
           }
-        }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "rect"
+            ]
+          },
+          {
+            "required": [
+              "points"
+            ]
+          }
+        ]
       }
     },
     "objects": {
@@ -817,6 +841,223 @@
           }
         }
       }
+    },
+    "size": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 512
+      }
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "fill",
+              "region",
+              "path",
+              "river",
+              "wall",
+              "stamp",
+              "flags",
+              "light",
+              "scatter"
+            ]
+          },
+          "note_ko": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "material": {
+            "type": "string"
+          },
+          "floor": {
+            "type": "string"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "height_mode": {
+            "enum": [
+              "set",
+              "add"
+            ]
+          },
+          "wobble": {
+            "type": "number",
+            "minimum": 0
+          },
+          "edge": {
+            "enum": [
+              "slope",
+              "cliff",
+              "none"
+            ]
+          },
+          "run": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "paint_slope": {
+            "type": "boolean"
+          },
+          "climb": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.5
+              },
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0.5
+                }
+              }
+            ]
+          },
+          "grade": {
+            "type": "boolean"
+          },
+          "surface": {
+            "type": "string"
+          },
+          "bank": {
+            "type": "string"
+          },
+          "bank_floor": {
+            "type": "string"
+          },
+          "bank_width": {
+            "type": "number",
+            "minimum": 0
+          },
+          "thick": {
+            "type": "number",
+            "minimum": 1
+          },
+          "breaks": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "preset": {
+            "type": "string"
+          },
+          "at": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "rot": {
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ]
+          },
+          "flip": {
+            "type": "boolean"
+          },
+          "base": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "remove": {
+            "type": "boolean"
+          },
+          "light": {
+            "enum": [
+              "bright",
+              "dim",
+              "dark"
+            ]
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3
+            }
+          },
+          "density": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "min_gap": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "block": {
+            "type": "boolean"
+          }
+        }
+      }
     }
-  }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "rows",
+        "legend"
+      ]
+    },
+    {
+      "required": [
+        "size",
+        "layers"
+      ]
+    }
+  ]
 }
