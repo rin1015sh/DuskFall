@@ -142,10 +142,11 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 		return false
 	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != c and not o.is_hostile_to(c))
 	var danger := _danger_map(grid, c)
+	var reach: Dictionary = grid.reachable_from(c, allies)  # 닿지 않는 칸은 길찾기 없이 건너뛴다(결과는 같다)
 	for cell in grid.occupied_cells(target):
 		for d in grid.DIRS_8:
 			var n: Vector2i = cell + d
-			if not grid.in_bounds(n) or grid.blocks_movement(n) or grid.creature_at(n) != null:
+			if not grid.in_bounds(n) or grid.blocks_movement(n) or grid.creature_at(n) != null or not reach.has(n):
 				continue
 			var p: Dictionary = grid.find_path(c, n, -1, allies, danger)
 			if not p.is_empty() and p["cost"] < best_cost:
@@ -158,8 +159,13 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 	var stop: Vector2i = grid.cell_of(c)
 	var spent := 0
 	var cur: Vector2i = stop
+	var sz: int = grid.size_of(c)
 	for n: Vector2i in path["path"]:
-		spent += grid.step_cost(cur, n)
+		# 걸음 비용은 Combat.move와 똑같이 — 큰 생물은 덮는 칸 중 가장 비싼 칸(거미줄 등 어려운 지형), 능력 태그(어려운 지형 무시)도
+		var st := 0
+		for fc in grid.footprint(n, sz):
+			st = maxi(st, grid.step_cost(fc - (n - cur), fc, c))
+		spent += st
 		if spent > budget:
 			break
 		cur = n

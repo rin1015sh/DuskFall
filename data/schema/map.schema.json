@@ -1041,6 +1041,24 @@
           },
           "block": {
             "type": "boolean"
+          },
+          "deep_width": {
+            "type": "number",
+            "minimum": 0
+          },
+          "deep_surface": {
+            "type": "string"
+          },
+          "deep_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surface_chance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
           }
         }
       }

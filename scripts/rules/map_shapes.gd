@@ -9,14 +9,17 @@ extends RefCounted
 ##
 ## 층(type) — 좌표는 칸 단위(소수 가능, 칸 가운데 = x + 0.5):
 ##   fill    {material, floor, height}                       온 맵
-##   region  {points, height, height_mode set|add, wobble, material, floor, edge slope|cliff|none, run, climb: [[x, y]]}
+##   region  {points, height, height_mode set|add, wobble, material, floor, edge slope|cliff|none, run, climb: [[x, y]],
+##            surface(""면 지움), surface_chance(칸마다 확률 — 거미줄 덩어리 등)}
 ##           다각형 안(외곽선을 wobble칸 잡음으로 흔듦). edge slope = 바깥으로 run칸마다 1단계씩 내려가는 비탈 띠(걸어서 오른다),
 ##           cliff = 그대로 끊김(2단계 이상이면 절벽 — climb 칸만 오르기 지점)
 ##   path    {points, width, material, floor, grade(기본 true), wobble, surface}
 ##           부드러운 곡선 띠. grade면 높이를 깎고 채워 가운데 줄이 칸마다 1단계 이하(걸어서 간다). 벽·통행 막힘을 지운다.
 ##           surface = ""면 표면을 지운다(물을 건너는 여울·다리 자리)
-##   river   {points, width: n 또는 [시작, 끝], surface(기본 water), material, floor, bank, bank_floor, bank_width}
-##           곡선 띠에 물 표면, 높이는 깎기만(물은 언덕을 오르지 않는다), 둑 재질
+##   river   {points, width: n 또는 [시작, 끝], surface(기본 water), material, floor, bank, bank_floor, bank_width,
+##            deep_width, deep_surface(기본 deep_water), deep_flags(기본 ["impassable"])}
+##           곡선 띠에 물 표면, 높이는 깎기만(물은 언덕을 오르지 않는다), 둑 재질. deep_width면 가운데 깊은 물길(기본 통행 막힘 —
+##           다리·여울 길(path)이 건너는 자리만 지나간다)
 ##   wall    {points, thick, breaks, material}          꺾인 선을 따라 벽(breaks = 무너진 틈 비율 — 다른 길이 된다)
 ##   stamp   {preset, at, rot, flip, base}              지형 프리셋(map_stamps.gd)
 ##   flags   {points, flags, remove}                     다각형 안에 플래그(remove면 지움)
@@ -218,6 +221,11 @@ static func _layer_region(t: Dictionary, layer: Dictionary, li: int) -> void:
 			t["height"][i] = h if mode == "set" else int(t["height"][i]) + h
 		top[i] = int(t["height"][i])
 		_paint(t, i, layer)
+		if layer.has("surface"):
+			if String(layer["surface"]) == "":
+				(t["surface"] as Dictionary).erase(i)
+			elif float(layer.get("surface_chance", 1.0)) >= 1.0 or rand(i % int(t["w"]), i / int(t["w"]), int(t["seed"]) + li * 17 + 3) < float(layer["surface_chance"]):
+				t["surface"][i] = String(layer["surface"])
 	if has_h and String(layer.get("edge", "slope")) == "slope":
 		_slope_band(t, cells, maxi(1, int(layer.get("run", 1))), layer)
 	for c: Array in layer.get("climb", []):
@@ -311,6 +319,8 @@ static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) 
 	var m := maxf(w0, w1) * 0.5 + bank_w + wob + 1.0
 	var band := {}
 	var bank := {}
+	var deep := {}
+	var deep_half := float(layer.get("deep_width", 0.0)) * 0.5 if river else 0.0
 	for y in range(maxi(0, floori(lo.y - m)), mini(int(t["h"]), ceili(hi.y + m) + 1)):
 		for x in range(maxi(0, floori(lo.x - m)), mini(w, ceili(hi.x + m) + 1)):
 			var p := Vector2(x + 0.5, y + 0.5)
@@ -326,6 +336,8 @@ static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) 
 			var i := y * w + x
 			if d <= half:
 				band[i] = bs
+				if deep_half > 0.0 and d <= deep_half:
+					deep[i] = true
 			elif river and d <= half + bank_w:
 				bank[i] = bs
 	for i: int in band:
@@ -336,6 +348,10 @@ static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) 
 		set_flag(t, i, "impassable", false)
 		if river:
 			t["surface"][i] = String(layer.get("surface", "water"))
+			if deep.has(i):
+				t["surface"][i] = String(layer.get("deep_surface", "deep_water"))
+				for f: String in layer.get("deep_flags", ["impassable"]):
+					set_flag(t, i, f)
 		elif layer.has("surface"):
 			if String(layer["surface"]) == "":
 				(t["surface"] as Dictionary).erase(i)

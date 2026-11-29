@@ -1,0 +1,2689 @@
+{
+ "schema": "map_v2",
+ "id": "ashbrook_vale",
+ "name": {
+  "ko": "잿개울 골짜기",
+  "en": "Ashbrook Vale"
+ },
+ "note_ko": "3단계 시범 지역(160×140): 남쪽 숲길에서 시작해 강(깊은 물길 — 다리·통나무·숨은 여울로만 건넘)을 넘어 감시탑 고원으로. 전투 5곳(불탄 농가·다리 통행소·고블린 움푹 땅·감시탑·거미 숲), 곳마다 접근로 셋.",
+ "size": [
+  160,
+  140
+ ],
+ "seed": 23,
+ "light": "bright",
+ "layers": [
+  {
+   "type": "fill",
+   "material": "grass",
+   "floor": "ground_meadow",
+   "height": 1
+  },
+  {
+   "type": "region",
+   "note_ko": "북쪽 능선",
+   "points": [
+    [
+     34,
+     3
+    ],
+    [
+     126,
+     3
+    ],
+    [
+     132,
+     20
+    ],
+    [
+     118,
+     40
+    ],
+    [
+     96,
+     44
+    ],
+    [
+     66,
+     44
+    ],
+    [
+     46,
+     38
+    ],
+    [
+     38,
+     22
+    ]
+   ],
+   "height": 4,
+   "wobble": 3.0,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "서쪽 바위 능선(고블린 땅 위 절벽)",
+   "points": [
+    [
+     3,
+     10
+    ],
+    [
+     36,
+     8
+    ],
+    [
+     40,
+     22
+    ],
+    [
+     34,
+     30
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     6,
+     48
+    ],
+    [
+     3,
+     44
+    ]
+   ],
+   "height": 3,
+   "wobble": 2.0,
+   "material": "grass",
+   "floor": "ground_rock",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "고블린 움푹 땅",
+   "points": [
+    [
+     16,
+     34
+    ],
+    [
+     34,
+     30
+    ],
+    [
+     44,
+     36
+    ],
+    [
+     46,
+     50
+    ],
+    [
+     34,
+     58
+    ],
+    [
+     18,
+     56
+    ],
+    [
+     12,
+     46
+    ]
+   ],
+   "height": 0,
+   "wobble": 1.5,
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "감시탑 고원",
+   "points": [
+    [
+     70,
+     10
+    ],
+    [
+     92,
+     8
+    ],
+    [
+     100,
+     22
+    ],
+    [
+     90,
+     32
+    ],
+    [
+     72,
+     30
+    ],
+    [
+     66,
+     20
+    ]
+   ],
+   "height": 6,
+   "wobble": 1.2,
+   "material": "grass",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "climb": [
+    [
+     82,
+     9
+    ],
+    [
+     82,
+     8
+    ]
+   ]
+  },
+  {
+   "type": "region",
+   "note_ko": "동쪽 돌무더기 비탈",
+   "points": [
+    [
+     98,
+     18
+    ],
+    [
+     104,
+     18
+    ],
+    [
+     106,
+     26
+    ],
+    [
+     100,
+     28
+    ]
+   ],
+   "height": 5,
+   "wobble": 0.5,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "slope"
+  },
+  {
+   "type": "region",
+   "note_ko": "동쪽 바위 언덕",
+   "points": [
+    [
+     118,
+     96
+    ],
+    [
+     146,
+     90
+    ],
+    [
+     152,
+     108
+    ],
+    [
+     132,
+     116
+    ],
+    [
+     116,
+     108
+    ]
+   ],
+   "height": 3,
+   "wobble": 2.5,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "거미 숲 바닥",
+   "points": [
+    [
+     124,
+     44
+    ],
+    [
+     152,
+     40
+    ],
+    [
+     156,
+     64
+    ],
+    [
+     140,
+     70
+    ],
+    [
+     122,
+     62
+    ]
+   ],
+   "material": "grass",
+   "floor": "ground_forest",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "거미줄 덩어리",
+   "points": [
+    [
+     132,
+     48
+    ],
+    [
+     148,
+     46
+    ],
+    [
+     150,
+     60
+    ],
+    [
+     136,
+     62
+    ]
+   ],
+   "surface": "web",
+   "surface_chance": 0.22,
+   "edge": "none"
+  },
+  {
+   "type": "light",
+   "note_ko": "거미 숲 어스름",
+   "points": [
+    [
+     124,
+     44
+    ],
+    [
+     152,
+     40
+    ],
+    [
+     156,
+     64
+    ],
+    [
+     140,
+     70
+    ],
+    [
+     122,
+     62
+    ]
+   ],
+   "light": "dim"
+  },
+  {
+   "type": "river",
+   "note_ko": "잿개울",
+   "points": [
+    [
+     0,
+     76
+    ],
+    [
+     24,
+     72
+    ],
+    [
+     48,
+     76
+    ],
+    [
+     72,
+     80
+    ],
+    [
+     100,
+     74
+    ],
+    [
+     124,
+     78
+    ],
+    [
+     160,
+     84
+    ]
+   ],
+   "width": [
+    5,
+    8
+   ],
+   "deep_width": 2.4,
+   "bank": "earth",
+   "bank_floor": "floor_dirt",
+   "material": "earth",
+   "floor": "ground_mud"
+  },
+  {
+   "type": "wall",
+   "note_ko": "맵 테두리",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     159,
+     0
+    ],
+    [
+     159,
+     139
+    ],
+    [
+     0,
+     139
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "region",
+   "note_ko": "농가 마당",
+   "points": [
+    [
+     18,
+     98
+    ],
+    [
+     42,
+     96
+    ],
+    [
+     44,
+     114
+    ],
+    [
+     20,
+     116
+    ]
+   ],
+   "material": "earth",
+   "floor": "floor_dirt",
+   "edge": "none"
+  },
+  {
+   "type": "wall",
+   "note_ko": "농가 돌담(틈)",
+   "points": [
+    [
+     16,
+     94
+    ],
+    [
+     46,
+     94
+    ],
+    [
+     46,
+     118
+    ],
+    [
+     16,
+     118
+    ],
+    [
+     16,
+     94
+    ]
+   ],
+   "thick": 1,
+   "breaks": 0.18,
+   "material": "stone"
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 숲",
+   "points": [
+    [
+     1,
+     122
+    ],
+    [
+     60,
+     118
+    ],
+    [
+     70,
+     128
+    ],
+    [
+     100,
+     126
+    ],
+    [
+     158,
+     118
+    ],
+    [
+     158,
+     138
+    ],
+    [
+     1,
+     138
+    ]
+   ],
+   "props": [
+    [
+     "tree_broadleaf",
+     4,
+     "a"
+    ],
+    [
+     "tree_broadleaf",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "c"
+    ],
+    [
+     "tree_pine",
+     3,
+     "a"
+    ],
+    [
+     "tree_pine",
+     2,
+     "b"
+    ]
+   ],
+   "density": 0.55,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 숲",
+   "points": [
+    [
+     1,
+     50
+    ],
+    [
+     10,
+     54
+    ],
+    [
+     14,
+     90
+    ],
+    [
+     8,
+     120
+    ],
+    [
+     1,
+     120
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     3,
+     "a"
+    ],
+    [
+     "tree_pine",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "a"
+    ]
+   ],
+   "density": 0.55,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "북쪽 숲(능선 뒤)",
+   "points": [
+    [
+     1,
+     1
+    ],
+    [
+     158,
+     1
+    ],
+    [
+     158,
+     10
+    ],
+    [
+     100,
+     6
+    ],
+    [
+     60,
+     6
+    ],
+    [
+     1,
+     8
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     3,
+     "a"
+    ],
+    [
+     "tree_pine",
+     2,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     1,
+     "a"
+    ]
+   ],
+   "density": 0.6,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "거미 숲 북쪽 가장자리 나무",
+   "points": [
+    [
+     124,
+     44
+    ],
+    [
+     152,
+     40
+    ],
+    [
+     154,
+     47
+    ],
+    [
+     126,
+     49
+    ]
+   ],
+   "props": [
+    [
+     "tree_broadleaf",
+     3,
+     "c"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "b"
+    ],
+    [
+     "tree_pine",
+     2,
+     "a"
+    ]
+   ],
+   "density": 0.45,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "거미 숲 동쪽·남쪽 가장자리 나무",
+   "points": [
+    [
+     150,
+     46
+    ],
+    [
+     156,
+     64
+    ],
+    [
+     140,
+     70
+    ],
+    [
+     122,
+     62
+    ],
+    [
+     128,
+     61
+    ],
+    [
+     140,
+     64
+    ],
+    [
+     150,
+     58
+    ]
+   ],
+   "props": [
+    [
+     "tree_broadleaf",
+     3,
+     "c"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "b"
+    ],
+    [
+     "tree_pine",
+     2,
+     "a"
+    ]
+   ],
+   "density": 0.4,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "거미 숲 안 드문 나무(빈터는 거미줄)",
+   "points": [
+    [
+     128,
+     50
+    ],
+    [
+     148,
+     48
+    ],
+    [
+     148,
+     58
+    ],
+    [
+     132,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "tree_broadleaf",
+     3,
+     "c"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "b"
+    ],
+    [
+     "tree_pine",
+     2,
+     "a"
+    ]
+   ],
+   "density": 0.06,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "동쪽 돌 비탈을 가리는 나무",
+   "points": [
+    [
+     100,
+     30
+    ],
+    [
+     112,
+     26
+    ],
+    [
+     116,
+     40
+    ],
+    [
+     102,
+     42
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     3,
+     "a"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "b"
+    ]
+   ],
+   "density": 0.6,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들판 덤불·바위",
+   "props": [
+    [
+     "bush",
+     4,
+     "a"
+    ],
+    [
+     "bush",
+     2,
+     "flowering"
+    ],
+    [
+     "grass_tall",
+     3,
+     "a"
+    ],
+    [
+     "grass_tall",
+     2,
+     "b"
+    ],
+    [
+     "boulder_mossy",
+     1,
+     "b"
+    ],
+    [
+     "stump",
+     1,
+     "a"
+    ],
+    [
+     "log",
+     1,
+     "mossy"
+    ]
+   ],
+   "density": 0.025,
+   "min_gap": 1
+  },
+  {
+   "type": "path",
+   "note_ko": "큰길: 남쪽 숲길 → 다리 → 통행소",
+   "points": [
+    [
+     80,
+     138
+    ],
+    [
+     78,
+     124
+    ],
+    [
+     70,
+     110
+    ],
+    [
+     71,
+     98
+    ],
+    [
+     71,
+     88
+    ],
+    [
+     71,
+     80
+    ],
+    [
+     71,
+     72
+    ],
+    [
+     74,
+     64
+    ],
+    [
+     76,
+     58
+    ]
+   ],
+   "width": 3,
+   "material": "earth",
+   "floor": "floor_dirt",
+   "surface": ""
+  },
+  {
+   "type": "path",
+   "note_ko": "감시탑 지그재그 비탈길",
+   "points": [
+    [
+     76,
+     58
+    ],
+    [
+     64,
+     52
+    ],
+    [
+     60,
+     46
+    ],
+    [
+     74,
+     42
+    ],
+    [
+     86,
+     38
+    ],
+    [
+     78,
+     34
+    ],
+    [
+     80,
+     30
+    ]
+   ],
+   "width": 2.5,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "농가 갈래길",
+   "points": [
+    [
+     72,
+     104
+    ],
+    [
+     56,
+     102
+    ],
+    [
+     46,
+     104
+    ],
+    [
+     38,
+     106
+    ]
+   ],
+   "width": 2.5,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "고블린 땅 정면 길(통나무 다리로)",
+   "points": [
+    [
+     70,
+     96
+    ],
+    [
+     52,
+     90
+    ],
+    [
+     36,
+     86
+    ],
+    [
+     30,
+     83
+    ]
+   ],
+   "width": 2,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "쓰러진 통나무 다리(상류)",
+   "points": [
+    [
+     30,
+     66
+    ],
+    [
+     30,
+     82
+    ]
+   ],
+   "width": 1.2,
+   "material": "wood",
+   "floor": "floor_dirt",
+   "surface": "",
+   "wobble": 0
+  },
+  {
+   "type": "path",
+   "note_ko": "고블린 땅으로 내려가는 길",
+   "points": [
+    [
+     30,
+     66
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     38,
+     54
+    ]
+   ],
+   "width": 2,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "서쪽 좁은 골짜기 몰래 길",
+   "points": [
+    [
+     6,
+     64
+    ],
+    [
+     6,
+     52
+    ],
+    [
+     10,
+     40
+    ],
+    [
+     18,
+     38
+    ]
+   ],
+   "width": 1.5,
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "grade": true
+  },
+  {
+   "type": "path",
+   "note_ko": "숨은 여울(하류)",
+   "points": [
+    [
+     118,
+     92
+    ],
+    [
+     121,
+     84
+    ],
+    [
+     122,
+     74
+    ],
+    [
+     124,
+     66
+    ]
+   ],
+   "width": 2,
+   "material": "earth",
+   "floor": "ground_mud",
+   "surface": "water"
+  },
+  {
+   "type": "path",
+   "note_ko": "동쪽 길: 큰길 → 언덕 → 거미 숲",
+   "points": [
+    [
+     74,
+     68
+    ],
+    [
+     96,
+     64
+    ],
+    [
+     112,
+     62
+    ],
+    [
+     124,
+     58
+    ]
+   ],
+   "width": 2.5,
+   "material": "earth",
+   "floor": "floor_dirt"
+  }
+ ],
+ "spawns": [
+  {
+   "id": "fighter",
+   "cell": [
+    79,
+    134
+   ]
+  },
+  {
+   "id": "rogue",
+   "cell": [
+    80,
+    134
+   ]
+  },
+  {
+   "id": "cleric",
+   "cell": [
+    78,
+    135
+   ]
+  },
+  {
+   "id": "wizard",
+   "cell": [
+    80,
+    135
+   ]
+  },
+  {
+   "id": "farm_wolf_a",
+   "cell": [
+    30,
+    104
+   ],
+   "monster": "wolf",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "vale_wolves"
+  },
+  {
+   "id": "farm_wolf_c",
+   "cell": [
+    25,
+    107
+   ],
+   "monster": "wolf",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "vale_wolves"
+  },
+  {
+   "id": "toll_boss",
+   "cell": [
+    73,
+    72
+   ],
+   "monster": "bandit",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "toll_bandits",
+   "dialogue": "bandit_toll"
+  },
+  {
+   "id": "toll_bandit_a",
+   "cell": [
+    68,
+    71
+   ],
+   "monster": "bandit",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "toll_bandits"
+  },
+  {
+   "id": "toll_bandit_b",
+   "cell": [
+    78,
+    69
+   ],
+   "monster": "bandit",
+   "facing": [
+    -1,
+    1
+   ],
+   "faction": "toll_bandits"
+  },
+  {
+   "id": "hollow_boss",
+   "cell": [
+    30,
+    41
+   ],
+   "monster": "goblin_boss",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "hollow_goblins"
+  },
+  {
+   "id": "hollow_goblin_a",
+   "cell": [
+    27,
+    45
+   ],
+   "monster": "goblin_warrior",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "hollow_goblins"
+  },
+  {
+   "id": "hollow_lookout",
+   "cell": [
+    26,
+    31
+   ],
+   "monster": "goblin_warrior",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "hollow_goblins"
+  },
+  {
+   "id": "tower_captain",
+   "cell": [
+    82,
+    21
+   ],
+   "monster": "bandit_captain",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "tower_bandits"
+  },
+  {
+   "id": "tower_bandit_a",
+   "cell": [
+    76,
+    23
+   ],
+   "monster": "bandit",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "tower_bandits"
+  },
+  {
+   "id": "grove_spider_a",
+   "cell": [
+    138,
+    53
+   ],
+   "monster": "giant_spider",
+   "facing": [
+    -1,
+    1
+   ],
+   "faction": "grove_spiders"
+  },
+  {
+   "id": "grove_spider_b",
+   "cell": [
+    146,
+    59
+   ],
+   "monster": "giant_spider",
+   "facing": [
+    -1,
+    0
+   ],
+   "faction": "grove_spiders"
+  }
+ ],
+ "source": "original",
+ "art": {
+  "terrain": "natural",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "wall": "cave",
+  "wall_top": "cave",
+  "cliff": "cave",
+  "props": [
+   {
+    "id": "burnt_house",
+    "v": "ruin",
+    "at": [
+     27,
+     101
+    ]
+   },
+   {
+    "id": "chicken_coop",
+    "v": "broken",
+    "at": [
+     38,
+     100
+    ]
+   },
+   {
+    "id": "hay_bale",
+    "v": "stack",
+    "at": [
+     40,
+     108
+    ]
+   },
+   {
+    "id": "hay_bale",
+    "v": "loose",
+    "at": [
+     37,
+     111
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     22,
+     111
+    ]
+   },
+   {
+    "id": "well",
+    "v": "broken",
+    "at": [
+     32,
+     107
+    ]
+   },
+   {
+    "id": "firepit",
+    "v": "cold",
+    "at": [
+     30,
+     113
+    ]
+   },
+   {
+    "id": "bones",
+    "v": "scatter_a",
+    "at": [
+     35,
+     104
+    ]
+   },
+   {
+    "id": "log",
+    "v": "burnt",
+    "at": [
+     42,
+     113
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "spiked",
+    "at": [
+     64,
+     75
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "spiked",
+    "at": [
+     66,
+     75
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "spiked",
+    "at": [
+     79,
+     75
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "spiked",
+    "at": [
+     81,
+     75
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     65,
+     67
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     82,
+     64
+    ]
+   },
+   {
+    "id": "firepit",
+    "v": "lit",
+    "at": [
+     79,
+     70
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     69,
+     75
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     77,
+     75
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "rolled",
+    "at": [
+     66,
+     70
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "rolled",
+    "at": [
+     84,
+     68
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "barrels",
+    "at": [
+     85,
+     72
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     70,
+     76
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     71,
+     76
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     70,
+     77
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     71,
+     77
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     70,
+     78
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     71,
+     78
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     70,
+     79
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     71,
+     79
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     70,
+     80
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     71,
+     80
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     69,
+     81
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     70,
+     81
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     71,
+     81
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     69,
+     82
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     70,
+     82
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     71,
+     82
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     29,
+     69
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     30,
+     69
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     29,
+     70
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     30,
+     70
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     29,
+     71
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     30,
+     71
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     29,
+     72
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     30,
+     72
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     29,
+     73
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     30,
+     73
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     29,
+     74
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     30,
+     74
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     29,
+     75
+    ]
+   },
+   {
+    "id": "bridge",
+    "v": "wood_v",
+    "at": [
+     30,
+     75
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     24,
+     40
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     37,
+     38
+    ]
+   },
+   {
+    "id": "firepit",
+    "v": "lit",
+    "at": [
+     30,
+     46
+    ]
+   },
+   {
+    "id": "bones",
+    "v": "scatter_a",
+    "at": [
+     21,
+     50
+    ]
+   },
+   {
+    "id": "nest",
+    "v": "base",
+    "at": [
+     18,
+     44
+    ]
+   },
+   {
+    "id": "weapon_rack",
+    "v": "full",
+    "at": [
+     35,
+     52
+    ]
+   },
+   {
+    "id": "sack",
+    "v": "slumped",
+    "at": [
+     40,
+     46
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "spiked",
+    "at": [
+     42,
+     52
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "spiked",
+    "at": [
+     44,
+     50
+    ]
+   },
+   {
+    "id": "watchtower",
+    "v": "ruined",
+    "at": [
+     83,
+     17
+    ]
+   },
+   {
+    "id": "pillar",
+    "v": "broken",
+    "at": [
+     74,
+     14
+    ]
+   },
+   {
+    "id": "pillar",
+    "v": "stump",
+    "at": [
+     90,
+     12
+    ]
+   },
+   {
+    "id": "pillar",
+    "v": "fallen",
+    "at": [
+     93,
+     24
+    ]
+   },
+   {
+    "id": "statue",
+    "v": "headless",
+    "at": [
+     77,
+     25
+    ]
+   },
+   {
+    "id": "rubble",
+    "v": "large",
+    "at": [
+     88,
+     27
+    ]
+   },
+   {
+    "id": "rubble",
+    "v": "scatter",
+    "at": [
+     95,
+     18
+    ]
+   },
+   {
+    "id": "ruin_wall",
+    "v": "low",
+    "at": [
+     72,
+     20
+    ]
+   },
+   {
+    "id": "ruin_wall",
+    "v": "stub",
+    "at": [
+     92,
+     16
+    ]
+   },
+   {
+    "id": "flag_pole",
+    "v": "stripes",
+    "at": [
+     86,
+     22
+    ]
+   },
+   {
+    "id": "firepit",
+    "v": "embers",
+    "at": [
+     80,
+     22
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "rolled",
+    "at": [
+     85,
+     25
+    ]
+   },
+   {
+    "id": "cobweb",
+    "v": "floor",
+    "at": [
+     136,
+     50
+    ]
+   },
+   {
+    "id": "cobweb",
+    "v": "floor",
+    "at": [
+     144,
+     54
+    ]
+   },
+   {
+    "id": "cobweb",
+    "v": "span",
+    "at": [
+     140,
+     47
+    ]
+   },
+   {
+    "id": "bones",
+    "v": "scatter_a",
+    "at": [
+     142,
+     58
+    ]
+   },
+   {
+    "id": "nest",
+    "v": "base",
+    "at": [
+     147,
+     52
+    ]
+   },
+   {
+    "id": "boulder_mossy",
+    "v": "a",
+    "at": [
+     128,
+     98
+    ]
+   },
+   {
+    "id": "boulder_mossy",
+    "v": "b",
+    "at": [
+     140,
+     104
+    ]
+   },
+   {
+    "id": "ruin_wall",
+    "v": "corner",
+    "at": [
+     134,
+     96
+    ]
+   },
+   {
+    "id": "ruin_wall",
+    "v": "straight_a",
+    "at": [
+     136,
+     96
+    ]
+   }
+  ]
+ },
+ "zones": [
+  {
+   "id": "farm",
+   "points": [
+    [
+     14,
+     92
+    ],
+    [
+     48,
+     92
+    ],
+    [
+     48,
+     120
+    ],
+    [
+     14,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "toll",
+   "points": [
+    [
+     58,
+     56
+    ],
+    [
+     92,
+     56
+    ],
+    [
+     92,
+     84
+    ],
+    [
+     58,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "hollow",
+   "points": [
+    [
+     8,
+     26
+    ],
+    [
+     40,
+     24
+    ],
+    [
+     50,
+     34
+    ],
+    [
+     50,
+     60
+    ],
+    [
+     16,
+     60
+    ],
+    [
+     6,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "tower",
+   "points": [
+    [
+     62,
+     4
+    ],
+    [
+     104,
+     4
+    ],
+    [
+     108,
+     34
+    ],
+    [
+     90,
+     40
+    ],
+    [
+     66,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "grove",
+   "points": [
+    [
+     124,
+     44
+    ],
+    [
+     152,
+     40
+    ],
+    [
+     156,
+     64
+    ],
+    [
+     140,
+     70
+    ],
+    [
+     122,
+     62
+    ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "cell": [
+    20,
+    104
+   ],
+   "id": "farm_crate",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {
+    "rations": 2
+   }
+  },
+  {
+   "cell": [
+    34,
+    112
+   ],
+   "id": "oil_barrel",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    86,
+    66
+   ],
+   "id": "toll_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {
+    "dc": 10,
+    "key": "",
+    "locked": true
+   },
+   "loot": {
+    "gold": 40,
+    "potion_of_healing": 1
+   }
+  },
+  {
+   "cell": [
+    63,
+    71
+   ],
+   "id": "oil_barrel",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    40,
+    42
+   ],
+   "id": "hollow_stash",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.closed",
+   "art_open": "chest.open",
+   "loot": {
+    "rations": 2,
+    "alchemists_fire": 1,
+    "gold": 30
+   }
+  },
+  {
+   "cell": [
+    32,
+    44
+   ],
+   "id": "oil_barrel",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    88,
+    20
+   ],
+   "id": "tower_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {
+    "dc": 15,
+    "key": "",
+    "locked": true
+   },
+   "loot": {
+    "gold": 80,
+    "potion_of_greater_healing": 1,
+    "shortsword_plus_1": 1
+   }
+  },
+  {
+   "cell": [
+    141,
+    56
+   ],
+   "id": "lost_pack",
+   "material": "cloth",
+   "hp": 4,
+   "ac": 10,
+   "art": "sack.pile",
+   "loot": {
+    "spell_scroll_cure_wounds": 1,
+    "rations": 2,
+    "cloak_of_protection": 1
+   }
+  },
+  {
+   "cell": [
+    129,
+    100
+   ],
+   "id": "overlook_cache",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {
+    "rations": 2,
+    "potion_of_healing": 1
+   }
+  }
+ ],
+ "light_sources": [
+  {
+   "id": "toll_fire",
+   "cell": [
+    79,
+    70
+   ],
+   "bright": 2,
+   "dim": 3
+  },
+  {
+   "id": "toll_torch_w",
+   "cell": [
+    69,
+    75
+   ],
+   "bright": 1,
+   "dim": 2
+  },
+  {
+   "id": "toll_torch_e",
+   "cell": [
+    77,
+    75
+   ],
+   "bright": 1,
+   "dim": 2
+  },
+  {
+   "id": "hollow_fire",
+   "cell": [
+    30,
+    46
+   ],
+   "bright": 2,
+   "dim": 3
+  },
+  {
+   "id": "tower_embers",
+   "cell": [
+    80,
+    22
+   ],
+   "bright": 0,
+   "dim": 2
+  }
+ ],
+ "traps": [
+  {
+   "id": "switchback_rockfall",
+   "cell": [
+    74,
+    42
+   ],
+   "dc_find": 14,
+   "dc_disarm": 14,
+   "save": {
+    "ability": "dex",
+    "dc": 13
+   },
+   "half_on_save": true,
+   "radius": 1,
+   "art": "pressure_plate.rune",
+   "effects": [
+    {
+     "type": "damage",
+     "dice": "2d8",
+     "damage_type": "bludgeoning"
+    }
+   ]
+  },
+  {
+   "id": "grove_snare",
+   "cell": [
+    128,
+    58
+   ],
+   "dc_find": 13,
+   "dc_disarm": 12,
+   "save": {
+    "ability": "dex",
+    "dc": 12
+   },
+   "half_on_save": true,
+   "radius": 0,
+   "art": "pressure_plate.up",
+   "effects": [
+    {
+     "type": "damage",
+     "dice": "1d6",
+     "damage_type": "piercing"
+    }
+   ]
+  }
+ ],
+ "examines": [
+  {
+   "id": "tower_statue",
+   "cell": [
+    77,
+    27
+   ],
+   "ability": "int",
+   "skill": "history",
+   "dc": 12,
+   "name": {
+    "ko": "머리 없는 석상",
+    "en": "Headless Statue"
+   },
+   "success": {
+    "text": {
+     "ko": "옛 골짜기 수비대의 석상이다. 받침에 '뒤쪽 바위에 사다리를 걸었다'고 새겨져 있다.",
+     "en": "A statue of the old vale guard. The plinth reads: 'A ladder hangs on the rear rock.'"
+    },
+    "goal": "decipher_text"
+   },
+   "fail": {
+    "text": {
+     "ko": "이끼에 덮여 알아볼 수 없다.",
+     "en": "Moss covers whatever it said."
+    }
+   }
+  },
+  {
+   "id": "farm_ashes",
+   "cell": [
+    30,
+    112
+   ],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 11,
+   "name": {
+    "ko": "식은 잿더미",
+    "en": "Cold Ashes"
+   },
+   "success": {
+    "text": {
+     "ko": "늑대 발자국이 북쪽 강가에서 내려왔다. 둘이다.",
+     "en": "Wolf tracks came down from the northern riverbank. Two of them."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "그냥 재다.",
+     "en": "Just ashes."
+    }
+   }
+  }
+ ],
+ "discoveries": [
+  {
+   "zone": "farm",
+   "size": "small",
+   "name": {
+    "ko": "불탄 농가",
+    "en": "Burnt Farmstead"
+   }
+  },
+  {
+   "zone": "toll",
+   "size": "small",
+   "name": {
+    "ko": "다리 통행소",
+    "en": "Bridge Tollpost"
+   }
+  },
+  {
+   "zone": "hollow",
+   "size": "medium",
+   "name": {
+    "ko": "고블린 움푹 땅",
+    "en": "Goblin Hollow"
+   }
+  },
+  {
+   "zone": "tower",
+   "size": "big",
+   "name": {
+    "ko": "무너진 감시탑",
+    "en": "Fallen Watchtower"
+   }
+  },
+  {
+   "zone": "grove",
+   "size": "medium",
+   "name": {
+    "ko": "거미 숲",
+    "en": "Spider Grove"
+   }
+  }
+ ],
+ "zone_rewards": [
+  {
+   "zone": "farm",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "toll",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "hollow",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "tower",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "grove",
+   "step": "combat_close_major"
+  }
+ ],
+ "area_level": 2,
+ "flags": [
+  {
+   "cell": [
+    22,
+    111
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    24,
+    40
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    26,
+    101
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    26,
+    102
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    27,
+    101
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    27,
+    102
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    28,
+    101
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    28,
+    102
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    32,
+    107
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    35,
+    52
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    37,
+    38
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    37,
+    111
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    38,
+    100
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    40,
+    108
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    65,
+    67
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    20
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    14
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    77,
+    25
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    82,
+    64
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    83,
+    17
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    83,
+    18
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    85,
+    72
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    12
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    92,
+    16
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    93,
+    24
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    128,
+    98
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    134,
+    96
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    136,
+    96
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    140,
+    104
+   ],
+   "flags": [
+    "impassable"
+   ]
+  }
+ ]
+}

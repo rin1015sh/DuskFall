@@ -41,3 +41,20 @@ func test_weapon_action_used() -> void:
 	Dice.force([15, 4, 4, 1, 1])
 	assert_true(AI.try_weapon_action(w, f, e), "무기 액션을 쓴다")
 	assert_false(AI.try_weapon_action(w, f, e), "턴당 하나")
+
+
+## 큰 생물(2×2) 다가가기: 덮는 칸에 어려운 지형(거미줄)이 걸려도 Combat.move와 같은 걸음 비용으로 멈출 칸을 골라 실제로 움직인다.
+func test_large_monster_approach_through_difficult() -> void:
+	var w := make_world(["..................", "..................", "..................", ".................."])
+	var g: Node = w["grid"]
+	for x in range(2, 12):
+		for y in range(1, 4):
+			g.set_flag(Vector2i(x, y), "difficult")  # 어느 자리든 2×2 몸의 아래 줄이 어려운 지형에 걸린다(머리 칸 줄 0은 평지)
+	var big := make_creature({"team": "enemy", "hp_max": 30, "speed": 6})
+	var foe := make_creature({"team": "party", "hp_max": 30})
+	g.place(big, Vector2i(0, 0), 2)
+	g.place(foe, Vector2i(16, 0))
+	big.reset_turn()
+	var before: Vector2i = g.cell_of(big)
+	AI._approach(w, big, foe)
+	assert_true(g.cell_of(big).x > before.x, "움직였다(%s → %s)" % [str(before), str(g.cell_of(big))])

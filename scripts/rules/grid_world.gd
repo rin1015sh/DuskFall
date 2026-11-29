@@ -34,6 +34,10 @@ var _placement: Dictionary = {}
 ## 칸 데이터는 아래 set_* · place_object · remove_object로만 바꾼다(직접 고치면 화면이 모른다).
 enum Change { HEIGHT = 1, MATERIAL = 2, FLAG = 4, SURFACE = 8, CLOUD = 16, LIGHT = 32, OBJECT = 64 }
 var _changes: Dictionary = {}
+## 생물 자리·칸 데이터가 바뀔 때마다 +1(걸어서 닿는 칸 기억 — reachable_from)
+var _place_rev := 0
+var _terrain_rev := 0
+var _reach_cache := {}
 
 
 func setup(w: int, h: int, material: String = "stone", light: int = Light.BRIGHT) -> Node:
@@ -193,6 +197,7 @@ func remove_object(c: Vector2i) -> void:
 
 func _mark(c: Vector2i, bit: int) -> void:
 	_changes[c] = int(_changes.get(c, 0)) | bit
+	_terrain_rev += 1
 
 
 ## 지난번 이후 바뀐 칸(칸 → Change 비트)을 돌려주고 비운다. 표현 계층(map_view.refresh)이 부른다.
@@ -206,10 +211,12 @@ func take_changes() -> Dictionary:
 
 func place(creature: Node, cell: Vector2i, creature_size: int = 1) -> void:
 	_placement[creature] = {"cell": cell, "size": creature_size}
+	_place_rev += 1
 
 
 func remove(creature: Node) -> void:
 	_placement.erase(creature)
+	_place_rev += 1
 
 
 func cell_of(creature: Node) -> Vector2i:
@@ -249,6 +256,7 @@ func move_creature(creature: Node, to: Vector2i) -> void:
 	var from := cell_of(creature)
 	EventBus.on_leave_tile.emit(creature, from)
 	_placement[creature]["cell"] = to
+	_place_rev += 1
 	EventBus.on_enter_tile.emit(creature, to)
 
 
@@ -356,6 +364,10 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 	var sz := size_of(mover)
 	if start == to:
 		return {"path": [], "cost": 0}
+	# 도착 칸이 막혔으면(벽·통행 막힘·막는 물체·맵 밖) 길이 없다 — 큰 맵에서 온 맵을 훑지 않게(결과는 훑은 것과 같다)
+	for fc in footprint(to, sz):
+		if blocks_movement(fc):
+			return {}
 	# 열린 목록 = 사전(칸 → 추정 비용, 넣은 순번) + 이진 힙(추정 비용, 순번). 같은 비용이면 먼저 넣은 칸
 	# (옛 사전 훑기와 같은 순서 — 같은 비용의 길이 여럿일 때 고르는 길이 같다). 힙의 낡은 항목은 꺼낼 때 버린다.
 	var open := {start: 0}
@@ -428,6 +440,54 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 				open[nxt] = wcost + distance(nxt, to)
 				heap.push(int(open[nxt]), int(seq[nxt]), nxt)
 	return {}
+
+
+## 걸어서 닿는 칸(비용 제한 없음): find_path(mover, 칸, -1, ignore)가 길을 찾는 칸과 같다(같은 걸음 판단 — 칸 하나를 한 번만 훑는 넓히기).
+## 큰 맵에서 닿지 않는 목표마다 find_path가 온 맵을 훑지 않게 먼저 거른다(AI 다가가기).
+## 같은 생물·같은 자리·같은 무시 목록이고 그 뒤 생물 자리·칸 데이터가 그대로면 지난 결과를 돌려준다(읽기만 할 것).
+func reachable_from(mover: Node, ignore: Array = []) -> Dictionary:
+	var start := cell_of(mover)
+	var sz := size_of(mover)
+	var climber: bool = mover.is_climber() and not mover.has_flag("no_climb")
+	var no_climb: bool = mover.has_flag("no_climb")
+	var ids: Array = ignore.map(func(o: Object) -> int: return o.get_instance_id())
+	ids.sort()
+	var key := [mover.get_instance_id(), start, sz, climber, no_climb, ids, _place_rev, _terrain_rev]
+	if _reach_cache.has(key):
+		return _reach_cache[key]
+	var occ := {}
+	for cr: Node in _placement.keys():
+		for oc in occupied_cells(cr):
+			if not occ.has(oc):
+				occ[oc] = cr
+	var seen := {start: true}
+	var queue: Array[Vector2i] = [start]
+	var head := 0
+	while head < queue.size():
+		var cur: Vector2i = queue[head]
+		head += 1
+		for d in DIRS_8:
+			var nxt := cur + d
+			if seen.has(nxt):
+				continue
+			var ok := true
+			for c in footprint(cur, sz):
+				if not can_step(c, c + d, climber, no_climb):
+					ok = false
+					break
+			if ok:
+				for c in footprint(nxt, sz):
+					var other: Node = occ.get(c)
+					if other != null and other != mover and not ignore.has(other):
+						ok = false
+						break
+			if ok:
+				seen[nxt] = true
+				queue.append(nxt)
+	if _reach_cache.size() > 32:
+		_reach_cache.clear()
+	_reach_cache[key] = seen
+	return seen
 
 
 ## 길찾기 열린 목록 힙: (비용, 순번) 작은 것부터

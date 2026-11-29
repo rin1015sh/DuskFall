@@ -17,10 +17,13 @@ description: 새 맵(구역)을 설계하고 만든다. 지형·높이·빛·표
 - **지형은 도형 층으로 그린다(새 맵 기본, 2026-11-29)**: `"schema": "map_v2"`, `"size": [w, h]`, `"seed"`, `"layers"`를 위에서 아래로 덮는다.
   `scripts/rules/map_shapes.gd`가 칸 표로 굽고(규칙·그림이 같은 표) — 층 설명은 그 파일 머리말. 시범 맵 `forest_ford`.
   - `fill`(온 맵 재질·바닥·높이), `region`(다각형 — height·height_mode set|add·wobble 외곽선 흔들기·edge slope(비탈 띠 자동, run칸마다 1단계)|cliff|none·climb 오르기 지점),
-    `path`(곡선 띠 — width·grade 기본 켬(칸마다 1단계 이하로 깎고 채움)·벽 지움·surface ""면 여울), `river`(곡선 물 띠 — width [시작, 끝]·bank 둑 재질),
+    `path`(곡선 띠 — width·grade 기본 켬(칸마다 1단계 이하로 깎고 채움)·벽 지움·surface ""면 마른 길(다리 자리)·"water"면 얕은 여울), `river`(곡선 물 띠 — width [시작, 끝]·bank 둑 재질·deep_width 가운데 깊은 물길 = 통행 막힘, 다리·여울로만 건넘),
     `wall`(꺾인 선 벽 — breaks 무너진 틈 = 다른 길), `stamp`(지형 프리셋), `flags`·`light`(다각형), `scatter`(소품 흩뿌림 — density·min_gap·block = 나무 칸 막힘).
   - 순서 요령: fill → 언덕·고원 region → river → wall → scatter(숲) → path(길이 앞 소품·벽을 치운다).
   - 맵 테두리는 `wall` 층으로 사각형을 두른다(자연 지형이면 둘레 그림이 덮는다).
+  - 큰 소품(집·천막·망루·수레·바위)은 키트 collide 상자만큼 칸을 `flags` impassable로 막는다(그림과 규칙을 맞춤). 다리는 길 칸에 `bridge` 판(wood_v·wood_h)을 깐다.
+  - 숲은 scatter block(min_gap 2 = 1칸 틈 — 2×2 생물이 못 지나감). 큰 생물이 다닐 곳은 min_gap 3 이상이나 길로 연다. 숲 속 전투 자리는 수관이 바닥을 다 가리지 않게 빈터를 둔다.
+  - 본보기: `ashbrook_vale`(160×140 지역 — 강·다리·통나무·숨은 여울, 고원·움푹 땅·거미 숲, 전투 5곳), `forest_ford`(작은 시범).
 - 글자 지도(옛 꼴, 작은 실내 맵에 여전히 편함): `rows` + `legend`(글자 → material·height·surface·flags), `art.floors`(글자 → 키트 바닥). 도형 층과 같이 쓰면 글자 지도가 맨 아래층.
 - 규칙 데이터(둘 다 같음): `light`·`light_rects`·`light_sources`, `flags`·`flag_rects`(difficult·impassable·climb·no_camp), `zones`(전투 구역 — rect 또는 points 다각형)·`zone_rewards`(구역 정리 = BG3 퀘스트 단계 종류 `step`)·`area_level`(BG3 구역 레벨 — 처치·퀘스트 경험치)·`discoveries`(장소 발견 경험치 — 구역·크기 small/medium/big·이름), `objects`(물체·상자·자물쇠), `traps`, `examines`, `spawns`(파티·몬스터·동료·대화), `transitions`.
 - 그림: `art` — terrain(natural = 자연 지형)·wall·wall_top·cliff·cliff_rock·climb_art, 소품 `props`(키트 물건 at/id/v — 층 scatter가 만든 소품과 함께). 키트 목록은 `docs/from_dungeon_and_stone/DUNGEON_KIT.md`.
@@ -45,5 +48,5 @@ description: 새 맵(구역)을 설계하고 만든다. 지형·높이·빛·표
 1. 맵 개요(목적, 동선, 전투 구역, 핵심 상호작용)를 글과 간단한 칸 그림(텍스트)으로 보여 주고 확인받는다.
 2. 씬과 데이터를 만든다(그림은 임시 타일로 시작).
 3. 검증: 미리보기 도구 + 데이터 검증(시작 자리에서 걸어서 닿지 않는 생물 자리·이동 칸·구역, 2×2 생물 길 없는 구역을 경고), 적대 생물이 모두 전투 구역 안, 빛 레이어 계산.
-4. 전투 구역마다 `/balance-check`.
+4. 전투 구역마다 `/balance-check`(큰 지역 맵은 tools/sim_battle.gd 조우에 `party_at`으로 전투 앞 자리를 준다 — 맵 시작 자리는 멀다).
 5. `/verify`.

@@ -217,3 +217,33 @@ func test_natural_fast_path_is_exact() -> void:
 	assert_true(fast._calm.count(1) > 20, "고요한 칸이 있다")
 	for k in ["_h", "_pos", "_nrm", "_steep", "_ao", "_shadow", "_valid"]:
 		assert_eq(fast.get(k), slow.get(k), "같은 %s" % k)
+
+
+## 걸어서 닿는 칸 = find_path(-1)이 길을 찾는 칸(AI 다가가기가 닿지 않는 목표를 미리 거른다).
+func test_reachable_matches_find_path() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for trial in 12:
+		var rows: Array = []
+		for y in 12:
+			var line := ""
+			for x in 14:
+				var r := rng.randf()
+				line += "#" if r < 0.25 else ("2" if r < 0.33 else ".")
+			rows.append(line)
+		var g := make_grid(rows)
+		var cr := make_creature({"name": "m"})
+		var start := Vector2i(rng.randi_range(0, 12), rng.randi_range(0, 10))
+		var sz := 2 if trial % 3 == 2 else 1
+		for c: Vector2i in GridWorldScript.footprint(start, sz):
+			g.set_flag(c, "wall", false)
+		g.place(cr, start, sz)
+		var o := make_creature({"name": "o"})
+		var oc := Vector2i(rng.randi_range(0, 13), rng.randi_range(0, 11))
+		if g.creature_at(oc) == null and not g.blocks_movement(oc):
+			g.place(o, oc)
+		var reach: Dictionary = g.reachable_from(cr, [])
+		for c: Vector2i in g.all_cells():
+			if c == start:
+				continue
+			assert_eq(reach.has(c), not g.find_path(cr, c, -1, []).is_empty(), "시도 %d 칸 %s" % [trial, str(c)])

@@ -370,6 +370,12 @@ func _build_props() -> void:
 		node.position = _prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		sorted.add_child(node)
 		_lay_on_ground(node)
+		if bool(kit.info(p["id"]).get("meta", {}).get("walkable", false)):
+			# 밟고 지나가는 바닥 판(다리): 물 판(우선순위 1·바닥 + LIFT × 2)보다 위에
+			node.position.y += V.LIFT * 3.0
+			var bsp: Variant = node.get_meta("sprite", null)
+			if bsp is SpriteBase3D:
+				(bsp as SpriteBase3D).render_priority = 3
 		_prop_cells[node] = cell
 		_add_prop_at(cell, node)
 		if String(node.get_meta("kit_layer", "stand")) == "stand" and (String(p["id"]).begins_with("tree") or p["id"] in ["tent", "pillar", "gibbet", "statue"]):
@@ -891,8 +897,14 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 	# 칸마다 해를 가리는 높이(벽 = 그려진 벽 윗면, 바닥 = 칸 높이, 덮은 가장자리는 없음 −∞) — 한 번만 잰다
 	var tops := PackedFloat32Array()
 	tops.resize(gw * gh)
+	# 자연 지형은 땅이 제 그림자를 그물에 부드럽게 굽는다(terrain_natural) — 여기서는 벽만 그림자를 드리운다
+	# (칸 정수 높이로 재면 완만한 비탈의 1단계 턱마다 네모난 그늘 띠가 생긴다)
 	for c: Vector2i in grid.all_cells():
-		tops[_ci(c)] = -INF if _veil.has(c) else (_vis_top(c) if grid.has_flag(c, "wall") else float(grid.height(c)))
+		var wall: bool = grid.has_flag(c, "wall")
+		if _veil.has(c) or (natural != null and not wall):
+			tops[_ci(c)] = -INF
+		else:
+			tops[_ci(c)] = _vis_top(c) if wall else float(grid.height(c))
 	for c: Vector2i in grid.all_cells():
 		if grid.has_flag(c, "wall"):
 			continue

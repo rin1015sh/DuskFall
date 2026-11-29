@@ -192,3 +192,38 @@ func _max_step(t: Dictionary) -> int:
 		for x in int(t["w"]):
 			m = maxi(m, absi(t["height"][y * int(t["w"]) + x] - t["height"][(y + 1) * int(t["w"]) + x]))
 	return m
+
+
+## 3단계 시범 지역 ashbrook_vale: 모두 걸어서 닿고, 강 깊은 물길은 다리·통나무·여울 말고는 막히고, 전투 구역마다 적이 있고 대화가 있다.
+func test_ashbrook_vale_region() -> void:
+	var map: Dictionary = _db().get_entry("map", "ashbrook_vale")
+	assert_false(map.is_empty(), "시범 지역")
+	var g: Node = own(GridWorldScript.new())
+	var s := make_surfaces(g)
+	MapLoader.load_into(g, s, map)
+	assert_eq(g.size, Vector2i(160, 140))
+	var r: Dictionary = MapCheck.run(g, map)
+	assert_eq(r["unreached"], [], "닿지 않는 곳 없음")
+	assert_eq(r["big_blocked"], [], "2×2 생물도 구역마다 간다")
+	# 깊은 물길: 강 가운데는 막히고, 다리(71, 79)·통나무(29, 72)·여울 칸은 지나간다
+	assert_true(g.blocks_movement(Vector2i(50, 77)) or g.surface_id(Vector2i(50, 77)) != "deep_water", "깊은 물길")
+	var deep := 0
+	for x in range(40, 60):
+		for y in range(70, 84):
+			if g.surface_id(Vector2i(x, y)) == "deep_water":
+				deep += 1
+				assert_true(g.blocks_movement(Vector2i(x, y)), "깊은 물은 막힘 %d,%d" % [x, y])
+	assert_true(deep > 20, "깊은 물길이 있다(%d)" % deep)
+	assert_false(g.blocks_movement(Vector2i(71, 79)), "다리")
+	assert_false(g.blocks_movement(Vector2i(29, 72)), "통나무 다리")
+	# 구역마다 적대 생물, 통행소 대화
+	var zones := {}
+	for sp: Dictionary in map["spawns"]:
+		if sp.has("monster"):
+			for z: String in g.zones(Vector2i(int(sp["cell"][0]), int(sp["cell"][1]))):
+				zones[z] = true
+	for z: Dictionary in map["zones"]:
+		assert_true(zones.has(z["id"]), "구역 %s에 적" % z["id"])
+	assert_false(_db().get_entry("dialogue", "bandit_toll").is_empty(), "통행소 대화")
+	assert_eq(g.height(Vector2i(83, 20)), 6, "감시탑 고원 높이 6")
+	assert_true(g.has_flag(Vector2i(82, 9), "climb") or g.has_flag(Vector2i(82, 8), "climb"), "고원 뒤 오르기 지점")

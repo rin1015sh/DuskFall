@@ -2,6 +2,7 @@ extends SceneTree
 ## 큰 맵 성능 측정(맵 제작 방식 교체 1단계). 메모리에서 시험 맵을 만들어(기존 맵을 바둑판처럼 이어 붙임)
 ## 화면 만들기·갱신·길찾기 시간을 잰다. 파일은 만들지 않는다.
 ## 실행: godot --headless --path . -s res://tools/perf_map.gd -- --base=hill_path --tiles=7x11 [--pixel=0]
+##       도형 층 맵(--base=ashbrook_vale)은 그대로 잰다.
 ## 결과: 단계별 ms(map_view.profile), 갱신(바뀐 것 없음·칸 하나 표면), 길찾기(먼 곳·못 가는 곳), 노드 수.
 
 var MapView: GDScript
@@ -94,7 +95,10 @@ func _run() -> void:
 	MapView.reflect_doubles = pixel
 	var db: Node = root.get_node("RulesDB")
 	var id := "perf_%s" % base_id
-	var big := tile_map(db.get_entry("map", base_id), int(t[0]), int(t[1]), id)
+	var base_map: Dictionary = db.get_entry("map", base_id)
+	# 도형 층 맵이거나 1×1이면 그대로(이어 붙이기는 글자 지도만)
+	var big: Dictionary = base_map.duplicate(true) if (not base_map.has("rows") or (int(t[0]) == 1 and int(t[1]) == 1)) else tile_map(base_map, int(t[0]), int(t[1]), id)
+	big["id"] = id
 	db._entries["map"][id] = big
 	var t0 := Time.get_ticks_msec()
 	var b: Dictionary = Roster.build(id, 1)

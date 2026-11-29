@@ -1,0 +1,64 @@
+{
+  "schema": "dialogue_v1",
+  "note_ko": "잿개울 골짜기 다리 통행소: 산적 우두머리가 통행세를 요구한다. 통찰(자동)로 감시탑 두목을 겁낸다는 것을 알면 위협·기만이 열린다. 평화 해결은 통행소 산적만 중립(pacify) — 감시탑 산적은 따로.",
+  "id": "bandit_toll",
+  "speaker": {"ko": "통행소 산적", "en": "Toll Bandit"},
+  "attitude": "hostile",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {"ko": "어이, 거기. 이 다리는 공짜가 아니야. 한 사람에 금화 열 닢, 넷이면 마흔.", "en": "Hey, you. This bridge isn't free. Ten gold a head — forty for the four of you."},
+      "auto": [
+        {"ability": "wis", "skill": "insight", "dc": 12, "tag": "fears_captain",
+          "line": {"ko": "(통찰) 자꾸 북쪽 언덕 위 탑을 힐끔거린다. 위에 있는 누군가를 무서워한다.", "en": "(Insight) He keeps glancing at the tower on the northern ridge. He fears someone up there."}}
+      ],
+      "options": [
+        {"text": {"ko": "[설득] 물이 이렇게 얕은데 돈을 내라고? 하류로 돌아가면 그만이다.", "en": "[Persuasion] Pay you? We can just wade downstream."},
+          "check": {"ability": "cha", "skill": "persuasion", "dc": 15}, "success": "let_pass", "fail": "angry"},
+        {"text": {"ko": "[기만] 탑의 두목이 우리를 불렀다. 늦으면 네 탓이라고 전하지.", "en": "[Deception] Your captain in the tower sent for us. I'll tell him who held us up."},
+          "requires": ["fears_captain"], "check": {"ability": "cha", "skill": "deception", "dc": 12}, "success": "scared_pass", "fail": "angry"},
+        {"text": {"ko": "[위협] 탑 위 두목한테 맞는 게 무섭지? 우리가 더 무섭다.", "en": "[Intimidation] Scared of your captain? Be more scared of us."},
+          "requires": ["fears_captain"], "check": {"ability": "cha", "skill": "intimidation", "dc": 12}, "success": "flee", "fail": "angry",
+          "effects": [{"type": "inspiration_goal", "goal": "intimidate_foe"}]},
+        {"text": {"ko": "여기 있다. (금화 40닢)", "en": "Here. (40 gold)"}, "goto": "paid", "cost_gold": 40},
+        {"text": {"ko": "통행세는 칼끝으로 내지.", "en": "I'll pay with steel."}, "goto": "fight"}
+      ]
+    },
+    {
+      "id": "let_pass",
+      "text": {"ko": "...쳇. 귀찮게 굴지 말고 지나가.", "en": "...Tch. Go on, then. Don't make trouble."},
+      "effects": [{"type": "set_flag", "flag": "bandit_toll_passed"}, {"type": "pacify"}],
+      "end": true
+    },
+    {
+      "id": "scared_pass",
+      "text": {"ko": "두, 두목이? 아, 알았어. 어서 올라가.", "en": "The c-captain? Right, right. Go on up."},
+      "effects": [{"type": "set_flag", "flag": "bandit_toll_passed"}, {"type": "set_flag", "flag": "tower_bluff"}, {"type": "pacify"}],
+      "end": true
+    },
+    {
+      "id": "flee",
+      "text": {"ko": "산적들이 무기를 내리고 길을 비킨다.", "en": "The bandits lower their weapons and step aside."},
+      "effects": [{"type": "set_flag", "flag": "bandit_toll_passed"}, {"type": "pacify"}],
+      "end": true
+    },
+    {
+      "id": "paid",
+      "text": {"ko": "고맙군. 탑 근처엔 얼씬도 하지 마라.", "en": "Pleasure. Stay away from the tower."},
+      "effects": [{"type": "gold", "add": -40}, {"type": "set_flag", "flag": "bandit_toll_passed"}, {"type": "pacify"}],
+      "end": true
+    },
+    {
+      "id": "angry",
+      "text": {"ko": "말장난은 끝이다. 털어라!", "en": "Enough talk. Rob them!"},
+      "effects": [{"type": "hostile"}]
+    },
+    {
+      "id": "fight",
+      "text": {"ko": "좋아, 그 칼부터 받아 주지!", "en": "Fine — we'll start with that blade!"},
+      "effects": [{"type": "hostile"}]
+    }
+  ]
+}

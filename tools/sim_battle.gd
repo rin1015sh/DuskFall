@@ -26,6 +26,21 @@ const ENCOUNTERS := {
 		"foes": [["adult_blue_dragon", "goblin_a"], ["iron_golem", "goblin_c"]]},
 	"tier3_l20": {"note": "3구간 시험(20레벨, 구덩이 악마 + 발로르)", "level": 20, "map": "test_arena",
 		"foes": [["pit_fiend", "goblin_a"], ["balor", "goblin_c"]]},
+	"av_farm": {"note": "잿개울 골짜기 ① 불탄 농가(1레벨, 늑대 2)", "level": 1, "map": "ashbrook_vale", "zone": "farm",
+		"party_at": [[50, 104], [51, 105], [50, 106], [52, 103]],
+		"foes": [["wolf", "farm_wolf_a"], ["wolf", "farm_wolf_c"]]},
+	"av_toll": {"note": "잿개울 골짜기 ② 다리 통행소(1레벨, 산적 3 — 대화 실패)", "level": 1, "map": "ashbrook_vale", "zone": "toll",
+		"party_at": [[70, 88], [71, 89], [72, 88], [73, 89]],
+		"foes": [["bandit", "toll_boss"], ["bandit", "toll_bandit_a"], ["bandit", "toll_bandit_b"]]},
+	"av_hollow": {"note": "잿개울 골짜기 ③ 고블린 움푹 땅(2레벨, 고블린 두목 + 전사 + 능선 망꾼)", "level": 2, "map": "ashbrook_vale", "zone": "hollow",
+		"party_at": [[33, 62], [34, 63], [32, 63], [35, 62]],
+		"foes": [["goblin_boss", "hollow_boss"], ["goblin_warrior", "hollow_goblin_a"], ["goblin_warrior", "hollow_lookout"]]},
+	"av_tower": {"note": "잿개울 골짜기 ④ 감시탑 고원(3레벨, 산적 두목 + 산적)", "level": 3, "map": "ashbrook_vale", "zone": "tower",
+		"party_at": [[64, 50], [65, 51], [63, 51], [66, 50]],
+		"foes": [["bandit_captain", "tower_captain"], ["bandit", "tower_bandit_a"]]},
+	"av_grove": {"note": "잿개울 골짜기 ⑤ 거미 숲(2레벨, 큰 거미 2)", "level": 2, "map": "ashbrook_vale", "zone": "grove",
+		"party_at": [[120, 60], [121, 61], [119, 61], [120, 62]],
+		"foes": [["giant_spider", "grove_spider_a"], ["giant_spider", "grove_spider_b"]]},
 	"hill_path": {"note": "시범 맵 hill_path(1레벨, 고원 궁수 2·둔덕 1·지면 1 고블린 전사 + 동굴 입구 고블린 두목)", "level": 1, "map": "hill_path", "zone": "hill",
 		"foes": [["goblin_warrior", "hill_archer_a"], ["goblin_warrior", "hill_archer_b"], ["goblin_warrior", "mound_goblin"],
 			["goblin_boss", "cave_guard"], ["goblin_warrior", "path_goblin"]]},
@@ -177,6 +192,12 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		if swapped != null and a == swapped and info["target"].team != "party":
 			dealt["n"] += int(info.get("amount", 0))
 	root.get_node("EventBus").on_damage_taken.connect(on_dmg)
+	# 큰 지역 맵: 파티를 전투 구역 앞 자리로(맵 시작 자리는 멀다)
+	var pat: Array = enc.get("party_at", [])
+	for i in mini(pat.size(), b["party"].size()):
+		grid.remove(b["party"][i])
+	for i in mini(pat.size(), b["party"].size()):
+		grid.place(b["party"][i], Vector2i(int(pat[i][0]), int(pat[i][1])))
 	var foes: Array = []
 	for f: Array in enc["foes"]:
 		var m: Node = MF.spawn(f[0])

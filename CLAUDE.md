@@ -36,6 +36,11 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
   scripts/rules/map_shapes.gd가 칸 표(높이·재질·바닥 그림·플래그·표면·빛·층 소품)로 굽는다 — map_loader(규칙)와 map_view(바닥 그림·소품)가 같은 표를 읽는다.
   region edge slope = 비탈 띠 자동(이웃 높이 차 ≤ 1), path grade = 칸마다 1단계 이하로 깎고 채움. 맵 점검 scripts/rules/map_check.gd(데이터 검증 경고 — 걸어서 닿지 않는 곳),
   미리보기 `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png>`. 시범 맵 forest_ford.
+  강 river deep_width = 가운데 깊은 물길(기본 통행 막힘 — 다리·여울 path가 건너는 칸만), region surface·surface_chance(거미줄 덩어리 등).
+  다리 판(키트 meta walkable)은 물 판 위에 그린다. 자연 지형 맵의 빛 층 드리운 그림자는 벽만(땅은 terrain_natural이 부드럽게 굽는다).
+  3단계 시범 지역 ashbrook_vale(160×140, 전투 5곳 — 생성 스크립트 없이 JSON이 원본, 대화 bandit_toll, sim_battle av_* 조우).
+  큰 맵 AI: SimpleAI._approach는 GridWorld.reachable_from(같은 걸음 판단, 생물 자리·칸 바뀜 번호로 기억)으로 닿지 않는 목표를 거르고,
+  걸음 비용은 Combat.move와 같게(큰 생물 = 덮는 칸 중 가장 비싼 칸). find_path는 막힌 도착 칸이면 바로 빈 결과.
 - 모든 규칙 데이터는 효과 모델로 쓴다: 훅 → 조건 → 대상·범위 → 효과 목록.
   효과 종류는 룰북 8단계 목록 안에서만 쓴다. 새 종류가 필요하면 엔진에 먼저 추가하고 `changes.md`에 기록한다.
 - 효과 모델로 표현이 안 되는 것만 데이터에 `"script": "<id>"`를 달고 `res://scripts/rules/effects/<id>.gd`에 구현한다.
