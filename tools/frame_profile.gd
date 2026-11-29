@@ -1,0 +1,198 @@
+extends SceneTree
+## 프레임 시간 측정: 실제 게임 화면(battle_scene)을 띄워 N프레임 동안 프레임마다 걸린 시간을 잰다.
+## 화면이 필요하다(GPU 없는 컨테이너는 xvfb + 소프트웨어 렌더러 — GPU 시간은 참고만, CPU 시간이 기준).
+##   xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=fallen_watch --pf_frames=240
+## 게임 인자(--map·--pixel_light=0 …)는 그대로 넘긴다. --pf_warm=<워밍업 프레임>, --pf_frames=<잴 프레임>,
+## --pf_walk=1이면 재는 동안 고른 캐릭터를 왕복으로 걷게 한다(걷기·따라가는 카메라·탐험 틱 포함).
+## 결과: 프레임 시간(평균·95%·최대), 스크립트 처리 시간, 그리기 호출·물체·삼각형 수, 노드 수, 뷰포트별 렌더 CPU/GPU 시간.
+
+var _scene: Node
+var _n := 0
+var _warm := 60
+var _frames := 240
+var _walk := false
+var _t_last := 0
+var _ft: PackedFloat64Array = []
+var _proc: PackedFloat64Array = []
+var _draw: PackedFloat64Array = []
+var _obj: PackedFloat64Array = []
+var _prim: PackedFloat64Array = []
+var _vp_cpu := {}
+var _vp_gpu := {}
+var _vps: Array = []
+var _walk_dir := 1
+
+
+func _initialize() -> void:
+	for a: String in OS.get_cmdline_user_args():
+		var kv := a.trim_prefix("--").split("=", true, 1)
+		var v: String = kv[1] if kv.size() > 1 else "1"
+		match kv[0]:
+			"pf_warm": _warm = int(v)
+			"pf_frames": _frames = int(v)
+			"pf_walk": _walk = v != "0"
+	Engine.max_fps = 0
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var t0 := Time.get_ticks_msec()
+	_scene = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	root.add_child(_scene)
+	print("로딩 %d ms" % (Time.get_ticks_msec() - t0))
+
+
+func _process(_delta: float) -> bool:
+	_n += 1
+	var now := Time.get_ticks_usec()
+	if _n == _warm:
+		_collect_viewports(root)
+		for vp: Viewport in _vps:
+			RenderingServer.viewport_set_measure_render_time(vp.get_viewport_rid(), true)
+	if _n > _warm and _n <= _warm + _frames:
+		_ft.append((now - _t_last) / 1000.0)
+		_proc.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+		_draw.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		_obj.append(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
+		_prim.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+		for vp: Viewport in _vps:
+			if not is_instance_valid(vp):
+				continue
+			var rid := vp.get_viewport_rid()
+			var key := _vp_name(vp)
+			_vp_cpu[key] = float(_vp_cpu.get(key, 0.0)) + RenderingServer.viewport_get_measured_render_time_cpu(rid)
+			_vp_gpu[key] = float(_vp_gpu.get(key, 0.0)) + RenderingServer.viewport_get_measured_render_time_gpu(rid)
+		if _walk and _n % 40 == 0:
+			_step_walk()
+	_t_last = now
+	if _n == _warm + _frames and "--pf_parts=1" in OS.get_cmdline_user_args():
+		_time_parts()
+	if _n > _warm + _frames:
+		_report()
+		return true
+	return false
+
+
+func _step_walk() -> void:
+	var sel: Variant = _scene.get("selected")
+	var ex: Variant = _scene.get("explore")
+	if sel == null or ex == null:
+		return
+	for i in 3:
+		ex.step_dir(sel, Vector2i(_walk_dir, 0))
+	_walk_dir = -_walk_dir
+	_scene.set("follow", true)
+	_scene.call("_refresh")
+
+
+func _collect_viewports(n: Node) -> void:
+	if n is Viewport:
+		_vps.append(n)
+	for c: Node in n.get_children():
+		_collect_viewports(c)
+
+
+func _vp_name(vp: Viewport) -> String:
+	if vp == root:
+		return "root"
+	var p := vp.get_parent()
+	return "%s/%s" % [p.name if p != null else "?", vp.name]
+
+
+static func _stats(a: PackedFloat64Array) -> String:
+	if a.is_empty():
+		return "-"
+	var s := a.duplicate()
+	s.sort()
+	var sum := 0.0
+	for v: float in s:
+		sum += v
+	return "평균 %.2f  95%% %.2f  최대 %.2f" % [sum / s.size(), s[int(s.size() * 0.95)], s[s.size() - 1]]
+
+
+func _report() -> void:
+	print("프레임 시간 ms   ", _stats(_ft))
+	print("스크립트 처리 ms ", _stats(_proc))
+	print("그리기 호출      ", _stats(_draw))
+	print("물체             ", _stats(_obj))
+	print("삼각형           ", _stats(_prim))
+	print("노드 %d  뷰포트 %d" % [Performance.get_monitor(Performance.OBJECT_NODE_COUNT), _vps.size()])
+	if "--pf_nodes=1" in OS.get_cmdline_user_args():
+		count_nodes()
+	var groups := {}
+	for k: String in _vp_cpu.keys():
+		var g := k
+		if k.contains("SubViewport") or k.contains("@SubViewport"):
+			g = k.get_slice("/", 1).rstrip("0123456789@") if false else k
+		groups[g] = [float(_vp_cpu[k]) / _frames, float(_vp_gpu[k]) / _frames]
+	var keys := groups.keys()
+	keys.sort_custom(func(a: String, b: String) -> bool: return groups[a][0] + groups[a][1] > groups[b][0] + groups[b][1])
+	var shown := 0
+	var rest_c := 0.0
+	var rest_g := 0.0
+	for k: String in keys:
+		if shown < 8:
+			print("  뷰포트 %-40s CPU %.2f  GPU %.2f ms" % [k, groups[k][0], groups[k][1]])
+		else:
+			rest_c += groups[k][0]
+			rest_g += groups[k][1]
+		shown += 1
+	if shown > 8:
+		print("  나머지 %d개 뷰포트 합 CPU %.2f  GPU %.2f ms" % [shown - 8, rest_c, rest_g])
+
+
+## --pf_nodes=1: 노드 종류별 개수(무엇이 많은지)
+func count_nodes() -> void:
+	var cnt := {}
+	var st: Array = [root]
+	while not st.is_empty():
+		var n: Node = st.pop_back()
+		var k := n.get_class()
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+			k += ":" + (n as MeshInstance3D).mesh.get_class()
+		if n is Node3D and n.has_meta("kit_id"):
+			var kid: String = str(n.get_meta("kit_id"))
+			k = "kit " + kid.get_slice("_", 0) + "_" + kid.get_slice("_", 1)
+		elif n is Sprite3D:
+			var sp := n as Sprite3D
+			var tp: String = sp.texture.resource_path.get_file().get_slice(".", 0) if sp.texture != null else "?"
+			var mat := "shader" if sp.material_override != null else "std"
+			k = "Sprite3D %s vis=%s layer=%d %s" % [mat, sp.visible, sp.layers, tp.rstrip("0123456789_").left(14)]
+		elif n.get_parent() != null:
+			k += " <" + n.get_parent().get_class() + ">"
+		cnt[k] = int(cnt.get(k, 0)) + 1
+		st.append_array(n.get_children())
+	var ks := cnt.keys()
+	ks.sort_custom(func(a: String, b: String) -> bool: return cnt[a] > cnt[b])
+	for i in mini(45, ks.size()):
+		print("  %6d  %s" % [cnt[ks[i]], ks[i]])
+
+
+## --pf_parts=1: 걸음 한 번(_refresh)의 부분별 시간(각 5회 평균)
+func _time_parts() -> void:
+	var sc := _scene
+	var w: Dictionary = sc.get("world")
+	var sel: Node = sc.get("selected")
+	var parts := {
+		"step_dir": func() -> void: sc.get("explore").step_dir(sel, Vector2i(_walk_dir, 0)); _walk_dir = -_walk_dir,
+		"info_card": func() -> void: sc.call("_update_info_card"),
+		"views.sync": func() -> void:
+			for v: Node in sc.get("views").values():
+				v.sync(),
+		"order+party": func() -> void:
+			for ch: Node in sc.get("order_box").get_children():
+				ch.queue_free()
+			for c: Node in w["turns"].order:
+				sc.get("order_box").add_child(sc.call("_order_portrait", c, false))
+			for ch: Node in sc.get("party_box").get_children():
+				ch.queue_free()
+			for c: Node in sc.get("party"):
+				sc.get("party_box").add_child(sc.call("_party_card", c)),
+		"hotbar": func() -> void: sc.get("hotbar").show_for(w, sel, true, sc.call("_explore_buttons")),
+		"update_log": func() -> void: sc.call("_update_log"),
+		"map_view.refresh": func() -> void: sc.get("map_view").refresh(),
+		"explore.tick": func() -> void: sc.get("explore").tick(),
+		"_refresh 전체": func() -> void: sc.call("_refresh"),
+	}
+	for k: String in parts.keys():
+		var t0 := Time.get_ticks_usec()
+		for i in 5:
+			(parts[k] as Callable).call()
+		print("  %-18s %.2f ms" % [k, (Time.get_ticks_usec() - t0) / 5000.0])
