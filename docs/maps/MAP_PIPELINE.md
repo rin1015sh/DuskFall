@@ -23,9 +23,10 @@
 ```
 - 층은 위에서 아래로 덮는다. 요령: fill → 언덕·고원 region → river → wall → scatter(숲) → path(길이 앞 소품·벽을 치움).
 - region edge slope = 바깥으로 run칸마다 1단계(이웃 높이 차 ≤ 1), cliff = 끊김 + climb 오르기 지점.
-- path grade = 깎기·채우기 평균으로 칸마다 1단계 이하. surface ""면 마른 길(다리 자리), "water"면 얕은 여울.
+- path grade = 깎기·채우기 평균으로 칸마다 1단계 이하. surface ""면 마른 길, "water"면 얕은 여울.
+  `bridge: "wood"`면 물을 건너는 구간이 다리 — 칸은 규칙상 마른 칸, 그림은 밑에 원래 물 + 곡선을 따라 이어진 판자 그물(칸 표 bridges·bridge_cells).
 - river deep_width = 가운데 깊은 물길(통행 막힘). 다리·여울 path만 지나간다.
-- 큰 소품(집·천막·망루·수레·바위)은 키트 collide 상자만큼 `flags` impassable.
+- 큰 소품(집·천막·망루·수레·바위)은 키트 collide 상자만큼 `flags` impassable. 키트 다리 조각(bridge 소품)은 쓰지 않는다 — path bridge.
 - 같은 seed면 같은 맵. 굽기는 해시로 기억(같은 맵 데이터는 한 번만).
 - 큰 맵은 생성 스크립트를 쓸 수 있지만 **저장소에 들어가는 JSON이 원본**이다(ashbrook_vale은 스크립트 없이 JSON을 고친다).
 

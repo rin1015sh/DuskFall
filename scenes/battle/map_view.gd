@@ -140,6 +140,9 @@ const CAP_SHADE := [0.78, 0.5, 0.22]
 var natural: RefCounted
 ## 맵 칸 표(scripts/rules/map_shapes.gd — 규칙 쪽과 같은 굽기): 칸 바닥 그림·층이 만든 소품
 var _table := {}
+## 다리: 칸 → 그 밑에 그릴 원래 표면(물), 칸 → 판 높이(캐릭터·하이라이트가 그 위에 선다)
+var _bridge_vis := {}
+var _bridge_h := {}
 ## 칸 빛 단계(규칙 light_at)와 그 어둠(V.DARK_ALPHA) — 바뀐 칸만 다시 잰다(_update_light)
 var _light_lv := PackedByteArray()
 var _dark := PackedFloat32Array()
@@ -278,6 +281,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	_init_light()
 	_prof("")
 	_build_props()
+	_build_bridges()
 	refresh()
 
 
@@ -1161,6 +1165,19 @@ func _rand(c: Vector2i, d: Vector2i, salt: int) -> float:
 
 ## 바닥 높이(칸 평면 점). 자연 지형은 언덕 면, 블록 지형은 칸 윗면.
 func ground_at(p: Vector2) -> float:
+	var c := Vector2i(floori(p.x), floori(p.y))
+	var g: float
+	if natural != null:
+		g = natural.ground_at(p)
+	else:
+		g = V.cell_top(grid, c) if grid.in_bounds(c) else 0.0
+	if _bridge_h.has(c):
+		return maxf(g, float(_bridge_h[c]))  # 다리 칸은 판 위에 선다
+	return g
+
+
+## 땅 높이(다리 판 무시 — 물 판·반사 높이)
+func _terrain_at(p: Vector2) -> float:
 	if natural != null:
 		return natural.ground_at(p)
 	var c := Vector2i(floori(p.x), floori(p.y))
@@ -1631,14 +1648,16 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		var tint := _tint(c)
 		# 판 표면(키트 바닥 그림 — overlay 셰이더가 웅덩이처럼 그린다)
 		var tile := ""
-		if sid != "" and SURFACE_ART.has(sid) and SURFACE_ART[sid][0] == "tile":
-			if not sid in _palette:
+		# 다리 칸: 규칙상 마른 칸이지만 그림은 원래 물(강이 다리 밑으로 이어진다)
+		var tsid: String = sid if sid != "" else String(_bridge_vis.get(c, ""))
+		if tsid != "" and SURFACE_ART.has(tsid) and SURFACE_ART[tsid][0] == "tile":
+			if not tsid in _palette:
 				if _palette.size() < 8:
-					_palette.append(sid)
+					_palette.append(tsid)
 				else:
 					pal_full = true
-			if sid in _palette:
-				tile = sid
+			if tsid in _palette:
+				tile = tsid
 		var old_px := _surf_img.get_pixel(c.x, c.y)
 		if tile != "":
 			var info: Dictionary = kit.info(SURFACE_ART[tile][1])
@@ -1660,7 +1679,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		if refl != _refl_cells.has(c):
 			refl_changed = true
 			if refl:
-				var gh := snappedf(ground_at(Vector2(c) + Vector2(0.5, 0.5)), 0.25)
+				var gh := snappedf(_terrain_at(Vector2(c) + Vector2(0.5, 0.5)), 0.25)
 				_refl_cells[c] = gh
 				_refl_hs[gh] = int(_refl_hs.get(gh, 0)) + 1
 			else:
@@ -1759,6 +1778,178 @@ static func _obj_art(obj: Dictionary) -> String:
 	return String(obj.get("art", "barrel.intact"))
 
 
+# ---------- 다리(칸 격자가 아니라 길 곡선을 따라 이어진 판자 그물) ----------
+
+const BRIDGE_LIFT := 0.08  # 둑 높이보다 위로
+const BRIDGE_BEAM := 0.13  # 양옆 보 너비(칸)
+const BRIDGE_POST_EVERY := 1.6  # 기둥 간격(칸)
+const BRIDGE_POST_H := 0.32
+static var _plank_tex: ImageTexture
+
+
+## 판자 무늬(1칸 = 32도트, 위아래로 판자가 쌓임 — 진행 방향과 직각). 판자마다 밝기·이음매 자리를 조금씩 다르게.
+static func plank_texture() -> ImageTexture:
+	if _plank_tex != null:
+		return _plank_tex
+	var img := Image.create(32, 32, false, Image.FORMAT_RGB8)
+	var tones := [Color("#6b4a31"), Color("#5c3f2a"), Color("#74533a"), Color("#523826"), Color("#66472f"), Color("#5f412b")]
+	var gap := Color("#24170e")
+	var y := 0
+	var k := 0
+	while y < 32:
+		var hgt := 5 if k % 3 != 2 else 6
+		var base: Color = tones[k % tones.size()]
+		var joint := (k * 13 + 7) % 32
+		for yy in range(y, mini(y + hgt, 32)):
+			for x in 32:
+				var col := base
+				if yy == y + hgt - 1 or yy == 31:
+					col = gap
+				elif yy == y:
+					col = base.lightened(0.12)
+				elif x == joint:
+					col = gap
+				elif posmod(x * 7 + yy * 3 + k * 5, 11) == 0:
+					col = base.darkened(0.18)  # 나뭇결
+				img.set_pixel(x, yy, col)
+		y += hgt
+		k += 1
+	_plank_tex = ImageTexture.create_from_image(img)
+	return _plank_tex
+
+
+func _build_bridges() -> void:
+	if _table.is_empty() or (_table.get("bridges", []) as Array).is_empty():
+		return
+	var w: int = _table["w"]
+	for i: int in _table["bridge_cells"]:
+		_bridge_vis[Vector2i(i % w, i / w)] = _table["bridge_cells"][i]
+	var deck := ArrayMesh.new()
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = plank_texture()
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	mat.texture_repeat = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var beam_mat := StandardMaterial3D.new()
+	beam_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	beam_mat.vertex_color_use_as_albedo = true
+	beam_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for br: Dictionary in _table["bridges"]:
+		var pts: PackedVector2Array = br["points"]
+		if pts.size() < 2:
+			continue
+		var hw := float(br["width"]) * 0.42
+		# 높이: 두 둑 높이 사이를 곧게 + 띄움(물 판 위)
+		var ya := ground_at(pts[0])
+		var yb := ground_at(pts[pts.size() - 1])
+		var ys := PackedFloat32Array()
+		var dist := PackedFloat32Array()
+		var total := 0.0
+		for k in pts.size():
+			if k > 0:
+				total += pts[k].distance_to(pts[k - 1])
+			dist.append(total)
+		for k in pts.size():
+			ys.append(maxf(lerpf(ya, yb, dist[k] / maxf(total, 0.001)), ground_at(pts[k]) + 0.05) + BRIDGE_LIFT)
+		var dv := PackedVector3Array()
+		var duv := PackedVector2Array()
+		var dcol := PackedColorArray()
+		var bv := PackedVector3Array()
+		var bcol := PackedColorArray()
+		var next_post := BRIDGE_POST_EVERY * 0.5
+		for k in pts.size() - 1:
+			var a := pts[k]
+			var b := pts[k + 1]
+			var na := _bridge_normal(pts, k) * hw
+			var nb := _bridge_normal(pts, k + 1) * hw
+			var ta := _tint(Vector2i(floori(a.x), floori(a.y)))
+			var tb := _tint(Vector2i(floori(b.x), floori(b.y)))
+			var quad := [Vector3(a.x + na.x, ys[k], a.y + na.y), Vector3(a.x - na.x, ys[k], a.y - na.y),
+				Vector3(b.x - nb.x, ys[k + 1], b.y - nb.y), Vector3(b.x + nb.x, ys[k + 1], b.y + nb.y)]
+			var uvs := [Vector2(0, dist[k]), Vector2(hw * 2.0, dist[k]), Vector2(hw * 2.0, dist[k + 1]), Vector2(0, dist[k + 1])]
+			var cols := [ta, ta, tb, tb]
+			for q in [0, 1, 2, 0, 2, 3]:
+				dv.append(quad[q])
+				duv.append(uvs[q])
+				dcol.append(cols[q])
+			# 양옆 보(어두운 나무, 판보다 조금 높게)
+			for side: float in [1.0, -1.0]:
+				var o1 := na * side
+				var o2 := nb * side
+				var i1 := na.normalized() * side * BRIDGE_BEAM
+				var i2 := nb.normalized() * side * BRIDGE_BEAM
+				var bq := [Vector3(a.x + o1.x, ys[k] + 0.04, a.y + o1.y), Vector3(a.x + o1.x - i1.x, ys[k] + 0.04, a.y + o1.y - i1.y),
+					Vector3(b.x + o2.x - i2.x, ys[k + 1] + 0.04, b.y + o2.y - i2.y), Vector3(b.x + o2.x, ys[k + 1] + 0.04, b.y + o2.y)]
+				var bc := Color(0.2, 0.13, 0.08) * ta
+				bc.a = 1.0
+				for q in [0, 1, 2, 0, 2, 3]:
+					bv.append(bq[q])
+					bcol.append(bc)
+			# 기둥: 카메라 쪽을 보는 세운 판(양옆)
+			while next_post <= dist[k + 1]:
+				var f := (next_post - dist[k]) / maxf(dist[k + 1] - dist[k], 0.001)
+				var pc := a.lerp(b, f)
+				var py := lerpf(ys[k], ys[k + 1], f)
+				var pn := na.lerp(nb, f)
+				for side2: float in [1.0, -1.0]:
+					var pp := pc + pn * side2
+					var pw := 0.07
+					var top := Color(0.36, 0.25, 0.16) * ta
+					var low := Color(0.16, 0.1, 0.06) * ta
+					top.a = 1.0
+					low.a = 1.0
+					var pq := [Vector3(pp.x - pw, py + BRIDGE_POST_H, pp.y + 0.01), Vector3(pp.x + pw, py + BRIDGE_POST_H, pp.y + 0.01),
+						Vector3(pp.x + pw, py - 0.25, pp.y + 0.01), Vector3(pp.x - pw, py - 0.25, pp.y + 0.01)]
+					var pcs := [top, top, low, low]
+					for q in [0, 1, 2, 0, 2, 3]:
+						bv.append(pq[q])
+						bcol.append(pcs[q])
+				next_post += BRIDGE_POST_EVERY
+		var arr := []
+		arr.resize(Mesh.ARRAY_MAX)
+		arr[Mesh.ARRAY_VERTEX] = dv
+		arr[Mesh.ARRAY_TEX_UV] = duv
+		arr[Mesh.ARRAY_COLOR] = dcol
+		deck.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		deck.surface_set_material(deck.get_surface_count() - 1, mat)
+		var arr2 := []
+		arr2.resize(Mesh.ARRAY_MAX)
+		arr2[Mesh.ARRAY_VERTEX] = bv
+		arr2[Mesh.ARRAY_COLOR] = bcol
+		deck.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr2)
+		deck.surface_set_material(deck.get_surface_count() - 1, beam_mat)
+		# 다리 판 위 칸: 캐릭터가 판 높이에 선다
+		for cell: Vector2i in _bridge_vis:
+			var cp := Vector2(cell) + Vector2(0.5, 0.5)
+			var best := INF
+			var bk := 0
+			for k in pts.size():
+				var d2 := cp.distance_squared_to(pts[k])
+				if d2 < best:
+					best = d2
+					bk = k
+			if sqrt(best) <= hw + 0.35:
+				_bridge_h[cell] = ys[bk]
+	var mi := MeshInstance3D.new()
+	mi.mesh = deck
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	_bridge_mi = mi
+
+
+var _bridge_mi: MeshInstance3D
+
+
+## 곡선 k번 점의 왼쪽 직각 방향(단위)
+static func _bridge_normal(pts: PackedVector2Array, k: int) -> Vector2:
+	var a := pts[maxi(k - 1, 0)]
+	var b := pts[mini(k + 1, pts.size() - 1)]
+	var d := (b - a).normalized()
+	return Vector2(-d.y, d.x)
+
+
 ## 판 표면 묶음이 8종을 넘으면: 지금 맵에 있는 것만 남기고 칸 그림을 다시 칠한다
 func _compact_palette() -> void:
 	var seen: Array[String] = []
@@ -1795,7 +1986,7 @@ func _build_water_chunk(ch: Vector2i) -> void:
 					var cs := []
 					for o: Vector2 in [Vector2(qx, qz), Vector2(qx + 1, qz), Vector2(qx + 1, qz + 1), Vector2(qx, qz + 1)]:
 						var pt := Vector2(c) + o / N
-						ps.append(Vector3(pt.x, ground_at(pt) + V.LIFT * 2.0, pt.y))
+						ps.append(Vector3(pt.x, _terrain_at(pt) + V.LIFT * 2.0, pt.y))
 						var k := 1.0 - _dark_point(pt)
 						cs.append(Color(k, k, k))
 					water.quad(ps, Rect2(0, 0, 1, 1), fsize, cs)

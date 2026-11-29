@@ -872,7 +872,8 @@
    "width": 3,
    "material": "earth",
    "floor": "floor_dirt",
-   "surface": ""
+   "surface": "",
+   "bridge": "wood"
   },
   {
    "type": "path",
@@ -963,22 +964,27 @@
   },
   {
    "type": "path",
-   "note_ko": "쓰러진 통나무 다리(상류)",
+   "note_ko": "좁은 나무다리(상류)",
    "points": [
     [
      30,
      66
     ],
     [
+     29.5,
+     74
+    ],
+    [
      30,
      82
     ]
    ],
-   "width": 1.2,
-   "material": "wood",
+   "width": 1.6,
+   "material": "earth",
    "floor": "floor_dirt",
    "surface": "",
-   "wobble": 0
+   "wobble": 0,
+   "bridge": "wood"
   },
   {
    "type": "path",
@@ -1441,246 +1447,6 @@
     "at": [
      85,
      72
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     70,
-     76
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     71,
-     76
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     70,
-     77
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     71,
-     77
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     70,
-     78
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     71,
-     78
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     70,
-     79
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     71,
-     79
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     70,
-     80
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     71,
-     80
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     69,
-     81
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     70,
-     81
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     71,
-     81
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     69,
-     82
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     70,
-     82
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     71,
-     82
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     29,
-     69
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     30,
-     69
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     29,
-     70
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     30,
-     70
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     29,
-     71
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     30,
-     71
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     29,
-     72
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     30,
-     72
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     29,
-     73
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     30,
-     73
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     29,
-     74
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     30,
-     74
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     29,
-     75
-    ]
-   },
-   {
-    "id": "bridge",
-    "v": "wood_v",
-    "at": [
-     30,
-     75
     ]
    },
    {

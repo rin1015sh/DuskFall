@@ -15,7 +15,8 @@ extends RefCounted
 ##           cliff = 그대로 끊김(2단계 이상이면 절벽 — climb 칸만 오르기 지점)
 ##   path    {points, width, material, floor, grade(기본 true), wobble, surface}
 ##           부드러운 곡선 띠. grade면 높이를 깎고 채워 가운데 줄이 칸마다 1단계 이하(걸어서 간다). 벽·통행 막힘을 지운다.
-##           surface = ""면 표면을 지운다(물을 건너는 여울·다리 자리)
+##           surface = ""면 표면을 지운다(물을 건너는 여울·다리 자리). bridge = "wood"면 물을 건너는 구간이 다리:
+##           규칙상 마른 칸, 그림은 그 아래에 원래 물을 그리고 곡선을 따라 이어진 판자 그물을 놓는다(칸 표 bridges·bridge_cells)
 ##   river   {points, width: n 또는 [시작, 끝], surface(기본 water), material, floor, bank, bank_floor, bank_width,
 ##            deep_width, deep_surface(기본 deep_water), deep_flags(기본 ["impassable"])}
 ##           곡선 띠에 물 표면, 높이는 깎기만(물은 언덕을 오르지 않는다), 둑 재질. deep_width면 가운데 깊은 물길(기본 통행 막힘 —
@@ -64,7 +65,8 @@ static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
 	var sz := size_of(map)
 	var n := sz.x * sz.y
 	var t := {"w": sz.x, "h": sz.y, "height": PackedInt32Array(), "material": PackedStringArray(), "floor": PackedStringArray(),
-		"flags": {}, "surface": {}, "light": {}, "props": [], "seed": int(map.get("seed", 1))}
+		"flags": {}, "surface": {}, "light": {}, "props": [], "seed": int(map.get("seed", 1)),
+		"bridges": [], "bridge_cells": {}}
 	t["height"].resize(n)
 	t["material"].resize(n)
 	t["material"].fill(DEFAULT_MATERIAL)
@@ -340,6 +342,8 @@ static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) 
 					deep[i] = true
 			elif river and d <= half + bank_w:
 				bank[i] = bs
+	if not river and layer.has("bridge"):
+		_record_bridge(t, layer, samples, band, w0)
 	for i: int in band:
 		if not prof.is_empty():
 			t["height"][i] = prof[sample_center[int(band[i])]]
@@ -373,6 +377,31 @@ static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) 
 		if layer.has("bank"):
 			t["material"][i] = String(layer["bank"])
 			t["floor"][i] = String(layer.get("bank_floor", ""))
+
+
+## 다리: 띠 칸 중 지금 물(표면)이 있던 칸을 다리 칸으로(그림만 물), 곡선 표본 중 그 칸을 지나는 연속 구간마다 다리 하나
+## (양 끝을 둑 쪽으로 0.75칸 늘림). {"points": [Vector2...](곡선), "width": 칸, "style"}
+static func _record_bridge(t: Dictionary, layer: Dictionary, samples: PackedVector2Array, band: Dictionary, width: float) -> void:
+	var w := int(t["w"])
+	var bc: Dictionary = t["bridge_cells"]
+	for i: int in band:
+		if (t["surface"] as Dictionary).has(i):
+			bc[i] = String(t["surface"][i])
+	var runs: Array = []
+	var cur := PackedInt32Array()
+	for s in samples.size():
+		var c := Vector2i(floori(samples[s].x), floori(samples[s].y))
+		if inside(t, c) and bc.has(c.y * w + c.x):
+			cur.append(s)
+		elif not cur.is_empty():
+			runs.append(cur)
+			cur = PackedInt32Array()
+	if not cur.is_empty():
+		runs.append(cur)
+	for r: PackedInt32Array in runs:
+		var a := maxi(r[0] - 3, 0)
+		var b := mini(r[r.size() - 1] + 3, samples.size() - 1)
+		t["bridges"].append({"points": samples.slice(a, b + 1), "width": width, "style": String(layer["bridge"])})
 
 
 static func _layer_wall(t: Dictionary, layer: Dictionary, li: int) -> void:

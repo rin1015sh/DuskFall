@@ -227,3 +227,24 @@ func test_ashbrook_vale_region() -> void:
 	assert_false(_db().get_entry("dialogue", "bandit_toll").is_empty(), "통행소 대화")
 	assert_eq(g.height(Vector2i(83, 20)), 6, "감시탑 고원 높이 6")
 	assert_true(g.has_flag(Vector2i(82, 9), "climb") or g.has_flag(Vector2i(82, 8), "climb"), "고원 뒤 오르기 지점")
+
+
+## 다리(path bridge): 물을 건너는 구간을 곡선 다리로 기록 — 칸은 규칙상 마른 칸, 그림용으로 원래 물을 남긴다.
+func test_path_bridge_recorded() -> void:
+	var layers := [
+		{"type": "river", "points": [[0, 15], [40, 15]], "width": 5, "deep_width": 2},
+		{"type": "path", "points": [[20, 2], [21, 15], [20, 28]], "width": 3, "surface": "", "bridge": "wood"}]
+	var t: Dictionary = MapShapes._bake(_shape_map(layers), {})
+	assert_eq(t["bridges"].size(), 1, "다리 하나")
+	var br: Dictionary = t["bridges"][0]
+	assert_true(br["points"].size() > 8, "곡선 표본")
+	var ys: Array = []
+	for p: Vector2 in br["points"]:
+		ys.append(p.y)
+	assert_true(ys.min() < 13.0 and ys.max() > 17.0, "둑까지 걸침(%.1f~%.1f)" % [ys.min(), ys.max()])
+	var i := MapShapes.idx(t, Vector2i(20, 15))
+	assert_false(t["surface"].has(i), "다리 칸은 마른 칸")
+	assert_false(MapShapes.has_flag(t, i, "impassable"), "깊은 물길도 다리로 지나간다")
+	assert_true(String(t["bridge_cells"].get(i, "")) in ["water", "deep_water"], "그림용 원래 물")
+	var ab: Dictionary = MapShapes.bake(_db().get_entry("map", "ashbrook_vale"))
+	assert_eq(ab["bridges"].size(), 2, "잿개울: 큰 다리·상류 나무다리")

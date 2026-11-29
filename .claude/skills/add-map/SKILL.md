@@ -17,11 +17,11 @@ description: 새 맵(구역)을 설계하고 만든다. 지형·높이·빛·표
 - **지형은 도형 층으로 그린다(새 맵 기본, 2026-11-29)**: `"schema": "map_v2"`, `"size": [w, h]`, `"seed"`, `"layers"`를 위에서 아래로 덮는다.
   `scripts/rules/map_shapes.gd`가 칸 표로 굽고(규칙·그림이 같은 표) — 층 설명은 그 파일 머리말. 시범 맵 `forest_ford`.
   - `fill`(온 맵 재질·바닥·높이), `region`(다각형 — height·height_mode set|add·wobble 외곽선 흔들기·edge slope(비탈 띠 자동, run칸마다 1단계)|cliff|none·climb 오르기 지점),
-    `path`(곡선 띠 — width·grade 기본 켬(칸마다 1단계 이하로 깎고 채움)·벽 지움·surface ""면 마른 길(다리 자리)·"water"면 얕은 여울), `river`(곡선 물 띠 — width [시작, 끝]·bank 둑 재질·deep_width 가운데 깊은 물길 = 통행 막힘, 다리·여울로만 건넘),
+    `path`(곡선 띠 — width·grade 기본 켬(칸마다 1단계 이하로 깎고 채움)·벽 지움·surface ""면 마른 길·"water"면 얕은 여울·bridge "wood"면 물 건너는 구간이 곡선 판자 다리), `river`(곡선 물 띠 — width [시작, 끝]·bank 둑 재질·deep_width 가운데 깊은 물길 = 통행 막힘, 다리·여울로만 건넘),
     `wall`(꺾인 선 벽 — breaks 무너진 틈 = 다른 길), `stamp`(지형 프리셋), `flags`·`light`(다각형), `scatter`(소품 흩뿌림 — density·min_gap·block = 나무 칸 막힘).
   - 순서 요령: fill → 언덕·고원 region → river → wall → scatter(숲) → path(길이 앞 소품·벽을 치운다).
   - 맵 테두리는 `wall` 층으로 사각형을 두른다(자연 지형이면 둘레 그림이 덮는다).
-  - 큰 소품(집·천막·망루·수레·바위)은 키트 collide 상자만큼 칸을 `flags` impassable로 막는다(그림과 규칙을 맞춤). 다리는 길 칸에 `bridge` 판(wood_v·wood_h)을 깐다.
+  - 큰 소품(집·천막·망루·수레·바위)은 키트 collide 상자만큼 칸을 `flags` impassable로 막는다(그림과 규칙을 맞춤). 다리는 path `bridge: "wood"`(키트 bridge 조각을 칸마다 깔지 않는다 — 격자로 보임).
   - 숲은 scatter block(min_gap 2 = 1칸 틈 — 2×2 생물이 못 지나감). 큰 생물이 다닐 곳은 min_gap 3 이상이나 길로 연다. 숲 속 전투 자리는 수관이 바닥을 다 가리지 않게 빈터를 둔다.
   - 본보기: `ashbrook_vale`(160×140 지역 — 강·다리·통나무·숨은 여울, 고원·움푹 땅·거미 숲, 전투 5곳), `forest_ford`(작은 시범).
 - 글자 지도(옛 꼴, 작은 실내 맵에 여전히 편함): `rows` + `legend`(글자 → material·height·surface·flags), `art.floors`(글자 → 키트 바닥). 도형 층과 같이 쓰면 글자 지도가 맨 아래층.
