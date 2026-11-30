@@ -25,9 +25,31 @@ func reload(data_dir: String = DATA_DIR) -> bool:
 		_entries[kind] = {}
 		for id: String in loader.entries[kind].keys():
 			_entries[kind][id] = loader.entries[kind][id]["entry"]
+	_add_corpse_items()
 	for e in load_errors:
 		push_error("RulesDB: " + e)
 	return ok
+
+
+## 시체 아이템(changes.md 2026-11-30): 몬스터마다 item "corpse_<몬스터 id>" — 이름 "<몬스터> 시체", 무게 = 몬스터 weight_kg(BG3 수치),
+## 없으면 크기별(아주 작음 2·작음 20·보통 70·큼 300·거대 2000·초거대 10000kg). 그림 = 몬스터 그림(icon_path). 데이터 파일이 아니라 읽을 때 만든다.
+const CORPSE_SIZE_KG := {"tiny": 2.0, "small": 20.0, "medium": 70.0, "large": 300.0, "huge": 2000.0, "gargantuan": 10000.0}
+func _add_corpse_items() -> void:
+	if not _entries.has("item"):
+		_entries["item"] = {}
+	for mid: String in _entries.get("monster", {}):
+		var m: Dictionary = _entries["monster"][mid]
+		var nm: Dictionary = m.get("name", {"ko": mid, "en": mid})
+		_entries["item"]["corpse_" + mid] = {"id": "corpse_" + mid, "category": "corpse", "monster": mid,
+			"name": {"ko": "%s 시체" % str(nm.get("ko", mid)), "en": "%s Corpse" % str(nm.get("en", mid))},
+			"weight_kg": float(m.get("weight_kg", CORPSE_SIZE_KG.get(str(m.get("size", "medium")), 70.0))),
+			"value": 0, "icon_path": str(m.get("art", {}).get("image", "")), "source": "original"}
+	# 몬스터가 아닌 생물(종족이 있는 사람 — 산적·NPC)의 시체: 크기별 일반 시체
+	for sz: String in CORPSE_SIZE_KG:
+		_entries["item"]["corpse_" + sz] = {"id": "corpse_" + sz, "category": "corpse", "monster": "",
+			"name": {"ko": "시체(%s)" % {"tiny": "아주 작음", "small": "작은 체구", "medium": "보통 체구", "large": "큰 체구", "huge": "거대", "gargantuan": "초거대"}[sz],
+				"en": "Corpse (%s)" % sz.capitalize()},
+			"weight_kg": CORPSE_SIZE_KG[sz], "value": 0, "icon_path": "", "source": "original"}
 
 
 ## 항목 하나를 돌려준다. 없으면 빈 Dictionary.

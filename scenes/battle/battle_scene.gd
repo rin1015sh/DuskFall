@@ -17,6 +17,7 @@ const ActorView := preload("res://scenes/battle/actor_view.gd")
 const InputRouter := preload("res://scenes/battle/input_router.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
@@ -551,6 +552,8 @@ func _go_camp() -> void:
 
 
 func _begin_battle() -> void:
+	if loot_win != null:
+		loot_win.close()
 	if explore != null:
 		explore.stop_all()
 		explore.pos.clear()  # 전투는 칸 가운데에서(화면은 미끄러져 들어간다)
@@ -999,6 +1002,8 @@ func _toggle_highlight() -> void:
 
 ## 고르던 행동·대상 취소(Esc·우클릭 — BG3).
 func _cancel_mode() -> void:
+	if loot_win != null and loot_win.visible:
+		loot_win.close()
 	armed_self = ""
 	_picked = []
 	_picked_mode = ""
@@ -1310,6 +1315,9 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 		if target in party:
 			return {"kind": "move"}  # 파티원이 선 칸: 걸어가면 자리를 바꾼다(자유 탐험)
 		return {}
+	var corpse: Node = g.corpse_at(cell)
+	if corpse != null and target == null and not corpse in party and (not corpse.inventory.is_empty() or Interact.corpse_item(corpse) != ""):
+		return {"kind": "corpse", "creature": corpse}
 	var obj: Dictionary = g.object_at(cell)
 	if obj.get("lock", {}).get("locked", false):
 		return {"kind": "lock", "obj": obj}
@@ -1364,6 +1372,8 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			var lk: Dictionary = a["obj"]["lock"]
 			var pv := Interact.preview_check(selected, "dex", "sleight_of_hand", int(lk["dc"]))
 			lines.append(UiText.t("pick_lock") % [int(lk["dc"]), roundi(pv["chance"] * 100), Interact.count(world, "thieves_tools", selected)])
+		"corpse":
+			lines.append(UiText.t("loot_corpse"))
 		"loot":
 			lines.append(UiText.t("loot"))
 			if a["obj"].get("owner", "") != "":
@@ -1482,6 +1492,8 @@ func _explore_execute(cell: Vector2i) -> void:
 					if r.get("success", false) and a["obj"].has("art_open"):
 						a["obj"]["art"] = a["obj"]["art_open"]
 					_notify(r)
+					if r.get("success", false) and not a["obj"].get("loot", {}).is_empty():
+						_open_loot(cell, null)  # 열었으면 바로 전리품 창
 					map_view.refresh()
 					_refresh()
 				if lk.get("key", "") != "" and Interact.count(world, lk["key"]) > 0:
@@ -1492,13 +1504,10 @@ func _explore_execute(cell: Vector2i) -> void:
 					_visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
 		"loot":
 			if _approach(cell):
-				var r := Interact.take_loot(world, selected, cell)
-				_notify(r)
-				var pd: Dictionary = world.get("pending_dialogue", {})
-				if not pd.is_empty():
-					world.erase("pending_dialogue")
-					if pd["id"] != "":
-						_open_dialogue(pd["id"], pd["npc"])
+				_open_loot(cell, null)  # BG3식 전리품 창(칸을 누르면 가져감)
+		"corpse":
+			if _approach(cell):
+				_open_loot(cell, a["creature"])
 		"disarm":
 			if _approach(cell):
 				var trap: Dictionary = a["trap"]
@@ -1655,6 +1664,29 @@ func _finish_choice(index: int, opts: Dictionary) -> void:
 # ---------- 상점 창 ----------
 
 var shop_panel: PanelContainer
+
+
+## BG3식 전리품 창: 상자(cell) 또는 시체(corpse). 가져가면 알림·절도 목격 대화·화면 갱신.
+var loot_win: Control
+func _open_loot(cell: Vector2i, corpse: Node) -> void:
+	if loot_win == null:
+		loot_win = LootWindow.new()
+		ui.get_child(0).add_child(loot_win)
+		loot_win.taken.connect(func(r: Dictionary) -> void:
+			if not r.get("ok", true) or r.has("item"):
+				_notify(r)
+			var pd: Dictionary = world.get("pending_dialogue", {})
+			if not pd.is_empty():
+				world.erase("pending_dialogue")
+				loot_win.close()
+				if pd["id"] != "":
+					_open_dialogue(pd["id"], pd["npc"])
+			map_view.refresh()
+			_refresh())
+	if corpse != null:
+		loot_win.open_corpse(self, corpse)
+	else:
+		loot_win.open_object(self, cell)
 
 
 func _open_shop(shop_id: String) -> void:
@@ -2148,6 +2180,11 @@ func _refresh() -> void:
 	party = world.get("party", party)
 	world["active"] = selected  # 받는 사람을 안 정한 소지품(대화 보상 등)은 고른 캐릭터에게
 	_update_info_card()
+	var on_grid: Array = world["grid"].creatures()
+	for cr: Node in views.keys():
+		if not on_grid.has(cr):  # 맵에서 빠진 생물(챙긴 시체·일으킨 시체·사라진 소환체)
+			views[cr].queue_free()
+			views.erase(cr)
 	for v in views.values():
 		v.current = v.creature in tm.current_group()
 		v.selected = v.creature == selected

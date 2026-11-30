@@ -263,7 +263,8 @@ static func open_lock(world: Dictionary, c: Node, cell: Vector2i, opts: Dictiona
 ## 물체의 물건을 가져간다. 물체에 "owner"(세력 ID)가 있으면 소유물 — 그 세력 NPC의 시야 원뿔 안에서
 ## (어둠이 아닌 곳에서) 가져가면 들킨다. 들키면 world["pending_dialogue"]에 소유자 대화를 남긴다(5단계 결정 3).
 ## 물체: {"loot": {아이템: 개수}, "owner": 세력, "owner_dialogue": 대화 ID}
-static func take_loot(world: Dictionary, c: Node, cell: Vector2i) -> Dictionary:
+## only = 아이템 하나만(전리품 창에서 한 칸 누름), 빈 값이면 전부.
+static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String = "") -> Dictionary:
 	var grid: Node = world["grid"]
 	var obj: Dictionary = grid.object_at(cell)
 	if obj.get("loot", {}).is_empty():
@@ -279,9 +280,12 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i) -> Dictionary:
 			if Stealth.sight_of(grid, o, c) in ["bright", "dim"]:
 				witness = o
 				break
-	for item: String in obj["loot"]:
-		give(world, item, int(obj["loot"][item]), c)  # 가져간 캐릭터에게
-	obj["loot"] = {}
+	var picked: Array = [only] if only != "" else obj["loot"].keys()
+	for item: String in picked:
+		if obj["loot"].has(item):
+			give(world, item, int(obj["loot"][item]), c)  # 가져간 캐릭터에게
+			obj["loot"].erase(item)
+	update_load(c)
 	if witness != null:
 		Dice.log_text("%s가 절도를 목격했다" % witness.label())
 		world["pending_dialogue"] = {"id": obj.get("owner_dialogue", ""), "npc": witness, "reason": "theft"}
@@ -289,6 +293,59 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i) -> Dictionary:
 	if owner != "":
 		Goals.complete(world, "steal_unseen")
 	return {"ok": true, "stolen": owner != ""}
+
+
+# ---------- 시체 ----------
+
+## 시체 아이템: 몬스터면 corpse_<몬스터 id>, 아니면(종족이 있는 사람) 크기별 corpse_<크기>. 없으면 "".
+static func corpse_item(corpse: Node) -> String:
+	if corpse == null:
+		return ""
+	var id := ""
+	if corpse.has_meta("monster"):
+		id = "corpse_" + str((corpse.get_meta("monster") as Dictionary).get("id", ""))
+	if not RulesDB.has_entry("item", id):
+		id = "corpse_" + str(corpse.size)
+	return id if RulesDB.has_entry("item", id) else ""
+
+
+## 시체의 소지품을 가져간다(only = 하나만, 빈 값이면 전부).
+static func take_from_corpse(world: Dictionary, c: Node, corpse: Node, only: String = "") -> Dictionary:
+	if corpse == null or not corpse.dead:
+		return {"ok": false, "reason": "시체가 아니다"}
+	var picked: Array = [only] if only != "" else corpse.inventory.keys()
+	for item: String in picked:
+		if corpse.inventory.has(item):
+			give(world, item, int(corpse.inventory[item]), c)
+			corpse.inventory.erase(item)
+	update_load(c)
+	return {"ok": true}
+
+
+## 시체를 통째로 소지품에 넣는다(사용자 요청 2026-11-30 — 무게 = 시체 아이템 무게, 무거우면 짐 상태가 붙는다).
+## 시체는 맵에서 빠지고(소지품도 같이 들고 간다) 아이템 corpse_<몬스터>가 된다. 파티원 시체는 안 된다(되살리기 대상).
+static func pick_up_corpse(world: Dictionary, c: Node, corpse: Node) -> Dictionary:
+	var grid: Node = world["grid"]
+	if corpse == null or not corpse.dead:
+		return {"ok": false, "reason": "시체가 아니다"}
+	if corpse in party_members(world) or corpse.team == "party":
+		return {"ok": false, "reason": "동료의 시체는 넣을 수 없다"}
+	var item := corpse_item(corpse)
+	if item == "":
+		return {"ok": false, "reason": "넣을 수 없는 시체"}
+	if _item_kg(item) > capacity_kg(c) * 2.0:
+		return {"ok": false, "reason": "너무 무겁다"}
+	take_from_corpse(world, c, corpse)
+	give(world, item, 1, c)
+	grid.remove(corpse)
+	update_load(c)
+	Dice.log_text("%s: %s을(를) 챙겼다" % [c.label(), _ko_name(item)])
+	return {"ok": true, "item": item}
+
+
+static func _ko_name(item: String) -> String:
+	var nm: Dictionary = RulesDB.get_entry("item", item).get("name", {})
+	return str(nm.get("ko", item))
 
 
 # ---------- 살펴보기 ----------

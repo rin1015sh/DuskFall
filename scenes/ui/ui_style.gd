@@ -332,7 +332,10 @@ static func item_icon(item: String) -> Texture2D:
 	var e: Dictionary = Eq.entry(item)
 	var ic := str(e.get("icon", Eq.entry(Eq.base_of(item)).get("icon", "")))
 	var path := "res://assets/items/%s.webp" % ic
-	if ic == "" or not ResourceLoader.exists(path):
+	if str(e.get("icon_path", "")) != "" and ResourceLoader.exists(str(e["icon_path"])):
+		path = str(e["icon_path"])  # 시체 아이템 = 몬스터 그림
+		ic = ""
+	elif ic == "" or not ResourceLoader.exists(path):
 		path = "res://assets/items/ration.webp"
 	if _icon_cache.has(path):
 		return _icon_cache[path]
