@@ -778,9 +778,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		# 자리 키로 판정: 아이패드 키보드가 한글 입력 상태면 keycode가 'ㅑ' 등으로 와서 I·K가 안 먹는다
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
 		var pan := {KEY_LEFT: Vector2(-40, 0), KEY_RIGHT: Vector2(40, 0), KEY_UP: Vector2(0, -40), KEY_DOWN: Vector2(0, 40)}
-		if not exploring:
-			# 전투 중 WASD = 화면 이동(탐험 중에는 _wasd_walk가 캐릭터를 걷게 한다)
-			pan.merge({KEY_A: Vector2(-40, 0), KEY_D: Vector2(40, 0), KEY_W: Vector2(0, -40), KEY_S: Vector2(0, 40)})
+		if not exploring and key in [KEY_W, KEY_A, KEY_S, KEY_D]:
+			# 전투 중 WASD = 키 한 번에 1칸 걷기(사용자 결정 2026-11-30, 이동력 소모·기회 공격은 클릭 이동과 같다).
+			# 다른 WASD 키를 같이 누르고 있으면 대각선. 길게 눌러 되풀이되는 입력은 버린다(실수로 위협 범위에 들어가지 않게). 화면 이동은 방향키.
+			if not event.echo:
+				_combat_step(key)
+			return
 		if pan.has(key):
 			follow = false
 			cam_target += V.pan_delta(pan[key], cam_zoom)
@@ -1915,6 +1918,37 @@ func _execute(cell: Vector2i) -> void:
 				_refresh()
 			return
 		Spellcasting.cast(world, c, sid, cell)
+	map_view.refresh()
+	_clear_preview()
+	_refresh()
+	if world["turns"].check_end():
+		_advance()
+
+
+## 전투 WASD 한 걸음: 내 차례의 파티원을 그 방향(대각선 = 같이 누른 키) 한 칸으로 — Combat.move(이동력·기회 공격·표면·함정 그대로).
+const STEP_DIR := {KEY_W: Vector2i(0, -1), KEY_S: Vector2i(0, 1), KEY_A: Vector2i(-1, 0), KEY_D: Vector2i(1, 0)}
+func _combat_step(key: Key) -> void:
+	if busy or dlg != null or selected == null or selected.team != "party" or not selected in world["turns"].current_group():
+		return
+	if (sheet != null and sheet.visible) or (spellbook != null and spellbook.visible):
+		return
+	var fo := get_viewport().gui_get_focus_owner()
+	if fo is LineEdit or fo is TextEdit:
+		return
+	var d: Vector2i = STEP_DIR[key]
+	for k: Key in STEP_DIR:
+		var dk: Vector2i = STEP_DIR[k]
+		if k != key and Input.is_physical_key_pressed(k) and dk.x * d.x + dk.y * d.y == 0:  # 수직인 키만(대각선)
+			d += STEP_DIR[k]
+	var c := selected
+	var cell: Vector2i = world["grid"].cell_of(c) + d
+	var p := Combat.preview_move(world, c, cell)
+	if not p.get("valid", false) or int(p["cost"]) > int(c.turn.get("movement", 0)):
+		_notify({"ok": false, "reason": UiText.t("blocked") % "-"})
+		return
+	views[c].face_toward(cell)
+	Combat.move(world, c, cell)
+	follow = true
 	map_view.refresh()
 	_clear_preview()
 	_refresh()
