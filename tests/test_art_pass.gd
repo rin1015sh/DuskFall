@@ -54,3 +54,17 @@ func test_dusk_grade_strength() -> void:
 	var pal: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/pixel/dusk_palette.json"))
 	assert_eq(String(pal["tint"]["light"]), "#f2c977", "보정 빛 색 = 팔레트 tint.light")
 	assert_eq(String(pal["tint"]["shadow"]), "#3d3b52", "보정 그늘 색 = 팔레트 tint.shadow")
+
+
+## 해질녘 그림자(ART_DIRECTION 5절 2): 낮은 해 — 물체 그림자가 길고(나무는 조금 짧게), 그림자 색은 검정이 아니라 푸른 보라.
+func test_dusk_shadows() -> void:
+	var K3 := preload("res://scenes/kit/kit3d.gd")
+	var MapView := preload("res://scenes/battle/map_view.gd")
+	assert_true(K3.CAST_LEN >= 1.0 and K3.CAST_LEN_TREE < K3.CAST_LEN, "그림자 길이 %f·나무 %f" % [K3.CAST_LEN, K3.CAST_LEN_TREE])
+	assert_true(MapView.SUN_TAN < 0.9, "해가 낮다")
+	var code: String = (load("res://scenes/kit/cast_shadow.gdshader") as Shader).code
+	var i := code.find("uniform vec3 tint = vec3(")
+	assert_true(i >= 0, "그림자 색 uniform")
+	var nums := code.substr(i + 25, code.find(")", i) - i - 25).split(",")
+	var t := Vector3(float(nums[0]), float(nums[1]), float(nums[2]))
+	assert_true(t.z > t.x and t.z > t.y, "그림자 색은 푸른 쪽 %s" % t)

@@ -21,7 +21,7 @@ uniform float dot_px = 32.0;
 uniform vec3 warm = vec3(1.0, 0.96, 0.88);
 uniform vec3 dusk = vec3(0.86, 0.9, 1.0);
 uniform vec3 night = vec3(0.8, 0.86, 1.0);
-uniform vec3 shade = vec3(0.66, 0.7, 0.84);
+uniform vec3 shade = vec3(0.62, 0.6, 0.82);  // 드리운 그림자 곱 색(푸른 보라 — 해질녘 디렉션)
 uniform float vignette = 0.22;
 // 명암 덩어리(2026-11-29 — 화면 위계): 맵 크기 잡음으로 햇빛 자리·서늘한 그늘 얼룩(구름 그늘처럼, 움직이지 않음) 2단.
 // 곱하기 판이라 밝게는 못 하니 그늘 자리만 어둡고 차갑게. 0이면 끔(어둠 맵·실내).

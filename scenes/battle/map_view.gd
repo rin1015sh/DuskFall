@@ -832,7 +832,7 @@ func _floor_ab(id: String) -> Vector4i:
 ## 드리운 그림자: 북서쪽 해(높이각 tan = SUN_TAN) — 북서쪽으로 거슬러 올라가며 더 높은 칸(벽 윗면·높은 땅)이 해를 가리면 그늘.
 ## 맵 밖(둘레)은 맵 기본 빛 단계, 그림자 없음. 갱신은 칸 빛·높이가 바뀔 때(refresh의 지형 키).
 const LIGHT_RES := 4
-const SUN_TAN := 0.9
+const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
 const LIGHT_COLORS := [["fire", Color(1.0, 0.6, 0.26)], ["torch", Color(1.0, 0.62, 0.28)], ["brazier", Color(1.0, 0.58, 0.24)],
 	["ember", Color(1.0, 0.5, 0.22)], ["camp", Color(1.0, 0.62, 0.3)], ["glow", Color(0.55, 0.78, 1.0)], ["moon", Color(0.7, 0.8, 1.0)],
 	["light", Color(1.0, 0.92, 0.7)], ["carried", Color(1.0, 0.82, 0.5)]]
@@ -969,10 +969,10 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 		if grid.has_flag(c, "wall"):
 			continue
 		var h := float(grid.height(c))
-		# 북서쪽 4칸 안에 더 높은 칸이 없으면 건너뛴다
+		# 북서쪽 6칸 안에 더 높은 칸이 없으면 건너뛴다(낮은 해 — 그림자가 길다)
 		var any := false
-		for dy in range(-4, 1):
-			for dx in range(-4, 1):
+		for dy in range(-6, 1):
+			for dx in range(-6, 1):
 				var qx := c.x + dx
 				var qy := c.y + dy
 				if qx >= 0 and qy >= 0 and qx < gw and qy < gh and tops[qy * gw + qx] > h + 0.2:
@@ -984,7 +984,7 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 				var pt := Vector2(c) + (Vector2(sx, sy) + Vector2(0.5, 0.5)) / LIGHT_RES
 				var sh := 1.0
 				var s2 := 0.25
-				while s2 <= 4.0:
+				while s2 <= 6.0:
 					var q := pt + dir * s2
 					var qx2 := floori(q.x)
 					var qy2 := floori(q.y)

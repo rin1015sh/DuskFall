@@ -6,7 +6,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, blend_mix, shadows_disabl
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform float strength = 0.3;
 uniform float length_k = 1.0;  // (안 씀 — 길이는 판 자세로)
-uniform vec3 tint = vec3(0.06, 0.07, 0.12);
+uniform vec3 tint = vec3(0.11, 0.1, 0.19);  // 푸른 보라 그늘(dusk_palette shade 쪽 — 검정 아님)
 
 void fragment() {
 	float a = texture(texture_albedo, UV).a;

@@ -10,7 +10,8 @@ const GLOW_SHADER := preload("res://scenes/kit/glow_prop.gdshader")
 const CAST_SHADER := preload("res://scenes/kit/cast_shadow.gdshader")
 ## 드리운 그림자(도트 화면, 맵 빛이 밝음·어스름일 때 — map_view가 정한다): 세기(0 = 끔). 해는 북서쪽 → 그림자는 남동쪽으로 길이 CAST_LEN × 그림 키.
 static var cast_strength := 0.0
-const CAST_LEN := 0.7
+const CAST_LEN := 1.1  # 해질녘 낮은 해(2026-11-30 — 0.7에서 늘림)
+const CAST_LEN_TREE := 0.8  # 나무는 수관 그늘이 있어 조금 짧게
 const CAST_SKIP := {"tuft": true, "flowers": true, "pebble": true, "leaf": true}
 ## 바람에 흔들리는 그림(키트 id → 판 위 끝 흔들림 도트, 1도트 = 그림 2px). 나무는 살짝, 풀은 크게.
 const SWAY := {"tree_broadleaf": 1.6, "tree_pine": 1.2, "tree_thorn": 1.4, "tree_giant": 1.8, "bush": 1.2,
@@ -135,7 +136,7 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 		sprite.set_meta("foot_lift", footprint_shift(h - o.y) * ps)  # 물 반사 짝(map_view._build_refl_doubles)이 되돌린다
 		if cast_strength > 0.0 and sprite is Sprite3D and not GLOWING.has(id) and not CAST_SKIP.has(id) and h - o.y < h * 0.6:
 			var tree := id.begins_with("tree_")
-			holder.add_child(make_cast_shadow(sprite as Sprite3D, o, Vector2(w, h), ps, flip, cast_strength * (0.7 if tree else 1.0), 0.5 if tree else CAST_LEN))
+			holder.add_child(make_cast_shadow(sprite as Sprite3D, o, Vector2(w, h), ps, flip, cast_strength * (0.7 if tree else 1.0), CAST_LEN_TREE if tree else CAST_LEN))
 	sprite.name = "Sprite"
 	holder.add_child(sprite)
 	holder.set_meta("sprite", sprite)
