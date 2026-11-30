@@ -8,7 +8,7 @@ const ExplorationScript := preload("res://scripts/rules/exploration.gd")
 
 
 func _pc(cls: String, lv: int = 3) -> Node:
-	var c: Node = own(Builder.build(Builder.default_spec(cls, lv))["creature"])
+	var c: Node = own(Builder.build(legacy_spec(cls, lv))["creature"])
 	c.reset_turn()
 	return c
 

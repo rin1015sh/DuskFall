@@ -1431,7 +1431,7 @@
       "off": ""
     },
     "ranged": {
-      "main": "dart"
+      "main": ""
     }
   },
   "default_build": {
@@ -1468,7 +1468,7 @@
         "off": ""
       },
       "ranged": {
-        "main": "dart"
+        "main": ""
       }
     }
   },

@@ -1098,7 +1098,8 @@
         "main": ""
       }
     },
-    "high_elf_cantrip": "fire_bolt"
+    "high_elf_cantrip": "fire_bolt",
+    "shield": false
   },
   "source": "SRD 5.2.1",
   "multiclass": {}

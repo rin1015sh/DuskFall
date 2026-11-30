@@ -104,3 +104,25 @@ func _same(a: Variant, b: Variant) -> bool:
 
 func _fail(what: String, msg: String) -> void:
 	failures.append(what if msg == "" else "%s — %s" % [msg, what])
+
+
+## 예전 추천 빌드 장비(2026-11-30 BG3 시작 장비로 바꾸기 전) — 장비가 아니라 규칙을 시험하는 테스트의 준비물(룰북 예시 전투의 AC 등).
+## 게임 데이터(클래스 default_build)는 BG3 시작 장비다(tests/test_equipment_slots.gd).
+const LEGACY_GEAR := {
+	"barbarian": ["", false, "greataxe", "", "handaxe"], "bard": ["leather_armor", false, "dagger", "", "light_crossbow"],
+	"cleric": ["chain_mail", true, "mace", "", "light_crossbow"], "druid": ["leather_armor", true, "quarterstaff", "", "sling"],
+	"fighter": ["chain_mail", true, "longsword", "", "javelin"], "monk": ["", false, "quarterstaff", "", "dart"],
+	"paladin": ["chain_mail", true, "longsword", "", "javelin"], "ranger": ["studded_leather_armor", false, "shortsword", "scimitar", "longbow"],
+	"rogue": ["leather_armor", false, "shortsword", "dagger", "shortbow"], "sorcerer": ["", false, "dagger", "", "light_crossbow"],
+	"warlock": ["leather_armor", false, "sickle", "", "light_crossbow"], "wizard": ["", false, "quarterstaff", "", "dagger"],
+}
+
+
+func legacy_spec(class_id: String, level: int = 1) -> Dictionary:
+	var spec: Dictionary = preload("res://scripts/rules/character_builder.gd").default_spec(class_id, level)
+	if LEGACY_GEAR.has(class_id):
+		var g: Array = LEGACY_GEAR[class_id]
+		spec["armor"] = g[0]
+		spec["shield"] = g[1]
+		spec["weapons"] = {"melee": {"main": g[2], "off": g[3]}, "ranged": {"main": g[4]}}
+	return spec

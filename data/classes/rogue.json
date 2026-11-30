@@ -460,10 +460,10 @@
     "shield": false,
     "melee": {
       "main": "shortsword",
-      "off": "dagger"
+      "off": ""
     },
     "ranged": {
-      "main": "shortbow"
+      "main": ""
     },
     "items": [
       "potion_of_healing"
@@ -514,16 +514,17 @@
     "weapons": {
       "melee": {
         "main": "shortsword",
-        "off": "dagger"
+        "off": ""
       },
       "ranged": {
-        "main": "shortbow"
+        "main": ""
       }
     },
     "expertise_6": [
       "acrobatics",
       "investigation"
-    ]
+    ],
+    "shield": false
   },
   "source": "SRD 5.2.1",
   "multiclass": {

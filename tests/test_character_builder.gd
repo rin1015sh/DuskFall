@@ -5,7 +5,7 @@ const Builder := preload("res://scripts/rules/character_builder.gd")
 
 
 func _build(class_id: String, level: int, extra: Dictionary = {}) -> Node:
-	var spec := Builder.default_spec(class_id, level)
+	var spec := legacy_spec(class_id, level)
 	spec.merge(extra, true)
 	var r := Builder.build(spec)
 	assert_eq(r["errors"].size(), 0, str(r["errors"]))
@@ -101,12 +101,12 @@ func test_species_lineage_spells_by_level() -> void:
 
 
 func test_invalid_specs() -> void:
-	var spec := Builder.default_spec("wizard", 1)
+	var spec := legacy_spec("wizard", 1)
 	spec["lineage"] = "dwarf_hill"
 	assert_true(Builder.build(spec)["errors"].size() > 0, "엘프에 드워프 혈통은 안 된다")
-	var s2 := Builder.default_spec("fighter", 3)
+	var s2 := legacy_spec("fighter", 3)
 	s2["subclass"] = ""
 	assert_true(Builder.build(s2)["errors"].size() > 0, "3레벨 하위 클래스")
-	var s3 := Builder.default_spec("rogue", 1)
+	var s3 := legacy_spec("rogue", 1)
 	s3["skills"] = ["arcana", "stealth", "perception", "insight"]
 	assert_true(Builder.build(s3)["errors"].size() > 0, "클래스 기능 목록 밖")

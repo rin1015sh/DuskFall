@@ -12,7 +12,7 @@ const SaveGame := preload("res://scripts/rules/save_game.gd")
 
 
 func _pc(class_id: String, lv: int = 1, extra: Dictionary = {}) -> Node:
-	var spec := Builder.default_spec(class_id, lv)
+	var spec := legacy_spec(class_id, lv)
 	spec.merge(extra, true)
 	var r := Builder.build(spec)
 	assert_eq(r["errors"].size(), 0, str(r["errors"]))

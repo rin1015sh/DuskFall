@@ -134,6 +134,8 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 				out["items"].append("throw_item:" + item)  # 산·연금술사의 불·성수·기름
 			if e.get("use", {}).has("spread"):
 				out["items"].append("spread_item:" + item)  # 마름쇠·쇠구슬
+		elif "thrown" in Combat.weapon_data(item).get("properties", []) and Combat.weapon_data(item).get("id", "") != "unarmed" and Interact.count(world, item, c) > 0:
+			out["items"].append("throw_weapon:" + item)  # 소지품의 투척 무기(투창·손도끼·단검 — bg3.wiki Throw: 소지품에서도 던진다)
 		elif e.get("category", "") == "scroll" and Interact.count(world, item, c) > 0 and can_read_scroll(c, e):
 			out["items"].append("read_scroll:" + item)
 	for sid: String in c.spells:
@@ -157,7 +159,7 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 			return "이 무기로는 쓸 수 없다"
 	if not explore:
 		var cost: String = d.get("cost", "action")
-		if (key in ["attack", "ranged_attack", "throw"] or key.begins_with("throw_item:")) and int(c.turn.get("attacks_left", 0)) > 0:
+		if (key in ["attack", "ranged_attack", "throw"] or key.begins_with("throw_item:") or key.begins_with("throw_weapon:")) and int(c.turn.get("attacks_left", 0)) > 0:
 			cost = "free"  # 공격 행동의 남은 공격(추가 공격) — 던지기도 공격 하나(bg3.wiki Throw: 추가 공격을 일으키고 남은 공격으로 던진다)
 		if key.begins_with("spell:") and d.has("spell") and not (d["spell"] as Dictionary).is_empty():
 			cost = Spellcasting._mm_cost(c, d["spell"])  # 보너스 행동으로 바뀐 주문(향상된 하급 환영·빠른 주문)
@@ -373,6 +375,18 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 			if not grid.has_line_of_sight(grid.cell_of(c), cell):
 				return {"valid": false, "lines": ["보이지 않는다"]}
 			out["lines"].append("%s 던지기 · 피해 %s" % [obj.get("id", ""), Physics.throw_damage_dice(w)])
+		"throw_weapon":
+			var wid := key.get_slice(":", 1)
+			if t == null or t.dead:
+				return {"valid": false, "lines": ["생물을 골라야 한다"]}
+			var trng2 := Physics.throw_range_tiles(c, float(Combat.weapon_data(wid).get("weight_kg", 1.0)))
+			if grid.distance_between(c, t) > grid.effective_range(c, cell, trng2):
+				return {"valid": false, "lines": ["사거리 밖(%d칸)" % trng2]}
+			var pa := Combat.preview_attack(world, c, t, {"weapon": wid, "thrown": true})
+			if not pa.get("valid", true):
+				return {"valid": false, "lines": [str(pa.get("reason", ""))]}
+			out["chance"] = pa.get("hit_chance", 0.0)
+			out["lines"].append("명중 %d%% · 피해 %s" % [roundi(float(pa.get("hit_chance", 0.0)) * 100), "%d~%d" % [int(pa["damage"]["min"]), int(pa["damage"]["max"])] if pa.has("damage") else ""])
 		"throw_item":
 			var rng := Combat.gear_throw_range(c, RulesDB.get_entry("item", key.get_slice(":", 1)))
 			if grid.distance(grid.cell_of(c), cell) > rng:
@@ -431,7 +445,7 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	if why != "":
 		return {"ok": false, "reason": why}
 	var t: Node = grid.creature_at(cell)
-	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.begins_with("wa_"))
+	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.begins_with("wa_") or key.begins_with("throw_weapon:"))
 	if key.begins_with("spell:"):
 		var sp := RulesDB.get_entry("spell", key.trim_prefix("spell:"))
 		hostile = sp.get("effects", {}).has("check") and grid.creatures().any(func(o: Node) -> bool:
@@ -540,6 +554,8 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 			return r
 		"throw_item":
 			return Combat.throw_gear(world, c, parts[1], cell)
+		"throw_weapon":
+			return Combat.throw_weapon(world, c, parts[1], t)
 		"spread_item":
 			return Combat.spread_gear(world, c, parts[1], cell)
 		"throw_potion":

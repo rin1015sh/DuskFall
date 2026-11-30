@@ -7,7 +7,7 @@ const Rig := preload("res://scenes/battle/cutout_rig.gd")
 
 
 func _pc(cls: String, species: String = "") -> Node:
-	var spec := Builder.default_spec(cls, 1)
+	var spec := legacy_spec(cls, 1)
 	if species != "":
 		spec["species"] = species
 	var r := Builder.build(spec)

@@ -971,14 +971,14 @@
   },
   "color": "#62c46a",
   "starting_equipment": {
-    "armor": "studded_leather_armor",
+    "armor": "leather_armor",
     "shield": false,
     "melee": {
-      "main": "scimitar",
-      "off": "shortsword"
+      "main": "",
+      "off": ""
     },
     "ranged": {
-      "main": "longbow"
+      "main": "shortbow"
     }
   },
   "default_build": {
@@ -1024,14 +1024,14 @@
         "dex": 2
       }
     },
-    "armor": "studded_leather_armor",
+    "armor": "leather_armor",
     "weapons": {
       "melee": {
-        "main": "shortsword",
-        "off": "scimitar"
+        "main": "",
+        "off": ""
       },
       "ranged": {
-        "main": "longbow"
+        "main": "shortbow"
       }
     },
     "defensive_tactics": "multiattack_defense",
@@ -1040,7 +1040,8 @@
     "favoured_enemy_6": "mage_breaker",
     "natural_explorer_6": "urban_tracker",
     "favoured_enemy_10": "sanctified_stalker",
-    "natural_explorer_10": "wasteland_fire"
+    "natural_explorer_10": "wasteland_fire",
+    "shield": false
   },
   "source": "SRD 5.2.1",
   "multiclass": {

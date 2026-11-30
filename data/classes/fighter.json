@@ -544,10 +544,10 @@
     }
   ],
   "starting_equipment": {
-    "armor": "chain_mail",
+    "armor": "scale_mail",
     "shield": false,
     "melee": {
-      "main": "greatsword",
+      "main": "longsword",
       "off": ""
     },
     "ranged": {
@@ -594,8 +594,8 @@
         "str": 2
       }
     },
-    "armor": "chain_mail",
-    "shield": true,
+    "armor": "scale_mail",
+    "shield": false,
     "weapons": {
       "melee": {
         "main": "longsword",

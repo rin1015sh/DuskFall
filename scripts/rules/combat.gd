@@ -865,6 +865,56 @@ static func jump_distance(c: Node) -> int:
 
 ## 던지기(행동): 즉석 무기 공격(근력, 숙련 없음 — SRD Improvised Weapons). 맞으면 무게 피해.
 ## range_tiles < 0이면 BG3 던지기 거리(Physics.throw_range_tiles — 근력·무게).
+## 투척 무기 던지기(bg3.wiki Throw·Thrown, 2026-11-30): 소지품의 투척 속성 무기(단검·손도끼·투창·가벼운 망치·창·삼지창)를
+## 원거리 무기 공격으로 — 그 무기의 피해 주사위·능력 수정치(근력, 기교면 높은 쪽)·숙련, 사거리 = 던지기 공식(무게·근력, 최대 12칸),
+## 공격 하나(추가 공격과 이어진다). 던진 무기는 맞든 빗나가든 대상 자리 바닥에 떨어져 주울 수 있다(drop_item).
+static func throw_weapon(world: Dictionary, c: Node, item_id: String, target: Node) -> Dictionary:
+	if int(c.inventory.get(item_id, 0)) <= 0:
+		return _fail("소지품에 없다")
+	var w := weapon_data(item_id)
+	if not "thrown" in w.get("properties", []):
+		return _fail("던지는 무기가 아니다")
+	if target == null or target.dead:
+		return _fail("대상이 없다")
+	var grid: Node = world["grid"]
+	var rng := Physics.throw_range_tiles(c, float(w.get("weight_kg", 1.0)))
+	if grid.distance_between(c, target) > grid.effective_range(c, grid.cell_of(target), rng):
+		return _fail("사거리 밖(%d칸)" % rng)
+	var at: Vector2i = grid.cell_of(target)
+	var r := attack(world, c, target, {"weapon": item_id, "thrown": true})
+	if not r.get("ok", true) and r.has("reason"):
+		return r
+	c.inventory[item_id] = int(c.inventory[item_id]) - 1
+	if int(c.inventory[item_id]) <= 0:
+		c.inventory.erase(item_id)
+	drop_item(grid, at, item_id)
+	load("res://scripts/rules/interact.gd").update_load(c)
+	return r
+
+
+## 바닥에 아이템을 떨어뜨린다(던진 무기 등): 그 칸에 다른 물체가 있으면 옆 빈 칸. 떨어진 것끼리는 한 무더기로 — 전리품 창으로 줍는다.
+static func drop_item(grid: Node, cell: Vector2i, item_id: String) -> Vector2i:
+	var at := cell
+	var here: Dictionary = grid.object_at(at)
+	if not here.is_empty() and not here.get("dropped", false):
+		for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+			var n := cell + d
+			if grid.in_bounds(n) and not grid.blocks_movement(n) and grid.object_at(n).is_empty():
+				at = n
+				break
+	var obj: Dictionary = grid.object_at(at)
+	if obj.get("dropped", false):
+		obj = obj.duplicate(true)
+		obj["loot"][item_id] = int(obj["loot"].get(item_id, 0)) + 1
+	else:
+		var b := str(weapon_data(item_id).get("id", item_id))
+		var look := "spear" if b in ["javelin", "spear", "trident", "pike", "glaive", "halberd", "lance"] else ("axe" if b.contains("axe") else ("mace" if b in ["light_hammer", "mace", "warhammer", "club", "maul", "morningstar", "flail"] else "sword"))
+		obj = {"id": "dropped_item", "dropped": true, "name": {"ko": "떨어진 물건", "en": "Dropped items"}, "loot": {item_id: 1},
+			"blocks_movement": false, "art": "broken_weapon." + look}
+	grid.place_object(at, obj)
+	return at
+
+
 static func throw_object(world: Dictionary, c: Node, target: Node, weight_kg: float, range_tiles: int = -1) -> Dictionary:
 	if weight_kg > Physics.max_throw_kg(c):
 		return _fail("너무 무겁다")

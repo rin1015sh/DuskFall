@@ -9,7 +9,7 @@ const Physics := preload("res://scripts/rules/physics.gd")
 
 
 func _pc(class_id: String, level: int, extra: Dictionary = {}) -> Node:
-	var spec := Builder.default_spec(class_id, level)
+	var spec := legacy_spec(class_id, level)
 	spec.merge(extra, true)
 	var r := Builder.build(spec)
 	assert_eq(r["errors"].size(), 0, str(r["errors"]))

@@ -322,7 +322,7 @@ func _draw_sections(world: Dictionary, c: Node, explore: bool, lists: Dictionary
 	for sec: String in order:
 		var keys: Array = lists.get(sec, [])
 		if tab == "all" and sec == "items":
-			keys = keys.filter(func(k: String) -> bool: return k.begins_with("drink:"))  # 전체 보기에는 마시기만
+			keys = keys.filter(func(k: String) -> bool: return k.begins_with("drink:") or k.begins_with("throw_weapon:"))  # 전체 보기에는 마시기·무기 던지기만
 		if keys.is_empty():
 			continue
 		if not first:

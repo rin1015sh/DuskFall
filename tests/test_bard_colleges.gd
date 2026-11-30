@@ -8,7 +8,7 @@ const Actions := preload("res://scripts/rules/actions.gd")
 
 
 func _bd(lv: int, sub: String, extra: Dictionary = {}) -> Node:
-	var spec := Builder.default_spec("bard", lv)
+	var spec := legacy_spec("bard", lv)
 	spec["subclass"] = sub
 	spec.merge(extra, true)
 	var r := Builder.build(spec)

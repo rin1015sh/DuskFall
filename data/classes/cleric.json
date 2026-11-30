@@ -1057,7 +1057,7 @@
       "off": ""
     },
     "ranged": {
-      "main": "light_crossbow"
+      "main": ""
     },
     "items": [
       "potion_of_healing"
@@ -1121,7 +1121,7 @@
         "wis": 2
       }
     },
-    "armor": "chain_mail",
+    "armor": "chain_shirt",
     "shield": true,
     "weapons": {
       "melee": {
@@ -1129,7 +1129,7 @@
         "off": ""
       },
       "ranged": {
-        "main": "light_crossbow"
+        "main": ""
       }
     }
   },

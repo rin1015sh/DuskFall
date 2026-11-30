@@ -605,14 +605,14 @@
   },
   "color": "#c77dd8",
   "starting_equipment": {
-    "armor": "leather_armor",
+    "armor": "",
     "shield": false,
     "melee": {
-      "main": "dagger",
+      "main": "",
       "off": ""
     },
     "ranged": {
-      "main": "light_crossbow"
+      "main": "hand_crossbow"
     }
   },
   "default_build": {
@@ -667,14 +667,14 @@
         "cha": 2
       }
     },
-    "armor": "leather_armor",
+    "armor": "",
     "weapons": {
       "melee": {
-        "main": "dagger",
+        "main": "",
         "off": ""
       },
       "ranged": {
-        "main": "light_crossbow"
+        "main": "hand_crossbow"
       }
     },
     "magical_discoveries": [
@@ -696,7 +696,8 @@
     "magical_secrets": [
       "fireball",
       "haste"
-    ]
+    ],
+    "shield": false
   },
   "source": "SRD 5.2.1",
   "multiclass": {

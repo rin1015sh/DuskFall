@@ -6,7 +6,7 @@ const Features := preload("res://scripts/rules/features.gd")
 
 
 func _pc(cls: String, lv: int, extra: Dictionary = {}) -> Node:
-	var spec := Builder.default_spec(cls, lv)
+	var spec := legacy_spec(cls, lv)
 	spec.merge(extra, true)
 	var r := Builder.build(spec)
 	assert_eq(r["errors"].size(), 0, str(r["errors"]))
@@ -119,7 +119,7 @@ func test_default_armor_fits_subclass() -> void:
 	var death := _pc("cleric", 3, {"subclass": "death"})
 	assert_false(death.has_condition("armor_unproficient"), "죽음 영역: 숙련 있는 갑옷으로 바뀐다")
 	assert_eq(RulesDB.get_entry("armor", str(death.get_meta("armor")))["category"], "medium")
-	var spec := Builder.default_spec("cleric", 3)
+	var spec := legacy_spec("cleric", 3)
 	spec["subclass"] = "death"
 	spec["auto_armor"] = false
 	var r := Builder.build(spec)

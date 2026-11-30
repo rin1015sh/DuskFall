@@ -1405,14 +1405,14 @@
   },
   "color": "#8a5bd6",
   "starting_equipment": {
-    "armor": "leather_armor",
+    "armor": "padded_armor",
     "shield": false,
     "melee": {
-      "main": "sickle",
+      "main": "dagger",
       "off": ""
     },
     "ranged": {
-      "main": "light_crossbow"
+      "main": ""
     }
   },
   "default_build": {
@@ -1464,14 +1464,14 @@
         "cha": 2
       }
     },
-    "armor": "leather_armor",
+    "armor": "padded_armor",
     "weapons": {
       "melee": {
-        "main": "sickle",
+        "main": "dagger",
         "off": ""
       },
       "ranged": {
-        "main": "light_crossbow"
+        "main": ""
       }
     },
     "fiendish_resilience": "fire",
@@ -1487,7 +1487,8 @@
     "eldritch_invocations_12": [
       "mask_of_many_faces"
     ],
-    "pact_boon": "blade"
+    "pact_boon": "blade",
+    "shield": false
   },
   "source": "SRD 5.2.1",
   "multiclass": {

@@ -11,7 +11,7 @@ const Features := preload("res://scripts/rules/features.gd")
 
 
 func _pc(cls: String, lv: int) -> Node:
-	var r := Builder.build(Builder.default_spec(cls, lv))
+	var r := Builder.build(legacy_spec(cls, lv))
 	assert_eq(r["errors"].size(), 0, str(r["errors"]))
 	return own(r["creature"])
 

@@ -8,7 +8,7 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 
 
 func _rg(lv: int, sub: String, extra: Dictionary = {}) -> Node:
-	var spec := Builder.default_spec("ranger", lv)
+	var spec := legacy_spec("ranger", lv)
 	spec["subclass"] = sub
 	spec["species"] = "human"
 	spec.merge(extra, true)

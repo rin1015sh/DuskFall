@@ -854,13 +854,13 @@
   "color": "#7fbf4d",
   "starting_equipment": {
     "armor": "leather_armor",
-    "shield": true,
+    "shield": false,
     "melee": {
       "main": "quarterstaff",
       "off": ""
     },
     "ranged": {
-      "main": "sling"
+      "main": ""
     }
   },
   "default_build": {
@@ -915,14 +915,14 @@
       }
     },
     "armor": "leather_armor",
-    "shield": true,
+    "shield": false,
     "weapons": {
       "melee": {
         "main": "quarterstaff",
         "off": ""
       },
       "ranged": {
-        "main": "sling"
+        "main": ""
       }
     },
     "elemental_fury": "potent_spellcasting",

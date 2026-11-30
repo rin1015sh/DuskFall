@@ -975,11 +975,11 @@
     "armor": "",
     "shield": false,
     "melee": {
-      "main": "dagger",
+      "main": "quarterstaff",
       "off": ""
     },
     "ranged": {
-      "main": "light_crossbow"
+      "main": ""
     }
   },
   "default_build": {
@@ -1039,17 +1039,18 @@
     "armor": "",
     "weapons": {
       "melee": {
-        "main": "dagger",
+        "main": "quarterstaff",
         "off": ""
       },
       "ranged": {
-        "main": "light_crossbow"
+        "main": ""
       }
     },
     "metamagic_10": [
       "careful"
     ],
-    "draconic_ancestry": "red"
+    "draconic_ancestry": "red",
+    "shield": false
   },
   "source": "SRD 5.2.1",
   "multiclass": {}

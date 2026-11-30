@@ -7,7 +7,7 @@ const ExplorationScript := preload("res://scripts/rules/exploration.gd")
 
 
 func _pc(cls: String, lv: int = 1) -> Node:
-	return own(Builder.build(Builder.default_spec(cls, lv))["creature"])
+	return own(Builder.build(legacy_spec(cls, lv))["creature"])
 
 
 func test_lists_by_tab() -> void:
