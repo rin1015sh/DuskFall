@@ -474,13 +474,10 @@ func _item_slot(item: String, n: int, where: String, owner_c: Node = null, size_
 	return p
 
 
-## 아이템 그림: 데이터 icon(assets/items/<icon>.webp), 마법 변형은 바탕 그림, 없으면 상자.
+## 아이템 그림: 데이터 icon(assets/items/<icon>.webp)을 정사각형 클로즈업으로(ui_style.item_icon), 마법 변형은 바탕 그림, 없으면 식량.
 func _icon(item: String) -> TextureRect:
-	var e := Equipment.entry(item)
-	var ic := str(e.get("icon", Equipment.entry(Equipment.base_of(item)).get("icon", "")))
-	var path := "res://assets/items/%s.webp" % ic
 	var tr := TextureRect.new()
-	tr.texture = load(path) if ic != "" and ResourceLoader.exists(path) else load("res://assets/items/ration.webp")
+	tr.texture = S.item_icon(item)  # BG3식 정사각형 클로즈업(칼은 손잡이, 갑옷은 목·어깨)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	tr.material = S.icon_material()

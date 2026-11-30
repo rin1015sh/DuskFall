@@ -68,3 +68,20 @@ func test_dusk_shadows() -> void:
 	var nums := code.substr(i + 25, code.find(")", i) - i - 25).split(",")
 	var t := Vector3(float(nums[0]), float(nums[1]), float(nums[2]))
 	assert_true(t.z > t.x and t.z > t.y, "그림자 색은 푸른 쪽 %s" % t)
+
+
+## 아이템 아이콘(BG3식 정사각형 클로즈업): 초점 — 칼은 손잡이, 도끼·창은 머리, 갑옷은 위, 결과는 정사각형.
+func test_item_icon_square_closeup() -> void:
+	var S := preload("res://scenes/ui/ui_style.gd")
+	assert_eq(S.icon_focus("ark_sword"), "hilt")
+	assert_eq(S.icon_focus("idium_spear"), "head")
+	assert_eq(S.icon_focus("ark_chainmail"), "top")
+	assert_eq(S.icon_focus("antidote"), "mid")
+	var sword := S.icon_square(Rect2i(20, 0, 40, 240), "hilt")
+	assert_eq(sword.size.x, sword.size.y, "정사각형")
+	assert_true(sword.position.y > 120, "칼은 아래쪽(손잡이) %s" % sword)
+	var spear := S.icon_square(Rect2i(20, 0, 40, 320), "head")
+	assert_eq(spear.position.y, 0, "창은 머리(위)")
+	for item: String in ["longsword", "chain_mail", "potion_of_healing"]:
+		var t: Texture2D = S.item_icon(item)
+		assert_true(t != null and t.get_width() == t.get_height(), "%s 아이콘 정사각형" % item)

@@ -281,3 +281,78 @@ void fragment() {
 	m.set_shader_parameter("sat", 0.15 if dim else 0.55)
 	m.set_shader_parameter("bright", 0.45 if dim else 0.95)
 	return m
+
+
+## 아이템 아이콘(BG3식 정사각형 클로즈업, 2026-11-30): 아이템 데이터 icon(assets/items/<icon>.webp — 세로로 긴 그림이 많다)에서
+## 투명 여백을 잘라 내고 정사각형 칸을 꽉 채우게 자른다. 초점 = 아이콘 이름으로 — 칼·단검은 손잡이, 도끼·둔기·창·지팡이는 머리,
+## 갑옷·투구는 목·어깨(위), 활·석궁·장갑·장화는 가운데. 정사각형에 가까운 그림(물약·반지)은 여백만 자른다. 캐시.
+static var _icon_cache := {}
+const ICON_HILT := ["sword", "dagger", "blade", "knife", "rapier", "scimitar", "sabre", "saber", "sickle", "katana"]
+const ICON_HEAD := ["axe", "mace", "hammer", "club", "spear", "halberd", "staff", "pike", "glaive", "trident", "spike", "flail", "morningstar", "maul", "javelin", "lance", "wand", "rod"]
+const ICON_TOP := ["chainmail", "plate", "armor", "armour", "mail", "robe", "tunic", "vest", "coat", "cloak", "leather", "helm", "hood", "hat", "brigandine", "cuirass", "breastplate"]
+
+
+static func icon_focus(icon: String) -> String:
+	var n := icon.to_lower()
+	for k: String in ICON_HILT:
+		if n.contains(k):
+			return "hilt"
+	for k: String in ICON_TOP:
+		if n.contains(k):
+			return "top"
+	for k: String in ICON_HEAD:
+		if n.contains(k):
+			return "head"
+	return "mid"
+
+
+## 그림 하나를 정사각형 클로즈업 영역으로: 돌려줌 = 원본 그림 안 Rect2i(밖으로 나가면 투명으로 채운다)
+static func icon_square(used: Rect2i, focus: String) -> Rect2i:
+	var w := used.size.x
+	var h := used.size.y
+	if h <= w * 1.25 and w <= h * 1.25:
+		var s0 := maxi(w, h)
+		return Rect2i(used.position + Vector2i((w - s0) / 2, (h - s0) / 2), Vector2i(s0, s0))
+	var s := maxi(mini(w, h), int(maxf(w, h) * 0.42))
+	var cx := used.position.x + w / 2
+	var cy := used.position.y + h / 2
+	if h > w:
+		match focus:
+			"hilt":
+				cy = used.position.y + int(h * 0.8)
+			"head", "top":
+				cy = used.position.y + s / 2
+	var x0 := cx - s / 2
+	var y0 := clampi(cy - s / 2, used.position.y, used.end.y - s) if h >= s else cy - s / 2
+	return Rect2i(x0, y0, s, s)
+
+
+static func item_icon(item: String) -> Texture2D:
+	var Eq := preload("res://scripts/rules/equipment.gd")
+	var e: Dictionary = Eq.entry(item)
+	var ic := str(e.get("icon", Eq.entry(Eq.base_of(item)).get("icon", "")))
+	var path := "res://assets/items/%s.webp" % ic
+	if ic == "" or not ResourceLoader.exists(path):
+		path = "res://assets/items/ration.webp"
+	if _icon_cache.has(path):
+		return _icon_cache[path]
+	var src: Texture2D = load(path)
+	var img := src.get_image()
+	if img == null:
+		_icon_cache[path] = src
+		return src
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var used := img.get_used_rect()
+	if used.size.x <= 0:
+		_icon_cache[path] = src
+		return src
+	var r := icon_square(used, icon_focus(ic))
+	var out := Image.create(r.size.x, r.size.y, false, Image.FORMAT_RGBA8)
+	out.fill(Color(0, 0, 0, 0))
+	var src_r := r.intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+	out.blit_rect(img, src_r, src_r.position - r.position)
+	var tex := ImageTexture.create_from_image(out)
+	_icon_cache[path] = tex
+	return tex
