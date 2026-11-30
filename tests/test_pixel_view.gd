@@ -120,13 +120,26 @@ func test_wind_sway() -> void:
 	var n: Node3D = Kit3D.make(kit, "bush", "a")
 	var sp: Variant = n.get_meta("sprite", null)
 	assert_true(sp is Sprite3D and (sp as Sprite3D).material_override is ShaderMaterial, "흔들림 재질")
-	# 잎 덩어리: 덤불·나무는 조각 자리·덩어리 크기를 받는다
-	var mat := (sp as Sprite3D).material_override as ShaderMaterial
-	assert_true(float(mat.get_shader_parameter("leaf")) > 0.0, "잎 덩어리 켜짐")
+	n.free()
+	# 구운 잎: 도트 변환 그림이면 덤불·나무는 조각 자리와 잎 바람 정보(<시트>_leaf.png)를 받는다
+	var DK: Variant = DungeonKit
+	var old_dir: String = DK.art_dir
+	DK.art_dir = "res://assets/pixel_kit"
+	var pkit: RefCounted = DungeonKit.open()
+	var n3: Node3D = Kit3D.make(pkit, "bush", "a")
+	var mat := (n3.get_meta("sprite") as Sprite3D).material_override as ShaderMaterial
+	assert_eq(float(mat.get_shader_parameter("leaf")), 4.0, "구운 잎 켜짐")
+	assert_true(mat.get_shader_parameter("leaf_data") is Texture2D, "잎 바람 정보")
 	var fr: Vector4 = mat.get_shader_parameter("frame_rect")
 	assert_true(fr.z > 1.0 and fr.w > 1.0, "조각 크기")
-	assert_true(float(mat.get_shader_parameter("clump_px")) >= 18.0, "큰 덩어리")
-	n.free()
+	n3.free()
+	DK.art_dir = old_dir
+	# 원본 키트(잎 바람 정보 없음)면 판만 흔든다
+	var n4: Node3D = Kit3D.make(kit, "bush", "a")
+	var m4 := (n4.get_meta("sprite") as Sprite3D).material_override as ShaderMaterial
+	if DK.art_dir == "":
+		assert_eq(float(m4.get_shader_parameter("leaf")), 0.0, "원본 그림은 구운 잎 없음")
+	n4.free()
 	Kit3D.wind = false
 	var n2: Node3D = Kit3D.make(kit, "bush", "a")
 	var sp2: Variant = n2.get_meta("sprite", null)
@@ -292,15 +305,16 @@ func test_water_reflection() -> void:
 	assert_true(sh.code.contains("refl_mat") and sh.code.contains("shadow_tex") and sh.code.contains("glow_tex"), "물 셰이더 층: 반사·그림자·빛")
 
 
-## 잎 방식: 넓은 잎·바늘잎·단풍(+0.5)·눈 덮임·죽은 나무는 원래 그림
+## 잎 방식: 나무·덤불 = 구운 잎(4, 단풍·눈 덮임도), 죽은·헐벗은 나무는 원래 그림, 풀 = 3
 func test_leaf_modes() -> void:
 	var Kit3D := preload("res://scenes/kit/kit3d.gd")
-	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "a"), 1.0)
-	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "autumn"), 1.5)
-	assert_eq(Kit3D.leaf_mode("tree_pine", "a"), 2.0)
-	assert_eq(Kit3D.leaf_mode("tree_pine", "snowy"), 2.25, "눈 덮인 소나무도 잎 덩어리(눈 덩이)")
+	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "a"), 4.0)
+	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "autumn"), 4.0)
+	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "bare"), 0.0, "헐벗은 나무는 잎 없음")
+	assert_eq(Kit3D.leaf_mode("tree_pine", "a"), 4.0)
+	assert_eq(Kit3D.leaf_mode("tree_pine", "snowy"), 4.0, "눈 덮인 소나무도 구운 잎")
 	assert_eq(Kit3D.leaf_mode("tree_pine", "dead"), 0.0)
-	assert_eq(Kit3D.leaf_mode("bush", "dry"), 1.5, "마른 덤불은 초록 아닌 잎도")
+	assert_eq(Kit3D.leaf_mode("bush", "dry"), 4.0)
 	assert_eq(Kit3D.leaf_mode("grass_tall", "a"), 3.0, "풀은 줄마다 흔들림")
 	assert_eq(Kit3D.leaf_mode("tuft", "a"), 3.0)
 	assert_eq(Kit3D.leaf_mode("boulder_mossy", "a"), 0.0)
@@ -319,10 +333,14 @@ func test_glow_prop_and_leaf_flip() -> void:
 	n.free()
 	var before := Kit3D.wind
 	Kit3D.wind = true
-	var a: Node3D = Kit3D.make(kit, "bush", "a", {"flip": true})
+	var DK: Variant = DungeonKit
+	var old_dir: String = DK.art_dir
+	DK.art_dir = "res://assets/pixel_kit"
+	var a: Node3D = Kit3D.make(DungeonKit.open(), "bush", "a", {"flip": true})
 	var m: ShaderMaterial = (a.get_meta("sprite") as Sprite3D).material_override
-	assert_true(bool(m.get_shader_parameter("flip_x")), "뒤집힌 덤불은 빛 방향 되돌림")
+	assert_true(bool(m.get_shader_parameter("flip_x")), "뒤집힌 덤불은 바람 방향 되돌림")
 	a.free()
+	DK.art_dir = old_dir
 	Kit3D.wind = before
 
 

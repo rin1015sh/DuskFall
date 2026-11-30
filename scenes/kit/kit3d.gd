@@ -16,27 +16,27 @@ const CAST_SKIP := {"tuft": true, "flowers": true, "pebble": true, "leaf": true}
 const SWAY := {"tree_broadleaf": 1.6, "tree_pine": 1.2, "tree_thorn": 1.4, "tree_giant": 1.8, "bush": 1.2,
 	"grass_tall": 1.6, "flowers": 1.4, "reed_thorn": 1.6, "cattail": 1.8, "weeds": 1.4,
 	"tuft": 1.3, }
-## 잎 덩어리(sway.gdshader leaf — 수관을 큰 덩어리로 나눠 덩어리마다 음영·바람)를 켤 그림
-const LEAFY := {"tree_broadleaf": true, "tree_thorn": true, "tree_giant": true, "bush": true}
-## 바늘잎(sway.gdshader leaf 2 — 가늘고 긴 잎이 가지처럼 바깥·아래로)
-const NEEDLE := {"tree_pine": true}
+## 구운 잎(sway.gdshader leaf 4 — 도트 변환이 잎을 다시 찍고 잎마다 바람 정보를 <시트>_leaf.png에 구웠다, tools/pixelize_kit.py LEAF_C와 같은 목록)
+const LEAFY := {"tree_broadleaf": true, "tree_thorn": true, "tree_giant": true, "bush": true, "tree_pine": true}
 ## 풀(leaf 3 — 원래 그림 모양 그대로 2도트 줄마다 따로 흔들림, 끝이 밝고 밑동이 어둡다)
 const BLADE := {"grass_tall": true, "weeds": true, "reed_thorn": true, "cattail": true, "tuft": true, "flowers": true}
-## 잎 덩어리를 넣지 않는 변형(눈 덮임·마른·죽은 나무 — 잎이 아니다)과 초록이 아닌 잎 변형(단풍)
-const LEAF_SKIP := ["dead"]
+## 잎이 없는 변형(죽은·헐벗은 나무 — 굽지 않았다)과 초록이 아닌 풀(마른 풀)
+const LEAF_SKIP := ["dead", "bare"]
 const LEAF_ANY := ["autumn", "dry"]
-## 눈 덮인 잎(+0.25): 흰·푸른 회색 눈 덩이도 잎 덩어리로(수관 전체가 눈)
+## 눈 덮인 풀(+0.25): 흰·푸른 회색 눈 덩이도 잎으로
 const LEAF_SNOW := ["snowy"]
 
 
-## 잎 덩어리 방식: 0 없음, 1 넓은 잎, 2 바늘잎, +0.5 초록 아닌 잎도
+## 잎 방식: 0 없음, 3 풀(+0.5 초록 아닌 풀, +0.25 눈), 4 구운 잎(나무·덤불)
 static func leaf_mode(id: String, variant: String) -> float:
-	if not LEAFY.has(id) and not NEEDLE.has(id) and not BLADE.has(id):
+	if not LEAFY.has(id) and not BLADE.has(id):
 		return 0.0
 	for k: String in LEAF_SKIP:
 		if variant.contains(k):
 			return 0.0
-	var m := 3.0 if BLADE.has(id) else (2.0 if NEEDLE.has(id) else 1.0)
+	if LEAFY.has(id):
+		return 4.0
+	var m := 3.0
 	for k: String in LEAF_ANY:
 		if variant.contains(k):
 			m += 0.5
@@ -178,7 +178,10 @@ static func _add_sway(sp: Sprite3D, amp: float, leaf: float = 0.0, no_line: bool
 		tex = (tex as AtlasTexture).atlas
 	if tex == null:
 		return
-	# 잎 덩어리(leaf > 0)는 조각 안 좌표가 필요해 조각마다 재질을 나눈다
+	var ldata: Texture2D = leaf_data(tex) if leaf >= 4.0 else null
+	if leaf >= 4.0 and ldata == null:
+		leaf = 0.0  # 구운 잎 정보가 없는 그림(원본 키트 --pixel_art=0)은 판만 흔든다
+	# 잎(leaf > 0)은 조각 안 좌표가 필요해 조각마다 재질을 나눈다
 	var key := "%d:%.4f:%.1f:%s:%s:%s" % [tex.get_rid().get_id(), amp, leaf, no_line, str(region) if leaf > 0.0 else "", sp.flip_h and leaf > 0.0]
 	if not _sway_mats.has(key):
 		var m := ShaderMaterial.new()
@@ -194,19 +197,27 @@ static func _add_sway(sp: Sprite3D, amp: float, leaf: float = 0.0, no_line: bool
 		if leaf > 0.0:
 			m.set_shader_parameter("sheet_px", tex.get_size())
 			m.set_shader_parameter("frame_rect", Vector4(region.position.x, region.position.y, region.size.x, region.size.y))
-			m.set_shader_parameter("flip_x", sp.flip_h)  # 뒤집힌 판: 빛 방향(북서쪽)을 화면 기준으로 되돌린다
-			var cpx: float = clampf(region.size.x * (0.25 if region.size.y > region.size.x * 1.2 else 0.19), 18.0, 46.0)  # 낮고 넓은 덤불은 덩어리를 잘게
-			if leaf >= 3.0:
-				cpx = clampf(minf(region.size.x, region.size.y) * 0.5, 8.0, 26.0)  # 풀 무더기 하나 = 덩어리 하나
-			elif leaf >= 2.0:
-				cpx = clampf(region.size.x * 0.15, 14.0, 30.0)  # 바늘잎은 좁은 꼭대기까지 덮게 작게
-			m.set_shader_parameter("clump_px", cpx)
+			m.set_shader_parameter("flip_x", sp.flip_h)  # 뒤집힌 판: 바람 방향을 화면 기준으로 되돌린다
+			if ldata != null:
+				m.set_shader_parameter("leaf_data", ldata)
 		_sway_mats[key] = m
 	sp.material_override = _sway_mats[key]
 
 
 ## 드리운 그림자 판: src 그림(같은 조각)을 바닥에 눕혀 발(그림 px foot)을 축으로 남동쪽으로 늘인다. 부모 = 발이 원점인 노드.
 ## 나무는 수관 그늘(map_view._build_canopy)이 발밑을 맡아 짧고 옅게(strength·length).
+## 시트 그림의 구운 잎 바람 정보(같은 폴더 <시트>_leaf.png — tools/pixelize_kit.py), 없으면 null
+static var _leaf_data := {}
+static func leaf_data(sheet: Texture2D) -> Texture2D:
+	var path := sheet.resource_path
+	if path == "":
+		return null
+	if not _leaf_data.has(path):
+		var lp := path.get_basename() + "_leaf.png"
+		_leaf_data[path] = load(lp) as Texture2D if ResourceLoader.exists(lp) else null
+	return _leaf_data[path]
+
+
 static func make_cast_shadow(src: Sprite3D, foot: Vector2, size: Vector2, ps: float, flip: bool, strength := -1.0, length := CAST_LEN) -> Sprite3D:
 	var sh := Sprite3D.new()
 	sh.name = "CastShadow"
@@ -309,28 +320,26 @@ static func _batch_shader(kind: String) -> Shader:
 		code = code.replace("uniform float amp = 0.03;", "varying flat float amp;")
 		code = code.replace("uniform float leaf = 0.0;", "varying flat float leaf;")
 		code = code.replace("uniform vec4 frame_rect = vec4(0.0, 0.0, 1.0, 1.0);", "varying flat vec4 frame_rect;")
-		code = code.replace("uniform float clump_px = 22.0;", "varying flat float clump_px;")
 		code = code.replace("uniform bool flip_x = false;", "varying flat float flip_f;\n" + tbl)
 		code = code.replace("flip_x", "(flip_f > 0.5)")
 		code = code.replace("void vertex() {", "void vertex() {" + expand + """
 	frame_rect = fr_b;
 	flip_f = fl_b;
 	amp = params[fi].x;
-	leaf = params[fi].y;
-	clump_px = params[fi].z;""")
+	leaf = params[fi].y;""")
 	var sh := Shader.new()
 	sh.code = code
 	_batch_shaders[kind] = sh
 	return sh
 
 
-## 판 하나를 묶음 재료로: {tkey, kind, amp, leaf, clump, strength} 또는 {}(묶을 수 없음)
+## 판 하나를 묶음 재료로: {tkey, kind, amp, leaf, leaf_data, strength} 또는 {}(묶을 수 없음)
 static func _batch_info(s: Sprite3D) -> Dictionary:
 	var tex := s.texture as AtlasTexture
 	if tex == null or tex.atlas == null or tex.margin != Rect2() or s.billboard != BaseMaterial3D.BILLBOARD_DISABLED:
 		return {}
 	var m := s.material_override as ShaderMaterial
-	var out := {"kind": "never", "amp": 0.0, "leaf": 0.0, "clump": 22.0, "strength": 0.0}
+	var out := {"kind": "never", "amp": 0.0, "leaf": 0.0, "strength": 0.0}
 	if m != null:
 		if m.shader == CAST_SHADER:
 			out["kind"] = "cast"
@@ -339,8 +348,7 @@ static func _batch_info(s: Sprite3D) -> Dictionary:
 			out["kind"] = "prepass" if m.shader == SWAY_SHADER else "never"
 			out["amp"] = float(m.get_shader_parameter("amp"))
 			out["leaf"] = float(m.get_shader_parameter("leaf"))
-			if float(out["leaf"]) > 0.0:
-				out["clump"] = float(m.get_shader_parameter("clump_px"))
+			out["leaf_data"] = m.get_shader_parameter("leaf_data")
 		else:
 			return {}
 	elif s.alpha_cut != SpriteBase3D.ALPHA_CUT_DISABLED:
@@ -425,7 +433,9 @@ static func batch_plan(holders: Array, chunk: int = 8, split_layers: Array = [])
 			if not (tb["keys"] as Dictionary).has(fkey):
 				tb["keys"][fkey] = (tb["frames"] as Array).size()
 				(tb["frames"] as Array).append(Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
-				(tb["params"] as Array).append(Vector4(info["amp"], info["leaf"], info["clump"], 0.0))
+				(tb["params"] as Array).append(Vector4(info["amp"], info["leaf"], 0.0, 0.0))
+			if info.get("leaf_data") != null:
+				(tb["mat"] as ShaderMaterial).set_shader_parameter("leaf_data", info["leaf_data"])  # 같은 시트 = 같은 바람 정보
 			var ck := Vector2i(floori(h.position.x / chunk), floori(h.position.z / chunk))
 			var copies: Array = [[1, h.transform * s.transform]]
 			if not split_layers.is_empty() and s.name == "Sprite":
@@ -465,4 +475,4 @@ static func batch_plan(holders: Array, chunk: int = 8, split_layers: Array = [])
 
 
 static func _frame_key(r: Rect2, info: Dictionary) -> String:
-	return "%s|%.5f|%.2f|%.3f" % [r, float(info["amp"]), float(info["leaf"]), float(info["clump"])]
+	return "%s|%.5f|%.2f" % [r, float(info["amp"]), float(info["leaf"])]

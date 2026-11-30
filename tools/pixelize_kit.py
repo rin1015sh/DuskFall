@@ -28,6 +28,12 @@ BLADE_LIFT = {"grass_tall", "cattail", "weeds", "reed_thorn"}
 LIFT_BAND = (0.20, 0.46)  # Oklab L = 0.20 + (L / 0.4)^0.8 × 0.46 — 검은 테두리는 짙은 쪽에 남아 풀잎이 갈린다
 # 어두운 침엽수: 쿠와하라는 그대로, 밝기만 조금
 TREE_LIFT = {"tree_pine": 1.3}
+# 나무·덤불 잎(2026-11-30, ART_DIRECTION 4절 — 잎 샘플 C): 원본의 큰 명암 덩어리는 그대로 두고 수관 안을 작은 잎(3~5도트, 2톤)으로
+# 다시 찍는다(잎마다 무작위 명암 흔들기 없음 — 수세미 원인). 줄기·그림자는 보통 변환. 잎마다 바람 정보를 <시트>_leaf.png에 같이 굽는다
+# (sway.gdshader leaf 4 — 돌풍 물결이 지나가며 잎이 1도트 밀리고 뒤집혀 밝아짐).
+LEAF_C = {"tree_broadleaf": "broad", "tree_thorn": "broad", "tree_giant": "broad", "bush": "broad", "tree_pine": "needle"}
+LEAF_C_SKIP = ("dead", "bare")  # 잎이 없는 변형(여러 장 움직이는 변형도 건너뜀 — frame_modes)
+LEAF_C_LIFT = {"tree_pine": 1.25}
 rng = np.random.default_rng(7)
 
 
@@ -270,6 +276,150 @@ def frame_modes(kit, sheet):
     return out
 
 
+def leaf_frames(kit, sheet):
+    # 조각 네모 → (잎 모양 broad·needle, 잎 판단 green·any·snow, 밝기 들기) — 잎을 다시 찍을 나무·덤불 조각
+    out = {}
+    for id, a in kit["assets"].items():
+        if a.get("sheet") != sheet or id not in LEAF_C:
+            continue
+        for vn, v in a.get("variants", {}).items():
+            fr = v.get("frames", [])
+            if len(fr) != 1 or any(k in vn for k in LEAF_C_SKIP):
+                continue
+            cls = "any" if ("autumn" in vn or "dry" in vn) else ("snow" if "snowy" in vn else "green")
+            out[tuple(int(x) for x in fr[0][:4])] = (LEAF_C[id], cls, LEAF_C_LIFT.get(id, 1.0))
+    return out
+
+
+# 작은 잎 모양: 1 = 잎 몸, 2 = 밝은 테(위·왼쪽), 3 = 그늘 테(아래·오른쪽)
+LEAVES_BROAD = [["0220", "2113", "0133"], ["020", "213", "113", "030"], ["0220", "2111", "0133"], ["22", "13", "30"]]
+# 바늘잎: 가지처럼 바깥·아래로 비스듬히(오른쪽 수관 기준 — 왼쪽은 뒤집는다)
+LEAVES_NEEDLE = [["22100", "01113", "00013"], ["2210", "0113", "0001"], ["221", "013", "001"], ["2200", "0111", "0003"]]
+
+
+def _blur(a, r):
+    # 상자 흐림 두 번(가우스 비슷)
+    for _ in range(2):
+        p = np.pad(a, r, mode="edge")
+        s = integral(p)
+        h, w = a.shape
+        yy, xx = np.mgrid[0:h, 0:w]
+        a = box(s, yy, xx, 2 * r + 1, 2 * r + 1) / (2 * r + 1) ** 2
+    return a
+
+
+def leaf_c(img, kind, cls, lift, seed):
+    # img: 원본 조각 float RGBA(0~1). 돌려줌: (잎 칸 bool, 잎 색 rgb, 바람 정보 uint8 RGBA) 모두 반 크기.
+    # 바람 정보: R = 잎 박자(1~255, 0 = 없음), G = 잎 기준점까지 (dx+8) + (dy+8)×16 도트, B = 255 뒤집히는 잎·200 잎·100 잎 밑 수관·0 없음
+    h, w, _ = img.shape
+    H2, W2 = h // 2, w // 2
+    blk = img[: H2 * 2, : W2 * 2].reshape(H2, 2, W2, 2, 4)
+    rgb, al = blk[..., :3], blk[..., 3]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    lum = rgb @ np.array([0.3, 0.59, 0.11])
+    sat = mx - mn
+    solid = (al > 0.78) & (~((sat < 0.07) & (lum > 0.23)) | (cls == "snow"))  # 구운 회색 그림자는 빼고(눈은 남김)
+    green = (rgb[..., 1] > rgb[..., 0] * 1.02) & (rgb[..., 1] > 0.12) & (sat > 0.06)
+    if cls == "any":
+        lm = (sat > 0.09) & (mx > 0.18)
+    elif cls == "snow":
+        lm = green | ((mx > 0.42) & (rgb[..., 2] >= rgb[..., 0] * 0.95))
+    else:
+        lm = green
+    lm &= solid
+    leaf = lm.sum((1, 3)) >= 2
+    if leaf.sum() < 30:
+        return None
+    # 수관 아래(줄기의 이끼 낀 초록 화소)는 잎이 아님: 잎이 넓게 차는 마지막 줄 아래는 뺀다
+    rows = leaf.sum(1)
+    big = np.nonzero(rows >= rows.max() * 0.25)[0]
+    leaf[big.max() + 3:] = False
+    # 잎 밝기: 2×2 안 어두운 잎 테를 살린다(결)
+    vals = np.where(lm, lum, np.inf)
+    vmin = vals.min((1, 3))
+    vmean = np.where(lm, lum, 0).sum((1, 3)) / np.maximum(lm.sum((1, 3)), 1)
+    vmax = np.where(lm, lum, -np.inf).max((1, 3))
+    leaf_l = np.where(vmax - vmin > 0.086, vmin * 0.6 + vmean * 0.4, vmean)
+    leaf_l = np.where(leaf, leaf_l, 0.0)
+    # 잎 색 계단(7단): 잎 밝기 분위마다 원본 잎 색 평균 → 어두운 쪽 차갑게·밝은 쪽 따뜻하게
+    col = np.where(lm[..., None], rgb, 0).sum((1, 3)) / np.maximum(lm.sum((1, 3)), 1)[..., None]
+    qs = np.quantile(leaf_l[leaf], [0.08, 0.22, 0.42, 0.62, 0.8, 0.94])
+    lvl_all = np.searchsorted(qs, leaf_l)
+    lab = oklab(np.clip(col[leaf], 0, 1))
+    li = lvl_all[leaf]
+    ramp = np.zeros((7, 3))
+    for k in range(7):
+        m = li == k
+        ramp[k] = np.median(lab[m], 0) if m.any() else (ramp[k - 1] if k else lab.mean(0))
+    ramp[:, 0] = np.maximum.accumulate(ramp[:, 0])  # 밝기는 단마다 오르게
+    ramp[:, 0] = np.minimum(ramp[:, 0] * lift + (0.03 if lift > 1 else 0.0), 0.92)
+    for k in range(7):
+        t = (k - 3) / 3.0
+        chroma = np.clip(np.hypot(ramp[k, 1], ramp[k, 2]) / 0.04, 0, 1)  # 눈·회색은 색을 틀지 않는다
+        ramp[k, 1] += 0.003 * t * chroma
+        ramp[k, 2] += 0.009 * t * chroma
+    # 단 사이 밝기를 조금 벌린다(단이 붙어 보이지 않게)
+    L = ramp[:, 0]
+    ramp[:, 0] = L.mean() + (L - L.mean()) * 1.08
+    ramp_rgb = np.clip(from_oklab(ramp), 0, 1)
+    NR = 7
+    # 큰 명암 = 원본 밝기를 흐리게 + 북서쪽 빛 공 음영
+    blur = _blur(np.where(leaf, leaf_l, np.where(leaf, 0, leaf_l[leaf].mean())), 3)
+    ys, xs = np.mgrid[0:H2, 0:W2]
+    cy, cx = ys[leaf].mean(), xs[leaf].mean()
+    ry = max((ys[leaf].max() - ys[leaf].min()) / 2, 1)
+    rx = max((xs[leaf].max() - xs[leaf].min()) / 2, 1)
+    mass = (blur - blur[leaf].mean()) / (blur[leaf].std() + 1e-6) * 0.6 + (-0.55 * (xs - cx) / rx - 0.65 * (ys - cy) / ry) * 0.9
+    mass_v = blur * 0.55 + leaf_l * 0.45 + mass * (10 / 255)
+    mass_lv = np.clip(np.searchsorted(qs, mass_v), 0, NR - 1)
+    out_lv = np.where(leaf, np.maximum(0, mass_lv - 2), -1)
+    data = np.zeros((H2, W2, 4), np.uint8)
+    data[..., 3] = 255
+    data[leaf, 2] = 100
+    top_y, bot_y = ys[leaf].min(), ys[leaf].max()
+    r2 = np.random.default_rng(seed)
+    shapes = LEAVES_NEEDLE if kind == "needle" else LEAVES_BROAD
+    step = 3
+    cand = []
+    for gy in range(top_y - 2, bot_y + 2, step):
+        for gx in range(0, W2, step):
+            y = gy + int(r2.integers(0, step)) + (1 if (gx // step) % 2 else 0)
+            x = gx + int(r2.integers(0, step))
+            if 0 <= y < H2 and 0 <= x < W2 and leaf[y, x]:
+                fl = (x < cx) if kind == "needle" else bool(r2.random() < 0.5)
+                cand.append((y, x, int(r2.integers(0, len(shapes))), fl, int(r2.integers(1, 256))))
+    cand.sort(key=lambda c: c[0])  # 아래 잎이 앞
+    near_leaf = leaf | np.roll(leaf, -1, 0) | np.roll(leaf, 1, 1)
+    for (y, x, sh, fl, ph) in cand:
+        lv = mass_lv[y, x]
+        for py, row in enumerate(shapes[sh]):
+            rr = row[::-1] if fl else row
+            for px, ch in enumerate(rr):
+                if ch == "0":
+                    continue
+                yy, xx = y + py - 1, x + px - 1
+                if not (1 <= yy < H2 - 1 and 1 <= xx < W2 - 1) or not near_leaf[yy, xx]:
+                    continue
+                c = lv + (1 if ch == "2" else -1 if ch == "3" else 0)
+                out_lv[yy, xx] = int(np.clip(c, 0, NR - 1))
+                data[yy, xx, 0] = ph
+                data[yy, xx, 1] = (int(np.clip(x - xx, -8, 7)) + 8) + (int(np.clip(y - yy, -8, 7)) + 8) * 16
+                data[yy, xx, 2] = 255 if lv >= 2 else 200
+    # 바깥 오른쪽·아래 테는 한 단 어둡게(제 색 외곽선)
+    m = out_lv >= 0
+    edge = m & (~np.roll(m, -1, 1) | ~np.roll(m, -1, 0))
+    out_lv = np.where(edge, np.maximum(0, out_lv - 1), out_lv)
+    # 열매·꽃(잎 아닌 채도 높고 밝은 화소)은 잎 위에 그대로
+    acc_m = solid & ~lm & (sat > 0.22) & (mx > 0.4)
+    acc = acc_m.sum((1, 3)) >= 2
+    acc_rgb = np.where(acc_m[..., None], rgb, 0).sum((1, 3)) / np.maximum(acc_m.sum((1, 3)), 1)[..., None]
+    m = out_lv >= 0
+    out_rgb = ramp_rgb[np.clip(out_lv, 0, NR - 1)]
+    out_rgb = np.where((acc & m)[..., None], acc_rgb, out_rgb)
+    data[acc & m, 2] = np.minimum(data[acc & m, 2], 200)  # 열매는 뒤집혀 밝아지지 않는다
+    return m, out_rgb, data
+
+
 def convert(kit, name):
     spec = kit["sheets"][name]
     src = Image.open(os.path.join(ROOT, spec["path"].replace("res://", ""))).convert("RGBA")
@@ -278,6 +428,8 @@ def convert(kit, name):
     wrap = name in WRAP
     small = []
     modes = frame_modes(kit, name)
+    leafs = leaf_frames(kit, name)
+    data_out = np.zeros((H, W, 4), np.uint8) if leafs else None
     for (x, y, w, h) in frames_of(kit, name):
         x2, y2 = min(x + w, W), min(y + h, H)
         if x2 - x < 2 or y2 - y < 2:
@@ -302,6 +454,15 @@ def convert(kit, name):
         if not wrap:
             rgb = np.where((alpha > 0.99)[..., None], recolor_outline(rgb, alpha > 0.99), SHADOW_RGB)
         rgba = np.concatenate([rgb, alpha[..., None]], -1)
+        lc = leaf_c(S[y:y + h, x:x + w], *leafs[(x, y, w, h)], seed=w * 7919 + h) if (x, y, w, h) in leafs else None
+        if lc is not None:
+            lm, lrgb, ldat = lc
+            hh, ww = min(lm.shape[0], rgba.shape[0]), min(lm.shape[1], rgba.shape[1])
+            lm = lm[:hh, :ww]
+            rgba[:hh, :ww][lm] = np.concatenate([lrgb[:hh, :ww][lm], np.ones((lm.sum(), 1))], -1)
+            dbig = ldat[:hh, :ww].repeat(2, 0).repeat(2, 1)
+            dh, dw = min(dbig.shape[0], h), min(dbig.shape[1], w)
+            data_out[y:y + dh, x:x + dw] = dbig[:dh, :dw]
         big = rgba.repeat(2, 0).repeat(2, 1)
         bh, bw = min(big.shape[0], h), min(big.shape[1], w)
         out[y:y + bh, x:x + bw] = big[:bh, :bw]
@@ -318,6 +479,14 @@ def convert(kit, name):
         with open(imp, "w") as fh:
             fh.write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=false\n')
     print(name, len(small), "frames ->", os.path.relpath(dst, ROOT))
+    if data_out is not None:
+        dd = os.path.join(DST, name + "_leaf.png")
+        Image.fromarray(data_out, "RGBA").save(dd)
+        if not os.path.exists(dd + ".import"):
+            with open(dd + ".import", "w") as fh:
+                fh.write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=false\n'
+                         'process/fix_alpha_border=false\ndetect_3d/compress_to=0\n')
+        print(name, len(leafs), "leaf frames ->", os.path.relpath(dd, ROOT))
 
 
 def main():

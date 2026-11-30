@@ -27,7 +27,7 @@
 
 | 무엇 | 원본 → 결과 | 명령 | 언제 다시 |
 | --- | --- | --- | --- |
-| 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
+| 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit(나무·덤불 잎 바람 정보 <시트>_leaf.png 같이) | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT·나무 잎 다시 찍기 LEAF_C는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
 | 얼굴 초상 | 모습(Cutout.look) → 40×40 흉상 | 코드(scenes/ui/pixel_portrait.gd, 캐시) — 따로 굽지 않음 | 얼굴·머리 모양 손볼 때 |
 | 바닥 장식(풀·꽃·돌멩이·잎·폐허 윗돌) | 코드로 그림 → assets/pixel_decor | `python3 tools/make_decor.py` | 바닥 그림 색이 바뀌거나 장식 추가 |
 | 몬스터 도트 | assets/monsters(원화) → assets/pixel_actors | `python3 tools/pixelize_actors.py` | 몬스터 그림 추가·교체 |
@@ -58,6 +58,7 @@
 | 2026-11-29 | 화면 명암 덩어리: 바깥 맵에 움직이지 않는 그늘 얼룩(빛 층, 18칸 크기 2단, 광원 빛 안은 걷음, 작은 맵은 반), 꽃은 무리로, 가장자리 액자 0.22 | 사용자 확인(고정 — 잔잔해야 캐릭터가 읽힘) |
 | 2026-11-29 | 캐릭터: 화면 왼쪽 위 테두리 빛(따뜻한 연노랑), 채도·밝기를 맵보다 덜 누름, 접지 그림자 두 단, 갑옷 위 클래스 색 허리띠 | 캐릭터가 바닥에 묻힘(처음 지적) |
 | 2026-11-29 | 얼굴 초상은 코드로 그린 40×40도트 흉상(scenes/ui/pixel_portrait.gd) — 소지품 창 전신은 컷아웃 그대로 | 컷아웃 축소 초상은 이목구비가 없었다 |
+| 2026-11-30 | 나무·덤불 잎 = 기존 키트 그림 그대로, 도트 변환에서 큰 명암은 살리고 안을 작은 잎(2톤)으로 다시 찍어 굽고, 바람은 잎마다(돌풍 물결에 1도트 밀림·뒤집힘) — 옛 셰이더 잎 덩어리는 걷어 냄 | 사용자: 나무가 수세미처럼 보임 → 샘플 3종(결 보존·잎 무리 조각·잎 다시 찍기) 중 C 선택. 수세미 원인 = 잎마다 무작위 명암 + 변환에서 뭉개진 결 |
 
 ## 5. 할 일 (아트)
 
