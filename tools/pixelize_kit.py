@@ -323,10 +323,7 @@ def leaf_c(img, kind, cls, lift, seed):
     if cls == "any":
         lm = (sat > 0.09) & (mx > 0.18)
     elif cls == "snow":
-        # 눈: 밝은 눈 + 그늘진 푸른 회색 눈(채도 낮고 파랑이 빨강 이상) — 그늘 눈을 놓치면 시트 팔레트에서 갈색 얼룩이 된다
-        snowm = solid & (rgb[..., 2] >= rgb[..., 0] * 0.92) & ((mx > 0.42) | ((sat < 0.1) & (mx > 0.19) & (rgb[..., 2] >= rgb[..., 1] * 0.98)))
-        green = green & ~snowm
-        lm = green | snowm
+        lm = green | ((mx > 0.42) & (rgb[..., 2] >= rgb[..., 0] * 0.95))
     else:
         lm = green
     lm &= solid
@@ -412,20 +409,6 @@ def leaf_c(img, kind, cls, lift, seed):
     m = out_lv >= 0
     edge = m & (~np.roll(m, -1, 1) | ~np.roll(m, -1, 0))
     out_lv = np.where(edge, np.maximum(0, out_lv - 1), out_lv)
-    # 눈 덮인 나무: 눈은 다시 찍지 않고 원본 눈 모양 그대로 눈 색 계단(그늘 푸른 회색 → 흰색, 5단)으로 — 초록 바늘잎만 잎으로 찍힌다
-    if cls == "snow":
-        sn = (snowm.sum((1, 3)) >= 2) & (out_lv >= 0)
-        if sn.any():
-            sl = np.where(snowm, lum, 0).sum((1, 3)) / np.maximum(snowm.sum((1, 3)), 1)
-            scol = np.where(snowm[..., None], rgb, 0).sum((1, 3)) / np.maximum(snowm.sum((1, 3)), 1)[..., None]
-            sq = np.quantile(sl[sn], [0.15, 0.35, 0.6, 0.82])
-            si = np.searchsorted(sq, sl)
-            sramp = np.array([np.median(scol[sn & (si == k)], 0) if (sn & (si == k)).any() else scol[sn].mean(0) for k in range(5)])
-            snow_rgb = sramp[np.clip(si, 0, 4)]
-            m_edge = (out_lv >= 0) & (~np.roll(out_lv >= 0, -1, 1) | ~np.roll(out_lv >= 0, -1, 0))
-            snow_rgb = np.where((sn & m_edge)[..., None], sramp[np.clip(si - 1, 0, 4)], snow_rgb)  # 바깥 테 한 단 어둡게
-        else:
-            snow_rgb = None
     # 열매·꽃(잎 아닌 채도 높고 밝은 화소)은 잎 위에 그대로
     acc_m = solid & ~lm & (sat > 0.22) & (mx > 0.4)
     acc = acc_m.sum((1, 3)) >= 2
@@ -433,18 +416,6 @@ def leaf_c(img, kind, cls, lift, seed):
     m = out_lv >= 0
     out_rgb = ramp_rgb[np.clip(out_lv, 0, NR - 1)]
     out_rgb = np.where((acc & m)[..., None], acc_rgb, out_rgb)
-    if cls == "snow":
-        # 수관 안의 눈도 잎도 아닌 어두운 화소(깊은 그늘)는 가장 어두운 바늘잎 색 — 시트 팔레트를 타면 갈색 잔점이 된다
-        can = (solid.sum((1, 3)) >= 2) & ~m
-        can[big.max() + 3:] = False
-        deep = np.where(solid, lum, 0).sum((1, 3)) / np.maximum(solid.sum((1, 3)), 1) < 0.07
-        out_rgb = np.where(can[..., None], np.where(deep[..., None], ramp_rgb[0] * 0.45, ramp_rgb[0] * 0.75), out_rgb)
-        data[can, 2] = 100
-        m = m | can
-    if cls == "snow" and snow_rgb is not None:
-        out_rgb = np.where(sn[..., None], snow_rgb, out_rgb)
-        data[sn, 0] = 0
-        data[sn, 2] = 100  # 눈은 잎처럼 따로 흔들리지 않는다
     data[acc & m, 2] = np.minimum(data[acc & m, 2], 200)  # 열매는 뒤집혀 밝아지지 않는다
     return m, out_rgb, data
 
