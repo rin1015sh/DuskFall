@@ -268,9 +268,22 @@ static func footprint(anchor: Vector2i, creature_size: int) -> Array[Vector2i]:
 	return out
 
 
-func creature_at(c: Vector2i) -> Node:
+## 칸의 산 생물(시체는 이동·자리를 막지 않는다 — changes.md 2026-11-30). with_dead면 산 생물이 없을 때 시체도.
+func creature_at(c: Vector2i, with_dead: bool = false) -> Node:
+	var corpse: Node = null
 	for cr: Node in _placement.keys():
 		if c in occupied_cells(cr):
+			if not cr.dead:
+				return cr
+			if corpse == null:
+				corpse = cr
+	return corpse if with_dead else null
+
+
+## 칸의 시체(죽은 생물 — 되살리기·시체 일으키기·전리품).
+func corpse_at(c: Vector2i) -> Node:
+	for cr: Node in _placement.keys():
+		if cr.dead and c in occupied_cells(cr):
 			return cr
 	return null
 
@@ -406,8 +419,10 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 	var climber: bool = mover.is_climber() and not mover.has_flag("no_climb")
 	var no_climb: bool = mover.has_flag("no_climb")
 	var easy := _ignores_difficult(mover)
-	var occ := {}  # 칸 → 그 칸을 차지한 첫 생물(creature_at과 같은 순서)
+	var occ := {}  # 칸 → 그 칸을 차지한 첫 산 생물(creature_at과 같은 순서 — 시체는 막지 않는다)
 	for cr: Node in _placement.keys():
+		if cr.dead:
+			continue
 		for oc in occupied_cells(cr):
 			if not occ.has(oc):
 				occ[oc] = cr
@@ -476,11 +491,17 @@ func reachable_from(mover: Node, ignore: Array = []) -> Dictionary:
 	var no_climb: bool = mover.has_flag("no_climb")
 	var ids: Array = ignore.map(func(o: Object) -> int: return o.get_instance_id())
 	ids.sort()
-	var key := [mover.get_instance_id(), start, sz, climber, no_climb, ids, _place_rev, _terrain_rev]
+	var dead_n := 0  # 죽으면 자리가 비므로(시체는 막지 않는다) 죽은 수도 열쇠에
+	for cr: Node in _placement.keys():
+		if cr.dead:
+			dead_n += 1
+	var key := [mover.get_instance_id(), start, sz, climber, no_climb, ids, _place_rev, _terrain_rev, dead_n]
 	if _reach_cache.has(key):
 		return _reach_cache[key]
 	var occ := {}
 	for cr: Node in _placement.keys():
+		if cr.dead:
+			continue
 		for oc in occupied_cells(cr):
 			if not occ.has(oc):
 				occ[oc] = cr

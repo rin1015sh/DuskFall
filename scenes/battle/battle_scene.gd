@@ -654,7 +654,7 @@ func _pick(screen: Vector2) -> Vector2i:
 	_apply_camera()
 	var ro := camera.project_ray_origin(screen)
 	var rd := camera.project_ray_normal(screen)
-	var cell: Vector2i = V.pick(world["grid"], ro, rd)
+	var cell: Vector2i = V.pick(world["grid"], ro, rd, _pick_tall())
 	# 찍은 점(칸 안 실수 좌표 — 자유 탐험에서 그 자리에 선다): 그 칸 바닥 높이 평면과 광선이 만나는 곳
 	var h := float(world["grid"].height(cell)) if world["grid"].in_bounds(cell) else 0.0
 	if map_view != null and world["grid"].in_bounds(cell):
@@ -666,6 +666,22 @@ func _pick(screen: Vector2) -> Vector2i:
 		if Vector2i(floori(q.x), floori(q.y)) == cell:
 			_last_point = q
 	return cell
+
+
+## 칸 고르기용 서 있는 그림 높이: 산 생물 1.2, 상자·문처럼 손댈 수 있는 물체 0.7, 시체 0.3(유닛).
+func _pick_tall() -> Dictionary:
+	var g: Node = world["grid"]
+	var tall := {}
+	for c: Vector2i in g.objects:
+		var o: Dictionary = g.objects[c]
+		if o.has("loot") or o.has("lock") or o.has("door") or o.has("contents") or o.get("blocks_movement", true):
+			tall[c] = 0.7
+	for cr: Node in g.creatures():
+		if views.has(cr) and not views[cr].visible:
+			continue
+		for oc: Vector2i in g.occupied_cells(cr):
+			tall[oc] = maxf(float(tall.get(oc, 0.0)), 0.3 if cr.dead else 1.2)
+	return tall
 
 
 ## 마지막으로 찍은 점(칸 좌표 실수)
@@ -1156,6 +1172,14 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 	var target: Node = g.creature_at(cell)
 	var lines: PackedStringArray = []
 	var out := {"valid": true}
+	if mode == "move" and (target == null or (target != c and not c.is_hostile_to(target))) and (target != null or g.blocks_movement(cell)):
+		# 벽·막힌 칸·아군이 선 칸: 가장 가까운 닿는 칸으로(BG3)
+		var near := _nearest_open(cell)
+		if near.x < 0:
+			return {"valid": false, "text": UiText.t("blocked") % "-"}
+		out["dest"] = near
+		cell = near
+		target = null
 	if mode == "move" and target == null:
 		var p := Combat.preview_move(world, c, cell)
 		if not p.get("valid", false) or p["cost"] > int(c.turn.get("movement", 0)):
@@ -1283,6 +1307,8 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 				return {"kind": "talk", "creature": target}
 		if selected.is_hostile_to(target) and not target.dead:
 			return {"kind": "attack", "creature": target}
+		if target in party:
+			return {"kind": "move"}  # 파티원이 선 칸: 걸어가면 자리를 바꾼다(자유 탐험)
 		return {}
 	var obj: Dictionary = g.object_at(cell)
 	if obj.get("lock", {}).get("locked", false):
@@ -1306,7 +1332,12 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 	match a.get("kind", ""):
 		"move":
 			if g.blocks_movement(cell):
-				return {"valid": false}
+				# 벽·막힌 칸을 누르면 BG3처럼 가장 가까운 닿는 칸까지 간다
+				var near := _nearest_open(cell)
+				if near.x < 0:
+					return {"valid": false}
+				out["dest"] = near
+				cell = near
 			var p: Dictionary = g.find_path(selected, cell, -1, party)
 			if p.is_empty():
 				var land: Vector2i = explore._jump_spot(selected, cell, party)
@@ -1352,6 +1383,40 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 
 
 ## 대상 옆까지 걸어간다(이미 옆이면 그대로). 결과: 옆에 섰는가.
+## 막힌 칸(벽·막는 물체·다른 산 생물) 대신 갈 칸: 그 칸에서 가장 가까운(3칸 안) 걸어서 닿는 빈 칸, 같으면 길이 짧은 칸. 없으면 (-1, -1).
+func _nearest_open(cell: Vector2i) -> Vector2i:
+	var g: Node = world["grid"]
+	if selected == null or not g.in_bounds(cell):
+		return Vector2i(-1, -1)
+	var me: Vector2i = g.cell_of(selected)
+	for r in range(1, 4):
+		var best := Vector2i(-1, -1)
+		var best_key := Vector2(INF, INF)
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue
+				var n := cell + Vector2i(dx, dy)
+				if not g.in_bounds(n) or g.blocks_movement(n):
+					continue
+				var o: Node = g.creature_at(n)
+				if o != null and o != selected:
+					continue
+				var cost := 0
+				if n != me:
+					var p: Dictionary = g.find_path(selected, n, -1, party)
+					if p.is_empty():
+						continue
+					cost = int(p["cost"])
+				var key := Vector2(Vector2(n - cell).length(), cost)
+				if key < best_key:
+					best_key = key
+					best = n
+		if best.x >= 0:
+			return best
+	return Vector2i(-1, -1)
+
+
 func _approach(cell: Vector2i) -> bool:
 	var g: Node = world["grid"]
 	if g.distance(g.cell_of(selected), cell) <= 1:
@@ -1384,7 +1449,10 @@ func _approach(cell: Vector2i) -> bool:
 func _explore_execute(cell: Vector2i) -> void:
 	follow = true
 	var a := _explore_action(cell)
+	var dest: Vector2i = preview_data.get("dest", cell) if preview_cell == cell else cell
 	_clear_preview()
+	if a.get("kind", "") == "move" and dest != cell:
+		cell = dest  # 막힌 칸을 눌렀으면 가장 가까운 닿는 칸으로
 	match a.get("kind", ""):
 		"move":
 			if explore.live:
@@ -1767,6 +1835,9 @@ func _execute(cell: Vector2i) -> void:
 	var g: Node = world["grid"]
 	var c := selected
 	var target: Node = g.creature_at(cell)
+	if mode == "move" and preview_data.has("dest") and preview_cell == cell:
+		cell = preview_data["dest"]  # 막힌 칸·아군 칸을 눌렀으면 가장 가까운 닿는 칸으로
+		target = null
 	if mode == "move" and target == null:
 		Combat.move(world, c, cell)
 	elif target != null and target != c and not target.dead and ((mode == "move" and c.is_hostile_to(target)) or mode == "attack"):

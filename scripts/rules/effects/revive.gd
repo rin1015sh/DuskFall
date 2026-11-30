@@ -12,7 +12,7 @@ func is_implemented() -> bool:
 
 func apply(ctx: Dictionary) -> Dictionary:
 	var grid: Node = ctx["world"]["grid"]
-	var t: Node = grid.creature_at(ctx["aim"])
+	var t: Node = grid.corpse_at(ctx["aim"])
 	if t == null or not t.dead:
 		return {"ok": false, "reason": "죽은 생물만"}
 	var tm: Variant = ctx["world"].get("turns")

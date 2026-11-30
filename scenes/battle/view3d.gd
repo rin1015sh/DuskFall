@@ -100,11 +100,12 @@ static func pan_delta(screen_delta: Vector2, zoom: float) -> Vector3:
 
 ## 광선 → 칸. 칸마다 바닥(−1)부터 윗면까지의 기둥 상자와 광선이 처음 만나는 칸(가장 가까운 것).
 ## 절벽·벽의 앞면을 누르면 그 높은 칸을 고른다.
-static func pick(grid: Node, origin: Vector3, dir: Vector3) -> Vector2i:
+## tall: 칸 → 그 위에 서 있는 그림 높이(유닛 — 상자·생물). 세운 그림의 윗부분을 눌러도 그 칸이 잡힌다(없으면 뒤 칸이 잡힘).
+static func pick(grid: Node, origin: Vector3, dir: Vector3, tall: Dictionary = {}) -> Vector2i:
 	var best := Vector2i(-1, -1)
 	var best_t := INF
 	for c: Vector2i in grid.all_cells():
-		var t := _ray_box(origin, dir, Vector3(c.x, -1.0, c.y), Vector3(c.x + 1, cell_top(grid, c), c.y + 1))
+		var t := _ray_box(origin, dir, Vector3(c.x, -1.0, c.y), Vector3(c.x + 1, cell_top(grid, c) + float(tall.get(c, 0.0)), c.y + 1))
 		if t < best_t:
 			best_t = t
 			best = c

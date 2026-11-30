@@ -97,7 +97,7 @@ static func _steed(ctx: Dictionary) -> Dictionary:
 
 static func _animate(ctx: Dictionary) -> Dictionary:
 	var g := U.grid(ctx)
-	var corpse: Node = g.creature_at(U.aim_cell(ctx))
+	var corpse: Node = g.corpse_at(U.aim_cell(ctx))
 	if corpse != null and corpse.dead and corpse.creature_type == "humanoid":
 		var at: Vector2i = g.cell_of(corpse)
 		g.remove(corpse)

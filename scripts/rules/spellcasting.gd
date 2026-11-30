@@ -347,7 +347,7 @@ static func targets_for(world: Dictionary, caster: Node, spell: Dictionary, aim:
 		return [caster]
 	var list: Array = opts.get("targets", [])
 	if list.is_empty():
-		var t: Node = grid.creature_at(aim)
+		var t: Node = grid.creature_at(aim, true)  # 산 생물, 없으면 시체(되살리기 등)
 		if t != null:
 			list = [t]
 	return list.slice(0, max_targets(spell, slot))
