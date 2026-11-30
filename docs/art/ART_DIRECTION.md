@@ -33,7 +33,6 @@
 | 몬스터 도트 | assets/monsters(원화) → assets/pixel_actors | `python3 tools/pixelize_actors.py` | 몬스터 그림 추가·교체 |
 | 효과 시트 | tools/pixelfx(MIT) → assets/pixel_fx | `python3 tools/bake_pixelfx.py [이름...]` (목록·색 계단 tools/pixelfx_bake.json) | 효과 추가·색 바꿈 |
 | 화면 팔레트(기본 꺼짐) | 캡처 + assets → assets/pixel/palette.png | `python3 tools/pixel_palette.py <프로젝트> 72 <png>` | 팔레트를 켤 때 |
-| 나무 샘플 4종(기법 비교, 게임에 아직 안 씀) | 코드 → docs/art/samples/tree_samples*.png | `python3 tools/tree_samples.py docs/art/samples/tree_samples.png assets/fonts/NotoSansKR-Regular.otf` | 나무 기법 고를 때 |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
 | 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` | 인형 동작·장비 손볼 때 |
 
