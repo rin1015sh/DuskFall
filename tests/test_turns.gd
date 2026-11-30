@@ -62,17 +62,14 @@ func test_zone_participation_and_join() -> void:
 	w["grid"].place(inside, Vector2i(0, 0))
 	w["grid"].place(outside, Vector2i(9, 0))
 	w["grid"].place(e, Vector2i(3, 0))
-	Dice.force([4, 1, 1, 1])
+	var far_foe := _foe(10)
+	w["grid"].place(far_foe, Vector2i(9, 1))
+	Dice.force([4, 1, 1, 1, 1])
 	w["turns"].start_combat("camp")
 	var tm: Node = w["turns"]
-	assert_false(outside in tm.order, "구역 밖 파티원은 참가하지 않는다")
-	w["grid"].move_creature(outside, Vector2i(5, 0))
-	assert_false(outside in tm.order, "들어와도 다음 라운드에 합류")
-	Dice.force([2, 1])
-	tm.end_turn(inside)
-	tm.end_turn(e)
-	assert_true(outside in tm.order, "다음 라운드에 합류")
-	assert_eq(tm.round_number, 2)
+	assert_true(outside in tm.order, "파티는 구역 밖이어도 처음부터 참가(2026-11-30)")
+	assert_true(inside in tm.order and e in tm.order)
+	assert_false(far_foe in tm.order, "구역 밖 적은 참가하지 않는다(전투 구역 방식)")
 
 
 func test_surprise_first_turn() -> void:

@@ -133,7 +133,9 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	_pending.clear()
 	var grid: Node = world["grid"]
 	for c: Node in grid.creatures():
-		if not c.dead and (_in_zone(c) or c in extra):
+		# 파티(파티원·소환체 등 파티 편)는 구역 밖이어도 처음부터 전원 참가(changes.md 2026-11-30 — 한 명만 먼저 들어가 맞던 문제).
+		# 적·중립은 전투 구역 방식 그대로.
+		if not c.dead and (_in_zone(c) or c in extra or c.team == "party"):
 			order.append(c)
 	for c: Node in order:
 		roll_initiative(c)

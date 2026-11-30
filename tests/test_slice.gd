@@ -285,11 +285,11 @@ func test_realtime_move_outsider_during_combat() -> void:
 	var b := make_creature({"team": "party", "is_player_character": true, "hp_max": 10})
 	var e := make_creature({"team": "enemy", "hp_max": 10})
 	g.place(a, Vector2i(6, 1))
-	g.place(b, Vector2i(0, 0))
 	g.place(e, Vector2i(10, 0))
 	w["party"] = [a, b]
 	var ex: Node = own(ExplorationScript.new().setup(w, [a, b]))
 	w["turns"].start_combat("room")
+	g.place(b, Vector2i(0, 0))  # 전투가 시작된 뒤에 도착한 파티원(시작할 때 있던 파티원은 처음부터 참가)
 	assert_false(b in w["turns"].order)
 	assert_eq(ex.realtime_move(b, Vector2i(9, 0)), 6, "라운드마다 속도만큼")
 	assert_true(b in w["turns"]._pending, "구역에 들어오면 다음 라운드에 합류")
