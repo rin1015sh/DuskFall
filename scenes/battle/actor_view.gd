@@ -244,8 +244,26 @@ func _on_cast_anim(ctx: Dictionary) -> void:
 
 
 func _on_hit_anim(info: Dictionary) -> void:
-	if _rig != null and info.get("target") == creature and int(info.get("amount", 0)) > 0 and _rig.anim in ["idle", "walk"]:
-		_rig.play("hit")
+	if _rig != null and info.get("target") == creature and int(info.get("amount", 0)) > 0:
+		_hit_anim_later.call_deferred()  # 같은 신호를 받는 vfx가 hold를 먼저 정하게 한 박자 뒤에
+
+
+## 맞는 순간(탄이 닿을 때 — vfx가 hold로 알려 준다)에 움찔
+func _hit_anim_later() -> void:
+	var wait := _hold_left
+	var play_hit := func() -> void:
+		if _rig != null and _rig.anim in ["idle", "walk"]:
+			_rig.play("hit")
+	if wait > 0.0:
+		get_tree().create_timer(wait).timeout.connect(play_hit)
+	else:
+		play_hit.call()
+
+
+## 피격·쓰러짐·죽음 표시를 sec초 미룬다(vfx — 화살·주문이 닿는 순간에 맞춘다). 게임 시간으로 세고(_process), 끝나면 다시 sync.
+var _hold_left := 0.0
+func hold(sec: float) -> void:
+	_hold_left = maxf(_hold_left, sec)
 
 
 ## 발밑 그림자(눕힌 원판)·선택 고리(눕힌 고리)
@@ -328,10 +346,14 @@ func sync() -> void:
 		# 규칙 쪽에서 바라보는 쪽을 바꿨다(의심해 돌아봄 등)
 		_last_facing = creature.facing
 		_face(creature.facing)
-	if creature.hp < _last_hp:
+	var held := _hold_left > 0.0
+	if creature.hp < _last_hp and not held:
 		_flash = 0.35
-	_last_hp = creature.hp
-	if creature.dead:
+	if not held:
+		_last_hp = creature.hp
+	if held:
+		pass  # 탄·효과가 닿기 전: 쓰러짐·죽음 색은 그대로(hold가 끝나면 다시 sync)
+	elif creature.dead:
 		_state_col = Color(0.45, 0.45, 0.45, 0.45)
 	elif creature.is_down() or creature.has_condition("prone"):
 		_state_col = Color(0.8, 0.7, 0.7, 1.0)
@@ -340,6 +362,8 @@ func sync() -> void:
 	else:
 		_state_col = Color.WHITE
 	var lying: bool = creature.is_down() or creature.dead
+	if held:
+		lying = _rig.anim == "down" if _rig != null and _rig.has_method("has_anim") and _rig.has_anim("down") else _pivot.rotation.z > 0.1
 	if _rig != null and _rig.has_method("has_anim") and _rig.has_anim("down"):
 		# 인형은 쓰러지는 동작으로 눕는다(판을 돌리지 않는다)
 		_pivot.rotation.z = 0.0
@@ -349,8 +373,8 @@ func sync() -> void:
 			_rig.play("rise")
 	else:
 		_pivot.rotation.z = deg_to_rad(80) if lying else 0.0
-	_shadow.visible = not creature.dead
-	_ring.visible = (current or selected) and not creature.dead
+	_shadow.visible = not creature.dead or held
+	_ring.visible = (current or selected) and (not creature.dead or held)
 	_ring_mat.albedo_color = Color(1, 0.85, 0.2) if current else Color(0.4, 0.8, 1.0)
 	if _cutout:
 		_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))  # 장비가 바뀌면 부위를 갈아 끼운다
@@ -461,6 +485,11 @@ func _free_target() -> Variant:
 
 
 func _process(delta: float) -> void:
+	if _hold_left > 0.0:
+		_hold_left -= delta
+		if _hold_left <= 0.0:
+			_hold_left = 0.0
+			sync()  # 탄·효과가 닿았다 — 미뤄 둔 쓰러짐·죽음 표시
 	var ft: Variant = _free_target()
 	if ft != null:
 		var tgt: Vector3 = ft

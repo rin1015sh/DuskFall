@@ -157,6 +157,12 @@ func _play(name: String, at: Vector3, opts: Dictionary = {}) -> Dictionary:
 	return e
 
 
+## 대상 그림(actor_view.hold)의 피격·쓰러짐·죽음 표시를 sec초 미룬다 — 판정은 즉시 끝나지만 화살·주문이 닿는 순간에 보이게
+func _hold(t: Variant, sec: float) -> void:
+	if sec > 0.0 and scene.views.has(t) and scene.views[t].has_method("hold"):
+		scene.views[t].hold(sec)
+
+
 ## delay초 뒤에 부른다(효과 시계로)
 func _later(delay: float, f: Callable) -> void:
 	if delay <= 0.0:
@@ -234,6 +240,7 @@ func _on_attack(res: Dictionary) -> void:
 	if res.get("crit", false):
 		_play("crit", _foot(t), {"light": "holy", "power": 1.0, "delay": fly})
 	_text_delay = fly  # 이어지는 피해 숫자도 탄이 닿을 때
+	_hold(t, fly)  # 대상의 피격·쓰러짐 그림도 탄이 닿을 때(판정은 이미 끝났다)
 	if not hit:
 		_fx.append({"type": "text", "at": _pos(t), "text": "빗나감", "t": -fly, "life": 0.9, "col": Color(0.7, 0.7, 0.7)})
 
@@ -242,6 +249,7 @@ func _on_damage(info: Dictionary) -> void:
 	var t: Variant = info.get("target")
 	if not scene.views.has(t) or int(info.get("amount", 0)) <= 0:
 		return
+	_hold(t, _text_delay)
 	var dtype := ""
 	for t2: String in info.get("result", {}).get("by_type", {}):
 		dtype = t2
@@ -272,6 +280,7 @@ func _on_spell(ctx: Dictionary) -> void:
 	var cd := CAST_RELEASE if rig else 0.1  # 손을 든 순간에 나간다
 	if str(d["kind"]) != "bolt":
 		_later(cd, func() -> void: _spell_fx(ctx, sp, d, from, to, foot))
+		_text_delay = maxf(_text_delay, cd)  # 이어지는 피해 숫자·쓰러짐도 효과가 나갈 때
 		return
 	var fly := _bolt("bolt_" + ("acid" if fam == "poison" else fam), from, to, cd)
 	_pending_bolt = {"caster": caster, "fam": fam, "fly": cd + fly}
@@ -402,7 +411,7 @@ func _on_cond_off(c: Object, id: String) -> void:
 func _on_down(info: Dictionary) -> void:
 	var c: Variant = info.get("creature")
 	if scene.views.has(c) and str(c.get("species_id")) == "":
-		_play("death", _foot(c), {"delay": 0.15})
+		_play("death", _foot(c), {"delay": 0.15 + _text_delay})  # 탄·효과가 닿은 뒤에
 
 
 ## 불 표면 칸마다 불꽃(도트 효과 ground_fire 고리 — tools/pixelfx/src/fx/fire/ground-flames.js, 이 게임용으로 만든 효과 — 칸마다 자리·박자 다르게). 맵이 바뀔 때 부른다.
