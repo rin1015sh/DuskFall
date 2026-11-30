@@ -551,7 +551,7 @@
       "off": ""
     },
     "ranged": {
-      "main": "javelin"
+      "main": ""
     },
     "items": [
       "potion_of_healing"
@@ -602,7 +602,7 @@
         "off": ""
       },
       "ranged": {
-        "main": "javelin"
+        "main": ""
       }
     },
     "additional_fighting_style": "great_weapon_fighting"

@@ -1022,7 +1022,7 @@
       "off": ""
     },
     "ranged": {
-      "main": "dagger"
+      "main": ""
     },
     "items": [
       "potion_of_healing"
@@ -1095,7 +1095,7 @@
         "off": ""
       },
       "ranged": {
-        "main": "dagger"
+        "main": ""
       }
     },
     "high_elf_cantrip": "fire_bolt"

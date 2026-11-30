@@ -157,6 +157,9 @@ static func equip_blocked(world: Dictionary, c: Node, id: String, slot: String =
 	var s := slot if slot != "" else pick_slot(c, id)
 	if s == "armor" and in_combat(world):
 		return "전투 중에는 갑옷을 바꿀 수 없다"
+	if s in ["melee_off", "ranged_off"] and kind_of(id) == "weapon" and not c.has_cap("dual_wield_any") \
+			and not "light" in RulesDB.get_entry("weapon", base_of(id)).get("properties", []):
+		return "보조 손에는 경량 무기만(쌍수 전문가 재주면 예외)"
 	return ""  # 숙련 없는 갑옷·방패도 입는다(BG3식 — 벌칙은 상태 armor_unproficient)
 
 
@@ -184,6 +187,8 @@ static func sync_conditions(c: Node) -> void:
 ## 알맞은 칸: 비어 있는 첫 칸, 다 차 있으면 첫 칸.
 static func pick_slot(c: Node, id: String) -> String:
 	var ok := slots_for(id)
+	if kind_of(id) == "weapon" and not ok.is_empty():
+		return ok[0]  # 무기는 주 손에(BG3 — 보조 손은 끌어다 놓기로). 칸이 둘인 장신구(반지)는 빈 칸부터
 	for s: String in ok:
 		if str(c.equipment.get(s, "")) == "":
 			return s

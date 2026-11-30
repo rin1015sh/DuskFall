@@ -857,8 +857,12 @@
       "off": ""
     },
     "ranged": {
-      "main": "javelin"
-    }
+      "main": ""
+    },
+    "pack": [
+      "javelin",
+      "javelin"
+    ]
   },
   "default_build": {
     "subclass": "devotion",
@@ -907,7 +911,7 @@
         "off": ""
       },
       "ranged": {
-        "main": "javelin"
+        "main": ""
       }
     }
   },

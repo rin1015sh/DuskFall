@@ -1075,8 +1075,12 @@
       "off": ""
     },
     "ranged": {
-      "main": "handaxe"
-    }
+      "main": ""
+    },
+    "pack": [
+      "handaxe",
+      "handaxe"
+    ]
   },
   "default_build": {
     "subclass": "berserker",
@@ -1111,7 +1115,7 @@
         "off": ""
       },
       "ranged": {
-        "main": "handaxe"
+        "main": ""
       }
     }
   },

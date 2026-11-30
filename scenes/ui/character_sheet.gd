@@ -8,6 +8,7 @@ signal changed
 signal select_requested(c: Node)
 signal spellbook_requested(c: Node)
 
+const ItemCard := preload("res://scenes/ui/item_card.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -78,6 +79,10 @@ func _ready() -> void:
 	menu = PopupMenu.new()
 	menu.id_pressed.connect(_on_menu)
 	add_child(menu)
+	card = ItemCard.new()
+	card.visible = false
+	card.z_index = 10
+	add_child(card)
 	var close := Button.new()
 	close.text = "✕"
 	close.anchor_left = 1.0
@@ -93,6 +98,9 @@ func _ready() -> void:
 func show_for(w: Dictionary, c: Node, message: String = "") -> void:
 	world = w
 	creature = c
+	if card != null:
+		card.visible = false
+		_card_src = null
 	for ch in body.get_children():
 		ch.queue_free()
 	for ch in tabs.get_children():
@@ -520,6 +528,50 @@ func _tooltip(item: String) -> String:
 
 # ---------- 메뉴·끌어다 놓기 ----------
 
+## 칸을 한 번 누르면 아이템 세부 카드(BG3 툴팁 — item_card.gd), 같은 칸을 다시 누르거나 두 번 누르면 메뉴(장착·보내기 등).
+var card: PanelContainer
+var _card_src: ItemSlot
+func click_slot(src: ItemSlot, double: bool) -> void:
+	if src.item == "":
+		card.visible = false
+		return
+	if double or (card.visible and _card_src == src and card.item == src.item):
+		card.visible = false
+		_card_src = null
+		open_menu(src)
+		return
+	_card_src = src
+	card.show_item(src.item, int((src.member if src.member != null else creature).inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item))
+	card.visible = true
+	card.reset_size()
+	# 누른 칸 옆(화면 안으로)
+	var r := src.get_global_rect()
+	var at := r.position + Vector2(r.size.x + 8, 0)
+	var vs := get_viewport_rect().size
+	if at.x + card.size.x > vs.x - 8:
+		at.x = r.position.x - card.size.x - 8
+	at.y = clampf(at.y, 8, vs.y - card.size.y - 8)
+	card.global_position = at
+
+
+## 착용 효과 글(카드·툴팁 공용)
+func _effect_lines(item: String) -> Array:
+	var e := Equipment.entry(item)
+	var lines: Array = []
+	var eq: Dictionary = e.get("equip", {})
+	if int(eq.get("ac", 0)) != 0:
+		lines.append(UiText.t("tip_ac") % int(eq["ac"]) + (" " + UiText.t("tip_no_armor") if eq.get("requires", {}).get("no_armor", false) else ""))
+	if int(eq.get("saves", 0)) != 0:
+		lines.append(UiText.t("tip_saves") % int(eq["saves"]))
+	for a: String in eq.get("ability_min", {}):
+		lines.append(UiText.t("tip_min") % [ABIL_KO[a] if UiText.lang == "ko" else ABIL_EN[a], int(eq["ability_min"][a])])
+	for adv: Dictionary in eq.get("advantage", []):
+		lines.append(UiText.t("tip_adv") % ", ".join(adv.get("skill", [adv.get("roll", "")])))
+	for cap: String in eq.get("caps", []):
+		lines.append(UiText.t("tip_cap") % UiText.name_of(RulesDB.get_entry("capability", cap).get("name", {"ko": cap, "en": cap})))
+	return lines
+
+
 ## 칸을 눌렀을 때 메뉴를 연다.
 func open_menu(src: ItemSlot) -> void:
 	menu.clear()
@@ -718,7 +770,7 @@ class ItemSlot extends PanelContainer:
 				sheet.select_requested.emit(member)
 				sheet.show_for(sheet.world, member)
 			elif kind in ["inv", "stash", "slot"]:
-				sheet.open_menu(self)
+				sheet.click_slot(self, event.double_click or event.button_index == MOUSE_BUTTON_RIGHT)  # 한 번 = 세부 카드, 두 번·오른쪽 = 메뉴
 			accept_event()
 
 	func _get_drag_data(_at: Vector2) -> Variant:

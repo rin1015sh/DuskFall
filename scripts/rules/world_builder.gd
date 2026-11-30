@@ -80,6 +80,9 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			inv.merge({"thieves_tools": 1, "trap_disarm_kit": 1, "rations": 4})
 		if i < 2:
 			inv["potion_of_healing"] = int(inv.get("potion_of_healing", 0)) + 1
+		# 클래스 시작 장비 중 들고 다니는 것(BG3 — 바바리안 손도끼 2·팔라딘 투창 2: 던지는 근접 무기는 원거리 칸이 아니라 소지품)
+		for it: String in RulesDB.get_entry("class", str(party[i].class_id)).get("starting_equipment", {}).get("pack", []):
+			inv[it] = int(inv.get(it, 0)) + 1
 	world["inspiration"] = 0
 	world["xp"] = int(Progression_xp(level))
 	world["party"] = party
