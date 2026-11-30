@@ -460,6 +460,20 @@ def convert(kit, name):
             hh, ww = min(lm.shape[0], rgba.shape[0]), min(lm.shape[1], rgba.shape[1])
             lm = lm[:hh, :ww]
             rgba[:hh, :ww][lm] = np.concatenate([lrgb[:hh, :ww][lm], np.ones((lm.sum(), 1))], -1)
+            if leafs[(x, y, w, h)][1] == "snow":
+                # 눈 덮인 나무: 잎 밖 회색·갈색 화소(원본 검은 테두리를 제 색 테두리로 바꿀 때 둘레 흰 눈이 섞인 것)만
+                # 밝기가 가장 가까운 이 나무 잎 색으로 — 화소 하나씩, 밝기 그대로라 그늘을 더하지 않는다
+                sub = rgba[:hh, :ww]
+                lum = sub[..., :3] @ np.array([0.3, 0.59, 0.11])
+                sat = sub[..., :3].max(-1) - sub[..., :3].min(-1)
+                rows = np.nonzero(lm.any(1))[0]
+                brownish = sub[..., 0] >= sub[..., 1]  # 회색·갈색·누런 쪽(초록 잎·푸른 눈 아님)
+                gray = (sub[..., 3] > 0.99) & ~lm & (lum > 0.17) & ((sat < 0.12) | (brownish & (sat < 0.22)))
+                gray[rows.max() + 1:] = False
+                if gray.any():
+                    pal_l = np.unique(lrgb[:hh, :ww][lm], axis=0)
+                    pl = pal_l @ np.array([0.3, 0.59, 0.11])
+                    sub[gray, :3] = pal_l[np.abs(lum[gray][:, None] - pl[None]).argmin(1)]
             dbig = ldat[:hh, :ww].repeat(2, 0).repeat(2, 1)
             dh, dw = min(dbig.shape[0], h), min(dbig.shape[1], w)
             data_out[y:y + dh, x:x + dw] = dbig[:dh, :dw]
