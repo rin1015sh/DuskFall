@@ -219,7 +219,7 @@ func test_versatile_stealth_strength() -> void:
 	wz.inventory = {"plate_armor": 1}
 	var sp: int = wz.speed_tiles
 	Equipment.equip(w, wz, "plate_armor")
-	assert_eq(wz.speed_tiles, sp - 2, "판금 근력 15 미달: −2칸")
+	assert_eq(wz.speed_tiles, sp, "BG3: 갑옷 근력 요구치 없음")
 
 
 ## 화면(BG3 소지품): 검색·정렬, 파티 보기에서 다른 사람 칸으로 끌어 넘기기.

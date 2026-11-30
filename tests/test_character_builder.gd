@@ -50,7 +50,7 @@ func test_rogue_1_to_5() -> void:
 	var l1 := _build("rogue", 1)
 	assert_true(l1.has_feature("sneak_attack"))
 	assert_eq(l1.skill_bonuses["stealth"], 4, "전문화: 숙련 2배")
-	assert_true("rapier" in l1.weapon_proficiencies and not "longsword" in l1.weapon_proficiencies, "교묘·가벼움 군용 무기만")
+	assert_true("rapier" in l1.weapon_proficiencies and "longsword" in l1.weapon_proficiencies and not "scimitar" in l1.weapon_proficiencies, "BG3: 손 석궁·롱소드·레이피어·숏소드")
 	assert_true(l1.has_feature("halfling_luck"))
 	var l5 := _build("rogue", 5)
 	assert_true(l5.has_feature("uncanny_dodge") and not l5.has_feature("cunning_strike"), "BG3: 교활한 일격 없음")

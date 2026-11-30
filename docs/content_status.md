@@ -10,14 +10,14 @@
 | spell | 309 |
 | weapon | 40 |
 | armor | 13 |
-| item | 59 |
+| item | 125 |
 | feat | 56 |
 | species | 39 |
 | background | 12 |
 | monster | 60 |
 | capability | 208 |
 | terrain_preset | 11 |
-| map | 5 |
+| map | 7 |
 
 ## 클래스 기능
 
@@ -101,33 +101,41 @@
 
 | 레벨 | 기능 | 하위 | 장치 | 상태 |
 | --- | --- | --- | --- | --- |
-| 1 | 수확자 (reaper) | death | 태그 reaper; 부여 weapon_training |  |
-| 1 | 전쟁 사제 (war_priest) | war | 태그 war_priest; 부여 armor_training, weapon_training |  |
-| 1 | 생명의 제자 (disciple_of_life) | life | 태그 spell_heal_bonus; 부여 armor_training |  |
-| 1 | 사기꾼의 축복 (blessing_of_the_trickster) | trickery | 스크립트 blessing_of_the_trickster |  |
-| 1 | 경고의 섬광 (warding_flare) | light | 반응 |  |
 | 1 | 폭풍의 분노 (wrath_of_the_storm) | tempest | 부여 armor_training, weapon_training; 설정; 반응 |  |
-| 1 | 앎의 축복 (blessings_of_knowledge) | knowledge | 고르기(expertise) |  |
+| 1 | 사기꾼의 축복 (blessing_of_the_trickster) | trickery | 스크립트 blessing_of_the_trickster |  |
+| 1 | 생명의 제자 (disciple_of_life) | life | 태그 spell_heal_bonus; 부여 armor_training |  |
 | 1 | 자연의 시종 (acolyte_of_nature) | nature | 부여 armor_training; 고르기(spell_pick) |  |
-| 2 | 죽음의 손길 (touch_of_death) | death | 태그 touch_of_death; 설정 |  |
-| 2 | 인도된 일격 (guided_strike) | war | 태그 guided_strike; 설정 |  |
-| 2 | 이중 존재 (invoke_duplicity) | trickery | 스크립트 invoke_duplicity |  |
+| 1 | 수확자 (reaper) | death | 태그 reaper; 부여 weapon_training |  |
+| 1 | 경고의 섬광 (warding_flare) | light | 반응 |  |
+| 1 | 전쟁 사제 (war_priest) | war | 태그 war_priest; 부여 armor_training, weapon_training |  |
+| 1 | 앎의 축복 (blessings_of_knowledge) | knowledge | 고르기(expertise) |  |
 | 2 | 파괴의 분노 (destructive_wrath) | tempest | 태그 destructive_wrath; 설정 |  |
+| 2 | 이중 존재 (invoke_duplicity) | trickery | 스크립트 invoke_duplicity |  |
 | 2 | 짐승·식물 매혹 (charm_animals_and_plants) | nature | 스크립트 charm_animals_and_plants |  |
 | 2 | 시대의 지식 (knowledge_of_the_ages) | knowledge | 스크립트 knowledge_of_the_ages; 설정 |  |
+| 2 | 인도된 일격 (guided_strike) | war | 태그 guided_strike; 설정 |  |
 | 2 | 새벽의 광휘 (radiance_of_the_dawn) | light | 스크립트 radiance_of_the_dawn |  |
+| 2 | 죽음의 손길 (touch_of_death) | death | 태그 touch_of_death; 설정 |  |
 | 2 | 생명 보존 (preserve_life) | life | 스크립트 preserve_life |  |
 | 2 | 언데드 퇴치 (turn_undead) |  | 스크립트 turn_undead |  |
 | 2 | 신성 변환 (channel_divinity) |  | 처리: 자원 channel_divinity(2레벨 1회, 6레벨 2회, 짧은 휴식 — BG3) — 언데드 퇴치·영역 기능이 쓴다 |  |
 | 5 | 언데드 파괴 (destroy_undead) |  | 처리: turn_undead 스크립트 안 |  |
-| 6 | 생각 읽기 (read_thoughts) | knowledge |  | 보류(deferred) |
-| 6 | 원소 누그러뜨리기 (dampen_elements) | nature | 반응 |  |
-| 6 | 넓어진 섬광 (improved_warding_flare) | light | 반응 |  |
-| 6 | 벼락 일격 (thunderbolt_strike) | tempest | 태그 thunderbolt_strike |  |
-| 6 | 축복받은 치유자 (blessed_healer) | life | 태그 blessed_healer |  |
-| 6 | 그림자 망토 (cloak_of_shadows) | trickery | 스크립트 cloak_of_shadows |  |
 | 6 | 전쟁 신의 축복 (war_gods_blessing) | war | 반응 |  |
+| 6 | 그림자 망토 (cloak_of_shadows) | trickery | 스크립트 cloak_of_shadows |  |
 | 6 | 피할 수 없는 파괴 (inescapable_destruction) | death | 부여 ignore_resistance |  |
+| 6 | 벼락 일격 (thunderbolt_strike) | tempest | 태그 thunderbolt_strike |  |
+| 6 | 원소 누그러뜨리기 (dampen_elements) | nature | 반응 |  |
+| 6 | 생각 읽기 (read_thoughts) | knowledge |  | 보류(deferred) |
+| 6 | 넓어진 섬광 (improved_warding_flare) | light | 반응 |  |
+| 6 | 축복받은 치유자 (blessed_healer) | life | 태그 blessed_healer |  |
+| 8 | 신성한 일격 (divine_strike_tempest) | tempest | 부여 weapon_hit_bonus |  |
+| 8 | 신성한 일격 (divine_strike_nature) | nature | 부여 weapon_hit_bonus |  |
+| 8 | 강력한 주문 시전 (potent_spellcasting_knowledge) | knowledge | 태그 cantrip_add_mod |  |
+| 8 | 신성한 일격 (divine_strike_trickery) | trickery | 부여 weapon_hit_bonus |  |
+| 8 | 강력한 주문 시전 (potent_spellcasting_light) | light | 태그 cantrip_add_mod |  |
+| 8 | 신성한 일격 (divine_strike_war) | war | 부여 weapon_hit_bonus |  |
+| 8 | 신성한 일격 (divine_strike_life) | life | 부여 weapon_hit_bonus |  |
+| 8 | 신성한 일격 (divine_strike_death) | death | 부여 weapon_hit_bonus |  |
 | 10 | 신성 개입 (divine_intervention) |  | 태그 free_cast_class_spell; 설정 |  |
 
 ### 드루이드 (druid) — 생명 주사위 d8, 역할 caster
@@ -255,6 +263,7 @@
 | 레벨 | 기능 | 하위 | 장치 | 상태 |
 | --- | --- | --- | --- | --- |
 | 1 | 신성한 손길 (lay_on_hands) |  | 스크립트 lay_on_hands |  |
+| 1 | 신성한 손길: 치료 (lay_on_hands_cure) |  | 스크립트 lay_on_hands |  |
 | 1 | 맹세 변환 (channel_oath) |  | 처리: 자원 channel_divinity |  |
 | 1 | 신성 감지 (divine_sense) |  | 스크립트 divine_sense |  |
 | 1 | 심문관의 힘 (inquisitors_might) | vengeance | 스크립트 oath_ally_condition |  |
@@ -454,13 +463,13 @@
 
 - 상태: included 223, excluded_v1 80, candidate_exclusion 6
 - 포함 주문 레벨별: 2레벨 54, 0레벨 32, 3레벨 39, 1레벨 57, 4레벨 18, 6레벨 11, 5레벨 12
-- 스크립트 주문 108개, 그중 포함인데 미구현: 없음
+- 스크립트 주문 109개, 그중 포함인데 미구현: 없음
 - 아이콘(icon) 없는 포함 주문(학파 색 별로 표시): 없음
 - 클래스 주문 목록: wizard 191, sorcerer 128, cleric 94, ranger 44, paladin 42, bard 109, druid 102, warlock 70
 
 ## 아이템
 
-- 분류: gear 6, magic 42, currency 1, potion 5, food 1, scroll 2, tool 2
+- 분류: gear 6, magic 42, corpse 66, currency 1, potion 5, food 1, scroll 2, tool 2
 - 동작하는 분류: potion(마시기·먹이기·던지기), scroll(두루마리 읽기), food(캠프 보급품), tool(자물쇠·함정). **magic(장착 효과)은 아직 동작 없음** — 장비 칸 설계가 먼저 필요
 
 ## 능력 태그 사용
@@ -492,7 +501,7 @@
 | brawler | 주먹다짐 | (몬스터 특성 또는 아직 없음) |
 | brutal_critical | 잔혹한 치명타 | barbarian |
 | brutal_strike | 잔혹한 일격 | (몬스터 특성 또는 아직 없음) |
-| cantrip_add_mod | 강력한 주문 시전 | (몬스터 특성 또는 아직 없음) |
+| cantrip_add_mod | 강력한 주문 시전 | cleric, cleric |
 | cantrip_half_on_miss | 강력한 소마법 | (몬스터 특성 또는 아직 없음) |
 | cantrip_half_on_save | 강력한 소마법(BG3) | wizard |
 | carry_quarter_more | 운반 +25% | barbarian, 종족 human |

@@ -78,7 +78,7 @@ func test_relentless_rage_bg3() -> void:
 	b.reset_turn()
 	assert_true(Features.use(w, b, "rage")["ok"])
 	assert_eq(b.resource("relentless_rage"), 1, "짧은 휴식 1회")
-	Resolver.apply_damage(b, [{"amount": b.hp + b.temp_hp, "damage_type": "slashing"}])
+	Resolver.apply_damage(b, [{"amount": b.hp + b.temp_hp + 5, "damage_type": "fire"}])  # 분노 저항(물리)을 피해 화염으로
 	assert_eq(b.hp, 1, "내성 없이 HP 1")
 	assert_eq(b.resource("relentless_rage"), 0)
 
@@ -108,7 +108,7 @@ func test_chill_touch_blocks_healing() -> void:
 	var hp: int = foe.hp
 	assert_eq(Resolver.heal(foe, 10), 0, "회복할 수 없다")
 	assert_eq(foe.hp, hp)
-	var mods := foe.modifier_entries().filter(func(m: Dictionary) -> bool: return m["condition"] == "bone_chilled")
+	var mods: Array = foe.modifier_entries().filter(func(m: Dictionary) -> bool: return m["condition"] == "bone_chilled")
 	assert_eq(mods.size(), 1, "언데드면 공격 불리 수정치")
 	var living := _foe()
 	living.apply_condition("bone_chilled", 1, wz)

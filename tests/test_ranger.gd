@@ -47,10 +47,14 @@ func test_mark_bonus_damage_and_auto_transfer() -> void:
 	Spellcasting.cast(w, r, "hunters_mark", Vector2i(1, 0))
 	r.reset_turn()
 	Dice.force([18])
-	var res: Dictionary = Combat.attack(w, r, a)
+	var unarmed: Dictionary = Combat.attack(w, r, a, {"weapon": "unarmed"})
+	assert_false(unarmed.get("extra_damage", []).any(func(e: Dictionary) -> bool: return e["dice"] == "1d6"), "BG3: 비무장 공격에는 표식 피해 없음")
+	r.reset_turn()
+	Dice.force([18])
+	var res: Dictionary = Combat.attack(w, r, a, {"weapon": "shortbow"})
 	assert_true(res["hit"], "명중")
-	assert_true(res.get("extra_damage", []).any(func(e: Dictionary) -> bool: return e["damage_type"] in ["slashing", "piercing", "bludgeoning"] and e["dice"] == "1d6"),
-		"BG3: 표식 +1d6(무기 피해 종류 — 역장 아님)")
+	assert_true(res.get("extra_damage", []).any(func(e: Dictionary) -> bool: return e["damage_type"] == "piercing" and e["dice"] == "1d6"),
+		"BG3: 표식 +1d6(무기 피해 종류 — 단궁 관통)")
 	Resolver.apply_damage(a, [{"amount": 999, "damage_type": "force"}], {"attacker": r})
 	assert_true(b.has_condition("hunters_marked"), "쓰러지면 가장 가까운 적에게 자동으로 옮긴다")
 	assert_false(a.has_condition("hunters_marked"))
