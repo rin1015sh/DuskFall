@@ -1323,7 +1323,7 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 			return {"kind": "move"}  # 파티원이 선 칸: 걸어가면 자리를 바꾼다(자유 탐험)
 		return {}
 	var corpse: Node = g.corpse_at(cell)
-	if corpse != null and target == null and not corpse in party and (not corpse.inventory.is_empty() or Interact.corpse_item(corpse) != ""):
+	if corpse != null and target == null and not corpse in party and (not Interact.corpse_contents(corpse).is_empty() or Interact.corpse_item(corpse) != ""):
 		return {"kind": "corpse", "creature": corpse}
 	var obj: Dictionary = g.object_at(cell)
 	if obj.get("lock", {}).get("locked", false):

@@ -54,7 +54,7 @@ func close() -> void:
 ## 지금 담긴 것: {아이템: 개수}
 func contents() -> Dictionary:
 	if corpse != null:
-		return corpse.inventory
+		return Interact.corpse_contents(corpse)
 	if scene != null and cell.x >= 0:
 		return scene.world["grid"].object_at(cell).get("loot", {})
 	return {}

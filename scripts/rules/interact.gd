@@ -311,15 +311,29 @@ static func corpse_item(corpse: Node) -> String:
 	return id if RulesDB.has_entry("item", id) else ""
 
 
-## 시체의 소지품을 가져간다(only = 하나만, 빈 값이면 전부).
+## 시체에서 가져갈 것: 소지품 + 착용 장비(사람 적의 무기·갑옷 — BG3처럼 시체에서 벗겨 간다). {아이템: 개수}
+static func corpse_contents(corpse: Node) -> Dictionary:
+	var out: Dictionary = corpse.inventory.duplicate()
+	for s: String in corpse.equipment:
+		var id := str(corpse.equipment[s])
+		if id != "":
+			out[id] = int(out.get(id, 0)) + 1
+	return out
+
+
+## 시체의 소지품·장비를 가져간다(only = 하나만, 빈 값이면 전부).
 static func take_from_corpse(world: Dictionary, c: Node, corpse: Node, only: String = "") -> Dictionary:
 	if corpse == null or not corpse.dead:
 		return {"ok": false, "reason": "시체가 아니다"}
-	var picked: Array = [only] if only != "" else corpse.inventory.keys()
+	var picked: Array = [only] if only != "" else corpse_contents(corpse).keys()
 	for item: String in picked:
 		if corpse.inventory.has(item):
 			give(world, item, int(corpse.inventory[item]), c)
 			corpse.inventory.erase(item)
+		for s: String in corpse.equipment:
+			if str(corpse.equipment[s]) == item:
+				give(world, item, 1, c)
+				corpse.equipment[s] = ""  # 시체라 다시 짜 맞추지 않는다(그림만 그대로)
 	update_load(c)
 	return {"ok": true}
 

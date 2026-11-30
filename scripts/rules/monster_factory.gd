@@ -49,6 +49,12 @@ static func spawn(id: String, team: String = "enemy") -> Node:
 		c.features.append(b["id"])
 		c.feature_data[b["id"]] = b
 	c.set_meta("monster", m)
+	# 들고 있는 무기(행동 id가 무기 데이터에 있는 것 — 시미터·단궁 등)는 소지품에: 시체에서 주울 수 있다(BG3, changes.md 2026-11-30).
+	# 물기·할퀴기 같은 자연 공격은 무기가 아니라 빠진다.
+	for a: Dictionary in m.get("actions", []):
+		var aid := str(a.get("id", ""))
+		if RulesDB.has_entry("weapon", aid) and not c.inventory.has(aid):
+			c.inventory[aid] = 1
 	c.set_meta("cells", SIZE_CELLS.get(m["size"], 1))
 	c.set_meta("art", m.get("art", {}))
 	c.attacks_per_action = int(m.get("multiattack", {}).get("count", 1))

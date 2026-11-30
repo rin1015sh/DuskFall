@@ -46,3 +46,25 @@ func test_pick_up_corpse() -> void:
 	g.place(ally, Vector2i(2, 0))
 	ally.dead = true
 	assert_true(not Interact.pick_up_corpse(w, a, ally).get("ok", false), "동료 시체는 안 된다")
+
+
+## 적 시체의 장비(BG3): 몬스터는 무기 행동(시미터·단궁 등)이 소지품에 있고, 사람 적은 착용 장비를 시체에서 가져간다.
+func test_corpse_drops_gear() -> void:
+	var MonsterFactory := preload("res://scripts/rules/monster_factory.gd")
+	var gob: Node = own(MonsterFactory.spawn("goblin_warrior"))
+	assert_true(gob.inventory.has("scimitar") and gob.inventory.has("shortbow"), "고블린 무기 %s" % gob.inventory)
+	var w := make_world(["...", "..."])
+	var g: Node = w["grid"]
+	var a: Node = make_creature({"team": "party"})
+	var foe: Node = make_creature({"team": "enemy"})
+	g.place(a, Vector2i(0, 0))
+	g.place(foe, Vector2i(1, 0))
+	foe.equipment = {"melee_main": "longsword", "armor": "leather_armor"}
+	foe.dead = true
+	var cont := Interact.corpse_contents(foe)
+	assert_true(cont.has("longsword") and cont.has("leather_armor"), "착용 장비가 시체 내용에")
+	Interact.take_from_corpse(w, a, foe, "longsword")
+	assert_eq(int(a.inventory.get("longsword", 0)), 1)
+	assert_eq(str(foe.equipment["melee_main"]), "", "시체에서 빠졌다")
+	Interact.take_from_corpse(w, a, foe)
+	assert_true(Interact.corpse_contents(foe).is_empty(), "전부")
