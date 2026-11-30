@@ -24,7 +24,8 @@ func test_spell_scroll_reads_only_class_list_and_is_consumed() -> void:
 	fighter.inventory = {"spell_scroll_magic_missile": 1}
 	var keys: Array = Actions.list_for(w, wiz)["items"]
 	assert_true("read_scroll:spell_scroll_magic_missile" in keys, "위저드는 마법 화살 두루마리를 읽는다")
-	assert_false("read_scroll:spell_scroll_magic_missile" in Actions.list_for(w, fighter)["items"], "전사는 못 읽는다(클래스 주문 목록)")
+	assert_true("read_scroll:spell_scroll_magic_missile" in Actions.list_for(w, fighter)["items"], "BG3: 전사도 읽는다")
+	assert_eq(Actions.scroll_ability(fighter), "int", "시전 능력 없는 클래스는 지능")
 	for k: String in wiz.resources.keys():
 		if k.begins_with("spell_slot_"):
 			wiz.resources[k]["current"] = 0

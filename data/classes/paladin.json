@@ -174,13 +174,31 @@
       "resource": "lay_on_hands",
       "script": "lay_on_hands",
       "target": "ally",
-      "notes_ko": "BG3: 행동, 1레벨 3회·4레벨 4회·10레벨 5회(긴 휴식). 옆 생물 팔라딘 레벨 × 2 회복, 중독이면 해독.",
+      "notes_ko": "BG3: 행동 + 충전 1, 옆 생물(자신 포함) 팔라딘 레벨 × 2 회복. 1레벨 3회·4레벨 4회·10레벨 5회(긴 휴식). 해독·질병 치료는 '신성한 손길: 치료'(충전 2).",
       "source": "original",
       "glyph": "hand",
       "explore": true,
       "ai": {
         "when": "hp_below_half"
       }
+    },
+    {
+      "id": "lay_on_hands_cure",
+      "name": {
+        "ko": "신성한 손길: 치료",
+        "en": "Lay On Hands: Cure"
+      },
+      "level": 1,
+      "kind": "action",
+      "resource": "lay_on_hands",
+      "resource_amount": 2,
+      "script": "lay_on_hands",
+      "mode": "cure",
+      "target": "ally",
+      "notes_ko": "BG3: 행동 + 충전 2, 옆 생물(자신 포함)의 독·질병을 모두 치료.",
+      "source": "original",
+      "glyph": "hand",
+      "explore": true
     },
     {
       "id": "channel_oath",

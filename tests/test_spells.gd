@@ -149,9 +149,8 @@ func test_counterspell_reaction() -> void:
 	w["grid"].place(enemy, Vector2i(6, 0))
 	assert_true("counterspell" in wiz.known_reactions)
 	wiz.reaction_settings["counterspell"] = "auto"
-	Dice.force([2])  # 적의 건강 내성 실패
 	var r := _cast(w, enemy, "fireball", Vector2i(0, 2))
-	assert_true(r.get("countered", false), "Counterspell로 끊김")
+	assert_true(r.get("countered", false), "BG3: 3레벨 주문은 3레벨 주문 방해로 자동으로 끊김")
 	assert_eq(enemy.resource("spell_slot_3"), 2, "끊긴 주문은 슬롯을 쓰지 않는다")
 	assert_eq(wiz.resource("spell_slot_3"), 1, "대응 주문은 3레벨 슬롯")
 	assert_false(wiz.can_react())

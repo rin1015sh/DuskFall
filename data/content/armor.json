@@ -1,6 +1,6 @@
 {
   "schema": "armor_v1",
-  "note_ko": "SRD 5.2.1 갑옷표. dex_cap null = 제한 없음, 0 = 민첩 더하지 않음. 방패 ac_base는 더하는 값. 전투 중 갑옷 교체 불가(3단계).",
+  "note_ko": "SRD 5.2.1 갑옷표에 BG3 무게·가격·은신 불리(bg3.wiki Armour — 2026-11-30). 근력 요구치는 BG3에 없어 모두 0. dex_cap null = 제한 없음, 0 = 민첩 더하지 않음. 방패 ac_base는 더하는 값. 전투 중 갑옷 교체 불가(3단계).",
   "armor": [
     {
       "id": "padded_armor",
@@ -12,9 +12,9 @@
       "ac_base": 11,
       "dex_cap": null,
       "str_required": 0,
-      "stealth_disadvantage": true,
-      "weight_kg": 3.63,
-      "price_gp": 5,
+      "stealth_disadvantage": false,
+      "weight_kg": 3.6,
+      "price_gp": 30,
       "material": "cloth",
       "sprite_parts": [
         "armor_padded_armor"
@@ -33,8 +33,8 @@
       "dex_cap": null,
       "str_required": 0,
       "stealth_disadvantage": false,
-      "weight_kg": 4.54,
-      "price_gp": 10,
+      "weight_kg": 4.5,
+      "price_gp": 40,
       "material": "cloth",
       "sprite_parts": [
         "armor_leather_armor"
@@ -54,7 +54,7 @@
       "str_required": 0,
       "stealth_disadvantage": false,
       "weight_kg": 5.9,
-      "price_gp": 45,
+      "price_gp": 100,
       "material": "cloth",
       "sprite_parts": [
         "armor_studded_leather_armor"
@@ -73,8 +73,8 @@
       "dex_cap": 2,
       "str_required": 0,
       "stealth_disadvantage": false,
-      "weight_kg": 5.44,
-      "price_gp": 10,
+      "weight_kg": 5.4,
+      "price_gp": 60,
       "material": "cloth",
       "sprite_parts": [
         "armor_hide_armor"
@@ -93,7 +93,7 @@
       "dex_cap": 2,
       "str_required": 0,
       "stealth_disadvantage": false,
-      "weight_kg": 9.07,
+      "weight_kg": 9,
       "price_gp": 50,
       "material": "metal",
       "sprite_parts": [
@@ -113,8 +113,8 @@
       "dex_cap": 2,
       "str_required": 0,
       "stealth_disadvantage": true,
-      "weight_kg": 20.41,
-      "price_gp": 50,
+      "weight_kg": 12,
+      "price_gp": 65,
       "material": "metal",
       "sprite_parts": [
         "armor_scale_mail"
@@ -133,8 +133,8 @@
       "dex_cap": 2,
       "str_required": 0,
       "stealth_disadvantage": false,
-      "weight_kg": 9.07,
-      "price_gp": 400,
+      "weight_kg": 9,
+      "price_gp": 100,
       "material": "metal",
       "sprite_parts": [
         "armor_breastplate"
@@ -153,8 +153,8 @@
       "dex_cap": 2,
       "str_required": 0,
       "stealth_disadvantage": true,
-      "weight_kg": 18.14,
-      "price_gp": 750,
+      "weight_kg": 12,
+      "price_gp": 180,
       "material": "metal",
       "sprite_parts": [
         "armor_half_plate_armor"
@@ -173,8 +173,8 @@
       "dex_cap": 0,
       "str_required": 0,
       "stealth_disadvantage": true,
-      "weight_kg": 18.14,
-      "price_gp": 30,
+      "weight_kg": 17,
+      "price_gp": 100,
       "material": "metal",
       "sprite_parts": [
         "armor_ring_mail"
@@ -191,10 +191,10 @@
       "category": "heavy",
       "ac_base": 16,
       "dex_cap": 0,
-      "str_required": 13,
+      "str_required": 0,
       "stealth_disadvantage": true,
-      "weight_kg": 24.95,
-      "price_gp": 75,
+      "weight_kg": 18,
+      "price_gp": 130,
       "material": "metal",
       "sprite_parts": [
         "armor_chain_mail"
@@ -211,10 +211,10 @@
       "category": "heavy",
       "ac_base": 17,
       "dex_cap": 0,
-      "str_required": 15,
+      "str_required": 0,
       "stealth_disadvantage": true,
-      "weight_kg": 27.22,
-      "price_gp": 200,
+      "weight_kg": 19,
+      "price_gp": 240,
       "material": "metal",
       "sprite_parts": [
         "armor_splint_armor"
@@ -231,10 +231,10 @@
       "category": "heavy",
       "ac_base": 18,
       "dex_cap": 0,
-      "str_required": 15,
+      "str_required": 0,
       "stealth_disadvantage": true,
-      "weight_kg": 29.48,
-      "price_gp": 1500,
+      "weight_kg": 20,
+      "price_gp": 400,
       "material": "metal",
       "sprite_parts": [
         "armor_plate_armor"

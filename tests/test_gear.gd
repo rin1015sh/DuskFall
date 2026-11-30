@@ -22,19 +22,20 @@ func test_throw_replaces_attack() -> void:
 	r.inventory = {"alchemists_fire": 1, "holy_water": 2}
 	r.reset_turn()
 	assert_true("throw_item:alchemists_fire" in Actions.list_for(w, r)["items"])
-	Dice.force([1, 3])
 	var res: Dictionary = Actions.execute(w, r, "throw_item:alchemists_fire", Vector2i(3, 0))
 	assert_true(res.get("ok", false), str(res))
-	assert_true(foe.hp < 40 and foe.has_condition("burning"), "화염 + 연소")
+	assert_true(foe.has_condition("burning") and zombie.has_condition("burning"), "BG3: 반경 2칸 안 모두 연소(내성 없음)")
+	assert_eq(w["grid"].surface_id(Vector2i(3, 0)), "fire", "불 표면")
 	assert_false(r.inventory.has("alchemists_fire"), "하나 썼다")
 	assert_eq(int(r.turn["attacks_left"]), r.attacks_per_action - 1, "공격 하나를 썼다(남은 공격으로 계속)")
 	r.reset_turn()
-	Actions.execute(w, r, "throw_item:holy_water", Vector2i(3, 0))  # 언데드가 아니면 내성도 굴리지 않는다
-	assert_true(foe.hp > 0 and r.inventory["holy_water"] == 1, "성수는 악마·언데드만(던지면 사라짐)")
+	Actions.execute(w, r, "throw_item:holy_water", Vector2i(6, 1))  # 반경 밖
+	assert_true(foe.hp == 40 and zombie.hp == 40 and r.inventory["holy_water"] == 1, "반경 밖이면 아무도 안 맞음(던지면 사라짐)")
 	r.reset_turn()
-	Dice.force([1, 8, 8])
+	Dice.force([1, 6, 6, 6])
 	Actions.execute(w, r, "throw_item:holy_water", Vector2i(3, 1))
-	assert_eq(zombie.hp, 40 - 16, "언데드 2d8 광휘")
+	assert_eq(zombie.hp, 40 - 18, "언데드 3d6 광휘(BG3, DC 13)")
+	assert_eq(foe.hp, 40, "악마·언데드가 아니면 그대로")
 	assert_eq(Combat.throw_gear(w, r, "acid_vial", Vector2i(3, 0))["ok"], false, "없는 것은 못 던진다")
 
 
@@ -53,6 +54,7 @@ func test_spread_and_oil() -> void:
 	r.reset_turn()
 	assert_true(Actions.execute(w, r, "throw_item:oil_flask", Vector2i(4, 2)).get("ok", false))
 	assert_eq(w["grid"].surface_id(Vector2i(4, 2)), "oil", "기름 표면")
+	assert_eq(w["grid"].surface_id(Vector2i(4, 0)), "oil", "BG3: 반경 2칸 기름")
 	w["grid"].place(foe, Vector2i(1, 0))
 	Dice.force([1])
 	w["surfaces"].creature_entered(foe, Vector2i(1, 0))

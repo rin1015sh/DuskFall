@@ -360,7 +360,7 @@
       },
       "category": "magic",
       "rarity": "rare",
-      "weight_kg": 24.95,
+      "weight_kg": 18,
       "price_gp": 4075,
       "material": "metal",
       "slot": "armor",
@@ -626,22 +626,25 @@
       "category": "gear",
       "rarity": "common",
       "weight_kg": 0.45,
-      "price_gp": 25,
+      "price_gp": 16,
       "material": "glass",
       "icon": "empty_bottle",
       "use": {
         "throw": {
+          "radius": 1,
           "save": "dex",
+          "dc": 13,
           "fail": [
             {
               "type": "damage",
               "dice": "2d6",
               "damage_type": "acid"
             }
-          ]
+          ],
+          "surface": "acid"
         }
       },
-      "notes_ko": "공격 하나 대신 던진다(던지기 거리 — 근력·무게, 최대 12칸): 민첩 내성(8 + 민첩 + 숙련) 실패 시 2d6 산.",
+      "notes_ko": "BG3: 공격 하나 대신 던진다(던지기 거리). 반경 1칸(2m) 민첩 내성 DC 13 실패 시 2d6 산, 산 표면.",
       "source": "SRD 5.2.1"
     },
     {
@@ -653,26 +656,23 @@
       "category": "gear",
       "rarity": "common",
       "weight_kg": 0.45,
-      "price_gp": 50,
+      "price_gp": 13,
       "material": "glass",
       "icon": "greater_potion",
       "use": {
         "throw": {
-          "save": "dex",
+          "radius": 2,
           "fail": [
             {
-              "type": "damage",
-              "dice": "1d4",
-              "damage_type": "fire"
-            },
-            {
               "type": "apply_condition",
-              "id": "burning"
+              "id": "burning",
+              "turns": 3
             }
-          ]
+          ],
+          "surface": "fire"
         }
       },
-      "notes_ko": "공격 하나 대신 던진다(던지기 거리 — 근력·무게, 최대 12칸): 실패 시 1d4 화염 + 연소.",
+      "notes_ko": "BG3: 공격 하나 대신 던진다(던지기 거리). 반경 2칸(3m) 연소 3턴 + 불 표면.",
       "source": "SRD 5.2.1"
     },
     {
@@ -684,12 +684,14 @@
       "category": "gear",
       "rarity": "common",
       "weight_kg": 0.45,
-      "price_gp": 25,
+      "price_gp": 20,
       "material": "glass",
       "icon": "fortress_holy_water",
       "use": {
         "throw": {
+          "radius": 1,
           "save": "dex",
+          "dc": 13,
           "creature_types": [
             "fiend",
             "undead"
@@ -697,13 +699,22 @@
           "fail": [
             {
               "type": "damage",
-              "dice": "2d8",
+              "dice": "3d6",
               "damage_type": "radiant"
             }
-          ]
+          ],
+          "success": [
+            {
+              "type": "damage",
+              "dice": "3d6",
+              "damage_type": "radiant",
+              "scale": 0.5
+            }
+          ],
+          "surface": "water"
         }
       },
-      "notes_ko": "공격 하나 대신 던진다(던지기 거리 — 근력·무게, 최대 12칸): 악마·언데드가 실패하면 2d8 광휘.",
+      "notes_ko": "BG3: 공격 하나 대신 던진다(던지기 거리). 반경 1칸(2m) 악마·언데드 민첩 내성 DC 13 — 3d6 광휘(성공 절반), 물 표면.",
       "source": "SRD 5.2.1"
     },
     {
@@ -715,15 +726,16 @@
       "category": "gear",
       "rarity": "common",
       "weight_kg": 0.45,
-      "price_gp": 0.1,
+      "price_gp": 7,
       "material": "glass",
       "icon": "empty_bottle",
       "use": {
         "throw": {
+          "radius": 2,
           "surface": "oil"
         }
       },
-      "notes_ko": "공격 하나 대신 던진다(던지기 거리 — 근력·무게, 최대 12칸): 맞은 칸에 기름 표면(BG3식 — 원문은 생물에 기름을 묻혀 화염 +5).",
+      "notes_ko": "BG3: 공격 하나 대신 던진다(던지기 거리). 반경 2칸(3m) 기름 표면(불이 붙는다).",
       "source": "SRD 5.2.1"
     },
     {
@@ -1103,7 +1115,7 @@
       },
       "category": "magic",
       "rarity": "very_rare",
-      "weight_kg": 24.95,
+      "weight_kg": 18,
       "price_gp": 40075,
       "material": "metal",
       "slot": "armor",
@@ -1120,7 +1132,7 @@
       },
       "category": "magic",
       "rarity": "rare",
-      "weight_kg": 4.54,
+      "weight_kg": 4.5,
       "price_gp": 4010,
       "material": "cloth",
       "slot": "armor",
@@ -1137,7 +1149,7 @@
       },
       "category": "magic",
       "rarity": "very_rare",
-      "weight_kg": 4.54,
+      "weight_kg": 4.5,
       "price_gp": 40010,
       "material": "cloth",
       "slot": "armor",

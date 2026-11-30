@@ -1100,6 +1100,11 @@
             "type": "damage",
             "dice": "1d8",
             "damage_type": "necrotic"
+          },
+          {
+            "type": "apply_condition",
+            "id": "bone_chilled",
+            "turns": 1
           }
         ]
       },
@@ -1110,7 +1115,7 @@
         }
       },
       "game_status": "included",
-      "notes_ko": "맞은 대상은 다음 턴까지 회복 불가",
+      "notes_ko": "BG3: 맞은 대상은 1턴 동안 회복 불가(뼈 시림), 언데드면 공격 불리.",
       "review": false,
       "source": "SRD 5.2.1",
       "icon": {
@@ -1164,7 +1169,7 @@
         }
       },
       "game_status": "included",
-      "notes_ko": "피해 유형 선택(산·냉기·화염·번개·독·천둥) → 표면 반응 연동",
+      "notes_ko": "BG3: 피해 유형 선택 — 천둥 3d8, 산·냉기·화염·번개·독 2d8. 맞으면 대상 자리에 그 원소 표면.",
       "review": false,
       "source": "SRD 5.2.1",
       "icon": {
@@ -1476,16 +1481,10 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {
-        "check": {
-          "type": "save",
-          "ability": "con",
-          "dc": "spell"
-        }
-      },
+      "effects": {},
       "script": "counterspell",
       "game_status": "included",
-      "notes_ko": "반응 설정 대상",
+      "notes_ko": "BG3: 주문 레벨이 슬롯 이하면 자동으로 끊고, 높으면 시전 능력 판정 DC 10 + 주문 레벨. 반응 설정 대상.",
       "review": false,
       "source": "SRD 5.2.1",
       "icon": {
@@ -3115,7 +3114,7 @@
       "area": null,
       "duration": {
         "type": "turns",
-        "turns": 100
+        "turns": 10
       },
       "concentration": true,
       "components": {
@@ -3132,7 +3131,7 @@
         }
       },
       "game_status": "included",
-      "notes_ko": "비행: 높이·지형 무시 이동(그림자로 높이 표시)",
+      "notes_ko": "BG3: 10턴, 비행 — 높이·지형 무시 이동(그림자로 높이 표시).",
       "review": false,
       "source": "SRD 5.2.1",
       "icon": {
@@ -5656,16 +5655,18 @@
       },
       "effects": {
         "check": {
-          "type": "attack",
-          "kind": "ranged"
+          "type": "save",
+          "ability": "con",
+          "dc": "spell"
         },
-        "hit": [
+        "fail": [
           {
             "type": "damage",
             "dice": "1d12",
             "damage_type": "poison"
           }
-        ]
+        ],
+        "success": []
       },
       "upcast": {
         "cantrip_scaling": {
@@ -5679,7 +5680,8 @@
       "icon": {
         "glyph": "drops",
         "family": "poison"
-      }
+      },
+      "notes_ko": "BG3: 건강 내성, 실패하면 1d12 독(성공하면 피해 없음). 2칸(3m)."
     },
     {
       "id": "prayer_of_healing",
@@ -7106,10 +7108,7 @@
         "type": "tiles",
         "tiles": 12
       },
-      "area": {
-        "shape": "cube",
-        "size_tiles": 8
-      },
+      "area": null,
       "duration": {
         "type": "turns",
         "turns": 10
@@ -7137,7 +7136,8 @@
       "icon": {
         "glyph": "down_arrows",
         "family": "transmutation"
-      }
+      },
+      "notes_ko": "BG3: 범위 없이 12칸 안 최대 6체를 고른다."
     },
     {
       "id": "spare_the_dying",
@@ -7699,7 +7699,7 @@
           },
           {
             "type": "push",
-            "tiles": 2
+            "tiles": 5
           }
         ],
         "success": [
@@ -7717,7 +7717,7 @@
         }
       },
       "game_status": "included",
-      "notes_ko": "2칸 밀어냄(낙하·표면 연계)",
+      "notes_ko": "BG3: 실패하면 5칸(8m) 밀어냄(낙하·표면 연계), 성공하면 절반·밀지 않음.",
       "review": false,
       "source": "SRD 5.2.1",
       "icon": {
@@ -8888,7 +8888,7 @@
           {
             "type": "apply_condition",
             "id": "mocked",
-            "turns": 2
+            "turns": 1
           }
         ],
         "success": []
@@ -8897,7 +8897,7 @@
         "glyph": "mask",
         "family": "psychic"
       },
-      "notes_ko": "지혜 내성 실패: 1d6 정신 + 다음 공격 하나 불리.",
+      "notes_ko": "지혜 내성 실패: 1d4 정신 + 1턴 동안 다음 공격 하나 불리(BG3).",
       "upcast": {
         "cantrip_scaling": {
           "5": "2d4",
@@ -10486,7 +10486,7 @@
       },
       "area": null,
       "duration": {
-        "type": "until_long_rest"
+        "type": "instant"
       },
       "concentration": false,
       "components": {
@@ -10495,25 +10495,7 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "effects": {
-        "check": {
-          "type": "save",
-          "ability": "con",
-          "dc": "spell"
-        },
-        "fail": [
-          {
-            "type": "damage",
-            "dice": "11d8",
-            "damage_type": "necrotic"
-          },
-          {
-            "type": "apply_condition",
-            "id": "poisoned"
-          }
-        ],
-        "success": []
-      },
+      "effects": {},
       "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
@@ -10522,12 +10504,12 @@
         "en": "Contagion"
       },
       "targets_max": 1,
-      "repeat_save": true,
-      "notes_ko": "실패: 11d8 사령 + 중독(턴 끝 건강 내성으로 끝). 고른 능력 내성 불리·세 번 성공/실패 규칙은 생략",
+      "notes_ko": "BG3: 근접 주문 공격 → 전염 중독(공격·판정 불리), 턴 끝 건강 내성 3번 성공이면 낫고 3번 실패면 고른 질병(오물 열병·살 썩음·점액 파멸·발작·정신의 불·실명병 — 기본 실명병). 질병은 하급 회복으로 푼다.",
       "icon": {
         "glyph": "skull",
         "family": "necrotic"
-      }
+      },
+      "script": "contagion"
     },
     {
       "id": "dispel_evil_and_good",

@@ -125,18 +125,23 @@ static func carried_kg(c: Node) -> float:
 	return total
 
 
-## 운반 한계(BG3식): 이 무게를 넘으면 '짐 매우 무거움'. 무게 상태는 상태 데이터 load_kg_per_str가 정한다.
+## 운반 한계(BG3식): 이 무게를 넘으면 '짐 매우 무거움'. 무게 상태는 상태 데이터 load_fraction(운반량에 대한 비율)이 정한다.
 static func capacity_kg(c: Node) -> float:
 	return load_limit_kg(c, "heavily_encumbered")
 
 
-static func load_limit_kg(c: Node, cond: String) -> float:
+## BG3 운반량 = (40 + 10 × 근력) kg × 배율(가장 큰 것 하나 — bg3.wiki Carrying capacity). 상태마다 그 비율을 넘으면 건다(무거움 80%·매우 무거움 93.33%).
+static func carry_capacity_kg(c: Node) -> float:
 	var mult := 1.0
 	if c.has_cap("aspect_bear"):
-		mult *= 2.0  # 짐승의 면모: 곰 — 운반 두 배
+		mult = maxf(mult, 2.0)  # 짐승의 면모: 곰 — 운반 두 배
 	if c.has_cap("carry_quarter_more"):
-		mult *= 1.25  # 탐욕의 품(거인): 운반 +25%
-	return float(c.abilities.get("str", 10)) * float(RulesDB.get_entry("condition", cond).get("load_kg_per_str", 6.8)) * mult
+		mult = maxf(mult, 1.25)  # 탐욕의 품(거인): 운반 +25%
+	return (40.0 + 10.0 * float(c.abilities.get("str", 10))) * mult
+
+
+static func load_limit_kg(c: Node, cond: String) -> float:
+	return carry_capacity_kg(c) * float(RulesDB.get_entry("condition", cond).get("load_fraction", 1.0))
 
 
 ## 무게 상태를 맞춘다(소지품·장비·근력이 바뀔 때): 가장 무거운 것 하나만 건다.

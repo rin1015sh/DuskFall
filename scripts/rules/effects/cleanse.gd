@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## Lesser Restoration(SRD): 실명·마비·중독 중 하나를 끝낸다(귀먹음은 삭제된 상태). 고를 수 있으면 opts.choice.
+## Lesser Restoration(SRD·BG3): 질병(전염 중독·질병 상태 — 모두) 또는 실명·마비·중독 중 하나를 끝낸다(귀먹음은 삭제된 상태). 고를 수 있으면 opts.choice.
 ## Remove Curse: 저주(bestow_curse 등 저주 표지)를 끝낸다.
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
@@ -31,6 +31,14 @@ func apply(ctx: Dictionary) -> Dictionary:
 			if cond.get("params", {}).get("curse", false) and pick == "":
 				t.remove_condition(cond["id"])
 				return {"ok": true, "removed": cond["id"]}
+	if pick == "":
+		var cured: Array = []
+		for cond in t.conditions.duplicate():
+			if bool(RulesDB.get_entry("condition", str(cond["id"])).get("disease", false)):
+				t.remove_condition(str(cond["id"]))
+				cured.append(cond["id"])
+		if not cured.is_empty():
+			return {"ok": true, "removed": cured[0]}  # BG3: 질병을 먼저 모두 고친다
 	for id: String in ([pick] if pick != "" else order):
 		if t.has_condition(id):
 			t.remove_condition(id)

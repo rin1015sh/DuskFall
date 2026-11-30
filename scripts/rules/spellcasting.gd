@@ -35,7 +35,7 @@ static func ability_for(c: Node, spell_id: String) -> String:
 
 static func spell_dc(c: Node) -> int:
 	if c.has_meta("scroll_cast"):
-		return int(c.get_meta("scroll_cast")["dc"])  # 주문 두루마리: 두루마리 DC(SRD)
+		return int(c.get_meta("scroll_cast")["dc"])  # 주문 두루마리: 읽는 사람의 숙련 + 시전 능력(BG3)
 	var add := 0
 	for m in c.modifier_entries():
 		if m["effect"]["type"] == "modify" and m["effect"]["stat"] == "spell_dc":
@@ -1045,6 +1045,16 @@ static func on_turn_end(world: Dictionary, c: Node) -> void:
 		if rs.is_empty() or not c.conditions.has(cond):
 			continue
 		var s := Resolver.saving_throw(c, rs["ability"], int(rs["dc"]))
+		if rs.has("count"):
+			# 세 번 성공/실패(질병 — BG3 Contagion): 성공 count번이면 낫고, 실패 count번이면 on_count_fail 상태(풀릴 때까지)
+			rs["succ"] = int(rs.get("succ", 0)) + (1 if s["success"] else 0)
+			rs["fail"] = int(rs.get("fail", 0)) + (0 if s["success"] else 1)
+			if int(rs["succ"]) >= int(rs["count"]):
+				c.remove_condition(cond["id"])
+			elif int(rs["fail"]) >= int(rs["count"]):
+				c.remove_condition(cond["id"])
+				c.apply_condition(str(rs["on_count_fail"]), -1, cond.get("source"))
+			continue
 		if not s["success"] and rs.has("on_fail_apply"):
 			# 두 번째 내성도 실패하면 다음 상태로(Sleep: 무력화 → 무의식)
 			var p: Dictionary = cond["params"].duplicate(true)

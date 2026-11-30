@@ -96,6 +96,13 @@
                 "disadvantage"
               ]
             },
+            "only_creature_types": {
+              "$comment": "이 종류 생물에게만 드는 수정치(뼈 시림 — 언데드)",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
             "range": {
               "enum": [
                 "adjacent",
@@ -224,7 +231,15 @@
           "pattern": "^-?([0-9]+d[0-9]+([+-][0-9]+)?|[0-9]+)$"
         },
         "damage_type": {
-          "$ref": "#/$defs/damage_type"
+          "$comment": "weapon = 맞힌 무기의 피해 종류(사냥꾼의 표식 — BG3)",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/damage_type"
+            },
+            {
+              "const": "weapon"
+            }
+          ]
         },
         "id": {
           "$ref": "#/$defs/id"
@@ -562,8 +577,8 @@
           "$comment": "on_weapon_hit가 한 번 발동하면 이 상태를 지운다",
           "type": "boolean"
         },
-        "load_kg_per_str": {
-          "$comment": "무게 상태(BG3식 — interact.update_load): 들고 있는 kg이 근력 × 이 값을 넘으면 자동으로 건다",
+        "load_fraction": {
+          "$comment": "무게 상태(BG3식 — interact.update_load): 들고 있는 kg이 운반량(40 + 10 × 근력 kg)의 이 비율을 넘으면 자동으로 건다",
           "type": "number"
         },
         "melee_only": {
@@ -584,6 +599,14 @@
         "reveals_defenses": {
           "$comment": "건 생물이 능력 태그 hunters_lore면 대상의 면역·저항·취약을 안다",
           "type": "boolean"
+        },
+        "disease": {
+          "type": "boolean",
+          "description": "질병(신성한 손길: 치료·하급 회복이 푼다)"
+        },
+        "no_healing": {
+          "type": "boolean",
+          "description": "HP를 회복할 수 없다(BG3 뼈 시림)"
         },
         "ends_on_heal": {
           "type": "boolean",

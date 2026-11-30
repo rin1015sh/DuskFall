@@ -490,9 +490,14 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 			continue
 		for e: Dictionary in a["def"].get("hooks", {}).get("on_hit_by_source", []):
 			if e["type"] == "damage":
-				res["extra_damage"].append({"dice": str(e["dice"]), "damage_type": e["damage_type"]})
+				if str(e.get("requires", "")) == "weapon_attack" and (not atk.get("weapon", false) or str(atk.get("weapon_id", "")) == "unarmed"):
+					continue  # 사냥꾼의 표식(BG3): 무기 공격만
+				var dt := str(e["damage_type"])
+				if dt == "weapon":
+					dt = str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"  # 무기 피해 종류를 따른다
+				res["extra_damage"].append({"dice": str(e["dice"]), "damage_type": dt})
 				if attacker.has_cap("mark_spread") and not attacker.turn.get("mark_spread_used", false):
-					_mark_spread(attacker, target, e)
+					_mark_spread(attacker, target, {"dice": e["dice"], "damage_type": dt})
 		EventBus.on_hit_by_source.emit(res)
 	if atk.get("weapon", false):
 		for a in attacker.active_conditions():
@@ -612,6 +617,8 @@ static func _feature_hit_bonus(attacker: Node, target: Node, atk: Dictionary, re
 			continue
 		if hb.get("melee_only", false) and str(atk.get("kind", "")) != "melee":
 			continue  # 빛나는 일격(팔라딘 11레벨): 근접 무기·비무장 명중마다
+		if hb.get("weapon_only", false) and (not atk.get("weapon", false) or str(atk.get("weapon_id", "")) == "unarmed" or atk.get("thrown", false)):
+			continue  # 신성한 일격(클레릭 8레벨, BG3): 무기 공격만 — 비무장·던지기 제외
 		var dice := ""
 		var best_lv := 0
 		var lv: int = attacker.feature_level(str(hb["feature"]))
@@ -622,6 +629,8 @@ static func _feature_hit_bonus(attacker: Node, target: Node, atk: Dictionary, re
 		if dice == "":
 			continue
 		var types: Array = hb.get("damage_types", ["radiant"])
+		if types == ["weapon"]:
+			types = [str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"]  # 전장 영역: 무기 피해 종류
 		var dtype := str(types[0])
 		for t: String in types:
 			if not t in target.damage_immunities and not t in target.damage_resistances:
@@ -1318,6 +1327,10 @@ static func _die(target: Node, reason: String) -> void:
 static func heal(target: Node, amount: int, source: Variant = null) -> int:
 	if target.dead or amount <= 0:
 		return 0
+	for a in target.active_conditions():
+		if a["def"].get("no_healing", false):
+			Dice.log_text("%s: 회복할 수 없다(%s)" % [target.label(), str(a["id"])])
+			return 0  # 뼈 시림(냉기의 손길, BG3)
 	var before: int = target.hp
 	target.hp = mini(target.hp + amount, target.hp_max)
 	var gained: int = target.hp - before

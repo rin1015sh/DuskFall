@@ -378,6 +378,8 @@ func modifier_entries() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for a in active_conditions():
 		for e: Dictionary in a["def"].get("modifiers", []):
+			if e.has("only_creature_types") and not creature_type in e["only_creature_types"]:
+				continue  # 이 종류 생물에게만 드는 수정치(뼈 시림 — 언데드 공격 불리)
 			out.append({"effect": e, "condition": a["id"], "instance": a["instance"]})
 	for m in extra_modifiers:
 		out.append({"effect": m["effect"], "condition": "", "instance": m})

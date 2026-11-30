@@ -25,12 +25,16 @@
       "perception",
       "persuasion",
       "sleight_of_hand",
-      "stealth"
+      "stealth",
+      "performance"
     ]
   },
   "weapon_training": [
     "simple",
-    "martial_finesse_or_light"
+    "hand_crossbow",
+    "longsword",
+    "rapier",
+    "shortsword"
   ],
   "armor_training": [
     "light"

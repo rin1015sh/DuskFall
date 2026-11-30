@@ -34,7 +34,7 @@ func test_astran() -> void:
 
 
 func test_dragonborn_breath() -> void:
-	var dbn := _b("fighter", 5, {"species": "dragonborn", "lineage": "dragonborn_red"})
+	var dbn := _b("fighter", 6, {"species": "dragonborn", "lineage": "dragonborn_red"})
 	assert_true("fire" in dbn.damage_resistances)
 	var foe := make_creature({"team": "enemy", "hp_max": 50, "abilities": {"str": 10, "dex": 1, "con": 10, "wis": 10, "cha": 10}})
 	var w := make_world(["......", "......"])
@@ -44,7 +44,7 @@ func test_dragonborn_breath() -> void:
 	Dice.force([3, 3, 3, 1])
 	var r: Dictionary = Features.use(w, dbn, "breath_weapon_red", Vector2i(2, 0))
 	assert_true(r["ok"] and r["targets"] == 1, "원뿔 숨결")
-	assert_eq(foe.hp, 41, "5레벨 3d6")
+	assert_eq(foe.hp, 41, "BG3: 6레벨 3d6")
 	assert_eq(dbn.resource("breath_weapon"), 0)
 
 

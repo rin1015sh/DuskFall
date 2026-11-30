@@ -37,7 +37,11 @@
     ]
   },
   "weapon_training": [
-    "simple"
+    "simple",
+    "hand_crossbow",
+    "longsword",
+    "rapier",
+    "shortsword"
   ],
   "armor_training": [
     "light"

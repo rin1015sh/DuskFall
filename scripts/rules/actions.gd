@@ -1095,21 +1095,27 @@ static func _charge(world: Dictionary, c: Node, t: Node, shove: bool) -> Diction
 	return res
 
 
-## 주문 두루마리(SRD 원문, 룰북 6단계): 내 클래스 주문 목록에 있는 주문이면 읽는다.
-static func can_read_scroll(c: Node, item: Dictionary) -> bool:
-	var sp := RulesDB.get_entry("spell", str(item.get("spell", "")))
-	var list := str(RulesDB.get_entry("class", c.class_id).get("spellcasting", {}).get("list", ""))
-	return not sp.is_empty() and list != "" and list in sp.get("classes", [])
+## 주문 두루마리(BG3 — bg3.wiki Scrolls): 누구나 읽는다(클래스 주문 목록과 상관없음).
+static func can_read_scroll(_c: Node, item: Dictionary) -> bool:
+	return not RulesDB.get_entry("spell", str(item.get("spell", ""))).is_empty()
 
 
-## 두루마리로 한 번 시전: 슬롯 없이, 두루마리 DC·공격 보너스로. 시전하면 두루마리가 사라진다.
+## 두루마리 시전 능력(BG3): 클래스 시전 능력, 시전 능력이 없으면(전사·로그) 지능.
+## (BG3는 멀티클래스면 가장 최근 클래스 — 클래스 얻은 순서를 기록하지 않아 주 시전 능력을 쓴다)
+static func scroll_ability(c: Node) -> String:
+	var ab := str(c.spellcasting_ability)
+	return ab if ab != "" else "int"
+
+
+## 두루마리로 한 번 시전: 슬롯 없이, 읽는 사람의 DC·공격 보너스로(BG3). 시전하면 두루마리가 사라진다.
 static func read_scroll(world: Dictionary, c: Node, item_id: String, cell: Vector2i) -> Dictionary:
 	var item := RulesDB.get_entry("item", item_id)
 	if item.get("category", "") != "scroll" or Interact.count(world, item_id, c) <= 0:
 		return {"ok": false, "reason": "두루마리가 없다"}
 	if not can_read_scroll(c, item):
-		return {"ok": false, "reason": "내 클래스 주문 목록에 없는 주문"}
-	c.set_meta("scroll_cast", {"dc": int(item.get("save_dc", 13)), "attack": int(item.get("attack_bonus", 5))})
+		return {"ok": false, "reason": "두루마리 주문이 없다"}
+	var mod: int = c.ability_mod(scroll_ability(c))
+	c.set_meta("scroll_cast", {"dc": 8 + c.proficiency_bonus + mod, "attack": c.proficiency_bonus + mod})  # BG3: 읽는 사람의 숙련 + 시전 능력
 	var r: Dictionary = Spellcasting.cast(world, c, str(item["spell"]), cell, {"no_slot": true})
 	c.remove_meta("scroll_cast")
 	if r.get("ok", false):

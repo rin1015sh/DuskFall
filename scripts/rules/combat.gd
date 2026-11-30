@@ -58,10 +58,14 @@ static func weapon_data(id: String) -> Dictionary:
 	return {}
 
 
-## 몽크 무기: 비무장, 단순 근접, 가벼운 군용 근접.
+## 몽크 무기(BG3): 비무장, 두손·무거운 속성이 없는 단순 근접 무기, 숏소드.
 static func is_monk_weapon(w: Dictionary) -> bool:
 	var cat := str(w.get("category", ""))
-	return str(w.get("id", "")) == "unarmed" or cat == "simple_melee" or (cat == "martial_melee" and "light" in w.get("properties", []))
+	var props: Array = w.get("properties", [])
+	var base := str(w.get("base", w.get("id", "")))
+	if str(w.get("id", "")) == "unarmed" or base == "shortsword" or str(w.get("id", "")) == "shortsword":
+		return true
+	return cat == "simple_melee" and not "two_handed" in props and not "heavy" in props
 
 
 ## 능력 태그 martial_arts(몽크 무술): 갑옷·방패 없이 몽크 무기를 쓸 때.
@@ -185,7 +189,7 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 		"extra_if_advantage": extra_adv,
 		"bonus": mod + (c.proficiency_bonus if proficient else 0) + hit_bonus, "ability": ability, "ability_mod": mod,
 		"two_handed": opts.get("two_handed", false) or "two_handed" in props,
-		"kind": "ranged" if ranged else "melee", "weapon": true, "properties": props,
+		"kind": "ranged" if ranged else "melee", "weapon": true, "properties": props, "thrown": bool(opts.get("thrown", false)),
 		"damage": [{"dice": expr, "damage_type": w["damage_type"]}],
 		"extra_disadvantage": dis, "flat_damage": flat,
 		"magical": shillelagh or bool(w.get("conjured", false)) or (ranged and c.has_cap("magic_ranged")) or (w["id"] == "unarmed" and c.has_cap("empowered_strikes")),  # 기 강화 타격(BG3): 비무장이 마법 공격
@@ -289,7 +293,7 @@ static func attack(world: Dictionary, attacker: Node, target: Node, opts: Dictio
 
 ## 모험 장비 던지기(SRD 산·연금술사의 불·성수·기름): 공격 행동의 공격 하나를 쓴다(첫 번째면 행동).
 ## 사거리는 BG3 던지기 거리(근력·무게, 최대 12칸) 안 보이는 칸.
-## 생물이면 민첩 내성(DC 8 + 민첩 + 숙련) 실패 시 fail 효과(creature_types가 있으면 그 종류만), surface가 있으면 그 칸에 표면.
+## BG3: 반경 radius 칸 안 생물이 내성(dc 고정) 실패 시 fail·성공 시 success 효과(creature_types가 있으면 그 종류만), surface가 있으면 그 범위에 표면.
 ## 아이템(투척 소모품·물약) 던지기 사거리: BG3 던지기 거리(아이템 무게, 없으면 0.5kg).
 static func gear_throw_range(c: Node, item: Dictionary) -> int:
 	return Physics.throw_range_tiles(c, float(item.get("weight_kg", 0.5)))
@@ -311,15 +315,21 @@ static func throw_gear(world: Dictionary, c: Node, item_id: String, cell: Vector
 	c.inventory[item_id] = int(c.inventory[item_id]) - 1
 	if int(c.inventory[item_id]) <= 0:
 		c.inventory.erase(item_id)
-	var t: Node = grid.creature_at(cell)
 	var out := {"ok": true}
-	if t != null and th.has("fail") and (not th.has("creature_types") or str(t.creature_type) in th["creature_types"]):
-		var dc: int = 8 + c.ability_mod("dex") + c.proficiency_bonus
-		out["result"] = Resolver.save_effect([t], {"ability": str(th.get("save", "dex")), "dc": dc}, th["fail"], [], {"source": c, "attacker": c})
+	# BG3 투척물: 반경 radius 칸(규칙 범위 N + 0.5) 안 모든 생물, 고정 DC(dc, 없으면 8 + 민첩 + 숙련), save가 없으면 내성 없이 fail 효과
+	var cells: Array[Vector2i] = [cell]
+	if int(th.get("radius", 0)) > 0:
+		cells = Area.circle(grid, cell, int(th["radius"]))
+	var hit: Array = Area.creatures_in(grid, cells).filter(func(o: Node) -> bool:
+		return not o.dead and (not th.has("creature_types") or str(o.creature_type) in th["creature_types"]))
+	if not hit.is_empty() and th.has("fail"):
+		var dc: int = int(th.get("dc", 8 + c.ability_mod("dex") + c.proficiency_bonus))
+		var check: Dictionary = {"ability": str(th["save"]), "dc": dc} if th.has("save") else {}
+		out["result"] = Resolver.save_effect(hit, check, th["fail"], th.get("success", []), {"source": c, "attacker": c})
 	if th.has("surface") and world.has("surfaces"):
-		world["surfaces"].place_surface([cell], str(th["surface"]), {"source": c})
+		world["surfaces"].place_surface(cells, str(th["surface"]), {"source": c})
 	Dice.log_text("%s: %s 던지기" % [c.label(), item["name"]["ko"]])
-	if world.get("turns") != null and t != null and c.is_hostile_to(t):
+	if world.get("turns") != null and hit.any(func(o: Node) -> bool: return c.is_hostile_to(o)):
 		world["turns"].notify_hostile_action(c)
 	return out
 

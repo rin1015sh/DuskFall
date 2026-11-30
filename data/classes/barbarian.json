@@ -68,7 +68,7 @@
         "en": "Relentless Rage"
       },
       "max": {
-        "11": 20
+        "11": 1
       },
       "recharge": "short"
     },
@@ -269,8 +269,8 @@
       "level": 11,
       "hook": "on_hp_zero",
       "script": "relentless_rage",
-      "source": "SRD 5.2.1",
-      "notes_ko": "분노 중 0 HP가 되면 건강 내성 DC 10(쓸 때마다 +5, 짧은 휴식에 초기화) — 성공하면 HP = 바바리안 레벨 × 2."
+      "source": "original",
+      "notes_ko": "BG3: 분노 중 0 HP가 되면 쓰러지는 대신 HP 1로 남는다. 짧은 휴식 1회(내성 없음)."
     }
   ],
   "subclasses": [

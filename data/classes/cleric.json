@@ -24,7 +24,9 @@
     ]
   },
   "weapon_training": [
-    "simple"
+    "simple",
+    "flail",
+    "morningstar"
   ],
   "armor_training": [
     "light",
@@ -348,6 +350,27 @@
           ],
           "notes_ko": "남을 회복시키면 나도 2 + 슬롯 레벨.",
           "source": "original"
+        },
+        {
+          "id": "divine_strike_life",
+          "name": {
+            "ko": "신성한 일격",
+            "en": "Divine Strike"
+          },
+          "level": 8,
+          "grants": {
+            "weapon_hit_bonus": {
+              "dice_by_level": {
+                "8": "1d8"
+              },
+              "damage_types": [
+                "radiant"
+              ],
+              "weapon_only": true
+            }
+          },
+          "source": "original",
+          "notes_ko": "BG3: 턴당 1회 무기 공격 명중에 1d8 광휘 피해(비무장·던지기 제외)."
         }
       ]
     },
@@ -425,6 +448,19 @@
           "resource": "warding_flare",
           "notes_ko": "BG3: 6칸 안 아군을 노린 공격에도 경고의 섬광.",
           "source": "original"
+        },
+        {
+          "id": "potent_spellcasting_light",
+          "name": {
+            "ko": "강력한 주문 시전",
+            "en": "Potent Spellcasting"
+          },
+          "level": 8,
+          "caps": [
+            "cantrip_add_mod"
+          ],
+          "source": "original",
+          "notes_ko": "BG3: 클레릭 소마법 피해에 지혜 수정치를 더한다."
         }
       ]
     },
@@ -551,6 +587,19 @@
           "status": "deferred",
           "notes_ko": "BG3: 대화 중 생각 읽기 — 대화 장치가 생기면 넣는다.",
           "source": "original"
+        },
+        {
+          "id": "potent_spellcasting_knowledge",
+          "name": {
+            "ko": "강력한 주문 시전",
+            "en": "Potent Spellcasting"
+          },
+          "level": 8,
+          "caps": [
+            "cantrip_add_mod"
+          ],
+          "source": "original",
+          "notes_ko": "BG3: 클레릭 소마법 피해에 지혜 수정치를 더한다."
         }
       ]
     },
@@ -635,6 +684,29 @@
           "trigger": "ally_elemental_damage",
           "notes_ko": "BG3: 반응 — 나 또는 6칸 안 아군이 산·냉기·화염·번개·천둥 피해를 받으면 절반.",
           "source": "original"
+        },
+        {
+          "id": "divine_strike_nature",
+          "name": {
+            "ko": "신성한 일격",
+            "en": "Divine Strike"
+          },
+          "level": 8,
+          "grants": {
+            "weapon_hit_bonus": {
+              "dice_by_level": {
+                "8": "1d8"
+              },
+              "damage_types": [
+                "cold",
+                "fire",
+                "lightning"
+              ],
+              "weapon_only": true
+            }
+          },
+          "source": "original",
+          "notes_ko": "BG3: 턴당 1회 무기 공격 명중에 1d8 냉기·화염·번개(대상이 저항하지 않는 것) 피해(비무장·던지기 제외)."
         }
       ]
     },
@@ -757,6 +829,27 @@
           ],
           "notes_ko": "BG3: 번개·천둥 피해를 준 큼 이하 생물을 2칸(3m) 민다.",
           "source": "original"
+        },
+        {
+          "id": "divine_strike_tempest",
+          "name": {
+            "ko": "신성한 일격",
+            "en": "Divine Strike"
+          },
+          "level": 8,
+          "grants": {
+            "weapon_hit_bonus": {
+              "dice_by_level": {
+                "8": "1d8"
+              },
+              "damage_types": [
+                "thunder"
+              ],
+              "weapon_only": true
+            }
+          },
+          "source": "original",
+          "notes_ko": "BG3: 턴당 1회 무기 공격 명중에 1d8 천둥 피해(비무장·던지기 제외)."
         }
       ]
     },
@@ -839,6 +932,27 @@
           "explore": true,
           "notes_ko": "BG3: 행동 + 신성 변환, 2턴 투명(공격·주문으로 풀림).",
           "source": "original"
+        },
+        {
+          "id": "divine_strike_trickery",
+          "name": {
+            "ko": "신성한 일격",
+            "en": "Divine Strike"
+          },
+          "level": 8,
+          "grants": {
+            "weapon_hit_bonus": {
+              "dice_by_level": {
+                "8": "1d8"
+              },
+              "damage_types": [
+                "poison"
+              ],
+              "weapon_only": true
+            }
+          },
+          "source": "original",
+          "notes_ko": "BG3: 턴당 1회 무기 공격 명중에 1d8 독 피해(비무장·던지기 제외)."
         }
       ]
     },
@@ -943,6 +1057,27 @@
           "range_tiles": 6,
           "notes_ko": "BG3: 반응 + 신성 변환 — 6칸 안 아군의 빗나간 공격(10 이내)에 +10.",
           "source": "original"
+        },
+        {
+          "id": "divine_strike_war",
+          "name": {
+            "ko": "신성한 일격",
+            "en": "Divine Strike"
+          },
+          "level": 8,
+          "grants": {
+            "weapon_hit_bonus": {
+              "dice_by_level": {
+                "8": "1d8"
+              },
+              "damage_types": [
+                "weapon"
+              ],
+              "weapon_only": true
+            }
+          },
+          "source": "original",
+          "notes_ko": "BG3: 턴당 1회 무기 공격 명중에 1d8 무기와 같은 종류 피해(비무장·던지기 제외)."
         }
       ]
     },
@@ -1045,6 +1180,27 @@
           },
           "notes_ko": "BG3: 내 사령 피해는 저항을 무시한다.",
           "source": "original"
+        },
+        {
+          "id": "divine_strike_death",
+          "name": {
+            "ko": "신성한 일격",
+            "en": "Divine Strike"
+          },
+          "level": 8,
+          "grants": {
+            "weapon_hit_bonus": {
+              "dice_by_level": {
+                "8": "1d8"
+              },
+              "damage_types": [
+                "necrotic"
+              ],
+              "weapon_only": true
+            }
+          },
+          "source": "original",
+          "notes_ko": "BG3: 턴당 1회 무기 공격 명중에 1d8 사령 피해(비무장·던지기 제외)."
         }
       ]
     }

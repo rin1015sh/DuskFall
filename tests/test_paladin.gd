@@ -48,11 +48,15 @@ func test_lay_on_hands_pool_and_cure() -> void:
 	p.reset_turn()
 	var r := Features.use(w, p, "lay_on_hands", ally)
 	assert_true(r["ok"], str(r))
-	assert_false(ally.has_condition("poisoned"), "해독")
+	assert_true(ally.has_condition("poisoned"), "BG3: 회복은 해독하지 않는다")
 	assert_eq(ally.hp, 30)
-	assert_eq(p.resource("lay_on_hands"), 2, "1회 사용(BG3)")
+	assert_eq(p.resource("lay_on_hands"), 2, "회복 = 충전 1(BG3)")
 	p.reset_turn()
 	assert_false(Features.use(w, p, "lay_on_hands", ally)["ok"], "회복할 것이 없다")
+	p.reset_turn()
+	assert_true(Features.use(w, p, "lay_on_hands_cure", ally)["ok"], "치료 = 충전 2")
+	assert_false(ally.has_condition("poisoned"), "해독")
+	assert_eq(p.resource("lay_on_hands"), 0)
 
 
 func test_divine_smite_free_then_slot_upcast_undead() -> void:

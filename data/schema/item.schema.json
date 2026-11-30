@@ -254,7 +254,7 @@
           "type": "string"
         },
         "use": {
-          "$comment": "모험 장비 사용(combat.use_gear): throw{range_tiles, save, fail[효과], creature_types, surface} = 공격 하나 대신 던지기, spread{range_tiles, size, surface, dc} = 행동으로 뿌리기",
+          "$comment": "모험 장비 사용(combat.use_gear): throw{radius(반경 칸), save, dc(고정 — BG3 13), fail[효과], success[효과], creature_types, surface} = 공격 하나 대신 던지기, spread{range_tiles, size, surface, dc} = 행동으로 뿌리기",
           "type": "object"
         },
         "notes_ko": {
