@@ -36,3 +36,21 @@ func test_portrait_extras_show() -> void:
 	var c := helm.get_pixel(19, 8)
 	assert_true(absf(c.r - c.b) < 0.12, "투구는 쇠 색(머리카락 대신)")
 	assert_false(c.is_equal_approx(hair))
+
+
+## 해질녘 보정(ART_DIRECTION 1.3): 맵 art.time — 기본 dusk 1, day 0, 숫자는 그 세기. 후처리 셰이더에 보정이 있다.
+func test_dusk_grade_strength() -> void:
+	var MapView := preload("res://scenes/battle/map_view.gd")
+	var mv: Node = MapView.new()
+	mv.map = {}
+	assert_eq(mv._grade_strength(), 1.0, "기본은 해질녘")
+	mv.map = {"art": {"time": "day"}}
+	assert_eq(mv._grade_strength(), 0.0, "맑은 낮은 끔")
+	mv.map = {"art": {"time": 0.5}}
+	assert_eq(mv._grade_strength(), 0.5)
+	mv.free()
+	var sh: Shader = load("res://scenes/battle/pixel_post.gdshader")
+	assert_true(sh.code.contains("uniform float grade") and sh.code.contains("g_shadow") and sh.code.contains("g_light"), "후처리 해질녘 보정")
+	var pal: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/pixel/dusk_palette.json"))
+	assert_eq(String(pal["tint"]["light"]), "#f2c977", "보정 빛 색 = 팔레트 tint.light")
+	assert_eq(String(pal["tint"]["shadow"]), "#3d3b52", "보정 그늘 색 = 팔레트 tint.shadow")

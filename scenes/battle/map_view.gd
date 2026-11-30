@@ -839,6 +839,14 @@ const LIGHT_COLORS := [["fire", Color(1.0, 0.6, 0.26)], ["torch", Color(1.0, 0.6
 var lighting: Dictionary = {}
 
 
+## 해질녘 보정 세기(pixel_post grade — ART_DIRECTION 1.3): 맵 art.time — "dusk"(기본) 1, "day" 0(옛 맑은 낮), 숫자면 그 세기.
+func _grade_strength() -> float:
+	var t: Variant = art().get("time", "dusk")
+	if t is float or t is int:
+		return float(t)
+	return 0.0 if String(t) == "day" else 1.0
+
+
 ## 화면 명암 덩어리(빛 층 그늘 얼룩) 세기: 해가 드는 바깥 맵만(밝음 1·어스름 0.6), 실내·동굴·어둠은 끔. 맵 art.patches(숫자·false)로 바꾼다.
 func _patch_strength() -> float:
 	var o: Variant = art().get("patches", null)
@@ -922,6 +930,7 @@ func _build_lighting() -> void:
 		_shadow_tex = ImageTexture.create_from_image(_build_shadows(org, iw, ih))
 	lighting = {"glow": ImageTexture.create_from_image(glow), "info": ImageTexture.create_from_image(info), "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
 	lighting["patch"] = _patch_strength()
+	lighting["grade"] = _grade_strength()
 	lighting_version += 1
 	# 물 그림 층(그림자·빛 반짝임)도 같은 빛 지도를 본다
 	var om: ShaderMaterial = _mats.get("floors_overlay")

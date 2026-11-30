@@ -62,6 +62,8 @@ var cam: Camera3D
 var rect: TextureRect
 var layer: CanvasLayer
 var _post: ShaderMaterial
+## 해질녘 보정 세기 강제(--grade, 음수 = 맵 art.time을 따름)
+var grade_override := -1.0
 var _line: ShaderMaterial
 var _lo := Vector2i.ZERO
 
@@ -338,6 +340,8 @@ func set_lighting(d: Dictionary) -> void:
 			m.set_shader_parameter("l_origin", d["origin"])
 			m.set_shader_parameter("l_size", d["size"])
 			m.set_shader_parameter("patch_k", float(d.get("patch", 0.0)))
+	if not d.is_empty() and _post != null:
+		_post.set_shader_parameter("grade", grade_override if grade_override >= 0.0 else float(d.get("grade", 0.0)))
 
 
 ## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).

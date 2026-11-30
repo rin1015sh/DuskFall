@@ -13,6 +13,15 @@ uniform ivec2 origin_px = ivec2(0);
 // 줄여 그리면 가는 먹선이 평균에 묻혀 흐려 보이므로 대비·채도를 조금 올린다
 uniform float contrast = 1.1;
 uniform float saturation = 1.12;
+// 해질녘 보정(2026-11-30, ART_DIRECTION 1.3·1.4 — 맵 art.time, map_view._grade_strength): 채도를 낮추고
+// 어두운 곳은 푸른 보라(g_shadow), 밝은 곳은 호박빛(g_light) 쪽으로 밝기를 지키며 튼다. 채도 높고 밝은 빛·효과는 지킨다.
+uniform float grade = 0.0;  // 세기(0 = 끔)
+uniform vec3 g_light = vec3(0.949, 0.788, 0.467);  // dusk_palette tint.light #f2c977
+uniform vec3 g_shadow = vec3(0.239, 0.231, 0.322);  // dusk_palette tint.shadow #3d3b52
+uniform float g_sat = 0.78;
+uniform float g_shadow_k = 0.4;
+uniform float g_light_k = 0.42;
+uniform float g_dim = 0.95;
 
 const float BAYER[16] = float[16](
 	0.0, 8.0, 2.0, 10.0,
@@ -46,6 +55,22 @@ void fragment() {
 	float y = dot(c, vec3(0.299, 0.587, 0.114));
 	c = mix(vec3(y), c, saturation);
 	c = (c - 0.45) * contrast + 0.45;
+	if (grade > 0.0) {
+		vec3 cc = clamp(c, 0.0, 1.0);
+		vec3 lab = oklab(cc);
+		float chroma = length(lab.yz);
+		float keep = smoothstep(0.11, 0.19, chroma) * smoothstep(0.55, 0.8, lab.x);  // 불·효과·빛나는 것
+		float yy = dot(cc, vec3(0.299, 0.587, 0.114));
+		vec3 g = mix(vec3(yy), cc, mix(g_sat, 1.0, keep));
+		float sh = 1.0 - smoothstep(0.02, 0.45, yy);
+		float hi = smoothstep(0.22, 0.75, yy);
+		vec3 ts = g_shadow / max(dot(g_shadow, vec3(0.299, 0.587, 0.114)), 1e-3);
+		vec3 tl = g_light / max(dot(g_light, vec3(0.299, 0.587, 0.114)), 1e-3);
+		g = mix(g, g * ts, sh * g_shadow_k * (1.0 - keep));
+		g = mix(g, g * tl, hi * g_light_k * (1.0 - keep));
+		g *= mix(g_dim, 1.0, keep);
+		c = mix(c, g, grade);
+	}
 	if (pal_count > 0) {
 		ivec2 w = px + origin_px;
 		ivec2 m = ((w % 4) + 4) % 4;

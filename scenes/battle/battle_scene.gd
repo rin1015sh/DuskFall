@@ -632,6 +632,8 @@ func _setup_pixel() -> void:
 	pixel.palette = args.get("pixel_palette", "0") != "0"
 	pixel.outline = args.get("pixel_outline", "1") != "0"
 	pixel.lighting = args.get("pixel_light", "1") != "0"  # 화면에 씌우는 빛과 그림자(--pixel_light=0이면 끔)
+	if args.has("grade"):
+		pixel.grade_override = float(args["grade"])  # 해질녘 보정 세기(--grade=0이면 끔 — 비교용)
 	pixel.reflection = args.get("pixel_reflect", "1") != "0"  # 물 반사 거울 카메라(--pixel_reflect=0이면 끔)
 	MapView.reflect_doubles = pixel.reflection
 	add_child(pixel)
