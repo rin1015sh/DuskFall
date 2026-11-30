@@ -85,3 +85,18 @@ func test_item_icon_square_closeup() -> void:
 	for item: String in ["longsword", "chain_mail", "potion_of_healing"]:
 		var t: Texture2D = S.item_icon(item)
 		assert_true(t != null and t.get_width() == t.get_height(), "%s 아이콘 정사각형" % item)
+
+
+## 주문 슬롯 표시(BG3 — 파란 네모 + 로마 숫자): 레벨마다 최대 슬롯 수만큼 네모, 슬롯이 없으면 숨김.
+func test_spell_slot_pips() -> void:
+	var Hotbar := preload("res://scenes/ui/hotbar.gd")
+	var p: Control = Hotbar.SpellSlotPips.new()
+	p.set_slots([[1, 3, 4], [2, 1, 3]])
+	assert_true(p.visible)
+	assert_eq(p.groups.size(), 2)
+	var w := p.custom_minimum_size.x
+	assert_true(w >= 7 * (p.BOX + p.GAP), "네모 7개 폭 %f" % w)
+	assert_eq(p.ROMAN[3], "III")
+	p.set_slots([])
+	assert_false(p.visible, "슬롯 없으면 숨김")
+	p.free()

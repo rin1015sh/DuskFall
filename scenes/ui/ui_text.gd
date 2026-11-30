@@ -62,6 +62,7 @@ const TEXT := {
 	"loot": {"ko": "열기", "en": "Open"},
 	"loot_corpse": {"ko": "시체 뒤지기", "en": "Search corpse"},
 	"examine_btn": {"ko": "조사", "en": "Examine"},
+	"spell_slots_tip": {"ko": "주문 슬롯(남은 것 = 밝은 파랑)", "en": "Spell slots (lit = available)"},
 	"ex_hp": {"ko": "HP", "en": "HP"}, "ex_ac": {"ko": "방어도", "en": "AC"}, "ex_speed": {"ko": "속도(칸)", "en": "Speed"},
 	"ex_init": {"ko": "이니셔티브", "en": "Initiative"}, "ex_prof": {"ko": "숙련", "en": "Prof."}, "ex_save": {"ko": "내성", "en": "Save"},
 	"ex_resist": {"ko": "저항", "en": "Resistant"}, "ex_immune": {"ko": "피해 면역", "en": "Immune"}, "ex_vuln": {"ko": "취약", "en": "Vulnerable"},
