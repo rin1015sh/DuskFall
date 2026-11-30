@@ -335,7 +335,13 @@ func _ready() -> void:
 	_parse_args()
 	UiText.lang = args.get("lang", "ko")
 	Dice.set_seed(int(args.get("seed", "7")))
-	var map_id: String = args.get("map", "fallen_watch")
+	var map_id: String = args.get("map", "")
+	if map_id == "":
+		# 플레이테스트: 맵을 안 정했고 캡처·헤드리스가 아니면 맵 고르기 화면(새 맵에 갈 길이 없던 문제)
+		if DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat"):
+			map_id = await _pick_map()
+		else:
+			map_id = "fallen_watch"
 	var b := Roster.build(map_id, int(args.get("level", "1")))
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -429,6 +435,42 @@ func _ready() -> void:
 		_show_preview(Vector2i(int(pp[0]), int(pp[1])))
 	_apply_cam_arg()
 	_check_combat()
+
+
+## 시작 맵 고르기: 캠프를 뺀 모든 맵을 단추로 늘어놓고 고른 맵 id를 돌려준다.
+func _pick_map() -> String:
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	var bg := ColorRect.new()
+	bg.color = Color("0c0b0e")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(bg)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(center)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	center.add_child(box)
+	box.add_child(S.title("맵 고르기 / Choose Map", 24))
+	var ids: Array = RulesDB.ids("map")
+	ids.sort()
+	var picked := [""]
+	for id: String in ids:
+		var e: Dictionary = RulesDB.get_entry("map", id)
+		if e.get("camp", false):
+			continue
+		var nm: Variant = e.get("name", {})
+		var label: String = "%s  (%s)" % [nm.get(UiText.lang, id) if nm is Dictionary else id, id]
+		var btn := Button.new()
+		btn.text = label
+		btn.custom_minimum_size = Vector2(420, 48)
+		btn.pressed.connect(func() -> void: picked[0] = id)
+		box.add_child(btn)
+	while picked[0] == "":
+		await get_tree().process_frame
+	layer.queue_free()
+	return picked[0]
 
 
 ## 맵 하나를 화면에 올린다(처음 시작·맵 이동 공용).

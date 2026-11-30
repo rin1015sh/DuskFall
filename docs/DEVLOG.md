@@ -3,6 +3,14 @@
 > 작업이 끝날 때마다 맨 위에 한 덩이씩 더한다: 무엇을 했나 · 왜(결정과 이유) · 확인한 것 · 남은 것. 자세한 변경은 커밋 메시지.
 > 규칙 결정은 [rules/changes.md](rules/changes.md), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-11-30
+
+### 플레이테스트 시작 맵 고르기
+- 문제: `--map`이 없으면 늘 fallen_watch로 시작하고, 맵 사이 출구는 fallen_watch↔camp뿐이라 새 맵(forest_ford·hill_path·ashbrook_vale 등)에 갈 길이 없었다.
+- 고침: battle_scene._pick_map — 맵 인자·캡처(--shot)·헤드리스·--combat/--autoplay가 아니면 시작 때 맵 고르기 화면(캠프 제외 모든 맵 단추). 테스트·캡처는 옛 기본(fallen_watch) 그대로.
+- 확인: 이 환경에 godot가 없어 실행·테스트는 못 돌림 — 로컬에서 확인 필요.
+- 남은 것: 맵 사이 출구(transitions)는 아직 없음, 맵 고르기를 정식 메인 메뉴로.
+
 ## 2026-11-29
 
 ### 아트 정리 1차(처음 지적 사항 — 명암 덩어리·캐릭터·초상)
