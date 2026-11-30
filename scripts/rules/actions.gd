@@ -157,8 +157,8 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 			return "이 무기로는 쓸 수 없다"
 	if not explore:
 		var cost: String = d.get("cost", "action")
-		if key in ["attack", "ranged_attack"] and int(c.turn.get("attacks_left", 0)) > 0:
-			cost = "free"
+		if (key in ["attack", "ranged_attack", "throw"] or key.begins_with("throw_item:")) and int(c.turn.get("attacks_left", 0)) > 0:
+			cost = "free"  # 공격 행동의 남은 공격(추가 공격) — 던지기도 공격 하나(bg3.wiki Throw: 추가 공격을 일으키고 남은 공격으로 던진다)
 		if key.begins_with("spell:") and d.has("spell") and not (d["spell"] as Dictionary).is_empty():
 			cost = Spellcasting._mm_cost(c, d["spell"])  # 보너스 행동으로 바뀐 주문(향상된 하급 환영·빠른 주문)
 			if cost == "attack":  # 강타(BG3): 공격 행동의 공격 하나
