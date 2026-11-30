@@ -5,6 +5,12 @@
 
 ## 2026-11-30
 
+### 플레이테스트 고침 5: 적 세부 창·조사(BG3 Examine)
+- 무엇: 대상 막대(적을 누르거나 커서를 올리면 — 터치는 첫 탭)에 [조사] 단추, 길게 누르기도 조사. 조사 창(scenes/ui/examine_window.gd)은 판정 없이 전부(사용자 결정):
+  종류·크기, HP·AC·속도·이니셔티브·숙련, 능력치(수정치·내성, 숙련 ●), 저항·피해 면역·취약·상태 면역(장비·상태 효과 포함), 지금 상태(남은 턴), 감각, 공격(명중·피해), 특성.
+  내용은 규칙 쪽 Actions.examine_info가 모은다.
+- 확인: 고블린 전사 대상 막대 → 조사 창 캡처(docs/screens/examine_window.png). 테스트 701개 통과(tests/test_examine.gd).
+
 ### 플레이테스트 고침 3·6: BG3식 전리품 창, 시체 챙기기
 - 무엇: scenes/ui/loot_window.gd — 상자·시체를 열면 작은 격자 창(5칸 × 2줄 이상, 정사각형 아이콘), 칸을 누르면 그 아이템, [모두 가져가기], 시체면 [시체 챙기기 (kg)].
   Interact.take_loot(only)·take_from_corpse·pick_up_corpse·corpse_item. RulesDB가 읽을 때 몬스터마다 시체 아이템 corpse_<id>(무게 = weight_kg, 그림 = 몬스터 그림)·크기별 corpse_<크기>를 만든다.

@@ -240,6 +240,40 @@ static func target_info(t: Node) -> Dictionary:
 		"team": str(t.team), "conditions": conds, "dead": bool(t.dead)}
 
 
+## 조사(2026-11-30 — BG3 Examine, 판정 없이 전부): 능력치·내성·AC·HP·속도·이니셔티브·저항/면역/취약·상태 면역·지금 상태·감각·특성·공격.
+static func examine_info(t: Node) -> Dictionary:
+	var abil := {}
+	for ab: String in ["str", "dex", "con", "int", "wis", "cha"]:
+		abil[ab] = {"score": int(t.abilities.get(ab, 10)), "mod": t.ability_mod(ab), "save": t.save_bonus(ab), "prof": t.save_proficiencies.has(ab)}
+	var uniq := func(a: Array) -> Array:
+		var out: Array = []
+		for x: Variant in a:
+			if not out.has(x):
+				out.append(x)
+		return out
+	var feats: Array = []
+	for fid: String in t.feature_data:
+		var fd: Dictionary = t.feature_data[fid]
+		feats.append({"id": fid, "name": fd.get("name", {"ko": fid, "en": fid}), "notes": str(fd.get("notes_ko", fd.get("description_ko", "")))})
+	var attacks: Array = []
+	if t.has_meta("monster"):
+		for a: Dictionary in (t.get_meta("monster") as Dictionary).get("actions", []):
+			var dmg: Array = []
+			for d: Dictionary in a.get("damage", []):
+				dmg.append({"dice": str(d.get("dice", "")), "type": str(d.get("damage_type", ""))})
+			attacks.append({"name": a.get("name", {"ko": str(a.get("id", "")), "en": str(a.get("id", ""))}), "kind": str(a.get("kind", "")),
+				"bonus": int(a.get("bonus", 0)), "damage": dmg, "save": a.get("save", {})})
+	var info := target_info(t)
+	info.merge({"type": str(t.creature_type), "size": str(t.size), "ac": t.ac(), "speed": t.speed(),
+		"initiative": t.ability_mod("dex") + int(t.initiative_bonus), "abilities": abil, "proficiency": int(t.proficiency_bonus),
+		"resistances": uniq.call(t._damage_list("damage_resistance", t.damage_resistances)),
+		"immunities": uniq.call(t._damage_list("damage_immunity", t.damage_immunities)),
+		"vulnerabilities": uniq.call(t._damage_list("damage_vulnerability", t.damage_vulnerabilities)),
+		"condition_immunities": uniq.call(t.condition_immunities), "darkvision": int(t.darkvision_tiles), "senses": t.senses,
+		"features": feats, "attacks": attacks}, true)
+	return info
+
+
 ## 원거리 무기 칸의 던지는 근접 무기(투창·손도끼 등)는 던져서 공격한다(그렇지 않으면 근접 도달로 판정되던 문제).
 static func _thrown_opts(wid: String) -> Dictionary:
 	var w := Combat.weapon_data(wid)

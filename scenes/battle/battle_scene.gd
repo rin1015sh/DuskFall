@@ -18,6 +18,7 @@ const InputRouter := preload("res://scenes/battle/input_router.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
+const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
@@ -1004,6 +1005,8 @@ func _toggle_highlight() -> void:
 func _cancel_mode() -> void:
 	if loot_win != null and loot_win.visible:
 		loot_win.close()
+	if examine_win != null and examine_win.visible:
+		examine_win.close()
 	armed_self = ""
 	_picked = []
 	_picked_mode = ""
@@ -1088,6 +1091,7 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 		hit_label.visible = false
 		return
 	var info := Actions.target_info(t)
+	_tp_creature = t
 	tp_name.text = "%s  %s" % [info["name"], UiText.t("level_short") % int(info["level"])]
 	tp_bar.max_value = maxi(1, int(info["hp_max"]))
 	tp_bar.value = int(info["hp"])
@@ -1666,6 +1670,17 @@ func _finish_choice(index: int, opts: Dictionary) -> void:
 var shop_panel: PanelContainer
 
 
+## 조사 창(BG3 Examine): 판정 없이 능력치·저항·면역·상태 전부(Actions.examine_info)
+var examine_win: Control
+var tp_examine: Button
+var _tp_creature: Node
+func _open_examine(c: Node) -> void:
+	if examine_win == null:
+		examine_win = ExamineWindow.new()
+		ui.get_child(0).add_child(examine_win)
+	examine_win.show_for(c)
+
+
 ## BG3식 전리품 창: 상자(cell) 또는 시체(corpse). 가져가면 알림·절도 목격 대화·화면 갱신.
 var loot_win: Control
 func _open_loot(cell: Vector2i, corpse: Node) -> void:
@@ -1934,9 +1949,12 @@ func _cast_picked() -> void:
 
 func _on_info(pos: Vector2) -> void:
 	var cell := _pick(pos)
-	var c: Node = world["grid"].creature_at(cell)
+	var c: Node = world["grid"].creature_at(cell, true)
 	if c == null:
 		info_panel.visible = false
+		return
+	if c != selected:
+		_open_examine(c)  # 길게 누르기 = 조사(BG3)
 		return
 	var conds: Array = c.conditions.map(func(i: Dictionary) -> String: return i["id"])
 	info_label.text = "%s\n%s\n%s" % [c.label(), UiText.t("hp") % [c.hp, c.hp_max],
@@ -2087,7 +2105,19 @@ func _build_ui() -> void:
 	tp_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tp_name.add_theme_color_override("font_outline_color", Color.BLACK)
 	tp_name.add_theme_constant_override("outline_size", 5)
-	tpv.add_child(tp_name)
+	tp_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var name_row := HBoxContainer.new()
+	name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name_row.add_child(tp_name)
+	# 조사(BG3 Examine — 판정 없이 능력치·저항·면역·상태 전부): 대상 막대가 떠 있는 동안 누른다(터치: 첫 탭 = 대상 막대)
+	tp_examine = Button.new()
+	tp_examine.text = UiText.t("examine_btn")
+	tp_examine.focus_mode = Control.FOCUS_NONE
+	tp_examine.pressed.connect(func() -> void:
+		if _tp_creature != null and is_instance_valid(_tp_creature):
+			_open_examine(_tp_creature))
+	name_row.add_child(tp_examine)
+	tpv.add_child(name_row)
 	var bar_box := Control.new()
 	bar_box.custom_minimum_size = Vector2(400, 18)
 	bar_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
