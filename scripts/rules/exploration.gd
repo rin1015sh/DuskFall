@@ -130,14 +130,15 @@ func step_dir(c: Node, dir: Vector2i) -> bool:
 
 
 ## 탐험 중 점프(실시간이라 행동·이동력 비용 없음). 거리·착지·높이 제한은 전투 점프와 같다(3단계).
+## 걷던 중이면 걷기를 멈추고(옛 길을 이어 걷지 않게) 연속 위치를 착지 칸 가운데로 — 화면은 호를 그리며 날아간다(actor_view).
 func jump(c: Node, to: Vector2i) -> bool:
 	var grid: Node = world["grid"]
 	var from: Vector2i = grid.cell_of(c)
-	if grid.distance(from, to) > Combat.jump_distance(c) or grid.blocks_movement(to) or grid.creature_at(to) != null:
+	if Combat.jump_problem(grid, c, to) != "":
 		return false
-	if grid.height(to) - grid.height(from) > 1:
-		return false
+	walks.erase(c)
 	grid.move_creature(c, to)
+	pos[c] = center_of(c, to)
 	var drop: int = grid.height(from) - grid.height(to)
 	if drop >= 2:
 		Physics.fall(c, drop)

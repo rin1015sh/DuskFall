@@ -60,8 +60,8 @@
         "en": "Jump"
       },
       "desc": {
-        "ko": "3칸 + 근력 수정치 2당 1칸을 뛴다. 기회 공격을 부르지 않는다. 이동 2칸을 쓴다.",
-        "en": "Leap without provoking. Costs 2 movement."
+        "ko": "4.5m(3칸) + 근력 10 넘는 2점당 1m를 뛴다(칸으로 내림). 벽 너머로는 못 뛴다. 기회 공격을 부르지 않는다. 이동 3m(2칸)를 쓰고, 남은 이동력으로 계속 걸을 수 있다.",
+        "en": "Leap 4.5m (3 tiles) +1m per 2 Strength above 10, not over walls. Does not provoke. Costs 3m (2 tiles) of movement; keep walking with the rest."
       },
       "cost": "bonus",
       "target": "cell",

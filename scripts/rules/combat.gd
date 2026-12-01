@@ -825,31 +825,49 @@ static func shove(world: Dictionary, c: Node, target: Node) -> Dictionary:
 	return r
 
 
-## 점프(보너스 행동 + 이동 2칸): 거리 3칸 + 근력 수정치 2당 1칸. 기회 공격 없음.
+## 점프(보너스 행동 + 이동 2칸 = BG3 3m): 거리 jump_distance(4.5m + 근력 수정치 m → 칸). 기회 공격 없음. 착지 검사는 jump_problem.
 ## 착지가 2단계 이상 낮으면 낙하 피해. 1단계보다 높은 곳으로는 못 뛴다.
 static func jump(world: Dictionary, c: Node, to: Vector2i) -> Dictionary:
 	var grid: Node = world["grid"]
 	var from: Vector2i = grid.cell_of(c)
-	if c.has_flag("no_jump"):
-		return _fail("짐이 너무 무거워 도약할 수 없다")
-	var reach := jump_distance(c)
-	if grid.distance(from, to) > reach:
-		return _fail("너무 멀다(%d칸)" % reach)
-	if grid.blocks_movement(to) or (grid.creature_at(to) != null and grid.creature_at(to) != c):
-		return _fail("착지할 수 없다")
-	if grid.height(to) - grid.height(from) > 1:
-		return _fail("너무 높다")
-	if int(c.turn.get("movement", 0)) < 2:
+	var why := jump_problem(grid, c, to)
+	if why != "":
+		return _fail(why)
+	if int(c.turn.get("movement", 0)) < JUMP_MOVE_COST:
 		return _fail("이동력이 모자란다")
 	if not spend(c, "bonus"):
 		return _fail("보너스 행동이 없다")
-	c.turn["movement"] = int(c.turn["movement"]) - 2
+	c.turn["movement"] = int(c.turn["movement"]) - JUMP_MOVE_COST
 	grid.move_creature(c, to)
 	var drop: int = grid.height(from) - grid.height(to)
 	var out := {"ok": true}
 	if drop >= 2:
 		out["fall"] = Physics.fall(c, drop)
 	return out
+
+
+## 도약 비용의 이동력(BG3 bg3.wiki Jump: 보너스 행동 + 이동 3m = 2칸)
+const JUMP_MOVE_COST := 2
+
+
+## 도약 착지 칸 검사(전투·탐험·미리보기 같은 판단 — 2026-12-01): 문제가 없으면 "".
+## 거리, 짐, 착지 칸(벽·생물), 1단계 넘게 높은 곳, 그리고 날아가는 길이 벽에 막히면 안 된다(벽 너머로 뛰지 못함).
+static func jump_problem(grid: Node, c: Node, to: Vector2i) -> String:
+	var from: Vector2i = grid.cell_of(c)
+	if c.has_flag("no_jump"):
+		return "짐이 너무 무거워 도약할 수 없다"
+	if not grid.in_bounds(to) or to == from:
+		return "착지할 수 없다"
+	var reach := jump_distance(c)
+	if grid.distance(from, to) > reach:
+		return "너무 멀다(%d칸)" % reach
+	if grid.blocks_movement(to) or (grid.creature_at(to) != null and grid.creature_at(to) != c):
+		return "착지할 수 없다"
+	if grid.height(to) - grid.height(from) > 1:
+		return "너무 높다"
+	if not grid.has_line_of_sight(from, to, true):
+		return "벽에 막혔다"
+	return ""
 
 
 static func jump_distance(c: Node) -> int:

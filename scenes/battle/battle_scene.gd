@@ -225,8 +225,7 @@ class Highlights extends Node3D:
 		for c: Vector2i in d.get("area", []):
 			_cell(g, c, Color(1, 0.55, 0.1, 0.33), Color(1, 0.6, 0.2, 0.0))  # 걸친 칸도 똑같이 맞는다
 		_shape_outline(d.get("shape", {}), Color(1, 0.75, 0.35, 0.95))
-		for c: Vector2i in d.get("path", []):
-			_cell(g, c, Color(0.3, 0.6, 1.0, 0.3), Color(0.4, 0.7, 1.0, 0.8))
+		_path_line(g, d)
 		for c: Vector2i in d.get("reaction_cells", []):
 			_cell(g, c, Color(0.2, 1.0, 1.0, 0.25), Color(0.2, 1.0, 1.0, 0.9))
 		for c: Vector2i in d.get("spread", []):
@@ -240,6 +239,94 @@ class Highlights extends Node3D:
 		if g.in_bounds(cell):
 			var col := Color(1, 1, 1, 0.9) if d.get("valid", true) else Color(1, 0.2, 0.2, 0.9)
 			_cell(g, cell, Color(1, 1, 1, 0.08), col)
+
+	## 이동·도약·밀치기 경로(2026-12-01 — BG3): 칸을 칠하지 않고 흰 선으로, 도착 칸만 칸으로 표시.
+	## 걷는 길은 칸 가운데를 둥글게 이은 곡선(실제 걷는 곡선과 같은 모양), 도약 마디(preview "jump" = 앞 마디 수)는 점선 호.
+	## 시작 = preview "path_from"(밀치기 = 대상) 또는 고른 생물(자유 탐험이면 지금 연속 위치).
+	func _path_line(g: Node, d: Dictionary) -> void:
+		var path: Array = d.get("path", [])
+		if path.is_empty():
+			return
+		var who: Node = scene.selected
+		var sz: int = g.size_of(who) if who != null else 1
+		var half := Vector2.ONE * float(sz) * 0.5
+		var start: Vector2
+		if d.has("path_from"):
+			var pf: Vector2i = d["path_from"]
+			var o: Node = g.creature_at(pf)
+			start = Vector2(pf) + Vector2.ONE * float(g.size_of(o) if o != null else 1) * 0.5
+			half = Vector2.ONE * float(g.size_of(o) if o != null else 1) * 0.5
+		elif who != null and scene.exploring and scene.explore != null and scene.explore.live:
+			start = scene.explore.pos_of(who)
+		elif who != null:
+			start = Vector2(g.cell_of(who)) + half
+		else:
+			return
+		var pts: Array = [start]
+		for c: Vector2i in path:
+			pts.append(Vector2(c) + half)
+		var jumps: int = mini(int(d.get("jump", 0)), path.size())
+		const SHADE := Color(0.05, 0.04, 0.08, 0.45)
+		const WHITE := Color(1, 1, 1, 0.92)
+		# 도약 마디: 점선 호(높이는 거리에 따라)
+		for i in jumps:
+			var a: Vector2 = pts[i]
+			var b: Vector2 = pts[i + 1]
+			var ya: float = _at(a).y
+			var yb: float = _at(b).y
+			var h := 0.35 + 0.12 * a.distance_to(b)
+			const N := 16
+			var arc: Array = []
+			for k in N + 1:
+				var t := float(k) / N
+				var q := a.lerp(b, t)
+				arc.append(V.flat(q, lerpf(ya, yb, t) + sin(PI * t) * h))
+			for k in N:
+				if k % 2 == 0:
+					_line3([arc[k], arc[k + 1]], 7.0 / V.T, SHADE)
+					_line3([arc[k], arc[k + 1]], 3.0 / V.T, WHITE)
+		# 걷는 마디: 칸 경계 가운데 → 칸 가운데를 둥글게(이차 베지에) — 실제 걷기 곡선(Exploration._set_walk)과 같은 모양
+		var walk: Array = pts.slice(jumps)
+		if walk.size() >= 2:
+			var curve: Array = [walk[0]]
+			for i in range(1, walk.size()):
+				var m: Vector2 = (walk[i - 1] + walk[i]) * 0.5
+				if i == 1:
+					curve.append(m)
+				if i + 1 < walk.size():
+					var m2: Vector2 = (walk[i] + walk[i + 1]) * 0.5
+					for k in range(1, 5):
+						var t := k / 4.0
+						curve.append(m.lerp(walk[i], t).lerp((walk[i] as Vector2).lerp(m2, t), t))
+			curve.append(walk[walk.size() - 1])
+			_line(curve, 7.0 / V.T, SHADE)
+			_line(curve, 3.0 / V.T, WHITE)
+			for i in range(1, curve.size() - 1):
+				_disc_flat(curve[i], 1.5 / V.T, WHITE)  # 꺾이는 곳 이음(굵은 선 틈 메우기)
+		# 도착 칸만 칸으로
+		var dest: Vector2i = path[path.size() - 1]
+		for yy in sz:
+			for xx in sz:
+				_cell(g, dest + Vector2i(xx, yy), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0.95))
+
+	## 3D 점을 잇는 선(도약 호 — 바닥에 붙이지 않음)
+	func _line3(pts: Array, w: float, col: Color) -> void:
+		for i in pts.size() - 1:
+			var a: Vector3 = pts[i]
+			var b: Vector3 = pts[i + 1]
+			var dv := b - a
+			var n := Vector3(-dv.z, 0, dv.x).normalized() * (w * 0.5)
+			if n == Vector3.ZERO:
+				continue
+			_quad(a + n, b + n, b - n, a - n, col)
+
+	## 바닥 위 작은 채운 원(선 이음)
+	func _disc_flat(center: Vector2, r: float, fill: Color) -> void:
+		var c: Vector3 = _at(center)
+		for i in 8:
+			var a0 := TAU * i / 8.0
+			var a1 := TAU * (i + 1) / 8.0
+			_tri(c, V.flat(center + Vector2(cos(a0), sin(a0)) * r, c.y), V.flat(center + Vector2(cos(a1), sin(a1)) * r, c.y), fill)
 
 	## 탐험 표시: 은신 중이면 적 시야 원뿔(칸 빛 단계별 색 — 5단계), 찾은 함정(붉게), 살펴볼 것(노랗게).
 	## 주문이 남긴 존재(Spiritual Weapon·Flaming Sphere·Mage Hand·환영·침묵·오두막)
@@ -1170,8 +1257,9 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 		if ap.has("warning"):
 			ao["warning"] = ap["warning"]  # 아군·중립 공격 경고(BG3 — 붉은 표시)
 			ao["text"] = "⚠ %s\n%s" % [ap["warning"], ao["text"]]
-		if ap.has("path"):
-			ao["path"] = ap["path"]
+		for k: String in ["path", "path_from", "jump"]:
+			if ap.has(k):
+				ao[k] = ap[k]
 		if ap.has("area"):
 			ao["area"] = ap["area"]
 			ao["partial"] = ap.get("partial", [])
@@ -1220,6 +1308,7 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 		if not p["valid"] or g.distance_between(c, target) > 1:
 			return {"valid": false, "text": UiText.t("blocked") % p.get("reason", "")}
 		out["path"] = p["path"]
+		out["path_from"] = g.cell_of(target)
 		lines.append(UiText.t("shove_chance") % [roundi(p["chance"] * 100), p["distance"]])
 		if p["fall_levels"] > 0:
 			lines.append(UiText.t("fall") % p["fall_levels"])
@@ -1227,11 +1316,14 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 		if g.surface_id(p["landing"]) != "":
 			lines.append(g.surface_id(p["landing"]))
 	elif mode == "jump":
-		var ok: bool = g.distance(g.cell_of(c), cell) <= Combat.jump_distance(c) and not g.blocks_movement(cell)
-		out["valid"] = ok
+		var why := Combat.jump_problem(g, c, cell)
+		out["valid"] = why == "" and int(c.turn.get("movement", 0)) >= Combat.JUMP_MOVE_COST and int(c.turn.get("bonus", 0)) > 0
 		out["path"] = [cell]
+		out["jump"] = 1
 		var drop: int = g.height(g.cell_of(c)) - g.height(cell)
 		lines.append(UiText.t("jump"))
+		if why != "":
+			lines.append(why)
 		if drop >= 2:
 			lines.append(UiText.t("fall") % drop)
 	elif mode.begins_with("spell:"):
@@ -1337,6 +1429,18 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	return {"kind": "move"}
 
 
+## 도약 착지 칸 land에서 cell까지 걸어갈 길(미리보기 선 — Exploration._jump_spot과 같은 방법으로 잠깐 자리를 옮겨 찾는다)
+func _walk_after(land: Vector2i, cell: Vector2i) -> Array:
+	var g: Node = world["grid"]
+	if land == cell:
+		return []
+	var saved: Vector2i = g.cell_of(selected)
+	g._placement[selected]["cell"] = land
+	var p: Dictionary = g.find_path(selected, cell, -1, party)
+	g._placement[selected]["cell"] = saved
+	return p.get("path", [cell])
+
+
 func _explore_preview(cell: Vector2i) -> Dictionary:
 	var g: Node = world["grid"]
 	var a := _explore_action(cell)
@@ -1356,7 +1460,8 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 				var land: Vector2i = explore._jump_spot(selected, cell, party)
 				if land.x < 0:
 					return {"valid": false, "text": UiText.t("blocked") % "-"}
-				out["path"] = [land, cell]
+				out["path"] = [land] + _walk_after(land, cell)
+				out["jump"] = 1
 				var drop: int = g.height(g.cell_of(selected)) - g.height(land)
 				lines.append(UiText.t("jump"))
 				if drop >= 2:
@@ -1896,7 +2001,11 @@ func _execute(cell: Vector2i) -> void:
 			views[c].play_motion("shove")
 		Combat.shove(world, c, target)
 	elif mode == "jump":
+		if views.has(c):
+			views[c].hop_next = true
 		Combat.jump(world, c, cell)
+		if views.has(c):
+			views[c].hop_next = false
 	elif mode.begins_with("spell:"):
 		var sid := mode.trim_prefix("spell:")
 		var plan := Spellcasting.target_plan(c, sid)
@@ -2532,7 +2641,11 @@ func _on_action(key: String) -> void:
 
 
 func _act_execute(key: String, cell: Vector2i) -> void:
+	if key == "jump" and views.has(selected):
+		views[selected].hop_next = true  # 화면: 호를 그리며 날기
 	var r: Dictionary = Actions.execute(world, selected, key, cell, exploring)
+	if views.has(selected):
+		views[selected].hop_next = false
 	_notify(r)
 	if r.get("ok", false) and world["grid"].creature_at(cell) != null and cell != world["grid"].cell_of(selected):
 		views[selected].face_toward(cell)
