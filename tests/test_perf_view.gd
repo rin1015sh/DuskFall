@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 렉 줄이기(2026-11-29) 화면 쪽: 장식 묶음이 원래 판과 같은 자리·그림 조각·색·흔들림 값을 갖는지,
+## 렉 줄이기(2026-11-29) 화면 쪽: 장식 묶음이 원래 판과 같은 자리·그림 조각·색을 갖는지,
 ## 거울 카메라가 화면에 보이는 물만 덮는지, 인형 창이 자세가 바뀔 때만 다시 그리는지.
 
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
@@ -24,41 +24,35 @@ func _holders(parent: Node3D) -> Array:
 	return out
 
 
-## 묶음 인스턴스 = 원래 판(holder × 판 자세)·그림 조각·뒤집기·색·흔들림 세기
+## 묶음 인스턴스 = 원래 판(holder × 판 자세)·그림 조각·뒤집기·색
 func test_batch_keeps_sprite_data() -> void:
-	var wind := Kit3D.wind
-	Kit3D.wind = true
 	var parent: Node3D = own(Node3D.new())
 	var hs := _holders(parent)
 	var want: Array = []
 	for h: Node3D in hs:
 		var s: Sprite3D = h.get_meta("sprite")
-		var m := s.material_override as ShaderMaterial
-		want.append([h.transform * s.transform, (s.texture as AtlasTexture).region, s.flip_h, s.modulate,
-			float(m.get_shader_parameter("amp")) if m != null else 0.0])
+		want.append([h.transform * s.transform, (s.texture as AtlasTexture).region, s.flip_h, s.modulate])
 	var plan := Kit3D.batch_plan(hs, 16)
 	assert_eq((plan["done"] as Array).size(), hs.size(), "모두 묶임")
 	var got: Array = []
 	for g: Dictionary in plan["groups"]:
 		var fr: PackedVector4Array = g["tb"]["frames"]
-		var pa: PackedVector4Array = g["tb"]["params"]
 		var last := -INF
 		for it: Array in g["items"]:
 			assert_true(float(it[0]) >= last, "먼 것부터")
 			last = it[0]
 			var f: Vector4 = fr[int(it[2])]
-			got.append([it[1], Rect2(f.x, f.y, f.z, f.w), float(it[3]) > 0.5, it[4], pa[int(it[2])].x])
+			got.append([it[1], Rect2(f.x, f.y, f.z, f.w), float(it[3]) > 0.5, it[4]])
 	assert_eq(got.size(), want.size(), "인스턴스 수")
 	for w: Array in want:
 		var found := false
 		for g: Array in got:
-			if (g[0] as Transform3D).is_equal_approx(w[0]) and g[1] == w[1] and g[2] == w[2] and (g[3] as Color).is_equal_approx(w[3]) and is_equal_approx(g[4], w[4]):
+			if (g[0] as Transform3D).is_equal_approx(w[0]) and g[1] == w[1] and g[2] == w[2] and (g[3] as Color).is_equal_approx(w[3]):
 				found = true
 		assert_true(found, "판 %s 그대로" % str(w[1]))
 	Kit3D.batch(hs, parent, 16)
 	for n: Node in parent.get_children():
 		assert_true(n is MultiMeshInstance3D, "판은 지워지고 묶음만")
-	Kit3D.wind = wind
 
 
 ## 물 반사 짝: 서 있는 판은 본 화면 층 + 거울 층(발 들림을 뺀 자리) 두 벌
@@ -117,3 +111,14 @@ func test_doll_pose_key_changes_on_beat_only() -> void:
 	assert_true(d._pose_key("walk", 1.2 / fps) != a, "다음 박자")
 	var i0: String = d._pose_key("idle", 0.0)
 	assert_eq(d._pose_key("idle", 0.01), i0, "서 있기(step)는 다음 키까지 그대로")
+
+
+## 흔들림을 걷어 낸 뒤에도 나무·덤불(불투명 잘라 내기 판, 재질 없음)은 묶인다 — 깊이를 쓰는 prepass 묶음으로
+func test_batch_plain_tree() -> void:
+	var parent: Node3D = own(Node3D.new())
+	var h: Node3D = Kit3D.make(DungeonKit.open(), "bush", "a")
+	parent.add_child(h)
+	var plan := Kit3D.batch_plan([h], 16)
+	assert_eq((plan["done"] as Array).size(), 1, "덤불 묶임")
+	var sh: Shader = (plan["groups"][0]["tb"]["mat"] as ShaderMaterial).shader
+	assert_true(sh.code.contains("depth_prepass_alpha"), "불투명 부분 깊이(외곽선)")

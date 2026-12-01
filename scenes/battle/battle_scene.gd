@@ -645,8 +645,6 @@ func _setup_pixel() -> void:
 	# 도트 화면이면 키트 그림도 도트 변환본(assets/pixel_kit — tools/pixelize_kit.py), --pixel_art=0이면 원본 그대로
 	DungeonKit.art_dir = PIXEL_KIT_DIR if pixel.scale_px > 0 and args.get("pixel_art", "1") != "0" else ""
 	MapView.art_dots = 32.0 if DungeonKit.art_dir != "" else 0.0
-	# 바람(풀·나무 흔들림): 도트 화면 기본, --wind=0이면 끔
-	MapView.Kit3D.wind = pixel.scale_px > 0 and args.get("wind", "1") != "0"
 	# 캐릭터 도트 그림(컷아웃 뼈대를 도트 해상도로, 3단 음영): 도트 화면 기본, --pixel_chars=0이면 매끈한 그림
 	preload("res://scenes/battle/cutout_rig.gd").pixel = pixel.scale_px > 0 and args.get("pixel_chars", "1") != "0"
 	# 간이 3D 인형(위에서 본 입체 캐릭터, doll_rig.gd): 도트 캐릭터 기본, --doll=0이면 옛 컷아웃 평면 그림

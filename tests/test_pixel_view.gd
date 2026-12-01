@@ -107,45 +107,22 @@ func test_surround_fade() -> void:
 						assert_true(kit.variants(String(row[0])).has(v), "%s.%s" % [row[0], v])
 
 
-## 바람: 흔들 그림이 키트에 있고, 켜면 흔들림 재질이 붙고 꺼져 있으면 안 붙는다.
-func test_wind_sway() -> void:
+## 바람 흔들림은 걷어 냈다(2026-12-01): 나무·덤불·풀 판에 흔들림 재질이 붙지 않는다(도트 그림이어도).
+func test_no_wind_sway() -> void:
 	var Kit3D := preload("res://scenes/kit/kit3d.gd")
 	var DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
-	var kit: RefCounted = DungeonKit.open()
-	var dk: RefCounted = DungeonKit.open(preload("res://scenes/battle/map_view.gd").DECOR_KIT)
-	for id: String in Kit3D.SWAY:
-		assert_true(kit.has(id) or dk.has(id), "흔들 그림 %s" % id)
-	var before := Kit3D.wind
-	Kit3D.wind = true
-	var n: Node3D = Kit3D.make(kit, "bush", "a")
-	var sp: Variant = n.get_meta("sprite", null)
-	assert_true(sp is Sprite3D and (sp as Sprite3D).material_override is ShaderMaterial, "흔들림 재질")
-	n.free()
-	# 구운 잎: 도트 변환 그림이면 덤불·나무는 조각 자리와 잎 바람 정보(<시트>_leaf.png)를 받는다
 	var DK: Variant = DungeonKit
 	var old_dir: String = DK.art_dir
-	DK.art_dir = "res://assets/pixel_kit"
-	var pkit: RefCounted = DungeonKit.open()
-	var n3: Node3D = Kit3D.make(pkit, "bush", "a")
-	var mat := (n3.get_meta("sprite") as Sprite3D).material_override as ShaderMaterial
-	assert_eq(float(mat.get_shader_parameter("leaf")), 4.0, "구운 잎 켜짐")
-	assert_true(mat.get_shader_parameter("leaf_data") is Texture2D, "잎 바람 정보")
-	var fr: Vector4 = mat.get_shader_parameter("frame_rect")
-	assert_true(fr.z > 1.0 and fr.w > 1.0, "조각 크기")
-	n3.free()
+	for dir: String in ["", "res://assets/pixel_kit"]:
+		DK.art_dir = dir
+		var kit: RefCounted = DungeonKit.open()
+		for id: String in ["bush", "tree_broadleaf", "tree_pine"]:
+			var n: Node3D = Kit3D.make(kit, id, "a")
+			var sp: Variant = n.get_meta("sprite", null)
+			assert_true(sp is Sprite3D and (sp as Sprite3D).material_override == null, "%s 흔들림 없음(%s)" % [id, dir])
+			n.free()
 	DK.art_dir = old_dir
-	# 원본 키트(잎 바람 정보 없음)면 판만 흔든다
-	var n4: Node3D = Kit3D.make(kit, "bush", "a")
-	var m4 := (n4.get_meta("sprite") as Sprite3D).material_override as ShaderMaterial
-	if DK.art_dir == "":
-		assert_eq(float(m4.get_shader_parameter("leaf")), 0.0, "원본 그림은 구운 잎 없음")
-	n4.free()
-	Kit3D.wind = false
-	var n2: Node3D = Kit3D.make(kit, "bush", "a")
-	var sp2: Variant = n2.get_meta("sprite", null)
-	assert_true(sp2 is Sprite3D and (sp2 as Sprite3D).material_override == null, "바람 끄면 없음")
-	n2.free()
-	Kit3D.wind = before
+	assert_false(ResourceLoader.exists("res://scenes/kit/sway.gdshader"), "흔들림 셰이더 없음")
 
 
 ## 폐허 벽: 높이 배율은 0.3~1(무너진 홈 포함), 칸마다 같은 값(매번 같은 모양), 윗면 그림이 있다.
@@ -305,23 +282,8 @@ func test_water_reflection() -> void:
 	assert_true(sh.code.contains("refl_mat") and sh.code.contains("shadow_tex") and sh.code.contains("glow_tex"), "물 셰이더 층: 반사·그림자·빛")
 
 
-## 잎 방식: 나무·덤불 = 구운 잎(4, 단풍·눈 덮임도), 죽은·헐벗은 나무는 원래 그림, 풀 = 3
-func test_leaf_modes() -> void:
-	var Kit3D := preload("res://scenes/kit/kit3d.gd")
-	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "a"), 4.0)
-	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "autumn"), 4.0)
-	assert_eq(Kit3D.leaf_mode("tree_broadleaf", "bare"), 0.0, "헐벗은 나무는 잎 없음")
-	assert_eq(Kit3D.leaf_mode("tree_pine", "a"), 4.0)
-	assert_eq(Kit3D.leaf_mode("tree_pine", "snowy"), 4.0, "눈 덮인 소나무도 구운 잎")
-	assert_eq(Kit3D.leaf_mode("tree_pine", "dead"), 0.0)
-	assert_eq(Kit3D.leaf_mode("bush", "dry"), 4.0)
-	assert_eq(Kit3D.leaf_mode("grass_tall", "a"), 3.0, "풀은 줄마다 흔들림")
-	assert_eq(Kit3D.leaf_mode("tuft", "a"), 3.0)
-	assert_eq(Kit3D.leaf_mode("boulder_mossy", "a"), 0.0)
-
-
-## 빛을 내는 물건: 불꽃 살리고 몸통 누르는 재질(깊이 안 씀 — 외곽선 없음), 뒤집힌 잎 판은 빛 방향을 되돌린다.
-func test_glow_prop_and_leaf_flip() -> void:
+## 빛을 내는 물건: 불꽃 살리고 몸통 누르는 재질(깊이 안 씀 — 외곽선 없음).
+func test_glow_prop() -> void:
 	var Kit3D := preload("res://scenes/kit/kit3d.gd")
 	var DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 	var kit: RefCounted = DungeonKit.open()
@@ -331,17 +293,6 @@ func test_glow_prop_and_leaf_flip() -> void:
 	var sh: Shader = ((sp as SpriteBase3D).material_override as ShaderMaterial).shader
 	assert_true(sh.code.contains("depth_draw_never"), "깊이 안 씀")
 	n.free()
-	var before := Kit3D.wind
-	Kit3D.wind = true
-	var DK: Variant = DungeonKit
-	var old_dir: String = DK.art_dir
-	DK.art_dir = "res://assets/pixel_kit"
-	var a: Node3D = Kit3D.make(DungeonKit.open(), "bush", "a", {"flip": true})
-	var m: ShaderMaterial = (a.get_meta("sprite") as Sprite3D).material_override
-	assert_true(bool(m.get_shader_parameter("flip_x")), "뒤집힌 덤불은 바람 방향 되돌림")
-	a.free()
-	DK.art_dir = old_dir
-	Kit3D.wind = before
 
 
 ## 도트 효과: 굽기 목록의 효과가 다 구워져 있고, 모든 주문이 고르는 효과가 실제로 있다(없으면 화면에 아무것도 안 뜬다).

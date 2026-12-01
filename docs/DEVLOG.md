@@ -3,6 +3,16 @@
 > 작업이 끝날 때마다 맨 위에 한 덩이씩 더한다: 무엇을 했나 · 왜(결정과 이유) · 확인한 것 · 남은 것. 자세한 변경은 커밋 메시지.
 > 규칙 결정은 [rules/changes.md](rules/changes.md), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-12-01
+
+### 바람 흔들림 걷어 냄(잎·풀·덤불)
+- 무엇: 나무 잎·풀·덤불 바람 흔들림을 통째로 지움 — scenes/kit/sway.gdshader, Kit3D SWAY·LEAFY·BLADE·leaf_mode·leaf_data·_add_sway·wind, battle_scene `--wind`,
+  잎 바람 정보 assets/pixel_kit/flora_leaf.png(pixelize_kit.py도 더는 굽지 않음). 작은 장식 묶음(Kit3D.batch)은 새 기본 판 셰이더 scenes/kit/prop.gdshader로,
+  재질 없는 불투명 판(나무·덤불·긴 풀)도 prepass 묶음으로 묶인다(전에는 흔들림 재질 덕에 묶였다 — 성능 그대로).
+- 왜: 사용자 "잎·풀·덤불 흔들림 전부 제거, 아예 다시 해야 할 듯".
+- 확인: 테스트 728개 통과(test_no_wind_sway·test_batch_plain_tree 새로, 잎 방식·바람 테스트는 지움).
+- 남은 것: 새 바람 방식(ROADMAP 0-s). 구운 잎 그림(잎 다시 찍기)과 수관 그늘의 흐르는 빛 점은 그대로 둠. 옛 풀 셰이더가 하던 풀 바깥 1도트 어둡게도 같이 빠짐.
+
 ## 2026-11-30
 
 ### 규칙 전체 감사 → BG3 맞춤
