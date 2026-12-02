@@ -805,7 +805,18 @@ func pose(name: String, t: float) -> void:
 		j["weapon_r"].rotation = Vector3(deg_to_rad(105.0), 0, deg_to_rad(10.0))  # 팔 각(-105°)을 되돌려 곧추섬
 	# 두손 무기: 왼손이 무기 자루(grip2)를 쥐게 왼팔을 맞춘다(서 있기·걷기·근접 공격)
 	if two and (name in ["idle", "walk"] or name.begins_with("attack_")) and name != "attack_ranged":
-		_ik_arm("l", j["weapon_r"].global_transform * Vector3(j["weapon_r"].get_meta("grip2")))
+		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
+
+
+## 인형 안 변환(가장 위 Node3D 조상까지 곱함) — 트리에 붙기 전에도 쓸 수 있다(global_transform은 트리 밖이면 오류).
+## 트리 안에서는 global_transform과 같다(인형 위는 SubViewport라 그 위로 3D 변환이 없다).
+static func _rel(n: Node3D) -> Transform3D:
+	var t := n.transform
+	var p := n.get_parent()
+	while p is Node3D:
+		t = (p as Node3D).transform * t
+		p = p.get_parent()
+	return t
 
 
 ## 두 마디 팔 맞추기(IK): 어깨 → 팔꿈치 → 손이 target(세계 좌표)에 닿게 어깨·팔꿈치를 돌린다. 팔꿈치는 바깥·아래·뒤로 굽는다.
@@ -816,7 +827,7 @@ func _ik_arm(sd: String, target: Vector3) -> void:
 	var parent: Node3D = sh_n.get_parent()
 	var a := absf(el_n.position.y)
 	var b := absf(hd_n.position.y) + 0.6
-	var inv := parent.global_transform.affine_inverse()
+	var inv := _rel(parent).affine_inverse()
 	var tl: Vector3 = inv * target  # 어깨 부모(몸통) 좌표
 	var to := tl - sh_n.position
 	var dist := clampf(to.length(), absf(a - b) + 0.01, a + b - 0.01)

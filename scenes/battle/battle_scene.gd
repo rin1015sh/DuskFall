@@ -1259,7 +1259,7 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 			out["reaction_cells"] = p["reactions"].map(func(r: Dictionary) -> Vector2i: return r["cell"])
 			var names := {}
 			for r: Dictionary in p["reactions"]:
-				names[r["reaction"]] = true
+				names[_reaction_label(r)] = true
 			lines.append(UiText.t("reaction_preview") % ", ".join(names.keys()))
 	else:
 		return {}
@@ -2113,8 +2113,8 @@ func _build_ui() -> void:
 	log_box.anchor_right = 1.0
 	log_box.offset_left = -330
 	log_box.offset_right = -10
-	log_box.offset_top = 210
-	log_box.offset_bottom = 420
+	log_box.offset_top = 242  # 미니맵 아래 보기 버튼(202~234) 밑에서 — 버튼을 가리지 않게
+	log_box.offset_bottom = 452
 	log_box.scroll_following = true
 	log_box.add_theme_font_size_override("normal_font_size", 12)
 	log_box.add_theme_color_override("default_color", S.TEXT_DIM)
@@ -2264,7 +2264,7 @@ func _refresh() -> void:
 		ch.queue_free()
 	for c: Node in party:
 		party_box.add_child(_party_card(c))
-	log_box.visible = log_forced or not exploring
+	log_box.visible = log_forced or (not exploring and log_box.get_parsed_text().strip_edges() != "")  # 빈 기록 창은 숨긴다
 	for m: Node in world.get("summons", []):
 		if is_instance_valid(m) and not views.has(m) and world["grid"].creatures().has(m):
 			var mv: Node3D = ActorView.new()
@@ -2566,4 +2566,30 @@ func _update_log() -> void:
 		var e: Dictionary = lines[i]
 		if e["kind"] == "text":
 			log_box.append_text(e["text"] + "\n")
+			if not exploring:
+				log_box.visible = true  # 첫 기록이 생기면 보인다(빈 창은 숨김)
 	_log_seen = lines.size()
+
+
+## 칸 반응 미리보기 글(데이터 id 대신): "<지금 칸> → <바뀐 뒤>" — 표면·구름 이름은 surfaces.json, 재질 반응은 '가연성 바닥'.
+func _reaction_label(r: Dictionary) -> String:
+	var res: Dictionary = r.get("result", {})
+	var sid: String = world["grid"].surface_id(r["cell"])
+	var before := _surface_name(sid) if sid != "" else UiText.t("flammable_ground")
+	var after := ""
+	if res.has("replace_surface"):
+		after = _surface_name(str(res["replace_surface"]))
+	elif res.has("create_surface"):
+		after = _surface_name(str(res["create_surface"]))
+	elif res.has("create_cloud"):
+		after = _surface_name(str(res["create_cloud"]))
+	elif res.get("remove_surface", false):
+		after = UiText.t("surface_gone")
+	else:
+		after = UiText.t("surface_unchanged")
+	return "%s → %s" % [before, after]
+
+
+func _surface_name(id: String) -> String:
+	var e := RulesDB.get_entry("surface", id)
+	return UiText.name_of(e["name"]) if e.has("name") else id
