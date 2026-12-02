@@ -46,7 +46,7 @@ func test_wild_shape_attack_and_revert() -> void:
 	d.reset_turn()
 	Dice.force([18, 4])
 	var res: Dictionary = Combat.attack(w, d, foe)
-	assert_eq(res.get("attack", {}).get("name", ""), "Bite", "늑대 물기")
+	assert_eq(res.get("attack", {}).get("name", ""), "물기", "늑대 물기")
 	d.reset_turn()
 	assert_true(Features.use(w, d, "revert_wild_shape")["ok"])
 	assert_eq(int(d.abilities["str"]), 8, "원래 근력")

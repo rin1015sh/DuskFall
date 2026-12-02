@@ -13,6 +13,9 @@ extends RefCounted
 ## (예: on_after_attack_roll에서 res["ac_bonus"] += 5 = Shield).
 
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
+## 굴림 로그용 피해 종류 이름(엔진 로그는 한국어 — 화면 글은 UiText.damage_name)
+const DAMAGE_KO := {"acid": "산", "bludgeoning": "타격", "cold": "냉기", "fire": "화염", "force": "역장", "lightning": "번개",
+	"necrotic": "사령", "piercing": "관통", "poison": "독", "psychic": "정신", "radiant": "광휘", "slashing": "참격", "thunder": "천둥"}
 const Features := preload("res://scripts/rules/features.gd")
 const Auras := preload("res://scripts/rules/auras.gd")
 
@@ -1223,7 +1226,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 				heal(gsrc, gslot * (3 if str(gsp.get("school", "")) == "necromancy" else 2), "grim_harvest")  # 섬뜩한 수확(사령학파)
 	var parts_text: PackedStringArray = []
 	for t: String in out["by_type"].keys():
-		parts_text.append("%s %d" % [t, out["by_type"][t]])
+		parts_text.append("%s %d" % [DAMAGE_KO.get(t, t), out["by_type"][t]])
 	Dice.log_text("%s 피해 %d (%s) → HP %d/%d%s" % [target.label(), total, ", ".join(parts_text), target.hp,
 		target.hp_max, " (임시 HP %d 흡수)" % absorbed if absorbed > 0 else ""])
 	if total > 0 and target.has_condition("raging"):

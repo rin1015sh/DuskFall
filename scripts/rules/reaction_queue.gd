@@ -109,7 +109,7 @@ static func _spend_reaction(c: Node, spell_id: String) -> void:
 
 
 static func _spell_name(spell_id: String) -> String:
-	return str(RulesDB.get_entry("spell", spell_id).get("name", {}).get("en", spell_id))
+	return str(RulesDB.get_entry("spell", spell_id).get("name", {}).get("ko", spell_id))
 
 
 ## 기능 requires_meta {키: 값}(우주의 징조: omen weal/woe)가 맞는지.
@@ -340,7 +340,7 @@ func miss_bonus(res: Dictionary) -> void:
 			o.turn["reaction"] = int(o.turn.get("reaction", 1)) - 1
 			if rid != "":
 				o.spend_resource(rid)
-			var got: int = add if die == "" else int(Dice.roll(die, str(f.get("name", {}).get("en", fid)))["total"])
+			var got: int = add if die == "" else int(Dice.roll(die, str(f.get("name", {}).get("ko", fid)))["total"])
 			res["total"] += got
 			res["hit"] = res["total"] >= res["ac"] + res["ac_bonus"]
 			Dice.log_text("%s %s: %s의 공격 +%d" % [o.label(), str(f.get("name", {}).get("ko", fid)), attacker.label(), got])):
@@ -467,7 +467,7 @@ func _enemy_hit_reactions(res: Dictionary) -> void:
 				if res_id != "":
 					o.spend_resource(res_id)
 				o.turn["reaction"] = int(o.turn.get("reaction", 1)) - 1
-				var n: int = Dice.roll(die, str(f.get("name", {}).get("en", fid)))["total"]
+				var n: int = Dice.roll(die, str(f.get("name", {}).get("ko", fid)))["total"]
 				res["total"] -= n
 				res["hit"] = res["total"] >= res["ac"] + res["ac_bonus"]
 				Dice.log_text("%s %s: 명중 굴림 −%d" % [o.label(), str(f.get("name", {}).get("ko", fid)), n]), would_miss):

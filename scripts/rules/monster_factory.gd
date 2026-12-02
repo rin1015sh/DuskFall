@@ -87,7 +87,7 @@ static func to_attack(a: Dictionary, use: String = "") -> Dictionary:
 	if kind == "both":
 		kind = use if use != "" else "melee"
 	var rng: Variant = a.get("range_tiles", [a.get("reach_tiles", 1), a.get("reach_tiles", 1)])
-	return {"name": a["name"]["en"], "bonus": int(a["bonus"]), "kind": kind, "weapon": true, "monster_action": a["id"],
+	return {"name": str(a["name"].get("ko", a["name"]["en"])), "bonus": int(a["bonus"]), "kind": kind, "weapon": true, "monster_action": a["id"],
 		"damage": a["damage"].duplicate(true), "extra_if_advantage": a.get("extra_if_advantage", []).duplicate(true),
 		"properties": ["reach"] if int(a.get("reach_tiles", 1)) >= 2 else [],
 		"reach_tiles": int(a.get("reach_tiles", 1)),
