@@ -2,6 +2,7 @@ extends "res://tests/test_case.gd"
 ## 행동 경제와 공통 행동(룰북 3단계 '턴 자원', '행동 목록', 근접 위협).
 
 const Combat := preload("res://scripts/rules/combat.gd")
+const Actions := preload("res://scripts/rules/actions.gd")
 
 
 func _fighter(values: Dictionary = {}) -> Node:
@@ -211,3 +212,36 @@ func test_stand_up_costs_half_speed() -> void:
 	assert_true(Combat.stand_up(f)["ok"])
 	assert_eq(f.turn["movement"], 3, "속도 6의 절반")
 	assert_false(f.has_condition("prone"))
+
+
+## 도약은 벽 너머로 못 뛴다(날아가는 길이 벽에 막힘) — 판단은 전투·미리보기·탐험이 같은 Combat.jump_problem(2026-12-01)
+func test_jump_blocked_by_wall() -> void:
+	var w := make_world(["..#.."])
+	var f := _fighter()
+	w["grid"].place(f, Vector2i(0, 0))
+	assert_eq(Combat.jump_problem(w["grid"], f, Vector2i(4, 0)), "벽에 막혔다")
+	var r := Combat.jump(w, f, Vector2i(4, 0))
+	assert_false(r["ok"])
+	assert_eq(f.turn["bonus"], 1, "실패하면 비용을 쓰지 않는다")
+	var p := Actions.preview(w, f, "jump", Vector2i(4, 0))
+	assert_false(p["valid"], "미리보기도 막힘")
+	var p2 := Actions.preview(w, f, "jump", Vector2i(1, 0))
+	assert_true(p2["valid"] and int(p2.get("jump", 0)) == 1, "도약 마디 표시")
+
+
+## 도약 뒤에도 남은 이동력으로 걷고 행동할 수 있다(BG3: 보너스 행동 + 이동 3m만 쓴다)
+func test_jump_then_move_and_attack() -> void:
+	var w := make_world(["........"])
+	var f := _fighter()
+	var g := _goblin()
+	w["grid"].place(f, Vector2i(0, 0))
+	w["grid"].place(g, Vector2i(7, 0))
+	f.reset_turn()
+	var mv0 := int(f.turn["movement"])
+	assert_true(Combat.jump(w, f, Vector2i(3, 0))["ok"])
+	assert_eq(int(f.turn["movement"]), mv0 - Combat.JUMP_MOVE_COST)
+	assert_true(Combat.move(w, f, Vector2i(6, 0)).get("ok", false), "남은 이동력으로 걷기")
+	assert_eq(w["grid"].cell_of(f), Vector2i(6, 0))
+	assert_eq(int(f.turn["action"]), 1, "행동은 그대로")
+	Combat.attack(w, f, g)
+	assert_eq(int(f.turn["action"]), 0, "공격 가능")

@@ -29,8 +29,8 @@ LIFT_BAND = (0.20, 0.46)  # Oklab L = 0.20 + (L / 0.4)^0.8 × 0.46 — 검은 �
 # 어두운 침엽수: 쿠와하라는 그대로, 밝기만 조금
 TREE_LIFT = {"tree_pine": 1.3}
 # 나무·덤불 잎(2026-11-30, ART_DIRECTION 4절 — 잎 샘플 C): 원본의 큰 명암 덩어리는 그대로 두고 수관 안을 작은 잎(3~5도트, 2톤)으로
-# 다시 찍는다(잎마다 무작위 명암 흔들기 없음 — 수세미 원인). 줄기·그림자는 보통 변환. 잎마다 바람 정보를 <시트>_leaf.png에 같이 굽는다
-# (sway.gdshader leaf 4 — 돌풍 물결이 지나가며 잎이 1도트 밀리고 뒤집혀 밝아짐).
+# 다시 찍는다(잎마다 무작위 명암 흔들기 없음 — 수세미 원인). 줄기·그림자는 보통 변환.
+# (잎 바람 정보 <시트>_leaf.png는 2026-12-01 바람 흔들림을 걷어 내며 같이 뺐다)
 LEAF_C = {"tree_broadleaf": "broad", "tree_thorn": "broad", "tree_giant": "broad", "bush": "broad", "tree_pine": "needle"}
 LEAF_C_SKIP = ("dead", "bare")  # 잎이 없는 변형(여러 장 움직이는 변형도 건너뜀 — frame_modes)
 LEAF_C_LIFT = {"tree_pine": 1.25}
@@ -309,8 +309,7 @@ def _blur(a, r):
 
 
 def leaf_c(img, kind, cls, lift, seed):
-    # img: 원본 조각 float RGBA(0~1). 돌려줌: (잎 칸 bool, 잎 색 rgb, 바람 정보 uint8 RGBA) 모두 반 크기.
-    # 바람 정보: R = 잎 박자(1~255, 0 = 없음), G = 잎 기준점까지 (dx+8) + (dy+8)×16 도트, B = 255 뒤집히는 잎·200 잎·100 잎 밑 수관·0 없음
+    # img: 원본 조각 float RGBA(0~1). 돌려줌: (잎 칸 bool, 잎 색 rgb) 모두 반 크기.
     h, w, _ = img.shape
     H2, W2 = h // 2, w // 2
     blk = img[: H2 * 2, : W2 * 2].reshape(H2, 2, W2, 2, 4)
@@ -373,9 +372,6 @@ def leaf_c(img, kind, cls, lift, seed):
     mass_v = blur * 0.55 + leaf_l * 0.45 + mass * (10 / 255)
     mass_lv = np.clip(np.searchsorted(qs, mass_v), 0, NR - 1)
     out_lv = np.where(leaf, np.maximum(0, mass_lv - 2), -1)
-    data = np.zeros((H2, W2, 4), np.uint8)
-    data[..., 3] = 255
-    data[leaf, 2] = 100
     top_y, bot_y = ys[leaf].min(), ys[leaf].max()
     r2 = np.random.default_rng(seed)
     shapes = LEAVES_NEEDLE if kind == "needle" else LEAVES_BROAD
@@ -390,7 +386,7 @@ def leaf_c(img, kind, cls, lift, seed):
                 cand.append((y, x, int(r2.integers(0, len(shapes))), fl, int(r2.integers(1, 256))))
     cand.sort(key=lambda c: c[0])  # 아래 잎이 앞
     near_leaf = leaf | np.roll(leaf, -1, 0) | np.roll(leaf, 1, 1)
-    for (y, x, sh, fl, ph) in cand:
+    for (y, x, sh, fl, _ph) in cand:
         lv = mass_lv[y, x]
         for py, row in enumerate(shapes[sh]):
             rr = row[::-1] if fl else row
@@ -402,9 +398,6 @@ def leaf_c(img, kind, cls, lift, seed):
                     continue
                 c = lv + (1 if ch == "2" else -1 if ch == "3" else 0)
                 out_lv[yy, xx] = int(np.clip(c, 0, NR - 1))
-                data[yy, xx, 0] = ph
-                data[yy, xx, 1] = (int(np.clip(x - xx, -8, 7)) + 8) + (int(np.clip(y - yy, -8, 7)) + 8) * 16
-                data[yy, xx, 2] = 255 if lv >= 2 else 200
     # 바깥 오른쪽·아래 테는 한 단 어둡게(제 색 외곽선)
     m = out_lv >= 0
     edge = m & (~np.roll(m, -1, 1) | ~np.roll(m, -1, 0))
@@ -416,8 +409,7 @@ def leaf_c(img, kind, cls, lift, seed):
     m = out_lv >= 0
     out_rgb = ramp_rgb[np.clip(out_lv, 0, NR - 1)]
     out_rgb = np.where((acc & m)[..., None], acc_rgb, out_rgb)
-    data[acc & m, 2] = np.minimum(data[acc & m, 2], 200)  # 열매는 뒤집혀 밝아지지 않는다
-    return m, out_rgb, data
+    return m, out_rgb
 
 
 def convert(kit, name):
@@ -429,7 +421,6 @@ def convert(kit, name):
     small = []
     modes = frame_modes(kit, name)
     leafs = leaf_frames(kit, name)
-    data_out = np.zeros((H, W, 4), np.uint8) if leafs else None
     for (x, y, w, h) in frames_of(kit, name):
         x2, y2 = min(x + w, W), min(y + h, H)
         if x2 - x < 2 or y2 - y < 2:
@@ -456,7 +447,7 @@ def convert(kit, name):
         rgba = np.concatenate([rgb, alpha[..., None]], -1)
         lc = leaf_c(S[y:y + h, x:x + w], *leafs[(x, y, w, h)], seed=w * 7919 + h) if (x, y, w, h) in leafs else None
         if lc is not None:
-            lm, lrgb, ldat = lc
+            lm, lrgb = lc
             hh, ww = min(lm.shape[0], rgba.shape[0]), min(lm.shape[1], rgba.shape[1])
             lm = lm[:hh, :ww]
             rgba[:hh, :ww][lm] = np.concatenate([lrgb[:hh, :ww][lm], np.ones((lm.sum(), 1))], -1)
@@ -474,9 +465,6 @@ def convert(kit, name):
                     pal_l = np.unique(lrgb[:hh, :ww][lm], axis=0)
                     pl = pal_l @ np.array([0.3, 0.59, 0.11])
                     sub[gray, :3] = pal_l[np.abs(lum[gray][:, None] - pl[None]).argmin(1)]
-            dbig = ldat[:hh, :ww].repeat(2, 0).repeat(2, 1)
-            dh, dw = min(dbig.shape[0], h), min(dbig.shape[1], w)
-            data_out[y:y + dh, x:x + dw] = dbig[:dh, :dw]
         big = rgba.repeat(2, 0).repeat(2, 1)
         bh, bw = min(big.shape[0], h), min(big.shape[1], w)
         out[y:y + bh, x:x + bw] = big[:bh, :bw]
@@ -493,15 +481,6 @@ def convert(kit, name):
         with open(imp, "w") as fh:
             fh.write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=false\n')
     print(name, len(small), "frames ->", os.path.relpath(dst, ROOT))
-    if data_out is not None:
-        dd = os.path.join(DST, name + "_leaf.png")
-        Image.fromarray(data_out, "RGBA").save(dd)
-        if not os.path.exists(dd + ".import"):
-            with open(dd + ".import", "w") as fh:
-                fh.write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=false\n'
-                         'process/fix_alpha_border=false\ndetect_3d/compress_to=0\n')
-        print(name, len(leafs), "leaf frames ->", os.path.relpath(dd, ROOT))
-
 
 def main():
     kit = json.load(open(os.path.join(SRC, "kit.json")))

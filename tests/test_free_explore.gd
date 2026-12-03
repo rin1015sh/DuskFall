@@ -193,3 +193,21 @@ func test_teleport_drops_old_position() -> void:
 	_run(ex, 0.1)
 	assert_false(ex.is_walking(p), "걷기를 그만둔다")
 	assert_eq(ex.pos_of(p), Vector2(9.5, 0.5))
+
+
+## 걷던 중 도약하면 옛 길을 이어 걷지 않고 착지 칸에 선다(연속 위치도 착지 칸 — 2026-12-01)
+func test_jump_while_walking_stops_old_walk() -> void:
+	var w := make_world(["..........", ".........."])
+	var g: Node = w["grid"]
+	var p := _pc()
+	g.place(p, Vector2i(0, 0))
+	var ex := _ex(w, [p])
+	assert_true(ex.walk_to(p, Vector2i(9, 0)))
+	_run(ex, 0.3)
+	var at: Vector2i = g.cell_of(p)
+	var land := at + Vector2i(0, 1) + Vector2i(1, 0)
+	assert_true(ex.jump(p, land), "도약")
+	assert_false(ex.is_walking(p), "옛 걷기 멈춤")
+	assert_eq(ex.pos_of(p), ex.center_of(p, land), "연속 위치 = 착지 칸")
+	_run(ex, 1.0)
+	assert_eq(g.cell_of(p), land, "그 자리에 그대로")

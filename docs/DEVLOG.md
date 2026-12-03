@@ -26,6 +26,25 @@
 - 확인: 다시 찍은 캡처(화염구 미리보기 "칸 반응: 물 → 증기", 전투 기록 창 위치), 실행 로그의 is_inside_tree 오류 4~6건 → 0건, 테스트 728개 통과.
 - 이어서: 전투 기록의 무기·몬스터 행동·반응 주문 이름을 한국어(name.ko)로, 피해 종류도 한국어(resolver.DAMAGE_KO) — "단궁", "관통 3". 테스트 728개 통과.
 
+## 2026-12-01
+
+### 경로 흰 선, 도약 BG3식 검토
+- 무엇: ① 이동·도약·밀치기 경로를 칸 칠하기 대신 흰 선으로(battle_scene Highlights._path_line — 걷는 길은 실제 걷기와 같은 둥근 곡선, 도약은 점선 호, 그늘 테), 도착 칸만 칸으로.
+  미리보기에 path_from(밀치기 = 대상에서 시작)·jump(앞 몇 마디가 도약) 키. 탐험 자동 도약 미리보기는 착지 뒤 걷는 길까지(_walk_after).
+  ② 도약: 착지 검사를 Combat.jump_problem 하나로(전투·단축 막대 미리보기·탐험 같음) — 벽 너머 도약 금지 새로. 탐험 도약은 걷던 길을 멈추고 연속 위치를 착지 칸으로
+  (전에는 옛 길을 이어 걸어 엉뚱한 칸으로 되돌아감), 화면은 순간이동·미끄러짐 대신 0.42초 호를 그리며 날아감(actor_view _hop — 탐험·전투 모두, 전투는 hop_next로 밀려남과 구별). 도약 설명 글을 BG3 공식(4.5m + 근력)·3m 비용으로.
+- 왜: 사용자 "경로를 흰 선으로, 도착 지점만 칸" · "도약하면 행동·이동이 제대로 안 된다, BG3식으로". bg3.wiki Jump: 보너스 행동 + 3m 고정(지금 2칸과 같음).
+- 확인: 테스트 731개 통과(test_jump_blocked_by_wall·test_jump_then_move_and_attack·test_jump_while_walking_stops_old_walk 새로). fallen_watch 전투 캡처로 선·호·도착 칸 확인.
+- 남은 것: BG3 도약의 기회 공격 여부는 위키에서 확인 못 함(지금 유발 안 함).
+
+### 바람 흔들림 걷어 냄(잎·풀·덤불)
+- 무엇: 나무 잎·풀·덤불 바람 흔들림을 통째로 지움 — scenes/kit/sway.gdshader, Kit3D SWAY·LEAFY·BLADE·leaf_mode·leaf_data·_add_sway·wind, battle_scene `--wind`,
+  잎 바람 정보 assets/pixel_kit/flora_leaf.png(pixelize_kit.py도 더는 굽지 않음). 작은 장식 묶음(Kit3D.batch)은 새 기본 판 셰이더 scenes/kit/prop.gdshader로,
+  재질 없는 불투명 판(나무·덤불·긴 풀)도 prepass 묶음으로 묶인다(전에는 흔들림 재질 덕에 묶였다 — 성능 그대로).
+- 왜: 사용자 "잎·풀·덤불 흔들림 전부 제거, 아예 다시 해야 할 듯".
+- 확인: 테스트 728개 통과(test_no_wind_sway·test_batch_plain_tree 새로, 잎 방식·바람 테스트는 지움).
+- 남은 것: 새 바람 방식(ROADMAP 0-s). 구운 잎 그림(잎 다시 찍기)과 수관 그늘의 흐르는 빛 점은 그대로 둠. 옛 풀 셰이더가 하던 풀 바깥 1도트 어둡게도 같이 빠짐.
+
 ## 2026-11-30
 
 ### 규칙 전체 감사 → BG3 맞춤

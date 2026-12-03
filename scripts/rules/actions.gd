@@ -186,7 +186,7 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 			if not c.has_condition("prone"):
 				return "넘어지지 않았다"
 		"jump":
-			if not explore and int(c.turn.get("movement", 0)) < 2:
+			if not explore and int(c.turn.get("movement", 0)) < Combat.JUMP_MOVE_COST:
 				return "이동력이 모자란다"
 		"dip":
 			if _dip_kind(world, c) == "":
@@ -293,7 +293,7 @@ static func friendly_fire_warning(c: Node, t: Node) -> String:
 	return "아군을 공격한다"
 
 
-## 대상 칸에 대한 미리보기: {"valid", "lines": [..], "path", "area", "warning"(아군·중립)}
+## 대상 칸에 대한 미리보기: {"valid", "lines": [..], "path", "path_from"(경로 시작 — 없으면 행동하는 생물), "jump"(앞 몇 마디가 도약), "area", "warning"(아군·중립)}
 static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, explore: bool = false) -> Dictionary:
 	var grid: Node = world["grid"]
 	var d := def_of(key)
@@ -346,11 +346,13 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 				out["lines"].append("급소 공격 +%dd6(조건이 맞으면)" % sneak_dice(c))
 		"jump":
 			var reach := Combat.jump_distance(c)
-			var ok: bool = grid.distance(grid.cell_of(c), cell) <= reach and not grid.blocks_movement(cell) \
-				and grid.creature_at(cell) == null and grid.height(cell) - grid.height(grid.cell_of(c)) <= 1
-			out["valid"] = ok
+			var jwhy := Combat.jump_problem(grid, c, cell)
+			out["valid"] = jwhy == ""
 			out["path"] = [cell]
+			out["jump"] = 1  # 경로 첫 마디가 도약(화면이 호로 그린다)
 			out["lines"].append("도약 %d칸까지" % reach)
+			if jwhy != "":
+				out["lines"].append(jwhy)
 			var drop: int = grid.height(grid.cell_of(c)) - grid.height(cell)
 			if drop >= 2:
 				out["lines"].append("낙하 %d단계" % drop)
@@ -361,6 +363,7 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 			if not p["valid"]:
 				return {"valid": false, "lines": [p.get("reason", "")]}
 			out["path"] = p["path"]
+			out["path_from"] = grid.cell_of(t)  # 밀리는 대상에서 시작
 			out["lines"].append("성공 %d%% · %d칸" % [roundi(p["chance"] * 100), p["distance"]])
 			if p["fall_levels"] > 0:
 				out["lines"].append("낙하 %d단계" % p["fall_levels"])

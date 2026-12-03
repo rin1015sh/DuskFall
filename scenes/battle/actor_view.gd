@@ -331,8 +331,12 @@ func sync() -> void:
 	if cell != _cell and _free_target() != null:
 		# 자유 탐험: 칸만 기억하고 그림은 _process가 연속 위치를 따른다(한 번에 2칸 넘게면 점프 동작)
 		var dj := cell - _cell
-		if _cell.x >= 0 and maxi(absi(dj.x), absi(dj.y)) >= 2 and maxi(absi(dj.x), absi(dj.y)) <= 6 and _rig != null and _rig.anim in ["idle", "walk"]:
-			play_motion("jump")
+		if _cell.x >= 0 and maxi(absi(dj.x), absi(dj.y)) >= 2 and maxi(absi(dj.x), absi(dj.y)) <= 12:
+			# 도약(또는 밀려남): 순간이동하지 않고 지금 자리에서 착지 자리까지 호를 그리며 날아간다(2026-12-01)
+			_hop_from = position
+			_hop_t = 0.0
+			if maxi(absi(dj.x), absi(dj.y)) <= 6 and _rig != null and _rig.anim in ["idle", "walk"]:
+				play_motion("jump")
 		_cell = cell
 	if cell != _cell:
 		var d := cell - _cell
@@ -340,7 +344,15 @@ func sync() -> void:
 		if _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) >= 2 and maxi(absi(d.x), absi(d.y)) <= 6 and _rig != null and _rig.anim in ["idle", "walk"]:
 			play_motion("jump")
 		_face(d)
-		_path.append(_foot(cell))
+		if hop_next and _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) >= 2:
+			# 전투 도약: 칸을 미끄러지지 않고 호를 그리며 날아간다
+			_path.clear()
+			_hop_from = position
+			_hop_to = _foot(cell)
+			_hop_t = 0.0
+		else:
+			_path.append(_foot(cell))
+		hop_next = false
 		_cell = cell
 	if creature.facing != _last_facing:
 		# 규칙 쪽에서 바라보는 쪽을 바꿨다(의심해 돌아봄 등)
@@ -467,6 +479,15 @@ func _apply_color() -> void:
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if col.a < 0.99 else SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 
 
+## 자유 탐험 도약 호: 출발 자리·지난 시간(-1 = 날지 않음)
+const HOP_TIME := 0.42
+var _hop_from := Vector3.ZERO
+var _hop_to := Vector3.ZERO
+var _hop_t := -1.0
+## 다음 칸 바뀜이 도약이다(battle_scene이 도약 실행 직전에 켠다 — 밀려남·걷기와 구별)
+var hop_next := false
+
+
 ## 자유 탐험 연속 위치 → 세계 발 자리(그려진 바닥 높이). 자유 탐험이 아니면 null.
 func _free_target() -> Variant:
 	if not free_pos.is_valid() or creature == null:
@@ -503,6 +524,15 @@ func _process(delta: float) -> void:
 				_face(Vector2i(0, signi(int(signf(mv.y)))))
 		else:
 			_free_move_t = maxf(0.0, _free_move_t - delta)
+		if _hop_t >= 0.0:
+			_hop_t += delta
+			var k := clampf(_hop_t / HOP_TIME, 0.0, 1.0)
+			var hop_h := 0.3 + 0.1 * Vector2(tgt.x - _hop_from.x, tgt.z - _hop_from.z).length()
+			var hp := _hop_from.lerp(tgt, k)
+			hp.y += sin(PI * k) * hop_h
+			tgt = hp
+			if k >= 1.0:
+				_hop_t = -1.0
 		position = tgt
 		if _free_move_t > 0.0:
 			_walk_t += delta
@@ -516,7 +546,18 @@ func _process(delta: float) -> void:
 		_free_move_t = 0.0
 		_cell = grid.cell_of(creature)
 		_path = [_foot(_cell)]
-	if not _path.is_empty():
+	if ft == null and _hop_t >= 0.0:
+		_hop_t += delta
+		var hk := clampf(_hop_t / HOP_TIME, 0.0, 1.0)
+		var hp := _hop_from.lerp(_hop_to, hk)
+		hp.y += sin(PI * hk) * (0.3 + 0.1 * Vector2(_hop_to.x - _hop_from.x, _hop_to.z - _hop_from.z).length())
+		position = hp
+		if hk >= 1.0:
+			_hop_t = -1.0
+			position = _hop_to
+		_place_sprite()
+		_tilt_ground_marks()
+	elif not _path.is_empty():
 		_walk_t += delta
 		var target: Vector3 = _path[0]
 		var speed: float = 1.0 / STEP_SEC * (1.0 + _path.size() * 0.15)
