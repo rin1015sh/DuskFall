@@ -747,7 +747,7 @@ var _pose_sig := ""
 
 
 func _pose_key(name: String, t: float) -> String:
-	var two: bool = j.has("weapon_r") and j["weapon_r"].has_meta("grip2")
+	var two: bool = j.has("weapon_r") and j["weapon_r"].has_meta("grip2") and not _pole_carry(name)
 	var nm := name + "_2h" if two and anims().has(name + "_2h") else name
 	if not anims().has(nm):
 		nm = name if anims().has(name) else "idle"
@@ -786,7 +786,8 @@ func pose(name: String, t: float) -> void:
 	j["hips"].position = Vector3(0, _d("leg", 24), 0)
 	root.rotation.y = _yaw(name, t)
 	var two: bool = j.has("weapon_r") and j["weapon_r"].has_meta("grip2")
-	var a: Dictionary = anims().get(name + "_2h", {}) if two else {}  # 두손 무기면 _2h 변형(서 있기·걷기)
+	var carry := _pole_carry(name)
+	var a: Dictionary = anims().get(name + "_2h", {}) if two and not carry else {}  # 두손 무기면 _2h 변형(서 있기·걷기)
 	if a.is_empty():
 		a = anims().get(name, anims().get("idle", {}))
 	var length := float(a.get("length", 1.0))
@@ -802,18 +803,27 @@ func pose(name: String, t: float) -> void:
 			j["hips"].position += v
 		elif j.has(id):
 			j[id].rotation = Vector3(deg_to_rad(v.x), deg_to_rad(v.y), deg_to_rad(v.z))
-	if two and name in ["idle", "walk"]:
-		_hold_2h(IDLE_2H_POLE_TILT if j["weapon_r"].has_meta("pole") else IDLE_2H_TILT)
+	if carry:  # 장대: 오른손으로 몸 옆에 곧게 짚고(지팡이처럼), 왼팔은 보통 서 있기·걷기 그대로
+		j["shoulder_r"].rotation = Vector3(deg_to_rad(-8.0), 0, deg_to_rad(-10.0))
+		j["elbow_r"].rotation = Vector3(deg_to_rad(-40.0), 0, 0)
+		_hold_2h(POLE_CARRY_TILT)
+	elif two and name in ["idle", "walk"]:
+		_hold_2h(IDLE_2H_TILT)
 	# 두손 무기: 왼손이 무기 자루(grip2)를 쥐게 왼팔을 맞춘다(서 있기·걷기·근접 공격)
-	if two and (name in ["idle", "walk"] or name.begins_with("attack_")) and name != "attack_ranged":
+	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_")) and name != "attack_ranged":
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
 
 
 ## 두손 무기 서 있기·걷기 자세(2026-12-03): 손목 각이 아니라 몸 기준 방향으로 정한다 — 팔 각과 상관없이 어느 방향에서 봐도 같게.
 ## 거의 곧추 세우고, 기울기는 늘 화면 평면 안으로만 준다(인형 카메라가 가팔라 카메라 쪽·먼 쪽으로 기울면 무기가 눕거나 짧아 보임):
-## 앞·뒤 모습 = 몸 바깥쪽(out), 옆모습 = 앞쪽(fwd), 대각선은 그 사이. 값 = [out, fwd].
+## 앞·뒤 모습 = 몸 바깥쪽(out), 옆모습 = 앞쪽(fwd), 대각선은 그 사이. 값 = [out, fwd]. 장대는 POLE_CARRY_TILT.
 const IDLE_2H_TILT := Vector2(0.6, 0.35)
-const IDLE_2H_POLE_TILT := Vector2(0.12, 0.1)
+const POLE_CARRY_TILT := Vector2(0.0, 0.08)  # 장대(지팡이·창·미늘창)는 한 손으로 몸 옆에 곧게 짚는다(2026-12-03 — 두 손으로 앞에 세우면 팔이 앞으로 뻗어 "좀비")
+
+
+## 장대 무기를 서 있기·걷기에서 한 손으로 짚는가(공격은 두 손 그대로)
+func _pole_carry(name: String) -> bool:
+	return name in ["idle", "walk"] and j.has("weapon_r") and j["weapon_r"].has_meta("pole") and j["weapon_r"].has_meta("grip2")
 
 
 ## 오른손 무기를 세운다(칼끝 = 무기 +y) — 원하는 방향을 몸 좌표로 정한 뒤 손 관절 아래 무기 각을 거꾸로 셈

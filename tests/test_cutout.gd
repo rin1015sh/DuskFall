@@ -225,6 +225,26 @@ func test_doll_two_handed_and_clothes() -> void:
 	assert_false(d.j["weapon_r"].has_meta("grip2"), "방패를 들면 양손 겸용도 한 손")
 
 
+## 장대(지팡이 등) 서 있기·걷기: 한 손으로 몸 옆에 곧게 짚는다 — 두 팔을 앞으로 뻗지 않음(2026-12-03)
+func test_doll_pole_carry_one_hand() -> void:
+	const Doll := preload("res://scenes/battle/doll_rig.gd")
+	var sp := Cutout.species_look("human")
+	var lk := {"template": "medium", "skin": str(sp["skin"]), "hair": str(sp["hair"]), "extras": [],
+		"armor": {}, "weapon": Cutout.item_look("quarterstaff"), "offhand": {}, "key": "pole"}
+	var d: Node3D = Doll.new()
+	tree.root.add_child(d)
+	own(d)
+	d.apply_look(lk)
+	assert_true(d.j["weapon_r"].has_meta("pole"), "지팡이 = 장대")
+	for a: String in ["idle", "walk"]:
+		d.pose(a, 0.0)
+		var up: Vector3 = (d.root.global_basis.inverse() * d.j["weapon_r"].global_basis.y).normalized()
+		assert_true(up.y > 0.95, "%s: 지팡이가 곧게 섬(%.2f)" % [a, up.y])
+		var hl: Vector3 = d.root.global_basis.inverse() * (d.j["hand_l"].global_position - d.root.global_position)
+		if a == "idle":  # 걷기는 원래 팔이 앞뒤로 흔들림
+			assert_true(hl.z < 4.0, "%s: 왼손은 앞으로 뻗지 않음(앞 %.1f)" % [a, hl.z])
+
+
 ## 무기: 동작은 무기 종류가, 외형은 아이템이(장검 → 장검 +1 → 장검 +2: 같은 동작, 다른 모습)
 func test_item_looks_override_type_but_keep_motion() -> void:
 	var base := Cutout.item_look("longsword")
