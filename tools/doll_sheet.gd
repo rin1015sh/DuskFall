@@ -1,6 +1,7 @@
 extends Node
 ## 간이 3D 인형 확인 시트(그림만): 4방향 × 동작 장면을 한 장 PNG로(창 화소 그대로 × 배율).
 ##   xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> [--species=human] [--anim=idle,walk] [--frames=6] [--scale=4] [--dirs=0,2,3,1] [--times=0,0.14,0.26]
+##   자세 실험: --ov='{"idle_2h": {"shoulder_r": [-15, 0, 10]}}' (그 동작의 관절 키를 한 자세로)
 ##   착용: --armor=<아이템 id> --head= --cloak= --hands= --feet= --weapon= --off= (--helmet=1 --boots=1 = 모양 없는 투구·장화)
 
 const Doll := preload("res://scenes/battle/doll_rig.gd")
@@ -29,6 +30,13 @@ func _run() -> void:
 		"weapon": Cutout.item_look(_arg("weapon", "")), "offhand": Cutout.item_look(_arg("off", ""))}
 	lk["key"] = JSON.stringify(lk)
 	var anims := _arg("anim", "idle,walk").split(",")
+	var ov_s := _arg("ov", "")  # 자세 실험: --ov='{"idle_2h": {"shoulder_r": [-15, 0, 10]}}' = 그 동작의 관절 키를 한 자세로 덮어씀
+	if ov_s != "":
+		var all: Dictionary = Cutout.template("medium").get("doll_anims", {})
+		var ov: Dictionary = JSON.parse_string(ov_s)
+		for an: String in ov:
+			for jn: String in ov[an]:
+				all[an]["keys"][jn] = [[0, ov[an][jn]]]
 	var times: Array = Array(_arg("times", "").split(",", false)).map(func(x: String) -> float: return float(x))  # 장면 시각(초) — 주면 frames 대신
 	var nf: int = times.size() if not times.is_empty() else int(_arg("frames", "6"))
 	var dirs: Array = Array(_arg("dirs", "0,2,3,1").split(",")).map(func(x: String) -> int: return int(x))  # 방향 facing 0 아래·1 왼·2 오른·3 위
@@ -58,6 +66,7 @@ func _run() -> void:
 				dolls.append(d)
 	for k in 4:
 		await get_tree().process_frame
+
 	var cw: int = vps[0][0].size.x
 	var ch: int = vps[0][0].size.y
 	var cols: int = dirs.size() * nf

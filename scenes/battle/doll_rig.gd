@@ -504,6 +504,7 @@ func _build_weapon(w: Dictionary, hand: Node3D, left: bool) -> void:
 	if shape != "shield":
 		g.rotation_degrees = Vector3(float(GRIP.get(shape, GRIP["default"])), 0, 0)
 	g.set_meta("rest", g.rotation)
+	g.set_meta("shape", shape)
 	var out := 1.0 if left else -1.0  # 몸 바깥쪽(x)
 	var steel_c := Color(Cutout.material_color("mat_steel")).darkened(0.12)
 	var glow := str(w.get("glow", ""))
@@ -801,11 +802,33 @@ func pose(name: String, t: float) -> void:
 			j["hips"].position += v
 		elif j.has(id):
 			j[id].rotation = Vector3(deg_to_rad(v.x), deg_to_rad(v.y), deg_to_rad(v.z))
-	if two and name in ["idle", "walk"] and j["weapon_r"].has_meta("pole"):
-		j["weapon_r"].rotation = Vector3(deg_to_rad(105.0), 0, deg_to_rad(10.0))  # 팔 각(-105°)을 되돌려 곧추섬
+	if two and name in ["idle", "walk"]:
+		_hold_2h(IDLE_2H_POLE_TILT if j["weapon_r"].has_meta("pole") else IDLE_2H_TILT)
 	# 두손 무기: 왼손이 무기 자루(grip2)를 쥐게 왼팔을 맞춘다(서 있기·걷기·근접 공격)
 	if two and (name in ["idle", "walk"] or name.begins_with("attack_")) and name != "attack_ranged":
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
+
+
+## 두손 무기 서 있기·걷기 자세(2026-12-03): 손목 각이 아니라 몸 기준 방향으로 정한다 — 팔 각과 상관없이 어느 방향에서 봐도 같게.
+## 거의 곧추 세우고, 기울기는 늘 화면 평면 안으로만 준다(인형 카메라가 가팔라 카메라 쪽·먼 쪽으로 기울면 무기가 눕거나 짧아 보임):
+## 앞·뒤 모습 = 몸 바깥쪽(out), 옆모습 = 앞쪽(fwd), 대각선은 그 사이. 값 = [out, fwd].
+const IDLE_2H_TILT := Vector2(0.6, 0.35)
+const IDLE_2H_POLE_TILT := Vector2(0.12, 0.1)
+
+
+## 오른손 무기를 세운다(칼끝 = 무기 +y) — 원하는 방향을 몸 좌표로 정한 뒤 손 관절 아래 무기 각을 거꾸로 셈
+func _hold_2h(tilt: Vector2) -> void:
+	var rb := _rel(root).basis.orthonormalized()
+	var xr := rb.inverse() * Vector3.RIGHT  # 화면 가로(세계 x)를 몸 좌표로
+	xr = Vector3(xr.x, 0, xr.z).normalized()
+	# 몸 좌표: +z 앞, -x 캐릭터 오른쪽(무기 쪽). 각 기울기를 화면 가로에 투영한 만큼만
+	var k := tilt.x * Vector3(-1, 0, 0).dot(xr) + tilt.y * Vector3(0, 0, 1).dot(xr)
+	var y := (Vector3.UP + xr * k + Vector3(0, 0, 0.05)).normalized()
+	var w: Node3D = j["weapon_r"]
+	var side := Vector3(0, 0, -1) if w.get_meta("shape", "") == "axe" else Vector3.RIGHT  # 도끼는 머리(-x)를 앞으로(옆으로 펼치면 앞모습에서 얼굴을 가림)
+	var x := (side - y * y.dot(side)).normalized()  # 칼은 날 넓은 면이 앞뒤로(쥔 각 그대로 — 빛을 받아 밝게)
+	var z := x.cross(y).normalized()
+	w.basis = _rel(w.get_parent()).basis.orthonormalized().inverse() * (rb * Basis(x, y, z))
 
 
 ## 인형 안 변환(가장 위 Node3D 조상까지 곱함) — 트리에 붙기 전에도 쓸 수 있다(global_transform은 트리 밖이면 오류).

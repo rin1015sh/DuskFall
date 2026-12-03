@@ -208,7 +208,7 @@ res://
   아이템마다 외형(item_looks의 look_<아이템 id> — blade 날·머리 색, trim 코등이·쇠붙이, grip 손잡이·자루, rune 날 빛줄, glow, width, guard cross·wide·bar·cup·none, curve, head)을 바탕 위에 덮어쓴다(Cutout.item_look — shape·motion·material은 잠김).
   장검 → 장검 +1(푸른 날 빛) → 장검 +2(금 코등이)처럼 같은 동작에 아이템만 다른 모습, 새 아이템(미스릴 장검 등)은 item_looks 한 줄로. 크기 WEAPON_K 0.42, 날 너비 3·두께 1.3으로 굵게, 마법 등급 보석(RARITY_GEM). 갑옷·방패 +1·+2도 item_looks color·trim으로.
   두손 쥐기(무기 데이터 two_handed, 또는 versatile인데 보조 손이 빔 — Cutout.item_look two_handed·versatile; 활·석궁·총은 제외): 왼손이 무기 자루 grip2를 쥐게 왼팔을 두 마디 IK(_ik_arm — 팔꿈치는 바깥·아래·뒤로)로 맞추고,
-  서 있기·걷기는 idle_2h·walk_2h(오른손을 배 앞으로, 칼을 위로 비스듬히 바깥쪽 — 앞·옆·뒤 모두 무기가 보이게, 두손 장대 무기는 곧추세움), 두손 칼은 손잡이가 길다.
+  서 있기·걷기는 idle_2h·walk_2h(팔꿈치를 굽혀 두 손을 배 앞에, 무기 방향 doll_rig._hold_2h — 거의 곧추, 기울기는 화면 평면 안으로만(앞·뒤 모습 = 바깥, 옆모습 = 앞), 도끼 머리는 앞, 장대는 더 곧게 — 앞·옆·뒤 모두 무기가 보이게), 두손 칼은 손잡이가 길다.
   두손 공격은 동작 이름 + _2h(attack_slash_2h = 두 손으로 오른 어깨 위 → 대각선 내려벰, attack_blunt_2h = 머리 위에서 내려찍기, attack_thrust_2h = 장대를 허리 높이로 겨눠 당겼다가 크게 내딛으며 찌름 — 창끝이 늘 앞). 둔기 머리: mace = 쇠뭉치 + 날개 네 장(크게), hammer = 가로 쇠 머리 + 뾰족한 뒤(전쟁망치·대형망치·가벼운 망치), club = 끝이 굵은 나무(곤봉·대곤봉).
   베기는 대각선(오른쪽 위 뒤로 치켜듦 → 왼쪽 아래 앞으로 — 옆모습에서도 칼이 몸 앞을 지나감).
   동작은 키(체형 틀 doll_anims — 보통 체형에만, 다른 체형은 그것을 씀; 관절 → [[초, [x, y, z 회전 도]]], hips_pos = 엉덩이 이동, fps 박자로 끊어 도트 장면처럼, interp step, hold = 끝 자세 유지):
