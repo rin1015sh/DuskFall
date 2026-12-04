@@ -1,0 +1,137 @@
+extends "res://tests/test_case.gd"
+## 외형 꾸미기(캐릭터 생성 외형 단계 — appearance.json): 데이터, 모습 덮어쓰기, 인형·초상 부품, 생성 모델, 리더 자리.
+
+const Appearance := preload("res://scripts/rules/appearance.gd")
+const Cutout := preload("res://scripts/rules/cutout.gd")
+const Builder := preload("res://scripts/rules/character_builder.gd")
+const Model := preload("res://scenes/ui/creation_model.gd")
+const Doll := preload("res://scenes/battle/doll_rig.gd")
+const Portrait := preload("res://scenes/ui/pixel_portrait.gd")
+const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
+
+const HAIR_PARTS := ["crown", "back", "long", "side_locks", "bangs", "tuft", "tail", "braid", "bun", "spikes", "ridge", "curls", "puff"]
+const BEARD_PARTS := ["jaw", "chin", "chin_braid"]
+
+
+func test_data_complete() -> void:
+	assert_eq(Appearance.list("body_").size(), 2, "체형은 종족마다 성별 하나씩(둘)")
+	assert_true(Appearance.list("hair_").size() >= 16, "머리 모양 16종 이상")
+	assert_eq(Appearance.list("eye_").size(), 8, "눈 모양 8종(eyes.png 칸)")
+	for h: Dictionary in Appearance.list("hair_"):
+		for p: Dictionary in h["parts"]:
+			assert_true(str(p["part"]) in HAIR_PARTS, "%s: 모르는 부품 %s" % [h["id"], p["part"]])
+	for b: Dictionary in Appearance.list("beard_"):
+		for p: Dictionary in b["parts"]:
+			assert_true(str(p["part"]) in BEARD_PARTS, "%s: 모르는 수염 부품" % b["id"])
+	assert_eq(Appearance.list("hair_")[0]["id"], "hair_none", "파일 순서대로(민머리가 처음)")
+	for sid: String in RulesDB.ids("species"):
+		if RulesDB.get_entry("species", sid).has("parent"):
+			continue
+		var d := Appearance.defaults(sid)
+		assert_true(str(d["skin"]).begins_with("#"), sid + " 피부색")
+		assert_false(Appearance.skins(sid).is_empty(), sid + " 피부 팔레트")
+
+
+func test_dragonborn_has_no_hair_and_ancestry_scales() -> void:
+	var n := Appearance.normalized({"hair_style": "hair_long", "beard": "beard_full"}, "dragonborn", "dragonborn_gold")
+	assert_eq(n["hair_style"], "hair_none")
+	assert_eq(n["beard"], "beard_none")
+	assert_eq(Appearance.defaults("dragonborn", "dragonborn_gold")["skin"], "#c8a040", "조상 색 비늘")
+
+
+func test_spec_appearance_reaches_look() -> void:
+	var spec := Builder.default_spec("fighter", 1)
+	spec["species"] = "human"
+	spec["lineage"] = ""
+	spec["appearance"] = {"body": "body_f", "skin": "#8a5a3e", "hair_style": "hair_braid", "hair_color": "#c45a30",
+		"eye_style": "eye_sharp", "eye_color": "#3a72c0", "beard": "beard_none"}
+	var c: Node = own(Builder.build(spec)["creature"])
+	var lk := Cutout.look(c)
+	assert_eq(lk["skin"], "#8a5a3e")
+	assert_eq(lk["hair"], "#c45a30")
+	assert_eq(lk["eye_color"], "#3a72c0")
+	assert_eq(lk["eye_cell"], 4, "날카로운 눈 = 시트 4번 칸")
+	assert_eq(lk["hair_portrait"], "braid")
+	assert_true(float(lk["body_mul"].get("shoulder", 1.0)) < 1.0, "여성 체형은 어깨가 좁다")
+	var plain: Node = own(Builder.build(Builder.default_spec("fighter", 1))["creature"])
+	assert_false(Cutout.look(plain).has("hair_parts") and not plain.get_meta("spec", {}).has("appearance"), "외형 없는 생물은 종족 기본 모습")
+
+
+func test_doll_builds_every_style() -> void:
+	var base := Cutout.look_for("human", Appearance.defaults("human"), "fighter")
+	var d: Node3D = own(Doll.new())
+	d.apply_look(base)
+	var meshes := {}
+	for h: Dictionary in Appearance.list("hair_") + Appearance.list("beard_"):
+		var app := Appearance.defaults("human")
+		if str(h["id"]).begins_with("hair_"):
+			app["hair_style"] = str(h["id"])
+		else:
+			app["beard"] = str(h["id"])
+		var lk := Cutout.look_for("human", app, "fighter")
+		d.apply_look(lk)
+		var head: Node3D = d.j.get("head")
+		assert_true(head != null, "%s: 머리 관절" % h["id"])
+		meshes[h["id"]] = head.get_child_count()
+	assert_true(int(meshes["hair_long"]) > int(meshes["hair_none"]), "긴 머리는 부품이 더 많다")
+	assert_true(int(meshes["hair_ponytail"]) > int(meshes["hair_short"]), "꼬리 머리는 공 사슬")
+	assert_true(int(meshes["beard_long"]) > int(meshes["beard_none"]), "수염 부품")
+	# 체형: 여성은 어깨 치수가 줄어든다
+	d.apply_look(Cutout.look_for("human", Appearance.defaults("human", "", "body_f"), "fighter"))
+	assert_true(float(d.dims["shoulder"]) < 7.5, "체형 배율이 인형 치수에")
+
+
+func test_portrait_styles_differ() -> void:
+	var seen := {}
+	for h: Dictionary in Appearance.list("hair_"):
+		var app := Appearance.defaults("elf", "", "body_f")
+		app["hair_style"] = str(h["id"])
+		var img := Portrait.paint(Cutout.look_for("elf", app, "wizard"), 0)
+		seen[img.get_data().hex_encode().md5_text()] = true
+	assert_eq(seen.size(), Appearance.list("hair_").size(), "머리 모양마다 초상이 다르다")
+	var a := Appearance.defaults("human")
+	var b := a.duplicate()
+	b["eye_color"] = "#b02a2a"
+	assert_false(Portrait.paint(Cutout.look_for("human", a), 0).get_data() == Portrait.paint(Cutout.look_for("human", b), 0).get_data(), "눈 색이 초상에")
+
+
+func test_model_appearance_flow() -> void:
+	var m := Model.new("fighter")
+	m.set_species("tiefling")
+	assert_eq(m.appearance()["hair_color"], "#2a1c2a", "종족 대표 외모")
+	m.set_appearance("body", "body_f")
+	assert_eq(m.appearance()["body"], "body_f")
+	m.set_appearance("hair_color", "#d8c27a")
+	m.set_class("wizard")
+	assert_eq(m.appearance()["hair_color"], "#d8c27a", "직업을 바꿔도 외형은 남는다")
+	m.set_species("dragonborn")
+	assert_eq(m.appearance()["hair_style"], "hair_none")
+	assert_eq(m.appearance()["body"], "body_f", "종족을 바꿔도 체형은 남는다")
+	var rng := RandomNumberGenerator.new()
+	for seed: int in [1, 2, 3, 4, 5, 6, 7, 8]:
+		rng.seed = seed
+		m.randomize_all(rng)
+		m.spec["name"] = {"ko": "시험", "en": "Test"}
+		assert_eq(m.errors(), PackedStringArray(), "무작위 설정 %d은 규칙에 맞는다(%s %s)" % [seed, m.spec["species"], m.spec["class"]])
+
+
+func test_leader_spec_takes_party_slot() -> void:
+	var m := Model.new("wizard")
+	m.set_species("gnome")
+	m.apply_recommended_scores()
+	m.set_appearance("hair_style", "hair_twin_buns")
+	for sk: String in ["arcana", "history"]:
+		m.toggle_skill(sk)
+	m.spec["name"] = {"ko": "피나", "en": "Pina"}
+	assert_eq(m.errors(), PackedStringArray(), "명세가 규칙에 맞다")
+	var b := WorldBuilder.build("forest_ford", {"level": 1, "leader_spec": m.spec})
+	for n: Node in b["nodes"]:
+		own(n)
+	var lead: Node = b["party"][0]
+	assert_true(lead.get_meta("leader", false), "만든 캐릭터가 파티 맨 앞")
+	assert_eq(lead.class_id, "wizard")
+	assert_eq(lead.species_id, "gnome")
+	assert_eq(Cutout.look(lead)["hair_portrait"], "twin_buns", "외형이 게임 모습에")
+	assert_eq(b["party"].size(), 4, "파티 인원은 그대로")
+	var wizards: Array = b["party"].filter(func(c: Node) -> bool: return c.class_id == "wizard")
+	assert_eq(wizards.size(), 1, "같은 클래스 자리를 차지(위저드가 둘이 되지 않음)")

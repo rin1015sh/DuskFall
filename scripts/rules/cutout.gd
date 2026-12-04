@@ -4,6 +4,7 @@ extends RefCounted
 ## data/rules/cutout_looks.json(종족 모습·재질 색·무기/갑옷 모양).
 
 const Equipment := preload("res://scripts/rules/equipment.gd")
+const Appearance := preload("res://scripts/rules/appearance.gd")
 
 ## 갑옷을 입지 않았을 때 옷 색(클래스마다 다르게 — 클래스 id의 해시로 고른다, 이름을 코드에 적지 않는다)
 const TUNICS := ["#7a3b2e", "#2f4a6b", "#4b5e34", "#5a3e6b", "#6b5a2e", "#3a5a5a", "#6b2e48", "#4a4a52"]
@@ -112,5 +113,32 @@ static func look(c: Node) -> Dictionary:
 		"offhand": item_look(off),
 		"set": set_name,
 	}
+	Appearance.apply_to_look(out, appearance_of(c))  # 생성 화면에서 고른 외형(머리 모양·색·눈·수염·체형)
+	out["key"] = JSON.stringify(out)
+	return out
+
+
+## 생물의 외형(spec.appearance — 저장·불러오기는 spec 메타째). 없으면 {}(종족 기본 모습).
+static func appearance_of(c: Node) -> Dictionary:
+	if c.has_meta("appearance"):
+		return c.get_meta("appearance")
+	var spec: Variant = c.get_meta("spec", {})
+	if spec is Dictionary and (spec as Dictionary).get("appearance") is Dictionary:
+		return spec["appearance"]
+	return {}
+
+
+## 생성 화면 미리보기용 모습(생물 없이 — 종족·외형·클래스 옷)
+static func look_for(species_id: String, app: Dictionary, class_id: String = "", gear: Dictionary = {}) -> Dictionary:
+	var sp := species_look(species_id)
+	var out := {
+		"template": str(sp.get("template", "medium")), "skin": str(sp.get("skin", "#c99a7a")), "hair": str(sp.get("hair", "#4a3222")),
+		"extras": Array(sp.get("extras", [])).duplicate(),
+		"tunic": TUNICS[absi(hash(class_id)) % TUNICS.size()],
+		"armor": item_look(str(gear.get("armor", ""))), "head_look": {}, "cloak_look": item_look(str(gear.get("cloak", ""))),
+		"hands_look": {}, "feet_look": item_look(str(gear.get("feet", ""))),
+		"weapon": item_look(str(gear.get("weapon", ""))), "offhand": item_look(str(gear.get("offhand", ""))), "set": "melee",
+	}
+	Appearance.apply_to_look(out, app)
 	out["key"] = JSON.stringify(out)
 	return out

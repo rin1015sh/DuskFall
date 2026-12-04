@@ -2,10 +2,12 @@ extends Node
 ## 간이 3D 인형 확인 시트(그림만): 4방향 × 동작 장면을 한 장 PNG로(창 화소 그대로 × 배율).
 ##   xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> [--species=human] [--anim=idle,walk] [--frames=6] [--scale=4] [--dirs=0,2,3,1] [--times=0,0.14,0.26]
 ##   자세 실험: --ov='{"idle_2h": {"shoulder_r": [-15, 0, 10]}}' (그 동작의 관절 키를 한 자세로)
+##   외형: --hair=hair_ponytail --body=body_f --beard=beard_full --hair_color=#d8c27a --eye_color=#3a72c0 (appearance.json — 줄마다 다른 머리: --hairs=a,b,c)
 ##   착용: --armor=<아이템 id> --head= --cloak= --hands= --feet= --weapon= --off= (--helmet=1 --boots=1 = 모양 없는 투구·장화)
 
 const Doll := preload("res://scenes/battle/doll_rig.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
+const Appearance := preload("res://scripts/rules/appearance.gd")
 
 
 func _ready() -> void:
@@ -28,8 +30,29 @@ func _run() -> void:
 		"hands_look": Cutout.item_look(_arg("hands", "")), "feet_look": Cutout.item_look(_arg("feet", "")),
 		"helmet": _arg("helmet", "0") == "1", "boots": _arg("boots", "0") == "1",
 		"weapon": Cutout.item_look(_arg("weapon", "")), "offhand": Cutout.item_look(_arg("off", ""))}
+	var app := {}
+	for k: String in ["hair_style:hair", "body:body", "beard:beard", "hair_color:hair_color", "eye_color:eye_color", "skin:skin"]:
+		var v := _arg(k.get_slice(":", 1), "")
+		if v != "":
+			app[k.get_slice(":", 0)] = v
+	if not app.is_empty():
+		Appearance.apply_to_look(lk, Appearance.normalized(app, _arg("species", "human")))
 	lk["key"] = JSON.stringify(lk)
+	var hairs := _arg("hairs", "").split(",", false)  # 줄마다 머리 모양(동작 대신 — 외형 확인 시트)
+	var looks: Array = []
+	if not hairs.is_empty():
+		for h: String in hairs:
+			var a2 := app.duplicate()
+			a2["hair_style"] = h
+			var l2 := lk.duplicate(true)
+			Appearance.apply_to_look(l2, Appearance.normalized(a2, _arg("species", "human")))
+			l2["key"] = JSON.stringify(l2)
+			looks.append(l2)
 	var anims := _arg("anim", "idle,walk").split(",")
+	if not looks.is_empty():
+		anims = PackedStringArray()
+		for i in looks.size():
+			anims.append("idle")
 	var ov_s := _arg("ov", "")  # 자세 실험: --ov='{"idle_2h": {"shoulder_r": [-15, 0, 10]}}' = 그 동작의 관절 키를 한 자세로 덮어씀
 	if ov_s != "":
 		var all: Dictionary = Cutout.template("medium").get("doll_anims", {})
@@ -55,7 +78,7 @@ func _run() -> void:
 				var d := Doll.new()
 				d.dot = Doll.BASE_DOT
 				vp.add_child(d)
-				d.apply_look(lk)
+				d.apply_look(looks[ai] if not looks.is_empty() else lk)
 				vp.size = d.canvas_px()
 				d.set_facing(dirs[f])
 				d.set_process(false)

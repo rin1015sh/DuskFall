@@ -431,7 +431,14 @@ func _ready() -> void:
 			map_id = await _pick_map()
 		else:
 			map_id = "fallen_watch"
-	var b := Roster.build(map_id, int(args.get("level", "1")))
+	# 새 게임: 캐릭터 생성 화면(BG3식) → 만든 캐릭터가 파티 리더 자리에. 캡처·헤드리스·--create=0이면 건너뜀
+	var leader: Dictionary = {}
+	if DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat") \
+			and str(args.get("create", "1")) != "0":
+		leader = await _create_character()
+	elif args.has("create_demo"):
+		leader = load("res://scenes/ui/character_creation.gd").demo_spec()  # 캡처: 예시 캐릭터를 리더로
+	var b := Roster.build(map_id, int(args.get("level", "1")), "goblin_warrior", leader)
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.near = 1.0
@@ -560,6 +567,18 @@ func _pick_map() -> String:
 		await get_tree().process_frame
 	layer.queue_free()
 	return picked[0]
+
+
+## 캐릭터 생성 화면을 띄우고 완료를 기다린다 → 명세(spec, 외형 포함)
+func _create_character() -> Dictionary:
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	var cc: Control = load("res://scenes/ui/character_creation.tscn").instantiate()
+	layer.add_child(cc)
+	var spec: Dictionary = await cc.created
+	layer.queue_free()
+	return spec
 
 
 ## 맵 하나를 화면에 올린다(처음 시작·맵 이동 공용).

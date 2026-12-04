@@ -1,0 +1,128 @@
+{
+  "$comment": "외형 꾸미기 스키마(캐릭터 생성 외형 단계).",
+  "type": "object",
+  "required": [
+    "schema",
+    "body_types",
+    "hair_styles",
+    "hair_colors",
+    "eye_styles",
+    "eye_colors",
+    "skin_palettes",
+    "beards",
+    "species_defaults"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "appearance_v1"
+    },
+    "note_ko": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "body_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "skin_palettes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "species",
+          "colors"
+        ]
+      }
+    },
+    "lineage_colors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "hair_styles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "portrait",
+          "parts"
+        ]
+      }
+    },
+    "hair_colors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "color"
+        ]
+      }
+    },
+    "eye_styles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "cell"
+        ]
+      }
+    },
+    "eye_colors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "color"
+        ]
+      }
+    },
+    "beards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "horns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "species_defaults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
+    }
+  }
+}

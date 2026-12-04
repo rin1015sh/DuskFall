@@ -1494,5 +1494,10 @@
     "armor_training": [
       "light"
     ]
+  },
+  "glyph": "eye",
+  "summary": {
+    "ko": "이계의 후원자와 계약한 술사. 적은 슬롯을 짧은 휴식마다 되찾는다.",
+    "en": "A caster bound to an otherworldly patron, recovering power on short rests."
   }
 }

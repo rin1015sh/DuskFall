@@ -1,0 +1,1145 @@
+{
+  "schema": "appearance_v1",
+  "note_ko": "외형 꾸미기(캐릭터 생성 '외형' 단계 — 규칙에 영향 없음, 그림만). spec.appearance {body, skin, hair_style, hair_color, eye_style, eye_color, beard, horn_color}를 Cutout.look이 종족 모습 위에 덮어쓴다. 체형은 종족마다 성별 하나씩(body_m·body_f — 종족 체형 틀 doll 치수에 곱함). 머리 모양 parts는 간이 3D 인형 부품(doll_rig._build_hair — crown·back·long·side_locks·bangs·tail·braid·bun·spikes·tuft·ridge·curls·puff, 길이 단위 = 머리 반지름), portrait는 도트 초상 모양. 눈 모양 cell = assets/ui/creation/eyes.png 칸(tools/make_eyes.py).",
+  "source": "original",
+  "body_types": [
+    {
+      "id": "body_m",
+      "name": {
+        "ko": "남성",
+        "en": "Male"
+      },
+      "doll_mul": {}
+    },
+    {
+      "id": "body_f",
+      "name": {
+        "ko": "여성",
+        "en": "Female"
+      },
+      "doll_mul": {
+        "shoulder": 0.84,
+        "waist": 0.88,
+        "hip": 1.12,
+        "arm_r": 0.86,
+        "leg_r": 0.94,
+        "head_r": 0.97,
+        "torso": 0.95,
+        "depth": 0.94,
+        "neck": 1.1
+      }
+    }
+  ],
+  "skin_palettes": [
+    {
+      "id": "skin_human",
+      "species": [
+        "human",
+        "half_elf",
+        "halfling",
+        "gnome",
+        "dwarf"
+      ],
+      "colors": [
+        "#f3d6bc",
+        "#e6bc98",
+        "#c99a7a",
+        "#a8775a",
+        "#8a5a3e",
+        "#6a4130",
+        "#4e2f22",
+        "#f8e2cf"
+      ]
+    },
+    {
+      "id": "skin_elf",
+      "species": [
+        "elf"
+      ],
+      "colors": [
+        "#f3dcc6",
+        "#e0bfa0",
+        "#d0a684",
+        "#b4876a",
+        "#8e6448",
+        "#f2e6d8",
+        "#6e4a36"
+      ]
+    },
+    {
+      "id": "skin_drow",
+      "species": [
+        "drow"
+      ],
+      "colors": [
+        "#5b5470",
+        "#4a4560",
+        "#6a6082",
+        "#3e3a50",
+        "#7a6e8e",
+        "#52485e",
+        "#38324a"
+      ]
+    },
+    {
+      "id": "skin_half_orc",
+      "species": [
+        "half_orc"
+      ],
+      "colors": [
+        "#7f9a6a",
+        "#6e8a5c",
+        "#8fa878",
+        "#5f7a52",
+        "#9aa48a",
+        "#7a8a7a",
+        "#a08c78",
+        "#5e6e64"
+      ]
+    },
+    {
+      "id": "skin_tiefling",
+      "species": [
+        "tiefling"
+      ],
+      "colors": [
+        "#b0504a",
+        "#c86a5a",
+        "#8e3a40",
+        "#6e2e48",
+        "#a05a78",
+        "#5a3e6a",
+        "#c88a74",
+        "#4a5a8a"
+      ]
+    },
+    {
+      "id": "skin_astran",
+      "species": [
+        "astran"
+      ],
+      "colors": [
+        "#9fb4c8",
+        "#b8c8d8",
+        "#8aa0b8",
+        "#c8d4e2",
+        "#a0a8c8",
+        "#b4c0b4"
+      ]
+    },
+    {
+      "id": "skin_dragonborn",
+      "species": [
+        "dragonborn"
+      ],
+      "colors": [
+        "#2e2e36",
+        "#3a5a9a",
+        "#b08a3a",
+        "#8a6a3a",
+        "#a0603a",
+        "#c8a040",
+        "#4a7a4a",
+        "#9a3a2e",
+        "#a8b0b8",
+        "#d8dce0",
+        "#8a5a3a"
+      ]
+    }
+  ],
+  "lineage_colors": [
+    {
+      "id": "lineage_colors",
+      "map": {
+        "dragonborn_black": "#2e2e36",
+        "dragonborn_blue": "#3a5a9a",
+        "dragonborn_brass": "#b08a3a",
+        "dragonborn_bronze": "#8a6a3a",
+        "dragonborn_copper": "#a0603a",
+        "dragonborn_gold": "#c8a040",
+        "dragonborn_green": "#4a7a4a",
+        "dragonborn_red": "#9a3a2e",
+        "dragonborn_silver": "#a8b0b8",
+        "dragonborn_white": "#d8dce0"
+      }
+    }
+  ],
+  "hair_styles": [
+    {
+      "id": "hair_none",
+      "name": {
+        "ko": "민머리",
+        "en": "Bald"
+      },
+      "portrait": "bald",
+      "parts": []
+    },
+    {
+      "id": "hair_shaved",
+      "name": {
+        "ko": "빡빡 깎음",
+        "en": "Shaved"
+      },
+      "portrait": "shaved",
+      "parts": [
+        {
+          "part": "crown",
+          "thin": true
+        }
+      ]
+    },
+    {
+      "id": "hair_short",
+      "name": {
+        "ko": "짧은 머리",
+        "en": "Short"
+      },
+      "portrait": "short",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 0.9
+        }
+      ]
+    },
+    {
+      "id": "hair_messy",
+      "name": {
+        "ko": "부스스한 짧은 머리",
+        "en": "Messy"
+      },
+      "portrait": "messy",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 0.9
+        },
+        {
+          "part": "spikes",
+          "n": 7,
+          "len": 0.45
+        }
+      ]
+    },
+    {
+      "id": "hair_swept",
+      "name": {
+        "ko": "넘긴 머리",
+        "en": "Swept Back"
+      },
+      "portrait": "swept",
+      "parts": [
+        {
+          "part": "crown",
+          "fringe": 0.0
+        },
+        {
+          "part": "back",
+          "len": 1.1
+        },
+        {
+          "part": "tuft",
+          "len": 0.6
+        }
+      ]
+    },
+    {
+      "id": "hair_bob",
+      "name": {
+        "ko": "단발",
+        "en": "Bob"
+      },
+      "portrait": "bob",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 1.3
+        },
+        {
+          "part": "side_locks",
+          "len": 1.15
+        },
+        {
+          "part": "bangs"
+        }
+      ]
+    },
+    {
+      "id": "hair_long",
+      "name": {
+        "ko": "긴 생머리",
+        "en": "Long"
+      },
+      "portrait": "long",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 1.2
+        },
+        {
+          "part": "long",
+          "len": 2.6
+        },
+        {
+          "part": "side_locks",
+          "len": 1.9
+        }
+      ]
+    },
+    {
+      "id": "hair_long_bangs",
+      "name": {
+        "ko": "앞머리 긴 머리",
+        "en": "Long with Bangs"
+      },
+      "portrait": "long_bangs",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 1.2
+        },
+        {
+          "part": "long",
+          "len": 2.4
+        },
+        {
+          "part": "side_locks",
+          "len": 1.7
+        },
+        {
+          "part": "bangs"
+        }
+      ]
+    },
+    {
+      "id": "hair_wavy",
+      "name": {
+        "ko": "웨이브",
+        "en": "Wavy"
+      },
+      "portrait": "wavy",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 1.2
+        },
+        {
+          "part": "long",
+          "len": 2.1,
+          "wavy": true
+        },
+        {
+          "part": "curls",
+          "n": 6,
+          "r": 0.42,
+          "ring": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hair_ponytail",
+      "name": {
+        "ko": "포니테일",
+        "en": "Ponytail"
+      },
+      "portrait": "ponytail",
+      "parts": [
+        {
+          "part": "crown",
+          "fringe": 0.15
+        },
+        {
+          "part": "back",
+          "len": 0.9
+        },
+        {
+          "part": "tail",
+          "at": "back",
+          "len": 2.0
+        }
+      ]
+    },
+    {
+      "id": "hair_high_tail",
+      "name": {
+        "ko": "높게 묶은 머리",
+        "en": "High Ponytail"
+      },
+      "portrait": "high_tail",
+      "parts": [
+        {
+          "part": "crown",
+          "fringe": 0.15
+        },
+        {
+          "part": "back",
+          "len": 0.8
+        },
+        {
+          "part": "tail",
+          "at": "top",
+          "len": 2.3
+        }
+      ]
+    },
+    {
+      "id": "hair_braid",
+      "name": {
+        "ko": "땋은 머리",
+        "en": "Braid"
+      },
+      "portrait": "braid",
+      "parts": [
+        {
+          "part": "crown",
+          "fringe": 0.15
+        },
+        {
+          "part": "back",
+          "len": 0.9
+        },
+        {
+          "part": "braid",
+          "at": "back",
+          "len": 2.4
+        }
+      ]
+    },
+    {
+      "id": "hair_twin_braids",
+      "name": {
+        "ko": "양갈래 땋기",
+        "en": "Twin Braids"
+      },
+      "portrait": "twin_braids",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 0.9
+        },
+        {
+          "part": "braid",
+          "at": "sides",
+          "len": 2.0
+        },
+        {
+          "part": "bangs"
+        }
+      ]
+    },
+    {
+      "id": "hair_twin_tails",
+      "name": {
+        "ko": "양갈래",
+        "en": "Twin Tails"
+      },
+      "portrait": "twin_tails",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 0.9
+        },
+        {
+          "part": "tail",
+          "at": "sides",
+          "len": 2.0
+        },
+        {
+          "part": "bangs"
+        }
+      ]
+    },
+    {
+      "id": "hair_bun",
+      "name": {
+        "ko": "올림머리",
+        "en": "Bun"
+      },
+      "portrait": "bun",
+      "parts": [
+        {
+          "part": "crown",
+          "fringe": 0.1
+        },
+        {
+          "part": "back",
+          "len": 0.8
+        },
+        {
+          "part": "bun",
+          "at": "back",
+          "r": 0.55
+        }
+      ]
+    },
+    {
+      "id": "hair_twin_buns",
+      "name": {
+        "ko": "양쪽 똥머리",
+        "en": "Twin Buns"
+      },
+      "portrait": "twin_buns",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "back",
+          "len": 0.8
+        },
+        {
+          "part": "bun",
+          "at": "sides",
+          "r": 0.45
+        },
+        {
+          "part": "bangs"
+        }
+      ]
+    },
+    {
+      "id": "hair_topknot",
+      "name": {
+        "ko": "상투",
+        "en": "Topknot"
+      },
+      "portrait": "topknot",
+      "parts": [
+        {
+          "part": "crown",
+          "fringe": 0.0
+        },
+        {
+          "part": "back",
+          "len": 0.7
+        },
+        {
+          "part": "bun",
+          "at": "top",
+          "r": 0.4
+        }
+      ]
+    },
+    {
+      "id": "hair_mohawk",
+      "name": {
+        "ko": "모히칸",
+        "en": "Mohawk"
+      },
+      "portrait": "mohawk",
+      "parts": [
+        {
+          "part": "crown",
+          "thin": true
+        },
+        {
+          "part": "ridge",
+          "n": 7,
+          "len": 0.9
+        }
+      ]
+    },
+    {
+      "id": "hair_curly",
+      "name": {
+        "ko": "곱슬 머리",
+        "en": "Curly"
+      },
+      "portrait": "curly",
+      "parts": [
+        {
+          "part": "crown"
+        },
+        {
+          "part": "curls",
+          "n": 10,
+          "r": 0.45,
+          "ring": 1.0
+        },
+        {
+          "part": "back",
+          "len": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hair_afro",
+      "name": {
+        "ko": "둥근 곱슬",
+        "en": "Round Curls"
+      },
+      "portrait": "afro",
+      "parts": [
+        {
+          "part": "puff",
+          "r": 1.55
+        }
+      ]
+    }
+  ],
+  "hair_colors": [
+    {
+      "id": "hc_black",
+      "name": {
+        "ko": "검정",
+        "en": "Black"
+      },
+      "color": "#1c1a1e"
+    },
+    {
+      "id": "hc_dark_brown",
+      "name": {
+        "ko": "짙은 갈색",
+        "en": "Dark Brown"
+      },
+      "color": "#3a2618"
+    },
+    {
+      "id": "hc_brown",
+      "name": {
+        "ko": "갈색",
+        "en": "Brown"
+      },
+      "color": "#4a3222"
+    },
+    {
+      "id": "hc_chestnut",
+      "name": {
+        "ko": "밤색",
+        "en": "Chestnut"
+      },
+      "color": "#6a3a20"
+    },
+    {
+      "id": "hc_auburn",
+      "name": {
+        "ko": "적갈색",
+        "en": "Auburn"
+      },
+      "color": "#8a3e1e"
+    },
+    {
+      "id": "hc_copper",
+      "name": {
+        "ko": "구릿빛",
+        "en": "Copper"
+      },
+      "color": "#c45a30"
+    },
+    {
+      "id": "hc_ginger",
+      "name": {
+        "ko": "생강빛",
+        "en": "Ginger"
+      },
+      "color": "#c8763a"
+    },
+    {
+      "id": "hc_light_brown",
+      "name": {
+        "ko": "옅은 갈색",
+        "en": "Light Brown"
+      },
+      "color": "#8a6a48"
+    },
+    {
+      "id": "hc_ash_blonde",
+      "name": {
+        "ko": "잿빛 금발",
+        "en": "Ash Blonde"
+      },
+      "color": "#b09868"
+    },
+    {
+      "id": "hc_blonde",
+      "name": {
+        "ko": "금발",
+        "en": "Blonde"
+      },
+      "color": "#d8c27a"
+    },
+    {
+      "id": "hc_platinum",
+      "name": {
+        "ko": "백금발",
+        "en": "Platinum"
+      },
+      "color": "#e8e0c8"
+    },
+    {
+      "id": "hc_white",
+      "name": {
+        "ko": "흰색",
+        "en": "White"
+      },
+      "color": "#e8e4f0"
+    },
+    {
+      "id": "hc_gray",
+      "name": {
+        "ko": "회색",
+        "en": "Gray"
+      },
+      "color": "#8a8a90"
+    },
+    {
+      "id": "hc_silver_blue",
+      "name": {
+        "ko": "은청색",
+        "en": "Silver Blue"
+      },
+      "color": "#a8b8d0"
+    },
+    {
+      "id": "hc_midnight",
+      "name": {
+        "ko": "짙은 남색",
+        "en": "Midnight"
+      },
+      "color": "#2a3450"
+    },
+    {
+      "id": "hc_wine",
+      "name": {
+        "ko": "포도주색",
+        "en": "Wine"
+      },
+      "color": "#5a1e2e"
+    },
+    {
+      "id": "hc_plum",
+      "name": {
+        "ko": "자두색",
+        "en": "Plum"
+      },
+      "color": "#4a2a5a"
+    },
+    {
+      "id": "hc_moss",
+      "name": {
+        "ko": "이끼색",
+        "en": "Moss"
+      },
+      "color": "#3a5a3a"
+    }
+  ],
+  "eye_styles": [
+    {
+      "id": "eye_round",
+      "name": {
+        "ko": "둥근 눈",
+        "en": "Round"
+      },
+      "cell": 0
+    },
+    {
+      "id": "eye_almond",
+      "name": {
+        "ko": "아몬드 눈",
+        "en": "Almond"
+      },
+      "cell": 1
+    },
+    {
+      "id": "eye_narrow",
+      "name": {
+        "ko": "가는 눈",
+        "en": "Narrow"
+      },
+      "cell": 2
+    },
+    {
+      "id": "eye_sleepy",
+      "name": {
+        "ko": "처진 눈",
+        "en": "Sleepy"
+      },
+      "cell": 3
+    },
+    {
+      "id": "eye_sharp",
+      "name": {
+        "ko": "날카로운 눈",
+        "en": "Sharp"
+      },
+      "cell": 4
+    },
+    {
+      "id": "eye_wide",
+      "name": {
+        "ko": "큰 눈",
+        "en": "Wide"
+      },
+      "cell": 5
+    },
+    {
+      "id": "eye_lashes",
+      "name": {
+        "ko": "속눈썹 눈",
+        "en": "Lashes"
+      },
+      "cell": 6
+    },
+    {
+      "id": "eye_fierce",
+      "name": {
+        "ko": "사나운 눈",
+        "en": "Fierce"
+      },
+      "cell": 7
+    }
+  ],
+  "eye_colors": [
+    {
+      "id": "ec_brown",
+      "name": {
+        "ko": "갈색",
+        "en": "Brown"
+      },
+      "color": "#5a3a22"
+    },
+    {
+      "id": "ec_hazel",
+      "name": {
+        "ko": "담갈색",
+        "en": "Hazel"
+      },
+      "color": "#7a6a3a"
+    },
+    {
+      "id": "ec_amber",
+      "name": {
+        "ko": "호박색",
+        "en": "Amber"
+      },
+      "color": "#c88a2a"
+    },
+    {
+      "id": "ec_green",
+      "name": {
+        "ko": "초록",
+        "en": "Green"
+      },
+      "color": "#4a8a3a"
+    },
+    {
+      "id": "ec_blue",
+      "name": {
+        "ko": "파랑",
+        "en": "Blue"
+      },
+      "color": "#3a72c0"
+    },
+    {
+      "id": "ec_gray",
+      "name": {
+        "ko": "회색",
+        "en": "Gray"
+      },
+      "color": "#7a8494"
+    },
+    {
+      "id": "ec_violet",
+      "name": {
+        "ko": "보라",
+        "en": "Violet"
+      },
+      "color": "#7a4aa8"
+    },
+    {
+      "id": "ec_red",
+      "name": {
+        "ko": "빨강",
+        "en": "Red"
+      },
+      "color": "#b02a2a"
+    },
+    {
+      "id": "ec_gold",
+      "name": {
+        "ko": "금빛",
+        "en": "Gold"
+      },
+      "color": "#d8b040"
+    },
+    {
+      "id": "ec_black",
+      "name": {
+        "ko": "검정",
+        "en": "Black"
+      },
+      "color": "#2a2226"
+    },
+    {
+      "id": "ec_ice",
+      "name": {
+        "ko": "얼음빛",
+        "en": "Ice"
+      },
+      "color": "#9ad0f0"
+    },
+    {
+      "id": "ec_teal",
+      "name": {
+        "ko": "청록",
+        "en": "Teal"
+      },
+      "color": "#2a8a8a"
+    }
+  ],
+  "beards": [
+    {
+      "id": "beard_none",
+      "name": {
+        "ko": "없음",
+        "en": "None"
+      },
+      "parts": []
+    },
+    {
+      "id": "beard_stubble",
+      "name": {
+        "ko": "짧은 수염 자국",
+        "en": "Stubble"
+      },
+      "parts": [
+        {
+          "part": "jaw",
+          "thin": true
+        }
+      ]
+    },
+    {
+      "id": "beard_goatee",
+      "name": {
+        "ko": "염소수염",
+        "en": "Goatee"
+      },
+      "parts": [
+        {
+          "part": "chin",
+          "len": 0.55
+        }
+      ]
+    },
+    {
+      "id": "beard_short",
+      "name": {
+        "ko": "짧은 수염",
+        "en": "Short Beard"
+      },
+      "parts": [
+        {
+          "part": "jaw"
+        },
+        {
+          "part": "chin",
+          "len": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beard_full",
+      "name": {
+        "ko": "덥수룩한 수염",
+        "en": "Full Beard"
+      },
+      "parts": [
+        {
+          "part": "jaw"
+        },
+        {
+          "part": "chin",
+          "len": 0.85
+        }
+      ]
+    },
+    {
+      "id": "beard_long",
+      "name": {
+        "ko": "긴 수염",
+        "en": "Long Beard"
+      },
+      "parts": [
+        {
+          "part": "jaw"
+        },
+        {
+          "part": "chin",
+          "len": 1.5
+        }
+      ]
+    },
+    {
+      "id": "beard_braided",
+      "name": {
+        "ko": "땋은 수염",
+        "en": "Braided Beard"
+      },
+      "parts": [
+        {
+          "part": "jaw"
+        },
+        {
+          "part": "chin",
+          "len": 0.6
+        },
+        {
+          "part": "chin_braid",
+          "len": 1.3
+        }
+      ]
+    }
+  ],
+  "horns": [
+    {
+      "id": "horn_colors",
+      "colors": [
+        "#3a2e2a",
+        "#1e1a1e",
+        "#6a5a4a",
+        "#8a2a2a",
+        "#c8b89a",
+        "#4a3a5a"
+      ]
+    }
+  ],
+  "species_defaults": [
+    {
+      "id": "app_human",
+      "hair_style": [
+        "hair_short",
+        "hair_long"
+      ],
+      "hair_color": "#4a3222",
+      "eye_color": "#5a3a22",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_elf",
+      "hair_style": [
+        "hair_swept",
+        "hair_long"
+      ],
+      "hair_color": "#d8c27a",
+      "eye_color": "#4a8a3a",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_drow",
+      "hair_style": [
+        "hair_long",
+        "hair_long"
+      ],
+      "hair_color": "#e8e4f0",
+      "eye_color": "#b02a2a",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_half_elf",
+      "hair_style": [
+        "hair_messy",
+        "hair_braid"
+      ],
+      "hair_color": "#6a4a2a",
+      "eye_color": "#7a6a3a",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_half_orc",
+      "hair_style": [
+        "hair_mohawk",
+        "hair_ponytail"
+      ],
+      "hair_color": "#1c1a1e",
+      "eye_color": "#c88a2a",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_halfling",
+      "hair_style": [
+        "hair_curly",
+        "hair_bob"
+      ],
+      "hair_color": "#6a3a20",
+      "eye_color": "#5a3a22",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_gnome",
+      "hair_style": [
+        "hair_messy",
+        "hair_twin_tails"
+      ],
+      "hair_color": "#c45a30",
+      "eye_color": "#3a72c0",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_dwarf",
+      "hair_style": [
+        "hair_swept",
+        "hair_twin_braids"
+      ],
+      "hair_color": "#8a3e1e",
+      "eye_color": "#5a3a22",
+      "beard": "beard_braided",
+      "beard_f": "beard_none"
+    },
+    {
+      "id": "app_tiefling",
+      "hair_style": [
+        "hair_swept",
+        "hair_long_bangs"
+      ],
+      "hair_color": "#2a1c2a",
+      "eye_color": "#d8b040",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_astran",
+      "hair_style": [
+        "hair_short",
+        "hair_high_tail"
+      ],
+      "hair_color": "#e6ecf2",
+      "eye_color": "#9ad0f0",
+      "beard": "beard_none"
+    },
+    {
+      "id": "app_dragonborn",
+      "hair_style": [
+        "hair_none",
+        "hair_none"
+      ],
+      "hair_color": "#00000000",
+      "eye_color": "#d8b040",
+      "beard": "beard_none",
+      "no_hair": true
+    }
+  ]
+}

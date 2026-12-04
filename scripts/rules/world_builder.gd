@@ -25,6 +25,16 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	var party: Array = []
 	var others: Array = []
 	var spawn_cells := {}
+	# 생성 화면에서 만든 캐릭터(opts.leader_spec)는 파티 자리 하나를 차지한다 — 같은 클래스 자리, 없으면 첫 파티 자리
+	var leader_sid := ""
+	if opts.has("leader_spec"):
+		for sid: String in loaded["spawns"].keys():
+			var inf: Dictionary = loaded["spawn_info"].get(sid, {})
+			if sid in opts.get("skip", []) or sid.ends_with("_entry") or sid == "return" or str(inf.get("monster", "")) != "" or inf.has("companion") \
+					or str(inf.get("team", "party")) != "party" or RulesDB.get_entry("class", sid).is_empty():
+				continue
+			if leader_sid == "" or sid == str(opts["leader_spec"].get("class", "")):
+				leader_sid = sid
 	for sid: String in loaded["spawns"].keys():
 		spawn_cells[sid] = loaded["spawns"][sid]
 		if sid in opts.get("skip", []) or sid.ends_with("_entry") or sid == "return":
@@ -41,6 +51,17 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			spec["name"] = info["companion"]["name"]
 			c = Builder.build(spec)["creature"]
 			c.team = "neutral"
+		elif sid == leader_sid:
+			var ls: Dictionary = (opts["leader_spec"] as Dictionary).duplicate(true)
+			ls["level"] = level
+			ls["team"] = "party"
+			Builder.fill_asi(ls)
+			var r: Dictionary = Builder.build(ls)
+			c = r["creature"]
+			if c == null:
+				push_warning("생성한 캐릭터 명세가 규칙에 맞지 않아 기본 캐릭터로: %s" % str(r.get("errors", [])))
+				c = Builder.build(Builder.default_spec(sid, level))["creature"]
+			c.set_meta("leader", true)
 		else:
 			c = Builder.build(Builder.default_spec(sid, level))["creature"]
 		c.name = sid
@@ -62,7 +83,10 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			# 들고 다니는 광원(횃불 등): 생물을 따라 움직인다
 			grid.light_sources.append({"id": "carried_" + sid, "cell": loaded["spawns"][sid], "creature": c,
 				"bright": int(info["light"]["bright"]), "dim": int(info["light"].get("dim", 0))})
-		(party if c.team == "party" else others).append(c)
+		if sid == leader_sid:
+			party.push_front(c)  # 만든 캐릭터가 파티 맨 앞(리더)
+		else:
+			(party if c.team == "party" else others).append(c)
 	world["spawn_cells"] = spawn_cells
 	world["transitions"] = RulesDB.get_entry("map", map_id).get("transitions", []).duplicate(true)
 	world["traps"] = loaded["traps"]

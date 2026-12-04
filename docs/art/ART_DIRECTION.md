@@ -115,7 +115,9 @@
 | 나무 잎 샘플 3종(기존 키트 나무, 기법 비교 — 게임에 아직 안 씀) | assets/dungeon_kit/flora.webp → docs/art/samples/tree_leaf_still.png·tree_leaf_anim.gif | `python3 tools/tree_leaf_samples.py docs/art/samples` | 나무 잎 기법 고를 때 |
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
-| 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` | 인형 동작·장비 손볼 때 |
+| 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` (외형: `--hairs=hair_long,hair_braid --body=body_f --hair_color=#d8c27a --beard=`) | 인형 동작·장비·머리 모양 손볼 때 |
+| 눈 모양 시트(외형) | tools/make_eyes.py 안 도트 문자 → assets/ui/creation/eyes.png(열쇠 색 — 초상이 눈 색으로 칠함, 가져오기 무손실 compress/mode=0) | `python3 tools/make_eyes.py` 후 `godot --headless --path . --import` | 눈 모양 추가·수정(appearance.json eye_styles cell과 순서 맞춤) |
+| 외형 확인 시트(초상) | appearance.json → png(머리 모양 전부·눈 전부·수염 전부) | `godot --headless --path . -s res://tools/appearance_sheet.gd -- --out=<png> --species=elf --body=body_f` | 외형 데이터·초상 손볼 때 |
 
 키트에 새 에셋 더하기·다시 굽기: [docs/from_dungeon_and_stone/DUNGEON_KIT.md](../from_dungeon_and_stone/DUNGEON_KIT.md) 4절.
 화면 확인: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30`
@@ -146,6 +148,7 @@
 | 2026-11-30 | 해질녘 그림자: 물체 1.1배 키(나무 0.8), 벽 해 높이 tan 0.72, 그림자 색 푸른 보라 | 디렉션 2단계 — tan 0.6은 2.8 높이 벽 그림자가 4.7칸이라 놀이 공간을 덮어 0.72로(약 3.9칸) |
 | 2026-11-30 | 아이템 아이콘 = 정사각형 클로즈업(칼 손잡이·무기 머리·갑옷 목), 여백 자름(ui_style.item_icon) | 사용자: BG3처럼 칸이 꽉 차게 |
 | 2026-12-03 | 두손 무기 서 있기·걷기 = 배 앞에서 두 손(팔꿈치 굽혀 몸 가까이), 무기는 거의 곧추 세우고 기울기는 화면 평면 안으로만(doll_rig._hold_2h — 앞·뒤 모습은 바깥, 옆모습은 앞, 도끼 머리는 앞) | 사용자: 팔을 앞으로 쭉 뻗은 자세가 "좀비 같다". 인형 카메라가 가팔라 카메라 쪽으로 기운 무기는 눕거나 짧아 보인다 |
+| 2026-12-04 | 외형 꾸미기: 머리카락은 간이 3D 인형 부품(appearance.json parts — 2D 머리 그림을 붙이지 않음), 초상은 같은 부품을 2D로 옮겨 그림, 눈은 열쇠 색 도트 시트(eyes.png) + 눈 색. 체형은 종족마다 성별 하나씩(종족 틀 치수에 배율) | 사용자: 첨부 머리·눈 예시처럼 고르되 인게임에서 이질감 없게. 인형이 4방향으로 돌고 빛을 받아 2D 머리 그림은 따로 논다 → 같은 부품·같은 셰이더로 |
 | 2026-12-03 | 장대(지팡이·창·미늘창) 서 있기·걷기 = 오른손 하나로 몸 옆에 곧게 짚음(공격만 두 손) | 두 손으로 앞에 세우면 왼손이 자루 위를 잡느라 두 팔이 앞으로 뻗음("좀비") — 마법사 지팡이답게 |
 
 ## 5. 할 일 (아트)

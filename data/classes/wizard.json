@@ -1101,5 +1101,10 @@
     "shield": false
   },
   "source": "SRD 5.2.1",
-  "multiclass": {}
+  "multiclass": {},
+  "glyph": "book",
+  "summary": {
+    "ko": "책으로 마법을 공부하는 학자. 가장 많은 주문을 익힌다.",
+    "en": "A scholar of arcane lore with the widest choice of spells."
+  }
 }

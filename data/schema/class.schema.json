@@ -1253,6 +1253,12 @@
           }
         }
       }
+    },
+    "glyph": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object"
     }
   }
 }

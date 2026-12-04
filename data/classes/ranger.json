@@ -1057,5 +1057,10 @@
       "choose": 1,
       "from": "class"
     }
+  },
+  "glyph": "bow",
+  "summary": {
+    "ko": "황야를 누비는 사냥꾼. 활과 짐승, 자연 주문으로 적을 쫓는다.",
+    "en": "A hunter of the wilds who tracks prey with bow and nature magic."
   }
 }

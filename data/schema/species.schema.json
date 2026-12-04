@@ -225,6 +225,9 @@
         },
         "default_lineage": {
           "type": "string"
+        },
+        "summary": {
+          "type": "object"
         }
       }
     },

@@ -713,5 +713,10 @@
       "from": "any"
     }
   },
-  "always_prepared": {}
+  "always_prepared": {},
+  "glyph": "voice",
+  "summary": {
+    "ko": "노래와 이야기로 마법을 엮는 재주꾼. 동료를 돕고 적을 흔든다.",
+    "en": "A performer who weaves magic through song, aiding allies and unsettling foes."
+  }
 }

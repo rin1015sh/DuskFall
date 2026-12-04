@@ -61,6 +61,10 @@
           "#5a3a24"
         ],
         "extras": []
+      },
+      "summary": {
+        "ko": "어디에나 있는 다재다능한 사람들. 무기 훈련과 넉넉한 짐을 가진다.",
+        "en": "Versatile folk found everywhere, trained in arms and able to carry more."
       }
     },
     {
@@ -133,7 +137,11 @@
           "pointed_ears"
         ]
       },
-      "default_lineage": "elf_high"
+      "default_lineage": "elf_high",
+      "summary": {
+        "ko": "오래 사는 숲과 별의 사람들. 어둠을 보고 매혹에 강하다.",
+        "en": "Long-lived folk of forest and starlight who see in the dark and resist charms."
+      }
     },
     {
       "id": "drow",
@@ -219,7 +227,11 @@
         ],
         "extras": []
       },
-      "default_lineage": "drow_moonlit"
+      "default_lineage": "drow_moonlit",
+      "summary": {
+        "ko": "지하에서 온 엘프. 뛰어난 암시야와 타고난 마법을 지닌다.",
+        "en": "Elves of the deep places, with superior darkvision and innate magic."
+      }
     },
     {
       "id": "half_elf",
@@ -281,7 +293,11 @@
         ],
         "extras": []
       },
-      "default_lineage": "half_elf_high"
+      "default_lineage": "half_elf_high",
+      "summary": {
+        "ko": "두 혈통을 이어받은 사람들. 엘프의 감각과 사람의 재주를 함께 가진다.",
+        "en": "Heirs of two bloodlines, blending elven senses with human adaptability."
+      }
     },
     {
       "id": "half_orc",
@@ -350,6 +366,10 @@
         "extras": [
           "tusks"
         ]
+      },
+      "summary": {
+        "ko": "거친 힘을 지닌 혈통. 쓰러져도 버티고 치명타가 무겁다.",
+        "en": "Folk of fierce strength who endure deadly blows and hit hard."
       }
     },
     {
@@ -401,7 +421,11 @@
           "curly_hair"
         ]
       },
-      "default_lineage": "halfling_swiftfoot"
+      "default_lineage": "halfling_swiftfoot",
+      "summary": {
+        "ko": "작고 날랜 사람들. 운이 좋아 실수를 다시 굴린다.",
+        "en": "Small, nimble folk whose luck turns failures around."
+      }
     },
     {
       "id": "dwarf",
@@ -460,7 +484,11 @@
           "beard"
         ]
       },
-      "default_lineage": "dwarf_hill"
+      "default_lineage": "dwarf_hill",
+      "summary": {
+        "ko": "산과 돌의 사람들. 단단하고 독에 강하다.",
+        "en": "Sturdy folk of stone and mountain, resilient against poison."
+      }
     },
     {
       "id": "gnome",
@@ -500,7 +528,11 @@
           "big_nose"
         ]
       },
-      "default_lineage": "gnome_rock"
+      "default_lineage": "gnome_rock",
+      "summary": {
+        "ko": "호기심 많은 작은 사람들. 마법에 대한 정신 내성이 좋다.",
+        "en": "Curious small folk with sharp minds that shrug off magic."
+      }
     },
     {
       "id": "tiefling",
@@ -540,7 +572,11 @@
           "tail"
         ]
       },
-      "default_lineage": "tiefling_infernal"
+      "default_lineage": "tiefling_infernal",
+      "summary": {
+        "ko": "이계의 피가 섞인 혈통. 불에 강하고 타고난 주문을 쓴다.",
+        "en": "Folk touched by otherworldly blood, resistant to fire with innate spells."
+      }
     },
     {
       "id": "astran",
@@ -656,6 +692,10 @@
           "#5a3a24"
         ],
         "extras": []
+      },
+      "summary": {
+        "ko": "별빛을 닮은 이주민. 타고난 정신 수련으로 마음을 지킨다.",
+        "en": "Star-touched wanderers whose trained minds guard against intrusion."
       }
     },
     {
@@ -692,7 +732,11 @@
         ],
         "extras": []
       },
-      "default_lineage": "dragonborn_red"
+      "default_lineage": "dragonborn_red",
+      "summary": {
+        "ko": "용의 피를 이은 혈통. 조상 원소의 숨결을 내뿜고 그 피해에 강하다.",
+        "en": "Folk of draconic blood who breathe their ancestor's element and resist it."
+      }
     }
   ],
   "lineages": [

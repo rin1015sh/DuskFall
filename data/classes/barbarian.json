@@ -1127,5 +1127,10 @@
     "armor_training": [
       "shield"
     ]
+  },
+  "glyph": "surge",
+  "summary": {
+    "ko": "분노로 싸우는 원초의 전사. 체력이 높고 받는 물리 피해를 줄인다.",
+    "en": "A primal warrior who fights in a rage, tough and hard to hurt."
   }
 }

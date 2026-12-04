@@ -3,6 +3,7 @@ extends RefCounted
 ## 화면(character_creation.gd)은 이 모델을 바꾸고 다시 그리기만 한다. 규칙 검증은 CharacterBuilder가 한다.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
+const Appearance := preload("res://scripts/rules/appearance.gd")
 const ABILITIES := ["str", "dex", "con", "int", "wis", "cha"]
 
 var spec: Dictionary = {}
@@ -18,6 +19,7 @@ func reset(class_id: String) -> void:
 	spec["bonus"] = {}
 	spec["skills"] = []
 	spec["name"] = {"ko": "", "en": ""}
+	spec["appearance"] = Appearance.defaults(str(spec.get("species", "human")), str(spec.get("lineage", "")), "body_m")
 
 
 # ---------- 포인트 구매 ----------
@@ -68,7 +70,7 @@ func final_score(a: String) -> int:
 # ---------- 출신·클래스 ----------
 
 func set_class(class_id: String) -> void:
-	var keep := {"name": spec["name"], "scores": spec["scores"], "bonus": spec["bonus"], "species": spec["species"],
+	var keep := {"name": spec["name"], "scores": spec["scores"], "bonus": spec["bonus"], "species": spec["species"], "appearance": spec.get("appearance", {}),
 		"lineage": spec.get("lineage", ""), "background": spec["background"], "size": spec.get("size", "")}
 	for f: Dictionary in species_choices():
 		if spec.has(str(f["id"])):
@@ -87,6 +89,72 @@ func set_species(id: String) -> void:
 		spec["lineage"] = Builder.lineage_of({"species": id})  # 기본 서브종족(default_lineage)
 	for f: Dictionary in species_choices():
 		spec.erase(str(f["id"]))
+	# 종족을 바꾸면 그 종족 대표 외모로(체형은 그대로 — BG3)
+	spec["appearance"] = Appearance.defaults(id, str(spec["lineage"]), str(spec.get("appearance", {}).get("body", "body_m")))
+
+
+func set_lineage(id: String) -> void:
+	spec["lineage"] = id
+	for f: Dictionary in species_choices():
+		spec.erase(str(f["id"]))
+	var lc: Dictionary = Appearance.entry("lineage_colors").get("map", {})
+	if lc.has(id):
+		spec["appearance"]["skin"] = str(lc[id])  # 드래곤본 조상 색 비늘
+
+
+# ---------- 외형 ----------
+
+func appearance() -> Dictionary:
+	spec["appearance"] = Appearance.normalized(spec.get("appearance", {}), str(spec["species"]), str(spec.get("lineage", "")))
+	return spec["appearance"]
+
+
+func set_appearance(key: String, value: String) -> void:
+	var app := appearance()
+	if key == "body":
+		var fresh := Appearance.defaults(str(spec["species"]), str(spec.get("lineage", "")), value)
+		for k: String in ["hair_style", "eye_style", "beard"]:
+			app[k] = fresh[k]  # 체형을 바꾸면 그 체형 대표 머리·눈·수염(색은 그대로)
+	app[key] = value
+	spec["appearance"] = Appearance.normalized(app, str(spec["species"]), str(spec.get("lineage", "")))
+
+
+func randomize_appearance(rng: RandomNumberGenerator) -> void:
+	spec["appearance"] = Appearance.randomized(str(spec["species"]), str(spec.get("lineage", "")), str(appearance()["body"]), rng)
+
+
+## 클래스 추천 능력치(default_build scores·bonus)
+func apply_recommended_scores() -> void:
+	var d := Builder.default_spec(str(spec["class"]), 1)
+	spec["scores"] = (d.get("scores", spec["scores"]) as Dictionary).duplicate()
+	spec["bonus"] = (d.get("bonus", {}) as Dictionary).duplicate()
+
+
+## 오리진 '무작위 설정': 종족·혈통·클래스·배경·능력치·기능·외형을 한꺼번에(규칙에 맞게)
+func randomize_all(rng: RandomNumberGenerator) -> void:
+	var classes := RulesDB.ids("class")
+	set_class(str(classes[rng.randi() % classes.size()]))
+	var cls := RulesDB.get_entry("class", str(spec["class"]))
+	var subs: Array = (cls.get("subclasses", []) as Array).filter(func(sc: Dictionary) -> bool: return int(sc.get("level", 3)) <= 1)
+	if not subs.is_empty():
+		spec["subclass"] = str(subs[rng.randi() % subs.size()]["id"])
+	var sps := species_list()
+	set_species(str(sps[rng.randi() % sps.size()]))
+	var lins := lineages(str(spec["species"]))
+	if not lins.is_empty():
+		set_lineage(str(lins[rng.randi() % lins.size()]))
+	var bgs := RulesDB.ids("background")
+	spec["background"] = str(bgs[rng.randi() % bgs.size()])
+	apply_recommended_scores()
+	spec["skills"] = []
+	var from: Array = (cls["skills"]["from"] as Array).duplicate()
+	for i in int(cls["skills"]["choose"]):
+		if from.is_empty():
+			break
+		var pick: String = from.pop_at(rng.randi() % from.size())
+		toggle_skill(pick)
+	var body := "body_f" if rng.randf() < 0.5 else "body_m"
+	spec["appearance"] = Appearance.randomized(str(spec["species"]), str(spec.get("lineage", "")), body, rng)
 
 
 ## 1레벨 클래스·하위 클래스의 고르는 기능(하나 고르는 option·feat — 전투 방식·선호하는 적·자연 탐험가·용의 조상 등).

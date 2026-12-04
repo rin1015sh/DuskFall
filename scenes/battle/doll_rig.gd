@@ -49,7 +49,11 @@ func apply_look(lk: Dictionary) -> void:
 		return
 	look = lk
 	tpl = Cutout.template(str(lk.get("template", "medium")))
-	dims = tpl.get("doll", {})
+	dims = (tpl.get("doll", {}) as Dictionary).duplicate()
+	var mul: Dictionary = lk.get("body_mul", {})  # 외형 체형(성별 — appearance.json body_types doll_mul)
+	for key: String in mul:
+		if dims.has(key):
+			dims[key] = float(dims[key]) * float(mul[key])
 	_build()
 
 
@@ -257,7 +261,8 @@ func _build_body() -> void:
 	var arm := _d("arm", 17)
 	# 엉덩이(골반) → 몸통 → 목 → 머리
 	var hips := _joint("hips", root, Vector3(0, leg, 0))
-	_ball(hips, waist, m_skin2, Vector3(0, -0.5, 0), Vector3(1.0, 0.7, depth / waist))
+	var hip_k := float(lk.get("body_mul", {}).get("hip", 1.0))  # 골반 너비(체형)
+	_ball(hips, waist, m_skin2, Vector3(0, -0.5, 0), Vector3(hip_k, 0.7, depth / waist))
 	var chest := _joint("chest", hips, Vector3.ZERO)
 	var tm := CylinderMesh.new()  # 몸통: 위가 넓은 납작 원기둥(어깨 → 허리)
 	tm.top_radius = sh
@@ -298,10 +303,16 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 	var extras: Array = look.get("extras", [])
 	var c := Vector3(0, hr, 0)
 	_ball(head, hr, m_skin, c, Vector3(0.95, 1.0, 0.95))
-	# 눈: 앞쪽 두 점(창 1화소)
+	# 눈: 앞쪽 두 점(창 1화소) — 외형 눈 색이 있으면 그 색의 짙은 쪽(도트 1화소에서 검정과 구별되게)
+	var m_eye := m_dark
+	if look.has("eye_color"):
+		m_eye = _mat(Color(str(look["eye_color"])).darkened(0.25), 4)
 	for ex: float in [-0.36, 0.36]:
-		_box(head, Vector3(1.0, 1.4, 1.0), m_dark, c + Vector3(hr * ex, -hr * 0.05, hr * 0.9))
-	if hair.a > 0.01 and _head_shape() != "helmet":
+		_box(head, Vector3(1.0, 1.4, 1.0), m_eye, c + Vector3(hr * ex, -hr * 0.05, hr * 0.9))
+	if look.has("hair_parts"):
+		if hair.a > 0.01:
+			_build_hair(head, hr, c, hair, m_hair, _head_shape() == "helmet")
+	elif hair.a > 0.01 and _head_shape() != "helmet":
 		# 머리카락: 정수리·뒤통수를 덮는 반구(앞은 이마까지) + 뒷머리
 		var hm := SphereMesh.new()
 		hm.radius = hr * 1.07
@@ -315,17 +326,145 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 		for sx: float in [-1.0, 1.0]:
 			_cone(head, hr * 0.28, hr * 0.9, m_skin, c + Vector3(sx * hr * 1.05, hr * 0.1, -hr * 0.1), Vector3(0, 0, -sx * 70.0))
 	if "horns" in extras:
-		var hc := _mat(Color("#3a2e2a"), 0, K.WOOD)
+		var hc := _mat(Color(str(look.get("horn_color", "#3a2e2a"))), 0, K.WOOD)
 		for sx: float in [-1.0, 1.0]:
 			_cone(head, hr * 0.3, hr * 1.1, hc, c + Vector3(sx * hr * 0.55, hr * 1.25, hr * 0.05), Vector3(-25, 0, -sx * 28.0))
 	if "beard" in extras:
 		_ball(head, hr * 0.7, m_hair, c + Vector3(0, -hr * 0.62, hr * 0.48), Vector3(1.0, 1.0, 0.6))
+	if look.has("beard_parts") and hair.a > 0.01:
+		_build_beard(head, hr, c, hair, Color(str(look.get("skin", "#c99a7a"))))
 	if "tusks" in extras:
 		var tc := _mat(Color("#ece2cc"))
 		for sx: float in [-0.4, 0.4]:
 			_cone(head, 0.6, 1.5, tc, c + Vector3(hr * sx, -hr * 0.4, hr * 0.85))
 	if "snout" in extras:
 		_box(head, Vector3(hr * 0.9, hr * 0.6, hr * 0.9), m_skin, c + Vector3(0, -hr * 0.25, hr * 1.0))
+
+
+# ---------- 외형: 머리 모양·수염(appearance.json parts — 길이 단위 = 머리 반지름 hr) ----------
+## 머리 기준 좌표: c = 머리 가운데, +z 앞, +y 위, 캐릭터 오른쪽 = -x. 투구를 쓰면 정수리 부품은 숨기고 뒤로 늘어진 부품만 남긴다.
+
+const HAIR_UNDER_HELMET := ["back", "long", "side_locks", "tail", "braid"]
+
+
+func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, helmet: bool) -> void:
+	var m_tie := _mat(hair.darkened(0.45), 0, K.LEATHER)
+	for part: Dictionary in look.get("hair_parts", []):
+		var kind := str(part.get("part", ""))
+		if helmet and not kind in HAIR_UNDER_HELMET:
+			continue
+		if helmet and kind in ["tail", "braid"] and str(part.get("at", "back")) == "top":
+			continue
+		var ln := float(part.get("len", 1.0))
+		match kind:
+			"crown":
+				var hm := SphereMesh.new()
+				var thin := bool(part.get("thin", false))
+				hm.radius = hr * (1.015 if thin else 1.07)
+				hm.height = hm.radius
+				hm.is_hemisphere = true
+				hm.radial_segments = 14
+				hm.rings = 5
+				var fr := float(part.get("fringe", 0.3))
+				_mesh(head, hm, _mat(hair.lerp(Color(str(look.get("skin", "#c99a7a"))), 0.55), 0, K.HAIR) if thin else m,
+					c + Vector3(0, hr * (0.12 if thin else 0.22), -hr * 0.04), Vector3(-14.0 - (0.3 - fr) * 60.0, 0, 0))
+			"back":
+				_ball(head, hr * 0.9, m, c + Vector3(0, -hr * (0.1 + (ln - 0.9) * 0.35), -hr * 0.3), Vector3(1.05, ln, 0.85))
+			"long":
+				var half := ln * 0.5
+				_ball(head, hr, m, c + Vector3(0, -hr * (half - 0.25), -hr * 0.5), Vector3(0.98, half, 0.55))
+				if bool(part.get("wavy", false)):
+					for i in 3:
+						for sx: float in [-1.0, 1.0]:
+							_ball(head, hr * 0.32, m, c + Vector3(sx * hr * 0.82, -hr * (0.6 + i * ln * 0.28), -hr * 0.35))
+			"side_locks":
+				for sx: float in [-1.0, 1.0]:
+					_ball(head, hr, m, c + Vector3(sx * hr * 0.84, -hr * (ln * 0.5 - 0.2), -hr * 0.12), Vector3(0.28, ln * 0.5, 0.36))
+			"bangs":
+				_ball(head, hr, m, c + Vector3(0, hr * 0.64, hr * 0.62), Vector3(0.84, 0.26, 0.34))
+			"tuft":
+				_ball(head, hr, m, c + Vector3(0, hr * 0.82, -hr * 0.3), Vector3(0.86, 0.42, 0.95))
+			"tail", "braid":
+				var braid := kind == "braid"
+				var at := str(part.get("at", "back"))
+				var starts: Array = []
+				match at:
+					"top": starts = [[Vector3(0, hr * 1.05, -hr * 0.45), Vector3(0, 0.2, -1.0)]]
+					"sides": starts = [[Vector3(hr * 0.95, hr * 0.35, -hr * 0.25), Vector3(0.35, -1.0, -0.2)], [Vector3(-hr * 0.95, hr * 0.35, -hr * 0.25), Vector3(-0.35, -1.0, -0.2)]]
+					_: starts = [[Vector3(0, hr * 0.15, -hr * 0.95), Vector3(0, -0.85, -0.5)]]
+				for st: Array in starts:
+					var p: Vector3 = c + (st[0] as Vector3)
+					var dir: Vector3 = (st[1] as Vector3).normalized()
+					_ball(head, hr * 0.24, m_tie, p)  # 묶은 끈
+					var n := maxi(2, int(ceil(ln / (0.34 if braid else 0.42))))
+					for i in n:
+						var t := float(i) / float(n)
+						dir = dir.lerp(Vector3(dir.x * 0.4, -1.0, -0.1), 0.5).normalized()  # 늘어지며 아래로
+						p += dir * hr * (0.34 if braid else 0.42)
+						var r := hr * (0.27 if braid else 0.4) * (1.0 - t * 0.35)
+						var off := Vector3(hr * 0.1 * (1.0 if i % 2 == 0 else -1.0), 0, 0) if braid else Vector3.ZERO
+						_ball(head, r, m, p + off, Vector3(1.0, 1.15, 0.9))
+					if braid:
+						_ball(head, hr * 0.17, m_tie, p + dir * hr * 0.3)
+			"bun":
+				var r2 := hr * float(part.get("r", 0.5))
+				match str(part.get("at", "back")):
+					"top": _ball(head, r2, m, c + Vector3(0, hr * 1.15, -hr * 0.15))
+					"sides":
+						for sx: float in [-1.0, 1.0]:
+							_ball(head, r2, m, c + Vector3(sx * hr * 0.78, hr * 0.85, -hr * 0.2))
+					_: _ball(head, r2, m, c + Vector3(0, hr * 0.4, -hr * 1.0))
+			"spikes":
+				var n2 := int(part.get("n", 7))
+				for i in n2:
+					var a := TAU * float(i) / float(n2) + 0.3
+					var pos := Vector3(cos(a) * hr * 0.55, hr * 0.85, sin(a) * hr * 0.55 - hr * 0.1)
+					var tilt := Vector3(rad_to_deg(sin(a)) * 0.6, 0, -rad_to_deg(cos(a)) * 0.6)
+					_cone(head, hr * 0.28, hr * ln, m, c + pos, tilt)
+			"ridge":
+				var n3 := int(part.get("n", 6))
+				for i in n3:
+					# 머리 둘레 위 점: 각 a2를 정수리에서 앞(+)·뒤(-)로 잰다(이마 50° → 뒤통수 -110°)
+					var a2 := deg_to_rad(lerpf(50.0, -110.0, float(i) / float(maxi(n3 - 1, 1))))
+					var nrm := Vector3(0, cos(a2), sin(a2))
+					_cone(head, hr * 0.34, hr * ln * (1.0 - absf(a2 + 0.5) * 0.25), m, c + nrm * hr * (0.95 + ln * 0.3), Vector3(rad_to_deg(a2), 0, 0))
+			"curls":
+				var n4 := int(part.get("n", 8))
+				var rr := hr * float(part.get("r", 0.45))
+				var ring := hr * float(part.get("ring", 1.0))
+				for i in n4:
+					var a3 := TAU * float(i) / float(n4)
+					var y := hr * (0.35 if i % 2 == 0 else 0.7)
+					var rad := ring * (0.95 if i % 2 == 0 else 0.7)
+					_ball(head, rr, m, c + Vector3(cos(a3) * rad, y, sin(a3) * rad - hr * 0.1))
+				_ball(head, rr * 1.2, m, c + Vector3(0, hr * 1.0, -hr * 0.1))
+			"puff":
+				var rp := hr * float(part.get("r", 1.5))
+				_ball(head, rp, m, c + Vector3(0, hr * 0.35, -hr * 0.25), Vector3(1.0, 0.85, 0.95))
+				for i in 6:
+					var a4 := TAU * float(i) / 6.0
+					_ball(head, rp * 0.4, m, c + Vector3(cos(a4) * rp * 0.8, hr * 0.5 + (i % 2) * hr * 0.4, sin(a4) * rp * 0.75 - hr * 0.25))
+
+
+func _build_beard(head: Node3D, hr: float, c: Vector3, hair: Color, skin: Color) -> void:
+	var m := _mat(hair, 0, K.HAIR)
+	for part: Dictionary in look.get("beard_parts", []):
+		var ln := float(part.get("len", 1.0))
+		match str(part.get("part", "")):
+			"jaw":
+				if bool(part.get("thin", false)):
+					_ball(head, hr, _mat(hair.lerp(skin, 0.45), 0, K.SKIN), c + Vector3(0, -hr * 0.42, hr * 0.36), Vector3(0.97, 0.52, 0.66))
+				else:
+					_ball(head, hr, m, c + Vector3(0, -hr * 0.45, hr * 0.42), Vector3(0.93, 0.56, 0.62))
+			"chin":
+				_ball(head, hr, m, c + Vector3(0, -hr * (0.72 + ln * 0.3), hr * 0.6), Vector3(0.55, 0.28 + ln * 0.42, 0.42))
+			"chin_braid":
+				var p := c + Vector3(0, -hr * 1.2, hr * 0.7)
+				var n := maxi(2, int(ceil(ln / 0.32)))
+				for i in n:
+					p += Vector3(0, -hr * 0.3, hr * 0.03)
+					_ball(head, hr * 0.2 * (1.0 - float(i) / float(n) * 0.3), m, p + Vector3(hr * 0.06 * (1.0 if i % 2 == 0 else -1.0), 0, 0))
+				_ball(head, hr * 0.15, _mat(Color("#8a6a3a"), 0, K.METAL), p + Vector3(0, -hr * 0.22, 0))  # 수염 고리
 
 
 # ---------- 장비(착용 아이템) ----------

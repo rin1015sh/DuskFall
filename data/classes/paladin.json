@@ -943,5 +943,10 @@
       "medium",
       "shield"
     ]
+  },
+  "glyph": "shield",
+  "summary": {
+    "ko": "맹세로 힘을 얻는 성기사. 무기에 신성한 강타를 싣고 동료를 지킨다.",
+    "en": "A holy knight bound by an oath, smiting foes and shielding allies."
   }
 }

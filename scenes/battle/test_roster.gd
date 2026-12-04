@@ -7,8 +7,11 @@ const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
 
 
 ## 결과: {"world", "party", "foes", "nodes"}. monster: test_arena의 goblin_* 자리에 놓을 몬스터.
-static func build(map_id: String = "test_arena", level: int = 1, monster: String = "goblin_warrior") -> Dictionary:
+## leader: 생성 화면에서 만든 캐릭터 명세(있으면 파티 리더 자리에 — WorldBuilder leader_spec)
+static func build(map_id: String = "test_arena", level: int = 1, monster: String = "goblin_warrior", leader: Dictionary = {}) -> Dictionary:
 	var opts := {"level": level}
+	if not leader.is_empty():
+		opts["leader_spec"] = leader
 	if map_id == "test_arena":
 		opts["monster_for"] = func(sid: String, mid: String) -> String: return monster if sid.begins_with("goblin") else mid
 	var b := WorldBuilder.build(map_id, opts)

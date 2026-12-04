@@ -539,5 +539,10 @@
       "choose": 1,
       "from": "class"
     }
+  },
+  "glyph": "dagger_eye",
+  "summary": {
+    "ko": "그림자 속의 솜씨꾼. 급소를 노리고 자물쇠·함정을 다룬다.",
+    "en": "A cunning expert who strikes weak spots and handles locks and traps."
   }
 }

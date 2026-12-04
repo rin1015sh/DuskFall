@@ -55,6 +55,8 @@ static func has_icon(_key: String) -> bool:
 
 ## 행동 키 → [문양, 색]
 static func spec(key: String) -> Array:
+	if key.begins_with("glyph:"):  # 문양 직접: glyph:<문양>:<#색> (생성 화면 클래스 아이콘 — 클래스 데이터 glyph·color)
+		return [key.get_slice(":", 1), Color(key.get_slice(":", 2))]
 	if ACTIONS.has(key):
 		return [ACTIONS[key][0], FAM[ACTIONS[key][1]]]
 	var base := key.get_slice(":", 0)

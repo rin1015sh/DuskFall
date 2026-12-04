@@ -1053,5 +1053,10 @@
     "shield": false
   },
   "source": "SRD 5.2.1",
-  "multiclass": {}
+  "multiclass": {},
+  "glyph": "swirl",
+  "summary": {
+    "ko": "핏속에 마법을 타고난 술사. 주문을 비틀어 다르게 쓴다.",
+    "en": "A caster born with magic in the blood, bending spells to their will."
+  }
 }

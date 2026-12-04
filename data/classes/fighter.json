@@ -616,5 +616,10 @@
       "medium",
       "shield"
     ]
+  },
+  "glyph": "sword",
+  "summary": {
+    "ko": "무기와 갑옷을 가장 잘 다루는 전투 전문가. 한 차례에 더 많이 움직인다.",
+    "en": "A master of weapons and armour who presses on when others falter."
   }
 }
