@@ -115,7 +115,8 @@
 | 나무 잎 샘플 3종(기존 키트 나무, 기법 비교 — 게임에 아직 안 씀) | assets/dungeon_kit/flora.webp → docs/art/samples/tree_leaf_still.png·tree_leaf_anim.gif | `python3 tools/tree_leaf_samples.py docs/art/samples` | 나무 잎 기법 고를 때 |
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
-| 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` (외형: `--hairs=hair_long,hair_braid --body=body_f --hair_color=#d8c27a --beard=`) | 인형 동작·장비·머리 모양 손볼 때 |
+| 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` (외형: `--hairs=hair_long,hair_braid --body=body_f --hair_color=#d8c27a --beard=`, 줄마다 눈 `--eyes=`·수염 `--beards=`) | 인형 동작·장비·머리 모양 손볼 때 |
+| 인형 동작 도트 점검 | doll_sheet 시트(`--scale=1 --frames=8 --dirs=0,2,3,1`) → 외톨이 점·1도트 구멍·창 가장자리 잘림 목록 | `python3 tools/doll_check.py <png> idle,walk [--diag]` | 동작 키·무기 모양·인형 창 크기 손본 뒤 |
 | 눈 모양 시트(외형) | tools/make_eyes.py 안 도트 문자 → assets/ui/creation/eyes.png(열쇠 색 — 초상이 눈 색으로 칠함, 가져오기 무손실 compress/mode=0) | `python3 tools/make_eyes.py` 후 `godot --headless --path . --import` | 눈 모양 추가·수정(appearance.json eye_styles cell과 순서 맞춤) |
 | 외형 확인 시트(초상) | appearance.json → png(머리 모양 전부·눈 전부·수염 전부) | `godot --headless --path . -s res://tools/appearance_sheet.gd -- --out=<png> --species=elf --body=body_f` | 외형 데이터·초상 손볼 때 |
 
@@ -150,6 +151,7 @@
 | 2026-12-03 | 두손 무기 서 있기·걷기 = 배 앞에서 두 손(팔꿈치 굽혀 몸 가까이), 무기는 거의 곧추 세우고 기울기는 화면 평면 안으로만(doll_rig._hold_2h — 앞·뒤 모습은 바깥, 옆모습은 앞, 도끼 머리는 앞) | 사용자: 팔을 앞으로 쭉 뻗은 자세가 "좀비 같다". 인형 카메라가 가팔라 카메라 쪽으로 기운 무기는 눕거나 짧아 보인다 |
 | 2026-12-04 | 외형 꾸미기: 머리카락은 간이 3D 인형 부품(appearance.json parts — 2D 머리 그림을 붙이지 않음), 초상은 같은 부품을 2D로 옮겨 그림, 눈은 열쇠 색 도트 시트(eyes.png) + 눈 색. 체형은 종족마다 성별 하나씩(종족 틀 치수에 배율) | 사용자: 첨부 머리·눈 예시처럼 고르되 인게임에서 이질감 없게. 인형이 4방향으로 돌고 빛을 받아 2D 머리 그림은 따로 논다 → 같은 부품·같은 셰이더로 |
 | 2026-12-04 | 인형 앞모습: 정수리 반구 앞을 -32° 들어 눈·이마가 늘 보이게, 머리 모양 구별은 앞에서 보이는 부품(drape·앞머리 모양·가르마·어깨 땋은 머리·높은 쪽머리)으로. 인형 눈은 머리 가운데 위(+0.14hr)에 눈 모양별 도트 상자(eye_styles doll) | 사용자: 앞모습이 다 같아 보이고 눈이 낮다. 위에서 내려다보는 카메라라 반구가 얼굴을 덮었다 |
+| 2026-12-04 | 인형 창 104×104(발 30도트 위 — 옛 78×76·발 10)·1도트 틈 메우기 판(doll_fill.gdshader)·시위 1도트 굵기, 피격 동작은 고개를 젖히지 않게(가슴만 뒤로, 머리는 살짝 반대로). 인형 눈은 모든 모양에 바깥쪽 흰자 1도트, 수염 19종(콧수염·말린·처진·아랫입술·턱선·구레나룻·볼 구레나룻·두 갈래·현자·두 갈래 땋은 수염 추가) | 사용자: 동작에 씹히거나 어색한 도트 점검, 흰자 없는 눈에 흰 점, 수염도 머리처럼 프리셋. 측정: 찌르기·장대·두손 내려찍기가 옛 창 밖으로 잘렸고 팔·몸 사이 1도트 틈이 프레임마다 깜박였다 |
 | 2026-12-03 | 장대(지팡이·창·미늘창) 서 있기·걷기 = 오른손 하나로 몸 옆에 곧게 짚음(공격만 두 손) | 두 손으로 앞에 세우면 왼손이 자루 위를 잡느라 두 팔이 앞으로 뻗음("좀비") — 마법사 지팡이답게 |
 
 ## 5. 할 일 (아트)

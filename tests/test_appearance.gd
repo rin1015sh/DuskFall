@@ -10,7 +10,7 @@ const Portrait := preload("res://scenes/ui/pixel_portrait.gd")
 const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
 
 const HAIR_PARTS := ["crown", "back", "long", "side_locks", "drape", "bangs", "tuft", "tail", "braid", "bun", "spikes", "ridge", "curls", "puff"]
-const BEARD_PARTS := ["jaw", "chin", "chin_braid"]
+const BEARD_PARTS := ["jaw", "chin", "chin_braid", "fork", "mustache", "soul_patch", "chin_strap", "sideburns", "chops"]
 
 
 func test_data_complete() -> void:
@@ -90,6 +90,13 @@ func test_portrait_styles_differ() -> void:
 		var img := Portrait.paint(Cutout.look_for("elf", app, "wizard"), 0)
 		seen[img.get_data().hex_encode().md5_text()] = true
 	assert_eq(seen.size(), Appearance.list("hair_").size(), "머리 모양마다 초상이 다르다")
+	var seen_b := {}
+	for bd: Dictionary in Appearance.list("beard_"):
+		var app2 := Appearance.defaults("dwarf")
+		app2["beard"] = str(bd["id"])
+		seen_b[Portrait.paint(Cutout.look_for("dwarf", app2, "fighter"), 0).get_data().hex_encode().md5_text()] = true
+	assert_true(Appearance.list("beard_").size() >= 16, "수염 모양 16종 이상")
+	assert_eq(seen_b.size(), Appearance.list("beard_").size(), "수염 모양마다 초상이 다르다")
 	var a := Appearance.defaults("human")
 	var b := a.duplicate()
 	b["eye_color"] = "#b02a2a"

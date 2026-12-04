@@ -2,7 +2,7 @@ extends Node
 ## 간이 3D 인형 확인 시트(그림만): 4방향 × 동작 장면을 한 장 PNG로(창 화소 그대로 × 배율).
 ##   xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> [--species=human] [--anim=idle,walk] [--frames=6] [--scale=4] [--dirs=0,2,3,1] [--times=0,0.14,0.26]
 ##   자세 실험: --ov='{"idle_2h": {"shoulder_r": [-15, 0, 10]}}' (그 동작의 관절 키를 한 자세로)
-##   외형: --hair=hair_ponytail --body=body_f --beard=beard_full --hair_color=#d8c27a --eye_color=#3a72c0 --eye=eye_sharp (appearance.json — 줄마다 다른 머리: --hairs=a,b,c, 눈: --eyes=a,b,c)
+##   외형: --hair=hair_ponytail --body=body_f --beard=beard_full --hair_color=#d8c27a --eye_color=#3a72c0 --eye=eye_sharp (appearance.json — 줄마다 다른 머리: --hairs=a,b,c, 눈: --eyes=a,b,c, 수염: --beards=a,b,c)
 ##   착용: --armor=<아이템 id> --head= --cloak= --hands= --feet= --weapon= --off= (--helmet=1 --boots=1 = 모양 없는 투구·장화)
 
 const Doll := preload("res://scenes/battle/doll_rig.gd")
@@ -43,6 +43,9 @@ func _run() -> void:
 	if hairs.is_empty() and _arg("eyes", "") != "":
 		hairs = _arg("eyes", "").split(",", false)  # 줄마다 눈 모양
 		row_key = "eye_style"
+	if hairs.is_empty() and _arg("beards", "") != "":
+		hairs = _arg("beards", "").split(",", false)  # 줄마다 수염
+		row_key = "beard"
 	var looks: Array = []
 	if not hairs.is_empty():
 		for h: String in hairs:

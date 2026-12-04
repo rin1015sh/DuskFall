@@ -295,7 +295,7 @@ static func _hair_parts(img: Image, body: Dictionary, parts: Array, hr: Array, h
 					var bottom := minf(12.0 + ln * 8.0, H - 1.0)
 					var wavy := bool(part.get("wavy", false))
 					_blob(img, body, 19.5, (6.0 + bottom) * 0.5, 11.2 if not wavy else 12.0, (bottom - 6.0) * 0.5, hr,
-						func(x: int, y: int) -> bool: return not (absf(x - 19.5) < 6.5 and y > 27))
+						func(x: int, y: int) -> bool: return not (absf(x - 19.5) < 6.5 and y > 27) and not (absf(x - 19.5) < 7.6 and y > 19))  # 턱 모서리 뒤는 비움(머리색이 비치면 턱수염처럼 보인다)
 				"tail", "braid":
 					var br := kind == "braid"
 					if at == "back":
@@ -357,7 +357,7 @@ static func _hair_parts(img: Image, body: Dictionary, parts: Array, hr: Array, h
 						for i in steps:
 							var t := float(i) / float(maxi(steps - 1, 1))
 							var wv := sin(t * PI * 3.0) * 0.9 if bool(part.get("wavy", false)) else 0.0
-							_blob(img, body, 19.5 + sx * (9.6 + t * 1.6 + wv), 13.0 + i, 1.8, 1.0, hr)
+							_blob(img, body, 19.5 + sx * (11.0 + t * 1.2 + wv), 13.0 + i, 1.6, 1.0, hr)  # 얼굴(턱선) 밖 — 안으로 들면 수염처럼 보인다
 				"tuft":
 					_blob(img, body, 21.0, 6.5, 8.5, 3.6, hr)
 				"spikes":
@@ -443,7 +443,48 @@ static func _beard_parts(img: Image, body: Dictionary, parts: Array, hr: Array, 
 			"chin":
 				_blob(img, body, 18.5, 25.0 + ln * 2.5, 4.4, 2.2 + ln * 2.8, hr, func(x: int, y: int) -> bool: return not (y == 23 and x >= 16 and x <= 20))
 			"chin_braid":
-				_strand(img, body, Vector2(18.5, 28), Vector2(18.5, minf(28.0 + ln * 5.0, H - 1.0)), 1.6, hr, true)
+				var bxs: Array = [18.5] if int(part.get("n", 1)) < 2 else [16.0, 21.0]
+				for bx: float in bxs:
+					_strand(img, body, Vector2(bx, 28), Vector2(bx, minf(28.0 + ln * 5.0, H - 1.0)), 1.6, hr, true)
+			"fork":
+				for fx: float in [16.0, 21.0]:
+					_blob(img, body, fx, 25.5 + ln * 2.5, 2.2, 2.0 + ln * 2.6, hr, func(x: int, y: int) -> bool: return not (y == 23 and x >= 16 and x <= 20))
+			"mustache":
+				var st := str(part.get("style", "thick"))
+				var x0 := 15 if st != "thin" else 16
+				var x1 := 21 if st != "thin" else 20
+				for x in range(x0, x1 + 1):
+					img.set_pixel(x, 22, hr[1 if x < 19 else 2])
+					if st == "walrus" or (st == "thick" and x > x0 and x < x1):
+						img.set_pixel(x, 23, hr[2 if x < 19 else 3])
+				if st == "walrus":
+					img.set_pixel(x0, 24, hr[2])
+					img.set_pixel(x1, 24, hr[3])
+				if st == "handlebar":
+					img.set_pixel(x0 - 1, 21, hr[1])
+					img.set_pixel(x1 + 1, 21, hr[2])
+					img.set_pixel(x0 - 1, 20, hr[0])
+					img.set_pixel(x1 + 1, 20, hr[1])
+			"soul_patch":
+				for y in range(25, 27):
+					img.set_pixel(18, y, hr[1])
+					img.set_pixel(19, y, hr[2])
+			"chin_strap":
+				for y in range(17, 30):
+					for x in range(10, 29):
+						var nx := (x + 0.5 - 19.0) / 8.2
+						var ny := (y + 0.5 - 17.5) / 9.6
+						var r := nx * nx + ny * ny
+						if r <= 1.0 and r > 0.72 and y > 18:
+							img.set_pixel(x, y, hr[_band(x + 0.5, y + 0.5, 18.0, 21.0, 8.0, 7.0)])
+							body[Vector2i(x, y)] = true
+			"sideburns":
+				for y in range(15, 15 + int(5.0 * ln)):
+					for x: int in [10, 11, 27]:
+						img.set_pixel(x, y, hr[1 if x < 19 else 2])
+			"chops":
+				for cx: float in [12.5, 25.5]:
+					_blob(img, body, cx, 21.5, 2.4, 3.6, hr)
 
 
 ## 눈 한쪽(눈 모양 시트 칸 → 색 칠하기). flip = 화면 오른쪽 눈(좌우 뒤집음)
