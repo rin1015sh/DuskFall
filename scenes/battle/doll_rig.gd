@@ -307,8 +307,7 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 	var m_eye := m_dark
 	if look.has("eye_color"):
 		m_eye = _mat(Color(str(look["eye_color"])).darkened(0.25), 4)
-	for ex: float in [-0.36, 0.36]:
-		_box(head, Vector3(1.0, 1.4, 1.0), m_eye, c + Vector3(hr * ex, -hr * 0.05, hr * 0.9))
+	_build_eyes(head, hr, c, m_eye, hair)
 	if look.has("hair_parts"):
 		if hair.a > 0.01:
 			_build_hair(head, hr, c, hair, m_hair, _head_shape() == "helmet")
@@ -320,7 +319,7 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 		hm.is_hemisphere = true
 		hm.radial_segments = 14
 		hm.rings = 5
-		_mesh(head, hm, m_hair, c + Vector3(0, hr * 0.22, -hr * 0.04), Vector3(-14, 0, 0))
+		_mesh(head, hm, m_hair, c + Vector3(0, hr * 0.24, -hr * 0.06), Vector3(-32, 0, 0))  # 이마·눈이 보이게 앞을 들어 올림
 		_ball(head, hr * 0.9, m_hair, c + Vector3(0, -hr * 0.1, -hr * 0.3), Vector3(1.05, 0.9, 0.85))
 	if "ears_pointed" in extras:
 		for sx: float in [-1.0, 1.0]:
@@ -341,10 +340,40 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 		_box(head, Vector3(hr * 0.9, hr * 0.6, hr * 0.9), m_skin, c + Vector3(0, -hr * 0.25, hr * 1.0))
 
 
+## 눈(외형 eye_style → appearance.json eye_styles doll → 모습 eye_doll): 눈동자 상자 iris [가로, 세로] 도트, white = 바깥쪽 흰자,
+## lash = 위 속눈썹, lid = 내려온 눈꺼풀(졸린 눈), tilt = 바깥 끝 올림(도), brow = 눈썹 기울기(도, 안쪽이 내려감 — 0이면 눈썹 없음), y = 높이 보정(도트).
+func _build_eyes(head: Node3D, hr: float, c: Vector3, m_eye: Material, hair: Color) -> void:
+	var dv: Dictionary = look.get("eye_doll", {})
+	var iris: Array = dv.get("iris", [1.0, 1.4])
+	var ey := hr * 0.14 + float(dv.get("y", 0.0))
+	var skin := Color(str(look.get("skin", "#c99a7a")))
+	var m_white := _mat(Color("#e8e2d4"), 4)
+	var m_lash := _mat(skin.darkened(0.7), 4)
+	var m_lid := _mat(skin.darkened(0.18), 0, K.SKIN)
+	var m_brow := _mat((hair if hair.a > 0.01 else skin).darkened(0.35), 4)
+	for sx: float in [-1.0, 1.0]:
+		var ex := sx * hr * 0.36
+		var ez := sqrt(maxf(0.0, 1.0 - pow(ey / hr, 2) - pow(ex / hr, 2))) * hr * 0.95  # 머리 겉면
+		var tilt := sx * float(dv.get("tilt", 0.0))
+		var p := c + Vector3(ex, ey, ez - 0.1)
+		var w := float(iris[0])
+		var h := float(iris[1])
+		_box(head, Vector3(w, h, 1.0), m_eye, p, Vector3(0, 0, tilt))
+		if bool(dv.get("white", false)):
+			_box(head, Vector3(0.8, minf(h, 1.0), 0.9), m_white, p + Vector3(sx * (w * 0.5 + 0.4), 0, -0.1), Vector3(0, 0, tilt))
+		if bool(dv.get("lash", false)):
+			_box(head, Vector3(w + 1.0, 0.6, 1.0), m_lash, p + Vector3(sx * 0.3, h * 0.5 + 0.25, 0.05), Vector3(0, 0, tilt + sx * 10.0))
+		if bool(dv.get("lid", false)):
+			_box(head, Vector3(w + 0.6, 0.6, 1.05), m_lid, p + Vector3(0, h * 0.5 + 0.3, 0.05))
+		var bw := float(dv.get("brow", 0.0))
+		if bw != 0.0:
+			_box(head, Vector3(w + 1.0, 0.6, 1.0), m_brow, p + Vector3(sx * 0.2, h * 0.5 + 1.0, 0.0), Vector3(0, 0, sx * bw))
+
+
 # ---------- 외형: 머리 모양·수염(appearance.json parts — 길이 단위 = 머리 반지름 hr) ----------
 ## 머리 기준 좌표: c = 머리 가운데, +z 앞, +y 위, 캐릭터 오른쪽 = -x. 투구를 쓰면 정수리 부품은 숨기고 뒤로 늘어진 부품만 남긴다.
 
-const HAIR_UNDER_HELMET := ["back", "long", "side_locks", "tail", "braid"]
+const HAIR_UNDER_HELMET := ["back", "long", "side_locks", "drape", "tail", "braid"]
 
 
 func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, helmet: bool) -> void:
@@ -366,8 +395,17 @@ func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, 
 				hm.radial_segments = 14
 				hm.rings = 5
 				var fr := float(part.get("fringe", 0.3))
+				# 앞머리 선(fringe): 0 = 이마가 훤히, 0.3 = 보통, 0.45 = 눈썹 위까지 — 눈은 늘 보이게 반구 앞을 들어 올린다
 				_mesh(head, hm, _mat(hair.lerp(Color(str(look.get("skin", "#c99a7a"))), 0.55), 0, K.HAIR) if thin else m,
-					c + Vector3(0, hr * (0.12 if thin else 0.22), -hr * 0.04), Vector3(-14.0 - (0.3 - fr) * 60.0, 0, 0))
+					c + Vector3(0, hr * (0.12 if thin else 0.24), -hr * 0.06), Vector3(-32.0 - (0.3 - fr) * 60.0, 0, 0))
+				var pt := str(part.get("parting", ""))
+				if pt != "" and not thin:
+					# 가르마: 정수리에서 이마로 내려오는 어두운 홈(앞에서 보이는 머리 결)
+					var px := 0.0 if pt == "center" else hr * 0.32
+					var m_pt := _mat(hair.darkened(0.4), 0, K.HAIR)
+					for i in 3:
+						var a := deg_to_rad(10.0 + i * 16.0)
+						_box(head, Vector3(0.7, 0.6, hr * 0.32), m_pt, c + Vector3(px, cos(a) * hr * 1.08 + hr * 0.2, sin(a) * hr * 1.08 - hr * 0.06), Vector3(-rad_to_deg(a), 0, 0))
 			"back":
 				_ball(head, hr * 0.9, m, c + Vector3(0, -hr * (0.1 + (ln - 0.9) * 0.35), -hr * 0.3), Vector3(1.05, ln, 0.85))
 			"long":
@@ -381,17 +419,43 @@ func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, 
 				for sx: float in [-1.0, 1.0]:
 					_ball(head, hr, m, c + Vector3(sx * hr * 0.84, -hr * (ln * 0.5 - 0.2), -hr * 0.12), Vector3(0.28, ln * 0.5, 0.36))
 			"bangs":
-				_ball(head, hr, m, c + Vector3(0, hr * 0.64, hr * 0.62), Vector3(0.84, 0.26, 0.34))
+				# 앞머리 모양: straight 일자, side 한쪽으로 쓸어 넘김, part 가운데 갈라 양옆, short 짧은 일자
+				match str(part.get("style", "straight")):
+					"side":
+						_ball(head, hr, m, c + Vector3(-hr * 0.2, hr * 0.74, hr * 0.56), Vector3(0.72, 0.22, 0.3))
+						_ball(head, hr * 0.5, m, c + Vector3(-hr * 0.7, hr * 0.5, hr * 0.6), Vector3(0.6, 0.8, 0.5))
+					"part":
+						for sx: float in [-1.0, 1.0]:
+							_ball(head, hr, m, c + Vector3(sx * hr * 0.5, hr * 0.66, hr * 0.6), Vector3(0.42, 0.28, 0.3))
+					"short":
+						_ball(head, hr, m, c + Vector3(0, hr * 0.74, hr * 0.56), Vector3(0.86, 0.18, 0.36))
+					_:
+						_ball(head, hr, m, c + Vector3(0, hr * 0.74, hr * 0.56), Vector3(0.86, 0.22, 0.32))
+			"drape":
+				# 얼굴 옆에서 어깨 앞으로 늘어진 머리 다발(앞모습에서 긴 머리가 보이게)
+				var wv := bool(part.get("wavy", false))
+				for sx: float in [-1.0, 1.0]:
+					var p0 := c + Vector3(sx * hr * 0.86, hr * 0.15, hr * 0.15)
+					var n := maxi(3, int(ceil(ln / 0.3)))
+					for i in n:
+						var t := float(i) / float(n - 1)
+						var w := hr * 0.12 * sin(t * PI * 3.0) if wv else 0.0
+						var pos := p0 + Vector3(sx * (hr * 0.12 * t + w), -hr * ln * t, hr * 0.35 * t)
+						_ball(head, hr * (0.34 - t * 0.1) * (1.15 if wv else 1.0), m, pos, Vector3(0.9, 1.2, 0.8))
 			"tuft":
 				_ball(head, hr, m, c + Vector3(0, hr * 0.82, -hr * 0.3), Vector3(0.86, 0.42, 0.95))
 			"tail", "braid":
 				var braid := kind == "braid"
 				var at := str(part.get("at", "back"))
 				var starts: Array = []
+				var sw := float(part.get("swing", 0.0))  # 옆으로 흘러 앞에서도 끝이 보이게
 				match at:
-					"top": starts = [[Vector3(0, hr * 1.05, -hr * 0.45), Vector3(0, 0.2, -1.0)]]
+					"top": starts = [[Vector3(0, hr * 1.05, -hr * 0.45), Vector3(sw, 0.2, -1.0)]]
 					"sides": starts = [[Vector3(hr * 0.95, hr * 0.35, -hr * 0.25), Vector3(0.35, -1.0, -0.2)], [Vector3(-hr * 0.95, hr * 0.35, -hr * 0.25), Vector3(-0.35, -1.0, -0.2)]]
-					_: starts = [[Vector3(0, hr * 0.15, -hr * 0.95), Vector3(0, -0.85, -0.5)]]
+					"shoulder": starts = [[Vector3(hr * 0.8, hr * 0.0, -hr * 0.3), Vector3(0.45, -0.6, 0.9)]]  # 한쪽 어깨 앞으로
+					"front_sides": starts = [[Vector3(hr * 0.88, hr * 0.05, -hr * 0.1), Vector3(0.2, -0.7, 0.75)], [Vector3(-hr * 0.88, hr * 0.05, -hr * 0.1), Vector3(-0.2, -0.7, 0.75)]]
+					_: starts = [[Vector3(0, hr * 0.15, -hr * 0.95), Vector3(sw, -0.85, -0.5)]]
+				var fwd := at in ["shoulder", "front_sides"]
 				for st: Array in starts:
 					var p: Vector3 = c + (st[0] as Vector3)
 					var dir: Vector3 = (st[1] as Vector3).normalized()
@@ -399,7 +463,7 @@ func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, 
 					var n := maxi(2, int(ceil(ln / (0.34 if braid else 0.42))))
 					for i in n:
 						var t := float(i) / float(n)
-						dir = dir.lerp(Vector3(dir.x * 0.4, -1.0, -0.1), 0.5).normalized()  # 늘어지며 아래로
+						dir = dir.lerp(Vector3(dir.x * 0.4 + sw * 0.6, -1.0, 0.35 if fwd else -0.1), 0.5 if not fwd else 0.3).normalized()  # 늘어지며 아래로
 						p += dir * hr * (0.34 if braid else 0.42)
 						var r := hr * (0.27 if braid else 0.4) * (1.0 - t * 0.35)
 						var off := Vector3(hr * 0.1 * (1.0 if i % 2 == 0 else -1.0), 0, 0) if braid else Vector3.ZERO
@@ -413,6 +477,9 @@ func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, 
 					"sides":
 						for sx: float in [-1.0, 1.0]:
 							_ball(head, r2, m, c + Vector3(sx * hr * 0.78, hr * 0.85, -hr * 0.2))
+					"back_high":
+						_ball(head, r2, m, c + Vector3(0, hr * 0.95, -hr * 0.78))  # 정수리 너머로 보이는 높은 쪽머리
+						_ball(head, r2 * 0.5, m_tie, c + Vector3(0, hr * 0.62, -hr * 0.62))
 					_: _ball(head, r2, m, c + Vector3(0, hr * 0.4, -hr * 1.0))
 			"spikes":
 				var n2 := int(part.get("n", 7))
@@ -421,6 +488,10 @@ func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, 
 					var pos := Vector3(cos(a) * hr * 0.55, hr * 0.85, sin(a) * hr * 0.55 - hr * 0.1)
 					var tilt := Vector3(rad_to_deg(sin(a)) * 0.6, 0, -rad_to_deg(cos(a)) * 0.6)
 					_cone(head, hr * 0.28, hr * ln, m, c + pos, tilt)
+				for i in int(part.get("front", 0)):
+					# 이마 위로 삐친 앞머리 뾰족 다발(앞모습)
+					var fx := lerpf(-0.55, 0.55, float(i) / float(maxi(int(part["front"]) - 1, 1)))
+					_cone(head, hr * 0.26, hr * ln * 0.9, m, c + Vector3(fx * hr, hr * 0.62, hr * 0.62), Vector3(70.0, 0, -fx * 50.0))
 			"ridge":
 				var n3 := int(part.get("n", 6))
 				for i in n3:

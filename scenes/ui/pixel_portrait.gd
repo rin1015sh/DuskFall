@@ -287,7 +287,7 @@ static func _hair_parts(img: Image, body: Dictionary, parts: Array, hr: Array, h
 		var kind := str(part.get("part", ""))
 		var ln := float(part.get("len", 1.0))
 		var at := str(part.get("at", "back"))
-		if helmet and not kind in ["long", "side_locks", "tail", "braid"]:
+		if helmet and not kind in ["long", "side_locks", "drape", "tail", "braid"]:
 			continue
 		if behind:
 			match kind:
@@ -308,6 +308,8 @@ static func _hair_parts(img: Image, body: Dictionary, parts: Array, hr: Array, h
 				"bun":
 					if at == "back":
 						_blob(img, body, 29.0, 10.0, 3.6, 3.6, hr)
+					elif at == "back_high":
+						_blob(img, body, 27.5, 4.5, 3.8, 3.4, hr)  # 정수리 너머 높은 쪽머리
 				"puff":
 					_blob(img, body, 20.0, 12.5, 14.0, 12.0, hr)
 		else:
@@ -332,9 +334,14 @@ static func _hair_parts(img: Image, body: Dictionary, parts: Array, hr: Array, h
 							img.set_pixel(x, y, ramp[b])
 							body[Vector2i(x, y)] = true
 				"bangs":
+					var bst := str(part.get("style", "straight"))
 					for y in range(8, 15):
 						for x in range(11, 28):
 							var jag := 13.0 + float((x * 5) % 3) * 0.7
+							match bst:
+								"short": jag -= 2.0
+								"side": jag = 9.0 + (27.0 - x) * 0.32 + float((x * 5) % 3) * 0.5  # 한쪽으로 쓸어 넘김
+								"part": jag = 10.0 + absf(x - 19.5) * 0.5 if absf(x - 19.5) > 1.2 else 7.0  # 가운데 가르마
 							if y <= jag:
 								img.set_pixel(x, y, hr[_band(x + 0.5, y + 0.5, 18.0, 9.0, 9.0, 6.0)])
 								body[Vector2i(x, y)] = true
@@ -342,6 +349,15 @@ static func _hair_parts(img: Image, body: Dictionary, parts: Array, hr: Array, h
 					var bottom2 := minf(13.0 + ln * 7.5, H - 1.0)
 					for x0: float in [9.5, 28.5]:
 						_blob(img, body, x0, (11.0 + bottom2) * 0.5, 1.9, (bottom2 - 11.0) * 0.5, hr)
+				"drape":
+					# 얼굴 옆에서 어깨 앞으로 늘어진 다발
+					var bottom3 := minf(16.0 + ln * 8.0, H - 1.0)
+					for sx: float in [-1.0, 1.0]:
+						var steps := int(bottom3 - 13.0)
+						for i in steps:
+							var t := float(i) / float(maxi(steps - 1, 1))
+							var wv := sin(t * PI * 3.0) * 0.9 if bool(part.get("wavy", false)) else 0.0
+							_blob(img, body, 19.5 + sx * (9.6 + t * 1.6 + wv), 13.0 + i, 1.8, 1.0, hr)
 				"tuft":
 					_blob(img, body, 21.0, 6.5, 8.5, 3.6, hr)
 				"spikes":
@@ -387,6 +403,11 @@ static func _hair_parts(img: Image, body: Dictionary, parts: Array, hr: Array, h
 								img.set_pixel(x, y, hr[b2])
 								body[Vector2i(x, y)] = true
 				"tail", "braid":
+					if at == "shoulder":
+						_strand(img, body, Vector2(28.0, 15), Vector2(27.0, minf(18.0 + ln * 6.5, H - 2.0)), 2.2, hr, kind == "braid")
+					elif at == "front_sides":
+						for sx: float in [-1.0, 1.0]:
+							_strand(img, body, Vector2(19.5 + sx * 9.5, 15), Vector2(19.5 + sx * 9.0, minf(17.0 + ln * 6.5, H - 2.0)), 1.9, hr, kind == "braid")
 					if at == "top":
 						_blob(img, body, 22.0, 3.5, 3.0, 2.6, hr)
 						_strand(img, body, Vector2(25, 5), Vector2(30.5, minf(8.0 + ln * 6.0, H - 2.0)), 2.6, hr, kind == "braid")

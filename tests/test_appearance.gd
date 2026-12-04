@@ -9,7 +9,7 @@ const Doll := preload("res://scenes/battle/doll_rig.gd")
 const Portrait := preload("res://scenes/ui/pixel_portrait.gd")
 const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
 
-const HAIR_PARTS := ["crown", "back", "long", "side_locks", "bangs", "tuft", "tail", "braid", "bun", "spikes", "ridge", "curls", "puff"]
+const HAIR_PARTS := ["crown", "back", "long", "side_locks", "drape", "bangs", "tuft", "tail", "braid", "bun", "spikes", "ridge", "curls", "puff"]
 const BEARD_PARTS := ["jaw", "chin", "chin_braid"]
 
 
@@ -76,6 +76,7 @@ func test_doll_builds_every_style() -> void:
 	assert_true(int(meshes["hair_long"]) > int(meshes["hair_none"]), "긴 머리는 부품이 더 많다")
 	assert_true(int(meshes["hair_ponytail"]) > int(meshes["hair_short"]), "꼬리 머리는 공 사슬")
 	assert_true(int(meshes["beard_long"]) > int(meshes["beard_none"]), "수염 부품")
+	assert_true(int(meshes["hair_long"]) > int(meshes["hair_bob"]), "긴 머리는 앞으로 늘어진 다발(drape)이 더 있다")
 	# 체형: 여성은 어깨 치수가 줄어든다
 	d.apply_look(Cutout.look_for("human", Appearance.defaults("human", "", "body_f"), "fighter"))
 	assert_true(float(d.dims["shoulder"]) < 7.5, "체형 배율이 인형 치수에")
@@ -135,3 +136,26 @@ func test_leader_spec_takes_party_slot() -> void:
 	assert_eq(b["party"].size(), 4, "파티 인원은 그대로")
 	var wizards: Array = b["party"].filter(func(c: Node) -> bool: return c.class_id == "wizard")
 	assert_eq(wizards.size(), 1, "같은 클래스 자리를 차지(위저드가 둘이 되지 않음)")
+
+
+## 눈 모양은 인형에도(eye_doll) — 모양마다 머리 부품이 다르고, 눈은 머리 가운데보다 위
+func test_doll_eye_styles() -> void:
+	var d: Node3D = own(Doll.new())
+	var sigs := {}
+	for e: Dictionary in Appearance.list("eye_"):
+		assert_true(e.has("doll") and e["doll"].has("iris"), "%s: 인형 눈 값" % e["id"])
+		var app := Appearance.defaults("human")
+		app["eye_style"] = str(e["id"])
+		var lk := Cutout.look_for("human", app, "fighter")
+		assert_eq(lk["eye_doll"], e["doll"], "모습에 인형 눈")
+		d.apply_look(lk)
+		var head: Node3D = d.j.get("head")
+		var sig := []
+		var hr := float(d.dims.get("head_r", 6))
+		for ch: Node in head.get_children():
+			if ch is MeshInstance3D and (ch as MeshInstance3D).mesh is BoxMesh and (ch as Node3D).position.z > hr * 0.7:
+				sig.append("%s@%s" % [(ch as MeshInstance3D).mesh.size, (ch as Node3D).position.snapped(Vector3.ONE * 0.01)])
+				if e["id"] == "eye_round":
+					assert_true((ch as Node3D).position.y > hr, "눈이 머리 가운데(hr)보다 위")
+		sigs[str(sig)] = true
+	assert_eq(sigs.size(), Appearance.list("eye_").size(), "눈 모양마다 인형 눈이 다르다")

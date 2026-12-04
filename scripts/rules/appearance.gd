@@ -127,7 +127,7 @@ static func normalized(app: Dictionary, species_id: String, lineage_id: String =
 	return out
 
 
-## 모습(Cutout.look)에 외형을 덮어쓴다 — 인형·초상이 읽는 키: skin·hair·hair_style·hair_parts·eye_color·eye_style·eye_cell·beard_parts·horn_color·body_mul
+## 모습(Cutout.look)에 외형을 덮어쓴다 — 인형·초상이 읽는 키: skin·hair·hair_style·hair_parts·eye_color·eye_style·eye_cell·eye_doll·beard_parts·horn_color·body_mul
 static func apply_to_look(lk: Dictionary, app: Dictionary) -> void:
 	if app.is_empty():
 		return
@@ -143,6 +143,7 @@ static func apply_to_look(lk: Dictionary, app: Dictionary) -> void:
 	var es := entry(str(app.get("eye_style", "")))
 	if not es.is_empty():
 		lk["eye_cell"] = int(es["cell"])
+		lk["eye_doll"] = es.get("doll", {})
 	var bd := entry(str(app.get("beard", "")))
 	if not bd.is_empty():
 		lk["beard_parts"] = bd["parts"]

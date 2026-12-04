@@ -5,7 +5,17 @@
 
 ## 2026-12-04
 
-### 캐릭터 생성 화면(BG3식)·외형 꾸미기
+### 외형 2차 — 앞모습 머리 모양 구별·인형 눈 올림·인형 눈 모양
+- 무엇: ① 인형 정수리 반구 앞을 더 들어 올림(앞머리 기울기 -14° → -32°, 옛 종족 기본 머리도) — 앞모습에서 반구가 눈까지 덮어 머리 모양이 다 같아 보이던 것.
+  ② 앞에서 보이는 부품 추가: drape(얼굴 옆 → 어깨 앞으로 늘어진 다발, 물결 가능), bangs style(straight·side·part·short), crown parting(center·side 가르마 홈), tail swing(옆으로 흘러 끝이 보임),
+  tail/braid at shoulder(한쪽 어깨 앞 땋은 머리)·front_sides(양 갈래 앞으로), bun at back_high(정수리 너머 보이는 쪽머리), spikes front(이마 위 삐친 다발). 짧은·헝클어진·넘긴·긴·앞머리 긴·물결·꽁지·땋은·양 갈래 땋은·쪽머리 데이터를 이 부품으로 고침. 초상도 같은 부품을 2D로.
+  ③ 인형 눈 높이 머리 가운데 -0.05hr → +0.14hr, 머리 겉면에 붙임. ④ 눈 모양 8종이 인형에도: appearance.json eye_styles `doll`(iris 가로·세로, white 흰자, lash 속눈썹, lid 눈꺼풀, tilt 바깥 끝 올림, brow 눈썹 기울기, y) → 모습 eye_doll → doll_rig._build_eyes.
+  doll_sheet에 `--eye=`·`--eyes=a,b`(줄마다 눈 모양).
+- 왜: 사용자 "헤어스타일이 앞에서 보면 다 같아 보임(옆·뒤는 괜찮음)", "인게임 눈 위치를 올리고 인게임 눈도 여러 가지로".
+- 확인: 머리 20종 앞·옆·뒤 머리 확대 시트, 눈 8종 확대 시트, 초상 시트. 테스트 test_doll_eye_styles 추가, 전체 740개 통과.
+- 남은 것: 머리 1개 = 반지름 6도트라 눈 모양 차이는 1~2도트 — 더 크게 보이려면 생성 화면 확대 보기.
+
+### (같은 날) ### 캐릭터 생성 화면(BG3식)·외형 꾸미기
 - 무엇: ① 외형 데이터 data/rules/appearance.json(+스키마) — 체형 2(종족마다 성별 하나씩, 종족 체형 틀 치수에 배율), 종족별 피부 팔레트(드래곤본은 조상 색),
   머리 모양 20(부품 parts: crown·back·long·side_locks·bangs·tuft·tail·braid·bun·spikes·ridge·curls·puff), 머리색 18, 눈 모양 8, 눈 색 12, 수염 7, 뿔 색, 종족 기본 외형.
   scripts/rules/appearance.gd(기본값·무작위·정리·모습 덮어쓰기). 고른 값은 spec.appearance → Cutout.look이 종족 모습 위에 덮어씀(저장은 spec 메타째).
