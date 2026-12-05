@@ -115,7 +115,9 @@ var hit_label: Label
 var info_panel: PanelContainer
 var info_label: Label
 var banner: Label
-var reaction_prompt: ReactionPrompt = null  # 반응 묻기 팝업(처음 물을 때 만든다)
+var reaction_prompt: ReactionPrompt = null
+var turn_btn: Button  # 수동 턴제 켜고 끄기(T — 미니맵 아래)
+var manual_on := false  # 수동 턴제 중(적이 알아채 진짜 전투가 되면 끈다)  # 반응 묻기 팝업(처음 물을 때 만든다)
 var _log_seen := 0
 var _frames := 0
 # 탐험
@@ -493,6 +495,13 @@ func _ready() -> void:
 		var gp: PackedStringArray = args["goto"].split(",")
 		explore.move_to(selected, Vector2i(int(gp[0]), int(gp[1])))
 	_refresh()
+	if args.has("turn_mode"):
+		# 캡처·시험용: --turn_mode=1 수동 턴제로 시작(--turn_mode=2면 켰다가 바로 끔)
+		_toggle_turn_mode()
+		print("수동 턴제: ", world["turns"].mode, " 차례 ", world["turns"].current_group().size(), "명")
+		if args["turn_mode"] == "2":
+			_toggle_turn_mode()
+			print("수동 턴제 끔: ", world["turns"].mode, " 탐험 ", exploring)
 	if args.has("walk"):
 		# 캡처용: --walk=x,y 자유 탐험으로 그 칸(찍은 점 = 칸 안 0.3, 0.7)까지 걷기 시작(--frames로 걷는 중을 찍는다)
 		var wp: PackedStringArray = args["walk"].split(",")
@@ -915,6 +924,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_on_action(str(hotbar.slot_keys[idx]))
 		elif key == KEY_SPACE and not event.echo and not exploring:
 			_end_turn()  # BG3: Space = 턴 끝내기
+		elif key == KEY_T and not event.echo:
+			_toggle_turn_mode()  # 수동 턴제(룰북 5단계 — 적 없는 턴제, 파티만 순서대로)
 		elif key == KEY_H and not event.echo:
 			_toggle_reveal_hp()  # 모든 HP 보기 켜고 끄기(iPad 키보드 — 누르고 있는 Shift 대신)
 		elif key == KEY_G and not event.echo:
@@ -935,6 +946,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	router.update(Time.get_ticks_msec())
+	_check_manual_turn()
 	if exploring and dlg == null and explore != null and explore.live and not world["turns"].in_combat:
 		var was: bool = not explore.walks.is_empty()
 		explore.advance(delta)
@@ -1107,6 +1119,61 @@ func _advance() -> void:
 
 
 ## 모든 생물 HP 보기(H·화면 버튼 — 켜고 끄기).
+## 수동 턴제 켜고 끄기(2026-12-05, B16 — 룰북 5단계 '탐험 중 버튼으로 턴제 전환'). 진짜 전투 중에는 아무것도 안 한다.
+func _toggle_turn_mode() -> void:
+	var tm: Node = world["turns"]
+	if manual_on and tm.mode == "manual":
+		if busy:
+			return
+		_clear_preview()
+		tm.end_manual()
+		manual_on = false
+		exploring = true
+		if selected == null or selected.dead:
+			selected = party.filter(func(p: Node) -> bool: return not p.dead)[0]
+		explore.leader = selected
+		mode = "move"
+		_flash_banner(UiText.t("turn_mode_off"))
+	elif exploring and not tm.in_combat and dlg == null:
+		if explore != null:
+			explore.stop_all()
+			explore.pos.clear()  # 턴제는 칸 가운데에서
+		var members: Array = party.filter(func(p: Node) -> bool: return not p.dead and world["grid"].creatures().has(p))
+		if members.is_empty():
+			return
+		exploring = false
+		manual_on = true
+		tm.start_manual(members)
+		selected = null
+		_flash_banner(UiText.t("turn_mode_on"))
+		_advance()
+	if turn_btn != null:
+		turn_btn.button_pressed = manual_on
+	_refresh()
+
+
+## 수동 턴제 중 적이 알아채거나 적대 행동을 하면 진짜 전투가 된다 — 화면도 전투로(_process가 본다).
+func _check_manual_turn() -> void:
+	if not manual_on or world["turns"].mode == "manual":
+		return
+	manual_on = false
+	if turn_btn != null:
+		turn_btn.button_pressed = false
+	if world["turns"].in_combat:
+		_flash_banner(UiText.t("combat_start"))
+		if not busy:
+			selected = null
+			_advance()
+
+
+func _flash_banner(text: String) -> void:
+	banner.text = text
+	banner.visible = true
+	get_tree().create_timer(1.2).timeout.connect(func() -> void:
+		if banner.text == text:
+			banner.visible = false)
+
+
 func _toggle_reveal_hp() -> void:
 	ActorView.reveal_hp = not ActorView.reveal_hp
 	if hp_btn != null:
@@ -2206,6 +2273,14 @@ func _build_ui() -> void:
 		ActorView.reveal_hp = hp_btn.button_pressed
 		_refresh())
 	vbox.add_child(hp_btn)
+	turn_btn = Button.new()
+	turn_btn.text = UiText.t("toggle_turn")
+	turn_btn.toggle_mode = true
+	turn_btn.focus_mode = Control.FOCUS_NONE
+	turn_btn.pressed.connect(func() -> void:
+		turn_btn.button_pressed = manual_on  # 실제 상태는 _toggle_turn_mode가 정한다
+		_toggle_turn_mode())
+	vbox.add_child(turn_btn)
 	hl_btn = Button.new()
 	hl_btn.text = UiText.t("toggle_highlight")
 	hl_btn.toggle_mode = true

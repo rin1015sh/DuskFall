@@ -46,8 +46,10 @@ func _notification(what: int) -> void:
 			EventBus.on_round_end.disconnect(_on_round_end)
 
 
+## 수동 턴제(적 없는 턴제, 2026-12-05 B16)는 전투가 아니다 — 원뿔 발견·적대 행동·함정·맵 이동이 탐험처럼 일어나고
+## 적이 알아채면 진짜 전투(start_combat)로 넘어간다. 6초 틱은 화면이 탐험 중에만 부른다(수동 턴제는 라운드가 시간을 센다).
 func in_combat() -> bool:
-	return world.get("turns") != null and world["turns"].in_combat
+	return world.get("turns") != null and world["turns"].in_combat and world["turns"].mode != "manual"
 
 
 # ---------- 은신 ----------

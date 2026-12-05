@@ -459,7 +459,9 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 		c.apply_condition("invisible", -1, "hide", {"stealth_total": int(c.get_meta("stealth_total", 10))})
 	var r: Dictionary = _run(world, c, key, cell, t)
 	r["hostile"] = hostile
-	if explore and hostile and world.get("explore") != null and t != null:
+	# 수동 턴제(적 없는 턴제)에서의 적대 행동도 진짜 전투를 시작한다(2026-12-05, B16)
+	var manual: bool = world.get("turns") != null and world["turns"].mode == "manual"
+	if (explore or manual) and hostile and world.get("explore") != null and t != null:
 		world["explore"].hostile_action(c, t)
 	return r
 

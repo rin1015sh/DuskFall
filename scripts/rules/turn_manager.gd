@@ -166,6 +166,22 @@ func start_manual(party: Array) -> void:
 	_begin_group()
 
 
+## 수동 턴제 끝내기(2026-12-05, B16): 실시간 탐험으로 돌아간다. 전투가 아니므로 경험치·일으키기·전투 끝 신호 없음.
+func end_manual() -> bool:
+	if mode != "manual":
+		return false
+	in_combat = false
+	mode = "realtime"
+	result = ""
+	EventBus.realtime = world.get("explore") != null
+	order.clear()
+	groups.clear()
+	_pending.clear()
+	_done.clear()
+	group_index = 0
+	return true
+
+
 func end_combat(outcome: String = "victory") -> void:
 	in_combat = false
 	mode = "realtime"
