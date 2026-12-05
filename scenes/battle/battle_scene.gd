@@ -23,6 +23,8 @@ const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const SimpleAI := preload("res://scripts/ai/simple_ai.gd")
+const Rehearsal := preload("res://scripts/rules/rehearsal.gd")
+const ReactionPrompt := preload("res://scenes/ui/reaction_prompt.gd")
 const Exploration := preload("res://scripts/rules/exploration.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
@@ -113,6 +115,7 @@ var hit_label: Label
 var info_panel: PanelContainer
 var info_label: Label
 var banner: Label
+var reaction_prompt: ReactionPrompt = null  # 반응 묻기 팝업(처음 물을 때 만든다)
 var _log_seen := 0
 var _frames := 0
 # 탐험
@@ -469,10 +472,15 @@ func _ready() -> void:
 	if args.has("shot"):
 		vfx.fixed_dt = 1.0 / 30.0
 	add_child(vfx)
-	# 반응: 파티 기본은 자동(매번 묻기 팝업은 반응 대기 구조와 함께 다음 단계)
+	# 반응 기본(2026-12-05, BG3식): 슬롯을 쓰는 반응 주문(방패·주문 방해·지옥의 질책 등)은 매번 묻기, 나머지는 자동.
+	# --ask=0이면 모두 자동, --ask=all이면 기회 공격 말고 모두 묻기(묻기 팝업은 적 턴을 리허설로 미리 돌려 찾는다 — _ai_turn).
 	for c: Node in party:
 		for r: String in c.known_reactions:
-			c.reaction_settings[r] = "auto"
+			if c.reaction_settings.has(r):
+				continue
+			var lv := int(RulesDB.get_entry("spell", r).get("level", 0))
+			var ask_all: bool = args.get("ask", "1") == "all" and r != "opportunity_attack"  # --ask=all: 기능 반응도 묻기(시험용)
+			c.reaction_settings[r] = "ask" if (lv > 0 and args.get("ask", "1") != "0") or ask_all else "auto"
 	_build_ui()
 	if args.has("combat") or args.has("autoplay"):
 		_begin_battle()
@@ -1076,7 +1084,7 @@ func _advance() -> void:
 		_refresh()
 		if not args.has("fast") and steps_left < 0:
 			await get_tree().create_timer(0.6).timeout
-		SimpleAI.take_turn(world, c)
+		await _ai_turn(c)
 		_refresh()
 		if tm.in_combat:
 			tm.end_turn(c)
@@ -2369,6 +2377,64 @@ func _build_ui() -> void:
 	banner.add_theme_constant_override("outline_size", 8)
 	banner.visible = false
 	root.add_child(banner)
+
+
+## AI 턴 하나(2026-12-05, B15). 파티에 '묻기' 반응이 있으면 리허설로 먼저 돌려 첫 질문을 찾고 되돌린 뒤 팝업으로 묻는다 —
+## 답을 모아 질문이 더 없을 때 연출을 켜고 실제로 돌린다(같은 난수라 질문 전까지 똑같이 흘러간다).
+## '항상'·'안 함'은 이번 턴엔 쓴다·안 쓴다로 답하고 설정은 턴이 끝난 뒤 바꾼다(질문 순서가 어긋나지 않게).
+func _ai_turn(c: Node) -> void:
+	if not _asks_on():
+		SimpleAI.take_turn(world, c)
+		return
+	var rq: Node = world["reactions"]
+	var answers: Array = []
+	var later := {}
+	var order: Array = []
+	for i in 12:
+		var q: Dictionary = Rehearsal.probe(world, func() -> void: SimpleAI.take_turn(world, c), answers)
+		order = q.get("order", [])
+		if not q.has("reaction"):
+			break
+		var text := str(q["text"].get(UiText.lang, q["text"]["en"]))
+		var choice: String
+		if args.has("ask_answer"):
+			choice = str(args["ask_answer"])
+			print("반응 묻기: ", text.replace("\n", " / "), " → ", choice)
+		else:
+			if reaction_prompt == null:
+				reaction_prompt = ReactionPrompt.new()
+				ui.add_child(reaction_prompt)
+			_refresh()
+			choice = await reaction_prompt.ask(text)
+		answers.append(choice == "yes" or choice == "always")
+		if choice == "always" or choice == "never":
+			later[q["creature"]] = later.get(q["creature"], {})
+			later[q["creature"]][q["reaction"]] = "auto" if choice == "always" else "off"
+	rq.begin_script(answers)
+	SimpleAI.take_turn(world, c)
+	var real: Array = rq.asked.duplicate(true)
+	rq.end_script()
+	if args.has("ask_answer"):
+		print("반응 묻기: 실제 실행 질문 ", real.size(), "개, 리허설과 같음 = ", real == order)
+	if real != order:
+		push_warning("반응 묻기: 실제 실행의 질문 순서가 리허설과 다르다 %s ≠ %s" % [str(real), str(order)])
+	for who: Node in later:
+		if is_instance_valid(who):
+			for r: String in later[who]:
+				who.reaction_settings[r] = later[who][r]
+
+
+func _asks_on() -> bool:
+	if args.has("autoplay") or args.get("ask", "1") == "0":
+		return false
+	if args.get("steps", "-1") != "-1" and not args.has("ask_answer"):
+		return false  # 캡처용 자동 진행은 묻지 않는다(--ask_answer=yes|no면 답을 정해 두고 묻기 길을 시험)
+	for p: Node in party:
+		if is_instance_valid(p) and not p.dead:
+			for r: String in p.known_reactions:
+				if p.reaction_setting(r) == "ask":
+					return true
+	return false
 
 
 func _refresh() -> void:

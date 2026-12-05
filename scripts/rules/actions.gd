@@ -1180,8 +1180,8 @@ static func passives(c: Node) -> Array:
 	for r: String in c.known_reactions:
 		var st: String = c.reaction_setting(r)
 		out.append({"id": "reaction:" + r, "name": reaction_name(c, r),
-			"state": {"ko": "자동" if st != "off" else "끄기", "en": "Auto" if st != "off" else "Off"},
-			"desc": {"ko": "반응 설정(누를 때마다 자동/끄기).", "en": "Reaction setting (click to toggle)."}})
+			"state": REACTION_STATE.get(st, REACTION_STATE["auto"]),
+			"desc": {"ko": "반응 설정(누를 때마다 자동 → 묻기 → 끄기).", "en": "Reaction setting (click: Auto → Ask → Off)."}})
 	# 반응형 무기 액션(끈기): 쥔 무기가 주면 상시 설정에
 	for wa: String in weapon_actions_for(c):
 		var d := RulesDB.get_entry("weapon_action", wa)
@@ -1189,6 +1189,9 @@ static func passives(c: Node) -> Array:
 			var on := str(c.options.get(wa, "on")) == "on"
 			out.append({"id": wa, "name": d["name"], "state": {"ko": "자동" if on else "끄기", "en": "Auto" if on else "Off"}, "desc": d["desc"]})
 	return out
+
+
+const REACTION_STATE := {"ask": {"ko": "묻기", "en": "Ask"}, "auto": {"ko": "자동", "en": "Auto"}, "off": {"ko": "끄기", "en": "Off"}}
 
 
 ## 반응 이름: 주문이면 주문 이름, 기능이면 기능 이름(코드에 이름 표를 두지 않는다)
@@ -1206,7 +1209,7 @@ static func reaction_name(c: Node, r: String) -> Dictionary:
 static func toggle_passive(c: Node, id: String) -> void:
 	if id.begins_with("reaction:"):
 		var r := id.trim_prefix("reaction:")
-		c.reaction_settings[r] = "auto" if c.reaction_setting(r) == "off" else "off"
+		c.reaction_settings[r] = {"auto": "ask", "ask": "off", "off": "auto"}.get(c.reaction_setting(r), "auto")  # BG3식 세 가지(2026-12-05)
 		return
 	if id.begins_with("wa_"):
 		c.options[id] = "off" if str(c.options.get(id, "on")) == "on" else "on"  # 끈기 켜기·끄기

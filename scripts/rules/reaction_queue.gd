@@ -10,6 +10,12 @@ var world: Dictionary = {}
 var ask_callback: Callable
 ## 기록: {"creature", "reaction", "used", "mode"}
 var history: Array[Dictionary] = []
+## 리허설 묻기(2026-12-05, B15 — scripts/rules/rehearsal.gd): script_answers가 배열이면 '묻기'를 콜백 대신 순서대로 답한다.
+##   답이 모자라면 그 질문을 first_question에 기록하고(처음 하나만) auto_yes로 넘어간다 — 화면이 되돌린 뒤 팝업으로 묻는다.
+##   asked = 이번 실행에서 나온 질문 순서(생물 이름·반응) — 다시 돌릴 때 어긋났는지 본다.
+var script_answers: Variant = null
+var first_question: Dictionary = {}
+var asked: Array[Dictionary] = []
 
 
 func setup(w: Dictionary) -> Node:
@@ -78,11 +84,34 @@ func offer(c: Node, reaction_id: String, info: Dictionary, action: Callable, aut
 		"auto":
 			use = auto_yes
 		"ask":
-			use = ask_callback.call(c, reaction_id, info) if ask_callback.is_valid() else auto_yes
+			use = _ask(c, reaction_id, info, auto_yes)
 	history.append({"creature": c, "reaction": reaction_id, "used": use, "mode": setting})
 	if use:
 		action.call()
 	return use
+
+
+func _ask(c: Node, reaction_id: String, info: Dictionary, auto_yes: bool) -> bool:
+	if script_answers is Array:
+		var i := asked.size()
+		asked.append({"creature": str(c.name), "reaction": reaction_id})
+		if i < (script_answers as Array).size():
+			return bool(script_answers[i])
+		if first_question.is_empty():
+			first_question = {"index": i, "creature": c, "reaction": reaction_id, "info": info, "auto_yes": auto_yes}
+		return auto_yes
+	return ask_callback.call(c, reaction_id, info) if ask_callback.is_valid() else auto_yes
+
+
+## 리허설 묻기 시작·끝(화면이 부른다).
+func begin_script(answers: Array) -> void:
+	script_answers = answers.duplicate()
+	first_question = {}
+	asked.clear()
+
+
+func end_script() -> void:
+	script_answers = null
 
 
 # ---------- 반응 주문(주문 데이터 cast.trigger로 고른다 — 주문 이름을 모른다) ----------
