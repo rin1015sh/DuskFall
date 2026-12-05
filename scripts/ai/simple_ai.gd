@@ -240,6 +240,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		return
 	Tactics.pre_turn(world, m)
 	_monster_bonus(world, m, "start")
+	_skirmish_back(world, m)
 	var guard := 0
 	while guard < 8 and not m.dead and not m.is_down():
 		guard += 1
@@ -261,16 +262,8 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 					break
 		if did:
 			continue
-		var best := ""
+		var best := _melee_pick(world, m, foe, dist)
 		var use := "melee"
-		for a: Dictionary in MF.actions(m):
-			if a["type"] != "attack":
-				continue
-			var kind: String = a.get("kind", "melee")
-			if kind in ["melee", "both"] and dist <= int(a.get("reach_tiles", 1)):
-				best = a["id"]
-				use = "melee"
-				break
 		if best == "" and not Combat.is_threatened(world, m):
 			for a: Dictionary in MF.actions(m):
 				if a["type"] == "attack" and a.get("kind", "melee") in ["ranged", "both"]:
@@ -283,14 +276,96 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		if best != "":
 			if not Combat.monster_action(world, m, best, foe, use).get("ok", false):
 				break
+			var used: Array = m.turn.get("ai_multi_used", [])
+			used.append(best)
+			m.turn["ai_multi_used"] = used
+			if use == "ranged":
+				m.turn["ai_ranged_used"] = true
 			continue
 		# 행동을 아직 안 썼으면 다가간다
 		if not _approach(world, m, foe):
 			break
 	var f := _nearest_foe(world, m)
-	if f != null and not m.dead and grid.distance_between(m, f) > 1 and int(m.turn.get("movement", 0)) > 0:
+	# 원거리형(원거리 공격을 쓸 수 있는 몬스터)은 쏜 뒤 적에게 붙지 않고 거리를 지킨다(BG3 — 2026-12-05)
+	if f != null and not m.dead and grid.distance_between(m, f) > 1 and int(m.turn.get("movement", 0)) > 0 \
+			and not m.turn.get("ai_ranged_used", false):
 		_approach(world, m, f)
 	_monster_bonus(world, m)
+
+
+## 근접 행동 고르기(다중 공격): 이번 턴에 아직 안 쓴 다중 공격 행동을 먼저 — 곰 물기 → 할퀴기, 와이번 물기 → 독침(2026-12-05 —
+## 전에는 늘 첫 행동만 반복했다). 공격 하나를 대신하는 내성 행동(replaces_attack — 와이트 생명 흡수)도 다중 공격 중이면 후보.
+static func _melee_pick(world: Dictionary, m: Node, foe: Node, dist: int) -> String:
+	var MF := preload("res://scripts/rules/monster_factory.gd")
+	var grid: Node = world["grid"]
+	var multi: Array = m.get_meta("monster", {}).get("multiattack", {}).get("actions", [])
+	var used: Array = m.turn.get("ai_multi_used", [])
+	var cands: Array = []
+	for a: Dictionary in MF.actions(m):
+		if a["type"] == "attack" and str(a.get("kind", "melee")) in ["melee", "both"] and dist <= int(a.get("reach_tiles", 1)):
+			cands.append(a["id"])
+		elif a["type"] == "save" and a.get("replaces_attack", false) and a["id"] in multi and int(m.cooldowns.get(a["id"], 0)) == 0 \
+				and dist <= maxi(int(a.get("range_tiles", 1)) if typeof(a.get("range_tiles", 1)) != TYPE_ARRAY else int(a["range_tiles"][0]), 1) \
+				and grid.can_see(m, foe) and _area_ok(world, m, a, foe):
+			cands.append(a["id"])
+	if cands.is_empty():
+		return ""
+	for id: String in cands:
+		if id in multi and not id in used:
+			return id
+	for id: String in cands:
+		if MF.action(m, id)["type"] == "attack":
+			return id  # 다 썼으면 첫 근접 공격
+	return ""
+
+
+## 치고 빠지기(날렵한 탈출류 — 보너스 행동 disengage를 가진 원거리형): 턴 시작에 적과 붙어 있으면 이탈하고
+## 적과 붙지 않는 쏠 수 있는 칸으로 물러난다(BG3 고블린 궁수처럼 — 2026-12-05). 전에는 이동을 다 쓴 뒤에 이탈해 쓸모가 없었다.
+static func _skirmish_back(world: Dictionary, m: Node) -> void:
+	var MF := preload("res://scripts/rules/monster_factory.gd")
+	var grid: Node = world["grid"]
+	if int(m.turn.get("bonus", 0)) <= 0 or int(m.turn.get("movement", 0)) <= 0 or not Combat.is_threatened(world, m):
+		return
+	var can_disengage := false
+	for b: Dictionary in m.get_meta("monster", {}).get("bonus_actions", []):
+		can_disengage = can_disengage or "disengage" in b.get("options", [])
+	var ranged: Dictionary = {}
+	for a: Dictionary in MF.actions(m):
+		if a["type"] == "attack" and str(a.get("kind", "melee")) == "ranged":
+			ranged = a
+			break
+	var foe := Tactics.pick_target(world, m)
+	if not can_disengage or ranged.is_empty() or foe == null:
+		return
+	var rng: Variant = ranged.get("range_tiles", [6, 6])
+	var reach: int = mini(int(rng[0]) if rng is Array else int(rng), 12)
+	var budget: int = int(m.turn["movement"])
+	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != m and not o.is_hostile_to(m))
+	var danger := _danger_map(grid, m)
+	var o: Vector2i = grid.cell_of(m)
+	var best := Vector2i(-1, -1)
+	var best_score := -1
+	for dy in range(-budget, budget + 1):
+		for dx in range(-budget, budget + 1):
+			var n := o + Vector2i(dx, dy)
+			if n == o or not grid.in_bounds(n) or grid.blocks_movement(n) or grid.creature_at(n) != null or danger.has(n):
+				continue
+			var near := 1 << 20
+			for f: Node in _foes(world, m):
+				near = mini(near, grid.distance(grid.cell_of(f), n))
+			if near <= 1 or grid.distance(n, grid.cell_of(foe)) > grid.effective_range(m, grid.cell_of(foe), reach) \
+					or not grid.has_line_of_sight(n, grid.cell_of(foe)):
+				continue
+			if near <= best_score:
+				continue
+			if grid.find_path(m, n, budget, allies, danger).is_empty():
+				continue
+			best = n
+			best_score = near
+	if best.x < 0:
+		return
+	Combat.disengage(m, "bonus")
+	Combat.move(world, m, best, {"penalty": danger})
 
 
 ## 범위 행동(숨결 등): 같은 편이 맞으면 적이 더 많이 맞을 때만 쓴다(BG3 AI는 아군 피격을 꺼린다).
