@@ -98,3 +98,69 @@ func test_bg3_effective_spellcaster_level_rounds_down_after_sum() -> void:
 	assert_eq(c.resource("spell_slot_1"), 4)
 	assert_eq(c.resource("spell_slot_2"), 2)
 	assert_eq(c.resource("spell_slot_3"), 0, "시전 레벨 3 — 3레벨 슬롯 없음")
+
+
+## 엘드리치 나이트 + 워락(2026-12-05): 계약 슬롯이 하위 클래스 시전자의 slot을 덮어쓰지 않는다.
+func test_eldritch_knight_warlock_pact_separate() -> void:
+	var c := _multi("fighter", [{"class": "fighter", "level": 3, "subclass": "eldritch_knight"},
+		{"class": "warlock", "level": 3, "subclass": "fiend", "cantrips": ["eldritch_blast", "minor_illusion"], "spells": ["hex", "charm_person"]}])
+	assert_eq(c.resource("spell_slot_1"), 2, "엘드리치 나이트 3레벨 슬롯 2개 그대로")
+	assert_eq(c.resources["spell_slot_1"]["recharge"], "long")
+	assert_eq(c.resource("pact_slot_2"), 2, "계약 슬롯은 따로(2레벨 2개)")
+	assert_eq(c.resources["pact_slot_2"]["recharge"], "short")
+
+
+## 마법 갑옷은 맨몸 방어와 겹치지 않는다(SRD·BG3 — AC 공식은 하나만, 높은 쪽).
+func test_mage_armor_does_not_stack_with_unarmored_defense() -> void:
+	var c := _multi("barbarian", [{"class": "barbarian", "level": 2}, {"class": "wizard", "level": 1, "subclass": "evoker"}])
+	c.set_meta("armor", "")
+	c.equipment["armor"] = ""
+	var before: int = c.ac()
+	var unarmored: int = 10 + c.ability_mod("dex") + c.ability_mod("con")
+	c.extra_modifiers.append({"effect": {"type": "modify", "stat": "ac_base", "set": "13+dex", "requires": "no_armor"}, "source": "mage_armor"})
+	assert_eq(c.ac(), maxi(before, 13 + c.ability_mod("dex")), "맨몸 방어 %d와 마법 갑옷 13+민첩 중 높은 쪽(전: %d)" % [unarmored, before])
+
+
+## 시전이 끝난 뒤의 주문 효과(영체 무기 다음 턴 공격 등)도 그 주문을 준비한 클래스 능력을 쓴다(2026-12-05).
+func test_followup_uses_spell_class_ability() -> void:
+	var c := _multi("wizard", [{"class": "wizard", "level": 3, "subclass": "evoker"},
+		{"class": "cleric", "level": 3, "subclass": "life", "cantrips": ["sacred_flame"], "spells": ["healing_word", "bless", "spiritual_weapon"]}])
+	c.abilities["int"] = 10
+	c.abilities["wis"] = 18
+	assert_true(c.spells.has("spiritual_weapon"), "클레릭 3레벨: 영체 무기")
+	assert_eq(Spellcasting.spell_mod(c), 0, "시전 밖 기본은 주 클래스(위저드 지능 10)")
+	var pushed: Variant = Spellcasting.push_ability(c, "spiritual_weapon")
+	assert_eq(Spellcasting.spell_mod(c), 4, "영체 무기 효과는 지혜 18")
+	Spellcasting.pop_ability(c, pushed)
+	assert_false(c.has_meta("casting_ability"), "되돌림")
+	# 영체 무기 공격 명중 보너스 = 숙련 + 지혜
+	var w := make_world([".....", "....."])
+	var foe := make_creature({"team": "enemy", "hp_max": 99, "ac_base": 30})
+	w["grid"].place(c, Vector2i(0, 0))
+	w["grid"].place(foe, Vector2i(3, 0))
+	var r: Dictionary = load("res://scripts/rules/effects/summon.gd").strike(w, c, {"spell": "spiritual_weapon", "slot": 2}, Vector2i(2, 0), foe)
+	assert_eq(int(r.get("bonus", r.get("attack_bonus", -99))), c.proficiency_bonus + 4, "명중 보너스 %s" % str(r.keys()))
+
+
+## 두 클래스가 같은 주문을 준비했으면 한쪽에서 빼도 시전할 수 있다(2026-12-05).
+func test_same_spell_prepared_by_two_classes() -> void:
+	var c := _multi("cleric", [{"class": "cleric", "level": 3, "subclass": "life", "cantrips": ["sacred_flame"], "spells": ["cure_wounds", "bless"]},
+		{"class": "druid", "level": 2, "subclass": "land", "cantrips": ["druidcraft"], "spells": ["cure_wounds", "thunderwave"]}],
+		{"spells": ["cure_wounds", "guiding_bolt"]})  # 주 클래스 준비는 명세 맨 위 spells
+	assert_true("cure_wounds" in SpellPrep.prepared_of(c, "cleric") and "cure_wounds" in SpellPrep.prepared_of(c, "druid"), "양쪽 준비")
+	var druid_list: Array = SpellPrep.prepared_of(c, "druid").filter(func(s: String) -> bool: return s != "cure_wounds")
+	var r := SpellPrep.set_prepared({}, c, druid_list, "druid")
+	assert_true(r["ok"], str(r))
+	assert_true(c.spells.has("cure_wounds"), "클레릭 준비가 남아 시전 가능")
+	assert_eq(str(c.spell_class.get("cure_wounds", "")), "cleric", "남은 클래스의 능력")
+	assert_eq(c.spells.count("cure_wounds"), 1, "중복 없음")
+
+
+## 전투 방식은 클래스마다 하나(BG3): 전사 궁술 + 팔라딘 방어. 나중 클래스가 앞 클래스 선택을 덮어쓰지 않는다(2026-12-05).
+func test_fighting_style_per_class() -> void:
+	var c := _multi("fighter", [{"class": "fighter", "level": 1}, {"class": "paladin", "level": 2, "subclass": "devotion", "fighting_style": "defense"}],
+		{"fighting_style": "archery"})
+	assert_true(c.features.has("archery"), "전사 궁술 유지 %s" % str(c.features))
+	assert_true(c.features.has("defense"), "팔라딘 방어")
+	var solo := _multi("fighter", [{"class": "fighter", "level": 1}, {"class": "paladin", "level": 2, "subclass": "devotion"}], {"fighting_style": "archery"})
+	assert_true(solo.features.has("archery"), "둘째 선택이 없어도 첫 선택은 그대로")

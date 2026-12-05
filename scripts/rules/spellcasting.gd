@@ -33,6 +33,24 @@ static func ability_for(c: Node, spell_id: String) -> String:
 	return c.spellcasting_ability
 
 
+## 시전이 끝난 뒤 그 주문 효과(영체 무기 공격·화염 구체·강타 탈출 DC)가 쓰는 능력: 그 주문을 준비한 클래스(멀티클래스 — 2026-12-05).
+## push_ability로 바꾸고 결과를 pop_ability에 돌려준다. 이미 시전 중(casting_ability 있음)이면 그대로.
+static func push_ability(c: Node, spell_id: String) -> Variant:
+	if spell_id == "" or c.has_meta("casting_ability"):
+		return null
+	c.set_meta("casting_ability", ability_for(c, spell_id))
+	return true
+
+
+static func pop_ability(c: Node, pushed: Variant) -> void:
+	if pushed != null and is_instance_valid(c):
+		c.remove_meta("casting_ability")
+
+
+static func spell_id_of_instance(inst_id: Variant) -> String:
+	return str(instances.get(int(inst_id), {}).get("spell", "")) if inst_id != null else ""
+
+
 static func spell_dc(c: Node) -> int:
 	if c.has_meta("scroll_cast"):
 		return int(c.get_meta("scroll_cast")["dc"])  # 주문 두루마리: 읽는 사람의 숙련 + 시전 능력(BG3)

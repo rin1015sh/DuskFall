@@ -509,7 +509,12 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 				continue
 			var inst: Dictionary = a["instance"]
 			var caster: Variant = inst.get("source")
-			var dc: int = load("res://scripts/rules/spellcasting.gd").spell_dc(caster) if caster is Node else 13
+			var dc := 13
+			if caster is Node:
+				var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
+				var pushed: Variant = Sp.push_ability(caster, Sp.spell_id_of_instance(inst.get("params", {}).get("instance")))
+				dc = Sp.spell_dc(caster)  # 멀티클래스: 강타 주문을 준비한 클래스의 능력
+				Sp.pop_ability(caster, pushed)
 			var params := {"instance": inst.get("params", {}).get("instance"), "escape_dc": dc}
 			if a["def"].get("melee_only", false) and atk.get("kind", "") != "melee":
 				continue  # 강타: 근접 무기·비무장 공격만(원거리 명중에는 남겨 둔다)

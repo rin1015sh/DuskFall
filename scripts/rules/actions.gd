@@ -1259,7 +1259,10 @@ static func _entity_action(world: Dictionary, c: Node, kind: String, cell: Vecto
 				path.append(cur)
 				var hit: Node = grid.creature_at(cur)
 				if hit != null and not hit.dead:
-					Summon.sphere_burn(world, hit, inst, Spellcasting.spell_dc(c))
+					var pushed: Variant = Spellcasting.push_ability(c, str(inst.get("spell", "")))
+					var sdc2: int = Spellcasting.spell_dc(c)
+					Spellcasting.pop_ability(c, pushed)
+					Summon.sphere_burn(world, hit, inst, sdc2)
 					break
 			e["cell"] = cur
 			if world.get("surfaces") != null and not path.is_empty():

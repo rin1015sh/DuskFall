@@ -186,11 +186,20 @@ static func set_prepared(world: Dictionary, c: Node, list: Array, cid: String = 
 				used += changes(c, prepared_of(c, other), other)
 		if used > c.prep_swaps:
 			return {"ok": false, "reason": "이번에 바꿀 수 있는 주문은 %d개" % c.prep_swaps}
-	var kept: Array = c.spells.filter(func(sid: String) -> bool: return not sid in old)
-	c.spells = kept + uniq
+	# 다른 클래스도 준비한 주문은 이 클래스에서 빼도 남는다(멀티클래스 — 2026-12-05)
+	var by_other := func(sid: String) -> String:
+		for kk: String in c.prepared_by_class:
+			if kk != k and sid in c.prepared_by_class[kk]:
+				return kk
+		return ""
+	var kept: Array = c.spells.filter(func(sid: String) -> bool: return not sid in old or by_other.call(sid) != "")
+	c.spells = kept + uniq.filter(func(sid: String) -> bool: return not sid in kept)
 	c.prepared_by_class[k] = uniq
 	for sid: String in uniq:
 		c.spell_class[sid] = k
+	for sid: String in old:
+		if not sid in uniq and by_other.call(sid) != "":
+			c.spell_class[sid] = by_other.call(sid)  # 남은 클래스의 능력으로 시전
 	var all: Array = []
 	for kk: String in c.prepared_by_class:
 		for sid: String in c.prepared_by_class[kk]:

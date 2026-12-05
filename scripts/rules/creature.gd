@@ -182,6 +182,7 @@ func save_bonus(ability: String) -> int:
 func ac() -> int:
 	var value := ac_base
 	var floor_ac := 0
+	var mage_armor := false
 	for m in modifier_entries():
 		var e: Dictionary = m["effect"]
 		if e["type"] == "modify" and e["stat"] == "ac":
@@ -190,7 +191,10 @@ func ac() -> int:
 			value += int(e.get("add", 0))
 			floor_ac = maxi(floor_ac, int(e.get("floor", 0)))  # AC 바닥값(나무껍질 피부)
 		elif e["type"] == "modify" and e["stat"] == "ac_base" and str(get_meta("armor", "")) == "":
-			value += 3  # Mage Armor: 갑옷이 없으면 10 + 민첩 → 13 + 민첩
+			mage_armor = true
+	if mage_armor:
+		# Mage Armor: 10 + 민첩 → 13 + 민첩. 맨몸 방어 공식과는 겹치지 않고 높은 쪽(2026-12-05 — 전에는 +3을 그냥 더했다)
+		value += maxi(0, 3 - int(load("res://scripts/rules/character_builder.gd").unarmored_extra(self, bool(get_meta("shield", false)))))
 	if has_cap("dual_wield_ac") and weapon("off") != "" and weapon("main") != "" and active_set == "melee":
 		value += 1  # 양손 무기술: 양손에 근접 무기
 	if has_flag("no_dex_ac"):

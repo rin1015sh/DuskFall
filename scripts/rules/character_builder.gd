@@ -369,6 +369,20 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			if int(f.get("level", 1)) <= int(e["level"]):
 				if not c.feature_class.has(f["id"]):
 					c.feature_class[f["id"]] = e["id"]  # 기능 → 클래스(기능 스크립트는 그 클래스 레벨로 — creature.feature_level)
+				elif c.feature_data.has(f["id"]) and f.has("choices"):
+					# 여러 클래스가 같은 고르기 기능(전투 방식 — 전사·팔라딘·레인저): 선택지를 합치고 덮어쓰지 않는다(2026-12-05).
+					# 두 번째 클래스의 선택은 명세 classes[i]의 같은 키(BG3: 클래스마다 하나씩).
+					var merged: Dictionary = c.feature_data[f["id"]].duplicate(true)
+					for ch: Variant in f.get("choices", []):
+						if not ch in merged.get("choices", []):
+							merged["choices"].append(ch)
+					var cg: Dictionary = merged.get("choice_grants", {})
+					for k: String in f.get("choice_grants", {}):
+						if not cg.has(k):
+							cg[k] = f["choice_grants"][k]
+					merged["choice_grants"] = cg
+					c.feature_data[f["id"]] = merged
+					continue
 				_add_feature(c, f)
 	for f: Dictionary in sp.get("features", []) + lin.get("features", []):
 		_add_feature(c, f)
@@ -415,6 +429,16 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			c.set_meta("special_attacks", learned)
 			continue
 		var chosen := str(spec.get(str(f.get("choice_from", fid)), ""))  # choice_from: 다른 기능의 선택을 따른다(자연의 수호 = 대지 종류)
+		if kind in ["option", "feat"]:
+			# 다른 클래스(명세 classes[i])가 같은 기능으로 고른 것도 — 전투 방식 둘(전사 + 팔라딘)
+			for e: Dictionary in entries:
+				var more := str(e["entry"].get(str(f.get("choice_from", fid)), ""))
+				if e["primary"] or more == "" or more == chosen or not more in f.get("choices", []):
+					continue
+				if kind == "feat" and not more in feats:
+					feats.append(more)
+				elif kind == "option" and f.get("choice_grants", {}).has(more):
+					grants.append([fid, f["choice_grants"][more]])
 		if kind == "" or chosen == "" or not chosen in f.get("choices", []):
 			continue
 		match kind:
@@ -750,19 +774,25 @@ static func _add_feature(c: Node, f: Dictionary) -> void:
 
 
 ## AC: 갑옷 기본값 + 민첩(상한) + 방패 2 + 방어 재주 1(갑옷을 입었을 때). 갑옷이 없으면 10 + 민첩.
+## 맨몸 방어(갑옷 없음)의 10 + 민첩 위 덤: 공식 중 가장 좋은 것 하나(SRD 멀티클래스). 마법 갑옷(13 + 민첩)도 이것과 비교한다(Creature.ac).
+static func unarmored_extra(c: Node, shield: bool) -> int:
+	var extra := 0
+	if c.has_cap("unarmored_defense_con"):
+		extra = maxi(extra, c.ability_mod("con"))  # 바바리안 맨몸 방어: 10 + 민첩 + 건강(방패 가능)
+	if c.has_cap("unarmored_defense_cha"):
+		extra = maxi(extra, c.ability_mod("cha"))  # 용의 회복력(소서러): 갑옷이 없으면 10 + 민첩 + 매력
+	if c.has_cap("unarmored_defense_13"):
+		extra = maxi(extra, 3)  # 용의 회복력(BG3): 갑옷이 없으면 13 + 민첩(방패 가능)
+	if not shield and c.has_cap("unarmored_defense_wis"):
+		extra = maxi(extra, c.ability_mod("wis"))  # 몽크 맨몸 방어: 10 + 민첩 + 지혜(방패 없이)
+	return extra
+
+
 static func armor_class(c: Node, armor_id: String, shield: bool, training: Array = []) -> int:
 	var dex: int = c.ability_mod("dex")
 	var ac := 10 + dex
 	# 맨몸 방어 공식은 하나만(SRD 멀티클래스 — 가장 좋은 것)
-	var extra := 0
-	if armor_id == "" and c.has_cap("unarmored_defense_con"):
-		extra = maxi(extra, c.ability_mod("con"))  # 바바리안 맨몸 방어: 10 + 민첩 + 건강(방패 가능)
-	if armor_id == "" and c.has_cap("unarmored_defense_cha"):
-		extra = maxi(extra, c.ability_mod("cha"))  # 용의 회복력(소서러): 갑옷이 없으면 10 + 민첩 + 매력
-	if armor_id == "" and c.has_cap("unarmored_defense_13"):
-		extra = maxi(extra, 3)  # 용의 회복력(BG3): 갑옷이 없으면 13 + 민첩(방패 가능)
-	if armor_id == "" and not shield and c.has_cap("unarmored_defense_wis"):
-		extra = maxi(extra, c.ability_mod("wis"))  # 몽크 맨몸 방어: 10 + 민첩 + 지혜(방패 없이)
+	var extra := unarmored_extra(c, shield) if armor_id == "" else 0
 	ac += extra
 	if armor_id != "":
 		var a := RulesDB.get_entry("armor", armor_id)
@@ -851,9 +881,11 @@ static func _apply_spells(c: Node, entries: Array, sp: Dictionary, lin: Dictiona
 	for e: Dictionary in pact:
 		var scp: Dictionary = e["cls"]["spellcasting"]
 		var tp: Array = scp["slots"].get(str(e["level"]), [])
-		var key := "pact_slot_%d" if not normal.is_empty() else "spell_slot_%d"  # 계약 마법은 다른 시전 슬롯과 따로(짧은 휴식)
+		# 계약 마법은 다른 시전 슬롯과 따로(짧은 휴식). 하위 클래스 시전자(엘드리치 나이트·비전 사기꾼)도 다른 시전자다(2026-12-05)
+		var alone: bool = normal.is_empty() and subcasters.is_empty()
+		var key := "spell_slot_%d" if alone else "pact_slot_%d"
 		for i in tp.size():
-			if int(tp[i]) > 0 or normal.is_empty():
+			if int(tp[i]) > 0 or alone:
 				c.resources[key % (i + 1)] = {"current": tp[i], "max": tp[i], "recharge": str(scp.get("slot_recharge", "short"))}
 	for e: Dictionary in casters:
 		var cs: Array = _class_spells(c, e, spec if e["primary"] else e["entry"], extra_cantrips if e["primary"] else 0)

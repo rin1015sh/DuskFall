@@ -123,9 +123,11 @@ static func strike(world: Dictionary, caster: Node, inst: Dictionary, cell: Vect
 				break
 	if target == null:
 		return {}
+	var pushed: Variant = Sp.push_ability(caster, str(inst.get("spell", "spiritual_weapon")))  # 멀티클래스: 그 주문 클래스의 능력
 	var dice := "%dd8%+d" % [1 + maxi(int(inst.get("slot", 2)) - 2, 0), Sp.spell_mod(caster)]
 	var atk := {"name": "Spiritual Weapon", "bonus": Sp.spell_attack_bonus(caster), "kind": "melee", "weapon": false,
 		"damage": [{"dice": dice, "damage_type": "force"}], "properties": []}
+	Sp.pop_ability(caster, pushed)
 	return Resolver.attack(caster, target, atk, g.attack_context(caster, target))
 
 
