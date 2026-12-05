@@ -74,7 +74,9 @@ func test_role_from_data() -> void:
 	const Tactics := preload("res://scripts/ai/tactics.gd")
 	assert_eq(Tactics.role_of(_spawn("troll")), "brute")
 	assert_eq(Tactics.role_of(_spawn("wolf")), "assassin")
-	assert_eq(Tactics.role_of(_spawn("goblin_warrior")), "melee", "role 없으면 기본(옛 style은 읽지 않음)")
+	assert_eq(Tactics.role_of(_spawn("goblin_warrior")), "melee", "role 없으면 기본(보통 난이도는 옛 style을 읽지 않음)")
+	assert_eq(Tactics.role_of(_spawn("goblin_warrior"), {"options": {"difficulty": "hard"}}), "skirmisher", "어려움이면 옛 style을 역할로")
+	assert_eq(Tactics.role_of(_spawn("troll"), {"options": {"difficulty": "hard"}}), "brute", "role이 있으면 그대로")
 	assert_eq(Tactics.role_of(_target()), "melee", "몬스터가 아니면 기본")
 	assert_false(Tactics.intelligence_ok(_spawn("wolf")), "지능 3")
 

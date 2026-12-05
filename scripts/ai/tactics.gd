@@ -18,7 +18,7 @@ static func pick_target(world: Dictionary, c: Node) -> Node:
 	var grid: Node = world["grid"]
 	var best: Node = null
 	var best_s := INF
-	var role := role_of(c)
+	var role := role_of(c, world)
 	var smart := intelligence_ok(c)
 	for o: Node in grid.creatures():
 		if o.dead or o.is_down() or not c.is_hostile_to(o) or o.has_flag("ethereal"):
@@ -47,13 +47,21 @@ static func pick_target(world: Dictionary, c: Node) -> Node:
 const ROLES := ["melee", "brute", "skirmisher", "assassin", "caster", "support", "defender"]
 
 
-static func role_of(c: Node) -> String:
+## 역할: 데이터 ai.role. 옛 style(고블린 skirmisher)은 어려움 난이도에서만 역할로 읽는다(2026-12-05 사용자 결정 —
+## 보통에서 읽으면 1레벨 예시 전투 1이 승률 98 → 90%, 쓰러짐 4.1 → 7회). 난이도 = world.options.difficulty("normal"|"hard").
+static func role_of(c: Node, world: Dictionary = {}) -> String:
 	var m: Variant = c.get_meta("monster", null) if c.has_meta("monster") else null
 	if not (m is Dictionary):
 		return "melee"
 	var ai: Dictionary = (m as Dictionary).get("ai", {})
-	var r := str(ai.get("role", "melee"))  # 옛 style(skirmisher)은 역할로 읽지 않는다 — 고블린이 후열을 노리면 1레벨 예시 전투 난이도가 크게 바뀜(결정 기다림)
+	var r := str(ai.get("role", ""))
+	if r == "" and difficulty(world) == "hard":
+		r = str(ai.get("style", ""))
 	return r if r in ROLES else "melee"
+
+
+static func difficulty(world: Dictionary) -> String:
+	return str(world.get("options", {}).get("difficulty", "normal"))
 
 
 static func intelligence_ok(c: Node) -> bool:

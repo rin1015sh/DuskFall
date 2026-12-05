@@ -78,6 +78,9 @@ static func gear_up(c: Node, lv: int) -> void:
 	Builder.reapply(c, spec)
 
 
+var _difficulty := "normal"
+
+
 func _process(_d: float) -> bool:
 	if _done:
 		return true
@@ -87,6 +90,7 @@ func _process(_d: float) -> bool:
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else "true"
 	_gear = args.has("gear")
+	_difficulty = str(args.get("difficulty", "normal"))  # --difficulty=hard(적 역할 AI — 2026-12-05)
 	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else ENCOUNTERS.keys()
 	for id: String in ids:
 		if args.has("classes"):
@@ -157,6 +161,9 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	var AI: Variant = load("res://scripts/ai/simple_ai.gd")
 	var b: Dictionary = Roster.build(enc["map"], enc["level"])
 	var w: Dictionary = b["world"]
+	if not w.has("options"):
+		w["options"] = {}
+	w["options"]["difficulty"] = _difficulty
 	var grid: Node = w["grid"]
 	var spawns := {}
 	for f: Node in b["foes"]:

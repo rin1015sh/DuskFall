@@ -2,7 +2,7 @@ extends Node3D
 ## 시험 맵 화면: 탐험(6단계, 실시간) → 발견·적대 행동이면 전투(4단계 최소 화면, 턴제).
 ## 규칙은 scripts/rules가 처리하고, 이 씬은 판정 결과를 그리고 입력을 '미리보기 → 확정'으로 넘긴다.
 ##
-## 실행 인자(-- 뒤): --combat(탐험 없이 바로 전투), --autoplay(파티도 AI, 바로 전투), --seed=<n>, --lang=en, --fast(지연 없음),
+## 실행 인자(-- 뒤): --difficulty=normal|hard, --combat(탐험 없이 바로 전투), --autoplay(파티도 AI, 바로 전투), --seed=<n>, --lang=en, --fast(지연 없음),
 ##   --sneak(탐험: 은신 켜고 시작), --dialogue=<생물 이름>(탐험: 그 생물과 대화를 열고 시작), --goto=x,y(탐험: 리더 이동),
 ##   --shot=<png 경로> --frames=<n>(n프레임 뒤 캡처하고 끝), --steps=<n>(캡처 전 n턴 진행), --cam=x,y --zoom=<배율>(카메라 고정),
 ##   --select=<생물 이름> --mode=<move|attack|shove|jump|spell:<id>> --preview=x,y 또는 생물 이름(캡처할 미리보기)
@@ -566,6 +566,25 @@ func _pick_map() -> String:
 	box.add_theme_constant_override("separation", 8)
 	center.add_child(box)
 	box.add_child(S.title("맵 고르기 / Choose Map", 24))
+	# 난이도(2026-12-05): 보통 / 어려움(적 역할 AI가 더 영리함 — 고블린이 후열을 노림)
+	var diff_row := HBoxContainer.new()
+	diff_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	diff_row.add_theme_constant_override("separation", 8)
+	box.add_child(diff_row)
+	var diff_btns: Array = []
+	for d: Array in [["normal", "보통 / Normal"], ["hard", "어려움 / Hard"]]:
+		var db := Button.new()
+		db.text = d[1]
+		db.toggle_mode = true
+		db.custom_minimum_size = Vector2(150, 40)
+		db.button_pressed = args.get("difficulty", "normal") == d[0]
+		var did: String = d[0]
+		db.pressed.connect(func() -> void:
+			args["difficulty"] = did
+			for o: Button in diff_btns:
+				o.button_pressed = o == db)
+		diff_row.add_child(db)
+		diff_btns.append(db)
 	var ids: Array = RulesDB.ids("map")
 	ids.sort()
 	var picked := [""]
@@ -601,6 +620,9 @@ func _create_character() -> Dictionary:
 ## 맵 하나를 화면에 올린다(처음 시작·맵 이동 공용).
 func _setup_world(b: Dictionary, map_id: String) -> void:
 	world = b["world"]
+	if not world.has("options"):
+		world["options"] = {}
+	world["options"]["difficulty"] = args.get("difficulty", world["options"].get("difficulty", "normal"))  # --difficulty=hard
 	party = b["party"]
 	foes = b["foes"]
 	for n: Node in [world["grid"], world["surfaces"], world["reactions"], world["turns"]]:
