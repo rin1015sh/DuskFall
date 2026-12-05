@@ -58,7 +58,13 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/deadman.webp"
+    "image": "res://assets/actors/monsters/deadman.webp",
+    "doll": {
+      "skin": "#b89078",
+      "hair": "#2a2226",
+      "tunic": "#4a2a3a",
+      "weapon": "sickle"
+    }
   },
   "source": "SRD 5.2.1",
   "skills": {

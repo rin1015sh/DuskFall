@@ -53,6 +53,14 @@ const SHOT_RELEASE := 0.5
 const CAST_RELEASE := 0.3
 const MONSTER_HIT := 0.1
 const BOLT_SPEED := 14.0  # 탄 속도(유닛/초)
+## 화살(2026-12-05): 시트 화살은 36도트로 길고(사람 키 절반이 넘음), 22.5°로 끊어 돌린 도트가 깨지고, 반짝임·흩날리는 줄이 깜박였다 →
+## 방향 ARROW_DIRS개마다 1도트 선으로 그린 짧은 화살(살·쇠 촉·깃)을 캐시해 쓰고, 낮은 포물선을 그리며 날아가며 화면 기울기를 따라 그림을 바꾼다.
+const ARROW_DIRS := 32
+const ARROW_LEN := 14  # 도트(캐릭터 키 약 45도트)
+const ARROW_ARC := 0.07  # 포물선 높이 = 거리 × 이 값(유닛, 0.15~0.8로 묶음)
+const ARROW_COL := {"shaft": Color("#c9b08a"), "shade": Color("#6a5238"), "tip": Color("#e6e8ea"), "tip_dark": Color("#7c828c"),
+	"fletch": Color("#e2d6c2"), "fletch2": Color("#a8473a")}
+static var _arrow_tex: Dictionary = {}
 const MAX_LONG := 2.6  # 한 번 효과가 이보다 길면 빨리 감는다(초)
 
 var scene: Node
@@ -195,6 +203,8 @@ func shake_offset() -> Vector3:
 
 ## 날아가는 탄: a → b, 걸리는 시간(초)을 돌려준다
 func _bolt(name: String, a: Vector3, b: Vector3, delay: float = 0.0) -> float:
+	if name == "arrow":
+		return _arrow(a, b, delay, true)
 	var dur := clampf(a.distance_to(b) / BOLT_SPEED, 0.15, 0.9)
 	var e := _play(name, a, {"aim_to": b, "max_life": dur + delay, "delay": delay, "light": name.trim_prefix("bolt_") if name != "arrow" else "", "power": 0.5, "radius": 1.5})
 	if not e.is_empty():
@@ -202,6 +212,72 @@ func _bolt(name: String, a: Vector3, b: Vector3, delay: float = 0.0) -> float:
 	if not e.is_empty():
 		e["from"] = a
 		e["to"] = b
+	return dur
+
+
+## 화살 텍스처(방향 i/ARROW_DIRS 바퀴, 화면 오른쪽 0·반시계): 가운데 정렬, 1도트 선 — 살(아래쪽 그늘 줄)·쇠 촉 3도트·깃 3도트 두 갈래
+static func arrow_texture(i: int) -> ImageTexture:
+	i = posmod(i, ARROW_DIRS)
+	if _arrow_tex.has(i):
+		return _arrow_tex[i]
+	var n := ARROW_LEN / 2 + 3
+	var img := Image.create(n * 2 + 1, n * 2 + 1, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var ang := TAU * float(i) / float(ARROW_DIRS)
+	var d := Vector2(cos(ang), -sin(ang))  # 그림 y는 아래로
+	var perp := Vector2(-d.y, d.x)
+	var c := Vector2(n, n)
+	var put := func(p: Vector2, col: Color, over := true) -> void:
+		var q := Vector2i(roundi(p.x), roundi(p.y))
+		if q.x < 0 or q.y < 0 or q.x >= img.get_width() or q.y >= img.get_height():
+			return
+		if over or img.get_pixelv(q).a < 0.01:
+			img.set_pixelv(q, col)
+	var half := float(ARROW_LEN) * 0.5
+	var steps := ARROW_LEN * 2
+	# 그늘 줄: 살 한 도트 아래(화면 아래 = 그림 +y) — 밝은 땅에서도 읽힌다
+	for k in steps + 1:
+		var p := c + d * lerpf(-half, half - 2.0, float(k) / float(steps))
+		put.call(p + Vector2(0, 1), ARROW_COL["shade"], false)
+	for k in steps + 1:
+		var u := float(k) / float(steps)
+		var p := c + d * lerpf(-half, half, u)
+		var along := lerpf(-half, half, u)
+		if along > half - 3.0:
+			put.call(p, ARROW_COL["tip"] if along > half - 1.5 else ARROW_COL["tip_dark"])
+		else:
+			put.call(p, ARROW_COL["shaft"])
+	for k in 3:  # 깃: 꼬리 쪽 3도트, 살 양옆으로 1도트씩
+		var p := c + d * (-half + float(k))
+		put.call(p + perp, ARROW_COL["fletch"] if k != 1 else ARROW_COL["fletch2"])
+		put.call(p - perp, ARROW_COL["fletch"] if k != 1 else ARROW_COL["fletch2"])
+	var tex := ImageTexture.create_from_image(img)
+	_arrow_tex[i] = tex
+	return tex
+
+
+## 날아가는 화살: a → b 포물선, 닿는 데 걸리는 시간(초)을 돌려준다. hit = false면 대상을 지나 더 날아가며 사라진다.
+func _arrow(a: Vector3, b: Vector3, delay: float, hit: bool) -> float:
+	var dist := a.distance_to(b)
+	var dur := clampf(dist / BOLT_SPEED, 0.15, 0.9)
+	var to := b if hit else a + (b - a) * 1.45
+	var sp := Sprite3D.new()
+	sp.pixel_size = PFX.DOT
+	sp.centered = true
+	sp.shaded = false
+	sp.double_sided = true
+	sp.no_depth_test = true
+	sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sp.render_priority = 127
+	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sp.basis = _cam_basis()
+	sp.position = a
+	sp.visible = false
+	scene.add_child(sp)
+	var life := dur * (1.0 if hit else 1.45)
+	_sp.append({"node": sp, "name": "arrow", "t": -delay, "speed": 1.0, "life": life, "light": "", "power": 0.0, "radius": 1.0, "at": a,
+		"arrow": true, "from": a, "to": to, "arc": clampf(dist * ARROW_ARC, 0.15, 0.8) * (1.0 if hit else 1.45), "dir": -1, "fade": not hit})
 	return dur
 
 
@@ -227,7 +303,7 @@ func _on_attack(res: Dictionary) -> void:
 				_play("hit_" + str(_pending_bolt["fam"]), _foot(t), {"delay": fly, "light": _pending_bolt["fam"], "power": 0.8})
 			_pending_bolt = {}
 	elif str(atk.get("kind", "melee")) == "ranged":
-		fly += _bolt("arrow", _pos(a), _pos(t), fly)
+		fly += _arrow(_pos(a), _pos(t), fly, hit)
 		if hit:
 			_play("hit", _foot(t), {"delay": fly, "light": "holy", "power": 0.5})
 	else:
@@ -529,6 +605,9 @@ func _step_sprites(delta: float) -> void:
 		keep.append(e)
 		if t < 0.0:
 			continue
+		if e.has("arrow"):
+			_step_arrow(e, t)
+			continue
 		if e.has("floor"):
 			(e["floor"] as ShaderMaterial).set_shader_parameter("t", t / float(e["life"]))
 		elif node is Sprite3D:
@@ -546,7 +625,7 @@ func _step_sprites(delta: float) -> void:
 			if not is_instance_valid(c) or not scene.views.has(c) or c.get("dead"):
 				e["life"] = 0.0
 			else:
-				node.position = _foot(c) + (Vector3(0, 1.55, 0) if e.get("head", false) else Vector3.ZERO)
+				node.position = _status_pos(c, e)
 		if e["light"] != "" and float(e["power"]) > 0.0:
 			# 터지는 순간 밝고 빠르게 사그라든다(고리 효과는 일렁이며 약하게 계속)
 			var k: float = float(e["power"]) * (0.7 + 0.3 * sin(t * 9.0) if float(e["life"]) > 100.0 else exp(-t * 2.2))
@@ -559,6 +638,39 @@ func _step_sprites(delta: float) -> void:
 	if scene.get("pixel") != null and scene.pixel != null:
 		lights.sort_custom(func(a: Array, b: Array) -> bool: return float(a[3]) > float(b[3]))
 		scene.pixel.set_dyn_lights(lights.slice(0, 8))
+
+
+## 화살 한 걸음: 포물선 위치, 화면 기울기(접선)에 맞는 방향 그림, 빗나간 화살은 끝 30%에서 옅어짐
+func _step_arrow(e: Dictionary, t: float) -> void:
+	var spr: Sprite3D = e["node"]
+	var u := clampf(t / maxf(float(e["life"]), 0.01), 0.0, 1.0)
+	var a: Vector3 = e["from"]
+	var b: Vector3 = e["to"]
+	var h: float = e["arc"]
+	spr.position = a.lerp(b, u) + Vector3.UP * (4.0 * h * u * (1.0 - u))
+	var tan := (b - a) + Vector3.UP * (4.0 * h * (1.0 - 2.0 * u))
+	var cb := _cam_basis()
+	var ang := atan2(tan.dot(cb.y), tan.dot(cb.x))
+	var i := posmod(roundi(ang / (TAU / float(ARROW_DIRS))), ARROW_DIRS)
+	if i != int(e["dir"]):
+		e["dir"] = i
+		spr.texture = arrow_texture(i)
+	spr.visible = true
+	if e.get("fade", false):
+		spr.modulate.a = clampf((1.0 - u) / 0.3, 0.0, 1.0)
+
+
+## 상태 고리 효과 자리: 발밑 효과는 발, 머리 위 효과는 그림이 있는 가장 아래 줄(index.json span)이 그 생물의 머리 꼭대기에 살짝 걸치게
+## (2026-12-05 — 전에는 효과 그림이 이미 머리 높이로 그려져 있는데 1.55단계를 더 올려 붕 떠 보였다). 큰·작은 생물도 그림 키를 따른다.
+func _status_pos(c: Node, e: Dictionary) -> Vector3:
+	var foot := _foot(c) + Vector3(0, float(int(c.get("altitude") if c.get("altitude") != null else 0)), 0)
+	if not e.get("head", false):
+		return foot
+	var v: Node = scene.views[c]
+	var head_dots: float = float(v.sprite_px_height()) / 2.0 if v.has_method("sprite_px_height") else 45.0  # 화면 2px = 1도트
+	var span: Array = PFX.info(str(e["name"])).get("span", [0, 0])
+	var up := (head_dots - float(span[0]) - 3.0) * PFX.DOT
+	return foot + _cam_basis().y * up
 
 
 func _draw() -> void:
@@ -692,7 +804,9 @@ func demo(names: Array, who: Node) -> void:
 		elif n.begins_with("area:"):
 			var off := Vector3(float(n.get_slice(":", 3)), 0, float(n.get_slice(":", 4))) if n.get_slice_count(":") >= 5 else Vector3(float(n.get_slice(":", 2)), 0, 0)
 			area_burst(n.get_slice(":", 1), base + off, float(n.get_slice(":", 2)) + 0.5)
-		elif n.begins_with("bolt_") or n == "arrow":
+		elif n == "arrow" or n == "arrow_miss":
+			_arrow(at + Vector3(0, 0.8, 0), at + Vector3(6, 0.8, 0), 0.0, n == "arrow")
+		elif n.begins_with("bolt_"):
 			var e := _play(n, at + Vector3(0, 0.8, 0), {"aim_to": at + Vector3(6, 0.8, 0), "max_life": 3.0, "light": n.trim_prefix("bolt_"), "power": 0.6})
 			if not e.is_empty():
 				e["from"] = at + Vector3(0, 0.8, 0)

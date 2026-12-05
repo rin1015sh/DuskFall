@@ -75,7 +75,20 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/raider_archer.webp"
+    "image": "res://assets/actors/monsters/raider_archer.webp",
+    "doll": {
+      "skin": "#b88a68",
+      "hair": "#2a1e18",
+      "extras": [
+        "beard"
+      ],
+      "tunic": "#6a2e2a",
+      "armor": "studded_leather_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#4a2a26",
+      "weapon": "scimitar",
+      "ranged": "pistol"
+    }
   },
   "source": "SRD 5.2.1",
   "skills": {

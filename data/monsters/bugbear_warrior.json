@@ -83,7 +83,22 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/orc_warrior.webp"
+    "image": "res://assets/actors/monsters/orc_warrior.webp",
+    "doll": {
+      "skin": "#8a6a42",
+      "hair": "#5a3e22",
+      "extras": [
+        "ears_pointed"
+      ],
+      "body_mul": {
+        "shoulder": 1.15,
+        "arm": 1.12,
+        "arm_r": 1.15
+      },
+      "tunic": "#4a3a28",
+      "armor": "hide_armor",
+      "weapon": "light_hammer"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

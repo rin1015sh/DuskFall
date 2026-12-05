@@ -58,7 +58,21 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/goblin.webp"
+    "image": "res://assets/actors/monsters/goblin.webp",
+    "doll": {
+      "template": "small",
+      "skin": "#7a8a4a",
+      "hair": "#00000000",
+      "extras": [
+        "ears_pointed"
+      ],
+      "body_mul": {
+        "head_r": 1.15
+      },
+      "eye_color": "#d8b030",
+      "tunic": "#5a4a32",
+      "weapon": "dagger"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

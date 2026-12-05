@@ -83,7 +83,19 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/ice_golem.webp"
+    "image": "res://assets/actors/monsters/ice_golem.webp",
+    "doll": {
+      "skin": "#a8b8c8",
+      "hair": "#e0e8f0",
+      "extras": [
+        "beard"
+      ],
+      "tunic": "#3a4a5a",
+      "armor": "hide_armor",
+      "helmet": "#7a8088",
+      "weapon": "greataxe",
+      "ranged": "longbow"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

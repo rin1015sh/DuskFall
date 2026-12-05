@@ -82,7 +82,16 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/ancient_stone_giant.webp"
+    "image": "res://assets/actors/monsters/ancient_stone_giant.webp",
+    "doll": {
+      "skin": "#8a8a82",
+      "hair": "#00000000",
+      "tunic": "#4a4a42",
+      "body_mul": {
+        "shoulder": 1.1
+      },
+      "weapon": "greatclub"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

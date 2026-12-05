@@ -4,6 +4,7 @@ extends "res://tests/test_case.gd"
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Rig := preload("res://scenes/battle/cutout_rig.gd")
+const Doll := preload("res://scenes/battle/doll_rig.gd")
 
 
 func _pc(cls: String, species: String = "") -> Node:
@@ -50,6 +51,40 @@ func test_look_follows_species_and_equipment() -> void:
 	var m := make_creature({"team": "enemy"})
 	m.set_meta("monster", {"id": "x"})
 	assert_false(Cutout.enabled_for(m), "몬스터는 그림 그대로")
+
+
+## 사람형 몬스터(art.doll)는 플레이어와 같은 인형으로 — 데이터가 체형·피부·무기를 정하고, 원거리 공격 때 원거리 무기로 바꿔 든다(2026-12-05)
+func test_monster_doll_look() -> void:
+	var data := RulesDB.get_entry("monster", "goblin_warrior")
+	var m := make_creature({"team": "enemy"})
+	m.set_meta("monster", data)
+	m.set_meta("art", data["art"])
+	assert_true(Cutout.enabled_for(m), "art.doll이 있으면 인형")
+	var lk := Cutout.look(m)
+	assert_eq(str(lk["template"]), "small", "고블린은 작은 체형")
+	assert_eq(str(lk["weapon"].get("item", "")), "scimitar", "근접 무기")
+	assert_eq(str(lk["offhand"].get("item", "")), "shield", "방패")
+	m.set_meta("doll_set", "ranged")
+	var lr := Cutout.look(m)
+	assert_eq(str(lr["weapon"].get("item", "")), "shortbow", "원거리 무기로 바꿔 든다")
+	assert_true(lr["offhand"].is_empty(), "활을 들면 방패는 내려놓는다")
+	assert_true(str(lk["key"]) != str(lr["key"]), "모습 key가 바뀐다")
+	# 모든 art.doll 무기·갑옷·망토가 모양 데이터에 있다
+	for e: Dictionary in RulesDB.entries("monster"):
+		var d: Variant = e.get("art", {}).get("doll")
+		if not d is Dictionary:
+			continue
+		for k: String in ["weapon", "ranged", "offhand", "armor", "cloak"]:
+			if str(d.get(k, "")) != "":
+				assert_false(Cutout.item_look(str(d[k])).is_empty(), "%s %s %s 모양" % [e["id"], k, d[k]])
+		var rig: Node = Doll.new()
+		tree.root.add_child(rig)
+		own(rig)
+		var fake := make_creature({"team": "enemy"})
+		fake.set_meta("monster", e)
+		fake.set_meta("art", e["art"])
+		rig.apply_look(Cutout.look(fake))
+		assert_true(rig.get_child_count() > 0, "%s 인형을 만든다" % e["id"])
 
 
 func test_rig_builds_bones_parts_facing_and_animation() -> void:

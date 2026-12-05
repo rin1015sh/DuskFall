@@ -12,6 +12,10 @@
    208,
    184
   ],
+  "span": [
+   -79,
+   86
+  ],
   "src": "explosions/implosion"
  },
  "area_cold": {
@@ -26,6 +30,10 @@
   "size": [
    288,
    192
+  ],
+  "span": [
+   -17,
+   88
   ],
   "src": "ice/frost-nova"
  },
@@ -42,6 +50,10 @@
    300,
    240
   ],
+  "span": [
+   -43,
+   162
+  ],
   "src": "explosions/small-explosion"
  },
  "area_lightning": {
@@ -56,6 +68,10 @@
   "size": [
    240,
    264
+  ],
+  "span": [
+   -9,
+   227
   ],
   "src": "lightning/lightning-strike"
  },
@@ -72,6 +88,10 @@
    280,
    248
   ],
+  "span": [
+   -23,
+   198
+  ],
   "src": "shadow/dark-explosion"
  },
  "area_poison": {
@@ -86,6 +106,10 @@
   "size": [
    256,
    100
+  ],
+  "span": [
+   -2,
+   29
   ],
   "src": "nature/poison-cloud"
  },
@@ -102,6 +126,10 @@
    192,
    232
   ],
+  "span": [
+   -10,
+   204
+  ],
   "src": "holy/holy-pillar"
  },
  "arrow": {
@@ -116,6 +144,10 @@
   "size": [
    112,
    32
+  ],
+  "span": [
+   -7,
+   6
   ],
   "src": "projectiles/arrow"
  },
@@ -132,6 +164,10 @@
    56,
    56
   ],
+  "span": [
+   -12,
+   14
+  ],
   "src": "duskfall/swing"
  },
  "bolt_acid": {
@@ -146,6 +182,10 @@
   "size": [
    144,
    60
+  ],
+  "span": [
+   -25,
+   20
   ],
   "src": "projectiles/plasma-shot"
  },
@@ -162,6 +202,10 @@
    144,
    60
   ],
+  "span": [
+   -25,
+   20
+  ],
   "src": "projectiles/plasma-shot"
  },
  "bolt_cold": {
@@ -176,6 +220,10 @@
   "size": [
    176,
    64
+  ],
+  "span": [
+   -18,
+   13
   ],
   "src": "ice/ice-lance"
  },
@@ -192,6 +240,10 @@
    136,
    56
   ],
+  "span": [
+   -12,
+   18
+  ],
   "src": "fire/fireball"
  },
  "bolt_lightning": {
@@ -206,6 +258,10 @@
   "size": [
    128,
    32
+  ],
+  "span": [
+   -6,
+   5
   ],
   "src": "projectiles/laser-bolt"
  },
@@ -222,6 +278,10 @@
    144,
    60
   ],
+  "span": [
+   -25,
+   20
+  ],
   "src": "projectiles/plasma-shot"
  },
  "bolt_radiant": {
@@ -236,6 +296,10 @@
   "size": [
    144,
    60
+  ],
+  "span": [
+   -25,
+   20
   ],
   "src": "projectiles/plasma-shot"
  },
@@ -252,6 +316,10 @@
    120,
    52
   ],
+  "span": [
+   -23,
+   23
+  ],
   "src": "projectiles/energy-disc"
  },
  "buff": {
@@ -266,6 +334,10 @@
   "size": [
    36,
    64
+  ],
+  "span": [
+   -6,
+   48
   ],
   "src": "duskfall/heal-motes"
  },
@@ -282,6 +354,10 @@
    36,
    64
   ],
+  "span": [
+   -6,
+   48
+  ],
   "src": "duskfall/heal-motes"
  },
  "claw": {
@@ -296,6 +372,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   -4,
+   14
   ],
   "src": "duskfall/swing"
  },
@@ -312,6 +392,10 @@
    56,
    56
   ],
+  "span": [
+   -12,
+   16
+  ],
   "src": "duskfall/hit-burst"
  },
  "death": {
@@ -326,6 +410,10 @@
   "size": [
    112,
    92
+  ],
+  "span": [
+   -9,
+   61
   ],
   "src": "spawn/poof"
  },
@@ -342,6 +430,10 @@
    48,
    44
   ],
+  "span": [
+   -2,
+   20
+  ],
   "src": "fire/ground-flames"
  },
  "heal": {
@@ -356,6 +448,10 @@
   "size": [
    36,
    64
+  ],
+  "span": [
+   -6,
+   48
   ],
   "src": "duskfall/heal-motes"
  },
@@ -372,6 +468,10 @@
    256,
    136
   ],
+  "span": [
+   -23,
+   80
+  ],
   "src": "holy/heal-aoe"
  },
  "hex": {
@@ -386,6 +486,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   -10,
+   14
   ],
   "src": "duskfall/hit-burst"
  },
@@ -402,6 +506,10 @@
    56,
    56
   ],
+  "span": [
+   -7,
+   9
+  ],
   "src": "duskfall/hit-burst"
  },
  "hit_acid": {
@@ -416,6 +524,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   -18,
+   15
   ],
   "src": "duskfall/hit-burst"
  },
@@ -432,6 +544,10 @@
    56,
    56
   ],
+  "span": [
+   -13,
+   17
+  ],
   "src": "duskfall/hit-burst"
  },
  "hit_cold": {
@@ -446,6 +562,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   -11,
+   17
   ],
   "src": "duskfall/hit-burst"
  },
@@ -462,6 +582,10 @@
    56,
    56
   ],
+  "span": [
+   -11,
+   15
+  ],
   "src": "duskfall/hit-burst"
  },
  "hit_lightning": {
@@ -476,6 +600,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   -11,
+   15
   ],
   "src": "duskfall/hit-burst"
  },
@@ -492,6 +620,10 @@
    56,
    56
   ],
+  "span": [
+   -11,
+   22
+  ],
   "src": "duskfall/hit-burst"
  },
  "hit_poison": {
@@ -506,6 +638,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   -18,
+   15
   ],
   "src": "duskfall/hit-burst"
  },
@@ -522,6 +658,10 @@
    56,
    56
   ],
+  "span": [
+   -11,
+   15
+  ],
   "src": "duskfall/hit-burst"
  },
  "hit_thunder": {
@@ -536,6 +676,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   -13,
+   17
   ],
   "src": "duskfall/hit-burst"
  },
@@ -552,6 +696,10 @@
    40,
    44
   ],
+  "span": [
+   -2,
+   27
+  ],
   "src": "duskfall/ice-shard"
  },
  "motes_acid": {
@@ -566,6 +714,10 @@
   "size": [
    36,
    64
+  ],
+  "span": [
+   -6,
+   48
   ],
   "src": "duskfall/heal-motes"
  },
@@ -582,6 +734,10 @@
    36,
    64
   ],
+  "span": [
+   -6,
+   48
+  ],
   "src": "duskfall/heal-motes"
  },
  "motes_necrotic": {
@@ -596,6 +752,10 @@
   "size": [
    36,
    64
+  ],
+  "span": [
+   -6,
+   48
   ],
   "src": "duskfall/heal-motes"
  },
@@ -612,6 +772,10 @@
    36,
    64
   ],
+  "span": [
+   -6,
+   48
+  ],
   "src": "duskfall/heal-motes"
  },
  "motes_radiant": {
@@ -626,6 +790,10 @@
   "size": [
    36,
    64
+  ],
+  "span": [
+   -6,
+   48
   ],
   "src": "duskfall/heal-motes"
  },
@@ -642,6 +810,10 @@
    36,
    64
   ],
+  "span": [
+   -6,
+   48
+  ],
   "src": "duskfall/heal-motes"
  },
  "shield": {
@@ -656,6 +828,10 @@
   "size": [
    88,
    84
+  ],
+  "span": [
+   -9,
+   55
   ],
   "src": "holy/divine-shield"
  },
@@ -672,6 +848,10 @@
    56,
    56
   ],
+  "span": [
+   7,
+   22
+  ],
   "src": "duskfall/swing"
  },
  "st_bleeding": {
@@ -686,6 +866,10 @@
   "size": [
    60,
    56
+  ],
+  "span": [
+   -2,
+   19
   ],
   "src": "status/bleeding"
  },
@@ -702,6 +886,10 @@
    80,
    124
   ],
+  "span": [
+   -2,
+   55
+  ],
   "src": "fire/spirit-flame"
  },
  "st_charmed": {
@@ -716,6 +904,10 @@
   "size": [
    60,
    76
+  ],
+  "span": [
+   7,
+   61
   ],
   "src": "status/charmed"
  },
@@ -732,6 +924,10 @@
    60,
    78
   ],
+  "span": [
+   33,
+   65
+  ],
   "src": "status/confused"
  },
  "st_cursed": {
@@ -746,6 +942,10 @@
   "size": [
    32,
    56
+  ],
+  "span": [
+   6,
+   44
   ],
   "src": "duskfall/status-loop"
  },
@@ -762,6 +962,10 @@
    32,
    56
   ],
+  "span": [
+   4,
+   40
+  ],
   "src": "duskfall/status-loop"
  },
  "st_rage": {
@@ -776,6 +980,10 @@
   "size": [
    80,
    80
+  ],
+  "span": [
+   -2,
+   52
   ],
   "src": "status/rage"
  },
@@ -792,6 +1000,10 @@
    60,
    82
   ],
+  "span": [
+   28,
+   68
+  ],
   "src": "status/sleep"
  },
  "st_slowed": {
@@ -806,6 +1018,10 @@
   "size": [
    32,
    56
+  ],
+  "span": [
+   7,
+   48
   ],
   "src": "duskfall/status-loop"
  },
@@ -822,6 +1038,10 @@
    60,
    64
   ],
+  "span": [
+   27,
+   54
+  ],
   "src": "status/stunned"
  },
  "thrust": {
@@ -836,6 +1056,10 @@
   "size": [
    56,
    56
+  ],
+  "span": [
+   1,
+   6
   ],
   "src": "duskfall/swing"
  }

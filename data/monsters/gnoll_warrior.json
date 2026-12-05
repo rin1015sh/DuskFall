@@ -75,7 +75,20 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/bone_hyena.webp"
+    "image": "res://assets/actors/monsters/bone_hyena.webp",
+    "doll": {
+      "skin": "#a08458",
+      "hair": "#3a2e22",
+      "extras": [
+        "snout",
+        "ears_pointed"
+      ],
+      "eye_color": "#d8a020",
+      "tunic": "#4a3c2a",
+      "armor": "hide_armor",
+      "weapon": "spear",
+      "ranged": "longbow"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

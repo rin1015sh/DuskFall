@@ -190,6 +190,12 @@ func _on_attack_anim(res: Dictionary) -> void:
 	if res.get("attacker") == creature:
 		if atk.has("spell") and not atk.get("weapon", false):
 			return
+		if creature.has_meta("monster") and _cutout:
+			# 인형 몬스터: 원거리 공격이면 원거리 무기(art.doll ranged)로, 근접이면 근접 무기로 바꿔 든다
+			var want := "ranged" if str(atk.get("kind", "melee")) == "ranged" else "melee"
+			if str(creature.get_meta("doll_set", "melee")) != want:
+				creature.set_meta("doll_set", want)
+				_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))
 		if str(atk.get("kind", "melee")) == "ranged":
 			_rig.play("attack_ranged")
 			return

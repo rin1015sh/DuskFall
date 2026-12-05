@@ -10,11 +10,17 @@ const Appearance := preload("res://scripts/rules/appearance.gd")
 const TUNICS := ["#7a3b2e", "#2f4a6b", "#4b5e34", "#5a3e6b", "#6b5a2e", "#3a5a5a", "#6b2e48", "#4a4a52"]
 
 
-## 컷아웃으로 그릴 생물인가: 종족이 있는 사람(파티·동료·NPC). 몬스터는 그림 그대로. art.cutout = false면 끈다.
+## 컷아웃으로 그릴 생물인가: 종족이 있는 사람(파티·동료·NPC), 그리고 몬스터 데이터에 art.doll(인형 모습)이 있는 사람형 몬스터
+## (2026-12-05 — 고블린·산적·해골 등이 플레이어와 같은 간이 3D 인형). 짐승 등 art.doll이 없는 몬스터는 그림 그대로. art.cutout = false면 끈다.
 static func enabled_for(c: Node) -> bool:
-	if c == null or str(c.species_id) == "" or c.has_meta("monster"):
+	if c == null:
 		return false
-	return bool(c.get_meta("art", {}).get("cutout", true))
+	var art: Dictionary = c.get_meta("art", {})
+	if c.has_meta("monster"):
+		return art.get("doll") is Dictionary and bool(art.get("cutout", true))
+	if str(c.species_id) == "":
+		return false
+	return bool(art.get("cutout", true))
 
 
 static func template(id: String) -> Dictionary:
@@ -83,6 +89,8 @@ static func material_color(mat_id: String) -> String:
 
 ## 생물의 모습 한 벌. key는 같은 모습이면 같다(그림 다시 만들기 판단용).
 static func look(c: Node) -> Dictionary:
+	if c.has_meta("monster"):
+		return monster_look(c)
 	var sp := species_look(str(c.species_id))
 	var eq: Dictionary = c.equipment
 	var set_name: String = str(c.active_set) if str(c.active_set) != "" else "melee"
@@ -140,5 +148,39 @@ static func look_for(species_id: String, app: Dictionary, class_id: String = "",
 		"weapon": item_look(str(gear.get("weapon", ""))), "offhand": item_look(str(gear.get("offhand", ""))), "set": "melee",
 	}
 	Appearance.apply_to_look(out, app)
+	out["key"] = JSON.stringify(out)
+	return out
+
+
+## 몬스터 인형 모습(데이터 art.doll — 장비 칸이 없어 데이터가 정한다): template·skin·hair·extras·tunic·armor·helmet(색)·cloak·
+## weapon(근접)·ranged(원거리 — 원거리 공격 때 바꿔 든다, 메타 doll_set)·offhand, 그대로 넘기는 body_mul·eye_color·eye_doll·horn_color·bare(옷 없음).
+const MONSTER_PASS := ["body_mul", "eye_color", "eye_doll", "horn_color", "bare"]
+
+
+static func monster_look(c: Node) -> Dictionary:
+	var d: Dictionary = c.get_meta("art", {}).get("doll", {})
+	var ranged := str(c.get_meta("doll_set", "melee")) == "ranged" and str(d.get("ranged", "")) != ""
+	var helm := str(d.get("helmet", ""))
+	var out := {
+		"template": str(d.get("template", "medium")),
+		"skin": str(d.get("skin", "#c99a7a")),
+		"hair": str(d.get("hair", "#4a3222")),
+		"extras": Array(d.get("extras", [])).duplicate(),
+		"tunic": str(d.get("tunic", "#4a4038")),
+		"armor": item_look(str(d.get("armor", ""))),
+		"helmet": helm != "",
+		"head_look": {"shape": "helmet", "color": helm} if helm != "" else {},
+		"cloak_look": item_look(str(d.get("cloak", ""))),
+		"hands_look": {},
+		"feet_look": {},
+		"weapon": item_look(str(d.get("ranged", "") if ranged else d.get("weapon", ""))),
+		"offhand": {} if ranged else item_look(str(d.get("offhand", ""))),
+		"set": "ranged" if ranged else "melee",
+	}
+	if d.has("cloak_color") and not out["cloak_look"].is_empty():
+		out["cloak_look"]["color"] = str(d["cloak_color"])
+	for k: String in MONSTER_PASS:
+		if d.has(k):
+			out[k] = d[k]
 	out["key"] = JSON.stringify(out)
 	return out

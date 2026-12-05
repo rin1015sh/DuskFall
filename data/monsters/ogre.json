@@ -75,7 +75,26 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/half_troll.webp"
+    "image": "res://assets/actors/monsters/half_troll.webp",
+    "doll": {
+      "skin": "#9a8a5a",
+      "hair": "#3a2a1a",
+      "extras": [
+        "tusks"
+      ],
+      "body_mul": {
+        "shoulder": 1.3,
+        "waist": 1.4,
+        "depth": 1.3,
+        "head_r": 0.9,
+        "arm_r": 1.3,
+        "leg_r": 1.3
+      },
+      "tunic": "#4a3a28",
+      "armor": "hide_armor",
+      "weapon": "greatclub",
+      "ranged": "javelin"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

@@ -75,7 +75,31 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/skeleton_warrior.webp"
+    "image": "res://assets/actors/monsters/skeleton_warrior.webp",
+    "doll": {
+      "skin": "#d8d0b8",
+      "hair": "#00000000",
+      "extras": [
+        "ribs"
+      ],
+      "bare": true,
+      "body_mul": {
+        "arm_r": 0.6,
+        "leg_r": 0.6,
+        "waist": 0.7,
+        "depth": 0.7
+      },
+      "eye_color": "#2a2020",
+      "eye_doll": {
+        "iris": [
+          1.6,
+          1.8
+        ],
+        "white": false
+      },
+      "weapon": "shortsword",
+      "ranged": "shortbow"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

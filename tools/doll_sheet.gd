@@ -3,6 +3,7 @@ extends Node
 ##   xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> [--species=human] [--anim=idle,walk] [--frames=6] [--scale=4] [--dirs=0,2,3,1] [--times=0,0.14,0.26]
 ##   자세 실험: --ov='{"idle_2h": {"shoulder_r": [-15, 0, 10]}}' (그 동작의 관절 키를 한 자세로)
 ##   외형: --hair=hair_ponytail --body=body_f --beard=beard_full --hair_color=#d8c27a --eye_color=#3a72c0 --eye=eye_sharp (appearance.json — 줄마다 다른 머리: --hairs=a,b,c, 눈: --eyes=a,b,c, 수염: --beards=a,b,c)
+##   몬스터 인형(art.doll): --monsters=goblin_warrior,skeleton,... (줄마다 하나, idle — --set=ranged면 원거리 무기)
 ##   착용: --armor=<아이템 id> --head= --cloak= --hands= --feet= --weapon= --off= (--helmet=1 --boots=1 = 모양 없는 투구·장화)
 
 const Doll := preload("res://scenes/battle/doll_rig.gd")
@@ -55,6 +56,17 @@ func _run() -> void:
 			Appearance.apply_to_look(l2, Appearance.normalized(a2, _arg("species", "human")))
 			l2["key"] = JSON.stringify(l2)
 			looks.append(l2)
+	if _arg("monsters", "") != "":
+		# 줄마다 몬스터 인형 모습(데이터 art.doll — Cutout.monster_look, 크기 배율 없이 체형 틀 그대로): --monsters=goblin_warrior,skeleton
+		for mid: String in _arg("monsters", "").split(",", false):
+			var m := RulesDB.get_entry("monster", mid)
+			var fake := Node.new()
+			fake.set_meta("monster", m)
+			fake.set_meta("art", m.get("art", {}))
+			if _arg("set", "") == "ranged":
+				fake.set_meta("doll_set", "ranged")
+			looks.append(Cutout.monster_look(fake))
+			fake.free()
 	var anims := _arg("anim", "idle,walk").split(",")
 	if not looks.is_empty():
 		anims = PackedStringArray()

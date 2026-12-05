@@ -99,7 +99,16 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/grave_keeper.webp"
+    "image": "res://assets/actors/monsters/grave_keeper.webp",
+    "doll": {
+      "skin": "#a88070",
+      "hair": "#1e1a20",
+      "tunic": "#3a2240",
+      "armor": "leather_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#2e1c32",
+      "weapon": "conjured_gloom_blade"
+    }
   },
   "ai": {
     "role": "caster"

@@ -124,7 +124,17 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/dried_pilgrim.webp"
+    "image": "res://assets/actors/monsters/dried_pilgrim.webp",
+    "doll": {
+      "skin": "#c49a7a",
+      "hair": "#8a8278",
+      "extras": [
+        "beard"
+      ],
+      "tunic": "#b0a07a",
+      "armor": "chain_shirt",
+      "weapon": "mace"
+    }
   },
   "ai": {
     "role": "support"

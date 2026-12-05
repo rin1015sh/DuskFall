@@ -39,7 +39,37 @@ def postprocess(path, ramp, clean):
     Image.fromarray(im.round().astype(np.uint8), "RGBA").save(path)
 
 
+def opaque_span(png, m):
+    """그림이 있는 세로 범위(모든 장 합침) — [기준점 위 가장 낮은 줄, 가장 높은 줄] 도트. vfx가 머리 위 효과를 머리에 맞춘다."""
+    from PIL import Image
+    im = Image.open(png).convert("RGBA")
+    fw, fh = m["size"]
+    cols = m["columns"]
+    lo, hi = None, None
+    for i in range(m["frames"]):
+        x0, y0 = (i % cols) * fw, (i // cols) * fh
+        bb = im.crop((x0, y0, x0 + fw, y0 + fh)).getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
+        if bb is None:
+            continue
+        top, bot = m["pivot"][1] - bb[1], m["pivot"][1] - bb[3]  # 기준점 위로 몇 도트(아래쪽은 bbox 끝 바깥이라 그대로)
+        lo = bot if lo is None else min(lo, bot)
+        hi = top if hi is None else max(hi, top)
+    return [lo or 0, hi or 0]
+
+
+def update_spans():
+    """굽기 없이 index.json의 span만 다시 잰다: python3 tools/bake_pixelfx.py --spans"""
+    idx_path = os.path.join(DST, "index.json")
+    index = json.load(open(idx_path, encoding="utf-8"))
+    for name, m in index.items():
+        m["span"] = opaque_span(os.path.join(DST, name + ".png"), m)
+    json.dump(index, open(idx_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+
+
 def main():
+    if sys.argv[1:] == ["--spans"]:
+        update_spans()
+        return
     cfg = json.load(open(os.path.join(ROOT, "tools", "pixelfx_bake.json"), encoding="utf-8"))
     pal = palettes()
     names = sys.argv[1:] or list(cfg["fx"].keys())
@@ -70,6 +100,7 @@ def main():
             open(imp, "w").write(IMPORT)
         index[name] = {"src": spec["src"], "fps": meta["fps"], "loop": meta["loop"], "frames": meta["frames"],
             "size": meta["frameSize"], "pivot": meta["pivot"], "columns": meta["columns"]}
+        index[name]["span"] = opaque_span(out_png, index[name])
         print(name, spec["src"], meta["frames"], "frames", meta["frameSize"])
     json.dump(index, open(idx_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
 

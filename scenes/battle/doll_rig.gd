@@ -283,6 +283,13 @@ func _build_body() -> void:
 	tm.rings = 2
 	_mesh(chest, tm, m_skin2, Vector3(0, torso * 0.5, 0), Vector3.ZERO, Vector3(1, 1, depth / sh))
 	_ball(chest, sh, m_skin2, Vector3(0, torso - 0.6, 0), Vector3(1, 0.42, depth / sh))  # 어깨 윗면(위에서 보이는 둥근 어깨)
+	if "ribs" in lk.get("extras", []):
+		# 갈비뼈(해골): 가슴 앞에 짙은 가로 줄 셋 — 줄 사이 뼈 색이 갈비처럼 읽힌다
+		var m_gap := _mat(skin.darkened(0.55), 4)
+		for i in 3:
+			var fy := torso * (0.5 + 0.15 * float(i))
+			var r := lerpf(waist, sh, fy / torso)
+			_box(chest, Vector3(r * 1.5, 0.8, 0.8), m_gap, Vector3(0, fy, r * depth / sh - 0.1))
 	var neck := _joint("neck", chest, Vector3(0, torso, 0))
 	_ball(neck, ar * 0.95, m_skin, Vector3(0, 0.8, 0))
 	var head := _joint("head", neck, Vector3(0, _d("neck", 2), 0))
@@ -623,7 +630,7 @@ func _build_gear() -> void:
 	var t := 0.7  # 껍데기 두께
 	# 갑옷: 덮는 부위마다 껍데기, 나머지 다리는 바지
 	var armor: Dictionary = look.get("armor", {})
-	if armor.is_empty():
+	if armor.is_empty() and not look.get("bare", false):  # bare = 옷 없음(해골 등 몬스터 인형)
 		# 기본 옷(갑옷이 없을 때): 클래스 색 윗옷(몸통·반소매·짧은 자락) + 바지 — 갑옷과 같은 길로 그린다
 		armor = {"cover": ["torso", "upper_arm", "skirt"], "color": str(look.get("tunic", "#6b5a48")), "material": "mat_cloth", "clothes": true}
 	if not armor.is_empty():

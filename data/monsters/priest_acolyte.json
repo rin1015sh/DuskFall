@@ -108,7 +108,13 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/coffin_bearer.webp"
+    "image": "res://assets/actors/monsters/coffin_bearer.webp",
+    "doll": {
+      "skin": "#d0a888",
+      "hair": "#4a3424",
+      "tunic": "#8a7a5a",
+      "weapon": "mace"
+    }
   },
   "ai": {
     "role": "support"

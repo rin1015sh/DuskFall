@@ -96,7 +96,18 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/orc_lord.webp"
+    "image": "res://assets/actors/monsters/orc_lord.webp",
+    "doll": {
+      "skin": "#5a3a30",
+      "hair": "#d8642a",
+      "extras": [
+        "beard"
+      ],
+      "tunic": "#5a2a1e",
+      "armor": "plate_armor",
+      "weapon": "greatsword",
+      "ranged": "light_hammer"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

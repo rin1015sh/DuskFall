@@ -58,7 +58,21 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/kobold.webp"
+    "image": "res://assets/actors/monsters/kobold.webp",
+    "doll": {
+      "template": "small",
+      "skin": "#9a5a3a",
+      "hair": "#00000000",
+      "extras": [
+        "snout",
+        "horns",
+        "tail"
+      ],
+      "horn_color": "#d8cbb0",
+      "eye_color": "#e8c040",
+      "tunic": "#5a4a3a",
+      "weapon": "dagger"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

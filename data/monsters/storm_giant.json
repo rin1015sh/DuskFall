@@ -117,7 +117,17 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/sand_colossus.webp"
+    "image": "res://assets/actors/monsters/sand_colossus.webp",
+    "doll": {
+      "skin": "#7a9aa8",
+      "hair": "#d8e0e8",
+      "extras": [
+        "beard"
+      ],
+      "tunic": "#2e4a5a",
+      "armor": "breastplate",
+      "weapon": "greatsword"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

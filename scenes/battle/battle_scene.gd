@@ -1033,6 +1033,12 @@ func _process(delta: float) -> void:
 		_show_preview(Vector2i(int(hv[0]), int(hv[1])))
 	if args.has("fx") and _frames == int(args.get("frames", "30")) - int(args.get("fx_lead", "10")):
 		vfx.demo(str(args["fx"]).split(","), selected)  # 캡처용: --fx=이름,이름 --fx_lead=찍기 몇 프레임 전
+	if args.has("cond") and _frames == int(args.get("frames", "30")) - int(args.get("fx_lead", "10")):
+		# 캡처용: --cond=조건,조건 상태 고리 효과만(규칙 상태는 그대로) — 파티 다음 적 순서로 하나씩 붙인다
+		var who: Array = party + foes
+		var ids := str(args["cond"]).split(",")
+		for i in mini(ids.size(), who.size()):
+			vfx._on_cond_on(who[i], ids[i])
 	if args.has("action") and _frames == int(args.get("frames", "30")) - 5:
 		# 캡처용: --action=<행동 키> 단축 막대에서 고른 것처럼(설명 카드), --touch면 터치로
 		touch_ui = args.has("touch")

@@ -104,7 +104,20 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/bone_knight.webp"
+    "image": "res://assets/actors/monsters/bone_knight.webp",
+    "doll": {
+      "skin": "#5f646a",
+      "hair": "#c8ccd0",
+      "eye_color": "#80d0ff",
+      "eye_doll": {
+        "white": false
+      },
+      "tunic": "#2a2c34",
+      "armor": "chain_mail",
+      "helmet": "#4a4c52",
+      "weapon": "longsword",
+      "ranged": "longbow"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

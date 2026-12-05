@@ -75,7 +75,15 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/raider_cutthroat.webp"
+    "image": "res://assets/actors/monsters/raider_cutthroat.webp",
+    "doll": {
+      "skin": "#c09070",
+      "hair": "#3a2a1e",
+      "tunic": "#5a4a3a",
+      "armor": "leather_armor",
+      "weapon": "scimitar",
+      "ranged": "light_crossbow"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

@@ -79,7 +79,21 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/hobgoblin.webp"
+    "image": "res://assets/actors/monsters/hobgoblin.webp",
+    "doll": {
+      "skin": "#b06a40",
+      "hair": "#2a1e1a",
+      "extras": [
+        "ears_pointed"
+      ],
+      "eye_color": "#e0a020",
+      "tunic": "#6a2a24",
+      "armor": "chain_mail",
+      "helmet": "#5a5a60",
+      "weapon": "longsword",
+      "ranged": "longbow",
+      "offhand": "shield"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {
