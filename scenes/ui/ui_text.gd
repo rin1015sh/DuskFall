@@ -20,6 +20,7 @@ const TEXT := {
 	"cast_now": {"ko": "시전", "en": "Cast"},
 	"level_short": {"ko": "%d레벨", "en": "Lv %d"},
 	"toggle_hp": {"ko": "HP 보기 (H)", "en": "Show HP (H)"},
+	"dlg_speaking": {"ko": "%s의 대답", "en": "%s replies"},
 	"journal": {"ko": "일지", "en": "Journal"},
 	"journal_empty": {"ko": "아직 기록이 없다.", "en": "Nothing recorded yet."},
 	"spell_search": {"ko": "주문 검색", "en": "Search spells"},

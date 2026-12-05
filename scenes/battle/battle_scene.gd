@@ -45,6 +45,7 @@ const SpellbookWindow := preload("res://scenes/ui/spellbook_window.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 const Minimap := preload("res://scenes/ui/minimap.gd")
 const JournalWindow := preload("res://scenes/ui/journal_window.gd")
+const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
 const Vfx := preload("res://scenes/battle/vfx.gd")
 ## 상태 → 아이콘(assets/statuses). 없으면 이로운 것 buff, 해로운 것 debuff.
 const CONDITION_ICON := {"blinded": "blind", "charmed": "charm", "frightened": "fear", "paralyzed": "paralysis",
@@ -131,6 +132,9 @@ var log_forced := false
 var dlg: RefCounted = null
 var dlg_panel: PanelContainer
 var dlg_text: RichTextLabel
+var dlg_portrait: TextureRect  # 대화 상대 초상
+var dlg_me: TextureRect  # 말하는 파티원 작은 초상
+var dlg_me_name: Label
 var dlg_options: VBoxContainer
 var dlg_use_insp: CheckBox
 var hotbar: Control
@@ -549,6 +553,11 @@ func _ready() -> void:
 			Dice.force([2])
 			_roll_ctx["result"] = Interact.visible_check(world, selected, "dex", "sleight_of_hand", 15)
 			world["inspiration"] = 1
+			_draw_roll()
+		elif args["roll"] == "anim":
+			# 캡처용: 주사위가 구르는 중(--frames로 고름)
+			_roll_ctx["result"] = Interact.visible_check(world, selected, "dex", "sleight_of_hand", 15)
+			_roll_ctx["rolling"] = true
 			_draw_roll()
 	if args.has("dialogue"):
 		for o: Node in foes:
@@ -1847,6 +1856,12 @@ func _open_dialogue(id: String, npc: Node) -> void:
 func _show_dialogue() -> void:
 	dlg_panel.visible = true
 	hotbar.visible = false
+	var who: Node = dlg.npc
+	dlg_portrait.texture = S.portrait_tex(who) if who != null and is_instance_valid(who) else null
+	dlg_portrait.get_parent().visible = dlg_portrait.texture != null
+	var me: Node = dlg.speaker
+	dlg_me.texture = S.portrait_tex(me) if me != null and is_instance_valid(me) else null
+	dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
 	dlg_text.clear()
 	dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [UiText.name_of(dlg.data["speaker"]), UiText.name_of(dlg.text())])
 	for l: Dictionary in dlg.extra_lines:
@@ -2062,11 +2077,28 @@ func _draw_roll() -> void:
 	info.add_theme_color_override("font_color", S.TEXT_DIM)
 	v.add_child(info)
 	var res: Dictionary = _roll_ctx["result"]
-	var big := S.title("d20" if res.is_empty() else str(int(res["total"])), 44)
+	# 주사위 연출(2026-12-05): 굴리면 d20이 구르다 실제 값에 멈추고, 그다음 합계·결과·다시 굴리기 단추
+	var dice := DiceRoll.new()
+	dice.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(dice)
+	var rolling: bool = _roll_ctx.get("rolling", false) and not res.is_empty()
+	if not res.is_empty():
+		dice.instant = not rolling or (args.has("shot") and args.get("roll", "") != "anim")
+		dice.roll(int(res["natural"]), res["success"])
+	if rolling and not dice.instant:
+		dice.finished.connect(func() -> void:
+			_roll_ctx["rolling"] = false
+			get_tree().create_timer(0.35).timeout.connect(func() -> void:
+				if not _roll_ctx.is_empty():
+					_draw_roll()))
+		return
+	var big := S.title("d20" if res.is_empty() else str(int(res["total"])), 44 if res.is_empty() else 34)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if not res.is_empty():
 		big.add_theme_color_override("font_color", S.HP_ALLY.lightened(0.3) if res["success"] else S.HP.lightened(0.3))
 	v.add_child(big)
+	if res.is_empty():
+		dice.visible = false  # 굴리기 전에는 'd20' 글자만
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 6)
@@ -2076,6 +2108,7 @@ func _draw_roll() -> void:
 		go.text = UiText.t("roll_go")
 		go.pressed.connect(func() -> void:
 			_roll_ctx["result"] = Interact.visible_check(world, c, _roll_ctx["ability"], _roll_ctx["skill"], _roll_ctx["dc"])
+			_roll_ctx["rolling"] = true
 			_draw_roll())
 		row.add_child(go)
 		return
@@ -2085,12 +2118,13 @@ func _draw_roll() -> void:
 		UiText.t("success") if res["success"] else UiText.t("failure")]
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(detail)
-	v.move_child(detail, 3)
+	v.move_child(detail, 4)
 	for opt: String in Interact.reroll_options(world, c, res):
 		var b := Button.new()
 		b.text = UiText.t("roll_inspiration") % int(world.get("inspiration", 0)) if opt == "inspiration" else UiText.t("roll_tactical") % c.resource(c.cap_resource("check_boost_d10"))
 		b.pressed.connect(func() -> void:
 			_roll_ctx["result"] = Interact.reroll(world, c, res, opt)
+			_roll_ctx["rolling"] = true
 			_draw_roll())
 		row.add_child(b)
 	var ok := Button.new()
@@ -2456,18 +2490,47 @@ func _build_ui() -> void:
 	root.add_child(info_panel)
 	dlg_panel = PanelContainer.new()
 	dlg_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	dlg_panel.position = Vector2(-330, -330)
-	dlg_panel.custom_minimum_size = Vector2(660, 230)
+	dlg_panel.position = Vector2(-340, -330)
+	dlg_panel.custom_minimum_size = Vector2(680, 230)
 	var dsb := S.panel(18, S.BRONZE, S.BG_DEEP, 2)
 	dsb.set_content_margin_all(16)
 	dlg_panel.add_theme_stylebox_override("panel", dsb)
+	# 화자 초상(2026-12-05): 왼쪽 상대(NPC) 초상, 선택지 위에 말하는 파티원 작은 초상
+	var dh := HBoxContainer.new()
+	dh.add_theme_constant_override("separation", 14)
+	dlg_panel.add_child(dh)
+	var pf := PanelContainer.new()
+	pf.add_theme_stylebox_override("panel", S.slot(S.GOLD, false))
+	pf.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	dh.add_child(pf)
+	dlg_portrait = TextureRect.new()
+	dlg_portrait.custom_minimum_size = Vector2(104, 104)
+	dlg_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dlg_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	dlg_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pf.add_child(dlg_portrait)
 	var dv := VBoxContainer.new()
-	dlg_panel.add_child(dv)
+	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dh.add_child(dv)
 	dlg_text = RichTextLabel.new()
 	dlg_text.bbcode_enabled = true
 	dlg_text.fit_content = true
-	dlg_text.custom_minimum_size = Vector2(636, 60)
+	dlg_text.custom_minimum_size = Vector2(520, 60)
 	dv.add_child(dlg_text)
+	var sp_row := HBoxContainer.new()
+	sp_row.add_theme_constant_override("separation", 6)
+	dv.add_child(sp_row)
+	dlg_me = TextureRect.new()
+	dlg_me.custom_minimum_size = Vector2(32, 32)
+	dlg_me.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dlg_me.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	dlg_me.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp_row.add_child(dlg_me)
+	dlg_me_name = Label.new()
+	dlg_me_name.add_theme_color_override("font_color", S.TEXT_DIM)
+	dlg_me_name.add_theme_font_size_override("font_size", 13)
+	dlg_me_name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sp_row.add_child(dlg_me_name)
 	dlg_options = VBoxContainer.new()
 	dv.add_child(dlg_options)
 	dlg_use_insp = CheckBox.new()
