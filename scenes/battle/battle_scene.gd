@@ -433,6 +433,7 @@ class Highlights extends Node3D:
 
 func _ready() -> void:
 	_parse_args()
+	get_viewport().size_changed.connect(_on_viewport_resized)
 	UiText.lang = args.get("lang", "ko")
 	Dice.set_seed(int(args.get("seed", "7")))
 	var map_id: String = args.get("map", "")
@@ -1040,6 +1041,10 @@ func _process(delta: float) -> void:
 		_capture_place()  # 먼저 옮겨 두고(화면이 미끄러져 들어가는 시간) 행동은 do_at에
 	if args.has("do") and _frames == int(args.get("do_at", "20")):
 		_capture_do()
+	if args.has("resize") and _frames == int(args.get("resize_at", "10")):
+		# 캡처용: --resize=WxH --resize_at=<프레임> 실행 중 창 크기 바꾸기(아이패드 돌리기 흉내)
+		var wh: PackedStringArray = str(args["resize"]).split("x")
+		get_window().size = Vector2i(int(wh[0]), int(wh[1]))
 	if args.has("shots") and str(_frames) in str(args["shots"]).split(","):
 		# 연출 점검(2026-12-05): --shots=f1,f2,... 프레임마다 찍어 한 장(가로로 이어 붙임 — shot 경로)으로
 		_shot_frames.append(get_viewport().get_texture().get_image())
@@ -2684,6 +2689,16 @@ func _asks_on() -> bool:
 				if p.reaction_setting(r) == "ask":
 					return true
 	return false
+
+
+## 화면 크기가 바뀌면(2026-12-05, B21 — 아이패드 돌리기·창 크기): 단축 막대 페이지를 다시 재고(_refresh → 서명에 페이지 크기),
+## 가운데 뜬 묻기 창을 다시 가운데로. 나머지 UI는 앵커라 저절로 따라간다(늘이기 canvas_items·expand).
+func _on_viewport_resized() -> void:
+	if world.is_empty():
+		return
+	if reaction_prompt != null and reaction_prompt.visible:
+		reaction_prompt.position = (reaction_prompt.get_viewport_rect().size - reaction_prompt.size) / 2.0
+	_refresh()
 
 
 func _refresh() -> void:

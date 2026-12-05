@@ -374,7 +374,11 @@ func _draw_sections(world: Dictionary, c: Node, explore: bool, lists: Dictionary
 
 ## 한 페이지에 들어갈 칸 수(두 줄) — 화면 폭에서 초상·무기·턴 끝 단추 몫을 뺀다.
 func page_size() -> int:
-	var w := get_viewport_rect().size.x if is_inside_tree() else 1280.0
+	return page_size_for(get_viewport_rect().size.x if is_inside_tree() else 1280.0)
+
+
+## 화면 폭 w(늘인 뒤 UI 좌표)에 들어가는 칸 수 — 화면 크기가 바뀌면(아이패드 돌리기·창 크기) 다시 잰다
+static func page_size_for(w: float) -> int:
 	return maxi(4, int((w - RESERVED_W) / (SLOT.x + 3.0)) * 2)
 
 

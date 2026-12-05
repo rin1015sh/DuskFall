@@ -68,3 +68,15 @@ func test_spell_favorites_first_and_saved() -> void:
 	assert_eq(Actions.favorites(c), [], "꺼짐")
 	assert_true(SaveGame.restore(w, JSON.parse_string(text)))
 	assert_eq(Actions.favorites(c), [last], "저장·불러오기에 남음")
+
+
+func test_page_size_follows_screen_width() -> void:
+	# 화면 폭이 바뀌면 한 페이지 칸 수도 바뀐다(아이패드 세로 ↔ 가로)
+	var narrow := Hotbar.page_size_for(960.0)
+	var normal := Hotbar.page_size_for(1280.0)
+	var wide := Hotbar.page_size_for(1920.0)
+	assert_true(narrow < normal and normal < wide, "%d < %d < %d" % [narrow, normal, wide])
+	assert_eq(narrow % 2, 0, "두 줄")
+	assert_true(Hotbar.page_size_for(300.0) >= 4, "아주 좁아도 4칸")
+	var groups := [["spells", range(20)]]
+	assert_true(Hotbar.page_count(groups, narrow) >= Hotbar.page_count(groups, wide), "좁으면 페이지가 같거나 많다")
