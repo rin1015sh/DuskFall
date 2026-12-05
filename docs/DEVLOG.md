@@ -5,6 +5,20 @@
 
 ## 2026-12-05
 
+### BG3 호환성 2차 3차 — 즐겨찾기·화면 크기·주문 쓰는 몬스터·퀘스트 4개
+- 무엇: ① 주문 즐겨찾기(주문서 칸 오른쪽 위 별, ★ 거르기, 단축 막대 맨 앞, 생물 메타 spell_favorites 저장 — Actions.favorites·toggle_favorite).
+  ② 화면 크기가 바뀌면(아이패드 돌리기) battle_scene._on_viewport_resized → 단축 막대 페이지 다시 재기(Hotbar.page_size_for), 묻기 창 다시 가운데. 나머지 UI는 앵커 + canvas_items 늘이기.
+  ③ 주문 쓰는 몬스터: 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 — 여러 주문이 한 묶음, cost bonus_action, 원문 dc·attack) → monster_factory._spellcasting
+  (innate 자원·innate_pool·bonus_action_spells — 엔진에 있던 타고난 시전을 그대로 씀, Spellcasting.innate_res), AI simple_ai._monster_spells(회복 → 강화 buff → 범위·오라 → 단일 제압 → 보너스 행동 공격 주문).
+  SRD 5.2.1 사제·사제 시종(지원)·광신도 지도자(시전), 그림 도트 변환 3장, 축복 ai.role buff. sim_battle cult_l3·`--log`.
+  ④ 퀘스트 4개(잿개울 짐승·움푹 땅 고블린, 동료 대화 판정 태그로 시작하는 길가 사당·감시탑의 옛 글), 일지 조건 all.
+- 왜: 사용자 요청("남은 것도 추천대로"). 동료 호감도는 룰북에 없어 지어내지 않고 결정 기다림으로.
+- 확인: 테스트 790개 통과(새: 즐겨찾기·화면 폭·몬스터 주문 4·퀘스트), 데이터 검증 오류 0, 금지어 0.
+  캡처: 주문서 별(방패·화염구 즐겨찾기 → 단축 막대 맨 앞), 1024×768·960×720·1680×720 시작과 실행 중 1680 → 960(`--resize`).
+  sim cult_l3(3레벨, 사제 + 광신도 지도자 + 사제 시종 + 광신도) 30회 승률 53%·쓰러짐 11.9 — 같은 조우에서 주문만 빼면 87%·9.3(괴물 속박 마비 → 자동 치명타가 큼).
+  첫 전투 기록(`--log`): 지도자 괴물 속박·영체 무기 → 명령, 사제 둘 축복, 사제가 다친 지도자에게 치유의 말.
+- 남은 것: 동료 호감도(결정), 주문 쓰는 몬스터 맵 배치(4레벨 이상 권장), 몬스터 innate 횟수는 저장하지 않음(불러오면 가득 — 몬스터는 긴 휴식이 없어 작음), 영체 무기 다음 턴 조종(파티 AI와 같이 안 씀).
+
 ### BG3 호환성 2차 나머지 — 난이도·단축 막대 페이지·퀘스트 일지·대화 초상·주사위·연출 점검
 - 무엇: 난이도(보통·어려움 — 맵 고르기 화면·`--difficulty`, world.options.difficulty): 어려움이면 옛 ai.style(고블린 skirmisher)도 역할로 읽는다(Tactics.role_of), sim_battle `--difficulty`.
   ④ 단축 막대 페이지(화면 폭에 맞춰 두 줄씩, ▲▼ — Hotbar.paginate), 주문서 검색·필터(전체·준비·의식·집중·회복·피해 — SpellbookWindow.spell_matches), 행동 카드에 남은 횟수·회복 시점(ActionInfo.recharge_line).
