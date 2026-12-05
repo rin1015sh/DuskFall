@@ -541,6 +541,8 @@ func _ready() -> void:
 		var bi := int(str(args["spellbook"])) if str(args["spellbook"]).is_valid_int() else 0
 		selected = party[clampi(bi, 0, party.size() - 1)]
 		selected.inventory["spell_scroll_magic_missile"] = 1  # 시험용: 배우기 단추가 보이게
+		for sid: String in str(args.get("fav", "")).split(",", false):
+			load("res://scripts/rules/actions.gd").toggle_favorite(selected, sid)  # 시험용: 즐겨찾기 별
 		_refresh()
 		spellbook.show_for(world, selected)
 	if args.has("camp"):

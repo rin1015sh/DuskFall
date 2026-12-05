@@ -17,7 +17,8 @@ var status: Label
 var search: LineEdit
 var query := ""
 var filter_mode := "all"
-const FILTERS := ["all", "prepared", "ritual", "concentration", "heal", "damage"]
+const FILTERS := ["all", "favorite", "prepared", "ritual", "concentration", "heal", "damage"]
+const Actions := preload("res://scripts/rules/actions.gd")
 
 
 func _ready() -> void:
@@ -170,7 +171,8 @@ func _class_section(c: Node, k: String, titled: bool) -> void:
 
 func _row(title: String, ids: Array, toggles: bool, cid: String = "", prepared: Array = []) -> void:
 	var on_list: Array = prepared if toggles and cid != "" else creature.spells
-	ids = ids.filter(func(sid: String) -> bool: return spell_matches(sid, query, filter_mode, on_list))
+	var fav := Actions.favorites(creature)
+	ids = ids.filter(func(sid: String) -> bool: return spell_matches(sid, query, filter_mode, on_list, fav))
 	if ids.is_empty():
 		return
 	var l := S.title(title, 15)
@@ -207,6 +209,26 @@ func _slot(sid: String, toggles: bool, cid: String = "", prepared: Array = []) -
 	if bool(sp.get("cast", {}).get("ritual", false)):
 		tip += " · " + UiText.t("ritual")
 	p.tooltip_text = tip
+	# 즐겨찾기 별(오른쪽 위 작은 단추 — 터치도 된다): 단축 막대에서 맨 앞, 주문서 '즐겨찾기' 거르기
+	var star := Button.new()
+	var fav_on: bool = sid in Actions.favorites(c)
+	star.text = "★" if fav_on else "☆"
+	star.flat = true
+	star.focus_mode = Control.FOCUS_NONE
+	star.add_theme_font_size_override("font_size", 13)
+	star.add_theme_color_override("font_color", S.GOLD if fav_on else S.TEXT_DIM)
+	star.anchor_left = 1.0
+	star.anchor_right = 1.0
+	star.offset_left = -19
+	star.offset_right = -1
+	star.offset_top = -3
+	star.offset_bottom = 15
+	star.tooltip_text = UiText.t("spell_favorite_tip")
+	star.pressed.connect(func() -> void:
+		Actions.toggle_favorite(c, sid)
+		_rebuild()
+		changed.emit())
+	p.add_child(star)
 	if toggles:
 		p.pressed.connect(func() -> void:
 			var r: Dictionary = SpellPrep.toggle(world, c, sid, cid)
@@ -246,7 +268,7 @@ func _scrolls() -> void:
 
 
 ## 검색·거르기: 이름(한·영)에 검색어가 들고, 거르기에 맞나. prepared = 준비된(켜진) 주문 목록.
-static func spell_matches(sid: String, q: String, mode: String, prepared: Array = []) -> bool:
+static func spell_matches(sid: String, q: String, mode: String, prepared: Array = [], fav: Array = []) -> bool:
 	var sp := RulesDB.get_entry("spell", sid)
 	if sp.is_empty():
 		return false
@@ -259,6 +281,8 @@ static func spell_matches(sid: String, q: String, mode: String, prepared: Array 
 	match mode:
 		"prepared":
 			return sid in prepared
+		"favorite":
+			return sid in fav
 		"ritual":
 			return bool(sp.get("cast", {}).get("ritual", false))
 		"concentration":

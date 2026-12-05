@@ -144,7 +144,29 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 	for sid: String in c.spellbook:
 		if not sid in c.spells and Spellcasting.ritual_from_book(world, c, sid):
 			out["spells"].append("spell:" + sid)  # 의식 숙련: 주문서의 의식 주문(탐험 중)
+	# 즐겨찾기 주문은 앞으로(2026-12-05, B21 — 순서는 그대로 두고 즐겨찾기만 맨 앞에)
+	var fav := favorites(c)
+	if not fav.is_empty():
+		var front: Array = out["spells"].filter(func(k: String) -> bool: return k.begins_with("spell:") and k.trim_prefix("spell:") in fav)
+		out["spells"] = front + out["spells"].filter(func(k: String) -> bool: return not k in front)
 	return out
+
+
+## 주문 즐겨찾기(생물 메타 spell_favorites — 저장함). 규칙에는 영향 없음: 단축 막대 순서·주문서 거르기만.
+static func favorites(c: Node) -> Array:
+	return c.get_meta("spell_favorites", []) if c.has_meta("spell_favorites") else []
+
+
+## 즐겨찾기 켜고 끄기 → 켜졌으면 true
+static func toggle_favorite(c: Node, sid: String) -> bool:
+	var fav: Array = favorites(c).duplicate()
+	var on := not sid in fav
+	if on:
+		fav.append(sid)
+	else:
+		fav.erase(sid)
+	c.set_meta("spell_favorites", fav)
+	return on
 
 
 ## 지금 쓸 수 없는 이유("" = 가능). 대상과 상관없는 검사만.

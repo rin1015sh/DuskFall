@@ -25,6 +25,8 @@ const TEXT := {
 	"journal_empty": {"ko": "아직 기록이 없다.", "en": "Nothing recorded yet."},
 	"spell_search": {"ko": "주문 검색", "en": "Search spells"},
 	"spell_filter_all": {"ko": "모두", "en": "All"},
+	"spell_filter_favorite": {"ko": "★", "en": "★"},
+	"spell_favorite_tip": {"ko": "즐겨찾기 — 단축 막대 맨 앞", "en": "Favorite — first on the hotbar"},
 	"spell_filter_prepared": {"ko": "준비됨", "en": "Prepared"},
 	"spell_filter_ritual": {"ko": "의식", "en": "Ritual"},
 	"spell_filter_concentration": {"ko": "집중", "en": "Concentration"},

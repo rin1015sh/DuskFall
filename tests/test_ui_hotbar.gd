@@ -6,6 +6,8 @@ const Spellbook := preload("res://scenes/ui/spellbook_window.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const Actions := preload("res://scripts/rules/actions.gd")
+const SaveGame := preload("res://scripts/rules/save_game.gd")
 
 
 func test_paginate_keeps_section_order() -> void:
@@ -44,3 +46,25 @@ func test_recharge_line() -> void:
 	var line := ActionInfo.recharge_line(f, "second_wind")
 	assert_true(line.contains("남은 횟수"), line)
 	assert_true(line.contains("휴식"), "회복 시점: " + line)
+
+
+func test_spell_favorites_first_and_saved() -> void:
+	var w := make_world(["...."])
+	var r := Builder.build(Builder.default_spec("wizard", 5))
+	var c: Node = own(r["creature"])
+	c.name = "wiz"
+	w["grid"].place(c, Vector2i(0, 0))
+	var spells: Array = Actions.list_for(w, c)["spells"]
+	assert_true(spells.size() >= 3, "주문 여러 개: %s" % [spells])
+	var last: String = spells[spells.size() - 1].trim_prefix("spell:")
+	assert_true(Actions.toggle_favorite(c, last), "켜짐")
+	var after: Array = Actions.list_for(w, c)["spells"]
+	assert_eq(after[0], "spell:" + last, "즐겨찾기가 맨 앞")
+	assert_eq(after.size(), spells.size(), "칸 수는 그대로")
+	assert_true(Spellbook.spell_matches(last, "", "favorite", [], Actions.favorites(c)))
+	assert_false(Spellbook.spell_matches(last, "", "favorite", [], []))
+	var text := JSON.stringify(SaveGame.snapshot(w))
+	Actions.toggle_favorite(c, last)
+	assert_eq(Actions.favorites(c), [], "꺼짐")
+	assert_true(SaveGame.restore(w, JSON.parse_string(text)))
+	assert_eq(Actions.favorites(c), [last], "저장·불러오기에 남음")
