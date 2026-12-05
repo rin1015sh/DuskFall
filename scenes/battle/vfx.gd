@@ -62,6 +62,7 @@ var _sp: Array = []  # 도트 효과 {node, name, t, speed, life, delay, follow,
 var _status: Dictionary = {}  # 생물 → {조건 id: 효과 항목}
 var _pending_bolt: Dictionary = {}  # 주문 탄: 공격 굴림(on_after_attack_roll)이 맞았을 때만 맞는 자리 효과 {caster, fam, fly}
 var _text_delay := 0.0  # 빗나감 글자를 탄이 닿을 때 띄운다
+var _pending_area := {}  # 같은 프레임 범위 주문: {center, rad, fam, cd} — 대상마다 고리가 닿는 때까지 피해 숫자·쓰러짐을 미룬다
 var _fire: Dictionary = {}  # 칸 → Sprite3D
 ## 캡처용(battle_scene --shot): 0보다 크면 효과 시계를 프레임마다 이만큼만 넘긴다(느린 소프트웨어 그리기에서도 장면을 찍을 수 있게)
 var fixed_dt := 0.0
@@ -249,11 +250,12 @@ func _on_damage(info: Dictionary) -> void:
 	var t: Variant = info.get("target")
 	if not scene.views.has(t) or int(info.get("amount", 0)) <= 0:
 		return
-	_hold(t, _text_delay)
+	var delay := _delay_for(t)
+	_hold(t, delay)
 	var dtype := ""
 	for t2: String in info.get("result", {}).get("by_type", {}):
 		dtype = t2
-	_fx.append({"type": "text", "at": _pos(t), "text": str(int(info["amount"])), "t": -_text_delay, "life": 1.0,
+	_fx.append({"type": "text", "at": _pos(t), "text": str(int(info["amount"])), "t": -delay, "life": 1.0,
 		"col": DMG_COL.get(dtype, Color(1.0, 0.85, 0.75)), "big": info.get("opts", {}).get("crit", false)})
 
 
@@ -281,9 +283,53 @@ func _on_spell(ctx: Dictionary) -> void:
 	if str(d["kind"]) != "bolt":
 		_later(cd, func() -> void: _spell_fx(ctx, sp, d, from, to, foot))
 		_text_delay = maxf(_text_delay, cd)  # 이어지는 피해 숫자·쓰러짐도 효과가 나갈 때
+		_pending_area = _area_of(ctx, sp, d, foot)
+		if not _pending_area.is_empty():
+			_pending_area["cd"] = cd
 		return
 	var fly := _bolt("bolt_" + ("acid" if fam == "poison" else fam), from, to, cd)
 	_pending_bolt = {"caster": caster, "fam": fam, "fly": cd + fly}
+
+
+## 범위 주문의 바닥 고리 가운데·반지름(유닛)·꼬리 — 바닥 고리가 없는 주문은 빈 사전. _spell_fx와 같은 자리 계산.
+func _area_of(ctx: Dictionary, sp: Dictionary, d: Dictionary, foot: Vector3) -> Dictionary:
+	var aim: Variant = ctx.get("aim")
+	var caster: Node = ctx.get("caster")
+	var g: Node = scene.world["grid"]
+	var area: Dictionary = sp.get("area") if sp.get("area") is Dictionary else {}
+	var r := float(area.get("radius_tiles", area.get("size_tiles", area.get("length_tiles", 1))))
+	var fam: String = d["family"]
+	match str(d["kind"]):
+		"area":
+			if not FLOOR_STYLE.has(fam):
+				return {}
+			var center: Vector3 = V.top(g, aim) if aim is Vector2i else foot
+			if str(area.get("shape", "")) == "emanation" or str(sp.get("range", {}).get("type", "")) == "self":
+				center = _foot(caster) if scene.views.has(caster) else center
+			return {"center": center, "rad": r + 0.5, "fam": fam}
+		"cone", "line":
+			if scene.views.has(caster) and aim is Vector2i:
+				var o := V.pos(g.cell_of(caster), 0.0)
+				o.y = _foot(caster).y
+				return {"center": o, "rad": float(area.get("length_tiles", r)) + 0.5, "fam": fam if FLOOR_STYLE.has(fam) else "arcane"}
+	return {}
+
+
+## 범위 효과 고리가 가운데에서 u(0~1, 반지름 비율)만큼 퍼지는 데 걸리는 초 — 원 안 작은 효과(area_burst)와 피해 숫자가 같이 쓴다
+static func area_reach(fam: String, u: float) -> float:
+	var life: float = FLOOR_STYLE.get(fam, [0, 2.0])[1]
+	var spread: float = {"fire": 0.32, "cold": 0.4, "lightning": 0.1, "thunder": 0.3}.get(fam, 0.55)
+	return clampf(u, 0.0, 1.0) * spread * life
+
+
+## 대상 t의 피해 숫자·피격·쓰러짐을 미룰 초: 탄·손 든 순간(_text_delay), 범위 주문이면 고리가 그 대상에 닿는 순간까지
+func _delay_for(t: Variant) -> float:
+	if _pending_area.is_empty() or not scene.views.has(t):
+		return _text_delay
+	var c: Vector3 = _pending_area["center"]
+	var f := _foot(t)
+	var u := Vector2(f.x - c.x, f.z - c.z).length() / maxf(float(_pending_area["rad"]), 0.01)
+	return maxf(_text_delay, float(_pending_area["cd"]) + area_reach(str(_pending_area["fam"]), u))
 
 
 func _spell_fx(ctx: Dictionary, sp: Dictionary, d: Dictionary, _from: Vector3, to: Vector3, foot: Vector3) -> void:
@@ -411,7 +457,7 @@ func _on_cond_off(c: Object, id: String) -> void:
 func _on_down(info: Dictionary) -> void:
 	var c: Variant = info.get("creature")
 	if scene.views.has(c) and str(c.get("species_id")) == "":
-		_play("death", _foot(c), {"delay": 0.15 + _text_delay})  # 탄·효과가 닿은 뒤에
+		_play("death", _foot(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
 
 
 ## 불 표면 칸마다 불꽃(도트 효과 ground_fire 고리 — tools/pixelfx/src/fx/fire/ground-flames.js, 이 게임용으로 만든 효과 — 칸마다 자리·박자 다르게). 맵이 바뀔 때 부른다.
@@ -442,6 +488,7 @@ func sync_surfaces() -> void:
 
 func _process(delta: float) -> void:
 	_text_delay = 0.0  # 한 판정 묶음(같은 프레임) 안에서만 쓴다
+	_pending_area = {}
 	if fixed_dt > 0.0:
 		delta = fixed_dt
 	if _shake_t > 0.0:
@@ -554,7 +601,6 @@ func area_burst(fam: String, center: Vector3, rad: float, shape: int = 0, dir :=
 	var n := clampi(int(area_k * 1.1), 3, 26)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(center.x * 73.0 + center.z * 151.0)
-	var spread: float = {"fire": 0.32, "cold": 0.4, "lightning": 0.1, "thunder": 0.3}.get(fam, 0.55)
 	for i in n:
 		# 원 안에 고르게(가운데는 덜) — 고리가 그 자리에 닿을 때 솟는다
 		var u := sqrt(rng.randf_range(0.08, 1.0)) * 0.88
@@ -569,7 +615,7 @@ func area_burst(fam: String, center: Vector3, rad: float, shape: int = 0, dir :=
 			var fw := Vector3(dir.x, 0, dir.y)
 			p = center + fw * (u * rad) + Vector3(-dir.y, 0, dir.x) * side
 		p.y = scene.map_view.ground_at(Vector2(p.x, p.z)) if scene.get("map_view") != null else center.y
-		var delay := u * spread * life * (0.9 + rng.randf() * 0.2)
+		var delay := area_reach(fam, u) * (0.9 + rng.randf() * 0.2)
 		var prop: Array = AREA_PROPS.get(fam, [])
 		if prop.is_empty() or float(i) >= float(n) * float(prop[1]):
 			continue

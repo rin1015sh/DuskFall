@@ -1034,9 +1034,77 @@ func _process(delta: float) -> void:
 		# 캡처용: --action=<행동 키> 단축 막대에서 고른 것처럼(설명 카드), --touch면 터치로
 		touch_ui = args.has("touch")
 		_on_action(args["action"])
+	if args.has("do_from") and _frames == int(args.get("do_at", "20")) - 20:
+		_capture_place()  # 먼저 옮겨 두고(화면이 미끄러져 들어가는 시간) 행동은 do_at에
+	if args.has("do") and _frames == int(args.get("do_at", "20")):
+		_capture_do()
+	if args.has("shots") and str(_frames) in str(args["shots"]).split(","):
+		# 연출 점검(2026-12-05): --shots=f1,f2,... 프레임마다 찍어 한 장(가로로 이어 붙임 — shot 경로)으로
+		_shot_frames.append(get_viewport().get_texture().get_image())
 	if args.has("shot") and _frames == int(args.get("frames", "30")):
-		get_viewport().get_texture().get_image().save_png(args["shot"])
+		if not _shot_frames.is_empty():
+			_save_sheet(args["shot"])
+		else:
+			get_viewport().get_texture().get_image().save_png(args["shot"])
 		get_tree().quit()
+
+
+var _shot_frames: Array = []
+
+
+## 연출 점검용 행동(2026-12-05): --do=<move|attack|spell:id>@x,y [--do_dice=n,n,...] [--do_by=생물 이름] — do_at 프레임에 실행하고
+## 판정 기록(굴림 로그)을 출력한다. 연출(타격 효과·피해 숫자·피격 동작)이 판정과 맞는지 --shots로 시간 순서대로 찍어 본다.
+func _capture_do() -> void:
+	var spec: PackedStringArray = str(args["do"]).split("@")
+	var xy: PackedStringArray = spec[1].split(",")
+	_capture_actor()
+	selected.reset_turn()
+	mode = spec[0]
+	if args.has("do_dice"):
+		var vals: Array = []
+		for v: String in str(args["do_dice"]).split(","):
+			vals.append(int(v))
+		Dice.force(vals)
+	var before: int = Dice.roll_log.size()
+	_execute(Vector2i(int(xy[0]), int(xy[1])))
+	for r: Dictionary in Dice.roll_log.slice(before):
+		print("판정: ", str(r.get("text", r)))
+
+
+func _capture_actor() -> void:
+	if args.has("do_by"):
+		for o: Node in party + foes:
+			if o.name == args["do_by"]:
+				selected = o
+	if selected == null:
+		selected = party[0]
+
+
+func _capture_place() -> void:
+	_capture_actor()
+	var fp: PackedStringArray = str(args["do_from"]).split(",")
+	world["grid"].move_creature(selected, Vector2i(int(fp[0]), int(fp[1])))
+	if views.has(selected):
+		views[selected].sync()
+
+
+func _save_sheet(path: String) -> void:
+	var w := 0
+	var h := 0
+	var k := float(args.get("sheet_scale", "0.5"))
+	var imgs: Array = []
+	for im: Image in _shot_frames:
+		var c := im.duplicate()
+		c.resize(int(im.get_width() * k), int(im.get_height() * k), Image.INTERPOLATE_BILINEAR)
+		imgs.append(c)
+		w += c.get_width()
+		h = maxi(h, c.get_height())
+	var sheet := Image.create(w, h, false, imgs[0].get_format())
+	var x := 0
+	for c: Image in imgs:
+		sheet.blit_rect(c, Rect2i(Vector2i.ZERO, c.get_size()), Vector2i(x, 0))
+		x += c.get_width()
+	sheet.save_png(path)
 
 
 ## 탐험 중 WASD = 고른 캐릭터 직접 걷기(컨트롤러식, 화면 기준 — 카메라 회전 없음: W 북·S 남·A 서·D 동, 둘 누르면 대각선).
