@@ -240,6 +240,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		return
 	Tactics.pre_turn(world, m)
 	_monster_bonus(world, m, "start")
+	_monster_spells(world, m)
 	_skirmish_back(world, m)
 	var guard := 0
 	while guard < 8 and not m.dead and not m.is_down():
@@ -291,6 +292,51 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 			and not m.turn.get("ai_ranged_used", false):
 		_approach(world, m, f)
 	_monster_bonus(world, m)
+
+
+## 주문 쓰는 몬스터(SRD 5.2.1 Spellcasting — 하루 횟수, 2026-12-05): 주문 데이터 분류(SpellRoles)로 고른다.
+## ① 회복 — 쓰러졌거나 HP 절반 이하인 아군(자신 포함, 보너스 행동 회복 먼저) ② 강화(주문 ai.role buff — 축복) — 적이 있고 집중 중이 아니면 아군에게
+## ③ 범위·오라(영혼 수호자) ④ 단일 제압(괴물 속박·명령 — 역할 목표부터, HP 기준 없음) ⑤ 보너스 행동 공격 주문(영체 무기).
+## 남은 행동은 평소처럼 무기 공격. 슬롯이 아니라 innate 횟수를 쓰므로 하루 횟수가 떨어지면 저절로 무기만.
+static func _monster_spells(world: Dictionary, m: Node) -> void:
+	if m.spells.is_empty() or m.has_flag("no_spellcasting"):
+		return
+	var grid: Node = world["grid"]
+	var foes := _foes(world, m)
+	if foes.is_empty():
+		return
+	var hurt: Array = (_allies(world, m) + [m]).filter(func(o: Node) -> bool: return not o.dead and (o.is_down() or o.hp * 2 <= o.hp_max))
+	hurt.sort_custom(func(a: Node, b: Node) -> bool: return float(a.hp) / maxf(1.0, a.hp_max) < float(b.hp) / maxf(1.0, b.hp_max))
+	for a: Node in hurt:
+		var done := false
+		for sid: String in SpellRoles.known(m, "heal"):
+			if Spellcasting.can_cast(world, m, sid, grid.cell_of(a)) == "":
+				Spellcasting.cast(world, m, sid, grid.cell_of(a), {"targets": [a]})
+				done = true
+				break
+		if done:
+			break
+	for sid: String in SpellRoles.known(m, "buff"):
+		var sp := RulesDB.get_entry("spell", sid)
+		if _breaks_concentration(m, sp):
+			continue
+		var rng := Spellcasting.range_tiles(sp)
+		var near: Array = (_allies(world, m) + [m]).filter(func(o: Node) -> bool: return not o.dead and not o.is_down() and grid.distance_between(m, o) <= rng)
+		near = near.slice(0, maxi(1, int(sp.get("targets_max", 1))))
+		if near.size() >= mini(2, int(sp.get("targets_max", 1))) and Spellcasting.can_cast(world, m, sid, grid.cell_of(near[0])) == "":
+			Spellcasting.cast(world, m, sid, grid.cell_of(near[0]), {"targets": near})
+			break
+	_cast_best_area(world, m)
+	_cast_best_single(world, m, 0, Tactics.pick_target(world, m))
+	for sid: String in m.spells:
+		var sp2 := RulesDB.get_entry("spell", sid)
+		if int(sp2.get("level", 0)) <= 0 or str(sp2.get("cast", {}).get("cost", "")) != "bonus_action" \
+				or str(sp2.get("effects", {}).get("check", {}).get("type", "")) != "attack":
+			continue
+		var f := Tactics.pick_target(world, m)
+		if f != null and grid.can_see(m, f) and Spellcasting.can_cast(world, m, sid, grid.cell_of(f)) == "":
+			Spellcasting.cast(world, m, sid, grid.cell_of(f), {"targets": [f]})
+			break
 
 
 ## 근접 행동 고르기(다중 공격): 이번 턴에 아직 안 쓴 다중 공격 행동을 먼저 — 곰 물기 → 할퀴기, 와이번 물기 → 독침(2026-12-05 —
@@ -483,14 +529,17 @@ static func _deals_area_damage(spell: Dictionary) -> bool:
 
 
 ## 단일 대상 슬롯 주문: 사거리 안 보이는 적 중 HP가 가장 많은 적(WORTHY_HP 이상)에게 가장 높은 레벨 주문 하나.
-static func _cast_best_single(world: Dictionary, c: Node) -> void:
+static func _cast_best_single(world: Dictionary, c: Node, min_hp: int = WORTHY_HP, first: Node = null) -> void:
 	if int(c.turn.get("action", 0)) <= 0:
 		return
 	var grid: Node = world["grid"]
-	var foes: Array = _foes(world, c).filter(func(o: Node) -> bool: return int(o.hp) >= WORTHY_HP and grid.can_see(c, o))
+	var foes: Array = _foes(world, c).filter(func(o: Node) -> bool: return int(o.hp) >= min_hp and grid.can_see(c, o))
 	if foes.is_empty():
 		return
 	foes.sort_custom(func(a: Node, b: Node) -> bool: return a.hp > b.hp)
+	if first != null and first in foes:
+		foes.erase(first)
+		foes.push_front(first)  # 몬스터: 역할이 고른 목표(Tactics.pick_target)부터
 	for sid: String in SpellRoles.known(c, "single"):
 		var spell := RulesDB.get_entry("spell", sid)
 		if _breaks_concentration(c, spell):

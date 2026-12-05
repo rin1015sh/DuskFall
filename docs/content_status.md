@@ -10,11 +10,11 @@
 | spell | 309 |
 | weapon | 40 |
 | armor | 13 |
-| item | 125 |
+| item | 128 |
 | feat | 56 |
 | species | 39 |
 | background | 12 |
-| monster | 60 |
+| monster | 63 |
 | capability | 209 |
 | terrain_preset | 11 |
 | map | 7 |
@@ -469,7 +469,7 @@
 
 ## 아이템
 
-- 분류: gear 6, magic 42, corpse 66, currency 1, potion 5, food 1, scroll 2, tool 2
+- 분류: gear 6, magic 42, corpse 69, currency 1, potion 5, food 1, scroll 2, tool 2
 - 동작하는 분류: potion(마시기·먹이기·던지기), scroll(두루마리 읽기), food(캠프 보급품), tool(자물쇠·함정). **magic(장착 효과)은 아직 동작 없음** — 장비 칸 설계가 먼저 필요
 
 ## 능력 태그 사용

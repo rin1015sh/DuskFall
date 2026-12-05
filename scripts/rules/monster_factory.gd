@@ -62,8 +62,49 @@ static func spawn(id: String, team: String = "enemy") -> Node:
 	c.known_reactions = ["opportunity_attack"]
 	c.sight_tiles = int(m.get("sight_cone_tiles", 8))
 	c.faction = id
+	_spellcasting(c, m.get("spellcasting", {}))
 	c.reset_turn()
 	return c
+
+
+## 몬스터 주문 시전(SRD 5.2.1 Spellcasting 행동 — 슬롯 없이 하루 횟수): 데이터 spellcasting
+##   {ability, dc?, attack?, at_will: [주문], uses: [{id, per_day, spells: [주문], cost?: "bonus_action"}]}
+## at_will = 횟수 없이(메타 at_will), uses = 긴 휴식마다 per_day회 — 묶음 하나를 여러 주문이 나눠 씀(Divine Aid 3/Day). cost bonus_action = 보너스 행동으로.
+## dc·attack은 원문이 공식(8 + 숙련 + 능력)과 다를 때만.
+static func _spellcasting(c: Node, sc: Dictionary) -> void:
+	if sc.is_empty():
+		return
+	c.spellcasting_ability = str(sc.get("ability", "int"))
+	var at_will: Array = []
+	for sid: String in sc.get("at_will", []):
+		if RulesDB.has_entry("spell", sid):
+			at_will.append(sid)
+			if not c.spells.has(sid):
+				c.spells.append(sid)
+	c.set_meta("at_will", at_will)
+	var pool := {}
+	var bonus: Array = []
+	for u: Dictionary in sc.get("uses", []):
+		var res := "innate_" + str(u["id"])
+		c.resources[res] = {"current": int(u["per_day"]), "max": int(u["per_day"]), "recharge": "long"}
+		for sid: String in u.get("spells", []):
+			if not RulesDB.has_entry("spell", sid):
+				continue
+			pool[sid] = res
+			if not c.spells.has(sid):
+				c.spells.append(sid)
+			if str(u.get("cost", "")) == "bonus_action":
+				bonus.append(sid)
+	c.set_meta("innate_pool", pool)
+	if not bonus.is_empty():
+		c.set_meta("bonus_action_spells", bonus)
+	if sc.has("dc"):
+		c.set_meta("monster_spell_dc", int(sc["dc"]))
+	if sc.has("attack"):
+		c.set_meta("monster_spell_attack", int(sc["attack"]))
+	for sid: String in c.spells:
+		if str(RulesDB.get_entry("spell", sid).get("cast", {}).get("cost", "")) == "reaction" and not sid in c.known_reactions:
+			c.known_reactions.append(sid)
 
 
 static func actions(c: Node) -> Array:

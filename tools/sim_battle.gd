@@ -14,6 +14,8 @@ const ENCOUNTERS := {
 	"example_3": {"note": "룰북 9단계 예시 전투 3(5레벨, 오우거 2 + 고블린 전사 4)", "level": 5, "map": "test_arena",
 		"foes": [["ogre", "goblin_a"], ["ogre", "goblin_c"], ["goblin_warrior", "goblin_b"], ["goblin_warrior", "goblin_d"],
 			["goblin_warrior", "x:9,9"], ["goblin_warrior", "x:13,6"]]},
+	"cult_l3": {"note": "주문 쓰는 몬스터 시험(3레벨, 사제 + 광신도 지도자 + 사제 시종 + 광신도 — 2026-12-05)", "level": 3, "map": "test_arena",
+		"foes": [["priest", "goblin_a"], ["cultist_fanatic", "goblin_c"], ["priest_acolyte", "goblin_b"], ["cultist", "goblin_d"]]},
 	"tier1_l7": {"note": "1구간 시험(7레벨, 와이번 + 키메라)", "level": 7, "map": "test_arena",
 		"foes": [["wyvern", "goblin_a"], ["chimera", "goblin_c"]]},
 	"tier1_l10": {"note": "1구간 시험(10레벨, 젊은 적룡 + 바위 거인)", "level": 10, "map": "test_arena",
@@ -90,7 +92,8 @@ func _process(_d: float) -> bool:
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else "true"
 	_gear = args.has("gear")
-	_difficulty = str(args.get("difficulty", "normal"))  # --difficulty=hard(적 역할 AI — 2026-12-05)
+	_difficulty = str(args.get("difficulty", "normal"))
+	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
 	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else ENCOUNTERS.keys()
 	for id: String in ids:
 		if args.has("classes"):
@@ -122,6 +125,9 @@ func class_table(id: String, runs: int) -> void:
 			float(st["downs"]) / runs, float(st["deaths"]) / runs, float(st["dmg"]) / runs, float(st["self_downs"]) / runs])
 
 
+var _log := false
+
+
 func report(id: String, runs: int, swap: String = "") -> void:
 	var enc: Dictionary = ENCOUNTERS[id]
 	var Dice: Node = root.get_node("Dice")
@@ -132,6 +138,10 @@ func report(id: String, runs: int, swap: String = "") -> void:
 	for s in runs:
 		Dice.set_seed(1000 + s)
 		var r := run_once(enc, swap)
+		if _log and s == 0:
+			for e: Dictionary in Dice.roll_log:  # --log: 첫 전투의 판정 기록(주문·내성 등 글 줄)
+				if e.has("text"):
+					print("     ", e["text"])
 		stats["wins"] += 1 if r["win"] else 0
 		stats["rounds"] += r["rounds"]
 		stats["downs"] += r["downs"]

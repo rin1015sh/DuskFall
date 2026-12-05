@@ -330,6 +330,71 @@
         "actions"
       ]
     },
+    "spellcasting": {
+      "type": "object",
+      "required": [
+        "ability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ability": {
+          "enum": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "dc": {
+          "type": "integer"
+        },
+        "attack": {
+          "type": "integer"
+        },
+        "at_will": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "per_day",
+              "spells"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "per_day": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "spells": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "cost": {
+                "enum": [
+                  "action",
+                  "bonus_action"
+                ]
+              },
+              "name": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
     "weight_kg": {
       "type": "number"
     },
@@ -345,8 +410,23 @@
     "ai": {
       "type": "object",
       "properties": {
-        "style": {"enum": ["melee", "skirmisher"]},
-        "role": {"enum": ["melee", "brute", "skirmisher", "assassin", "caster", "support", "defender"]}
+        "style": {
+          "enum": [
+            "melee",
+            "skirmisher"
+          ]
+        },
+        "role": {
+          "enum": [
+            "melee",
+            "brute",
+            "skirmisher",
+            "assassin",
+            "caster",
+            "support",
+            "defender"
+          ]
+        }
       }
     },
     "art": {

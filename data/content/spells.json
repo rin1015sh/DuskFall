@@ -633,6 +633,9 @@
     },
     {
       "id": "bless",
+      "ai": {
+        "role": "buff"
+      },
       "name": {
         "ko": "축복",
         "en": "Bless"

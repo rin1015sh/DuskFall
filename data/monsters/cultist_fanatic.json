@@ -1,0 +1,108 @@
+{
+  "schema": "monster_v1",
+  "id": "cultist_fanatic",
+  "name": {
+    "ko": "광신도 지도자",
+    "en": "Cultist Fanatic"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 44,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 10,
+    "wis": 14,
+    "cha": 13
+  },
+  "saves": {
+    "str": 0,
+    "dex": 2,
+    "con": 1,
+    "int": 0,
+    "wis": 4,
+    "cha": 1
+  },
+  "skills": {
+    "deception": 3,
+    "persuasion": 3,
+    "religion": 2
+  },
+  "actions": [
+    {
+      "id": "pact_blade",
+      "name": {
+        "ko": "계약의 칼",
+        "en": "Pact Blade"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+2",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "2d6",
+          "damage_type": "necrotic"
+        }
+      ]
+    }
+  ],
+  "spellcasting": {
+    "ability": "wis",
+    "dc": 12,
+    "attack": 4,
+    "at_will": [
+      "light",
+      "thaumaturgy"
+    ],
+    "uses": [
+      {
+        "id": "hold_person",
+        "per_day": 1,
+        "spells": [
+          "hold_person"
+        ]
+      },
+      {
+        "id": "command",
+        "per_day": 2,
+        "spells": [
+          "command"
+        ]
+      },
+      {
+        "id": "spiritual_weapon",
+        "per_day": 2,
+        "spells": [
+          "spiritual_weapon"
+        ],
+        "cost": "bonus_action"
+      }
+    ]
+  },
+  "senses": {
+    "passive_perception": 12
+  },
+  "weight_kg": 65,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/grave_keeper.webp"
+  },
+  "ai": {
+    "role": "caster"
+  },
+  "source": "SRD 5.2.1"
+}

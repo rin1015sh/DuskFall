@@ -1,0 +1,117 @@
+{
+  "schema": "monster_v1",
+  "id": "priest_acolyte",
+  "name": {
+    "ko": "사제 시종",
+    "en": "Priest Acolyte"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 0.25,
+  "xp": 50,
+  "level": 1,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 13,
+  "hp": 11,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 14,
+    "dex": 10,
+    "con": 12,
+    "int": 10,
+    "wis": 14,
+    "cha": 11
+  },
+  "saves": {
+    "str": 2,
+    "dex": 0,
+    "con": 1,
+    "int": 0,
+    "wis": 2,
+    "cha": 0
+  },
+  "skills": {
+    "medicine": 4,
+    "religion": 2
+  },
+  "actions": [
+    {
+      "id": "mace",
+      "name": {
+        "ko": "철퇴",
+        "en": "Mace"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+2",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "1d4",
+          "damage_type": "radiant"
+        }
+      ]
+    },
+    {
+      "id": "radiant_flame",
+      "name": {
+        "ko": "광휘의 불꽃",
+        "en": "Radiant Flame"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 4,
+      "range_tiles": [
+        12,
+        12
+      ],
+      "damage": [
+        {
+          "dice": "2d6",
+          "damage_type": "radiant"
+        }
+      ]
+    }
+  ],
+  "spellcasting": {
+    "ability": "wis",
+    "at_will": [
+      "light",
+      "thaumaturgy"
+    ],
+    "uses": [
+      {
+        "id": "divine_aid",
+        "per_day": 1,
+        "spells": [
+          "bless",
+          "healing_word",
+          "sanctuary"
+        ],
+        "cost": "bonus_action",
+        "name": {
+          "ko": "신성한 도움",
+          "en": "Divine Aid"
+        }
+      }
+    ]
+  },
+  "senses": {
+    "passive_perception": 12
+  },
+  "weight_kg": 65,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/coffin_bearer.webp"
+  },
+  "ai": {
+    "role": "support"
+  },
+  "source": "SRD 5.2.1"
+}

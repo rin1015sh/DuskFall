@@ -2,7 +2,7 @@ extends RefCounted
 ## AI가 쓸 주문 고르기(주문 이름 목록 대신 주문 데이터로 분류). 주문 데이터 "ai": {"role", "priority"}가 있으면 그것을 따른다.
 ## 역할: heal(회복 — 쓰러진 아군), attack_cantrip(공격 소마법), area(범위 피해·제압 — 적 둘 이상 또는 강한 적 하나), aura(자신 중심 지속 범위),
 ##       single(단일 대상 슬롯 주문 — HP가 많은 적에게),
-##       light(빛 — 보이지 않는 적 밝히기), none(AI가 쓰지 않음).
+##       light(빛 — 보이지 않는 적 밝히기), buff(아군 강화 — 데이터 ai.role로만, 주문 쓰는 몬스터가 씀), none(AI가 쓰지 않음).
 
 
 static func role_of(spell: Dictionary) -> String:

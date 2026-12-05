@@ -54,6 +54,8 @@ static func spell_id_of_instance(inst_id: Variant) -> String:
 static func spell_dc(c: Node) -> int:
 	if c.has_meta("scroll_cast"):
 		return int(c.get_meta("scroll_cast")["dc"])  # 주문 두루마리: 읽는 사람의 숙련 + 시전 능력(BG3)
+	if c.has_meta("monster_spell_dc"):
+		return int(c.get_meta("monster_spell_dc"))  # 몬스터 데이터 spellcasting.dc(원문이 공식과 다를 때만)
 	var add := 0
 	for m in c.modifier_entries():
 		if m["effect"]["type"] == "modify" and m["effect"]["stat"] == "spell_dc":
@@ -64,12 +66,21 @@ static func spell_dc(c: Node) -> int:
 static func spell_attack_bonus(c: Node) -> int:
 	if c.has_meta("scroll_cast"):
 		return int(c.get_meta("scroll_cast")["attack"])
+	if c.has_meta("monster_spell_attack"):
+		return int(c.get_meta("monster_spell_attack"))
 	return c.proficiency_bonus + spell_mod(c)
 
 
 ## 타고난 시전(재주·종족 주문): 슬롯 없이 긴 휴식마다 1회 — 자원 innate_<주문 id>
 static func innate_id(spell_id: String) -> String:
 	return "innate_" + spell_id
+
+
+## 이 생물이 그 주문에 쓰는 무료 횟수 자원: 몬스터 시전(SRD 5.2.1 "2/Day Each", 여러 주문이 나눠 쓰는 "Divine Aid 3/Day")은
+## 메타 innate_pool {주문: 자원}으로, 아니면 innate_<주문>.
+static func innate_res(c: Node, spell_id: String) -> String:
+	var pool: Dictionary = c.get_meta("innate_pool", {}) if c.has_meta("innate_pool") else {}
+	return str(pool.get(spell_id, innate_id(spell_id)))
 
 
 static func duration_turns(spell: Dictionary) -> int:
@@ -433,7 +444,7 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 	if cost == "action" and not opts.get("free", false) and int(caster.turn.get("action", 0)) <= int(caster.turn.get("surge_actions", 0)):
 		return "행동 연쇄로 얻은 행동은 주문에 쓸 수 없다"
 	if int(spell["level"]) > 0 and not opts.get("no_slot", false) and not opts.get("free", false) and _slot(caster, int(opts.get("slot", spell["level"]))) == "" \
-			and caster.resource(innate_id(spell_id)) <= 0:
+			and caster.resource(innate_res(caster, spell_id)) <= 0:
 		return "주문 슬롯이 없다"
 	if caster.has_condition("incapacitated"):
 		return "무력화"
@@ -643,7 +654,7 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 		opts["no_slot"] = true
 	# 무료 횟수(타고난 시전 innate_<주문> — 선호하는 적·마법 입문)가 남아 있으면 먼저 쓴다(사용자 결정 2026-11-23)
 	var use_innate: bool = level > 0 and not opts.get("no_slot", false) and not opts.get("free", false) and not opts.has("slot") \
-		and caster.resource(innate_id(spell_id)) > 0
+		and caster.resource(innate_res(caster, spell_id)) > 0
 	var slot_id := _slot(caster, int(opts.get("slot", level))) if level > 0 and not use_innate and not opts.get("no_slot", false) and not opts.get("free", false) else ""
 	var slot: int = int(slot_id.get_slice("_", 2)) if slot_id != "" else int(opts.get("slot", level))
 	var cost := _mm_cost(caster, spell)
@@ -684,7 +695,7 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 	if slot_id != "":
 		caster.spend_resource(slot_id)
 	elif use_innate:
-		caster.spend_resource(innate_id(spell_id))  # 타고난 시전 1회
+		caster.spend_resource(innate_res(caster, spell_id))  # 타고난 시전 1회
 	Dice.log_text("%s: %s%s" % [caster.label(), spell["name"]["en"], " (%d레벨 슬롯)" % slot if slot > level else ""])
 	_cast_triggers(world, caster, spell_id)
 	var inst := new_instance(world, caster, spell, slot)
