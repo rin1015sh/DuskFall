@@ -156,6 +156,7 @@ func start_manual(party: Array) -> void:
 	zone = ""
 	in_combat = true
 	mode = "manual"
+	EventBus.realtime = false  # 턴제이므로 반응이 발동한다(2026-12-05 — 전에는 실시간 표시가 남아 반응이 모두 막혔다)
 	round_number = 1
 	order = party.duplicate()
 	for c: Node in order:

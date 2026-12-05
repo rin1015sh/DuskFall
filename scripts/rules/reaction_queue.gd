@@ -54,6 +54,17 @@ func _notification(what: int) -> void:
 
 
 ## 반응 창 하나. 쓰기로 하면 action을 실행한다. 쓴 경우 true.
+## 반응 창이 여럿 열리면 이니셔티브 순(룰북 8단계 반응 — 2026-12-05: 전에는 생물 목록 순이었다). 같으면 목록 순.
+func _by_initiative(grid: Node) -> Array:
+	var list: Array = grid.creatures()
+	var idx := {}
+	for i in list.size():
+		idx[list[i]] = i
+	list.sort_custom(func(a: Node, b: Node) -> bool:
+		return a.initiative > b.initiative if a.initiative != b.initiative else int(idx[a]) < int(idx[b]))
+	return list
+
+
 func offer(c: Node, reaction_id: String, info: Dictionary, action: Callable, auto_yes: bool = true) -> bool:
 	if not c.known_reactions.has(reaction_id) or not c.can_react():
 		return false
@@ -139,7 +150,7 @@ func _on_before_attack_roll(res: Dictionary) -> void:
 	if not grid.creatures().has(attacker) or not grid.creatures().has(target):
 		return
 	# 경고의 섬광(빛 영역, trigger attack_before_disadvantage): 나(include_self) 또는 ally_range_tiles 안 아군을 노린 보이는 적의 공격에 반응 + 자원으로 불리
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o.dead or o == attacker or not o.is_hostile_to(attacker) or o.is_hostile_to(target) or not o.can_react():
 			continue
 		for fid0: String in o.feature_data:
@@ -174,7 +185,7 @@ func _on_before_attack_roll(res: Dictionary) -> void:
 					attacker.apply_condition("charmed", 1, target)
 					res["forced_miss"] = true
 				Dice.log_text("%s 본능적 매혹: %s" % [target.label(), "매혹 — 공격이 빗나간다" if not sv["success"] else "버텼다"]))
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o == target or o.dead or not o.is_hostile_to(attacker) or o.is_hostile_to(target) or not o.can_react():
 			continue
 		var fid := _trigger_feature(o, "enemy_attacks_ally_before")
@@ -202,16 +213,19 @@ func _on_miss(res: Dictionary) -> void:
 		return
 	if str(t.options.get("wa_m_riposte", "on")) != "on" or world["grid"].distance_between(t, attacker) > 1:
 		return
-	var Combat: Variant = load("res://scripts/rules/combat.gd")
-	t.turn["reaction"] = int(t.turn.get("reaction", 1)) - 1
-	t.spend_resource("superiority_dice")
-	var wid: String = t.weapon_sets.get("melee", {}).get("main", "")
-	var atk: Dictionary = Combat.build_weapon_attack(t, wid if wid != "" else "unarmed")
-	var die: String = load("res://scripts/rules/actions.gd").special_die(t, "superiority_dice")
-	atk["damage"] = atk["damage"] + [{"dice": die, "damage_type": atk["damage"][0]["damage_type"]}]
-	atk["name"] = "반격"
-	atk["opportunity"] = true
-	Combat._do_attack(world, t, attacker, atk, true)
+	if not t.known_reactions.has("riposte"):
+		t.known_reactions.append("riposte")  # 옛 저장·테스트 생물(능력 태그만 있음)
+	offer(t, "riposte", {"attacker": attacker}, func() -> void:
+		var Combat: Variant = load("res://scripts/rules/combat.gd")
+		t.turn["reaction"] = int(t.turn.get("reaction", 1)) - 1
+		t.spend_resource("superiority_dice")
+		var wid: String = t.weapon_sets.get("melee", {}).get("main", "")
+		var atk: Dictionary = Combat.build_weapon_attack(t, wid if wid != "" else "unarmed")
+		var die: String = load("res://scripts/rules/actions.gd").special_die(t, "superiority_dice")
+		atk["damage"] = atk["damage"] + [{"dice": die, "damage_type": atk["damage"][0]["damage_type"]}]
+		atk["name"] = "반격"
+		atk["opportunity"] = true
+		Combat._do_attack(world, t, attacker, atk, true))  # 반응 설정(끔·묻기)을 따른다 — 전에는 offer를 거치지 않았다
 
 
 ## 막아내기 검술(trigger self_hit_melee): 숙련 교묘 무기를 주 무기로 쥐고 근접 공격에 맞으면 반응으로 그 공격에 AC + 숙련 보너스.
@@ -252,7 +266,7 @@ func after_attack(res: Dictionary) -> void:
 	if _trigger_feature(target, "enemy_attacks_ally") != "":
 		return  # 대상이 파수를 가졌으면 다른 파수는 반응하지 않는다(BG3)
 	var Combat: Variant = load("res://scripts/rules/combat.gd")
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o == target or o == attacker or o.dead or not o.is_hostile_to(attacker) or o.is_hostile_to(target) or not o.can_react():
 			continue
 		var fid := _trigger_feature(o, "enemy_attacks_ally")
@@ -270,7 +284,7 @@ func after_attack(res: Dictionary) -> void:
 ## 포자 후광(포자 회합, trigger halo_of_spores): 4칸 안 적이 공격하면 반응으로 그 적 건강 내성 — 실패 사령 기능 주사위(공생체면 두 배).
 func _halo_of_spores(res: Dictionary, grid: Node) -> void:
 	var attacker: Node = res["attacker"]
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o.dead or not o.is_hostile_to(attacker) or not o.can_react() or grid.distance_between(o, attacker) > 4:
 			continue
 		var fid := _trigger_feature(o, "halo_of_spores")
@@ -323,7 +337,7 @@ func miss_bonus(res: Dictionary) -> void:
 	var attacker: Node = res["attacker"]
 	if not grid.creatures().has(attacker):
 		return
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o.dead or o.is_hostile_to(attacker) or not o.can_react():
 			continue
 		var fid := _trigger_feature(o, "ally_attack_missed_bonus")
@@ -448,7 +462,7 @@ func _enemy_hit_reactions(res: Dictionary) -> void:
 	var attacker: Node = res["attacker"]
 	if not grid.creatures().has(attacker):
 		return
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o.dead or not o.is_hostile_to(attacker) or not o.can_react():
 			continue
 		for fid: String in o.feature_data:
@@ -500,7 +514,7 @@ func _on_spell_cast(ctx: Dictionary) -> void:
 	# 마법사 사냥꾼(trigger enemy_casts_adjacent): 곁(1칸)의 적이 주문을 시전하면 반응으로 그 시전자에게 무기 공격
 	if grid.creatures().has(caster) and not EventBus.realtime:
 		var Combat: Variant = load("res://scripts/rules/combat.gd")
-		for o: Node in grid.creatures():
+		for o: Node in _by_initiative(grid):
 			if o == caster or o.dead or not o.is_hostile_to(caster) or not o.can_react() or grid.distance_between(o, caster) > 1:
 				continue
 			var fid := _trigger_feature(o, "enemy_casts_adjacent")
@@ -533,7 +547,7 @@ func _on_fall(ctx: Dictionary) -> void:
 	var faller: Node = ctx["creature"]
 	var grid: Node = world["grid"]
 	var Spellcasting: Variant = load("res://scripts/rules/spellcasting.gd")
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o.dead or o.is_hostile_to(faller):
 			continue
 		for sid: String in reaction_spells(o, "on_fall"):
@@ -632,7 +646,7 @@ func _divine_allegiance(t: Node, amount: int) -> void:
 	if t.dead or t.hp <= 0 or not world.has("grid"):
 		return
 	var grid: Node = world["grid"]
-	for p: Node in grid.creatures():
+	for p: Node in _by_initiative(grid):
 		if p == t or p.dead or p.hp <= 0 or p.is_hostile_to(t) or not p.can_react() or grid.distance_between(p, t) > 1:
 			continue
 		var fid := _trigger_feature(p, "ally_damaged_adjacent")
@@ -683,7 +697,7 @@ func _bend_luck(res: Dictionary) -> void:
 	var need: int = int(res["total"]) - (int(res["ac"]) + int(res["ac_bonus"])) + 1
 	if need > 4:
 		return
-	for o: Node in grid.creatures():
+	for o: Node in _by_initiative(grid):
 		if o.dead or not o.has_cap("bend_luck") or o.is_hostile_to(t) or not o.is_hostile_to(a) or not o.can_react() \
 				or o.resource("sorcery_points") < 2 or grid.distance_between(o, a) > 12 or not grid.can_see(o, a):
 			continue

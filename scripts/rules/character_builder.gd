@@ -722,6 +722,8 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	for fid: String in c.feature_data:
 		if str(c.feature_data[fid].get("kind", "")) == "reaction":
 			c.known_reactions.append(fid)  # 반응 기능(교묘한 회피 등)
+	if c.has_cap("riposte"):
+		c.known_reactions.append("riposte")  # 반격(기법 — 무기 액션 능력 태그): 반응 설정·기록을 따른다(2026-12-05)
 	if c.has_cap("cosmic_omen"):
 		c.set_meta("omen", "weal" if Dice.die(20) % 2 == 0 else "woe")  # 우주의 징조: 긴 휴식마다 짝수 행운·홀수 불운
 	if c.has_cap("portent") and c.resources.has("portent_dice"):
