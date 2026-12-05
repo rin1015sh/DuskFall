@@ -15,7 +15,7 @@
 | species | 39 |
 | background | 12 |
 | monster | 60 |
-| capability | 208 |
+| capability | 209 |
 | terrain_preset | 11 |
 | map | 7 |
 
@@ -638,6 +638,7 @@
 | ritual_from_spellbook | 의식 숙련 | wizard |
 | savage_attacks | 야만적인 공격 | 종족 half_orc |
 | sculpt_spells | 주문 조각 | wizard |
+| see_magical_darkness | 마법 어둠 투시 | (몬스터 특성 또는 아직 없음) |
 | self_restoration | 자기 회복 | (몬스터 특성 또는 아직 없음) |
 | sentinel_oa | 파수 기회 공격 | (몬스터 특성 또는 아직 없음) |
 | shield_dex_save_bonus | 방패 민첩 내성 | (몬스터 특성 또는 아직 없음) |
