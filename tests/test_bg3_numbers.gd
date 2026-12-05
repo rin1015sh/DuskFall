@@ -77,3 +77,9 @@ func test_ranges_capped_at_12_and_no_long_range() -> void:
 		if str(sp["range"]["type"]) == "tiles":
 			assert_true(int(sp["range"]["tiles"]) <= 12, "%s 주문 사거리 12칸 이하" % sp["id"])
 	assert_eq(int(RulesDB.get_entry("spell", "fireball")["range"]["tiles"]), 12, "화염구 18m")
+	# 몬스터 행동 사거리도 12칸 이하(2026-12-05 — 핏 핀드 30·폭풍 거인 100·푸른 용 18칸이었다)
+	for m: Dictionary in RulesDB.entries("monster"):
+		for act: Dictionary in m.get("actions", []):
+			var r: Variant = act.get("range_tiles", 1)
+			for v: Variant in (r if r is Array else [r]):
+				assert_true(int(v) <= 12, "%s.%s 사거리 12칸 이하" % [m["id"], act["id"]])

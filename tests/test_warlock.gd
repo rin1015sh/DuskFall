@@ -25,7 +25,8 @@ func test_pact_magic_and_invocations() -> void:
 	assert_eq(w5.resource("spell_slot_1"), 0)
 	assert_eq(w5.resources["spell_slot_3"]["recharge"], "short", "짧은 휴식")
 	assert_true(w5.has_cap("agonizing_blast") and not w5.has_cap("repelling_blast"), "5레벨 영창 3개(BG3)")
-	assert_eq(w5.darkvision_tiles, 24, "악마의 시야")
+	assert_eq(w5.darkvision_tiles, 16, "악마의 시야: 24m = 16칸(BG3, 2026-12-05)")
+	assert_true(w5.has_cap("see_magical_darkness"), "악마의 시야: 마법 어둠을 본다")
 	assert_true(w5.spells.has("fireball") and w5.spells.has("stinking_cloud"), "악마의 주문")
 
 

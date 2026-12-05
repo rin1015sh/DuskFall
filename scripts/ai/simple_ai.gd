@@ -254,7 +254,8 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		for a: Dictionary in MF.actions(m):
 			if a["type"] == "save" and int(m.cooldowns.get(a["id"], 0)) == 0 and not a.get("replaces_attack", false):
 				var rng: Variant = a.get("range_tiles", 1)
-				if dist <= (int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0])) and grid.can_see(m, foe) \
+				var base_rng: int = mini(int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0]), 12)  # 사거리 상한 12칸(BG3 18m)
+				if dist <= (grid.effective_range(m, grid.cell_of(foe), base_rng) if base_rng > 1 else base_rng) and grid.can_see(m, foe) \
 						and int(m.turn.get("attacks_left", 0)) <= 0 and _area_ok(world, m, a, foe):
 					did = Combat.monster_action(world, m, a["id"], foe).get("ok", false)
 					break

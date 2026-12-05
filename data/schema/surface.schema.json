@@ -50,6 +50,10 @@
           },
           "turns": {
             "type": "integer"
+          },
+          "unless_cap": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
           }
         }
       }

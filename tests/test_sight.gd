@@ -54,6 +54,35 @@ func test_darkvision_and_magical_darkness() -> void:
 	assert_eq(g.obscurity_for(dwarf, Vector2i(5, 0)), 2, "마법 어둠은 암시야로도 못 본다")
 
 
+## 악마의 시야(BG3, 2026-12-05): 암시야 거리 안에서는 마법 어둠 속도 그대로 보고, 그 안에서 실명이 되지 않고 밖도 본다.
+func test_devils_sight_sees_magical_darkness() -> void:
+	var w := make_world(["....................."])
+	var g: Node = w["grid"]
+	for c in g.all_cells():
+		g.set_base_light(c, GridWorldScript.Light.DARK)
+	var wl := make_creature({"senses": ["darkvision"], "team": "party"})
+	wl.darkvision_tiles = 16
+	wl.caps.append("see_magical_darkness")
+	var dwarf := make_creature({"senses": ["darkvision"], "team": "party"})
+	var foe := make_creature({"team": "enemy"})
+	g.place(wl, Vector2i(0, 0))
+	g.place(dwarf, Vector2i(1, 0))
+	g.place(foe, Vector2i(5, 0))
+	for x in range(3, 8):
+		g.set_cloud(Vector2i(x, 0), {"id": "magical_darkness", "turns_left": -1, "source": null, "dc": 12})
+	assert_eq(g.obscurity_for(wl, Vector2i(5, 0)), 0, "악마의 시야: 마법 어둠 속도 가려짐 없음")
+	assert_true(g.can_see(wl, foe), "어둠 속 적을 본다")
+	assert_false(g.can_see(dwarf, foe), "보통 암시야는 못 본다")
+	g.set_cloud(Vector2i(20, 0), {"id": "magical_darkness", "turns_left": -1, "source": null, "dc": 12})
+	assert_eq(g.obscurity_for(wl, Vector2i(20, 0)), 2, "16칸 밖 마법 어둠은 못 본다")
+	# 어둠 안으로 들어가도 실명이 되지 않고, 밖을 본다
+	g.move_creature(wl, Vector2i(4, 0))
+	assert_false(wl.has_condition("blinded"), "악마의 시야는 어둠 안에서 실명이 아니다")
+	g.move_creature(dwarf, Vector2i(6, 0))
+	assert_true(dwarf.has_condition("blinded"), "보통 생물은 실명")
+	assert_true(g.can_see(wl, g.creature_at(Vector2i(6, 0))), "어둠 안에서도 본다")
+
+
 func test_unseen_target_and_attacker() -> void:
 	var g := make_grid(["......"])
 	for c in g.all_cells():

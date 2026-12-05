@@ -433,6 +433,8 @@ func _apply_layers(creature: Node, c: Vector2i, trigger: String, stepped: Dictio
 
 
 func _apply_effect(creature: Node, eff: Dictionary, inst: Variant = null) -> void:
+	if str(eff.get("unless_cap", "")) != "" and creature.has_cap(str(eff["unless_cap"])):
+		return  # 효과 조건: 그 능력 태그가 있으면 받지 않는다(마법 어둠 실명 ← 악마의 시야)
 	match eff["type"]:
 		"apply_condition":
 			var params := {}

@@ -626,23 +626,29 @@ static func line_between(a: Vector2i, b: Vector2i) -> Array:
 	return out
 
 
-func _blocks_sight(c: Vector2i, walls_only: bool) -> bool:
+func _blocks_sight(c: Vector2i, walls_only: bool, through_magic_dark: bool = false) -> bool:
 	if not in_bounds(c) or has_flag(c, "wall") or has_flag(c, "blocks_sight"):
 		return true
 	if walls_only:
 		return false
 	var cid := cloud_id(c)
-	return cid != "" and RulesDB.get_entry("surface", cid).get("blocks_sight", false)
+	if cid == "":
+		return false
+	var cdef := RulesDB.get_entry("surface", cid)
+	if through_magic_dark and cdef.get("ignores_darkvision", false):
+		return false  # 악마의 시야: 마법 어둠 구름은 시야를 끊지 않는다
+	return cdef.get("blocks_sight", false)
 
 
 ## 시야선: 사이에 벽·시야 차단 칸, 시야를 끊는 구름이 없는가. 높이는 막지 않는다(changes.md).
 ## 모서리 짝은 둘 다 막혀야 막힌다. walls_only면 구름은 보지 않는다(범위 판정용).
-func has_line_of_sight(a: Vector2i, b: Vector2i, walls_only: bool = false) -> bool:
+## through_magic_dark: 마법 어둠 구름은 막지 않는다(악마의 시야로 보는 관찰자 — can_see).
+func has_line_of_sight(a: Vector2i, b: Vector2i, walls_only: bool = false, through_magic_dark: bool = false) -> bool:
 	for item: Variant in line_between(a, b):
 		if item is Array:
-			if _blocks_sight(item[0], walls_only) and _blocks_sight(item[1], walls_only):
+			if _blocks_sight(item[0], walls_only, through_magic_dark) and _blocks_sight(item[1], walls_only, through_magic_dark):
 				return false
-		elif _blocks_sight(item, walls_only):
+		elif _blocks_sight(item, walls_only, through_magic_dark):
 			return false
 	return true
 
@@ -674,7 +680,10 @@ func light_at(c: Vector2i) -> int:
 func obscurity_for(observer: Node, c: Vector2i) -> int:
 	var cid := cloud_id(c)
 	var cdef: Dictionary = RulesDB.get_entry("surface", cid) if cid != "" else {}
+	var dv: int = observer.darkvision_tiles if observer.darkvision_tiles > 0 else DARKVISION_TILES
 	if cdef.get("ignores_darkvision", false):
+		if sees_magical_darkness(observer) and distance(cell_of(observer), c) <= dv:
+			return 0  # 악마의 시야(BG3): 마법 어둠 속도 거리 안이면 그대로 본다
 		return 2
 	var level := 0
 	match light_at(c):
@@ -682,7 +691,6 @@ func obscurity_for(observer: Node, c: Vector2i) -> int:
 			level = 2
 		Light.DIM:
 			level = 1
-	var dv: int = observer.darkvision_tiles if observer.darkvision_tiles > 0 else DARKVISION_TILES
 	if level > 0 and observer.senses.has("darkvision") and distance(cell_of(observer), c) <= dv:
 		level -= 1
 	match cdef.get("obscurity", ""):
@@ -693,16 +701,23 @@ func obscurity_for(observer: Node, c: Vector2i) -> int:
 	return level
 
 
+## 마법 어둠을 보는가(능력 태그 see_magical_darkness — 악마의 시야, BG3). 거리는 그 생물의 암시야 거리.
+static func sees_magical_darkness(observer: Node) -> bool:
+	return observer.has_method("has_cap") and observer.has_cap("see_magical_darkness")
+
+
 ## 관찰자가 생물을 볼 수 있는가: 실명이 아니고, 시야선이 있고, 대상이 심하게 가려지지 않았다.
 ## 투명 상태는 여기서 보지 않는다(상태 수정치가 따로 처리).
 func can_see(observer: Node, target: Node) -> bool:
 	if observer.has_condition("blinded"):
 		return false
 	var from := cell_of(observer)
-	if cloud_id(from) != "" and RulesDB.get_entry("surface", cloud_id(from)).get("obscurity", "") == "heavy":
-		return false  # 심하게 가려진 곳 안에서는 밖을 볼 수 없다
+	if cloud_id(from) != "" and RulesDB.get_entry("surface", cloud_id(from)).get("obscurity", "") == "heavy" \
+			and not (RulesDB.get_entry("surface", cloud_id(from)).get("ignores_darkvision", false) and sees_magical_darkness(observer)):
+		return false  # 심하게 가려진 곳 안에서는 밖을 볼 수 없다(마법 어둠 속 악마의 시야는 예외)
+	var dark_sight := sees_magical_darkness(observer)
 	for c in occupied_cells(target):
-		if has_line_of_sight(from, c) and obscurity_for(observer, c) < 2:
+		if has_line_of_sight(from, c, false, dark_sight) and obscurity_for(observer, c) < 2:
 			return true
 	return false
 
@@ -730,9 +745,9 @@ func attack_context(attacker: Node, target: Node) -> Dictionary:
 	return ctx
 
 
-## 사거리: 낮은 대상에게 높이 1단계마다 +1칸(4단계 높은 곳).
+## 사거리: 낮은 대상에게 높이 1단계마다 +1칸(4단계 높은 곳). 공격자 높이는 명중 ±2와 같게 고도(비행·부양)까지(2026-12-05).
 func effective_range(attacker: Node, target_cell: Vector2i, base_range: int) -> int:
-	return base_range + maxi(height(cell_of(attacker)) - height(target_cell), 0)
+	return base_range + maxi(elevation(attacker) - height(target_cell), 0)
 
 
 func in_range(attacker: Node, target: Node, base_range: int) -> bool:

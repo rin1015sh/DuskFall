@@ -429,7 +429,8 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 		var rt := range_tiles(spell)
 		if metamagic_for(caster, spell) == "distant":
 			rt = 6 if spell["range"]["type"] == "touch" else rt + rt / 2  # 원거리 주문(BG3): 사거리 +50%, 접촉·근접은 9m(6칸)
-		if grid.distance(grid.cell_of(caster), aim) > grid.effective_range(caster, aim, rt):
+		var reach_rt: int = rt if spell["range"]["type"] == "touch" else grid.effective_range(caster, aim, rt)  # 접촉은 높이로 늘지 않는다
+		if grid.distance(grid.cell_of(caster), aim) > reach_rt:
 			return "사거리 밖"
 		if not grid.has_line_of_sight(grid.cell_of(caster), aim) and not spell.get("no_sight", false):
 			return "보이지 않는다"  # no_sight: 보이지 않는 곳도(차원 문)

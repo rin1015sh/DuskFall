@@ -257,7 +257,10 @@
           ]
         },
         "devils_sight": {
-          "darkvision_tiles": 24
+          "darkvision_tiles": 16,
+          "caps": [
+            "see_magical_darkness"
+          ]
         },
         "fiendish_vigor": {
           "at_will": [
@@ -431,7 +434,10 @@
           ]
         },
         "devils_sight": {
-          "darkvision_tiles": 24
+          "darkvision_tiles": 16,
+          "caps": [
+            "see_magical_darkness"
+          ]
         },
         "fiendish_vigor": {
           "at_will": [
@@ -588,7 +594,10 @@
           ]
         },
         "devils_sight": {
-          "darkvision_tiles": 24
+          "darkvision_tiles": 16,
+          "caps": [
+            "see_magical_darkness"
+          ]
         },
         "fiendish_vigor": {
           "at_will": [
@@ -708,7 +717,10 @@
           ]
         },
         "devils_sight": {
-          "darkvision_tiles": 24
+          "darkvision_tiles": 16,
+          "caps": [
+            "see_magical_darkness"
+          ]
         },
         "fiendish_vigor": {
           "at_will": [
@@ -844,7 +856,10 @@
           ]
         },
         "devils_sight": {
-          "darkvision_tiles": 24
+          "darkvision_tiles": 16,
+          "caps": [
+            "see_magical_darkness"
+          ]
         },
         "fiendish_vigor": {
           "at_will": [
