@@ -34,6 +34,7 @@ var root: Node3D  # 돌리는 몸(방향)
 var j := {}  # 관절 이름 → Node3D
 var cam: Camera3D
 var _mats := {}
+var _rest := {}  # 관절 이름 → 쉬는 각(라디안 Vector3 — 짐승 인형 동작·날개)
 
 
 func _k() -> float:
@@ -255,8 +256,9 @@ func _build_body() -> void:
 	var lk := look
 	var skin := Color(str(lk.get("skin", "#c99a7a")))
 	var hair := Color(str(lk.get("hair", "#4a3222")))
-	var m_skin := _mat(skin)
-	var m_skin2 := _mat(skin.darkened(0.06))  # 몸통·골반은 팔다리보다 살짝 짙게(겹친 부위가 읽히게)
+	var sk := int({"metal": K.METAL, "stone": K.CLOTH, "leather": K.LEATHER, "fur": K.HAIR}.get(str(lk.get("skin_kind", "")), K.SKIN))  # 골렘 쇠·돌, 털 짐승
+	var m_skin := _mat(skin, 0, sk)
+	var m_skin2 := _mat(skin.darkened(0.06), 0, sk)  # 몸통·골반은 팔다리보다 살짝 짙게(겹친 부위가 읽히게)
 	var m_hair := _mat(hair, 0, K.HAIR)
 	var m_dark := _mat(Color(0.1, 0.08, 0.08), 4)
 	var leg := _d("leg", 24)
@@ -313,7 +315,9 @@ func _build_body() -> void:
 	if "tail" in lk.get("extras", []):
 		var tail := _joint("tail", hips, Vector3(0, 0, -depth * 0.8))
 		tail.rotation_degrees = Vector3(55, 0, 0)
-		_limb(tail, 1.0, 11.0, _mat(skin.darkened(0.15)))
+		_limb(tail, 1.0 * float(lk.get("tail_k", 1.0)), 11.0 * float(lk.get("tail_k", 1.0)), _mat(skin.darkened(0.15)))
+	if "wings" in lk.get("extras", []):  # 악마 날개(등)
+		_build_wings(j["chest"], Vector3(0, torso * 0.8, -depth * 0.7), float(lk.get("wing_span", 22.0)), Color(str(lk.get("wing_color", skin.darkened(0.25).to_html()))), sh * 0.6)
 	_build_gear()
 
 
@@ -354,8 +358,19 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 		var tc := _mat(Color("#ece2cc"))
 		for sx: float in [-0.4, 0.4]:
 			_cone(head, 0.6, 1.5, tc, c + Vector3(hr * sx, -hr * 0.4, hr * 0.85))
+	if "beak" in extras:  # 아울베어 부리
+		_cone(head, hr * 0.45, hr * 1.1, _mat(Color(str(look.get("horn_color", "#c8a860"))), 0, K.WOOD), c + Vector3(0, -hr * 0.15, hr * 1.2), Vector3(110, 0, 0))
+	if "horns_big" in extras:  # 큰 뿔(악마): 옆으로 뻗었다 위로
+		var hb := _mat(Color(str(look.get("horn_color", "#3a2e2a"))), 0, K.WOOD)
+		for sx: float in [-1.0, 1.0]:
+			_cone(head, hr * 0.38, hr * 1.9, hb, c + Vector3(sx * hr * 0.9, hr * 0.9, -hr * 0.1), Vector3(-15, 0, -sx * 50.0))
+	if "ears_big" in extras:  # 큰 귀(고블린): 옆으로 길게
+		for sx: float in [-1.0, 1.0]:
+			_cone(head, hr * 0.32, hr * 1.5, m_skin, c + Vector3(sx * hr * 1.25, hr * 0.15, -hr * 0.1), Vector3(0, 0, -sx * 95.0))
 	if "snout" in extras:
-		_box(head, Vector3(hr * 0.9, hr * 0.6, hr * 0.9), m_skin, c + Vector3(0, -hr * 0.25, hr * 1.0))
+		var sl := float(look.get("snout_len", 1.0))  # 놀·코볼트는 길게
+		_box(head, Vector3(hr * 0.9, hr * 0.6, hr * 0.9 * sl), m_skin, c + Vector3(0, -hr * 0.25, hr * (0.55 + 0.45 * sl)))
+		_box(head, Vector3(hr * 0.4, hr * 0.3, hr * 0.3), m_dark, c + Vector3(0, -hr * 0.05, hr * (0.55 + 0.9 * sl)))
 
 
 ## 눈(외형 eye_style → appearance.json eye_styles doll → 모습 eye_doll): 눈동자 상자 iris [가로, 세로] 도트, white = 바깥쪽 흰자 1도트(기본 켬, false = 끔),
@@ -388,6 +403,38 @@ func _build_eyes(head: Node3D, hr: float, c: Vector3, m_eye: Material, hair: Col
 		var bw := float(dv.get("brow", 0.0))
 		if bw != 0.0:
 			_box(head, Vector3(w + 1.0, 0.6, 1.0), m_brow, p + Vector3(sx * 0.2, h * 0.5 + 1.0, 0.0), Vector3(0, 0, sx * bw))
+
+
+## 박쥐 날개 둘(사람 인형 악마도 씀): 관절 wing_r·wing_l — 뼈(앞 가장자리) + 뒤로 늘어진 막(두 장, 끝이 좁게)
+func _build_wings(parent: Node3D, at: Vector3, span: float, col: Color, base_r: float) -> void:
+	var m_bone := _mat(col.darkened(0.25), 0, K.LEATHER)
+	var m_web := _mat(col, 0, K.LEATHER)
+	for sx: float in [-1.0, 1.0]:
+		var nm := "wing_" + ("r" if sx < 0 else "l")
+		var w := Node3D.new()
+		w.name = nm
+		w.position = at + Vector3(sx * base_r * 0.4, 0, 0)
+		parent.add_child(w)
+		j[nm] = w
+		var rest := Vector3(0, deg_to_rad(sx * 52.0), deg_to_rad(sx * 32.0))  # 뒤로 접어 올림 — 옆모습에서도 날개 면이 보이게
+		_rest[nm] = rest
+		w.set_meta("rest", rest)
+		w.rotation = rest
+		_mesh(w, _capsule(0.7, span), m_bone, Vector3(sx * span * 0.5, 0, 0), Vector3(0, 0, 90))
+		var chord := span * 0.55
+		# 막: 뼈 아래로 늘어진 판(뼈와 같은 세로 면 — 앞·옆 어디서나 면이 보이게), 끝으로 갈수록 좁게
+		_box(w, Vector3(span * 0.55, chord, 0.5), m_web, Vector3(sx * span * 0.3, -chord * 0.5, 0), Vector3(0, 0, sx * -8.0))
+		_box(w, Vector3(span * 0.45, chord * 0.65, 0.5), m_web, Vector3(sx * span * 0.75, -chord * 0.32, 0), Vector3(0, 0, sx * -14.0))
+
+
+func _capsule(r: float, len: float) -> CapsuleMesh:
+	var cm := CapsuleMesh.new()
+	cm.radius = r
+	cm.height = len + r * 2.0
+	cm.radial_segments = 8
+	cm.rings = 2
+	return cm
+
 
 
 # ---------- 외형: 머리 모양·수염(appearance.json parts — 길이 단위 = 머리 반지름 hr) ----------
@@ -1074,6 +1121,19 @@ func pose(name: String, t: float) -> void:
 	# 두손 무기: 왼손이 무기 자루(grip2)를 쥐게 왼팔을 맞춘다(서 있기·걷기·근접 공격)
 	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_")) and name != "attack_ranged":
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
+	_posture(name)
+
+
+## 몬스터 자세(2026-12-05 — 사람과 다르게 보이게): hunch = 상체를 숙이고 고개는 들어 앞을 봄(트롤·구울·좀비), arms_forward = 서 있기·걷기에서 두 팔을 앞으로(좀비)
+func _posture(name: String) -> void:
+	var hunch := float(look.get("hunch", 0.0))
+	if hunch != 0.0 and name != "down" and name != "rise":
+		j["chest"].rotation.x += deg_to_rad(hunch)
+		j["neck"].rotation.x -= deg_to_rad(hunch * 0.7)
+	if look.get("arms_forward", false) and name in ["idle", "walk"]:
+		for sd: String in ["r", "l"]:
+			j["shoulder_" + sd].rotation.x = deg_to_rad(-75.0 - hunch)
+			j["elbow_" + sd].rotation.x = deg_to_rad(-10.0)
 
 
 ## 두손 무기 서 있기·걷기 자세(2026-12-03): 손목 각이 아니라 몸 기준 방향으로 정한다 — 팔 각과 상관없이 어느 방향에서 봐도 같게.

@@ -63,12 +63,15 @@
         "ears_pointed"
       ],
       "body_mul": {
-        "arm": 1.25,
-        "arm_r": 1.1,
-        "shoulder": 1.1
+        "arm": 1.3,
+        "arm_r": 1.2,
+        "shoulder": 1.15,
+        "leg": 1.1,
+        "head_r": 0.85
       },
       "tunic": "#3a3428",
-      "eye_color": "#e0c040"
+      "eye_color": "#e0c040",
+      "hunch": 18
     }
   },
   "source": "SRD 5.2.1",

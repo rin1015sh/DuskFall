@@ -66,7 +66,16 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/deathworm.webp"
+    "image": "res://assets/actors/monsters/deathworm.webp",
+    "doll": {
+      "body": "worm",
+      "skin": "#d8d0c0",
+      "skin2": "#b8a890",
+      "hair": "#d8502a",
+      "horn_color": "#d8502a",
+      "eye_color": "#e0402a",
+      "skin_kind": "leather"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

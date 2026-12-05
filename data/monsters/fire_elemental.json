@@ -60,7 +60,14 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/witch_lamp.webp"
+    "image": "res://assets/actors/monsters/witch_lamp.webp",
+    "doll": {
+      "body": "vortex",
+      "skin": "#d8642a",
+      "skin2": "#f0b040",
+      "hair": "#f0b040",
+      "eye_color": "#fff0b0"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

@@ -68,6 +68,18 @@
     "darkvision_tiles": 12
   },
   "art": {
-    "image": "res://assets/actors/monsters/dune_scorpion.webp"
+    "image": "res://assets/actors/monsters/dune_scorpion.webp",
+    "doll": {
+      "body": "spider",
+      "skin": "#6a5a42",
+      "skin2": "#a8987a",
+      "hair": "#4a3e2e",
+      "shape": {
+        "girth": 4.5,
+        "leg": 8,
+        "abdomen": 6
+      },
+      "eye_color": "#1a1410"
+    }
   }
 }

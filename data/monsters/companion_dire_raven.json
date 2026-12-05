@@ -66,6 +66,18 @@
   },
   "notes_ko": "야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).",
   "art": {
-    "image": "res://assets/actors/monsters/carrion_crow.webp"
+    "image": "res://assets/actors/monsters/carrion_crow.webp",
+    "doll": {
+      "body": "bird",
+      "skin": "#26262e",
+      "skin2": "#3a3a44",
+      "hair": "#1e1e26",
+      "horn_color": "#3a3a40",
+      "shape": {
+        "len": 10,
+        "head_r": 2.8,
+        "tail": 6
+      }
+    }
   }
 }

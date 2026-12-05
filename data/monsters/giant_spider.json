@@ -78,7 +78,18 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/dune_scorpion.webp"
+    "image": "res://assets/actors/monsters/dune_scorpion.webp",
+    "doll": {
+      "body": "spider",
+      "skin": "#3a3030",
+      "skin2": "#8a2a20",
+      "hair": "#2a2424",
+      "shape": {
+        "girth": 5,
+        "leg": 9,
+        "abdomen": 7.5
+      }
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

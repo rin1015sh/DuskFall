@@ -68,7 +68,10 @@ func _run() -> void:
 			looks.append(Cutout.monster_look(fake))
 			fake.free()
 	var anims := _arg("anim", "idle,walk").split(",")
-	if not looks.is_empty():
+	if looks.size() == 1 and _arg("monsters", "") != "" and _arg("anim", "") != "":
+		for i in anims.size() - 1:  # 몬스터 하나 + --anim: 줄마다 동작
+			looks.append(looks[0])
+	elif not looks.is_empty():
 		anims = PackedStringArray()
 		for i in looks.size():
 			anims.append("idle")
@@ -94,7 +97,8 @@ func _run() -> void:
 				vp.msaa_3d = Viewport.MSAA_DISABLED
 				vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 				add_child(vp)
-				var d := Doll.new()
+				var lk2: Dictionary = looks[ai] if not looks.is_empty() else lk
+				var d: Node3D = (preload("res://scenes/battle/beast_rig.gd") if Cutout.is_beast(lk2) else Doll).new()
 				d.dot = Doll.BASE_DOT
 				vp.add_child(d)
 				d.apply_look(looks[ai] if not looks.is_empty() else lk)

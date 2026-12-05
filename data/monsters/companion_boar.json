@@ -65,6 +65,28 @@
   },
   "notes_ko": "야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).",
   "art": {
-    "image": "res://assets/actors/monsters/spine_boar.webp"
+    "image": "res://assets/actors/monsters/spine_boar.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#5a4838",
+      "skin2": "#7a6650",
+      "hair": "#3a2e24",
+      "extras": [
+        "tusks",
+        "ears_pointed",
+        "hump"
+      ],
+      "shape": {
+        "len": 20,
+        "girth": 6,
+        "leg": 8.5,
+        "head_r": 4.5,
+        "snout": 4,
+        "tail": 4,
+        "neck": 3,
+        "neck_tilt": 20
+      },
+      "skin_kind": "fur"
+    }
   }
 }

@@ -79,7 +79,29 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/stone_golem.webp"
+    "image": "res://assets/actors/monsters/stone_golem.webp",
+    "doll": {
+      "skin": "#8a8678",
+      "hair": "#00000000",
+      "skin_kind": "stone",
+      "bare": true,
+      "body_mul": {
+        "shoulder": 1.3,
+        "waist": 1.25,
+        "depth": 1.3,
+        "arm_r": 1.6,
+        "leg_r": 1.5,
+        "head_r": 0.75
+      },
+      "eye_color": "#80c0ff",
+      "eye_doll": {
+        "white": false,
+        "iris": [
+          1.6,
+          1.0
+        ]
+      }
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

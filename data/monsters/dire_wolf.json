@@ -61,7 +61,28 @@
   "sight_cone_tiles": 8,
   "source": "SRD 5.2.1",
   "art": {
-    "image": "res://assets/actors/monsters/gale_wolf.webp"
+    "image": "res://assets/actors/monsters/gale_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#5a5650",
+      "skin2": "#9a9488",
+      "hair": "#3a3632",
+      "extras": [
+        "ears_pointed",
+        "mane"
+      ],
+      "shape": {
+        "len": 20,
+        "girth": 5,
+        "leg": 12,
+        "head_r": 4.3,
+        "snout": 4.5,
+        "tail": 11,
+        "tail_tilt": -120
+      },
+      "skin_kind": "fur",
+      "eye_color": "#d8b030"
+    }
   },
   "ai": {
     "style": "melee",

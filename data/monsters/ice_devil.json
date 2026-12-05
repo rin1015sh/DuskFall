@@ -90,7 +90,28 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/ice_orc_shaman.webp"
+    "image": "res://assets/actors/monsters/ice_orc_shaman.webp",
+    "doll": {
+      "skin": "#a8c0d0",
+      "hair": "#00000000",
+      "extras": [
+        "tail",
+        "snout"
+      ],
+      "snout_len": 1.5,
+      "tail_k": 1.7,
+      "bare": true,
+      "body_mul": {
+        "arm": 1.15,
+        "leg": 1.1,
+        "head_r": 0.9
+      },
+      "eye_color": "#60c0ff",
+      "eye_doll": {
+        "white": false
+      },
+      "weapon": "spear"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

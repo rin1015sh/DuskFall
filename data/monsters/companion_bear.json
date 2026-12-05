@@ -58,6 +58,27 @@
   },
   "notes_ko": "야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).",
   "art": {
-    "image": "res://assets/actors/monsters/moon_rock_bear.webp"
+    "image": "res://assets/actors/monsters/moon_rock_bear.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#5a4232",
+      "skin2": "#7a5e48",
+      "hair": "#3e2c20",
+      "extras": [
+        "ears_round",
+        "hump"
+      ],
+      "shape": {
+        "len": 22,
+        "girth": 7,
+        "leg": 11.5,
+        "head_r": 4.8,
+        "snout": 3,
+        "tail": 2,
+        "neck": 4,
+        "neck_tilt": 30
+      },
+      "skin_kind": "fur"
+    }
   }
 }

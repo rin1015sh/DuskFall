@@ -88,9 +88,13 @@
       "hair": "#00000000",
       "tunic": "#4a4a42",
       "body_mul": {
-        "shoulder": 1.1
+        "shoulder": 1.15,
+        "head_r": 0.8,
+        "arm": 1.1,
+        "leg": 1.05
       },
-      "weapon": "greatclub"
+      "weapon": "greatclub",
+      "skin_kind": "stone"
     }
   },
   "source": "SRD 5.2.1",

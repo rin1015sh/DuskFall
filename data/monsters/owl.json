@@ -54,7 +54,19 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정.",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/canyon_bat.webp"
+    "image": "res://assets/actors/monsters/canyon_bat.webp",
+    "doll": {
+      "body": "bird",
+      "skin": "#8a7458",
+      "skin2": "#c8b89a",
+      "hair": "#6a5640",
+      "extras": [
+        "big_eyes",
+        "tufts"
+      ],
+      "eye_color": "#e0a020",
+      "horn_color": "#4a3e30"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

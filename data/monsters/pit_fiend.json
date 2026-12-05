@@ -134,7 +134,33 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/regret_lord.webp"
+    "image": "res://assets/actors/monsters/regret_lord.webp",
+    "doll": {
+      "skin": "#7a2a2a",
+      "hair": "#00000000",
+      "extras": [
+        "horns_big",
+        "wings",
+        "tail"
+      ],
+      "bare": true,
+      "wing_color": "#4a1a1a",
+      "wing_span": 24,
+      "tail_k": 1.4,
+      "horn_color": "#2a2020",
+      "body_mul": {
+        "shoulder": 1.2,
+        "waist": 1.15,
+        "arm_r": 1.3,
+        "leg_r": 1.2,
+        "head_r": 0.9
+      },
+      "eye_color": "#ffb030",
+      "eye_doll": {
+        "white": false
+      },
+      "weapon": "mace"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

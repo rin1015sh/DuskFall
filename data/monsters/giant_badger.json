@@ -54,7 +54,27 @@
   "sight_cone_tiles": 8,
   "source": "SRD 5.2.1",
   "art": {
-    "image": "res://assets/actors/monsters/bone_gnawer.webp"
+    "image": "res://assets/actors/monsters/bone_gnawer.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#5a5650",
+      "skin2": "#d8d4c8",
+      "hair": "#2a2826",
+      "extras": [
+        "ears_round"
+      ],
+      "shape": {
+        "len": 18,
+        "girth": 5.5,
+        "leg": 6.5,
+        "head_r": 4,
+        "snout": 3,
+        "tail": 3,
+        "neck": 3,
+        "neck_tilt": 20
+      },
+      "skin_kind": "fur"
+    }
   },
   "ai": {
     "style": "melee",

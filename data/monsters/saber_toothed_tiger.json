@@ -54,7 +54,28 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/sabertooth.webp"
+    "image": "res://assets/actors/monsters/sabertooth.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#b07a3a",
+      "skin2": "#e0c8a0",
+      "hair": "#6a4420",
+      "extras": [
+        "ears_round",
+        "fangs"
+      ],
+      "shape": {
+        "len": 22,
+        "girth": 5,
+        "leg": 12,
+        "head_r": 4.5,
+        "snout": 2.6,
+        "tail": 13,
+        "tail_tilt": -100
+      },
+      "skin_kind": "fur",
+      "eye_color": "#d8b030"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

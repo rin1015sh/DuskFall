@@ -82,7 +82,25 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/sand_colossus.webp"
+    "image": "res://assets/actors/monsters/sand_colossus.webp",
+    "doll": {
+      "skin": "#7a6a52",
+      "hair": "#00000000",
+      "skin_kind": "stone",
+      "bare": true,
+      "hunch": 15,
+      "body_mul": {
+        "shoulder": 1.4,
+        "arm": 1.15,
+        "arm_r": 1.7,
+        "leg_r": 1.5,
+        "head_r": 0.7
+      },
+      "eye_color": "#e0c060",
+      "eye_doll": {
+        "white": false
+      }
+    }
   },
   "source": "SRD 5.2.1",
   "push_immune": false,

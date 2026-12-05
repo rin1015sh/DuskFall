@@ -82,7 +82,33 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/canyon_bat.webp"
+    "image": "res://assets/actors/monsters/canyon_bat.webp",
+    "doll": {
+      "body": "quad",
+      "front_legs": "none",
+      "skin": "#5a6a4a",
+      "skin2": "#9aa070",
+      "hair": "#3a4632",
+      "extras": [
+        "wings",
+        "spines",
+        "fangs"
+      ],
+      "shape": {
+        "len": 18,
+        "girth": 4.5,
+        "leg": 10,
+        "neck": 9,
+        "neck_tilt": 55,
+        "head_r": 3.6,
+        "snout": 5,
+        "tail": 18,
+        "wing": 22
+      },
+      "horn_color": "#c8c0a0",
+      "eye_color": "#e0a020",
+      "skin_kind": "leather"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

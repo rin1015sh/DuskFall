@@ -74,6 +74,26 @@
     }
   ],
   "art": {
-    "image": "res://assets/actors/monsters/silvermane_wolf.webp"
+    "image": "res://assets/actors/monsters/silvermane_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#8a7a62",
+      "skin2": "#c8b89a",
+      "hair": "#5a4a3a",
+      "extras": [
+        "ears_pointed"
+      ],
+      "shape": {
+        "len": 20,
+        "girth": 4.5,
+        "leg": 12,
+        "head_r": 4.3,
+        "snout": 4.5,
+        "tail": 11,
+        "tail_tilt": -120
+      },
+      "skin_kind": "fur",
+      "eye_color": "#d8b030"
+    }
   }
 }

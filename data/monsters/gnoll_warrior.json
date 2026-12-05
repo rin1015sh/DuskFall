@@ -87,7 +87,9 @@
       "tunic": "#4a3c2a",
       "armor": "hide_armor",
       "weapon": "spear",
-      "ranged": "longbow"
+      "ranged": "longbow",
+      "snout_len": 1.8,
+      "hunch": 8
     }
   },
   "source": "SRD 5.2.1",

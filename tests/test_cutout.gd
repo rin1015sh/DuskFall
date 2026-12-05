@@ -5,6 +5,7 @@ const Builder := preload("res://scripts/rules/character_builder.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Rig := preload("res://scenes/battle/cutout_rig.gd")
 const Doll := preload("res://scenes/battle/doll_rig.gd")
+const Beast := preload("res://scenes/battle/beast_rig.gd")
 
 
 func _pc(cls: String, species: String = "") -> Node:
@@ -77,14 +78,25 @@ func test_monster_doll_look() -> void:
 		for k: String in ["weapon", "ranged", "offhand", "armor", "cloak"]:
 			if str(d.get(k, "")) != "":
 				assert_false(Cutout.item_look(str(d[k])).is_empty(), "%s %s %s 모양" % [e["id"], k, d[k]])
-		var rig: Node = Doll.new()
-		tree.root.add_child(rig)
-		own(rig)
 		var fake := make_creature({"team": "enemy"})
 		fake.set_meta("monster", e)
 		fake.set_meta("art", e["art"])
-		rig.apply_look(Cutout.look(fake))
+		var lk2 := Cutout.look(fake)
+		var rig: Node = (Beast if Cutout.is_beast(lk2) else Doll).new()
+		tree.root.add_child(rig)
+		own(rig)
+		rig.apply_look(lk2)
 		assert_true(rig.get_child_count() > 0, "%s 인형을 만든다" % e["id"])
+		for an: String in ["walk", "attack_slash", "attack_ranged", "cast", "hit", "dodge", "down", "rise"]:
+			rig.play(an)
+			rig.pose(rig.anim, 0.3)  # 모든 동작이 오류 없이 자세를 잡는다
+		assert_true(rig.height_px() > 4.0, "%s 키" % e["id"])
+
+
+## 모든 몬스터가 인형 모습을 가진다(2026-12-05 — 짐승·용·정령은 beast_rig 몸, 사람형은 doll_rig)
+func test_every_monster_has_doll() -> void:
+	for e: Dictionary in RulesDB.entries("monster"):
+		assert_true(e.get("art", {}).get("doll") is Dictionary, "%s art.doll" % e["id"])
 
 
 func test_rig_builds_bones_parts_facing_and_animation() -> void:

@@ -88,7 +88,7 @@
       "skin": "#8a6a42",
       "hair": "#5a3e22",
       "extras": [
-        "ears_pointed"
+        "ears_big"
       ],
       "body_mul": {
         "shoulder": 1.15,
@@ -97,7 +97,8 @@
       },
       "tunic": "#4a3a28",
       "armor": "hide_armor",
-      "weapon": "light_hammer"
+      "weapon": "light_hammer",
+      "hunch": 6
     }
   },
   "source": "SRD 5.2.1",

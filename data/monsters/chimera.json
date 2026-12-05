@@ -132,7 +132,33 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/chimera_wolf.webp"
+    "image": "res://assets/actors/monsters/chimera_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#b08a4a",
+      "skin2": "#d8b880",
+      "hair": "#6a4a22",
+      "extras": [
+        "mane",
+        "horns",
+        "wings",
+        "tail_tuft",
+        "fangs"
+      ],
+      "shape": {
+        "len": 22,
+        "girth": 5.2,
+        "leg": 12,
+        "head_r": 4.5,
+        "snout": 2.6,
+        "tail": 13,
+        "wing": 22
+      },
+      "skin_kind": "fur",
+      "eye_color": "#e04020",
+      "wing_color": "#6a4a32",
+      "horn_color": "#d8cbb0"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

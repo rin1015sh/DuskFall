@@ -93,7 +93,33 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/deathfiend.webp"
+    "image": "res://assets/actors/monsters/deathfiend.webp",
+    "doll": {
+      "skin": "#6a2a22",
+      "hair": "#00000000",
+      "extras": [
+        "horns_big",
+        "wings",
+        "tail"
+      ],
+      "bare": true,
+      "wing_color": "#3a1a18",
+      "wing_span": 26,
+      "tail_k": 1.5,
+      "horn_color": "#2a2020",
+      "body_mul": {
+        "shoulder": 1.25,
+        "arm": 1.1,
+        "arm_r": 1.35,
+        "leg_r": 1.25,
+        "head_r": 0.85
+      },
+      "eye_color": "#ffb030",
+      "eye_doll": {
+        "white": false
+      },
+      "weapon": "longsword"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

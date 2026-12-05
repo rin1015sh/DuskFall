@@ -89,7 +89,34 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/kirdui.webp"
+    "image": "res://assets/actors/monsters/kirdui.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#3a5a8a",
+      "skin2": "#a8b8c0",
+      "hair": "#3a5a8a",
+      "extras": [
+        "wings",
+        "horns",
+        "spines",
+        "fangs"
+      ],
+      "shape": {
+        "len": 22,
+        "girth": 5.5,
+        "leg": 10,
+        "neck": 11,
+        "neck_tilt": 45,
+        "head_r": 4.2,
+        "snout": 5.5,
+        "tail": 20,
+        "tail_tilt": -105,
+        "wing": 24
+      },
+      "horn_color": "#d8d4c0",
+      "eye_color": "#ffe060",
+      "skin_kind": "leather"
+    }
   },
   "source": "SRD 5.2.1",
   "ai": {

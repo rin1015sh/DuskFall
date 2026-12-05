@@ -61,7 +61,27 @@
   "sight_cone_tiles": 8,
   "source": "SRD 5.2.1",
   "art": {
-    "image": "res://assets/actors/monsters/blade_wolf.webp"
+    "image": "res://assets/actors/monsters/blade_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#2e2c32",
+      "skin2": "#46424a",
+      "hair": "#1e1c22",
+      "extras": [
+        "ears_round"
+      ],
+      "shape": {
+        "len": 22,
+        "girth": 4.2,
+        "leg": 11,
+        "head_r": 3.9,
+        "snout": 2.2,
+        "tail": 16,
+        "tail_tilt": -100
+      },
+      "skin_kind": "fur",
+      "eye_color": "#c8c040"
+    }
   },
   "ai": {
     "style": "melee",

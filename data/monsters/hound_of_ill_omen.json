@@ -60,7 +60,29 @@
   "weight_kg": 120,
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/blood_blade_wolf.webp"
+    "image": "res://assets/actors/monsters/blood_blade_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#26242a",
+      "skin2": "#3a3640",
+      "hair": "#141218",
+      "extras": [
+        "ears_pointed",
+        "mane",
+        "fangs"
+      ],
+      "shape": {
+        "len": 20,
+        "girth": 5,
+        "leg": 12,
+        "head_r": 4.3,
+        "snout": 4.5,
+        "tail": 11,
+        "tail_tilt": -120
+      },
+      "skin_kind": "fur",
+      "eye_color": "#e05030"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

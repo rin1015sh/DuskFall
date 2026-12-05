@@ -61,7 +61,31 @@
   "sight_cone_tiles": 8,
   "source": "original",
   "art": {
-    "image": "res://assets/actors/monsters/spine_boar.webp"
+    "image": "res://assets/actors/monsters/spine_boar.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#4a3a2e",
+      "skin2": "#6a5848",
+      "hair": "#2e241c",
+      "extras": [
+        "horns_side",
+        "hooves",
+        "hump",
+        "tail_tuft"
+      ],
+      "shape": {
+        "len": 24,
+        "girth": 6.5,
+        "leg": 13,
+        "head_r": 4.8,
+        "snout": 3.5,
+        "tail": 9,
+        "neck": 4,
+        "neck_tilt": 25
+      },
+      "skin_kind": "fur",
+      "horn_color": "#d8cbb0"
+    }
   },
   "ai": {
     "style": "melee",

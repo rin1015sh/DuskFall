@@ -71,7 +71,31 @@
   "sight_cone_tiles": 8,
   "source": "original",
   "art": {
-    "image": "res://assets/actors/monsters/chimera_wolf.webp"
+    "image": "res://assets/actors/monsters/chimera_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "front_legs": "arms",
+      "skin": "#6a7a4a",
+      "skin2": "#a8b080",
+      "hair": "#8a3a2a",
+      "extras": [
+        "spines"
+      ],
+      "shape": {
+        "len": 18,
+        "girth": 5,
+        "leg": 13,
+        "neck": 7,
+        "neck_tilt": 40,
+        "head_r": 4,
+        "snout": 5,
+        "tail": 18,
+        "tail_tilt": -100
+      },
+      "horn_color": "#a84a32",
+      "eye_color": "#e0b020",
+      "skin_kind": "leather"
+    }
   },
   "ai": {
     "style": "melee",

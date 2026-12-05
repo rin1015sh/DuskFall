@@ -100,12 +100,16 @@
       "hair": "#00000000",
       "tunic": "#3a3430",
       "body_mul": {
-        "arm": 1.1
+        "arm": 1.15,
+        "arm_r": 0.8,
+        "leg_r": 0.8,
+        "waist": 0.85
       },
       "eye_color": "#e0d040",
       "eye_doll": {
         "white": false
-      }
+      },
+      "hunch": 22
     }
   },
   "source": "SRD 5.2.1",

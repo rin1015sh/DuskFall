@@ -94,7 +94,14 @@
       "armor": "hide_armor",
       "helmet": "#7a8088",
       "weapon": "greataxe",
-      "ranged": "longbow"
+      "ranged": "longbow",
+      "body_mul": {
+        "head_r": 0.85,
+        "shoulder": 1.2,
+        "waist": 1.1,
+        "arm_r": 1.2,
+        "leg_r": 1.15
+      }
     }
   },
   "source": "SRD 5.2.1",

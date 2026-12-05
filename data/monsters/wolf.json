@@ -61,7 +61,27 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/frost_wolf.webp"
+    "image": "res://assets/actors/monsters/frost_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#7a7a78",
+      "skin2": "#b8b0a0",
+      "hair": "#4a4a4a",
+      "extras": [
+        "ears_pointed"
+      ],
+      "shape": {
+        "len": 20,
+        "girth": 4.5,
+        "leg": 12,
+        "head_r": 4.3,
+        "snout": 4.5,
+        "tail": 11,
+        "tail_tilt": -120
+      },
+      "skin_kind": "fur",
+      "eye_color": "#d8b030"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

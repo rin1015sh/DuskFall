@@ -61,7 +61,14 @@
   "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/king_slime.webp"
+    "image": "res://assets/actors/monsters/king_slime.webp",
+    "doll": {
+      "body": "vortex",
+      "skin": "#3a7a9a",
+      "skin2": "#7ab8c8",
+      "hair": "#7ab8c8",
+      "eye_color": "#e8f8ff"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

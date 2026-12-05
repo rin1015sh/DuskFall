@@ -54,7 +54,32 @@
   "weight_note_ko": "SRD에 무게가 없어 큰 말 크기로 추정.",
   "sight_cone_tiles": 8,
   "art": {
-    "image": "res://assets/actors/monsters/frost_wolf.webp"
+    "image": "res://assets/actors/monsters/frost_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#3a3c48",
+      "skin2": "#5a5c6a",
+      "hair": "#22222c",
+      "extras": [
+        "hooves",
+        "mane",
+        "ears_pointed"
+      ],
+      "shape": {
+        "len": 24,
+        "girth": 5.5,
+        "leg": 16,
+        "neck": 10,
+        "neck_tilt": 55,
+        "head_r": 4,
+        "snout": 5,
+        "tail": 12,
+        "tail_tilt": -140
+      },
+      "skin_kind": "fur",
+      "eye_color": "#8ad0ff",
+      "horn_color": "#2a2a30"
+    }
   },
   "source": "SRD 5.2.1",
   "senses": {

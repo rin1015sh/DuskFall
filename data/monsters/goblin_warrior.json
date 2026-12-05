@@ -93,10 +93,10 @@
       "skin": "#7a8a4a",
       "hair": "#00000000",
       "extras": [
-        "ears_pointed"
+        "ears_big"
       ],
       "body_mul": {
-        "head_r": 1.15
+        "head_r": 1.22
       },
       "eye_color": "#d8b030",
       "tunic": "#4e4a30",

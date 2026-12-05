@@ -126,7 +126,12 @@
       ],
       "tunic": "#2e4a5a",
       "armor": "breastplate",
-      "weapon": "greatsword"
+      "weapon": "greatsword",
+      "body_mul": {
+        "head_r": 0.85,
+        "shoulder": 1.15,
+        "leg": 1.08
+      }
     }
   },
   "source": "SRD 5.2.1",

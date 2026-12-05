@@ -54,7 +54,27 @@
   "sight_cone_tiles": 8,
   "source": "SRD 5.2.1",
   "art": {
-    "image": "res://assets/actors/monsters/canyon_bat.webp"
+    "image": "res://assets/actors/monsters/canyon_bat.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#9a7a5a",
+      "skin2": "#d0b898",
+      "hair": "#6a5038",
+      "extras": [
+        "ears_pointed"
+      ],
+      "shape": {
+        "len": 14,
+        "girth": 3.2,
+        "leg": 8,
+        "head_r": 3.4,
+        "snout": 1.4,
+        "tail": 12,
+        "tail_tilt": -60,
+        "neck": 4
+      },
+      "skin_kind": "fur"
+    }
   },
   "ai": {
     "style": "melee",

@@ -62,7 +62,9 @@
       "eye_color": "#d8d8b0",
       "eye_doll": {
         "white": false
-      }
+      },
+      "hunch": 15,
+      "arms_forward": true
     }
   },
   "source": "SRD 5.2.1",
