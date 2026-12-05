@@ -28,6 +28,51 @@
         {"id": "tower", "when": {"zone_cleared": "tower"}, "text": {"ko": "감시탑 고원의 산적 두목을 처리했다.", "en": "Dealt with the bandit captain on the tower plateau."}, "completes": true}
       ],
       "source": "original"
+    },
+    {
+      "id": "ashbrook_beasts",
+      "name": {"ko": "잿개울 골짜기의 짐승들", "en": "Beasts of Ashbrook Vale"},
+      "desc": {"ko": "불탄 농가에 늑대가 들끓고, 숲 한쪽은 거미줄로 덮였다. 골짜기를 지나는 사람들이 위험하다.", "en": "Wolves prowl the burned farm and webs cover part of the woods. Anyone crossing the vale is in danger."},
+      "start": [{"map": "ashbrook_vale"}],
+      "steps": [
+        {"id": "farm", "when": {"zone_cleared": "farm"}, "text": {"ko": "불탄 농가의 늑대를 쫓아냈다.", "en": "Drove the wolves from the burned farm."}},
+        {"id": "grove", "when": {"zone_cleared": "grove"}, "text": {"ko": "거미 숲의 큰 거미를 처치했다.", "en": "Killed the giant spiders in the web grove."}},
+        {"id": "done", "when": {"all": [{"zone_cleared": "farm"}, {"zone_cleared": "grove"}]}, "text": {"ko": "골짜기 길이 한결 안전해졌다.", "en": "The vale road is much safer now."}, "completes": true}
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ashbrook_hollow",
+      "name": {"ko": "움푹 땅의 고블린", "en": "Goblins in the Hollow"},
+      "desc": {"ko": "서쪽 바위 능선 아래 움푹 땅에 고블린 무리가 진을 쳤다. 능선 위에 망꾼이 있다.", "en": "A goblin band has camped in the hollow below the western ridge, with a lookout on the ridge."},
+      "start": [{"map": "ashbrook_vale"}],
+      "steps": [
+        {"id": "cleared", "when": {"zone_cleared": "hollow"}, "text": {"ko": "움푹 땅의 고블린 두목과 무리를 처리했다.", "en": "Dealt with the goblin boss and the band in the hollow."}, "completes": true}
+      ],
+      "source": "original"
+    },
+    {
+      "id": "brien_shrine",
+      "name": {"ko": "길가 사당의 순례자", "en": "Pilgrims of the Roadside Shrine"},
+      "desc": {"ko": "브리엔은 순례자를 덮치는 동굴 고블린을 막으려고 혼자 나섰다가 팔을 다쳐 돌아왔다.", "en": "Brien went alone to stop the cave goblins ambushing pilgrims, and came back with an injured arm."},
+      "start": [{"tag": "brien_guilt"}],
+      "steps": [
+        {"id": "guilt", "when": {"tag": "brien_guilt"}, "text": {"ko": "브리엔이 다친 팔을 감춘다 — 혼자 갔던 일을 마음에 두고 있다.", "en": "Brien hides an injured arm — going alone still weighs on the shrine keeper."}},
+        {"id": "cave", "when": {"zone_cleared": "cave"}, "text": {"ko": "순례자를 덮치던 동굴 고블린을 몰아냈다. 사당 길이 다시 열렸다.", "en": "Drove out the cave goblins that ambushed pilgrims. The shrine road is open again."}, "completes": true}
+      ],
+      "source": "original"
+    },
+    {
+      "id": "watch_inscription",
+      "name": {"ko": "감시탑의 옛 글", "en": "The Old Watch Inscription"},
+      "desc": {"ko": "초소의 옛 경고문을 옮겨 적는 학자는 동굴 안에 더 오래된 글이 있다고 한다.", "en": "The scholar copying the watch's old warnings says an older inscription lies in the cave."},
+      "start": [{"tag": "watch_history"}],
+      "steps": [
+        {"id": "history", "when": {"tag": "watch_history"}, "text": {"ko": "이 초소는 절벽 길의 약탈자를 막으려고 세운 곳이다.", "en": "This watch was built against raiders on the cliff road."}},
+        {"id": "cliff", "when": {"zone_cleared": "cliff"}, "text": {"ko": "절벽 길을 확보했다.", "en": "Secured the cliff road."}},
+        {"id": "cave", "when": {"zone_cleared": "cave"}, "text": {"ko": "동굴이 열렸다 — 이제 옛 글을 읽으러 갈 수 있다.", "en": "The cave is open — now the old inscription can be read."}, "completes": true}
+      ],
+      "source": "original"
     }
   ]
 }

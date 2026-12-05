@@ -12,7 +12,8 @@
         "tag": {"type": "string"},
         "zone_cleared": {"type": "string"},
         "goal": {"type": "string"},
-        "map": {"type": "string"}
+        "map": {"type": "string"},
+        "all": {"type": "array", "items": {"$ref": "#/$defs/cond"}, "minItems": 1}
       }
     },
     "text": {

@@ -74,6 +74,11 @@ static func marker_cell(world: Dictionary, m: Dictionary) -> Variant:
 # ---------- 일지 ----------
 
 static func cond_met(world: Dictionary, cond: Dictionary) -> bool:
+	if cond.has("all"):
+		for c2: Dictionary in cond["all"]:
+			if not cond_met(world, c2):
+				return false
+		return true  # 모두(농가와 거미 숲을 다 정리 등)
 	if cond.has("flag"):
 		return world.get("flags", {}).has(str(cond["flag"]))
 	if cond.has("tag"):

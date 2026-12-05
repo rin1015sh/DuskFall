@@ -76,3 +76,28 @@ func test_markers_saved() -> void:
 	var w2 := _fallen_watch()
 	assert_true(SaveGame.restore(w2, snap))
 	assert_eq(w2["markers"].size(), 1, "불러와도 표시")
+
+
+func test_all_condition_and_companion_quests() -> void:
+	var w := {"map_id": "ashbrook_vale"}
+	assert_false(Quests.cond_met(w, {"all": [{"zone_cleared": "farm"}, {"zone_cleared": "grove"}]}))
+	w["zones_cleared"] = {"farm": true}
+	assert_false(Quests.cond_met(w, {"all": [{"zone_cleared": "farm"}, {"zone_cleared": "grove"}]}), "하나만으로는 아님")
+	w["quest_zones"] = {"grove": true}
+	assert_true(Quests.cond_met(w, {"all": [{"zone_cleared": "farm"}, {"zone_cleared": "grove"}]}), "둘 다")
+	var beasts: Array = Quests.journal(w).filter(func(q: Dictionary) -> bool: return q["id"] == "ashbrook_beasts")
+	assert_eq(beasts.size(), 1)
+	assert_true(beasts[0]["done"], "농가 + 거미 숲 → 끝")
+	assert_eq(beasts[0]["steps"].size(), 3)
+	# 동료 이야기: 대화 판정 태그로 시작
+	var w2 := {"map_id": "fallen_watch"}
+	var ids: Array = Quests.journal(w2).map(func(q: Dictionary) -> String: return q["id"])
+	assert_false("brien_shrine" in ids, "통찰 판정 전에는 없음")
+	w2["dialogue_tags"] = {"brien_guilt": true, "watch_history": true}
+	w2["quest_zones"] = {"cave": true}
+	var j := Quests.journal(w2)
+	ids = j.map(func(q: Dictionary) -> String: return q["id"])
+	assert_true("brien_shrine" in ids and "watch_inscription" in ids)
+	for q: Dictionary in j:
+		if q["id"] in ["brien_shrine", "watch_inscription"]:
+			assert_true(q["done"], q["id"] + " 동굴 정리로 끝")
