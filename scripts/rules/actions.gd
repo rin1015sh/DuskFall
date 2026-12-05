@@ -450,9 +450,10 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	var t: Node = grid.creature_at(cell)
 	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.begins_with("wa_") or key.begins_with("throw_weapon:"))
 	if key.begins_with("spell:"):
-		var sp := RulesDB.get_entry("spell", key.trim_prefix("spell:"))
-		hostile = sp.get("effects", {}).has("check") and grid.creatures().any(func(o: Node) -> bool:
-			return c.is_hostile_to(o) and grid.cell_of(o) == cell)
+		var hit_foe: Node = spell_hostile_target(world, c, RulesDB.get_entry("spell", key.trim_prefix("spell:")), cell)
+		hostile = hit_foe != null
+		if hostile and (t == null or not c.is_hostile_to(t)):
+			t = hit_foe  # 적 옆 빈칸에 쏜 범위 주문: 범위에 든 적이 전투 시작 상대
 	# 탐험 중 숨은 채 하는 적대 행동: 알아채지 못한 적에게는 숨은 상태의 공격(유리 — 5단계 은신 공격)
 	if explore and hostile and c.sneaking and t != null and t.awareness.get(c, {}).get("state", "") != "alerted":
 		c.apply_condition("invisible", -1, "hide", {"stealth_total": int(c.get_meta("stealth_total", 10))})
@@ -461,6 +462,26 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	if explore and hostile and world.get("explore") != null and t != null:
 		world["explore"].hostile_action(c, t)
 	return r
+
+
+## 적대 주문(탐험 → 전투 시작): 판정·피해·상태를 거는 주문이 적(범위 안 또는 대상)에게 닿는다(2026-12-05 —
+## 전에는 조준 칸에 적이 선 판정 주문만 셌다: 적 옆 빈칸 화염구·마법 화살로는 전투가 시작되지 않았다).
+static func spell_hostile_target(world: Dictionary, c: Node, sp: Dictionary, cell: Vector2i) -> Node:
+	if sp.is_empty():
+		return null
+	var eff: Dictionary = sp.get("effects", {})
+	var harmful: bool = eff.has("check")
+	for k: String in ["apply", "hit", "fail"]:
+		for e: Dictionary in eff.get(k, []):
+			harmful = harmful or str(e.get("type", "")) in ["damage", "apply_condition"]
+	if not harmful:
+		return null
+	var S: Variant = load("res://scripts/rules/spellcasting.gd")
+	var cells: Array = S.area_cells(world, c, sp, cell) if sp.get("area") != null else [cell]
+	for o: Node in S.targets_for(world, c, sp, cell, cells, {}, int(sp.get("level", 0))):
+		if o != c and c.is_hostile_to(o):
+			return o
+	return null
 
 
 static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Node) -> Dictionary:
