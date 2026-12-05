@@ -1,0 +1,58 @@
+{
+  "$comment": "quest 파일 스키마(퀘스트 일지 — 세계 플래그·구역 정리·목표로 단계가 켜진다. scripts/rules/quests.gd).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "quests"],
+  "$defs": {
+    "cond": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flag": {"type": "string"},
+        "tag": {"type": "string"},
+        "zone_cleared": {"type": "string"},
+        "goal": {"type": "string"},
+        "map": {"type": "string"}
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ko", "en"],
+      "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}
+    }
+  },
+  "properties": {
+    "schema": {"const": "quest_v1"},
+    "note_ko": {"type": "string"},
+    "quests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "start", "steps", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"$ref": "#/$defs/text"},
+          "desc": {"$ref": "#/$defs/text"},
+          "start": {"type": "array", "items": {"$ref": "#/$defs/cond"}},
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "when", "text"],
+              "properties": {
+                "id": {"type": "string"},
+                "when": {"$ref": "#/$defs/cond"},
+                "text": {"$ref": "#/$defs/text"},
+                "completes": {"type": "boolean"}
+              }
+            }
+          },
+          "source": {"enum": ["SRD 5.2.1", "original"]}
+        }
+      }
+    }
+  }
+}

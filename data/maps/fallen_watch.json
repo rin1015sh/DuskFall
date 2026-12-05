@@ -295,6 +295,10 @@
     }
   ],
   "area_level": 1,
+  "flag_effects": [
+    {"flag": "knows_cave_chest", "effects": [{"type": "mark", "object": "cave_chest", "text": {"ko": "식량 상자(열쇠 없음)", "en": "Food chest (no key)"}}]},
+    {"flag": "knows_cave_ledge", "effects": [{"type": "mark", "spawn": "cave_gob_a", "text": {"ko": "바위 턱의 숨은 고블린", "en": "Goblin hidden on the ledge"}}]}
+  ],
   "zone_rewards": [
     {
       "zone": "cave",

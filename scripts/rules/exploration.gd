@@ -499,6 +499,9 @@ func check_zone_rewards() -> void:
 				hostile = true
 		if any and not hostile:
 			world["zones_cleared"][z] = true
+			if not world.has("quest_zones"):
+				world["quest_zones"] = {}
+			world["quest_zones"][z] = true  # 맵을 옮겨도 남는 기록(퀘스트 일지)
 			var P: Variant = load("res://scripts/rules/progression.gd")
 			P.award_defeated(world, grid.creatures())
 			var xp: int = P.Levels.quest_step_xp(str(rewards[z]), int(world.get("area_level", 1)))

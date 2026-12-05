@@ -155,6 +155,7 @@ func _apply(effects: Array) -> void:
 				if not world.has("flags"):
 					world["flags"] = {}
 				world["flags"][e["flag"]] = true
+				load("res://scripts/rules/quests.gd").apply_flags(world)  # 맵 flag_effects(표시·자물쇠 — B17)
 			"give_item":
 				Interact.give(world, e["item"], int(e.get("count", 1)), speaker)
 			"gold":

@@ -7,11 +7,14 @@ const SaveGame := preload("res://scripts/rules/save_game.gd")
 
 ## 맵을 넘어 들고 가는 세계 값
 const CARRY := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
-	"goals_done", "xp", "options", "roster", "map_states", "shop_stock", "return_to"]
+	"goals_done", "xp", "options", "roster", "map_states", "shop_stock", "return_to", "visited_maps", "quest_zones"]
 
 
 ## 떠나기: 지금 맵 상태를 map_states에 넣고 들고 갈 값을 돌려준다.
 static func leave(world: Dictionary) -> Dictionary:
+	if not world.has("visited_maps"):
+		world["visited_maps"] = {}
+	world["visited_maps"][str(world.get("map_id", ""))] = true  # 퀘스트 일지(맵 조건)
 	var carry := {}
 	for k: String in CARRY:
 		if world.has(k):
@@ -38,6 +41,7 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 	for k: String in carry:
 		w[k] = carry[k]
 	w["map_id"] = map_id
+	load("res://scripts/rules/quests.gd").apply_flags(w)  # 세계 플래그 → 이 맵의 flag_effects
 	var at := Vector2i(-1, -1)
 	if spawn == "return" and carry.get("return_to", {}).get("map", "") == map_id:
 		at = Vector2i(int(carry["return_to"]["cell"][0]), int(carry["return_to"]["cell"][1]))

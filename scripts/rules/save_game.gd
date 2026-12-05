@@ -8,7 +8,7 @@ const VERSION := 1
 const SAVE_DIR := "user://saves"
 ## 세계에서 그대로 저장하는 값
 const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
-	"goals_done", "xp", "options", "map_id", "traps", "examines", "zones_cleared", "discovered"]
+	"goals_done", "xp", "options", "map_id", "traps", "examines", "zones_cleared", "discovered", "markers", "visited_maps", "quest_zones"]
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",
 	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment"]
 ## 생물 메타 중 저장하는 것(대화를 이미 했는지, 경험치를 이미 줬는지, 레벨 업 명세)
@@ -165,6 +165,7 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 		var r: Dictionary = Sp.cast(world, caster, sp["spell"], Vector2i(int(sp["aim"][0]), int(sp["aim"][1])), {"free": true, "slot": int(sp["slot"])})
 		if r.get("ok", false) and int(sp["conc"]) > 0 and not caster.concentration.is_empty():
 			caster.concentration["turns_left"] = int(sp["conc"])
+	load("res://scripts/rules/quests.gd").apply_flags(world)  # 불러온 플래그 → 맵 flag_effects(B17)
 	if snap.has("dice_state"):
 		Dice.set_state(int(snap["dice_state"]))
 	return true

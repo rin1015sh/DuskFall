@@ -1,0 +1,108 @@
+extends RefCounted
+## 세계 플래그 읽기·퀘스트 일지(2026-12-05, B17 기반 — 7단계 세계 반응).
+## 1) 맵 flag_effects: 대화가 켠 세계 플래그(world.flags)에 맞춰 맵에 일을 한다 — mark(미니맵 표시), unlock(자물쇠 풀기).
+##    apply_flags(world)는 몇 번 불러도 같다(표시는 키로 덮어씀, 자물쇠는 푼 채). 대화 set_flag 뒤·맵을 만든 뒤·불러온 뒤 부른다.
+## 2) 일지: data/content/quests.json — 저장 상태 없이 세계 상태(플래그·대화 태그·구역 정리·배경 목표·맵)에서 그때그때 만든다.
+## 코드에는 퀘스트·플래그 이름을 적지 않는다(데이터가 정한다).
+
+
+## 맵 flag_effects를 켜진 플래그만큼 적용한다. 새로 적용한 효과 수.
+static func apply_flags(world: Dictionary) -> int:
+	var flags: Dictionary = world.get("flags", {})
+	if not world.has("markers"):
+		world["markers"] = {}
+	var n := 0
+	for fe: Dictionary in world.get("flag_effects", []):
+		if not flags.has(str(fe.get("flag", ""))):
+			continue
+		for e: Dictionary in fe.get("effects", []):
+			if _apply(world, str(fe["flag"]), e):
+				n += 1
+	return n
+
+
+static func _apply(world: Dictionary, flag: String, e: Dictionary) -> bool:
+	match str(e.get("type", "")):
+		"mark":
+			var key := "%s:%s" % [flag, str(e.get("object", e.get("spawn", str(e.get("cell", "")))))]
+			if world["markers"].has(key):
+				return false
+			var m := {"text": e.get("text", {"ko": "", "en": ""})}
+			if e.has("spawn"):
+				m["spawn"] = str(e["spawn"])
+			elif e.has("object"):
+				var cell: Variant = object_cell(world, str(e["object"]))
+				if cell == null:
+					return false
+				m["cell"] = [cell.x, cell.y]
+			elif e.has("cell"):
+				m["cell"] = e["cell"]
+			world["markers"][key] = m
+			return true
+		"unlock":
+			var cell2: Variant = object_cell(world, str(e.get("object", "")))
+			if cell2 == null:
+				return false
+			var obj: Dictionary = world["grid"].objects.get(cell2, {})
+			if obj.get("lock", {}).get("locked", false):
+				obj["lock"]["locked"] = false
+				return true
+	return false
+
+
+## 물체 ID가 놓인 칸(없으면 null)
+static func object_cell(world: Dictionary, id: String) -> Variant:
+	var objs: Dictionary = world["grid"].objects
+	for cell: Vector2i in objs:
+		if str(objs[cell].get("id", "")) == id:
+			return cell
+	return null
+
+
+## 표시 하나의 지금 칸(생물 표시는 그 생물을 따라간다 — 죽었거나 없으면 null)
+static func marker_cell(world: Dictionary, m: Dictionary) -> Variant:
+	if m.has("spawn"):
+		for c: Node in world["grid"].creatures():
+			if str(c.name) == str(m["spawn"]) and not c.dead:
+				return world["grid"].cell_of(c)
+		return null
+	if m.has("cell"):
+		return Vector2i(int(m["cell"][0]), int(m["cell"][1]))
+	return null
+
+
+# ---------- 일지 ----------
+
+static func cond_met(world: Dictionary, cond: Dictionary) -> bool:
+	if cond.has("flag"):
+		return world.get("flags", {}).has(str(cond["flag"]))
+	if cond.has("tag"):
+		return world.get("dialogue_tags", {}).has(str(cond["tag"]))
+	if cond.has("zone_cleared"):
+		var z := str(cond["zone_cleared"])
+		return world.get("zones_cleared", {}).has(z) or world.get("quest_zones", {}).has(z)
+	if cond.has("goal"):
+		return world.get("goals_done", {}).has(str(cond["goal"]))
+	if cond.has("map"):
+		return str(world.get("map_id", "")) == str(cond["map"]) or world.get("visited_maps", {}).has(str(cond["map"]))
+	return false
+
+
+## 일지: [{id, name, desc, done, steps: [{id, text}]}] — 시작된 것만, 진행 중 먼저.
+static func journal(world: Dictionary) -> Array:
+	var out: Array = []
+	for q: Dictionary in RulesDB.entries("quest"):
+		var started := false
+		for cond: Dictionary in q.get("start", []):
+			started = started or cond_met(world, cond)
+		if not started:
+			continue
+		var steps: Array = []
+		var done := false
+		for st: Dictionary in q.get("steps", []):
+			if cond_met(world, st["when"]):
+				steps.append({"id": st["id"], "text": st["text"]})
+				done = done or bool(st.get("completes", false))
+		out.append({"id": q["id"], "name": q["name"], "desc": q.get("desc", {"ko": "", "en": ""}), "done": done, "steps": steps})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (not a["done"]) and b["done"])
+	return out

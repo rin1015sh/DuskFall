@@ -687,6 +687,33 @@
         }
       }
     },
+    "flag_effects": {
+      "$comment": "세계 플래그가 켜지면 하는 일(2026-12-05, B17 — scripts/rules/quests.gd): mark = 미니맵 표시(object/spawn/cell + text), unlock = 물체 자물쇠 풀기",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["flag", "effects"],
+        "additionalProperties": false,
+        "properties": {
+          "flag": {"type": "string"},
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "additionalProperties": false,
+              "properties": {
+                "type": {"enum": ["mark", "unlock"]},
+                "object": {"type": "string"},
+                "spawn": {"type": "string"},
+                "cell": {"type": "array", "items": {"type": "integer"}},
+                "text": {"type": "object", "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}, "required": ["ko", "en"], "additionalProperties": false}
+              }
+            }
+          }
+        }
+      }
+    },
     "zone_rewards": {
       "type": "array",
       "items": {

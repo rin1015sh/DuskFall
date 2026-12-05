@@ -44,6 +44,7 @@ const CharacterSheet := preload("res://scenes/ui/character_sheet.gd")
 const SpellbookWindow := preload("res://scenes/ui/spellbook_window.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 const Minimap := preload("res://scenes/ui/minimap.gd")
+const JournalWindow := preload("res://scenes/ui/journal_window.gd")
 const Vfx := preload("res://scenes/battle/vfx.gd")
 ## 상태 → 아이콘(assets/statuses). 없으면 이로운 것 buff, 해로운 것 debuff.
 const CONDITION_ICON := {"blinded": "blind", "charmed": "charm", "frightened": "fear", "paralyzed": "paralysis",
@@ -135,6 +136,7 @@ var dlg_use_insp: CheckBox
 var hotbar: Control
 var sheet: Control
 var spellbook: Control
+var journal: Control  # 퀘스트 일지(J)
 var minimap: Control
 var vfx: Node2D
 
@@ -522,6 +524,15 @@ func _ready() -> void:
 		if str(args["sheet"]) == "party":
 			sheet.view_mode = "party"  # 캡처용: --sheet=party
 		sheet.show_for(world, selected)
+	if args.has("flags"):
+		# 캡처·시험용: --flags=플래그,플래그 세계 플래그를 켜고 맵 flag_effects 적용, --journal=1 일지 창
+		if not world.has("flags"):
+			world["flags"] = {}
+		for fl: String in str(args["flags"]).split(","):
+			world["flags"][fl] = true
+		load("res://scripts/rules/quests.gd").apply_flags(world)
+	if args.has("journal"):
+		_toggle_journal()
 	if args.has("spellbook"):
 		var bi := int(str(args["spellbook"])) if str(args["spellbook"]).is_valid_int() else 0
 		selected = party[clampi(bi, 0, party.size() - 1)]
@@ -934,6 +945,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_sheet()
 		elif key == KEY_K:
 			_toggle_spellbook()
+		elif key == KEY_J:
+			_toggle_journal()  # 퀘스트 일지(B17)
 		elif key == KEY_L:
 			log_forced = not log_forced
 			_refresh()
@@ -2268,6 +2281,12 @@ func _build_ui() -> void:
 	book_btn.focus_mode = Control.FOCUS_NONE
 	book_btn.pressed.connect(_toggle_spellbook)
 	root.add_child(book_btn)
+	var journal_btn := Button.new()
+	journal_btn.text = UiText.t("journal") + " (J)"
+	journal_btn.position = Vector2(270, 12)
+	journal_btn.focus_mode = Control.FOCUS_NONE
+	journal_btn.pressed.connect(_toggle_journal)
+	root.add_child(journal_btn)
 	minimap = Minimap.new()
 	minimap.anchor_left = 1.0
 	minimap.anchor_right = 1.0
@@ -2569,6 +2588,7 @@ func _refresh() -> void:
 			sorted.add_child(mv)
 			views[m] = mv
 	minimap.party = party
+	minimap.world = world  # 일지 표시(세계 플래그 — B17)
 	minimap.center_creature = selected if selected != null else (party[0] if not party.is_empty() else null)
 	if sheet.visible and selected != null:
 		var who: Node = sheet.creature if sheet.creature != null and is_instance_valid(sheet.creature) and sheet.creature in party else selected
@@ -2705,6 +2725,18 @@ func _toggle_sheet() -> void:
 	elif selected != null:
 		spellbook.visible = false
 		sheet.show_for(world, selected)
+
+
+func _toggle_journal() -> void:
+	if journal == null:
+		journal = JournalWindow.new()
+		ui.get_child(0).add_child(journal)
+	if journal.visible:
+		journal.visible = false
+	else:
+		sheet.visible = false
+		spellbook.visible = false
+		journal.show_for(world)
 
 
 func _toggle_spellbook() -> void:

@@ -4,10 +4,12 @@ extends Control
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const RADIUS_TILES := 13
+const Quests := preload("res://scripts/rules/quests.gd")
 
 var grid: Node
 var center_creature: Node
 var party: Array = []
+var world: Dictionary = {}  # 표시(markers — scripts/rules/quests.gd)
 
 
 func _ready() -> void:
@@ -82,6 +84,19 @@ func _draw() -> void:
 			col = Color(0.85, 0.72, 0.30)
 		draw_circle(c + d * px, maxf(px * 0.6, 2.5), Color(0, 0, 0, 0.7))
 		draw_circle(c + d * px, maxf(px * 0.45, 2.0), col)
+	# 일지 표시(세계 플래그 — 상자·숨은 적 등): 금빛 마름모, 둘레 밖이면 테두리에 붙여 방향만
+	for m: Dictionary in world.get("markers", {}).values():
+		var mc: Variant = Quests.marker_cell(world, m)
+		if mc == null:
+			continue
+		var md := Vector2(mc - cc)
+		if md.length() > RADIUS_TILES - 0.5:
+			md = md.normalized() * (RADIUS_TILES - 0.5)
+		var p := c + md * px
+		var k := maxf(px * 0.9, 4.0)
+		var pts := PackedVector2Array([p + Vector2(0, -k), p + Vector2(k, 0), p + Vector2(0, k), p + Vector2(-k, 0)])
+		draw_colored_polygon(pts, Color(0, 0, 0, 0.7))
+		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -k + 1.5), p + Vector2(k - 1.5, 0), p + Vector2(0, k - 1.5), p + Vector2(-k + 1.5, 0)]), S.GOLD)
 	_ring(c, r)
 
 

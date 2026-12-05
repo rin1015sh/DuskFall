@@ -1,0 +1,33 @@
+{
+  "schema": "quest_v1",
+  "note_ko": "퀘스트 일지(2026-12-05, B17 기반). 저장 상태 없이 세계 플래그(대화 set_flag)·대화 태그·구역 정리·배경 목표에서 일지를 만든다(scripts/rules/quests.gd). start 중 하나가 맞으면 일지에 오르고, 단계 when이 맞으면 그 줄이 보인다. completes 단계가 맞으면 끝.",
+  "quests": [
+    {
+      "id": "fallen_watch_goblins",
+      "name": {"ko": "무너진 감시탑의 고블린", "en": "Goblins of the Fallen Watch"},
+      "desc": {"ko": "감시탑 아래 동굴과 공터에 고블린이 자리를 잡았다.", "en": "Goblins have settled in the cave and clearing below the watchtower."},
+      "start": [{"map": "fallen_watch"}, {"flag": "goblin_toll_passed"}, {"flag": "knows_cave_chest"}, {"flag": "knows_cave_ledge"}],
+      "steps": [
+        {"id": "toll", "when": {"flag": "goblin_toll_passed"}, "text": {"ko": "공터의 고블린 두목과 말로 길을 텄다.", "en": "Talked our way past the goblin boss in the clearing."}},
+        {"id": "chest", "when": {"flag": "knows_cave_chest"}, "text": {"ko": "동굴 안 잠긴 상자에 식량이 있다고 한다 — 열쇠는 잃어버렸다.", "en": "There is food in a locked chest in the cave — its key is lost."}},
+        {"id": "ledge", "when": {"flag": "knows_cave_ledge"}, "text": {"ko": "동굴 바위 턱 위 어둠에 고블린이 숨어 있다. 빛을 가져가자.", "en": "Goblins hide on a dark ledge in the cave. Bring light."}},
+        {"id": "clearing", "when": {"zone_cleared": "clearing"}, "text": {"ko": "공터를 정리했다.", "en": "The clearing is safe."}},
+        {"id": "cave", "when": {"zone_cleared": "cave"}, "text": {"ko": "동굴의 고블린을 몰아냈다.", "en": "Drove the goblins out of the cave."}, "completes": true}
+      ],
+      "source": "original"
+    },
+    {
+      "id": "ashbrook_toll",
+      "name": {"ko": "다리 통행소의 산적", "en": "Bandits at the Bridge Toll"},
+      "desc": {"ko": "잿개울 다리를 산적들이 막고 통행세를 걷는다.", "en": "Bandits block the Ashbrook bridge and demand a toll."},
+      "start": [{"map": "ashbrook_vale"}, {"flag": "bandit_toll_passed"}],
+      "steps": [
+        {"id": "passed", "when": {"flag": "bandit_toll_passed"}, "text": {"ko": "통행소를 싸우지 않고 지나갔다.", "en": "Got past the toll without a fight."}},
+        {"id": "bluff", "when": {"flag": "tower_bluff"}, "text": {"ko": "두목이 보냈다고 둘러댔다 — 감시탑의 두목은 속지 않을지도.", "en": "Claimed the captain sent us — the captain at the tower may not be fooled."}},
+        {"id": "toll_cleared", "when": {"zone_cleared": "toll"}, "text": {"ko": "통행소의 산적을 쓰러뜨렸다.", "en": "Defeated the toll bandits."}},
+        {"id": "tower", "when": {"zone_cleared": "tower"}, "text": {"ko": "감시탑 고원의 산적 두목을 처리했다.", "en": "Dealt with the bandit captain on the tower plateau."}, "completes": true}
+      ],
+      "source": "original"
+    }
+  ]
+}
