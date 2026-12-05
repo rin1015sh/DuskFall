@@ -30,9 +30,26 @@ static func describe(world: Dictionary, c: Node, key: String, explore: bool) -> 
 		dice = _dice_line(sp.get("effects", {}))
 	else:
 		meta.append(UiText.t("target_" + str(d.get("target", "self"))))
+	# 자원 회복 표시(2026-12-05, B21): 남은 횟수와 짧은/긴 휴식 회복
+	if c != null:
+		var res_id := str(d.get("resource", ""))
+		if res_id != "" and c.resources.has(res_id):
+			meta.append(recharge_line(c, res_id))
+		elif not sp.is_empty() and int(sp.get("level", 0)) > 0:
+			meta.append(UiText.t("recharge_slot"))
 	var why := Actions.unavailable(world, c, key, explore) if c != null else ""
 	return {"title": UiText.name_of(d.get("name", {})), "meta": " · ".join(meta), "dice": dice,
 		"desc": UiText.name_of(d.get("desc", {})), "why": why}
+
+
+## 자원 한 줄: "남은 횟수 1/2 · 짧은 휴식에 회복"
+static func recharge_line(c: Node, res_id: String) -> String:
+	var r: Dictionary = c.resources.get(res_id, {})
+	var out := UiText.t("uses_left") % [int(r.get("current", 0)), int(r.get("max", 0))]
+	var rc := str(r.get("recharge", ""))
+	if rc != "" and UiText.TEXT.has("recharge_" + rc):
+		out += " · " + UiText.t("recharge_" + rc)
+	return out
 
 
 ## 툴팁 글(마우스 올리기)

@@ -14,6 +14,10 @@ var world: Dictionary = {}
 var creature: Node
 var body: VBoxContainer
 var status: Label
+var search: LineEdit
+var query := ""
+var filter_mode := "all"
+const FILTERS := ["all", "prepared", "ritual", "concentration", "heal", "damage"]
 
 
 func _ready() -> void:
@@ -35,9 +39,39 @@ func _ready() -> void:
 	for side: String in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 22)
 	add_child(margin)
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 8)
+	margin.add_child(outer)
+	# 검색·거르기(2026-12-05, B21): 이름(한·영) 검색 + 모두·준비됨·의식·집중·회복·피해
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 6)
+	outer.add_child(bar)
+	search = LineEdit.new()
+	search.placeholder_text = UiText.t("spell_search")
+	search.custom_minimum_size = Vector2(200, 30)
+	search.clear_button_enabled = true
+	search.text_changed.connect(func(t: String) -> void:
+		query = t
+		_rebuild())
+	bar.add_child(search)
+	for f: String in FILTERS:
+		var fb := Button.new()
+		fb.text = UiText.t("spell_filter_" + f)
+		fb.toggle_mode = true
+		fb.focus_mode = Control.FOCUS_NONE
+		fb.button_pressed = f == filter_mode
+		fb.add_theme_font_size_override("font_size", 12)
+		fb.pressed.connect(func() -> void:
+			filter_mode = f
+			for o: Node in bar.get_children():
+				if o is Button:
+					o.button_pressed = o == fb
+			_rebuild())
+		bar.add_child(fb)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	margin.add_child(scroll)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(scroll)
 	body = VBoxContainer.new()
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 8)
@@ -135,6 +169,10 @@ func _class_section(c: Node, k: String, titled: bool) -> void:
 
 
 func _row(title: String, ids: Array, toggles: bool, cid: String = "", prepared: Array = []) -> void:
+	var on_list: Array = prepared if toggles and cid != "" else creature.spells
+	ids = ids.filter(func(sid: String) -> bool: return spell_matches(sid, query, filter_mode, on_list))
+	if ids.is_empty():
+		return
 	var l := S.title(title, 15)
 	body.add_child(l)
 	var flow := HFlowContainer.new()
@@ -205,3 +243,40 @@ func _scrolls() -> void:
 		l.text = UiText.t("no_scrolls")
 		l.add_theme_color_override("font_color", S.TEXT_DIM)
 		body.add_child(l)
+
+
+## 검색·거르기: 이름(한·영)에 검색어가 들고, 거르기에 맞나. prepared = 준비된(켜진) 주문 목록.
+static func spell_matches(sid: String, q: String, mode: String, prepared: Array = []) -> bool:
+	var sp := RulesDB.get_entry("spell", sid)
+	if sp.is_empty():
+		return false
+	q = q.strip_edges().to_lower()
+	if q != "":
+		var nm: Dictionary = sp.get("name", {})
+		var hay := ("%s %s %s" % [str(nm.get("ko", "")), str(nm.get("en", "")), sid]).to_lower()
+		if not hay.contains(q):
+			return false
+	match mode:
+		"prepared":
+			return sid in prepared
+		"ritual":
+			return bool(sp.get("cast", {}).get("ritual", false))
+		"concentration":
+			return bool(sp.get("concentration", false))
+		"heal", "damage":
+			return _has_effect(sp.get("effects", {}), mode)
+	return true
+
+
+static func _has_effect(v: Variant, kind: String) -> bool:
+	if v is Dictionary:
+		if str(v.get("type", "")) == kind:
+			return true
+		for x: Variant in (v as Dictionary).values():
+			if _has_effect(x, kind):
+				return true
+	elif v is Array:
+		for x: Variant in v:
+			if _has_effect(x, kind):
+				return true
+	return false

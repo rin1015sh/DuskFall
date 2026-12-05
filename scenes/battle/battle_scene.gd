@@ -2281,7 +2281,7 @@ func _build_ui() -> void:
 	var vbox := HBoxContainer.new()
 	vbox.anchor_left = 1.0
 	vbox.anchor_right = 1.0
-	vbox.offset_left = -200
+	vbox.offset_left = -330  # 버튼 셋(HP·턴제·강조)
 	vbox.offset_right = -10
 	vbox.offset_top = 202
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER

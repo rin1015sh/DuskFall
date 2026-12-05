@@ -21,6 +21,7 @@ const SCHOOL_COLOR := {"evocation": Color("8a4a33"), "abjuration": Color("3f5f80
 const TABS := ["all", "common", "class", "spells", "items", "passives", "explore"]
 
 var tab := "all"
+var page := 0  # 단축 막대 페이지(칸이 화면 폭을 넘을 때)
 var selected_key := ""
 var _creature: Node
 var _world: Dictionary
@@ -167,7 +168,7 @@ var _built := false
 
 ## 버튼 모양을 정하는 것만 모은 글(같으면 버튼을 그대로 둔다)
 func _signature(world: Dictionary, c: Node, explore: bool, lists: Dictionary) -> String:
-	var parts: Array = [c.get_instance_id(), c.class_id, explore, tab, selected_key, c.active_set, c.weapon_sets.get("melee", {}).get("main", ""),
+	var parts: Array = [c.get_instance_id(), c.class_id, explore, tab, page, page_size(), selected_key, c.active_set, c.weapon_sets.get("melee", {}).get("main", ""),
 		c.weapon_sets.get("ranged", {}).get("main", ""), UiText.lang]
 	for e: Dictionary in _explore_buttons:
 		parts.append([e.get("id", ""), e.get("text", ""), e.get("pressed", false), e.get("disabled", false), e.get("tip", "")])
@@ -274,6 +275,7 @@ func _draw_tabs(world: Dictionary, c: Node, explore: bool, lists: Dictionary) ->
 		b.add_theme_stylebox_override("pressed", S.pill(true))
 		b.pressed.connect(func() -> void:
 			tab = id
+			page = 0
 			show_for(_world, _creature, _explore, _explore_buttons))
 		tabs_row.add_child(b)
 
@@ -318,13 +320,22 @@ func _draw_sections(world: Dictionary, c: Node, explore: bool, lists: Dictionary
 		sections.add_child(g)
 		return
 	var order: Array = ["common", "class", "spells", "items"] if tab == "all" else [tab]
-	var first := true
+	var groups: Array = []
 	for sec: String in order:
 		var keys: Array = lists.get(sec, [])
 		if tab == "all" and sec == "items":
 			keys = keys.filter(func(k: String) -> bool: return k.begins_with("drink:") or k.begins_with("throw_weapon:"))  # 전체 보기에는 마시기·무기 던지기만
-		if keys.is_empty():
-			continue
+		if not keys.is_empty():
+			groups.append([sec, keys])
+	# 페이지(2026-12-05, B21): 칸이 화면 폭을 넘으면 나눠 보이고 ◀ ▶로 넘긴다. 숫자키는 보이는 페이지의 칸.
+	var per_page := page_size()
+	var pages := page_count(groups, per_page)
+	page = clampi(page, 0, pages - 1)
+	if pages > 1:
+		groups = paginate(groups, per_page, page)
+	var first := true
+	for gr: Array in groups:
+		var keys: Array = gr[1]
 		if not first:
 			var div := ColorRect.new()
 			div.color = S.DIVIDER
@@ -338,6 +349,61 @@ func _draw_sections(world: Dictionary, c: Node, explore: bool, lists: Dictionary
 		for key: String in keys:
 			g.add_child(_slot(world, c, key, explore))
 		sections.add_child(g)
+	if pages > 1:
+		var nav := VBoxContainer.new()
+		nav.alignment = BoxContainer.ALIGNMENT_CENTER
+		for dir: int in [-1, 1]:
+			var pb := Button.new()
+			pb.text = "▲" if dir < 0 else "▼"
+			pb.custom_minimum_size = Vector2(28, SLOT.y - 6)
+			pb.focus_mode = Control.FOCUS_NONE
+			pb.disabled = (page == 0 and dir < 0) or (page == pages - 1 and dir > 0)
+			pb.pressed.connect(func() -> void:
+				page += dir
+				_built = false
+				show_for(_world, _creature, _explore, _explore_buttons))
+			nav.add_child(pb)
+			if dir < 0:
+				var pl := Label.new()
+				pl.text = "%d/%d" % [page + 1, pages]
+				pl.add_theme_font_size_override("font_size", 11)
+				pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				nav.add_child(pl)
+		sections.add_child(nav)
+
+
+## 한 페이지에 들어갈 칸 수(두 줄) — 화면 폭에서 초상·무기·턴 끝 단추 몫을 뺀다.
+func page_size() -> int:
+	var w := get_viewport_rect().size.x if is_inside_tree() else 1280.0
+	return maxi(4, int((w - RESERVED_W) / (SLOT.x + 3.0)) * 2)
+
+
+const RESERVED_W := 560.0
+
+
+## 페이지 수: 칸 수와 구획 사이 칸막이(구획 하나 = 한 칸 몫)를 센다.
+static func page_count(groups: Array, per_page: int) -> int:
+	var n := 0
+	for gr: Array in groups:
+		n += (gr[1] as Array).size()
+	return maxi(1, ceili(float(n) / maxf(per_page, 1)))
+
+
+## 구획 순서를 지킨 채 칸 목록을 페이지로 자른다([[구획, 칸들]...] → 그 페이지 몫).
+static func paginate(groups: Array, per_page: int, pg: int) -> Array:
+	var start := pg * per_page
+	var stop := start + per_page
+	var out: Array = []
+	var i := 0
+	for gr: Array in groups:
+		var part: Array = []
+		for k: String in gr[1]:
+			if i >= start and i < stop:
+				part.append(k)
+			i += 1
+		if not part.is_empty():
+			out.append([gr[0], part])
+	return out
 
 
 func _slot(world: Dictionary, c: Node, key: String, explore: bool) -> Control:
