@@ -13,25 +13,92 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const MF := preload("res://scripts/rules/monster_factory.gd")
 
 
-## 목표 점수(낮을수록 먼저): 거리 + HP 비율×4 − 집중 중이면 2
+## 목표 점수(낮을수록 먼저): 거리 + HP 비율×4 − 집중 중이면 2(+ 몬스터 역할 가중치 — role_score).
 static func pick_target(world: Dictionary, c: Node) -> Node:
 	var grid: Node = world["grid"]
 	var best: Node = null
 	var best_s := INF
+	var role := role_of(c)
+	var smart := intelligence_ok(c)
 	for o: Node in grid.creatures():
 		if o.dead or o.is_down() or not c.is_hostile_to(o) or o.has_flag("ethereal"):
 			continue
 		if load("res://scripts/rules/resolver.gd").can_attack(c, o) != "":
 			continue  # 매혹한 상대 등 공격할 수 없는 대상은 고르지 않는다
-		var s: float = grid.distance_between(c, o) + 4.0 * float(o.hp) / maxf(o.hp_max, 1)
-		if not o.concentration.is_empty():
-			s -= 2.0
+		var s: float = role_score(world, c, o, role, smart)
 		if not grid.can_see(c, o):
 			s += 3.0
 		if s < best_s:
 			best_s = s
 			best = o
 	return best
+
+
+# ---------- 몬스터 역할(2026-12-05 — BG3식 행동 차이, 데이터 ai.role, 없으면 melee) ----------
+# 역할마다 목표 점수의 가중치만 바꾼다(규칙·수치는 그대로).
+#   melee(기본): 거리 + HP 비율×4 − 집중 2
+#   brute 돌격: 가장 가까운 적(거리×1.5, HP 비율×2)
+#   skirmisher 견제: 거리를 덜 보고(×0.5) 갑옷이 가벼운·시전하는 적을 노림
+#   assassin 암살: 약한 후열 — HP 비율×6, 낮은 AC, 시전자 −2, 거리 ×0.5
+#   caster 시전: 집중 중인 적 −4, 적이 뭉친 곳(대상 2칸 안 다른 적마다 −1)
+#   support 지원: 아군을 위협하는 적(아군 옆에 붙은 적 −2), 집중 −3
+#   defender 방어: 아군 옆에 붙은 적(붙은 아군마다 −3), 거리×1.2
+# 지능 4 이하(짐승 등)는 집중을 알아보지 못하고(집중 가중치 없음) 몰아치기를 덜 한다(HP 비율 가중치 절반).
+const ROLES := ["melee", "brute", "skirmisher", "assassin", "caster", "support", "defender"]
+
+
+static func role_of(c: Node) -> String:
+	var m: Variant = c.get_meta("monster", null) if c.has_meta("monster") else null
+	if not (m is Dictionary):
+		return "melee"
+	var ai: Dictionary = (m as Dictionary).get("ai", {})
+	var r := str(ai.get("role", "melee"))  # 옛 style(skirmisher)은 역할로 읽지 않는다 — 고블린이 후열을 노리면 1레벨 예시 전투 난이도가 크게 바뀜(결정 기다림)
+	return r if r in ROLES else "melee"
+
+
+static func intelligence_ok(c: Node) -> bool:
+	return int(c.abilities.get("int", 10)) > 4
+
+
+static func role_score(world: Dictionary, c: Node, o: Node, role: String, smart: bool = true) -> float:
+	var grid: Node = world["grid"]
+	var dist := float(grid.distance_between(c, o))
+	var hpf := float(o.hp) / maxf(o.hp_max, 1)
+	var conc := 0.0 if o.concentration.is_empty() or not smart else 1.0
+	var hw := 1.0 if smart else 0.5
+	var caster: bool = not o.spells.is_empty()
+	match role:
+		"brute":
+			return dist * 1.5 + 2.0 * hw * hpf - 1.0 * conc
+		"skirmisher":
+			return dist * 0.8 + 4.0 * hw * hpf - 2.0 * conc + 0.2 * (o.ac() - 12) - (1.0 if caster else 0.0)
+		"assassin":
+			return dist * 0.5 + 6.0 * hw * hpf - 2.0 * conc + 0.3 * (o.ac() - 12) - (2.0 if caster else 0.0)
+		"caster":
+			return dist * 0.7 + 3.0 * hw * hpf - 4.0 * conc - _foes_near(grid, c, o, 2)
+		"support":
+			return dist * 0.8 + 3.0 * hw * hpf - 3.0 * conc - 2.0 * _allies_engaged(grid, c, o)
+		"defender":
+			return dist * 1.2 + 3.0 * hw * hpf - 2.0 * conc - 3.0 * _allies_engaged(grid, c, o)
+	return dist + 4.0 * hw * hpf - 2.0 * conc
+
+
+## 대상 둘레 r칸 안 다른 적(c 편이 보기에)의 수
+static func _foes_near(grid: Node, c: Node, o: Node, r: int) -> int:
+	var n := 0
+	for x: Node in grid.creatures():
+		if x != o and not x.dead and not x.is_down() and c.is_hostile_to(x) and grid.distance_between(x, o) <= r:
+			n += 1
+	return n
+
+
+## 대상이 붙어 있는(1칸) c의 아군 수(c 자신 빼고)
+static func _allies_engaged(grid: Node, c: Node, o: Node) -> int:
+	var n := 0
+	for x: Node in grid.creatures():
+		if x != c and not x.dead and not x.is_down() and not c.is_hostile_to(x) and x.team == c.team and grid.distance_between(x, o) <= 1:
+			n += 1
+	return n
 
 
 ## 턴 앞부분에 한 번: 쓸 만한 수가 있으면 쓰고 true

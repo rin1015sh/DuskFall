@@ -98,6 +98,7 @@
   },
   "notes_ko": "끔찍한 사지(Loathsome Limbs)는 1차 제외(탈진 삭제 — 룰북 4단계).",
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   }
 }

@@ -95,6 +95,7 @@
     }
   ],
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "defender"
   }
 }

@@ -343,7 +343,11 @@
       "type": "integer"
     },
     "ai": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "style": {"enum": ["melee", "skirmisher"]},
+        "role": {"enum": ["melee", "brute", "skirmisher", "assassin", "caster", "support", "defender"]}
+      }
     },
     "art": {
       "type": "object"

@@ -83,6 +83,7 @@
   },
   "notes_ko": "광폭(Rampage, 1/일)은 1차 제외 — 보너스 행동 이동+공격 연쇄는 AI 작업에서.",
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "skirmisher"
   }
 }

@@ -95,7 +95,8 @@
     ]
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   },
   "notes_ko": "등반 속도 30피트는 등반 칸 규칙(climber)이 아니라 생략. 달 회합 야생 변신 형태."
 }

@@ -64,7 +64,8 @@
     "image": "res://assets/actors/monsters/spine_boar.webp"
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   },
   "senses": {
     "darkvision_tiles": 8

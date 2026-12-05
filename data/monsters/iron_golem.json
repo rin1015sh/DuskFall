@@ -114,7 +114,8 @@
   },
   "source": "SRD 5.2.1",
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   },
   "push_immune": true,
   "multiattack": {

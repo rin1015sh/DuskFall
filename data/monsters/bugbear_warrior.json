@@ -95,6 +95,7 @@
   },
   "notes_ko": "붙잡힘 → 속박(룰북 2단계 결정 2, 6단계). 속박된 대상에게 경량 망치 유리.",
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "assassin"
   }
 }

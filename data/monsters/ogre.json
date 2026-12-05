@@ -82,6 +82,7 @@
     "darkvision_tiles": 12
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   }
 }

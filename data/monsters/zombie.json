@@ -78,6 +78,7 @@
     }
   ],
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   }
 }

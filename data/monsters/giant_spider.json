@@ -90,6 +90,7 @@
   },
   "notes_ko": "거미줄 속박: 원문은 거미줄(AC 10, HP 5)을 부숴야 풀림 → 1차는 근력 판정 DC 12로 빠져나오기(속박 풀기 행동).",
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "assassin"
   }
 }

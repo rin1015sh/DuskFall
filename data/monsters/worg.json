@@ -74,6 +74,7 @@
     "perception": 4
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "assassin"
   }
 }

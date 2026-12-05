@@ -57,7 +57,8 @@
     "image": "res://assets/actors/monsters/bone_gnawer.webp"
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   },
   "senses": {
     "darkvision_tiles": 8

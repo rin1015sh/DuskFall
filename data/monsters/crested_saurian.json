@@ -74,7 +74,8 @@
     "image": "res://assets/actors/monsters/chimera_wolf.webp"
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   },
   "notes_ko": "자체 몬스터: BG3 딜로포사우루스 야생 변신 구조(HP 74, 산성 침). 수치는 SRD 알로사우루스 기준."
 }

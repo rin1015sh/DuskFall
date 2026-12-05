@@ -80,7 +80,8 @@
     }
   ],
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "assassin"
   },
   "notes_ko": "그림자 마법 소서러가 부르는 사냥개 — SRD 다이어 울프 수치(그림자 몬스트로시티로)."
 }

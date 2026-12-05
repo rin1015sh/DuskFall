@@ -71,7 +71,8 @@
     ]
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "brute"
   },
   "notes_ko": "도움닫기 도약(25피트)은 도약 규칙으로 생략. 달 회합 야생 변신 형태."
 }

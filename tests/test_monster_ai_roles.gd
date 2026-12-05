@@ -63,3 +63,50 @@ func test_nimble_archer_steps_back_and_shoots() -> void:
 	assert_true(w["grid"].distance_between(g, p) > 1, "이탈해 물러났다(거리 %d)" % w["grid"].distance_between(g, p))
 	assert_true(g.turn.get("ai_ranged_used", false), "물러나 단궁을 쏜다")
 	assert_true(g.turn.get("disengaged", false), "이탈(보너스 행동)")
+
+
+## 몬스터 역할(2026-12-05): 데이터 ai.role이 목표 점수 가중치를 바꾼다.
+func _foe(values: Dictionary) -> Node:
+	return _target(values)
+
+
+func test_role_from_data() -> void:
+	const Tactics := preload("res://scripts/ai/tactics.gd")
+	assert_eq(Tactics.role_of(_spawn("troll")), "brute")
+	assert_eq(Tactics.role_of(_spawn("wolf")), "assassin")
+	assert_eq(Tactics.role_of(_spawn("goblin_warrior")), "melee", "role 없으면 기본(옛 style은 읽지 않음)")
+	assert_eq(Tactics.role_of(_target()), "melee", "몬스터가 아니면 기본")
+	assert_false(Tactics.intelligence_ok(_spawn("wolf")), "지능 3")
+
+
+func test_brute_hits_nearest_assassin_hits_weak_backliner() -> void:
+	const Tactics := preload("res://scripts/ai/tactics.gd")
+	var w := make_world([".........", ".........", "........."])
+	var tank := _foe({"hp_max": 100, "ac_base": 18})
+	var mage := _foe({"hp_max": 100, "ac_base": 10})
+	mage.hp = 40
+	mage.spells = ["magic_missile"]
+	w["grid"].place(tank, Vector2i(1, 1))
+	w["grid"].place(mage, Vector2i(5, 1))
+	var troll := _spawn("troll")
+	w["grid"].place(troll, Vector2i(0, 0), int(troll.get_meta("cells", 1)))
+	assert_eq(Tactics.pick_target(w, troll), tank, "돌격: 가장 가까운 적")
+	w["grid"].remove(troll)
+	var cat := _spawn("panther")
+	w["grid"].place(cat, Vector2i(0, 1))
+	assert_eq(Tactics.pick_target(w, cat), mage, "암살: 약한·가벼운 갑옷의 시전자")
+
+
+func test_defender_protects_engaged_ally() -> void:
+	const Tactics := preload("res://scripts/ai/tactics.gd")
+	var w := make_world(["..........", "..........", ".........."])
+	var near := _foe({"hp_max": 100})
+	var threat := _foe({"hp_max": 100})
+	w["grid"].place(near, Vector2i(2, 0))
+	w["grid"].place(threat, Vector2i(4, 2))
+	var ally := _spawn("goblin_warrior")
+	w["grid"].place(ally, Vector2i(5, 2))
+	var hob := _spawn("hobgoblin_warrior")
+	w["grid"].place(hob, Vector2i(1, 0))
+	assert_eq(Tactics.pick_target(w, hob), threat, "방어: 아군에게 붙은 적")
+	assert_eq(Tactics.role_score(w, hob, near, "melee") < Tactics.role_score(w, hob, threat, "melee"), true, "기본 역할이면 가까운 적")

@@ -57,7 +57,8 @@
     "image": "res://assets/actors/monsters/canyon_bat.webp"
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "assassin"
   },
   "senses": {
     "darkvision_tiles": 8

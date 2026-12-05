@@ -64,7 +64,8 @@
     "image": "res://assets/actors/monsters/gale_wolf.webp"
   },
   "ai": {
-    "style": "melee"
+    "style": "melee",
+    "role": "assassin"
   },
   "senses": {
     "darkvision_tiles": 8
