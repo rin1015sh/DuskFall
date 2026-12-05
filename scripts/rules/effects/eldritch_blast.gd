@@ -29,9 +29,11 @@ func apply(ctx: Dictionary) -> Dictionary:
 			t = picked[i % picked.size()]
 		if t.dead:
 			continue
+		if Combat.blocks_ranged(grid, grid.cell_of(c)) or Combat.blocks_ranged(grid, grid.cell_of(t)):
+			continue  # BG3: 어둠·안개 안팎으로는 원거리 공격 불가
 		var atk := {"name": "Eldritch Blast", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false,
 			"spell": "eldritch_blast", "damage": [{"dice": dice, "damage_type": "force"}]}
-		var actx: Dictionary = grid.attack_context(c, t)
+		var actx: Dictionary = Combat.spell_attack_context(w, c, t, atk)
 		if Combat.is_threatened(w, c):
 			actx["disadvantage"].append("근접 위협")
 		if Resolver.attack(c, t, atk, actx)["hit"]:

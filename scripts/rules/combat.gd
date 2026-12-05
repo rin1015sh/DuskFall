@@ -204,18 +204,7 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 	ctx["disadvantage"].append_array(atk.get("extra_disadvantage", []))
 	ctx["advantage"].append_array(atk.get("advantage_add", []))
 	var dist: int = ctx["distance_tiles"]
-	# 무리 전술: 대상 1칸 안에 무력화되지 않은 공격자의 아군이 있으면 유리(SRD)
-	if attacker.has_cap("pack_tactics"):
-		for o: Node in grid.creatures():
-			if o != attacker and o != target and not o.dead and o.team == attacker.team and not o.is_incapacitated() \
-					and grid.distance_between(o, target) <= 1:
-				ctx["advantage"].append("무리 전술")
-				break
-	# 햇빛 민감: 햇빛(맵 sunlight 표시가 있는 밝은 칸)에서 공격 불리
-	if attacker.has_cap("sunlight_sensitivity") and grid.has_meta("sunlight") \
-			and grid.light_at(grid.cell_of(attacker)) == grid.Light.BRIGHT:
-		ctx["disadvantage"].append("햇빛 민감")
-	load("res://scripts/rules/primal.gd").attack_context(world, attacker, target, atk, ctx)
+	situational(world, attacker, target, atk, ctx)
 	if atk["kind"] == "melee":
 		var reach := int(atk.get("reach_tiles", 2 if "reach" in atk.get("properties", []) else 1))
 		if dist > reach:
@@ -232,7 +221,44 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 			ctx["disadvantage"].append("근접 위협")  # 석궁 명수: 석궁은 근접 위협 불리 없음
 		if blocks_ranged(grid, grid.cell_of(attacker)) or blocks_ranged(grid, grid.cell_of(target)):
 			ctx["invalid"] = "어둠·안개 안팎으로는 원거리 공격을 할 수 없다"  # BG3
+		elif not has_ranged_line(grid, attacker, target):
+			ctx["invalid"] = "보이지 않는다"  # 원거리 공격도 시야선(벽·시야 차단 칸)이 있어야 한다 — 주문·던지기와 같게(2026-12-05)
 	return ctx
+
+
+## 상황 수정치(무기·주문 공격 공통): 무리 전술, 햇빛 민감, 원초의 길 장치(primal.gd).
+static func situational(world: Dictionary, attacker: Node, target: Node, atk: Dictionary, ctx: Dictionary) -> void:
+	var grid: Node = world["grid"]
+	# 무리 전술: 대상 1칸 안에 무력화되지 않은 공격자의 아군이 있으면 유리(SRD)
+	if attacker.has_cap("pack_tactics"):
+		for o: Node in grid.creatures():
+			if o != attacker and o != target and not o.dead and o.team == attacker.team and not o.is_incapacitated() \
+					and grid.distance_between(o, target) <= 1:
+				ctx["advantage"].append("무리 전술")
+				break
+	# 햇빛 민감: 햇빛(맵 sunlight 표시가 있는 밝은 칸)에서 공격 불리
+	if attacker.has_cap("sunlight_sensitivity") and grid.has_meta("sunlight") \
+			and grid.light_at(grid.cell_of(attacker)) == grid.Light.BRIGHT:
+		ctx["disadvantage"].append("햇빛 민감")
+	load("res://scripts/rules/primal.gd").attack_context(world, attacker, target, atk, ctx)
+
+
+## 주문 공격 상황: 격자 ctx + 상황 수정치(무기 공격과 같게 — 2026-12-05). 원거리 주문의 어둠·안개 막힘은 시전 검사가 맡는다.
+static func spell_attack_context(world: Dictionary, caster: Node, target: Node, atk: Dictionary, preview: bool = false) -> Dictionary:
+	var ctx: Dictionary = world["grid"].attack_context(caster, target)
+	if preview:
+		ctx["preview"] = true  # 미리보기는 상태를 바꾸지 않는다(다중 공격 방어 표시·울버린 불구)
+	situational(world, caster, target, atk, ctx)
+	return ctx
+
+
+## 원거리 시야선: 대상이 덮은 칸 중 하나라도 시야선이 닿으면 된다(큰 생물).
+static func has_ranged_line(grid: Node, attacker: Node, target: Node) -> bool:
+	var from: Vector2i = grid.cell_of(attacker)
+	for c in grid.occupied_cells(target):
+		if grid.has_line_of_sight(from, c):
+			return true
+	return false
 
 
 ## 원거리 공격을 막는 구름(BG3 어둠·안개 — 표면 데이터 blocks_ranged) 칸인가.
@@ -576,7 +602,10 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 	if other != null and other != c:
 		return _fail("다른 생물이 있는 칸에는 멈출 수 없다")
 	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != c and not o.is_hostile_to(c))
-	var p: Dictionary = grid.find_path(c, to, int(c.turn.get(budget_key, 0)), allies)
+	# opts.penalty: 칸 → 가중치(AI 위험 칸 돌아가기 — 비용·이동력은 그대로, 길 고르기만). 가중 길이 없으면 보통 길.
+	var p: Dictionary = grid.find_path(c, to, int(c.turn.get(budget_key, 0)), allies, opts.get("penalty", {}))
+	if p.is_empty() and not opts.get("penalty", {}).is_empty():
+		p = grid.find_path(c, to, int(c.turn.get(budget_key, 0)), allies)
 	if p.is_empty():
 		return _fail("갈 수 없다(이동력 %d)" % int(c.turn.get(budget_key, 0)))
 	var out := {"ok": true, "moved": 0, "cost": 0, "stopped": ""}

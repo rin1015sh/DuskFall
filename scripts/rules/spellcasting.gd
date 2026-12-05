@@ -433,6 +433,10 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 			return "사거리 밖"
 		if not grid.has_line_of_sight(grid.cell_of(caster), aim) and not spell.get("no_sight", false):
 			return "보이지 않는다"  # no_sight: 보이지 않는 곳도(차원 문)
+		var chk: Dictionary = spell.get("effects", {}).get("check", {})
+		if chk.get("type") == "attack" and str(chk.get("kind", "ranged")) == "ranged" \
+				and (Combat.blocks_ranged(grid, grid.cell_of(caster)) or Combat.blocks_ranged(grid, aim)):
+			return "어둠·안개 안팎으로는 원거리 공격을 할 수 없다"  # BG3 — 무기 원거리 공격과 같게(changes.md 2026-11-24)
 	return ""
 
 
@@ -490,7 +494,7 @@ static func preview(world: Dictionary, caster: Node, spell_id: String, aim: Vect
 	for t: Node in targets_for(world, caster, spell, aim, out["cells"], opts, slot):
 		var row := {"creature": t}
 		if check.get("type") == "attack":
-			row["chance"] = Resolver.preview_attack(caster, t, _spell_attack(caster, spell, slot), world["grid"].attack_context(caster, t)).get("hit_chance", 0.0)
+			row["chance"] = Resolver.preview_attack(caster, t, _spell_attack(caster, spell, slot), Combat.spell_attack_context(world, caster, t, _spell_attack(caster, spell, slot), true)).get("hit_chance", 0.0)
 		elif check.get("type") == "save":
 			row["chance"] = Resolver.preview_save_fail(t, check["ability"], spell_dc(caster))
 		out["targets"].append(row)
@@ -700,7 +704,7 @@ static func resolve_effects(ctx: Dictionary) -> Dictionary:
 	if check.get("type") == "attack":
 		for t: Node in targets:
 			var atk := _spell_attack(caster, spell, slot)
-			var actx: Dictionary = grid.attack_context(caster, t)
+			var actx: Dictionary = Combat.spell_attack_context(world, caster, t, atk)
 			if atk["kind"] == "ranged" and Combat.is_threatened(world, caster):
 				actx["disadvantage"].append("근접 위협")
 			var r := Resolver.attack(caster, t, atk, actx)

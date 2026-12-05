@@ -173,18 +173,17 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 			stop = n  # 위험한 표면 위에서는 멈추지 않는다
 	if stop == grid.cell_of(c):
 		return false
-	return Combat.move(world, c, stop).get("ok", false)
+	return Combat.move(world, c, stop, {"penalty": danger}).get("ok", false)  # 걷는 길도 위험한 칸을 돌아간다
 
 
-## AI 경로 가중치: 위험한 표면 칸(피해·연소 — Tactics.surface_danger)은 돌아가게. 비행하면 무시.
+## AI 경로 가중치: 위험한 표면·구름 칸(Tactics.cell_danger)은 돌아가게. 비행하면 무시(구름도 — 날아도 구름은 맞지만 1차는 표면과 같게).
 static func _danger_map(grid: Node, c: Node) -> Dictionary:
 	var out := {}
 	if c.has_flag("flying"):
 		return out
 	for cell in grid.all_cells():
-		var sid: String = grid.surface_id(cell)
-		if sid != "":
-			var n: int = Tactics.surface_danger(sid)
+		if grid.surface_id(cell) != "" or grid.cloud_id(cell) != "":
+			var n: int = Tactics.cell_danger(grid, cell)
 			if n > 0:
 				out[cell] = 6 * n
 	return out

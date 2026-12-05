@@ -61,27 +61,48 @@ static func _drink(world: Dictionary, c: Node) -> bool:
 
 
 static func _hazard(grid: Node, cell: Vector2i) -> bool:
-	var sid: String = grid.surface_id(cell)
-	if sid == "":
-		return false
-	return surface_danger(sid) > 0
+	return cell_danger(grid, cell) > 0
 
 
 ## 표면 위험도(AI): 피해 효과 수, 피해를 주는 상태(연소 등 — 턴 시작 피해 훅)를 거는 효과도 센다. 0 = 안전.
+## 내성 표면(얼음·기름·마름쇠·악취 구름 — save.on_fail)도 같은 방식으로 세고, 해로운 상태(SRD 상태 이상·음수 수정치 — 넘어짐·중독·실명·산)도 1로 센다.
 static func surface_danger(sid: String) -> int:
 	if sid == "":
 		return 0
 	var def := RulesDB.get_entry("surface", sid)
 	var n := 0
-	for e: Dictionary in def.get("on_enter_or_turn_start", []) + def.get("on_move", []) + def.get("on_turn_start", []):
+	var effs: Array = def.get("on_enter_or_turn_start", []) + def.get("on_move", []) + def.get("on_turn_start", []) \
+		+ def.get("save", {}).get("on_fail", [])
+	for e: Dictionary in effs:
 		if e.get("type", "") == "damage":
 			n += 1
 		elif e.get("type", "") == "apply_condition":
-			var cd := RulesDB.get_entry("condition", str(e.get("id", "")))
-			for h: Dictionary in cd.get("hooks", {}).get("on_turn_start", []) + cd.get("hooks", {}).get("on_turn_end", []):
-				if h.get("type", "") == "damage":
-					n += 1
+			n += condition_danger(str(e.get("id", "")))
 	return n
+
+
+## 상태 위험도(AI): 턴 시작·끝 피해 훅마다 1, 피해 훅이 없어도 해로운 상태(SRD 상태 이상·음수 수정치)면 1.
+static func condition_danger(cid: String) -> int:
+	var cd := RulesDB.get_entry("condition", cid)
+	if cd.is_empty():
+		return 0
+	var n := 0
+	for h: Dictionary in cd.get("hooks", {}).get("on_turn_start", []) + cd.get("hooks", {}).get("on_turn_end", []):
+		if h.get("type", "") == "damage":
+			n += 1
+	if n > 0:
+		return n
+	if str(cd.get("category", "")) == "srd":
+		return 1
+	for m: Variant in cd.get("modifiers", []):
+		if m is Dictionary and int(m.get("add", 0)) < 0:
+			return 1
+	return 0
+
+
+## 칸 위험도(AI): 지면 표면 + 구름(악취 구름·안개·어둠 등). 걸린 상태에 면역이면 세지 않는 것은 아직 없음.
+static func cell_danger(grid: Node, cell: Vector2i) -> int:
+	return surface_danger(grid.surface_id(cell)) + surface_danger(grid.cloud_id(cell))
 
 
 static func _shove_hazard(world: Dictionary, c: Node) -> bool:
