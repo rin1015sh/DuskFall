@@ -206,8 +206,8 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		res["damage"] = apply_damage(target, rolled, {"crit": res["crit"], "attacker": attacker,
 			"in_combat": ctx.get("in_combat", true)})
 		if attacker.has_cap("bonus_attack_on_crit_kill") and atk.get("weapon", false) and str(atk.get("kind", "")) == "melee" \
-				and (res["crit"] or target.hp == 0) and not attacker.turn.get("bonus_attack_used", false):
-			attacker.turn["bonus_attack_ready"] = true  # 대형 무기 강타: 치명타·처치 → 보너스 행동 공격
+				and (res["crit"] or target.hp == 0) and not atk.get("gwm_bonus", false):
+			attacker.turn["bonus_attack_ready"] = true  # 대형 무기 강타: 치명타·처치 → 보너스 행동 공격(턴에 여러 번 — 그 추가 공격 자체로는 안 남, BG3)
 	return res
 
 

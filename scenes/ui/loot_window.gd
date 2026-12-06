@@ -117,8 +117,26 @@ func _build() -> void:
 		v.add_child(l)
 
 
+## 전리품 칸: 누르면 고른 캐릭터가 가져가고, 끌어서 소지품 칸·장비 칸·파티 초상에 놓으면 그 사람이 가져간다(BG3, 2026-12-06).
+class LootSlot extends Button:
+	var win: Control
+	var item := ""
+
+	func _get_drag_data(_at: Vector2) -> Variant:
+		if item == "" or disabled:
+			return null
+		var prev := TextureRect.new()
+		prev.texture = win.S.item_icon(item)
+		prev.custom_minimum_size = Vector2(40, 40)
+		prev.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		set_drag_preview(prev)
+		return {"kind": "loot", "item": item, "slot": "", "window": win}
+
+
 func _slot(item: String, count: int) -> Control:
-	var b := Button.new()
+	var b := LootSlot.new()
+	b.win = self
+	b.item = item
 	b.custom_minimum_size = Vector2(SLOT, SLOT)
 	b.add_theme_stylebox_override("normal", S.slot())
 	b.add_theme_stylebox_override("hover", S.slot(S.GOLD))
@@ -154,6 +172,21 @@ func _slot(item: String, count: int) -> Control:
 		b.tooltip_text = scene.sheet._tooltip(item) + ("" if count <= 1 else " ×%d" % count)
 	b.pressed.connect(func() -> void: _take(item))
 	return b
+
+
+## 끌어 놓기: 아이템을 who가 가져간다(놓은 칸의 주인). 결과는 take와 같다.
+func take_to(item: String, who: Node) -> Dictionary:
+	var r: Dictionary
+	if corpse != null:
+		r = Interact.take_from_corpse(scene.world, who, corpse, item)
+	else:
+		r = Interact.take_loot(scene.world, who, cell, item)
+	taken.emit(r)
+	if contents().is_empty() and corpse == null:
+		close()
+	elif visible:
+		_build()
+	return r
 
 
 func _take(item: String) -> void:

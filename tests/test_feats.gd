@@ -216,9 +216,16 @@ func test_great_weapon_master() -> void:
 	Combat.attack(w, c, e)
 	assert_true(c.turn.get("bonus_attack_ready", false), "치명타 → 추가 공격")
 	assert_eq(Actions.unavailable(w, c, "bonus_weapon_attack"), "")
-	Dice.force([15, 3, 3])
+	Dice.force([20, 3, 3, 3, 3])
 	assert_true(Actions.execute(w, c, "bonus_weapon_attack", Vector2i(2, 1))["ok"])
 	assert_eq(int(c.turn["bonus"]), 0)
+	assert_false(c.turn.get("bonus_attack_ready", false), "추가 공격 자체의 치명타로는 다시 안 생긴다(BG3)")
+	# 같은 턴 다른 공격의 치명타면 다시 생긴다(턴당 1회 제한 없음 — BG3)
+	c.turn["action"] = 1
+	c.turn["attacks_left"] = 0
+	Dice.force([20, 1, 1, 1, 1])
+	Combat.attack(w, c, e)
+	assert_true(c.turn.get("bonus_attack_ready", false), "같은 턴에 다시 치명타 → 다시 추가 공격")
 
 
 func test_sharpshooter_low_ground() -> void:

@@ -151,17 +151,6 @@
       },
       "recharge": "long",
       "subclass": "swarmkeeper"
-    },
-    {
-      "id": "hide_in_plain_sight",
-      "name": {
-        "ko": "눈앞에 숨기",
-        "en": "Hide in Plain Sight"
-      },
-      "max": {
-        "10": 1
-      },
-      "recharge": "long"
     }
   ],
   "features": [
@@ -539,13 +528,13 @@
       },
       "level": 10,
       "kind": "action",
-      "resource": "hide_in_plain_sight",
       "script": "hide_in_plain_sight",
       "target": "self",
       "icon": "statuses/invisible.webp",
       "glyph": "eye",
-      "notes_ko": "BG3: 행동, 투명 + 은신 +10(움직이면 풀림 — [변형] 공격·주문으로 풀림, 은신 보너스 생략), 긴 휴식 1회.",
-      "source": "original"
+      "notes_ko": "BG3: 행동, 횟수 제한 없음, 전투 밖에서만. 긴 휴식까지 투명(공격·주문으로 풀림 — [변형] 움직여도 안 풀림, 은신 +10 생략).",
+      "source": "original",
+      "explore": true
     }
   ],
   "subclasses": [

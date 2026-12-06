@@ -2972,12 +2972,33 @@ func _order_portrait(c: Node, current: bool) -> Control:
 
 
 ## 왼쪽 파티 초상(BG3: 세로 사각 초상, 아래 HP 글자, 옆에 상태 아이콘). 누르면 선택.
+func _portrait_can_drop(c: Node, data: Variant) -> bool:
+	if not data is Dictionary or c.dead:
+		return false
+	return data.get("kind", "") == "loot" or (data.get("kind", "") == "inv" and data.get("owner") != c)
+
+
+func _portrait_drop(c: Node, data: Dictionary) -> void:
+	var r: Dictionary
+	if data["kind"] == "loot":
+		r = data["window"].take_to(data["item"], c)
+	else:
+		r = {"ok": Interact.transfer(world, data["owner"], c, data["item"]), "reason": "넘길 수 없다"}
+	_notify(r)
+	if sheet != null and sheet.visible:
+		sheet.show_for(world, sheet.creature)
+	_refresh()
+
+
 func _party_card(c: Node) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 4)
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(70, 86)
 	b.focus_mode = Control.FOCUS_NONE
+	# 파티 초상에 아이템 놓기(BG3): 전리품 창 칸 → 그 사람이 가져감, 소지품 칸 → 그 사람에게 넘김
+	b.set_drag_forwarding(Callable(), func(_at: Vector2, data: Variant) -> bool: return _portrait_can_drop(c, data),
+		func(_at: Vector2, data: Variant) -> void: _portrait_drop(c, data))
 	var sel := c == selected
 	var st := S.panel(10, S.GOLD if sel else S.BRONZE, S.BG_SLOT, 2 if sel else 1)
 	st.set_content_margin_all(0)

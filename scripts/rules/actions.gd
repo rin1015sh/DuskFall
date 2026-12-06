@@ -673,6 +673,8 @@ static func _wa_weapon(c: Node, key: String) -> String:
 			continue
 		if wk != "":
 			var ranged: bool = Combat.is_ranged_weapon(Combat.weapon_data(wid))
+			if wa.has("weapon_prop") and not str(wa["weapon_prop"]) in Combat.weapon_data(wid).get("properties", []):
+				continue  # 손목 튕기기: 교묘함 무기만(BG3)
 			if wk == "any" or (wk == "melee" and not ranged) or (wk == "ranged" and ranged):
 				return wid
 			continue
@@ -910,9 +912,11 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 			return {"ok": false, "reason": "너무 멀다"}
 		var svo := Resolver.saving_throw(t, str(wa["save"]), weapon_action_dc(c, key), {"source": c})
 		if not svo["success"]:
-			Resolver.apply_damage(t, [{"amount": Dice.roll(str(wa["damage"]), name)["total"], "damage_type": str(wa["damage_type"])}], {"attacker": c})
+			Resolver.apply_damage(t, [{"amount": Dice.roll(_scaled_dice(c, wa), name)["total"], "damage_type": str(wa["damage_type"])}], {"attacker": c})
 			if not t.dead and wa.has("condition"):
 				t.apply_condition(str(wa["condition"]), int(wa.get("turns", 1)), c)
+			if wa.has("self_condition"):
+				c.apply_condition(str(wa["self_condition"]), int(wa.get("self_turns", 1)), c)  # 지저분한 유리
 		if world.get("turns") != null:
 			world["turns"].notify_hostile_action(c)
 		return {"ok": true, "save": svo}
@@ -1021,6 +1025,17 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 	return out
 
 
+## 레벨에 따라 커지는 피해 주사위(damage_by_level {"5": "2d4", "10": "3d4"} — 캐릭터 레벨, 소마법처럼)
+static func _scaled_dice(c: Node, wa: Dictionary) -> String:
+	var dice := str(wa["damage"])
+	var pl := 0
+	for k: String in wa.get("damage_by_level", {}):
+		if c.level >= int(k) and int(k) > pl:
+			pl = int(k)
+			dice = str(wa["damage_by_level"][k])
+	return dice
+
+
 static func _wa_condition(c: Node, key: String, t: Node, res: Dictionary) -> void:
 	var wa := RulesDB.get_entry("weapon_action", key)
 	if not res.get("hit", false) or not wa.has("condition") or t.dead or str(wa.get("kind", "")) == "self_buff":
@@ -1072,9 +1087,9 @@ static func _bonus_weapon_attack(world: Dictionary, c: Node, t: Node, flag: Stri
 	if not Combat.spend(c, "bonus"):
 		return {"ok": false, "reason": "보너스 행동이 없다"}
 	c.turn["bonus_attack_ready"] = false
-	c.turn["bonus_attack_used"] = true
 	var atk := Combat.build_weapon_attack(c, c.weapon("main"))
 	atk["name"] = "강타 추가 공격"
+	atk["gwm_bonus"] = true
 	return Combat._do_attack(world, c, t, atk)
 
 

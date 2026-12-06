@@ -695,6 +695,20 @@ func _apply(r: Dictionary) -> void:
 func drop(src: Dictionary, dst: ItemSlot) -> void:
 	var c: Node = dst.member if dst.member != null and dst.kind != "member" else creature  # 놓은 칸의 주인
 	var from: Node = src.get("owner", creature)
+	if src.get("kind", "") == "loot":
+		# 전리품 창에서 끌어 옴: 놓은 칸의 주인이 가져가고, 빈 칸이면 그 자리·장비 칸이면 바로 장착
+		var who: Node = dst.member if dst.member != null else creature
+		var r: Dictionary = src["window"].take_to(src["item"], who)
+		if not r.get("ok", true):
+			_apply(r)
+			return
+		if dst.kind == "cell":
+			_place(who, src["item"], dst.index)
+		elif dst.kind == "slot":
+			_apply(Equipment.equip(world, who, src["item"], dst.slot))
+			return
+		_refresh()
+		return
 	match dst.kind:
 		"slot":
 			if src["kind"] == "inv":
@@ -884,15 +898,15 @@ class ItemSlot extends PanelContainer:
 			return false
 		match kind:
 			"slot":
-				return data["kind"] == "inv" and slot in sheet.Equipment.slots_for(data["item"])
+				return data["kind"] in ["inv", "loot"] and slot in sheet.Equipment.slots_for(data["item"])
 			"cell":
-				return data["kind"] in ["inv", "slot", "stash"]
+				return data["kind"] in ["inv", "slot", "stash", "loot"]
 			"inv":
-				return data["kind"] in ["slot", "stash"] or (data["kind"] == "inv" and (data.get("owner") != member or data["item"] != item))
+				return data["kind"] in ["slot", "stash", "loot"] or (data["kind"] == "inv" and (data.get("owner") != member or data["item"] != item))
 			"inventory":
-				return data["kind"] in ["slot", "stash"] or (data["kind"] == "inv" and member != null and data.get("owner") != member)
+				return data["kind"] in ["slot", "stash", "loot"] or (data["kind"] == "inv" and member != null and data.get("owner") != member)
 			"member":
-				return data["kind"] == "inv"
+				return data["kind"] in ["inv", "loot"]
 		return false
 
 	func _drop_data(_at: Vector2, data: Variant) -> void:

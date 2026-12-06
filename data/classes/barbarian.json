@@ -73,18 +73,6 @@
       "recharge": "short"
     },
     {
-      "id": "intimidating_presence",
-      "name": {
-        "ko": "위협적인 존재감",
-        "en": "Intimidating Presence"
-      },
-      "max": {
-        "10": 1
-      },
-      "recharge": "short",
-      "subclass": "berserker"
-    },
-    {
       "id": "magic_awareness",
       "name": {
         "ko": "마법 인지",
@@ -354,10 +342,9 @@
           "kind": "action",
           "script": "intimidating_presence",
           "target": "enemy",
-          "resource": "intimidating_presence",
           "icon": "statuses/intimidated.webp",
           "glyph": "voice",
-          "notes_ko": "BG3: 행동, 6칸 안 적 지혜 내성(DC 8 + 숙련 + 매력) 실패 시 2턴 공포. 짧은 휴식 1회.",
+          "notes_ko": "BG3: 행동, 6칸 안 적 지혜 내성(DC 8 + 숙련 + 매력) 실패 시 2턴 공포. 횟수 제한 없음 — 버텨 낸 대상은 긴 휴식까지 다시 노릴 수 없다.",
           "source": "original"
         },
         {

@@ -2981,6 +2981,17 @@
       "source": "original"
     },
     {
+      "id": "dirty_advantage",
+      "name": {"ko": "지저분한 유리", "en": "Dirty Advantage"},
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [{"type": "advantage", "roll": "attack", "side": "self", "value": "advantage"}],
+      "ends_on_attack": true,
+      "default_duration_turns": 2,
+      "notes_ko": "지저분한 수법(스워시버클러, BG3): 다음 공격 굴림 하나 유리(2턴).",
+      "source": "original"
+    },
+    {
       "id": "shadow_stepped",
       "name": {
         "ko": "그림자 걸음",

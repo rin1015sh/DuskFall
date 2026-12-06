@@ -1082,8 +1082,8 @@
         "en": "Shade Shot"
       },
       "desc": {
-        "ko": "비전 화살: 무기 피해 + 정신 2d6. 지혜 내성, 실패하면 2턴 동안 실명.",
-        "en": "Arcane arrow: weapon damage + 2d6 psychic. WIS save or Blinded for 2 turns."
+        "ko": "비전 화살: 무기 피해 + 정신 2d6. 지혜 내성, 실패하면 2턴 동안 실명. 맞히면 다음 공격 유리(2턴).",
+        "en": "Arcane arrow: weapon damage + 2d6 psychic. WIS save or Blinded for 2 turns. On hit, Advantage on your next attack (2 turns)."
       },
       "cost": "action",
       "weapons": [],
@@ -1112,8 +1112,8 @@
         "en": "Wrist Flick"
       },
       "desc": {
-        "ko": "보너스 행동(횟수 제한 없음): 근접 무기 공격(무기 피해). 맞으면 민첩 내성(8 + 숙련 + 매력), 실패하면 무기 놓침.",
-        "en": "Bonus action (no use limit): melee weapon attack. On hit: DEX save (8 + proficiency + CHA) or Disarmed."
+        "ko": "보너스 행동(횟수 제한 없음, 교묘함 무기): 근접 무기 공격(무기 피해). 맞으면 민첩 내성(8 + 숙련 + 매력), 실패하면 무기 놓침. 맞히면 다음 공격 유리(2턴).",
+        "en": "Bonus action (no use limit, finesse weapon): melee weapon attack. On hit: DEX save (8 + proficiency + CHA) or Disarmed. On hit, Advantage on your next attack (2 turns)."
       },
       "cost": "bonus",
       "weapons": [],
@@ -1124,6 +1124,9 @@
       "condition": "disarmed",
       "turns": 1,
       "needs_weapon": true,
+      "weapon_prop": "finesse",
+      "self_condition": "dirty_advantage",
+      "self_turns": 2,
       "icon": "res://assets/statuses/shield_arm.webp",
       "glyph": "swap",
       "source": "original"
@@ -1135,8 +1138,8 @@
         "en": "Sand Toss"
       },
       "desc": {
-        "ko": "보너스 행동(횟수 제한 없음): 1d6 타격(공격 굴림). 맞으면 건강 내성(8 + 숙련 + 민첩), 실패하면 2턴 동안 실명.",
-        "en": "Bonus action (no use limit): 1d6 bludgeoning (attack roll). On hit: CON save (8 + proficiency + DEX) or Blinded for 2 turns."
+        "ko": "보너스 행동(횟수 제한 없음): 1d6 타격(공격 굴림). 맞으면 건강 내성(8 + 숙련 + 민첩), 실패하면 2턴 동안 실명. 맞히면 다음 공격 유리(2턴).",
+        "en": "Bonus action (no use limit): 1d6 bludgeoning (attack roll). On hit: CON save (8 + proficiency + DEX) or Blinded for 2 turns. On hit, Advantage on your next attack (2 turns)."
       },
       "cost": "bonus",
       "weapons": [],
@@ -1149,6 +1152,8 @@
       "save": "con",
       "condition": "blinded",
       "turns": 2,
+      "self_condition": "dirty_advantage",
+      "self_turns": 2,
       "icon": "res://assets/statuses/blind.webp",
       "glyph": "drops",
       "source": "original"
@@ -1160,8 +1165,8 @@
         "en": "Jeer"
       },
       "desc": {
-        "ko": "보너스 행동(횟수 제한 없음): 12칸 안 대상 지혜 내성(8 + 숙련 + 매력), 실패하면 정신 1d4와 다음 공격 불리.",
-        "en": "Bonus action (no use limit): a target within 12 tiles makes a WIS save (8 + proficiency + CHA) or takes 1d4 psychic and has Disadvantage on its next attack."
+        "ko": "보너스 행동(횟수 제한 없음): 12칸 안 대상 지혜 내성(8 + 숙련 + 매력), 실패하면 정신 1d4(5레벨 2d4, 10레벨 3d4)와 다음 공격 불리, 나는 다음 공격 유리(2턴).",
+        "en": "Bonus action (no use limit): a target within 12 tiles makes a WIS save (8 + proficiency + CHA) or takes 1d4 psychic (2d4 at level 5, 3d4 at level 10) and has Disadvantage on its next attack; you gain Advantage on your next attack (2 turns)."
       },
       "cost": "bonus",
       "weapons": [],
@@ -1170,10 +1175,13 @@
       "kind": "save_only",
       "range_tiles": 12,
       "damage": "1d4",
+      "damage_by_level": {"5": "2d4", "10": "3d4"},
       "damage_type": "psychic",
       "save": "wis",
       "condition": "mocked",
       "turns": 1,
+      "self_condition": "dirty_advantage",
+      "self_turns": 2,
       "icon": "res://assets/statuses/taunt.webp",
       "glyph": "voice",
       "source": "original"

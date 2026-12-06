@@ -169,6 +169,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		for sn: String in c.get_meta("temp_senses", []):
 			c.senses.erase(sn)  # 셋째 눈: 긴 휴식까지
 		c.set_meta("temp_senses", [])
+		c.remove_meta("intimidation_resisted")  # 위협적인 존재감을 버텨 낸 기록: 긴 휴식까지
 		if c.has_meta("base_darkvision"):
 			c.darkvision_tiles = int(c.get_meta("base_darkvision"))
 			c.remove_meta("base_darkvision")

@@ -175,6 +175,12 @@
               "save_only"
             ]
           },
+          "weapon_prop": {
+            "type": "string"
+          },
+          "damage_by_level": {
+            "type": "object"
+          },
           "weapon_kind": {
             "enum": [
               "melee",

@@ -93,7 +93,7 @@
 | 6 | 추가 공격(칼날) (swords_extra_attack) | swords | 태그 extra_attack; 부여 attacks_per_action |  |
 | 6 | 추가 공격(용맹) (valour_extra_attack) | valour | 태그 extra_attack; 부여 attacks_per_action |  |
 | 6 | 마법의 발견 (magical_discoveries) | lore | 고르기(spell) |  |
-| 6 | 대항 매혹 (countercharm) |  | 태그 countercharm; 반응 |  |
+| 6 | 대항 매혹 (countercharm) |  | 스크립트 countercharm |  |
 | 10 | 마법의 비밀 (magical_secrets) |  | 고르기(spell) |  |
 | 10 | 전문화(10레벨) (expertise_10) |  | 고르기(expertise) |  |
 
@@ -513,7 +513,7 @@
 | concentration_advantage | 집중 유리 | (몬스터 특성 또는 아직 없음) |
 | controlled_chaos | 통제된 혼돈 | sorcerer |
 | cosmic_omen | 우주의 징조 | druid |
-| countercharm | 대항 매혹 | bard |
+| countercharm | 대항 매혹 | (몬스터 특성 또는 아직 없음) |
 | crit_free_move | 치명타 뒤 이동 | (몬스터 특성 또는 아직 없음) |
 | crossbow_point_blank | 근접 석궁 | (몬스터 특성 또는 아직 없음) |
 | crossbow_wounding | 깊은 상처 석궁 | (몬스터 특성 또는 아직 없음) |

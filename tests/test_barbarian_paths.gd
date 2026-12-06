@@ -48,6 +48,16 @@ func test_berserker_frenzy() -> void:
 	Dice.force([1])
 	assert_true(Features.use(w, b, "intimidating_presence", e)["ok"])
 	assert_true(e.has_condition("frightened"), "위협적인 존재감")
+	# BG3: 횟수 제한 없음 — 버텨 낸 대상은 긴 휴식까지 다시 못 노림
+	assert_false(b.resources.has("intimidating_presence"), "자원 없음")
+	var e2 := make_creature({"team": "enemy", "hp_max": 30, "abilities": {"wis": 10}})
+	w["grid"].place(e2, Vector2i(2, 0))
+	b.reset_turn()
+	Dice.force([20])
+	assert_true(Features.use(w, b, "intimidating_presence", e2)["ok"])
+	assert_false(e2.has_condition("frightened"), "내성 성공")
+	b.reset_turn()
+	assert_false(Features.use(w, b, "intimidating_presence", e2)["ok"], "버텨 낸 대상은 다시 못 노림")
 
 
 func test_wildheart_hearts() -> void:

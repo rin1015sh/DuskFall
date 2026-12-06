@@ -72,6 +72,35 @@ func test_swashbuckler() -> void:
 	assert_eq(Actions.unavailable(w, r, "wa_d_mockery"), "", "다음 턴에도 다시 쓴다")
 	assert_eq(Actions.weapon_action_dc(r, "wa_d_mockery"), 8 + r.proficiency_bonus + r.ability_mod("cha"))
 	assert_eq(Actions.weapon_action_dc(r, "wa_d_sand"), 8 + r.proficiency_bonus + r.ability_mod("dex"))
+	assert_true(r.has_condition("dirty_advantage"), "조롱 성공 → 지저분한 유리(다음 공격 유리)")
+
+
+func test_dirty_tricks_bg3() -> void:
+	var r := _pc(4, {"subclass": "swashbuckler"})
+	var e := _foe()
+	var w := make_world([".....", "....."])
+	w["grid"].place(r, Vector2i(0, 0))
+	w["grid"].place(e, Vector2i(1, 0))
+	# 손목 튕기기는 교묘함 무기만
+	var finesse: bool = "finesse" in Combat.weapon_data(r.weapon_sets["melee"]["main"]).get("properties", [])
+	assert_eq("wa_d_flick" in Actions.weapon_actions_for(r), finesse, "교묘함 무기일 때만 손목 튕기기")
+	r.weapon_sets["melee"]["main"] = "club"
+	assert_false("wa_d_flick" in Actions.weapon_actions_for(r), "곤봉 — 손목 튕기기 없음")
+	assert_true("wa_d_sand" in Actions.weapon_actions_for(r), "모래 뿌리기는 아무 근접 무기")
+	r.reset_turn()
+	Dice.force([15, 3, 20])
+	var s: Dictionary = Actions.execute(w, r, "wa_d_sand", Vector2i(1, 0))
+	assert_true(s.get("hit", false))
+	assert_true(r.has_condition("dirty_advantage"), "모래 뿌리기 명중 → 다음 공격 유리")
+	r.reset_turn()
+	Dice.force([10, 10, 3])
+	Combat.attack(w, r, e)
+	assert_false(r.has_condition("dirty_advantage"), "공격하면 사라짐")
+	# 조롱 피해는 레벨에 따라 커짐(BG3 — 5레벨 2d4, 10레벨 3d4)
+	var wa := RulesDB.get_entry("weapon_action", "wa_d_mockery")
+	assert_eq(Actions._scaled_dice(r, wa), "1d4")
+	assert_eq(Actions._scaled_dice(_pc(5, {"subclass": "swashbuckler"}), wa), "2d4")
+	assert_eq(Actions._scaled_dice(_pc(10, {"subclass": "swashbuckler"}), wa), "3d4")
 
 
 func test_panache() -> void:

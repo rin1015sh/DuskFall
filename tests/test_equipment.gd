@@ -309,3 +309,59 @@ func test_character_sheet_free_placement() -> void:
 	sheet.drop({"kind": "inv", "item": "potion_of_healing", "slot": "", "owner": a}, bc)
 	assert_eq(int(b.inventory.get("potion_of_healing", 0)), 1, "넘기기")
 	assert_eq(sheet._layout(b, b.inventory, true, 21, 7)[3], "potion_of_healing", "그 자리에")
+
+
+class FakeScene extends Node:
+	const UiText := preload("res://scenes/ui/ui_text.gd")
+	var world: Dictionary
+	var selected: Node
+	var sheet: Control = null
+
+
+## 전리품 창 칸을 끌어 소지품 칸·장비 칸에 놓으면 그 사람이 가져간다(BG3, 2026-12-06)
+func test_loot_drag_to_sheet() -> void:
+	var Sheet := preload("res://scenes/ui/character_sheet.gd")
+	var Loot := preload("res://scenes/ui/loot_window.gd")
+	var a := _pc("fighter")
+	var b := _pc("rogue")
+	var w := make_world(["...."])
+	w["party"] = [a, b]
+	w["grid"].place(a, Vector2i(0, 0))
+	w["grid"].place(b, Vector2i(2, 0))
+	w["grid"].place_object(Vector2i(1, 0), {"kind": "chest", "loot": {"rations": 2, "ring_of_protection": 1}})
+	var sc := FakeScene.new()
+	sc.world = w
+	sc.selected = a
+	tree.root.add_child(sc)
+	own(sc)
+	var lw: Control = Loot.new()
+	tree.root.add_child(lw)
+	own(lw)
+	lw.open_object(sc, Vector2i(1, 0))
+	var sheet: Control = Sheet.new()
+	tree.root.add_child(sheet)
+	own(sheet)
+	sheet.show_for(w, a)
+	var cell: Control = Sheet.ItemSlot.new()
+	cell.kind = "cell"
+	cell.member = b
+	cell.index = 5
+	cell.sheet = sheet
+	own(cell)
+	var data := {"kind": "loot", "item": "rations", "slot": "", "window": lw}
+	assert_true(cell._can_drop_data(Vector2.ZERO, data), "전리품 → 소지품 칸")
+	sheet.drop(data, cell)
+	assert_eq(int(b.inventory.get("rations", 0)), 2, "놓은 칸 주인(b)이 가져감")
+	assert_false(lw.contents().has("rations"), "상자에서 빠짐")
+	assert_eq(sheet._layout(b, b.inventory, true, 12, 6)[5], "rations", "놓은 자리에")
+	var slot: Control = Sheet.ItemSlot.new()
+	slot.kind = "slot"
+	slot.slot = "ring1"
+	slot.member = a
+	slot.sheet = sheet
+	own(slot)
+	var data2 := {"kind": "loot", "item": "ring_of_protection", "slot": "", "window": lw}
+	assert_true(slot._can_drop_data(Vector2.ZERO, data2), "전리품 → 장비 칸")
+	sheet.drop(data2, slot)
+	assert_eq(a.equipment.get("ring1", ""), "ring_of_protection", "바로 장착")
+	assert_false(lw.visible, "다 비면 창이 닫힘")
