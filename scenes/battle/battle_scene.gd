@@ -31,6 +31,7 @@ const Rehearsal := preload("res://scripts/rules/rehearsal.gd")
 const Quests := preload("res://scripts/rules/quests.gd")
 const ReactionPrompt := preload("res://scenes/ui/reaction_prompt.gd")
 const ScreenFade := preload("res://scenes/ui/screen_fade.gd")
+const HpBar := preload("res://scenes/ui/hp_bar.gd")
 const DefeatScreen := preload("res://scenes/ui/defeat_screen.gd")
 const Exploration := preload("res://scripts/rules/exploration.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -115,7 +116,7 @@ var tooltip_label: Label
 ## BG3식 대상 정보 막대(위 가운데)·커서 옆 확률
 var target_panel: PanelContainer
 var tp_name: Label
-var tp_bar: ProgressBar
+var tp_bar: Control  # 대상 판 HP 막대(HpBar — 따라오는 막대·피해 미리보기)
 var tp_hp: Label
 var tp_conds: HBoxContainer
 var tp_chips: HBoxContainer
@@ -1380,9 +1381,19 @@ func _advance() -> void:
 			defeat_win.open(_can_load_here())
 			defeat_win.move_to_front()
 		if tm.result == "victory":
-			get_tree().create_timer(2.2).timeout.connect(func() -> void:
+			# 승리 배너는 마지막 적 연출(느린 화면) 뒤에 페이드로 떠서 2.2초 머문다(검토 P2-5)
+			var wait: float = vfx.finale_t if vfx != null else 0.0
+			vfx.finale_t = 0.0
+			banner.modulate.a = 0.0
+			var btw := banner.create_tween()
+			btw.tween_interval(wait)
+			btw.tween_property(banner, "modulate:a", 1.0, 0.35)
+			btw.tween_interval(2.2)
+			btw.tween_property(banner, "modulate:a", 0.0, 0.4)
+			btw.tween_callback(func() -> void:
 				if banner.text == UiText.t("victory"):
-					banner.visible = false)
+					banner.visible = false
+				banner.modulate.a = 1.0)
 		Sfx.play("victory" if tm.result == "victory" else "defeat", {"delay": 0.5})  # 마지막 쓰러짐 소리 뒤에
 		if tm.result == "victory" and not args.has("autoplay"):
 			# 이기면 탐험으로 돌아간다(경험치·구역 보상)
@@ -1446,6 +1457,7 @@ func _flash_banner(text: String, stay := 1.2, col: Color = S.GOLD) -> void:
 	banner.add_theme_color_override("font_color", col)
 	banner.text = text
 	banner.visible = true
+	banner.modulate.a = 1.0
 	get_tree().create_timer(stay).timeout.connect(func() -> void:
 		if banner.text == text:
 			banner.visible = false)
@@ -1559,11 +1571,20 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 	var info := Actions.target_info(t)
 	_tp_creature = t
 	tp_name.text = "%s  %s" % [info["name"], UiText.t("level_short") % int(info["level"])]
-	tp_bar.max_value = maxi(1, int(info["hp_max"]))
-	tp_bar.value = int(info["hp"])
+	tp_bar.creature = t
+	tp_bar.hp_override = int(info["hp"])
+	tp_bar.max_override = maxi(1, int(info["hp_max"]))
 	var col: Color = S.HP_ALLY if t.team == "party" else (S.HP_ENEMY if selected != null and selected.is_hostile_to(t) else S.MOVE)
-	tp_bar.add_theme_stylebox_override("fill", S.bar_fill(col))
+	tp_bar.color = col
+	# 피해 미리보기(검토 P2-2): 노리는 공격의 피해 범위만큼 깎일 몫이 깜박이고, 최대 피해로 쓰러뜨릴 수 있으면 '처치 가능'
+	var dmg: Dictionary = preview_data.get("damage", {}) if t != selected else {}
+	tp_bar.preview_min = int(dmg.get("min", 0))
+	tp_bar.preview_max = int(dmg.get("max", 0))
+	tp_bar.queue_redraw()
+	var kill := not dmg.is_empty() and int(dmg.get("max", 0)) >= int(info["hp"]) + int(info["temp_hp"])
 	tp_hp.text = "%d/%d%s" % [int(info["hp"]), int(info["hp_max"]), "  (+%d)" % int(info["temp_hp"]) if int(info["temp_hp"]) > 0 else ""]
+	if kill:
+		tp_hp.text += "   " + UiText.t("can_kill")
 	for ch in tp_conds.get_children():
 		ch.queue_free()
 	for cd: Dictionary in info["conditions"]:
@@ -1637,7 +1658,7 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 	if mode.begins_with("act:"):
 		var ap: Dictionary = Actions.preview(world, c, mode.trim_prefix("act:"), cell, exploring)
 		var ao := {"valid": ap.get("valid", false), "text": "\n".join(PackedStringArray(ap.get("lines", [])))}
-		for k: String in ["chance", "advantage", "disadvantage", "mods", "blocked"]:
+		for k: String in ["chance", "advantage", "disadvantage", "mods", "blocked", "damage"]:
 			if ap.has(k):
 				ao[k] = ap[k]
 		if ap.has("warning"):
@@ -1687,6 +1708,7 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 				return {"valid": false, "text": UiText.t("blocked") % p.get("reason", ""), "chance": p.get("hit_chance", 0.0), "blocked": true}
 			return {"valid": false, "text": UiText.t("blocked") % p.get("reason", "")}
 		out["chance"] = p["hit_chance"]
+		out["damage"] = p["damage"]
 		out.merge(Actions.roll_chips(p), true)
 		var ffw := Actions.friendly_fire_warning(c, target)
 		if ffw != "":
@@ -2810,7 +2832,9 @@ func _build_ui() -> void:
 	bar_box.custom_minimum_size = Vector2(400, 18)
 	bar_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tpv.add_child(bar_box)
-	tp_bar = S.bar(S.HP_ENEMY, Vector2(400, 18))
+	tp_bar = HpBar.new()
+	tp_bar.custom_minimum_size = Vector2(400, 18)
+	tp_bar.size = Vector2(400, 18)
 	bar_box.add_child(tp_bar)
 	tp_hp = Label.new()
 	tp_hp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3100,13 +3124,21 @@ func _order_portrait(c: Node, current: bool) -> Control:
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	v.add_child(tr)
-	var bar := S.bar(S.HP_ALLY if c.team == "party" else S.HP_ENEMY, Vector2(42 * k, 5))
-	bar.max_value = c.hp_max
-	bar.value = c.hp
+	var bar := _hp_bar(c, S.HP_ALLY if c.team == "party" else S.HP_ENEMY, Vector2(42 * k, 5))
 	bar.visible = c.team == "party" or ActorView.reveal_hp  # BG3: 적 HP는 마우스를 올렸을 때만(대상 막대)
 	v.add_child(bar)
 	p.tooltip_text = "%s  HP %d/%d  (%d)" % [c.label(), c.hp, c.hp_max, c.initiative] if c.team == "party" else "%s  (%d)" % [c.label(), c.initiative]
 	return p
+
+
+## 따라오는 HP 막대(scenes/ui/hp_bar.gd)
+func _hp_bar(c: Node, col: Color, sz: Vector2) -> Control:
+	var bar: Control = HpBar.new()
+	bar.creature = c
+	bar.color = col
+	bar.custom_minimum_size = sz
+	bar.size = sz
+	return bar
 
 
 ## 왼쪽 파티 초상(BG3: 세로 사각 초상, 아래 HP 글자, 옆에 상태 아이콘). 누르면 선택.
@@ -3162,9 +3194,7 @@ func _party_card(c: Node) -> Control:
 	elif c.is_down():
 		tr.modulate = Color(0.75, 0.5, 0.5)
 	b.add_child(tr)
-	var bar := S.bar(S.HP, Vector2(64, 5))
-	bar.max_value = c.hp_max
-	bar.value = c.hp
+	var bar := _hp_bar(c, S.HP, Vector2(64, 5))
 	bar.position = Vector2(3, 66)
 	b.add_child(bar)
 	var hpl := Label.new()

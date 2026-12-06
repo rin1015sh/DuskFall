@@ -69,6 +69,7 @@ var _fx: Array = []  # 화면 글자
 var _sp: Array = []  # 도트 효과 {node, name, t, speed, life, delay, follow, from, to, light}
 var _status: Dictionary = {}  # 생물 → {조건 id: 효과 항목}
 var _pending_bolt: Dictionary = {}  # 주문 탄: 공격 굴림(on_after_attack_roll)이 맞았을 때만 맞는 자리 효과 {caster, fam, fly}
+var finale_t := 0.0  # 마지막 적 연출 길이(초 — battle_scene이 승리 배너를 그 뒤에 띄운다)
 var _text_delay := 0.0  # 빗나감 글자를 탄이 닿을 때 띄운다
 var _pending_area := {}  # 같은 프레임 범위 주문: {center, rad, fam, cd} — 대상마다 고리가 닿는 때까지 피해 숫자·쓰러짐을 미룬다
 var _fire: Dictionary = {}  # 칸 → Sprite3D
@@ -186,6 +187,34 @@ func hitstop(dur: float) -> void:
 		return
 	Engine.time_scale = 0.05
 	get_tree().create_timer(dur, true, false, true).timeout.connect(func() -> void: Engine.time_scale = 1.0)
+
+
+## 마지막 적이 쓰러졌나(전투 중, 파티와 적대하는 살아 있는 생물이 이것뿐이었다)
+func is_last_foe(c: Node) -> bool:
+	var w: Dictionary = scene.world
+	if w.get("turns") == null or not w["turns"].in_combat or c.team == "party" or scene.party.is_empty():
+		return false
+	var p0: Node = scene.party[0]
+	if not p0.is_hostile_to(c):
+		return false
+	for o: Node in w["grid"].creatures():
+		if o != c and not o.dead and not o.is_down() and o.team != "party" and p0.is_hostile_to(o):
+			return false
+	return true
+
+
+## 마지막 적 연출(검토 P2-5): 맞는 순간 멈칫 0.12초 + 흔들림 → 0.55초 느린 화면(쓰러짐 동작이 보이게) → battle_scene이 승리 배너를 페이드로.
+## 도트 화면은 확대가 정수 단계라 1.08배 확대 대신 느린 화면으로(캡처 중엔 하지 않는다).
+func finale(delay: float) -> void:
+	finale_t = delay + 0.12 + 0.55
+	if fixed_dt > 0.0:
+		return
+	_later(delay, func() -> void:
+		shake(0.1)
+		hitstop(0.12)
+		get_tree().create_timer(0.12, true, false, true).timeout.connect(func() -> void:
+			Engine.time_scale = 0.4
+			get_tree().create_timer(0.55, true, false, true).timeout.connect(func() -> void: Engine.time_scale = 1.0)))
 
 
 ## 화면 흔들림(유닛). battle_scene._apply_camera가 shake_offset()을 더한다(도트 카메라는 그림 도트 격자에 맞춰 끊는다).
@@ -323,7 +352,7 @@ func _on_attack(res: Dictionary) -> void:
 	_hold(t, fly)  # 대상의 피격·쓰러짐 그림도 탄이 닿을 때(판정은 이미 끝났다)
 	if not hit:
 		_later(fly, func() -> void: Sfx.play("miss"))
-		_fx.append({"type": "text", "at": _pos(t), "text": "빗나감", "t": -fly, "life": 0.9, "col": Color(0.7, 0.7, 0.7)})
+		_text_fx(t, "빗나감", fly, 0.9, Color(0.7, 0.7, 0.7))
 
 
 func _on_damage(info: Dictionary) -> void:
@@ -338,14 +367,32 @@ func _on_damage(info: Dictionary) -> void:
 	if _pending_area.is_empty():
 		var key: String = Sfx.damage_key(dtype, info.get("opts", {}).get("crit", false))
 		_later(delay, func() -> void: Sfx.play(key))
-	_fx.append({"type": "text", "at": _pos(t), "text": str(int(info["amount"])), "t": -delay, "life": 1.0,
-		"col": DMG_COL.get(dtype, Color(1.0, 0.85, 0.75)), "big": info.get("opts", {}).get("crit", false)})
+	_text_fx(t, str(int(info["amount"])), delay, 1.0, DMG_COL.get(dtype, Color(1.0, 0.85, 0.75)), info.get("opts", {}).get("crit", false))
+
+
+## 떠오르는 글자(피해·회복·빗나감). 같은 대상에 아직 떠 있는 글자가 있으면 옆으로 비켜 쌓는다(검토 P2-3: 0 → 오른쪽 → 왼쪽 → …).
+func _text_fx(t: Variant, text: String, delay: float, life: float, col: Color, big := false) -> void:
+	var n := 0
+	for f: Dictionary in _fx:
+		if f["type"] == "text" and f.get("who") == t and float(f["t"]) < float(f["life"]) * 0.6:
+			n += 1
+	var dx: float = 0.0 if n == 0 else (20.0 * ceil(n / 2.0) * (1.0 if n % 2 == 1 else -1.0))
+	_fx.append({"type": "text", "at": _pos(t), "text": text, "t": -delay, "life": life, "col": col, "big": big, "who": t, "dx": dx, "dy": -8.0 * mini(n, 3)})
+
+
+## 튀어 오름 크기: 0.04초에 0.7 → 1.3배, 0.12초까지 1배로(검토 P2-3)
+static func text_pop(t: float) -> float:
+	if t < 0.04:
+		return lerpf(0.7, 1.3, t / 0.04)
+	if t < 0.12:
+		return lerpf(1.3, 1.0, (t - 0.04) / 0.08)
+	return 1.0
 
 
 func _on_heal(info: Dictionary) -> void:
 	if scene.views.has(info.get("target")) and int(info.get("amount", 0)) > 0:
 		_play("heal", _foot(info["target"]), {"light": "heal", "power": 0.5})
-		_fx.append({"type": "text", "at": _pos(info["target"]), "text": "+%d" % int(info["amount"]), "t": 0.0, "life": 1.0, "col": Color(0.5, 0.95, 0.5)})
+		_text_fx(info["target"], "+%d" % int(info["amount"]), 0.0, 1.0, Color(0.5, 0.95, 0.5))
 
 
 func _on_spell(ctx: Dictionary) -> void:
@@ -544,6 +591,8 @@ func _on_down(info: Dictionary) -> void:
 	var c: Variant = info.get("creature")
 	if scene.views.has(c):
 		_later(0.12 + _delay_for(c), func() -> void: Sfx.play("body_fall"))
+	if scene.views.has(c) and is_last_foe(c):
+		finale(_delay_for(c))
 	if scene.views.has(c) and str(c.get("species_id")) == "":
 		_play("death", _foot(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
 
@@ -705,10 +754,12 @@ func _draw() -> void:
 		match f["type"]:
 			"text":
 				var size := 26 if f.get("big", false) else 20
-				draw_set_transform(sp["at"], 0, Vector2(z, z))
+				var pop := text_pop(float(f["t"]))
+				var rise := 1.0 - pow(1.0 - k, 3.0)  # ease-out 상승
+				draw_set_transform(sp["at"] + Vector2(float(f.get("dx", 0.0)), float(f.get("dy", 0.0)) - 34.0 * rise) * z, 0, Vector2(z, z) * pop)
 				# 너비를 글자에 맞춘다(고정 너비면 '빗나감'이 '빗나'로 잘렸다)
 				var w := font.get_string_size(f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-				var at := Vector2(-w / 2.0, -30 * k)
+				var at := Vector2(-w / 2.0, 0.0)
 				draw_string_outline(font, at, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color(0, 0, 0, 1.0 - k))
 				draw_string(font, at, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(col, 1.0 - k * 0.8))
 

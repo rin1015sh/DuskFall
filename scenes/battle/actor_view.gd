@@ -6,6 +6,7 @@ extends Node3D
 ## 발밑 그림자·선택 고리는 바닥에 눕힌 판, HP 막대·알아챔 표시는 화면 위(Hud)에 그린다.
 ## 규칙 엔진이 칸을 옮기면(on_enter_tile) 칸 사이를 걸어서 따라간다(높이가 다르면 비탈처럼).
 
+const HpBar := preload("res://scenes/ui/hp_bar.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const FRAME := Vector2i(72, 108)
 const WALK_CYCLE := [2, 1, 0, 1, 2, 3, 4, 3]
@@ -64,7 +65,12 @@ var _hk := 1.0  # 컷아웃 그림 px → 화면 px(키·HP 막대 높이)
 
 class Hud extends Node2D:
 	## 화면 위 표시: HP 막대·임시 HP·알아챔(?, !). 3D 발 위치를 화면에 투영해 그린다.
+	## HP는 탄·효과가 닿을 때(_last_hp — hold 동안 그대로) 줄고, 흰 막대가 따라 줄어든다(HpBar.trail_of — 검토 P2-1).
 	var view: Node3D
+
+	func _process(_d: float) -> void:
+		if view != null and view.creature != null and HpBar.trailing(view.creature):
+			queue_redraw()
 
 	func _draw() -> void:
 		var cam := view.get_viewport().get_camera_3d()
@@ -78,10 +84,13 @@ class Hud extends Node2D:
 		var head: float = view.sprite_px_height()
 		var top := Vector2(0, -head - 6)
 		var w := 46.0
-		var ratio: float = float(c.hp) / maxf(c.hp_max, 1)
+		var ratio: float = clampf(float(view._last_hp) / maxf(c.hp_max, 1), 0.0, 1.0)
+		var trail: float = HpBar.trail_of(c, ratio)
 		if c.team == "party" or view.reveal_hp:
 			draw_rect(Rect2(top + Vector2(-w / 2, 0), Vector2(w, 6)), Color(0, 0, 0, 0.7))
 			var col2: Color = {"party": Color(0.3, 0.85, 0.35), "enemy": Color(0.9, 0.3, 0.25)}.get(c.team, Color(0.9, 0.75, 0.3))
+			if trail > ratio:
+				draw_rect(Rect2(top + Vector2(-w / 2 + 1, 1), Vector2((w - 2) * trail, 4)), HpBar.TRAIL_COL)
 			draw_rect(Rect2(top + Vector2(-w / 2 + 1, 1), Vector2((w - 2) * ratio, 4)), col2)
 		# 알아챔 표시(5단계): 의심·수색 = ?, 발견 = !
 		var mark := ""

@@ -5,6 +5,15 @@
 
 ## 2026-12-06
 
+### 손맛 P1 다섯 + P2 네 가지(검토 문서 docs/review/2026-12-06_feel_review.md)
+- 무엇: P1 — 못 쓰는 칸 흔들기(hotbar.shake)·못 씀/눌림 버튼 상자(S.slot_off·slot_pressed·pill_pressed·pill_disabled), 패배 화면(scenes/ui/defeat_screen.gd — 이 맵 빠른 저장 불러오기·처음부터),
+  전환 페이드 + 지역 이름(scenes/ui/screen_fade.gd — 게임 시작·맵 이동), Esc = 맨 위 창부터 닫기(close_top_window).
+  P2 — 따라오는 HP 막대(scenes/ui/hp_bar.gd, 생물마다 흐름 공유 — 머리 위는 탄이 닿을 때 줄고 흰 막대가 0.15초 뒤 따라옴), 대상 판 피해 미리보기 + ☠ 처치 가능(무기 공격·던지기 preview damage),
+  피해 숫자 튀어 오름·같은 대상 비켜 쌓기(vfx._text_fx), 마지막 적 연출(멈칫·흔들림·느린 화면 → 승리 배너 페이드).
+- 왜: 사용자 'ㄱㄱ'(검토 문서 남은 항목 중 P1 + P2 1·2·3·5부터).
+- 확인: 캡처(--defeat_win·--fade=1·공격 피해 숫자 시트), 테스트 830 통과(tests/test_ui_flow.gd 새로).
+- 남은 것: 검토 P2 4·6~14, P3. 패배 화면 불러오기는 같은 맵 저장만(맵 넘어 불러오기는 아직).
+
 ### 인장 안 문양을 두꺼운 고딕 문장으로
 - 무엇: crest_icon.gd에 전용 문장 42종(_emblem — 클래스 12·하위 클래스 문양 전부·멀티클래스 버튼 십자). 붓획 선 대신 채운 도형(F)·좌우 대칭(mir)·끝이 뾰족한 띠(taper)·새긴 홈(G)·파인 구멍(H)으로,
   금속 결(왼쪽 위 밝음)·빛 쪽 밝은 비탈 테·진한 윤곽·바닥 그림자. 클래스 인장 판 조금 키움. 확인 시트 tools/crest_sheet.tscn.

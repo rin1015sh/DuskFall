@@ -64,6 +64,7 @@ const TEXT := {
 	"defeat_restart": {"ko": "처음부터", "en": "Start Over"},
 	"defeat_no_save": {"ko": "이 지역에서 저장한 것이 없다", "en": "No save in this area"},
 	"loading": {"ko": "불러오는 중…", "en": "Loading…"},
+	"can_kill": {"ko": "☠ 처치 가능", "en": "☠ Can kill"},
 	"move_cost": {"ko": "이동 %d칸 (남은 %d)", "en": "Move %d (left %d)"},
 	"opportunity": {"ko": "기회 공격 %d회", "en": "%d opportunity attack(s)"},
 	"hit_chance": {"ko": "명중 %d%%", "en": "Hit %d%%"},

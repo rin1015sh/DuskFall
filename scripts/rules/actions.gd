@@ -365,6 +365,7 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 			out["lines"].append("명중 %d%%" % roundi(p["hit_chance"] * 100))
 			out["lines"].append("피해 %d~%d" % [p["damage"]["min"], p["damage"]["max"]])
 			out["chance"] = p["hit_chance"]
+			out["damage"] = p["damage"]  # 대상 판 피해 미리보기(검토 P2-2)
 			out.merge(roll_chips(p), true)
 			if key.begins_with("sneak_"):
 				out["lines"].append("급소 공격 +%dd6(조건이 맞으면)" % sneak_dice(c))
@@ -413,6 +414,8 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 			if not pa.get("valid", true):
 				return {"valid": false, "lines": [str(pa.get("reason", ""))]}
 			out["chance"] = pa.get("hit_chance", 0.0)
+			if pa.has("damage"):
+				out["damage"] = pa["damage"]
 			out["lines"].append("명중 %d%% · 피해 %s" % [roundi(float(pa.get("hit_chance", 0.0)) * 100), "%d~%d" % [int(pa["damage"]["min"]), int(pa["damage"]["max"])] if pa.has("damage") else ""])
 		"throw_item":
 			var rng := Combat.gear_throw_range(c, RulesDB.get_entry("item", key.get_slice(":", 1)))
