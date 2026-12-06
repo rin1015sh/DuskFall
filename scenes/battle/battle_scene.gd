@@ -18,12 +18,16 @@ const InputRouter := preload("res://scenes/battle/input_router.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
+const NotifyFeed := preload("res://scenes/ui/notify_feed.gd")
+const MenuDock := preload("res://scenes/ui/menu_dock.gd")
+const LogFormat := preload("res://scenes/ui/log_format.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const SimpleAI := preload("res://scripts/ai/simple_ai.gd")
 const Rehearsal := preload("res://scripts/rules/rehearsal.gd")
+const Quests := preload("res://scripts/rules/quests.gd")
 const ReactionPrompt := preload("res://scenes/ui/reaction_prompt.gd")
 const Exploration := preload("res://scripts/rules/exploration.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -130,6 +134,11 @@ var _tick_acc := 0.0
 var follow := true
 ## 로그: 전투 중에는 보이고, 탐험 중에는 L 키로 켤 때만(BG3처럼 화면을 비움)
 var log_forced := false
+var log_btn: Button
+var notify: Control  # 화면 알림(획득·경험치·레벨 업·일지·실패 이유 — scenes/ui/notify_feed.gd)
+var _gained: Array = []  # 이번 프레임에 얻은 아이템(소리 한 번)
+var _lvl_noted: Dictionary = {}  # 레벨 업 가능 알림을 낸 캐릭터 → 그때 레벨
+var _journal_sig := ""
 var dlg: RefCounted = null
 var dlg_panel: PanelContainer
 var dlg_text: RichTextLabel
@@ -550,6 +559,11 @@ func _ready() -> void:
 			var ask_all: bool = args.get("ask", "1") == "all" and r != "opportunity_attack"  # --ask=all: 기능 반응도 묻기(시험용)
 			c.reaction_settings[r] = "ask" if (lv > 0 and args.get("ask", "1") != "0") or ask_all else "auto"
 	_build_ui()
+	EventBus.on_item_gained.connect(_on_item_gained)  # 화면 알림(메서드라 장면이 사라지면 저절로 끊긴다)
+	EventBus.on_xp_gained.connect(_on_xp_gained)
+	if args.has("show_log"):
+		log_forced = true  # 캡처용: --show_log(기록 창 켜고 시작)
+		log_btn.set_pressed_no_signal(true)
 	if args.has("combat") or args.has("autoplay"):
 		_begin_battle()
 		return
@@ -580,7 +594,11 @@ func _ready() -> void:
 			Progression.level_up(world, selected, cid, ex)
 	if args.has("give"):
 		for it: String in str(args["give"]).split(","):
-			selected.inventory[it] = int(selected.inventory.get(it, 0)) + 1  # 시험용: --give=아이템,아이템
+			Interact.gain(world, it, 1, selected)  # 시험용: --give=아이템,아이템(획득 알림도 뜬다)
+	if args.has("xp"):
+		Progression.award(world, int(args["xp"]), "시험")  # 시험용: --xp=<경험치>(알림·레벨 업 가능 알림 확인)
+	if args.has("notify_err"):
+		notify.error(str(args["notify_err"]))  # 캡처용: --notify_err=<글>(가운데 실패 글)
 	if args.has("equip"):
 		for it: String in str(args["equip"]).split(","):
 			Equipment.equip(world, selected, it)  # 시험용: --equip=아이템,아이템(소지품에 있어야)
@@ -1042,6 +1060,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_journal()  # 퀘스트 일지(B17)
 		elif key == KEY_L:
 			log_forced = not log_forced
+			if log_btn != null:
+				log_btn.set_pressed_no_signal(log_forced)
+				log_btn.get_child(0).queue_redraw()
 			_refresh()
 		elif (key == KEY_ENTER or key == KEY_KP_ENTER) and not _picked.is_empty():
 			_cast_picked()
@@ -1314,6 +1335,10 @@ func _advance() -> void:
 	if not tm.in_combat:
 		banner.text = UiText.t("victory") if tm.result == "victory" else UiText.t("defeat")
 		banner.visible = true
+		if tm.result == "victory":
+			get_tree().create_timer(2.2).timeout.connect(func() -> void:
+				if banner.text == UiText.t("victory"):
+					banner.visible = false)
 		Sfx.play("victory" if tm.result == "victory" else "defeat", {"delay": 0.5})  # 마지막 쓰러짐 소리 뒤에
 		if tm.result == "victory" and not args.has("autoplay"):
 			# 이기면 탐험으로 돌아간다(경험치·구역 보상)
@@ -2039,9 +2064,52 @@ func _use_inspiration() -> bool:
 	return dlg_use_insp != null and dlg_use_insp.button_pressed
 
 
+## 얻은 아이템 → 오른쪽 알림 + 소리(같은 프레임에 여럿이면 한 번 — 금화·희귀 구별).
+func _on_item_gained(_c: Object, item: String, n: int) -> void:
+	notify.item(item, n)
+	if _gained.is_empty():
+		call_deferred("_flush_gained")
+	_gained.append(item)
+
+
+func _flush_gained() -> void:
+	Sfx.play(Sfx.pickup_key(_gained))
+	_gained.clear()
+
+
+## 경험치 → 알림, 레벨 업을 할 수 있게 된 캐릭터도 한 번씩 알린다.
+func _on_xp_gained(amount: int, _why: String) -> void:
+	notify.push("xp", UiText.t("xp_gain"), amount, S.GOLD_SOFT, null, true)
+	var ready: Array = []
+	for c: Node in party:
+		if Progression.can_level_up(world, c) and int(_lvl_noted.get(c, 0)) != c.level:
+			_lvl_noted[c] = c.level
+			ready.append(c.label())
+	if not ready.is_empty():
+		notify.push("lvl", UiText.t("level_up_ready") % ", ".join(ready), 0, S.GOLD)  # 한 줄로(파티 넷이면 넷 줄이 되지 않게)
+
+
+## 일지가 바뀌었으면(새 퀘스트·단계·완료) 알림. 처음 한 번은 기준만 잡는다.
+func _check_journal() -> void:
+	var j := Quests.journal(world)
+	var parts: Array = []
+	for q: Dictionary in j:
+		parts.append("%s:%d:%s" % [q["id"], q["steps"].size(), q["done"]])
+	var sig := "|".join(parts)
+	if _journal_sig != "" and sig != _journal_sig:
+		var old := _journal_sig.split("|")
+		for i in j.size():
+			if not parts[i] in old:
+				notify.push("quest:" + str(j[i]["id"]), UiText.t("journal_updated") % UiText.name_of(j[i]["name"]), 0, S.GOLD_SOFT)
+				Sfx.play("page")
+	_journal_sig = sig if sig != "" else "-"
+
+
 func _notify(r: Dictionary) -> void:
 	if not r.get("ok", true):
 		Sfx.play("ui_denied")
+		if notify != null:
+			notify.error(str(r.get("reason", "")))
 	if not r.get("ok", true) and r.has("reason"):
 		Dice.log_text(r["reason"])
 
@@ -2061,6 +2129,10 @@ func _rest(kind: String) -> void:
 func _save() -> void:
 	var err := SaveGame.write("quick", world)
 	Dice.log_text(UiText.t("saved") if err == OK else UiText.t("blocked") % str(err))
+	if err == OK:
+		notify.push("save", UiText.t("saved"))
+	else:
+		notify.error(UiText.t("blocked") % str(err))
 	_refresh()
 
 
@@ -2551,25 +2623,29 @@ func _build_ui() -> void:
 	party_box.position = Vector2(12, 90)
 	party_box.add_theme_constant_override("separation", 8)
 	root.add_child(party_box)
-	# 왼쪽 위: 캐릭터 창 버튼, 오른쪽 위: 미니맵
-	var sheet_btn := Button.new()
-	sheet_btn.text = UiText.t("character") + " (I)"
-	sheet_btn.position = Vector2(12, 12)
-	sheet_btn.focus_mode = Control.FOCUS_NONE
-	sheet_btn.pressed.connect(_toggle_sheet)
-	root.add_child(sheet_btn)
-	var book_btn := Button.new()
-	book_btn.text = UiText.t("spells_window") + " (K)"
-	book_btn.position = Vector2(150, 12)
-	book_btn.focus_mode = Control.FOCUS_NONE
-	book_btn.pressed.connect(_toggle_spellbook)
-	root.add_child(book_btn)
-	var journal_btn := Button.new()
-	journal_btn.text = UiText.t("journal") + " (J)"
-	journal_btn.position = Vector2(270, 12)
-	journal_btn.focus_mode = Control.FOCUS_NONE
-	journal_btn.pressed.connect(_toggle_journal)
-	root.add_child(journal_btn)
+	# 오른쪽 아래: 메뉴 아이콘 칸(BG3 배치 — 캐릭터·주문·일지·기록, 세로 한 줄이라 좁은 화면에서도 단축 막대와 겹치지 않는다)
+	var dock := VBoxContainer.new()
+	dock.anchor_left = 1.0
+	dock.anchor_right = 1.0
+	dock.anchor_top = 1.0
+	dock.anchor_bottom = 1.0
+	dock.offset_left = -54
+	dock.offset_right = -14
+	dock.offset_bottom = -10
+	dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	dock.add_theme_constant_override("separation", 6)
+	root.add_child(dock)
+	for spec: Array in [["bag", UiText.t("character") + " (I)", _toggle_sheet], ["book", UiText.t("spells_window") + " (K)", _toggle_spellbook],
+			["scroll", UiText.t("journal") + " (J)", _toggle_journal]]:
+		var mb := MenuDock.button(spec[0], spec[1])
+		mb.pressed.connect(spec[2])
+		dock.add_child(mb)
+	log_btn = MenuDock.button("log", UiText.t("log_window") + " (L)", 40, true, true)
+	log_btn.pressed.connect(func() -> void:
+		log_forced = log_btn.button_pressed
+		_refresh())
+	dock.add_child(log_btn)
+	# 오른쪽 위: 미니맵
 	minimap = Minimap.new()
 	minimap.anchor_left = 1.0
 	minimap.anchor_right = 1.0
@@ -2583,32 +2659,23 @@ func _build_ui() -> void:
 	var vbox := HBoxContainer.new()
 	vbox.anchor_left = 1.0
 	vbox.anchor_right = 1.0
-	vbox.offset_left = -330  # 버튼 셋(HP·턴제·강조)
+	vbox.offset_left = -200  # 둥근 아이콘 셋(HP·턴제·강조) — 미니맵 아래 가운데
 	vbox.offset_right = -10
-	vbox.offset_top = 202
+	vbox.offset_top = 200
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	vbox.add_theme_constant_override("separation", 6)
 	root.add_child(vbox)
-	hp_btn = Button.new()
-	hp_btn.text = UiText.t("toggle_hp")
-	hp_btn.toggle_mode = true
-	hp_btn.focus_mode = Control.FOCUS_NONE
+	hp_btn = MenuDock.button("heart", UiText.t("toggle_hp"), 34, false, true)
 	hp_btn.pressed.connect(func() -> void:
 		ActorView.reveal_hp = hp_btn.button_pressed
 		_refresh())
 	vbox.add_child(hp_btn)
-	turn_btn = Button.new()
-	turn_btn.text = UiText.t("toggle_turn")
-	turn_btn.toggle_mode = true
-	turn_btn.focus_mode = Control.FOCUS_NONE
+	turn_btn = MenuDock.button("turn", UiText.t("toggle_turn"), 34, false, true)
 	turn_btn.pressed.connect(func() -> void:
 		turn_btn.button_pressed = manual_on  # 실제 상태는 _toggle_turn_mode가 정한다
 		_toggle_turn_mode())
 	vbox.add_child(turn_btn)
-	hl_btn = Button.new()
-	hl_btn.text = UiText.t("toggle_highlight")
-	hl_btn.toggle_mode = true
-	hl_btn.focus_mode = Control.FOCUS_NONE
+	hl_btn = MenuDock.button("eye", UiText.t("toggle_highlight"), 34, false, true)
 	hl_btn.pressed.connect(func() -> void:
 		alt_highlight = hl_btn.button_pressed
 		highlights.queue_redraw())
@@ -2652,8 +2719,9 @@ func _build_ui() -> void:
 	log_box.anchor_right = 1.0
 	log_box.offset_left = -330
 	log_box.offset_right = -10
-	log_box.offset_top = 242  # 미니맵 아래 보기 버튼(202~234) 밑에서 — 버튼을 가리지 않게
+	log_box.offset_top = 242  # 미니맵 아래 아이콘(200~234) 밑에서 — 켰을 때만 보인다(L·오른쪽 아래 기록 버튼)
 	log_box.offset_bottom = 452
+	log_box.visible = false
 	log_box.scroll_following = true
 	log_box.add_theme_font_size_override("normal_font_size", 12)
 	log_box.add_theme_color_override("default_color", S.TEXT_DIM)
@@ -2808,6 +2876,8 @@ func _build_ui() -> void:
 	spellbook = SpellbookWindow.new()
 	spellbook.changed.connect(_refresh)
 	root.add_child(spellbook)
+	notify = NotifyFeed.new()
+	root.add_child(notify)
 	banner = S.title("", 44)
 	banner.set_anchors_preset(Control.PRESET_CENTER)
 	banner.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -2898,7 +2968,7 @@ func _refresh() -> void:
 		v.current = v.creature in tm.current_group()
 		v.selected = v.creature == selected
 		v.sync()
-	round_label.text = UiText.t("exploring") if exploring else UiText.t("round") % tm.round_number
+	round_label.text = "" if exploring else UiText.t("round") % tm.round_number
 	for ch in order_box.get_children():
 		ch.queue_free()
 	for c: Node in tm.order:
@@ -2909,7 +2979,7 @@ func _refresh() -> void:
 		ch.queue_free()
 	for c: Node in party:
 		party_box.add_child(_party_card(c))
-	log_box.visible = log_forced or (not exploring and log_box.get_parsed_text().strip_edges() != "")  # 빈 기록 창은 숨긴다
+	log_box.visible = log_forced  # 기록 창은 켤 때만(BG3 — 결과는 알림·피해 숫자로 보인다)
 	for m: Node in world.get("summons", []):
 		if is_instance_valid(m) and not views.has(m) and world["grid"].creatures().has(m):
 			var mv: Node3D = ActorView.new()
@@ -2932,9 +3002,9 @@ func _refresh() -> void:
 		hotbar.show_for(world, selected, exploring, _explore_buttons() if exploring else [])
 	else:
 		hotbar.visible = false
-	if exploring and selected != null:
-		status_label.text = UiText.t("explore_status") % [selected.label(), selected.level, int(world.get("xp", 0)), int(world.get("inspiration", 0)),
-			Interact.count(world, "gold", selected), Interact.count(world, "thieves_tools", selected), Interact.count(world, "trap_disarm_kit", selected)]
+	if exploring:
+		status_label.text = ""  # 레벨·경험치·골드·영감은 캐릭터 창(I), 얻은 것은 알림으로
+		_check_journal()
 	elif busy:
 		status_label.text = UiText.t("enemy_turn")
 	else:
@@ -3199,7 +3269,7 @@ func _on_action(key: String) -> void:
 	if why != "":
 		# 못 쓰는 행동: 들어가지 않고 거부음 + 이유(검토 2026-12-06 — 전엔 모드에 들어가 아무 일도 없었다)
 		Sfx.play("ui_denied")
-		Dice.log_text(why)
+		notify.error(why)
 		return
 	var d := Actions.def_of(key)
 	if d.get("target", "self") == "self":
@@ -3256,9 +3326,9 @@ func _update_log() -> void:
 	for i in range(_log_seen, lines.size()):
 		var e: Dictionary = lines[i]
 		if e["kind"] == "text":
-			log_box.append_text(e["text"] + "\n")
-			if not exploring:
-				log_box.visible = true  # 첫 기록이 생기면 보인다(빈 창은 숨김)
+			var line := LogFormat.compact(str(e["text"]))  # 주사위 계산은 빼고 짧게
+			if line != "":
+				log_box.append_text(line + "\n")
 	_log_seen = lines.size()
 
 

@@ -21,6 +21,7 @@ static func level_for(xp: int) -> int:
 static func award(world: Dictionary, xp: int, why: String = "") -> void:
 	world["xp"] = int(world.get("xp", 0)) + xp
 	Dice.log_text("경험치 +%d%s (합계 %d)" % [xp, " — " + why if why != "" else "", world["xp"]])
+	EventBus.on_xp_gained.emit(xp, why)
 
 
 ## 활성 파티 평균 레벨(올림) — 장소 발견 경험치의 행(BG3 싱글 플레이)

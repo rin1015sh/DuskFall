@@ -22,6 +22,8 @@ const BONUS := Color(0.72, 0.47, 0.20)
 const REACTION := Color(0.50, 0.36, 0.62)
 const MOVE := Color(0.72, 0.60, 0.28)
 const FREE := Color(0.52, 0.52, 0.50)
+## 경고·실패 글(채도 낮춘 붉은색)
+const WARN := Color(0.88, 0.45, 0.38)
 
 const FONT_BODY := "res://assets/fonts/NotoSansKR-Regular.otf"
 const FONT_TITLE := "res://assets/fonts/SongMyung-Regular.ttf"

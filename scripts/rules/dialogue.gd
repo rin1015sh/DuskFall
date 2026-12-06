@@ -157,9 +157,9 @@ func _apply(effects: Array) -> void:
 				world["flags"][e["flag"]] = true
 				load("res://scripts/rules/quests.gd").apply_flags(world)  # 맵 flag_effects(표시·자물쇠 — B17)
 			"give_item":
-				Interact.give(world, e["item"], int(e.get("count", 1)), speaker)
+				Interact.gain(world, e["item"], int(e.get("count", 1)), speaker)
 			"gold":
-				Interact.give(world, "gold", maxi(int(e["add"]), -Interact.count(world, "gold", speaker)), speaker)
+				Interact.gain(world, "gold", maxi(int(e["add"]), -Interact.count(world, "gold", speaker)), speaker)
 			"inspiration_goal":
 				Goals.complete(world, e["goal"])
 			"hostile":

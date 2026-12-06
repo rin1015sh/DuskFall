@@ -69,6 +69,10 @@ signal on_weapon_hit(ctx: Dictionary)
 signal on_short_rest()
 ## 긴 휴식
 signal on_long_rest()
+## 파티가 새로 얻었다(줍기·전리품·대화·상점·주문 — Interact.gain. 파티 안에서 넘기기·보관함은 아님). 화면은 획득 알림.
+signal on_item_gained(creature: Object, item: String, count: int)
+## 경험치를 받았다(Progression.award)
+signal on_xp_gained(amount: int, why: String)
 
 
 ## 훅 이름 목록(데이터 검증에서 쓴다).

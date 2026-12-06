@@ -45,7 +45,7 @@ static func buy(world: Dictionary, shop_id: String, item: String, c: Node = null
 	if not Interact.take(world, "gold", price, c):
 		return {"ok": false, "reason": "골드가 모자란다"}
 	world["shop_stock"][shop_id][item] = left - 1
-	Interact.give(world, item, 1, c)
+	Interact.gain(world, item, 1, c)
 	return {"ok": true, "price": price}
 
 

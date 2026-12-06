@@ -12,6 +12,6 @@ func is_implemented() -> bool:
 
 func apply(ctx: Dictionary) -> Dictionary:
 	var w: Dictionary = ctx.get("world", {})
-	Interact.give(w, "goodberry", COUNT, ctx["self"])
+	Interact.gain(w, "goodberry", COUNT, ctx["self"])
 	Dice.log_text("%s: 좋은열매 %d개" % [ctx["self"].label(), COUNT])
 	return {"ok": true}

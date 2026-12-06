@@ -175,8 +175,8 @@ func _build_tabs() -> void:
 	var info := Label.new()
 	var lv: int = creature.level if creature != null else 1
 	var cap: int = int(RulesDB.get_entry("progression", "standard").get("level_cap", 12))
-	info.text = "   %s   %s %d" % [UiText.t("max_level") if lv >= cap else UiText.t("xp_line") % int(world.get("xp", 0)),
-		UiText.t("gold"), Interact.count(world, "gold", creature)]
+	info.text = "   %s   %s %d   %s" % [UiText.t("max_level") if lv >= cap else UiText.t("xp_line") % int(world.get("xp", 0)),
+		UiText.t("gold"), Interact.count(world, "gold", creature), UiText.t("inspiration_n") % int(world.get("inspiration", 0))]
 	info.add_theme_color_override("font_color", S.GOLD)
 	tabs.add_child(info)
 	var spacer := Control.new()

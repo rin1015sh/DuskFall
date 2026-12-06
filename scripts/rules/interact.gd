@@ -58,6 +58,13 @@ static func give(world: Dictionary, item: String, n: int = 1, c: Node = null) ->
 	update_load(who)
 
 
+## 새로 얻음(줍기·전리품·대화 보상·상점·주문으로 생김): give + 획득 알림 신호. 파티 안에서 옮기기는 give만 쓴다.
+static func gain(world: Dictionary, item: String, n: int = 1, c: Node = null) -> void:
+	give(world, item, n, c)
+	if n > 0:
+		EventBus.on_item_gained.emit(c if c != null else receiver(world), item, n)
+
+
 ## c를 주면 그 캐릭터에게서만, 안 주면 파티 전체에서(고른 캐릭터 먼저). 모자라면 아무것도 빼지 않고 false.
 static func take(world: Dictionary, item: String, n: int = 1, c: Node = null) -> bool:
 	if count(world, item, c) < n:
@@ -288,7 +295,7 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 	var picked: Array = [only] if only != "" else obj["loot"].keys()
 	for item: String in picked:
 		if obj["loot"].has(item):
-			give(world, item, int(obj["loot"][item]), c)  # 가져간 캐릭터에게
+			gain(world, item, int(obj["loot"][item]), c)  # 가져간 캐릭터에게
 			obj["loot"].erase(item)
 	update_load(c)
 	if obj.get("dropped", false) and obj["loot"].is_empty():
@@ -333,11 +340,11 @@ static func take_from_corpse(world: Dictionary, c: Node, corpse: Node, only: Str
 	var picked: Array = [only] if only != "" else corpse_contents(corpse).keys()
 	for item: String in picked:
 		if corpse.inventory.has(item):
-			give(world, item, int(corpse.inventory[item]), c)
+			gain(world, item, int(corpse.inventory[item]), c)
 			corpse.inventory.erase(item)
 		for s: String in corpse.equipment:
 			if str(corpse.equipment[s]) == item:
-				give(world, item, 1, c)
+				gain(world, item, 1, c)
 				corpse.equipment[s] = ""  # 시체라 다시 짜 맞추지 않는다(그림만 그대로)
 	update_load(c)
 	return {"ok": true}
@@ -357,7 +364,7 @@ static func pick_up_corpse(world: Dictionary, c: Node, corpse: Node) -> Dictiona
 	if _item_kg(item) > capacity_kg(c) * 2.0:
 		return {"ok": false, "reason": "너무 무겁다"}
 	take_from_corpse(world, c, corpse)
-	give(world, item, 1, c)
+	gain(world, item, 1, c)
 	grid.remove(corpse)
 	update_load(c)
 	Dice.log_text("%s: %s을(를) 챙겼다" % [c.label(), _ko_name(item)])
@@ -383,7 +390,7 @@ static func examine(world: Dictionary, c: Node, ex: Dictionary, opts: Dictionary
 			world["dialogue_tags"] = {}
 		world["dialogue_tags"][tag] = true
 	for item: String in out.get("items", []):
-		give(world, item, 1, c)
+		gain(world, item, 1, c)
 	if out.has("goal"):
 		Goals.complete(world, out["goal"])
 	return {"ok": true, "success": r["success"], "check": r, "result": out}
