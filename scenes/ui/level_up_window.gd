@@ -18,7 +18,7 @@ const Doll := preload("res://scenes/battle/doll_rig.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
 
-const STEP_NAMES := {"class": ["직업", "Class"], "subclass": ["하위 직업", "Subclass"], "features": ["기능 선택", "Features"],
+const STEP_NAMES := {"class": ["레벨 업", "Level Up"], "subclass": ["하위 직업", "Subclass"], "features": ["기능 선택", "Features"],
 	"feat": ["재주", "Feat"], "spells": ["주문", "Spells"], "summary": ["확인", "Review"]}
 const ABILS := ["str", "dex", "con", "int", "wis", "cha"]
 
@@ -31,6 +31,7 @@ var _plan: Dictionary = {}
 var _choices: Array = []
 var _feat_cache: Dictionary = {}  # 클래스 → feat_choices
 var _info: Dictionary = {}  # 미리보기(새 HP·방어도·능력치·새 기능·새 주문)
+var mc_open := false  # 멀티클래스 고르기 창(직업 단계 왼쪽 위 버튼 — 2026-12-06 BG3식, 기본은 지금 직업 바로 올리기)
 
 var _steps_box: VBoxContainer
 var _panel_title: Label
@@ -41,6 +42,7 @@ var _doll_vp: SubViewport
 var _doll_rect: TextureRect
 var _next_btn: Button
 var _prev_btn: Button
+var _mc_btn: Button
 
 
 static func T(ko: String, en: String) -> String:
@@ -59,6 +61,7 @@ func open(w: Dictionary, who: Node) -> void:
 	c = who
 	visited = {"class": true}
 	step = "class"
+	mc_open = false
 	_set_class(str(c.class_id))
 	visible = true
 
@@ -110,9 +113,34 @@ func _build_frame() -> void:
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 8)
 	left.add_child(lv)
+	var trow := HBoxContainer.new()
+	lv.add_child(trow)
+	# 멀티클래스 버튼(왼쪽 위 — BG3식): 누르면 직업 단계가 새 직업 고르기로 바뀐다
+	_mc_btn = Button.new()
+	_mc_btn.custom_minimum_size = Vector2(40, 40)
+	_mc_btn.tooltip_text = T("멀티클래스 — 다른 직업 고르기", "Multiclass — choose another class")
+	_mc_btn.add_theme_stylebox_override("normal", S.slot(S.BRONZE_DARK, false))
+	_mc_btn.add_theme_stylebox_override("hover", S.slot(S.BRONZE, false))
+	_mc_btn.add_theme_stylebox_override("pressed", S.slot(S.GOLD, true))
+	var mic: Control = CrestIcon.new()
+	mic.kind = "glyph:plus:#c9a24a"
+	mic.style = "subclass"
+	mic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mic.offset_left = 3
+	mic.offset_top = 3
+	mic.offset_right = -3
+	mic.offset_bottom = -3
+	mic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mc_btn.add_child(mic)
+	_mc_btn.pressed.connect(toggle_multiclass)
+	trow.add_child(_mc_btn)
 	_panel_title = S.title("", 22)
 	_panel_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lv.add_child(_panel_title)
+	_panel_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	trow.add_child(_panel_title)
+	var tpad := Control.new()
+	tpad.custom_minimum_size = Vector2(40, 40)
+	trow.add_child(tpad)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -228,6 +256,17 @@ func steps() -> Array:
 	return out
 
 
+## 멀티클래스 고르기 창 켜고 끄기(직업 단계로 간다)
+func toggle_multiclass() -> void:
+	mc_open = not mc_open
+	_goto("class")
+
+
+func _pick_class(cid: String) -> void:
+	mc_open = false
+	_set_class(cid)
+
+
 func _goto(s: String) -> void:
 	step = s
 	visited[s] = true
@@ -289,6 +328,9 @@ func _refresh() -> void:
 		var b := Button.new()
 		var done := _step_done(s)
 		b.text = ("◆ " if done else "◇ ") + CC._tn(STEP_NAMES[s]) + _step_hint(s)
+		if s == "class":
+			b.text += "\n    " + UiText.name_of(RulesDB.get_entry("class", str(picks["class"]))["name"])
+			b.custom_minimum_size = Vector2(140, 46)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(140, 34)
 		b.add_theme_stylebox_override("normal", S.pill(s == step))
@@ -299,7 +341,9 @@ func _refresh() -> void:
 	for ch in _panel_body.get_children():
 		_panel_body.remove_child(ch)
 		ch.queue_free()
-	_panel_title.text = CC._tn(STEP_NAMES[step])
+	_panel_title.text = T("멀티클래스", "Multiclass") if step == "class" and mc_open else CC._tn(STEP_NAMES[step])
+	_mc_btn.visible = step == "class" and Progression.level_up_choices(c).size() > 1
+	_mc_btn.add_theme_stylebox_override("normal", S.slot(S.GOLD if mc_open else S.BRONZE_DARK, mc_open))
 	call("_page_" + step)
 	_build_right()
 	_doll.apply_look(Cutout.look(c))
@@ -334,14 +378,17 @@ func _update_info() -> void:
 		_info["error"] = str(r.get("errors", [""])[0]) if not (r.get("errors", []) as Array).is_empty() else T("만들 수 없다", "Can't build")
 		return
 	var feats: Array = []
+	var fids: Array = []
 	for fid: String in p.feature_data:
 		if not c.feature_data.has(fid):
 			feats.append(UiText.name_of(p.feature_data[fid].get("name", {"ko": fid, "en": fid})))
+			fids.append(fid)
 	var new_spells: Array = []
 	for sid: String in p.spells + p.spellbook:
 		if not sid in c.spells and not sid in c.spellbook and not sid in new_spells:
 			new_spells.append(sid)
-	_info = {"hp": p.hp_max, "ac": p.ac(), "abilities": p.abilities.duplicate(), "features": feats, "spells": new_spells,
+	_info = {"hp": p.hp_max, "ac": p.ac(), "abilities": p.abilities.duplicate(), "features": feats, "feature_ids": fids, "spells": new_spells,
+		"slots": _slot_max(p),
 		"classes": p.class_levels.duplicate(), "subclass_ids": p.subclass_ids.duplicate()}
 	p.free()
 
@@ -460,6 +507,147 @@ static func toggle_many(list: Array, id: String, n: int) -> Array:
 # ---------- 단계별 창 ----------
 
 func _page_class() -> void:
+	if mc_open:
+		_page_multiclass()
+	else:
+		_page_overview()
+
+
+## 기본 직업 단계(BG3식): 고른 직업(처음엔 지금 직업)을 바로 올린다 — 큰 인장·레벨, 그 레벨에 얻는 것을 칸마다 간단히.
+func _page_overview() -> void:
+	var cid := str(picks["class"])
+	var cls := RulesDB.get_entry("class", cid)
+	var head := VBoxContainer.new()
+	head.alignment = BoxContainer.ALIGNMENT_CENTER
+	head.add_theme_constant_override("separation", 0)
+	_panel_body.add_child(head)
+	var cr := _crest(_class_glyph(cid), "class")
+	cr.custom_minimum_size = Vector2(92, 92)
+	cr.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	head.add_child(cr)
+	var nm := S.title("%s  Lv %d" % [UiText.name_of(cls["name"]), int(_plan["to"])], 18)
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_child(nm)
+	if _plan["new_class"]:
+		var mc := Label.new()
+		mc.text = T("멀티클래스 — 새 직업 1레벨", "Multiclass — new class at level 1")
+		mc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mc.add_theme_font_size_override("font_size", 12)
+		mc.add_theme_color_override("font_color", S.WARN)
+		head.add_child(mc)
+		var back := Button.new()
+		back.text = T("지금 직업으로 되돌리기", "Back to current class")
+		back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		back.pressed.connect(_pick_class.bind(str(c.class_id)))
+		head.add_child(back)
+	if _info.has("error"):
+		_text(str(_info["error"]), 13, S.WARN)
+		return
+	var hp := _section(T("체력 상승", "Hit Points"))
+	hp.add_child(_center_label(T("♥ %d → ♥ %d", "♥ %d → ♥ %d") % [c.hp_max, int(_info["hp"])], 15, S.GOLD))
+	var fids: Array = _info.get("feature_ids", [])
+	if not fids.is_empty():
+		var fs := _section(T("클래스 특성", "Class Features"))
+		var fl := HFlowContainer.new()
+		fl.alignment = FlowContainer.ALIGNMENT_CENTER
+		fl.add_theme_constant_override("h_separation", 4)
+		fl.add_theme_constant_override("v_separation", 4)
+		fs.add_child(fl)
+		for i in fids.size():
+			var ic := _glyph("feature:" + str(fids[i]))
+			ic.custom_minimum_size = Vector2(34, 34)
+			ic.tooltip_text = str(_info["features"][i])
+			fl.add_child(ic)
+		fs.add_child(_center_label(" · ".join(_info["features"]), 12, S.TEXT))
+	if _plan["new_class"]:
+		var gives: Array = []
+		var mcd: Dictionary = cls.get("multiclass", {})
+		for t: String in mcd.get("armor_training", []) + mcd.get("weapon_training", []):
+			gives.append(CC.TRAINING[t][0 if UiText.lang != "en" else 1] if CC.TRAINING.has(t) else t)
+		if int(mcd.get("skills", {}).get("choose", 0)) > 0:
+			gives.append(T("기술 %d개", "%d skill(s)") % int(mcd["skills"]["choose"]))
+		if not gives.is_empty():
+			_section(T("숙련", "Proficiencies")).add_child(_center_label(", ".join(gives), 12, S.TEXT))
+	var slots := _slot_change()
+	if slots != "":
+		_section(T("주문 슬롯", "Spell Slots")).add_child(_center_label(slots, 12, S.TEXT))
+	var sps: Array = _info.get("spells", [])
+	var n_learn := int(_plan.get("cantrips_n", 0)) + int(_plan.get("spells_n", 0))
+	if not sps.is_empty() or n_learn > 0:
+		var ss := _section(T("주문 획득", "Spells Gained"))
+		if n_learn > 0:
+			ss.add_child(_center_label(T("배울 주문 %d개 고르기", "Learn %d spell(s)") % n_learn, 12, S.TEXT))
+		var sg := HFlowContainer.new()
+		sg.alignment = FlowContainer.ALIGNMENT_CENTER
+		sg.add_theme_constant_override("h_separation", 4)
+		ss.add_child(sg)
+		for sp: String in sps.slice(0, 10):
+			var ic := _glyph("spell:" + sp)
+			ic.custom_minimum_size = Vector2(30, 30)
+			ic.tooltip_text = UiText.name_of(RulesDB.get_entry("spell", sp).get("name", {"ko": sp, "en": sp}))
+			sg.add_child(ic)
+	var todo: Array = []
+	if not (_plan.get("subclass_options", []) as Array).is_empty():
+		todo.append(T("하위 직업 고르기", "Choose a subclass"))
+	for ch: Dictionary in _choices:
+		todo.append(T("%s 고르기", "Choose %s") % UiText.name_of(ch["name"]))
+	if _plan.get("asi", false):
+		todo.append(T("재주·능력치 향상", "Feat / ability increase"))
+	if not todo.is_empty():
+		_section(T("고를 것", "Choices")).add_child(_center_label(" · ".join(todo), 12, S.TEXT))
+
+
+static func _slot_max(who: Node) -> Dictionary:
+	var out := {}
+	for lv in range(1, 10):
+		var m := int((who.resources.get("spell_slot_%d" % lv, {}) as Dictionary).get("max", 0))
+		if m > 0:
+			out[lv] = m
+	return out
+
+
+## 주문 슬롯 늘어난 것("1레벨 2 → 3 · 2레벨 0 → 2"), 없으면 ""
+func _slot_change() -> String:
+	var now := _slot_max(c)
+	var nxt: Dictionary = _info.get("slots", {})
+	var parts: Array = []
+	for k: Variant in nxt:
+		var a := int(now.get(k, 0))
+		var b := int(nxt[k])
+		if b != a:
+			parts.append(T("%s레벨 %d → %d", "Lv %s: %d → %d") % [str(k), a, b])
+	return " · ".join(parts)
+
+
+## 칸 하나(제목 + 내용) — BG3 레벨 업 창처럼 얻는 것을 칸마다
+func _section(title: String) -> VBoxContainer:
+	var p := PanelContainer.new()
+	var sb := S.panel(8, S.BRONZE_DARK, S.BG_DEEP, 1)
+	sb.set_content_margin_all(8)
+	p.add_theme_stylebox_override("panel", sb)
+	_panel_body.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	p.add_child(v)
+	var t := S.title("◆ " + title, 13)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	return v
+
+
+func _center_label(t: String, size: int, col: Color) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(320, 0)
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	return l
+
+
+## 멀티클래스 고르기(왼쪽 위 버튼): 지금 직업들 + 새 직업. 고르면 레벨 업 창으로 돌아간다.
+func _page_multiclass() -> void:
 	_text(T("올릴 직업을 고른다. 다른 직업을 고르면 멀티클래스 — 그 직업 1레벨부터(선행 조건 없음).",
 		"Pick a class to advance. A different class multiclasses into it at level 1 (no prerequisites)."), 12, S.TEXT_DIM)
 	var mine: Array = Progression.level_up_choices(c).filter(func(k: String) -> bool: return Plan.cur_level(c, k) > 0)
@@ -468,30 +656,15 @@ func _page_class() -> void:
 	for cid: String in mine:
 		var lv := Plan.cur_level(c, cid)
 		g.add_child(_card(_crest(_class_glyph(cid), "class"), "%s %d→%d" % [UiText.name_of(RulesDB.get_entry("class", cid)["name"]), lv, lv + 1],
-			cid == str(picks["class"]), _set_class.bind(cid)))
-	_sub(T("멀티클래스 — 새 직업", "Multiclass — Add Class"))
+			cid == str(picks["class"]), _pick_class.bind(cid)))
+	_sub(T("새 직업", "Add Class"))
 	var g2 := _grid(4)
 	for cid: String in Progression.level_up_choices(c):
 		if cid in mine:
 			continue
-		g2.add_child(_card(_crest(_class_glyph(cid), "class"), UiText.name_of(RulesDB.get_entry("class", cid)["name"]), cid == str(picks["class"]),
-			_set_class.bind(cid), 76.0))
-	var cls := RulesDB.get_entry("class", str(picks["class"]))
-	_sub("%s %d" % [UiText.name_of(cls["name"]), int(_plan["to"])])
-	if _plan["new_class"] and cls.has("summary"):
-		_text(UiText.name_of(cls["summary"]), 12)
-	if _plan["new_class"]:
-		var mc: Dictionary = cls.get("multiclass", {})
-		var gives: Array = []
-		for t: String in mc.get("armor_training", []) + mc.get("weapon_training", []):
-			gives.append(CC.TRAINING[t][0 if UiText.lang != "en" else 1] if CC.TRAINING.has(t) else t)
-		if int(mc.get("skills", {}).get("choose", 0)) > 0:
-			gives.append(T("기술 %d개", "%d skill(s)") % int(mc["skills"]["choose"]))
-		if not gives.is_empty():
-			_text(T("멀티클래스로 얻는 숙련: ", "Multiclass proficiencies: ") + ", ".join(gives), 12, S.TEXT_DIM)
-	var fl := _feature_list(cls.get("features", []), int(_plan["to"]))
-	if fl != "":
-		_text(T("새 직업 특성: ", "New class features: ") + fl, 12)
+		var cls := RulesDB.get_entry("class", cid)
+		g2.add_child(_card(_crest(_class_glyph(cid), "class"), UiText.name_of(cls["name"]), cid == str(picks["class"]),
+			_pick_class.bind(cid), 76.0, UiText.name_of(cls.get("summary", cls["name"]))))
 
 
 func _page_subclass() -> void:

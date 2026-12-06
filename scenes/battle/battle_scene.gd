@@ -594,12 +594,14 @@ func _ready() -> void:
 	if args.has("xp"):
 		Progression.award(world, int(args["xp"]), "시험")  # 시험용: --xp=<경험치>(알림·레벨 업 가능 알림 확인)
 	if args.has("level_win"):
-		# 캡처용: --xp=<n> --level_win[=<클래스>] [--level_step=<단계>] — 레벨 업 창을 열어 둔다
+		# 캡처용: --xp=<n> --level_win[=<클래스>] [--level_step=<단계>] [--level_mc] — 레벨 업 창을 열어 둔다
 		_open_level_up()
 		if level_win != null and str(args["level_win"]) not in ["", "true", "1"]:
 			level_win._set_class(str(args["level_win"]))
 		if level_win != null and args.has("level_step"):
 			level_win._goto(str(args["level_step"]))
+		if level_win != null and args.has("level_mc"):  # --level_mc = 멀티클래스 고르기 창
+			level_win.toggle_multiclass()
 	if args.has("notify_err"):
 		notify.error(str(args["notify_err"]))  # 캡처용: --notify_err=<글>(가운데 실패 글)
 	if args.has("equip"):
