@@ -5,7 +5,7 @@
 - 스레드 끔(`variant/thread_support=false`): 사파리에서 COOP/COEP 헤더 없이 돈다.
 - 모바일 텍스처 압축 켬(ETC2/ASTC, `project.godot`의 `import_etc2_astc`).
 - `data/` JSON을 함께 넣는다(`include_filter`). 문서·테스트·도구는 뺀다.
-- `assets/audio/`는 뺀다: 받은 곳 라이선스를 확인하기 전에는 공개 배포 금지(README).
+- `assets/audio/`도 넣는다(2026-12-06 사용자: 효과음 그대로 써도 됨).
 - 터치 → 마우스 흉내 켬(`project.godot` `input_devices/pointing`): 창·버튼(Control)은 마우스만 받아서 끄면 소지품 창 등이 터치에 안 먹는다.
   맵 입력 상태기계(input_router.gd)는 터치를 직접 받고, 흉내 낸 마우스(device = DEVICE_ID_EMULATION)는 버린다.
 - 아이패드 키보드: 사파리는 tabindex 없는 캔버스에 포커스를 주지 않아 키가 body로 간다. 프리셋 `html/head_include` 스크립트가
