@@ -35,6 +35,7 @@ var move_bar: ProgressBar
 var slots_label: Control  # 주문 슬롯(BG3 — 파란 네모 + 로마 숫자, SpellSlotPips)
 ## 숫자키(1~0)에 붙는 칸 순서(BG3 단축키) — 보이는 순서대로 앞 10개
 var slot_keys: Array = []
+var _slot_btns := {}  # 행동 키 → 칸 버튼(못 쓰는 행동 흔들기)
 var sections: HBoxContainer
 var tabs_row: HBoxContainer
 var end_button: Button
@@ -259,6 +260,7 @@ func _draw_tabs(world: Dictionary, c: Node, explore: bool, lists: Dictionary) ->
 	for ch in tabs_row.get_children():
 		ch.queue_free()
 	slot_keys = []
+	_slot_btns = {}
 	for id: String in TABS:
 		if id == "explore" and not explore:
 			continue
@@ -430,10 +432,11 @@ func _slot(world: Dictionary, c: Node, key: String, explore: bool) -> Control:
 		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(nl)
 	var sel := key == selected_key
-	b.add_theme_stylebox_override("normal", S.slot(S.BRONZE_DARK, sel))
-	b.add_theme_stylebox_override("hover", S.slot(S.GOLD_SOFT, sel))
-	b.add_theme_stylebox_override("pressed", S.slot(S.GOLD, true))
-	b.add_theme_stylebox_override("disabled", S.slot())
+	_slot_btns[key] = b
+	b.add_theme_stylebox_override("normal", S.slot_off() if why != "" else S.slot(S.BRONZE_DARK, sel))
+	b.add_theme_stylebox_override("hover", S.slot_off() if why != "" else S.slot(S.GOLD_SOFT, sel))
+	b.add_theme_stylebox_override("pressed", S.slot_off() if why != "" else S.slot_pressed())
+	b.add_theme_stylebox_override("disabled", S.slot_off())
 	var icon := _icon_for(key, d, why != "")
 	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
 	icon.offset_left = 3
@@ -468,6 +471,26 @@ func _slot(world: Dictionary, c: Node, key: String, explore: bool) -> Control:
 	b.tooltip_text = " "  # 자리만(실제 글은 _get_tooltip)
 	b.pressed.connect(func() -> void: action_chosen.emit(key))
 	return b
+
+
+## 못 쓰는 행동을 눌렀다: 그 칸을 좌우로 짧게 흔든다(검토 2026-12-06 P1-3). 칸 안 내용(아이콘·숫자)만 움직여 막대 배치는 그대로.
+func shake(key: String) -> void:
+	var b: Control = _slot_btns.get(key)
+	if b == null or not is_instance_valid(b):
+		return
+	var base := {}
+	for ch in b.get_children():
+		if ch is Control:
+			base[ch] = (ch as Control).position.x
+	var move := func(v: float) -> void:
+		for ch: Control in base:
+			if is_instance_valid(ch):
+				ch.position.x = float(base[ch]) + v
+	var tw := b.create_tween()
+	var prev := 0.0
+	for dx: float in [5.0, -5.0, 4.0, -3.0, 2.0, 0.0]:
+		tw.tween_method(move, prev, dx, 0.035)
+		prev = dx
 
 
 ## 행동 아이콘: 그림이 있으면 차분하게 바꾼 그림, 주문은 학파 색 원 + 첫 글자.

@@ -30,6 +30,8 @@ const SimpleAI := preload("res://scripts/ai/simple_ai.gd")
 const Rehearsal := preload("res://scripts/rules/rehearsal.gd")
 const Quests := preload("res://scripts/rules/quests.gd")
 const ReactionPrompt := preload("res://scenes/ui/reaction_prompt.gd")
+const ScreenFade := preload("res://scenes/ui/screen_fade.gd")
+const DefeatScreen := preload("res://scenes/ui/defeat_screen.gd")
 const Exploration := preload("res://scripts/rules/exploration.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
@@ -134,6 +136,8 @@ var exploring := false
 var _tick_acc := 0.0
 var follow := true
 ## 로그: 전투 중에는 보이고, 탐험 중에는 L 키로 켤 때만(BG3처럼 화면을 비움)
+var fade: CanvasLayer  # 화면 전환 페이드 + 지역 이름(scenes/ui/screen_fade.gd)
+var defeat_win: Control  # 패배 화면(scenes/ui/defeat_screen.gd)
 var notify: Control  # 화면 알림(획득·경험치·레벨 업·일지·실패 이유 — scenes/ui/notify_feed.gd)
 var _gained: Array = []  # 이번 프레임에 얻은 아이템(소리 한 번)
 var _lvl_noted: Dictionary = {}  # 레벨 업 가능 알림을 낸 캐릭터 → 그때 레벨
@@ -571,6 +575,8 @@ func _ready() -> void:
 		var gp: PackedStringArray = args["goto"].split(",")
 		explore.move_to(selected, Vector2i(int(gp[0]), int(gp[1])))
 	_refresh()
+	if _use_fade():
+		fade.reveal(_area_name(map_id))
 	if args.has("turn_mode"):
 		# 캡처·시험용: --turn_mode=1 수동 턴제로 시작(--turn_mode=2면 켰다가 바로 끔)
 		_toggle_turn_mode()
@@ -588,6 +594,8 @@ func _ready() -> void:
 			world["xp"] = 999999  # 시험용: --levelup=클래스,클래스(고른 캐릭터를 그 클래스로 레벨 업 — 멀티클래스 확인)
 			var ex: Dictionary = {} if selected.class_levels.has(cid) else Progression.new_class_extra(selected, cid)
 			Progression.level_up(world, selected, cid, ex)
+	if args.has("defeat_win"):
+		defeat_win.open(_can_load_here())  # 캡처용: --defeat_win 패배 화면
 	if args.has("give"):
 		for it: String in str(args["give"]).split(","):
 			Interact.gain(world, it, 1, selected)  # 시험용: --give=아이템,아이템(획득 알림도 뜬다)
@@ -764,8 +772,21 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 
 
 ## 다른 맵으로(맵 이동·캠프). 지금 맵 상태를 맡겨 두고 파티만 데려간다.
+## 페이드는 실제 플레이에서만(캡처·헤드리스 시험은 화면이 바로 보여야 한다)
+func _use_fade() -> bool:
+	if fade != null and args.get("fade", "") == "1":
+		return true  # 캡처: --fade=1 페이드·지역 이름 보기
+	return fade != null and not args.has("shot") and not args.has("autoplay") and DisplayServer.get_name() != "headless"
+
+
+func _area_name(map_id: String) -> String:
+	return UiText.name_of(RulesDB.get_entry("map", map_id).get("name", {"ko": map_id, "en": map_id}))
+
+
 func _travel(to: String, spawn: String) -> void:
 	world.erase("pending_travel")
+	if _use_fade():
+		await fade.cover(UiText.t("loading"))
 	_close_dialogue()
 	var carry := Travel.leave(world)
 	var grid: Node = world["grid"]
@@ -792,6 +813,8 @@ func _travel(to: String, spawn: String) -> void:
 		var r := Rest.long_rest(world, party, {"tiny_hut": true})  # 캠프에 오면 긴 휴식(보급품이 모자라면 부분 휴식)
 		Dice.log_text(UiText.t("camp_rested") % (UiText.t("partial") if r.get("partial", false) else ""))
 	_refresh()
+	if _use_fade():
+		fade.reveal(_area_name(to))
 
 
 func _go_camp() -> void:
@@ -1060,6 +1083,8 @@ func _update_info_card() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if level_win != null and level_win.visible:
 		return  # 레벨 업 창이 떠 있는 동안 맵 입력 없음(Esc는 창이 받는다)
+	if (defeat_win != null and defeat_win.visible) or (fade != null and fade.is_busy()):
+		return  # 패배 화면·전환 페이드 중엔 맵 입력 없음
 	if event is InputEventKey and event.pressed:
 		# 자리 키로 판정: 아이패드 키보드가 한글 입력 상태면 keycode가 'ㅑ' 등으로 와서 I·K가 안 먹는다
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
@@ -1100,11 +1125,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif key == KEY_V and not event.echo:
 			_on_action("shove")  # BG3: V 밀치기
 		elif key == KEY_ESCAPE:
-			if sheet.visible or spellbook.visible:
-				sheet.visible = false
-				spellbook.visible = false
-				return
-			_cancel_mode()
+			if not close_top_window():
+				_cancel_mode()
 		return
 	router.handle(event, Time.get_ticks_msec())
 
@@ -1353,7 +1375,10 @@ func _advance() -> void:
 	if not tm.in_combat:
 		banner.add_theme_color_override("font_color", S.GOLD)
 		banner.text = UiText.t("victory") if tm.result == "victory" else UiText.t("defeat")
-		banner.visible = true
+		banner.visible = tm.result == "victory" or args.has("autoplay")
+		if tm.result != "victory" and not args.has("autoplay"):
+			defeat_win.open(_can_load_here())
+			defeat_win.move_to_front()
 		if tm.result == "victory":
 			get_tree().create_timer(2.2).timeout.connect(func() -> void:
 				if banner.text == UiText.t("victory"):
@@ -2157,6 +2182,29 @@ func _save() -> void:
 	_refresh()
 
 
+## 이 맵에서 한 빠른 저장이 있나(다른 맵 저장은 이 화면에서 불러올 수 없다 — 맵 이동 불러오기는 아직)
+func _can_load_here() -> bool:
+	var snap := SaveGame.read("quick")
+	return not snap.is_empty() and str(snap.get("world", {}).get("map_id", "")) == str(world.get("map_id", ""))
+
+
+## 패배 화면 [마지막 저장 불러오기]: 빠른 저장으로 되돌리고 탐험으로
+func _defeat_load() -> void:
+	if not _can_load_here():
+		return
+	defeat_win.visible = false
+	banner.visible = false
+	_load()
+	world["turns"].result = ""
+	exploring = true
+	mode = "move"
+	var alive := party.filter(func(p: Node) -> bool: return not p.dead)
+	if not alive.is_empty():
+		selected = alive[0]
+		explore.leader = selected
+	_refresh()
+
+
 func _load() -> void:
 	var snap := SaveGame.read("quick")
 	if snap.is_empty() or not SaveGame.restore(world, snap):
@@ -2877,6 +2925,14 @@ func _build_ui() -> void:
 	root.add_child(spellbook)
 	notify = NotifyFeed.new()
 	root.add_child(notify)
+	defeat_win = DefeatScreen.new()
+	defeat_win.load_pressed.connect(_defeat_load)
+	defeat_win.restart_pressed.connect(func() -> void: get_tree().reload_current_scene())
+	root.add_child(defeat_win)
+	fade = ScreenFade.new()
+	add_child(fade)
+	if _use_fade():
+		fade.cover_now()  # 첫 화면이 그려지기 전에 덮고 _ready 끝에서 지역 이름과 함께 걷어 낸다
 	banner = S.title("", 44)
 	banner.set_anchors_preset(Control.PRESET_CENTER)
 	banner.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -3182,6 +3238,27 @@ class LevelArrow extends Control:
 		draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0.45, 0.28, 0.05), 1.2, true)
 
 
+## Esc = 맨 위 창부터 하나 닫기(검토 2026-12-06 P1-7). 닫은 창이 있으면 true. 반응 묻기 팝업은 답해야 해서 닫지 않는다.
+func close_top_window() -> bool:
+	if examine_win != null and examine_win.visible:
+		examine_win.close()
+	elif loot_win != null and loot_win.visible:
+		loot_win.close()
+	elif shop_panel != null and shop_panel.visible:
+		shop_panel.visible = false
+	elif journal != null and journal.visible:
+		journal.visible = false
+	elif spellbook != null and spellbook.visible:
+		spellbook.visible = false
+	elif sheet != null and sheet.visible:
+		sheet.visible = false
+	else:
+		return false
+	Sfx.play("ui_back")
+	_refresh()
+	return true
+
+
 func _toggle_sheet() -> void:
 	if sheet.visible:
 		sheet.visible = false
@@ -3283,6 +3360,7 @@ func _on_action(key: String) -> void:
 		# 못 쓰는 행동: 들어가지 않고 거부음 + 이유(검토 2026-12-06 — 전엔 모드에 들어가 아무 일도 없었다)
 		Sfx.play("ui_denied")
 		notify.error(why)
+		hotbar.shake(key)
 		return
 	var d := Actions.def_of(key)
 	if d.get("target", "self") == "self":

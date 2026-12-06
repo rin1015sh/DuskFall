@@ -82,6 +82,41 @@ static func pill(active: bool = false) -> StyleBoxFlat:
 	return sb
 
 
+## 눌린 버튼(검토 2026-12-06 P1-4): 한 단계 어둡게 + 글자 1px 내려감 — hover와 다르게(iPad는 hover가 없다)
+static func pill_pressed() -> StyleBoxFlat:
+	var sb := pill(true)
+	sb.bg_color = Color(0.075, 0.06, 0.045)
+	sb.border_color = GOLD
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 2
+	sb.shadow_size = 0
+	return sb
+
+
+## 쓸 수 없는 버튼: 어둡게·테두리 없음
+static func pill_disabled() -> StyleBoxFlat:
+	var sb := pill(false)
+	sb.bg_color = Color(0.07, 0.06, 0.05, 0.75)
+	sb.border_color = Color(BRONZE_DARK, 0.25)
+	return sb
+
+
+## 쓸 수 없는 아이콘 칸(단축 막대): 어두운 바탕·테두리 없음
+static func slot_off() -> StyleBoxFlat:
+	var sb := slot()
+	sb.bg_color = Color(0.04, 0.035, 0.03, 0.85)
+	sb.border_color = Color(BRONZE_DARK, 0.2)
+	return sb
+
+
+## 눌린 아이콘 칸: 어둡게 + 금 테두리
+static func slot_pressed() -> StyleBoxFlat:
+	var sb := slot(GOLD, true)
+	sb.bg_color = Color(0.03, 0.025, 0.02)
+	sb.shadow_size = 0
+	return sb
+
+
 static func bar_fill(color: Color) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = color
@@ -135,8 +170,8 @@ static func theme() -> Theme:
 	t.set_color("font_color", "CheckBox", TEXT)
 	t.set_stylebox("normal", "Button", pill(false))
 	t.set_stylebox("hover", "Button", pill(true))
-	t.set_stylebox("pressed", "Button", pill(true))
-	t.set_stylebox("disabled", "Button", pill(false))
+	t.set_stylebox("pressed", "Button", pill_pressed())
+	t.set_stylebox("disabled", "Button", pill_disabled())
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	t.set_stylebox("panel", "PanelContainer", panel())
 	var tip := panel(10, BRONZE, BG_DEEP, 1)

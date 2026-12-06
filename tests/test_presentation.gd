@@ -334,6 +334,7 @@ func test_all_scene_scripts_compile() -> void:
 	for path: String in ["res://scenes/battle/battle_scene.gd", "res://scenes/battle/actor_view.gd", "res://scenes/battle/map_view.gd",
 			"res://scenes/battle/input_router.gd", "res://scenes/ui/character_creation.gd", "res://scenes/battle/test_roster.gd",
 			"res://scenes/ui/hotbar.gd", "res://scenes/ui/ui_style.gd", "res://scenes/ui/character_sheet.gd", "res://scenes/ui/minimap.gd", "res://scenes/battle/vfx.gd", "res://scenes/ui/action_icons.gd",
-			"res://scenes/battle/view3d.gd", "res://scenes/kit/kit3d.gd", "res://scenes/battle/terrain_natural.gd"]:
+			"res://scenes/battle/view3d.gd", "res://scenes/kit/kit3d.gd", "res://scenes/battle/terrain_natural.gd",
+			"res://scenes/ui/screen_fade.gd", "res://scenes/ui/defeat_screen.gd", "res://scenes/ui/crest_icon.gd", "res://scenes/ui/level_up_window.gd"]:
 		var s: Script = load(path)
 		assert_true(s != null and s.can_instantiate(), "%s 컴파일 실패" % path)
