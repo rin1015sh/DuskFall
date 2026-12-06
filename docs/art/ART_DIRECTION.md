@@ -119,6 +119,7 @@
 | 인형 동작 도트 점검 | doll_sheet 시트(`--scale=1 --frames=8 --dirs=0,2,3,1`) → 외톨이 점·1도트 구멍·창 가장자리 잘림 목록 | `python3 tools/doll_check.py <png> idle,walk [--diag]` | 동작 키·무기 모양·인형 창 크기 손본 뒤 |
 | 눈 모양 시트(외형) | tools/make_eyes.py 안 도트 문자 → assets/ui/creation/eyes.png(열쇠 색 — 초상이 눈 색으로 칠함, 가져오기 무손실 compress/mode=0) | `python3 tools/make_eyes.py` 후 `godot --headless --path . --import` | 눈 모양 추가·수정(appearance.json eye_styles cell과 순서 맞춤) |
 | 외형 확인 시트(초상) | appearance.json → png(머리 모양 전부·눈 전부·수염 전부) | `godot --headless --path . -s res://tools/appearance_sheet.gd -- --out=<png> --species=elf --body=body_f` | 외형 데이터·초상 손볼 때 |
+| 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
 
 키트에 새 에셋 더하기·다시 굽기: [docs/from_dungeon_and_stone/DUNGEON_KIT.md](../from_dungeon_and_stone/DUNGEON_KIT.md) 4절.
 화면 확인: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30`
@@ -161,6 +162,7 @@
 | 2026-12-06 | 벽·나무·절벽 뒤 파티원: 가린 부분만 실루엣(scenes/battle/xray.gdshader — 같은 그림을 깊이 시험 뒤집기로 한 색, 테두리 1도트 진하게, 고른 캐릭터 금빛·나머지 청록, 빛 판 뒤 render_priority 126, 거울 카메라 제외). 벽 체크무늬·큰 소품 옅어짐은 파티 편만 | 사용자: 아군이 가려지면 곤란 — 지형을 반투명하게(그물마다 투명 패스·정렬)보다 판 하나가 싸고, 묶음 장식(MultiMesh)·자연 지형 절벽도 저절로 덮는다. 적은 비치지 않는다(숨은 적이 드러나지 않게) |
 | 2026-12-06 | 하위 클래스 문양 아이콘: 클래스 데이터 subclasses[].glyph(action_icons 붓획 문양, 색 = 클래스 color) — 새 문양 axe·paw·mountain·skull·spore·crown·tentacle. 레벨 업 창·생성 화면 하위 직업 칸이 같이 쓴다 | 사용자: 학파 같은 하위 클래스도 생성 화면 직업처럼 가벼운 그림 아이콘 |
 | 2026-12-06 | 클래스·하위 클래스 아이콘 = 인장(scenes/ui/crest_icon.gd — ActionIcons 문양을 금속 메달에 돋을새김: 클래스 = 8갈래 별 테 + 청동 고리 메달, 하위 클래스 = 구슬 테 둥근 인장, 안쪽 판 = 클래스 색을 짙게, 문양 = 금빛 몸통·오른쪽 아래 그림자·왼쪽 위 밝은 테, 빛 번짐 없음). 레벨 업 창·생성 화면 직업·하위 직업 칸. 주문·행동 아이콘은 그대로 붓획 빛 | 사용자: 마법 스킬 아이콘 같으니 첨부(BG3 클래스 문장)처럼 인장 느낌으로 |
+| 2026-12-06 | 인장 안 문양 = 전용 문장(crest_icon.gd _emblem, 42종 — 붓획 선 대신 채운 두꺼운 고딕 도형: 금속 결 + 비탈 테 + 진한 윤곽 + 그림자, 새긴 홈·파인 구멍으로 세부. 칼 = 세잎 코등이 장검, 바드 = 하프(리라), 클레릭 = 16갈래 해, 드루이드 = 참나무 잎, 바바리안 = 세 갈래 발톱 자국, 팔라딘 = 십자 방패 …). 클래스 인장 판을 조금 키움 | 사용자: 안쪽 아이콘이 짜침 — 두껍고 고딕의 고급스럽게, 하위 클래스도 |
 
 ## 5. 할 일 (아트)
 
