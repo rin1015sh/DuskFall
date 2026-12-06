@@ -179,6 +179,46 @@ func test_map_view_natural_terrain() -> void:
 	assert_true(ladder, "오르기 지점 절벽 면에 사다리")
 
 
+## 자연 지형 비탈: 그려진 바닥(쌍선형 언덕 면)을 누르면 그 칸 — 규칙 정수 높이 기둥으로 고르면 비탈에서 이웃 칸이 잡혀 클릭이 씹혔다(2026-12-06)
+func test_pick_drawn_follows_natural_slope() -> void:
+	var g := make_grid(["4444444", "3333333", "2222222", "1111111", "0000000", "0000000"])
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "natural"}})
+	var bad_old := 0
+	for c: Vector2i in g.all_cells():
+		for off: Vector2 in [Vector2(0.5, 0.5), Vector2(0.3, 0.75), Vector2(0.7, 0.25)]:
+			var pt := Vector2(c) + off
+			var r: Array = V.ray_through(Vector3(pt.x, view.ground_at(pt), pt.y))
+			assert_eq(V.pick_drawn(g, r[0], r[1], view.ground_at, {}, 6.0), c, "그려진 비탈 %s %s" % [str(c), str(off)])
+			if V.pick(g, r[0], r[1]) != c:
+				bad_old += 1
+	assert_true(bad_old > 0, "옛 기둥 고르기는 비탈에서 어긋났다(이 시험이 의미 있음)")
+	# 서 있는 그림(상자) 윗부분을 눌러도 그 칸
+	var box := Vector2i(3, 3)
+	var gb: float = view.ground_at(Vector2(box) + Vector2(0.5, 0.5))
+	var rb: Array = V.ray_through(Vector3(3.5, gb + 0.6, 3.5))
+	assert_eq(V.pick_drawn(g, rb[0], rb[1], view.ground_at, {box: 0.7}, 6.0), box, "상자 그림 윗부분")
+
+
+func test_touch_second_tap_near_first_confirms_across_cell_edge() -> void:
+	var rg := _router()
+	var r: RefCounted = rg[0]
+	var got: Array = rg[1]
+	r.handle(_touch(0, Vector2(195, 150), true), 0)
+	r.handle(_touch(0, Vector2(195, 150), false), 100)
+	var sticky := []
+	r.confirm.connect(func(_p: Vector2) -> void: sticky.append(r.sticky))
+	r.handle(_touch(0, Vector2(210, 152), true), 300)
+	r.handle(_touch(0, Vector2(210, 152), false), 400)
+	assert_eq(got.back()[0], "confirm", "첫 탭 가까이(칸 경계 너머) 두 번째 탭도 실행")
+	assert_eq(sticky, [true], "받는 쪽은 미리본 칸을 쓴다")
+	assert_false(r.sticky, "실행 뒤 되돌림")
+
+
 func _router() -> Array:
 	var r: RefCounted = InputRouter.new()
 	r.cell_at = func(pos: Vector2) -> Vector2i: return Vector2i(int(pos.x) / 100, int(pos.y) / 100)

@@ -733,6 +733,9 @@ func _step_walk(c: Node, delta: float) -> void:
 				if float(w["stall"]) > 1.0 or not walks.has(blocker):
 					walks.erase(c)
 					pos[c] = _point_at(w, s_new)
+					var cb0: Callable = w["on_arrive"]
+					if cb0.is_valid():
+						cb0.call()  # 막혀 멈춰도 알린다(받는 쪽이 닿았는지 다시 본다 — 상자 앞에서 동료에게 막혀 열기가 씹히던 것)
 					return
 				break
 		w["stall"] = 0.0

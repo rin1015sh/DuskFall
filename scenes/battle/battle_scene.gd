@@ -114,6 +114,7 @@ var tp_hp: Label
 var tp_conds: HBoxContainer
 var tp_chips: HBoxContainer
 var hit_label: Label
+var hit_sub: Label  # 확률 밑 작은 글(원거리 공격이 벽·지형에 가로막힘)
 var info_panel: PanelContainer
 var info_label: Label
 var banner: Label
@@ -150,6 +151,10 @@ class Highlights extends Node3D:
 	var scene: Node
 	var _im := ImmediateMesh.new()
 	var _mi := MeshInstance3D.new()
+	## 가리지 않는 판(사거리 테두리 — 나무·벽 위로 보인다)
+	var _im_top := ImmediateMesh.new()
+	var _mi_top := MeshInstance3D.new()
+	var _cur: ImmediateMesh = _im
 	var _dirty := true
 	var _g: Node
 
@@ -164,6 +169,13 @@ class Highlights extends Node3D:
 		_mi.material_override = m
 		_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_mi)
+		var mt := m.duplicate() as StandardMaterial3D
+		mt.no_depth_test = true
+		mt.render_priority = 4
+		_mi_top.mesh = _im_top
+		_mi_top.material_override = mt
+		_mi_top.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_mi_top)
 
 	func queue_redraw() -> void:
 		_dirty = true
@@ -172,17 +184,21 @@ class Highlights extends Node3D:
 		if not _dirty:
 			return
 		_dirty = false
-		_im.clear_surfaces()
-		_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-		# 빈 표면은 만들 수 없어 보이지 않는 삼각형 하나로 연다
-		_tri(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Color(0, 0, 0, 0))
+		for im: ImmediateMesh in [_im, _im_top]:
+			im.clear_surfaces()
+			im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+			# 빈 표면은 만들 수 없어 보이지 않는 삼각형 하나로 연다
+			_cur = im
+			_tri(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Color(0, 0, 0, 0))
+		_cur = _im
 		_draw()
 		_im.surface_end()
+		_im_top.surface_end()
 
 	func _tri(a: Vector3, b: Vector3, c: Vector3, col: Color) -> void:
 		for p: Vector3 in [a, b, c]:
-			_im.surface_set_color(col)
-			_im.surface_add_vertex(p)
+			_cur.surface_set_color(col)
+			_cur.surface_add_vertex(p)
 
 	func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color) -> void:
 		_tri(a, b, c, col)
@@ -232,6 +248,7 @@ class Highlights extends Node3D:
 			for e: Dictionary in scene.world.get("examines", []):
 				if not e.get("done", false):
 					_cell(g, Vector2i(int(e["cell"][0]), int(e["cell"][1])), Color(1, 0.85, 0.3, 0.18), Color(1, 0.85, 0.3, 1.0))
+		_range_ring(g)
 		var partial: Array = d.get("partial", [])
 		for c: Vector2i in d.get("area", []):
 			_cell(g, c, Color(1, 0.55, 0.1, 0.33), Color(1, 0.6, 0.2, 0.0))  # 걸친 칸도 똑같이 맞는다
@@ -319,6 +336,45 @@ class Highlights extends Node3D:
 		for yy in sz:
 			for xx in sz:
 				_cell(g, dest + Vector2i(xx, yy), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0.95))
+
+	## 원거리 공격·던지기·주문을 고르면 사거리 테두리(흰 선 — BG3). 거리 = max(|dx|, |dy|)라 실제 사거리는 네모:
+	## 칸 경계(N + 0.5칸) 네모를 모서리만 둥글게 그려 규칙과 같은 곳을 보여 준다(바닥을 따라).
+	func _range_ring(g: Node) -> void:
+		var who: Node = scene.selected
+		if who == null:
+			return
+		var n: int = scene._mode_range()
+		if n <= 1:
+			return
+		var sz: int = g.size_of(who)
+		var half := Vector2.ONE * float(sz) * 0.5
+		var ctr: Vector2 = Vector2(g.cell_of(who)) + half
+		var r := float(n) + float(sz) * 0.5  # 생물 가장자리에서 n칸 바깥 칸 경계까지
+		var rc := minf(r * 0.3, 2.5)  # 모서리 둥글기
+		var pts: Array = []
+		var corners := [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)]
+		for k in 4:
+			var cdir: Vector2 = corners[k]
+			var cc := ctr + cdir * (r - rc)
+			var a0: float = PI * 0.5 * float(k)
+			for i in 7:
+				var a: float = a0 + PI * 0.5 * float(i) / 6.0
+				pts.append(cc + Vector2(cos(a), sin(a)) * rc)
+		pts.append(pts[0])
+		# 바닥을 따라가게 곧은 변은 잘게 나눈다
+		var fine: Array = [pts[0]]
+		for i in range(1, pts.size()):
+			var a: Vector2 = pts[i - 1]
+			var b: Vector2 = pts[i]
+			var steps := maxi(1, ceili(a.distance_to(b) / 0.35))
+			for k in range(1, steps + 1):
+				fine.append(a.lerp(b, float(k) / steps))
+		_cur = _im_top
+		_line(fine, 6.0 / V.T, Color(0.05, 0.04, 0.08, 0.3))
+		_line(fine, 2.5 / V.T, Color(1, 1, 1, 0.8))
+		for i in range(1, fine.size() - 1):
+			_disc_flat(fine[i], 1.25 / V.T, Color(1, 1, 1, 0.8))
+		_cur = _im
 
 	## 3D 점을 잇는 선(도약 호 — 바닥에 붙이지 않음)
 	func _line3(pts: Array, w: float, col: Color) -> void:
@@ -824,7 +880,12 @@ func _pick(screen: Vector2) -> Vector2i:
 	_apply_camera()
 	var ro := camera.project_ray_origin(screen)
 	var rd := camera.project_ray_normal(screen)
-	var cell: Vector2i = V.pick(world["grid"], ro, rd, _pick_tall())
+	var cell: Vector2i
+	if map_view != null and map_view.natural != null:
+		# 자연 지형: 그려진 비탈 높이로 고른다(규칙 정수 높이 기둥으로 고르면 비탈에서 이웃 칸이 잡혀 클릭이 씹혔다)
+		cell = V.pick_drawn(world["grid"], ro, rd, map_view.ground_at, _pick_tall(), _pick_top())
+	else:
+		cell = V.pick(world["grid"], ro, rd, _pick_tall())
 	# 찍은 점(칸 안 실수 좌표 — 자유 탐험에서 그 자리에 선다): 그 칸 바닥 높이 평면과 광선이 만나는 곳
 	var h := float(world["grid"].height(cell)) if world["grid"].in_bounds(cell) else 0.0
 	if map_view != null and world["grid"].in_bounds(cell):
@@ -836,6 +897,20 @@ func _pick(screen: Vector2) -> Vector2i:
 		if Vector2i(floori(q.x), floori(q.y)) == cell:
 			_last_point = q
 	return cell
+
+
+## 칸 고르기 광선을 시작할 높이(맵에서 가장 높은 칸 윗면 + 서 있는 그림) — 맵마다 한 번 잰다.
+var _pick_top_v := -INF
+var _pick_top_grid: Node = null
+func _pick_top() -> float:
+	var g: Node = world["grid"]
+	if _pick_top_grid != g:
+		_pick_top_grid = g
+		_pick_top_v = 0.0
+		for c: Vector2i in g.all_cells():
+			_pick_top_v = maxf(_pick_top_v, V.cell_top(g, c))
+		_pick_top_v += 1.5
+	return _pick_top_v
 
 
 ## 칸 고르기용 서 있는 그림 높이: 산 생물 1.2, 상자·문처럼 손댈 수 있는 물체 0.7, 시체 0.3(유닛).
@@ -1402,6 +1477,7 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 	if t == null or (t != selected and not views.has(t)) or (views.has(t) and not views[t].visible):
 		target_panel.visible = false
 		hit_label.visible = false
+		hit_sub.visible = false
 		return
 	var info := Actions.target_info(t)
 	_tp_creature = t
@@ -1427,12 +1503,19 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 	if aiming and preview_data.has("warning"):
 		tp_chips.add_child(_chip(str(preview_data["warning"]), Color(0.85, 0.2, 0.18), "⚠"))
 	target_panel.visible = true
-	if aiming and preview_data.has("chance") and preview_data.get("valid", false):
+	var blocked: bool = preview_data.get("blocked", false)
+	if aiming and preview_data.has("chance") and (preview_data.get("valid", false) or blocked):
 		hit_label.text = "%d%%" % roundi(float(preview_data["chance"]) * 100)
 		hit_label.position = screen + Vector2(-26, -96)
+		hit_label.modulate = Color(1, 1, 1, 0.55) if blocked else Color.WHITE  # 가로막히면 흐리게
 		hit_label.visible = true
+		hit_sub.visible = blocked
+		if blocked:
+			hit_sub.reset_size()
+			hit_sub.position = hit_label.position + Vector2(hit_label.size.x * 0.5 - hit_sub.size.x * 0.5, hit_label.size.y - 4)
 	else:
 		hit_label.visible = false
+		hit_sub.visible = false
 
 
 ## 칩(BG3 유리·불리 표시): 색 테두리 둥근 판에 기호 + 글.
@@ -1459,6 +1542,7 @@ func _clear_preview() -> void:
 	if target_panel != null:
 		target_panel.visible = false
 		hit_label.visible = false
+		hit_sub.visible = false
 	router.previewed_cell = Vector2i(-1, -1)
 	highlights.queue_redraw()
 
@@ -1476,7 +1560,7 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 	if mode.begins_with("act:"):
 		var ap: Dictionary = Actions.preview(world, c, mode.trim_prefix("act:"), cell, exploring)
 		var ao := {"valid": ap.get("valid", false), "text": "\n".join(PackedStringArray(ap.get("lines", [])))}
-		for k: String in ["chance", "advantage", "disadvantage", "mods"]:
+		for k: String in ["chance", "advantage", "disadvantage", "mods", "blocked"]:
 			if ap.has(k):
 				ao[k] = ap[k]
 		if ap.has("warning"):
@@ -1495,6 +1579,13 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 	var target: Node = g.creature_at(cell)
 	var lines: PackedStringArray = []
 	var out := {"valid": true}
+	if mode == "move" and target == null:
+		# 턴제(전투·수동 턴제)에서도 상자·시체를 연다(BG3 — 옆이면 행동 없이 전리품 창, 멀면 옆 칸까지 걷고 다시 누른다)
+		var lk := _loot_kind(cell)
+		if lk != "":
+			if g.distance(g.cell_of(c), cell) <= 1:
+				return {"valid": true, "loot": lk, "text": UiText.t("loot_corpse") if lk == "corpse" else UiText.t("loot")}
+			lines.append(UiText.t("loot_corpse") if lk == "corpse" else UiText.t("loot"))
 	if mode == "move" and (target == null or (target != c and not c.is_hostile_to(target))) and (target != null or g.blocks_movement(cell)):
 		# 벽·막힌 칸·아군이 선 칸: 가장 가까운 닿는 칸으로(BG3)
 		var near := _nearest_open(cell)
@@ -1515,6 +1606,8 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 	elif target != null and target != c and not target.dead and ((mode == "move" and c.is_hostile_to(target)) or mode == "attack"):
 		var p := Combat.preview_attack(world, c, target)
 		if not p.get("valid", false):
+			if p.get("blocked", false):
+				return {"valid": false, "text": UiText.t("blocked") % p.get("reason", ""), "chance": p.get("hit_chance", 0.0), "blocked": true}
 			return {"valid": false, "text": UiText.t("blocked") % p.get("reason", "")}
 		out["chance"] = p["hit_chance"]
 		out.merge(Actions.roll_chips(p), true)
@@ -1589,7 +1682,12 @@ func _on_confirm(pos: Vector2) -> void:
 	if (busy and mode != "rt_move") or selected == null or dlg != null:
 		return
 	var cell := _pick(pos)
-	if not preview_data.get("valid", false) or cell != preview_cell:
+	if cell != preview_cell:
+		if router.sticky and preview_cell.x >= 0:
+			cell = preview_cell  # 터치 두 번째 탭이 첫 탭 자리 가까이면(비탈·카메라가 움직여 칸이 한 칸 어긋나도) 미리본 칸 그대로
+		else:
+			_show_preview(cell)  # 미리보기가 늦었으면(바쁜 동안 마우스가 움직임) 지금 칸으로 다시 — 클릭이 조용히 버려지지 않게
+	if not preview_data.get("valid", false):
 		return
 	if mode == "rt_move":
 		explore.realtime_move(selected, cell)
@@ -1619,6 +1717,57 @@ func _examine_at(cell: Vector2i) -> Dictionary:
 		if not e.get("done", false) and Vector2i(int(e["cell"][0]), int(e["cell"][1])) == cell:
 			return e
 	return {}
+
+
+## 지금 고른 행동의 사거리(칸, 사거리 테두리용 — 0이면 그리지 않음): 원거리 공격·급소(원거리)·무기·물건 던지기·사거리 주문.
+func _mode_range() -> int:
+	var c := selected
+	if c == null:
+		return 0
+	var key := mode.trim_prefix("act:")
+	if key == "ranged_attack" or key == "sneak_ranged":
+		var wid: String = c.weapon_sets.get("ranged", {}).get("main", "")
+		if wid == "":
+			return 0
+		var w := Combat.weapon_data(wid)
+		if not Combat.is_ranged_weapon(w) and "thrown" in w.get("properties", []):
+			return Physics.throw_range_tiles(c, float(w.get("weight_kg", 1.0)))
+		var atk := Combat.build_weapon_attack(c, wid, {})
+		return int((atk.get("range_tiles", [0, 0]) as Array)[-1])
+	if key.begins_with("throw_weapon:"):
+		return Physics.throw_range_tiles(c, float(Combat.weapon_data(key.get_slice(":", 1)).get("weight_kg", 1.0)))
+	if key.begins_with("throw_item:") or key.begins_with("throw_potion:"):
+		return Combat.gear_throw_range(c, RulesDB.get_entry("item", key.get_slice(":", 1)))
+	if key == "throw":
+		var obj := Actions._throwable(world, c)
+		return Physics.throw_range_tiles(c, float(obj.get("weight_kg", 10))) if not obj.is_empty() else 0
+	var sid := ""
+	if key.begins_with("spell:"):
+		sid = key.trim_prefix("spell:")
+	elif mode.begins_with("spell:"):
+		sid = mode.trim_prefix("spell:")
+	if sid != "":
+		var sp := RulesDB.get_entry("spell", sid)
+		return Spellcasting.range_tiles(sp) if not sp.is_empty() else 0
+	if key.begins_with("wa_"):
+		var wa := RulesDB.get_entry("weapon_action", key)
+		if str(wa.get("weapon_kind", "")) == "ranged" or str(wa.get("group", "")) == "arcane_shot" or wa.get("weapons", []).any(func(x: String) -> bool: return Combat.is_ranged_weapon(Combat.weapon_data(x))):
+			var rw: String = c.weapon_sets.get("ranged", {}).get("main", "")
+			if rw != "":
+				return int((Combat.build_weapon_attack(c, rw, {}).get("range_tiles", [0, 0]) as Array)[-1])
+	return 0
+
+
+## 칸에 열 수 있는 것: "corpse"(뒤질 시체) / "loot"(잠기지 않은 상자) / ""
+func _loot_kind(cell: Vector2i) -> String:
+	var g: Node = world["grid"]
+	var corpse: Node = g.corpse_at(cell)
+	if corpse != null and g.creature_at(cell) == null and not corpse in party and (not Interact.corpse_contents(corpse).is_empty() or Interact.corpse_item(corpse) != ""):
+		return "corpse"
+	var obj: Dictionary = g.object_at(cell)
+	if not obj.get("lock", {}).get("locked", false) and not obj.get("loot", {}).is_empty():
+		return "loot"
+	return ""
 
 
 ## 칸에서 할 수 있는 탐험 행동: {"kind", ...}
@@ -1778,14 +1927,16 @@ func _approach(cell: Vector2i) -> bool:
 				best_cost = int(p["cost"])
 				best = n
 	if best.x < 0:
+		_notify({"ok": false, "reason": UiText.t("cant_reach")})
 		return false
 	if explore.live:
 		# 자유 탐험: 옆 칸까지 걸어가서 도착하면 같은 행동을 다시(그때는 옆이라 바로 한다)
 		var who: Node = selected
 		explore.take_lead(selected)
-		explore.walk_to(selected, best, Vector2(-1, -1), func() -> void:
+		if not explore.walk_to(selected, best, Vector2(-1, -1), func() -> void:
 			if selected == who and not world["turns"].in_combat and g.distance(g.cell_of(who), cell) <= 1:
-				_explore_execute(cell))
+				_explore_execute(cell)):
+			_notify({"ok": false, "reason": UiText.t("cant_reach")})
 		return false
 	explore.move_to(selected, best)
 	return g.distance(g.cell_of(selected), cell) <= 1 and not world["turns"].in_combat
@@ -2238,6 +2389,10 @@ func _execute(cell: Vector2i) -> void:
 	var g: Node = world["grid"]
 	var c := selected
 	var target: Node = g.creature_at(cell)
+	if mode == "move" and preview_data.has("loot") and preview_cell == cell:
+		_open_loot(cell, g.corpse_at(cell) if preview_data["loot"] == "corpse" else null)
+		_clear_preview()
+		return
 	if mode == "move" and preview_data.has("dest") and preview_cell == cell:
 		cell = preview_data["dest"]  # 막힌 칸·아군 칸을 눌렀으면 가장 가까운 닿는 칸으로
 		target = null
@@ -2554,6 +2709,15 @@ func _build_ui() -> void:
 	hit_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hit_label.visible = false
 	root.add_child(hit_label)
+	hit_sub = Label.new()
+	hit_sub.text = UiText.t("line_blocked")
+	hit_sub.add_theme_font_size_override("font_size", 13)
+	hit_sub.add_theme_color_override("font_color", Color(0.95, 0.42, 0.36))
+	hit_sub.add_theme_color_override("font_outline_color", Color.BLACK)
+	hit_sub.add_theme_constant_override("outline_size", 4)
+	hit_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hit_sub.visible = false
+	root.add_child(hit_sub)
 	tooltip = PanelContainer.new()
 	tooltip_label = Label.new()
 	tooltip.add_child(tooltip_label)

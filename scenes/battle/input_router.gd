@@ -24,6 +24,11 @@ var state := State.IDLE
 var cell_at: Callable
 ## 마지막으로 미리보기한 칸(터치 두 번째 탭 판정)
 var previewed_cell := Vector2i(-1, -1)
+## 이번 confirm이 '첫 탭 자리 가까이 다시 탭'으로 난 것인가(받는 쪽은 미리본 칸을 그대로 쓴다)
+var sticky := false
+## 터치 두 번째 탭을 같은 곳으로 칠 화면 거리(px) — 비탈에서 칸 경계 근처를 다시 탭하면 이웃 칸이 잡혀 실행이 씹혔다
+const SAME_TAP_PX := 36.0
+var _preview_pos := Vector2(-9999, -9999)
 
 var _press_pos := Vector2.ZERO
 var _right_dragged := false
@@ -59,6 +64,7 @@ func update(now_ms: int) -> void:
 
 func _show(pos: Vector2) -> void:
 	previewed_cell = cell_at.call(pos) if cell_at.is_valid() else Vector2i(-1, -1)
+	_preview_pos = pos
 	preview.emit(pos)
 
 
@@ -116,8 +122,11 @@ func _touch(e: InputEventScreenTouch, now_ms: int) -> void:
 	_touches.erase(e.index)
 	if state == State.TOUCH_DOWN and _touches.is_empty():
 		var cell: Variant = cell_at.call(e.position) if cell_at.is_valid() else null
-		if cell != null and cell == previewed_cell:
+		var near: bool = previewed_cell.x >= 0 and e.position.distance_to(_preview_pos) <= SAME_TAP_PX
+		if cell != null and (cell == previewed_cell or near):
+			sticky = cell != previewed_cell
 			confirm.emit(e.position)  # 같은 곳 두 번째 탭 = 실행
+			sticky = false
 		else:
 			_show(e.position)  # 첫 탭 = 미리보기
 	if _touches.is_empty():

@@ -359,6 +359,8 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 				opts["weapon"] = c.weapon("off")
 			var p := Combat.preview_attack(world, c, t, opts)
 			if not p.get("valid", false):
+				if p.get("blocked", false):
+					return {"valid": false, "lines": [p.get("reason", "")], "chance": p.get("hit_chance", 0.0), "blocked": true}
 				return {"valid": false, "lines": [p.get("reason", "")]}
 			out["lines"].append("명중 %d%%" % roundi(p["hit_chance"] * 100))
 			out["lines"].append("피해 %d~%d" % [p["damage"]["min"], p["damage"]["max"]])

@@ -221,7 +221,9 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 			ctx["disadvantage"].append("근접 위협")  # 석궁 명수: 석궁은 근접 위협 불리 없음
 		if blocks_ranged(grid, grid.cell_of(attacker)) or blocks_ranged(grid, grid.cell_of(target)):
 			ctx["invalid"] = "어둠·안개 안팎으로는 원거리 공격을 할 수 없다"  # BG3
+			ctx["line_blocked"] = true
 		elif not has_ranged_line(grid, attacker, target):
+			ctx["line_blocked"] = true
 			ctx["invalid"] = "보이지 않는다"  # 원거리 공격도 시야선(벽·시야 차단 칸)이 있어야 한다 — 주문·던지기와 같게(2026-12-05)
 	return ctx
 
@@ -556,6 +558,15 @@ static func preview_attack(world: Dictionary, attacker: Node, target: Node, opts
 	var atk := build_weapon_attack(attacker, opts.get("weapon", attacker.weapon("main")), opts)
 	var ctx := attack_context(world, attacker, target, atk)
 	if ctx.has("invalid"):
+		if ctx.get("line_blocked", false) and not "사거리" in str(ctx["invalid"]):
+			# 벽·지형·어둠에 가로막힘(BG3 — 확률은 보이고 그 밑에 '가로막힘'): 확률만 계산해 함께 돌려준다
+			var reason: String = ctx["invalid"]
+			ctx.erase("invalid")
+			var bp: Dictionary = Resolver.preview_attack(attacker, target, atk, ctx)
+			bp["valid"] = false
+			bp["reason"] = reason
+			bp["blocked"] = true
+			return bp
 		return {"valid": false, "reason": ctx["invalid"]}
 	return Resolver.preview_attack(attacker, target, atk, ctx)
 

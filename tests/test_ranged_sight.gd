@@ -2,6 +2,7 @@ extends "res://tests/test_case.gd"
 ## 원거리 공격 시야선·어둠(2026-12-05): 무기 원거리 공격도 벽 너머로 쏘지 못하고, 원거리 주문 공격도 어둠·안개 안팎으로 못 쏜다.
 
 const Combat := preload("res://scripts/rules/combat.gd")
+const Actions := preload("res://scripts/rules/actions.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
 
@@ -26,6 +27,11 @@ func test_bow_needs_line_of_sight() -> void:
 	var p := Combat.preview_attack(w, f, e)
 	assert_false(p["valid"], "벽 너머")
 	assert_eq(p.get("reason", ""), "보이지 않는다")
+	assert_true(p.get("blocked", false), "가로막힘 표시(2026-12-06 — 확률 밑 '가로막힘')")
+	assert_true(float(p.get("hit_chance", -1.0)) > 0.0, "가로막혀도 확률은 계산해 보여 준다")
+	var ap: Dictionary = Actions.preview(w, f, "ranged_attack", Vector2i(4, 1))
+	assert_false(ap["valid"], "행동 미리보기도 실행은 안 된다")
+	assert_true(ap.get("blocked", false) and ap.has("chance"), "행동 미리보기에 확률·가로막힘")
 	w["grid"].move_creature(e, Vector2i(4, 0))
 	w["grid"].move_creature(f, Vector2i(0, 0))
 	assert_true(Combat.preview_attack(w, f, e)["valid"], "벽을 비켜 보이면 쏜다")
@@ -82,3 +88,14 @@ func test_range_bonus_counts_altitude() -> void:
 	assert_eq(w["grid"].effective_range(c, Vector2i(5, 0), 4), 4)
 	c.altitude = 2
 	assert_eq(w["grid"].effective_range(c, Vector2i(5, 0), 4), 6, "고도 2 → +2칸")
+
+
+func test_out_of_range_is_not_blocked() -> void:
+	var w := make_world(["." .repeat(20)])
+	var f := _archer()
+	var e := _foe()
+	w["grid"].place(f, Vector2i(0, 0))
+	w["grid"].place(e, Vector2i(19, 0))
+	var p := Combat.preview_attack(w, f, e)
+	assert_false(p["valid"])
+	assert_false(p.get("blocked", false), "사거리 밖은 가로막힘이 아니다")

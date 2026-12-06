@@ -36,7 +36,9 @@ var _menu_actions: Array = []
 var view_mode := "character"
 ## 소지품 검색어·정렬(최신·가치·무게·유형 — BG3 정렬 메뉴)
 var search := ""
-var sort_key := "recent"
+var sort_key := "manual"  # manual = 칸을 끌어 옮긴 자리 그대로(BG3 기본), 새로 얻은 것은 첫 빈 칸
+## 마지막으로 그린 칸 배치(주인 → [아이템 또는 ""]) — 끌어 옮길 때 지금 보이는 자리를 굳히는 데 쓴다
+var _last_layout := {}
 ## 메뉴를 연 칸의 주인(파티 보기에서 다른 파티원 칸)
 var _menu_owner: Node
 const DAMAGE_KO := {"acid": "산", "bludgeoning": "타격", "cold": "냉기", "fire": "화염", "force": "역장", "lightning": "번개", "necrotic": "사령",
@@ -385,16 +387,13 @@ func _right(c: Node) -> Control:
 	grid.add_child(g)
 	v.add_child(grid)
 	var bag: Dictionary = world.get("stash", {}) if show_stash else c.inventory
-	var shown := 0
-	for item: String in _sorted_items(bag, not show_stash):
-		g.add_child(_item_slot(item, int(bag[item]), "stash" if show_stash else "inv", c))
-		shown += 1
-	for i in range(shown, 36):
-		var empty := PanelContainer.new()
-		empty.custom_minimum_size = Vector2(48, 48)
-		empty.add_theme_stylebox_override("panel", S.slot())
-		empty.mouse_filter = Control.MOUSE_FILTER_PASS
-		g.add_child(empty)
+	var cells := _layout(null if show_stash else c, bag, not show_stash, 36, 6)
+	for i in cells.size():
+		var item: String = cells[i]
+		if item != "":
+			g.add_child(_item_slot(item, int(bag[item]), "stash" if show_stash else "inv", c))
+		else:
+			g.add_child(_empty_cell(null if show_stash else c, i, 48))
 	v.add_child(_weight_row(c, 200))
 	return v
 
@@ -417,7 +416,7 @@ func _search_row() -> Control:
 	var ob := OptionButton.new()
 	ob.focus_mode = Control.FOCUS_NONE
 	ob.custom_minimum_size = Vector2(0, 34)
-	var keys := ["recent", "value", "weight", "type"]
+	var keys := ["manual", "recent", "value", "weight", "type"]
 	for i in keys.size():
 		ob.add_item(UiText.t("sort_" + keys[i]), i)
 	ob.selected = keys.find(sort_key)
@@ -440,6 +439,8 @@ func _sorted_items(bag: Dictionary, hide_gold: bool) -> Array:
 				continue
 		items.append(item)
 	match sort_key:
+		"manual":
+			pass  # 얻은 순서(새 것이 뒤 — 첫 빈 칸으로). 자리는 _layout이 정한다
 		"recent":
 			items.reverse()
 		"value":
@@ -449,6 +450,80 @@ func _sorted_items(bag: Dictionary, hide_gold: bool) -> Array:
 		_:
 			items.sort_custom(func(a: String, b: String) -> bool: return _order(a) < _order(b))
 	return items
+
+
+## 칸 배치: [아이템 또는 ""](cols의 배수, min_cells 이상). 직접 배치(manual)면 주인 meta inv_pos {아이템: 칸 번호} 자리에,
+## 자리가 없거나 겹치면 첫 빈 칸에(BG3 — 끌어 옮긴 자리를 기억). 다른 정렬·검색 중이면 앞에서부터 빽빽하게.
+func _layout(owner: Node, bag: Dictionary, hide_gold: bool, min_cells: int, cols: int) -> Array:
+	var items := _sorted_items(bag, hide_gold)
+	var cells: Array = []
+	if owner == null or sort_key != "manual" or search != "":
+		cells = items.duplicate()
+	else:
+		var pos: Dictionary = owner.get_meta("inv_pos", {})
+		var loose: Array = []
+		for it: String in items:
+			var at := int(pos.get(it, -1))
+			if at < 0 or at > 400:
+				loose.append(it)
+				continue
+			while cells.size() <= at:
+				cells.append("")
+			if cells[at] != "":
+				loose.append(it)
+			else:
+				cells[at] = it
+		for it: String in loose:
+			var free := cells.find("")
+			if free < 0:
+				cells.append(it)
+			else:
+				cells[free] = it
+		var np := {}
+		for i in cells.size():
+			if cells[i] != "":
+				np[cells[i]] = i
+		owner.set_meta("inv_pos", np)
+	var n := maxi(min_cells, cells.size())
+	n = ceili(float(n) / cols) * cols
+	while cells.size() < n:
+		cells.append("")
+	if owner != null:
+		_last_layout[owner] = cells
+	return cells
+
+
+## 빈 칸(놓을 곳): 소지품 칸을 끌어다 놓으면 그 자리로 옮긴다(장비 칸 → 벗어서 그 자리, 다른 파티원 칸 → 넘겨서 그 자리).
+func _empty_cell(owner: Node, index: int, size_px: int) -> Control:
+	var e := ItemSlot.new()
+	e.sheet = self
+	e.kind = "cell" if owner != null else "stash_cell"
+	e.member = owner
+	e.index = index
+	e.custom_minimum_size = Vector2(size_px, size_px)
+	e.add_theme_stylebox_override("panel", S.slot())
+	e.mouse_filter = Control.MOUSE_FILTER_PASS
+	return e
+
+
+## 아이템을 주인의 칸 index로(직접 배치로 바뀜). 그 칸에 다른 것이 있으면 자리를 바꾼다.
+func _place(owner: Node, item: String, index: int) -> void:
+	var cells: Array = _last_layout.get(owner, [])
+	var pos := {}
+	for i in cells.size():
+		if cells[i] != "":
+			pos[cells[i]] = i  # 지금 보이는 자리를 굳힌다(다른 정렬로 보고 있었어도)
+	var old := int(pos.get(item, -1))
+	for it: String in pos.keys():
+		if int(pos[it]) == index and it != item:
+			if old >= 0:
+				pos[it] = old
+			else:
+				pos.erase(it)
+	pos[item] = index
+	owner.set_meta("inv_pos", pos)
+	sort_key = "manual"
+	search = ""
 
 
 ## 소지품 정렬(유형): 장비 → 물약·두루마리 → 나머지(이름순)
@@ -627,7 +702,30 @@ func drop(src: Dictionary, dst: ItemSlot) -> void:
 					if not Interact.transfer(world, from, c, src["item"]):
 						return
 				_apply(Equipment.equip(world, c, src["item"], dst.slot))
+		"cell":
+			var it: String = src["item"]
+			if src["kind"] == "inv":
+				if from != c and not Interact.transfer(world, from, c, it):
+					return
+			elif src["kind"] == "slot":
+				var r := Equipment.unequip(world, from, src["slot"])
+				if not r.get("ok", false):
+					_apply(r)
+					return
+				if from != c and not Interact.transfer(world, from, c, it):
+					return
+			elif src["kind"] == "stash":
+				if not Interact.take_from_stash(world, c, it):
+					return
+			_place(c, it, dst.index)
+			_refresh()
 		"inventory", "inv":
+			if dst.kind == "inv" and src["kind"] == "inv" and from == c:
+				if src["item"] != dst.item:
+					var cells: Array = _last_layout.get(c, [])
+					_place(c, src["item"], cells.find(dst.item))  # 같은 사람 칸끼리: 자리 바꾸기
+					_refresh()
+				return
 			if src["kind"] == "slot" and from == c:
 				_apply(Equipment.unequip(world, c, src["slot"]))
 			elif src["kind"] == "stash":
@@ -697,16 +795,13 @@ func _member_column(p: Node) -> Control:
 	g.add_theme_constant_override("v_separation", 3)
 	grid.add_child(g)
 	v.add_child(grid)
-	var shown := 0
-	for item: String in _sorted_items(p.inventory, true):
-		g.add_child(_item_slot(item, int(p.inventory[item]), "inv", p, 36))
-		shown += 1
-	for i in range(shown, 21):
-		var empty := PanelContainer.new()
-		empty.custom_minimum_size = Vector2(36, 36)
-		empty.add_theme_stylebox_override("panel", S.slot())
-		empty.mouse_filter = Control.MOUSE_FILTER_PASS
-		g.add_child(empty)
+	var cells := _layout(p, p.inventory, true, 21, 7)
+	for i in cells.size():
+		var item: String = cells[i]
+		if item != "":
+			g.add_child(_item_slot(item, int(p.inventory[item]), "inv", p, 36))
+		else:
+			g.add_child(_empty_cell(p, i, 36))
 	v.add_child(_weight_row(p, 170))
 	return col
 
@@ -763,6 +858,7 @@ class ItemSlot extends PanelContainer:
 	var item := ""
 	var slot := ""
 	var member: Node
+	var index := -1  # 빈 칸(cell)의 칸 번호
 
 	func _gui_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
@@ -789,7 +885,11 @@ class ItemSlot extends PanelContainer:
 		match kind:
 			"slot":
 				return data["kind"] == "inv" and slot in sheet.Equipment.slots_for(data["item"])
-			"inventory", "inv":
+			"cell":
+				return data["kind"] in ["inv", "slot", "stash"]
+			"inv":
+				return data["kind"] in ["slot", "stash"] or (data["kind"] == "inv" and (data.get("owner") != member or data["item"] != item))
+			"inventory":
 				return data["kind"] in ["slot", "stash"] or (data["kind"] == "inv" and member != null and data.get("owner") != member)
 			"member":
 				return data["kind"] == "inv"

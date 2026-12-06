@@ -233,6 +233,7 @@ func test_inventory_search_sort_and_party_view_transfer() -> void:
 	tree.root.add_child(sheet)
 	own(sheet)
 	sheet.show_for(w, a)
+	sheet.sort_key = "recent"
 	assert_eq(sheet._sorted_items(a.inventory, true)[0], "ring_of_protection", "최신(나중에 얻은 것이 앞)")
 	sheet.sort_key = "value"
 	assert_eq(sheet._sorted_items(a.inventory, true)[0], "ring_of_protection", "가치순")
@@ -251,3 +252,60 @@ func test_inventory_search_sort_and_party_view_transfer() -> void:
 	sheet.drop({"kind": "inv", "item": "rations", "slot": "", "owner": a}, dst)
 	assert_eq(int(b.inventory.get("rations", 0)), 1, "넘기기")
 	assert_eq(int(a.inventory.get("rations", 0)), 1)
+
+
+## 소지품 칸 끌어 옮기기(2026-12-06, BG3 — 직접 배치가 기본): 빈 칸에 놓으면 그 자리, 다른 아이템 위에 놓으면 자리 바꾸기,
+## 장비 칸에서 빈 칸으로 끌면 벗어서 그 자리, 다른 사람 빈 칸이면 넘겨서 그 자리.
+func test_character_sheet_free_placement() -> void:
+	var Sheet := preload("res://scenes/ui/character_sheet.gd")
+	var a := _pc("fighter")
+	var b := _pc("rogue")
+	var w := {"party": [a, b]}
+	a.inventory = {"rations": 2, "potion_of_healing": 1, "ring_of_protection": 1}
+	var sheet: Control = Sheet.new()
+	tree.root.add_child(sheet)
+	own(sheet)
+	sheet.show_for(w, a)
+	assert_eq(sheet.sort_key, "manual", "기본은 직접 배치")
+	var lay: Array = sheet._layout(a, a.inventory, true, 12, 6)
+	assert_eq(lay.slice(0, 3), ["rations", "potion_of_healing", "ring_of_protection"], "얻은 순서로 앞에서부터")
+	assert_eq(lay.size(), 12)
+	var cell: Control = Sheet.ItemSlot.new()
+	cell.kind = "cell"
+	cell.member = a
+	cell.index = 10
+	cell.sheet = sheet
+	own(cell)
+	assert_true(cell._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "rations", "owner": a}), "빈 칸에 놓을 수 있다")
+	sheet.drop({"kind": "inv", "item": "rations", "slot": "", "owner": a}, cell)
+	lay = sheet._layout(a, a.inventory, true, 12, 6)
+	assert_eq(lay[10], "rations", "빈 칸으로 옮김")
+	assert_eq(lay[0], "", "옛 자리는 빔")
+	var on_item: Control = Sheet.ItemSlot.new()
+	on_item.kind = "inv"
+	on_item.member = a
+	on_item.item = "ring_of_protection"
+	on_item.sheet = sheet
+	own(on_item)
+	assert_true(on_item._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "rations", "owner": a}), "같은 사람 다른 아이템 위")
+	sheet.drop({"kind": "inv", "item": "rations", "slot": "", "owner": a}, on_item)
+	lay = sheet._layout(a, a.inventory, true, 12, 6)
+	assert_eq(lay[2], "rations", "자리 바꾸기")
+	assert_eq(lay[10], "ring_of_protection")
+	# 장착 → 빈 칸으로 끌면 벗어서 그 자리
+	assert_true(Equipment.equip(w, a, "ring_of_protection", "ring1")["ok"])
+	cell.index = 4
+	sheet.drop({"kind": "slot", "item": "ring_of_protection", "slot": "ring1", "owner": a}, cell)
+	assert_eq(a.equipment["ring1"], "", "벗기")
+	assert_eq(sheet._layout(a, a.inventory, true, 12, 6)[4], "ring_of_protection", "놓은 자리에")
+	# 다른 사람 빈 칸 → 넘겨서 그 자리
+	var bc: Control = Sheet.ItemSlot.new()
+	bc.kind = "cell"
+	bc.member = b
+	bc.index = 3
+	bc.sheet = sheet
+	own(bc)
+	sheet._layout(b, b.inventory, true, 21, 7)
+	sheet.drop({"kind": "inv", "item": "potion_of_healing", "slot": "", "owner": a}, bc)
+	assert_eq(int(b.inventory.get("potion_of_healing", 0)), 1, "넘기기")
+	assert_eq(sheet._layout(b, b.inventory, true, 21, 7)[3], "potion_of_healing", "그 자리에")

@@ -112,6 +112,47 @@ static func pick(grid: Node, origin: Vector3, dir: Vector3, tall: Dictionary = {
 	return best
 
 
+## 광선 → 칸(그려진 바닥 기준 — 자연 지형의 부드러운 비탈은 규칙 정수 높이와 달라 기둥 상자로 고르면 이웃 칸이 잡힌다).
+## ground(Vector2 칸 평면 점) → 그려진 바닥 높이. 광선을 top 높이에서부터 조금씩 내려가며 바닥 밑으로 들어가는 곳을 찾고(이분법으로 다듬음),
+## 서 있는 그림(tall — 그 칸 그려진 바닥에서 위로)과 먼저 만나면 그 칸. 맵 밖이면 (-1, -1).
+static func pick_drawn(grid: Node, origin: Vector3, dir: Vector3, ground: Callable, tall: Dictionary, top: float) -> Vector2i:
+	if dir.y > -1e-4:
+		return pick(grid, origin, dir, tall)
+	var t0 := (top + 0.5 - origin.y) / dir.y
+	var t_end := (-3.0 - origin.y) / dir.y
+	var step := 0.06
+	var t_hit := INF
+	var prev := t0
+	var t := t0
+	while t <= t_end:
+		var p := origin + dir * t
+		if p.y <= float(ground.call(Vector2(p.x, p.z))):
+			var a := prev
+			var b := t
+			for _i in 8:
+				var m := (a + b) * 0.5
+				var q := origin + dir * m
+				if q.y <= float(ground.call(Vector2(q.x, q.z))):
+					b = m
+				else:
+					a = m
+			t_hit = b
+			break
+		prev = t
+		t += step
+	var best := Vector2i(-1, -1)
+	if t_hit < INF:
+		var h := origin + dir * t_hit
+		best = Vector2i(floori(h.x), floori(h.z))
+	for c: Vector2i in tall:
+		var gc := float(ground.call(Vector2(c) + Vector2(0.5, 0.5)))
+		var tb := _ray_box(origin, dir, Vector3(c.x + 0.08, gc - 0.3, c.y + 0.08), Vector3(c.x + 0.92, gc + float(tall[c]), c.y + 0.92))
+		if tb < t_hit:
+			t_hit = tb
+			best = c
+	return best if grid.in_bounds(best) else Vector2i(-1, -1)
+
+
 ## 광선과 상자(최소·최대 모서리)가 만나는 거리(안 만나면 INF). 슬랩 방식.
 static func _ray_box(o: Vector3, d: Vector3, lo: Vector3, hi: Vector3) -> float:
 	var t0 := -INF
