@@ -1,7 +1,9 @@
 extends Control
 ## 화면 알림(BG3식, 2026-12-06): 기록 창을 보지 않아도 결과가 보이게.
-##   오른쪽 알림 줄 — 아이템 획득(아이콘·등급 색·×개수 합침)·금화·경험치·레벨 업 가능·일지 갱신·저장.
+##   오른쪽 알림 줄 — 아이템 획득(아이콘·등급 색·×개수 합침)·금화·일지 갱신·저장.
 ##     나타나(0.18초 페이드) 2.6초 머물고 0.4초에 사라진다. 최대 5줄(넘치면 오래된 것부터), 같은 알림은 ×n으로 합침.
+##   굵은 글(2026-12-06 사용자 '경험치·레벨 업은 굵은 글로') — 화면 위 가운데 큰 명조 글 "+300 경험치"·"레벨 업!":
+##     떠올라 2.2초 머물고 사라진다. 같은 열쇠(경험치)는 숫자를 더해 한 줄.
 ##   가운데 실패 글 — 단축 막대 위에 '너무 무겁다'·'남은 횟수가 없다' 같은 이유를 1.6초.
 ## 소리는 부르는 쪽이 낸다(Sfx). 규칙은 모른다 — battle_scene이 EventBus·결과를 보고 부른다.
 
@@ -14,6 +16,8 @@ const MAX_ROWS := 5
 const ROW_W := 260.0
 
 var feed: VBoxContainer
+var big_box: VBoxContainer
+var _big: Dictionary = {}  # 열쇠 → {label, n, base, timer}
 var error_label: Label
 var _rows: Dictionary = {}  # 합칠 열쇠 → {row, label, n, base, timer}
 var _err_t := 0.0  # 실패 글 남은 시간(초)
@@ -35,6 +39,16 @@ func _ready() -> void:
 	feed.add_theme_constant_override("separation", 4)
 	feed.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(feed)
+	big_box = VBoxContainer.new()
+	big_box.anchor_left = 0.5
+	big_box.anchor_right = 0.5
+	big_box.offset_left = -360
+	big_box.offset_right = 360
+	big_box.offset_top = 150  # 이니셔티브 줄·대상 막대 아래
+	big_box.alignment = BoxContainer.ALIGNMENT_BEGIN
+	big_box.add_theme_constant_override("separation", 2)
+	big_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(big_box)
 	error_label = S.title("", 20)
 	error_label.anchor_left = 0.5
 	error_label.anchor_right = 0.5
@@ -114,6 +128,46 @@ func push(key: String, text: String, n: int = 0, col: Color = S.TEXT, icon: Text
 	row.create_tween().tween_property(row, "modulate", Color.WHITE, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
+## 굵은 글(경험치·레벨 업). n > 0이면 "+n 글"이고 같은 열쇠는 더한다.
+func big(key: String, text: String, n: int = 0, col: Color = S.GOLD) -> void:
+	if _big.has(key) and is_instance_valid(_big[key]["label"]) and not _big[key].has("leaving"):
+		var r: Dictionary = _big[key]
+		r["n"] = int(r["n"]) + n
+		r["label"].text = _big_line(r["base"], int(r["n"]))
+		r["timer"] = 2.2
+		_pulse(r["label"])
+		return
+	var lb := S.title(_big_line(text, n), 30)
+	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb.add_theme_color_override("font_color", col)
+	lb.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02))
+	lb.add_theme_constant_override("outline_size", 8)
+	lb.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	lb.add_theme_constant_override("shadow_offset_y", 3)
+	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	big_box.add_child(lb)
+	_big[key] = {"label": lb, "n": n, "base": text, "timer": 2.2}
+	lb.pivot_offset = Vector2(360, 18)
+	lb.scale = Vector2(1.25, 1.25)
+	lb.modulate = Color(1.4, 1.4, 1.4, 0.0)
+	var tw := lb.create_tween().set_parallel()
+	tw.tween_property(lb, "modulate", Color.WHITE, 0.2)
+	tw.tween_property(lb, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _big_line(text: String, n: int) -> String:
+	return "+%d %s" % [n, text] if n > 0 else text
+
+
+## 지금 보이는 굵은 글(시험용).
+func big_texts() -> Array:
+	var out: Array = []
+	for lb: Node in big_box.get_children():
+		if not lb.is_queued_for_deletion():
+			out.append(lb.text)
+	return out
+
+
 ## 실패 이유(가운데, 단축 막대 위).
 func error(text: String) -> void:
 	if text == "":
@@ -129,6 +183,18 @@ func _process(delta: float) -> void:
 	if _err_t > 0.0:
 		_err_t -= delta
 		error_label.modulate.a = clampf(_err_t / 0.3, 0.0, 1.0)
+	for key: String in _big.keys():
+		var b: Dictionary = _big[key]
+		if not is_instance_valid(b["label"]):
+			_big.erase(key)
+			continue
+		b["timer"] = float(b["timer"]) - delta
+		if float(b["timer"]) <= 0.0 and not b.has("leaving"):
+			b["leaving"] = true
+			var lb: Control = b["label"]
+			var tw2 := lb.create_tween()
+			tw2.tween_property(lb, "modulate:a", 0.0, 0.5)
+			tw2.tween_callback(lb.queue_free)
 	for key: String in _rows.keys():
 		var r: Dictionary = _rows[key]
 		if not is_instance_valid(r["row"]):

@@ -331,6 +331,10 @@
           "dialogue": {
             "type": "string"
           },
+          "ambush": {
+            "description": "매복: 숨어서 기다린다(먼저 파티를 발견해 전투가 시작되면 숨은 적을 알아채지 못한 파티원이 기습 — 구역의 적이 모두 매복일 때)",
+            "type": "boolean"
+          },
           "patrol": {
             "description": "순찰 지점 칸 목록(자유 탐험에서 차례로 돌고 지점마다 잠깐 선다 — 의심·수색이면 멈춤)",
             "type": "array",

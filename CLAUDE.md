@@ -117,7 +117,7 @@ res://
 
 - 시점: 3/4 탑뷰, 표현 계층은 3D(scenes/battle/view3d.gd — 1칸 = 1유닛, 높이 1단계 = 1유닛, 직교 카메라가 남쪽 위 51.3°에서 내려다봄, 회전 없음).
   확대 1에서 가로 1칸 = 64px, 높이 1단계 = 40px, 바닥 세로 1칸 ≈ 50px. 벽 2.8유닛(방 남쪽 벽은 0.5로 잘라 냄). 칸 고르기는 카메라 광선(view3d.pick).
-  바닥·벽·절벽은 그물(map_view.gd, terrain.gdshader — 캐릭터 앞 벽은 체크무늬로 비침, floor.gdshader — 종류가 다른 바닥 경계를 흔들어 맞물리고 변형 a·b를 얼룩으로 섞음, overlay.gdshader — 물·얼음·진흙 가장자리를 웅덩이처럼), 캐릭터·소품은 세운 판(Sprite3D, 세로 1.6배 — scenes/kit/kit3d.gd), 바닥 무늬는 눕힌 판.
+  바닥·벽·절벽은 그물(map_view.gd, terrain.gdshader — 파티원 앞 벽은 체크무늬로 비침(가린 부분은 실루엣 xray.gdshader — 깊이 시험 뒤집기, 고른 캐릭터 금빛·나머지 청록), floor.gdshader — 종류가 다른 바닥 경계를 흔들어 맞물리고 변형 a·b를 얼룩으로 섞음, overlay.gdshader — 물·얼음·진흙 가장자리를 웅덩이처럼), 캐릭터·소품은 세운 판(Sprite3D, 세로 1.6배 — scenes/kit/kit3d.gd), 바닥 무늬는 눕힌 판.
   자연 지형(맵 `art.terrain: "natural"`, terrain_natural.gd): 맵 전체를 칸당 5×5 점의 한 그물로 — 높이 차 1단계 이웃은 부드러운 비탈, 2단계 이상은
   외곽선을 잡음으로 흔들고 그물을 다듬어 둥글고 울퉁불퉁한 가파른 바위 경사(floor.gdshader가 기울기로 바위 그림 `art.cliff_rock` = wall_cave 등을 섞음),
   절벽 위·아래 풀·바위 자동 장식(`art.cliff_decor`), 오르기 지점 절벽 면에 사다리(`art.climb_art`). 비탈은 이어진 칸 높이를 넓게 평균해 곧고 완만하게 그리고,
@@ -222,14 +222,16 @@ res://
 - 장비는 `sprite_parts`로 부위를 바꿔 끼우고, 재질·등급은 색 바꾸기 셰이더로 표현한다.
 - 화면 UI는 BG3 배치를 참고한다: 하단 단축 막대(scenes/ui/hotbar.gd), 왼쪽 세로 파티 초상, 위 이니셔티브 초상 줄, 오른쪽 위 원형 미니맵, 캐릭터·소지품 창(I — scenes/ui/character_sheet.gd: 위 탭 소지품(파티원 나란히)·캐릭터·주문서, 왼쪽 종족·클래스·능력치·상태·저항·특성, 가운데 장비 칸·방어도·무기별 명중/피해, 오른쪽 검색·정렬(최신·가치·무게·유형)·소지품 칸·무게 막대. 모든 동작은 누르면 나오는 메뉴로도 된다 — iPad).
   색·틀은 scenes/ui/ui_style.gd 하나로(어두운 갈색 바탕, 청동·금 테두리, 둥근 모서리, 채도 낮춘 색, 제목 명조체). 새 화면도 이 스타일을 쓴다.
-  BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J·기록 L), 미니맵 아래 둥근 아이콘(HP H·턴제 T·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
-  기록 창은 켤 때만(L — 주사위 계산 없이 짧게, scenes/ui/log_format.gd — 규칙 기록 roll_log 글은 그대로). 결과는 화면 알림(scenes/ui/notify_feed.gd): 오른쪽 = 획득(EventBus.on_item_gained ← Interact.gain — 줍기·전리품·대화·상점·주문, 파티 안 넘기기는 give라 없음)·경험치(on_xp_gained)·레벨 업 가능·일지 갱신·저장, 단축 막대 위 가운데 = 실패 이유(_notify·못 쓰는 행동). 캡처 `--give= --xp= --notify_err= --show_log`.
+  BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J), 미니맵 아래 둥근 아이콘(HP H·턴제 T·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
+  텍스트 기록 창 없음(2026-12-06 — 규칙 기록 roll_log 글은 시험·sim용으로 그대로). 결과는 화면 알림(scenes/ui/notify_feed.gd): 오른쪽 = 획득(EventBus.on_item_gained ← Interact.gain — 줍기·전리품·대화·상점·주문, 파티 안 넘기기는 give라 없음)·일지 갱신·저장,
+  위 가운데 굵은 글 = 경험치(on_xp_gained, 합침)·레벨 업 가능·레벨 업!, 단축 막대 위 가운데 = 실패 이유(_notify·못 쓰는 행동). 레벨 업은 왼쪽 초상 노란 위 화살표(battle_scene._level_badge — 누르면 그 캐릭터 레벨 업 메뉴).
+  전투 시작 = 배너(전투 시작!·기습!·기습당했다!) + 우선권 줄(scenes/ui/initiative_intro.gd — 턴 순서 초상·이니셔티브 숫자·기습 딱지, battle_scene._combat_intro). 캡처 `--give= --xp= --notify_err=`.
 - 반응 '묻기'(2026-12-05): 엔진이 동기식이라 적 턴을 리허설(scripts/rules/rehearsal.gd — 상태 찍기·연출 끄기·되돌리기)로 미리 돌려 첫 질문을 찾고 팝업(scenes/ui/reaction_prompt.gd)으로 물은 뒤 같은 난수로 다시 돌린다(battle_scene._ai_turn, 시험 `--ask_answer=yes --ask=all`). 몬스터 역할은 데이터 ai.role(scripts/ai/tactics.gd role_score — 난이도 hard면 옛 ai.style도, `--difficulty=hard`).
 - 세계 플래그·퀘스트(2026-12-05): 맵 flag_effects(mark·unlock)·퀘스트 일지 data/content/quests.json → scripts/rules/quests.gd(apply_flags는 대화 set_flag·맵 진입·불러오기 뒤), 일지 창 scenes/ui/journal_window.gd(J), 미니맵 금빛 표시.
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
   주문 즐겨찾기 Actions.favorites(단축 막대 맨 앞, 주문서 ★), 화면 크기 바뀌면 battle_scene._on_viewport_resized. 캡처 `--fav=주문,주문`(--spellbook과), `--resize=WxH --resize_at=<프레임>`.
   연출 캡처: `--do=<행동>@x,y --do_by=<생물> --do_from=x,y --do_at=<프레임> --shots=f1,f2,... --sheet_scale=0.5`(한 장 시트), `--roll=anim`(판정 주사위). 범위 주문 피해 숫자는 고리가 닿을 때(vfx._delay_for).
-- 입력은 '미리보기 → 확정' 상태기계 하나로 처리한다. 여러 대상 주문은 BG3식으로 대상을 하나씩 모아 다 차면 시전(Enter·[시전]으로 먼저, Spellcasting.target_plan). 마우스는 올리기 = 미리보기(대상 막대·확률), 클릭 = 실행, 우클릭(끌지 않음)·Esc = 취소, 우클릭 끌기 = 화면 이동. 키(BG3식, 자리 키 physical_keycode — 한글 입력 상태에서도): WASD 탐험 중 고른 캐릭터 직접 걷기, 전투 중엔 내 차례 파티원이 키 한 번에 1칸(두 키 = 대각선, 이동력·기회 공격은 클릭 이동과 같다 — battle_scene._combat_step, 2026-11-30), 방향키 = 화면 이동, 1~0 단축 막대 칸, Space 턴 끝, T 수동 턴제 켜고 끄기(적 없는 턴제 — 적이 알아채면 진짜 전투), Z 점프, V 밀치기, H 모든 HP 보기·G 상호작용 물체 강조(켜고 끄기 — iPad 키보드라 누르고 있는 Shift·Alt를 쓰지 않는다, 미니맵 아래 같은 버튼), I·C 캐릭터, K 주문, J 퀘스트 일지, L 로그. 터치는 첫 탭 = 미리보기, 같은 곳 두 번째 탭 = 실행, 길게 누르기 = 정보, 드래그 = 화면 이동, 핀치 = 확대.
+- 입력은 '미리보기 → 확정' 상태기계 하나로 처리한다. 여러 대상 주문은 BG3식으로 대상을 하나씩 모아 다 차면 시전(Enter·[시전]으로 먼저, Spellcasting.target_plan). 마우스는 올리기 = 미리보기(대상 막대·확률), 클릭 = 실행, 우클릭(끌지 않음)·Esc = 취소, 우클릭 끌기 = 화면 이동. 키(BG3식, 자리 키 physical_keycode — 한글 입력 상태에서도): WASD 탐험 중 고른 캐릭터 직접 걷기, 전투 중엔 내 차례 파티원이 키 한 번에 1칸(두 키 = 대각선, 이동력·기회 공격은 클릭 이동과 같다 — battle_scene._combat_step, 2026-11-30), 방향키 = 화면 이동, 1~0 단축 막대 칸, Space 턴 끝, T 수동 턴제 켜고 끄기(적 없는 턴제 — 적이 알아채면 진짜 전투), Z 점프, V 밀치기, H 모든 HP 보기·G 상호작용 물체 강조(켜고 끄기 — iPad 키보드라 누르고 있는 Shift·Alt를 쓰지 않는다, 미니맵 아래 같은 버튼), I·C 캐릭터, K 주문, J 퀘스트 일지. 터치는 첫 탭 = 미리보기, 같은 곳 두 번째 탭 = 실행, 길게 누르기 = 정보, 드래그 = 화면 이동, 핀치 = 확대.
   칸 고르기: 자연 지형은 그려진 비탈로(View3D.pick_drawn — 정수 높이 기둥으로 고르면 비탈에서 이웃 칸이 잡혀 명령이 씹혔다), 터치 두 번째 탭은 첫 탭 36px 안이면 실행(InputRouter.sticky). 원거리 공격·던지기·주문을 고르면 사거리 테두리(가리지 않는 흰 둥근 네모 — Highlights._range_ring), 벽·지형에 막히면 확률 밑 '가로막힘'(2026-12-06).
   이동·도약·밀치기 경로는 흰 선(걷는 길 = 칸 가운데를 둥글게 이은 곡선, 도약 = 점선 호)이고 도착 칸만 칸으로 칠한다(battle_scene Highlights._path_line — 미리보기 path·path_from·jump, 2026-12-01).
   행동을 고르면 단축 막대 위에 설명 카드(scenes/ui/action_info.gd — 툴팁과 같은 글)가 떠 있다(마우스 올리기 대신). 터치면 자신 대상 행동도 첫 탭 = 고르기·카드, 같은 칸 다시 탭 = 실행. 고른 칸 다시 누르기·× = 취소.

@@ -1,10 +1,9 @@
 extends "res://tests/test_case.gd"
 ## 화면 알림·기록 줄이기(2026-12-06, BG3식 UI): 새로 얻은 것만 획득 신호(파티 안 넘기기는 아님), 경험치 신호,
-## 기록 한 줄 줄이기(주사위 계산 빼기), 알림 줄 합치기.
+## 알림 줄 합치기.
 
 const Interact := preload("res://scripts/rules/interact.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
-const LogFormat := preload("res://scenes/ui/log_format.gd")
 const NotifyFeed := preload("res://scenes/ui/notify_feed.gd")
 
 var _got: Array = []
@@ -55,21 +54,6 @@ func test_xp_signal() -> void:
 	Progression.award(w, 40, "전투")
 	EventBus.on_xp_gained.disconnect(f)
 	assert_eq(seen, [[40, "전투"]])
-
-
-func test_log_compact() -> void:
-	assert_eq(LogFormat.compact("전사 → 고블린 전사 장검: 14 + 3 = 17 vs AC 15 → 명중"), "전사 → 고블린 전사 장검: 명중")
-	assert_eq(LogFormat.compact("고블린 전사 피해 8 (화염 8) → HP 0/10"), "고블린 전사 피해 8")
-	assert_eq(LogFormat.compact("고블린 전사 피해 5 (화염 3, 관통 2) → HP 0/10"), "고블린 전사 피해 5")
-	assert_eq(LogFormat.compact("고블린 전사 dex 내성: 1 + 2 = 3 vs DC 13 → 실패"), "고블린 전사 민첩 내성: 실패")
-	assert_eq(LogFormat.compact("고블린 전사 사망: 몬스터는 0 HP에서 즉사"), "고블린 전사 사망")
-	assert_eq(LogFormat.compact("경험치 +20 — 전투 (합계 20)"), "경험치 +20 — 전투")
-	assert_eq(LogFormat.compact("위저드: Fire Bolt"), "위저드: " + UiText_name("fire_bolt"), "주문 이름은 지금 언어로")
-	assert_eq(LogFormat.compact("저장했다"), "저장했다", "다른 글은 그대로")
-
-
-func UiText_name(spell_id: String) -> String:
-	return str(RulesDB.get_entry("spell", spell_id)["name"]["ko"])
 
 
 func test_feed_merges_same_item() -> void:

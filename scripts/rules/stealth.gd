@@ -150,6 +150,44 @@ static func is_aware(observer: Node) -> bool:
 	return false
 
 
+## 매복(3단계 기습 — 룰북 예시 전투 1, changes.md 2026-12-06): 숨어 있던 적(sneaking — 맵 spawns ambush)이 파티를 먼저 발견해
+## 전투가 시작되면, 숨은 적을 하나도 알아채지 못한 파티원이 기습당한다. 함께 참가하는 적이 모두 숨어 있을 때만(숨지 않은 적이 있으면 매복 아님).
+## 파티원마다 숨은 적 하나하나: 파티원 눈에 어둠(못 봄)이면 못 알아챔, 아니면 적 은신 대 파티원 수동 지각(은신 합계 > 수동 지각이면 못 알아챔).
+static func ambush_surprised(grid: Node, party: Array, foes: Array) -> Array:
+	var out: Array = []
+	if foes.is_empty():
+		return out
+	for f: Node in foes:
+		if not f.sneaking:
+			return out
+	for p: Node in party:
+		if p.dead:
+			continue
+		var noticed := false
+		for f: Node in foes:
+			if _notices(grid, p, f):
+				noticed = true
+				break
+		if not noticed:
+			out.append(p)
+	return out
+
+
+static func _notices(grid: Node, p: Node, f: Node) -> bool:
+	if p.is_incapacitated() or p.has_condition("blinded"):
+		return false
+	var best := 2
+	for c in grid.occupied_cells(f):
+		best = mini(best, grid.obscurity_for(p, c))
+	if best >= 2:
+		return false  # 어둠 속 매복은 보이지 않는다
+	var r := Resolver.ability_check(f, "dex", passive_perception(p), {"skill": "stealth",
+		"bonus": stealth_bonus(f) - f.ability_mod("dex") - int(f.skill_bonuses.get("stealth", 0))})
+	var nat := int(r["natural"])
+	var hidden: bool = nat == 20 or (nat != 1 and int(r["total"]) > passive_perception(p))
+	return not hidden
+
+
 ## 숨은 채 공격: 피격자 쪽 적 전원이 공격 방향을 보고 수색 상태가 되고, 은신 유지 판정은 불리(9단계 악용 4).
 static func after_hidden_attack(grid: Node, attacker: Node, target: Node) -> void:
 	for o: Node in grid.creatures():

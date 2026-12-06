@@ -19,8 +19,8 @@ const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const NotifyFeed := preload("res://scenes/ui/notify_feed.gd")
+const InitiativeIntro := preload("res://scenes/ui/initiative_intro.gd")
 const MenuDock := preload("res://scenes/ui/menu_dock.gd")
-const LogFormat := preload("res://scenes/ui/log_format.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
@@ -107,7 +107,6 @@ var order_box: HBoxContainer
 var party_box: VBoxContainer
 var action_box: HBoxContainer
 var status_label: Label
-var log_box: RichTextLabel
 var tooltip: PanelContainer
 var tooltip_label: Label
 ## BG3식 대상 정보 막대(위 가운데)·커서 옆 확률
@@ -122,10 +121,10 @@ var hit_sub: Label  # 확률 밑 작은 글(원거리 공격이 벽·지형에 �
 var info_panel: PanelContainer
 var info_label: Label
 var banner: Label
+var init_intro: Control  # 전투 시작 우선권 줄
 var reaction_prompt: ReactionPrompt = null
 var turn_btn: Button  # 수동 턴제 켜고 끄기(T — 미니맵 아래)
 var manual_on := false  # 수동 턴제 중(적이 알아채 진짜 전투가 되면 끈다)  # 반응 묻기 팝업(처음 물을 때 만든다)
-var _log_seen := 0
 var _frames := 0
 # 탐험
 var explore: Node
@@ -133,8 +132,6 @@ var exploring := false
 var _tick_acc := 0.0
 var follow := true
 ## 로그: 전투 중에는 보이고, 탐험 중에는 L 키로 켤 때만(BG3처럼 화면을 비움)
-var log_forced := false
-var log_btn: Button
 var notify: Control  # 화면 알림(획득·경험치·레벨 업·일지·실패 이유 — scenes/ui/notify_feed.gd)
 var _gained: Array = []  # 이번 프레임에 얻은 아이템(소리 한 번)
 var _lvl_noted: Dictionary = {}  # 레벨 업 가능 알림을 낸 캐릭터 → 그때 레벨
@@ -561,9 +558,6 @@ func _ready() -> void:
 	_build_ui()
 	EventBus.on_item_gained.connect(_on_item_gained)  # 화면 알림(메서드라 장면이 사라지면 저절로 끊긴다)
 	EventBus.on_xp_gained.connect(_on_xp_gained)
-	if args.has("show_log"):
-		log_forced = true  # 캡처용: --show_log(기록 창 켜고 시작)
-		log_btn.set_pressed_no_signal(true)
 	if args.has("combat") or args.has("autoplay"):
 		_begin_battle()
 		return
@@ -799,8 +793,6 @@ func _go_camp() -> void:
 
 
 func _begin_battle() -> void:
-	if not world["turns"].in_combat:
-		Sfx.play(Sfx.combat_start_key(foes))
 	if loot_win != null:
 		loot_win.close()
 	if explore != null:
@@ -816,9 +808,30 @@ func _begin_battle() -> void:
 					zone_id = world["grid"].zones(c)[0]
 					break
 		world["turns"].start_combat(zone_id)
+	_combat_intro()
 	selected = null
 	_refresh()
 	_advance()
+
+
+## 전투 시작 연출: 배너(기습 여부) + 소리 + 우선권 줄(초상·이니셔티브 숫자).
+##   적 쪽에 기습당한 생물이 있으면 "기습!"(금빛), 파티가 기습당했으면 "기습당했다!"(붉게), 아니면 "전투 시작!".
+func _combat_intro() -> void:
+	var tm: Node = world["turns"]
+	if tm.mode != "combat":
+		return
+	var party_surprised := false
+	var foe_surprised := false
+	for c: Node in tm.order:
+		if c.has_condition("surprised"):
+			if c.team == "party":
+				party_surprised = true
+			else:
+				foe_surprised = true
+	var key := "surprised_banner" if party_surprised else ("surprise_banner" if foe_surprised else "combat_start")
+	_flash_banner(UiText.t(key), 2.0, S.WARN if party_surprised else S.GOLD)
+	Sfx.play(Sfx.combat_start_key(foes))
+	init_intro.show_order(tm.order)
 
 
 ## 탐험 중 전투가 시작됐으면(발견·적대 행동) 턴제로 넘어간다.
@@ -849,11 +862,6 @@ func _check_combat() -> void:
 			_open_dialogue(pd["id"], pd["npc"])
 	if exploring and world["turns"].in_combat:
 		_close_dialogue()
-		banner.text = UiText.t("combat_start")
-		banner.visible = true
-		get_tree().create_timer(1.2).timeout.connect(func() -> void:
-			if banner.text == UiText.t("combat_start"):
-				banner.visible = false)
 		_begin_battle()
 
 
@@ -1058,11 +1066,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_spellbook()
 		elif key == KEY_J:
 			_toggle_journal()  # 퀘스트 일지(B17)
-		elif key == KEY_L:
-			log_forced = not log_forced
-			if log_btn != null:
-				log_btn.set_pressed_no_signal(log_forced)
-				log_btn.get_child(0).queue_redraw()
 			_refresh()
 		elif (key == KEY_ENTER or key == KEY_KP_ENTER) and not _picked.is_empty():
 			_cast_picked()
@@ -1121,9 +1124,11 @@ func _process(delta: float) -> void:
 		if map_view != null and map_view.reflect_version != _refl_ver:
 			_refl_ver = map_view.reflect_version
 			pixel.set_reflection(map_view.reflect_on, map_view.reflect_h, [map_view._mats.get("floors_overlay")], map_view.refl_blocks)
+	# 가림(2026-12-06): 파티 편만 — 앞 벽은 체크무늬로 비치고 큰 소품(나무)은 옅어지며, 가린 부분은 실루엣(actor_view._update_xray)
 	var occ: Array = []
 	for c: Node in views.keys():
-		if not c.dead:
+		views[c].xray_selected = c == selected
+		if not c.dead and c.team == "party":
 			occ.append(views[c].occlusion_info())
 	map_view.update_occlusion(occ)
 	_frames += 1
@@ -1333,6 +1338,7 @@ func _advance() -> void:
 	busy = false
 	_refresh()
 	if not tm.in_combat:
+		banner.add_theme_color_override("font_color", S.GOLD)
 		banner.text = UiText.t("victory") if tm.result == "victory" else UiText.t("defeat")
 		banner.visible = true
 		if tm.result == "victory":
@@ -1392,17 +1398,17 @@ func _check_manual_turn() -> void:
 	if turn_btn != null:
 		turn_btn.button_pressed = false
 	if world["turns"].in_combat:
-		_flash_banner(UiText.t("combat_start"))
-		Sfx.play(Sfx.combat_start_key(foes))
+		_combat_intro()
 		if not busy:
 			selected = null
 			_advance()
 
 
-func _flash_banner(text: String) -> void:
+func _flash_banner(text: String, stay := 1.2, col: Color = S.GOLD) -> void:
+	banner.add_theme_color_override("font_color", col)
 	banner.text = text
 	banner.visible = true
-	get_tree().create_timer(1.2).timeout.connect(func() -> void:
+	get_tree().create_timer(stay).timeout.connect(func() -> void:
 		if banner.text == text:
 			banner.visible = false)
 
@@ -2077,16 +2083,18 @@ func _flush_gained() -> void:
 	_gained.clear()
 
 
-## 경험치 → 알림, 레벨 업을 할 수 있게 된 캐릭터도 한 번씩 알린다.
+## 경험치 → 굵은 글, 레벨 업을 할 수 있게 된 캐릭터도 한 번씩 굵은 글로(초상에는 노란 위 화살표).
 func _on_xp_gained(amount: int, _why: String) -> void:
-	notify.push("xp", UiText.t("xp_gain"), amount, S.GOLD_SOFT, null, true)
+	notify.big("xp", UiText.t("xp_gain"), amount, S.GOLD_SOFT)
 	var ready: Array = []
 	for c: Node in party:
 		if Progression.can_level_up(world, c) and int(_lvl_noted.get(c, 0)) != c.level:
 			_lvl_noted[c] = c.level
 			ready.append(c.label())
 	if not ready.is_empty():
-		notify.push("lvl", UiText.t("level_up_ready") % ", ".join(ready), 0, S.GOLD)  # 한 줄로(파티 넷이면 넷 줄이 되지 않게)
+		notify.big("lvl", UiText.t("level_up_ready") % ", ".join(ready), 0, S.GOLD)  # 한 줄로(파티 넷이면 넷 줄이 되지 않게)
+		Sfx.play("level_up")
+	call_deferred("_refresh")  # 초상 화살표
 
 
 ## 일지가 바뀌었으면(새 퀘스트·단계·완료) 알림. 처음 한 번은 기준만 잡는다.
@@ -2204,7 +2212,6 @@ func _show_dialogue() -> void:
 			dlg_options.add_child(b)
 			n += 1
 	dlg_use_insp.text = UiText.t("use_inspiration") % int(world.get("inspiration", 0))
-	_update_log()
 
 
 func _choose_option(index: int) -> void:
@@ -2640,11 +2647,6 @@ func _build_ui() -> void:
 		var mb := MenuDock.button(spec[0], spec[1])
 		mb.pressed.connect(spec[2])
 		dock.add_child(mb)
-	log_btn = MenuDock.button("log", UiText.t("log_window") + " (L)", 40, true, true)
-	log_btn.pressed.connect(func() -> void:
-		log_forced = log_btn.button_pressed
-		_refresh())
-	dock.add_child(log_btn)
 	# 오른쪽 위: 미니맵
 	minimap = Minimap.new()
 	minimap.anchor_left = 1.0
@@ -2713,22 +2715,6 @@ func _build_ui() -> void:
 		if selected != null:
 			Actions.toggle_passive(selected, id)
 			_refresh())
-	# 오른쪽: 전투 로그
-	log_box = RichTextLabel.new()
-	log_box.anchor_left = 1.0
-	log_box.anchor_right = 1.0
-	log_box.offset_left = -330
-	log_box.offset_right = -10
-	log_box.offset_top = 242  # 미니맵 아래 아이콘(200~234) 밑에서 — 켰을 때만 보인다(L·오른쪽 아래 기록 버튼)
-	log_box.offset_bottom = 452
-	log_box.visible = false
-	log_box.scroll_following = true
-	log_box.add_theme_font_size_override("normal_font_size", 12)
-	log_box.add_theme_color_override("default_color", S.TEXT_DIM)
-	var log_bg := S.panel(12, S.BRONZE_DARK, Color(0.05, 0.04, 0.035, 0.72), 1)
-	log_bg.shadow_size = 0
-	log_box.add_theme_stylebox_override("normal", log_bg)
-	root.add_child(log_box)
 	# 위 가운데: 대상 정보 막대(BG3 — 이름·레벨·HP·상태·유리/불리 칩)
 	target_panel = PanelContainer.new()
 	target_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -2884,6 +2870,8 @@ func _build_ui() -> void:
 	banner.add_theme_constant_override("outline_size", 8)
 	banner.visible = false
 	root.add_child(banner)
+	init_intro = InitiativeIntro.new()
+	root.add_child(init_intro)
 
 
 ## AI 턴 하나(2026-12-05, B15). 파티에 '묻기' 반응이 있으면 리허설로 먼저 돌려 첫 질문을 찾고 되돌린 뒤 팝업으로 묻는다 —
@@ -2979,7 +2967,6 @@ func _refresh() -> void:
 		ch.queue_free()
 	for c: Node in party:
 		party_box.add_child(_party_card(c))
-	log_box.visible = log_forced  # 기록 창은 켤 때만(BG3 — 결과는 알림·피해 숫자로 보인다)
 	for m: Node in world.get("summons", []):
 		if is_instance_valid(m) and not views.has(m) and world["grid"].creatures().has(m):
 			var mv: Node3D = ActorView.new()
@@ -3020,7 +3007,6 @@ func _refresh() -> void:
 			var n: Node = world["grid"].creature_at(cc)
 			return n.label() if n != null else str(cc))
 		status_label.text = UiText.t("pick_targets") % [_picked.size(), str(plan["count"]) if int(plan["count"]) > 0 else "∞", ", ".join(names)]
-	_update_log()
 	map_view.refresh()
 	if vfx != null:
 		vfx.sync_surfaces()
@@ -3124,6 +3110,8 @@ func _party_card(c: Node) -> Control:
 	b.add_child(hpl)
 	b.tooltip_text = "%s%s" % [c.label(), "  (%s)" % UiText.t("linked") if exploring and explore.linked.get(c, false) else ""]
 	b.pressed.connect(_select.bind(c))
+	if not c.dead and Progression.can_level_up(world, c):
+		b.add_child(_level_badge(c))  # 노란 위 화살표 — 누르면 그 캐릭터 레벨 업(BG3)
 	h.add_child(b)
 	var icons := VBoxContainer.new()
 	icons.add_theme_constant_override("separation", 2)
@@ -3139,6 +3127,46 @@ func _party_card(c: Node) -> Control:
 			icons.add_child(ic)
 	h.add_child(icons)
 	return h
+
+
+## 파티 초상 오른쪽 위 레벨 업 표(노란 위 화살표, 숨쉬듯 밝아졌다 어두워짐). 누르면 그 캐릭터를 골라 레벨 업 메뉴.
+func _level_badge(c: Node) -> Button:
+	var lb := Button.new()
+	lb.flat = true
+	lb.focus_mode = Control.FOCUS_NONE
+	lb.position = Vector2(44, -6)
+	lb.size = Vector2(30, 30)
+	lb.custom_minimum_size = Vector2(30, 30)
+	lb.tooltip_text = UiText.t("level_up") % (c.level + 1)
+	lb.set_meta("sfx", "")  # 메뉴가 열리며 소리
+	var g := LevelArrow.new()
+	g.set_anchors_preset(Control.PRESET_FULL_RECT)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lb.add_child(g)
+	lb.name = "level_badge"
+	lb.pressed.connect(func() -> void:
+		if world["turns"].in_combat and not exploring:
+			_notify({"ok": false, "reason": UiText.t("level_up_combat")})
+			return
+		_select(c)
+		_open_level_up(lb.get_global_rect().end))
+	return lb
+
+
+class LevelArrow extends Control:
+	func _process(_d: float) -> void:
+		queue_redraw()
+
+	func _draw() -> void:
+		var c := size / 2.0
+		var t := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 260.0)
+		var bob := -2.0 * t
+		draw_circle(c, 13.0, Color(0.10, 0.07, 0.03, 0.85))
+		draw_arc(c, 13.0, 0, TAU, 24, Color(0.95, 0.78, 0.25), 2.0, true)
+		var pts := PackedVector2Array([c + Vector2(0, -9 + bob), c + Vector2(8, 0 + bob), c + Vector2(3, 0 + bob),
+			c + Vector2(3, 8 + bob), c + Vector2(-3, 8 + bob), c + Vector2(-3, 0 + bob), c + Vector2(-8, 0 + bob)])
+		draw_colored_polygon(pts, Color(1.0, 0.84, 0.2).lerp(Color(1.0, 0.95, 0.6), t))
+		draw_polyline(pts + PackedVector2Array([pts[0]]), Color(0.45, 0.28, 0.05), 1.2, true)
 
 
 func _toggle_sheet() -> void:
@@ -3177,8 +3205,6 @@ func _explore_buttons() -> Array:
 	out.append({"id": "regroup", "text": UiText.t("regroup")})
 	out.append({"id": "short_rest", "text": UiText.t("short_rest") % int(world.get("short_rests_left", Rest.SHORT_RESTS))})
 	out.append({"id": "long_rest", "text": UiText.t("long_rest") % Rest.supplies(world)})
-	if Progression.can_level_up(world, selected):
-		out.append({"id": "level_up", "text": UiText.t("level_up") % (selected.level + 1)})
 	out.append({"id": "save", "text": UiText.t("save")})
 	out.append({"id": "load", "text": UiText.t("load")})
 	return out
@@ -3208,7 +3234,9 @@ func _on_explore_button(id: String) -> void:
 
 
 ## 레벨 업: 올릴 클래스 고르기(지금 클래스 + 새 클래스 — 멀티클래스, 선행 조건 없음 BG3식).
-func _open_level_up() -> void:
+func _open_level_up(at := Vector2(-1, -1)) -> void:
+	if selected == null or not Progression.can_level_up(world, selected):
+		return
 	var menu := PopupMenu.new()
 	add_child(menu)
 	var choices: Array = Progression.level_up_choices(selected)
@@ -3222,20 +3250,27 @@ func _open_level_up() -> void:
 		var extra: Dictionary = {} if selected.class_levels.has(cid) or cid == selected.class_id else Progression.new_class_extra(selected, cid)
 		menu.queue_free()
 		if Progression.asi_level_for(selected, cid) > 0:
-			_open_feat_pick(cid, extra)  # 재주 고르기(BG3 — 능력치 향상 레벨)
+			_open_feat_pick(cid, extra, Vector2(menu.position))  # 재주 고르기(BG3 — 능력치 향상 레벨)
 			return
 		if Progression.level_up(world, selected, cid, extra):
-			Sfx.play("level_up")
+			_level_done(selected)
 		_refresh())
 	menu.popup_hide.connect(func() -> void:
 		if is_instance_valid(menu):
 			menu.queue_free())
-	menu.position = Vector2i(get_viewport().get_mouse_position())
+	menu.position = Vector2i(at if at.x >= 0 else get_viewport().get_mouse_position())
 	menu.popup()
 
 
+## 레벨을 올렸다: 소리 + 굵은 글 "레벨 업! 이름 Lv N".
+func _level_done(c: Node) -> void:
+	Sfx.play("level_up")
+	if notify != null:
+		notify.big("lvl_done:%s" % c.label(), UiText.t("level_up_done") % [c.label(), c.level], 0, S.GOLD)
+
+
 ## 재주 고르기(BG3식 레벨 업 창): 능력치 +2 또는 일반 재주. 명세 검사를 통과하는 것만 보인다(scripts/rules/progression.gd feat_choices).
-func _open_feat_pick(cid: String, extra: Dictionary) -> void:
+func _open_feat_pick(cid: String, extra: Dictionary, at := Vector2(-1, -1)) -> void:
 	var menu := PopupMenu.new()
 	add_child(menu)
 	var picks: Array = Progression.feat_choices(selected, cid)
@@ -3246,13 +3281,13 @@ func _open_feat_pick(cid: String, extra: Dictionary) -> void:
 		var ex: Dictionary = extra.duplicate()
 		ex["asi_pick"] = picks[idx]["pick"]
 		if Progression.level_up(world, selected, cid, ex):
-			Sfx.play("level_up")
+			_level_done(selected)
 		menu.queue_free()
 		_refresh())
 	menu.popup_hide.connect(func() -> void:
 		if is_instance_valid(menu):
 			menu.queue_free())
-	menu.position = Vector2i(get_viewport().get_mouse_position())
+	menu.position = Vector2i(at if at.x >= 0 else get_viewport().get_mouse_position())
 	menu.popup()
 
 
@@ -3319,17 +3354,6 @@ func _action_button(text: String, cb: Callable, pressed: bool = false) -> void:
 	b.custom_minimum_size = Vector2(0, 40)
 	b.pressed.connect(cb)
 	action_box.add_child(b)
-
-
-func _update_log() -> void:
-	var lines: Array = Dice.roll_log
-	for i in range(_log_seen, lines.size()):
-		var e: Dictionary = lines[i]
-		if e["kind"] == "text":
-			var line := LogFormat.compact(str(e["text"]))  # 주사위 계산은 빼고 짧게
-			if line != "":
-				log_box.append_text(line + "\n")
-	_log_seen = lines.size()
 
 
 ## 칸 반응 미리보기 글(데이터 id 대신): "<지금 칸> → <바뀐 뒤>" — 표면·구름 이름은 surfaces.json, 재질 반응은 '가연성 바닥'.

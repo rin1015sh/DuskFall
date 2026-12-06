@@ -1,6 +1,6 @@
 extends RefCounted
 ## 아이콘 버튼(BG3식 배치, 2026-12-06): 글자 버튼 대신 작은 그림 버튼.
-##   오른쪽 아래 메뉴 칸 — 캐릭터(I)·주문(K)·일지(J)·기록(L) 네모 버튼.
+##   오른쪽 아래 메뉴 칸 — 캐릭터(I)·주문(K)·일지(J) 네모 버튼.
 ##   미니맵 아래 — HP 보기(H)·턴제(T)·물체 강조(G) 둥근 켜기/끄기 버튼.
 ## 이름·키는 마우스를 올리면 나오는 설명(tooltip_text)으로. 그림은 코드로 그린다(Glyph).
 
@@ -66,13 +66,6 @@ class Glyph extends Control:
 					draw_line(c + Vector2(-5, -4 + i * 4) * k, c + Vector2(5, -4 + i * 4) * k, Color(col, 0.8), w * 0.7, true)
 				draw_line(c + Vector2(-10, -9) * k, c + Vector2(10, -9) * k, col, w * 1.6, true)
 				draw_line(c + Vector2(-10, 9) * k, c + Vector2(10, 9) * k, col, w * 1.6, true)
-			"log":  # 기록 — 말풍선 줄
-				var box := Rect2(c + Vector2(-10, -8) * k, Vector2(20, 13) * k)
-				draw_rect(box, Color(col, 0.15))
-				draw_rect(box, col, false, w)
-				draw_colored_polygon(PackedVector2Array([c + Vector2(-5, 5) * k, c + Vector2(1, 5) * k, c + Vector2(-6, 10) * k]), col)
-				draw_line(c + Vector2(-6, -4) * k, c + Vector2(6, -4) * k, col, w * 0.7, true)
-				draw_line(c + Vector2(-6, 0) * k, c + Vector2(3, 0) * k, col, w * 0.7, true)
 			"heart":  # HP 보기
 				var pts := PackedVector2Array()
 				for i in 25:

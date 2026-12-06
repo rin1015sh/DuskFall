@@ -532,9 +532,19 @@ func _request_combat(near: Node, surprised: Array, reason: String, extra: Array 
 		if not grid.zones(c).is_empty():
 			zone = grid.zones(c)[0]
 			break
+	if surprised.is_empty() and near.team != "party" and zone != "":
+		# 적이 먼저 발견했다(발견·수색): 숨어 있던 적(매복)이면 알아채지 못한 파티원이 기습당한다
+		var foes: Array = []
+		for c: Node in grid.creatures():
+			if not c.dead and c.team != "party" and c.is_hostile_to(party[0] if not party.is_empty() else near) and grid.zones(grid.cell_of(c)).has(zone):
+				foes.append(c)
+		surprised = Stealth.ambush_surprised(grid, party, foes)
 	combat_requests.append({"zone": zone, "surprised": surprised, "reason": reason})
 	for p: Node in party:
 		p.sneaking = false
+	for c: Node in grid.creatures():
+		if c.team != "party":
+			c.sneaking = false  # 매복은 전투가 시작되면 드러난다
 	if world.get("turns") != null and zone != "":
 		world["turns"].start_combat(zone, surprised, extra)
 

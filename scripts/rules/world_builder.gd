@@ -75,6 +75,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.set_meta("dialogue", info["dialogue"])
 		if info.has("patrol"):
 			c.set_meta("patrol", info["patrol"])
+		if info.get("ambush", false):
+			c.sneaking = true  # 매복: 숨어서 기다린다(먼저 발견하면 알아채지 못한 파티원 기습 — Stealth.ambush_surprised)
 		grid.place(c, loaded["spawns"][sid], int(c.get_meta("cells", 1)))
 		var zs: PackedStringArray = grid.zones(loaded["spawns"][sid])
 		if not zs.is_empty():

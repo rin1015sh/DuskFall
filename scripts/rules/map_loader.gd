@@ -64,7 +64,7 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 		var i := {}
 		if s.has("facing"):
 			i["facing"] = _cell(s["facing"])
-		for k: String in ["dialogue", "team", "monster", "faction", "light", "companion"]:
+		for k: String in ["dialogue", "team", "monster", "faction", "light", "companion", "ambush"]:
 			if s.has(k):
 				i[k] = s[k]
 		if s.has("patrol"):

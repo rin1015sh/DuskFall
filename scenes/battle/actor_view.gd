@@ -38,6 +38,7 @@ var hud: Node2D
 var _body: Node3D
 var _pivot: Node3D
 var _shadow: Sprite3D
+var _xray: Sprite3D  # 가려졌을 때 실루엣(파티 편만 — xray.gdshader)
 var _cast: Sprite3D  # 드리운 그림자(해 반대쪽으로 늘인 실루엣 — Kit3D.make_cast_shadow)
 var _ring: MeshInstance3D
 var _ring_mat: StandardMaterial3D
@@ -461,6 +462,48 @@ func _place_sprite() -> void:
 	else:
 		sprite.flip_h = facing == 1
 	_update_cast(size, foot_px)
+	_update_xray()
+
+
+## 파티 편 캐릭터가 벽·나무·절벽 뒤에 가려지면 그 부분만 청록 실루엣으로 비친다(깊이 시험 뒤집기 — xray.gdshader).
+const XRAY_SHADER := preload("res://scenes/battle/xray.gdshader")
+const XRAY_TINT := Color(0.55, 0.85, 0.9, 0.5)
+const XRAY_TINT_SEL := Color(0.95, 0.85, 0.45, 0.6)  # 고른 캐릭터는 금빛
+static var xray_enabled := true
+var xray_selected := false
+
+
+func _update_xray() -> void:
+	if not xray_enabled or creature.team != "party" or sprite.texture == null:
+		if _xray != null:
+			_xray.visible = false
+		return
+	if _xray == null:
+		_xray = Sprite3D.new()
+		_xray.name = "Xray"
+		_xray.centered = true
+		_xray.double_sided = true
+		_xray.shaded = false
+		_xray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_xray.texture_filter = V.TEX_FILTER
+		_xray.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		var m := ShaderMaterial.new()
+		m.shader = XRAY_SHADER
+		m.render_priority = 126  # 빛 판(124·125) 뒤 — 밤에도 같은 밝기로 읽힌다
+		_xray.material_override = m
+		_xray.layers = preload("res://scenes/battle/pixel_view.gd").MAIN_ONLY_LAYER  # 거울(물 반사) 카메라는 보지 않는다
+		sprite.add_child(_xray)
+	var mat: ShaderMaterial = _xray.material_override
+	if _xray.texture != sprite.texture:
+		_xray.texture = sprite.texture
+		mat.set_shader_parameter("texture_albedo", sprite.texture)
+	_xray.pixel_size = sprite.pixel_size
+	_xray.offset = sprite.offset
+	_xray.region_enabled = sprite.region_enabled
+	_xray.region_rect = sprite.region_rect
+	_xray.flip_h = sprite.flip_h
+	_xray.visible = not creature.get("dead") and sprite.visible
+	mat.set_shader_parameter("tint", XRAY_TINT_SEL if xray_selected else XRAY_TINT)
 
 
 func _update_cast(size: Vector2, foot_px: float) -> void:
