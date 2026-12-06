@@ -280,6 +280,7 @@
   "subclasses": [
     {
       "id": "life",
+      "glyph": "heal_cross",
       "name": {
         "ko": "생명 영역",
         "en": "Life Domain"
@@ -381,6 +382,7 @@
     },
     {
       "id": "light",
+      "glyph": "sun",
       "name": {
         "ko": "새벽 영역",
         "en": "Dawn Domain"
@@ -471,6 +473,7 @@
     },
     {
       "id": "knowledge",
+      "glyph": "rune",
       "name": {
         "ko": "앎 영역",
         "en": "Lore Domain"
@@ -610,6 +613,7 @@
     },
     {
       "id": "nature",
+      "glyph": "leaf",
       "name": {
         "ko": "숲 영역",
         "en": "Wild Domain"
@@ -717,6 +721,7 @@
     },
     {
       "id": "tempest",
+      "glyph": "bolt",
       "name": {
         "ko": "뇌우 영역",
         "en": "Storm Domain"
@@ -860,6 +865,7 @@
     },
     {
       "id": "trickery",
+      "glyph": "mask",
       "name": {
         "ko": "속임 영역",
         "en": "Guile Domain"
@@ -963,6 +969,7 @@
     },
     {
       "id": "war",
+      "glyph": "sword",
       "name": {
         "ko": "전장 영역",
         "en": "Battle Domain"
@@ -1088,6 +1095,7 @@
     },
     {
       "id": "death",
+      "glyph": "skull",
       "name": {
         "ko": "종말 영역",
         "en": "Grave Domain"

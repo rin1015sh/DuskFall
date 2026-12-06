@@ -433,6 +433,7 @@
   "subclasses": [
     {
       "id": "draconic",
+      "glyph": "breath",
       "name": {
         "ko": "용의 혈통",
         "en": "Draconic Bloodline"
@@ -706,6 +707,7 @@
     },
     {
       "id": "wild_magic",
+      "glyph": "swirl",
       "name": {
         "ko": "야생 마법",
         "en": "Wild Magic"
@@ -789,6 +791,7 @@
     },
     {
       "id": "storm",
+      "glyph": "bolt",
       "name": {
         "ko": "폭풍 마법",
         "en": "Storm Sorcery"
@@ -874,6 +877,7 @@
     },
     {
       "id": "shadow_magic",
+      "glyph": "moon",
       "name": {
         "ko": "그림자 마법",
         "en": "Shadow Magic"

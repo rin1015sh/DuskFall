@@ -939,6 +939,7 @@
   "subclasses": [
     {
       "id": "fiend",
+      "glyph": "flame",
       "name": {
         "ko": "악마 후원자",
         "en": "Fiend Patron"
@@ -1096,6 +1097,7 @@
     },
     {
       "id": "archfey",
+      "glyph": "feather",
       "name": {
         "ko": "요정 후원자",
         "en": "The Archfey"
@@ -1206,6 +1208,7 @@
     },
     {
       "id": "great_old_one",
+      "glyph": "tentacle",
       "name": {
         "ko": "위대한 옛것",
         "en": "The Great Old One"
@@ -1294,6 +1297,7 @@
     },
     {
       "id": "hexblade",
+      "glyph": "sword",
       "name": {
         "ko": "주술검사",
         "en": "The Hexblade"

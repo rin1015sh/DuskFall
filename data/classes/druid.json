@@ -274,6 +274,7 @@
   "subclasses": [
     {
       "id": "land",
+      "glyph": "mountain",
       "name": {
         "ko": "대지 회합",
         "en": "Circle of the Land"
@@ -543,6 +544,7 @@
     },
     {
       "id": "moon",
+      "glyph": "moon",
       "name": {
         "ko": "월광 회합",
         "en": "Circle of the Moonlight"
@@ -606,6 +608,7 @@
     },
     {
       "id": "spores",
+      "glyph": "spore",
       "name": {
         "ko": "균사 회합",
         "en": "Circle of Mycelium"
@@ -697,6 +700,7 @@
     },
     {
       "id": "stars",
+      "glyph": "star",
       "name": {
         "ko": "별빛 회합",
         "en": "Circle of Starlight"

@@ -20,6 +20,7 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const NotifyFeed := preload("res://scenes/ui/notify_feed.gd")
 const InitiativeIntro := preload("res://scenes/ui/initiative_intro.gd")
+const LevelUpWindow := preload("res://scenes/ui/level_up_window.gd")
 const MenuDock := preload("res://scenes/ui/menu_dock.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -122,6 +123,7 @@ var info_panel: PanelContainer
 var info_label: Label
 var banner: Label
 var init_intro: Control  # 전투 시작 우선권 줄
+var level_win: Control  # 레벨 업 창(처음 열 때 만든다)
 var reaction_prompt: ReactionPrompt = null
 var turn_btn: Button  # 수동 턴제 켜고 끄기(T — 미니맵 아래)
 var manual_on := false  # 수동 턴제 중(적이 알아채 진짜 전투가 되면 끈다)  # 반응 묻기 팝업(처음 물을 때 만든다)
@@ -591,6 +593,13 @@ func _ready() -> void:
 			Interact.gain(world, it, 1, selected)  # 시험용: --give=아이템,아이템(획득 알림도 뜬다)
 	if args.has("xp"):
 		Progression.award(world, int(args["xp"]), "시험")  # 시험용: --xp=<경험치>(알림·레벨 업 가능 알림 확인)
+	if args.has("level_win"):
+		# 캡처용: --xp=<n> --level_win[=<클래스>] [--level_step=<단계>] — 레벨 업 창을 열어 둔다
+		_open_level_up()
+		if level_win != null and str(args["level_win"]) not in ["", "true", "1"]:
+			level_win._set_class(str(args["level_win"]))
+		if level_win != null and args.has("level_step"):
+			level_win._goto(str(args["level_step"]))
 	if args.has("notify_err"):
 		notify.error(str(args["notify_err"]))  # 캡처용: --notify_err=<글>(가운데 실패 글)
 	if args.has("equip"):
@@ -1047,6 +1056,8 @@ func _update_info_card() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if level_win != null and level_win.visible:
+		return  # 레벨 업 창이 떠 있는 동안 맵 입력 없음(Esc는 창이 받는다)
 	if event is InputEventKey and event.pressed:
 		# 자리 키로 판정: 아이패드 키보드가 한글 입력 상태면 keycode가 'ㅑ' 등으로 와서 I·K가 안 먹는다
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
@@ -1232,7 +1243,7 @@ func _save_sheet(path: String) -> void:
 func _wasd_walk() -> void:
 	if not exploring or dlg != null or selected == null or selected.team != "party" or not views.has(selected):
 		return
-	if (sheet != null and sheet.visible) or (spellbook != null and spellbook.visible):
+	if (sheet != null and sheet.visible) or (spellbook != null and spellbook.visible) or (level_win != null and level_win.visible):
 		return
 	var fo := get_viewport().gui_get_focus_owner()
 	if fo is LineEdit or fo is TextEdit:
@@ -3233,33 +3244,20 @@ func _on_explore_button(id: String) -> void:
 			_load()
 
 
-## 레벨 업: 올릴 클래스 고르기(지금 클래스 + 새 클래스 — 멀티클래스, 선행 조건 없음 BG3식).
-func _open_level_up(at := Vector2(-1, -1)) -> void:
+## 레벨 업 창(BG3식 — scenes/ui/level_up_window.gd: 직업·하위 직업·기능·재주·주문을 단계로 고르고 확정).
+func _open_level_up(_at := Vector2(-1, -1)) -> void:
 	if selected == null or not Progression.can_level_up(world, selected):
 		return
-	var menu := PopupMenu.new()
-	add_child(menu)
-	var choices: Array = Progression.level_up_choices(selected)
-	for i in choices.size():
-		var cid: String = choices[i]
-		var name := UiText.name_of(RulesDB.get_entry("class", cid).get("name", {"ko": cid, "en": cid}))
-		var lv: int = selected.class_level(cid) if selected.class_levels.has(cid) or cid == selected.class_id else 0
-		menu.add_item("%s %d → %d" % [name, lv, lv + 1] if lv > 0 else UiText.t("new_class") % name, i)
-	menu.id_pressed.connect(func(idx: int) -> void:
-		var cid: String = choices[idx]
-		var extra: Dictionary = {} if selected.class_levels.has(cid) or cid == selected.class_id else Progression.new_class_extra(selected, cid)
-		menu.queue_free()
-		if Progression.asi_level_for(selected, cid) > 0:
-			_open_feat_pick(cid, extra, Vector2(menu.position))  # 재주 고르기(BG3 — 능력치 향상 레벨)
-			return
-		if Progression.level_up(world, selected, cid, extra):
-			_level_done(selected)
-		_refresh())
-	menu.popup_hide.connect(func() -> void:
-		if is_instance_valid(menu):
-			menu.queue_free())
-	menu.position = Vector2i(at if at.x >= 0 else get_viewport().get_mouse_position())
-	menu.popup()
+	if level_win == null:
+		level_win = LevelUpWindow.new()
+		ui.get_child(0).add_child(level_win)
+		level_win.closed.connect(func(applied: bool) -> void:
+			if applied and level_win.c != null:
+				_level_done(level_win.c)
+			_refresh())
+	sheet.visible = false
+	spellbook.visible = false
+	level_win.open(world, selected)
 
 
 ## 레벨을 올렸다: 소리 + 굵은 글 "레벨 업! 이름 Lv N".
@@ -3267,28 +3265,6 @@ func _level_done(c: Node) -> void:
 	Sfx.play("level_up")
 	if notify != null:
 		notify.big("lvl_done:%s" % c.label(), UiText.t("level_up_done") % [c.label(), c.level], 0, S.GOLD)
-
-
-## 재주 고르기(BG3식 레벨 업 창): 능력치 +2 또는 일반 재주. 명세 검사를 통과하는 것만 보인다(scripts/rules/progression.gd feat_choices).
-func _open_feat_pick(cid: String, extra: Dictionary, at := Vector2(-1, -1)) -> void:
-	var menu := PopupMenu.new()
-	add_child(menu)
-	var picks: Array = Progression.feat_choices(selected, cid)
-	menu.add_separator(UiText.t("pick_feat"))
-	for i in picks.size():
-		menu.add_item(UiText.name_of(picks[i]["name"]), i)
-	menu.id_pressed.connect(func(idx: int) -> void:
-		var ex: Dictionary = extra.duplicate()
-		ex["asi_pick"] = picks[idx]["pick"]
-		if Progression.level_up(world, selected, cid, ex):
-			_level_done(selected)
-		menu.queue_free()
-		_refresh())
-	menu.popup_hide.connect(func() -> void:
-		if is_instance_valid(menu):
-			menu.queue_free())
-	menu.position = Vector2i(at if at.x >= 0 else get_viewport().get_mouse_position())
-	menu.popup()
 
 
 ## 단축 막대에서 행동을 골랐다: 자신 대상이면 바로 실행, 아니면 대상 고르기(미리보기 → 확정).

@@ -1,0 +1,142 @@
+extends "res://tests/test_case.gd"
+## BG3식 레벨 업 창의 규칙 쪽(scripts/rules/level_up_plan.gd, 2026-12-06): 모든 클래스가 1 → 상한까지 창의 기본 선택으로 오르고,
+## 모든 클래스를 두 번째 클래스로 넣을 수 있다(멀티클래스). 하위 클래스·고르는 기능·새 주문을 고르면 그대로 들어간다.
+
+const Builder := preload("res://scripts/rules/character_builder.gd")
+const Progression := preload("res://scripts/rules/progression.gd")
+const Plan := preload("res://scripts/rules/level_up_plan.gd")
+
+const W := {"xp": 9999999}
+
+
+func _make(cid: String, lv := 1) -> Node:
+	return own(Builder.build(Builder.default_spec(cid, lv))["creature"])
+
+
+func test_every_class_levels_to_cap_with_defaults() -> void:
+	var cap := Progression.level_cap()
+	for cid: String in RulesDB.ids("class"):
+		var c := _make(cid)
+		while c.level < cap:
+			var picks := Plan.default_picks(c, cid)
+			if Plan.preview_spec(c, picks).is_empty():
+				_fail("미리보기 실패", "%s %d → %d: %s" % [cid, c.level, c.level + 1, str(Builder.validate(Progression.next_spec(c, cid, Plan.extra_of(c, picks))))])
+				break
+			if not Plan.apply(W, c, picks):
+				_fail("레벨 업 실패", "%s %d" % [cid, c.level])
+				break
+		assert_eq(c.level, cap, cid)
+
+
+func test_every_class_can_multiclass_into_every_other() -> void:
+	for a: String in ["fighter", "wizard", "cleric"]:
+		for b: String in RulesDB.ids("class"):
+			if a == b:
+				continue
+			var c := _make(a, 2)
+			var picks := Plan.default_picks(c, b)
+			assert_true(Plan.apply(W, c, picks), "%s 2 + %s 1" % [a, b])
+			assert_eq(c.class_level(b), 1, "%s → %s" % [a, b])
+			assert_eq(c.class_level(a), 2)
+			# 두 번째 클래스로 몇 레벨 더(하위 클래스 레벨까지)
+			for i in 3:
+				assert_true(Plan.apply(W, c, Plan.default_picks(c, b)), "%s %d레벨" % [b, c.class_level(b) + 1])
+			assert_eq(c.class_level(b), 4, b)
+			var sub := str(c.subclass_ids.get(b, ""))
+			assert_true(sub != "", "%s 하위 클래스 생김" % b)
+			assert_true(Plan.apply(W, c, Plan.default_picks(c, a)), "멀티클래스 뒤 주 클래스 %s 다시" % a)
+			assert_eq(c.class_level(a), 3, a)
+
+
+func test_subclass_step_and_pick() -> void:
+	var c := _make("fighter", 2)
+	var p := Plan.plan(c, "fighter")
+	assert_eq((p["subclass_options"] as Array).size(), 4, "파이터 3레벨 — 하위 클래스 고르기")
+	var picks := Plan.default_picks(c, "fighter")
+	picks["subclass"] = "battle_master"
+	for ch: Dictionary in Plan.choices(c, "fighter", "battle_master"):
+		picks["choices"][ch["id"]] = ch["default"]
+	assert_true(Plan.apply(W, c, picks))
+	assert_eq(str(c.subclass_ids.get("fighter", c.subclass_id)), "battle_master")
+	assert_eq((Plan.plan(c, "fighter")["subclass_options"] as Array).size(), 0, "4레벨엔 하위 클래스 단계 없음")
+
+
+func test_new_class_subclass_at_level_one() -> void:
+	var c := _make("fighter", 2)
+	var p := Plan.plan(c, "warlock")
+	assert_true((p["subclass_options"] as Array).size() >= 4, "워락은 1레벨 하위 클래스 — 새 클래스로 넣을 때 고른다")
+	var picks := Plan.default_picks(c, "warlock")
+	picks["subclass"] = "great_old_one"
+	assert_true(Plan.apply(W, c, picks))
+	assert_eq(str(c.subclass_ids.get("warlock", "")), "great_old_one")
+
+
+func test_choice_feature_pick() -> void:
+	var c := _make("ranger", 1)
+	var ch: Array = Plan.choices(c, "ranger", "")
+	var fs: Array = ch.filter(func(x: Dictionary) -> bool: return x["id"] == "fighting_style")
+	assert_eq(fs.size(), 1, "레인저 2레벨 전투 방식")
+	var opts: Array = fs[0]["options"]
+	var picks := Plan.default_picks(c, "ranger")
+	picks["choices"]["fighting_style"] = opts[opts.size() - 1]
+	assert_true(Plan.apply(W, c, picks))
+	assert_true(str(opts[opts.size() - 1]) in c.features, "고른 전투 방식: " + str(opts[opts.size() - 1]))
+
+
+func test_wizard_learns_picked_spells() -> void:
+	var c := _make("wizard", 2)
+	var p := Plan.plan(c, "wizard")
+	assert_eq(int(p["spells_n"]), 2, "위저드는 레벨마다 주문서에 2개")
+	var pool: Array = p["spell_pool"]
+	var want: Array = [pool[pool.size() - 1], pool[pool.size() - 2]]
+	var picks := Plan.default_picks(c, "wizard")
+	picks["learn_spells"] = want
+	var book_before: int = c.spellbook.size()
+	assert_true(Plan.apply(W, c, picks))
+	for sid: String in want:
+		assert_true(sid in c.spellbook, "주문서에 " + sid)
+	assert_true(c.spellbook.size() >= book_before + 2, "주문서가 2개 이상 늘었다")
+
+
+func test_known_caster_learns_and_cantrip() -> void:
+	var c := _make("sorcerer", 3)
+	var p := Plan.plan(c, "sorcerer")
+	assert_true(int(p["spells_n"]) >= 1, "소서러 4레벨 새 주문")
+	assert_eq(int(p["cantrips_n"]), 1, "소서러 4레벨 소마법 +1")
+	var picks := Plan.default_picks(c, "sorcerer")
+	var cp: Array = p["cantrip_pool"]
+	var sp: Array = p["spell_pool"]
+	picks["learn_cantrips"] = [cp[cp.size() - 1]]
+	picks["learn_spells"] = [sp[sp.size() - 1]]
+	picks["asi_pick"] = {"cha": 2}
+	assert_true(Plan.apply(W, c, picks))
+	assert_true(str(cp[cp.size() - 1]) in c.spells, "고른 소마법")
+	assert_true(str(sp[sp.size() - 1]) in c.spells, "고른 주문")
+
+
+func test_prepared_caster_learns_nothing() -> void:
+	var c := _make("cleric", 1)
+	assert_eq(int(Plan.plan(c, "cleric")["spells_n"]), 0, "준비형은 주문서 창에서 준비")
+
+
+func test_window_confirms_level_up() -> void:
+	var c := _make("fighter", 2)
+	var Win := load("res://scenes/ui/level_up_window.gd")
+	var win: Control = own(Win.new())
+	tree.root.add_child(win)
+	var got: Array = []
+	win.closed.connect(func(applied: bool) -> void: got.append(applied))
+	win.open(W, c)
+	assert_true("subclass" in win.steps(), "파이터 3레벨 — 하위 직업 단계")
+	win._goto("subclass")
+	win.picks["subclass"] = "eldritch_knight"
+	assert_true(win.confirm(), "확정")
+	assert_eq(got, [true])
+	assert_eq(c.level, 3)
+	assert_eq(str(c.subclass_ids.get("fighter", c.subclass_id)), "eldritch_knight")
+	win.open(W, c)
+	win._set_class("wizard")
+	assert_true("spells" in win.steps(), "멀티클래스 위저드 — 주문 단계")
+	assert_true(win.confirm())
+	assert_eq(c.class_level("wizard"), 1, "멀티클래스 확정")
+	tree.root.remove_child(win)

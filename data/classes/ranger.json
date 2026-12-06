@@ -540,6 +540,7 @@
   "subclasses": [
     {
       "id": "hunter",
+      "glyph": "crosshair",
       "name": {
         "ko": "사냥꾼",
         "en": "Hunter"
@@ -648,6 +649,7 @@
     },
     {
       "id": "beast_master",
+      "glyph": "paw",
       "name": {
         "ko": "야수 조련사",
         "en": "Beast Master"
@@ -752,6 +754,7 @@
     },
     {
       "id": "gloom_stalker",
+      "glyph": "moon",
       "name": {
         "ko": "어둠 추적자",
         "en": "Gloom Stalker"
@@ -848,6 +851,7 @@
     },
     {
       "id": "swarmkeeper",
+      "glyph": "cloud",
       "name": {
         "ko": "무리지기",
         "en": "Swarmkeeper"

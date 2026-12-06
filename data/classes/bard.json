@@ -338,6 +338,7 @@
   "subclasses": [
     {
       "id": "lore",
+      "glyph": "book",
       "name": {
         "ko": "지식 학파",
         "en": "College of Lore"
@@ -412,6 +413,7 @@
     },
     {
       "id": "valour",
+      "glyph": "shield",
       "name": {
         "ko": "용맹 학파",
         "en": "College of Daring"
@@ -471,6 +473,7 @@
     },
     {
       "id": "swords",
+      "glyph": "sweep",
       "name": {
         "ko": "칼날 학파",
         "en": "College of Blades"
@@ -548,6 +551,7 @@
     },
     {
       "id": "glamour",
+      "glyph": "sparkle",
       "name": {
         "ko": "매혹 학파",
         "en": "College of Allure"

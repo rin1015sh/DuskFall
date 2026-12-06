@@ -209,6 +209,7 @@
   "subclasses": [
     {
       "id": "champion",
+      "glyph": "crown",
       "name": {
         "ko": "챔피언",
         "en": "Champion"
@@ -267,6 +268,7 @@
     },
     {
       "id": "battle_master",
+      "glyph": "chevrons",
       "name": {
         "ko": "전술의 대가",
         "en": "War Tactician"
@@ -327,6 +329,7 @@
     },
     {
       "id": "arcane_archer",
+      "glyph": "bow_eye",
       "name": {
         "ko": "비전 궁수",
         "en": "Spellshot Archer"
@@ -439,6 +442,7 @@
     },
     {
       "id": "eldritch_knight",
+      "glyph": "rune",
       "name": {
         "ko": "비전 기사",
         "en": "Arcane Knight"

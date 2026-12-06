@@ -81,10 +81,17 @@ static func level_up(world: Dictionary, c: Node, cid: String = "", extra: Dictio
 
 
 ## 레벨 업한 명세(검사 통과 못 하면 {}). extra asi_pick = 이번 레벨 능력치 향상 칸 값({"str": 2} 또는 {"feat": id, ...} — BG3 재주 고르기 창).
+## 레벨 업 창(scenes/ui/level_up_window.gd, scripts/rules/level_up_plan.gd)의 고른 값: subclass(주 클래스도), choices {기능 id: 값},
+## learn_cantrips·learn_spells(새로 배우는 소마법·주문 — 아는 주문형·주문서형).
 static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dictionary:
 	var pick: Dictionary = extra.get("asi_pick", {})
+	var sub_pick := str(extra.get("subclass", ""))
+	var choices: Dictionary = extra.get("choices", {})
+	var learn_c: Array = extra.get("learn_cantrips", [])
+	var learn_s: Array = extra.get("learn_spells", [])
 	extra = extra.duplicate()
-	extra.erase("asi_pick")
+	for k: String in ["asi_pick", "choices", "learn_cantrips", "learn_spells"]:
+		extra.erase(k)
 	var spec: Dictionary = c.get_meta("spec").duplicate(true)
 	if cid == "" or (cid == c.class_id and spec.get("classes", []).is_empty()):
 		if spec.get("classes", []).is_empty():
@@ -106,6 +113,14 @@ static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dict
 			ne.merge(extra, true)
 			spec["classes"].append(ne)
 		spec["level"] = c.level + 1
+	var k_cid := cid if cid != "" else str(c.class_id)
+	var src := _entry_src(spec, k_cid)
+	if sub_pick != "":
+		src["subclass"] = sub_pick
+	for fid: String in choices:
+		spec[fid] = choices[fid].duplicate() if choices[fid] is Array else choices[fid]
+	if not learn_c.is_empty() or not learn_s.is_empty():
+		_learn(c, src, k_cid, learn_c, learn_s)
 	fill_choices(c, spec)
 	if not pick.is_empty():
 		var lv := asi_level_for(c, cid)
@@ -125,6 +140,45 @@ static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dict
 	if not Builder.validate(spec).is_empty():
 		return {}
 	return spec
+
+
+## 명세에서 그 클래스 항목(주 클래스이고 classes가 없으면 명세 자체).
+static func _entry_src(spec: Dictionary, cid: String) -> Dictionary:
+	for e: Dictionary in spec.get("classes", []):
+		if str(e.get("class", "")) == cid:
+			return e
+	return spec
+
+
+## 새로 배우는 소마법·주문을 명세 목록에 넣는다: 지금 아는 것 뒤, 나머지 앞(빌더가 목록 앞에서부터 수만큼 쓴다).
+## 주문서형은 주문서(spellbook)에도 더한다.
+static func _learn(c: Node, src: Dictionary, cid: String, cantrips: Array, spells: Array) -> void:
+	var sc: Dictionary = RulesDB.get_entry("class", cid).get("spellcasting", {})
+	if sc.is_empty():
+		return
+	var cur: int = c.class_level(cid) if c.class_levels.has(cid) or cid == str(c.class_id) else 0
+	if not cantrips.is_empty():
+		var n := Builder._by_level(sc.get("cantrips", {}), cur, 0) if cur > 0 else 0
+		var old: Array = (src.get("cantrips", []) as Array).slice(0, n)
+		src["cantrips"] = _ordered(old, cantrips, src.get("cantrips", []))
+	if not spells.is_empty():
+		var old_s: Array = c.prepared_by_class.get(cid, []).duplicate() if cur > 0 else []
+		src["spells"] = _ordered(old_s, spells, src.get("spells", []))
+		if str(sc.get("type", "")) == "spellbook":
+			var book: Array = c.spellbook.duplicate() if cur > 0 else []
+			for sid: Variant in spells:
+				if not str(sid) in book:
+					book.append(str(sid))
+			src["spellbook"] = book
+
+
+static func _ordered(first: Array, then: Array, rest: Array) -> Array:
+	var out: Array = []
+	for a: Array in [first, then, rest]:
+		for x: Variant in a:
+			if not str(x) in out:
+				out.append(str(x))
+	return out
 
 
 ## 이번 레벨 업으로 그 클래스가 능력치 향상(재주) 레벨에 닿으면 그 클래스 레벨, 아니면 0.

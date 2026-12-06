@@ -321,6 +321,7 @@
   "subclasses": [
     {
       "id": "abjurer",
+      "glyph": "shield",
       "name": {
         "ko": "방호학파",
         "en": "Abjurer"
@@ -384,6 +385,7 @@
     },
     {
       "id": "conjurer",
+      "glyph": "orb",
       "name": {
         "ko": "소환학파",
         "en": "Conjurer"
@@ -455,6 +457,7 @@
     },
     {
       "id": "diviner",
+      "glyph": "eye",
       "name": {
         "ko": "예언학파",
         "en": "Diviner"
@@ -547,6 +550,7 @@
     },
     {
       "id": "enchanter",
+      "glyph": "star",
       "name": {
         "ko": "환혹학파",
         "en": "Enchanter"
@@ -613,6 +617,7 @@
     },
     {
       "id": "evoker",
+      "glyph": "fireball",
       "name": {
         "ko": "방출학파",
         "en": "Evoker"
@@ -676,6 +681,7 @@
     },
     {
       "id": "illusionist",
+      "glyph": "mask",
       "name": {
         "ko": "환영학파",
         "en": "Illusionist"
@@ -749,6 +755,7 @@
     },
     {
       "id": "necromancer",
+      "glyph": "skull",
       "name": {
         "ko": "사령학파",
         "en": "Necromancer"
@@ -817,6 +824,7 @@
     },
     {
       "id": "transmuter",
+      "glyph": "swap",
       "name": {
         "ko": "변환학파",
         "en": "Transmuter"
@@ -930,6 +938,7 @@
     },
     {
       "id": "bladesinger",
+      "glyph": "sweep",
       "name": {
         "ko": "검무가",
         "en": "Blade Dancer"

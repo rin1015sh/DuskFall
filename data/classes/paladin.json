@@ -336,6 +336,7 @@
   "subclasses": [
     {
       "id": "devotion",
+      "glyph": "sun",
       "name": {
         "ko": "헌신의 맹세",
         "en": "Oath of Devotion"
@@ -438,6 +439,7 @@
     },
     {
       "id": "ancients",
+      "glyph": "leaf",
       "name": {
         "ko": "고대인의 맹세",
         "en": "Oath of the Ancients"
@@ -547,6 +549,7 @@
     },
     {
       "id": "vengeance",
+      "glyph": "flame",
       "name": {
         "ko": "복수의 맹세",
         "en": "Oath of Vengeance"
@@ -656,6 +659,7 @@
     },
     {
       "id": "crown",
+      "glyph": "crown",
       "name": {
         "ko": "왕관의 맹세",
         "en": "Oath of the Crown"
@@ -758,6 +762,7 @@
     },
     {
       "id": "oathbreaker",
+      "glyph": "skull",
       "name": {
         "ko": "맹세 파기자",
         "en": "Oathbreaker"

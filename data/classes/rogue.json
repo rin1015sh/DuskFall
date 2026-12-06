@@ -194,6 +194,7 @@
   "subclasses": [
     {
       "id": "thief",
+      "glyph": "key",
       "name": {
         "ko": "도둑",
         "en": "Thief"
@@ -249,6 +250,7 @@
     },
     {
       "id": "arcane_trickster",
+      "glyph": "spiral",
       "name": {
         "ko": "비전 사기꾼",
         "en": "Arcane Rogue"
@@ -341,6 +343,7 @@
     },
     {
       "id": "assassin",
+      "glyph": "dagger_eye",
       "name": {
         "ko": "그림자 칼날",
         "en": "Shadowblade"
@@ -387,6 +390,7 @@
     },
     {
       "id": "swashbuckler",
+      "glyph": "sweep",
       "name": {
         "ko": "허세꾼",
         "en": "Daredevil"

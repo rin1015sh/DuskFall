@@ -1166,6 +1166,10 @@
           },
           "spellcasting": {
             "type": "object"
+          },
+          "glyph": {
+            "description": "하위 클래스 아이콘 문양(scenes/ui/action_icons.gd _motif — 생성·레벨 업 화면 칸, 색은 클래스 color)",
+            "type": "string"
           }
         }
       }

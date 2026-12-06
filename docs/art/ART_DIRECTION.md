@@ -159,6 +159,7 @@
 | 2026-12-05 | 짐승·괴물도 인형으로(scenes/battle/beast_rig.gd — body quad·spider·bird·vortex·worm, 동작은 코드), 악마·골렘·아울베어·흙 정령은 사람 인형 + 날개·큰 뿔·부리·돌/쇠 몸, 사람형 몬스터는 자세(hunch·arms_forward)·큰 귀·긴 주둥이로 플레이어와 구별. 이제 모든 몬스터가 인형(초상만 원화) | 사용자: 대형·짐승 적도 맞는 체형·외형으로 |
 | 2026-12-06 | 효과음(assets/audio)은 받은 그대로 쓰고 웹 내보내기에도 넣음. 코드에서 안 쓰던 에셋 폴더 floor·party·battle·town·city·shaders(약 52MB)는 저장소에서 뺌(되살리기 `git checkout 675ea6b -- assets/<폴더>`, reference/tiles.json의 floor 경로는 참고용이라 그대로) | 사용자 결정 — 완성도 검토(docs/review/2026-12-06_feel_review.md) 결정 기다림 2건 |
 | 2026-12-06 | 벽·나무·절벽 뒤 파티원: 가린 부분만 실루엣(scenes/battle/xray.gdshader — 같은 그림을 깊이 시험 뒤집기로 한 색, 테두리 1도트 진하게, 고른 캐릭터 금빛·나머지 청록, 빛 판 뒤 render_priority 126, 거울 카메라 제외). 벽 체크무늬·큰 소품 옅어짐은 파티 편만 | 사용자: 아군이 가려지면 곤란 — 지형을 반투명하게(그물마다 투명 패스·정렬)보다 판 하나가 싸고, 묶음 장식(MultiMesh)·자연 지형 절벽도 저절로 덮는다. 적은 비치지 않는다(숨은 적이 드러나지 않게) |
+| 2026-12-06 | 하위 클래스 문양 아이콘: 클래스 데이터 subclasses[].glyph(action_icons 붓획 문양, 색 = 클래스 color) — 새 문양 axe·paw·mountain·skull·spore·crown·tentacle. 레벨 업 창·생성 화면 하위 직업 칸이 같이 쓴다 | 사용자: 학파 같은 하위 클래스도 생성 화면 직업처럼 가벼운 그림 아이콘 |
 
 ## 5. 할 일 (아트)
 

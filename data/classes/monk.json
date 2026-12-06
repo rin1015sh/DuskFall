@@ -399,6 +399,7 @@
   "subclasses": [
     {
       "id": "open_hand",
+      "glyph": "hand",
       "name": {
         "ko": "열린 손의 길",
         "en": "Way of the Open Hand"
@@ -572,6 +573,7 @@
     },
     {
       "id": "shadow",
+      "glyph": "eye_slash",
       "name": {
         "ko": "그림자의 길",
         "en": "Way of Shadow"
@@ -733,6 +735,7 @@
     },
     {
       "id": "four_elements",
+      "glyph": "orb",
       "name": {
         "ko": "사대 원소의 길",
         "en": "Way of the Four Elements"
@@ -1236,6 +1239,7 @@
     },
     {
       "id": "drunken_master",
+      "glyph": "drops",
       "name": {
         "ko": "술 취한 달인의 길",
         "en": "Way of the Drunken Master"

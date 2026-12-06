@@ -264,6 +264,7 @@
   "subclasses": [
     {
       "id": "berserker",
+      "glyph": "axe",
       "name": {
         "ko": "광전사의 길",
         "en": "Path of the Berserker"
@@ -367,6 +368,7 @@
     },
     {
       "id": "wildheart",
+      "glyph": "paw",
       "name": {
         "ko": "야생의 심장의 길",
         "en": "Path of the Wild Heart"
@@ -743,6 +745,7 @@
     },
     {
       "id": "wild_magic",
+      "glyph": "swirl",
       "name": {
         "ko": "야생 마법의 길",
         "en": "Path of Wild Magic"
@@ -913,6 +916,7 @@
     },
     {
       "id": "giant",
+      "glyph": "mountain",
       "name": {
         "ko": "거인의 길",
         "en": "Path of Giants"
