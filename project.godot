@@ -42,6 +42,7 @@ renderer/rendering_method.mobile="gl_compatibility"
 RulesDB="*res://scripts/rules/rules_db.gd"
 Dice="*res://scripts/rules/dice.gd"
 EventBus="*res://scripts/rules/event_bus.gd"
+Sfx="*res://scenes/audio/sfx.gd"
 
 [gui]
 

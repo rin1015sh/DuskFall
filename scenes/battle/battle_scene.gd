@@ -525,9 +525,12 @@ func _ready() -> void:
 		cam_target -= V.pan_delta(delta, cam_zoom))
 	router.zoom.connect(_on_zoom)
 	router.cancel.connect(_cancel_mode)
-	EventBus.on_enter_tile.connect(func(c: Object, _cell: Vector2i) -> void:
+	EventBus.on_enter_tile.connect(func(c: Object, cell: Vector2i) -> void:
 		if views.has(c):
-			views[c].sync())
+			views[c].sync()
+			if c == selected and not c.get("flying"):
+				var g: Node = world["grid"]
+				Sfx.play(Sfx.step_key(g.material(cell), g.surface_id(cell))))  # 고른 캐릭터 발걸음만(파티 넷이 다 내면 시끄럽다)
 	highlights = Highlights.new()
 	highlights.scene = self
 	_setup_world(b, map_id)
@@ -713,6 +716,7 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	sorted = Node3D.new()
 	map_view = MapView.new()
 	add_child(map_view)
+	Sfx.set_ambience(str(RulesDB.get_entry("map", map_id).get("art", {}).get("ambience", "")))  # 맵 환경음(art.ambience = 소리 키)
 	add_child(sorted)
 	if highlights != null and highlights.get_parent() == self:
 		move_child(highlights, -1)
@@ -777,6 +781,8 @@ func _go_camp() -> void:
 
 
 func _begin_battle() -> void:
+	if not world["turns"].in_combat:
+		Sfx.play(Sfx.combat_start_key(foes))
 	if loot_win != null:
 		loot_win.close()
 	if explore != null:
@@ -1308,6 +1314,7 @@ func _advance() -> void:
 	if not tm.in_combat:
 		banner.text = UiText.t("victory") if tm.result == "victory" else UiText.t("defeat")
 		banner.visible = true
+		Sfx.play("victory" if tm.result == "victory" else "defeat", {"delay": 0.5})  # 마지막 쓰러짐 소리 뒤에
 		if tm.result == "victory" and not args.has("autoplay"):
 			# 이기면 탐험으로 돌아간다(경험치·구역 보상)
 			exploring = true
@@ -1361,6 +1368,7 @@ func _check_manual_turn() -> void:
 		turn_btn.button_pressed = false
 	if world["turns"].in_combat:
 		_flash_banner(UiText.t("combat_start"))
+		Sfx.play(Sfx.combat_start_key(foes))
 		if not busy:
 			selected = null
 			_advance()
@@ -1975,6 +1983,8 @@ func _explore_execute(cell: Vector2i) -> void:
 				var c0: Node = selected
 				var open_with := func(res: Dictionary) -> void:
 					var r := Interact.open_lock(world, c0, cell, {} if res.is_empty() else {"result": res})
+					if r.get("success", false):
+						Sfx.play("unlock")
 					if r.get("success", false) and a["obj"].has("art_open"):
 						a["obj"]["art"] = a["obj"]["art_open"]
 					_notify(r)
@@ -2030,6 +2040,8 @@ func _use_inspiration() -> bool:
 
 
 func _notify(r: Dictionary) -> void:
+	if not r.get("ok", true):
+		Sfx.play("ui_denied")
 	if not r.get("ok", true) and r.has("reason"):
 		Dice.log_text(r["reason"])
 
@@ -2189,6 +2201,7 @@ func _open_loot(cell: Vector2i, corpse: Node) -> void:
 	if corpse != null:
 		loot_win.open_corpse(self, corpse)
 	else:
+		Sfx.play("chest_open")
 		loot_win.open_object(self, cell)
 
 
@@ -3141,7 +3154,8 @@ func _open_level_up() -> void:
 		if Progression.asi_level_for(selected, cid) > 0:
 			_open_feat_pick(cid, extra)  # 재주 고르기(BG3 — 능력치 향상 레벨)
 			return
-		Progression.level_up(world, selected, cid, extra)
+		if Progression.level_up(world, selected, cid, extra):
+			Sfx.play("level_up")
 		_refresh())
 	menu.popup_hide.connect(func() -> void:
 		if is_instance_valid(menu):
@@ -3161,7 +3175,8 @@ func _open_feat_pick(cid: String, extra: Dictionary) -> void:
 	menu.id_pressed.connect(func(idx: int) -> void:
 		var ex: Dictionary = extra.duplicate()
 		ex["asi_pick"] = picks[idx]["pick"]
-		Progression.level_up(world, selected, cid, ex)
+		if Progression.level_up(world, selected, cid, ex):
+			Sfx.play("level_up")
 		menu.queue_free()
 		_refresh())
 	menu.popup_hide.connect(func() -> void:
@@ -3179,6 +3194,12 @@ func _on_action(key: String) -> void:
 		return
 	if mode == "act:" + key:
 		_cancel_mode()  # 고른 칸을 다시 누르면 취소(터치에 Esc가 없다)
+		return
+	var why := Actions.unavailable(world, selected, key, exploring)
+	if why != "":
+		# 못 쓰는 행동: 들어가지 않고 거부음 + 이유(검토 2026-12-06 — 전엔 모드에 들어가 아무 일도 없었다)
+		Sfx.play("ui_denied")
+		Dice.log_text(why)
 		return
 	var d := Actions.def_of(key)
 	if d.get("target", "self") == "self":

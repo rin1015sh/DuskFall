@@ -414,6 +414,8 @@ func _slot(world: Dictionary, c: Node, key: String, explore: bool) -> Control:
 	var d := Actions.def_of(key)
 	var why := Actions.unavailable(world, c, key, explore)
 	var b := TipButton.new()
+	if why != "":
+		b.set_meta("sfx", "")  # 못 쓰는 칸은 딸깍 대신 battle_scene이 거부음
 	b.custom_minimum_size = SLOT
 	b.focus_mode = Control.FOCUS_NONE
 	slot_keys.append(key)

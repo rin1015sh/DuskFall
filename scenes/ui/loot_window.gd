@@ -170,17 +170,20 @@ func _slot(item: String, count: int) -> Control:
 		b.add_child(l)
 	if scene.sheet != null and scene.sheet.has_method("_tooltip"):
 		b.tooltip_text = scene.sheet._tooltip(item) + ("" if count <= 1 else " ×%d" % count)
+	b.set_meta("sfx", "")  # 줍기 소리는 _picked가(금화·희귀 구별)
 	b.pressed.connect(func() -> void: _take(item))
 	return b
 
 
 ## 끌어 놓기: 아이템을 who가 가져간다(놓은 칸의 주인). 결과는 take와 같다.
 func take_to(item: String, who: Node) -> Dictionary:
+	var picked: Array = [item] if item != "" else contents().keys()
 	var r: Dictionary
 	if corpse != null:
 		r = Interact.take_from_corpse(scene.world, who, corpse, item)
 	else:
 		r = Interact.take_loot(scene.world, who, cell, item)
+	_picked(r, picked)
 	taken.emit(r)
 	if contents().is_empty() and corpse == null:
 		close()
@@ -190,11 +193,13 @@ func take_to(item: String, who: Node) -> Dictionary:
 
 
 func _take(item: String) -> void:
+	var picked: Array = [item] if item != "" else contents().keys()
 	var r: Dictionary
 	if corpse != null:
 		r = Interact.take_from_corpse(scene.world, scene.selected, corpse, item)
 	else:
 		r = Interact.take_loot(scene.world, scene.selected, cell, item)
+	_picked(r, picked)
 	taken.emit(r)
 	if contents().is_empty() and corpse == null:
 		close()
@@ -202,8 +207,15 @@ func _take(item: String) -> void:
 		_build()
 
 
+## 가져간 것에 맞는 소리(가벼운 줍기·동전·보물). 실패는 battle_scene._notify가 거부음.
+func _picked(r: Dictionary, items: Array) -> void:
+	if r.get("ok", false):
+		Sfx.play(Sfx.pickup_key(items))
+
+
 func _pick_corpse() -> void:
 	var r := Interact.pick_up_corpse(scene.world, scene.selected, corpse)
+	_picked(r, ["corpse"])
 	taken.emit(r)
 	if r.get("ok", false):
 		close()

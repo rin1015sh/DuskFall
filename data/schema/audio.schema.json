@@ -1,0 +1,20 @@
+{
+  "$comment": "효과음 표(scenes/audio/sfx.gd).",
+  "type": "object",
+  "required": ["schema", "id", "buses", "sounds", "damage", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "audio_v1"},
+    "id": {"const": "audio"},
+    "source": {"type": "string"},
+    "note_ko": {"type": "string"},
+    "buses": {"type": "object"},
+    "pitch_jitter": {"type": "number"},
+    "dedupe_sec": {"type": "number"},
+    "voices": {"type": "integer"},
+    "sounds": {"type": "object"},
+    "damage": {"type": "object"},
+    "steps": {"type": "object"},
+    "treasure_rarity": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -303,6 +303,9 @@ func _on_attack(res: Dictionary) -> void:
 				_play("hit_" + str(_pending_bolt["fam"]), _foot(t), {"delay": fly, "light": _pending_bolt["fam"], "power": 0.8})
 			_pending_bolt = {}
 	elif str(atk.get("kind", "melee")) == "ranged":
+		if rig:
+			Sfx.play("bow_draw")
+		_later(fly, func() -> void: Sfx.play("arrow_shot"))  # 놓는 순간
 		fly += _arrow(_pos(a), _pos(t), fly, hit)
 		if hit:
 			_play("hit", _foot(t), {"delay": fly, "light": "holy", "power": 0.5})
@@ -319,6 +322,7 @@ func _on_attack(res: Dictionary) -> void:
 	_text_delay = fly  # 이어지는 피해 숫자도 탄이 닿을 때
 	_hold(t, fly)  # 대상의 피격·쓰러짐 그림도 탄이 닿을 때(판정은 이미 끝났다)
 	if not hit:
+		_later(fly, func() -> void: Sfx.play("miss"))
 		_fx.append({"type": "text", "at": _pos(t), "text": "빗나감", "t": -fly, "life": 0.9, "col": Color(0.7, 0.7, 0.7)})
 
 
@@ -331,6 +335,9 @@ func _on_damage(info: Dictionary) -> void:
 	var dtype := ""
 	for t2: String in info.get("result", {}).get("by_type", {}):
 		dtype = t2
+	if _pending_area.is_empty():
+		var key: String = Sfx.damage_key(dtype, info.get("opts", {}).get("crit", false))
+		_later(delay, func() -> void: Sfx.play(key))
 	_fx.append({"type": "text", "at": _pos(t), "text": str(int(info["amount"])), "t": -delay, "life": 1.0,
 		"col": DMG_COL.get(dtype, Color(1.0, 0.85, 0.75)), "big": info.get("opts", {}).get("crit", false)})
 
@@ -356,6 +363,7 @@ func _on_spell(ctx: Dictionary) -> void:
 	var fam: String = d["family"]
 	var rig: bool = scene.views.has(caster) and scene.views[caster].has_method("has_rig") and scene.views[caster].has_rig()
 	var cd := CAST_RELEASE if rig else 0.1  # 손을 든 순간에 나간다
+	_later(cd, func() -> void: Sfx.play("cast"))
 	if str(d["kind"]) != "bolt":
 		_later(cd, func() -> void: _spell_fx(ctx, sp, d, from, to, foot))
 		_text_delay = maxf(_text_delay, cd)  # 이어지는 피해 숫자·쓰러짐도 효과가 나갈 때
@@ -417,6 +425,8 @@ func _spell_fx(ctx: Dictionary, sp: Dictionary, d: Dictionary, _from: Vector3, t
 	var shape := str(area.get("shape", ""))
 	var r := float(area.get("radius_tiles", area.get("size_tiles", area.get("length_tiles", 1))))
 	var big := 2.0 if r >= 4.0 else 1.0  # 큰 범위(4칸↑)만 효과 2배(도트 2×2)
+	if str(d["kind"]) in ["area", "cone", "line"]:
+		Sfx.play(Sfx.damage_key(fam), {"db": 2.0 if r >= 3.0 else 0.0})
 	match str(d["kind"]):
 		"area":
 			var name := "area_" + fam
@@ -532,6 +542,8 @@ func _on_cond_off(c: Object, id: String) -> void:
 
 func _on_down(info: Dictionary) -> void:
 	var c: Variant = info.get("creature")
+	if scene.views.has(c):
+		_later(0.12 + _delay_for(c), func() -> void: Sfx.play("body_fall"))
 	if scene.views.has(c) and str(c.get("species_id")) == "":
 		_play("death", _foot(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
 
