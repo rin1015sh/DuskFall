@@ -54,6 +54,7 @@ const Equipment := preload("res://scripts/rules/equipment.gd")
 const Minimap := preload("res://scenes/ui/minimap.gd")
 const JournalWindow := preload("res://scenes/ui/journal_window.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
+const BossBar := preload("res://scenes/ui/boss_bar.gd")
 const Vfx := preload("res://scenes/battle/vfx.gd")
 ## 상태 → 아이콘(assets/statuses). 없으면 이로운 것 buff, 해로운 것 debuff.
 const CONDITION_ICON := {"blinded": "blind", "charmed": "charm", "frightened": "fear", "paralyzed": "paralysis",
@@ -126,6 +127,7 @@ var info_panel: PanelContainer
 var info_label: Label
 var banner: Label
 var init_intro: Control  # 전투 시작 우선권 줄
+var boss_bar: Control  # 보스 HP 막대(검토 P2-10)
 var level_win: Control  # 레벨 업 창(처음 열 때 만든다)
 var reaction_prompt: ReactionPrompt = null
 var turn_btn: Button  # 수동 턴제 켜고 끄기(T — 미니맵 아래)
@@ -565,6 +567,12 @@ func _ready() -> void:
 	_build_ui()
 	EventBus.on_item_gained.connect(_on_item_gained)  # 화면 알림(메서드라 장면이 사라지면 저절로 끊긴다)
 	EventBus.on_xp_gained.connect(_on_xp_gained)
+	if args.has("boss"):  # 캡처: --boss=<생물 이름> 그 적을 보스로(보스 등장·막대 점검 — 검토 P2-10)
+		for f: Node in foes:
+			if f.name == args["boss"]:
+				var m: Dictionary = f.get_meta("monster", {}).duplicate()
+				m["xp_category"] = "boss"
+				f.set_meta("monster", m)
 	if args.has("combat") or args.has("autoplay"):
 		_begin_battle()
 		return
@@ -867,6 +875,37 @@ func _combat_intro() -> void:
 	_flash_banner(UiText.t(key), 2.0, S.WARN if party_surprised else S.GOLD)
 	Sfx.play(Sfx.combat_start_key(foes))
 	init_intro.show_order(tm.order)
+	var boss := _combat_boss()
+	if boss != null:
+		_boss_intro(boss)
+
+
+## 전투 중인 보스(살아 있는 적 중 xp_category boss·miniboss — 처음 것). 없으면 null.
+func _combat_boss() -> Node:
+	var tm: Node = world["turns"]
+	if not tm.in_combat:
+		return null
+	for c: Node in tm.order:
+		if Vfx.is_boss(c) and not c.dead and c.team != "party":
+			return c
+	return null
+
+
+## 보스 등장(검토 P2-10): 카메라가 보스로 1.6초 갔다가 돌아오고, 이름 배너(전투 시작 배너 뒤), 화면 위 큰 HP 막대.
+func _boss_intro(b: Node) -> void:
+	boss_bar.show_boss(b)
+	if not views.has(b) or args.has("fast"):
+		return
+	var back_follow := follow
+	follow = false
+	var bc: Vector2i = world["grid"].cell_of(b)
+	var tw := create_tween()
+	tw.tween_interval(1.0)  # 전투 시작 배너를 먼저 보이고
+	tw.tween_property(self, "cam_target", V.pos(bc, world["grid"].height(bc)) + FOLLOW_UP, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func() -> void:
+		_flash_banner(b.label(), 1.6, S.WARN))  # 소리는 전투 시작 때 boss_start(Sfx.combat_start_key)
+	tw.tween_interval(1.6)
+	tw.tween_callback(func() -> void: follow = back_follow)
 
 
 ## 탐험 중 전투가 시작됐으면(발견·적대 행동) 턴제로 넘어간다.
@@ -1362,8 +1401,8 @@ func _advance() -> void:
 		busy = true
 		selected = c
 		_refresh()
-		if not args.has("fast") and steps_left < 0:
-			await get_tree().create_timer(0.6).timeout
+		if not args.has("fast") and steps_left < 0 and _party_sees(c):
+			await get_tree().create_timer(0.6).timeout  # 파티가 못 보는 적(안개·어둠·숨음)은 쉼 0(검토 P2-9)
 		await _ai_turn(c)
 		_refresh()
 		if tm.in_combat:
@@ -1528,12 +1567,6 @@ func _select(c: Node) -> void:
 	_refresh()
 
 
-func _set_mode(m: String) -> void:
-	mode = m
-	_clear_preview()
-	_refresh()
-
-
 # ======================================================================
 # 미리보기 → 확정
 # ======================================================================
@@ -1550,11 +1583,17 @@ func _show_preview(cell: Vector2i) -> void:
 	preview_data["spread"] = world["surfaces"].preview_spread()
 	highlights.queue_redraw()
 	var text: String = preview_data.get("text", "")
-	tooltip.visible = text != ""
 	tooltip_label.text = text
+	tooltip_label.visible = text != ""
 	var screen := camera.unproject_position(V.top(world["grid"], cell)) if world["grid"].in_bounds(cell) else Vector2.ZERO
-	tooltip.position = screen + Vector2(24, -60)
 	_show_target_info(cell, screen)
+	tooltip.visible = text != "" or tp_chips.get_child_count() > 0
+	tooltip.reset_size()
+	var vp := tooltip.get_viewport_rect().size  # UI 창 크기(도트 화면 SubViewport가 아니라)
+	tooltip.position = screen + Vector2(30, -100)  # 확률(큰 %) 바로 오른쪽
+	if tooltip.position.x + tooltip.size.x > vp.x - 8:
+		tooltip.position.x = screen.x - 34 - tooltip.size.x  # 오른쪽 끝이면 왼쪽으로
+	tooltip.position.y = clampf(tooltip.position.y, 8.0, maxf(8.0, vp.y - tooltip.size.y - 8.0))
 
 
 ## BG3 대상 막대: 커서 아래 생물의 이름·레벨·HP·상태, 노리는 중이면 유리·불리·보정 칩과 커서 옆 확률.
@@ -1563,6 +1602,9 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 		return
 	var g: Node = world["grid"]
 	var t: Node = g.creature_at(cell) if g.in_bounds(cell) else null
+	for ch in tp_chips.get_children():
+		tp_chips.remove_child(ch)  # 바로 빼야 칸 옆 상자 크기·보임이 이번 프레임에 맞는다
+		ch.queue_free()
 	if t == null or (t != selected and not views.has(t)) or (views.has(t) and not views[t].visible):
 		target_panel.visible = false
 		hit_label.visible = false
@@ -1589,8 +1631,6 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 		ch.queue_free()
 	for cd: Dictionary in info["conditions"]:
 		tp_conds.add_child(_chip(UiText.name_of(cd["name"]), S.TEXT_DIM, ""))
-	for ch in tp_chips.get_children():
-		ch.queue_free()
 	var aiming := t != selected and not preview_data.is_empty()
 	for r: Variant in (preview_data.get("advantage", []) if aiming else []):
 		tp_chips.add_child(_chip(str(r), Color(0.35, 0.62, 0.36), "▲"))
@@ -1598,9 +1638,7 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 		tp_chips.add_child(_chip(str(r), Color(0.72, 0.25, 0.22), "▼"))
 	for m: Dictionary in (preview_data.get("mods", []) if aiming else []):
 		tp_chips.add_child(_chip("%s %+d" % [m["text"], int(m["value"])], Color(0.35, 0.62, 0.36) if int(m["value"]) > 0 else Color(0.72, 0.25, 0.22), ""))
-	if aiming and preview_data.has("warning"):
-		tp_chips.add_child(_chip(str(preview_data["warning"]), Color(0.85, 0.2, 0.18), "⚠"))
-	target_panel.visible = true
+	target_panel.visible = true  # 경고(⚠)는 칸 옆 글 첫 줄에 있다
 	var blocked: bool = preview_data.get("blocked", false)
 	if aiming and preview_data.has("chance") and (preview_data.get("valid", false) or blocked):
 		hit_label.text = "%d%%" % roundi(float(preview_data["chance"]) * 100)
@@ -2126,10 +2164,6 @@ func _explore_execute(cell: Vector2i) -> void:
 	_check_combat()
 
 
-func _use_inspiration() -> bool:
-	return dlg_use_insp != null and dlg_use_insp.button_pressed
-
-
 ## 얻은 아이템 → 오른쪽 알림 + 소리(같은 프레임에 여럿이면 한 번 — 금화·희귀 구별).
 func _on_item_gained(_c: Object, item: String, n: int) -> void:
 	notify.item(item, n)
@@ -2495,7 +2529,7 @@ func _draw_roll() -> void:
 	if rolling and not dice.instant:
 		dice.finished.connect(func() -> void:
 			_roll_ctx["rolling"] = false
-			get_tree().create_timer(0.35).timeout.connect(func() -> void:
+			get_tree().create_timer(0.0 if dice.skipped else 0.35).timeout.connect(func() -> void:
 				if not _roll_ctx.is_empty():
 					_draw_roll()))
 		return
@@ -2847,10 +2881,6 @@ func _build_ui() -> void:
 	tp_conds.alignment = BoxContainer.ALIGNMENT_CENTER
 	tp_conds.add_theme_constant_override("separation", 4)
 	tpv.add_child(tp_conds)
-	tp_chips = HBoxContainer.new()
-	tp_chips.alignment = BoxContainer.ALIGNMENT_CENTER
-	tp_chips.add_theme_constant_override("separation", 4)
-	tpv.add_child(tp_chips)
 	target_panel.visible = false
 	root.add_child(target_panel)
 	# 커서 옆 확률(BG3 — 노리는 대상 위 큰 %)
@@ -2864,15 +2894,24 @@ func _build_ui() -> void:
 	hit_sub = Label.new()
 	hit_sub.text = UiText.t("line_blocked")
 	hit_sub.add_theme_font_size_override("font_size", 13)
-	hit_sub.add_theme_color_override("font_color", Color(0.95, 0.42, 0.36))
+	hit_sub.add_theme_color_override("font_color", S.WARN)
 	hit_sub.add_theme_color_override("font_outline_color", Color.BLACK)
 	hit_sub.add_theme_constant_override("outline_size", 4)
 	hit_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hit_sub.visible = false
 	root.add_child(hit_sub)
+	# 칸 옆 정보 하나(검토 P2-13): 유리·불리·보정·경고 칩 + 확률·피해 글. 대상 판(위)은 이름·HP·상태만.
 	tooltip = PanelContainer.new()
+	var tipv := VBoxContainer.new()
+	tipv.add_theme_constant_override("separation", 4)
+	tipv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tooltip.add_child(tipv)
+	tp_chips = HBoxContainer.new()
+	tp_chips.add_theme_constant_override("separation", 4)
+	tp_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tipv.add_child(tp_chips)
 	tooltip_label = Label.new()
-	tooltip.add_child(tooltip_label)
+	tipv.add_child(tooltip_label)
 	tooltip.visible = false
 	tooltip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(tooltip)
@@ -2965,11 +3004,25 @@ func _build_ui() -> void:
 	root.add_child(banner)
 	init_intro = InitiativeIntro.new()
 	root.add_child(init_intro)
+	boss_bar = BossBar.new()
+	boss_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	boss_bar.position = Vector2(-BossBar.W / 2.0, 80)
+	root.add_child(boss_bar)
 
 
 ## AI 턴 하나(2026-12-05, B15). 파티에 '묻기' 반응이 있으면 리허설로 먼저 돌려 첫 질문을 찾고 되돌린 뒤 팝업으로 묻는다 —
 ## 답을 모아 질문이 더 없을 때 연출을 켜고 실제로 돌린다(같은 난수라 질문 전까지 똑같이 흘러간다).
 ## '항상'·'안 함'은 이번 턴엔 쓴다·안 쓴다로 답하고 설정은 턴이 끝난 뒤 바꾼다(질문 순서가 어긋나지 않게).
+## 파티원 누가 이 생물을 볼 수 있나(적 턴 쉼을 둘지 — 검토 P2-9)
+func _party_sees(c: Node) -> bool:
+	if c in party:
+		return true
+	for p: Node in party:
+		if is_instance_valid(p) and not p.dead and p.hp > 0 and world["grid"].can_see(p, c):
+			return true
+	return false
+
+
 func _ai_turn(c: Node) -> void:
 	if not _asks_on():
 		SimpleAI.take_turn(world, c)
@@ -3036,6 +3089,10 @@ func _on_viewport_resized() -> void:
 
 
 func _refresh() -> void:
+	if boss_bar != null and boss_bar.creature != null and not world["turns"].in_combat:
+		boss_bar.show_boss(null)
+	if boss_bar != null and target_panel != null:
+		target_panel.position.y = 122.0 if boss_bar.visible else 86.0  # 보스 막대 밑으로
 	var tm: Node = world["turns"]
 	party = world.get("party", party)
 	world["active"] = selected  # 받는 사람을 안 정한 소지품(대화 보상 등)은 고른 캐릭터에게
@@ -3260,6 +3317,9 @@ class LevelArrow extends Control:
 		var c := size / 2.0
 		var t := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 260.0)
 		var bob := -2.0 * t
+		# 금빛 맥박(검토 P2-6): 퍼지며 사라지는 고리
+		var ph := fmod(Time.get_ticks_msec() / 1100.0, 1.0)
+		draw_arc(c, 13.0 + 7.0 * ph, 0, TAU, 28, Color(1.0, 0.85, 0.35, 0.7 * (1.0 - ph)), 2.0, true)
 		draw_circle(c, 13.0, Color(0.10, 0.07, 0.03, 0.85))
 		draw_arc(c, 13.0, 0, TAU, 24, Color(0.95, 0.78, 0.25), 2.0, true)
 		var pts := PackedVector2Array([c + Vector2(0, -9 + bob), c + Vector2(8, 0 + bob), c + Vector2(3, 0 + bob),
@@ -3372,6 +3432,8 @@ func _open_level_up(_at := Vector2(-1, -1)) -> void:
 ## 레벨을 올렸다: 소리 + 굵은 글 "레벨 업! 이름 Lv N".
 func _level_done(c: Node) -> void:
 	Sfx.play("level_up")
+	if vfx != null and views.has(c):
+		vfx.area_burst("radiant", vfx._foot(c), 1.5)  # 올리면 금빛 고리(검토 P2-6 — 범위 효과 광휘 재사용)
 	if notify != null:
 		notify.big("lvl_done:%s" % c.label(), UiText.t("level_up_done") % [c.label(), c.level], 0, S.GOLD)
 
@@ -3430,16 +3492,6 @@ func _act_execute(key: String, cell: Vector2i) -> void:
 		_check_combat()
 	elif world["turns"].check_end():
 		_advance()
-
-
-func _action_button(text: String, cb: Callable, pressed: bool = false) -> void:
-	var b := Button.new()
-	b.text = text
-	b.toggle_mode = pressed
-	b.button_pressed = pressed
-	b.custom_minimum_size = Vector2(0, 40)
-	b.pressed.connect(cb)
-	action_box.add_child(b)
 
 
 ## 칸 반응 미리보기 글(데이터 id 대신): "<지금 칸> → <바뀐 뒤>" — 표면·구름 이름은 surfaces.json, 재질 반응은 '가연성 바닥'.

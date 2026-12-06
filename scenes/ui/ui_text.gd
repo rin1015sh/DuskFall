@@ -290,7 +290,7 @@ const DAMAGE_NAMES := {
 	"fire": {"ko": "화염", "en": "fire"}, "force": {"ko": "역장", "en": "force"}, "lightning": {"ko": "번개", "en": "lightning"},
 	"necrotic": {"ko": "사령", "en": "necrotic"}, "piercing": {"ko": "관통", "en": "piercing"}, "poison": {"ko": "독", "en": "poison"},
 	"psychic": {"ko": "정신", "en": "psychic"}, "radiant": {"ko": "광휘", "en": "radiant"}, "slashing": {"ko": "참격", "en": "slashing"},
-	"thunder": {"ko": "천둥", "en": "thunder"},
+	"thunder": {"ko": "천둥", "en": "thunder"}, "all": {"ko": "모든 피해", "en": "all damage"},
 }
 const ABILITY_NAMES := {
 	"str": {"ko": "근력", "en": "STR"}, "dex": {"ko": "민첩", "en": "DEX"}, "con": {"ko": "건강", "en": "CON"},

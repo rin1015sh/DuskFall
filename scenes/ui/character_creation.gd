@@ -149,7 +149,7 @@ func _process(_delta: float) -> void:
 func _build_frame() -> void:
 	# 바탕: 해질녘 빛 — 어두운 보라 갈색에 가운데 호박빛 둥근 빛
 	var bg := ColorRect.new()
-	bg.color = Color("17131a")
+	bg.color = S.SCREEN_BG
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
@@ -159,8 +159,8 @@ func _build_frame() -> void:
 	gt.fill_from = Vector2(0.5, 0.42)
 	gt.fill_to = Vector2(0.5, 1.05)
 	var g := Gradient.new()
-	g.set_color(0, Color(0.42, 0.28, 0.18, 0.75))
-	g.set_color(1, Color(0.09, 0.07, 0.11, 0.0))
+	g.set_color(0, S.SCREEN_GLOW)
+	g.set_color(1, S.SCREEN_GLOW_EDGE)
 	gt.gradient = g
 	glow.texture = gt
 	glow.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -291,7 +291,7 @@ func _build_frame() -> void:
 
 func _accent(hover: bool) -> StyleBoxFlat:
 	var sb := S.pill(true)
-	sb.bg_color = Color(0.14, 0.30, 0.34) if not hover else Color(0.18, 0.38, 0.42)
+	sb.bg_color = S.ACCENT if not hover else S.ACCENT_HOVER
 	sb.border_color = S.GOLD
 	return sb
 
@@ -314,7 +314,7 @@ class Platform extends Control:
 		var rx := minf(size.x * 0.38, 190.0)
 		for i in 4:
 			var k := 1.0 - i * 0.18
-			var col := Color(0.62, 0.5, 0.32, 0.10 + i * 0.05) if i < 3 else Color(0.07, 0.06, 0.08, 0.55)
+			var col := Color(S.STAGE, 0.10 + i * 0.05) if i < 3 else Color(0.07, 0.06, 0.08, 0.55)
 			_ellipse(c, rx * k, rx * k * 0.28, col)
 		draw_arc(c, 1.0, 0, TAU, 2, Color.TRANSPARENT)
 
@@ -977,9 +977,9 @@ func _page_name() -> void:
 	if errs.is_empty():
 		_text(T("준비 완료. [완료]를 누르면 이 모험가가 파티를 이끈다.", "Ready. Press [Finish] and this adventurer will lead the party."), 13, S.GOLD_SOFT)
 	else:
-		_text(T("고칠 것:", "To fix:"), 13, Color(1, 0.55, 0.45))
+		_text(T("고칠 것:", "To fix:"), 13, S.WARN)
 		for e: String in errs:
-			_text("· " + e, 12, Color(1, 0.6, 0.5))
+			_text("· " + e, 12, S.WARN)
 
 
 # ---------- 오른쪽 요약 ----------

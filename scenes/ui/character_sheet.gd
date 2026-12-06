@@ -17,10 +17,6 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const Actions := preload("res://scripts/rules/actions.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const ABIL := ["str", "dex", "con", "int", "wis", "cha"]
-const ABIL_KO := {"str": "근력", "dex": "민첩", "con": "건강", "int": "지능", "wis": "지혜", "cha": "매력"}
-const ABIL_EN := {"str": "STR", "dex": "DEX", "con": "CON", "int": "INT", "wis": "WIS", "cha": "CHA"}
-const RARITY_COLOR := {"common": Color(0.30, 0.23, 0.14), "uncommon": Color("4d6e43"), "rare": Color("3f5f86"),
-	"very_rare": Color("6b4a86"), "legendary": Color("8a6a2a")}
 
 var frame: Control
 var root_box: VBoxContainer
@@ -41,8 +37,6 @@ var sort_key := "manual"  # manual = 칸을 끌어 옮긴 자리 그대로(BG3 �
 var _last_layout := {}
 ## 메뉴를 연 칸의 주인(파티 보기에서 다른 파티원 칸)
 var _menu_owner: Node
-const DAMAGE_KO := {"acid": "산", "bludgeoning": "타격", "cold": "냉기", "fire": "화염", "force": "역장", "lightning": "번개", "necrotic": "사령",
-	"piercing": "관통", "poison": "독", "psychic": "정신", "radiant": "광휘", "slashing": "참격", "thunder": "천둥", "all": "모든 피해"}
 
 
 func _ready() -> void:
@@ -208,7 +202,7 @@ func _left(c: Node) -> Control:
 	g.add_theme_constant_override("h_separation", 6)
 	for a: String in ABIL:
 		var l := Label.new()
-		l.text = ABIL_KO[a] if UiText.lang == "ko" else ABIL_EN[a]
+		l.text = UiText.ability_name(a)
 		l.add_theme_font_size_override("font_size", 12)
 		l.add_theme_color_override("font_color", S.TEXT_DIM)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -242,11 +236,11 @@ func _left(c: Node) -> Control:
 	var res := Label.new()
 	var rl: Array = []
 	for dt: String in c._damage_list("damage_resistance", c.damage_resistances):
-		var nm: String = DAMAGE_KO.get(dt, dt) if UiText.lang == "ko" else dt
+		var nm: String = UiText.damage_name(dt)
 		if not nm in rl:
 			rl.append(nm)
 	for dt: String in c._damage_list("damage_immunity", c.damage_immunities):
-		rl.append("%s(%s)" % [DAMAGE_KO.get(dt, dt) if UiText.lang == "ko" else dt, UiText.t("immune")])
+		rl.append("%s(%s)" % [UiText.damage_name(dt), UiText.t("immune")])
 	res.text = ", ".join(rl) if not rl.is_empty() else UiText.t("none")
 	res.autowrap_mode = TextServer.AUTOWRAP_WORD
 	res.add_theme_font_size_override("font_size", 13)
@@ -569,7 +563,7 @@ func _icon(item: String) -> TextureRect:
 
 
 func _rarity_color(item: String) -> Color:
-	return RARITY_COLOR.get(str(Equipment.entry(item).get("rarity", "common")), RARITY_COLOR["common"])
+	return S.rarity_deep(str(Equipment.entry(item).get("rarity", "common")))
 
 
 ## 툴팁: 이름·희귀도, 무기 피해·갑옷 방어도, 마법 보너스·착용 효과, 무게·값.
@@ -592,7 +586,7 @@ func _tooltip(item: String) -> String:
 	if int(eq.get("saves", 0)) != 0:
 		lines.append(UiText.t("tip_saves") % int(eq["saves"]))
 	for a: String in eq.get("ability_min", {}):
-		lines.append(UiText.t("tip_min") % [ABIL_KO[a] if UiText.lang == "ko" else ABIL_EN[a], int(eq["ability_min"][a])])
+		lines.append(UiText.t("tip_min") % [UiText.ability_name(a), int(eq["ability_min"][a])])
 	for adv: Dictionary in eq.get("advantage", []):
 		lines.append(UiText.t("tip_adv") % ", ".join(adv.get("skill", [adv.get("roll", "")])))
 	for cap: String in eq.get("caps", []):
@@ -639,7 +633,7 @@ func _effect_lines(item: String) -> Array:
 	if int(eq.get("saves", 0)) != 0:
 		lines.append(UiText.t("tip_saves") % int(eq["saves"]))
 	for a: String in eq.get("ability_min", {}):
-		lines.append(UiText.t("tip_min") % [ABIL_KO[a] if UiText.lang == "ko" else ABIL_EN[a], int(eq["ability_min"][a])])
+		lines.append(UiText.t("tip_min") % [UiText.ability_name(a), int(eq["ability_min"][a])])
 	for adv: Dictionary in eq.get("advantage", []):
 		lines.append(UiText.t("tip_adv") % ", ".join(adv.get("skill", [adv.get("roll", "")])))
 	for cap: String in eq.get("caps", []):
@@ -835,7 +829,7 @@ func _weight_row(c: Node, bar_w: int) -> Control:
 	wl.text = "%.1f / %.0f kg" % [kg, cap]
 	wl.add_theme_font_size_override("font_size", 12)
 	if kg > cap:
-		wl.add_theme_color_override("font_color", Color(0.9, 0.45, 0.35))
+		wl.add_theme_color_override("font_color", S.WARN)
 	elif kg > Interact.load_limit_kg(c, "encumbered"):
 		wl.add_theme_color_override("font_color", Color(0.9, 0.7, 0.35))
 	wrow.add_child(wl)

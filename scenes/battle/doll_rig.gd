@@ -997,14 +997,14 @@ func _build_weapon(w: Dictionary, hand: Node3D, left: bool) -> void:
 	if two and not g.has_meta("grip2"):
 		g.set_meta("grip2", Vector3(0, -L * 0.26, 0))
 	var rar := str(w.get("rarity", "common"))
-	if RARITY_GEM.has(rar) and shape not in ["shield", "bow", "crossbow", "gun", "sling"]:
+	if RARITY_GEM.has(rar) and rar != "common" and shape not in ["shield", "bow", "crossbow", "gun", "sling"]:
 		_ball(g, 0.9, _mat(RARITY_GEM[rar], 4), Vector3(0, 0.0, 1.0))  # 마법 무기: 등급 색 보석(손잡이 앞)
 
 
 ## 무기 크기(무기 길이 px → 인형 단위) — 몸에 비해 작대기처럼 보이지 않게
 const WEAPON_K := 0.42
 ## 마법 무기 등급 보석 색
-const RARITY_GEM := {"uncommon": Color(0.35, 0.85, 0.4), "rare": Color(0.35, 0.6, 1.0), "very_rare": Color(0.75, 0.4, 1.0), "legendary": Color(1.0, 0.72, 0.25)}
+const RARITY_GEM := preload("res://scenes/ui/ui_style.gd").RARITY_COL  # 단일 출처(검토 P2-12)
 
 
 func _rod(g: Node3D, y0: float, y1: float, r: float, m: Material) -> void:

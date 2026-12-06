@@ -14,9 +14,6 @@ const S := preload("res://scenes/ui/ui_style.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const SLOT := Vector2(46, 46)
-const SCHOOL_COLOR := {"evocation": Color("8a4a33"), "abjuration": Color("3f5f80"), "conjuration": Color("7d6a3a"),
-	"divination": Color("4f6f7f"), "enchantment": Color("7a4a6a"), "illusion": Color("5d4f82"),
-	"necromancy": Color("4a6648"), "transmutation": Color("7a6146")}
 ## 탭: all = 모든 구역을 구분선으로 나눠 한 줄에
 const TABS := ["all", "common", "class", "spells", "items", "passives", "explore"]
 
@@ -253,6 +250,7 @@ func _draw_resources(c: Node, explore: bool) -> void:
 			continue
 		groups.append([lv, int(r["current"]), int(r["max"])])
 	slots_label.set_slots(groups)
+	_set_blink(c, groups, explore)
 	slots_label.tooltip_text = UiText.t("spell_slots_tip") if not groups.is_empty() else ""
 
 
@@ -510,12 +508,29 @@ func _icon_for(key: String, d: Dictionary, dim: bool) -> Control:
 		return tr
 	var g := Glyph.new()
 	var sp: Dictionary = d.get("spell", {})
-	g.color = SCHOOL_COLOR.get(sp.get("school", ""), Color("5a5f66"))
+	g.color = S.school_deep(str(sp.get("school", "")))
 	if dim:
 		g.color = g.color.darkened(0.5)
 	g.text = UiText.name_of(d.get("name", {})).left(1)
 	g.level = int(sp.get("level", -1))
 	return g
+
+
+## 행동을 고르면 그 행동이 쓸 자원(행동·보너스·반응 표시와 쓸 주문 슬롯)이 깜박인다(검토 P2-8).
+func _set_blink(_c: Node, groups: Array, explore: bool) -> void:
+	var bi := -1
+	var bl := -1
+	if selected_key != "" and not explore:
+		var d := Actions.def_of(selected_key)
+		bi = ["action", "bonus", "reaction"].find(str(d.get("cost", "")))
+		var lv := int(d.get("spell", {}).get("level", 0))
+		if lv > 0:
+			for gr: Array in groups:  # 쓸 슬롯 = 남은 것 중 그 레벨 이상 가장 낮은 것
+				if int(gr[0]) >= lv and int(gr[1]) > 0:
+					bl = int(gr[0])
+					break
+	res_marks.set_blink(bi)
+	slots_label.set_blink(bl)
 
 
 ## 주문 아이콘(그림이 없어서): 어두운 원 + 학파 색 + 금빛 테 + 첫 글자.
@@ -554,6 +569,19 @@ class SpellSlotPips extends Control:
 	const EDGE := Color(0.55, 0.74, 1.0)
 	const USED := Color(0.08, 0.1, 0.16)
 	var groups: Array = []  # [레벨, 남음, 최대]
+	var blink_level := -1
+
+	func set_blink(lv: int) -> void:
+		if lv != blink_level:
+			blink_level = lv
+			set_process(lv > 0)
+			queue_redraw()
+
+	func _ready() -> void:
+		set_process(false)
+
+	func _process(_d: float) -> void:
+		queue_redraw()
 
 	func set_slots(g: Array) -> void:
 		groups = g
@@ -573,7 +601,10 @@ class SpellSlotPips extends Control:
 			for i in int(gr[2]):
 				var r := Rect2(x, cy - BOX / 2.0, BOX, BOX)
 				if i < int(gr[1]):
-					draw_rect(r, FULL)
+					var full := FULL
+					if int(gr[0]) == blink_level and i == int(gr[1]) - 1:  # 쓸 슬롯(맨 끝 남은 것)
+						full = FULL.lerp(Color(0.85, 0.93, 1.0), (0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 0.9)))
+					draw_rect(r, full)
 					draw_rect(Rect2(r.position, Vector2(BOX, 3)), EDGE)  # 윗면 밝게
 				else:
 					draw_rect(r, USED)
@@ -585,6 +616,19 @@ class SpellSlotPips extends Control:
 ## 턴 자원 표시: 행동 ●(초록) · 보너스 ▲(주황) · 반응 ◆(보라). 쓴 것은 어둡게.
 class ResourceMarks extends Control:
 	var have := [true, true, true]
+	var blink := -1  # 고른 행동이 쓸 자원(0 행동·1 보너스·2 반응)
+
+	func set_blink(i: int) -> void:
+		if i != blink:
+			blink = i
+			set_process(i >= 0)
+			queue_redraw()
+
+	func _ready() -> void:
+		set_process(false)
+
+	func _process(_d: float) -> void:
+		queue_redraw()
 
 	func _draw() -> void:
 		var cols := [S.ACTION, S.BONUS, S.REACTION]
@@ -592,6 +636,11 @@ class ResourceMarks extends Control:
 			var c := Vector2(18 + i * 36, size.y / 2)
 			var col: Color = cols[i] if have[i] else Color(0.22, 0.2, 0.18)
 			var ring := S.GOLD_SOFT if have[i] else S.BRONZE_DARK
+			if i == blink and have[i]:
+				var k := (0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 0.9))
+				col = col.lerp(Color(1, 1, 0.9), k * 0.55)
+				draw_circle(c, 15, Color(cols[i], 0.25 * k))
+				ring = S.GOLD.lerp(Color.WHITE, k * 0.5)
 			draw_circle(c, 12, Color(0.05, 0.04, 0.035))
 			draw_arc(c, 12, 0, TAU, 32, ring, 1.2, true)
 			match i:

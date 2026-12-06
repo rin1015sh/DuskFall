@@ -7,15 +7,12 @@ extends Control
 const S := preload("res://scenes/ui/ui_style.gd")
 
 ## 계열 색
-const FAM := {
+const FAM_BASE := {
 	"common": Color(1.0, 0.74, 0.32), "cunning": Color(0.74, 0.52, 1.0), "weapon": Color(0.62, 0.82, 0.98), "item": Color(1.0, 0.45, 0.42),
-	"fire": Color(1.0, 0.52, 0.18), "cold": Color(0.5, 0.88, 1.0), "lightning": Color(0.6, 0.62, 1.0), "acid": Color(0.72, 0.95, 0.25),
-	"poison": Color(0.45, 0.9, 0.4), "necrotic": Color(0.35, 0.95, 0.7), "radiant": Color(1.0, 0.9, 0.45), "force": Color(0.85, 0.5, 1.0),
-	"psychic": Color(1.0, 0.5, 0.82), "thunder": Color(0.55, 0.55, 1.0), "physical": Color(0.82, 0.84, 0.88), "heal": Color(0.45, 1.0, 0.6),
-	"abjuration": Color(0.4, 0.72, 1.0), "conjuration": Color(1.0, 0.75, 0.35), "divination": Color(0.6, 0.95, 1.0),
-	"enchantment": Color(1.0, 0.55, 0.78), "evocation": Color(1.0, 0.82, 0.6), "illusion": Color(0.68, 0.5, 1.0),
-	"necromancy": Color(0.5, 0.9, 0.55), "transmutation": Color(1.0, 0.65, 0.4),
+	"physical": Color(0.82, 0.84, 0.88), "heal": Color(0.45, 1.0, 0.6),
 }
+## 피해 종류·학파 색은 ui_style 단일 출처(검토 P2-12)
+static var FAM: Dictionary = FAM_BASE.merged(S.DAMAGE_COL).merged(S.SCHOOL_COL)
 
 ## 공용·무기·아이템·기능·존재 행동: [문양, 계열]
 const ACTIONS := {

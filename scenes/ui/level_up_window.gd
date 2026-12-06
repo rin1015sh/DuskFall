@@ -86,8 +86,8 @@ func _build_frame() -> void:
 	gt.fill_from = Vector2(0.5, 0.45)
 	gt.fill_to = Vector2(0.5, 1.05)
 	var g := Gradient.new()
-	g.set_color(0, Color(0.42, 0.28, 0.18, 0.55))
-	g.set_color(1, Color(0.09, 0.07, 0.11, 0.0))
+	g.set_color(0, Color(S.SCREEN_GLOW, 0.55))
+	g.set_color(1, S.SCREEN_GLOW_EDGE)
 	gt.gradient = g
 	glow.texture = gt
 	glow.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -199,10 +199,10 @@ func _build_frame() -> void:
 	_next_btn = Button.new()
 	_next_btn.custom_minimum_size = Vector2(128, 40)
 	var acc := S.pill(true)
-	acc.bg_color = Color(0.14, 0.30, 0.34)
+	acc.bg_color = S.ACCENT
 	acc.border_color = S.GOLD
 	var acc_h: StyleBoxFlat = acc.duplicate()
-	acc_h.bg_color = Color(0.18, 0.38, 0.42)
+	acc_h.bg_color = S.ACCENT_HOVER
 	_next_btn.add_theme_stylebox_override("normal", acc)
 	_next_btn.add_theme_stylebox_override("hover", acc_h)
 	_next_btn.add_theme_stylebox_override("pressed", acc_h)

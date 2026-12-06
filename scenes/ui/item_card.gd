@@ -7,8 +7,7 @@ const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 
-const RARITY_COLOR := {"common": Color(0.62, 0.58, 0.5), "uncommon": Color(0.38, 0.78, 0.42), "rare": Color(0.36, 0.6, 0.95),
-	"very_rare": Color(0.7, 0.45, 0.95), "legendary": Color(0.95, 0.65, 0.25), "artifact": Color(0.95, 0.35, 0.3)}
+const RARITY_COLOR := S.RARITY_COL  # 단일 출처 ui_style(검토 P2-12)
 const PROP_NAMES := {"finesse": {"ko": "기교", "en": "Finesse"}, "light": {"ko": "경량", "en": "Light"}, "thrown": {"ko": "투척", "en": "Thrown"},
 	"heavy": {"ko": "무거움", "en": "Heavy"}, "reach": {"ko": "리치", "en": "Reach"}, "versatile": {"ko": "다용도", "en": "Versatile"},
 	"two_handed": {"ko": "양손", "en": "Two-Handed"}, "loading": {"ko": "장전", "en": "Loading"}, "ammunition": {"ko": "탄약", "en": "Ammunition"}}

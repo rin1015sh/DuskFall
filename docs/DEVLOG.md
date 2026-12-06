@@ -5,6 +5,18 @@
 
 ## 2026-12-06
 
+### 손맛 P2 나머지(4·6~14 — 검토 문서 docs/review/2026-12-06_feel_review.md)
+- 무엇: 흰 번쩍(맞은 첫 0.035초 흰 실루엣 → 짧은 빨강), 레벨 업 초상 화살표 금빛 맥박 고리·올리면 광휘 바닥 터짐, 상태 이상 걸린 순간 이름 글(vfx._cond_text — 해로움 주황·같은 편이 건 것 금빛),
+  행동을 고르면 쓸 자원(행동·보너스·반응 표시, 쓸 주문 슬롯) 깜박임, 판정 주사위 누르면 바로 결과(dice_roll.skip), 파티가 못 보는 적의 턴은 쉼 0,
+  보스(데이터 xp_category boss·miniboss): 전투 시작 배너 뒤 카메라가 보스로 가서 이름 배너 + 화면 위 큰 HP 막대(scenes/ui/boss_bar.gd), 처치는 더 센 마지막 적 연출(멈칫 0.2·느린 화면 0.3배 0.9초) + 광휘 터짐,
+  죽은 적은 0.6초 뒤 해질녘 그늘색(반투명 푸른 보라)으로 가라앉고 쓰러진 아군 머리 위에 사망 내성 점 3+3,
+  색 표 단일 출처(ui_style DAMAGE_COL·SCHOOL_COL·RARITY_COL·school_deep·rarity_deep, 생성·레벨 업 화면 바탕 SCREEN_*, 강조 단추 청록 → 청동), 이름 표는 UiText(damage_name·ability_name),
+  마우스 올림 정보 = 칸 옆 상자 하나(유리·불리·보정 칩 + 확률·피해 글, 큰 % 오른쪽 — 대상 판은 이름·HP·상태만), 안 쓰는 battle_scene 함수 3개 삭제.
+- 왜: 사용자 'ㄱㄱ'(검토 P2 나머지 이어서).
+- 확인: 캡처(--boss=cave_gob_b 보스 막대, --mode=act:attack 칸 옆 상자), 데이터 검증 통과, 테스트 835 통과(test_ui_flow 5개 더).
+- 남은 것: 검토 P3(창 페이드·이니셔티브 등장·반응 팝업 초상·카운트업·옛 컷아웃 정리·capture.gd 분리 등). 보스 등장은 지금 맵에 보스가 없어 캡처 깃발로만 확인.
+  주문 미리보기 피해 범위(대상 판 깜박임)는 무기·던지기만 — 주문은 아직.
+
 ### 손맛 P1 다섯 + P2 네 가지(검토 문서 docs/review/2026-12-06_feel_review.md)
 - 무엇: P1 — 못 쓰는 칸 흔들기(hotbar.shake)·못 씀/눌림 버튼 상자(S.slot_off·slot_pressed·pill_pressed·pill_disabled), 패배 화면(scenes/ui/defeat_screen.gd — 이 맵 빠른 저장 불러오기·처음부터),
   전환 페이드 + 지역 이름(scenes/ui/screen_fade.gd — 게임 시작·맵 이동), Esc = 맨 위 창부터 닫기(close_top_window).

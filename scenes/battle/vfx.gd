@@ -12,9 +12,8 @@ const V := preload("res://scenes/battle/view3d.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const PFX := preload("res://scenes/battle/pixel_fx.gd")
 const Area := preload("res://scripts/rules/area.gd")
-const DMG_COL := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.6, 0.85, 1.0), "lightning": Color(0.85, 0.85, 1.0),
-	"acid": Color(0.6, 0.9, 0.3), "poison": Color(0.55, 0.8, 0.35), "necrotic": Color(0.6, 0.5, 0.7), "radiant": Color(1.0, 0.9, 0.55),
-	"force": Color(0.75, 0.7, 1.0), "psychic": Color(0.9, 0.55, 0.9), "thunder": Color(0.8, 0.75, 0.95)}
+const UiText := preload("res://scenes/ui/ui_text.gd")
+const DMG_COL := S.DAMAGE_COL  # 단일 출처 ui_style(검토 P2-12)
 ## 피해 종류 → 효과 이름 꼬리(bolt_/hit_/area_<꼬리>)
 const FAMILY := {"fire": "fire", "cold": "cold", "lightning": "lightning", "radiant": "radiant", "necrotic": "necrotic",
 	"acid": "acid", "poison": "poison", "thunder": "thunder", "force": "arcane", "psychic": "arcane"}
@@ -205,16 +204,24 @@ func is_last_foe(c: Node) -> bool:
 
 ## 마지막 적 연출(검토 P2-5): 맞는 순간 멈칫 0.12초 + 흔들림 → 0.55초 느린 화면(쓰러짐 동작이 보이게) → battle_scene이 승리 배너를 페이드로.
 ## 도트 화면은 확대가 정수 단계라 1.08배 확대 대신 느린 화면으로(캡처 중엔 하지 않는다).
-func finale(delay: float) -> void:
-	finale_t = delay + 0.12 + 0.55
+func finale(delay: float, boss := false) -> void:
+	# 보스(검토 P2-10)는 한 단계 세게: 멈칫 0.2초·흔들림 0.2·느린 화면 0.3배 0.9초 + 금빛 광휘 터짐
+	var stop := 0.2 if boss else 0.12
+	var slow := 0.9 if boss else 0.55
+	finale_t = delay + stop + slow
 	if fixed_dt > 0.0:
 		return
 	_later(delay, func() -> void:
-		shake(0.1)
-		hitstop(0.12)
-		get_tree().create_timer(0.12, true, false, true).timeout.connect(func() -> void:
-			Engine.time_scale = 0.4
-			get_tree().create_timer(0.55, true, false, true).timeout.connect(func() -> void: Engine.time_scale = 1.0)))
+		shake(0.2 if boss else 0.1)
+		hitstop(stop)
+		get_tree().create_timer(stop, true, false, true).timeout.connect(func() -> void:
+			Engine.time_scale = 0.3 if boss else 0.4
+			get_tree().create_timer(slow, true, false, true).timeout.connect(func() -> void: Engine.time_scale = 1.0)))
+
+
+## 보스(검토 P2-10): 보상 종류 boss·miniboss인 몬스터(데이터 xp_category — 따로 표시를 두지 않는다)
+static func is_boss(c: Object) -> bool:
+	return c != null and str(c.get_meta("monster", {}).get("xp_category", "")) in ["boss", "miniboss"]
 
 
 ## 화면 흔들림(유닛). battle_scene._apply_camera가 shake_offset()을 더한다(도트 카메라는 그림 도트 격자에 맞춰 끊는다).
@@ -564,7 +571,34 @@ static func spell_look(sp: Dictionary) -> Dictionary:
 	return {"kind": "shield" if str(sp.get("school", "")) == "abjuration" else "buff", "family": "holy"}
 
 
+## 이름을 띄우지 않는 늘 붙어 있는 상태(무게·숙련 — 검토 P2-7)
+const COND_TEXT_SKIP := ["encumbered", "heavily_encumbered", "armor_unproficient", "heroic_inspiration", "surprised"]
+const COND_BAD_COL := Color(1.0, 0.62, 0.42)
+const COND_GOOD_COL := Color(0.98, 0.86, 0.5)
+var _cond_shown := {}  # 생물 → {상태 id: true} — 지속시간만 갱신된 상태는 다시 띄우지 않는다
+var _born_ms := Time.get_ticks_msec()
+
+
+## 상태가 걸리는 순간 그 이름을 대상 머리 위에 띄운다(검토 P2-7). 해로운 상태 = 주황, 이로운 것 = 금빛.
+func _cond_text(c: Object, id: String) -> void:
+	var seen: Dictionary = _cond_shown.get(c, {})
+	if seen.has(id):
+		return
+	seen[id] = true
+	_cond_shown[c] = seen
+	if id in COND_TEXT_SKIP or Time.get_ticks_msec() - _born_ms < 1500:
+		return  # 맵에 들어오거나 불러올 때 다시 걸리는 상태는 조용히
+	var def := RulesDB.get_entry("condition", id)
+	if def.is_empty():
+		return
+	var src: Variant = c.condition_instance(id).get("source") if c.has_method("condition_instance") else null
+	var good: bool = src is Node and src.get("team") == c.get("team")
+	_text_fx(c, UiText.name_of(def.get("name", {})), 0.12 + _delay_for(c), 1.3, COND_GOOD_COL if good else COND_BAD_COL)
+
+
 func _on_cond_on(c: Object, id: String) -> void:
+	if scene.views.has(c):
+		_cond_text(c, id)
 	if not STATUS_FX.has(id) or not scene.views.has(c):
 		return
 	var st: Dictionary = _status.get(c, {})
@@ -581,6 +615,8 @@ func _on_cond_on(c: Object, id: String) -> void:
 
 
 func _on_cond_off(c: Object, id: String) -> void:
+	if _cond_shown.has(c):
+		_cond_shown[c].erase(id)
 	var st: Dictionary = _status.get(c, {})
 	if st.has(id):
 		st[id]["life"] = 0.0  # 다음 프레임에 지운다
@@ -591,8 +627,10 @@ func _on_down(info: Dictionary) -> void:
 	var c: Variant = info.get("creature")
 	if scene.views.has(c):
 		_later(0.12 + _delay_for(c), func() -> void: Sfx.play("body_fall"))
-	if scene.views.has(c) and is_last_foe(c):
-		finale(_delay_for(c))
+	if scene.views.has(c) and (is_last_foe(c) or (is_boss(c) and c.team != "party")):
+		finale(_delay_for(c), is_boss(c))
+		if is_boss(c):
+			_later(_delay_for(c) + 0.2, func() -> void: area_burst("radiant", _foot(c), 2.5))
 	if scene.views.has(c) and str(c.get("species_id")) == "":
 		_play("death", _foot(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
 

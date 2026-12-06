@@ -24,11 +24,40 @@ const MOVE := Color(0.72, 0.60, 0.28)
 const FREE := Color(0.52, 0.52, 0.50)
 ## 경고·실패 글(채도 낮춘 붉은색)
 const WARN := Color(0.88, 0.45, 0.38)
+## 색 표 단일 출처(검토 P2-12 — 피해 종류·학파·등급이 화면마다 따로 있었다). 밝은 색 = 글·아이콘·빛, 짙은 색은 *_deep()로.
+const DAMAGE_COL := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.6, 0.85, 1.0), "lightning": Color(0.7, 0.72, 1.0),
+	"acid": Color(0.66, 0.92, 0.28), "poison": Color(0.5, 0.85, 0.38), "necrotic": Color(0.66, 0.5, 0.78), "radiant": Color(1.0, 0.9, 0.5),
+	"force": Color(0.8, 0.6, 1.0), "psychic": Color(0.95, 0.52, 0.85), "thunder": Color(0.7, 0.68, 1.0)}
+const SCHOOL_COL := {"abjuration": Color(0.4, 0.72, 1.0), "conjuration": Color(1.0, 0.75, 0.35), "divination": Color(0.6, 0.95, 1.0),
+	"enchantment": Color(1.0, 0.55, 0.78), "evocation": Color(1.0, 0.7, 0.5), "illusion": Color(0.68, 0.5, 1.0),
+	"necromancy": Color(0.5, 0.9, 0.55), "transmutation": Color(1.0, 0.65, 0.4)}
+const RARITY_COL := {"common": Color(0.62, 0.58, 0.5), "uncommon": Color(0.38, 0.78, 0.42), "rare": Color(0.36, 0.6, 0.95),
+	"very_rare": Color(0.7, 0.45, 0.95), "legendary": Color(0.95, 0.65, 0.25), "artifact": Color(0.95, 0.35, 0.3)}
+## 생성 화면·레벨 업 창 바탕(해질녘 — 어두운 보라 갈색 + 가운데 호박빛 둥근 빛), 강조 단추 청동(옛 청록 — 게임 화면과 같은 톤, 검토 P2-12)
+const SCREEN_BG := Color("17131a")
+const SCREEN_GLOW := Color(0.42, 0.28, 0.18, 0.75)
+const SCREEN_GLOW_EDGE := Color(0.09, 0.07, 0.11, 0.0)
+const ACCENT := Color(0.40, 0.30, 0.15)
+const ACCENT_HOVER := Color(0.50, 0.38, 0.19)
+## 단상(생성 화면 인형 발밑) 돌 색
+const STAGE := Color(0.62, 0.5, 0.32)
 
 const FONT_BODY := "res://assets/fonts/NotoSansKR-Regular.otf"
 const FONT_TITLE := "res://assets/fonts/SongMyung-Regular.ttf"
 
 static var _theme: Theme = null
+
+
+## 짙은 학파 색(행동 칸 원 바탕 — 밝은 색을 바탕색 쪽으로)
+static func school_deep(school: String) -> Color:
+	return SCHOOL_COL.get(school, Color(0.6, 0.62, 0.66)).lerp(BG_DEEP, 0.55).lerp(Color(0.5, 0.45, 0.4), 0.15)
+
+
+## 짙은 등급 색(소지품 칸 바탕·테). 보통은 청동.
+static func rarity_deep(rar: String) -> Color:
+	if rar == "common" or not RARITY_COL.has(rar):
+		return BRONZE_DARK
+	return RARITY_COL[rar].lerp(BG_DEEP, 0.5)
 
 
 static func cost_color(cost: String) -> Color:

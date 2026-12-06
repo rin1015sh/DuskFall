@@ -41,3 +41,74 @@ func test_hotbar_shake_unknown_key_is_safe() -> void:
 	var hb: Control = own(load("res://scenes/ui/hotbar.gd").new())
 	hb.shake("nope")  # 없는 칸이면 아무 일 없음
 	assert_true(true)
+
+
+## 검토 P2-9: 구르는 주사위는 누르면 바로 결과(뒤 쉼도 건너뜀)
+func test_dice_roll_skip() -> void:
+	var d: Control = own(load("res://scenes/ui/dice_roll.gd").new())
+	tree.root.add_child(d)
+	var got: Array = []
+	d.finished.connect(func() -> void: got.append(1))
+	d.roll(17, true)
+	assert_true(not d.is_done(), "구르는 중")
+	d.skip()
+	assert_true(d.is_done() and d.skipped, "건너뛰면 바로 멈춤")
+	assert_eq(got, [1], "finished 한 번")
+	tree.root.remove_child(d)
+
+
+## 검토 P2-8: 고른 행동이 쓸 자원 표시·주문 슬롯 깜박임
+func test_resource_blink_flags() -> void:
+	var HB := load("res://scenes/ui/hotbar.gd")
+	var rm: Control = own(HB.ResourceMarks.new())
+	tree.root.add_child(rm)
+	rm.set_blink(1)
+	assert_eq(rm.blink, 1, "보너스 행동 깜박임")
+	assert_true(rm.is_processing(), "깜박이는 동안만 다시 그림")
+	rm.set_blink(-1)
+	assert_true(not rm.is_processing(), "고름을 풀면 멈춤")
+	var sp: Control = own(HB.SpellSlotPips.new())
+	tree.root.add_child(sp)
+	sp.set_blink(2)
+	assert_eq(sp.blink_level, 2)
+	tree.root.remove_child(rm)
+	tree.root.remove_child(sp)
+
+
+## 검토 P2-10: 보스 = 데이터 xp_category boss·miniboss, 보스 막대는 죽으면 숨음
+func test_boss_detection_and_bar() -> void:
+	var Vfx := load("res://scenes/battle/vfx.gd")
+	var b: Node = own(Node.new())
+	assert_true(not Vfx.is_boss(b), "몬스터 데이터 없으면 보스 아님")
+	b.set_meta("monster", {"xp_category": "miniboss"})
+	assert_true(Vfx.is_boss(b), "miniboss도 보스")
+	b.set_meta("monster", {"xp_category": "combatant"})
+	assert_true(not Vfx.is_boss(b))
+	var bar: Control = own(load("res://scenes/ui/boss_bar.gd").new())
+	tree.root.add_child(bar)
+	assert_true(not bar.visible, "처음엔 숨김")
+	bar.show_boss(null)
+	assert_true(not bar.visible)
+	tree.root.remove_child(bar)
+
+
+## 검토 P2-11: 죽은 적은 0.6초 뒤 그늘색(반투명 푸른 보라)으로 가라앉는다
+func test_dead_color_sinks() -> void:
+	var av: Node3D = own(load("res://scenes/battle/actor_view.gd").new())
+	av._dead_t = 0.0
+	var c0: Color = av._dead_col()
+	av._dead_t = 5.0
+	var c1: Color = av._dead_col()
+	assert_true(c0.a > 0.99, "막 죽었을 땐 불투명")
+	assert_true(c1.a < 0.6 and c1.b > c1.r, "가라앉으면 반투명 푸른 보라")
+
+
+## 검토 P2-12: 등급·피해 종류·학파 색은 ui_style 한 표
+func test_color_tables_single_source() -> void:
+	assert_eq(load("res://scenes/ui/item_card.gd").RARITY_COLOR, S.RARITY_COL)
+	assert_eq(load("res://scenes/battle/vfx.gd").DMG_COL, S.DAMAGE_COL)
+	var AI := load("res://scenes/ui/action_icons.gd")
+	assert_eq(AI.FAM["fire"], S.DAMAGE_COL["fire"])
+	assert_eq(AI.FAM["illusion"], S.SCHOOL_COL["illusion"])
+	assert_eq(S.rarity_deep("common"), S.BRONZE_DARK)
+	assert_true(S.rarity_deep("rare").v < S.RARITY_COL["rare"].v, "짙은 등급 색은 더 어둡게")

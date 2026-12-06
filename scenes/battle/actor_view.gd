@@ -49,6 +49,9 @@ var _k := 1.0
 var _path: Array[Vector3] = []
 var _walk_t := 0.0
 var _flash := 0.0
+## 맞음 번쩍(검토 P2-4): 처음 2프레임(약 0.035초) 흰 번쩍 → 짧은 빨강 한 번(0.1초) → 끝
+const FLASH_LEN := 0.16
+const FLASH_WHITE := 0.035
 var _last_hp := -1
 var _cell := Vector2i(-1, -1)
 var _last_facing := Vector2i.ZERO
@@ -106,6 +109,21 @@ class Hud extends Node2D:
 				Color(1, 0.25, 0.2) if mark == "!" else Color(1, 0.85, 0.2))
 		if c.temp_hp > 0 and (c.team == "party" or view.reveal_hp):
 			draw_rect(Rect2(top + Vector2(-w / 2, -3), Vector2(minf(w, c.temp_hp * 4.0), 2)), Color(0.6, 0.8, 1.0))
+		if c.team == "party" and c.is_down():
+			_death_dots(c, Vector2(0, -34))
+
+	## 쓰러진 아군 사망 내성 점(검토 P2-11): 왼쪽 성공 3(초록)·오른쪽 실패 3(빨강), 채운 만큼 밝게.
+	func _death_dots(c: Node, at: Vector2) -> void:
+		var ds: Dictionary = c.death_saves
+		draw_rect(Rect2(at + Vector2(-33, -6), Vector2(66, 12)), Color(0.05, 0.04, 0.035, 0.75))
+		for i in 3:
+			var ok := i < int(ds.get("successes", 0))
+			var bad := i < int(ds.get("failures", 0))
+			var ps := at + Vector2(-27 + i * 9, 0)
+			var pf := at + Vector2(9 + i * 9, 0)
+			draw_circle(ps, 3.6, Color(0.3, 0.85, 0.35) if ok else Color(0.16, 0.26, 0.17))
+			draw_circle(pf, 3.6, Color(0.92, 0.28, 0.22) if bad else Color(0.3, 0.13, 0.12))
+		draw_line(at + Vector2(0, -4), at + Vector2(0, 4), Color(0.75, 0.62, 0.38, 0.8), 1.0)
 
 
 func setup(c: Node, g: Node) -> void:
@@ -378,18 +396,23 @@ func sync() -> void:
 		_face(creature.facing)
 	var held := _hold_left > 0.0
 	if creature.hp < _last_hp and not held:
-		_flash = 0.35
+		_flash = FLASH_LEN
 	if not held:
 		_last_hp = creature.hp
 	if held:
 		pass  # 탄·효과가 닿기 전: 쓰러짐·죽음 색은 그대로(hold가 끝나면 다시 sync)
 	elif creature.dead:
-		_state_col = Color(0.45, 0.45, 0.45, 0.45)
+		if _dead_t < 0.0:
+			_dead_t = 0.0  # 죽은 적: 0.6초 뒤 그림자색으로 가라앉힌다(_process — 검토 P2-11)
+		_state_col = _dead_col()
 	elif creature.is_down() or creature.has_condition("prone"):
+		_dead_t = -1.0
 		_state_col = Color(0.8, 0.7, 0.7, 1.0)
 	elif creature.has_condition("invisible"):
+		_dead_t = -1.0
 		_state_col = Color(1, 1, 1, 0.45)
 	else:
+		_dead_t = -1.0
 		_state_col = Color.WHITE
 	var lying: bool = creature.is_down() or creature.dead
 	if held:
@@ -533,10 +556,25 @@ func _update_cast(size: Vector2, foot_px: float) -> void:
 func _apply_color() -> void:
 	var lt := V.light_tint(grid, _cell)
 	var col := Color(_state_col.r * lt.r, _state_col.g * lt.g, _state_col.b * lt.b, _state_col.a)
-	if _flash > 0.0 and fmod(_flash, 0.12) > 0.06:
-		col = Color(col.r, col.g * 0.4, col.b * 0.4, col.a)
+	if _flash > FLASH_LEN - FLASH_WHITE:
+		col = Color(3.5, 3.5, 3.5, col.a)  # 흰 번쩍(곱하기라 밝은 쪽으로 넘쳐 거의 흰 실루엣)
+	elif _flash > 0.04:
+		col = Color(col.r * 1.2, col.g * 0.4, col.b * 0.4, col.a)
 	sprite.modulate = col
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if col.a < 0.99 else SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+
+
+## 죽음 색(검토 P2-11): 쓰러진 뒤 0.6초는 제 색, 다음 0.6초에 해질녘 그늘색(푸른 보라, 반투명)으로 가라앉음.
+## 쓰러짐(아직 살릴 수 있음)은 제 색에 가까운 붉은 기 — 둘이 한눈에 갈린다.
+const DEAD_WAIT := 0.6
+const DEAD_FADE := 0.6
+const DEAD_SHADE := Color(0.3, 0.28, 0.42, 0.5)
+var _dead_t := -1.0
+
+
+func _dead_col() -> Color:
+	var k := clampf((_dead_t - DEAD_WAIT) / DEAD_FADE, 0.0, 1.0)
+	return Color(0.8, 0.7, 0.7, 1.0).lerp(DEAD_SHADE, k * k * (3.0 - 2.0 * k))
 
 
 ## 자유 탐험 도약 호: 출발 자리·지난 시간(-1 = 날지 않음)
@@ -566,6 +604,10 @@ func _free_target() -> Variant:
 
 
 func _process(delta: float) -> void:
+	if _dead_t >= 0.0 and _dead_t < DEAD_WAIT + DEAD_FADE and _hold_left <= 0.0:
+		_dead_t += delta
+		_state_col = _dead_col()
+		_apply_color()
 	if _hold_left > 0.0:
 		_hold_left -= delta
 		if _hold_left <= 0.0:
