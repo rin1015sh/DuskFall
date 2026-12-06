@@ -17,6 +17,7 @@ const Cutout := preload("res://scripts/rules/cutout.gd")
 const Doll := preload("res://scenes/battle/doll_rig.gd")
 const Portrait := preload("res://scenes/ui/pixel_portrait.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
+const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
 
 const SKILL_NAMES := {"acrobatics": ["곡예", "Acrobatics"], "animal_handling": ["동물 조련", "Animal Handling"], "arcana": ["비전", "Arcana"],
 	"athletics": ["운동", "Athletics"], "deception": ["기만", "Deception"], "history": ["역사", "History"], "insight": ["통찰", "Insight"],
@@ -492,6 +493,14 @@ func _tex_icon(tex: Texture2D) -> TextureRect:
 	return t
 
 
+## 클래스·하위 클래스 인장(금속 메달 — crest_icon.gd)
+func _crest(key: String, style: String) -> Control:
+	var ic: Control = CrestIcon.new()
+	ic.kind = key
+	ic.style = style
+	return ic
+
+
 func _glyph_icon(key: String) -> Control:
 	var ic: Control = ActionIcons.new()
 	ic.kind = key
@@ -676,7 +685,7 @@ func _page_class() -> void:
 	var g := _grid(4)
 	for cid: String in RulesDB.ids("class"):
 		var e := RulesDB.get_entry("class", cid)
-		g.add_child(_card(_glyph_icon("glyph:%s:%s" % [str(e.get("glyph", "star")), str(e.get("color", "#ffbd52"))]), UiText.name_of(e["name"]),
+		g.add_child(_card(_crest("glyph:%s:%s" % [str(e.get("glyph", "star")), str(e.get("color", "#ffbd52"))], "class"), UiText.name_of(e["name"]),
 			cid == str(model.spec["class"]), func() -> void:
 				model.set_class(cid)
 				_refresh()))
@@ -703,7 +712,7 @@ func _page_subclass() -> void:
 		var g := _grid(4)
 		for sc: Dictionary in subs:
 			var scid := str(sc["id"])
-			g.add_child(_card(_glyph_icon("glyph:%s:%s" % [str(sc.get("glyph", cls.get("glyph", "star"))), str(cls.get("color", "#ffbd52"))]),
+			g.add_child(_card(_crest("glyph:%s:%s" % [str(sc.get("glyph", cls.get("glyph", "star"))), str(cls.get("color", "#ffbd52"))], "subclass"),
 				UiText.name_of(sc["name"]), scid == str(model.spec["subclass"]), func() -> void:
 					model.spec["subclass"] = scid
 					_refresh()))

@@ -90,6 +90,11 @@ func _bake_key() -> String:
 	return "%s|%s|%dx%d" % [kind, dim, int(size.x), int(size.y)]
 
 
+## 굽기용 사본에 더 넘길 것(상속 — CrestIcon.style)
+func _setup_copy(_ic: Control) -> void:
+	pass
+
+
 func _request_bake(key: String) -> void:
 	if _pending.has(key):
 		(_pending[key] as Array).append(weakref(self))
@@ -104,6 +109,7 @@ func _request_bake(key: String) -> void:
 	ic.dim = dim
 	ic.baking = true
 	ic.size = size
+	_setup_copy(ic)
 	vp.add_child(ic)
 	get_tree().root.add_child.call_deferred(vp)
 	var done := func() -> void:

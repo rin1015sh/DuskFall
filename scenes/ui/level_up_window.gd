@@ -16,6 +16,7 @@ const S := preload("res://scenes/ui/ui_style.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Doll := preload("res://scenes/battle/doll_rig.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
+const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
 
 const STEP_NAMES := {"class": ["직업", "Class"], "subclass": ["하위 직업", "Subclass"], "features": ["기능 선택", "Features"],
 	"feat": ["재주", "Feat"], "spells": ["주문", "Spells"], "summary": ["확인", "Review"]}
@@ -381,6 +382,14 @@ func _card(icon: Control, text: String, selected: bool, on_press: Callable, w :=
 	return b
 
 
+## 클래스·하위 클래스 인장(금속 메달 — crest_icon.gd)
+func _crest(key: String, style: String) -> Control:
+	var ic: Control = CrestIcon.new()
+	ic.kind = key
+	ic.style = style
+	return ic
+
+
 func _glyph(key: String) -> Control:
 	var ic: Control = ActionIcons.new()
 	ic.kind = key
@@ -458,14 +467,14 @@ func _page_class() -> void:
 	var g := _grid(4)
 	for cid: String in mine:
 		var lv := Plan.cur_level(c, cid)
-		g.add_child(_card(_glyph(_class_glyph(cid)), "%s %d→%d" % [UiText.name_of(RulesDB.get_entry("class", cid)["name"]), lv, lv + 1],
+		g.add_child(_card(_crest(_class_glyph(cid), "class"), "%s %d→%d" % [UiText.name_of(RulesDB.get_entry("class", cid)["name"]), lv, lv + 1],
 			cid == str(picks["class"]), _set_class.bind(cid)))
 	_sub(T("멀티클래스 — 새 직업", "Multiclass — Add Class"))
 	var g2 := _grid(4)
 	for cid: String in Progression.level_up_choices(c):
 		if cid in mine:
 			continue
-		g2.add_child(_card(_glyph(_class_glyph(cid)), UiText.name_of(RulesDB.get_entry("class", cid)["name"]), cid == str(picks["class"]),
+		g2.add_child(_card(_crest(_class_glyph(cid), "class"), UiText.name_of(RulesDB.get_entry("class", cid)["name"]), cid == str(picks["class"]),
 			_set_class.bind(cid), 76.0))
 	var cls := RulesDB.get_entry("class", str(picks["class"]))
 	_sub("%s %d" % [UiText.name_of(cls["name"]), int(_plan["to"])])
@@ -492,7 +501,7 @@ func _page_subclass() -> void:
 	var col := str(cls.get("color", "#ffbd52"))
 	for sc: Dictionary in _plan["subclass_options"]:
 		var scid := str(sc["id"])
-		g.add_child(_card(_glyph("glyph:%s:%s" % [str(sc.get("glyph", cls.get("glyph", "star"))), col]), UiText.name_of(sc["name"]),
+		g.add_child(_card(_crest("glyph:%s:%s" % [str(sc.get("glyph", cls.get("glyph", "star"))), col], "subclass"), UiText.name_of(sc["name"]),
 			scid == str(picks["subclass"]), func() -> void:
 				picks["subclass"] = scid
 				_choices = Plan.choices(c, str(picks["class"]), scid)
