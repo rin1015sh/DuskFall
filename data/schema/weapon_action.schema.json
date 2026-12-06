@@ -96,7 +96,9 @@
               "weapon",
               "hybrid",
               "maneuver",
-              "int"
+              "int",
+              "cha",
+              "dex"
             ]
           },
           "max_size": {

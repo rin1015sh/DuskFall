@@ -66,6 +66,12 @@ func test_swashbuckler() -> void:
 	var m: Dictionary = Actions.execute(w, r, "wa_d_mockery", Vector2i(1, 0))
 	assert_true(m["ok"])
 	assert_true(e.has_condition("mocked"), "조롱: 다음 공격 불리")
+	# BG3(2026-12-06): 지저분한 수법은 횟수 제한 없음(보조 행동만 쓴다), DC = 8 + 숙련 + 매력(모래 뿌리기는 민첩)
+	assert_false(r.resources.has("wa_d_mockery"), "짧은 휴식 1회 자원 없음")
+	r.reset_turn()
+	assert_eq(Actions.unavailable(w, r, "wa_d_mockery"), "", "다음 턴에도 다시 쓴다")
+	assert_eq(Actions.weapon_action_dc(r, "wa_d_mockery"), 8 + r.proficiency_bonus + r.ability_mod("cha"))
+	assert_eq(Actions.weapon_action_dc(r, "wa_d_sand"), 8 + r.proficiency_bonus + r.ability_mod("dex"))
 
 
 func test_panache() -> void:

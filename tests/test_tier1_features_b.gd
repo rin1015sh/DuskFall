@@ -41,7 +41,7 @@ func test_bard_6_10() -> void:
 	assert_true(bd.spells.has("spirit_guardians") and bd.spells.has("counterspell"), "마법의 발견 항상 준비")
 	assert_true(bd.spells.has("fireball") and bd.spells.has("haste"), "마법의 비밀: 고른 2개 항상 준비(BG3)")
 	assert_eq(int(bd.skill_bonuses["insight"]), bd.proficiency_bonus * 2, "10레벨 전문화")
-	# 대항 매혹
+	# 대항 매혹(BG3 — 행동, 2026-12-06): 반응으로 다시 굴리지 않는다(행동은 test_bard.test_countercharm_action)
 	var w := make_world(["......"])
 	var ally := make_creature({"team": "party", "hp_max": 30})
 	w["grid"].place(bd, Vector2i(0, 0))
@@ -49,8 +49,8 @@ func test_bard_6_10() -> void:
 	bd.refresh_reaction()
 	Dice.force([2, 18, 18])
 	var s := Resolver.saving_throw(ally, "wis", 15, {"against_conditions": ["frightened"]})
-	assert_true(s["success"], "대항 매혹: 유리하게 다시")
-	assert_false(bd.can_react(), "반응을 쓴다")
+	assert_false(s["success"], "대항 매혹 반응 없음")
+	assert_true(bd.can_react(), "반응을 쓰지 않는다")
 
 
 func test_druid_6_10() -> void:

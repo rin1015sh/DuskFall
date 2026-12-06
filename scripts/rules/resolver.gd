@@ -721,7 +721,7 @@ static func inspire(c: Node) -> int:
 	return n
 
 
-## 대항 매혹(능력 태그 countercharm — 바드 7레벨): 자신 또는 6칸 안 생물이 매혹·공포를 거는 효과의 내성에 실패하면
+## 반응 대항 매혹(능력 태그 countercharm을 caps로 준 것만 — 바드 대항 매혹은 2026-12-06부터 BG3식 행동 effects/countercharm.gd): 자신 또는 6칸 안 생물이 매혹·공포를 거는 효과의 내성에 실패하면
 ## 반응으로 유리하게 다시 굴린다(반응 설정을 따른다 — 자동 기본).
 static func _countercharm(creature: Node, res: Dictionary, opts: Dictionary) -> void:
 	var against: Array = opts.get("against_conditions", [])
@@ -734,7 +734,7 @@ static func _countercharm(creature: Node, res: Dictionary, opts: Dictionary) -> 
 	if not grid.creatures().has(creature):
 		return
 	for b: Node in grid.creatures():
-		if b.dead or not b.has_cap("countercharm") or not b.can_react() or (b != creature and b.is_hostile_to(creature)):
+		if b.dead or not b.caps.has("countercharm") or not b.can_react() or (b != creature and b.is_hostile_to(creature)):
 			continue
 		if b != creature and grid.distance_between(b, creature) > 6:
 			continue
@@ -1457,6 +1457,11 @@ static func _save_setup(creature: Node, ability: String, dc: int, opts: Dictiona
 	for cid: String in opts.get("against_conditions", []):
 		if cid in creature.save_advantage_vs:
 			res["advantage"].append("%s 내성 유리" % cid)
+		else:
+			for ac: Dictionary in creature.active_conditions():
+				if cid in ac["def"].get("save_advantage_vs", []):
+					res["advantage"].append("%s 내성 유리" % cid)  # 상태가 주는 내성 유리(대항 매혹 — BG3)
+					break
 	if ability in creature.save_advantage_abilities:
 		res["advantage"].append("%s 내성 유리" % ability)
 	if opts.get("magic", false) and creature.has_cap("magic_resistance"):

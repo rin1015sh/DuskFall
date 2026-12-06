@@ -86,3 +86,26 @@ func test_vicious_mockery() -> void:
 	var res: Dictionary = Combat.attack(w, foe, ally, {"weapon": "unarmed"})
 	assert_eq(int(res["mode"]), -1, "다음 공격 불리")
 	assert_false(foe.has_condition("mocked"), "공격하면 끝")
+
+
+## 대항 매혹(BG3, 2026-12-06): 행동 — 나와 6칸 안 아군이 3턴 동안 매혹·공포 내성 유리(옛 반응 다시 굴리기 대신).
+func test_countercharm_action() -> void:
+	var b := _bard(6)
+	var ally := make_creature({"team": "party", "hp_max": 20})
+	var far := make_creature({"team": "party", "hp_max": 20})
+	var foe := make_creature({"team": "enemy", "hp_max": 20})
+	var w := make_world([".........."])
+	w["grid"].place(b, Vector2i(0, 0))
+	w["grid"].place(ally, Vector2i(3, 0))
+	w["grid"].place(far, Vector2i(9, 0))
+	w["grid"].place(foe, Vector2i(1, 0))
+	b.reset_turn()
+	assert_false(b.caps.has("countercharm"), "반응 태그는 주지 않는다")
+	assert_true(Features.use(w, b, "countercharm", b)["ok"])
+	assert_eq(int(b.turn["action"]), 0, "행동을 쓴다")
+	assert_true(b.has_condition("countercharm") and ally.has_condition("countercharm"), "나와 6칸 안 아군")
+	assert_false(far.has_condition("countercharm"), "6칸 밖")
+	assert_false(foe.has_condition("countercharm"), "적 제외")
+	Dice.force([3, 15])
+	var r: Dictionary = Resolver.saving_throw(ally, "wis", 12, {"against_conditions": ["charmed"]})
+	assert_true(r["success"], "매혹 내성 유리(3·15 중 큰 쪽)")

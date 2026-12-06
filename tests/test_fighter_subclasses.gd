@@ -136,6 +136,10 @@ func test_arcane_archer() -> void:
 	assert_eq(b.hp, 94, "폭발: 곁의 적 역장 2d6")
 	assert_eq(c.resource("arcane_arrows"), 3)
 	c.reset_turn()
+	Dice.force([1])  # 빗나감
+	Actions.execute(w, c, "wa_a_bursting", Vector2i(6, 0))
+	assert_eq(c.resource("arcane_arrows"), 3, "폭발 화살은 빗나가면 화살을 돌려받는다(BG3)")
+	c.reset_turn()
 	Dice.force([4, 3, 1])  # 무기 1d8, 1d6, 민첩 내성
 	var r2: Dictionary = Actions.execute(w, c, "wa_a_seeking", Vector2i(7, 0))
 	assert_true(r2["hit"] and b.has_condition("outlined"), "추적 화살: 굴림 없이 맞고 윤곽")

@@ -371,8 +371,8 @@
         "en": "Read Scroll"
       },
       "desc": {
-        "ko": "주문 두루마리로 주문을 한 번 시전한다(내 클래스 주문 목록에 있는 주문만, 내성 DC 13·공격 +5). 두루마리는 사라진다.",
-        "en": "Cast the scroll's spell once (only spells on your class list; save DC 13, attack +5). The scroll crumbles."
+        "ko": "주문 두루마리로 주문을 한 번 시전한다(누구나 — 내성 DC·공격은 읽는 사람의 숙련 + 시전 능력, 시전 능력이 없으면 지능). 두루마리는 사라진다.",
+        "en": "Cast the scroll's spell once (anyone can; save DC and attack use your proficiency + spellcasting ability, or INT without one). The scroll crumbles."
       },
       "cost": "action",
       "target": "cell",
@@ -540,7 +540,7 @@
         "en": "War Priest Strike"
       },
       "desc": {
-        "ko": "전쟁 사제: 공격 행동으로 무기 공격한 턴에 보너스 행동으로 무기 공격 1회(지혜 수정치 회/긴 휴식).",
+        "ko": "전쟁 사제: 공격 행동으로 무기 공격한 턴에 보너스 행동으로 무기 공격 1회(긴 휴식마다 3회, 5레벨 4·8레벨 5·11레벨 6회).",
         "en": "War Priest: after attacking with a weapon this turn, make one weapon attack as a bonus action."
       },
       "cost": "bonus",

@@ -113,6 +113,9 @@ func test_war() -> void:
 	assert_true(r["hit"], "인도된 일격 +10")
 	assert_eq(c.resource("channel_divinity"), cd - 1)
 	assert_eq(Actions.unavailable(w, c, "war_priest_attack"), "", "전쟁 사제 보너스 공격")
+	assert_eq(int(c.resources["war_priest"]["max"]), 4 if c.class_level("cleric") >= 5 else 3, "전쟁 사제 횟수: BG3 3(5레벨 4·8레벨 5·11레벨 6)")
+	assert_eq(int(_cl(11, "war").resources["war_priest"]["max"]), 6)
+	assert_eq(int(_cl(1, "war").resources["war_priest"]["max"]), 3)
 
 
 func test_death_and_trickery() -> void:

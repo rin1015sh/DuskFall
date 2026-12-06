@@ -3126,6 +3126,21 @@
       "source": "original"
     },
     {
+      "id": "countercharm",
+      "name": {
+        "ko": "대항 매혹",
+        "en": "Countercharm"
+      },
+      "category": "spell",
+      "stack": "keep_longest",
+      "save_advantage_vs": [
+        "charmed",
+        "frightened"
+      ],
+      "notes_ko": "BG3 대항 매혹(바드 6레벨 행동): 3턴 동안 매혹·공포 내성 유리.",
+      "source": "original"
+    },
+    {
       "id": "inquisitors_might",
       "name": {
         "ko": "심문관의 힘",

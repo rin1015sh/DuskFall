@@ -1,6 +1,6 @@
 {
   "schema": "weapon_action_v1",
-  "note_ko": "무기 액션(BG3 기본 무기 액션 20종의 구조·수치, 이름·설명은 자체). 그 무기에 숙련이 있고 주 무기(근접·원거리 세트)로 쥐면 쓴다. 액션마다 짧은 휴식에 1회(unlimited 제외), 빗나가도 쓴 것. 내성 DC = 8 + 숙련 보너스 + 근력·민첩 중 높은 수정치 + dc_bonus, dc hybrid = 그것 + 2와 주문 내성 DC 중 높은 쪽. damage가 있으면 그 주사위 + 공격 능력 수정치(no_mod면 수정치 없음), 없으면 무기 피해. 비용 action은 공격 행동의 공격 하나로 친다(추가 공격과 이어짐). 사용자 결정 2026-11-23(무기 마스터리 대신). group(maneuver·arcane_shot)가 있는 것은 배운 것만(c meta special_attacks — 기능 choice_kind special_attack), 무기는 weapon_kind(melee·ranged·any), 자원은 resource(우월 주사위·비전 화살 — consume hit/always), DC는 dc maneuver(8 + 숙련 + 근력·민첩) / int(8 + 숙련 + 지능), kind로 장치(command·self_buff·ally_temp_hp·sweep·line·auto_hit·passive).",
+  "note_ko": "무기 액션(BG3 기본 무기 액션 20종의 구조·수치, 이름·설명은 자체). 그 무기에 숙련이 있고 주 무기(근접·원거리 세트)로 쥐면 쓴다. 액션마다 짧은 휴식에 1회(unlimited 제외), 빗나가도 쓴 것. 내성 DC = 8 + 숙련 보너스 + 근력·민첩 중 높은 수정치 + dc_bonus, dc hybrid = 그것 + 2와 주문 내성 DC 중 높은 쪽. damage가 있으면 그 주사위 + 공격 능력 수정치(no_mod면 수정치 없음), 없으면 무기 피해. 비용 action은 공격 행동의 공격 하나로 친다(추가 공격과 이어짐). 사용자 결정 2026-11-23(무기 마스터리 대신). group(maneuver·arcane_shot)가 있는 것은 배운 것만(c meta special_attacks — 기능 choice_kind special_attack), 무기는 weapon_kind(melee·ranged·any), 자원은 resource(우월 주사위·비전 화살 — consume hit/always), DC는 dc maneuver(8 + 숙련 + 근력·민첩) / int(8 + 숙련 + 지능) / cha·dex(8 + 숙련 + 그 능력 — 스워시버클러 더러운 기술, BG3: 모래 뿌리기만 민첩), 더러운 기술은 unlimited(BG3 — 횟수 제한 없음, 2026-12-06), kind로 장치(command·self_buff·ally_temp_hp·sweep·line·auto_hit·passive).",
   "actions": [
     {
       "id": "wa_crushing_blow",
@@ -937,8 +937,8 @@
         "en": "Bursting Shot"
       },
       "desc": {
-        "ko": "비전 화살: 무기 피해, 맞으면 대상 둘레 3칸 안 모두에게 역장 2d6.",
-        "en": "Arcane arrow: weapon damage; on hit, 2d6 force to every creature within 3 tiles of the target."
+        "ko": "비전 화살(빗나가면 돌려받음): 무기 피해, 맞으면 대상 둘레 3칸 안 모두에게 역장 2d6.",
+        "en": "Arcane arrow (refunded on a miss): weapon damage; on hit, 2d6 force to every creature within 3 tiles of the target."
       },
       "cost": "action",
       "weapons": [],
@@ -948,7 +948,7 @@
         "dice": "2d6",
         "damage_type": "force"
       },
-      "consume": "always",
+      "consume": "hit",
       "resource": "arcane_arrows",
       "dc": "int",
       "weapon_kind": "ranged",
@@ -1112,13 +1112,13 @@
         "en": "Wrist Flick"
       },
       "desc": {
-        "ko": "보너스 행동: 근접 무기 공격(무기 피해). 맞으면 민첩 내성(근력·민첩 DC), 실패하면 무기 놓침.",
-        "en": "Bonus action: melee weapon attack. On hit: DEX save or Disarmed."
+        "ko": "보너스 행동(횟수 제한 없음): 근접 무기 공격(무기 피해). 맞으면 민첩 내성(8 + 숙련 + 매력), 실패하면 무기 놓침.",
+        "en": "Bonus action (no use limit): melee weapon attack. On hit: DEX save (8 + proficiency + CHA) or Disarmed."
       },
       "cost": "bonus",
       "weapons": [],
       "group": "dirty_trick",
-      "dc": "maneuver",
+      "dc": "cha", "unlimited": true,
       "weapon_kind": "melee",
       "save": "dex",
       "condition": "disarmed",
@@ -1135,13 +1135,13 @@
         "en": "Sand Toss"
       },
       "desc": {
-        "ko": "보너스 행동: 1d6 타격(공격 굴림). 맞으면 건강 내성, 실패하면 2턴 동안 실명.",
-        "en": "Bonus action: 1d6 bludgeoning (attack roll). On hit: CON save or Blinded for 2 turns."
+        "ko": "보너스 행동(횟수 제한 없음): 1d6 타격(공격 굴림). 맞으면 건강 내성(8 + 숙련 + 민첩), 실패하면 2턴 동안 실명.",
+        "en": "Bonus action (no use limit): 1d6 bludgeoning (attack roll). On hit: CON save (8 + proficiency + DEX) or Blinded for 2 turns."
       },
       "cost": "bonus",
       "weapons": [],
       "group": "dirty_trick",
-      "dc": "maneuver",
+      "dc": "dex", "unlimited": true,
       "weapon_kind": "melee",
       "damage": "1d6",
       "damage_type": "bludgeoning",
@@ -1160,13 +1160,13 @@
         "en": "Jeer"
       },
       "desc": {
-        "ko": "보너스 행동: 12칸 안 대상 지혜 내성, 실패하면 정신 1d4와 다음 공격 불리.",
-        "en": "Bonus action: a target within 12 tiles makes a WIS save or takes 1d4 psychic and has Disadvantage on its next attack."
+        "ko": "보너스 행동(횟수 제한 없음): 12칸 안 대상 지혜 내성(8 + 숙련 + 매력), 실패하면 정신 1d4와 다음 공격 불리.",
+        "en": "Bonus action (no use limit): a target within 12 tiles makes a WIS save (8 + proficiency + CHA) or takes 1d4 psychic and has Disadvantage on its next attack."
       },
       "cost": "bonus",
       "weapons": [],
       "group": "dirty_trick",
-      "dc": "maneuver",
+      "dc": "cha", "unlimited": true,
       "kind": "save_only",
       "range_tiles": 12,
       "damage": "1d4",

@@ -714,13 +714,15 @@ static func _proficient(c: Node, wid: String) -> bool:
 	return c.weapon_proficiencies.has(cat) or c.weapon_proficiencies.has(str(w.get("id", wid))) or c.has_meta("monster")
 
 
-## 무기 액션 DC(BG3) = 8 + 숙련 보너스 + 근력·민첩 중 높은 수정치 + dc_bonus.
+## 무기 액션 DC(BG3) = 8 + 숙련 보너스 + 근력·민첩 중 높은 수정치 + dc_bonus. dc int·cha·dex면 8 + 숙련 + 그 능력.
 ## dc "hybrid"면 (그것 + 2)와 주문 내성 DC 중 높은 쪽(울리는 일격).
 static func weapon_action_dc(c: Node, key: String) -> int:
 	var wa := RulesDB.get_entry("weapon_action", key)
 	var dc: int = 8 + c.proficiency_bonus + maxi(c.ability_mod("str"), c.ability_mod("dex")) + int(wa.get("dc_bonus", 0))
 	if str(wa.get("dc", "weapon")) == "int":
 		return 8 + c.proficiency_bonus + c.ability_mod("int")  # 비전 사격: 지능
+	if str(wa.get("dc", "weapon")) in ["cha", "dex"]:
+		return 8 + c.proficiency_bonus + c.ability_mod(str(wa["dc"]))  # 더러운 기술(BG3 — 매력, 모래 뿌리기는 민첩)
 	if str(wa.get("dc", "weapon")) == "hybrid":
 		var sdc: int = Spellcasting.spell_dc(c) if c.spellcasting_ability != "" else 0
 		dc = maxi(dc + 2, sdc)

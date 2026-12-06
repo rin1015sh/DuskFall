@@ -304,12 +304,14 @@
         "en": "Countercharm"
       },
       "level": 6,
-      "kind": "reaction",
-      "caps": [
-        "countercharm"
-      ],
+      "kind": "action",
+      "script": "countercharm",
+      "target": "self",
+      "glyph": "note",
+      "range_tiles": 6,
+      "turns": 3,
       "source": "SRD 5.2.1",
-      "notes_ko": "BG3 6레벨: 자신 또는 6칸 안 생물이 매혹·공포를 거는 효과의 내성에 실패하면 반응으로 유리하게 다시 굴린다(반응 설정 대상)."
+      "notes_ko": "BG3 6레벨: 행동(2026-12-06 — 옛 반응 다시 굴리기는 5e 식이라 바꿈). 나와 9m 안 아군이 3턴 동안 매혹·공포 내성 유리(상태 countercharm)."
     },
     {
       "id": "magical_secrets",

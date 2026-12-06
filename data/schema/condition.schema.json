@@ -398,6 +398,9 @@
         "condition_immunities": {
           "$ref": "#/$defs/id_list"
         },
+        "save_advantage_vs": {
+          "$ref": "#/$defs/id_list"
+        },
         "removes_on_apply": {
           "$ref": "#/$defs/id_list"
         },

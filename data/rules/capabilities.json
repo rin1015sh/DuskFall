@@ -611,7 +611,7 @@
         "ko": "대항 매혹",
         "en": "Countercharm"
       },
-      "note_ko": "자신·6칸 안 생물이 매혹·공포 내성 실패 시 반응으로 유리하게 다시 굴림(resolver._countercharm)",
+      "note_ko": "자신·6칸 안 생물이 매혹·공포 내성 실패 시 반응으로 유리하게 다시 굴림(resolver._countercharm). 바드 대항 매혹은 2026-12-06부터 BG3식 행동(effects/countercharm.gd)이라 이 태그를 주지 않는다 — 다른 출처용으로 남김",
       "source": "original"
     },
     {
