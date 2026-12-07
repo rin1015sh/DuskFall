@@ -22,5 +22,9 @@
 - 소모품(2026-12-07, BG3 아이템 2단계): 아이템 행동(마시기·먹이기·물약 던지기·특수 화살·바르기)은 actions.gd가 키 "<동사>:<아이템>"만 넘기고 scripts/rules/consumables.gd(item_keys·execute)가 처리.
   마시기 효과 consumables.apply — heal·temp_hp·apply_condition·remove_condition·modify·advantage·grant_action(extra_modifiers, source "item:<id>"), 아이템 duration {turns}/"until_long_rest", exclusive "elixir"(하나만 — clear_group).
   영약용 수정치: modify ability_min(Creature.ability_mod 하한)·crit_range(resolver.crit_threshold_for)·initiative(turn_manager.roll_initiative)·speed_tiles add "base_speed"(가속). 던진 물약도 item을 넘겨 상태·수정치(Physics.throw_potion).
+- 장비 착용 효과(2026-12-07, BG3 아이템 3단계 — 키 목록은 equipment.gd 머리 주석): ability_bonus는 character_builder가 최소값 뒤에 더함, modifiers·advantage는 Equipment.apply_to가 extra_modifiers로,
+  grants는 기능 grants 고리에 ["item:<칸>", grants]로 섞여 같은 장치(저항·암시야·기술·at_will·훈련·save_advantage_vs·caps), skill_bonus는 skill_bonuses에, spells는 c.spells + 자원 innate_<id>(recharge·uses).
+  명중 효과는 scripts/rules/item_riders.gd extra()가 resolver._hit_riders 첫 줄에서 extra_damage로(특수 화살 메타 arrow_hit도 여기) — once_per_turn은 turn["item_rider_used"], only는 atk kind·weapon_id.
+  수정치 stat: saving_throw_flat(ability 있으면 그 능력만 — Creature.save_bonus)·spell_attack(Spellcasting.spell_attack_bonus)·crit_range·initiative·weapon_attack(_and_damage). 치명타 면역 cap no_crits_against → crit_threshold 21.
   술(음식 + effects drunk)은 자기만 마신다(feedable은 물약만). 특수 화살 scripts/rules/ammo.gd — 원거리 세트 주무기가 탄약 속성일 때, Combat.attack 앞뒤로 메타 arrow_hit(resolver._hit_riders가 추가 피해로 읽음),
   use.arrow{hit, slaying, area, splash}. 코팅 use.coat{condition, turns} → 보너스 행동, 상태 묶음 coating(하나만), 상태 정의 on_weapon_hit 훅 + save_dc. 투척병은 기존 use.throw(Combat.throw_gear). tests/test_consumables.gd.

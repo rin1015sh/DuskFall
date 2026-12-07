@@ -22,6 +22,8 @@ const TEST_ITEMS := {
 			"grants": {"caps": ["no_crits_against"], "save_advantage_vs": ["frightened"]}}},
 	"test_gear_gloves": {"id": "test_gear_gloves", "name": {"ko": "시험 장갑", "en": "Test Gloves"}, "category": "magic", "slot": "hands",
 		"equip": {"on_weapon_hit": [{"type": "damage", "dice": "1d4", "damage_type": "cold", "only": "ranged"}]}},
+	"test_gear_fist": {"id": "test_gear_fist", "name": {"ko": "시험 손싸개", "en": "Test Wraps"}, "category": "magic", "slot": "hands",
+		"equip": {"on_weapon_hit": [{"type": "damage", "dice": "1d4", "damage_type": "radiant", "only": "unarmed"}]}},
 }
 
 
@@ -121,3 +123,18 @@ func test_only_ranged_rider() -> void:
 	var r := Combat.attack(w, f, g)
 	assert_true(r.get("hit", false))
 	assert_false(r.get("extra_damage", []).any(func(e: Dictionary) -> bool: return e["damage_type"] == "cold"), "근접에는 붙지 않는다")
+
+
+func test_only_unarmed_rider() -> void:
+	var f := _pc()
+	f.inventory = {"test_gear_fist": 1}
+	assert_true(Equipment.equip({}, f, "test_gear_fist")["ok"])
+	f.weapon_sets["melee"]["main"] = ""  # 맨손
+	var w := make_world(["..."])
+	w["grid"].place(f, Vector2i(0, 0))
+	var g := make_creature({"team": "enemy", "hp_max": 80})
+	w["grid"].place(g, Vector2i(1, 0))
+	Dice.force([19])
+	var r := Combat.attack(w, f, g)
+	assert_true(r.get("hit", false))
+	assert_true(r.get("extra_damage", []).any(func(e: Dictionary) -> bool: return e["damage_type"] == "radiant"), "맨손 명중에 붙는다")

@@ -10,12 +10,12 @@
 | spell | 309 |
 | weapon | 40 |
 | armor | 13 |
-| item | 564 |
+| item | 989 |
 | feat | 56 |
 | species | 39 |
 | background | 12 |
 | monster | 63 |
-| capability | 209 |
+| capability | 210 |
 | terrain_preset | 11 |
 | map | 7 |
 
@@ -469,7 +469,7 @@
 
 ## 아이템
 
-- 분류: gear 46, food 183, magic 42, potion 30, corpse 69, currency 1, scroll 191, tool 2
+- 분류: gear 46, magic 467, food 183, potion 30, corpse 69, currency 1, scroll 191, tool 2
 - 동작하는 분류: potion(마시기·먹이기·던지기), scroll(두루마리 읽기), food(캠프 보급품), tool(자물쇠·함정). **magic(장착 효과)은 아직 동작 없음** — 장비 칸 설계가 먼저 필요
 
 ## 능력 태그 사용
@@ -613,6 +613,7 @@
 | mortal_reminder | 필멸의 상기 | warlock |
 | multiattack_defense | 다중 공격 방어 | (몬스터 특성 또는 아직 없음) |
 | nimble_escape | 날렵한 탈출 | (몬스터 특성 또는 아직 없음) |
+| no_crits_against | 치명타 면역 | (몬스터 특성 또는 아직 없음) |
 | no_oa_from_melee_target | 치고 빠지기 | rogue |
 | one_with_shadows | 그림자와 하나 | (몬스터 특성 또는 아직 없음) |
 | open_hand_technique | 열린 손 기법 | monk |
