@@ -25,6 +25,22 @@
           "price_mult": 2
         },
         {
+          "item": "supply_pack",
+          "count": 1
+        },
+        {
+          "item": "white_bread",
+          "count": 4
+        },
+        {
+          "item": "red_apple",
+          "count": 6
+        },
+        {
+          "item": "mug_of_beer",
+          "count": 3
+        },
+        {
           "item": "thieves_tools",
           "count": 2
         },

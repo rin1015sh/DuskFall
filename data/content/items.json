@@ -1174,6 +1174,2779 @@
       "bonus": 2,
       "source": "SRD 5.2.1",
       "icon": "mithril_shield"
+    },
+    {
+      "id": "heavy_supply_pack",
+      "name": {
+        "ko": "무거운 보급 꾸러미",
+        "en": "Heavy Supply Pack"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 4.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "camp_supplies": 80,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "supply_pack",
+      "name": {
+        "ko": "보급 꾸러미",
+        "en": "Supply Pack"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 2.0,
+      "price_gp": 40,
+      "material": "cloth",
+      "camp_supplies": 40,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "owlbear_egg",
+      "name": {
+        "ko": "아울베어 알",
+        "en": "Owlbear Egg"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 2.0,
+      "price_gp": 40,
+      "material": "grass",
+      "camp_supplies": 40,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "haggis",
+      "name": {
+        "ko": "해기스",
+        "en": "Haggis"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 21,
+      "material": "grass",
+      "camp_supplies": 21,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "saffron_rice_stew",
+      "name": {
+        "ko": "사프란 쌀 스튜",
+        "en": "Saffron Rice Stew"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 20,
+      "material": "grass",
+      "camp_supplies": 20,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "gravy_fries",
+      "name": {
+        "ko": "그레이비 감자튀김",
+        "en": "Gravy Fries"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 20,
+      "material": "grass",
+      "camp_supplies": 20,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "roast_beef_joint",
+      "name": {
+        "ko": "소고기 통구이",
+        "en": "Roast Beef Joint"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.5,
+      "price_gp": 20,
+      "material": "grass",
+      "camp_supplies": 20,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "salmon_pie",
+      "name": {
+        "ko": "연어 파이",
+        "en": "Salmon Pie"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 20,
+      "material": "grass",
+      "camp_supplies": 20,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "harbor_mash",
+      "name": {
+        "ko": "항구식 으깬 요리",
+        "en": "Harbor Mash"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "harbor_seafood_stew",
+      "name": {
+        "ko": "항구식 해물 스튜",
+        "en": "Harbor Seafood Stew"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "hearty_dinner",
+      "name": {
+        "ko": "든든한 저녁상",
+        "en": "Hearty Dinner"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "flatbread_pie",
+      "name": {
+        "ko": "화덕 빵 파이",
+        "en": "Flatbread Pie"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "roast_pork",
+      "name": {
+        "ko": "돼지고기 구이",
+        "en": "Roast Pork"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.2,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "roast_turkey",
+      "name": {
+        "ko": "칠면조 구이",
+        "en": "Roast Turkey"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.5,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "seafood_bouillabaisse",
+      "name": {
+        "ko": "해물 부야베스",
+        "en": "Seafood Bouillabaisse"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "sunlit_paella",
+      "name": {
+        "ko": "햇살 빠에야",
+        "en": "Sunlit Paella"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 15,
+      "material": "grass",
+      "camp_supplies": 15,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "black_pudding_platter",
+      "name": {
+        "ko": "선지 소시지 접시",
+        "en": "Black Pudding Platter"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 12,
+      "material": "grass",
+      "camp_supplies": 12,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "boiled_eyestalks",
+      "name": {
+        "ko": "삶은 눈자루",
+        "en": "Boiled Eyestalks"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 12,
+      "material": "grass",
+      "camp_supplies": 12,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "carnival_squash",
+      "name": {
+        "ko": "얼룩 호박",
+        "en": "Carnival Squash"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.5,
+      "price_gp": 12,
+      "material": "grass",
+      "camp_supplies": 12,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "pumpkin",
+      "name": {
+        "ko": "늙은 호박",
+        "en": "Pumpkin"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 2.0,
+      "price_gp": 12,
+      "material": "grass",
+      "camp_supplies": 12,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "large_fish",
+      "name": {
+        "ko": "큰 물고기",
+        "en": "Large Fish"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "fragrant_fungus_stew",
+      "name": {
+        "ko": "향긋한 버섯 스튜",
+        "en": "Fragrant Fungus Stew"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "grilled_cormorant",
+      "name": {
+        "ko": "가마우지 구이",
+        "en": "Grilled Cormorant"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "grilled_hamster",
+      "name": {
+        "ko": "햄스터 구이",
+        "en": "Grilled Hamster"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "honeyed_ham",
+      "name": {
+        "ko": "꿀 햄",
+        "en": "Honeyed Ham"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "crab_claws",
+      "name": {
+        "ko": "게 집게발",
+        "en": "Crab Claws"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "crab_rolls",
+      "name": {
+        "ko": "게살 말이",
+        "en": "Crab Rolls"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "pork_shoulder",
+      "name": {
+        "ko": "돼지 앞다리살",
+        "en": "Pork Shoulder"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "potato_scone_platter",
+      "name": {
+        "ko": "감자 스콘 접시",
+        "en": "Potato Scone Platter"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "raw_steak",
+      "name": {
+        "ko": "생 스테이크",
+        "en": "Raw Steak"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "sunmelon",
+      "name": {
+        "ko": "햇살 멜론",
+        "en": "Sunmelon"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 2.0,
+      "price_gp": 10,
+      "material": "grass",
+      "camp_supplies": 10,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "chevon",
+      "name": {
+        "ko": "염소고기",
+        "en": "Chevon"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 8,
+      "material": "grass",
+      "camp_supplies": 8,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "grilled_pork_belly",
+      "name": {
+        "ko": "삼겹살 구이",
+        "en": "Grilled Pork Belly"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 8,
+      "material": "grass",
+      "camp_supplies": 8,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "grilled_pork_leg",
+      "name": {
+        "ko": "돼지 다리 구이",
+        "en": "Grilled Pork Leg"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 8,
+      "material": "grass",
+      "camp_supplies": 8,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "grilled_ox_ribs",
+      "name": {
+        "ko": "소갈비 구이",
+        "en": "Grilled Ox Ribs"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 8,
+      "material": "grass",
+      "camp_supplies": 8,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "grilled_steak",
+      "name": {
+        "ko": "스테이크 구이",
+        "en": "Grilled Steak"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 8,
+      "material": "grass",
+      "camp_supplies": 8,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "berry_tart",
+      "name": {
+        "ko": "산딸기 타르트",
+        "en": "Berry Tart"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "cabbage",
+      "name": {
+        "ko": "양배추",
+        "en": "Cabbage"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "coastal_seafood_soup",
+      "name": {
+        "ko": "바닷가 해물 수프",
+        "en": "Coastal Seafood Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "courgette",
+      "name": {
+        "ko": "애호박",
+        "en": "Courgette"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.4,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "head_of_lettuce",
+      "name": {
+        "ko": "양상추",
+        "en": "Head of Lettuce"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.4,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "murky_stew",
+      "name": {
+        "ko": "탁한 스튜",
+        "en": "Murky Stew"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "northern_stew",
+      "name": {
+        "ko": "북부식 스튜",
+        "en": "Northern Stew"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "spicy_shrimp_soup",
+      "name": {
+        "ko": "매운 새우 수프",
+        "en": "Spicy Shrimp Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "stout_stew",
+      "name": {
+        "ko": "흑맥주 스튜",
+        "en": "Stout Stew"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "treacle_tart",
+      "name": {
+        "ko": "당밀 타르트",
+        "en": "Treacle Tart"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "vegetable_broth",
+      "name": {
+        "ko": "채소 맑은국",
+        "en": "Vegetable Broth"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 7,
+      "material": "grass",
+      "camp_supplies": 7,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "bluejay",
+      "name": {
+        "ko": "어치 고기",
+        "en": "Bluejay"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 6,
+      "material": "grass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "bunch_of_horseradish",
+      "name": {
+        "ko": "고추냉이 한 묶음",
+        "en": "Bunch of Horseradish"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.4,
+      "price_gp": 6,
+      "material": "grass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "whole_chicken",
+      "name": {
+        "ko": "통닭",
+        "en": "Whole Chicken"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 6,
+      "material": "grass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "salami",
+      "name": {
+        "ko": "살라미",
+        "en": "Salami"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 6,
+      "material": "grass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "bagel",
+      "name": {
+        "ko": "베이글",
+        "en": "Bagel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "baguette",
+      "name": {
+        "ko": "바게트",
+        "en": "Baguette"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "blue_cheese_wheel",
+      "name": {
+        "ko": "푸른곰팡이 치즈 덩이",
+        "en": "Blue Cheese Wheel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "bloodless_pig_meat",
+      "name": {
+        "ko": "피 뺀 돼지고기",
+        "en": "Bloodless Pig Meat"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.6,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "chopped_up_pig",
+      "name": {
+        "ko": "토막 낸 돼지고기",
+        "en": "Chopped-Up Pig"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "everything_soup",
+      "name": {
+        "ko": "잡탕 수프",
+        "en": "Everything Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "frites",
+      "name": {
+        "ko": "감자튀김",
+        "en": "Frites"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "fruit_porridge",
+      "name": {
+        "ko": "과일 죽",
+        "en": "Fruit Porridge"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "honeycomb",
+      "name": {
+        "ko": "벌집 꿀",
+        "en": "Honeycomb"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "leg_of_mutton",
+      "name": {
+        "ko": "양 다리",
+        "en": "Leg of Mutton"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.8,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "mashed_potatoes",
+      "name": {
+        "ko": "으깬 감자",
+        "en": "Mashed Potatoes"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.4,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "mushroom_soup",
+      "name": {
+        "ko": "버섯 수프",
+        "en": "Mushroom Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "onion_soup",
+      "name": {
+        "ko": "양파 수프",
+        "en": "Onion Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "pork_loin",
+      "name": {
+        "ko": "돼지 등심",
+        "en": "Pork Loin"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "potato_porridge",
+      "name": {
+        "ko": "감자 죽",
+        "en": "Potato Porridge"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "potato_wedges",
+      "name": {
+        "ko": "웨지 감자",
+        "en": "Potato Wedges"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "puff_pastry_braid",
+      "name": {
+        "ko": "땋은 페이스트리",
+        "en": "Puff Pastry Braid"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "pumpkin_soup",
+      "name": {
+        "ko": "호박 수프",
+        "en": "Pumpkin Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "roughly_cut_ham",
+      "name": {
+        "ko": "대충 썬 햄",
+        "en": "Roughly-Cut Ham"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "sourdough_bread",
+      "name": {
+        "ko": "시큼한 빵",
+        "en": "Sourdough Bread"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.4,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "split_pea_soup",
+      "name": {
+        "ko": "완두콩 수프",
+        "en": "Split Pea Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "sunflower_seed_bun",
+      "name": {
+        "ko": "해바라기씨 빵",
+        "en": "Sunflower Seed Bun"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "sunmelon_half",
+      "name": {
+        "ko": "햇살 멜론 반쪽",
+        "en": "Sunmelon Half"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "suspicious_meat",
+      "name": {
+        "ko": "수상한 고기",
+        "en": "Suspicious Meat"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "vegetable_soup",
+      "name": {
+        "ko": "채소 수프",
+        "en": "Vegetable Soup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "hard_cheese_wheel",
+      "name": {
+        "ko": "단단한 치즈 덩이",
+        "en": "Hard Cheese Wheel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.0,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "white_bread",
+      "name": {
+        "ko": "흰 빵",
+        "en": "White Bread"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 5,
+      "material": "grass",
+      "camp_supplies": 5,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "boiled_potato",
+      "name": {
+        "ko": "삶은 감자",
+        "en": "Boiled Potato"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 4,
+      "material": "grass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "fish",
+      "name": {
+        "ko": "물고기",
+        "en": "Fish"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 4,
+      "material": "grass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "fish_fillet",
+      "name": {
+        "ko": "생선 살",
+        "en": "Fish Fillet"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 4,
+      "material": "grass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "headless_fish",
+      "name": {
+        "ko": "머리 없는 물고기",
+        "en": "Headless Fish"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.4,
+      "price_gp": 4,
+      "material": "grass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "pigs_head",
+      "name": {
+        "ko": "돼지 머리",
+        "en": "Pig's Head"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 1.5,
+      "price_gp": 4,
+      "material": "grass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "banana",
+      "name": {
+        "ko": "바나나",
+        "en": "Banana"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "homemade_cookies",
+      "name": {
+        "ko": "손수 구운 쿠키",
+        "en": "Homemade Cookies"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "biscuit",
+      "name": {
+        "ko": "비스킷",
+        "en": "Biscuit"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "butter_bun",
+      "name": {
+        "ko": "버터 빵",
+        "en": "Butter Bun"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "carrot",
+      "name": {
+        "ko": "당근",
+        "en": "Carrot"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "speckled_egg",
+      "name": {
+        "ko": "얼룩 달걀",
+        "en": "Speckled Egg"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "chicken_egg",
+      "name": {
+        "ko": "달걀",
+        "en": "Chicken Egg"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "cinnamon_roll",
+      "name": {
+        "ko": "시나몬 롤",
+        "en": "Cinnamon Roll"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "coffee",
+      "name": {
+        "ko": "커피",
+        "en": "Coffee"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 3,
+      "material": "glass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "empty_bottle"
+    },
+    {
+      "id": "dried_beef_sausage",
+      "name": {
+        "ko": "말린 소고기 소시지",
+        "en": "Dried Beef Sausage"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "dried_pork_sausage",
+      "name": {
+        "ko": "말린 돼지고기 소시지",
+        "en": "Dried Pork Sausage"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "dried_rope_sausage",
+      "name": {
+        "ko": "말린 줄 소시지",
+        "en": "Dried Rope Sausage"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "dried_sausage_links",
+      "name": {
+        "ko": "말린 소시지 꿰미",
+        "en": "Dried Sausage Links"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "fire_spiced_chicken_sausages",
+      "name": {
+        "ko": "불맛 닭고기 소시지",
+        "en": "Fire-Spiced Chicken Sausages"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "fried_rat_skewer",
+      "name": {
+        "ko": "쥐 꼬치 튀김",
+        "en": "Fried Rat Skewer"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "milk",
+      "name": {
+        "ko": "우유",
+        "en": "Milk"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 3,
+      "material": "glass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "empty_bottle"
+    },
+    {
+      "id": "milk_bowl",
+      "name": {
+        "ko": "우유 한 사발",
+        "en": "Milk Bowl"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.4,
+      "price_gp": 3,
+      "material": "glass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "empty_bottle"
+    },
+    {
+      "id": "mixed_coffee",
+      "name": {
+        "ko": "섞은 커피",
+        "en": "Mixed Coffee"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 3,
+      "material": "glass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "empty_bottle"
+    },
+    {
+      "id": "onion",
+      "name": {
+        "ko": "양파",
+        "en": "Onion"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "orange",
+      "name": {
+        "ko": "오렌지",
+        "en": "Orange"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "pear",
+      "name": {
+        "ko": "배",
+        "en": "Pear"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "potato",
+      "name": {
+        "ko": "감자",
+        "en": "Potato"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "red_apple",
+      "name": {
+        "ko": "빨간 사과",
+        "en": "Red Apple"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "spicy_pork_sausage",
+      "name": {
+        "ko": "매운 돼지고기 소시지",
+        "en": "Spicy Pork Sausage"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "spicy_sausage_links",
+      "name": {
+        "ko": "매운 소시지 꿰미",
+        "en": "Spicy Sausage Links"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "spilled_mashed_potatoes",
+      "name": {
+        "ko": "엎지른 으깬 감자",
+        "en": "Spilled Mashed Potatoes"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "stale_bread",
+      "name": {
+        "ko": "딱딱해진 빵",
+        "en": "Stale Bread"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "succulent_pear",
+      "name": {
+        "ko": "과즙 많은 배",
+        "en": "Succulent Pear"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "sweet_potato",
+      "name": {
+        "ko": "고구마",
+        "en": "Sweet Potato"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "tea",
+      "name": {
+        "ko": "차",
+        "en": "Tea"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 3,
+      "material": "glass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "empty_bottle"
+    },
+    {
+      "id": "tomato",
+      "name": {
+        "ko": "토마토",
+        "en": "Tomato"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "turnip",
+      "name": {
+        "ko": "순무",
+        "en": "Turnip"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 3,
+      "material": "grass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "blue_cheese_wedge",
+      "name": {
+        "ko": "푸른곰팡이 치즈 조각",
+        "en": "Blue Cheese Wedge"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "bluecap",
+      "name": {
+        "ko": "푸른갓 버섯",
+        "en": "Bluecap"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "blushcap_mushroom",
+      "name": {
+        "ko": "붉은갓 버섯",
+        "en": "Blushcap Mushroom"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "mountain_cheese_wedge",
+      "name": {
+        "ko": "산골 치즈 조각",
+        "en": "Mountain Cheese Wedge"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "garlic",
+      "name": {
+        "ko": "마늘",
+        "en": "Garlic"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "glowcap_mushroom",
+      "name": {
+        "ko": "빛갓 버섯",
+        "en": "Glowcap Mushroom"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "green_grapes",
+      "name": {
+        "ko": "청포도",
+        "en": "Green Grapes"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "horseradish",
+      "name": {
+        "ko": "고추냉이",
+        "en": "Horseradish"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "kiwi",
+      "name": {
+        "ko": "키위",
+        "en": "Kiwi"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "lemon",
+      "name": {
+        "ko": "레몬",
+        "en": "Lemon"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "moulded_cheese_wedge",
+      "name": {
+        "ko": "곰팡이 핀 치즈 조각",
+        "en": "Moulded Cheese Wedge"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "pale_mint",
+      "name": {
+        "ko": "옅은 박하",
+        "en": "Pale Mint"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "purple_grapes",
+      "name": {
+        "ko": "보라 포도",
+        "en": "Purple Grapes"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "red_pepper",
+      "name": {
+        "ko": "붉은 피망",
+        "en": "Red Pepper"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "sunmelon_piece",
+      "name": {
+        "ko": "햇살 멜론 조각",
+        "en": "Sunmelon Piece"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "walnut",
+      "name": {
+        "ko": "호두",
+        "en": "Walnut"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "hard_cheese_wedge",
+      "name": {
+        "ko": "단단한 치즈 조각",
+        "en": "Hard Cheese Wedge"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "white_mushroom",
+      "name": {
+        "ko": "흰 버섯",
+        "en": "White Mushroom"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 2,
+      "material": "grass",
+      "camp_supplies": 2,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "fish_head",
+      "name": {
+        "ko": "생선 머리",
+        "en": "Fish Head"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 1,
+      "material": "grass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "gruel",
+      "name": {
+        "ko": "묽은 죽",
+        "en": "Gruel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 1,
+      "material": "grass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "half_eaten_apple",
+      "name": {
+        "ko": "먹다 남은 사과",
+        "en": "Half-Eaten Apple"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 1,
+      "material": "grass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "odd_leftovers",
+      "name": {
+        "ko": "이상한 남은 음식",
+        "en": "Odd Leftovers"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 1,
+      "material": "grass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "raspberry",
+      "name": {
+        "ko": "라즈베리",
+        "en": "Raspberry"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 1,
+      "material": "grass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "spoiled_treacle_tart",
+      "name": {
+        "ko": "상한 당밀 타르트",
+        "en": "Spoiled Treacle Tart"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.3,
+      "price_gp": 1,
+      "material": "grass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "ration"
+    },
+    {
+      "id": "dry_white_wine",
+      "name": {
+        "ko": "드라이 화이트 와인",
+        "en": "Dry White Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "amber_ale",
+      "name": {
+        "ko": "호박빛 에일",
+        "en": "Amber Ale"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "harbor_red_wine",
+      "name": {
+        "ko": "항구 레드 와인",
+        "en": "Harbor Red Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "barrel_aged_brandy",
+      "name": {
+        "ko": "통숙성 브랜디",
+        "en": "Barrel-Aged Brandy"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "old_reserve_wine",
+      "name": {
+        "ko": "오래 묵힌 와인",
+        "en": "Old Reserve Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "noon_liqueur",
+      "name": {
+        "ko": "한낮 리큐어",
+        "en": "Noon Liqueur"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "ice_wine",
+      "name": {
+        "ko": "아이스 와인",
+        "en": "Ice Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "sailors_whiskey",
+      "name": {
+        "ko": "뱃사람 위스키",
+        "en": "Sailor's Whiskey"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "vintage_zinfandel",
+      "name": {
+        "ko": "빈티지 진판델",
+        "en": "Vintage Zinfandel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "dragon_blush_wine",
+      "name": {
+        "ko": "용 볼빛 로제",
+        "en": "Dragon Blush Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 6,
+      "material": "glass",
+      "camp_supplies": 6,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "dessert_wine",
+      "name": {
+        "ko": "디저트 와인",
+        "en": "Dessert Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "hoard_red",
+      "name": {
+        "ko": "보물창고 레드",
+        "en": "Hoard Red"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "staff_brandy",
+      "name": {
+        "ko": "지팡이 브랜디",
+        "en": "Staff Brandy"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "carafe_of_wine",
+      "name": {
+        "ko": "와인 한 병",
+        "en": "Carafe of Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "noble_rot_wine",
+      "name": {
+        "ko": "귀부 와인",
+        "en": "Noble Rot Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "frost_ale",
+      "name": {
+        "ko": "서리 에일",
+        "en": "Frost Ale"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "island_zinfandel",
+      "name": {
+        "ko": "섬 진판델",
+        "en": "Island Zinfandel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "young_zinfandel",
+      "name": {
+        "ko": "햇 진판델",
+        "en": "Young Zinfandel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "cellar_zinfandel",
+      "name": {
+        "ko": "저장고 진판델",
+        "en": "Cellar Zinfandel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "portal_sherry",
+      "name": {
+        "ko": "관문 셰리",
+        "en": "Portal Sherry"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "stag_tonic",
+      "name": {
+        "ko": "수사슴 토닉",
+        "en": "Stag Tonic"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "sweet_court_wine",
+      "name": {
+        "ko": "궁정 스위트 와인",
+        "en": "Sweet Court Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "desert_sup",
+      "name": {
+        "ko": "사막 술",
+        "en": "Desert Sup"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "pink_fortune_wine",
+      "name": {
+        "ko": "분홍 행운 와인",
+        "en": "Pink Fortune Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "wine",
+      "name": {
+        "ko": "와인",
+        "en": "Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 4,
+      "material": "glass",
+      "camp_supplies": 4,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "elven_red",
+      "name": {
+        "ko": "엘프 레드 와인",
+        "en": "Elven Red"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.75,
+      "price_gp": 3,
+      "material": "glass",
+      "camp_supplies": 3,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "dusk_wine",
+      "name": {
+        "ko": "황혼 와인",
+        "en": "Dusk Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "gnomish_blush",
+      "name": {
+        "ko": "노움 로제",
+        "en": "Gnomish Blush"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "brass_scrangle",
+      "name": {
+        "ko": "놋쇠 독주",
+        "en": "Brass Scrangle"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "jungle_fireswill",
+      "name": {
+        "ko": "정글 불술",
+        "en": "Jungle Fireswill"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "table_wine",
+      "name": {
+        "ko": "식탁 와인",
+        "en": "Table Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "marsh_wine",
+      "name": {
+        "ko": "늪지 와인",
+        "en": "Marsh Wine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "river_ale",
+      "name": {
+        "ko": "강물 에일",
+        "en": "River Ale"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "malty_beer",
+      "name": {
+        "ko": "구수한 맥주",
+        "en": "Malty Beer"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "monastery_firewine",
+      "name": {
+        "ko": "수도원 불와인",
+        "en": "Monastery Firewine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "cheap_zinfandel",
+      "name": {
+        "ko": "싸구려 진판델",
+        "en": "Cheap Zinfandel"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "mug_of_beer",
+      "name": {
+        "ko": "맥주 한 잔",
+        "en": "Mug of Beer"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "pitcher_of_beer",
+      "name": {
+        "ko": "맥주 한 주전자",
+        "en": "Pitcher of Beer"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "plum_fizz",
+      "name": {
+        "ko": "자두 탄산주",
+        "en": "Plum Fizz"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "rolling_deck_rum",
+      "name": {
+        "ko": "흔들리는 갑판 럼",
+        "en": "Rolling Deck Rum"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "rose_firewine",
+      "name": {
+        "ko": "장미 불와인",
+        "en": "Rose Firewine"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "starburst_shandy",
+      "name": {
+        "ko": "별빛 섄디",
+        "en": "Starburst Shandy"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+    },
+    {
+      "id": "whalebone_spiced_rum",
+      "name": {
+        "ko": "고래뼈 향신 럼",
+        "en": "Whalebone Spiced Rum"
+      },
+      "category": "food",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 1,
+      "material": "glass",
+      "camp_supplies": 1,
+      "source": "original",
+      "icon": "empty_bottle",
+      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
     }
   ]
 }
