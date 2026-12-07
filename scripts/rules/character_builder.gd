@@ -346,6 +346,9 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	var mins := Equipment.ability_mins(slots)
 	for a: String in mins:
 		ab[a] = maxi(int(ab[a]), int(mins[a]))
+	var plus := Equipment.ability_bonus(slots)
+	for a: String in plus:
+		ab[a] = mini(int(ab[a]) + int(plus[a]), 30)  # 장비 능력치 +N(BG3)
 	c.abilities = ab
 	# 크기·속도·감각
 	c.size = spec.get("size", sp.get("size", "medium"))
@@ -485,6 +488,9 @@ static func apply(c: Node, spec: Dictionary) -> void:
 						learned.append(str(pick))
 						c.caps.append_array(wa.get("caps", []))
 				c.set_meta("special_attacks", learned)
+	for row: Array in Equipment.active_effects(slots):
+		if row[1].has("grants"):
+			grants.append(["item:" + str(row[0]), row[1]["grants"]])  # 장비도 같은 부여 장치(저항·암시야·기술·주문 등)
 	var uniq_f: Array = []
 	for f: String in c.features:
 		if not f in uniq_f:
@@ -714,6 +720,12 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	for sid: String in innate_grants:
 		if not RulesDB.get_entry("spell", sid).is_empty():
 			c.resources["innate_" + sid] = {"current": 1, "max": 1, "recharge": "long"}
+	for g: Dictionary in Equipment.spell_grants(slots):  # 장비가 주는 시전(BG3 — 짧은/긴 휴식마다 N회)
+		if not RulesDB.get_entry("spell", str(g["id"])).is_empty():
+			if not c.spells.has(str(g["id"])):
+				c.spells.append(str(g["id"]))
+			var n := int(g.get("uses", 1))
+			c.resources["innate_" + str(g["id"])] = {"current": n, "max": n, "recharge": str(g.get("recharge", "long"))}
 	# 반응
 	c.known_reactions = ["opportunity_attack"]
 	for sid: String in c.spells:

@@ -185,7 +185,7 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 			expr += r["expr_add"]  # Enlarge(+1d4)·Reduce(−1d4)
 		if r.get("when", "") == "advantage":
 			extra_adv.append({"dice": r["dice"], "damage_type": r.get("damage_type", w["damage_type"])})
-	return {"martial": martial, "name": str(w.get("name", {}).get("ko", w["id"])) if w.has("name") else w["id"], "weapon_id": w["id"],
+	return {"martial": martial, "name": str(w.get("name", {}).get("ko", w["id"])) if w.has("name") else w["id"], "weapon_id": w["id"], "item_id": str(w.get("item_id", w["id"])),
 		"extra_if_advantage": extra_adv,
 		"bonus": mod + (c.proficiency_bonus if proficient else 0) + hit_bonus, "ability": ability, "ability_mod": mod,
 		"two_handed": opts.get("two_handed", false) or "two_handed" in props,

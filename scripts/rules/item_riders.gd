@@ -1,0 +1,50 @@
+extends RefCounted
+## 명중 때 아이템이 더하는 것(resolver._hit_riders가 부른다 — 명중이 정해진 뒤):
+##   특수 화살 메타 arrow_hit(ammo.gd — 원거리만),
+##   장비 equip.on_hit(무기 아이템 자신으로 맞혔을 때만), equip.on_weapon_hit(아무 무기 명중 — 장갑·반지 등).
+## 효과: damage{dice, damage_type}(추가 피해로 돌려준다) · save{ability, dc, on_fail[apply_condition]} · apply_condition{id, turns}
+##       · temp_hp_self{dice} · heal_self{dice}. 횟수 제한 once_per_turn: true(그 효과 묶음이 턴당 1회).
+const Equipment := preload("res://scripts/rules/equipment.gd")
+
+
+static func extra(attacker: Node, target: Node, atk: Dictionary) -> Array:
+	var out: Array = []
+	if str(atk.get("kind", "")) == "ranged":
+		out.append_array(attacker.get_meta("arrow_hit", []))
+	if not atk.get("weapon", false) or attacker.equipment.is_empty():
+		return out
+	var used: Array = attacker.turn.get("item_rider_used", [])
+	for row: Array in Equipment.active_effects(attacker.equipment):
+		var eq: Dictionary = row[1]
+		var id := str(attacker.equipment.get(row[0], ""))
+		var lists: Array = []
+		if eq.has("on_hit") and id == str(atk.get("item_id", "")):
+			lists.append(["%s:on_hit" % id, eq["on_hit"]])
+		if eq.has("on_weapon_hit"):
+			lists.append(["%s:on_weapon_hit" % id, eq["on_weapon_hit"]])
+		for pair: Array in lists:
+			if eq.get("once_per_turn", false):
+				if pair[0] in used:
+					continue
+				used.append(pair[0])
+			for e: Dictionary in pair[1]:
+				_one(attacker, target, e, out)
+	attacker.turn["item_rider_used"] = used
+	return out
+
+
+static func _one(attacker: Node, target: Node, e: Dictionary, out: Array) -> void:
+	var R: Variant = load("res://scripts/rules/resolver.gd")
+	match str(e["type"]):
+		"damage":
+			out.append({"dice": str(e["dice"]), "damage_type": str(e["damage_type"])})
+		"apply_condition":
+			target.apply_condition(str(e["id"]), int(e.get("turns", 0)), attacker)
+		"save":
+			if not target.dead and not R.saving_throw(target, str(e["ability"]), int(e.get("dc", 13))).get("success", false):
+				for f: Dictionary in e.get("on_fail", []):
+					_one(attacker, target, f, out)
+		"temp_hp_self":
+			R.grant_temp_hp(attacker, Dice.roll(str(e["dice"]), "장비")["total"])
+		"heal_self":
+			R.heal(attacker, Dice.roll(str(e["dice"]), "장비")["total"])

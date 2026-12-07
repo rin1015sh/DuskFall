@@ -246,6 +246,42 @@
                 ]
               }
             },
+            "ability_bonus": {
+              "$comment": "능력치 +N(BG3 장비, 최대 30)",
+              "type": "object"
+            },
+            "modifiers": {
+              "$comment": "효과 모델 modify·advantage — 착용 중 그대로 붙는다",
+              "type": "array",
+              "items": {"type": "object", "required": ["type"]}
+            },
+            "grants": {
+              "$comment": "기능 grants와 같은 부여 장치(character_builder)",
+              "type": "object"
+            },
+            "spells": {
+              "$comment": "장비가 주는 시전 횟수",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id"],
+                "additionalProperties": false,
+                "properties": {"id": {"type": "string"}, "recharge": {"enum": ["short", "long"]}, "uses": {"type": "integer"}}
+              }
+            },
+            "on_hit": {
+              "$comment": "이 무기로 맞히면(item_riders.gd)",
+              "type": "array",
+              "items": {"type": "object", "required": ["type"]}
+            },
+            "on_weapon_hit": {
+              "$comment": "아무 무기로 맞히면(item_riders.gd)",
+              "type": "array",
+              "items": {"type": "object", "required": ["type"]}
+            },
+            "once_per_turn": {
+              "type": "boolean"
+            },
             "requires": {
               "type": "object",
               "additionalProperties": false,

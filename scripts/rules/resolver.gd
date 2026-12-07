@@ -472,7 +472,7 @@ static func _attack_damage_parts(attacker: Node, atk: Dictionary, res: Dictionar
 ## - 공격자의 상태 hooks.on_weapon_hit: 무기로 맞히면 대상 내성 → 실패 효과(얽어매는 일격). consume_on_trigger면 상태를 지운다.
 ## - 능력 태그 extra_damage_wounded: 턴당 1회 HP가 줄어든 대상에게 무기 명중 +1d8(거상 학살자).
 static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
-	res["extra_damage"] = res.get("extra_damage", []) + (attacker.get_meta("arrow_hit", []) if str(atk.get("kind", "")) == "ranged" else [])  # 특수 화살(ammo.gd)
+	res["extra_damage"] = res.get("extra_damage", []) + load("res://scripts/rules/item_riders.gd").extra(attacker, target, atk)  # 특수 화살·장비 명중 효과(item_riders.gd)
 	# 대상 상태 hit_against_damage(벌어진 상처 — 무기 액션): 맞힌 공격에 고정 피해
 	for a in target.active_conditions():
 		var had: Dictionary = a["def"].get("hit_against_damage", {})

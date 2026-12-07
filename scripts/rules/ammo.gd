@@ -1,7 +1,7 @@
 extends RefCounted
 ## 특수 화살(BG3 — bg3.wiki Arrows): 활·석궁(탄약 속성)으로 쏘는 원거리 공격 하나 + 화살 효과. 쏘면 한 발 사라진다.
 ## 아이템 use.arrow:
-##   hit: [효과] — 명중하면. damage{dice, damage_type}(공격 피해에 더함 — resolver._hit_riders가 메타 arrow_hit을 읽음)
+##   hit: [효과] — 명중하면. damage{dice, damage_type}(공격 피해에 더함 — item_riders.gd가 메타 arrow_hit을 읽음)
 ##        · apply_condition{id, turns} · break_concentration{}
 ##   slaying: [생물 종류] — 그 종류에 명중하면 무기 피해 주사위를 한 번 더(BG3 '무기 피해 2배')
 ##   area: {radius, save, dc(없으면 8 + 민첩 + 숙련), fail, success, surface, cloud, turns, push} — 맞든 빗나가든 대상 칸 중심

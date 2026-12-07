@@ -7,7 +7,12 @@ extends RefCounted
 ##   무기(weapons.json)·갑옷/방패(armor.json)는 그대로 칸에 들어간다.
 ##   마법 물품(items.json category "magic"): "slot"(head·cloak·hands·feet·amulet·ring 또는 weapon·armor·shield),
 ##     "base"(무기·갑옷·방패 변형이면 바탕 아이템 ID), "bonus"(무기 명중·피해 / 갑옷·방패 AC 보너스),
-##     "equip"(착용 효과): {"ac", "saves", "ability_min": {능력: 값}, "caps": [...], "advantage": [효과 모델 advantage],
+##     "equip"(착용 효과): {"ac", "saves", "ability_min": {능력: 값}, "ability_bonus": {능력: +N(최대 30)}, "caps": [...],
+##                         "advantage": [효과 모델 advantage], "modifiers": [효과 모델 modify·advantage — 그대로 붙는다],
+##                         "grants": {기능 grants와 같은 장치 — resistances·darkvision_tiles·speed_tiles·skills·save_proficiencies·
+##                                    condition_immunities·initiative_bonus·innate_spells(긴 휴식 1회)·at_will 등, character_builder},
+##                         "spells": [{"id", "recharge": "short"|"long", "uses"}](장비가 주는 시전 횟수),
+##                         "on_hit"(이 무기로 맞히면)·"on_weapon_hit"(아무 무기로 맞히면)·"once_per_turn" — item_riders.gd,
 ##                         "requires": {"no_armor", "no_shield"}}
 
 const SLOTS := ["head", "cloak", "armor", "hands", "feet", "amulet", "ring1", "ring2",
@@ -113,6 +118,24 @@ static func ability_mins(slots: Dictionary) -> Dictionary:
 	return out
 
 
+## 착용 능력치 더하기(BG3 장비 '근력 +2' 등 — 최대 30). 최소값을 적용한 뒤에 더한다.
+static func ability_bonus(slots: Dictionary) -> Dictionary:
+	var out := {}
+	for row: Array in active_effects(slots):
+		var b: Dictionary = row[1].get("ability_bonus", {})
+		for a: String in b:
+			out[a] = int(out.get(a, 0)) + int(b[a])
+	return out
+
+
+## 장비가 주는 시전 횟수: [{"id", "recharge", "uses"}]
+static func spell_grants(slots: Dictionary) -> Array:
+	var out: Array = []
+	for row: Array in active_effects(slots):
+		out.append_array(row[1].get("spells", []))
+	return out
+
+
 ## 생성기가 부른다: 칸에서 갑옷·방패·무기 묶음을 정하고 착용 효과를 생물에 단다(수정치 source "item:<칸>").
 static func apply_to(c: Node, slots: Dictionary) -> void:
 	c.equipment = slots.duplicate()
@@ -132,7 +155,7 @@ static func apply_to(c: Node, slots: Dictionary) -> void:
 			c.extra_modifiers.append({"effect": {"type": "modify", "stat": "ac", "add": ac_add}, "source": src, "builder": true})
 		if int(eq.get("saves", 0)) != 0:
 			c.extra_modifiers.append({"effect": {"type": "modify", "stat": "saving_throw_flat", "add": int(eq["saves"])}, "source": src, "builder": true})
-		for adv: Dictionary in eq.get("advantage", []):
+		for adv: Dictionary in eq.get("advantage", []) + eq.get("modifiers", []):
 			c.extra_modifiers.append({"effect": adv.duplicate(true), "source": src, "builder": true})
 		c.caps.append_array(eq.get("caps", []))
 
