@@ -6029,6 +6029,3408 @@
       },
       "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 무기 명중·피해 +1.",
       "source": "original"
+    },
+    {
+      "id": "spell_scroll_acid_arrow",
+      "name": {
+        "ko": "주문 두루마리: 산성 화살",
+        "en": "Spell Scroll: Acid Arrow"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "acid_arrow",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_aid",
+      "name": {
+        "ko": "주문 두루마리: 원조",
+        "en": "Spell Scroll: Aid"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "aid",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_animate_dead",
+      "name": {
+        "ko": "주문 두루마리: 시체 조종",
+        "en": "Spell Scroll: Animate Dead"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "animate_dead",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_arcane_lock",
+      "name": {
+        "ko": "주문 두루마리: 비전 자물쇠",
+        "en": "Spell Scroll: Arcane Lock"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "arcane_lock",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_augury",
+      "name": {
+        "ko": "주문 두루마리: 점복",
+        "en": "Spell Scroll: Augury"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "augury",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_bane",
+      "name": {
+        "ko": "주문 두루마리: 액운",
+        "en": "Spell Scroll: Bane"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "bane",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_beacon_of_hope",
+      "name": {
+        "ko": "주문 두루마리: 희망의 봉화",
+        "en": "Spell Scroll: Beacon of Hope"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "beacon_of_hope",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_bestow_curse",
+      "name": {
+        "ko": "주문 두루마리: 저주 부여",
+        "en": "Spell Scroll: Bestow Curse"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "bestow_curse",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_bless",
+      "name": {
+        "ko": "주문 두루마리: 축복",
+        "en": "Spell Scroll: Bless"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "bless",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_blindness_deafness",
+      "name": {
+        "ko": "주문 두루마리: 실명/난청",
+        "en": "Spell Scroll: Blindness/Deafness"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "blindness_deafness",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_blink",
+      "name": {
+        "ko": "주문 두루마리: 점멸",
+        "en": "Spell Scroll: Blink"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "blink",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_blur",
+      "name": {
+        "ko": "주문 두루마리: 흐릿함",
+        "en": "Spell Scroll: Blur"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "blur",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_burning_hands",
+      "name": {
+        "ko": "주문 두루마리: 불타는 손",
+        "en": "Spell Scroll: Burning Hands"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "burning_hands",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_calm_emotions",
+      "name": {
+        "ko": "주문 두루마리: 감정 진정",
+        "en": "Spell Scroll: Calm Emotions"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "calm_emotions",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_charm_person",
+      "name": {
+        "ko": "주문 두루마리: 인간형 매혹",
+        "en": "Spell Scroll: Charm Person"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "charm_person",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_chromatic_orb",
+      "name": {
+        "ko": "주문 두루마리: 오색 구체",
+        "en": "Spell Scroll: Chromatic Orb"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "chromatic_orb",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_color_spray",
+      "name": {
+        "ko": "주문 두루마리: 색채 분사",
+        "en": "Spell Scroll: Color Spray"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "color_spray",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_command",
+      "name": {
+        "ko": "주문 두루마리: 명령",
+        "en": "Spell Scroll: Command"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "command",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_comprehend_languages",
+      "name": {
+        "ko": "주문 두루마리: 언어 이해",
+        "en": "Spell Scroll: Comprehend Languages"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "comprehend_languages",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_continual_flame",
+      "name": {
+        "ko": "주문 두루마리: 영속의 불꽃",
+        "en": "Spell Scroll: Continual Flame"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "continual_flame",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_counterspell",
+      "name": {
+        "ko": "주문 두루마리: 주문 방해",
+        "en": "Spell Scroll: Counterspell"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "counterspell",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_create_food_and_water",
+      "name": {
+        "ko": "주문 두루마리: 음식과 물 창조",
+        "en": "Spell Scroll: Create Food and Water"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "create_food_and_water",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_create_or_destroy_water",
+      "name": {
+        "ko": "주문 두루마리: 물 창조/파괴",
+        "en": "Spell Scroll: Create or Destroy Water"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "create_or_destroy_water",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_darkness",
+      "name": {
+        "ko": "주문 두루마리: 암흑",
+        "en": "Spell Scroll: Darkness"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "darkness",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_darkvision",
+      "name": {
+        "ko": "주문 두루마리: 암시야",
+        "en": "Spell Scroll: Darkvision"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "darkvision",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_daylight",
+      "name": {
+        "ko": "주문 두루마리: 햇빛",
+        "en": "Spell Scroll: Daylight"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "daylight",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_detect_evil_and_good",
+      "name": {
+        "ko": "주문 두루마리: 선악 감지",
+        "en": "Spell Scroll: Detect Evil and Good"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "detect_evil_and_good",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_detect_magic",
+      "name": {
+        "ko": "주문 두루마리: 마법 감지",
+        "en": "Spell Scroll: Detect Magic"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "detect_magic",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_detect_poison_and_disease",
+      "name": {
+        "ko": "주문 두루마리: 독과 질병 감지",
+        "en": "Spell Scroll: Detect Poison and Disease"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "detect_poison_and_disease",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_detect_thoughts",
+      "name": {
+        "ko": "주문 두루마리: 생각 감지",
+        "en": "Spell Scroll: Detect Thoughts"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "detect_thoughts",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_disguise_self",
+      "name": {
+        "ko": "주문 두루마리: 변장",
+        "en": "Spell Scroll: Disguise Self"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "disguise_self",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_dispel_magic",
+      "name": {
+        "ko": "주문 두루마리: 마법 해제",
+        "en": "Spell Scroll: Dispel Magic"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "dispel_magic",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_dragon_s_breath",
+      "name": {
+        "ko": "주문 두루마리: 용의 숨결",
+        "en": "Spell Scroll: Dragon's Breath"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "dragon_s_breath",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_enhance_ability",
+      "name": {
+        "ko": "주문 두루마리: 능력 강화",
+        "en": "Spell Scroll: Enhance Ability"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "enhance_ability",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_enlarge_reduce",
+      "name": {
+        "ko": "주문 두루마리: 확대/축소",
+        "en": "Spell Scroll: Enlarge/Reduce"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "enlarge_reduce",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_expeditious_retreat",
+      "name": {
+        "ko": "주문 두루마리: 신속한 후퇴",
+        "en": "Spell Scroll: Expeditious Retreat"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "expeditious_retreat",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_faerie_fire",
+      "name": {
+        "ko": "주문 두루마리: 요정불",
+        "en": "Spell Scroll: Faerie Fire"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "faerie_fire",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_false_life",
+      "name": {
+        "ko": "주문 두루마리: 거짓 생명",
+        "en": "Spell Scroll: False Life"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "false_life",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_fear",
+      "name": {
+        "ko": "주문 두루마리: 공포",
+        "en": "Spell Scroll: Fear"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "fear",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_feather_fall",
+      "name": {
+        "ko": "주문 두루마리: 깃털 낙하",
+        "en": "Spell Scroll: Feather Fall"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "feather_fall",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_find_familiar",
+      "name": {
+        "ko": "주문 두루마리: 사역마 찾기",
+        "en": "Spell Scroll: Find Familiar"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "find_familiar",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_find_traps",
+      "name": {
+        "ko": "주문 두루마리: 함정 찾기",
+        "en": "Spell Scroll: Find Traps"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "find_traps",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_fireball",
+      "name": {
+        "ko": "주문 두루마리: 화염구",
+        "en": "Spell Scroll: Fireball"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "fireball",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_flaming_sphere",
+      "name": {
+        "ko": "주문 두루마리: 불꽃 구체",
+        "en": "Spell Scroll: Flaming Sphere"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "flaming_sphere",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_fly",
+      "name": {
+        "ko": "주문 두루마리: 비행",
+        "en": "Spell Scroll: Fly"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "fly",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_fog_cloud",
+      "name": {
+        "ko": "주문 두루마리: 안개 구름",
+        "en": "Spell Scroll: Fog Cloud"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "fog_cloud",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_glyph_of_warding",
+      "name": {
+        "ko": "주문 두루마리: 수호 문양",
+        "en": "Spell Scroll: Glyph of Warding"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "glyph_of_warding",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_grease",
+      "name": {
+        "ko": "주문 두루마리: 기름칠",
+        "en": "Spell Scroll: Grease"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "grease",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_guiding_bolt",
+      "name": {
+        "ko": "주문 두루마리: 인도의 화살",
+        "en": "Spell Scroll: Guiding Bolt"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "guiding_bolt",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_gust_of_wind",
+      "name": {
+        "ko": "주문 두루마리: 돌풍",
+        "en": "Spell Scroll: Gust of Wind"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "gust_of_wind",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_haste",
+      "name": {
+        "ko": "주문 두루마리: 가속",
+        "en": "Spell Scroll: Haste"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "haste",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_healing_word",
+      "name": {
+        "ko": "주문 두루마리: 치유의 말",
+        "en": "Spell Scroll: Healing Word"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "healing_word",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_hellish_rebuke",
+      "name": {
+        "ko": "주문 두루마리: 지옥의 질책",
+        "en": "Spell Scroll: Hellish Rebuke"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "hellish_rebuke",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_hideous_laughter",
+      "name": {
+        "ko": "주문 두루마리: 끔찍한 웃음",
+        "en": "Spell Scroll: Hideous Laughter"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "hideous_laughter",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_hold_person",
+      "name": {
+        "ko": "주문 두루마리: 인간형 속박",
+        "en": "Spell Scroll: Hold Person"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "hold_person",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_hypnotic_pattern",
+      "name": {
+        "ko": "주문 두루마리: 최면 무늬",
+        "en": "Spell Scroll: Hypnotic Pattern"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "hypnotic_pattern",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_ice_knife",
+      "name": {
+        "ko": "주문 두루마리: 얼음 단검",
+        "en": "Spell Scroll: Ice Knife"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "ice_knife",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_inflict_wounds",
+      "name": {
+        "ko": "주문 두루마리: 상처 입히기",
+        "en": "Spell Scroll: Inflict Wounds"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "inflict_wounds",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_invisibility",
+      "name": {
+        "ko": "주문 두루마리: 투명화",
+        "en": "Spell Scroll: Invisibility"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "invisibility",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_jump",
+      "name": {
+        "ko": "주문 두루마리: 도약",
+        "en": "Spell Scroll: Jump"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "jump",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_knock",
+      "name": {
+        "ko": "주문 두루마리: 개방",
+        "en": "Spell Scroll: Knock"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "knock",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_lesser_restoration",
+      "name": {
+        "ko": "주문 두루마리: 하급 회복",
+        "en": "Spell Scroll: Lesser Restoration"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "lesser_restoration",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_levitate",
+      "name": {
+        "ko": "주문 두루마리: 공중 부양",
+        "en": "Spell Scroll: Levitate"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "levitate",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_lightning_bolt",
+      "name": {
+        "ko": "주문 두루마리: 번개 화살",
+        "en": "Spell Scroll: Lightning Bolt"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "lightning_bolt",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_locate_object",
+      "name": {
+        "ko": "주문 두루마리: 물체 찾기",
+        "en": "Spell Scroll: Locate Object"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "locate_object",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_longstrider",
+      "name": {
+        "ko": "주문 두루마리: 보폭 늘리기",
+        "en": "Spell Scroll: Longstrider"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "longstrider",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_mage_armor",
+      "name": {
+        "ko": "주문 두루마리: 마법사 갑옷",
+        "en": "Spell Scroll: Mage Armor"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "mage_armor",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_magic_weapon",
+      "name": {
+        "ko": "주문 두루마리: 마법 무기",
+        "en": "Spell Scroll: Magic Weapon"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "magic_weapon",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_major_image",
+      "name": {
+        "ko": "주문 두루마리: 상급 환영",
+        "en": "Spell Scroll: Major Image"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "major_image",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_mass_healing_word",
+      "name": {
+        "ko": "주문 두루마리: 집단 치유의 말",
+        "en": "Spell Scroll: Mass Healing Word"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "mass_healing_word",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_mind_spike",
+      "name": {
+        "ko": "주문 두루마리: 정신 가시",
+        "en": "Spell Scroll: Mind Spike"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "mind_spike",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_mirror_image",
+      "name": {
+        "ko": "주문 두루마리: 거울 분신",
+        "en": "Spell Scroll: Mirror Image"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "mirror_image",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_misty_step",
+      "name": {
+        "ko": "주문 두루마리: 안개 걸음",
+        "en": "Spell Scroll: Misty Step"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "misty_step",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_pass_without_trace",
+      "name": {
+        "ko": "주문 두루마리: 흔적 없는 이동",
+        "en": "Spell Scroll: Pass without Trace"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "pass_without_trace",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_prayer_of_healing",
+      "name": {
+        "ko": "주문 두루마리: 치유의 기도",
+        "en": "Spell Scroll: Prayer of Healing"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "prayer_of_healing",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_protection_from_energy",
+      "name": {
+        "ko": "주문 두루마리: 에너지 보호",
+        "en": "Spell Scroll: Protection from Energy"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "protection_from_energy",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_protection_from_evil_and_good",
+      "name": {
+        "ko": "주문 두루마리: 선악 보호",
+        "en": "Spell Scroll: Protection from Evil and Good"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "protection_from_evil_and_good",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_protection_from_poison",
+      "name": {
+        "ko": "주문 두루마리: 독 보호",
+        "en": "Spell Scroll: Protection from Poison"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "protection_from_poison",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_ray_of_enfeeblement",
+      "name": {
+        "ko": "주문 두루마리: 쇠약 광선",
+        "en": "Spell Scroll: Ray of Enfeeblement"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "ray_of_enfeeblement",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_ray_of_sickness",
+      "name": {
+        "ko": "주문 두루마리: 질병 광선",
+        "en": "Spell Scroll: Ray of Sickness"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "ray_of_sickness",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_remove_curse",
+      "name": {
+        "ko": "주문 두루마리: 저주 해제",
+        "en": "Spell Scroll: Remove Curse"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "remove_curse",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_revivify",
+      "name": {
+        "ko": "주문 두루마리: 소생",
+        "en": "Spell Scroll: Revivify"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "revivify",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_sanctuary",
+      "name": {
+        "ko": "주문 두루마리: 성역",
+        "en": "Spell Scroll: Sanctuary"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "sanctuary",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_scorching_ray",
+      "name": {
+        "ko": "주문 두루마리: 작열 광선",
+        "en": "Spell Scroll: Scorching Ray"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "scorching_ray",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_see_invisibility",
+      "name": {
+        "ko": "주문 두루마리: 투명체 감지",
+        "en": "Spell Scroll: See Invisibility"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "see_invisibility",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_shatter",
+      "name": {
+        "ko": "주문 두루마리: 산산조각",
+        "en": "Spell Scroll: Shatter"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "shatter",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_shield",
+      "name": {
+        "ko": "주문 두루마리: 방패",
+        "en": "Spell Scroll: Shield"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "shield",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_shield_of_faith",
+      "name": {
+        "ko": "주문 두루마리: 신앙의 방패",
+        "en": "Spell Scroll: Shield of Faith"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "shield_of_faith",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_silence",
+      "name": {
+        "ko": "주문 두루마리: 침묵",
+        "en": "Spell Scroll: Silence"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "silence",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_silent_image",
+      "name": {
+        "ko": "주문 두루마리: 소리 없는 환영",
+        "en": "Spell Scroll: Silent Image"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "silent_image",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_sleep",
+      "name": {
+        "ko": "주문 두루마리: 수면",
+        "en": "Spell Scroll: Sleep"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "sleep",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_sleet_storm",
+      "name": {
+        "ko": "주문 두루마리: 진눈깨비 폭풍",
+        "en": "Spell Scroll: Sleet Storm"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "sleet_storm",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_slow",
+      "name": {
+        "ko": "주문 두루마리: 감속",
+        "en": "Spell Scroll: Slow"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "slow",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_speak_with_animals",
+      "name": {
+        "ko": "주문 두루마리: 동물과 대화",
+        "en": "Spell Scroll: Speak with Animals"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "speak_with_animals",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_speak_with_dead",
+      "name": {
+        "ko": "주문 두루마리: 망자와 대화",
+        "en": "Spell Scroll: Speak with Dead"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "speak_with_dead",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_spider_climb",
+      "name": {
+        "ko": "주문 두루마리: 거미 등반",
+        "en": "Spell Scroll: Spider Climb"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "spider_climb",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_spirit_guardians",
+      "name": {
+        "ko": "주문 두루마리: 영체 수호자",
+        "en": "Spell Scroll: Spirit Guardians"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "spirit_guardians",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_spiritual_weapon",
+      "name": {
+        "ko": "주문 두루마리: 영체 무기",
+        "en": "Spell Scroll: Spiritual Weapon"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "spiritual_weapon",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_stinking_cloud",
+      "name": {
+        "ko": "주문 두루마리: 악취 구름",
+        "en": "Spell Scroll: Stinking Cloud"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "stinking_cloud",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_suggestion",
+      "name": {
+        "ko": "주문 두루마리: 암시",
+        "en": "Spell Scroll: Suggestion"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "suggestion",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_thunderwave",
+      "name": {
+        "ko": "주문 두루마리: 천둥파",
+        "en": "Spell Scroll: Thunderwave"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "thunderwave",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_tiny_hut",
+      "name": {
+        "ko": "주문 두루마리: 작은 오두막",
+        "en": "Spell Scroll: Tiny Hut"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "tiny_hut",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_tongues",
+      "name": {
+        "ko": "주문 두루마리: 방언",
+        "en": "Spell Scroll: Tongues"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "tongues",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_vampiric_touch",
+      "name": {
+        "ko": "주문 두루마리: 흡혈의 손길",
+        "en": "Spell Scroll: Vampiric Touch"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "vampiric_touch",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_warding_bond",
+      "name": {
+        "ko": "주문 두루마리: 수호의 결속",
+        "en": "Spell Scroll: Warding Bond"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "warding_bond",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_water_breathing",
+      "name": {
+        "ko": "주문 두루마리: 수중 호흡",
+        "en": "Spell Scroll: Water Breathing"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "water_breathing",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_water_walk",
+      "name": {
+        "ko": "주문 두루마리: 수면 보행",
+        "en": "Spell Scroll: Water Walk"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "water_walk",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_web",
+      "name": {
+        "ko": "주문 두루마리: 거미줄",
+        "en": "Spell Scroll: Web"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "web",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_zone_of_truth",
+      "name": {
+        "ko": "주문 두루마리: 진실의 지대",
+        "en": "Spell Scroll: Zone of Truth"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "zone_of_truth",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_hunters_mark",
+      "name": {
+        "ko": "주문 두루마리: 사냥꾼의 표식",
+        "en": "Spell Scroll: Hunter's Mark"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "hunters_mark",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_ensnaring_strike",
+      "name": {
+        "ko": "주문 두루마리: 얽어매는 일격",
+        "en": "Spell Scroll: Ensnaring Strike"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "ensnaring_strike",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_entangle",
+      "name": {
+        "ko": "주문 두루마리: 휘감기",
+        "en": "Spell Scroll: Entangle"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "entangle",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_goodberry",
+      "name": {
+        "ko": "주문 두루마리: 좋은열매",
+        "en": "Spell Scroll: Goodberry"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "goodberry",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_barkskin",
+      "name": {
+        "ko": "주문 두루마리: 나무껍질 피부",
+        "en": "Spell Scroll: Barkskin"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "barkskin",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_spike_growth",
+      "name": {
+        "ko": "주문 두루마리: 가시 성장",
+        "en": "Spell Scroll: Spike Growth"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "spike_growth",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_divine_smite",
+      "name": {
+        "ko": "주문 두루마리: 신성한 강타",
+        "en": "Spell Scroll: Divine Smite"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "divine_smite",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_searing_smite",
+      "name": {
+        "ko": "주문 두루마리: 타오르는 강타",
+        "en": "Spell Scroll: Searing Smite"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "searing_smite",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_shining_smite",
+      "name": {
+        "ko": "주문 두루마리: 빛나는 강타",
+        "en": "Spell Scroll: Shining Smite"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "shining_smite",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_divine_favor",
+      "name": {
+        "ko": "주문 두루마리: 신의 은총",
+        "en": "Spell Scroll: Divine Favor"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "divine_favor",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_heroism",
+      "name": {
+        "ko": "주문 두루마리: 영웅심",
+        "en": "Spell Scroll: Heroism"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "heroism",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_dissonant_whispers",
+      "name": {
+        "ko": "주문 두루마리: 불협화음의 속삭임",
+        "en": "Spell Scroll: Dissonant Whispers"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "dissonant_whispers",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_hex",
+      "name": {
+        "ko": "주문 두루마리: 저주",
+        "en": "Spell Scroll: Hex"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "hex",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_find_steed",
+      "name": {
+        "ko": "주문 두루마리: 탈것 찾기",
+        "en": "Spell Scroll: Find Steed"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "find_steed",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_aura_of_life",
+      "name": {
+        "ko": "주문 두루마리: 생명의 오라",
+        "en": "Spell Scroll: Aura of Life"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "aura_of_life",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_banishment",
+      "name": {
+        "ko": "주문 두루마리: 추방",
+        "en": "Spell Scroll: Banishment"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "banishment",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_black_tentacles",
+      "name": {
+        "ko": "주문 두루마리: 검은 촉수",
+        "en": "Spell Scroll: Black Tentacles"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "black_tentacles",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_blight",
+      "name": {
+        "ko": "주문 두루마리: 고사",
+        "en": "Spell Scroll: Blight"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "blight",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_charm_monster",
+      "name": {
+        "ko": "주문 두루마리: 괴물 매혹",
+        "en": "Spell Scroll: Charm Monster"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "charm_monster",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_death_ward",
+      "name": {
+        "ko": "주문 두루마리: 죽음 방비",
+        "en": "Spell Scroll: Death Ward"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "death_ward",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_dimension_door",
+      "name": {
+        "ko": "주문 두루마리: 차원 문",
+        "en": "Spell Scroll: Dimension Door"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "dimension_door",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_fire_shield",
+      "name": {
+        "ko": "주문 두루마리: 화염 방패",
+        "en": "Spell Scroll: Fire Shield"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "fire_shield",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_freedom_of_movement",
+      "name": {
+        "ko": "주문 두루마리: 이동의 자유",
+        "en": "Spell Scroll: Freedom of Movement"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "freedom_of_movement",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_greater_invisibility",
+      "name": {
+        "ko": "주문 두루마리: 상급 투명화",
+        "en": "Spell Scroll: Greater Invisibility"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "greater_invisibility",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_ice_storm",
+      "name": {
+        "ko": "주문 두루마리: 얼음 폭풍",
+        "en": "Spell Scroll: Ice Storm"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "ice_storm",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_phantasmal_killer",
+      "name": {
+        "ko": "주문 두루마리: 환영 살해자",
+        "en": "Spell Scroll: Phantasmal Killer"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "phantasmal_killer",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_stoneskin",
+      "name": {
+        "ko": "주문 두루마리: 돌피부",
+        "en": "Spell Scroll: Stoneskin"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "stoneskin",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_vitriolic_sphere",
+      "name": {
+        "ko": "주문 두루마리: 산성 구체",
+        "en": "Spell Scroll: Vitriolic Sphere"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "vitriolic_sphere",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_wall_of_fire",
+      "name": {
+        "ko": "주문 두루마리: 화염 벽",
+        "en": "Spell Scroll: Wall of Fire"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "wall_of_fire",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_conjure_woodland_beings",
+      "name": {
+        "ko": "주문 두루마리: 숲 정령 소환",
+        "en": "Spell Scroll: Conjure Woodland Beings"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "conjure_woodland_beings",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_cloudkill",
+      "name": {
+        "ko": "주문 두루마리: 죽음의 구름",
+        "en": "Spell Scroll: Cloudkill"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "cloudkill",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_cone_of_cold",
+      "name": {
+        "ko": "주문 두루마리: 냉기 원뿔",
+        "en": "Spell Scroll: Cone of Cold"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "cone_of_cold",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_contagion",
+      "name": {
+        "ko": "주문 두루마리: 전염병",
+        "en": "Spell Scroll: Contagion"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "contagion",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_dispel_evil_and_good",
+      "name": {
+        "ko": "주문 두루마리: 선악 퇴산",
+        "en": "Spell Scroll: Dispel Evil and Good"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "dispel_evil_and_good",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_flame_strike",
+      "name": {
+        "ko": "주문 두루마리: 화염 일격",
+        "en": "Spell Scroll: Flame Strike"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "flame_strike",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_greater_restoration",
+      "name": {
+        "ko": "주문 두루마리: 상급 회복",
+        "en": "Spell Scroll: Greater Restoration"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "greater_restoration",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_hold_monster",
+      "name": {
+        "ko": "주문 두루마리: 괴물 속박",
+        "en": "Spell Scroll: Hold Monster"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "hold_monster",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_insect_plague",
+      "name": {
+        "ko": "주문 두루마리: 곤충 떼",
+        "en": "Spell Scroll: Insect Plague"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "insect_plague",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_mass_cure_wounds",
+      "name": {
+        "ko": "주문 두루마리: 집단 상처 치료",
+        "en": "Spell Scroll: Mass Cure Wounds"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "mass_cure_wounds",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_raise_dead",
+      "name": {
+        "ko": "주문 두루마리: 죽은 자 되살리기",
+        "en": "Spell Scroll: Raise Dead"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "raise_dead",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_chain_lightning",
+      "name": {
+        "ko": "주문 두루마리: 연쇄 번개",
+        "en": "Spell Scroll: Chain Lightning"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "chain_lightning",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_circle_of_death",
+      "name": {
+        "ko": "주문 두루마리: 죽음의 원",
+        "en": "Spell Scroll: Circle of Death"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "circle_of_death",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_disintegrate",
+      "name": {
+        "ko": "주문 두루마리: 분해",
+        "en": "Spell Scroll: Disintegrate"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "disintegrate",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_flesh_to_stone",
+      "name": {
+        "ko": "주문 두루마리: 석화",
+        "en": "Spell Scroll: Flesh to Stone"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "flesh_to_stone",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_freezing_sphere",
+      "name": {
+        "ko": "주문 두루마리: 얼어붙는 구체",
+        "en": "Spell Scroll: Freezing Sphere"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "freezing_sphere",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_harm",
+      "name": {
+        "ko": "주문 두루마리: 해악",
+        "en": "Spell Scroll: Harm"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "harm",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_heal",
+      "name": {
+        "ko": "주문 두루마리: 치유",
+        "en": "Spell Scroll: Heal"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "heal",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_heroes_feast",
+      "name": {
+        "ko": "주문 두루마리: 영웅들의 만찬",
+        "en": "Spell Scroll: Heroes' Feast"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "heroes_feast",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_irresistible_dance",
+      "name": {
+        "ko": "주문 두루마리: 참을 수 없는 춤",
+        "en": "Spell Scroll: Irresistible Dance"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "irresistible_dance",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_sunbeam",
+      "name": {
+        "ko": "주문 두루마리: 햇살 광선",
+        "en": "Spell Scroll: Sunbeam"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "sunbeam",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_rime_mantle",
+      "name": {
+        "ko": "주문 두루마리: 서리 갑주",
+        "en": "Spell Scroll: Rime Mantle"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "rime_mantle",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_umbral_grasp",
+      "name": {
+        "ko": "주문 두루마리: 그늘의 손아귀",
+        "en": "Spell Scroll: Umbral Grasp"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "umbral_grasp",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_binding_challenge",
+      "name": {
+        "ko": "주문 두루마리: 결투 강요",
+        "en": "Spell Scroll: Binding Challenge"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "binding_challenge",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_thorn_volley",
+      "name": {
+        "ko": "주문 두루마리: 가시 세례",
+        "en": "Spell Scroll: Thorn Volley"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "thorn_volley",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_thunderclap_strike",
+      "name": {
+        "ko": "주문 두루마리: 천둥 일격",
+        "en": "Spell Scroll: Thunderclap Strike"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "thunderclap_strike",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_arc_tether",
+      "name": {
+        "ko": "주문 두루마리: 번개 사슬",
+        "en": "Spell Scroll: Arc Tether"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "arc_tether",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_wrath_strike",
+      "name": {
+        "ko": "주문 두루마리: 분노 일격",
+        "en": "Spell Scroll: Wrath Strike"
+      },
+      "category": "scroll",
+      "rarity": "common",
+      "weight_kg": 0.0,
+      "price_gp": 50,
+      "material": "cloth",
+      "spell": "wrath_strike",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_radiant_brand",
+      "name": {
+        "ko": "주문 두루마리: 광휘 낙인",
+        "en": "Spell Scroll: Radiant Brand"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "radiant_brand",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_whirling_blades",
+      "name": {
+        "ko": "주문 두루마리: 칼날 회오리",
+        "en": "Spell Scroll: Whirling Blades"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "whirling_blades",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_maddening_crown",
+      "name": {
+        "ko": "주문 두루마리: 광기의 관",
+        "en": "Spell Scroll: Maddening Crown"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "maddening_crown",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_enthrall",
+      "name": {
+        "ko": "주문 두루마리: 매료",
+        "en": "Spell Scroll: Enthrall"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "enthrall",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_flame_blade",
+      "name": {
+        "ko": "주문 두루마리: 불꽃 칼날",
+        "en": "Spell Scroll: Flame Blade"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "flame_blade",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_heat_metal",
+      "name": {
+        "ko": "주문 두루마리: 금속 달구기",
+        "en": "Spell Scroll: Heat Metal"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "heat_metal",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_moonbeam",
+      "name": {
+        "ko": "주문 두루마리: 달빛",
+        "en": "Spell Scroll: Moonbeam"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "moonbeam",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_phantasmal_force",
+      "name": {
+        "ko": "주문 두루마리: 환영력",
+        "en": "Spell Scroll: Phantasmal Force"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "phantasmal_force",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_gloom_blade",
+      "name": {
+        "ko": "주문 두루마리: 그늘 칼날",
+        "en": "Spell Scroll: Gloom Blade"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 80,
+      "material": "cloth",
+      "spell": "gloom_blade",
+      "save_dc": 13,
+      "attack_bonus": 5,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_glare_strike",
+      "name": {
+        "ko": "주문 두루마리: 섬광 일격",
+        "en": "Spell Scroll: Glare Strike"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "glare_strike",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_call_lightning",
+      "name": {
+        "ko": "주문 두루마리: 번개 부르기",
+        "en": "Spell Scroll: Call Lightning"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "call_lightning",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_steel_barrage",
+      "name": {
+        "ko": "주문 두루마리: 강철 세례",
+        "en": "Spell Scroll: Steel Barrage"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "steel_barrage",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_zealots_mantle",
+      "name": {
+        "ko": "주문 두루마리: 열성의 망토",
+        "en": "Spell Scroll: Zealot's Mantle"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "zealots_mantle",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_elemental_edge",
+      "name": {
+        "ko": "주문 두루마리: 원소 무기화",
+        "en": "Spell Scroll: Elemental Edge"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "elemental_edge",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_deathly_repose",
+      "name": {
+        "ko": "주문 두루마리: 죽은 듯한 잠",
+        "en": "Spell Scroll: Deathly Repose"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "deathly_repose",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_void_hunger",
+      "name": {
+        "ko": "주문 두루마리: 허공의 굶주림",
+        "en": "Spell Scroll: Void Hunger"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "void_hunger",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_storm_arrow",
+      "name": {
+        "ko": "주문 두루마리: 폭풍 화살",
+        "en": "Spell Scroll: Storm Arrow"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "storm_arrow",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_plant_growth",
+      "name": {
+        "ko": "주문 두루마리: 식물 성장",
+        "en": "Spell Scroll: Plant Growth"
+      },
+      "category": "scroll",
+      "rarity": "uncommon",
+      "weight_kg": 0.0,
+      "price_gp": 140,
+      "material": "cloth",
+      "spell": "plant_growth",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "SRD 5.2.1",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_strangling_vine",
+      "name": {
+        "ko": "주문 두루마리: 휘감는 덩굴",
+        "en": "Spell Scroll: Strangling Vine"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "strangling_vine",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_mind_jolt_strike",
+      "name": {
+        "ko": "주문 두루마리: 정신 충격 일격",
+        "en": "Spell Scroll: Mind-Jolt Strike"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 200,
+      "material": "cloth",
+      "spell": "mind_jolt_strike",
+      "save_dc": 15,
+      "attack_bonus": 7,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_exile_strike",
+      "name": {
+        "ko": "주문 두루마리: 추방 일격",
+        "en": "Spell Scroll: Exile Strike"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "exile_strike",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_sundering_wave",
+      "name": {
+        "ko": "주문 두루마리: 분쇄의 파동",
+        "en": "Spell Scroll: Sundering Wave"
+      },
+      "category": "scroll",
+      "rarity": "rare",
+      "weight_kg": 0.0,
+      "price_gp": 290,
+      "material": "cloth",
+      "spell": "sundering_wave",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
+    },
+    {
+      "id": "spell_scroll_twin_gate",
+      "name": {
+        "ko": "주문 두루마리: 쌍둥이 관문",
+        "en": "Spell Scroll: Twin Gate"
+      },
+      "category": "scroll",
+      "rarity": "very_rare",
+      "weight_kg": 0.0,
+      "price_gp": 400,
+      "material": "cloth",
+      "spell": "twin_gate",
+      "save_dc": 17,
+      "attack_bonus": 9,
+      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
+      "source": "original",
+      "icon": "knight_oath_scroll"
     }
   ]
 }

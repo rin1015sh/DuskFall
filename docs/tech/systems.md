@@ -19,3 +19,8 @@
 - 세계 플래그·퀘스트(2026-12-05): 맵 flag_effects(mark·unlock)·퀘스트 일지 data/content/quests.json → scripts/rules/quests.gd(apply_flags는 대화 set_flag·맵 진입·불러오기 뒤), 일지 창 scenes/ui/journal_window.gd(J), 미니맵 금빛 표시.
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
 
+- 소모품(2026-12-07, BG3 아이템 2단계): 아이템 행동(마시기·먹이기·물약 던지기·특수 화살·바르기)은 actions.gd가 키 "<동사>:<아이템>"만 넘기고 scripts/rules/consumables.gd(item_keys·execute)가 처리.
+  마시기 효과 consumables.apply — heal·temp_hp·apply_condition·remove_condition·modify·advantage·grant_action(extra_modifiers, source "item:<id>"), 아이템 duration {turns}/"until_long_rest", exclusive "elixir"(하나만 — clear_group).
+  영약용 수정치: modify ability_min(Creature.ability_mod 하한)·crit_range(resolver.crit_threshold_for)·initiative(turn_manager.roll_initiative)·speed_tiles add "base_speed"(가속). 던진 물약도 item을 넘겨 상태·수정치(Physics.throw_potion).
+  술(음식 + effects drunk)은 자기만 마신다(feedable은 물약만). 특수 화살 scripts/rules/ammo.gd — 원거리 세트 주무기가 탄약 속성일 때, Combat.attack 앞뒤로 메타 arrow_hit(resolver._hit_riders가 추가 피해로 읽음),
+  use.arrow{hit, slaying, area, splash}. 코팅 use.coat{condition, turns} → 보너스 행동, 상태 묶음 coating(하나만), 상태 정의 on_weapon_hit 훅 + save_dc. 투척병은 기존 use.throw(Combat.throw_gear). tests/test_consumables.gd.

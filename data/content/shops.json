@@ -71,6 +71,42 @@
         {
           "item": "ball_bearings",
           "count": 1
+        },
+        {
+          "item": "antidote",
+          "count": 2
+        },
+        {
+          "item": "elixir_of_fire_resistance",
+          "count": 1
+        },
+        {
+          "item": "elixir_of_hill_giant_strength",
+          "count": 1
+        },
+        {
+          "item": "arrow_of_fire",
+          "count": 5
+        },
+        {
+          "item": "arrow_of_ice",
+          "count": 5
+        },
+        {
+          "item": "basic_poison",
+          "count": 2
+        },
+        {
+          "item": "smokepowder_bomb",
+          "count": 1
+        },
+        {
+          "item": "spell_scroll_shield",
+          "count": 1
+        },
+        {
+          "item": "spell_scroll_bless",
+          "count": 1
         }
       ]
     }
