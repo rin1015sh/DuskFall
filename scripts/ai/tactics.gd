@@ -249,6 +249,7 @@ static func _high_ground(world: Dictionary, c: Node) -> bool:
 	var best := Vector2i(-1, -1)
 	var best_h := here + 1
 	var o: Vector2i = grid.cell_of(c)
+	var costs = null  # 이동력 안에 닿는 칸(처음 필요할 때 한 번에 — path_costs)
 	for dy in range(-budget, budget + 1):
 		for dx in range(-budget, budget + 1):
 			var n := o + Vector2i(dx, dy)
@@ -263,8 +264,9 @@ static func _high_ground(world: Dictionary, c: Node) -> bool:
 					near_foe = true
 			if near_foe:
 				continue
-			var p: Dictionary = grid.find_path(c, n, budget, allies)
-			if p.is_empty():
+			if costs == null:
+				costs = grid.path_costs(c, allies, {}, budget)["g"]
+			if not costs.has(n):
 				continue
 			best = n
 			best_h = h

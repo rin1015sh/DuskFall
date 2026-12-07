@@ -107,3 +107,23 @@ func test_new_creatures_and_connections_removed() -> void:
 	assert_false(is_instance_valid(extra[0]), "새 생물은 지움")
 	assert_eq(parent.get_child_count(), 0)
 	assert_eq(EventBus.on_damage_taken.get_connections().size(), conns, "리허설 중 연결은 끊김")
+
+
+## 리허설 중 칸이 바뀌어도(벽·재질·구역 — 같이 쓰는 배열, GridWorld._own) 되돌리면 원래대로, 되돌린 뒤 고쳐도 찍어 둔 것은 그대로(렉 줄이기 2026-12-07).
+func test_terrain_change_in_rehearsal_restored() -> void:
+	var s := _setup()
+	var g: Node = s["w"]["grid"]
+	var c := Vector2i(4, 1)
+	var snap := Rehearsal.take(s["w"])
+	g.set_flag(c, "wall")
+	g.set_material(c, "lava")
+	g.add_zone(c, "z_test")
+	assert_true(g.has_flag(c, "wall"))
+	Rehearsal.restore(s["w"], snap)
+	assert_false(g.has_flag(c, "wall"), "벽 플래그가 되돌아감")
+	assert_eq(g.material(c), "stone", "재질이 되돌아감")
+	assert_false(g.zones(c).has("z_test"), "구역이 되돌아감")
+	g.set_flag(c, "difficult")  # 되돌린 뒤 실제로 고친다
+	Rehearsal.restore(s["w"], snap)
+	assert_false(g.has_flag(c, "difficult"), "같은 찍기로 다시 되돌려도 원본 그대로")
+	assert_true(g.can_step(Vector2i(3, 1), c), "걸음 기억도 되돌아감")

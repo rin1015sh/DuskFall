@@ -639,7 +639,7 @@ func _on_down(info: Dictionary) -> void:
 func sync_surfaces() -> void:
 	var g: Node = scene.world["grid"]
 	var want := {}
-	for c in g.all_cells():
+	for c in g.layer_cells():  # 표면 있는 칸만(_refresh마다 불려 큰 맵에서 온 칸을 훑으면 렉)
 		if g.surface_id(c) == "fire":
 			want[c] = true
 	for c: Vector2i in _fire.keys():

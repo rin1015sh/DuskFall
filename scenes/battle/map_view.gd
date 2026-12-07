@@ -282,10 +282,21 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	rim_mat.render_priority = 1
 	_mats["rim"] = rim_mat
 	_init_light()
+	_init_dark_tex()
 	_prof("")
+	# 장식·소품은 화면 밖 받침(_stage — 장면 나무에 없음)에 만들고, 묶을 것은 묶은 뒤 남은 것만 진짜 층으로 옮긴다
+	# (수만 개 판을 장면에 넣었다 빼면 그리기 서버 인스턴스를 만들고 지우느라 로딩이 길다 — 렉 줄이기 2026-12-07)
+	var real_sorted := sorted
+	var stage := Node3D.new()
+	sorted = stage
 	_build_props()
 	_build_bridges()
-	_batch_decor()
+	_batch_decor(real_sorted)
+	for n: Node in stage.get_children():
+		stage.remove_child(n)
+		real_sorted.add_child(n)
+	sorted = real_sorted
+	stage.free()
 	refresh()
 
 
@@ -294,7 +305,9 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 static var batch_decor := true
 
 
-func _batch_decor() -> void:
+func _batch_decor(into: Node3D = null) -> void:
+	if into == null:
+		into = sorted
 	if not batch_decor or art_dots <= 0.0:
 		return
 	var keep := {}
@@ -307,7 +320,7 @@ func _batch_decor() -> void:
 			continue
 		hs.append(n)
 	# 물 반사: 묶은 판은 늘 거울용 짝(발을 바닥에 내린 판)을 함께 둔다 — 거울은 화면에 보이는 물만 그리니 물 없는 곳 짝은 그리지 않는다
-	Kit3D.batch(hs, sorted, 16, [PixelView.MAIN_ONLY_LAYER, PixelView.REFL_LAYER] if reflect_doubles else [])
+	Kit3D.batch(hs, into, 16, [PixelView.MAIN_ONLY_LAYER, PixelView.REFL_LAYER] if reflect_doubles else [])
 	_prof("batch_decor")
 
 
@@ -698,6 +711,7 @@ func _build_surround() -> void:
 	mat.set_shader_parameter("cell_origin", org)
 	mat.set_shader_parameter("blend_dh", 1.0)
 	mat.set_shader_parameter("rock_on", false)
+	mat.set_shader_parameter("dark_on", false)  # 둘레는 맵 칸 어둠 그림 밖
 	mat.set_shader_parameter("dot_px", art_dots)
 	_surround_mat = mat
 	var mb := MeshBuilder.new()
@@ -868,7 +882,18 @@ func _light_color(id: String) -> Color:
 	return Color(1.0, 0.78, 0.48)
 
 
-func _build_lighting() -> void:
+## 빛 지도(빛 단계·기본 빛 info, 광원 빛 glow). 렉 줄이기(2026-12-07): 그림을 들고 있다가 바뀐 곳만 고친다 —
+##   info는 빛 단계가 바뀐 칸(lit)만, glow는 광원마다 기여(반지름 네모 안 화소)를 기억해 두고 옮긴·생긴·없어진 광원의 네모만 다시 더한다.
+##   벽·높이가 바뀌면(시야선이 달라짐 — los_changed) 기억을 버리고 처음부터.
+var _l_key := ""
+var _l_info: Image
+var _l_glow: Image
+var _l_info_tex: ImageTexture
+var _l_glow_tex: ImageTexture
+var _l_srcs := {}  # 광원 열쇠 → {"lo": Vector2i, "size": Vector2i, "px": PackedColorArray}
+
+
+func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	# (빛 단계는 _light_lv 캐시 — refresh가 바뀐 칸만 다시 잰다)
 	var w := SURROUND_W if not _play.size.is_zero_approx() else 2
 	var org := Vector2(-w, -w)
@@ -881,54 +906,63 @@ func _build_lighting() -> void:
 			base = 0.0
 		"dim":
 			base = 0.5
+	var key := "%d,%d,%s" % [iw, ih, base]
+	var fresh := los_changed or key != _l_key or _l_info == null
+	_l_key = key
 	# 빛 단계·광원 뺀 기본 빛: 칸 단위로 통째로 칠한다
-	var info := Image.create(iw, ih, false, Image.FORMAT_RGB8)
-	info.fill(Color(base, 0, base))
-	for c: Vector2i in grid.all_cells():
-		var o := (c - Vector2i(org)) * LIGHT_RES
-		info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), Color(float(_light_lv[_ci(c)]) * 0.5, 0, float(grid.base_light(c)) * 0.5))
+	if fresh:
+		_l_info = Image.create(iw, ih, false, Image.FORMAT_RGB8)
+		_l_info.fill(Color(base, 0, base))
+		for c: Vector2i in grid.all_cells():
+			_info_cell(c, org)
+	else:
+		for c: Vector2i in lit:
+			_info_cell(c, org)
 	# 광원 빛: 광원 반지름 안 화소만, 광원에서 시야선이 닿는 칸만
-	var glow := Image.create(iw, ih, false, Image.FORMAT_RGB8)
-	var acc := PackedColorArray()
-	acc.resize(iw * ih)
-	var touched := {}  # 빛이 닿은 화소(나머지는 검정 그대로)
+	var now := {}
 	for src: Dictionary in grid.light_sources:
 		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) else src.get("cell", Vector2i(-99, -99))
 		if not grid.in_bounds(sc):
 			continue
-		var r := float(int(src.get("bright", 0))) + float(int(src.get("dim", 0))) * 0.7 + 0.5
-		var boost := 1.0 + float(int(src.get("bright", 0))) / maxf(r, 0.5) * 0.3
-		var col := _light_color(String(src.get("id", "")))
-		var cen := Vector2(sc) + Vector2(0.5, 0.5)
-		var seen := {}
-		var lo := ((cen - Vector2(r, r) - org) * LIGHT_RES).floor()
-		var hi := ((cen + Vector2(r, r) - org) * LIGHT_RES).ceil()
-		for py in range(maxi(0, int(lo.y)), mini(ih, int(hi.y))):
-			for px in range(maxi(0, int(lo.x)), mini(iw, int(hi.x))):
-				var pt := org + (Vector2(px, py) + Vector2(0.5, 0.5)) / LIGHT_RES
-				var d := pt.distance_to(cen) / r
-				if d >= 1.0:
-					continue
-				var c := Vector2i(floori(pt.x), floori(pt.y))
-				if grid.in_bounds(c):
-					if not seen.has(c):
-						seen[c] = grid.has_line_of_sight(sc, c, true)
-					if not seen[c]:
-						continue
-				var k := pow(1.0 - d, 1.6) * boost
-				var i := py * iw + px
-				touched[i] = true
-				var g := acc[i]
-				acc[i] = Color(minf(1.0, g.r + col.r * k), minf(1.0, g.g + col.g * k), minf(1.0, g.b + col.b * k))
-	for i: int in touched:
-		if acc[i].r + acc[i].g + acc[i].b > 0.0:
-			glow.set_pixel(i % iw, i / iw, acc[i])
+		var k0 := "%d,%d,%d,%d,%s" % [sc.x, sc.y, int(src.get("bright", 0)), int(src.get("dim", 0)), String(src.get("id", ""))]
+		var k := k0
+		var n := 1
+		while now.has(k):
+			n += 1
+			k = "%s#%d" % [k0, n]
+		now[k] = [src, sc]
+	if fresh:
+		_l_srcs.clear()
+	var dirty: Array[Rect2i] = []
+	for k: String in _l_srcs.keys():
+		if not now.has(k):
+			dirty.append(Rect2i(_l_srcs[k]["lo"], _l_srcs[k]["size"]))
+			_l_srcs.erase(k)
+	for k: String in now:
+		if not _l_srcs.has(k):
+			_l_srcs[k] = _glow_of(now[k][0], now[k][1], org, iw, ih)
+			dirty.append(Rect2i(_l_srcs[k]["lo"], _l_srcs[k]["size"]))
+	if fresh:
+		_l_glow = Image.create(iw, ih, false, Image.FORMAT_RGB8)
+		dirty.clear()
+		if not _l_srcs.is_empty():
+			dirty.append(Rect2i(0, 0, iw, ih))
+	for r: Rect2i in dirty:
+		_glow_rect(r)
+	if fresh or _l_info_tex == null:
+		_l_info_tex = ImageTexture.create_from_image(_l_info)
+		_l_glow_tex = ImageTexture.create_from_image(_l_glow)
+	else:
+		if not lit.is_empty():
+			_l_info_tex.update(_l_info)
+		if not dirty.is_empty():
+			_l_glow_tex.update(_l_glow)
 	# 드리운 그림자: 높이(벽 포함)가 바뀔 때만
 	var hkey := "%d%s" % [_height_rev, str(_ruin)]
 	if hkey != _shadow_key or _shadow_tex == null:
 		_shadow_key = hkey
 		_shadow_tex = ImageTexture.create_from_image(_build_shadows(org, iw, ih))
-	lighting = {"glow": ImageTexture.create_from_image(glow), "info": ImageTexture.create_from_image(info), "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
+	lighting = {"glow": _l_glow_tex, "info": _l_info_tex, "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
 	lighting["patch"] = _patch_strength()
 	lighting["grade"] = _grade_strength()
 	lighting_version += 1
@@ -945,6 +979,73 @@ func _build_lighting() -> void:
 
 var _shadow_key := ""
 var _shadow_tex: Texture2D
+
+
+func _info_cell(c: Vector2i, org: Vector2) -> void:
+	var o := (c - Vector2i(org)) * LIGHT_RES
+	_l_info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), Color(float(_light_lv[_ci(c)]) * 0.5, 0, float(grid.base_light(c)) * 0.5))
+
+
+## 광원 하나의 빛(반지름 네모 안 화소마다 더할 색, 시야선이 닿는 칸만)
+func _glow_of(src: Dictionary, sc: Vector2i, org: Vector2, iw: int, ih: int) -> Dictionary:
+	var r := float(int(src.get("bright", 0))) + float(int(src.get("dim", 0))) * 0.7 + 0.5
+	var boost := 1.0 + float(int(src.get("bright", 0))) / maxf(r, 0.5) * 0.3
+	var col := _light_color(String(src.get("id", "")))
+	var cen := Vector2(sc) + Vector2(0.5, 0.5)
+	var seen := {}
+	var lo := ((cen - Vector2(r, r) - org) * LIGHT_RES).floor()
+	var hi := ((cen + Vector2(r, r) - org) * LIGHT_RES).ceil()
+	var x0 := maxi(0, int(lo.x))
+	var y0 := maxi(0, int(lo.y))
+	var x1 := mini(iw, int(hi.x))
+	var y1 := mini(ih, int(hi.y))
+	var sw := maxi(x1 - x0, 0)
+	var sh := maxi(y1 - y0, 0)
+	var px := PackedColorArray()
+	px.resize(sw * sh)
+	for py in range(y0, y1):
+		for pxx in range(x0, x1):
+			var pt := org + (Vector2(pxx, py) + Vector2(0.5, 0.5)) / LIGHT_RES
+			var d := pt.distance_to(cen) / r
+			if d >= 1.0:
+				continue
+			var c := Vector2i(floori(pt.x), floori(pt.y))
+			if grid.in_bounds(c):
+				if not seen.has(c):
+					seen[c] = grid.has_line_of_sight(sc, c, true)
+				if not seen[c]:
+					continue
+			var k := pow(1.0 - d, 1.6) * boost
+			px[(py - y0) * sw + (pxx - x0)] = Color(col.r * k, col.g * k, col.b * k)
+	return {"lo": Vector2i(x0, y0), "size": Vector2i(sw, sh), "px": px}
+
+
+## glow 그림의 네모 r을 지금 광원들의 빛 합으로 다시 칠한다(한 색 1 상한)
+func _glow_rect(r: Rect2i) -> void:
+	if r.size.x <= 0 or r.size.y <= 0:
+		return
+	var acc := PackedColorArray()
+	acc.resize(r.size.x * r.size.y)
+	for e: Dictionary in _l_srcs.values():
+		var er := Rect2i(e["lo"], e["size"])
+		var ov := er.intersection(r)
+		if ov.size.x <= 0 or ov.size.y <= 0:
+			continue
+		var epx: PackedColorArray = e["px"]
+		var ew: int = er.size.x
+		for y in range(ov.position.y, ov.end.y):
+			var ei := (y - er.position.y) * ew - er.position.x
+			var ai := (y - r.position.y) * r.size.x - r.position.x
+			for x in range(ov.position.x, ov.end.x):
+				var g := epx[ei + x]
+				if g.r + g.g + g.b > 0.0:
+					var a := acc[ai + x]
+					acc[ai + x] = Color(minf(1.0, a.r + g.r), minf(1.0, a.g + g.g), minf(1.0, a.b + g.b))
+	var i := 0
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			_l_glow.set_pixel(x, y, acc[i])
+			i += 1
 
 
 ## 드리운 그림자 그림(L8, 1 없음 → 0 짙음): 맵 안 바닥 화소마다 북서쪽으로 거슬러 가며 해를 가리는 더 높은 칸(벽 윗면·높은 땅)
@@ -1260,12 +1361,16 @@ func refresh() -> void:
 	var full := _full
 	_full = false
 	var lit := _update_light(ch)  # 빛 단계가 달라진 칸
+	_update_dark_tex(lit)  # 지형 어둠은 셰이더 그림으로 — 빛만 바뀐 칸은 그물을 다시 쌓지 않는다
 	_prof("light")
-	var dirty := lit.duplicate()  # 지형을 다시 쌓을 칸
+	var dirty := {}  # 지형을 다시 쌓을 칸
 	var tex_cells := {}  # 셰이더 칸 데이터(높이·바닥)를 고칠 칸
 	var height_changed := false
+	var los_changed := false  # 벽·높이·플래그(문 등) — 광원 시야선이 달라질 수 있다
 	for c: Vector2i in ch:
 		var bits: int = ch[c]
+		if bits & (Change.HEIGHT | Change.FLAG):
+			los_changed = true
 		if bits & (Change.HEIGHT | Change.MATERIAL | Change.FLAG):
 			dirty[c] = true
 			tex_cells[c] = true
@@ -1284,8 +1389,12 @@ func refresh() -> void:
 	elif not tex_cells.is_empty():
 		_update_cell_textures(tex_cells)
 	_prof("terrain")
-	if art_dots > 0.0 and (full or not lit.is_empty() or height_changed or _sources_moved):
-		_build_lighting()
+	var info_cells := lit.duplicate()  # 빛 지도 info(빛 단계·기본 빛)를 고칠 칸 — 기본 빛만 바뀐 칸도
+	for c: Vector2i in ch:
+		if int(ch[c]) & Change.LIGHT and grid.in_bounds(c):
+			info_cells[c] = true
+	if art_dots > 0.0 and (full or not info_cells.is_empty() or height_changed or _sources_moved or los_changed):
+		_build_lighting(info_cells, full or los_changed)
 		_prof("lighting")
 	_refresh_surfaces(ch, lit, full)
 	_prof("surfaces")
@@ -1323,7 +1432,41 @@ func _tint(c: Vector2i) -> Color:
 
 ## 칸 어둠(V.DARK_ALPHA[빛 단계]) — 맵 밖은 0
 func _dk(c: Vector2i) -> float:
+	if _in_chunk:
+		return 0.0  # 지형 그물에는 어둠을 굽지 않는다(셰이더가 _dark_tex로 — 렉 줄이기 2026-12-07)
 	return _dark[c.y * grid.size.x + c.x]
+
+
+## 칸 어둠 그림(칸당 1화소 = 1 − 어둠): 지형 셰이더(floor·terrain)가 곱한다. 빛이 바뀌면 그 칸 화소만 고친다.
+var _dark_img: Image
+var _dark_tex: ImageTexture
+var _in_chunk := false
+
+
+func _dark_mats() -> Array:
+	return [_mats.get("floors"), _mats.get("wall_tops"), _mats.get("wall_faces"), _mats.get("ruin_tops")]
+
+
+func _init_dark_tex() -> void:
+	_dark_img = Image.create(grid.size.x, grid.size.y, false, Image.FORMAT_L8)
+	for c: Vector2i in grid.all_cells():
+		var k := 1.0 - _dark[_ci(c)]
+		_dark_img.set_pixel(c.x, c.y, Color(k, k, k))
+	_dark_tex = ImageTexture.create_from_image(_dark_img)
+	for m: Variant in _dark_mats():
+		if m is ShaderMaterial:
+			(m as ShaderMaterial).set_shader_parameter("dark_on", true)
+			(m as ShaderMaterial).set_shader_parameter("dark_tex", _dark_tex)
+			(m as ShaderMaterial).set_shader_parameter("dark_size", Vector2(grid.size))
+
+
+func _update_dark_tex(cells: Dictionary) -> void:
+	if cells.is_empty() or _dark_img == null:
+		return
+	for c: Vector2i in cells:
+		var k := 1.0 - _dark[_ci(c)]
+		_dark_img.set_pixel(c.x, c.y, Color(k, k, k))
+	_dark_tex.update(_dark_img)
 
 
 ## 빛 단계를 처음부터 잰다(build).
@@ -1438,6 +1581,12 @@ func _corner_grid(rect: Rect2i) -> PackedFloat32Array:
 
 ## 덩어리 하나의 지형 그물(바닥·벽 윗면·벽면·턱 띠·폐허 윗돌)을 다시 쌓는다.
 func _build_chunk(ch: Vector2i) -> void:
+	_in_chunk = true
+	_build_chunk_inner(ch)
+	_in_chunk = false
+
+
+func _build_chunk_inner(ch: Vector2i) -> void:
 	var rect := _chunk_rect(ch)
 	var floors := MeshBuilder.new()
 	var tops := MeshBuilder.new()

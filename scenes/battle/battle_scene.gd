@@ -3107,16 +3107,23 @@ func _refresh() -> void:
 		v.selected = v.creature == selected
 		v.sync()
 	round_label.text = "" if exploring else UiText.t("round") % tm.round_number
-	for ch in order_box.get_children():
-		ch.queue_free()
-	for c: Node in tm.order:
-		if c.dead:
-			continue
-		order_box.add_child(_order_portrait(c, c in tm.current_group()))
-	for ch in party_box.get_children():
-		ch.queue_free()
-	for c: Node in party:
-		party_box.add_child(_party_card(c))
+	# 초상 줄·파티 카드는 보이는 내용이 바뀔 때만 다시 만든다(_refresh는 걸음·턴마다 — 렉 줄이기 2026-12-07)
+	var osig := _order_sig(tm)
+	if osig != _order_sig_v:
+		_order_sig_v = osig
+		for ch in order_box.get_children():
+			ch.queue_free()
+		for c: Node in tm.order:
+			if c.dead:
+				continue
+			order_box.add_child(_order_portrait(c, c in tm.current_group()))
+	var psig := _party_sig()
+	if psig != _party_sig_v:
+		_party_sig_v = psig
+		for ch in party_box.get_children():
+			ch.queue_free()
+		for c: Node in party:
+			party_box.add_child(_party_card(c))
 	for m: Node in world.get("summons", []):
 		if is_instance_valid(m) and not views.has(m) and world["grid"].creatures().has(m):
 			var mv: Node3D = ActorView.new()
@@ -3160,6 +3167,44 @@ func _refresh() -> void:
 	map_view.refresh()
 	if vfx != null:
 		vfx.sync_surfaces()
+
+
+var _order_sig_v := ""
+var _party_sig_v := ""
+
+
+## 초상 그림의 같음 표(AtlasTexture는 매번 새로 만들어지니 원본 그림·영역으로)
+static func _tex_sig(t: Texture2D) -> Variant:
+	if t == null:
+		return 0
+	if t is AtlasTexture:
+		var at := t as AtlasTexture
+		return [at.atlas.get_instance_id() if at.atlas != null else 0, at.region]
+	return t.get_instance_id()
+
+
+## 이니셔티브 막대 모양을 정하는 것(같으면 그대로 둔다)
+func _order_sig(tm: Node) -> String:
+	var parts: Array = [ActorView.reveal_hp, UiText.lang]
+	var cur: Array = tm.current_group()
+	for c: Node in tm.order:
+		if c.dead:
+			continue
+		parts.append([c.get_instance_id(), c in cur, c.team, c.hp, c.hp_max, c.temp_hp if c.get("temp_hp") != null else 0, c.initiative, c.label(), _tex_sig(S.portrait_tex(c))])
+	return var_to_str(parts)
+
+
+## 파티 카드 모양을 정하는 것(같으면 그대로 둔다)
+func _party_sig() -> String:
+	var parts: Array = [exploring, UiText.lang, selected.get_instance_id() if selected != null and is_instance_valid(selected) else 0]
+	for c: Node in party:
+		var conds: Array = []
+		for inst: Dictionary in c.conditions.slice(0, 4):
+			conds.append(inst["id"])
+		parts.append([c.get_instance_id(), c.dead, c.is_down(), c.hp, c.hp_max, c.level, c.label(), conds,
+			exploring and explore != null and explore.linked.get(c, false), not c.dead and Progression.can_level_up(world, c),
+			_tex_sig(S.portrait_tex(c, Rect2(144 + 10, 2, 52, 60)))])
+	return var_to_str(parts)
 
 
 ## 이니셔티브 막대의 초상 하나(BG3: 둥근 틀, 파티 청록·적 붉은 아래띠, 현재 턴은 금빛 테두리).

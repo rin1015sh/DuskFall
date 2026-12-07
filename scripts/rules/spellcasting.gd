@@ -1025,7 +1025,7 @@ static func end_instance(id: int) -> void:
 	if world.has("grid"):
 		var grid: Node = world["grid"]
 		var key := "spell_%d" % id
-		for c in grid.all_cells():
+		for c in grid.layer_cells():  # 표면·구름 있는 칸만
 			var s: Variant = grid.surface(c)
 			if s != null and s.get("source") == key:
 				grid.set_surface(c, null)

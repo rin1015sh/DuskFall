@@ -50,6 +50,9 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
   (기본 판 셰이더 prop.gdshader를 그대로 쓰고 판마다 다르던 값은 재질 조각 표 frames를 INSTANCE_CUSTOM 번호로, 반투명이라 먼 것부터 — 서 있는 판은 본 화면 층 + 거울 층(발 들림 뺀 짝) 두 벌).
   거울 카메라는 화면에 보이는 물(map_view.refl_blocks)만 덮는 창으로 좁히고 물이 없으면 끔(pixel_view._refl_fit). 행동 아이콘은 한 번 그림으로 구워 붙임(ActionIcons.bake),
   인형 창은 자세가 바뀔 때만 다시 그림(doll_rig._pose_key — fps 박자·step), 미니맵은 보이는 것이 바뀔 때만.
+  2차(2026-12-07): 지형 어둠은 정점 색이 아니라 칸 어둠 그림(map_view._dark_tex — terrain·floor 셰이더가 곱함, 빛만 바뀌면 그물 그대로), 빛 지도는 바뀐 칸·옮긴 광원 네모만(_build_lighting),
+  AI 길은 한 번의 다익스트라(GridWorld.path_costs·path_to)·칸별 걸음 기억(_step_v — 바뀐 칸 둘레 3×3 지움), 리허설은 격자 칸 배열을 나눠 쓰고 고칠 때 복사(GridWorld._own·rehearsal_shared),
+  초상 줄·파티 카드는 서명이 바뀔 때만, 장식은 장면 밖 받침에서 묶은 뒤 넣음. 측정 `--pf_live=1`(시간에 따라 걷기).
 - 자유 탐험(2026-11-29, changes.md): 화면은 Exploration.live = true로 매 프레임 advance(delta) — walk_to(생물, 칸, 찍은 점, 도착 콜백)는 길만 정하고 시간에 따라 걷는다
   (곡선 = 칸 경계 M → 칸 가운데를 둥글게, 발이 경계를 넘을 때 grid.move_creature, 막히면 서 있는 파티원과 자리 바꿈·1초 넘게 막히면 멈춤). pos_of = 화면이 따를 연속 위치
   (actor_view.free_pos — 전투면 null이라 칸 가운데로 미끄러짐), push_dir = WASD 이어 걷기(끝 0.55칸 전에 다음 칸을 이어 붙임·벽이면 옆으로), take_lead = 고른 묶인 파티원이 앞장,

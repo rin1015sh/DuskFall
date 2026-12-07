@@ -21,6 +21,7 @@ var _vp_cpu := {}
 var _vp_gpu := {}
 var _vps: Array = []
 var _walk_dir := 1
+var _live := false
 
 
 func _initialize() -> void:
@@ -31,6 +32,7 @@ func _initialize() -> void:
 			"pf_warm": _warm = int(v)
 			"pf_frames": _frames = int(v)
 			"pf_walk": _walk = v != "0"
+			"pf_live": _live = v != "0"
 	Engine.max_fps = 0
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var t0 := Time.get_ticks_msec()
@@ -85,6 +87,8 @@ func _process(_delta: float) -> bool:
 				print("  뷰포트 %-36s 3D 그리기 %d(물체 %d)  2D 그리기 %d" % [key, dc3, ob3, dc2])
 		if _walk and _n % 40 == 0:
 			_step_walk()
+		if _live and _n % 90 == 1:
+			_live_walk()
 	_t_last = now
 	if _n == _warm + _frames and "--pf_parts=1" in OS.get_cmdline_user_args():
 		_time_parts()
@@ -110,6 +114,22 @@ func _step_walk() -> void:
 	_walk_dir = -_walk_dir
 	_scene.set("follow", true)
 	_scene.call("_refresh")
+
+
+## --pf_live=1: 실제 게임처럼 시간에 따라 걷는다(Exploration.walk_to — 파티가 따라오고 적이 순찰). 90프레임마다 6칸 앞뒤로.
+func _live_walk() -> void:
+	var sel: Variant = _scene.get("selected")
+	var ex: Variant = _scene.get("explore")
+	if sel == null or ex == null:
+		return
+	var g: Node = _scene.get("world")["grid"]
+	var here: Vector2i = g.cell_of(sel)
+	for k in [6, 5, 4, 3, -6, -5, -4, -3]:
+		var to := here + Vector2i(k * _walk_dir, 0)
+		if g.in_bounds(to) and ex.walk_to(sel, to):
+			break
+	_walk_dir = -_walk_dir
+	_scene.set("follow", true)
 
 
 func _collect_viewports(n: Node) -> void:
@@ -225,7 +245,6 @@ func _time_parts() -> void:
 				for k: String in l[sec]:
 					A.unavailable(w, sel, k, true)
 					AI.tooltip(w, sel, k, true),
-		"update_log": func() -> void: sc.call("_update_log"),
 		"map_view.refresh": func() -> void:
 			var mv: Node = sc.get("map_view")
 			mv.profile_on = true

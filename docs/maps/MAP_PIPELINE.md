@@ -40,7 +40,7 @@
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등) |
 | 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` |
 | 로딩·갱신 시간 | `godot --headless --path . -s res://tools/perf_map.gd -- --base=<맵 id>` |
-| 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별) |
+| 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별, `--pf_live=1` 시간에 따라 걷기 — 파티 따라오기·순찰 포함) |
 | 실제 화면 | `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30` |
 
 밸런스 목표: 단순 AI 시뮬레이션 승률 80%↑(플레이어는 접근로를 고르니 더 잘한다). 같은 AI 기준: 예시 전투 1 100%, hill_path 50%.

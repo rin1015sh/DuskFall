@@ -19,7 +19,7 @@ static func take(world: Dictionary) -> Dictionary:
 	for s: Dictionary in EventBus.get_signal_list():
 		conns[s["name"]] = EventBus.get_signal_connection_list(s["name"])
 	return {"world": world.duplicate(true), "objects": objs, "vars": vars,
-		"dice_state": Dice.get_state(), "dice_log": Dice.roll_log.duplicate(true), "dice_forced": Dice._forced.duplicate(),
+		"dice_state": Dice.get_state(), "dice_log_n": Dice.roll_log.size(), "dice_forced": Dice._forced.duplicate(),
 		"realtime": EventBus.realtime, "rq": EventBus.reaction_queue, "conns": conns,
 		"sp_next": Spellcasting._next_id, "sp_instances": Spellcasting.instances.duplicate(true)}
 
@@ -42,7 +42,7 @@ static func restore(world: Dictionary, snap: Dictionary) -> void:
 				n.get_parent().remove_child(n)
 			n.free()
 	Dice.set_state(int(snap["dice_state"]))
-	Dice.roll_log.assign(snap["dice_log"].duplicate(true))
+	Dice.roll_log.resize(mini(int(snap["dice_log_n"]), Dice.roll_log.size()))  # 리허설이 더한 굴림 기록만 걷어 낸다(기록은 더하기만 — 통째 복사는 게임이 길수록 느려짐)
 	Dice._forced.assign(snap["dice_forced"])
 	EventBus.realtime = snap["realtime"]
 	EventBus.reaction_queue = snap["rq"]
@@ -161,9 +161,17 @@ static func _objects(world: Dictionary) -> Array:
 
 static func _vars(o: Object) -> Dictionary:
 	var d := {}
+	# 같이 쓰는 큰 배열(격자 칸 재질·플래그 — 고칠 때 복사, GridWorld._own)과 기억(찍지 않음)
+	var shared: PackedStringArray = o.rehearsal_shared() if o.has_method("rehearsal_shared") else PackedStringArray()
+	var volatile: PackedStringArray = o.rehearsal_volatile() if o.has_method("rehearsal_volatile") else PackedStringArray()
 	for p: Dictionary in o.get_property_list():
 		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
-			d[p["name"]] = _copy(o.get(p["name"]))
+			var nm: String = p["name"]
+			if volatile.has(nm):
+				continue
+			d[nm] = o.get(nm) if shared.has(nm) else _copy(o.get(nm))
+	if not shared.is_empty():
+		o.rehearsal_hold()
 	var metas := {}
 	for m: StringName in o.get_meta_list():
 		metas[m] = _copy(o.get_meta(m))
@@ -172,13 +180,24 @@ static func _vars(o: Object) -> Dictionary:
 
 static func _set_vars(o: Object, snap: Dictionary) -> void:
 	var vars: Dictionary = snap["vars"]
+	var shared: PackedStringArray = o.rehearsal_shared() if o.has_method("rehearsal_shared") else PackedStringArray()
+	if o.has_method("rehearsal_volatile"):
+		for nm: String in o.rehearsal_volatile():
+			var cv: Variant = o.get(nm)
+			if cv is Dictionary:
+				o.set(nm, {})
 	for k: String in vars:
+		if shared.has(k):
+			o.set(k, vars[k])  # 찍어 둔 원본 배열을 다시 쓰고, 다음에 고칠 때 복사(rehearsal_hold)
+			continue
 		var cur: Variant = o.get(k)
 		var v: Variant = _copy(vars[k])
 		if cur is Array and v is Array and (cur as Array).is_typed():
 			(cur as Array).assign(v)  # 형 있는 배열은 제자리에(형을 지킨다)
 		else:
 			o.set(k, v)
+	if not shared.is_empty():
+		o.rehearsal_hold()
 	var metas: Dictionary = snap["metas"]
 	for m: StringName in o.get_meta_list():
 		if not metas.has(m):

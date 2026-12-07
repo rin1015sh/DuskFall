@@ -1,6 +1,7 @@
 extends "res://tests/test_case.gd"
 ## 큰 맵 성능 기반(맵 제작 방식 교체 1단계): 바뀐 칸 기록, 화면 갱신은 바뀐 덩어리만, 길찾기 힙이 옛 방식과 같은 길.
 
+const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const MapView := preload("res://scenes/battle/map_view.gd")
 
 
@@ -45,18 +46,32 @@ func test_map_view_rebuilds_only_dirty_chunks() -> void:
 	assert_eq(view._chunks.size(), ceili(40.0 / K) * ceili(20.0 / K), "덩어리 수")
 	var far: ArrayMesh = view.chunk_mesh("floor", Vector2i(2, 0))
 	var near: ArrayMesh = view.chunk_mesh("floor", Vector2i(0, 0))
-	g.set_base_light(Vector2i(3, 3), 0)  # 덩어리 (0, 0) 한가운데
+	g.set_height(Vector2i(3, 3), 1)  # 덩어리 (0, 0) 한가운데 — 모양이 바뀜
 	view.refresh()
 	assert_true(view.chunk_mesh("floor", Vector2i(0, 0)) != near, "바뀐 덩어리는 다시 쌓는다")
 	assert_true(view.chunk_mesh("floor", Vector2i(2, 0)) == far, "먼 덩어리는 그대로")
-	# 어둠은 둘레 칸 평균 모서리 색 — 어두워진 칸 모서리가 어둡다
-	var arr: Array = view.chunk_mesh("floor", Vector2i(0, 0)).surface_get_arrays(0)
-	var dark_seen := false
+
+
+## 빛만 바뀌면(횃불이 움직임) 지형 그물은 그대로, 칸 어둠 그림(셰이더가 곱함)만 고친다 — 렉 줄이기 2026-12-07.
+func test_map_view_light_change_keeps_mesh() -> void:
+	var rows: Array = []
+	for y in 20:
+		rows.append(".".repeat(40))
+	var g := make_grid(rows)
+	var view := _view(g)
+	var near: ArrayMesh = view.chunk_mesh("floor", Vector2i(0, 0))
+	var lit0: float = view._dark_img.get_pixel(3, 3).r
+	g.set_base_light(Vector2i(3, 3), 0)
+	view.refresh()
+	assert_true(view.chunk_mesh("floor", Vector2i(0, 0)) == near, "빛만 바뀌면 그물은 그대로")
+	assert_true(view._dark_img.get_pixel(3, 3).r < lit0 - 0.1, "어두워진 칸 어둠 그림")
+	assert_near(view._dark_img.get_pixel(10, 10).r, lit0, 0.01, "다른 칸은 그대로")
+	# 그물 정점 색에는 어둠이 없다(셰이더가 곱하니 두 번 어두워지지 않게)
+	var arr: Array = near.surface_get_arrays(0)
 	for i in arr[Mesh.ARRAY_VERTEX].size():
 		var v: Vector3 = arr[Mesh.ARRAY_VERTEX][i]
-		if v.is_equal_approx(Vector3(3.5, 0, 3.5)) or (absf(v.x - 4.0) < 0.01 and absf(v.z - 4.0) < 0.01):
-			dark_seen = dark_seen or (arr[Mesh.ARRAY_COLOR][i] as Color).r < 0.99
-	assert_true(dark_seen, "어두워진 칸 모서리 색")
+		if absf(v.x - 4.0) < 0.01 and absf(v.z - 4.0) < 0.01:
+			assert_near((arr[Mesh.ARRAY_COLOR][i] as Color).r, 1.0, 0.01, "정점 색에 어둠 없음")
 
 
 ## 바뀐 것이 없으면 refresh는 아무것도 다시 쌓지 않는다. 표면이 바뀌면 그 칸 판 그물·칸 그림만.
@@ -111,6 +126,38 @@ func test_map_view_moving_light() -> void:
 	assert_eq(int(view._light_lv[view._ci(Vector2i(9, 9))]), 2, "새 자리는 밝음")
 	for c: Vector2i in g.all_cells():
 		assert_eq(int(view._light_lv[view._ci(c)]), g.light_at(c), "캐시 = 규칙 빛 %s" % str(c))
+
+
+## 빛 지도는 바뀐 곳만 고친다(광원 기여를 기억 — 렉 줄이기 2026-12-07): 광원이 움직이고 문이 열린 뒤에도 처음부터 다시 그린 것과 같다.
+func test_lighting_incremental_matches_full() -> void:
+	var rows: Array = []
+	for y in 14:
+		rows.append(".".repeat(16))
+	var g := make_grid(rows)
+	for c: Vector2i in g.all_cells():
+		g.set_base_light(c, 0)
+	for y in range(0, 10):
+		g.set_flag(Vector2i(8, y), "wall")
+	var cr := make_creature({"name": "a"})
+	g.place(cr, Vector2i(2, 2))
+	g.light_sources.append({"id": "carried_a", "cell": Vector2i(2, 2), "creature": cr, "bright": 2, "dim": 1})
+	g.light_sources.append({"id": "camp_fire", "cell": Vector2i(12, 4), "bright": 3, "dim": 2})
+	var old_dots: float = MapView.art_dots
+	var old_cast: float = Kit3D.cast_strength
+	MapView.art_dots = 1.0
+	var view := _view(g)
+	g.set_flag(Vector2i(8, 9), "wall", false)  # 벽이 열림 — 시야선이 바뀐다(처음부터)
+	view.refresh()
+	for to: Vector2i in [Vector2i(3, 3), Vector2i(6, 8), Vector2i(7, 12), Vector2i(9, 9), Vector2i(11, 5)]:
+		g.move_creature(cr, to)  # 광원만 움직임(바뀐 네모만)
+		view.refresh()
+	var glow: PackedByteArray = view._l_glow.get_data()
+	var info: PackedByteArray = view._l_info.get_data()
+	view._build_lighting({}, true)
+	MapView.art_dots = old_dots
+	Kit3D.cast_strength = old_cast  # build가 바꾼 정적 값(다른 테스트에 새지 않게)
+	assert_true(glow == view._l_glow.get_data(), "광원 빛 = 처음부터 그린 것")
+	assert_true(info == view._l_info.get_data(), "빛 단계 = 처음부터 그린 것")
 
 
 ## 길찾기 힙: 옛 방식(열린 사전을 매번 훑어 가장 싼 칸, 같으면 먼저 넣은 칸)과 같은 길·비용.
@@ -247,3 +294,69 @@ func test_reachable_matches_find_path() -> void:
 			if c == start:
 				continue
 			assert_eq(reach.has(c), not g.find_path(cr, c, -1, []).is_empty(), "시도 %d 칸 %s" % [trial, str(c)])
+
+
+## 한 번의 다익스트라(path_costs — AI 다가가기·높은 곳·물러서기)가 칸마다 find_path를 돌린 것과 같은 비용·닿음(렉 줄이기 2026-12-07).
+func test_path_costs_match_find_path() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for trial in 12:
+		var rows: Array = []
+		for y in 12:
+			var line := ""
+			for x in 14:
+				var r := rng.randf()
+				line += "#" if r < 0.18 else ("1" if r < 0.24 else ("3" if r < 0.27 else "."))
+			rows.append(line)
+		var g := make_grid(rows)
+		for k in 8:
+			g.set_flag(Vector2i(rng.randi_range(0, 13), rng.randi_range(0, 11)), "difficult")
+		var cr := make_creature({"name": "m"})
+		var start := Vector2i(rng.randi_range(0, 13), rng.randi_range(0, 11))
+		g.set_flag(start, "wall", false)
+		g.place(cr, start)
+		var budget := -1 if trial % 2 == 0 else 6
+		var pc: Dictionary = g.path_costs(cr, [], {}, budget)
+		for c: Vector2i in g.all_cells():
+			if c == start:
+				continue
+			var p: Dictionary = g.find_path(cr, c, budget)
+			assert_eq(pc["g"].has(c), not p.is_empty(), "닿음 같음 %s (시험 %d)" % [str(c), trial])
+			if not p.is_empty() and pc["g"].has(c):
+				assert_eq(int(pc["g"][c]), int(p["cost"]), "비용 같음 %s" % str(c))
+				var q: Dictionary = g.path_to(pc, c)
+				assert_eq(q["path"].size() > 0 and q["path"][-1] == c, true, "길 끝 = 목표")
+		# 목표만 찾고 멈춰도 그 목표 비용은 같다
+		var goal := {}
+		for c: Vector2i in pc["g"].keys().slice(0, 3):
+			goal[c] = true
+		var part: Dictionary = g.path_costs(cr, [], {}, budget, goal)
+		for c: Vector2i in goal:
+			assert_eq(int(part["g"][c]), int(pc["g"][c]), "목표에서 멈춰도 비용 같음")
+
+
+## 걸음 기억(can_step·_step_cost 칸별 기억)은 칸이 바뀌어도 기억 없이 잰 것과 같다(렉 줄이기 2026-12-07).
+func test_step_cache_matches_raw() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var g := make_grid(["..........", "...1......", "....3.....", "..........", ".........."])
+	var surfaces: Node = make_surfaces(g)
+	for round in 30:
+		var c := Vector2i(rng.randi_range(0, 9), rng.randi_range(0, 4))
+		match round % 5:
+			0: g.set_flag(c, "wall", rng.randf() < 0.5)
+			1: g.set_height(c, rng.randi_range(0, 3))
+			2: g.set_flag(c, "difficult", rng.randf() < 0.5)
+			3: surfaces.place_surface([c], "water" if rng.randf() < 0.5 else "grease", {"turns": -1})
+			4: g.place_object(c, {"id": "crate", "blocks_movement": true}) if rng.randf() < 0.5 else g.remove_object(c)
+		for a: Vector2i in g.all_cells():
+			for d: Vector2i in g.DIRS_8:
+				var b := a + d
+				assert_eq(g.can_step(a, b), g._can_step_raw(a, b), "걸음 %s→%s (회 %d)" % [str(a), str(b), round])
+				if g.in_bounds(b):
+					var raw: int = 2 if g.is_difficult(b) else 1
+					if g.surface_id(b) != "":
+						raw = maxi(raw, int(RulesDB.get_entry("surface", g.surface_id(b)).get("move_cost", 0)))
+					var dh: int = g.height(b) - g.height(a)
+					raw += dh if dh >= 2 else 0
+					assert_eq(g._step_cost(a, b, false), raw, "비용 %s→%s" % [str(a), str(b)])

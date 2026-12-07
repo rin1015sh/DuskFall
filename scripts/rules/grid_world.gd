@@ -45,6 +45,11 @@ var _reach_cache := {}
 func setup(w: int, h: int, material: String = "stone", light: int = Light.BRIGHT) -> Node:
 	size = Vector2i(w, h)
 	var n := w * h
+	_step_v = PackedByteArray()  # 걸음 기억은 처음부터
+	_cow = false
+	_material = []  # 리허설이 같이 쓰던 배열을 지우지 않게 새 배열로
+	_flags = []
+	_zones = []
 	_height.resize(n)
 	_height.fill(0)
 	_light.resize(n)
@@ -108,6 +113,7 @@ func material(c: Vector2i) -> String:
 
 func set_material(c: Vector2i, m: String) -> void:
 	if _material[_i(c)] != m:
+		_own()
 		_material[_i(c)] = m
 		_mark(c, Change.MATERIAL)
 
@@ -119,6 +125,7 @@ func has_flag(c: Vector2i, f: String) -> bool:
 func set_flag(c: Vector2i, f: String, on: bool = true) -> void:
 	if _flags[_i(c)].has(f) == on:
 		return
+	_own()
 	if on:
 		_flags[_i(c)][f] = true
 	else:
@@ -132,7 +139,35 @@ func zones(c: Vector2i) -> PackedStringArray:
 
 func add_zone(c: Vector2i, zone: String) -> void:
 	if not _zones[_i(c)].has(zone):
+		_own()
 		_zones[_i(c)].append(zone)
+
+
+# ---------- 리허설 나눠 쓰기(렉 줄이기 2026-12-07) ----------
+# 리허설(scripts/rules/rehearsal.gd)이 상태를 찍을 때 칸마다 사전·글자인 큰 배열(재질·플래그·구역)은 복사하지 않고 같이 쓴다.
+# 찍은 뒤 처음 고칠 때 _own()이 새 복사본을 만들어 고친다(찍어 둔 원본은 그대로). 이 배열들은 이 파일의 set_*로만 고친다.
+var _cow := false
+
+
+func rehearsal_shared() -> PackedStringArray:
+	return PackedStringArray(["_material", "_flags", "_zones"])
+
+
+func rehearsal_volatile() -> PackedStringArray:
+	return PackedStringArray(["_reach_cache"])  # 찍지 않고 되돌릴 때 비운다(기억일 뿐)
+
+
+func rehearsal_hold() -> void:
+	_cow = true
+
+
+func _own() -> void:
+	if not _cow:
+		return
+	_cow = false
+	_material = _material.duplicate()
+	_flags = _flags.duplicate(true)
+	_zones = _zones.duplicate(true)
 
 
 ## 표면 인스턴스(없으면 null).
@@ -222,6 +257,39 @@ func remove_object(c: Vector2i) -> void:
 func _mark(c: Vector2i, bit: int) -> void:
 	_changes[c] = int(_changes.get(c, 0)) | bit
 	_terrain_rev += 1
+	if bit & (Change.HEIGHT | Change.FLAG | Change.SURFACE | Change.OBJECT | Change.MATERIAL) and not _step_v.is_empty():
+		# 걸음 기억: 이 칸을 둘레(모서리·높이)로 보는 3×3 칸을 지운다
+		for y in range(maxi(c.y - 1, 0), mini(c.y + 2, size.y)):
+			for x in range(maxi(c.x - 1, 0), mini(c.x + 2, size.x)):
+				_step_v[y * size.x + x] = 0
+
+
+# ---------- 걸음 기억(렉 줄이기 2026-12-07) ----------
+# 길찾기(find_path·path_costs·reachable_from)가 칸마다 부르는 can_step·_step_cost를 칸별로 기억한다.
+# 칸 c의 8방향 걸음 가능(오르는 이·짐 무거움이 아닌 보통 걸음) 비트와 들어가는 비용(어려운 지형·표면, 높이 뺌).
+# 칸이 바뀌면(_mark) 둘레 3×3을 지워 다음에 다시 잰다 — 결과는 기억 없이 잰 것과 같다(tests/test_big_map.gd).
+var _step_v := PackedByteArray()  # 1 = 기억 있음
+var _step_m := PackedByteArray()  # DIRS_8 순서 비트
+var _step_c := PackedByteArray()  # 들어가는 비용(easy 아님, 높이 뺌)
+const _DIR_BIT := [7, 3, 5, 1, -1, 0, 6, 2, 4]  # (d.y + 1) * 3 + (d.x + 1) → DIRS_8 번호
+
+
+func _step_entry(i: int, c: Vector2i) -> void:
+	if _step_v.size() != size.x * size.y:
+		_step_v.resize(size.x * size.y)
+		_step_v.fill(0)
+		_step_m.resize(size.x * size.y)
+		_step_c.resize(size.x * size.y)
+	var m := 0
+	for k in 8:
+		if _can_step_raw(c, c + DIRS_8[k], false, false):
+			m |= 1 << k
+	_step_m[i] = m
+	var cost := 2 if is_difficult(c) else 1
+	if surface_id(c) != "":
+		cost = maxi(cost, int(RulesDB.get_entry("surface", surface_id(c)).get("move_cost", 0)))
+	_step_c[i] = clampi(cost, 0, 255)
+	_step_v[i] = 1
 
 
 ## 지난번 이후 바뀐 칸(칸 → Change 비트)을 돌려주고 비운다. 표현 계층(map_view.refresh)이 부른다.
@@ -328,6 +396,18 @@ func blocks_movement(c: Vector2i) -> bool:
 ## 높이: 1단계는 그냥 걷고, 2단계 이상 오르기는 오르기 지점에서만, 2단계 이상 내려가기는 불가
 ## (점프·낙하로만, changes.md 2026-11-22).
 func can_step(from: Vector2i, to: Vector2i, climber: bool = false, no_climb: bool = false) -> bool:
+	if not climber and not no_climb and in_bounds(from):
+		var d0 := to - from
+		if absi(d0.x) > 1 or absi(d0.y) > 1 or d0 == Vector2i.ZERO:
+			return false
+		var i := from.y * size.x + from.x
+		if i >= _step_v.size() or _step_v[i] == 0:
+			_step_entry(i, from)
+		return (_step_m[i] >> int(_DIR_BIT[(d0.y + 1) * 3 + d0.x + 1])) & 1 == 1
+	return _can_step_raw(from, to, climber, no_climb)
+
+
+func _can_step_raw(from: Vector2i, to: Vector2i, climber: bool = false, no_climb: bool = false) -> bool:
 	var d := to - from
 	if absi(d.x) > 1 or absi(d.y) > 1 or d == Vector2i.ZERO:
 		return false
@@ -361,6 +441,12 @@ func _ignores_difficult(mover: Node) -> bool:
 
 
 func _step_cost(from: Vector2i, to: Vector2i, easy: bool) -> int:
+	if not easy and in_bounds(to):
+		var i := to.y * size.x + to.x
+		if i >= _step_v.size() or _step_v[i] == 0:
+			_step_entry(i, to)
+		var dh0 := height(to) - height(from)
+		return int(_step_c[i]) + (dh0 if dh0 >= 2 else 0)
 	var cost := 2 if is_difficult(to) and not easy else 1
 	if not easy and surface_id(to) != "":
 		cost = maxi(cost, int(RulesDB.get_entry("surface", surface_id(to)).get("move_cost", 0)))  # 무성한 풀(식물 성장 — BG3 속도 1/4): 1칸 4
@@ -479,6 +565,96 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 				open[nxt] = wcost + distance(nxt, to)
 				heap.push(int(open[nxt]), int(seq[nxt]), nxt)
 	return {}
+
+
+## 한 번의 다익스트라로 mover 자리에서 모든 칸까지의 길(렉 줄이기 2026-12-07 — AI가 후보 칸마다 find_path를 돌리던 것).
+## 걸음 판단·비용·위험 가중치(penalty)·비용 상한(max_cost)은 find_path와 같다. 결과 {"g": 칸 → 실제 비용, "came": 칸 → 앞 칸}.
+## 칸 n까지의 길 = path_to(결과, n). g에 없는 칸은 find_path(mover, n, max_cost, ignore, penalty)도 길이 없다.
+## goals(칸 → true)를 주면 그 칸들이 다 정해지는 대로 멈춘다(닿지 않는 목표가 있으면 끝까지 훑으니 reachable_from으로 먼저 거른다).
+func path_costs(mover: Node, ignore: Array = [], penalty: Dictionary = {}, max_cost: int = -1, goals: Dictionary = {}) -> Dictionary:
+	var start := cell_of(mover)
+	var sz := size_of(mover)
+	var climber: bool = mover.is_climber() and not mover.has_flag("no_climb")
+	var no_climb: bool = mover.has_flag("no_climb")
+	var easy := _ignores_difficult(mover)
+	var occ := {}
+	for cr: Node in _placement.keys():
+		if cr.dead:
+			continue
+		for oc in occupied_cells(cr):
+			if not occ.has(oc):
+				occ[oc] = cr
+	var g := {start: 0}
+	var wg := {start: 0}
+	var came := {}
+	var done := {}
+	var heap := _Heap.new()
+	var next_seq := 1
+	var left := goals.size()
+	heap.push(0, 0, start)
+	while not heap.empty():
+		var top: Array = heap.pop()
+		var cur: Vector2i = top[2]
+		if done.has(cur) or int(wg[cur]) != int(top[0]):
+			continue
+		done[cur] = true
+		if goals.has(cur):
+			left -= 1
+			if left <= 0:
+				break
+		for d in DIRS_8:
+			var nxt := cur + d
+			if done.has(nxt):
+				continue
+			var ok := true
+			if sz == 1:
+				ok = can_step(cur, nxt, climber, no_climb)
+				if ok:
+					var other: Node = occ.get(nxt)
+					ok = other == null or other == mover or ignore.has(other)
+			else:
+				for c in footprint(cur, sz):
+					if not can_step(c, c + d, climber, no_climb):
+						ok = false
+						break
+				if ok:
+					for c in footprint(nxt, sz):
+						var other2: Node = occ.get(c)
+						if other2 != null and other2 != mover and not ignore.has(other2):
+							ok = false
+							break
+			if not ok:
+				continue
+			var cost: int = g[cur]
+			if sz == 1:
+				cost = maxi(cost, g[cur] + _step_cost(cur, nxt, easy))
+			else:
+				for c in footprint(nxt, sz):
+					cost = maxi(cost, g[cur] + _step_cost(c - d, c, easy))
+			if max_cost >= 0 and cost > max_cost:
+				continue
+			var wcost: int = int(wg[cur]) + (cost - int(g[cur])) + int(penalty.get(nxt, 0))
+			if not wg.has(nxt) or wcost < int(wg[nxt]):
+				g[nxt] = cost
+				wg[nxt] = wcost
+				came[nxt] = cur
+				heap.push(wcost, next_seq, nxt)
+				next_seq += 1
+	return {"g": g, "came": came}
+
+
+## path_costs 결과에서 칸 to까지의 길(find_path와 같은 모양 {"path", "cost"} — 없으면 빈 사전)
+static func path_to(pc: Dictionary, to: Vector2i) -> Dictionary:
+	var g: Dictionary = pc["g"]
+	if not g.has(to):
+		return {}
+	var came: Dictionary = pc["came"]
+	var path: Array[Vector2i] = []
+	var c := to
+	while came.has(c):
+		path.push_front(c)
+		c = came[c]
+	return {"path": path, "cost": int(g[to])}
 
 
 ## 걸어서 닿는 칸(비용 제한 없음): find_path(mover, 칸, -1, ignore)가 길을 찾는 칸과 같다(같은 걸음 판단 — 칸 하나를 한 번만 훑는 넓히기).

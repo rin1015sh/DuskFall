@@ -51,6 +51,10 @@ uniform vec4 rock_frame = vec4(0.0, 0.0, 256.0, 160.0);
 uniform vec2 rock_atlas = vec2(1024.0, 1024.0);
 uniform vec4 actors[24];
 uniform int actor_count = 0;
+// 칸 어둠 그림(terrain.gdshader와 같다 — 정점 색에 어둠을 굽지 않는다, 둘레 바닥은 끔)
+uniform bool dark_on = false;
+uniform sampler2D dark_tex : filter_linear, repeat_disable;
+uniform vec2 dark_size = vec2(1.0);
 
 varying vec3 wpos;
 varying vec3 wnormal;
@@ -244,5 +248,5 @@ void fragment() {
 			col *= 1.0 - canopy_dark * band * (1.0 - hole * 0.85);
 		}
 	}
-	ALBEDO = col * COLOR.rgb * shade_gain;
+	ALBEDO = col * COLOR.rgb * shade_gain * (dark_on ? texture(dark_tex, wpos.xz / dark_size).r : 1.0);
 }

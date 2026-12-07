@@ -142,20 +142,29 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 		return false
 	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != c and not o.is_hostile_to(c))
 	var danger := _danger_map(grid, c)
-	var reach: Dictionary = grid.reachable_from(c, allies)  # 닿지 않는 칸은 길찾기 없이 건너뛴다(결과는 같다)
+	var reach: Dictionary = grid.reachable_from(c, allies)  # 닿지 않는 칸은 후보에서 뺀다(결과는 같다)
+	# 한 번의 다익스트라로 모든 후보 칸의 길(후보마다 find_path를 돌리면 큰 맵·많은 적에서 턴이 수십 ms — 렉 줄이기 2026-12-07).
+	# 닿는 후보가 다 정해지면 멈춘다.
+	var goals := {}
 	for cell in grid.occupied_cells(target):
 		for d in grid.DIRS_8:
 			var n: Vector2i = cell + d
-			if not grid.in_bounds(n) or grid.blocks_movement(n) or grid.creature_at(n) != null or not reach.has(n):
-				continue
-			var p: Dictionary = grid.find_path(c, n, -1, allies, danger)
-			if not p.is_empty() and p["cost"] < best_cost:
-				best_cost = p["cost"]
+			if grid.in_bounds(n) and not grid.blocks_movement(n) and grid.creature_at(n) == null and reach.has(n):
+				goals[n] = true
+	if goals.is_empty():
+		return false
+	var pc: Dictionary = grid.path_costs(c, allies, danger, -1, goals)
+	var costs: Dictionary = pc["g"]
+	for cell in grid.occupied_cells(target):
+		for d in grid.DIRS_8:
+			var n: Vector2i = cell + d
+			if goals.has(n) and costs.has(n) and int(costs[n]) < best_cost:
+				best_cost = int(costs[n])
 				best = n
 	if best.x < 0:
 		return false
 	# 이동력이 모자라면 경로를 따라 갈 수 있는 데까지
-	var path: Dictionary = grid.find_path(c, best, -1, allies, danger)
+	var path: Dictionary = grid.path_to(pc, best)
 	var stop: Vector2i = grid.cell_of(c)
 	var spent := 0
 	var cur: Vector2i = stop
@@ -181,7 +190,7 @@ static func _danger_map(grid: Node, c: Node) -> Dictionary:
 	var out := {}
 	if c.has_flag("flying"):
 		return out
-	for cell in grid.all_cells():
+	for cell in grid.layer_cells():  # 표면·구름이 있는 칸만(all_cells와 같은 순서)
 		if grid.surface_id(cell) != "" or grid.cloud_id(cell) != "":
 			var n: int = Tactics.cell_danger(grid, cell)
 			if n > 0:
@@ -391,6 +400,7 @@ static func _skirmish_back(world: Dictionary, m: Node) -> void:
 	var o: Vector2i = grid.cell_of(m)
 	var best := Vector2i(-1, -1)
 	var best_score := -1
+	var costs = null  # 이동력 안에 닿는 칸(처음 필요할 때 한 번에 — path_costs)
 	for dy in range(-budget, budget + 1):
 		for dx in range(-budget, budget + 1):
 			var n := o + Vector2i(dx, dy)
@@ -404,7 +414,9 @@ static func _skirmish_back(world: Dictionary, m: Node) -> void:
 				continue
 			if near <= best_score:
 				continue
-			if grid.find_path(m, n, budget, allies, danger).is_empty():
+			if costs == null:
+				costs = grid.path_costs(m, allies, danger, budget)["g"]
+			if not costs.has(n):
 				continue
 			best = n
 			best_score = near
