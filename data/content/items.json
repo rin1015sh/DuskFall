@@ -4996,6 +4996,264 @@
       "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 이니셔티브 +5, 기습당하지 않음.",
       "source": "original",
       "icon": "medium_potion"
+    },
+    {
+      "id": "flashblinder",
+      "name": {
+        "ko": "섬광탄",
+        "en": "Flashblinder"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.5,
+      "price_gp": 30,
+      "material": "glass",
+      "icon": "greater_potion",
+      "use": {
+        "throw": {
+          "radius": 4,
+          "save": "con",
+          "dc": 16,
+          "fail": [
+            {
+              "type": "apply_condition",
+              "id": "blinded",
+              "turns": 10
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 4칸(6m) 건강 내성 DC 16 실패 시 실명 10턴. 값은 추정.",
+      "source": "original"
+    },
+    {
+      "id": "grease_bottle",
+      "name": {
+        "ko": "기름때 병",
+        "en": "Grease Bottle"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 15,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "throw": {
+          "radius": 2,
+          "save": "dex",
+          "dc": 12,
+          "fail": [
+            {
+              "type": "apply_condition",
+              "id": "prone"
+            }
+          ],
+          "surface": "grease"
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 2칸(3m) 기름때 표면, 민첩 내성 DC 12 실패 시 넘어짐. 값은 추정.",
+      "source": "original"
+    },
+    {
+      "id": "ochre_jelly_slime",
+      "name": {
+        "ko": "황토 젤리 점액",
+        "en": "Ochre Jelly Slime"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 10,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "throw": {
+          "radius": 1,
+          "fail": [
+            {
+              "type": "damage",
+              "dice": "1d4+2",
+              "damage_type": "fire"
+            },
+            {
+              "type": "apply_condition",
+              "id": "burning",
+              "turns": 5
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 1칸 1d4+2 화염 + 연소 5턴(내성 없음). 값은 추정.",
+      "source": "original"
+    },
+    {
+      "id": "smokepowder_bomb",
+      "name": {
+        "ko": "연기 화약 폭탄",
+        "en": "Smokepowder Bomb"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.5,
+      "price_gp": 30,
+      "material": "glass",
+      "icon": "mine_powder_pouch",
+      "use": {
+        "throw": {
+          "radius": 3,
+          "save": "dex",
+          "dc": 12,
+          "fail": [
+            {
+              "type": "damage",
+              "dice": "3d4+9",
+              "damage_type": "force"
+            }
+          ],
+          "success": [
+            {
+              "type": "damage",
+              "dice": "3d4+9",
+              "damage_type": "force",
+              "scale": 0.5
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 3칸(4m) 3d4+9 역장, 민첩 내성 DC 12 성공 절반. 값은 추정.",
+      "source": "original"
+    },
+    {
+      "id": "spiked_bulb",
+      "name": {
+        "ko": "가시 구근",
+        "en": "Spiked Bulb"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 20,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "throw": {
+          "radius": 3,
+          "fail": [
+            {
+              "type": "damage",
+              "dice": "1",
+              "damage_type": "piercing"
+            },
+            {
+              "type": "apply_condition",
+              "id": "bleeding",
+              "turns": 1
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 3칸(4m) 관통 1 + 출혈 1턴. 값은 추정.",
+      "source": "original"
+    },
+    {
+      "id": "web_grenade",
+      "name": {
+        "ko": "거미줄 수류탄",
+        "en": "Web Grenade"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 20,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "throw": {
+          "radius": 2,
+          "surface": "web"
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 2칸(3m) 거미줄 표면. 값은 추정.",
+      "source": "original"
+    },
+    {
+      "id": "concussion_grenade",
+      "name": {
+        "ko": "충격 수류탄",
+        "en": "Concussion Grenade"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.5,
+      "price_gp": 80,
+      "material": "glass",
+      "icon": "mine_powder_pouch",
+      "use": {
+        "throw": {
+          "radius": 1,
+          "save": "dex",
+          "dc": 18,
+          "fail": [
+            {
+              "type": "damage",
+              "dice": "5d10+18",
+              "damage_type": "thunder"
+            }
+          ],
+          "success": [
+            {
+              "type": "damage",
+              "dice": "5d10+18",
+              "damage_type": "thunder",
+              "scale": 0.5
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 1칸(2m) 5d10+18 천둥, 민첩 내성 DC 18 성공 절반. 값은 추정.",
+      "source": "original"
+    },
+    {
+      "id": "poisonous_slime_bomb",
+      "name": {
+        "ko": "독 점액 폭탄",
+        "en": "Poisonous Slime Bomb"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.5,
+      "price_gp": 15,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "throw": {
+          "radius": 2,
+          "save": "con",
+          "dc": 11,
+          "fail": [
+            {
+              "type": "damage",
+              "dice": "1d4+1",
+              "damage_type": "poison"
+            },
+            {
+              "type": "apply_condition",
+              "id": "poisoned",
+              "turns": 1
+            }
+          ],
+          "success": [
+            {
+              "type": "damage",
+              "dice": "1d4+1",
+              "damage_type": "poison"
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 2칸(3m) 1d4+1 독, 건강 내성 DC 11 실패 시 중독 1턴(독 구름은 뺌). 값은 추정.",
+      "source": "original"
     }
   ]
 }
