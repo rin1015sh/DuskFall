@@ -603,7 +603,26 @@ func _free_target() -> Variant:
 	return t
 
 
+## 화면(카메라)에 보이는가 — 넉넉한 테두리(그림 키·드리운 그림자가 걸쳐도). 안 보이게 숨긴 캐릭터는 false.
+## 인형 창은 보일 때만 다시 그린다(doll_rig.on_screen — 렉 줄이기 3차 2026-12-07).
+const SCREEN_MARGIN := 0.35
+
+
+func _on_screen() -> bool:
+	if not is_visible_in_tree():
+		return false
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam == null or cam.is_position_behind(global_position):
+		return cam == null
+	var vs := get_viewport().get_visible_rect().size
+	var sp := cam.unproject_position(global_position)
+	var m := vs * SCREEN_MARGIN
+	return sp.x > -m.x and sp.y > -m.y and sp.x < vs.x + m.x and sp.y < vs.y + m.y * 2.0
+
+
 func _process(delta: float) -> void:
+	if _rig != null and "on_screen" in _rig:
+		_rig.on_screen = _on_screen()
 	if _dead_t >= 0.0 and _dead_t < DEAD_WAIT + DEAD_FADE and _hold_left <= 0.0:
 		_dead_t += delta
 		_state_col = _dead_col()

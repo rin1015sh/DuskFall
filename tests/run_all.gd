@@ -41,6 +41,7 @@ func _run_all() -> int:
 			filter = arg.trim_prefix("--filter=")
 	var errors := ErrorCounter.new()
 	OS.add_logger(errors)
+	load("res://scenes/battle/terrain_natural.gd").disk_cache = false  # 자연 지형 계산 기억을 기기 파일로 남기지 않는다(메모리 기억은 그대로)
 	var files := _find_tests(TESTS_DIR)
 	var passed := 0
 	var failed := 0

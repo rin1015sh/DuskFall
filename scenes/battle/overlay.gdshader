@@ -57,6 +57,9 @@ uniform sampler2D canopy : filter_linear;
 uniform vec2 canopy_origin = vec2(0.0);
 uniform vec2 canopy_size = vec2(1.0);
 
+uniform bool dark_on = false;  // 칸 어둠 그림(map_view._dark_tex — 정점 색 대신, 빛만 바뀌면 그물을 다시 쌓지 않는다)
+uniform sampler2D dark_tex : filter_linear, repeat_disable;
+uniform vec2 dark_size = vec2(1.0);
 varying vec3 wpos;
 
 float hash(vec2 p) {
@@ -242,6 +245,6 @@ void fragment() {
 	} else if (margin < rim * 1.4) {
 		col.rgb *= 0.8;  // 안쪽 깊이 띠
 	}
-	ALBEDO = col.rgb * COLOR.rgb;
+	ALBEDO = col.rgb * COLOR.rgb * (dark_on ? texture(dark_tex, wpos.xz / dark_size).r : 1.0);
 	ALPHA = col.a;
 }

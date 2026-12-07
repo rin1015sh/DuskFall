@@ -392,6 +392,8 @@ func _pose_key(name: String, t: float) -> String:
 
 
 func pose(name: String, t: float) -> void:
+	if not on_screen:  # 화면 밖은 그리지 않는다(doll_rig.on_screen)
+		return
 	var sig := _pose_key(name, t)
 	if sig == _pose_sig:
 		return

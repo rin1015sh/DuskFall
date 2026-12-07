@@ -74,6 +74,7 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 				pts.append(_cell(q))
 			i["patrol"] = pts
 		info[s["id"]] = i
+	grid.warm_steps()  # 걸음 기억을 로딩 때 채움(첫 길찾기 멈칫 없게 — 렉 줄이기 3차)
 	var traps: Array = []
 	for t: Dictionary in map.get("traps", []):
 		var tt := t.duplicate(true)

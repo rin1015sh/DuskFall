@@ -253,6 +253,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	grid = g
 	grid.take_changes()  # 맵을 채우며 쌓인 기록은 버린다(처음엔 전부 쌓는다)
 	map = map_data
+	_biome_memo = ""
 	# 드리운 그림자: 해가 있는 맵(밝음·어스름)만, 도트 화면에서
 	Kit3D.cast_strength = 0.0 if art_dots <= 0.0 else {"bright": 0.45, "dim": 0.26}.get(String(map.get("light", "bright")), 0.0)
 	sorted = sorted_layer
@@ -309,6 +310,7 @@ func _batch_decor(into: Node3D = null) -> void:
 	if into == null:
 		into = sorted
 	if not batch_decor or art_dots <= 0.0:
+		_vdecor = []
 		return
 	var keep := {}
 	for lst: Array in _props_at.values():
@@ -320,7 +322,8 @@ func _batch_decor(into: Node3D = null) -> void:
 			continue
 		hs.append(n)
 	# 물 반사: 묶은 판은 늘 거울용 짝(발을 바닥에 내린 판)을 함께 둔다 — 거울은 화면에 보이는 물만 그리니 물 없는 곳 짝은 그리지 않는다
-	Kit3D.batch(hs, into, 16, [PixelView.MAIN_ONLY_LAYER, PixelView.REFL_LAYER] if reflect_doubles else [])
+	Kit3D.batch(hs, into, 16, [PixelView.MAIN_ONLY_LAYER, PixelView.REFL_LAYER] if reflect_doubles else [], _vdecor)
+	_vdecor = []
 	_prof("batch_decor")
 
 
@@ -520,11 +523,40 @@ func ground_normal(p: Vector2) -> Vector3:
 func _lay_on_ground(node: Node3D) -> void:
 	if natural == null or String(node.get_meta("kit_layer", "")) != "decal" or node.rotation.x == 0.0:
 		return
-	var n := ground_normal(Vector2(node.position.x, node.position.z))
+	node.transform = _lay_xform(node.transform)
+
+
+## _lay_on_ground의 변환 계산(눕힌 판만 — 노드 없는 묶음 장식 _decor도 같은 식)
+func _lay_xform(xf: Transform3D) -> Transform3D:
+	var n := ground_normal(Vector2(xf.origin.x, xf.origin.z))
 	if n.y < 0.6:
 		n = Vector3(n.x, 0.6, n.z).normalized()
-	node.basis = Basis(Quaternion(Vector3.UP, n)) * node.basis
-	node.position.y += 0.01
+	return Transform3D(Basis(Quaternion(Vector3.UP, n)) * xf.basis, xf.origin + Vector3(0, 0.01, 0))
+
+
+## 움직이지 않는 장식 하나(잔풀·꽃·돌멩이 등 — 렉 줄이기 3차 2026-12-07): 묶음 그리기가 켜져 있고 묶을 수 있는 판이면
+## 노드 없이 묶음 재료만 모은다(_vdecor → _batch_decor가 노드로 만든 것과 같은 묶음으로). 아니면 예전처럼 노드를 만든다.
+## decal_lift = 눕힌 판이면 V.LIFT만큼 올림, lay = 비탈에 눕힘(_lay_on_ground).
+var _vdecor: Array = []
+
+
+func _decor(dk: RefCounted, id: String, v: String, flip: bool, pos: Vector3, tint: Color, decal_lift := false, lay := false) -> void:
+	if decal_lift and String(dk.info(id).get("layer", "stand")) == "decal":
+		pos.y += V.LIFT
+	if batch_decor and art_dots > 0.0 and not Kit3D.BATCH_SKIP.has(id) and not Kit3D.GLOWING.has(id):
+		var pr: Dictionary = Kit3D.batch_proto(dk, id, v, flip)
+		if not pr.is_empty():
+			var xf := Transform3D(pr["basis"], pos)
+			if lay and natural != null and pr["layer"] == "decal" and pr["flat"]:
+				xf = _lay_xform(xf)
+			_vdecor.append({"xform": xf, "parts": pr["parts"], "tint": tint})
+			return
+	var node: Node3D = Kit3D.make(dk, id, v, {"flip": flip})
+	node.position = pos
+	Kit3D.tint(node, tint)
+	sorted.add_child(node)
+	if lay:
+		_lay_on_ground(node)
 
 ## 절벽 위 가장자리·아래 발치에 풀·바위를 흩는다(칸·방향으로 정한 난수 — 매번 같은 배치).
 ## 오르기 지점·물체·맵 이동 칸은 비운다.
@@ -647,13 +679,7 @@ func _build_scatter() -> void:
 			for j in clump:
 				var q := pt + (Vector2(_rand(c, Vector2i(i, 10 + j), 47), _rand(c, Vector2i(i, 20 + j), 53)) - Vector2(0.5, 0.5)) * (0.3 if j > 0 else 0.0)
 				var vj := v if j == 0 else vs[int(_rand(c, Vector2i(i, 30 + j), 59) * vs.size()) % vs.size()]
-				var node: Node3D = Kit3D.make(dk, id, vj, {"flip": _rand(c, Vector2i(i, 7 + j), 41) < 0.5})
-				node.position = Vector3(q.x, ground_at(q) if natural != null else float(grid.height(c)), q.y)
-				if String(node.get_meta("kit_layer", "")) == "decal":
-					node.position.y += V.LIFT
-				Kit3D.tint(node, tint)
-				sorted.add_child(node)
-				_lay_on_ground(node)
+				_decor(dk, id, vj, _rand(c, Vector2i(i, 7 + j), 41) < 0.5, Vector3(q.x, ground_at(q) if natural != null else float(grid.height(c)), q.y), tint, true, true)
 
 
 ## 맵 둘레: 맵 밖 바닥(맵 바닥과 이어 섞는 칸 데이터 + 둘레 바닥·얼룩) + 막는 띠(큰 나무·바위) + 그 너머 드문 나무·바위·풀
@@ -775,15 +801,22 @@ func _build_surround() -> void:
 			var vs2: PackedStringArray = dk.variants("tuft")
 			for j in tufts:
 				var q := Vector2(c) + Vector2(_rand(c, Vector2i(8, j), 97), _rand(c, Vector2i(9, j), 101))
-				var n2: Node3D = Kit3D.make(dk, "tuft", vs2[int(_rand(c, Vector2i(10, j), 103) * vs2.size()) % vs2.size()], {"flip": _rand(c, Vector2i(11, j), 107) < 0.5})
-				n2.position = Vector3(q.x, _edge_height(q), q.y)
-				Kit3D.tint(n2, tint)
-				sorted.add_child(n2)
+				var tv2 := vs2[int(_rand(c, Vector2i(10, j), 103) * vs2.size()) % vs2.size()]
+				_decor(dk, "tuft", tv2, _rand(c, Vector2i(11, j), 107) < 0.5, Vector3(q.x, _edge_height(q), q.y), tint)
 
 
 ## 둘레 지형: 풀 바닥이 40% 넘으면 숲, 아니면 바위 땅
 ## 둘레 지형 고르기: 풀 40%↑ 숲, 어두운 맵 = 동굴(판석·실내 바닥 40%↑면 던전), 포장 길 40%↑ 마을, 실내 바닥 40%↑ 던전, 나머지 바위 땅
+var _biome_memo := ""  # 맵을 만들 때 한 번 정한다(둘레 그림이 그때 정해진다 — 빛이 바뀔 때마다 맵 전체를 세지 않게, 렉 줄이기 3차)
+
+
 func _surround_biome() -> String:
+	if _biome_memo == "":
+		_biome_memo = _surround_biome_count()
+	return _biome_memo
+
+
+func _surround_biome_count() -> String:
 	var open := 0
 	var green := 0
 	var street := 0
@@ -1239,16 +1272,12 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 		if open_south and _rand(c, Vector2i(10, 0), 269) < float(RUIN_DECOR["foot_tuft"]):
 			for j in 1 + int(_rand(c, Vector2i(11, 0), 271) * 2.5):
 				var q := Vector2(c.x + _rand(c, Vector2i(12, j), 277), c.y + 1.06 + _rand(c, Vector2i(13, j), 281) * 0.12)
-				var tn: Node3D = Kit3D.make(dk, "tuft", tv[int(_rand(c, Vector2i(14, j), 283) * tv.size()) % tv.size()], {"flip": _rand(c, Vector2i(15, j), 293) < 0.5})
-				tn.position = Vector3(q.x, float(grid.height(south)), q.y)
-				Kit3D.tint(tn, tint)
-				sorted.add_child(tn)
+				var tvj := tv[int(_rand(c, Vector2i(14, j), 283) * tv.size()) % tv.size()]
+				_decor(dk, "tuft", tvj, _rand(c, Vector2i(15, j), 293) < 0.5, Vector3(q.x, float(grid.height(south)), q.y), tint)
 		if _rand(c, Vector2i(16, 0), 307) < float(RUIN_DECOR["top_tuft"]):
 			var q2 := Vector2(c.x + 0.15 + _rand(c, Vector2i(17, 0), 311) * 0.7, c.y + 0.2 + _rand(c, Vector2i(18, 0), 313) * 0.6)
-			var tn2: Node3D = Kit3D.make(dk, "tuft", tv[int(_rand(c, Vector2i(19, 0), 317) * tv.size()) % tv.size()], {"flip": _rand(c, Vector2i(20, 0), 331) < 0.5})
-			tn2.position = Vector3(q2.x, top + CAP_H.y * 0.5, q2.y)
-			Kit3D.tint(tn2, _tint(c) if not open_south else tint)
-			sorted.add_child(tn2)
+			var tvk := tv[int(_rand(c, Vector2i(19, 0), 317) * tv.size()) % tv.size()]
+			_decor(dk, "tuft", tvk, _rand(c, Vector2i(20, 0), 331) < 0.5, Vector3(q2.x, top + CAP_H.y * 0.5, q2.y), _tint(c) if not open_south else tint)
 
 
 ## 맵 밖 점의 바닥 높이: 가장 가까운 놀이 영역 점(자연 지형은 그려진 바닥, 벽 칸은 벽이 서는 바닥)
@@ -1444,7 +1473,7 @@ var _in_chunk := false
 
 
 func _dark_mats() -> Array:
-	return [_mats.get("floors"), _mats.get("wall_tops"), _mats.get("wall_faces"), _mats.get("ruin_tops")]
+	return [_mats.get("floors"), _mats.get("wall_tops"), _mats.get("wall_faces"), _mats.get("ruin_tops"), _mats.get("floors_overlay")]
 
 
 func _init_dark_tex() -> void:
@@ -1929,8 +1958,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		_compact_palette()
 		water_dirty.merge(_water_n)
 	_prof("surf_cells")
-	# 판 그물: 판 칸이 달라졌거나 빛이 달라진 덩어리만(어둠을 정점 색에 굽는다)
-	water_dirty.merge(lit)
+	# 판 그물: 판 칸이 달라진 덩어리만(어둠은 셰이더가 _dark_tex로 — 빛만 바뀌면 다시 쌓지 않는다)
 	for k: Vector2i in (_all_chunks() if full else _chunks_of(water_dirty, 1)):
 		_build_water_chunk(k)
 	_prof("surf_water")
@@ -2189,6 +2217,12 @@ func _compact_palette() -> void:
 
 ## 덩어리 하나의 판 표면 그물: 판 칸과 그 둘레(셰이더가 흔든 가장자리를 그린다). 어둠은 바닥과 같게 모서리마다 이웃 평균.
 func _build_water_chunk(ch: Vector2i) -> void:
+	_in_chunk = true  # 어둠은 셰이더가(_dark_tex) — 정점 색은 흰색
+	_build_water_chunk_inner(ch)
+	_in_chunk = false
+
+
+func _build_water_chunk_inner(ch: Vector2i) -> void:
 	var rect := _chunk_rect(ch)
 	var water := MeshBuilder.new()
 	var fsize := _sheet_size("floors")

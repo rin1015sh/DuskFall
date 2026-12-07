@@ -263,8 +263,8 @@ static func _batch_info(s: Sprite3D) -> Dictionary:
 ## MultiMeshInstance3D로 바꾼다. 묶은 노드는 지운다. 돌려줌: 묶은 holder 수(묶을 수 없는 것은 그대로).
 ## split_layers = [본 화면만 층, 거울만 층]이면 서 있는 판은 두 벌(거울 짝은 발 들림 foot_lift를 뺀 자리 — map_view._build_refl_doubles와 같음),
 ## 드리운 그림자는 한 벌(두 카메라 다).
-static func batch(holders: Array, parent: Node3D, chunk: int = 8, split_layers: Array = []) -> int:
-	var plan := batch_plan(holders, chunk, split_layers)
+static func batch(holders: Array, parent: Node3D, chunk: int = 8, split_layers: Array = [], virtual: Array = []) -> int:
+	var plan := batch_plan(holders, chunk, split_layers, virtual)
 	for h: Node3D in plan["done"]:
 		h.get_parent().remove_child(h)
 		h.free()
@@ -294,79 +294,116 @@ static func batch(holders: Array, parent: Node3D, chunk: int = 8, split_layers: 
 	return (plan["done"] as Array).size()
 
 
+## 판 묶음 재료: holder(Kit3D.make 결과)의 판 조각들 — 묶을 수 없으면 [](판 Sprite·드리운 그림자 CastShadow만 든 것, 모두 보이고 표 셰이더로 묶일 것).
+static func batch_parts(h: Node3D) -> Array:
+	if h.get_child_count() == 0:
+		return []
+	var parts: Array = []
+	for ch: Node in h.get_children():
+		var info: Dictionary = _batch_info(ch as Sprite3D) if ch is Sprite3D and (ch.name == "Sprite" or ch.name == "CastShadow") else {}
+		if info.is_empty() or not (ch as Sprite3D).visible:
+			return []
+		var s := ch as Sprite3D
+		parts.append({"name": String(s.name), "info": info, "tex": s.texture, "local": s.transform, "flip": s.flip_h, "mod": s.modulate,
+			"lift": s.get_meta("foot_lift", Vector3.ZERO), "ps": s.pixel_size,
+			"prio": (s.material_override as ShaderMaterial).render_priority if s.material_override != null else s.render_priority})
+	return parts
+
+
+## 묶음 원형(렉 줄이기 3차 2026-12-07): 같은 (꾸러미, id, 변형, 뒤집기, 드리운 그림자 세기)의 판은 모양이 같다 — 한 번만 만들어 묶음 재료만 기억한다.
+## 돌려줌 {basis: holder 기울기·크기, layer, flat, parts} 또는 {}(묶을 수 없음 — 움직이는 그림 등). 수만 개 잔풀을 노드 없이 묶는 데 쓴다(map_view._decor).
+static var _protos := {}
+
+
+static func batch_proto(kit: RefCounted, id: String, variant: String, flip: bool) -> Dictionary:
+	var key := "%d|%s|%s|%s|%.4f" % [kit.get_instance_id(), id, variant, flip, cast_strength]
+	if _protos.has(key):
+		return _protos[key]
+	var h := make(kit, id, variant, {"flip": flip})
+	var parts := batch_parts(h)
+	var out := {} if parts.is_empty() else {"basis": h.basis, "layer": String(h.get_meta("kit_layer", "")), "flat": h.rotation.x != 0.0, "parts": parts}
+	h.free()
+	_protos[key] = out
+	return out
+
+
 ## 묶음 계획(노드는 건드리지 않음 — 테스트가 본다): {done: 묶을 holder들, groups: [{tb: {mat, frames}, items: [[깊이, xform, 조각 번호, 뒤집기, 색]] (먼 것부터), aabb, layers}]}
-static func batch_plan(holders: Array, chunk: int = 8, split_layers: Array = []) -> Dictionary:
-	var groups := {}  # 키 → {tb, items: [[깊이, xform, idx, flip, color]], aabb}
-	var tables := {}  # 재질 키 → {mat, keys, frames}
-	var cos_p := cos(V.PITCH)
-	var sin_p := V.SIN_P
+## virtual = 노드 없는 묶음 재료 [{xform: holder 변환, parts: batch_parts 결과(batch_proto), tint: 판 색 또는 null}] — 노드로 만든 것과 같은 묶음이 된다.
+static func batch_plan(holders: Array, chunk: int = 8, split_layers: Array = [], virtual: Array = []) -> Dictionary:
+	var st := {"groups": {}, "tables": {}, "chunk": chunk, "split": split_layers, "cos": cos(V.PITCH), "sin": V.SIN_P}
 	var done_list: Array = []
 	for h: Node3D in holders:
-		var parts: Array = []
-		var ok := h.get_child_count() > 0
-		for ch: Node in h.get_children():
-			var info: Dictionary = _batch_info(ch as Sprite3D) if ch is Sprite3D and (ch.name == "Sprite" or ch.name == "CastShadow") else {}
-			if info.is_empty() or not (ch as Sprite3D).visible:
-				ok = false
-				break
-			parts.append([ch, info])
-		if not ok:
+		var parts := batch_parts(h)
+		if parts.is_empty():
 			continue
-		for pr: Array in parts:
-			var s: Sprite3D = pr[0]
-			var info: Dictionary = pr[1]
-			var tex := s.texture as AtlasTexture
-			var tkey: String = info["tkey"]
-			while tables.has(tkey) and (tables[tkey]["keys"] as Dictionary).size() >= BATCH_TABLE and not (tables[tkey]["keys"] as Dictionary).has(_frame_key(tex.region, info)):
-				tkey += "+"
-			if not tables.has(tkey):
-				var mat := ShaderMaterial.new()
-				mat.shader = _batch_shader(info["kind"])
-				mat.render_priority = (s.material_override as ShaderMaterial).render_priority if s.material_override != null else s.render_priority
-				mat.set_shader_parameter("texture_albedo", tex.atlas)
-				mat.set_shader_parameter("sheet_px", tex.atlas.get_size())
-				mat.set_shader_parameter("pixel_size", s.pixel_size)
-				if info["kind"] == "cast":
-					mat.set_shader_parameter("strength", info["strength"])
-				tables[tkey] = {"mat": mat, "keys": {}, "frames": []}
-			var tb: Dictionary = tables[tkey]
-			var r := tex.region
-			var fkey := _frame_key(r, info)
-			if not (tb["keys"] as Dictionary).has(fkey):
-				tb["keys"][fkey] = (tb["frames"] as Array).size()
-				(tb["frames"] as Array).append(Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
-			var ck := Vector2i(floori(h.position.x / chunk), floori(h.position.z / chunk))
-			var copies: Array = [[1, h.transform * s.transform]]
-			if not split_layers.is_empty() and s.name == "Sprite":
-				var lift: Vector3 = s.get_meta("foot_lift", Vector3.ZERO)
-				var st := s.transform
-				st.origin -= lift
-				copies = [[int(split_layers[0]), h.transform * s.transform], [int(split_layers[1]), h.transform * st]]
-			for cp: Array in copies:
-				var xf: Transform3D = cp[1]
-				var gkey := "%s#%s#%d" % [tkey, ck, cp[0]]
-				if not groups.has(gkey):
-					groups[gkey] = {"tb": tb, "items": [], "aabb": AABB(xf.origin, Vector3.ZERO), "layers": cp[0]}
-				var g: Dictionary = groups[gkey]
-				g["items"].append([xf.origin.y * sin_p + xf.origin.z * cos_p, xf, int(tb["keys"][fkey]), 1.0 if s.flip_h else 0.0, s.modulate])
-				var half := Vector3(r.size.x, r.size.y, 0.0) * s.pixel_size * 0.5
-				var ab: AABB = g["aabb"]
-				for cx: float in [-1.0, 1.0]:
-					for cy: float in [-1.0, 1.0]:
-						ab = ab.expand(xf * Vector3(half.x * cx, half.y * cy, 0.0))
-				g["aabb"] = ab
+		_plan_add(st, h.transform, parts, null)
 		done_list.append(h)
-	for tb: Dictionary in tables.values():
+	for vr: Dictionary in virtual:
+		_plan_add(st, vr["xform"], vr["parts"], vr.get("tint"))
+	for tb: Dictionary in (st["tables"] as Dictionary).values():
 		var fr := PackedVector4Array(tb["frames"])
 		fr.resize(BATCH_TABLE)
 		(tb["mat"] as ShaderMaterial).set_shader_parameter("frames", fr)
 		tb["frames"] = fr
 	var out: Array = []
+	var groups: Dictionary = st["groups"]
 	for gkey: String in groups:
 		var g: Dictionary = groups[gkey]
 		(g["items"] as Array).sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])  # 먼 것(깊이 작음)부터
 		out.append(g)
 	return {"done": done_list, "groups": out}
+
+
+static func _plan_add(st: Dictionary, hxf: Transform3D, parts: Array, tint: Variant) -> void:
+	var groups: Dictionary = st["groups"]
+	var tables: Dictionary = st["tables"]
+	var chunk: int = st["chunk"]
+	var split_layers: Array = st["split"]
+	var cos_p: float = st["cos"]
+	var sin_p: float = st["sin"]
+	for pr: Dictionary in parts:
+		var info: Dictionary = pr["info"]
+		var tex := pr["tex"] as AtlasTexture
+		var tkey: String = info["tkey"]
+		while tables.has(tkey) and (tables[tkey]["keys"] as Dictionary).size() >= BATCH_TABLE and not (tables[tkey]["keys"] as Dictionary).has(_frame_key(tex.region, info)):
+			tkey += "+"
+		if not tables.has(tkey):
+			var mat := ShaderMaterial.new()
+			mat.shader = _batch_shader(info["kind"])
+			mat.render_priority = int(pr["prio"])
+			mat.set_shader_parameter("texture_albedo", tex.atlas)
+			mat.set_shader_parameter("sheet_px", tex.atlas.get_size())
+			mat.set_shader_parameter("pixel_size", pr["ps"])
+			if info["kind"] == "cast":
+				mat.set_shader_parameter("strength", info["strength"])
+			tables[tkey] = {"mat": mat, "keys": {}, "frames": []}
+		var tb: Dictionary = tables[tkey]
+		var r := tex.region
+		var fkey := _frame_key(r, info)
+		if not (tb["keys"] as Dictionary).has(fkey):
+			tb["keys"][fkey] = (tb["frames"] as Array).size()
+			(tb["frames"] as Array).append(Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
+		var ck := Vector2i(floori(hxf.origin.x / chunk), floori(hxf.origin.z / chunk))
+		var local: Transform3D = pr["local"]
+		var copies: Array = [[1, hxf * local]]
+		if not split_layers.is_empty() and pr["name"] == "Sprite":
+			var lt := local
+			lt.origin -= pr["lift"]
+			copies = [[int(split_layers[0]), hxf * local], [int(split_layers[1]), hxf * lt]]
+		var col: Color = tint if tint != null and pr["name"] == "Sprite" else pr["mod"]
+		var half := Vector3(r.size.x, r.size.y, 0.0) * float(pr["ps"]) * 0.5
+		for cp: Array in copies:
+			var xf: Transform3D = cp[1]
+			var gkey := "%s#%s#%d" % [tkey, ck, cp[0]]
+			if not groups.has(gkey):
+				groups[gkey] = {"tb": tb, "items": [], "aabb": AABB(xf.origin, Vector3.ZERO), "layers": cp[0]}
+			var g: Dictionary = groups[gkey]
+			g["items"].append([xf.origin.y * sin_p + xf.origin.z * cos_p, xf, int(tb["keys"][fkey]), 1.0 if pr["flip"] else 0.0, col])
+			var ab: AABB = g["aabb"]
+			for cx: float in [-1.0, 1.0]:
+				for cy: float in [-1.0, 1.0]:
+					ab = ab.expand(xf * Vector3(half.x * cx, half.y * cy, 0.0))
+			g["aabb"] = ab
 
 
 static func _frame_key(r: Rect2, _info: Dictionary) -> String:

@@ -1,7 +1,7 @@
 extends SceneTree
 ## 큰 맵 성능 측정(맵 제작 방식 교체 1단계). 메모리에서 시험 맵을 만들어(기존 맵을 바둑판처럼 이어 붙임)
 ## 화면 만들기·갱신·길찾기 시간을 잰다. 파일은 만들지 않는다.
-## 실행: godot --headless --path . -s res://tools/perf_map.gd -- --base=hill_path --tiles=7x11 [--pixel=0]
+## 실행: godot --headless --path . -s res://tools/perf_map.gd -- --base=hill_path --tiles=7x11 [--pixel=0] [--terrain_cache=1]
 ##       도형 층 맵(--base=ashbrook_vale)은 그대로 잰다.
 ## 결과: 단계별 ms(map_view.profile), 갱신(바뀐 것 없음·칸 하나 표면), 길찾기(먼 곳·못 가는 곳), 노드 수.
 
@@ -93,6 +93,8 @@ func _run() -> void:
 	DungeonKit.art_dir = "res://assets/pixel_kit" if pixel else ""
 	MapView.art_dots = 32.0 if pixel else 0.0
 	MapView.reflect_doubles = pixel
+	# 자연 지형 계산 기억(user:// 파일)은 기본 끔 — 계산 시간을 잰다. --terrain_cache=1이면 켬(두 번째 실행부터 기억에서)
+	load("res://scenes/battle/terrain_natural.gd").cache_on = a.get("terrain_cache", "0") != "0"
 	var db: Node = root.get_node("RulesDB")
 	var id := "perf_%s" % base_id
 	var base_map: Dictionary = db.get_entry("map", base_id)
@@ -154,6 +156,9 @@ func _run() -> void:
 	var r: Dictionary = g.find_path(p, far)
 	print("path far %s len %d: %.1f ms" % [str(far), r.get("path", []).size(), float(Time.get_ticks_usec() - t0) / 1000.0])
 	t0 = Time.get_ticks_usec()
+	r = g.find_path(p, far)
+	print("path far again (걸음 기억 찬 뒤): %.1f ms" % [float(Time.get_ticks_usec() - t0) / 1000.0])
+	t0 = Time.get_ticks_usec()
 	r = g.find_path(p, Vector2i(0, 0))
 	print("path unreachable: %.1f ms" % [float(Time.get_ticks_usec() - t0) / 1000.0])
 	t0 = Time.get_ticks_usec()
@@ -172,4 +177,7 @@ func _run() -> void:
 	t0 = Time.get_ticks_usec()
 	r = open_g.find_path(p, Vector2i(g.size.x - 1, g.size.y - 1))
 	print("path open field corner-to-corner len %d: %.1f ms" % [r.get("path", []).size(), float(Time.get_ticks_usec() - t0) / 1000.0])
+	t0 = Time.get_ticks_usec()
+	r = open_g.find_path(p, Vector2i(g.size.x - 1, g.size.y - 1))
+	print("path open field again: %.1f ms" % [float(Time.get_ticks_usec() - t0) / 1000.0])
 	quit()

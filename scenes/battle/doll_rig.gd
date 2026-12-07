@@ -1079,7 +1079,14 @@ func _pose_key(name: String, t: float) -> String:
 	return "%s|%s|%s|%.4f|%d" % [nm, q, str(t >= length), _yaw(name, t), facing]
 
 
+## 화면 밖·안 보이는 캐릭터는 자세를 바꾸지 않고 창도 다시 그리지 않는다(렉 줄이기 3차 — actor_view가 매 프레임 정함).
+## 화면에 다시 들어오면 그때 자세로 한 번 그린다(_pose_sig를 그대로 두었으니).
+var on_screen := true
+
+
 func pose(name: String, t: float) -> void:
+	if not on_screen:
+		return
 	var sig := _pose_key(name, t)
 	if sig == _pose_sig:
 		return

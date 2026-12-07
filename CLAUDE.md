@@ -53,6 +53,9 @@ BG3류 CRPG. 타일 격자 + 2D 일러스트 3/4 탑뷰(위에서 살짝 비스�
   2차(2026-12-07): 지형 어둠은 정점 색이 아니라 칸 어둠 그림(map_view._dark_tex — terrain·floor 셰이더가 곱함, 빛만 바뀌면 그물 그대로), 빛 지도는 바뀐 칸·옮긴 광원 네모만(_build_lighting),
   AI 길은 한 번의 다익스트라(GridWorld.path_costs·path_to)·칸별 걸음 기억(_step_v — 바뀐 칸 둘레 3×3 지움), 리허설은 격자 칸 배열을 나눠 쓰고 고칠 때 복사(GridWorld._own·rehearsal_shared),
   초상 줄·파티 카드는 서명이 바뀔 때만, 장식은 장면 밖 받침에서 묶은 뒤 넣음. 측정 `--pf_live=1`(시간에 따라 걷기).
+  3차(2026-12-07): 1칸 생물 길찾기 빠른 판(GridWorld._find_path_1 — 일반 판과 같은 길, slow_paths로 비교)·걸음 기억은 로딩 때 한꺼번에(warm_steps),
+  잔풀 등 장식은 노드 없이 묶음 재료로(map_view._decor → Kit3D.batch_proto), 자연 지형 계산 기억(terrain_natural cache — 높이·벽·스크립트 해시, user://terrain_cache, 시험은 파일 끔),
+  둘레 지형 종류는 만들 때 한 번(_biome_memo), 물 판 어둠도 셰이더 그림, 화면 밖 인형은 안 그림(doll_rig.on_screen).
 - 자유 탐험(2026-11-29, changes.md): 화면은 Exploration.live = true로 매 프레임 advance(delta) — walk_to(생물, 칸, 찍은 점, 도착 콜백)는 길만 정하고 시간에 따라 걷는다
   (곡선 = 칸 경계 M → 칸 가운데를 둥글게, 발이 경계를 넘을 때 grid.move_creature, 막히면 서 있는 파티원과 자리 바꿈·1초 넘게 막히면 멈춤). pos_of = 화면이 따를 연속 위치
   (actor_view.free_pos — 전투면 null이라 칸 가운데로 미끄러짐), push_dir = WASD 이어 걷기(끝 0.55칸 전에 다음 칸을 이어 붙임·벽이면 옆으로), take_lead = 고른 묶인 파티원이 앞장,

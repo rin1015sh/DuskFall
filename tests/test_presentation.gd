@@ -160,6 +160,42 @@ func test_natural_terrain_slopes_and_cliffs() -> void:
 		prev = hgt
 
 
+## 자연 지형 계산 기억(렉 줄이기 3차): 같은 높이·벽이면 기억한 결과 = 계산한 결과, 높이가 바뀌면 다시 계산한다(파일 기억도 같은 값).
+func test_natural_terrain_cache() -> void:
+	const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
+	var rows := ["000000", "033330", "032130", "033330", "000000"]
+	TerrainNatural.cache_on = false
+	var plain: RefCounted = TerrainNatural.new(make_grid(rows))
+	TerrainNatural.cache_on = true
+	var first: RefCounted = TerrainNatural.new(make_grid(rows))
+	var again: RefCounted = TerrainNatural.new(make_grid(rows))
+	for k: String in ["_h", "_pos", "_nrm", "_steep", "_ao", "_shadow", "_valid", "_calm", "_sun_max"]:
+		assert_eq(hash(again.get(k)), hash(plain.get(k)), "기억 = 계산 %s" % k)
+		assert_eq(hash(first.get(k)), hash(plain.get(k)), "처음 계산도 같음 %s" % k)
+	assert_eq(str(again.vh), str(plain.vh), "비탈 층 같음")
+	assert_near(again.ground_at(Vector2(2.3, 2.6)), plain.ground_at(Vector2(2.3, 2.6)), 0.0001, "그려진 높이 같음")
+	# 높이가 다르면 다른 결과
+	var g2 := make_grid(rows)
+	g2.set_height(Vector2i(3, 2), 3)
+	var changed: RefCounted = TerrainNatural.new(g2)
+	assert_true(hash(changed._h) != hash(plain._h), "높이가 바뀌면 다시 계산")
+	# 파일 기억: 쓰고 메모리를 비운 뒤 읽어도 같다(시험 폴더 대신 user:// — 끝나고 지운다)
+	TerrainNatural.disk_cache = true
+	TerrainNatural._mem.clear()
+	TerrainNatural._mem_order.clear()
+	var wrote: RefCounted = TerrainNatural.new(make_grid(rows))
+	TerrainNatural._mem.clear()
+	TerrainNatural._mem_order.clear()
+	var read: RefCounted = TerrainNatural.new(make_grid(rows))
+	var key: String = read._cache_key()
+	DirAccess.remove_absolute("%s/%s.bin" % [TerrainNatural.CACHE_DIR, key])
+	TerrainNatural.disk_cache = false
+	assert_eq(hash(wrote._shadow), hash(plain._shadow), "파일에 쓴 것 = 계산")
+	assert_true(read.from_cache and again.from_cache and not first.from_cache, "기억에서 꺼냄(파일·메모리)")
+	assert_eq(hash(read._pos), hash(plain._pos), "파일에서 읽은 것 = 계산")
+	assert_eq(str(read.vh), str(plain.vh), "파일에서 읽은 비탈 층 같음")
+
+
 ## 자연 지형 맵: 바닥·바위 면·장식·사다리, 하이라이트가 쓰는 바닥 높이
 func test_map_view_natural_terrain() -> void:
 	var g := make_grid(["33333", "33333", "00000", "00000"])

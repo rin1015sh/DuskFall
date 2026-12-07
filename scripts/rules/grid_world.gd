@@ -276,10 +276,8 @@ const _DIR_BIT := [7, 3, 5, 1, -1, 0, 6, 2, 4]  # (d.y + 1) * 3 + (d.x + 1) → 
 
 func _step_entry(i: int, c: Vector2i) -> void:
 	if _step_v.size() != size.x * size.y:
-		_step_v.resize(size.x * size.y)
-		_step_v.fill(0)
-		_step_m.resize(size.x * size.y)
-		_step_c.resize(size.x * size.y)
+		warm_steps()  # 처음엔 맵 전체를 한꺼번에(칸마다보다 훨씬 빠르다)
+		return
 	var m := 0
 	for k in 8:
 		if _can_step_raw(c, c + DIRS_8[k], false, false):
@@ -290,6 +288,77 @@ func _step_entry(i: int, c: Vector2i) -> void:
 		cost = maxi(cost, int(RulesDB.get_entry("surface", surface_id(c)).get("move_cost", 0)))
 	_step_c[i] = clampi(cost, 0, 255)
 	_step_v[i] = 1
+
+
+## 걸음 기억을 맵 전체에 한꺼번에 채운다(맵 로딩 때 — 첫 길찾기가 칸마다 _step_entry를 부르며 멈칫하지 않게).
+## 결과는 _step_entry를 칸마다 부른 것과 같다(tests/test_big_map.gd). 이미 채워진 칸은 그대로 둔다.
+func warm_steps() -> void:
+	var w := size.x
+	var hgt := size.y
+	var n := w * hgt
+	if n == 0:
+		return
+	if _step_v.size() != n:
+		_step_v.resize(n)
+		_step_v.fill(0)
+		_step_m.resize(n)
+		_step_c.resize(n)
+	var solid := PackedByteArray()  # blocks_movement
+	solid.resize(n)
+	var corner := PackedByteArray()  # _corner_blocks
+	corner.resize(n)
+	var climb := PackedByteArray()
+	climb.resize(n)
+	for i in n:
+		var f: Dictionary = _flags[i]
+		if f.is_empty():
+			continue
+		if f.has("wall") or f.has("impassable"):
+			solid[i] = 1
+			corner[i] = 1
+		if f.has("climb"):
+			climb[i] = 1
+	for oc: Vector2i in objects:
+		if in_bounds(oc) and (objects[oc] as Dictionary).get("blocks_movement", true):
+			solid[oc.y * w + oc.x] = 1
+	for y in hgt:
+		for x in w:
+			var i := y * w + x
+			if _step_v[i] != 0:
+				continue
+			var m := 0
+			var h0 := _height[i]
+			for k in 8:
+				var d: Vector2i = DIRS_8[k]
+				var nx := x + d.x
+				var ny := y + d.y
+				if nx < 0 or ny < 0 or nx >= w or ny >= hgt:
+					continue
+				var ni := ny * w + nx
+				if solid[ni] == 1:
+					continue
+				if d.x != 0 and d.y != 0:
+					if corner[y * w + nx] == 1 or corner[ny * w + x] == 1:
+						continue
+				var dh := _height[ni] - h0
+				if dh >= 2 and climb[i] == 0 and climb[ni] == 0:
+					continue
+				if dh <= -2:
+					continue
+				m |= 1 << k
+			_step_m[i] = m
+			var cost := 1
+			var f: Dictionary = _flags[i]
+			if not f.is_empty() and f.has("difficult"):
+				cost = 2
+			var sv: Variant = _surface[i]
+			if sv != null and String(sv["id"]) != "":
+				var se: Dictionary = RulesDB.get_entry("surface", sv["id"])
+				if se.get("difficult", false):
+					cost = 2
+				cost = maxi(cost, int(se.get("move_cost", 0)))
+			_step_c[i] = clampi(cost, 0, 255)
+			_step_v[i] = 1
 
 
 ## 지난번 이후 바뀐 칸(칸 → Change 비트)을 돌려주고 비운다. 표현 계층(map_view.refresh)이 부른다.
@@ -479,6 +548,10 @@ func can_step_sized(from_anchor: Vector2i, to_anchor: Vector2i, creature_size: i
 	return true
 
 
+## 시험용: true면 find_path가 빠른 판(_find_path_1)을 쓰지 않는다(같은 결과인지 비교)
+var slow_paths := false
+
+
 ## 경로 탐색(A*). 결과: {"path": [칸...](출발 제외), "cost": int}. 길이 없으면 빈 Dictionary.
 ## max_cost를 넘는 길은 찾지 않는다(-1 = 제한 없음). 다른 생물 칸은 지나갈 수 없다(ignore로 예외).
 ## penalty: {칸: 추가 가중치} — AI가 위험한 표면을 돌아가게(실제 이동 비용 cost에는 넣지 않는다).
@@ -491,6 +564,8 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 	for fc in footprint(to, sz):
 		if blocks_movement(fc):
 			return {}
+	if sz == 1 and not slow_paths and not mover.is_climber() and not mover.has_flag("no_climb") and in_bounds(start):
+		return _find_path_1(mover, start, to, max_cost, ignore, penalty)
 	# 열린 목록 = 사전(칸 → 추정 비용, 넣은 순번) + 이진 힙(추정 비용, 순번). 같은 비용이면 먼저 넣은 칸
 	# (옛 사전 훑기와 같은 순서 — 같은 비용의 길이 여럿일 때 고르는 길이 같다). 힙의 낡은 항목은 꺼낼 때 버린다.
 	var open := {start: 0}
@@ -564,6 +639,105 @@ func find_path(mover: Node, to: Vector2i, max_cost: int = -1, ignore: Array = []
 					next_seq += 1
 				open[nxt] = wcost + distance(nxt, to)
 				heap.push(int(open[nxt]), int(seq[nxt]), nxt)
+	return {}
+
+
+## find_path의 보통 걸음 1칸 생물 판(렉 줄이기 3차 2026-12-07): 사전 대신 칸 번호 배열·64비트 열쇠 힙.
+## 걷는 판단·비용·같은 비용일 때 고르는 순서(추정 비용 → 넣은 순번)·다시 여는 규칙까지 아래 일반 판과 똑같다(tests/test_big_map.gd).
+func _find_path_1(mover: Node, start: Vector2i, to: Vector2i, max_cost: int, ignore: Array, penalty: Dictionary) -> Dictionary:
+	var w := size.x
+	var n := w * size.y
+	if _step_v.size() != n:
+		_step_entry(start.y * w + start.x, start)
+	var easy := _ignores_difficult(mover)
+	var blocked := PackedByteArray()  # 지나갈 수 없는 생물 칸
+	blocked.resize(n)
+	var seen_occ := {}
+	for cr: Node in _placement.keys():
+		if cr.dead:
+			continue
+		for oc in occupied_cells(cr):
+			if seen_occ.has(oc) or not in_bounds(oc):
+				continue
+			seen_occ[oc] = true
+			if cr != mover and not ignore.has(cr):
+				blocked[oc.y * w + oc.x] = 1
+	var g := PackedInt32Array()
+	g.resize(n)
+	var wg := PackedInt32Array()
+	wg.resize(n)
+	wg.fill(-1)
+	var came := PackedInt32Array()
+	came.resize(n)
+	var open_f := PackedInt32Array()  # -1 = 열린 목록에 없음
+	open_f.resize(n)
+	open_f.fill(-1)
+	var seq := PackedInt32Array()
+	seq.resize(n)
+	var has_pen := not penalty.is_empty()
+	var si := start.y * w + start.x
+	var ti := to.y * w + to.x
+	wg[si] = 0
+	open_f[si] = 0
+	var heap := _Heap64.new()
+	heap.push(0, si)
+	var next_seq := 1
+	var dxs := PackedInt32Array([1, -1, 0, 0, 1, 1, -1, -1])
+	var dys := PackedInt32Array([0, 0, 1, -1, 1, -1, 1, -1])
+	while heap.size > 0:
+		var key := heap.pop()
+		var cur := heap.out_i
+		var cf := key >> 31
+		if open_f[cur] != cf or seq[cur] != (key & 0x7fffffff):
+			continue
+		if cur == ti:
+			var path: Array[Vector2i] = []
+			var c := cur
+			while c != si:
+				path.push_front(Vector2i(c % w, c / w))
+				c = came[c]
+			return {"path": path, "cost": g[ti]}
+		open_f[cur] = -1
+		if _step_v[cur] == 0:
+			_step_entry(cur, Vector2i(cur % w, cur / w))
+		var m := _step_m[cur]
+		if m == 0:
+			continue
+		var cx := cur % w
+		var cy := cur / w
+		var gc := g[cur]
+		var hc := _height[cur]
+		for k in 8:
+			if (m >> k) & 1 == 0:
+				continue
+			var nx := cx + dxs[k]
+			var ny := cy + dys[k]
+			var ni := ny * w + nx
+			if blocked[ni] == 1:
+				continue
+			var cost: int
+			if easy:
+				cost = gc + _step_cost(Vector2i(cx, cy), Vector2i(nx, ny), true)
+			else:
+				if _step_v[ni] == 0:
+					_step_entry(ni, Vector2i(nx, ny))
+				var dh := _height[ni] - hc
+				cost = gc + int(_step_c[ni]) + (dh if dh >= 2 else 0)
+			if max_cost >= 0 and cost > max_cost:
+				continue
+			var wcost := wg[cur] + (cost - gc)
+			if has_pen:
+				wcost += int(penalty.get(Vector2i(nx, ny), 0))
+			if wg[ni] < 0 or wcost < wg[ni]:
+				g[ni] = cost
+				wg[ni] = wcost
+				came[ni] = cur
+				if open_f[ni] < 0:
+					seq[ni] = next_seq
+					next_seq += 1
+				var f := wcost + maxi(absi(nx - to.x), absi(ny - to.y))
+				open_f[ni] = f
+				heap.push((f << 31) | seq[ni], ni)
 	return {}
 
 
@@ -709,6 +883,54 @@ func reachable_from(mover: Node, ignore: Array = []) -> Dictionary:
 		_reach_cache.clear()
 	_reach_cache[key] = seen
 	return seen
+
+
+## 길찾기 열린 목록 힙(칸 번호판): 열쇠 = 추정 비용 << 31 | 순번, 작은 것부터. pop은 열쇠를 돌려주고 칸 번호는 out_i에.
+class _Heap64:
+	var k := PackedInt64Array()
+	var v := PackedInt32Array()
+	var size := 0
+	var out_i := 0
+
+	func push(key: int, idx: int) -> void:
+		var i := size
+		size += 1
+		if k.size() < size:
+			k.resize(maxi(64, size * 2))
+			v.resize(k.size())
+		while i > 0:
+			var p := (i - 1) >> 1
+			if k[p] <= key:
+				break
+			k[i] = k[p]
+			v[i] = v[p]
+			i = p
+		k[i] = key
+		v[i] = idx
+
+	func pop() -> int:
+		var top := k[0]
+		out_i = v[0]
+		size -= 1
+		if size > 0:
+			var key := k[size]
+			var idx := v[size]
+			var i := 0
+			while true:
+				var l := i * 2 + 1
+				if l >= size:
+					break
+				var r := l + 1
+				if r < size and k[r] < k[l]:
+					l = r
+				if k[l] >= key:
+					break
+				k[i] = k[l]
+				v[i] = v[l]
+				i = l
+			k[i] = key
+			v[i] = idx
+		return top
 
 
 ## 길찾기 열린 목록 힙: (비용, 순번) 작은 것부터

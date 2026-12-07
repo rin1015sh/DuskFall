@@ -335,6 +335,46 @@ func test_path_costs_match_find_path() -> void:
 			assert_eq(int(part["g"][c]), int(pc["g"][c]), "목표에서 멈춰도 비용 같음")
 
 
+## 1칸 생물 빠른 길찾기(_find_path_1)는 일반 판과 길·비용이 똑같다(렉 줄이기 3차 — 같은 비용 길이 여럿이어도 같은 길).
+func test_fast_find_path_matches_slow() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 23
+	for trial in 10:
+		var rows: Array = []
+		for y in 12:
+			var line := ""
+			for x in 15:
+				var r := rng.randf()
+				line += "#" if r < 0.16 else ("1" if r < 0.24 else ("3" if r < 0.27 else "."))
+			rows.append(line)
+		var g := make_grid(rows)
+		for k in 8:
+			g.set_flag(Vector2i(rng.randi_range(0, 14), rng.randi_range(0, 11)), "difficult")
+		var cr := make_creature({"name": "m"})
+		var start := Vector2i(rng.randi_range(0, 14), rng.randi_range(0, 11))
+		g.set_flag(start, "wall", false)
+		g.place(cr, start)
+		var others: Array = []
+		for k in 3:
+			var o := make_creature({"name": "o%d" % k})
+			var oc := Vector2i(rng.randi_range(0, 14), rng.randi_range(0, 11))
+			if oc != start and g.creature_at(oc) == null:
+				g.place(o, oc)
+				others.append(o)
+		var ignore: Array = others.slice(0, 1) if trial % 3 == 0 else []
+		var pen := {}
+		if trial % 2 == 1:
+			for k in 10:
+				pen[Vector2i(rng.randi_range(0, 14), rng.randi_range(0, 11))] = rng.randi_range(1, 4)
+		var budget := -1 if trial % 4 < 2 else 7
+		for c: Vector2i in g.all_cells():
+			g.slow_paths = true
+			var a: Dictionary = g.find_path(cr, c, budget, ignore, pen)
+			g.slow_paths = false
+			var b: Dictionary = g.find_path(cr, c, budget, ignore, pen)
+			assert_eq(str(b), str(a), "빠른 길 = 일반 길 %s (시험 %d)" % [str(c), trial])
+
+
 ## 걸음 기억(can_step·_step_cost 칸별 기억)은 칸이 바뀌어도 기억 없이 잰 것과 같다(렉 줄이기 2026-12-07).
 func test_step_cache_matches_raw() -> void:
 	var rng := RandomNumberGenerator.new()
@@ -360,3 +400,11 @@ func test_step_cache_matches_raw() -> void:
 					var dh: int = g.height(b) - g.height(a)
 					raw += dh if dh >= 2 else 0
 					assert_eq(g._step_cost(a, b, false), raw, "비용 %s→%s" % [str(a), str(b)])
+		# 맵 전체를 한꺼번에 다시 채워도(warm_steps — 맵 로딩 때) 칸마다 잰 것과 같다
+		if round % 6 == 5:
+			g._step_v.fill(0)
+			g.set_flag(Vector2i(rng.randi_range(0, 9), rng.randi_range(0, 4)), "climb", rng.randf() < 0.5)
+			g.warm_steps()
+			for a: Vector2i in g.all_cells():
+				for d: Vector2i in g.DIRS_8:
+					assert_eq(g.can_step(a, a + d), g._can_step_raw(a, a + d), "한꺼번에 채운 걸음 %s→%s (회 %d)" % [str(a), str(a + d), round])

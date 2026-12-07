@@ -122,3 +122,43 @@ func test_batch_plain_tree() -> void:
 	assert_eq((plan["done"] as Array).size(), 1, "덤불 묶임")
 	var sh: Shader = (plan["groups"][0]["tb"]["mat"] as ShaderMaterial).shader
 	assert_true(sh.code.contains("depth_prepass_alpha"), "불투명 부분 깊이(외곽선)")
+
+
+## 노드 없는 묶음 장식(Kit3D.batch_proto → batch_plan virtual — 렉 줄이기 3차)은 노드로 만들어 묶은 것과 같은 묶음이다(조각·변환·뒤집기·색·층).
+func test_batch_virtual_matches_nodes() -> void:
+	var saved := Kit3D.cast_strength
+	Kit3D.cast_strength = 0.45  # 드리운 그림자 판까지
+	var dk: RefCounted = DungeonKit.open(DECOR_KIT)
+	var kit: RefCounted = DungeonKit.open()
+	var parent: Node3D = own(Node3D.new())
+	var holders: Array = []
+	var virt: Array = []
+	var items := [[dk, "tuft", false], [dk, "flowers", true], [kit, "bush", false], [kit, "bush", true], [dk, "pebble", false]]
+	for i in 12:
+		var it: Array = items[i % items.size()]
+		var vs: PackedStringArray = (it[0] as RefCounted).variants(it[1])
+		if vs.is_empty():
+			continue
+		var v := vs[i % vs.size()]
+		var pos := Vector3(i * 1.7, 0.3 * (i % 3), i * 2.3)
+		var tint := Color(0.7 + 0.02 * i, 0.8, 0.9)
+		var h: Node3D = Kit3D.make(it[0], it[1], v, {"flip": it[2]})
+		h.position = pos
+		Kit3D.tint(h, tint)
+		parent.add_child(h)
+		holders.append(h)
+		var pr: Dictionary = Kit3D.batch_proto(it[0], it[1], v, it[2])
+		assert_false(pr.is_empty(), "원형 있음 %s" % it[1])
+		virt.append({"xform": Transform3D(pr["basis"], pos), "parts": pr["parts"], "tint": tint})
+	var layers := [PixelView.MAIN_ONLY_LAYER, PixelView.REFL_LAYER]
+	var a := Kit3D.batch_plan(holders, 16, layers)
+	var b := Kit3D.batch_plan([], 16, layers, virt)
+	Kit3D.cast_strength = saved
+	assert_eq((a["groups"] as Array).size(), (b["groups"] as Array).size(), "묶음 수 같음")
+	for gi in (a["groups"] as Array).size():
+		var ga: Dictionary = a["groups"][gi]
+		var gb: Dictionary = b["groups"][gi]
+		assert_eq(ga["layers"], gb["layers"], "층 같음")
+		assert_eq(str(ga["items"]), str(gb["items"]), "판 같음")
+		assert_eq(str(ga["aabb"]), str(gb["aabb"]), "범위 같음")
+		assert_eq(str(ga["tb"]["frames"]), str(gb["tb"]["frames"]), "조각 표 같음")

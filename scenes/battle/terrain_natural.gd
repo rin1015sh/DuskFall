@@ -77,15 +77,24 @@ func _init(g: Node) -> void:
 		_hh[c.y * _gw + c.x] = grid.height(c)
 		_fl[c.y * _gw + c.x] = 0 if grid.has_flag(c, "wall") else 1
 	var n := RES + 1
+	var key := _cache_key() if cache_on else ""
+	var hit: Dictionary = _cache_get(key) if cache_on else {}
+	if not hit.is_empty():
+		from_cache = true
+		_vals = hit["vals"]
+		_fill_vh()
+		_calm = hit["calm"]
+		_sun_max = hit["sun_max"]
+		LW = grid.size.x * LR + 1
+		LH = grid.size.y * LR + 1
+		for k: String in ["_valid", "_h", "_still", "_pos", "_steep", "_ao", "_nrm", "_shadow"]:
+			set(k, hit[k])
+		return
 	# 비탈 층: 칸 줄마다 나눠 여러 스레드로(_par) — 칸마다 (RES+1)² 높이, 평평하게 채운 칸 표시
 	var parts: Array = _par(&"_band_vh", _gh)
-	var vals: PackedFloat32Array = parts[0]
+	_vals = parts[0]
 	var flatc: PackedByteArray = parts[1]
-	for c: Vector2i in grid.all_cells():
-		if _floor(c):
-			var i0 := (c.y * _gw + c.x) * n * n
-			vh[c] = vals.slice(i0, i0 + n * n)
-			_max_h = maxf(_max_h, float(_hgt(c)))
+	_fill_vh()
 	_calm.resize(_gw * _gh)
 	for y in _gh:
 		for x in _gw:
@@ -107,6 +116,96 @@ func _init(g: Node) -> void:
 			_calm[i] = 1 if ok and fast else 0
 	_build_sun_max()
 	_build_lattice()
+	if cache_on:
+		_cache_put(key)
+
+
+func _fill_vh() -> void:
+	var n := RES + 1
+	for c: Vector2i in grid.all_cells():
+		if _floor(c):
+			var i0 := (c.y * _gw + c.x) * n * n
+			vh[c] = _vals.slice(i0, i0 + n * n)
+			_max_h = maxf(_max_h, float(_hgt(c)))
+
+
+# ---------- 계산 기억(렉 줄이기 3차 2026-12-07) ----------
+# 결과는 칸 높이·벽 배치(그리고 이 스크립트)로만 정해진다 — 같으면 지난 결과를 그대로 쓴다.
+# 메모리(같은 실행에서 다시 들어온 맵·불러오기)와 user:// 파일(지난 실행). 계산 방식은 그대로(C#·미리 굽기 결정은 ROADMAP 결정 기다림).
+static var cache_on := true
+static var disk_cache := true
+const CACHE_DIR := "user://terrain_cache"
+const CACHE_VER := 1  # 계산이 바뀌면 올린다(소스를 읽을 수 없는 내보낸 판 — 개발 중엔 소스 해시가 열쇠에 든다)
+const CACHE_KEEP := 6  # 파일은 최근 것 몇 개만
+static var _mem := {}  # 열쇠 → 결과(최근 2개)
+static var _mem_order: Array = []
+var _vals := PackedFloat32Array()
+var from_cache := false  # 기억에서 꺼냈나(시험·측정용)
+
+
+func _cache_key() -> String:
+	var hc := HashingContext.new()
+	hc.start(HashingContext.HASH_MD5)
+	hc.update(("%d,%d,%s,%d,%s|" % [_gw, _gh, fast, CACHE_VER, ProjectSettings.get_setting("application/config/version", "")]).to_utf8_buffer())
+	var src: String = (get_script() as GDScript).source_code
+	if src != "":
+		hc.update(src.md5_buffer())
+	hc.update(_hh.to_byte_array())
+	hc.update(_fl)
+	return hc.finish().hex_encode()
+
+
+func _cache_get(key: String) -> Dictionary:
+	if _mem.has(key):
+		return _mem[key]
+	if not disk_cache:
+		return {}
+	var path := "%s/%s.bin" % [CACHE_DIR, key]
+	if not FileAccess.file_exists(path):
+		return {}
+	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if f == null:
+		return {}
+	var d: Variant = f.get_var()
+	f.close()
+	if not (d is Dictionary) or String((d as Dictionary).get("key", "")) != key:
+		return {}
+	_mem_add(key, d)
+	return d
+
+
+func _cache_put(key: String) -> void:
+	var d := {"key": key, "vals": _vals, "calm": _calm, "sun_max": _sun_max}
+	for k: String in ["_valid", "_h", "_still", "_pos", "_steep", "_ao", "_nrm", "_shadow"]:
+		d[k] = get(k)
+	_mem_add(key, d)
+	if not disk_cache:
+		return
+	DirAccess.make_dir_recursive_absolute(CACHE_DIR)
+	var f := FileAccess.open_compressed("%s/%s.bin" % [CACHE_DIR, key], FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	if f == null:
+		return
+	f.store_var(d)
+	f.close()
+	# 오래된 파일 지우기
+	var da := DirAccess.open(CACHE_DIR)
+	if da == null:
+		return
+	var files: Array = []
+	for fn: String in da.get_files():
+		if fn.ends_with(".bin"):
+			files.append([FileAccess.get_modified_time("%s/%s" % [CACHE_DIR, fn]), fn])
+	files.sort()
+	while files.size() > CACHE_KEEP:
+		da.remove(String(files.pop_front()[1]))
+
+
+static func _mem_add(key: String, d: Dictionary) -> void:
+	_mem[key] = d
+	_mem_order.erase(key)
+	_mem_order.append(key)
+	while _mem_order.size() > 2:
+		_mem.erase(_mem_order.pop_front())
 
 
 ## 칸 줄 y0..y1의 비탈 층: [칸마다 (RES+1)² 높이(바닥 아니면 0), 평평하게 채운 칸 1]
