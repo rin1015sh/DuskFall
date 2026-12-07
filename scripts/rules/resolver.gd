@@ -238,7 +238,7 @@ static func preview_attack(attacker: Node, target: Node, atk: Dictionary, ctx: D
 
 ## 치명타 눈: 무기 공격은 생물의 crit_threshold(챔피언 등), 주문 공격은 20 − 주문 저격, 주술검사의 저주 −1.
 static func crit_threshold_for(attacker: Node, target: Node, atk: Dictionary) -> int:
-	var thr: int = attacker.crit_threshold  # BG3 향상된 치명타: 모든 공격 굴림(주문 공격 포함)
+	var thr: int = attacker.crit_threshold - load("res://scripts/rules/consumables.gd").stat_sum(attacker, "crit_range")  # 향상된 치명타(BG3 — 모든 공격)·영약
 	if atk.has("spell"):
 		thr -= attacker.cap_count("spell_crit_minus_1")  # 주문 저격: 주문 공격 치명타 눈 −1(겹친다)
 	if target.condition_instance("hexblades_curse").get("source") == attacker:

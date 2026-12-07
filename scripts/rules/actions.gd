@@ -124,10 +124,10 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 			out["spells"].append("entity:" + kind)
 	for item: String in c.inventory:
 		var e := RulesDB.get_entry("item", item)
-		if e.get("category", "") == "potion" and Interact.count(world, item, c) > 0:
+		if load("res://scripts/rules/consumables.gd").drinkable(e) and Interact.count(world, item, c) > 0:
 			for verb: String in ["drink", "feed", "throw_potion"]:
-				if verb == "throw_potion" and not bool(e.get("throwable", true)):
-					continue  # 던질 수 없는 것(좋은열매 등)
+				if (verb == "feed" and not load("res://scripts/rules/consumables.gd").feedable(e)) or (verb == "throw_potion" and not load("res://scripts/rules/consumables.gd").throwable(e)):
+					continue  # 먹이지 못하는 것(음식·술)·던질 수 없는 것(좋은열매·영약 등)
 				out["items"].append("%s:%s" % [verb, item])
 		elif e.get("category", "") == "gear" and Interact.count(world, item, c) > 0:
 			if e.get("use", {}).has("throw"):
@@ -601,7 +601,7 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 		"drink", "feed":
 			var item := RulesDB.get_entry("item", parts[1])
 			var who: Node = c if parts[0] == "drink" else t
-			var r := Combat.drink_potion(c, item.get("effects", []), who, world)
+			var r := Combat.drink_potion(c, item.get("effects", []), who, world, item)
 			if r.get("ok", false):
 				Interact.take(world, parts[1], 1, c)
 			return r
@@ -618,7 +618,7 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 			if not Combat.spend(c, "action"):
 				return {"ok": false, "reason": "행동이 없다"}
 			Interact.take(world, parts[1], 1, c)
-			Physics.throw_potion(grid, cell, item.get("effects", []), t)
+			Physics.throw_potion(grid, cell, item.get("effects", []), t, item)
 			return {"ok": true}
 	return {"ok": false, "reason": "모르는 행동"}
 

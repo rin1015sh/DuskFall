@@ -149,7 +149,10 @@ func label() -> String:
 # ---------- 능력치 ----------
 
 func ability_mod(ability: String) -> int:
-	return floori((int(abilities.get(ability, 10)) - 10) / 2.0)
+	var score := int(abilities.get(ability, 10))
+	if not extra_modifiers.is_empty():  # 영약 능력치 하한(거인의 힘 — consumables.gd)
+		score = maxi(score, load("res://scripts/rules/consumables.gd").ability_floor(self, ability))
+	return floori((score - 10) / 2.0)
 
 
 ## 클래스 레벨(멀티클래스). 클래스를 안 주면 주 클래스. 클래스 정보가 없는 생물(몬스터)은 캐릭터 레벨.

@@ -3274,7 +3274,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "amber_ale",
@@ -3290,7 +3297,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "harbor_red_wine",
@@ -3306,7 +3320,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "barrel_aged_brandy",
@@ -3322,7 +3343,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "old_reserve_wine",
@@ -3338,7 +3366,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "noon_liqueur",
@@ -3354,7 +3389,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "ice_wine",
@@ -3370,7 +3412,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "sailors_whiskey",
@@ -3386,7 +3435,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "vintage_zinfandel",
@@ -3402,7 +3458,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "dragon_blush_wine",
@@ -3418,7 +3481,14 @@
       "camp_supplies": 6,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "dessert_wine",
@@ -3434,7 +3504,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "hoard_red",
@@ -3450,7 +3527,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "staff_brandy",
@@ -3466,7 +3550,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "carafe_of_wine",
@@ -3482,7 +3573,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "noble_rot_wine",
@@ -3498,7 +3596,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "frost_ale",
@@ -3514,7 +3619,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "island_zinfandel",
@@ -3530,7 +3642,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "young_zinfandel",
@@ -3546,7 +3665,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "cellar_zinfandel",
@@ -3562,7 +3688,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "portal_sherry",
@@ -3578,7 +3711,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "stag_tonic",
@@ -3594,7 +3734,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "sweet_court_wine",
@@ -3610,7 +3757,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "desert_sup",
@@ -3626,7 +3780,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "pink_fortune_wine",
@@ -3642,7 +3803,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "wine",
@@ -3658,7 +3826,14 @@
       "camp_supplies": 4,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "elven_red",
@@ -3674,7 +3849,14 @@
       "camp_supplies": 3,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "dusk_wine",
@@ -3690,7 +3872,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "gnomish_blush",
@@ -3706,7 +3895,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "brass_scrangle",
@@ -3722,7 +3918,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "jungle_fireswill",
@@ -3738,7 +3941,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "table_wine",
@@ -3754,7 +3964,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "marsh_wine",
@@ -3770,7 +3987,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "river_ale",
@@ -3786,7 +4010,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "malty_beer",
@@ -3802,7 +4033,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "monastery_firewine",
@@ -3818,7 +4056,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "cheap_zinfandel",
@@ -3834,7 +4079,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "mug_of_beer",
@@ -3850,7 +4102,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "pitcher_of_beer",
@@ -3866,7 +4125,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "plum_fizz",
@@ -3882,7 +4148,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "rolling_deck_rum",
@@ -3898,7 +4171,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "rose_firewine",
@@ -3914,7 +4194,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "starburst_shandy",
@@ -3930,7 +4217,14 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
     },
     {
       "id": "whalebone_spiced_rum",
@@ -3946,7 +4240,762 @@
       "camp_supplies": 1,
       "source": "original",
       "icon": "empty_bottle",
-      "notes_ko": "술. BG3에서는 마시면 술 상태가 붙는다 — 이 효과는 아직 없음(결정 기다림), 지금은 보급품만."
+      "notes_ko": "술. 보너스 행동으로 마시면 취함(민첩·매력 판정 불리 5턴), 마시지 않으면 보급품.",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "drunk"
+        }
+      ],
+      "drink_cost": "bonus_action"
+    },
+    {
+      "id": "antidote",
+      "name": {
+        "ko": "해독제",
+        "en": "Antidote"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 13,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "remove_condition",
+          "ids": [
+            "poisoned",
+            "contagion_poisoned",
+            "pit_fiend_poison"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 모든 중독을 푼다.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "basilisk_oil",
+      "name": {
+        "ko": "바실리스크 기름",
+        "en": "Basilisk Oil"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 10,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "remove_condition",
+          "id": "petrified"
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 석화를 푼다.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "remedial_potion",
+      "name": {
+        "ko": "치료 물약",
+        "en": "Remedial Potion"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 25,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "remove_condition",
+          "ids": [
+            "blinded",
+            "poisoned",
+            "paralyzed",
+            "disease_filth_fever",
+            "disease_flesh_rot",
+            "disease_slimy_doom",
+            "disease_seizure",
+            "disease_mindfire",
+            "disease_blinding_sickness"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 실명·질병·중독·마비를 푼다(침묵은 상태가 없어 뺌).",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "potion_of_feather_fall",
+      "name": {
+        "ko": "깃털 낙하 물약",
+        "en": "Potion of Feather Fall"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 13,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "fall_damage",
+          "set": 0
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "duration": {
+        "turns": 10
+      },
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 10턴 낙하 피해 없음.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "potion_of_flying",
+      "name": {
+        "ko": "비행 물약",
+        "en": "Potion of Flying"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 30,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "flying"
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "duration": {
+        "turns": 10
+      },
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 10턴 비행(높이·지형 무시 이동). 고도는 0 그대로.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "potion_of_glorious_vaulting",
+      "name": {
+        "ko": "멋진 도약 물약",
+        "en": "Potion of Glorious Vaulting"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 13,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "jump_tiles",
+          "multiply": 3
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "duration": {
+        "turns": 10
+      },
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. [확인 필요] 10턴 도약 거리 3배.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "potion_of_invisibility",
+      "name": {
+        "ko": "투명 물약",
+        "en": "Potion of Invisibility"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 65,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "invisible",
+          "params": {
+            "ends_on_attack": true,
+            "ends_on_cast": true
+          }
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "duration": {
+        "turns": 10
+      },
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 10턴 투명, 공격·시전하면 끝.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "potion_of_sleep",
+      "name": {
+        "ko": "수면 물약",
+        "en": "Potion of Sleep"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 25,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "asleep",
+          "turns": 3
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 3턴 잠듦(피해·돕기로 깬다). 주로 던진다.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "potion_of_speed",
+      "name": {
+        "ko": "가속 물약",
+        "en": "Potion of Speed"
+      },
+      "category": "potion",
+      "rarity": "rare",
+      "weight_kg": 0.1,
+      "price_gp": 20,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "speed_tiles",
+          "add": "base_speed"
+        },
+        {
+          "type": "modify",
+          "stat": "ac",
+          "add": 2
+        },
+        {
+          "type": "advantage",
+          "roll": "save",
+          "side": "self",
+          "value": "advantage",
+          "ability": [
+            "dex"
+          ]
+        },
+        {
+          "type": "grant_action",
+          "action": "haste_action"
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": true,
+      "duration": {
+        "turns": 3
+      },
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 3턴 가속(속도 2배·AC +2·민첩 내성 유리·추가 행동). 끝나도 무기력 없음.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "elixir_of_acid_resistance",
+      "name": {
+        "ko": "산 저항의 영약",
+        "en": "Elixir of Acid Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 10,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "acid"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 산 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_cold_resistance",
+      "name": {
+        "ko": "냉기 저항의 영약",
+        "en": "Elixir of Cold Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 10,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "cold"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 냉기 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_fire_resistance",
+      "name": {
+        "ko": "화염 저항의 영약",
+        "en": "Elixir of Fire Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 13,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "fire"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 화염 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_lightning_resistance",
+      "name": {
+        "ko": "번개 저항의 영약",
+        "en": "Elixir of Lightning Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 20,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "lightning"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 번개 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_necrotic_resistance",
+      "name": {
+        "ko": "사령 저항의 영약",
+        "en": "Elixir of Necrotic Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 25,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "necrotic"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 사령 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_poison_resistance",
+      "name": {
+        "ko": "독 저항의 영약",
+        "en": "Elixir of Poison Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 16,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "poison"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 독 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_psychic_resistance",
+      "name": {
+        "ko": "정신 저항의 영약",
+        "en": "Elixir of Psychic Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 100,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "psychic"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 정신 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_radiant_resistance",
+      "name": {
+        "ko": "광휘 저항의 영약",
+        "en": "Elixir of Radiant Resistance"
+      },
+      "category": "potion",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 10,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "radiant"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 광휘 저항.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_universal_resistance",
+      "name": {
+        "ko": "만능 저항의 영약",
+        "en": "Elixir of Universal Resistance"
+      },
+      "category": "potion",
+      "rarity": "rare",
+      "weight_kg": 0.1,
+      "price_gp": 200,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "acid",
+            "bludgeoning",
+            "cold",
+            "fire",
+            "force",
+            "lightning",
+            "necrotic",
+            "piercing",
+            "poison",
+            "psychic",
+            "radiant",
+            "slashing",
+            "thunder"
+          ]
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": {
+        "turns": 10
+      },
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 10턴 모든 피해 저항. 다른 영약을 덮지 않는다.",
+      "source": "original",
+      "icon": "minor_potion"
+    },
+    {
+      "id": "elixir_of_hill_giant_strength",
+      "name": {
+        "ko": "언덕 거인 힘의 영약",
+        "en": "Elixir of Hill Giant Strength"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 30,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "ability_min",
+          "ability": "str",
+          "value": 21
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 근력 21.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_cloud_giant_strength",
+      "name": {
+        "ko": "구름 거인 힘의 영약",
+        "en": "Elixir of Cloud Giant Strength"
+      },
+      "category": "potion",
+      "rarity": "very_rare",
+      "weight_kg": 0.1,
+      "price_gp": 160,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "ability_min",
+          "ability": "str",
+          "value": 27
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 근력 27.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_barkskin",
+      "name": {
+        "ko": "나무껍질의 영약",
+        "en": "Elixir of Barkskin"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 30,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "ac",
+          "floor": 16
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 AC 최소 16.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_heroism",
+      "name": {
+        "ko": "영웅의 영약",
+        "en": "Elixir of Heroism"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 30,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "attack_roll",
+          "add": "1d4"
+        },
+        {
+          "type": "modify",
+          "stat": "saving_throw",
+          "add": "1d4"
+        },
+        {
+          "type": "temp_hp",
+          "dice": "10"
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 명중·내성 +1d4, 임시 HP 10.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_guileful_movement",
+      "name": {
+        "ko": "교묘한 움직임의 영약",
+        "en": "Elixir of Guileful Movement"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 40,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "apply_condition",
+          "id": "free_movement"
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 이동의 자유(마비·속박 면역).",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_viciousness",
+      "name": {
+        "ko": "잔혹함의 영약",
+        "en": "Elixir of Viciousness"
+      },
+      "category": "potion",
+      "rarity": "rare",
+      "weight_kg": 0.1,
+      "price_gp": 50,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "crit_range",
+          "add": 1
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 치명타 눈 −1.",
+      "source": "original",
+      "icon": "medium_potion"
+    },
+    {
+      "id": "elixir_of_vigilance",
+      "name": {
+        "ko": "경계의 영약",
+        "en": "Elixir of Vigilance"
+      },
+      "category": "potion",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 25,
+      "material": "glass",
+      "effects": [
+        {
+          "type": "modify",
+          "stat": "initiative",
+          "add": 5
+        },
+        {
+          "type": "apply_condition",
+          "id": "vigilant"
+        }
+      ],
+      "drink_cost": "bonus_action",
+      "feed_cost": "action",
+      "throwable": false,
+      "duration": "until_long_rest",
+      "exclusive": "elixir",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 이니셔티브 +5, 기습당하지 않음.",
+      "source": "original",
+      "icon": "medium_potion"
     }
   ]
 }

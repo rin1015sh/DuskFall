@@ -1013,16 +1013,14 @@ static func throw_object(world: Dictionary, c: Node, target: Node, weight_kg: fl
 	return res
 
 
-## 물약 마시기(보너스 행동) / 먹이기(행동, 인접 아군).
-static func drink_potion(c: Node, effects: Array, target: Node = null, world: Dictionary = {}) -> Dictionary:
+## 물약 마시기(drink_cost, 기본 보너스 행동) / 먹이기(feed_cost, 기본 행동, 인접 아군). 효과는 consumables.gd.
+static func drink_potion(c: Node, effects: Array, target: Node = null, world: Dictionary = {}, item: Dictionary = {}) -> Dictionary:
 	var who: Node = c if target == null else target
 	if who != c and world.get("grid") != null and world["grid"].distance_between(c, who) > 1:
 		return _fail("인접한 대상만")
-	if not spend(c, "bonus" if who == c else "action"):
+	if not spend(c, load("res://scripts/rules/consumables.gd").cost(item, who != c)):
 		return _fail("비용이 없다")
-	for e: Dictionary in effects:
-		if e["type"] == "heal":
-			Resolver.heal(who, Dice.roll(e["dice"], "물약")["total"])
+	load("res://scripts/rules/consumables.gd").apply(who, item if not item.is_empty() else {"effects": effects})  # 물약·영약·술
 	return {"ok": true}
 
 

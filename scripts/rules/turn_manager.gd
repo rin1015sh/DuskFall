@@ -78,7 +78,7 @@ func roll_initiative(c: Node) -> int:
 	for m in c.modifier_entries():
 		Resolver._add_adv(m, "initiative", "self", c, null, res)
 	var d := Dice.dn(INITIATIVE_DIE, Resolver.mode_of(res["advantage"], res["disadvantage"]), "%s 이니셔티브" % c.label())
-	c.initiative = d["natural"] + c.ability_mod("dex") + c.initiative_bonus
+	c.initiative = d["natural"] + c.ability_mod("dex") + c.initiative_bonus + load("res://scripts/rules/consumables.gd").stat_sum(c, "initiative")  # 경계의 영약
 	_tiebreak[c] = Dice.die(1000)
 	_uncanny_metabolism(c)
 	return c.initiative

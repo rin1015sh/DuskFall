@@ -209,7 +209,8 @@ static func throw_hit(grid: Node, thrower: Node, target: Node, weight_kg: float,
 ## 물약 던지기(9단계, BG3): 착지 칸과 직교 인접 4칸 안 생물 모두에게 물약 전체 효과 + 연소 해제.
 ## 생물을 직접 노리면 그 생물은 던지기 피해 1도 받는다. effects: [{"type": "heal", "dice"}, ...]
 ## 효과 주사위는 한 번 굴려 모두에게 같게 준다.
-static func throw_potion(grid: Node, landing: Vector2i, effects: Array, direct_target: Node = null) -> Array:
+## item을 주면 회복 말고 효과(상태·수정치)는 consumables.gd로 지속시간째 건다(해독제·수면·가속 물약).
+static func throw_potion(grid: Node, landing: Vector2i, effects: Array, direct_target: Node = null, item: Dictionary = {}) -> Array:
 	var cells: Array[Vector2i] = [landing]
 	for d in grid.DIRS_4:
 		cells.append(landing + d)
@@ -218,8 +219,13 @@ static func throw_potion(grid: Node, landing: Vector2i, effects: Array, direct_t
 	var rolled := {}
 	if direct_target != null:
 		Resolver.apply_damage(direct_target, [{"amount": 1, "damage_type": "bludgeoning"}])
+	var rest := item.duplicate()
+	rest["effects"] = effects.filter(func(e: Dictionary) -> bool: return e["type"] != "heal")
 	for cr: Node in hit:
 		cr.remove_condition("burning")
+		if not item.is_empty():
+			load("res://scripts/rules/consumables.gd").apply(cr, rest)
+			effects = effects.filter(func(e: Dictionary) -> bool: return e["type"] == "heal")
 		for e: Dictionary in effects:
 			match e["type"]:
 				"heal":

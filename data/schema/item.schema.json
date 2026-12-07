@@ -124,6 +124,17 @@
             }
           }
         },
+        "duration": {
+          "$comment": "마시는 효과의 지속시간(consumables.gd): {turns: N} 또는 until_long_rest",
+          "oneOf": [
+            {"const": "until_long_rest"},
+            {"type": "object", "required": ["turns"], "additionalProperties": false, "properties": {"turns": {"type": "integer"}}}
+          ]
+        },
+        "exclusive": {
+          "$comment": "같은 묶음은 하나만(BG3 영약 — elixir)",
+          "type": "string"
+        },
         "drink_cost": {
           "enum": [
             "bonus_action",

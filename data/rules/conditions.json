@@ -3993,6 +3993,15 @@
         "auto_crit_within_tiles": 1,
         "speed_zero": true
       }
+    },
+    {
+      "id": "vigilant",
+      "name": {"ko": "경계", "en": "Vigilant"},
+      "category": "combat",
+      "stack": "keep_longest",
+      "condition_immunities": ["surprised"],
+      "notes_ko": "경계의 영약(BG3): 기습당하지 않는다. 기습은 전투 시작 판정이 surprised 상태로 건다.",
+      "source": "original"
     }
   ]
 }
