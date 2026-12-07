@@ -472,8 +472,7 @@ static func _attack_damage_parts(attacker: Node, atk: Dictionary, res: Dictionar
 ## - 공격자의 상태 hooks.on_weapon_hit: 무기로 맞히면 대상 내성 → 실패 효과(얽어매는 일격). consume_on_trigger면 상태를 지운다.
 ## - 능력 태그 extra_damage_wounded: 턴당 1회 HP가 줄어든 대상에게 무기 명중 +1d8(거상 학살자).
 static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
-	if not res.has("extra_damage"):
-		res["extra_damage"] = []
+	res["extra_damage"] = res.get("extra_damage", []) + (attacker.get_meta("arrow_hit", []) if str(atk.get("kind", "")) == "ranged" else [])  # 특수 화살(ammo.gd)
 	# 대상 상태 hit_against_damage(벌어진 상처 — 무기 액션): 맞힌 공격에 고정 피해
 	for a in target.active_conditions():
 		var had: Dictionary = a["def"].get("hit_against_damage", {})
@@ -509,7 +508,7 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 				continue
 			var inst: Dictionary = a["instance"]
 			var caster: Variant = inst.get("source")
-			var dc := 13
+			var dc := int(a["def"].get("save_dc", 13))  # 코팅(아이템) 상태는 정의의 save_dc
 			if caster is Node:
 				var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
 				var pushed: Variant = Sp.push_ability(caster, Sp.spell_id_of_instance(inst.get("params", {}).get("instance")))

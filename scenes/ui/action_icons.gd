@@ -22,7 +22,7 @@ const ACTIONS := {
 	"switch_weapons": ["swap", "common"],
 	"cunning_dash": ["chevrons", "cunning"], "cunning_disengage": ["shield", "cunning"], "cunning_hide": ["eye_slash", "cunning"],
 	"sneak_melee": ["dagger_eye", "cunning"], "sneak_ranged": ["bow_eye", "cunning"],
-	"drink": ["flask", "item"], "feed": ["flask_hand", "item"], "throw_potion": ["flask_arc", "item"],
+	"drink": ["flask", "item"], "feed": ["flask_hand", "item"], "throw_potion": ["flask_arc", "item"], "shoot_arrow": ["bow", "item"], "coat": ["drop", "item"],
 	"entity:spiritual_weapon": ["sword", "force"], "entity:flaming_sphere": ["orb", "fire"], "entity:mage_hand": ["hand", "conjuration"],
 }
 

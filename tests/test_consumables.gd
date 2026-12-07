@@ -68,3 +68,47 @@ func test_vigilance_and_viciousness() -> void:
 	assert_true(Actions.execute(w, f, "drink:elixir_of_vigilance", Vector2i(0, 0))["ok"])
 	assert_eq(Resolver.crit_threshold_for(f, f, {}), before, "영약은 하나만")
 	assert_false(f.apply_condition("surprised", -1, "combat_start"), "기습 면역")
+
+
+func test_special_arrow_hits_and_is_used_up() -> void:
+	var w := make_world([".......", "......."])
+	var f := _hero(w)
+	f.weapon_proficiencies = ["simple", "martial"]
+	f.weapon_sets = {"melee": {"main": "dagger", "off": ""}, "ranged": {"main": "longbow"}}
+	var g := make_creature({"team": "enemy", "hp_max": 60, "creature_type": "beast"})
+	w["grid"].place(g, Vector2i(4, 0))
+	f.inventory = {"arrow_of_beast_slaying": 1, "barbed_arrow": 1}
+	assert_true("shoot_arrow:barbed_arrow" in Actions.list_for(w, f)["items"], "활이 있으면 특수 화살")
+	Dice.force([20, 8, 8, 8, 8])
+	var r := Actions.execute(w, f, "shoot_arrow:arrow_of_beast_slaying", w["grid"].cell_of(g))
+	assert_true(r.get("hit", false))
+	Dice.clear_forced()
+	assert_true(g.hp_max - g.hp >= 26, "야수 처치: 무기 주사위 한 번 더(처치 없으면 최대 18)")
+	assert_eq(f.inventory.get("arrow_of_beast_slaying", 0), 0, "쏘면 사라진다")
+	f.reset_turn()
+	Dice.force([19])
+	assert_true(Actions.execute(w, f, "shoot_arrow:barbed_arrow", w["grid"].cell_of(g)).get("hit", false))
+	assert_true(g.has_condition("bleeding"), "미늘 화살 → 출혈")
+	f.weapon_sets["ranged"] = {"main": "dagger"}
+	f.inventory = {"barbed_arrow": 1}
+	assert_false("shoot_arrow:barbed_arrow" in Actions.list_for(w, f)["items"], "활이 없으면 못 쏜다")
+
+
+func test_weapon_coating() -> void:
+	var w := make_world(["...."])
+	var f := _hero(w)
+	f.weapon_proficiencies = ["simple", "martial"]
+	f.weapon_sets = {"melee": {"main": "longsword", "off": ""}, "ranged": {"main": "longbow"}}
+	var g := make_creature({"team": "enemy", "hp_max": 60})
+	w["grid"].place(g, Vector2i(1, 0))
+	f.inventory = {"basic_poison": 1, "oil_of_accuracy": 1}
+	assert_true(Actions.execute(w, f, "coat:basic_poison", Vector2i(0, 0))["ok"])
+	assert_eq(f.turn["bonus"], 0, "바르기는 보너스 행동")
+	assert_true(f.has_condition("coat_basic_poison"))
+	Dice.force([19, 5, 1])
+	Actions.execute(w, f, "attack", Vector2i(1, 0))
+	assert_true(g.has_condition("poisoned"), "명중 → 건강 DC 11 실패 → 중독")
+	f.reset_turn()
+	assert_true(Actions.execute(w, f, "coat:oil_of_accuracy", Vector2i(0, 0))["ok"])
+	assert_false(f.has_condition("coat_basic_poison"), "코팅은 하나만")
+	assert_true(f.has_condition("coat_oil_of_accuracy"))

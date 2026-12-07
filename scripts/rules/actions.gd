@@ -124,11 +124,8 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 			out["spells"].append("entity:" + kind)
 	for item: String in c.inventory:
 		var e := RulesDB.get_entry("item", item)
-		if load("res://scripts/rules/consumables.gd").drinkable(e) and Interact.count(world, item, c) > 0:
-			for verb: String in ["drink", "feed", "throw_potion"]:
-				if (verb == "feed" and not load("res://scripts/rules/consumables.gd").feedable(e)) or (verb == "throw_potion" and not load("res://scripts/rules/consumables.gd").throwable(e)):
-					continue  # 먹이지 못하는 것(음식·술)·던질 수 없는 것(좋은열매·영약 등)
-				out["items"].append("%s:%s" % [verb, item])
+		if load("res://scripts/rules/consumables.gd").drinkable(e) or e.get("use", {}).has("arrow") or e.get("use", {}).has("coat"):
+			out["items"].append_array(load("res://scripts/rules/consumables.gd").item_keys(world, c, item, e))  # 마시기·먹이기·물약 던지기·화살·바르기
 		elif e.get("category", "") == "gear" and Interact.count(world, item, c) > 0:
 			if e.get("use", {}).has("throw"):
 				out["items"].append("throw_item:" + item)  # 산·연금술사의 불·성수·기름
@@ -181,7 +178,7 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 			return "이 무기로는 쓸 수 없다"
 	if not explore:
 		var cost: String = d.get("cost", "action")
-		if (key in ["attack", "ranged_attack", "throw"] or key.begins_with("throw_item:") or key.begins_with("throw_weapon:")) and int(c.turn.get("attacks_left", 0)) > 0:
+		if (key in ["attack", "ranged_attack", "throw"] or key.get_slice(":", 0) in ["throw_item", "throw_weapon", "shoot_arrow"]) and int(c.turn.get("attacks_left", 0)) > 0:
 			cost = "free"  # 공격 행동의 남은 공격(추가 공격) — 던지기도 공격 하나(bg3.wiki Throw: 추가 공격을 일으키고 남은 공격으로 던진다)
 		if key.begins_with("spell:") and d.has("spell") and not (d["spell"] as Dictionary).is_empty():
 			cost = Spellcasting._mm_cost(c, d["spell"])  # 보너스 행동으로 바뀐 주문(향상된 하급 환영·빠른 주문)
@@ -350,9 +347,9 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 			if t == null or t.dead:
 				return {"valid": false, "lines": ["생물을 골라야 한다"]}
 	match key.get_slice(":", 0):  # 아이템 행동(throw_potion:물약 등)은 앞부분으로
-		"attack", "ranged_attack", "offhand_attack", "sneak_melee", "sneak_ranged":
+		"attack", "ranged_attack", "offhand_attack", "sneak_melee", "sneak_ranged", "shoot_arrow":
 			var opts := {}
-			if key == "ranged_attack" or key == "sneak_ranged":
+			if key == "ranged_attack" or key == "sneak_ranged" or key.begins_with("shoot_arrow:"):
 				opts["weapon"] = c.weapon_sets.get("ranged", {}).get("main", "")
 				opts.merge(_thrown_opts(str(opts["weapon"])), true)
 			elif key == "offhand_attack":
@@ -475,7 +472,7 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	if why != "":
 		return {"ok": false, "reason": why}
 	var t: Node = grid.creature_at(cell)
-	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.begins_with("wa_") or key.begins_with("throw_weapon:"))
+	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.get_slice(":", 0) in ["throw_weapon", "shoot_arrow"] or key.begins_with("wa_"))
 	if key.begins_with("spell:"):
 		var hit_foe: Node = spell_hostile_target(world, c, RulesDB.get_entry("spell", key.trim_prefix("spell:")), cell)
 		hostile = hit_foe != null
@@ -598,13 +595,8 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 			return {"ok": true}
 		"read_scroll":
 			return read_scroll(world, c, parts[1], cell)
-		"drink", "feed":
-			var item := RulesDB.get_entry("item", parts[1])
-			var who: Node = c if parts[0] == "drink" else t
-			var r := Combat.drink_potion(c, item.get("effects", []), who, world, item)
-			if r.get("ok", false):
-				Interact.take(world, parts[1], 1, c)
-			return r
+		"drink", "feed", "shoot_arrow", "coat":
+			return load("res://scripts/rules/consumables.gd").execute(world, c, parts[0], parts[1], t)  # 물약·화살·코팅
 		"throw_item":
 			return Combat.throw_gear(world, c, parts[1], cell)
 		"throw_weapon":

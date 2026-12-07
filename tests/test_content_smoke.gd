@@ -114,6 +114,8 @@ func test_every_usable_item_works() -> void:
 			w["grid"].place(nc, Vector2i(2, 1))
 			c = nc
 		c.inventory[iid] = 3
+		if item.get("use", {}).has("arrow"):
+			c.weapon_sets["ranged"] = {"main": "longbow"}  # 특수 화살은 활이 있어야
 		var before := log.count
 		var keys: Array = Actions.list_for(w, c)["items"]
 		var used := 0
@@ -121,7 +123,7 @@ func test_every_usable_item_works() -> void:
 			if not key.ends_with(":" + iid):
 				continue
 			c.reset_turn()
-			var target: Vector2i = w["grid"].cell_of(a["foe"]) if key.begins_with("read_scroll") or key.begins_with("throw") else w["grid"].cell_of(a["ally"])
+			var target: Vector2i = w["grid"].cell_of(a["foe"]) if key.begins_with("read_scroll") or key.begins_with("throw") or key.begins_with("shoot") else w["grid"].cell_of(a["ally"])
 			if key.begins_with("spread"):
 				target = w["grid"].cell_of(c) + Vector2i(0, 1)  # 뿌리기: 바로 옆 칸
 			if key.begins_with("drink"):

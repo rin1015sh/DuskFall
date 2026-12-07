@@ -554,6 +554,8 @@
         "weapon_attacked"
       ],
       "resource": "war_priest"
-    }
+    },
+    {"id": "shoot_arrow", "name": {"ko": "특수 화살", "en": "Special Arrow"}, "desc": {"ko": "활·석궁으로 특수 화살을 쏜다(공격 하나).", "en": "Shoot a special arrow (one attack)."}, "cost": "action", "target": "enemy", "tab": "items", "icon": "res://assets/items/world_tree_bow.webp", "explore": false, "source": "original"},
+    {"id": "coat", "name": {"ko": "바르기", "en": "Coat Weapon"}, "desc": {"ko": "독·기름을 무기에 바른다(10턴, 하나만).", "en": "Apply a coating to your weapon (10 turns)."}, "cost": "bonus", "target": "self", "tab": "items", "icon": "res://assets/items/empty_bottle.webp", "explore": true, "source": "original"}
   ]
 }

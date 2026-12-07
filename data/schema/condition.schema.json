@@ -177,7 +177,8 @@
                 "str_weapon_damage",
                 "attack_roll",
                 "saving_throw",
-                "weapon_attack"
+                "weapon_attack",
+                "weapon_attack_and_damage"
               ]
             },
             "add": {
@@ -349,6 +350,10 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "save_dc": {
+          "$comment": "on_weapon_hit 내성 DC(코팅 — 시전자가 없는 아이템 상태). 없으면 시전자 주문 DC 또는 13",
+          "type": "integer"
+        },
         "id": {
           "$ref": "#/$defs/id"
         },

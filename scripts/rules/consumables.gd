@@ -103,3 +103,54 @@ static func stat_sum(who: Node, stat: String) -> int:
 		if str(e.get("type", "")) == "modify" and str(e.get("stat", "")) == stat and typeof(e.get("add")) in [TYPE_INT, TYPE_FLOAT]:
 			total += int(e["add"])
 	return total
+
+
+# ---------- 행동 목록·실행(actions.gd가 넘긴다 — 아이템 행동 키 "<동사>:<아이템>") ----------
+
+## 이 아이템으로 할 수 있는 행동 키: 마시기·먹이기·물약 던지기, 화살 쏘기(shoot_arrow), 무기에 바르기(coat).
+static func item_keys(world: Dictionary, c: Node, item_id: String, e: Dictionary) -> Array:
+	var out: Array = []
+	if int(c.inventory.get(item_id, 0)) <= 0:
+		return out
+	if drinkable(e):
+		out.append("drink:" + item_id)
+		if feedable(e):
+			out.append("feed:" + item_id)
+		if throwable(e):
+			out.append("throw_potion:" + item_id)
+	if e.get("use", {}).has("arrow") and not load("res://scripts/rules/ammo.gd").launcher(c).is_empty():
+		out.append("shoot_arrow:" + item_id)
+	if e.get("use", {}).has("coat"):
+		out.append("coat:" + item_id)
+	return out
+
+
+static func execute(world: Dictionary, c: Node, verb: String, item_id: String, t: Node) -> Dictionary:
+	var item := RulesDB.get_entry("item", item_id)
+	match verb:
+		"drink", "feed":
+			var r: Dictionary = load("res://scripts/rules/combat.gd").drink_potion(c, item.get("effects", []), c if verb == "drink" else t, world, item)
+			if r.get("ok", false):
+				load("res://scripts/rules/interact.gd").take(world, item_id, 1, c)
+			return r
+		"shoot_arrow":
+			return load("res://scripts/rules/ammo.gd").shoot(world, c, item_id, t)
+		"coat":
+			return coat(world, c, item_id)
+	return {"ok": false, "reason": "모르는 행동"}
+
+
+## 무기에 바르기(BG3 코팅 — 보너스 행동): use.coat{condition, turns(기본 10)}를 바른 사람에게 건다.
+## 코팅 상태는 하나만(coating 묶음) — 상태 정의의 on_weapon_hit 훅이 명중마다 일한다(resolver._hit_riders).
+static func coat(world: Dictionary, c: Node, item_id: String) -> Dictionary:
+	var item := RulesDB.get_entry("item", item_id)
+	var co: Dictionary = item.get("use", {}).get("coat", {})
+	if co.is_empty() or int(c.inventory.get(item_id, 0)) <= 0:
+		return {"ok": false, "reason": "바를 것이 없다"}
+	if not load("res://scripts/rules/combat.gd").spend(c, "bonus"):
+		return {"ok": false, "reason": "보너스 행동이 없다"}
+	clear_group(c, "coating")
+	c.apply_condition(str(co["condition"]), int(co.get("turns", 10)), "item:" + item_id, {"group": "coating"})
+	load("res://scripts/rules/interact.gd").take(world, item_id, 1, c)
+	Dice.log_text("%s: %s 바르기" % [c.label(), item["name"]["ko"]])
+	return {"ok": true}

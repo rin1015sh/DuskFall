@@ -5254,6 +5254,781 @@
       },
       "notes_ko": "BG3(bg3.wiki Grenades): 공격 하나 대신 던진다. 반경 2칸(3m) 1d4+1 독, 건강 내성 DC 11 실패 시 중독 1턴(독 구름은 뺌). 값은 추정.",
       "source": "original"
+    },
+    {
+      "id": "arrow_of_acid",
+      "name": {
+        "ko": "산의 화살",
+        "en": "Arrow of Acid"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 10,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "area": {
+            "radius": 1,
+            "save": "dex",
+            "fail": [
+              {
+                "type": "damage",
+                "dice": "2d4",
+                "damage_type": "acid"
+              }
+            ],
+            "surface": "acid"
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 대상 칸 반경 1칸 2d4 산(민첩 내성 무효) + 산 표면.",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_fire",
+      "name": {
+        "ko": "불의 화살",
+        "en": "Arrow of Fire"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 10,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "area": {
+            "radius": 1,
+            "save": "dex",
+            "fail": [
+              {
+                "type": "damage",
+                "dice": "2d4",
+                "damage_type": "fire"
+              }
+            ],
+            "surface": "fire",
+            "turns": 2
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 2d4 화염(민첩 내성 무효) + 불 표면 2턴.",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_ice",
+      "name": {
+        "ko": "얼음 화살",
+        "en": "Arrow of Ice"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 10,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "area": {
+            "radius": 1,
+            "save": "dex",
+            "fail": [
+              {
+                "type": "damage",
+                "dice": "2d4",
+                "damage_type": "cold"
+              }
+            ],
+            "surface": "ice",
+            "turns": 2
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 2d4 냉기(민첩 내성 무효) + 얼음 표면 2턴.",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_lightning",
+      "name": {
+        "ko": "번개 화살",
+        "en": "Arrow of Lightning"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 10,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "area": {
+            "radius": 1,
+            "save": "dex",
+            "fail": [
+              {
+                "type": "damage",
+                "dice": "2d4",
+                "damage_type": "lightning"
+              }
+            ]
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 2d4 번개(민첩 내성 무효).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_darkness",
+      "name": {
+        "ko": "어둠의 화살",
+        "en": "Arrow of Darkness"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "area": {
+            "radius": 2,
+            "cloud": "magical_darkness",
+            "turns": 3
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 2칸(3m) 마법 어둠 3턴.",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_roaring_thunder",
+      "name": {
+        "ko": "울리는 천둥 화살",
+        "en": "Arrow of Roaring Thunder"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "area": {
+            "radius": 1,
+            "push": 3
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 1칸 생물 근력 내성 실패 시 3칸 밀려남.",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_many_targets",
+      "name": {
+        "ko": "여러 표적 화살",
+        "en": "Arrow of Many Targets"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.05,
+      "price_gp": 50,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "splash": {
+            "count": 3,
+            "range": 4
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중하면 대상 4칸 안 다른 적 3명에게 무기 피해 절반.",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_arcane_interference",
+      "name": {
+        "ko": "마법 방해 화살",
+        "en": "Arrow of Arcane Interference"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.05,
+      "price_gp": 50,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "hit": [
+            {
+              "type": "break_concentration"
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중하면 집중이 끊긴다(침묵은 상태가 없어 뺌).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_sorrow",
+      "name": {
+        "ko": "비탄의 화살",
+        "en": "Arrow of Sorrow"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "hit": [
+            {
+              "type": "damage",
+              "dice": "1d4",
+              "damage_type": "necrotic"
+            },
+            {
+              "type": "apply_condition",
+              "id": "withered_healing",
+              "turns": 1
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중 +1d4 사령, 1턴 회복 불가.",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_piercing",
+      "name": {
+        "ko": "꿰뚫는 화살",
+        "en": "Arrow of Piercing"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 10,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "splash": {
+            "behind": true
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중하면 대상 바로 뒤 생물에게 무기 피해 절반.",
+      "source": "original"
+    },
+    {
+      "id": "barbed_arrow",
+      "name": {
+        "ko": "미늘 화살",
+        "en": "Barbed Arrow"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.05,
+      "price_gp": 10,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "hit": [
+            {
+              "type": "apply_condition",
+              "id": "bleeding"
+            }
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 명중하면 출혈.",
+      "source": "original"
+    },
+    {
+      "id": "smokepowder_arrow",
+      "name": {
+        "ko": "연기 화약 화살",
+        "en": "Smokepowder Arrow"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.05,
+      "price_gp": 80,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "area": {
+            "radius": 3,
+            "save": "dex",
+            "fail": [
+              {
+                "type": "damage",
+                "dice": "4d6",
+                "damage_type": "fire"
+              },
+              {
+                "type": "damage",
+                "dice": "4d6",
+                "damage_type": "force"
+              }
+            ],
+            "success": [
+              {
+                "type": "damage",
+                "dice": "4d6",
+                "damage_type": "fire",
+                "scale": 0.5
+              },
+              {
+                "type": "damage",
+                "dice": "4d6",
+                "damage_type": "force",
+                "scale": 0.5
+              }
+            ]
+          }
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 반경 3칸(5m) 4d6 화염 + 4d6 역장(민첩 내성 절반 — [확인 필요] 밀쳐냄은 뺌).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_aberration_slaying",
+      "name": {
+        "ko": "기괴체 처치 화살",
+        "en": "Arrow of Aberration Slaying"
+      },
+      "category": "gear",
+      "rarity": "very_rare",
+      "weight_kg": 0.05,
+      "price_gp": 80,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "aberration"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 기괴체에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_beast_slaying",
+      "name": {
+        "ko": "야수 처치 화살",
+        "en": "Arrow of Beast Slaying"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "beast"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 야수에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_construct_slaying",
+      "name": {
+        "ko": "구조물 처치 화살",
+        "en": "Arrow of Construct Slaying"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 10,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "construct"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 구조물에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_dragon_slaying",
+      "name": {
+        "ko": "용 처치 화살",
+        "en": "Arrow of Dragon Slaying"
+      },
+      "category": "gear",
+      "rarity": "very_rare",
+      "weight_kg": 0.05,
+      "price_gp": 80,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "dragon"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 용에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_elemental_slaying",
+      "name": {
+        "ko": "원소 처치 화살",
+        "en": "Arrow of Elemental Slaying"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "elemental"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 원소에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_fiend_slaying",
+      "name": {
+        "ko": "악마 처치 화살",
+        "en": "Arrow of Fiend Slaying"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "fiend"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 악마에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_humanoid_slaying",
+      "name": {
+        "ko": "인간형 처치 화살",
+        "en": "Arrow of Humanoid Slaying"
+      },
+      "category": "gear",
+      "rarity": "very_rare",
+      "weight_kg": 0.05,
+      "price_gp": 80,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "humanoid"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 인간형에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_monstrosity_slaying",
+      "name": {
+        "ko": "괴물 처치 화살",
+        "en": "Arrow of Monstrosity Slaying"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "monstrosity"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 괴물에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "arrow_of_undead_slaying",
+      "name": {
+        "ko": "언데드 처치 화살",
+        "en": "Arrow of Undead Slaying"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.05,
+      "price_gp": 20,
+      "material": "wood",
+      "icon": "world_tree_bow",
+      "use": {
+        "arrow": {
+          "slaying": [
+            "undead"
+          ]
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Arrows): 활·석궁 원거리 공격 하나 + 언데드에 명중하면 무기 피해 주사위 한 번 더(BG3 무기 피해 2배).",
+      "source": "original"
+    },
+    {
+      "id": "basic_poison",
+      "name": {
+        "ko": "기본 독",
+        "en": "Basic Poison"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 20,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_basic_poison",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 11 실패 중독.",
+      "source": "original"
+    },
+    {
+      "id": "crawler_mucus",
+      "name": {
+        "ko": "기어다니는 자 점액",
+        "en": "Crawler Mucus"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.2,
+      "price_gp": 50,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_crawler_mucus",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 13 실패 중독·마비 2턴.",
+      "source": "original"
+    },
+    {
+      "id": "dark_elf_poison",
+      "name": {
+        "ko": "어둠 엘프 독",
+        "en": "Dark Elf Poison"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.2,
+      "price_gp": 30,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_dark_elf_poison",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 13 실패 중독·잠듦 3턴.",
+      "source": "original"
+    },
+    {
+      "id": "malice",
+      "name": {
+        "ko": "악의",
+        "en": "Malice"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.2,
+      "price_gp": 90,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_malice",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 15 실패 실명·중독 3턴.",
+      "source": "original"
+    },
+    {
+      "id": "purple_worm_toxin",
+      "name": {
+        "ko": "보라 벌레 독소",
+        "en": "Purple Worm Toxin"
+      },
+      "category": "gear",
+      "rarity": "very_rare",
+      "weight_kg": 0.2,
+      "price_gp": 160,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_purple_worm_toxin",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 19 실패 다음 턴 1d10 독.",
+      "source": "original"
+    },
+    {
+      "id": "serpent_fang_toxin",
+      "name": {
+        "ko": "뱀 송곳니 독소",
+        "en": "Serpent Fang Toxin"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.2,
+      "price_gp": 40,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_serpent_fang_toxin",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 13 실패 다음 턴 1d6 독.",
+      "source": "original"
+    },
+    {
+      "id": "simple_toxin",
+      "name": {
+        "ko": "간단한 독소",
+        "en": "Simple Toxin"
+      },
+      "category": "gear",
+      "rarity": "common",
+      "weight_kg": 0.2,
+      "price_gp": 25,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_simple_toxin",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 11 실패 다음 턴 1d4 독.",
+      "source": "original"
+    },
+    {
+      "id": "wyvern_toxin",
+      "name": {
+        "ko": "와이번 독소",
+        "en": "Wyvern Toxin"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.2,
+      "price_gp": 65,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_wyvern_toxin",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 건강 DC 15 실패 다음 턴 1d8 독.",
+      "source": "original"
+    },
+    {
+      "id": "oil_of_bane",
+      "name": {
+        "ko": "재앙의 기름",
+        "en": "Oil of Bane"
+      },
+      "category": "gear",
+      "rarity": "rare",
+      "weight_kg": 0.1,
+      "price_gp": 40,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_oil_of_bane",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 명중 시 매력 DC 11 실패 재앙(명중·내성 −1d4) 2턴.",
+      "source": "original"
+    },
+    {
+      "id": "oil_of_accuracy",
+      "name": {
+        "ko": "정확의 기름",
+        "en": "Oil of Accuracy"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 20,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_oil_of_accuracy",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 무기 명중 +2.",
+      "source": "original"
+    },
+    {
+      "id": "diluted_oil_of_sharpness",
+      "name": {
+        "ko": "묽은 예리함의 기름",
+        "en": "Diluted Oil of Sharpness"
+      },
+      "category": "gear",
+      "rarity": "uncommon",
+      "weight_kg": 0.1,
+      "price_gp": 25,
+      "material": "glass",
+      "icon": "empty_bottle",
+      "use": {
+        "coat": {
+          "condition": "coat_diluted_oil_of_sharpness",
+          "turns": 10
+        }
+      },
+      "notes_ko": "BG3(bg3.wiki Coatings): 보너스 행동으로 무기에 발라 10턴. 코팅은 하나만. 무기 명중·피해 +1.",
+      "source": "original"
     }
   ]
 }
