@@ -26,7 +26,7 @@ description: 클래스·하위 클래스·클래스 기능을 추가하거나 �
 3. 변환표를 사용자에게 보여 주고 확인받는다. [변형]·[자체] 항목과 **새 능력 태그·새 스크립트가 필요한 기능**은 꼭 짚는다.
 4. `data/classes/<id>.json`을 쓴다(스키마 `data/schema/class.schema.json`).
 5. 엔진 작업이 필요하면 먼저 한다: 새 메커니즘 → 엔진에 `has_cap("<태그>")` 처리 + `capabilities.json`에 태그 추가 + 테스트,
-   또는 `scripts/rules/effects/<id>.gd` 효과 스크립트 + 테스트. 결정은 `docs/rules/changes.md`에.
+   또는 `scripts/rules/effects/<id>.gd` 효과 스크립트 + 테스트. 결정은 `docs/rules/changes/<단계>.md`에.
 6. 클래스 주문 목록이 필요하면 `/add-spell`로 주문 데이터 `classes`에 클래스 목록 id를 더한다(새 주문도).
 7. `godot --headless --path . -s res://tools/content_report.gd`로 현황표를 새로 만들어 '설명만'으로 남은 기능이 없는지 본다.
 8. `/verify`(데이터 검증 + 테스트 — `tests/test_class_pipeline.gd`가 새 클래스를 1~상한 레벨로 자동 생성해 본다).

@@ -1,0 +1,26 @@
+# UI·입력
+
+> 구현 메모(코드 위치·셰이더·캡처 옵션). 2026-12-07 CLAUDE.md에서 옮김 — 이 갈래를 고칠 때 읽고, 바꾸면 여기를 고친다.
+> 결정 이유는 결정 기록(규칙 docs/rules/changes.md · 아트 docs/art/ART_DIRECTION.md 4절 · 맵 docs/maps/MAP_PIPELINE.md 5절)에.
+
+- 화면 UI는 BG3 배치를 참고한다: 하단 단축 막대(scenes/ui/hotbar.gd), 왼쪽 세로 파티 초상, 위 이니셔티브 초상 줄, 오른쪽 위 원형 미니맵, 캐릭터·소지품 창(I — scenes/ui/character_sheet.gd: 위 탭 소지품(파티원 나란히)·캐릭터·주문서, 왼쪽 종족·클래스·능력치·상태·저항·특성, 가운데 장비 칸·방어도·무기별 명중/피해, 오른쪽 검색·정렬(최신·가치·무게·유형)·소지품 칸·무게 막대. 모든 동작은 누르면 나오는 메뉴로도 된다 — iPad).
+  색·틀은 scenes/ui/ui_style.gd 하나로(어두운 갈색 바탕, 청동·금 테두리, 둥근 모서리, 채도 낮춘 색, 제목 명조체). 새 화면도 이 스타일을 쓴다.
+  BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J), 미니맵 아래 둥근 아이콘(HP H·턴제 T·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
+  텍스트 기록 창 없음(2026-12-06 — 규칙 기록 roll_log 글은 시험·sim용으로 그대로). 결과는 화면 알림(scenes/ui/notify_feed.gd): 오른쪽 = 획득(EventBus.on_item_gained ← Interact.gain — 줍기·전리품·대화·상점·주문, 파티 안 넘기기는 give라 없음)·일지 갱신·저장,
+  위 가운데 굵은 글 = 경험치(on_xp_gained, 합침)·레벨 업 가능·레벨 업!, 단축 막대 위 가운데 = 실패 이유(_notify·못 쓰는 행동). 레벨 업은 왼쪽 초상 노란 위 화살표(battle_scene._level_badge) → 레벨 업 창(scenes/ui/level_up_window.gd — 생성 화면 배치: 첫 단계 '레벨 업' = 지금 직업 바로 올리기(큰 인장·얻는 것 칸 — 체력·특성·숙련·슬롯·주문·고를 것), 멀티클래스는 왼쪽 위 + 버튼 → 고르기 창(mc_open, 캡처 `--level_mc`)·하위 직업(인장 아이콘 scenes/ui/crest_icon.gd — 클래스 데이터 subclasses[].glyph, 생성 화면 직업·하위 직업도)·기능 선택·재주·주문(아는 주문형·주문서형만)·확인, 규칙 scripts/rules/level_up_plan.gd → Progression.next_spec extra subclass·choices·learn_cantrips·learn_spells·asi_pick, 캡처 `--xp= --level_win[=클래스] --level_step=`).
+  손맛(2026-12-06 검토 P1·P2): 못 쓰는 칸 흔들기 hotbar.shake·상자 S.slot_off/slot_pressed/pill_pressed, 패배 화면 scenes/ui/defeat_screen.gd(캡처 `--defeat_win`), 전환 페이드·지역 이름 scenes/ui/screen_fade.gd(캡처 `--fade=1`),
+  Esc = close_top_window, 따라오는 HP 막대 scenes/ui/hp_bar.gd(대상 판 피해 미리보기·☠ 처치 가능 — preview damage), 피해 숫자 vfx._text_fx(튀어 오름·비켜 쌓기), 마지막 적 vfx.finale(멈칫·느린 화면 → 승리 배너 페이드).
+  흰 번쩍(actor_view FLASH_WHITE), 상태 이상 이름 글 vfx._cond_text, 고른 행동이 쓸 자원 깜박임(hotbar set_blink), 주사위 누르면 건너뜀(dice_roll.skip), 파티가 못 보는 적 턴은 쉼 0(_party_sees),
+  보스 = 데이터 xp_category boss·miniboss(Vfx.is_boss — 등장 카메라·이름 배너 battle_scene._boss_intro, 위 큰 막대 scenes/ui/boss_bar.gd, 처치 finale(boss), 캡처 `--boss=<생물>`),
+  죽은 적 그늘색 가라앉힘(actor_view DEAD_SHADE)·쓰러진 아군 사망 내성 점(Hud._death_dots), 마우스 올림 정보 = 칸 옆 상자 하나(칩 + 글, 대상 판은 이름·HP·상태).
+  색 표 단일 출처 = ui_style(DAMAGE_COL·SCHOOL_COL·RARITY_COL·school_deep·rarity_deep·SCREEN_*·ACCENT), 이름 = UiText(damage_name·ability_name).
+  전투 시작 = 배너(전투 시작!·기습!·기습당했다!) + 우선권 줄(scenes/ui/initiative_intro.gd — 턴 순서 초상·이니셔티브 숫자·기습 딱지, battle_scene._combat_intro). 캡처 `--give= --xp= --notify_err=`.
+
+  주문 즐겨찾기 Actions.favorites(단축 막대 맨 앞, 주문서 ★), 화면 크기 바뀌면 battle_scene._on_viewport_resized. 캡처 `--fav=주문,주문`(--spellbook과), `--resize=WxH --resize_at=<프레임>`.
+  연출 캡처: `--do=<행동>@x,y --do_by=<생물> --do_from=x,y --do_at=<프레임> --shots=f1,f2,... --sheet_scale=0.5`(한 장 시트), `--roll=anim`(판정 주사위). 범위 주문 피해 숫자는 고리가 닿을 때(vfx._delay_for).
+- 입력은 '미리보기 → 확정' 상태기계 하나로 처리한다. 여러 대상 주문은 BG3식으로 대상을 하나씩 모아 다 차면 시전(Enter·[시전]으로 먼저, Spellcasting.target_plan). 마우스는 올리기 = 미리보기(대상 막대·확률), 클릭 = 실행, 우클릭(끌지 않음)·Esc = 취소, 우클릭 끌기 = 화면 이동. 키(BG3식, 자리 키 physical_keycode — 한글 입력 상태에서도): WASD 탐험 중 고른 캐릭터 직접 걷기, 전투 중엔 내 차례 파티원이 키 한 번에 1칸(두 키 = 대각선, 이동력·기회 공격은 클릭 이동과 같다 — battle_scene._combat_step, 2026-11-30), 방향키 = 화면 이동, 1~0 단축 막대 칸, Space 턴 끝, T 수동 턴제 켜고 끄기(적 없는 턴제 — 적이 알아채면 진짜 전투), Z 점프, V 밀치기, H 모든 HP 보기·G 상호작용 물체 강조(켜고 끄기 — iPad 키보드라 누르고 있는 Shift·Alt를 쓰지 않는다, 미니맵 아래 같은 버튼), I·C 캐릭터, K 주문, J 퀘스트 일지. 터치는 첫 탭 = 미리보기, 같은 곳 두 번째 탭 = 실행, 길게 누르기 = 정보, 드래그 = 화면 이동, 핀치 = 확대.
+  칸 고르기: 자연 지형은 그려진 비탈로(View3D.pick_drawn — 정수 높이 기둥으로 고르면 비탈에서 이웃 칸이 잡혀 명령이 씹혔다), 터치 두 번째 탭은 첫 탭 36px 안이면 실행(InputRouter.sticky). 원거리 공격·던지기·주문을 고르면 사거리 테두리(가리지 않는 흰 둥근 네모 — Highlights._range_ring), 벽·지형에 막히면 확률 밑 '가로막힘'(2026-12-06).
+  이동·도약·밀치기 경로는 흰 선(걷는 길 = 칸 가운데를 둥글게 이은 곡선, 도약 = 점선 호)이고 도착 칸만 칸으로 칠한다(battle_scene Highlights._path_line — 미리보기 path·path_from·jump, 2026-12-01).
+  행동을 고르면 단축 막대 위에 설명 카드(scenes/ui/action_info.gd — 툴팁과 같은 글)가 떠 있다(마우스 올리기 대신). 터치면 자신 대상 행동도 첫 탭 = 고르기·카드, 같은 칸 다시 탭 = 실행. 고른 칸 다시 누르기·× = 취소.
+  창·버튼은 터치 → 마우스 흉내로 받고(project.godot), 맵 입력 상태기계는 흉내 낸 마우스를 버린다.
+

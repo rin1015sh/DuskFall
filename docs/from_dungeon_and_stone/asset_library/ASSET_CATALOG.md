@@ -1,5 +1,7 @@
 # ASSET_CATALOG — 에셋 목록
 
+> 검색용 목록 — 통째로 읽지 않는다. `grep -n "<이름>"`으로 찾아 그 부분만 읽는다(2026-12-07).
+
 > `python3 tools/dungeon_kit/catalog.py`가 `assets/dungeon_kit/kit.json`에서 만든다 — **손으로 고치지 않는다**. 쓰는 법은 `GENERATION_GUIDE.md`, 지역별 묶음은 `REGIONAL_ASSET_PLAN.md`, 그림은 `docs/screens/asset_library/` · `docs/screens/dungeon_kit/`.
 
 에셋 **583종** · 변형 2215개 · 그림 2864장 — 공용 544 · 지역 확장형 12 · 지역 전용 27. 지역 55곳.

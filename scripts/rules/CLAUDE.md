@@ -1,0 +1,10 @@
+# scripts/rules — 규칙 엔진
+
+- 규칙은 `docs/rules/rulebook.md`(해당 단계만 — `grep -n '^## \|^### '`)와 결정 기록 `docs/rules/changes/`가 정한다. 코드 주석의 "changes.md 날짜"는
+  `grep -rn "<날짜>" docs/rules/changes/`로 찾는다.
+- 화면 좌표·노드를 모른다. 화면에 알릴 것은 EventBus 시그널로.
+- 클래스·종족 이름을 코드에 적지 않는다 — `has_cap("<태그>")`(data/rules/capabilities.json).
+- 칸 데이터는 GridWorld set_*·place_object·remove_object로만 바꾼다(바뀐 칸 기록).
+- 규칙 코드를 바꾸면 `tests/`에 테스트를 더한다.
+- 갈래 문서: 자유 탐험·소지품·장비·주문 준비·반응 묻기·퀘스트 `docs/tech/systems.md`, 맵 굽기 `docs/tech/maps.md`, 큰 맵·길찾기 성능 `docs/tech/perf.md`.
+- 큰 파일(resolver.gd·actions.gd·combat.gd 등 800줄↑)은 grep으로 함수를 찾아 읽고, 새 기능은 새 파일로.

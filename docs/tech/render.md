@@ -1,0 +1,64 @@
+# 화면 그리기 — 3D 시점·지형·도트 화면·빛·물·둘레
+
+> 구현 메모(코드 위치·셰이더·캡처 옵션). 2026-12-07 CLAUDE.md에서 옮김 — 이 갈래를 고칠 때 읽고, 바꾸면 여기를 고친다.
+> 결정 이유는 결정 기록(규칙 docs/rules/changes.md · 아트 docs/art/ART_DIRECTION.md 4절 · 맵 docs/maps/MAP_PIPELINE.md 5절)에.
+
+- 시점: 3/4 탑뷰, 표현 계층은 3D(scenes/battle/view3d.gd — 1칸 = 1유닛, 높이 1단계 = 1유닛, 직교 카메라가 남쪽 위 51.3°에서 내려다봄, 회전 없음).
+  확대 1에서 가로 1칸 = 64px, 높이 1단계 = 40px, 바닥 세로 1칸 ≈ 50px. 벽 2.8유닛(방 남쪽 벽은 0.5로 잘라 냄). 칸 고르기는 카메라 광선(view3d.pick).
+  바닥·벽·절벽은 그물(map_view.gd, terrain.gdshader — 파티원 앞 벽은 체크무늬로 비침(가린 부분은 실루엣 xray.gdshader — 깊이 시험 뒤집기, 고른 캐릭터 금빛·나머지 청록), floor.gdshader — 종류가 다른 바닥 경계를 흔들어 맞물리고 변형 a·b를 얼룩으로 섞음, overlay.gdshader — 물·얼음·진흙 가장자리를 웅덩이처럼), 캐릭터·소품은 세운 판(Sprite3D, 세로 1.6배 — scenes/kit/kit3d.gd), 바닥 무늬는 눕힌 판.
+  자연 지형(맵 `art.terrain: "natural"`, terrain_natural.gd): 맵 전체를 칸당 5×5 점의 한 그물로 — 높이 차 1단계 이웃은 부드러운 비탈, 2단계 이상은
+  외곽선을 잡음으로 흔들고 그물을 다듬어 둥글고 울퉁불퉁한 가파른 바위 경사(floor.gdshader가 기울기로 바위 그림 `art.cliff_rock` = wall_cave 등을 섞음),
+  절벽 위·아래 풀·바위 자동 장식(`art.cliff_decor`), 오르기 지점 절벽 면에 사다리(`art.climb_art`). 비탈은 이어진 칸 높이를 넓게 평균해 곧고 완만하게 그리고,
+  캐릭터·소품·하이라이트는 그려진 바닥(map_view.ground_at)에 선다. 규칙 높이는 칸 정수 그대로. 그림자는 북서쪽 햇빛 하나로(드리운 그림자·면 음영).
+  지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
+  도트 화면(scenes/battle/pixel_view.gd): 1칸 = 32도트(그림 1도트 = 세계 1/32유닛 = 화면 2 × 확대 px). 확대는 단계로 끊는다(ZOOM_STEPS 0.5·1·1.5·2 — 그림 1도트 = 화면 정수 칸, 굵고 얇은 도트가 섞이지 않게).
+  3D 세계를 그림 도트 절반 크기 화소의 SubViewport에 그려(몬스터만 촘촘한 도트용) 가장 가까운 점으로 확대, 도트 카메라는 그림 도트 격자에 맞추고 끝수만큼 그림을 밀어 떨림 없음,
+  깊이 차이 외곽선(pixel_outline.gdshader — 검은 선 대신 윤곽 안쪽 1도트를 제 색의 어두운 쪽으로 곱하는 sel-out, 화소 단위로 재고 두께만 1도트라 촘촘한 몬스터도 고른 굵기.
+  잔풀·꽃·돌멩이 Kit3D.NO_OUTLINE(반투명 패스), 빛을 내는 물건(불·초·등·수정) Kit3D.GLOWING(glow_prop.gdshader — 불꽃은 그대로, 돌·쇠 몸통은 어둡고 살짝 차갑게)은 깊이를 쓰지 않아 외곽선 없음.
+  컷아웃 부위·몬스터 변환본은 따로 테두리를 두르지 않는다. 키트 그림에 구운 검은 테두리는 변환 때 그 물체 제 색의 어두운 쪽으로 바꾼다(pixelize_kit recolor_outline — 그림마다 따로, 검정 고정 아님)).
+  바닥·물·자연 지형 바위는 그림을 화면 줄에 맞춰 입힌다(바닥 세로 = z × sin, 바위 = 화면 방향 투영) — 그림 1줄 = 화면 1도트 줄. 키트 그림은 도트 변환본 assets/pixel_kit(tools/pixelize_kit.py — 조각마다 쿠와하라 → 반 크기 → 시트 팔레트 → 외톨이 점 지우기 → 2배 확대, 원본과 같은 크기라
+  좌표 그대로, DungeonKit.art_dir로 바꿔 낌). 그림 원본을 고치면 변환을 다시 돌린다. 화면 단계 팔레트+Bayer 디더(pixel_post.gdshader, assets/pixel/palette.png)는 기본 꺼짐.
+  원래 카메라는 광선 고르기·화면 투영용으로 남고 본 화면 3D 그리기만 끈다. UI는 원래 해상도. 끄기·조절 `--pixel=<1도트 px, 0 = 끔> --pixel_ss --pixel_art=0(원본 그림) --pixel_palette=1 --pixel_outline=0`.
+  어우러짐(도트 화면): 바닥 경계는 덩어리 방식(floor.gdshader — 둘레 3×3 칸의 둥근 영향 + 바닥별 잡음 중 큰 바닥, 1도트 격자에 맞춰 딱 끊고 어두운 쪽 경계에 그늘).
+  흩뿌림 장식(map_view._build_scatter — 새 도트 그림 assets/pixel_decor, tools/make_decor.py가 바닥 색에서 뽑아 그림): 키트 바닥 id별 기본표 SCATTER,
+  3칸 얼룩 밀도·덤불 무리, 다른 바닥과 맞닿은 풀 칸은 경계 쪽에 큰 덤불. 맵 `art.scatter`(false = 끔, {바닥 id: [개수, [[id, 무게]...]]})·`art.scatter_density`.
+  물·얼음·진흙 표면도 덩어리 방식(overlay.gdshader — 둥근 웅덩이, 물가 밝은 젖은 테·안쪽 깊이 띠).
+  다른 표면(2026-11-28, map_view.SURFACE_LOOK → overlay look): 기름·피·산·독·윤활유 = 같은 덩어리 웅덩이에 본색·짙은 가운데·밝은 젖은 테·고정 윤기 줄(산·독 거품, 기름·윤활유 옅은 무지갯빛),
+  진흙 = 고인 물·마른 껍질 얼룩, 얼음 = 키트 그림 + 갈라진 금·서리 테. 옛 칸마다 소품 도장 대신(도트 화면에서만).
+  물 층 나누기(반사 표면 SURFACE_REFLECT — 물·깊은 물·전기 물·얼음, 진흙 없음): ① 물속(깊을수록 어둡고 진하게) ② 반사 — 거울 카메라(pixel_view, 물 높이 거울 아래에서
+  올려다봄, 그림 도트 해상도, 곱하기 빛 판까지 입힘, 바닥·윗면은 아래서 안 보여 버림)를 거울 위치로 찾아 줄마다 1~2도트 가로로 흔들림(물결 줄무늬, 반짝임 점은 없음 — 2026-11-28 결정), 빈 곳은 하늘 색(기본 빛 따라 낮 ↔ 밤 — 숲 맵은 둘레 숲이 비친 짙은 청록 잎 얼룩 sky_leafy),
+  물가는 둑 그늘로 옅게, 밝게 비친 것(불)은 또렷하게 ③ 그림자 — 드리운 그림자·수관 그늘 아래는 하늘 반사가 줄어 어둡게 ④ 빛 웅덩이 안 물은 퍼지는 빛을 덜 받게 미리 어둡게 ⑤ 물가 젖은 테. 거울 높이 = 가장 많은 반사 칸 바닥 높이(map_view.reflect_h).
+  서 있는 키트 판은 바닥 자국만큼 들려 있어(footprint_shift) 물가 소품(REFL_REACH 7칸)은 발을 내린 반사 짝을 거울 전용 층에(원본은 도트 카메라 전용 층).
+  층: OUTLINE 19·REFL 18(거울 전용)·WATER 17·MAIN_ONLY 16. 반사 표면이 없는 맵은 거울을 그리지 않는다. `--pixel_reflect=0`이면 끔.
+  맵 둘레(map_view._build_surround, 규칙 밖 그림만): 검은 바탕 대신 갈 수 없지만 이어져 보이는 지형 — 맵 밖 16칸에 맵 바닥과 이어 섞이는 바닥(둘레 바닥 + 얼룩,
+  floor.gdshader cell_origin), 경계 바로 바깥 2.6칸은 지형에 맞는 큰 나무·바위로 빽빽하게 막고(남쪽 = 화면 앞은 1칸 띄우고 낮은 바위·덤불), 그 너머는 드문 나무·바위·풀,
+  먼 끝만 살짝 어둡게. 지형 SURROUND_BIOMES(_surround_biome): 풀 바닥 40%↑ forest, 어두운 맵 = cave(돌기둥·석순·현무암·수정, 너머 석순·버섯·뼈 — 판석·실내 바닥 40%↑면 dungeon),
+  포장 길 40%↑ town(집 벽·울타리·가로수, 너머 통·상자·우물, 밀도 반), 판석·벽돌·실내 바닥 40%↑ dungeon(기둥·석상·잔해, 너머 쓰러진 기둥·뼈), 아니면 rocky.
+  둘레 밝기는 맵 기본 빛을 따른다(_amb_k — 어둠은 맵 안보다 조금 밝게). 실내·동굴 블록 벽도 벽면 이끼·뿌리·밑동 잔해(폐허 장식 0.55배, 풀 없이 — 맵 art.wall_decor = false면 끔). 맵 `art.surround`(false = 끔, {biome, floor, patch, wall/low/far, width, density}).
+  자연 지형이면 가장자리 벽 칸(경계)은 벽 대신 둘레로 덮는다(규칙상 막힘 그대로). 카메라가 보는 점은 맵 안으로 묶는다(battle_scene._apply_camera).
+  폐허 벽(블록 지형 + 둘레 + 돌벽, 맵 `art.ruin`): 벽 높이를 칸마다 들쭉날쭉(그림만 — map_view._vis_top, 무너진 홈), 윗면은 칸마다 크기·높이가 다른 윗돌 블록 그물(map_view._ruin_cap — 돌마다 윗면 + 카메라에 보이는 앞면, 사이 줄눈, 재질 새 그림 assets/pixel_decor/ruin_stone.png 돌·이끼),
+  벽면 덩굴·이끼·뿌리, 밑동 잔해·풀, 윗면 풀(RUIN_DECOR).
+  물체 드리운 그림자(2026-11-28, Kit3D.make_cast_shadow·cast_shadow.gdshader): 서 있는 소품·캐릭터·몬스터 그림의 실루엣(알파 반↑)을 바닥에 눕혀 발을 축으로 남동쪽(해 반대)으로 그림 키 × CAST_LEN 1.1(해질녘 낮은 해, 2026-11-30) 늘인 푸른 보라 그늘 판
+  (render_priority 2 — 바닥 위). 세기 Kit3D.cast_strength = 맵 빛 밝음 0.45·어스름 0.26·어둠 0(map_view), 나무는 수관 그늘이 있어 짧고(CAST_LEN_TREE 0.8) 옅게, 빛 내는 물건·잔풀·꽃·돌멩이는 없음.
+  캐릭터는 그림(컷아웃 화면·방향 반전)을 따라 매 프레임 갱신(actor_view._update_cast).
+  수관 그늘(map_view._build_canopy): 나무(tree_*)마다 수관 크기 그늘을 칸당 4화소 그림으로 모아 바닥 셰이더(맵·둘레)에 — 그늘 두 단계, 잎 사이 빛 점이 바람에 흐름.
+  맵 안 숲: 맵 안 나무 소품 칸은 통행 막힘(flags impassable — 그림과 규칙을 맞춘다. hill_path 나무 무리).
+  빛과 그림자 층(pixel_light.gdshader — 도트 카메라 앞 판 두 장, 화면 깊이로 세계 위치를 되짚어 빛 지도 map_view._build_lighting을 찾음, 그림만·규칙 빛 단계 그대로):
+  곱하기 판 = 빛 단계로 색 틀기(밝음 따뜻하게·어스름/어둠 차갑게) + 드리운 그림자(북서쪽 낮은 해 SUN_TAN 0.72, 벽 윗면·높은 땅이 남동쪽으로 최대 6칸, 푸른 보라 shade, 두 단계, 높이 바뀔 때만 계산) + 가장자리 살짝 어둡게,
+  더하기 판 = 광원 빛 웅덩이(광원 이름으로 색 LIGHT_COLORS, 3단계로 끊어 도트 경계, 불은 일렁임, 광원 뺀 기본 빛이 밝은 곳일수록 약하게). `--pixel_light=0`이면 끔.
+  바람 흔들림 없음(2026-12-01 — 잎·풀·덤불 흔들림을 셰이더·잎 바람 정보째 걷어 냄, 처음부터 다시 만들 예정. 서 있는 판은 움직이지 않고 기본 판 재질 prop.gdshader로 묶인다).
+  구운 잎(나무·덤불, 2026-11-30 — 잎 샘플 C, 옛 셰이더 잎 덩어리는 수세미처럼 보여 걷어 냄): 도트 변환(tools/pixelize_kit.py leaf_c, LEAF_C)이
+  원본 그림의 큰 명암(흐린 밝기 + 북서쪽 공 음영)은 그대로 두고 수관 안을 작은 잎(3~5도트, 밝은 테·그늘 테 2톤, 3도트 간격, 아래 잎이 앞, 소나무는 바늘잎이 바깥·아래로)으로
+  다시 찍는다 — 잎마다 무작위 명암 흔들기 없음. 잎 색 = 조각마다 원본 잎 색 7단 계단(어두운 쪽 차갑게·밝은 쪽 따뜻하게, 채도 낮은 눈은 틀지 않음), 열매·꽃은 그대로.
+
+  그림체 방향(2026-11-26): 첨부 참고 화풍처럼 격자가 드러나지 않게 어우러진 깔끔한 도트. 새 그림 추가 허용.
+  게임 전체 디렉션(2026-11-30, docs/art/ART_DIRECTION.md 1절 — 새 그림·맵은 먼저 본다): **해질녘 변경** — 늦은 오후~해질녘 빛, 빛은 호박빛·그늘은 푸른 보라(검정 아님),
+  전체 채도 약 20% 낮춤, 팔레트 assets/pixel/dusk_palette.json(지형 채도·밝기 예산), 화면 위계(일행·적 → 상호작용·빛 → 지형 → 둘레), 구성 = 여백 + 액자(놀이 공간 트이게·숲은 가장자리).
+  해질녘 보정(pixel_post.gdshader grade — 화면 후처리, 채도 0.78배·어두운 곳 푸른 보라·밝은 곳 호박빛, 채도 높고 밝은 불·효과는 지킴): 맵 `art.time`(기본 dusk 1, "day" 0, 숫자 = 세기) → map_view._grade_strength → lighting.grade → pixel_view, 비교 `--grade=0`.
+  캡처: `--shot=<png> --frames=<n>`, 카메라 고정 `--cam=x,y --zoom=<배율>`. 맵 그림은 던전 에셋 키트로 그린다:
+  맵 데이터 `art`(wall·wall_top·cliff·floors[범례 글자 → 키트 바닥]·props[키트 물건 at/id/v]). 키트 목록은 `docs/from_dungeon_and_stone/DUNGEON_KIT.md`·`asset_library/`.
+
+- 아트 정리(2026-11-29, ART_DIRECTION 4절): 빛 층 그늘 얼룩(pixel_light patch_k — map_view._patch_strength: 바깥 맵 밝음 1·어스름 0.6·작은 맵 반·art.patches),
+  꽃은 무리로(_build_scatter 꽃 얼룩), 인형 테두리 빛(doll.gdshader rim·rim_col), 접지 그림자 두 단, 갑옷 위 클래스 색 허리띠, 얼굴 초상 = scenes/ui/pixel_portrait.gd(ui_style.portrait_tex 작은 영역),
+  키트 변환 BLADE_LIFT·TREE_LIFT(tools/pixelize_kit.py). tests/test_art_pass.gd.
+

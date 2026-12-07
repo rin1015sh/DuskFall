@@ -1,5 +1,7 @@
 # REGIONAL_ASSET_PLAN — 지역별 에셋 묶음
 
+> 검색용 목록 — 통째로 읽지 않는다. `grep -n "<이름>"`으로 찾아 그 부분만 읽는다(2026-12-07).
+
 > `python3 tools/dungeon_kit/catalog.py`가 `tools/dungeon_kit/regions.py`에서 만든다 — **손으로 고치지 않는다**(지역을 더하거나 고치려면 regions.py).
 
 미궁 설정 문서(사용자 2026-11-14 「겜바바 미궁 설정」)의 장소마다 쓸 수 있는 키트 에셋. 게임 코드는 `DungeonKit.region_assets(지역 id, 분류)`.

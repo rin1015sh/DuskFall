@@ -1,5 +1,7 @@
 # CITY_LIBRARY — 도시 · 건물 실내 에셋 라이브러리 카탈로그 (AM69)
 
+> 검색용 목록 — 통째로 읽지 않는다. `grep -n "<이름>"`으로 찾아 그 부분만 읽는다(2026-12-07).
+
 > `python3 tools/dungeon_kit/library.py`가 `assets/dungeon_kit/kit.json`에서 만든다 — **손으로 고치지 않는다**. 같은 내용의 JSON = `city_library.json`. 쓰는 법 `docs/DUNGEON_KIT.md` §3, 갤러리 `tools/kit_gallery.tscn`.
 
 이번에 새로 만든 에셋 **295종** · 변형 984개 · 그림 1269장(키트 전체 583종). 아래 표에서 **새** 표시가 없는 줄은 원래 있던 공용 에셋을 그 자리에 그대로 꺼내 쓰는 것이다(다시 만들지 않았다).
