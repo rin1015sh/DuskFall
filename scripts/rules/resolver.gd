@@ -75,7 +75,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 	var d := luck(attacker, Dice.d20(res["mode"], "%s 공격" % attacker.label()))
 	res["rolls"] = d["rolls"]
 	res["natural"] = d["natural"]
-	res["crit_threshold"] = crit_threshold_for(attacker, target, atk)
+	res["crit_threshold"] = crit_threshold_for(attacker, target, atk) if not target.has_cap("no_crits_against") else 21  # 치명타를 맞지 않는 장비(BG3)
 	var bonus_dice := roll_bonus_dice(attacker, "attack_roll")
 	res["bonus_dice"] = bonus_dice
 	res["total"] = res["natural"] + res["attack_bonus"] + bonus_dice

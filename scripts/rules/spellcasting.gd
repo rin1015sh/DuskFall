@@ -68,7 +68,7 @@ static func spell_attack_bonus(c: Node) -> int:
 		return int(c.get_meta("scroll_cast")["attack"])
 	if c.has_meta("monster_spell_attack"):
 		return int(c.get_meta("monster_spell_attack"))
-	return c.proficiency_bonus + spell_mod(c)
+	return c.proficiency_bonus + spell_mod(c) + load("res://scripts/rules/consumables.gd").stat_sum(c, "spell_attack")  # 장비 주문 명중 +N
 
 
 ## 타고난 시전(재주·종족 주문): 슬롯 없이 긴 휴식마다 1회 — 자원 innate_<주문 id>

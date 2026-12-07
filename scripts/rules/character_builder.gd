@@ -538,6 +538,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			if not c.senses.has("darkvision"):
 				c.senses.append("darkvision")
 		c.caps.append_array(gr.get("caps", []))
+		c.save_advantage_vs.append_array(gr.get("save_advantage_vs", []))  # 장비·기능: 이 상태를 거는 효과의 내성 유리
 		for r: String in gr.get("resistances", []):
 			if not r in c.damage_resistances:
 				c.damage_resistances.append(r)  # 자연의 수호·악마의 회복력
@@ -610,6 +611,9 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		c.skill_bonuses[s] = c.proficiency_bonus * (2 if s in expertise else 1)  # 전문화는 숙련 기능에만
 	for sk: String in skill_bonus_ability:
 		c.skill_bonuses[sk] = int(c.skill_bonuses.get(sk, 0)) + maxi(1, c.ability_mod(skill_bonus_ability[sk]))
+	for row: Array in Equipment.active_effects(slots):
+		for sk: String in row[1].get("skill_bonus", {}):
+			c.skill_bonuses[sk] = int(c.skill_bonuses.get(sk, 0)) + int(row[1]["skill_bonus"][sk])  # 장비 기술 +N(BG3)
 	# 훈련·숙련
 	c.weapon_proficiencies = _weapon_profs(wt)
 	# HP: 1레벨 최대, 이후 평균 올림(룰북 6단계) + 건강 수정치, 드워프 +1/레벨

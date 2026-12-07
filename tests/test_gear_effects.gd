@@ -6,6 +6,7 @@ const Builder := preload("res://scripts/rules/character_builder.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Rest := preload("res://scripts/rules/rest.gd")
+const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
 const TEST_ITEMS := {
 	"test_gear_ring": {"id": "test_gear_ring", "name": {"ko": "시험 반지", "en": "Test Ring"}, "category": "magic", "slot": "ring",
@@ -15,6 +16,12 @@ const TEST_ITEMS := {
 	"test_gear_sword": {"id": "test_gear_sword", "name": {"ko": "시험 검", "en": "Test Sword"}, "category": "magic", "slot": "weapon",
 		"base": "longsword", "bonus": 1, "equip": {"on_hit": [{"type": "damage", "dice": "1d4", "damage_type": "fire"},
 			{"type": "apply_condition", "id": "burning", "turns": 2}], "once_per_turn": true}},
+	"test_gear_amulet": {"id": "test_gear_amulet", "name": {"ko": "시험 목걸이", "en": "Test Amulet"}, "category": "magic", "slot": "amulet",
+		"equip": {"skill_bonus": {"stealth": 2}, "modifiers": [{"type": "modify", "stat": "saving_throw_flat", "ability": "wis", "add": 1},
+			{"type": "modify", "stat": "spell_attack", "add": 1}],
+			"grants": {"caps": ["no_crits_against"], "save_advantage_vs": ["frightened"]}}},
+	"test_gear_gloves": {"id": "test_gear_gloves", "name": {"ko": "시험 장갑", "en": "Test Gloves"}, "category": "magic", "slot": "hands",
+		"equip": {"on_weapon_hit": [{"type": "damage", "dice": "1d4", "damage_type": "cold", "only": "ranged"}]}},
 }
 
 
@@ -77,3 +84,40 @@ func test_weapon_on_hit_once_per_turn() -> void:
 	var r2 := Combat.attack(w, f, g)
 	assert_true(r2.get("hit", false))
 	assert_false(g.has_condition("burning"), "턴당 1회")
+
+
+func test_amulet_skill_save_spell_attack_crit_immunity() -> void:
+	var f := _pc()
+	var st0: int = int(f.skill_bonuses.get("stealth", 0))
+	var wis0: int = f.save_bonus("wis")
+	var dex0: int = f.save_bonus("dex")
+	var sa0: int = Spellcasting.spell_attack_bonus(f)
+	f.inventory = {"test_gear_amulet": 1}
+	assert_true(Equipment.equip({}, f, "test_gear_amulet")["ok"])
+	assert_eq(int(f.skill_bonuses.get("stealth", 0)), st0 + 2, "은신 +2")
+	assert_eq(f.save_bonus("wis"), wis0 + 1, "지혜 내성 +1")
+	assert_eq(f.save_bonus("dex"), dex0, "다른 내성은 그대로")
+	assert_eq(Spellcasting.spell_attack_bonus(f), sa0 + 1, "주문 명중 +1")
+	assert_true("frightened" in f.save_advantage_vs, "공포 내성 유리")
+	var w := make_world(["..."])
+	w["grid"].place(f, Vector2i(0, 0))
+	var g := make_creature({"team": "enemy"})
+	w["grid"].place(g, Vector2i(1, 0))
+	Dice.force([20])
+	var r := Combat.attack(w, g, f)
+	assert_true(r.get("hit", false), "20은 맞는다")
+	assert_false(r.get("crit", false), "치명타는 되지 않는다")
+
+
+func test_only_ranged_rider() -> void:
+	var f := _pc()
+	f.inventory = {"test_gear_gloves": 1}
+	assert_true(Equipment.equip({}, f, "test_gear_gloves")["ok"])
+	var w := make_world(["..."])
+	w["grid"].place(f, Vector2i(0, 0))
+	var g := make_creature({"team": "enemy", "hp_max": 80})
+	w["grid"].place(g, Vector2i(1, 0))
+	Dice.force([19])
+	var r := Combat.attack(w, f, g)
+	assert_true(r.get("hit", false))
+	assert_false(r.get("extra_damage", []).any(func(e: Dictionary) -> bool: return e["damage_type"] == "cold"), "근접에는 붙지 않는다")

@@ -279,6 +279,10 @@
               "type": "array",
               "items": {"type": "object", "required": ["type"]}
             },
+            "skill_bonus": {
+              "$comment": "기술 판정 +N(BG3 장비)",
+              "type": "object"
+            },
             "once_per_turn": {
               "type": "boolean"
             },

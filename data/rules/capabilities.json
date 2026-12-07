@@ -1882,6 +1882,15 @@
       },
       "note_ko": "암시야 거리 안에서는 마법 어둠(ignores_darkvision 구름)도 가려짐 없이 보고, 그 안에서 실명이 되지 않는다(악마의 시야 — BG3, 2026-12-05)",
       "source": "original"
+    },
+    {
+      "id": "no_crits_against",
+      "name": {
+        "ko": "치명타 면역",
+        "en": "Critical Immunity"
+      },
+      "note_ko": "이 생물을 노린 공격은 치명타가 되지 않는다(resolver — BG3 장비)",
+      "source": "original"
     }
   ]
 }

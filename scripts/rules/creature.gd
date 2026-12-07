@@ -173,7 +173,7 @@ func save_bonus(ability: String) -> int:
 	var flat := 0
 	for m in modifier_entries():
 		var e: Dictionary = m["effect"]
-		if e["type"] == "modify" and e["stat"] == "saving_throw_flat":
+		if e["type"] == "modify" and e["stat"] == "saving_throw_flat" and str(e.get("ability", ability)) == ability:
 			flat += int(e.get("add", 0))  # 보호의 반지·망토 +1
 	for a in active_conditions():
 		flat += int(a["def"].get("save_bonus", {}).get(ability, 0))  # 상태 save_bonus(칼날노래: 건강 내성)

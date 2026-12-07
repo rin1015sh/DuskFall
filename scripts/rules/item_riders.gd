@@ -4,6 +4,7 @@ extends RefCounted
 ##   장비 equip.on_hit(무기 아이템 자신으로 맞혔을 때만), equip.on_weapon_hit(아무 무기 명중 — 장갑·반지 등).
 ## 효과: damage{dice, damage_type}(추가 피해로 돌려준다) · save{ability, dc, on_fail[apply_condition]} · apply_condition{id, turns}
 ##       · temp_hp_self{dice} · heal_self{dice}. 횟수 제한 once_per_turn: true(그 효과 묶음이 턴당 1회).
+##       효과마다 only: "melee" | "ranged" | "unarmed"(그 공격일 때만 — 맨손 장갑·활 반지 등).
 const Equipment := preload("res://scripts/rules/equipment.gd")
 
 
@@ -28,9 +29,19 @@ static func extra(attacker: Node, target: Node, atk: Dictionary) -> Array:
 					continue
 				used.append(pair[0])
 			for e: Dictionary in pair[1]:
-				_one(attacker, target, e, out)
+				if _only_ok(str(e.get("only", "")), atk):
+					_one(attacker, target, e, out)
 	attacker.turn["item_rider_used"] = used
 	return out
+
+
+static func _only_ok(only: String, atk: Dictionary) -> bool:
+	match only:
+		"melee", "ranged":
+			return str(atk.get("kind", "")) == only
+		"unarmed":
+			return str(atk.get("weapon_id", "")) == "unarmed"
+	return true
 
 
 static func _one(attacker: Node, target: Node, e: Dictionary, out: Array) -> void:

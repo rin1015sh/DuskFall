@@ -11,7 +11,7 @@ extends RefCounted
 ##                         "advantage": [효과 모델 advantage], "modifiers": [효과 모델 modify·advantage — 그대로 붙는다],
 ##                         "grants": {기능 grants와 같은 장치 — resistances·darkvision_tiles·speed_tiles·skills·save_proficiencies·
 ##                                    condition_immunities·initiative_bonus·innate_spells(긴 휴식 1회)·at_will 등, character_builder},
-##                         "spells": [{"id", "recharge": "short"|"long", "uses"}](장비가 주는 시전 횟수),
+##                         "spells": [{"id", "recharge": "short"|"long", "uses"}](장비가 주는 시전 횟수), "skill_bonus": {기술: +N},
 ##                         "on_hit"(이 무기로 맞히면)·"on_weapon_hit"(아무 무기로 맞히면)·"once_per_turn" — item_riders.gd,
 ##                         "requires": {"no_armor", "no_shield"}}
 
