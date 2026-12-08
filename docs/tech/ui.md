@@ -12,7 +12,9 @@
   글이 아닌 것(상태 칩·주문서 칸)은 TermText.attach(칸, 키). 풀이: data/rules/glossary.json(손으로 쓴 ko·en — 상태 90·표면 24·용어 49), 없으면 Glossary.auto_condition(효과 데이터), 주문은 행동 설명(레벨·사거리·주사위).
   쓰는 곳: 아이템 카드·행동 설명 카드(battle_scene info_body)·레벨 업·캐릭터 생성 글·살펴보기 창 줄·캐릭터 창 상태 칩·주문서 칸. 수동 턴제는 B로 옮김(사용자 결정).
   색·틀은 scenes/ui/ui_style.gd 하나로(어두운 갈색 바탕, 청동·금 테두리, 둥근 모서리, 채도 낮춘 색, 제목 명조체). 새 화면도 이 스타일을 쓴다.
-  틀 그림은 scenes/ui/ornate_box.gd(StyleBox — kind window·tooltip·slot·pill·bar·fill·sep: 그라데이션·명암 테두리·겹선·모서리 문양·마름모). panel()·slot()·pill()·bar_*()·테마 구분선·스크롤바가 모두 이것을 돌려준다 — StyleBoxFlat을 새로 만들지 말고 이 함수들을 쓴다(덮어쓸 때는 duplicate()).
+  틀 그림은 scenes/ui/ornate_box.gd(StyleBox — kind window·tooltip·slot·pill·bar·fill·sep: 둥근 모서리 없이 살짝 깎은 모서리·칸은 정사각, 어두운 바탕 하나(흰 그라데이션 없음), 가는 금선 + 바깥 어두운 선, 금선 덩굴 — 모서리 덩굴·위아래 매듭). panel()·slot()·pill()·bar_*()·테마 구분선·스크롤바·글 입력칸이 모두 이것을 돌려준다 — StyleBoxFlat을 새로 만들지 말고 이 함수들을 쓴다(덮어쓸 때는 duplicate()).
+  장식 부품 scenes/ui/ornate_parts.gd: 덩굴 제목(S.section — 창 안 소제목), 메달 탭 + 덩굴 받침(캐릭터 창 위 가운데 소지품·캐릭터·주문서), 능력치 배지(ability_row — 내성 숙련 육각·주문 능력 별).
+  캐릭터 창: 왼쪽 열 scenes/ui/sheet_left.gd(종족 → 클래스 인장 → 하위 직업 → N레벨 클래스 → 능력치 → 상태·저항·주목할 만한 특성 목록), 가운데 전신 = scenes/ui/doll_stage.gd(탐험 화면 도트 인형 doll_rig, 장비 그대로 — 파티 보기 열도).
   BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J), 미니맵 아래 둥근 아이콘(HP H·턴제 B·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
   텍스트 기록 창 없음(2026-12-06 — 규칙 기록 roll_log 글은 시험·sim용으로 그대로). 결과는 화면 알림(scenes/ui/notify_feed.gd): 오른쪽 = 획득(EventBus.on_item_gained ← Interact.gain — 줍기·전리품·대화·상점·주문, 파티 안 넘기기는 give라 없음)·일지 갱신·저장,
   위 가운데 굵은 글 = 경험치(on_xp_gained, 합침)·레벨 업 가능·레벨 업!, 단축 막대 위 가운데 = 실패 이유(_notify·못 쓰는 행동). 레벨 업은 왼쪽 초상 노란 위 화살표(battle_scene._level_badge) → 레벨 업 창(scenes/ui/level_up_window.gd — 생성 화면 배치: 첫 단계 '레벨 업' = 지금 직업 바로 올리기(큰 인장·얻는 것 칸 — 체력·특성·숙련·슬롯·주문·고를 것), 멀티클래스는 왼쪽 위 + 버튼 → 고르기 창(mc_open, 캡처 `--level_mc`)·하위 직업(인장 아이콘 scenes/ui/crest_icon.gd — 클래스 데이터 subclasses[].glyph, 생성 화면 직업·하위 직업도)·기능 선택·재주·주문(아는 주문형·주문서형만)·확인, 규칙 scripts/rules/level_up_plan.gd → Progression.next_spec extra subclass·choices·learn_cantrips·learn_spells·asi_pick, 캡처 `--xp= --level_win[=클래스] --level_step=`).

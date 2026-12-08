@@ -181,6 +181,11 @@ static func title(text: String, size: int = 18) -> Label:
 	return l
 
 
+## 덩굴 달린 가운데 제목(BG3 '〰 상태 〰' — ornate_parts.SectionTitle). 창 안 소제목은 이것으로.
+static func section(text: String, size: int = 15) -> Control:
+	return load("res://scenes/ui/ornate_parts.gd").SectionTitle.new(text, size)
+
+
 ## 화면 전체에 쓰는 테마: 글꼴·글자색·버튼·툴팁·스크롤 막대.
 static func theme() -> Theme:
 	if _theme != null:
@@ -202,6 +207,15 @@ static func theme() -> Theme:
 	t.set_stylebox("disabled", "Button", pill_disabled())
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	t.set_stylebox("panel", "PanelContainer", panel())
+	var le := pill(false)  # 글 입력칸(검색 — BG3: 가는 테 칸)
+	le.bg_color = Color(0.04, 0.033, 0.028)
+	le.content_margin_left = 10
+	t.set_stylebox("normal", "LineEdit", le)
+	var lef := le.duplicate()
+	lef.border_color = GOLD_SOFT
+	t.set_stylebox("focus", "LineEdit", lef)
+	t.set_color("font_color", "LineEdit", TEXT)
+	t.set_color("font_placeholder_color", "LineEdit", TEXT_DIM)
 	var sep := Ornate.new()
 	sep.kind = "sep"
 	sep.border_color = BRONZE

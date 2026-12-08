@@ -459,7 +459,7 @@ func _text(t: String, size := 13, col: Color = S.TEXT) -> Control:
 
 
 func _sub(t: String) -> void:
-	_panel_body.add_child(S.title(t, 15))
+	_panel_body.add_child(S.section(t, 15))
 
 
 func _class_glyph(cid: String) -> String:
@@ -833,28 +833,12 @@ func _build_right() -> void:
 	sub.add_theme_font_size_override("font_size", 12)
 	sub.add_theme_color_override("font_color", S.TEXT_DIM)
 	tv.add_child(sub)
-	var ab := GridContainer.new()
-	ab.columns = 6
-	ab.add_theme_constant_override("h_separation", 4)
-	_right_box.add_child(ab)
 	var newab: Dictionary = _info.get("abilities", c.abilities)
-	for a: String in ABILS:
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 0)
-		var n := Label.new()
-		n.text = CC._tn(CC.ABIL[a])
-		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		n.add_theme_font_size_override("font_size", 11)
-		n.add_theme_color_override("font_color", S.TEXT_DIM)
-		n.custom_minimum_size = Vector2(38, 0)
-		v.add_child(n)
-		var val := Label.new()
-		val.text = str(int(newab.get(a, c.abilities[a])))
-		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		val.add_theme_font_size_override("font_size", 17)
-		val.add_theme_color_override("font_color", S.GOLD if int(newab.get(a, 0)) != int(c.abilities[a]) else S.TEXT)
-		v.add_child(val)
-		ab.add_child(v)
+	var rows: Array = []
+	for a: String in ABILS:  # BG3 배치: 내성 숙련 = 육각, 주문 능력 = 별, 오른 값 = 금색
+		var nv := int(newab.get(a, c.abilities[a]))
+		rows.append([CC._tn(CC.ABIL[a]), nv, c.save_proficiencies.has(a), str(c.spellcasting_ability) == a, S.GOLD if nv != int(c.abilities[a]) else S.TEXT])
+	_right_box.add_child(load("res://scenes/ui/ornate_parts.gd").ability_row(rows))
 	var hp := Label.new()
 	hp.text = T("최대 HP %d → %d", "Max HP %d → %d") % [c.hp_max, int(_info.get("hp", c.hp_max))] + T(" · 방어도 %d", " · AC %d") % int(_info.get("ac", c.ac()))
 	hp.add_theme_font_size_override("font_size", 13)
@@ -862,7 +846,7 @@ func _build_right() -> void:
 	_right_box.add_child(hp)
 	var feats: Array = _info.get("features", [])
 	if not feats.is_empty():
-		_right_box.add_child(S.title(T("새 특성", "New Features"), 14))
+		_right_box.add_child(S.section(T("새 특성", "New Features"), 14))
 		var fl := Label.new()
 		fl.text = " · ".join(feats.slice(0, 14))
 		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -871,7 +855,7 @@ func _build_right() -> void:
 		_right_box.add_child(fl)
 	var sps: Array = _info.get("spells", [])
 	if not sps.is_empty():
-		_right_box.add_child(S.title(T("새 주문", "New Spells"), 14))
+		_right_box.add_child(S.section(T("새 주문", "New Spells"), 14))
 		var sg := HFlowContainer.new()
 		sg.add_theme_constant_override("h_separation", 3)
 		sg.add_theme_constant_override("v_separation", 3)

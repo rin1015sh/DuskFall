@@ -11,6 +11,9 @@ signal spellbook_requested(c: Node)
 const ItemCard := preload("res://scenes/ui/item_card.gd")
 const ItemEffectText := preload("res://scenes/ui/item_effect_text.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
+const SheetLeft := preload("res://scenes/ui/sheet_left.gd")
+const DollStage := preload("res://scenes/ui/doll_stage.gd")
+const Parts := preload("res://scenes/ui/ornate_parts.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
@@ -38,6 +41,7 @@ var sort_key := "manual"  # manual = 칸을 끌어 옮긴 자리 그대로(BG3 �
 var _last_layout := {}
 ## 메뉴를 연 칸의 주인(파티 보기에서 다른 파티원 칸)
 var _menu_owner: Node
+var _medals: Array[Button] = []
 
 
 func _ready() -> void:
@@ -89,7 +93,45 @@ func _ready() -> void:
 	close.custom_minimum_size = Vector2(30, 30)
 	close.pressed.connect(func() -> void: visible = false)
 	add_child(close)
+	_build_medals()
 	visible = false
+
+
+## 위 가운데 메달 탭 셋(BG3: 창 윗변에 걸친 둥근 메달 + 양옆 덩굴): 소지품(파티) · 캐릭터 · 주문서(K).
+func _build_medals() -> void:
+	var head := Control.new()
+	head.anchor_left = 0.5
+	head.anchor_right = 0.5
+	head.offset_left = -240
+	head.offset_right = 240
+	head.offset_top = -27
+	head.offset_bottom = 27
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(head)
+	var wings := Parts.HeaderWings.new()
+	wings.set_anchors_preset(Control.PRESET_FULL_RECT)
+	head.add_child(wings)
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_CENTER)
+	row.offset_left = -87
+	row.offset_right = 87
+	row.offset_top = -26
+	row.offset_bottom = 26
+	row.add_theme_constant_override("separation", 10)
+	head.add_child(row)
+	for m: Array in [["party", "tab_party_inventory", "bag"], ["character", "tab_character", "person"], ["spellbook", "tab_spellbook", "book"]]:
+		var b := Parts.MedalTab.new(m[2], UiText.t(m[1]), 52)
+		b.set_meta("mode", m[0])
+		var mode_id: String = m[0]
+		b.pressed.connect(func() -> void:
+			if mode_id == "spellbook":
+				b.set_pressed_no_signal(false)
+				spellbook_requested.emit(creature)
+				return
+			view_mode = mode_id
+			show_for(world, creature))
+		row.add_child(b)
+		_medals.append(b)
 
 
 func show_for(w: Dictionary, c: Node, message: String = "") -> void:
@@ -148,25 +190,16 @@ func _build_tabs() -> void:
 		t.add_child(tr)
 		t.tooltip_text = p.label()
 		tabs.add_child(t)
+	if creature != null and view_mode == "character":
+		var nm := S.title("  " + creature.label(), 22)  # BG3: 창 왼쪽 위 이름
+		nm.add_theme_color_override("font_color", S.TEXT)
+		tabs.add_child(nm)
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs.add_child(gap)
-	# BG3 위 탭: 소지품(파티) · 캐릭터 · 주문서(K)
-	for m: Array in [["party", "tab_party_inventory"], ["character", "tab_character"], ["spellbook", "tab_spellbook"]]:
-		var b := Button.new()
-		b.text = UiText.t(m[1])
-		b.toggle_mode = true
-		b.button_pressed = view_mode == m[0]
-		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(0, 36)
-		var mode_id: String = m[0]
-		b.pressed.connect(func() -> void:
-			if mode_id == "spellbook":
-				spellbook_requested.emit(creature)
-				return
-			view_mode = mode_id
-			show_for(world, creature))
-		tabs.add_child(b)
+	for m: Button in _medals:  # 위 가운데 메달 탭(BG3) — 지금 보기만 켠다
+		m.set_pressed_no_signal(m.get_meta("mode") == view_mode)
+		m.queue_redraw()
 	var info := Label.new()
 	var lv: int = creature.level if creature != null else 1
 	var cap: int = int(RulesDB.get_entry("progression", "standard").get("level_cap", 12))
@@ -180,85 +213,7 @@ func _build_tabs() -> void:
 
 
 func _left(c: Node) -> Control:
-	var v := VBoxContainer.new()
-	v.custom_minimum_size = Vector2(230, 0)
-	v.add_theme_constant_override("separation", 6)
-	var cls := RulesDB.get_entry("class", c.class_id)
-	var sp := RulesDB.get_entry("species", c.species_id)
-	v.add_child(S.title(c.label(), 22))
-	var sub := Label.new()
-	var cls_text := UiText.name_of(cls.get("name", {"ko": "", "en": ""}))
-	var parts: Array = []
-	for k: String in c.class_levels:
-		parts.append(UiText.t("class_level") % [int(c.class_levels[k]), UiText.name_of(RulesDB.get_entry("class", k).get("name", {"ko": k, "en": k}))])
-	if parts.is_empty():
-		parts.append(UiText.t("class_level") % [c.level, cls_text])
-	sub.text = "%s\n%s" % [UiText.name_of(sp.get("name", {"ko": "", "en": ""})), " / ".join(parts)]  # BG3: 5레벨 파이터 / 5레벨 바드
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD
-	sub.add_theme_color_override("font_color", S.TEXT_DIM)
-	v.add_child(sub)
-	v.add_child(_rule())
-	var g := GridContainer.new()
-	g.columns = 6
-	g.add_theme_constant_override("h_separation", 6)
-	for a: String in ABIL:
-		var l := Label.new()
-		l.text = UiText.ability_name(a)
-		l.add_theme_font_size_override("font_size", 12)
-		l.add_theme_color_override("font_color", S.TEXT_DIM)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		g.add_child(l)
-	for a: String in ABIL:
-		var l := Label.new()
-		l.text = str(int(c.abilities[a]))
-		l.add_theme_font_override("font", S.title_font())
-		l.add_theme_font_size_override("font_size", 20)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.tooltip_text = "%+d" % c.ability_mod(a)
-		l.mouse_filter = Control.MOUSE_FILTER_PASS
-		g.add_child(l)
-	v.add_child(g)
-	v.add_child(_rule())
-	v.add_child(S.title(UiText.t("conditions"), 15))
-	var conds := HFlowContainer.new()
-	conds.add_theme_constant_override("h_separation", 4)
-	conds.add_theme_constant_override("v_separation", 4)
-	var seen := {}
-	for ci: Dictionary in c.conditions:
-		if seen.has(ci["id"]):
-			continue
-		seen[ci["id"]] = true
-		var cd := RulesDB.get_entry("condition", str(ci["id"]))
-		var chip := _chip(UiText.name_of(cd.get("name", {"ko": ci["id"], "en": ci["id"]})), ItemEffectText.Glossary.entry("condition:" + str(ci["id"])).get("desc", ""))
-		load("res://scenes/ui/term_text.gd").attach(chip, "condition:" + str(ci["id"]))  # 살펴보기: 누르면 풀이
-		conds.add_child(chip)
-	if seen.is_empty():
-		conds.add_child(_chip(UiText.t("none"), ""))
-	v.add_child(conds)
-	v.add_child(S.title(UiText.t("resistances"), 15))
-	var res := Label.new()
-	var rl: Array = []
-	for dt: String in c._damage_list("damage_resistance", c.damage_resistances):
-		var nm: String = UiText.damage_name(dt)
-		if not nm in rl:
-			rl.append(nm)
-	for dt: String in c._damage_list("damage_immunity", c.damage_immunities):
-		rl.append("%s(%s)" % [UiText.damage_name(dt), UiText.t("immune")])
-	res.text = ", ".join(rl) if not rl.is_empty() else UiText.t("none")
-	res.autowrap_mode = TextServer.AUTOWRAP_WORD
-	res.add_theme_font_size_override("font_size", 13)
-	v.add_child(res)
-	v.add_child(S.title(UiText.t("features"), 15))
-	var feats := Label.new()
-	var names: Array = []
-	for fid: String in c.feature_data:
-		names.append(UiText.name_of(c.feature_data[fid].get("name", {"ko": fid, "en": fid})))
-	feats.text = " · ".join(names.slice(0, 12))
-	feats.autowrap_mode = TextServer.AUTOWRAP_WORD
-	feats.add_theme_font_size_override("font_size", 12)
-	feats.add_theme_color_override("font_color", S.TEXT_DIM)
-	v.add_child(feats)
-	return v
+	return SheetLeft.build(c)  # 종족·인장·능력치·덩굴 제목 목록(sheet_left.gd)
 
 
 func _center(c: Node) -> Control:
@@ -276,12 +231,7 @@ func _center(c: Node) -> Control:
 	for slot: String in ["head", "cloak", "armor", "hands", "feet"]:
 		lcol.add_child(_equip_slot(c, slot))
 	mid.add_child(lcol)
-	var fig := TextureRect.new()
-	fig.texture = S.portrait_tex(c, Rect2(144, 0, 72, 108))
-	fig.custom_minimum_size = Vector2(170, 270)
-	fig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	mid.add_child(fig)
+	mid.add_child(_doll_stage(c, Vector2(200, 330)))  # 탐험 화면 도트 인형(장비 그대로)
 	var rcol := VBoxContainer.new()
 	rcol.add_theme_constant_override("separation", 4)
 	for slot: String in ["amulet", "ring1", "ring2"]:
@@ -302,6 +252,15 @@ func _center(c: Node) -> Control:
 	row.add_child(_equip_slot(c, "ranged_off"))
 	v.add_child(_weapon_stats(c, 46))
 	return v
+
+
+## 탐험 화면 도트 인형 무대(doll_stage.gd) — 옛 걷기 그림 전신 대신.
+func _doll_stage(c: Node, sz: Vector2) -> Control:
+	var st: Control = DollStage.new()
+	st.custom_minimum_size = sz
+	st.max_scale = 6.0 if sz.y > 200 else 4.0
+	st.show_creature(c)
+	return st
 
 
 ## BG3: 무기 칸 아래 무기마다 명중 보너스와 피해 범위(근거리 주·보조 | 공격 보너스·피해 | 원거리 주·보조).
@@ -759,12 +718,7 @@ func _member_column(p: Node) -> Control:
 	for slot: String in ["head", "cloak", "armor", "hands", "feet"]:
 		lc.add_child(_equip_slot(p, slot, 34))
 	mid.add_child(lc)
-	var fig := TextureRect.new()
-	fig.texture = S.portrait_tex(p, Rect2(144, 0, 72, 108))
-	fig.custom_minimum_size = Vector2(110, 180)
-	fig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	mid.add_child(fig)
+	mid.add_child(_doll_stage(p, Vector2(110, 180)))
 	var rc := VBoxContainer.new()
 	rc.add_theme_constant_override("separation", 3)
 	for slot: String in ["amulet", "ring1", "ring2"]:
@@ -825,29 +779,6 @@ func _weight_row(c: Node, bar_w: int) -> Control:
 		wl.add_theme_color_override("font_color", Color(0.9, 0.7, 0.35))
 	wrow.add_child(wl)
 	return wrow
-
-
-## 상태 칩(BG3 상태 목록 — 이름, 누르거나 올리면 설명).
-func _chip(text: String, tip: String) -> Control:
-	var p := PanelContainer.new()
-	var sb := S.panel(8, S.BRONZE_DARK, S.BG_SLOT, 1)
-	sb.set_content_margin_all(2)
-	sb.content_margin_left = 6
-	sb.content_margin_right = 6
-	p.add_theme_stylebox_override("panel", sb)
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", 12)
-	p.add_child(l)
-	p.tooltip_text = tip
-	return p
-
-
-func _rule() -> Control:
-	var r := ColorRect.new()
-	r.color = Color(S.BRONZE, 0.5)
-	r.custom_minimum_size = Vector2(0, 1)
-	return r
 
 
 ## 칸 하나(소지품·장비·파티 탭·소지품 묶음): 누르면 메뉴, 끌기·놓기를 창에 넘긴다.

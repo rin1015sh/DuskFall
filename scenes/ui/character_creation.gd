@@ -539,7 +539,7 @@ func _text(t: String, size := 13, col: Color = S.TEXT) -> Control:
 
 
 func _sub(t: String) -> void:
-	_panel_body.add_child(S.title(t, 15))
+	_panel_body.add_child(S.section(t, 15))
 
 
 func _option_row(label: String, ids: Array, current: String, on_pick: Callable, name_fn: Callable) -> void:
@@ -1007,27 +1007,11 @@ func _build_right() -> void:
 	sub.add_theme_color_override("font_color", S.TEXT_DIM)
 	tv.add_child(sub)
 	# 능력치 6칸
-	var ab := GridContainer.new()
-	ab.columns = 6
-	ab.add_theme_constant_override("h_separation", 4)
-	_right_box.add_child(ab)
-	for a: String in model.ABILITIES:
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 0)
-		var n := Label.new()
-		n.text = _tn(ABIL[a])
-		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		n.add_theme_font_size_override("font_size", 11)
-		n.add_theme_color_override("font_color", S.TEXT_DIM)
-		n.custom_minimum_size = Vector2(40, 0)
-		v.add_child(n)
-		var val := Label.new()
-		val.text = str(int(_info.get("abilities", {}).get(a, model.final_score(a))))
-		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		val.add_theme_font_size_override("font_size", 17)
-		val.add_theme_color_override("font_color", S.GOLD if a in cls.get("primary", []) else S.TEXT)
-		v.add_child(val)
-		ab.add_child(v)
+	var rows: Array = []
+	for a: String in model.ABILITIES:  # BG3 배치: 내성 숙련 = 육각, 주문 능력 = 별, 주 능력치 = 금색
+		rows.append([_tn(ABIL[a]), int(_info.get("abilities", {}).get(a, model.final_score(a))), a in cls.get("saves", []),
+			str(cls.get("spellcasting", {}).get("ability", "")) == a, S.GOLD if a in cls.get("primary", []) else S.TEXT])
+	_right_box.add_child(load("res://scenes/ui/ornate_parts.gd").ability_row(rows))
 	if _info.has("hp"):
 		var st := Label.new()
 		st.text = T("HP %d · 방어도 %d · 속도 %d칸", "HP %d · AC %d · Speed %d") % [int(_info["hp"]), int(_info["ac"]), int(_info["speed"])]
@@ -1037,7 +1021,7 @@ func _build_right() -> void:
 		_right_box.add_child(st)
 	var spells: Array = _info.get("spells", [])
 	if not spells.is_empty():
-		_right_box.add_child(S.title(T("주문", "Spells"), 14))
+		_right_box.add_child(S.section(T("주문", "Spells"), 14))
 		var sg := HFlowContainer.new()
 		sg.add_theme_constant_override("h_separation", 3)
 		sg.add_theme_constant_override("v_separation", 3)
@@ -1048,7 +1032,7 @@ func _build_right() -> void:
 			ic.mouse_filter = Control.MOUSE_FILTER_STOP
 			ic.tooltip_text = UiText.name_of(RulesDB.get_entry("spell", sp).get("name", {"ko": sp, "en": sp}))
 			sg.add_child(ic)
-	_right_box.add_child(S.title(T("숙련", "Proficiencies"), 14))
+	_right_box.add_child(S.section(T("숙련", "Proficiencies"), 14))
 	var skills: Array = (RulesDB.get_entry("background", str(model.spec["background"])).get("skills", []) as Array).duplicate()
 	skills.append_array(model.spec["skills"])
 	if str(model.spec.get("species_skill", "")) != "" and RulesDB.get_entry("species", str(model.spec["species"])).has("skill_choice"):
@@ -1066,7 +1050,7 @@ func _build_right() -> void:
 	_right_box.add_child(prof)
 	var feats: Array = _info.get("features", [])
 	if not feats.is_empty():
-		_right_box.add_child(S.title(T("특성", "Features"), 14))
+		_right_box.add_child(S.section(T("특성", "Features"), 14))
 		var fl := Label.new()
 		fl.text = " · ".join(feats.slice(0, 14))
 		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

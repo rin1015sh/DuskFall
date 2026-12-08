@@ -1,0 +1,152 @@
+extends RefCounted
+## 캐릭터 창 왼쪽 열(2026-12-08 — BG3 캐릭터 창 분석): 종족 → 클래스 인장 → 하위 직업 → 'N레벨 클래스',
+## 능력치(내성 숙련 = 육각 판, 주문 능력 = 별), 덩굴 제목 아래 상태·저항·주목할 만한 특성(아이콘 + 이름, 누르면 살펴보기).
+
+const S := preload("res://scenes/ui/ui_style.gd")
+const UiText := preload("res://scenes/ui/ui_text.gd")
+const Parts := preload("res://scenes/ui/ornate_parts.gd")
+const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
+const ActionIcons := preload("res://scenes/ui/action_icons.gd")
+const TermText := preload("res://scenes/ui/term_text.gd")
+const Glossary := preload("res://scenes/ui/glossary.gd")
+const ABIL := ["str", "dex", "con", "int", "wis", "cha"]
+
+
+static func build(c: Node) -> Control:
+	var panel := PanelContainer.new()
+	var sb := S.panel(4, S.BRONZE_DARK, Color(0.085, 0.07, 0.058, 0.96), 1)
+	sb.set_content_margin_all(10)
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.custom_minimum_size = Vector2(262, 0)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(scroll)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 4)
+	scroll.add_child(v)
+	var cls := RulesDB.get_entry("class", c.class_id)
+	var sp := RulesDB.get_entry("species", c.species_id)
+	v.add_child(_center(_label(UiText.name_of(sp.get("name", {"ko": "", "en": ""})), 14, S.GOLD_SOFT, true)))
+	var crest: Control = CrestIcon.new()
+	crest.kind = "glyph:%s:%s" % [str(cls.get("glyph", "star")), str(cls.get("color", "#ffbd52"))]
+	crest.style = "class"
+	crest.custom_minimum_size = Vector2(92, 92)
+	crest.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(crest)
+	var subname := _subclass_name(c)
+	if subname != "":
+		v.add_child(_center(_label(subname, 14, S.GOLD_SOFT, true)))
+	var parts: Array = []
+	for k: String in c.class_levels:
+		parts.append(UiText.t("class_level") % [int(c.class_levels[k]), UiText.name_of(RulesDB.get_entry("class", k).get("name", {"ko": k, "en": k}))])
+	if parts.is_empty():
+		parts.append(UiText.t("class_level") % [c.level, UiText.name_of(cls.get("name", {"ko": "", "en": ""}))])
+	var lv := _center(_label(" / ".join(parts), 17, S.TEXT, true))
+	v.add_child(lv)
+	var ab := HBoxContainer.new()
+	ab.alignment = BoxContainer.ALIGNMENT_CENTER
+	ab.add_theme_constant_override("separation", 2)
+	for a: String in ABIL:
+		var b := Parts.AbilityBadge.new()
+		b.label = UiText.ability_name(a)
+		b.value = int(c.abilities[a])
+		b.proficient = c.save_proficiencies.has(a)
+		b.star = str(c.spellcasting_ability) == a
+		b.tooltip_text = "%+d" % c.ability_mod(a)
+		ab.add_child(b)
+	v.add_child(ab)
+	# 상태
+	v.add_child(Parts.SectionTitle.new(UiText.t("conditions"), 16))
+	var seen := {}
+	for ci: Dictionary in c.conditions:
+		if seen.has(ci["id"]):
+			continue
+		seen[ci["id"]] = true
+		var cd := RulesDB.get_entry("condition", str(ci["id"]))
+		v.add_child(_row(null, UiText.name_of(cd.get("name", {"ko": ci["id"], "en": ci["id"]})), "condition:" + str(ci["id"]),
+			str(Glossary.entry("condition:" + str(ci["id"])).get("desc", ""))))
+	if seen.is_empty():
+		v.add_child(_center(_label(UiText.t("none"), 13, S.TEXT_DIM, false)))
+	# 저항(피해 종류 색)
+	v.add_child(Parts.SectionTitle.new(UiText.t("resistances"), 16))
+	var res := HFlowContainer.new()
+	res.alignment = FlowContainer.ALIGNMENT_CENTER
+	res.add_theme_constant_override("h_separation", 10)
+	var any := false
+	var shown := {}
+	for dt: String in c._damage_list("damage_resistance", c.damage_resistances):
+		if shown.has(dt):
+			continue
+		shown[dt] = true
+		res.add_child(_label(UiText.damage_name(dt), 13, S.DAMAGE_COL.get(dt, S.TEXT), false))
+		any = true
+	for dt: String in c._damage_list("damage_immunity", c.damage_immunities):
+		res.add_child(_label("%s(%s)" % [UiText.damage_name(dt), UiText.t("immune")], 13, S.DAMAGE_COL.get(dt, S.TEXT), false))
+		any = true
+	if not any:
+		res.add_child(_label(UiText.t("none"), 13, S.TEXT_DIM, false))
+	v.add_child(res)
+	# 주목할 만한 특성
+	v.add_child(Parts.SectionTitle.new(UiText.t("features"), 16))
+	for fid: String in c.feature_data:
+		var fd: Dictionary = c.feature_data[fid]
+		var ic: Control = ActionIcons.new()
+		ic.kind = "feature:" + fid
+		v.add_child(_row(ic, UiText.name_of(fd.get("name", {"ko": fid, "en": fid})), "", Glossary.plain(UiText.name_of(fd.get("desc", {"ko": "", "en": ""})))))
+	return panel
+
+
+static func _subclass_name(c: Node) -> String:
+	var names: Array = []
+	for k: String in c.subclass_ids:
+		for sc: Dictionary in RulesDB.get_entry("class", k).get("subclasses", []):
+			if str(sc["id"]) == str(c.subclass_ids[k]):
+				names.append(UiText.name_of(sc["name"]))
+	if names.is_empty() and str(c.subclass_id) != "":
+		for sc: Dictionary in RulesDB.get_entry("class", c.class_id).get("subclasses", []):
+			if str(sc["id"]) == str(c.subclass_id):
+				names.append(UiText.name_of(sc["name"]))
+	return " / ".join(names)
+
+
+static func _label(t: String, fs: int, col: Color, title: bool) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", fs)
+	l.add_theme_color_override("font_color", col)
+	if title:
+		l.add_theme_font_override("font", S.title_font())
+	if title:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+
+static func _center(l: Label) -> Label:
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+
+## 목록 한 줄: 아이콘(없으면 작은 마름모) + 이름(BG3 목록 글색). key가 있으면 살펴보기 링크.
+static func _row(icon: Control, text: String, key: String, tip: String) -> Control:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	h.mouse_filter = Control.MOUSE_FILTER_PASS
+	h.tooltip_text = tip
+	if icon != null:
+		icon.custom_minimum_size = Vector2(24, 24)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(icon)
+	else:
+		var d := Label.new()
+		d.text = "◆"
+		d.add_theme_font_size_override("font_size", 9)
+		d.add_theme_color_override("font_color", S.BRONZE)
+		h.add_child(d)
+	var l := _label(text, 14, Color(0.80, 0.66, 0.50), false)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(l)
+	if key != "":
+		TermText.attach(h, key)
+	return h

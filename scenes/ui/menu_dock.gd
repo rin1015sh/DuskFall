@@ -53,6 +53,13 @@ class Glyph extends Control:
 				draw_arc(c + Vector2(0, -5) * k, 5 * k, PI, TAU, 12, col, w, true)
 				draw_line(c + Vector2(-9, 1) * k, c + Vector2(9, 1) * k, col, w, true)
 				draw_rect(Rect2(c + Vector2(-3, -1) * k, Vector2(6, 5) * k), col)
+			"person":  # 캐릭터 — 투구 쓴 흉상
+				draw_circle(c + Vector2(0, -4) * k, 6 * k, Color(col, 0.18))
+				draw_arc(c + Vector2(0, -4) * k, 6 * k, 0, TAU, 20, col, w, true)
+				draw_line(c + Vector2(-6, -5) * k, c + Vector2(6, -5) * k, col, w, true)
+				var sh := PackedVector2Array([c + Vector2(-11, 10) * k, c + Vector2(-8, 3) * k, c + Vector2(8, 3) * k, c + Vector2(11, 10) * k])
+				draw_colored_polygon(sh, Color(col, 0.18))
+				draw_polyline(sh, col, w, true)
 			"book":  # 주문서
 				draw_rect(Rect2(c + Vector2(-10, -9) * k, Vector2(9, 18) * k), Color(col, 0.18))
 				draw_rect(Rect2(c + Vector2(1, -9) * k, Vector2(9, 18) * k), Color(col, 0.18))

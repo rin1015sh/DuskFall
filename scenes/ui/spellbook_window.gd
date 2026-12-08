@@ -150,7 +150,7 @@ func _class_section(c: Node, k: String, titled: bool) -> void:
 	var head := UiText.t("prepared_n") % [prepared.size(), SpellPrep.max_prepared(c, k)]
 	if titled:
 		head = "%s — %s" % [UiText.name_of(RulesDB.get_entry("class", k).get("name", {"ko": k, "en": k})), head]
-	body.add_child(S.title(head, 16))
+	body.add_child(S.section(head, 16))
 	var pool := SpellPrep.pool(c, k)
 	for sid: String in prepared:
 		if not sid in pool:
@@ -175,7 +175,7 @@ func _row(title: String, ids: Array, toggles: bool, cid: String = "", prepared: 
 	ids = ids.filter(func(sid: String) -> bool: return spell_matches(sid, query, filter_mode, on_list, fav))
 	if ids.is_empty():
 		return
-	var l := S.title(title, 15)
+	var l := S.section(title, 15)
 	body.add_child(l)
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 6)
@@ -239,7 +239,7 @@ func _slot(sid: String, toggles: bool, cid: String = "", prepared: Array = []) -
 
 
 func _scrolls() -> void:
-	body.add_child(S.title(UiText.t("learn_scrolls"), 15))
+	body.add_child(S.section(UiText.t("learn_scrolls"), 15))
 	var any := false
 	for item: String in creature.inventory:
 		var e := RulesDB.get_entry("item", item)
