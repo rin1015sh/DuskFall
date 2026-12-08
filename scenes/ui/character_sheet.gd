@@ -9,6 +9,7 @@ signal select_requested(c: Node)
 signal spellbook_requested(c: Node)
 
 const ItemCard := preload("res://scenes/ui/item_card.gd")
+const ItemEffectText := preload("res://scenes/ui/item_effect_text.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -580,17 +581,7 @@ func _tooltip(item: String) -> String:
 		lines.append(UiText.t("tip_weapon") % ["%s%s" % [w["damage"], "%+d" % bonus if bonus != 0 else ""], w["damage_type"]])
 	elif k in ["armor", "shield"]:
 		lines.append(UiText.t("tip_armor") % (int(RulesDB.get_entry("armor", base)["ac_base"]) + int(e.get("bonus", 0))))
-	var eq: Dictionary = e.get("equip", {})
-	if int(eq.get("ac", 0)) != 0:
-		lines.append(UiText.t("tip_ac") % int(eq["ac"]) + (" " + UiText.t("tip_no_armor") if eq.get("requires", {}).get("no_armor", false) else ""))
-	if int(eq.get("saves", 0)) != 0:
-		lines.append(UiText.t("tip_saves") % int(eq["saves"]))
-	for a: String in eq.get("ability_min", {}):
-		lines.append(UiText.t("tip_min") % [UiText.ability_name(a), int(eq["ability_min"][a])])
-	for adv: Dictionary in eq.get("advantage", []):
-		lines.append(UiText.t("tip_adv") % ", ".join(adv.get("skill", [adv.get("roll", "")])))
-	for cap: String in eq.get("caps", []):
-		lines.append(UiText.t("tip_cap") % UiText.name_of(RulesDB.get_entry("capability", cap).get("name", {"ko": cap, "en": cap})))
+	lines.append_array(_effect_lines(item))
 	lines.append(UiText.t("tip_weight") % [float(e.get("weight_kg", 0.0)), int(e.get("price_gp", 0))])
 	return "\n".join(lines)
 
@@ -612,8 +603,16 @@ func click_slot(src: ItemSlot, double: bool) -> void:
 	_card_src = src
 	card.show_item(src.item, int((src.member if src.member != null else creature).inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item))
 	card.visible = true
+	_place_card(src)
+	_place_card.call_deferred(src)  # 줄바꿈 글의 높이는 다음 프레임에 정해진다 — 다시 줄여서 아래 빈칸을 없앤다
+
+
+## 카드 크기를 내용에 맞추고 누른 칸 옆(화면 안)에 둔다.
+func _place_card(src: ItemSlot) -> void:
+	if not is_instance_valid(src) or not card.visible:
+		return
+	card.size = Vector2.ZERO
 	card.reset_size()
-	# 누른 칸 옆(화면 안으로)
 	var r := src.get_global_rect()
 	var at := r.position + Vector2(r.size.x + 8, 0)
 	var vs := get_viewport_rect().size
@@ -623,22 +622,9 @@ func click_slot(src: ItemSlot, double: bool) -> void:
 	card.global_position = at
 
 
-## 착용 효과 글(카드·툴팁 공용)
+## 착용 효과 글(카드·툴팁 공용 — item_effect_text.gd)
 func _effect_lines(item: String) -> Array:
-	var e := Equipment.entry(item)
-	var lines: Array = []
-	var eq: Dictionary = e.get("equip", {})
-	if int(eq.get("ac", 0)) != 0:
-		lines.append(UiText.t("tip_ac") % int(eq["ac"]) + (" " + UiText.t("tip_no_armor") if eq.get("requires", {}).get("no_armor", false) else ""))
-	if int(eq.get("saves", 0)) != 0:
-		lines.append(UiText.t("tip_saves") % int(eq["saves"]))
-	for a: String in eq.get("ability_min", {}):
-		lines.append(UiText.t("tip_min") % [UiText.ability_name(a), int(eq["ability_min"][a])])
-	for adv: Dictionary in eq.get("advantage", []):
-		lines.append(UiText.t("tip_adv") % ", ".join(adv.get("skill", [adv.get("roll", "")])))
-	for cap: String in eq.get("caps", []):
-		lines.append(UiText.t("tip_cap") % UiText.name_of(RulesDB.get_entry("capability", cap).get("name", {"ko": cap, "en": cap})))
-	return lines
+	return ItemEffectText.lines(item)
 
 
 ## 칸을 눌렀을 때 메뉴를 연다.

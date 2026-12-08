@@ -4,6 +4,8 @@
 > 결정 이유는 결정 기록(규칙 docs/rules/changes.md · 아트 docs/art/ART_DIRECTION.md 4절 · 맵 docs/maps/MAP_PIPELINE.md 5절)에.
 
 - 화면 UI는 BG3 배치를 참고한다: 하단 단축 막대(scenes/ui/hotbar.gd), 왼쪽 세로 파티 초상, 위 이니셔티브 초상 줄, 오른쪽 위 원형 미니맵, 캐릭터·소지품 창(I — scenes/ui/character_sheet.gd: 위 탭 소지품(파티원 나란히)·캐릭터·주문서, 왼쪽 종족·클래스·능력치·상태·저항·특성, 가운데 장비 칸·방어도·무기별 명중/피해, 오른쪽 검색·정렬(최신·가치·무게·유형)·소지품 칸·무게 막대. 모든 동작은 누르면 나오는 메뉴로도 된다 — iPad).
+  소지품 칸을 한 번 누르면 아이템 카드(scenes/ui/item_card.gd — 테두리·이름 = 등급 색 ui_style.RARITY_COL: 일반 무색·고급 초록·희귀 파랑·매우 희귀 분홍·전설 노랑, 칸 바탕은 rarity_deep), 두 번 = 메뉴.
+  착용 효과 글은 scenes/ui/item_effect_text.gd 하나가 equip 키 전부를 한·영으로(카드·툴팁 공용). 마법 장비의 notes_ko는 변환 메모라 카드에 안 보인다. 카드 크기는 다음 프레임에 한 번 더 맞춘다(줄바꿈 높이).
   색·틀은 scenes/ui/ui_style.gd 하나로(어두운 갈색 바탕, 청동·금 테두리, 둥근 모서리, 채도 낮춘 색, 제목 명조체). 새 화면도 이 스타일을 쓴다.
   BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J), 미니맵 아래 둥근 아이콘(HP H·턴제 T·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
   텍스트 기록 창 없음(2026-12-06 — 규칙 기록 roll_log 글은 시험·sim용으로 그대로). 결과는 화면 알림(scenes/ui/notify_feed.gd): 오른쪽 = 획득(EventBus.on_item_gained ← Interact.gain — 줍기·전리품·대화·상점·주문, 파티 안 넘기기는 give라 없음)·일지 갱신·저장,

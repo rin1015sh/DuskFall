@@ -57,7 +57,7 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 	var bonus := int(e.get("bonus", 0))
 	if kind == "weapon":
 		var w := RulesDB.get_entry("weapon", base)
-		if bonus != 0:
+		if bonus > 0:
 			right.add_child(_line(UiText.t("ic_weapon_ench") % bonus, S.TEXT))
 		var dmg := "%s%s %s" % [w.get("damage", ""), "%+d" % bonus if bonus != 0 else "", UiText.damage_name(str(w.get("damage_type", "")))]
 		right.add_child(S.title(dmg, 22))
@@ -65,8 +65,8 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 			right.add_child(_small(UiText.t("ic_versatile") % ("%s%s" % [w["versatile_damage"], "%+d" % bonus if bonus != 0 else ""]), S.TEXT_DIM))
 	elif kind in ["armor", "shield"]:
 		var a := RulesDB.get_entry("armor", base)
-		if bonus != 0:
-			right.add_child(_line(UiText.t("ic_armor_ench") % bonus, S.TEXT))
+		if bonus > 0:
+			right.add_child(_line(UiText.t("ic_armor_ench") % bonus, S.TEXT))  # 음수(천옷 — 누빈 갑옷 바탕 −1)는 방어도에만
 		var ac := int(a.get("ac_base", 0)) + bonus
 		var dex := ""
 		if str(a.get("category", "")) == "light":
@@ -78,7 +78,7 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 		var l := _line(str(ln), Color(0.85, 0.75, 0.55))
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		right.add_child(l)
-	if e.has("notes_ko") and UiText.lang == "ko":
+	if e.has("notes_ko") and UiText.lang == "ko" and str(e.get("category", "")) != "magic":  # 마법 장비 notes_ko는 변환 메모([생략] 등) — 효과는 위 줄들이 보여 준다
 		var nl := _line(str(e["notes_ko"]), S.TEXT)
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		right.add_child(nl)

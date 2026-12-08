@@ -31,8 +31,9 @@ const DAMAGE_COL := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.6, 0.85, 1.0
 const SCHOOL_COL := {"abjuration": Color(0.4, 0.72, 1.0), "conjuration": Color(1.0, 0.75, 0.35), "divination": Color(0.6, 0.95, 1.0),
 	"enchantment": Color(1.0, 0.55, 0.78), "evocation": Color(1.0, 0.7, 0.5), "illusion": Color(0.68, 0.5, 1.0),
 	"necromancy": Color(0.5, 0.9, 0.55), "transmutation": Color(1.0, 0.65, 0.4)}
-const RARITY_COL := {"common": Color(0.62, 0.58, 0.5), "uncommon": Color(0.38, 0.78, 0.42), "rare": Color(0.36, 0.6, 0.95),
-	"very_rare": Color(0.7, 0.45, 0.95), "legendary": Color(0.95, 0.65, 0.25), "artifact": Color(0.95, 0.35, 0.3)}
+## 등급 색(BG3 — 일반 무색·고급 초록·희귀 파랑·매우 희귀 분홍·전설 노랑, 2026-12-08 사용자 확인)
+const RARITY_COL := {"common": Color(0.82, 0.8, 0.76), "uncommon": Color(0.38, 0.78, 0.42), "rare": Color(0.36, 0.6, 0.95),
+	"very_rare": Color(0.92, 0.42, 0.78), "legendary": Color(0.96, 0.8, 0.28), "artifact": Color(0.95, 0.35, 0.3)}
 ## 생성 화면·레벨 업 창 바탕(해질녘 — 어두운 보라 갈색 + 가운데 호박빛 둥근 빛), 강조 단추 청동(옛 청록 — 게임 화면과 같은 톤, 검토 P2-12)
 const SCREEN_BG := Color("17131a")
 const SCREEN_GLOW := Color(0.42, 0.28, 0.18, 0.75)
