@@ -359,7 +359,7 @@ func _right(c: Node) -> Control:
 	grid.add_child(g)
 	v.add_child(grid)
 	var bag: Dictionary = world.get("stash", {}) if show_stash else c.inventory
-	var cells := _layout(null if show_stash else c, bag, not show_stash, 36, 6)
+	var cells := _layout(null if show_stash else c, bag, false, 36, 6)  # 금화도 칸 하나(BG3)
 	for i in cells.size():
 		var item: String = cells[i]
 		if item != "":
@@ -608,6 +608,13 @@ func _effect_lines(item: String) -> Array:
 
 
 ## 칸을 눌렀을 때 메뉴를 연다.
+## 한 번에 옮길 개수: 돈(category currency)은 묶음 통째로, 나머지는 하나씩.
+func _stack_n(owner: Node, item: String) -> int:
+	if str(RulesDB.get_entry("item", item).get("category", "")) == "currency" and owner != null:
+		return maxi(1, int(owner.inventory.get(item, 1)))
+	return 1
+
+
 func open_menu(src: ItemSlot) -> void:
 	menu.clear()
 	_menu_actions.clear()
@@ -627,8 +634,8 @@ func open_menu(src: ItemSlot) -> void:
 		for p: Node in Interact.party_members(world):
 			if p != c:
 				_add_menu(UiText.t("give_to") % p.label(), func() -> Dictionary:
-					return {"ok": Interact.transfer(world, c, p, src.item)})
-		_add_menu(UiText.t("send_camp"), func() -> Dictionary: return {"ok": Interact.send_to_stash(world, c, src.item)})
+					return {"ok": Interact.transfer(world, c, p, src.item, _stack_n(c, src.item))})
+		_add_menu(UiText.t("send_camp"), func() -> Dictionary: return {"ok": Interact.send_to_stash(world, c, src.item, _stack_n(c, src.item))})
 	elif src.kind == "stash":
 		_add_menu(UiText.t("take_out"), func() -> Dictionary: return {"ok": Interact.take_from_stash(world, c, src.item)})
 	if _menu_actions.is_empty():
@@ -673,7 +680,7 @@ func drop(src: Dictionary, dst: ItemSlot) -> void:
 		"slot":
 			if src["kind"] == "inv":
 				if from != c:
-					if not Interact.transfer(world, from, c, src["item"]):
+					if not Interact.transfer(world, from, c, src["item"], _stack_n(from, src["item"])):
 						return
 				_apply(Equipment.equip(world, c, src["item"], dst.slot))
 		"cell":
@@ -705,10 +712,10 @@ func drop(src: Dictionary, dst: ItemSlot) -> void:
 			elif src["kind"] == "stash":
 				_apply({"ok": Interact.take_from_stash(world, c, src["item"])})
 			elif src["kind"] == "inv" and from != c:
-				_apply({"ok": Interact.transfer(world, from, c, src["item"])})  # 파티 보기: 다른 사람 칸으로 넘기기
+				_apply({"ok": Interact.transfer(world, from, c, src["item"], _stack_n(from, src["item"]))})  # 파티 보기: 다른 사람 칸으로 넘기기
 		"member":
 			if src["kind"] == "inv" and dst.member != from:
-				_apply({"ok": Interact.transfer(world, from, dst.member, src["item"])})
+				_apply({"ok": Interact.transfer(world, from, dst.member, src["item"], _stack_n(from, src["item"]))})
 
 
 ## 파티 보기의 한 사람 열(BG3 파티 소지품): 이름·레벨, 장비 칸, 방어도·무기별 명중/피해, 작은 소지품 칸, 무게 막대.
@@ -764,7 +771,7 @@ func _member_column(p: Node) -> Control:
 	g.add_theme_constant_override("v_separation", 3)
 	grid.add_child(g)
 	v.add_child(grid)
-	var cells := _layout(p, p.inventory, true, 21, 7)
+	var cells := _layout(p, p.inventory, false, 21, 7)
 	for i in cells.size():
 		var item: String = cells[i]
 		if item != "":
@@ -775,26 +782,44 @@ func _member_column(p: Node) -> Control:
 	return col
 
 
-## 무게 막대(BG3: 막대 + 지금/한도 숫자).
+## 무게 막대(BG3: 막대 + 지금/한도 숫자) + 무거움·매우 무거움 눈금(ornate_parts.LoadBar), 아래에 지금 상태와 기준 무게.
 func _weight_row(c: Node, bar_w: int) -> Control:
-	var cap := Interact.capacity_kg(c)
+	var full := Interact.carry_capacity_kg(c)
 	var kg := Interact.carried_kg(c)
+	var enc := Interact.load_limit_kg(c, "encumbered")
+	var heavy := Interact.load_limit_kg(c, "heavily_encumbered")
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
 	var wrow := HBoxContainer.new()
 	wrow.add_theme_constant_override("separation", 6)
-	var wb := S.bar(S.GOLD_SOFT, Vector2(bar_w, 8))
-	wb.max_value = cap
-	wb.value = minf(kg, cap)
+	v.add_child(wrow)
+	var wb := Parts.LoadBar.new()
+	wb.custom_minimum_size = Vector2(bar_w, 14)
 	wb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	wb.full = full
+	wb.value = kg
+	wb.marks = [enc, heavy]
+	wb.tooltip_text = "%s %.0f kg · %s %.0f kg" % [UiText.t("load_encumbered"), enc, UiText.t("load_heavy"), heavy]
 	wrow.add_child(wb)
 	var wl := Label.new()
-	wl.text = "%.1f / %.0f kg" % [kg, cap]
+	wl.text = "%.1f / %.0f kg" % [kg, full]
 	wl.add_theme_font_size_override("font_size", 12)
-	if kg > cap:
-		wl.add_theme_color_override("font_color", S.WARN)
-	elif kg > Interact.load_limit_kg(c, "encumbered"):
-		wl.add_theme_color_override("font_color", Color(0.9, 0.7, 0.35))
+	var state := UiText.t("load_ok")
+	var col := S.TEXT_DIM
+	if kg > heavy:
+		state = UiText.t("load_heavy")
+		col = S.WARN
+	elif kg > enc:
+		state = UiText.t("load_encumbered")
+		col = Color(0.9, 0.7, 0.35)
+	wl.add_theme_color_override("font_color", col if kg > enc else S.TEXT)
 	wrow.add_child(wl)
-	return wrow
+	var legend := Label.new()
+	legend.text = "%s  ·  ▼ %s %.0f  ▼ %s %.0f kg" % [state, UiText.t("load_encumbered"), enc, UiText.t("load_heavy"), heavy]
+	legend.add_theme_font_size_override("font_size", 11)
+	legend.add_theme_color_override("font_color", col)
+	v.add_child(legend)
+	return v
 
 
 ## 칸 하나(소지품·장비·파티 탭·소지품 묶음): 누르면 메뉴, 끌기·놓기를 창에 넘긴다.

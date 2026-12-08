@@ -170,3 +170,29 @@ class AbilityBadge extends Control:
 			var a := -PI / 2 + TAU * i / 10.0
 			pts.append(c + Vector2(cos(a), sin(a)) * (r if i % 2 == 0 else r * 0.45))
 		draw_colored_polygon(pts, S.TEXT)
+
+
+## 무게 막대(BG3): 홈 + 채움(보통 금 · 무거움 주황 · 매우 무거움 빨강) + 상태 기준마다 눈금(위 ▼ 삼각, 그 구간 색).
+class LoadBar extends Control:
+	var full := 100.0  # 막대 끝 = 운반량
+	var value := 0.0
+	var marks: Array = []  # [무거움 kg, 매우 무거움 kg]
+	const COLS := [Color(0.95, 0.7, 0.3), Color(0.85, 0.3, 0.25)]
+
+	func _draw() -> void:
+		var ci := get_canvas_item()
+		var bar := Rect2(Vector2(0, size.y * 0.5 - 3), Vector2(size.x, 6))
+		var bg := S.bar_bg()
+		bg.draw(ci, bar)
+		var f := clampf(value / maxf(full, 0.01), 0.0, 1.0)
+		var col := S.GOLD_SOFT
+		for i in marks.size():
+			if value > float(marks[i]):
+				col = COLS[i]
+		if f > 0.0:
+			Ornate.fill_box(col).draw(ci, Rect2(bar.position + Vector2(1, 1), Vector2((bar.size.x - 2) * f, bar.size.y - 2)))
+		for i in marks.size():
+			var x := clampf(float(marks[i]) / maxf(full, 0.01), 0.0, 1.0) * size.x
+			draw_line(Vector2(x, bar.position.y - 1), Vector2(x, bar.end.y + 1), Color(0, 0, 0, 0.9), 3.0)
+			draw_line(Vector2(x, bar.position.y - 1), Vector2(x, bar.end.y + 1), COLS[i], 1.2)
+			draw_colored_polygon(PackedVector2Array([Vector2(x - 3.5, 0), Vector2(x + 3.5, 0), Vector2(x, 5)]), COLS[i])
