@@ -17,9 +17,9 @@ static func button(kind: String, tip: String, size := 40, square := true, toggle
 	var r := 8 if square else size / 2
 	var st := S.panel(r, S.BRONZE_DARK, Color(S.BG_DEEP, 0.9), 2)
 	st.shadow_size = 0
-	var hv: StyleBoxFlat = st.duplicate()
+	var hv = st.duplicate()  # 장식 틀(ornate_box) 복사
 	hv.border_color = S.BRONZE
-	var pr: StyleBoxFlat = st.duplicate()
+	var pr = st.duplicate()
 	pr.border_color = S.GOLD
 	pr.bg_color = Color(0.13, 0.10, 0.07, 0.95)
 	b.add_theme_stylebox_override("normal", st)

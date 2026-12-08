@@ -201,7 +201,7 @@ func _build_frame() -> void:
 	var acc := S.pill(true)
 	acc.bg_color = S.ACCENT
 	acc.border_color = S.GOLD
-	var acc_h: StyleBoxFlat = acc.duplicate()
+	var acc_h = acc.duplicate()  # 장식 틀(ornate_box) 복사
 	acc_h.bg_color = S.ACCENT_HOVER
 	_next_btn.add_theme_stylebox_override("normal", acc)
 	_next_btn.add_theme_stylebox_override("hover", acc_h)

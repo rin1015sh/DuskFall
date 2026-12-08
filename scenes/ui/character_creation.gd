@@ -289,7 +289,7 @@ func _build_frame() -> void:
 	rs.add_child(_right_box)
 
 
-func _accent(hover: bool) -> StyleBoxFlat:
+func _accent(hover: bool) -> StyleBox:
 	var sb := S.pill(true)
 	sb.bg_color = S.ACCENT if not hover else S.ACCENT_HOVER
 	sb.border_color = S.GOLD

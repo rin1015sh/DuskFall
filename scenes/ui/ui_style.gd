@@ -43,6 +43,7 @@ const ACCENT_HOVER := Color(0.50, 0.38, 0.19)
 ## 단상(생성 화면 인형 발밑) 돌 색
 const STAGE := Color(0.62, 0.5, 0.32)
 
+const Ornate := preload("res://scenes/ui/ornate_box.gd")  # 장식 틀(2026-12-08 UI 보강)
 const FONT_BODY := "res://assets/fonts/NotoSansKR-Regular.otf"
 const FONT_TITLE := "res://assets/fonts/SongMyung-Regular.ttf"
 
@@ -70,8 +71,9 @@ static func title_font() -> Font:
 
 
 ## 둥근 판(창·막대 바탕). radius가 크면 BG3처럼 둥근 틀.
-static func panel(radius: int = 14, border: Color = BRONZE, bg: Color = BG, width: int = 2) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
+static func panel(radius: int = 14, border: Color = BRONZE, bg: Color = BG, width: int = 2) -> Ornate:
+	var sb := Ornate.new()
+	sb.kind = "window" if width >= 2 else "tooltip"  # 장식 틀(ornate_box.gd — 그라데이션·겹선·모서리 문양)
 	sb.bg_color = bg
 	sb.border_color = border
 	sb.set_border_width_all(width)
@@ -79,27 +81,26 @@ static func panel(radius: int = 14, border: Color = BRONZE, bg: Color = BG, widt
 	sb.set_content_margin_all(10)
 	sb.shadow_color = Color(0, 0, 0, 0.55)
 	sb.shadow_size = 6
-	sb.anti_aliasing = true
 	return sb
 
 
 ## 아이콘 칸: 어두운 바탕, 가는 청동 테두리, 살짝 둥근 모서리.
-static func slot(border: Color = BRONZE_DARK, selected: bool = false) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
+static func slot(border: Color = BRONZE_DARK, selected: bool = false) -> Ornate:
+	var sb := Ornate.new()
+	sb.kind = "slot"  # 오목한 칸(위 어둡게·아래 밝은 테), 고르면 금빛 + 모서리 마름모
 	sb.bg_color = BG_SLOT
 	sb.border_color = GOLD if selected else border
 	sb.set_border_width_all(2 if selected else 1)
 	sb.set_corner_radius_all(5)
-	sb.anti_aliasing = true
-	if selected:
-		sb.shadow_color = Color(GOLD, 0.45)
-		sb.shadow_size = 4
+	sb.glow = 1.0 if selected else 0.0
 	return sb
 
 
 ## 알약 모양 탭·버튼
-static func pill(active: bool = false) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
+static func pill(active: bool = false) -> Ornate:
+	var sb := Ornate.new()
+	sb.kind = "pill"  # 볼록한 단추(위 밝게·빛 줄), 켜진 것은 양끝 마름모
+	sb.glow = 1.0 if active else 0.0
 	sb.bg_color = Color(0.20, 0.15, 0.11) if active else Color(0.10, 0.085, 0.07)
 	sb.border_color = GOLD_SOFT if active else BRONZE_DARK
 	sb.set_border_width_all(1)
@@ -108,12 +109,11 @@ static func pill(active: bool = false) -> StyleBoxFlat:
 	sb.content_margin_right = 14
 	sb.content_margin_top = 3
 	sb.content_margin_bottom = 3
-	sb.anti_aliasing = true
 	return sb
 
 
 ## 눌린 버튼(검토 2026-12-06 P1-4): 한 단계 어둡게 + 글자 1px 내려감 — hover와 다르게(iPad는 hover가 없다)
-static func pill_pressed() -> StyleBoxFlat:
+static func pill_pressed() -> Ornate:
 	var sb := pill(true)
 	sb.bg_color = Color(0.075, 0.06, 0.045)
 	sb.border_color = GOLD
@@ -124,7 +124,7 @@ static func pill_pressed() -> StyleBoxFlat:
 
 
 ## 쓸 수 없는 버튼: 어둡게·테두리 없음
-static func pill_disabled() -> StyleBoxFlat:
+static func pill_disabled() -> Ornate:
 	var sb := pill(false)
 	sb.bg_color = Color(0.07, 0.06, 0.05, 0.75)
 	sb.border_color = Color(BRONZE_DARK, 0.25)
@@ -132,7 +132,7 @@ static func pill_disabled() -> StyleBoxFlat:
 
 
 ## 쓸 수 없는 아이콘 칸(단축 막대): 어두운 바탕·테두리 없음
-static func slot_off() -> StyleBoxFlat:
+static func slot_off() -> Ornate:
 	var sb := slot()
 	sb.bg_color = Color(0.04, 0.035, 0.03, 0.85)
 	sb.border_color = Color(BRONZE_DARK, 0.2)
@@ -140,22 +140,20 @@ static func slot_off() -> StyleBoxFlat:
 
 
 ## 눌린 아이콘 칸: 어둡게 + 금 테두리
-static func slot_pressed() -> StyleBoxFlat:
+static func slot_pressed() -> Ornate:
 	var sb := slot(GOLD, true)
 	sb.bg_color = Color(0.03, 0.025, 0.02)
 	sb.shadow_size = 0
 	return sb
 
 
-static func bar_fill(color: Color) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = color
-	sb.set_corner_radius_all(3)
-	return sb
+static func bar_fill(color: Color) -> StyleBox:
+	return Ornate.fill_box(color, 3)  # 볼록한 채움(위 밝게)
 
 
-static func bar_bg() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
+static func bar_bg() -> Ornate:
+	var sb := Ornate.new()
+	sb.kind = "bar"  # 파인 홈
 	sb.bg_color = Color(0.05, 0.04, 0.035)
 	sb.border_color = BRONZE_DARK
 	sb.set_border_width_all(1)
@@ -204,18 +202,25 @@ static func theme() -> Theme:
 	t.set_stylebox("disabled", "Button", pill_disabled())
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	t.set_stylebox("panel", "PanelContainer", panel())
+	var sep := Ornate.new()
+	sep.kind = "sep"
+	sep.border_color = BRONZE
+	t.set_stylebox("separator", "HSeparator", sep)
+	t.set_constant("separation", "HSeparator", 10)
 	var tip := panel(10, BRONZE, BG_DEEP, 1)
 	tip.set_content_margin_all(8)
 	t.set_stylebox("panel", "TooltipPanel", tip)
 	t.set_color("font_color", "TooltipLabel", TEXT)
 	t.set_font_size("font_size", "TooltipLabel", 13)
-	var grab := StyleBoxFlat.new()
-	grab.bg_color = BRONZE
+	var grab := pill(false)  # 스크롤 손잡이도 볼록하게
+	grab.bg_color = BRONZE_DARK
+	grab.border_color = BRONZE
 	grab.set_corner_radius_all(3)
+	grab.set_content_margin_all(0)
 	t.set_stylebox("grabber", "VScrollBar", grab)
 	t.set_stylebox("grabber_highlight", "VScrollBar", grab)
-	var sc := StyleBoxFlat.new()
-	sc.bg_color = Color(0, 0, 0, 0.3)
+	var sc := bar_bg()
+	sc.bg_color = Color(0.03, 0.025, 0.02, 0.6)
 	sc.set_corner_radius_all(3)
 	t.set_stylebox("scroll", "VScrollBar", sc)
 	_theme = t
@@ -259,29 +264,14 @@ class OrnateFrame extends Control:
 	var ornaments := true
 
 	func _draw() -> void:
-		var r := Rect2(Vector2.ZERO, size)
-		var sb := StyleBoxFlat.new()
+		var sb := Ornate.new()  # 장식 틀(ornate_box — 겹선·모서리 문양·위아래 마름모)
 		sb.bg_color = fill
 		sb.border_color = BRONZE
 		sb.set_border_width_all(2)
 		sb.set_corner_radius_all(int(radius))
-		sb.shadow_color = Color(0, 0, 0, 0.5)
 		sb.shadow_size = 8
-		sb.anti_aliasing = true
-		draw_style_box(sb, r)
-		var inner := StyleBoxFlat.new()
-		inner.draw_center = false
-		inner.border_color = Color(GOLD, 0.35)
-		inner.set_border_width_all(1)
-		inner.set_corner_radius_all(int(maxf(radius - 5, 2)))
-		inner.anti_aliasing = true
-		draw_style_box(inner, r.grow(-5))
-		if ornaments:
-			for y: float in [0.0, size.y]:
-				var c := Vector2(size.x / 2, y)
-				var pts := PackedVector2Array([c + Vector2(0, -7), c + Vector2(9, 0), c + Vector2(0, 7), c + Vector2(-9, 0)])
-				draw_colored_polygon(pts, BRONZE_DARK)
-				draw_polyline(pts + PackedVector2Array([pts[0]]), GOLD_SOFT, 1.5, true)
+		sb.ornament = ornaments
+		draw_style_box(sb, Rect2(Vector2.ZERO, size))
 
 
 ## 원형 초상: 원 안에 그림, 청동 고리 두 겹, 아래에 HP 글자.
@@ -306,11 +296,13 @@ class CirclePortrait extends Control:
 			var f: Font = ThemeDB.fallback_font
 			var w := 70.0
 			var box := Rect2(Vector2(c.x - w / 2, size.y - 20), Vector2(w, 18))
-			var sb := StyleBoxFlat.new()
+			var sb := Ornate.new()  # 볼록한 알약 칸(명암·끝 마름모)
+			sb.kind = "pill"
 			sb.bg_color = BG_DEEP
 			sb.border_color = BRONZE
 			sb.set_border_width_all(1)
 			sb.set_corner_radius_all(9)
+			sb.glow = true
 			draw_style_box(sb, box)
 			draw_string(f, Vector2(box.position.x, box.position.y + 14), hp_text, HORIZONTAL_ALIGNMENT_CENTER, w, 13, TEXT)
 

@@ -3273,7 +3273,7 @@ func _party_card(c: Node) -> Control:
 	if sel:
 		st.shadow_color = Color(S.GOLD, 0.4)
 	b.add_theme_stylebox_override("normal", st)
-	var hv: StyleBoxFlat = st.duplicate()
+	var hv = st.duplicate()  # 장식 틀(ornate_box) 복사
 	hv.border_color = S.GOLD_SOFT
 	b.add_theme_stylebox_override("hover", hv)
 	b.add_theme_stylebox_override("pressed", hv)
