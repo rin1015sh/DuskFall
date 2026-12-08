@@ -6,6 +6,7 @@ extends PanelContainer
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
+const TermText := preload("res://scenes/ui/term_text.gd")  # 설명 글 = 용어 링크(살펴보기 T)
 
 const RARITY_COLOR := S.RARITY_COL  # 단일 출처 ui_style(검토 P2-12)
 const PROP_NAMES := {"finesse": {"ko": "기교", "en": "Finesse"}, "light": {"ko": "경량", "en": "Light"}, "thrown": {"ko": "투척", "en": "Thrown"},
@@ -75,13 +76,9 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 			dex = UiText.t("ic_plus_dex_cap") % int(a.get("dex_cap", 2) if a.get("dex_cap") != null else 2)
 		right.add_child(S.title((UiText.t("ic_ac_shield") % ac) if kind == "shield" else (UiText.t("ic_ac") % ac) + dex, 20))
 	for ln: Variant in effect_lines:
-		var l := _line(str(ln), Color(0.85, 0.75, 0.55))
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD
-		right.add_child(l)
+		right.add_child(TermText.make(str(ln), 14, Color(0.85, 0.75, 0.55), 250))
 	if e.has("notes_ko") and UiText.lang == "ko" and str(e.get("category", "")) != "magic":  # 마법 장비 notes_ko는 변환 메모([생략] 등) — 효과는 위 줄들이 보여 준다
-		var nl := _line(str(e["notes_ko"]), S.TEXT)
-		nl.autowrap_mode = TextServer.AUTOWRAP_WORD
-		right.add_child(nl)
+		right.add_child(TermText.make(str(e["notes_ko"]), 14, S.TEXT, 250))
 	# 무기 액션(이 무기 종류로 쓸 수 있는 특수 공격)
 	if kind == "weapon":
 		var was: Array = []
@@ -89,9 +86,7 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 			if base in wa.get("weapons", []) and not wa.has("group"):
 				was.append(UiText.name_of(wa.get("name", {"ko": wa["id"], "en": wa["id"]})))
 		if not was.is_empty():
-			var wl := _line("⚔ " + " · ".join(was), Color(0.88, 0.45, 0.35))
-			wl.autowrap_mode = TextServer.AUTOWRAP_WORD
-			right.add_child(wl)
+			right.add_child(TermText.make("⚔ " + " · ".join(was), 14, Color(0.88, 0.45, 0.35), 250))
 	v.add_child(HSeparator.new())
 	# 아래 줄: 종류·속성·무게·값
 	var tags: Array = []
@@ -115,10 +110,7 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 	tags.append("%.2f kg" % float(e.get("weight_kg", 0.0)))
 	var price := float(e.get("price_gp", 0))
 	tags.append(("%d gp" % int(price)) if price == floorf(price) else ("%.1f gp" % price))
-	var foot := _small(" · ".join(tags.filter(func(t: String) -> bool: return t != "")), S.TEXT)
-	foot.autowrap_mode = TextServer.AUTOWRAP_WORD
-	foot.custom_minimum_size = Vector2(356, 0)
-	v.add_child(foot)
+	v.add_child(TermText.make(" · ".join(tags.filter(func(t: String) -> bool: return t != "")), 12, S.TEXT, 356))
 	v.add_child(_small(UiText.t("ic_hint"), S.TEXT_DIM))
 
 

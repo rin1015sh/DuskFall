@@ -94,7 +94,7 @@ var cast_now_btn: Button
 ## 고른 행동 설명 카드(아이패드 — 마우스 올리기 툴팁 대신, BG3 콘솔식): 단축 막대 위에 고르는 동안 떠 있다
 var info_card: PanelContainer
 var info_title: Label
-var info_body: Label
+var info_body: RichTextLabel  # 용어 링크 글(살펴보기 T — term_text.gd)
 var info_hint: Label
 ## 마지막 입력이 터치인가(터치면 자신 대상 행동도 '고르기 → 같은 칸 다시 누르기 = 실행')
 var touch_ui := false
@@ -1079,11 +1079,7 @@ func _build_info_card(parent: Control) -> void:
 	row.add_child(col)
 	info_title = S.title("", 18)
 	col.add_child(info_title)
-	info_body = Label.new()
-	info_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_body.custom_minimum_size = Vector2(360, 0)
-	info_body.add_theme_font_size_override("font_size", 13)
-	info_body.add_theme_color_override("font_color", S.TEXT)
+	info_body = load("res://scenes/ui/term_text.gd").make("", 13, S.TEXT, 360)
 	col.add_child(info_body)
 	info_hint = Label.new()
 	info_hint.add_theme_font_size_override("font_size", 12)
@@ -1115,7 +1111,7 @@ func _update_info_card() -> void:
 			lines.append(i[k])
 	if i["why"] != "":
 		lines.append("— " + i["why"])
-	info_body.text = "\n".join(lines)
+	info_body.show_text("\n".join(lines))
 	info_hint.text = UiText.t("info_tap_again") if armed_self == key else UiText.t("info_pick_target")
 	info_card.visible = true
 
@@ -1154,8 +1150,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_on_action(str(hotbar.slot_keys[idx]))
 		elif key == KEY_SPACE and not event.echo and not exploring:
 			_end_turn()  # BG3: Space = 턴 끝내기
-		elif key == KEY_T and not event.echo:
-			_toggle_turn_mode()  # 수동 턴제(룰북 5단계 — 적 없는 턴제, 파티만 순서대로)
+		elif key == KEY_B and not event.echo:
+			_toggle_turn_mode()  # 수동 턴제(룰북 5단계 — 적 없는 턴제). T는 살펴보기(TermInspect, 2026-12-08 사용자 결정)
 		elif key == KEY_H and not event.echo:
 			_toggle_reveal_hp()  # 모든 HP 보기 켜고 끄기(iPad 키보드 — 누르고 있는 Shift 대신)
 		elif key == KEY_G and not event.echo:

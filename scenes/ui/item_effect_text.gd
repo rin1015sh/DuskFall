@@ -4,6 +4,7 @@ extends RefCounted
 
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
+const Glossary := preload("res://scenes/ui/glossary.gd")
 const ROLL_NAMES := {"ability_check": ["능력 판정", "ability checks"], "save": ["내성", "saving throws"], "attack": ["명중", "attack rolls"],
 	"initiative": ["이니셔티브", "initiative"]}
 const ONLY := {"melee": ["근접", "melee"], "ranged": ["원거리", "ranged"], "unarmed": ["맨손", "unarmed"]}
@@ -23,7 +24,8 @@ static func _skill(s: String) -> String:
 
 
 static func _entry_name(kind: String, id: String) -> String:
-	return UiText.name_of(RulesDB.get_entry(kind, id).get("name", {"ko": id, "en": id}))
+	var nm := UiText.name_of(RulesDB.get_entry(kind, id).get("name", {"ko": id, "en": id}))
+	return Glossary.mark(kind, id, nm) if kind in ["spell", "condition"] else nm  # 살펴보기 링크(정확히)
 
 
 static func _list(ids: Array, f: Callable) -> String:

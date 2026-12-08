@@ -1,0 +1,1859 @@
+{
+  "schema": "glossary_v1",
+  "note_ko": "용어 사전 — 설명 창에서 살펴보기(T)로 밑줄 친 용어를 누르면 보이는 짧은 풀이. condition·surface는 데이터 이름을 쓰고 desc만 둔다. 수치는 conditions.json·surfaces.json·룰북을 따른다.",
+  "terms": [
+    {
+      "id": "condition_blinded",
+      "kind": "condition",
+      "ref": "blinded",
+      "desc": {
+        "ko": "볼 수 없다. 공격 굴림이 불리하고, 이 생물을 노린 공격은 유리하다.",
+        "en": "Can't see. Attack rolls have Disadvantage, and attacks against this creature have Advantage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_charmed",
+      "kind": "condition",
+      "ref": "charmed",
+      "desc": {
+        "ko": "매혹한 생물을 공격하거나 해로운 효과의 대상으로 삼을 수 없다. 매혹한 생물은 이 생물에게 하는 사교 판정이 유리하다.",
+        "en": "Can't attack or target the charmer with harmful effects. The charmer has Advantage on social checks against this creature."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_frightened",
+      "kind": "condition",
+      "ref": "frightened",
+      "desc": {
+        "ko": "움직일 수 없고, 공격 굴림과 능력 판정이 불리하다.",
+        "en": "Can't move. Attack rolls and ability checks have Disadvantage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_incapacitated",
+      "kind": "condition",
+      "ref": "incapacitated",
+      "desc": {
+        "ko": "행동·보너스 행동·반응을 쓸 수 없고 움직일 수 없다. 집중이 깨진다.",
+        "en": "Can't take actions, bonus actions or reactions, and can't move. Concentration breaks."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_invisible",
+      "kind": "condition",
+      "ref": "invisible",
+      "desc": {
+        "ko": "보이지 않는다. 공격 굴림이 유리하고, 이 생물을 노린 공격은 불리하다. 젖으면 풀린다.",
+        "en": "Can't be seen. Attack rolls have Advantage, and attacks against this creature have Disadvantage. Removed by becoming Wet."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_paralyzed",
+      "kind": "condition",
+      "ref": "paralyzed",
+      "desc": {
+        "ko": "무력화되어 움직일 수 없다. 근력·민첩 내성에 자동 실패하고, 이 생물을 노린 공격은 유리하며 2칸 안에서 맞히면 치명타가 된다.",
+        "en": "Incapacitated and can't move. Automatically fails Strength and Dexterity saves. Attacks against it have Advantage, and hits from within 2 tiles are critical hits."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_petrified",
+      "kind": "condition",
+      "ref": "petrified",
+      "desc": {
+        "ko": "돌로 변해 무력화되고 움직일 수 없다. 모든 피해에 저항하고 중독되지 않으며, 근력·민첩 내성에 자동 실패한다. 이 생물을 노린 공격은 유리하다.",
+        "en": "Turned to stone: incapacitated and can't move. Resistant to all damage, immune to Poisoned, and automatically fails Strength and Dexterity saves. Attacks against it have Advantage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_poisoned",
+      "kind": "condition",
+      "ref": "poisoned",
+      "desc": {
+        "ko": "공격 굴림과 능력 판정이 불리하다.",
+        "en": "Attack rolls and ability checks have Disadvantage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_prone",
+      "kind": "condition",
+      "ref": "prone",
+      "desc": {
+        "ko": "쓰러져 있는 동안 행동·보너스 행동·반응을 쓸 수 없고, 근력·민첩 내성이 불리하다. 2칸 안에서 하는 공격은 유리하다. 넘어지면 집중이 깨지고, 일어서는 데 남은 이동력의 절반이 든다.",
+        "en": "While down, can't take actions, bonus actions or reactions, and has Disadvantage on Strength and Dexterity saves. Attacks from within 2 tiles have Advantage. Falling breaks Concentration; standing up costs half the remaining movement."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_restrained",
+      "kind": "condition",
+      "ref": "restrained",
+      "desc": {
+        "ko": "움직일 수 없다. 공격 굴림과 민첩 내성이 불리하고, 이 생물을 노린 공격은 유리하다.",
+        "en": "Can't move. Attack rolls and Dexterity saves have Disadvantage, and attacks against this creature have Advantage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_stunned",
+      "kind": "condition",
+      "ref": "stunned",
+      "desc": {
+        "ko": "무력화되어 움직일 수 없다. 근력·민첩 내성에 자동 실패하고, 이 생물을 노린 공격은 유리하다.",
+        "en": "Incapacitated and can't move. Automatically fails Strength and Dexterity saves, and attacks against it have Advantage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_unconscious",
+      "kind": "condition",
+      "ref": "unconscious",
+      "desc": {
+        "ko": "쓰러져 의식을 잃었다. 무력화·넘어짐 상태이고 근력·민첩 내성에 자동 실패한다. 이 생물을 노린 공격은 유리하고, 근접 공격은 맞히면 늘 치명타다. 치유받으면 일어난다.",
+        "en": "Downed and unconscious: Incapacitated and Prone, and automatically fails Strength and Dexterity saves. Attacks against it have Advantage, and melee hits are always critical. Healing revives it."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_wet",
+      "kind": "condition",
+      "ref": "wet",
+      "desc": {
+        "ko": "화염 피해에 저항하고, 냉기·번개 피해에 취약하다. 연소에 걸리지 않으며, 투명과 무기 담금이 풀린다. 2턴.",
+        "en": "Resistant to Fire damage, Vulnerable to Cold and Lightning damage. Can't catch Burning, and Invisibility and weapon coatings are removed. 2 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_burning",
+      "kind": "condition",
+      "ref": "burning",
+      "desc": {
+        "ko": "턴 시작마다 화염 피해 1d4. 2턴. 물에 젖거나 아군이 돕기로 끌 수 있다.",
+        "en": "Takes 1d4 Fire damage at the start of each turn. 2 turns. Removed by getting Wet or by an ally's Help."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_acid",
+      "kind": "condition",
+      "ref": "acid",
+      "desc": {
+        "ko": "방어도 −2. 산 표면에서 나온 뒤 2턴.",
+        "en": "−2 Armour Class. Lasts 2 turns after leaving the acid."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coated_weapon",
+      "kind": "condition",
+      "ref": "coated_weapon",
+      "desc": {
+        "ko": "무기 공격이 맞으면 피해 1d4(화염 또는 독)를 더 준다. 3턴. 젖으면 풀린다.",
+        "en": "Weapon hits deal an additional 1d4 Fire or Poison damage. 3 turns. Removed by getting Wet."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_hobbled",
+      "kind": "condition",
+      "ref": "hobbled",
+      "desc": {
+        "ko": "마름쇠에 발이 찔려 이동 속도 0. 이번 턴이 끝나면 풀린다.",
+        "en": "Stepped on caltrops: movement speed 0. Ends at the end of this turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_surprised",
+      "kind": "condition",
+      "ref": "surprised",
+      "desc": {
+        "ko": "전투가 시작될 때 적을 알아채지 못했다. 첫 턴에 움직이거나 행동·반응을 할 수 없다.",
+        "en": "Didn't notice the enemy when combat began. Can't move, act or react during its first turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_hamstrung",
+      "kind": "condition",
+      "ref": "hamstrung",
+      "desc": {
+        "ko": "이동 속도가 절반이 된다. 2턴. 치유받으면 풀린다.",
+        "en": "Movement speed is halved. 2 turns. Removed by healing."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_reeling",
+      "kind": "condition",
+      "ref": "reeling",
+      "desc": {
+        "ko": "지혜 내성이 불리하고, 반응을 쓸 수 없으며, 방어도에 민첩 보너스를 받지 못한다. 2턴. 돕기로 풀린다.",
+        "en": "Disadvantage on Wisdom saves, can't take reactions, and loses its Dexterity bonus to Armour Class. 2 turns. Removed by Help."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_crippled",
+      "kind": "condition",
+      "ref": "crippled",
+      "desc": {
+        "ko": "움직일 수 없고, 민첩 내성이 불리하다. 2턴. 치유받으면 풀린다.",
+        "en": "Can't move, and has Disadvantage on Dexterity saves. 2 turns. Removed by healing."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_off_balance",
+      "kind": "condition",
+      "ref": "off_balance",
+      "desc": {
+        "ko": "근력·민첩 판정이 불리하고, 이 생물을 노린 공격은 유리하다. 2턴. 피해를 받거나 돕기로 풀린다.",
+        "en": "Disadvantage on Strength and Dexterity checks, and attacks against this creature have Advantage. 2 turns. Removed by taking damage or by Help."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_winded",
+      "kind": "condition",
+      "ref": "winded",
+      "desc": {
+        "ko": "건강 내성이 불리하고, 턴마다 행동을 하나 덜 쓴다. 2턴. 치유받으면 풀린다.",
+        "en": "Disadvantage on Constitution saves and one fewer action each turn. 2 turns. Removed by healing."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_bleeding",
+      "kind": "condition",
+      "ref": "bleeding",
+      "desc": {
+        "ko": "턴 시작마다 참격 피해 2를 받고, 건강 내성이 불리하다. 2턴. 치유받으면 풀린다. 구조물·원소·식물·점액·언데드는 걸리지 않는다.",
+        "en": "Takes 2 Slashing damage at the start of each turn and has Disadvantage on Constitution saves. 2 turns. Removed by healing. Constructs, elementals, plants, oozes and undead are immune."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_open_wound",
+      "kind": "condition",
+      "ref": "open_wound",
+      "desc": {
+        "ko": "이 생물을 맞힌 공격은 관통 피해 2를 더 준다. 2턴. 치유받거나 돕기로 풀린다.",
+        "en": "Attacks that hit this creature deal an additional 2 Piercing damage. 2 turns. Removed by healing or Help."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_weak_grip",
+      "kind": "condition",
+      "ref": "weak_grip",
+      "desc": {
+        "ko": "공격 굴림과 근력 내성이 불리하다. 2턴. 돕기로 풀린다.",
+        "en": "Attack rolls and Strength saves have Disadvantage. 2 turns. Removed by Help."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_disarmed",
+      "kind": "condition",
+      "ref": "disarmed",
+      "desc": {
+        "ko": "무기를 놓쳤다. 다음 자기 턴이 끝날 때까지 무기 공격을 할 수 없다.",
+        "en": "Weapon knocked away. Can't make weapon attacks until the end of its next turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_armor_unproficient",
+      "kind": "condition",
+      "ref": "armor_unproficient",
+      "desc": {
+        "ko": "숙련 없는 갑옷이나 방패를 입었다. 공격 굴림·능력 판정·내성 굴림이 불리하고 주문을 시전할 수 없다.",
+        "en": "Wearing armour or a shield without proficiency. Attack rolls, ability checks and saving throws have Disadvantage, and can't cast spells."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_encumbered",
+      "kind": "condition",
+      "ref": "encumbered",
+      "desc": {
+        "ko": "들고 있는 무게가 운반량(40 + 10 × 근력 kg)의 80%를 넘었다. 이동 속도 2/3, 점프 거리 절반.",
+        "en": "Carrying more than 80% of capacity (40 + 10 × Strength kg). Movement speed ×2/3, jump distance halved."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_heavily_encumbered",
+      "kind": "condition",
+      "ref": "heavily_encumbered",
+      "desc": {
+        "ko": "들고 있는 무게가 운반량(40 + 10 × 근력 kg)의 93%를 넘었다. 이동 속도 1/3, 점프·오르기 불가. 공격 굴림·능력 판정과 근력·민첩·건강 내성이 불리하다.",
+        "en": "Carrying more than 93% of capacity (40 + 10 × Strength kg). Movement speed ×1/3, can't jump or climb. Disadvantage on attack rolls, ability checks, and Strength, Dexterity and Constitution saves."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_raging",
+      "kind": "condition",
+      "ref": "raging",
+      "desc": {
+        "ko": "타격·관통·참격 피해에 저항하고, 근접·던지기 피해 +2(9레벨부터 +3). 근력 판정·내성이 유리하다. 주문을 시전하거나 집중할 수 없다. 10턴, 턴마다 공격하거나 피해를 받아야 이어진다.",
+        "en": "Resistant to Bludgeoning, Piercing and Slashing damage; melee and thrown damage +2 (+3 from level 9). Advantage on Strength checks and saves. Can't cast or concentrate on spells. 10 turns; ends early unless it attacks or takes damage each turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_bardic_inspiration",
+      "kind": "condition",
+      "ref": "bardic_inspiration",
+      "desc": {
+        "ko": "공격 굴림·능력 판정·내성 굴림에 실패하면 영감 주사위(d6, 5레벨 d8, 10레벨 d10)를 자동으로 굴려 더하고 사라진다. 긴 휴식까지.",
+        "en": "When an attack roll, ability check or saving throw fails, automatically rolls the inspiration die (d6; d8 at level 5, d10 at level 10) and adds it, then disappears. Lasts until a long rest."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_wild_shaped",
+      "kind": "condition",
+      "ref": "wild_shaped",
+      "desc": {
+        "ko": "짐승 모습으로 변해 있다. 짐승의 능력치와 공격을 쓰고, 주문을 시전할 수 없다(이미 하던 집중은 유지).",
+        "en": "Transformed into a beast: uses the beast's stats and attacks and can't cast spells (existing Concentration is kept)."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_heroic_inspiration",
+      "kind": "condition",
+      "ref": "heroic_inspiration",
+      "desc": {
+        "ko": "실패한 공격 굴림·능력 판정·내성 굴림을 한 번 자동으로 다시 굴리고 사라진다.",
+        "en": "Automatically rerolls one failed attack roll, ability check or saving throw, then disappears."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_dazed",
+      "kind": "condition",
+      "ref": "dazed",
+      "desc": {
+        "ko": "다음 턴에 이동·행동·보너스 행동 중 행동 하나만 할 수 있다. 돕기로 풀린다.",
+        "en": "On its next turn, can only take an action (no movement or bonus action). Removed by Help."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_infernal_wound",
+      "kind": "condition",
+      "ref": "infernal_wound",
+      "desc": {
+        "ko": "턴 시작마다 사령 피해 3d6.",
+        "en": "Takes 3d6 Necrotic damage at the start of each turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_reactionless",
+      "kind": "condition",
+      "ref": "reactionless",
+      "desc": {
+        "ko": "반응을 쓸 수 없다.",
+        "en": "Can't take reactions."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_pit_fiend_poison",
+      "kind": "condition",
+      "ref": "pit_fiend_poison",
+      "desc": {
+        "ko": "중독되고, 턴 시작마다 독 피해 6d6을 받는다.",
+        "en": "Poisoned, and takes 6d6 Poison damage at the start of each turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_distracted",
+      "kind": "condition",
+      "ref": "distracted",
+      "desc": {
+        "ko": "이 생물을 노린 다음 공격 하나가 유리하다. 공격받으면 풀린다. 1턴.",
+        "en": "The next attack against this creature has Advantage. Ends once it is attacked. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_goaded",
+      "kind": "condition",
+      "ref": "goaded",
+      "desc": {
+        "ko": "공격 굴림이 불리하다. 1턴.",
+        "en": "Attack rolls have Disadvantage. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_evasive_footwork",
+      "kind": "condition",
+      "ref": "evasive_footwork",
+      "desc": {
+        "ko": "이 생물을 노린 근접 공격이 불리하다. 1턴.",
+        "en": "Melee attacks against this creature have Disadvantage. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_spurred",
+      "kind": "condition",
+      "ref": "spurred",
+      "desc": {
+        "ko": "이동 속도 1.5배. 1턴.",
+        "en": "Movement speed ×1.5. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_feeble",
+      "kind": "condition",
+      "ref": "feeble",
+      "desc": {
+        "ko": "근력 무기 공격의 피해가 절반이 된다. 2턴.",
+        "en": "Strength-based weapon attacks deal half damage. 2 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_thorn_bound",
+      "kind": "condition",
+      "ref": "thorn_bound",
+      "desc": {
+        "ko": "이동 속도 −2칸. 움직이면 참격 피해 2d6. 2턴.",
+        "en": "Movement speed −2 tiles. Moving deals 2d6 Slashing damage. 2 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_panache_goaded",
+      "kind": "condition",
+      "ref": "panache_goaded",
+      "desc": {
+        "ko": "이 상태를 건 생물이 아닌 다른 생물을 노린 공격이 불리하다. 10턴. 피해를 받으면 풀린다.",
+        "en": "Attacks against anyone other than the creature that applied this have Disadvantage. 10 turns. Ends on taking damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_duplicity_distracted",
+      "kind": "condition",
+      "ref": "duplicity_distracted",
+      "desc": {
+        "ko": "환영에 정신이 팔렸다. 이 생물을 노린 공격이 유리하다. 10턴.",
+        "en": "Distracted by an illusory double. Attacks against this creature have Advantage. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_hypnotized",
+      "kind": "condition",
+      "ref": "hypnotized",
+      "desc": {
+        "ko": "매혹되고 무력화된다. 2턴. 피해를 받으면 풀린다.",
+        "en": "Charmed and Incapacitated. 2 turns. Ends on taking damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_bladesong",
+      "kind": "condition",
+      "ref": "bladesong",
+      "desc": {
+        "ko": "방어도 +2, 건강 내성 +2, 이동 속도 +2칸, 곡예 판정 유리. 10턴.",
+        "en": "+2 Armour Class, +2 to Constitution saves, +2 tiles movement speed, Advantage on Acrobatics checks. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_bladesong_greater",
+      "kind": "condition",
+      "ref": "bladesong_greater",
+      "desc": {
+        "ko": "방어도 +4, 건강 내성 +4, 이동 속도 +2칸, 곡예 판정 유리. 10턴.",
+        "en": "+4 Armour Class, +4 to Constitution saves, +2 tiles movement speed, Advantage on Acrobatics checks. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_defensive_flourish",
+      "kind": "condition",
+      "ref": "defensive_flourish",
+      "desc": {
+        "ko": "방어도 +4. 다음 자기 턴까지.",
+        "en": "+4 Armour Class until its next turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_frenzy",
+      "kind": "condition",
+      "ref": "frenzy",
+      "desc": {
+        "ko": "광란의 분노. 보너스 행동으로 광란의 일격(근접 공격, 턴당 1회)이나 격노의 투척을 할 수 있다. 분노가 끝나면 사라진다.",
+        "en": "Frenzied rage. Can use a bonus action for a Frenzied Strike (melee attack, once per turn) or a Furious Throw. Ends when the rage ends."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_frenzied_strain",
+      "kind": "condition",
+      "ref": "frenzied_strain",
+      "desc": {
+        "ko": "광란의 일격을 쓸 때마다 쌓여 명중 굴림이 그 수만큼 깎인다. 광란이 끝나면 사라진다.",
+        "en": "Stacks with each Frenzied Strike; attack rolls take −1 per stack. Ends with the frenzy."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_rage_bear_heart",
+      "kind": "condition",
+      "ref": "rage_bear_heart",
+      "desc": {
+        "ko": "분노 중 정신 피해를 뺀 모든 피해에 저항한다.",
+        "en": "While raging, resistant to all damage except Psychic."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_rage_eagle_heart",
+      "kind": "condition",
+      "ref": "rage_eagle_heart",
+      "desc": {
+        "ko": "분노 중 이 생물을 노린 기회 공격이 불리하고, 보너스 행동으로 질주할 수 있다.",
+        "en": "While raging, opportunity attacks against this creature have Disadvantage, and it can Dash as a bonus action."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_rage_elk_heart",
+      "kind": "condition",
+      "ref": "rage_elk_heart",
+      "desc": {
+        "ko": "분노 중 이동 속도 +3칸.",
+        "en": "While raging, +3 tiles movement speed."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_rage_tiger_heart",
+      "kind": "condition",
+      "ref": "rage_tiger_heart",
+      "desc": {
+        "ko": "분노 중 점프 거리 +3칸.",
+        "en": "While raging, +3 tiles jump distance."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_rage_wolf_heart",
+      "kind": "condition",
+      "ref": "rage_wolf_heart",
+      "desc": {
+        "ko": "분노 중 이 생물 1칸 안의 적을 아군이 근접 공격하면 유리하다.",
+        "en": "While raging, allies have Advantage on melee attacks against enemies within 1 tile of this creature."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_incited",
+      "kind": "condition",
+      "ref": "incited",
+      "desc": {
+        "ko": "이동 속도 +2칸. 1턴.",
+        "en": "+2 tiles movement speed. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_giants_rage",
+      "kind": "condition",
+      "ref": "giants_rage",
+      "desc": {
+        "ko": "분노 중 던지기 공격의 분노 피해가 두 배가 된다.",
+        "en": "While raging, the rage damage bonus on thrown attacks is doubled."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_elemental_cleaver_acid",
+      "kind": "condition",
+      "ref": "elemental_cleaver_acid",
+      "desc": {
+        "ko": "분노 중 무기 공격이 맞으면 산 피해 1d6을 더 준다.",
+        "en": "While raging, weapon hits deal an additional 1d6 Acid damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_elemental_cleaver_cold",
+      "kind": "condition",
+      "ref": "elemental_cleaver_cold",
+      "desc": {
+        "ko": "분노 중 무기 공격이 맞으면 냉기 피해 1d6을 더 준다.",
+        "en": "While raging, weapon hits deal an additional 1d6 Cold damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_elemental_cleaver_fire",
+      "kind": "condition",
+      "ref": "elemental_cleaver_fire",
+      "desc": {
+        "ko": "분노 중 무기 공격이 맞으면 화염 피해 1d6을 더 준다.",
+        "en": "While raging, weapon hits deal an additional 1d6 Fire damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_elemental_cleaver_lightning",
+      "kind": "condition",
+      "ref": "elemental_cleaver_lightning",
+      "desc": {
+        "ko": "분노 중 무기 공격이 맞으면 번개 피해 1d6을 더 준다.",
+        "en": "While raging, weapon hits deal an additional 1d6 Lightning damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_elemental_cleaver_thunder",
+      "kind": "condition",
+      "ref": "elemental_cleaver_thunder",
+      "desc": {
+        "ko": "분노 중 무기 공격이 맞으면 천둥 피해 1d6을 더 준다.",
+        "en": "While raging, weapon hits deal an additional 1d6 Thunder damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_wholeness",
+      "kind": "condition",
+      "ref": "wholeness",
+      "desc": {
+        "ko": "턴 시작마다 기 1을 얻고, 보너스 행동을 하나 더 쓸 수 있다. 3턴.",
+        "en": "Gains 1 Ki point at the start of each turn and gets one extra bonus action. 3 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_resonating_ki",
+      "kind": "condition",
+      "ref": "resonating_ki",
+      "desc": {
+        "ko": "몽크의 기가 공명하고 있다. 그 몽크가 기 1을 써서 폭발시키면 주변 적에게 역장 피해 3d6(민첩 내성 성공 시 절반)을 주고, 공명한 다른 생물로 이어진다. 10턴.",
+        "en": "Resonating with a monk's Ki. That monk can spend 1 Ki to detonate it, dealing 3d6 Force damage to nearby enemies (Dexterity save for half) and chaining to other resonating creatures. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_dirty_advantage",
+      "kind": "condition",
+      "ref": "dirty_advantage",
+      "desc": {
+        "ko": "다음 공격 굴림 하나가 유리하다. 2턴.",
+        "en": "The next attack roll has Advantage. 2 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_shadow_stepped",
+      "kind": "condition",
+      "ref": "shadow_stepped",
+      "desc": {
+        "ko": "다음 근접 공격 굴림 하나가 유리하다. 1턴.",
+        "en": "The next melee attack roll has Advantage. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_fire_snake_fangs",
+      "kind": "condition",
+      "ref": "fire_snake_fangs",
+      "desc": {
+        "ko": "이번 턴 근접 무기·비무장 공격이 맞으면 화염 피해 1d4를 더 준다.",
+        "en": "This turn, melee weapon and unarmed hits deal an additional 1d4 Fire damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_drunk",
+      "kind": "condition",
+      "ref": "drunk",
+      "desc": {
+        "ko": "취했다. 민첩·매력 판정이 불리하다. 5턴.",
+        "en": "Intoxicated. Disadvantage on Dexterity and Charisma checks. 5 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_life_of_the_party",
+      "kind": "condition",
+      "ref": "life_of_the_party",
+      "desc": {
+        "ko": "취한 생물을 공격하면 명중 굴림에 지혜 수정치를 더하고, 취한 생물의 공격에 방어도 +1. 1턴.",
+        "en": "Adds its Wisdom modifier to attack rolls against Drunk creatures and gains +1 Armour Class against Drunk attackers. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_relentless_avenger",
+      "kind": "condition",
+      "ref": "relentless_avenger",
+      "desc": {
+        "ko": "이동 속도 +3칸.",
+        "en": "+3 tiles movement speed."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_vigilant",
+      "kind": "condition",
+      "ref": "vigilant",
+      "desc": {
+        "ko": "기습당하지 않는다.",
+        "en": "Can't be Surprised."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_withered_healing",
+      "kind": "condition",
+      "ref": "withered_healing",
+      "desc": {
+        "ko": "체력을 회복할 수 없다. 1턴.",
+        "en": "Can't regain hit points. 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_baned",
+      "kind": "condition",
+      "ref": "baned",
+      "desc": {
+        "ko": "공격 굴림과 내성 굴림에서 1d4를 뺀다. 2턴.",
+        "en": "Subtracts 1d4 from attack rolls and saving throws. 2 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_toxin_d4",
+      "kind": "condition",
+      "ref": "toxin_d4",
+      "desc": {
+        "ko": "다음 턴 시작에 독 피해 1d4.",
+        "en": "Takes 1d4 Poison damage at the start of its next turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_toxin_d6",
+      "kind": "condition",
+      "ref": "toxin_d6",
+      "desc": {
+        "ko": "다음 턴 시작에 독 피해 1d6.",
+        "en": "Takes 1d6 Poison damage at the start of its next turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_toxin_d8",
+      "kind": "condition",
+      "ref": "toxin_d8",
+      "desc": {
+        "ko": "다음 턴 시작에 독 피해 1d8.",
+        "en": "Takes 1d8 Poison damage at the start of its next turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_toxin_d10",
+      "kind": "condition",
+      "ref": "toxin_d10",
+      "desc": {
+        "ko": "다음 턴 시작에 독 피해 1d10.",
+        "en": "Takes 1d10 Poison damage at the start of its next turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_basic_poison",
+      "kind": "condition",
+      "ref": "coat_basic_poison",
+      "desc": {
+        "ko": "무기에 독을 발랐다. 명중하면 대상은 건강 내성 DC 11, 실패하면 3턴 동안 중독. 10턴.",
+        "en": "Weapon coated with poison. On a hit, the target makes a DC 11 Constitution save or is Poisoned for 3 turns. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_crawler_mucus",
+      "kind": "condition",
+      "ref": "coat_crawler_mucus",
+      "desc": {
+        "ko": "무기에 마비 점액을 발랐다. 명중하면 대상은 건강 내성 DC 13, 실패하면 2턴 동안 중독·마비. 10턴.",
+        "en": "Weapon coated with paralysing mucus. On a hit, the target makes a DC 13 Constitution save or is Poisoned and Paralyzed for 2 turns. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_dark_elf_poison",
+      "kind": "condition",
+      "ref": "coat_dark_elf_poison",
+      "desc": {
+        "ko": "무기에 수면 독을 발랐다. 명중하면 대상은 건강 내성 DC 13, 실패하면 3턴 동안 중독되고 잠든다(피해를 받으면 깬다). 10턴.",
+        "en": "Weapon coated with sleep poison. On a hit, the target makes a DC 13 Constitution save or is Poisoned and falls Asleep for 3 turns (damage wakes it). 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_malice",
+      "kind": "condition",
+      "ref": "coat_malice",
+      "desc": {
+        "ko": "무기에 악의를 발랐다. 명중하면 대상은 건강 내성 DC 15, 실패하면 3턴 동안 실명·중독. 10턴.",
+        "en": "Weapon coated with Malice. On a hit, the target makes a DC 15 Constitution save or is Blinded and Poisoned for 3 turns. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_purple_worm_toxin",
+      "kind": "condition",
+      "ref": "coat_purple_worm_toxin",
+      "desc": {
+        "ko": "무기에 독소를 발랐다. 명중하면 대상은 건강 내성 DC 19, 실패하면 다음 턴에 독 피해 1d10. 10턴.",
+        "en": "Weapon coated with toxin. On a hit, the target makes a DC 19 Constitution save or takes 1d10 Poison damage on its next turn. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_serpent_fang_toxin",
+      "kind": "condition",
+      "ref": "coat_serpent_fang_toxin",
+      "desc": {
+        "ko": "무기에 독소를 발랐다. 명중하면 대상은 건강 내성 DC 13, 실패하면 다음 턴에 독 피해 1d6. 10턴.",
+        "en": "Weapon coated with toxin. On a hit, the target makes a DC 13 Constitution save or takes 1d6 Poison damage on its next turn. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_simple_toxin",
+      "kind": "condition",
+      "ref": "coat_simple_toxin",
+      "desc": {
+        "ko": "무기에 독소를 발랐다. 명중하면 대상은 건강 내성 DC 11, 실패하면 다음 턴에 독 피해 1d4. 10턴.",
+        "en": "Weapon coated with toxin. On a hit, the target makes a DC 11 Constitution save or takes 1d4 Poison damage on its next turn. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_wyvern_toxin",
+      "kind": "condition",
+      "ref": "coat_wyvern_toxin",
+      "desc": {
+        "ko": "무기에 독소를 발랐다. 명중하면 대상은 건강 내성 DC 15, 실패하면 다음 턴에 독 피해 1d8. 10턴.",
+        "en": "Weapon coated with toxin. On a hit, the target makes a DC 15 Constitution save or takes 1d8 Poison damage on its next turn. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_oil_of_bane",
+      "kind": "condition",
+      "ref": "coat_oil_of_bane",
+      "desc": {
+        "ko": "무기에 재앙의 기름을 발랐다. 명중하면 대상은 매력 내성 DC 11, 실패하면 2턴 동안 재앙(공격·내성 −1d4). 10턴.",
+        "en": "Weapon coated with Oil of Bane. On a hit, the target makes a DC 11 Charisma save or is Baned (−1d4 to attacks and saves) for 2 turns. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_oil_of_accuracy",
+      "kind": "condition",
+      "ref": "coat_oil_of_accuracy",
+      "desc": {
+        "ko": "무기에 정확의 기름을 발랐다. 무기 명중 굴림 +2. 10턴.",
+        "en": "Weapon coated with Oil of Accuracy. +2 to weapon attack rolls. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "condition_coat_diluted_oil_of_sharpness",
+      "kind": "condition",
+      "ref": "coat_diluted_oil_of_sharpness",
+      "desc": {
+        "ko": "무기에 묽은 예리함의 기름을 발랐다. 무기 명중·피해 +1. 10턴.",
+        "en": "Weapon coated with diluted Oil of Sharpness. +1 to weapon attack and damage rolls. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_water",
+      "kind": "surface",
+      "ref": "water",
+      "desc": {
+        "ko": "들어가거나 안에서 턴을 시작하면 젖는다. 전기가 흐르면 전기 물, 얼리면 얼음이 된다. 쏟아진 물은 10턴.",
+        "en": "Entering or starting a turn here makes a creature Wet. Lightning electrifies it, cold freezes it. Spilled water lasts 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_deep_water",
+      "kind": "surface",
+      "ref": "deep_water",
+      "desc": {
+        "ko": "어려운 지형. 들어가거나 안에서 턴을 시작하면 젖는다.",
+        "en": "Difficult terrain. Entering or starting a turn here makes a creature Wet."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_ice",
+      "kind": "surface",
+      "ref": "ice",
+      "desc": {
+        "ko": "어려운 지형. 들어가거나 안에서 턴을 시작하면 민첩 내성(DC 12, 주문으로 만든 얼음은 시전자 주문 DC), 실패하면 넘어진다. 10턴 뒤 녹아 물이 된다.",
+        "en": "Difficult terrain. Entering or starting a turn here requires a Dexterity save (DC 12, or the caster's spell DC) or the creature falls Prone. Melts into water after 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_oil",
+      "kind": "surface",
+      "ref": "oil",
+      "desc": {
+        "ko": "불이 붙는 기름. 그 자체로는 효과가 없지만 화염에 닿으면 불바다가 된다. 10턴.",
+        "en": "Flammable oil. Harmless on its own, but bursts into flame when fire touches it. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_fire",
+      "kind": "surface",
+      "ref": "fire",
+      "desc": {
+        "ko": "들어가거나 안에서 턴을 시작하면 연소. 라운드가 끝날 때 옆의 불붙는 칸으로 번지고, 칸 위 물체도 화염 피해 1d4를 받는다. 3턴.",
+        "en": "Entering or starting a turn here sets a creature Burning. Spreads to adjacent flammable tiles at the end of a round, and objects on it take 1d4 Fire damage. 3 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_acid",
+      "kind": "surface",
+      "ref": "acid",
+      "desc": {
+        "ko": "들어가거나 안에서 턴을 시작하면 산 상태(방어도 −2). 3턴.",
+        "en": "Entering or starting a turn here applies Acid (−2 Armour Class). 3 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_poison",
+      "kind": "surface",
+      "ref": "poison",
+      "desc": {
+        "ko": "들어가거나 안에서 턴을 시작하면 독 피해 1d4. 무기를 담그면 독을 바를 수 있다. 3턴.",
+        "en": "Entering or starting a turn here deals 1d4 Poison damage. Weapons can be dipped in it. 3 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_electrified_water",
+      "kind": "surface",
+      "ref": "electrified_water",
+      "desc": {
+        "ko": "들어가거나 안에서 턴을 시작하면 젖고 번개 피해 1d4를 받는다(젖어서 두 배). 2턴 뒤 그냥 물이 된다.",
+        "en": "Entering or starting a turn here makes a creature Wet and deals 1d4 Lightning damage (doubled by Wet). Reverts to water after 2 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_blood",
+      "kind": "surface",
+      "ref": "blood",
+      "desc": {
+        "ko": "흘린 피. 그 자체로는 효과가 없지만 얼리면 얼음이 된다.",
+        "en": "Spilled blood. Harmless on its own, but freezes into ice."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_mud",
+      "kind": "surface",
+      "ref": "mud",
+      "desc": {
+        "ko": "어려운 지형.",
+        "en": "Difficult terrain."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_web",
+      "kind": "surface",
+      "ref": "web",
+      "desc": {
+        "ko": "어려운 지형. 들어가면 민첩 내성, 실패하면 속박된다(행동으로 빠져나오거나 돕기로 푼다). 불이 붙으면 타는 거미줄이 된다.",
+        "en": "Difficult terrain. Entering requires a Dexterity save or the creature is Restrained (escape with an action, or freed by Help). Catches fire into a Burning Web."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_burning_web",
+      "kind": "surface",
+      "ref": "burning_web",
+      "desc": {
+        "ko": "타오르는 거미줄. 안에서 턴을 시작하면 화염 피해 2d4. 1턴 뒤 타서 사라진다.",
+        "en": "Burning webbing. Starting a turn here deals 2d4 Fire damage. Burns away after 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_thorns",
+      "kind": "surface",
+      "ref": "thorns",
+      "desc": {
+        "ko": "어려운 지형. 안에서 1칸 움직일 때마다 관통 피해 2d4.",
+        "en": "Difficult terrain. Each tile moved within it deals 2d4 Piercing damage."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_fog",
+      "kind": "surface",
+      "ref": "fog",
+      "desc": {
+        "ko": "짙게 가려져 시야를 막는다. 안에 있으면 실명되고, 안팎으로 원거리 공격을 할 수 없다.",
+        "en": "Heavily obscured; blocks sight. Creatures inside are Blinded, and ranged attacks can't be made into or out of it."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_magical_darkness",
+      "kind": "surface",
+      "ref": "magical_darkness",
+      "desc": {
+        "ko": "마법의 어둠. 시야를 막고 암시야로도 볼 수 없다. 안에 있으면 실명되고, 안팎으로 원거리 공격을 할 수 없다.",
+        "en": "Magical darkness. Blocks sight, even darkvision. Creatures inside are Blinded, and ranged attacks can't be made into or out of it."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_steam",
+      "kind": "surface",
+      "ref": "steam",
+      "desc": {
+        "ko": "가볍게 가려진다. 들어가거나 안에서 턴을 시작하면 젖는다. 3턴.",
+        "en": "Lightly obscured. Entering or starting a turn here makes a creature Wet. 3 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_sleet",
+      "kind": "surface",
+      "ref": "sleet",
+      "desc": {
+        "ko": "얼음 섞인 비. 가볍게 가려진다.",
+        "en": "Freezing rain. Lightly obscured."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_stinking_cloud",
+      "kind": "surface",
+      "ref": "stinking_cloud",
+      "desc": {
+        "ko": "시야를 막는 악취 구름. 들어가거나 안에서 턴을 시작하면 건강 내성, 실패하면 1턴 동안 중독된다.",
+        "en": "A sight-blocking cloud of stench. Entering or starting a turn here requires a Constitution save or the creature is Poisoned for 1 turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_illusory_image",
+      "kind": "surface",
+      "ref": "illusory_image",
+      "desc": {
+        "ko": "환영으로 만든 벽이나 물체. 시야를 가리지만 지나갈 수 있다.",
+        "en": "An illusory wall or object. Blocks sight but can be walked through."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_vines",
+      "kind": "surface",
+      "ref": "vines",
+      "desc": {
+        "ko": "휘감는 덩굴. 어려운 지형이고, 불이 붙는다.",
+        "en": "Grasping vines. Difficult terrain, and flammable."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_caltrops",
+      "kind": "surface",
+      "ref": "caltrops",
+      "desc": {
+        "ko": "뿌려 둔 마름쇠. 들어가면 민첩 내성(보통 DC 15), 실패하면 관통 피해 1을 받고 이번 턴 이동 속도가 0이 된다.",
+        "en": "Scattered caltrops. Entering requires a Dexterity save (usually DC 15); on a failure, take 1 Piercing damage and movement speed drops to 0 for this turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_ball_bearings",
+      "kind": "surface",
+      "ref": "ball_bearings",
+      "desc": {
+        "ko": "뿌려 둔 쇠구슬. 들어가면 민첩 내성(보통 DC 10), 실패하면 넘어진다.",
+        "en": "Scattered ball bearings. Entering requires a Dexterity save (usually DC 10) or the creature falls Prone."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_overgrowth",
+      "kind": "surface",
+      "ref": "overgrowth",
+      "desc": {
+        "ko": "무성하게 자란 풀. 1칸 지나가는 데 이동력 4칸이 들고, 불이 붙는다.",
+        "en": "Dense overgrowth. Each tile costs 4 tiles of movement, and it is flammable."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surface_grease",
+      "kind": "surface",
+      "ref": "grease",
+      "desc": {
+        "ko": "미끄러운 기름. 어려운 지형. 들어가거나 안에서 턴을 시작하면 민첩 내성, 실패하면 넘어진다. 불이 붙는다. 10턴.",
+        "en": "Slippery grease. Difficult terrain. Entering or starting a turn here requires a Dexterity save or the creature falls Prone. Flammable. 10 turns."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_finesse",
+      "kind": "term",
+      "name": {
+        "ko": "기교",
+        "en": "Finesse"
+      },
+      "desc": {
+        "ko": "근력과 민첩 중 높은 쪽으로 명중·피해를 굴린다.",
+        "en": "Uses the higher of Strength or Dexterity for attack and damage rolls."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_light",
+      "kind": "term",
+      "name": {
+        "ko": "경량",
+        "en": "Light"
+      },
+      "desc": {
+        "ko": "양손에 경량 무기를 들면 보너스 행동으로 보조 손 공격을 할 수 있다. 보조 손 공격 피해에는 능력 수정치를 더하지 않는다.",
+        "en": "With a Light weapon in each hand, you can make an off-hand attack as a bonus action. Off-hand damage doesn't add your ability modifier."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_thrown",
+      "kind": "term",
+      "name": {
+        "ko": "투척",
+        "en": "Thrown"
+      },
+      "desc": {
+        "ko": "던져서 원거리 공격을 할 수 있다(사거리 12칸). 던질 때도 근접 공격과 같은 능력치를 쓴다.",
+        "en": "Can be thrown to make a ranged attack (range 12 tiles), using the same ability as a melee attack with it."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_heavy",
+      "kind": "term",
+      "name": {
+        "ko": "무거움",
+        "en": "Heavy"
+      },
+      "desc": {
+        "ko": "크고 무거운 무기. 재주 '대형 무기 강타'의 강타는 무거운 무기로만 쓸 수 있다.",
+        "en": "A large, heavy weapon. The Heavy Swing feat's toggle works only with Heavy weapons."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_reach",
+      "kind": "term",
+      "name": {
+        "ko": "리치",
+        "en": "Reach"
+      },
+      "desc": {
+        "ko": "근접 공격과 기회 공격의 도달 거리가 2칸이 된다.",
+        "en": "Melee attacks and opportunity attacks reach 2 tiles."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_versatile",
+      "kind": "term",
+      "name": {
+        "ko": "다용도",
+        "en": "Versatile"
+      },
+      "desc": {
+        "ko": "보조 손이 비어 있으면 두 손으로 쥐고 더 큰 피해 주사위를 쓴다.",
+        "en": "When your off hand is free, you wield it two-handed and roll a larger damage die."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_two_handed",
+      "kind": "term",
+      "name": {
+        "ko": "양손",
+        "en": "Two-Handed"
+      },
+      "desc": {
+        "ko": "두 손으로 들어야 한다. 보조 손에 무기나 방패를 들 수 없다.",
+        "en": "Requires both hands. You can't hold a weapon or shield in your off hand."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_loading",
+      "kind": "term",
+      "name": {
+        "ko": "장전",
+        "en": "Loading"
+      },
+      "desc": {
+        "ko": "쏠 때마다 장전하는 무기. 이 게임에서는 추가 공격 횟수에 제한이 없다.",
+        "en": "A weapon that must be loaded between shots. In this game it doesn't limit Extra Attack."
+      },
+      "source": "original"
+    },
+    {
+      "id": "prop_ammunition",
+      "kind": "term",
+      "name": {
+        "ko": "탄약",
+        "en": "Ammunition"
+      },
+      "desc": {
+        "ko": "활·석궁처럼 탄약을 쏘는 무기. 보통 사격에는 탄약이 들지 않고, 특수 화살을 쏘면 한 발 사라진다.",
+        "en": "Fires ammunition, like bows and crossbows. Normal shots use no ammunition; special arrows are used up when fired."
+      },
+      "source": "original"
+    },
+    {
+      "id": "advantage",
+      "kind": "term",
+      "name": {
+        "ko": "유리",
+        "en": "Advantage"
+      },
+      "desc": {
+        "ko": "d20을 두 번 굴려 높은 쪽을 쓴다. 유리와 불리가 함께 있으면 서로 상쇄한다.",
+        "en": "Roll the d20 twice and use the higher result. Advantage and Disadvantage cancel each other out."
+      },
+      "source": "original"
+    },
+    {
+      "id": "disadvantage",
+      "kind": "term",
+      "name": {
+        "ko": "불리",
+        "en": "Disadvantage"
+      },
+      "desc": {
+        "ko": "d20을 두 번 굴려 낮은 쪽을 쓴다. 유리와 불리가 함께 있으면 서로 상쇄한다.",
+        "en": "Roll the d20 twice and use the lower result. Advantage and Disadvantage cancel each other out."
+      },
+      "source": "original"
+    },
+    {
+      "id": "concentration",
+      "kind": "term",
+      "name": {
+        "ko": "집중",
+        "en": "Concentration"
+      },
+      "desc": {
+        "ko": "집중 주문은 한 번에 하나만 유지한다. 피해를 받으면 건강 내성(DC 10과 피해 절반 중 큰 값, 최대 30)에 실패할 때 끊긴다. 넘어지거나 무력화돼도 끊긴다.",
+        "en": "Only one Concentration spell can be maintained at a time. Taking damage forces a Constitution save (DC 10 or half the damage, whichever is higher, max 30); failing ends it. Being knocked Prone or Incapacitated also ends it."
+      },
+      "source": "original"
+    },
+    {
+      "id": "reaction",
+      "kind": "term",
+      "name": {
+        "ko": "반응",
+        "en": "Reaction"
+      },
+      "desc": {
+        "ko": "다른 생물의 턴에도 쓸 수 있는 행동. 라운드마다 하나, 자기 턴이 시작될 때 돌아온다. 기회 공격과 반응 주문이 반응을 쓴다.",
+        "en": "An action you can take even on another creature's turn. One per round, restored at the start of your turn. Opportunity attacks and reaction spells use it."
+      },
+      "source": "original"
+    },
+    {
+      "id": "opportunity_attack",
+      "kind": "term",
+      "name": {
+        "ko": "기회 공격",
+        "en": "Opportunity Attack"
+      },
+      "desc": {
+        "ko": "적이 내 도달 범위(인접 8칸, 리치 무기면 2칸)를 벗어나면 반응으로 근접 공격 하나를 한다. 이탈·점프·강제 이동·순간 이동은 기회 공격을 부르지 않는다.",
+        "en": "When an enemy leaves your reach (adjacent tiles, or 2 tiles with a Reach weapon), you can use your reaction for one melee attack. Disengaging, jumping, forced movement and teleporting don't provoke it."
+      },
+      "source": "original"
+    },
+    {
+      "id": "saving_throw",
+      "kind": "term",
+      "name": {
+        "ko": "내성 굴림",
+        "en": "Saving Throw"
+      },
+      "aliases": {
+        "ko": [
+          "내성"
+        ],
+        "en": [
+          "Save"
+        ]
+      },
+      "desc": {
+        "ko": "해로운 효과를 버티는 d20 굴림. d20 + 능력 수정치(숙련이면 + 숙련 보너스)가 DC 이상이면 성공한다.",
+        "en": "A d20 roll to resist a harmful effect. Succeeds if d20 + ability modifier (+ proficiency bonus if proficient) meets the DC."
+      },
+      "source": "original"
+    },
+    {
+      "id": "proficiency",
+      "kind": "term",
+      "name": {
+        "ko": "숙련",
+        "en": "Proficiency"
+      },
+      "aliases": {
+        "ko": [
+          "숙련 보너스"
+        ],
+        "en": [
+          "Proficiency Bonus"
+        ]
+      },
+      "desc": {
+        "ko": "숙련한 무기·기능·내성 굴림에는 숙련 보너스(1~4레벨 +2, 5~8레벨 +3, 9레벨부터 +4)를 더한다.",
+        "en": "Add your proficiency bonus (+2 at levels 1–4, +3 at 5–8, +4 from level 9) to weapons, skills and saving throws you are proficient in."
+      },
+      "source": "original"
+    },
+    {
+      "id": "expertise",
+      "kind": "term",
+      "name": {
+        "ko": "전문화",
+        "en": "Expertise"
+      },
+      "desc": {
+        "ko": "전문화한 기능은 숙련 보너스를 두 배로 더한다.",
+        "en": "Skills with Expertise add double your proficiency bonus."
+      },
+      "source": "original"
+    },
+    {
+      "id": "temp_hp",
+      "kind": "term",
+      "name": {
+        "ko": "임시 HP",
+        "en": "Temporary Hit Points"
+      },
+      "aliases": {
+        "ko": [
+          "임시 체력"
+        ],
+        "en": [
+          "Temporary HP",
+          "Temp HP"
+        ]
+      },
+      "desc": {
+        "ko": "체력보다 먼저 깎이는 추가 HP. 겹치지 않고 큰 쪽만 남으며, 긴 휴식 때 사라진다.",
+        "en": "Extra hit points that are lost before your real HP. They don't stack (the larger amount is kept) and vanish after a long rest."
+      },
+      "source": "original"
+    },
+    {
+      "id": "critical_hit",
+      "kind": "term",
+      "name": {
+        "ko": "치명타",
+        "en": "Critical Hit"
+      },
+      "desc": {
+        "ko": "공격 굴림 주사위가 20이면 자동으로 맞고 치명타가 된다. 치명타는 피해 주사위를 두 배로 굴린다. 주사위가 1이면 자동으로 빗나간다.",
+        "en": "A natural 20 on an attack roll always hits and is a Critical Hit, rolling the damage dice twice. A natural 1 always misses."
+      },
+      "source": "original"
+    },
+    {
+      "id": "difficult_terrain",
+      "kind": "term",
+      "name": {
+        "ko": "어려운 지형",
+        "en": "Difficult Terrain"
+      },
+      "aliases": {
+        "ko": [
+          "험지"
+        ]
+      },
+      "desc": {
+        "ko": "한 칸 지나는 데 이동력이 두 배로 든다.",
+        "en": "Each tile costs twice as much movement."
+      },
+      "source": "original"
+    },
+    {
+      "id": "action",
+      "kind": "term",
+      "name": {
+        "ko": "행동",
+        "en": "Action"
+      },
+      "desc": {
+        "ko": "턴마다 하나. 공격·주문 시전·질주·이탈·돕기·숨기·던지기 등에 쓴다.",
+        "en": "One per turn. Used to Attack, cast a spell, Dash, Disengage, Help, Hide, Throw and more."
+      },
+      "source": "original"
+    },
+    {
+      "id": "bonus_action",
+      "kind": "term",
+      "name": {
+        "ko": "보너스 행동",
+        "en": "Bonus Action"
+      },
+      "desc": {
+        "ko": "턴마다 하나 더 쓰는 작은 행동. 점프·밀치기·물약 마시기·보조 손 공격과 일부 주문·기능에 쓴다.",
+        "en": "A second, smaller action each turn. Used to Jump, Shove, drink a potion, make an off-hand attack, and for some spells and features."
+      },
+      "source": "original"
+    },
+    {
+      "id": "movement",
+      "kind": "term",
+      "name": {
+        "ko": "이동력",
+        "en": "Movement"
+      },
+      "aliases": {
+        "ko": [
+          "이동 속도"
+        ],
+        "en": [
+          "Movement Speed"
+        ]
+      },
+      "desc": {
+        "ko": "이번 턴에 움직일 수 있는 칸 수. 보통 속도 6칸(9m)이고, 행동 사이에 나눠 쓸 수 있다. 대각선도 1칸.",
+        "en": "How many tiles you can move this turn, usually 6 (9 m). Can be split between actions; diagonals count as 1 tile."
+      },
+      "source": "original"
+    },
+    {
+      "id": "ritual",
+      "kind": "term",
+      "name": {
+        "ko": "의식",
+        "en": "Ritual"
+      },
+      "desc": {
+        "ko": "의식 주문은 탐험 중에는 주문 슬롯 없이 시전한다. 전투 중에는 슬롯이 든다.",
+        "en": "Ritual spells can be cast without a spell slot outside combat. In combat they use a slot."
+      },
+      "source": "original"
+    },
+    {
+      "id": "cantrip",
+      "kind": "term",
+      "name": {
+        "ko": "소마법",
+        "en": "Cantrip"
+      },
+      "desc": {
+        "ko": "0레벨 주문. 주문 슬롯 없이 얼마든지 쓴다.",
+        "en": "A level-0 spell. Can be cast any number of times without a spell slot."
+      },
+      "source": "original"
+    },
+    {
+      "id": "spell_slot",
+      "kind": "term",
+      "name": {
+        "ko": "주문 슬롯",
+        "en": "Spell Slot"
+      },
+      "desc": {
+        "ko": "주문을 시전할 때 쓰는 자원. 높은 레벨 슬롯으로 쓰면 주문이 강해지기도 한다. 긴 휴식에 회복된다.",
+        "en": "The resource spent to cast spells. Using a higher-level slot can strengthen a spell. Restored on a long rest."
+      },
+      "source": "original"
+    },
+    {
+      "id": "short_rest",
+      "kind": "term",
+      "name": {
+        "ko": "짧은 휴식",
+        "en": "Short Rest"
+      },
+      "desc": {
+        "ko": "긴 휴식 사이 2회. 최대 HP의 절반을 회복하고 '짧은 휴식' 자원을 되돌린다. 전투 중이거나 적이 경계하면 쉴 수 없다.",
+        "en": "Twice between long rests. Restores half your maximum HP and recharges short-rest resources. Not possible in combat or while enemies are alert."
+      },
+      "source": "original"
+    },
+    {
+      "id": "long_rest",
+      "kind": "term",
+      "name": {
+        "ko": "긴 휴식",
+        "en": "Long Rest"
+      },
+      "desc": {
+        "ko": "캠프에서 보급품 40을 써서 쉰다. HP·주문 슬롯·모든 자원과 짧은 휴식 2회를 회복한다.",
+        "en": "Rest at camp by spending 40 Camp Supplies. Restores HP, spell slots, all resources and both short rests."
+      },
+      "source": "original"
+    },
+    {
+      "id": "armor_class",
+      "kind": "term",
+      "name": {
+        "ko": "방어도",
+        "en": "Armour Class"
+      },
+      "aliases": {
+        "ko": [
+          "AC"
+        ],
+        "en": [
+          "AC"
+        ]
+      },
+      "desc": {
+        "ko": "공격이 맞으려면 넘어야 하는 수치. 공격 굴림 합계가 방어도 이상이면 맞는다.",
+        "en": "The number an attack must reach to hit. An attack roll total equal to or higher than it hits."
+      },
+      "source": "original"
+    },
+    {
+      "id": "spell_save_dc",
+      "kind": "term",
+      "name": {
+        "ko": "주문 내성 DC",
+        "en": "Spell Save DC"
+      },
+      "aliases": {
+        "ko": [
+          "주문 DC"
+        ],
+        "en": [
+          "Spell DC"
+        ]
+      },
+      "desc": {
+        "ko": "내 주문을 버티려면 넘어야 하는 수치. 8 + 시전 능력 수정치 + 숙련 보너스.",
+        "en": "The number a target must reach to resist your spells: 8 + spellcasting modifier + proficiency bonus."
+      },
+      "source": "original"
+    },
+    {
+      "id": "attack_roll",
+      "kind": "term",
+      "name": {
+        "ko": "명중 굴림",
+        "en": "Attack Roll"
+      },
+      "aliases": {
+        "ko": [
+          "공격 굴림"
+        ]
+      },
+      "desc": {
+        "ko": "d20 + 능력 수정치 + 숙련 보너스(숙련이면). 대상의 방어도 이상이면 맞는다.",
+        "en": "d20 + ability modifier + proficiency bonus (if proficient). Hits if it meets the target's Armour Class."
+      },
+      "source": "original"
+    },
+    {
+      "id": "stealth",
+      "kind": "term",
+      "name": {
+        "ko": "은신",
+        "en": "Stealth"
+      },
+      "desc": {
+        "ko": "몸을 숨기고 움직이는 상태. 적의 시야 원뿔에 들어가면 은신 대 지각 판정을 한다. 알아채지 못한 적은 전투가 시작될 때 기습당한다.",
+        "en": "Moving while hidden. Entering an enemy's vision cone triggers Stealth against Perception. Enemies that haven't noticed you are Surprised when combat starts."
+      },
+      "source": "original"
+    },
+    {
+      "id": "high_ground",
+      "kind": "term",
+      "name": {
+        "ko": "고지",
+        "en": "High Ground"
+      },
+      "aliases": {
+        "ko": [
+          "높이 차"
+        ],
+        "en": [
+          "Height Advantage"
+        ]
+      },
+      "desc": {
+        "ko": "대상보다 높이 2단계(3m) 이상 높으면 명중 굴림 +2, 낮으면 −2. 낮은 대상에게는 높이 차 1단계마다 사거리 +1칸.",
+        "en": "Attacking from 2+ height levels (3 m) above the target gives +2 to attack rolls; from below, −2. Range against lower targets increases by 1 tile per level."
+      },
+      "source": "original"
+    },
+    {
+      "id": "resistance",
+      "kind": "term",
+      "name": {
+        "ko": "저항",
+        "en": "Resistance"
+      },
+      "desc": {
+        "ko": "그 종류의 피해를 절반만 받는다.",
+        "en": "Takes half damage of that type."
+      },
+      "source": "original"
+    },
+    {
+      "id": "immunity",
+      "kind": "term",
+      "name": {
+        "ko": "면역",
+        "en": "Immunity"
+      },
+      "aliases": {
+        "ko": [
+          "피해 면역",
+          "상태 면역"
+        ]
+      },
+      "desc": {
+        "ko": "그 종류의 피해나 상태를 받지 않는다.",
+        "en": "Takes no damage of that type, or can't gain that condition."
+      },
+      "source": "original"
+    },
+    {
+      "id": "vulnerability",
+      "kind": "term",
+      "name": {
+        "ko": "취약",
+        "en": "Vulnerability"
+      },
+      "desc": {
+        "ko": "그 종류의 피해를 두 배로 받는다.",
+        "en": "Takes double damage of that type."
+      },
+      "source": "original"
+    },
+    {
+      "id": "darkvision",
+      "kind": "term",
+      "name": {
+        "ko": "암시야",
+        "en": "Darkvision"
+      },
+      "desc": {
+        "ko": "어둠 속에서도 8칸(12m) 안을 볼 수 있다. 마법의 어둠은 보지 못한다.",
+        "en": "Can see in darkness within 8 tiles (12 m). Doesn't pierce magical darkness."
+      },
+      "source": "original"
+    },
+    {
+      "id": "initiative",
+      "kind": "term",
+      "name": {
+        "ko": "이니셔티브",
+        "en": "Initiative"
+      },
+      "desc": {
+        "ko": "전투 순서를 정하는 굴림. d4 + 민첩 수정치. 순서가 이어진 아군은 함께 움직인다.",
+        "en": "Determines turn order in combat: d4 + Dexterity modifier. Allies with consecutive turns act together."
+      },
+      "source": "original"
+    },
+    {
+      "id": "surprise",
+      "kind": "term",
+      "name": {
+        "ko": "기습",
+        "en": "Surprise"
+      },
+      "desc": {
+        "ko": "전투가 시작될 때 상대를 알아채지 못한 생물은 기습당해 첫 턴에 움직이거나 행동·반응을 할 수 없다.",
+        "en": "Creatures that didn't notice their foes when combat began are Surprised and can't move, act or react on their first turn."
+      },
+      "source": "original"
+    },
+    {
+      "id": "weapon_action",
+      "kind": "term",
+      "name": {
+        "ko": "무기 액션",
+        "en": "Weapon Action"
+      },
+      "desc": {
+        "ko": "숙련한 무기를 주 무기로 쥐면 쓰는 특수 공격. 무기마다 다르고, 짧은 휴식에 다시 쓸 수 있다.",
+        "en": "Special attacks available while wielding a proficient weapon in your main hand. Each weapon has its own; they recharge on a short rest."
+      },
+      "source": "original"
+    },
+    {
+      "id": "shove",
+      "kind": "term",
+      "name": {
+        "ko": "밀치기",
+        "en": "Shove"
+      },
+      "desc": {
+        "ko": "보너스 행동. 내 운동 판정이 대상의 운동·곡예 중 높은 쪽을 이기면 대상을 밀어낸다. 무게와 근력에 따라 거리가 달라진다.",
+        "en": "Bonus action. If your Athletics check beats the target's better of Athletics or Acrobatics, you push it away; distance depends on Strength and weight."
+      },
+      "source": "original"
+    },
+    {
+      "id": "jump",
+      "kind": "term",
+      "name": {
+        "ko": "점프",
+        "en": "Jump"
+      },
+      "desc": {
+        "ko": "보너스 행동 + 이동력 2칸. (4.5m + 근력 수정치 m)만큼 뛰고, 기회 공격을 부르지 않는다.",
+        "en": "Bonus action plus 2 tiles of movement. Leap (4.5 m + Strength modifier m) without provoking opportunity attacks."
+      },
+      "source": "original"
+    },
+    {
+      "id": "throw",
+      "kind": "term",
+      "name": {
+        "ko": "던지기",
+        "en": "Throw"
+      },
+      "desc": {
+        "ko": "행동. 물건을 던져 원거리 공격한다. 사거리 2~12칸은 근력과 무게로 정해지고, 무게에 따라 타격 피해 1·1d4·2d4.",
+        "en": "Action. Hurl an object as a ranged attack. Range (2–12 tiles) depends on Strength and weight; deals 1, 1d4 or 2d4 Bludgeoning damage by weight."
+      },
+      "source": "original"
+    },
+    {
+      "id": "ability_check",
+      "kind": "term",
+      "name": {
+        "ko": "능력 판정",
+        "en": "Ability Check"
+      },
+      "aliases": {
+        "ko": []
+      },
+      "desc": {
+        "ko": "d20 + 능력 수정치(+ 숙련한 기능이면 숙련 보너스). 주사위가 20이면 자동 성공, 1이면 자동 실패.",
+        "en": "d20 + ability modifier (+ proficiency bonus for proficient skills). A natural 20 always succeeds; a natural 1 always fails."
+      },
+      "source": "original"
+    },
+    {
+      "id": "inspiration",
+      "kind": "term",
+      "name": {
+        "ko": "영감",
+        "en": "Inspiration"
+      },
+      "desc": {
+        "ko": "파티가 함께 쓰는 점수(최대 4). 보이는 굴림에 실패했을 때 써서 다시 굴린다. 배경 목표를 이루면 얻는다.",
+        "en": "A shared party pool (up to 4). Spend one to reroll a failed visible roll. Earned by fulfilling background goals."
+      },
+      "source": "original"
+    },
+    {
+      "id": "at_will",
+      "kind": "term",
+      "name": {
+        "ko": "마음대로",
+        "en": "At Will"
+      },
+      "desc": {
+        "ko": "주문 슬롯 없이 얼마든지 시전한다.",
+        "en": "Cast any number of times without a spell slot."
+      },
+      "source": "original"
+    },
+    {
+      "id": "enchantment",
+      "kind": "term",
+      "name": {
+        "ko": "마법 부여",
+        "en": "Enchantment"
+      },
+      "desc": {
+        "ko": "+N 무기는 명중·피해 굴림에, +N 방어구는 방어도에 N을 더한다.",
+        "en": "A +N weapon adds N to attack and damage rolls; +N armour adds N to Armour Class."
+      },
+      "source": "original"
+    },
+    {
+      "id": "critical_immunity",
+      "kind": "term",
+      "name": {
+        "ko": "치명타 면역",
+        "en": "Critical Immunity"
+      },
+      "desc": {
+        "ko": "이 생물을 노린 공격은 치명타가 되지 않는다.",
+        "en": "Attacks against this creature can't be Critical Hits."
+      },
+      "source": "original"
+    },
+    {
+      "id": "once_per_turn",
+      "kind": "term",
+      "name": {
+        "ko": "턴당 1회",
+        "en": "Once per Turn"
+      },
+      "desc": {
+        "ko": "자기 턴이든 남의 턴이든 한 턴에 한 번만 일어난다.",
+        "en": "Can trigger only once in any single turn, yours or another's."
+      },
+      "source": "original"
+    }
+  ]
+}

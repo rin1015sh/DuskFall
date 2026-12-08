@@ -1,0 +1,28 @@
+{
+  "$comment": "용어 사전 스키마(data/rules/glossary.json — 설명 창의 고유명사를 살펴보기(T)로 눌러 보는 뜻 풀이, 2026-12-08). kind term은 이름을 스스로 갖고, condition·surface는 ref가 가리키는 데이터의 이름을 쓴다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "terms"],
+  "properties": {
+    "schema": {"const": "glossary_v1"},
+    "note_ko": {"type": "string"},
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "desc", "source"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "kind": {"enum": ["term", "condition", "surface"]},
+          "ref": {"type": "string", "$comment": "kind condition·surface: 그 데이터 id"},
+          "name": {"type": "object", "required": ["ko", "en"], "$comment": "kind term만(condition·surface는 데이터 이름)"},
+          "aliases": {"type": "object", "$comment": "{ko: [다른 표기], en: [...]} — 글에서 이 표기도 링크"},
+          "desc": {"type": "object", "required": ["ko", "en"]},
+          "hidden": {"type": "boolean", "$comment": "링크하지 않음(엔진 내부 상태)"},
+          "source": {"enum": ["original", "SRD 5.2.1"]}
+        }
+      }
+    }
+  }
+}

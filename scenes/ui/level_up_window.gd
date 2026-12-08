@@ -452,13 +452,8 @@ func _grid(cols: int) -> GridContainer:
 	return g
 
 
-func _text(t: String, size := 13, col: Color = S.TEXT) -> Label:
-	var l := Label.new()
-	l.text = t
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", col)
-	l.custom_minimum_size = Vector2(360, 0)
+func _text(t: String, size := 13, col: Color = S.TEXT) -> Control:
+	var l: Control = load("res://scenes/ui/term_text.gd").make(t, size, col, 360)  # 용어 링크(살펴보기 T)
 	_panel_body.add_child(l)
 	return l
 

@@ -229,7 +229,9 @@ func _left(c: Node) -> Control:
 			continue
 		seen[ci["id"]] = true
 		var cd := RulesDB.get_entry("condition", str(ci["id"]))
-		conds.add_child(_chip(UiText.name_of(cd.get("name", {"ko": ci["id"], "en": ci["id"]})), str(cd.get("notes_ko", ""))))
+		var chip := _chip(UiText.name_of(cd.get("name", {"ko": ci["id"], "en": ci["id"]})), ItemEffectText.Glossary.entry("condition:" + str(ci["id"])).get("desc", ""))
+		load("res://scenes/ui/term_text.gd").attach(chip, "condition:" + str(ci["id"]))  # 살펴보기: 누르면 풀이
+		conds.add_child(chip)
 	if seen.is_empty():
 		conds.add_child(_chip(UiText.t("none"), ""))
 	v.add_child(conds)
@@ -581,7 +583,7 @@ func _tooltip(item: String) -> String:
 		lines.append(UiText.t("tip_weapon") % ["%s%s" % [w["damage"], "%+d" % bonus if bonus != 0 else ""], w["damage_type"]])
 	elif k in ["armor", "shield"]:
 		lines.append(UiText.t("tip_armor") % (int(RulesDB.get_entry("armor", base)["ac_base"]) + int(e.get("bonus", 0))))
-	lines.append_array(_effect_lines(item))
+	lines.append_array(_effect_lines(item).map(func(l: String) -> String: return ItemEffectText.Glossary.plain(l)))
 	lines.append(UiText.t("tip_weight") % [float(e.get("weight_kg", 0.0)), int(e.get("price_gp", 0))])
 	return "\n".join(lines)
 
@@ -604,12 +606,15 @@ func click_slot(src: ItemSlot, double: bool) -> void:
 	card.show_item(src.item, int((src.member if src.member != null else creature).inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item))
 	card.visible = true
 	_place_card(src)
-	_place_card.call_deferred(src)  # 줄바꿈 글의 높이는 다음 프레임에 정해진다 — 다시 줄여서 아래 빈칸을 없앤다
+	var w: WeakRef = weakref(src)
+	(func() -> void:  # 줄바꿈 높이는 다음 프레임에 정해진다 — 다시 줄여 아래 빈칸을 없앤다
+		if w.get_ref() != null:
+			_place_card(w.get_ref())).call_deferred()
 
 
 ## 카드 크기를 내용에 맞추고 누른 칸 옆(화면 안)에 둔다.
 func _place_card(src: ItemSlot) -> void:
-	if not is_instance_valid(src) or not card.visible:
+	if not card.visible:
 		return
 	card.size = Vector2.ZERO
 	card.reset_size()

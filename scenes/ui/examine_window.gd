@@ -127,11 +127,7 @@ func _row(v: VBoxContainer, label: String, value: String) -> void:
 	l.add_theme_color_override("font_color", S.GOLD_SOFT)
 	l.add_theme_font_size_override("font_size", 13)
 	h.add_child(l)
-	var r := Label.new()
-	r.text = value if value != "" else UiText.t("none")
-	r.add_theme_font_size_override("font_size", 13)
-	r.add_theme_color_override("font_color", S.TEXT if value != "" else S.TEXT_DIM)
-	r.autowrap_mode = TextServer.AUTOWRAP_WORD
+	var r: Control = load("res://scenes/ui/term_text.gd").make(value if value != "" else UiText.t("none"), 13, S.TEXT if value != "" else S.TEXT_DIM)  # 용어 링크
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(r)
 	v.add_child(h)
