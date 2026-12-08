@@ -51,8 +51,8 @@ func _ready() -> void:
 	anchor_bottom = 0.5
 	offset_left = -490
 	offset_right = 490
-	offset_top = -300
-	offset_bottom = 260
+	offset_top = -322
+	offset_bottom = 306
 	frame = S.OrnateFrame.new()
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	frame.radius = 18
@@ -231,7 +231,7 @@ func _center(c: Node) -> Control:
 	for slot: String in ["head", "cloak", "armor", "hands", "feet"]:
 		lcol.add_child(_equip_slot(c, slot))
 	mid.add_child(lcol)
-	mid.add_child(_doll_stage(c, Vector2(200, 330)))  # 탐험 화면 도트 인형(장비 그대로)
+	mid.add_child(_doll_stage(c, Vector2(210, 420), true))  # 탐험 화면 도트 인형(장비 그대로)
 	var rcol := VBoxContainer.new()
 	rcol.add_theme_constant_override("separation", 4)
 	for slot: String in ["amulet", "ring1", "ring2"]:
@@ -255,11 +255,27 @@ func _center(c: Node) -> Control:
 
 
 ## 탐험 화면 도트 인형 무대(doll_stage.gd) — 옛 걷기 그림 전신 대신.
-func _doll_stage(c: Node, sz: Vector2) -> Control:
+func _doll_stage(c: Node, sz: Vector2, turnable := false) -> Control:
 	var st: Control = DollStage.new()
 	st.custom_minimum_size = sz
 	st.max_scale = 6.0 if sz.y > 200 else 4.0
 	st.show_creature(c)
+	if turnable:  # 돌려 보기(⟲ ⟳ — 무대 아래 양쪽)
+		for d: int in [-1, 1]:
+			var b := Button.new()
+			b.text = "⟲" if d < 0 else "⟳"
+			b.tooltip_text = UiText.t("rotate_view")
+			b.focus_mode = Control.FOCUS_NONE
+			b.anchor_top = 1.0
+			b.anchor_bottom = 1.0
+			b.anchor_left = 0.0 if d < 0 else 1.0
+			b.anchor_right = b.anchor_left
+			b.offset_left = 4.0 if d < 0 else -38.0
+			b.offset_right = b.offset_left + 34.0
+			b.offset_top = -34.0
+			b.offset_bottom = -4.0
+			b.pressed.connect(func() -> void: st.turn(d))
+			st.add_child(b)
 	return st
 
 

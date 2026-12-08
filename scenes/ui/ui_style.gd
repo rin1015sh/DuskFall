@@ -93,6 +93,7 @@ static func slot(border: Color = BRONZE_DARK, selected: bool = false) -> Ornate:
 	sb.set_border_width_all(2 if selected else 1)
 	sb.set_corner_radius_all(5)
 	sb.glow = 1.0 if selected else 0.0
+	sb.set_content_margin_all(3)  # 그림이 테두리 안에(테두리 밖으로 삐져나오지 않게)
 	return sb
 
 

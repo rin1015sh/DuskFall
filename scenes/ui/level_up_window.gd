@@ -624,9 +624,7 @@ func _section(title: String) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	p.add_child(v)
-	var t := S.title("◆ " + title, 13)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
+	v.add_child(S.section(title, 14))  # 덩굴 제목(ornate_parts)
 	return v
 
 

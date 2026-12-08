@@ -24,6 +24,7 @@ func _ready() -> void:
 		plat.set_anchors_preset(Control.PRESET_FULL_RECT)
 		plat.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(plat)
+		move_child(plat, 0)  # 부르는 쪽이 먼저 붙인 단추가 위에 오게
 	_vp = SubViewport.new()
 	_vp.transparent_bg = true
 	_vp.own_world_3d = true
@@ -45,6 +46,7 @@ func _ready() -> void:
 	_rect.material = sm
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_rect)
+	move_child(_rect, 1 if platform else 0)
 	resized.connect(_place)
 	if _pending != null and is_instance_valid(_pending):
 		show_creature(_pending)
@@ -73,7 +75,7 @@ func _place() -> void:
 		return
 	var px := _vp.size
 	# 창(104도트)에는 무기 휘두를 여백이 있어 사람은 위 73도트뿐 — 사람 키로 배율을 정하고 옆은 잘라 낸다(clip)
-	var k := clampf(floorf(size.y * 0.95 / (76.0 * float(px.y) / 104.0)), 2.0, max_scale)
+	var k := clampf(floorf(size.y * 0.93 / (75.0 * float(px.y) / 104.0)), 2.0, max_scale)
 	var sz := Vector2(px) * k
 	_rect.size = sz
 	_rect.position = Vector2((size.x - sz.x) * 0.5, size.y * 0.9 - sz.y + _doll.foot_px() * k)
