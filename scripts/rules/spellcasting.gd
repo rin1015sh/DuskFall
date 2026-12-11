@@ -467,6 +467,10 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 		if chk.get("type") == "attack" and str(chk.get("kind", "ranged")) == "ranged" \
 				and (Combat.blocks_ranged(grid, grid.cell_of(caster)) or Combat.blocks_ranged(grid, aim)):
 			return "어둠·안개 안팎으로는 원거리 공격을 할 수 없다"  # BG3 — 무기 원거리 공격과 같게(changes.md 2026-11-24)
+	var aimed: Node = grid.creature_at(aim) if spell.get("area") == null and spell["effects"].has("check") else null
+	if aimed != null and caster.active_conditions().any(func(a: Dictionary) -> bool:
+			return a["def"].get("flags", {}).get("cannot_attack_source", false) and a["instance"]["source"] == aimed):
+		return "매혹한 상대에게는 해로운 주문을 쓸 수 없다"  # 감사 P2 — 무기 공격만 막던 것
 	return ""
 
 

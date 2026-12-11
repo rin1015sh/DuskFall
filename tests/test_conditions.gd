@@ -134,3 +134,22 @@ func test_also_applies_ends_with_parent() -> void:
 	d.apply_condition("unconscious")
 	d.remove_condition("unconscious")
 	assert_true(d.has_condition("prone"), "깨어나도 누워 있다(also_applies_stays)")
+
+
+func test_charmed_cannot_target_charmer_with_harmful_spell() -> void:
+	# 감사 P2: 매혹은 무기 공격만 막고 주문(화염탄 등)은 매혹한 자에게 쓸 수 있었다
+	var Builder := load("res://scripts/rules/character_builder.gd")
+	var SC := load("res://scripts/rules/spellcasting.gd")
+	var wiz: Node = own(Builder.build(Builder.default_spec("wizard", 1))["creature"])
+	var w := make_world([".....", "....."])
+	var charmer := make_creature({"team": "enemy"})
+	var other := make_creature({"team": "enemy"})
+	w["grid"].place(wiz, Vector2i(0, 0))
+	w["grid"].place(charmer, Vector2i(3, 0))
+	w["grid"].place(other, Vector2i(3, 1))
+	wiz.reset_turn()
+	if not wiz.spells.has("fire_bolt"):
+		wiz.spells.append("fire_bolt")
+	wiz.apply_condition("charmed", 3, charmer)
+	assert_true(SC.can_cast(w, wiz, "fire_bolt", Vector2i(3, 0)) != "", "매혹한 자에게 화염탄 불가")
+	assert_eq(SC.can_cast(w, wiz, "fire_bolt", Vector2i(3, 1)), "", "다른 적에게는 된다")
