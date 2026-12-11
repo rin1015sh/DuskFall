@@ -66,6 +66,7 @@ static func lines(item: String) -> Array:
 		out.append(_t("이 무기로 명중: ", "On hit with this weapon: ") + _hit(e) + once)
 	for e: Dictionary in eq.get("on_weapon_hit", []):
 		out.append(_t("무기 명중: ", "On weapon hit: ") + _hit(e) + once)
+	out.append_array(load("res://scenes/ui/item_use_text.gd").lines(Equipment.entry(item), load("res://scenes/ui/item_effect_text.gd")))  # 쓰는 아이템 효과(물약·던지기·화살·두루마리)
 	return out
 
 

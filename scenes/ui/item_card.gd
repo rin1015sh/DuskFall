@@ -77,8 +77,6 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 		right.add_child(S.title((UiText.t("ic_ac_shield") % ac) if kind == "shield" else (UiText.t("ic_ac") % ac) + dex, 20))
 	for ln: Variant in effect_lines:
 		right.add_child(TermText.make(str(ln), 14, Color(0.85, 0.75, 0.55), 250))
-	if e.has("notes_ko") and UiText.lang == "ko" and str(e.get("category", "")) != "magic":  # 마법 장비 notes_ko는 변환 메모([생략] 등) — 효과는 위 줄들이 보여 준다
-		right.add_child(TermText.make(str(e["notes_ko"]), 14, S.TEXT, 250))
 	# 무기 액션(이 무기 종류로 쓸 수 있는 특수 공격)
 	if kind == "weapon":
 		var was: Array = []

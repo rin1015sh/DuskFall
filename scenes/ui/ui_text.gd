@@ -330,6 +330,19 @@ static func ability_name(a: String) -> String:
 	return name_of(ABILITY_NAMES[a]) if ABILITY_NAMES.has(a) else a
 
 
+const CREATURE_TYPE_NAMES := {
+	"aberration": {"ko": "기괴체", "en": "Aberrations"}, "beast": {"ko": "짐승", "en": "Beasts"}, "celestial": {"ko": "천상체", "en": "Celestials"},
+	"construct": {"ko": "구조체", "en": "Constructs"}, "dragon": {"ko": "용", "en": "Dragons"}, "elemental": {"ko": "정령", "en": "Elementals"},
+	"fey": {"ko": "요정", "en": "Fey"}, "fiend": {"ko": "악마", "en": "Fiends"}, "giant": {"ko": "거인", "en": "Giants"},
+	"humanoid": {"ko": "인간형", "en": "Humanoids"}, "monstrosity": {"ko": "괴물", "en": "Monstrosities"}, "ooze": {"ko": "점액", "en": "Oozes"},
+	"plant": {"ko": "식물", "en": "Plants"}, "undead": {"ko": "언데드", "en": "Undead"},
+}
+
+
+static func creature_type_name(t: String) -> String:
+	return name_of(CREATURE_TYPE_NAMES[t]) if CREATURE_TYPE_NAMES.has(t) else t
+
+
 ## 데이터의 {"ko", "en"} 이름. 한국어가 비어 있으면 영어.
 static func name_of(names: Dictionary) -> String:
 	var v: Variant = names.get(lang)
