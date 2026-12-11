@@ -130,6 +130,11 @@ static func _spend_supplies(world: Dictionary, need: int) -> void:
 			need -= int(f[0])
 
 
+## 파티 전멸(7단계): 활성 파티 전원이 죽거나 쓰러졌다 → 게임 오버(마지막 저장으로). 탐험 중 함정·낙하도(감사 D-17).
+static func party_wiped(party: Array) -> bool:
+	return not party.is_empty() and party.all(func(c: Node) -> bool: return not is_instance_valid(c) or c.dead or c.is_down())
+
+
 ## 긴 휴식: 캠프 불가 구역이 아니어야 한다(Tiny Hut이면 가능). 보급품 40이면 전부 회복,
 ## 모자라면 부분 휴식(HP·슬롯 최대치 절반까지, 짧은 휴식 충전 없음). 쉬는 동료(roster)도 긴 휴식은 받는다.
 ## opts: {"tiny_hut": bool, "partial": bool(보급품이 있어도 부분 휴식을 고름), "roster": [쉬는 동료]}

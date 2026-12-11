@@ -104,3 +104,16 @@ func test_merchant_gold_limits_selling_and_refills_on_long_rest() -> void:
 	assert_eq(Shop.merchant_gold(w, "camp_quartermaster"), base - got + p, "사면 상인 금화가 는다")
 	Shop.restock(w)
 	assert_eq(Shop.merchant_gold(w, "camp_quartermaster"), base, "긴 휴식에 다시 찬다")
+
+
+func test_party_wiped_outside_combat() -> void:
+	# 감사 D-17: 탐험 중 함정·낙하로 전원이 쓰러져도 게임 오버가 없었다
+	var Rest := load("res://scripts/rules/rest.gd")
+	var a := make_creature({"team": "party", "hp_max": 10})
+	var b := make_creature({"team": "party", "hp_max": 10})
+	assert_false(Rest.party_wiped([a, b]))
+	a.hp = 0
+	assert_false(Rest.party_wiped([a, b]), "한 명이라도 서 있으면 아님")
+	b.dead = true
+	assert_true(Rest.party_wiped([a, b]), "쓰러짐 + 죽음 = 전멸")
+	assert_false(Rest.party_wiped([]), "빈 파티(시작 화면)는 아님")

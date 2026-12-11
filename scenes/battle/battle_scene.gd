@@ -624,7 +624,7 @@ func _ready() -> void:
 			var ex: Dictionary = {} if selected.class_levels.has(cid) else Progression.new_class_extra(selected, cid)
 			Progression.level_up(world, selected, cid, ex)
 	if args.has("defeat_win"):
-		defeat_win.open(_can_load_here())  # 캡처용: --defeat_win 패배 화면
+		defeat_win.open(SaveGame.latest() != "")  # 캡처용: --defeat_win 패배 화면
 	if args.has("give"):
 		for it: String in str(args["give"]).split(","):
 			Interact.gain(world, it, 1, selected)  # 시험용: --give=아이템,아이템(획득 알림도 뜬다)
@@ -895,6 +895,8 @@ func _free_pos(c: Node) -> Variant:
 
 
 func _check_combat() -> void:
+	if exploring and not world["turns"].in_combat and Rest.party_wiped(party) and not defeat_win.visible:
+		defeat_win.open(SaveGame.latest() != "")  # 탐험 중 전멸(함정·낙하) — 게임 오버(감사 D-17)
 	if exploring and world.has("pending_travel") and not world["turns"].in_combat:
 		var pt: Dictionary = world["pending_travel"]
 		world.erase("pending_travel")
@@ -1397,7 +1399,7 @@ func _advance() -> void:
 		if tm.result == "victory":
 			_autosave()
 		if tm.result != "victory" and not args.has("autoplay"):
-			defeat_win.open(_can_load_here())
+			defeat_win.open(SaveGame.latest() != "")
 			defeat_win.move_to_front()
 		if tm.result == "victory":
 			# 승리 배너는 마지막 적 연출(느린 화면) 뒤에 페이드로 떠서 2.2초 머문다(검토 P2-5)
@@ -2231,17 +2233,12 @@ func _autosave() -> void:
 
 
 ## 이 맵에서 한 빠른 저장이 있나(패배 화면 단추) — 2026-12-11부터 다른 맵 저장도 불러올 수 있다(세계를 새로 짓는다)
-func _can_load_here() -> bool:
-	return SaveGame.latest() != ""
-
-
 ## 패배 화면 [마지막 저장 불러오기]: 가장 최근 저장으로
 func _defeat_load() -> void:
-	if not _can_load_here():
-		return
-	defeat_win.visible = false
-	banner.visible = false
-	_load(SaveGame.latest())
+	if SaveGame.latest() != "":
+		defeat_win.visible = false
+		banner.visible = false
+		_load(SaveGame.latest())
 
 
 func _load(slot: String = "quick") -> void:

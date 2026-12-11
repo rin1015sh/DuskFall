@@ -1,11 +1,11 @@
 {
   "note_ko": "상한 1,200줄을 이미 넘은 파일의 허용 줄 수. 줄이면 --update로 낮춘다(올리지 않는다).",
   "files": {
-    "scenes/battle/battle_scene.gd": 3521,
+    "scenes/battle/battle_scene.gd": 3518,
     "scenes/battle/doll_rig.gd": 1232,
     "scenes/battle/map_view.gd": 2348,
-    "scripts/rules/actions.gd": 1323,
-    "scripts/rules/combat.gd": 1251,
+    "scripts/rules/actions.gd": 1317,
+    "scripts/rules/combat.gd": 1249,
     "scripts/rules/resolver.gd": 1739
   }
 }
