@@ -1510,6 +1510,7 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
+    "weapon_training": ["simple"],
     "armor_training": [
       "light"
     ]

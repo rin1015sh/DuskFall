@@ -164,3 +164,12 @@ func test_fighting_style_per_class() -> void:
 	assert_true(c.features.has("defense"), "팔라딘 방어")
 	var solo := _multi("fighter", [{"class": "fighter", "level": 1}, {"class": "paladin", "level": 2, "subclass": "devotion"}], {"fighting_style": "archery"})
 	assert_true(solo.features.has("archery"), "둘째 선택이 없어도 첫 선택은 그대로")
+
+
+func test_multiclass_weapon_training_bg3() -> void:
+	# 감사 P3: 멀티클래스 무기 숙련(BG3 표) — 몽크는 단순 + 숏소드
+	var c := _multi("wizard", [{"class": "wizard", "level": 1}, {"class": "monk", "level": 1}])
+	assert_true("shortsword" in c.weapon_proficiencies, "몽크 멀티클래스: 숏소드")
+	assert_false("martial" in c.weapon_proficiencies)
+	var b := _multi("wizard", [{"class": "wizard", "level": 1}, {"class": "barbarian", "level": 1}])
+	assert_true("martial" in b.weapon_proficiencies and "simple" in b.weapon_proficiencies)

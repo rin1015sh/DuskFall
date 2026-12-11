@@ -702,3 +702,9 @@ BG3 아이템은 단계별로 넣는다: A 야영 보급품 → B 단순 소모�
 [데이터] 의식 주문을 BG3 목록에 맞춤: Longstrider·Jump(도약 강화)·Feather Fall·Disguise Self·Detect Thoughts·Speak with Dead도 의식(탐험 중 슬롯 없이)
 
 - 이유: BG3 차이 감사 D5 — 의식 시전자 재주가 의식이 아닌 주문을 줬다(위키 Ritual)
+
+### 2026-12-11 · 관련 단계 6
+
+멀티클래스로 들어온 클래스의 무기 숙련은 BG3 표대로: 바바리안·파이터·팔라딘·레인저 단순 + 군용, 워락 단순, 몽크 단순 + 숏소드(갑옷·기능은 그대로)
+
+- 이유: 감사 P3 — SRD 'As a Multiclass Character' 일부만 넣어 단순 무기가 빠져 있었다. BG3 수치 우선(2026-11-24)

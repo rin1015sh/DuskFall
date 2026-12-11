@@ -1112,9 +1112,7 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": [
-      "martial"
-    ],
+    "weapon_training": ["simple", "martial"],
     "armor_training": [
       "shield"
     ]

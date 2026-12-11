@@ -1477,7 +1477,9 @@
     }
   },
   "source": "SRD 5.2.1",
-  "multiclass": {},
+  "multiclass": {
+    "weapon_training": ["simple", "shortsword"]
+  },
   "glyph": "hand",
   "summary": {
     "ko": "몸을 단련해 맨손으로 싸우는 수도자. 빠르고 기(氣)를 다룬다.",
