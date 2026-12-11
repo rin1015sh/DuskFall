@@ -712,20 +712,18 @@ func _page_feat() -> void:
 	var cid := str(picks["class"])
 	if not _feat_cache.has(cid):
 		_feat_cache[cid] = Progression.feat_choices(c, cid)
-	_text(T("능력치 +2 또는 재주 하나를 고른다.", "Choose +2 to an ability score, or a feat."), 12, S.TEXT_DIM)
-	var abil: Array = []
-	var feats: Array = []
-	for fc: Dictionary in _feat_cache[cid]:
-		(feats if (fc["pick"] as Dictionary).has("feat") else abil).append(fc)
+	_text(T("능력치 +2 하나, 또는 두 능력치에 +1씩(다른 능력치를 누르면 나눠짐), 또는 재주 하나를 고른다.",
+		"+2 to one ability, or +1 to two (tap another to split), or a feat."), 12, S.TEXT_DIM)
+	var feats: Array = (_feat_cache[cid] as Array).filter(func(fc: Dictionary) -> bool: return (fc["pick"] as Dictionary).has("feat"))
 	_sub(T("능력치 향상", "Ability Improvement"))
 	var g := _grid(6)
-	for fc: Dictionary in abil:
-		var a := str((fc["pick"] as Dictionary).keys()[0])
-		var on: bool = picks["asi_pick"] == fc["pick"]
-		var pk: Dictionary = fc["pick"]
-		g.add_child(_card(null, "%s\n%d → %d" % [CC._tn(CC.ABIL[a]), int(c.abilities[a]), mini(int(c.abilities[a]) + 2, 20)], on, func() -> void:
-			picks["asi_pick"] = pk
-			_refresh(), 54.0))
+	var cur: Dictionary = picks["asi_pick"]
+	for a: String in ABILS:
+		var add := 0 if cur.has("feat") else int(cur.get(a, 0))
+		var txt := "%s\n%d → %d" % [CC._tn(CC.ABIL[a]), int(c.abilities[a]), int(c.abilities[a]) + add] if add > 0 else "%s\n%d" % [CC._tn(CC.ABIL[a]), int(c.abilities[a])]
+		g.add_child(_card(null, txt, add > 0, func() -> void:
+			picks["asi_pick"] = Plan.asi_tap(picks["asi_pick"], a, c.abilities)
+			_refresh(), 54.0, "+%d" % add if add > 0 else ""))
 	_sub(T("재주", "Feats"))
 	var g2 := _grid(4)
 	for fc: Dictionary in feats:

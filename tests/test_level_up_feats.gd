@@ -55,3 +55,25 @@ func test_ritual_caster_offers_only_rituals() -> void:
 	# 감사 D5: 의식 시전자 재주가 의식이 아닌 주문(Longstrider·Jump·Disguise Self·Speak with Dead)을 줬다 — BG3 의식 목록대로
 	for sid: String in RulesDB.get_entry("feat", "ritual_caster")["choose"]["from"]:
 		assert_true(bool(RulesDB.get_entry("spell", sid).get("cast", {}).get("ritual", false)), sid + "은(는) 의식")
+
+
+## 감사 P2: 능력치 향상 +1·+1(BG3) — 누르기는 늘 합 2를 지키고, 명세가 받아들인다.
+func test_asi_split_one_one() -> void:
+	const Plan := preload("res://scripts/rules/level_up_plan.gd")
+	var ab := {"str": 15, "dex": 14, "con": 13, "int": 10, "wis": 12, "cha": 19}
+	var p: Dictionary = Plan.asi_tap({}, "str", ab)
+	assert_eq(p, {"str": 2})
+	p = Plan.asi_tap(p, "dex", ab)
+	assert_eq(p, {"str": 1, "dex": 1}, "다른 능력치 → 나눔")
+	p = Plan.asi_tap(p, "con", ab)
+	assert_eq(p, {"dex": 1, "con": 1}, "먼저 고른 것을 뺀다")
+	p = Plan.asi_tap(p, "con", ab)
+	assert_eq(p, {"con": 2}, "다시 누르면 +2")
+	assert_eq(Plan.asi_tap({"feat": "alert"}, "cha", ab), {"cha": 1}, "19면 +1까지")
+	assert_eq(Plan.asi_tap({"str": 2}, "cha", {"cha": 20}), {"str": 2}, "20이면 그대로")
+	var r := Builder.build(Builder.default_spec("fighter", 3))
+	var c: Node = own(r["creature"])
+	var s0: int = c.abilities["wis"]
+	var c0: int = c.abilities["cha"]
+	assert_true(Progression.level_up({"xp": 999999}, c, "fighter", {"asi_pick": {"wis": 1, "cha": 1}}))
+	assert_eq([c.abilities["wis"], c.abilities["cha"]], [s0 + 1, c0 + 1], "두 능력치에 +1씩")
