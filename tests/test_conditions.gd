@@ -115,3 +115,22 @@ func test_condition_signals() -> void:
 	EventBus.on_condition_applied.disconnect(on_apply)
 	EventBus.on_condition_removed.disconnect(on_remove)
 	assert_eq(seen, ["+prone", "-prone"])
+
+
+func test_also_applies_ends_with_parent() -> void:
+	# 감사 D-7: 최면이 끝나면 딸려 온 매혹도 끝난다. 원래 걸려 있던 매혹·기절 뒤 넘어짐은 남는다.
+	var c := make_creature()
+	c.apply_condition("hypnotized", 2)
+	assert_true(c.has_condition("charmed"), "최면은 매혹을 함께 건다")
+	c.tick_conditions()
+	c.tick_conditions()
+	assert_false(c.has_condition("hypnotized"))
+	assert_false(c.has_condition("charmed"), "최면이 끝나면 매혹도 끝난다")
+	c.apply_condition("charmed", 5)
+	c.apply_condition("hypnotized", 1)
+	c.remove_condition("hypnotized")
+	assert_true(c.has_condition("charmed"), "따로 걸린 매혹은 남는다")
+	var d := make_creature()
+	d.apply_condition("unconscious")
+	d.remove_condition("unconscious")
+	assert_true(d.has_condition("prone"), "깨어나도 누워 있다(also_applies_stays)")

@@ -429,8 +429,11 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 			old["params"] = params
 	else:
 		conditions.append({"id": id, "turns_left": turns, "source": source, "params": params})
+	# 딸린 상태는 이 상태와 함께 끝난다(감사 D-7 — 최면이 끝나도 매혹이 남던 것). also_applies_stays는 남는다(기절 → 넘어짐: 깨어도 누워 있다)
 	for extra: String in def.get("also_applies", []):
-		apply_condition(extra, -1, source)
+		var had := has_condition(extra)
+		if apply_condition(extra, -1, source) and not had and not extra in def.get("also_applies_stays", []):
+			condition_instance(extra)["parent"] = id
 	EventBus.on_condition_applied.emit(self, id)
 	if is_incapacitated() and not concentration.is_empty():
 		break_concentration("무력화")
@@ -451,7 +454,7 @@ func remove_condition(id: String) -> bool:
 			conditions.remove_at(i)
 			EventBus.on_condition_removed.emit(self, id)
 			for inst in conditions.duplicate():
-				if str(RulesDB.get_entry("condition", inst["id"]).get("ends_with", "")) == id:
+				if str(inst.get("parent", "")) == id or str(RulesDB.get_entry("condition", inst["id"]).get("ends_with", "")) == id:
 					remove_condition(inst["id"])  # 상태 ends_with: 그 상태가 끝나면 함께 끝난다(분노 변형 — 곰의 심장·야생 마법 효과)
 			return true
 	return false

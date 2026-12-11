@@ -660,6 +660,10 @@
         "ends_with": {
           "type": "string",
           "$comment": "이 상태가 끝나면 함께 끝난다(분노 변형)"
+        },
+        "also_applies_stays": {
+          "$ref": "#/$defs/id_list",
+          "$comment": "also_applies 중 이 상태가 끝나도 남는 것(기본은 함께 끝남)"
         }
       }
     }

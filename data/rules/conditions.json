@@ -341,6 +341,9 @@
       "also_applies": [
         "prone"
       ],
+      "also_applies_stays": [
+        "prone"
+      ],
       "modifiers": [
         {
           "type": "advantage",
