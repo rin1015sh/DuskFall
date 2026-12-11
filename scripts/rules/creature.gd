@@ -423,6 +423,12 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 		remove_condition(r)
 	var old := condition_instance(id)
 	if not old.is_empty():
+		# 같은 상태를 건 주문 인스턴스를 모두 기억한다 — 하나가 끝나도 다른 시전자가 붙잡고 있으면 남는다(감사 P2)
+		var holders: Array = old.get("holders", [])
+		for iid: Variant in [old.get("params", {}).get("instance"), params.get("instance")]:
+			if iid != null and not iid in holders:
+				holders.append(iid)
+		old["holders"] = holders
 		if _longer(turns, old["turns_left"]):
 			old["turns_left"] = turns
 			old["source"] = source

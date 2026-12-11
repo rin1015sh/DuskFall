@@ -153,3 +153,19 @@ func test_charmed_cannot_target_charmer_with_harmful_spell() -> void:
 	wiz.apply_condition("charmed", 3, charmer)
 	assert_true(SC.can_cast(w, wiz, "fire_bolt", Vector2i(3, 0)) != "", "매혹한 자에게 화염탄 불가")
 	assert_eq(SC.can_cast(w, wiz, "fire_bolt", Vector2i(3, 1)), "", "다른 적에게는 된다")
+
+
+func test_same_condition_two_casters_survives_first_ending() -> void:
+	# 감사 P2: 두 시전자가 같은 상태를 걸면 첫 시전자 주문이 끝날 때 두 번째 것까지 풀렸다
+	var SC := load("res://scripts/rules/spellcasting.gd")
+	var w := make_world(["..."])
+	var t := make_creature()
+	w["grid"].place(t, Vector2i(1, 0))
+	SC.instances[9001] = {"world": w, "targets": [t], "reverts": [], "spell": "hold_person", "concentration": true}
+	SC.instances[9002] = {"world": w, "targets": [t], "reverts": [], "spell": "hold_person", "concentration": true}
+	t.apply_condition("frightened", -1, null, {"instance": 9001})
+	t.apply_condition("frightened", -1, null, {"instance": 9002})
+	SC.end_instance(9001)
+	assert_true(t.has_condition("frightened"), "두 번째 시전자가 붙잡고 있다")
+	SC.end_instance(9002)
+	assert_false(t.has_condition("frightened"), "둘 다 끝나면 풀린다")

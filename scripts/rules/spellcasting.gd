@@ -1014,8 +1014,14 @@ static func end_instance(id: int) -> void:
 		if not is_instance_valid(t):
 			continue
 		for c in t.conditions.duplicate():
+			var rest: Array = c.get("holders", []).filter(func(x: Variant) -> bool: return x != id and instances.has(int(x)))
 			if c.get("params", {}).get("instance") == id:
-				t.remove_condition(c["id"])
+				if rest.is_empty():
+					t.remove_condition(c["id"])
+				else:
+					c["params"] = (c["params"] as Dictionary).merged({"instance": rest[0]}, true)  # 다른 시전자가 아직 붙잡고 있다
+			if c.has("holders"):
+				c["holders"] = rest
 		for m in t.extra_modifiers.duplicate():
 			if m.get("instance") == id:
 				t.extra_modifiers.erase(m)
