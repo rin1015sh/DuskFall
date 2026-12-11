@@ -196,3 +196,17 @@ func test_burning_damages_at_turn_start() -> void:
 	Dice.force([3])
 	Resolver.start_turn(c)
 	assert_eq(c.hp, 17, "연소: 턴 시작 1d4 화염")
+
+
+func test_concentration_protection_reads_held_spell() -> void:
+	# 감사 D-8: 집중 기록 키는 id — 끈질긴 사냥꾼·집중된 소환이 늘 무효였다
+	var c := make_creature({"hp_max": 200})
+	c.feature_data["relentless_hunter"] = {"protects_concentration": ["hunters_mark"]}
+	c.start_concentration("hunters_mark")
+	assert_true(Resolver.concentration_check(c, 60).get("auto", false), "사냥꾼의 표식 집중은 피해로 안 깨진다")
+	var w := make_creature({"hp_max": 200})
+	w.caps.append("focused_conjuration")
+	w.start_concentration("fog_cloud")
+	assert_true(Resolver.concentration_check(w, 60).get("auto", false), "소환학파 집중은 피해로 안 깨진다")
+	w.start_concentration("bless")
+	assert_false(Resolver.concentration_check(w, 60).get("auto", false), "다른 학파는 그대로 내성")

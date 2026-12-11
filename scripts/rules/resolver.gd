@@ -1470,7 +1470,7 @@ static func _save_setup(creature: Node, ability: String, dc: int, opts: Dictiona
 
 ## 집중 유지 내성: 건강, DC = max(10, 피해 절반 내림), 최대 30. 자연 20·1 적용(2단계 결정 1).
 static func concentration_check(creature: Node, damage: int, attacker: Variant = null) -> Dictionary:
-	var held := str(creature.concentration.get("spell", ""))
+	var held := str(creature.concentration.get("id", ""))
 	if held != "" and creature.has_cap("focused_conjuration") and str(RulesDB.get_entry("spell", held).get("school", "")) == "conjuration":
 		return {"success": true, "auto": true}  # 집중된 소환(소환학파 10레벨): 피해로 소환학파 집중이 깨지지 않는다
 	for f: Dictionary in creature.feature_data.values():
