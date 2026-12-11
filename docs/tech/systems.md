@@ -15,7 +15,7 @@
   준비 주문 교체·주문서 학습·의식은 scripts/rules/spell_prep.gd(클래스 `spellcasting.swap` — 준비형은 out_of_combat로 전투 밖 언제나, 아는 주문형은 레벨 업 때 1개, 준비 수 `prepared` = 표 또는 "level_plus_ability", 화면 scenes/ui/spellbook_window.gd — K).
   추천 빌드는 클래스 `default_build`, AI 주문은 주문 데이터로 분류(scripts/ai/spell_roles.gd), 주문 아이콘은 주문 `icon`.
 
-- 반응 '묻기'(2026-12-05): 엔진이 동기식이라 적 턴을 리허설(scripts/rules/rehearsal.gd — 상태 찍기·연출 끄기·되돌리기)로 미리 돌려 첫 질문을 찾고 팝업(scenes/ui/reaction_prompt.gd)으로 물은 뒤 같은 난수로 다시 돌린다(battle_scene._ai_turn, 시험 `--ask_answer=yes --ask=all`). 몬스터 역할은 데이터 ai.role(scripts/ai/tactics.gd role_score — 난이도 hard면 옛 ai.style도, `--difficulty=hard`).
+- 반응 '묻기'(2026-12-05): 엔진이 동기식이라 적 턴을 리허설(scripts/rules/rehearsal.gd — 상태 찍기·연출 끄기·되돌리기)로 미리 돌려 첫 질문을 찾고 팝업(scenes/ui/reaction_prompt.gd)으로 물은 뒤 같은 난수로 다시 돌린다(battle_scene._ai_turn, 시험 `--ask_answer=yes --ask=all`). 몬스터 역할은 데이터 ai.role(scripts/ai/tactics.gd role_score — 난이도 hard면 옛 ai.style도, `--difficulty=hard`) 붙어 있는 적이 있으면(tactics.pinned_by — 떠나면 기회 공격할 적, 이탈했으면 없음) 닿지 않는 목표마다 점수 +OA_WEIGHT(4)×수(지능 4 이하 절반) — 탱커를 두고 시전자에게 가다 기회 공격 맞던 것(감사 P1).
 - 세계 플래그·퀘스트(2026-12-05): 맵 flag_effects(mark·unlock)·퀘스트 일지 data/content/quests.json → scripts/rules/quests.gd(apply_flags는 대화 set_flag·맵 진입·불러오기 뒤), 일지 창 scenes/ui/journal_window.gd(J), 미니맵 금빛 표시.
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
 

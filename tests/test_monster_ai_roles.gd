@@ -109,6 +109,6 @@ func test_defender_protects_engaged_ally() -> void:
 	var ally := _spawn("goblin_warrior")
 	w["grid"].place(ally, Vector2i(5, 2))
 	var hob := _spawn("hobgoblin_warrior")
-	w["grid"].place(hob, Vector2i(1, 0))
+	w["grid"].place(hob, Vector2i(0, 0))  # 붙지 않게(붙어 있으면 기회 공격 위험이 더해진다 — test_tactics)
 	assert_eq(Tactics.pick_target(w, hob), threat, "방어: 아군에게 붙은 적")
 	assert_eq(Tactics.role_score(w, hob, near, "melee") < Tactics.role_score(w, hob, threat, "melee"), true, "기본 역할이면 가까운 적")

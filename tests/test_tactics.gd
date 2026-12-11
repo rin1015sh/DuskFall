@@ -102,3 +102,20 @@ func test_enemies_never_shove() -> void:
 	Tactics.pre_turn(w, e)
 	assert_eq(w["grid"].cell_of(p), Vector2i(1, 0), "적은 밀치기를 쓰지 않는다")
 	assert_eq(int(e.turn["bonus"]), 1)
+
+
+## 감사 P1: 붙어 있는 탱커를 두고 약한 시전자에게 가다가 기회 공격을 맞던 것 — 떠나면 맞을 위험을 점수에 넣는다.
+func test_pick_target_weighs_opportunity_attacks() -> void:
+	var w := make_world(["........"])
+	var tank := _pc("fighter")
+	var mage := _pc("wizard")
+	var e := _foe({"team": "enemy", "abilities": {"str": 12, "dex": 10, "int": 10}})
+	w["grid"].place(e, Vector2i(2, 0))
+	w["grid"].place(tank, Vector2i(3, 0))
+	w["grid"].place(mage, Vector2i(0, 0))
+	mage.hp = 3
+	tank.active_set = "melee"
+	assert_eq(Tactics.pinned_by(w, e), [tank], "옆 전사가 기회 공격을 한다")
+	assert_eq(Tactics.pick_target(w, e), tank, "옆 전사를 두고 떠나지 않는다")
+	e.turn["disengaged"] = true
+	assert_eq(Tactics.pick_target(w, e), mage, "이탈했으면 약한 시전자에게")

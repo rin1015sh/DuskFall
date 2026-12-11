@@ -20,6 +20,7 @@ static func pick_target(world: Dictionary, c: Node) -> Node:
 	var best_s := INF
 	var role := role_of(c, world)
 	var smart := intelligence_ok(c)
+	var pins := pinned_by(world, c)
 	for o: Node in grid.creatures():
 		if o.dead or o.is_down() or not c.is_hostile_to(o) or o.has_flag("ethereal"):
 			continue
@@ -28,10 +29,35 @@ static func pick_target(world: Dictionary, c: Node) -> Node:
 		var s: float = role_score(world, c, o, role, smart)
 		if not grid.can_see(c, o):
 			s += 3.0
+		if not pins.is_empty() and grid.distance_between(c, o) > Combat.reach_of(c):
+			s += (OA_WEIGHT if smart else OA_WEIGHT * 0.5) * pins.size()  # 떠나면 기회 공격(감사 P1 — BG3 AI는 위험을 본다)
 		if s < best_s:
 			best_s = s
 			best = o
 	return best
+
+
+## 기회 공격 위험 한 번의 목표 점수 무게(거리 1칸 ≈ 1). 붙어 있는 적을 두고 먼 약한 적에게 가려면 그만큼 더 매력적이어야 한다.
+const OA_WEIGHT := 4.0
+
+
+## 지금 자리를 떠나면 기회 공격을 할 적들(Combat._provokers와 같은 조건 — 이탈했으면 없음).
+static func pinned_by(world: Dictionary, c: Node) -> Array:
+	var grid: Node = world["grid"]
+	if c.turn.get("disengaged", false):
+		return []
+	var out: Array = []
+	for e: Node in grid.creatures():
+		if e == c or e.dead or not e.is_hostile_to(c) or not e.can_react() or e.has_meta("no_opportunity_until"):
+			continue
+		if e.has_meta("monster"):
+			if preload("res://scripts/rules/monster_factory.gd").melee_reach(e) <= 0:
+				continue
+		elif e.active_set != "melee" or Combat.is_ranged_weapon(Combat.weapon_data(e.weapon("main"))):
+			continue
+		if grid.distance_between(c, e) <= Combat.reach_of(e) and grid.can_see(e, c):
+			out.append(e)
+	return out
 
 
 # ---------- 몬스터 역할(2026-12-05 — BG3식 행동 차이, 데이터 ai.role, 없으면 melee) ----------
