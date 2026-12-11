@@ -106,7 +106,7 @@ func _handle_damage(e: Dictionary, queue: Array) -> void:
 		return
 	EventBus.on_tile_damage_type.emit(c, e["damage_type"])
 	if e["amount"] > 0 and not grid.object_at(c).is_empty():
-		_damage_object(c, e["damage_type"], e["amount"], e["depth"], queue)
+		_damage_object(c, e["damage_type"], e["amount"], e["depth"], queue, not e.get("object_only", false))
 	if not _handle_reaction_or_nothing(e, "damage:" + e["damage_type"], queue):
 		# 반응표에 없는 가연성 표면(덩굴·무성한 풀)은 화염에 타서 화염 표면이 된다
 		if grid.surface_id(c) != "" and e["damage_type"] == "fire" and RulesDB.get_entry("surface", grid.surface_id(c)).get("flammable", false):
@@ -232,18 +232,21 @@ func _material_flammable(c: Vector2i) -> bool:
 
 ## 물체 피해. 물체는 독·정신 피해 면역(SRD). 깨짐 재질은 피해를 받으면 부서진다.
 ## 부서지면 내용물이 표면이 된다(그 표면은 다음 깊이).
-func _damage_object(c: Vector2i, damage_type: String, amount: int, depth: int, queue: Array) -> void:
+## direct: 주문·공격이 직접 때림(표면이 물체를 태우는 것은 아님) — 쏟아진 내용물에도 같은 피해가 닿는다
+func _damage_object(c: Vector2i, damage_type: String, amount: int, depth: int, queue: Array, direct: bool = false) -> void:
 	var obj: Dictionary = grid.objects[c]
 	if damage_type in ["poison", "psychic"]:
 		return
 	var fragile: bool = RulesDB.get_entry("material", obj.get("material", "")).get("fragile", false)
 	obj["hp"] = int(obj.get("hp", 1)) - amount
 	if fragile or obj["hp"] <= 0:
-		break_object(c, depth, queue)
+		break_object(c, depth, queue, damage_type if direct else "")
 
 
 ## 물체를 부순다. 내용물 {"surface", "radius"}가 원형 마스크로 퍼진다.
-func break_object(c: Vector2i, depth: int = 1, queue: Variant = null) -> void:
+## cause: 부순 피해 종류 — 쏟아진 표면과 반응하면(화염 + 기름) 쏟아진 칸에 바로 그 피해가 닿는다(감사 D-13: 기름통이 불에 안 붙던 것).
+## 쏟아짐은 대기열 맨 앞에 넣는다(남은 범위 피해보다 먼저).
+func break_object(c: Vector2i, depth: int = 1, queue: Variant = null, cause: String = "") -> void:
 	var obj: Dictionary = grid.object_at(c)
 	if obj.is_empty():
 		return
@@ -257,12 +260,17 @@ func break_object(c: Vector2i, depth: int = 1, queue: Variant = null) -> void:
 	if contents.is_empty():
 		return
 	var events: Array[Dictionary] = []
-	for cell in Area.circle(grid, c, int(contents.get("radius", 0))):
+	var cells: Array = Area.circle(grid, c, int(contents.get("radius", 0)))
+	for cell in cells:
 		events.append({"kind": "surface", "cell": cell, "id": contents["surface"], "opts": {}, "depth": depth + 1})
+	if cause != "" and _reactions.has("damage:%s|surface:%s" % [cause, contents["surface"]]):
+		for cell in cells:
+			events.append({"kind": "damage", "cell": cell, "damage_type": cause, "amount": 0, "depth": depth + 2})
 	if queue == null:
 		_run(events)
 	else:
-		queue.append_array(events)
+		for i in range(events.size() - 1, -1, -1):
+			queue.push_front(events[i])
 
 
 # ======================================================================

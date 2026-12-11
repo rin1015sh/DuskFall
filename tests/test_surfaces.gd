@@ -346,3 +346,16 @@ func test_hidden_mover_checked_entering_cone_in_combat() -> void:
 	load("res://scripts/rules/combat.gd").move(w, r, Vector2i(5, 1))
 	assert_false(r.sneaking, "밝은 곳에서 적 원뿔에 들어가면 들킨다")
 	w["turns"].in_combat = false
+
+
+func test_fire_breaks_oil_barrel_and_ignites() -> void:
+	# 감사 D-13: 화염으로 기름통을 터뜨리면 쏟아진 기름에 불이 붙는다(전에는 기름만 쏟아짐)
+	var gs := _setup([".....", ".....", "....."])
+	var g: Node = gs[0]
+	var s: Node = gs[1]
+	g.place_object(Vector2i(2, 1), {"id": "oil_barrel", "material": "wood", "hp": 4, "ac": 15,
+		"contents": {"surface": "oil", "radius": 1}})
+	s.tile_damage(Area.circle(g, Vector2i(2, 1), 1), "fire", 10)
+	assert_true(g.object_at(Vector2i(2, 1)).is_empty(), "통이 터진다")
+	assert_eq(g.surface_id(Vector2i(2, 1)), "fire", "통 자리 기름에 불이 붙는다")
+	assert_eq(g.surface_id(Vector2i(1, 1)), "fire", "쏟아진 기름에도")
