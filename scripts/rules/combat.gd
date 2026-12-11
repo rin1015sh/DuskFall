@@ -462,9 +462,9 @@ static func attack_object(world: Dictionary, attacker: Node, cell: Vector2i, opt
 		return _fail("물체가 없다")
 	var wid: String = opts.get("weapon", attacker.weapon("main"))
 	var atk := build_weapon_attack(attacker, wid, opts)
-	var reach: int = atk["range_tiles"][1] if atk["kind"] == "ranged" else reach_of(attacker)
-	if grid.distance(grid.cell_of(attacker), cell) > reach:
-		return _fail("닿지 않는다")
+	var reach: int = grid.effective_range(attacker, cell, atk["range_tiles"][1]) if atk["kind"] == "ranged" else reach_of(attacker)
+	if grid.distance(grid.cell_of(attacker), cell) > reach or (atk["kind"] == "ranged" and not grid.has_line_of_sight(grid.cell_of(attacker), cell)):
+		return _fail("닿지 않거나 보이지 않는다")  # 원거리 물체 공격도 시야선·높이 사거리(감사 P2 — 벽 너머 기름통)
 	if int(attacker.turn.get("attacks_left", 0)) <= 0:
 		if not spend(attacker, "action"):
 			return _fail("행동이 없다")

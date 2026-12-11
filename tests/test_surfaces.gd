@@ -359,3 +359,16 @@ func test_fire_breaks_oil_barrel_and_ignites() -> void:
 	assert_true(g.object_at(Vector2i(2, 1)).is_empty(), "통이 터진다")
 	assert_eq(g.surface_id(Vector2i(2, 1)), "fire", "통 자리 기름에 불이 붙는다")
 	assert_eq(g.surface_id(Vector2i(1, 1)), "fire", "쏟아진 기름에도")
+
+
+func test_ranged_object_attack_needs_line_of_sight() -> void:
+	# 감사 P2: 벽 너머 기름통을 쏴서 부술 수 있었다
+	var w := make_world([".....", "..#..", "....."])
+	var a := make_creature({"team": "party"})
+	w["grid"].place(a, Vector2i(0, 1))
+	w["grid"].place_object(Vector2i(4, 1), {"id": "oil_barrel", "material": "wood", "hp": 4, "ac": 1})
+	a.reset_turn()
+	a.weapon_sets[a.active_set] = {"main": "shortbow", "off": ""}
+	var r: Dictionary = load("res://scripts/rules/combat.gd").attack_object(w, a, Vector2i(4, 1))
+	assert_false(r.get("ok", true), "벽 너머는 못 쏜다 %s" % str(r))
+	assert_false(w["grid"].object_at(Vector2i(4, 1)).is_empty(), "통이 그대로")

@@ -321,7 +321,7 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 		"enemy":
 			if t == null and key in ["attack", "ranged_attack"] and not grid.object_at(cell).is_empty():
 				var obj: Dictionary = grid.object_at(cell)
-				return {"valid": true, "lines": ["%s 공격(AC %d, HP %d)" % [obj.get("id", "물체"), int(obj.get("ac", 10)), int(obj.get("hp", 1))]], "object": true}
+				return {"valid": key != "ranged_attack" or grid.has_line_of_sight(grid.cell_of(c), cell), "object": true, "lines": ["%s 공격(AC %d, HP %d)" % [obj.get("id", "물체"), int(obj.get("ac", 10)), int(obj.get("hp", 1))]]}  # 벽 너머 물체는 못 쏜다
 			if t == null or t == c or t.dead:
 				return {"valid": false, "lines": ["대상을 골라야 한다"]}  # BG3: 아군·중립도 노릴 수 있다(미리보기에 경고)
 			var warn := friendly_fire_warning(c, t)
