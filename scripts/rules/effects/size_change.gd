@@ -3,6 +3,7 @@ extends "res://scripts/rules/effect_script.gd"
 
 const U := preload("res://scripts/rules/spell_util.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
+const Interact := preload("res://scripts/rules/interact.gd")
 
 
 func is_implemented() -> bool:
@@ -20,12 +21,15 @@ func apply(ctx: Dictionary) -> Dictionary:
 	var v := "advantage" if enlarge else "disadvantage"
 	for roll: String in ["saving_throw", "ability_check"]:
 		t.extra_modifiers.append({"effect": {"type": "advantage", "roll": roll, "side": "self", "value": v, "ability": ["str"]}, "instance": id, "source": "spell"})
+	t.extra_modifiers.append({"effect": {"type": "modify", "stat": "carry_mult", "value": 1.25 if enlarge else 0.75}, "instance": id, "source": "spell"})  # BG3 운반량 배율
 	var rider := {"when": "always", "expr_add": "+1d4" if enlarge else "-1d4", "instance": id}
 	t.attack_riders.append(rider)
 	U.on_end(ctx, func() -> void:
 		if is_instance_valid(t):
-			t.attack_riders.erase(rider))
+			t.attack_riders.erase(rider)
+			Interact.update_load(t))
 	U.set_until_end(ctx, t, "weight_kg", t.weight_kg * (2.0 if enlarge else 0.5))
+	Interact.update_load(t)
 	if not t in ctx["instance"]["targets"]:
 		ctx["instance"]["targets"].append(t)
 	return {"ok": true, "enlarge": enlarge}

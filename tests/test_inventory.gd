@@ -95,3 +95,22 @@ func test_encumbrance_bg3() -> void:
 	assert_eq(int(r["mode"]), -1, "건강 내성 불리")
 	Interact.send_to_stash(w, a, "rations", 146)
 	assert_false(a.has_condition("heavily_encumbered") or a.has_condition("encumbered"), "내려놓으면 풀린다")
+
+
+## 감사 P2: 운반량이 원래 근력만 읽었다 — 근력 영약·커짐/작아짐이 운반량을 바꾸고 짐 상태를 바로 고친다(BG3).
+func test_carry_capacity_follows_strength_and_size() -> void:
+	var w := _party(1)
+	var a: Node = w["party"][0]
+	a.abilities["str"] = 10
+	a.inventory = {}
+	Interact.give(w, "rations", 130, a)  # 117kg > 112(140의 80%)
+	assert_true(a.has_condition("encumbered"))
+	load("res://scripts/rules/consumables.gd").apply(a, RulesDB.get_entry("item", "elixir_of_hill_giant_strength"))
+	assert_eq(Interact.carry_capacity_kg(a), 40.0 + 10.0 * 21, "근력 21로")
+	assert_false(a.has_condition("encumbered"), "마시자마자 가벼워진다")
+	load("res://scripts/rules/consumables.gd").clear_group(a, str(RulesDB.get_entry("item", "elixir_of_hill_giant_strength").get("exclusive", "")))
+	assert_true(a.has_condition("encumbered"), "영약이 사라지면 다시")
+	a.extra_modifiers.append({"effect": {"type": "modify", "stat": "carry_mult", "value": 1.25}, "instance": -7})
+	assert_eq(Interact.carry_capacity_kg(a), 175.0, "커짐 ×1.25")
+	a.extra_modifiers.append({"effect": {"type": "modify", "stat": "carry_mult", "value": 0.75}, "instance": -7})
+	assert_eq(Interact.carry_capacity_kg(a), 175.0, "가장 큰 배율 하나")

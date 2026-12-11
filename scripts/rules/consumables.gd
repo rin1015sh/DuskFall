@@ -73,6 +73,7 @@ static func apply(who: Node, item: Dictionary) -> void:
 				if group != "":
 					m["group"] = group
 				who.extra_modifiers.append(m)
+	load("res://scripts/rules/interact.gd").update_load(who)  # 근력 영약이면 운반량이 바뀐다
 
 
 ## 같은 묶음(영약)의 수정치·상태를 지운다.
@@ -83,6 +84,7 @@ static func clear_group(who: Node, group: String) -> void:
 	for cond: Dictionary in who.conditions.duplicate():
 		if str(cond.get("params", {}).get("group", "")) == group:
 			who.remove_condition(str(cond["id"]))
+	load("res://scripts/rules/interact.gd").update_load(who)
 
 
 ## 능력치 하한(영약): extra_modifiers의 modify ability_min 중 가장 큰 값. 없으면 0.

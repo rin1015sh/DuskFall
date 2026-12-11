@@ -144,7 +144,13 @@ static func carry_capacity_kg(c: Node) -> float:
 		mult = maxf(mult, 2.0)  # 짐승의 면모: 곰 — 운반 두 배
 	if c.has_cap("carry_quarter_more"):
 		mult = maxf(mult, 1.25)  # 탐욕의 품(거인): 운반 +25%
-	return (40.0 + 10.0 * float(c.abilities.get("str", 10))) * mult
+	# BG3: 근력이 바뀌면 운반량도(영약 하한 — 감사 P2), 커짐 ×1.25·작아짐 ×0.75 등 modify carry_mult — 가장 큰 배율 하나
+	var mults: Array = [mult] if mult > 1.0 else []
+	for m: Dictionary in c.extra_modifiers:
+		if str(m["effect"].get("stat", "")) == "carry_mult":
+			mults.append(float(m["effect"].get("value", 1.0)))
+	var strength := maxi(int(c.abilities.get("str", 10)), load("res://scripts/rules/consumables.gd").ability_floor(c, "str"))
+	return (40.0 + 10.0 * float(strength)) * (mults.max() if not mults.is_empty() else 1.0)
 
 
 static func load_limit_kg(c: Node, cond: String) -> float:
