@@ -35,4 +35,4 @@
   화면: 저장 창 scenes/ui/save_window.gd(탐험 메뉴 '저장'·'불러오기' — 칸마다 저장·불러오기·파일로 내보내기·지우기, 파일에서 가져오기), 시작 화면 scenes/ui/title_screen.gd(이어하기·불러오기·새 게임).
   F5 빠른 저장·F8 빠른 불러오기, 맵 이동·승리 뒤 auto. 불러오기는 battle_scene._load_snap → _teardown_world(맵 이동과 같은 정리 — 빛 지도 판 번호도 되돌림) → rebuild → _setup_world.
   전투 중 저장 불가(save_no_combat), 패배 화면 '마지막 저장으로' = SaveGame.latest(). 캡처·시험 인자: `--load=<칸>`(시작하자마자), `--load_now=<칸> --load_wait=<초>`(맵을 연 뒤). tests/test_save_web.gd.
-- 상점(2026-12-11): scenes/ui/shop_window.gd(battle_scene에서 떼어 냄). 값은 Shop.entry(무기·갑옷·아이템 표 모두) — 무기·갑옷이 1gp로 팔리던 것 고침. 상인 금화·되사기·BG3 거래 배율은 아직.
+- 상점(2026-12-11): scenes/ui/shop_window.gd(battle_scene에서 떼어 냄). 값은 Shop.entry(무기·갑옷·아이템 표 모두) — 무기·갑옷이 1gp로 팔리던 것 고침. 상인 금화(shop data gold — Shop.merchant_gold, 긴 휴식 Shop.restock). 되사기·거래 배율은 아직.

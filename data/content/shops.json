@@ -1,6 +1,6 @@
 {
   "schema": "shop_v1",
-  "note_ko": "상점. 사는 값 = 아이템 price_gp × price_mult(기본 1), 파는 값 = price_gp × sell_rate. 보급품은 재고를 제한한다(9단계 악용 2).",
+  "note_ko": "상점. 사는 값 = 아이템 price_gp × price_mult(기본 1), 파는 값 = price_gp × sell_rate. 보급품은 재고를 제한한다(9단계 악용 2). gold = 상인 금화(긴 휴식마다 다시 참, 없으면 무한).",
   "shops": [
     {
       "id": "camp_quartermaster",
@@ -108,7 +108,8 @@
           "item": "spell_scroll_bless",
           "count": 1
         }
-      ]
+      ],
+      "gold": 500
     }
   ]
 }

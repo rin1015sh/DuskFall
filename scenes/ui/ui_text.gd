@@ -168,6 +168,7 @@ const TEXT := {
 	"partial": {"ko": "(부분 휴식)", "en": " (partial)"},
 	"swap": {"ko": "교체: %s ↔ %s", "en": "Swap: %s ↔ %s"},
 	"gold": {"ko": "골드", "en": "Gold"},
+	"shop_merchant_gold": {"ko": "상인 골드", "en": "Trader gold"},
 	"buy": {"ko": "사기", "en": "Buy"},
 	"sell": {"ko": "팔기", "en": "Sell"},
 	"tab_passives": {"ko": "상시 발동", "en": "Passives"},

@@ -6,6 +6,10 @@
 
 ## 2026-12-11
 
+### BG3 차이 D-5 — 상인 금화
+- 무엇: shops.json gold(보급관 500 — 값 확인 필요), Shop.merchant_gold·restock(긴 휴식), 팔 때 상인 금화가 모자라면 거절, 상점 창 머리에 상인 골드. world.shop_gold는 맵 이동·저장에 들고 감.
+- 확인: 테스트 869 통과(test_travel_shop 상인 금화). 남은 것: 되사기, 거래 배율(BG3 태도·설득 — 결정 기다림).
+
 ### BG3 차이 D-3 — 두루마리는 모르는 주문도 시전
 - 무엇: Actions.read_scroll이 Spellcasting.cast에 granted를 넘김(전에는 아는 주문만 — 전사·로그에게 두루마리 189종 대부분이 무용). 시험: test_items_origins 전사가 마법 화살 두루마리.
 

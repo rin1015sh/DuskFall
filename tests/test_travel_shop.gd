@@ -76,3 +76,31 @@ func test_camp_keeper_dialogue_revive_and_shop() -> void:
 	d.choose(0)
 	d.choose(1)
 	assert_eq(w["pending_ui"], {"shop": "camp_quartermaster"})
+
+
+func test_merchant_gold_limits_selling_and_refills_on_long_rest() -> void:
+	# BG3 상인 금화(감사 D-5): 팔면 상인 금화가 줄고, 모자라면 못 판다. 사면 늘고, 긴 휴식에 처음 값으로.
+	var b := WorldBuilder.build("fallen_watch")
+	_own_all(b)
+	var w: Dictionary = b["world"]
+	var c: Node = b["party"][0]
+	var base := Shop.merchant_gold(w, "camp_quartermaster")
+	assert_true(base > 0, "보급관은 금화가 정해져 있다")
+	c.inventory["plate_armor"] = 20
+	var got := 0
+	var refused := false
+	for i in 20:
+		var r: Dictionary = Shop.sell(w, "camp_quartermaster", "plate_armor", c)
+		if not r["ok"]:
+			refused = true
+			assert_eq(int(c.inventory.get("plate_armor", 0)), 20 - i, "못 팔면 물건이 그대로")
+			break
+		got += int(r["price"])
+	assert_true(refused, "상인 금화가 떨어지면 못 판다")
+	assert_true(got <= base, "상인 금화보다 많이 받지 못한다")
+	assert_eq(Shop.merchant_gold(w, "camp_quartermaster"), base - got)
+	c.inventory["gold"] = 100
+	var p: int = Shop.buy(w, "camp_quartermaster", "potion_of_healing", c)["price"]
+	assert_eq(Shop.merchant_gold(w, "camp_quartermaster"), base - got + p, "사면 상인 금화가 는다")
+	Shop.restock(w)
+	assert_eq(Shop.merchant_gold(w, "camp_quartermaster"), base, "긴 휴식에 다시 찬다")

@@ -197,6 +197,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 					r["current"] = maxi(r["current"], int(r["max"]) / 2)
 	if full:
 		world["short_rests_left"] = SHORT_RESTS
+	load("res://scripts/rules/shop.gd").restock(world)  # 상인 금화가 다시 찬다(BG3)
 	# 능력 태그 long_rest_inspiration(인간 '기지'): 긴 휴식 때 공용 영감 +1(5단계)
 	for c: Node in party if full else []:
 		if not c.dead and c.has_cap("long_rest_inspiration"):

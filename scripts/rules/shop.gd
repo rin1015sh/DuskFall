@@ -1,6 +1,7 @@
 extends RefCounted
 ## 상점(data/content/shops.json). 사는 값 = price_gp × price_mult, 파는 값 = price_gp × sell_rate(내림, 최소 1).
 ## 재고는 world["shop_stock"][상점][아이템]에 남는다(보급품 사재기 제한 — 9단계 악용 2).
+## 상인 금화(BG3 — 2026-12-11): 데이터 gold가 있으면 world["shop_gold"][상점]. 사면 늘고, 팔면 줄고, 모자라면 못 판다. 긴 휴식에 처음 값으로(restock).
 
 const Interact := preload("res://scripts/rules/interact.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
@@ -15,6 +16,23 @@ static func entry(item: String) -> Dictionary:
 static func sellable(item: String) -> bool:
 	var e := entry(item)
 	return not e.is_empty() and str(e.get("category", "")) != "currency" and float(e.get("price_gp", 0)) > 0.0
+
+
+## 상인이 가진 금화. 데이터에 gold가 없으면 −1(무한 — 옛 상점).
+static func merchant_gold(world: Dictionary, shop_id: String) -> int:
+	var shop := RulesDB.get_entry("shop", shop_id)
+	if not shop.has("gold"):
+		return -1
+	if not world.has("shop_gold"):
+		world["shop_gold"] = {}
+	if not world["shop_gold"].has(shop_id):
+		world["shop_gold"][shop_id] = int(shop["gold"])
+	return int(world["shop_gold"][shop_id])
+
+
+## 긴 휴식: 상인 금화를 처음 값으로(BG3 상인은 쉬고 나면 금화가 다시 찬다). 재고는 그대로(보급품 사재기 제한).
+static func restock(world: Dictionary) -> void:
+	world.erase("shop_gold")
 
 
 static func stock(world: Dictionary, shop_id: String) -> Array:
@@ -57,15 +75,23 @@ static func buy(world: Dictionary, shop_id: String, item: String, c: Node = null
 	if not Interact.take(world, "gold", price, c):
 		return {"ok": false, "reason": "골드가 모자란다"}
 	world["shop_stock"][shop_id][item] = left - 1
+	if merchant_gold(world, shop_id) >= 0:
+		world["shop_gold"][shop_id] += price
 	Interact.gain(world, item, 1, c)
 	return {"ok": true, "price": price}
 
 
 static func sell(world: Dictionary, shop_id: String, item: String, c: Node = null) -> Dictionary:
 	c = c if c != null else Interact.receiver(world)
-	if not sellable(item) or not Interact.take(world, item, 1, c):
+	if not sellable(item) or Interact.count(world, item, c) <= 0:
 		return {"ok": false, "reason": "팔 물건이 없다"}
 	var price := sell_price(shop_id, item)
+	var has := merchant_gold(world, shop_id)
+	if has >= 0 and has < price:
+		return {"ok": false, "reason": "상인의 금화가 모자란다"}
+	Interact.take(world, item, 1, c)
+	if has >= 0:
+		world["shop_gold"][shop_id] = has - price
 	Interact.give(world, "gold", price, c)
 	stock(world, shop_id)
 	world["shop_stock"][shop_id][item] = int(world["shop_stock"][shop_id].get(item, 0)) + 1

@@ -52,6 +52,12 @@ func _fill() -> void:
 	gold.text = "   %s · %s %d" % [trader.label(), UiText.t("gold"), Interact.count(world, "gold", trader)]  # 거래하는 캐릭터의 금화
 	gold.add_theme_color_override("font_color", S.GOLD)
 	head.add_child(gold)
+	var mg := Shop.merchant_gold(world, shop_id)
+	if mg >= 0:
+		var ml := Label.new()
+		ml.text = "   %s %d" % [UiText.t("shop_merchant_gold"), mg]  # 상인 금화(BG3)
+		ml.add_theme_color_override("font_color", S.GOLD)
+		head.add_child(ml)
 	v.add_child(head)
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 20)

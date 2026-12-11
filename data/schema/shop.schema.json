@@ -62,6 +62,10 @@
               "SRD 5.2.1",
               "original"
             ]
+          },
+          "gold": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       }
