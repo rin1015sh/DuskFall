@@ -259,6 +259,8 @@ const TEXT := {
 	"short_melee_off": {"ko": "보조", "en": "Off"}, "short_ranged_main": {"ko": "원거리", "en": "Ranged"}, "short_ranged_off": {"ko": "보조", "en": "Off"},
 	"equip": {"ko": "장착", "en": "Equip"}, "unequip": {"ko": "벗기", "en": "Unequip"},
 	"give_to": {"ko": "%s에게 넘기기", "en": "Give to %s"}, "send_camp": {"ko": "캠프로 보내기", "en": "Send to Camp"},
+	"give_all_to": {"ko": "%s에게 전부 넘기기(%d)", "en": "Give all to %s (%d)"}, "send_camp_all": {"ko": "전부 캠프로(%d)", "en": "Send all to Camp (%d)"},
+	"drop_item": {"ko": "바닥에 버리기", "en": "Drop"}, "drop_all": {"ko": "전부 버리기(%d)", "en": "Drop all (%d)"},
 	"take_out": {"ko": "꺼내기", "en": "Take"}, "camp_stash": {"ko": "캠프 보관함", "en": "Camp Chest"},
 	"use_item": {"ko": "사용", "en": "Use"}, "empty_slot": {"ko": "비어 있음", "en": "Empty"},
 	"rarity_common": {"ko": "일반", "en": "Common"}, "rarity_uncommon": {"ko": "고급", "en": "Uncommon"}, "rarity_rare": {"ko": "희귀", "en": "Rare"},

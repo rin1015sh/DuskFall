@@ -8,6 +8,7 @@ signal changed
 signal select_requested(c: Node)
 signal spellbook_requested(c: Node)
 
+const EquipCompare := preload("res://scenes/ui/equip_compare.gd")
 const ItemCard := preload("res://scenes/ui/item_card.gd")
 const ItemEffectText := preload("res://scenes/ui/item_effect_text.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
@@ -578,7 +579,9 @@ func click_slot(src: ItemSlot, double: bool) -> void:
 		open_menu(src)
 		return
 	_card_src = src
-	card.show_item(src.item, int((src.member if src.member != null else creature).inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item))
+	var who: Node = src.member if src.member != null else creature
+	var extra: Array = EquipCompare.lines(world, who, src.item) if src.kind == "inv" else []  # 지금 낀 것과 비교(BG3)
+	card.show_item(src.item, int(who.inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item) + extra)
 	card.visible = true
 	_place_card(src)
 	var w: WeakRef = weakref(src)
@@ -631,11 +634,21 @@ func open_menu(src: ItemSlot) -> void:
 				_add_menu(UiText.t("use_item"), func() -> Dictionary:
 					return Actions.execute(world, c, key, world["grid"].cell_of(c)) if world.has("grid") else {"ok": false})
 				break
+		var all := int(c.inventory.get(src.item, 1))
+		var many := all > 1 and _stack_n(c, src.item) == 1  # 묶음: 하나·전부 둘 다(BG3 — 물약 20개를 20번 넘기지 않게)
 		for p: Node in Interact.party_members(world):
 			if p != c:
 				_add_menu(UiText.t("give_to") % p.label(), func() -> Dictionary:
 					return {"ok": Interact.transfer(world, c, p, src.item, _stack_n(c, src.item))})
+				if many:
+					_add_menu(UiText.t("give_all_to") % [p.label(), all], func() -> Dictionary: return {"ok": Interact.transfer(world, c, p, src.item, all)})
 		_add_menu(UiText.t("send_camp"), func() -> Dictionary: return {"ok": Interact.send_to_stash(world, c, src.item, _stack_n(c, src.item))})
+		if many:
+			_add_menu(UiText.t("send_camp_all") % all, func() -> Dictionary: return {"ok": Interact.send_to_stash(world, c, src.item, all)})
+		if world.has("grid") and world["grid"].creatures().has(c):
+			_add_menu(UiText.t("drop_item"), func() -> Dictionary: return {"ok": Interact.drop_on_ground(world, c, src.item, _stack_n(c, src.item))})
+			if many:
+				_add_menu(UiText.t("drop_all") % all, func() -> Dictionary: return {"ok": Interact.drop_on_ground(world, c, src.item, all)})
 	elif src.kind == "stash":
 		_add_menu(UiText.t("take_out"), func() -> Dictionary: return {"ok": Interact.take_from_stash(world, c, src.item)})
 	if _menu_actions.is_empty():

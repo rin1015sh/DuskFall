@@ -114,3 +114,17 @@ func test_carry_capacity_follows_strength_and_size() -> void:
 	assert_eq(Interact.carry_capacity_kg(a), 175.0, "커짐 ×1.25")
 	a.extra_modifiers.append({"effect": {"type": "modify", "stat": "carry_mult", "value": 0.75}, "instance": -7})
 	assert_eq(Interact.carry_capacity_kg(a), 175.0, "가장 큰 배율 하나")
+
+
+## 감사 P2: 버리기 메뉴가 없었다 — 발밑에 '떨어진 물건' 무더기(전리품 창으로 다시 줍는다).
+func test_drop_on_ground_makes_pile() -> void:
+	var w := _party(1)
+	var a: Node = w["party"][0]
+	a.inventory = {}
+	Interact.give(w, "rations", 5, a)
+	assert_true(Interact.drop_on_ground(w, a, "rations", 3))
+	assert_eq(int(a.inventory.get("rations", 0)), 2)
+	var pile: Dictionary = w["grid"].object_at(w["grid"].cell_of(a))
+	assert_true(pile.get("dropped", false), "떨어진 물건 무더기")
+	assert_eq(int(pile.get("loot", {}).get("rations", 0)), 3)
+	assert_false(Interact.drop_on_ground(w, a, "rations", 9), "가진 것보다 많이는 못 버린다")

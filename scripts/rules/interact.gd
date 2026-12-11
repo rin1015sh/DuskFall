@@ -112,6 +112,20 @@ static func send_to_stash(world: Dictionary, c: Node, item: String, n: int = 1) 
 	return true
 
 
+## 바닥에 버리기(BG3): 발밑에 '떨어진 물건' 무더기로(전리품 창으로 다시 줍는다 — Combat.drop_item).
+static func drop_on_ground(world: Dictionary, c: Node, item: String, n: int = 1) -> bool:
+	if not world.has("grid") or n <= 0 or not take(world, item, n, c):
+		return false
+	var grid: Node = world["grid"]
+	var at: Vector2i = load("res://scripts/rules/combat.gd").drop_item(grid, grid.cell_of(c), item)
+	if n > 1:
+		var pile: Dictionary = grid.object_at(at).duplicate(true)
+		pile["loot"][item] = int(pile["loot"].get(item, 0)) + n - 1
+		grid.place_object(at, pile)
+	update_load(c)
+	return true
+
+
 ## 보관함에서 꺼내기(캠프에서만).
 static func take_from_stash(world: Dictionary, c: Node, item: String, n: int = 1) -> bool:
 	if not world.get("at_camp", false) or stash_count(world, item) < n:
