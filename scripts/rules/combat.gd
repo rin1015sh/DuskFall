@@ -284,7 +284,8 @@ static func is_threatened(world: Dictionary, c: Node) -> bool:
 ## 공격 행동의 공격 한 번. 첫 공격이 행동을 쓰고, 추가 공격은 같은 행동의 남은 공격을 쓴다.
 ## opts: {"weapon": 무기 ID(기본 쥔 무기), "thrown", "two_handed", "cleave_target"}
 static func attack(world: Dictionary, attacker: Node, target: Node, opts: Dictionary = {}) -> Dictionary:
-	if int(attacker.turn.get("attacks_left", 0)) <= 0:
+	var fresh: bool = int(attacker.turn.get("attacks_left", 0)) <= 0
+	if fresh:
 		if not spend(attacker, "action"):
 			return _fail("행동이 없다")
 		var apa: int = attacker.attacks_per_action
@@ -293,12 +294,12 @@ static func attack(world: Dictionary, attacker: Node, target: Node, opts: Dictio
 		attacker.turn["attacks_left"] = apa + (1 if attacker.turn.get("dread_ambush", false) else 0)
 	if attacker.has_meta("beast_form") and not opts.has("weapon"):
 		return _beast_attack(world, attacker, target)
-	var wid: String = opts.get("weapon", attacker.weapon("main"))
-	if attacker.has_flag("disarmed"):
-		wid = "unarmed"  # 무기 놓침(무기 액션 무기 쳐내기): 맨손으로만
+	var wid: String = "unarmed" if attacker.has_flag("disarmed") else opts.get("weapon", attacker.weapon("main"))  # 무기 놓침(무기 쳐내기): 맨손으로만
 	var atk := build_weapon_attack(attacker, wid, opts)
 	var res := _do_attack(world, attacker, target, atk)
 	if not res.get("ok", true):
+		if fresh:
+			attacker.turn.merge({"action": int(attacker.turn["action"]) + 1, "attacks_left": 0}, true)  # 못 친 공격은 행동을 돌려준다(감사 P2)
 		return res
 	attacker.turn["attacks_left"] -= 1
 	attacker.turn["attacks_made"] = int(attacker.turn.get("attacks_made", 0)) + 1  # 무모한 공격: 첫 공격 전에만
@@ -494,6 +495,8 @@ static func offhand_attack(world: Dictionary, attacker: Node, target: Node) -> D
 		return _fail("보너스 행동이 없다")
 	var atk := build_weapon_attack(attacker, off, {"hand": "off"})
 	var res := _do_attack(world, attacker, target, atk)
+	if not res.get("ok", true):
+		attacker.turn["bonus"] = int(attacker.turn["bonus"]) + 1  # 못 친 공격은 보너스 행동을 돌려준다
 	attacker.turn["light_attack_done"] = false
 	return res
 
@@ -531,15 +534,12 @@ static func opportunity_attack(world: Dictionary, attacker: Node, target: Node) 
 
 
 static func _do_attack(world: Dictionary, attacker: Node, target: Node, atk: Dictionary, skip_range: bool = false) -> Dictionary:
-	if attacker.has_condition("raging") and attacker.is_hostile_to(target):
-		attacker.turn["rage_kept"] = true  # 분노 연장: 적을 공격했다
-	if attacker.is_hostile_to(target):
-		for m in attacker.extra_modifiers.duplicate():
-			if str(m.get("source", "")) == "tranquillity":
-				attacker.extra_modifiers.erase(m)
 	var ctx := attack_context(world, attacker, target, atk)
 	if ctx.has("invalid") and not skip_range:
 		return _fail(ctx["invalid"])
+	if attacker.is_hostile_to(target):
+		attacker.turn["rage_kept"] = attacker.turn.get("rage_kept", false) or attacker.has_condition("raging")  # 분노 연장: 적을 공격했다
+		attacker.extra_modifiers.assign(attacker.extra_modifiers.filter(func(m: Dictionary) -> bool: return str(m.get("source", "")) != "tranquillity"))  # 평온: 공격하면 끝
 	var res := Resolver.attack(attacker, target, atk, ctx)
 	res["ok"] = res["valid"]
 	if not res["valid"]:

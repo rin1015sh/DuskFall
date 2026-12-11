@@ -73,3 +73,17 @@ func test_throw_uses_extra_attack() -> void:
 	assert_true(int(f.turn["attacks_left"]) > 0, "추가 공격이 남았다")
 	assert_true(not Actions._throwable(w, f).is_empty(), "옆에 던질 돌")
 	assert_eq(Actions.unavailable(w, f, "throw"), "", "남은 공격으로 던지기")
+
+
+func test_failed_attack_refunds_cost() -> void:
+	# 감사 P2: 도달 밖 공격이 행동을 먼저 쓰고 실패했다
+	var w := make_world(["........"])
+	var a := make_creature({"team": "party"})
+	var e := make_creature({"team": "enemy"})
+	w["grid"].place(a, Vector2i(0, 0))
+	w["grid"].place(e, Vector2i(5, 0))
+	a.reset_turn()
+	var r: Dictionary = load("res://scripts/rules/combat.gd").attack(w, a, e)
+	assert_false(r.get("ok", true), "도달 밖")
+	assert_eq(int(a.turn["action"]), 1, "행동을 돌려준다")
+	assert_eq(int(a.turn.get("attacks_left", 0)), 0, "공격 행동이 시작되지 않았다")
