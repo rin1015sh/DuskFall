@@ -23,7 +23,8 @@ func _ready() -> void:
 
 
 ## 카드 내용을 채운다(count = 개수, effect_lines = 착용 효과 글 — 소지품 창 툴팁과 같은 줄)
-func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
+## who: 보는 캐릭터(숙련이 없으면 무기 액션을 흐리게 "숙련 필요" — 감사 P3). 없으면 그대로.
+func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node = null) -> void:
 	item = id
 	for ch in get_children():
 		ch.queue_free()
@@ -84,7 +85,10 @@ func show_item(id: String, count: int = 1, effect_lines: Array = []) -> void:
 			if base in wa.get("weapons", []) and not wa.has("group"):
 				was.append(UiText.name_of(wa.get("name", {"ko": wa["id"], "en": wa["id"]})))
 		if not was.is_empty():
-			right.add_child(TermText.make("⚔ " + " · ".join(was), 14, Color(0.88, 0.45, 0.35), 250))
+			var wcat := str(RulesDB.get_entry("weapon", base).get("category", "")).get_slice("_", 0)
+			var prof: bool = who == null or who.weapon_proficiencies.has(base) or who.weapon_proficiencies.has(wcat)
+			right.add_child(TermText.make("⚔ " + " · ".join(was) + ("" if prof else "  " + UiText.t("ic_needs_prof")), 14,
+				Color(0.88, 0.45, 0.35) if prof else S.TEXT_DIM, 250))
 	v.add_child(HSeparator.new())
 	# 아래 줄: 종류·속성·무게·값
 	var tags: Array = []

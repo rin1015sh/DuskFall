@@ -556,11 +556,12 @@ func _tooltip(item: String) -> String:
 	if k == "weapon":
 		var w := RulesDB.get_entry("weapon", base)
 		var bonus := int(e.get("bonus", 0))
-		lines.append(UiText.t("tip_weapon") % ["%s%s" % [w["damage"], "%+d" % bonus if bonus != 0 else ""], w["damage_type"]])
+		lines.append(UiText.t("tip_weapon") % ["%s%s" % [w["damage"], "%+d" % bonus if bonus != 0 else ""], UiText.damage_name(str(w["damage_type"]))])
 	elif k in ["armor", "shield"]:
 		lines.append(UiText.t("tip_armor") % (int(RulesDB.get_entry("armor", base)["ac_base"]) + int(e.get("bonus", 0))))
 	lines.append_array(_effect_lines(item).map(func(l: String) -> String: return ItemEffectText.Glossary.plain(l)))
-	lines.append(UiText.t("tip_weight") % [float(e.get("weight_kg", 0.0)), int(e.get("price_gp", 0))])
+	var gp := float(e.get("price_gp", 0))
+	lines.append(UiText.t("tip_weight") % [float(e.get("weight_kg", 0.0)), ("%d" % int(gp)) if gp == floorf(gp) else ("%.1f" % gp)])  # 0.5gp가 0으로 보이지 않게(감사 P3)
 	return "\n".join(lines)
 
 
@@ -581,7 +582,7 @@ func click_slot(src: ItemSlot, double: bool) -> void:
 	_card_src = src
 	var who: Node = src.member if src.member != null else creature
 	var extra: Array = EquipCompare.lines(world, who, src.item) if src.kind == "inv" else []  # 지금 낀 것과 비교(BG3)
-	card.show_item(src.item, int(who.inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item) + extra)
+	card.show_item(src.item, int(who.inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item) + extra, who)
 	card.visible = true
 	_place_card(src)
 	var w: WeakRef = weakref(src)

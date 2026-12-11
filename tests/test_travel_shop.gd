@@ -54,8 +54,13 @@ func test_shop_buy_sell_stock_limit() -> void:
 	assert_true(Shop.buy(w, "camp_quartermaster", "potion_of_healing")["ok"])
 	assert_eq(int(buyer.inventory["gold"]), 70, "사는 캐릭터의 금화")
 	assert_eq(int(buyer.inventory["potion_of_healing"]), 1)
+	var got: Array = []
+	var on_gain := func(_c: Object, item: String, n: int) -> void: got.append([item, n])
+	EventBus.on_item_gained.connect(on_gain)
 	assert_true(Shop.sell(w, "camp_quartermaster", "potion_of_healing")["ok"])
+	EventBus.on_item_gained.disconnect(on_gain)
 	assert_eq(int(buyer.inventory["gold"]), 95, "되팔기 절반")
+	assert_true(got.has(["gold", 25]), "판 금화 알림(감사 P3)")
 	for i in 4:
 		Shop.buy(w, "camp_quartermaster", "rations")
 	assert_false(Shop.buy(w, "camp_quartermaster", "rations")["ok"], "재고 제한")

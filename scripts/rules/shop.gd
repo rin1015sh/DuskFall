@@ -98,7 +98,7 @@ static func sell(world: Dictionary, shop_id: String, item: String, c: Node = nul
 	Interact.take(world, item, 1, c)
 	if has >= 0:
 		world["shop_gold"][shop_id] = has - price
-	Interact.give(world, "gold", price, c)
+	Interact.gain(world, "gold", price, c)  # 받은 금화 알림(감사 P3 — 화면 획득 알림)
 	stock(world, shop_id)
 	world["shop_stock"][shop_id][item] = int(world["shop_stock"][shop_id].get(item, 0)) + 1
 	return {"ok": true, "price": price}

@@ -269,7 +269,8 @@ const TEXT := {
 	"tip_min": {"ko": "%s %d", "en": "%s becomes %d"}, "tip_adv": {"ko": "%s 유리", "en": "Advantage on %s"},
 	"tip_cap": {"ko": "특수: %s", "en": "Special: %s"}, "tip_no_armor": {"ko": "(갑옷·방패 없을 때)", "en": "(no armour or shield)"},
 	"tip_weapon": {"ko": "피해 %s %s", "en": "Damage %s %s"}, "tip_armor": {"ko": "방어도 %d", "en": "AC %d"},
-	"tip_weight": {"ko": "%.2f kg · %d gp", "en": "%.2f kg · %d gp"},
+	"ic_needs_prof": {"ko": "(숙련 필요)", "en": "(requires proficiency)"},
+	"tip_weight": {"ko": "%.2f kg · %s gp", "en": "%.2f kg · %s gp"},
 }
 
 ## 엔진 사유(장비·소지품) → 영어
