@@ -21,7 +21,7 @@ static func leave(world: Dictionary) -> Dictionary:
 			carry[k] = world[k]
 	if not carry.has("map_states"):
 		carry["map_states"] = {}
-	carry["map_states"][world["map_id"]] = SaveGame.snapshot(world)
+	carry["map_states"][world["map_id"]] = SaveGame.snapshot(world, false)
 	return carry
 
 

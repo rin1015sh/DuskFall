@@ -28,3 +28,11 @@
   수정치 stat: saving_throw_flat(ability 있으면 그 능력만 — Creature.save_bonus)·spell_attack(Spellcasting.spell_attack_bonus)·crit_range·initiative·weapon_attack(_and_damage). 치명타 면역 cap no_crits_against → crit_threshold 21.
   술(음식 + effects drunk)은 자기만 마신다(feedable은 물약만). 특수 화살 scripts/rules/ammo.gd — 원거리 세트 주무기가 탄약 속성일 때, Combat.attack 앞뒤로 메타 arrow_hit(resolver._hit_riders가 추가 피해로 읽음),
   use.arrow{hit, slaying, area, splash}. 코팅 use.coat{condition, turns} → 보너스 행동, 상태 묶음 coating(하나만), 상태 정의 on_weapon_hit 훅 + save_dc. 투척병은 기존 use.throw(Combat.throw_gear). tests/test_consumables.gd.
+- 저장·불러오기 v2(2026-12-11): scripts/rules/save_game.gd. 칸 quick·auto·slot1~3 = `user://saves/<칸>.json`(웹은 IndexedDB — docs/WEB_EXPORT.md).
+  write = snapshot + meta(header: 시각·맵·리더·레벨) → `.tmp`에 쓰고 rename(쓰다 끊겨도 옛 저장이 남음). parse는 world·creatures 키와 판 1·2만 받는다.
+  snapshot(world, full)은 세계 키(WORLD_KEYS — Travel.CARRY 전부 + map_states·shop_stock·return_to·at_camp), 맵 밖 동료(cell null), 표면·구름, 광원(맵 광원 켬/끔·들고 다니는 횃불 — 주문 빛은 주문을 다시 걸 때)까지.
+  맵 이동의 map_states는 snapshot(world, false)(겹쳐 쌓이지 않게). rebuild(snap)은 저장된 spec으로 파티·동료를 만들고 WorldBuilder.build(map, skip)로 맵을 세운 뒤 restore — 다른 맵에서도 불러온다.
+  화면: 저장 창 scenes/ui/save_window.gd(탐험 메뉴 '저장'·'불러오기' — 칸마다 저장·불러오기·파일로 내보내기·지우기, 파일에서 가져오기), 시작 화면 scenes/ui/title_screen.gd(이어하기·불러오기·새 게임).
+  F5 빠른 저장·F8 빠른 불러오기, 맵 이동·승리 뒤 auto. 불러오기는 battle_scene._load_snap → _teardown_world(맵 이동과 같은 정리 — 빛 지도 판 번호도 되돌림) → rebuild → _setup_world.
+  전투 중 저장 불가(save_no_combat), 패배 화면 '마지막 저장으로' = SaveGame.latest(). 캡처·시험 인자: `--load=<칸>`(시작하자마자), `--load_now=<칸> --load_wait=<초>`(맵을 연 뒤). tests/test_save_web.gd.
+- 상점(2026-12-11): scenes/ui/shop_window.gd(battle_scene에서 떼어 냄). 값은 Shop.entry(무기·갑옷·아이템 표 모두) — 무기·갑옷이 1gp로 팔리던 것 고침. 상인 금화·되사기·BG3 거래 배율은 아직.

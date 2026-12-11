@@ -26,6 +26,15 @@
 - 처음 한 번: 저장소 Settings → Pages → Source를 **GitHub Actions**로.
 - 다른 브랜치는 빌드만 한다(Actions 실행의 `github-pages` 산출물을 받아 로컬에서 볼 수 있다).
 
+## 저장(브라우저 — 2026-12-11)
+
+- `user://`는 브라우저 IndexedDB(데이터베이스 `/userfs`)다. Godot가 파일을 닫을 때 동기화하므로 저장은 `.tmp`에 쓰고 닫은 뒤 이름을 바꾼다(save_game.write_snap).
+  같은 주소(https://rin1015sh.github.io/DuskFall/)에서만 보인다 — 주소·브라우저가 바뀌면 저장도 따로.
+- 사파리는 오래 안 연 사이트의 저장소를 지울 수 있다(ITP). 시작할 때 `navigator.storage.persist()`를 부르고(scenes/ui/web_io.gd),
+  저장 창의 **파일로 내보내기**(JSON 내려받기)·**파일에서 가져오기**로 기기 밖에 보관·다른 기기로 옮긴다. 아이패드 홈 화면에 추가한 앱도 저장소가 따로다.
+- 브라우저는 사용자의 누름 안에서만 파일 고르기를 연다: 가져오기 단추는 누를 때(press) 준비만 하고, 손을 뗄 때 DOM pointerup/click에서 `<input type=file>`을 연다(web_io._install).
+- 확인(크롬 — Playwright): F5 → IndexedDB에 quick.json, 새로 고침 → 시작 화면 '이어하기', 내보내기 파일 내려받기, 새 브라우저에서 가져오기 → 다른 맵에서 불러오기. 사파리 실기기 확인은 사용자.
+
 ## 아이패드에서 보기(로컬)
 
 PC와 아이패드를 같은 와이파이에 두고 PC에서:

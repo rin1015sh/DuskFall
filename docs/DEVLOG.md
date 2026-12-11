@@ -4,6 +4,17 @@
 > 지난 달 기록은 [archive/](archive/)로 옮긴다(달이 바뀌면 — 이 파일에는 최근 기록만, 2026-12-07 결정).
 > 규칙 결정은 [rules/changes/](rules/changes.md)(단계별), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-12-11
+
+### 저장·불러오기 v2 — 웹(GitHub Pages) 크롬·사파리
+- 무엇: save_game v2 — 세계 키 전부(map_states·상점 재고·돌아갈 자리·캠프), 맵 밖 동료, 표면·구름, 광원(횃불), 다른 맵에서 불러오기(rebuild: 저장된 명세로 파티를 만들고 맵을 세움), 원자 쓰기(.tmp → rename), 칸 5개(quick·auto·slot1~3)·머리 정보.
+  화면: 저장 창(save_window — 저장·불러오기·파일로 내보내기·지우기·파일에서 가져오기), 시작 화면(title_screen — 이어하기·불러오기·새 게임), F5/F8, 맵 이동·승리 뒤 자동 저장. 웹: web_io(persist·내려받기·누름 안에서 파일 고르기).
+  상점 창을 battle_scene에서 떼어 냄(shop_window) + 무기·갑옷 값(Shop.entry — 전엔 1gp).
+- 왜: 사용자 — GitHub Pages로 배포하니 브라우저에서 저장·불러오기가 매끄럽게. 감사(BG3 전수조사) D-1·D-2(저장 누락)·D-4 일부.
+- 고친 것: 다른 맵에서 불러오면 옛 맵 빛 지도가 남던 것(새 map_view 판 번호가 옛 것과 같아 다시 안 넣음 → teardown에서 되돌림), 불러오면 전사 횃불이 사라지던 것, 시작 화면에서 빈 세계 저장, _typed가 글자 값을 0으로 바꾸던 것.
+- 확인: 테스트 868 통과(test_save_web 8), 크롬 Playwright(IndexedDB 저장·새로 고침 이어하기·내보내기·새 브라우저에서 가져오기 → 동굴 전투 맵에서 fallen_watch 불러오기 캡처 깨끗), 파일 크기 실패 0.
+- 남은 것: 사파리·아이패드 실기기 확인(사용자), 상인 금화·되사기·거래 배율.
+
 ## 2026-12-08
 
 ### UI 틀 다시 — BG3 캐릭터 창식(각진 금테·덩굴·인장·도트 인형)

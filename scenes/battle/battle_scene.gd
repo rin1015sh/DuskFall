@@ -39,6 +39,10 @@ const Stealth := preload("res://scripts/rules/stealth.gd")
 const Rest := preload("res://scripts/rules/rest.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const SaveGame := preload("res://scripts/rules/save_game.gd")
+const SaveWindow := preload("res://scenes/ui/save_window.gd")
+const TitleScreen := preload("res://scenes/ui/title_screen.gd")
+const WebIO := preload("res://scenes/ui/web_io.gd")
+const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const TICK_SEC := 6.0
 ## 따라가는 카메라는 발보다 화면 40px(1단계) 위를 본다
 const FOLLOW_UP := Vector3(0, 1, 0)
@@ -141,6 +145,7 @@ var follow := true
 ## 로그: 전투 중에는 보이고, 탐험 중에는 L 키로 켤 때만(BG3처럼 화면을 비움)
 var fade: CanvasLayer  # 화면 전환 페이드 + 지역 이름(scenes/ui/screen_fade.gd)
 var defeat_win: Control  # 패배 화면(scenes/ui/defeat_screen.gd)
+var save_win: Control  # 저장·불러오기 창(scenes/ui/save_window.gd)
 var notify: Control  # 화면 알림(획득·경험치·레벨 업·일지·실패 이유 — scenes/ui/notify_feed.gd)
 var _gained: Array = []  # 이번 프레임에 얻은 아이템(소리 한 번)
 var _lvl_noted: Dictionary = {}  # 레벨 업 가능 알림을 낸 캐릭터 → 그때 레벨
@@ -507,21 +512,36 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_on_viewport_resized)
 	UiText.lang = args.get("lang", "ko")
 	Dice.set_seed(int(args.get("seed", "7")))
+	WebIO.request_persist()  # 웹: 브라우저가 저장소를 함부로 지우지 않게(사파리 ITP)
 	var map_id: String = args.get("map", "")
-	if map_id == "":
-		# 플레이테스트: 맵을 안 정했고 캡처·헤드리스가 아니면 맵 고르기 화면(새 맵에 갈 길이 없던 문제)
+	var snap: Dictionary = SaveGame.read(str(args["load"])) if args.has("load") else {}  # --load=<칸>: 저장으로 시작(시험·캡처)
+	if map_id == "" and snap.is_empty():
+		# 시작 화면(이어하기·불러오기·새 게임 맵 고르기) — 캡처·헤드리스면 건너뜀
 		if DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat"):
-			map_id = await _pick_map()
+			var layer := CanvasLayer.new()
+			layer.layer = 100
+			add_child(layer)
+			var ts: Control = TitleScreen.new()
+			ts.difficulty = str(args.get("difficulty", "normal"))
+			layer.add_child(ts)
+			var pick: Dictionary = await ts.chosen
+			layer.queue_free()
+			map_id = str(pick.get("map", ""))
+			snap = pick.get("snap", {})
+			if pick.has("difficulty"):
+				args["difficulty"] = pick["difficulty"]
 		else:
 			map_id = "fallen_watch"
-	# 새 게임: 캐릭터 생성 화면(BG3식) → 만든 캐릭터가 파티 리더 자리에. 캡처·헤드리스·--create=0이면 건너뜀
+	if not snap.is_empty():
+		map_id = str(snap["world"].get("map_id", "fallen_watch"))
+	# 새 게임: 캐릭터 생성 화면(BG3식) → 만든 캐릭터가 파티 리더 자리에. 캡처·헤드리스·--create=0·불러오기면 건너뜀
 	var leader: Dictionary = {}
-	if DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat") \
+	if snap.is_empty() and DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat") \
 			and str(args.get("create", "1")) != "0":
 		leader = await _create_character()
 	elif args.has("create_demo"):
 		leader = load("res://scenes/ui/character_creation.gd").demo_spec()  # 캡처: 예시 캐릭터를 리더로
-	var b := Roster.build(map_id, int(args.get("level", "1")), "goblin_warrior", leader)
+	var b := SaveGame.rebuild(snap) if not snap.is_empty() else Roster.build(map_id, int(args.get("level", "1")), "goblin_warrior", leader)
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.near = 1.0
@@ -670,61 +690,9 @@ func _ready() -> void:
 		_show_preview(Vector2i(int(pp[0]), int(pp[1])))
 	_apply_cam_arg()
 	_check_combat()
-
-
-## 시작 맵 고르기: 캠프를 뺀 모든 맵을 단추로 늘어놓고 고른 맵 id를 돌려준다.
-func _pick_map() -> String:
-	var layer := CanvasLayer.new()
-	layer.layer = 100
-	add_child(layer)
-	var bg := ColorRect.new()
-	bg.color = Color("0c0b0e")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(bg)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(center)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	center.add_child(box)
-	box.add_child(S.title("맵 고르기 / Choose Map", 24))
-	# 난이도(2026-12-05): 보통 / 어려움(적 역할 AI가 더 영리함 — 고블린이 후열을 노림)
-	var diff_row := HBoxContainer.new()
-	diff_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	diff_row.add_theme_constant_override("separation", 8)
-	box.add_child(diff_row)
-	var diff_btns: Array = []
-	for d: Array in [["normal", "보통 / Normal"], ["hard", "어려움 / Hard"]]:
-		var db := Button.new()
-		db.text = d[1]
-		db.toggle_mode = true
-		db.custom_minimum_size = Vector2(150, 40)
-		db.button_pressed = args.get("difficulty", "normal") == d[0]
-		var did: String = d[0]
-		db.pressed.connect(func() -> void:
-			args["difficulty"] = did
-			for o: Button in diff_btns:
-				o.button_pressed = o == db)
-		diff_row.add_child(db)
-		diff_btns.append(db)
-	var ids: Array = RulesDB.ids("map")
-	ids.sort()
-	var picked := [""]
-	for id: String in ids:
-		var e: Dictionary = RulesDB.get_entry("map", id)
-		if e.get("camp", false):
-			continue
-		var nm: Variant = e.get("name", {})
-		var label: String = "%s  (%s)" % [nm.get(UiText.lang, id) if nm is Dictionary else id, id]
-		var btn := Button.new()
-		btn.text = label
-		btn.custom_minimum_size = Vector2(420, 48)
-		btn.pressed.connect(func() -> void: picked[0] = id)
-		box.add_child(btn)
-	while picked[0] == "":
-		await get_tree().process_frame
-	layer.queue_free()
-	return picked[0]
+	if args.has("load_now"):
+		await get_tree().create_timer(float(args.get("load_wait", "0"))).timeout
+		_load(str(args["load_now"]))  # 시험·캡처: --load_now=<칸> 시작한 뒤 그 저장을 불러오기(다른 맵이면 세계를 새로 짓는다)
 
 
 ## 캐릭터 생성 화면을 띄우고 완료를 기다린다 → 명세(spec, 외형 포함)
@@ -798,20 +766,7 @@ func _travel(to: String, spawn: String) -> void:
 		await fade.cover(UiText.t("loading"))
 	_close_dialogue()
 	var carry := Travel.leave(world)
-	var grid: Node = world["grid"]
-	var keep: Array = party + world.get("roster", [])
-	for c: Node in keep:
-		if grid.creatures().has(c):
-			grid.remove(c)
-	for v in views.values():
-		v.queue_free()
-	views.clear()
-	for n: Node in [world["grid"], world["surfaces"], world["reactions"], world["turns"], explore, map_view, sorted] + foes + world.get("summons", []):
-		if is_instance_valid(n) and not n in keep:
-			n.queue_free()
-	var Sp: Variant = Spellcasting
-	for id: Variant in Sp.instances.keys():
-		Sp.end_instance(id)
+	_teardown_world(party + world.get("roster", []))
 	var b := Travel.enter(to, party, carry, spawn)
 	_setup_world(b, to)
 	exploring = true
@@ -822,8 +777,31 @@ func _travel(to: String, spawn: String) -> void:
 		var r := Rest.long_rest(world, party, {"tiny_hut": true})  # 캠프에 오면 긴 휴식(보급품이 모자라면 부분 휴식)
 		Dice.log_text(UiText.t("camp_rested") % (UiText.t("partial") if r.get("partial", false) else ""))
 	_refresh()
+	_autosave()  # BG3: 지역을 옮기면·긴 휴식하면 자동 저장
 	if _use_fade():
 		fade.reveal(_area_name(to))
+
+
+## 지금 세계를 내린다(맵 이동·불러오기 공용). keep: 살려 둘 생물(맵 이동의 파티) — 나머지 생물·맵 노드는 지운다.
+func _teardown_world(keep: Array) -> void:
+	var grid: Node = world["grid"]
+	for c: Node in keep:
+		if grid.creatures().has(c):
+			grid.remove(c)
+	for v in views.values():
+		v.queue_free()
+	views.clear()
+	var gone: Array = [world["grid"], world["surfaces"], world["reactions"], world["turns"], explore, map_view, sorted]
+	for n: Node in gone + foes + world.get("summons", []) + party + world.get("roster", []):
+		if is_instance_valid(n) and not n in keep:
+			n.queue_free()
+	for id: Variant in Spellcasting.instances.keys():
+		Spellcasting.end_instance(id)
+	# 새 map_view의 판 번호가 옛 것과 같을 수 있다 — 빛 지도·반사·잠깐 광원을 다시 넣게 한다
+	_light_ver = -1
+	_refl_ver = -1
+	if pixel != null:
+		pixel.set_dyn_lights([])
 
 
 func _go_camp() -> void:
@@ -1160,6 +1138,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_action("jump")  # BG3: Z 점프
 		elif key == KEY_V and not event.echo:
 			_on_action("shove")  # BG3: V 밀치기
+		elif key == KEY_F5 and not event.echo:
+			_save()  # BG3: F5 빠른 저장, F8 빠른 불러오기
+		elif key == KEY_F8 and not event.echo:
+			_load()
 		elif key == KEY_ESCAPE:
 			if not close_top_window():
 				_cancel_mode()
@@ -1412,6 +1394,8 @@ func _advance() -> void:
 		banner.add_theme_color_override("font_color", S.GOLD)
 		banner.text = UiText.t("victory") if tm.result == "victory" else UiText.t("defeat")
 		banner.visible = tm.result == "victory" or args.has("autoplay")
+		if tm.result == "victory":
+			_autosave()
 		if tm.result != "victory" and not args.has("autoplay"):
 			defeat_win.open(_can_load_here())
 			defeat_win.move_to_front()
@@ -2224,47 +2208,74 @@ func _rest(kind: String) -> void:
 	_refresh()
 
 
-func _save() -> void:
-	var err := SaveGame.write("quick", world)
-	Dice.log_text(UiText.t("saved") if err == OK else UiText.t("blocked") % str(err))
+func _save(slot: String = "quick") -> void:
+	if not SaveGame.can_save(world):
+		notify.error(UiText.t("save_no_combat"))
+		return
+	var err := SaveGame.write(slot, world)
 	if err == OK:
 		notify.push("save", UiText.t("saved"))
 	else:
 		notify.error(UiText.t("blocked") % str(err))
+	if save_win != null and save_win.visible:
+		save_win.open(true)
 	_refresh()
 
 
-## 이 맵에서 한 빠른 저장이 있나(다른 맵 저장은 이 화면에서 불러올 수 없다 — 맵 이동 불러오기는 아직)
+## 자동 저장(맵 이동·긴 휴식·전투 승리 뒤). 시험·캡처 실행에서는 쓰지 않는다(사용자 저장을 덮지 않게).
+func _autosave() -> void:
+	if args.has("shot") or args.has("autoplay") or DisplayServer.get_name() == "headless" or not SaveGame.can_save(world):
+		return
+	if SaveGame.write("auto", world) == OK:
+		notify.push("save", UiText.t("autosaved"))
+
+
+## 이 맵에서 한 빠른 저장이 있나(패배 화면 단추) — 2026-12-11부터 다른 맵 저장도 불러올 수 있다(세계를 새로 짓는다)
 func _can_load_here() -> bool:
-	var snap := SaveGame.read("quick")
-	return not snap.is_empty() and str(snap.get("world", {}).get("map_id", "")) == str(world.get("map_id", ""))
+	return SaveGame.latest() != ""
 
 
-## 패배 화면 [마지막 저장 불러오기]: 빠른 저장으로 되돌리고 탐험으로
+## 패배 화면 [마지막 저장 불러오기]: 가장 최근 저장으로
 func _defeat_load() -> void:
 	if not _can_load_here():
 		return
 	defeat_win.visible = false
 	banner.visible = false
-	_load()
-	world["turns"].result = ""
+	_load(SaveGame.latest())
+
+
+func _load(slot: String = "quick") -> void:
+	_load_snap(SaveGame.read(slot))
+
+
+## 저장으로 세계를 새로 짓는다(어느 맵 저장이든 — 다른 맵이면 그 맵으로 간다).
+func _load_snap(snap: Dictionary) -> void:
+	if snap.is_empty() or busy:
+		notify.error(UiText.t("save_bad_file") if snap.is_empty() else UiText.t("blocked") % "-")
+		return  # 적 턴 연출 중에는 불러오지 않는다(진행 중인 턴이 지운 세계를 만진다)
+	if save_win != null:
+		save_win.close()
+	_clear_preview()  # 전투 중 불러오기: 이전 세계의 미리보기·범위·고른 대상이 남지 않게
+	_picked.clear()
+	banner.visible = false
+	if _use_fade():
+		await fade.cover(UiText.t("loading"))
+	_close_dialogue()
+	while close_top_window():
+		pass
+	_teardown_world([])
+	var b := SaveGame.rebuild(snap)
+	var map_id := str(world.get("map_id", "")) if b.is_empty() else str(b["world"]["map_id"])
+	_setup_world(b, map_id)
 	exploring = true
 	mode = "move"
 	var alive := party.filter(func(p: Node) -> bool: return not p.dead)
-	if not alive.is_empty():
-		selected = alive[0]
-		explore.leader = selected
+	selected = alive[0] if not alive.is_empty() else party[0]
+	explore.leader = selected
 	_refresh()
-
-
-func _load() -> void:
-	var snap := SaveGame.read("quick")
-	if snap.is_empty() or not SaveGame.restore(world, snap):
-		Dice.log_text(UiText.t("blocked") % "-")
-	for v in views.values():
-		v.snap()
-	map_view.refresh()
-	_refresh()
+	notify.push("save", UiText.t("loaded"))
+	if _use_fade():
+		fade.reveal(_area_name(map_id))
 
 
 # ---------- 대화창 ----------
@@ -2357,11 +2368,6 @@ func _finish_choice(index: int, opts: Dictionary) -> void:
 	_refresh()
 
 
-# ---------- 상점 창 ----------
-
-var shop_panel: PanelContainer
-
-
 ## 조사 창(BG3 Examine): 판정 없이 능력치·저항·면역·상태 전부(Actions.examine_info)
 var examine_win: Control
 var tp_examine: Button
@@ -2397,69 +2403,18 @@ func _open_loot(cell: Vector2i, corpse: Node) -> void:
 		loot_win.open_object(self, cell)
 
 
+# ---------- 상점 창(scenes/ui/shop_window.gd) ----------
+
+var shop_panel: Control
+
+
 func _open_shop(shop_id: String) -> void:
 	if shop_panel == null:
-		shop_panel = PanelContainer.new()
-		shop_panel.add_theme_stylebox_override("panel", S.panel(18, S.BRONZE, S.BG_DEEP, 2))
-		shop_panel.anchor_left = 0.5
-		shop_panel.anchor_right = 0.5
-		shop_panel.anchor_top = 0.5
-		shop_panel.anchor_bottom = 0.5
-		shop_panel.offset_left = -330
-		shop_panel.offset_right = 330
-		shop_panel.offset_top = -220
-		shop_panel.offset_bottom = 200
+		shop_panel = ShopWindow.new()
+		shop_panel.notify_result.connect(_notify)
+		shop_panel.closed.connect(_refresh)
 		ui.get_child(0).add_child(shop_panel)
-	for ch in shop_panel.get_children():
-		ch.queue_free()
-	shop_panel.visible = true
-	var shop := RulesDB.get_entry("shop", shop_id)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	shop_panel.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_child(S.title(UiText.name_of(shop.get("name", {"ko": shop_id, "en": shop_id})), 20))
-	var gold := Label.new()
-	gold.text = "   %s · %s %d" % [selected.label(), UiText.t("gold"), Interact.count(world, "gold", selected)]  # 거래하는 캐릭터의 금화
-	gold.add_theme_color_override("font_color", S.GOLD)
-	head.add_child(gold)
-	v.add_child(head)
-	var cols := HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 20)
-	v.add_child(cols)
-	var buy := VBoxContainer.new()
-	buy.custom_minimum_size = Vector2(300, 0)
-	buy.add_child(S.title(UiText.t("buy"), 15))
-	for row: Dictionary in Shop.stock(world, shop_id):
-		var b := Button.new()
-		b.text = "%s ×%d — %dgp" % [UiText.name_of(RulesDB.get_entry("item", row["item"]).get("name", {})), int(row["count"]), int(row["price"])]
-		b.disabled = int(row["count"]) <= 0 or Interact.count(world, "gold", selected) < int(row["price"])
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.pressed.connect(func() -> void:
-			_notify(Shop.buy(world, shop_id, row["item"], selected))
-			_open_shop(shop_id))
-		buy.add_child(b)
-	cols.add_child(buy)
-	var sell := VBoxContainer.new()
-	sell.custom_minimum_size = Vector2(300, 0)
-	sell.add_child(S.title(UiText.t("sell"), 15))
-	for item: String in selected.inventory.keys():
-		if Interact.count(world, item, selected) <= 0 or RulesDB.get_entry("item", item).get("category", "currency") == "currency":
-			continue
-		var b := Button.new()
-		b.text = "%s ×%d — %dgp" % [UiText.name_of(RulesDB.get_entry("item", item).get("name", {})), Interact.count(world, item, selected), Shop.sell_price(shop_id, item)]
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.pressed.connect(func() -> void:
-			_notify(Shop.sell(world, shop_id, item, selected))
-			_open_shop(shop_id))
-		sell.add_child(b)
-	cols.add_child(sell)
-	var close := Button.new()
-	close.text = UiText.t("close")
-	close.pressed.connect(func() -> void:
-		shop_panel.visible = false
-		_refresh())
-	v.add_child(close)
+	shop_panel.open(world, shop_id, selected)
 
 
 # ---------- 판정 창(보이는 굴림 — 2단계, BG3 주사위 창 참고) ----------
@@ -2988,6 +2943,11 @@ func _build_ui() -> void:
 	defeat_win.load_pressed.connect(_defeat_load)
 	defeat_win.restart_pressed.connect(func() -> void: get_tree().reload_current_scene())
 	root.add_child(defeat_win)
+	save_win = SaveWindow.new()
+	save_win.save_to.connect(_save)
+	save_win.load_from.connect(_load)
+	save_win.load_snap.connect(_load_snap)
+	root.add_child(save_win)
 	fade = ScreenFade.new()
 	add_child(fade)
 	if _use_fade():
@@ -3375,6 +3335,8 @@ func close_top_window() -> bool:
 		examine_win.close()
 	elif loot_win != null and loot_win.visible:
 		loot_win.close()
+	elif save_win != null and save_win.visible:
+		save_win.close()
 	elif shop_panel != null and shop_panel.visible:
 		shop_panel.visible = false
 	elif journal != null and journal.visible:
@@ -3451,7 +3413,7 @@ func _on_explore_button(id: String) -> void:
 		"save":
 			_save()
 		"load":
-			_load()
+			save_win.open(SaveGame.can_save(world))
 
 
 ## 레벨 업 창(BG3식 — scenes/ui/level_up_window.gd: 직업·하위 직업·기능·재주·주문을 단계로 고르고 확정).
