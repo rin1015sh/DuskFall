@@ -325,3 +325,22 @@ func test_counterspell_auto_skips_cantrips() -> void:
 	assert_false(r.get("countered", false), "불꽃 화살은 두고 본다")
 	assert_eq(wiz.resource("spell_slot_3"), 2)
 	assert_true(wiz.can_react())
+
+
+## 감사 P1: 올려 쓰기를 고를 수 없었다 — 단축 막대 슬롯 레벨 고르기(meta slot_pick)가 그 주문 한 번에만 쓰인다.
+func test_slot_pick_upcasts_once() -> void:
+	var w := _world()
+	var wiz := _pc("wizard", 5)
+	var e := _pc("fighter", 5, {"team": "enemy"})
+	w["grid"].place(wiz, Vector2i(0, 0))
+	w["grid"].place(e, Vector2i(3, 0))
+	wiz.set_meta("slot_pick", {"spell": "magic_missile", "level": 3})
+	assert_eq(Spellcasting.with_pick(wiz, "shield", {}), {}, "다른 주문(반응 방패)에는 안 쓴다")
+	assert_eq(Spellcasting.with_pick(wiz, "magic_missile", {"granted": true}), {"granted": true}, "두루마리에는 안 쓴다")
+	var s1: int = wiz.resource("spell_slot_1")
+	var s3: int = wiz.resource("spell_slot_3")
+	var r := _cast(w, wiz, "magic_missile", Vector2i(3, 0))
+	assert_true(r.get("ok", false), str(r))
+	assert_eq(wiz.resource("spell_slot_3"), s3 - 1, "3레벨 슬롯을 썼다")
+	assert_eq(wiz.resource("spell_slot_1"), s1)
+	assert_false(wiz.has_meta("slot_pick"), "한 번 쓰면 풀린다")

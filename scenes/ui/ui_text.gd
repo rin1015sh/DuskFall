@@ -106,7 +106,7 @@ const TEXT := {
 	"ic_one_hand": {"ko": "한손", "en": "One-Handed"}, "ic_two_hand": {"ko": "양손", "en": "Two-Handed"}, "ic_range": {"ko": "사거리 %d칸", "en": "Range %d"},
 	"ic_stealth_dis": {"ko": "은신 불리", "en": "Stealth Disadvantage"}, "ic_str_req": {"ko": "근력 %d 필요", "en": "Requires STR %d"},
 	"ic_hint": {"ko": "한 번 더 누르면 장착·보내기 메뉴", "en": "Tap again for equip / send menu"},
-	"spell_slots_tip": {"ko": "주문 슬롯(남은 것 = 밝은 파랑)", "en": "Spell slots (lit = available)"},
+	"spell_slots_tip": {"ko": "주문 슬롯(남은 것 = 밝은 파랑) — 주문을 고른 뒤 더 높은 레벨을 누르면 올려 쓰기", "en": "Spell slots (lit = available) — pick a spell, then tap a higher level to upcast"},
 	"ex_hp": {"ko": "HP", "en": "HP"}, "ex_ac": {"ko": "방어도", "en": "AC"}, "ex_speed": {"ko": "속도(칸)", "en": "Speed"},
 	"ex_init": {"ko": "이니셔티브", "en": "Initiative"}, "ex_prof": {"ko": "숙련", "en": "Prof."}, "ex_save": {"ko": "내성", "en": "Save"},
 	"ex_resist": {"ko": "저항", "en": "Resistant"}, "ex_immune": {"ko": "피해 면역", "en": "Immune"}, "ex_vuln": {"ko": "취약", "en": "Vulnerable"},

@@ -74,6 +74,7 @@ func _ready() -> void:
 	slots_label = SpellSlotPips.new()
 	slots_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	slots_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	slots_label.level_pressed.connect(_pick_slot)
 	top.add_child(slots_label)
 	var frame := PanelContainer.new()
 	var fsb := S.panel(14, S.BRONZE, S.BG, 2)
@@ -517,6 +518,23 @@ func _icon_for(key: String, d: Dictionary, dim: bool) -> Control:
 
 
 ## 행동을 고르면 그 행동이 쓸 자원(행동·보너스·반응 표시와 쓸 주문 슬롯)이 깜박인다(검토 P2-8).
+## 올려 쓰기(BG3): 레벨 주문을 고른 채 슬롯 레벨을 누르면 그 레벨로 시전(Spellcasting.with_pick). 주문 레벨을 누르면 되돌림.
+func _pick_slot(lv: int) -> void:
+	if _creature == null or not selected_key.begins_with("spell:"):
+		return
+	var sid := selected_key.trim_prefix("spell:")
+	var base := int(RulesDB.get_entry("spell", sid).get("level", 0))
+	if base <= 0 or lv < base or (_creature.resource("spell_slot_%d" % lv) <= 0 and _creature.resource("pact_slot_%d" % lv) <= 0):
+		Sfx.play("ui_denied")
+		return
+	if lv == base:
+		_creature.remove_meta("slot_pick")
+	else:
+		_creature.set_meta("slot_pick", {"spell": sid, "level": lv})
+	Sfx.play("ui_click")
+	_draw_resources(_creature, _explore)
+
+
 func _set_blink(_c: Node, groups: Array, explore: bool) -> void:
 	var bi := -1
 	var bl := -1
@@ -524,6 +542,9 @@ func _set_blink(_c: Node, groups: Array, explore: bool) -> void:
 		var d := Actions.def_of(selected_key)
 		bi = ["action", "bonus", "reaction"].find(str(d.get("cost", "")))
 		var lv := int(d.get("spell", {}).get("level", 0))
+		var pick: Dictionary = _c.get_meta("slot_pick", {})
+		if lv > 0 and selected_key == "spell:" + str(pick.get("spell", "")):
+			lv = maxi(lv, int(pick.get("level", 0)))  # 올려 쓰기로 고른 레벨
 		if lv > 0:
 			for gr: Array in groups:  # 쓸 슬롯 = 남은 것 중 그 레벨 이상 가장 낮은 것
 				if int(gr[0]) >= lv and int(gr[1]) > 0:
@@ -568,8 +589,21 @@ class SpellSlotPips extends Control:
 	const FULL := Color(0.33, 0.55, 0.92)
 	const EDGE := Color(0.55, 0.74, 1.0)
 	const USED := Color(0.08, 0.1, 0.16)
+	signal level_pressed(lv: int)
 	var groups: Array = []  # [레벨, 남음, 최대]
 	var blink_level := -1
+
+	func _gui_input(e: InputEvent) -> void:
+		if not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+			return
+		var x := 0.0
+		for gr: Array in groups:
+			var w := NUM_W + int(gr[2]) * (BOX + GAP)
+			if e.position.x >= x and e.position.x < x + w + GROUP_GAP * 0.5:
+				level_pressed.emit(int(gr[0]))
+				accept_event()
+				return
+			x += w + GROUP_GAP
 
 	func set_blink(lv: int) -> void:
 		if lv != blink_level:

@@ -412,7 +412,21 @@ static func recast_instance(caster: Node, spell_id: String) -> Dictionary:
 	return {}
 
 
+## 올려 쓰기(BG3 — 단축 막대 위 슬롯 레벨을 누른다): 시전자 meta slot_pick {"spell", "level"}이 이 주문이고
+## 그 레벨이 주문 레벨보다 높고 슬롯이 남았으면 opts.slot으로. 반응·두루마리·무료 시전에는 쓰지 않는다.
+static func with_pick(caster: Node, spell_id: String, opts: Dictionary) -> Dictionary:
+	var pick: Dictionary = caster.get_meta("slot_pick", {})
+	var lv := int(pick.get("level", 0))
+	if str(pick.get("spell", "")) != spell_id or lv <= int(RulesDB.get_entry("spell", spell_id).get("level", 0)) \
+			or opts.has("slot") or opts.get("no_slot", false) or opts.get("free", false) or opts.get("granted", false):
+		return opts
+	if caster.resource("spell_slot_%d" % lv) <= 0 and caster.resource("pact_slot_%d" % lv) <= 0:
+		return opts
+	return opts.merged({"slot": lv})
+
+
 static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2i, opts: Dictionary = {}) -> String:
+	opts = with_pick(caster, spell_id, opts)
 	var spell := RulesDB.get_entry("spell", spell_id)
 	if not opts.get("fresh", false) and not recast_instance(caster, spell_id).is_empty():
 		var rc := str(spell["recast"].get("cost", "action")).replace("bonus_action", "bonus")
@@ -522,6 +536,7 @@ static func _slot(c: Node, level: int) -> String:
 
 ## 미리보기: 대상별 명중·실패 확률, 범위 칸, 칸 반응.
 static func preview(world: Dictionary, caster: Node, spell_id: String, aim: Vector2i, opts: Dictionary = {}) -> Dictionary:
+	opts = with_pick(caster, spell_id, opts)
 	var spell := RulesDB.get_entry("spell", spell_id)
 	var why := can_cast(world, caster, spell_id, aim, opts)
 	var out := {"valid": why == "", "reason": why, "cells": [] as Array[Vector2i], "targets": [], "reactions": []}
@@ -570,6 +585,9 @@ static func _area_damage_type(spell: Dictionary) -> String:
 
 ## opts: {"targets": [생물], "slot": 슬롯 레벨, "choice": 선택(피해 유형 등), "mode": ...}
 static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2i, opts: Dictionary = {}) -> Dictionary:
+	var picked := not opts.has("slot")
+	opts = with_pick(caster, spell_id, opts)
+	picked = picked and opts.has("slot")
 	# 시전하는 동안 그 주문 클래스의 능력으로 DC·공격·수정치를 계산한다(멀티클래스)
 	var had := caster.has_meta("casting_ability")
 	var prev: Variant = caster.get_meta("casting_ability", "")
@@ -577,6 +595,8 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 	caster.set_meta("casting_spell", spell_id)  # 섬뜩한 수확: 이 주문으로 쓰러뜨렸나
 	caster.set_meta("casting_slot", int(opts.get("slot", RulesDB.get_entry("spell", spell_id).get("level", 0))))
 	var r := _cast(world, caster, spell_id, aim, opts)
+	if picked and r.get("ok", false) and is_instance_valid(caster):
+		caster.remove_meta("slot_pick")  # 한 번 쓰면 다시 가장 낮은 슬롯(BG3)
 	if is_instance_valid(caster) and not opts.get("reaper", false):
 		load("res://scripts/rules/sorcery.gd").after_cast(world, caster, RulesDB.get_entry("spell", spell_id), r)  # 소서러 하위 클래스(BG3)
 	if is_instance_valid(caster):

@@ -112,3 +112,35 @@ func test_color_tables_single_source() -> void:
 	assert_eq(AI.FAM["illusion"], S.SCHOOL_COL["illusion"])
 	assert_eq(S.rarity_deep("common"), S.BRONZE_DARK)
 	assert_true(S.rarity_deep("rare").v < S.RARITY_COL["rare"].v, "짙은 등급 색은 더 어둡게")
+
+
+## 감사 P1 올려 쓰기: 슬롯 레벨을 누르면(SpellSlotPips.level_pressed) 고른 주문에 그 레벨이 걸리고 그 슬롯이 깜박인다.
+func test_hotbar_slot_pick() -> void:
+	var Builder := preload("res://scripts/rules/character_builder.gd")
+	var wiz: Node = own(Builder.build(Builder.default_spec("wizard", 5))["creature"])
+	wiz.reset_turn()
+	var w := make_world(["....."])
+	w["grid"].place(wiz, Vector2i(0, 0))
+	var hb: Control = own(load("res://scenes/ui/hotbar.gd").new())
+	tree.root.add_child(hb)
+	hb.selected_key = "spell:magic_missile"
+	hb.show_for(w, wiz, false)
+	var sp: Control = hb.slots_label
+	var got: Array = []
+	sp.level_pressed.connect(func(lv: int) -> void: got.append(lv))
+	var x := 0.0
+	for gr: Array in sp.groups:
+		if int(gr[0]) == 3:
+			break
+		x += sp.NUM_W + int(gr[2]) * (sp.BOX + sp.GAP) + sp.GROUP_GAP
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	ev.position = Vector2(x + 5, 10)
+	sp._gui_input(ev)
+	assert_eq(got[0] if got.size() > 0 else -1, 3, "누른 칸의 레벨")
+	assert_eq(wiz.get_meta("slot_pick", {}), {"spell": "magic_missile", "level": 3})
+	assert_eq(sp.blink_level, 3, "쓸 슬롯이 3레벨로 깜박인다")
+	hb._pick_slot(1)
+	assert_false(wiz.has_meta("slot_pick"), "주문 레벨을 누르면 되돌림")
+	tree.root.remove_child(hb)
