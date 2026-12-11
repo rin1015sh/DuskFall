@@ -117,3 +117,17 @@ func test_party_wiped_outside_combat() -> void:
 	b.dead = true
 	assert_true(Rest.party_wiped([a, b]), "쓰러짐 + 죽음 = 전멸")
 	assert_false(Rest.party_wiped([]), "빈 파티(시작 화면)는 아님")
+
+
+func test_sold_item_can_be_bought_back() -> void:
+	# 감사 E4: 원래 재고에 없던 물건을 팔면 상점 목록에 안 보여 되살 수 없었다
+	var buyer := make_creature({"team": "party"})
+	buyer.inventory = {"gold": 100, "longsword": 1}
+	var w := {"party": [buyer]}
+	assert_true(Shop.sell(w, "camp_quartermaster", "longsword")["ok"])
+	var rows: Array = Shop.stock(w, "camp_quartermaster").filter(func(r: Dictionary) -> bool: return r["item"] == "longsword")
+	assert_eq(rows.size(), 1, "판 장검이 목록에 보인다")
+	assert_eq(int(rows[0]["count"]), 1)
+	buyer.inventory["gold"] = 100
+	assert_true(Shop.buy(w, "camp_quartermaster", "longsword")["ok"], "되산다")
+	assert_eq(int(buyer.inventory.get("longsword", 0)), 1)

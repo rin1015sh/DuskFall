@@ -45,9 +45,15 @@ static func stock(world: Dictionary, shop_id: String) -> Array:
 			s[row["item"]] = int(row["count"])
 		world["shop_stock"][shop_id] = s
 	var out: Array = []
+	var listed := {}
 	for row: Dictionary in shop.get("stock", []):
 		var item: String = row["item"]
+		listed[item] = true
 		out.append({"item": item, "count": int(world["shop_stock"][shop_id].get(item, 0)), "price": buy_price(shop_id, item)})
+	# 플레이어가 판 물건(원래 재고에 없던 것)도 되살 수 있다(BG3 — 감사 E4)
+	for item: String in world["shop_stock"][shop_id]:
+		if not listed.has(item) and int(world["shop_stock"][shop_id][item]) > 0:
+			out.append({"item": item, "count": int(world["shop_stock"][shop_id][item]), "price": buy_price(shop_id, item), "sold_back": true})
 	return out
 
 
