@@ -247,6 +247,13 @@ static func trigger(world: Dictionary, t: Dictionary, by: Node = null, include_b
 			world["surfaces"].place_surface(cells, e["id"])
 
 
+## 던진 물건이 떨어진 칸(cells)의 장전된 함정을 터뜨린다(BG3 — 물건을 던져 함정을 미리 터뜨리기, B7). 던진 이는 범위 밖이면 무사.
+static func thrown_onto(world: Dictionary, cells: Array, by: Node = null) -> void:
+	for t: Dictionary in world.get("traps", []):
+		if t.get("state", "") == "armed" and Vector2i(int(t["cell"][0]), int(t["cell"][1])) in cells:
+			trigger(world, t, by)
+
+
 ## 함정 해제(보이는 굴림, 손재주): 함정 해체 도구가 필요. 성공하면 도구가 남고, 실패하면 도구 소모 + 함정 발동.
 ## 같은 함정은 새 도구로 다시 시도할 수 없다 — 재시도는 영감으로만(실패 직후, opts.inspiration).
 ## opts: {"assist": [주사위 식], "inspiration": bool}

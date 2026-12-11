@@ -5,7 +5,7 @@
     "scenes/battle/doll_rig.gd": 1232,
     "scenes/battle/map_view.gd": 2348,
     "scripts/rules/actions.gd": 1317,
-    "scripts/rules/combat.gd": 1245,
+    "scripts/rules/combat.gd": 1241,
     "scripts/rules/resolver.gd": 1738
   }
 }

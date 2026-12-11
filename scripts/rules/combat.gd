@@ -3,6 +3,7 @@ extends RefCounted
 ## 행동 비용을 확인·소모하고 Resolver·Physics·GridWorld를 불러 결과를 낸다.
 ## 모든 함수는 첫 인자로 world를 받는다: {"grid", "surfaces", "reactions"(ReactionQueue, 없으면 null)}
 
+const Interact := preload("res://scripts/rules/interact.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
@@ -342,9 +343,7 @@ static func throw_gear(world: Dictionary, c: Node, item_id: String, cell: Vector
 			return _fail("행동이 없다")
 		c.turn["attacks_left"] = c.attacks_per_action
 	c.turn["attacks_left"] -= 1
-	c.inventory[item_id] = int(c.inventory[item_id]) - 1
-	if int(c.inventory[item_id]) <= 0:
-		c.inventory.erase(item_id)
+	Interact.give(world, item_id, -1, c)  # 하나 빼기(0이면 지움·무게 갱신)
 	var out := {"ok": true}
 	# BG3 투척물: 반경 radius 칸(규칙 범위 N + 0.5) 안 모든 생물, 고정 DC(dc, 없으면 8 + 민첩 + 숙련), save가 없으면 내성 없이 fail 효과
 	var cells: Array[Vector2i] = [cell]
@@ -358,6 +357,7 @@ static func throw_gear(world: Dictionary, c: Node, item_id: String, cell: Vector
 		out["result"] = Resolver.save_effect(hit, check, th["fail"], th.get("success", []), {"source": c, "attacker": c})
 	if th.has("surface") and world.has("surfaces"):
 		world["surfaces"].place_surface(cells, str(th["surface"]), {"source": c})
+	Interact.thrown_onto(world, cells, c)  # 찾은 함정에 던지면 터진다(BG3, B7)
 	Dice.log_text("%s: %s 던지기" % [c.label(), item["name"]["ko"]])
 	if world.get("turns") != null and hit.any(func(o: Node) -> bool: return c.is_hostile_to(o)):
 		world["turns"].notify_hostile_action(c)
@@ -375,9 +375,7 @@ static func spread_gear(world: Dictionary, c: Node, item_id: String, cell: Vecto
 		return _fail("너무 멀다")
 	if not spend(c, "action"):
 		return _fail("행동이 없다")
-	c.inventory[item_id] = int(c.inventory[item_id]) - 1
-	if int(c.inventory[item_id]) <= 0:
-		c.inventory.erase(item_id)
+	Interact.give(world, item_id, -1, c)  # 하나 빼기(0이면 지움·무게 갱신)
 	var cells: Array = []
 	var n := int(sp.get("size", 1))
 	for dy in n:
@@ -946,9 +944,7 @@ static func throw_weapon(world: Dictionary, c: Node, item_id: String, target: No
 	var r := attack(world, c, target, {"weapon": item_id, "thrown": true})
 	if not r.get("ok", true) and r.has("reason"):
 		return r
-	c.inventory[item_id] = int(c.inventory[item_id]) - 1
-	if int(c.inventory[item_id]) <= 0:
-		c.inventory.erase(item_id)
+	Interact.give(world, item_id, -1, c)  # 하나 빼기(0이면 지움·무게 갱신)
 	drop_item(grid, at, item_id)
 	load("res://scripts/rules/interact.gd").update_load(c)
 	return r

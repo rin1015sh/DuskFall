@@ -282,3 +282,39 @@ func test_enemy_pushed_onto_map_trap_in_combat() -> void:
 	assert_eq(trap["state"], "spent", "밀려 들어간 적이 함정을 터뜨린다")
 	assert_eq(e.hp, 24)
 	assert_true(ex != null)
+
+
+func test_throw_onto_trap_sets_it_off() -> void:
+	# B7(BG3): 함정 칸에 물건을 던지면 미리 터진다 — 던진 이는 범위 밖이라 무사
+	var w := make_world(["........"])
+	var p := make_creature({"team": "party", "abilities": {"str": 14, "dex": 14}})
+	w["grid"].place(p, Vector2i(0, 0))
+	p.inventory["oil_flask"] = 1
+	p.reset_turn()
+	var trap := {"id": "dart", "cell": [3, 0], "dc_find": 12, "dc_disarm": 12,
+		"effects": [{"type": "damage", "dice": "6", "damage_type": "piercing"}], "state": "armed"}
+	w["traps"] = [trap]
+	var r: Dictionary = load("res://scripts/rules/combat.gd").throw_gear(w, p, "oil_flask", Vector2i(3, 0))
+	assert_true(r["ok"], str(r))
+	assert_eq(trap["state"], "spent", "던진 물건이 함정을 터뜨린다")
+	assert_eq(p.hp, p.hp_max, "던진 이는 무사")
+	assert_eq(int(p.inventory.get("oil_flask", 0)), 0, "던진 병은 없어진다")
+
+
+func test_jump_over_trap_does_not_trigger() -> void:
+	# B7(BG3): 함정 칸을 뛰어넘으면 밟지 않는다(내려앉은 칸만 들어간 칸)
+	var w := make_world(["........"])
+	var p := make_creature({"team": "party", "abilities": {"str": 16}})
+	w["grid"].place(p, Vector2i(0, 0))
+	var trap := {"id": "dart", "cell": [1, 0], "dc_find": 12, "dc_disarm": 12,
+		"effects": [{"type": "damage", "dice": "6", "damage_type": "piercing"}], "state": "armed"}
+	w["traps"] = [trap]
+	var ex: Node = own(ExplorationScript.new().setup(w, [p]))
+	w["turns"].in_combat = true
+	p.reset_turn()
+	p.turn["movement"] = p.speed()
+	var r: Dictionary = load("res://scripts/rules/combat.gd").jump(w, p, Vector2i(2, 0))
+	w["turns"].in_combat = false
+	assert_true(r["ok"], str(r))
+	assert_eq(trap["state"], "armed", "뛰어넘은 함정은 그대로")
+	assert_true(ex != null)
