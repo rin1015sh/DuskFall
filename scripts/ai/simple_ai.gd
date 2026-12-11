@@ -149,7 +149,8 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 	for cell in grid.occupied_cells(target):
 		for d in grid.DIRS_8:
 			var n: Vector2i = cell + d
-			if grid.in_bounds(n) and not grid.blocks_movement(n) and grid.creature_at(n) == null and reach.has(n):
+			if grid.in_bounds(n) and not grid.blocks_movement(n) and grid.creature_at(n) == null and reach.has(n) \
+					and absi(grid.height(n) + int(c.altitude) - grid.elevation(target)) <= 1:  # 근접은 높이 1단계까지(감사 D-18)
 				goals[n] = true
 	if goals.is_empty():
 		return false
@@ -357,7 +358,8 @@ static func _melee_pick(world: Dictionary, m: Node, foe: Node, dist: int) -> Str
 	var used: Array = m.turn.get("ai_multi_used", [])
 	var cands: Array = []
 	for a: Dictionary in MF.actions(m):
-		if a["type"] == "attack" and str(a.get("kind", "melee")) in ["melee", "both"] and dist <= int(a.get("reach_tiles", 1)):
+		if a["type"] == "attack" and str(a.get("kind", "melee")) in ["melee", "both"] and dist <= int(a.get("reach_tiles", 1)) \
+				and absi(grid.elevation(m) - grid.elevation(foe)) <= 1:
 			cands.append(a["id"])
 		elif a["type"] == "save" and a.get("replaces_attack", false) and a["id"] in multi and int(m.cooldowns.get(a["id"], 0)) == 0 \
 				and dist <= maxi(int(a.get("range_tiles", 1)) if typeof(a.get("range_tiles", 1)) != TYPE_ARRAY else int(a["range_tiles"][0]), 1) \

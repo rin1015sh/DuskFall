@@ -209,8 +209,8 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 	situational(world, attacker, target, atk, ctx)
 	if atk["kind"] == "melee":
 		var reach := int(atk.get("reach_tiles", 2 if "reach" in atk.get("properties", []) else 1))
-		if dist > reach:
-			ctx["invalid"] = "도달 밖"
+		if dist > reach or absi(grid.elevation(attacker) - grid.elevation(target)) > 1:
+			ctx["invalid"] = "도달 밖"  # 근접은 높이 1단계(1.5m)까지만 닿는다 — 긴 무기도 위아래는 늘지 않음(감사 D-18, BG3)
 	else:
 		var rng: Array = atk.get("range_tiles", [1, 1])
 		var normal: int = grid.effective_range(attacker, grid.cell_of(target), rng[0])

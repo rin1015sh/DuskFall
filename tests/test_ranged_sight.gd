@@ -115,3 +115,20 @@ func test_script_spell_attack_gets_pack_tactics() -> void:
 	var r: Dictionary = s.spell_attack({"world": w}, c, e, {"name": "t", "bonus": 5, "kind": "ranged", "weapon": false, "spell": true,
 		"damage": [{"dice": "1", "damage_type": "fire"}]})
 	assert_true("무리 전술" in r["advantage"])
+
+
+## 근접은 높이 1단계(1.5m)까지만 닿는다 — 긴 무기도 위아래는 늘지 않는다(감사 D-18, BG3).
+func test_melee_height_limit() -> void:
+	var w := make_world(["0122"])
+	var f := make_creature({"team": "party", "abilities": {"str": 16}, "weapon_proficiencies": ["simple", "martial"]})
+	var e := _foe()
+	w["grid"].place(f, Vector2i(0, 0))
+	w["grid"].place(e, Vector2i(1, 0))
+	for wid: String in ["dagger", "glaive"]:
+		var atk := Combat.build_weapon_attack(f, wid)
+		assert_false(Combat.attack_context(w, f, e, atk).has("invalid"), "1단계 차는 닿는다")
+	w["grid"].move_creature(e, Vector2i(2, 0))
+	w["grid"].move_creature(f, Vector2i(0, 0))
+	assert_true(Combat.attack_context(w, f, e, Combat.build_weapon_attack(f, "glaive")).has("invalid"), "2단계 위는 긴 무기도 못 닿는다")
+	w["grid"].move_creature(f, Vector2i(1, 0))
+	assert_false(Combat.attack_context(w, f, e, Combat.build_weapon_attack(f, "dagger")).has("invalid"), "1단계 아래서 위로는 닿는다")
