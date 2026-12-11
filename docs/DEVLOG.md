@@ -6,6 +6,9 @@
 
 ## 2026-12-11
 
+### BG3 차이 D-3 — 두루마리는 모르는 주문도 시전
+- 무엇: Actions.read_scroll이 Spellcasting.cast에 granted를 넘김(전에는 아는 주문만 — 전사·로그에게 두루마리 189종 대부분이 무용). 시험: test_items_origins 전사가 마법 화살 두루마리.
+
 ### 저장·불러오기 v2 — 웹(GitHub Pages) 크롬·사파리
 - 무엇: save_game v2 — 세계 키 전부(map_states·상점 재고·돌아갈 자리·캠프), 맵 밖 동료, 표면·구름, 광원(횃불), 다른 맵에서 불러오기(rebuild: 저장된 명세로 파티를 만들고 맵을 세움), 원자 쓰기(.tmp → rename), 칸 5개(quick·auto·slot1~3)·머리 정보.
   화면: 저장 창(save_window — 저장·불러오기·파일로 내보내기·지우기·파일에서 가져오기), 시작 화면(title_screen — 이어하기·불러오기·새 게임), F5/F8, 맵 이동·승리 뒤 자동 저장. 웹: web_io(persist·내려받기·누름 안에서 파일 고르기).

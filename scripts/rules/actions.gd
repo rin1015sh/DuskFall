@@ -1178,7 +1178,7 @@ static func read_scroll(world: Dictionary, c: Node, item_id: String, cell: Vecto
 		return {"ok": false, "reason": "두루마리 주문이 없다"}
 	var mod: int = c.ability_mod(scroll_ability(c))
 	c.set_meta("scroll_cast", {"dc": 8 + c.proficiency_bonus + mod, "attack": c.proficiency_bonus + mod})  # BG3: 읽는 사람의 숙련 + 시전 능력
-	var r: Dictionary = Spellcasting.cast(world, c, str(item["spell"]), cell, {"no_slot": true})
+	var r: Dictionary = Spellcasting.cast(world, c, str(item["spell"]), cell, {"no_slot": true, "granted": true})  # 모르는 주문도(BG3 — 전사·로그도 읽는다)
 	c.remove_meta("scroll_cast")
 	if r.get("ok", false):
 		Interact.take(world, item_id, 1, c)
