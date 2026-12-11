@@ -483,6 +483,34 @@ func _on_after_attack_roll(res: Dictionary) -> void:
 			return
 
 
+## 맞을 때 AC를 올리는 반응 주문(trigger on_after_attack_roll + modify ac — 방패)이 더하는 AC. 0이면 그런 주문이 아님.
+static func ac_reaction_add(sid: String) -> int:
+	var sp := RulesDB.get_entry("spell", sid)
+	if str(sp.get("cast", {}).get("trigger", "")) != "on_after_attack_roll":
+		return 0
+	var add := 0
+	for e: Dictionary in sp.get("effects", {}).get("apply", []):
+		if e.get("type") == "modify" and e.get("stat") == "ac":
+			add += int(e.get("add", 0))
+	return add
+
+
+## 자동 명중 다트(마법 화살 — split_darts) 대 방패(BG3): 이미 방패가 걸려 있거나, 지금 반응으로 방패를 쓰면 다트가 막힌다.
+func blocks_darts(t: Node, caster: Node, spell_id: String) -> bool:
+	if t.extra_modifiers.any(func(m: Dictionary) -> bool: return ac_reaction_add(str(m.get("source", ""))) > 0):
+		return true
+	for sid: String in reaction_spells(t, "on_after_attack_roll"):
+		var add := ac_reaction_add(sid)
+		if add <= 0 or payment(t, sid) == "":
+			continue
+		if offer(t, sid, {"cast": {"spell": spell_id, "caster": caster}, "would_miss": true}, func() -> void:
+			_spend_reaction(t, sid)
+			t.extra_modifiers.append({"effect": {"type": "modify", "stat": "ac", "add": add}, "source": sid, "until_turn_start_of": t})
+			Dice.log_text("%s %s: 다트를 막았다" % [t.label(), _spell_name(sid)]), true):
+			return true
+	return false
+
+
 ## 제3자 반응 기능(기능 데이터 kind reaction + trigger "enemy_attack_hit" — 바드 비꼬는 말):
 ## 사거리 안 보이는 적이 명중하면, 반응과 자원(feature.resource)을 써서 기능 주사위(dice_by_level)를 명중 굴림에서 뺀다.
 ## 자동 설정이면 평균값으로 빗나감이 될 때만 쓴다.

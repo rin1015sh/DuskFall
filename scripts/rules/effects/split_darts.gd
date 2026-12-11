@@ -19,9 +19,14 @@ func apply(ctx: Dictionary) -> Dictionary:
 		if t == null:
 			return {"ok": false, "reason": "대상이 없다"}
 		targets = [t]
+	var rq: Node = EventBus.reaction_queue
+	var blocked := {}  # 방패(BG3): 맞는 생물마다 한 번 묻고, 쓰면 그 생물에게 가는 다트가 모두 막힌다
+	for t: Node in targets:
+		if not blocked.has(t) and rq != null and is_instance_valid(rq) and t != ctx["self"]:
+			blocked[t] = rq.blocks_darts(t, ctx["self"], str(ctx["spell"].get("id", "magic_missile")))
 	for i in darts:
 		var t: Node = targets[i % targets.size()]
-		if t.dead:
+		if t.dead or blocked.get(t, false):
 			continue
 		Resolver.apply_damage(t, [{"amount": Dice.roll("1d4+1", "Magic Missile")["total"], "damage_type": "force"}],
 			{"attacker": ctx["self"]})

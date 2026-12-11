@@ -74,3 +74,28 @@ func test_enemy_reactions_never_ask_player() -> void:
 	p.refresh_reaction()
 	rq.offer(p, "shield", {}, func() -> void: pass, true)
 	assert_eq(asked, ["shield"], "파티는 묻는다")
+
+
+func test_shield_blocks_magic_missile() -> void:
+	# 감사 P2: 방패가 마법 화살에 반응하지 않았다(BG3: 다트 피해 0)
+	var w := make_world(["......"])
+	var caster: Node = own(Builder.build(Builder.default_spec("wizard", 1))["creature"])
+	var tgt: Node = own(Builder.build(Builder.default_spec("wizard", 1))["creature"])
+	caster.team = "enemy"
+	w["grid"].place(caster, Vector2i(0, 0))
+	w["grid"].place(tgt, Vector2i(4, 0))
+	for c: Node in [caster, tgt]:
+		c.reset_turn()
+		c.refresh_reaction()
+	if not caster.spells.has("magic_missile"):
+		caster.spells.append("magic_missile")
+	if not tgt.spells.has("shield"):
+		tgt.spells.append("shield")
+	if not tgt.known_reactions.has("shield"):
+		tgt.known_reactions.append("shield")
+	tgt.reaction_settings["shield"] = "auto"
+	var hp: int = tgt.hp
+	var r: Dictionary = load("res://scripts/rules/spellcasting.gd").cast(w, caster, "magic_missile", Vector2i(4, 0))
+	assert_true(r.get("ok", false), str(r))
+	assert_eq(tgt.hp, hp, "방패로 다트가 모두 막힌다")
+	assert_false(tgt.can_react(), "반응을 썼다")
