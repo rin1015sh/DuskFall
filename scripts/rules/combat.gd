@@ -979,8 +979,8 @@ static func throw_object(world: Dictionary, c: Node, target: Node, weight_kg: fl
 	var grid: Node = world["grid"]
 	if range_tiles < 0:
 		range_tiles = Physics.throw_range_tiles(c, weight_kg)
-	if grid.distance_between(c, target) > grid.effective_range(c, grid.cell_of(target), range_tiles):
-		return _fail("사거리 밖")
+	if grid.distance_between(c, target) > grid.effective_range(c, grid.cell_of(target), range_tiles) or not has_ranged_line(grid, c, target):
+		return _fail("보이지 않는다" if not has_ranged_line(grid, c, target) else "사거리 밖")  # 벽 너머로는 못 던진다(감사 P3)
 	if int(c.turn.get("attacks_left", 0)) <= 0:  # 공격 행동의 공격 하나(추가 공격과 이어진다 — BG3)
 		if not spend(c, "action"):
 			return _fail("행동이 없다")

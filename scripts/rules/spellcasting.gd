@@ -184,6 +184,8 @@ static func _protected_targets(caster: Node, spell: Dictionary, targets: Array, 
 
 ## 빠른 주문이면 행동 → 보너스 행동.
 static func _mm_cost(caster: Node, spell: Dictionary) -> String:
+	if caster.has_meta("scroll_cast") and _cost(spell) == "bonus":
+		return "action"  # 두루마리는 행동(룰북 3단계 행동 표 — 감사 P3). 반응 주문 두루마리는 반응 그대로
 	if metamagic_for(caster, spell) == "quickened":
 		return "bonus"
 	if str(spell.get("id", "")) in caster.get_meta("bonus_action_spells", []):

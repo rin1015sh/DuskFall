@@ -611,8 +611,8 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 
 static func _dip_kind(world: Dictionary, c: Node) -> String:
 	var grid: Node = world["grid"]
-	for cell in preload("res://scripts/rules/area.gd").circle(null, grid.cell_of(c), 1):
-		var sid: String = grid.surface_id(cell)
+	for cell in preload("res://scripts/rules/area.gd").circle(null, grid.cell_of(c), 2):  # Combat.dip과 같은 3m(2칸 — 감사 P3)
+		var sid: String = grid.surface_id(cell) if grid.in_bounds(cell) else ""
 		if sid == "fire" or (sid != "" and RulesDB.get_entry("surface", sid).get("coats", "") != ""):
 			return sid
 	return ""

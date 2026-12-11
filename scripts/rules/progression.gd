@@ -19,7 +19,7 @@ static func level_for(xp: int) -> int:
 
 
 static func award(world: Dictionary, xp: int, why: String = "") -> void:
-	world["xp"] = int(world.get("xp", 0)) + xp
+	world["xp"] = mini(int(world.get("xp", 0)) + xp, Levels.xp_for(Levels.level_cap()))  # 레벨 상한 경험치에서 멈춘다(BG3 — 감사 P3)
 	Dice.log_text("경험치 +%d%s (합계 %d)" % [xp, " — " + why if why != "" else "", world["xp"]])
 	EventBus.on_xp_gained.emit(xp, why)
 
