@@ -344,3 +344,22 @@ func test_slot_pick_upcasts_once() -> void:
 	assert_eq(wiz.resource("spell_slot_3"), s3 - 1, "3레벨 슬롯을 썼다")
 	assert_eq(wiz.resource("spell_slot_1"), s1)
 	assert_false(wiz.has_meta("slot_pick"), "한 번 쓰면 풀린다")
+
+
+func test_upcast_effect_add_aid_and_magic_weapon() -> void:
+	# per_slot_level.effect_add(검증 경고 '스크립트 없는 올려 쓰기' 정리 — Aid +5/레벨, 마법 무기 BG3 2레벨마다 +1)
+	var w := _world()
+	var cl := _pc("cleric", 5)
+	w["grid"].place(cl, Vector2i(0, 0))
+	var before: int = cl.hp_max
+	_cast(w, cl, "aid", Vector2i(0, 0), {"slot": 3, "targets": [cl]})
+	assert_eq(cl.hp_max, before + 10, "3레벨 슬롯 Aid: +5 + 5")
+	var sp := load("res://scripts/rules/spell_util.gd")
+	var mw: Dictionary = RulesDB.get_entry("spell", "magic_weapon")
+	var e: Dictionary = mw["effects"]["apply"][0]
+	assert_eq(int(sp.upcast_add(mw, e, 2)["add"]), 1)
+	assert_eq(int(sp.upcast_add(mw, e, 3)["add"]), 1, "3레벨은 그대로(BG3)")
+	assert_eq(int(sp.upcast_add(mw, e, 4)["add"]), 2)
+	assert_eq(int(sp.upcast_add(mw, e, 6)["add"]), 3)
+	var fl: Dictionary = RulesDB.get_entry("spell", "false_life")
+	assert_eq(sp.upcast_add(fl, fl["effects"]["apply"][0], 3)["dice"], "17", "거짓 생명 7 + 5 × 2")

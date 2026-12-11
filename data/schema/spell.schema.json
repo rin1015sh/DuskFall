@@ -482,6 +482,16 @@
                   "type": "integer",
                   "minimum": 1
                 },
+                "effect_add": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "상위 슬롯마다 효과의 고정 수치(add·고정 dice)에 더한다(Aid +5, False Life +5)"
+                },
+                "effect_add_every": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "effect_add를 이 슬롯 레벨마다 한 번(BG3 Magic Weapon: 2레벨마다 +1)"
+                },
                 "script": {
                   "type": "boolean"
                 },

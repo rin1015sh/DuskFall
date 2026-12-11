@@ -185,7 +185,7 @@
       "upcast": {
         "per_slot_level": {
           "en": "Each target's Hit Points increase by 5 for each spell slot level above 2.",
-          "script": true
+          "effect_add": 5
         }
       },
       "game_status": "included",
@@ -1593,8 +1593,7 @@
       },
       "upcast": {
         "per_slot_level": {
-          "en": "You create or destroy 10 additional gallons of water, or the size of the Cube increases by 5 feet, for each spell slot level above 1.",
-          "script": true
+          "en": "You create or destroy 10 additional gallons of water, or the size of the Cube increases by 5 feet, for each spell slot level above 1."
         }
       },
       "game_status": "included",
@@ -2612,7 +2611,7 @@
       "upcast": {
         "per_slot_level": {
           "en": "You gain 5 additional Temporary Hit Points for each spell slot level above 1.",
-          "script": true
+          "effect_add": 5
         }
       },
       "game_status": "included",
@@ -3192,8 +3191,7 @@
       },
       "upcast": {
         "per_slot_level": {
-          "en": "The fog's radius increases by 20 feet for each spell slot level above 1.",
-          "script": true
+          "en": "The fog's radius increases by 20 feet for each spell slot level above 1."
         }
       },
       "game_status": "included",
@@ -4836,8 +4834,7 @@
       },
       "upcast": {
         "per_slot_level": {
-          "en": "The duration increases by 1 hour for each spell slot level above 3.",
-          "script": true
+          "en": "The duration increases by 1 hour for each spell slot level above 3."
         }
       },
       "game_status": "candidate_exclusion",
@@ -4987,8 +4984,9 @@
       },
       "upcast": {
         "per_slot_level": {
-          "en": "The bonus increases to +2 with a level 3–5 spell slot. The bonus increases to +3 with a level 6+ spell slot.",
-          "script": true
+          "en": "BG3: +2 with a level 4 slot, +3 with a level 6 slot.",
+          "effect_add": 1,
+          "effect_add_every": 2
         }
       },
       "game_status": "included",

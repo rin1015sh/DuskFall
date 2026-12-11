@@ -121,3 +121,19 @@ static func pull(ctx: Dictionary, t: Node, toward: Vector2i, n: int) -> int:
 		if drop > 0:
 			Physics.fall(t, drop)
 	return moved
+
+
+## 상위 슬롯 고정 수치(upcast.per_slot_level.effect_add[·effect_add_every]): 효과의 정수 add와 고정 dice("5"·"7")에 더한 사본.
+static func upcast_add(spell: Dictionary, e: Dictionary, slot: int) -> Dictionary:
+	var psl: Dictionary = spell.get("upcast", {}).get("per_slot_level", {})
+	var steps := (slot - int(spell.get("level", 0))) / int(psl.get("effect_add_every", 1))
+	if not psl.has("effect_add") or steps <= 0 or int(spell.get("level", 0)) == 0:
+		return e
+	var n := int(psl["effect_add"]) * steps
+	var out := e.duplicate()
+	if typeof(e.get("add")) in [TYPE_INT, TYPE_FLOAT]:
+		out["add"] = int(e["add"]) + n
+	if str(e.get("dice", "")).is_valid_int():
+		out["dice"] = str(int(e["dice"]) + n)
+	return out
+

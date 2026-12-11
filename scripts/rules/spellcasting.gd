@@ -6,6 +6,7 @@ extends RefCounted
 ## 집중이 깨지거나 지속시간이 끝나면 end_instance로 한꺼번에 걷어낸다.
 ## 지속: 즉시 = 1턴(상태가 있을 때), N턴, 긴 휴식까지 = -1(7단계 휴식이 끝낸다).
 
+const SpellUtil := preload("res://scripts/rules/spell_util.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -840,6 +841,7 @@ static func apply_effect(ctx: Dictionary, t: Node, e: Dictionary) -> void:
 	var slot: int = ctx["slot"]
 	var opts: Dictionary = ctx.get("opts", {})
 	var dur := _dur(spell, opts)
+	e = SpellUtil.upcast_add(spell, e, slot)
 	match e["type"]:
 		"damage":
 			var dtype: String = e["damage_type"] if e["damage_type"] != "chosen" else opts.get("choice", "fire")
