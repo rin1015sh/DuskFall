@@ -7,6 +7,7 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Area := preload("res://scripts/rules/area.gd")
+const MoveSteps := preload("res://scripts/rules/move_steps.gd")
 
 ## 비무장 공격(SRD Unarmed Strike: 1 + 근력 수정치 타격).
 const UNARMED := {"id": "unarmed", "damage": "1", "damage_type": "bludgeoning", "properties": [],
@@ -621,18 +622,9 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 		return _fail("갈 수 없다(이동력 %d)" % int(c.turn.get(budget_key, 0)))
 	var out := {"ok": true, "moved": 0, "cost": 0, "stopped": ""}
 	var cur: Vector2i = grid.cell_of(c)
-	if not free and not p["path"].is_empty():
-		for a in c.active_conditions():
-			var md: Dictionary = a["def"].get("move_damage", {})
-			if not md.is_empty():
-				var mdice := str(a["instance"].get("params", {}).get("move_dice", md["dice"]))  # 우레 칼날: 건 쪽 레벨의 주사위
-				Resolver.apply_damage(c, [{"amount": Dice.roll(mdice, str(a["def"]["name"]["ko"]))["total"], "damage_type": str(md["damage_type"])}],
-					{"attacker": a["instance"].get("source")})  # 휘감김: 움직이면 피해
-				if md.get("once", false):
-					c.remove_condition(str(a["id"]))
-		if c.dead or c.is_down():
-			return out
-	var was_down_flag: bool = c.has_flag("ends_own_turn")
+	if not free and not p["path"].is_empty() and not MoveSteps.before(c):
+		return out
+	var st := MoveSteps.start(world, c)
 	for nxt: Vector2i in p["path"]:
 		if not c.turn.get("disengaged", false) and not free:
 			_opportunity_attacks(world, c, cur, nxt)
@@ -656,9 +648,8 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 			out["stopped"] = "이동 중 쓰러지거나 멈춤"
 			break
 		load("res://scripts/rules/spellcasting.gd").on_moved(world, c)
-		if not was_down_flag and c.has_flag("ends_own_turn"):
-			out["stopped"] = "넘어짐"  # 기름 등에서 넘어지면 그 자리에서 멈춘다(감사 D-11 — BG3)
-			c.turn[budget_key] = maxi(0, int(c.turn[budget_key]))
+		out["stopped"] = MoveSteps.after(world, c, st, budget_key)  # 넘어짐·숨은 채 원뿔(move_steps.gd)
+		if out["stopped"] != "":
 			break
 		if grid.cell_of(c) != cur:
 			out["stopped"] = "옮겨짐"  # 관문 등으로 다른 칸에 옮겨지면 남은 경로를 버린다

@@ -327,3 +327,22 @@ func test_slipping_prone_stops_movement() -> void:
 	assert_true(cr.has_condition("prone"), "넘어짐")
 	assert_eq(w["grid"].cell_of(cr), Vector2i(1, 0), "넘어진 칸에서 멈춘다 %s" % str(r))
 	assert_true(int(cr.turn["movement"]) >= 0, "이동력이 음수가 되지 않는다")
+
+
+func test_hidden_mover_checked_entering_cone_in_combat() -> void:
+	# 감사 D-12: 전투 중 숨은 채 적 시야 원뿔에 들어가면 은신 판정(밝은 곳은 바로 발견)
+	var w := make_world([".........", ".........", "........."])
+	var e := make_creature({"team": "enemy"})
+	w["grid"].place(e, Vector2i(8, 1))
+	e.facing = Vector2i(-1, 0)
+	e.sight_tiles = 4  # 처음엔 원뿔 밖
+	var r := make_creature({"team": "party"})
+	w["grid"].place(r, Vector2i(0, 1))
+	r.facing = Vector2i(1, 0)
+	r.sneaking = true
+	r.reset_turn()
+	w["turns"].in_combat = true
+	assert_false(load("res://scripts/rules/stealth.gd").in_cone(w["grid"], e, r), "처음엔 원뿔 밖")
+	load("res://scripts/rules/combat.gd").move(w, r, Vector2i(5, 1))
+	assert_false(r.sneaking, "밝은 곳에서 적 원뿔에 들어가면 들킨다")
+	w["turns"].in_combat = false
