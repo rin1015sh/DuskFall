@@ -17,6 +17,7 @@ const Cutout := preload("res://scripts/rules/cutout.gd")
 const Doll := preload("res://scenes/battle/doll_rig.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
+const FeatPage := preload("res://scenes/ui/level_up_feat_page.gd")
 
 const STEP_NAMES := {"class": ["레벨 업", "Level Up"], "subclass": ["하위 직업", "Subclass"], "features": ["기능 선택", "Features"],
 	"feat": ["재주", "Feat"], "spells": ["주문", "Spells"], "summary": ["확인", "Review"]}
@@ -36,6 +37,8 @@ var mc_open := false  # 멀티클래스 고르기 창(직업 단계 왼쪽 위 �
 var _steps_box: VBoxContainer
 var _panel_title: Label
 var _panel_body: VBoxContainer
+var _detail: PanelContainer  # 재주 단계 옆 설명 창(BG3 — FeatPage.detail)
+var _detail_body: VBoxContainer
 var _right_box: VBoxContainer
 var _doll: Node3D
 var _doll_vp: SubViewport
@@ -150,10 +153,21 @@ func _build_frame() -> void:
 	_panel_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_panel_body.add_theme_constant_override("separation", 10)
 	scroll.add_child(_panel_body)
+	_detail = PanelContainer.new()
+	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_detail.add_theme_stylebox_override("panel", S.panel(16))
+	var dscroll := ScrollContainer.new()
+	dscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_detail.add_child(dscroll)
+	_detail_body = VBoxContainer.new()
+	_detail_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_detail_body.add_theme_constant_override("separation", 4)
+	dscroll.add_child(_detail_body)
 	# 가운데: 인형 + 단상 + 버튼
 	var mid := VBoxContainer.new()
 	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(mid)
+	mid.add_child(_detail)  # 재주 단계에서는 인형 자리에 설명 창(BG3)
 	var stage := Control.new()
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	mid.add_child(stage)
@@ -269,6 +283,11 @@ func _pick_class(cid: String) -> void:
 
 
 func _goto(s: String) -> void:
+	if s.begins_with("feat:"):  # 캡처: --level_step=feat:<재주 id> — 그 재주를 고른 재주 단계
+		step = "feat"
+		visited["feat"] = true
+		FeatPage.choose(self, s.trim_prefix("feat:"))
+		return
 	step = s
 	visited[s] = true
 	_refresh()
@@ -287,6 +306,9 @@ func _go(d: int) -> void:
 func confirm() -> bool:
 	if _info.has("error"):
 		_goto("summary")
+		return false
+	if _plan.get("asi", false) and not FeatPage.done(picks, c):
+		_goto("feat")  # 재주·능력치 배정이 덜 됐다(BG3 '선택 보류 중')
 		return false
 	if Plan.apply(world, c, picks):
 		close(true)
@@ -307,6 +329,8 @@ func _step_done(s: String) -> bool:
 					return false
 		"spells":
 			return (picks["learn_cantrips"] as Array).size() == int(_plan["cantrips_n"]) and (picks["learn_spells"] as Array).size() == int(_plan["spells_n"])
+		"feat":
+			return FeatPage.done(picks, c)
 	return true
 
 
@@ -345,6 +369,11 @@ func _refresh() -> void:
 	_panel_title.text = T("멀티클래스", "Multiclass") if step == "class" and mc_open else CC._tn(STEP_NAMES[step])
 	_mc_btn.visible = step == "class" and Progression.level_up_choices(c).size() > 1
 	_mc_btn.add_theme_stylebox_override("normal", S.slot(S.GOLD if mc_open else S.BRONZE_DARK, mc_open))
+	for ch in _detail_body.get_children():
+		_detail_body.remove_child(ch)
+		ch.queue_free()
+	_detail.visible = step == "feat"
+	_doll_rect.get_parent().visible = step != "feat"
 	call("_page_" + step)
 	_build_right()
 	_doll.apply_look(Cutout.look(c))
@@ -354,6 +383,9 @@ func _refresh() -> void:
 	var last := st.find(step) == st.size() - 1
 	_next_btn.text = T("확정 ✓", "Accept ✓") if last else T("진행 ▶", "Continue ▶")
 	_next_btn.disabled = last and _info.has("error")
+	if step == "feat" and not FeatPage.done(picks, c):
+		_next_btn.text = T("선택 보류 중!", "Choices pending!")  # BG3
+		_next_btn.disabled = true
 	_prev_btn.disabled = st.find(step) == 0
 
 
@@ -366,7 +398,11 @@ func _step_hint(s: String) -> String:
 ## 고른 값으로 한 번 만들어 본다(새 HP·방어도·능력치·새 기능·새 주문)
 func _update_info() -> void:
 	_info = {}
-	var spec := Plan.preview_spec(c, picks)
+	var pp := picks
+	if FeatPage.selected(picks) == FeatPage.ASI and (picks["asi_pick"] as Dictionary).is_empty():
+		pp = picks.duplicate()
+		pp["asi_pick"] = {"str": 0}  # 아직 배정 전: 엔진 기본 배정 대신 지금 값으로 미리보기
+	var spec := Plan.preview_spec(c, pp)
 	if spec.is_empty():
 		_info["error"] = T("이 선택으로는 규칙에 맞지 않는다", "This choice doesn't fit the rules")
 		var errs := Builder.validate(Progression.next_spec(c, str(picks["class"]), {}))
@@ -712,28 +748,12 @@ func _page_feat() -> void:
 	var cid := str(picks["class"])
 	if not _feat_cache.has(cid):
 		_feat_cache[cid] = Progression.feat_choices(c, cid)
-	_text(T("능력치 +2 하나, 또는 두 능력치에 +1씩(다른 능력치를 누르면 나눠짐), 또는 재주 하나를 고른다.",
-		"+2 to one ability, or +1 to two (tap another to split), or a feat."), 12, S.TEXT_DIM)
-	var feats: Array = (_feat_cache[cid] as Array).filter(func(fc: Dictionary) -> bool: return (fc["pick"] as Dictionary).has("feat"))
-	_sub(T("능력치 향상", "Ability Improvement"))
-	var g := _grid(6)
-	var cur: Dictionary = picks["asi_pick"]
-	for a: String in ABILS:
-		var add := 0 if cur.has("feat") else int(cur.get(a, 0))
-		var txt := "%s\n%d → %d" % [CC._tn(CC.ABIL[a]), int(c.abilities[a]), int(c.abilities[a]) + add] if add > 0 else "%s\n%d" % [CC._tn(CC.ABIL[a]), int(c.abilities[a])]
-		g.add_child(_card(null, txt, add > 0, func() -> void:
-			picks["asi_pick"] = Plan.asi_tap(picks["asi_pick"], a, c.abilities)
-			_refresh(), 54.0, "+%d" % add if add > 0 else ""))
-	_sub(T("재주", "Feats"))
-	var g2 := _grid(4)
-	for fc: Dictionary in feats:
-		var on2: bool = picks["asi_pick"] == fc["pick"]
-		var pk2: Dictionary = fc["pick"]
-		var fe := RulesDB.get_entry("feat", str(pk2["feat"]))
-		var tip := UiText.name_of(fe.get("description", fe.get("summary", fc["name"]))) if fe.has("description") or fe.has("summary") else UiText.name_of(fc["name"])
-		g2.add_child(_card(null, UiText.name_of(fc["name"]), on2, func() -> void:
-			picks["asi_pick"] = pk2
-			_refresh(), 84.0, tip))
+	var valid: Array = [FeatPage.ASI]
+	for fc: Dictionary in _feat_cache[cid]:
+		if (fc["pick"] as Dictionary).has("feat"):
+			valid.append(str(fc["pick"]["feat"]))
+	FeatPage.list(self, _panel_body, valid)
+	FeatPage.detail(self, _detail_body)
 
 
 func _page_spells() -> void:

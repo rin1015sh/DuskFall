@@ -10,23 +10,60 @@ static func fill(c: Node, spec: Dictionary) -> void:
 	for fid: String in _feats(spec):
 		if spec.has(fid):
 			continue
-		var ft := RulesDB.get_entry("feat", fid)
-		if ft.has("spell_list"):
-			spec[fid] = _spell_feat(c, ft)
-			continue
-		var ch: Dictionary = ft.get("choose", {})
-		var n := int(ch.get("count", 0))
-		match str(ch.get("kind", "")):
-			"skills":
-				spec[fid] = _skills(c, spec, n)
-			"weapons":
-				spec[fid] = _weapons(c, n)
-			"spells":
-				spec[fid] = (ch.get("from", []) as Array).filter(func(s: String) -> bool: return not s in c.spells).slice(0, n)
-			"special_attacks":
-				var have: Array = c.get_meta("special_attacks", [])
-				spec[fid] = RulesDB.entries("weapon_action").filter(func(w: Dictionary) -> bool:
-					return str(w.get("group", "")) == str(ch.get("group", "")) and not str(w["id"]) in have).map(func(w: Dictionary) -> String: return str(w["id"])).slice(0, n)
+		var v: Variant = default_for(c, fid, spec)
+		if v != null:
+			spec[fid] = v
+
+
+## 재주 하나의 기본 하위 선택(레벨 업 창이 처음 채우는 값도 이것). 고를 것이 없으면 null.
+static func default_for(c: Node, fid: String, spec: Dictionary = {}) -> Variant:
+	var ft := RulesDB.get_entry("feat", fid)
+	if ft.has("spell_list"):
+		return _spell_feat(c, ft)
+	var ch: Dictionary = ft.get("choose", {})
+	var n := int(ch.get("count", 0))
+	match str(ch.get("kind", "")):
+		"skills":
+			return _skills(c, spec, n)
+		"weapons", "spells", "special_attacks":
+			return (options(c, fid) as Array).filter(func(o: Dictionary) -> bool: return not o["known"]).map(func(o: Dictionary) -> String: return o["id"]).slice(0, n)
+	return null
+
+
+## 고를 수 있는 것 목록(레벨 업 창): [{id, name {ko,en}, known(이미 가짐 — 고를 수 없음)}]. 마법 입문은 spell_options.
+static func options(c: Node, fid: String) -> Array:
+	var ch: Dictionary = RulesDB.get_entry("feat", fid).get("choose", {})
+	var out: Array = []
+	match str(ch.get("kind", "")):
+		"skills":
+			for s: String in Builder.SKILL_ABILITY.keys():
+				out.append({"id": s, "name": {}, "known": c.skill_bonuses.has(s)})
+		"weapons":
+			for w: Dictionary in RulesDB.entries("weapon"):
+				var cat := str(w.get("category", ""))
+				if not (cat.begins_with("martial") or cat.begins_with("simple")) or w.has("base"):
+					continue
+				var grp := "martial" if cat.begins_with("martial") else "simple"
+				out.append({"id": str(w["id"]), "name": w.get("name", {}), "known": str(w["id"]) in c.weapon_proficiencies or grp in c.weapon_proficiencies})
+		"spells":
+			for sid: String in ch.get("from", []):
+				out.append({"id": sid, "name": RulesDB.get_entry("spell", sid).get("name", {}), "known": sid in c.spells})
+		"special_attacks":
+			var have: Array = c.get_meta("special_attacks", [])
+			for w: Dictionary in RulesDB.entries("weapon_action"):
+				if str(w.get("group", "")) == str(ch.get("group", "")):
+					out.append({"id": str(w["id"]), "name": w.get("name", {}), "known": str(w["id"]) in have})
+	return out
+
+
+## 마법 입문 고를 것: 레벨(0 소마법·1 주문)마다 그 목록 클래스의 포함 주문.
+static func spell_options(c: Node, fid: String, level: int) -> Array:
+	var lst := str(RulesDB.get_entry("feat", fid).get("spell_list", ""))
+	var out: Array = []
+	for sp: Dictionary in RulesDB.entries("spell"):
+		if int(sp.get("level", -1)) == level and lst in sp.get("classes", []) and str(sp.get("game_status", "")) == "included":
+			out.append({"id": str(sp["id"]), "name": sp.get("name", {}), "known": str(sp["id"]) in c.spells})
+	return out
 
 
 ## 명세의 능력치 향상 칸에서 고른 재주(주 클래스·멀티클래스 항목)
@@ -54,14 +91,6 @@ static func _skills(c: Node, spec: Dictionary, n: int) -> Array:
 		var mb: int = c.ability_mod(Builder.SKILL_ABILITY[b])
 		return ma > mb if ma != mb else a < b)
 	return opts.slice(0, n)
-
-
-## 아직 수련하지 않은 군용 무기
-static func _weapons(c: Node, n: int) -> Array:
-	var trained: Array = c.weapon_proficiencies
-	return RulesDB.entries("weapon").filter(func(w: Dictionary) -> bool:
-		return str(w.get("category", "")).begins_with("martial") and not str(w["id"]) in trained) \
-		.map(func(w: Dictionary) -> String: return str(w["id"])).slice(0, n)
 
 
 ## 마법 입문: 그 목록 클래스의 추천 빌드 소마법·주문을 먼저, 없으면 목록의 포함 주문

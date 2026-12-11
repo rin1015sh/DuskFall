@@ -57,23 +57,60 @@ func test_ritual_caster_offers_only_rituals() -> void:
 		assert_true(bool(RulesDB.get_entry("spell", sid).get("cast", {}).get("ritual", false)), sid + "은(는) 의식")
 
 
-## 감사 P2: 능력치 향상 +1·+1(BG3) — 누르기는 늘 합 2를 지키고, 명세가 받아들인다.
+class FakeWin:
+	var picks: Dictionary
+	var c: Node
+	func _refresh() -> void:
+		pass
+
+
+## 사용자 2026-12-11(BG3 재주 창): 능력치 향상도 재주 하나 — 고르면 0/2에서 − + 배정, 다른 재주는 하위 선택 기본값·수 제한.
+func test_feat_page_choose_and_assign() -> void:
+	const FeatPage := preload("res://scenes/ui/level_up_feat_page.gd")
+	var rg: Node = own(Builder.build(Builder.default_spec("rogue", 3))["creature"])
+	var w := FakeWin.new()
+	w.c = rg
+	w.picks = {"choices": {}, "asi_pick": {}}
+	FeatPage.choose(w, FeatPage.ASI)
+	assert_false(FeatPage.done(w.picks, rg), "0/2 — 보류")
+	FeatPage.bump(w, "dex", 1)
+	FeatPage.bump(w, "wis", 1)
+	FeatPage.bump(w, "con", 1)
+	assert_eq(w.picks["asi_pick"], {"dex": 1, "wis": 1}, "+1·+1, 몫을 넘기지 않음")
+	assert_true(FeatPage.done(w.picks, rg))
+	FeatPage.choose(w, "weapon_master")
+	assert_eq((w.picks["choices"]["weapon_master"] as Array).size(), 4, "무기 4종 기본값")
+	assert_false((w.picks["choices"]["weapon_master"] as Array).any(func(x: String) -> bool: return x in rg.weapon_proficiencies), "이미 숙련인 것은 빼고")
+	assert_eq(int(w.picks["asi_pick"].get("dex", 0)), 1, "+1은 높은 쪽(민첩)")
+	assert_true(FeatPage.done(w.picks, rg))
+	FeatPage.toggle(w, "weapon_master", "", str(w.picks["choices"]["weapon_master"][0]), 4)
+	assert_false(FeatPage.done(w.picks, rg), "3/4 — 보류")
+	var fi: Node = own(Builder.build(Builder.default_spec("fighter", 3))["creature"])
+	w.c = fi
+	w.picks = {"choices": {}, "asi_pick": {}}
+	FeatPage.choose(w, "weapon_master")
+	assert_true(FeatPage.done(w.picks, fi), "전사는 다 숙련 — 고를 것 0이면 끝")
+
+
 func test_asi_split_one_one() -> void:
-	const Plan := preload("res://scripts/rules/level_up_plan.gd")
-	var ab := {"str": 15, "dex": 14, "con": 13, "int": 10, "wis": 12, "cha": 19}
-	var p: Dictionary = Plan.asi_tap({}, "str", ab)
-	assert_eq(p, {"str": 2})
-	p = Plan.asi_tap(p, "dex", ab)
-	assert_eq(p, {"str": 1, "dex": 1}, "다른 능력치 → 나눔")
-	p = Plan.asi_tap(p, "con", ab)
-	assert_eq(p, {"dex": 1, "con": 1}, "먼저 고른 것을 뺀다")
-	p = Plan.asi_tap(p, "con", ab)
-	assert_eq(p, {"con": 2}, "다시 누르면 +2")
-	assert_eq(Plan.asi_tap({"feat": "alert"}, "cha", ab), {"cha": 1}, "19면 +1까지")
-	assert_eq(Plan.asi_tap({"str": 2}, "cha", {"cha": 20}), {"str": 2}, "20이면 그대로")
 	var r := Builder.build(Builder.default_spec("fighter", 3))
 	var c: Node = own(r["creature"])
 	var s0: int = c.abilities["wis"]
 	var c0: int = c.abilities["cha"]
 	assert_true(Progression.level_up({"xp": 999999}, c, "fighter", {"asi_pick": {"wis": 1, "cha": 1}}))
 	assert_eq([c.abilities["wis"], c.abilities["cha"]], [s0 + 1, c0 + 1], "두 능력치에 +1씩")
+
+
+## 고른 하위 선택이 레벨 업에 그대로 들어간다(무기 수련 → 그 무기 숙련).
+func test_feat_page_choice_applies() -> void:
+	const FeatPage := preload("res://scenes/ui/level_up_feat_page.gd")
+	const Plan := preload("res://scripts/rules/level_up_plan.gd")
+	var rg: Node = own(Builder.build(Builder.default_spec("rogue", 3))["creature"])
+	var w := FakeWin.new()
+	w.c = rg
+	w.picks = Plan.default_picks(rg, "rogue")
+	FeatPage.choose(w, "weapon_master")
+	var got: Array = w.picks["choices"]["weapon_master"]
+	assert_true(Plan.apply({"xp": 999999}, rg, w.picks))
+	assert_eq(rg.level, 4)
+	assert_true(got.all(func(x: String) -> bool: return x in rg.weapon_proficiencies), "고른 무기 숙련: %s" % str(got))

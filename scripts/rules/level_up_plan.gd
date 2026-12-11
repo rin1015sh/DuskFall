@@ -197,20 +197,3 @@ static func apply(world: Dictionary, c: Node, picks: Dictionary) -> bool:
 	var cid := str(picks["class"])
 	return Progression.level_up(world, c, "" if cid == str(c.class_id) and c.get_meta("spec", {}).get("classes", []).is_empty() else cid, extra_of(c, picks))
 
-
-## 능력치 향상 누르기(BG3 — +2 하나 또는 +1·+1): 늘 합 2를 지킨다. 재주·빈 것 → {a: 2}, {b: 2} → {b: 1, a: 1},
-## {b: 1, c: 1} → 먼저 고른 것을 빼고 {c: 1, a: 1}, {a: 1, b: 1}에서 a → {a: 2}. 20을 넘는 몫은 더하지 않는다.
-static func asi_tap(pick: Dictionary, a: String, abilities: Dictionary) -> Dictionary:
-	var room := 20 - int(abilities.get(a, 10))
-	if room <= 0:
-		return pick
-	var cur: Dictionary = {} if pick.has("feat") else pick.duplicate()
-	if cur.has(a):
-		return {a: mini(2, room)} if int(cur[a]) == 1 else cur
-	if cur.size() == 1 and int(cur.values()[0]) == 2:
-		var b: String = cur.keys()[0]
-		return {b: 1, a: 1}
-	if cur.size() == 2:
-		var keep: String = cur.keys()[1]
-		return {keep: 1, a: 1}
-	return {a: mini(2, room)}
