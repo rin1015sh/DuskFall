@@ -3,7 +3,7 @@
 > 구현 메모(코드 위치·셰이더·캡처 옵션). 2026-12-07 CLAUDE.md에서 옮김 — 이 갈래를 고칠 때 읽고, 바꾸면 여기를 고친다.
 > 결정 이유는 결정 기록(규칙 docs/rules/changes.md · 아트 docs/art/ART_DIRECTION.md 4절 · 맵 docs/maps/MAP_PIPELINE.md 5절)에.
 
-- 화면 UI는 BG3 배치를 참고한다: 하단 단축 막대(scenes/ui/hotbar.gd), 왼쪽 세로 파티 초상, 위 이니셔티브 초상 줄, 오른쪽 위 원형 미니맵, 캐릭터·소지품 창(I — scenes/ui/character_sheet.gd: 위 탭 소지품(파티원 나란히)·캐릭터·주문서, 왼쪽 종족·클래스·능력치·상태·저항·특성, 가운데 장비 칸·방어도·무기별 명중/피해, 오른쪽 검색·정렬(최신·가치·무게·유형)·소지품 칸·무게 막대. 모든 동작은 누르면 나오는 메뉴로도 된다 — iPad).
+- 화면 UI는 BG3 배치를 참고한다: 하단 단축 막대(scenes/ui/hotbar.gd), 왼쪽 세로 파티 초상(옆 상태 아이콘 scenes/ui/status_icons.gd — 집중 주문이 맨 앞, 풀이 = 상태 이름 + 남은 턴, 최대 5개), 위 이니셔티브 초상 줄, 오른쪽 위 원형 미니맵, 캐릭터·소지품 창(I — scenes/ui/character_sheet.gd: 위 탭 소지품(파티원 나란히)·캐릭터·주문서, 왼쪽 종족·클래스·능력치·상태·저항·특성, 가운데 장비 칸·방어도·무기별 명중/피해, 오른쪽 검색·정렬(최신·가치·무게·유형)·소지품 칸·무게 막대. 모든 동작은 누르면 나오는 메뉴로도 된다 — iPad).
   소지품 칸을 한 번 누르면 아이템 카드(scenes/ui/item_card.gd — 테두리·이름 = 등급 색 ui_style.RARITY_COL: 일반 무색·고급 초록·희귀 파랑·매우 희귀 분홍·전설 노랑, 칸 바탕은 rarity_deep), 두 번 = 메뉴. 효과 글 = item_effect_text.lines(착용) + item_use_text.lines(쓰는 아이템: 마시기·던지기·화살·바르기·뿌리기·두루마리·보급품 — 2026-12-11), notes_ko(작업 메모)는 보이지 않는다.
   착용 효과 글은 scenes/ui/item_effect_text.gd 하나가 equip 키 전부를 한·영으로(카드·툴팁 공용). 마법 장비의 notes_ko는 변환 메모라 카드에 안 보인다. 카드 크기는 다음 프레임에 한 번 더 맞춘다(줄바꿈 높이).
 - 살펴보기(2026-12-08, BG3 툴팁 속 용어): 설명 글은 Label 대신 scenes/ui/term_text.gd(RichTextLabel — show_text·make)로 쓰면 고유명사에 밑줄 링크(scenes/ui/glossary.gd link —

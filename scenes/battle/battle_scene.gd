@@ -60,13 +60,7 @@ const JournalWindow := preload("res://scenes/ui/journal_window.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
 const BossBar := preload("res://scenes/ui/boss_bar.gd")
 const Vfx := preload("res://scenes/battle/vfx.gd")
-## 상태 → 아이콘(assets/statuses). 없으면 이로운 것 buff, 해로운 것 debuff.
-const CONDITION_ICON := {"blinded": "blind", "charmed": "charm", "frightened": "fear", "paralyzed": "paralysis",
-	"poisoned": "poison", "stunned": "stun", "restrained": "snare", "grappled": "snare", "invisible": "hidden",
-	"prone": "daze", "wet": "soaked", "burning": "burn", "surprised": "telegraphed", "unconscious": "stamina_depleted",
-	"incapacitated": "daze", "slowed": "lethargy", "outlined": "marked", "coated_weapon": "venom_weapon",
-	"enfeebled": "debuff", "sanctuary_ward": "guarding", "acid": "acid_corrosion", "deafened": "f3_auditory",
-	"petrified": "petrify", "exhaustion": "exhaustion", "hasted": "haste"}
+const StatusIcons := preload("res://scenes/ui/status_icons.gd")
 
 var world: Dictionary
 var party: Array = []
@@ -1097,6 +1091,7 @@ func _update_info_card() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if router == null: return  # 시작 화면·캐릭터 생성 중(_ready가 기다림) — 맵이 아직 없다
 	if level_win != null and level_win.visible:
 		return  # 레벨 업 창이 떠 있는 동안 맵 입력 없음(Esc는 창이 받는다)
 	if (defeat_win != null and defeat_win.visible) or (fade != null and fade.is_busy()):
@@ -1152,6 +1147,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if router == null: return
 	router.update(Time.get_ticks_msec())
 	_check_manual_turn()
 	if exploring and dlg == null and explore != null and explore.live and not world["turns"].in_combat:
@@ -3151,10 +3147,7 @@ func _order_sig(tm: Node) -> String:
 func _party_sig() -> String:
 	var parts: Array = [exploring, UiText.lang, selected.get_instance_id() if selected != null and is_instance_valid(selected) else 0]
 	for c: Node in party:
-		var conds: Array = []
-		for inst: Dictionary in c.conditions.slice(0, 4):
-			conds.append(inst["id"])
-		parts.append([c.get_instance_id(), c.dead, c.is_down(), c.hp, c.hp_max, c.level, c.label(), conds,
+		parts.append([c.get_instance_id(), c.dead, c.is_down(), c.hp, c.hp_max, c.level, c.label(), StatusIcons.sig(c),
 			exploring and explore != null and explore.linked.get(c, false), not c.dead and Progression.can_level_up(world, c),
 			_tex_sig(S.portrait_tex(c, Rect2(144 + 10, 2, 52, 60)))])
 	return var_to_str(parts)
@@ -3267,19 +3260,7 @@ func _party_card(c: Node) -> Control:
 	if not c.dead and Progression.can_level_up(world, c):
 		b.add_child(_level_badge(c))  # 노란 위 화살표 — 누르면 그 캐릭터 레벨 업(BG3)
 	h.add_child(b)
-	var icons := VBoxContainer.new()
-	icons.add_theme_constant_override("separation", 2)
-	for inst: Dictionary in c.conditions.slice(0, 4):
-		var path := "res://assets/statuses/%s.webp" % CONDITION_ICON.get(inst["id"], "debuff")
-		if ResourceLoader.exists(path):
-			var ic := TextureRect.new()
-			ic.texture = load(path)
-			ic.custom_minimum_size = Vector2(18, 18)
-			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			ic.material = S.icon_material()
-			ic.tooltip_text = inst["id"]
-			icons.add_child(ic)
-	h.add_child(icons)
+	h.add_child(StatusIcons.column(c, S.icon_material()))  # 상태·집중 아이콘(이름·남은 턴 풀이)
 	return h
 
 
