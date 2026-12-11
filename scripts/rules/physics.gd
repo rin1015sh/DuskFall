@@ -22,6 +22,9 @@ static func plan_shove(grid: Node, shover: Node, target: Node, limit_mult: float
 	var dc := maxi(Resolver.passive_skill(target, "str", "athletics"), Resolver.passive_skill(target, "dex", "acrobatics"))
 	var out := {"valid": false, "reason": "", "distance": 0, "path": [], "landing": grid.cell_of(target),
 		"fall_levels": 0, "dc": dc}
+	if target.has_cap("push_immune"):
+		out["reason"] = "밀리지 않는다"
+		return out
 	var limit: float = shover.abilities["str"] * SHOVE_KG_PER_STR * limit_mult  # limit_mult: 거인의 발길질 두 배
 	if target.weight_kg > limit:
 		out["reason"] = "너무 무겁다(%.0fkg > %.0fkg)" % [target.weight_kg, limit]

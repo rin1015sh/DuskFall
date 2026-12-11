@@ -27,6 +27,8 @@ static func spawn(id: String, team: String = "enemy") -> Node:
 	c.hp = c.hp_max
 	c.speed_tiles = int(m["speed_tiles"])
 	c.weight_kg = float(m["weight_kg"])
+	if m.get("push_immune", false):
+		c.caps.append("push_immune")  # 밀리지 않음(감사 D-14 — 보스를 절벽으로 밀어 즉사, 9단계 악용 3)
 	c.darkvision_tiles = int(m.get("senses", {}).get("darkvision_tiles", 0))
 	c.senses = ["darkvision"] if c.darkvision_tiles > 0 else []
 	c.damage_resistances = m.get("resistances", []).duplicate()

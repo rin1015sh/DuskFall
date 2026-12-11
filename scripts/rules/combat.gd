@@ -578,6 +578,8 @@ static func preview_attack(world: Dictionary, attacker: Node, target: Node, opts
 
 ## 밀어내기: 공격자에게서 곧장 멀어지는 쪽으로 최대 N칸(가능한 만큼). 강제 이동이라 기회 공격 없음.
 static func _push_up_to(world: Dictionary, from: Node, target: Node, n: int) -> int:
+	if target.has_cap("push_immune"):
+		return 0  # 밀리지 않음(몬스터 데이터 push_immune)
 	var grid: Node = world["grid"]
 	var a: Vector2i = grid.cell_of(from)
 	var cur: Vector2i = grid.cell_of(target)

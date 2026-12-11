@@ -318,6 +318,15 @@
       "source": "original"
     },
     {
+      "id": "push_immune",
+      "name": {
+        "ko": "밀리지 않음",
+        "en": "Immovable"
+      },
+      "note_ko": "밀치기·밀어내기 주문·무기 묘기로 밀리지 않는다(physics.plan_shove·combat._push_up_to). 몬스터 데이터 push_immune: true가 준다",
+      "source": "original"
+    },
+    {
       "id": "slow_fall",
       "name": {
         "ko": "느린 낙하",

@@ -179,3 +179,17 @@ func test_monster_ai_fights() -> void:
 	boss.reset_turn()
 	preload("res://scripts/ai/simple_ai.gd").take_turn(w, boss)
 	assert_eq(boss.turn["attacks_left"], 0, "멀리 있으면 단궁 2회")
+
+
+func test_push_immune_monsters_cannot_be_pushed() -> void:
+	# 감사 D-14: push_immune 데이터를 아무도 읽지 않아 보스를 절벽으로 밀어 즉사시킬 수 있었다
+	var g: Node = own(load("res://scripts/rules/monster_factory.gd").spawn("stone_golem"))
+	assert_true(g.has_cap("push_immune"))
+	var w := make_world([".....", "....."])
+	var hero := make_creature({"team": "party", "abilities": {"str": 30}})
+	w["grid"].place(hero, Vector2i(0, 0))
+	w["grid"].place(g, Vector2i(1, 0))
+	var plan: Dictionary = load("res://scripts/rules/physics.gd").plan_shove(w["grid"], hero, g)
+	assert_false(plan["valid"], "밀치기 불가")
+	assert_eq(load("res://scripts/rules/combat.gd")._push_up_to(w, hero, g, 3), 0, "밀어내기 효과도 0칸")
+	assert_eq(w["grid"].cell_of(g), Vector2i(1, 0))
