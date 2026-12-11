@@ -120,6 +120,9 @@
       }
     }
   ],
+  "waypoints": [
+    {"id": "camp_fire", "cell": [5, 7], "name": {"ko": "캠프", "en": "Camp"}}
+  ],
   "source": "original",
   "art": {
     "wall": "stone",

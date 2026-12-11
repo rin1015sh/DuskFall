@@ -750,6 +750,20 @@
         }
       }
     },
+    "waypoints": {
+      "type": "array",
+      "description": "큰 지도 길잡이 지점(BG3 — 가까이 가면 찾고, 지도 창에서 빠른 이동). 도착 spawn 'wp:<id>'",
+      "items": {
+        "type": "object",
+        "required": ["id", "cell", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+          "name": {"type": "object", "required": ["ko", "en"], "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
+        }
+      }
+    },
     "transitions": {
       "type": "array",
       "items": {

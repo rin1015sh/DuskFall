@@ -1,10 +1,12 @@
 extends Control
 ## 오른쪽 위 원형 미니맵(BG3 배치 참고): 선택한 캐릭터를 가운데 두고 둘레 칸을 그린다.
 ## 벽 어둡게, 바닥 흙색, 물 푸르게, 파티 청록 점, 적 붉은 점(누군가 볼 수 있을 때만), 중립 노란 점.
+## 가 본 칸만 그린다(큰 지도와 같은 기록 — map_reveal.gd). 파티가 움직이면 여기서 기록을 넓힌다(전투 중에도).
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const RADIUS_TILES := 13
 const Quests := preload("res://scripts/rules/quests.gd")
+const MapReveal := preload("res://scripts/rules/map_reveal.gd")
 
 var grid: Node
 var center_creature: Node
@@ -34,7 +36,11 @@ func _process(d: float) -> void:
 		for o: Node in grid.creatures():
 			dead += 1 if o.dead else 0
 		sig.append(dead)
+		for p: Node in party:
+			sig.append(grid.cell_of(p))
 	if sig != _sig or _since > 0.5:
+		if not world.is_empty() and world.get("grid") == grid:
+			MapReveal.update(world)
 		_sig = sig
 		_since = 0.0
 		queue_redraw()
@@ -50,6 +56,7 @@ func _draw() -> void:
 		return
 	var cc: Vector2i = grid.cell_of(center_creature)
 	var px := r / float(RADIUS_TILES)
+	var fog: bool = not world.is_empty() and world.get("grid") == grid
 	for dy in range(-RADIUS_TILES, RADIUS_TILES + 1):
 		for dx in range(-RADIUS_TILES, RADIUS_TILES + 1):
 			if dx * dx + dy * dy > RADIUS_TILES * RADIUS_TILES:
@@ -57,16 +64,9 @@ func _draw() -> void:
 			var cell := cc + Vector2i(dx, dy)
 			if not grid.in_bounds(cell):
 				continue
-			var col: Color
-			if grid.has_flag(cell, "wall"):
-				col = Color(0.16, 0.13, 0.11)
-			elif grid.surface_id(cell) == "water":
-				col = Color(0.22, 0.33, 0.40)
-			else:
-				var h: int = grid.height(cell)
-				col = Color(0.36, 0.31, 0.23).lightened(0.06 * h)
-				if grid.light_at(cell) == 0:
-					col = col.darkened(0.45)
+			if fog and not MapReveal.is_explored(world, cell):
+				continue
+			var col := cell_color(grid, cell)
 			draw_rect(Rect2(c + Vector2(dx - 0.5, dy - 0.5) * px, Vector2(px, px) + Vector2(0.6, 0.6)), col)
 	for o: Node in grid.creatures():
 		if o.dead:
@@ -98,6 +98,17 @@ func _draw() -> void:
 		draw_colored_polygon(pts, Color(0, 0, 0, 0.7))
 		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -k + 1.5), p + Vector2(k - 1.5, 0), p + Vector2(0, k - 1.5), p + Vector2(-k + 1.5, 0)]), S.GOLD)
 	_ring(c, r)
+
+
+## 칸 색(큰 지도 map_window와 같이 쓴다): 벽 어둡게, 물 푸르게, 바닥 흙색(높을수록 밝게, 빛 없는 곳 어둡게).
+static func cell_color(grid: Node, cell: Vector2i) -> Color:
+	if grid.has_flag(cell, "wall"):
+		return Color(0.16, 0.13, 0.11)
+	var sid: String = grid.surface_id(cell)
+	if sid == "water" or sid == "deep_water":
+		return Color(0.22, 0.33, 0.40) if sid == "water" else Color(0.16, 0.25, 0.34)
+	var col := Color(0.36, 0.31, 0.23).lightened(0.06 * grid.height(cell))
+	return col.darkened(0.45) if grid.light_at(cell) == 0 else col
 
 
 func _ring(c: Vector2, r: float) -> void:

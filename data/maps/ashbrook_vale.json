@@ -1269,6 +1269,14 @@
    "faction": "grove_spiders"
   }
  ],
+ "waypoints": [
+  {"id": "vale_gate", "cell": [79, 131], "name": {"ko": "골짜기 남쪽 길목", "en": "Vale South Gate"}},
+  {"id": "farm_lane", "cell": [52, 106], "name": {"ko": "농가 동쪽 길", "en": "Farmstead Lane"}},
+  {"id": "toll_road", "cell": [75, 90], "name": {"ko": "통행소 남쪽 길", "en": "Tollpost Road"}},
+  {"id": "west_wood", "cell": [60, 40], "name": {"ko": "서쪽 숲길", "en": "West Woodpath"}},
+  {"id": "tower_foot", "cell": [86, 46], "name": {"ko": "감시탑 아래", "en": "Tower Foot"}},
+  {"id": "grove_edge", "cell": [118, 58], "name": {"ko": "숲 언저리", "en": "Grove Edge"}}
+ ],
  "source": "original",
  "art": {
   "terrain": "natural",

@@ -7,7 +7,7 @@ const SaveGame := preload("res://scripts/rules/save_game.gd")
 
 ## 맵을 넘어 들고 가는 세계 값
 const CARRY := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
-	"goals_done", "xp", "options", "roster", "map_states", "shop_stock", "shop_gold", "return_to", "visited_maps", "quest_zones"]
+	"goals_done", "xp", "options", "roster", "map_states", "shop_stock", "shop_gold", "return_to", "visited_maps", "quest_zones", "explored", "waypoints_found"]
 
 
 ## 떠나기: 지금 맵 상태를 map_states에 넣고 들고 갈 값을 돌려준다.

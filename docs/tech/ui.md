@@ -15,7 +15,7 @@
   틀 그림은 scenes/ui/ornate_box.gd(StyleBox — kind window·tooltip·slot·pill·bar·fill·sep: 둥근 모서리 없이 살짝 깎은 모서리·칸은 정사각, 어두운 바탕 하나(흰 그라데이션 없음), 가는 금선 + 바깥 어두운 선, 금선 덩굴 — 모서리 덩굴·위아래 매듭). panel()·slot()·pill()·bar_*()·테마 구분선·스크롤바·글 입력칸이 모두 이것을 돌려준다 — StyleBoxFlat을 새로 만들지 말고 이 함수들을 쓴다(덮어쓸 때는 duplicate()).
   장식 부품 scenes/ui/ornate_parts.gd: 덩굴 제목(S.section — 창 안 소제목), 메달 탭 + 덩굴 받침(캐릭터 창 위 가운데 소지품·캐릭터·주문서), 능력치 배지(ability_row — 내성 숙련 육각·주문 능력 별).
   캐릭터 창: 왼쪽 열 scenes/ui/sheet_left.gd(종족 → 클래스 인장 → 하위 직업 → N레벨 클래스 → 능력치 → 상태·저항·주목할 만한 특성 목록), 소지품 칸에 금화도(묶음 통째로 옮김), 무게 막대 = LoadBar(운반량·무거움·매우 무거움 눈금), 가운데 전신 = scenes/ui/doll_stage.gd(탐험 화면 도트 인형 doll_rig, 장비 그대로 — 파티 보기 열도).
-  BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J), 미니맵 아래 둥근 아이콘(HP H·턴제 B·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
+  BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J·지도 M), 미니맵 아래 둥근 아이콘(HP H·턴제 B·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
   텍스트 기록 창 없음(2026-12-06 — 규칙 기록 roll_log 글은 시험·sim용으로 그대로). 결과는 화면 알림(scenes/ui/notify_feed.gd): 오른쪽 = 획득(EventBus.on_item_gained ← Interact.gain — 줍기·전리품·대화·상점·주문, 파티 안 넘기기는 give라 없음)·일지 갱신·저장,
   위 가운데 굵은 글 = 경험치(on_xp_gained, 합침)·레벨 업 가능·레벨 업!, 단축 막대 위 가운데 = 실패 이유(_notify·못 쓰는 행동). 레벨 업은 왼쪽 초상 노란 위 화살표(battle_scene._level_badge) → 레벨 업 창(재주 단계는 scenes/ui/level_up_feat_page.gd — BG3식: 왼쪽 재주 목록(능력치 향상도 재주 하나, 못 고르는 것 자물쇠)·인형 자리에 설명 창(능력치 − 값 + 배정 k/n, 숙련·무기·주문·기법 고르기 k/n, 다 안 하면 "선택 보류 중!"), 캡처 `--level_step=feat:<재주>`; scenes/ui/level_up_window.gd — 생성 화면 배치: 첫 단계 '레벨 업' = 지금 직업 바로 올리기(큰 인장·얻는 것 칸 — 체력·특성·숙련·슬롯·주문·고를 것), 멀티클래스는 왼쪽 위 + 버튼 → 고르기 창(mc_open, 캡처 `--level_mc`)·하위 직업(인장 아이콘 scenes/ui/crest_icon.gd — 클래스 데이터 subclasses[].glyph, 생성 화면 직업·하위 직업도)·기능 선택·재주·주문(아는 주문형·주문서형만)·확인, 규칙 scripts/rules/level_up_plan.gd → Progression.next_spec extra subclass·choices·learn_cantrips·learn_spells·asi_pick, 캡처 `--xp= --level_win[=클래스] --level_step=`).
   손맛(2026-12-06 검토 P1·P2): 못 쓰는 칸 흔들기 hotbar.shake·상자 S.slot_off/slot_pressed/pill_pressed, 패배 화면 scenes/ui/defeat_screen.gd(캡처 `--defeat_win`), 전환 페이드·지역 이름 scenes/ui/screen_fade.gd(캡처 `--fade=1`),
@@ -28,9 +28,19 @@
 
   주문 즐겨찾기 Actions.favorites(단축 막대 맨 앞, 주문서 ★), 화면 크기 바뀌면 battle_scene._on_viewport_resized. 캡처 `--fav=주문,주문`(--spellbook과), `--resize=WxH --resize_at=<프레임>`.
   연출 캡처: `--do=<행동>@x,y --do_by=<생물> --do_from=x,y --do_at=<프레임> --shots=f1,f2,... --sheet_scale=0.5`(한 장 시트), `--roll=anim`(판정 주사위). 범위 주문 피해 숫자는 고리가 닿을 때(vfx._delay_for).
-- 입력은 '미리보기 → 확정' 상태기계 하나로 처리한다. 여러 대상 주문은 BG3식으로 대상을 하나씩 모아 다 차면 시전(Enter·[시전]으로 먼저, Spellcasting.target_plan). 마우스는 올리기 = 미리보기(대상 막대·확률), 클릭 = 실행, 우클릭(끌지 않음)·Esc = 취소, 우클릭 끌기 = 화면 이동. 키(BG3식, 자리 키 physical_keycode — 한글 입력 상태에서도): WASD 탐험 중 고른 캐릭터 직접 걷기, 전투 중엔 내 차례 파티원이 키 한 번에 1칸(두 키 = 대각선, 이동력·기회 공격은 클릭 이동과 같다 — battle_scene._combat_step, 2026-11-30), 방향키 = 화면 이동, 1~0 단축 막대 칸, Space 턴 끝, T 살펴보기(설명 창의 밑줄 친 말 풀이 — TermInspect), B 수동 턴제 켜고 끄기(적 없는 턴제 — 적이 알아채면 진짜 전투), Z 점프, V 밀치기, H 모든 HP 보기·G 상호작용 물체 강조(켜고 끄기 — iPad 키보드라 누르고 있는 Shift·Alt를 쓰지 않는다, 미니맵 아래 같은 버튼), I·C 캐릭터, K 주문, J 퀘스트 일지. 터치는 첫 탭 = 미리보기, 같은 곳 두 번째 탭 = 실행, 길게 누르기 = 정보, 드래그 = 화면 이동, 핀치 = 확대.
+- 입력은 '미리보기 → 확정' 상태기계 하나로 처리한다. 여러 대상 주문은 BG3식으로 대상을 하나씩 모아 다 차면 시전(Enter·[시전]으로 먼저, Spellcasting.target_plan). 마우스는 올리기 = 미리보기(대상 막대·확률), 클릭 = 실행, 우클릭(끌지 않음)·Esc = 취소, 우클릭 끌기 = 화면 이동. 키(BG3식, 자리 키 physical_keycode — 한글 입력 상태에서도): WASD 탐험 중 고른 캐릭터 직접 걷기, 전투 중엔 내 차례 파티원이 키 한 번에 1칸(두 키 = 대각선, 이동력·기회 공격은 클릭 이동과 같다 — battle_scene._combat_step, 2026-11-30), 방향키 = 화면 이동, 1~0 단축 막대 칸, Space 턴 끝, T 살펴보기(설명 창의 밑줄 친 말 풀이 — TermInspect), B 수동 턴제 켜고 끄기(적 없는 턴제 — 적이 알아채면 진짜 전투), Z 점프, V 밀치기, H 모든 HP 보기·G 상호작용 물체 강조(켜고 끄기 — iPad 키보드라 누르고 있는 Shift·Alt를 쓰지 않는다, 미니맵 아래 같은 버튼), I·C 캐릭터, K 주문, J 퀘스트 일지, M 큰 지도. 터치는 첫 탭 = 미리보기, 같은 곳 두 번째 탭 = 실행, 길게 누르기 = 정보, 드래그 = 화면 이동, 핀치 = 확대.
   칸 고르기: 자연 지형은 그려진 비탈로(View3D.pick_drawn — 정수 높이 기둥으로 고르면 비탈에서 이웃 칸이 잡혀 명령이 씹혔다), 터치 두 번째 탭은 첫 탭 36px 안이면 실행(InputRouter.sticky). 원거리 공격·던지기·주문을 고르면 사거리 테두리(가리지 않는 흰 둥근 네모 — Highlights._range_ring), 벽·지형에 막히면 확률 밑 '가로막힘'(2026-12-06).
   이동·도약·밀치기 경로는 흰 선(걷는 길 = 칸 가운데를 둥글게 이은 곡선, 도약 = 점선 호)이고 도착 칸만 칸으로 칠한다(battle_scene Highlights._path_line — 미리보기 path·path_from·jump, 2026-12-01).
   행동을 고르면 단축 막대 위에 설명 카드(scenes/ui/action_info.gd — 툴팁과 같은 글)가 떠 있다(마우스 올리기 대신). 터치면 자신 대상 행동도 첫 탭 = 고르기·카드, 같은 칸 다시 탭 = 실행. 고른 칸 다시 누르기·× = 취소.
   창·버튼은 터치 → 마우스 흉내로 받고(project.godot), 맵 입력 상태기계는 흉내 낸 마우스를 버린다.
+
+## 큰 지도 창(2026-12-11)
+
+- scenes/ui/map_window.gd — M 키·메뉴 칸 지도 버튼, Esc로 닫힘(battle_scene.close_top_window 목록). 캡처 `--map_win=1`.
+- 지금 맵의 가 본 칸을 칸 1개 = 1화소 이미지로 만들어 확대(가장 가까운 화소), 안 가 본 곳은 옅은 안개 판. 칸 색은 미니맵과 같은 Minimap.cell_color.
+- 위에 발견한 장소 이름(discoveries 구역 가운데)·일지 표시·찾은 길잡이 지점(금빛 고리 + 이름)·파티 점. 확대 휠·+/−·맞추기, 끌기로 옮김(터치도).
+- 오른쪽 목록 = 찾은 길잡이 지점(지금 맵 먼저, 맵별). 지점(목록 또는 지도 위)을 누르면 빠른 이동: 같은 맵은 MapReveal.teleport, 다른 맵은 battle_scene._travel(맵, "wp:<id>").
+  못 가는 때(전투 중·적이 알아챔/6칸 안에서 봄·쓰러진 동료)는 목록 위에 까닭 글, 버튼은 꺼짐.
+- 미니맵도 가 본 칸만 그리고, 파티 칸이 바뀌면 MapReveal.update를 부른다(전투 중 기록 — 탐험 중은 exploration도 부름).
+- 길잡이 지점을 찾으면 화면 알림(EventBus.on_waypoint_found).
 

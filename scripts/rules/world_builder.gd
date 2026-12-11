@@ -89,6 +89,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			party.push_front(c)  # 만든 캐릭터가 파티 맨 앞(리더)
 		else:
 			(party if c.team == "party" else others).append(c)
+	for wp: Dictionary in RulesDB.get_entry("map", map_id).get("waypoints", []):
+		spawn_cells["wp:" + str(wp["id"])] = Vector2i(int(wp["cell"][0]), int(wp["cell"][1]))  # 빠른 이동 도착(map_reveal.gd)
 	world["spawn_cells"] = spawn_cells
 	world["transitions"] = RulesDB.get_entry("map", map_id).get("transitions", []).duplicate(true)
 	world["traps"] = loaded["traps"]

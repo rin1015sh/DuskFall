@@ -19,6 +19,8 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 	for tr: Dictionary in map.get("transitions", []):
 		if tr.has("cell"):
 			targets.append(["transition " + String(tr.get("to", tr.get("map", ""))), Vector2i(int(tr["cell"][0]), int(tr["cell"][1]))])
+	for wp: Dictionary in map.get("waypoints", []):
+		targets.append(["waypoint " + String(wp["id"]), Vector2i(int(wp["cell"][0]), int(wp["cell"][1]))])
 	var zone_cells := {}
 	for c: Vector2i in grid.all_cells():
 		for z: String in grid.zones(c):
@@ -29,7 +31,7 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 	var big := flood(grid, starts, 2)
 	var out := {"reached": reached, "unreached": [], "isolated": 0, "big_blocked": []}
 	for t: Array in targets:
-		if not reached.has(t[1]) and not grid.blocks_movement(t[1]):
+		if not reached.has(t[1]) and (not grid.blocks_movement(t[1]) or str(t[0]).begins_with("waypoint")):  # 길잡이 지점은 서 있을 칸이어야
 			out["unreached"].append(t)
 	for z: String in zone_cells:
 		var any := false

@@ -788,6 +788,11 @@
       "faction": "cliff_raiders"
     }
   ],
+  "waypoints": [
+    {"id": "watch_yard", "cell": [5, 6], "name": {"ko": "감시초소 마당", "en": "Watch Yard"}},
+    {"id": "south_trail", "cell": [5, 16], "name": {"ko": "남쪽 오솔길", "en": "South Trail"}},
+    {"id": "cliff_foot", "cell": [38, 26], "name": {"ko": "절벽 아래", "en": "Cliff Foot"}}
+  ],
   "source": "original",
   "art": {
     "wall": "stone",

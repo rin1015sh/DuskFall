@@ -57,6 +57,7 @@ const SpellbookWindow := preload("res://scenes/ui/spellbook_window.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 const Minimap := preload("res://scenes/ui/minimap.gd")
 const JournalWindow := preload("res://scenes/ui/journal_window.gd")
+const MapWindow := preload("res://scenes/ui/map_window.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
 const BossBar := preload("res://scenes/ui/boss_bar.gd")
 const Vfx := preload("res://scenes/battle/vfx.gd")
@@ -156,6 +157,7 @@ var hotbar: Control
 var sheet: Control
 var spellbook: Control
 var journal: Control  # 퀘스트 일지(J)
+var map_win: Control  # 큰 지도(M — 길잡이 지점 빠른 이동)
 var minimap: Control
 var vfx: Node2D
 
@@ -651,6 +653,8 @@ func _ready() -> void:
 		load("res://scripts/rules/quests.gd").apply_flags(world)
 	if args.has("journal"):
 		_toggle_journal()
+	if args.has("map_win"):
+		map_win.toggle()  # 캡처: --map_win=1 큰 지도
 	if args.has("spellbook"):
 		var bi := int(str(args["spellbook"])) if str(args["spellbook"]).is_valid_int() else 0
 		selected = party[clampi(bi, 0, party.size() - 1)]
@@ -1116,6 +1120,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif key == KEY_J:
 			_toggle_journal()  # 퀘스트 일지(B17)
 			_refresh()
+		elif key == KEY_M:
+			map_win.toggle()  # 큰 지도(길잡이 지점 빠른 이동)
 		elif (key == KEY_ENTER or key == KEY_KP_ENTER) and not _picked.is_empty():
 			_cast_picked()
 		elif key >= KEY_0 and key <= KEY_9 and not event.echo:
@@ -2703,8 +2709,9 @@ func _build_ui() -> void:
 	dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	dock.add_theme_constant_override("separation", 6)
 	root.add_child(dock)
+	map_win = MapWindow.attach(self)
 	for spec: Array in [["bag", UiText.t("character") + " (I)", _toggle_sheet], ["book", UiText.t("spells_window") + " (K)", _toggle_spellbook],
-			["scroll", UiText.t("journal") + " (J)", _toggle_journal]]:
+			["scroll", UiText.t("journal") + " (J)", _toggle_journal], ["map", MapWindow.t("title") + " (M)", map_win.toggle]]:
 		var mb := MenuDock.button(spec[0], spec[1])
 		mb.pressed.connect(spec[2])
 		dock.add_child(mb)
@@ -3309,25 +3316,16 @@ class LevelArrow extends Control:
 
 ## Esc = 맨 위 창부터 하나 닫기(검토 2026-12-06 P1-7). 닫은 창이 있으면 true. 반응 묻기 팝업은 답해야 해서 닫지 않는다.
 func close_top_window() -> bool:
-	if examine_win != null and examine_win.visible:
-		examine_win.close()
-	elif loot_win != null and loot_win.visible:
-		loot_win.close()
-	elif save_win != null and save_win.visible:
-		save_win.close()
-	elif shop_panel != null and shop_panel.visible:
-		shop_panel.visible = false
-	elif journal != null and journal.visible:
-		journal.visible = false
-	elif spellbook != null and spellbook.visible:
-		spellbook.visible = false
-	elif sheet != null and sheet.visible:
-		sheet.visible = false
-	else:
-		return false
-	Sfx.play("ui_back")
-	_refresh()
-	return true
+	for w: Variant in [examine_win, loot_win, save_win, shop_panel, map_win, journal, spellbook, sheet]:
+		if w != null and w.visible:
+			if w.has_method("close"):
+				w.close()
+			else:
+				w.visible = false
+			Sfx.play("ui_back")
+			_refresh()
+			return true
+	return false
 
 
 func _toggle_sheet() -> void:

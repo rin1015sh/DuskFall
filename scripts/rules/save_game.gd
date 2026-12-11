@@ -11,7 +11,7 @@ const SAVE_DIR := "user://saves"
 ## 세계에서 그대로 저장하는 값(맵 이동이 들고 가는 값 travel.gd CARRY를 모두 포함해야 한다 — test_save_web)
 const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
 	"goals_done", "xp", "options", "map_id", "traps", "examines", "zones_cleared", "discovered", "markers", "visited_maps", "quest_zones",
-	"map_states", "shop_stock", "shop_gold", "return_to", "at_camp"]
+	"map_states", "shop_stock", "shop_gold", "return_to", "at_camp", "explored", "waypoints_found"]
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",
 	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings"]
 ## 생물 메타 중 저장하는 것(대화를 이미 했는지, 경험치를 이미 줬는지, 레벨 업 명세)

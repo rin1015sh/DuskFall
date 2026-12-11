@@ -3,6 +3,7 @@ extends Node
 ## 원뿔 판정(들어갈 때·틱마다), 함정 자동 지각·발동, 발견·적대 행동이면 전투 시작(전투 구역, 기습).
 ## world["explore"] = 이 노드. 실시간에서는 반응이 발동하지 않는다(적대 행동은 전투를 시작한다).
 
+const MapReveal := preload("res://scripts/rules/map_reveal.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -263,6 +264,7 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 	if c in party:
 		Interact.on_party_enter(world, c)
 		_check_discovery(cell)
+		MapReveal.update(world)  # 큰 지도: 가 본 칸·길잡이 지점
 		_check_cones_for(c)
 	else:
 		# 적이 움직이면 그 적의 원뿔도 다시 본다

@@ -36,3 +36,11 @@
   F5 빠른 저장·F8 빠른 불러오기, 맵 이동·승리 뒤 auto. 불러오기는 battle_scene._load_snap → _teardown_world(맵 이동과 같은 정리 — 빛 지도 판 번호도 되돌림) → rebuild → _setup_world.
   전투 중 저장 불가(save_no_combat), 패배 화면 '마지막 저장으로' = SaveGame.latest(). 캡처·시험 인자: `--load=<칸>`(시작하자마자), `--load_now=<칸> --load_wait=<초>`(맵을 연 뒤). tests/test_save_web.gd.
 - 상점(2026-12-11): scenes/ui/shop_window.gd(battle_scene에서 떼어 냄). 값은 Shop.entry(무기·갑옷·아이템 표 모두) — 무기·갑옷이 1gp로 팔리던 것 고침. 상인 금화(shop data gold — Shop.merchant_gold, 긴 휴식 Shop.restock). 되사기·거래 배율은 아직.
+
+## 큰 지도 기록·길잡이 지점(2026-12-11)
+
+- scripts/rules/map_reveal.gd. 세계 값 explored {맵 id: 칸마다 0/1 바이트 → deflate → base64}(저장 WORLD_KEYS·맵 이동 CARRY), 풀어 둔 바이트는 world["_reveal"](저장 안 함).
+- update(world): 파티원 칸이 바뀌면 둘레 RADIUS 8칸(원 마스크) 드러냄 + WAYPOINT_FIND 3칸 안 길잡이 지점을 waypoints_found {맵: [id]}에.
+- 길잡이 지점은 맵 데이터 waypoints [{id, cell, name}] — WorldBuilder가 spawn_cells["wp:<id>"]로 넣어 Travel.enter 도착 자리가 된다. map_check가 걸어서 닿는지·서 있을 칸인지 본다.
+- blocked_reason: 전투 중 / 적대 생물이 파티를 알아챘거나(awareness) 6칸 안에서 봄 / 쓰러진 파티원 → 키("in_combat"·"enemy_near"·"downed"), 글은 화면이.
+

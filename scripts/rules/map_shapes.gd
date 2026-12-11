@@ -464,7 +464,7 @@ static func _layer_scatter(t: Dictionary, layer: Dictionary, li: int, map: Dicti
 		for i in w * int(t["h"]):
 			cells[i] = true
 	var busy := {}
-	for key: String in ["spawns", "objects", "transitions"]:
+	for key: String in ["spawns", "objects", "transitions", "waypoints"]:
 		for o: Variant in map.get(key, []):
 			if o is Dictionary and (o as Dictionary).has("cell"):
 				busy[int(o["cell"][1]) * w + int(o["cell"][0])] = true

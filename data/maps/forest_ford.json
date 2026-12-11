@@ -40,6 +40,10 @@
     {"id": "plateau_goblin_b", "cell": [51, 12], "monster": "goblin_warrior", "facing": [-1, 1], "faction": "ford_goblins"},
     {"id": "slope_goblin", "cell": [40, 18], "monster": "goblin_warrior", "facing": [-1, 1], "faction": "ford_goblins"}
   ],
+  "waypoints": [
+    {"id": "ford_road", "cell": [6, 46], "name": {"ko": "여울 길목", "en": "Ford Road"}},
+    {"id": "ford_crossing", "cell": [28, 24], "name": {"ko": "여울 건너", "en": "Ford Crossing"}}
+  ],
   "source": "original",
   "art": {"terrain": "natural", "cliff_rock": "cave", "climb_art": "ladder", "wall": "cave", "wall_top": "cave", "cliff": "cave"}
 }
