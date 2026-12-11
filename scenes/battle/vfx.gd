@@ -25,7 +25,7 @@ const FX_LIGHT := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.5, 0.75, 1.0),
 const STATUS_FX := {"burning": ["st_burning", false], "poisoned": ["st_poisoned", false], "charmed": ["st_charmed", true],
 	"hypnotized": ["st_charmed", true], "enthralled": ["st_charmed", true], "dazed": ["st_confused", true], "reeling": ["st_confused", true],
 	"maddened": ["st_confused", true], "cursed": ["st_cursed", true], "hexed": ["st_cursed", true], "hexblades_curse": ["st_cursed", true],
-	"stunned": ["st_stunned", true], "paralyzed": ["st_stunned", true], "asleep": ["st_sleep", true], "slowed": ["st_slowed", true],
+	"stunned": ["st_stunned", true], "paralyzed": ["st_stunned", true], "frozen": ["st_stunned", true], "electrocuted": ["st_stunned", true], "asleep": ["st_sleep", true], "slowed": ["st_slowed", true],
 	"bleeding": ["st_bleeding", false], "open_wound": ["st_bleeding", false], "raging": ["st_rage", false], "frenzy": ["st_rage", false]}
 ## 바닥 효과(fx_floor.gdshader — 바닥에 눕힌 판, 카메라 각도·실제 범위 크기): 꼬리 → [셰이더 style, 길이(초), 색 계단 5단(어두움 → 밝음, 게임 그림 색에서)]
 const FLOOR_STYLE := {

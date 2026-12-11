@@ -10,7 +10,7 @@ const CONDITION_ICON := {"blinded": "blind", "charmed": "charm", "frightened": "
 	"prone": "daze", "wet": "soaked", "burning": "burn", "surprised": "telegraphed", "unconscious": "stamina_depleted",
 	"incapacitated": "daze", "slowed": "lethargy", "outlined": "marked", "coated_weapon": "venom_weapon",
 	"enfeebled": "debuff", "sanctuary_ward": "guarding", "acid": "acid_corrosion", "deafened": "f3_auditory",
-	"petrified": "petrify", "exhaustion": "exhaustion", "hasted": "haste"}
+	"petrified": "petrify", "exhaustion": "exhaustion", "hasted": "haste", "chilled": "frost", "frozen": "frozen", "electrocuted": "magnetized"}
 const CONCENTRATION_ICON := "seal"
 const MAX_ICONS := 5
 
