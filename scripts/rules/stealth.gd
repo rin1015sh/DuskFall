@@ -195,3 +195,31 @@ static func after_hidden_attack(grid: Node, attacker: Node, target: Node) -> voi
 			continue
 		face_toward(grid, o, grid.cell_of(attacker))
 		o.awareness[attacker] = {"state": "searching", "last": grid.cell_of(attacker)}
+
+
+## 전투 중 숨기(BG3 — 2026-12-11 사용자 결정, 룰북 DC 15 대신): 근접 거리의 적이 보거나 밝은 곳에서 보이면 바로 발견(숨을 수 없음 — "" 아닌 이유).
+## 어스름에서 보는 적마다 은신 한 번 굴림 대 수동 지각(넘어야), 어둠·시야 밖 적은 판정 없음. 자연 20 성공·자연 1 실패.
+## 결과: {"reason": 못 숨는 이유 또는 "", "success", "check"}
+static func combat_hide(grid: Node, c: Node) -> Dictionary:
+	var watchers: Array = []
+	for e: Node in grid.creatures():
+		if e == c or e.dead or e.is_incapacitated() or not e.is_hostile_to(c) or not grid.can_see(e, c):
+			continue
+		if grid.distance_between(e, c) <= 1:
+			return {"reason": "근접한 적이 보고 있다"}
+		var ob := 2  # 전투 중에는 원뿔 없이 빛 단계만(적이 이미 경계)
+		for cell in grid.occupied_cells(c):
+			ob = mini(ob, grid.obscurity_for(e, cell))
+		var seen: String = ["bright", "dim", "dark"][ob]
+		if seen == "bright":
+			return {"reason": "밝은 곳에서 적이 보고 있다"}
+		if seen == "dim":
+			watchers.append(e)
+	var pp := 0
+	for e: Node in watchers:
+		pp = maxi(pp, passive_perception(e))
+	var r := Resolver.ability_check(c, "dex", pp + 1, {"skill": "stealth",
+		"bonus": stealth_bonus(c) - c.ability_mod("dex") - int(c.skill_bonuses.get("stealth", 0))})
+	var nat := int(r["natural"])
+	var ok: bool = nat == 20 or (nat != 1 and (watchers.is_empty() or int(r["total"]) > pp))
+	return {"reason": "", "success": ok, "check": r}

@@ -836,16 +836,12 @@ static func help(world: Dictionary, c: Node, ally: Node, range_tiles: int = 1) -
 ## 숨기: 적 누구의 시야에도 없을 때만 민첩(은신) DC 15. 성공하면 숨은 상태(투명, source "hide").
 ## 전투 중 비용은 행동(로그류 기능은 보너스 행동 — 6단계). 탐험 중 은신은 5단계.
 static func hide(world: Dictionary, c: Node, cost: String = "action") -> Dictionary:
-	var grid: Node = world["grid"]
-	for e: Node in grid.creatures():
-		if e != c and not e.dead and e.is_hostile_to(c) and grid.can_see(e, c):
-			return _fail("적이 보고 있다(9단계 충돌 B)")
-	if not spend(c, cost):
-		return _fail("비용이 없다")
-	var r := Resolver.ability_check(c, "dex", 15, {"skill": "stealth"})
-	if r["success"]:
-		c.apply_condition("invisible", -1, "hide", {"stealth_total": r["total"]})
-	return {"ok": true, "success": r["success"], "check": r}
+	var h: Dictionary = load("res://scripts/rules/stealth.gd").combat_hide(world["grid"], c)  # BG3: 은신 대 수동 지각(2026-12-11)
+	if h["reason"] != "" or not spend(c, cost):
+		return _fail(h["reason"] if h["reason"] != "" else "비용이 없다")
+	if h["success"]:
+		c.apply_condition("invisible", -1, "hide", {"stealth_total": h["check"]["total"]})
+	return {"ok": true, "success": h["success"], "check": h["check"]}
 
 
 ## 밀치기(보너스 행동, 인접 대상).

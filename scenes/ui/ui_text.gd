@@ -180,7 +180,7 @@ const TEXT := {
 	"tab_all": {"ko": "전체", "en": "All"},
 	"set_melee": {"ko": "근거리", "en": "Melee"},
 	"set_ranged": {"ko": "원거리", "en": "Ranged"},
-	"camp": {"ko": "캠프로(긴 휴식)", "en": "Go to Camp (Long Rest)"},
+	"camp": {"ko": "캠프로(긴 휴식은 캠프에서)", "en": "Go to Camp (rest there)"},
 	"character": {"ko": "캐릭터", "en": "Character"},
 	"inventory": {"ko": "소지품", "en": "Inventory"},
 	"abilities": {"ko": "능력치", "en": "Abilities"},

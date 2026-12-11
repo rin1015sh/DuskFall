@@ -766,10 +766,7 @@ func _travel(to: String, spawn: String) -> void:
 	exploring = true
 	mode = "move"
 	selected = party[0]
-	world["at_camp"] = RulesDB.get_entry("map", to).get("camp", false)
-	if world["at_camp"]:
-		var r := Rest.long_rest(world, party, {"tiny_hut": true})  # 캠프에 오면 긴 휴식(보급품이 모자라면 부분 휴식)
-		Dice.log_text(UiText.t("camp_rested") % (UiText.t("partial") if r.get("partial", false) else ""))
+	world["at_camp"] = RulesDB.get_entry("map", to).get("camp", false)  # BG3: 캠프에 와도 쉬지 않는다 — 캠프에서 긴 휴식 단추로(2026-12-11)
 	_refresh()
 	_autosave()  # BG3: 지역을 옮기면·긴 휴식하면 자동 저장
 	if _use_fade():
@@ -799,6 +796,9 @@ func _teardown_world(keep: Array) -> void:
 
 
 func _go_camp() -> void:
+	if world.get("at_camp", false):
+		_rest("camp")  # 캠프 안에서 긴 휴식(보급품이 모자라면 부분 휴식)
+		return
 	var why := Travel.can_go_camp(world, selected)
 	if why != "":
 		_notify({"ok": false, "reason": why})
@@ -2201,7 +2201,7 @@ func _toggle_sneak() -> void:
 
 
 func _rest(kind: String) -> void:
-	var r: Dictionary = Rest.short_rest(world, party) if kind == "short" else Rest.long_rest(world, party)
+	var r: Dictionary = Rest.short_rest(world, party) if kind == "short" else Rest.long_rest(world, party, {"tiny_hut": kind == "camp"})
 	_notify(r)
 	_refresh()
 

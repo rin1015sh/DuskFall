@@ -245,3 +245,26 @@ func test_jump_then_move_and_attack() -> void:
 	assert_eq(int(f.turn["action"]), 1, "행동은 그대로")
 	Combat.attack(w, f, g)
 	assert_eq(int(f.turn["action"]), 0, "공격 가능")
+
+
+## 사용자 결정 2026-12-11(BG3 숨기): 밝은 곳·근접이면 못 숨고, 어스름이면 은신 대 수동 지각(DC 15 아님).
+func test_hide_bg3_dim_vs_passive_perception() -> void:
+	var w := make_world(["......"])
+	var rogue := _fighter({"abilities": {"dex": 16}})
+	var g := _goblin()
+	w["grid"].place(rogue, Vector2i(0, 0))
+	w["grid"].place(g, Vector2i(4, 0))
+	assert_false(Combat.hide(w, rogue)["ok"], "밝은 곳에서 보이면 못 숨는다")
+	assert_eq(int(rogue.turn.get("action", 0)), 1, "못 숨으면 비용을 쓰지 않는다")
+	for c in w["grid"].all_cells():
+		w["grid"].set_base_light(c, load("res://scripts/rules/grid_world.gd").Light.DIM)
+	g.senses = []
+	g.darkvision_tiles = 0
+	var pp: int = load("res://scripts/rules/stealth.gd").passive_perception(g)
+	Dice.force([pp - 3 - 1])  # 합계 = 수동 지각 − 1 → 실패
+	var r := Combat.hide(w, rogue)
+	assert_true(r["ok"] and not r["success"], "수동 지각을 못 넘으면 실패: %s" % str(r.get("check", {}).get("total")))
+	rogue.reset_turn()
+	Dice.force([pp - 3 + 1])  # 합계 = 수동 지각 + 1 → 성공(DC 15보다 낮아도)
+	r = Combat.hide(w, rogue)
+	assert_true(r["success"], "수동 지각을 넘으면 숨는다")
