@@ -447,8 +447,12 @@ func _song_of_defence(res: Dictionary) -> void:
 
 func _on_after_attack_roll(res: Dictionary) -> void:
 	if not res.get("preview", false) and res.get("hit", false) and res.get("crit", false):
-		_illusory_self(res)  # 환영 분신은 치명타도 빗나가게 한다
-	if res.get("preview", false) or not res.get("hit", false) or res.get("crit", false):
+		# 치명타: AC를 올리는 반응은 소용없고, 빗나가게 하는 것(환영 분신·저주의 갑옷)과 피해 줄이기(방어의 노래)는 된다(B19)
+		for f: Callable in [_illusory_self, _armour_of_hexes, _song_of_defence]:
+			if res.get("hit", false) and not res.get("forced_miss", false):
+				f.call(res)
+		return
+	if res.get("preview", false) or not res.get("hit", false):
 		return
 	_enemy_hit_reactions(res)
 	if res.get("hit", false) and res["total"] >= res["ac"] + res["ac_bonus"]:
@@ -596,8 +600,9 @@ func _on_spell_cast(ctx: Dictionary) -> void:
 			if not o.spells.has(sid) or payment(o, sid) == "" \
 					or grid.distance_between(o, caster) > Spellcasting.range_tiles(RulesDB.get_entry("spell", sid)):
 				continue
+			var leveled: bool = int(RulesDB.get_entry("spell", str(ctx.get("spell", ""))).get("level", 0)) > 0
 			offer(o, sid, {"cast": ctx}, func() -> void:
-				Spellcasting.cast(world, o, sid, grid.cell_of(caster), {"cast_ctx": ctx}))
+				Spellcasting.cast(world, o, sid, grid.cell_of(caster), {"cast_ctx": ctx}), leveled)  # 자동이면 소마법은 두고 본다(B19)
 
 
 func _on_fall(ctx: Dictionary) -> void:

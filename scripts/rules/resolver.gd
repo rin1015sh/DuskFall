@@ -144,7 +144,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 	var keep_hide: bool = hidden and attacker.has_cap("stealth_attack") and str(attacker.options.get("supreme_sneak", "on")) == "on"
 	if hidden and not keep_hide:
 		attacker.remove_condition("invisible")
-	_portent_attack(res)
+	res["attacker_unseen"] = hidden or (attacker.has_condition("invisible") and not (target.senses.has("see_invisible") or target.senses.has("truesight"))); _portent_attack(res)
 	# 5. 명중 직후 반응(Shield 등)
 	EventBus.on_after_attack_roll.emit(res)
 	_decide_hit(res)

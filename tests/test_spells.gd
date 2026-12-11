@@ -311,3 +311,17 @@ func test_hellish_rebuke_reaction_by_trigger() -> void:
 	Resolver.apply_damage(t, [{"amount": 3, "damage_type": "slashing"}], {"attacker": g})
 	assert_true(g.hp < hp, "공격자가 불 피해를 받았다")
 	assert_eq(int(t.turn.get("reaction", 1)), 0, "반응을 썼다")
+
+
+## B19: 주문 방해 '자동'은 소마법에 3레벨 슬롯을 쓰지 않는다(묻기면 그대로 묻는다).
+func test_counterspell_auto_skips_cantrips() -> void:
+	var w := _world()
+	var wiz := _pc("wizard", 5)
+	var enemy := _pc("wizard", 5, {"team": "enemy"})
+	w["grid"].place(wiz, Vector2i(0, 0))
+	w["grid"].place(enemy, Vector2i(6, 0))
+	wiz.reaction_settings["counterspell"] = "auto"
+	var r := _cast(w, enemy, "fire_bolt", Vector2i(0, 0))
+	assert_false(r.get("countered", false), "불꽃 화살은 두고 본다")
+	assert_eq(wiz.resource("spell_slot_3"), 2)
+	assert_true(wiz.can_react())

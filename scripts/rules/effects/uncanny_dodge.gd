@@ -14,8 +14,8 @@ func apply(ctx: Dictionary) -> Dictionary:
 	var res: Dictionary = ctx["res"]
 	if res.get("target") != c or not res.get("hit", false) or res.get("preview", false):
 		return {"ok": false}
-	if c.has_condition("blinded"):
-		return {"ok": false}
+	if c.has_condition("blinded") or res.get("attacker_unseen", false) or "대상이 공격자를 못 봄" in res.get("ctx", {}).get("advantage", []):
+		return {"ok": false}  # 볼 수 있는 공격자만(투명·어둠 속 공격자 — B19)
 	var used := Features.offer_reaction(c, "uncanny_dodge", {"attack": res}, func() -> void:
 		c.turn["reaction"] = int(c.turn.get("reaction", 1)) - 1
 		res["damage_multiplier"] = float(res.get("damage_multiplier", 1.0)) * 0.5

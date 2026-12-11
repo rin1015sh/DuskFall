@@ -226,3 +226,17 @@ func test_cunning_action() -> void:
 	rogue.reset_turn()
 	var g := _foe()
 	w["grid"].place(g, Vector2i(1, 0))
+
+
+## B19: 교묘한 회피는 볼 수 있는 공격자에게만(투명한 공격자면 못 쓴다).
+func test_uncanny_dodge_needs_to_see_attacker() -> void:
+	var w := _world()
+	var rogue := _pc("rogue", 5)
+	var g := _foe({"abilities": {"str": 16}, "weapon_proficiencies": ["martial"],
+		"weapon_sets": {"melee": {"main": "greatsword", "off": ""}, "ranged": {"main": ""}}})
+	w["grid"].place(rogue, Vector2i(0, 1))
+	w["grid"].place(g, Vector2i(1, 1))
+	g.apply_condition("invisible", -1)
+	Dice.force([18, 18, 6, 6])
+	Combat.attack(w, g, rogue)
+	assert_true(rogue.can_react(), "못 보는 공격자에게는 반응하지 않는다")

@@ -126,3 +126,25 @@ func test_bladesinger() -> void:
 	assert_true(Features.use(w, c, "bladesong")["ok"])
 	assert_eq(c.ac(), ac0 + 2)
 	assert_eq(c.save_bonus("con"), con0 + 2)
+
+
+## B19: 치명타여도 피해를 줄이는 반응(방어의 노래)은 쓸 수 있다 — AC 반응만 소용없다.
+func test_song_of_defence_works_on_crit() -> void:
+	var c := _wz(10, "bladesinger", {"weapons": {"melee": {"main": "rapier", "off": ""}, "ranged": {"main": ""}}})
+	var e := make_creature({"team": "enemy", "hp_max": 100})
+	var w := make_world(["....."])
+	w["grid"].place(c, Vector2i(0, 0))
+	w["grid"].place(e, Vector2i(1, 0))
+	c.reset_turn()
+	assert_true(Features.use(w, c, "bladesong")["ok"])
+	c.refresh_reaction()
+	for k: String in c.known_reactions:
+		c.reaction_settings[k] = "auto"
+	c.hp_max = 200
+	c.hp = 200
+	var atk := {"name": "몽둥이", "bonus": 0, "kind": "melee", "weapon": false, "damage": [{"dice": "30", "damage_type": "bludgeoning"}]}
+	Dice.force([20, 20])
+	var r: Dictionary = load("res://scripts/rules/resolver.gd").attack(e, c, atk, w["grid"].attack_context(e, c))
+	assert_true(r.get("crit", false), "치명타")
+	assert_true(int(r.get("damage_reduction", 0)) >= 5, "방어의 노래로 피해 줄임: %s" % r.get("damage_reduction", 0))
+	assert_false(c.can_react())
