@@ -632,6 +632,7 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 					c.remove_condition(str(a["id"]))
 		if c.dead or c.is_down():
 			return out
+	var was_down_flag: bool = c.has_flag("ends_own_turn")
 	for nxt: Vector2i in p["path"]:
 		if not c.turn.get("disengaged", false) and not free:
 			_opportunity_attacks(world, c, cur, nxt)
@@ -655,6 +656,10 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 			out["stopped"] = "이동 중 쓰러지거나 멈춤"
 			break
 		load("res://scripts/rules/spellcasting.gd").on_moved(world, c)
+		if not was_down_flag and c.has_flag("ends_own_turn"):
+			out["stopped"] = "넘어짐"  # 기름 등에서 넘어지면 그 자리에서 멈춘다(감사 D-11 — BG3)
+			c.turn[budget_key] = maxi(0, int(c.turn[budget_key]))
+			break
 		if grid.cell_of(c) != cur:
 			out["stopped"] = "옮겨짐"  # 관문 등으로 다른 칸에 옮겨지면 남은 경로를 버린다
 			break

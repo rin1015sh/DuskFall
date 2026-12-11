@@ -313,3 +313,17 @@ func test_objects_immune_to_poison_and_fragile_break() -> void:
 	s.tile_damage([Vector2i(1, 0)], "bludgeoning", 1)
 	assert_true(g.object_at(Vector2i(1, 0)).is_empty(), "깨짐 재질은 피해를 받으면 부서진다")
 	assert_eq(g.surface_id(Vector2i(1, 0)), "acid", "내용물이 표면이 된다")
+
+
+func test_slipping_prone_stops_movement() -> void:
+	# 감사 D-11: 얼음·기름에서 넘어지면 그 자리에서 멈춘다(전에는 경로 끝까지 가고 이동력이 음수)
+	var w := make_world(["........"])
+	w["surfaces"].place_surface([Vector2i(1, 0)], "ice")
+	var cr := make_creature({"abilities": {"dex": 10}, "team": "party"})
+	w["grid"].place(cr, Vector2i(0, 0))
+	cr.reset_turn()
+	Dice.force([2])
+	var r: Dictionary = load("res://scripts/rules/combat.gd").move(w, cr, Vector2i(5, 0))
+	assert_true(cr.has_condition("prone"), "넘어짐")
+	assert_eq(w["grid"].cell_of(cr), Vector2i(1, 0), "넘어진 칸에서 멈춘다 %s" % str(r))
+	assert_true(int(cr.turn["movement"]) >= 0, "이동력이 음수가 되지 않는다")
