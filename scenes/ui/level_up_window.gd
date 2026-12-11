@@ -59,6 +59,7 @@ func _ready() -> void:
 func open(w: Dictionary, who: Node) -> void:
 	world = w
 	c = who
+	_feat_cache.clear()  # 다른 파티원·다음 향상 레벨에 옛 재주 목록이 남지 않게(감사 D6)
 	visited = {"class": true}
 	step = "class"
 	mc_open = false

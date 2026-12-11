@@ -49,3 +49,9 @@ func test_choose_feats_give_something() -> void:
 	assert_true(ss.spells.size() > before.spells.size(), "주문 저격: 소마법 1")
 	var ma := _level_with_feat("martial_adept")
 	assert_eq((ma.get_meta("special_attacks", []) as Array).size(), 2, "전투 기법 연마: 기법 2")
+
+
+func test_ritual_caster_offers_only_rituals() -> void:
+	# 감사 D5: 의식 시전자 재주가 의식이 아닌 주문(Longstrider·Jump·Disguise Self·Speak with Dead)을 줬다 — BG3 의식 목록대로
+	for sid: String in RulesDB.get_entry("feat", "ritual_caster")["choose"]["from"]:
+		assert_true(bool(RulesDB.get_entry("spell", sid).get("cast", {}).get("ritual", false)), sid + "은(는) 의식")

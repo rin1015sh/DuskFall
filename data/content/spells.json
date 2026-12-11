@@ -2050,7 +2050,7 @@
       "granted_by": [],
       "cast": {
         "cost": "action",
-        "ritual": false,
+        "ritual": true,
         "explore_only": false
       },
       "range": {
@@ -2105,7 +2105,7 @@
       "granted_by": [],
       "cast": {
         "cost": "action",
-        "ritual": false,
+        "ritual": true,
         "explore_only": false
       },
       "range": {
@@ -2702,7 +2702,7 @@
       "granted_by": [],
       "cast": {
         "cost": "bonus_action",
-        "ritual": false,
+        "ritual": true,
         "explore_only": false
       },
       "range": {
@@ -4268,7 +4268,7 @@
       ],
       "cast": {
         "cost": "bonus_action",
-        "ritual": false,
+        "ritual": true,
         "explore_only": false
       },
       "range": {
@@ -4650,7 +4650,7 @@
       ],
       "cast": {
         "cost": "action",
-        "ritual": false,
+        "ritual": true,
         "explore_only": false
       },
       "range": {
@@ -7255,7 +7255,7 @@
       "granted_by": [],
       "cast": {
         "cost": "action",
-        "ritual": false,
+        "ritual": true,
         "explore_only": false
       },
       "range": {
