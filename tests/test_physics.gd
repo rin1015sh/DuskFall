@@ -80,6 +80,22 @@ func test_shove_off_ledge_falls() -> void:
 	assert_false(t.has_condition("prone"), "BG3: 최대 HP 25% 이하 낙하 피해는 넘어지지 않는다")
 
 
+func test_fall_onto_web_no_damage() -> void:
+	var g := make_grid(["4400000"])
+	var s := make_surfaces(g)
+	s.place_surface([Vector2i(4, 0)], "web")
+	var f := _shover()
+	var t := make_creature({"weight_kg": 70.0, "hp_max": 30, "abilities": {"str": 8, "dex": 8}})
+	g.place(f, Vector2i(0, 0))
+	g.place(t, Vector2i(1, 0))
+	Dice.force([20])
+	var r := Physics.shove(g, f, t)
+	assert_true(r["success"])
+	assert_true(r["fall"]["prevented"], "BG3: 거미줄에 떨어지면 낙하 피해 없음")
+	assert_eq(r["fall"]["damage"], 0)
+	assert_eq(t.hp, t.hp_max)
+
+
 func test_shove_landing_surface_applies() -> void:
 	var g := make_grid(["......"])
 	var s := make_surfaces(g)

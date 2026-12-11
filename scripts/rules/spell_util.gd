@@ -119,7 +119,7 @@ static func pull(ctx: Dictionary, t: Node, toward: Vector2i, n: int) -> int:
 		g.move_creature(t, cur)
 		var drop: int = g.height(start) - g.height(cur)
 		if drop > 0:
-			Physics.fall(t, drop)
+			Physics.fall(t, drop, g.surface_id(cur))
 	return moved
 
 

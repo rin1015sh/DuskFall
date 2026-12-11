@@ -111,7 +111,7 @@ static func shove(grid: Node, shover: Node, target: Node, ally: bool = false, li
 	plan["success"] = true
 	grid.move_creature(target, plan["landing"])
 	if plan["fall_levels"] > 0:
-		plan["fall"] = fall(target, plan["fall_levels"])
+		plan["fall"] = fall(target, plan["fall_levels"], grid.surface_id(plan["landing"]))
 	return plan
 
 
@@ -123,9 +123,10 @@ static func _best_save(target: Node) -> String:
 
 ## 낙하. on_fall 훅을 먼저 보내고(리스너가 ctx["prevented"] = true로 막는다), 높이 2단계마다 1d6 타격.
 ## 피해를 받으면 넘어진다(SRD Falling).
-static func fall(creature: Node, levels: int) -> Dictionary:
+## landing: 내려앉은 칸의 표면 id — 거미줄이면 피해 없음(BG3, 감사 P3).
+static func fall(creature: Node, levels: int, landing: String = "") -> Dictionary:
 	var meters := levels * FALL_STEP_M
-	var ctx := {"creature": creature, "levels": levels, "meters": meters, "prevented": false}
+	var ctx := {"creature": creature, "levels": levels, "meters": meters, "prevented": landing == "web"}
 	for m in creature.modifier_entries():  # 깃털 낙하(BG3 보너스 행동 강화): 낙하 피해 면역
 		var e: Dictionary = m["effect"]
 		if e.get("type") == "modify" and e.get("stat") == "fall_damage" and int(e.get("set", 1)) == 0:
@@ -202,7 +203,7 @@ static func throw_hit(grid: Node, thrower: Node, target: Node, weight_kg: float,
 			grid.move_creature(target, nxt)
 			out["pushed"] = true
 			if drop > 0:
-				out["fall"] = fall(target, drop)
+				out["fall"] = fall(target, drop, grid.surface_id(nxt))
 	if weight_kg > target.weight_kg:
 		target.apply_condition("prone", -1)
 		out["prone"] = true

@@ -594,7 +594,7 @@ static func _push_up_to(world: Dictionary, from: Node, target: Node, n: int) -> 
 		grid.move_creature(target, cur)
 		var drop: int = grid.height(start) - grid.height(cur)
 		if drop > 0:
-			Physics.fall(target, drop)
+			Physics.fall(target, drop, grid.surface_id(cur))
 	return moved
 
 
@@ -874,7 +874,7 @@ static func jump(world: Dictionary, c: Node, to: Vector2i) -> Dictionary:
 	var drop: int = grid.height(from) - grid.height(to)
 	var out := {"ok": true}
 	if drop >= 2:
-		out["fall"] = Physics.fall(c, drop)
+		out["fall"] = Physics.fall(c, drop, grid.surface_id(to))
 	return out
 
 

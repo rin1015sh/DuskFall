@@ -144,7 +144,7 @@ func jump(c: Node, to: Vector2i) -> bool:
 	pos[c] = center_of(c, to)
 	var drop: int = grid.height(from) - grid.height(to)
 	if drop >= 2:
-		Physics.fall(c, drop)
+		Physics.fall(c, drop, grid.surface_id(to))
 	return true
 
 
