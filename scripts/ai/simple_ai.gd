@@ -512,9 +512,10 @@ static func _cast_best_area(world: Dictionary, c: Node) -> void:
 			if Spellcasting.can_cast(world, c, sid, cell) != "":
 				continue
 			var cells := Spellcasting.area_cells(world, c, spell, cell)
-			var hit: Array = preload("res://scripts/rules/area.gd").creatures_in(grid, cells)
+			# 실제로 맞는 생물(주문 대상 규칙 그대로) — 시전자 자신도 friends에 센다(감사 D-10: 화구로 자기 피격)
+			var hit: Array = Spellcasting.targets_for(world, c, spell, cell, cells, {}, int(spell.get("level", 0)))
 			var foes := hit.filter(func(o: Node) -> bool: return c.is_hostile_to(o) and not o.dead).size()
-			var friends := hit.filter(func(o: Node) -> bool: return not c.is_hostile_to(o) and o != c).size()
+			var friends := hit.filter(func(o: Node) -> bool: return not c.is_hostile_to(o)).size()
 			if SpellRoles.role_of(spell) == "aura":
 				var rad := int(spell.get("area", {}).get("radius_tiles", 3)) + 1
 				foes = _foes(world, c).filter(func(o: Node) -> bool: return grid.distance_between(c, o) <= rad).size()

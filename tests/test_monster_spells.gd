@@ -78,3 +78,23 @@ func test_caster_controls_first() -> void:
 	AI.monster_turn(w, f)
 	assert_eq(f.resource("innate_command"), 1, "다음 턴엔 명령(집중 없는 제압)")
 	assert_eq(f.resource("innate_hold_person"), 0, "하루 횟수는 그대로")
+
+
+func test_ai_area_spell_avoids_hitting_self() -> void:
+	# 감사 D-10: 적 시전자가 붙어 있는 적들에게 화구를 쏴서 자기도 맞았다 — 시전자도 '아군'으로 센다
+	var Builder := load("res://scripts/rules/character_builder.gd")
+	var c: Node = own(Builder.build(Builder.default_spec("sorcerer", 5))["creature"])  # 위저드 기본은 방출학파(주문 조각 — 자기 보호)
+	c.team = "enemy"
+	if not c.spells.has("fireball"):
+		c.spells.append("fireball")
+	var w := make_world(["..........", "..........", "..........", ".........."])
+	w["grid"].place(c, Vector2i(1, 1))
+	var a := make_creature({"team": "party", "hp_max": 60})
+	var b := make_creature({"team": "party", "hp_max": 60})
+	w["grid"].place(a, Vector2i(2, 1))
+	w["grid"].place(b, Vector2i(2, 2))
+	c.reset_turn()
+	var hp: int = c.hp
+	AI._cast_best_area(w, c)
+	assert_eq(c.hp, hp, "자기를 범위에 넣지 않는다")
+	Spellcasting.instances.clear()
