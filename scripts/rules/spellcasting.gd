@@ -500,6 +500,14 @@ static func free_cast_feature(c: Node, spell: Dictionary) -> String:
 
 
 ## 그 레벨 이상에서 가장 낮은 남은 슬롯(주문 슬롯, 멀티클래스면 계약 마법 슬롯 pact_slot_N도 — SRD).
+## 슬롯이 없어 못 쓰나(can_cast와 단축 막대가 같은 기준 — 감사 D-15): 의식·횟수 없음·기능 무료 시전·계약 슬롯·타고난 횟수(마법 입문 등)는 슬롯 없이도.
+static func lacks_slot(world: Dictionary, caster: Node, spell_id: String) -> bool:
+	var spell := RulesDB.get_entry("spell", spell_id)
+	if int(spell.get("level", 0)) <= 0 or ritual_free(world, spell) or spell_id in caster.get_meta("at_will", []) or free_cast_feature(caster, spell) != "":
+		return false
+	return _slot(caster, int(spell["level"])) == "" and caster.resource(innate_res(caster, spell_id)) <= 0
+
+
 static func _slot(c: Node, level: int) -> String:
 	for lv in range(maxi(level, 1), 10):
 		for key: String in ["spell_slot_%d", "pact_slot_%d"]:

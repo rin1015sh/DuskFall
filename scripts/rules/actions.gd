@@ -192,14 +192,8 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 		return "남은 횟수가 없다"
 	if key.begins_with("feature:") and not Features.condition_ok(c, d):
 		return "지금은 쓸 수 없다"
-	if key.begins_with("spell:"):
-		var sp: Dictionary = d["spell"]
-		if int(sp.get("level", 0)) > 0:
-			var any := false
-			for l in range(int(sp["level"]), 10):
-				any = any or c.resource("spell_slot_%d" % l) > 0
-			if not any:
-				return "주문 슬롯이 없다"
+	if key.begins_with("spell:") and Spellcasting.lacks_slot(world, c, key.trim_prefix("spell:")):
+		return "주문 슬롯이 없다"
 	match key:
 		"stand_up":
 			if not c.has_condition("prone"):

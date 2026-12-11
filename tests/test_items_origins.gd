@@ -63,3 +63,17 @@ func test_magic_initiate_grants_spells_and_innate_cast() -> void:
 	bad["asi"] = {"4": {"feat": "magic_initiate_wizard"}}
 	bad["magic_initiate_wizard"] = {"cantrips": ["sacred_flame"], "spells": []}
 	assert_true(Array(Builder.validate(bad)).any(func(e: String) -> bool: return e.contains("sacred_flame")), "다른 목록 주문은 오류")
+
+
+func test_hotbar_slot_check_matches_engine() -> void:
+	# 감사 D-15: 단축 막대가 주문 슬롯만 봐서 마법 입문 1회 시전(슬롯 없는 전사)이 화면에서 막혔다
+	var spec := Builder.default_spec("fighter", 4)
+	spec["asi"] = {"4": {"feat": "magic_initiate_wizard"}}
+	spec["magic_initiate_wizard"] = {"cantrips": ["fire_bolt", "light"], "spells": ["magic_missile"]}
+	var c := _pc(spec)
+	var w := make_world(["....."])
+	w["grid"].place(c, Vector2i(0, 0))
+	c.reset_turn()
+	assert_eq(Actions.unavailable(w, c, "spell:magic_missile"), "", "타고난 1회로 쓸 수 있다")
+	c.resources["innate_magic_missile"]["current"] = 0
+	assert_eq(Actions.unavailable(w, c, "spell:magic_missile"), "주문 슬롯이 없다", "다 쓰면 막힌다")
