@@ -1240,10 +1240,9 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 			target.remove_condition(cid)  # 피해를 받으면 끝나는 상태(언데드 퇴치·적 퇴치)
 		target.remove_meta("end_on_damage")
 	EventBus.on_damage_taken.emit(info)
-	# 피해를 받으면 끝나는 상태(Sleep·Hypnotic Pattern — params.ends_on_damage)
+	# 피해를 받으면 끝나는 상태(Sleep·Hypnotic Pattern — params.ends_on_damage, 빙결 — ends_on_damage_types)
 	for cond in target.conditions.duplicate():
-		if total > 0 and (cond.get("params", {}).get("ends_on_damage", false) \
-				or RulesDB.get_entry("condition", str(cond["id"])).get("ends_on_damage", false)):
+		if total > 0 and target.damage_ends(cond, out["by_type"]):
 			target.remove_condition(cond["id"])
 	# 피해를 받으면 유리로 다시 내성(Hideous Laughter — params.save_on_damage)
 	for cond in target.conditions.duplicate():

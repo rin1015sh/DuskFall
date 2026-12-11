@@ -308,6 +308,7 @@ func begin_turn(c: Node) -> void:
 	if world.get("surfaces") != null:
 		world["surfaces"].creature_turn_start(c)
 	Resolver.start_turn(c, {"in_combat": in_combat})
+	c.tick_conditions("start_turn")  # tick start_turn 상태(BG3 냉기·빙결·감전): 턴 시작 효과 뒤 지속시간 −1
 	load("res://scripts/rules/spellcasting.gd").on_turn_start(world, c)
 	for k: String in c.cooldowns.keys():
 		c.cooldowns[k] = maxi(int(c.cooldowns[k]) - 1, 0)

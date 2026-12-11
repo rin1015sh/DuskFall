@@ -1,5 +1,6 @@
 extends "res://tests/test_case.gd"
 ## 상태이상과 중첩 규칙(룰북 4단계 '상태이상', '중첩 규칙').
+const Resolver := preload("res://scripts/rules/resolver.gd")
 
 
 func test_same_condition_keeps_longest() -> void:
@@ -169,3 +170,58 @@ func test_same_condition_two_casters_survives_first_ending() -> void:
 	assert_true(t.has_condition("frightened"), "두 번째 시전자가 붙잡고 있다")
 	SC.end_instance(9002)
 	assert_false(t.has_condition("frightened"), "둘 다 끝나면 풀린다")
+
+
+# ---------- BG3 냉기·빙결·감전과 지속 시점(감사 D-6, changes/4 2026-12-11) ----------
+
+func test_chilled_plus_wet_freezes() -> void:
+	var c := make_creature({"hp_max": 40})
+	c.apply_condition("chilled")
+	assert_true(c.vulnerable_to("cold") and c.resists("fire"), "냉기: 냉기 취약·화염 저항")
+	c.apply_condition("wet")
+	assert_true(c.has_condition("frozen"), "냉기 + 젖음 → 빙결")
+	assert_false(c.has_condition("chilled") or c.has_condition("wet"), "둘 다 없어진다")
+	assert_true(c.is_incapacitated(), "빙결은 무력화")
+	assert_false(c.apply_condition("burning"), "빙결은 연소 면역")
+	var d := make_creature()
+	d.apply_condition("wet")
+	d.apply_condition("chilled")
+	assert_true(d.has_condition("frozen"), "순서가 바뀌어도 빙결")
+
+
+func test_frozen_shatters_on_bludgeoning_only() -> void:
+	var c := make_creature({"hp_max": 40})
+	c.apply_condition("frozen")
+	Resolver.apply_damage(c, [{"amount": 3, "damage_type": "piercing"}])
+	assert_true(c.has_condition("frozen"), "관통은 깨지 못한다")
+	Resolver.apply_damage(c, [{"amount": 3, "damage_type": "bludgeoning"}])
+	assert_false(c.has_condition("frozen"), "타격에 깨진다")
+	assert_eq(c.hp, 40 - 3 - 6, "깨는 타격은 취약(×2)")
+
+
+func test_tick_phase_start_vs_end() -> void:
+	var w := make_world(["..."])
+	var c := make_creature({"hp_max": 40})
+	w["grid"].place(c, Vector2i(0, 0))
+	c.apply_condition("chilled", 1)
+	c.apply_condition("stunned", 1)
+	w["turns"].begin_turn(c)
+	assert_false(c.has_condition("chilled"), "냉기(tick start_turn)는 턴 시작에 줄어 풀린다")
+	assert_true(c.has_condition("stunned"), "기절(기본 end_turn)은 그 턴을 잃게 한다")
+	w["turns"].end_turn(c)
+	assert_false(c.has_condition("stunned"))
+
+
+func test_electrified_water_electrocutes() -> void:
+	var w := make_world(["..."])
+	w["surfaces"].place_surface([Vector2i(1, 0)], "electrified_water")
+	var c := make_creature({"hp_max": 40})
+	w["grid"].place(c, Vector2i(0, 0))
+	w["grid"].move_creature(c, Vector2i(1, 0))
+	assert_true(c.has_condition("wet") and c.has_condition("electrocuted"), "들어가면 젖음·감전")
+	assert_eq(c.hp, 40, "피해는 턴 시작에")
+	w["grid"].move_creature(c, Vector2i(2, 0))
+	Dice.force([3])
+	w["turns"].begin_turn(c)
+	assert_eq(c.hp, 34, "감전 1d4 = 3, 젖음 취약 ×2")
+	assert_eq(c.condition_instance("electrocuted")["turns_left"], 1, "지속은 턴 시작에 −1")

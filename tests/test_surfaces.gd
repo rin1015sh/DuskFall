@@ -163,17 +163,15 @@ func test_surface_save_dc() -> void:
 	assert_true(cr2.has_condition("prone"), "주문이 만든 표면은 시전자 DC(15)")
 
 
-func test_water_wets_and_electrified_doubles() -> void:
+func test_water_wets_and_electrified_electrocutes() -> void:
 	var gs := _setup(["..."])
 	var g: Node = gs[0]
 	var s: Node = gs[1]
 	_put(s, Vector2i(1, 0), "electrified_water")
 	var cr := make_creature({"hp_max": 30})
 	g.place(cr, Vector2i(0, 0))
-	Dice.force([3])
 	g.move_creature(cr, Vector2i(1, 0))
-	assert_true(cr.has_condition("wet"))
-	assert_eq(cr.hp, 24, "젖음 취약으로 3 × 2")
+	assert_true(cr.has_condition("wet") and cr.has_condition("electrocuted"), "전기 물: 젖음 + 감전(BG3 — 피해는 감전이 턴 시작에)")
 
 
 func test_web_save_only_on_enter() -> void:
@@ -372,3 +370,15 @@ func test_ranged_object_attack_needs_line_of_sight() -> void:
 	var r: Dictionary = load("res://scripts/rules/combat.gd").attack_object(w, a, Vector2i(4, 1))
 	assert_false(r.get("ok", true), "벽 너머는 못 쏜다 %s" % str(r))
 	assert_false(w["grid"].object_at(Vector2i(4, 1)).is_empty(), "통이 그대로")
+
+
+func test_ice_chills() -> void:
+	var gs := _setup(["..."])
+	var g: Node = gs[0]
+	var s: Node = gs[1]
+	_put(s, Vector2i(1, 0), "ice")
+	var cr := make_creature({"hp_max": 30})
+	g.place(cr, Vector2i(1, 0))
+	Dice.force([20])
+	s.creature_turn_start(cr)
+	assert_true(cr.has_condition("chilled"), "얼음 위에서 턴을 시작하면 냉기(BG3)")

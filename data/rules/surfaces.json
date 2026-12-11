@@ -56,7 +56,13 @@
           }
         ]
       },
-      "source": "original"
+      "source": "original",
+      "on_enter_or_turn_start": [
+        {
+          "type": "apply_condition",
+          "id": "chilled"
+        }
+      ]
     },
     {
       "id": "oil",
@@ -142,9 +148,8 @@
           "id": "wet"
         },
         {
-          "type": "damage",
-          "dice": "1d4",
-          "damage_type": "lightning"
+          "type": "apply_condition",
+          "id": "electrocuted"
         }
       ],
       "source": "original",

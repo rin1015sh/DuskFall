@@ -6095,6 +6095,10 @@
             "stat": "speed_tiles",
             "add": -2,
             "until": "start_of_caster_next_turn"
+          },
+          {
+            "type": "apply_condition",
+            "id": "chilled"
           }
         ]
       },
@@ -10436,6 +10440,10 @@
             "type": "damage",
             "dice": "8d8",
             "damage_type": "cold"
+          },
+          {
+            "type": "apply_condition",
+            "id": "chilled"
           }
         ],
         "success": [

@@ -620,6 +620,20 @@
           "type": "boolean",
           "description": "회복을 받으면 풀린다(BG3 출혈·불구 등)"
         },
+        "tick": {
+          "enum": ["end_turn", "start_turn"],
+          "description": "지속시간이 줄어드는 때(기본 end_turn — BG3 기절류. start_turn — BG3 냉기·감전)"
+        },
+        "combines": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "이 상태가 걸릴 때 키 상태가 있으면 둘 다 없애고 값 상태를 건다(냉기 + 젖음 → 빙결)"
+        },
+        "ends_on_damage_types": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "이 유형 피해를 받으면 풀린다(BG3 빙결: 타격·천둥·역장)"
+        },
         "ends_on_damage": {
           "type": "boolean",
           "description": "피해를 받으면 풀린다(BG3 균형 잃음)"

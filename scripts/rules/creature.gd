@@ -417,6 +417,10 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 		return false
 	if source is Node and str(source.creature_type) in get_meta("condition_immunity_from", {}).get(id, []):
 		return false  # 자연의 수호(대지 회합): 원소·요정이 거는 매혹·공포 면역
+	for other: String in def.get("combines", {}):
+		if has_condition(other):
+			remove_condition(other)  # 상태 조합(BG3 냉기 + 젖음 → 빙결): 둘 다 없어지고 결과 상태가 걸린다
+			return apply_condition(str(def["combines"][other]), 0, source)
 	if turns == 0:
 		turns = int(def.get("default_duration_turns", -1))
 	for r: String in def.get("removes_on_apply", []):
@@ -467,17 +471,31 @@ func remove_condition(id: String) -> bool:
 
 
 ## 지속시간을 1턴 줄이고 끝난 상태를 푼다. 언제 부를지는 3단계 TurnManager가 정한다.
-func tick_conditions() -> void:
+## phase: 상태 정의의 tick("end_turn" 기본 · "start_turn" — BG3 냉기·빙결·감전은 턴 시작에 줄어든다, 감사 D-6).
+func tick_conditions(phase: String = "end_turn") -> void:
 	for inst in conditions.duplicate():
-		if inst["turns_left"] > 0:
+		if inst["turns_left"] > 0 and str(RulesDB.get_entry("condition", inst["id"]).get("tick", "end_turn")) == phase:
 			inst["turns_left"] -= 1
 			if inst["turns_left"] == 0:
 				remove_condition(inst["id"])
+	if phase != "end_turn":
+		return
 	for m in extra_modifiers.duplicate():
 		if m.get("turns_left", -1) > 0:
 			m["turns_left"] -= 1
 			if m["turns_left"] == 0:
 				extra_modifiers.erase(m)
+
+
+## 이 피해로 상태가 풀리는가: ends_on_damage(정의·params) 또는 ends_on_damage_types(그 유형 피해만 — BG3 빙결은 타격·천둥·역장에 깨진다).
+func damage_ends(cond: Dictionary, by_type: Dictionary) -> bool:
+	var def := RulesDB.get_entry("condition", str(cond["id"]))
+	if cond.get("params", {}).get("ends_on_damage", false) or def.get("ends_on_damage", false):
+		return true
+	for t: String in def.get("ends_on_damage_types", []):
+		if int(by_type.get(t, 0)) > 0:
+			return true
+	return false
 
 
 func _longer(a: int, b: int) -> bool:

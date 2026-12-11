@@ -372,6 +372,7 @@
         "en": "Wet"
       },
       "category": "environment",
+      "combines": {"chilled": "frozen"},
       "stack": "keep_longest",
       "default_duration_turns": 2,
       "modifiers": [
@@ -400,6 +401,107 @@
         "coated_weapon"
       ],
       "notes_ko": "물에서 나온 뒤 2턴. 연소와 함께 있을 수 없다(4단계 중첩 규칙 5).",
+      "source": "original"
+    },
+    {
+      "id": "chilled",
+      "name": {
+        "ko": "냉기",
+        "en": "Chilled"
+      },
+      "category": "environment",
+      "stack": "keep_longest",
+      "default_duration_turns": 2,
+      "tick": "start_turn",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "damage_vulnerability",
+          "damage_types": [
+            "cold"
+          ]
+        },
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "fire"
+          ]
+        }
+      ],
+      "removes_on_apply": [
+        "burning"
+      ],
+      "combines": {
+        "wet": "frozen"
+      },
+      "notes_ko": "BG3 냉기: 냉기 취약·화염 저항. 젖음과 만나면 빙결. 지속은 턴 시작에 준다(changes/4 2026-12-11).",
+      "source": "original"
+    },
+    {
+      "id": "frozen",
+      "name": {
+        "ko": "빙결",
+        "en": "Frozen"
+      },
+      "category": "environment",
+      "stack": "keep_longest",
+      "default_duration_turns": 1,
+      "includes": [
+        "incapacitated"
+      ],
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "damage_vulnerability",
+          "damage_types": [
+            "bludgeoning",
+            "thunder",
+            "force"
+          ]
+        },
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "fire"
+          ]
+        }
+      ],
+      "condition_immunities": [
+        "burning"
+      ],
+      "removes_on_apply": [
+        "burning"
+      ],
+      "ends_on_damage_types": [
+        "bludgeoning",
+        "thunder",
+        "force"
+      ],
+      "notes_ko": "BG3 빙결(냉기 + 젖음): 무력화 1턴, 타격·천둥·역장 취약(맞으면 깨져 풀린다), 화염 저항, 연소 면역. 지속은 턴 끝에 줄어 한 턴을 잃는다.",
+      "source": "original"
+    },
+    {
+      "id": "electrocuted",
+      "name": {
+        "ko": "감전",
+        "en": "Electrocuted"
+      },
+      "category": "environment",
+      "stack": "keep_longest",
+      "default_duration_turns": 2,
+      "tick": "start_turn",
+      "hooks": {
+        "on_turn_start": [
+          {
+            "type": "damage",
+            "dice": "1d4",
+            "damage_type": "lightning"
+          }
+        ]
+      },
+      "notes_ko": "BG3 감전(전기 물): 턴 시작마다 번개 1d4, 지속도 턴 시작에 준다.",
       "source": "original"
     },
     {
