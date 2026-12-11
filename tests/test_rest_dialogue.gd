@@ -195,6 +195,14 @@ func test_theft_witnessed_in_cone() -> void:
 	r = Interact.take_loot(w, thief, Vector2i(0, 0))
 	assert_false(r.has("witness"), "등 뒤에서는 안 들킨다")
 	assert_eq(w["inspiration"], 1, "범죄자 목표(몰래 훔치기)")
+	# 대화가 없는 소유물(B11): 들키면 그 무리가 적대로
+	shop.facing = Vector2i(-1, 0)
+	w.erase("pending_dialogue")
+	g.place_object(Vector2i(0, 0), {"id": "chest", "loot": {"gold": 5}, "owner": "merchants"})
+	r = Interact.take_loot(w, thief, Vector2i(0, 0))
+	assert_true(r.has("witness"))
+	assert_false(w.has("pending_dialogue"), "대화 없음")
+	assert_eq(shop.team, "enemy", "목격한 무리가 적대")
 
 
 func test_save_and_restore() -> void:

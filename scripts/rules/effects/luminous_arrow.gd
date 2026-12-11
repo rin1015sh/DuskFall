@@ -19,7 +19,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	var n := 2 if c.has_cap("twinkling_constellations") else 1
 	var atk := {"name": "빛의 화살", "bonus": c.proficiency_bonus + c.ability_mod("wis"), "kind": "ranged", "weapon": false, "spell": "luminous_arrow",
 		"damage": [{"dice": "%dd8%+d" % [n, c.ability_mod("wis")], "damage_type": "radiant"}], "magical": true}
-	var r := Resolver.attack(c, t, atk, w["grid"].attack_context(c, t))
+	var r := spell_attack(ctx, c, t, atk)
 	if w.get("turns") != null:
 		w["turns"].notify_hostile_action(c)
 	r["ok"] = true

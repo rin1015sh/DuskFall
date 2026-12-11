@@ -74,7 +74,11 @@ func test_devils_sight_sees_magical_darkness() -> void:
 	assert_true(g.can_see(wl, foe), "어둠 속 적을 본다")
 	assert_false(g.can_see(dwarf, foe), "보통 암시야는 못 본다")
 	g.set_cloud(Vector2i(20, 0), {"id": "magical_darkness", "turns_left": -1, "source": null, "dc": 12})
-	assert_eq(g.obscurity_for(wl, Vector2i(20, 0)), 2, "16칸 밖 마법 어둠은 못 본다")
+	assert_eq(g.obscurity_for(wl, Vector2i(20, 0)), 1, "16칸(24m) 밖 마법 어둠은 가볍게 가려짐(BG3, B20)")
+	g.set_cloud(Vector2i(10, 0), {"id": "fog", "turns_left": -1, "source": null, "dc": 12})
+	assert_eq(g.obscurity_for(wl, Vector2i(10, 0)), 0, "안개 구름도 꿰뚫어 본다(BG3, B20)")
+	assert_eq(g.obscurity_for(dwarf, Vector2i(10, 0)), 2, "보통 생물에게 안개는 심하게 가려짐")
+	g.set_cloud(Vector2i(10, 0), null)
 	# 어둠 안으로 들어가도 실명이 되지 않고, 밖을 본다
 	g.move_creature(wl, Vector2i(4, 0))
 	assert_false(wl.has_condition("blinded"), "악마의 시야는 어둠 안에서 실명이 아니다")

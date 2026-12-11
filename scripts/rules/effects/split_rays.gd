@@ -26,6 +26,6 @@ func apply(ctx: Dictionary) -> Dictionary:
 			continue
 		var atk := {"name": "Scorching Ray", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false,
 			"damage": [{"dice": "2d6", "damage_type": "fire"}]}
-		if Resolver.attack(c, t, atk, grid.attack_context(c, t))["hit"]:
+		if spell_attack(ctx, c, t, atk)["hit"]:
 			hits += 1
 	return {"ok": true, "hits": hits}

@@ -132,6 +132,10 @@
         "ignores_darkvision": {
           "type": "boolean"
         },
+        "devils_sight": {
+          "type": "boolean",
+          "description": "악마의 시야(see_magical_darkness)가 이 구름을 꿰뚫어 본다(BG3 안개 구름 — 마법 어둠은 ignores_darkvision으로)"
+        },
         "coats": {
           "enum": [
             "fire",

@@ -16,8 +16,8 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if t == null or t == c:
 		return {"ok": false, "reason": "대상이 없다"}
 	var dice := Spellcasting.scaled_dice(c, ctx["spell"], "3d6", int(ctx["slot"]))
-	var r := Resolver.attack(c, t, {"name": "Vampiric Touch", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "melee",
-		"weapon": false, "spell": true, "damage": [{"dice": dice, "damage_type": "necrotic"}]}, grid.attack_context(c, t))
+	var r := spell_attack(ctx, c, t, {"name": "Vampiric Touch", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "melee",
+		"weapon": false, "spell": true, "damage": [{"dice": dice, "damage_type": "necrotic"}]})
 	if r["hit"]:
 		Resolver.heal(c, int(r["damage"]["total"]) / 2, c)
 	if not ctx["opts"].get("no_slot", false):

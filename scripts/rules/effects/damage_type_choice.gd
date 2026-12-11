@@ -29,7 +29,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 		return {"ok": false, "reason": "대상이 없다"}
 	var dice := Spellcasting.scaled_dice(c, spell, "3d8" if choice == "thunder" else "2d8", int(ctx["slot"]))
 	var atk := {"name": "Chromatic Orb", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false, "damage": []}
-	var r := Resolver.attack(c, t, atk, grid.attack_context(c, t))
+	var r := spell_attack(ctx, c, t, atk)
 	if not r["hit"]:
 		return {"ok": true, "hit": false}
 	var roll := Dice.roll(dice, "Chromatic Orb", r["crit"])

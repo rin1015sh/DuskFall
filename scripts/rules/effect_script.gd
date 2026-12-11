@@ -19,3 +19,10 @@ func apply(_ctx: Dictionary) -> Dictionary:
 ## 다시 쓰기(주문 데이터 recast — 번개 부르기·마녀 화살 등): 살아 있는 인스턴스로 슬롯 없이 다시 발동한다. ctx는 apply와 같고 instance는 그 인스턴스.
 func recast(_ctx: Dictionary) -> Dictionary:
 	return {"ok": false, "reason": "다시 쓸 수 없는 주문"}
+
+
+## 주문 공격 한 번(B18): 격자 공격 맥락에 상황 보정(무리 전술·어둠·엄폐 — Combat.spell_attack_context)을 더해 Resolver.attack.
+func spell_attack(ctx: Dictionary, c: Node, t: Node, atk: Dictionary) -> Dictionary:
+	var actx: Dictionary = load("res://scripts/rules/combat.gd").spell_attack_context(ctx["world"], c, t, atk)
+	return load("res://scripts/rules/resolver.gd").attack(c, t, atk, actx)
+

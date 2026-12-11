@@ -99,3 +99,19 @@ func test_out_of_range_is_not_blocked() -> void:
 	var p := Combat.preview_attack(w, f, e)
 	assert_false(p["valid"])
 	assert_false(p.get("blocked", false), "사거리 밖은 가로막힘이 아니다")
+
+
+## 스크립트 주문 공격(빙결 단검·분할 광선 등)도 같은 상황 수정치를 받는다(B18 — EffectScript.spell_attack).
+func test_script_spell_attack_gets_pack_tactics() -> void:
+	var w := make_world(["......"])
+	var c := _archer()
+	c.caps.append("pack_tactics")
+	var ally := make_creature({"team": "party", "hp_max": 20})
+	var e := _foe()
+	w["grid"].place(c, Vector2i(0, 0))
+	w["grid"].place(e, Vector2i(4, 0))
+	w["grid"].place(ally, Vector2i(5, 0))
+	var s: Object = load("res://scripts/rules/effects/split_rays.gd").new()
+	var r: Dictionary = s.spell_attack({"world": w}, c, e, {"name": "t", "bonus": 5, "kind": "ranged", "weapon": false, "spell": true,
+		"damage": [{"dice": "1", "damage_type": "fire"}]})
+	assert_true("무리 전술" in r["advantage"])

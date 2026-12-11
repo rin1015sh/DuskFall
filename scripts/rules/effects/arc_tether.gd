@@ -16,8 +16,8 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if t == null or t == c:
 		return {"ok": false, "reason": "대상이 없다"}
 	var dice := Spellcasting.damage_dice(c, ctx["spell"], "1d12", int(ctx["slot"]), "lightning")
-	var res := Resolver.attack(c, t, {"name": "Arc Tether", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false,
-		"spell": true, "damage": [{"dice": dice, "damage_type": "lightning"}]}, U.grid(ctx).attack_context(c, t))
+	var res := spell_attack(ctx, c, t, {"name": "Arc Tether", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false,
+		"spell": true, "damage": [{"dice": dice, "damage_type": "lightning"}]})
 	if res.get("hit", false) and not t.dead:
 		ctx["instance"]["tether"] = t
 		ctx["instance"]["targets"].append(t)

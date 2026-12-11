@@ -1033,8 +1033,8 @@ func _blocks_sight(c: Vector2i, walls_only: bool, through_magic_dark: bool = fal
 	if cid == "":
 		return false
 	var cdef := RulesDB.get_entry("surface", cid)
-	if through_magic_dark and cdef.get("ignores_darkvision", false):
-		return false  # 악마의 시야: 마법 어둠 구름은 시야를 끊지 않는다
+	if through_magic_dark and dark_sight_cloud(cdef):
+		return false  # 악마의 시야: 마법 어둠·안개 구름은 시야를 끊지 않는다
 	return cdef.get("blocks_sight", false)
 
 
@@ -1079,9 +1079,9 @@ func obscurity_for(observer: Node, c: Vector2i) -> int:
 	var cid := cloud_id(c)
 	var cdef: Dictionary = RulesDB.get_entry("surface", cid) if cid != "" else {}
 	var dv: int = observer.darkvision_tiles if observer.darkvision_tiles > 0 else DARKVISION_TILES
+	if dark_sight_cloud(cdef) and sees_magical_darkness(observer):
+		return 0 if distance(cell_of(observer), c) <= dv else 1  # 악마의 시야(BG3, B20): 마법 어둠·안개 속도 거리 안이면 그대로, 밖은 가볍게 가려짐
 	if cdef.get("ignores_darkvision", false):
-		if sees_magical_darkness(observer) and distance(cell_of(observer), c) <= dv:
-			return 0  # 악마의 시야(BG3): 마법 어둠 속도 거리 안이면 그대로 본다
 		return 2
 	var level := 0
 	match light_at(c):
@@ -1099,6 +1099,11 @@ func obscurity_for(observer: Node, c: Vector2i) -> int:
 	return level
 
 
+## 악마의 시야가 꿰뚫는 구름(마법 어둠 ignores_darkvision·표면 데이터 devils_sight — BG3 안개 구름).
+static func dark_sight_cloud(cdef: Dictionary) -> bool:
+	return cdef.get("ignores_darkvision", false) or cdef.get("devils_sight", false)
+
+
 ## 마법 어둠을 보는가(능력 태그 see_magical_darkness — 악마의 시야, BG3). 거리는 그 생물의 암시야 거리.
 static func sees_magical_darkness(observer: Node) -> bool:
 	return observer.has_method("has_cap") and observer.has_cap("see_magical_darkness")
@@ -1111,7 +1116,7 @@ func can_see(observer: Node, target: Node) -> bool:
 		return false
 	var from := cell_of(observer)
 	if cloud_id(from) != "" and RulesDB.get_entry("surface", cloud_id(from)).get("obscurity", "") == "heavy" \
-			and not (RulesDB.get_entry("surface", cloud_id(from)).get("ignores_darkvision", false) and sees_magical_darkness(observer)):
+			and not (dark_sight_cloud(RulesDB.get_entry("surface", cloud_id(from))) and sees_magical_darkness(observer)):
 		return false  # 심하게 가려진 곳 안에서는 밖을 볼 수 없다(마법 어둠 속 악마의 시야는 예외)
 	var dark_sight := sees_magical_darkness(observer)
 	for c in occupied_cells(target):

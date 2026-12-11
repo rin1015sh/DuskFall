@@ -322,7 +322,10 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 		grid.remove_object(cell)  # 다 주운 떨어진 무더기는 없어진다
 	if witness != null:
 		Dice.log_text("%s가 절도를 목격했다" % witness.label())
-		world["pending_dialogue"] = {"id": obj.get("owner_dialogue", ""), "npc": witness, "reason": "theft"}
+		if str(obj.get("owner_dialogue", "")) == "":
+			Resolver.provoke(c, witness)  # 대화가 없는 소유물(B11): 목격한 무리가 적대로 돌아선다(BG3 — 들킨 절도)
+		else:
+			world["pending_dialogue"] = {"id": obj["owner_dialogue"], "npc": witness, "reason": "theft"}
 		return {"ok": true, "stolen": true, "witness": witness}
 	if owner != "":
 		Goals.complete(world, "steal_unseen")

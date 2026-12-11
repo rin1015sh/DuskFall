@@ -24,7 +24,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if not choice in DISEASES:
 		choice = "blinding_sickness"
 	var atk := {"name": "Contagion", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "melee", "weapon": false, "spell": "contagion", "damage": []}
-	var r := Resolver.attack(c, t, atk, grid.attack_context(c, t))
+	var r := spell_attack(ctx, c, t, atk)
 	if not r["hit"]:
 		return {"ok": true, "hit": false}
 	t.apply_condition("contagion_poisoned", -1, c, {"repeat_save": {"ability": "con", "dc": Spellcasting.spell_dc(c), "count": 3,

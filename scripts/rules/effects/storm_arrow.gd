@@ -19,8 +19,8 @@ func apply(ctx: Dictionary) -> Dictionary:
 		return {"ok": false, "reason": "대상이 없다"}
 	var extra := maxi(0, int(ctx["slot"]) - 3)
 	var main := "%dd8" % (4 + extra)
-	var res := Resolver.attack(c, t, {"name": "Storm Arrow", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false,
-		"spell": true, "damage": [{"dice": main, "damage_type": "lightning"}]}, g.attack_context(c, t))
+	var res := spell_attack(ctx, c, t, {"name": "Storm Arrow", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false,
+		"spell": true, "damage": [{"dice": main, "damage_type": "lightning"}]})
 	if not res.get("hit", false) and not t.dead:
 		Resolver.apply_damage(t, [{"amount": Dice.roll(main, "폭풍 화살(빗나감)")["total"] / 2, "damage_type": "lightning"}], {"attacker": c})
 	var burst := "%dd8" % (2 + extra)

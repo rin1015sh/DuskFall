@@ -16,8 +16,8 @@ func apply(ctx: Dictionary) -> Dictionary:
 	var grid: Node = world["grid"]
 	var t: Node = grid.creature_at(ctx["aim"])
 	if t != null:
-		Resolver.attack(c, t, {"name": "Ice Knife", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false,
-			"damage": [{"dice": "1d10", "damage_type": "piercing"}]}, grid.attack_context(c, t))
+		spell_attack(ctx, c, t, {"name": "Ice Knife", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "ranged", "weapon": false, "spell": true,
+			"damage": [{"dice": "1d10", "damage_type": "piercing"}]})
 	var cells := Area.circle(grid, ctx["aim"], 1)
 	var dice := Spellcasting.scaled_dice(c, ctx["spell"], "2d6", int(ctx["slot"]))
 	var rolled := {}

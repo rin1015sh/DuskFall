@@ -15,8 +15,8 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if t == null or t == c:
 		return {"ok": false, "reason": "대상이 없다"}
 	var dice := Spellcasting.damage_dice(c, ctx["spell"], "1d6", int(ctx["slot"]), "piercing")
-	var res := Resolver.attack(c, t, {"name": "Bramble Lash", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "melee", "weapon": false,
-		"spell": true, "damage": [{"dice": dice, "damage_type": "piercing"}]}, U.grid(ctx).attack_context(c, t))
+	var res := spell_attack(ctx, c, t, {"name": "Bramble Lash", "bonus": Spellcasting.spell_attack_bonus(c), "kind": "melee", "weapon": false,
+		"spell": true, "damage": [{"dice": dice, "damage_type": "piercing"}]})
 	if res.get("hit", false) and not t.dead:
 		U.pull(ctx, t, U.grid(ctx).cell_of(c), 2)
 	return {"ok": true, "hit": res.get("hit", false)}
