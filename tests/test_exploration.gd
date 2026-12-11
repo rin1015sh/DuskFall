@@ -261,3 +261,24 @@ func test_wasd_step_dir() -> void:
 	assert_true(ex.step_dir(a, Vector2i(1, -1)), "대각선(W+D)")
 	assert_eq(g.cell_of(a), Vector2i(4, 1))
 	assert_false(ex.step_dir(a, Vector2i.ZERO))
+
+
+func test_enemy_pushed_onto_map_trap_in_combat() -> void:
+	# 감사 P2: 맵 함정은 파티만 터뜨렸다 — 전투 중 적을 밀어 넣어도 그대로였다
+	var w := make_world(["........"])
+	var g: Node = w["grid"]
+	var p := make_creature({"team": "party", "abilities": {"str": 18}})
+	var e := make_creature({"team": "enemy", "hp_max": 30})
+	g.place(p, Vector2i(0, 0))
+	g.place(e, Vector2i(1, 0))
+	var trap := {"id": "dart", "cell": [3, 0], "dc_find": 12, "dc_disarm": 12,
+		"effects": [{"type": "damage", "dice": "6", "damage_type": "piercing"}], "state": "armed"}
+	w["traps"] = [trap]
+	var ex: Node = own(ExplorationScript.new().setup(w, [p]))
+	w["turns"].in_combat = true
+	load("res://scripts/rules/combat.gd")._push_up_to(w, p, e, 2)
+	w["turns"].in_combat = false
+	assert_eq(g.cell_of(e), Vector2i(3, 0))
+	assert_eq(trap["state"], "spent", "밀려 들어간 적이 함정을 터뜨린다")
+	assert_eq(e.hp, 24)
+	assert_true(ex != null)

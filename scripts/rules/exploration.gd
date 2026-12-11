@@ -246,12 +246,13 @@ func regroup() -> void:
 func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 	if world.is_empty() or not world["grid"].creatures().has(c):
 		return
-	# 함정 발동: 설치한 편(owner_team)이 있으면 그 반대편이 밟을 때(Glyph of Warding), 맵 함정은 전투 중에도 파티가 밟으면
+	# 함정 발동: 설치한 편(owner_team)이 있으면 그 반대편이 밟을 때(Glyph of Warding), 맵 함정은 전투 중 누가 밟아도(밀려 들어간 적 포함 — 감사 P2).
+	# 탐험 중 파티는 Interact.on_party_enter(지각·발동), 탐험 중 적·중립은 자기 맵 함정을 안다(순찰이 밟지 않음)
 	for t: Dictionary in world.get("traps", []):
 		if t["state"] != "armed" or Vector2i(int(t["cell"][0]), int(t["cell"][1])) != cell:
 			continue
 		var owner: String = t.get("owner_team", "")
-		if (owner != "" and c.team != owner) or (owner == "" and c in party and in_combat()):
+		if (owner != "" and c.team != owner) or (owner == "" and in_combat()):
 			Interact.trigger(world, t, c)
 	if in_combat():
 		return
