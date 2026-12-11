@@ -77,6 +77,8 @@ func offer(c: Node, reaction_id: String, info: Dictionary, action: Callable, aut
 	if EventBus.realtime and str(RulesDB.get_entry("spell", reaction_id).get("cast", {}).get("trigger", "")) != "on_fall":
 		return false  # 실시간에서는 반응이 발동하지 않는다(5단계 실시간 규칙). 낙하 반응(Feather Fall)만 예외(changes.md)
 	var setting: String = c.reaction_setting(reaction_id)
+	if str(c.team) != "party":
+		setting = "auto"  # 적·중립의 반응은 AI가 정한다 — 플레이어에게 묻지 않는다(감사 D-9)
 	var use := false
 	match setting:
 		"off":

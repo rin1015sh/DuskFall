@@ -67,16 +67,16 @@ func test_moving_within_reach_does_not_provoke() -> void:
 
 func test_reaction_settings() -> void:
 	var w := make_world(["......"])
-	var mover := _make("party")
-	var guard := _make("enemy")
+	var mover := _make("enemy")
+	var guard := _make("party")  # 반응 설정은 파티(플레이어)만 — 적은 AI(감사 D-9)
 	w["grid"].place(mover, Vector2i(1, 0))
 	w["grid"].place(guard, Vector2i(2, 0))
 	guard.reaction_settings["opportunity_attack"] = "off"
 	Combat.move(w, mover, Vector2i(0, 0))
 	assert_eq(guard.turn["reaction"], 1, "끄기")
 	var w2 := make_world(["......"])
-	var m2 := _make("party")
-	var g2 := _make("enemy")
+	var m2 := _make("enemy")
+	var g2 := _make("party")
 	w2["grid"].place(m2, Vector2i(1, 0))
 	w2["grid"].place(g2, Vector2i(2, 0))
 	g2.reaction_settings["opportunity_attack"] = "ask"

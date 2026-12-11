@@ -49,3 +49,28 @@ func test_manual_turn_mode_allows_reactions() -> void:
 	w["turns"].start_manual([a])
 	assert_false(EventBus.realtime, "수동 턴제는 턴제 — 반응이 막히지 않는다")
 	w["turns"].end_combat("victory")
+
+
+func test_enemy_reactions_never_ask_player() -> void:
+	# 감사 D-9: 적 반응(방패 등)을 플레이어에게 묻고 답을 적에 저장했다 — 적은 AI(auto_yes)가 정한다
+	var w := make_world(["..."])
+	var e := make_creature({"team": "enemy"})
+	w["grid"].place(e, Vector2i(0, 0))
+	e.known_reactions.append("shield")
+	e.reaction_settings["shield"] = "ask"
+	e.refresh_reaction()
+	var rq: Node = w["reactions"]
+	var asked := []
+	rq.ask_callback = func(c: Node, id: String, _i: Dictionary) -> bool:
+		asked.append(id)
+		return false
+	var used: bool = rq.offer(e, "shield", {}, func() -> void: pass, true)
+	assert_true(used, "적은 AI 판단(auto_yes)대로")
+	assert_eq(asked.size(), 0, "플레이어에게 묻지 않는다")
+	var p := make_creature({"team": "party"})
+	w["grid"].place(p, Vector2i(2, 0))
+	p.known_reactions.append("shield")
+	p.reaction_settings["shield"] = "ask"
+	p.refresh_reaction()
+	rq.offer(p, "shield", {}, func() -> void: pass, true)
+	assert_eq(asked, ["shield"], "파티는 묻는다")
