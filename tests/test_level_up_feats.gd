@@ -28,3 +28,24 @@ func test_athlete_auto_ability() -> void:
 	var str_before: int = c.abilities["str"]
 	assert_true(Progression.level_up({"xp": 999999}, c, "fighter", {"asi_pick": p[0]["pick"]}))
 	assert_true(int(c.abilities["str"]) + int(c.abilities["dex"]) > str_before + int(r["creature"].abilities["dex"]) - 1, "고르는 +1 자동")
+
+
+func _level_with_feat(fid: String) -> Node:
+	var c: Node = own(Builder.build(Builder.default_spec("fighter", 3))["creature"])
+	var p: Array = Progression.feat_choices(c, "fighter").filter(func(x: Dictionary) -> bool: return str(x["pick"].get("feat", "")) == fid)
+	assert_eq(p.size(), 1, fid + " 고를 수 있다")
+	assert_true(Progression.level_up({"xp": 999999}, c, "fighter", {"asi_pick": p[0]["pick"]}), fid + " 레벨 업")
+	return c
+
+
+func test_choose_feats_give_something() -> void:
+	# 감사 D-16: 고르는 재주를 골라도 하위 선택이 없어 얻는 것이 0이었다 — 기본 선택을 채운다
+	var before: Node = own(Builder.build(Builder.default_spec("fighter", 3))["creature"])
+	var sk := _level_with_feat("skilled")
+	assert_eq(sk.skill_bonuses.size(), before.skill_bonuses.size() + 3, "숙련: 기술 3개")
+	var mi := _level_with_feat("magic_initiate_wizard")
+	assert_eq(mi.spells.size(), before.spells.size() + 3, "마법 입문: 소마법 2 + 1레벨 1")
+	var ss := _level_with_feat("spell_sniper")
+	assert_true(ss.spells.size() > before.spells.size(), "주문 저격: 소마법 1")
+	var ma := _level_with_feat("martial_adept")
+	assert_eq((ma.get_meta("special_attacks", []) as Array).size(), 2, "전투 기법 연마: 기법 2")

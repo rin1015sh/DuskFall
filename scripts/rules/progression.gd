@@ -137,6 +137,7 @@ static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dict
 							e["asi"] = {}
 						e["asi"][str(lv)] = pick.duplicate()
 	Builder.fill_asi(spec)
+	load("res://scripts/rules/feat_picks.gd").fill(c, spec)  # 고르는 재주 하위 선택 기본값(감사 D-16)
 	if not Builder.validate(spec).is_empty():
 		return {}
 	return spec
