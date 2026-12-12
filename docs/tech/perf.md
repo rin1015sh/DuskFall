@@ -12,7 +12,7 @@
 - 렉 줄이기(2026-11-29, 측정 `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` — 프레임 시간·그리기 호출·노드 수·뷰포트별,
   `--pf_parts=1` 걸음 부분별, `--pf_ui=1`·`--pf_hb=1` UI 조각별 2D 그리기): 시야 원뿔은 대상 칸만(Stealth.cone_fraction = Area.cone_at — 원뿔 전체와 같은 값),
   라운드 끝 표면은 표면 있는 칸만(GridWorld.layer_cells), 단축 막대는 보이는 내용이 같으면 버튼을 다시 만들지 않음(설명 글은 마우스를 올릴 때 TipButton).
-  맵 소품이 아닌 움직이지 않는 장식(잔풀·꽃·둘레 나무·바위·드리운 그림자)은 map_view._batch_decor → Kit3D.batch로 16칸 덩어리·재질마다 MultiMesh 하나
+  맵 소품이 아닌 움직이지 않는 장식(잔풀·꽃·둘레 나무·바위·드리운 그림자)은 map_decor._batch_decor → Kit3D.batch로 16칸 덩어리·재질마다 MultiMesh 하나
   (기본 판 셰이더 prop.gdshader를 그대로 쓰고 판마다 다르던 값은 재질 조각 표 frames를 INSTANCE_CUSTOM 번호로, 반투명이라 먼 것부터 — 서 있는 판은 본 화면 층 + 거울 층(발 들림 뺀 짝) 두 벌).
   거울 카메라는 화면에 보이는 물(map_view.refl_blocks)만 덮는 창으로 좁히고 물이 없으면 끔(pixel_view._refl_fit). 행동 아이콘은 한 번 그림으로 구워 붙임(ActionIcons.bake),
   인형 창은 자세가 바뀔 때만 다시 그림(doll_rig._pose_key — fps 박자·step), 미니맵은 보이는 것이 바뀔 때만.
@@ -20,6 +20,6 @@
   AI 길은 한 번의 다익스트라(GridWorld.path_costs·path_to)·칸별 걸음 기억(_step_v — 바뀐 칸 둘레 3×3 지움), 리허설은 격자 칸 배열을 나눠 쓰고 고칠 때 복사(GridWorld._own·rehearsal_shared),
   초상 줄·파티 카드는 서명이 바뀔 때만, 장식은 장면 밖 받침에서 묶은 뒤 넣음. 측정 `--pf_live=1`(시간에 따라 걷기).
   3차(2026-12-07): 1칸 생물 길찾기 빠른 판(GridWorld._find_path_1 — 일반 판과 같은 길, slow_paths로 비교)·걸음 기억은 로딩 때 한꺼번에(warm_steps),
-  잔풀 등 장식은 노드 없이 묶음 재료로(map_view._decor → Kit3D.batch_proto), 자연 지형 계산 기억(terrain_natural cache — 높이·벽·스크립트 해시, user://terrain_cache, 시험은 파일 끔),
+  잔풀 등 장식은 노드 없이 묶음 재료로(map_decor._decor → Kit3D.batch_proto), 자연 지형 계산 기억(terrain_natural cache — 높이·벽·스크립트 해시, user://terrain_cache, 시험은 파일 끔),
   둘레 지형 종류는 만들 때 한 번(_biome_memo), 물 판 어둠도 셰이더 그림, 화면 밖 인형은 안 그림(doll_rig.on_screen).
 

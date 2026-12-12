@@ -1,0 +1,207 @@
+extends RefCounted
+## 빛 번짐·그림자 굽기·어둠 텍스처·칸 모서리 어둠.
+## map_view.gd에서 떼어 냄(2026-12-12) — 상태는 mv(MapView3D)에 있다.
+
+const LIGHT_RES := 4
+const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
+const LightField := preload("res://scenes/battle/light_field.gd")
+
+var mv: MapView3D
+
+
+func _init(host_node: MapView3D) -> void:
+	mv = host_node
+
+
+## 광원 하나의 빛(반지름 네모 안 화소마다 더할 색, 시야선이 닿는 칸만)
+func _glow_of(src: Dictionary, sc: Vector2i, org: Vector2, iw: int, ih: int) -> Dictionary:
+	var r := float(int(src.get("bright", 0))) + float(int(src.get("dim", 0))) * 0.7 + 0.5
+	var boost := 1.0 + float(int(src.get("bright", 0))) / maxf(r, 0.5) * 0.3
+	var col := mv._light_color(String(src.get("id", "")))
+	var cen := Vector2(sc) + Vector2(0.5, 0.5)
+	var seen := {}
+	var lo := ((cen - Vector2(r, r) - org) * LIGHT_RES).floor()
+	var hi := ((cen + Vector2(r, r) - org) * LIGHT_RES).ceil()
+	var x0 := maxi(0, int(lo.x))
+	var y0 := maxi(0, int(lo.y))
+	var x1 := mini(iw, int(hi.x))
+	var y1 := mini(ih, int(hi.y))
+	var sw := maxi(x1 - x0, 0)
+	var sh := maxi(y1 - y0, 0)
+	var px := PackedColorArray()
+	px.resize(sw * sh)
+	for py in range(y0, y1):
+		for pxx in range(x0, x1):
+			var pt := org + (Vector2(pxx, py) + Vector2(0.5, 0.5)) / LIGHT_RES
+			var d := pt.distance_to(cen) / r
+			if d >= 1.0:
+				continue
+			var c := Vector2i(floori(pt.x), floori(pt.y))
+			if mv.grid.in_bounds(c):
+				if not seen.has(c):
+					seen[c] = mv.grid.has_line_of_sight(sc, c, true)
+				if not seen[c]:
+					continue
+			var k := pow(1.0 - d, 1.6) * boost
+			px[(py - y0) * sw + (pxx - x0)] = Color(col.r * k, col.g * k, col.b * k)
+	return {"lo": Vector2i(x0, y0), "size": Vector2i(sw, sh), "px": px}
+
+
+## glow 그림의 네모 r을 지금 광원들의 빛 합으로 다시 칠한다(한 색 1 상한)
+func _glow_rect(r: Rect2i) -> void:
+	if r.size.x <= 0 or r.size.y <= 0:
+		return
+	var acc := PackedColorArray()
+	acc.resize(r.size.x * r.size.y)
+	for e: Dictionary in mv._l_srcs.values():
+		var er := Rect2i(e["lo"], e["size"])
+		var ov := er.intersection(r)
+		if ov.size.x <= 0 or ov.size.y <= 0:
+			continue
+		var epx: PackedColorArray = e["px"]
+		var ew: int = er.size.x
+		for y in range(ov.position.y, ov.end.y):
+			var ei := (y - er.position.y) * ew - er.position.x
+			var ai := (y - r.position.y) * r.size.x - r.position.x
+			for x in range(ov.position.x, ov.end.x):
+				var g := epx[ei + x]
+				if g.r + g.g + g.b > 0.0:
+					var a := acc[ai + x]
+					acc[ai + x] = Color(minf(1.0, a.r + g.r), minf(1.0, a.g + g.g), minf(1.0, a.b + g.b))
+	var i := 0
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			mv._l_glow.set_pixel(x, y, acc[i])
+			i += 1
+
+
+## 드리운 그림자 그림(L8, 1 없음 → 0 짙음): 맵 안 바닥 화소마다 북서쪽으로 거슬러 가며 해를 가리는 더 높은 칸(벽 윗면·높은 땅)
+func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
+	var img := Image.create(iw, ih, false, Image.FORMAT_L8)
+	img.fill(Color(1, 1, 1))
+	var dir := Vector2(-0.7071, -0.7071)
+	var gw: int = mv.grid.size.x
+	var gh: int = mv.grid.size.y
+	# 칸마다 해를 가리는 높이(벽 = 그려진 벽 윗면, 바닥 = 칸 높이, 덮은 가장자리는 없음 −∞) — 한 번만 잰다
+	var tops := PackedFloat32Array()
+	tops.resize(gw * gh)
+	# 자연 지형은 땅이 제 그림자를 그물에 부드럽게 굽는다(terrain_natural) — 여기서는 벽만 그림자를 드리운다
+	# (칸 정수 높이로 재면 완만한 비탈의 1단계 턱마다 네모난 그늘 띠가 생긴다)
+	for c: Vector2i in mv.grid.all_cells():
+		var wall: bool = mv.grid.has_flag(c, "wall")
+		if mv._veil.has(c) or (mv.natural != null and not wall):
+			tops[mv._ci(c)] = -INF
+		else:
+			tops[mv._ci(c)] = mv.surround_b._vis_top(c) if wall else float(mv.grid.height(c))
+	for c: Vector2i in mv.grid.all_cells():
+		if mv.grid.has_flag(c, "wall"):
+			continue
+		var h := float(mv.grid.height(c))
+		# 북서쪽 6칸 안에 더 높은 칸이 없으면 건너뛴다(낮은 해 — 그림자가 길다)
+		var any := false
+		for dy in range(-6, 1):
+			for dx in range(-6, 1):
+				var qx := c.x + dx
+				var qy := c.y + dy
+				if qx >= 0 and qy >= 0 and qx < gw and qy < gh and tops[qy * gw + qx] > h + 0.2:
+					any = true
+		if not any:
+			continue
+		for sy in LIGHT_RES:
+			for sx in LIGHT_RES:
+				var pt := Vector2(c) + (Vector2(sx, sy) + Vector2(0.5, 0.5)) / LIGHT_RES
+				var sh := 1.0
+				var s2 := 0.25
+				while s2 <= 6.0:
+					var q := pt + dir * s2
+					var qx2 := floori(q.x)
+					var qy2 := floori(q.y)
+					if qx2 >= 0 and qy2 >= 0 and qx2 < gw and qy2 < gh and tops[qy2 * gw + qx2] != -INF:
+						var top := tops[qy2 * gw + qx2]
+						if top - h > s2 * SUN_TAN:
+							sh = 0.0 if top - h > s2 * SUN_TAN + 0.35 else 0.5
+							break
+					s2 += 0.25
+				if sh < 1.0:
+					var p := (c - Vector2i(org)) * LIGHT_RES + Vector2i(sx, sy)
+					img.set_pixel(p.x, p.y, Color(sh, sh, sh))
+	return img
+
+
+func _dark_mats() -> Array:
+	return [mv._mats.get("floors"), mv._mats.get("wall_tops"), mv._mats.get("wall_faces"), mv._mats.get("ruin_tops"), mv._mats.get("floors_overlay")]
+
+
+func _init_dark_tex() -> void:
+	mv._dark_img = Image.create(mv.grid.size.x, mv.grid.size.y, false, Image.FORMAT_L8)
+	for c: Vector2i in mv.grid.all_cells():
+		var k := 1.0 - mv._dark[mv._ci(c)]
+		mv._dark_img.set_pixel(c.x, c.y, Color(k, k, k))
+	mv._dark_tex = ImageTexture.create_from_image(mv._dark_img)
+	for m: Variant in _dark_mats():
+		if m is ShaderMaterial:
+			(m as ShaderMaterial).set_shader_parameter("dark_on", true)
+			(m as ShaderMaterial).set_shader_parameter("dark_tex", mv._dark_tex)
+			(m as ShaderMaterial).set_shader_parameter("dark_size", Vector2(mv.grid.size))
+
+
+func _update_dark_tex(cells: Dictionary) -> void:
+	if cells.is_empty() or mv._dark_img == null:
+		return
+	for c: Vector2i in cells:
+		var k := 1.0 - mv._dark[mv._ci(c)]
+		mv._dark_img.set_pixel(c.x, c.y, Color(k, k, k))
+	mv._dark_tex.update(mv._dark_img)
+
+
+## 빛 단계·그림 어둠 캐시(처음부터 / 바뀐 칸만) — scenes/battle/light_field.gd(2026-12-12 매끄러운 빛)
+func _init_light() -> void:
+	LightField.init_light(mv)
+
+
+func _update_light(ch: Dictionary) -> Dictionary:
+	return LightField.update_light(mv, ch)
+
+
+## 칸 모서리(왼위 기준 d)의 어둠 = 둘레 네 칸(맵 안) 평균
+func _corner_dark(c: Vector2i, d: Vector2i) -> float:
+	var s := 0.0
+	var n := 0
+	for o: Vector2i in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
+		var k: Vector2i = c + d + o
+		if mv.grid.in_bounds(k):
+			s += mv._dk(k)
+			n += 1
+	return s / maxi(n, 1)
+
+
+func _corner_cols(c: Vector2i, base: Color) -> Array:
+	var out := []
+	for d: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+		var k := 1.0 - _corner_dark(c, d)
+		out.append(Color(base.r * k, base.g * k, base.b * k, base.a))
+	return out
+
+
+## 칸 묶음 rect의 모서리 어둠((w+1) × (h+1), 줄 = 북→남) — 자연 지형 그물이 점마다 쌍선형으로 읽는다
+func _corner_grid(rect: Rect2i) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize((rect.size.x + 1) * (rect.size.y + 1))
+	var i := 0
+	for y in rect.size.y + 1:
+		for x in rect.size.x + 1:
+			out[i] = _corner_dark(rect.position + Vector2i(x, y), Vector2i.ZERO)
+			i += 1
+	return out
+
+
+## 점의 어둠: 칸 모서리 값(둘레 네 칸 평균)을 쌍선형으로
+func _dark_point(p: Vector2) -> float:
+	var q := Vector2i(floori(p.x), floori(p.y))
+	var u := p.x - q.x
+	var v := p.y - q.y
+	var d00 := _corner_dark(q, Vector2i(0, 0))
+	var d10 := _corner_dark(q, Vector2i(1, 0))
+	var d01 := _corner_dark(q, Vector2i(0, 1))
+	var d11 := _corner_dark(q, Vector2i(1, 1))
+	return lerpf(lerpf(d00, d10, u), lerpf(d01, d11, u), v)

@@ -1,0 +1,381 @@
+extends RefCounted
+## 맵 둘레(바깥 자연)·숲 지붕·폐허 장식.
+## map_view.gd에서 떼어 냄(2026-12-12) — 상태는 mv(MapView3D)에 있다.
+
+const V := preload("res://scenes/battle/view3d.gd")
+const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
+const Kit3D := preload("res://scenes/kit/kit3d.gd")
+const SURROUND_W := 16
+const SURROUND_BAND := 2.6
+const SURROUND_BIOMES := {
+	"forest": {"floor": "", "patch": "floor_dirt",
+		"wall": [["tree_broadleaf", 5, ["a", "b", "c"]], ["tree_pine", 3, ["a", "b"]], ["tree_giant", 0.8, ["a", "b"]], ["boulder_mossy", 1.5, ["a", "b"]]],
+		"low": [["bush", 4, ["a", "b", "wide"]], ["boulder_mossy", 2, ["a", "b"]], ["stump", 0.8, ["mossy", "a"]], ["log", 0.8, ["mossy", "a"]]],
+		"far": [["tree_broadleaf", 4, ["a", "b", "c", "young"]], ["tree_pine", 2, ["a", "b", "young"]], ["bush", 3, ["a", "b", "wide"]], ["boulder_mossy", 0.7, ["a", "b"]], ["stump", 0.4, ["mossy"]]]},
+	"rocky": {"floor": "ground_rock", "patch": "ground_hardpan",
+		"wall": [["column_natural", 3, ["a", "b"]], ["boulder_mossy", 4, ["a", "b"]], ["tree_pine", 0.8, ["a", "b"]]],
+		"low": [["boulder_mossy", 3, ["a", "b"]], ["rubble", 2, null], ["rock", 2, null]],
+		"far": [["boulder_mossy", 2, ["a", "b"]], ["rock", 3, null], ["rubble", 2, null], ["tree_pine", 0.8, ["a", "b"]]]},
+	# 동굴(어두운 맵, 바위·맨땅 바닥): 돌기둥·석순·수정으로 막고, 너머는 석순·버섯·뼈
+	"cave": {"floor": "ground_rock", "patch": "ground_hardpan",
+		"wall": [["column_natural", 3, ["a", "b"]], ["stalagmite", 4, ["tall", "cluster", "cluster_b"]], ["rock_basalt", 1.5, ["columns_a", "columns_b", "spire"]], ["rock_crystal", 0.6, ["a", "b", "dim"]]],
+		"low": [["stalagmite", 3, ["small", "broken"]], ["rock", 3, null], ["rubble", 2, ["small", "scatter"]], ["mushroom", 1, ["cluster_a", "cluster_b", "pale"]]],
+		"far": [["stalagmite", 3, null], ["rock", 2, null], ["crystal", 0.5, ["blue_small", "violet_small"]], ["mushroom", 1, null], ["bones", 0.5, ["scatter_a", "scatter_b"]]]},
+	# 던전(판석·벽돌 바닥): 무너진 기둥·석상·잔해로 막고, 너머는 쓰러진 기둥·잔해·뼈·부서진 통
+	"dungeon": {"floor": "floor_flag", "patch": "floor_cracked",
+		"wall": [["pillar", 3, ["intact", "cracked", "mossy"]], ["statue", 1, ["headless", "broken", "ruined"]], ["rubble", 3, ["large_b", "brick_large"]], ["column_natural", 1, ["a"]]],
+		"low": [["rubble", 4, ["small", "small_b", "brick", "scatter"]], ["bones", 1.5, ["scatter_a", "pile", "ribcage"]], ["barrel", 1, ["broken", "toppled"]], ["crate", 1, ["broken"]]],
+		"far": [["pillar", 2, ["broken", "stump", "fallen"]], ["rubble", 3, null], ["bones", 1, null], ["statue", 0.4, ["ruined"]]]},
+	# 마을(포장 길): 집 벽·울타리·가로수로 막고, 너머는 통·상자·수레·우물·가로등
+	"town": {"floor": "street_setts", "patch": "street_gravel",
+		"wall": [["house_wall_stone", 2, ["plain", "plain_b", "window", "worn"]], ["wood_fence", 3, ["rail", "picket"]], ["street_tree", 2, ["ring", "trimmed"]]],
+		"low": [["barrel", 3, ["intact", "stack"]], ["crate", 3, ["intact", "stack"]], ["wood_fence", 2, ["rail", "broken"]], ["cart", 1, ["sacks", "hay", "empty"]]],
+		"far": [["street_tree", 2, ["ring", "trimmed"]], ["well", 0.3, ["plain"]], ["barrel", 1, null], ["crate", 1, null]], "density": 0.5},
+}
+const DECOR_KIT := "res://assets/pixel_decor/kit.json"
+const RUIN_DECOR := {"face": 0.32, "rubble": 0.22, "foot_tuft": 0.6, "top_tuft": 0.4}
+const RUIN_FACE_ART := [["vines", 3], ["wall_moss", 3], ["wall_roots", 1.5]]
+const CAP_H := Vector2(0.05, 0.3)
+const CAP_MISSING := 0.08
+const CAP_MOSS := 0.05
+const CAP_SHADE := [0.78, 0.5, 0.22]
+const CANOPY_RES := 4
+const CANOPY_SHIFT := Vector2(0.25, 0.2)
+const MeshBuilder := preload("res://scenes/battle/mesh_builder.gd")
+
+var mv: MapView3D
+
+
+func _init(host_node: MapView3D) -> void:
+	mv = host_node
+
+
+## 맵 둘레: 맵 밖 바닥(맵 바닥과 이어 섞는 칸 데이터 + 둘레 바닥·얼룩) + 막는 띠(큰 나무·바위) + 그 너머 드문 나무·바위·풀
+func _build_surround() -> void:
+	var cfg: Variant = mv.art().get("surround", null)
+	if cfg is bool and not bool(cfg):
+		return
+	var opt: Dictionary = cfg if cfg is Dictionary else {}
+	var biome_id := String(opt.get("biome", _surround_biome()))
+	var biome: Dictionary = (SURROUND_BIOMES.get(biome_id, SURROUND_BIOMES["forest"]) as Dictionary).duplicate()
+	biome.merge(opt, true)
+	var floor_id := String(biome.get("floor", ""))
+	if floor_id == "":
+		floor_id = _most_common_floor(["grass", "meadow", "thicket"], "ground_grass")
+	var patch_id := String(biome.get("patch", ""))
+	var w := int(opt.get("width", SURROUND_W))
+	mv._play = Rect2(Vector2.ZERO, Vector2(mv.grid.size))
+	if mv.natural != null:
+		for c: Vector2i in mv.grid.all_cells():
+			if mv.grid.has_flag(c, "wall") and (c.x == 0 or c.y == 0 or c.x == mv.grid.size.x - 1 or c.y == mv.grid.size.y - 1):
+				mv._veil[c] = true
+		if not mv._veil.is_empty():
+			mv._play = Rect2(Vector2.ONE, Vector2(mv.grid.size) - Vector2(2, 2))
+	# 칸 데이터: 맵 칸은 맵 바닥 그대로(경계에서 이어 섞이게), 둘레 칸은 둘레 바닥 + 얼룩
+	var org := Vector2i(-w, -w)
+	var tw: int = mv.grid.size.x + 2 * w
+	var th: int = mv.grid.size.y + 2 * w
+	var cimg := Image.create(tw, th, false, Image.FORMAT_RGBA8)
+	var iimg := Image.create(tw, th, false, Image.FORMAT_RG8)
+	var main_ab := mv._floor_ab(floor_id)
+	var patch_ab := mv._floor_ab(patch_id) if patch_id != "" else main_ab
+	for y in th:
+		for x in tw:
+			var c := Vector2i(x, y) + org
+			var ab: Vector4i
+			var hh := 0
+			if mv.grid.in_bounds(c) and not mv._veil.has(c):
+				if mv.grid.has_flag(c, "wall"):
+					iimg.set_pixel(x, y, Color8(clampi(mv.grid.height(c), 0, 255), 0, 0))
+					continue
+				var fa := mv.chunk_b._floor_block(c, "a")
+				var vs: PackedStringArray = mv.kit.variants(mv._floor_id(c))
+				var fb := mv.chunk_b._floor_block(c, "b") if vs.has("a") and vs.has("b") else fa
+				ab = Vector4i(fa.x, fa.y, fb.x, fb.y)
+				hh = mv.grid.height(c)
+			else:
+				ab = patch_ab if _patch(Vector2(c) * 1.7 + Vector2(40, 40)) > 1.6 else main_ab
+				hh = roundi(_edge_height(Vector2(c) + Vector2(0.5, 0.5)))
+			cimg.set_pixel(x, y, Color8(ab.x, ab.y, ab.z, ab.w))
+			iimg.set_pixel(x, y, Color8(clampi(hh, 0, 255), 1, 0))
+	var mat: ShaderMaterial = (mv._mats["floors"] as ShaderMaterial).duplicate()
+	mat.set_shader_parameter("cells", ImageTexture.create_from_image(cimg))
+	mat.set_shader_parameter("info", ImageTexture.create_from_image(iimg))
+	mat.set_shader_parameter("map_size", Vector2i(tw, th))
+	mat.set_shader_parameter("cell_origin", org)
+	mat.set_shader_parameter("blend_dh", 1.0)
+	mat.set_shader_parameter("rock_on", false)
+	mat.set_shader_parameter("dark_on", false)  # 둘레는 맵 칸 어둠 그림 밖
+	mat.set_shader_parameter("dot_px", MapView3D.art_dots)
+	mv._surround_mat = mat
+	var mb := MeshBuilder.new()
+	var fsize := mv._sheet_size("floors")
+	for y in range(-w, mv.grid.size.y + w):
+		for x in range(-w, mv.grid.size.x + w):
+			if mv.grid.in_bounds(Vector2i(x, y)) and not mv._veil.has(Vector2i(x, y)):
+				continue
+			var ps := []
+			var cs := []
+			for o: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
+				var pt := Vector2(x, y) + o
+				ps.append(Vector3(pt.x, _edge_height(pt), pt.y))
+				var k := MapView3D._surround_fade(pt, mv._play, w) * mv._amb_k()
+				cs.append(Color(k, k, k))
+			mb.quad(ps, Rect2(0, 0, 1, 1), fsize, cs)
+	var mi := MeshInstance3D.new()
+	mi.mesh = mb.mesh()
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mv.add_child(mi)
+	# 막는 띠(경계에서 SURROUND_BAND칸) → 그 너머 드문 나무·바위
+	var dens := float(biome.get("density", 1.0))
+	var dk: RefCounted = DungeonKit.open(DECOR_KIT)
+	for y in range(-w, mv.grid.size.y + w):
+		for x in range(-w, mv.grid.size.x + w):
+			var c := Vector2i(x, y)
+			if mv.grid.in_bounds(c) and not mv._veil.has(c):
+				continue
+			var pt := Vector2(c) + Vector2(mv._rand(c, Vector2i(1, 1), 61), mv._rand(c, Vector2i(2, 2), 67)) * 0.8 + Vector2(0.1, 0.1)
+			var d := MapView3D._out_dist(pt, mv._play)
+			var south := pt.y > mv._play.end.y - 0.2 and absf(pt.x - mv._play.get_center().x) < mv._play.size.x * 0.5 + d
+			var k := MapView3D._surround_fade(pt, mv._play, w) * mv._amb_k()
+			var tint := Color(k, k, k)
+			var r := mv._rand(c, Vector2i(3, 3), 71)
+			var list := ""
+			if d < SURROUND_BAND:
+				list = "low" if south else "wall"
+				if r > (0.6 if south else 0.78) * dens or (south and d < 1.1):
+					list = ""  # 남쪽 첫 칸은 비운다(맨 아래 줄 캐릭터를 가리지 않게)
+			elif r < 0.13 * dens:
+				list = "low" if south and d < 7.0 else "far"
+			if list != "":
+				var row := MapView3D._pick_row(biome[list], mv._rand(c, Vector2i(4, 4), 73))
+				var id := String(row[0])
+				var vs: PackedStringArray = mv.kit.variants(id)
+				if row.size() > 2 and row[2] is Array:
+					vs = PackedStringArray(row[2])
+				if not vs.is_empty():
+					var v := vs[int(mv._rand(c, Vector2i(5, 5), 79) * vs.size()) % vs.size()]
+					var node: Node3D = Kit3D.make(mv.kit, id, v, {"flip": mv._rand(c, Vector2i(6, 6), 83) < 0.5})
+					node.position = Vector3(pt.x, _edge_height(pt), pt.y)
+					Kit3D.tint(node, tint)
+					mv.sorted.add_child(node)
+					if not id.begins_with("rock") and not id.begins_with("rubble"):
+						mv._tall_props.append(node)
+			# 풀 덤불: 띠는 빽빽하게, 너머는 드문드문
+			if dk.data.is_empty() or (biome_id == "rocky" and r > 0.5):
+				continue
+			var tufts := int(mv._rand(c, Vector2i(7, 7), 89) * (3.0 if d < SURROUND_BAND else 1.6))
+			var vs2: PackedStringArray = dk.variants("tuft")
+			for j in tufts:
+				var q := Vector2(c) + Vector2(mv._rand(c, Vector2i(8, j), 97), mv._rand(c, Vector2i(9, j), 101))
+				var tv2 := vs2[int(mv._rand(c, Vector2i(10, j), 103) * vs2.size()) % vs2.size()]
+				mv.decor_b._decor(dk, "tuft", tv2, mv._rand(c, Vector2i(11, j), 107) < 0.5, Vector3(q.x, _edge_height(q), q.y), tint)
+
+
+func _surround_biome() -> String:
+	if mv._biome_memo == "":
+		mv._biome_memo = _surround_biome_count()
+	return mv._biome_memo
+
+
+func _surround_biome_count() -> String:
+	var open := 0
+	var green := 0
+	var street := 0
+	var inner := 0
+	for c: Vector2i in mv.grid.all_cells():
+		if mv.grid.has_flag(c, "wall"):
+			continue
+		open += 1
+		var f := mv._floor_id(c)
+		if f.contains("grass") or f.contains("meadow") or f.contains("thicket"):
+			green += 1
+		elif f.begins_with("street_") or f == "floor_cobble":
+			street += 1
+		elif f.begins_with("floor_") and f != "floor_dirt" and f != "floor_sand" or f.begins_with("room_"):
+			inner += 1
+	if open == 0:
+		return "rocky"
+	var k := 1.0 / float(open)
+	if green * k >= 0.4:
+		return "forest"
+	if String(mv.map.get("light", "bright")) == "dark":
+		return "cave" if inner * k < 0.4 else "dungeon"
+	if street * k >= 0.4:
+		return "town"
+	if inner * k >= 0.4:
+		return "dungeon"
+	return "rocky"
+
+
+## 맵에서 가장 많이 쓴 바닥(이름에 keys 중 하나가 든 것), 없으면 fallback
+func _most_common_floor(keys: Array, fallback: String) -> String:
+	var count := {}
+	for c: Vector2i in mv.grid.all_cells():
+		if mv.grid.has_flag(c, "wall"):
+			continue
+		var f := mv._floor_id(c)
+		for k: String in keys:
+			if f.contains(k):
+				count[f] = int(count.get(f, 0)) + 1
+	var best := fallback
+	var n := 0
+	for f: String in count:
+		if int(count[f]) > n:
+			n = int(count[f])
+			best = f
+	return best
+
+
+func _build_canopy() -> void:
+	var trees: Array[Node3D] = []
+	for n: Node3D in mv._prop_cells:
+		if String(n.get_meta("kit_id", "")).begins_with("tree"):
+			trees.append(n)
+	for n: Node3D in mv._tall_props:
+		if is_instance_valid(n) and String(n.get_meta("kit_id", "")).begins_with("tree") and not trees.has(n):
+			trees.append(n)
+	if trees.is_empty():
+		return
+	var w := SURROUND_W
+	var org := Vector2(-w, -w)
+	var cells := Vector2i(mv.grid.size.x + 2 * w, mv.grid.size.y + 2 * w)
+	var img := Image.create(cells.x * CANOPY_RES, cells.y * CANOPY_RES, false, Image.FORMAT_R8)
+	var acc := PackedFloat32Array()
+	acc.resize(img.get_width() * img.get_height())
+	for n in trees:
+		var sp: Variant = n.get_meta("sprite", null)
+		var wpx := 160.0
+		if sp is Sprite3D and (sp as Sprite3D).texture != null:
+			wpx = (sp as Sprite3D).texture.get_size().x
+		var r := clampf(wpx / V.T * 0.5 * n.scale.x, 0.8, 2.4)
+		var cen := Vector2(n.position.x, n.position.z) + CANOPY_SHIFT
+		var lo := ((cen - Vector2(r, r) - org) * CANOPY_RES).floor()
+		var hi := ((cen + Vector2(r, r) - org) * CANOPY_RES).ceil()
+		for py in range(maxi(0, int(lo.y)), mini(img.get_height(), int(hi.y))):
+			for px in range(maxi(0, int(lo.x)), mini(img.get_width(), int(hi.x))):
+				var pt := org + (Vector2(px, py) + Vector2(0.5, 0.5)) / CANOPY_RES
+				var d := pt.distance_to(cen) / r
+				if d < 1.0:
+					var i := py * img.get_width() + px
+					acc[i] = maxf(acc[i], 1.0 - smoothstep(0.55, 1.0, d))
+	for py in img.get_height():
+		for px in img.get_width():
+			var v := acc[py * img.get_width() + px]
+			if v > 0.0:
+				img.set_pixel(px, py, Color(v, 0, 0))
+	var tex := ImageTexture.create_from_image(img)
+	for m: Variant in [mv._mats.get("floors"), mv._surround_mat, mv._mats.get("floors_overlay")]:
+		if m is ShaderMaterial:
+			(m as ShaderMaterial).set_shader_parameter("canopy_on", true)
+			(m as ShaderMaterial).set_shader_parameter("canopy", tex)
+			(m as ShaderMaterial).set_shader_parameter("canopy_origin", org)
+			(m as ShaderMaterial).set_shader_parameter("canopy_size", Vector2(cells))
+
+
+## 폐허 벽 윗면 블록: 칸을 앞뒤 2줄로 나누고 줄마다 2~3개 돌(나눔 자리·높이 칸마다 다르게). 돌마다 윗면 + 남쪽 앞면(카메라에 보이는 면),
+## 돌 사이·빠진 자리는 어두운 줄눈 바닥. 이끼는 칸을 넘는 얼룩 + 가끔. 재질은 세계 좌표로 입혀(돌·이끼 잔무늬) 반복이 드러나지 않는다.
+func _ruin_cap(mb: MeshBuilder, c: Vector2i, top: float, k: float) -> void:
+	var t := float(V.T)
+	var size := Vector2(2.0 * t, t)
+	var x0 := float(c.x)
+	var z0 := float(c.y)
+	var mortar := Color(CAP_SHADE[2] * k, CAP_SHADE[2] * k, CAP_SHADE[2] * k)
+	mb.quad(mv.chunk_b._flat_quad(x0, z0, top), Rect2(0, 0, t, t), size, [mortar, mortar, mortar, mortar])
+	var g := 1.0 / 32.0  # 줄눈 1도트
+	var zs := [0.0, 0.4 + mv._rand(c, Vector2i(0, 1), 401) * 0.2, 1.0]
+	for row in 2:
+		var cols := 2 + int(mv._rand(c, Vector2i(row, 2), 409) * 1.99)
+		var xs := [0.0]
+		for i in range(1, cols):
+			xs.append((float(i) + (mv._rand(c, Vector2i(row, 10 + i), 419) - 0.5) * 0.5) / cols)
+		xs.append(1.0)
+		for i in cols:
+			var key := Vector2i(row, 20 + i)
+			if mv._rand(c, key, 421) < CAP_MISSING:
+				continue
+			var bx0: float = x0 + float(xs[i]) + (g * 0.5 if i > 0 else 0.0)
+			var bx1: float = x0 + float(xs[i + 1]) - (g * 0.5 if i < cols - 1 else g)
+			var bz0: float = z0 + float(zs[row]) + (g * 0.5 if row > 0 else 0.0)
+			var bz1: float = z0 + float(zs[row + 1]) - (g * 0.5 if row == 0 else g)
+			var h := top + lerpf(CAP_H.x, CAP_H.y, mv._rand(c, key, 431))
+			var moss := _patch(Vector2(bx0, bz0) * 0.9 + Vector2(31, 17)) > 1.85 or mv._rand(c, key, 433) < CAP_MOSS
+			var u0 := t if moss else 0.0
+			var lit := float(CAP_SHADE[0]) * k * (0.92 + 0.16 * mv._rand(c, key, 439))
+			var tc := Color(lit, lit, lit)
+			var src := Rect2(u0 + fposmod(bx0, 1.0) * t, fposmod(bz0, 1.0) * t, (bx1 - bx0) * t, (bz1 - bz0) * t)
+			mb.quad([Vector3(bx0, h, bz0), Vector3(bx1, h, bz0), Vector3(bx1, h, bz1), Vector3(bx0, h, bz1)], src, size, [tc, tc, tc, tc])
+			var fk := float(CAP_SHADE[1]) * k * (1.1 if moss else 1.0)
+			var fc := Color(fk, fk, fk)
+			var fsrc := Rect2(u0 + fposmod(bx0, 1.0) * t, 0.0, (bx1 - bx0) * t, (h - top) * V.STEP_PX)
+			mb.quad([Vector3(bx0, h, bz1), Vector3(bx1, h, bz1), Vector3(bx1, top, bz1), Vector3(bx0, top, bz1)], fsrc, size, [tc.lerp(fc, 0.3), tc.lerp(fc, 0.3), fc, fc])
+
+
+## 폐허 벽 높이(그림만 — 규칙은 벽 칸 그대로). 방 남쪽 낮은 벽·벽 아닌 칸은 원래 높이.
+func _vis_top(c: Vector2i) -> float:
+	if not mv._ruin or not mv.grid.in_bounds(c) or not mv.grid.has_flag(c, "wall") or V.is_low_wall(mv.grid, c):
+		return V.cell_top(mv.grid, c)
+	return V.wall_base(mv.grid, c) + V.WALL_H * mv._ruin_f(c)
+
+
+## 폐허 벽 장식: 남쪽이 열린 벽면에 덩굴·이끼·뿌리, 밑동에 잔해·풀 덤불, 윗면에 풀 덤불
+## mul: 밀도 배율, wild: 밑동·윗면 풀(폐허는 켬, 실내·동굴은 끔)
+func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
+	var dk: RefCounted = DungeonKit.open(DECOR_KIT) if wild else RefCounted.new()
+	for c: Vector2i in mv.grid.all_cells():
+		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c):
+			continue
+		var south := c + Vector2i.DOWN
+		var open_south: bool = mv.grid.in_bounds(south) and not mv.grid.has_flag(south, "wall")
+		var low: bool = V.is_low_wall(mv.grid, c)
+		var top := _vis_top(c)
+		var base := V.wall_base(mv.grid, c)
+		var tint := mv._tint(south if open_south else c)
+		if open_south and not low:
+			if mv._rand(c, Vector2i(1, 0), 223) < float(RUIN_DECOR["face"]) * mul and top - base > 1.6:
+				var id := MapView3D._pick_weighted(RUIN_FACE_ART, mv._rand(c, Vector2i(2, 0), 227))
+				var vs: PackedStringArray = mv.kit.variants(id)
+				if not vs.is_empty():
+					var n := mv.decor_b._add_prop(id, vs[int(mv._rand(c, Vector2i(3, 0), 229) * vs.size()) % vs.size()], mv._prop_pos(c, (mv._rand(c, Vector2i(4, 0), 233) - 0.5) * 30.0, 0.0), c, {"flip": mv._rand(c, Vector2i(5, 0), 239) < 0.5})
+					Kit3D.tint(n, tint)
+			if mv._rand(c, Vector2i(6, 0), 241) < float(RUIN_DECOR["rubble"]) * mul:
+				var rv: PackedStringArray = mv.kit.variants("rubble")
+				var pt := Vector2(c.x + 0.2 + mv._rand(c, Vector2i(7, 0), 251) * 0.6, c.y + 1.12)
+				var rn := mv.decor_b._add_prop("rubble", rv[int(mv._rand(c, Vector2i(8, 0), 257) * rv.size()) % rv.size()], Vector3(pt.x, float(mv.grid.height(south)), pt.y), c, {"flip": mv._rand(c, Vector2i(9, 0), 263) < 0.5})
+				Kit3D.tint(rn, tint)
+		if not wild or dk.data.is_empty():
+			continue
+		var tv: PackedStringArray = dk.variants("tuft")
+		if open_south and mv._rand(c, Vector2i(10, 0), 269) < float(RUIN_DECOR["foot_tuft"]):
+			for j in 1 + int(mv._rand(c, Vector2i(11, 0), 271) * 2.5):
+				var q := Vector2(c.x + mv._rand(c, Vector2i(12, j), 277), c.y + 1.06 + mv._rand(c, Vector2i(13, j), 281) * 0.12)
+				var tvj := tv[int(mv._rand(c, Vector2i(14, j), 283) * tv.size()) % tv.size()]
+				mv.decor_b._decor(dk, "tuft", tvj, mv._rand(c, Vector2i(15, j), 293) < 0.5, Vector3(q.x, float(mv.grid.height(south)), q.y), tint)
+		if mv._rand(c, Vector2i(16, 0), 307) < float(RUIN_DECOR["top_tuft"]):
+			var q2 := Vector2(c.x + 0.15 + mv._rand(c, Vector2i(17, 0), 311) * 0.7, c.y + 0.2 + mv._rand(c, Vector2i(18, 0), 313) * 0.6)
+			var tvk := tv[int(mv._rand(c, Vector2i(19, 0), 317) * tv.size()) % tv.size()]
+			mv.decor_b._decor(dk, "tuft", tvk, mv._rand(c, Vector2i(20, 0), 331) < 0.5, Vector3(q2.x, top + CAP_H.y * 0.5, q2.y), mv._tint(c) if not open_south else tint)
+
+
+## 맵 밖 점의 바닥 높이: 가장 가까운 놀이 영역 점(자연 지형은 그려진 바닥, 벽 칸은 벽이 서는 바닥)
+func _edge_height(pt: Vector2) -> float:
+	var q := Vector2(clampf(pt.x, mv._play.position.x + 0.02, mv._play.end.x - 0.02), clampf(pt.y, mv._play.position.y + 0.02, mv._play.end.y - 0.02))
+	if mv.natural != null:
+		return mv.ground_at(q)
+	var c := Vector2i(floori(q.x), floori(q.y))
+	return V.wall_base(mv.grid, c) if mv.grid.has_flag(c, "wall") else float(mv.grid.height(c))
+
+
+## 흩뿌림 밀도 얼룩(칸 평면 점 → 0.15~2.0): 3칸 격자 값 잡음
+func _patch(p: Vector2) -> float:
+	var q := p / 3.0
+	var i := Vector2i(floori(q.x), floori(q.y))
+	var f := q - Vector2(i)
+	f = f * f * (Vector2(3, 3) - 2.0 * f)
+	var a := mv._rand(i, Vector2i(7, 7), 101)
+	var b := mv._rand(i + Vector2i(1, 0), Vector2i(7, 7), 101)
+	var c := mv._rand(i + Vector2i(0, 1), Vector2i(7, 7), 101)
+	var d := mv._rand(i + Vector2i(1, 1), Vector2i(7, 7), 101)
+	var n := lerpf(lerpf(a, b, f.x), lerpf(c, d, f.x), f.y)
+	return lerpf(0.15, 2.0, smoothstep(0.25, 0.75, n))

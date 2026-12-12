@@ -6,6 +6,13 @@
 
 ## 2026-12-12
 
+### map_view.gd 나누기(2,281 → 797줄)
+- battle_scene과 같은 방식(변환 스크립트 — 함수 덩어리를 RefCounted 모듈로, 상태는 `mv`(class_name MapView3D)). map_chunks · map_decor · map_surround · map_light · map_surfaces · map_bridges, 안쪽 클래스 → mesh_builder.gd.
+  다른 파일이 `.이름`으로 부르는 함수 12개와 정적 함수·정적 변수는 map_view에 남김(정적 변수는 MapView3D.<이름>으로). 모듈로만 간 상수 24개는 map_view에서 지움.
+- 확인: 테스트 950 통과, perf_map(ashbrook_vale) 자연 지형·빛 해시·노드 수 8,099 전후 같음, scene_smoke 해시 3개 같음, 캡처 3장 차이는 애니메이션 수준.
+  로딩 시간 전 15.6/16.0초 · 후 16.0/15.5초(편차 안), 빛 굽기만 ~280 → ~325ms(모듈 거쳐 부르는 값 — 무시할 수준).
+- 남은 것: 기준표 resolver·actions·combat(규칙 엔진 — 정적 함수 중심이라 방식을 따로).
+
 ### battle_scene.gd 나누기(3,451 → 970줄) · 클라우드 환경 Godot 설치
 - 왜: 거의 모든 UI 작업이 건드리는 파일이 상한(1,200줄)의 세 배라 읽기·고치기 비용이 컸다. 클라우드 세션에 Godot가 없어 /verify를 못 돌렸다.
 - 환경: 개인 환경 'DuskFall'을 만들어 새 세션마다 Godot 4.7 설치 + `--import`(설정 스크립트). 이 세션은 직접 설치.
