@@ -301,8 +301,28 @@ static func camp_revive(world: Dictionary, c: Node) -> Dictionary:
 	return {"ok": true}
 
 
-## 재분배(100gp): 값을 치르고 캐릭터 만들기 화면을 다시 연다(화면 쪽에서).
-static func pay_respec(world: Dictionary) -> Dictionary:
+## 재분배(캠프지기 100gp — BG3 룰북 7단계): 새 1레벨 명세로 다시 만든다. 경험치(파티 공용)는 그대로라
+## 레벨 업 창으로 지금 레벨까지 다시 올린다. 장비·소지품·이름은 남고, HP·자원은 가득. 전투 중·죽은 사람은 안 된다.
+static func respec(world: Dictionary, c: Node, spec: Dictionary) -> Dictionary:
+	if c.dead or (world.get("turns") != null and world["turns"].in_combat):
+		return {"ok": false, "reason": "지금은 다시 고를 수 없다"}
+	var Builder: Variant = load("res://scripts/rules/character_builder.gd")
+	var s := spec.duplicate(true)
+	var old: Dictionary = c.get_meta("spec", {})
+	if old.has("equipment"):
+		s["equipment"] = old["equipment"].duplicate()
+	elif not c.equipment.is_empty():
+		s["equipment"] = c.equipment.duplicate()
+	s.erase("auto_armor")
+	s["team"] = c.team
+	var errs: PackedStringArray = Builder.validate(s)
+	if not errs.is_empty():
+		return {"ok": false, "reason": errs[0]}
 	if not Interact.take(world, "gold", RESPEC_GP):
 		return {"ok": false, "reason": "골드가 모자란다"}
+	Builder.reapply(c, s)
+	c.hp = c.hp_max
+	for id: String in c.resources:
+		c.resources[id]["current"] = c.resources[id]["max"]
+	Dice.log_text("%s: 재분배 — 1레벨부터 다시" % c.label())
 	return {"ok": true}

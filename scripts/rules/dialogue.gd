@@ -98,7 +98,7 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 	if finished:
 		return {"ok": false}
 	var o: Dictionary = node()["options"][index]
-	if not _has_all(o.get("requires", [])):
+	if not _has_all(o.get("requires", [])) or Interact.count(world, "gold", speaker) < int(o.get("cost_gold", 0)):
 		return {"ok": false, "reason": "고를 수 없다"}
 	history.append({"node": node_id, "option": index})
 	var res := {"ok": true}
@@ -174,6 +174,8 @@ func _apply(effects: Array) -> void:
 						world["explore"].hostile_action(speaker, npc)
 			"open_shop":
 				world["pending_ui"] = {"shop": e["shop"]}
+			"open_respec":
+				world["pending_ui"] = {"respec": speaker}  # 말하는 사람이 다시 고른다(화면 — respec_flow.gd)
 			"camp_revive":
 				var Rest: Variant = load("res://scripts/rules/rest.gd")
 				for c: Node in world.get("party", []) + world.get("roster", []):

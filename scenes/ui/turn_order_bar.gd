@@ -64,12 +64,18 @@ static func portrait(c: Node, current: bool) -> Control:
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	v.add_child(tr)
-	var bar: Control = HpBar.new()
-	bar.creature = c
-	bar.color = S.HP_ALLY if c.team == "party" else S.HP_ENEMY
-	bar.custom_minimum_size = Vector2(42 * k, 5)
-	bar.size = bar.custom_minimum_size
+	var bar := hp_bar(c, S.HP_ALLY if c.team == "party" else S.HP_ENEMY, Vector2(42 * k, 5))
 	bar.visible = c.team == "party" or ActorView.reveal_hp  # BG3: 적 HP는 마우스를 올렸을 때만(대상 막대)
 	v.add_child(bar)
 	p.tooltip_text = "%s  HP %d/%d  (%d)" % [c.label(), c.hp, c.hp_max, c.initiative] if c.team == "party" else "%s  (%d)" % [c.label(), c.initiative]
 	return p
+
+
+## 따라오는 HP 막대(scenes/ui/hp_bar.gd) — 턴 순서 줄·파티 카드 공용.
+static func hp_bar(c: Node, col: Color, sz: Vector2) -> Control:
+	var bar: Control = HpBar.new()
+	bar.creature = c
+	bar.color = col
+	bar.custom_minimum_size = sz
+	bar.size = sz
+	return bar

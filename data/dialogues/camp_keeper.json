@@ -1,6 +1,6 @@
 {
   "schema": "dialogue_v1",
-  "note_ko": "캠프지기(자체 NPC): 부활(200gp)·보급관 상점·떠나기. 재분배(100gp)는 캐릭터 만들기 화면 연결 뒤.",
+  "note_ko": "캠프지기(자체 NPC): 부활(200gp)·재분배(100gp — 말하는 사람)·보급관 상점·떠나기.",
   "id": "camp_keeper",
   "speaker": {
     "ko": "캠프지기 마렌",
@@ -27,6 +27,19 @@
           "effects": [
             {
               "type": "camp_revive"
+            }
+          ]
+        },
+        {
+          "text": {
+            "ko": "나를 처음부터 다시 다듬고 싶다. (금화 100닢)",
+            "en": "I want to start over as someone new. (100 gold)"
+          },
+          "cost_gold": 100,
+          "goto": "respec",
+          "effects": [
+            {
+              "type": "open_respec"
             }
           ]
         },
@@ -67,6 +80,14 @@
           "goto": "greet"
         }
       ]
+    },
+    {
+      "id": "respec",
+      "text": {
+        "ko": "눈을 감게. 불빛 속에서 다시 그려 보지.",
+        "en": "Close your eyes. Let the firelight draw you anew."
+      },
+      "end": true
     },
     {
       "id": "shop",

@@ -33,6 +33,7 @@ const ReactionPrompt := preload("res://scenes/ui/reaction_prompt.gd")
 const ScreenFade := preload("res://scenes/ui/screen_fade.gd")
 const HpBar := preload("res://scenes/ui/hp_bar.gd")
 const TurnOrderBar := preload("res://scenes/ui/turn_order_bar.gd")
+const RespecFlow := preload("res://scenes/ui/respec_flow.gd")
 const DefeatScreen := preload("res://scenes/ui/defeat_screen.gd")
 const Exploration := preload("res://scripts/rules/exploration.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -906,6 +907,8 @@ func _check_combat() -> void:
 		world.erase("pending_ui")
 		if pu.has("shop"):
 			_open_shop(pu["shop"])
+		elif pu.has("respec") and is_instance_valid(pu["respec"]):
+			RespecFlow.open(self, world, pu["respec"], _refresh)
 	if exploring and world.has("pending_dialogue") and dlg == null and not world["turns"].in_combat:
 		var pd: Dictionary = world["pending_dialogue"]
 		world.erase("pending_dialogue")
@@ -3147,16 +3150,6 @@ func _party_sig() -> String:
 
 
 ## 이니셔티브 막대의 초상 하나(BG3: 둥근 틀, 파티 청록·적 붉은 아래띠, 현재 턴은 금빛 테두리).
-## 따라오는 HP 막대(scenes/ui/hp_bar.gd)
-func _hp_bar(c: Node, col: Color, sz: Vector2) -> Control:
-	var bar: Control = HpBar.new()
-	bar.creature = c
-	bar.color = col
-	bar.custom_minimum_size = sz
-	bar.size = sz
-	return bar
-
-
 ## 왼쪽 파티 초상(BG3: 세로 사각 초상, 아래 HP 글자, 옆에 상태 아이콘). 누르면 선택.
 func _portrait_can_drop(c: Node, data: Variant) -> bool:
 	if not data is Dictionary or c.dead:
@@ -3210,7 +3203,7 @@ func _party_card(c: Node) -> Control:
 	elif c.is_down():
 		tr.modulate = Color(0.75, 0.5, 0.5)
 	b.add_child(tr)
-	var bar := _hp_bar(c, S.HP, Vector2(64, 5))
+	var bar := TurnOrderBar.hp_bar(c, S.HP, Vector2(64, 5))
 	bar.position = Vector2(3, 66)
 	b.add_child(bar)
 	var hpl := Label.new()

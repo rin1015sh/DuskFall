@@ -79,8 +79,20 @@ func test_camp_keeper_dialogue_revive_and_shop() -> void:
 	assert_false(dead.dead, "부활(200gp)")
 	assert_eq(int(c.inventory["gold"]), 50)
 	d.choose(0)
-	d.choose(1)
+	assert_false(d.choose(1)["ok"], "금화 100이 없으면 재분배를 못 고른다")
+	d.choose(2)
 	assert_eq(w["pending_ui"], {"shop": "camp_quartermaster"})
+	c.inventory["gold"] = 150
+	var d2: RefCounted = Dialogue.start(w, "camp_keeper", c)
+	d2.choose(1)
+	assert_eq(w["pending_ui"], {"respec": c}, "재분배는 말하는 사람이 — 값은 화면에서 고른 뒤 Rest.respec이 받는다")
+	assert_eq(int(c.inventory["gold"]), 150)
+	var cc: Control = own(load("res://scenes/ui/character_creation.tscn").instantiate())
+	(Engine.get_main_loop() as SceneTree).root.add_child(cc)
+	cc.start_respec({"class": "wizard", "species": "elf", "background": "sage", "name": {"ko": "옛 이름", "en": "Old"}})
+	assert_eq(cc.model.spec["name"]["ko"], "옛 이름", "재분배 화면은 옛 이름·종족·배경을 채운다")
+	assert_eq(cc.model.spec["species"], "elf")
+	assert_eq(cc.model.spec["class"], "wizard")
 
 
 func test_merchant_gold_limits_selling_and_refills_on_long_rest() -> void:

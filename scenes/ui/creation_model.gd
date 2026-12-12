@@ -80,6 +80,18 @@ func set_class(class_id: String) -> void:
 	spec["skills"] = []
 
 
+## 재분배(BG3): 옛 명세의 이름·종족·혈통·배경·외형을 채운다. 클래스·능력치·기술은 1레벨부터 새로 고른다.
+func load_respec(old: Dictionary) -> void:
+	var first: Dictionary = (old.get("classes", []) as Array)[0] if not old.get("classes", []).is_empty() else {}
+	set_class(str(first.get("class", old.get("class", "fighter"))))
+	set_species(str(old.get("species", "human")))
+	if str(old.get("lineage", "")) != "":
+		set_lineage(str(old["lineage"]))
+	for k: String in ["background", "name", "appearance"]:
+		if old.has(k):
+			spec[k] = old[k].duplicate(true) if old[k] is Dictionary else old[k]
+
+
 func set_species(id: String) -> void:
 	spec["species"] = id
 	spec["lineage"] = ""

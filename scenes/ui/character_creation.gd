@@ -112,6 +112,18 @@ func _ready() -> void:
 	_refresh()
 
 
+## 재분배(캠프지기 — BG3): 옛 캐릭터의 이름·종족·배경·외형을 채워 연다. 취소하면 created({}) — 값을 치르지 않는다.
+func start_respec(old: Dictionary) -> void:
+	model.load_respec(old)
+	var cancel := Button.new()
+	cancel.text = T("취소", "Cancel")
+	cancel.custom_minimum_size = Vector2(92, 40)
+	cancel.pressed.connect(func() -> void: created.emit({}))
+	_prev_btn.get_parent().add_child(cancel)
+	_prev_btn.get_parent().move_child(cancel, 0)
+	_refresh()
+
+
 ## 캡처용 예시 선택
 func _demo() -> void:
 	_demo_into(model)

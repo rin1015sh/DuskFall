@@ -6,6 +6,9 @@ const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Goals := preload("res://scripts/rules/goals.gd")
 const SaveGame := preload("res://scripts/rules/save_game.gd")
+const Builder := preload("res://scripts/rules/character_builder.gd")
+const Levels := preload("res://scripts/rules/levels.gd")
+const Progression := preload("res://scripts/rules/progression.gd")
 
 
 func _hero(values: Dictionary = {}) -> Node:
@@ -94,10 +97,29 @@ func test_camp_revive_and_inspiration_cap() -> void:
 	assert_false(c.dead)
 	assert_eq(c.hp, 1)
 	assert_eq(Interact.count(w, "gold"), 50)
-	assert_false(Rest.pay_respec(w)["ok"], "100gp가 없으면 재분배 불가")
+	assert_false(Rest.respec(w, payer, Builder.default_spec("wizard", 1))["ok"], "100gp가 없으면 재분배 불가")
 	w["inspiration"] = 3
 	assert_eq(Rest.add_inspiration(w, 2), 1, "4점이 상한")
 	assert_eq(w["inspiration"], 4)
+
+
+func test_respec_resets_to_level_one_keeps_gear() -> void:
+	var b := Builder.build(Builder.default_spec("fighter", 4))
+	var c: Node = own(b["creature"])
+	c.inventory = {"gold": 150}
+	var gear: Dictionary = c.equipment.duplicate()
+	var w := {"party": [c], "xp": Levels.xp_for(4)}
+	var spec := Builder.default_spec("wizard", 1)
+	spec["name"] = {"ko": "새 이름", "en": "New"}
+	c.hp = 3
+	var r := Rest.respec(w, c, spec)
+	assert_true(r["ok"], str(r))
+	assert_eq(c.level, 1, "BG3: 1레벨부터 다시")
+	assert_eq(c.class_id, "wizard")
+	assert_eq(Interact.count(w, "gold"), 50, "100gp")
+	assert_eq(c.equipment, gear, "장비는 그대로")
+	assert_eq(c.hp, c.hp_max, "HP 가득")
+	assert_true(Progression.can_level_up(w, c), "경험치는 그대로 — 레벨 업 창으로 다시 올린다")
 
 
 func test_background_goal_gives_inspiration_once() -> void:
