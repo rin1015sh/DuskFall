@@ -1,7 +1,4 @@
 {
   "note_ko": "상한 1,200줄을 이미 넘은 파일의 허용 줄 수. 줄이면 --update로 낮춘다(올리지 않는다).",
-  "files": {
-    "scripts/rules/actions.gd": 1307,
-    "scripts/rules/combat.gd": 1241
-  }
+  "files": {}
 }

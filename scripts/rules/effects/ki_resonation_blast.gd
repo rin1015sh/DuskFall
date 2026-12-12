@@ -14,7 +14,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	var grid: Node = ctx["world"]["grid"]
 	if c.turn.get("ki_blast_used", false):
 		return {"ok": false, "reason": "턴당 1회"}
-	if not (t is Node) or t.dead or t.condition_instance("resonating_ki").get("source") != c:
+	if not (t is Node) or t.dead or not is_same(t.condition_instance("resonating_ki").get("source"), c):
 		return {"ok": false, "reason": "내가 공명시킨 생물만"}
 	if grid.distance_between(c, t) > 12:
 		return {"ok": false, "reason": "12칸 안"}
@@ -32,6 +32,6 @@ func apply(ctx: Dictionary) -> Dictionary:
 				continue
 			var ok: bool = Resolver.saving_throw(o, "dex", dc, {"source": c})["success"]
 			Resolver.apply_damage(o, [{"amount": n / 2 if ok else n, "damage_type": "force"}], {"attacker": c})
-			if o != center and not o.dead and o.condition_instance("resonating_ki").get("source") == c and not queue.has(o):
+			if o != center and not o.dead and is_same(o.condition_instance("resonating_ki").get("source"), c) and not queue.has(o):
 				queue.append(o)
 	return {"ok": true, "blasts": blasts}

@@ -363,3 +363,20 @@ func test_upcast_effect_add_aid_and_magic_weapon() -> void:
 	assert_eq(int(sp.upcast_add(mw, e, 6)["add"]), 3)
 	var fl: Dictionary = RulesDB.get_entry("spell", "false_life")
 	assert_eq(sp.upcast_add(fl, fl["effects"]["apply"][0], 3)["dice"], "17", "거짓 생명 7 + 5 × 2")
+
+
+## B22(2026-12-12): 집중이 깨질 때 주문 정리(end_instance)가 생물이 남긴 표면(던진 기름병 등 — source가 생물)을 만나도
+## 멈추지 않는다. 전에는 Object와 문자열 비교 오류로 정리가 중간에 끊겨 주문 구름이 남았다.
+func test_end_concentration_skips_creature_sourced_surface() -> void:
+	var w := _world()
+	var wiz := _pc("wizard", 3)
+	var foe := _foe()
+	w["grid"].place(wiz, Vector2i(2, 6))
+	w["grid"].place(foe, Vector2i(18, 1))
+	w["surfaces"].place_surface([Vector2i(1, 1)], "grease", {"source": foe})  # 맨 앞 칸 — 정리가 먼저 만난다
+	var r := _cast(w, wiz, "fog_cloud", Vector2i(10, 6))
+	assert_true(r["ok"], str(r))
+	assert_eq(w["grid"].cloud_id(Vector2i(10, 6)), "fog", "안개 구름이 생긴다")
+	wiz.break_concentration("시험")
+	assert_eq(w["grid"].cloud_id(Vector2i(10, 6)), "", "집중이 깨지면 주문 구름이 사라진다")
+	assert_eq(w["grid"].surface_id(Vector2i(1, 1)), "grease", "생물이 남긴 표면은 그대로")

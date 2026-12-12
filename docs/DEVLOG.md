@@ -6,6 +6,13 @@
 
 ## 2026-12-12
 
+### B22 고침 · actions.gd(1,307 → 890)·combat.gd(1,241 → 987) 나누기 — 파일 크기 기준표 비움
+- B22: 생물·상태·표면의 source는 생물일 때도 문자열("spell_3"·"hide"·"hamstring")일 때도 있어 `==`가 스크립트 오류를 냈다(집중 깨질 때 정리가 끊겨 주문 구름 등이 남음).
+  비교 15곳을 `is_same()`으로(이미 `is String`으로 막은 곳은 그대로). 시험 test_end_concentration_skips_creature_sourced_surface — 고치기 전 실패·후 통과 확인.
+- 나누기: 밖에서 안 부르는 정적 함수 묶음을 actions_weapon.gd(무기 액션 실행)·combat_monster.gd(몬스터 행동 효과)·combat_extra.gd(기회 공격 보조·공격 뒤 클래스 기능)로. 공개 API 그대로.
+- 확인: 테스트 951 통과, scene_smoke 해시 3개 같음. 나누기만 따로(직전 커밋 + 새 파일) sim_battle --classes를 직전 커밋 결과와 비교(결과는 다음 기록).
+  resolver 나누기도 sim_battle --classes 조우 14개 전후 같음(오류 스택 줄 번호만 다름).
+
 ### resolver.gd 나누기(1,738 → 1,102줄)
 - 정적 함수뿐이라 모듈 인스턴스 대신 정적 묶음 파일로: 밖에서 안 부르는 함수 30개를 resolver_hit.gd(명중 뒤 단계·피해 굴림·명중 효과·보복)와
   resolver_feats.gd(고무·영웅심·운·예언·비전 보호막·원소 약화·성역·거울상 등)로. 공개 API(Resolver.attack·apply_damage…)는 그대로라 호출처는 안 고침.

@@ -62,7 +62,7 @@ static func can_attack(attacker: Node, target: Node) -> String:
 	if target.has_flag("ethereal") or attacker.has_flag("ethereal"):
 		return "다른 차원에 있다"  # Blink
 	for a in attacker.active_conditions():
-		if a["def"].get("flags", {}).get("cannot_attack_source", false) and a["instance"]["source"] == target:
+		if a["def"].get("flags", {}).get("cannot_attack_source", false) and is_same(a["instance"]["source"], target):
 			return "매혹한 상대는 공격할 수 없다"
 	return ""
 
@@ -243,7 +243,7 @@ static func crit_threshold_for(attacker: Node, target: Node, atk: Dictionary) ->
 	var thr: int = attacker.crit_threshold - load("res://scripts/rules/consumables.gd").stat_sum(attacker, "crit_range")  # 향상된 치명타(BG3 — 모든 공격)·영약
 	if atk.has("spell"):
 		thr -= attacker.cap_count("spell_crit_minus_1")  # 주문 저격: 주문 공격 치명타 눈 −1(겹친다)
-	if target.condition_instance("hexblades_curse").get("source") == attacker:
+	if is_same(target.condition_instance("hexblades_curse").get("source"), attacker):
 		thr -= 1  # 주술검사의 저주: 치명타 범위 −1
 	return thr
 
@@ -370,10 +370,10 @@ static func _add_adv(m: Dictionary, roll: String, side: String, owner: Node, oth
 			if not ctx.get("source_in_sight", true):
 				return
 		"other_is_source":
-			if m["instance"].get("source") != other:
+			if not is_same(m["instance"].get("source"), other):
 				return
 		"other_not_source":
-			if m["instance"].get("source") == other:
+			if is_same(m["instance"].get("source"), other):
 				return  # 허세: 나(건 생물) 아닌 생물을 노린 공격만 불리
 	match e.get("unless", ""):
 		"other_sees_invisible":
@@ -420,7 +420,7 @@ static func lore_lines(c: Node, t: Node) -> Array:
 		return []
 	var marked := false
 	for a in t.active_conditions():
-		if a["instance"].get("source") == c and a["def"].get("reveals_defenses", false):
+		if is_same(a["instance"].get("source"), c) and a["def"].get("reveals_defenses", false):
 			marked = true
 	if not marked:
 		return []

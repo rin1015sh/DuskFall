@@ -18,7 +18,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	for o: Node in grid.creatures():
 		for k: String in KINDS:
 			var a: Dictionary = o.condition_instance("transmuters_stone_" + k)
-			if not a.is_empty() and a["source"] == c:
+			if not a.is_empty() and is_same(a["source"], c):
 				o.remove_condition("transmuters_stone_" + k)
 	t.apply_condition("transmuters_stone_" + kind, -1, c)
 	return {"ok": true}

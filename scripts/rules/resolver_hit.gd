@@ -140,7 +140,7 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 			var d0 := str(atk["damage"][0]["dice"]).get_slice("+", 0).get_slice("-", 0)
 			res["extra_damage"].append({"dice": d0, "damage_type": atk["damage"][0]["damage_type"]})
 		var hc: Dictionary = target.condition_instance("hexblades_curse")
-		if not hc.is_empty() and hc.get("source") == attacker:
+		if not hc.is_empty() and is_same(hc.get("source"), attacker):
 			res["extra_damage"].append({"dice": str(attacker.proficiency_bonus), "damage_type": atk["damage"][0]["damage_type"]})  # 주술검사의 저주: 피해 + 숙련
 		if attacker.has_cap("lifedrinker") and attacker.has_cap("pact_blade") and str(atk.get("kind", "")) == "melee" and atk.get("weapon", false) and str(atk.get("weapon_id", "")) != "unarmed":
 			res["extra_damage"].append({"dice": str(maxi(1, attacker.ability_mod("cha"))), "damage_type": "necrotic"})  # 생명을 마시는 자(영창 12, BG3)
@@ -187,7 +187,7 @@ static func _brutal_effect(attacker: Node, target: Node, opt: String) -> void:
 			attacker.turn["free_move_no_oa"] = maxi(int(attacker.turn.get("free_move_no_oa", 0)), attacker.speed() / 2)
 		"hamstring":
 			for old in target.extra_modifiers.duplicate():
-				if old.get("source") == "hamstring":
+				if is_same(old.get("source"), "hamstring"):
 					target.extra_modifiers.erase(old)
 			target.extra_modifiers.append({"effect": {"type": "modify", "stat": "speed_tiles", "add": -3},
 				"source": "hamstring", "until_turn_start_of": attacker})

@@ -743,7 +743,7 @@ func _misty_escape(t: Node) -> void:
 func _armour_of_hexes(res: Dictionary) -> void:
 	var t: Node = res["target"]
 	var a: Node = res["attacker"]
-	if not t.has_cap("armour_of_hexes") or not t.can_react() or a.condition_instance("hexblades_curse").get("source") != t:
+	if not t.has_cap("armour_of_hexes") or not t.can_react() or not is_same(a.condition_instance("hexblades_curse").get("source"), t):
 		return
 	offer(t, "armour_of_hexes", {"attack": res}, func() -> void:
 		t.turn["reaction"] = int(t.turn.get("reaction", 1)) - 1

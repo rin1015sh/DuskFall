@@ -290,7 +290,7 @@
           },
           "notes_ko": "우월 주사위 4개(7레벨 5개), d8(10레벨 d10), 짧은 휴식에 회복. 기법 DC = 8 + 숙련 + 근력·민첩 중 높은 수정치.",
           "source": "original",
-          "handled_by": "무기 액션 group maneuver(actions._special_attack)"
+          "handled_by": "무기 액션 group maneuver(actions_weapon._special_attack)"
         },
         {
           "id": "manoeuvres",

@@ -486,7 +486,7 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 			return "어둠·안개 안팎으로는 원거리 공격을 할 수 없다"  # BG3 — 무기 원거리 공격과 같게(changes.md 2026-11-24)
 	var aimed: Node = grid.creature_at(aim) if spell.get("area") == null and spell["effects"].has("check") else null
 	if aimed != null and caster.active_conditions().any(func(a: Dictionary) -> bool:
-			return a["def"].get("flags", {}).get("cannot_attack_source", false) and a["instance"]["source"] == aimed):
+			return a["def"].get("flags", {}).get("cannot_attack_source", false) and is_same(a["instance"]["source"], aimed)):
 		return "매혹한 상대에게는 해로운 주문을 쓸 수 없다"  # 감사 P2 — 무기 공격만 막던 것
 	return ""
 
@@ -1069,10 +1069,10 @@ static func end_instance(id: int) -> void:
 		var key := "spell_%d" % id
 		for c in grid.layer_cells():  # 표면·구름 있는 칸만
 			var s: Variant = grid.surface(c)
-			if s != null and s.get("source") == key:
+			if s != null and is_same(s.get("source"), key):
 				grid.set_surface(c, null)
 			var cl: Variant = grid.cloud(c)
-			if cl != null and cl.get("source") == key:
+			if cl != null and is_same(cl.get("source"), key):
 				grid.set_cloud(c, null)
 		for src in grid.light_sources.duplicate():
 			if src.get("instance") == id:

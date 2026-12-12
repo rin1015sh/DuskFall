@@ -178,7 +178,7 @@
 | 3 | 비전 사격 (arcane_shot) | arcane_archer | 고르기(special_attack) |  |
 | 3 | 비전 궁수의 지식 (arcane_archer_lore) | arcane_archer | 부여 skills; 고르기(spell_pick) |  |
 | 3 | 기법 (manoeuvres) | battle_master | 고르기(special_attack) |  |
-| 3 | 전투 우위 (combat_superiority) | battle_master | 처리: 무기 액션 group maneuver(actions._special_attack) |  |
+| 3 | 전투 우위 (combat_superiority) | battle_master | 처리: 무기 액션 group maneuver(actions_weapon._special_attack) |  |
 | 3 | 향상된 치명타 (improved_critical) | champion | 부여 crit_threshold |  |
 | 5 | 추가 공격 (extra_attack) |  | 태그 extra_attack; 부여 attacks_per_action |  |
 | 7 | 뛰어난 운동선수 (remarkable_athlete) | champion | 태그 jump_plus_1, jump_plus_1, half_proficiency_physical |  |

@@ -19,7 +19,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 		return {"ok": false, "reason": "6칸 안"}
 	if ctx.get("feature", {}).get("maintain", false):
 		var inst: Dictionary = t.condition_instance("frightened")
-		if inst.is_empty() or inst.get("source") != c:
+		if inst.is_empty() or not is_same(inst.get("source"), c):
 			return {"ok": false, "reason": "내가 건 공포가 없다"}
 		inst["turns_left"] = int(inst["turns_left"]) + 1
 		return {"ok": true}

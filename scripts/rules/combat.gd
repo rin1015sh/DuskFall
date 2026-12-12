@@ -10,6 +10,8 @@ const Physics := preload("res://scripts/rules/physics.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const MoveSteps := preload("res://scripts/rules/move_steps.gd")
 
+const CombatMonster := preload("res://scripts/rules/combat_monster.gd")
+const CombatExtra := preload("res://scripts/rules/combat_extra.gd")
 ## 비무장 공격(SRD Unarmed Strike: 1 + 근력 수정치 타격).
 const UNARMED := {"id": "unarmed", "damage": "1", "damage_type": "bludgeoning", "properties": [],
 	"category": "simple_melee"}
@@ -294,7 +296,7 @@ static func attack(world: Dictionary, attacker: Node, target: Node, opts: Dictio
 			apa = maxi(apa, 3 if attacker.has_cap("improved_wild_strike") else (2 if attacker.has_cap("wild_strike") else 1))  # 야생의 일격(BG3 드루이드 5·10)
 		attacker.turn["attacks_left"] = apa + (1 if attacker.turn.get("dread_ambush", false) else 0)
 	if attacker.has_meta("beast_form") and not opts.has("weapon"):
-		return _beast_attack(world, attacker, target)
+		return CombatExtra._beast_attack(world, attacker, target)
 	var wid: String = "unarmed" if attacker.has_flag("disarmed") else opts.get("weapon", attacker.weapon("main"))  # 무기 놓침(무기 쳐내기): 맨손으로만
 	var atk := build_weapon_attack(attacker, wid, opts)
 	var res := _do_attack(world, attacker, target, atk)
@@ -314,9 +316,9 @@ static func attack(world: Dictionary, attacker: Node, target: Node, opts: Dictio
 		attacker.turn["melee_targets"] = mt  # 날랜 발(기회 공격 회피)
 	if "light" in atk["properties"] or (attacker.has_cap("dual_wield_any") and atk["kind"] == "melee" and not "two_handed" in atk["properties"]):
 		attacker.turn["light_attack_done"] = true
-	_after_attack_features(world, attacker, target, res)
+	CombatExtra._after_attack_features(world, attacker, target, res)
 	if not opts.get("horde_breaker", false):
-		_horde_breaker(world, attacker, target, wid, opts)
+		CombatExtra._horde_breaker(world, attacker, target, wid, opts)
 	if world.get("turns") != null:
 		world["turns"].notify_hostile_action(attacker)
 	return res
@@ -388,70 +390,6 @@ static func spread_gear(world: Dictionary, c: Node, item_id: String, cell: Vecto
 	return {"ok": true, "cells": cells}
 
 
-## 야생 변신 중 공격: 짐승의 첫 근접 공격(명중 보너스·피해·맞으면 효과는 몬스터 데이터 그대로).
-static func _beast_attack(world: Dictionary, attacker: Node, target: Node) -> Dictionary:
-	var m := RulesDB.get_entry("monster", str(attacker.get_meta("beast_form")))
-	var a: Dictionary = {}
-	for x: Dictionary in m.get("actions", []):
-		if x.get("type", "") == "attack":
-			a = x
-			break
-	if a.is_empty():
-		return _fail("짐승 공격이 없다")
-	var batk: Dictionary = preload("res://scripts/rules/monster_factory.gd").to_attack(a, "melee")
-	var wsf: Dictionary = attacker.feature_data.get("wild_shape", {})
-	var bonus_die := ""
-	for k: String in wsf.get("form_bonus_dice", {}):
-		if attacker.feature_level("wild_shape") >= int(k):
-			bonus_die = str(wsf["form_bonus_dice"][k]) if bonus_die == "" or int(k) >= 8 else bonus_die
-	if bonus_die != "":
-		batk["damage"] = batk["damage"] + [{"dice": bonus_die, "damage_type": batk["damage"][0]["damage_type"]}]  # 형태 피해 증가(BG3 — 4레벨 1d6, 8레벨 1d8)
-	if attacker.has_cap("primal_strike"):
-		batk["magical"] = true  # 원초의 일격(달 회합): 짐승 공격은 마법 공격
-	var res := _do_attack(world, attacker, target, batk)
-	if not res.get("ok", true):
-		return res
-	attacker.turn["attacks_left"] -= 1
-	attacker.turn["attacks_made"] = int(attacker.turn.get("attacks_made", 0)) + 1
-	_monster_on_hit(world, attacker, target, a, res)
-	if world.get("turns") != null:
-		world["turns"].notify_hostile_action(attacker)
-	return res
-
-
-## 무리 파괴자(능력 태그 horde_breaker): 턴당 1회 무기 공격 뒤, 원래 대상 1칸 안의 다른 적(이번 턴에 공격하지 않은)에게
-## 같은 무기로 공격 하나 더 — 자동(사용자 결정: 단순화). 공격 횟수·행동을 쓰지 않는다.
-static func _horde_breaker(world: Dictionary, attacker: Node, target: Node, wid: String, opts: Dictionary) -> void:
-	if not attacker.has_cap("horde_breaker") or attacker.turn.get("horde_used", false) or attacker.dead:
-		return
-	var grid: Node = world["grid"]
-	var attacked: Array = attacker.turn.get("attacked", [])
-	attacked.append(target)
-	attacker.turn["attacked"] = attacked
-	var reach := reach_of(attacker) if not is_ranged_weapon(weapon_data(wid)) else 99
-	for o: Node in grid.creatures():
-		if o == target or o.dead or not attacker.is_hostile_to(o) or o in attacked:
-			continue
-		if grid.distance_between(o, target) <= 1 and grid.distance_between(attacker, o) <= reach and grid.can_see(attacker, o):
-			attacker.turn["horde_used"] = true
-			var o2 := opts.duplicate()
-			o2["horde_breaker"] = true
-			o2["weapon"] = wid
-			attacker.turn["attacks_left"] = int(attacker.turn.get("attacks_left", 0)) + 1  # 추가 공격은 남은 공격을 쓰지 않는다
-			Dice.log_text("%s 무리 파괴자" % attacker.label())
-			attack(world, attacker, o, o2)
-			return
-
-
-## 공격 뒤 기능: 교활한 일격(급소 공격이 정해 둔 효과).
-static func _after_attack_features(world: Dictionary, attacker: Node, target: Node, res: Dictionary) -> void:
-	var Features := preload("res://scripts/rules/features.gd")
-	for k: String in ["cunning_strike", "cunning_strike_2"]:  # 향상된 교활한 일격(로그 11레벨): 효과 둘
-		if str(res.get(k, "")) != "":
-			Features.run("cunning_strike", {"world": world, "self": attacker, "target": target, "res": res,
-				"opts": {"option": res[k]}})
-
-
 ## 물체 공격(4단계 물체 AC·HP): 쥔 무기 세트로 칸의 물체를 친다. 맞으면 무기 피해를 칸 피해로(재질 반응·파괴·내용물).
 static func attack_object(world: Dictionary, attacker: Node, cell: Vector2i, opts: Dictionary = {}) -> Dictionary:
 	var grid: Node = world["grid"]
@@ -511,7 +449,7 @@ static func opportunity_attack(world: Dictionary, attacker: Node, target: Node) 
 				matk["name"] = "기회 공격(%s)" % matk["name"]
 				matk["opportunity"] = true
 				var mres := _do_attack(world, attacker, target, matk, true)
-				_monster_on_hit(world, attacker, target, a, mres)
+				CombatMonster._monster_on_hit(world, attacker, target, a, mres)
 				return mres
 	if attacker.has_cap("war_caster_oa") and str(attacker.options.get("war_caster", "off")) == "on":
 		# 전투 시전자: 기회 공격 대신 전격 손길(내 시전 능력, 모르는 주문이어도)
@@ -548,7 +486,7 @@ static func _do_attack(world: Dictionary, attacker: Node, target: Node, atk: Dic
 		var rq: Variant = world.get("reactions")
 		if rq != null and not atk.get("opportunity", false) and not str(atk.get("name", "")).begins_with("파수"):
 			rq.after_attack(res)  # 파수(반응 재주)
-		_curving_shot(world, attacker, target, atk, res)
+		CombatExtra._curving_shot(world, attacker, target, atk, res)
 		load("res://scripts/rules/hunt.gd").after_attack(world, attacker, target, atk, res)
 	return res
 
@@ -627,7 +565,7 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 	var st := MoveSteps.start(world, c)
 	for nxt: Vector2i in p["path"]:
 		if not c.turn.get("disengaged", false) and not free:
-			_opportunity_attacks(world, c, cur, nxt)
+			CombatExtra._opportunity_attacks(world, c, cur, nxt)
 		if c.dead or c.is_down() or c.speed() == 0 or c.has_meta("sentinel_stopped"):
 			out["stopped"] = "이동 중 쓰러지거나 멈춤"
 			break
@@ -643,7 +581,7 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 		out["moved"] += 1
 		cur = nxt
 		if not c.turn.get("disengaged", false) and not free:
-			_polearm_enter_oa(world, c, prev, cur)  # 이탈·기회 공격 없는 이동이면 장병기 진입 공격도 없다
+			CombatExtra._polearm_enter_oa(world, c, prev, cur)  # 이탈·기회 공격 없는 이동이면 장병기 진입 공격도 없다
 		if c.dead or c.is_down() or c.has_meta("sentinel_stopped"):
 			out["stopped"] = "이동 중 쓰러지거나 멈춤"
 			break
@@ -667,103 +605,11 @@ static func preview_move(world: Dictionary, c: Node, to: Vector2i) -> Dictionary
 	var oa: Array = []
 	var cur: Vector2i = grid.cell_of(c)
 	for nxt: Vector2i in p["path"]:
-		for e in _provokers(world, c, cur, nxt):
+		for e in CombatExtra._provokers(world, c, cur, nxt):
 			oa.append({"cell": cur, "by": e})
 		cur = nxt
 	return {"valid": true, "path": p["path"], "cost": p["cost"], "opportunity_attacks": oa}
 
-
-## cur → nxt 걸음에서 도달을 벗어나는 적(볼 수 있고, 반응이 있고, 근접 세트를 든 적).
-static func _provokers(world: Dictionary, mover: Node, cur: Vector2i, nxt: Vector2i) -> Array:
-	var grid: Node = world["grid"]
-	var out: Array = []
-	var sz: int = grid.size_of(mover)
-	for e: Node in grid.creatures():
-		if e == mover or e.dead or not e.is_hostile_to(mover) or not e.can_react():
-			continue
-		if e.has_meta("no_opportunity_until"):
-			continue
-		if mover.has_cap("no_oa_from_melee_target") and e in mover.turn.get("melee_targets", []):
-			continue  # 날랜 발: 이번 턴 근접 공격한 대상은 기회 공격 못 함
-		if e.has_meta("monster"):
-			if preload("res://scripts/rules/monster_factory.gd").melee_reach(e) <= 0:
-				continue
-		elif e.active_set != "melee" or is_ranged_weapon(weapon_data(e.weapon("main"))):
-			continue  # 원거리 무기를 든 생물은 기회 공격 불가(3단계)
-		var reach := reach_of(e)
-		var before := _dist_cells(grid, grid.occupied_cells(e), grid.footprint(cur, sz))
-		var after := _dist_cells(grid, grid.occupied_cells(e), grid.footprint(nxt, sz))
-		if before <= reach and after > reach and grid.can_see(e, mover):
-			out.append(e)
-	return out
-
-
-static func _dist_cells(grid: Node, a: Array, b: Array) -> int:
-	var best := 1 << 30
-	for x: Vector2i in a:
-		for y: Vector2i in b:
-			best = mini(best, grid.distance(x, y))
-	return best
-
-
-## 휘는 화살(능력 태그 curving_shot, 설정 켬): 원거리 무기 공격이 빗나가면 보너스 행동으로 원래 대상에 가장 가까운 다른 적을 같은 공격으로.
-static func _curving_shot(world: Dictionary, attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
-	if res.get("hit", true) or not res.get("valid", false) or atk.get("curved", false) or str(atk.get("kind", "")) != "ranged" or not atk.get("weapon", false):
-		return
-	if not attacker.has_cap("curving_shot") or str(attacker.options.get("curving_shot", "on")) != "on" or not can_spend(attacker, "bonus"):
-		return
-	var grid: Node = world["grid"]
-	var best: Node = null
-	for o: Node in grid.creatures():
-		if o != target and o != attacker and not o.dead and attacker.is_hostile_to(o) \
-				and (best == null or grid.distance_between(o, target) < grid.distance_between(best, target)):
-			best = o
-	if best == null:
-		return
-	spend(attacker, "bonus")
-	var atk2 := atk.duplicate(true)
-	atk2["curved"] = true
-	atk2["name"] = "휘는 화살(%s)" % atk.get("name", "")
-	res["curving"] = _do_attack(world, attacker, best, atk2)
-
-
-## 장병기 달인(능력 태그 polearm_enter_oa): 장병기를 쥔 적의 도달 밖에서 안으로 들어오면 그 적이 반응으로 기회 공격(반응 id = 재주 기능).
-static func _polearm_enter_oa(world: Dictionary, mover: Node, prev: Vector2i, now: Vector2i) -> void:
-	var grid: Node = world["grid"]
-	var sz: int = grid.size_of(mover)
-	for e: Node in grid.creatures():
-		if e == mover or e.dead or not e.is_hostile_to(mover) or not e.can_react() or not e.has_cap("polearm_enter_oa"):
-			continue
-		if e.active_set != "melee" or not str(e.weapon("main")) in POLEARMS:
-			continue
-		var reach := reach_of(e)
-		var before := _dist_cells(grid, grid.occupied_cells(e), grid.footprint(prev, sz))
-		var after := _dist_cells(grid, grid.occupied_cells(e), grid.footprint(now, sz))
-		if before > reach and after <= reach and grid.can_see(e, mover):
-			load("res://scripts/rules/features.gd").offer_reaction(e, "polearm_master", {"target": mover},
-				func() -> void: opportunity_attack(world, e, mover))
-		if mover.dead or mover.is_down():
-			return
-
-
-static func _opportunity_attacks(world: Dictionary, mover: Node, cur: Vector2i, nxt: Vector2i) -> void:
-	var rq: Variant = world.get("reactions")
-	var provokers := _provokers(world, mover, cur, nxt)
-	# 반응 창이 여럿 열리면 이니셔티브 순으로 하나씩(8단계 우선순위 규칙 4).
-	provokers.sort_custom(func(a: Node, b: Node) -> bool: return a.initiative > b.initiative)
-	for e in provokers:
-		if mover.dead or mover.is_down():
-			return
-		if rq != null:
-			rq.offer(e, "opportunity_attack", {"target": mover},
-				func() -> void: opportunity_attack(world, e, mover))
-		elif e.reaction_setting("opportunity_attack") != "off":
-			opportunity_attack(world, e, mover)
-
-
-# ======================================================================
-# 공통 행동
-# ======================================================================
 
 ## 넘어짐에서 일어서기: 속도의 절반(내림) 소모. 속도가 0이면 못 일어선다(SRD Prone, 3단계).
 static func stand_up(c: Node) -> Dictionary:
@@ -1078,77 +924,15 @@ static func monster_action(world: Dictionary, m: Node, action_id: String, target
 		if not res.get("ok", false):
 			m.turn["attacks_left"] = int(m.turn["attacks_left"])  # 비용은 이미 씀
 			return res
-		_monster_on_hit(world, m, target, a, res)
+		CombatMonster._monster_on_hit(world, m, target, a, res)
 	else:
-		res = _monster_save_action(world, m, a, target)
+		res = CombatMonster._monster_save_action(world, m, a, target)
 	m.turn["attacks_left"] = int(m.turn["attacks_left"]) - 1
 	if a.has("recharge"):
 		m.cooldowns[action_id] = MF.RECHARGE_TURNS.get(a["recharge"], 3)
 	if world.get("turns") != null:
 		world["turns"].notify_hostile_action(m)
 	return res
-
-
-static func _monster_on_hit(world: Dictionary, m: Node, target: Node, a: Dictionary, res: Dictionary) -> void:
-	if not res.get("hit", false) or target.dead:
-		return
-	for e: Dictionary in a.get("on_hit", []):
-		_monster_effect(world, m, target, e)
-
-
-## 몬스터 효과 하나(크기 제한·제외·내성 포함).
-static func _monster_effect(world: Dictionary, m: Node, t: Node, e: Dictionary) -> void:
-	var order := ["tiny", "small", "medium", "large", "huge", "gargantuan"]
-	if e.has("max_size") and order.find(t.size) > order.find(e["max_size"]):
-		return
-	var ex: Dictionary = e.get("exclude", {})
-	if t.creature_type in ex.get("creature_type", []) or t.species_id in ex.get("species", []):
-		return
-	if e.has("save"):
-		var s := Resolver.saving_throw(t, e["save"]["ability"], int(e["save"]["dc"]), {"source": m,
-			"against_conditions": [e.get("id", "")]})
-		if s["success"]:
-			return
-	match e["type"]:
-		"apply_condition":
-			var params := {}
-			if e.has("escape_dc"):
-				params["escape_dc"] = int(e["escape_dc"])
-			t.apply_condition(e["id"], int(e.get("turns", -1)), m, params)
-		"advantage":
-			var mod := {"effect": {"type": "advantage", "roll": e["roll"], "side": e["side"], "value": e["value"]}, "source": m.name}
-			if e.get("consume", "") == "attacked":
-				mod["consume_on_attacked"] = true
-			if e.get("until", "") == "start_of_attacker_next_turn":
-				mod["until_turn_start_of"] = m
-			t.extra_modifiers.append(mod)
-		"push":
-			_push_up_to(world, m, t, int(e.get("tiles", 1)))  # 망치 던지기 등
-		"damage":
-			var r := Dice.roll(e["dice"], "몬스터 효과")
-			var out := Resolver.apply_damage(t, [{"amount": r["total"], "damage_type": e["damage_type"]}], {"attacker": m})
-			if e.get("reduce_hp_max", false) and int(out["total"]) > 0 and not t.dead:
-				t.hp_max = maxi(t.hp_max - int(out["total"]), 0)  # 생명 흡수: 최대 HP 감소(긴 휴식까지 — 7단계)
-				t.hp = mini(t.hp, t.hp_max)
-				if t.hp_max == 0:
-					Resolver._die(t, "최대 HP 0")
-
-
-static func _monster_save_action(world: Dictionary, m: Node, a: Dictionary, target: Node) -> Dictionary:
-	var grid: Node = world["grid"]
-	var rng: Variant = a.get("range_tiles", 1)
-	var reach: int = int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0])
-	if target == null or grid.distance_between(m, target) > reach or not grid.can_see(m, target):
-		return _fail("대상이 사거리 밖")
-	if a.has("area"):
-		return _monster_area_save(world, m, a, target)
-	var s := Resolver.saving_throw(target, a["ability"], int(a["dc"]), {"source": m,
-		"against_conditions": a.get("fail", []).filter(func(e: Dictionary) -> bool: return e["type"] == "apply_condition").map(
-			func(e: Dictionary) -> String: return e["id"])})
-	if not s["success"]:
-		for e: Dictionary in a.get("fail", []):
-			_monster_effect(world, m, target, e)
-	return {"ok": true, "save": s}
 
 
 ## 범위 내성 행동(용의 숨결 등): area {shape cone·line·sphere, length_tiles·radius_tiles}. 큰 몬스터는 차지한 칸 가운데에서 대상 쪽으로.
@@ -1174,44 +958,6 @@ static func monster_area_targets(world: Dictionary, m: Node, a: Dictionary, targ
 		if not c in own_cells:
 			cells.append(c)
 	return Area.creatures_in(grid, cells).filter(func(o: Node) -> bool: return o != m and not o.dead)
-
-
-static func _monster_area_save(world: Dictionary, m: Node, a: Dictionary, target: Node) -> Dictionary:
-	var grid: Node = world["grid"]
-	var ar: Dictionary = a["area"]
-	var sz: int = grid.size_of(m)
-	var cell: Vector2i = grid.cell_of(m)
-	var origin := cell + Vector2i((sz - 1) / 2, (sz - 1) / 2)
-	var aim := Vector2(grid.cell_of(target)) + Vector2(0.5, 0.5)
-	var cov: Dictionary = {}
-	match str(ar["shape"]):
-		"cone":
-			cov = Area.cov_cone(grid, origin, aim, int(ar["length_tiles"]))
-		"line":
-			cov = Area.cov_line(grid, origin, aim, int(ar["length_tiles"]), 0.5 * int(ar.get("width_tiles", 1)))
-		_:
-			cov = Area.cov_circle(grid, grid.cell_of(target), int(ar.get("radius_tiles", 1)))
-	var cells: Array[Vector2i] = []
-	var own_cells: Array[Vector2i] = grid.occupied_cells(m)
-	for c: Vector2i in cov:
-		if not c in own_cells:
-			cells.append(c)
-	var targets: Array = Area.creatures_in(grid, cells).filter(func(o: Node) -> bool: return o != m and not o.dead)
-	var rolled := {}
-	var results := Resolver.save_effect(targets, {"ability": a["ability"], "dc": int(a["dc"])}, a.get("fail", []), a.get("success", []),
-		{"source": m, "attacker": m, "rolled": rolled})
-	var dtype := ""
-	for e: Dictionary in a.get("fail", []):
-		if e["type"] == "damage":
-			dtype = str(e["damage_type"])
-			break
-	if dtype != "" and world.get("surfaces") != null and not cells.is_empty():
-		var amount := 0
-		for k: String in rolled:
-			amount = maxi(amount, int(rolled[k]))
-		world["surfaces"].tile_damage(cells, dtype, amount, m)
-	Dice.log_text("%s %s: %d명" % [m.label(), a["name"]["ko"], targets.size()])
-	return {"ok": true, "results": results, "cells": cells}
 
 
 ## 속박에서 빠져나오기(행동): 근력(운동) 또는 민첩(곡예) 판정 vs 속박의 escape_dc(붙잡기 대체 — 룰북 6단계).
