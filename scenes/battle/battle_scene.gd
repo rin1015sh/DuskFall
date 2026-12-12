@@ -32,6 +32,7 @@ const Quests := preload("res://scripts/rules/quests.gd")
 const ReactionPrompt := preload("res://scenes/ui/reaction_prompt.gd")
 const ScreenFade := preload("res://scenes/ui/screen_fade.gd")
 const HpBar := preload("res://scenes/ui/hp_bar.gd")
+const TurnOrderBar := preload("res://scenes/ui/turn_order_bar.gd")
 const DefeatScreen := preload("res://scenes/ui/defeat_screen.gd")
 const Exploration := preload("res://scripts/rules/exploration.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -3064,15 +3065,10 @@ func _refresh() -> void:
 		v.sync()
 	round_label.text = "" if exploring else UiText.t("round") % tm.round_number
 	# 초상 줄·파티 카드는 보이는 내용이 바뀔 때만 다시 만든다(_refresh는 걸음·턴마다 — 렉 줄이기 2026-12-07)
-	var osig := _order_sig(tm)
+	var osig := TurnOrderBar.sig(tm, _tex_sig)
 	if osig != _order_sig_v:
 		_order_sig_v = osig
-		for ch in order_box.get_children():
-			ch.queue_free()
-		for c: Node in tm.order:
-			if c.dead:
-				continue
-			order_box.add_child(_order_portrait(c, c in tm.current_group()))
+		TurnOrderBar.fill(order_box, tm)
 	var psig := _party_sig()
 	if psig != _party_sig_v:
 		_party_sig_v = psig
@@ -3140,16 +3136,6 @@ static func _tex_sig(t: Texture2D) -> Variant:
 
 
 ## 이니셔티브 막대 모양을 정하는 것(같으면 그대로 둔다)
-func _order_sig(tm: Node) -> String:
-	var parts: Array = [ActorView.reveal_hp, UiText.lang]
-	var cur: Array = tm.current_group()
-	for c: Node in tm.order:
-		if c.dead:
-			continue
-		parts.append([c.get_instance_id(), c in cur, c.team, c.hp, c.hp_max, c.temp_hp if c.get("temp_hp") != null else 0, c.initiative, c.label(), _tex_sig(S.portrait_tex(c))])
-	return var_to_str(parts)
-
-
 ## 파티 카드 모양을 정하는 것(같으면 그대로 둔다)
 func _party_sig() -> String:
 	var parts: Array = [exploring, UiText.lang, selected.get_instance_id() if selected != null and is_instance_valid(selected) else 0]
@@ -3161,31 +3147,6 @@ func _party_sig() -> String:
 
 
 ## 이니셔티브 막대의 초상 하나(BG3: 둥근 틀, 파티 청록·적 붉은 아래띠, 현재 턴은 금빛 테두리).
-func _order_portrait(c: Node, current: bool) -> Control:
-	var p := PanelContainer.new()
-	var sb := S.panel(8, S.GOLD if current else S.BRONZE_DARK, S.BG_DEEP, 2 if current else 1)
-	sb.set_content_margin_all(2)
-	sb.shadow_size = 6 if current else 2
-	if current:
-		sb.shadow_color = Color(S.GOLD, 0.35)
-	p.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 0)
-	p.add_child(v)
-	var tr := TextureRect.new()
-	tr.texture = S.portrait_tex(c)
-	var k := 1.18 if current else 1.0
-	tr.custom_minimum_size = Vector2(42, 46) * k
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	v.add_child(tr)
-	var bar := _hp_bar(c, S.HP_ALLY if c.team == "party" else S.HP_ENEMY, Vector2(42 * k, 5))
-	bar.visible = c.team == "party" or ActorView.reveal_hp  # BG3: 적 HP는 마우스를 올렸을 때만(대상 막대)
-	v.add_child(bar)
-	p.tooltip_text = "%s  HP %d/%d  (%d)" % [c.label(), c.hp, c.hp_max, c.initiative] if c.team == "party" else "%s  (%d)" % [c.label(), c.initiative]
-	return p
-
-
 ## 따라오는 HP 막대(scenes/ui/hp_bar.gd)
 func _hp_bar(c: Node, col: Color, sz: Vector2) -> Control:
 	var bar: Control = HpBar.new()

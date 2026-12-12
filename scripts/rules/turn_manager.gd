@@ -27,6 +27,11 @@ var _tiebreak := {}
 var result := ""
 
 
+## 다음 라운드에 합류할 생물(턴 순서 줄 — 화면은 읽기만).
+func pending() -> Array:
+	return _pending.duplicate()
+
+
 func setup(w: Dictionary) -> Node:
 	world = w
 	world["turns"] = self

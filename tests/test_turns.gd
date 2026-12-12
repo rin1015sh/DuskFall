@@ -204,3 +204,8 @@ func test_attacked_outsider_joins_next_round() -> void:
 	assert_false(outsider in w["turns"].order)
 	EventBus.on_after_attack_roll.emit({"attacker": e, "target": outsider})
 	assert_true(outsider in w["turns"]._pending, "참가자에게 공격받으면 다음 라운드에 합류")
+	assert_true(outsider in w["turns"].pending(), "턴 순서 줄이 읽는 합류 대기자")
+	var box := own(HBoxContainer.new())
+	preload("res://scenes/ui/turn_order_bar.gd").fill(box, w["turns"])
+	var dim := box.get_children().filter(func(ch: Node) -> bool: return ch is Control and ch.modulate.a < 1.0)
+	assert_eq(dim.size(), 1, "합류 대기자는 줄 뒤에 흐리게")
