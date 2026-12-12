@@ -6,6 +6,8 @@ extends RefCounted
 const UiText := preload("res://scenes/ui/ui_text.gd")
 
 const WHITE := Color(1, 1, 1)
+const CRIT_COL := Color(1.0, 0.86, 0.22)  # 치명타 = 노랑
+const FUMBLE_COL := Color(1.0, 0.3, 0.26)  # 대실패 = 빨강
 const STRUCK := Color(0.78, 0.78, 0.8)  # 취소선이 다 그어지면 살짝 바랜 흰색
 const LIFE := 1.3
 const STRIKE_LIFE := 1.6
@@ -25,12 +27,13 @@ static func word(key: String) -> String:
 	return UiText.name_of(WORDS[key])
 
 
-## 공격 굴림 결과 글자 [글자, 크게?] — 맞음은 피해 숫자가 맡으니 치명타만. 주사위 1 빗나감 = 대실패.
+## 공격 굴림 결과 글자 [글자, 크게?, 색] — 맞음은 피해 숫자가 맡으니 치명타만. 주사위 1 빗나감 = 대실패.
+## 이 셋은 몸 가운데에 뜬다(머리 위 상태·내성 글자와 따로 — 2026-12-12 사용자 결정): 빗나감 흰색·대실패 빨강·치명타 노랑.
 static func attack_word(res: Dictionary) -> Array:
 	if res.get("crit", false):
-		return [word("crit"), true]
+		return [word("crit"), true, CRIT_COL]
 	if not res.get("hit", false):
-		return [word("fumble") if int(res.get("natural", 0)) == 1 else word("miss"), false]
+		return [word("fumble"), false, FUMBLE_COL] if int(res.get("natural", 0)) == 1 else [word("miss"), false, WHITE]
 	return []
 
 

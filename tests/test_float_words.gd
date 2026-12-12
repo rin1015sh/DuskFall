@@ -7,9 +7,11 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 
 
 func test_attack_words() -> void:
-	assert_eq(Words.attack_word({"hit": false, "natural": 7}), [Words.word("miss"), false])
-	assert_eq(Words.attack_word({"hit": false, "natural": 1}), [Words.word("fumble"), false], "주사위 1 = 대실패")
-	assert_eq(Words.attack_word({"hit": true, "crit": true, "natural": 20}), [Words.word("crit"), true], "치명타는 크게")
+	assert_eq(Words.attack_word({"hit": false, "natural": 7}), [Words.word("miss"), false, Words.WHITE], "빗나감 흰색")
+	assert_eq(Words.attack_word({"hit": false, "natural": 1}), [Words.word("fumble"), false, Words.FUMBLE_COL], "주사위 1 = 대실패, 빨강")
+	assert_eq(Words.attack_word({"hit": true, "crit": true, "natural": 20}), [Words.word("crit"), true, Words.CRIT_COL], "치명타는 크게, 노랑")
+	assert_true(Words.FUMBLE_COL.r > 0.9 and Words.FUMBLE_COL.g < 0.5, "빨강")
+	assert_true(Words.CRIT_COL.r > 0.9 and Words.CRIT_COL.g > 0.7 and Words.CRIT_COL.b < 0.4, "노랑")
 	assert_eq(Words.attack_word({"hit": true, "natural": 15}), [], "보통 맞음은 피해 숫자만")
 
 
@@ -91,6 +93,9 @@ func test_vfx_words_on_enemies() -> void:
 	assert_eq(on_foe.map(func(f: Dictionary) -> String: return f["text"]),
 		[Words.word("miss"), Words.word("save_ok"), UiText.name_of(RulesDB.get_entry("condition", "winded")["name"])])
 	assert_true(on_foe.all(func(f: Dictionary) -> bool: return f["col"] == Words.WHITE), "적도 흰 글자")
+	assert_true(on_foe[0]["mid"] and not on_foe[1]["mid"] and not on_foe[2]["mid"], "빗나감은 몸 가운데, 내성·상태는 머리 위")
+	assert_true(on_foe[0]["at"].y < on_foe[1]["at"].y, "몸 가운데가 머리 위보다 낮다")
+	assert_eq(on_foe[0]["dy"], 0.0, "몸 가운데 글자는 머리 위 글자와 따로 쌓는다")
 	assert_true(v._fx.filter(func(f: Dictionary) -> bool: return f.get("who") == hidden).is_empty(), "안 보이는 적은 글자 없음")
 	for c: Node in [pc, foe, hidden]:
 		tree.root.remove_child(sc.views[c])

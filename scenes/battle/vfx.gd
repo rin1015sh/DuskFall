@@ -361,9 +361,9 @@ func _on_attack(res: Dictionary) -> void:
 	_hold(t, fly)  # 대상의 피격·쓰러짐 그림도 탄이 닿을 때(판정은 이미 끝났다)
 	if not hit:
 		_later(fly, func() -> void: Sfx.play("miss"))
-	var wd := Words.attack_word(res)  # 빗나감·대실패·치명타! — 흰 글자
+	var wd := Words.attack_word(res)  # 빗나감(흰)·대실패(빨강)·치명타!(노랑) — 몸 가운데
 	if not wd.is_empty():
-		_text_fx(t, wd[0], fly, Words.LIFE, Words.WHITE, wd[1])
+		_text_fx(t, wd[0], fly, Words.LIFE, wd[2], wd[1], false, true)
 
 
 ## 내성 굴림 결과(성공·실패)를 굴린 생물 머리 위에 흰 글자로 — 주문 효과가 닿을 때
@@ -392,17 +392,20 @@ func _on_damage(info: Dictionary) -> void:
 ## 떠오르는 글자(피해·회복·판정·상태). 같은 대상에 아직 떠 있는 글자가 있으면 한 줄 위로 쌓고 조금 늦게 띄운다
 ## (검토 P2-3은 옆으로 비켰지만 '민첩 내성 성공' 같은 긴 글자가 겹쳐 2026-12-12 위로 — 좌우는 살짝만 엇갈림).
 const TEXT_LINE := 25.0  # 쌓는 글자 줄 간격(그림 px — 화면은 × 확대)
+const TEXT_MID_UP := 18.0 / V.STEP_PX  # 몸 가운데 글자 자리(발에서 위로 — 머리 위 글자 _pos는 50)
 
 
-func _text_fx(t: Variant, text: String, delay: float, life: float, col: Color, big := false, strike := false) -> void:
+## mid = 몸 가운데(공격 판정 글자 — 머리 위 글자와 따로 쌓고, 조금만 떠오름)
+func _text_fx(t: Variant, text: String, delay: float, life: float, col: Color, big := false, strike := false, mid := false) -> void:
 	if scene.views.has(t) and not scene.views[t].visible:
 		return  # 안 보이는 생물(안개 속 적 등) 위에는 글자를 띄우지 않는다 — 자리가 드러남
 	var n := 0
 	for f: Dictionary in _fx:
-		if f["type"] == "text" and f.get("who") == t and float(f["t"]) < float(f["life"]) * 0.6:
+		if f["type"] == "text" and f.get("who") == t and f.get("mid", false) == mid and float(f["t"]) < float(f["life"]) * 0.6:
 			n += 1
 	var dx: float = 0.0 if n == 0 else 6.0 * (1.0 if n % 2 == 1 else -1.0)
-	_fx.append({"type": "text", "at": _pos(t), "text": text, "t": -delay - 0.08 * mini(n, 4), "life": life, "col": col, "big": big, "who": t,
+	var at := _foot(t) + Vector3(0, TEXT_MID_UP, 0) if mid else _pos(t)
+	_fx.append({"type": "text", "at": at, "mid": mid, "text": text, "t": -delay - 0.08 * mini(n, 4), "life": life, "col": col, "big": big, "who": t,
 		"dx": dx, "dy": -TEXT_LINE * mini(n, 4), "strike": strike})
 
 
@@ -813,7 +816,7 @@ func _draw() -> void:
 				var size := 26 if f.get("big", false) else 20
 				var pop := text_pop(float(f["t"]))
 				var rise := 1.0 - pow(1.0 - k, 3.0)  # ease-out 상승
-				draw_set_transform(sp["at"] + Vector2(float(f.get("dx", 0.0)), float(f.get("dy", 0.0)) - 34.0 * rise) * z, 0, Vector2(z, z) * pop)
+				draw_set_transform(sp["at"] + Vector2(float(f.get("dx", 0.0)), float(f.get("dy", 0.0)) - (12.0 if f.get("mid", false) else 34.0) * rise) * z, 0, Vector2(z, z) * pop)
 				# 너비를 글자에 맞춘다(고정 너비면 '빗나감'이 '빗나'로 잘렸다)
 				var w := font.get_string_size(f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 				var at := Vector2(-w / 2.0, 0.0)
