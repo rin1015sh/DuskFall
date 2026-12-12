@@ -199,6 +199,7 @@ class Highlights extends Node3D:
 		_dirty = true
 
 	func _process(_delta: float) -> void:
+		_dirty = _dirty or preload("res://scenes/battle/cone_view.gd").changed(scene)  # 원뿔 그릴 적이 바뀜(카메라·걸음)
 		if not _dirty:
 			return
 		_dirty = false
@@ -413,7 +414,7 @@ class Highlights extends Node3D:
 			var a1 := TAU * (i + 1) / 8.0
 			_tri(c, V.flat(center + Vector2(cos(a0), sin(a0)) * r, c.y), V.flat(center + Vector2(cos(a1), sin(a1)) * r, c.y), fill)
 
-	## 탐험 표시: 은신 중이면 적 시야 원뿔(칸 빛 단계별 색 — 5단계), 찾은 함정(붉게), 살펴볼 것(노랗게).
+	## 탐험 표시: 은신 중이면 파티가 보는 적의 시야 원뿔(칸 빛 단계별 색 — 5단계), 찾은 함정(붉게), 살펴볼 것(노랗게).
 	## 주문이 남긴 존재(Spiritual Weapon·Flaming Sphere·Mage Hand·환영·침묵·오두막)
 	func _entities(g: Node) -> void:
 		const COL := {"spiritual_weapon": Color(0.75, 0.8, 1.0), "flaming_sphere": Color(1.0, 0.5, 0.15), "mage_hand": Color(0.6, 0.9, 0.8),
@@ -433,8 +434,8 @@ class Highlights extends Node3D:
 			sneaking = sneaking or p.sneaking
 		if sneaking:
 			for o: Node in g.creatures():
-				if o.dead or o.team == "party" or o.is_incapacitated():
-					continue
+				if o.dead or o.team == "party" or o.is_incapacitated() or not preload("res://scenes/battle/cone_view.gd").shown(scene, o):
+					continue  # 본체가 안 보이는 적(파티가 못 봄·화면 밖)의 원뿔은 그리지 않는다(그림만 — 발견 판정은 그대로, 2026-12-12)
 				var cov: Dictionary = Stealth.cone_coverage(g, o)
 				for c: Vector2i in cov:
 					var l: int = g.light_at(c)
@@ -2779,7 +2780,6 @@ func _build_ui() -> void:
 	action_box = HBoxContainer.new()
 	hotbar = Hotbar.new()
 	bottom.add_child(hotbar)
-	hotbar.attach_camp(root)
 	hotbar.action_chosen.connect(_on_action)
 	hotbar.end_turn_pressed.connect(_end_turn)
 	hotbar.explore_pressed.connect(_on_explore_button)

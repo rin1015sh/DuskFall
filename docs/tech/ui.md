@@ -3,7 +3,7 @@
 > 구현 메모(코드 위치·셰이더·캡처 옵션). 2026-12-07 CLAUDE.md에서 옮김 — 이 갈래를 고칠 때 읽고, 바꾸면 여기를 고친다.
 > 결정 이유는 결정 기록(규칙 docs/rules/changes.md · 아트 docs/art/ART_DIRECTION.md 4절 · 맵 docs/maps/MAP_PIPELINE.md 5절)에.
 
-- 화면 UI는 BG3 배치를 참고한다: 하단 단축 막대(scenes/ui/hotbar.gd — 무기 세트(두 칸이 띠 높이를 나눠 채움)·턴 종료(전투에서만)는 칸 틀 위 ~ 탭 줄 아래 한 띠 _lane·_sync_band, 캠프 버튼은 따로 떨어져 메뉴 칸 왼쪽 hotbar.attach_camp, 은신은 공용 행동 '숨기'(회색 — 탐험 중 은신 켜고 끄기, 켜지면 칸 선택 표시), 오른쪽 메뉴 칸과 아랫선 같음), 왼쪽 세로 파티 초상(옆 상태 아이콘 scenes/ui/status_icons.gd — 집중 주문이 맨 앞, 풀이 = 상태 이름 + 남은 턴, 최대 5개), 위 이니셔티브 초상 줄(scenes/ui/turn_order_bar.gd — 지금 차례 금테, 다음 라운드 합류 대기자 TurnManager.pending()은 구분선 뒤에 흐리게), 오른쪽 위 원형 미니맵, 캐릭터·소지품 창(I — scenes/ui/character_sheet.gd: 위 탭 소지품(파티원 나란히)·캐릭터·주문서, 왼쪽 종족·클래스·능력치·상태·저항·특성, 가운데 장비 칸·방어도·무기별 명중/피해, 오른쪽 검색·정렬(최신·가치·무게·유형)·소지품 칸·무게 막대. 장비 카드에 비교 줄(scenes/ui/equip_compare.gd — 명세로 임시 캐릭터 둘을 만들어 방어도·명중·피해·숙련을 엔진 그대로), 칸 메뉴에 버리기(Interact.drop_on_ground — 발밑 떨어진 물건 무더기)·묶음 전부 넘기기/캠프로/버리기. 모든 동작은 누르면 나오는 메뉴로도 된다 — iPad).
+- 화면 UI는 BG3 배치를 참고한다: 하단 단축 막대(scenes/ui/hotbar.gd — 초상·무기 세트·오른쪽 버튼은 칸 틀과 윗선·아랫선이 같음(_lane·_sync_band), 맨 아랫줄은 탭만, 오른쪽 버튼 = 전투 턴 종료(모래시계)·탐험 캠프(긴 휴식), 은신은 공용 행동 '숨기'(회색 — 탐험 중 은신 켜고 끄기, 켜지면 칸 선택 표시), 오른쪽 메뉴 칸과 아랫선 같음), 왼쪽 세로 파티 초상(옆 상태 아이콘 scenes/ui/status_icons.gd — 집중 주문이 맨 앞, 풀이 = 상태 이름 + 남은 턴, 최대 5개), 위 이니셔티브 초상 줄(scenes/ui/turn_order_bar.gd — 지금 차례 금테, 다음 라운드 합류 대기자 TurnManager.pending()은 구분선 뒤에 흐리게), 오른쪽 위 원형 미니맵, 캐릭터·소지품 창(I — scenes/ui/character_sheet.gd: 위 탭 소지품(파티원 나란히)·캐릭터·주문서, 왼쪽 종족·클래스·능력치·상태·저항·특성, 가운데 장비 칸·방어도·무기별 명중/피해, 오른쪽 검색·정렬(최신·가치·무게·유형)·소지품 칸·무게 막대. 장비 카드에 비교 줄(scenes/ui/equip_compare.gd — 명세로 임시 캐릭터 둘을 만들어 방어도·명중·피해·숙련을 엔진 그대로), 칸 메뉴에 버리기(Interact.drop_on_ground — 발밑 떨어진 물건 무더기)·묶음 전부 넘기기/캠프로/버리기. 모든 동작은 누르면 나오는 메뉴로도 된다 — iPad).
   소지품 칸을 한 번 누르면 아이템 카드(scenes/ui/item_card.gd — 테두리·이름 = 등급 색 ui_style.RARITY_COL: 일반 무색·고급 초록·희귀 파랑·매우 희귀 분홍·전설 노랑, 칸 바탕은 rarity_deep), 두 번 = 메뉴. 효과 글 = item_effect_text.lines(착용) + item_use_text.lines(쓰는 아이템: 마시기·던지기·화살·바르기·뿌리기·두루마리·보급품 — 2026-12-11), notes_ko(작업 메모)는 보이지 않는다.
   착용 효과 글은 scenes/ui/item_effect_text.gd 하나가 equip 키 전부를 한·영으로(카드·툴팁 공용). 마법 장비의 notes_ko는 변환 메모라 카드에 안 보인다. 카드 크기는 다음 프레임에 한 번 더 맞춘다(줄바꿈 높이).
 - 살펴보기(2026-12-08, BG3 툴팁 속 용어): 설명 글은 Label 대신 scenes/ui/term_text.gd(RichTextLabel — show_text·make)로 쓰면 고유명사에 밑줄 링크(scenes/ui/glossary.gd link —
@@ -49,4 +49,4 @@
   + 갈래 나누기 paint_id(slot_of: weapon·shield → icon_weapon.gd(근접·방패)·icon_ranged.gd(활·석궁 셋·무릿매·채찍·다트·바람총·머스킷·권총), armor·head·hands·feet·cloak → icon_wear.gd, 그 밖 종류 틀 — 물약·두루마리·던지는 것·반지·목걸이, 음식 icon_food.gd).
   구도: 무기·화살 = 한 대각선(축 좌표 s·t — icon_weapon.axis·W, 짧은 무기는 축 0.8배 가운데), 그 밖 = 가운데 26칸·바닥 y≈29. 갑옷 = 가슴·어깨 반신(바탕 갑옷 12종 무늬 LOOK 표 + form 부품), 투구 = 앞모습, 신 = 옆모습 한 켤레, 망토 = 걸린 앞모습.
   물약 = 병 몸통 법선(공·통·원뿔) + 두꺼운 유리 둘레·빈 속·액체·수면·반사광·흰 반달 빛(icon_paint.flask·vessel — 기름·산·독 병도).
-
+- 은신 중 적 시야 원뿔(battle_scene._explore_marks)은 본체가 보이는 적만 — scenes/battle/cone_view.gd(파티가 볼 수 있고 화면 안, 묶음이 바뀌면 다시 그림). 그림만 숨기고 발견 판정은 그대로.

@@ -36,8 +36,7 @@ var _slot_btns := {}  # 행동 키 → 칸 버튼(못 쓰는 행동 흔들기)
 var sections: HBoxContainer
 var tabs_row: HBoxContainer
 var end_button: Button
-var camp_button: Button  # 따로 떨어진 캠프 버튼(attach_camp)
-const CAMP_D := 72
+var _wframe: Control
 var _top_row: Control
 var _slot_frame: Control
 var _mid_box: VBoxContainer
@@ -47,18 +46,17 @@ var _lane_pads: Array = []
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
 	alignment = BoxContainer.ALIGNMENT_CENTER
-	# 원형 초상
+	# 높이 맞추기(2026-12-12 2차): 초상·무기 세트·턴 종료/휴식 버튼은 칸 틀과 윗선·아랫선이 같다(_sync_band).
+	# 맨 아랫줄은 탭(전체·공용·클래스…)만.
 	portrait = S.CirclePortrait.new()
-	portrait.custom_minimum_size = Vector2(118, 124)
-	portrait.size_flags_vertical = Control.SIZE_SHRINK_END
-	add_child(portrait)
+	portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_lane().add_child(portrait)
 	# 무기 세트
-	# 높이 맞추기(2026-12-12): 무기 세트·턴 종료 버튼은 자원 줄 아래 '띠'(칸 틀 위 ~ 탭 줄 아래)에 맞춘다 — _sync_band
-	var left_lane := _lane()
 	var wframe := PanelContainer.new()
 	wframe.add_theme_stylebox_override("panel", S.panel(12, S.BRONZE_DARK, S.BG, 1))
-	wframe.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left_lane.add_child(wframe)
+	wframe.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_lane().add_child(wframe)
+	_wframe = wframe
 	weapons_box = VBoxContainer.new()
 	weapons_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	weapons_box.add_theme_constant_override("separation", 4)
@@ -99,14 +97,15 @@ func _ready() -> void:
 	tabs_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs_row.add_theme_constant_override("separation", 4)
 	mid.add_child(tabs_row)
-	# 오른쪽: 모래시계(턴 종료 — 전투에서만, 칸 틀과 같은 높이). 은신은 공용 행동 '숨기', 캠프는 따로 떨어진 버튼(attach_camp)
-	var right_lane := _lane()
+	# 오른쪽: 칸 틀에 붙은 버튼 하나 — 전투 = 모래시계(턴 종료), 탐험 = 캠프(긴 휴식). 은신은 공용 행동 '숨기'.
 	end_button = _round_button(104, "hourglass")
 	end_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	end_button.pressed.connect(func() -> void:
-		if not _explore:
+		if _explore:
+			explore_pressed.emit("long_rest")
+		else:
 			end_turn_pressed.emit())
-	right_lane.add_child(end_button)
+	_lane().add_child(end_button)
 	_mid_box = mid
 	mid.resized.connect(_sync_band)
 	tabs_row.resized.connect(_sync_band)
@@ -134,29 +133,8 @@ func _sync_band() -> void:
 		p.custom_minimum_size.y = maxf(pad_h, 0.0)
 	var fh := _slot_frame.size.y
 	end_button.custom_minimum_size = Vector2(fh, fh)
-
-
-## 캠프(긴 휴식) 버튼 — 단축 막대에서 떼어 화면 오른쪽 아래 메뉴 칸 왼쪽에 따로(탐험 중에만, 단축 막대가 숨으면 같이)
-func attach_camp(root: Control) -> void:
-	camp_button = _round_button(CAMP_D, "camp", 12)
-	camp_button.tooltip_text = UiText.t("camp")
-	camp_button.anchor_left = 1.0
-	camp_button.anchor_right = 1.0
-	camp_button.anchor_top = 1.0
-	camp_button.anchor_bottom = 1.0
-	camp_button.offset_right = -64  # 메뉴 칸(너비 40 + 여백 14) 왼쪽 10
-	camp_button.offset_left = -64 - CAMP_D
-	camp_button.offset_bottom = -6  # 단축 막대·메뉴 칸과 같은 아랫선
-	camp_button.offset_top = -6 - CAMP_D
-	camp_button.pressed.connect(func() -> void: explore_pressed.emit("long_rest"))
-	root.add_child(camp_button)
-	visibility_changed.connect(_sync_camp)
-	_sync_camp()
-
-
-func _sync_camp() -> void:
-	if camp_button != null:
-		camp_button.visible = is_visible_in_tree() and _explore and _creature != null
+	portrait.custom_minimum_size = Vector2(fh + 6, fh)
+	_wframe.custom_minimum_size = Vector2(0, fh)
 
 
 func _round_button(d: int, glyph: String, radius: int = -1) -> Button:
@@ -188,7 +166,6 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 	_explore_buttons = explore_buttons
 	if c == null:
 		visible = false
-		_sync_camp()
 		return
 	visible = true
 	if not explore and tab == "explore":
@@ -209,9 +186,10 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 		_draw_weapons(c)
 		_draw_tabs(world, c, explore, lists)
 		_draw_sections(world, c, explore, lists)
-	end_button.visible = not explore
-	end_button.tooltip_text = UiText.t("end_turn")
-	_sync_camp()
+	var eg: Control = end_button.get_node("Glyph")
+	eg.kind = "camp" if explore else "hourglass"
+	eg.queue_redraw()
+	end_button.tooltip_text = UiText.t("camp") if explore else UiText.t("end_turn")
 
 
 var _sig := ""
@@ -772,7 +750,8 @@ class RoundGlyph extends Control:
 				draw_circle(c, 7 * k, col if kind == "eye_open" else Color(col, 0.35))
 				if kind == "eye":
 					draw_line(c + Vector2(-w, 14 * k), c + Vector2(w, -14 * k), Color(col, 0.8), 2.0, true)
-			"camp":
-				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -16) * k * 2, c + Vector2(9, 8) * k * 2, c + Vector2(-9, 8) * k * 2]), Color(S.BONUS, 0.9))
-				draw_line(c + Vector2(-12, 10) * k * 2, c + Vector2(12, 14) * k * 2, S.BRONZE, 3.0, true)
-				draw_line(c + Vector2(12, 10) * k * 2, c + Vector2(-12, 14) * k * 2, S.BRONZE, 3.0, true)
+			"camp":  # 큰 버튼(칸 틀 높이)에서는 모래시계와 비슷한 크기로(k가 크면 1.3배까지만)
+				var kc := k * (2.0 if k < 0.7 else 1.3)
+				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -16) * kc, c + Vector2(9, 8) * kc, c + Vector2(-9, 8) * kc]), Color(S.BONUS, 0.9))
+				draw_line(c + Vector2(-12, 10) * kc, c + Vector2(12, 14) * kc, S.BRONZE, 3.0, true)
+				draw_line(c + Vector2(12, 10) * kc, c + Vector2(-12, 14) * kc, S.BRONZE, 3.0, true)
