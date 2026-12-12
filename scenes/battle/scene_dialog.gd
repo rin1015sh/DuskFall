@@ -1,0 +1,271 @@
+extends RefCounted
+## 대화창·판정 창(보이는 굴림)·조사·전리품·상점 창 열기.
+## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
+
+const V := preload("res://scenes/battle/view3d.gd")
+const UiText := preload("res://scenes/ui/ui_text.gd")
+const LootWindow := preload("res://scenes/ui/loot_window.gd")
+const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
+const Interact := preload("res://scripts/rules/interact.gd")
+const Stealth := preload("res://scripts/rules/stealth.gd")
+const Dialogue := preload("res://scripts/rules/dialogue.gd")
+const ShopWindow := preload("res://scenes/ui/shop_window.gd")
+const S := preload("res://scenes/ui/ui_style.gd")
+const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
+
+var s: BattleScene
+
+
+func _init(scene: BattleScene) -> void:
+	s = scene
+
+
+func _open_dialogue(id: String, npc: Node) -> void:
+	s.dlg = Dialogue.start(s.world, id, s.selected, npc)
+	if s.dlg == null:
+		return
+	# 대화 카메라(BG3 참고): 두 사람 사이로 다가가 확대, 닫으면 되돌린다
+	if npc != null and s.views.has(npc) and s.views.has(s.selected):
+		s._cam_before = {"pos": s.cam_target, "zoom": s.cam_zoom, "follow": s.follow}
+		s.follow = false
+		# 두 사람 가운데에서 화면 70px 아래를 본다(대화창 자리만큼 인물이 위로)
+		var mid: Vector3 = (s.views[npc].position + s.views[s.selected].position) / 2.0 - Vector3(0, 70.0 / V.STEP_PX, 0)
+		var tw := s.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(s, "cam_target", mid, 0.45)
+		tw.tween_property(s, "cam_zoom", 1.35, 0.45)
+	if npc != null and npc.team == "enemy":
+		npc.set_meta("dialogue_done", true)
+	if npc != null:
+		Stealth.face_toward(s.world["grid"], npc, s.world["grid"].cell_of(s.selected))
+		s.views[npc].face_toward(s.world["grid"].cell_of(s.selected))
+	_show_dialogue()
+
+
+func _show_dialogue() -> void:
+	s.dlg_panel.visible = true
+	s.hotbar.visible = false
+	var who: Node = s.dlg.npc
+	s.dlg_portrait.texture = S.portrait_tex(who) if who != null and is_instance_valid(who) else null
+	s.dlg_portrait.get_parent().visible = s.dlg_portrait.texture != null
+	var me: Node = s.dlg.speaker
+	s.dlg_me.texture = S.portrait_tex(me) if me != null and is_instance_valid(me) else null
+	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
+	s.dlg_text.clear()
+	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
+	for l: Dictionary in s.dlg.extra_lines:
+		s.dlg_text.append_text("[color=#9ad]%s[/color]\n" % UiText.name_of(l))
+	for ch in s.dlg_options.get_children():
+		ch.queue_free()
+	if s.dlg.finished:
+		var b := Button.new()
+		b.text = UiText.t("close")
+		b.pressed.connect(_close_dialogue)
+		s.dlg_options.add_child(b)
+	else:
+		var n := 1
+		for o: Dictionary in s.dlg.options():
+			var b := Button.new()
+			var tag := ""
+			if o["kind"] == "check":
+				tag = "  [DC %d · %d%%]" % [o["dc"], roundi(o["chance"] * 100)]
+			elif o["kind"] == "save":
+				tag = "  [%s DC %d]" % [o["ability"].to_upper(), o["dc"]]
+			b.text = "%d. %s%s" % [n, UiText.name_of(o["text"]), tag]
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.pressed.connect(_choose_option.bind(o["index"]))
+			s.dlg_options.add_child(b)
+			n += 1
+	s.dlg_use_insp.text = UiText.t("use_inspiration") % int(s.world.get("inspiration", 0))
+
+
+func _choose_option(index: int) -> void:
+	var ck: Dictionary = s.dlg.option_check(index)
+	if not ck.is_empty():
+		# 보이는 굴림: 판정 창에서 굴리고(실패하면 영감·전술적 판단) 그 결과로 고른다
+		_visible_roll(s.dlg.speaker, ck["ability"], ck["skill"], int(ck["dc"]), _skill_name(ck["skill"]), func(res: Dictionary) -> void:
+			_finish_choice(index, {"result": res}))
+		return
+	_finish_choice(index, {})
+
+
+func _finish_choice(index: int, opts: Dictionary) -> void:
+	var r: Dictionary = s.dlg.choose(index, opts)
+	if s.world.has("pending_ui"):
+		_close_dialogue()
+		s._check_combat()
+		return
+	for k: String in ["check", "save"]:
+		if r.has(k):
+			var c: Dictionary = r[k]
+			s.dlg_text.append_text("%s\n" % (UiText.t("roll_result") % [int(c["natural"]), int(c["total"]), int(c["dc"]),
+				UiText.t("success") if c["success"] else UiText.t("failure")]))
+	if s.dlg.outcome == "hostile":
+		_close_dialogue()
+		s._refresh()
+		s._check_combat()
+		return
+	_show_dialogue()
+	s._refresh()
+
+
+func _open_examine(c: Node) -> void:
+	if s.examine_win == null:
+		s.examine_win = ExamineWindow.new()
+		s.ui.get_child(0).add_child(s.examine_win)
+	s.examine_win.show_for(c)
+
+
+func _open_loot(cell: Vector2i, corpse: Node) -> void:
+	if s.loot_win == null:
+		s.loot_win = LootWindow.new()
+		s.ui.get_child(0).add_child(s.loot_win)
+		s.loot_win.taken.connect(func(r: Dictionary) -> void:
+			if not r.get("ok", true) or r.has("item"):
+				s._notify(r)
+			var pd: Dictionary = s.world.get("pending_dialogue", {})
+			if not pd.is_empty():
+				s.world.erase("pending_dialogue")
+				s.loot_win.close()
+				if pd["id"] != "":
+					_open_dialogue(pd["id"], pd["npc"])
+			s.map_view.refresh()
+			s._refresh())
+	if corpse != null:
+		s.loot_win.open_corpse(s, corpse)
+	else:
+		Sfx.play("chest_open")
+		s.loot_win.open_object(s, cell)
+
+
+# ---------- 상점 창(scenes/ui/shop_window.gd) ----------
+
+
+func _open_shop(shop_id: String) -> void:
+	if s.shop_panel == null:
+		s.shop_panel = ShopWindow.new()
+		s.shop_panel.notify_result.connect(s._notify)
+		s.shop_panel.closed.connect(s._refresh)
+		s.ui.get_child(0).add_child(s.shop_panel)
+	s.shop_panel.open(s.world, shop_id, s.selected)
+
+
+# ---------- 판정 창(보이는 굴림 — 2단계, BG3 주사위 창 참고) ----------
+
+
+func _skill_name(skill: String) -> String:
+	var ko := {"sleight_of_hand": "손재주", "persuasion": "설득", "intimidation": "위협", "deception": "기만", "insight": "통찰",
+		"investigation": "조사", "arcana": "비전", "history": "역사", "perception": "지각", "survival": "생존", "athletics": "운동",
+		"acrobatics": "곡예", "stealth": "은신", "religion": "종교", "medicine": "의학", "nature": "자연", "performance": "공연",
+		"animal_handling": "동물 조련"}
+	return ko.get(skill, skill) if UiText.lang == "ko" else skill.capitalize()
+
+
+## 판정 창을 띄운다: DC·보너스·성공 확률을 먼저 보여 주고(굴리기), 실패하면 영감 재굴림·전술적 판단을 고른다.
+## 끝나면 cb(결과)를 부른다.
+func _visible_roll(c: Node, ability: String, skill: String, dc: int, title: String, cb: Callable) -> void:
+	s._roll_ctx = {"c": c, "ability": ability, "skill": skill, "dc": dc, "title": title, "cb": cb, "result": {}}
+	_draw_roll()
+
+
+func _draw_roll() -> void:
+	if s.roll_panel == null:
+		s.roll_panel = PanelContainer.new()
+		s.roll_panel.add_theme_stylebox_override("panel", S.panel(18, S.BRONZE, S.BG_DEEP, 2))
+		s.roll_panel.anchor_left = 0.5
+		s.roll_panel.anchor_right = 0.5
+		s.roll_panel.anchor_top = 0.5
+		s.roll_panel.anchor_bottom = 0.5
+		s.roll_panel.offset_left = -190
+		s.roll_panel.offset_right = 190
+		s.roll_panel.offset_top = -150
+		s.roll_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+		s.ui.get_child(0).add_child(s.roll_panel)
+	for ch in s.roll_panel.get_children():
+		ch.queue_free()
+	s.roll_panel.visible = true
+	var c: Node = s._roll_ctx["c"]
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 8)
+	s.roll_panel.add_child(v)
+	var t := S.title(UiText.t("roll_title") % s._roll_ctx["title"], 20)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var pv := Interact.preview_check(c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"])
+	var info := Label.new()
+	info.text = "%s · %s  —  DC %d · %+d · %d%%" % [c.label(), _skill_name(s._roll_ctx["skill"]), s._roll_ctx["dc"], int(pv["bonus"]), roundi(pv["chance"] * 100)]
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	info.add_theme_color_override("font_color", S.TEXT_DIM)
+	v.add_child(info)
+	var res: Dictionary = s._roll_ctx["result"]
+	# 주사위 연출(2026-12-05): 굴리면 d20이 구르다 실제 값에 멈추고, 그다음 합계·결과·다시 굴리기 단추
+	var dice := DiceRoll.new()
+	dice.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(dice)
+	var rolling: bool = s._roll_ctx.get("rolling", false) and not res.is_empty()
+	if not res.is_empty():
+		dice.instant = not rolling or (s.args.has("shot") and s.args.get("roll", "") != "anim")
+		dice.roll(int(res["natural"]), res["success"])
+	if rolling and not dice.instant:
+		dice.finished.connect(func() -> void:
+			s._roll_ctx["rolling"] = false
+			s.get_tree().create_timer(0.0 if dice.skipped else 0.35).timeout.connect(func() -> void:
+				if not s._roll_ctx.is_empty():
+					_draw_roll()))
+		return
+	var big := S.title("d20" if res.is_empty() else str(int(res["total"])), 44 if res.is_empty() else 34)
+	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if not res.is_empty():
+		big.add_theme_color_override("font_color", S.HP_ALLY.lightened(0.3) if res["success"] else S.HP.lightened(0.3))
+	v.add_child(big)
+	if res.is_empty():
+		dice.visible = false  # 굴리기 전에는 'd20' 글자만
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	v.add_child(row)
+	if res.is_empty():
+		var go := Button.new()
+		go.text = UiText.t("roll_go")
+		go.pressed.connect(func() -> void:
+			s._roll_ctx["result"] = Interact.visible_check(s.world, c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"])
+			s._roll_ctx["rolling"] = true
+			_draw_roll())
+		row.add_child(go)
+		return
+	var detail := Label.new()
+	detail.text = "d20 %d %+d%s = %d  →  %s" % [int(res["natural"]), int(res["bonus"]),
+		(" %+d" % int(res["tactical_roll"])) if res.has("tactical_roll") else "", int(res["total"]),
+		UiText.t("success") if res["success"] else UiText.t("failure")]
+	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(detail)
+	v.move_child(detail, 4)
+	for opt: String in Interact.reroll_options(s.world, c, res):
+		var b := Button.new()
+		b.text = UiText.t("roll_inspiration") % int(s.world.get("inspiration", 0)) if opt == "inspiration" else UiText.t("roll_tactical") % c.resource(c.cap_resource("check_boost_d10"))
+		b.pressed.connect(func() -> void:
+			s._roll_ctx["result"] = Interact.reroll(s.world, c, res, opt)
+			s._roll_ctx["rolling"] = true
+			_draw_roll())
+		row.add_child(b)
+	var ok := Button.new()
+	ok.text = UiText.t("roll_accept")
+	ok.pressed.connect(func() -> void:
+		s.roll_panel.visible = false
+		var cb: Callable = s._roll_ctx["cb"]
+		var final: Dictionary = s._roll_ctx["result"]
+		s._roll_ctx = {}
+		cb.call(final))
+	row.add_child(ok)
+
+
+func _close_dialogue() -> void:
+	s.dlg = null
+	if not s._cam_before.is_empty() and s.camera != null:
+		var tw := s.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(s, "cam_zoom", s._cam_before["zoom"], 0.35)
+		s.follow = s._cam_before["follow"]
+		s._cam_before = {}
+	if s.dlg_panel != null:
+		s.dlg_panel.visible = false
+		s._refresh()

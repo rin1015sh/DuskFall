@@ -222,7 +222,7 @@ func _time_parts() -> void:
 	var sel: Node = sc.get("selected")
 	var parts := {
 		"step_dir": func() -> void: sc.get("explore").step_dir(sel, Vector2i(_walk_dir, 0)); _walk_dir = -_walk_dir,
-		"info_card": func() -> void: sc.call("_update_info_card"),
+		"info_card": func() -> void: sc.hud._update_info_card(),
 		"views.sync": func() -> void:
 			for v: Node in sc.get("views").values():
 				v.sync(),
@@ -234,8 +234,8 @@ func _time_parts() -> void:
 			for ch: Node in sc.get("party_box").get_children():
 				ch.queue_free()
 			for c: Node in sc.get("party"):
-				sc.get("party_box").add_child(sc.call("_party_card", c)),
-		"hotbar": func() -> void: sc.get("hotbar").show_for(w, sel, true, sc.call("_explore_buttons")),
+				sc.get("party_box").add_child(sc.hud._party_card(c)),
+		"hotbar": func() -> void: sc.get("hotbar").show_for(w, sel, true, sc.hud._explore_buttons()),
 		" hb.list_for": func() -> void: load("res://scripts/rules/actions.gd").list_for(w, sel, true),
 		" hb.unavail+tip": func() -> void:
 			var A: Variant = load("res://scripts/rules/actions.gd")

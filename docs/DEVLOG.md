@@ -6,6 +6,17 @@
 
 ## 2026-12-12
 
+### battle_scene.gd 나누기(3,451 → 970줄) · 클라우드 환경 Godot 설치
+- 왜: 거의 모든 UI 작업이 건드리는 파일이 상한(1,200줄)의 세 배라 읽기·고치기 비용이 컸다. 클라우드 세션에 Godot가 없어 /verify를 못 돌렸다.
+- 환경: 개인 환경 'DuskFall'을 만들어 새 세션마다 Godot 4.7 설치 + `--import`(설정 스크립트). 이 세션은 직접 설치.
+- 나누기: 동작은 그대로, 함수를 RefCounted 모듈로 옮기고 씬 상태는 `s`(class_name BattleScene)로 부른다 — 변환은 스크립트로(손 편집 없음).
+  scene_hud(UI 짓기·초상·창 토글) · scene_aim(미리보기 → 확정) · scene_explore(탐험 칸 행동·WASD) · scene_dialog(대화·판정 창·조사·전리품·상점) ·
+  scene_flow(세계 올리기/내리기·전투 시작·AI 턴·휴식·저장) · scene_turns(_advance·수동 턴제·전투 걸음) · scene_actions(단축 막대 행동·칸 실행) · scene_capture, 안쪽 클래스 → highlights.gd·level_arrow.gd.
+  이름 문자열·다른 파일이 부르는 것(_travel·_refresh·_flush_gained·_party_sees·_mode_range·close_top_window)은 씬에 남김. frame_profile은 `sc.hud.*`로.
+- 확인: 테스트 950개 통과, 새 도구 tools/scene_smoke.gd(헤드리스로 실제 씬 자동 전투 → 판정 기록 해시) 시드 7·3·11(hard) 전후 해시 같음,
+  캡처 3장(탐험·공격 미리보기·은신 원뿔) 차이는 원래 코드끼리 찍은 차이와 같은 크기(횃불·숨쉬기 애니메이션).
+- 남은 것: 파일 크기 기준표에 map_view·resolver·actions·combat 4개.
+
 ### 빛 개편 3단계 걷어 냄
 - 사용자 요청으로 3단계(안개·광원 산란·햇살 줄기)를 되돌림(revert 972af2f) — pixel_light·pixel_view에서 빠지고 1·2단계는 그대로. 되살리려면 a6b3058. 테스트 통과 확인.
 

@@ -1,0 +1,316 @@
+extends RefCounted
+## 세계 올리기·내리기·캠프·전투 시작 연출·AI 턴·휴식·저장·불러오기.
+## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
+
+const Roster := preload("res://scenes/battle/test_roster.gd")
+const V := preload("res://scenes/battle/view3d.gd")
+const MapLoader := preload("res://scripts/rules/map_loader.gd")
+const MapView := preload("res://scenes/battle/map_view.gd")
+const ActorView := preload("res://scenes/battle/actor_view.gd")
+const UiText := preload("res://scenes/ui/ui_text.gd")
+const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
+const SimpleAI := preload("res://scripts/ai/simple_ai.gd")
+const Rehearsal := preload("res://scripts/rules/rehearsal.gd")
+const ReactionPrompt := preload("res://scenes/ui/reaction_prompt.gd")
+const Exploration := preload("res://scripts/rules/exploration.gd")
+const Rest := preload("res://scripts/rules/rest.gd")
+const SaveGame := preload("res://scripts/rules/save_game.gd")
+const FOLLOW_UP := Vector3(0, 1, 0)
+const Travel := preload("res://scripts/rules/travel.gd")
+const S := preload("res://scenes/ui/ui_style.gd")
+const Vfx := preload("res://scenes/battle/vfx.gd")
+
+var s: BattleScene
+
+
+func _init(scene: BattleScene) -> void:
+	s = scene
+
+
+## 맵 하나를 화면에 올린다(처음 시작·맵 이동 공용).
+func _setup_world(b: Dictionary, map_id: String) -> void:
+	s.world = b["world"]
+	if not s.world.has("options"):
+		s.world["options"] = {}
+	s.world["options"]["difficulty"] = s.args.get("difficulty", s.world["options"].get("difficulty", "normal"))  # --difficulty=hard
+	s.party = b["party"]
+	s.foes = b["foes"]
+	for n: Node in [s.world["grid"], s.world["surfaces"], s.world["reactions"], s.world["turns"]]:
+		s.add_child(n)
+	for c: Node in s.party + s.foes:
+		if c.get_parent() == null:
+			s.add_child(c)
+		Roster.add_art(c)
+	s.sorted = Node3D.new()
+	s.map_view = MapView.new()
+	s.add_child(s.map_view)
+	Sfx.set_ambience(str(RulesDB.get_entry("map", map_id).get("art", {}).get("ambience", "")))  # 맵 환경음(art.ambience = 소리 키)
+	s.add_child(s.sorted)
+	if s.highlights != null and s.highlights.get_parent() == s:
+		s.move_child(s.highlights, -1)
+	s.map_view.build(s.world["grid"], s.sorted, MapLoader.load_map(map_id))
+	for c: Node in s.party + s.foes + s.world.get("roster", []):
+		if s.world["grid"].creatures().has(c) and not s.views.has(c):
+			var v: Node3D = ActorView.new()
+			v.ground = s.map_view.ground_at
+			v.free_pos = s._free_pos
+			v.setup(c, s.world["grid"])
+			s.sorted.add_child(v)
+			s.views[c] = v
+	var start_cell: Vector2i = s.world["grid"].cell_of(s.party[0]) if not s.party.is_empty() else s.world["grid"].size / 2
+	s.cam_target = V.pos(start_cell, s.world["grid"].height(start_cell)) + FOLLOW_UP
+	s._apply_camera()
+	s.explore = Exploration.new()
+	s.add_child(s.explore)
+	s.explore.setup(s.world, s.party)
+	s.explore.live = true  # 자유 탐험(턴 없이 이어 걷기 — Exploration.advance)
+	if s.minimap != null:
+		s.minimap.grid = s.world["grid"]
+
+
+## 다른 맵으로(맵 이동·캠프). 지금 맵 상태를 맡겨 두고 파티만 데려간다.
+## 페이드는 실제 플레이에서만(캡처·헤드리스 시험은 화면이 바로 보여야 한다)
+func _use_fade() -> bool:
+	if s.fade != null and s.args.get("fade", "") == "1":
+		return true  # 캡처: --fade=1 페이드·지역 이름 보기
+	return s.fade != null and not s.args.has("shot") and not s.args.has("autoplay") and DisplayServer.get_name() != "headless"
+
+
+func _area_name(map_id: String) -> String:
+	return UiText.name_of(RulesDB.get_entry("map", map_id).get("name", {"ko": map_id, "en": map_id}))
+
+
+## 지금 세계를 내린다(맵 이동·불러오기 공용). keep: 살려 둘 생물(맵 이동의 파티) — 나머지 생물·맵 노드는 지운다.
+func _teardown_world(keep: Array) -> void:
+	var grid: Node = s.world["grid"]
+	for c: Node in keep:
+		if grid.creatures().has(c):
+			grid.remove(c)
+	for v in s.views.values():
+		v.queue_free()
+	s.views.clear()
+	var gone: Array = [s.world["grid"], s.world["surfaces"], s.world["reactions"], s.world["turns"], s.explore, s.map_view, s.sorted]
+	for n: Node in gone + s.foes + s.world.get("summons", []) + s.party + s.world.get("roster", []):
+		if is_instance_valid(n) and not n in keep:
+			n.queue_free()
+	for id: Variant in Spellcasting.instances.keys():
+		Spellcasting.end_instance(id)
+	# 새 map_view의 판 번호가 옛 것과 같을 수 있다 — 빛 지도·반사·잠깐 광원을 다시 넣게 한다
+	s._light_ver = -1
+	s._refl_ver = -1
+	if s.pixel != null:
+		s.pixel.set_dyn_lights([])
+
+
+func _go_camp() -> void:
+	if s.world.get("at_camp", false):
+		_rest("camp")  # 캠프 안에서 긴 휴식(보급품이 모자라면 부분 휴식)
+		return
+	var why := Travel.can_go_camp(s.world, s.selected)
+	if why != "":
+		s._notify({"ok": false, "reason": why})
+		return
+	s.world["return_to"] = {"map": s.world["map_id"], "cell": [s.world["grid"].cell_of(s.selected).x, s.world["grid"].cell_of(s.selected).y]}
+	s.call_deferred("_travel", "camp", "camp_entry")
+
+
+func _begin_battle() -> void:
+	if s.loot_win != null:
+		s.loot_win.close()
+	if s.explore != null:
+		s.explore.stop_all()
+		s.explore.pos.clear()  # 전투는 칸 가운데에서(화면은 미끄러져 들어간다)
+	s.capture._apply_cam_arg()
+	s.exploring = false
+	if not s.world["turns"].in_combat:
+		var zone_id: String = s.args.get("zone", "")
+		if zone_id == "":
+			for c in s.world["grid"].all_cells():
+				if not s.world["grid"].zones(c).is_empty():
+					zone_id = s.world["grid"].zones(c)[0]
+					break
+		s.world["turns"].start_combat(zone_id)
+	_combat_intro()
+	s.selected = null
+	s._refresh()
+	s.turn_ctl._advance()
+
+
+## 전투 시작 연출: 배너(기습 여부) + 소리 + 우선권 줄(초상·이니셔티브 숫자).
+##   적 쪽에 기습당한 생물이 있으면 "기습!"(금빛), 파티가 기습당했으면 "기습당했다!"(붉게), 아니면 "전투 시작!".
+func _combat_intro() -> void:
+	var tm: Node = s.world["turns"]
+	if tm.mode != "combat":
+		return
+	var party_surprised := false
+	var foe_surprised := false
+	for c: Node in tm.order:
+		if c.has_condition("surprised"):
+			if c.team == "party":
+				party_surprised = true
+			else:
+				foe_surprised = true
+	var key := "surprised_banner" if party_surprised else ("surprise_banner" if foe_surprised else "combat_start")
+	s._flash_banner(UiText.t(key), 2.0, S.WARN if party_surprised else S.GOLD)
+	Sfx.play(Sfx.combat_start_key(s.foes))
+	s.init_intro.show_order(tm.order)
+	var boss := _combat_boss()
+	if boss != null:
+		_boss_intro(boss)
+
+
+## 전투 중인 보스(살아 있는 적 중 xp_category boss·miniboss — 처음 것). 없으면 null.
+func _combat_boss() -> Node:
+	var tm: Node = s.world["turns"]
+	if not tm.in_combat:
+		return null
+	for c: Node in tm.order:
+		if Vfx.is_boss(c) and not c.dead and c.team != "party":
+			return c
+	return null
+
+
+## 보스 등장(검토 P2-10): 카메라가 보스로 1.6초 갔다가 돌아오고, 이름 배너(전투 시작 배너 뒤), 화면 위 큰 HP 막대.
+func _boss_intro(b: Node) -> void:
+	s.boss_bar.show_boss(b)
+	if not s.views.has(b) or s.args.has("fast"):
+		return
+	var back_follow := s.follow
+	s.follow = false
+	var bc: Vector2i = s.world["grid"].cell_of(b)
+	var tw := s.create_tween()
+	tw.tween_interval(1.0)  # 전투 시작 배너를 먼저 보이고
+	tw.tween_property(s, "cam_target", V.pos(bc, s.world["grid"].height(bc)) + FOLLOW_UP, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func() -> void:
+		s._flash_banner(b.label(), 1.6, S.WARN))  # 소리는 전투 시작 때 boss_start(Sfx.combat_start_key)
+	tw.tween_interval(1.6)
+	tw.tween_callback(func() -> void: s.follow = back_follow)
+
+
+func _rest(kind: String) -> void:
+	var r: Dictionary = Rest.short_rest(s.world, s.party) if kind == "short" else Rest.long_rest(s.world, s.party, {"tiny_hut": kind == "camp"})
+	s._notify(r)
+	s._refresh()
+
+
+func _save(slot: String = "quick") -> void:
+	if not SaveGame.can_save(s.world):
+		s.notify.error(UiText.t("save_no_combat"))
+		return
+	var err := SaveGame.write(slot, s.world)
+	if err == OK:
+		s.notify.push("save", UiText.t("saved"))
+	else:
+		s.notify.error(UiText.t("blocked") % str(err))
+	if s.save_win != null and s.save_win.visible:
+		s.save_win.open(true)
+	s._refresh()
+
+
+## 자동 저장(맵 이동·긴 휴식·전투 승리 뒤). 시험·캡처 실행에서는 쓰지 않는다(사용자 저장을 덮지 않게).
+func _autosave() -> void:
+	if s.args.has("shot") or s.args.has("autoplay") or DisplayServer.get_name() == "headless" or not SaveGame.can_save(s.world):
+		return
+	if SaveGame.write("auto", s.world) == OK:
+		s.notify.push("save", UiText.t("autosaved"))
+
+
+## 이 맵에서 한 빠른 저장이 있나(패배 화면 단추) — 2026-12-11부터 다른 맵 저장도 불러올 수 있다(세계를 새로 짓는다)
+## 패배 화면 [마지막 저장 불러오기]: 가장 최근 저장으로
+func _defeat_load() -> void:
+	if SaveGame.latest() != "":
+		s.defeat_win.visible = false
+		s.banner.visible = false
+		_load(SaveGame.latest())
+
+
+func _load(slot: String = "quick") -> void:
+	_load_snap(SaveGame.read(slot))
+
+
+## 저장으로 세계를 새로 짓는다(어느 맵 저장이든 — 다른 맵이면 그 맵으로 간다).
+func _load_snap(snap: Dictionary) -> void:
+	if snap.is_empty() or s.busy:
+		s.notify.error(UiText.t("save_bad_file") if snap.is_empty() else UiText.t("blocked") % "-")
+		return  # 적 턴 연출 중에는 불러오지 않는다(진행 중인 턴이 지운 세계를 만진다)
+	if s.save_win != null:
+		s.save_win.close()
+	s.aim_ui._clear_preview()  # 전투 중 불러오기: 이전 세계의 미리보기·범위·고른 대상이 남지 않게
+	s._picked.clear()
+	s.banner.visible = false
+	if _use_fade():
+		await s.fade.cover(UiText.t("loading"))
+	s.dialog_ui._close_dialogue()
+	while s.close_top_window():
+		pass
+	_teardown_world([])
+	var b := SaveGame.rebuild(snap)
+	var map_id := str(s.world.get("map_id", "")) if b.is_empty() else str(b["world"]["map_id"])
+	_setup_world(b, map_id)
+	s.exploring = true
+	s.mode = "move"
+	var alive := s.party.filter(func(p: Node) -> bool: return not p.dead)
+	s.selected = alive[0] if not alive.is_empty() else s.party[0]
+	s.explore.leader = s.selected
+	s._refresh()
+	s.notify.push("save", UiText.t("loaded"))
+	if _use_fade():
+		s.fade.reveal(_area_name(map_id))
+
+
+# ---------- 대화창 ----------
+
+
+func _ai_turn(c: Node) -> void:
+	if not _asks_on():
+		SimpleAI.take_turn(s.world, c)
+		return
+	var rq: Node = s.world["reactions"]
+	var answers: Array = []
+	var later := {}
+	var order: Array = []
+	for i in 12:
+		var q: Dictionary = Rehearsal.probe(s.world, func() -> void: SimpleAI.take_turn(s.world, c), answers)
+		order = q.get("order", [])
+		if not q.has("reaction"):
+			break
+		var text := str(q["text"].get(UiText.lang, q["text"]["en"]))
+		var choice: String
+		if s.args.has("ask_answer"):
+			choice = str(s.args["ask_answer"])
+			print("반응 묻기: ", text.replace("\n", " / "), " → ", choice)
+		else:
+			if s.reaction_prompt == null:
+				s.reaction_prompt = ReactionPrompt.new()
+				s.ui.add_child(s.reaction_prompt)
+			s._refresh()
+			choice = await s.reaction_prompt.ask(text)
+		answers.append(choice == "yes" or choice == "always")
+		if choice == "always" or choice == "never":
+			later[q["creature"]] = later.get(q["creature"], {})
+			later[q["creature"]][q["reaction"]] = "auto" if choice == "always" else "off"
+	rq.begin_script(answers)
+	SimpleAI.take_turn(s.world, c)
+	var real: Array = rq.asked.duplicate(true)
+	rq.end_script()
+	if s.args.has("ask_answer"):
+		print("반응 묻기: 실제 실행 질문 ", real.size(), "개, 리허설과 같음 = ", real == order)
+	if real != order:
+		push_warning("반응 묻기: 실제 실행의 질문 순서가 리허설과 다르다 %s ≠ %s" % [str(real), str(order)])
+	for who: Node in later:
+		if is_instance_valid(who):
+			for r: String in later[who]:
+				who.reaction_settings[r] = later[who][r]
+
+
+func _asks_on() -> bool:
+	if s.args.has("autoplay") or s.args.get("ask", "1") == "0":
+		return false
+	if s.args.get("steps", "-1") != "-1" and not s.args.has("ask_answer"):
+		return false  # 캡처용 자동 진행은 묻지 않는다(--ask_answer=yes|no면 답을 정해 두고 묻기 길을 시험)
+	for p: Node in s.party:
+		if is_instance_valid(p) and not p.dead:
+			for r: String in p.known_reactions:
+				if p.reaction_setting(r) == "ask":
+					return true
+	return false

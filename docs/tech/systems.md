@@ -15,7 +15,7 @@
   준비 주문 교체·주문서 학습·의식은 scripts/rules/spell_prep.gd(클래스 `spellcasting.swap` — 준비형은 out_of_combat로 전투 밖 언제나, 아는 주문형은 레벨 업 때 1개, 준비 수 `prepared` = 표 또는 "level_plus_ability", 화면 scenes/ui/spellbook_window.gd — K).
   추천 빌드는 클래스 `default_build`, AI 주문은 주문 데이터로 분류(scripts/ai/spell_roles.gd), 주문 아이콘은 주문 `icon`.
 
-- 반응 '묻기'(2026-12-05): 엔진이 동기식이라 적 턴을 리허설(scripts/rules/rehearsal.gd — 상태 찍기·연출 끄기·되돌리기)로 미리 돌려 첫 질문을 찾고 팝업(scenes/ui/reaction_prompt.gd)으로 물은 뒤 같은 난수로 다시 돌린다(battle_scene._ai_turn, 시험 `--ask_answer=yes --ask=all`). 몬스터 역할은 데이터 ai.role(scripts/ai/tactics.gd role_score — 난이도 hard면 옛 ai.style도, `--difficulty=hard`) 붙어 있는 적이 있으면(tactics.pinned_by — 떠나면 기회 공격할 적, 이탈했으면 없음) 닿지 않는 목표마다 점수 +OA_WEIGHT(4)×수(지능 4 이하 절반) — 탱커를 두고 시전자에게 가다 기회 공격 맞던 것(감사 P1).
+- 반응 '묻기'(2026-12-05): 엔진이 동기식이라 적 턴을 리허설(scripts/rules/rehearsal.gd — 상태 찍기·연출 끄기·되돌리기)로 미리 돌려 첫 질문을 찾고 팝업(scenes/ui/reaction_prompt.gd)으로 물은 뒤 같은 난수로 다시 돌린다(scene_flow._ai_turn, 시험 `--ask_answer=yes --ask=all`). 몬스터 역할은 데이터 ai.role(scripts/ai/tactics.gd role_score — 난이도 hard면 옛 ai.style도, `--difficulty=hard`) 붙어 있는 적이 있으면(tactics.pinned_by — 떠나면 기회 공격할 적, 이탈했으면 없음) 닿지 않는 목표마다 점수 +OA_WEIGHT(4)×수(지능 4 이하 절반) — 탱커를 두고 시전자에게 가다 기회 공격 맞던 것(감사 P1).
 - 세계 플래그·퀘스트(2026-12-05): 맵 flag_effects(mark·unlock)·퀘스트 일지 data/content/quests.json → scripts/rules/quests.gd(apply_flags는 대화 set_flag·맵 진입·불러오기 뒤), 일지 창 scenes/ui/journal_window.gd(J), 미니맵 금빛 표시.
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
 
@@ -33,7 +33,7 @@
   snapshot(world, full)은 세계 키(WORLD_KEYS — Travel.CARRY 전부 + map_states·shop_stock·return_to·at_camp), 맵 밖 동료(cell null), 표면·구름, 광원(맵 광원 켬/끔·들고 다니는 횃불 — 주문 빛은 주문을 다시 걸 때)까지.
   맵 이동의 map_states는 snapshot(world, false)(겹쳐 쌓이지 않게). rebuild(snap)은 저장된 spec으로 파티·동료를 만들고 WorldBuilder.build(map, skip)로 맵을 세운 뒤 restore — 다른 맵에서도 불러온다.
   화면: 저장 창 scenes/ui/save_window.gd(탐험 메뉴 '저장'·'불러오기' — 칸마다 저장·불러오기·파일로 내보내기·지우기, 파일에서 가져오기), 시작 화면 scenes/ui/title_screen.gd(이어하기·불러오기·새 게임).
-  F5 빠른 저장·F8 빠른 불러오기, 맵 이동·승리 뒤 auto. 불러오기는 battle_scene._load_snap → _teardown_world(맵 이동과 같은 정리 — 빛 지도 판 번호도 되돌림) → rebuild → _setup_world.
+  F5 빠른 저장·F8 빠른 불러오기, 맵 이동·승리 뒤 auto. 불러오기는 scene_flow._load_snap → _teardown_world(맵 이동과 같은 정리 — 빛 지도 판 번호도 되돌림) → rebuild → _setup_world.
   전투 중 저장 불가(save_no_combat), 패배 화면 '마지막 저장으로' = SaveGame.latest(). 캡처·시험 인자: `--load=<칸>`(시작하자마자), `--load_now=<칸> --load_wait=<초>`(맵을 연 뒤). tests/test_save_web.gd.
 - 상점(2026-12-11): scenes/ui/shop_window.gd(battle_scene에서 떼어 냄). 값은 Shop.entry(무기·갑옷·아이템 표 모두) — 무기·갑옷이 1gp로 팔리던 것 고침. 상인 금화(shop data gold — Shop.merchant_gold, 긴 휴식 Shop.restock). 되사기·거래 배율은 아직.
 

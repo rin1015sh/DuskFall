@@ -1,0 +1,78 @@
+extends RefCounted
+## 캡처·연출 점검용 실행 인자(--cam·--do·--actor·--place·--shots).
+## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
+
+const V := preload("res://scenes/battle/view3d.gd")
+
+var s: BattleScene
+
+
+func _init(scene: BattleScene) -> void:
+	s = scene
+
+
+## 캡처용: --cam=x,y면 그 칸을 보고 따라가지 않는다(--zoom=배율)
+func _apply_cam_arg() -> void:
+	if s.args.has("zoom"):
+		s.cam_zoom = float(s.args["zoom"])
+	if s.args.has("cam"):
+		var cp: PackedStringArray = s.args["cam"].split(",")
+		var cc := Vector2i(int(cp[0]), int(cp[1]))
+		s.follow = false
+		s.cam_target = V.pos(cc, s.world["grid"].height(cc))
+		s._apply_camera()
+
+
+## 연출 점검용 행동(2026-12-05): --do=<move|attack|spell:id>@x,y [--do_dice=n,n,...] [--do_by=생물 이름] — do_at 프레임에 실행하고
+## 판정 기록(굴림 로그)을 출력한다. 연출(타격 효과·피해 숫자·피격 동작)이 판정과 맞는지 --shots로 시간 순서대로 찍어 본다.
+func _capture_do() -> void:
+	var spec: PackedStringArray = str(s.args["do"]).split("@")
+	var xy: PackedStringArray = spec[1].split(",")
+	_capture_actor()
+	s.selected.reset_turn()
+	s.mode = spec[0]
+	if s.args.has("do_dice"):
+		var vals: Array = []
+		for v: String in str(s.args["do_dice"]).split(","):
+			vals.append(int(v))
+		Dice.force(vals)
+	var before: int = Dice.roll_log.size()
+	s.act_ui._execute(Vector2i(int(xy[0]), int(xy[1])))
+	for r: Dictionary in Dice.roll_log.slice(before):
+		print("판정: ", str(r.get("text", r)))
+
+
+func _capture_actor() -> void:
+	if s.args.has("do_by"):
+		for o: Node in s.party + s.foes:
+			if o.name == s.args["do_by"]:
+				s.selected = o
+	if s.selected == null:
+		s.selected = s.party[0]
+
+
+func _capture_place() -> void:
+	_capture_actor()
+	var fp: PackedStringArray = str(s.args["do_from"]).split(",")
+	s.world["grid"].move_creature(s.selected, Vector2i(int(fp[0]), int(fp[1])))
+	if s.views.has(s.selected):
+		s.views[s.selected].sync()
+
+
+func _save_sheet(path: String) -> void:
+	var w := 0
+	var h := 0
+	var k := float(s.args.get("sheet_scale", "0.5"))
+	var imgs: Array = []
+	for im: Image in s._shot_frames:
+		var c := im.duplicate()
+		c.resize(int(im.get_width() * k), int(im.get_height() * k), Image.INTERPOLATE_BILINEAR)
+		imgs.append(c)
+		w += c.get_width()
+		h = maxi(h, c.get_height())
+	var sheet := Image.create(w, h, false, imgs[0].get_format())
+	var x := 0
+	for c: Image in imgs:
+		sheet.blit_rect(c, Rect2i(Vector2i.ZERO, c.get_size()), Vector2i(x, 0))
+		x += c.get_width()
+	sheet.save_png(path)

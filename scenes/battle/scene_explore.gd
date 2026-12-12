@@ -1,0 +1,337 @@
+extends RefCounted
+## 탐험 중 칸 행동(살펴보기·열기·함정·도약·다가가기)과 WASD 걷기.
+## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
+
+const UiText := preload("res://scenes/ui/ui_text.gd")
+const Interact := preload("res://scripts/rules/interact.gd")
+const Progression := preload("res://scripts/rules/progression.gd")
+
+var s: BattleScene
+
+
+func _init(scene: BattleScene) -> void:
+	s = scene
+
+
+## 탐험 중 WASD = 고른 캐릭터 직접 걷기(컨트롤러식, 화면 기준 — 카메라 회전 없음: W 북·S 남·A 서·D 동, 둘 누르면 대각선).
+## 누르고 있는 동안 걸음이 끝나 갈 때마다 한 칸씩. 묶인 파티원은 따라온다(Exploration.step_dir).
+func _wasd_walk() -> void:
+	if not s.exploring or s.dlg != null or s.selected == null or s.selected.team != "party" or not s.views.has(s.selected):
+		return
+	if (s.sheet != null and s.sheet.visible) or (s.spellbook != null and s.spellbook.visible) or (s.level_win != null and s.level_win.visible):
+		return
+	var fo := s.get_viewport().gui_get_focus_owner()
+	if fo is LineEdit or fo is TextEdit:
+		return
+	var d := Vector2i.ZERO
+	if Input.is_physical_key_pressed(KEY_W):
+		d.y -= 1
+	if Input.is_physical_key_pressed(KEY_S):
+		d.y += 1
+	if Input.is_physical_key_pressed(KEY_A):
+		d.x -= 1
+	if Input.is_physical_key_pressed(KEY_D):
+		d.x += 1
+	if d == Vector2i.ZERO:
+		return
+	if s.explore.live:
+		s.explore.take_lead(s.selected)
+		if s.explore.push_dir(s.selected, d):
+			s.follow = true
+			s.aim_ui._clear_preview()
+		return
+	if s.views[s.selected].steps_left() > 1:
+		return
+	if s.explore.step_dir(s.selected, d):
+		s.follow = true
+		s.aim_ui._clear_preview()
+		s._refresh()
+		s._check_combat()
+
+
+# ======================================================================
+# 턴 흐름
+# ======================================================================
+
+
+func _trap_at(cell: Vector2i) -> Dictionary:
+	for t: Dictionary in s.world.get("traps", []):
+		if t.get("found", false) and t["state"] == "armed" and Vector2i(int(t["cell"][0]), int(t["cell"][1])) == cell:
+			return t
+	return {}
+
+
+func _examine_at(cell: Vector2i) -> Dictionary:
+	for e: Dictionary in s.world.get("examines", []):
+		if not e.get("done", false) and Vector2i(int(e["cell"][0]), int(e["cell"][1])) == cell:
+			return e
+	return {}
+
+
+## 칸에 열 수 있는 것: "corpse"(뒤질 시체) / "loot"(잠기지 않은 상자) / ""
+func _loot_kind(cell: Vector2i) -> String:
+	var g: Node = s.world["grid"]
+	var corpse: Node = g.corpse_at(cell)
+	if corpse != null and g.creature_at(cell) == null and not corpse in s.party and (not Interact.corpse_contents(corpse).is_empty() or Interact.corpse_item(corpse) != ""):
+		return "corpse"
+	var obj: Dictionary = g.object_at(cell)
+	if not obj.get("lock", {}).get("locked", false) and not obj.get("loot", {}).is_empty():
+		return "loot"
+	return ""
+
+
+## 칸에서 할 수 있는 탐험 행동: {"kind", ...}
+func _explore_action(cell: Vector2i) -> Dictionary:
+	var g: Node = s.world["grid"]
+	var target: Node = g.creature_at(cell)
+	if target != null and target != s.selected:
+		if s.world.get("at_camp", false) and target in s.world.get("roster", []):
+			return {"kind": "swap", "creature": target}
+		if target.has_meta("dialogue") and not target.dead and target.team != "party" and not target.get_meta("dialogue_done", false):
+			var aware: bool = target.awareness.values().any(func(a: Dictionary) -> bool: return a.get("state", "") == "alerted")
+			if not aware:
+				return {"kind": "talk", "creature": target}
+		if s.selected.is_hostile_to(target) and not target.dead:
+			return {"kind": "attack", "creature": target}
+		if target in s.party:
+			return {"kind": "move"}  # 파티원이 선 칸: 걸어가면 자리를 바꾼다(자유 탐험)
+		return {}
+	var corpse: Node = g.corpse_at(cell)
+	if corpse != null and target == null and not corpse in s.party and (not Interact.corpse_contents(corpse).is_empty() or Interact.corpse_item(corpse) != ""):
+		return {"kind": "corpse", "creature": corpse}
+	var obj: Dictionary = g.object_at(cell)
+	if obj.get("lock", {}).get("locked", false):
+		return {"kind": "lock", "obj": obj}
+	if not obj.get("loot", {}).is_empty():
+		return {"kind": "loot", "obj": obj}
+	var t := _trap_at(cell)
+	if not t.is_empty():
+		return {"kind": "disarm", "trap": t}
+	var e := _examine_at(cell)
+	if not e.is_empty():
+		return {"kind": "examine", "examine": e}
+	return {"kind": "move"}
+
+
+## 도약 착지 칸 land에서 cell까지 걸어갈 길(미리보기 선 — Exploration._jump_spot과 같은 방법으로 잠깐 자리를 옮겨 찾는다)
+func _walk_after(land: Vector2i, cell: Vector2i) -> Array:
+	var g: Node = s.world["grid"]
+	if land == cell:
+		return []
+	var saved: Vector2i = g.cell_of(s.selected)
+	g._placement[s.selected]["cell"] = land
+	var p: Dictionary = g.find_path(s.selected, cell, -1, s.party)
+	g._placement[s.selected]["cell"] = saved
+	return p.get("path", [cell])
+
+
+func _explore_preview(cell: Vector2i) -> Dictionary:
+	var g: Node = s.world["grid"]
+	var a := _explore_action(cell)
+	var lines: PackedStringArray = []
+	var out := {"valid": true}
+	match a.get("kind", ""):
+		"move":
+			if g.blocks_movement(cell):
+				# 벽·막힌 칸을 누르면 BG3처럼 가장 가까운 닿는 칸까지 간다
+				var near := _nearest_open(cell)
+				if near.x < 0:
+					return {"valid": false}
+				out["dest"] = near
+				cell = near
+			var p: Dictionary = g.find_path(s.selected, cell, -1, s.party)
+			if p.is_empty():
+				var land: Vector2i = s.explore._jump_spot(s.selected, cell, s.party)
+				if land.x < 0:
+					return {"valid": false, "text": UiText.t("blocked") % "-"}
+				out["path"] = [land] + _walk_after(land, cell)
+				out["jump"] = 1
+				var drop: int = g.height(g.cell_of(s.selected)) - g.height(land)
+				lines.append(UiText.t("jump"))
+				if drop >= 2:
+					lines.append(UiText.t("fall") % drop)
+			else:
+				out["path"] = p["path"]
+			if s.selected.sneaking:
+				lines.append(UiText.t("sneaking"))
+		"attack":
+			lines.append(UiText.t("start_fight"))
+			if s.selected.sneaking:
+				lines.append(UiText.t("surprise_hint"))
+		"talk":
+			lines.append(UiText.t("talk") % a["creature"].label())
+		"swap":
+			lines.append(UiText.t("swap") % [s.selected.label(), a["creature"].label()])
+		"lock":
+			var lk: Dictionary = a["obj"]["lock"]
+			var pv := Interact.preview_check(s.selected, "dex", "sleight_of_hand", int(lk["dc"]))
+			lines.append(UiText.t("pick_lock") % [int(lk["dc"]), roundi(pv["chance"] * 100), Interact.count(s.world, "thieves_tools", s.selected)])
+		"corpse":
+			lines.append(UiText.t("loot_corpse"))
+		"loot":
+			lines.append(UiText.t("loot"))
+			if a["obj"].get("owner", "") != "":
+				lines.append(UiText.t("owned"))
+		"disarm":
+			var t: Dictionary = a["trap"]
+			var pv := Interact.preview_check(s.selected, "dex", "sleight_of_hand", int(t["dc_disarm"]))
+			lines.append(UiText.t("disarm") % [int(t["dc_disarm"]), roundi(pv["chance"] * 100), Interact.count(s.world, "trap_disarm_kit", s.selected)])
+		"examine":
+			var e: Dictionary = a["examine"]
+			var pv := Interact.preview_check(s.selected, e.get("ability", "int"), e.get("skill", "investigation"), int(e["dc"]))
+			lines.append(UiText.t("examine") % [UiText.name_of(e.get("name", {"ko": e["id"], "en": e["id"]})), int(e["dc"]), roundi(pv["chance"] * 100)])
+		_:
+			return {"valid": false}
+	out["text"] = "\n".join(lines)
+	return out
+
+
+## 대상 옆까지 걸어간다(이미 옆이면 그대로). 결과: 옆에 섰는가.
+## 막힌 칸(벽·막는 물체·다른 산 생물) 대신 갈 칸: 그 칸에서 가장 가까운(3칸 안) 걸어서 닿는 빈 칸, 같으면 길이 짧은 칸. 없으면 (-1, -1).
+func _nearest_open(cell: Vector2i) -> Vector2i:
+	var g: Node = s.world["grid"]
+	if s.selected == null or not g.in_bounds(cell):
+		return Vector2i(-1, -1)
+	var me: Vector2i = g.cell_of(s.selected)
+	for r in range(1, 4):
+		var best := Vector2i(-1, -1)
+		var best_key := Vector2(INF, INF)
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue
+				var n := cell + Vector2i(dx, dy)
+				if not g.in_bounds(n) or g.blocks_movement(n):
+					continue
+				var o: Node = g.creature_at(n)
+				if o != null and o != s.selected:
+					continue
+				var cost := 0
+				if n != me:
+					var p: Dictionary = g.find_path(s.selected, n, -1, s.party)
+					if p.is_empty():
+						continue
+					cost = int(p["cost"])
+				var key := Vector2(Vector2(n - cell).length(), cost)
+				if key < best_key:
+					best_key = key
+					best = n
+		if best.x >= 0:
+			return best
+	return Vector2i(-1, -1)
+
+
+func _approach(cell: Vector2i) -> bool:
+	var g: Node = s.world["grid"]
+	if g.distance(g.cell_of(s.selected), cell) <= 1:
+		return true
+	var best := Vector2i(-1, -1)
+	var best_cost := 1 << 20
+	for dy in [-1, 0, 1]:
+		for dx in [-1, 0, 1]:
+			var n: Vector2i = cell + Vector2i(dx, dy)
+			if n == cell or not g.in_bounds(n) or g.blocks_movement(n) or (g.creature_at(n) != null and g.creature_at(n) != s.selected):
+				continue
+			var p: Dictionary = g.find_path(s.selected, n, -1, s.party)
+			if not p.is_empty() and int(p["cost"]) < best_cost:
+				best_cost = int(p["cost"])
+				best = n
+	if best.x < 0:
+		s._notify({"ok": false, "reason": UiText.t("cant_reach")})
+		return false
+	if s.explore.live:
+		# 자유 탐험: 옆 칸까지 걸어가서 도착하면 같은 행동을 다시(그때는 옆이라 바로 한다)
+		var who: Node = s.selected
+		s.explore.take_lead(s.selected)
+		if not s.explore.walk_to(s.selected, best, Vector2(-1, -1), func() -> void:
+			if s.selected == who and not s.world["turns"].in_combat and g.distance(g.cell_of(who), cell) <= 1:
+				_explore_execute(cell)):
+			s._notify({"ok": false, "reason": UiText.t("cant_reach")})
+		return false
+	s.explore.move_to(s.selected, best)
+	return g.distance(g.cell_of(s.selected), cell) <= 1 and not s.world["turns"].in_combat
+
+
+func _explore_execute(cell: Vector2i) -> void:
+	s.follow = true
+	var a := _explore_action(cell)
+	var dest: Vector2i = s.preview_data.get("dest", cell) if s.preview_cell == cell else cell
+	s.aim_ui._clear_preview()
+	if a.get("kind", "") == "move" and dest != cell:
+		cell = dest  # 막힌 칸을 눌렀으면 가장 가까운 닿는 칸으로
+	match a.get("kind", ""):
+		"move":
+			if s.explore.live:
+				s.explore.take_lead(s.selected)
+				s.explore.walk_to(s.selected, cell, s._last_point if Vector2i(floori(s._last_point.x), floori(s._last_point.y)) == cell else Vector2(-1, -1))
+			else:
+				s.explore.move_to(s.selected, cell)
+		"attack":
+			s.views[s.selected].face_toward(cell)
+			s.explore.hostile_action(s.selected, a["creature"])
+		"talk":
+			if _approach(cell):
+				s.dialog_ui._open_dialogue(a["creature"].get_meta("dialogue"), a["creature"])
+		"swap":
+			var other: Node = a["creature"]
+			if Progression.swap(s.world, s.selected, other):
+				s.party = s.world["party"]
+				s.explore.party = s.party.duplicate()
+				s.explore.leader = other
+				s.selected = other
+		"lock":
+			if _approach(cell):
+				var lk: Dictionary = a["obj"]["lock"]
+				var c0: Node = s.selected
+				var open_with := func(res: Dictionary) -> void:
+					var r := Interact.open_lock(s.world, c0, cell, {} if res.is_empty() else {"result": res})
+					if r.get("success", false):
+						Sfx.play("unlock")
+					if r.get("success", false) and a["obj"].has("art_open"):
+						a["obj"]["art"] = a["obj"]["art_open"]
+					s._notify(r)
+					if r.get("success", false) and not a["obj"].get("loot", {}).is_empty():
+						s.dialog_ui._open_loot(cell, null)  # 열었으면 바로 전리품 창
+					s.map_view.refresh()
+					s._refresh()
+				if lk.get("key", "") != "" and Interact.count(s.world, lk["key"]) > 0:
+					open_with.call({})
+				elif Interact.count(s.world, "thieves_tools", s.selected) <= 0:
+					s._notify({"ok": false, "reason": "도둑 도구가 없다"})
+				else:
+					s.dialog_ui._visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
+		"loot":
+			if _approach(cell):
+				s.dialog_ui._open_loot(cell, null)  # BG3식 전리품 창(칸을 누르면 가져감)
+		"corpse":
+			if _approach(cell):
+				s.dialog_ui._open_loot(cell, a["creature"])
+		"disarm":
+			if _approach(cell):
+				var trap: Dictionary = a["trap"]
+				var c1: Node = s.selected
+				if Interact.count(s.world, "trap_disarm_kit", s.selected) <= 0:
+					s._notify({"ok": false, "reason": "함정 해체 도구가 없다"})
+				elif trap.get("retry_blocked", false):
+					s._notify({"ok": false, "reason": "이 함정은 다시 시도할 수 없다"})
+				else:
+					s.dialog_ui._visible_roll(c1, "dex", "sleight_of_hand", int(trap["dc_disarm"]), UiText.t("disarm").get_slice(" DC", 0), func(res: Dictionary) -> void:
+						s._notify(Interact.disarm(s.world, c1, trap, {"result": res}))
+						s.map_view.refresh()
+						s._refresh())
+		"examine":
+			if _approach(cell):
+				var ex: Dictionary = a["examine"]
+				var c2: Node = s.selected
+				s.dialog_ui._visible_roll(c2, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]),
+					UiText.name_of(ex.get("name", {"ko": ex["id"], "en": ex["id"]})), func(res: Dictionary) -> void:
+						var r := Interact.examine(s.world, c2, ex, {"result": res})
+						if r.get("ok", false):
+							var txt: Dictionary = r["result"].get("text", {})
+							if not txt.is_empty():
+								Dice.log_text(UiText.name_of(txt))
+						s._notify(r)
+						s._refresh())
+	s.map_view.refresh()
+	s._refresh()
+	s._check_combat()
