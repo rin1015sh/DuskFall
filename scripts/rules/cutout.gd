@@ -59,6 +59,7 @@ static func species_look(species_id: String) -> Dictionary:
 
 ## 아이템 → 모양. 무기 종류(바탕 아이템 look_<바탕>)가 부품 틀(shape)·동작(motion)·기본 외형을 정하고,
 ## 아이템 외형(item_looks의 look_<아이템 id>)이 있으면 그 위에 덮어쓴다(색·날 빛·코등이 등 — 동작·틀은 종류 그대로). 없으면 {}.
+const GearForm := preload("res://scripts/rules/gear_form.gd")
 const LOOK_LOCKED := ["id", "shape", "motion", "material"]
 
 
@@ -66,16 +67,26 @@ static func item_look(item_id: String) -> Dictionary:
 	if item_id == "":
 		return {}
 	var e := RulesDB.get_entry("cutout_look", "look_" + Equipment.base_of(item_id))
-	if e.is_empty():
-		return {}
-	var out := e.duplicate()
+	var ent: Dictionary = Equipment.entry(item_id)
 	var own := RulesDB.get_entry("cutout_look", "look_" + item_id) if item_id != Equipment.base_of(item_id) else {}
+	if not e.has("shape"):  # 바탕 모양이 없다(형태만 적은 item_looks 항목이거나 아무것도 없음)
+		own = e
+		e = GearForm.synth_base(ent)  # 머리·손·발·망토 마법 장비: 이름 낱말로 바탕 모양(투구·두건·모자·건틀릿·각반…)
+		if e.is_empty():
+			return {}
+	var out := e.duplicate()
 	for k: String in own:
-		if k not in LOOK_LOCKED:
+		if k not in LOOK_LOCKED and k != "form":
 			out[k] = own[k]
 	out["item"] = item_id
-	out["color"] = str(out["color"]) if out.has("color") else material_color(str(e["material"]))  # 아이템 색이 따로 있으면 그것
-	var rar := str(Equipment.entry(item_id).get("rarity", "common"))
+	# 형태 부품(등급·주제 — scripts/rules/gear_form.gd): 날 모양·코등이·어깨·투구 장식… item_looks의 form이 덮어씀
+	var form := GearForm.form_for(item_id, out, ent)
+	var own_form: Dictionary = own.get("form", {})
+	for k: String in own_form:
+		form[k] = own_form[k]
+	out["form"] = form
+	out["color"] = str(out["color"]) if out.has("color") else material_color(str(e.get("material", "mat_steel")))  # 아이템 색이 따로 있으면 그것
+	var rar := str(ent.get("rarity", "common"))
 	out["rarity"] = rar  # 등급 — 색 바꾸기(테두리 빛)
 	var props: Array = Equipment.entry(Equipment.base_of(item_id)).get("properties", [])
 	out["two_handed"] = "two_handed" in props  # 인형: 두 손으로 쥔다(활·석궁은 제 동작)

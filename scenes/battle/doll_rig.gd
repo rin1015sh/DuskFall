@@ -18,8 +18,8 @@ const PITCH := 40.0
 ## 보통 크기 캐릭터의 dot(actor_view CUT_K / PIXEL_DOT_PX) — 체형 치수가 이 크기 기준 도트
 const BASE_DOT := 0.28
 ## 창 크기(보통 크기 도트)와 발 자리(창 아래에서 위로)
-const CANVAS := Vector2(104, 104)  # 동작 중 무기·팔다리가 잘리지 않게(2026-12-04 측정: 발에서 좌우 51·위 73·아래 28 도트)
-const FOOT := 30.0
+const CANVAS := Vector2(128, 130)  # 동작 중 무기·팔다리가 잘리지 않게(2026-12-12: 등급 크기 배율 ×1.45 전설 무기·45° 돌린 날 — 옛 104×104)
+const FOOT := 40.0
 ## 켜기: 도트 캐릭터일 때 컷아웃 대신 인형(battle_scene — --doll=0이면 옛 컷아웃)
 static var enabled := true
 
@@ -332,8 +332,8 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 	_build_eyes(head, hr, c, m_eye, hair)
 	if look.has("hair_parts"):
 		if hair.a > 0.01:
-			_build_hair(head, hr, c, hair, m_hair, _head_shape() == "helmet")
-	elif hair.a > 0.01 and _head_shape() != "helmet":
+			_build_hair(head, hr, c, hair, m_hair, _head_covers())
+	elif hair.a > 0.01 and not _head_covers():
 		# 머리카락: 정수리·뒤통수를 덮는 반구(앞은 이마까지) + 뒷머리
 		var hm := SphereMesh.new()
 		hm.radius = hr * 1.07
@@ -638,9 +638,9 @@ func _build_beard(head: Node3D, hr: float, c: Vector3, hair: Color, skin: Color)
 
 
 # ---------- 장비(착용 아이템) ----------
+# 갑옷·머리·망토·손·발은 doll_gear.gd, 무기는 doll_weapon.gd·형태 부품 doll_parts.gd(2026-12-12 떼어 냄 — 파일 크기 상한)
 
-const PATTERN := {"chain": 1, "scale": 2, "studs": 3, "quilt": 5, "bands": 6}
-const UNDER := Color("#4a3a2c")  # 갑옷 밑 바지·속옷
+const Gear := preload("res://scenes/battle/doll_gear.gd")
 
 
 func _head_shape() -> String:
@@ -648,6 +648,11 @@ func _head_shape() -> String:
 	if not hl.is_empty():
 		return str(hl.get("shape", ""))
 	return "helmet" if look.get("helmet", false) else ""
+
+
+## 머리카락을 덮는 머리 장비(투구·통투구·두건)
+func _head_covers() -> bool:
+	return _head_shape() in Gear.COVERS_HAIR
 
 
 ## 껍데기 막대(관절에서 아래로 len): 몸 부위보다 조금 굵은 캡슐
@@ -663,378 +668,7 @@ func _shell(joint: String, r: float, len: float, m: Material, from := 0.0) -> vo
 
 
 func _build_gear() -> void:
-	var leg := _d("leg", 24)
-	var thigh := leg * 0.52
-	var shin := leg - thigh - 1.0
-	var torso := _d("torso", 17)
-	var sh := _d("shoulder", 7.5)
-	var waist := _d("waist", 5.5)
-	var depth := _d("depth", 4.2)
-	var hr := _d("head_r", 6)
-	var lr := _d("leg_r", 2.6)
-	var ar := _d("arm_r", 2.1)
-	var arm := _d("arm", 17)
-	var t := 0.7  # 껍데기 두께
-	# 갑옷: 덮는 부위마다 껍데기, 나머지 다리는 바지
-	var armor: Dictionary = look.get("armor", {})
-	if armor.is_empty() and not look.get("bare", false):  # bare = 옷 없음(해골 등 몬스터 인형)
-		# 기본 옷(갑옷이 없을 때): 클래스 색 윗옷(몸통·반소매·짧은 자락) + 바지 — 갑옷과 같은 길로 그린다
-		armor = {"cover": ["torso", "upper_arm", "skirt"], "color": str(look.get("tunic", "#6b5a48")), "material": "mat_cloth", "clothes": true}
-	if not armor.is_empty():
-		var cover: Array = armor.get("cover", ["torso"])
-		var col := Color(str(armor.get("color", "#808080")))
-		var pat: int = PATTERN.get(str(armor.get("pattern", "")), 0)
-		var ak := _kind_of(armor, K.CLOTH)
-		var m := _mat(col, pat, ak)
-		var m_plain := _mat(col.darkened(0.08), 0, ak)
-		var m_under := _mat(UNDER, 0, K.CLOTH)
-		if "torso" in cover:
-			var tm := CylinderMesh.new()
-			tm.top_radius = sh + t
-			tm.bottom_radius = waist + t
-			tm.height = torso + 0.6
-			tm.radial_segments = 14
-			tm.rings = 2
-			_mesh(j["chest"], tm, m, Vector3(0, torso * 0.5 - 0.2, 0), Vector3.ZERO, Vector3(1, 1, (depth + t) / (sh + t)))
-			_ball(j["chest"], sh + t, m, Vector3(0, torso - 0.6, 0), Vector3(1, 0.42, (depth + t) / (sh + t)))
-			# 허리띠: 갑옷을 입으면 클래스 색 천 띠(2026-11-29 — 멀리서도 누가 누군지 보이게), 기본 옷이면 가죽 띠
-			var sash: bool = not armor.get("clothes", false) and look.has("tunic")
-			var belt_m := _mat(Color(str(look.get("tunic", "#3a2a1c"))).lightened(0.1), 0, K.CLOTH) if sash else _mat(Color("#3a2a1c"), 0, K.LEATHER)
-			_box(j["chest"], Vector3((waist + t) * 2.0 + 0.4, 1.9 if sash else 1.4, (depth + t) * 2.0 * waist / sh + 0.6), belt_m, Vector3(0, 1.0, 0))
-		# 골반·다리: 바지(갑옷이 넓적다리를 덮으면 그 위에 갑옷)
-		_ball(j["hips"], waist + t * 0.6, m_under, Vector3(0, -0.5, 0), Vector3(1.0, 0.72, (depth + t) / (waist + t)))
-		for sd: String in ["r", "l"]:
-			_shell("hip_" + sd, lr + t * 0.5, thigh, m_under)
-			_shell("knee_" + sd, lr * 0.85 + t * 0.5, shin * 0.85, m_under)
-			if "upper_arm" in cover:
-				_shell("shoulder_" + sd, ar + t, arm * (0.3 if armor.get("clothes", false) else 0.5), m)
-			if "forearm" in cover:
-				_shell("elbow_" + sd, ar * 0.88 + t, arm * 0.42, m_plain)
-			if "thigh" in cover:
-				_shell("hip_" + sd, lr + t, thigh * 0.95, m)
-			if "shin" in cover:
-				_shell("knee_" + sd, lr * 0.85 + t, shin * 0.8, m_plain)
-			if "pauldron" in cover:
-				_ball(j["shoulder_" + sd], ar * 1.7, _mat(col.lightened(0.06), 0, ak), Vector3(0, 0.2, 0), Vector3(1.1, 0.8, 1.1))
-		if "skirt" in cover:
-			var skm := CylinderMesh.new()  # 허리에서 넓적다리 중간까지 퍼지는 자락
-			skm.top_radius = waist + t
-			skm.bottom_radius = waist + t + 2.2
-			skm.height = thigh * 0.55
-			skm.radial_segments = 14
-			_mesh(j["hips"], skm, m, Vector3(0, -skm.height * 0.5, 0), Vector3.ZERO, Vector3(1, 1, (depth + t) / (waist + t)))
-	# 머리: 투구(정수리 덮는 반구 + 테) · 머리띠(이마 고리)
-	var hl: Dictionary = look.get("head_look", {})
-	var hshape := _head_shape()
-	var hcol := Color(str(hl.get("color", Cutout.material_color("mat_steel"))))
-	var hc := Vector3(0, hr, 0)
-	if hshape == "helmet":
-		var hm := SphereMesh.new()
-		hm.radius = hr * 1.07
-		hm.height = hr * 1.07
-		hm.is_hemisphere = true
-		hm.radial_segments = 14
-		hm.rings = 5
-		# 앞을 들어 올려 이마까지만(얼굴이 보이게), 쇠는 살짝 어둡게(밝은 단이 하얗게 날지 않게)
-		_mesh(j["head"], hm, _mat(hcol.darkened(0.18), 0, K.METAL), hc + Vector3(0, hr * 0.2, -hr * 0.08), Vector3(-24, 0, 0))
-		var rim := CylinderMesh.new()
-		rim.top_radius = hr * 1.1
-		rim.bottom_radius = hr * 1.12
-		rim.height = 1.0
-		rim.radial_segments = 14
-		_mesh(j["head"], rim, _mat(hcol.darkened(0.4), 0, K.METAL), hc + Vector3(0, hr * 0.2, -hr * 0.08), Vector3(-24, 0, 0))
-	elif hshape == "headband":
-		var tm2 := TorusMesh.new()
-		tm2.inner_radius = hr * 0.98
-		tm2.outer_radius = hr * 1.12
-		tm2.rings = 16
-		tm2.ring_segments = 4
-		_mesh(j["head"], tm2, _mat(hcol, 0, _kind_of(hl, K.METAL)), hc + Vector3(0, hr * 0.32, 0), Vector3(-8, 0, 0))
-	# 망토: 어깨에서 등 뒤로 퍼져 무릎 위까지
-	var cl: Dictionary = look.get("cloak_look", {})
-	if not cl.is_empty() or look.get("cloak", false):
-		var ccol := Color(str(cl.get("color", "#3e2f4a")))
-		var cm := CylinderMesh.new()
-		cm.top_radius = sh * 0.95
-		cm.bottom_radius = sh * 1.35
-		cm.height = torso + leg * 0.5
-		cm.radial_segments = 12
-		var cmi := _mesh(j["chest"], cm, _mat(ccol, 0, K.CLOTH), Vector3(0, torso - cm.height * 0.5, -depth - 0.6), Vector3(-7, 0, 0), Vector3(1, 1, 0.3))
-		cmi.name = "cloak"
-		_box(j["chest"], Vector3(sh * 2.0, 1.2, depth * 2.0 + 1.0), _mat(ccol.darkened(0.12), 0, K.CLOTH), Vector3(0, torso - 0.4, 0))  # 어깨 덮개 깃
-	# 손: 장갑(손 덮개) · 건틀릿(크고 쇠, 팔뚝 끝까지) · 팔찌(팔뚝 띠)
-	var hd: Dictionary = look.get("hands_look", {})
-	var hshape2 := str(hd.get("shape", "gloves" if look.get("gloves", false) else ""))
-	if hshape2 != "":
-		var gcol := Color(str(hd.get("color", "#4a3424")))
-		var gk := _kind_of(hd, K.LEATHER)
-		for sd: String in ["r", "l"]:
-			if hshape2 == "bracers":
-				_shell("elbow_" + sd, ar * 0.88 + 0.6, arm * 0.2, _mat(gcol, 0, gk), arm * 0.18)
-			else:
-				_ball(j["hand_" + sd], ar * (1.3 if hshape2 == "gauntlets" else 1.15), _mat(gcol, 0, gk), Vector3(0, -0.6, 0.2))
-				if hshape2 == "gauntlets":
-					_shell("elbow_" + sd, ar * 0.88 + 0.8, arm * 0.16, _mat(gcol.darkened(0.08), 0, gk), arm * 0.28)
-	# 발: 장화(정강이 아래 반 + 발)
-	var ft: Dictionary = look.get("feet_look", {})
-	if not ft.is_empty() or look.get("boots", false):
-		var bcol := Color(str(ft.get("color", "#3a2a1e")))
-		for sd: String in ["r", "l"]:
-			_shell("knee_" + sd, lr * 0.85 + 0.8, shin * 0.45, _mat(bcol, 0, K.LEATHER), shin * 0.5)
-			_box(j["foot_" + sd], Vector3(lr * 1.6 + 1.0, lr * 0.9 + 0.8, lr * 2.6 + 1.0), _mat(bcol.darkened(0.1), 0, K.LEATHER), Vector3(0, -lr * 0.45, lr * 0.6))
-	else:
-		for sd: String in ["r", "l"]:  # 기본 신(장화 아이템이 없을 때): 발만 덮는 가죽 신
-			_box(j["foot_" + sd], Vector3(lr * 1.6 + 0.6, lr * 0.9 + 0.5, lr * 2.6 + 0.6), _mat(Color("#2e241c"), 0, K.LEATHER), Vector3(0, -lr * 0.45, lr * 0.6))
-	# 무기: 오른손(활은 왼손 — 활 동작이 왼팔로 겨눈다), 보조 손·방패는 왼손
-	var w: Dictionary = look.get("weapon", {})
-	var o: Dictionary = look.get("offhand", {})
-	if not w.is_empty():
-		_build_weapon(w, j["hand_l"] if str(w.get("shape", "")) == "bow" else j["hand_r"], str(w.get("shape", "")) == "bow")
-	if not o.is_empty():
-		_build_weapon(o, j["hand_l"], true)
-
-
-## 쥔 각(손 관절 x 회전 도 — 손의 +y는 팔꿈치 쪽, +z는 손등 앞): 120 = 칼끝이 앞으로 살짝 아래(편하게 든 칼),
-## 180 = 팔을 곧게 이은 방향(휘두를 때 동작 키 weapon_r·weapon_l로), 0~12 = 팔 따라 곧추선 활·지팡이·창.
-const GRIP := {"default": 120.0, "bow": 0.0, "staff": 10.0, "spear": 10.0, "sling": 170.0}
-
-
-## 무기 하나: 손 관절에 붙인다. 축(+y)이 칼끝, 쥔 각은 GRIP(동작이 weapon_r·weapon_l 키로 손목을 꺾는다).
-## 부품 틀은 무기 종류의 shape(칼·도끼·둔기·망치·곤봉·창·지팡이·활·석궁·총·투석구·방패), 모습은 아이템 외형 값(Cutout.item_look —
-## blade 날·머리 색, trim 코등이·쇠붙이, grip 손잡이·자루, rune 날 빛줄, glow, width 굵기, guard, curve, head)으로 — 같은 종류라도 아이템마다 다르게 보인다.
-func _build_weapon(w: Dictionary, hand: Node3D, left: bool) -> void:
-	var shape := str(w.get("shape", ""))
-	var c := Color(str(w.get("color", "#c8ccd2")))
-	var L := float(w.get("length", 40)) * WEAPON_K
-	var wd := float(w.get("width", 1.0))
-	var g := _joint("weapon_l" if left else "weapon_r", hand, Vector3((1.0 if left else -1.0) * 0.6, -0.8, 0.8))
-	# 두손 쥐기: 두손 무기, 또는 양손 겸용인데 보조 손이 비었을 때(활·석궁·총은 제 동작). 왼손이 쥘 자리 = grip2(무기 좌표)
-	var two: bool = not left and shape not in ["bow", "crossbow", "gun", "sling"] and (bool(w.get("two_handed", false)) or (bool(w.get("versatile", false)) and look.get("offhand", {}).is_empty()))
-	if shape != "shield":
-		g.rotation_degrees = Vector3(float(GRIP.get(shape, GRIP["default"])), 0, 0)
-	g.set_meta("rest", g.rotation)
-	g.set_meta("shape", shape)
-	var out := 1.0 if left else -1.0  # 몸 바깥쪽(x)
-	var steel_c := Color(Cutout.material_color("mat_steel")).darkened(0.12)
-	var glow := str(w.get("glow", ""))
-	var blade_c := Color(glow) if glow != "" else Color(str(w.get("blade", steel_c.to_html())))
-	var blade := _mat(blade_c, 0, K.METAL if glow == "" else K.SKIN)
-	var trim := _mat(Color(str(w.get("trim", "#8a6a3a"))), 0, K.METAL)
-	var dark := _mat(blade_c.darkened(0.4), 0, K.METAL)
-	var grip_c := Color(str(w.get("grip", "#5e4028" if shape in ["axe", "hammer", "spear", "staff", "mace"] else "#3a2618")))
-	var grip := _mat(grip_c, 0, K.WOOD if shape in ["axe", "hammer", "spear", "staff", "club"] else K.LEATHER)
-	var rune := str(w.get("rune", ""))
-	match shape:
-		"shield":
-			var sm := CylinderMesh.new()  # 둥근 방패: 팔뚝 바깥에 세워 앞을 막는다
-			sm.top_radius = 5.6
-			sm.bottom_radius = 5.6
-			sm.height = 1.0
-			sm.radial_segments = 16
-			_mesh(g, sm, _mat(c, 0, _kind_of(w, K.WOOD)), Vector3(1.4, 2.6, 0.6), Vector3(90, 0, 75))
-			_ball(g, 1.4, trim if w.has("trim") else _mat(steel_c, 0, K.METAL), Vector3(2.0, 2.6, 0.8))
-			var rim := TorusMesh.new()
-			rim.inner_radius = 5.2
-			rim.outer_radius = 6.0
-			rim.rings = 16
-			rim.ring_segments = 4
-			_mesh(g, rim, trim if w.has("trim") else _mat(steel_c.darkened(0.35), 0, K.METAL), Vector3(1.4, 2.6, 0.6), Vector3(90, 0, 75))
-		"sword", "dagger":
-			var bw := 3.0 * wd
-			var bl := L * (0.75 if shape == "dagger" else 1.0)
-			var hilt := 5.6 if two else 3.0
-			_rod(g, -hilt + 1.2, 1.2, 1.0, grip)  # 손잡이
-			_ball(g, 0.95, trim, Vector3(0, -hilt + 1.0, 0))  # 칼자루 끝
-			if two:
-				g.set_meta("grip2", Vector3(0, -hilt + 2.2, 0))
-			match str(w.get("guard", "cross")):
-				"cup":
-					var cup := SphereMesh.new()
-					cup.radius = 1.9
-					cup.height = 1.9
-					cup.is_hemisphere = true
-					_mesh(g, cup, trim, Vector3(0, 1.4, 0), Vector3(180, 0, 0))
-				"bar":
-					_box(g, Vector3(2.6, 1.0, 1.5), trim, Vector3(0, 1.4, 0))
-				"wide":
-					_box(g, Vector3(bw * 2.6, 1.3, 1.8), trim, Vector3(0, 1.4, 0))
-					_ball(g, 0.8, trim, Vector3(bw * 1.3, 1.4, 0))
-					_ball(g, 0.8, trim, Vector3(-bw * 1.3, 1.4, 0))
-				"none":
-					pass
-				_:
-					_box(g, Vector3(bw * 2.0, 1.3, 1.8), trim, Vector3(0, 1.4, 0))
-			var curve := float(w.get("curve", 0.0))
-			var segs := 5 if curve > 0.0 else 1
-			var p := Vector3(0, 1.9, 0)
-			var ang := 0.0
-			for i in segs:
-				var seg := bl / float(segs)
-				ang += curve * (6.0 + i * 8.0) * out
-				var dir := Vector3(-sin(deg_to_rad(ang)), cos(deg_to_rad(ang)), 0)
-				_box(g, Vector3(bw * (1.0 - i * 0.06 * curve), seg + (0.4 if segs > 1 else 0.0), 1.3), blade, p + dir * seg * 0.5, Vector3(0, 0, ang))
-				if rune != "" or segs == 1:
-					_box(g, Vector3(0.6, seg * 0.85, 1.45), _mat(Color(rune), 4) if rune != "" else _mat(blade_c.darkened(0.25), 0, K.METAL), p + dir * seg * 0.45, Vector3(0, 0, ang))  # 피홈·날 빛줄
-				p += dir * seg
-			_cone(g, bw * 0.55, bw * 1.1, blade, p + Vector3(0, bw * 0.5, 0) if segs == 1 else p, Vector3(0, 0, ang))  # 칼끝
-		"axe", "hammer", "mace":
-			_rod(g, -(L * 0.32 if two else L * 0.12), L * 0.95, 1.2 * clampf(wd, 0.8, 1.3), grip)  # 자루
-			_ball(g, 0.95, dark, Vector3(0, -(L * 0.32 if two else L * 0.12), 0))
-			var head := str(w.get("head", "single" if shape == "axe" else ("hammer" if shape == "hammer" else "flanged")))
-			var y := L * 0.88
-			match head:
-				"single", "double":
-					var bw2 := (L * 0.36 + 1.6) * wd
-					var bh := (L * 0.32 + 1.4) * wd
-					_axe_head(g, bw2, bh, y, out, blade, dark, rune)
-					if head == "double":
-						_axe_head(g, bw2, bh, y, -out, blade, dark, rune)
-					_box(g, Vector3(1.9, 1.7, 1.7), trim if w.has("trim") else dark, Vector3(0, y, 0))
-				"pick":
-					_box(g, Vector3(L * 0.5, 1.3, 1.3), blade, Vector3(out * L * 0.22, y, 0), Vector3(0, 0, out * 12.0))
-					_box(g, Vector3(1.8, 1.8, 1.8), dark, Vector3(-out * 1.0, y, 0))
-				"hammer", "maul":
-					var hw := (2.8 + L * 0.06) * wd
-					_box(g, Vector3(hw * (1.6 if head == "maul" else 1.2), hw, hw), blade, Vector3(out * hw * 0.3, y, 0))
-					if head != "maul":
-						_cone(g, hw * 0.4, hw * 1.1, dark, Vector3(-out * hw * 0.85, y, 0), Vector3(0, 0, -out * 90.0))
-					_box(g, Vector3(hw * 1.3, 0.5, hw * 1.1), trim if w.has("trim") else dark, Vector3(out * hw * 0.3, y + hw * 0.5, 0))
-				"spiked", "flail":
-					var mr := (2.8 + L * 0.09) * wd
-					var hc := Vector3(0, y, 0)
-					if head == "flail":
-						for i in 3:
-							_ball(g, 0.6, dark, Vector3(out * (0.6 + i * 0.9), L * 0.95 - i * 1.2, 0))
-						hc = Vector3(out * 3.2, L * 0.95 - 4.4, 0)
-					_ball(g, mr, blade, hc)
-					for k3: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD]:
-						_cone(g, 0.6, 1.8, dark, hc + k3 * mr * 0.95, _cone_rot(k3))
-				_:  # 철퇴: 쇠뭉치 + 날개
-					var mr2 := (2.8 + L * 0.09) * wd
-					_ball(g, mr2, blade, Vector3(0, y, 0))
-					for a2: float in [0.0, 45.0, 90.0, 135.0]:
-						_box(g, Vector3(mr2 * 2.6, mr2 * 1.5, 0.9), blade, Vector3(0, y, 0), Vector3(0, a2, 0))
-					if rune != "":
-						_box(g, Vector3(mr2 * 2.1, 0.6, mr2 * 2.1), _mat(Color(rune), 4), Vector3(0, y, 0))
-			if two:
-				g.set_meta("grip2", Vector3(0, -L * 0.26, 0))
-		"club":
-			var cm2 := CylinderMesh.new()  # 곤봉: 끝으로 갈수록 굵은 나무 + 옹이
-			cm2.top_radius = (1.9 + L * 0.04) * wd
-			cm2.bottom_radius = 0.8
-			cm2.height = L * 1.05
-			cm2.radial_segments = 8
-			_mesh(g, cm2, _mat(Color(str(w.get("grip", "#6a4a2e"))), 0, K.WOOD), Vector3(0, L * 0.42 - (L * 0.3 if two else 0.0), 0))
-			_ball(g, cm2.top_radius * 0.5, _mat(Color("#4e3420"), 0, K.WOOD), Vector3(out * cm2.top_radius * 0.8, L * 0.7, 0.4))
-			if two:
-				g.set_meta("grip2", Vector3(0, -L * 0.28, 0))
-		"spear":
-			var head2 := str(w.get("head", "leaf"))
-			var len := L * {"spike": 1.5, "cone": 1.4}.get(head2, 1.25 if two else 1.1) as float
-			var butt := -len * 0.42  # 손은 자루 중간쯤
-			var top := len * 0.58
-			_rod(g, butt, top, 1.0 if head2 != "cone" else 1.4, grip)
-			_ball(g, 0.8, dark, Vector3(0, butt, 0))
-			if two:
-				g.set_meta("grip2", Vector3(0, butt * 0.6, 0))
-			match head2:
-				"glaive":
-					_box(g, Vector3(2.6 * wd, 6.0, 1.0), blade, Vector3(out * 0.6, top + 3.0, 0), Vector3(0, 0, out * 10.0))
-					_cone(g, 1.3, 2.4, blade, Vector3(out * 1.0, top + 6.8, 0), Vector3(0, 0, out * 10.0))
-				"halberd":
-					_cone(g, 0.9, 4.0, blade, Vector3(0, top + 2.0, 0))
-					_axe_head(g, 3.6 * wd, 4.0 * wd, top - 0.5, out, blade, dark, rune)
-					_cone(g, 0.6, 2.2, dark, Vector3(-out * 1.4, top - 0.5, 0), Vector3(0, 0, out * 90.0))
-				"cone":
-					_cone(g, 1.9, 7.0, blade, Vector3(0, top + 3.5, 0))
-					var gd := CylinderMesh.new()
-					gd.top_radius = 0.9
-					gd.bottom_radius = 2.4
-					gd.height = 2.4
-					_mesh(g, gd, trim, Vector3(0, 1.6, 0))
-				"spike":
-					_cone(g, 0.9, 4.0, blade, Vector3(0, top + 2.0, 0))
-				"trident":
-					for x: float in [-1.6, 0.0, 1.6]:
-						_cone(g, 0.55, 3.4 if x == 0.0 else 2.8, blade, Vector3(x, top + 2.0, 0))
-					_box(g, Vector3(4.0, 0.9, 0.9), blade, Vector3(0, top + 0.4, 0))
-				_:  # 나뭇잎 날
-					var lw := 2.4 * wd
-					_box(g, Vector3(lw, 5.0, 1.1), blade, Vector3(0, top + 2.5, 0))
-					_cone(g, lw * 0.55, 2.4, blade, Vector3(0, top + 6.2, 0))
-					if rune != "":
-						_box(g, Vector3(0.5, 4.2, 1.25), _mat(Color(rune), 4), Vector3(0, top + 2.5, 0))
-			_box(g, Vector3(1.0, 1.2, 1.0), trim if w.has("trim") else dark, Vector3(0, top + 0.1, 0))
-		"staff":
-			_rod(g, -L * 0.45, L * 1.0, 1.2, _mat(Color(str(w.get("grip", "#6a4a2e"))), 0, K.WOOD))
-			for y2: float in [-L * 0.45, L * 0.98]:
-				_rod(g, y2 - 0.6, y2 + 0.6, 1.55, trim if w.has("trim") else _mat(Color("#7a6a50"), 0, K.METAL))  # 쇠 테
-			if rune != "":
-				_ball(g, 1.2, _mat(Color(rune), 4), Vector3(0, L * 1.05, 0))
-			if two:
-				g.set_meta("grip2", Vector3(0, L * 0.35, 0))
-		"bow":
-			var bm := _mat(Color(str(w.get("grip", c.darkened(0.1).to_html()))), 0, K.WOOD)
-			for i in 7:
-				var u := (float(i) - 3.0) / 3.0
-				_box(g, Vector3(1.3, L * 0.18, 1.3), bm, Vector3(0, u * L * 0.45, (1.0 - u * u) * 3.0), Vector3(-u * 38.0, 0, 0))
-			_box(g, Vector3(1.6, 2.0, 1.6), trim if w.has("trim") else _mat(Color("#3a2618"), 0, K.LEATHER), Vector3(0, 0, 3.0))
-			_box(g, Vector3(1.0, L * 0.92, 1.0), _mat(Color(0.82, 0.78, 0.7), 4), Vector3(0, 0, 0))  # 시위: 1도트 굵기(더 가늘면 점선처럼 끊김)
-		"crossbow":
-			_box(g, Vector3(1.6, L * 0.75, 1.8), _mat(Color(str(w.get("grip", c.to_html()))), 0, K.WOOD), Vector3(0, L * 0.3, 0))
-			_box(g, Vector3(L * 0.75, 1.2, 1.2), trim if w.has("trim") else dark, Vector3(0, L * 0.6, 0))
-			_box(g, Vector3(L * 0.75, 1.0, 1.0), _mat(Color(0.82, 0.78, 0.7), 4), Vector3(0, L * 0.5, -0.6))
-		"gun":
-			_rod(g, 0.0, L * 0.95, 0.8, dark)
-			_box(g, Vector3(1.8, 5.0, 2.2), _mat(Color("#5e4028"), 0, K.WOOD), Vector3(0, 0.0, -0.6))
-		"sling":
-			_rod(g, -L * 0.35, 0.0, 0.5, grip)
-			_ball(g, 1.0, grip, Vector3(0, -L * 0.35, 0))
-		_:
-			_rod(g, 0.0, L * 0.6, 0.9, _mat(c))
-	if two and shape in ["spear", "staff"]:
-		g.set_meta("pole", true)  # 두손 장대 무기: 서 있기·걷기에서 곧추세워 든다
-	if two and not g.has_meta("grip2"):
-		g.set_meta("grip2", Vector3(0, -L * 0.26, 0))
-	var rar := str(w.get("rarity", "common"))
-	if RARITY_GEM.has(rar) and rar != "common" and shape not in ["shield", "bow", "crossbow", "gun", "sling"]:
-		_ball(g, 0.9, _mat(RARITY_GEM[rar], 4), Vector3(0, 0.0, 1.0))  # 마법 무기: 등급 색 보석(손잡이 앞)
-
-
-## 무기 크기(무기 길이 px → 인형 단위) — 몸에 비해 작대기처럼 보이지 않게
-const WEAPON_K := 0.42
-## 마법 무기 등급 보석 색
-const RARITY_GEM := preload("res://scenes/ui/ui_style.gd").RARITY_COL  # 단일 출처(검토 P2-12)
-
-
-func _rod(g: Node3D, y0: float, y1: float, r: float, m: Material) -> void:
-	var cm := CylinderMesh.new()
-	cm.top_radius = r
-	cm.bottom_radius = r
-	cm.height = absf(y1 - y0)
-	cm.radial_segments = 8
-	cm.rings = 1
-	_mesh(g, cm, m, Vector3(0, (y0 + y1) * 0.5, 0))
-
-
-func _cone_rot(dir: Vector3) -> Vector3:
-	if dir == Vector3.UP:
-		return Vector3.ZERO
-	if dir == Vector3.DOWN:
-		return Vector3(180, 0, 0)
-	if dir == Vector3.RIGHT:
-		return Vector3(0, 0, -90)
-	if dir == Vector3.LEFT:
-		return Vector3(0, 0, 90)
-	return Vector3(90 if dir == Vector3.BACK else -90, 0, 0)
-
-
-## 도끼날: 자루에서 바깥쪽으로 넓어지는 쐐기 + 벼린 날 끝(rune이면 날 끝이 빛 색)
-func _axe_head(g: Node3D, bw: float, bh: float, y: float, side: float, blade: Material, dark: Material, rune: String) -> void:
-	_box(g, Vector3(bw, bh * 0.7, 1.5), blade, Vector3(side * bw * 0.5, y, 0))
-	_box(g, Vector3(bw * 0.4, bh, 1.4), blade, Vector3(side * bw * 0.85, y, 0))
-	_box(g, Vector3(0.7, bh * 1.02, 1.55), _mat(Color(rune), 4) if rune != "" else _mat(Color(0.86, 0.86, 0.84), 0, K.METAL), Vector3(side * (bw + 0.1), y, 0))
-	_box(g, Vector3(bw * 0.5, 0.5, 1.6), dark, Vector3(side * bw * 0.3, y - bh * 0.32, 0))
+	Gear.build(self)
 
 
 # ---------- 동작 ----------

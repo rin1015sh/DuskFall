@@ -248,6 +248,16 @@
               "spike",
               "trident"
             ]
+          },
+          "form": {
+            "type": "object",
+            "description": "형태 부품 덮어쓰기(scripts/rules/gear_form.gd PARTS 값 — 날·코등이·머리·어깨·투구 장식 등)",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
           }
         }
       }

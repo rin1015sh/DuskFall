@@ -319,7 +319,7 @@ func test_item_looks_override_type_but_keep_motion() -> void:
 		d.apply_look({"template": "medium", "skin": str(sp["skin"]), "hair": str(sp["hair"]), "extras": [], "tunic": "#2f4a6b",
 			"armor": {}, "weapon": Cutout.item_look(id), "offhand": Cutout.item_look("shield"), "key": id})
 		var s := ""
-		for mi: MeshInstance3D in d.j["weapon_r"].find_children("*", "MeshInstance3D", false, false):
+		for mi: MeshInstance3D in d.j["weapon_r"].find_children("*", "MeshInstance3D", true, false):
 			s += Color((mi.material_override as ShaderMaterial).get_shader_parameter("col")).to_html() + ";"
 		cols.append(s)
 	assert_true(cols[0] != cols[1] and cols[1] != cols[2] and cols[0] != cols[2], "장검·장검 +1·장검 +2는 다른 모습")

@@ -1,0 +1,178 @@
+extends RefCounted
+## 인형 무기(doll_rig._build_gear에서 떼어 냄 2026-12-12): 손 관절에 무기 하나를 붙인다.
+## 부품 틀은 무기 종류의 shape, 모습은 아이템 외형 값(Cutout.item_look — blade·trim·grip·rune·glow·width·guard·curve·head),
+## 형태 부품은 form(scripts/rules/gear_form.gd — 등급·주제로 고른 날 모양·코등이·자루 끝·장식·크기)으로 — 색만이 아니라 실루엣이 바뀐다.
+## 좌표: 무기 관절 g의 +y = 칼끝, x = 칼 면(몸 바깥 out), z = 두께. 실루엣이 보이는 면은 x-y.
+
+const Cutout := preload("res://scripts/rules/cutout.gd")
+const Parts := preload("res://scenes/battle/doll_parts.gd")
+enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD }  # doll_rig.K와 같은 순서
+
+## 쥔 각(손 관절 x 회전 도 — 손의 +y는 팔꿈치 쪽, +z는 손등 앞): 120 = 칼끝이 앞으로 살짝 아래(편하게 든 칼),
+## 180 = 팔을 곧게 이은 방향(휘두를 때 동작 키 weapon_r·weapon_l로), 0~12 = 팔 따라 곧추선 활·지팡이·창.
+const GRIP := {"default": 120.0, "bow": 0.0, "staff": 10.0, "spear": 10.0, "sling": 170.0}
+## 무기 크기(무기 길이 px → 인형 단위) — 몸에 비해 작대기처럼 보이지 않게
+const WEAPON_K := 0.42
+## 자기 축으로 돌려 붙이는 무기(도) — 활·석궁·총·방패는 제 면 그대로
+const YAWED := ["sword", "dagger", "axe", "hammer", "mace", "club", "spear", "staff"]
+const YAW := -45.0
+## 마법 무기 등급 보석 색
+const RARITY_GEM := preload("res://scenes/ui/ui_style.gd").RARITY_COL  # 단일 출처(검토 P2-12)
+
+
+static func build(r: Node3D, w: Dictionary, hand: Node3D, left: bool) -> void:
+	var shape := str(w.get("shape", ""))
+	var form: Dictionary = w.get("form", {})
+	var fs := float(form.get("scale", 1.0))
+	var c := Color(str(w.get("color", "#c8ccd2")))
+	var L := float(w.get("length", 40)) * WEAPON_K * fs
+	var wd := float(w.get("width", 1.0)) * (1.0 + (fs - 1.0) * 0.8)
+	var jw: Node3D = r._joint("weapon_l" if left else "weapon_r", hand, Vector3((1.0 if left else -1.0) * 0.6, -0.8, 0.8))
+	# 근접 무기는 자기 축으로 45° 돌려 붙인다 — 날 면(x-y)이 앞모습·옆모습 모두에서 보이게(형태 부품이 한 방향에서만 보이지 않게)
+	var g := jw
+	if shape in YAWED:
+		g = Node3D.new()
+		g.rotation_degrees = Vector3(0, YAW * (1.0 if left else -1.0), 0)
+		jw.add_child(g)
+	# 두손 쥐기: 두손 무기, 또는 양손 겸용인데 보조 손이 비었을 때(활·석궁·총은 제 동작). 왼손이 쥘 자리 = grip2(무기 좌표)
+	var two: bool = not left and shape not in ["bow", "crossbow", "gun", "sling"] and (bool(w.get("two_handed", false)) or (bool(w.get("versatile", false)) and r.look.get("offhand", {}).is_empty()))
+	if shape != "shield":
+		jw.rotation_degrees = Vector3(float(GRIP.get(shape, GRIP["default"])), 0, 0)
+	jw.set_meta("rest", jw.rotation)
+	jw.set_meta("shape", shape)
+	var out := 1.0 if left else -1.0  # 몸 바깥쪽(x)
+	var steel_c := Color(Cutout.material_color("mat_steel")).darkened(0.12)
+	var glow := str(w.get("glow", ""))
+	var blade_c := Color(glow) if glow != "" else Color(str(w.get("blade", steel_c.to_html())))
+	var rune := str(w.get("rune", ""))
+	var accent := Color(str(form.get("accent", rune if rune != "" else "#d8e0ea")))
+	var m := {
+		"blade": r._mat(blade_c, 0, K.METAL if glow == "" else K.SKIN),
+		"trim": r._mat(Color(str(w.get("trim", "#8a6a3a"))), 0, K.METAL),
+		"dark": r._mat(blade_c.darkened(0.4), 0, K.METAL),
+		"fuller": r._mat(blade_c.darkened(0.25), 0, K.METAL),
+		"glow": r._mat(Color(rune) if rune != "" else accent, 4),
+		"accent": r._mat(accent, 4),
+		"bone": r._mat(Color("#d8ccb0"), 0, K.SKIN),
+		"hole": r._mat(Color("#1a1418"), 0, K.SKIN),
+	}
+	var grip_c := Color(str(w.get("grip", "#5e4028" if shape in ["axe", "hammer", "spear", "staff", "mace"] else "#3a2618")))
+	m["grip"] = r._mat(grip_c, 0, K.WOOD if shape in ["axe", "hammer", "spear", "staff", "club"] else K.LEATHER)
+	var has_trim := w.has("trim")
+	match shape:
+		"shield":
+			Parts.shield(r, g, c, has_trim, m, form, w)
+		"sword", "dagger":
+			var bw := 3.0 * wd
+			var bl := L * (0.75 if shape == "dagger" else 1.0)
+			var hilt := (5.6 if two else 3.0) * (1.0 + (fs - 1.0) * 0.5)
+			_rod(r, g, -hilt + 1.2, 1.2, 1.0, m["grip"])  # 손잡이
+			Parts.pommel(r, g, str(form.get("pommel", "ball")), Vector3(0, -hilt + 1.0, 0), m)
+			if two:
+				jw.set_meta("grip2", Vector3(0, -hilt + 2.2, 0))
+			Parts.guard(r, g, str(form.get("guard", w.get("guard", "cross"))), bw, out, m)
+			Parts.blade(r, g, str(form.get("blade", "straight")), bl, bw, float(w.get("curve", 0.0)), out, rune != "", m)
+			for ad: String in ["adorn", "adorn2"]:
+				if form.has(ad):
+					Parts.adorn(r, g, str(form[ad]), 3.0, 1.9 + bl, bw, out, m)
+		"axe", "hammer", "mace":
+			var butt := -(L * 0.32 if two else L * 0.12)
+			_rod(r, g, butt, L * 0.95, 1.2 * clampf(wd, 0.8, 1.3), m["grip"])  # 자루
+			Parts.pommel(r, g, str(form.get("pommel", "ball")), Vector3(0, butt, 0), m)
+			var head := str(form.get("head", w.get("head", "single" if shape == "axe" else ("hammer" if shape == "hammer" else "flanged"))))
+			var y := L * 0.88
+			Parts.blunt_head(r, g, head, L, wd, y, out, has_trim, rune, m)
+			if form.has("spike"):
+				r._cone(g, 1.0 * wd, 4.0 * wd, m["blade"], Vector3(0, y + 4.0 * wd, 0))  # 머리 위 가시
+			for ad: String in ["adorn", "adorn2"]:
+				if form.has(ad):
+					Parts.adorn(r, g, str(form[ad]), L * 0.35, L * 0.8, 3.0 * wd, out, m)
+			if two:
+				jw.set_meta("grip2", Vector3(0, -L * 0.26, 0))
+		"club":
+			var top_r := (1.9 + L * 0.04) * wd
+			var cm2 := CylinderMesh.new()  # 곤봉: 끝으로 갈수록 굵은 나무 + 옹이
+			cm2.top_radius = top_r
+			cm2.bottom_radius = 0.8
+			cm2.height = L * 1.05
+			cm2.radial_segments = 8
+			r._mesh(g, cm2, r._mat(Color(str(w.get("grip", "#6a4a2e"))), 0, K.WOOD), Vector3(0, L * 0.42 - (L * 0.3 if two else 0.0), 0))
+			r._ball(g, top_r * 0.5, r._mat(Color("#4e3420"), 0, K.WOOD), Vector3(out * top_r * 0.8, L * 0.7, 0.4))
+			Parts.club_head(r, g, str(form.get("head", "")), L, top_r, out, m)
+			for ad: String in ["adorn", "adorn2"]:
+				if form.has(ad):
+					Parts.adorn(r, g, str(form[ad]), L * 0.3, L * 0.85, top_r * 1.5, out, m)
+			if two:
+				jw.set_meta("grip2", Vector3(0, -L * 0.28, 0))
+		"spear":
+			var head2 := str(w.get("head", "leaf"))
+			var len := L * ({"spike": 1.5, "cone": 1.4}.get(head2, 1.25 if two else 1.1) as float)
+			var butt2 := -len * 0.42  # 손은 자루 중간쯤
+			var top := len * 0.58
+			_rod(r, g, butt2, top, 1.0 if head2 != "cone" else 1.4, m["grip"])
+			Parts.pommel(r, g, str(form.get("pommel", "ball")), Vector3(0, butt2, 0), m)
+			if two:
+				jw.set_meta("grip2", Vector3(0, butt2 * 0.6, 0))
+			Parts.pole_head(r, g, str(form.get("head", head2)), top, wd, out, rune, m)
+			r._box(g, Vector3(1.0, 1.2, 1.0), m["trim"] if has_trim else m["dark"], Vector3(0, top + 0.1, 0))
+			if form.has("lugs"):
+				Parts.lugs(r, g, top - 0.6, wd, m)
+			for ad: String in ["adorn", "adorn2"]:
+				if form.has(ad):
+					Parts.adorn(r, g, str(form[ad]), top - 4.0, top + 6.0, 2.6 * wd, out, m)
+		"staff":
+			_rod(r, g, -L * 0.45, L * 1.0, 1.2, r._mat(Color(str(w.get("grip", "#6a4a2e"))), 0, K.WOOD))
+			for y2: float in [-L * 0.45, L * 0.98]:
+				_rod(r, g, y2 - 0.6, y2 + 0.6, 1.55, m["trim"] if has_trim else r._mat(Color("#7a6a50"), 0, K.METAL))  # 쇠 테
+			if form.has("top"):
+				Parts.staff_top(r, g, str(form["top"]), L * 1.0, out, m)
+			elif rune != "":
+				r._ball(g, 1.2, m["glow"], Vector3(0, L * 1.05, 0))
+			if form.has("lugs"):
+				Parts.lugs(r, g, L * 0.85, 1.0, m)
+			if form.get("pommel", "") != "":
+				Parts.pommel(r, g, str(form["pommel"]), Vector3(0, -L * 0.45, 0), m)
+			for ad: String in ["adorn", "adorn2"]:
+				if form.has(ad):
+					Parts.adorn(r, g, str(form[ad]), L * 0.55, L * 1.05, 3.4, out, m)
+			if two:
+				jw.set_meta("grip2", Vector3(0, L * 0.35, 0))
+		"bow":
+			var bm: Material = r._mat(Color(str(w.get("grip", c.darkened(0.1).to_html()))), 0, K.WOOD)
+			for i in 7:
+				var u := (float(i) - 3.0) / 3.0
+				r._box(g, Vector3(1.3, L * 0.18, 1.3), bm, Vector3(0, u * L * 0.45, (1.0 - u * u) * 3.0), Vector3(-u * 38.0, 0, 0))
+			r._box(g, Vector3(1.6, 2.0, 1.6), m["trim"] if has_trim else r._mat(Color("#3a2618"), 0, K.LEATHER), Vector3(0, 0, 3.0))
+			r._box(g, Vector3(1.0, L * 0.92, 1.0), r._mat(Color(0.82, 0.78, 0.7), 4), Vector3(0, 0, 0))  # 시위: 1도트 굵기(더 가늘면 점선처럼 끊김)
+			Parts.bow_extras(r, g, form, L, m, bm)
+		"crossbow":
+			r._box(g, Vector3(1.6, L * 0.75, 1.8), r._mat(Color(str(w.get("grip", c.to_html()))), 0, K.WOOD), Vector3(0, L * 0.3, 0))
+			r._box(g, Vector3(L * 0.75, 1.2, 1.2), m["trim"] if has_trim else m["dark"], Vector3(0, L * 0.6, 0))
+			r._box(g, Vector3(L * 0.75, 1.0, 1.0), r._mat(Color(0.82, 0.78, 0.7), 4), Vector3(0, L * 0.5, -0.6))
+			Parts.crossbow_extras(r, g, form, L, m)
+		"gun":
+			_rod(r, g, 0.0, L * 0.95, 0.8, m["dark"])
+			r._box(g, Vector3(1.8, 5.0, 2.2), r._mat(Color("#5e4028"), 0, K.WOOD), Vector3(0, 0.0, -0.6))
+			Parts.crossbow_extras(r, g, form, L, m)
+		"sling":
+			_rod(r, g, -L * 0.35, 0.0, 0.5, m["grip"])
+			r._ball(g, 1.0, m["grip"], Vector3(0, -L * 0.35, 0))
+		_:
+			_rod(r, g, 0.0, L * 0.6, 0.9, r._mat(c))
+	if two and shape in ["spear", "staff"]:
+		jw.set_meta("pole", true)  # 두손 장대 무기: 서 있기·걷기에서 곧추세워 든다
+	if two and not jw.has_meta("grip2"):
+		jw.set_meta("grip2", Vector3(0, -L * 0.26, 0))
+	var rar := str(w.get("rarity", "common"))
+	if RARITY_GEM.has(rar) and rar != "common" and shape not in ["shield", "bow", "crossbow", "gun", "sling"]:
+		r._ball(g, 0.9, r._mat(RARITY_GEM[rar], 4), Vector3(0, 0.0, 1.0))  # 마법 무기: 등급 색 보석(손잡이 앞)
+
+
+static func _rod(r: Node3D, g: Node3D, y0: float, y1: float, rad: float, mt: Material) -> void:
+	var cm := CylinderMesh.new()
+	cm.top_radius = rad
+	cm.bottom_radius = rad
+	cm.height = absf(y1 - y0)
+	cm.radial_segments = 8
+	cm.rings = 1
+	r._mesh(g, cm, mt, Vector3(0, (y0 + y1) * 0.5, 0))

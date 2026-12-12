@@ -843,6 +843,153 @@
     {
       "id": "look_studded_leather_armor_plus_2",
       "color": "#3a2a2a"
+    },
+    {
+      "id": "look_titanfeller_greatsword",
+      "form": {
+        "blade": "cleaver",
+        "guard": "horns",
+        "pommel": "spike",
+        "adorn": "spines",
+        "adorn2": "fins"
+      }
+    },
+    {
+      "id": "look_starsilver_greatsword",
+      "form": {
+        "blade": "crystal",
+        "guard": "wings",
+        "pommel": "gem",
+        "adorn": "orbs",
+        "adorn2": "halo"
+      }
+    },
+    {
+      "id": "look_crimson_fang_shortsword",
+      "form": {
+        "blade": "hooked",
+        "guard": "bat",
+        "pommel": "claw",
+        "adorn": "spines",
+        "adorn2": "chain"
+      }
+    },
+    {
+      "id": "look_crimson_fang_dagger",
+      "form": {
+        "blade": "serrated",
+        "guard": "bat",
+        "pommel": "claw",
+        "adorn": "spines",
+        "adorn2": "orbs"
+      }
+    },
+    {
+      "id": "look_gallant_rapier",
+      "form": {
+        "guard": "ring",
+        "pommel": "gem",
+        "adorn": "halo",
+        "adorn2": "orbs"
+      }
+    },
+    {
+      "id": "look_stormcaller_trident",
+      "form": {
+        "lugs": "wings",
+        "adorn": "orbs",
+        "adorn2": "shards",
+        "pommel": "spike"
+      }
+    },
+    {
+      "id": "look_dawnstar_longbow",
+      "form": {
+        "tips": "wing",
+        "riser": "gem",
+        "adorn": "halo",
+        "tips2": "spikes"
+      }
+    },
+    {
+      "id": "look_devout_censer_mace",
+      "form": {
+        "head": "crown",
+        "adorn": "chain",
+        "adorn2": "orbs",
+        "pommel": "gem",
+        "spike": "spike"
+      }
+    },
+    {
+      "id": "look_dawnblood_mace",
+      "form": {
+        "head": "star",
+        "adorn": "halo",
+        "pommel": "spike",
+        "spike": "spike"
+      }
+    },
+    {
+      "id": "look_prismatic_archstaff",
+      "form": {
+        "top": "orb_cage",
+        "adorn": "shards",
+        "adorn2": "orbs",
+        "lugs": "wings",
+        "pommel": "gem"
+      }
+    },
+    {
+      "id": "look_moonlit_night_spear",
+      "form": {
+        "head": "crescent",
+        "lugs": "wings",
+        "adorn": "orbs",
+        "pommel": "spike"
+      }
+    },
+    {
+      "id": "look_eventide_shadow_spear",
+      "form": {
+        "head": "flame",
+        "adorn": "fins",
+        "adorn2": "chain",
+        "pommel": "claw"
+      }
+    },
+    {
+      "id": "look_hellforged_plate",
+      "form": {
+        "pauldron": "spiked",
+        "back": "spines",
+        "collar": "high",
+        "chest": "ridge",
+        "tasset": "plates"
+      }
+    },
+    {
+      "id": "look_helm_of_the_old_hero",
+      "form": {
+        "crest": "wings",
+        "visor": "visor",
+        "crest2": "plume"
+      }
+    },
+    {
+      "id": "look_walking_bastion",
+      "form": {
+        "form": "tower",
+        "emblem": "horns",
+        "rim": "spikes"
+      }
+    },
+    {
+      "id": "look_gloves_of_the_spirit_fist",
+      "form": {
+        "cuff": "flared",
+        "knuckle": "spikes"
+      }
     }
   ]
 }

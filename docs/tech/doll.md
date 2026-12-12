@@ -11,7 +11,7 @@
   간이 3D 인형(2026-11-28, 도트 캐릭터 기본 — `--doll=0`이면 옛 컷아웃): scenes/battle/doll_rig.gd — 단순 도형(머리 공·납작 원기둥 몸통·캡슐 팔다리·손발) + 관절(hips·chest·neck·head·shoulder/elbow/hand·hip/knee/foot _r·_l)을
   캐릭터 전용 창(SubViewport, 자기 세계)에서 위에서 내려다보는 직교 카메라(PITCH 40°)로 창 1화소 = 그림 1도트로 찍어 세운 판에 입힘 — 정수리·어깨 윗면이 보이는 입체, 4방향은 인형을 돌려(반전 없음, 8방향도 그림 추가 없이).
   음영 doll.gdshader(왼쪽 위·살짝 앞 빛 — 맵 키트 그림처럼 단 경계를 부위 자기 좌표의 뭉친 얼룩으로 흔든 붓 자국 덩어리, 채도·밝기를 눌러 맵 색에 맞춤, 재질 kind별 색 계단:
-  피부 부드럽게·천 대비 낮게·가죽 결·쇠 대비 크게(어두운 반사 띠·작은 빛점·흠집)·머리카락/나무 결 줄 — 아이템 material로 고름), 겹친 부위 안쪽 선 doll_line.gdshader(깊이 차 sel-out, 바깥 윤곽은 화면 외곽선), 팔·몸 사이 1도트 틈 메우기 doll_fill.gdshader, 인형 창 104×104(동작 중 무기가 잘리지 않게 — 점검 tools/doll_check.py). 치수는 체형 틀 doll(body_templates.json, 단위 = 보통 크기 화면 도트, 약 4.5등신, 팔은 넓적다리 중간까지). 몸은 피부·종족 부위, 그 위에 착용 아이템만 관절에 붙인다(_build_gear — 안 입은 곳은 맨몸):
+  피부 부드럽게·천 대비 낮게·가죽 결·쇠 대비 크게(어두운 반사 띠·작은 빛점·흠집)·머리카락/나무 결 줄 — 아이템 material로 고름), 겹친 부위 안쪽 선 doll_line.gdshader(깊이 차 sel-out, 바깥 윤곽은 화면 외곽선), 팔·몸 사이 1도트 틈 메우기 doll_fill.gdshader, 인형 창 128×130·발 40(전설 크기 무기가 동작 중 잘리지 않게 — 점검 tools/doll_check.py). 치수는 체형 틀 doll(body_templates.json, 단위 = 보통 크기 화면 도트, 약 4.5등신, 팔은 넓적다리 중간까지). 몸은 피부·종족 부위, 그 위에 착용 아이템만 관절에 붙인다(_build_gear — 안 입은 곳은 맨몸):
   갑옷이 없으면 기본 옷(클래스 색 윗옷 — 몸통·반소매·짧은 자락 + 바지, 장화가 없으면 가죽 신). 갑옷 = cutout_looks 아이템 cover 부위(torso·upper_arm·forearm·thigh·shin·pauldron·skirt) 껍데기 + pattern 무늬(chain·scale·studs·quilt·bands, 부위 자기 좌표라 움직여도 붙어 있음) + 허리띠, 갑옷을 입으면 다리는 바지;
   머리 head_look(helmet = 이마까지 반구 + 테 — 머리카락 숨김, headband = 이마 고리), 망토 cloak_look(어깨 깃 + 등 뒤로 퍼짐), 손 hands_look(gloves·gauntlets — 팔뚝 끝까지 쇠·bracers 팔뚝 띠), 발 feet_look(boots — 정강이 아래 + 발),
   아이템 color가 있으면 재질 색 대신(엘프 망토 초록 등). 무기는 오른손(활은 왼손 — 활 동작이 왼팔로 겨눔)에 쥔 각 GRIP(칼끝이 앞으로 살짝 아래 120°, 활·지팡이·창은 팔 따라 곧추섬)으로 쥐고, 휘두를 땐 동작 키 weapon_r·weapon_l이 손목을 꺾어 칼이 팔을 곧게 잇는다(칼·도끼(날은 몸 바깥)·둔기·창·지팡이·활·석궁·총·투석구), 보조 손·방패는 왼손(팔뚝 바깥 둥근 방패).
@@ -35,4 +35,10 @@
   (scripts/rules/appearance.gd) → 인형 doll_rig._build_hair·_build_beard(3D 부품), 초상 pixel_portrait._hair_parts(같은 부품 2D). 확인 tools/appearance_sheet.gd·doll_sheet `--hairs=`. tests/test_appearance.gd.
 - 체형 틀: 보통(인간·엘프·드로우·하프엘프·하프오크·티플링·아스트란), 작은(하플링·노움), 드워프는 작은 체형 변형. 드래곤본은 보통 체형 임시(전용 틀은 나중), 골리앗은 없다.
 - 장비는 `sprite_parts`로 부위를 바꿔 끼우고, 재질·등급은 색 바꾸기 셰이더로 표현한다.
+- 장비 형태(2026-12-12): 장비 코드는 doll_rig에서 떼어 냄 — 갑옷·머리·망토·손·발 scenes/battle/doll_gear.gd, 무기 doll_weapon.gd, 부품 그리기 doll_parts.gd.
+  Cutout.item_look이 형태 사전 form을 붙인다(scripts/rules/gear_form.gd — 등급 rank·주제 theme·크기 scale·빛 색 accent + 무리별 부품: 칼 guard·blade·pommel·adorn(2),
+  도끼·둔기 head·spike, 창 head·lugs, 지팡이 top, 활 tips·riser, 석궁 prongs, 방패 form·emblem·rim, 갑옷 pauldron·back·collar·chest·tasset, 머리 crest(2)·visor,
+  손 cuff·knuckle, 발 knee·heel, 망토 cut·mantle·clasp). 부품 수·크기는 등급으로(GearForm.POINTS·SCALE), 값은 이름 주제(THEME_WORDS)·이름 낱말(NAME_HINTS — 뿔 투구 = 뿔)·id 해시로 고르고,
+  item_looks의 look_<id> "form"이 덮어쓴다(전설 16개). 바탕 모양이 없는 머리·손·발·망토 마법 장비는 이름 낱말로 바탕(GearForm.synth_base — 투구·통투구·두건·모자·관·가면, 건틀릿·감싼 천·팔찌, 장화·신·각반).
+  근접 무기는 무기 관절 아래 축으로 -45°(YAW) 돌린 마디에, 방패는 -75°(SHIELD_YAW) — 날 면·방패 면이 앞·옆모습 모두에서 보이게. 시트 `doll_sheet --gear='w=<무기>,a=<갑옷>,h=,c=,g=,f=,o=|...'`(줄마다 한 벌). 테스트 tests/test_gear_form.gd.
 

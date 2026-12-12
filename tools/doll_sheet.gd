@@ -4,6 +4,7 @@ extends Node
 ##   자세 실험: --ov='{"idle_2h": {"shoulder_r": [-15, 0, 10]}}' (그 동작의 관절 키를 한 자세로)
 ##   외형: --hair=hair_ponytail --body=body_f --beard=beard_full --hair_color=#d8c27a --eye_color=#3a72c0 --eye=eye_sharp (appearance.json — 줄마다 다른 머리: --hairs=a,b,c, 눈: --eyes=a,b,c, 수염: --beards=a,b,c)
 ##   몬스터 인형(art.doll): --monsters=goblin_warrior,skeleton,... (줄마다 하나, idle — --set=ranged면 원거리 무기)
+##   줄마다 장비 한 벌: --gear='w=longsword,a=plate_armor|w=...'(w 무기·o 보조·a 갑옷·h 머리·c 망토·g 손·f 발)
 ##   착용: --armor=<아이템 id> --head= --cloak= --hands= --feet= --weapon= --off= (--helmet=1 --boots=1 = 모양 없는 투구·장화)
 
 const Doll := preload("res://scenes/battle/doll_rig.gd")
@@ -56,6 +57,16 @@ func _run() -> void:
 			Appearance.apply_to_look(l2, Appearance.normalized(a2, _arg("species", "human")))
 			l2["key"] = JSON.stringify(l2)
 			looks.append(l2)
+	if _arg("gear", "") != "":
+		# 줄마다 장비 한 벌(형태 비교): --gear='w=longsword,a=plate_armor|w=titanfeller_greatsword,h=helm_of_the_old_hero'
+		# 열쇠 w 무기·o 보조·a 갑옷·h 머리·c 망토·g 손·f 발
+		var keymap := {"w": "weapon", "o": "offhand", "a": "armor", "h": "head_look", "c": "cloak_look", "g": "hands_look", "f": "feet_look"}
+		for row: String in _arg("gear", "").split("|", false):
+			var l3 := lk.duplicate(true)
+			for kv: String in row.split(",", false):
+				l3[keymap[kv.get_slice("=", 0)]] = Cutout.item_look(kv.get_slice("=", 1))
+			l3["key"] = JSON.stringify(l3)
+			looks.append(l3)
 	if _arg("monsters", "") != "":
 		# 줄마다 몬스터 인형 모습(데이터 art.doll — Cutout.monster_look, 크기 배율 없이 체형 틀 그대로): --monsters=goblin_warrior,skeleton
 		for mid: String in _arg("monsters", "").split(",", false):
