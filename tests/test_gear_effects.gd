@@ -24,6 +24,8 @@ const TEST_ITEMS := {
 		"equip": {"on_weapon_hit": [{"type": "damage", "dice": "1d4", "damage_type": "cold", "only": "ranged"}]}},
 	"test_gear_fist": {"id": "test_gear_fist", "name": {"ko": "시험 손싸개", "en": "Test Wraps"}, "category": "magic", "slot": "hands",
 		"equip": {"on_weapon_hit": [{"type": "damage", "dice": "1d4", "damage_type": "radiant", "only": "unarmed"}]}},
+	"test_gear_fist_once": {"id": "test_gear_fist_once", "name": {"ko": "시험 손싸개 2", "en": "Test Wraps 2"}, "category": "magic", "slot": "hands",
+		"equip": {"on_weapon_hit": [{"type": "damage", "dice": "1d4", "damage_type": "radiant", "only": "unarmed"}], "once_per_turn": true}},
 }
 
 
@@ -86,6 +88,18 @@ func test_weapon_on_hit_once_per_turn() -> void:
 	var r2 := Combat.attack(w, f, g)
 	assert_true(r2.get("hit", false))
 	assert_false(g.has_condition("burning"), "턴당 1회")
+
+
+func test_once_per_turn_not_spent_on_unmatched_attack() -> void:
+	const ItemRiders := preload("res://scripts/rules/item_riders.gd")
+	var f := _pc()
+	f.equipment = {"hands": "test_gear_fist_once"}
+	var g := make_creature({"team": "enemy"})
+	var melee := ItemRiders.extra(f, g, {"weapon": true, "kind": "melee", "weapon_id": "longsword"})
+	assert_eq(melee.size(), 0, "무기 근접에는 맨손 전용 효과가 없다")
+	var fist := ItemRiders.extra(f, g, {"weapon": true, "kind": "melee", "weapon_id": "unarmed"})
+	assert_eq(fist.size(), 1, "앞선 무기 명중이 턴당 1회를 쓰지 않아 맨손에 나간다")
+	assert_eq(ItemRiders.extra(f, g, {"weapon": true, "kind": "melee", "weapon_id": "unarmed"}).size(), 0, "그다음은 턴당 1회")
 
 
 func test_amulet_skill_save_spell_attack_crit_immunity() -> void:

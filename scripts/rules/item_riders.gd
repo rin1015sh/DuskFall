@@ -24,13 +24,15 @@ static func extra(attacker: Node, target: Node, atk: Dictionary) -> Array:
 		if eq.has("on_weapon_hit"):
 			lists.append(["%s:on_weapon_hit" % id, eq["on_weapon_hit"]])
 		for pair: Array in lists:
+			var fits: Array = pair[1].filter(func(e: Dictionary) -> bool: return _only_ok(str(e.get("only", "")), atk))
+			if fits.is_empty():
+				continue  # 이 공격에 맞는 효과가 없으면 턴당 1회도 쓰지 않는다(감사 P3)
 			if eq.get("once_per_turn", false):
 				if pair[0] in used:
 					continue
 				used.append(pair[0])
-			for e: Dictionary in pair[1]:
-				if _only_ok(str(e.get("only", "")), atk):
-					_one(attacker, target, e, out)
+			for e: Dictionary in fits:
+				_one(attacker, target, e, out)
 	attacker.turn["item_rider_used"] = used
 	return out
 
