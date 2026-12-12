@@ -11,6 +11,7 @@
   character_builder 1,177 → 889(builder_spells.gd — 주문 배정·검증). grid_world(1,174)는 인스턴스·길찾기 성능 코드라 그대로.
 - 주문 피해 미리보기(ROADMAP 0-z): Spellcasting.preview 대상마다 damage(공격 주문 = 명중 피해, 내성 주문 = 실패 피해, 저항 반영) → 대상 판 막대·☠. 시험 test_spell_preview_damage_range.
 - 레벨 업 창: 이미 가진 고르는 기능이 레벨표(count_by_level)로 늘면(배틀 마스터 기법 3 → 5 → 7 등) 늘어난 수만 묻고, 앞서 고른 것은 두고 선택지에서 뺀다(전엔 자동). 시험 test_count_by_level_asks_added_picks.
+- 나누기 전후 sim_battle(조우 전부 20회) 결과 같음(스택 줄 번호만 다름).
 - 확인: 테스트 953 통과. 화면 캡처는 시험 장면 파티에 시전자가 없어 못 찍음(대상 판은 무기와 같은 damage 값을 읽는다).
 
 ### B22 고침 · actions.gd(1,307 → 890)·combat.gd(1,241 → 987) 나누기 — 파일 크기 기준표 비움
