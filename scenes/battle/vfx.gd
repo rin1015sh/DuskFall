@@ -395,6 +395,8 @@ const TEXT_LINE := 25.0  # 쌓는 글자 줄 간격(그림 px — 화면은 × �
 
 
 func _text_fx(t: Variant, text: String, delay: float, life: float, col: Color, big := false, strike := false) -> void:
+	if scene.views.has(t) and not scene.views[t].visible:
+		return  # 안 보이는 생물(안개 속 적 등) 위에는 글자를 띄우지 않는다 — 자리가 드러남
 	var n := 0
 	for f: Dictionary in _fx:
 		if f["type"] == "text" and f.get("who") == t and float(f["t"]) < float(f["life"]) * 0.6:

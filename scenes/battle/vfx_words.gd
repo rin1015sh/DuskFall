@@ -16,8 +16,8 @@ const WORDS := {
 	"miss": {"ko": "빗나감", "en": "Miss"},
 	"fumble": {"ko": "대실패", "en": "Critical Miss"},
 	"crit": {"ko": "치명타!", "en": "Critical Hit!"},
-	"save_ok": {"ko": "%s 내성 성공", "en": "%s Save: Success"},
-	"save_fail": {"ko": "%s 내성 실패", "en": "%s Save: Failed"},
+	"save_ok": {"ko": "내성 굴림 성공", "en": "Save Succeeded"},
+	"save_fail": {"ko": "내성 굴림 실패", "en": "Save Failed"},
 }
 
 
@@ -38,7 +38,7 @@ static func attack_word(res: Dictionary) -> Array:
 static func save_word(res: Dictionary) -> String:
 	if str(res.get("phase", "")) != "after":
 		return ""
-	return word("save_ok" if res.get("success", false) else "save_fail") % UiText.ability_name(str(res.get("ability", "")))
+	return word("save_ok" if res.get("success", false) else "save_fail")
 
 
 ## 취소선 진행(0 ~ 1): 글자가 뜬 뒤 STRIKE_AT부터 STRIKE_DUR 동안 왼쪽에서 오른쪽으로(ease-out)

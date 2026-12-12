@@ -15,10 +15,10 @@ func test_attack_words() -> void:
 
 func test_save_words() -> void:
 	assert_eq(Words.save_word({"phase": "before", "ability": "dex"}), "", "굴리기 전 신호는 무시")
-	var ok := Words.save_word({"phase": "after", "ability": "dex", "success": true})
-	var bad := Words.save_word({"phase": "after", "ability": "wis", "success": false})
-	assert_true(ok.contains(UiText.ability_name("dex")) and ok != bad, ok)
-	assert_true(bad.contains(UiText.ability_name("wis")), bad)
+	assert_eq(Words.save_word({"phase": "after", "ability": "dex", "success": true}), Words.word("save_ok"))
+	assert_eq(Words.save_word({"phase": "after", "ability": "wis", "success": false}), Words.word("save_fail"))
+	assert_eq(Words.WORDS["save_ok"]["ko"], "내성 굴림 성공", "능력치 없이(사용자 결정)")
+	assert_eq(Words.WORDS["save_fail"]["ko"], "내성 굴림 실패")
 	for k: String in Words.WORDS:
 		assert_true(Words.WORDS[k].has("ko") and Words.WORDS[k].has("en"), k + ": 두 언어")
 
@@ -36,7 +36,7 @@ func test_strike_animates_left_to_right() -> void:
 ## vfx가 신호를 받아 흰 글자를 만든다(상태 걸림·풀림 취소선·내성·빗나감)
 func test_vfx_white_words() -> void:
 	var gs := GDScript.new()
-	gs.source_code = "extends Node\nvar views := {}\nvar world := {}\n"
+	gs.source_code = "extends Node\nvar views := {}\nvar world := {}\nvar camera: Camera3D = null\nvar pixel = null\n"
 	gs.reload()
 	var sc: Node = own(gs.new())
 	var v: Node2D = own(Vfx.new())
@@ -63,3 +63,34 @@ func test_vfx_white_words() -> void:
 	for f: Dictionary in texts:
 		assert_eq(f["col"], Words.WHITE, "흰 글자")
 	tree.root.remove_child(view)
+
+
+## 적에게도 같은 흰 글자(빗나감·내성·상태), 안 보이는 적에는 띄우지 않는다
+func test_vfx_words_on_enemies() -> void:
+	var gs := GDScript.new()
+	gs.source_code = "extends Node\nvar views := {}\nvar world := {}\nvar camera: Camera3D = null\nvar pixel = null\n"
+	gs.reload()
+	var sc: Node = own(gs.new())
+	var v: Node2D = own(Vfx.new())
+	v.scene = sc
+	v._born_ms = -100000
+	var pc := make_creature({"team": "party", "hp_max": 20})
+	var foe := make_creature({"team": "enemy", "hp_max": 20})
+	var hidden := make_creature({"team": "enemy", "hp_max": 20})
+	for c: Node in [pc, foe, hidden]:
+		var view: Node3D = own(Node3D.new())
+		tree.root.add_child(view)
+		sc.views[c] = view
+	sc.views[hidden].visible = false
+	v._on_attack({"attacker": pc, "target": foe, "hit": false, "natural": 4, "attack": {"kind": "ranged", "weapon": true}})
+	v._on_save({"phase": "after", "creature": foe, "ability": "con", "success": true})
+	foe.apply_condition("winded", 2, pc)
+	v._on_cond_on(foe, "winded")
+	v._on_save({"phase": "after", "creature": hidden, "ability": "con", "success": false})
+	var on_foe: Array = v._fx.filter(func(f: Dictionary) -> bool: return f["type"] == "text" and f["who"] == foe)
+	assert_eq(on_foe.map(func(f: Dictionary) -> String: return f["text"]),
+		[Words.word("miss"), Words.word("save_ok"), UiText.name_of(RulesDB.get_entry("condition", "winded")["name"])])
+	assert_true(on_foe.all(func(f: Dictionary) -> bool: return f["col"] == Words.WHITE), "적도 흰 글자")
+	assert_true(v._fx.filter(func(f: Dictionary) -> bool: return f.get("who") == hidden).is_empty(), "안 보이는 적은 글자 없음")
+	for c: Node in [pc, foe, hidden]:
+		tree.root.remove_child(sc.views[c])
