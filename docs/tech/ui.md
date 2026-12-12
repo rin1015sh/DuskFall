@@ -43,4 +43,6 @@
   못 가는 때(전투 중·적이 알아챔/6칸 안에서 봄·쓰러진 동료)는 목록 위에 까닭 글, 버튼은 꺼짐.
 - 미니맵도 가 본 칸만 그리고, 파티 칸이 바뀌면 MapReveal.update를 부른다(전투 중 기록 — 탐험 중은 exploration도 부름).
 - 길잡이 지점을 찾으면 화면 알림(EventBus.on_waypoint_found).
+- 아이템 아이콘(2026-12-12): `ui_style.item_icon` → `pixel_icon` = 32×32 도트 아틀라스(assets/icons/items.png + items.json — tools/icon_bake.tscn이 굽는다) 칸의 AtlasTexture.
+  아틀라스에 없는 장비 아닌 아이템은 실행 중 icon_paint로 그리고(새 아이템), 시체(icon_path)·그래도 없는 것은 옛 그림(assets/items, icon_focus 잘라내기). 프로젝트 기본 필터가 nearest라 칸 크기로 늘려도 도트가 선다.
 

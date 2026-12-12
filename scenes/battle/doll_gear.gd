@@ -427,8 +427,15 @@ static func _hands(r: Node3D, dm: Dictionary) -> void:
 				r._shell("elbow_" + sd, ar * 0.88 + 0.35, arm * 0.22, r._mat(gcol.lightened(0.15), 0, K.CLOTH), arm * 0.22)
 				r._ball(j["hand_" + sd], ar * 1.1, r._mat(gcol.lightened(0.15), 0, K.CLOTH), Vector3(0, -0.6, 0.2))
 			_:
-				r._ball(j["hand_" + sd], ar * (1.3 if hs == "gauntlets" else 1.15), r._mat(gcol, 0, gk), Vector3(0, -0.6, 0.2))
+				# 장갑(2026-12-12 — 공 대신 손 모양): 손바닥 + 앞으로 굽은 손가락 + 엄지(몸 안쪽), 건틀릿은 손등 판·손가락 마디 판
+				var hm: Material = r._mat(gcol, 0, gk)
+				var hn: Node3D = j["hand_" + sd]
+				var gk2 := 1.15 if hs == "gauntlets" else 1.0
+				r._box(hn, Vector3(ar * 2.2, ar * 1.7, ar * 1.5) * gk2, hm, Vector3(0, -0.6, 0.2))
+				r._box(hn, Vector3(ar * 2.0, ar * 1.1, ar * 1.3) * gk2, r._mat(gcol.darkened(0.15), 0, gk), Vector3(0, -0.6 - ar * 1.3 * gk2, 0.55), Vector3(-22, 0, 0))
+				r._box(hn, Vector3(ar * 0.7, ar * 1.1, ar * 0.7) * gk2, hm, Vector3(-s * ar * 1.2 * gk2, -0.5, 0.7), Vector3(0, 0, -s * 20.0))
 				if hs == "gauntlets":
+					r._box(hn, Vector3(ar * 2.3, ar * 1.2, 0.5) * gk2, r._mat(gcol.lightened(0.12), 0, gk), Vector3(0, -0.4, -ar * 0.85), Vector3(8, 0, 0))  # 손등 판
 					r._shell("elbow_" + sd, ar * 0.88 + 0.8, arm * 0.16, r._mat(gcol.darkened(0.08), 0, gk), arm * 0.28)
 		var hand: Node3D = j["hand_" + sd]
 		if form.has("cuff"):  # 손목에서 나팔처럼 벌어진 깃
@@ -465,10 +472,11 @@ static func _feet(r: Node3D, dm: Dictionary) -> void:
 	for sd: String in ["r", "l"]:
 		var s: float = SIDES[sd]
 		var foot: Node3D = j["foot_" + sd]
-		if fsh != "shoes":
-			r._shell("knee_" + sd, lr * 0.85 + 0.8, shin * (0.8 if fsh == "greaves" else 0.45), r._mat(bcol, 0, bk), shin * (0.12 if fsh == "greaves" else 0.5))
+		if fsh != "shoes":  # 무릎 덮개가 있으면 무릎까지 올라오는 긴 장화(덮개가 떠 보이지 않게)
+			var tall: bool = fsh == "greaves" or form.has("knee")
+			r._shell("knee_" + sd, lr * 0.85 + 0.8, shin * (0.8 if tall else 0.45), r._mat(bcol, 0, bk), shin * (0.12 if tall else 0.5))
 		r._box(foot, Vector3(lr * 1.6 + 1.0, lr * 0.9 + 0.8, lr * 2.6 + 1.0), r._mat(bcol.darkened(0.1), 0, bk), Vector3(0, -lr * 0.45, lr * 0.6))
-		if form.has("knee"):  # 무릎 덮개 + 앞 가시
+		if form.has("knee") and fsh != "shoes":  # 무릎 덮개 + 앞 가시(신은 발목까지라 덮개가 떠 보여 뺀다)
 			r._ball(j["knee_" + sd], lr * 1.25 * fs, r._mat(Color("#a8acb4"), 0, K.METAL), Vector3(0, 0, lr * 0.5), Vector3(1, 0.9, 0.8))
 			_spike3(r, j["knee_" + sd], Vector3(0, 0, lr * 1.3), Vector3(0, 0.3, 1), 0.6, 1.8 * fs, r._mat(Color("#a8acb4"), 0, K.METAL))
 		match str(form.get("heel", "")):

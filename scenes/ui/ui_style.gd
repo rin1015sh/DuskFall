@@ -403,7 +403,47 @@ static func icon_square(used: Rect2i, focus: String) -> Rect2i:
 	return Rect2i(x0, y0, s, s)
 
 
+## 도트 아이콘 아틀라스(2026-12-12 — 32×32, tools/icon_bake.gd가 굽는다: 장비 = 인형 부품, 나머지 = 종류 틀)
+const ICON_ATLAS := "res://assets/icons/items.png"
+const ICON_INDEX := "res://assets/icons/items.json"
+static var _atlas: Texture2D
+static var _atlas_idx := {}
+static var _atlas_cell := 32
+static var _atlas_cols := 32
+
+
+## 아이템 도트 아이콘: 아틀라스 칸 → (아틀라스에 없는 장비 아닌 아이템) 실행 중 종류 틀로 그림 → null(옛 그림으로)
+static func pixel_icon(item: String) -> Texture2D:
+	if _atlas == null and ResourceLoader.exists(ICON_ATLAS):
+		_atlas = load(ICON_ATLAS)
+		var f := FileAccess.open(ICON_INDEX, FileAccess.READ)
+		if f != null:
+			var d: Dictionary = JSON.parse_string(f.get_as_text())
+			_atlas_idx = d.get("index", {})
+			_atlas_cell = int(d.get("cell", 32))
+			_atlas_cols = int(d.get("cols", 32))
+	var key := "px:" + item
+	if _icon_cache.has(key):
+		return _icon_cache[key]
+	var tex: Texture2D = null
+	if _atlas != null and _atlas_idx.has(item):
+		var n := int(_atlas_idx[item])
+		var at := AtlasTexture.new()
+		at.atlas = _atlas
+		at.region = Rect2((n % _atlas_cols) * _atlas_cell, int(n / _atlas_cols) * _atlas_cell, _atlas_cell, _atlas_cell)
+		tex = at
+	else:
+		var e: Dictionary = preload("res://scripts/rules/equipment.gd").entry(item)
+		if not e.is_empty() and str(e.get("icon_path", "")) == "" and load("res://scenes/battle/doll_icon.gd").slot_of(item) == "":
+			tex = ImageTexture.create_from_image(load("res://scenes/ui/icon_paint.gd").paint(e))  # 새 아이템(아직 안 구움)
+	_icon_cache[key] = tex
+	return tex
+
+
 static func item_icon(item: String) -> Texture2D:
+	var px_tex := pixel_icon(item)
+	if px_tex != null:
+		return px_tex
 	var Eq := preload("res://scripts/rules/equipment.gd")
 	var e: Dictionary = Eq.entry(item)
 	var ic := str(e.get("icon", Eq.entry(Eq.base_of(item)).get("icon", "")))
