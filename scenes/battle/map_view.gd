@@ -148,6 +148,7 @@ var _light_lv := PackedByteArray()
 var _dark := PackedFloat32Array()
 ## 광원 모습("x,y,밝음,어스름" → 개수): 달라진 광원 둘레만 빛을 다시 잰다(들고 다니는 횃불)
 var _src_snap := {}
+var _dark_changed := {}  # 그림 어둠이 달라진 칸(빛 단계는 그대로여도 — LightField.update_light)
 ## 처음 refresh는 전부 쌓는다
 var _full := true
 ## 높이(벽 포함)가 바뀔 때마다 +1(드리운 그림자 다시 계산)
@@ -1390,7 +1391,7 @@ func refresh() -> void:
 	var full := _full
 	_full = false
 	var lit := _update_light(ch)  # 빛 단계가 달라진 칸
-	_update_dark_tex(lit)  # 지형 어둠은 셰이더 그림으로 — 빛만 바뀐 칸은 그물을 다시 쌓지 않는다
+	_update_dark_tex(_dark_changed)  # 지형 어둠은 셰이더 그림으로 — 빛만 바뀐 칸은 그물을 다시 쌓지 않는다
 	_prof("light")
 	var dirty := {}  # 지형을 다시 쌓을 칸
 	var tex_cells := {}  # 셰이더 칸 데이터(높이·바닥)를 고칠 칸
@@ -1428,7 +1429,7 @@ func refresh() -> void:
 	_refresh_surfaces(ch, lit, full)
 	_prof("surfaces")
 
-	for c: Vector2i in (_props_at if full else lit):
+	for c: Vector2i in (_props_at if full else _dark_changed):
 		for n: Node3D in _props_at.get(c, []):
 			if is_instance_valid(n):
 				Kit3D.tint(n, _tint(c))
@@ -1436,6 +1437,7 @@ func refresh() -> void:
 
 
 const Change := preload("res://scripts/rules/grid_world.gd").Change
+const LightField := preload("res://scenes/battle/light_field.gd")
 ## 벽 칸 기록(벽 플래그가 바뀌었는지 — 높이처럼 지형 모양을 바꾼다)
 var _walls := PackedByteArray()
 var _sources_moved := false
@@ -1498,82 +1500,13 @@ func _update_dark_tex(cells: Dictionary) -> void:
 	_dark_tex.update(_dark_img)
 
 
-## 빛 단계를 처음부터 잰다(build).
+## 빛 단계·그림 어둠 캐시(처음부터 / 바뀐 칸만) — scenes/battle/light_field.gd(2026-12-12 매끄러운 빛)
 func _init_light() -> void:
-	var n: int = grid.size.x * grid.size.y
-	_light_lv.resize(n)
-	_dark.resize(n)
-	_walls.resize(n)
-	for c: Vector2i in grid.all_cells():
-		var lv: int = grid.light_at(c)
-		_light_lv[_ci(c)] = lv
-		_dark[_ci(c)] = V.DARK_ALPHA[lv]
-		_walls[_ci(c)] = 1 if grid.has_flag(c, "wall") else 0
-	_src_snap = _source_snapshot()
+	LightField.init_light(self)
 
 
-## 광원 모습 묶음("x,y,밝음,어스름" → 개수). 들고 다니는 광원은 생물 칸.
-func _source_snapshot() -> Dictionary:
-	var out := {}
-	for src: Dictionary in grid.light_sources:
-		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) and grid.creatures().has(src["creature"]) else src.get("cell", Vector2i(-999, -999))
-		var key := "%d,%d,%d,%d" % [sc.x, sc.y, int(src.get("bright", 0)), int(src.get("dim", 0))]
-		out[key] = int(out.get(key, 0)) + 1
-	return out
-
-
-## 빛이 달라질 수 있는 칸만 다시 잰다: 달라진 광원 둘레, 기본 빛·구름이 바뀐 칸, 벽이 바뀐 칸을 비추는 광원 둘레.
-## 돌려줌: 빛 단계가 실제로 달라진 칸 → true
 func _update_light(ch: Dictionary) -> Dictionary:
-	var cand := {}
-	var snap := _source_snapshot()
-	_sources_moved = false
-	var discs: Array = []  # [가운데, 반지름]
-	for key: String in snap:
-		if int(snap[key]) != int(_src_snap.get(key, 0)):
-			discs.append(key)
-	for key: String in _src_snap:
-		if int(_src_snap[key]) != int(snap.get(key, 0)):
-			discs.append(key)
-	_sources_moved = not discs.is_empty()
-	_src_snap = snap
-	var rings: Array = []
-	for key: String in discs:
-		var p: PackedStringArray = key.split(",")
-		rings.append([Vector2i(int(p[0]), int(p[1])), int(p[2]) + int(p[3]) + 1])
-	var wall_changed: Array[Vector2i] = []
-	for c: Vector2i in ch:
-		var bits: int = ch[c]
-		if bits & (Change.LIGHT | Change.CLOUD):
-			cand[c] = true
-		if bits & Change.FLAG:
-			wall_changed.append(c)
-	if not wall_changed.is_empty():
-		for key: String in snap:
-			var p2: PackedStringArray = key.split(",")
-			var sc := Vector2i(int(p2[0]), int(p2[1]))
-			var r := int(p2[2]) + int(p2[3]) + 1
-			for c: Vector2i in wall_changed:
-				if absi(c.x - sc.x) <= r and absi(c.y - sc.y) <= r:
-					rings.append([sc, r])
-					break
-	for ring: Array in rings:
-		var cen: Vector2i = ring[0]
-		var r: int = ring[1]
-		for y in range(maxi(cen.y - r, 0), mini(cen.y + r + 1, grid.size.y)):
-			for x in range(maxi(cen.x - r, 0), mini(cen.x + r + 1, grid.size.x)):
-				cand[Vector2i(x, y)] = true
-	var out := {}
-	for c: Vector2i in cand:
-		if not grid.in_bounds(c):
-			continue
-		var lv: int = grid.light_at(c)
-		var i := _ci(c)
-		if lv != _light_lv[i]:
-			_light_lv[i] = lv
-			_dark[i] = V.DARK_ALPHA[lv]
-			out[c] = true
-	return out
+	return LightField.update_light(self, ch)
 
 
 ## 칸 모서리(왼위 기준 d)의 어둠 = 둘레 네 칸(맵 안) 평균

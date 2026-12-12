@@ -1181,7 +1181,7 @@ func _process(delta: float) -> void:
 		pixel.sync()
 		if map_view != null and map_view.lighting_version != _light_ver:
 			_light_ver = map_view.lighting_version
-			pixel.set_lighting(map_view.lighting)
+			pixel.set_lighting(map_view.lighting, map_view)
 		if map_view != null and map_view.reflect_version != _refl_ver:
 			_refl_ver = map_view.reflect_version
 			pixel.set_reflection(map_view.reflect_on, map_view.reflect_h, [map_view._mats.get("floors_overlay")], map_view.refl_blocks)
@@ -2754,8 +2754,7 @@ func _build_ui() -> void:
 		alt_highlight = hl_btn.button_pressed
 		highlights.queue_redraw())
 	vbox.add_child(hl_btn)
-	# 아래: 단축 막대(BG3 구조 — scenes/ui/hotbar.gd)
-	var bottom := VBoxContainer.new()
+	var bottom := VBoxContainer.new()  # 아래: 단축 막대(BG3 구조 — scenes/ui/hotbar.gd)
 	bottom.anchor_left = 0.5
 	bottom.anchor_right = 0.5
 	bottom.anchor_top = 1.0
@@ -2780,6 +2779,7 @@ func _build_ui() -> void:
 	action_box = HBoxContainer.new()
 	hotbar = Hotbar.new()
 	bottom.add_child(hotbar)
+	hotbar.attach_camp(root)
 	hotbar.action_chosen.connect(_on_action)
 	hotbar.end_turn_pressed.connect(_end_turn)
 	hotbar.explore_pressed.connect(_on_explore_button)
@@ -3325,8 +3325,6 @@ func _explore_buttons() -> Array:
 
 func _on_explore_button(id: String) -> void:
 	match id:
-		"sneak":
-			_toggle_sneak()
 		"link":
 			explore.link(selected, not explore.linked.get(selected, false))
 			_refresh()
@@ -3380,6 +3378,8 @@ func _on_action(key: String) -> void:
 	if mode == "act:" + key:
 		_cancel_mode()  # 고른 칸을 다시 누르면 취소(터치에 Esc가 없다)
 		return
+	if exploring and key == "hide":  # 탐험 중 공용 행동 '숨기' = 은신 켜고 끄기(2026-12-12 — 눈 버튼 대신)
+		_toggle_sneak(); return
 	var why := Actions.unavailable(world, selected, key, exploring)
 	if why != "":
 		# 못 쓰는 행동: 들어가지 않고 거부음 + 이유(검토 2026-12-06 — 전엔 모드에 들어가 아무 일도 없었다)

@@ -5,7 +5,9 @@ shader_type spatial;
 //   info_tex  R = 빛 단계(0 어둠·0.5 어스름·1 밝음), B = 광원 뺀 기본 빛
 //   shadow_tex = 드리운 그림자(1 없음 → 0 짙음, 높이가 바뀔 때만 다시 만든다)
 // mode 0(곱하기 판): 밝은 곳은 살짝 따뜻하게, 어둑한 곳은 차갑게 + 드리운 그림자(차가운 그늘 색) + 가장자리 살짝 어둡게.
-// mode 1(더하기 판): 광원 빛 웅덩이 — 세기를 3단계로 끊어 도트 경계가 또렷하게, 불은 일렁인다. 밝은 칸일수록 약하게.
+// mode 1(더하기 판): 광원 빛 웅덩이 — 매끄럽게 사라진다(2026-12-12: 3단계 띠가 지형 경계처럼 보여 없앰), 불은 일렁인다. 밝은 칸일수록 약하게.
+// 면 방향 빛(2026-12-12): 화면 깊이로 면 방향(노멀)을 되짚고, 광원 위치(lamp_pos — LightField.lamps)와 견줘
+//   광원을 보는 면(벽·인형 앞)은 더 밝게(더하기 판), 등진 면은 어둡게(곱하기 판). 바닥은 기준(1) — 바닥만 보면 전과 같은 세기.
 // 세계 위치는 그림 도트(1/32유닛)에 맞춰 찾아 빛 경계가 도트 계단으로 끊긴다. 규칙(빛 단계·시야)은 바꾸지 않는다 — 그림만.
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blend_mul, fog_disabled, shadows_disabled;
 
@@ -32,6 +34,11 @@ uniform float glow_gain = 0.42;
 uniform vec4 dyn_pos[8];
 uniform vec4 dyn_col[8];
 uniform int dyn_n = 0;
+// 광원(pixel_view._pick_lamps): xyz = 세계 위치(높이 포함), w = 닿는 거리(칸) / 색
+uniform vec4 lamp_pos[16];
+uniform vec4 lamp_col[16];
+uniform int lamp_n = 0;
+uniform float normal_k = 1.0;  // 면 방향 빛 세기(0 = 끔, 비교 --normal_light=0)
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
@@ -54,7 +61,60 @@ float vnoise(vec2 q) {
 float patch_of(vec2 p) {
 	vec2 q = p / patch_scale;
 	float n = vnoise(q + vec2(17.3, 4.1)) * 0.62 + vnoise(q * 2.3 + vec2(3.7, 9.2)) * 0.26 + vnoise(p * 0.9) * 0.12;
-	return n < 0.38 ? 1.0 : (n < 0.46 ? 0.5 : 0.0);
+	return 1.0 - smoothstep(0.34, 0.5, n);  // 매끄럽게(전: 두 단계 — 지형 경계처럼 보여 2026-12-12)
+}
+
+vec3 world_at(vec2 uv, float d, mat4 ip, mat4 iv) {
+	vec4 v = ip * vec4(vec3(uv, d) * 2.0 - 1.0, 1.0);
+	v /= v.w;
+	return (iv * v).xyz;
+}
+
+// 면 방향: 이웃 깊이 둘 중 덜 차이 나는 쪽으로(물체 가장자리에서 뒤쪽 면을 섞지 않게), 카메라 쪽을 보게
+vec3 normal_at(vec2 uv, float d, vec3 w, mat4 ip, mat4 iv) {
+	vec2 px = 1.0 / vec2(textureSize(depth_tex, 0));
+	float dr = texture(depth_tex, uv + vec2(px.x, 0.0)).r;
+	float dl = texture(depth_tex, uv - vec2(px.x, 0.0)).r;
+	float du = texture(depth_tex, uv + vec2(0.0, px.y)).r;
+	float dd = texture(depth_tex, uv - vec2(0.0, px.y)).r;
+	vec3 ex = abs(dr - d) < abs(d - dl) ? world_at(uv + vec2(px.x, 0.0), dr, ip, iv) - w : w - world_at(uv - vec2(px.x, 0.0), dl, ip, iv);
+	vec3 ey = abs(du - d) < abs(d - dd) ? world_at(uv + vec2(0.0, px.y), du, ip, iv) - w : w - world_at(uv - vec2(0.0, px.y), dd, ip, iv);
+	vec3 n = normalize(cross(ex, ey));
+	// 모서리 화소(양쪽 이웃 다 멀다): 면 방향을 믿지 못한다 — 위(바닥과 같음)로
+	float jump = min(abs(dr - d), abs(d - dl)) + min(abs(du - d), abs(d - dd));
+	if (jump > 0.002) {
+		return vec3(0.0, 1.0, 0.0);
+	}
+	return dot(n, iv[2].xyz) < 0.0 ? -n : n;
+}
+
+// 광원 하나가 면을 비추는 정도(바닥 대비): x = 곱하기용(등진 면 ≤ 1), y = 더하기용(보는 면 > 1), z = 무게
+vec3 lamp_term(vec3 n, vec3 w, vec4 lp) {
+	vec3 lv = lp.xyz - w;
+	float dxz = length(lv.xz) / max(lp.w, 0.5);
+	if (dxz >= 1.0) {
+		return vec3(1.0, 1.0, 0.0);
+	}
+	float dist = length(lv);
+	vec3 l = lv / max(dist, 0.001);
+	float near = smoothstep(0.35, 1.3, dist);  // 광원 바로 곁(들고 있는 사람·불 위)은 방향을 덜 탄다
+	float nl = mix(1.0, dot(n, l), near);
+	float nf = mix(1.0, l.y, near);  // 같은 자리 바닥
+	float sm = (0.3 + 0.7 * smoothstep(-0.3, 0.8, nl)) / (0.3 + 0.7 * smoothstep(-0.3, 0.8, nf));
+	float sa = (0.2 + 1.1 * max(nl, 0.0)) / (0.2 + 1.1 * max(nf, 0.0));
+	float wt = (1.0 - dxz) * (1.0 - dxz);
+	return vec3(min(sm, 1.0), clamp(sa, 0.0, 1.7), wt);
+}
+
+// 광원 빛(glow_tex)을 0.3칸 둘레 다섯 점 평균으로 — 칸 단위 시야선 가장자리를 부드럽게
+vec3 glow_soft(vec2 p) {
+	vec2 o = vec2(0.3, 0.0);
+	vec3 g = texture(glow_tex, (p - l_origin) / l_size).rgb * 2.0;
+	g += texture(glow_tex, (p + o - l_origin) / l_size).rgb;
+	g += texture(glow_tex, (p - o - l_origin) / l_size).rgb;
+	g += texture(glow_tex, (p + o.yx - l_origin) / l_size).rgb;
+	g += texture(glow_tex, (p - o.yx - l_origin) / l_size).rgb;
+	return g / 6.0;
 }
 
 void fragment() {
@@ -68,12 +128,33 @@ void fragment() {
 		vec2 p = (floor(w.xz * dot_px) + 0.5) / dot_px;
 		vec2 uv = (p - l_origin) / l_size;
 		vec3 inf = texture(info_tex, uv).rgb;
+		// 빛 단계 색 틀기도 칸 경계가 안 보이게 반 칸 둘레 평균
+		float lv_s = (inf.r * 2.0 + texture(info_tex, (p + vec2(0.5, 0.0) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.5, 0.0) - l_origin) / l_size).r
+			+ texture(info_tex, (p + vec2(0.0, 0.5) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.0, 0.5) - l_origin) / l_size).r) / 6.0;
+		vec3 dirs = vec3(0.0);  // x·y = 무게 곱한 합, z = 무게 합
+		if (lamp_n > 0 && normal_k > 0.0) {
+			vec3 nrm = normal_at(SCREEN_UV, d, w, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
+			for (int k = 0; k < 16; k++) {
+				if (k >= lamp_n) {
+					break;
+				}
+				vec3 t = lamp_term(nrm, w, lamp_pos[k]);
+				dirs += vec3(t.x * t.z, t.y * t.z, t.z);
+			}
+		}
+		float dmul = dirs.z > 0.0001 ? dirs.x / dirs.z : 1.0;
+		float dadd = dirs.z > 0.0001 ? dirs.y / dirs.z : 1.0;
+		float dk = clamp(dirs.z * 3.0, 0.0, 1.0) * normal_k;
 		if (mode == 0) {
-			float lv = inf.r;
+			float lv = lv_s;
 			vec3 tint = lv > 0.5 ? mix(dusk, warm, (lv - 0.5) * 2.0) : mix(night, dusk, lv * 2.0);
 			float sg = texture(shadow_tex, uv).r;
-			float sh = sg > 0.66 ? 1.0 : (sg > 0.33 ? 0.55 : 0.0);  // 그림자 두 단계
+			float sh = smoothstep(0.15, 0.85, sg);  // 그림자 가장자리 부드럽게(전: 두 단계 — 2026-12-12)
 			outc = tint * mix(shade, vec3(1.0), sh);
+			// 광원을 등진 면은 어둡게 — 광원 빛이 닿는 곳만(기본 빛이 밝은 맵에선 약하게)
+			vec3 gs0 = glow_soft(p);
+			float gi0 = max(max(gs0.r, gs0.g), gs0.b);
+			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, gi0) * (1.0 - 0.7 * inf.b));
 			if (patch_k > 0.0) {
 				vec3 gl = texture(glow_tex, uv).rgb;
 				float pk = patch_of(p) * patch_k * (1.0 - clamp(max(max(gl.r, gl.g), gl.b) * 2.5, 0.0, 1.0));  // 광원 빛 안은 그늘 얼룩을 걷는다
@@ -89,18 +170,18 @@ void fragment() {
 				float dd = distance(p, dp.xy) / max(dp.z, 0.1);
 				if (dd < 1.0) {
 					float e = (1.0 - dd) * (1.0 - dd) * dp.w;
-					float band = e > 0.5 ? 1.0 : (e > 0.25 ? 0.6 : (e > 0.08 ? 0.3 : 0.0));
+					float band = smoothstep(0.0, 0.6, e);
 					outc += dyn_col[k].rgb * band * 0.4 * (1.0 - 0.8 * inf.b);  // 밝은 맵에선 은은하게(빛 웅덩이와 같다)
 				}
 			}
-			vec3 g = texture(glow_tex, uv).rgb;
+			vec3 g = glow_soft(p);
 			float i = max(max(g.r, g.g), g.b);
-			if (i > 0.01) {
+			if (i > 0.005) {
 				float fl = 1.0 + 0.08 * sin(TIME * 7.3 + p.x * 2.1) * sin(TIME * 4.1 + p.y * 1.7);  // 일렁임
-				float e = i * fl;
-				float band = e > 0.62 ? 1.0 : (e > 0.36 ? 0.62 : (e > 0.14 ? 0.3 : 0.0));
+				float e = smoothstep(0.0, 0.8, i * fl);  // 매끄럽게 사라짐(전: 3단계 띠)
+				float dir = mix(1.0, dadd, dk);  // 광원을 보는 면은 더 밝게, 등진 면은 덜
 				// 맵 기본 빛(광원 뺀)이 밝은 곳에서는 약하게, 어두운 곳일수록 빛 웅덩이가 산다
-				outc += g / i * band * glow_gain * (1.0 - 0.75 * inf.b);
+				outc += g / i * e * dir * glow_gain * (1.0 - 0.75 * inf.b);
 			}
 		}
 	}

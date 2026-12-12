@@ -8,6 +8,7 @@ extends Node3D
 
 const HpBar := preload("res://scenes/ui/hp_bar.gd")
 const V := preload("res://scenes/battle/view3d.gd")
+const LightField := preload("res://scenes/battle/light_field.gd")
 const FRAME := Vector2i(72, 108)
 const WALK_CYCLE := [2, 1, 0, 1, 2, 3, 4, 3]
 const WALK_FPS := 9.0
@@ -584,7 +585,8 @@ func _update_cast(size: Vector2, foot_px: float) -> void:
 
 
 func _apply_color() -> void:
-	var lt := V.light_tint(grid, _cell)
+	var k := 1.0 - LightField.dark_of(grid, _cell, grid.light_at(_cell)) if grid.in_bounds(_cell) else 1.0  # 매끄러운 그림 빛(2026-12-12)
+	var lt := Color(k, k, k)
 	var col := Color(_state_col.r * lt.r, _state_col.g * lt.g, _state_col.b * lt.b, _state_col.a)
 	if _flash > FLASH_LEN - FLASH_WHITE:
 		col = Color(3.5, 3.5, 3.5, col.a)  # 흰 번쩍(곱하기라 밝은 쪽으로 넘쳐 거의 흰 실루엣)

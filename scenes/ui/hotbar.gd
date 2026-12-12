@@ -36,7 +36,8 @@ var _slot_btns := {}  # 행동 키 → 칸 버튼(못 쓰는 행동 흔들기)
 var sections: HBoxContainer
 var tabs_row: HBoxContainer
 var end_button: Button
-var side_button: Button
+var camp_button: Button  # 따로 떨어진 캠프 버튼(attach_camp)
+const CAMP_D := 72
 var _top_row: Control
 var _slot_frame: Control
 var _mid_box: VBoxContainer
@@ -59,7 +60,7 @@ func _ready() -> void:
 	wframe.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left_lane.add_child(wframe)
 	weapons_box = VBoxContainer.new()
-	weapons_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	weapons_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	weapons_box.add_theme_constant_override("separation", 4)
 	wframe.add_child(weapons_box)
 	# 가운데: 자원 표시 / 칸 / 탭
@@ -98,22 +99,14 @@ func _ready() -> void:
 	tabs_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs_row.add_theme_constant_override("separation", 4)
 	mid.add_child(tabs_row)
-	# 오른쪽: 모래시계(턴 종료 — 칸 틀과 같은 높이)·그 아래 탭 줄 자리에 보조 버튼(캠프)
+	# 오른쪽: 모래시계(턴 종료 — 전투에서만, 칸 틀과 같은 높이). 은신은 공용 행동 '숨기', 캠프는 따로 떨어진 버튼(attach_camp)
 	var right_lane := _lane()
 	end_button = _round_button(104, "hourglass")
 	end_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	end_button.pressed.connect(func() -> void:
-		if _explore:
-			explore_pressed.emit("sneak")
-		else:
+		if not _explore:
 			end_turn_pressed.emit())
 	right_lane.add_child(end_button)
-	side_button = _round_button(54, "camp", 8)
-	side_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	side_button.pressed.connect(func() -> void:
-		if _explore:
-			explore_pressed.emit("long_rest"))
-	right_lane.add_child(side_button)
 	_mid_box = mid
 	mid.resized.connect(_sync_band)
 	tabs_row.resized.connect(_sync_band)
@@ -141,16 +134,29 @@ func _sync_band() -> void:
 		p.custom_minimum_size.y = maxf(pad_h, 0.0)
 	var fh := _slot_frame.size.y
 	end_button.custom_minimum_size = Vector2(fh, fh)
-	var th := tabs_row.size.y
-	side_button.custom_minimum_size = Vector2(fh, th)
-	# 납작한 버튼이라 너비 기준이면 그림이 커진다 — 그림 칸을 버튼 높이에 맞춘 정사각형으로(캠프 그림 높이 ≈ 버튼 높이 70%)
-	var g: Control = side_button.get_node("Glyph")
-	var half := th * 0.6
-	g.set_anchors_preset(Control.PRESET_CENTER)
-	g.offset_left = -half
-	g.offset_right = half
-	g.offset_top = -half
-	g.offset_bottom = half
+
+
+## 캠프(긴 휴식) 버튼 — 단축 막대에서 떼어 화면 오른쪽 아래 메뉴 칸 왼쪽에 따로(탐험 중에만, 단축 막대가 숨으면 같이)
+func attach_camp(root: Control) -> void:
+	camp_button = _round_button(CAMP_D, "camp", 12)
+	camp_button.tooltip_text = UiText.t("camp")
+	camp_button.anchor_left = 1.0
+	camp_button.anchor_right = 1.0
+	camp_button.anchor_top = 1.0
+	camp_button.anchor_bottom = 1.0
+	camp_button.offset_right = -64  # 메뉴 칸(너비 40 + 여백 14) 왼쪽 10
+	camp_button.offset_left = -64 - CAMP_D
+	camp_button.offset_bottom = -6  # 단축 막대·메뉴 칸과 같은 아랫선
+	camp_button.offset_top = -6 - CAMP_D
+	camp_button.pressed.connect(func() -> void: explore_pressed.emit("long_rest"))
+	root.add_child(camp_button)
+	visibility_changed.connect(_sync_camp)
+	_sync_camp()
+
+
+func _sync_camp() -> void:
+	if camp_button != null:
+		camp_button.visible = is_visible_in_tree() and _explore and _creature != null
 
 
 func _round_button(d: int, glyph: String, radius: int = -1) -> Button:
@@ -182,6 +188,7 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 	_explore_buttons = explore_buttons
 	if c == null:
 		visible = false
+		_sync_camp()
 		return
 	visible = true
 	if not explore and tab == "explore":
@@ -202,12 +209,9 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 		_draw_weapons(c)
 		_draw_tabs(world, c, explore, lists)
 		_draw_sections(world, c, explore, lists)
-	var eg: Control = end_button.get_node("Glyph")
-	eg.kind = ("eye_open" if c.sneaking else "eye") if explore else "hourglass"
-	eg.queue_redraw()
-	end_button.tooltip_text = (UiText.t("sneak_on") if c.sneaking else UiText.t("sneak_off")) if explore else UiText.t("end_turn")
-	side_button.visible = explore
-	side_button.tooltip_text = UiText.t("camp")
+	end_button.visible = not explore
+	end_button.tooltip_text = UiText.t("end_turn")
+	_sync_camp()
 
 
 var _sig := ""
@@ -216,7 +220,7 @@ var _built := false
 
 ## 버튼 모양을 정하는 것만 모은 글(같으면 버튼을 그대로 둔다)
 func _signature(world: Dictionary, c: Node, explore: bool, lists: Dictionary) -> String:
-	var parts: Array = [c.get_instance_id(), c.class_id, explore, tab, page, page_size(), selected_key, c.active_set, c.weapon_sets.get("melee", {}).get("main", ""),
+	var parts: Array = [c.get_instance_id(), c.class_id, explore, tab, page, page_size(), selected_key, c.active_set, c.sneaking, c.weapon_sets.get("melee", {}).get("main", ""),
 		c.weapon_sets.get("ranged", {}).get("main", ""), UiText.lang]
 	for e: Dictionary in _explore_buttons:
 		parts.append([e.get("id", ""), e.get("text", ""), e.get("pressed", false), e.get("disabled", false), e.get("tip", "")])
@@ -249,7 +253,8 @@ func _draw_weapons(c: Node) -> void:
 	for set_name: String in ["melee", "ranged"]:
 		var wid: String = c.weapon_sets.get(set_name, {}).get("main", "")
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(44, 44)
+		b.custom_minimum_size = Vector2(56, 44)
+		b.size_flags_vertical = Control.SIZE_EXPAND_FILL  # 띠 높이를 두 칸이 나눠 채운다(빈 공간 없이 — 2026-12-12)
 		b.focus_mode = Control.FOCUS_NONE
 		var active: bool = c.active_set == set_name
 		b.add_theme_stylebox_override("normal", S.slot(S.BRONZE_DARK, active))
@@ -479,7 +484,7 @@ func _slot(world: Dictionary, c: Node, key: String, explore: bool) -> Control:
 		nl.position = Vector2(3, SLOT.y - 18)  # BG3: 칸 왼쪽 아래 숫자키(오른쪽 아래는 남은 횟수)
 		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(nl)
-	var sel := key == selected_key
+	var sel: bool = key == selected_key or (key == "hide" and _explore and _creature != null and _creature.sneaking)  # 탐험 은신 켜짐
 	_slot_btns[key] = b
 	b.add_theme_stylebox_override("normal", S.slot_off() if why != "" else S.slot(S.BRONZE_DARK, sel))
 	b.add_theme_stylebox_override("hover", S.slot_off() if why != "" else S.slot(S.GOLD_SOFT, sel))

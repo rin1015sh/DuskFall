@@ -330,7 +330,12 @@ func set_dyn_lights(lights: Array) -> void:
 
 
 ## 빛 지도를 넣는다(map_view.lighting — {glow, info, shadow, origin, size}). 빈 사전이면 끈다.
-func set_lighting(d: Dictionary) -> void:
+## mv(map_view)를 주면 광원 위치도 넣어 면 방향(노멀)으로 비춘다(2026-12-12 — LightField.lamps).
+func set_lighting(d: Dictionary, mv: Node = null) -> void:
+	if mv != null:
+		_lamps = LightField.lamps(mv.grid, mv.ground_at, mv._light_color)
+		_lamp_t = 0
+		_pick_lamps()
 	for m in _light_mats:
 		m.set_shader_parameter("on", not d.is_empty())
 		if not d.is_empty():
@@ -344,10 +349,49 @@ func set_lighting(d: Dictionary) -> void:
 		_post.set_shader_parameter("grade", grade_override if grade_override >= 0.0 else float(d.get("grade", 0.0)))
 
 
+## 광원이 많으면(큰 맵) 카메라에서 가까운 LAMP_MAX개만 빛 판에 넣는다
+const LAMP_MAX := 16
+const LightField := preload("res://scenes/battle/light_field.gd")
+var _lamps: Array = []
+var _lamp_t := 0
+
+
+func _pick_lamps() -> void:
+	if _light_mats.is_empty():
+		return
+	var list := _lamps
+	if list.size() > LAMP_MAX and source != null:
+		var f := source.global_position
+		var fwd := -source.global_transform.basis.z
+		if absf(fwd.y) > 0.01:
+			f += fwd * (-f.y / fwd.y)  # 카메라가 보는 땅 자리
+		var fc := Vector2(f.x, f.z)
+		list = list.duplicate()
+		list.sort_custom(func(a: Array, b: Array) -> bool:
+			return Vector2(a[0].x, a[0].z).distance_squared_to(fc) < Vector2(b[0].x, b[0].z).distance_squared_to(fc))
+		list = list.slice(0, LAMP_MAX)
+	var pos := PackedVector4Array()
+	var col := PackedVector4Array()
+	for l: Array in list:
+		pos.append(l[0])
+		var c: Color = l[1]
+		col.append(Vector4(c.r, c.g, c.b, 1.0))
+	var n := pos.size()
+	pos.resize(LAMP_MAX)
+	col.resize(LAMP_MAX)
+	for m in _light_mats:
+		m.set_shader_parameter("lamp_pos", pos)
+		m.set_shader_parameter("lamp_col", col)
+		m.set_shader_parameter("lamp_n", n)
+
+
 ## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).
 func sync() -> void:
 	if vp == null or source == null:
 		return
+	_lamp_t += 1
+	if _lamps.size() > LAMP_MAX and _lamp_t % 30 == 0:
+		_pick_lamps()
 	var screen := get_viewport().get_visible_rect().size
 	var u := source.size / screen.y  # 캔버스 1px = 세계 몇 유닛
 	# 그림 1도트(지형 그림 2×2화소 = 세계 1/32유닛) = 화면 2 × 확대 px. 화면 버퍼 1화소 = 그 절반(몬스터 촘촘한 도트용, 최소 캔버스 1px).
