@@ -30,6 +30,8 @@ var _zones: Array[PackedStringArray] = []
 var objects: Dictionary = {}
 ## 광원: {"id", "cell", "bright", "dim"} (반경은 칸, 원형 마스크)
 var light_sources: Array[Dictionary] = []
+## 빛을 내는 표면 칸(불 — 표면 데이터 light) → {"cell", "bright", "dim"}. set_surface가 고친다.
+var lit_surfaces: Dictionary = {}
 ## 생물 → {"cell": 기준 칸(왼쪽 위), "size": 1 또는 2}
 var _placement: Dictionary = {}
 ## 바뀐 칸 기록(표현 계층이 바뀐 곳만 다시 그리게 — 규칙 판정에는 쓰지 않는다): 칸 → Change 비트 묶음.
@@ -68,6 +70,7 @@ func setup(w: int, h: int, material: String = "stone", light: int = Light.BRIGHT
 		_zones.append(PackedStringArray())
 	objects.clear()
 	light_sources.clear()
+	lit_surfaces.clear()
 	_placement.clear()
 	_changes.clear()
 	return self
@@ -185,6 +188,20 @@ func set_surface(c: Vector2i, inst: Variant) -> void:
 	_surface[i] = inst
 	_note_layer(i)
 	_mark(c, Change.SURFACE)
+	var lt: Dictionary = RulesDB.get_entry("surface", str(inst["id"])).get("light", {}) if inst != null else {}
+	var had: Dictionary = lit_surfaces.get(c, {})
+	if had.is_empty() and lt.is_empty() or not had.is_empty() and not lt.is_empty() and int(had["bright"]) == int(lt["bright"]):
+		return
+	var old_r: int = int(had.get("bright", 0)) + int(had.get("dim", 0))
+	if lt.is_empty():
+		lit_surfaces.erase(c)
+	else:
+		lit_surfaces[c] = {"cell": c, "bright": int(lt["bright"]), "dim": int(lt.get("dim", 0))}
+	var r := maxi(old_r, int(lt.get("bright", 0)) + int(lt.get("dim", 0)))
+	for y in range(c.y - r, c.y + r + 1):
+		for x in range(c.x - r, c.x + r + 1):
+			if in_bounds(Vector2i(x, y)):
+				_mark(Vector2i(x, y), Change.LIGHT)  # 화면이 빛 단계를 다시 잰다
 
 
 func cloud(c: Vector2i) -> Variant:
@@ -1058,7 +1075,7 @@ func light_at(c: Vector2i) -> int:
 	if cloud_id(c) != "" and RulesDB.get_entry("surface", cloud_id(c)).get("ignores_darkvision", false):
 		return Light.DARK
 	var level := base_light(c)
-	for src in light_sources:
+	for src in light_sources + lit_surfaces.values() if not lit_surfaces.is_empty() else light_sources:
 		if level == Light.BRIGHT:
 			break
 		var src_cell: Vector2i = cell_of(src["creature"]) if src.get("creature") != null and _placement.has(src["creature"]) else src["cell"]

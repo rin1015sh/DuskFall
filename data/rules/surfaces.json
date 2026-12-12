@@ -85,6 +85,10 @@
         "en": "Fire"
       },
       "duration_turns": 3,
+      "light": {
+        "bright": 1,
+        "dim": 2
+      },
       "spreads": true,
       "on_enter_or_turn_start": [
         {

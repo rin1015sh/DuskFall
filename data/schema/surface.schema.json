@@ -132,6 +132,13 @@
         "ignores_darkvision": {
           "type": "boolean"
         },
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bright"],
+          "properties": {"bright": {"type": "integer", "minimum": 0}, "dim": {"type": "integer", "minimum": 0}},
+          "description": "표면이 내는 빛(광원과 같은 칸 반지름 — BG3 불 표면)"
+        },
         "devils_sight": {
           "type": "boolean",
           "description": "악마의 시야(see_magical_darkness)가 이 구름을 꿰뚫어 본다(BG3 안개 구름 — 마법 어둠은 ignores_darkvision으로)"

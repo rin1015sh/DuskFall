@@ -40,6 +40,21 @@ func test_torch_light() -> void:
 	assert_eq(g.light_at(Vector2i(9, 0)), GridWorldScript.Light.DARK)
 
 
+func test_fire_surface_gives_light() -> void:
+	var g := make_grid(["........"])
+	var s := make_surfaces(g)
+	for c in g.all_cells():
+		g.set_base_light(c, GridWorldScript.Light.DARK)
+	g.take_changes()
+	s.place_surface([Vector2i(0, 0)], "fire")
+	assert_eq(g.light_at(Vector2i(1, 0)), GridWorldScript.Light.BRIGHT, "BG3: 불 표면은 빛을 낸다(밝음 1칸)")
+	assert_eq(g.light_at(Vector2i(3, 0)), GridWorldScript.Light.DIM, "어스름 2칸 더")
+	assert_eq(g.light_at(Vector2i(4, 0)), GridWorldScript.Light.DARK)
+	assert_true(g.take_changes().has(Vector2i(3, 0)), "빛 바뀐 칸을 기록(화면이 다시 잰다)")
+	g.set_surface(Vector2i(0, 0), null)
+	assert_eq(g.light_at(Vector2i(1, 0)), GridWorldScript.Light.DARK, "불이 꺼지면 빛도 없다")
+
+
 func test_darkvision_and_magical_darkness() -> void:
 	var g := make_grid(["......"])
 	for c in g.all_cells():
