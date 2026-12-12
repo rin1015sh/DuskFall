@@ -37,6 +37,10 @@ var sections: HBoxContainer
 var tabs_row: HBoxContainer
 var end_button: Button
 var side_button: Button
+var _top_row: Control
+var _slot_frame: Control
+var _mid_box: VBoxContainer
+var _lane_pads: Array = []
 
 
 func _ready() -> void:
@@ -48,11 +52,14 @@ func _ready() -> void:
 	portrait.size_flags_vertical = Control.SIZE_SHRINK_END
 	add_child(portrait)
 	# 무기 세트
+	# 높이 맞추기(2026-12-12): 무기 세트·턴 종료 버튼은 자원 줄 아래 '띠'(칸 틀 위 ~ 탭 줄 아래)에 맞춘다 — _sync_band
+	var left_lane := _lane()
 	var wframe := PanelContainer.new()
 	wframe.add_theme_stylebox_override("panel", S.panel(12, S.BRONZE_DARK, S.BG, 1))
-	wframe.size_flags_vertical = Control.SIZE_SHRINK_END
-	add_child(wframe)
+	wframe.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_lane.add_child(wframe)
 	weapons_box = VBoxContainer.new()
+	weapons_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	weapons_box.add_theme_constant_override("separation", 4)
 	wframe.add_child(weapons_box)
 	# 가운데: 자원 표시 / 칸 / 탭
@@ -64,6 +71,7 @@ func _ready() -> void:
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
 	top.add_theme_constant_override("separation", 10)
 	mid.add_child(top)
+	_top_row = top
 	res_marks = ResourceMarks.new()
 	res_marks.custom_minimum_size = Vector2(110, 26)
 	top.add_child(res_marks)
@@ -81,6 +89,7 @@ func _ready() -> void:
 	fsb.set_content_margin_all(7)
 	frame.add_theme_stylebox_override("panel", fsb)
 	mid.add_child(frame)
+	_slot_frame = frame
 	sections = HBoxContainer.new()
 	sections.add_theme_constant_override("separation", 6)
 	sections.custom_minimum_size = Vector2(0, SLOT.y * 2 + 3)
@@ -89,27 +98,67 @@ func _ready() -> void:
 	tabs_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs_row.add_theme_constant_override("separation", 4)
 	mid.add_child(tabs_row)
-	# 오른쪽: 모래시계(턴 종료)·보조 원 버튼
+	# 오른쪽: 모래시계(턴 종료 — 칸 틀과 같은 높이)·그 아래 탭 줄 자리에 보조 버튼(캠프)
+	var right_lane := _lane()
 	end_button = _round_button(104, "hourglass")
+	end_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	end_button.pressed.connect(func() -> void:
 		if _explore:
 			explore_pressed.emit("sneak")
 		else:
 			end_turn_pressed.emit())
-	add_child(end_button)
-	side_button = _round_button(54, "camp")
+	right_lane.add_child(end_button)
+	side_button = _round_button(54, "camp", 8)
+	side_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	side_button.pressed.connect(func() -> void:
 		if _explore:
 			explore_pressed.emit("long_rest"))
-	add_child(side_button)
+	right_lane.add_child(side_button)
+	_mid_box = mid
+	mid.resized.connect(_sync_band)
+	tabs_row.resized.connect(_sync_band)
 
 
-func _round_button(d: int, glyph: String) -> Button:
+## 무기 세트·오른쪽 버튼 칸: 위 빈칸(자원 줄 높이) + 내용 — 모든 판의 윗선·아랫선을 칸 틀·탭 줄과 맞춘다.
+func _lane() -> VBoxContainer:
+	var lane := VBoxContainer.new()
+	lane.add_theme_constant_override("separation", 3)
+	lane.size_flags_vertical = Control.SIZE_FILL
+	var pad := Control.new()
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lane.add_child(pad)
+	_lane_pads.append(pad)
+	add_child(lane)
+	return lane
+
+
+func _sync_band() -> void:
+	if _top_row == null or _slot_frame == null:
+		return
+	var sep := float(_mid_box.get_theme_constant("separation"))
+	var pad_h := _top_row.size.y + sep - 3.0  # 레인 separation 3을 뺀다
+	for p: Control in _lane_pads:
+		p.custom_minimum_size.y = maxf(pad_h, 0.0)
+	var fh := _slot_frame.size.y
+	end_button.custom_minimum_size = Vector2(fh, fh)
+	var th := tabs_row.size.y
+	side_button.custom_minimum_size = Vector2(fh, th)
+	# 납작한 버튼이라 너비 기준이면 그림이 커진다 — 그림 칸을 버튼 높이에 맞춘 정사각형으로(캠프 그림 높이 ≈ 버튼 높이 70%)
+	var g: Control = side_button.get_node("Glyph")
+	var half := th * 0.6
+	g.set_anchors_preset(Control.PRESET_CENTER)
+	g.offset_left = -half
+	g.offset_right = half
+	g.offset_top = -half
+	g.offset_bottom = half
+
+
+func _round_button(d: int, glyph: String, radius: int = -1) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(d, d)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.focus_mode = Control.FOCUS_NONE
-	var st := S.panel(d / 2, S.BRONZE, S.BG_DEEP, 3)
+	var st := S.panel(d / 2 if radius < 0 else radius, S.BRONZE, S.BG_DEEP, 3)
 	b.add_theme_stylebox_override("normal", st)
 	var hv = st.duplicate()  # 장식 틀(ornate_box) 복사
 	hv.border_color = S.GOLD

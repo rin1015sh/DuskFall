@@ -2709,7 +2709,7 @@ func _build_ui() -> void:
 	dock.anchor_bottom = 1.0
 	dock.offset_left = -54
 	dock.offset_right = -14
-	dock.offset_bottom = -10
+	dock.offset_bottom = -6  # 단축 막대(bottom.offset_bottom)와 같은 아랫선
 	dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	dock.add_theme_constant_override("separation", 6)
 	root.add_child(dock)
