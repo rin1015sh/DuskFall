@@ -108,6 +108,7 @@ func setup(main_camera: Camera3D) -> void:
 	_post.set_shader_parameter("dither", dither)
 	if palette:
 		_load_palette()
+	_setup_light2()
 	layer.add_child(rect)
 	main_vp.disable_3d = true  # 본 화면은 3D를 다시 그리지 않는다(도트 화면이 대신)
 	sync()
@@ -349,6 +350,46 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 		_post.set_shader_parameter("grade", grade_override if grade_override >= 0.0 else float(d.get("grade", 0.0)))
 
 
+## 빛 2단계(2026-12-12): 맞닿은 그림자·반사광(빛 판)·은은한 번짐·해질녘 팔레트 당김(후처리). --light2=0이면 끔(비교용).
+const DUSK_PALETTE := "res://assets/pixel/dusk_palette.json"
+
+
+func _setup_light2() -> void:
+	var ua := OS.get_cmdline_user_args()
+	var off := "--light2=0" in ua
+	# 하나씩 끄기(비교): --ao=0 --bounce=0 --bloom=0 --pull=0
+	for m in _light_mats:
+		for k: String in ["ao", "bounce"]:
+			if off or ("--%s=0" % k) in ua:
+				m.set_shader_parameter(k + "_k", 0.0)
+	for k: String in ["bloom", "pull"]:
+		if off or ("--%s=0" % k) in ua:
+			_post.set_shader_parameter(k + "_k", 0.0)
+	if off:
+		return
+	var f := FileAccess.open(DUSK_PALETTE, FileAccess.READ)
+	if f == null:
+		return
+	var data: Variant = JSON.parse_string(f.get_as_text())
+	if not data is Dictionary:
+		return
+	var rgb := PackedVector3Array()
+	var lab := PackedVector3Array()
+	for ramp: String in data.get("ramps", {}):
+		if ramp == "accent":
+			continue  # 강조색은 지형으로 당기지 않는다
+		for hex: String in data["ramps"][ramp].get("colors", []):
+			var c := Color(hex)
+			rgb.append(Vector3(c.r, c.g, c.b))
+			lab.append(oklab(c))
+	var n := mini(rgb.size(), 48)
+	rgb.resize(48)
+	lab.resize(48)
+	_post.set_shader_parameter("dusk_rgb", rgb)
+	_post.set_shader_parameter("dusk_lab", lab)
+	_post.set_shader_parameter("dusk_n", n)
+
+
 ## 광원이 많으면(큰 맵) 카메라에서 가까운 LAMP_MAX개만 빛 판에 넣는다
 const LAMP_MAX := 16
 const LightField := preload("res://scenes/battle/light_field.gd")
@@ -412,6 +453,8 @@ func sync() -> void:
 	var ib: int = sn["ib"]
 	cam.transform = sn["xform"]
 	cam.size = lo.y * step / blk
+	for m in _light_mats:
+		m.set_shader_parameter("px_unit", float(lo.y * ss) / cam.size)  # 깊이 그림 화소 / 세계 1유닛(맞닿은 그림자 반지름)
 	cam.near = source.near
 	cam.far = source.far
 	var full := Vector2(lo) * bpx

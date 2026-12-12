@@ -39,6 +39,12 @@ uniform vec4 lamp_pos[16];
 uniform vec4 lamp_col[16];
 uniform int lamp_n = 0;
 uniform float normal_k = 1.0;  // 면 방향 빛 세기(0 = 끔, 비교 --normal_light=0)
+// 빛 2단계(2026-12-12): 맞닿은 그림자(ao_k — 벽 밑·발밑·소품 밑 접지 어둠), 반사광(bounce_k — 빛 받은 바닥이 옆 벽·인형을 비춤)
+uniform float ao_k = 0.55;
+uniform float bounce_k = 0.32;
+uniform float px_unit = 64.0;  // 깊이 그림 화소 / 세계 1유닛(pixel_view.sync)
+uniform vec3 shade_ao = vec3(0.55, 0.53, 0.72);  // 맞닿은 그림자 색(푸른 보라 — 검정 아님)
+uniform vec3 bounce_tint = vec3(0.86, 0.72, 0.52);  // 반사광 색 = 빛 × 흙·풀 바닥 색(dusk_palette earth 쪽)
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
@@ -106,6 +112,32 @@ vec3 lamp_term(vec3 n, vec3 w, vec4 lp) {
 	return vec3(min(sm, 1.0), clamp(sa, 0.0, 1.7), wt);
 }
 
+// 맞닿은 그림자(화면 깊이로 — 반구 가림): 이 점의 면 앞쪽에 솟은 것(벽·인형·소품)이 가까이 있으면 어둡다. 0~1
+float contact_ao(vec2 uv, vec3 w, vec3 n, mat4 ip, mat4 iv) {
+	float occ = 0.0;
+	vec2 tex = 1.0 / vec2(textureSize(depth_tex, 0));
+	for (int ring = 0; ring < 2; ring++) {
+		float rw = ring == 0 ? 0.22 : 0.55;  // 세계 유닛
+		for (int k = 0; k < 8; k++) {
+			float a = 6.2831853 * (float(k) + 0.5 * float(ring)) / 8.0;
+			vec2 uv2 = uv + vec2(cos(a), sin(a)) * rw * px_unit * tex;
+			float d2 = texture(depth_tex, uv2).r;
+			if (d2 >= 0.99999) {
+				continue;
+			}
+			vec3 v = world_at(uv2, d2, ip, iv) - w;
+			float dist = length(v);
+			if (dist < 0.001) {
+				continue;
+			}
+			// 가파르게 솟은 것만(완만한 지형 굴곡은 빼서 칸 모양 얼룩이 생기지 않게): 면에서 30°↑, 0.1유닛↑ 높이
+			float rise = smoothstep(0.08, 0.2, dot(n, v));
+			occ += smoothstep(0.45, 0.85, dot(n, v / dist)) * rise * (1.0 - smoothstep(rw * 0.9, rw * 2.4, dist));
+		}
+	}
+	return clamp(occ / 4.0, 0.0, 1.0);
+}
+
 // 광원 빛(glow_tex)을 0.3칸 둘레 다섯 점 평균으로 — 칸 단위 시야선 가장자리를 부드럽게
 vec3 glow_soft(vec2 p) {
 	vec2 o = vec2(0.3, 0.0);
@@ -132,8 +164,11 @@ void fragment() {
 		float lv_s = (inf.r * 2.0 + texture(info_tex, (p + vec2(0.5, 0.0) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.5, 0.0) - l_origin) / l_size).r
 			+ texture(info_tex, (p + vec2(0.0, 0.5) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.0, 0.5) - l_origin) / l_size).r) / 6.0;
 		vec3 dirs = vec3(0.0);  // x·y = 무게 곱한 합, z = 무게 합
+		vec3 nrm = vec3(0.0, 1.0, 0.0);
+		if ((lamp_n > 0 && normal_k > 0.0) || ao_k > 0.0 || bounce_k > 0.0) {
+			nrm = normal_at(SCREEN_UV, d, w, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
+		}
 		if (lamp_n > 0 && normal_k > 0.0) {
-			vec3 nrm = normal_at(SCREEN_UV, d, w, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
 			for (int k = 0; k < 16; k++) {
 				if (k >= lamp_n) {
 					break;
@@ -155,6 +190,13 @@ void fragment() {
 			vec3 gs0 = glow_soft(p);
 			float gi0 = max(max(gs0.r, gs0.g), gs0.b);
 			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, gi0) * (1.0 - 0.7 * inf.b));
+			if (ao_k > 0.0) {
+				// 바닥(위를 보는 면)에만 — 세운 그림(천막·인형 판)이 제 몸을 가리지 않게
+				// (세운 그림은 카메라를 보고 서 있어 노멀 y ≈ 0.78 — 바닥은 0.9 넘는 면만)
+				float flo = smoothstep(0.88, 0.96, nrm.y);
+				float ao = flo > 0.0 ? contact_ao(SCREEN_UV, w, nrm, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX) * flo : 0.0;
+				outc *= mix(vec3(1.0), shade_ao, ao * ao_k);
+			}
 			if (patch_k > 0.0) {
 				vec3 gl = texture(glow_tex, uv).rgb;
 				float pk = patch_of(p) * patch_k * (1.0 - clamp(max(max(gl.r, gl.g), gl.b) * 2.5, 0.0, 1.0));  // 광원 빛 안은 그늘 얼룩을 걷는다
@@ -182,6 +224,13 @@ void fragment() {
 				float dir = mix(1.0, dadd, dk);  // 광원을 보는 면은 더 밝게, 등진 면은 덜
 				// 맵 기본 빛(광원 뺀)이 밝은 곳에서는 약하게, 어두운 곳일수록 빛 웅덩이가 산다
 				outc += g / i * e * dir * glow_gain * (1.0 - 0.75 * inf.b);
+			}
+			// 반사광: 세운 면(벽·인형·소품)은 앞쪽 0.7칸 바닥이 받은 광원 빛을 바닥 색으로 조금 되받는다
+			float side = 1.0 - smoothstep(0.88, 0.96, nrm.y);  // 바닥이 아닌 면(벽·세운 그림)
+			if (bounce_k > 0.0 && side > 0.25) {
+				vec3 gb = glow_soft(p + normalize(nrm.xz + vec2(0.0001)) * 0.7);
+				float away = clamp(1.4 - dadd, 0.15, 1.0);  // 광원을 바로 보는 면은 이미 밝다 — 등진 면 위주로
+				outc += gb * bounce_tint * bounce_k * side * away * (1.0 - 0.75 * inf.b);
 			}
 		}
 	}

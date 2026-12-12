@@ -23,6 +23,15 @@ uniform float g_shadow_k = 0.4;
 uniform float g_light_k = 0.42;
 uniform float g_dim = 0.95;
 
+// 빛 2단계(2026-12-12): 은은한 번짐(bloom_k — 불·밝은 빛 둘레 광채, 도트 해상도에서 두 고리 표본),
+// 해질녘 팔레트 당김(pull_k — dusk_palette.json 계단 색들의 부드러운 가중 평균 쪽으로 섞음: 딱 맞추지 않아 띠가 생기지 않는다).
+uniform float bloom_k = 0.4;
+uniform float bloom_thr = 0.86;  // 불꽃·빛나는 것만(빛 받은 벽·밝은 풀은 번지지 않게)
+uniform int dusk_n = 0;
+uniform vec3 dusk_rgb[48];
+uniform vec3 dusk_lab[48];
+uniform float pull_k = 0.28;
+
 const float BAYER[16] = float[16](
 	0.0, 8.0, 2.0, 10.0,
 	12.0, 4.0, 14.0, 6.0,
@@ -52,6 +61,23 @@ void fragment() {
 		}
 	}
 	c /= float(ss * ss);
+	if (bloom_k > 0.0) {
+		vec3 acc = vec3(0.0);
+		float wsum = 0.0;
+		for (int ring = 1; ring <= 3; ring++) {
+			float r = float(ring) * 2.5;
+			for (int k = 0; k < 8; k++) {
+				float a = 6.2831853 * (float(k) + 0.33 * float(ring)) / 8.0;
+				ivec2 q = clamp(px + ivec2(round(vec2(cos(a), sin(a)) * r)), ivec2(0), ivec2(lo_size) - 1);
+				vec3 s = texelFetch(TEXTURE, q * ss, 0).rgb;
+				float l = max(max(s.r, s.g), s.b);
+				float wr = 1.0 / float(ring);
+				acc += s * smoothstep(bloom_thr, 1.0, l) * wr;
+				wsum += wr;
+			}
+		}
+		c += acc / wsum * bloom_k;
+	}
 	float y = dot(c, vec3(0.299, 0.587, 0.114));
 	c = mix(vec3(y), c, saturation);
 	c = (c - 0.45) * contrast + 0.45;
@@ -70,6 +96,28 @@ void fragment() {
 		g = mix(g, g * tl, hi * g_light_k * (1.0 - keep));
 		g *= mix(g_dim, 1.0, keep);
 		c = mix(c, g, grade);
+	}
+	if (dusk_n > 0 && pull_k > 0.0) {
+		vec3 lab = oklab(clamp(c, 0.0, 1.0));
+		float chroma = length(lab.yz);
+		float keep = smoothstep(0.12, 0.2, chroma) * smoothstep(0.6, 0.85, lab.x);  // 불·효과·강조는 그대로
+		vec3 acc = vec3(0.0);
+		float wsum = 0.0;
+		for (int k = 0; k < 48; k++) {
+			if (k >= dusk_n) {
+				break;
+			}
+			vec3 dd = lab - dusk_lab[k];
+			dd.x *= 1.6;  // 밝기는 지키고 색조를 당긴다
+			float wk = exp(-dot(dd, dd) / 0.0025);
+			acc += dusk_rgb[k] * wk;
+			wsum += wk;
+		}
+		if (wsum > 1e-5) {
+			vec3 pc = acc / wsum;
+			pc *= dot(c, vec3(0.299, 0.587, 0.114)) / max(dot(pc, vec3(0.299, 0.587, 0.114)), 1e-3);  // 밝기는 원래대로
+			c = mix(c, pc, pull_k * (1.0 - keep) * smoothstep(1e-5, 1e-3, wsum));
+		}
 	}
 	if (pal_count > 0) {
 		ivec2 w = px + origin_px;
