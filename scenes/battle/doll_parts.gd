@@ -36,9 +36,12 @@ static func _ring(r: Node3D, g: Node3D, at: Vector3, rad: float, th: float, mt: 
 ## 해골(공 + 눈구멍 + 턱)
 static func _skull(r: Node3D, g: Node3D, at: Vector3, rad: float, m: Dictionary) -> void:
 	r._ball(g, rad, m["bone"], at, Vector3(1.0, 1.05, 0.9))
-	for s: float in [-1.0, 1.0]:
-		r._box(g, Vector3(rad * 0.42, rad * 0.42, 0.6), m["hole"], at + Vector3(s * rad * 0.38, rad * 0.05, rad * 0.75))
-	r._box(g, Vector3(rad * 1.1, rad * 0.5, rad * 1.2), m["bone"], at + Vector3(0, -rad * 0.75, 0.1))
+	for s: float in [-1.0, 1.0]:  # 눈구멍: 앞·옆(무기가 돌아가도 어느 쪽에서든 보이게)
+		r._ball(g, rad * 0.32, m["hole"], at + Vector3(s * rad * 0.4, rad * 0.05, rad * 0.72))
+		r._ball(g, rad * 0.28, m["hole"], at + Vector3(s * rad * 0.8, rad * 0.05, rad * 0.25))
+	r._box(g, Vector3(rad * 1.1, rad * 0.5, rad * 1.2), m["bone"], at + Vector3(0, -rad * 0.8, 0.1))
+	for k in 3:  # 이빨 틈
+		r._box(g, Vector3(0.5, rad * 0.45, rad * 1.25), m["hole"], at + Vector3((k - 1) * rad * 0.32, -rad * 0.8, 0.12))
 
 
 # ---------- 칼 ----------
@@ -303,9 +306,14 @@ static func blunt_head(r: Node3D, g: Node3D, head: String, L: float, wd: float, 
 				for i in 3:
 					r._ball(g, 0.6, dark, Vector3(out * (0.6 + i * 0.9), L * 0.95 - i * 1.2, 0))
 				hc = Vector3(out * 3.2, L * 0.95 - 4.4, 0)
-			r._ball(g, mr, blade, hc)
+			var big := head == "spiked" and absf(L) > 0.0  # 가시 철퇴: 작은 공 + 굵고 긴 가시(공처럼만 보이지 않게)
+			r._ball(g, mr * (0.72 if big else 1.0), blade, hc)
 			for k3: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD]:
-				r._cone(g, 0.6, 1.8, dark, hc + k3 * mr * 0.95, cone_rot(k3))
+				r._cone(g, 1.1 if big else 0.6, mr * 1.1 if big else 1.8, dark, hc + k3 * mr * (0.9 if big else 0.95), cone_rot(k3))
+			if big:
+				for k in 4:
+					var a := TAU * (float(k) + 0.5) / 4.0
+					_spike(r, g, hc + Vector3(cos(a), sin(a), 0) * mr * 0.5, Vector2(cos(a), sin(a)), 1.0, mr * 1.0, dark)
 		"crown":  # 위로 솟은 왕관 가시 고리
 			r._ball(g, mr * 0.75, blade, Vector3(0, y, 0))
 			_ring(r, g, Vector3(0, y - mr * 0.1, 0), mr * 0.7, 1.4, t)

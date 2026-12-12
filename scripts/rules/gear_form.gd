@@ -32,7 +32,7 @@ const THEME_COL := {"fire": "#ff8a3a", "frost": "#9ad8ff", "shadow": "#9a6ad8", 
 
 ## 무리(바탕 모양 → 부품 순서). 순서 앞일수록 실루엣이 크게 바뀌는 부품.
 const ORDER := {
-	"blade": ["guard", "blade", "adorn", "pommel", "adorn2"],
+	"blade": ["blade", "guard", "adorn", "pommel", "adorn2"],  # 날 먼저 — 두손 칼은 코등이가 손에 가린다
 	"axe": ["head", "adorn", "pommel", "adorn2", "spike"],
 	"blunt": ["head", "adorn", "pommel", "adorn2", "spike"],
 	"pole": ["head", "lugs", "adorn", "pommel", "adorn2"],
