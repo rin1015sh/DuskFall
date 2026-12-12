@@ -142,8 +142,16 @@ static func execute(world: Dictionary, c: Node, verb: String, item_id: String, t
 	return {"ok": false, "reason": "모르는 행동"}
 
 
+## 코팅 상태가 이 무기 공격에 안 듣는가 — 바른 세트(params sets)가 아닌 무기(던진 근접 무기는 근접 세트).
+static func coat_skips(inst: Dictionary, atk: Dictionary) -> bool:
+	var sets: Variant = inst.get("params", {}).get("sets")
+	if sets == null:
+		return false
+	return not ("ranged" if str(atk.get("kind", "")) == "ranged" and not atk.get("thrown", false) else "melee") in sets
+
+
 ## 무기에 바르기(BG3 코팅 — 보너스 행동): use.coat{condition, turns(기본 10)}를 바른 사람에게 건다.
-## 코팅 상태는 하나만(coating 묶음) — 상태 정의의 on_weapon_hit 훅이 명중마다 일한다(resolver._hit_riders).
+## 코팅은 무기 세트마다 하나(params sets — 바를 때 든 세트) — 상태 정의의 on_weapon_hit 훅이 그 세트 무기 명중마다 일한다(resolver._hit_riders).
 static func coat(world: Dictionary, c: Node, item_id: String) -> Dictionary:
 	var item := RulesDB.get_entry("item", item_id)
 	var co: Dictionary = item.get("use", {}).get("coat", {})
@@ -151,8 +159,21 @@ static func coat(world: Dictionary, c: Node, item_id: String) -> Dictionary:
 		return {"ok": false, "reason": "바를 것이 없다"}
 	if not load("res://scripts/rules/combat.gd").spend(c, "bonus"):
 		return {"ok": false, "reason": "보너스 행동이 없다"}
-	clear_group(c, "coating")
-	c.apply_condition(str(co["condition"]), int(co.get("turns", 10)), "item:" + item_id, {"group": "coating"})
+	var cid := str(co["condition"])
+	var sets: Array = [c.active_set]
+	for cond: Dictionary in c.conditions.duplicate():  # BG3: 코팅은 무기 세트(근접·원거리)마다 하나 — 이 세트의 옛 코팅만 지운다
+		var pr: Dictionary = cond.get("params", {})
+		if str(pr.get("group", "")) != "coating":
+			continue
+		var left: Array = pr.get("sets", ["melee", "ranged"]).filter(func(s: String) -> bool: return s != c.active_set)
+		if str(cond["id"]) == cid:
+			sets.append_array(left)  # 같은 코팅을 다른 세트에도 발라 두었으면 함께 남는다
+			c.remove_condition(cid)
+		elif left.is_empty():
+			c.remove_condition(str(cond["id"]))
+		else:
+			pr["sets"] = left
+	c.apply_condition(cid, int(co.get("turns", 10)), "item:" + item_id, {"group": "coating", "sets": sets})
 	load("res://scripts/rules/interact.gd").take(world, item_id, 1, c)
 	Dice.log_text("%s: %s 바르기" % [c.label(), item["name"]["ko"]])
 	return {"ok": true}

@@ -112,3 +112,15 @@ func test_weapon_coating() -> void:
 	assert_true(Actions.execute(w, f, "coat:oil_of_accuracy", Vector2i(0, 0))["ok"])
 	assert_false(f.has_condition("coat_basic_poison"), "코팅은 하나만")
 	assert_true(f.has_condition("coat_oil_of_accuracy"))
+	f.reset_turn()
+	f.inventory["basic_poison"] = 1
+	f.active_set = "ranged"
+	assert_true(Actions.execute(w, f, "coat:basic_poison", Vector2i(0, 0))["ok"])
+	assert_true(f.has_condition("coat_oil_of_accuracy"), "BG3: 코팅은 세트마다 하나 — 근접 세트 코팅은 남는다")
+	assert_true(f.has_condition("coat_basic_poison"))
+	g.remove_condition("poisoned")
+	f.active_set = "melee"
+	f.reset_turn()
+	Dice.force([19, 5, 1])
+	Actions.execute(w, f, "attack", Vector2i(1, 0))
+	assert_false(g.has_condition("poisoned"), "원거리 세트에 바른 독은 근접 명중에 안 듣는다")

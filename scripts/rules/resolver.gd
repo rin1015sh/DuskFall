@@ -504,7 +504,7 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 	if atk.get("weapon", false):
 		for a in attacker.active_conditions():
 			var effs: Array = a["def"].get("hooks", {}).get("on_weapon_hit", [])
-			if effs.is_empty():
+			if effs.is_empty() or load("res://scripts/rules/consumables.gd").coat_skips(a["instance"], atk):  # 코팅: 바른 세트만
 				continue
 			var inst: Dictionary = a["instance"]
 			var caster: Variant = inst.get("source")
