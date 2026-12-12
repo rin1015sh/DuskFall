@@ -10,7 +10,8 @@
 - B22: 생물·상태·표면의 source는 생물일 때도 문자열("spell_3"·"hide"·"hamstring")일 때도 있어 `==`가 스크립트 오류를 냈다(집중 깨질 때 정리가 끊겨 주문 구름 등이 남음).
   비교 15곳을 `is_same()`으로(이미 `is String`으로 막은 곳은 그대로). 시험 test_end_concentration_skips_creature_sourced_surface — 고치기 전 실패·후 통과 확인.
 - 나누기: 밖에서 안 부르는 정적 함수 묶음을 actions_weapon.gd(무기 액션 실행)·combat_monster.gd(몬스터 행동 효과)·combat_extra.gd(기회 공격 보조·공격 뒤 클래스 기능)로. 공개 API 그대로.
-- 확인: 테스트 951 통과, scene_smoke 해시 3개 같음. 나누기만 따로(직전 커밋 + 새 파일) sim_battle --classes를 직전 커밋 결과와 비교(결과는 다음 기록).
+- 확인: 테스트 951 통과, scene_smoke 해시 3개 같음. 나누기만 따로(직전 커밋 + 새 파일) sim_battle --classes를 직전 커밋 결과와 비교 — 조우 10개까지 같음(옮긴 함수의 스택 파일 이름만 다름).
+- 덤: sim_battle이 레벨 상한(12)을 넘는 조우(tier2_l13~tier3_l20)에서 캐릭터를 못 만들어 오류를 내던 것 → 상한 넘는 조우는 건너뜀(progression.json level_cap).
   resolver 나누기도 sim_battle --classes 조우 14개 전후 같음(오류 스택 줄 번호만 다름).
 
 ### resolver.gd 나누기(1,738 → 1,102줄)

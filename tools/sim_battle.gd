@@ -95,7 +95,12 @@ func _process(_d: float) -> bool:
 	_difficulty = str(args.get("difficulty", "normal"))
 	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
 	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else ENCOUNTERS.keys()
+	var cap: int = int(JSON.parse_string(FileAccess.get_file_as_string("res://data/rules/progression.json"))["level_cap"])
 	for id: String in ids:
+		if int(ENCOUNTERS[id]["level"]) > cap:
+			# 레벨 상한(progression.json level_cap)을 넘는 조우는 캐릭터를 만들 수 없다 — 상한을 올리면 다시 돈다
+			print("== %s: 레벨 %d > 상한 %d — 건너뜀" % [id, int(ENCOUNTERS[id]["level"]), cap])
+			continue
 		if args.has("classes"):
 			class_table(id, int(args.get("runs", "100")))
 		else:
