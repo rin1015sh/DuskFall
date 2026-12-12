@@ -33,7 +33,7 @@ description: 무기·갑옷·물약·두루마리·도구·음식(보급품)·�
      이 안에서 표현이 안 되는 효과(발동형·충전식)는 아직 장치가 없다 — 사용자에게 묻는다. 값은 SRD 희귀도 표(고급 400gp·희귀 4,000gp).
 5. 효과는 8단계 효과 모델로 쓴다. 표현이 안 되면 `script` + 효과 스크립트 + 테스트를 만든다.
 6. 도트 아이콘(32×32)을 다시 굽는다: `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/icon_bake.tscn` → assets/icons/items.png·items.json
-   (장비 = 인형 부품 — 외형은 cutout_looks·gear_form이 정함, 나머지 = 종류 틀 scenes/ui/icon_paint.gd·icon_food.gd — 이름 낱말로 틀을 고르니 새 음식 낱말이면 icon_food.gd KINDS·COLS에 한 줄).
+   (장비 = 외형 데이터로 2D — cutout_looks·gear_form이 정하고 scenes/ui/icon_weapon.gd·icon_ranged.gd·icon_wear.gd가 그림, 나머지 = 종류 틀 scenes/ui/icon_paint.gd·icon_food.gd — 이름 낱말로 틀을 고르니 새 음식 낱말이면 icon_food.gd KINDS·COLS에 한 줄).
    확인만: `-- --only=<id,...> --preview=<png> --scale=4`. 안 구우면 tests/test_item_icons.gd가 실패한다.
 7. `/verify` — `tests/test_content_smoke.gd`가 쓰는 아이템(물약·두루마리)을 모두 행동 목록에서 써 보고, `tests/test_equipment.gd`가 마법 물품을 모두 장착해 본다.
 

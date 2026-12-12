@@ -434,8 +434,8 @@ static func pixel_icon(item: String) -> Texture2D:
 		tex = at
 	else:
 		var e: Dictionary = preload("res://scripts/rules/equipment.gd").entry(item)
-		if not e.is_empty() and str(e.get("icon_path", "")) == "" and load("res://scenes/battle/doll_icon.gd").slot_of(item) == "":
-			tex = ImageTexture.create_from_image(load("res://scenes/ui/icon_paint.gd").paint(e))  # 새 아이템(아직 안 구움)
+		if not e.is_empty() and str(e.get("icon_path", "")) == "":
+			tex = ImageTexture.create_from_image(load("res://scenes/ui/icon_paint.gd").paint_id(item))  # 새 아이템(아직 안 구움)
 	_icon_cache[key] = tex
 	return tex
 

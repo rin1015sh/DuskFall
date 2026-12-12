@@ -34,7 +34,6 @@ var root: Node3D  # 돌리는 몸(방향)
 var j := {}  # 관절 이름 → Node3D
 var cam: Camera3D
 var _mats := {}
-var _gear_phase := false  # 장비를 짓는 동안 — 부품에 "gear" 표시
 var _rest := {}  # 관절 이름 → 쉬는 각(라디안 Vector3 — 짐승 인형 동작·날개)
 
 
@@ -212,8 +211,6 @@ func _mesh(parent: Node3D, mesh: Mesh, m: Material, pos: Vector3, rot := Vector3
 	mi.rotation_degrees = rot
 	mi.scale = scl
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	if _gear_phase:
-		mi.set_meta("gear", true)  # 착용 장비 부품(아이템 아이콘 굽기가 이것만 찍는다 — doll_icon.gd)
 	parent.add_child(mi)
 	return mi
 
@@ -685,9 +682,7 @@ func _shell(joint: String, r: float, len: float, m: Material, from := 0.0) -> vo
 
 
 func _build_gear() -> void:
-	_gear_phase = true
 	Gear.build(self)
-	_gear_phase = false
 
 
 # ---------- 동작 ----------
