@@ -86,7 +86,12 @@ static func stage(d: Node3D, slot: String) -> void:
 				if not mi.has_meta("gear"):
 					mi.material_override = void_m
 					mi.visible = true
+		var top := INF  # 갑옷: 목 위로 솟은 것(등 깃발)은 빼고 — 몸통이 작아지지 않게
+		if slot == "armor" and d.j.has("neck"):
+			top = (d.j["neck"] as Node3D).global_position.y + 2.0
 		for mi: MeshInstance3D in _meshes(sub, true):
+			if (mi.global_transform * mi.get_aabb().get_center()).y > top:
+				continue
 			if not _under_any(mi, skip):
 				mi.visible = true
 				keep.append(mi)
