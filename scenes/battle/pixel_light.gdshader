@@ -44,16 +44,7 @@ uniform float ao_k = 0.55;
 uniform float bounce_k = 0.32;
 uniform float px_unit = 64.0;  // 깊이 그림 화소 / 세계 1유닛(pixel_view.sync)
 uniform vec3 shade_ao = vec3(0.55, 0.53, 0.72);  // 맞닿은 그림자 색(푸른 보라 — 검정 아님)
-uniform vec3 bounce_tint = vec3(0.86, 0.72, 0.52);
-// 빛 3단계(2026-12-12): 안개(haze — 낮은 땅일수록 짙고 천천히 흐름, 곱하기 판이 (1 − t), 더하기 판이 안개색 × t),
-// 안개 속 광원 산란(scatter_k — 카메라 시선이 광원 곁을 지나면 공기가 빛남, 면 뒤 광원은 안 보임),
-// 빛줄기(shaft_k — 낮은 해 쪽으로 길게 늘어진 햇살, 벽 그림자 틈에서 갈라짐). 세기·색은 맵 빛으로(pixel_view._haze_for)
-uniform float haze_k = 0.0;
-uniform vec3 haze_col = vec3(0.7, 0.62, 0.5);
-uniform float scatter_k = 0.0;
-uniform float shaft_k = 0.0;
-uniform vec3 sun_col = vec3(0.95, 0.79, 0.47);  // dusk_palette tint.light
-uniform vec2 sun_dir = vec2(-0.7071, -0.7071);  // 해가 있는 쪽(북서 — map_view 드리운 그림자와 같다)  // 반사광 색 = 빛 × 흙·풀 바닥 색(dusk_palette earth 쪽)
+uniform vec3 bounce_tint = vec3(0.86, 0.72, 0.52);  // 반사광 색 = 빛 × 흙·풀 바닥 색(dusk_palette earth 쪽)
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
@@ -147,31 +138,6 @@ float contact_ao(vec2 uv, vec3 w, vec3 n, mat4 ip, mat4 iv) {
 	return clamp(occ / 4.0, 0.0, 1.0);
 }
 
-// 안개 양(0~1): 천천히 흐르는 옅은 덩어리 × 낮은 땅 — 맵 둘레가 아니라 세계 자리에 붙는다
-float haze_at(vec3 w, float tm) {
-	vec2 q = w.xz * 0.18 + vec2(tm * 0.035, tm * 0.015);
-	float wisp = vnoise(q) * 0.65 + vnoise(q * 2.7 + vec2(5.2, 1.3) - vec2(tm * 0.02, 0.0)) * 0.35;
-	float low = 1.0 - 0.55 * smoothstep(0.2, 2.5, w.y);  // 높은 곳(언덕·벽 윗면·서 있는 인형 머리)은 옅게
-	return haze_k * low * (0.45 + 0.75 * smoothstep(0.3, 0.75, wisp));
-}
-
-// 빛줄기: 해 쪽으로 거슬러 가며 벽 그림자를 몇 번 보고(공기가 햇빛을 받나), 해 방향으로 길게 늘인 줄무늬를 곱한다
-float shaft_at(vec2 p, vec2 g, vec2 uv0, float tm) {
-	float lit = 0.0;
-	for (int k = 1; k <= 4; k++) {
-		vec2 pk = p + sun_dir * float(k) * 0.9;
-		lit += texture(shadow_tex, (pk - l_origin) / l_size).r;
-	}
-	lit /= 4.0;
-	vec2 perp = vec2(-sun_dir.y, sun_dir.x);
-	float u = dot(g, perp);  // 줄무늬는 시선이 땅(높이 0)에 닿는 자리로 — 세운 그림(나무·인형) 위에서도 끊기지 않고 대각선으로 이어진다
-	float v = dot(g, sun_dir);
-	float stripe = vnoise(vec2(u * 1.1 + tm * 0.04, v * 0.08));
-	stripe = smoothstep(0.45, 0.85, stripe);
-	float edge = abs(lit - texture(shadow_tex, uv0).r);  // 그림자 틈 가장자리에서 더 또렷하게
-	return (stripe * 0.75 + edge * 0.5) * lit;
-}
-
 // 광원 빛(glow_tex)을 0.3칸 둘레 다섯 점 평균으로 — 칸 단위 시야선 가장자리를 부드럽게
 vec3 glow_soft(vec2 p) {
 	vec2 o = vec2(0.3, 0.0);
@@ -224,9 +190,6 @@ void fragment() {
 			vec3 gs0 = glow_soft(p);
 			float gi0 = max(max(gs0.r, gs0.g), gs0.b);
 			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, gi0) * (1.0 - 0.7 * inf.b));
-			if (haze_k > 0.0) {
-				outc *= 1.0 - haze_at(w, TIME);
-			}
 			if (ao_k > 0.0) {
 				// 바닥(위를 보는 면)에만 — 세운 그림(천막·인형 판)이 제 몸을 가리지 않게
 				// (세운 그림은 카메라를 보고 서 있어 노멀 y ≈ 0.78 — 바닥은 0.9 넘는 면만)
@@ -268,32 +231,6 @@ void fragment() {
 				vec3 gb = glow_soft(p + normalize(nrm.xz + vec2(0.0001)) * 0.7);
 				float away = clamp(1.4 - dadd, 0.15, 1.0);  // 광원을 바로 보는 면은 이미 밝다 — 등진 면 위주로
 				outc += gb * bounce_tint * bounce_k * side * away * (1.0 - 0.75 * inf.b);
-			}
-			if (haze_k > 0.0) {
-				float hz = haze_at(w, TIME);
-				outc += haze_col * hz;
-				// 안개 속 광원 산란: 이 화소의 시선(카메라 → 면)이 광원 곁을 지나면 그 빛이 공기에서 번진다
-				if (scatter_k > 0.0 && lamp_n > 0) {
-					vec3 fwd = -INV_VIEW_MATRIX[2].xyz;
-					for (int k = 0; k < 16; k++) {
-						if (k >= lamp_n) {
-							break;
-						}
-						vec3 lv = lamp_pos[k].xyz - w;
-						float front = dot(lv, -fwd);  // 광원이 면보다 카메라 쪽(앞)이어야 보인다
-						if (front < -0.2) {
-							continue;
-						}
-						float dl = length(cross(lv, fwd));  // 시선과 광원 사이 거리
-						float r = 0.8 + 0.05 * lamp_pos[k].w;  // 불 둘레 공기만(바닥 빛 웅덩이보다 훨씬 작게)
-						outc += lamp_col[k].rgb * scatter_k * (hz / max(haze_k, 0.001)) * exp(-(dl * dl) / (r * r)) * smoothstep(-0.2, 0.4, front);
-					}
-				}
-				if (shaft_k > 0.0) {
-					vec3 fw = -INV_VIEW_MATRIX[2].xyz;
-					vec2 gnd = (w + fw * (w.y / max(-fw.y, 0.05))).xz;
-					outc += sun_col * shaft_k * shaft_at(p, gnd, uv, TIME) * inf.b * (0.5 + hz / max(haze_k, 0.001) * 0.5);
-				}
 			}
 		}
 	}

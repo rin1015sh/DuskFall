@@ -334,7 +334,6 @@ func set_dyn_lights(lights: Array) -> void:
 ## mv(map_view)를 주면 광원 위치도 넣어 면 방향(노멀)으로 비춘다(2026-12-12 — LightField.lamps).
 func set_lighting(d: Dictionary, mv: Node = null) -> void:
 	if mv != null:
-		_haze_for(mv.map)
 		_lamps = LightField.lamps(mv.grid, mv.ground_at, mv._light_color)
 		_lamp_t = 0
 		_pick_lamps()
@@ -389,41 +388,6 @@ func _setup_light2() -> void:
 	_post.set_shader_parameter("dusk_rgb", rgb)
 	_post.set_shader_parameter("dusk_lab", lab)
 	_post.set_shader_parameter("dusk_n", n)
-
-
-## 빛 3단계(2026-12-12): 안개·광원 산란·빛줄기 세기와 색 — 맵 빛 단계로 기본값, 맵 art.haze(숫자 = 세기 배수, false = 끔)로 바꿈.
-## 밝은 맵 = 옅은 따뜻한 먼지빛 + 햇살 줄기, 어스름 = 서늘한 안개 + 약한 줄기, 어둠 = 푸른 보라 밤안개 + 광원 산란(줄기 없음).
-## 비교 --light3=0, 하나씩 --haze=0 --shafts=0.
-func _haze_for(map: Dictionary) -> void:
-	var ua := OS.get_cmdline_user_args()
-	var lv := String(map.get("light", "bright"))
-	var hz := 0.035
-	var col := Color(0.78, 0.68, 0.52)
-	var shaft := 0.2
-	var scatter := 0.5
-	match lv:
-		"dim":
-			hz = 0.06
-			col = Color(0.5, 0.5, 0.6)
-			shaft = 0.08
-			scatter = 0.8
-		"dark":
-			hz = 0.08
-			col = Color(0.16, 0.15, 0.24)
-			shaft = 0.0
-			scatter = 1.0
-	var art: Dictionary = map.get("art", {}) if map.get("art") is Dictionary else {}
-	var mult: Variant = art.get("haze", 1.0)
-	var k := 0.0 if mult is bool and not mult else (float(mult) if (mult is float or mult is int) else 1.0)
-	if "--light3=0" in ua or "--haze=0" in ua:
-		k = 0.0
-	if "--shafts=0" in ua:
-		shaft = 0.0
-	for m in _light_mats:
-		m.set_shader_parameter("haze_k", hz * k)
-		m.set_shader_parameter("haze_col", Vector3(col.r, col.g, col.b))
-		m.set_shader_parameter("scatter_k", scatter * 0.12 * k)
-		m.set_shader_parameter("shaft_k", shaft * k)
 
 
 ## 광원이 많으면(큰 맵) 카메라에서 가까운 LAMP_MAX개만 빛 판에 넣는다
