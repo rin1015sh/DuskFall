@@ -117,6 +117,7 @@
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
 | 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` (외형: `--hairs=hair_long,hair_braid --body=body_f --hair_color=#d8c27a --beard=`, 줄마다 눈 `--eyes=`·수염 `--beards=`) | 인형 동작·장비·머리 모양 손볼 때 |
 | 인형 동작 도트 점검 | doll_sheet 시트(`--scale=1 --frames=8 --dirs=0,2,3,1`) → 외톨이 점·1도트 구멍·창 가장자리 잘림 목록 | `python3 tools/doll_check.py <png> idle,walk [--diag]` | 동작 키·무기 모양·인형 창 크기 손본 뒤 |
+| 무기 스킬 동작 | tools/skill_motions.py의 동작 표 → data/rules/body_templates.json 보통 체형 doll_anims(wa_* + 근접 _2h) | `python3 tools/skill_motions.py` (`--check` = 빠진 액션만) | 무기 액션 추가·스킬 동작 손볼 때(tests/test_skill_motions.gd가 빠진 동작·박자를 잡는다) |
 | 눈 모양 시트(외형) | tools/make_eyes.py 안 도트 문자 → assets/ui/creation/eyes.png(열쇠 색 — 초상이 눈 색으로 칠함, 가져오기 무손실 compress/mode=0) | `python3 tools/make_eyes.py` 후 `godot --headless --path . --import` | 눈 모양 추가·수정(appearance.json eye_styles cell과 순서 맞춤) |
 | 외형 확인 시트(초상) | appearance.json → png(머리 모양 전부·눈 전부·수염 전부) | `godot --headless --path . -s res://tools/appearance_sheet.gd -- --out=<png> --species=elf --body=body_f` | 외형 데이터·초상 손볼 때 |
 | 아이템 도트 아이콘(32×32) | 모두 2D 도트: 장비 = 외형 데이터(scenes/ui/icon_weapon.gd·icon_ranged.gd·icon_wear.gd), 나머지 = 종류 틀(scenes/ui/icon_paint.gd·icon_food.gd) → assets/icons/items.png + items.json(가져오기 무손실 compress/mode=0) | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/icon_bake.tscn` (미리보기 `-- --only=a,b --preview=<png> --scale=4`, `--cat=food`) | 아이템 추가·장비 외형·틀 손볼 때(tests/test_item_icons.gd가 빠진 것을 잡는다) |
@@ -171,6 +172,7 @@
 | 2026-12-12 | 2차(사용자 피드백 — "판금이 흰 가죽옷 같고 슬라임처럼 뭉친다, 칼날 텍스처가 더럽다, 얼굴이 구슬 같다"): 갑옷을 계열(천·가죽·생가죽·중갑·중갑옷)마다 부위로 나눠 짓기(흉갑·배 판·목 가리개·겹 어깨·팔꿈치·무릎·허리 판, 로브 자락·소매), 쇠는 반사 띠 음영 + 가장자리 어둡게, 칼날은 잡음 없는 두 단 + 날 선, 얼굴은 깎은 면(8각 머리통 + 6각 턱). 등급 = 계열별 부품 순서 + 청동·금 테 + 주제 옷·날 쇠 색(채도 낮춤) | 참고 그림(분리된 판·짙은 틈·광택·금 테·털 깃·차분한 색). 판 사이 틈과 깎은 면이 도트 단위에서 경계를 만든다. 시뻘건 불칼 같은 원색은 양산형으로 보여 피함 |
 | 2026-12-12 | 소지품 아이콘 = 32×32 도트(옛 정사각 그림 대신). 장비는 입은 모습과 같은 인형 부품을 아이콘 자세로 찍음(무기 대각선·갑옷 앞모습 팔 벌림·투구 속 그늘·장화 비스듬한 옆), 장갑은 32칸에서 덩어리라 외형 데이터로 2D. 그 밖은 종류 틀(물약 병 모양 = 등급·효과 색, 두루마리 굴대 = 주문 레벨·봉인 = 학파, 음식 30여 틀 = 이름 낱말, 반지·목걸이 금속 = 등급·보석 = 주제). 바깥 외곽선 = 옆 그림 색의 아주 짙은 단 | 사용자: "외형 데이터로 그리기"·32×32. 입은 모습과 아이콘이 같아야 등급 차이가 소지품에서도 보인다. 한 장 아틀라스라 파일 하나·불러오기 한 번 |
 | 2026-12-12 | 아이콘 2차: 장비도 인형을 찍지 않고 외형 데이터로 2D 도트(3D 캡처는 32칸에서 투구가 찌그러진 깡통·원거리 무기가 활 하나·크기 들쭉날쭉). 구도 고정 = 무기 한 대각선(손잡이 왼쪽 아래 → 끝 오른쪽 위)·나머지 가운데 26칸. 명암 = 법선 5단 + 모서리 깎기(금속 판 위·왼쪽 밝은 날) + 날 능선(빛 쪽 절반 밝음·날 끝 흰 줄) + 반짝임 점. 갑옷 = 온몸 대신 가슴·어깨 반신(목 구멍 = 빈 갑옷 속, 바탕 갑옷 무늬 — 판·사슬·비늘·띠·가죽·징·누빔·털). 물약 = 두꺼운 유리 둘레·빈 속·수면·반사광·흰 반달 빛. 원거리 = 석궁 셋(크기·쇠 활·감개·권총 손잡이)·무릿매·채찍·다트·바람총·머스킷·권총 각자 모양 | 사용자: 투구 깡통 같음·원거리가 활밖에 안 보임·구도 들쭉날쭉·포션 입체감 없음·포인트와 명암·갑옷이 아기옷 — 전체 형상 말고 빨리 알아보게 |
+| 2026-12-12 | 무기 스킬 48개는 저마다 동작(이름 = 액션 id), 데이터는 생성기(tools/skill_motions.py)로 — 근접 맞음 0.26·원거리 놓음 0.5 박자 유지, 두손은 쉬는 자세만 바꿔 자동 변형 | 사용자 요청 "무기 스킬들마다 캐릭터 모션도 새로" — 키 수만 줄이 수만 줄이라 손으로 쓰지 않고 짧은 표에서 만든다 |
 
 ## 5. 할 일 (아트)
 

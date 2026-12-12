@@ -544,7 +544,7 @@ static func _do_attack(world: Dictionary, attacker: Node, target: Node, atk: Dic
 		res["reason"] = res.get("reason", "")
 	else:
 		if not attacker.has_meta("monster"):
-			load("res://scripts/rules/actions.gd").follow_through(attacker, target, atk, res)  # 끈기(무기 액션 반응)
+			load("res://scripts/rules/weapon_reactions.gd").follow_through(attacker, target, atk, res)  # 끈기(무기 액션 반응)
 		var rq: Variant = world.get("reactions")
 		if rq != null and not atk.get("opportunity", false) and not str(atk.get("name", "")).begins_with("파수"):
 			rq.after_attack(res)  # 파수(반응 재주)

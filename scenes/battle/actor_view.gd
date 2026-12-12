@@ -202,10 +202,12 @@ func _setup_cutout(c: Node) -> void:
 	EventBus.on_after_attack_roll.connect(_on_attack_anim)
 	EventBus.on_spell_cast.connect(_on_cast_anim)
 	EventBus.on_damage_taken.connect(_on_hit_anim)
+	EventBus.on_weapon_action.connect(_on_weapon_action)
 
 
 func _exit_tree() -> void:
-	for pair: Array in [[EventBus.on_after_attack_roll, _on_attack_anim], [EventBus.on_spell_cast, _on_cast_anim], [EventBus.on_damage_taken, _on_hit_anim]]:
+	for pair: Array in [[EventBus.on_after_attack_roll, _on_attack_anim], [EventBus.on_spell_cast, _on_cast_anim], [EventBus.on_damage_taken, _on_hit_anim],
+			[EventBus.on_weapon_action, _on_weapon_action]]:
 		if (pair[0] as Signal).is_connected(pair[1]):
 			(pair[0] as Signal).disconnect(pair[1])
 
@@ -226,6 +228,10 @@ func _on_attack_anim(res: Dictionary) -> void:
 			if str(creature.get_meta("doll_set", "melee")) != want:
 				creature.set_meta("doll_set", want)
 				_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))
+		var skill := _skill_anim(atk, res)  # 무기 스킬 동작(2026-12-12 — tools/skill_motions.py)
+		if skill != "":
+			_rig.play(skill)
+			return
 		if str(atk.get("kind", "melee")) == "ranged":
 			_rig.play("attack_ranged")
 			return
@@ -241,6 +247,30 @@ func _on_attack_anim(res: Dictionary) -> void:
 		get_tree().create_timer(maxf(at - 0.1, 0.0)).timeout.connect(func() -> void:
 			if _rig != null and _rig.anim in ["idle", "walk"]:
 				_rig.play("dodge"))
+
+
+## 무기 스킬 공격의 동작 이름(없으면 ""): 스킬 id 동작이 공격 종류(근접·원거리)와 맞으면 그것,
+## 원거리 무기로 쓴 기법·묘기는 wa_shot, 정밀 공격(주사위를 더한 공격)은 wa_m_precision_attack.
+func _skill_anim(atk: Dictionary, res: Dictionary) -> String:
+	var ranged := str(atk.get("kind", "melee")) == "ranged"
+	var key := str(atk.get("weapon_action", ""))
+	if key == "" and res.get("precision", false) and not ranged:
+		key = "wa_m_precision_attack"
+	if key == "" or _rig == null or not _rig.has_method("anims"):
+		return ""
+	var a: Dictionary = _rig.anims().get(key, {})
+	if not a.is_empty() and bool(a.get("ranged", false)) == ranged:
+		return key
+	return "wa_shot" if ranged and _has_anim("wa_shot") else ""
+
+
+## 무기 액션을 썼다(공격 굴림 없는 자세·지휘·도발 등도) — 같은 이름 동작을 이미 막 시작했으면 다시 틀지 않는다
+func _on_weapon_action(ctx: Dictionary) -> void:
+	if _rig == null or ctx.get("creature") != creature or _rig.anim == "down":
+		return
+	var key := str(ctx.get("key", ""))
+	if _has_anim(key) and not (_rig.anim.begins_with("wa_") and _rig.anim_t < 0.05):  # 공격 신호가 이미 알맞은 동작을 틀었으면 그대로
+		_rig.play(key)
 
 
 func _has_anim(name: String) -> bool:

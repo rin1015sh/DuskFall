@@ -77,6 +77,13 @@ func _yaw(name: String, t: float) -> float:
 		return lerp_angle(base, target, clampf(t / 0.3, 0.0, 1.0))
 	if name == "rise":  # 누운 방향에서 일어나며 바라보던 쪽으로
 		return lerp_angle(target, base, clampf(t / 0.42, 0.0, 1.0))
+	var sp: Array = anims().get(name, {}).get("keys", {}).get("spin", [])
+	if not sp.is_empty():  # 몸 돌기(휩쓸기 — 키 spin [초, [도, 0, 0]], fps 박자로 끊음)
+		var a: Dictionary = anims()[name]
+		var tt := minf(t, float(a.get("length", 1.0)))
+		if float(a.get("fps", 0.0)) > 0.0:
+			tt = floorf(tt * float(a["fps"]) + 0.0001) / float(a["fps"])
+		return base + deg_to_rad(_sample3(sp, tt, false).x)
 	return base
 
 
@@ -765,6 +772,8 @@ func pose(name: String, t: float) -> void:
 		var v := _sample3(keys[id], tt, step)
 		if id == "hips_pos":
 			j["hips"].position += v
+		elif id == "spin":
+			continue
 		elif j.has(id):
 			j[id].rotation = Vector3(deg_to_rad(v.x), deg_to_rad(v.y), deg_to_rad(v.z))
 	if carry:  # 장대: 오른손으로 몸 옆에 곧게 짚고(지팡이처럼), 왼팔은 보통 서 있기·걷기 그대로
@@ -774,7 +783,7 @@ func pose(name: String, t: float) -> void:
 	elif two and name in ["idle", "walk"]:
 		_hold_2h(IDLE_2H_TILT)
 	# 두손 무기: 왼손이 무기 자루(grip2)를 쥐게 왼팔을 맞춘다(서 있기·걷기·근접 공격)
-	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_")) and name != "attack_ranged":
+	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_") or name.begins_with("wa_")) and name != "attack_ranged":
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
 	_posture(name)
 

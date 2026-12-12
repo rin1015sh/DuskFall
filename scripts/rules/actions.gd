@@ -512,7 +512,10 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 		var tgt: Variant = cell if str(def_of(key).get("target", "self")) == "cell" else t  # 칸을 고르는 기능(땅의 도움)은 칸을
 		return Features.use(world, c, key.trim_prefix("feature:"), tgt)
 	if key.begins_with("wa_"):
-		return _weapon_action(world, c, key, t)
+		var wr := _weapon_action(world, c, key, t)
+		if wr.get("ok", false):
+			EventBus.on_weapon_action.emit({"creature": c, "key": key, "target": t})  # 화면: 공격 굴림이 없는 무기 액션(자세·지휘·재정비·조롱)도 동작
+		return wr
 	if key.begins_with("entity:"):
 		return _entity_action(world, c, key.trim_prefix("entity:"), cell, t)
 	match key:
@@ -795,6 +798,7 @@ static func _weapon_action(world: Dictionary, c: Node, key: String, t: Node) -> 
 	if wa.get("half_damage", false):
 		atk["half_damage"] = true
 	atk["name"] = str(wa.get("name", {}).get("ko", wa["id"]))
+	atk["weapon_action"] = key  # 화면: 무기 액션 동작(actor_view)
 	var res := Combat._do_attack(world, c, t, atk)
 	if not res.get("ok", true):
 		return res
@@ -911,6 +915,7 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 		return {"ok": true, "save": svo}
 	var atk := Combat.build_weapon_attack(c, wid)
 	atk["name"] = name
+	atk["weapon_action"] = key  # 화면: 무기 액션 동작(actor_view)
 	if wa.has("damage"):
 		var mod0 := 0 if wa.get("no_mod", false) else int(atk["ability_mod"])
 		atk["damage"] = [{"dice": "%s%+d" % [wa["damage"], mod0] if mod0 != 0 else str(wa["damage"]),
@@ -1039,21 +1044,6 @@ static func _wa_condition(c: Node, key: String, t: Node, res: Dictionary) -> voi
 		if wa.has("double_turns_cap") and c.has_cap(str(wa["double_turns_cap"])):
 			turns *= 2  # 석궁 명수: 관통 사격 상처 2배
 		t.apply_condition(str(wa["condition"]), turns, c)
-
-
-## 끈기(무기 액션 반응, 횟수 제한 없음): 근접 무기 공격이 빗나가면 반응으로 근력 수정치(최소 1) 타격 피해.
-## 상시 설정 options["wa_follow_through"](기본 켬). Combat._do_attack 뒤 빗나감에서 부른다.
-static func follow_through(c: Node, t: Node, atk: Dictionary, res: Dictionary) -> void:
-	if res.get("hit", true) or not res.get("valid", false) or t == null or t.dead or atk.get("kind", "") != "melee" or not atk.get("weapon", false):
-		return
-	if str(c.options.get("wa_follow_through", "on")) != "on" or not c.can_react():
-		return
-	var wid := str(atk.get("weapon_id", ""))
-	if not "wa_follow_through" in weapon_actions_for(c) or _wa_weapon(c, "wa_follow_through") != wid:
-		return
-	c.turn["reaction"] = int(c.turn.get("reaction", 1)) - 1
-	res["follow_through"] = Resolver.apply_damage(t, [{"amount": maxi(1, c.ability_mod("str")), "damage_type": "bludgeoning"}], {"attacker": c})
-	Dice.log_text("%s 끈기: 빗나갔지만 %d" % [c.label(), maxi(1, c.ability_mod("str"))])
 
 
 # ======================================================================

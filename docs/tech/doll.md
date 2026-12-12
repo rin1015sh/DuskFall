@@ -29,6 +29,11 @@
   맞음(뒤로 젖혀 밀림·팔 벌어짐), 피하기 dodge(빗나간 대상이 맞는 순간 옆으로 몸을 빼며 팔을 들어 막음), 점프 jump(웅크림 → 팔을 휘두르며 솟아 다리를 접음 → 웅크려 착지 — 한 번에 2~6칸 옮기면),
   밀치기 shove(두 손을 가슴에 모음 → 내딛으며 밀어냄 — 플레이어 밀치기만, AI 밀치기는 아직), 일어나기 rise(쓰러진 뒤 다시 서면 — 앉음 → 웅크림 → 섬, 누운 방향에서 바라보던 쪽으로 되돎),
   쓰러짐(down — 무릎 꺾임 → 뒤로 넘어져 누운 채, 화면 가로로 눕게 넘어지며 돈다; actor_view는 인형이면 판을 돌리지 않고 이 동작). 확인 시트: `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --species= --anim=idle,walk`.
+- 무기 스킬 동작(2026-12-12): 무기 액션 48개(data/rules/weapon_actions.json)마다 동작 이름 = 액션 id(wa_sweep 등), 근접은 두손 변형 _2h(쉬는 자세만 두손 쥔 자세, 왼팔은 IK), 원거리는 `"ranged": true`(활·석궁 — 놓는 순간 0.5), 원거리 무기로 쓴 기법·묘기는 wa_shot.
+  만드는 곳 tools/skill_motions.py(동작을 짧게 적어 body_templates.json 보통 체형 doll_anims에 써 넣음 — 손으로 고치지 말고 이 파일을 고쳐 다시 돌린다). 근접 맞음 키 0.26·원거리 놓음 0.5(vfx 박자, tests/test_skill_motions.gd가 검사).
+  몸 돌기 키 spin([초, [도, 0, 0]] — doll_rig._yaw가 바라보는 쪽에 더함: 휩쓸기·쓸어 베기·넘어뜨리기·현혹 사격·베기 묘기).
+  규칙 → 화면: 공격 attack["weapon_action"] = 액션 id(_weapon_action·_special_attack·반격), 정밀 공격 res["precision"], 모든 무기 액션 EventBus.on_weapon_action({creature, key, target})(자세·지휘·도발처럼 공격 없는 것도 — 밀고 들어가기는 scripts/rules/weapon_reactions.gd).
+  actor_view._skill_anim(공격 신호 — 동작의 ranged가 공격 종류와 맞을 때만)·_on_weapon_action(같은 프레임에 이미 튼 wa_ 동작이면 그대로). 확인 `doll_sheet -- --anim=wa_sweep,wa_impale --times=0.1,0.18,0.26,0.36,0.5,0.7 --weapon=greatsword`.
   몬스터 그림은 도트 변환본 assets/pixel_actors(tools/pixelize_actors.py — 같은 이름의 큰 원화 assets/monsters(에셋팩 반실사)에서, 키 84 × 크기 배율 화소로 축소(몬스터만 지형 도트보다 2배 촘촘 — 2026-11-27 결정; 2배 → 쿠와하라 → 평균), 대비 키우기(평균 밝기 유지), 명암 테(왼쪽 위 밝게·오른쪽 아래 어둡게), 그림별 팔레트, 테두리는 굽지 않음(화면 외곽선이 1도트로) — 그림 1화소 = 지형 도트 절반).
 - 캐릭터 생성·외형(2026-12-04): 생성 화면 scenes/ui/character_creation.gd(BG3 배치 — 진행 목록·아이콘 격자·가운데 실제 인형·오른쪽 요약, 상태 creation_model.gd), 게임 시작 때 맵 고르기 뒤 → WorldBuilder leader_spec(같은 클래스 자리, 파티 맨 앞, `--create=0` 끔).
   외형 data/rules/appearance.json(체형 body_m·body_f = 종족마다 성별 하나, 피부 팔레트, 머리 모양 parts, 머리·눈 색, 눈 모양 cell = assets/ui/creation/eyes.png, 수염) → spec.appearance → Cutout.look 덮어쓰기

@@ -3,7 +3,7 @@
   "files": {
     "scenes/battle/battle_scene.gd": 3451,
     "scenes/battle/map_view.gd": 2348,
-    "scripts/rules/actions.gd": 1317,
+    "scripts/rules/actions.gd": 1307,
     "scripts/rules/combat.gd": 1241,
     "scripts/rules/resolver.gd": 1738
   }

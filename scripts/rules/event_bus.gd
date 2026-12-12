@@ -49,6 +49,8 @@ signal on_save_failed(ctx: Dictionary)
 signal on_attack_missed(ctx: Dictionary)
 ## 시전 시작
 signal on_spell_cast(ctx: Dictionary)
+## 무기 액션을 썼다(화면 동작 — {creature, key, target}). 공격 굴림이 있는 것은 attack["weapon_action"]도 붙는다
+signal on_weapon_action(ctx: Dictionary)
 ## 상태가 붙음
 signal on_condition_applied(creature: Object, condition_id: String)
 ## 상태가 풀림

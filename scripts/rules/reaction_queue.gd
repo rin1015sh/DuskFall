@@ -255,6 +255,7 @@ func _on_miss(res: Dictionary) -> void:
 		var die: String = load("res://scripts/rules/actions.gd").special_die(t, "superiority_dice")
 		atk["damage"] = atk["damage"] + [{"dice": die, "damage_type": atk["damage"][0]["damage_type"]}]
 		atk["name"] = "반격"
+		atk["weapon_action"] = "wa_m_riposte"  # 화면: 반격 동작
 		atk["opportunity"] = true
 		Combat._do_attack(world, t, attacker, atk, true))  # 반응 설정(끔·묻기)을 따른다 — 전에는 offer를 거치지 않았다
 

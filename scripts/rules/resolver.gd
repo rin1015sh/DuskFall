@@ -97,8 +97,8 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		var pdie: String = load("res://scripts/rules/actions.gd").special_die(attacker, "superiority_dice")
 		if res["total"] + int(pdie.get_slice("d", 1)) >= res["ac"] + res["ac_bonus"]:
 			attacker.spend_resource("superiority_dice")  # 정밀 공격(기법): 빗나가면 우월 주사위를 명중 굴림에
-			var pr: int = Dice.roll(pdie, "정밀 공격")["total"]
-			res["total"] += pr
+			res["total"] += int(Dice.roll(pdie, "정밀 공격")["total"])
+			res["precision"] = true  # 화면: 정밀 공격 동작
 			_decide_hit(res)
 	if not res["hit"] and res["natural"] != 1 and attacker.has_cap("guided_strike") and str(attacker.options.get("guided_strike", "on")) == "on" \
 			and attacker.resource("channel_divinity") > 0 and res["total"] + 10 >= res["ac"] + res["ac_bonus"]:
