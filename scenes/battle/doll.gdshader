@@ -2,7 +2,7 @@ shader_type spatial;
 // 간이 3D 인형(doll_rig.gd) 재질: 빛 없이(unshaded) 왼쪽 위(살짝 앞) 빛과 면 방향으로 음영을 직접 끊는다 — 맵 키트 그림(반실사 어두운 판타지,
 // 쿠와하라로 뭉친 붓 자국 같은 얼룩)에 맞게: 단 경계를 부위 자기 좌표의 뭉친 얼룩 잡음으로 흔들어 깔끔한 띠 대신 붓 자국 덩어리로,
 // 재질마다 색 계단(kind): 0 피부(부드럽게·그늘 붉게) · 1 천(대비 낮게·결) · 2 가죽(따뜻·긁힌 결) · 3 쇠(대비 크게 — 어두운 반사 띠·작은 밝은 빛점·흠집)
-// · 4 머리카락(결 줄) · 5 나무(결 줄). 색은 채도를 조금 낮추고 어둡게 눌러 맵 색과 맞춘다(그늘은 차갑게, 밝은 쪽은 따뜻하게).
+// · 4 머리카락(결 줄) · 5 나무(결 줄) · 6 날(깨끗한 두 단 + 밝은 날 선 — 2026-12-12). 색은 채도를 조금 낮추고 어둡게 눌러 맵 색과 맞춘다(그늘은 차갑게, 밝은 쪽은 따뜻하게).
 //   pattern: 0 없음 · 1 사슬(고리 얼룩) · 2 비늘(반달 줄) · 3 징(드문 밝은 점) · 4 단색(눈 — 음영 없음) · 5 누빔(가로 홈) · 6 띠(굵은 가로 띠)
 //   무늬·얼룩은 부위 자기 좌표(lp)로 — 움직여도 몸에 붙어 있다.
 render_mode unshaded, cull_back, depth_draw_opaque;
@@ -19,10 +19,12 @@ uniform vec3 rim_col : source_color = vec3(1.0, 0.92, 0.7);
 
 varying vec3 wn;
 varying vec3 lp;
+varying vec3 nloc;
 
 void vertex() {
 	wn = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	lp = VERTEX;
+	nloc = NORMAL;
 }
 
 float h3(vec3 p) {
@@ -46,7 +48,7 @@ void fragment() {
 	} else {
 		c = desat(c, 0.1) * 0.92;  // 맵 색에 맞춰 채도·밝기를 조금 누름(맵보다는 덜 — 캐릭터가 바닥에서 도드라지게)
 		float n = blot(lp);
-		float rough = kind == 3 ? 0.22 : (kind == 0 ? 0.14 : 0.34);
+		float rough = kind == 3 ? 0.04 : (kind == 0 ? 0.06 : 0.3);
 		float d = dot(normalize(wn), normalize(light_dir)) + (n - 0.5) * rough;
 		if (kind == 4 || kind == 5) {
 			// 결 줄: 머리카락·나무는 한 방향으로 긴 얼룩
@@ -56,14 +58,29 @@ void fragment() {
 		vec3 warm = vec3(1.0, 0.9, 0.7);
 		vec3 cool = vec3(0.16, 0.18, 0.3);
 		vec3 o;
+		vec3 vn0 = normalize(NORMAL);
+		float facing = clamp(dot(vn0, normalize(VIEW)), 0.0, 1.0);
 		if (kind == 3) {
-			// 쇠: 가운데 어두운 반사 띠 + 밝은 쪽 끝에만 작은 빛점, 그늘은 깊고 차갑게
-			vec3 deep = mix(c * 0.32, cool, 0.3);
+			// 쇠(2026-12-12 다시 — 흰 가죽처럼 보이지 않게): 거울 반사 띠. 반사 방향이 위(하늘)면 밝게, 지평선이면 짙은 띠, 아래(땅)면 따뜻한 중간 —
+			// 단 경계를 잡음 없이 깔끔하게 끊어 광택 판으로. 빛 쪽 면 + 반사 하늘이 겹치면 흰 빛점.
+			vec3 R = (INV_VIEW_MATRIX * vec4(reflect(-normalize(VIEW), vn0), 0.0)).xyz;  // 세계 기준 반사 방향(위 = 하늘)
+			float t = dot(normalize(wn), normalize(light_dir)) + (R.y + 0.64) * 0.5 + (n - 0.5) * 0.04;  // 빛 쪽 면 → 밝게, 위를 향할수록(하늘 반사) 더 밝게. 세운 앞면 ≈ 0.35
+			vec3 spec = mix(c * 1.3, vec3(1.0, 0.97, 0.9), 0.4);
+			vec3 hi = mix(c * 1.18, vec3(0.86, 0.9, 1.0), 0.15);
 			vec3 base = c * 0.72;
-			vec3 band = mix(c * 0.5, cool, 0.12);
-			vec3 hi = mix(c * 1.08, warm, 0.12);
-			o = d > 0.8 ? mix(hi, vec3(1.0, 0.97, 0.88), 0.35) : (d > 0.5 ? hi : (d > 0.22 ? base : (d > 0.0 ? band : deep)));
-			if (h3(floor(lp * 1.1) + 21.0) > 0.93) o *= 0.7;  // 흠집
+			vec3 band = mix(c * 0.28, cool, 0.4);
+			vec3 ground = mix(c * 0.62, vec3(0.42, 0.32, 0.22), 0.22);
+			o = t > 1.0 ? spec : (t > 0.52 ? hi : (t > 0.18 ? base : (t > -0.3 ? band : ground)));  // 짙은 띠 너머는 땅 반사(따뜻한 중간) — 쇠 느낌
+		} else if (kind == 6) {
+			// 날(깨끗한 칼날 — 잡음·흠집 없음): 앞뒤 면은 가운데 등줄로 두 단(한쪽 밝게), 옆면(날 끝)은 밝은 날 선
+			vec3 nl = normalize(nloc);
+			if (abs(nl.x) > 0.6) {
+				o = mix(c * 1.3, vec3(1.0, 0.98, 0.94), 0.45);
+			} else if (abs(nl.z) > 0.6) {
+				o = lp.x * sign(nl.z) < 0.0 ? mix(c * 1.25, vec3(0.92, 0.95, 1.0), 0.25) : mix(c * 0.55, cool, 0.18);
+			} else {
+				o = c * 0.9;
+			}
 		} else {
 			float lo_k = kind == 0 ? 0.72 : 0.6;
 			vec3 lo = kind == 0 ? mix(c * lo_k, vec3(0.42, 0.18, 0.2), 0.12) : mix(c * lo_k, cool, 0.16);
@@ -71,6 +88,10 @@ void fragment() {
 			vec3 hi = mix(c * 1.1, warm, kind == 1 ? 0.06 : 0.1);
 			o = d > 0.6 ? hi : (d > 0.12 ? c : (d > -0.35 ? lo : deep));
 			if (kind == 1 || kind == 2) o *= 0.94 + h3(floor(lp * 0.9) + 5.0) * 0.1;  // 천·가죽 결
+		}
+		// 부위 테두리(2026-12-12): 둥근 부위의 시선과 거의 직각인 가장자리를 짙게 — 겹친 판·부위가 뭉치지 않고 경계가 선다(쇠는 더 강하게)
+		if (kind != 6 && facing < 0.2) {
+			o *= kind == 3 ? 0.45 : (kind == 0 ? 0.8 : 0.62);
 		}
 		if (pattern != 0) {
 			vec2 g = vec2(atan(lp.x, lp.z) * 2.2, lp.y) / pat_step;  // 둘레 방향 × 높이
@@ -96,7 +117,7 @@ void fragment() {
 		vec3 vn = normalize(NORMAL);
 		float edge = 1.0 - clamp(dot(vn, normalize(VIEW)), 0.0, 1.0);
 		float side = dot(normalize(vn.xy + vec2(1e-4)), normalize(vec2(-0.75, 0.66)));
-		if (rim > 0.0 && edge > 0.45 && side > 0.15) {
+		if (rim > 0.0 && edge > 0.45 && side > 0.15 && kind != 3 && kind != 6) {
 			o = mix(o, max(o, rim_col * (0.55 + dot(c, vec3(0.33)) * 0.5)), rim);
 		}
 		ALBEDO = o;

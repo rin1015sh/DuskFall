@@ -3,7 +3,7 @@ extends RefCounted
 ## 부품 이름은 scripts/rules/gear_form.gd PARTS 값. 모든 부품은 무기 관절 g의 x-y 면(칼 면 — 실루엣이 보이는 면)에 놓는다.
 ## 도트가 작으니(장검 ≈ 17도트) 부품은 2~5도트 덩어리로 굵게 — 실루엣이 읽히게.
 
-enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD }  # doll_rig.K와 같은 순서
+enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }  # doll_rig.K와 같은 순서
 
 
 ## x-y 면 방향 dir로 +y를 돌리는 z 회전(도)

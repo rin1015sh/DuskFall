@@ -7,7 +7,8 @@ extends RefCounted
 
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Weapon := preload("res://scenes/battle/doll_weapon.gd")
-enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD }  # doll_rig.K와 같은 순서
+const Armor := preload("res://scenes/battle/doll_armor.gd")
+enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }  # doll_rig.K와 같은 순서
 const PATTERN := {"chain": 1, "scale": 2, "studs": 3, "quilt": 5, "bands": 6}
 const UNDER := Color("#4a3a2c")  # 갑옷 밑 바지·속옷
 ## 머리카락을 덮는 머리 장비
@@ -70,7 +71,10 @@ static func build(r: Node3D) -> void:
 		var m: Material = r._mat(col, pat, ak)
 		var m_plain: Material = r._mat(col.darkened(0.08), 0, ak)
 		var m_under: Material = r._mat(UNDER, 0, K.CLOTH)
-		if "torso" in cover:
+		var form: Dictionary = armor.get("form", {})
+		if "torso" in cover and Armor.torso(r, armor, dm, m, col, ak):
+			pass  # 계열 몸통(doll_armor.gd)
+		elif "torso" in cover:
 			var tm := CylinderMesh.new()
 			tm.top_radius = sh + t
 			tm.bottom_radius = waist + t
@@ -79,13 +83,13 @@ static func build(r: Node3D) -> void:
 			tm.rings = 2
 			r._mesh(j["chest"], tm, m, Vector3(0, torso * 0.5 - 0.2, 0), Vector3.ZERO, Vector3(1, 1, (depth + t) / (sh + t)))
 			r._ball(j["chest"], sh + t, m, Vector3(0, torso - 0.6, 0), Vector3(1, 0.42, (depth + t) / (sh + t)))
+		if "torso" in cover:
 			# 허리띠: 갑옷을 입으면 클래스 색 천 띠(2026-11-29 — 멀리서도 누가 누군지 보이게), 기본 옷이면 가죽 띠
 			var sash: bool = not armor.get("clothes", false) and look.has("tunic")
 			var belt_m: Material = r._mat(Color(str(look.get("tunic", "#3a2a1c"))).lightened(0.1), 0, K.CLOTH) if sash else r._mat(Color("#3a2a1c"), 0, K.LEATHER)
 			r._box(j["chest"], Vector3((waist + t) * 2.0 + 0.4, 1.9 if sash else 1.4, (depth + t) * 2.0 * waist / sh + 0.6), belt_m, Vector3(0, 1.0, 0))
 		# 골반·다리: 바지(갑옷이 넓적다리를 덮으면 그 위에 갑옷)
 		r._ball(j["hips"], waist + t * 0.6, m_under, Vector3(0, -0.5, 0), Vector3(1.0, 0.72, (depth + t) / (waist + t)))
-		var form: Dictionary = armor.get("form", {})
 		for sd: String in ["r", "l"]:
 			r._shell("hip_" + sd, lr + t * 0.5, thigh, m_under)
 			r._shell("knee_" + sd, lr * 0.85 + t * 0.5, shin * 0.85, m_under)
@@ -97,7 +101,7 @@ static func build(r: Node3D) -> void:
 				r._shell("hip_" + sd, lr + t, thigh * 0.95, m)
 			if "shin" in cover:
 				r._shell("knee_" + sd, lr * 0.85 + t, shin * 0.8, m_plain)
-			if "pauldron" in cover and not form.has("pauldron"):
+			if "pauldron" in cover and not form.has("pauldron") and int(Armor.STYLE.get(str(form.get("base", "")), {}).get("pauld", 0)) == 0:
 				r._ball(j["shoulder_" + sd], ar * 1.7, r._mat(col.lightened(0.06), 0, ak), Vector3(0, 0.2, 0), Vector3(1.1, 0.8, 1.1))
 		if "skirt" in cover:
 			var skm := CylinderMesh.new()  # 허리에서 넓적다리 중간까지 퍼지는 자락
@@ -106,6 +110,7 @@ static func build(r: Node3D) -> void:
 			skm.height = thigh * 0.55
 			skm.radial_segments = 14
 			r._mesh(j["hips"], skm, m, Vector3(0, -skm.height * 0.5, 0), Vector3.ZERO, Vector3(1, 1, (depth + t) / (waist + t)))
+		Armor.limbs(r, armor, dm, col, ak, look)
 		_armor_form(r, form, col, ak, dm, look)
 	_head(r, dm)
 	_cloak(r, dm)
@@ -138,6 +143,7 @@ static func _armor_form(r: Node3D, form: Dictionary, col: Color, ak: int, dm: Di
 	var dark: Material = r._mat(col.darkened(0.3), 0, ak)
 	var metal: Material = r._mat(Color("#9aa0a8") if ak != K.METAL else col.lightened(0.12), 0, K.METAL)
 	var acc: Material = r._mat(accent, 4)
+	var trim: Material = Armor._trim(r, form)
 	var chest: Node3D = j["chest"]
 	# 어깨
 	var pd := str(form.get("pauldron", ""))
@@ -154,23 +160,16 @@ static func _armor_form(r: Node3D, form: Dictionary, col: Color, ak: int, dm: Di
 			var s: float = SIDES[sd]
 			var sj: Node3D = j["shoulder_" + sd]
 			match pd:
-				"round_big":
-					r._ball(sj, ar * 2.3 * fs, light, Vector3(s * 0.6, 0.6, 0), Vector3(1.15, 0.8, 1.15))
-					var rim := TorusMesh.new()
-					rim.inner_radius = ar * 2.0 * fs
-					rim.outer_radius = ar * 2.0 * fs + 0.8
-					rim.rings = 14
-					rim.ring_segments = 4
-					r._mesh(sj, rim, dark, Vector3(s * 0.6, -0.6, 0), Vector3(0, 0, s * -18.0))
-				"layered":  # 세 겹 판이 계단처럼
-					for k in 3:
-						r._ball(sj, ar * (2.2 - k * 0.3) * fs, light if k % 2 == 0 else r._mat(col, 0, ak), Vector3(s * (0.6 + k * 0.3), 0.9 - k * 1.5, 0), Vector3(1.2, 0.5, 1.15))
-				"spiked":  # 위·바깥으로 솟은 가시 셋
-					r._ball(sj, ar * 2.0 * fs, light, Vector3(s * 0.4, 0.5, 0), Vector3(1.1, 0.8, 1.1))
+				"round_big":  # 큰 돔 + 넓은 테(2026-12-12 — 공 대신 깎은 겹 판)
+					Armor.pauldron(r, sj, s, ar, 1.25 * fs, 2, light, dark, trim if trim != null else metal)
+				"layered":  # 네 겹 판이 계단처럼
+					Armor.pauldron(r, sj, s, ar, 1.05 * fs, 4, light, dark, trim)
+				"spiked":  # 겹 판 + 위·바깥으로 솟은 가시 셋
+					Armor.pauldron(r, sj, s, ar, 1.0 * fs, 2, light, dark, trim)
 					for d: Vector3 in [Vector3(s * 0.4, 1, 0), Vector3(s * 0.9, 0.6, 0.35), Vector3(s * 0.9, 0.6, -0.35)]:
 						_spike3(r, sj, Vector3(s * 0.8, 1.4, 0) + d.normalized() * ar * 1.2, d, 0.9 * fs, 3.6 * fs, metal)
-				"winged":  # 어깨에서 위로 솟은 깃 판
-					r._ball(sj, ar * 1.9 * fs, light, Vector3(s * 0.4, 0.4, 0), Vector3(1.1, 0.8, 1.1))
+				"winged":  # 겹 판 + 어깨에서 위로 솟은 깃 판
+					Armor.pauldron(r, sj, s, ar, 0.95 * fs, 2, light, dark, trim)
 					_bar3(r, sj, Vector3(s * ar * 1.2, 1.0, -0.6), Vector3(s * 0.5, 1, -0.2), 5.6 * fs, 1.2, 2.8, metal)
 					_bar3(r, sj, Vector3(s * ar * 1.4, 0.2, -0.6), Vector3(s * 0.9, 0.7, -0.2), 4.2 * fs, 1.0, 2.4, metal)
 	# 등

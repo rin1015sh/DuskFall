@@ -121,7 +121,7 @@
     },
     {
       "id": "mat_plate",
-      "color": "#b4b8bc"
+      "color": "#8e98a4"
     },
     {
       "id": "mat_wood",
@@ -129,7 +129,7 @@
     },
     {
       "id": "mat_steel",
-      "color": "#c8ccd2"
+      "color": "#a6aeb8"
     },
     {
       "id": "mat_gold",
@@ -748,7 +748,7 @@
       "blade": "#3a3438",
       "trim": "#9a3a2a",
       "grip": "#1e1612",
-      "rune": "#ff5a3a"
+      "rune": "#d0784a"
     },
     {
       "id": "look_javelin_plus_1",

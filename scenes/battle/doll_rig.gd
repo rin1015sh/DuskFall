@@ -173,7 +173,7 @@ func _build() -> void:
 
 
 ## 재질 종류(doll.gdshader kind — 색 계단·얼룩 결이 다르다)
-enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD }
+enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }
 const MAT_KIND := {"mat_cloth": K.CLOTH, "mat_leather": K.LEATHER, "mat_hide": K.LEATHER, "mat_wood": K.WOOD,
 	"mat_chain": K.METAL, "mat_scale": K.METAL, "mat_plate": K.METAL, "mat_steel": K.METAL, "mat_gold": K.METAL}
 
@@ -324,7 +324,21 @@ func _build_body() -> void:
 func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair: Material, m_dark: Material) -> void:
 	var extras: Array = look.get("extras", [])
 	var c := Vector3(0, hr, 0)
-	_ball(head, hr, m_skin, c, Vector3(0.95, 1.0, 0.95))
+	# 머리(2026-12-12 — 구슬 같지 않게 깎음): 8각 머리통 + 아래로 좁아지는 6각 턱(앞 모서리 = 턱 끝) + 작은 코 — 면이 음영 단으로 갈려 광대·턱선이 선다
+	var sk := SphereMesh.new()
+	sk.radius = hr
+	sk.height = hr * 2.0
+	sk.radial_segments = 8
+	sk.rings = 4
+	_mesh(head, sk, m_skin, c + Vector3(0, hr * 0.04, -hr * 0.04), Vector3.ZERO, Vector3(0.93, 0.95, 0.95))
+	var jm := CylinderMesh.new()
+	jm.top_radius = hr * 0.82
+	jm.bottom_radius = hr * 0.28
+	jm.height = hr * 0.9
+	jm.radial_segments = 6
+	jm.rings = 1
+	_mesh(head, jm, m_skin, c + Vector3(0, -hr * 0.6, hr * 0.08), Vector3.ZERO, Vector3(0.95, 1, 0.92))
+	_cone(head, hr * 0.16, hr * 0.3, m_skin, c + Vector3(0, -hr * 0.1, hr * 0.92), Vector3(90, 0, 0))
 	# 눈: 앞쪽 두 점(창 1화소) — 외형 눈 색이 있으면 그 색의 짙은 쪽(도트 1화소에서 검정과 구별되게)
 	var m_eye := m_dark
 	if look.has("eye_color"):
@@ -339,8 +353,8 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 		hm.radius = hr * 1.07
 		hm.height = hr * 1.07
 		hm.is_hemisphere = true
-		hm.radial_segments = 14
-		hm.rings = 5
+		hm.radial_segments = 9
+		hm.rings = 3
 		_mesh(head, hm, m_hair, c + Vector3(0, hr * 0.24, -hr * 0.06), Vector3(-32, 0, 0))  # 이마·눈이 보이게 앞을 들어 올림
 		_ball(head, hr * 0.9, m_hair, c + Vector3(0, -hr * 0.1, -hr * 0.3), Vector3(1.05, 0.9, 0.85))
 	if "ears_pointed" in extras:
@@ -459,8 +473,8 @@ func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, 
 				hm.radius = hr * (1.015 if thin else 1.07)
 				hm.height = hm.radius
 				hm.is_hemisphere = true
-				hm.radial_segments = 14
-				hm.rings = 5
+				hm.radial_segments = 9  # 깎은 면(2026-12-12 — 구슬 같지 않게)
+				hm.rings = 3
 				var fr := float(part.get("fringe", 0.3))
 				# 앞머리 선(fringe): 0 = 이마가 훤히, 0.3 = 보통, 0.45 = 눈썹 위까지 — 눈은 늘 보이게 반구 앞을 들어 올린다
 				_mesh(head, hm, _mat(hair.lerp(Color(str(look.get("skin", "#c99a7a"))), 0.55), 0, K.HAIR) if thin else m,

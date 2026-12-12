@@ -85,6 +85,8 @@ static func item_look(item_id: String) -> Dictionary:
 	for k: String in own_form:
 		form[k] = own_form[k]
 	out["form"] = form
+	if not out.has("color") and form.has("tint"):
+		out["color"] = str(form["tint"])  # 등급 옷 색(주제 — gear_form CLOTH_TINT·METAL_TINT)
 	out["color"] = str(out["color"]) if out.has("color") else material_color(str(e.get("material", "mat_steel")))  # 아이템 색이 따로 있으면 그것
 	var rar := str(ent.get("rarity", "common"))
 	out["rarity"] = rar  # 등급 — 색 바꾸기(테두리 빛)

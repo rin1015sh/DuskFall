@@ -7,7 +7,7 @@ const Cutout := preload("res://scripts/rules/cutout.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 const Doll := preload("res://scenes/battle/doll_rig.gd")
 
-const META := ["rank", "theme", "scale", "accent"]
+const META := ["trim", "base", "family", "tint", "blade_tint", "rank", "theme", "scale", "accent"]
 const VISIBLE := ["weapon", "armor", "shield", "head", "hands", "feet", "cloak"]
 ## 바탕 머리(cutout_looks head)·옛 값 — PARTS에 없어도 되는 값
 const LEGACY := ["single", "double", "pick", "hammer", "maul", "spiked", "flail", "flanged", "leaf", "glaive", "halberd", "cone", "spike", "trident",
@@ -126,3 +126,20 @@ func _count(n: Node) -> int:
 		if not ch.is_queued_for_deletion():
 			c += 1 + _count(ch)
 	return c
+
+
+## 갑옷 계열(2026-12-12): 바탕 갑옷마다 계열, 천·가죽 등급 옷 색, 희귀↑ 무기 날 쇠·테, 판금 몸통은 가죽보다 부위가 많다
+func test_armor_family_tint_and_blade_metal() -> void:
+	var fam := {"padded_armor": "robe", "studded_leather_armor": "leather", "hide_armor": "hide", "breastplate": "medium", "plate_armor": "heavy", "chain_mail": "heavy"}
+	for b: String in fam:
+		assert_eq(str(Cutout.item_look(b)["form"].get("family", "")), fam[b], "%s 계열" % b)
+	var robe := Cutout.item_look("moonvow_robe")
+	assert_true(robe["form"].has("tint") and str(robe["color"]) == str(robe["form"]["tint"]), "등급 로브는 주제 옷 색")
+	assert_false(Cutout.item_look("padded_armor")["form"].has("tint"), "보통 갑옷은 재질 색 그대로")
+	var rare := Cutout.item_look("deepforged_longsword")
+	assert_true(rare["form"].has("blade_tint") and rare["form"].has("trim"), "희귀 무기는 날 쇠·테가 바뀐다")
+	assert_false(Cutout.item_look("longsword_plus_1")["form"].has("blade_tint"), "고급 무기는 강철 그대로")
+	var d: Node3D = own(Doll.new())
+	var base := {"template": "medium", "skin": "#c99a7a", "hair": "#4a3222", "extras": []}
+	assert_true(_plain_count(d, base, "plate_armor", "armor") > _plain_count(d, base, "leather_armor", "armor") + 10, "판금 몸통은 흉갑·배 판·어깨·무릎 판으로 나뉜다")
+	assert_true(_plain_count(d, base, "sunwarmed_robe", "armor") > _plain_count(d, base, "padded_armor", "armor") + 4, "등급 천 갑옷은 로브 자락·소매가 붙는다")

@@ -26,11 +26,37 @@ const THEME_WORDS := {
 	"poison": ["venom", "poison", "toxic"],
 }
 ## 주제 색(빛줄·보석 — 모양 부품에 덧붙는 색. 색만으로 구별하지 않는다)
-const THEME_COL := {"fire": "#ff8a3a", "frost": "#9ad8ff", "shadow": "#9a6ad8", "radiant": "#ffe08a", "storm": "#8ac8ff",
-	"nature": "#8ad86a", "death": "#b8e0c0", "blood": "#ff4a4a", "water": "#5ac8d8", "arcane": "#c08aff", "earth": "#d8b070",
-	"poison": "#a8e04a", "steel": "#d8e0ea"}
+## 2026-12-12 채도 낮춤(쨍한 원색 대신 바랜 불씨·녹청·자두색 — 양산형 RPG처럼 보이지 않게)
+const THEME_COL := {"fire": "#d88a4a", "frost": "#9cc4dc", "shadow": "#8a72b0", "radiant": "#e0c88a", "storm": "#8eb0d0",
+	"nature": "#8ab070", "death": "#b0c8b4", "blood": "#a8443e", "water": "#6aaab4", "arcane": "#a88ad0", "earth": "#c8a46e",
+	"poison": "#a0b85a", "steel": "#d8e0ea"}
+## 등급 옷 색(2026-12-12): 천·가죽 = 짙은 칠보 천 색, 쇠 = 검게 그을린·창백한·푸른 강철 — 주제마다(주제 없으면 이름 해시로 바랜 색 하나)
+const CLOTH_TINT := {"fire": "#6e3a2a", "frost": "#3e5468", "shadow": "#3a3046", "radiant": "#8a7650", "storm": "#44526a",
+	"nature": "#46562e", "death": "#5a5650", "blood": "#5e2630", "water": "#2e5458", "arcane": "#3c3a68", "earth": "#5e4a30", "poison": "#4c5628"}
+const CLOTH_PLAIN := ["#5a3a34", "#3a485a", "#4a5838", "#5e4e3a", "#4a3a58"]
+## 등급 날 쇠(2026-12-12): 희귀↑ 주제마다 날 금속이 바뀐다 — 흑요석·운철·푸른 강철·흰 은… (주제 없으면 희귀 = 맑은 은, 매우 희귀↑ = 푸른 강철)
+const BLADE_TINT := {"fire": "#6e625c", "frost": "#b4c8d6", "shadow": "#4c4e5a", "radiant": "#d6d0bc", "storm": "#a2b2c6",
+	"nature": "#909c86", "death": "#7c8084", "blood": "#6e5658", "water": "#94b0b6", "arcane": "#9290b2", "earth": "#7e776e", "poison": "#8e9c7e"}
+const METAL_TINT := {"fire": "#58585e", "frost": "#8ea4b8", "shadow": "#5e636c", "radiant": "#b0b4b8", "storm": "#7e90a6",
+	"nature": "#76857a", "death": "#5e636c", "blood": "#58585e", "water": "#7a96a0", "arcane": "#76789a", "earth": "#6e747c", "poison": "#748474"}
 
 ## 무리(바탕 모양 → 부품 순서). 순서 앞일수록 실루엣이 크게 바뀌는 부품.
+## 갑옷 계열(바탕 갑옷 id → 계열, 2026-12-12): 계열마다 몸통 짜임(scenes/battle/doll_armor.gd STYLE)과 등급 부품 순서가 다르다
+const ARMOR_FAMILY := {
+	"padded_armor": "robe", "leather_armor": "leather", "studded_leather_armor": "leather", "hide_armor": "hide",
+	"chain_shirt": "medium", "scale_mail": "medium", "breastplate": "medium", "half_plate_armor": "medium",
+	"ring_mail": "heavy", "chain_mail": "heavy", "splint_armor": "heavy", "plate_armor": "heavy",
+}
+## 계열별 갑옷 부품 순서(등급이 오를수록 앞에서부터 붙는다)
+const ARMOR_ORDER := {
+	"robe": ["collar", "pauldron", "chest", "back", "tasset"],
+	"leather": ["pauldron", "collar", "back", "chest", "tasset"],
+	"hide": ["collar", "back", "pauldron", "chest", "tasset"],
+	"medium": ["pauldron", "chest", "collar", "tasset", "back"],
+	"heavy": ["pauldron", "chest", "back", "collar", "tasset"],
+}
+## 등급 테 색: 희귀 청동, 매우 희귀↑ 금(채도 낮춘 — 쨍하지 않게)
+const TRIM := ["", "", "#8c6a3c", "#b08a3e", "#b8964a"]
 const ORDER := {
 	"blade": ["blade", "guard", "adorn", "pommel", "adorn2"],  # 날 먼저 — 두손 칼은 코등이가 손에 가린다
 	"axe": ["head", "adorn", "pommel", "adorn2", "spike"],
@@ -212,10 +238,25 @@ static func form_for(item_id: String, look: Dictionary, entry: Dictionary) -> Di
 	var rk := rank_of(str(entry.get("rarity", "common")))
 	var theme := theme_of(item_id, str(entry.get("name", {}).get("en", "")) if entry.get("name") is Dictionary else "")
 	var out := {"rank": rk, "theme": theme, "scale": SCALE[rk], "accent": THEME_COL[theme]}
+	if TRIM[rk] != "":
+		out["trim"] = TRIM[rk]
 	var grp := group_of(look, str(entry.get("slot", "")))
+	var base := str(look.get("id", "")).trim_prefix("look_")
+	if grp == "armor" and ARMOR_FAMILY.has(base):
+		out["base"] = base
+		out["family"] = ARMOR_FAMILY[base]
+	if grp == "armor" and rk > 0:
+		var mat := str(look.get("material", ""))
+		if mat in ["mat_cloth", "mat_leather", "mat_hide"]:
+			var tc := Color(str(CLOTH_TINT.get(theme, CLOTH_PLAIN[absi(hash(item_id)) % CLOTH_PLAIN.size()])))
+			out["tint"] = (tc if mat == "mat_cloth" else tc.lerp(Color("#6e4a2e"), 0.5)).to_html(false)
+		elif rk >= 3 and METAL_TINT.has(theme):
+			out["tint"] = str(METAL_TINT[theme])
+	if grp in ["blade", "axe", "blunt", "pole"] and rk >= 2:
+		out["blade_tint"] = str(BLADE_TINT.get(theme, "#c4ccd4" if rk == 2 else "#9eacbc"))
 	if grp == "" or rk == 0:
 		return out
-	var order: Array = ORDER.get(grp, [])
+	var order: Array = ARMOR_ORDER.get(str(out.get("family", "")), ORDER.get(grp, []))
 	var shape := str(look.get("shape", ""))
 	var h := hash(item_id)
 	for i in mini(POINTS[rk], order.size()):

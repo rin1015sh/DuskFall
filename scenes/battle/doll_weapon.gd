@@ -6,7 +6,7 @@ extends RefCounted
 
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Parts := preload("res://scenes/battle/doll_parts.gd")
-enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD }  # doll_rig.K와 같은 순서
+enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }  # doll_rig.K와 같은 순서
 
 ## 쥔 각(손 관절 x 회전 도 — 손의 +y는 팔꿈치 쪽, +z는 손등 앞): 120 = 칼끝이 앞으로 살짝 아래(편하게 든 칼),
 ## 180 = 팔을 곧게 이은 방향(휘두를 때 동작 키 weapon_r·weapon_l로), 0~12 = 팔 따라 곧추선 활·지팡이·창.
@@ -16,6 +16,8 @@ const WEAPON_K := 0.42
 ## 자기 축으로 돌려 붙이는 무기(도) — 활·석궁·총·방패는 제 면 그대로
 const YAWED := ["sword", "dagger", "axe", "hammer", "mace", "club", "spear", "staff"]
 const YAW := -45.0
+## 날 재질(doll.gdshader kind 6 — 깨끗한 두 단 + 날 선)을 쓰는 무기
+const EDGED := ["sword", "dagger", "axe", "spear"]
 ## 마법 무기 등급 보석 색
 const RARITY_GEM := preload("res://scenes/ui/ui_style.gd").RARITY_COL  # 단일 출처(검토 P2-12)
 
@@ -43,12 +45,15 @@ static func build(r: Node3D, w: Dictionary, hand: Node3D, left: bool) -> void:
 	var out := 1.0 if left else -1.0  # 몸 바깥쪽(x)
 	var steel_c := Color(Cutout.material_color("mat_steel")).darkened(0.12)
 	var glow := str(w.get("glow", ""))
-	var blade_c := Color(glow) if glow != "" else Color(str(w.get("blade", steel_c.to_html())))
+	# 날 색: 아이템 외형 blade > 등급 날 쇠(gear_form BLADE_TINT) > 강철
+	var blade_c := Color(glow) if glow != "" else Color(str(w.get("blade", form.get("blade_tint", steel_c.to_html()))))
 	var rune := str(w.get("rune", ""))
+	if rune == "" and int(form.get("rank", 0)) >= 4:
+		rune = Color(str(form.get("accent", "#d8e0ea"))).darkened(0.1).to_html(false)  # 전설: 날 가운데 은은한 빛줄
 	var accent := Color(str(form.get("accent", rune if rune != "" else "#d8e0ea")))
 	var m := {
-		"blade": r._mat(blade_c, 0, K.METAL if glow == "" else K.SKIN),
-		"trim": r._mat(Color(str(w.get("trim", "#8a6a3a"))), 0, K.METAL),
+		"blade": r._mat(blade_c, 0, (K.BLADE if shape in EDGED else K.METAL) if glow == "" else K.SKIN),  # 날은 깨끗한 두 단(잡음 없음)
+		"trim": r._mat(Color(str(w.get("trim", form.get("trim", "#6a5a48")))), 0, K.METAL),  # 코등이·쇠붙이: 아이템 > 등급 테(청동·금) > 검은 쇠
 		"dark": r._mat(blade_c.darkened(0.4), 0, K.METAL),
 		"fuller": r._mat(blade_c.darkened(0.25), 0, K.METAL),
 		"glow": r._mat(Color(rune) if rune != "" else accent, 4),
@@ -58,7 +63,7 @@ static func build(r: Node3D, w: Dictionary, hand: Node3D, left: bool) -> void:
 	}
 	var grip_c := Color(str(w.get("grip", "#5e4028" if shape in ["axe", "hammer", "spear", "staff", "mace"] else "#3a2618")))
 	m["grip"] = r._mat(grip_c, 0, K.WOOD if shape in ["axe", "hammer", "spear", "staff", "club"] else K.LEATHER)
-	var has_trim := w.has("trim")
+	var has_trim := w.has("trim") or form.has("trim")
 	match shape:
 		"shield":
 			Parts.shield(r, g, c, has_trim, m, form, w)
