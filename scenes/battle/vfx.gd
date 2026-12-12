@@ -13,6 +13,7 @@ const S := preload("res://scenes/ui/ui_style.gd")
 const PFX := preload("res://scenes/battle/pixel_fx.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const Words := preload("res://scenes/battle/vfx_words.gd")  # 흰 글자(판정 결과·상태 걸림/풀림 취소선)
 const DMG_COL := S.DAMAGE_COL  # 단일 출처 ui_style(검토 P2-12)
 ## 피해 종류 → 효과 이름 꼬리(bolt_/hit_/area_<꼬리>)
 const FAMILY := {"fire": "fire", "cold": "cold", "lightning": "lightning", "radiant": "radiant", "necrotic": "necrotic",
@@ -88,12 +89,13 @@ func _ready() -> void:
 	EventBus.on_condition_applied.connect(_on_cond_on)
 	EventBus.on_condition_removed.connect(_on_cond_off)
 	EventBus.on_hp_zero.connect(_on_down)
+	EventBus.on_save.connect(_on_save)
 
 
 func _exit_tree() -> void:
 	for pair: Array in [[EventBus.on_after_attack_roll, _on_attack], [EventBus.on_damage_taken, _on_damage],
 			[EventBus.on_heal, _on_heal], [EventBus.on_spell_cast, _on_spell], [EventBus.on_condition_applied, _on_cond_on],
-			[EventBus.on_condition_removed, _on_cond_off], [EventBus.on_hp_zero, _on_down]]:
+			[EventBus.on_condition_removed, _on_cond_off], [EventBus.on_hp_zero, _on_down], [EventBus.on_save, _on_save]]:
 		if pair[0].is_connected(pair[1]):
 			pair[0].disconnect(pair[1])
 
@@ -359,7 +361,17 @@ func _on_attack(res: Dictionary) -> void:
 	_hold(t, fly)  # 대상의 피격·쓰러짐 그림도 탄이 닿을 때(판정은 이미 끝났다)
 	if not hit:
 		_later(fly, func() -> void: Sfx.play("miss"))
-		_text_fx(t, "빗나감", fly, 0.9, Color(0.7, 0.7, 0.7))
+	var wd := Words.attack_word(res)  # 빗나감·대실패·치명타! — 흰 글자
+	if not wd.is_empty():
+		_text_fx(t, wd[0], fly, Words.LIFE, Words.WHITE, wd[1])
+
+
+## 내성 굴림 결과(성공·실패)를 굴린 생물 머리 위에 흰 글자로 — 주문 효과가 닿을 때
+func _on_save(res: Dictionary) -> void:
+	var c: Variant = res.get("creature")
+	var text := Words.save_word(res)
+	if text != "" and scene.views.has(c):
+		_text_fx(c, text, 0.06 + _delay_for(c), Words.LIFE, Words.WHITE)
 
 
 func _on_damage(info: Dictionary) -> void:
@@ -377,14 +389,19 @@ func _on_damage(info: Dictionary) -> void:
 	_text_fx(t, str(int(info["amount"])), delay, 1.0, DMG_COL.get(dtype, Color(1.0, 0.85, 0.75)), info.get("opts", {}).get("crit", false))
 
 
-## 떠오르는 글자(피해·회복·빗나감). 같은 대상에 아직 떠 있는 글자가 있으면 옆으로 비켜 쌓는다(검토 P2-3: 0 → 오른쪽 → 왼쪽 → …).
-func _text_fx(t: Variant, text: String, delay: float, life: float, col: Color, big := false) -> void:
+## 떠오르는 글자(피해·회복·판정·상태). 같은 대상에 아직 떠 있는 글자가 있으면 한 줄 위로 쌓고 조금 늦게 띄운다
+## (검토 P2-3은 옆으로 비켰지만 '민첩 내성 성공' 같은 긴 글자가 겹쳐 2026-12-12 위로 — 좌우는 살짝만 엇갈림).
+const TEXT_LINE := 25.0  # 쌓는 글자 줄 간격(그림 px — 화면은 × 확대)
+
+
+func _text_fx(t: Variant, text: String, delay: float, life: float, col: Color, big := false, strike := false) -> void:
 	var n := 0
 	for f: Dictionary in _fx:
 		if f["type"] == "text" and f.get("who") == t and float(f["t"]) < float(f["life"]) * 0.6:
 			n += 1
-	var dx: float = 0.0 if n == 0 else (20.0 * ceil(n / 2.0) * (1.0 if n % 2 == 1 else -1.0))
-	_fx.append({"type": "text", "at": _pos(t), "text": text, "t": -delay, "life": life, "col": col, "big": big, "who": t, "dx": dx, "dy": -8.0 * mini(n, 3)})
+	var dx: float = 0.0 if n == 0 else 6.0 * (1.0 if n % 2 == 1 else -1.0)
+	_fx.append({"type": "text", "at": _pos(t), "text": text, "t": -delay - 0.08 * mini(n, 4), "life": life, "col": col, "big": big, "who": t,
+		"dx": dx, "dy": -TEXT_LINE * mini(n, 4), "strike": strike})
 
 
 ## 튀어 오름 크기: 0.04초에 0.7 → 1.3배, 0.12초까지 1배로(검토 P2-3)
@@ -573,13 +590,11 @@ static func spell_look(sp: Dictionary) -> Dictionary:
 
 ## 이름을 띄우지 않는 늘 붙어 있는 상태(무게·숙련 — 검토 P2-7)
 const COND_TEXT_SKIP := ["encumbered", "heavily_encumbered", "armor_unproficient", "heroic_inspiration", "surprised"]
-const COND_BAD_COL := Color(1.0, 0.62, 0.42)
-const COND_GOOD_COL := Color(0.98, 0.86, 0.5)
 var _cond_shown := {}  # 생물 → {상태 id: true} — 지속시간만 갱신된 상태는 다시 띄우지 않는다
 var _born_ms := Time.get_ticks_msec()
 
 
-## 상태가 걸리는 순간 그 이름을 대상 머리 위에 띄운다(검토 P2-7). 해로운 상태 = 주황, 이로운 것 = 금빛.
+## 상태가 걸리는 순간 그 이름을 대상 머리 위에 흰 글자로 띄운다(검토 P2-7 — 2026-12-12 흰 글자로, 풀리면 취소선).
 func _cond_text(c: Object, id: String) -> void:
 	var seen: Dictionary = _cond_shown.get(c, {})
 	if seen.has(id):
@@ -591,9 +606,7 @@ func _cond_text(c: Object, id: String) -> void:
 	var def := RulesDB.get_entry("condition", id)
 	if def.is_empty():
 		return
-	var src: Variant = c.condition_instance(id).get("source") if c.has_method("condition_instance") else null
-	var good: bool = src is Node and src.get("team") == c.get("team")
-	_text_fx(c, UiText.name_of(def.get("name", {})), 0.12 + _delay_for(c), 1.3, COND_GOOD_COL if good else COND_BAD_COL)
+	_text_fx(c, UiText.name_of(def.get("name", {})), 0.12 + _delay_for(c), Words.LIFE, Words.WHITE)
 
 
 func _on_cond_on(c: Object, id: String) -> void:
@@ -617,6 +630,10 @@ func _on_cond_on(c: Object, id: String) -> void:
 func _on_cond_off(c: Object, id: String) -> void:
 	if _cond_shown.has(c):
 		_cond_shown[c].erase(id)
+	if scene.views.has(c) and not c.get("dead") and not id in COND_TEXT_SKIP and Time.get_ticks_msec() - _born_ms >= 1500:
+		var def := RulesDB.get_entry("condition", id)  # 풀리거나 취소됨: 흰 이름 + 그어지는 취소선
+		if not def.is_empty():
+			_text_fx(c, UiText.name_of(def.get("name", {})), 0.12 + _delay_for(c), Words.STRIKE_LIFE, Words.WHITE, false, true)
 	var st: Dictionary = _status.get(c, {})
 	if st.has(id):
 		st[id]["life"] = 0.0  # 다음 프레임에 지운다
@@ -798,8 +815,12 @@ func _draw() -> void:
 				# 너비를 글자에 맞춘다(고정 너비면 '빗나감'이 '빗나'로 잘렸다)
 				var w := font.get_string_size(f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 				var at := Vector2(-w / 2.0, 0.0)
+				if f.get("strike", false):
+					col = Words.strike_color(float(f["t"]))
 				draw_string_outline(font, at, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color(0, 0, 0, 1.0 - k))
 				draw_string(font, at, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(col, 1.0 - k * 0.8))
+				if f.get("strike", false):
+					Words.draw_strike(self, at, w, size, float(f["t"]), 1.0 - k * 0.8)
 
 
 ## 범위 효과(우리 구도): 바닥 판(카메라 각도 타원, 반지름 rad 유닛 = 규칙 범위 N + 0.5칸) + 원 안·둘레에 세운 효과.
