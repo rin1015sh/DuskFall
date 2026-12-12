@@ -6,6 +6,13 @@
 
 ## 2026-12-12
 
+### spellcasting·character_builder 나누기, 주문 피해 미리보기, 레벨 업 뒷레벨 추가분 고르기
+- 나누기(상한 1,200에 닿을 뻔한 둘): spellcasting 1,177 → 951(spell_effects.gd — apply_effect·수정치·인스턴스 끝내기 보조),
+  character_builder 1,177 → 889(builder_spells.gd — 주문 배정·검증). grid_world(1,174)는 인스턴스·길찾기 성능 코드라 그대로.
+- 주문 피해 미리보기(ROADMAP 0-z): Spellcasting.preview 대상마다 damage(공격 주문 = 명중 피해, 내성 주문 = 실패 피해, 저항 반영) → 대상 판 막대·☠. 시험 test_spell_preview_damage_range.
+- 레벨 업 창: 이미 가진 고르는 기능이 레벨표(count_by_level)로 늘면(배틀 마스터 기법 3 → 5 → 7 등) 늘어난 수만 묻고, 앞서 고른 것은 두고 선택지에서 뺀다(전엔 자동). 시험 test_count_by_level_asks_added_picks.
+- 확인: 테스트 953 통과. 화면 캡처는 시험 장면 파티에 시전자가 없어 못 찍음(대상 판은 무기와 같은 damage 값을 읽는다).
+
 ### B22 고침 · actions.gd(1,307 → 890)·combat.gd(1,241 → 987) 나누기 — 파일 크기 기준표 비움
 - B22: 생물·상태·표면의 source는 생물일 때도 문자열("spell_3"·"hide"·"hamstring")일 때도 있어 `==`가 스크립트 오류를 냈다(집중 깨질 때 정리가 끊겨 주문 구름 등이 남음).
   비교 15곳을 `is_same()`으로(이미 `is String`으로 막은 곳은 그대로). 시험 test_end_concentration_skips_creature_sourced_surface — 고치기 전 실패·후 통과 확인.

@@ -455,6 +455,8 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 				for row: Dictionary in p["targets"]:
 					if row.has("chance"):
 						out["lines"].append("%s %d%%" % [row["creature"].label(), roundi(row["chance"] * 100)])
+					if row.has("damage") and grid.cell_of(row["creature"]) == cell:
+						out["damage"] = row["damage"]  # 대상 판 피해 미리보기·☠ 처치 가능(커서 아래 대상)
 	return out
 
 

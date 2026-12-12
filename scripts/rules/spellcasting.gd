@@ -6,12 +6,12 @@ extends RefCounted
 ## 집중이 깨지거나 지속시간이 끝나면 end_instance로 한꺼번에 걷어낸다.
 ## 지속: 즉시 = 1턴(상태가 있을 때), N턴, 긴 휴식까지 = -1(7단계 휴식이 끝낸다).
 
-const SpellUtil := preload("res://scripts/rules/spell_util.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 
+const SpellEffects := preload("res://scripts/rules/spell_effects.gd")
 static var _next_id := 1
 ## 인스턴스 ID → {"id", "spell", "caster", "world", "slot", "targets": [], "reverts": [], "auras": []}
 static var instances := {}
@@ -406,7 +406,7 @@ static func recast_instance(caster: Node, spell_id: String) -> Dictionary:
 	var spell := RulesDB.get_entry("spell", spell_id)
 	if not spell.has("recast"):
 		return {}
-	_prune()
+	SpellEffects._prune()
 	for inst: Dictionary in instances.values():
 		if inst["spell"] == spell_id and inst["caster"] == caster:
 			if inst.get("concentration", false) and int(caster.concentration.get("instance", -1)) != int(inst["id"]):
@@ -554,14 +554,40 @@ static func preview(world: Dictionary, caster: Node, spell_id: String, aim: Vect
 	for t: Node in targets_for(world, caster, spell, aim, out["cells"], opts, slot):
 		var row := {"creature": t}
 		if check.get("type") == "attack":
-			row["chance"] = Resolver.preview_attack(caster, t, _spell_attack(caster, spell, slot), Combat.spell_attack_context(world, caster, t, _spell_attack(caster, spell, slot), true)).get("hit_chance", 0.0)
-		elif check.get("type") == "save":
-			row["chance"] = Resolver.preview_save_fail(t, check["ability"], spell_dc(caster))
+			var pa := Resolver.preview_attack(caster, t, _spell_attack(caster, spell, slot), Combat.spell_attack_context(world, caster, t, _spell_attack(caster, spell, slot), true))
+			row["chance"] = pa.get("hit_chance", 0.0)
+			if pa.has("damage") and float(pa["damage"]["max"]) > 0.0:
+				row["damage"] = pa["damage"]
+		else:
+			if check.get("type") == "save":
+				row["chance"] = Resolver.preview_save_fail(t, check["ability"], spell_dc(caster))
+			var dm := _damage_preview(caster, spell, slot, t, ["fail", "apply"] if check.get("type") == "save" else ["apply"])
+			if not dm.is_empty():
+				row["damage"] = dm
 		out["targets"].append(row)
 	var dtype := _area_damage_type(spell)
 	if dtype != "" and not out["cells"].is_empty() and world.get("surfaces") != null:
 		out["reactions"] = world["surfaces"].preview_tile_damage(out["cells"], dtype)
 	return out
+
+
+## 대상 판 피해 미리보기(주문 — 검토 P2-2의 주문판): 효과 목록 keys(내성 주문은 실패 피해)의 damage를 더한 최소·최대·평균, 대상 저항·취약 반영.
+static func _damage_preview(caster: Node, spell: Dictionary, slot: int, target: Node, keys: Array) -> Dictionary:
+	var lo := 0.0
+	var hi := 0.0
+	var avg := 0.0
+	var any := false
+	for k: String in keys:
+		for e: Dictionary in spell["effects"].get(k, []):
+			if str(e.get("type", "")) != "damage" or not e.has("dice"):
+				continue
+			var tp := str(e["damage_type"])
+			var st := DiceExpr.stats(damage_dice(caster, spell, e["dice"], slot, tp))
+			lo += Resolver.modify_amount(target, maxf(st["min"], 0.0), tp, 1.0, true)
+			hi += Resolver.modify_amount(target, maxf(st["max"], 0.0), tp, 1.0, true)
+			avg += Resolver.modify_amount(target, maxf(st["avg"], 0.0), tp, 1.0, false)
+			any = true
+	return {"min": lo, "max": hi, "avg": avg} if any and hi > 0.0 else {}
 
 
 static func _spell_attack(caster: Node, spell: Dictionary, slot: int) -> Dictionary:
@@ -608,7 +634,7 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 	if r.get("ok", false) and int(RulesDB.get_entry("spell", spell_id).get("level", 0)) == 0 and caster.has_cap("war_magic") and not opts.get("granted", false):
 		caster.turn["war_magic_ready"] = true  # 전쟁 마법(엘드리치 나이트형): 소마법을 쓴 턴에 보너스 행동 무기 공격
 	if r.get("ok", false) and (caster.has_cap("reaper") or caster.has_cap("split_enchantment")) and not opts.get("reaper", false) and world.has("grid"):
-		_reaper(world, caster, spell_id, aim)
+		SpellEffects._reaper(world, caster, spell_id, aim)
 	if r.get("ok", false) and int(RulesDB.get_entry("spell", spell_id).get("level", 0)) > 0:
 		var sch := str(RulesDB.get_entry("spell", spell_id).get("school", ""))
 		if sch == "abjuration" and caster.has_cap("arcane_ward") and caster.resources.has("arcane_ward"):
@@ -624,41 +650,6 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 
 static func world_of(inst: Dictionary) -> Dictionary:
 	return inst.get("world", {})
-
-
-## 별자리 성배(별 회합): 슬롯을 쓴 회복 주문을 쓰면 6칸 안 가장 다친 생물(자신 포함) 1d8(10레벨 2d8) + 지혜 회복.
-static func _chalice(world: Dictionary, caster: Node) -> void:
-	if not world.has("grid"):
-		return
-	var grid: Node = world["grid"]
-	var best: Node = caster
-	for o: Node in grid.creatures():
-		if not o.dead and not o.is_hostile_to(caster) and grid.distance_between(caster, o) <= 6 and float(o.hp) / o.hp_max < float(best.hp) / best.hp_max:
-			best = o
-	var n := 2 if caster.has_cap("twinkling_constellations") else 1
-	Resolver.heal(best, Dice.roll("%dd8" % n, "성배 회복")["total"] + caster.ability_mod("wis"), caster)
-
-
-## 수확자(죽음 영역, 능력 태그 reaper): 한 생물만 노리는 사령술 소마법은 한 생물을 더 — 원래 대상에 가장 가까운 다른 적에게 한 번 더(무료).
-static func _reaper(world: Dictionary, caster: Node, spell_id: String, aim: Vector2i) -> void:
-	var sp := RulesDB.get_entry("spell", spell_id)
-	if sp.get("area") != null or sp.get("range", {}).get("type", "") == "self":
-		return
-	var reap: bool = caster.has_cap("reaper") and int(sp.get("level", 1)) == 0 and str(sp.get("school", "")) == "necromancy"
-	var split: bool = caster.has_cap("split_enchantment") and str(sp.get("school", "")) == "enchantment"  # 갈라진 환혹(환혹학파 10레벨): 한 생물 주문을 둘에게
-	if not reap and not split:
-		return
-	var grid: Node = world["grid"]
-	var best: Node = null
-	for o: Node in grid.creatures():
-		if o.dead or not caster.is_hostile_to(o) or grid.cell_of(o) == aim:
-			continue
-		if grid.distance(grid.cell_of(caster), grid.cell_of(o)) > range_tiles(sp):
-			continue
-		if best == null or grid.distance(grid.cell_of(o), aim) < grid.distance(grid.cell_of(best), aim):
-			best = o
-	if best != null:
-		cast(world, caster, spell_id, grid.cell_of(best), {"free": true, "reaper": true})
 
 
 static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2i, opts: Dictionary = {}) -> Dictionary:
@@ -719,7 +710,7 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 	var cast_ctx := {"caster": caster, "spell": spell_id, "aim": aim, "slot": slot, "countered": false, "world": world,
 		"subtle": opts.get("metamagic", "") == "subtle"}  # 은밀한 주문: 침묵 속에서도 시전(BG3 — 주문 방해는 받는다)
 	EventBus.on_spell_cast.emit(cast_ctx)
-	_end_on_cast(caster)
+	SpellEffects._end_on_cast(caster)
 	if cast_ctx["countered"]:
 		Dice.log_text("%s의 %s가 끊겼다" % [caster.label(), spell["name"]["en"]])
 		return {"ok": true, "countered": true}
@@ -743,10 +734,10 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 	if spell.has("script"):
 		var r: Dictionary = load("res://scripts/rules/features.gd").run(spell["script"], ctx)
 		r["ok"] = r.get("ok", true)
-		_finish_instance(inst)
+		SpellEffects._finish_instance(inst)
 		return r
 	var r2 := resolve_effects(ctx)
-	_finish_instance(inst)
+	SpellEffects._finish_instance(inst)
 	return r2
 
 
@@ -780,7 +771,7 @@ static func resolve_effects(ctx: Dictionary) -> Dictionary:
 				affected.append(t)
 				for e: Dictionary in eff.get("hit", []):
 					if e["type"] != "damage":
-						apply_effect(ctx, t, e)
+						SpellEffects.apply_effect(ctx, t, e)
 			elif r["valid"] and level_of(spell) == 0 and caster.has_cap("cantrip_half_on_miss"):
 				# 강력한 소마법(방출학파 3레벨): 빗나가도 절반 피해, 추가 효과 없음
 				var half: Array = []
@@ -811,7 +802,7 @@ static func resolve_effects(ctx: Dictionary) -> Dictionary:
 				affected.append(t)
 			for e: Dictionary in (success if r["save"]["success"] else fail):
 				if not e["type"] in ["damage", "apply_condition"]:
-					apply_effect(ctx, t, e)
+					SpellEffects.apply_effect(ctx, t, e)
 		var dtype := _area_damage_type(spell)
 		if dtype != "" and not cells.is_empty() and world.get("surfaces") != null:
 			var amount := 0
@@ -823,7 +814,7 @@ static func resolve_effects(ctx: Dictionary) -> Dictionary:
 		if e["type"] in ["create_surface", "create_cloud", "light", "teleport", "resource", "dialogue_unlock"]:
 			who = [caster]  # 칸·세계에 거는 효과는 한 번만
 		for t: Node in who:
-			apply_effect(ctx, t, e)
+			SpellEffects.apply_effect(ctx, t, e)
 	for t: Node in targets:
 		if not t in inst["targets"]:
 			inst["targets"].append(t)
@@ -832,150 +823,6 @@ static func resolve_effects(ctx: Dictionary) -> Dictionary:
 
 static func level_of(spell: Dictionary) -> int:
 	return int(spell["level"])
-
-
-## 효과 하나를 대상에 건다(룰북 8단계 효과 종류).
-static func apply_effect(ctx: Dictionary, t: Node, e: Dictionary) -> void:
-	var world: Dictionary = ctx["world"]
-	var caster: Node = ctx["self"]
-	var spell: Dictionary = ctx["spell"]
-	var inst: Dictionary = ctx["instance"]
-	var slot: int = ctx["slot"]
-	var opts: Dictionary = ctx.get("opts", {})
-	var dur := _dur(spell, opts)
-	e = SpellUtil.upcast_add(spell, e, slot)
-	match e["type"]:
-		"damage":
-			var dtype: String = e["damage_type"] if e["damage_type"] != "chosen" else opts.get("choice", "fire")
-			var r := Dice.roll(damage_dice(caster, spell, e["dice"], slot, dtype), spell["name"]["en"], false,
-				2 if dtype in Resolver.adept_types(caster) else 0)  # 원소 통달: 1 → 2
-			if Resolver.destructive_max(caster, dtype):
-				r["total"] = int(DiceExpr.stats(damage_dice(caster, spell, e["dice"], slot, dtype))["max"])  # 파괴의 분노
-			Resolver.apply_damage(t, [{"amount": r["total"], "damage_type": dtype}], {"attacker": caster})
-		"heal":
-			var amount: int = Dice.roll(scaled_dice(caster, spell, e["dice"], slot), spell["name"]["en"])["total"]
-			if e.get("add") == "spell_mod":
-				amount += spell_mod(caster)
-			if level_of(spell) > 0 and caster.has_cap("spell_heal_bonus"):
-				amount += 2 + slot  # 생명의 제자: 2 + 슬롯 레벨
-			if has_max_healing(t):
-				amount = _max_heal(caster, spell, e, slot)  # Beacon of Hope
-			Resolver.heal(t, amount, caster)
-			if slot > 0 and caster.has_condition("starry_chalice") and not inst.get("chalice", false):
-				inst["chalice"] = true
-				_chalice(world_of(inst), caster)
-			if level_of(spell) > 0 and t != caster and caster.has_cap("blessed_healer") and not inst.get("blessed_healer", false):
-				inst["blessed_healer"] = true  # 축복받은 치유자(생명 영역 6레벨): 남을 치유하면 나도 2 + 슬롯 레벨
-				Resolver.heal(caster, 2 + slot, caster)
-		"temp_hp":
-			Resolver.grant_temp_hp(t, Dice.roll(scaled_dice(caster, spell, e["dice"], slot), spell["name"]["en"])["total"])
-		"apply_condition":
-			var cparams := {"instance": inst["id"]}
-			if e.get("escape", false):
-				cparams["escape_dc"] = spell_dc(caster)  # 행동으로 판정해 풀 수 있다(Entangle 등)
-			t.apply_condition(e["id"], int(e.get("turns", dur)), caster, cparams)
-		"remove_condition":
-			t.remove_condition(e["id"])
-		"modify", "advantage":
-			_add_modifier(ctx, t, e)
-		"light":
-			var src := {"id": "spell_%d" % inst["id"], "cell": world["grid"].cell_of(t), "creature": t,
-				"bright": int(e.get("bright_tiles", 0)), "dim": int(e.get("dim_tiles", 0)), "instance": inst["id"]}
-			if e.has("dispels"):
-				for c in Area.circle(world["grid"], world["grid"].cell_of(t), int(e.get("bright_tiles", 0))):
-					if world["grid"].cloud_id(c) == e["dispels"]:
-						world["grid"].set_cloud(c, null)
-			world["grid"].light_sources.append(src)
-		"teleport":
-			var grid: Node = world["grid"]
-			var to: Vector2i = ctx["aim"]
-			if grid.distance(grid.cell_of(caster), to) <= int(e["tiles"]) and not grid.blocks_movement(to) \
-					and grid.creature_at(to) == null and (e.get("no_los", false) or grid.has_line_of_sight(grid.cell_of(caster), to)):
-				grid.remove(caster)
-				grid.place(caster, to)
-				EventBus.on_enter_tile.emit(caster, to)
-		"create_surface", "create_cloud":
-			var cells: Array = area_cells(world, caster, spell, ctx["aim"])
-			if cells.is_empty():
-				cells = [ctx["aim"]]
-			var sopts := {"turns": dur, "source": "spell_%d" % inst["id"], "dc": spell_dc(caster)}
-			if e["type"] == "create_surface":
-				world["surfaces"].place_surface(cells, e["id"], sopts)
-			else:
-				world["surfaces"].place_cloud(cells, e["id"], sopts)
-		"push":
-			Combat._push_up_to(world, caster, t, int(e["tiles"]))
-		"dialogue_unlock":
-			if not world.has("dialogue_tags"):
-				world["dialogue_tags"] = {}
-			world["dialogue_tags"][e["tag"]] = true
-		"resource":
-			if not world.has("party_resources"):
-				world["party_resources"] = {}
-			world["party_resources"][e["id"]] = int(world["party_resources"].get(e["id"], 0)) + int(e.get("add", 0))
-		"grant_action":
-			_add_modifier(ctx, t, e)
-
-
-static func has_max_healing(t: Node) -> bool:
-	for m in t.modifier_entries():
-		if m["effect"]["type"] == "modify" and m["effect"]["stat"] == "max_healing":
-			return true
-	return false
-
-
-static func _max_heal(caster: Node, spell: Dictionary, e: Dictionary, slot: int) -> int:
-	var s := DiceExpr.stats(scaled_dice(caster, spell, e["dice"], slot))
-	var v := int(s["max"])
-	if e.get("add") == "spell_mod":
-		v += spell_mod(caster)
-	if level_of(spell) > 0 and caster.has_cap("spell_heal_bonus"):
-		v += 2 + slot
-	return v
-
-
-## 수정치 효과 → 대상의 extra_modifiers(인스턴스·지속 기록). 일부 값은 대상에 바로 바꾸고 되돌릴 값을 기록한다.
-static func _add_modifier(ctx: Dictionary, t: Node, e: Dictionary) -> void:
-	var caster: Node = ctx["self"]
-	var inst: Dictionary = ctx["instance"]
-	var opts: Dictionary = ctx.get("opts", {})
-	var effect := e.duplicate()
-	if effect.get("type") == "modify":
-		match effect["stat"]:
-			"resistance":
-				effect = {"type": "modify", "stat": "damage_resistance",
-					"damage_types": [opts.get("choice", "fire") if e.get("damage_type") == "chosen" else e.get("damage_type", "")]}
-			"hp_max":
-				t.hp_max += int(e["add"])
-				inst["reverts"].append({"creature": t, "field": "hp_max", "add": -int(e["add"])})
-				return
-			"darkvision_tiles":
-				inst["reverts"].append({"creature": t, "field": "darkvision_tiles", "value": t.darkvision_tiles, "senses": t.senses.duplicate()})
-				t.darkvision_tiles = maxi(t.darkvision_tiles, int(e["set"]))
-				if not t.senses.has("darkvision"):
-					t.senses.append("darkvision")
-				return
-			"sees_invisible":
-				inst["reverts"].append({"creature": t, "field": "senses", "value": t.senses.duplicate()})
-				t.senses.append("see_invisible")
-				return
-	var m := {"effect": effect, "source": "spell", "instance": inst["id"], "turns_left": duration_turns(ctx["spell"])}
-	match e.get("until", ""):
-		"start_of_caster_next_turn":
-			m["until_turn_start_of"] = caster
-			m.erase("turns_left")
-		"end_of_caster_next_turn":
-			m["expires_after_turn_end_of"] = caster
-			m["turn_end_count"] = 2
-			m.erase("turns_left")
-		"start_of_next_turn":
-			m["until_turn_start_of"] = t
-			m.erase("turns_left")
-	if e.get("consume", "") == "attacked":
-		m["consume_on_attacked"] = true
-	if typeof(e.get("ability")) == TYPE_STRING and e.get("ability") == "chosen":
-		effect["ability"] = [opts.get("choice", "str")]
-	t.extra_modifiers.append(m)
 
 
 static func _scaled(caster: Node, spell: Dictionary, effects: Array, slot: int, opts: Dictionary) -> Array:
@@ -1000,28 +847,6 @@ static func new_instance(world: Dictionary, caster: Node, spell: Dictionary, slo
 	_next_id += 1
 	instances[inst["id"]] = inst
 	return inst
-
-
-## 즉시 주문이고 남은 효과가 없으면 기록을 지운다(집중·지속 주문은 남긴다).
-static func _finish_instance(inst: Dictionary) -> void:
-	var spell := RulesDB.get_entry("spell", inst["spell"])
-	if spell["duration"]["type"] == "instant" and inst["reverts"].is_empty() and inst["auras"].is_empty():
-		var used := false
-		for t: Node in inst["targets"]:
-			if is_instance_valid(t) and _has_instance_effects(t, inst["id"]):
-				used = true
-		if not used:
-			instances.erase(inst["id"])
-
-
-static func _has_instance_effects(t: Node, id: int) -> bool:
-	for c in t.conditions:
-		if c.get("params", {}).get("instance") == id:
-			return true
-	for m in t.extra_modifiers:
-		if m.get("instance") == id:
-			return true
-	return false
 
 
 ## 주문 인스턴스를 끝낸다: 상태·수정치·표면·구름·광원·바꾼 값을 걷어낸다.
@@ -1085,37 +910,8 @@ static func end_instance(id: int) -> void:
 	Dice.log_text("%s 효과가 끝났다" % RulesDB.get_entry("spell", inst["spell"])["name"]["en"])
 
 
-## 주문을 시전하면 끝나는 상태(Invisibility·Sanctuary — params.ends_on_cast).
-static func _end_on_cast(c: Node) -> void:
-	for cond in c.conditions.duplicate():
-		if cond.get("params", {}).get("ends_on_cast", false):
-			_end_for(c, cond)
-
-
-static func _end_for(t: Node, cond: Dictionary) -> void:
-	var id: Variant = cond.get("params", {}).get("instance")
-	t.remove_condition(cond["id"])
-	if id != null and instances.has(id) and not instances[id]["concentration"]:
-		# 대상 하나만 끝나면 그 대상의 이 인스턴스 효과만 걷는다
-		for m in t.extra_modifiers.duplicate():
-			if m.get("instance") == id:
-				t.extra_modifiers.erase(m)
-
-
-# ======================================================================
-# 턴 처리(TurnManager가 부른다)
-# ======================================================================
-
-## 턴 끝: 반복 내성(성공하면 그 대상에게서 주문이 끝난다 — 원문), 집중 지속시간 감소.
-## 시전자가 사라진(메모리에서 지워진) 인스턴스를 정리한다.
-static func _prune() -> void:
-	for id: Variant in instances.keys():
-		if not is_instance_valid(instances[id]["caster"]):
-			instances.erase(id)
-
-
 static func on_turn_end(world: Dictionary, c: Node) -> void:
-	_prune()
+	SpellEffects._prune()
 	for cond in c.conditions.duplicate():
 		var rs: Dictionary = cond.get("params", {}).get("repeat_save", {})
 		if rs.is_empty() or not c.conditions.has(cond):
@@ -1161,7 +957,7 @@ static func on_turn_end(world: Dictionary, c: Node) -> void:
 
 ## 턴 시작(Blink 복귀 등).
 static func on_turn_start(world: Dictionary, c: Node) -> void:
-	_prune()
+	SpellEffects._prune()
 	for inst: Dictionary in instances.values().duplicate():
 		for aura: Dictionary in inst["auras"]:
 			if aura.has("on_turn_start"):
@@ -1170,7 +966,7 @@ static func on_turn_start(world: Dictionary, c: Node) -> void:
 
 ## 이동 한 걸음 뒤(오라 진입 등).
 static func on_moved(world: Dictionary, c: Node) -> void:
-	_prune()
+	SpellEffects._prune()
 	for inst: Dictionary in instances.values().duplicate():
 		for aura: Dictionary in inst["auras"]:
 			if aura.has("on_enter"):

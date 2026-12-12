@@ -380,3 +380,29 @@ func test_end_concentration_skips_creature_sourced_surface() -> void:
 	wiz.break_concentration("시험")
 	assert_eq(w["grid"].cloud_id(Vector2i(10, 6)), "", "집중이 깨지면 주문 구름이 사라진다")
 	assert_eq(w["grid"].surface_id(Vector2i(1, 1)), "grease", "생물이 남긴 표면은 그대로")
+
+
+## 주문 피해 미리보기(검토 P2-2의 주문판, 2026-12-12): 대상 판에 피해 범위·☠ — 내성 주문은 실패 피해, 공격 주문은 명중 피해, 저항은 절반.
+func test_spell_preview_damage_range() -> void:
+	var w := _world()
+	var wiz := _pc("wizard", 5)
+	var foe := _foe()
+	var tough := _foe()
+	tough.damage_resistances.append("fire")
+	w["grid"].place(wiz, Vector2i(2, 6))
+	w["grid"].place(foe, Vector2i(10, 6))
+	w["grid"].place(tough, Vector2i(10, 7))
+	if not wiz.spells.has("fireball"):
+		wiz.spells.append("fireball")
+	var p := Spellcasting.preview(w, wiz, "fireball", Vector2i(10, 6), {"slot": 3})
+	var by := {}
+	for row: Dictionary in p["targets"]:
+		by[row["creature"]] = row
+	assert_true(by.has(foe) and by[foe].has("damage"), "내성 주문 대상에 피해 범위")
+	assert_eq(int(by[foe]["damage"]["min"]), 8)
+	assert_eq(int(by[foe]["damage"]["max"]), 48, "화염구 8d6")
+	assert_eq(int(by[tough]["damage"]["max"]), 24, "화염 저항은 절반")
+	if not wiz.spells.has("fire_bolt"):
+		wiz.spells.append("fire_bolt")
+	var pb := Spellcasting.preview(w, wiz, "fire_bolt", Vector2i(10, 6))
+	assert_eq(int(pb["targets"][0]["damage"]["max"]), 20, "5레벨 불꽃 화살 2d10")

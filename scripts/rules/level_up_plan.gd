@@ -58,9 +58,17 @@ static func choices(c: Node, cid: String, subclass: String) -> Array:
 	var out: Array = []
 	for f: Dictionary in feats:
 		var kind := str(f.get("choice_kind", ""))
-		if int(f.get("level", 1)) != nl or not kind in ASK_KINDS or f.has("choice_from"):
+		if not kind in ASK_KINDS or f.has("choice_from"):
 			continue
+		var cbl: Dictionary = f.get("count_by_level", {})
+		var keep: Array = []  # 이미 가진 기능의 뒷레벨 추가분(기법 3 → 5개 등): 앞서 고른 것은 두고 늘어난 수만 묻는다
+		if int(f.get("level", 1)) != nl:
+			var add := _added_count(f, nl)
+			if int(f.get("level", 1)) > nl or add <= 0:
+				continue
+			keep = _kept(spec, str(f["id"]), Builder._by_level(cbl, nl - 1, int(f.get("count", 1))))
 		var opts: Array = (f.get("choices", []) as Array).duplicate()
+		opts = opts.filter(func(o: Variant) -> bool: return not o in keep)
 		if kind == "expertise" and opts.is_empty():
 			var expert: Array = spec.get("expertise", [])
 			for sk: String in c.skill_bonuses:
@@ -70,12 +78,30 @@ static func choices(c: Node, cid: String, subclass: String) -> Array:
 			opts = opts.filter(func(o: String) -> bool: return not spec.values().has(o))
 		if opts.is_empty():
 			continue
-		var cbl: Dictionary = f.get("count_by_level", {})
-		var n := int(cbl.get(str(nl), f.get("count", 1)))
+		var n := int(cbl.get(str(nl), f.get("count", 1))) if keep.is_empty() and int(f.get("level", 1)) == nl else _added_count(f, nl)
 		var many: bool = n > 1 or not cbl.is_empty() or f.has("count") or db.get(str(f["id"])) is Array
+		# 기본: 명세에 미리 채워 둔 다음 것(추천 빌드 순서 — 고르지 않으면 전과 같은 결과) → 추천 빌드
+		var dbv: Variant = db.get(str(f["id"]))
+		if not keep.is_empty() and spec.get(str(f["id"])) is Array:
+			dbv = (spec[str(f["id"])] as Array).slice(keep.size()) + (dbv if dbv is Array else [])
 		out.append({"id": str(f["id"]), "name": f.get("name", {"ko": f["id"], "en": f["id"]}), "kind": kind, "n": mini(n, opts.size()),
-			"many": many, "options": opts, "default": _default_pick(db.get(str(f["id"])), opts, mini(n, opts.size()), many)})
+			"many": many, "options": opts, "keep": keep, "default": _default_pick(dbv, opts, mini(n, opts.size()), many)})
 	return out
+
+
+## 레벨표(count_by_level)로 이번 레벨 nl에 늘어나는 수(이미 가진 기능 — 기능을 얻는 레벨이면 0)
+static func _added_count(f: Dictionary, nl: int) -> int:
+	var cbl: Dictionary = f.get("count_by_level", {})
+	if cbl.is_empty() or int(f.get("level", 1)) >= nl:
+		return 0
+	var base := int(f.get("count", 1))
+	return Builder._by_level(cbl, nl, base) - Builder._by_level(cbl, nl - 1, base)
+
+
+## 명세에서 지금 쓰는 앞 n개(빌더가 앞에서 n개를 쓴다)
+static func _kept(spec: Dictionary, fid: String, n: int) -> Array:
+	var v: Variant = spec.get(fid)
+	return (v as Array).slice(0, n) if v is Array else []
 
 
 static func _default_pick(dbv: Variant, opts: Array, n: int, many: bool) -> Variant:
@@ -178,6 +204,15 @@ static func extra_of(c: Node, picks: Dictionary) -> Dictionary:
 		ex["subclass"] = str(picks["subclass"])
 	if not (picks.get("choices", {}) as Dictionary).is_empty():
 		ex["choices"] = (picks["choices"] as Dictionary).duplicate(true)
+		# 뒷레벨 추가분: 앞서 고른 것 뒤에 붙인다(next_spec은 명세 값을 통째로 바꾼다)
+		for ch: Dictionary in choices(c, cid, str(picks.get("subclass", default_subclass(c, cid)))):
+			var fid := str(ch["id"])
+			if not (ch["keep"] as Array).is_empty() and ex["choices"].get(fid) is Array:
+				var full: Array = (ch["keep"] as Array).duplicate()
+				for x: Variant in ex["choices"][fid]:
+					if not x in full:
+						full.append(x)
+				ex["choices"][fid] = full
 	if not (picks.get("asi_pick", {}) as Dictionary).is_empty():
 		ex["asi_pick"] = (picks["asi_pick"] as Dictionary).duplicate()
 	for k: String in ["learn_cantrips", "learn_spells"]:

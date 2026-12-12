@@ -163,3 +163,34 @@ func test_window_defaults_to_current_class_and_multiclass_button() -> void:
 	win._goto("summary")
 	assert_true(not win._mc_btn.visible, "다른 단계엔 버튼 없음")
 	tree.root.remove_child(win)
+
+
+## 뒷레벨 추가분(2026-12-12, ROADMAP 레벨 업 창 남은 것): 이미 가진 고르는 기능이 레벨표(count_by_level)로 늘어나면
+## 늘어난 수만 묻고, 앞서 고른 것은 그대로 두며 선택지에서 뺀다. 배틀 마스터 기법 3 → 7레벨 5.
+func test_count_by_level_asks_added_picks() -> void:
+	var c := _make("fighter", 2)
+	var picks := Plan.default_picks(c, "fighter")
+	picks["subclass"] = "battle_master"
+	picks["choices"]["manoeuvres"] = ["wa_m_riposte", "wa_m_rally", "wa_m_trip_attack"]
+	assert_true(Plan.apply(W, c, picks))
+	while c.level < 6:
+		assert_true(Plan.apply(W, c, Plan.default_picks(c, "fighter")))
+	var asked: Dictionary = {}
+	for ch: Dictionary in Plan.choices(c, "fighter", "battle_master"):
+		if ch["id"] == "manoeuvres":
+			asked = ch
+	assert_false(asked.is_empty(), "7레벨에 기법 추가분을 묻는다")
+	assert_eq(int(asked["n"]), 2, "3 → 5: 둘")
+	assert_eq(asked["keep"], ["wa_m_riposte", "wa_m_rally", "wa_m_trip_attack"])
+	assert_false("wa_m_riposte" in asked["options"], "이미 배운 것은 선택지에 없음")
+	var p7 := Plan.default_picks(c, "fighter")
+	p7["choices"]["manoeuvres"] = ["wa_m_pushing_attack", "wa_m_menacing_attack"]
+	assert_true(Plan.apply(W, c, p7))
+	var learned: Array = c.get_meta("special_attacks", [])
+	for m: String in ["wa_m_riposte", "wa_m_rally", "wa_m_trip_attack", "wa_m_pushing_attack", "wa_m_menacing_attack"]:
+		assert_true(m in learned, m)
+	assert_eq(learned.size(), 5)
+	var none := true
+	for ch: Dictionary in Plan.choices(c, "fighter", "battle_master"):
+		none = none and ch["id"] != "manoeuvres"
+	assert_true(none, "8레벨엔 기법 추가 없음")
