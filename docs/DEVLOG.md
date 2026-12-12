@@ -6,6 +6,12 @@
 
 ## 2026-12-12
 
+### resolver.gd 나누기(1,738 → 1,102줄)
+- 정적 함수뿐이라 모듈 인스턴스 대신 정적 묶음 파일로: 밖에서 안 부르는 함수 30개를 resolver_hit.gd(명중 뒤 단계·피해 굴림·명중 효과·보복)와
+  resolver_feats.gd(고무·영웅심·운·예언·비전 보호막·원소 약화·성역·거울상 등)로. 공개 API(Resolver.attack·apply_damage…)는 그대로라 호출처는 안 고침.
+- 확인: 테스트 950 통과, scene_smoke 해시 3개 같음, sim_battle --classes(10회) 전후 비교 — 오류 스택 줄 번호 말고 같음(끝까지 비교는 다음 덩이).
+- 발견(기존 버그, B22): 집중 깨짐 → Spellcasting.end_instance에서 표면 source가 생물일 때 문자열 비교 스크립트 오류(시뮬 82번). 고치지 않고 기록.
+
 ### map_view.gd 나누기(2,281 → 797줄)
 - battle_scene과 같은 방식(변환 스크립트 — 함수 덩어리를 RefCounted 모듈로, 상태는 `mv`(class_name MapView3D)). map_chunks · map_decor · map_surround · map_light · map_surfaces · map_bridges, 안쪽 클래스 → mesh_builder.gd.
   다른 파일이 `.이름`으로 부르는 함수 12개와 정적 함수·정적 변수는 map_view에 남김(정적 변수는 MapView3D.<이름>으로). 모듈로만 간 상수 24개는 map_view에서 지움.

@@ -7,4 +7,5 @@
 - 칸 데이터는 GridWorld set_*·place_object·remove_object로만 바꾼다(바뀐 칸 기록).
 - 규칙 코드를 바꾸면 `tests/`에 테스트를 더한다.
 - 갈래 문서: 자유 탐험·소지품·장비·주문 준비·반응 묻기·퀘스트 `docs/tech/systems.md`, 맵 굽기 `docs/tech/maps.md`, 큰 맵·길찾기 성능 `docs/tech/perf.md`.
-- 큰 파일(resolver.gd·actions.gd·combat.gd 등 800줄↑)은 grep으로 함수를 찾아 읽고, 새 기능은 새 파일로.
+- 큰 파일(actions.gd·combat.gd·resolver.gd 등 800줄↑)은 grep으로 함수를 찾아 읽고, 새 기능은 새 파일로.
+  resolver.gd의 명중 뒤 단계·피해 굴림은 resolver_hit.gd, 판정에 끼어드는 클래스·재주 기능은 resolver_feats.gd(정적 함수 묶음, 2026-12-12 — 공개 API는 Resolver 그대로).

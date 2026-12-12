@@ -19,6 +19,8 @@ const DAMAGE_KO := {"acid": "산", "bludgeoning": "타격", "cold": "냉기", "f
 const Features := preload("res://scripts/rules/features.gd")
 const Auras := preload("res://scripts/rules/auras.gd")
 
+const ResolverHit := preload("res://scripts/rules/resolver_hit.gd")
+const ResolverFeats := preload("res://scripts/rules/resolver_feats.gd")
 ## 고지: 높이 2단계 이상 차이면 명중 ±2(룰북 4단계).
 const HIGH_GROUND_STEPS := 2
 const HIGH_GROUND_BONUS := 2
@@ -72,7 +74,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		Dice.log_text("%s → %s 공격 불가: %s" % [attacker.label(), target.label(), res["reason"]])
 		return res
 	# 4. 굴림
-	var d := luck(attacker, Dice.d20(res["mode"], "%s 공격" % attacker.label()))
+	var d := ResolverFeats.luck(attacker, Dice.d20(res["mode"], "%s 공격" % attacker.label()))
 	res["rolls"] = d["rolls"]
 	res["natural"] = d["natural"]
 	res["crit_threshold"] = crit_threshold_for(attacker, target, atk) if not target.has_cap("no_crits_against") else 21  # 치명타를 맞지 않는 장비(BG3)
@@ -81,10 +83,10 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 	res["total"] = res["natural"] + res["attack_bonus"] + bonus_dice
 	_decide_hit(res)
 	if not res["hit"] and res["natural"] != 1:
-		res["total"] += inspire(attacker)  # 바드의 영감: 실패한 d20 시험에 주사위를 더한다
+		res["total"] += ResolverFeats.inspire(attacker)  # 바드의 영감: 실패한 d20 시험에 주사위를 더한다
 		_decide_hit(res)
-	if not res["hit"] and heroic(attacker):
-		var d2 := luck(attacker, Dice.d20(res["mode"], "%s 공격(영웅적 영감)" % attacker.label()))
+	if not res["hit"] and ResolverFeats.heroic(attacker):
+		var d2 := ResolverFeats.luck(attacker, Dice.d20(res["mode"], "%s 공격(영웅적 영감)" % attacker.label()))
 		res["rolls"] = d2["rolls"]
 		res["natural"] = d2["natural"]
 		res["total"] = res["natural"] + res["attack_bonus"] + bonus_dice
@@ -144,11 +146,11 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 	var keep_hide: bool = hidden and attacker.has_cap("stealth_attack") and str(attacker.options.get("supreme_sneak", "on")) == "on"
 	if hidden and not keep_hide:
 		attacker.remove_condition("invisible")
-	res["attacker_unseen"] = hidden or (attacker.has_condition("invisible") and not (target.senses.has("see_invisible") or target.senses.has("truesight"))); _portent_attack(res)
+	res["attacker_unseen"] = hidden or (attacker.has_condition("invisible") and not (target.senses.has("see_invisible") or target.senses.has("truesight"))); ResolverFeats._portent_attack(res)
 	# 5. 명중 직후 반응(Shield 등)
 	EventBus.on_after_attack_roll.emit(res)
 	_decide_hit(res)
-	_mirror_image(attacker, target, res)
+	ResolverFeats._mirror_image(attacker, target, res)
 	# 6. 명중 결과
 	if res["hit"] and not res["crit"] and target.auto_crit_against_within(res["distance"], str(atk.get("kind", "melee")) == "melee"):
 		res["crit"] = true
@@ -157,12 +159,12 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		res["crit"] = true  # 암살: 기습당한 생물에게 명중하면 치명타
 	if res["hit"]:
 		EventBus.on_hit.emit(res)
-		_retaliate(attacker, target, atk, res)
+		ResolverHit._retaliate(attacker, target, atk, res)
 		Features.hook("on_hit", attacker, {"res": res})
 		Features.hook("on_hit", target, {"res": res})
 		if attacker.has_cap("eldritch_strike") and atk.get("weapon", false):
 			target.set_meta("eldritch_strike", attacker)
-		_hit_riders(attacker, target, atk, res)
+		ResolverHit._hit_riders(attacker, target, atk, res)
 		if res["crit"]:
 			EventBus.on_crit.emit(res)
 			if attacker.has_cap("crit_free_move"):
@@ -178,9 +180,9 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		"치명타" if res["crit"] else ("명중" if res["hit"] else "빗나감")])
 	# 7~11. 피해
 	if res["hit"]:
-		var parts := _attack_damage_parts(attacker, atk, res)
+		var parts := ResolverHit._attack_damage_parts(attacker, atk, res)
 		parts.append_array(res.get("extra_damage", []))
-		var rolled := _roll_damage(attacker, atk, parts, res)
+		var rolled := ResolverHit._roll_damage(attacker, atk, parts, res)
 		var mult: float = float(res.get("damage_multiplier", 1.0))
 		if atk.get("weapon", false) and str(atk.get("ability", "")) == "str":
 			for m in attacker.modifier_entries():
@@ -226,7 +228,7 @@ static func preview_attack(attacker: Node, target: Node, atk: Dictionary, ctx: D
 	var lo := 0.0
 	var hi := 0.0
 	var avg := 0.0
-	for part: Dictionary in _attack_damage_parts(attacker, atk, res):
+	for part: Dictionary in ResolverHit._attack_damage_parts(attacker, atk, res):
 		var s := DiceExpr.stats(part["dice"])
 		var t: String = part["damage_type"]
 		lo += modify_amount(target, maxf(s["min"], 0.0), t, 1.0, true)
@@ -287,7 +289,7 @@ static func _attack_setup(attacker: Node, target: Node, atk: Dictionary, ctx: Di
 		"natural": 0, "total": 0, "rolls": []}
 	var why := can_attack(attacker, target)
 	if why == "" and not preview:
-		why = _sanctuary(attacker, target)
+		why = ResolverFeats._sanctuary(attacker, target)
 	if why == "" and not preview:
 		provoke(attacker, target)
 	if why != "":
@@ -303,46 +305,12 @@ static func _attack_setup(attacker: Node, target: Node, atk: Dictionary, ctx: Di
 				and load("res://scripts/rules/combat.gd").is_threatened(rq.world, attacker):
 			res["disadvantage"].append("근접 위협")
 	EventBus.on_before_attack_roll.emit(res)
-	_brutal_strike_setup(attacker, atk, res, preview)
+	ResolverHit._brutal_strike_setup(attacker, atk, res, preview)
 	if not preview:
-		drunkards_luck(attacker, res)
-		_tides(attacker, res)
+		ResolverFeats.drunkards_luck(attacker, res)
+		ResolverFeats._tides(attacker, res)
 	res["mode"] = mode_of(res["advantage"], res["disadvantage"])
 	return res
-
-
-## 상태 retaliate {dice, damage_type}(화염 방패): 1칸 안 생물이 근접 공격으로 나를 맞히면 그 생물이 피해를 받는다.
-static func _retaliate(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
-	if attacker == target:
-		return
-	var melee := str(atk.get("kind", "")) == "melee" and int(res.get("distance", 1)) <= 1
-	for a in target.active_conditions():
-		var r: Dictionary = a["def"].get("retaliate", {})
-		if r.is_empty() or not (melee or r.get("any_range", false)):
-			continue  # any_range: 원거리로 맞혀도(야생 마법 — 마법 응징)
-		if r.has("condition"):
-			attacker.apply_condition(str(r["condition"]), int(r.get("turns", 1)), a["instance"].get("source"))  # 영감의 망토: 근접 공격자 매혹
-			continue
-		if r.get("while_temp_hp", false) and target.temp_hp <= 0:
-			target.remove_condition(str(a["id"]))  # 서리 갑주: 임시 HP가 다 떨어지면 끝
-			continue
-		var n: int = Dice.roll(str(a["instance"].get("params", {}).get("retaliate_dice", r["dice"])), a["id"])["total"]
-		apply_damage(attacker, [{"amount": n, "damage_type": str(r["damage_type"])}], {"attacker": target})
-
-
-## 잔혹한 일격(능력 태그 brutal_strike — 바바리안 9레벨): 무모한 공격 중 턴의 근력 공격 하나에서 유리를 버리면(불리가 없을 때)
-## 명중 시 +1d10과 효과 하나(설정: forceful 강타 — 3칸 밀고 속도 절반 기회 공격 없이 / hamstring 오금 — 속도 −3칸).
-static func _brutal_strike_setup(attacker: Node, atk: Dictionary, res: Dictionary, preview: bool) -> void:
-	var opt := str(attacker.options.get("brutal_strike", ""))
-	if opt == "" or not attacker.has_cap("brutal_strike") or not attacker.turn.get("reckless", false) \
-			or attacker.turn.get("brutal_used", false) or str(atk.get("ability", "")) != "str":
-		return
-	if res["advantage"].is_empty() or not res["disadvantage"].is_empty():
-		return
-	res["advantage"].clear()
-	res["brutal_strike"] = opt
-	if not preview:
-		attacker.turn["brutal_used"] = true
 
 
 static func _collect_attack_mods(attacker: Node, target: Node, res: Dictionary) -> void:
@@ -446,227 +414,6 @@ static func _decide_hit(res: Dictionary) -> void:
 		res["crit"] = false
 
 
-static func _attack_damage_parts(attacker: Node, atk: Dictionary, res: Dictionary) -> Array:
-	var parts: Array = []
-	parts.append_array(atk.get("damage", []))
-	if int(atk.get("flat_damage", 0)) != 0:
-		parts.append({"dice": str(int(atk["flat_damage"])), "damage_type": atk["damage"][0]["damage_type"]})  # 강타·저격수 +10
-	if res.get("mode", 0) > 0:
-		parts.append_array(atk.get("extra_if_advantage", []))
-	# 공격자 상태의 on_hit 피해(무기 담금 등)
-	for a in attacker.active_conditions():
-		for e: Dictionary in a["def"].get("hooks", {}).get("on_hit", []):
-			if e["type"] != "damage":
-				continue
-			if e.get("requires", "") == "weapon_attack" and not atk.get("weapon", false):
-				continue
-			var t: String = e["damage_type"]
-			if t == "chosen":
-				t = a["instance"].get("params", {}).get("damage_type", "fire")
-			parts.append({"dice": e["dice"], "damage_type": t})
-	return parts
-
-
-## 명중에 붙는 데이터 장치(주문·기능 이름을 모른다):
-## - 대상의 상태 hooks.on_hit_by_source: 그 상태를 건 생물이 맞히면 피해를 더한다(사냥꾼의 표식).
-## - 공격자의 상태 hooks.on_weapon_hit: 무기로 맞히면 대상 내성 → 실패 효과(얽어매는 일격). consume_on_trigger면 상태를 지운다.
-## - 능력 태그 extra_damage_wounded: 턴당 1회 HP가 줄어든 대상에게 무기 명중 +1d8(거상 학살자).
-static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
-	res["extra_damage"] = res.get("extra_damage", []) + load("res://scripts/rules/item_riders.gd").extra(attacker, target, atk)  # 특수 화살·장비 명중 효과(item_riders.gd)
-	# 대상 상태 hit_against_damage(벌어진 상처 — 무기 액션): 맞힌 공격에 고정 피해
-	for a in target.active_conditions():
-		var had: Dictionary = a["def"].get("hit_against_damage", {})
-		if not had.is_empty():
-			res["extra_damage"].append({"dice": str(int(had["amount"])), "damage_type": str(had["damage_type"])})
-	# 죽음의 손길(죽음 영역, 능력 태그 touch_of_death, 설정 켬): 근접 명중에 신성 변환 — 사령 5 + 클레릭 레벨 × 2
-	if attacker.has_cap("touch_of_death") and str(atk.get("kind", "")) == "melee" and str(attacker.options.get("touch_of_death", "on")) == "on" \
-			and attacker.resource("channel_divinity") > 0:
-		attacker.spend_resource("channel_divinity")
-		res["extra_damage"].append({"dice": str(5 + 2 * attacker.feature_level("touch_of_death")), "damage_type": "necrotic"})
-	# 힘 모으기(무기 액션 자세 prepare): 이번 턴 근접 무기 명중마다 근력 수정치(최소 1)
-	if attacker.turn.get("stance_prepare", false) and atk.get("weapon", false) and atk.get("kind", "") == "melee":
-		res["extra_damage"].append({"dice": str(maxi(1, attacker.ability_mod("str"))), "damage_type": atk["damage"][0]["damage_type"]})
-	for a in target.active_conditions():
-		var src: Variant = a["instance"].get("source")
-		if not (src is Node) or src != attacker:  # 출처가 글자(함정 등)이거나 다른 생물
-			continue
-		for e: Dictionary in a["def"].get("hooks", {}).get("on_hit_by_source", []):
-			if e["type"] == "damage":
-				if str(e.get("requires", "")) == "weapon_attack" and (not atk.get("weapon", false) or str(atk.get("weapon_id", "")) == "unarmed"):
-					continue  # 사냥꾼의 표식(BG3): 무기 공격만
-				var dt := str(e["damage_type"])
-				if dt == "weapon":
-					dt = str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"  # 무기 피해 종류를 따른다
-				res["extra_damage"].append({"dice": str(e["dice"]), "damage_type": dt})
-				if attacker.has_cap("mark_spread") and not attacker.turn.get("mark_spread_used", false):
-					_mark_spread(attacker, target, {"dice": e["dice"], "damage_type": dt})
-		EventBus.on_hit_by_source.emit(res)
-	if atk.get("weapon", false):
-		for a in attacker.active_conditions():
-			var effs: Array = a["def"].get("hooks", {}).get("on_weapon_hit", [])
-			if effs.is_empty() or load("res://scripts/rules/consumables.gd").coat_skips(a["instance"], atk):  # 코팅: 바른 세트만
-				continue
-			var inst: Dictionary = a["instance"]
-			var caster: Variant = inst.get("source")
-			var dc := int(a["def"].get("save_dc", 13))  # 코팅(아이템) 상태는 정의의 save_dc
-			if caster is Node:
-				var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
-				var pushed: Variant = Sp.push_ability(caster, Sp.spell_id_of_instance(inst.get("params", {}).get("instance")))
-				dc = Sp.spell_dc(caster)  # 멀티클래스: 강타 주문을 준비한 클래스의 능력
-				Sp.pop_ability(caster, pushed)
-			var params := {"instance": inst.get("params", {}).get("instance"), "escape_dc": dc}
-			if a["def"].get("melee_only", false) and atk.get("kind", "") != "melee":
-				continue  # 강타: 근접 무기·비무장 공격만(원거리 명중에는 남겨 둔다)
-			for e: Dictionary in effs:
-				if e["type"] == "damage":
-					_weapon_hit_damage(attacker, target, inst, e, params, res)
-					continue
-				if e["type"] != "save":
-					continue
-				var sopts := {}
-				if caster is Node and caster.has_cap("bounty_hunter") and a["id"] == "ensnaring_ready":
-					sopts["disadvantage"] = ["현상금 사냥꾼"]  # 선호하는 적: 현상금 사냥꾼(BG3)
-				if e["save"].get("large_advantage", false) and str(target.size) in ["large", "huge", "gargantuan"]:
-					sopts["advantage"] = ["큰 생물"]
-				var sv := saving_throw(target, str(e["save"]["ability"]), dc, sopts)
-				if not sv.get("success", false):
-					_hit_save_fail(attacker, target, caster, e.get("on_fail", []), params)
-			EventBus.on_weapon_hit.emit(res)
-			if a["def"].get("consume_on_trigger", false):
-				attacker.remove_condition(str(a["id"]))
-		_stunning_strike(attacker, target, atk)
-		_feature_hit_bonus(attacker, target, atk, res)
-		if res["crit"] and attacker.has_cap("brutal_critical") and str(atk.get("kind", "")) == "melee" and str(atk.get("hand", "main")) != "off" and not atk["damage"].is_empty():
-			# 잔혹한 치명타(바바리안 9레벨, BG3): 주 손 근접 무기·비무장 치명타에 피해 주사위 하나 더
-			res["extra_damage"].append({"dice": str(atk["damage"][0]["dice"]).get_slice("+", 0).get_slice("-", 0).replace("2d", "1d"), "damage_type": atk["damage"][0]["damage_type"]})
-		if res["crit"] and attacker.has_cap("savage_attacks") and atk.get("weapon", false) and str(atk.get("kind", "")) == "melee" and not atk["damage"].is_empty():
-			# 야만적인 공격(하프오크, BG3): 근접 무기 치명타에 무기 주사위 하나 더(치명타 배로 굴린다)
-			var d0 := str(atk["damage"][0]["dice"]).get_slice("+", 0).get_slice("-", 0)
-			res["extra_damage"].append({"dice": d0, "damage_type": atk["damage"][0]["damage_type"]})
-		var hc: Dictionary = target.condition_instance("hexblades_curse")
-		if not hc.is_empty() and hc.get("source") == attacker:
-			res["extra_damage"].append({"dice": str(attacker.proficiency_bonus), "damage_type": atk["damage"][0]["damage_type"]})  # 주술검사의 저주: 피해 + 숙련
-		if attacker.has_cap("lifedrinker") and attacker.has_cap("pact_blade") and str(atk.get("kind", "")) == "melee" and atk.get("weapon", false) and str(atk.get("weapon_id", "")) != "unarmed":
-			res["extra_damage"].append({"dice": str(maxi(1, attacker.ability_mod("cha"))), "damage_type": "necrotic"})  # 생명을 마시는 자(영창 12, BG3)
-		if attacker.has_meta("bonus_damage") and int(attacker.get_meta("bonus_damage")) > 0:
-			res["extra_damage"].append({"dice": str(attacker.get_meta("bonus_damage")), "damage_type": atk["damage"][0]["damage_type"]})  # 동료의 결속(야수 조련사)
-		if atk.get("weapon", false) and str(atk.get("kind", "")) == "melee":
-			var hate := Auras.melee_bonus(attacker)
-			if hate > 0:
-				res["extra_damage"].append({"dice": str(hate), "damage_type": atk["damage"][0]["damage_type"]})
-		if attacker.has_cap("manifestation") and str(atk.get("weapon_id", "")) == "unarmed":
-			# 발현(열린 손 6레벨, BG3): 비무장 명중 +1d4 + 지혜(설정 manifestation: body 사령·mind 정신·soul 광휘)
-			var mt: String = {"body": "necrotic", "mind": "psychic", "soul": "radiant"}.get(str(attacker.options.get("manifestation", "body")), "necrotic")
-			var wm: int = attacker.ability_mod("wis")
-			res["extra_damage"].append({"dice": "1d4%+d" % wm if wm != 0 else "1d4", "damage_type": mt})
-		if res.has("brutal_strike"):
-			res["extra_damage"].append({"dice": "1d10", "damage_type": atk["damage"][0]["damage_type"]})
-			_brutal_effect(attacker, target, str(res["brutal_strike"]))
-		if attacker.has_cap("extra_damage_wounded") and target.hp < target.hp_max and not attacker.turn.get("wounded_bonus_used", false):
-			attacker.turn["wounded_bonus_used"] = true
-			res["extra_damage"].append({"dice": "1d8", "damage_type": atk["damage"][0]["damage_type"]})
-
-
-## 무기 명중 훅 save의 실패 효과: apply_condition(turns, repeat_save — 없으면 주문 동안), push(칸, 시전자에게서).
-static func _hit_save_fail(attacker: Node, target: Node, caster: Variant, list: Array, params: Dictionary) -> void:
-	for f: Dictionary in list:
-		match str(f["type"]):
-			"apply_condition":
-				var p := params.duplicate()
-				if f.has("repeat_save") and caster is Node:
-					p["repeat_save"] = {"ability": str(f["repeat_save"]["ability"]), "dc": load("res://scripts/rules/spellcasting.gd").spell_dc(caster)}
-				target.apply_condition(str(f["id"]), int(f.get("turns", -1)), caster, p)
-			"push":
-				var rq: Node = EventBus.reaction_queue
-				if rq != null and is_instance_valid(rq) and rq.world.has("grid") and not target.dead:
-					load("res://scripts/rules/combat.gd")._push_up_to(rq.world, attacker, target, int(f["tiles"]))
-
-
-static func _brutal_effect(attacker: Node, target: Node, opt: String) -> void:
-	match opt:
-		"forceful":
-			var rq: Node = EventBus.reaction_queue
-			if rq != null and is_instance_valid(rq) and rq.world.has("grid"):
-				load("res://scripts/rules/combat.gd")._push_up_to(rq.world, attacker, target, 3)
-			attacker.turn["free_move_no_oa"] = maxi(int(attacker.turn.get("free_move_no_oa", 0)), attacker.speed() / 2)
-		"hamstring":
-			for old in target.extra_modifiers.duplicate():
-				if old.get("source") == "hamstring":
-					target.extra_modifiers.erase(old)
-			target.extra_modifiers.append({"effect": {"type": "modify", "stat": "speed_tiles", "add": -3},
-				"source": "hamstring", "until_turn_start_of": attacker})
-
-
-## 뛰어난 사냥꾼의 먹잇감(사냥꾼 11레벨): 턴당 1회 표식 추가 피해를 첫 대상 6칸 안의 보이는 다른 적에게도.
-static func _mark_spread(attacker: Node, target: Node, e: Dictionary) -> void:
-	var rq: Node = EventBus.reaction_queue
-	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid"):
-		return
-	var grid: Node = rq.world["grid"]
-	var best: Node = null
-	for o: Node in grid.creatures():
-		if o == target or o.dead or not o.is_hostile_to(attacker) or grid.distance_between(o, target) > 6 or not grid.can_see(attacker, o):
-			continue
-		if best == null or grid.distance_between(o, target) < grid.distance_between(best, target):
-			best = o
-	if best == null:
-		return
-	attacker.turn["mark_spread_used"] = true
-	apply_damage(best, [{"amount": Dice.roll(str(e["dice"]), "먹잇감 확산")["total"], "damage_type": str(e["damage_type"])}], {"attacker": attacker})
-
-
-## 기능 부여 weapon_hit_bonus(신성한 일격·원초의 일격): 턴당 1회 무기 명중에 dice_by_level(기능의 클래스 레벨) 추가 피해.
-## damage_types 중 대상이 면역·저항이 아닌 첫 종류(BG3식 자동 고르기).
-static func _feature_hit_bonus(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
-	for hb: Dictionary in attacker.get_meta("weapon_hit_bonus", []):
-		var key := "hit_bonus_" + str(hb["feature"])
-		if attacker.turn.get(key, false) and not hb.get("every_hit", false):
-			continue
-		if hb.get("melee_only", false) and str(atk.get("kind", "")) != "melee":
-			continue  # 빛나는 일격(팔라딘 11레벨): 근접 무기·비무장 명중마다
-		if hb.get("weapon_only", false) and (not atk.get("weapon", false) or str(atk.get("weapon_id", "")) == "unarmed" or atk.get("thrown", false)):
-			continue  # 신성한 일격(클레릭 8레벨, BG3): 무기 공격만 — 비무장·던지기 제외
-		var dice := ""
-		var best_lv := 0
-		var lv: int = attacker.feature_level(str(hb["feature"]))
-		for k: String in hb.get("dice_by_level", {}):
-			if lv >= int(k) and int(k) >= best_lv:
-				best_lv = int(k)
-				dice = str(hb["dice_by_level"][k])
-		if dice == "":
-			continue
-		var types: Array = hb.get("damage_types", ["radiant"])
-		if types == ["weapon"]:
-			types = [str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"]  # 전장 영역: 무기 피해 종류
-		var dtype := str(types[0])
-		for t: String in types:
-			if not t in target.damage_immunities and not t in target.damage_resistances:
-				dtype = t
-				break
-		attacker.turn[key] = true
-		res["extra_damage"].append({"dice": dice, "damage_type": dtype})
-
-
-## 능력 태그 stunning_strike(몽크 충격의 일격): 턴당 1회, 무술 공격 명중 + 설정 on + 기 1 → 건강 내성(DC 8 + 지혜 + 숙련).
-## 실패: 기절(대상의 다음 턴 동안). 성공: 다음 자기 턴 시작까지 속도 절반, 다음 공격받을 때 유리.
-static func _stunning_strike(attacker: Node, target: Node, atk: Dictionary) -> void:
-	if not attacker.has_cap("stunning_strike") or not atk.get("martial", false) or attacker.turn.get("stun_used", false):
-		return
-	if str(attacker.options.get("stunning_strike", "on")) != "on" or attacker.resource("focus") <= 0 or target.dead:
-		return
-	attacker.turn["stun_used"] = true
-	attacker.spend_resource("focus")
-	var dc: int = 8 + attacker.ability_mod("wis") + attacker.proficiency_bonus
-	var s := saving_throw(target, "con", dc)
-	if not s["success"]:
-		target.apply_condition("stunned", 1, attacker)
-		Dice.log_text("%s 충격의 일격: %s 기절" % [attacker.label(), target.label()])
-	else:
-		target.extra_modifiers.append({"effect": {"type": "modify", "stat": "speed_tiles", "multiply": 0.5}, "source": "stunning_strike", "until_turn_start_of": attacker})
-		target.extra_modifiers.append({"effect": {"type": "advantage", "roll": "attack", "side": "against", "value": "advantage"},
-			"source": "stunning_strike", "consume_on_attacked": true, "until_turn_start_of": attacker})
-
-
 ## 능력 태그 hunters_lore(사냥꾼의 지식): 내가 건 표식(상태 데이터 reveals_defenses)이 있는 대상의 면역·저항·취약을 안다.
 static func lore_lines(c: Node, t: Node) -> Array:
 	if not c.has_cap("hunters_lore") or t == c:
@@ -709,44 +456,6 @@ static func _skill_bonus(c: Node, skill: String) -> int:
 	return c.proficiency_bonus / 2 if c.has_cap("jack_of_all_trades") else 0
 
 
-## 바드의 영감(상태 bardic_inspiration, params.die): 실패한 d20 시험에 자동으로 굴려 더하고 사라진다(BG3식 자동). 더한 값.
-static func inspire(c: Node) -> int:
-	var inst: Dictionary = c.condition_instance("bardic_inspiration")
-	if inst.is_empty():
-		return 0
-	var n: int = Dice.roll(str(inst.get("params", {}).get("die", "1d6")), "바드의 영감")["total"]
-	c.remove_condition("bardic_inspiration")
-	Dice.log_text("%s: 바드의 영감 +%d" % [c.label(), n])
-	return n
-
-
-## 반응 대항 매혹(능력 태그 countercharm을 caps로 준 것만 — 바드 대항 매혹은 2026-12-06부터 BG3식 행동 effects/countercharm.gd): 자신 또는 6칸 안 생물이 매혹·공포를 거는 효과의 내성에 실패하면
-## 반응으로 유리하게 다시 굴린다(반응 설정을 따른다 — 자동 기본).
-static func _countercharm(creature: Node, res: Dictionary, opts: Dictionary) -> void:
-	var against: Array = opts.get("against_conditions", [])
-	if not ("charmed" in against or "frightened" in against):
-		return
-	var rq: Node = EventBus.reaction_queue
-	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid"):
-		return
-	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(creature):
-		return
-	for b: Node in grid.creatures():
-		if b.dead or not b.caps.has("countercharm") or not b.can_react() or (b != creature and b.is_hostile_to(creature)):
-			continue
-		if b != creature and grid.distance_between(b, creature) > 6:
-			continue
-		Features.offer_reaction(b, "countercharm", {"target": creature}, func() -> void:
-			b.turn["reaction"] = 0
-			var d := luck(creature, Dice.d20(1, "%s 대항 매혹" % creature.label()))
-			res["natural"] = d["natural"]
-			res["total"] = int(d["natural"]) + int(res["bonus"]) + roll_bonus_dice(creature, "saving_throw")
-			res["success"] = res["total"] >= int(res["dc"])
-			Dice.log_text("%s 대항 매혹(%s): %d → %s" % [creature.label(), b.label(), res["total"], "성공" if res["success"] else "실패"]))
-		return
-
-
 ## 영웅적 영감(상태 플래그 reroll_failed_d20 — 챔피언 영웅 전사): 실패한 d20 시험을 한 번 다시 굴린다(BG3식 자동). 썼으면 true.
 static func _adjacent(a: Node, b: Node) -> bool:
 	var rq: Node = EventBus.reaction_queue
@@ -763,22 +472,6 @@ static func lucky(c: Node, what: String) -> bool:
 	c.spend_resource("luck_points")
 	Dice.log_text("%s 행운의 별(%s)" % [c.label(), what])
 	return true
-
-
-static func heroic(c: Node) -> bool:
-	for a in c.active_conditions():
-		if a["def"].get("flags", {}).get("reroll_failed_d20", false):
-			c.remove_condition(a["id"])
-			Dice.log_text("%s: 영웅적 영감 — 다시 굴린다" % c.label())
-			return true
-	return false
-
-
-## 믿음직한 재능(능력 태그 reliable_talent): 숙련 기능 판정의 d20 9 이하를 10으로(자연 1·20 판정은 원래 눈으로).
-static func _reliable(c: Node, skill: String, natural: int) -> int:
-	if skill != "" and c.skill_bonuses.has(skill) and c.has_cap("reliable_talent"):
-		return maxi(natural, 10)
-	return natural
 
 
 ## 레벨표에서 그 레벨의 값(가장 가까운 아래 레벨).
@@ -802,262 +495,6 @@ static func rage_bonus(c: Node) -> int:
 		if m["effect"]["type"] == "modify" and m["effect"]["stat"] == "rage_damage":
 			n += int(m["effect"].get("add", 0))
 	return n
-
-
-## 무기 명중 피해 장치(on_weapon_hit damage — 강타·신의 은총): dice + 상위 슬롯마다 per_slot, 대상 종류가 bonus_vs.types면 + bonus_vs.dice.
-## apply: 맞힌 대상에게 상태(repeat_save {ability}면 턴 끝 내성 — 시전자 DC, 지속 피해 주사위는 올린 슬롯만큼 함께 커진다).
-static func _weapon_hit_damage(attacker: Node, target: Node, inst: Dictionary, e: Dictionary, params: Dictionary, res: Dictionary) -> void:
-	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
-	var extra := 0
-	var spell_inst: Dictionary = Sp.instances.get(params.get("instance", -1), {})
-	if not spell_inst.is_empty():
-		extra = maxi(0, int(spell_inst.get("slot", 0)) - int(RulesDB.get_entry("spell", str(spell_inst["spell"])).get("level", 0)))
-	var dice := str(inst.get("params", {}).get("hit_dice", e["dice"]))  # params.hit_dice: 건 쪽 수치(심문관의 힘 — 팔라딘 매력)
-	for i in extra:
-		dice += "+" + str(e.get("per_slot", ""))
-	dice = dice.trim_suffix("+")
-	var bonus: Dictionary = e.get("bonus_vs", {})
-	if not bonus.is_empty() and str(target.creature_type) in bonus.get("types", []):
-		dice += "+" + str(bonus["dice"])
-	res["extra_damage"].append({"dice": dice, "damage_type": e["damage_type"]})
-	var caster: Variant = inst.get("source")
-	for f: Dictionary in e.get("apply", []):
-		if f.has("if_hp_at_most") and target.hp - _expected_left(res) > int(f["if_hp_at_most"]):
-			continue  # 추방 일격: 맞은 뒤 HP가 기준 이하일 때만
-		var p := params.duplicate()
-		if f.has("repeat_save") and caster is Node:
-			p["repeat_save"] = {"ability": f["repeat_save"]["ability"], "dc": Sp.spell_dc(caster)}
-		if f.has("dot_dice"):
-			var dot := str(f["dot_dice"])
-			for i in extra:
-				dot += "+" + str(f["dot_dice"])
-			p["dice"] = dot
-		target.apply_condition(f["id"], int(f.get("turns", -1)), caster, p)
-
-
-## 이번 명중에서 아직 들어가지 않은 피해의 평균(효과 조건 판정용 — 정확한 값은 굴린 뒤에야 안다).
-static func _expected_left(res: Dictionary) -> int:
-	var total := 0.0
-	for d: Dictionary in res.get("attack", {}).get("damage", []) + res.get("extra_damage", []):
-		total += float(DiceExpr.stats(str(d.get("dice", "0"))).get("avg", 0.0))
-	return int(total)
-
-
-## 능력 태그 dark_ones_blessing(악마 후원자): 적을 0 HP로 만들면(또는 2칸 안에서 누가 만들면) 임시 HP = 매력 + 워락 레벨(최소 1).
-static func _dark_ones_blessing(target: Node, opts: Dictionary) -> void:
-	var cands: Array = []
-	var atk: Variant = opts.get("attacker")
-	if atk is Node and atk.has_cap("dark_ones_blessing"):
-		cands.append(atk)
-	var rq: Node = EventBus.reaction_queue
-	if rq != null and is_instance_valid(rq) and rq.world.has("grid"):
-		var grid: Node = rq.world["grid"]
-		if grid.creatures().has(target):
-			for o: Node in grid.creatures():
-				if o != target and not o.dead and o.has_cap("dark_ones_blessing") and not o in cands and grid.distance_between(o, target) <= 2:
-					cands.append(o)
-	for o: Node in cands:
-		if o.is_hostile_to(target):
-			grant_temp_hp(o, maxi(1, o.ability_mod("cha") + o.feature_level("dark_ones_blessing")))
-			Dice.log_text("%s 어둠의 축복: 임시 HP" % o.label())
-
-
-## 0 HP가 된 생물의 상태 중 transfer_on_drop이 있는 것은 건 시전자가 볼 수 있는 가장 가까운 적(range 칸 안)에게 옮긴다(사냥꾼의 표식).
-static func _transfer_on_drop(target: Node) -> void:
-	for a in target.active_conditions():
-		var tr: Dictionary = a["def"].get("transfer_on_drop", {})
-		var caster: Variant = a["instance"].get("source")
-		if tr.is_empty() or not (caster is Node) or caster.dead:
-			continue
-		var inst_id: Variant = a["instance"].get("params", {}).get("instance")
-		var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
-		if inst_id == null or not Sp.instances.has(inst_id):
-			continue
-		var world: Dictionary = Sp.instances[inst_id]["world"]
-		if not world.has("grid"):
-			continue
-		var grid: Node = world["grid"]
-		var best: Node = null
-		var best_d := 1 << 20
-		for o: Node in grid.creatures():
-			if o == target or o.dead or o.hp <= 0 or not caster.is_hostile_to(o) or not grid.can_see(caster, o):
-				continue
-			var dd: int = grid.distance_between(caster, o)
-			if dd <= int(tr["range"]) and dd < best_d:
-				best_d = dd
-				best = o
-		target.remove_condition(str(a["id"]))
-		if best != null:
-			best.apply_condition(str(a["id"]), int(a["instance"].get("turns_left", -1)), caster, a["instance"].get("params", {}).duplicate())
-			Dice.log_text("%s → %s로 옮김" % [a["def"]["name"]["ko"], best.label()])
-
-
-## 피해 굴림(판정 순서 7). 야만적 공격(턴당 1회 무기 피해 두 번 굴려 큰 쪽), 대형 무기 전투(1·2 → 3).
-static func _roll_damage(attacker: Node, atk: Dictionary, parts: Array, res: Dictionary) -> Array:
-	var gwf: bool = attacker.has_cap("reroll_low_damage_two_handed") and atk.get("weapon", false) \
-		and atk.get("kind", "") == "melee" and (atk.get("two_handed", false) or "two_handed" in atk.get("properties", []))
-	var times := 1
-	if attacker.has_cap("melee_damage_advantage") and atk.get("weapon", false) and atk.get("kind", "") == "melee":
-		times = 2  # 야만적 공격(BG3): 근접 무기 피해를 매번 두 번 굴려 큰 쪽
-	if atk.get("weapon", false) and attacker.turn.get("stance_brace_" + str(atk.get("kind", "")), false):
-		times += 1  # 버티기·조준 자세(무기 액션): 이번 턴 그 종류 무기 피해를 한 번 더 굴려 큰 쪽(야만적 공격과 겹친다 — BG3)
-	var best: Array = []
-	var best_total := -1
-	for t in times:
-		var rolled: Array = []
-		var total := 0
-		for p: Dictionary in parts:
-			var r := Dice.roll(p["dice"], "%s 피해" % atk.get("name", "공격"), res["crit"],
-				2 if atk.has("spell") and str(p["damage_type"]) in adept_types(attacker) else 0, 2 if gwf else 0)
-			rolled.append({"amount": r["total"], "damage_type": p["damage_type"]})
-			total += r["total"]
-		if total > best_total:
-			best_total = total
-			best = rolled
-	for i in best.size():
-		if i < parts.size() and str(parts[i]["damage_type"]) in ["lightning", "thunder"] and destructive_max(attacker, str(parts[i]["damage_type"])):
-			best[i]["amount"] = int(DiceExpr.stats(str(parts[i]["dice"]))["max"]) * (2 if res["crit"] else 1)
-			break
-	if atk.get("half_damage", false):
-		for i in mini(atk.get("damage", []).size(), best.size()):
-			best[i]["amount"] = int(best[i]["amount"]) / 2  # 휩쓸기(무기 액션): 무기 피해만 절반, 다른 추가 피해는 그대로
-	return best
-
-
-## 예지(예언학파, 능력 태그 portent — 반응 기능 portent, 반응은 쓰지 않음): 긴 휴식에 굴려 둔 d20(meta portent_values)으로
-## 12칸 안 생물의 d20을 바꾼다. 자동: 적의 명중을 빗나감으로, 아군의 빗나감을 명중으로 바꿀 수 있는 가장 알맞은 눈을 쓴다.
-static func _diviners(a: Node, b: Variant) -> Array:
-	var rq: Node = EventBus.reaction_queue
-	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid") or EventBus.realtime:
-		return []
-	var grid: Node = rq.world["grid"]
-	return grid.creatures().filter(func(o: Node) -> bool:
-		return not o.dead and o.has_cap("portent") and o.resource("portent_dice") > 0 and not (o.get_meta("portent_values", []) as Array).is_empty() \
-			and ((grid.creatures().has(a) and grid.distance_between(o, a) <= 12) or (b is Node and grid.creatures().has(b) and grid.distance_between(o, b) <= 12)))
-
-
-static func _use_portent(o: Node, v: int, what: String) -> void:
-	var vals: Array = o.get_meta("portent_values", []).duplicate()
-	vals.erase(v)
-	o.set_meta("portent_values", vals)
-	o.spend_resource("portent_dice")
-	Dice.log_text("%s 예지(%d): %s" % [o.label(), v, what])
-
-
-static func _portent_attack(res: Dictionary) -> void:
-	var attacker: Node = res["attacker"]
-	var target: Node = res["target"]
-	for o: Node in _diviners(attacker, target):
-		var vals: Array = (o.get_meta("portent_values", []) as Array).duplicate()
-		vals.sort()
-		var need: int = int(res["ac"]) + int(res["ac_bonus"]) - (int(res["total"]) - int(res["natural"]))
-		var pick := -1
-		if o.is_hostile_to(attacker) and res["hit"] and not res["crit"]:
-			for v: int in vals:
-				if v < need and v != 20:
-					pick = v  # 가장 큰 '빗나가는' 눈은 아끼지 않고 가장 작은 것을 쓴다
-					break
-		elif not o.is_hostile_to(attacker) and not res["hit"]:
-			for v: int in vals:
-				if v >= need and v != 1:
-					pick = v
-					break
-		if pick < 0:
-			continue
-		var rq: Node = EventBus.reaction_queue
-		if not rq.offer(o, "portent", {"attack": res}, func() -> void: pass):
-			continue
-		_use_portent(o, pick, "공격 굴림 → %d" % pick)
-		res["total"] = int(res["total"]) - int(res["natural"]) + pick
-		res["natural"] = pick
-		_decide_hit(res)
-		return
-
-
-static func _portent_save(res: Dictionary, creature: Node, dc: int, src: Variant) -> void:
-	if res.get("auto", false):
-		return
-	for o: Node in _diviners(creature, src):
-		var vals: Array = (o.get_meta("portent_values", []) as Array).duplicate()
-		vals.sort()
-		var mod: int = int(res["total"]) - int(res["natural"])
-		var pick := -1
-		if not o.is_hostile_to(creature) and not res["success"]:
-			for v: int in vals:
-				if v + mod >= dc:
-					pick = v
-					break
-		elif o.is_hostile_to(creature) and res["success"] and src is Node and not o.is_hostile_to(src):
-			for v: int in vals:
-				if v + mod < dc:
-					pick = v
-					break
-		if pick < 0:
-			continue
-		var rq: Node = EventBus.reaction_queue
-		if not rq.offer(o, "portent", {"save": res}, func() -> void: pass):
-			continue
-		_use_portent(o, pick, "내성 → %d" % pick)
-		res["natural"] = pick
-		res["total"] = pick + mod
-		res["success"] = res["total"] >= dc
-		return
-
-
-## 비전 결계(방호학파, 능력 태그 arcane_ward — 자원 arcane_ward = 충전): 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.
-## 투사 결계(반응 trigger projected_ward): 6칸 안 아군이 피해를 받으면 반응으로 내 결계가 대신 막는다.
-static func _arcane_ward(target: Node, total: int, out: Dictionary) -> int:
-	if target.has_cap("arcane_ward") and target.resource("arcane_ward") > 0:
-		var block := mini(total, mini(target.resource("arcane_ward"), 20))
-		target.resources["arcane_ward"]["current"] = target.resource("arcane_ward") - 1
-		out["ward_blocked"] = block
-		Dice.log_text("%s 비전 결계: %d 막음" % [target.label(), block])
-		return total - block
-	var rq: Node = EventBus.reaction_queue
-	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid") or EventBus.realtime:
-		return total
-	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(target):
-		return total
-	for o: Node in grid.creatures():
-		if o == target or o.dead or o.is_hostile_to(target) or not o.can_react() or o.resource("arcane_ward") <= 0 or grid.distance_between(o, target) > 6:
-			continue
-		var fid: String = rq._trigger_feature(o, "projected_ward")
-		if fid == "":
-			continue
-		var block2 := mini(total, mini(o.resource("arcane_ward"), 20))
-		if rq.offer(o, fid, {"target": target}, func() -> void:
-			o.turn["reaction"] = int(o.turn.get("reaction", 1)) - 1
-			o.resources["arcane_ward"]["current"] = o.resource("arcane_ward") - 1
-			Dice.log_text("%s 투사 결계: %s의 피해 %d 막음" % [o.label(), target.label(), block2])):
-			out["ward_blocked"] = block2
-			return total - block2
-	return total
-
-
-## 원소 누그러뜨리기(자연 영역, 반응 trigger ally_elemental_damage): 나 또는 6칸 안 아군이 산·냉기·화염·번개·천둥 피해를 받으면
-## 반응으로 그 피해를 절반(저항). 자동 설정이면 그 종류 피해가 있을 때 쓴다.
-static func _dampen_elements(target: Node, raw: Dictionary, opts: Dictionary) -> void:
-	var kinds: Array = raw.keys().filter(func(t: String) -> bool: return t in ["acid", "cold", "fire", "lightning", "thunder"] and int(raw[t]) > 0 \
-		and not target.resists(t) and not target.immune_to(t))
-	var rq: Node = EventBus.reaction_queue
-	if kinds.is_empty() or rq == null or not is_instance_valid(rq) or not rq.world.has("grid") or EventBus.realtime:
-		return
-	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(target):
-		return
-	for o: Node in grid.creatures():
-		if o.dead or o.is_hostile_to(target) or not o.can_react() or grid.distance_between(o, target) > 6:
-			continue
-		var fid: String = rq._trigger_feature(o, "ally_elemental_damage")
-		if fid == "":
-			continue
-		if rq.offer(o, fid, {"target": target}, func() -> void:
-			o.turn["reaction"] = int(o.turn.get("reaction", 1)) - 1
-			for t: String in kinds:
-				raw[t] = int(raw[t]) / 2
-			Dice.log_text("%s 원소 누그러뜨리기: %s 피해 절반" % [o.label(), target.label()])):
-			return
 
 
 ## 파괴의 분노(폭풍 영역, 능력 태그 destructive_wrath, 설정 켬): 번개·천둥 피해를 굴릴 때 신성 변환으로 최대. 쓰면 true.
@@ -1085,42 +522,6 @@ static func _nonmagical_attack(atk: Dictionary) -> bool:
 	if atk.has("spell") or atk.get("magical", false):
 		return false
 	return not atk.get("weapon", false) or int(load("res://scripts/rules/combat.gd").weapon_data(str(atk.get("weapon_id", ""))).get("magic_bonus", 0)) == 0
-
-
-## 행운(하플링): d20 테스트의 자연 1은 다시 굴려 새 값을 쓴다.
-static func luck(c: Node, d: Dictionary) -> Dictionary:
-	if d["natural"] == 1 and c != null and c.has_cap("reroll_natural_1"):
-		var again := Dice.die(20)
-		Dice.log_text("%s 행운: 1 → %d" % [c.label(), again])
-		d["natural"] = again
-	return d
-
-
-## 성역(Sanctuary): 보호받는 대상을 공격하려면 지혜 내성, 실패하면 그 공격을 잃는다.
-static func _sanctuary(attacker: Node, target: Node) -> String:
-	for m in target.modifier_entries():
-		var e: Dictionary = m["effect"]
-		if e["type"] == "modify" and e["stat"] == "sanctuary":
-			var s := saving_throw(attacker, "wis", int(e["dc"]), {"source": target})
-			if not s["success"]:
-				return "성역: 공격을 잃었다"
-	return ""
-
-
-## 거울 분신(Mirror Image): 명중하면 남은 분신마다 d6, 하나라도 3 이상이면 분신이 대신 맞는다.
-## 공격자가 실명·진시야면 소용없다.
-static func _mirror_image(attacker: Node, target: Node, res: Dictionary) -> void:
-	var n: int = int(target.get_meta("mirror_images", 0))
-	if n <= 0 or not res["hit"] or attacker.has_condition("blinded") or attacker.senses.has("truesight"):
-		return
-	for i in n:
-		if Dice.die(6) >= 3:
-			target.set_meta("mirror_images", n - 1)
-			res["hit"] = false
-			res["crit"] = false
-			res["mirror_image"] = true
-			Dice.log_text("%s의 분신이 대신 맞았다(남은 %d)" % [target.label(), n - 1])
-			return
 
 
 static func _mode_note(mode: int, rolls: Array) -> String:
@@ -1169,7 +570,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 		var t: String = p["damage_type"]
 		var amount := maxi(floori(int(p["amount"]) * float(p.get("multiplier", 1.0))), 0)
 		raw[t] = raw.get(t, 0) + amount
-	_dampen_elements(target, raw, opts)
+	ResolverFeats._dampen_elements(target, raw, opts)
 	var total := 0
 	for t: String in raw.keys():
 		var v := int(modify_amount(target, raw[t], t, 1.0, true))
@@ -1199,7 +600,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 		if t in ["acid", "fire"] and out["by_type"][t] > 0:
 			target.set_meta("regen_blocked", true)  # 트롤 재생 막힘(다음 턴)
 	if total > 0:
-		total = _arcane_ward(target, total, out)
+		total = ResolverFeats._arcane_ward(target, total, out)
 		out["total"] = total
 	if total <= 0:
 		return out
@@ -1283,8 +684,8 @@ static func _hp_zero(target: Node, remainder: int, opts: Dictionary, out: Dictio
 		Features.hook("on_hp_zero", target, {"res": info})
 	if info["prevented"] or target.hp > 0:
 		return
-	_transfer_on_drop(target)
-	_dark_ones_blessing(target, opts)
+	ResolverFeats._transfer_on_drop(target)
+	ResolverFeats._dark_ones_blessing(target, opts)
 	var hcs: Dictionary = target.condition_instance("hexblades_curse")
 	if not hcs.is_empty() and hcs.get("source") is Node and not hcs["source"].dead:
 		var hsrc: Node = hcs["source"]
@@ -1389,24 +790,24 @@ static func saving_throw(creature: Node, ability: String, dc: int, opts: Diction
 	if creature.has_cap("steel_will") and str(opts.get("vs_condition", "")) == "frightened":
 		res["advantage"].append("강철 의지")  # 사냥꾼 방어 전술(BG3): 공포 내성 유리
 	EventBus.on_save.emit(res)
-	drunkards_luck(creature, res)
-	_tides(creature, res)
+	ResolverFeats.drunkards_luck(creature, res)
+	ResolverFeats._tides(creature, res)
 	res["mode"] = mode_of(res["advantage"], res["disadvantage"])
-	var d := luck(creature, Dice.d20(res["mode"], "%s %s 내성" % [creature.label(), ability]))
+	var d := ResolverFeats.luck(creature, Dice.d20(res["mode"], "%s %s 내성" % [creature.label(), ability]))
 	if int(opts.get("min_natural", 0)) > int(d["natural"]):
 		d["natural"] = int(opts["min_natural"])
 	res["natural"] = d["natural"]
 	res["total"] = d["natural"] + res["bonus"] + roll_bonus_dice(creature, "saving_throw")
 	res["success"] = res["total"] >= dc
 	if not res["success"]:
-		res["total"] += inspire(creature)
+		res["total"] += ResolverFeats.inspire(creature)
 		res["success"] = res["total"] >= dc
-	if not res["success"] and heroic(creature):
-		d = luck(creature, Dice.d20(res["mode"], "%s %s 내성(영웅적 영감)" % [creature.label(), ability]))
+	if not res["success"] and ResolverFeats.heroic(creature):
+		d = ResolverFeats.luck(creature, Dice.d20(res["mode"], "%s %s 내성(영웅적 영감)" % [creature.label(), ability]))
 		res["natural"] = d["natural"]
 		res["total"] = d["natural"] + res["bonus"] + roll_bonus_dice(creature, "saving_throw")
 		res["success"] = res["total"] >= dc
-	_portent_save(res, creature, dc, src)
+	ResolverFeats._portent_save(res, creature, dc, src)
 	if not res["success"] and lucky(creature, "내성"):
 		var nat := Dice.die(20)
 		if nat > int(res["natural"]):
@@ -1417,7 +818,7 @@ static func saving_throw(creature: Node, ability: String, dc: int, opts: Diction
 		res["rolls"] = d["rolls"]
 		Features.hook("on_save_failed", creature, {"res": res})  # 불굴(전사 9레벨) 등 — 스크립트가 res를 고친다
 		if not res["success"]:
-			_countercharm(creature, res, opts)
+			ResolverFeats._countercharm(creature, res, opts)
 		d["natural"] = int(res["natural"])
 	if opts.get("natural_rules", false):
 		if d["natural"] == 20:
@@ -1489,43 +890,6 @@ static func concentration_check(creature: Node, damage: int, attacker: Variant =
 	return res
 
 
-## 능력 판정. opts: {"skill": String, "bonus": int, "advantage": [], "disadvantage": [],
-##   "requires_sight": bool, "social": bool, "other": Node}
-## 자연 20 자동 성공, 자연 1 자동 실패(2단계 공통 처리 규칙 1).
-## 혼돈의 물결(야생 마법 소서러, 상태 tides_of_chaos): 다음 공격·판정·내성 하나에 유리, 쓰면 끝.
-static func _tides(c: Node, res: Dictionary) -> void:
-	if c.has_condition("tides_of_chaos"):
-		res["advantage"].append("혼돈의 물결")
-		c.remove_condition("tides_of_chaos")
-
-
-## 술꾼의 행운(술 취한 달인 11레벨, 능력 태그 drunkards_luck): 불리가 있는 굴림(공격·내성·능력 판정)에 기 2로 불리를 없앤다(설정 켜면 자동).
-static func drunkards_luck(c: Node, res: Dictionary) -> void:
-	if not c.has_cap("drunkards_luck") or (res["disadvantage"] as Array).is_empty() or str(c.options.get("drunkards_luck", "on")) != "on" \
-			or c.resource("focus") < 2:
-		return
-	if not (res["advantage"] as Array).is_empty():
-		return  # 유리·불리가 상쇄되면 쓰지 않는다
-	c.spend_resource("focus", 2)
-	res["disadvantage"] = []
-	Dice.log_text("%s 술꾼의 행운: 불리 없앰(기 2)" % c.label())
-
-
-## 짐승의 면모: 늑대(능력 태그 aspect_wolf): 그 생물과 12칸 안 아군(나 포함)의 은신 판정 + 그 생물 민첩 수정치(가장 큰 하나).
-static func _wolf_stealth(creature: Node) -> int:
-	var rq: Variant = EventBus.reaction_queue
-	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid"):
-		return 0
-	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(creature):
-		return 0
-	var best := 0
-	for o: Node in grid.creatures():
-		if o.has_cap("aspect_wolf") and not o.dead and not o.is_hostile_to(creature) and grid.distance_between(o, creature) <= 12:
-			best = maxi(best, o.ability_mod("dex"))
-	return best
-
-
 static func ability_check(creature: Node, ability: String, dc: int, opts: Dictionary = {}) -> Dictionary:
 	var res := {"creature": creature, "ability": ability, "dc": dc, "auto": false,
 		"bonus": creature.ability_mod(ability) + _skill_bonus(creature, str(opts.get("skill", ""))) + int(opts.get("bonus", 0)) \
@@ -1538,7 +902,7 @@ static func ability_check(creature: Node, ability: String, dc: int, opts: Dictio
 		if armor != "" and bool(RulesDB.get_entry("armor", armor).get("stealth_disadvantage", false)) \
 				and not (creature.has_cap("medium_armor_master") and str(RulesDB.get_entry("armor", armor).get("category", "")) == "medium"):
 			res["disadvantage"].append("갑옷(은신 불리)")  # SRD 갑옷 표 Stealth Disadvantage
-		res["bonus"] += _wolf_stealth(creature)
+		res["bonus"] += ResolverFeats._wolf_stealth(creature)
 	if opts.get("requires_sight", false) and creature.has_flag("fails_sight_checks"):
 		res["auto"] = true
 	else:
@@ -1549,26 +913,26 @@ static func ability_check(creature: Node, ability: String, dc: int, opts: Dictio
 			for m in other.modifier_entries():
 				if m["effect"].get("check", "") == "social":
 					_add_adv(m, "ability_check", "against", other, creature, res)
-		drunkards_luck(creature, res)
-		_tides(creature, res)
+		ResolverFeats.drunkards_luck(creature, res)
+		ResolverFeats._tides(creature, res)
 		res["mode"] = mode_of(res["advantage"], res["disadvantage"])
-		var d := luck(creature, Dice.d20(res["mode"], "%s %s 판정" % [creature.label(), ability]))
+		var d := ResolverFeats.luck(creature, Dice.d20(res["mode"], "%s %s 판정" % [creature.label(), ability]))
 		res["natural"] = d["natural"]
-		res["total"] = _reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check")
+		res["total"] = ResolverFeats._reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check")
 		res["success"] = d["natural"] == 20 or (d["natural"] != 1 and res["total"] >= dc)
 		if not res["success"] and d["natural"] != 1:  # (뛰어난 운동선수 절반 숙련은 bonus에 이미 들어 있다)
-			res["total"] += inspire(creature)
+			res["total"] += ResolverFeats.inspire(creature)
 			res["success"] = res["total"] >= dc
-		if not res["success"] and heroic(creature):
-			d = luck(creature, Dice.d20(res["mode"], "%s %s 판정(영웅적 영감)" % [creature.label(), ability]))
+		if not res["success"] and ResolverFeats.heroic(creature):
+			d = ResolverFeats.luck(creature, Dice.d20(res["mode"], "%s %s 판정(영웅적 영감)" % [creature.label(), ability]))
 			res["natural"] = d["natural"]
-			res["total"] = _reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check")
+			res["total"] = ResolverFeats._reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check")
 			res["success"] = d["natural"] == 20 or (d["natural"] != 1 and res["total"] >= dc)
 		if not res["success"] and lucky(creature, "판정"):
 			var nat := Dice.die(20)
 			if nat > int(res["natural"]):
 				res["natural"] = nat
-				res["total"] = _reliable(creature, res["skill"], nat) + res["bonus"] + roll_bonus_dice(creature, "ability_check")  # 인도(BG3) 등 능력 판정 +주사위
+				res["total"] = ResolverFeats._reliable(creature, res["skill"], nat) + res["bonus"] + roll_bonus_dice(creature, "ability_check")  # 인도(BG3) 등 능력 판정 +주사위
 				res["success"] = nat == 20 or (nat != 1 and res["total"] >= dc)
 	Dice.log_text("%s %s 판정: %s vs DC %d → %s" % [creature.label(), ability,
 		"자동 실패" if res["auto"] else "%d + %d = %d" % [res["natural"], res["bonus"], res["total"]],
@@ -1711,7 +1075,7 @@ static func death_save(creature: Node, bonus: int = 0) -> Dictionary:
 	var dres := {"advantage": [], "disadvantage": [], "distance": 1}
 	for m in creature.modifier_entries():
 		_add_adv(m, "death_save", "self", creature, null, dres)
-	var d := luck(creature, Dice.d20(mode_of(dres["advantage"], dres["disadvantage"]), "%s 사망 내성" % creature.label()))
+	var d := ResolverFeats.luck(creature, Dice.d20(mode_of(dres["advantage"], dres["disadvantage"]), "%s 사망 내성" % creature.label()))
 	var n: int = d["natural"]
 	bonus += roll_bonus_dice(creature, "saving_throw")  # BG3: 축복 같은 내성 보너스도 더한다
 	var res := {"natural": n, "total": n + bonus, "result": ""}
