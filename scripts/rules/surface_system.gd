@@ -107,7 +107,7 @@ func _handle_damage(e: Dictionary, queue: Array) -> void:
 	EventBus.on_tile_damage_type.emit(c, e["damage_type"])
 	if e["amount"] > 0 and not grid.object_at(c).is_empty():
 		_damage_object(c, e["damage_type"], e["amount"], e["depth"], queue, not e.get("object_only", false))
-	if not _handle_reaction_or_nothing(e, "damage:" + e["damage_type"], queue):
+	if not _handle_reaction_or_nothing(e, "damage:" + e["damage_type"], queue, _source_opts(e.get("source"))):
 		# 반응표에 없는 가연성 표면(덩굴·무성한 풀)은 화염에 타서 화염 표면이 된다
 		if grid.surface_id(c) != "" and e["damage_type"] == "fire" and RulesDB.get_entry("surface", grid.surface_id(c)).get("flammable", false):
 			_apply_result(c, {"id": "flammable_surface_fire", "result": {"replace_surface": "fire", "creatures": [{"type": "apply_condition", "id": "burning"}]}}, e["depth"], queue)
@@ -117,7 +117,7 @@ func _handle_damage(e: Dictionary, queue: Array) -> void:
 
 
 ## 칸의 표면과 원인으로 반응표를 찾는다. 반응했으면 true.
-func _handle_reaction_or_nothing(e: Dictionary, cause: String, queue: Array) -> bool:
+func _handle_reaction_or_nothing(e: Dictionary, cause: String, queue: Array, opts: Dictionary = {}) -> bool:
 	var c: Vector2i = e["cell"]
 	var sid: String = grid.surface_id(c)
 	if sid == "":
@@ -125,8 +125,17 @@ func _handle_reaction_or_nothing(e: Dictionary, cause: String, queue: Array) -> 
 	var r: Dictionary = _reactions.get("%s|surface:%s" % [cause, sid], {})
 	if r.is_empty():
 		return false
-	_apply_result(c, r, e["depth"], queue)
+	_apply_result(c, r, e["depth"], queue, opts)
 	return true
+
+
+## 원인이 시전자면 반응으로 생긴 표면 DC는 시전자 주문 DC(BG3 — 냉기로 언 얼음 등, 감사 P3). 아니면 기본 12.
+func _source_opts(src: Variant) -> Dictionary:
+	if not (src is Node) or not is_instance_valid(src) or not src.has_method("ability_mod"):
+		return {}
+	if str(src.get("spellcasting_ability")) == "" and not src.has_meta("monster_spell_dc") and not src.has_meta("scroll_cast"):
+		return {"source": src}
+	return {"source": src, "dc": maxi(DEFAULT_DC, load("res://scripts/rules/spellcasting.gd").spell_dc(src))}
 
 
 func _handle_surface(e: Dictionary, queue: Array) -> void:
@@ -142,7 +151,7 @@ func _handle_surface(e: Dictionary, queue: Array) -> void:
 	_set_surface(c, e["id"], e.get("opts", {}), e["depth"], queue)
 
 
-func _apply_result(c: Vector2i, r: Dictionary, depth: int, queue: Array) -> void:
+func _apply_result(c: Vector2i, r: Dictionary, depth: int, queue: Array, opts: Dictionary = {}) -> void:
 	if r.is_empty():
 		return
 	var res: Dictionary = r["result"]
@@ -152,9 +161,12 @@ func _apply_result(c: Vector2i, r: Dictionary, depth: int, queue: Array) -> void
 	if res.get("remove_surface", false):
 		_clear_surface(c)
 	if res.has("replace_surface"):
-		_set_surface(c, res["replace_surface"], {"turns": int(res["turns"])} if res.has("turns") else {}, depth, queue)
+		var o := opts.duplicate()
+		if res.has("turns"):
+			o["turns"] = int(res["turns"])
+		_set_surface(c, res["replace_surface"], o, depth, queue)
 	if res.has("create_surface"):
-		_set_surface(c, res["create_surface"], {}, depth, queue)
+		_set_surface(c, res["create_surface"], opts, depth, queue)
 	if res.has("create_cloud"):
 		_set_cloud(c, res["create_cloud"], {})
 	for eff: Dictionary in res.get("creatures", []):

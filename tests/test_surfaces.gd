@@ -382,3 +382,17 @@ func test_ice_chills() -> void:
 	Dice.force([20])
 	s.creature_turn_start(cr)
 	assert_true(cr.has_condition("chilled"), "얼음 위에서 턴을 시작하면 냉기(BG3)")
+
+
+func test_ice_from_caster_cold_uses_spell_dc() -> void:
+	var gs := _setup()
+	var g: Node = gs[0]
+	var s: Node = gs[1]
+	_put(s, Vector2i(0, 0), "water")
+	_put(s, Vector2i(1, 0), "water")
+	var mage := make_creature({"abilities": {"int": 18}, "proficiency_bonus": 3, "spellcasting_ability": "int"})
+	s.tile_damage([Vector2i(0, 0)], "cold", 4, mage)
+	assert_eq(g.surface_id(Vector2i(0, 0)), "ice")
+	assert_eq(int(g.surface(Vector2i(0, 0))["dc"]), 15, "BG3: 냉기로 언 얼음은 시전자 DC(8 + 3 + 4)")
+	s.tile_damage([Vector2i(1, 0)], "cold")
+	assert_eq(int(g.surface(Vector2i(1, 0))["dc"]), 12, "원인 없으면 기본 12")
