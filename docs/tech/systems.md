@@ -27,7 +27,7 @@
   명중 효과는 scripts/rules/item_riders.gd extra()가 resolver._hit_riders 첫 줄에서 extra_damage로(특수 화살 메타 arrow_hit도 여기) — once_per_turn은 turn["item_rider_used"], only는 atk kind·weapon_id.
   수정치 stat: saving_throw_flat(ability 있으면 그 능력만 — Creature.save_bonus)·spell_attack(Spellcasting.spell_attack_bonus)·crit_range·initiative·weapon_attack(_and_damage). 치명타 면역 cap no_crits_against → crit_threshold 21.
   술(음식 + effects drunk)은 자기만 마신다(feedable은 물약만). 특수 화살 scripts/rules/ammo.gd — 원거리 세트 주무기가 탄약 속성일 때, Combat.attack 앞뒤로 메타 arrow_hit(resolver._hit_riders가 추가 피해로 읽음),
-  use.arrow{hit, slaying, area, splash}. 코팅 use.coat{condition, turns} → 보너스 행동, 상태 묶음 coating(하나만), 상태 정의 on_weapon_hit 훅 + save_dc. 투척병은 기존 use.throw(Combat.throw_gear). tests/test_consumables.gd.
+  use.arrow{hit, slaying, area, splash}. 코팅 use.coat{condition, turns} → 보너스 행동, 상태 묶음 coating — 무기 세트마다 하나(params sets = 바른 세트, Consumables.coat_skips로 그 세트 명중만), 상태 정의 on_weapon_hit 훅 + save_dc. 투척병은 기존 use.throw(Combat.throw_gear). tests/test_consumables.gd.
 - 저장·불러오기 v2(2026-12-11): scripts/rules/save_game.gd. 칸 quick·auto·slot1~3 = `user://saves/<칸>.json`(웹은 IndexedDB — docs/WEB_EXPORT.md).
   write = snapshot + meta(header: 시각·맵·리더·레벨) → `.tmp`에 쓰고 rename(쓰다 끊겨도 옛 저장이 남음). parse는 world·creatures 키와 판 1·2만 받는다.
   snapshot(world, full)은 세계 키(WORLD_KEYS — Travel.CARRY 전부 + map_states·shop_stock·return_to·at_camp), 맵 밖 동료(cell null), 표면·구름, 광원(맵 광원 켬/끔·들고 다니는 횃불 — 주문 빛은 주문을 다시 걸 때)까지.
@@ -43,4 +43,10 @@
 - update(world): 파티원 칸이 바뀌면 둘레 RADIUS 8칸(원 마스크) 드러냄 + WAYPOINT_FIND 3칸 안 길잡이 지점을 waypoints_found {맵: [id]}에.
 - 길잡이 지점은 맵 데이터 waypoints [{id, cell, name}] — WorldBuilder가 spawn_cells["wp:<id>"]로 넣어 Travel.enter 도착 자리가 된다. map_check가 걸어서 닿는지·서 있을 칸인지 본다.
 - blocked_reason: 전투 중 / 적대 생물이 파티를 알아챘거나(awareness) 6칸 안에서 봄 / 쓰러진 파티원 → 키("in_combat"·"enemy_near"·"downed"), 글은 화면이.
+
+## 재분배(캠프지기 — 2026-12-12)
+
+- 대화 효과 `open_respec` → `world["pending_ui"] = {"respec": 말하는 사람}` → `scenes/ui/respec_flow.gd`가 캐릭터 만들기 화면을 `start_respec(옛 명세)`로 연다(CreationModel.load_respec — 이름·종족·혈통·배경·외형, 취소 단추 → created({})).
+- 확정하면 `Rest.respec(world, c, spec)`: 검증 → 100gp → 장비(옛 명세 equipment 또는 c.equipment) 유지한 1레벨 명세로 Builder.reapply, HP·자원 가득. 경험치는 파티 공용이라 레벨 업 창으로 다시 올린다. 전투 중·죽은 사람은 실패(이유를 알림으로).
+- 대화 선택지 `cost_gold`는 보이기(options)와 고르기(choose) 둘 다에서 말하는 사람 금화로 검사한다. 테스트 test_rest_dialogue·test_travel_shop.
 
