@@ -62,6 +62,22 @@
           "gold": {
             "type": "integer",
             "minimum": 0
+          },
+          "magic": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count",
+              "rarity_by_level"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer"
+              },
+              "rarity_by_level": {
+                "type": "object"
+              }
+            }
           }
         }
       }

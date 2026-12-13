@@ -170,3 +170,40 @@ func test_sold_item_can_be_bought_back() -> void:
 	buyer.inventory["gold"] = 100
 	assert_true(Shop.buy(w, "camp_quartermaster", "longsword")["ok"], "되산다")
 	assert_eq(int(buyer.inventory.get("longsword", 0)), 1)
+
+
+## 2026-12-13 사용자 결정: 상점 마법 물품은 진행(파티 레벨)에 따라 높은 등급이 열린다 — 1~4 일반·고급, 5 희귀, 9 매우 희귀, 전설 없음
+func test_shop_magic_by_progress() -> void:
+	var Prog := load("res://scripts/rules/progression.gd")
+	var w := {"party": [make_creature({"team": "party"})], "xp": 0}
+	var rar := func(rows: Array) -> Array:
+		var out: Array = []
+		for r: Dictionary in rows:
+			var e := Shop.entry(str(r["item"]))
+			if str(e.get("category", "")) == "magic" and not out.has(str(e["rarity"])):
+				out.append(str(e["rarity"]))
+		return out
+	var rows: Array = Shop.stock(w, "camp_quartermaster")
+	var magic: Array = w["shop_magic"]["camp_quartermaster"]["items"]
+	assert_eq(magic.size(), 8, "마법 물품 8칸")
+	for r: String in rar.call(rows):
+		assert_true(r in ["common", "uncommon"], "1레벨은 일반·고급만: " + r)
+	assert_false(rows.any(func(r: Dictionary) -> bool: return r.get("sold_back", false)), "진열품은 되사기 표시가 아니다")
+	Shop.stock(w, "camp_quartermaster")
+	assert_eq(w["shop_magic"]["camp_quartermaster"]["items"], magic, "같은 단계·휴식이면 그대로")
+	w["xp"] = 0
+	while Prog.level_for(int(w["xp"])) < 5:
+		w["xp"] = int(w["xp"]) + 100
+	rows = Shop.stock(w, "camp_quartermaster")
+	assert_true("rare" in rar.call(rows), "5레벨: 희귀가 나온다")
+	assert_false("very_rare" in rar.call(rows) or "legendary" in rar.call(rows))
+	for old: String in magic:
+		if not old in w["shop_magic"]["camp_quartermaster"]["items"]:
+			assert_eq(int(w["shop_stock"]["camp_quartermaster"].get(old, 0)), 0, "지난 진열은 빠진다: " + old)
+	var before: Array = w["shop_magic"]["camp_quartermaster"]["items"].duplicate()
+	Shop.restock(w)
+	Shop.stock(w, "camp_quartermaster")
+	assert_true(w["shop_magic"]["camp_quartermaster"]["items"] != before, "긴 휴식에 새로 고른다")
+	while Prog.level_for(int(w["xp"])) < 9:
+		w["xp"] = int(w["xp"]) + 500
+	assert_true("very_rare" in rar.call(Shop.stock(w, "camp_quartermaster")), "9레벨: 매우 희귀")

@@ -11,6 +11,8 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 
+const Progression := preload("res://scripts/rules/progression.gd")
+
 const BASE_MOD := 2.5
 const DIFFICULTY_MOD := {"normal": 0.0, "hard": -0.5}
 
@@ -41,6 +43,61 @@ static func merchant_gold(world: Dictionary, shop_id: String) -> int:
 ## 긴 휴식: 상인 금화를 처음 값으로(BG3 상인은 쉬고 나면 금화가 다시 찬다). 재고는 그대로(보급품 사재기 제한).
 static func restock(world: Dictionary) -> void:
 	world.erase("shop_gold")
+	world["shop_roll"] = int(world.get("shop_roll", 0)) + 1  # 마법 물품 진열을 새로(BG3 상인 재고 갱신)
+
+
+## 진행에 따라 여는 마법 물품(2026-12-13 사용자 결정): 상점 데이터 magic = {"count": n, "rarity_by_level": {"1": [...], "5": [...]}}.
+## 파티 레벨(공용 경험치)이 단계를 넘거나 긴 휴식을 하면 진열을 다시 고른다 — 팔리지 않은 지난 진열은 빠진다.
+## 고르기는 상점·단계·휴식 횟수로 정한 시드(판정 주사위 기록과 따로). 가장 높은 열린 등급에서 절반을 고른다.
+static func magic_rarities(world: Dictionary, shop_id: String) -> Array:
+	var tiers: Dictionary = RulesDB.get_entry("shop", shop_id).get("magic", {}).get("rarity_by_level", {})
+	var lv := Progression.level_for(int(world.get("xp", 0)))
+	var best := -1
+	var out: Array = []
+	for k: String in tiers:
+		if int(k) <= lv and int(k) > best:
+			best = int(k)
+			out = tiers[k]
+	return out
+
+
+static func _refresh_magic(world: Dictionary, shop_id: String) -> void:
+	var cfg: Dictionary = RulesDB.get_entry("shop", shop_id).get("magic", {})
+	if cfg.is_empty():
+		return
+	var rar := magic_rarities(world, shop_id)
+	var key := "%s|%d" % [",".join(rar), int(world.get("shop_roll", 0))]
+	if not world.has("shop_magic"):
+		world["shop_magic"] = {}
+	var cur: Dictionary = world["shop_magic"].get(shop_id, {})
+	if str(cur.get("key", "")) == key:
+		return
+	var st: Dictionary = world["shop_stock"][shop_id]
+	for item: String in cur.get("items", []):
+		if int(st.get(item, 0)) > 0:
+			st[item] = int(st[item]) - 1  # 팔리지 않은 지난 진열은 뺀다(플레이어가 판 물건은 되살 수 있게 남는다 — sold 표시)
+	var pool_top: Array = []
+	var pool_rest: Array = []
+	var top: String = str(rar[rar.size() - 1]) if not rar.is_empty() else ""
+	for e: Dictionary in RulesDB.entries("item"):
+		if str(e.get("category", "")) != "magic" or float(e.get("price_gp", 0)) <= 0.0 or not str(e.get("rarity", "")) in rar:
+			continue
+		(pool_top if str(e["rarity"]) == top else pool_rest).append(str(e["id"]))
+	pool_top.sort()
+	pool_rest.sort()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s|%s" % [shop_id, key])
+	var n := int(cfg.get("count", 6))
+	var picks: Array = []
+	for pool: Array in [pool_top, pool_rest]:
+		var want := (n + 1) / 2 if pool == pool_top else n - picks.size()
+		var bag := pool.duplicate()
+		while want > 0 and not bag.is_empty():
+			picks.append(bag.pop_at(rng.randi_range(0, bag.size() - 1)))
+			want -= 1
+	for item: String in picks:
+		st[item] = int(st.get(item, 0)) + 1
+	world["shop_magic"][shop_id] = {"key": key, "items": picks}
 
 
 ## c = 거래하는 캐릭터(값에 설득·태도가 든다)
@@ -53,6 +110,8 @@ static func stock(world: Dictionary, shop_id: String, c: Node = null) -> Array:
 		for row: Dictionary in shop.get("stock", []):
 			s[row["item"]] = int(row["count"])
 		world["shop_stock"][shop_id] = s
+	_refresh_magic(world, shop_id)
+	var magic: Array = world.get("shop_magic", {}).get(shop_id, {}).get("items", [])
 	var out: Array = []
 	var listed := {}
 	for row: Dictionary in shop.get("stock", []):
@@ -62,7 +121,7 @@ static func stock(world: Dictionary, shop_id: String, c: Node = null) -> Array:
 	# 플레이어가 판 물건(원래 재고에 없던 것)도 되살 수 있다(BG3 — 감사 E4)
 	for item: String in world["shop_stock"][shop_id]:
 		if not listed.has(item) and int(world["shop_stock"][shop_id][item]) > 0:
-			out.append({"item": item, "count": int(world["shop_stock"][shop_id][item]), "price": buy_price(shop_id, item, world, c), "sold_back": true})
+			out.append({"item": item, "count": int(world["shop_stock"][shop_id][item]), "price": buy_price(shop_id, item, world, c), "sold_back": not item in magic})
 	return out
 
 
