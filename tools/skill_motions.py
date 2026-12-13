@@ -61,12 +61,15 @@ def bow_keys(aim=None, draw=None, rel=None, after=None, pre=None, t_draw=0.15, a
     aim = aim or {}
     base_aim = M({"chest": [-4, -35, 0], "head": [0, 30, 0], "shoulder_l": [aim_x, 0, 0], "elbow_l": [-6, 0, 0], "weapon_l": [90, 0, 0],
                   "shoulder_r": [-88, 0, 0], "elbow_r": [-40, 0, 0], "hip_l": [-14, 0, 0], "hip_r": [10, 0, 0], "knee_l": [8, 0, 0], "hips_pos": [0, -0.6, 0]}, aim)
-    full = M(base_aim, {"shoulder_r": [aim_x + 8, 0, -10], "elbow_r": [-135, 0, 0]}, draw or {})
-    release = M(full, {"shoulder_r": [-70, 0, -45], "elbow_r": [-20, 0, 0], "chest": [base_aim["chest"][0] - 2, base_aim["chest"][1] - 3, 0]}, rel or {})
+    # draw = 시위 당김(doll_bow.draw — x 0 시위 제자리 ~ 1 턱밑, y 1 = 놓음): 당기는 동안 오른손은 IK가 시위에 붙인다(2026-12-13)
+    base_aim["draw"] = [0.05, 0, 0]
+    full = M(base_aim, {"shoulder_r": [aim_x + 8, 0, -10], "elbow_r": [-135, 0, 0], "draw": [1, 0, 0]}, draw or {})
+    release = M(full, {"shoulder_r": [aim_x + 4, 0, -14], "elbow_r": [-125, 0, 0], "chest": [base_aim["chest"][0] - 2, base_aim["chest"][1] - 3, 0],
+                       "draw": [1.3, 1, 0]}, rel or {})
     out = []
     if pre:
         out += pre
-    out += [(t_draw, base_aim), (0.45, full), (0.5, full), (0.56, release)]
+    out += [(t_draw, base_aim), (0.45, full), (0.5, full), (0.54, release), (0.6, {"draw": [1.3, 1, 0]}), (0.61, {"draw": [0, 1, 0]})]
     if after:
         out += after
     return out

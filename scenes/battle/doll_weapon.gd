@@ -144,14 +144,7 @@ static func build(r: Node3D, w: Dictionary, hand: Node3D, left: bool) -> void:
 			if two:
 				jw.set_meta("grip2", Vector3(0, L * 0.35, 0))
 		"bow":
-			# 활대: 옷(가죽·천 갈색)에 묻히지 않게 조금 밝은 나무, 굵기 1.6(2026-12-13 — 1.3이면 도트 1개로 끊겨 보임)
-			var bm: Material = r._mat(Color(str(w.get("grip", c.darkened(0.1).to_html()))).lightened(0.18), 0, K.WOOD)
-			for i in 7:
-				var u := (float(i) - 3.0) / 3.0
-				r._box(g, Vector3(1.6, L * 0.18, 1.6), bm, Vector3(0, u * L * 0.45, (1.0 - u * u) * 3.4), Vector3(-u * 38.0, 0, 0))
-			r._box(g, Vector3(1.6, 2.0, 1.6), m["trim"] if has_trim else r._mat(Color("#3a2618"), 0, K.LEATHER), Vector3(0, 0, 3.0))
-			r._box(g, Vector3(1.0, L * 0.92, 1.0), r._mat(Color(0.82, 0.78, 0.7), 4), Vector3(0, 0, 0))  # 시위: 1도트 굵기(더 가늘면 점선처럼 끊김)
-			Parts.bow_extras(r, g, form, L, m, bm)
+			jw.set_meta("len", preload("res://scenes/battle/doll_bow.gd").build(r, g, w, L, m, form, has_trim, c))  # 활대·시위 두 토막·화살(doll_bow)
 		"crossbow":
 			r._box(g, Vector3(1.6, L * 0.75, 1.8), r._mat(Color(str(w.get("grip", c.to_html()))), 0, K.WOOD), Vector3(0, L * 0.3, 0))
 			r._box(g, Vector3(L * 0.75, 1.2, 1.2), m["trim"] if has_trim else m["dark"], Vector3(0, L * 0.6, 0))
@@ -214,7 +207,7 @@ const BOW_TILT := 16.0  # 서 있기·걷기에서 수직에서 기울기(도)
 const BOW_FACE := 0.85  # 동작 중 배를 화면 가로 쪽으로 돌리는 정도(0 = 그대로, 1 = 완전히)
 
 
-static func bow_face(r: Node3D, name: String) -> void:
+static func bow_face(r: Node3D, name: String) -> void:  # 당기는 동작(draw 키)은 doll_bow.draw가 맡는다
 	var w: Node3D = r.j.get("weapon_l")  # 활은 왼손(doll_gear)
 	if w == null or str(w.get_meta("shape", "")) != "bow":
 		return

@@ -161,7 +161,7 @@ func test_doll_anims_keys_hold_and_fallback() -> void:
 	for a: String in ["idle", "walk", "attack_slash", "attack_thrust", "attack_blunt", "attack_ranged", "cast", "cast_point", "hit", "dodge", "jump", "shove", "rise", "down"]:
 		assert_true(d.has_anim(a), "동작 %s" % a)
 		for id: String in d.anims()[a]["keys"]:
-			assert_true(id == "hips_pos" or d.j.has(id), "%s: 없는 관절 %s" % [a, id])
+			assert_true(id in ["hips_pos", "spin", "draw"] or d.j.has(id), "%s: 없는 관절 %s" % [a, id])  # draw = 활 시위(doll_bow)
 	# 근접: 0.14초 준비 자세에서 팔을 머리 위 뒤로, 맞는 순간(vfx SWING_HIT 0.26)엔 앞으로 내려침
 	d.pose("attack_blunt", 0.16)
 	assert_true(d.j["hand_r"].global_position.y > d.j["head"].global_position.y, "준비: 손을 머리 위로")

@@ -68,6 +68,7 @@ func set_facing(f: int) -> void:
 
 const Facing8 := preload("res://scenes/battle/facing8.gd")
 const _Weapon := preload("res://scenes/battle/doll_weapon.gd")
+const _Bow := preload("res://scenes/battle/doll_bow.gd")
 
 
 ## 몸 방향(라디안): 바라보는 쪽. 쓰러질 때만 화면 가로로 눕게(앞·뒷모습에서 뒤로 넘어지면 세로로 짧게 눌려 보인다) 넘어지며 돌고, 일어나며 되돈다.
@@ -790,7 +791,8 @@ func pose(name: String, t: float) -> void:
 	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_") or name.begins_with("wa_")) and name != "attack_ranged":
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
 	_posture(name)
-	_Weapon.bow_face(self, name)  # 활은 휜 면이 화면 쪽으로(앞·뒷모습에서 선 하나로 보이지 않게)
+	if not _Bow.draw(self, keys, tt, step):  # 활 시위 당기기(동작 키 draw — 오른손 IK·시위 꺾임·화살)
+		_Weapon.bow_face(self, name)  # 그 밖엔 휜 면이 화면 쪽으로(앞·뒷모습에서 선 하나로 보이지 않게)
 
 
 ## 몬스터 자세(2026-12-05 — 사람과 다르게 보이게): hunch = 상체를 숙이고 고개는 들어 앞을 봄(트롤·구울·좀비), arms_forward = 서 있기·걷기에서 두 팔을 앞으로(좀비)

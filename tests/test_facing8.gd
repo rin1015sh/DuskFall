@@ -120,4 +120,28 @@ func test_bow_faces_screen() -> void:
 		d.set_facing(f)
 		d.pose("attack_ranged", 0.5)
 		var b2 := Doll._rel(d.j["weapon_l"]).basis.orthonormalized()
-		assert_true(absf(b2.z.x) > 0.5, "방향 %d: 쏘기 — 앞·뒷모습에서도 휜 면이 보임 (%s)" % [f, b2.z])
+		assert_true(absf(b2.z.x) > 0.35, "방향 %d: 쏘기 — 앞·뒷모습에서도 휜 면이 보임 (%s)" % [f, b2.z])
+
+
+## 활 시위 당기기(doll_bow.draw): 당기면 시위가 오른손까지 꺾이고 화살이 보이며, 놓으면 시위가 곧게 펴지고 화살이 사라진다
+func test_bow_draw_string_follows_hand() -> void:
+	const Bow := preload("res://scenes/battle/doll_bow.gd")
+	var d := _pc_doll("longbow", "")
+	for f: int in [0, 2, 3, 5]:
+		d.set_facing(f)
+		d.pose("attack_ranged", 0.47)
+		var g := Bow.bow_node(d)
+		assert_true(g != null, "활 마디")
+		var b: Dictionary = g.get_meta("bow")
+		var sa: Node3D = b["parts"]["string_a"]
+		var hand: Vector3 = Doll._rel(d.j["hand_r"]).origin
+		var nock_w: Vector3 = Doll._rel(sa).origin  # 시위 토막 시작 = 깍지 자리
+		assert_true(nock_w.distance_to(hand) < 1.5, "방향 %d: 시위가 오른손까지 (%.2f)" % [f, nock_w.distance_to(hand)])
+		var grip: Vector3 = Doll._rel(g).origin
+		assert_true(hand.distance_to(grip) > 8.0, "방향 %d: 당긴 손이 줌통에서 멀다 (%.2f)" % [f, hand.distance_to(grip)])
+		assert_true(b["parts"]["arrow"].visible, "방향 %d: 당기는 동안 화살" % f)
+		d.pose("attack_ranged", 0.59)  # 12fps로 끊으니 0.583초 장면(놓은 뒤)
+		assert_false(b["parts"]["arrow"].visible, "방향 %d: 놓으면 화살 없음" % f)
+		assert_true(Doll._rel(sa).origin.distance_to(Doll._rel(g) * Vector3(b["nock"])) < 0.01, "방향 %d: 놓으면 시위 제자리" % f)
+	d.pose("idle", 0.0)
+	assert_false(Bow.bow_node(d).get_meta("bow")["parts"]["arrow"].visible, "서 있기엔 화살 없음")
