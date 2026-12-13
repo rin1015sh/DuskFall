@@ -525,6 +525,15 @@
         "script": {
           "$ref": "#/$defs/id"
         },
+        "fx": {
+          "$comment": "피해 없는 주문의 화면 효과(scenes/battle/vfx_spells.gd — 없으면 학파·효과 종류로 고름): school 모양으로 쓸 학파(SCHOOL 키), family 범위 바닥 고리 꼬리(vfx.FLOOR_STYLE 키)",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "school": {"type": "string"},
+            "family": {"type": "string"}
+          }
+        },
         "notes_ko": {
           "type": "string"
         },

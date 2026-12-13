@@ -1,12 +1,12 @@
 extends RefCounted
 ## 아이템 동작 효과(2026-12-13 — vfx.gd가 800줄을 넘어 떼어 냄). EventBus.on_item_use(비용을 낸 뒤·효과 전)를 vfx가 넘겨준다.
-##   마시기(drink) = 손에 든 병을 입에 대고 젖힘 → DRINK_AT에 회복·강화 효과·숫자,
+##   마시기(drink) = 몸짓 없이 DRINK_AT에 소리·회복·강화 효과·숫자(사용자 2026-12-13 — 동작 제거),
 ##   먹이기(feed) = 다가가 병을 내밂 → FEED_AT에 대상 쪽 효과, 바르기(coat) = 왼손 병을 무기 날에 → COAT_AT에 날 반짝,
 ##   던지기(throw) = 어깨 위로 던짐 → THROW_RELEASE에 손을 떠나 포물선으로 돌며 날아가 떨어진 칸에서 깨짐(반경 → 바닥 판 vfx.area_burst),
 ##   뿌리기(spread) = 아래로 흩뿌림(toss).
 ## 던진 무기·물체(공격 굴림 — vfx._on_attack이 thrown·object_art 공격을 넘김)도 화살 대신 같은 포물선으로 돌며 난다(창·투창만 화살 그림).
 ## 날아가는 그림은 코드로 그린 작은 도트(GLYPHS — 병·단검·도끼·망치·통·상자·자루·돌), 90°씩 돌려 4장으로 빙글빙글.
-## 손에 든 병(인형 소품)은 doll_prop.gd, 몸짓 키는 tools/skill_motions.py ITEM_MOTIONS(item_drink·item_feed·item_coat·item_throw·item_heave·item_toss).
+## 손에 든 병(인형 소품)은 doll_prop.gd, 몸짓 키는 tools/skill_motions.py ITEM_MOTIONS(item_feed·item_coat·item_throw·item_heave·item_toss).
 
 const VFX := preload("res://scenes/battle/vfx.gd")
 const V := preload("res://scenes/battle/view3d.gd")
@@ -14,11 +14,11 @@ const PFX := preload("res://scenes/battle/pixel_fx.gd")
 const Prop := preload("res://scenes/battle/doll_prop.gd")
 
 ## 동작 박자(초 — 몸짓 키와 맞춘다)
-const DRINK_AT := 0.6  # 병을 젖혀 마시는 순간
+const DRINK_AT := 0.15  # 마시기 — 몸짓 없이 짧게(사용자 2026-12-13)
 const FEED_AT := 0.55  # 대상 입에 병을 댄 순간
 const COAT_AT := 0.6  # 병을 날에 따른 순간
 const THROW_RELEASE := 0.3  # 손을 떠나는 순간(item_throw·item_heave·item_toss)
-const ANIM_LEN := {"item_drink": 1.0, "item_feed": 1.0, "item_coat": 1.0, "item_throw": 0.8, "item_heave": 0.9, "item_toss": 0.7}
+const ANIM_LEN := {"item_feed": 1.0, "item_coat": 1.0, "item_throw": 0.8, "item_heave": 0.9, "item_toss": 0.7}
 const TOSS_SPEED := 9.0  # 던진 것 속도(유닛/초 — 화살 14보다 느리게)
 const TOSS_ARC := 0.12  # 포물선 높이 = 거리 × 이 값(유닛, 0.35~1.6)
 const SPIN_RATE := 12.0  # 1초에 90° 몇 번
@@ -286,10 +286,10 @@ static func on_use(fx: Node, ctx: Dictionary) -> void:
 	elif tgt is Node and tgt != c and scene.views.has(tgt):
 		view.face_toward(g.cell_of(tgt))
 	match verb:
-		"drink", "feed":
+		"drink", "feed":  # 마시기는 몸짓 없이 소리·효과만(사용자 2026-12-13 — 동작 제거), 먹이기는 병을 내밂
 			var at := DRINK_AT if verb == "drink" else FEED_AT
-			var anim := "item_" + verb
-			_motion(view, anim, Prop.FLASK, col, false, at + 0.25)
+			if verb == "feed":
+				_motion(view, "item_feed", Prop.FLASK, col, false, at + 0.25)
 			var who: Node = tgt if tgt is Node and scene.views.has(tgt) else c
 			fx._later(at, func() -> void: Sfx.play("drink"))
 			if not is_heal(item):  # 회복은 vfx._on_heal이 같은 박자에(_text_delay)

@@ -25,6 +25,7 @@ const FX_LIGHT := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.5, 0.75, 1.0),
 	"thunder": Color(0.7, 0.7, 0.9), "arcane": Color(0.7, 0.45, 1.0), "heal": Color(0.5, 1.0, 0.6), "holy": Color(1.0, 0.9, 0.6)}
 ## 상태 이상 → 고리 효과(머리 위 head = true / 발밑) — 표는 vfx_status.gd(2026-12-13 넓힘)
 const Status := preload("res://scenes/battle/vfx_status.gd")
+const Spells := preload("res://scenes/battle/vfx_spells.gd")
 const STATUS_FX := Status.FX
 ## 바닥 효과(fx_floor.gdshader — 바닥에 눕힌 판, 카메라 각도·실제 범위 크기): 꼬리 → [셰이더 style, 길이(초), 색 계단 5단(어두움 → 밝음, 게임 그림 색에서)]
 const FLOOR_STYLE := {
@@ -453,6 +454,8 @@ func _on_spell(ctx: Dictionary) -> void:
 	var rig: bool = scene.views.has(caster) and scene.views[caster].has_method("has_rig") and scene.views[caster].has_rig()
 	var cd := CAST_RELEASE if rig else 0.1  # 손을 든 순간에 나간다
 	_later(cd, func() -> void: Sfx.play("cast"))
+	if str(d["kind"]) in ["shield", "buff", "hex", "charm"]:
+		Spells.cast_glow(self, caster, sp, cd)
 	if str(d["kind"]) != "bolt":
 		_later(cd, func() -> void: _spell_fx(ctx, sp, d, from, to, foot))
 		_text_delay = maxf(_text_delay, cd)  # 이어지는 피해 숫자·쓰러짐도 효과가 나갈 때
@@ -562,8 +565,8 @@ func _spell_fx(ctx: Dictionary, sp: Dictionary, d: Dictionary, _from: Vector3, t
 			area_burst("heal", _foot(caster) if shape == "emanation" and scene.views.has(caster) else V.top(g, aim) if aim is Vector2i else foot, r + 0.5)
 		"heal":
 			pass  # 한 대상 회복은 on_heal이 꽃을 띄운다(물약·기능 회복과 같이)
-		"shield", "buff", "hex", "charm":
-			_play(str(d["kind"]), foot, {"light": "holy" if d["kind"] in ["shield", "buff"] else "arcane", "power": 0.5, "max_life": 1.6})
+		"shield", "buff", "hex", "charm":  # 피해 없는 주문 — 학파·효과 종류로(vfx_spells.gd)
+			Spells.play(self, ctx, sp, _from, foot)
 
 
 ## 주문 → 효과 모양·종류: {kind: bolt/area/cone/line/hit/heal/heal_area/shield/buff/hex/charm, family: 피해 꼬리}

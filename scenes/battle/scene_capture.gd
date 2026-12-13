@@ -4,6 +4,7 @@ extends RefCounted
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
+const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
 var s: BattleScene
 
@@ -48,6 +49,12 @@ func _capture_do() -> void:
 	elif spec[0].begins_with("act:"):  # 행동 키(아이템 — act:throw_item:<id>·act:drink:<id>, --give로 쥐여 줌)
 		s.act_ui._act_execute(spec[0].trim_prefix("act:"), cell)
 	else:
+		if spec[0].begins_with("spell:"):  # 캡처용: 모르는 주문은 가르쳐 주고, 그래도 못 쓰면 까닭을 찍는다(사거리·슬롯 등)
+			if not s.selected.spells.has(spec[0].trim_prefix("spell:")):
+				s.selected.spells.append(spec[0].trim_prefix("spell:"))
+			var why := Spellcasting.can_cast(s.world, s.selected, spec[0].trim_prefix("spell:"), cell)
+			if why != "":
+				print("주문 못 씀: ", why)
 		s.act_ui._execute(cell)
 	for r: Dictionary in Dice.roll_log.slice(before):
 		print("판정: ", str(r.get("text", r)))
