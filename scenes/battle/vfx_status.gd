@@ -8,7 +8,7 @@ extends RefCounted
 const FX := {
 	# SRD 기본 상태
 	"blinded": ["st_blind", true], "charmed": ["st_charmed", true], "frightened": ["st_fear", true], "incapacitated": ["st_stunned", true],
-	"paralyzed": ["st_stunned", true], "poisoned": ["st_poisoned", false], "restrained": ["st_web", false], "stunned": ["st_stunned", true],
+	"paralyzed": ["st_stunned", true], "poisoned": ["st_poisoned", false], "restrained": ["st_bind", false], "stunned": ["st_stunned", true],
 	"unconscious": ["st_sleep", true],
 	# 환경
 	"wet": ["st_wet", false], "chilled": ["st_slowed", false], "frozen": ["st_glow_cold", false], "electrocuted": ["st_stunned", true],

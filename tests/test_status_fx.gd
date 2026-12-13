@@ -25,7 +25,7 @@ func test_every_condition_has_fx_or_is_quiet() -> void:
 
 ## 속박은 거미줄, 덩굴 속박은 덩굴, 원소 강화는 그 원소 빛
 func test_specific_looks() -> void:
-	assert_eq(str(VS.fx_for("restrained")[0]), "st_web")
+	assert_eq(str(VS.fx_for("restrained")[0]), "st_bind")
 	assert_eq(str(VS.fx_for("ensnared")[0]), "st_vines")
 	assert_eq(str(VS.fx_for("elemental_edge_fire")[0]), "st_glow_fire")
 	assert_eq(str(VS.fx_for("searing_smite_ready")[0]), "st_glow_fire")

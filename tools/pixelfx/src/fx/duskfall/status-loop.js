@@ -1,6 +1,6 @@
 // DuskFall: 작은 상태 이상 고리 효과(캐릭터 머리·몸 둘레, 약 24×40도트). bubbles(중독 — 몸 따라 오르는 거품), wisps(저주 — 검은 연기 가닥),
 // flakes(느려짐 — 천천히 내리는 서리 조각), sparks(기절은 pixelfx, 여기선 쓰지 않음). 색 계단 5단.
-// 2026-12-13 더함: web(거미줄 — 몸을 감은 실과 반짝임), vines(덩굴 — 다리를 감고 오르는 가시 줄기), drips(젖음 — 떨어지는 물방울),
+// 2026-12-13 더함: bind(붙잡힘 — 몸통·다리를 감은 띠, 원인 무관), vines(덩굴 — 다리를 감고 오르는 가시 줄기), drips(젖음 — 떨어지는 물방울),
 // glow(강화 — 발밑 고리 + 오르는 반짝임), mark(표식 — 머리 위 도는 조준 고리), veil(실명 — 머리 둘레를 도는 어둠 점), sweat(공포 — 머리 옆 식은땀·떨림).
 import { fit, rand, wrap } from "../../core/index.js";
 
@@ -19,20 +19,23 @@ export const meta = {
 
 export function draw(p, t, o) {
   const C = fit(o.palette, 5), S = o.seed, st = o.style, D = meta.duration;
-  if (st === "web") {
-    // 거미줄: 가슴께 한가운데서 바퀴살 8가닥(세로로 긴 타원) + 바퀴살 사이를 처지게 잇는 고리 셋 — 살짝 흔들림, 빛이 바퀴살을 따라 지나감
-    const cx = 0, cy = -22, sw = Math.sin((t / D) * Math.PI * 2) * 0.5, n = 8;
-    const sp = (k, f) => { const th = (k / n) * Math.PI * 2 + 0.2; return [cx + sw * f + Math.cos(th) * 12 * f * (0.85 + 0.15 * rand(S, k)), cy + Math.sin(th) * 20 * f * (0.85 + 0.15 * rand(S, k, 2))]; };
-    for (let k = 0; k < n; k++) { const [x, y] = sp(k, 1); p.line(cx, cy, x, y, C[2]); }
-    for (const f of [0.35, 0.65, 0.95]) {
-      for (let k = 0; k < n; k++) {
-        const [x0, y0] = sp(k, f), [x1, y1] = sp((k + 1) % n, f);
-        const mx = (x0 + x1) / 2 * 0.88, my = (y0 + y1) / 2 * 0.88 + (cy * 0.12);  // 가운데로 처짐
-        p.line(x0, y0, mx, my, f > 0.9 ? C[1] : C[2]); p.line(mx, my, x1, y1, f > 0.9 ? C[1] : C[2]);
+  if (st === "bind") {
+    // 붙잡힘(거미줄·그물·밧줄·움켜쥠 등 원인 무관): 다리·허리·가슴(팔째)을 감은 가로 띠 셋 — 몸 폭을 따라 좁고, 앞쪽 반은 밝게·뒤쪽은 몸에 가려 안 그림.
+    // 띠마다 두 겹(위 밝음·아래 그늘), 늘어진 끝 하나, 띠를 따라 지나가는 반짝임. 숨쉬듯 조였다 풀림(폭 ±6%).
+    const sq = 1 - 0.06 * (0.5 + 0.5 * Math.sin((t / D) * Math.PI * 2));
+    const bands = [[-6, 4.5, 0.6], [-14, 5.5, -0.6], [-22, 7, 0.6]];
+    for (const [cy, w, tilt] of bands) {
+      for (let a = 0; a <= 24; a++) {
+        const th = (a / 24) * Math.PI, c = Math.cos(th), sn = Math.sin(th);
+        const x = Math.round(c * w * sq), y = Math.round(cy + sn * 1.5 + c * tilt);
+        p.px(x, y, Math.abs(c) > 0.85 ? C[2] : C[3]);
+        p.px(x, y + 1, C[1]);
       }
     }
-    for (let k = 0; k < 2; k++) { const u = wrap(t / D + k * 0.5, 1), kk = (k * 3 + Math.floor(t / D * 2)) % n, [x, y] = sp(kk, u); p.px(x, y, C[4]); }
-    p.px(cx, cy, C[3]);
+    const sw = Math.round(Math.sin((t / D) * Math.PI * 2) * 0.8);
+    p.line(5, -13, 6 + sw, -9, C[2]); p.px(6 + sw, -8, C[1]);
+    const u = wrap(t / D, 1), k = Math.floor(u * 3), v = wrap(u * 3, 1), th = v * Math.PI;
+    p.px(Math.round(Math.cos(th) * bands[k][1] * sq), Math.round(bands[k][0] + Math.sin(th) * 1.5), C[4]);
     return;
   }
   if (st === "vines") {

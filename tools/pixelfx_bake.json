@@ -493,19 +493,6 @@
         ]
       }
     },
-    "st_web": {
-      "src": "duskfall/status-loop",
-      "opts": {
-        "style": "web",
-        "palette": [
-          "#1c1c22",
-          "#4a4a52",
-          "#9a9aa4",
-          "#d8d8e0",
-          "#ffffff"
-        ]
-      }
-    },
     "st_vines": {
       "src": "duskfall/status-loop",
       "opts": {
@@ -685,6 +672,19 @@
           "#5a7aa8",
           "#9ac0e8",
           "#e8f4ff"
+        ]
+      }
+    },
+    "st_bind": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "bind",
+        "palette": [
+          "#1e1a16",
+          "#4e463c",
+          "#9c907c",
+          "#d6ccb4",
+          "#fbf4e0"
         ]
       }
     }

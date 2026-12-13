@@ -854,6 +854,25 @@
   ],
   "src": "duskfall/swing"
  },
+ "st_bind": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   2,
+   23
+  ],
+  "src": "duskfall/status-loop"
+ },
  "st_bleeding": {
   "columns": 6,
   "fps": 15,
@@ -1288,25 +1307,6 @@
   "span": [
    -1,
    29
-  ],
-  "src": "duskfall/status-loop"
- },
- "st_web": {
-  "columns": 8,
-  "fps": 15,
-  "frames": 30,
-  "loop": true,
-  "pivot": [
-   16,
-   50
-  ],
-  "size": [
-   32,
-   56
-  ],
-  "span": [
-   3,
-   39
   ],
   "src": "duskfall/status-loop"
  },
