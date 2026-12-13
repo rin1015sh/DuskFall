@@ -6,7 +6,7 @@ const P := preload("res://scenes/ui/icon_paint.gd")
 
 ## 낱말 → 틀. 앞쪽이 먼저(예: salmon_pie = 파이, fish_head = 생선)
 const KINDS := [
-	["rations", "sack"], ["supply_pack", "sack"], ["sunmelon_piece", "slice"], ["sunmelon_half", "slice"], ["horseradish", "root"],
+	["supply_pack", "sack"], ["sunmelon_piece", "slice"], ["sunmelon_half", "slice"], ["horseradish", "root"],
 	["pale_mint", "herb"], ["milk_bowl", "bowl"],
 	["pitcher", "pitcher"], ["carafe", "carafe"], ["mug", "mug"], ["coffee", "cup"], ["tea", "cup"], ["milk_bowl", "bowl"], ["milk", "cup"],
 	["ale", "mug"], ["beer", "mug"], ["shandy", "mug"],
@@ -32,7 +32,7 @@ const KINDS := [
 	["banana", "banana"], ["carrot", "root"], ["horseradish", "root"], ["turnip", "round_veg"], ["onion", "round_veg"], ["garlic", "round_veg"],
 	["potato", "potato"], ["courgette", "long_veg"], ["pepper", "long_veg"], ["cabbage", "leafy"], ["lettuce", "leafy"], ["mint", "herb"],
 	["walnut", "nut"], ["apple", "fruit"], ["pear", "pear"], ["orange", "fruit"], ["lemon", "fruit"], ["kiwi", "fruit"], ["tomato", "fruit"],
-	["rations", "sack"], ["supply_pack", "sack"],
+	["supply_pack", "sack"],
 ]
 
 ## 낱말 → 색(틀 기본 색을 덮는다)

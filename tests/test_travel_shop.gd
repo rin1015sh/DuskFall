@@ -20,7 +20,7 @@ func test_travel_to_camp_and_back_keeps_state() -> void:
 	var gob: Node = b["foes"].filter(func(c: Node) -> bool: return c.name == "cave_gob_a")[0]
 	gob.dead = true
 	party[0].inventory["gold"] = 123
-	w["stash"] = {"rations": 7}
+	w["stash"] = {"honeyed_ham": 7}
 	w["return_to"] = {"map": "fallen_watch", "cell": [6, 6]}
 	var carry := Travel.leave(w)
 	for c: Node in party:
@@ -29,7 +29,7 @@ func test_travel_to_camp_and_back_keeps_state() -> void:
 	_own_all(camp)
 	assert_eq(camp["world"]["map_id"], "camp")
 	assert_eq(int(party[0].inventory["gold"]), 123, "캐릭터가 소지품을 들고 간다")
-	assert_eq(int(camp["world"]["stash"]["rations"]), 7, "캠프 보관함도 따라온다")
+	assert_eq(int(camp["world"]["stash"]["honeyed_ham"]), 7, "캠프 보관함도 따라온다")
 	assert_true(camp["world"]["grid"].creatures().has(party[0]))
 	assert_eq(camp["foes"].size(), 1, "캠프지기")
 	var back_carry := Travel.leave(camp["world"])
@@ -50,7 +50,7 @@ func test_shop_buy_sell_stock_limit() -> void:
 	var w := {"party": [buyer]}
 	var rows: Array = Shop.stock(w, "camp_quartermaster")
 	assert_true(rows.size() >= 4)
-	assert_eq(Shop.buy_price("camp_quartermaster", "rations"), 2, "식량 0.5gp × 2.5 = 1.25 → 2(올림)")
+	assert_eq(Shop.buy_price("camp_quartermaster", "honeyed_ham"), 25, "꿀 햄 10gp × 2.5")
 	assert_true(Shop.buy(w, "camp_quartermaster", "potion_of_healing")["ok"])
 	assert_eq(int(buyer.inventory["gold"]), 175, "사는 캐릭터의 금화(BG3 값 10 × 2.5)")
 	assert_eq(int(buyer.inventory["potion_of_healing"]), 1)
@@ -62,8 +62,8 @@ func test_shop_buy_sell_stock_limit() -> void:
 	assert_eq(int(buyer.inventory["gold"]), 179, "되팔기 10 ÷ 2.5 = 4")
 	assert_true(got.has(["gold", 4]), "판 금화 알림(감사 P3)")
 	for i in 4:
-		Shop.buy(w, "camp_quartermaster", "rations")
-	assert_false(Shop.buy(w, "camp_quartermaster", "rations")["ok"], "재고 제한")
+		Shop.buy(w, "camp_quartermaster", "honeyed_ham")
+	assert_false(Shop.buy(w, "camp_quartermaster", "honeyed_ham")["ok"], "재고 제한")
 
 
 func test_shop_price_bg3_formula() -> void:

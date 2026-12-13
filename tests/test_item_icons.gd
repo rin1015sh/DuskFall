@@ -47,7 +47,7 @@ func test_painted_icons_have_shape_and_outline() -> void:
 
 ## 같은 갈래라도 모양이 다르다(2026-12-12 2차 — 원거리 무기가 활 하나로 보이던 것): 석궁 셋·무릿매·채찍·다트·바람총·총 둘이 서로 다른 그림
 func test_ranged_weapons_differ() -> void:
-	var ids := ["shortbow", "longbow", "light_crossbow", "hand_crossbow", "heavy_crossbow", "sling", "whip", "dart", "blowgun", "musket", "pistol"]
+	var ids := ["shortbow", "longbow", "light_crossbow", "hand_crossbow", "heavy_crossbow", "sling", "dart"]
 	var seen := {}
 	for id: String in ids:
 		var key := Marshalls.raw_to_base64(Paint.paint_id(id).get_data())

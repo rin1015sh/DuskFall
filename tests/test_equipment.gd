@@ -60,23 +60,23 @@ func test_magic_weapon_bonus_and_ring() -> void:
 func test_ability_minimum_and_hp() -> void:
 	var w := {}
 	var f := _pc("fighter")
-	f.inventory = {"gauntlets_of_ogre_power": 1, "amulet_of_health": 1}
-	Equipment.equip(w, f, "gauntlets_of_ogre_power")
-	assert_eq(int(f.abilities["str"]), 19, "근력 19")
+	f.inventory = {"gauntlets_of_titan_grip": 1, "amulet_of_iron_vigor": 1}
+	Equipment.equip(w, f, "gauntlets_of_titan_grip")
+	assert_eq(int(f.abilities["str"]), 23, "근력 23")
 	f.hp -= 3
 	var hp_before: int = f.hp_max
-	Equipment.equip(w, f, "amulet_of_health")
-	assert_eq(int(f.abilities["con"]), 19)
-	assert_true(f.hp_max > hp_before, "건강 19 → 최대 HP 증가")
+	Equipment.equip(w, f, "amulet_of_iron_vigor")
+	assert_eq(int(f.abilities["con"]), 23)
+	assert_true(f.hp_max > hp_before, "건강 23 → 최대 HP 증가")
 	assert_eq(f.hp_max - f.hp, 3, "잃은 HP는 그대로")
 	Equipment.unequip(w, f, "hands")
-	assert_true(int(f.abilities["str"]) < 19, "벗으면 원래대로")
+	assert_true(int(f.abilities["str"]) < 23, "벗으면 원래대로")
 
 
 func test_bracers_boots_gloves_and_training() -> void:
 	var w := {}
 	var wz := _pc("wizard")
-	wz.inventory = {"bracers_of_defense": 1, "boots_of_elvenkind": 1, "gloves_of_swimming_and_climbing": 1, "chain_mail": 1}
+	wz.inventory = {"bracers_of_defense": 1, "silentstep_shortsword": 1, "chain_mail": 1}
 	var ac0: int = wz.ac()
 	Equipment.equip(w, wz, "bracers_of_defense")
 	assert_eq(wz.ac(), ac0 + 2, "갑옷·방패가 없으면 +2")
@@ -88,15 +88,12 @@ func test_bracers_boots_gloves_and_training() -> void:
 	assert_eq(int(Resolver.saving_throw(wz, "wis", 10)["mode"]), -1, "내성 불리")
 	Equipment.unequip(w, wz, "armor")
 	assert_false(wz.has_condition("armor_unproficient"), "벗으면 풀린다")
-	Equipment.equip(w, wz, "boots_of_elvenkind")
+	Equipment.equip(w, wz, "silentstep_shortsword")
 	Dice.force([5, 15])
 	var r := Resolver.ability_check(wz, "dex", 10, {"skill": "stealth"})
-	assert_eq(int(r["mode"]), 1, "엘프의 장화: 은신 유리")
+	assert_eq(int(r["mode"]), 1, "소리 없는 소검: 은신 유리")
 	Dice.force([5])
 	assert_eq(int(Resolver.ability_check(wz, "dex", 10, {"skill": "athletics"})["mode"]), 0, "다른 기능은 그대로")
-	Equipment.unequip(w, wz, "hands")
-	Equipment.equip(w, wz, "gloves_of_swimming_and_climbing")
-	assert_true(wz.is_climber(), "등반 장갑: 오르기 지점 없이 오른다")
 	var f := _pc("fighter")
 	f.inventory = {"bracers_of_defense": 1}
 	var fac: int = f.ac()
@@ -164,7 +161,7 @@ func test_character_sheet_drop_and_menu() -> void:
 	var a := _pc("fighter")
 	var b := _pc("rogue")
 	var w := {"party": [a, b]}
-	a.inventory = {"ring_of_protection": 1, "rations": 2}
+	a.inventory = {"ring_of_protection": 1, "honeyed_ham": 2}
 	var sheet: Control = Sheet.new()
 	tree.root.add_child(sheet)
 	own(sheet)
@@ -176,7 +173,7 @@ func test_character_sheet_drop_and_menu() -> void:
 	assert_true(slot.sheet == null)
 	slot.sheet = sheet
 	assert_true(slot._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "ring_of_protection", "slot": ""}), "반지 칸에 반지")
-	assert_false(slot._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "rations", "slot": ""}), "식량은 안 들어간다")
+	assert_false(slot._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "honeyed_ham", "slot": ""}), "식량은 안 들어간다")
 	sheet.drop({"kind": "inv", "item": "ring_of_protection", "slot": ""}, slot)
 	assert_eq(a.equipment["ring1"], "ring_of_protection", "끌어다 놓아 장착")
 	var bag: Control = Sheet.ItemSlot.new()
@@ -190,8 +187,8 @@ func test_character_sheet_drop_and_menu() -> void:
 	tab.member = b
 	tab.sheet = sheet
 	own(tab)
-	sheet.drop({"kind": "inv", "item": "rations", "slot": ""}, tab)
-	assert_eq(int(b.inventory.get("rations", 0)), 1, "파티 탭에 놓으면 넘기기")
+	sheet.drop({"kind": "inv", "item": "honeyed_ham", "slot": ""}, tab)
+	assert_eq(int(b.inventory.get("honeyed_ham", 0)), 1, "파티 탭에 놓으면 넘기기")
 	var src: Control = Sheet.ItemSlot.new()
 	src.kind = "inv"
 	src.item = "ring_of_protection"
@@ -228,7 +225,7 @@ func test_inventory_search_sort_and_party_view_transfer() -> void:
 	var a := _pc("fighter")
 	var b := _pc("rogue")
 	var w := {"party": [a, b]}
-	a.inventory = {"rations": 2, "potion_of_healing": 1, "ring_of_protection": 1}
+	a.inventory = {"honeyed_ham": 2, "potion_of_healing": 1, "ring_of_protection": 1}
 	var sheet: Control = Sheet.new()
 	tree.root.add_child(sheet)
 	own(sheet)
@@ -248,10 +245,10 @@ func test_inventory_search_sort_and_party_view_transfer() -> void:
 	dst.member = b
 	dst.sheet = sheet
 	own(dst)
-	assert_true(dst._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "rations", "owner": a}), "다른 사람 칸에 놓을 수 있다")
-	sheet.drop({"kind": "inv", "item": "rations", "slot": "", "owner": a}, dst)
-	assert_eq(int(b.inventory.get("rations", 0)), 1, "넘기기")
-	assert_eq(int(a.inventory.get("rations", 0)), 1)
+	assert_true(dst._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "honeyed_ham", "owner": a}), "다른 사람 칸에 놓을 수 있다")
+	sheet.drop({"kind": "inv", "item": "honeyed_ham", "slot": "", "owner": a}, dst)
+	assert_eq(int(b.inventory.get("honeyed_ham", 0)), 1, "넘기기")
+	assert_eq(int(a.inventory.get("honeyed_ham", 0)), 1)
 
 
 ## 소지품 칸 끌어 옮기기(2026-12-06, BG3 — 직접 배치가 기본): 빈 칸에 놓으면 그 자리, 다른 아이템 위에 놓으면 자리 바꾸기,
@@ -261,14 +258,14 @@ func test_character_sheet_free_placement() -> void:
 	var a := _pc("fighter")
 	var b := _pc("rogue")
 	var w := {"party": [a, b]}
-	a.inventory = {"rations": 2, "potion_of_healing": 1, "ring_of_protection": 1}
+	a.inventory = {"honeyed_ham": 2, "potion_of_healing": 1, "ring_of_protection": 1}
 	var sheet: Control = Sheet.new()
 	tree.root.add_child(sheet)
 	own(sheet)
 	sheet.show_for(w, a)
 	assert_eq(sheet.sort_key, "manual", "기본은 직접 배치")
 	var lay: Array = sheet._layout(a, a.inventory, true, 12, 6)
-	assert_eq(lay.slice(0, 3), ["rations", "potion_of_healing", "ring_of_protection"], "얻은 순서로 앞에서부터")
+	assert_eq(lay.slice(0, 3), ["honeyed_ham", "potion_of_healing", "ring_of_protection"], "얻은 순서로 앞에서부터")
 	assert_eq(lay.size(), 12)
 	var cell: Control = Sheet.ItemSlot.new()
 	cell.kind = "cell"
@@ -276,10 +273,10 @@ func test_character_sheet_free_placement() -> void:
 	cell.index = 10
 	cell.sheet = sheet
 	own(cell)
-	assert_true(cell._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "rations", "owner": a}), "빈 칸에 놓을 수 있다")
-	sheet.drop({"kind": "inv", "item": "rations", "slot": "", "owner": a}, cell)
+	assert_true(cell._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "honeyed_ham", "owner": a}), "빈 칸에 놓을 수 있다")
+	sheet.drop({"kind": "inv", "item": "honeyed_ham", "slot": "", "owner": a}, cell)
 	lay = sheet._layout(a, a.inventory, true, 12, 6)
-	assert_eq(lay[10], "rations", "빈 칸으로 옮김")
+	assert_eq(lay[10], "honeyed_ham", "빈 칸으로 옮김")
 	assert_eq(lay[0], "", "옛 자리는 빔")
 	var on_item: Control = Sheet.ItemSlot.new()
 	on_item.kind = "inv"
@@ -287,10 +284,10 @@ func test_character_sheet_free_placement() -> void:
 	on_item.item = "ring_of_protection"
 	on_item.sheet = sheet
 	own(on_item)
-	assert_true(on_item._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "rations", "owner": a}), "같은 사람 다른 아이템 위")
-	sheet.drop({"kind": "inv", "item": "rations", "slot": "", "owner": a}, on_item)
+	assert_true(on_item._can_drop_data(Vector2.ZERO, {"kind": "inv", "item": "honeyed_ham", "owner": a}), "같은 사람 다른 아이템 위")
+	sheet.drop({"kind": "inv", "item": "honeyed_ham", "slot": "", "owner": a}, on_item)
 	lay = sheet._layout(a, a.inventory, true, 12, 6)
-	assert_eq(lay[2], "rations", "자리 바꾸기")
+	assert_eq(lay[2], "honeyed_ham", "자리 바꾸기")
 	assert_eq(lay[10], "ring_of_protection")
 	# 장착 → 빈 칸으로 끌면 벗어서 그 자리
 	assert_true(Equipment.equip(w, a, "ring_of_protection", "ring1")["ok"])
@@ -328,7 +325,7 @@ func test_loot_drag_to_sheet() -> void:
 	w["party"] = [a, b]
 	w["grid"].place(a, Vector2i(0, 0))
 	w["grid"].place(b, Vector2i(2, 0))
-	w["grid"].place_object(Vector2i(1, 0), {"kind": "chest", "loot": {"rations": 2, "ring_of_protection": 1}})
+	w["grid"].place_object(Vector2i(1, 0), {"kind": "chest", "loot": {"honeyed_ham": 2, "ring_of_protection": 1}})
 	var sc := FakeScene.new()
 	sc.world = w
 	sc.selected = a
@@ -348,12 +345,12 @@ func test_loot_drag_to_sheet() -> void:
 	cell.index = 5
 	cell.sheet = sheet
 	own(cell)
-	var data := {"kind": "loot", "item": "rations", "slot": "", "window": lw}
+	var data := {"kind": "loot", "item": "honeyed_ham", "slot": "", "window": lw}
 	assert_true(cell._can_drop_data(Vector2.ZERO, data), "전리품 → 소지품 칸")
 	sheet.drop(data, cell)
-	assert_eq(int(b.inventory.get("rations", 0)), 2, "놓은 칸 주인(b)이 가져감")
-	assert_false(lw.contents().has("rations"), "상자에서 빠짐")
-	assert_eq(sheet._layout(b, b.inventory, true, 12, 6)[5], "rations", "놓은 자리에")
+	assert_eq(int(b.inventory.get("honeyed_ham", 0)), 2, "놓은 칸 주인(b)이 가져감")
+	assert_false(lw.contents().has("honeyed_ham"), "상자에서 빠짐")
+	assert_eq(sheet._layout(b, b.inventory, true, 12, 6)[5], "honeyed_ham", "놓은 자리에")
 	var slot: Control = Sheet.ItemSlot.new()
 	slot.kind = "slot"
 	slot.slot = "ring1"

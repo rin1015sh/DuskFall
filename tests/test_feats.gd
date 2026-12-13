@@ -154,7 +154,7 @@ func test_trap_sense() -> void:
 
 func test_spell_sniper_ritual_weapon_master_skilled() -> void:
 	var c := _f({"4": {"feat": "spell_sniper"}, "6": {"feat": "ritual_caster"}, "8": {"feat": "weapon_master", "str": 1}, "12": {"feat": "skilled"}},
-		{"spell_sniper": ["fire_bolt"], "ritual_caster": ["longstrider", "jump"], "weapon_master": ["blowgun"], "skilled": ["arcana", "history", "religion"]})
+		{"spell_sniper": ["fire_bolt"], "ritual_caster": ["longstrider", "jump"], "weapon_master": ["trident"], "skilled": ["arcana", "history", "religion"]})
 	assert_true(c.spells.has("fire_bolt"))
 	assert_true(c.spells.has("longstrider") and "longstrider" in c.get_meta("at_will"), "의식 주문가: 슬롯 없이")
 	assert_true(c.skill_bonuses.has("arcana") and c.skill_bonuses.has("religion"), "숙련 3개")

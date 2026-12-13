@@ -106,7 +106,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 		var inv: Dictionary = party[i].inventory
 		inv["gold"] = int(inv.get("gold", 0)) + 40 / party.size()
 		if i == 0:
-			inv.merge({"thieves_tools": 1, "trap_disarm_kit": 1, "rations": 4})
+			inv.merge({"thieves_tools": 1, "trap_disarm_kit": 1, "honeyed_ham": 4})
 		if i < 2:
 			inv["potion_of_healing"] = int(inv.get("potion_of_healing", 0)) + 1
 		# 클래스 시작 장비 중 들고 다니는 것(BG3 — 바바리안 손도끼 2·팔라딘 투창 2: 던지는 근접 무기는 원거리 칸이 아니라 소지품)

@@ -50,10 +50,10 @@
       ]
     },
     {
-      "id": "pistol",
+      "id": "light_crossbow",
       "name": {
-        "ko": "권총",
-        "en": "Pistol"
+        "ko": "경쇠뇌",
+        "en": "Light Crossbow"
       },
       "type": "attack",
       "kind": "ranged",
@@ -61,13 +61,13 @@
       "reach_tiles": 1,
       "damage": [
         {
-          "dice": "1d10+3",
+          "dice": "1d8+3",
           "damage_type": "piercing"
         }
       ],
       "range_tiles": [
-        6,
-        6
+        12,
+        12
       ]
     }
   ],
@@ -87,7 +87,7 @@
       "cloak": "cloak_of_protection",
       "cloak_color": "#4a2a26",
       "weapon": "scimitar",
-      "ranged": "pistol"
+      "ranged": "light_crossbow"
     }
   },
   "source": "SRD 5.2.1",
@@ -99,7 +99,7 @@
     "count": 2,
     "actions": [
       "scimitar",
-      "pistol"
+      "light_crossbow"
     ]
   },
   "ai": {

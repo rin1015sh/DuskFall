@@ -9,13 +9,13 @@ func test_take_one_then_all() -> void:
 	var g: Node = w["grid"]
 	var a: Node = make_creature({"team": "party"})
 	g.place(a, Vector2i(0, 0))
-	g.place_object(Vector2i(1, 0), {"id": "box", "loot": {"rations": 2, "gold": 5}, "blocks_movement": true})
+	g.place_object(Vector2i(1, 0), {"id": "box", "loot": {"honeyed_ham": 2, "gold": 5}, "blocks_movement": true})
 	var r := Interact.take_loot(w, a, Vector2i(1, 0), "gold")
 	assert_true(r.get("ok", false))
 	assert_eq(int(a.inventory.get("gold", 0)), 5, "하나만")
-	assert_eq(g.object_at(Vector2i(1, 0))["loot"], {"rations": 2}, "나머지는 남는다")
+	assert_eq(g.object_at(Vector2i(1, 0))["loot"], {"honeyed_ham": 2}, "나머지는 남는다")
 	Interact.take_loot(w, a, Vector2i(1, 0))
-	assert_eq(int(a.inventory.get("rations", 0)), 2)
+	assert_eq(int(a.inventory.get("honeyed_ham", 0)), 2)
 	assert_true(g.object_at(Vector2i(1, 0))["loot"].is_empty(), "전부")
 
 

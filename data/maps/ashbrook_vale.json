@@ -1832,7 +1832,7 @@
    "blocks_movement": true,
    "art": "crate.intact",
    "loot": {
-    "rations": 2
+    "honeyed_ham": 2
    }
   },
   {
@@ -1902,7 +1902,7 @@
    "art": "chest.closed",
    "art_open": "chest.open",
    "loot": {
-    "rations": 2,
+    "honeyed_ham": 2,
     "alchemists_fire": 1,
     "gold": 30
    }
@@ -1958,7 +1958,7 @@
    "art": "sack.pile",
    "loot": {
     "spell_scroll_cure_wounds": 1,
-    "rations": 2,
+    "honeyed_ham": 2,
     "cloak_of_protection": 1
    }
   },
@@ -1974,7 +1974,7 @@
    "blocks_movement": true,
    "art": "crate.intact",
    "loot": {
-    "rations": 2,
+    "honeyed_ham": 2,
     "potion_of_healing": 1
    }
   }

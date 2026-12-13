@@ -33,7 +33,7 @@ func test_rebuild_other_map_keeps_world() -> void:
 	party[0].inventory["gold"] = 321
 	party[1].hp = 3
 	Shop.stock(w, "camp_quartermaster")
-	w["shop_stock"]["camp_quartermaster"]["rations"] = 0  # 다 사 감
+	w["shop_stock"]["camp_quartermaster"]["honeyed_ham"] = 0  # 다 사 감
 	var gob: Node = b["foes"].filter(func(c: Node) -> bool: return c.name == "cave_gob_a")[0]
 	gob.dead = true
 	# 캠프에 갔다가(맵 상태 맡김) 캠프에서 저장
@@ -56,7 +56,7 @@ func test_rebuild_other_map_keeps_world() -> void:
 	assert_eq(str(r["party"][0].name), str(party[0].name))
 	assert_eq(int(r["party"][0].inventory["gold"]), 321, "소지품")
 	assert_eq(r["party"][1].hp, 3, "HP")
-	assert_eq(int(w2["shop_stock"]["camp_quartermaster"]["rations"]), 0, "상점 재고(불러와도 다시 차지 않는다)")
+	assert_eq(int(w2["shop_stock"]["camp_quartermaster"]["honeyed_ham"]), 0, "상점 재고(불러와도 다시 차지 않는다)")
 	assert_eq(w2["return_to"]["map"], "fallen_watch", "캠프에서 돌아갈 자리")
 	# 돌아가면 쓰러뜨린 적은 그대로
 	var carry2 := Travel.leave(w2)

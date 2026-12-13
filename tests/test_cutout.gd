@@ -227,12 +227,12 @@ func test_doll_gear_follows_items() -> void:
 	assert_false(d.j.has("weapon_r"), "맨손")
 	var archer := bare.duplicate(true)
 	archer["weapon"] = Cutout.item_look("longbow")
-	archer["cloak_look"] = Cutout.item_look("cloak_of_elvenkind")
+	archer["cloak_look"] = Cutout.item_look("cloak_of_protection")
 	archer["key"] = "archer"
 	d.apply_look(archer)
 	assert_true(d.j.has("weapon_l") and not d.j.has("weapon_r"), "활은 왼손(활 동작이 왼팔로 겨눔)")
-	assert_eq(str(archer["cloak_look"].get("color", "")), "#3a5236", "아이템 색이 재질 색보다 먼저")
-	for id: String in ["cloak_of_protection", "cloak_of_elvenkind", "boots_of_elvenkind", "gauntlets_of_ogre_power", "bracers_of_defense", "gloves_of_swimming_and_climbing", "headband_of_intellect"]:
+	assert_eq(str(archer["cloak_look"].get("color", "")), "#4e3a5e", "아이템 색이 재질 색보다 먼저")
+	for id: String in ["cloak_of_protection", "bracers_of_defense", "headband_of_intellect"]:
 		assert_false(Cutout.item_look(id).is_empty(), "착용 아이템 모양 %s" % id)
 
 

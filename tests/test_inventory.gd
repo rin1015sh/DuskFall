@@ -23,7 +23,7 @@ func test_per_character_count_take_transfer() -> void:
 	var a: Node = w["party"][0]
 	var b: Node = w["party"][1]
 	a.inventory = {"gold": 30}
-	b.inventory = {"gold": 20, "rations": 1}
+	b.inventory = {"gold": 20, "honeyed_ham": 1}
 	assert_eq(Interact.count(w, "gold", a), 30)
 	assert_eq(Interact.count(w, "gold"), 50, "파티 전체")
 	w["active"] = b
@@ -32,9 +32,9 @@ func test_per_character_count_take_transfer() -> void:
 	assert_eq(int(a.inventory["gold"]), 25)
 	assert_false(Interact.take(w, "gold", 26, a), "그 캐릭터 것만으로 모자라면 실패")
 	assert_eq(int(a.inventory["gold"]), 25, "실패하면 아무것도 빼지 않는다")
-	assert_true(Interact.transfer(w, b, a, "rations"))
-	assert_eq(int(a.inventory["rations"]), 1)
-	assert_false(b.inventory.has("rations"), "0개는 지운다")
+	assert_true(Interact.transfer(w, b, a, "honeyed_ham"))
+	assert_eq(int(a.inventory["honeyed_ham"]), 1)
+	assert_false(b.inventory.has("honeyed_ham"), "0개는 지운다")
 	Interact.give(w, "potion_of_healing")
 	assert_eq(int(b.inventory["potion_of_healing"]), 1, "받는 사람을 안 정하면 고른 캐릭터")
 
@@ -43,13 +43,13 @@ func test_camp_stash_and_loot_goes_to_looter() -> void:
 	var w := _party(2)
 	var a: Node = w["party"][0]
 	var b: Node = w["party"][1]
-	a.inventory = {"rations": 3}
-	assert_true(Interact.send_to_stash(w, a, "rations", 2), "캠프로 보내기는 어디서나")
-	assert_eq(Interact.stash_count(w, "rations"), 2)
-	assert_false(Interact.take_from_stash(w, b, "rations"), "꺼내기는 캠프에서만")
+	a.inventory = {"honeyed_ham": 3}
+	assert_true(Interact.send_to_stash(w, a, "honeyed_ham", 2), "캠프로 보내기는 어디서나")
+	assert_eq(Interact.stash_count(w, "honeyed_ham"), 2)
+	assert_false(Interact.take_from_stash(w, b, "honeyed_ham"), "꺼내기는 캠프에서만")
 	w["at_camp"] = true
-	assert_true(Interact.take_from_stash(w, b, "rations"))
-	assert_eq(int(b.inventory["rations"]), 1)
+	assert_true(Interact.take_from_stash(w, b, "honeyed_ham"))
+	assert_eq(int(b.inventory["honeyed_ham"]), 1)
 	w["grid"].place_object(Vector2i(5, 0), {"id": "chest", "loot": {"gold": 7}})
 	assert_true(Interact.take_loot(w, b, Vector2i(5, 0))["ok"])
 	assert_eq(int(b.inventory["gold"]), 7, "가져간 캐릭터에게")
@@ -59,8 +59,8 @@ func test_camp_stash_and_loot_goes_to_looter() -> void:
 func test_weight_and_old_save_migration() -> void:
 	var w := _party(1)
 	var a: Node = w["party"][0]
-	a.inventory = {"rations": 2}
-	assert_true(absf(Interact.carried_kg(a) - 1.8) < 0.01, "식량 2개 = 1.8kg")
+	a.inventory = {"honeyed_ham": 2}
+	assert_true(absf(Interact.carried_kg(a) - 2.0) < 0.01, "꿀 햄 2개 = 2kg")
 	assert_true(absf(Interact.carry_capacity_kg(a) - 140.0) < 0.01, "운반량(BG3): 40 + 10 × 근력 10 = 140kg")
 	assert_true(absf(Interact.capacity_kg(a) - 140.0 * 0.9333) < 0.01, "매우 무거움 기준 93.33%")
 	var snap: Dictionary = JSON.parse_string(JSON.stringify(SaveGame.snapshot(w)))
@@ -77,13 +77,13 @@ func test_encumbrance_bg3() -> void:
 	var a: Node = w["party"][0]
 	a.speed_tiles = 6
 	a.inventory = {}
-	Interact.give(w, "rations", 124, a)  # 111.6kg — 근력 10 운반량 140kg의 80% = 112kg
-	assert_false(a.has_condition("encumbered"), "111.6kg는 아직")
-	Interact.give(w, "rations", 1, a)  # 112.5kg
+	Interact.give(w, "honeyed_ham", 111, a)  # 111kg — 근력 10 운반량 140kg의 80% = 112kg
+	assert_false(a.has_condition("encumbered"), "111kg는 아직")
+	Interact.give(w, "honeyed_ham", 2, a)  # 113kg
 	assert_true(a.has_condition("encumbered"))
 	assert_eq(a.speed(), 4, "이동 6 → 4")
 	assert_eq(load("res://scripts/rules/combat.gd").jump_distance(a), 1, "도약 3 → 1(절반 내림)")
-	Interact.give(w, "rations", 21, a)  # 131.4kg > 130.7(93.33%)
+	Interact.give(w, "honeyed_ham", 18, a)  # 131kg > 130.7(93.33%)
 	assert_true(a.has_condition("heavily_encumbered") and not a.has_condition("encumbered"), "가장 무거운 것 하나만")
 	assert_eq(a.speed(), 2, "이동 6 → 2")
 	assert_true(a.has_flag("no_jump") and a.has_flag("no_climb"))
@@ -93,7 +93,7 @@ func test_encumbrance_bg3() -> void:
 	Dice.force([15, 5])
 	var r: Dictionary = load("res://scripts/rules/resolver.gd").saving_throw(a, "con", 10)
 	assert_eq(int(r["mode"]), -1, "건강 내성 불리")
-	Interact.send_to_stash(w, a, "rations", 146)
+	Interact.send_to_stash(w, a, "honeyed_ham", 131)
 	assert_false(a.has_condition("heavily_encumbered") or a.has_condition("encumbered"), "내려놓으면 풀린다")
 
 
@@ -103,7 +103,7 @@ func test_carry_capacity_follows_strength_and_size() -> void:
 	var a: Node = w["party"][0]
 	a.abilities["str"] = 10
 	a.inventory = {}
-	Interact.give(w, "rations", 130, a)  # 117kg > 112(140의 80%)
+	Interact.give(w, "honeyed_ham", 117, a)  # 117kg > 112(140의 80%)
 	assert_true(a.has_condition("encumbered"))
 	load("res://scripts/rules/consumables.gd").apply(a, RulesDB.get_entry("item", "elixir_of_hill_giant_strength"))
 	assert_eq(Interact.carry_capacity_kg(a), 40.0 + 10.0 * 21, "근력 21로")
@@ -121,10 +121,10 @@ func test_drop_on_ground_makes_pile() -> void:
 	var w := _party(1)
 	var a: Node = w["party"][0]
 	a.inventory = {}
-	Interact.give(w, "rations", 5, a)
-	assert_true(Interact.drop_on_ground(w, a, "rations", 3))
-	assert_eq(int(a.inventory.get("rations", 0)), 2)
+	Interact.give(w, "honeyed_ham", 5, a)
+	assert_true(Interact.drop_on_ground(w, a, "honeyed_ham", 3))
+	assert_eq(int(a.inventory.get("honeyed_ham", 0)), 2)
 	var pile: Dictionary = w["grid"].object_at(w["grid"].cell_of(a))
 	assert_true(pile.get("dropped", false), "떨어진 물건 무더기")
-	assert_eq(int(pile.get("loot", {}).get("rations", 0)), 3)
-	assert_false(Interact.drop_on_ground(w, a, "rations", 9), "가진 것보다 많이는 못 버린다")
+	assert_eq(int(pile.get("loot", {}).get("honeyed_ham", 0)), 3)
+	assert_false(Interact.drop_on_ground(w, a, "honeyed_ham", 9), "가진 것보다 많이는 못 버린다")

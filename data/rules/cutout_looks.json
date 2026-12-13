@@ -343,14 +343,6 @@
       "head": "halberd"
     },
     {
-      "id": "look_lance",
-      "shape": "spear",
-      "material": "mat_steel",
-      "length": 58,
-      "motion": "thrust",
-      "head": "cone"
-    },
-    {
       "id": "look_pike",
       "shape": "spear",
       "material": "mat_steel",
@@ -372,13 +364,6 @@
       "material": "mat_wood",
       "length": 58,
       "motion": "blunt"
-    },
-    {
-      "id": "look_blowgun",
-      "shape": "staff",
-      "material": "mat_wood",
-      "length": 40,
-      "motion": "thrust"
     },
     {
       "id": "look_dagger",
@@ -433,24 +418,6 @@
       "shape": "sling",
       "material": "mat_steel",
       "length": 40
-    },
-    {
-      "id": "look_whip",
-      "shape": "sling",
-      "material": "mat_steel",
-      "length": 40
-    },
-    {
-      "id": "look_musket",
-      "shape": "gun",
-      "material": "mat_steel",
-      "length": 58
-    },
-    {
-      "id": "look_pistol",
-      "shape": "gun",
-      "material": "mat_steel",
-      "length": 26
     },
     {
       "id": "look_padded_armor",
@@ -611,37 +578,10 @@
       "color": "#4e3a5e"
     },
     {
-      "id": "look_cloak_of_elvenkind",
-      "shape": "cloak",
-      "material": "mat_cloth",
-      "length": 0,
-      "color": "#3a5236"
-    },
-    {
-      "id": "look_boots_of_elvenkind",
-      "shape": "boots",
-      "material": "mat_leather",
-      "length": 0,
-      "color": "#4a5a3a"
-    },
-    {
-      "id": "look_gauntlets_of_ogre_power",
-      "shape": "gauntlets",
-      "material": "mat_steel",
-      "length": 0
-    },
-    {
       "id": "look_bracers_of_defense",
       "shape": "bracers",
       "material": "mat_gold",
       "length": 0
-    },
-    {
-      "id": "look_gloves_of_swimming_and_climbing",
-      "shape": "gloves",
-      "material": "mat_leather",
-      "length": 0,
-      "color": "#3e5a6a"
     },
     {
       "id": "look_headband_of_intellect",

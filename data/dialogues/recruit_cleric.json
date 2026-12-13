@@ -26,7 +26,7 @@
       "effects": [{"type": "set_flag", "flag": "knows_cave_ledge"}, {"type": "inspiration_goal", "goal": "show_mercy"}],
       "options": [{"text": {"ko": "같이 갑시다.", "en": "Come with us."}, "goto": "joined"}]},
     {"id": "supplies", "text": {"ko": "순례자 몫이지만… 고블린을 몰아내 준다면야.", "en": "They were meant for pilgrims... but if you drive the goblins out."},
-      "effects": [{"type": "give_item", "item": "rations", "count": 2}],
+      "effects": [{"type": "give_item", "item": "honeyed_ham", "count": 2}],
       "options": [{"text": {"ko": "같이 갑시다.", "en": "Come with us."}, "goto": "joined"}]},
     {"id": "no_supplies", "text": {"ko": "미안하지만 그건 안 됩니다.", "en": "I'm sorry, I can't."},
       "options": [{"text": {"ko": "알겠소. 같이 갑시다.", "en": "Understood. Come with us."}, "goto": "joined"}, {"text": {"ko": "나중에.", "en": "Later."}, "goto": "later"}]},

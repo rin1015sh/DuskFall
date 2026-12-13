@@ -44,6 +44,10 @@ func test_spread_and_oil() -> void:
 	var r := _rogue()
 	var foe := make_creature({"team": "enemy", "hp_max": 40, "abilities": {"dex": 1}})
 	w["grid"].place(r, Vector2i(0, 0))
+	# 뿌리는 물건(use.spread) 장치 시험 — 마름쇠·쇠구슬은 BG3에 없어 데이터에서 뺐다(2026-12-13), 시험용으로만 넣는다
+	var db: Node = RulesDB
+	db._entries["item"]["caltrops"] = {"id": "caltrops", "name": {"ko": "마름쇠", "en": "Caltrops"}, "use": {"spread": {"range_tiles": 1, "size": 1, "surface": "caltrops", "dc": 15}}}
+	db._entries["item"]["ball_bearings"] = {"id": "ball_bearings", "name": {"ko": "쇠구슬", "en": "Ball Bearings"}, "use": {"spread": {"range_tiles": 2, "size": 2, "surface": "ball_bearings", "dc": 10}}}
 	r.inventory = {"caltrops": 1, "ball_bearings": 1, "oil_flask": 1}
 	r.reset_turn()
 	assert_true(Actions.execute(w, r, "spread_item:caltrops", Vector2i(1, 0)).get("ok", false))
@@ -60,3 +64,5 @@ func test_spread_and_oil() -> void:
 	w["surfaces"].creature_entered(foe, Vector2i(1, 0))
 	assert_eq(foe.hp, 39, "마름쇠: 관통 1")
 	assert_true(foe.has_condition("hobbled") and foe.speed() == 0, "속도 0")
+	db._entries["item"].erase("caltrops")
+	db._entries["item"].erase("ball_bearings")

@@ -59,7 +59,7 @@ func test_long_rest_supplies_and_partial() -> void:
 	c.hp = 3
 	w["short_rests_left"] = 0
 	w["party"] = [c]
-	Interact.give(w, "rations", 3, c)  # 30 — 캐릭터 소지품의 음식도 쓴다
+	Interact.give(w, "honeyed_ham", 3, c)  # 30 — 캐릭터 소지품의 음식도 쓴다
 	assert_eq(Rest.supplies(w), 30)
 	var r := Rest.long_rest(w, [c])
 	assert_true(r["partial"], "보급품이 모자라면 부분 휴식")
@@ -75,7 +75,7 @@ func test_long_rest_supplies_and_partial() -> void:
 	assert_eq(w["short_rests_left"], 2)
 	assert_eq(w["inspiration"], 1, "인간 기지: 긴 휴식에 공용 영감 +1")
 	assert_eq(w["party_resources"]["camp_supplies"], 0, "주문 보급품을 먼저 쓴다")
-	assert_eq(Interact.count(w, "rations", c), 0, "15 + 식량 3개 = 45 ≥ 40")
+	assert_eq(Interact.count(w, "honeyed_ham", c), 0, "15 + 식량 3개 = 45 ≥ 40")
 
 
 func test_no_camp_zone_and_tiny_hut() -> void:
@@ -234,7 +234,7 @@ func test_save_and_restore() -> void:
 	c.name = "hero"
 	g.place(c, Vector2i(0, 0))
 	g.place_object(Vector2i(3, 0), {"id": "chest", "lock": {"dc": 15, "key": "", "locked": true}})
-	c.inventory = {"gold": 12, "rations": 2}
+	c.inventory = {"gold": 12, "honeyed_ham": 2}
 	w["inspiration"] = 2
 	w["options"] = {"seed_lock": true}
 	c.apply_condition("prone", -1)

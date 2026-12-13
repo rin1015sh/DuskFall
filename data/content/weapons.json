@@ -396,25 +396,6 @@
       "icon": "fortress_halberd"
     },
     {
-      "id": "lance",
-      "name": {
-        "ko": "랜스",
-        "en": "Lance"
-      },
-      "category": "martial_melee",
-      "damage": "1d10",
-      "damage_type": "piercing",
-      "properties": [
-        "heavy",
-        "reach",
-        "two_handed"
-      ],
-      "weight_kg": 2.72,
-      "price_gp": 10,
-      "source": "SRD 5.2.1",
-      "icon": "airilje_spear"
-    },
-    {
       "id": "longsword",
       "name": {
         "ko": "장검",
@@ -594,47 +575,6 @@
       "icon": "mithril_mace"
     },
     {
-      "id": "whip",
-      "name": {
-        "ko": "채찍",
-        "en": "Whip"
-      },
-      "category": "martial_melee",
-      "damage": "1d4",
-      "damage_type": "slashing",
-      "properties": [
-        "finesse",
-        "reach"
-      ],
-      "weight_kg": 1.36,
-      "price_gp": 2,
-      "source": "SRD 5.2.1",
-      "icon": "leather_belt"
-    },
-    {
-      "id": "blowgun",
-      "name": {
-        "ko": "취관",
-        "en": "Blowgun"
-      },
-      "category": "martial_ranged",
-      "damage": "1",
-      "damage_type": "piercing",
-      "properties": [
-        "ammunition",
-        "loading"
-      ],
-      "range_tiles": [
-        5,
-        5
-      ],
-      "ammunition": "needle",
-      "weight_kg": 0.45,
-      "price_gp": 10,
-      "source": "SRD 5.2.1",
-      "icon": "redwood_staff"
-    },
-    {
       "id": "hand_crossbow",
       "name": {
         "ko": "손쇠뇌",
@@ -706,51 +646,6 @@
       "price_gp": 50,
       "source": "SRD 5.2.1",
       "icon": "ironwood_bow"
-    },
-    {
-      "id": "musket",
-      "name": {
-        "ko": "머스킷",
-        "en": "Musket"
-      },
-      "category": "martial_ranged",
-      "damage": "1d12",
-      "damage_type": "piercing",
-      "properties": [
-        "ammunition",
-        "loading",
-        "two_handed"
-      ],
-      "range_tiles": [
-        8,
-        8
-      ],
-      "ammunition": "bullet",
-      "weight_kg": 4.54,
-      "price_gp": 500,
-      "source": "SRD 5.2.1"
-    },
-    {
-      "id": "pistol",
-      "name": {
-        "ko": "권총",
-        "en": "Pistol"
-      },
-      "category": "martial_ranged",
-      "damage": "1d10",
-      "damage_type": "piercing",
-      "properties": [
-        "ammunition",
-        "loading"
-      ],
-      "range_tiles": [
-        6,
-        6
-      ],
-      "ammunition": "bullet",
-      "weight_kg": 1.36,
-      "price_gp": 250,
-      "source": "SRD 5.2.1"
     },
     {
       "id": "conjured_flame_blade",

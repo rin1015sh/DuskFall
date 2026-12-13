@@ -340,7 +340,7 @@
       "blocks_movement": true,
       "art": "crate.intact",
       "loot": {
-        "rations": 2
+        "honeyed_ham": 2
       }
     },
     {
@@ -361,7 +361,7 @@
         "locked": true
       },
       "loot": {
-        "rations": 3,
+        "honeyed_ham": 3,
         "potion_of_healing": 1,
         "gold": 50
       }
@@ -411,7 +411,7 @@
       "art": "chest.closed",
       "art_open": "chest.open",
       "loot": {
-        "rations": 2,
+        "honeyed_ham": 2,
         "potion_of_greater_healing": 1,
         "gold": 80
       }
