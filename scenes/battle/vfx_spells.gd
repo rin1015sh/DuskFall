@@ -1,7 +1,7 @@
 extends RefCounted
 ## 피해 없는 주문 효과(효과·동작 빈 곳 채우기 5단계, 2026-12-13) — vfx._spell_fx가 shield·buff·hex·charm 주문을 여기로 넘긴다.
 ## 고르는 순서: 효과 종류(순간 이동 → 사라짐·나타남 연기, 표면·구름 → 그 표면 색 바닥 고리, 빛 → 광휘 번쩍) > 학파(8개 — 색·번쩍 그림·시전자 발밑 빛).
-## 범위가 있는 주문은 대상 하나에 번쩍 대신 범위 바닥 고리(규칙 범위 반지름 + 0.5칸). 걸린 상태 고리(vfx_status)는 따로 뜬다.
+## 여러 대상 주문은 고른 대상마다(시전 신호 targets). 범위가 있는 주문은 대상 하나에 번쩍 대신 범위 바닥 고리(규칙 범위 반지름 + 0.5칸). 걸린 상태 고리(vfx_status)는 따로 뜬다.
 ## 주문 데이터 fx {school, family}로 학파 모양·바닥 색을 바꿀 수 있다(학파와 어울리지 않는 주문용).
 
 const VFX := preload("res://scenes/battle/vfx.gd")
@@ -100,4 +100,12 @@ static func play(fx: Node, ctx: Dictionary, sp: Dictionary, from: Vector3, foot:
 			if VFX.FLOOR_STYLE.has(lk["floor"]):
 				fx.area_burst(str(lk["floor"]), center, maxf(r, 1.0) + 0.5)
 		_:
-			fx._play(str(lk["fx"]), foot, {"tint": lk["tint"], "light": lk["light"], "power": 0.5, "max_life": 1.6})
+			# 여러 대상 주문(축복·쌍둥이 등): 고른 대상마다 — 하나씩 살짝 늦게(0.08초). 없으면 조준 대상 발
+			var spots: Array = []
+			for t: Variant in ctx.get("targets", []):
+				if t is Node and fx.scene.views.has(t):
+					spots.append(fx._foot(t))
+			if spots.is_empty():
+				spots = [foot]
+			for i in spots.size():
+				fx._play(str(lk["fx"]), spots[i], {"delay": 0.08 * i, "tint": lk["tint"], "light": lk["light"], "power": 0.5 if i == 0 else 0.25, "max_life": 1.6})

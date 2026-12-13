@@ -611,26 +611,38 @@ class CostDot extends Control:
 		draw_circle(size / 2, 2.6, color)
 
 
-## 주문 슬롯(BG3): 레벨마다 로마 숫자 + 슬롯 수만큼 파란 네모 — 남은 슬롯은 밝은 파랑, 쓴 슬롯은 어두운 빈 네모(파란 테).
+## 주문 슬롯(BG3, 2026-12-13 사용자): 레벨마다 로마 숫자 + 회색 네모 칸 하나, 그 안에 슬롯 수만큼 작은 파란 네모(두 줄).
+## 남은 슬롯은 밝은 파랑, 쓴 슬롯은 어두운 빈 네모. 고른 주문이 쓸 슬롯은 깜빡.
 class SpellSlotPips extends Control:
 	const ROMAN := ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
-	const BOX := 11.0
-	const GAP := 3.0
-	const NUM_W := 22.0
-	const GROUP_GAP := 12.0
+	const PIP := 7.0
+	const GAP := 2.0
+	const PAD := 4.0
+	const NUM_W := 28.0
+	const GROUP_GAP := 8.0
+	const BOX_H := PAD * 2.0 + PIP * 2.0 + GAP
 	const FULL := Color(0.33, 0.55, 0.92)
-	const EDGE := Color(0.55, 0.74, 1.0)
-	const USED := Color(0.08, 0.1, 0.16)
+	const EDGE := Color(0.62, 0.8, 1.0)
+	const USED := Color(0.1, 0.11, 0.14)
+	const BOX_BG := Color(0.2, 0.2, 0.22)
+	const BOX_EDGE := Color(0.46, 0.46, 0.5)
 	signal level_pressed(lv: int)
 	var groups: Array = []  # [레벨, 남음, 최대]
 	var blink_level := -1
+
+	## 슬롯 n개를 두 줄로(1개면 한 줄) — 열 수
+	static func cols(n: int) -> int:
+		return n if n <= 1 else ceili(n / 2.0)
+
+	static func box_w(n: int) -> float:
+		return PAD * 2.0 + cols(n) * PIP + maxf(cols(n) - 1, 0) * GAP
 
 	func _gui_input(e: InputEvent) -> void:
 		if not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 			return
 		var x := 0.0
 		for gr: Array in groups:
-			var w := NUM_W + int(gr[2]) * (BOX + GAP)
+			var w := NUM_W + box_w(int(gr[2]))
 			if e.position.x >= x and e.position.x < x + w + GROUP_GAP * 0.5:
 				level_pressed.emit(int(gr[0]))
 				accept_event()
@@ -653,8 +665,8 @@ class SpellSlotPips extends Control:
 		groups = g
 		var w := 0.0
 		for gr: Array in groups:
-			w += NUM_W + int(gr[2]) * (BOX + GAP) + GROUP_GAP
-		custom_minimum_size = Vector2(maxf(w - GROUP_GAP, 0.0), 22)
+			w += NUM_W + box_w(int(gr[2])) + GROUP_GAP
+		custom_minimum_size = Vector2(maxf(w - GROUP_GAP, 0.0), BOX_H + 2.0)
 		visible = not groups.is_empty()
 		queue_redraw()
 
@@ -662,21 +674,31 @@ class SpellSlotPips extends Control:
 		var x := 0.0
 		var cy := size.y / 2.0
 		for gr: Array in groups:
+			var n := int(gr[2])
 			draw_string(S.title_font(), Vector2(x, cy + 6), ROMAN[int(gr[0])], HORIZONTAL_ALIGNMENT_RIGHT, NUM_W - 4, 15, S.GOLD)
 			x += NUM_W
-			for i in int(gr[2]):
-				var r := Rect2(x, cy - BOX / 2.0, BOX, BOX)
+			var box := Rect2(x, cy - BOX_H / 2.0, box_w(n), BOX_H)
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = BOX_BG
+			sb.border_color = BOX_EDGE
+			sb.set_border_width_all(1)
+			sb.set_corner_radius_all(3)
+			draw_style_box(sb, box)
+			var nc := cols(n)
+			var rows := 1 if n <= 1 else 2
+			var top := cy - (rows * PIP + (rows - 1) * GAP) / 2.0
+			for i in n:
+				var r := Rect2(x + PAD + (i % nc) * (PIP + GAP), top + (i / nc) * (PIP + GAP), PIP, PIP)
 				if i < int(gr[1]):
 					var full := FULL
 					if int(gr[0]) == blink_level and i == int(gr[1]) - 1:  # 쓸 슬롯(맨 끝 남은 것)
 						full = FULL.lerp(Color(0.85, 0.93, 1.0), (0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 0.9)))
 					draw_rect(r, full)
-					draw_rect(Rect2(r.position, Vector2(BOX, 3)), EDGE)  # 윗면 밝게
+					draw_rect(Rect2(r.position, Vector2(PIP, 2)), EDGE)  # 윗면 밝게
 				else:
 					draw_rect(r, USED)
-				draw_rect(r, EDGE if i < int(gr[1]) else Color(FULL, 0.6), false, 1.0)
-				x += BOX + GAP
-			x += GROUP_GAP
+					draw_rect(r, Color(FULL, 0.45), false, 1.0)
+			x += box_w(n) + GROUP_GAP
 
 
 ## 턴 자원 표시: 행동 ●(초록) · 보너스 ▲(주황) · 반응 ◆(보라). 쓴 것은 어둡게.

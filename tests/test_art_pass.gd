@@ -87,7 +87,7 @@ func test_item_icon_square_closeup() -> void:
 		assert_true(t != null and t.get_width() == t.get_height(), "%s 아이콘 정사각형" % item)
 
 
-## 주문 슬롯 표시(BG3 — 파란 네모 + 로마 숫자): 레벨마다 최대 슬롯 수만큼 네모, 슬롯이 없으면 숨김.
+## 주문 슬롯 표시(BG3 — 로마 숫자 + 회색 칸 안에 파란 네모 두 줄): 레벨마다 최대 슬롯 수만큼 네모, 슬롯이 없으면 숨김.
 func test_spell_slot_pips() -> void:
 	var Hotbar := preload("res://scenes/ui/hotbar.gd")
 	var p: Control = Hotbar.SpellSlotPips.new()
@@ -95,7 +95,10 @@ func test_spell_slot_pips() -> void:
 	assert_true(p.visible)
 	assert_eq(p.groups.size(), 2)
 	var w := p.custom_minimum_size.x
-	assert_true(w >= 7 * (p.BOX + p.GAP), "네모 7개 폭 %f" % w)
+	assert_true(w >= 2 * p.NUM_W + p.box_w(4) + p.box_w(3), "로마 숫자 둘 + 회색 칸 둘 폭 %f" % w)
+	assert_eq(p.cols(4), 2, "4개는 2열 2줄")
+	assert_eq(p.cols(3), 2, "3개는 2열(위 2·아래 1)")
+	assert_eq(p.cols(1), 1)
 	assert_eq(p.ROMAN[3], "III")
 	p.set_slots([])
 	assert_false(p.visible, "슬롯 없으면 숨김")

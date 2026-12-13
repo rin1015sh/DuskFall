@@ -132,7 +132,7 @@ func test_hotbar_slot_pick() -> void:
 	for gr: Array in sp.groups:
 		if int(gr[0]) == 3:
 			break
-		x += sp.NUM_W + int(gr[2]) * (sp.BOX + sp.GAP) + sp.GROUP_GAP
+		x += sp.NUM_W + sp.box_w(int(gr[2])) + sp.GROUP_GAP
 	var ev := InputEventMouseButton.new()
 	ev.button_index = MOUSE_BUTTON_LEFT
 	ev.pressed = true

@@ -196,6 +196,11 @@ func test_bless_picked_three_targets() -> void:
 		w["grid"].place(f, Vector2i(1 + i, 0))
 		allies.append(f)
 	w["grid"].place(cl, Vector2i(0, 0))
+	var seen: Array = []
+	var grab := func(ctx: Dictionary) -> void: seen.append(ctx.get("targets", []))
+	EventBus.on_spell_cast.connect(grab)
 	_cast(w, cl, "bless", Vector2i(1, 0), {"targets": [allies[0], allies[2], allies[3]]})
+	EventBus.on_spell_cast.disconnect(grab)
+	assert_eq((seen[0] as Array).size(), 3, "시전 신호에 고른 대상 셋(화면이 대상마다 효과 — vfx_spells)")
 	assert_true(allies[0].extra_modifiers.size() > 0 and allies[2].extra_modifiers.size() > 0 and allies[3].extra_modifiers.size() > 0, "고른 셋")
 	assert_eq(allies[1].extra_modifiers.size(), 0, "고르지 않은 아군은 없다")

@@ -8,7 +8,7 @@
   render_priority 127 — 빛 판 124·125, 외곽선 126 뒤라 제 밝기). 판정 신호로 고른다: 무기 근접 = 피해 종류(베기 slash·찌르기 thrust·둔기 blunt, 몬스터 베기 claw), 원거리 = 화살 arrow
   날아가 맞으면 hit, 치명타 crit; 주문 = spell_look(공격 굴림 = 탄 bolt_ → 맞았을 때만 hit_, 구·정육면체·원기둥·자기 둘레 = area_(4칸↑은 2배), 원뿔·선 = 바닥 판 원뿔·선 모양, 그 밖 = hit_)
   × 피해 꼬리 FAMILY(역장·정신 = arcane), 피해 없는 주문: 회복 heal(on_heal)·heal_area, 그 밖(shield·buff·hex·charm)은 scenes/battle/vfx_spells.gd(2026-12-13) — 효과 종류(순간 이동 = 떠난 자리 연기 + 도착 자리 번쩍, 표면·구름 = 그 표면 색 바닥 고리 SURFACE_FLOOR, 범위 = 학파 색 바닥 고리, 빛 = 광휘)
-  > 학파 SCHOOL 8개(번쩍 그림·색·해로운 주문 그림·시전자 발밑 빛 st_glow_*·바닥 꼬리 — 데이터 fx {school, family}로 바꿈, 스키마 spell fx). 캡처 `--do=spell:<id>@x,y --do_by=wizard`(모르는 주문은 캡처가 가르쳐 줌·못 쓰면 까닭 출력). 여러 대상 주문(축복 등)은 조준 대상 하나에만 번쩍.
+  > 학파 SCHOOL 8개(번쩍 그림·색·해로운 주문 그림·시전자 발밑 빛 st_glow_*·바닥 꼬리 — 데이터 fx {school, family}로 바꿈, 스키마 spell fx). 캡처 `--do=spell:<id>@x,y --do_by=wizard`(모르는 주문은 캡처가 가르쳐 줌·못 쓰면 까닭 출력). 여러 대상 주문(축복·쌍둥이 등)은 시전 신호 targets의 대상마다 번쩍(0.08초씩 늦게).
   상태 이상 효과는 scenes/battle/vfx_status.gd(2026-12-13): FX 표(상태 → [효과, 머리 위 여부]) + 접두 규칙(disease_·toxin_·rage_·wm_·starry_·mantle_, 원소 접두는 원소 빛, *_ready는 준비 빛) + QUIET(글만) + TINT(몸 색 — 얼어붙음·석화·나무껍질 등, actor_view._state_col).
   모든 상태는 효과·몸 색·QUIET 중 하나(test_status_fx). 고리는 걸린 순간이 탄·병이 닿을 때(_delay_for). 머리 위·발밑 고리(머리 위는 그림 세로 범위 index span의 아래 줄을 그 생물 머리 꼭대기에), 화살은 방향 32개 1도트 선 그림이 포물선을 따라 기울며(vfx._arrow), 몬스터 쓰러짐 death, 불 표면 ground_fire(이 게임용 새 효과). 빗나감·피해 숫자는 탄이 닿을 때.
   떠오르는 글자(2026-12-12, scenes/battle/vfx_words.gd — 글자 고르기·취소선 그리기): 공격 판정은 몸 가운데(TEXT_MID_UP, 머리 위 글자와 따로 쌓음) — 빗나감 흰색·대실패(주사위 1) 빨강·치명타!(크게) 노랑, 머리 위 흰 글자 = 내성 굴림 성공/실패(on_save phase after — 능력치 이름 없이 BG3처럼, 자동 실패는 신호가 없어 안 뜸),
