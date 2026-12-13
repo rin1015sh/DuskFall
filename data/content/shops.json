@@ -1,6 +1,6 @@
 {
   "schema": "shop_v1",
-  "note_ko": "상점. 사는 값 = 아이템 price_gp × price_mult(기본 1), 파는 값 = price_gp × sell_rate. 보급품은 재고를 제한한다(9단계 악용 2). gold = 상인 금화(긴 휴식마다 다시 참, 없으면 무한).",
+  "note_ko": "상점. 값은 BG3 거래 공식(2026-12-13): 가격 배율 P = max(1, 2.5 − 설득 × 0.1 − 난이도(보통 0·어려움 −0.5) − 태도 × 0.005), 사는 값 = price_gp × P × price_mult(기본 1, 올림), 파는 값 = price_gp ÷ P(내림, 최소 1). 보급품은 재고를 제한한다(9단계 악용 2). gold = 상인 금화(긴 휴식마다 다시 참, 없으면 무한).",
   "shops": [
     {
       "id": "camp_quartermaster",
@@ -8,7 +8,6 @@
         "ko": "캠프 보급관",
         "en": "Camp Quartermaster"
       },
-      "sell_rate": 0.5,
       "source": "original",
       "stock": [
         {
@@ -21,8 +20,7 @@
         },
         {
           "item": "rations",
-          "count": 4,
-          "price_mult": 2
+          "count": 4
         },
         {
           "item": "supply_pack",

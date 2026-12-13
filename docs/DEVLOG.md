@@ -4,6 +4,14 @@
 > 지난 달 기록은 [archive/](archive/)로 옮긴다(달이 바뀌면 — 이 파일에는 최근 기록만, 2026-12-07 결정).
 > 규칙 결정은 [rules/changes/](rules/changes.md)(단계별), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-12-13
+
+### 거래 배율 BG3 공식(사용자 결정)
+- 무엇: Shop.price_mod — P = max(1, 2.5 − 설득 × 0.1 − 난이도(보통 0·어려움 −0.5) − 태도 × 0.005), 사기 × P(올림)·팔기 ÷ P(내림). 거래하는 캐릭터의 설득이 값에 든다(상점 창 머리 '가격 ×P').
+  shops.json sell_rate·식량 price_mult 없앰, 태도 world.shop_attitude(저장·맵 이동에 들고 감 — 올리는 장치는 아직).
+- 출처: bg3.wiki Trading and item pricing(난이도 값은 위키 본문이 엇갈려 예시 계산에 맞는 −0.5).
+- 확인: 테스트 954 통과(test_shop_price_bg3_formula), 데이터 검증 0. 주의: 시작 금화가 적어(전사 20gp) 물약(125gp)이 비싸다 — 플레이 뒤 조정.
+
 ## 2026-12-12
 
 ### spellcasting·character_builder 나누기, 주문 피해 미리보기, 레벨 업 뒷레벨 추가분 고르기

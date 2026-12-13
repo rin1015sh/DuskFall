@@ -22,7 +22,6 @@
           "id",
           "name",
           "stock",
-          "sell_rate",
           "source"
         ],
         "properties": {
@@ -53,9 +52,6 @@
                 }
               }
             }
-          },
-          "sell_rate": {
-            "type": "number"
           },
           "source": {
             "enum": [

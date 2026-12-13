@@ -58,6 +58,10 @@ func _fill() -> void:
 		ml.text = "   %s %d" % [UiText.t("shop_merchant_gold"), mg]  # 상인 금화(BG3)
 		ml.add_theme_color_override("font_color", S.GOLD)
 		head.add_child(ml)
+	var pl := Label.new()
+	pl.text = "   " + UiText.t("shop_price_mod") % Shop.price_mod(world, shop_id, trader)  # BG3 거래 배율 — 사기 ×, 팔기 ÷
+	pl.add_theme_color_override("font_color", S.GOLD)
+	head.add_child(pl)
 	v.add_child(head)
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 20)
@@ -65,7 +69,7 @@ func _fill() -> void:
 	var buy := VBoxContainer.new()
 	buy.custom_minimum_size = Vector2(300, 0)
 	buy.add_child(S.title(UiText.t("buy"), 15))
-	for row: Dictionary in Shop.stock(world, shop_id):
+	for row: Dictionary in Shop.stock(world, shop_id, trader):
 		var b := Button.new()
 		b.text = "%s ×%d — %dgp" % [UiText.name_of(Shop.entry(row["item"]).get("name", {})), int(row["count"]), int(row["price"])]
 		b.disabled = int(row["count"]) <= 0 or Interact.count(world, "gold", trader) < int(row["price"])
@@ -82,7 +86,7 @@ func _fill() -> void:
 		if Interact.count(world, item, trader) <= 0 or not Shop.sellable(item):
 			continue
 		var b := Button.new()
-		b.text = "%s ×%d — %dgp" % [UiText.name_of(Shop.entry(item).get("name", {})), Interact.count(world, item, trader), Shop.sell_price(shop_id, item)]
+		b.text = "%s ×%d — %dgp" % [UiText.name_of(Shop.entry(item).get("name", {})), Interact.count(world, item, trader), Shop.sell_price(shop_id, item, world, trader)]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(func() -> void:
 			notify_result.emit(Shop.sell(world, shop_id, item, trader))

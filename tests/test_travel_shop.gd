@@ -46,24 +46,46 @@ func test_travel_to_camp_and_back_keeps_state() -> void:
 
 func test_shop_buy_sell_stock_limit() -> void:
 	var buyer := make_creature({"team": "party"})
-	buyer.inventory = {"gold": 120}
+	buyer.inventory = {"gold": 200}
 	var w := {"party": [buyer]}
 	var rows: Array = Shop.stock(w, "camp_quartermaster")
 	assert_true(rows.size() >= 4)
-	assert_eq(Shop.buy_price("camp_quartermaster", "rations"), 1, "식량 0.5gp × 2 = 1(올림)")
+	assert_eq(Shop.buy_price("camp_quartermaster", "rations"), 2, "식량 0.5gp × 2.5 = 1.25 → 2(올림)")
 	assert_true(Shop.buy(w, "camp_quartermaster", "potion_of_healing")["ok"])
-	assert_eq(int(buyer.inventory["gold"]), 70, "사는 캐릭터의 금화")
+	assert_eq(int(buyer.inventory["gold"]), 75, "사는 캐릭터의 금화(50 × 2.5)")
 	assert_eq(int(buyer.inventory["potion_of_healing"]), 1)
 	var got: Array = []
 	var on_gain := func(_c: Object, item: String, n: int) -> void: got.append([item, n])
 	EventBus.on_item_gained.connect(on_gain)
 	assert_true(Shop.sell(w, "camp_quartermaster", "potion_of_healing")["ok"])
 	EventBus.on_item_gained.disconnect(on_gain)
-	assert_eq(int(buyer.inventory["gold"]), 95, "되팔기 절반")
-	assert_true(got.has(["gold", 25]), "판 금화 알림(감사 P3)")
+	assert_eq(int(buyer.inventory["gold"]), 95, "되팔기 50 ÷ 2.5 = 20")
+	assert_true(got.has(["gold", 20]), "판 금화 알림(감사 P3)")
 	for i in 4:
 		Shop.buy(w, "camp_quartermaster", "rations")
 	assert_false(Shop.buy(w, "camp_quartermaster", "rations")["ok"], "재고 제한")
+
+
+func test_shop_price_bg3_formula() -> void:
+	# 2026-12-13 거래 배율 BG3: P = max(1, 2.5 − 설득 × 0.1 − 난이도 − 태도 × 0.005), 사기 × P, 팔기 ÷ P
+	var c := make_creature({"team": "party", "abilities": {"str": 10, "dex": 10, "con": 10, "int": 10, "wis": 10, "cha": 18}})
+	c.name = "talker"
+	var w := {"party": [c], "options": {"difficulty": "normal"}}
+	c.skill_bonuses = {}
+	assert_near(Shop.price_mod(w, "camp_quartermaster"), 2.5, 0.001, "설득 0")
+	assert_near(Shop.price_mod(w, "camp_quartermaster", c), 2.1, 0.001, "매력 +4")
+	c.skill_bonuses = {"persuasion": 4}
+	assert_near(Shop.price_mod(w, "camp_quartermaster", c), 1.7, 0.001, "설득 +8")
+	assert_eq(Shop.buy_price("camp_quartermaster", "potion_of_healing", w, c), 85, "50 × 1.7")
+	assert_eq(Shop.sell_price("camp_quartermaster", "potion_of_healing", w, c), 29, "50 ÷ 1.7 = 29.4 → 29")
+	w["options"]["difficulty"] = "hard"
+	assert_near(Shop.price_mod(w, "camp_quartermaster", c), 2.2, 0.001, "어려움 +0.5")
+	w["shop_attitude"] = {"camp_quartermaster": {"talker": 100}}
+	assert_near(Shop.price_mod(w, "camp_quartermaster", c), 1.7, 0.001, "태도 100 = −0.5")
+	w["options"]["difficulty"] = "normal"
+	c.skill_bonuses = {"persuasion": 20}
+	assert_near(Shop.price_mod(w, "camp_quartermaster", c), 1.0, 0.001, "하한 1")
+	assert_eq(Shop.buy_price("camp_quartermaster", "potion_of_healing", w, c), Shop.sell_price("camp_quartermaster", "potion_of_healing", w, c), "P = 1이면 판 값에 되산다")
 
 
 func test_camp_keeper_dialogue_revive_and_shop() -> void:
@@ -116,7 +138,7 @@ func test_merchant_gold_limits_selling_and_refills_on_long_rest() -> void:
 	assert_true(refused, "상인 금화가 떨어지면 못 판다")
 	assert_true(got <= base, "상인 금화보다 많이 받지 못한다")
 	assert_eq(Shop.merchant_gold(w, "camp_quartermaster"), base - got)
-	c.inventory["gold"] = 100
+	c.inventory["gold"] = 200
 	var p: int = Shop.buy(w, "camp_quartermaster", "potion_of_healing", c)["price"]
 	assert_eq(Shop.merchant_gold(w, "camp_quartermaster"), base - got + p, "사면 상인 금화가 는다")
 	Shop.restock(w)
