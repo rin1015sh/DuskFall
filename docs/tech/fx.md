@@ -25,6 +25,10 @@
   색: tools/pixelfx_bake.json `ramps`(원소·강철·금·피·매혹·수면·연기 5단 색 계단). pixelfx 원본을 쓰는 효과는 굽고 나서 밝기 순서대로 그 색 계단에 끼우고(`ramp` — gradient map) 반투명 빛무리를 뺀다.
   연출 박자(vfx.gd): 컷아웃 근접은 휘두른 팔이 내려오는 순간(SWING_HIT 0.26초), 활은 놓는 순간(SHOT_RELEASE), 주문은 손을 든 순간(CAST_RELEASE)에 효과가 나가고 피해 숫자도 그때.
   몬스터(한 장 그림)는 대상 쪽으로 내딛고(actor_view.nudge) 바로. 판정은 즉시 끝나지만 대상 그림의 피격 동작·쓰러짐·죽음 색과 죽음 효과는 탄·효과가 닿을 때까지 미룬다(vfx._hold → actor_view.hold, 게임 시간으로 셈 — 2026-11-30). 맞으면 대상이 뒤로 밀렸다 돌아오고, 치명타는 짧은 멈칫(hitstop — Engine.time_scale)·화면 흔들림(shake — 카메라 보는 점), 큰 범위(3칸↑)도 흔들림.
+  몬스터 내성 행동(2026-12-13, scenes/battle/vfx_monster.gd — 규칙 combat_monster가 판정 전에 EventBus.on_monster_action {monster, action, target, origin, cells}):
+  모양은 데이터로(vfx_monster.look — 새 키 없음) area 원뿔·선 = 숨결(규칙 origin 칸에서 대상 쪽으로 주문과 같은 area_burst), 구 = 대상 칸 둘레 area_burst, area 없이 사거리 2칸 이하 = 휘두르기(claw + hit_), 최대 HP 깎기 = 흡수(hit_ + 대상 → 몬스터 탄), 3칸↑ = 탄(피해 없으면 회색 thunder — 거미줄 그림은 아직).
+  몸짓: 짐승 인형 breath(beast_rig — 들이켜 젖혔다 BREATH_RELEASE 0.38초에 목을 뻗어 내뿜음), 사람 인형 cast_point·구 cast·휘두르기 attack_slash·탄 attack_ranged, 한 장 그림은 내딛기. 피해 숫자·피격은 주문처럼 고리가 닿을 때(_pending_area).
+  캡처: `--map=test_arena --monster=<id> --do=monster:<행동>@x,y --do_by=goblin_a --do_from=x,y`(고블린 자리를 그 몬스터로 — 큰 몬스터는 자리를 옮겨), 연출 시트는 godot `--fixed-fps 30`으로(효과 시계 1/30초와 게임 시간을 맞춤 — 안 하면 피격·쓰러짐이 효과보다 먼저 찍힌다).
   캡처: `--fx=이름,이름 --fx_lead=<프레임>`(기준 생물 옆에 늘어놓기, `area:<꼬리>:<반지름>[:dx:dz]` = 범위 효과), 캡처 중엔 효과 시계를 1/30초씩(vfx.fixed_dt).
 
 - 오토로드: `RulesDB`(JSON 로드·스키마 검사), `Dice`(시드 난수·굴림 로그), `EventBus`(훅 시그널), `Sfx`(효과음 — 표현 계층 scenes/audio/sfx.gd, 표 data/rules/audio.json:

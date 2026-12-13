@@ -3,6 +3,7 @@ extends RefCounted
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
 const V := preload("res://scenes/battle/view3d.gd")
+const Combat := preload("res://scripts/rules/combat.gd")
 
 var s: BattleScene
 
@@ -23,7 +24,7 @@ func _apply_cam_arg() -> void:
 		s._apply_camera()
 
 
-## 연출 점검용 행동(2026-12-05): --do=<move|attack|spell:id>@x,y [--do_dice=n,n,...] [--do_by=생물 이름] — do_at 프레임에 실행하고
+## 연출 점검용 행동(2026-12-05): --do=<move|attack|spell:id|monster:행동 id>@x,y [--do_dice=n,n,...] [--do_by=생물 이름] — do_at 프레임에 실행하고
 ## 판정 기록(굴림 로그)을 출력한다. 연출(타격 효과·피해 숫자·피격 동작)이 판정과 맞는지 --shots로 시간 순서대로 찍어 본다.
 func _capture_do() -> void:
 	var spec: PackedStringArray = str(s.args["do"]).split("@")
@@ -37,7 +38,12 @@ func _capture_do() -> void:
 			vals.append(int(v))
 		Dice.force(vals)
 	var before: int = Dice.roll_log.size()
-	s.act_ui._execute(Vector2i(int(xy[0]), int(xy[1])))
+	var cell := Vector2i(int(xy[0]), int(xy[1]))
+	if spec[0].begins_with("monster:"):  # 몬스터 행동(숨결 등 — --monster로 놓은 몬스터, --do_by=goblin_a): monster:<행동 id>@대상 칸
+		var res: Dictionary = Combat.monster_action(s.world, s.selected, spec[0].trim_prefix("monster:"), s.world["grid"].creature_at(cell))
+		print("몬스터 행동: ", res.get("reason", "ok") if not res.get("ok", false) else "ok")
+	else:
+		s.act_ui._execute(cell)
 	for r: Dictionary in Dice.roll_log.slice(before):
 		print("판정: ", str(r.get("text", r)))
 

@@ -90,12 +90,14 @@ func _ready() -> void:
 	EventBus.on_condition_removed.connect(_on_cond_off)
 	EventBus.on_hp_zero.connect(_on_down)
 	EventBus.on_save.connect(_on_save)
+	EventBus.on_monster_action.connect(_on_monster)
 
 
 func _exit_tree() -> void:
 	for pair: Array in [[EventBus.on_after_attack_roll, _on_attack], [EventBus.on_damage_taken, _on_damage],
 			[EventBus.on_heal, _on_heal], [EventBus.on_spell_cast, _on_spell], [EventBus.on_condition_applied, _on_cond_on],
-			[EventBus.on_condition_removed, _on_cond_off], [EventBus.on_hp_zero, _on_down], [EventBus.on_save, _on_save]]:
+			[EventBus.on_condition_removed, _on_cond_off], [EventBus.on_hp_zero, _on_down], [EventBus.on_save, _on_save],
+			[EventBus.on_monster_action, _on_monster]]:
 		if pair[0].is_connected(pair[1]):
 			pair[0].disconnect(pair[1])
 
@@ -449,6 +451,11 @@ func _on_spell(ctx: Dictionary) -> void:
 		return
 	var fly := _bolt("bolt_" + ("acid" if fam == "poison" else fam), from, to, cd)
 	_pending_bolt = {"caster": caster, "fam": fam, "fly": cd + fly}
+
+
+## 몬스터 내성 행동(숨결 등) — scenes/battle/vfx_monster.gd
+func _on_monster(ctx: Dictionary) -> void:
+	preload("res://scenes/battle/vfx_monster.gd").on_action(self, ctx)
 
 
 ## 범위 주문의 바닥 고리 가운데·반지름(유닛)·꼬리 — 바닥 고리가 없는 주문은 빈 사전. _spell_fx와 같은 자리 계산.

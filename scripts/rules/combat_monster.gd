@@ -61,6 +61,7 @@ static func _monster_save_action(world: Dictionary, m: Node, a: Dictionary, targ
 		return Combat._fail("대상이 사거리 밖")
 	if a.has("area"):
 		return _monster_area_save(world, m, a, target)
+	EventBus.on_monster_action.emit({"monster": m, "action": a, "target": target})  # 화면: 판정 전에(피해 숫자를 효과 박자에 맞추게)
 	var s := Resolver.saving_throw(target, a["ability"], int(a["dc"]), {"source": m,
 		"against_conditions": a.get("fail", []).filter(func(e: Dictionary) -> bool: return e["type"] == "apply_condition").map(
 			func(e: Dictionary) -> String: return e["id"])})
@@ -91,6 +92,7 @@ static func _monster_area_save(world: Dictionary, m: Node, a: Dictionary, target
 		if not c in own_cells:
 			cells.append(c)
 	var targets: Array = Area.creatures_in(grid, cells).filter(func(o: Node) -> bool: return o != m and not o.dead)
+	EventBus.on_monster_action.emit({"monster": m, "action": a, "target": target, "origin": origin, "cells": cells})  # 화면: 판정 전에
 	var rolled := {}
 	var results := Resolver.save_effect(targets, {"ability": a["ability"], "dc": int(a["dc"])}, a.get("fail", []), a.get("success", []),
 		{"source": m, "attacker": m, "rolled": rolled})

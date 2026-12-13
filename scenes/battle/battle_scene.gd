@@ -188,7 +188,7 @@ func _ready() -> void:
 		leader = await _create_character()
 	elif args.has("create_demo"):
 		leader = load("res://scenes/ui/character_creation.gd").demo_spec()  # 캡처: 예시 캐릭터를 리더로
-	var b := SaveGame.rebuild(snap) if not snap.is_empty() else Roster.build(map_id, int(args.get("level", "1")), "goblin_warrior", leader)
+	var b := SaveGame.rebuild(snap) if not snap.is_empty() else Roster.build(map_id, int(args.get("level", "1")), str(args.get("monster", "goblin_warrior")), leader)  # --monster=<id>: test_arena 고블린 자리
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.near = 1.0

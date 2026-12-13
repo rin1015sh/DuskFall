@@ -51,6 +51,8 @@ signal on_attack_missed(ctx: Dictionary)
 signal on_spell_cast(ctx: Dictionary)
 ## 무기 액션을 썼다(화면 동작 — {creature, key, target}). 공격 굴림이 있는 것은 attack["weapon_action"]도 붙는다
 signal on_weapon_action(ctx: Dictionary)
+## 몬스터 내성 행동(숨결·지옥불·생명 흡수·거미줄 등 — 공격 굴림 없음)을 쓴다(화면 — 판정 전, {monster, action(데이터), target, origin(범위 시작 칸), cells(범위 칸)})
+signal on_monster_action(ctx: Dictionary)
 ## 상태가 붙음
 signal on_condition_applied(creature: Object, condition_id: String)
 ## 상태가 풀림

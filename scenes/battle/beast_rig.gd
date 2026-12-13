@@ -12,7 +12,7 @@ const BEAST_CANVAS := Vector2(128, 104)
 const ANIM_META := {
 	"idle": {"length": 1.6, "loop": true}, "walk": {"length": 0.6, "loop": true},
 	"attack": {"length": 0.62, "loop": false}, "attack_ranged": {"length": 0.85, "loop": false},
-	"cast": {"length": 0.7, "loop": false}, "hit": {"length": 0.35, "loop": false}, "dodge": {"length": 0.42, "loop": false},
+	"cast": {"length": 0.7, "loop": false}, "breath": {"length": 1.1, "loop": false}, "hit": {"length": 0.35, "loop": false}, "dodge": {"length": 0.42, "loop": false},
 	"jump": {"length": 0.6, "loop": false}, "down": {"length": 0.45, "loop": false, "hold": true}, "rise": {"length": 0.5, "loop": false},
 }
 const DEFAULTS := {
@@ -446,6 +446,15 @@ func pose(name: String, t: float) -> void:
 			rx = 10.0 * k1 - 4.0 * k2
 			head_x = -35.0 * k1 + 20.0 * k2
 			_flap(u * TAU * 2.0, 30.0 * k1)
+		"breath":  # 숨결(2026-12-13): 숨을 들이켜 가슴·목을 뒤로 젖혔다가(~0.38초 = vfx_monster.BREATH_RELEASE) 목을 앞으로 뻗어 내뿜으며 버팀
+			var k1 := _bump(u, 0.0, 0.3, 0.36)
+			var k2 := _bump(u, 0.3, 0.38, 0.85)
+			off.z = -1.5 * k1 + 1.5 * k2
+			off.y = 1.0 * k1
+			rx = -12.0 * k1 + 5.0 * k2
+			head_x = -30.0 * k1 + 18.0 * k2
+			_rot("neck", -18.0 * k1 + 22.0 * k2)
+			_flap(u * TAU * 2.0, 30.0 * k1 + 10.0 * k2)
 		"cast":
 			var k := _bump(u, 0.0, 0.4, 1.0)
 			rx = -20.0 * k
