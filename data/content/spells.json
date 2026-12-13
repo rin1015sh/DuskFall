@@ -447,7 +447,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "다음 선택의 길흉을 미리 보여 주는 대화 힌트 [자체]",
       "review": false,
       "source": "SRD 5.2.1",
@@ -1387,7 +1387,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "언어 삭제에 따라 고대 문자·이국 문서 해독 대화 분기 해금",
       "review": false,
       "source": "SRD 5.2.1",
@@ -1439,7 +1439,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "영구 광원 아이템",
       "review": false,
       "source": "SRD 5.2.1",
@@ -1536,7 +1536,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "보급품 40 생성, 긴 휴식 1회분(7단계)",
       "review": false,
       "source": "SRD 5.2.1",
@@ -1926,7 +1926,7 @@
       },
       "effects": {},
       "script": "reveal",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "감지: 6칸 안 해당 생물 윤곽선",
       "review": false,
       "source": "SRD 5.2.1",
@@ -1978,7 +1978,7 @@
       },
       "effects": {},
       "script": "reveal",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "감지: 6칸 안 마법 물체·마법 함정 윤곽선",
       "review": false,
       "source": "SRD 5.2.1",
@@ -2024,7 +2024,7 @@
       },
       "effects": {},
       "script": "reveal",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "감지: 6칸 안 독·병 대상 윤곽선",
       "review": false,
       "source": "SRD 5.2.1",
@@ -2178,7 +2178,7 @@
           "script": true
         }
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "icon": {
@@ -2235,7 +2235,7 @@
           "dice_add": "1d6"
         }
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "피해 유형 선택 → 표면 반응 연동",
       "review": false,
       "source": "SRD 5.2.1",
@@ -2283,7 +2283,7 @@
       },
       "effects": {},
       "script": "cosmetic",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "연출 전용, 규칙 효과 없음",
       "review": false,
       "source": "SRD 5.2.1",
@@ -2330,7 +2330,7 @@
       },
       "effects": {},
       "script": "elementalism",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "횃불·촛불 켜기·끄기, 1칸 젖음, 1칸 먼지(가벼운 가림) 등 환경 조작용 [자체]",
       "review": false,
       "source": "SRD 5.2.1",
@@ -2821,7 +2821,7 @@
       },
       "effects": {},
       "script": "reveal",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "사거리 안 함정 위치 표시(해제 DC는 그대로)",
       "review": false,
       "source": "SRD 5.2.1",
@@ -4439,7 +4439,7 @@
         }
       },
       "script": "levitate",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "공중 부양: 높이 단계 이동",
       "review": false,
       "source": "SRD 5.2.1",
@@ -4620,7 +4620,7 @@
       },
       "effects": {},
       "script": "reveal",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "퀘스트 물건 방향 표시",
       "review": false,
       "source": "SRD 5.2.1",
@@ -5044,7 +5044,7 @@
           "script": true
         }
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "미끼·시야 차단 환영",
       "review": false,
       "source": "SRD 5.2.1",
@@ -5202,7 +5202,7 @@
       },
       "effects": {},
       "script": "repair",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "부서진 장치·다리 같은 퍼즐 오브젝트 수리",
       "review": false,
       "source": "SRD 5.2.1",
@@ -5314,7 +5314,7 @@
           "dice_add": "1d8"
         }
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "대상 위치 추적(투명·은신 무효)",
       "review": false,
       "source": "SRD 5.2.1",
@@ -5784,7 +5784,7 @@
       },
       "effects": {},
       "script": "light_toggle",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "연출 전용 + 촛불·횃불 켜기·끄기",
       "review": false,
       "source": "SRD 5.2.1",
@@ -6950,7 +6950,7 @@
       },
       "effects": {},
       "script": "lure",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "미끼(원뿔 끌기) 또는 벽 환영으로 시야 차단",
       "review": false,
       "source": "SRD 5.2.1",
@@ -7179,7 +7179,7 @@
       },
       "effects": {},
       "script": "revive_at_range",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "3칸 밖에서 쓰는 돕기: 쓰러진 아군을 HP 1로 일으킴(7단계)",
       "review": false,
       "source": "SRD 5.2.1",
@@ -7332,7 +7332,7 @@
           "extra_targets": 1
         }
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "오르기 지점이 아닌 벽도 오르기",
       "review": false,
       "source": "SRD 5.2.1",
@@ -7587,7 +7587,7 @@
         "success": []
       },
       "script": "suggestion",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "1차는 대화 분기 전용",
       "review": false,
       "source": "SRD 5.2.1",
@@ -7768,7 +7768,7 @@
       },
       "effects": {},
       "script": "camp_anywhere",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "캠프 불가 구역에서도 긴 휴식 가능(7단계)",
       "review": false,
       "source": "SRD 5.2.1",
@@ -7820,7 +7820,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "언어 삭제에 따라 이종족 대화 분기 해금",
       "review": false,
       "source": "SRD 5.2.1",
@@ -8060,7 +8060,7 @@
       },
       "effects": {},
       "script": "water_breathing",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "깊은 물 지형 페널티 제거",
       "review": false,
       "source": "SRD 5.2.1",
@@ -8106,7 +8106,7 @@
       },
       "effects": {},
       "script": "water_walk",
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "물·깊은 물 위를 걸음",
       "review": false,
       "source": "SRD 5.2.1",
@@ -8234,7 +8234,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "notes_ko": "대화 분기(거짓말 불가)",
       "review": false,
       "source": "SRD 5.2.1",
@@ -8692,7 +8692,7 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "id": "shining_smite",
@@ -8986,7 +8986,7 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "id": "starry_wisp",
@@ -9217,7 +9217,7 @@
         "material_cost_gp": 0,
         "consumed": false
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "id": "find_steed",
@@ -9297,7 +9297,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
@@ -9567,7 +9567,7 @@
         ],
         "success": []
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
@@ -10133,7 +10133,7 @@
           }
         ]
       },
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
@@ -10953,7 +10953,7 @@
         "consumed": true
       },
       "effects": {},
-      "game_status": "included",
+      "game_status": "excluded_not_bg3",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {

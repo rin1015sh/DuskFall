@@ -1463,7 +1463,7 @@
     ],
     "cantrips": [
       "eldritch_blast",
-      "prestidigitation",
+      "chill_touch",
       "minor_illusion"
     ],
     "spells": [
@@ -1510,7 +1510,9 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple"],
+    "weapon_training": [
+      "simple"
+    ],
     "armor_training": [
       "light"
     ]

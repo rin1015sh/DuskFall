@@ -10,7 +10,7 @@
 | spell | 309 |
 | weapon | 35 |
 | armor | 13 |
-| item | 958 |
+| item | 953 |
 | feat | 56 |
 | species | 39 |
 | background | 12 |
@@ -461,15 +461,15 @@
 
 ## 주문
 
-- 상태: included 223, excluded_v1 80, candidate_exclusion 6
-- 포함 주문 레벨별: 2레벨 54, 0레벨 32, 3레벨 39, 1레벨 57, 4레벨 18, 6레벨 11, 5레벨 12
+- 상태: included 189, excluded_v1 80, candidate_exclusion 6, excluded_not_bg3 34
+- 포함 주문 레벨별: 2레벨 42, 0레벨 26, 3레벨 32, 1레벨 52, 4레벨 15, 6레벨 11, 5레벨 11
 - 스크립트 주문 109개, 그중 포함인데 미구현: 없음
 - 아이콘(icon) 없는 포함 주문(학파 색 별로 표시): 없음
 - 클래스 주문 목록: wizard 191, sorcerer 128, cleric 94, ranger 44, paladin 42, bard 109, druid 102, warlock 70
 
 ## 아이템
 
-- 분류: gear 44, magic 462, food 182, potion 30, corpse 69, currency 1, scroll 168, tool 2
+- 분류: gear 44, magic 462, food 182, potion 30, corpse 69, currency 1, scroll 163, tool 2
 - 동작하는 분류: potion(마시기·먹이기·던지기), scroll(두루마리 읽기), food(캠프 보급품), tool(자물쇠·함정). **magic(장착 효과)은 아직 동작 없음** — 장비 칸 설계가 먼저 필요
 
 ## 능력 태그 사용

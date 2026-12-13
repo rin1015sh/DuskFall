@@ -654,13 +654,9 @@
           },
           "choice_kind": "spell_pick",
           "choices": [
-            "druidcraft",
             "guidance",
-            "mending",
             "poison_spray",
             "resistance",
-            "spare_the_dying",
-            "starry_wisp",
             "produce_flame"
           ],
           "notes_ko": "BG3: 드루이드 소마법 하나, 중갑 숙련.",
@@ -1266,7 +1262,7 @@
     "cantrips": [
       "sacred_flame",
       "guidance",
-      "spare_the_dying",
+      "resistance",
       "light"
     ],
     "spells": [
@@ -1278,7 +1274,7 @@
       "hold_person",
       "spirit_guardians",
       "mass_healing_word",
-      "dispel_magic",
+      "remove_curse",
       "death_ward",
       "banishment",
       "flame_strike",

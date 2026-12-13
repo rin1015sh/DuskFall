@@ -114,21 +114,21 @@ func test_wizard_spellbook_scroll_learning_and_reactions() -> void:
 
 func test_ritual_casting_and_ritual_adept() -> void:
 	var w := make_world(["......"])
-	var wz := _pc("wizard", 1, {"spells": ["shield", "sleep"], "spellbook": ["detect_magic"]})
+	var wz := _pc("wizard", 1, {"spells": ["shield", "sleep"], "spellbook": ["longstrider"]})
 	w["grid"].place(wz, Vector2i(0, 0))
-	assert_false(wz.spells.has("detect_magic"), "준비하지 않았다")
+	assert_false(wz.spells.has("longstrider"), "준비하지 않았다")
 	var was: bool = EventBus.realtime
 	EventBus.realtime = true
 	wz.reset_turn()
-	assert_true("spell:detect_magic" in Actions.list_for(w, wz, true)["spells"], "의식 숙련: 주문서의 의식 주문이 탐험 단축 막대에")
+	assert_true("spell:longstrider" in Actions.list_for(w, wz, true)["spells"], "의식 숙련: 주문서의 의식 주문이 탐험 단축 막대에")
 	var slots: int = wz.resource("spell_slot_1")
-	var r: Dictionary = Spellcasting.cast(w, wz, "detect_magic", Vector2i(0, 0))
+	var r: Dictionary = Spellcasting.cast(w, wz, "longstrider", Vector2i(0, 0))
 	assert_true(r.get("ok", false), str(r))
 	assert_eq(wz.resource("spell_slot_1"), slots, "탐험 중 의식은 슬롯 없이")
 	EventBus.realtime = false
 	wz.break_concentration("시험")
 	wz.reset_turn()
-	assert_eq(Spellcasting.can_cast(w, wz, "detect_magic", Vector2i(0, 0)), "모르는 주문", "전투 중에는 준비한 주문만")
+	assert_eq(Spellcasting.can_cast(w, wz, "longstrider", Vector2i(0, 0)), "모르는 주문", "전투 중에는 준비한 주문만")
 	EventBus.realtime = was
 
 

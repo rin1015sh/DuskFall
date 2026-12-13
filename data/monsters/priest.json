@@ -105,7 +105,6 @@
         "per_day": 3,
         "spells": [
           "bless",
-          "dispel_magic",
           "healing_word",
           "lesser_restoration"
         ],

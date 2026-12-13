@@ -307,13 +307,9 @@
           "level": 2,
           "choice_kind": "spell_pick",
           "choices": [
-            "druidcraft",
             "guidance",
-            "mending",
             "poison_spray",
             "resistance",
-            "spare_the_dying",
-            "starry_wisp",
             "produce_flame"
           ],
           "notes_ko": "BG3: 드루이드 소마법 하나 더.",
@@ -900,7 +896,7 @@
     "circle_land_spells": "desert",
     "cantrips": [
       "produce_flame",
-      "starry_wisp",
+      "poison_spray",
       "guidance"
     ],
     "spells": [
@@ -913,7 +909,7 @@
       "spike_growth",
       "lesser_restoration",
       "revivify",
-      "dispel_magic",
+      "call_lightning",
       "entangle",
       "ice_storm",
       "conjure_woodland_beings",

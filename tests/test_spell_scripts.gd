@@ -48,20 +48,6 @@ func test_fly_altitude_high_ground_and_fall() -> void:
 	assert_eq(wz.hp, hp, "끝나면 떨어진다 — BG3: 2단계(3m)는 피해 없음")
 
 
-func test_levitate_and_spider_climb() -> void:
-	var w := make_world(["03..."])
-	var wz := _caster("wizard", ["levitate", "spider_climb"])
-	var e := _foe()
-	w["grid"].place(wz, Vector2i(0, 0))
-	w["grid"].place(e, Vector2i(3, 0))
-	Dice.force([1])
-	_cast(w, wz, "levitate", Vector2i(3, 0))
-	assert_eq(e.altitude, 4)
-	assert_eq(e.speed(), 0, "떠 있으면 못 걷는다")
-	_cast(w, wz, "spider_climb", Vector2i(0, 0))
-	assert_true(w["grid"].can_step_sized(Vector2i(0, 0), Vector2i(1, 0), 1, wz), "벽 오르기")
-
-
 func test_blink_vanishes_and_returns() -> void:
 	var w := make_world(["...."])
 	var wz := _caster("wizard", ["blink"])
@@ -81,7 +67,7 @@ func test_charm_suggestion_calm_end_on_damage() -> void:
 	var w := make_world(["......"])
 	for c in w["grid"].all_cells():
 		w["grid"].add_zone(c, "z")
-	var wz := _caster("wizard", ["charm_person", "suggestion"])
+	var wz := _caster("wizard", ["charm_person"])
 	var a := _foe()
 	var b := _foe()
 	w["grid"].place(wz, Vector2i(0, 0))
@@ -93,24 +79,17 @@ func test_charm_suggestion_calm_end_on_damage() -> void:
 	assert_true(w["dialogue_tags"].has("charmed"))
 	preload("res://scripts/rules/resolver.gd").apply_damage(a, [{"amount": 1, "damage_type": "fire"}])
 	assert_false(a.has_condition("charmed"), "피해를 받으면 끝난다")
-	w["turns"].start_combat("z")
-	Dice.force([1])
-	_cast(w, wz, "suggestion", Vector2i(4, 0))
-	assert_eq(b.team, "neutral", "싸움을 멈추고 떠난다")
-	assert_false(b in w["turns"].order)
 
 
 func test_illusion_lures_and_blocks_sight() -> void:
 	var w := make_world([".........", ".........", "........."])
-	var wz := _caster("wizard", ["minor_illusion", "silent_image"])
+	var wz := _caster("wizard", ["minor_illusion"])
 	var e := _foe()
 	e.facing = Vector2i(-1, 0)
 	w["grid"].place(wz, Vector2i(0, 1))
 	w["grid"].place(e, Vector2i(6, 1))
 	_cast(w, wz, "minor_illusion", Vector2i(5, 2))
 	assert_eq(e.facing, Vector2i(-1, 1), "미끼 쪽을 돌아본다")
-	_cast(w, wz, "silent_image", Vector2i(3, 1))
-	assert_false(w["grid"].has_line_of_sight(Vector2i(0, 1), Vector2i(6, 1)), "환영 벽이 시야를 가린다")
 
 
 func test_summons() -> void:
@@ -149,7 +128,7 @@ func test_summons() -> void:
 
 func test_glyph_knock_arcane_lock_find_traps() -> void:
 	var w := make_world(["......", "......"])
-	var cl := _caster("cleric", ["glyph_of_warding", "find_traps"])
+	var cl := _caster("cleric", ["glyph_of_warding"])
 	var wz := _caster("wizard", ["knock", "arcane_lock"])
 	w["grid"].place(cl, Vector2i(0, 0))
 	w["grid"].place(wz, Vector2i(0, 1))
@@ -166,9 +145,6 @@ func test_glyph_knock_arcane_lock_find_traps() -> void:
 	assert_true(w["grid"].object_at(Vector2i(1, 1))["lock"]["arcane"])
 	_cast(w, wz, "knock", Vector2i(1, 1))
 	assert_false(w["grid"].object_at(Vector2i(1, 1))["lock"]["locked"])
-	w["traps"].append({"id": "pit", "cell": [5, 1], "state": "armed", "dc_find": 30, "dc_disarm": 30, "effects": []})
-	_cast(w, cl, "find_traps", Vector2i(0, 0))
-	assert_true(w["traps"][-1]["found"])
 
 
 func test_warding_bond_protection_size_silence() -> void:
@@ -195,14 +171,10 @@ func test_warding_bond_protection_size_silence() -> void:
 
 func test_tiny_hut_prayer_gust_disguise() -> void:
 	var w := make_world(["........", "........"])
-	var wz := _caster("wizard", ["tiny_hut", "gust_of_wind", "disguise_self"])
+	var wz := _caster("wizard", ["gust_of_wind", "disguise_self"])
 	var cl := _caster("cleric", ["prayer_of_healing"])
 	w["grid"].place(wz, Vector2i(0, 0))
 	w["grid"].place(cl, Vector2i(0, 1))
-	w["grid"].set_flag(Vector2i(0, 0), "no_camp")
-	w["grid"].set_flag(Vector2i(0, 1), "no_camp")
-	_cast(w, wz, "tiny_hut", Vector2i(0, 0))
-	assert_true(Rest.long_rest(w, [wz, cl], {"caller": wz})["ok"], "Tiny Hut이면 캠프 불가 구역에서도")
 	wz.hp = 5
 	Dice.force([3, 4])
 	_cast(w, cl, "prayer_of_healing", Vector2i(0, 0))

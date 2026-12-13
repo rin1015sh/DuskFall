@@ -6286,24 +6286,6 @@
       "icon": "knight_oath_scroll"
     },
     {
-      "id": "spell_scroll_dispel_magic",
-      "name": {
-        "ko": "주문 두루마리: 마법 해제",
-        "en": "Spell Scroll: Dispel Magic"
-      },
-      "category": "scroll",
-      "rarity": "uncommon",
-      "weight_kg": 0.0,
-      "price_gp": 140,
-      "material": "cloth",
-      "spell": "dispel_magic",
-      "save_dc": 15,
-      "attack_bonus": 7,
-      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
-      "source": "SRD 5.2.1",
-      "icon": "knight_oath_scroll"
-    },
-    {
       "id": "spell_scroll_enhance_ability",
       "name": {
         "ko": "주문 두루마리: 능력 강화",
@@ -6898,24 +6880,6 @@
       "icon": "knight_oath_scroll"
     },
     {
-      "id": "spell_scroll_mind_spike",
-      "name": {
-        "ko": "주문 두루마리: 정신 가시",
-        "en": "Spell Scroll: Mind Spike"
-      },
-      "category": "scroll",
-      "rarity": "uncommon",
-      "weight_kg": 0.0,
-      "price_gp": 80,
-      "material": "cloth",
-      "spell": "mind_spike",
-      "save_dc": 13,
-      "attack_bonus": 5,
-      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
-      "source": "SRD 5.2.1",
-      "icon": "knight_oath_scroll"
-    },
-    {
       "id": "spell_scroll_mirror_image",
       "name": {
         "ko": "주문 두루마리: 거울 분신",
@@ -7330,24 +7294,6 @@
       "icon": "knight_oath_scroll"
     },
     {
-      "id": "spell_scroll_spider_climb",
-      "name": {
-        "ko": "주문 두루마리: 거미 등반",
-        "en": "Spell Scroll: Spider Climb"
-      },
-      "category": "scroll",
-      "rarity": "uncommon",
-      "weight_kg": 0.0,
-      "price_gp": 80,
-      "material": "cloth",
-      "spell": "spider_climb",
-      "save_dc": 13,
-      "attack_bonus": 5,
-      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
-      "source": "SRD 5.2.1",
-      "icon": "knight_oath_scroll"
-    },
-    {
       "id": "spell_scroll_spirit_guardians",
       "name": {
         "ko": "주문 두루마리: 영체 수호자",
@@ -7397,24 +7343,6 @@
       "spell": "stinking_cloud",
       "save_dc": 15,
       "attack_bonus": 7,
-      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
-      "source": "SRD 5.2.1",
-      "icon": "knight_oath_scroll"
-    },
-    {
-      "id": "spell_scroll_suggestion",
-      "name": {
-        "ko": "주문 두루마리: 암시",
-        "en": "Spell Scroll: Suggestion"
-      },
-      "category": "scroll",
-      "rarity": "uncommon",
-      "weight_kg": 0.0,
-      "price_gp": 80,
-      "material": "cloth",
-      "spell": "suggestion",
-      "save_dc": 13,
-      "attack_bonus": 5,
       "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
       "source": "SRD 5.2.1",
       "icon": "knight_oath_scroll"
@@ -7755,24 +7683,6 @@
       "price_gp": 200,
       "material": "cloth",
       "spell": "blight",
-      "save_dc": 15,
-      "attack_bonus": 7,
-      "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",
-      "source": "SRD 5.2.1",
-      "icon": "knight_oath_scroll"
-    },
-    {
-      "id": "spell_scroll_charm_monster",
-      "name": {
-        "ko": "주문 두루마리: 괴물 매혹",
-        "en": "Spell Scroll: Charm Monster"
-      },
-      "category": "scroll",
-      "rarity": "rare",
-      "weight_kg": 0.0,
-      "price_gp": 200,
-      "material": "cloth",
-      "spell": "charm_monster",
       "save_dc": 15,
       "attack_bonus": 7,
       "notes_ko": "SRD 두루마리 표(DC·명중) — 읽을 때는 BG3대로 읽는 사람의 DC. 값은 추정(레벨별).",

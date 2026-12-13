@@ -915,7 +915,7 @@
       "divine_favor",
       "heroism",
       "searing_smite",
-      "shining_smite",
+      "thunderclap_strike",
       "lesser_restoration",
       "magic_weapon",
       "death_ward",
@@ -940,7 +940,10 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple", "martial"],
+    "weapon_training": [
+      "simple",
+      "martial"
+    ],
     "armor_training": [
       "light",
       "medium",

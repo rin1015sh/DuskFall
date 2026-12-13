@@ -729,8 +729,7 @@
           "eldritch_blast",
           "fire_bolt",
           "ray_of_frost",
-          "shocking_grasp",
-          "starry_wisp"
+          "shocking_grasp"
         ]
       },
       "grants": {
