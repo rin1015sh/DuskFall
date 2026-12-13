@@ -265,7 +265,7 @@ func steps() -> Array:
 		out.append("features")
 	if _plan.get("asi", false):
 		out.append("feat")
-	if int(_plan.get("cantrips_n", 0)) > 0 or int(_plan.get("spells_n", 0)) > 0:
+	if int(_plan.get("cantrips_n", 0)) > 0 or int(_plan.get("spells_n", 0)) > 0 or int(_plan.get("swap_n", 0)) > 0:
 		out.append("spells")
 	out.append("summary")
 	return out
@@ -328,7 +328,8 @@ func _step_done(s: String) -> bool:
 				if ch["many"] and (v as Array).size() < int(ch["n"]):
 					return false
 		"spells":
-			return (picks["learn_cantrips"] as Array).size() == int(_plan["cantrips_n"]) and (picks["learn_spells"] as Array).size() == int(_plan["spells_n"])
+			return (picks["learn_cantrips"] as Array).size() == int(_plan["cantrips_n"]) and (picks["learn_spells"] as Array).size() == int(_plan["spells_n"]) \
+				and (str(picks.get("swap_out", "")) == "") == (str(picks.get("swap_in", "")) == "")  # 바꾸기는 둘 다 고르거나 둘 다 안 고름
 		"feat":
 			return FeatPage.done(picks, c)
 	return true
@@ -762,6 +763,8 @@ func _page_spells() -> void:
 		_text(T("주문서에 새 주문을 적는다. 준비는 전투 밖 언제든 주문서(K)에서.", "Copy new spells into your spellbook. Prepare them any time out of combat (K)."), 12, S.TEXT_DIM)
 	elif t == "known":
 		_text(T("새로 배울 주문을 고른다.", "Pick the new spells you learn."), 12, S.TEXT_DIM)
+	if int(_plan.get("swap_n", 0)) > 0:
+		_swap_section()  # 아는 주문 바꾸기를 먼저(BG3 — 목록이 길어 아래에 두면 안 보인다)
 	for part: Array in [["learn_cantrips", "cantrips_n", "cantrip_pool", T("소마법", "Cantrips")], ["learn_spells", "spells_n", "spell_pool", T("주문", "Spells")]]:
 		var key: String = part[0]
 		var n := int(_plan[part[1]])
@@ -770,12 +773,41 @@ func _page_spells() -> void:
 		_sub("%s  %d/%d" % [part[3], (picks[key] as Array).size(), n])
 		var g := _grid(5)
 		for sid: String in _plan[part[2]]:
+			if sid == str(picks.get("swap_in", "")):
+				continue
 			var e := RulesDB.get_entry("spell", sid)
 			var nm := UiText.name_of(e.get("name", {"ko": sid, "en": sid}))
 			var lv := int(e.get("level", 0))
 			g.add_child(_card(_glyph("spell:" + sid), nm, sid in picks[key], func() -> void:
 				picks[key] = toggle_many(picks[key], sid, n)
 				_refresh(), 66.0, "%s — %s" % [nm, T("소마법", "Cantrip") if lv == 0 else T("%d레벨", "Level %d") % lv]))
+
+
+
+## 아는 주문 하나 바꾸기(BG3 레벨 업 — 고르지 않아도 된다): 뺄 주문 → 넣을 주문
+func _swap_section() -> void:
+	_sub(T("주문 바꾸기 (선택)", "Replace a Spell (optional)"))
+	_text(T("아는 주문 하나를 빼고 다른 주문을 배운다.", "Forget one known spell and learn another instead."), 12, S.TEXT_DIM)
+	var g := _grid(5)
+	for sid: String in _plan["swap_out_pool"]:
+		var nm := UiText.name_of(RulesDB.get_entry("spell", sid).get("name", {"ko": sid, "en": sid}))
+		g.add_child(_card(_glyph("spell:" + sid), nm, sid == str(picks.get("swap_out", "")), func() -> void:
+			picks["swap_out"] = "" if picks.get("swap_out", "") == sid else sid
+			if picks["swap_out"] == "":
+				picks["swap_in"] = ""
+			_refresh(), 66.0, T("뺄 주문: ", "Forget: ") + nm))
+	if str(picks.get("swap_out", "")) == "":
+		return
+	_sub(T("대신 배울 주문", "Learn Instead"))
+	var g2 := _grid(5)
+	for sid: String in _plan["spell_pool"]:
+		if sid in picks["learn_spells"]:
+			continue
+		var e := RulesDB.get_entry("spell", sid)
+		var nm := UiText.name_of(e.get("name", {"ko": sid, "en": sid}))
+		g2.add_child(_card(_glyph("spell:" + sid), nm, sid == str(picks.get("swap_in", "")), func() -> void:
+			picks["swap_in"] = "" if picks.get("swap_in", "") == sid else sid
+			_refresh(), 66.0, "%s — %s" % [nm, T("%d레벨", "Level %d") % int(e.get("level", 0))]))
 
 
 func _page_summary() -> void:

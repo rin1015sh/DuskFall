@@ -194,3 +194,34 @@ func test_count_by_level_asks_added_picks() -> void:
 	for ch: Dictionary in Plan.choices(c, "fighter", "battle_master"):
 		none = none and ch["id"] != "manoeuvres"
 	assert_true(none, "8레벨엔 기법 추가 없음")
+
+
+## BG3: 아는 주문형은 레벨 업 창 안에서 아는 주문 하나를 바꾼다(2026-12-13 — 전엔 레벨 업 뒤 주문서 교체 창)
+func test_known_caster_swaps_spell_in_level_up() -> void:
+	var c := _make("sorcerer", 2)
+	var p := Plan.plan(c, "sorcerer")
+	assert_eq(int(p["swap_n"]), 1, "소서러는 레벨마다 1개")
+	var out_id := str((p["swap_out_pool"] as Array)[0])
+	var picks := Plan.default_picks(c, "sorcerer")
+	var pool: Array = (p["spell_pool"] as Array).filter(func(s: String) -> bool: return not s in picks["learn_spells"])
+	var in_id := str(pool[pool.size() - 1])
+	picks["swap_out"] = out_id
+	picks["swap_in"] = in_id
+	var before := (c.prepared_by_class.get("sorcerer", []) as Array).size()
+	assert_true(Plan.apply(W, c, picks))
+	assert_false(out_id in c.spells, "뺀 주문")
+	assert_true(in_id in c.spells, "넣은 주문")
+	for s: String in picks["learn_spells"]:
+		assert_true(s in c.spells, "새로 배운 주문도 그대로")
+	assert_eq((c.prepared_by_class.get("sorcerer", []) as Array).size(), before + int(p["spells_n"]), "아는 주문 수")
+	assert_eq(c.prep_swaps, 0, "레벨 업 뒤 교체 창을 따로 열지 않는다")
+
+
+func test_swap_optional_and_not_for_prepared() -> void:
+	var c := _make("warlock", 2)
+	var picks := Plan.default_picks(c, "warlock")
+	var known := (c.prepared_by_class.get("warlock", []) as Array).duplicate()
+	assert_true(Plan.apply(W, c, picks), "안 바꿔도 된다")
+	for s: String in known:
+		assert_true(s in c.spells, "그대로: " + s)
+	assert_eq(int(Plan.plan(_make("cleric", 2), "cleric")["swap_n"]), 0, "준비형은 없음")

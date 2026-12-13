@@ -75,7 +75,8 @@ static func level_up(world: Dictionary, c: Node, cid: String = "", extra: Dictio
 	if spec.is_empty():
 		return false
 	Builder.reapply(c, spec)
-	SpellPrep.open_window(c, "level_up")
+	if not extra.has("swap_spell"):  # 레벨 업 창은 창 안에서 바꾼다(BG3 — 2026-12-13)
+		SpellPrep.open_window(c, "level_up")
 	Dice.log_text("%s: %d레벨이 되었다" % [c.label(), c.level])
 	return true
 
@@ -89,8 +90,9 @@ static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dict
 	var choices: Dictionary = extra.get("choices", {})
 	var learn_c: Array = extra.get("learn_cantrips", [])
 	var learn_s: Array = extra.get("learn_spells", [])
+	var swap: Array = extra.get("swap_spell", [])
 	extra = extra.duplicate()
-	for k: String in ["asi_pick", "choices", "learn_cantrips", "learn_spells"]:
+	for k: String in ["asi_pick", "choices", "learn_cantrips", "learn_spells", "swap_spell"]:
 		extra.erase(k)
 	var spec: Dictionary = c.get_meta("spec").duplicate(true)
 	if cid == "" or (cid == c.class_id and spec.get("classes", []).is_empty()):
@@ -121,6 +123,8 @@ static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dict
 		spec[fid] = choices[fid].duplicate() if choices[fid] is Array else choices[fid]
 	if not learn_c.is_empty() or not learn_s.is_empty():
 		_learn(c, src, k_cid, learn_c, learn_s)
+	if swap.size() == 2:
+		_swap_known(c, src, k_cid, str(swap[0]), str(swap[1]))
 	fill_choices(c, spec)
 	if not pick.is_empty():
 		var lv := asi_level_for(c, cid)
@@ -149,6 +153,22 @@ static func _entry_src(spec: Dictionary, cid: String) -> Dictionary:
 		if str(e.get("class", "")) == cid:
 			return e
 	return spec
+
+
+## 아는 주문 하나 바꾸기(레벨 업 창 — BG3): 명세 목록에서 out 자리에 in을 넣는다(빌더가 앞에서부터 수만큼 쓴다).
+static func _swap_known(c: Node, src: Dictionary, cid: String, out_id: String, in_id: String) -> void:
+	var cur: Array = c.prepared_by_class.get(cid, []).duplicate()
+	var lst: Array = (src.get("spells", []) as Array).duplicate()
+	if not out_id in cur or in_id in cur:
+		return
+	# 지금 아는 것을 앞에 두고(이번에 배운 것은 그 뒤) out을 in으로
+	var ordered: Array = cur.duplicate()
+	for s: Variant in lst:
+		if not str(s) in ordered:
+			ordered.append(str(s))
+	ordered.erase(in_id)
+	ordered[ordered.find(out_id)] = in_id
+	src["spells"] = ordered
 
 
 ## 새로 배우는 소마법·주문을 명세 목록에 넣는다: 지금 아는 것 뒤, 나머지 앞(빌더가 목록 앞에서부터 수만큼 쓴다).

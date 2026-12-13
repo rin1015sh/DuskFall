@@ -6,6 +6,10 @@
 
 ## 2026-12-13
 
+### 레벨 업 주문 바꾸기 BG3식(사용자 결정)
+- 무엇: 아는 주문형(swap.level_up)은 레벨 업 창 주문 단계 맨 위 '주문 바꾸기(선택)'에서 뺄 주문 → 대신 배울 주문을 고른다(LevelUpPlan swap_n·swap_out_pool, picks swap_out·swap_in → extra swap_spell → Progression._swap_known). 창으로 올리면 레벨 업 뒤 교체 창을 열지 않는다.
+- 확인: 테스트 959 통과(test_known_caster_swaps_spell_in_level_up·test_swap_optional_and_not_for_prepared), 캡처 docs/screens/level_up_swap.png.
+
 ### 무기·치유 물약 값 BG3로(시작 금화 맞추기)
 - 무엇: 기본 무기 31종(장검 40·대검 65·단검 16 …)과 치유 물약 4종(10·16·25·45)을 bg3.wiki 값으로. BG3에 없는 무기 7종은 SRD 값. 이제 보급관에서 치유 물약 25gp(설득 0).
 - 시작 금화: bg3.wiki에 수치 없음 → 그대로(배경 5~25 + 파티 40 나눔) — 사용자에게 물음.

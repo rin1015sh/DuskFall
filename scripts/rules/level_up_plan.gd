@@ -123,7 +123,7 @@ static func _default_pick(dbv: Variant, opts: Array, n: int, many: bool) -> Vari
 ## 새로 배우는 소마법·주문 수와 고를 수 있는 것(그 클래스 목록, 이번 클래스 레벨의 가장 높은 슬롯 이하, 이미 아는 것 빼고).
 ## 준비형(prepared 'level_plus_ability')은 0 — 전투 밖 언제든 주문서 K 창에서 준비(BG3).
 static func spell_gain(c: Node, cid: String) -> Dictionary:
-	var out := {"cantrips_n": 0, "spells_n": 0, "cantrip_pool": [], "spell_pool": [], "spell_type": ""}
+	var out := {"cantrips_n": 0, "spells_n": 0, "cantrip_pool": [], "spell_pool": [], "spell_type": "", "swap_n": 0, "swap_out_pool": []}
 	var sc: Dictionary = RulesDB.get_entry("class", cid).get("spellcasting", {})
 	if sc.is_empty():
 		return out
@@ -138,6 +138,11 @@ static func spell_gain(c: Node, cid: String) -> Dictionary:
 	elif sc.get("prepared") is Dictionary:  # 표 = 아는 주문 수
 		out["spell_type"] = "known"
 		out["spells_n"] = maxi(0, SpellPrep.prepared_limit(sc, nl, ab) - (SpellPrep.prepared_limit(sc, cur, ab) if cur > 0 else 0))
+		# BG3: 아는 주문형은 레벨 업 때 아는 주문 하나를 바꿀 수 있다(swap.level_up — 고르지 않아도 됨, 2026-12-13)
+		if cur > 0:
+			out["swap_n"] = int(sc.get("swap", {}).get("level_up", 0))
+			out["swap_out_pool"] = (c.prepared_by_class.get(cid, []) as Array).filter(
+				func(s: String) -> bool: return int(RulesDB.get_entry("spell", s).get("level", 0)) > 0)
 	var top: int = (sc.get("slots", {}).get(str(nl), []) as Array).size()
 	var lists: Array = [str(sc.get("list", cid))]
 	lists.append_array(Builder.extra_lists(RulesDB.get_entry("class", cid), nl))
@@ -173,6 +178,8 @@ static func spell_gain(c: Node, cid: String) -> Dictionary:
 	out["spell_pool"] = sp
 	out["cantrips_n"] = mini(int(out["cantrips_n"]), cp.size())
 	out["spells_n"] = mini(int(out["spells_n"]), sp.size())
+	if (out["swap_out_pool"] as Array).is_empty() or sp.is_empty():
+		out["swap_n"] = 0
 	return out
 
 
@@ -181,7 +188,7 @@ static func default_picks(c: Node, cid: String) -> Dictionary:
 	var p := plan(c, cid)
 	var picks := {"class": cid, "subclass": str(p["subclass_default"]), "choices": {}, "asi_pick": {},
 		"learn_cantrips": (p["cantrip_pool"] as Array).slice(0, int(p["cantrips_n"])),
-		"learn_spells": (p["spell_pool"] as Array).slice(0, int(p["spells_n"]))}
+		"learn_spells": (p["spell_pool"] as Array).slice(0, int(p["spells_n"])), "swap_out": "", "swap_in": ""}
 	var opts: Array = p["subclass_options"]
 	if not opts.is_empty() and not opts.any(func(sc: Dictionary) -> bool: return str(sc["id"]) == picks["subclass"]):
 		picks["subclass"] = str(opts[0]["id"])
@@ -218,6 +225,11 @@ static func extra_of(c: Node, picks: Dictionary) -> Dictionary:
 	for k: String in ["learn_cantrips", "learn_spells"]:
 		if not (picks.get(k, []) as Array).is_empty():
 			ex[k] = (picks[k] as Array).duplicate()
+	# 아는 주문 바꾸기(창에서 정함 — 빈 배열 = 안 바꿈, 레벨 업 뒤 교체 창을 열지 않는다)
+	if int(spell_gain(c, cid).get("swap_n", 0)) > 0:
+		var so := str(picks.get("swap_out", ""))
+		var si := str(picks.get("swap_in", ""))
+		ex["swap_spell"] = [so, si] if so != "" and si != "" else []
 	return ex
 
 
