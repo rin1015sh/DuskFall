@@ -144,10 +144,11 @@ static func build(r: Node3D, w: Dictionary, hand: Node3D, left: bool) -> void:
 			if two:
 				jw.set_meta("grip2", Vector3(0, L * 0.35, 0))
 		"bow":
-			var bm: Material = r._mat(Color(str(w.get("grip", c.darkened(0.1).to_html()))), 0, K.WOOD)
+			# 활대: 옷(가죽·천 갈색)에 묻히지 않게 조금 밝은 나무, 굵기 1.6(2026-12-13 — 1.3이면 도트 1개로 끊겨 보임)
+			var bm: Material = r._mat(Color(str(w.get("grip", c.darkened(0.1).to_html()))).lightened(0.18), 0, K.WOOD)
 			for i in 7:
 				var u := (float(i) - 3.0) / 3.0
-				r._box(g, Vector3(1.3, L * 0.18, 1.3), bm, Vector3(0, u * L * 0.45, (1.0 - u * u) * 3.0), Vector3(-u * 38.0, 0, 0))
+				r._box(g, Vector3(1.6, L * 0.18, 1.6), bm, Vector3(0, u * L * 0.45, (1.0 - u * u) * 3.4), Vector3(-u * 38.0, 0, 0))
 			r._box(g, Vector3(1.6, 2.0, 1.6), m["trim"] if has_trim else r._mat(Color("#3a2618"), 0, K.LEATHER), Vector3(0, 0, 3.0))
 			r._box(g, Vector3(1.0, L * 0.92, 1.0), r._mat(Color(0.82, 0.78, 0.7), 4), Vector3(0, 0, 0))  # 시위: 1도트 굵기(더 가늘면 점선처럼 끊김)
 			Parts.bow_extras(r, g, form, L, m, bm)
@@ -205,6 +206,43 @@ static func hang(r: Node3D, sd: String) -> void:
 	var x := (side - y * y.dot(side)).normalized()
 	var z := x.cross(y).normalized()
 	w.basis = r._rel(w.get_parent()).basis.orthonormalized().inverse() * (rb * Basis(x, y, z))
+
+
+## 활(2026-12-13): 활대는 무기 y-z 면(z = 배 — 앞으로 휜 쪽)에 있어 앞·뒷모습에서 모로 서 선 하나로 보였다.
+## 서 있기·걷기: 손에 곧추(위로, 화면 평면 안으로 살짝 기울여) 들고, 어느 동작이든 배(z)를 화면 가로 쪽으로 돌려 휜 모양이 보이게.
+const BOW_TILT := 16.0  # 서 있기·걷기에서 수직에서 기울기(도)
+const BOW_FACE := 0.85  # 동작 중 배를 화면 가로 쪽으로 돌리는 정도(0 = 그대로, 1 = 완전히)
+
+
+static func bow_face(r: Node3D, name: String) -> void:
+	var w: Node3D = r.j.get("weapon_l")  # 활은 왼손(doll_gear)
+	if w == null or str(w.get_meta("shape", "")) != "bow":
+		return
+	var out := 1.0  # 왼손 = 몸 +x 바깥
+	var rt: Transform3D = r._rel(r.root)
+	var rb := rt.basis.orthonormalized()
+	var pb: Basis = r._rel(w.get_parent()).basis.orthonormalized()
+	var cur: Basis = pb * w.basis.orthonormalized()  # 인형 세계 좌표
+	var y: Vector3 = cur.y
+	var z: Vector3 = cur.z
+	if name in ["idle", "walk"]:
+		var xr := rb.inverse() * Vector3.RIGHT
+		xr = Vector3(xr.x, 0, xr.z).normalized()
+		var k := 0.7 * Vector3(out, 0, 0).dot(xr) + Vector3(0, 0, 1).dot(xr)  # 몸 바깥(왼쪽)·앞 중 화면 가로로 보이는 쪽
+		var lean := xr * (1.0 if k >= 0.0 else -1.0)
+		var h: float = (rt.affine_inverse() * r._rel(w).origin).y
+		var half := float(w.get_meta("len", 30.0)) * 0.5
+		var th := deg_to_rad(maxf(BOW_TILT, rad_to_deg(acos(clampf((h - 1.0) / maxf(half, 0.1), 0.0, 1.0)))))  # 아래 끝이 땅에 닿지 않게
+		y = rb * (Vector3.UP * cos(th) + lean * sin(th)).normalized()
+		z = rb * lean
+	var scr := Vector3.RIGHT if z.x >= 0.0 else Vector3.LEFT  # 화면 가로(세계 x) 중 배가 향한 쪽
+	var zt: Vector3 = z.lerp(scr, BOW_FACE if name not in ["idle", "walk"] else 1.0)
+	zt = (zt - y * y.dot(zt))
+	if zt.length() < 0.05:
+		return
+	zt = zt.normalized()
+	var x: Vector3 = y.cross(zt).normalized()
+	w.basis = pb.inverse() * Basis(x, y, zt)
 
 
 static func _rod(r: Node3D, g: Node3D, y0: float, y1: float, rad: float, mt: Material) -> void:

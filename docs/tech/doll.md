@@ -45,7 +45,7 @@
   도끼·둔기 head·spike, 창 head·lugs, 지팡이 top, 활 tips·riser, 석궁 prongs, 방패 form·emblem·rim, 갑옷 pauldron·back·collar·chest·tasset, 머리 crest(2)·visor,
   손 cuff·knuckle, 발 knee·heel, 망토 cut·mantle·clasp). 부품 수·크기는 등급으로(GearForm.POINTS·SCALE), 값은 이름 주제(THEME_WORDS)·이름 낱말(NAME_HINTS — 뿔 투구 = 뿔)·id 해시로 고르고,
   item_looks의 look_<id> "form"이 덮어쓴다(전설 16개). 바탕 모양이 없는 머리·손·발·망토 마법 장비는 이름 낱말로 바탕(GearForm.synth_base — 투구·통투구·두건·모자·관·가면, 건틀릿·감싼 천·팔찌, 장화·신·각반).
-  한손 근접 무기(HANG — 칼·단검·도끼·망치·메이스·곤봉)는 서 있기·걷기에서 doll_weapon.hang으로 날을 아래로 늘어뜨린다(기울기는 화면 평면 안으로만 — 앞·뒤 모습 바깥·옆모습 앞, 땅에 닿지 않게 날 길이 meta len으로 22~60°, 어깨 흔들림 ×0.6; 2026-12-13). 근접 무기는 무기 관절 아래 축으로 -45°(YAW) 돌린 마디에, 방패는 -75°(SHIELD_YAW) — 날 면·방패 면이 앞·옆모습 모두에서 보이게. 시트 `doll_sheet --gear='w=<무기>,a=<갑옷>,h=,c=,g=,f=,o=|...'`(줄마다 한 벌). 테스트 tests/test_gear_form.gd.
+  활(왼손)은 doll_weapon.bow_face로 휜 면(배)을 화면 가로 쪽으로 — 서 있기·걷기는 곧추(16°, 아래 끝이 땅에 닿지 않게) 들고, 쏘기 등 다른 동작은 배를 화면 쪽으로 0.85만큼 돌림(앞·뒷모습에서 모로 서 선 하나로 보이던 것), 활대는 밝은 나무·굵기 1.6(2026-12-13). 한손 근접 무기(HANG — 칼·단검·도끼·망치·메이스·곤봉)는 서 있기·걷기에서 doll_weapon.hang으로 날을 아래로 늘어뜨린다(기울기는 화면 평면 안으로만 — 앞·뒤 모습 바깥·옆모습 앞, 땅에 닿지 않게 날 길이 meta len으로 22~60°, 어깨 흔들림 ×0.6; 2026-12-13). 근접 무기는 무기 관절 아래 축으로 -45°(YAW) 돌린 마디에, 방패는 -75°(SHIELD_YAW) — 날 면·방패 면이 앞·옆모습 모두에서 보이게. 시트 `doll_sheet --gear='w=<무기>,a=<갑옷>,h=,c=,g=,f=,o=|...'`(줄마다 한 벌). 테스트 tests/test_gear_form.gd.
 - **갑옷 계열·쇠 음영(2026-12-12 2차)**: 바탕 갑옷 → 계열(gear_form ARMOR_FAMILY: robe·leather·hide·medium·heavy), 몸통은 scenes/battle/doll_armor.gd STYLE대로
   부위를 나눠 짓는다 — 판금: 속 사슬 위 8각 흉갑(앞 모서리 = 등줄)·아래 테·배 판 3겹(틈으로 속이 보임)·목 가리개·겹 어깨(돔 + 띠 판, Armor.pauldron — 형태 부품 어깨도 이것)·팔꿈치·무릎 판·허리 판 2장,
   반판금·띠 갑옷·흉갑은 그 일부(흉갑 밑 = 누빔 천), 사슬 = 사슬 깃·가죽 어깨 덮개·멜빵, 가죽 = 접은 깃·앞 여밈·끈, 생가죽 = 털 어깨, 천(누빔) = 누빔 깃 → 등급이 있으면 긴 로브·넓은 소매·허리 천·앞 자락·단 테.

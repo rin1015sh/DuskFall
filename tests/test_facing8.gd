@@ -104,3 +104,20 @@ func test_one_hand_weapon_hangs_in_every_direction() -> void:
 	d.pose("attack_slash", 0.1)
 	var atk_tip := Doll._rel(d.j["weapon_r"]).basis.orthonormalized().y
 	assert_true(idle_tip.distance_to(atk_tip) > 0.1, "공격 동작은 동작 키 그대로(늘어뜨리지 않음)")
+
+
+## 활: 휜 면(무기 z = 배)이 화면 쪽으로 — 앞·뒷모습에서 모로 서 선 하나로 보이지 않게(2026-12-13)
+func test_bow_faces_screen() -> void:
+	var d := _pc_doll("longbow", "")
+	assert_true(d.j.has("weapon_l"), "활은 왼손")
+	for f in 8:
+		d.set_facing(f)
+		d.pose("idle", 0.0)
+		var b := Doll._rel(d.j["weapon_l"]).basis.orthonormalized()
+		assert_true(absf(b.z.x) > 0.8, "방향 %d: 서 있기 — 활 배가 화면 가로로 (%s)" % [f, b.z])
+		assert_true(b.y.y > 0.8, "방향 %d: 서 있기 — 곧추 든다" % f)
+	for f: int in [0, 3]:
+		d.set_facing(f)
+		d.pose("attack_ranged", 0.5)
+		var b2 := Doll._rel(d.j["weapon_l"]).basis.orthonormalized()
+		assert_true(absf(b2.z.x) > 0.5, "방향 %d: 쏘기 — 앞·뒷모습에서도 휜 면이 보임 (%s)" % [f, b2.z])

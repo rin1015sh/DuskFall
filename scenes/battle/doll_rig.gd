@@ -790,6 +790,7 @@ func pose(name: String, t: float) -> void:
 	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_") or name.begins_with("wa_")) and name != "attack_ranged":
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
 	_posture(name)
+	_Weapon.bow_face(self, name)  # 활은 휜 면이 화면 쪽으로(앞·뒷모습에서 선 하나로 보이지 않게)
 
 
 ## 몬스터 자세(2026-12-05 — 사람과 다르게 보이게): hunch = 상체를 숙이고 고개는 들어 앞을 봄(트롤·구울·좀비), arms_forward = 서 있기·걷기에서 두 팔을 앞으로(좀비)
