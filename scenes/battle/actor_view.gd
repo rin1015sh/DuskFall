@@ -459,7 +459,7 @@ func sync() -> void:
 		_state_col = Color(1, 1, 1, 0.45)
 	else:
 		_dead_t = -1.0
-		_state_col = Color.WHITE
+		_state_col = preload("res://scenes/battle/vfx_status.gd").body_tint(creature)  # 얼음·돌·껍질·흐림(2026-12-13)
 	var lying: bool = creature.is_down() or creature.dead
 	if held:
 		lying = _rig.anim == "down" if _rig != null and _rig.has_method("has_anim") and _rig.has_anim("down") else _pivot.rotation.z > 0.1

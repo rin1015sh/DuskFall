@@ -23,12 +23,9 @@ const FAMILY := {"fire": "fire", "cold": "cold", "lightning": "lightning", "radi
 const FX_LIGHT := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.5, 0.75, 1.0), "lightning": Color(0.6, 0.75, 1.0),
 	"radiant": Color(1.0, 0.85, 0.45), "necrotic": Color(0.55, 0.3, 0.8), "acid": Color(0.5, 0.9, 0.3), "poison": Color(0.5, 0.85, 0.3),
 	"thunder": Color(0.7, 0.7, 0.9), "arcane": Color(0.7, 0.45, 1.0), "heal": Color(0.5, 1.0, 0.6), "holy": Color(1.0, 0.9, 0.6)}
-## 상태 이상 → 고리 효과(머리 위 head = true / 발밑)
-const STATUS_FX := {"burning": ["st_burning", false], "poisoned": ["st_poisoned", false], "charmed": ["st_charmed", true],
-	"hypnotized": ["st_charmed", true], "enthralled": ["st_charmed", true], "dazed": ["st_confused", true], "reeling": ["st_confused", true],
-	"maddened": ["st_confused", true], "cursed": ["st_cursed", true], "hexed": ["st_cursed", true], "hexblades_curse": ["st_cursed", true],
-	"stunned": ["st_stunned", true], "paralyzed": ["st_stunned", true], "frozen": ["st_stunned", true], "electrocuted": ["st_stunned", true], "asleep": ["st_sleep", true], "slowed": ["st_slowed", true],
-	"bleeding": ["st_bleeding", false], "open_wound": ["st_bleeding", false], "raging": ["st_rage", false], "frenzy": ["st_rage", false]}
+## 상태 이상 → 고리 효과(머리 위 head = true / 발밑) — 표는 vfx_status.gd(2026-12-13 넓힘)
+const Status := preload("res://scenes/battle/vfx_status.gd")
+const STATUS_FX := Status.FX
 ## 바닥 효과(fx_floor.gdshader — 바닥에 눕힌 판, 카메라 각도·실제 범위 크기): 꼬리 → [셰이더 style, 길이(초), 색 계단 5단(어두움 → 밝음, 게임 그림 색에서)]
 const FLOOR_STYLE := {
 	"fire": [0, 2.2, ["#2a1410", "#5a2414", "#a8401c", "#ec8a34", "#ffd88a"]],
@@ -646,12 +643,12 @@ func _cond_text(c: Object, id: String) -> void:
 func _on_cond_on(c: Object, id: String) -> void:
 	if scene.views.has(c):
 		_cond_text(c, id)
-	if not STATUS_FX.has(id) or not scene.views.has(c):
+	var pair: Array = Status.fx_for(id)
+	if pair.is_empty() or not scene.views.has(c) or not PFX.has(str(pair[0])):
 		return
 	var st: Dictionary = _status.get(c, {})
 	if st.has(id):
 		return
-	var pair: Array = STATUS_FX[id]
 	var e := _play(pair[0], _foot(c), {"max_life": 1e9, "light": "fire" if id == "burning" else "", "power": 0.35, "radius": 1.2, "delay": _delay_for(c)})  # 탄·병이 닿을 때
 	if e.is_empty():
 		return

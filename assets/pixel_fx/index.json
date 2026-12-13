@@ -873,6 +873,25 @@
   ],
   "src": "status/bleeding"
  },
+ "st_blind": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   1,
+   7
+  ],
+  "src": "duskfall/status-loop"
+ },
  "st_burning": {
   "columns": 9,
   "fps": 15,
@@ -946,6 +965,215 @@
   "span": [
    6,
    44
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_fear": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   0,
+   12
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_glow_arcane": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -4,
+   38
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_glow_cold": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -4,
+   38
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_glow_fire": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -4,
+   38
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_glow_holy": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -4,
+   38
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_glow_lightning": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -4,
+   38
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_glow_nature": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -4,
+   38
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_glow_shadow": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -4,
+   38
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_mark": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -3,
+   13
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_mark_hex": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -3,
+   13
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_mark_holy": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -3,
+   13
   ],
   "src": "duskfall/status-loop"
  },
@@ -1043,6 +1271,63 @@
    54
   ],
   "src": "status/stunned"
+ },
+ "st_vines": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   -1,
+   29
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_web": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   3,
+   39
+  ],
+  "src": "duskfall/status-loop"
+ },
+ "st_wet": {
+  "columns": 8,
+  "fps": 15,
+  "frames": 30,
+  "loop": true,
+  "pivot": [
+   16,
+   50
+  ],
+  "size": [
+   32,
+   56
+  ],
+  "span": [
+   2,
+   41
+  ],
+  "src": "duskfall/status-loop"
  },
  "thrust": {
   "columns": 3,

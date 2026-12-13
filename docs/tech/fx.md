@@ -8,7 +8,8 @@
   render_priority 127 — 빛 판 124·125, 외곽선 126 뒤라 제 밝기). 판정 신호로 고른다: 무기 근접 = 피해 종류(베기 slash·찌르기 thrust·둔기 blunt, 몬스터 베기 claw), 원거리 = 화살 arrow
   날아가 맞으면 hit, 치명타 crit; 주문 = spell_look(공격 굴림 = 탄 bolt_ → 맞았을 때만 hit_, 구·정육면체·원기둥·자기 둘레 = area_(4칸↑은 2배), 원뿔·선 = 바닥 판 원뿔·선 모양, 그 밖 = hit_)
   × 피해 꼬리 FAMILY(역장·정신 = arcane), 피해 없는 주문: 회복 heal(on_heal)·heal_area, 보호(방호 학파) shield, 강화 buff, 약화(사령·환혹) hex·그 밖 charm.
-  상태 이상 STATUS_FX(머리 위·발밑 고리 — 머리 위는 그림 세로 범위 index span의 아래 줄을 그 생물 머리 꼭대기에), 화살은 방향 32개 1도트 선 그림이 포물선을 따라 기울며(vfx._arrow), 몬스터 쓰러짐 death, 불 표면 ground_fire(이 게임용 새 효과). 빗나감·피해 숫자는 탄이 닿을 때.
+  상태 이상 효과는 scenes/battle/vfx_status.gd(2026-12-13): FX 표(상태 → [효과, 머리 위 여부]) + 접두 규칙(disease_·toxin_·rage_·wm_·starry_·mantle_, 원소 접두는 원소 빛, *_ready는 준비 빛) + QUIET(글만) + TINT(몸 색 — 얼어붙음·석화·나무껍질 등, actor_view._state_col).
+  모든 상태는 효과·몸 색·QUIET 중 하나(test_status_fx). 고리는 걸린 순간이 탄·병이 닿을 때(_delay_for). 머리 위·발밑 고리(머리 위는 그림 세로 범위 index span의 아래 줄을 그 생물 머리 꼭대기에), 화살은 방향 32개 1도트 선 그림이 포물선을 따라 기울며(vfx._arrow), 몬스터 쓰러짐 death, 불 표면 ground_fire(이 게임용 새 효과). 빗나감·피해 숫자는 탄이 닿을 때.
   떠오르는 글자(2026-12-12, scenes/battle/vfx_words.gd — 글자 고르기·취소선 그리기): 공격 판정은 몸 가운데(TEXT_MID_UP, 머리 위 글자와 따로 쌓음) — 빗나감 흰색·대실패(주사위 1) 빨강·치명타!(크게) 노랑, 머리 위 흰 글자 = 내성 굴림 성공/실패(on_save phase after — 능력치 이름 없이 BG3처럼, 자동 실패는 신호가 없어 안 뜸),
   상태·효과(분노 등 conditions.json 상태 모두, COND_TEXT_SKIP 빼고)가 걸리면 흰 이름, 풀리거나 취소되면 흰 이름 + 0.22초 뒤 왼쪽 → 오른쪽으로 그어지는 취소선(검은 테 줄 + 흰 줄, 다 그으면 살짝 바램 — 죽은 생물은 안 띄움). 아군·적 모두, 안 보이는 생물(안개 속 등 view.visible false) 위에는 글자 없음.
   같은 대상에 동시에 뜨는 글자는 한 줄(TEXT_LINE 25)씩 위로 쌓고 0.08초씩 늦게(긴 글자가 옆으로 겹치던 것). 피해 숫자 색·회복 초록은 그대로.
@@ -21,7 +22,7 @@
   고리가 시전자에게서 앞으로 퍼지는 물결, 작은 효과도 그 모양 안에, 선 번개·빛줄기는 앞으로 뻗는 한 줄기 심. 피해 없는 원뿔·선(색 분사·공포)은 학파 색.
   선 굵기는 도트 단위(px1 — 범위가 커도 1~2도트). 원 안에 세우는 작은 효과 AREA_PROPS(빛 점 계열 = heal-motes를 원소 색 계단으로 구운 motes_<꼬리>). 바닥에 선 효과는 깊이 시험(앞 벽·나무·캐릭터에 가린다).
   이 게임용 새 효과는 tools/pixelfx/src/fx/duskfall/(캐릭터 키 약 50도트에 맞춤): hit-burst(맞는 자리 원소 터짐 — 꼬리별 모양 spark·shard·bolt·drop·wisp·ray·ring·rune, 치명타 = 금빛 ray 크게),
-  swing(무기 자국 slash·thrust·blunt·claw, 강철 색), status-loop(중독 거품·저주 연기·느려짐 서리), heal-motes(회복 — 강화·매혹·원소 빛 점도 색만 바꿔), ice-shard, fire/ground-flames.
+  swing(무기 자국 slash·thrust·blunt·claw, 강철 색), status-loop(중독 거품·저주 연기·느려짐 서리 + 이 게임용 스타일 web 거미줄·vines 덩굴·drips 물방울·glow 발밑 원소 빛 st_glow_*·mark 표적·veil 눈가림·sweat 공포 — st_* 효과), heal-motes(회복 — 강화·매혹·원소 빛 점도 색만 바꿔), ice-shard, fire/ground-flames.
   색: tools/pixelfx_bake.json `ramps`(원소·강철·금·피·매혹·수면·연기 5단 색 계단). pixelfx 원본을 쓰는 효과는 굽고 나서 밝기 순서대로 그 색 계단에 끼우고(`ramp` — gradient map) 반투명 빛무리를 뺀다.
   연출 박자(vfx.gd): 컷아웃 근접은 휘두른 팔이 내려오는 순간(SWING_HIT 0.26초), 활은 놓는 순간(SHOT_RELEASE), 주문은 손을 든 순간(CAST_RELEASE)에 효과가 나가고 피해 숫자도 그때.
   몬스터(한 장 그림)는 대상 쪽으로 내딛고(actor_view.nudge) 바로. 판정은 즉시 끝나지만 대상 그림의 피격 동작·쓰러짐·죽음 색과 죽음 효과는 탄·효과가 닿을 때까지 미룬다(vfx._hold → actor_view.hold, 게임 시간으로 셈 — 2026-11-30). 맞으면 대상이 뒤로 밀렸다 돌아오고, 치명타는 짧은 멈칫(hitstop — Engine.time_scale)·화면 흔들림(shake — 카메라 보는 점), 큰 범위(3칸↑)도 흔들림.

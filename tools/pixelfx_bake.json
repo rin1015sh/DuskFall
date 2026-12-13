@@ -492,6 +492,201 @@
           "#e6dcc8"
         ]
       }
+    },
+    "st_web": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "web",
+        "palette": [
+          "#1c1c22",
+          "#4a4a52",
+          "#9a9aa4",
+          "#d8d8e0",
+          "#ffffff"
+        ]
+      }
+    },
+    "st_vines": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "vines",
+        "palette": [
+          "#0e1a0c",
+          "#22401a",
+          "#3e6a22",
+          "#6a9a32",
+          "#b4d860"
+        ]
+      }
+    },
+    "st_wet": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "drips",
+        "palette": [
+          "#0c1828",
+          "#1e3c5e",
+          "#3a6a9a",
+          "#7ab0e0",
+          "#d8f0ff"
+        ]
+      }
+    },
+    "st_glow_holy": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "glow",
+        "palette": [
+          "#2a1e0c",
+          "#6a4e1c",
+          "#b8902e",
+          "#ecd27a",
+          "#fff6d8"
+        ]
+      }
+    },
+    "st_glow_arcane": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "glow",
+        "palette": [
+          "#140c24",
+          "#2e1a52",
+          "#5a34a0",
+          "#a07ae0",
+          "#ecdcff"
+        ]
+      }
+    },
+    "st_glow_fire": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "glow",
+        "palette": [
+          "#2a1410",
+          "#5a2414",
+          "#a8401c",
+          "#ec8a34",
+          "#ffd88a"
+        ]
+      }
+    },
+    "st_glow_cold": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "glow",
+        "palette": [
+          "#10202e",
+          "#24506e",
+          "#4c8cb0",
+          "#9cd0e6",
+          "#e6f6ff"
+        ]
+      }
+    },
+    "st_glow_nature": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "glow",
+        "palette": [
+          "#0e2a1c",
+          "#1e5a34",
+          "#3e9a54",
+          "#86d48a",
+          "#d8f6c8"
+        ]
+      }
+    },
+    "st_glow_shadow": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "glow",
+        "palette": [
+          "#0c0814",
+          "#24142e",
+          "#4a2858",
+          "#8a5aa8",
+          "#d0b0f0"
+        ]
+      }
+    },
+    "st_glow_lightning": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "glow",
+        "palette": [
+          "#101428",
+          "#26306a",
+          "#4a6ac8",
+          "#9cc4ff",
+          "#f0f6ff"
+        ]
+      }
+    },
+    "st_mark": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "mark",
+        "palette": [
+          "#2a0c0c",
+          "#6a1a1a",
+          "#b83a2a",
+          "#ec6a4a",
+          "#ffd0b0"
+        ]
+      }
+    },
+    "st_mark_hex": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "mark",
+        "palette": [
+          "#0c0814",
+          "#24142e",
+          "#4a2858",
+          "#8a5aa8",
+          "#d0b0f0"
+        ]
+      }
+    },
+    "st_mark_holy": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "mark",
+        "palette": [
+          "#2a1e0c",
+          "#6a4e1c",
+          "#b8902e",
+          "#ecd27a",
+          "#fff6d8"
+        ]
+      }
+    },
+    "st_blind": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "veil",
+        "palette": [
+          "#08060c",
+          "#1a1622",
+          "#3a3448",
+          "#6a6078",
+          "#a89ab8"
+        ]
+      }
+    },
+    "st_fear": {
+      "src": "duskfall/status-loop",
+      "opts": {
+        "style": "sweat",
+        "palette": [
+          "#101828",
+          "#2a3a5a",
+          "#5a7aa8",
+          "#9ac0e8",
+          "#e8f4ff"
+        ]
+      }
     }
   },
   "ramps": {
