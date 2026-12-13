@@ -225,3 +225,30 @@ func test_swap_optional_and_not_for_prepared() -> void:
 	for s: String in known:
 		assert_true(s in c.spells, "그대로: " + s)
 	assert_eq(int(Plan.plan(_make("cleric", 2), "cleric")["swap_n"]), 0, "준비형은 없음")
+
+
+## BG3 레벨 업 '주문 준비' 탭(2026-12-13): 준비형·주문서형은 새 레벨의 준비 수만큼 레벨 업 창에서 고른다
+func test_prepare_step_cleric_and_wizard() -> void:
+	var cl := _make("cleric", 2)
+	var p := Plan.plan(cl, "cleric")
+	assert_true(int(p["prepare_n"]) > 0, "클레릭은 준비 단계")
+	var picks := Plan.default_picks(cl, "cleric")
+	assert_eq((picks["prepare"] as Array).size(), mini(int(p["prepare_n"]), (p["prepare_pool"] as Array).size()), "기본값은 가득")
+	var pool: Array = (p["prepare_pool"] as Array).filter(func(s: String) -> bool: return not s in picks["prepare"])
+	var newone := str(pool[pool.size() - 1])
+	var dropped := str(picks["prepare"][0])
+	picks["prepare"] = (picks["prepare"] as Array).slice(1) + [newone]
+	assert_true(Plan.apply(W, cl, picks))
+	assert_true(newone in cl.spells, "고른 주문을 준비")
+	assert_false(dropped in cl.prepared_by_class.get("cleric", []), "뺀 주문은 준비 안 됨")
+	var wz := _make("wizard", 2)
+	var wp := Plan.plan(wz, "wizard")
+	var wpk := Plan.default_picks(wz, "wizard")
+	var learn: Array = wpk["learn_spells"]
+	assert_true(int(wp["prepare_n"]) > 0)
+	for s: String in learn:
+		assert_true(s in wpk["prepare"] or (wpk["prepare"] as Array).size() == int(wp["prepare_n"]), "배운 주문도 준비 후보")
+	assert_true(Plan.apply(W, wz, wpk))
+	for s: String in wpk["prepare"]:
+		assert_true(s in wz.spells, "위저드 준비: " + s)
+	assert_eq(int(Plan.plan(_make("sorcerer", 2), "sorcerer")["prepare_n"]), 0, "아는 주문형은 준비 단계 없음")

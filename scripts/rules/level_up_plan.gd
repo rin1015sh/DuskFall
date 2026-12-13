@@ -34,6 +34,7 @@ static func plan(c: Node, cid: String) -> Dictionary:
 	out["asi"] = Progression.asi_level_for(c, cid) > 0
 	var g := spell_gain(c, cid)
 	out.merge(g)
+	out.merge(prepare_gain(c, cid))
 	return out
 
 
@@ -183,12 +184,60 @@ static func spell_gain(c: Node, cid: String) -> Dictionary:
 	return out
 
 
+## 주문 준비(BG3 레벨 업 '주문 준비' 탭 — 2026-12-13): 준비형(클래스 목록에서 준비 — level_plus_ability)·주문서형.
+## n = 새 레벨의 준비 수, pool = 준비할 수 있는 주문(주문서형은 주문서 + 이번에 배우는 것 — 창이 더한다), current = 지금 준비한 것.
+## 아는 주문형(표)은 없음 — 아는 것이 곧 준비한 것.
+static func prepare_gain(c: Node, cid: String) -> Dictionary:
+	var out := {"prepare_n": 0, "prepare_pool": [], "prepare_current": []}
+	var sc: Dictionary = RulesDB.get_entry("class", cid).get("spellcasting", {})
+	var t := str(sc.get("type", ""))
+	if sc.is_empty() or sc.get("prepared") is Dictionary or (t != "spellbook" and str(sc.get("prepared", "")) != "level_plus_ability"):
+		return out
+	var nl := cur_level(c, cid) + 1
+	var top: int = (sc.get("slots", {}).get(str(nl), []) as Array).size()
+	if top <= 0:
+		return out
+	out["prepare_n"] = SpellPrep.prepared_limit(sc, nl, c.ability_mod(str(sc.get("ability", "int"))))
+	var lvl_ok := func(s: String) -> bool:
+		var l := int(RulesDB.get_entry("spell", s).get("level", 0))
+		return l >= 1 and l <= top and str(RulesDB.get_entry("spell", s).get("game_status", "")) == "included"
+	var pool: Array = []
+	if t == "spellbook":
+		pool = c.spellbook.filter(lvl_ok) if cur_level(c, cid) > 0 else []
+	else:
+		var lists: Array = [str(sc.get("list", cid))]
+		lists.append_array(Builder.extra_lists(RulesDB.get_entry("class", cid), nl))
+		for e: Dictionary in RulesDB.entries("spell"):
+			if lvl_ok.call(str(e["id"])) and lists.any(func(l: String) -> bool: return l in e.get("classes", [])):
+				pool.append(str(e["id"]))
+		pool.sort_custom(func(a: String, b: String) -> bool:
+			var la := int(RulesDB.get_entry("spell", a)["level"])
+			var lb := int(RulesDB.get_entry("spell", b)["level"])
+			return la < lb if la != lb else a < b)
+	out["prepare_pool"] = pool
+	out["prepare_current"] = (c.prepared_by_class.get(cid, []) as Array).filter(func(s: String) -> bool: return s in pool)
+	return out
+
+
+## 준비 단계 기본값: 지금 준비한 것 + (주문서형이면 이번에 배우는 것) + 목록 앞에서 n까지
+static func default_prepare(p: Dictionary, learn: Array) -> Array:
+	var out: Array = (p["prepare_current"] as Array).duplicate()
+	for s: Variant in learn + (p["prepare_pool"] as Array):
+		if out.size() >= int(p["prepare_n"]):
+			break
+		if not s in out:
+			out.append(s)
+	return out.slice(0, int(p["prepare_n"]))
+
+
 ## 기본 고른 값(추천 빌드 순서): 창을 처음 열 때·클래스를 바꿀 때.
 static func default_picks(c: Node, cid: String) -> Dictionary:
 	var p := plan(c, cid)
 	var picks := {"class": cid, "subclass": str(p["subclass_default"]), "choices": {}, "asi_pick": {},
 		"learn_cantrips": (p["cantrip_pool"] as Array).slice(0, int(p["cantrips_n"])),
 		"learn_spells": (p["spell_pool"] as Array).slice(0, int(p["spells_n"])), "swap_out": "", "swap_in": ""}
+	picks["prepare"] = default_prepare(prepare_gain(c, cid), picks["learn_spells"]) if str(p.get("spell_type", "")) == "spellbook" \
+		else default_prepare(prepare_gain(c, cid), [])
 	var opts: Array = p["subclass_options"]
 	if not opts.is_empty() and not opts.any(func(sc: Dictionary) -> bool: return str(sc["id"]) == picks["subclass"]):
 		picks["subclass"] = str(opts[0]["id"])
@@ -225,6 +274,9 @@ static func extra_of(c: Node, picks: Dictionary) -> Dictionary:
 	for k: String in ["learn_cantrips", "learn_spells"]:
 		if not (picks.get(k, []) as Array).is_empty():
 			ex[k] = (picks[k] as Array).duplicate()
+	# 주문 준비(창에서 정함 — 준비형·주문서형)
+	if int(prepare_gain(c, cid).get("prepare_n", 0)) > 0 and picks.has("prepare"):
+		ex["prepare"] = (picks["prepare"] as Array).duplicate()
 	# 아는 주문 바꾸기(창에서 정함 — 빈 배열 = 안 바꿈, 레벨 업 뒤 교체 창을 열지 않는다)
 	if int(spell_gain(c, cid).get("swap_n", 0)) > 0:
 		var so := str(picks.get("swap_out", ""))

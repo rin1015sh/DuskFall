@@ -91,8 +91,9 @@ static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dict
 	var learn_c: Array = extra.get("learn_cantrips", [])
 	var learn_s: Array = extra.get("learn_spells", [])
 	var swap: Array = extra.get("swap_spell", [])
+	var prep: Array = extra.get("prepare", [])
 	extra = extra.duplicate()
-	for k: String in ["asi_pick", "choices", "learn_cantrips", "learn_spells", "swap_spell"]:
+	for k: String in ["asi_pick", "choices", "learn_cantrips", "learn_spells", "swap_spell", "prepare"]:
 		extra.erase(k)
 	var spec: Dictionary = c.get_meta("spec").duplicate(true)
 	if cid == "" or (cid == c.class_id and spec.get("classes", []).is_empty()):
@@ -125,6 +126,9 @@ static func next_spec(c: Node, cid: String = "", extra: Dictionary = {}) -> Dict
 		_learn(c, src, k_cid, learn_c, learn_s)
 	if swap.size() == 2:
 		_swap_known(c, src, k_cid, str(swap[0]), str(swap[1]))
+	if not prep.is_empty():  # 준비한 주문을 목록 앞에(빌더가 앞에서부터 준비 수만큼 쓴다)
+		var rest: Array = (src.get("spells", []) as Array).filter(func(s: Variant) -> bool: return not s in prep)
+		src["spells"] = prep.duplicate() + rest
 	fill_choices(c, spec)
 	if not pick.is_empty():
 		var lv := asi_level_for(c, cid)

@@ -6,6 +6,11 @@
 
 ## 2026-12-13
 
+### 레벨 업 '주문 준비' 단계(BG3 화면)
+- 무엇: 준비형·주문서형은 레벨 업 창에 '주문 준비 k/n' 단계(LevelUpPlan.prepare_gain·default_prepare → extra prepare → next_spec이 명세 spells 앞에). 위저드는 이번에 배우는 주문도 후보. 아는 주문형은 bg3.wiki대로 준비 없이 바꾸기 1개(앞 작업).
+- 확인: 테스트 960 통과(test_prepare_step_cleric_and_wizard), 캡처 docs/screens/level_up_prepare.png.
+- 보인 것: 기본 빌드 위저드 4레벨 주문서가 8개뿐(BG3는 6 + 레벨당 2 = 12) — 기본 빌드 spells 목록이 짧아서. 따로 고칠 것.
+
 ### BG3에 없는 주문 34개 빼기(사용자 결정)
 - 무엇: spells.json game_status excluded_not_bg3(데이터는 남김 — 목록·시전에서 빠짐). 기본 빌드·고르기 목록·재주·사제 몬스터에서 빼거나 BG3 주문으로, 두루마리 5개 뺌. 그 주문만 다루던 시험 부분(공중 부양·거미 오르기·암시·소리 없는 환영·함정 찾기·작은 오두막)은 뺐고 의식 시험은 보폭 늘리기로.
 - 확인: bg3.wiki 문서 하나씩(요약이 틀린 냉기 손길·비행·신성한 강타는 남김). 테스트 959 통과, 주문 표·현황표 다시 만듦.

@@ -20,7 +20,7 @@ const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
 const FeatPage := preload("res://scenes/ui/level_up_feat_page.gd")
 
 const STEP_NAMES := {"class": ["레벨 업", "Level Up"], "subclass": ["하위 직업", "Subclass"], "features": ["기능 선택", "Features"],
-	"feat": ["재주", "Feat"], "spells": ["주문", "Spells"], "summary": ["확인", "Review"]}
+	"feat": ["재주", "Feat"], "spells": ["주문", "Spells"], "prepare": ["주문 준비", "Prepare Spells"], "summary": ["확인", "Review"]}
 const ABILS := ["str", "dex", "con", "int", "wis", "cha"]
 
 var world: Dictionary
@@ -267,6 +267,8 @@ func steps() -> Array:
 		out.append("feat")
 	if int(_plan.get("cantrips_n", 0)) > 0 or int(_plan.get("spells_n", 0)) > 0 or int(_plan.get("swap_n", 0)) > 0:
 		out.append("spells")
+	if int(_plan.get("prepare_n", 0)) > 0:
+		out.append("prepare")  # BG3 레벨 업 '주문 준비' 탭(준비형·주문서형)
 	out.append("summary")
 	return out
 
@@ -332,6 +334,8 @@ func _step_done(s: String) -> bool:
 				and (str(picks.get("swap_out", "")) == "") == (str(picks.get("swap_in", "")) == "")  # 바꾸기는 둘 다 고르거나 둘 다 안 고름
 		"feat":
 			return FeatPage.done(picks, c)
+		"prepare":
+			return (picks.get("prepare", []) as Array).size() == mini(int(_plan["prepare_n"]), _prepare_pool().size())
 	return true
 
 
@@ -391,6 +395,8 @@ func _refresh() -> void:
 
 
 func _step_hint(s: String) -> String:
+	if s == "prepare":
+		return "  %d/%d" % [(picks.get("prepare", []) as Array).size(), int(_plan["prepare_n"])]
 	if s == "spells":
 		return "  %d/%d" % [(picks["learn_cantrips"] as Array).size() + (picks["learn_spells"] as Array).size(), int(_plan["cantrips_n"]) + int(_plan["spells_n"])]
 	return ""
@@ -807,6 +813,32 @@ func _swap_section() -> void:
 		var nm := UiText.name_of(e.get("name", {"ko": sid, "en": sid}))
 		g2.add_child(_card(_glyph("spell:" + sid), nm, sid == str(picks.get("swap_in", "")), func() -> void:
 			picks["swap_in"] = "" if picks.get("swap_in", "") == sid else sid
+			_refresh(), 66.0, "%s — %s" % [nm, T("%d레벨", "Level %d") % int(e.get("level", 0))]))
+
+
+## 준비할 수 있는 주문: 계획의 목록 + (주문서형) 이번에 배우는 것. 배우기에서 뺀 주문은 준비에서도 뺀다.
+func _prepare_pool() -> Array:
+	var pool: Array = (_plan.get("prepare_pool", []) as Array).duplicate()
+	if str(_plan.get("spell_type", "")) == "spellbook":
+		for s: String in picks.get("learn_spells", []):
+			if not s in pool:
+				pool.append(s)
+	picks["prepare"] = (picks.get("prepare", []) as Array).filter(func(s: String) -> bool: return s in pool)
+	return pool
+
+
+## BG3 '주문 준비' 탭: 새 레벨의 준비 수만큼 고른다(전투 밖 언제든 주문서 K에서도 바꾼다)
+func _page_prepare() -> void:
+	var n := int(_plan["prepare_n"])
+	var pool := _prepare_pool()
+	_text(T("준비할 주문을 고른다. 전투 밖에서는 언제든 주문서(K)에서 바꿀 수 있다.", "Choose your prepared spells. You can change them any time out of combat (K)."), 12, S.TEXT_DIM)
+	_sub(T("준비한 주문  %d/%d", "Prepared  %d/%d") % [(picks["prepare"] as Array).size(), n])
+	var g := _grid(5)
+	for sid: String in pool:
+		var e := RulesDB.get_entry("spell", sid)
+		var nm := UiText.name_of(e.get("name", {"ko": sid, "en": sid}))
+		g.add_child(_card(_glyph("spell:" + sid), nm, sid in picks["prepare"], func() -> void:
+			picks["prepare"] = toggle_many(picks["prepare"], sid, n)
 			_refresh(), 66.0, "%s — %s" % [nm, T("%d레벨", "Level %d") % int(e.get("level", 0))]))
 
 
