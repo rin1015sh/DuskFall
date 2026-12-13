@@ -25,7 +25,7 @@
       "category": "potion",
       "rarity": "common",
       "weight_kg": 0.23,
-      "price_gp": 50,
+      "price_gp": 10,
       "material": "glass",
       "effects": [
         {
@@ -54,7 +54,7 @@
       "category": "potion",
       "rarity": "uncommon",
       "weight_kg": 0.23,
-      "price_gp": 100,
+      "price_gp": 16,
       "material": "glass",
       "effects": [
         {
@@ -83,7 +83,7 @@
       "category": "potion",
       "rarity": "rare",
       "weight_kg": 0.23,
-      "price_gp": 500,
+      "price_gp": 25,
       "material": "glass",
       "effects": [
         {
@@ -112,7 +112,7 @@
       "category": "potion",
       "rarity": "very_rare",
       "weight_kg": 0.23,
-      "price_gp": 5000,
+      "price_gp": 45,
       "material": "glass",
       "effects": [
         {
