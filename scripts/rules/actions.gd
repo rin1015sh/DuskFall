@@ -568,7 +568,7 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 			return Combat.shove(world, c, t)
 		"throw":
 			var obj := _throwable(world, c)
-			var r := Combat.throw_object(world, c, t, float(obj.get("weight_kg", 10)))
+			var r := Combat.throw_object(world, c, t, float(obj.get("weight_kg", 10)), -1, str(obj.get("art", obj.get("id", ""))))
 			if r.get("ok", false):
 				var at: Vector2i = obj["_cell"]
 				grid.remove_object(at)
@@ -610,6 +610,7 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 			if not Combat.spend(c, "action"):
 				return {"ok": false, "reason": "행동이 없다"}
 			Interact.take(world, parts[1], 1, c)
+			EventBus.on_item_use.emit({"creature": c, "verb": "throw", "item": parts[1], "cell": cell, "target": t})  # 화면: 효과 전에
 			Physics.throw_potion(grid, cell, item.get("effects", []), t, item)
 			return {"ok": true}
 	return {"ok": false, "reason": "모르는 행동"}

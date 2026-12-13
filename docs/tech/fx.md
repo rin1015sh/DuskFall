@@ -29,6 +29,13 @@
   모양은 데이터로(vfx_monster.look — 새 키 없음) area 원뿔·선 = 숨결(규칙 origin 칸에서 대상 쪽으로 주문과 같은 area_burst), 구 = 대상 칸 둘레 area_burst, area 없이 사거리 2칸 이하 = 휘두르기(claw + hit_), 최대 HP 깎기 = 흡수(hit_ + 대상 → 몬스터 탄), 3칸↑ = 탄(피해 없으면 회색 thunder — 거미줄 그림은 아직).
   몸짓: 짐승 인형 breath(beast_rig — 들이켜 젖혔다 BREATH_RELEASE 0.38초에 목을 뻗어 내뿜음), 사람 인형 cast_point·구 cast·휘두르기 attack_slash·탄 attack_ranged, 한 장 그림은 내딛기. 피해 숫자·피격은 주문처럼 고리가 닿을 때(_pending_area).
   캡처: `--map=test_arena --monster=<id> --do=monster:<행동>@x,y --do_by=goblin_a --do_from=x,y`(고블린 자리를 그 몬스터로 — 큰 몬스터는 자리를 옮겨), 연출 시트는 godot `--fixed-fps 30`으로(효과 시계 1/30초와 게임 시간을 맞춤 — 안 하면 피격·쓰러짐이 효과보다 먼저 찍힌다).
+  아이템 동작(2026-12-13, scenes/battle/vfx_items.gd — 규칙이 비용을 낸 뒤·효과 전에 EventBus.on_item_use {creature, verb, item, target, cell}: combat.drink_potion(drink·feed)·consumables.coat·throw_gear·spread_gear·actions throw_potion):
+  마시기 = 인형이 손 병(doll_prop)을 입에 대고 젖혀 DRINK_AT 0.6초에 회복(vfx._on_heal도 _delay_for — 주문 회복 숫자도 손 든 순간)·강화 buff(병 색), 먹이기 FEED_AT 0.55, 바르기 = 왼손 병을 날에 COAT_AT 0.6에 반짝,
+  던지기 = THROW_RELEASE 0.3에 손을 떠나 포물선으로 돌며(vfx_items.toss — 코드로 그린 도트 GLYPHS 병·단검·도끼·망치·통·상자·자루·돌, 90°씩 4장, vfx._step_arrow의 spin) 떨어진 칸에서 깨짐:
+  꼬리(피해 종류 > 표면 > 상태 — vfx_items.family)가 바닥 판이 있으면 반경 + 0.5 area_burst(_pending_area — 숫자·불붙음 고리가 닿을 때), 없으면 병 색 튀김(기름·미끄럼·거미줄), 화약·충격탄은 회색 충격파 + 흔들림.
+  표면은 병이 떨어질 때 보이게 map_view.held_ms 동안 바뀐 칸 그리기를 미룸(vfx_items._hold_map — 풀 때 refresh + sync_surfaces, 안전장치 실제 5초). 병 색 = 회복 빨강·꼬리 색·표면 액체 색·id로 고른 색.
+  던진 무기·물체 공격(공격 정보 thrown·object_art — combat.throw_object art 인자)도 화살 대신 같은 포물선(창·투창은 화살 그림), 인형은 item_throw(10kg↑ 물체는 두 손 item_heave)·던진 무기는 손에서 잠깐 숨김.
+  상태 고리 효과(불붙음 등)도 탄·병이 닿을 때(_on_cond_on — _delay_for). 소리 throw·glass_break·drink(audio.json). 캡처: `--combat --give=<아이템> --do=act:<행동 키>@x,y --do_by=fighter --do_from=x,y`.
   캡처: `--fx=이름,이름 --fx_lead=<프레임>`(기준 생물 옆에 늘어놓기, `area:<꼬리>:<반지름>[:dx:dz]` = 범위 효과), 캡처 중엔 효과 시계를 1/30초씩(vfx.fixed_dt).
 
 - 오토로드: `RulesDB`(JSON 로드·스키마 검사), `Dice`(시드 난수·굴림 로그), `EventBus`(훅 시그널), `Sfx`(효과음 — 표현 계층 scenes/audio/sfx.gd, 표 data/rules/audio.json:

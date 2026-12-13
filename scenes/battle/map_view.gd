@@ -140,6 +140,7 @@ var _dark := PackedFloat32Array()
 var _src_snap := {}
 var _dark_changed := {}  # 그림 어둠이 달라진 칸(빛 단계는 그대로여도 — LightField.update_light)
 ## 처음 refresh는 전부 쌓는다
+var held_ms := 0  # 이 시각(ms)까지 바뀐 칸 그리기를 미룸 — vfx_items: 던진 병이 떨어질 때 표면이 보이게(바뀐 칸은 grid에 쌓임)
 var _full := true
 ## 높이(벽 포함)가 바뀔 때마다 +1(드리운 그림자 다시 계산)
 var _height_rev := 0
@@ -606,6 +607,7 @@ func _prop_pos(cell: Vector2i, dx: float, dy: float) -> Vector3:
 
 ## 칸 데이터가 바뀌면(표면·재질·빛·높이·물체) 다시 그린다 — 바뀐 칸(GridWorld.take_changes)과 빛이 달라진 칸이 든 덩어리만.
 func refresh() -> void:
+	if held_ms > Time.get_ticks_msec(): return
 	_prof("")
 	var ch: Dictionary = grid.take_changes()
 	var full := _full

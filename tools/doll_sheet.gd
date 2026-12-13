@@ -116,6 +116,10 @@ func _run() -> void:
 				vp.size = d.canvas_px()
 				d.set_facing(dirs[f])
 				d.set_process(false)
+				if _arg("prop", "") != "":  # --prop=flask·vial·pouch(아이템 동작 손 소품 — doll_prop; vial은 왼손)
+					var P := preload("res://scenes/battle/doll_prop.gd")
+					var pk: String = _arg("prop", "")
+					P.show(d, {"flask": P.FLASK, "vial": P.VIAL, "pouch": P.POUCH}.get(pk, P.FLASK), Color("#d8403a"), pk == "vial")
 				var length := float(d.anims().get(anims[ai], {}).get("length", 0.8))
 				d.anim = anims[ai]
 				d.pose(anims[ai], float(times[i]) if not times.is_empty() else length * float(i) / float(nf))

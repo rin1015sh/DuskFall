@@ -159,6 +159,7 @@ static func coat(world: Dictionary, c: Node, item_id: String) -> Dictionary:
 		return {"ok": false, "reason": "바를 것이 없다"}
 	if not load("res://scripts/rules/combat.gd").spend(c, "bonus"):
 		return {"ok": false, "reason": "보너스 행동이 없다"}
+	EventBus.on_item_use.emit({"creature": c, "verb": "coat", "item": item_id})  # 화면: 바르는 동작
 	var cid := str(co["condition"])
 	var sets: Array = [c.active_set]
 	for cond: Dictionary in c.conditions.duplicate():  # BG3: 코팅은 무기 세트(근접·원거리)마다 하나 — 이 세트의 옛 코팅만 지운다

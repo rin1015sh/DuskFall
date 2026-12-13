@@ -31,6 +31,9 @@ func _capture_do() -> void:
 	var xy: PackedStringArray = spec[1].split(",")
 	_capture_actor()
 	s.selected.reset_turn()
+	for id: String in str(s.args.get("give", "")).split(",", false):  # --give는 처음 고른 캐릭터에게 — 행동하는 캐릭터(--do_by)에게도 하나
+		if int(s.selected.inventory.get(id, 0)) <= 0:
+			preload("res://scripts/rules/interact.gd").give(s.world, id, 1, s.selected)
 	s.mode = spec[0]
 	if s.args.has("do_dice"):
 		var vals: Array = []
@@ -42,6 +45,8 @@ func _capture_do() -> void:
 	if spec[0].begins_with("monster:"):  # 몬스터 행동(숨결 등 — --monster로 놓은 몬스터, --do_by=goblin_a): monster:<행동 id>@대상 칸
 		var res: Dictionary = Combat.monster_action(s.world, s.selected, spec[0].trim_prefix("monster:"), s.world["grid"].creature_at(cell))
 		print("몬스터 행동: ", res.get("reason", "ok") if not res.get("ok", false) else "ok")
+	elif spec[0].begins_with("act:"):  # 행동 키(아이템 — act:throw_item:<id>·act:drink:<id>, --give로 쥐여 줌)
+		s.act_ui._act_execute(spec[0].trim_prefix("act:"), cell)
 	else:
 		s.act_ui._execute(cell)
 	for r: Dictionary in Dice.roll_log.slice(before):

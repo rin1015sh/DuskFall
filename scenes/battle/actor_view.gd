@@ -229,6 +229,11 @@ func _on_attack_anim(res: Dictionary) -> void:
 			if str(creature.get_meta("doll_set", "melee")) != want:
 				creature.set_meta("doll_set", want)
 				_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))
+		if (atk.get("thrown", false) or atk.has("object_art")) and _has_anim("item_throw"):
+			_rig.play(preload("res://scenes/battle/vfx_items.gd").throw_anim(atk))  # 던진 무기·물체: 어깨 위로 던짐(활 동작이 아님)
+			if atk.get("thrown", false):
+				_hide_weapon_r(preload("res://scenes/battle/vfx_items.gd").THROW_RELEASE, 0.8)  # 무기가 손을 떠난 동안
+			return
 		var skill := _skill_anim(atk, res)  # 무기 스킬 동작(2026-12-12 — tools/skill_motions.py)
 		if skill != "":
 			_rig.play(skill)
@@ -272,6 +277,16 @@ func _on_weapon_action(ctx: Dictionary) -> void:
 	var key := str(ctx.get("key", ""))
 	if _has_anim(key) and not (_rig.anim.begins_with("wa_") and _rig.anim_t < 0.05):  # 공격 신호가 이미 알맞은 동작을 틀었으면 그대로
 		_rig.play(key)
+
+
+## 오른손 무기를 from초부터 to초까지 숨긴다(던진 무기 — 날아가는 그림은 vfx_items)
+func _hide_weapon_r(from: float, to: float) -> void:
+	var set_vis := func(v: bool) -> void:
+		if _rig != null and _rig.get("j") is Dictionary and _rig.j.get("weapon_r") is Node3D:
+			_rig.j["weapon_r"].visible = v
+			_rig.set("_pose_sig", "")
+	get_tree().create_timer(from).timeout.connect(set_vis.bind(false))
+	get_tree().create_timer(to).timeout.connect(set_vis.bind(true))
 
 
 func _has_anim(name: String) -> bool:

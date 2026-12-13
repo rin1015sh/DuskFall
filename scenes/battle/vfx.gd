@@ -13,7 +13,8 @@ const S := preload("res://scenes/ui/ui_style.gd")
 const PFX := preload("res://scenes/battle/pixel_fx.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
-const Words := preload("res://scenes/battle/vfx_words.gd")  # 흰 글자(판정 결과·상태 걸림/풀림 취소선)
+const Words := preload("res://scenes/battle/vfx_words.gd")
+const Items := preload("res://scenes/battle/vfx_items.gd")  # 아이템 동작 효과(마시기·바르기·던지기 — on_item_use)  # 흰 글자(판정 결과·상태 걸림/풀림 취소선)
 const DMG_COL := S.DAMAGE_COL  # 단일 출처 ui_style(검토 P2-12)
 ## 피해 종류 → 효과 이름 꼬리(bolt_/hit_/area_<꼬리>)
 const FAMILY := {"fire": "fire", "cold": "cold", "lightning": "lightning", "radiant": "radiant", "necrotic": "necrotic",
@@ -91,13 +92,14 @@ func _ready() -> void:
 	EventBus.on_hp_zero.connect(_on_down)
 	EventBus.on_save.connect(_on_save)
 	EventBus.on_monster_action.connect(_on_monster)
+	EventBus.on_item_use.connect(_on_item)
 
 
 func _exit_tree() -> void:
 	for pair: Array in [[EventBus.on_after_attack_roll, _on_attack], [EventBus.on_damage_taken, _on_damage],
 			[EventBus.on_heal, _on_heal], [EventBus.on_spell_cast, _on_spell], [EventBus.on_condition_applied, _on_cond_on],
 			[EventBus.on_condition_removed, _on_cond_off], [EventBus.on_hp_zero, _on_down], [EventBus.on_save, _on_save],
-			[EventBus.on_monster_action, _on_monster]]:
+			[EventBus.on_monster_action, _on_monster], [EventBus.on_item_use, _on_item]]:
 		if pair[0].is_connected(pair[1]):
 			pair[0].disconnect(pair[1])
 
@@ -342,6 +344,10 @@ func _on_attack(res: Dictionary) -> void:
 			if hit:
 				_play("hit_" + str(_pending_bolt["fam"]), _foot(t), {"delay": fly, "light": _pending_bolt["fam"], "power": 0.8})
 			_pending_bolt = {}
+	elif atk.get("thrown", false) or atk.has("object_art"):
+		fly = Items.thrown_attack(self, a, t, atk, Items.THROW_RELEASE if rig else MONSTER_HIT, hit)  # 던진 무기·물체: 돌며 나는 그림
+		if hit:
+			_play("blunt" if atk.has("object_art") else "hit", _foot(t), {"delay": fly, "light": "holy", "power": 0.4})
 	elif str(atk.get("kind", "melee")) == "ranged":
 		if rig:
 			Sfx.play("bow_draw")
@@ -422,8 +428,9 @@ static func text_pop(t: float) -> float:
 
 func _on_heal(info: Dictionary) -> void:
 	if scene.views.has(info.get("target")) and int(info.get("amount", 0)) > 0:
-		_play("heal", _foot(info["target"]), {"light": "heal", "power": 0.5})
-		_text_fx(info["target"], "+%d" % int(info["amount"]), 0.0, 1.0, Color(0.5, 0.95, 0.5))
+		var d := _delay_for(info["target"])  # 물약을 마시는·병이 떨어지는·주문이 나가는 순간에
+		_play("heal", _foot(info["target"]), {"light": "heal", "power": 0.5, "delay": d})
+		_text_fx(info["target"], "+%d" % int(info["amount"]), d, 1.0, Color(0.5, 0.95, 0.5))
 
 
 func _on_spell(ctx: Dictionary) -> void:
@@ -456,6 +463,10 @@ func _on_spell(ctx: Dictionary) -> void:
 ## 몬스터 내성 행동(숨결 등) — scenes/battle/vfx_monster.gd
 func _on_monster(ctx: Dictionary) -> void:
 	preload("res://scenes/battle/vfx_monster.gd").on_action(self, ctx)
+
+
+func _on_item(ctx: Dictionary) -> void:
+	Items.on_use(self, ctx)
 
 
 ## 범위 주문의 바닥 고리 가운데·반지름(유닛)·꼬리 — 바닥 고리가 없는 주문은 빈 사전. _spell_fx와 같은 자리 계산.
@@ -630,7 +641,7 @@ func _on_cond_on(c: Object, id: String) -> void:
 	if st.has(id):
 		return
 	var pair: Array = STATUS_FX[id]
-	var e := _play(pair[0], _foot(c), {"max_life": 1e9, "light": "fire" if id == "burning" else "", "power": 0.35, "radius": 1.2})
+	var e := _play(pair[0], _foot(c), {"max_life": 1e9, "light": "fire" if id == "burning" else "", "power": 0.35, "radius": 1.2, "delay": _delay_for(c)})  # 탄·병이 닿을 때
 	if e.is_empty():
 		return
 	e["follow"] = c
@@ -666,6 +677,8 @@ func _on_down(info: Dictionary) -> void:
 
 ## 불 표면 칸마다 불꽃(도트 효과 ground_fire 고리 — tools/pixelfx/src/fx/fire/ground-flames.js, 이 게임용으로 만든 효과 — 칸마다 자리·박자 다르게). 맵이 바뀔 때 부른다.
 func sync_surfaces() -> void:
+	if scene.get("map_view") != null and scene.map_view.held_ms > Time.get_ticks_msec():
+		return  # 던진 병이 아직 날아가는 중(map_view.hold)
 	var g: Node = scene.world["grid"]
 	var want := {}
 	for c in g.layer_cells():  # 표면 있는 칸만(_refresh마다 불려 큰 맵에서 온 칸을 훑으면 렉)
@@ -776,6 +789,13 @@ func _step_arrow(e: Dictionary, t: float) -> void:
 	var b: Vector3 = e["to"]
 	var h: float = e["arc"]
 	spr.position = a.lerp(b, u) + Vector3.UP * (4.0 * h * u * (1.0 - u))
+	if e.has("spin"):  # 던진 것(vfx_items.toss): 90°씩 돈 그림 4장을 번갈아
+		var texs: Array = e["spin"]
+		spr.texture = texs[posmod(int(t * float(e["spin_rate"])), texs.size())]
+		spr.visible = true
+		if e.get("fade", false):
+			spr.modulate.a = clampf((1.0 - u) / 0.3, 0.0, 1.0)
+		return
 	var tan := (b - a) + Vector3.UP * (4.0 * h * (1.0 - 2.0 * u))
 	var cb := _cam_basis()
 	var ang := atan2(tan.dot(cb.y), tan.dot(cb.x))

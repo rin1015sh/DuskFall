@@ -53,6 +53,8 @@ signal on_spell_cast(ctx: Dictionary)
 signal on_weapon_action(ctx: Dictionary)
 ## 몬스터 내성 행동(숨결·지옥불·생명 흡수·거미줄 등 — 공격 굴림 없음)을 쓴다(화면 — 판정 전, {monster, action(데이터), target, origin(범위 시작 칸), cells(범위 칸)})
 signal on_monster_action(ctx: Dictionary)
+## 아이템을 쓴다(마시기·먹이기·바르기·던지기·뿌리기 — 화면, 비용을 낸 뒤·효과 전, {creature, verb, item(id), target, cell})
+signal on_item_use(ctx: Dictionary)
 ## 상태가 붙음
 signal on_condition_applied(creature: Object, condition_id: String)
 ## 상태가 풀림

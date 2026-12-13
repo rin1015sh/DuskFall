@@ -346,6 +346,7 @@ static func throw_gear(world: Dictionary, c: Node, item_id: String, cell: Vector
 		c.turn["attacks_left"] = c.attacks_per_action
 	c.turn["attacks_left"] -= 1
 	Interact.give(world, item_id, -1, c)  # 하나 빼기(0이면 지움·무게 갱신)
+	EventBus.on_item_use.emit({"creature": c, "verb": "throw", "item": item_id, "cell": cell})  # 화면: 판정 전에(떨어지는 순간에 맞추게)
 	var out := {"ok": true}
 	# BG3 투척물: 반경 radius 칸(규칙 범위 N + 0.5) 안 모든 생물, 고정 DC(dc, 없으면 8 + 민첩 + 숙련), save가 없으면 내성 없이 fail 효과
 	var cells: Array[Vector2i] = [cell]
@@ -378,6 +379,7 @@ static func spread_gear(world: Dictionary, c: Node, item_id: String, cell: Vecto
 	if not spend(c, "action"):
 		return _fail("행동이 없다")
 	Interact.give(world, item_id, -1, c)  # 하나 빼기(0이면 지움·무게 갱신)
+	EventBus.on_item_use.emit({"creature": c, "verb": "spread", "item": item_id, "cell": cell})  # 화면
 	var cells: Array = []
 	var n := int(sp.get("size", 1))
 	for dy in n:
@@ -819,7 +821,8 @@ static func drop_item(grid: Node, cell: Vector2i, item_id: String) -> Vector2i:
 	return at
 
 
-static func throw_object(world: Dictionary, c: Node, target: Node, weight_kg: float, range_tiles: int = -1) -> Dictionary:
+## art: 던진 물체 그림 키(화면 — 공격 정보 object_art로 넘긴다, 규칙엔 안 쓴다)
+static func throw_object(world: Dictionary, c: Node, target: Node, weight_kg: float, range_tiles: int = -1, art: String = "") -> Dictionary:
 	if weight_kg > Physics.max_throw_kg(c):
 		return _fail("너무 무겁다")
 	var grid: Node = world["grid"]
@@ -838,7 +841,8 @@ static func throw_object(world: Dictionary, c: Node, target: Node, weight_kg: fl
 	var dice := Physics.throw_damage_dice(weight_kg)
 	# 피해는 공격 한 번으로 굴린다(치명타 두 배·집중·사망 내성 한 번 — 2026-11-24 버그 수정)
 	var atk := {"name": "던지기", "bonus": c.ability_mod("str") + brawl, "kind": "ranged", "weapon": false,
-		"damage": [{"dice": dice if extra == 0 else "%s%+d" % [dice, extra], "damage_type": "bludgeoning"}]}
+		"damage": [{"dice": dice if extra == 0 else "%s%+d" % [dice, extra], "damage_type": "bludgeoning"}],
+		"object_art": art if art != "" else "object", "object_kg": weight_kg}  # 화면: 던진 물체 그림·무게(vfx_items — 화살 대신)
 	var ctx: Dictionary = grid.attack_context(c, target)
 	if is_threatened(world, c):
 		ctx["disadvantage"].append("근접 위협")
@@ -856,6 +860,7 @@ static func drink_potion(c: Node, effects: Array, target: Node = null, world: Di
 		return _fail("인접한 대상만")
 	if not spend(c, load("res://scripts/rules/consumables.gd").cost(item, who != c)):
 		return _fail("비용이 없다")
+	EventBus.on_item_use.emit({"creature": c, "verb": "drink" if who == c else "feed", "item": str(item.get("id", "")), "target": who})  # 화면: 효과 전에
 	load("res://scripts/rules/consumables.gd").apply(who, item if not item.is_empty() else {"effects": effects})  # 물약·영약·술
 	return {"ok": true}
 

@@ -31,6 +31,8 @@
   쓰러짐(down — 무릎 꺾임 → 뒤로 넘어져 누운 채, 화면 가로로 눕게 넘어지며 돈다; actor_view는 인형이면 판을 돌리지 않고 이 동작). 확인 시트: `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --species= --anim=idle,walk`.
 - 무기 스킬 동작(2026-12-12): 무기 액션 48개(data/rules/weapon_actions.json)마다 동작 이름 = 액션 id(wa_sweep 등), 근접은 두손 변형 _2h(쉬는 자세만 두손 쥔 자세, 왼팔은 IK), 원거리는 `"ranged": true`(활·석궁 — 놓는 순간 0.5), 원거리 무기로 쓴 기법·묘기는 wa_shot.
   만드는 곳 tools/skill_motions.py(동작을 짧게 적어 body_templates.json 보통 체형 doll_anims에 써 넣음 — 손으로 고치지 말고 이 파일을 고쳐 다시 돌린다). 근접 맞음 키 0.26·원거리 놓음 0.5(vfx 박자, tests/test_skill_motions.gd가 검사).
+  아이템 동작(2026-12-13 — 같은 파일 ITEM_MOTIONS, 두손 변형 없음): item_drink·item_feed·item_coat·item_throw·item_heave·item_toss, 박자는 vfx_items 상수(ANIM_LEN — tests/test_item_fx.gd가 길이 검사).
+  손 소품 scenes/battle/doll_prop.gd: 병(FLASK)·작은 병(VIAL — 바르기, 왼손)·자루(POUCH)를 손 관절 아래 item_prop으로 붙이고 그 손 무기를 숨김(clear가 되돌림), 축은 손 +z(아래팔을 들면 위) — 손 공(반지름 ≈ 2.2) 너머에 둬야 안 묻힘. 시트 `doll_sheet --prop=flask|vial|pouch`.
   몸 돌기 키 spin([초, [도, 0, 0]] — doll_rig._yaw가 바라보는 쪽에 더함: 휩쓸기·쓸어 베기·넘어뜨리기·현혹 사격·베기 묘기).
   규칙 → 화면: 공격 attack["weapon_action"] = 액션 id(_weapon_action·_special_attack·반격), 정밀 공격 res["precision"], 모든 무기 액션 EventBus.on_weapon_action({creature, key, target})(자세·지휘·도발처럼 공격 없는 것도 — 밀고 들어가기는 scripts/rules/weapon_reactions.gd).
   actor_view._skill_anim(공격 신호 — 동작의 ranged가 공격 종류와 맞을 때만)·_on_weapon_action(같은 프레임에 이미 튼 wa_ 동작이면 그대로). 확인 `doll_sheet -- --anim=wa_sweep,wa_impale --times=0.1,0.18,0.26,0.36,0.5,0.7 --weapon=greatsword`.

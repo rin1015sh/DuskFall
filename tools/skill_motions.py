@@ -279,6 +279,52 @@ MOTIONS = {
                                   after=[(0.68, {"weapon_l": [90, 0, 30], "shoulder_l": [-60, 0, 10]})])),
 }
 
+# 아이템 동작(2026-12-13 — 무기 대신 손 소품 doll_prop, 두손 변형 없음). 박자는 scenes/battle/vfx_items.gd 상수와 맞춘다:
+# 마시기 0.6(DRINK_AT) · 먹이기 0.55(FEED_AT) · 바르기 0.6(COAT_AT) · 던지기·들어 던지기·흩뿌리기 0.3에 손을 떠남(THROW_RELEASE).
+ITEM_MOTIONS = {
+    "item_drink": melee(1.0, [  # 병을 가슴께로 → 입에 대고 → 고개·병을 젖혀 마심 → 내림
+        (0.15, {"shoulder_r": [-50, 0, -10], "elbow_r": [-100, 0, 0]}),
+        (0.35, {"shoulder_r": [-62, 30, 2], "elbow_r": [-135, 0, 0], "head": [-4, 0, 0]}),
+        (0.55, {"shoulder_r": [-105, 36, 6], "elbow_r": [-125, 0, 0], "head": [-24, 0, 0], "chest": [-8, 0, 0]}),
+        (0.75, {"shoulder_r": [-112, 36, 6], "elbow_r": [-122, 0, 0], "head": [-26, 0, 0], "chest": [-9, 0, 0]}),
+        (0.88, {"shoulder_r": [-40, 0, -10], "elbow_r": [-90, 0, 0], "head": [0, 0, 0], "chest": [0, 0, 0]})]),
+    "item_feed": melee(1.0, [  # 다가서며 숙이고 병을 대상 입께로 내밈
+        (0.2, M(STEP, {"shoulder_r": [-55, 0, -8], "elbow_r": [-90, 0, 0], "chest": [6, 0, 0]})),
+        (0.45, M(LUNGE, {"shoulder_r": [-88, 6, 0], "elbow_r": [-25, 0, 0], "chest": [14, 0, 0], "head": [6, 0, 0],
+                         "shoulder_l": [-30, 0, 20], "elbow_l": [-30, 0, 0]})),
+        (0.7, M(LUNGE, {"shoulder_r": [-95, 6, 0], "elbow_r": [-35, 0, 0], "chest": [15, 0, 0]})),
+        (0.88, M(STAND, {"shoulder_r": [-30, 0, -8], "elbow_r": [-60, 0, 0], "chest": [0, 0, 0], "head": [0, 0, 0],
+                         "shoulder_l": [-4, 0, 6], "elbow_l": [-10, 0, 0]}))]),
+    "item_coat": melee(1.0, [  # 무기를 앞으로 눕혀 들고 왼손 병을 날 따라 기울여 바름
+        (0.2, {"shoulder_r": [-55, 30, -4], "elbow_r": [-70, 0, 0], "weapon_r": [100, 0, -60], "chest": [6, 10, 0], "head": [10, 0, 0],
+               "shoulder_l": [-50, -10, 6], "elbow_l": [-100, 0, 0]}),
+        (0.4, {"shoulder_l": [-70, -30, 0], "elbow_l": [-80, 0, 0]}),
+        (0.6, {"shoulder_l": [-78, -15, 0], "elbow_l": [-45, 0, 0], "head": [12, 0, 0]}),
+        (0.75, {"shoulder_l": [-72, -28, 0], "elbow_l": [-70, 0, 0]}),
+        (0.9, {"shoulder_r": [-4, 0, -6], "elbow_r": [-14, 0, 0], "weapon_r": [120, 0, 0], "chest": [0, 0, 0], "head": [0, 0, 0],
+               "shoulder_l": [-4, 0, 6], "elbow_l": [-10, 0, 0]})]),
+    "item_throw": melee(0.8, [  # 어깨 위로 젖혔다가 앞으로 던지고 따라 숙임
+        (0.16, M({"hip_l": [-8, 0, 0], "hip_r": [14, 0, 0], "hips_pos": [0, -0.6, -0.8]},
+                 {"shoulder_r": [-165, -30, -22], "elbow_r": [-95, 0, 0], "chest": [-10, -28, 0], "head": [0, 20, 0],
+                  "shoulder_l": [-70, 0, 20], "elbow_l": [-20, 0, 0]})),
+        (0.3, M(LUNGE, {"shoulder_r": [-105, 18, -4], "elbow_r": [-12, 0, 0], "chest": [14, 20, 0], "head": [2, -14, 0],
+                        "shoulder_l": [-20, 0, 25], "elbow_l": [-30, 0, 0]})),
+        (0.45, M(LUNGE, {"shoulder_r": [-55, 30, 0], "elbow_r": [-18, 0, 0], "chest": [18, 26, 0], "head": [4, -18, 0]})),
+        (0.66, {})]),
+    "item_heave": melee(0.9, [  # 무거운 것: 두 손으로 머리 위로 들어 올려 앞으로 내던짐
+        (0.18, M(CROUCH, {"shoulder_r": [-190, 0, -12], "elbow_r": [-60, 0, 0], "shoulder_l": [-190, 0, 12], "elbow_l": [-60, 0, 0],
+                          "chest": [-14, 0, 0], "head": [-6, 0, 0]})),
+        (0.3, M(LUNGE, {"shoulder_r": [-100, 0, -10], "elbow_r": [-10, 0, 0], "shoulder_l": [-100, 0, 10], "elbow_l": [-10, 0, 0],
+                        "chest": [18, 0, 0], "head": [4, 0, 0]})),
+        (0.48, M(LUNGE, {"shoulder_r": [-60, 0, -10], "shoulder_l": [-60, 0, 10], "chest": [22, 0, 0]})),
+        (0.72, {})]),
+    "item_toss": melee(0.7, [  # 아래로 흔들어 흩뿌림
+        (0.15, M(STEP, {"shoulder_r": [24, 0, -10], "elbow_r": [-20, 0, 0], "chest": [8, 0, 0]})),
+        (0.3, M(STEP, {"shoulder_r": [-72, 0, -6], "elbow_r": [-12, 0, 0], "chest": [4, 0, 0]})),
+        (0.42, {"shoulder_r": [-90, 0, -4], "elbow_r": [-8, 0, 0]}),
+        (0.58, {})]),
+}
+
 
 def build(m: dict, two: bool) -> dict:
     rest = dict(REST)
@@ -339,10 +385,14 @@ def main() -> None:
         anims[name] = build(m, False)
         if not m.get("bow") and not m.get("ranged"):
             anims[name + "_2h"] = build(m, True)
+    for name, m in ITEM_MOTIONS.items():
+        a = build(m, False)
+        a.pop("ranged", None)
+        anims[name] = a  # 아이템 동작: 손 소품을 쥐니 두손 변형 없음
     with open(PATH, "w") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print("동작 %d개(+ 두손 변형) → %s" % (len(MOTIONS), PATH))
+    print("동작 %d개(+ 두손 변형) · 아이템 동작 %d개 → %s" % (len(MOTIONS), len(ITEM_MOTIONS), PATH))
 
 
 if __name__ == "__main__":
