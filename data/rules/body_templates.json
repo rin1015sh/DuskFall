@@ -726,7 +726,7 @@
         "shoulder": 7.5,
         "waist": 5.5,
         "depth": 4.2,
-        "arm": 21,
+        "arm": 17,
         "arm_r": 2.1,
         "leg_r": 2.6
       },
@@ -55841,7 +55841,7 @@
         "shoulder": 6.2,
         "waist": 5.0,
         "depth": 3.8,
-        "arm": 16,
+        "arm": 13,
         "arm_r": 1.9,
         "leg_r": 2.3
       }
@@ -56570,7 +56570,7 @@
         "shoulder": 8.6,
         "waist": 7.4,
         "depth": 5.2,
-        "arm": 18,
+        "arm": 15,
         "arm_r": 2.5,
         "leg_r": 3.0
       }

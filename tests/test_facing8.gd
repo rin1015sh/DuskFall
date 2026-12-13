@@ -119,7 +119,7 @@ func test_bow_faces_screen() -> void:
 	for f: int in [0, 3]:
 		d.set_facing(f)
 		d.pose("attack_ranged", 0.5)
-		var b2 := Doll._rel(d.j["weapon_l"]).basis.orthonormalized()
+		var b2 := Doll._rel(preload("res://scenes/battle/doll_bow.gd").bow_node(d)).basis.orthonormalized()  # 당길 때는 활 마디가 과녁 쪽으로 선다
 		assert_true(absf(b2.z.x) > 0.35, "방향 %d: 쏘기 — 앞·뒷모습에서도 휜 면이 보임 (%s)" % [f, b2.z])
 
 

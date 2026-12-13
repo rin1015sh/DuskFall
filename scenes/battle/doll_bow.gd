@@ -11,7 +11,11 @@ const LIMB_W := 2.0  # 활대 굵기(도트 2개 — 1.3·1.6이면 끊겨 보�
 const BELLY := 0.12  # 배 깊이 = 길이 × 이 값(끝이 줌통보다 이만큼 뒤)
 const CANT := 14.0  # 쏠 때 활을 바깥으로 눕히는 각(도) — 앞모습에서도 활대 선이 비스듬히 보이게
 const SCREEN_CHEAT := 45.0  # 앞·뒤로 쏠 때 활 면을 화면 쪽으로 돌리는 각(도)
-const ARROW_K := 0.62  # 화살 길이 = 활 길이 × 이 값
+const ARROW_K := 0.62
+const AIM_TURN := 50.0  # 앞·뒤로 쏠 때 몸을 트는 각(도)
+const STRING_PX := 1.0  # 시위 화면 굵기(화소)
+const DRAW_K := 0.4  # 가득 당긴 길이 = 활 길이 × 이 값(실제 활 비율 — 더 당기면 손이 어깨 뒤로 가 몸에 묻힌다)
+const ELBOW_POLE := Vector3(0.9, 0.35, -0.5)  # 당기는 팔꿈치: 바깥·위·뒤로 들어(몸에 묻히지 않게)  # 화살 길이 = 활 길이 × 이 값
 
 
 static func build(r: Node3D, g: Node3D, w: Dictionary, L0: float, m: Dictionary, form: Dictionary, has_trim: bool, c: Color) -> float:
@@ -33,7 +37,7 @@ static func build(r: Node3D, g: Node3D, w: Dictionary, L0: float, m: Dictionary,
 		var n := Node3D.new()
 		n.name = nm
 		g.add_child(n)
-		r._box(n, Vector3(1.0, 1.0, 1.0), sm, Vector3(0, 0.5, 0))  # 길이 1 — 마디 크기로 늘림
+		r._box(n, Vector3(1.0, 1.0, 1.0), sm, Vector3(0, 0.5, 0))  # 1×1×1 — _set_string이 화면 1화소 굵기·길이로 늘림
 		parts[nm] = n
 	var arrow := Node3D.new()
 	arrow.name = "nocked_arrow"
@@ -45,22 +49,48 @@ static func build(r: Node3D, g: Node3D, w: Dictionary, L0: float, m: Dictionary,
 	arrow.visible = false
 	parts["arrow"] = arrow
 	g.set_meta("bow", {"tip": tip, "nock": Vector3(0, 0, -belly), "arrow_len": al, "parts": parts})
-	_set_string(g, Vector3(0, 0, -belly))
+	g.set_meta("len", L)
 	return L
 
 
-## 시위 두 토막을 끝 → 깍지 자리(활 좌표)로
-static func _set_string(g: Node3D, nock: Vector3) -> void:
+## 시위 두 토막을 끝 → 깍지 자리(활 좌표)로. 카메라를 보는 띠로, 화면 굵기는 늘 1화소(인형 창 1화소 = 세계 1단위 —
+## 몸 배율로 나눔). 비스듬한 줄은 띠 굵기를 cos만큼 줄여 줄마다 1화소만 칠해지게(45°면 0.71 — 1이면 계단이 2화소로 뭉친다).
+static func _set_string(r: Node3D, g: Node3D, nock: Vector3) -> void:
 	var b: Dictionary = g.get_meta("bow")
 	var tip: Vector3 = b["tip"]
+	var gt: Transform3D = r._rel(g)
+	var cam: Camera3D = r.get("cam")
+	var cb: Basis = r._rel(cam).basis.orthonormalized() if cam != null else Basis.IDENTITY  # 인형 창 카메라(인형 좌표 = 창 화소)
+	var cx: Vector3 = cb.x
+	var cy: Vector3 = cb.y
+	var view: Vector3 = cb.z
+	var nw: Vector3 = gt * nock
+	var inv := gt.affine_inverse()
 	for k in 2:
 		var n: Node3D = b["parts"]["string_a" if k == 0 else "string_b"]
-		var a := Vector3(tip.x, tip.y * (1.0 if k == 0 else -1.0), tip.z)
-		var d := a - nock
-		var y := d.normalized()
-		var x := Vector3.RIGHT if absf(y.dot(Vector3.RIGHT)) < 0.9 else Vector3.FORWARD
-		x = (x - y * y.dot(x)).normalized()
-		n.transform = Transform3D(Basis(x, y * d.length(), x.cross(y)), nock)  # 자기 y축만 늘림(Basis.scaled는 부모 축으로 늘린다)
+		var aw: Vector3 = gt * Vector3(tip.x, tip.y * (1.0 if k == 0 else -1.0), tip.z)
+		var d := aw - nw
+		var ds := Vector2(d.dot(cx), d.dot(cy))
+		var w := STRING_PX * (maxf(absf(ds.x), absf(ds.y)) / maxf(ds.length(), 0.001))  # 화면 굵기 1화소(비스듬하면 cos만큼)
+		var across := d.cross(view)
+		across = cx if across.length() < 0.001 else across.normalized()
+		var t := Transform3D(Basis(across * w, d, view * 0.3), nw)
+		n.transform = inv * t
+
+
+## 활 쏘기 몸 틀기(doll_rig._yaw): 카메라 쪽·먼 쪽으로 쏘면(앞·뒷모습) 당기는 팔이 몸에 가려 안 보인다 —
+## draw 키가 있는 동작에서 활을 든 동안 몸을 AIM_TURN만큼 틀어 3/4 모습으로(옆모습은 그대로). 화살은 과녁으로 날아간다(그림만).
+static func aim_turn(r: Node3D, name: String, t: float, base: float) -> float:
+	var a: Dictionary = r.anims().get(name, {})
+	var keys: Dictionary = a.get("keys", {})
+	if not keys.has("draw") or bow_node(r) == null:
+		return 0.0
+	var length := float(a.get("length", 1.0))
+	var tt := minf(t, length)
+	var w := clampf(minf(tt / 0.15, (length - tt) / 0.15), 0.0, 1.0)  # 들 때 틀고 끝에 돌아옴
+	var s2 := sin(2.0 * base)  # 옆모습(±90°) 쪽으로 튼다 — 대각선은 가까운 옆모습으로, 정면·정뒤(0)는 활 쥔 손이 화면 바깥으로(+)
+	var sg := 1.0 if absf(s2) < 0.01 else signf(s2)
+	return deg_to_rad(AIM_TURN) * w * absf(cos(base)) * sg
 
 
 ## 활 g(왼손 무기 관절 아래 마디 — doll_weapon의 g)
@@ -85,14 +115,14 @@ static func draw(r: Node3D, keys: Dictionary, tt: float, step: bool) -> bool:
 	var arrow: Node3D = b["parts"]["arrow"]
 	var nock0: Vector3 = b["nock"]
 	if not keys.has("draw"):
-		_set_string(g, nock0)
+		_set_string(r, g, nock0)
 		arrow.visible = false
 		return false
 	var dv: Vector3 = r._sample3(keys["draw"], tt, step)
 	var amt := dv.x
 	var released := dv.y > 0.5
 	if amt <= 0.001 and not released:
-		_set_string(g, nock0)
+		_set_string(r, g, nock0)
 		arrow.visible = false
 		return false
 	var w: Node3D = g.get_parent()
@@ -105,8 +135,10 @@ static func draw(r: Node3D, keys: Dictionary, tt: float, step: bool) -> bool:
 	# 카메라 쪽·먼 쪽으로 쏠 때는 활이 모로 서 선 하나로 보인다 — 활 면을 화면 쪽으로 최대 SCREEN_CHEAT만큼 돌린다
 	# (시위·화살은 손까지 이어지니 어긋나 보이지 않는다)
 	var toward := absf(fwd.z) / maxf(Vector2(fwd.x, fwd.z).length(), 0.001)
-	var sx := signf(grip.x - chest.x) if absf(grip.x - chest.x) > 0.3 else 1.0
-	fwd = fwd.rotated(Vector3.UP, -deg_to_rad(SCREEN_CHEAT) * toward * sx)  # 앞·뒷모습 모두 같은 쪽(활 쥔 손 바깥)으로
+	var sx := signf(fwd.x) if absf(fwd.x) > 0.05 else (signf(grip.x - chest.x) if absf(grip.x - chest.x) > 0.3 else 1.0)
+	var sz := 1.0 if fwd.z >= 0.0 else -1.0
+	var cheat := minf(deg_to_rad(SCREEN_CHEAT) * toward, atan2(absf(fwd.z), absf(fwd.x)))  # 화면 가로축을 넘어가지 않게
+	fwd = fwd.rotated(Vector3.UP, cheat * sx * sz)  # 늘 화면 가로축(가까운 옆) 쪽으로 — 몸을 튼 뒤에도 되돌리지 않는다
 	var up := (Vector3.UP - fwd * fwd.dot(Vector3.UP)).normalized()
 	var side := fwd.cross(up).normalized()  # 활 쥔 손 바깥(왼쪽) — 인형 방향과 상관없이 과녁 기준
 	up = up.rotated(fwd, deg_to_rad(-CANT))
@@ -120,15 +152,15 @@ static func draw(r: Node3D, keys: Dictionary, tt: float, step: bool) -> bool:
 	var anchor := head + Vector3(0, -2.5, 0) - side * 1.2
 	anchor = grip + fwd * fwd.dot(anchor - grip) + (anchor - grip - fwd * fwd.dot(anchor - grip)) * 0.25  # 과녁선 가까이(시위가 활 면 안에)
 	if released and amt < 1.0:  # 놓은 뒤 팔이 동작 키로 돌아오는 동안: 활은 겨눈 채, 시위는 곧게
-		_set_string(g, nock0)
+		_set_string(r, g, nock0)
 		arrow.visible = false
 		return true
-	var hand: Vector3 = nock_w.lerp(anchor, minf(amt, 1.0))
-	if amt > 1.0:
-		hand = anchor + (anchor - nock_w).normalized() * (amt - 1.0) * nock_w.distance_to(anchor)
-	r._ik_arm("r", hand)
+	var pull := anchor - nock_w
+	var full := minf(pull.length(), float(g.get_meta("len", 30.0)) * DRAW_K)  # 활 크기에 맞는 당김 길이
+	var hand: Vector3 = nock_w + pull.normalized() * full * amt  # amt > 1(놓은 뒤 따라 빠짐)도 같은 줄로
+	r._ik_arm("r", hand, ELBOW_POLE)
 	var hand_real: Vector3 = r._rel(r.j["hand_r"]).origin
-	_set_string(g, nock0 if released else gt.affine_inverse() * hand_real)
+	_set_string(r, g, nock0 if released else gt.affine_inverse() * hand_real)
 	arrow.visible = not released and amt > 0.05
 	if arrow.visible:
 		var tail: Vector3 = gt.affine_inverse() * hand_real

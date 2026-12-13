@@ -75,6 +75,7 @@ const _Bow := preload("res://scenes/battle/doll_bow.gd")
 func _yaw(name: String, t: float) -> float:
 	var base := deg_to_rad(Facing8.yaw(facing))
 	var target := deg_to_rad(Facing8.fall_yaw(facing))
+	base += _Bow.aim_turn(self, name, t, base)  # 활 쏘기: 앞·뒤로 쏠 때 몸을 3/4으로 틂(당기는 팔이 몸에 묻히지 않게)
 	if name == "down":
 		return lerp_angle(base, target, clampf(t / 0.3, 0.0, 1.0))
 	if name == "rise":  # 누운 방향에서 일어나며 바라보던 쪽으로
@@ -846,7 +847,7 @@ static func _rel(n: Node3D) -> Transform3D:
 
 
 ## 두 마디 팔 맞추기(IK): 어깨 → 팔꿈치 → 손이 target(세계 좌표)에 닿게 어깨·팔꿈치를 돌린다. 팔꿈치는 바깥·아래·뒤로 굽는다.
-func _ik_arm(sd: String, target: Vector3) -> void:
+func _ik_arm(sd: String, target: Vector3, pole_hint := Vector3.ZERO) -> void:  # pole_hint: 팔꿈치가 향할 쪽(몸통 좌표, 바깥 = 그 팔 쪽 x)
 	var sh_n: Node3D = j["shoulder_" + sd]
 	var el_n: Node3D = j["elbow_" + sd]
 	var hd_n: Node3D = j["hand_" + sd]
@@ -859,7 +860,7 @@ func _ik_arm(sd: String, target: Vector3) -> void:
 	var dist := clampf(to.length(), absf(a - b) + 0.01, a + b - 0.01)
 	var dir := to.normalized()
 	var side := 1.0 if sd == "l" else -1.0
-	var pole := Vector3(side * 0.6, -0.6, -0.5).normalized()  # 팔꿈치가 향할 쪽
+	var pole := (Vector3(side * 0.6, -0.6, -0.5) if pole_hint == Vector3.ZERO else Vector3(side * absf(pole_hint.x), pole_hint.y, pole_hint.z)).normalized()  # 팔꿈치가 향할 쪽
 	var cos_a := clampf((a * a + dist * dist - b * b) / (2.0 * a * dist), -1.0, 1.0)
 	var bend_axis := dir.cross(pole - dir * dir.dot(pole)).normalized()
 	if bend_axis.length() < 0.01:
