@@ -529,6 +529,16 @@
           "$comment": "행동 아이콘 문양(scenes/ui/action_icons.gd)",
           "type": "string"
         },
+        "fx": {
+          "$comment": "화면 효과(scenes/battle/vfx_features.gd — 없으면 glyph로 고름): theme 효과 갈래(THEMES 키), family 원소 꼬리(vfx.FAMILY 값), area 둘레 반지름(칸 — 바닥 판)",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "theme": {"type": "string"},
+            "family": {"type": "string"},
+            "area": {"type": "number"}
+          }
+        },
         "target": {
           "enum": [
             "self",

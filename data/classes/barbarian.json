@@ -97,7 +97,7 @@
   ],
   "features": [
     {
-      "id": "rage",
+      "id": "rage", "fx": {"theme": "rage"},
       "name": {
         "ko": "분노",
         "en": "Rage"
@@ -334,7 +334,7 @@
           "source": "original"
         },
         {
-          "id": "intimidating_presence",
+          "id": "intimidating_presence", "fx": {"theme": "shout", "family": "necrotic"},
           "name": {
             "ko": "위협적인 존재감",
             "en": "Intimidating Presence"
@@ -349,7 +349,7 @@
           "source": "original"
         },
         {
-          "id": "maintain_intimidation",
+          "id": "maintain_intimidation", "fx": {"theme": "fear"},
           "name": {
             "ko": "위협 유지",
             "en": "Maintain Intimidating Presence"
@@ -517,7 +517,7 @@
           "source": "original"
         },
         {
-          "id": "inciting_howl",
+          "id": "inciting_howl", "fx": {"theme": "shout", "family": "fire", "area": 3},
           "name": {
             "ko": "선동의 울부짖음",
             "en": "Inciting Howl"
@@ -767,7 +767,7 @@
           "source": "original"
         },
         {
-          "id": "wild_bolt_of_light",
+          "id": "wild_bolt_of_light", "fx": {"family": "radiant"},
           "name": {
             "ko": "빛의 화살",
             "en": "Bolt of Light"
@@ -981,7 +981,7 @@
           "source": "original"
         },
         {
-          "id": "elemental_cleaver",
+          "id": "elemental_cleaver", "fx": {"family": "fire"},
           "name": {
             "ko": "원소 쪼개기",
             "en": "Elemental Cleaver"

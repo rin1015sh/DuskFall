@@ -65,7 +65,9 @@ static func use(world: Dictionary, creature: Node, feature_id: String, target: V
 			return {"ok": false, "reason": "남은 횟수가 없다"}
 		res_id = str(alt["resource"])
 		pay_n = int(alt.get("amount", 1))
+	EventBus.on_feature_use.emit({"phase": "start", "creature": creature, "feature": f, "target": target})  # 화면: 효과 숫자를 몸짓 박자에
 	var r := run(f["script"], {"world": world, "self": creature, "target": target, "opts": opts, "feature": f})
+	EventBus.on_feature_use.emit({"phase": "done", "creature": creature, "feature": f, "target": target, "ok": r.get("ok", false)})
 	if r.get("ok", false):
 		Combat.spend(creature, cost)
 		if res_id != "" and not r.get("keep_resource", false):

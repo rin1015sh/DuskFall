@@ -36,6 +36,10 @@
   표면은 병이 떨어질 때 보이게 map_view.held_ms 동안 바뀐 칸 그리기를 미룸(vfx_items._hold_map — 풀 때 refresh + sync_surfaces, 안전장치 실제 5초). 병 색 = 회복 빨강·꼬리 색·표면 액체 색·id로 고른 색.
   던진 무기·물체 공격(공격 정보 thrown·object_art — combat.throw_object art 인자)도 화살 대신 같은 포물선(창·투창은 화살 그림), 인형은 item_throw(10kg↑ 물체는 두 손 item_heave)·던진 무기는 손에서 잠깐 숨김.
   상태 고리 효과(불붙음 등)도 탄·병이 닿을 때(_on_cond_on — _delay_for). 소리 throw·glass_break·drink(audio.json). 캡처: `--combat --give=<아이템> --do=act:<행동 키>@x,y --do_by=fighter --do_from=x,y`.
+  클래스 기능(2026-12-13, scenes/battle/vfx_features.gd — Features.use가 EventBus.on_feature_use를 스크립트 전 phase start(박자만: _text_delay = CAST_RELEASE, 둘레면 _pending_area)·뒤 done {ok}로):
+  갈래 THEMES(heal·buff·guard·rage·surge·song·sense·shadow·arcane·nature·poof·move·fear·turn·charm·mark·shout·strike·bolt·burst·cone·weapon·sun)는 데이터 fx.theme > 문양 glyph(GLYPH_THEME) — 클래스 이름은 코드에 없음.
+  fx.family = 원소 꼬리(빛 색·hit_/bolt_ 그림), fx.area = 자기 둘레 바닥 판 반지름(칸). 갈래마다 인형 동작(cast·cast_point·wa_gather_strength·wa_m_rally·wa_set_stance)과 효과(대상 또는 자신), move는 자리가 1.5칸 넘게 바뀌면 떠난 자리·닿은 자리.
+  기능이 공격·주문을 일으켰으면(vfx._on_attack·_on_spell이 _feat covered) 몸짓·맞음 효과는 그 신호에 맡긴다(연타·기 주문 등 겹치지 않게).
   캡처: `--fx=이름,이름 --fx_lead=<프레임>`(기준 생물 옆에 늘어놓기, `area:<꼬리>:<반지름>[:dx:dz]` = 범위 효과), 캡처 중엔 효과 시계를 1/30초씩(vfx.fixed_dt).
 
 - 오토로드: `RulesDB`(JSON 로드·스키마 검사), `Dice`(시드 난수·굴림 로그), `EventBus`(훅 시그널), `Sfx`(효과음 — 표현 계층 scenes/audio/sfx.gd, 표 data/rules/audio.json:

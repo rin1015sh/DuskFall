@@ -171,7 +171,7 @@
       }
     },
     {
-      "id": "patient_defense",
+      "id": "patient_defense", "fx": {"theme": "guard"},
       "name": {
         "ko": "인내의 방어",
         "en": "Patient Defense"
@@ -541,7 +541,7 @@
           "source": "original"
         },
         {
-          "id": "ki_resonation_blast",
+          "id": "ki_resonation_blast", "fx": {"family": "arcane"},
           "name": {
             "ko": "기 공명: 폭발",
             "en": "Ki Resonation: Blast"
@@ -940,7 +940,7 @@
           "source": "original"
         },
         {
-          "id": "fangs_of_the_fire_snake",
+          "id": "fangs_of_the_fire_snake", "fx": {"family": "fire"},
           "name": {
             "ko": "불뱀의 송곳니",
             "en": "Fangs of the Fire Snake"
@@ -978,7 +978,7 @@
           "source": "original"
         },
         {
-          "id": "fist_of_unbroken_air",
+          "id": "fist_of_unbroken_air", "fx": {"family": "thunder"},
           "name": {
             "ko": "꺾이지 않는 바람의 주먹",
             "en": "Fist of Unbroken Air"
@@ -1076,7 +1076,7 @@
           "source": "original"
         },
         {
-          "id": "water_whip",
+          "id": "water_whip", "fx": {"family": "cold"},
           "name": {
             "ko": "물 채찍",
             "en": "Water Whip"

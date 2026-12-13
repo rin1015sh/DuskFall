@@ -214,7 +214,7 @@
       "handled_by": "자원 channel_divinity(2레벨 1회, 6레벨 2회, 짧은 휴식 — BG3) — 언데드 퇴치·영역 기능이 쓴다"
     },
     {
-      "id": "turn_undead",
+      "id": "turn_undead", "fx": {"family": "radiant"},
       "name": {
         "ko": "언데드 퇴치",
         "en": "Turn Undead"
@@ -329,7 +329,7 @@
           "source": "original"
         },
         {
-          "id": "preserve_life",
+          "id": "preserve_life", "fx": {"area": 6},
           "name": {
             "ko": "생명 보존",
             "en": "Preserve Life"
@@ -427,7 +427,7 @@
           "source": "original"
         },
         {
-          "id": "radiance_of_the_dawn",
+          "id": "radiance_of_the_dawn", "fx": {"family": "radiant"},
           "name": {
             "ko": "새벽의 광휘",
             "en": "Radiance of the Dawn"

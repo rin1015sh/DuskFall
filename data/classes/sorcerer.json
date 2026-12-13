@@ -729,7 +729,7 @@
           "source": "original"
         },
         {
-          "id": "tides_of_chaos",
+          "id": "tides_of_chaos", "fx": {"theme": "arcane"},
           "name": {
             "ko": "혼돈의 물결",
             "en": "Tides of Chaos"
@@ -935,7 +935,7 @@
           "source": "original"
         },
         {
-          "id": "hound_of_ill_omen",
+          "id": "hound_of_ill_omen", "fx": {"theme": "poof", "family": "necrotic"},
           "name": {
             "ko": "불길한 징조의 사냥개",
             "en": "Hound of Ill Omen"

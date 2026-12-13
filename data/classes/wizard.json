@@ -407,7 +407,7 @@
           "source": "original"
         },
         {
-          "id": "minor_conjuration",
+          "id": "minor_conjuration", "fx": {"family": "cold"},
           "name": {
             "ko": "하급 소환: 물",
             "en": "Minor Conjuration: Water"
@@ -972,7 +972,7 @@
           "source": "original"
         },
         {
-          "id": "bladesong",
+          "id": "bladesong", "fx": {"family": "arcane"},
           "name": {
             "ko": "칼날노래",
             "en": "Bladesong"

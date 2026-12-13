@@ -125,7 +125,7 @@
       "choice_kind": "feat"
     },
     {
-      "id": "second_wind",
+      "id": "second_wind", "fx": {"theme": "heal"},
       "name": {
         "ko": "재기의 숨결",
         "en": "Second Wind"
@@ -144,7 +144,7 @@
       }
     },
     {
-      "id": "action_surge",
+      "id": "action_surge", "fx": {"theme": "surge"},
       "name": {
         "ko": "행동 연쇄",
         "en": "Action Surge"

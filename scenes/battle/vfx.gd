@@ -72,6 +72,7 @@ var _status: Dictionary = {}  # 생물 → {조건 id: 효과 항목}
 var _pending_bolt: Dictionary = {}  # 주문 탄: 공격 굴림(on_after_attack_roll)이 맞았을 때만 맞는 자리 효과 {caster, fam, fly}
 var finale_t := 0.0  # 마지막 적 연출 길이(초 — battle_scene이 승리 배너를 그 뒤에 띄운다)
 var _text_delay := 0.0  # 빗나감 글자를 탄이 닿을 때 띄운다
+var _feat := {}  # 쓰는 중인 클래스 기능 {c, covered(공격·주문 신호가 그렸나), from} — vfx_features
 var _pending_area := {}  # 같은 프레임 범위 주문: {center, rad, fam, cd} — 대상마다 고리가 닿는 때까지 피해 숫자·쓰러짐을 미룬다
 var _fire: Dictionary = {}  # 칸 → Sprite3D
 ## 캡처용(battle_scene --shot): 0보다 크면 효과 시계를 프레임마다 이만큼만 넘긴다(느린 소프트웨어 그리기에서도 장면을 찍을 수 있게)
@@ -93,13 +94,15 @@ func _ready() -> void:
 	EventBus.on_save.connect(_on_save)
 	EventBus.on_monster_action.connect(_on_monster)
 	EventBus.on_item_use.connect(_on_item)
+	EventBus.on_feature_use.connect(_on_feature)
 
 
 func _exit_tree() -> void:
 	for pair: Array in [[EventBus.on_after_attack_roll, _on_attack], [EventBus.on_damage_taken, _on_damage],
 			[EventBus.on_heal, _on_heal], [EventBus.on_spell_cast, _on_spell], [EventBus.on_condition_applied, _on_cond_on],
 			[EventBus.on_condition_removed, _on_cond_off], [EventBus.on_hp_zero, _on_down], [EventBus.on_save, _on_save],
-			[EventBus.on_monster_action, _on_monster], [EventBus.on_item_use, _on_item]]:
+			[EventBus.on_monster_action, _on_monster], [EventBus.on_item_use, _on_item],
+			[EventBus.on_feature_use, _on_feature]]:
 		if pair[0].is_connected(pair[1]):
 			pair[0].disconnect(pair[1])
 
@@ -328,6 +331,8 @@ func _on_attack(res: Dictionary) -> void:
 		return
 	var atk: Dictionary = res.get("attack", {})
 	var a: Node = res["attacker"]
+	if _feat.get("c") == a:
+		_feat["covered"] = true  # 기능이 일으킨 공격 — 기능 몸짓을 겹쳐 틀지 않는다
 	var t: Node = res["target"]
 	var hit: bool = res.get("hit", false)
 	var fly := 0.0
@@ -434,6 +439,8 @@ func _on_heal(info: Dictionary) -> void:
 
 
 func _on_spell(ctx: Dictionary) -> void:
+	if _feat.get("c") == ctx.get("caster"):
+		_feat["covered"] = true  # 기능이 일으킨 주문(기 주문 등) — 주문 효과가 맡는다
 	var aim: Variant = ctx.get("aim")
 	var sp := RulesDB.get_entry("spell", str(ctx.get("spell", "")))
 	if sp.is_empty():
@@ -467,6 +474,10 @@ func _on_monster(ctx: Dictionary) -> void:
 
 func _on_item(ctx: Dictionary) -> void:
 	Items.on_use(self, ctx)
+
+
+func _on_feature(ctx: Dictionary) -> void:
+	preload("res://scenes/battle/vfx_features.gd").on_use(self, ctx)
 
 
 ## 범위 주문의 바닥 고리 가운데·반지름(유닛)·꼬리 — 바닥 고리가 없는 주문은 빈 사전. _spell_fx와 같은 자리 계산.

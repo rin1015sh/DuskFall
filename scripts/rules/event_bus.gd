@@ -55,6 +55,8 @@ signal on_weapon_action(ctx: Dictionary)
 signal on_monster_action(ctx: Dictionary)
 ## 아이템을 쓴다(마시기·먹이기·바르기·던지기·뿌리기 — 화면, 비용을 낸 뒤·효과 전, {creature, verb, item(id), target, cell})
 signal on_item_use(ctx: Dictionary)
+## 클래스 기능을 쓴다(화면 — Features.use: phase start = 스크립트 전(박자만), done = 뒤 {creature, feature(데이터), target, ok})
+signal on_feature_use(ctx: Dictionary)
 ## 상태가 붙음
 signal on_condition_applied(creature: Object, condition_id: String)
 ## 상태가 풀림

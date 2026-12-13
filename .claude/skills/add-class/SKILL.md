@@ -54,7 +54,7 @@ description: 클래스·하위 클래스·클래스 기능을 추가하거나 �
 | 능력 태그 | `caps: [...]` | 엔진이 검사하는 메커니즘(행운·추가 보너스 행동·등반·소마법 강화 등 — `capabilities.json`) |
 | 부여 | `grants: {attacks_per_action, crit_threshold, weapon_training, armor_training, extra_cantrips, caps, advantage, spellbook_school}` | 생성기가 적용(spellbook_school = 주문서 학파 무료 주문) |
 | 고르기 | `choices` + `choice_kind`(feat·expertise·option) + `choice_grants{선택: grants}` | 명세 키 = 기능 id |
-| 직접 쓰기 | `kind`(action·bonus_action·free) 또는 `usable: true` + `script` + `resource` | 단축 막대(`icon`, `glyph`, `target`, `explore`) |
+| 직접 쓰기 | `kind`(action·bonus_action·free) 또는 `usable: true` + `script` + `resource` | 단축 막대(`icon`, `glyph`, `target`, `explore`), 쓸 때 화면 효과는 glyph로 자동 — 다르게 보이려면 `fx {theme, family, area}`(scenes/battle/vfx_features.gd THEMES) |
 | 반응 | `kind: "reaction"` + `hook` + `script` | 반응 목록·반응 설정에 자동 |
 | 훅 | `hook`(on_hit 등) + `script` | 판정 중 자동 |
 | 상시 설정 | `toggle{values[{id, name}], desc}` | 상시 발동 탭, 값은 `c.options[기능 id]` |

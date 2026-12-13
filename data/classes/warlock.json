@@ -1138,7 +1138,7 @@
           "source": "original"
         },
         {
-          "id": "fey_presence",
+          "id": "fey_presence", "fx": {"theme": "charm", "area": 2},
           "name": {
             "ko": "요정의 존재감",
             "en": "Fey Presence"
@@ -1358,7 +1358,7 @@
           "source": "original"
         },
         {
-          "id": "bind_hexed_weapon",
+          "id": "bind_hexed_weapon", "fx": {"family": "necrotic"},
           "name": {
             "ko": "저주 무기 결속",
             "en": "Bind Hexed Weapon"
