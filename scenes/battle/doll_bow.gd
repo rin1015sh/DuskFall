@@ -12,15 +12,12 @@ const BELLY := 0.12  # 배 깊이 = 길이 × 이 값(끝이 줌통보다 이만
 const CANT := 14.0  # 쏠 때 활을 바깥으로 눕히는 각(도) — 앞모습에서도 활대 선이 비스듬히 보이게
 const SCREEN_CHEAT := 45.0  # 앞·뒤로 쏠 때 활 면을 화면 쪽으로 돌리는 각(도)
 const ARROW_K := 0.62  # 화살 길이 = 활 길이 × 이 값
-const FOLLOW := 1.3  # 놓은 뒤 손이 따라 빠지는 거리(당김 길이 배) — 동작 키 draw x와 같게
-const FOLLOW_OUT := 3.0  # 놓은 뒤 손이 바깥으로 벌어지는 거리(도트)
-const FOLLOW_BACK := 3.0  # 놓은 뒤 손이 과녁 반대로 더 빠지는 거리(도트) — 깍지 자리가 가슴이라 앞모습에서 몸 가운데에 머물지 않게
 const AIM_TURN := 50.0  # 앞·뒤로 쏠 때 몸을 트는 각(도)
 const STRING_PX := 1.0  # 시위 화면 굵기(화소)
-const DRAW_K := 0.4  # 가득 당긴 길이 = 활 길이 × 이 값(실제 활 비율 — 더 당기면 손이 어깨 뒤로 가 몸에 묻힌다)
-const ELBOW_POLE := Vector3(0.25, 0.0, -1.0)  # 당기는 팔꿈치: 몸 뒤로 곧게(가슴 좌표 — 옆모습에서 팔이 꺾이지 않게)
+const DRAW_K := 0.55  # 가득 당긴 길이 = 활 길이 × 이 값(실제 활 비율 — 더 당기면 손이 어깨 뒤로 가 몸에 묻힌다)
+const ELBOW_POLE := Vector3(1.0, 0.3, -1.0)  # 당기는 팔꿈치: 몸 뒤로 곧게(가슴 좌표 — 옆모습에서 팔이 꺾이지 않게)
 const ANCHOR_DROP := 3.0  # 깍지 자리: 어깨선에서 아래로(도트) — 가슴
-const ANCHOR_KEEP := 0.7  # 깍지 자리가 과녁선에서 떨어진 만큼 남기는 비율(1 = 그대로 가슴, 0 = 과녁선 위)
+const ANCHOR_FRONT := 0.5  # 깍지 자리: 가슴 앞면에서 앞으로(도트) — 손이 몸 안에 들어가지 않게
 
 
 static func build(r: Node3D, g: Node3D, w: Dictionary, L0: float, m: Dictionary, form: Dictionary, has_trim: bool, c: Color) -> float:
@@ -145,29 +142,24 @@ static func draw(r: Node3D, keys: Dictionary, tt: float, step: bool) -> bool:
 	var cheat := minf(deg_to_rad(SCREEN_CHEAT) * toward, atan2(absf(fwd.z), absf(fwd.x)))  # 화면 가로축을 넘어가지 않게
 	fwd = fwd.rotated(Vector3.UP, cheat * sx * sz)  # 늘 화면 가로축(가까운 옆) 쪽으로 — 몸을 튼 뒤에도 되돌리지 않는다
 	var up := (Vector3.UP - fwd * fwd.dot(Vector3.UP)).normalized()
-	var side := fwd.cross(up).normalized()  # 활 쥔 손 바깥(왼쪽) — 인형 방향과 상관없이 과녁 기준
 	up = up.rotated(fwd, deg_to_rad(-CANT))
 	var gb := Basis(up.cross(fwd).normalized(), up, fwd)
 	var pb: Basis = r._rel(g.get_parent()).basis.orthonormalized()
 	g.basis = pb.inverse() * gb  # g의 부모(무기 관절 w 또는 그 아래 마디) 기준
 	var gt: Transform3D = r._rel(g)
 	var nock_w: Vector3 = gt * nock0
-	# 턱밑(깍지 자리): 머리 아래·오른쪽, 활 줄(과녁선) 위로 맞춤
-	var head: Vector3 = r._rel(r.j["head"]).origin
-	# 깍지 자리 = 가슴(사용자 2026-12-13): 두 어깨 가운데에서 ANCHOR_DROP 아래, 당기는 손 쪽으로 조금 — 팔꿈치가 몸 뒤로 곧게 빠진다
-	var sh_mid: Vector3 = (r._rel(r.j["shoulder_l"]).origin + r._rel(r.j["shoulder_r"]).origin) * 0.5
-	var anchor := sh_mid + Vector3(0, -ANCHOR_DROP, 0) - side * 1.0
-	anchor = grip + fwd * fwd.dot(anchor - grip) + (anchor - grip - fwd * fwd.dot(anchor - grip)) * ANCHOR_KEEP  # 과녁선 쪽으로 조금 당김(시위가 활 면 안에)
+	# 깍지 자리 = 가슴 오른쪽(사용자 2026-12-13): 가슴 좌표로 오른 어깨 줄·어깨선 ANCHOR_DROP 아래·가슴 앞면 ANCHOR_FRONT 앞 —
+	# 가운데에 두면 몸 뒤의 팔꿈치에서 오는 아래팔이 몸통을 뚫었다(뒷모습). 옆줄에 두면 아래팔이 몸통 옆을 따라 지나간다
+	var sh_r: Vector3 = r.j["shoulder_r"].position  # 가슴 마디 좌표
+	var anchor: Vector3 = r._rel(r.j["chest"]) * Vector3(sh_r.x, sh_r.y - ANCHOR_DROP, r._d("depth", 4.2) + ANCHOR_FRONT)
 	var pull := anchor - nock_w
 	var full := minf(pull.length(), float(g.get_meta("len", 30.0)) * DRAW_K)  # 활 크기에 맞는 당김 길이
-	var hand: Vector3 = nock_w + pull.normalized() * full * amt  # amt > 1(놓은 뒤 따라 빠짐)도 같은 줄로
-	if released:  # 놓은 뒤: 손은 따라 빠진 자리(FOLLOW)에 머물다 amt가 줄며 동작 키 자세로 부드럽게 — 키 자세로 튀면 몸 뒤로 숨어 팔이 사라져 보였다
-		# 따라 빠진 손: 턱밑에서 뒤로 조금 + 바깥(활 쥔 손 반대)·아래로 — 머리 뒤로 숨지 않게
-		var follow: Vector3 = nock_w + pull.normalized() * full * FOLLOW - fwd * FOLLOW_BACK - side * FOLLOW_OUT + Vector3(0, -FOLLOW_OUT * 0.5, 0)
-		var k := clampf(amt / FOLLOW, 0.0, 1.0)
+	var hand: Vector3 = nock_w + pull.normalized() * full * minf(amt, 1.0)
+	if released:  # 놓은 뒤(사용자: 뒤로 빼지 말 것): 손은 끝까지 당긴 자리에 그대로 있다가 draw x가 줄며 동작 키 자세로 부드럽게
+		var k := clampf(amt, 0.0, 1.0)
 		k = k * k * (3.0 - 2.0 * k)
 		if k > 0.01:
-			r._ik_arm("r", r._rel(r.j["hand_r"]).origin.lerp(follow, k), ELBOW_POLE)
+			r._ik_arm("r", r._rel(r.j["hand_r"]).origin.lerp(hand, k), ELBOW_POLE)
 		_set_string(r, g, nock0)
 		arrow.visible = false
 		return true

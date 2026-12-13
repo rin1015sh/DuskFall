@@ -154,7 +154,7 @@ func test_bow_release_arm_stays_visible() -> void:
 	for f: int in [0, 2, 3, 5]:
 		d.set_facing(f)
 		var prev := Vector3.INF
-		for i in range(6, 9):  # 0.5 ~ 0.67초, 12fps 장면(끝 장면 0.75는 서 있기로 돌아감)
+		for i in range(6, 8):  # 0.5 → 0.58초(놓는 장면), 12fps — 그 뒤 두 장면은 서 있기로 돌아오는 동작
 			var t := i / 12.0
 			d.pose("attack_ranged", t)
 			var hand: Vector3 = Doll._rel(d.j["hand_r"]).origin
@@ -166,10 +166,17 @@ func test_bow_release_arm_stays_visible() -> void:
 			var hx: float = Doll._rel(d.j["hand_r"]).origin.x
 			var cx: float = Doll._rel(d.j["chest"]).origin.x
 			assert_true(absf(hx - cx) > 3.0, "방향 %d: 놓은 손이 몸 옆으로 보임 (%.1f)" % [f, absf(hx - cx)])
+			d.pose("attack_ranged", 0.5)
+			var full_hand: Vector3 = Doll._rel(d.j["hand_r"]).origin
+			d.pose("attack_ranged", 0.6)
+			var moved: float = Doll._rel(d.j["hand_r"]).origin.distance_to(full_hand)
+			assert_true(moved < 1.5, "방향 %d: 놓은 순간 손은 끝까지 당긴 자리 그대로(몸 반동만큼만) (%.2f)" % [f, moved])
 
 
-## 옆에서 당길 때(2026-12-13 사용자: 팔이 과하게 꺾임): 팔꿈치는 몸 뒤로(가슴 좌표 z < 0), 손은 가슴 높이(어깨선 아래·허리 위)
-func test_bow_draw_elbow_behind_hand_at_chest() -> void:
+
+## 활 당길 때(2026-12-13 사용자: 옆에서 팔이 과하게 꺾임 → 손은 가슴, 뒷모습에서 팔·손이 몸을 뚫음): 손은 가슴 높이·오른 어깨 줄,
+## 팔꿈치는 몸통 바깥 어깨 높이(활 쏘는 팔꿈치 — 몸을 튼 자세라 옆모습에서 몸 뒤로 보임), 아래팔은 몸통 상자 밖
+func test_bow_draw_elbow_out_hand_at_chest() -> void:
 	var d := _pc_doll("longbow", "")
 	for f: int in [0, 1, 2, 3, 4, 5, 6, 7]:
 		d.set_facing(f)
@@ -178,6 +185,14 @@ func test_bow_draw_elbow_behind_hand_at_chest() -> void:
 		var el: Vector3 = inv * Doll._rel(d.j["elbow_r"]).origin
 		var sh: Vector3 = inv * Doll._rel(d.j["shoulder_r"]).origin
 		var hd: Vector3 = inv * Doll._rel(d.j["hand_r"]).origin
-		assert_true(el.z < sh.z - 1.0, "방향 %d: 팔꿈치가 몸 뒤로 (어깨 z %.1f, 팔꿈치 z %.1f)" % [f, sh.z, el.z])
+		assert_true(absf(el.x) > absf(sh.x) + 3.0, "방향 %d: 팔꿈치가 몸통 바깥 (어깨 x %.1f, 팔꿈치 x %.1f)" % [f, sh.x, el.x])
+		assert_true(absf(el.y - sh.y) < 5.0, "방향 %d: 팔꿈치가 어깨 높이 (%.1f)" % [f, el.y - sh.y])
 		assert_true(hd.y < sh.y and hd.y > sh.y - 8.0, "방향 %d: 손이 가슴 높이 (어깨 y %.1f, 손 y %.1f)" % [f, sh.y, hd.y])
-		assert_true(hd.z > el.z, "방향 %d: 손은 팔꿈치보다 앞(가슴 앞)" % f)
+		assert_true(absf(hd.x - sh.x) < 1.5, "방향 %d: 손은 오른 어깨 줄 (%.1f)" % [f, hd.x - sh.x])
+		assert_true(hd.z > el.z + 1.0, "방향 %d: 손은 팔꿈치보다 앞(가슴 앞)" % f)
+		var half_x: float = absf(sh.x) - 1.5
+		var depth: float = d._d("depth", 4.2)
+		for i in 5:
+			var p: Vector3 = el.lerp(hd, i / 4.0)
+			var inside := absf(p.x) < half_x and absf(p.z) < depth and p.y < sh.y and p.y > sh.y - 16.0
+			assert_false(inside, "방향 %d: 아래팔(%.2f)이 몸통 안 (%s)" % [f, i / 4.0, p])

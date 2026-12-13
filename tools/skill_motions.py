@@ -65,11 +65,11 @@ def bow_keys(aim=None, draw=None, rel=None, after=None, pre=None, t_draw=0.15, a
     base_aim["draw"] = [0.05, 0, 0]
     full = M(base_aim, {"shoulder_r": [aim_x + 8, 0, -10], "elbow_r": [-135, 0, 0], "draw": [1, 0, 0]}, draw or {})
     release = M(full, {"shoulder_r": [aim_x + 4, 0, -14], "elbow_r": [-125, 0, 0], "chest": [base_aim["chest"][0] - 2, base_aim["chest"][1] - 3, 0],
-                       "draw": [1.3, 1, 0]}, rel or {})
+                       "draw": [1, 1, 0]}, rel or {})
     out = []
     if pre:
         out += pre
-    out += [(t_draw, base_aim), (0.45, full), (0.5, full), (0.54, release), (0.6, {"draw": [1.3, 1, 0]})]
+    out += [(t_draw, base_aim), (0.45, full), (0.5, full), (0.54, release), (0.6, {"draw": [1, 1, 0]})]
     # 놓은 뒤 따라 빠진 손(IK)이 동작 키 자세로 돌아오는 박자: 놓을 때·뒤에 팔 동작(rel·after의 shoulder_r)이 있으면 빨리(0.66),
     # 없으면 끝까지 천천히(build가 길이 직전에 [0, 1, 0]) — 0.61에 바로 키 자세로 튀면 팔이 몸 뒤로 숨어 사라져 보였다
     if "shoulder_r" in (rel or {}) or any("shoulder_r" in p for _, p in (after or [])):
@@ -314,7 +314,7 @@ def build(m: dict, two: bool) -> dict:
             del out[j]
     if "draw" in out:  # 시위 키: 같은 값이 이어지는 키는 빼고(놓은 뒤 줄어드는 박자를 지키게), 놓은 채 끝나면 길이 직전까지 천천히 줄임
         ks = [k for i, k in enumerate(out["draw"]) if k[0] <= 0.6 or k[1] != out["draw"][i - 1][1]]
-        if len(ks) >= 2 and ks[-2][1] == [1.3, 1, 0]:
+        if len(ks) >= 2 and ks[-2][1] == [1, 1, 0]:
             ks.insert(len(ks) - 1, [round(m["length"] - 0.01, 3), [0, 1, 0]])
         out["draw"] = ks
     if m.get("spin"):
