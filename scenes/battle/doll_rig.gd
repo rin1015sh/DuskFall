@@ -59,20 +59,21 @@ func apply_look(lk: Dictionary) -> void:
 	_build()
 
 
-## 방향: facing 0 아래(카메라 쪽)·1 왼·2 오른·3 위 → 인형을 돌린다(반전 없음)
+## 방향: facing 0 아래(카메라 쪽)·1 왼·2 오른·3 위·4 왼아래·5 오른아래·6 왼위·7 오른위(facing8.gd) → 인형을 돌린다(반전 없음)
 func set_facing(f: int) -> void:
 	facing = f
 	if root != null:
 		root.rotation.y = _yaw(anim, anim_t)
 
 
-const FACING_YAW := [0.0, -90.0, 90.0, 180.0]
+const Facing8 := preload("res://scenes/battle/facing8.gd")
+const _Weapon := preload("res://scenes/battle/doll_weapon.gd")
 
 
 ## 몸 방향(라디안): 바라보는 쪽. 쓰러질 때만 화면 가로로 눕게(앞·뒷모습에서 뒤로 넘어지면 세로로 짧게 눌려 보인다) 넘어지며 돌고, 일어나며 되돈다.
 func _yaw(name: String, t: float) -> float:
-	var base := deg_to_rad(FACING_YAW[clampi(facing, 0, 3)])
-	var target := deg_to_rad(90.0 if facing in [0, 2] else -90.0)
+	var base := deg_to_rad(Facing8.yaw(facing))
+	var target := deg_to_rad(Facing8.fall_yaw(facing))
 	if name == "down":
 		return lerp_angle(base, target, clampf(t / 0.3, 0.0, 1.0))
 	if name == "rise":  # 누운 방향에서 일어나며 바라보던 쪽으로
@@ -782,6 +783,9 @@ func pose(name: String, t: float) -> void:
 		_hold_2h(POLE_CARRY_TILT)
 	elif two and name in ["idle", "walk"]:
 		_hold_2h(IDLE_2H_TILT)
+	elif name in ["idle", "walk"]:  # 한손 근접 무기: 날을 아래·앞으로 늘어뜨림(옆모습에서 수평으로 뻗지 않게 — doll_weapon.hang)
+		_Weapon.hang(self, "r")
+		_Weapon.hang(self, "l")
 	# 두손 무기: 왼손이 무기 자루(grip2)를 쥐게 왼팔을 맞춘다(서 있기·걷기·근접 공격)
 	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_") or name.begins_with("wa_")) and name != "attack_ranged":
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))

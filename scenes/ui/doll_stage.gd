@@ -65,7 +65,7 @@ func show_creature(c: Node) -> void:
 
 
 func turn(d: int) -> void:
-	_facing_i = posmod(_facing_i + d, 4)
+	_facing_i = posmod(_facing_i + d, CC.FACING_ORDER.size())
 	if _doll != null:
 		_doll.set_facing(CC.FACING_ORDER[_facing_i])
 

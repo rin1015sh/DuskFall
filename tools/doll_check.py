@@ -5,6 +5,7 @@
 
   xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=/tmp/s.png --scale=1 --frames=8 --dirs=0,2,3,1 --anim=idle,walk --weapon=longsword
   python3 tools/doll_check.py /tmp/s.png idle,walk [--frames=8] [--diag]
+  8방향(2026-12-13): 시트를 --dirs=0,5,2,7,3,6,1,4로 찍고 --dirs8
 문제가 없으면 아무것도 찍지 않고 0으로 끝난다(있으면 1).
 """
 import sys
@@ -15,8 +16,8 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 opts = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[1:] if a.startswith("--"))
 path, anims = args[0], args[1].split(",")
 nf = int(opts.get("frames", 8))
-nd = 4
-dirs = ["front", "right", "back", "left"]
+dirs = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"] if "dirs8" in opts else ["front", "right", "back", "left"]
+nd = len(dirs)
 im = np.array(Image.open(path).convert("RGB")).astype(int)
 H, W, _ = im.shape
 cw, ch = W // (nd * nf), H // len(anims)

@@ -36,10 +36,11 @@ func apply_look(lk: Dictionary) -> void:
 	_build()
 
 
-## 방향: facing 0 아래·1 왼·2 오른·3 위 → 앞쪽 대각선(오른쪽을 봄)·뒤쪽 대각선, 왼쪽은 좌우 반전.
+## 방향: facing 0 아래·1 왼·2 오른·3 위(+ 대각선 4 왼아래·5 오른아래·6 왼위·7 오른위 — facing8.gd)
+## → 앞쪽 대각선(오른쪽을 봄)·뒤쪽 대각선, 왼쪽은 좌우 반전.
 func set_facing(facing: int) -> void:
-	var v := "back" if facing == 3 else "front"
-	var m := facing == 1
+	var v := "back" if facing in [3, 6, 7] else "front"
+	var m := facing in [1, 4, 6]
 	if v != view or m != mirror:
 		view = v
 		mirror = m

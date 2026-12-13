@@ -409,7 +409,7 @@ func pose(name: String, t: float) -> void:
 	var u := clampf(tt / length, 0.0, 1.0)
 	for n: String in j:
 		(j[n] as Node3D).rotation = _rest.get(n, Vector3.ZERO)
-	root.rotation = Vector3(0, deg_to_rad(FACING_YAW[clampi(facing, 0, 3)]), 0)
+	root.rotation = Vector3(0, deg_to_rad(Facing8.yaw(facing)), 0)
 	var body: Node3D = j["body"]
 	body.position = Vector3(0, body.position.y, 0)
 	var base_y := _base_y()

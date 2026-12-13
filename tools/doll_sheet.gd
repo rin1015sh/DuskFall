@@ -95,7 +95,7 @@ func _run() -> void:
 				all[an]["keys"][jn] = [[0, ov[an][jn]]]
 	var times: Array = Array(_arg("times", "").split(",", false)).map(func(x: String) -> float: return float(x))  # 장면 시각(초) — 주면 frames 대신
 	var nf: int = times.size() if not times.is_empty() else int(_arg("frames", "6"))
-	var dirs: Array = Array(_arg("dirs", "0,2,3,1").split(",")).map(func(x: String) -> int: return int(x))  # 방향 facing 0 아래·1 왼·2 오른·3 위
+	var dirs: Array = Array(_arg("dirs", "0,2,3,1").split(",")).map(func(x: String) -> int: return int(x))  # 방향 facing 0 아래·1 왼·2 오른·3 위·4 왼아래·5 오른아래·6 왼위·7 오른위 (8방향 한 바퀴: --dirs=0,5,2,7,3,6,1,4)
 	var sc := int(_arg("scale", "4"))
 	var vps: Array = []
 	var dolls: Array = []

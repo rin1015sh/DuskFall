@@ -35,7 +35,7 @@ var _free_move_t := 0.0
 var selected := false
 var current := false
 var sprite: Sprite3D
-var facing := 0  # 줄: 0 아래, 1 왼, 2 오른, 3 위
+var facing := 0  # 0 아래, 1 왼, 2 오른, 3 위, 4 왼아래, 5 오른아래, 6 왼위, 7 오른위(facing8.gd — 걷기 시트 줄은 to4)
 var hud: Node2D
 var _body: Node3D
 var _pivot: Node3D
@@ -486,10 +486,7 @@ func face_toward(cell: Vector2i) -> void:
 func _face(d: Vector2i) -> void:
 	if d == Vector2i.ZERO:
 		return
-	if absi(d.x) > absi(d.y):
-		facing = 2 if d.x > 0 else 1
-	else:
-		facing = 0 if d.y > 0 else 3
+	facing = preload("res://scenes/battle/facing8.gd").from_dir(d)  # 8방향(인형은 돌려 찍음)
 
 
 ## 그림 키(그림 px × 배율 — 화면 px, 확대 1)
@@ -521,9 +518,9 @@ func _place_sprite() -> void:
 			_rig.play("idle")
 	elif _sheet:
 		var col: int = WALK_CYCLE[int(_walk_t * WALK_FPS) % WALK_CYCLE.size()] if is_moving() else 2
-		sprite.region_rect = Rect2(Vector2(FRAME.x * col, FRAME.y * facing), Vector2(FRAME))
+		sprite.region_rect = Rect2(Vector2(FRAME.x * col, FRAME.y * preload("res://scenes/battle/facing8.gd").to4(facing)), Vector2(FRAME))
 	else:
-		sprite.flip_h = facing == 1
+		sprite.flip_h = facing in [1, 4, 6]
 	_update_cast(size, foot_px)
 	_update_xray()
 
@@ -670,11 +667,8 @@ func _process(delta: float) -> void:
 		var mv := Vector2(tgt.x - position.x, tgt.z - position.z)
 		if mv.length() > 0.002:
 			_free_move_t = 0.12  # 잠깐 멈칫해도 걷기 동작이 끊기지 않게
-			# 방향: 한쪽 축이 확실히 클 때만 바꾼다(대각선에서 앞뒤로 떨지 않게)
-			if absf(mv.x) > absf(mv.y) * 1.3:
-				_face(Vector2i(signi(int(signf(mv.x))), 0))
-			elif absf(mv.y) > absf(mv.x) * 1.3:
-				_face(Vector2i(0, signi(int(signf(mv.y)))))
+			# 방향 8개: 지금 방향에서 30° 넘게 벗어날 때만 바꾼다(부채꼴 경계에서 떨지 않게)
+			facing = preload("res://scenes/battle/facing8.gd").from_vec(mv, facing)
 		else:
 			_free_move_t = maxf(0.0, _free_move_t - delta)
 		if _hop_t >= 0.0:

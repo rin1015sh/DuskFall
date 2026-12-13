@@ -42,6 +42,7 @@ static func build(r: Node3D, w: Dictionary, hand: Node3D, left: bool) -> void:
 		jw.rotation_degrees = Vector3(float(GRIP.get(shape, GRIP["default"])), 0, 0)
 	jw.set_meta("rest", jw.rotation)
 	jw.set_meta("shape", shape)
+	jw.set_meta("len", L)
 	var out := 1.0 if left else -1.0  # 몸 바깥쪽(x)
 	var steel_c := Color(Cutout.material_color("mat_steel")).darkened(0.12)
 	var glow := str(w.get("glow", ""))
@@ -171,6 +172,39 @@ static func build(r: Node3D, w: Dictionary, hand: Node3D, left: bool) -> void:
 	var rar := str(w.get("rarity", "common"))
 	if RARITY_GEM.has(rar) and rar != "common" and shape not in ["shield", "bow", "crossbow", "gun", "sling"]:
 		r._ball(g, 0.9, r._mat(RARITY_GEM[rar], 4), Vector3(0, 0.0, 1.0))  # 마법 무기: 등급 색 보석(손잡이 앞)
+
+
+## 한손 근접 무기 서 있기·걷기(2026-12-13): 쥔 각(GRIP 120 — 칼끝이 앞으로)대로면 옆모습·대각선에서 날이 수평으로 길게 뻗는다.
+## 몸 기준 방향으로 칼끝을 아래로 늘어뜨리고, 기울기는 _hold_2h처럼 화면 평면 안으로만 준다(카메라 쪽으로 기울면 앞모습에서
+## 날이 발 아래까지 내려와 보인다): 앞·뒤 모습 = 몸 바깥, 옆모습 = 앞, 대각선은 그 사이 — 8방향 어디서 봐도 같게.
+## 기울기는 땅에 닿지 않을 만큼(긴 날일수록 더), 걷기 팔 흔들림(어깨 x 각)만큼 같이 흔든다.
+const HANG := ["sword", "dagger", "axe", "hammer", "mace", "club"]
+const HANG_MIN := 22.0  # 수직에서 기울기(도) — 짧은 무기
+const HANG_MAX := 60.0  # 아주 긴 날(전설 크기)
+const HANG_LEAN := Vector2(0.7, 1.0)  # [바깥, 앞] — 화면 가로에 투영한 쪽으로 기울임
+const HANG_SWING := 0.6  # 팔 흔들림을 날에 얼마나 옮기나
+
+
+static func hang(r: Node3D, sd: String) -> void:
+	var w: Node3D = r.j.get("weapon_" + sd)
+	if w == null or w.has_meta("grip2") or str(w.get_meta("shape", "")) not in HANG:
+		return
+	var rt: Transform3D = r._rel(r.root)
+	var rb := rt.basis.orthonormalized()
+	var h: float = (rt.affine_inverse() * r._rel(w).origin).y  # 땅(root 원점 = 발바닥) 위 쥔 자리 높이
+	var L := float(w.get_meta("len", 16.0))
+	var th := deg_to_rad(clampf(rad_to_deg(acos(clampf((h - 2.0) / maxf(L, 0.1), 0.0, 1.0))), HANG_MIN, HANG_MAX))
+	var out := Vector3(1.0 if sd == "l" else -1.0, 0, 0)  # 몸 좌표: +z 앞, -x 캐릭터 오른쪽
+	var xr := rb.inverse() * Vector3.RIGHT  # 화면 가로(세계 x)를 몸 좌표로
+	xr = Vector3(xr.x, 0, xr.z).normalized()
+	var k := HANG_LEAN.x * out.dot(xr) + HANG_LEAN.y * Vector3(0, 0, 1).dot(xr)
+	var lean := xr * (1.0 if k >= 0.0 else -1.0)
+	var y := (Vector3.DOWN * cos(th) + lean * sin(th) + out * 0.08).normalized()
+	y = y.rotated(Vector3.RIGHT, (r.j["shoulder_" + sd] as Node3D).rotation.x * HANG_SWING)
+	var side := Vector3(0, 0, -1) if w.get_meta("shape", "") == "axe" else Vector3.RIGHT
+	var x := (side - y * y.dot(side)).normalized()
+	var z := x.cross(y).normalized()
+	w.basis = r._rel(w.get_parent()).basis.orthonormalized().inverse() * (rb * Basis(x, y, z))
 
 
 static func _rod(r: Node3D, g: Node3D, y0: float, y1: float, rad: float, mt: Material) -> void:

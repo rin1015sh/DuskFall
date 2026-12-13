@@ -116,7 +116,7 @@
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
 | 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` (외형: `--hairs=hair_long,hair_braid --body=body_f --hair_color=#d8c27a --beard=`, 줄마다 눈 `--eyes=`·수염 `--beards=`) | 인형 동작·장비·머리 모양 손볼 때 |
-| 인형 동작 도트 점검 | doll_sheet 시트(`--scale=1 --frames=8 --dirs=0,2,3,1`) → 외톨이 점·1도트 구멍·창 가장자리 잘림 목록 | `python3 tools/doll_check.py <png> idle,walk [--diag]` | 동작 키·무기 모양·인형 창 크기 손본 뒤 |
+| 인형 동작 도트 점검 | doll_sheet 시트(`--scale=1 --frames=8 --dirs=0,2,3,1`) → 외톨이 점·1도트 구멍·창 가장자리 잘림 목록 | `python3 tools/doll_check.py <png> idle,walk [--diag]` (8방향 시트 `--dirs=0,5,2,7,3,6,1,4`면 `--dirs8`) | 동작 키·무기 모양·인형 창 크기 손본 뒤 |
 | 무기 스킬 동작 | tools/skill_motions.py의 동작 표 → data/rules/body_templates.json 보통 체형 doll_anims(wa_* + 근접 _2h) | `python3 tools/skill_motions.py` (`--check` = 빠진 액션만) | 무기 액션 추가·스킬 동작 손볼 때(tests/test_skill_motions.gd가 빠진 동작·박자를 잡는다) |
 | 눈 모양 시트(외형) | tools/make_eyes.py 안 도트 문자 → assets/ui/creation/eyes.png(열쇠 색 — 초상이 눈 색으로 칠함, 가져오기 무손실 compress/mode=0) | `python3 tools/make_eyes.py` 후 `godot --headless --path . --import` | 눈 모양 추가·수정(appearance.json eye_styles cell과 순서 맞춤) |
 | 외형 확인 시트(초상) | appearance.json → png(머리 모양 전부·눈 전부·수염 전부) | `godot --headless --path . -s res://tools/appearance_sheet.gd -- --out=<png> --species=elf --body=body_f` | 외형 데이터·초상 손볼 때 |
@@ -176,6 +176,7 @@
 | 2026-12-12 | 빛 개편 1단계(pixelcore 방식 참고 — 빛은 그려 넣지 않고 계산): ① 칸 어둠 = 규칙 빛 단계 3값(고원) 대신 광원 거리로 매끄럽게 줄어드는 그림 어둠(scenes/battle/light_field.gd — 규칙 빛 단계는 그대로, 단계마다 넓은 테두리 안에만), ② 광원 빛·효과 빛·그림자·그늘 얼룩의 단계 끊기를 없앰(도트 경계 띠 대신 매끄러운 감쇠), ③ 면 방향(노멀) 빛 — 화면 깊이로 면 방향을 되짚어 광원을 보는 면은 밝게·등진 면은 어둡게(바닥 기준 1) | 사용자: 횃불 빛이 납작하다, 빛 세기가 지형 나누듯 보인다. pixelcore 엔진(WebGL2)은 Godot에 못 넣어 방식만 가져옴 |
 | 2026-12-12 | 빛 개편 2단계: 맞닿은 그림자(바닥에만 — 벽 밑·통나무·바위·인형 발밑, 푸른 보라), 반사광(빛 받은 바닥이 옆 벽·인형 등진 면을 흙빛으로), 은은한 번짐(불·아주 밝은 것만), 해질녘 팔레트 당김(가까운 팔레트 색들의 부드러운 평균 쪽으로 28% — 하드 스냅은 띠가 생겨 쓰지 않음) | 사용자: 빛 2단계 진행. 접지감·입체감, 사용자가 띠·계단을 싫어해 팔레트는 섞기로 |
 | 2026-12-12 | 빛 개편 3단계(안개·광원 산란·햇살 줄기)는 게임에서 뺀다 — 1·2단계까지만 | 사용자 요청. 코드는 커밋 a6b3058에 남음 |
+| 2026-12-13 | 캐릭터·몬스터 8방향(인형을 45°씩 돌려 찍음 — 그림 추가 없음, 옛 걷기 시트·컷아웃은 4방향 그대로). 한손 근접 무기는 서 있기·걷기에서 날을 아래로 늘어뜨리고 기울기는 화면 평면 안으로만 | 사용자 요청. 짐승·용은 앞·뒷모습이 막대처럼 보였는데 대각선에서 몸통이 보임. 옛 한손 쥔 각(칼끝이 앞으로)은 옆모습·대각선에서 날이 수평으로 뻗어 보였다 |
 
 ## 5. 할 일 (아트)
 

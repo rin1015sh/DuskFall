@@ -9,7 +9,7 @@
   도트 그림 모드(도트 화면 기본, `--pixel_chars=0`이면 매끈한 그림): 뼈대를 도트 배율(맵 = 그림 1화소가 화면 1도트, 초상 = PORTRAIT_DOT 0.5)로 줄여 그리고(CutoutRig.dot·canvas_px),
   부위마다 3단 음영(왼쪽 위 밝은 테·본색·오른쪽 아래 그늘 테, 밝은 쪽 따뜻하게·그늘 차갑게, 부위 테두리 없음 — 몸 윤곽은 화면 외곽선), 갑옷 무늬·눈은 도트 점. 장비 구조(부위 갈아 끼우기·재질 색·모양·등급 빛)는 그대로.
   간이 3D 인형(2026-11-28, 도트 캐릭터 기본 — `--doll=0`이면 옛 컷아웃): scenes/battle/doll_rig.gd — 단순 도형(머리 공·납작 원기둥 몸통·캡슐 팔다리·손발) + 관절(hips·chest·neck·head·shoulder/elbow/hand·hip/knee/foot _r·_l)을
-  캐릭터 전용 창(SubViewport, 자기 세계)에서 위에서 내려다보는 직교 카메라(PITCH 40°)로 창 1화소 = 그림 1도트로 찍어 세운 판에 입힘 — 정수리·어깨 윗면이 보이는 입체, 4방향은 인형을 돌려(반전 없음, 8방향도 그림 추가 없이).
+  캐릭터 전용 창(SubViewport, 자기 세계)에서 위에서 내려다보는 직교 카메라(PITCH 40°)로 창 1화소 = 그림 1도트로 찍어 세운 판에 입힘 — 정수리·어깨 윗면이 보이는 입체, 8방향은 인형을 45°씩 돌려(반전 없음, 그림 추가 없음 — scenes/battle/facing8.gd: facing 0 아래·1 왼·2 오른·3 위·4 왼아래·5 오른아래·6 왼위·7 오른위, YAW·FALL_YAW·from_dir·from_vec(자유 걷기 30° 머묾)·to4(옛 걷기 시트·컷아웃은 4방향)·ORDER(생성 창 돌려 보기), 2026-12-13).
   음영 doll.gdshader(왼쪽 위·살짝 앞 빛 — 맵 키트 그림처럼 단 경계를 부위 자기 좌표의 뭉친 얼룩으로 흔든 붓 자국 덩어리, 채도·밝기를 눌러 맵 색에 맞춤, 재질 kind별 색 계단:
   피부 부드럽게·천 대비 낮게·가죽 결·쇠 대비 크게(어두운 반사 띠·작은 빛점·흠집)·머리카락/나무 결 줄 — 아이템 material로 고름), 겹친 부위 안쪽 선 doll_line.gdshader(깊이 차 sel-out, 바깥 윤곽은 화면 외곽선), 팔·몸 사이 1도트 틈 메우기 doll_fill.gdshader, 인형 창 128×130·발 40(전설 크기 무기가 동작 중 잘리지 않게 — 점검 tools/doll_check.py). 치수는 체형 틀 doll(body_templates.json, 단위 = 보통 크기 화면 도트, 약 4.5등신, 팔은 넓적다리 중간까지). 몸은 피부·종족 부위, 그 위에 착용 아이템만 관절에 붙인다(_build_gear — 안 입은 곳은 맨몸):
   갑옷이 없으면 기본 옷(클래스 색 윗옷 — 몸통·반소매·짧은 자락 + 바지, 장화가 없으면 가죽 신). 갑옷 = cutout_looks 아이템 cover 부위(torso·upper_arm·forearm·thigh·shin·pauldron·skirt) 껍데기 + pattern 무늬(chain·scale·studs·quilt·bands, 부위 자기 좌표라 움직여도 붙어 있음) + 허리띠, 갑옷을 입으면 다리는 바지;
@@ -45,7 +45,7 @@
   도끼·둔기 head·spike, 창 head·lugs, 지팡이 top, 활 tips·riser, 석궁 prongs, 방패 form·emblem·rim, 갑옷 pauldron·back·collar·chest·tasset, 머리 crest(2)·visor,
   손 cuff·knuckle, 발 knee·heel, 망토 cut·mantle·clasp). 부품 수·크기는 등급으로(GearForm.POINTS·SCALE), 값은 이름 주제(THEME_WORDS)·이름 낱말(NAME_HINTS — 뿔 투구 = 뿔)·id 해시로 고르고,
   item_looks의 look_<id> "form"이 덮어쓴다(전설 16개). 바탕 모양이 없는 머리·손·발·망토 마법 장비는 이름 낱말로 바탕(GearForm.synth_base — 투구·통투구·두건·모자·관·가면, 건틀릿·감싼 천·팔찌, 장화·신·각반).
-  근접 무기는 무기 관절 아래 축으로 -45°(YAW) 돌린 마디에, 방패는 -75°(SHIELD_YAW) — 날 면·방패 면이 앞·옆모습 모두에서 보이게. 시트 `doll_sheet --gear='w=<무기>,a=<갑옷>,h=,c=,g=,f=,o=|...'`(줄마다 한 벌). 테스트 tests/test_gear_form.gd.
+  한손 근접 무기(HANG — 칼·단검·도끼·망치·메이스·곤봉)는 서 있기·걷기에서 doll_weapon.hang으로 날을 아래로 늘어뜨린다(기울기는 화면 평면 안으로만 — 앞·뒤 모습 바깥·옆모습 앞, 땅에 닿지 않게 날 길이 meta len으로 22~60°, 어깨 흔들림 ×0.6; 2026-12-13). 근접 무기는 무기 관절 아래 축으로 -45°(YAW) 돌린 마디에, 방패는 -75°(SHIELD_YAW) — 날 면·방패 면이 앞·옆모습 모두에서 보이게. 시트 `doll_sheet --gear='w=<무기>,a=<갑옷>,h=,c=,g=,f=,o=|...'`(줄마다 한 벌). 테스트 tests/test_gear_form.gd.
 - **갑옷 계열·쇠 음영(2026-12-12 2차)**: 바탕 갑옷 → 계열(gear_form ARMOR_FAMILY: robe·leather·hide·medium·heavy), 몸통은 scenes/battle/doll_armor.gd STYLE대로
   부위를 나눠 짓는다 — 판금: 속 사슬 위 8각 흉갑(앞 모서리 = 등줄)·아래 테·배 판 3겹(틈으로 속이 보임)·목 가리개·겹 어깨(돔 + 띠 판, Armor.pauldron — 형태 부품 어깨도 이것)·팔꿈치·무릎 판·허리 판 2장,
   반판금·띠 갑옷·흉갑은 그 일부(흉갑 밑 = 누빔 천), 사슬 = 사슬 깃·가죽 어깨 덮개·멜빵, 가죽 = 접은 깃·앞 여밈·끈, 생가죽 = 털 어깨, 천(누빔) = 누빔 깃 → 등급이 있으면 긴 로브·넓은 소매·허리 천·앞 자락·단 테.
