@@ -1089,7 +1089,19 @@
       "cone_of_cold",
       "cloudkill",
       "chain_lightning",
-      "disintegrate"
+      "disintegrate",
+      "mage_armor",
+      "thunderwave",
+      "grease",
+      "feather_fall",
+      "chromatic_orb",
+      "find_familiar",
+      "hold_person",
+      "invisibility",
+      "mirror_image",
+      "web",
+      "shatter",
+      "blur"
     ],
     "asi": {
       "4": {
