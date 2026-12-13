@@ -20,6 +20,6 @@
   AI 길은 한 번의 다익스트라(GridWorld.path_costs·path_to)·칸별 걸음 기억(_step_v — 바뀐 칸 둘레 3×3 지움), 리허설은 격자 칸 배열을 나눠 쓰고 고칠 때 복사(GridWorld._own·rehearsal_shared),
   초상 줄·파티 카드는 서명이 바뀔 때만, 장식은 장면 밖 받침에서 묶은 뒤 넣음. 측정 `--pf_live=1`(시간에 따라 걷기).
   3차(2026-12-07): 1칸 생물 길찾기 빠른 판(GridWorld._find_path_1 — 일반 판과 같은 길, slow_paths로 비교)·걸음 기억은 로딩 때 한꺼번에(warm_steps),
-  잔풀 등 장식은 노드 없이 묶음 재료로(map_decor._decor → Kit3D.batch_proto), 자연 지형 계산 기억(terrain_natural cache — 높이·벽·스크립트 해시, user://terrain_cache, 시험은 파일 끔),
+  잔풀 등 장식은 노드 없이 묶음 재료로(map_decor._decor → Kit3D.batch_proto), 자연 지형 계산 기억(terrain_natural cache — 열쇠 = 높이·벽, 파일에 스크립트 해시. 찾는 순서 메모리 → res://data/terrain_cache 미리 구운 것(tools/bake_terrain.gd, 2026-12-13 — 내보내기 include_filter) → user://terrain_cache, 시험은 user:// 파일만 끔),
   둘레 지형 종류는 만들 때 한 번(_biome_memo), 물 판 어둠도 셰이더 그림, 화면 밖 인형은 안 그림(doll_rig.on_screen).
 

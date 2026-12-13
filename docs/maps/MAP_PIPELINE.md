@@ -41,6 +41,7 @@
 | 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` |
 | 로딩·갱신 시간 | `godot --headless --path . -s res://tools/perf_map.gd -- --base=<맵 id>` (자연 지형 계산 기억은 기본 끔 — `--terrain_cache=1`이면 두 번째 실행부터 기억에서) |
 | 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별, `--pf_live=1` 시간에 따라 걷기 — 파티 따라오기·순찰 포함) |
+| 자연 지형 미리 굽기(첫 로딩 — 2026-12-13) | `godot --headless --path . -s res://tools/bake_terrain.gd [-- --map=<id>]` → data/terrain_cache(맵 높이·벽이나 terrain_natural.gd를 바꾸면 다시 — 낡으면 test_terrain_cache 실패) |
 | 게임 화면 연기 시험(나누기·고치기 전후 비교) | `godot --headless --path . -s res://tools/scene_smoke.gd -- --autoplay --seed=7 --fast` — 판정 기록 해시·라운드·HP (몇십 초) |
 | 실제 화면 | `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30` |
 
@@ -48,7 +49,7 @@
 
 ## 4. 성능 예산 (2026-11-29, 이 컨테이너 CPU)
 
-- 160×140 지역 로딩 13.3초 — 자연 지형 계산이 가장 큼(5.4초). 목표는 10초 아래(결정 기다림 — ROADMAP).
+- 160×140 지역 로딩 13.3 → 7.1초(2026-12-13 자연 지형 계산 미리 굽기 — 6.1초 → 0.1초). 남은 큰 것: 지형 덩어리·흩뿌림·물 판.
 - 프레임마다 그리기 호출 ~570(아이패드 WebGL은 수백이 한계). 장식은 노드로 만들어도 맵 소품이 아니면 _batch_decor가 묶는다 — 새 장식 빌더도 sorted에 Kit3D.make 판(판 Sprite + CastShadow만)으로 넣으면 저절로 묶인다.
 - 플레이 중 갱신은 바뀐 칸만: 0.1 / 6 / 40 ms(바뀐 것 없음 / 표면 / 빛).
 - 칸 데이터는 GridWorld set_*·place_object·remove_object로만 바꾼다(바뀐 칸 기록 — 직접 고치면 화면이 모른다).
@@ -64,6 +65,7 @@
 | 2026-11-29 | 강 가운데 깊은 물길(통행 막힘) | 얕은 물은 지나갈 수 있어 다리·여울의 의미가 없음 |
 | 2026-11-29 | 시범 지역은 따로(--map=ashbrook_vale), 시작 맵은 fallen_watch 유지 | 사용자 확인 |
 | 2026-11-29 | 맵 생물 patrol(순찰 지점) 추가 — 자유 탐험 | 몰래 지나가기가 살려면 적이 움직여야 함(사용자 확인) |
+| 2026-12-13 | 자연 지형 계산은 미리 구워 게임에 넣는다(data/terrain_cache — tools/bake_terrain.gd, 높이·벽을 바꾸면 다시) | 첫 로딩 13 → 7초. 사용자가 셋(C#·GDExtension·미리 굽기) 중 고르기를 맡김 — 웹·아이패드 대상이라 C#·GDExtension은 위험 |
 
 ## 6. 맵 목록
 

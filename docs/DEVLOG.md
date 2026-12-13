@@ -6,6 +6,14 @@
 
 ## 2026-12-13
 
+### 첫 로딩 줄이기 — 자연 지형 계산 미리 굽기(사용자 결정: 셋 중 알아서)
+- 고른 것: 미리 굽기. C#은 Godot 4 웹 내보내기가 안 되고, GDExtension은 웹용 따로 빌드(dlink 템플릿)가 필요해 아이패드 웹 대상에 위험이 크다.
+- 무엇: tools/bake_terrain.gd가 자연 지형 맵 4개(ashbrook_vale 4MB·forest_ford·hill_path·terrain_presets_demo — 합 5.3MB zstd)를 data/terrain_cache에 굽는다.
+  terrain_natural 기억 열쇠에서 스크립트 소스를 빼고(내보낸 판은 소스를 못 읽어 열쇠가 달라졌다) 파일에 소스 해시를 적어 개발 판에서는 다르면 버림. 찾는 순서 메모리 → 미리 구운 것 → user://.
+  내보내기 include_filter에 data/terrain_cache/*.bin. 낡은 굽기(계산 코드나 맵 높이·벽이 바뀜)는 tests/test_terrain_cache.gd가 잡는다(/add-map 스킬에 다시 굽기 단계).
+- 결과: ashbrook_vale 화면 만들기 13.4 → 7.1초(자연 지형 6.1초 → 0.1초), 구운 것과 새로 계산한 것 해시 같음(perf_map natural·lighting 해시, 시험).
+- 주의: terrain_natural.gd를 고치면(주석만 고쳐도) 다시 구워야 한다. 웹 내보낸 판에서 읽히는지는 배포 뒤 확인(사용자 — 로딩이 짧아졌는지).
+
 ### 거래 배율 BG3 공식(사용자 결정)
 - 무엇: Shop.price_mod — P = max(1, 2.5 − 설득 × 0.1 − 난이도(보통 0·어려움 −0.5) − 태도 × 0.005), 사기 × P(올림)·팔기 ÷ P(내림). 거래하는 캐릭터의 설득이 값에 든다(상점 창 머리 '가격 ×P').
   shops.json sell_rate·식량 price_mult 없앰, 태도 world.shop_attitude(저장·맵 이동에 들고 감 — 올리는 장치는 아직).

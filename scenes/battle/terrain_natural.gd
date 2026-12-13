@@ -129,38 +129,72 @@ func _fill_vh() -> void:
 			_max_h = maxf(_max_h, float(_hgt(c)))
 
 
-# ---------- 계산 기억(렉 줄이기 3차 2026-12-07) ----------
+# ---------- 계산 기억(렉 줄이기 3차 2026-12-07, 미리 굽기 2026-12-13) ----------
 # 결과는 칸 높이·벽 배치(그리고 이 스크립트)로만 정해진다 — 같으면 지난 결과를 그대로 쓴다.
-# 메모리(같은 실행에서 다시 들어온 맵·불러오기)와 user:// 파일(지난 실행). 계산 방식은 그대로(C#·미리 굽기 결정은 ROADMAP 결정 기다림).
+# 찾는 순서: 메모리(같은 실행에서 다시 들어온 맵·불러오기) → res://data/terrain_cache(게임에 미리 구워 넣은 것 —
+# tools/bake_terrain.gd) → user:// 파일(지난 실행). 열쇠에는 스크립트 소스가 들지 않는다(내보낸 판은 소스를 못 읽는다) —
+# 대신 파일에 소스 해시(src)를 적어, 소스를 읽을 수 있는 개발 판에서는 다르면 버린다. 미리 구운 것이 낡으면
+# tests/test_terrain_cache.gd가 실패한다(다시 굽기: godot --headless --path . -s res://tools/bake_terrain.gd).
 static var cache_on := true
 static var disk_cache := true
+static var bake_dir := ""  # 굽기 도구가 켬 — 이 폴더에 쓰고 오래된 것 지우기 안 함
 const CACHE_DIR := "user://terrain_cache"
-const CACHE_VER := 1  # 계산이 바뀌면 올린다(소스를 읽을 수 없는 내보낸 판 — 개발 중엔 소스 해시가 열쇠에 든다)
+const BAKED_DIR := "res://data/terrain_cache"
+const CACHE_VER := 2  # 계산·저장 모양이 바뀌면 올린다
 const CACHE_KEEP := 6  # 파일은 최근 것 몇 개만
 static var _mem := {}  # 열쇠 → 결과(최근 2개)
 static var _mem_order: Array = []
+static var _src_md5 := "?"
 var _vals := PackedFloat32Array()
 var from_cache := false  # 기억에서 꺼냈나(시험·측정용)
 
 
-func _cache_key() -> String:
+## 이 스크립트 소스 해시(내보낸 판은 "" — 소스가 없다)
+static func src_md5() -> String:
+	if _src_md5 == "?":
+		var src: String = (load("res://scenes/battle/terrain_natural.gd") as GDScript).source_code
+		_src_md5 = src.md5_text() if src != "" else ""
+	return _src_md5
+
+
+## 격자의 칸 높이·벽 배치로 열쇠를 만든다(계산 없이 — 굽기 점검용)
+static func key_for(g: Node) -> String:
+	var hh := PackedInt32Array()
+	var fl := PackedByteArray()
+	hh.resize(g.size.x * g.size.y)
+	fl.resize(g.size.x * g.size.y)
+	for c: Vector2i in g.all_cells():
+		hh[c.y * g.size.x + c.x] = g.height(c)
+		fl[c.y * g.size.x + c.x] = 0 if g.has_flag(c, "wall") else 1
+	return _key_of(g.size.x, g.size.y, hh, fl)
+
+
+static func _key_of(gw: int, gh: int, hh: PackedInt32Array, fl: PackedByteArray) -> String:
 	var hc := HashingContext.new()
 	hc.start(HashingContext.HASH_MD5)
-	hc.update(("%d,%d,%s,%d,%s|" % [_gw, _gh, fast, CACHE_VER, ProjectSettings.get_setting("application/config/version", "")]).to_utf8_buffer())
-	var src: String = (get_script() as GDScript).source_code
-	if src != "":
-		hc.update(src.md5_buffer())
-	hc.update(_hh.to_byte_array())
-	hc.update(_fl)
+	hc.update(("%d,%d,%s,%d|" % [gw, gh, fast, CACHE_VER]).to_utf8_buffer())
+	hc.update(hh.to_byte_array())
+	hc.update(fl)
 	return hc.finish().hex_encode()
+
+
+func _cache_key() -> String:
+	return _key_of(_gw, _gh, _hh, _fl)
 
 
 func _cache_get(key: String) -> Dictionary:
 	if _mem.has(key):
 		return _mem[key]
-	if not disk_cache:
-		return {}
-	var path := "%s/%s.bin" % [CACHE_DIR, key]
+	for dir: String in ([BAKED_DIR, CACHE_DIR] if disk_cache else [BAKED_DIR]):  # disk_cache는 user:// 파일만(시험은 끔)
+		var d := _read(dir, key)
+		if not d.is_empty():
+			_mem_add(key, d)
+			return d
+	return {}
+
+
+static func _read(dir: String, key: String) -> Dictionary:
+	var path := "%s/%s.bin" % [dir, key]
 	if not FileAccess.file_exists(path):
 		return {}
 	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
@@ -170,23 +204,28 @@ func _cache_get(key: String) -> Dictionary:
 	f.close()
 	if not (d is Dictionary) or String((d as Dictionary).get("key", "")) != key:
 		return {}
-	_mem_add(key, d)
+	# 개발 판: 계산 코드가 바뀌었으면 버린다(내보낸 판은 소스가 없어 그대로 믿는다 — 낡은 굽기는 시험이 잡는다)
+	if src_md5() != "" and String((d as Dictionary).get("src", "")) != src_md5():
+		return {}
 	return d
 
 
 func _cache_put(key: String) -> void:
-	var d := {"key": key, "vals": _vals, "calm": _calm, "sun_max": _sun_max}
+	var d := {"key": key, "src": src_md5(), "vals": _vals, "calm": _calm, "sun_max": _sun_max}
 	for k: String in ["_valid", "_h", "_still", "_pos", "_steep", "_ao", "_nrm", "_shadow"]:
 		d[k] = get(k)
 	_mem_add(key, d)
 	if not disk_cache:
 		return
-	DirAccess.make_dir_recursive_absolute(CACHE_DIR)
-	var f := FileAccess.open_compressed("%s/%s.bin" % [CACHE_DIR, key], FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	var dir := bake_dir if bake_dir != "" else CACHE_DIR
+	DirAccess.make_dir_recursive_absolute(dir)
+	var f := FileAccess.open_compressed("%s/%s.bin" % [dir, key], FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		return
 	f.store_var(d)
 	f.close()
+	if bake_dir != "":
+		return
 	# 오래된 파일 지우기
 	var da := DirAccess.open(CACHE_DIR)
 	if da == null:
