@@ -69,7 +69,11 @@ def bow_keys(aim=None, draw=None, rel=None, after=None, pre=None, t_draw=0.15, a
     out = []
     if pre:
         out += pre
-    out += [(t_draw, base_aim), (0.45, full), (0.5, full), (0.54, release), (0.6, {"draw": [1.3, 1, 0]}), (0.61, {"draw": [0, 1, 0]})]
+    out += [(t_draw, base_aim), (0.45, full), (0.5, full), (0.54, release), (0.6, {"draw": [1.3, 1, 0]})]
+    # 놓은 뒤 따라 빠진 손(IK)이 동작 키 자세로 돌아오는 박자: 놓을 때·뒤에 팔 동작(rel·after의 shoulder_r)이 있으면 빨리(0.66),
+    # 없으면 끝까지 천천히(build가 길이 직전에 [0, 1, 0]) — 0.61에 바로 키 자세로 튀면 팔이 몸 뒤로 숨어 사라져 보였다
+    if "shoulder_r" in (rel or {}) or any("shoulder_r" in p for _, p in (after or [])):
+        out += [(0.66, {"draw": [0, 1, 0]})]
     if after:
         out += after
     return out
@@ -308,9 +312,14 @@ def build(m: dict, two: bool) -> dict:
         out[j] = slim
         if all(k[1] == rest.get(j, [0, 0, 0]) for k in slim) and j not in REST:
             del out[j]
+    if "draw" in out:  # 시위 키: 같은 값이 이어지는 키는 빼고(놓은 뒤 줄어드는 박자를 지키게), 놓은 채 끝나면 길이 직전까지 천천히 줄임
+        ks = [k for i, k in enumerate(out["draw"]) if k[0] <= 0.6 or k[1] != out["draw"][i - 1][1]]
+        if len(ks) >= 2 and ks[-2][1] == [1.3, 1, 0]:
+            ks.insert(len(ks) - 1, [round(m["length"] - 0.01, 3), [0, 1, 0]])
+        out["draw"] = ks
     if m.get("spin"):
         out["spin"] = m["spin"]
-    a = {"length": m["length"], "loop": False, "fps": m["fps"], "keys": out}
+    a = {"length": m["length"], "loop": False, "fps": m["fps"], "keys": {j: out[j] for j in sorted(out)}}  # 관절 순서 고정(다시 만들어도 diff가 작게)
     if m.get("bow") or m.get("ranged"):
         a["ranged"] = True  # 원거리 무기로 쓰는 동작(actor_view가 공격 종류와 맞을 때만 고른다)
     return a

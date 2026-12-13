@@ -145,3 +145,24 @@ func test_bow_draw_string_follows_hand() -> void:
 		assert_true(Doll._rel(sa).origin.distance_to(Doll._rel(g) * Vector3(b["nock"])) < 0.01, "방향 %d: 놓으면 시위 제자리" % f)
 	d.pose("idle", 0.0)
 	assert_false(Bow.bow_node(d).get_meta("bow")["parts"]["arrow"].visible, "서 있기엔 화살 없음")
+
+
+## 놓은 뒤(2026-12-13 사용자: 놓을 때 팔이 사라짐): 오른손은 따라 빠진 자리에서 동작 키 자세로 부드럽게 돌아오고(장면마다 크게 튀지 않음),
+## 앞·뒷모습에서 몸통 옆으로 나와 보인다(화면 가로로 가슴에서 떨어짐)
+func test_bow_release_arm_stays_visible() -> void:
+	var d := _pc_doll("longbow", "")
+	for f: int in [0, 2, 3, 5]:
+		d.set_facing(f)
+		var prev := Vector3.INF
+		for i in range(6, 9):  # 0.5 ~ 0.67초, 12fps 장면(끝 장면 0.75는 서 있기로 돌아감)
+			var t := i / 12.0
+			d.pose("attack_ranged", t)
+			var hand: Vector3 = Doll._rel(d.j["hand_r"]).origin
+			if prev != Vector3.INF:
+				assert_true(hand.distance_to(prev) < 9.0, "방향 %d %.2f초: 손이 튀지 않음 (%.1f)" % [f, t, hand.distance_to(prev)])
+			prev = hand
+		if f in [0, 3]:
+			d.pose("attack_ranged", 0.6)
+			var hx: float = Doll._rel(d.j["hand_r"]).origin.x
+			var cx: float = Doll._rel(d.j["chest"]).origin.x
+			assert_true(absf(hx - cx) > 3.0, "방향 %d: 놓은 손이 몸 옆으로 보임 (%.1f)" % [f, absf(hx - cx)])

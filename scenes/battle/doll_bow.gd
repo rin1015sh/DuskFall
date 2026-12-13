@@ -11,11 +11,13 @@ const LIMB_W := 2.0  # 활대 굵기(도트 2개 — 1.3·1.6이면 끊겨 보�
 const BELLY := 0.12  # 배 깊이 = 길이 × 이 값(끝이 줌통보다 이만큼 뒤)
 const CANT := 14.0  # 쏠 때 활을 바깥으로 눕히는 각(도) — 앞모습에서도 활대 선이 비스듬히 보이게
 const SCREEN_CHEAT := 45.0  # 앞·뒤로 쏠 때 활 면을 화면 쪽으로 돌리는 각(도)
-const ARROW_K := 0.62
+const ARROW_K := 0.62  # 화살 길이 = 활 길이 × 이 값
+const FOLLOW := 1.3  # 놓은 뒤 손이 따라 빠지는 거리(당김 길이 배) — 동작 키 draw x와 같게
+const FOLLOW_OUT := 3.0  # 놓은 뒤 손이 바깥으로 벌어지는 거리(도트)
 const AIM_TURN := 50.0  # 앞·뒤로 쏠 때 몸을 트는 각(도)
 const STRING_PX := 1.0  # 시위 화면 굵기(화소)
 const DRAW_K := 0.4  # 가득 당긴 길이 = 활 길이 × 이 값(실제 활 비율 — 더 당기면 손이 어깨 뒤로 가 몸에 묻힌다)
-const ELBOW_POLE := Vector3(0.9, 0.35, -0.5)  # 당기는 팔꿈치: 바깥·위·뒤로 들어(몸에 묻히지 않게)  # 화살 길이 = 활 길이 × 이 값
+const ELBOW_POLE := Vector3(0.9, 0.35, -0.5)  # 당기는 팔꿈치: 바깥·위·뒤로 들어(몸에 묻히지 않게)
 
 
 static func build(r: Node3D, g: Node3D, w: Dictionary, L0: float, m: Dictionary, form: Dictionary, has_trim: bool, c: Color) -> float:
@@ -151,13 +153,19 @@ static func draw(r: Node3D, keys: Dictionary, tt: float, step: bool) -> bool:
 	var head: Vector3 = r._rel(r.j["head"]).origin
 	var anchor := head + Vector3(0, -2.5, 0) - side * 1.2
 	anchor = grip + fwd * fwd.dot(anchor - grip) + (anchor - grip - fwd * fwd.dot(anchor - grip)) * 0.25  # 과녁선 가까이(시위가 활 면 안에)
-	if released and amt < 1.0:  # 놓은 뒤 팔이 동작 키로 돌아오는 동안: 활은 겨눈 채, 시위는 곧게
-		_set_string(r, g, nock0)
-		arrow.visible = false
-		return true
 	var pull := anchor - nock_w
 	var full := minf(pull.length(), float(g.get_meta("len", 30.0)) * DRAW_K)  # 활 크기에 맞는 당김 길이
 	var hand: Vector3 = nock_w + pull.normalized() * full * amt  # amt > 1(놓은 뒤 따라 빠짐)도 같은 줄로
+	if released:  # 놓은 뒤: 손은 따라 빠진 자리(FOLLOW)에 머물다 amt가 줄며 동작 키 자세로 부드럽게 — 키 자세로 튀면 몸 뒤로 숨어 팔이 사라져 보였다
+		# 따라 빠진 손: 턱밑에서 뒤로 조금 + 바깥(활 쥔 손 반대)·아래로 — 머리 뒤로 숨지 않게
+		var follow: Vector3 = nock_w + pull.normalized() * full * FOLLOW - side * FOLLOW_OUT + Vector3(0, -FOLLOW_OUT * 0.5, 0)
+		var k := clampf(amt / FOLLOW, 0.0, 1.0)
+		k = k * k * (3.0 - 2.0 * k)
+		if k > 0.01:
+			r._ik_arm("r", r._rel(r.j["hand_r"]).origin.lerp(follow, k), ELBOW_POLE)
+		_set_string(r, g, nock0)
+		arrow.visible = false
+		return true
 	r._ik_arm("r", hand, ELBOW_POLE)
 	var hand_real: Vector3 = r._rel(r.j["hand_r"]).origin
 	_set_string(r, g, nock0 if released else gt.affine_inverse() * hand_real)
