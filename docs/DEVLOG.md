@@ -25,6 +25,8 @@
 - 놓을 때 팔이 사라짐(같은 날, 사용자): 놓고 0.01초 뒤 draw가 0이 되며 손이 동작 키 자세(얼굴 앞)로 튀어 틀린 몸 뒤로 숨었다 →
   놓은 뒤 손은 따라 빠진 자리(뒤·바깥·아래)에 IK로 머물다 draw x가 줄며 키 자세로 부드럽게(doll_bow.draw FOLLOW·FOLLOW_OUT). skill_motions는 관절 순서를 정렬(다시 만들 때마다 순서가 바뀌던 것).
   test_bow_release_arm_stays_visible(옛 코드는 손이 10~16도트 튐), 테스트 968 통과, doll_check 8방향 쏘기·관통·추방 사격 문제 0.
+- 옆에서 당길 때 팔 꺾임(같은 날, 사용자: 팔꿈치는 몸 뒤로, 손은 가슴에): 깍지 자리를 턱밑 → 가슴(어깨선 3도트 아래), 팔꿈치 극을 바깥·위 → 몸 뒤로 곧게.
+  놓은 뒤 손은 과녁 반대로 3도트 더 빠짐(앞모습에서 몸 가운데에 묻히지 않게). test_bow_draw_elbow_behind_hand_at_chest(8방향), 테스트 969 통과, doll_check 8방향 문제 0.
 
 ### 레벨 업 '주문 준비' 단계(BG3 화면)
 - 무엇: 준비형·주문서형은 레벨 업 창에 '주문 준비 k/n' 단계(LevelUpPlan.prepare_gain·default_prepare → extra prepare → next_spec이 명세 spells 앞에). 위저드는 이번에 배우는 주문도 후보. 아는 주문형은 bg3.wiki대로 준비 없이 바꾸기 1개(앞 작업).

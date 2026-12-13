@@ -166,3 +166,18 @@ func test_bow_release_arm_stays_visible() -> void:
 			var hx: float = Doll._rel(d.j["hand_r"]).origin.x
 			var cx: float = Doll._rel(d.j["chest"]).origin.x
 			assert_true(absf(hx - cx) > 3.0, "방향 %d: 놓은 손이 몸 옆으로 보임 (%.1f)" % [f, absf(hx - cx)])
+
+
+## 옆에서 당길 때(2026-12-13 사용자: 팔이 과하게 꺾임): 팔꿈치는 몸 뒤로(가슴 좌표 z < 0), 손은 가슴 높이(어깨선 아래·허리 위)
+func test_bow_draw_elbow_behind_hand_at_chest() -> void:
+	var d := _pc_doll("longbow", "")
+	for f: int in [0, 1, 2, 3, 4, 5, 6, 7]:
+		d.set_facing(f)
+		d.pose("attack_ranged", 0.47)
+		var inv: Transform3D = Doll._rel(d.j["chest"]).affine_inverse()
+		var el: Vector3 = inv * Doll._rel(d.j["elbow_r"]).origin
+		var sh: Vector3 = inv * Doll._rel(d.j["shoulder_r"]).origin
+		var hd: Vector3 = inv * Doll._rel(d.j["hand_r"]).origin
+		assert_true(el.z < sh.z - 1.0, "방향 %d: 팔꿈치가 몸 뒤로 (어깨 z %.1f, 팔꿈치 z %.1f)" % [f, sh.z, el.z])
+		assert_true(hd.y < sh.y and hd.y > sh.y - 8.0, "방향 %d: 손이 가슴 높이 (어깨 y %.1f, 손 y %.1f)" % [f, sh.y, hd.y])
+		assert_true(hd.z > el.z, "방향 %d: 손은 팔꿈치보다 앞(가슴 앞)" % f)

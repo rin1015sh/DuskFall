@@ -14,10 +14,13 @@ const SCREEN_CHEAT := 45.0  # 앞·뒤로 쏠 때 활 면을 화면 쪽으로 �
 const ARROW_K := 0.62  # 화살 길이 = 활 길이 × 이 값
 const FOLLOW := 1.3  # 놓은 뒤 손이 따라 빠지는 거리(당김 길이 배) — 동작 키 draw x와 같게
 const FOLLOW_OUT := 3.0  # 놓은 뒤 손이 바깥으로 벌어지는 거리(도트)
+const FOLLOW_BACK := 3.0  # 놓은 뒤 손이 과녁 반대로 더 빠지는 거리(도트) — 깍지 자리가 가슴이라 앞모습에서 몸 가운데에 머물지 않게
 const AIM_TURN := 50.0  # 앞·뒤로 쏠 때 몸을 트는 각(도)
 const STRING_PX := 1.0  # 시위 화면 굵기(화소)
 const DRAW_K := 0.4  # 가득 당긴 길이 = 활 길이 × 이 값(실제 활 비율 — 더 당기면 손이 어깨 뒤로 가 몸에 묻힌다)
-const ELBOW_POLE := Vector3(0.9, 0.35, -0.5)  # 당기는 팔꿈치: 바깥·위·뒤로 들어(몸에 묻히지 않게)
+const ELBOW_POLE := Vector3(0.25, 0.0, -1.0)  # 당기는 팔꿈치: 몸 뒤로 곧게(가슴 좌표 — 옆모습에서 팔이 꺾이지 않게)
+const ANCHOR_DROP := 3.0  # 깍지 자리: 어깨선에서 아래로(도트) — 가슴
+const ANCHOR_KEEP := 0.7  # 깍지 자리가 과녁선에서 떨어진 만큼 남기는 비율(1 = 그대로 가슴, 0 = 과녁선 위)
 
 
 static func build(r: Node3D, g: Node3D, w: Dictionary, L0: float, m: Dictionary, form: Dictionary, has_trim: bool, c: Color) -> float:
@@ -151,14 +154,16 @@ static func draw(r: Node3D, keys: Dictionary, tt: float, step: bool) -> bool:
 	var nock_w: Vector3 = gt * nock0
 	# 턱밑(깍지 자리): 머리 아래·오른쪽, 활 줄(과녁선) 위로 맞춤
 	var head: Vector3 = r._rel(r.j["head"]).origin
-	var anchor := head + Vector3(0, -2.5, 0) - side * 1.2
-	anchor = grip + fwd * fwd.dot(anchor - grip) + (anchor - grip - fwd * fwd.dot(anchor - grip)) * 0.25  # 과녁선 가까이(시위가 활 면 안에)
+	# 깍지 자리 = 가슴(사용자 2026-12-13): 두 어깨 가운데에서 ANCHOR_DROP 아래, 당기는 손 쪽으로 조금 — 팔꿈치가 몸 뒤로 곧게 빠진다
+	var sh_mid: Vector3 = (r._rel(r.j["shoulder_l"]).origin + r._rel(r.j["shoulder_r"]).origin) * 0.5
+	var anchor := sh_mid + Vector3(0, -ANCHOR_DROP, 0) - side * 1.0
+	anchor = grip + fwd * fwd.dot(anchor - grip) + (anchor - grip - fwd * fwd.dot(anchor - grip)) * ANCHOR_KEEP  # 과녁선 쪽으로 조금 당김(시위가 활 면 안에)
 	var pull := anchor - nock_w
 	var full := minf(pull.length(), float(g.get_meta("len", 30.0)) * DRAW_K)  # 활 크기에 맞는 당김 길이
 	var hand: Vector3 = nock_w + pull.normalized() * full * amt  # amt > 1(놓은 뒤 따라 빠짐)도 같은 줄로
 	if released:  # 놓은 뒤: 손은 따라 빠진 자리(FOLLOW)에 머물다 amt가 줄며 동작 키 자세로 부드럽게 — 키 자세로 튀면 몸 뒤로 숨어 팔이 사라져 보였다
 		# 따라 빠진 손: 턱밑에서 뒤로 조금 + 바깥(활 쥔 손 반대)·아래로 — 머리 뒤로 숨지 않게
-		var follow: Vector3 = nock_w + pull.normalized() * full * FOLLOW - side * FOLLOW_OUT + Vector3(0, -FOLLOW_OUT * 0.5, 0)
+		var follow: Vector3 = nock_w + pull.normalized() * full * FOLLOW - fwd * FOLLOW_BACK - side * FOLLOW_OUT + Vector3(0, -FOLLOW_OUT * 0.5, 0)
 		var k := clampf(amt / FOLLOW, 0.0, 1.0)
 		k = k * k * (3.0 - 2.0 * k)
 		if k > 0.01:
