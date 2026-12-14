@@ -120,6 +120,14 @@ func _process(_delta: float) -> bool:
 			_ok(gg.blocks_movement(dc) and gg.has_flag(dc, "blocks_sight"), "잠긴 문 놓기(이동·시야 막힘)")
 			gg.remove_object(dc)
 			gg.set_flag(dc, "blocks_sight", false)
+			# 레버: (22,3)에 놓고 (21,3)… 대신 맵의 잠긴 문 (22,10)에 잇는다
+			var lv: Dictionary = tr.place_lever(Vector2i(22, 3), Vector2i(22, 10))
+			_ok(lv.get("lever", {}).get("links", [{}])[0].has("door"), "레버 놓기·문 잇기")
+			var LeversS: GDScript = load("res://scripts/rules/levers.gd")  # preload는 오토로드(Dice) 전에 컴파일돼 실패
+			LeversS.pull(_scene.world, Vector2i(22, 3))
+			_ok(not gg.blocks_movement(Vector2i(22, 10)), "레버로 잠긴 문 열기")
+			LeversS.pull(_scene.world, Vector2i(22, 3))
+			gg.remove_object(Vector2i(22, 3))
 			# 칸 찍기: 클릭 이벤트를 가로채 칸을 넘긴다
 			var got := [Vector2i(-9, -9)]
 			tr.start_pick(func(c: Vector2i) -> void: got[0] = c)

@@ -40,7 +40,8 @@
   포장 길 40%↑ town(집 벽·울타리·가로수, 너머 통·상자·우물, 밀도 반), 판석·벽돌·실내 바닥 40%↑ dungeon(기둥·석상·잔해, 너머 쓰러진 기둥·뼈), 아니면 rocky.
   둘레 밝기는 맵 기본 빛을 따른다(_amb_k — 어둠은 맵 안보다 조금 밝게). 실내·동굴 블록 벽도 벽면 이끼·뿌리·밑동 잔해(폐허 장식 0.55배, 풀 없이 — 맵 art.wall_decor = false면 끔). 맵 `art.surround`(false = 끔, {biome, floor, patch, wall/low/far, width, density}).
   자연 지형이면 가장자리 벽 칸(경계)은 벽 대신 둘레로 덮는다(규칙상 막힘 그대로). 카메라가 보는 점은 맵 안으로 묶는다(battle_scene._apply_camera).
-  폐허 벽(블록 지형 + 둘레 + 돌벽, 맵 `art.ruin`): 벽 높이를 칸마다 들쭉날쭉(그림만 — map_surround._vis_top, 무너진 홈), 윗면은 칸마다 크기·높이가 다른 윗돌 블록 그물(map_surround._ruin_cap — 돌마다 윗면 + 카메라에 보이는 앞면, 사이 줄눈, 재질 새 그림 assets/pixel_decor/ruin_stone.png 돌·이끼),
+  폐허 벽(블록 지형 + 둘레 + 돌벽, 맵 `art.ruin`): 벽 높이를 칸마다 들쭉날쭉(그림만 — map_surround._vis_top, 무너진 홈), 윗면은 갓돌(2026-12-14 다시 그림 — map_surround._ruin_cap: 칸마다 두께 CAP_T 0.2 판석 한 장, 열린 쪽으로 CAP_OV 0.07 내밂, 윗면 assets/pixel_decor/wall_cap.png(tools/make_wall_cap.py — 4×2칸 반복 큰 판석, 돌·이끼 변형),
+  남쪽이 보이면 앞 턱 띠 + 그 밑 벽면 그림자 띠 CAP_SHADOW, 밝기 CAP_SHADE [윗면, 턱, 그림자]),
   벽면 덩굴·이끼·뿌리, 밑동 잔해·풀, 윗면 풀(RUIN_DECOR).
   물체 드리운 그림자(2026-11-28, Kit3D.make_cast_shadow·cast_shadow.gdshader): 서 있는 소품·캐릭터·몬스터 그림의 실루엣(알파 반↑)을 바닥에 눕혀 발을 축으로 남동쪽(해 반대)으로 그림 키 × CAST_LEN 1.1(해질녘 낮은 해, 2026-11-30) 늘인 푸른 보라 그늘 판
   (render_priority 2 — 바닥 위). 세기 Kit3D.cast_strength = 맵 빛 밝음 0.45·어스름 0.26·어둠 0(map_view), 나무는 수관 그늘이 있어 짧고(CAST_LEN_TREE 0.8) 옅게, 빛 내는 물건·잔풀·꽃·돌멩이는 없음.

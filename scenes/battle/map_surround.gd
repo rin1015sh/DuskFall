@@ -35,10 +35,12 @@ const SURROUND_BIOMES := {
 const DECOR_KIT := "res://assets/pixel_decor/kit.json"
 const RUIN_DECOR := {"face": 0.32, "rubble": 0.22, "foot_tuft": 0.6, "top_tuft": 0.4}
 const RUIN_FACE_ART := [["vines", 3], ["wall_moss", 3], ["wall_roots", 1.5]]
-const CAP_H := Vector2(0.05, 0.3)
-const CAP_MISSING := 0.08
+const CAP_T := 0.2        # 갓돌 두께(유닛)
+const CAP_OV := 0.07       # 벽면 밖으로 내민 길이(약 2도트)
+const CAP_SHADOW := 0.22   # 갓돌 밑 벽면 그림자 띠 높이
+const CAP_LIP_PX := 16.0   # wall_cap.png 앞 턱 띠 높이(px)
 const CAP_MOSS := 0.05
-const CAP_SHADE := [0.78, 0.5, 0.22]
+const CAP_SHADE := [0.9, 0.82, 0.3]  # 윗면·앞 턱·그림자 띠 밝기
 const CANOPY_RES := 4
 const CANOPY_SHIFT := Vector2(0.25, 0.2)
 const MeshBuilder := preload("res://scenes/battle/mesh_builder.gd")
@@ -274,42 +276,55 @@ func _build_canopy() -> void:
 			(m as ShaderMaterial).set_shader_parameter("canopy_size", Vector2(cells))
 
 
-## 폐허 벽 윗면 블록: 칸을 앞뒤 2줄로 나누고 줄마다 2~3개 돌(나눔 자리·높이 칸마다 다르게). 돌마다 윗면 + 남쪽 앞면(카메라에 보이는 면),
-## 돌 사이·빠진 자리는 어두운 줄눈 바닥. 이끼는 칸을 넘는 얼룩 + 가끔. 재질은 세계 좌표로 입혀(돌·이끼 잔무늬) 반복이 드러나지 않는다.
+## 벽 갓돌(2026-12-14 다시 그림 — 사용자: 벽 윗면이 바닥에 붙어 보임): 칸마다 두께 CAP_T 판석 한 장이 벽면 밖으로 CAP_OV 내밀고,
+## 윗면은 assets/pixel_decor/wall_cap.png(tools/make_wall_cap.py — 바닥보다 밝은 큰 판석, 북서 테 밝게·남동 테 어둡게),
+## 앞(남쪽)이 보이면 앞 턱 띠(빛 받은 모서리 → 그늘)와 그 밑 벽면에 내민 그림자 띠. 이웃 벽이 같거나 높으면 그쪽으로는 내밀지 않는다.
 func _ruin_cap(mb: MeshBuilder, c: Vector2i, top: float, k: float) -> void:
-	var t := float(V.T)
-	var size := Vector2(2.0 * t, t)
-	var x0 := float(c.x)
-	var z0 := float(c.y)
-	var mortar := Color(CAP_SHADE[2] * k, CAP_SHADE[2] * k, CAP_SHADE[2] * k)
-	mb.quad(mv.chunk_b._flat_quad(x0, z0, top), Rect2(0, 0, t, t), size, [mortar, mortar, mortar, mortar])
-	var g := 1.0 / 32.0  # 줄눈 1도트
-	var zs := [0.0, 0.4 + mv._rand(c, Vector2i(0, 1), 401) * 0.2, 1.0]
-	for row in 2:
-		var cols := 2 + int(mv._rand(c, Vector2i(row, 2), 409) * 1.99)
-		var xs := [0.0]
-		for i in range(1, cols):
-			xs.append((float(i) + (mv._rand(c, Vector2i(row, 10 + i), 419) - 0.5) * 0.5) / cols)
-		xs.append(1.0)
-		for i in cols:
-			var key := Vector2i(row, 20 + i)
-			if mv._rand(c, key, 421) < CAP_MISSING:
-				continue
-			var bx0: float = x0 + float(xs[i]) + (g * 0.5 if i > 0 else 0.0)
-			var bx1: float = x0 + float(xs[i + 1]) - (g * 0.5 if i < cols - 1 else g)
-			var bz0: float = z0 + float(zs[row]) + (g * 0.5 if row > 0 else 0.0)
-			var bz1: float = z0 + float(zs[row + 1]) - (g * 0.5 if row == 0 else g)
-			var h := top + lerpf(CAP_H.x, CAP_H.y, mv._rand(c, key, 431))
-			var moss := _patch(Vector2(bx0, bz0) * 0.9 + Vector2(31, 17)) > 1.85 or mv._rand(c, key, 433) < CAP_MOSS
-			var u0 := t if moss else 0.0
-			var lit := float(CAP_SHADE[0]) * k * (0.92 + 0.16 * mv._rand(c, key, 439))
-			var tc := Color(lit, lit, lit)
-			var src := Rect2(u0 + fposmod(bx0, 1.0) * t, fposmod(bz0, 1.0) * t, (bx1 - bx0) * t, (bz1 - bz0) * t)
-			mb.quad([Vector3(bx0, h, bz0), Vector3(bx1, h, bz0), Vector3(bx1, h, bz1), Vector3(bx0, h, bz1)], src, size, [tc, tc, tc, tc])
-			var fk := float(CAP_SHADE[1]) * k * (1.1 if moss else 1.0)
-			var fc := Color(fk, fk, fk)
-			var fsrc := Rect2(u0 + fposmod(bx0, 1.0) * t, 0.0, (bx1 - bx0) * t, (h - top) * V.STEP_PX)
-			mb.quad([Vector3(bx0, h, bz1), Vector3(bx1, h, bz1), Vector3(bx1, top, bz1), Vector3(bx0, top, bz1)], fsrc, size, [tc.lerp(fc, 0.3), tc.lerp(fc, 0.3), fc, fc])
+	var size := Vector2(8.0 * V.T, 2.0 * V.T + CAP_LIP_PX)  # [돌 4×2칸 | 이끼 4×2칸] + 앞 턱 띠
+	var moss := _patch(Vector2(c) * 0.9 + Vector2(31, 17)) > 1.85 or mv._rand(c, Vector2i(3, 3), 433) < CAP_MOSS
+	var u0 := 4.0 * V.T if moss else 0.0
+	var h := top + CAP_T
+	var ov := {}
+	for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		var n := c + d
+		var open: bool = not mv.grid.in_bounds(n) or not mv.grid.has_flag(n, "wall") or _vis_top(n) < top - 0.01
+		ov[d] = CAP_OV if open and not mv._veil.has(n) else 0.0
+	var xa := float(c.x) - float(ov[Vector2i.LEFT])
+	var xb := float(c.x) + 1.0 + float(ov[Vector2i.RIGHT])
+	var za := float(c.y) - float(ov[Vector2i.UP])
+	var zb := float(c.y) + 1.0 + float(ov[Vector2i.DOWN])
+	var tc := Color(CAP_SHADE[0] * k, CAP_SHADE[0] * k, CAP_SHADE[0] * k)  # 해를 받는 윗면(따뜻한 색은 그림·해질녘 보정이 준다)
+	for xs: Vector2 in _cut(xa, xb):
+		for zs: Vector2 in _cut(za, zb):
+			var src := Rect2(u0 + fposmod(xs.x, 4.0) * V.T, fposmod(zs.x, 2.0) * V.T, (xs.y - xs.x) * V.T, (zs.y - zs.x) * V.T)
+			mb.quad([Vector3(xs.x, h, zs.x), Vector3(xs.y, h, zs.x), Vector3(xs.y, h, zs.y), Vector3(xs.x, h, zs.y)], src, size, [tc, tc, tc, tc])
+	if float(ov[Vector2i.DOWN]) <= 0.0:
+		return
+	# 앞 턱(남쪽을 보는 갓돌 두께) — 띠 그림이 맨 위 빛 모서리·아래 그늘을 품고 있다
+	var lc := Color(CAP_SHADE[1] * k, CAP_SHADE[1] * k, CAP_SHADE[1] * k)
+	for xs: Vector2 in _cut(xa, xb):
+		var src := Rect2(u0 + fposmod(xs.x, 4.0) * V.T, 2.0 * V.T, (xs.y - xs.x) * V.T, CAP_LIP_PX)
+		mb.quad([Vector3(xs.x, h, zb), Vector3(xs.y, h, zb), Vector3(xs.y, top, zb), Vector3(xs.x, top, zb)], src, size, [lc, lc, lc, lc])
+	# 내민 그림자: 갓돌 밑 벽면에 진한 띠(벽면이 보일 때만 — 남쪽이 더 낮을 때)
+	var south := c + Vector2i.DOWN
+	var below := _vis_top(south) if mv.grid.in_bounds(south) else top
+	var sh := minf(CAP_SHADOW, top - below)
+	if sh > 0.02:
+		var zf := float(c.y) + 1.0 + V.LIFT * 0.3
+		var dc := Color(CAP_SHADE[2] * k, CAP_SHADE[2] * k, CAP_SHADE[2] * k * 1.15)  # 푸른 보라 쪽 그늘
+		var ssrc := Rect2(0.0, 2.0 * V.T + CAP_LIP_PX - 2.0, 2.0, 2.0)  # 앞 턱 띠 맨 아래 줄눈 색 한 점
+		mb.quad([Vector3(float(c.x), top, zf), Vector3(float(c.x) + 1.0, top, zf), Vector3(float(c.x) + 1.0, top - sh, zf), Vector3(float(c.x), top - sh, zf)], ssrc, size, [dc, dc, dc, dc])
+
+
+## [a, b] 구간을 정수 경계로 자른 조각들(그림 반복 좌표가 조각 안에서 끊기지 않게)
+static func _cut(a: float, b: float) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	var x := a
+	while x < b - 0.0001:
+		var nx := minf(floorf(x + 0.0001) + 1.0, b)
+		out.append(Vector2(x, nx))
+		x = nx
+	return out
 
 
 ## 폐허 벽 높이(그림만 — 규칙은 벽 칸 그대로). 방 남쪽 낮은 벽·벽 아닌 칸은 원래 높이.
@@ -355,7 +370,7 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 		if mv._rand(c, Vector2i(16, 0), 307) < float(RUIN_DECOR["top_tuft"]):
 			var q2 := Vector2(c.x + 0.15 + mv._rand(c, Vector2i(17, 0), 311) * 0.7, c.y + 0.2 + mv._rand(c, Vector2i(18, 0), 313) * 0.6)
 			var tvk := tv[int(mv._rand(c, Vector2i(19, 0), 317) * tv.size()) % tv.size()]
-			mv.decor_b._decor(dk, "tuft", tvk, mv._rand(c, Vector2i(20, 0), 331) < 0.5, Vector3(q2.x, top + CAP_H.y * 0.5, q2.y), mv._tint(c) if not open_south else tint)
+			mv.decor_b._decor(dk, "tuft", tvk, mv._rand(c, Vector2i(20, 0), 331) < 0.5, Vector3(q2.x, top + CAP_T, q2.y), mv._tint(c) if not open_south else tint)
 
 
 ## 맵 밖 점의 바닥 높이: 가장 가까운 놀이 영역 점(자연 지형은 그려진 바닥, 벽 칸은 벽이 서는 바닥)

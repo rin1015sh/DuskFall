@@ -18,9 +18,9 @@ func _execute(cell: Vector2i) -> void:
 	var g: Node = s.world["grid"]
 	var c := s.selected
 	var target: Node = g.creature_at(cell)
-	if s.mode == "move" and s.preview_data.has("door") and s.preview_cell == cell:
+	if s.mode == "move" and s.preview_data.has("device") and s.preview_cell == cell:
 		s.aim_ui._clear_preview()
-		s.explore_ui.toggle_door(cell)
+		s.explore_ui.use_device(cell)
 		return
 	if s.mode == "move" and s.preview_data.has("loot") and s.preview_cell == cell:
 		s.dialog_ui._open_loot(cell, g.corpse_at(cell) if s.preview_data["loot"] == "corpse" else null)

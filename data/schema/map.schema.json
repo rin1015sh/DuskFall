@@ -290,6 +290,30 @@
           "owner_dialogue": {
             "type": "string"
           },
+          "lever": {
+            "type": "object",
+            "additionalProperties": false,
+            "$comment": "레버(scripts/rules/levers.gd — BG3식): 옆 칸에서 행동 없이 당김, 원거리 불가. links = 문 여닫기·함정 장전/해제·세계 플래그",
+            "required": ["links"],
+            "properties": {
+              "on": {"type": "boolean"},
+              "art_off": {"type": "string"},
+              "art_on": {"type": "string"},
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "door": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+                    "trap": {"type": "string"},
+                    "flag": {"type": "string"},
+                    "do": {"enum": ["toggle", "open", "close", "arm", "disarm", "on", "off"]}
+                  }
+                }
+              }
+            }
+          },
           "door": {
             "type": "object",
             "additionalProperties": false,

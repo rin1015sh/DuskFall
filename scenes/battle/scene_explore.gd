@@ -3,6 +3,7 @@ extends RefCounted
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
 const Doors := preload("res://scripts/rules/doors.gd")
+const Levers := preload("res://scripts/rules/levers.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
@@ -103,6 +104,8 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	var obj: Dictionary = g.object_at(cell)
 	if Doors.is_door(obj) and not Doors.is_locked(obj):
 		return {"kind": "door", "obj": obj}  # 문 여닫기(옆 칸까지 걸어가서 — 행동 없음, BG3)
+	if Levers.is_lever(obj):
+		return {"kind": "lever", "obj": obj}  # 레버 당기기(옆 칸에서만 — 원거리로는 못 당김)
 	if obj.get("lock", {}).get("locked", false):
 		return {"kind": "lock", "obj": obj}
 	if not obj.get("loot", {}).is_empty():
@@ -173,6 +176,8 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			lines.append(UiText.t("loot_corpse"))
 		"door":
 			lines.append(UiText.t("door_close") if Doors.is_open(a["obj"]) else UiText.t("door_open"))
+		"lever":
+			lines.append(UiText.t("lever_pull"))
 		"loot":
 			lines.append(UiText.t("loot"))
 			if a["obj"].get("owner", "") != "":
@@ -305,9 +310,9 @@ func _explore_execute(cell: Vector2i) -> void:
 					s._notify({"ok": false, "reason": "도둑 도구가 없다"})
 				else:
 					s.dialog_ui._visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
-		"door":
+		"door", "lever":
 			if _approach(cell):
-				toggle_door(cell)
+				use_device(cell)
 		"loot":
 			if _approach(cell):
 				s.dialog_ui._open_loot(cell, null)  # BG3식 전리품 창(칸을 누르면 가져감)
@@ -345,11 +350,15 @@ func _explore_execute(cell: Vector2i) -> void:
 	s._check_combat()
 
 
-## 문 여닫기(탐험·턴제 공용 — 옆 칸에서, 행동 없음). 실패하면 이유 알림.
-func toggle_door(cell: Vector2i) -> void:
-	var r := Doors.toggle(s.world["grid"], cell, s.selected)
+## 장치 쓰기(문 여닫기·레버 당기기 — 탐험·턴제 공용, 옆 칸에서, 행동 없음). 실패하면 이유 알림.
+func use_device(cell: Vector2i) -> void:
+	var lever := Levers.is_lever(s.world["grid"].object_at(cell))
+	var r := Levers.pull(s.world, cell, s.selected) if lever else Doors.toggle(s.world["grid"], cell, s.selected)
 	if r.get("ok", false):
-		Sfx.play("door_open")
+		Sfx.play("unlock" if lever else "door_open")
+		if lever and s.notify != null:
+			for n: String in r.get("notes", []):
+				s.notify.push("lever_" + n, n)  # 연결 결과(문이 열렸다 등)
 	else:
 		s._notify(r)
 	s.map_view.refresh()

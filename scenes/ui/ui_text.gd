@@ -100,6 +100,7 @@ const TEXT := {
 	"loot": {"ko": "열기", "en": "Open"},
 	"door_open": {"ko": "문 열기", "en": "Open door"},
 	"door_close": {"ko": "문 닫기", "en": "Close door"},
+	"lever_pull": {"ko": "레버 당기기", "en": "Pull lever"},
 	"loot_corpse": {"ko": "시체 뒤지기", "en": "Search corpse"},
 	"examine_btn": {"ko": "조사", "en": "Examine"},
 	"ic_weapon_ench": {"ko": "무기 마법 부여 +%d", "en": "Weapon Enchantment +%d"}, "ic_armor_ench": {"ko": "방어구 마법 부여 +%d", "en": "Armour Enchantment +%d"},

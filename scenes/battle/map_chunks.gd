@@ -11,7 +11,7 @@ const FOOT_H := 0.15
 const FOOT_SHADE := 0.65
 const RIM_W := 0.12
 const RIM_ALPHA := 0.7
-const RUIN_TOP_TEX := "res://assets/pixel_decor/ruin_stone.png"
+const RUIN_TOP_TEX := "res://assets/pixel_decor/wall_cap.png"  # 벽 갓돌(tools/make_wall_cap.py)
 const MeshBuilder := preload("res://scenes/battle/mesh_builder.gd")
 
 var mv: MapView3D

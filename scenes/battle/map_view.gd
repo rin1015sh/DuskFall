@@ -121,7 +121,7 @@ var map: Dictionary = {}
 var kit: RefCounted
 var sorted: Node3D
 ## 지형 그물은 덩어리(CHUNK × CHUNK칸)마다 따로: 바뀐 칸이 든 덩어리만 다시 쌓고, 화면 밖 덩어리는 카메라가 그리지 않는다(큰 맵).
-## 덩어리 → {"floor"(바닥)·"top"(벽 윗면)·"face"(벽면)·"rim"(턱 띠)·"ruin"(폐허 윗돌 — map_view._ruin_cap, 재질 assets/pixel_decor/ruin_stone.png)·"water"(표면 판): MeshInstance3D}
+## 덩어리 → {"floor"(바닥)·"top"(벽 윗면)·"face"(벽면)·"rim"(턱 띠)·"ruin"(벽 갓돌 — map_surround._ruin_cap, 재질 assets/pixel_decor/wall_cap.png)·"water"(표면 판): MeshInstance3D}
 const CHUNK := 16
 var _chunks := {}
 const RUIN_TOP_TEX := "res://assets/pixel_decor/ruin_stone.png"

@@ -57,3 +57,10 @@
 - 자동 열기: GridWorld.move_creature가 들어선 칸마다 Doors.on_enter. 길찾기는 잠기지 않은 닫힌 문을 바닥으로 본다.
 - 여닫기: Doors.toggle(grid, cell, by) — 옆 칸, 문간 비어야 닫힘. 화면은 scene_explore.toggle_door(탐험·턴제 공용).
 - 그림: 키트 doorway(wood·open·iron…)·locked_door(wood_chained·wood_unlocked·iron_barred·iron_unbarred·open). 앞면 그림뿐이라 동서로 뻗은 벽에만 둔다.
+
+## 레버(2026-12-14 — scripts/rules/levers.gd)
+
+- 데이터: 맵 objects에 `"lever": {"on", "art_off", "art_on", "links": [{"door": [x, y]} | {"trap": "<id>"} | {"flag": "<이름>"}, "do"]}`(물체라 hp·ac 필수). MapLoader가 Levers.sync_all(그림).
+- Levers.pull(world, cell, by) — 옆 칸, 결과 notes(연결마다 글 — 화면 알림). 화면은 scene_explore.use_device(문·레버 공용, 턴제는 scene_aim preview "device").
+- 그림: 키트 lever(left = 꺼짐·right = 켜짐·broken). 벽 레버(wall_lever)·단추(wall_button·floor_button)는 그림만 있고 아직 안 이음.
+- 디버그 패널 함정·장치 탭: '레버 놓기 → 레버 칸 → 연결할 문·함정 칸'(빈 칸 = 세계 플래그 debug_lever_N).

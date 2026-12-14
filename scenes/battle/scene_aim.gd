@@ -172,11 +172,12 @@ func _compute_preview(cell: Vector2i) -> Dictionary:
 	var target: Node = g.creature_at(cell)
 	var lines: PackedStringArray = []
 	var out := {"valid": true}
-	if s.mode == "move" and target == null and g.distance(g.cell_of(c), cell) <= 1 and g.object_at(cell).has("door") \
-			and not bool(g.object_at(cell).get("lock", {}).get("locked", false)):
-		# 턴제에서도 옆 문은 행동 없이 여닫는다(BG3 — doors.gd). 멀리 있는 닫힌 문은 그냥 걸어가면 들어서며 열린다.
-		var dopen: bool = g.object_at(cell)["door"].get("open", false)
-		return {"valid": true, "door": true, "text": UiText.t("door_close") if dopen else UiText.t("door_open")}
+	var dev: Dictionary = g.object_at(cell)
+	if s.mode == "move" and target == null and g.distance(g.cell_of(c), cell) <= 1 \
+			and (dev.has("lever") or (dev.has("door") and not bool(dev.get("lock", {}).get("locked", false)))):
+		# 턴제에서도 옆 문·레버는 행동 없이 쓴다(BG3 — doors.gd·levers.gd). 멀리 있는 닫힌 문은 그냥 걸어가면 들어서며 열린다.
+		var dtext := UiText.t("lever_pull") if dev.has("lever") else (UiText.t("door_close") if dev["door"].get("open", false) else UiText.t("door_open"))
+		return {"valid": true, "device": true, "text": dtext}
 	if s.mode == "move" and target == null:
 		# 턴제(전투·수동 턴제)에서도 상자·시체를 연다(BG3 — 옆이면 행동 없이 전리품 창, 멀면 옆 칸까지 걷고 다시 누른다)
 		var lk := s.explore_ui._loot_kind(cell)

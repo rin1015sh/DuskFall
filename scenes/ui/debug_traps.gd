@@ -5,6 +5,7 @@ extends RefCounted
 ##   아래 수치는 시험용 견본이다(맵 데이터의 함정과 같은 형식 — 실제 맵 함정은 맵 JSON traps에 따로 적는다).
 
 const Doors := preload("res://scripts/rules/doors.gd")
+const Levers := preload("res://scripts/rules/levers.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 
@@ -77,6 +78,9 @@ const TXT := {
 	"st_spent": {"ko": "발동함", "en": "spent"},
 	"st_disarmed": {"ko": "해제됨", "en": "disarmed"},
 	"hidden": {"ko": "숨김", "en": "hidden"},
+	"put_lever": {"ko": "레버 놓기 → 레버 칸 → 연결할 문·함정 칸", "en": "Place lever → lever cell → door/trap cell"},
+	"pick_link": {"ko": "레버가 움직일 문·함정 칸을 누르세요 (빈 칸 = 세계 플래그)", "en": "Tap the door/trap cell to link (empty = world flag)"},
+	"linked": {"ko": "레버 %d,%d → %s", "en": "Lever %d,%d → %s"},
 }
 
 var p: Node  # debug_panel
@@ -120,6 +124,12 @@ func build(tabs: TabContainer) -> void:
 		var id: String = p._picked("obj")
 		if id != "":
 			start_pick(func(c: Vector2i) -> void: place_object(id, c))))
+	v.add_child(p._btn(tx("put_lever"), func() -> void:
+		start_pick(func(lc: Vector2i) -> void:
+			if not _free_floor(lc) or p.s.world["grid"].creature_at(lc) != null or not p.s.world["grid"].object_at(lc).is_empty():
+				p._say(tx("bad_cell"), false)
+				return
+			start_pick(func(tc: Vector2i) -> void: place_lever(lc, tc), tx("pick_link")))))
 	var lab := Label.new()
 	lab.text = tx("list")
 	v.add_child(lab)
@@ -177,10 +187,10 @@ func _changed() -> void:
 
 # ---------- 칸 찍기 ----------
 
-func start_pick(cb: Callable) -> void:
+func start_pick(cb: Callable, banner: String = "") -> void:
 	_pick_cb = cb
 	p.visible = false
-	p.s._flash_banner(tx("pick"), 2.0)
+	p.s._flash_banner(banner if banner != "" else tx("pick"), 2.0)
 
 
 func is_picking() -> bool:
@@ -260,6 +270,32 @@ func place_object(id: String, c: Vector2i) -> Dictionary:
 			_changed()
 			return o
 	return {}
+
+
+## 레버를 lc에 놓고 tc의 문·함정에 잇는다(둘 다 없으면 세계 플래그 debug_lever_N).
+func place_lever(lc: Vector2i, tc: Vector2i) -> Dictionary:
+	var g: Node = p.s.world["grid"]
+	var link := {}
+	var what := ""
+	if Doors.is_door(g.object_at(tc)):
+		link = {"door": [tc.x, tc.y]}
+		what = "door"
+	else:
+		for t: Dictionary in _traps():
+			if Vector2i(int(t["cell"][0]), int(t["cell"][1])) == tc:
+				link = {"trap": str(t["id"])}
+				what = str(t["id"])
+		if link.is_empty():
+			_n += 1
+			link = {"flag": "debug_lever_%d" % _n}
+			what = link["flag"]
+	var o := {"id": "lever", "material": "metal", "hp": 20, "ac": 19, "art": "lever.left", "lever": {"on": false, "art_off": "lever.left", "art_on": "lever.right", "links": [link]}}
+	g.place_object(lc, o)
+	Levers.sync(g, lc)
+	p._say(tx("linked") % [lc.x, lc.y, what])
+	p.s.map_view.refresh()
+	_changed()
+	return o
 
 
 # ---------- 함정 다루기 ----------
