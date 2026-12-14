@@ -1,6 +1,7 @@
 extends RefCounted
 ## 벽 세우는 방식 견본(2026-12-14 사용자: 외곽선 걷고, 텍스처만이 아니라 벽 자체를 여러 방식으로 세워 비교).
 ## 돌벽(폐허) 맵의 갓돌 자리(map_surround._ruin_cap)에서 고른 방식으로 그린다. 고르기: 맵 art.wall_style 또는 --wall_style=<키>.
+##   mix      기본 — 바깥 벽은 tall, 안쪽 벽은 a(map_surround.cell_style)
 ##   a        지금 판석 갓돌(내민 턱·그림자 띠 — map_surround 그대로, 비교 기준)
 ##   outline  테두리: 윗면 열린 변·벽면 양 끝·밑동에 벽 색을 어둡게 한 1~2도트 선 — 덩어리 실루엣이 또렷
 ##   contrast 센 명암: 윗면 아주 밝게, 벽면 아주 어둡게, 앞 모서리 빛 줄, 바닥에 벽 그림자(남동쪽으로 드리움 — map_chunks)

@@ -47,6 +47,8 @@ const MeshBuilder := preload("res://scenes/battle/mesh_builder.gd")
 const WallStyles := preload("res://scenes/battle/wall_styles.gd")
 
 var mv: MapView3D
+var _outer := {}  # 솟는 바깥 벽 칸(모양 mix — 북쪽 끝까지 벽만 있고 남쪽이 바닥인 칸): 처음 쓸 때 채움
+var _outer_ready := false
 
 
 func _init(host_node: MapView3D) -> void:
@@ -290,7 +292,7 @@ func _ruin_cap(mb: MeshBuilder, c: Vector2i, top: float, k: float) -> void:
 		var n := c + d
 		var open: bool = not mv.grid.in_bounds(n) or not mv.grid.has_flag(n, "wall") or _vis_top(n) < top - 0.01
 		ov[d] = CAP_OV if open and not mv._veil.has(n) else 0.0
-	var style := wall_style()
+	var style := cell_style(c)
 	if style != "a":
 		var open := {}
 		for d: Vector2i in ov:
@@ -348,7 +350,30 @@ func _vis_top(c: Vector2i) -> float:
 	if not mv._ruin or not mv.grid.in_bounds(c) or not mv.grid.has_flag(c, "wall") or V.is_low_wall(mv.grid, c):
 		return V.cell_top(mv.grid, c)
 	var base := V.wall_base(mv.grid, c)
-	return WallStyles.vis_height(wall_style(), base, base + V.WALL_H * mv._ruin_f(c), mv._ruin_f(c))
+	return WallStyles.vis_height(cell_style(c), base, base + V.WALL_H * mv._ruin_f(c), mv._ruin_f(c))
+
+
+## 칸 c에 쓸 벽 모양. mix(기본 — 2026-12-14 사용자: 0번 갓돌과 4번 솟은 벽 섞기): 북쪽 끝까지 벽만 있는 바깥 벽은 tall(윗면 없이 화면 위로),
+## 뒤에 걸어 다닐 곳이 있는 안쪽 벽은 a(갓돌 — 너머가 보이게).
+func cell_style(c: Vector2i) -> String:
+	var s := wall_style()
+	if s != "mix":
+		return s
+	return "tall" if _is_outer(c) else "a"
+
+
+func _is_outer(c: Vector2i) -> bool:
+	if not _outer_ready:
+		_outer_ready = true
+		for x in mv.grid.size.x:
+			var y := 0
+			while y < mv.grid.size.y and (mv.grid.has_flag(Vector2i(x, y), "wall") or mv._veil.has(Vector2i(x, y))):
+				# 벽면이 보이는 맨 앞 칸만 솟게(남쪽이 바닥) — 옆 가장자리 벽 줄까지 솟으면 윗면이 검은 띠로 보인다
+				var s := Vector2i(x, y + 1)
+				if mv.grid.in_bounds(s) and not mv.grid.has_flag(s, "wall"):
+					_outer[Vector2i(x, y)] = true
+				y += 1
+	return _outer.has(c)
 
 
 ## 칸 c가 남쪽 벽면을 보이는 벽인가(벽 모양 견본 테두리 — 옆 칸 벽면과 이어지나)

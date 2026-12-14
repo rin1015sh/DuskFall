@@ -104,7 +104,7 @@ func _chunk_cell(c: Vector2i, floors: MeshBuilder, tops: MeshBuilder, rtops: Mes
 			var ff: Array = face_info.get("variants", {}).get(state, {"frames": [face_frame]})["frames"][0]
 			var px := minf((top_c - y0) * V.STEP_PX, float(ff[3]))
 			var src := Rect2(float(ff[0]) + posmod(c.x, 4) * t, float(ff[1]) + float(ff[3]) - px, t, px)
-			var fsh: Color = FACE_SHADE * (WallStyles.face_mul(mv.surround_b.wall_style()) if mv._ruin else 1.0)
+			var fsh: Color = FACE_SHADE * (WallStyles.face_mul(mv.surround_b.cell_style(c)) if mv._ruin else 1.0)
 			var y_frame := y0 + float(ff[3]) / V.STEP_PX
 			if top_c > y_frame + 0.01:  # 그림 한 장보다 높은 벽(모양 tall): 위로 쌓으며 점점 어둡게
 				_face(faces, x0, z0 + 1.0, y0, y_frame, src, wsize, fsh, k, not mv.grid.has_flag(south, "wall"))
