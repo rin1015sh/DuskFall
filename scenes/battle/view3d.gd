@@ -47,7 +47,12 @@ static func flat(p: Vector2, h: float = 0.0) -> Vector3:
 
 ## 방의 남쪽 벽(북쪽이 바닥이고 남쪽이 막힘)은 방 안을 가리지 않게 낮게 자른다(옛 2D 규칙).
 static func is_low_wall(grid: Node, c: Vector2i) -> bool:
-	if not grid.has_flag(c, "wall"):
+	# 동서로 이어진 줄일 때만(2026-12-14 사용자: 세로로 뻗은 벽 맨 위 칸만 낮아 단차로 보임) — 세로 벽 끝 칸은 제 높이
+	return _low_base(grid, c) and (_low_base(grid, c + Vector2i.LEFT) or _low_base(grid, c + Vector2i.RIGHT))
+
+
+static func _low_base(grid: Node, c: Vector2i) -> bool:
+	if not grid.in_bounds(c) or not grid.has_flag(c, "wall"):
 		return false
 	var south := c + Vector2i.DOWN
 	var north := c + Vector2i.UP

@@ -78,6 +78,14 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 		w = float(fr[0][2])
 		h = float(fr[0][3])
 		o = kit.origin(id, vname)
+		var cut := o.y - float(opts.get("clip_up", INF))
+		if cut > 0.0:
+			# 발 위 clip_up px까지만(벽 틈 문 — 그림 위 돌 덩이가 벽보다 높이 솟지 않게, MapView 문 맞춤)
+			cut = roundf(cut)
+			sp.region_enabled = true
+			sp.region_rect = Rect2(0.0, cut, w, h - cut)
+			h -= cut
+			o.y -= cut
 	else:
 		return holder
 	setup_sprite(sprite, ps, flat)

@@ -127,21 +127,15 @@ func test_no_wind_sway() -> void:
 
 ## 폐허 벽: 높이 배율은 0.3~1(무너진 홈 포함), 칸마다 같은 값(매번 같은 모양), 윗면 그림이 있다.
 func test_ruin_wall_heights() -> void:
+	# 2026-12-14: 갓돌 벽은 한 높이(칸마다 다르면 이어진 벽에 단차), 낮은 벽은 동서로 이어진 줄일 때만(세로 벽 끝 칸은 제 높이)
 	var MapView := preload("res://scenes/battle/map_view.gd")
-	var mv: Node = MapView.new()
-	var lo := 9.0
-	var hi := 0.0
-	for y in 20:
-		for x in 30:
-			var f: float = mv._ruin_f(Vector2i(x, y))
-			lo = minf(lo, f)
-			hi = maxf(hi, f)
-			assert_eq(f, mv._ruin_f(Vector2i(x, y)), "같은 칸은 같은 높이")
-	assert_true(lo >= 0.3 and hi <= 1.0, "범위 %f~%f" % [lo, hi])
-	assert_true(hi - lo > 0.3, "들쭉날쭉")
-	mv.free()
-	var tex: Texture2D = load(MapView.RUIN_TOP_TEX)
-	assert_true(tex != null and tex.get_width() == 2 * 64, "윗돌 재질(돌·이끼 2칸)")
+	assert_true(MapView.RUIN_H > 0.3 and MapView.RUIN_H <= 1.0, "갓돌 벽 높이 배율")
+	var w := make_world([".....", "..#..", "..#..", ".....", "#####"])
+	var g: Node = w["grid"]
+	assert_false(V.is_low_wall(g, Vector2i(2, 1)), "세로 벽 맨 위 칸은 낮추지 않는다")
+	assert_true(V.is_low_wall(g, Vector2i(1, 4)), "맵 아래 끝 가로 벽 줄은 낮다")
+	var tex: Texture2D = load(preload("res://scenes/battle/map_chunks.gd").RUIN_TOP_TEX)
+	assert_true(tex != null and tex.get_width() == 2 * 4 * 64, "갓돌 그림(돌·이끼 4칸씩)")
 
 
 ## 맵 안 숲(hill_path): 맵 안 나무 소품 칸은 통행 막힘(impassable) — 그림과 규칙이 맞는다.

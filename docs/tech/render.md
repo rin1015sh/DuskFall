@@ -8,7 +8,7 @@
 - map_view 파일 구성(2026-12-12 나눔): scenes/battle/map_view.gd(class_name MapView3D — build·refresh·ground_at·빛 단계·상태 변수)이 모듈을 하나씩 갖는다 — RefCounted, 상태는 `mv.<변수>`.
   chunk_b = map_chunks.gd(지형 덩어리 그물·칸 데이터 텍스처) · decor_b = map_decor.gd(소품·그림자 얼룩·절벽 장식·사다리·흩뿌림·장식 묶기) · surround_b = map_surround.gd(둘레·숲 지붕·폐허) ·
   light_b = map_light.gd(빛 번짐·그림자 굽기·어둠 텍스처·모서리 어둠) · surf_b = map_surfaces.gd(표면·구름·물 판·물 반사) · bridge_b = map_bridges.gd(다리) · mesh_builder.gd(그물 모으기).
-  다른 파일이 부르는 함수(build·refresh·ground_at·chunk_mesh·_light_color·_grade_strength·_build_lighting·_ruin_f·_ci 등)와 정적 함수는 map_view에 둔다. 고친 뒤 perf_map 해시(natural·lighting)·노드 수로 전후 비교.
+  다른 파일이 부르는 함수(build·refresh·ground_at·chunk_mesh·_light_color·_grade_strength·_build_lighting·_ci 등)와 정적 함수는 map_view에 둔다. 고친 뒤 perf_map 해시(natural·lighting)·노드 수로 전후 비교.
   바닥·벽·절벽은 그물(map_view.gd, terrain.gdshader — 파티원 앞 벽은 체크무늬로 비침(가린 부분은 실루엣 xray.gdshader — 깊이 시험 뒤집기, 고른 캐릭터 금빛·나머지 청록), floor.gdshader — 종류가 다른 바닥 경계를 흔들어 맞물리고 변형 a·b를 얼룩으로 섞음, overlay.gdshader — 물·얼음·진흙 가장자리를 웅덩이처럼), 캐릭터·소품은 세운 판(Sprite3D, 세로 1.6배 — scenes/kit/kit3d.gd), 바닥 무늬는 눕힌 판.
   자연 지형(맵 `art.terrain: "natural"`, terrain_natural.gd): 맵 전체를 칸당 5×5 점의 한 그물로 — 높이 차 1단계 이웃은 부드러운 비탈, 2단계 이상은
   외곽선을 잡음으로 흔들고 그물을 다듬어 둥글고 울퉁불퉁한 가파른 바위 경사(floor.gdshader가 기울기로 바위 그림 `art.cliff_rock` = wall_cave 등을 섞음),
@@ -42,7 +42,7 @@
   포장 길 40%↑ town(집 벽·울타리·가로수, 너머 통·상자·우물, 밀도 반), 판석·벽돌·실내 바닥 40%↑ dungeon(기둥·석상·잔해, 너머 쓰러진 기둥·뼈), 아니면 rocky.
   둘레 밝기는 맵 기본 빛을 따른다(_amb_k — 어둠은 맵 안보다 조금 밝게). 실내·동굴 블록 벽도 벽면 이끼·뿌리·밑동 잔해(폐허 장식 0.55배, 풀 없이 — 맵 art.wall_decor = false면 끔). 맵 `art.surround`(false = 끔, {biome, floor, patch, wall/low/far, width, density}).
   자연 지형이면 가장자리 벽 칸(경계)은 벽 대신 둘레로 덮는다(규칙상 막힘 그대로). 카메라가 보는 점은 맵 안으로 묶는다(battle_scene._apply_camera).
-  폐허 벽(블록 지형 + 둘레 + 돌벽, 맵 `art.ruin`): 벽 높이를 칸마다 들쭉날쭉(그림만 — map_surround._vis_top, 무너진 홈), 윗면은 갓돌(2026-12-14 다시 그림 — map_surround._ruin_cap: 칸마다 두께 CAP_T 0.2 판석 한 장, 열린 쪽으로 CAP_OV 0.07 내밂, 윗면 assets/pixel_decor/wall_cap.png(tools/make_wall_cap.py — 4×2칸 반복 큰 판석, 돌·이끼 변형),
+  폐허 벽(블록 지형 + 둘레 + 돌벽, 맵 `art.ruin`): 벽 높이는 하나(2026-12-14 — map_view.RUIN_H 1.0, map_surround._vis_top; 옛 칸마다 들쭉날쭉·무너진 홈 없앰), 낮은 벽(view3d.is_low_wall)은 가로로 이어진 벽 줄에만, 동서 벽 사이 문은 map_surround.door_fit(벽 높이 넘으면 Kit3D clip_up으로 위를 자르고, 1.25배 안이면 줄임) + 문 칸 위 인방 갓돌(door_gap_top — map_chunks가 얹음, 문을 나중에 놓으면 덩어리를 다시 지어야 보임), 윗면은 갓돌(2026-12-14 다시 그림 — map_surround._ruin_cap: 칸마다 두께 CAP_T 0.2 판석 한 장, 열린 쪽으로 CAP_OV 0.07 내밂, 윗면 assets/pixel_decor/wall_cap.png(tools/make_wall_cap.py — 4×2칸 반복 큰 판석, 돌·이끼 변형),
   남쪽이 보이면 앞 턱 띠 + 그 밑 벽면 그림자 띠 CAP_SHADOW, 밝기 CAP_SHADE [윗면, 턱, 그림자]),
   벽면 덩굴·이끼·뿌리, 밑동 잔해·풀, 윗면 풀(RUIN_DECOR).
   벽 세우는 방식(scenes/battle/wall_styles.gd — 맵 `art.wall_style` 또는 `--wall_style=<mix|a|tall>`, 기본 mix = 북쪽 끝까지 벽이고 앞이 바닥인 바깥 벽 칸은 tall(높이 TALL_H 9, 윗면 어둠,

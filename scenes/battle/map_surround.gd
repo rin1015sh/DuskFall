@@ -33,7 +33,7 @@ const SURROUND_BIOMES := {
 		"far": [["street_tree", 2, ["ring", "trimmed"]], ["well", 0.3, ["plain"]], ["barrel", 1, null], ["crate", 1, null]], "density": 0.5},
 }
 const DECOR_KIT := "res://assets/pixel_decor/kit.json"
-const RUIN_DECOR := {"face": 0.32, "rubble": 0.22, "foot_tuft": 0.6, "top_tuft": 0.4}
+const RUIN_DECOR := {"face": 0.32, "rubble": 0.22, "foot_tuft": 0.6}  # 윗면 풀은 뺌(2026-12-14 — 벽면에 붙은 듯 보여 위아래가 헷갈림)
 const RUIN_FACE_ART := [["vines", 3], ["wall_moss", 3], ["wall_roots", 1.5]]
 const CAP_T := 0.2        # 갓돌 두께(유닛)
 const CAP_OV := 0.07       # 벽면 밖으로 내민 길이(약 2도트)
@@ -343,7 +343,34 @@ func _vis_top(c: Vector2i) -> float:
 	if not mv._ruin or not mv.grid.in_bounds(c) or not mv.grid.has_flag(c, "wall") or V.is_low_wall(mv.grid, c):
 		return V.cell_top(mv.grid, c)
 	var base := V.wall_base(mv.grid, c)
-	return WallStyles.vis_height(cell_style(c), base, base + V.WALL_H * mv._ruin_f(c))
+	return WallStyles.vis_height(cell_style(c), base, base + V.WALL_H * MapView3D.RUIN_H)
+
+
+## 동서 벽 사이 틈의 문 칸이면 양옆 벽 높이(갓돌이 문 위를 건너는 높이), 아니면 -1(폐허 돌벽 맵만).
+func door_gap_top(c: Vector2i) -> float:
+	if not mv._ruin or not mv.grid.object_at(c).has("door"):
+		return -1.0
+	var w := c + Vector2i.LEFT
+	var e := c + Vector2i.RIGHT
+	if not (mv.grid.in_bounds(w) and mv.grid.in_bounds(e) and mv.grid.has_flag(w, "wall") and mv.grid.has_flag(e, "wall")):
+		return -1.0
+	return minf(_vis_top(w), _vis_top(e))
+
+
+## 벽 틈 문 그림 맞춤(Kit3D.make opts, 2026-12-14 사용자: 문과 벽이 겹치고 맞물리지 않음): 문 위 끝 = 양옆 벽 높이.
+## 그림 위에 돌 덩이가 길게 붙은 문(아치 문간 — 발 위 높이가 벽의 1.25배 넘음)은 벽 높이에서 잘라 내고, 아니면 줄여 맞춘다. 위는 갓돌이 건넌다(map_chunks).
+func door_fit(c: Vector2i, obj: Dictionary, floor_h: float) -> Dictionary:
+	var top := door_gap_top(c)
+	if top < 0.0:
+		return {}
+	var ref := MapView3D._obj_art(obj)
+	var o: Vector2 = mv.kit.origin(ref.get_slice(".", 0), mv.kit._variant_name(ref.get_slice(".", 0), ref.get_slice(".", 1)))
+	var want := (top - floor_h) * V.STEP_PX  # 그림 px(세로 1px = 1/40유닛 — 세운 판 UPRIGHT)
+	if o.y <= 0.0 or want <= 0.0:
+		return {}
+	if o.y > want * 1.25:
+		return {"clip_up": want}
+	return {"scale": want / o.y}
 
 
 ## 칸 c에 쓸 벽 모양. mix(기본 — 2026-12-14 사용자: 0번 갓돌과 4번 솟은 벽 섞기): 북쪽 끝까지 벽만 있는 바깥 벽은 tall(윗면 없이 화면 위로),
@@ -369,8 +396,8 @@ func _is_outer(c: Vector2i) -> bool:
 	return _outer.has(c)
 
 
-## 폐허 벽 장식: 남쪽이 열린 벽면에 덩굴·이끼·뿌리, 밑동에 잔해·풀 덤불, 윗면에 풀 덤불
-## mul: 밀도 배율, wild: 밑동·윗면 풀(폐허는 켬, 실내·동굴은 끔)
+## 폐허 벽 장식: 남쪽이 열린 벽면에 덩굴·이끼·뿌리, 밑동에 잔해·풀 덤불
+## mul: 밀도 배율, wild: 밑동 풀(폐허는 켬, 실내·동굴은 끔)
 func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 	var dk: RefCounted = DungeonKit.open(DECOR_KIT) if wild else RefCounted.new()
 	for c: Vector2i in mv.grid.all_cells():
@@ -402,10 +429,6 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 				var q := Vector2(c.x + mv._rand(c, Vector2i(12, j), 277), c.y + 1.06 + mv._rand(c, Vector2i(13, j), 281) * 0.12)
 				var tvj := tv[int(mv._rand(c, Vector2i(14, j), 283) * tv.size()) % tv.size()]
 				mv.decor_b._decor(dk, "tuft", tvj, mv._rand(c, Vector2i(15, j), 293) < 0.5, Vector3(q.x, float(mv.grid.height(south)), q.y), tint)
-		if mv._rand(c, Vector2i(16, 0), 307) < float(RUIN_DECOR["top_tuft"]):
-			var q2 := Vector2(c.x + 0.15 + mv._rand(c, Vector2i(17, 0), 311) * 0.7, c.y + 0.2 + mv._rand(c, Vector2i(18, 0), 313) * 0.6)
-			var tvk := tv[int(mv._rand(c, Vector2i(19, 0), 317) * tv.size()) % tv.size()]
-			mv.decor_b._decor(dk, "tuft", tvk, mv._rand(c, Vector2i(20, 0), 331) < 0.5, Vector3(q2.x, top + CAP_T, q2.y), mv._tint(c) if not open_south else tint)
 
 
 ## 맵 밖 점의 바닥 높이: 가장 가까운 놀이 영역 점(자연 지형은 그려진 바닥, 벽 칸은 벽이 서는 바닥)

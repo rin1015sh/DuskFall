@@ -108,9 +108,8 @@ static var reflect_doubles := true
 var _refl_key := ""
 var _sky_leafy := -1.0
 var _refl_nodes: Array[Node3D] = []
-## 폐허 벽: 높이 배율 범위(벽 높이 × 0.42~1), 무너진 홈 확률·배율, 장식 확률(벽면 덩굴·이끼, 밑동 잔해, 밑동·윗면 풀)
-const RUIN_H := Vector2(0.42, 1.0)
-const RUIN_NOTCH := [0.14, 0.6]
+## 폐허 갓돌 벽 높이 배율(벽 높이 × — 2026-12-14 한 높이로: 칸마다 다르면 이어진 벽에 단차가 보임, 사용자 지적)
+const RUIN_H := 1.0
 
 ## 그림 도트 밀도(칸당 도트, 0 = 도트 아님). 도트 화면이 켜지면 battle_scene이 정한다(assets/pixel_kit = 32).
 ## 바닥 경계를 이 격자에 맞추고, 흩뿌림 장식 크기도 도트에 맞춘다.
@@ -124,8 +123,6 @@ var sorted: Node3D
 ## 덩어리 → {"floor"(바닥)·"top"(벽 윗면)·"face"(벽면)·"rim"(턱 띠)·"ruin"(벽 갓돌 — map_surround._ruin_cap, 재질 assets/pixel_decor/wall_cap.png)·"water"(표면 판): MeshInstance3D}
 const CHUNK := 16
 var _chunks := {}
-const RUIN_TOP_TEX := "res://assets/pixel_decor/ruin_stone.png"
-const CAP_SHADE := [0.78, 0.5, 0.22]
 ## 자연 지형(없으면 블록 지형)
 var natural: RefCounted
 ## 맵 칸 표(scripts/rules/map_shapes.gd — 규칙 쪽과 같은 굽기): 칸 바닥 그림·층이 만든 소품
@@ -515,15 +512,6 @@ func _info_cell(c: Vector2i, org: Vector2) -> void:
 ## 그늘 가운데 = 줄기에서 햇빛 반대쪽(남동)으로 조금. 크기 = 그림 폭.
 const CANOPY_RES := 4
 var _surround_mat: ShaderMaterial
-
-
-## 폐허 벽 높이 배율: 3칸 크기로 이어지는 값 잡음 + 가끔 무너진 홈
-func _ruin_f(c: Vector2i) -> float:
-	var n := (surround_b._patch(Vector2(c) * 1.4 + Vector2(13, 7)) - 0.15) / 1.85
-	var f := lerpf(RUIN_H.x, RUIN_H.y, clampf(n, 0.0, 1.0))
-	if _rand(c, Vector2i(5, 9), 211) < float(RUIN_NOTCH[0]):
-		f *= float(RUIN_NOTCH[1])
-	return maxf(f, 0.3)
 
 
 ## 놀이 영역 경계에서 바깥으로의 거리(칸)

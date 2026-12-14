@@ -126,6 +126,9 @@ func _chunk_cell(c: Vector2i, floors: MeshBuilder, tops: MeshBuilder, rtops: Mes
 		if has_south and top_s < top_c:
 			_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, top_s, top_c, k, not mv.grid.has_flag(south, "wall"))
 		_rims(rims, c, top_c, 1.0 - mv._dk(c))
+		var gap: float = mv.surround_b.door_gap_top(c)
+		if gap > 0.0:
+			mv.surround_b._ruin_cap(rtops, c, gap, 1.0 - mv._dk(c))  # 벽 틈 문 위로 갓돌이 건넌다(문 그림은 벽 높이에 맞춤 — door_fit)
 
 
 ## 셰이더용 칸 데이터: info(RG8: 높이·바닥 있음), cells(RGBA8: 변형 a·b 묶음 첫 조각)
