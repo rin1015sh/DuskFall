@@ -7,7 +7,7 @@
   체형 틀·뼈·애니메이션 data/rules/body_templates.json, 종족 모습·재질 색·무기/갑옷 모양 data/rules/cutout_looks.json, 모습 계산 scripts/rules/cutout.gd,
   부위 그림 assets/cutout/<체형>/<부위>.png(없으면 코드로 그린 임시 그림, 규격 docs/art/cutout_spec.md), 초상·소지품 전신은 cutout_portraits.gd(앞모습). 몬스터는 그림(art.image), art.cutout = false면 걷기 시트. 모든 몬스터는 데이터 art.doll로 인형(Cutout.monster_look — 원거리 공격 때 ranged 무기로, 2026-12-05, 초상은 원화): 사람형은 doll_rig(hunch·arms_forward·wings·horns_big·beak·ears_big·snout_len·skin_kind), body가 quad·spider·bird·vortex·worm이면 scenes/battle/beast_rig.gd(동작은 코드). 시트 `doll_sheet --monsters=a,b [--anim=walk,attack]`.
   도트 그림 모드(도트 화면 기본, `--pixel_chars=0`이면 매끈한 그림): 뼈대를 도트 배율(맵 = 그림 1화소가 화면 1도트, 초상 = PORTRAIT_DOT 0.5)로 줄여 그리고(CutoutRig.dot·canvas_px),
-  부위마다 3단 음영(왼쪽 위 밝은 테·본색·오른쪽 아래 그늘 테, 밝은 쪽 따뜻하게·그늘 차갑게, 부위 테두리 없음 — 몸 윤곽은 화면 외곽선), 갑옷 무늬·눈은 도트 점. 장비 구조(부위 갈아 끼우기·재질 색·모양·등급 빛)는 그대로.
+  부위마다 3단 음영(왼쪽 위 밝은 테·본색·오른쪽 아래 그늘, 시선과 직각인 가장자리 짙게 하기는 2026-12-14 뺌(외곽선 규칙 — 바깥 선과 겹쳐 두 줄), 밝은 쪽 따뜻하게·그늘 차갑게, 부위 테두리 없음 — 몸 윤곽은 화면 외곽선), 갑옷 무늬·눈은 도트 점. 장비 구조(부위 갈아 끼우기·재질 색·모양·등급 빛)는 그대로.
   간이 3D 인형(2026-11-28, 도트 캐릭터 기본 — `--doll=0`이면 옛 컷아웃): scenes/battle/doll_rig.gd — 단순 도형(머리 공·납작 원기둥 몸통·캡슐 팔다리·손발) + 관절(hips·chest·neck·head·shoulder/elbow/hand·hip/knee/foot _r·_l)을
   캐릭터 전용 창(SubViewport, 자기 세계)에서 위에서 내려다보는 직교 카메라(PITCH 40°)로 창 1화소 = 그림 1도트로 찍어 세운 판에 입힘 — 정수리·어깨 윗면이 보이는 입체, 8방향은 인형을 45°씩 돌려(반전 없음, 그림 추가 없음 — scenes/battle/facing8.gd: facing 0 아래·1 왼·2 오른·3 위·4 왼아래·5 오른아래·6 왼위·7 오른위, YAW·FALL_YAW·from_dir·from_vec(자유 걷기 30° 머묾)·to4(옛 걷기 시트·컷아웃은 4방향)·ORDER(생성 창 돌려 보기), 2026-12-13).
   음영 doll.gdshader(왼쪽 위·살짝 앞 빛 — 맵 키트 그림처럼 단 경계를 부위 자기 좌표의 뭉친 얼룩으로 흔든 붓 자국 덩어리, 채도·밝기를 눌러 맵 색에 맞춤, 재질 kind별 색 계단:

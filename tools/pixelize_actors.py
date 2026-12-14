@@ -67,13 +67,12 @@ def convert(src_res, k):
     gain = float(np.clip(0.5 / max(hi - lo, 1e-3), 1.0, 1.8))
     lab[..., 0] = np.where(solid, np.clip(mean + 0.04 + (L - mean) * gain, 0.05, 0.95), L)
     lab[..., 1:] *= 1.3
-    # 2) 명암 테(북서쪽 빛): 윤곽 안쪽 왼쪽 위 1도트는 밝게, 오른쪽 아래 1도트는 어둡게 — 캐릭터 도트 그림과 같은 규칙
+    # 2) 명암 테(북서쪽 빛): 윤곽 안쪽 왼쪽 위 1도트만 밝게
     def nb(dy, dx):
         return np.roll(np.roll(solid, dy, 0), dx, 1)
     edge_hi = solid & (~nb(1, 0) | ~nb(0, 1))  # 위나 왼쪽이 비었다
-    edge_lo = solid & (~nb(-1, 0) | ~nb(0, -1)) & ~edge_hi  # 아래나 오른쪽이 비었다
     lab[..., 0] = np.where(edge_hi, lab[..., 0] + 0.05, lab[..., 0])  # 가는 몸은 테가 몸 대부분이라 약하게
-    lab[..., 0] = np.where(edge_lo, lab[..., 0] - 0.06, lab[..., 0])
+    # 오른쪽 아래 어두운 테는 뺐다(2026-12-14 외곽선 규칙 — 화면 외곽선 옆에 붙어 그쪽만 선이 두 줄로 보임)
     flat = lab.reshape(-1, 3)
     C = pk.kmeans(flat[solid.reshape(-1)], COLORS)
     pal = np.clip(pk.from_oklab(C), 0, 1)

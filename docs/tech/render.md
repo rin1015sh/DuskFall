@@ -17,9 +17,10 @@
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
   도트 화면(scenes/battle/pixel_view.gd): 1칸 = 32도트(그림 1도트 = 세계 1/32유닛 = 화면 2 × 확대 px). 확대는 단계로 끊는다(ZOOM_STEPS 0.5·1·1.5·2 — 그림 1도트 = 화면 정수 칸, 굵고 얇은 도트가 섞이지 않게).
   3D 세계를 그림 도트 절반 크기 화소의 SubViewport에 그려(몬스터만 촘촘한 도트용) 가장 가까운 점으로 확대, 도트 카메라는 그림 도트 격자에 맞추고 끝수만큼 그림을 밀어 떨림 없음,
-  깊이 차이 외곽선(pixel_outline.gdshader — 검은 선 대신 윤곽 안쪽 1도트를 제 색의 어두운 쪽으로 곱하는 sel-out, 화소 단위로 재고 두께만 1도트라 촘촘한 몬스터도 고른 굵기.
+  외곽선(pixel_outline.gdshader — 2026-12-14 규칙, ART_DIRECTION 4절): 그림 도트 묶음(ss 화소) 단위로 깊이를 이웃 도트와 비교해 정확히 1도트 — 이웃이 0.45유닛↑ 앞이면 이 도트(바깥 테)에 윤곽선,
+  위쪽이 수평면 기울기(0.025/도트)·아래쪽이 세운 면 기울기(0.039/도트)인 볼록 모서리에 꺾임선(벽·턱 윗면 앞 — 인형 굴곡엔 안 생김). 선 색 = 화면 색(hint_screen_texture)에서 이쪽·저쪽 색을 섞어 둘 중 어두운 쪽 × line_dark 0.5(꺾임 0.68), 곱하기라 빛 판 뒤에도 빛이 이어짐.
   잔풀·꽃·돌멩이 Kit3D.NO_OUTLINE(반투명 패스), 빛을 내는 물건(불·초·등·수정) Kit3D.GLOWING(glow_prop.gdshader — 불꽃은 그대로, 돌·쇠 몸통은 어둡고 살짝 차갑게)은 깊이를 쓰지 않아 외곽선 없음.
-  컷아웃 부위·몬스터 변환본은 따로 테두리를 두르지 않는다. 키트 그림에 구운 검은 테두리는 변환 때 그 물체 제 색의 어두운 쪽으로 바꾼다(pixelize_kit recolor_outline — 그림마다 따로, 검정 고정 아님)).
+  그림에는 테두리를 굽지 않는다: 키트 그림에 구운 검은 테두리는 변환 때 안쪽 색으로 메우고(pixelize_kit recolor_outline), 몬스터 변환본·인형도 바깥 어두운 테 없음 — 윤곽선은 화면 외곽선 하나).
   바닥·물·자연 지형 바위는 그림을 화면 줄에 맞춰 입힌다(바닥 세로 = z × sin, 바위 = 화면 방향 투영) — 그림 1줄 = 화면 1도트 줄. 키트 그림은 도트 변환본 assets/pixel_kit(tools/pixelize_kit.py — 조각마다 쿠와하라 → 반 크기 → 시트 팔레트 → 외톨이 점 지우기 → 2배 확대, 원본과 같은 크기라
   좌표 그대로, DungeonKit.art_dir로 바꿔 낌). 그림 원본을 고치면 변환을 다시 돌린다. 화면 단계 팔레트+Bayer 디더(pixel_post.gdshader, assets/pixel/palette.png)는 기본 꺼짐.
   원래 카메라는 광선 고르기·화면 투영용으로 남고 본 화면 3D 그리기만 끈다. UI는 원래 해상도. 끄기·조절 `--pixel=<1도트 px, 0 = 끔> --pixel_ss --pixel_art=0(원본 그림) --pixel_palette=1 --pixel_outline=0`.

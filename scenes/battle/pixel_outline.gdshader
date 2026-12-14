@@ -1,37 +1,89 @@
 shader_type spatial;
-// 도트 외곽선(pixel_view.gd): 화면 가득 판. 화소마다 깊이를 보고, 두께(그림 1도트 = thick 화소) 안의
-// 이웃 화소가 depth_threshold 유닛 넘게 멀면(물체의 가장자리) 그 화소를 어둡게 한다(안쪽 외곽선).
-// 검은 선 대신 곱하기(sel-out): 가장자리 색을 그 물체 제 색의 어두운 쪽(살짝 차갑게)으로 — 밝은 곳·불 옆에선 따뜻한 갈색,
-// 어두운 곳에선 거의 안 보인다. 화소 단위로 재고 두께만 1도트라 촘촘한 몬스터 도트도 윤곽을 따라 고른 굵기로 감싼다.
-// 직교 투영이라 깊이 값(0~1)이 선형: 거리 차 = 깊이 차 × (far − near).
+// 도트 외곽선(pixel_view.gd): 화면 가득 판. 2026-12-14 개편(사용자 결정 — ART_DIRECTION 4절, docs/review/2026-12-14_outline_policy.md):
+//  - 서 있는 것 전부(캐릭터·몬스터·장치·벽·턱 윗면·큰 소품)에 같은 진하기의 1도트 윤곽선. 바닥·표면·잔풀·빛·효과·구름은 깊이를 안 쓰거나 평면이라 없음.
+//  - 선은 그림 도트 격자에 맞춘 정확히 1도트(ss 화소 묶음 단위로 판정 — 두 줄·한 줄로 들쭉날쭉하지 않게).
+//    판정: 묶음 가운데 화소의 깊이를 이웃 묶음(상하좌우 1도트)과 비교, 이웃이 depth_threshold 유닛 넘게 앞이면 이 묶음(뒤쪽 = 바깥 테)에 선.
+//  - 꺾임선(벽·턱 윗면 앞 모서리): 위쪽이 수평면 기울기, 아래쪽이 세운 면 기울기인 볼록 모서리만(직교 카메라 51.3° — 수평 cot, 세운 면 tan).
+//    인형·몬스터 안쪽 굴곡은 이 기울기 짝이 아니라 선이 생기지 않는다. 진하기는 윤곽선보다 옅게(crease_dark).
+//  - 선 색 = 고정 색이 아니라 주변 색: 이쪽 색과 맞닿은 저쪽 색을 섞어 둘 중 어두운 쪽 × line_dark, 살짝 푸른 보라(해질녘 그늘).
+//  - 그리기는 곱하기(blend_mul — 빛 판 뒤라도 빛·그림자가 그대로): 곱할 값 = 선 색 ÷ 이 화소 색(빛 전 화면 색).
+// 깊이는 거꾸로 Z(가까울수록 큼) — near_at()은 가까울수록 큰 유닛 값.
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blend_mul, fog_disabled, shadows_disabled;
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
-uniform float ss = 2.0;  // 외곽선 두께(화소) = 그림 1도트
+uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
+uniform float ss = 2.0;  // 그림 1도트 = 버퍼 화소 수
 uniform float depth_range = 119.0;
 uniform float depth_threshold = 0.45;
-uniform vec3 line_mul = vec3(0.5, 0.47, 0.56);
+uniform bool crease_on = true;
+uniform float crease_top = 0.0250;   // 수평면: 화면 위로 1도트마다 멀어지는 유닛(cot 51.3° / 32 — 실측 0.0235~0.0265)
+uniform float crease_face = 0.0391;  // 세운 면: 화면 아래로 1도트마다 멀어지는 유닛(tan 51.3° / 32 — 실측 0.0385↑)
+uniform float crease_tol = 0.18;
+uniform float line_dark = 0.5;      // 선 밝기 = 둘 중 어두운 쪽 × 이 값
+uniform float crease_dark = 0.68;
+uniform float bg_mix = 0.4;         // 선 색에 섞는 저쪽 색 비율
+uniform vec3 line_tint = vec3(0.93, 0.92, 1.07);
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
 }
 
-float depth_at(ivec2 p, ivec2 lim) {
+float near_at(ivec2 p, ivec2 lim) {
 	return texelFetch(depth_tex, clamp(p, ivec2(0), lim), 0).r * depth_range;
+}
+
+vec3 col_at(ivec2 p, ivec2 lim) {
+	return texelFetch(screen_tex, clamp(p, ivec2(0), lim), 0).rgb;
+}
+
+float lum(vec3 c) {
+	return dot(c, vec3(0.299, 0.587, 0.114));
+}
+
+vec3 line_color(vec3 here, vec3 there, float dark) {
+	vec3 base = mix(here, there, bg_mix);
+	float target = min(lum(here), lum(there)) * dark;
+	return base * (target / max(lum(base), 0.002)) * line_tint;
+}
+
+bool about(float v, float want) {
+	return abs(v - want) < want * crease_tol;
 }
 
 void fragment() {
 	ivec2 lim = ivec2(VIEWPORT_SIZE) - 1;
-	ivec2 p = ivec2(floor(FRAGCOORD.xy));
-	float d = depth_at(p, lim);
-	float far_n = d;
 	int t = max(int(ss), 1);
-	for (int i = 1; i <= 4; i++) {
-		if (i > t) {
-			break;
+	ivec2 p = ivec2(floor(FRAGCOORD.xy));
+	ivec2 c = (p / t) * t + ivec2(t / 2);  // 이 화소가 속한 도트 묶음의 가운데
+	float n0 = near_at(c, lim);
+	ivec2 o[4] = ivec2[](ivec2(t, 0), ivec2(-t, 0), ivec2(0, t), ivec2(0, -t));
+	float best = n0;
+	ivec2 best_c = c;
+	for (int k = 0; k < 4; k++) {
+		float nk = near_at(c + o[k], lim);
+		if (nk > best) {
+			best = nk;
+			best_c = c + o[k];
 		}
-		far_n = max(far_n, max(max(depth_at(p + ivec2(i, 0), lim), depth_at(p - ivec2(i, 0), lim)),
-				max(depth_at(p + ivec2(0, i), lim), depth_at(p - ivec2(0, i), lim))));
 	}
-	ALBEDO = far_n - d > depth_threshold ? line_mul : vec3(1.0);
+	vec3 here = col_at(c, lim);
+	vec3 own = col_at(p, lim);
+	vec3 mul = vec3(1.0);
+	if (best - n0 > depth_threshold) {
+		mul = line_color(here, col_at(best_c, lim), line_dark) / max(own, vec3(0.02));
+	} else if (crease_on) {
+		// 볼록 모서리: 이 도트에서 화면 위로 두 도트는 수평면(1도트마다 crease_top씩 멀어짐), 아래로 1~2도트 구간은 세운 면(crease_face씩).
+		// 모서리가 도트 가운데를 지나도 한 도트에만 찍히게: 위쪽 구간(이 도트 → 위 1도트)은 순수 수평이어야 한다(모서리를 품은 다음 도트는 탈락).
+		{
+			ivec2 up = ivec2(0, -t);  // 버퍼 -y = 화면 위(북쪽·먼 쪽)
+			float u1 = near_at(c + up, lim);
+			float u2 = near_at(c + up * 2, lim);
+			float d1 = near_at(c - up, lim);
+			float d2 = near_at(c - up * 2, lim);
+			if (about(n0 - u1, crease_top) && about(u1 - u2, crease_top) && about(d1 - d2, crease_face) && n0 > d1) {
+				mul = line_color(here, col_at(c - up, lim), crease_dark) / max(own, vec3(0.02));
+			}
+		}
+	}
+	ALBEDO = clamp(mul, vec3(0.0), vec3(1.0));
 }

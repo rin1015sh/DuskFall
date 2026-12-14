@@ -6,7 +6,7 @@
 #   3) 살짝 색 다듬기(채도 조금 올리고 어두운 쪽은 푸르게·밝은 쪽은 따뜻하게)
 #   4) 시트마다 k-평균(Oklab) 팔레트로 색 줄이기
 #   5) 외톨이 점(같은 색 이웃이 없는 점) 지우기 — 가장 많은 이웃 색으로
-#   5b) 소품(이어 까는 시트 아님): 그림에 구운 검은 테두리를 그 물체 제 색의 어두운 쪽으로(recolor_outline — 그림마다 따로)
+#   5b) 소품(이어 까는 시트 아님): 그림에 구운 검은 테두리를 걷어 안쪽 색으로 메움(recolor_outline — 윤곽선은 화면 외곽선 하나만, 2026-12-14)
 #   6) 2배 가장 가까운 점 확대로 원래 크기(게임 코드의 좌표·크기 그대로, 2×2 화소 = 1도트)
 # 바닥·벽처럼 이어 까는 시트는 조각 가장자리를 둘러 감아(wrap) 처리해 이음매가 생기지 않게 한다.
 # 사용: python3 tools/pixelize_kit.py [시트 이름 ...]   (없으면 전부)   필요: numpy, Pillow
@@ -242,11 +242,10 @@ def recolor_outline(rgb, solid, passes=2):
             break
     ok = edge & (cnt > 0)
     mean = acc[ok] / cnt[ok][:, None]
-    col = mean.copy()
-    col[:, 0] = np.maximum(mean[:, 0] * 0.62, 0.12)  # 어둡게(검정까지는 아니게)
-    col[:, 1] *= 0.85
-    col[:, 2] = col[:, 2] * 0.85 - 0.012  # 살짝 차갑게
-    out[ok] = col
+    # 2026-12-14 외곽선 규칙(사용자 결정 — ART_DIRECTION 4절): 구운 테두리는 걷어 낸다 — 안쪽 색으로 메우고,
+    # 윤곽선은 화면 외곽선(pixel_outline.gdshader) 1도트 하나만 두른다(두 줄·한 줄로 들쭉날쭉하지 않게).
+    # 안쪽 이웃이 없는 가는 부분(사슬·손잡이처럼 테두리만으로 된 곳)은 그대로 둔다(cnt 0).
+    out[ok] = mean
     return np.clip(from_oklab(out.reshape(-1, 3)).reshape(h, w, 3), 0, 1)
 
 
