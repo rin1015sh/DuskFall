@@ -430,7 +430,7 @@ func _setup_pixel() -> void:
 		pixel.grade_override = float(args["grade"])  # 해질녘 보정 세기(--grade=0이면 끔 — 비교용)
 	pixel.reflection = args.get("pixel_reflect", "1") != "0"  # 물 반사 거울 카메라(--pixel_reflect=0이면 끔)
 	MapView.reflect_doubles = pixel.reflection
-	MapView.wall_style = str(args.get("wall_style", "mix"))  # 벽 윗면 모양 견본(scenes/battle/wall_styles.gd)
+	MapView.wall_style = str(args.get("wall_style", "mix"))  # 벽 세우는 방식(scenes/battle/wall_styles.gd — mix·a·tall)
 	add_child(pixel)
 	pixel.setup(camera)
 	# 도트 화면이면 키트 그림도 도트 변환본(assets/pixel_kit — tools/pixelize_kit.py), --pixel_art=0이면 원본 그대로

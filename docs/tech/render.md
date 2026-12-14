@@ -45,8 +45,8 @@
   폐허 벽(블록 지형 + 둘레 + 돌벽, 맵 `art.ruin`): 벽 높이를 칸마다 들쭉날쭉(그림만 — map_surround._vis_top, 무너진 홈), 윗면은 갓돌(2026-12-14 다시 그림 — map_surround._ruin_cap: 칸마다 두께 CAP_T 0.2 판석 한 장, 열린 쪽으로 CAP_OV 0.07 내밂, 윗면 assets/pixel_decor/wall_cap.png(tools/make_wall_cap.py — 4×2칸 반복 큰 판석, 돌·이끼 변형),
   남쪽이 보이면 앞 턱 띠 + 그 밑 벽면 그림자 띠 CAP_SHADOW, 밝기 CAP_SHADE [윗면, 턱, 그림자]),
   벽면 덩굴·이끼·뿌리, 밑동 잔해·풀, 윗면 풀(RUIN_DECOR).
-  벽 세우는 방식(scenes/battle/wall_styles.gd — 맵 `art.wall_style` 또는 `--wall_style=<키>`, 기본 mix = 북쪽 끝까지 벽이고 앞이 바닥인 바깥 벽 칸은 tall, 나머지는 a 갓돌 — map_surround.cell_style·_is_outer, 처음 쓸 때 한 번 계산). 견본: outline 테두리·contrast 센 명암(바닥 그림자 map_chunks._cast_shadow)·crenel 총안·버팀 기둥·
-  tall 높이 9 윗면 없음(벽면은 map_chunks._tall_face가 위로 쌓으며 어둡게)·cut 허리 높이 단면·tier 기단·처마. 견본은 한 높이(WallStyles.vis_height — 칸마다 다르면 칸 경계가 보임), 벽면 밝기 곱 FACE_MUL.
+  벽 세우는 방식(scenes/battle/wall_styles.gd — 맵 `art.wall_style` 또는 `--wall_style=<mix|a|tall>`, 기본 mix = 북쪽 끝까지 벽이고 앞이 바닥인 바깥 벽 칸은 tall(높이 TALL_H 9, 윗면 어둠,
+  벽면은 map_chunks._tall_face가 위로 쌓으며 어둡게), 나머지는 a 갓돌 — map_surround.cell_style·_is_outer, 처음 쓸 때 한 번 계산. 옆 가장자리 벽 줄은 솟지 않음).
   물체 드리운 그림자(2026-11-28, Kit3D.make_cast_shadow·cast_shadow.gdshader): 서 있는 소품·캐릭터·몬스터 그림의 실루엣(알파 반↑)을 바닥에 눕혀 발을 축으로 남동쪽(해 반대)으로 그림 키 × CAST_LEN 1.1(해질녘 낮은 해, 2026-11-30) 늘인 푸른 보라 그늘 판
   (render_priority 2 — 바닥 위). 세기 Kit3D.cast_strength = 맵 빛 밝음 0.45·어스름 0.26·어둠 0(map_view), 나무는 수관 그늘이 있어 짧고(CAST_LEN_TREE 0.8) 옅게, 빛 내는 물건·잔풀·꽃·돌멩이는 없음.
   캐릭터는 그림(컷아웃 화면·방향 반전)을 따라 매 프레임 갱신(actor_view._update_cast).

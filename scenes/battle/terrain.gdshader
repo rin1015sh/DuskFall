@@ -24,9 +24,6 @@ void fragment() {
 		discard;
 	}
 	vec4 c = texture(tex, UV) * COLOR;
-	if (c.a < 0.5) {
-		discard;  // 알파 그림(벽 갓돌 그림의 늘어진 풀 등) — 다른 지형 그림은 불투명
-	}
 	if (dark_on) {
 		// 세운 면(벽면·절벽 — 늘 남쪽을 본다)은 면이 보는 남쪽 칸의 밝기
 		vec3 fn = normalize(cross(dFdx(wpos), dFdy(wpos)));

@@ -94,7 +94,7 @@
    - 그림이 막는 곳과 규칙이 막는 곳은 맞춘다(나무·집·바위 칸은 impassable) — 모양은 둥글게, 막힘은 칸으로.
 2. **도트 굵기는 하나.** 그림 1도트 = 세계 1/32유닛, 확대는 정수 단계. 몬스터만 2배 촘촘(2026-11-27 결정).
 3. **빛은 북서쪽 해 하나.** 면 음영·드리운 그림자·잎 음영이 모두 같은 방향(뒤집은 판도 되돌려 계산).
-4. **외곽선 없음(2026-12-14 — 4절).** 화면 외곽선·인형 안쪽 선 모두 끔, 그림에도 테두리를 굽지 않는다. 형태는 명암·구조로 읽히게 한다(벽 세우는 방식은 견본 비교 중 — scenes/battle/wall_styles.gd).
+4. **외곽선 없음(2026-12-14 — 4절).** 화면 외곽선·인형 안쪽 선 모두 끔, 그림에도 테두리를 굽지 않는다. 형태는 명암·구조로 읽히게 한다(벽: 바깥 벽은 화면 위로 솟고 안쪽 벽은 갓돌 — 4절).
 5. **색은 바닥과 어울리게.** 새 장식은 바닥 색에서 뽑는다(make_decor). 채도·밝기를 눌러 맵 색에 맞춘다(인형 셰이더).
 6. **캐릭터가 바닥에서 읽혀야 한다.** 테두리 빛(왼쪽 위)·덜 누른 채도·접지 그림자·클래스 색 허리띠(2026-11-29). 아직 부족하면 더.
 7. **소품은 이야기 단위로 무리 짓는다.** 낱개를 흩뿌리지 않는다(불탄 농가 = 집 + 우물 + 건초 + 부서진 수레 + 식은 재).
@@ -109,7 +109,7 @@
 | 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT·나무 잎 다시 찍기 LEAF_C는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
 | 얼굴 초상 | 모습(Cutout.look) → 40×40 흉상 | 코드(scenes/ui/pixel_portrait.gd, 캐시) — 따로 굽지 않음 | 얼굴·머리 모양 손볼 때 |
 | 바닥 장식(풀·꽃·돌멩이·잎·폐허 윗돌) | 코드로 그림 → assets/pixel_decor | `python3 tools/make_decor.py` | 바닥 그림 색이 바뀌거나 장식 추가 |
-| 벽 갓돌(윗면 판석·앞 턱 띠, 돌·이끼, 견본 모양용 풀·어둠·잡석·흰 띠) | 코드로 그림 → assets/pixel_decor/wall_cap.png | `python3 tools/make_wall_cap.py` 뒤 `godot --headless --path . --import` | 벽 윗면 색·판석 모양을 바꿀 때 |
+| 벽 갓돌(윗면 판석·앞 턱 띠, 돌·이끼, 솟은 벽 윗면 어둠) | 코드로 그림 → assets/pixel_decor/wall_cap.png | `python3 tools/make_wall_cap.py` 뒤 `godot --headless --path . --import` | 벽 윗면 색·판석 모양을 바꿀 때 |
 | 몬스터 도트 | assets/monsters(원화) → assets/pixel_actors | `python3 tools/pixelize_actors.py` | 몬스터 그림 추가·교체 |
 | 효과 시트 | tools/pixelfx(MIT) → assets/pixel_fx | `python3 tools/bake_pixelfx.py [이름...]` (목록·색 계단 tools/pixelfx_bake.json) | 효과 추가·색 바꿈 |
 | 화면 팔레트(기본 꺼짐) | 캡처 + assets → assets/pixel/palette.png | `python3 tools/pixel_palette.py <프로젝트> 72 <png>` | 팔레트를 켤 때 |
