@@ -457,6 +457,7 @@
       "half_on_save": true,
       "radius": 0,
       "art": "pressure_plate.up",
+      "art_spent": "pressure_plate.pressed",
       "effects": [
         {
           "type": "damage",

@@ -17,6 +17,7 @@ const PixelFx := preload("res://scenes/battle/pixel_fx.gd")
 const ActorView := preload("res://scenes/battle/actor_view.gd")
 const Roster := preload("res://scenes/battle/test_roster.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
+const DebugTraps := preload("res://scenes/ui/debug_traps.gd")
 
 const DUMMY := "training_dummy"
 const DAMAGE_TYPES := ["slashing", "piercing", "bludgeoning", "fire", "cold", "lightning", "thunder", "acid", "poison",
@@ -85,6 +86,7 @@ var _log_box: RichTextLabel
 var god_mode := false
 var dummy_immortal := true
 var _spawn_n := 0
+var traps: RefCounted  # 함정·장치 탭(debug_traps.gd)
 
 
 ## 화면에 붙인다(scene_hud._build_ui 끝에서). root: UI 맨 위 Control.
@@ -163,9 +165,17 @@ func _ready() -> void:
 	_tab_spawn(tabs)
 	_tab_state(tabs)
 	_tab_fx(tabs)
+	traps = DebugTraps.new()
+	traps.p = self
+	traps.build(tabs)
 	_tab_log(tabs)
 	EventBus.on_damage_taken.connect(_on_damage)
 	EventBus.on_hp_zero.connect(_on_hp_zero)
+
+
+## 함정·장치 놓을 칸 찍기 중이면 맵 입력을 가로챈다(battle_scene._unhandled_input).
+func picking(event: InputEvent) -> bool:
+	return traps != null and traps.handle(event)
 
 
 func toggle() -> void:
@@ -290,6 +300,8 @@ func refresh() -> void:
 				break
 	if want != null and want in _targets:
 		target_opt.select(_targets.find(want))
+	if traps != null:
+		traps.refresh_list()
 	_update_label()
 
 

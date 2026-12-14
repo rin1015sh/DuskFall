@@ -95,6 +95,34 @@ func _process(_delta: float) -> bool:
 			_scene.vfx.demo([p._picked("fx")], d)
 			_scene.views[d].play_motion("hit")
 			_ok(true, "효과·동작 재생 호출")
+			# 함정·장치
+			var tr: RefCounted = p.traps
+			var tc := at + Vector2i(-3, 0)
+			var tt: Dictionary = tr.place_trap("fire_vent", tc)
+			_ok(not tt.is_empty() and tt in _scene.world["traps"], "함정 놓기")
+			_scene._refresh()
+			_ok(not _scene.map_view.get_meta("trap_nodes", {}).is_empty(), "발견된 함정 그림")
+			tr.refresh_list()
+			tr.trap_list.select(_scene.world["traps"].find(tt))
+			tr._trigger()
+			_ok(tt["state"] == "spent", "함정 발동")
+			_ok(_scene.world["grid"].surface_id(tc) == "fire", "화염 분사구 불 표면")
+			tr._rearm()
+			_ok(tt["state"] == "armed", "다시 장전")
+			tr._delete()
+			_ok(not tt in _scene.world["traps"], "함정 지우기")
+			var oc := Vector2i(20, 3)  # 빈 바닥
+			var ob: Dictionary = tr.place_object("chest", oc)
+			_ok(not ob.is_empty() and not _scene.world["grid"].object_at(oc).is_empty(), "물체 놓기")
+			# 칸 찍기: 클릭 이벤트를 가로채 칸을 넘긴다
+			var got := [Vector2i(-9, -9)]
+			tr.start_pick(func(c: Vector2i) -> void: got[0] = c)
+			_ok(tr.is_picking() and not p.visible, "칸 찍기 시작(패널 숨김)")
+			var ev := InputEventMouseButton.new()
+			ev.button_index = MOUSE_BUTTON_LEFT
+			ev.pressed = false
+			ev.position = _scene.get_viewport().get_visible_rect().size / 2.0
+			_ok(p.picking(ev) and got[0].x >= 0 and not tr.is_picking() and p.visible, "칸 찍기 → 칸 %s" % str(got[0]))
 		3:
 			p._start_combat()
 			_ok(_scene.world["turns"].in_combat, "전투 시작")

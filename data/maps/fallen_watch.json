@@ -455,6 +455,7 @@
       "half_on_save": true,
       "radius": 0,
       "art": "pressure_plate.up",
+      "art_spent": "pressure_plate.pressed",
       "effects": [
         {
           "type": "damage",
@@ -478,6 +479,7 @@
       "half_on_save": true,
       "radius": 1,
       "art": "pressure_plate.rune",
+      "art_spent": "pressure_plate.rune_pressed",
       "effects": [
         {
           "type": "damage",

@@ -530,6 +530,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return  # 레벨 업 창이 떠 있는 동안 맵 입력 없음(Esc는 창이 받는다)
 	if (defeat_win != null and defeat_win.visible) or (fade != null and fade.is_busy()):
 		return  # 패배 화면·전환 페이드 중엔 맵 입력 없음
+	if debug_panel != null and debug_panel.picking(event):
+		return  # 디버그 패널: 함정·장치 놓을 칸 찍기
 	if event is InputEventKey and event.pressed:
 		# 자리 키로 판정: 아이패드 키보드가 한글 입력 상태면 keycode가 'ㅑ' 등으로 와서 I·K가 안 먹는다
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
@@ -877,6 +879,7 @@ func _refresh() -> void:
 	party = world.get("party", party)
 	world["active"] = selected  # 받는 사람을 안 정한 소지품(대화 보상 등)은 고른 캐릭터에게
 	hud._update_info_card()
+	preload("res://scenes/battle/map_traps.gd").sync(map_view, world.get("traps", []))  # 발견·발동한 함정 그림
 	var on_grid: Array = world["grid"].creatures()
 	for cr: Node in views.keys():
 		if not on_grid.has(cr):  # 맵에서 빠진 생물(챙긴 시체·일으킨 시체·사라진 소환체)

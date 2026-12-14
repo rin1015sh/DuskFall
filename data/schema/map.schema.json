@@ -481,6 +481,10 @@
           "art": {
             "type": "string"
           },
+          "art_spent": {
+            "type": "string",
+            "$comment": "발동한 뒤 그림(키트 자산.변형 — scenes/battle/map_traps.gd). 없으면 art 그대로"
+          },
           "effects": {
             "type": "array",
             "items": {
