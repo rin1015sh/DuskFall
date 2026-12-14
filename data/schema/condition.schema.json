@@ -350,6 +350,11 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "icon": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "$comment": "초상 옆 상태 아이콘(assets/statuses/<icon>.webp — scenes/ui/status_icons.gd). 상태마다 하나(2026-12-14, BG3식)"
+        },
         "save_dc": {
           "$comment": "on_weapon_hit 내성 DC(코팅 — 시전자가 없는 아이템 상태). 없으면 시전자 주문 DC 또는 13",
           "type": "integer"

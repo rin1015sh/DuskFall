@@ -4,6 +4,7 @@
   "conditions": [
     {
       "id": "blinded",
+      "icon": "blind",
       "name": {
         "ko": "실명",
         "en": "Blinded"
@@ -32,6 +33,7 @@
     },
     {
       "id": "charmed",
+      "icon": "charm",
       "name": {
         "ko": "매혹",
         "en": "Charmed"
@@ -56,6 +58,7 @@
     },
     {
       "id": "frightened",
+      "icon": "fear",
       "name": {
         "ko": "공포",
         "en": "Frightened"
@@ -84,6 +87,7 @@
     },
     {
       "id": "incapacitated",
+      "icon": "daze",
       "name": {
         "ko": "무력화",
         "en": "Incapacitated"
@@ -101,6 +105,7 @@
     },
     {
       "id": "invisible",
+      "icon": "hidden",
       "name": {
         "ko": "투명",
         "en": "Invisible"
@@ -131,6 +136,7 @@
     },
     {
       "id": "paralyzed",
+      "icon": "paralysis",
       "name": {
         "ko": "마비",
         "en": "Paralyzed"
@@ -161,6 +167,7 @@
     },
     {
       "id": "petrified",
+      "icon": "petrify",
       "name": {
         "ko": "석화",
         "en": "Petrified"
@@ -200,6 +207,7 @@
     },
     {
       "id": "poisoned",
+      "icon": "poison",
       "name": {
         "ko": "중독",
         "en": "Poisoned"
@@ -224,6 +232,7 @@
     },
     {
       "id": "prone",
+      "icon": "debuff",
       "name": {
         "ko": "넘어짐",
         "en": "Prone"
@@ -265,6 +274,7 @@
     },
     {
       "id": "restrained",
+      "icon": "snare",
       "name": {
         "ko": "속박",
         "en": "Restrained"
@@ -302,6 +312,7 @@
     },
     {
       "id": "stunned",
+      "icon": "stun",
       "name": {
         "ko": "기절",
         "en": "Stunned"
@@ -329,6 +340,7 @@
     },
     {
       "id": "unconscious",
+      "icon": "stamina_depleted",
       "name": {
         "ko": "무의식",
         "en": "Unconscious"
@@ -367,6 +379,7 @@
     },
     {
       "id": "wet",
+      "icon": "refreshed",
       "name": {
         "ko": "젖음",
         "en": "Wet"
@@ -405,6 +418,7 @@
     },
     {
       "id": "chilled",
+      "icon": "frost",
       "name": {
         "ko": "냉기",
         "en": "Chilled"
@@ -440,6 +454,7 @@
     },
     {
       "id": "frozen",
+      "icon": "frozen",
       "name": {
         "ko": "빙결",
         "en": "Frozen"
@@ -484,6 +499,7 @@
     },
     {
       "id": "electrocuted",
+      "icon": "hyperalgesia",
       "name": {
         "ko": "감전",
         "en": "Electrocuted"
@@ -506,6 +522,7 @@
     },
     {
       "id": "burning",
+      "icon": "burn",
       "name": {
         "ko": "연소",
         "en": "Burning"
@@ -528,6 +545,7 @@
     },
     {
       "id": "acid",
+      "icon": "acid_corrosion",
       "name": {
         "ko": "산",
         "en": "Acid"
@@ -547,6 +565,7 @@
     },
     {
       "id": "coated_weapon",
+      "icon": "venom_weapon",
       "name": {
         "ko": "무기 담금",
         "en": "Coated Weapon"
@@ -569,6 +588,7 @@
     },
     {
       "id": "outlined",
+      "icon": "marked",
       "name": {
         "ko": "윤곽",
         "en": "Outlined"
@@ -592,6 +612,7 @@
     },
     {
       "id": "surprised",
+      "icon": "telegraphed",
       "name": {
         "ko": "기습당함",
         "en": "Surprised"
@@ -607,6 +628,7 @@
     },
     {
       "id": "slowed",
+      "icon": "lethargy",
       "name": {
         "ko": "느려짐",
         "en": "Slowed"
@@ -618,6 +640,7 @@
     },
     {
       "id": "enfeebled",
+      "icon": "vitality_drain",
       "name": {
         "ko": "쇠약",
         "en": "Enfeebled"
@@ -629,6 +652,7 @@
     },
     {
       "id": "sanctuary_ward",
+      "icon": "guarding",
       "name": {
         "ko": "성역",
         "en": "Sanctuary"
@@ -640,6 +664,7 @@
     },
     {
       "id": "hamstrung",
+      "icon": "mired",
       "name": {
         "ko": "다리 부상",
         "en": "Hamstrung"
@@ -660,6 +685,7 @@
     },
     {
       "id": "reeling",
+      "icon": "f3_disoriented",
       "name": {
         "ko": "비틀거림",
         "en": "Reeling"
@@ -691,6 +717,7 @@
     },
     {
       "id": "crippled",
+      "icon": "bone_brace",
       "name": {
         "ko": "불구",
         "en": "Crippled"
@@ -718,6 +745,7 @@
     },
     {
       "id": "off_balance",
+      "icon": "stressed",
       "name": {
         "ko": "균형 잃음",
         "en": "Off-Balance"
@@ -750,6 +778,7 @@
     },
     {
       "id": "winded",
+      "icon": "parched",
       "name": {
         "ko": "숨 막힘",
         "en": "Winded"
@@ -777,6 +806,7 @@
     },
     {
       "id": "bleeding",
+      "icon": "bleeding",
       "name": {
         "ko": "출혈",
         "en": "Bleeding"
@@ -817,6 +847,7 @@
     },
     {
       "id": "open_wound",
+      "icon": "vulnerable",
       "name": {
         "ko": "벌어진 상처",
         "en": "Open Wound"
@@ -835,6 +866,7 @@
     },
     {
       "id": "weak_grip",
+      "icon": "riddle_weakened",
       "name": {
         "ko": "힘 빠진 손",
         "en": "Loose Grip"
@@ -865,6 +897,7 @@
     },
     {
       "id": "disarmed",
+      "icon": "ambush_hunter_weak",
       "name": {
         "ko": "무기 놓침",
         "en": "Disarmed"
@@ -880,6 +913,7 @@
     },
     {
       "id": "flying",
+      "icon": "high_ground",
       "name": {
         "ko": "비행",
         "en": "Flying"
@@ -895,6 +929,7 @@
     },
     {
       "id": "levitating",
+      "icon": "smoke_cover",
       "name": {
         "ko": "공중 부양",
         "en": "Levitating"
@@ -909,6 +944,7 @@
     },
     {
       "id": "ethereal",
+      "icon": "grave_night",
       "name": {
         "ko": "에테르",
         "en": "Ethereal"
@@ -923,6 +959,7 @@
     },
     {
       "id": "spider_climbing",
+      "icon": "dread_buff_maggot_nest",
       "name": {
         "ko": "거미 걸음",
         "en": "Spider Climbing"
@@ -937,6 +974,7 @@
     },
     {
       "id": "water_walking",
+      "icon": "soaked",
       "name": {
         "ko": "물 위 걷기",
         "en": "Water Walking"
@@ -951,6 +989,7 @@
     },
     {
       "id": "water_breathing",
+      "icon": "dread_buff_echo",
       "name": {
         "ko": "수중 호흡",
         "en": "Water Breathing"
@@ -962,6 +1001,7 @@
     },
     {
       "id": "warded",
+      "icon": "covered",
       "name": {
         "ko": "수호의 결속",
         "en": "Warded"
@@ -999,6 +1039,7 @@
     },
     {
       "id": "protected_from_types",
+      "icon": "iron_wall",
       "name": {
         "ko": "선악 보호",
         "en": "Protected"
@@ -1026,6 +1067,7 @@
     },
     {
       "id": "cursed",
+      "icon": "curse",
       "name": {
         "ko": "저주",
         "en": "Cursed"
@@ -1037,6 +1079,7 @@
     },
     {
       "id": "hunters_marked",
+      "icon": "marked",
       "name": {
         "ko": "사냥꾼의 표식",
         "en": "Hunter's Mark"
@@ -1062,6 +1105,7 @@
     },
     {
       "id": "ensnaring_ready",
+      "icon": "trap_set",
       "name": {
         "ko": "얽어매는 일격 준비",
         "en": "Ensnaring Strike Ready"
@@ -1091,6 +1135,7 @@
     },
     {
       "id": "ensnared",
+      "icon": "snare",
       "name": {
         "ko": "휘감김",
         "en": "Ensnared"
@@ -1115,6 +1160,7 @@
     },
     {
       "id": "barkskin",
+      "icon": "riddle_empowered",
       "name": {
         "ko": "나무껍질 피부",
         "en": "Barkskin"
@@ -1133,6 +1179,7 @@
     },
     {
       "id": "armor_unproficient",
+      "icon": "dread_buff_wax_armor",
       "name": {
         "ko": "숙련 없는 갑옷",
         "en": "Armour Inexperience"
@@ -1167,6 +1214,7 @@
     },
     {
       "id": "encumbered",
+      "icon": "mired",
       "name": {
         "ko": "짐 무거움",
         "en": "Encumbered"
@@ -1191,6 +1239,7 @@
     },
     {
       "id": "heavily_encumbered",
+      "icon": "suppress",
       "name": {
         "ko": "짐 매우 무거움",
         "en": "Heavily Encumbered"
@@ -1237,6 +1286,7 @@
     },
     {
       "id": "divine_smite_ready",
+      "icon": "whetted",
       "name": {
         "ko": "신성한 강타 준비",
         "en": "Divine Smite Ready"
@@ -1267,6 +1317,7 @@
     },
     {
       "id": "searing_smite_ready",
+      "icon": "whetted",
       "name": {
         "ko": "타오르는 강타 준비",
         "en": "Searing Smite Ready"
@@ -1300,6 +1351,7 @@
     },
     {
       "id": "seared",
+      "icon": "overheat",
       "name": {
         "ko": "타오름",
         "en": "Seared"
@@ -1320,6 +1372,7 @@
     },
     {
       "id": "shining_smite_ready",
+      "icon": "whetted",
       "name": {
         "ko": "빛나는 강타 준비",
         "en": "Shining Smite Ready"
@@ -1349,6 +1402,7 @@
     },
     {
       "id": "shining",
+      "icon": "f3_witch_eye",
       "name": {
         "ko": "빛남",
         "en": "Shining"
@@ -1368,6 +1422,7 @@
     },
     {
       "id": "divine_favor",
+      "icon": "buff",
       "name": {
         "ko": "신의 은총",
         "en": "Divine Favor"
@@ -1388,6 +1443,7 @@
     },
     {
       "id": "heroism",
+      "icon": "rally",
       "name": {
         "ko": "영웅심",
         "en": "Heroism"
@@ -1410,6 +1466,7 @@
     },
     {
       "id": "raging",
+      "icon": "dread_rage",
       "name": {
         "ko": "분노",
         "en": "Rage"
@@ -1458,6 +1515,7 @@
     },
     {
       "id": "bardic_inspiration",
+      "icon": "dread_buff_echo",
       "name": {
         "ko": "바드의 영감",
         "en": "Bardic Inspiration"
@@ -1469,6 +1527,7 @@
     },
     {
       "id": "mocked",
+      "icon": "f3_auditory",
       "name": {
         "ko": "조롱당함",
         "en": "Mocked"
@@ -1489,6 +1548,7 @@
     },
     {
       "id": "bone_chilled",
+      "icon": "regen_stopped",
       "name": {
         "ko": "뼈 시림",
         "en": "Bone Chilled"
@@ -1512,6 +1572,7 @@
     },
     {
       "id": "contagion_poisoned",
+      "icon": "poison",
       "name": {
         "ko": "전염 중독",
         "en": "Contagion Poisoned"
@@ -1538,6 +1599,7 @@
     },
     {
       "id": "disease_filth_fever",
+      "icon": "rot",
       "name": {
         "ko": "오물 열병",
         "en": "Filth Fever"
@@ -1579,6 +1641,7 @@
     },
     {
       "id": "disease_flesh_rot",
+      "icon": "rot",
       "name": {
         "ko": "살 썩음",
         "en": "Flesh Rot"
@@ -1609,6 +1672,7 @@
     },
     {
       "id": "disease_slimy_doom",
+      "icon": "rot",
       "name": {
         "ko": "점액 파멸",
         "en": "Slimy Doom"
@@ -1641,6 +1705,7 @@
     },
     {
       "id": "disease_seizure",
+      "icon": "f3_pain",
       "name": {
         "ko": "발작",
         "en": "Seizure"
@@ -1682,6 +1747,7 @@
     },
     {
       "id": "disease_mindfire",
+      "icon": "confusion",
       "name": {
         "ko": "정신의 불",
         "en": "Mindfire"
@@ -1714,6 +1780,7 @@
     },
     {
       "id": "disease_blinding_sickness",
+      "icon": "blind",
       "name": {
         "ko": "실명병",
         "en": "Blinding Sickness"
@@ -1749,6 +1816,7 @@
     },
     {
       "id": "innate_sorcery",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "타고난 마법",
         "en": "Innate Sorcery"
@@ -1774,6 +1842,7 @@
     },
     {
       "id": "hexed",
+      "icon": "sacrifice_mark",
       "name": {
         "ko": "저주",
         "en": "Hexed"
@@ -1797,6 +1866,7 @@
     },
     {
       "id": "wild_shaped",
+      "icon": "moon_frenzy",
       "name": {
         "ko": "야생 변신",
         "en": "Wild Shape"
@@ -1811,6 +1881,7 @@
     },
     {
       "id": "divine_sensed",
+      "icon": "f3_witch_eye",
       "name": {
         "ko": "신성 감지됨",
         "en": "Divinely Sensed"
@@ -1822,6 +1893,7 @@
     },
     {
       "id": "hobbled",
+      "icon": "mired",
       "name": {
         "ko": "발이 묶임",
         "en": "Hobbled"
@@ -1837,6 +1909,7 @@
     },
     {
       "id": "heroic_inspiration",
+      "icon": "rally",
       "name": {
         "ko": "영웅적 영감",
         "en": "Heroic Inspiration"
@@ -1851,6 +1924,7 @@
     },
     {
       "id": "banished",
+      "icon": "seal",
       "name": {
         "ko": "추방",
         "en": "Banished"
@@ -1866,6 +1940,7 @@
     },
     {
       "id": "death_warded",
+      "icon": "knight_vigil",
       "name": {
         "ko": "죽음 방비",
         "en": "Death Ward"
@@ -1880,6 +1955,7 @@
     },
     {
       "id": "free_movement",
+      "icon": "haste",
       "name": {
         "ko": "이동의 자유",
         "en": "Freedom of Movement"
@@ -1899,6 +1975,7 @@
     },
     {
       "id": "nightmare",
+      "icon": "dread_seeping",
       "name": {
         "ko": "악몽",
         "en": "Nightmare"
@@ -1933,6 +2010,7 @@
     },
     {
       "id": "acid_burn",
+      "icon": "acid_corrosion",
       "name": {
         "ko": "산성 화상",
         "en": "Acid Burn"
@@ -1953,6 +2031,7 @@
     },
     {
       "id": "fire_shield_warm",
+      "icon": "orc_fervor",
       "name": {
         "ko": "따뜻한 방패",
         "en": "Warm Shield"
@@ -1977,6 +2056,7 @@
     },
     {
       "id": "fire_shield_chill",
+      "icon": "hypothermia",
       "name": {
         "ko": "차가운 방패",
         "en": "Chill Shield"
@@ -2001,6 +2081,7 @@
     },
     {
       "id": "dazed",
+      "icon": "daze",
       "name": {
         "ko": "현혹",
         "en": "Dazed"
@@ -2016,6 +2097,7 @@
     },
     {
       "id": "feasted",
+      "icon": "meal",
       "name": {
         "ko": "영웅들의 만찬",
         "en": "Heroes' Feast"
@@ -2040,6 +2122,7 @@
     },
     {
       "id": "dancing",
+      "icon": "f3_disoriented",
       "name": {
         "ko": "춤",
         "en": "Dancing"
@@ -2080,6 +2163,7 @@
     },
     {
       "id": "infernal_wound",
+      "icon": "bleeding",
       "name": {
         "ko": "지옥의 상처",
         "en": "Infernal Wound"
@@ -2100,6 +2184,7 @@
     },
     {
       "id": "reactionless",
+      "icon": "isolated",
       "name": {
         "ko": "반응 불가",
         "en": "No Reactions"
@@ -2117,6 +2202,7 @@
     },
     {
       "id": "pit_fiend_poison",
+      "icon": "poison",
       "name": {
         "ko": "구덩이 악마의 독",
         "en": "Pit Fiend Poison"
@@ -2140,6 +2226,7 @@
     },
     {
       "id": "distracted",
+      "icon": "confusion",
       "name": {
         "ko": "주의 산만",
         "en": "Distracted"
@@ -2161,6 +2248,7 @@
     },
     {
       "id": "goaded",
+      "icon": "taunt",
       "name": {
         "ko": "도발당함",
         "en": "Goaded"
@@ -2181,6 +2269,7 @@
     },
     {
       "id": "evasive_footwork",
+      "icon": "haste",
       "name": {
         "ko": "회피 발놀림",
         "en": "Evasive Footwork"
@@ -2202,6 +2291,7 @@
     },
     {
       "id": "spurred",
+      "icon": "march_order",
       "name": {
         "ko": "진형 이동",
         "en": "Spurred"
@@ -2221,6 +2311,7 @@
     },
     {
       "id": "feeble",
+      "icon": "riddle_weakened",
       "name": {
         "ko": "무력함",
         "en": "Feeble"
@@ -2240,6 +2331,7 @@
     },
     {
       "id": "thorn_bound",
+      "icon": "snare",
       "name": {
         "ko": "휘감김",
         "en": "Thorn-Bound"
@@ -2263,6 +2355,7 @@
     },
     {
       "id": "panache_goaded",
+      "icon": "taunt",
       "name": {
         "ko": "허세에 홀림",
         "en": "Dazzled by Bravado"
@@ -2284,6 +2377,7 @@
     },
     {
       "id": "duplicity_distracted",
+      "icon": "f3_hallucination",
       "name": {
         "ko": "환영에 홀림",
         "en": "Duped"
@@ -2304,6 +2398,7 @@
     },
     {
       "id": "tricksters_blessing",
+      "icon": "hidden",
       "name": {
         "ko": "사기꾼의 축복",
         "en": "Trickster's Blessing"
@@ -2326,6 +2421,7 @@
     },
     {
       "id": "hypnotized",
+      "icon": "f3_disoriented",
       "name": {
         "ko": "최면",
         "en": "Hypnotized"
@@ -2344,6 +2440,7 @@
     },
     {
       "id": "transmuters_stone_speed",
+      "icon": "haste",
       "name": {
         "ko": "변환자의 돌: 속도",
         "en": "Transmuter's Stone: Speed"
@@ -2362,6 +2459,7 @@
     },
     {
       "id": "transmuters_stone_acid",
+      "icon": "acid_corrosion",
       "name": {
         "ko": "변환자의 돌: 산",
         "en": "Transmuter's Stone: Acid"
@@ -2382,6 +2480,7 @@
     },
     {
       "id": "transmuters_stone_cold",
+      "icon": "frost",
       "name": {
         "ko": "변환자의 돌: 냉기",
         "en": "Transmuter's Stone: Cold"
@@ -2402,6 +2501,7 @@
     },
     {
       "id": "transmuters_stone_fire",
+      "icon": "heat",
       "name": {
         "ko": "변환자의 돌: 화염",
         "en": "Transmuter's Stone: Fire"
@@ -2422,6 +2522,7 @@
     },
     {
       "id": "transmuters_stone_lightning",
+      "icon": "paralysis",
       "name": {
         "ko": "변환자의 돌: 번개",
         "en": "Transmuter's Stone: Lightning"
@@ -2442,6 +2543,7 @@
     },
     {
       "id": "transmuters_stone_thunder",
+      "icon": "f3_auditory",
       "name": {
         "ko": "변환자의 돌: 천둥",
         "en": "Transmuter's Stone: Thunder"
@@ -2462,6 +2564,7 @@
     },
     {
       "id": "bladesong",
+      "icon": "counter_stance",
       "name": {
         "ko": "칼날노래",
         "en": "Bladesong"
@@ -2498,6 +2601,7 @@
     },
     {
       "id": "bladesong_greater",
+      "icon": "counter_stance",
       "name": {
         "ko": "칼날노래(9레벨)",
         "en": "Bladesong (9th)"
@@ -2534,6 +2638,7 @@
     },
     {
       "id": "symbiotic_entity",
+      "icon": "dread_buff_maggot_nest",
       "name": {
         "ko": "공생체",
         "en": "Symbiotic Entity"
@@ -2555,6 +2660,7 @@
     },
     {
       "id": "starry_archer",
+      "icon": "grudge_mark",
       "name": {
         "ko": "별의 형상: 궁수",
         "en": "Starry Form: Archer"
@@ -2566,6 +2672,7 @@
     },
     {
       "id": "starry_chalice",
+      "icon": "grudge_mark",
       "name": {
         "ko": "별의 형상: 성배",
         "en": "Starry Form: Chalice"
@@ -2577,6 +2684,7 @@
     },
     {
       "id": "starry_dragon",
+      "icon": "grudge_mark",
       "name": {
         "ko": "별의 형상: 용",
         "en": "Starry Form: Dragon"
@@ -2591,6 +2699,7 @@
     },
     {
       "id": "defensive_flourish",
+      "icon": "shield_wall",
       "name": {
         "ko": "방어 묘기",
         "en": "Defensive Flourish"
@@ -2610,6 +2719,7 @@
     },
     {
       "id": "mantle_of_inspiration",
+      "icon": "rally",
       "name": {
         "ko": "영감의 망토",
         "en": "Mantle of Inspiration"
@@ -2625,6 +2735,7 @@
     },
     {
       "id": "mantle_of_majesty",
+      "icon": "charm",
       "name": {
         "ko": "위엄의 망토",
         "en": "Mantle of Majesty"
@@ -2637,6 +2748,7 @@
     },
     {
       "id": "frenzy",
+      "icon": "troll_frenzy",
       "name": {
         "ko": "광란",
         "en": "Frenzy"
@@ -2649,6 +2761,7 @@
     },
     {
       "id": "frenzied_strain",
+      "icon": "exhaustion",
       "name": {
         "ko": "광란의 긴장",
         "en": "Frenzied Strain"
@@ -2661,6 +2774,7 @@
     },
     {
       "id": "rage_bear_heart",
+      "icon": "dread_rage",
       "name": {
         "ko": "분노: 곰의 심장",
         "en": "Rage: Bear Heart"
@@ -2693,6 +2807,7 @@
     },
     {
       "id": "rage_eagle_heart",
+      "icon": "dread_rage",
       "name": {
         "ko": "분노: 독수리의 심장",
         "en": "Rage: Eagle Heart"
@@ -2708,6 +2823,7 @@
     },
     {
       "id": "rage_elk_heart",
+      "icon": "dread_rage",
       "name": {
         "ko": "분노: 엘크의 심장",
         "en": "Rage: Elk Heart"
@@ -2727,6 +2843,7 @@
     },
     {
       "id": "rage_tiger_heart",
+      "icon": "dread_rage",
       "name": {
         "ko": "분노: 호랑이의 심장",
         "en": "Rage: Tiger Heart"
@@ -2746,6 +2863,7 @@
     },
     {
       "id": "rage_wolf_heart",
+      "icon": "dread_rage",
       "name": {
         "ko": "분노: 늑대의 심장",
         "en": "Rage: Wolf Heart"
@@ -2761,6 +2879,7 @@
     },
     {
       "id": "incited",
+      "icon": "roused",
       "name": {
         "ko": "선동됨",
         "en": "Incited"
@@ -2780,6 +2899,7 @@
     },
     {
       "id": "giants_rage",
+      "icon": "guardian_frenzy",
       "name": {
         "ko": "거인의 분노",
         "en": "Giant's Rage"
@@ -2795,6 +2915,7 @@
     },
     {
       "id": "wm_bolt_of_light",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 빛의 화살",
         "en": "Wild Magic: Bolt of Light"
@@ -2807,6 +2928,7 @@
     },
     {
       "id": "wm_dark_tendrils",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 어둠의 덩굴손",
         "en": "Wild Magic: Dark Tendrils"
@@ -2819,6 +2941,7 @@
     },
     {
       "id": "wm_intangible_spirit",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 무형의 정령",
         "en": "Wild Magic: Intangible Spirit"
@@ -2831,6 +2954,7 @@
     },
     {
       "id": "wm_magic_retribution",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 마법 응징",
         "en": "Wild Magic: Magic Retribution"
@@ -2848,6 +2972,7 @@
     },
     {
       "id": "wm_protective_lights",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 보호의 빛",
         "en": "Wild Magic: Protective Lights"
@@ -2863,6 +2988,7 @@
     },
     {
       "id": "wm_teleport",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 순간 이동",
         "en": "Wild Magic: Teleport"
@@ -2875,6 +3001,7 @@
     },
     {
       "id": "wm_vine_growth",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 덩굴 자라기",
         "en": "Wild Magic: Vine Growth"
@@ -2887,6 +3014,7 @@
     },
     {
       "id": "wm_weapon_infusion",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "야생 마법: 무기 주입",
         "en": "Wild Magic: Weapon Infusion"
@@ -2908,6 +3036,7 @@
     },
     {
       "id": "magic_awareness",
+      "icon": "f3_witch_eye",
       "name": {
         "ko": "마법 인지",
         "en": "Magic Awareness"
@@ -2927,6 +3056,7 @@
     },
     {
       "id": "bolstering_boon",
+      "icon": "buff",
       "name": {
         "ko": "강화 마법",
         "en": "Bolstering Magic"
@@ -2946,6 +3076,7 @@
     },
     {
       "id": "elemental_cleaver_acid",
+      "icon": "acid_corrosion",
       "name": {
         "ko": "원소 쪼개기: 산",
         "en": "Elemental Cleaver: Acid"
@@ -2967,6 +3098,7 @@
     },
     {
       "id": "elemental_cleaver_cold",
+      "icon": "frost",
       "name": {
         "ko": "원소 쪼개기: 냉기",
         "en": "Elemental Cleaver: Cold"
@@ -2988,6 +3120,7 @@
     },
     {
       "id": "elemental_cleaver_fire",
+      "icon": "heat",
       "name": {
         "ko": "원소 쪼개기: 화염",
         "en": "Elemental Cleaver: Fire"
@@ -3009,6 +3142,7 @@
     },
     {
       "id": "elemental_cleaver_lightning",
+      "icon": "paralysis",
       "name": {
         "ko": "원소 쪼개기: 번개",
         "en": "Elemental Cleaver: Lightning"
@@ -3030,6 +3164,7 @@
     },
     {
       "id": "elemental_cleaver_thunder",
+      "icon": "f3_auditory",
       "name": {
         "ko": "원소 쪼개기: 천둥",
         "en": "Elemental Cleaver: Thunder"
@@ -3051,6 +3186,7 @@
     },
     {
       "id": "wholeness",
+      "icon": "refreshed",
       "name": {
         "ko": "완전함",
         "en": "Wholeness"
@@ -3075,6 +3211,7 @@
     },
     {
       "id": "resonating_ki",
+      "icon": "winding_up",
       "name": {
         "ko": "기 공명",
         "en": "Resonating Ki"
@@ -3087,6 +3224,7 @@
     },
     {
       "id": "dirty_advantage",
+      "icon": "ambush_hunter",
       "name": {"ko": "지저분한 유리", "en": "Dirty Advantage"},
       "category": "combat",
       "stack": "keep_longest",
@@ -3098,6 +3236,7 @@
     },
     {
       "id": "shadow_stepped",
+      "icon": "hidden",
       "name": {
         "ko": "그림자 걸음",
         "en": "Shadow Step"
@@ -3120,6 +3259,7 @@
     },
     {
       "id": "fire_snake_fangs",
+      "icon": "golem_burned",
       "name": {
         "ko": "불뱀의 송곳니",
         "en": "Fangs of the Fire Snake"
@@ -3142,6 +3282,7 @@
     },
     {
       "id": "drunk",
+      "icon": "confusion",
       "name": {
         "ko": "취함",
         "en": "Drunk"
@@ -3166,6 +3307,7 @@
     },
     {
       "id": "life_of_the_party",
+      "icon": "meal",
       "name": {
         "ko": "파티의 주인공",
         "en": "Life of the Party"
@@ -3178,6 +3320,7 @@
     },
     {
       "id": "holy_rebuke",
+      "icon": "knight_vigil",
       "name": {
         "ko": "신성한 질책",
         "en": "Holy Rebuke"
@@ -3193,6 +3336,7 @@
     },
     {
       "id": "healing_radiance",
+      "icon": "refreshed",
       "name": {
         "ko": "치유의 광휘",
         "en": "Healing Radiance"
@@ -3212,6 +3356,7 @@
     },
     {
       "id": "natures_wrath",
+      "icon": "snare",
       "name": {
         "ko": "자연의 분노",
         "en": "Nature's Wrath"
@@ -3226,6 +3371,7 @@
     },
     {
       "id": "abjured",
+      "icon": "fear",
       "name": {
         "ko": "적 물리치기",
         "en": "Abjure Enemy"
@@ -3243,6 +3389,7 @@
     },
     {
       "id": "countercharm",
+      "icon": "dread_buff_echo",
       "name": {
         "ko": "대항 매혹",
         "en": "Countercharm"
@@ -3258,6 +3405,7 @@
     },
     {
       "id": "inquisitors_might",
+      "icon": "buff",
       "name": {
         "ko": "심문관의 힘",
         "en": "Inquisitor's Might"
@@ -3284,6 +3432,7 @@
     },
     {
       "id": "vow_of_enmity",
+      "icon": "grudge_mark",
       "name": {
         "ko": "적대의 맹세",
         "en": "Vow of Enmity"
@@ -3304,6 +3453,7 @@
     },
     {
       "id": "vow_of_enmity_self",
+      "icon": "whetted",
       "name": {
         "ko": "적대의 맹세(자신)",
         "en": "Vow of Enmity (Self)"
@@ -3323,6 +3473,7 @@
     },
     {
       "id": "relentless_avenger",
+      "icon": "march_order",
       "name": {
         "ko": "끈질긴 복수자",
         "en": "Relentless Avenger"
@@ -3341,6 +3492,7 @@
     },
     {
       "id": "righteous_clarity",
+      "icon": "dread_buff_staring_eye",
       "name": {
         "ko": "올바른 명료함",
         "en": "Righteous Clarity"
@@ -3352,6 +3504,7 @@
     },
     {
       "id": "champion_challenged",
+      "icon": "taunt",
       "name": {
         "ko": "투사의 도전",
         "en": "Champion Challenge"
@@ -3372,6 +3525,7 @@
     },
     {
       "id": "spiteful_suffering",
+      "icon": "f3_pain",
       "name": {
         "ko": "앙심 어린 고통",
         "en": "Spiteful Suffering"
@@ -3400,6 +3554,7 @@
     },
     {
       "id": "tides_of_chaos",
+      "icon": "dread_hatred_burst",
       "name": {
         "ko": "혼돈의 물결",
         "en": "Tides of Chaos"
@@ -3411,6 +3566,7 @@
     },
     {
       "id": "surge_blur",
+      "icon": "smoke_cover",
       "name": {
         "ko": "급증: 흐릿함",
         "en": "Surge: Blur"
@@ -3430,6 +3586,7 @@
     },
     {
       "id": "surge_shield",
+      "icon": "covered",
       "name": {
         "ko": "급증: 방패",
         "en": "Surge: Shield"
@@ -3448,6 +3605,7 @@
     },
     {
       "id": "surge_teleport",
+      "icon": "dread_human_form",
       "name": {
         "ko": "급증: 순간 이동",
         "en": "Surge: Teleport"
@@ -3459,6 +3617,7 @@
     },
     {
       "id": "ill_omen",
+      "icon": "tomb_curse",
       "name": {
         "ko": "불길한 징조",
         "en": "Ill Omen"
@@ -3478,6 +3637,7 @@
     },
     {
       "id": "hexblades_curse",
+      "icon": "sacrifice_mark",
       "name": {
         "ko": "주술검사의 저주",
         "en": "Hexblade's Curse"
@@ -3489,6 +3649,7 @@
     },
     {
       "id": "divine_sense_active",
+      "icon": "f3_witch_eye",
       "name": {
         "ko": "신성 감지",
         "en": "Divine Sense"
@@ -3501,6 +3662,7 @@
     },
     {
       "id": "thunderclap_ready",
+      "icon": "whetted",
       "name": {
         "ko": "천둥 일격 준비",
         "en": "Thunderclap Strike Ready"
@@ -3539,6 +3701,7 @@
     },
     {
       "id": "wrath_strike_ready",
+      "icon": "whetted",
       "name": {
         "ko": "분노 일격 준비",
         "en": "Wrath Strike Ready"
@@ -3574,6 +3737,7 @@
     },
     {
       "id": "radiant_brand_ready",
+      "icon": "whetted",
       "name": {
         "ko": "광휘 낙인 준비",
         "en": "Radiant Brand Ready"
@@ -3602,6 +3766,7 @@
     },
     {
       "id": "branded",
+      "icon": "marked",
       "name": {
         "ko": "낙인",
         "en": "Branded"
@@ -3616,6 +3781,7 @@
     },
     {
       "id": "glare_strike_ready",
+      "icon": "whetted",
       "name": {
         "ko": "섬광 일격 준비",
         "en": "Glare Strike Ready"
@@ -3654,6 +3820,7 @@
     },
     {
       "id": "mind_jolt_ready",
+      "icon": "whetted",
       "name": {
         "ko": "정신 충격 일격 준비",
         "en": "Mind-Jolt Strike Ready"
@@ -3689,6 +3856,7 @@
     },
     {
       "id": "jolted",
+      "icon": "hyperalgesia",
       "name": {
         "ko": "흔들림",
         "en": "Jolted"
@@ -3718,6 +3886,7 @@
     },
     {
       "id": "exile_strike_ready",
+      "icon": "whetted",
       "name": {
         "ko": "추방 일격 준비",
         "en": "Exile Strike Ready"
@@ -3746,6 +3915,7 @@
     },
     {
       "id": "rime_mantle",
+      "icon": "steel_ice_wall",
       "name": {
         "ko": "서리 갑주",
         "en": "Rime Mantle"
@@ -3762,6 +3932,7 @@
     },
     {
       "id": "challenged_duel",
+      "icon": "taunt",
       "name": {
         "ko": "결투 강요",
         "en": "Bound to Duel"
@@ -3782,6 +3953,7 @@
     },
     {
       "id": "maddened",
+      "icon": "confusion",
       "name": {
         "ko": "광기",
         "en": "Maddened"
@@ -3808,6 +3980,7 @@
     },
     {
       "id": "enthralled",
+      "icon": "charm",
       "name": {
         "ko": "매료됨",
         "en": "Enthralled"
@@ -3830,6 +4003,7 @@
     },
     {
       "id": "phantasm",
+      "icon": "f3_hallucination",
       "name": {
         "ko": "환영",
         "en": "Phantasm"
@@ -3850,6 +4024,7 @@
     },
     {
       "id": "zealous",
+      "icon": "orc_fervor",
       "name": {
         "ko": "열성",
         "en": "Zealous"
@@ -3870,6 +4045,7 @@
     },
     {
       "id": "feigning_death",
+      "icon": "grave_night",
       "name": {
         "ko": "죽은 듯한 잠",
         "en": "Deathly Repose"
@@ -3905,6 +4081,7 @@
     },
     {
       "id": "thunder_echo",
+      "icon": "f3_auditory",
       "name": {
         "ko": "우레 울림",
         "en": "Thunder Echo"
@@ -3921,6 +4098,7 @@
     },
     {
       "id": "heated",
+      "icon": "ildium_overheat",
       "name": {
         "ko": "달군 금속",
         "en": "Heated Metal"
@@ -3946,6 +4124,7 @@
     },
     {
       "id": "elemental_edge_fire",
+      "icon": "heat",
       "name": {
         "ko": "원소 무기화(화염)",
         "en": "Elemental Edge (Fire)"
@@ -3973,6 +4152,7 @@
     },
     {
       "id": "elemental_edge_cold",
+      "icon": "frost",
       "name": {
         "ko": "원소 무기화(냉기)",
         "en": "Elemental Edge (Cold)"
@@ -4000,6 +4180,7 @@
     },
     {
       "id": "elemental_edge_lightning",
+      "icon": "paralysis",
       "name": {
         "ko": "원소 무기화(번개)",
         "en": "Elemental Edge (Lightning)"
@@ -4027,6 +4208,7 @@
     },
     {
       "id": "elemental_edge_acid",
+      "icon": "acid_corrosion",
       "name": {
         "ko": "원소 무기화(산)",
         "en": "Elemental Edge (Acid)"
@@ -4054,6 +4236,7 @@
     },
     {
       "id": "elemental_edge_thunder",
+      "icon": "f3_auditory",
       "name": {
         "ko": "원소 무기화(천둥)",
         "en": "Elemental Edge (Thunder)"
@@ -4081,6 +4264,7 @@
     },
     {
       "id": "asleep",
+      "icon": "exhaustion",
       "name": {
         "ko": "잠듦",
         "en": "Asleep"
@@ -4101,6 +4285,7 @@
     },
     {
       "id": "vigilant",
+      "icon": "dread_buff_staring_eye",
       "name": {"ko": "경계", "en": "Vigilant"},
       "category": "combat",
       "stack": "keep_longest",
@@ -4108,22 +4293,22 @@
       "notes_ko": "경계의 영약(BG3): 기습당하지 않는다. 기습은 전투 시작 판정이 surprised 상태로 건다.",
       "source": "original"
     },
-    {"id": "withered_healing", "name": {"ko": "회복 막힘", "en": "Withered Healing"}, "category": "combat", "stack": "keep_longest", "no_healing": true, "default_duration_turns": 1, "notes_ko": "비탄의 화살(BG3): 1턴 동안 HP를 회복할 수 없다.", "source": "original"},
-    {"id": "baned", "name": {"ko": "재앙", "en": "Baned"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 2, "modifiers": [{"type": "modify", "stat": "attack_roll", "add": "-1d4"}, {"type": "modify", "stat": "saving_throw", "add": "-1d4"}], "notes_ko": "재앙의 기름(BG3 코팅): 명중·내성 −1d4 2턴.", "source": "original"},
-    {"id": "toxin_d4", "name": {"ko": "독소(d4)", "en": "Toxin (d4)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d4", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d4 독 피해.", "source": "original"},
-    {"id": "toxin_d6", "name": {"ko": "독소(d6)", "en": "Toxin (d6)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d6", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d6 독 피해.", "source": "original"},
-    {"id": "toxin_d8", "name": {"ko": "독소(d8)", "en": "Toxin (d8)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d8", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d8 독 피해.", "source": "original"},
-    {"id": "toxin_d10", "name": {"ko": "독소(d10)", "en": "Toxin (d10)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d10", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d10 독 피해.", "source": "original"},
-    {"id": "coat_basic_poison", "name": {"ko": "기본 독 바름", "en": "Basic Poison Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 11 실패 시 중독 3턴(BG3는 성공할 때까지 — 3턴으로 줄임).", "source": "original"},
-    {"id": "coat_crawler_mucus", "name": {"ko": "기어다니는 자 점액 바름", "en": "Crawler Mucus Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 2}, {"type": "apply_condition", "id": "paralyzed", "turns": 2}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·마비 2턴.", "source": "original"},
-    {"id": "coat_dark_elf_poison", "name": {"ko": "어둠 엘프 독 바름", "en": "Dark Elf Poison Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 3}, {"type": "apply_condition", "id": "asleep", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·잠듦 3턴(피해 받으면 깬다).", "source": "original"},
-    {"id": "coat_malice", "name": {"ko": "악의 바름", "en": "Malice Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 15, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "blinded", "turns": 3}, {"type": "apply_condition", "id": "poisoned", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 15 실패 시 실명·중독 3턴.", "source": "original"},
-    {"id": "coat_purple_worm_toxin", "name": {"ko": "보라 벌레 독소 바름", "en": "Purple Worm Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 19, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d10", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 19 실패 시 다음 턴 1d10 독.", "source": "original"},
-    {"id": "coat_serpent_fang_toxin", "name": {"ko": "뱀 송곳니 독소 바름", "en": "Serpent Fang Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d6", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 다음 턴 1d6 독.", "source": "original"},
-    {"id": "coat_simple_toxin", "name": {"ko": "간단한 독소 바름", "en": "Simple Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d4", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 11 실패 시 다음 턴 1d4 독.", "source": "original"},
-    {"id": "coat_wyvern_toxin", "name": {"ko": "와이번 독소 바름", "en": "Wyvern Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 15, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d8", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 15 실패 시 다음 턴 1d8 독.", "source": "original"},
-    {"id": "coat_oil_of_bane", "name": {"ko": "재앙의 기름 바름", "en": "Oil of Bane Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "cha"}, "on_fail": [{"type": "apply_condition", "id": "baned", "turns": 2}]}]}, "notes_ko": "무기 명중: 매력 DC 11 실패 시 재앙 2턴.", "source": "original"},
-    {"id": "coat_oil_of_accuracy", "name": {"ko": "정확의 기름 바름", "en": "Oil of Accuracy Coating"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "weapon_attack", "add": 2}], "notes_ko": "무기 명중 +2.", "source": "original"},
-    {"id": "coat_diluted_oil_of_sharpness", "name": {"ko": "묽은 예리함의 기름 바름", "en": "Diluted Oil of Sharpness Coating"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "weapon_attack_and_damage", "add": 1}], "notes_ko": "무기 명중·피해 +1.", "source": "original"}
+    {"id": "withered_healing", "icon": "heal_block", "name": {"ko": "회복 막힘", "en": "Withered Healing"}, "category": "combat", "stack": "keep_longest", "no_healing": true, "default_duration_turns": 1, "notes_ko": "비탄의 화살(BG3): 1턴 동안 HP를 회복할 수 없다.", "source": "original"},
+    {"id": "baned", "icon": "intimidated", "name": {"ko": "재앙", "en": "Baned"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 2, "modifiers": [{"type": "modify", "stat": "attack_roll", "add": "-1d4"}, {"type": "modify", "stat": "saving_throw", "add": "-1d4"}], "notes_ko": "재앙의 기름(BG3 코팅): 명중·내성 −1d4 2턴.", "source": "original"},
+    {"id": "toxin_d4", "icon": "poison", "name": {"ko": "독소(d4)", "en": "Toxin (d4)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d4", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d4 독 피해.", "source": "original"},
+    {"id": "toxin_d6", "icon": "poison", "name": {"ko": "독소(d6)", "en": "Toxin (d6)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d6", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d6 독 피해.", "source": "original"},
+    {"id": "toxin_d8", "icon": "poison", "name": {"ko": "독소(d8)", "en": "Toxin (d8)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d8", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d8 독 피해.", "source": "original"},
+    {"id": "toxin_d10", "icon": "poison", "name": {"ko": "독소(d10)", "en": "Toxin (d10)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d10", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d10 독 피해.", "source": "original"},
+    {"id": "coat_basic_poison", "icon": "venom_weapon", "name": {"ko": "기본 독 바름", "en": "Basic Poison Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 11 실패 시 중독 3턴(BG3는 성공할 때까지 — 3턴으로 줄임).", "source": "original"},
+    {"id": "coat_crawler_mucus", "icon": "venom_weapon", "name": {"ko": "기어다니는 자 점액 바름", "en": "Crawler Mucus Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 2}, {"type": "apply_condition", "id": "paralyzed", "turns": 2}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·마비 2턴.", "source": "original"},
+    {"id": "coat_dark_elf_poison", "icon": "venom_weapon", "name": {"ko": "어둠 엘프 독 바름", "en": "Dark Elf Poison Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 3}, {"type": "apply_condition", "id": "asleep", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·잠듦 3턴(피해 받으면 깬다).", "source": "original"},
+    {"id": "coat_malice", "icon": "venom_weapon", "name": {"ko": "악의 바름", "en": "Malice Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 15, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "blinded", "turns": 3}, {"type": "apply_condition", "id": "poisoned", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 15 실패 시 실명·중독 3턴.", "source": "original"},
+    {"id": "coat_purple_worm_toxin", "icon": "venom_weapon", "name": {"ko": "보라 벌레 독소 바름", "en": "Purple Worm Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 19, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d10", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 19 실패 시 다음 턴 1d10 독.", "source": "original"},
+    {"id": "coat_serpent_fang_toxin", "icon": "venom_weapon", "name": {"ko": "뱀 송곳니 독소 바름", "en": "Serpent Fang Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d6", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 다음 턴 1d6 독.", "source": "original"},
+    {"id": "coat_simple_toxin", "icon": "venom_weapon", "name": {"ko": "간단한 독소 바름", "en": "Simple Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d4", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 11 실패 시 다음 턴 1d4 독.", "source": "original"},
+    {"id": "coat_wyvern_toxin", "icon": "venom_weapon", "name": {"ko": "와이번 독소 바름", "en": "Wyvern Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 15, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d8", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 15 실패 시 다음 턴 1d8 독.", "source": "original"},
+    {"id": "coat_oil_of_bane", "icon": "venom_weapon", "name": {"ko": "재앙의 기름 바름", "en": "Oil of Bane Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "cha"}, "on_fail": [{"type": "apply_condition", "id": "baned", "turns": 2}]}]}, "notes_ko": "무기 명중: 매력 DC 11 실패 시 재앙 2턴.", "source": "original"},
+    {"id": "coat_oil_of_accuracy", "icon": "venom_weapon", "name": {"ko": "정확의 기름 바름", "en": "Oil of Accuracy Coating"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "weapon_attack", "add": 2}], "notes_ko": "무기 명중 +2.", "source": "original"},
+    {"id": "coat_diluted_oil_of_sharpness", "icon": "venom_weapon", "name": {"ko": "묽은 예리함의 기름 바름", "en": "Diluted Oil of Sharpness Coating"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "weapon_attack_and_damage", "add": 1}], "notes_ko": "무기 명중·피해 +1.", "source": "original"}
   ]
 }

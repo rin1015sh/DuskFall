@@ -4,13 +4,8 @@ extends RefCounted
 
 const UiText := preload("res://scenes/ui/ui_text.gd")
 
-## 상태 → 아이콘(assets/statuses). 없으면 debuff.
-const CONDITION_ICON := {"blinded": "blind", "charmed": "charm", "frightened": "fear", "paralyzed": "paralysis",
-	"poisoned": "poison", "stunned": "stun", "restrained": "snare", "grappled": "snare", "invisible": "hidden",
-	"prone": "daze", "wet": "soaked", "burning": "burn", "surprised": "telegraphed", "unconscious": "stamina_depleted",
-	"incapacitated": "daze", "slowed": "lethargy", "outlined": "marked", "coated_weapon": "venom_weapon",
-	"enfeebled": "debuff", "sanctuary_ward": "guarding", "acid": "acid_corrosion", "deafened": "f3_auditory",
-	"petrified": "petrify", "exhaustion": "exhaustion", "hasted": "haste", "chilled": "frost", "frozen": "frozen", "electrocuted": "magnetized"}
+## 상태 → 아이콘: 상태 데이터 icon(assets/statuses/<icon>.webp — 2026-12-14 상태마다 하나, BG3식). 없으면 debuff.
+const FALLBACK_ICON := "debuff"
 const CONCENTRATION_ICON := "seal"
 const MAX_ICONS := 5
 
@@ -44,8 +39,31 @@ static func entries(c: Node) -> Array:
 		var id := str(inst["id"])
 		var def: Dictionary = RulesDB.get_entry("condition", id)
 		var nm: String = UiText.name_of(def["name"]) if def.has("name") else id
-		out.append({"id": id, "icon": CONDITION_ICON.get(id, "debuff"), "tip": "%s\n%s" % [nm, _turns(int(inst.get("turns_left", -1)))]})
+		out.append({"id": id, "icon": str(def.get("icon", FALLBACK_ICON)), "tip": "%s\n%s" % [nm, _turns(int(inst.get("turns_left", -1)))]})
 	return out
+
+
+## 상태 아이콘 그림(없으면 null) — 대상 막대·캐릭터 창 상태 줄도 같은 그림(BG3식).
+static func texture(condition_id: String) -> Texture2D:
+	var ic := str(RulesDB.get_entry("condition", condition_id).get("icon", FALLBACK_ICON))
+	var path := "res://assets/statuses/%s.webp" % ic
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+## 아이콘 하나(TextureRect, size 정사각). 그림이 없으면 null.
+static func icon_rect(condition_id: String, size: float, mat: Material = null) -> TextureRect:
+	var tex := texture(condition_id)
+	if tex == null:
+		return null
+	var r := TextureRect.new()
+	r.texture = tex
+	r.custom_minimum_size = Vector2(size, size)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if mat != null:
+		r.material = mat
+	return r
 
 
 ## 화면이 다시 그릴지 가를 서명.

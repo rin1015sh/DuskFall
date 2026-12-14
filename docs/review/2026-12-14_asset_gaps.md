@@ -7,7 +7,7 @@
 
 | 무엇 | 지금 | 필요한 것 | 기존 에셋으로? |
 | --- | --- | --- | --- |
-| 상태 아이콘 | 상태 202개 중 24개만 전용 아이콘, 178개는 일반 'debuff' 아이콘 | 상태마다 아이콘(초상 옆 칸) | **반쯤 가능** — assets/statuses에 113장 있는데 25장만 씀(88장 놀고 있음: bleeding·frost·haste·exhaustion·vulnerable·taunt·confusion·curse·regen_stopped 등). 짝지은 뒤 모자란 것만 새로 |
+| 상태 아이콘 | **2026-12-14 끝(데이터 icon, 202개 전부·그림 90장)** — 전엔 상태 202개 중 24개만 전용 아이콘, 178개는 일반 'debuff' 아이콘 | 상태마다 아이콘(초상 옆 칸) | **반쯤 가능** — assets/statuses에 113장 있는데 25장만 씀(88장 놀고 있음: bleeding·frost·haste·exhaustion·vulnerable·taunt·confusion·curse·regen_stopped 등). 짝지은 뒤 모자란 것만 새로 |
 | 표면 그림 | 표면 24종 중 vines(덩굴)·caltrops(마름쇠)·ball_bearings(쇠구슬)·overgrowth(무성한 풀)가 맵에 안 그려짐, 구름 illusory_image도 | 바닥 그림 4 + 구름 1 | 덩굴·풀은 키트 nature·flora로 가능, 마름쇠·쇠구슬은 새로 |
 | 함정 그림 | 함정 그림이 아예 그려지지 않았음 → **2026-12-14 연결함**(scenes/battle/map_traps.gd — 발견·발동한 함정을 키트 trap·special 그림으로, art_spent = 발동 뒤) | — | 키트 그대로 |
 | 함정 발동 연출 | 발동하면 피해 숫자·표면만, 소리·튀는 효과 없음 | 가시 솟음·화살·불 뿜기·가스 효과, 딸깍 소리 | pixel_fx 일부 재사용 + 새 효과 몇 개 |

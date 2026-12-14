@@ -76,7 +76,18 @@ func _show_target_info(cell: Vector2i, screen: Vector2) -> void:
 	for ch in s.tp_conds.get_children():
 		ch.queue_free()
 	for cd: Dictionary in info["conditions"]:
-		s.tp_conds.add_child(_chip(UiText.name_of(cd["name"]), S.TEXT_DIM, ""))
+		var chip := _chip(UiText.name_of(cd["name"]), S.TEXT_DIM, "")
+		var ic: TextureRect = preload("res://scenes/ui/status_icons.gd").icon_rect(str(cd.get("id", "")), 18, S.icon_material())
+		if ic != null:  # 상태 아이콘 + 이름(BG3 대상 막대)
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 4)
+			row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var lab: Label = chip.get_child(0)
+			chip.remove_child(lab)
+			row.add_child(ic)
+			row.add_child(lab)
+			chip.add_child(row)
+		s.tp_conds.add_child(chip)
 	var aiming := t != s.selected and not s.preview_data.is_empty()
 	for r: Variant in (s.preview_data.get("advantage", []) if aiming else []):
 		s.tp_chips.add_child(_chip(str(r), Color(0.35, 0.62, 0.36), "▲"))

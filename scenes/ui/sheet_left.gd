@@ -64,7 +64,7 @@ static func build(c: Node) -> Control:
 			continue
 		seen[ci["id"]] = true
 		var cd := RulesDB.get_entry("condition", str(ci["id"]))
-		v.add_child(_row(null, UiText.name_of(cd.get("name", {"ko": ci["id"], "en": ci["id"]})), "condition:" + str(ci["id"]),
+		v.add_child(_row(preload("res://scenes/ui/status_icons.gd").icon_rect(str(ci["id"]), 24, S.icon_material()), UiText.name_of(cd.get("name", {"ko": ci["id"], "en": ci["id"]})), "condition:" + str(ci["id"]),
 			str(Glossary.entry("condition:" + str(ci["id"])).get("desc", ""))))
 	if seen.is_empty():
 		v.add_child(_center(_label(UiText.t("none"), 13, S.TEXT_DIM, false)))
