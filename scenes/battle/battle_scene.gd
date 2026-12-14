@@ -152,6 +152,7 @@ var journal: Control  # 퀘스트 일지(J)
 var map_win: Control  # 큰 지도(M — 길잡이 지점 빠른 이동)
 var minimap: Control
 var vfx: Node2D
+var debug_panel: Control  # 디버그 패널(scenes/ui/debug_panel.gd — F1·DBG 단추)
 
 
 func _ready() -> void:
@@ -570,6 +571,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			act_ui._on_action("jump")  # BG3: Z 점프
 		elif key == KEY_V and not event.echo:
 			act_ui._on_action("shove")  # BG3: V 밀치기
+		elif key == KEY_F1 and not event.echo and debug_panel != null:
+			debug_panel.toggle()
 		elif key == KEY_F5 and not event.echo:
 			flow._save()  # BG3: F5 빠른 저장, F8 빠른 불러오기
 		elif key == KEY_F8 and not event.echo:

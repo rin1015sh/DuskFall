@@ -1,0 +1,48 @@
+{
+  "schema": "monster_v1",
+  "id": "training_dummy",
+  "name": {
+    "ko": "허수아비",
+    "en": "Training Dummy"
+  },
+  "size": "medium",
+  "creature_type": "construct",
+  "cr": 0,
+  "xp": 0,
+  "level": 1,
+  "xp_category": "zero",
+  "proficiency_bonus": 2,
+  "ac": 10,
+  "hp": 999,
+  "speed_tiles": 0,
+  "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 1,
+    "wis": 10,
+    "cha": 1
+  },
+  "saves": {
+    "str": 0,
+    "dex": 0,
+    "con": 0,
+    "int": -5,
+    "wis": 0,
+    "cha": -5
+  },
+  "actions": [],
+  "weight_kg": 40,
+  "weight_note_ko": "시험장 전용(테스트 공간 — 디버그 패널). 짚과 나무 기둥 — 움직이지도 공격하지도 않는다. 피해·상태·밀치기 확인용.",
+  "sight_cone_tiles": 0,
+  "art": {
+    "doll": {
+      "skin": "#c8a860",
+      "hair": "#00000000",
+      "skin_kind": "wood",
+      "bare": true,
+      "tunic": "#7a5a3a"
+    }
+  },
+  "source": "original"
+}

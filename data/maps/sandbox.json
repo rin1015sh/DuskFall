@@ -1,0 +1,235 @@
+{
+  "schema": "map_v1",
+  "id": "sandbox",
+  "name": {
+    "ko": "테스트 공간",
+    "en": "Test Sandbox"
+  },
+  "note_ko": "개발용 테스트 공간(2026-12-14): 허수아비 줄·풀밭(가연성)·물웅덩이·2단계 턱·기름통. 디버그 패널(F1·화면 DBG 단추)로 레벨 업·아이템·소환·상태·표면·효과를 바로 시험한다.",
+  "legend": {
+    "#": {
+      "flags": [
+        "wall"
+      ]
+    },
+    ".": {
+      "material": "stone"
+    },
+    ",": {
+      "material": "grass"
+    },
+    "~": {
+      "material": "stone",
+      "surface": "water"
+    },
+    "2": {
+      "material": "stone",
+      "height": 2
+    }
+  },
+  "rows": [
+    "##########################",
+    "#........................#",
+    "#..,,,,,,.......2222.....#",
+    "#..,,,,,,.......2222.....#",
+    "#..,,,,,,.......2222.....#",
+    "#........................#",
+    "#........................#",
+    "#....~~~~................#",
+    "#....~~~~................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "##########################"
+  ],
+  "light": "bright",
+  "flags": [
+    {
+      "cell": [
+        15,
+        3
+      ],
+      "flags": [
+        "climb"
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "sandbox",
+      "rect": [
+        1,
+        1,
+        24,
+        14
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "cell": [
+        10,
+        7
+      ],
+      "id": "oil_barrel",
+      "material": "wood",
+      "hp": 4,
+      "ac": 15,
+      "weight_kg": 60,
+      "contents": {
+        "surface": "oil",
+        "radius": 1
+      },
+      "art": "barrel.intact"
+    },
+    {
+      "cell": [
+        11,
+        12
+      ],
+      "id": "oil_barrel",
+      "material": "wood",
+      "hp": 4,
+      "ac": 15,
+      "weight_kg": 60,
+      "contents": {
+        "surface": "oil",
+        "radius": 1
+      },
+      "art": "barrel.intact"
+    }
+  ],
+  "spawns": [
+    {
+      "id": "fighter",
+      "cell": [
+        4,
+        11
+      ]
+    },
+    {
+      "id": "rogue",
+      "cell": [
+        3,
+        10
+      ]
+    },
+    {
+      "id": "cleric",
+      "cell": [
+        3,
+        12
+      ]
+    },
+    {
+      "id": "wizard",
+      "cell": [
+        2,
+        11
+      ]
+    },
+    {
+      "id": "dummy_a",
+      "cell": [
+        14,
+        7
+      ],
+      "monster": "training_dummy",
+      "facing": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "dummy_b",
+      "cell": [
+        14,
+        9
+      ],
+      "monster": "training_dummy",
+      "facing": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "dummy_c",
+      "cell": [
+        14,
+        11
+      ],
+      "monster": "training_dummy",
+      "facing": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "dummy_d",
+      "cell": [
+        18,
+        9
+      ],
+      "monster": "training_dummy",
+      "facing": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "dummy_e",
+      "cell": [
+        21,
+        12
+      ],
+      "monster": "training_dummy",
+      "facing": [
+        -1,
+        0
+      ]
+    }
+  ],
+  "source": "original",
+  "art": {
+    "wall": "stone",
+    "wall_top": "a",
+    "cliff": "cave",
+    "floors": {
+      ".": "floor_cobble",
+      ",": "ground_grass",
+      "~": "floor_wet",
+      "2": "ground_rock"
+    },
+    "props": [
+      {
+        "id": "torch_wall",
+        "v": "lit",
+        "at": [
+          6,
+          0
+        ],
+        "dy": 12
+      },
+      {
+        "id": "torch_wall",
+        "v": "lit",
+        "at": [
+          18,
+          0
+        ],
+        "dy": 12
+      },
+      {
+        "id": "crate",
+        "v": "stack",
+        "at": [
+          1,
+          14
+        ]
+      }
+    ]
+  }
+}

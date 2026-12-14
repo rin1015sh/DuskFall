@@ -381,6 +381,7 @@ func _build_ui() -> void:
 	s.boss_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	s.boss_bar.position = Vector2(-BossBar.W / 2.0, 80)
 	root.add_child(s.boss_bar)
+	s.debug_panel = load("res://scenes/ui/debug_panel.gd").attach(s, root)  # 디버그 패널(F1·DBG — 테스트 공간)
 
 
 ## 이니셔티브 막대 모양을 정하는 것(같으면 그대로 둔다)

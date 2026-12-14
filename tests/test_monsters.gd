@@ -27,7 +27,8 @@ func test_all_monsters_spawn() -> void:
 		var m := _m(id)
 		assert_true(m.hp_max > 0 and m.ac() > 0, id)
 		assert_true(RulesDB.get_entry("monster", id)["cr"] <= 20, "%s CR 20 이하" % id)
-		assert_false(MF.actions(m).is_empty(), "%s 행동" % id)
+		if id != "training_dummy":  # 테스트 공간 허수아비는 일부러 행동이 없다(2026-12-14)
+			assert_false(MF.actions(m).is_empty(), "%s 행동" % id)
 
 
 func test_stats_from_srd() -> void:
