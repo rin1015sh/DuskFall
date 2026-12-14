@@ -8,6 +8,8 @@ const Stealth := preload("res://scripts/rules/stealth.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
+const Plates := preload("res://scripts/rules/plates.gd")
+const Secrets := preload("res://scripts/rules/secrets.gd")
 
 var world: Dictionary = {}
 ## 활성 파티(최대 4)
@@ -255,6 +257,7 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 		var owner: String = t.get("owner_team", "")
 		if (owner != "" and c.team != owner) or (owner == "" and in_combat()):
 			Interact.trigger(world, t, c)
+	Plates.update(world)  # 압력판: 누가 밟든(전투 중에도), 내려온 판은 되돌림
 	if in_combat():
 		return
 	if c == leader:
@@ -263,6 +266,8 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 				world["pending_travel"] = {"to": tr["to"], "spawn": tr["spawn"]}  # 화면이 맵을 바꾼다
 	if c in party:
 		Interact.on_party_enter(world, c)
+		Plates.on_party_enter(world, c)  # 숨은 압력판·숨은 통로 자동 지각(함정과 같은 규칙)
+		Secrets.on_party_enter(world, c)
 		_check_discovery(cell)
 		MapReveal.update(world)  # 큰 지도: 가 본 칸·길잡이 지점
 		_check_cones_for(c)

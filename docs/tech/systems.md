@@ -64,3 +64,16 @@
 - Levers.pull(world, cell, by) — 옆 칸, 결과 notes(연결마다 글 — 화면 알림). 화면은 scene_explore.use_device(문·레버 공용, 턴제는 scene_aim preview "device").
 - 그림: 키트 lever(left = 꺼짐·right = 켜짐·broken). 벽 레버(wall_lever)·단추(wall_button·floor_button)는 그림만 있고 아직 안 이음.
 - 디버그 패널 함정·장치 탭: '레버 놓기 → 레버 칸 → 연결할 문·함정 칸'(빈 칸 = 세계 플래그 debug_lever_N).
+- 연결 적용은 scripts/rules/devices.gd apply_links(레버·압력판 공용 — 문 연결은 숨은 통로면 먼저 드러냄).
+
+## 압력판·숨은 통로(2026-12-14 — scripts/rules/plates.gd·secrets.gd·devices.gd)
+
+- 압력판 데이터: 맵 `"plates": [{"id", "cell", "hold", "links", "dc_find"?, "art_up"?, "art_down"?}]` → world["plates"](물체가 아님 — 같은 칸에 상자·무더기가 올라감). 저장 WORLD_KEYS.
+- Plates.update(world): 모든 판을 다시 본다 — 눌림 = creature_at(칸, 시체 포함) 또는 Plates.object_kg ≥ PLATE_KG 5(weight_kg > 길 막는 물체 > 무더기 아이템 무게 합).
+  부르는 곳: Exploration._on_enter_tile(누가 어느 칸에 들어서든 — 전투 중에도), Interact.drop_on_ground·take_loot, Combat 던지기.
+- 숨은 것 지각: Devices.perceive(함정과 같은 3칸·캐릭터마다 1회·지혜(지각)) — Exploration 파티 칸 들어섬에서 Plates.on_party_enter·Secrets.on_party_enter.
+- 숨은 통로 데이터: `"secrets": [{"id", "cell", "dc_find", "door"?}]`(칸은 벽 글자) → MapLoader가 Secrets.hide_all(찾기 전 칸 플래그 wall).
+  찾으면 Secrets.reveal: wall을 걷고 문 물체(기본 secret_panel.closed/open, 돌 HP 30·AC 17 — door로 덮어씀)를 놓아 Doors.sync. 맵 found: true면 WorldBuilder가, 불러오기 뒤엔 SaveGame.restore가 apply_found(+ Doors.sync_all).
+- 그림: map_traps.sync_plates(battle_scene._refresh — 숨은 판 제외, pressure_plate.up/pressed 바닥 데칼).
+- 디버그 패널: '압력판 놓기 → 판 칸 → 연결할 칸'(hold, 발견 끄면 숨김 DC 13)·'숨은 통로 만들기 → 벽 칸'(발견 끄면 숨김 DC 12)·'모두 발견 처리'가 판·통로도 드러냄.
+- 테스트 공간: 압력판(16,12) → 방 서쪽 숨은 통로(19,12, DC 20), 숨은 압력판(12,13, DC 13·고정·플래그 sandbox_plate), 방 북쪽 숨은 통로(23,10, DC 12).

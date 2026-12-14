@@ -881,6 +881,7 @@ func _refresh() -> void:
 	world["active"] = selected  # 받는 사람을 안 정한 소지품(대화 보상 등)은 고른 캐릭터에게
 	hud._update_info_card()
 	preload("res://scenes/battle/map_traps.gd").sync(map_view, world.get("traps", []))  # 발견·발동한 함정 그림
+	preload("res://scenes/battle/map_traps.gd").sync_plates(map_view, world.get("plates", []))  # 압력판 그림(숨은 판 제외)
 	var on_grid: Array = world["grid"].creatures()
 	for cr: Node in views.keys():
 		if not on_grid.has(cr):  # 맵에서 빠진 생물(챙긴 시체·일으킨 시체·사라진 소환체)

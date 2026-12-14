@@ -124,6 +124,7 @@ static func drop_on_ground(world: Dictionary, c: Node, item: String, n: int = 1)
 		pile["loot"][item] = int(pile["loot"].get(item, 0)) + n - 1
 		grid.place_object(at, pile)
 	update_load(c)
+	load("res://scripts/rules/plates.gd").update(world)  # 무거운 물건을 압력판에 내려놓으면 눌린다(BG3)
 	return true
 
 
@@ -330,6 +331,7 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 	update_load(c)
 	if obj.get("dropped", false) and obj["loot"].is_empty():
 		grid.remove_object(cell)  # 다 주운 떨어진 무더기는 없어진다
+	load("res://scripts/rules/plates.gd").update(world)  # 압력판 위 물건을 주우면 올라온다
 	if witness != null:
 		Dice.log_text("%s가 절도를 목격했다" % witness.label())
 		if str(obj.get("owner_dialogue", "")) == "":

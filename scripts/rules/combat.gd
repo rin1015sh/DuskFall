@@ -361,6 +361,7 @@ static func throw_gear(world: Dictionary, c: Node, item_id: String, cell: Vector
 	if th.has("surface") and world.has("surfaces"):
 		world["surfaces"].place_surface(cells, str(th["surface"]), {"source": c})
 	Interact.thrown_onto(world, cells, c)  # 찾은 함정에 던지면 터진다(BG3, B7)
+	load("res://scripts/rules/plates.gd").update(world)  # 던져서 맞힌 생물·물건 무게로 압력판
 	Dice.log_text("%s: %s 던지기" % [c.label(), item["name"]["ko"]])
 	if world.get("turns") != null and hit.any(func(o: Node) -> bool: return c.is_hostile_to(o)):
 		world["turns"].notify_hostile_action(c)

@@ -452,6 +452,122 @@
     "art": {
       "type": "object"
     },
+    "plates": {
+      "type": "array",
+      "$comment": "압력판(scripts/rules/plates.gd — BG3식): 생물·시체·무거운 물체(5kg↑)가 누름. hold면 올라가 있는 동안만, 아니면 한 번 눌리면 고정. dc_find면 숨음(함정처럼 자동 지각). links = 레버와 같음",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cell",
+          "links"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "cell": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "hold": {
+            "type": "boolean"
+          },
+          "down": {
+            "type": "boolean"
+          },
+          "dc_find": {
+            "type": "integer"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "art_up": {
+            "type": "string"
+          },
+          "art_down": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "door": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "trap": {
+                  "type": "string"
+                },
+                "flag": {
+                  "type": "string"
+                },
+                "do": {
+                  "enum": [
+                    "toggle",
+                    "open",
+                    "close",
+                    "arm",
+                    "disarm",
+                    "on",
+                    "off"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "secrets": {
+      "type": "array",
+      "$comment": "숨은 통로(scripts/rules/secrets.gd — BG3식): 찾기 전엔 벽(칸 플래그 wall), 자동 지각으로 찾으면 문 물체(door)가 드러나 문처럼 여닫음. 장치 문 연결은 찾지 않아도 드러내고 엶",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cell",
+          "dc_find"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "cell": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "dc_find": {
+            "type": "integer"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "door": {
+            "type": "object",
+            "$comment": "드러날 문 물체(생략하면 돌 숨은 문 — secret_panel 그림, 돌 HP 30·AC 17). 문 물체 항목과 같음"
+          }
+        }
+      }
+    },
     "traps": {
       "type": "array",
       "items": {

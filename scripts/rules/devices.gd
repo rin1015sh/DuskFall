@@ -1,0 +1,83 @@
+extends RefCounted
+## 장치 공통(2026-12-14 — 레버·압력판·숨은 통로가 같이 쓴다. 결정 기록 'docs/rules/changes/5_exploration.md'):
+##   apply_links: 장치가 켜지고 꺼질 때 연결(links)을 차례로 적용한다.
+##     {"door": [x, y], "do": "toggle"|"open"|"close"} — 문 여닫기(장치로 여는 문은 잠금도 풀린다). 그 칸이 아직 못 찾은 숨은 통로면 드러낸 뒤 연다.
+##     {"trap": "<함정 id>", "do": "toggle"|"disarm"|"arm"} — 함정 장전·해제(world["traps"])
+##     {"flag": "<이름>", "do": "toggle"|"on"|"off"} — 세계 플래그(world["flags"] — 대화·퀘스트 조건이 읽는다)
+##     "do" 생략 = toggle: 장치 상태를 따른다(켜짐 = 열림·해제·true).
+##   perceive: 숨은 장치(dc_find) 자동 지각 — 함정 발견과 같은 규칙(룰북 5단계: 3칸 안, 캐릭터마다 1회, 지혜(지각) 숨은 굴림).
+
+const Doors := preload("res://scripts/rules/doors.gd")
+const Resolver := preload("res://scripts/rules/resolver.gd")
+const PERCEIVE_TILES := 3
+
+
+static func apply_links(world: Dictionary, links: Array, on: bool) -> Array[String]:
+	var notes: Array[String] = []
+	for link: Dictionary in links:
+		var n := apply_link(world, link, on)
+		if n != "":
+			notes.append(n)
+	return notes
+
+
+static func apply_link(world: Dictionary, link: Dictionary, on: bool) -> String:
+	var mode := str(link.get("do", "toggle"))
+	if link.has("door"):
+		var grid: Node = world["grid"]
+		var dc := Vector2i(int(link["door"][0]), int(link["door"][1]))
+		var want: bool = on if mode == "toggle" else mode == "open"
+		if want:
+			load("res://scripts/rules/secrets.gd").reveal_at(world, dc)  # 숨은 통로는 장치로 열면 찾지 않아도 드러난다
+		var obj: Dictionary = grid.object_at(dc)
+		if not Doors.is_door(obj):
+			return ""
+		if want and Doors.is_locked(obj):
+			var o2 := obj.duplicate(true)
+			o2["lock"]["locked"] = false
+			grid.place_object(dc, o2)
+		var r := Doors.set_open(grid, dc, want)
+		return ("문이 열렸다" if want else "문이 닫혔다") if r.get("ok", false) else str(r.get("reason", ""))
+	if link.has("trap"):
+		for t: Dictionary in world.get("traps", []):
+			if str(t.get("id", "")) != str(link["trap"]) or t.get("state", "armed") == "spent":
+				continue
+			var disarm: bool = on if mode == "toggle" else mode == "disarm"
+			t["state"] = "disarmed" if disarm else "armed"
+			return "함정이 멈췄다" if disarm else "함정이 다시 움직인다"
+		return ""
+	if link.has("flag"):
+		if not world.has("flags"):
+			world["flags"] = {}
+		var f := str(link["flag"])
+		var set_on: bool = on if mode == "toggle" else mode != "off"
+		if set_on:
+			world["flags"][f] = true
+		else:
+			world["flags"].erase(f)
+	return ""
+
+
+## 숨은 것 e({"cell", "dc_find", "found", "checked"})를 파티원 c가 3칸 안에서 처음 보면 지각 굴림. 찾았으면 true(이번에 찾음).
+static func perceive(world: Dictionary, c: Node, e: Dictionary, what: String) -> bool:
+	if e.get("found", false) or not e.has("dc_find"):
+		return false
+	var grid: Node = world["grid"]
+	var cell := Vector2i(int(e["cell"][0]), int(e["cell"][1]))
+	if grid.distance(grid.cell_of(c), cell) > PERCEIVE_TILES:
+		return false
+	if not e.has("checked"):
+		e["checked"] = {}
+	if e["checked"].has(c.name):
+		return false
+	e["checked"][c.name] = true
+	var r := Resolver.ability_check(c, "wis", int(e["dc_find"]), {"skill": "perception"})
+	if not r["success"]:
+		return false
+	e["found"] = true
+	Dice.log_text("%s가 %s을 찾았다" % [c.label(), what])
+	return true
+
+
+static func is_hidden(e: Dictionary) -> bool:
+	return e.has("dc_find") and not e.get("found", false)

@@ -81,6 +81,12 @@ const TXT := {
 	"put_lever": {"ko": "레버 놓기 → 레버 칸 → 연결할 문·함정 칸", "en": "Place lever → lever cell → door/trap cell"},
 	"pick_link": {"ko": "레버가 움직일 문·함정 칸을 누르세요 (빈 칸 = 세계 플래그)", "en": "Tap the door/trap cell to link (empty = world flag)"},
 	"linked": {"ko": "레버 %d,%d → %s", "en": "Lever %d,%d → %s"},
+	"put_plate": {"ko": "압력판 놓기 → 판 칸 → 연결할 문·함정 칸 (발견 끄면 숨김 DC 13)", "en": "Place pressure plate → plate cell → door/trap cell (hidden DC 13 if not found)"},
+	"pick_plate_link": {"ko": "압력판이 움직일 문·함정·숨은 통로 칸을 누르세요 (빈 칸 = 세계 플래그)", "en": "Tap the door/trap/secret cell to link (empty = world flag)"},
+	"plate_linked": {"ko": "압력판 %d,%d → %s (올라가 있는 동안)", "en": "Plate %d,%d → %s (while held)"},
+	"put_secret": {"ko": "숨은 통로 만들기 → 벽 칸 (발견 끄면 숨김 DC 12)", "en": "Make secret passage → wall cell (hidden DC 12 if not found)"},
+	"secret_made": {"ko": "숨은 통로 %d,%d%s", "en": "Secret passage %d,%d%s"},
+	"need_wall": {"ko": "벽 칸을 고르세요", "en": "Pick a wall cell"},
 }
 
 var p: Node  # debug_panel
@@ -130,6 +136,14 @@ func build(tabs: TabContainer) -> void:
 				p._say(tx("bad_cell"), false)
 				return
 			start_pick(func(tc: Vector2i) -> void: place_lever(lc, tc), tx("pick_link")))))
+	v.add_child(p._btn(tx("put_plate"), func() -> void:
+		start_pick(func(pc: Vector2i) -> void:
+			if not _free_floor(pc):
+				p._say(tx("bad_cell"), false)
+				return
+			start_pick(func(tc: Vector2i) -> void: place_plate(pc, tc), tx("pick_plate_link")))))
+	v.add_child(p._btn(tx("put_secret"), func() -> void:
+		start_pick(func(c: Vector2i) -> void: make_secret(c))))
 	var lab := Label.new()
 	lab.text = tx("list")
 	v.add_child(lab)
@@ -146,6 +160,11 @@ func build(tabs: TabContainer) -> void:
 	row2.add_child(p._btn(tx("reveal"), func() -> void:
 		for t: Dictionary in _traps():
 			t["found"] = true
+		for pl: Dictionary in p.s.world.get("plates", []):
+			pl["found"] = true
+		for sc: Dictionary in p.s.world.get("secrets", []):
+			load("res://scripts/rules/secrets.gd").reveal(p.s.world, sc)
+		p.s.map_view.refresh()
 		_changed(), true))
 	row2.add_child(p._btn(tx("del_all"), func() -> void:
 		_traps().clear()
@@ -296,6 +315,53 @@ func place_lever(lc: Vector2i, tc: Vector2i) -> Dictionary:
 	p.s.map_view.refresh()
 	_changed()
 	return o
+
+
+## 압력판을 pc에 놓고 tc의 문·함정·숨은 통로에 잇는다(올라가 있는 동안 — hold). 발견 칸을 끄면 숨김 DC 13.
+func place_plate(pc: Vector2i, tc: Vector2i) -> Dictionary:
+	var g: Node = p.s.world["grid"]
+	var link := {}
+	var is_secret := false
+	for sc: Dictionary in p.s.world.get("secrets", []):
+		is_secret = is_secret or Vector2i(int(sc["cell"][0]), int(sc["cell"][1])) == tc
+	if Doors.is_door(g.object_at(tc)) or is_secret:
+		link = {"door": [tc.x, tc.y]}
+	else:
+		for t: Dictionary in _traps():
+			if Vector2i(int(t["cell"][0]), int(t["cell"][1])) == tc:
+				link = {"trap": str(t["id"])}
+		if link.is_empty():
+			_n += 1
+			link = {"flag": "debug_plate_%d" % _n}
+	_n += 1
+	var pl := {"id": "plate_%d" % _n, "cell": [pc.x, pc.y], "hold": true, "links": [link]}
+	if not found_box.button_pressed:
+		pl["dc_find"] = 13
+	if not p.s.world.has("plates"):
+		p.s.world["plates"] = []
+	p.s.world["plates"].append(pl)
+	p._say(tx("plate_linked") % [pc.x, pc.y, str(link.values()[0])])
+	_changed()
+	return pl
+
+
+## 벽 칸 c를 숨은 통로로(발견 칸이 켜져 있으면 바로 드러남, 끄면 숨김 DC 12 — 다가가면 지각 굴림).
+func make_secret(c: Vector2i) -> Dictionary:
+	var g: Node = p.s.world["grid"]
+	if not g.in_bounds(c) or not g.has_flag(c, "wall"):
+		p._say(tx("need_wall"), false)
+		return {}
+	_n += 1
+	var sc := {"id": "secret_%d" % _n, "cell": [c.x, c.y], "dc_find": 12}
+	if not p.s.world.has("secrets"):
+		p.s.world["secrets"] = []
+	p.s.world["secrets"].append(sc)
+	if found_box.button_pressed:
+		load("res://scripts/rules/secrets.gd").reveal(p.s.world, sc)
+	p._say(tx("secret_made") % [c.x, c.y, "" if found_box.button_pressed else " (DC 12)"])
+	p.s.map_view.refresh()
+	_changed()
+	return sc
 
 
 # ---------- 함정 다루기 ----------

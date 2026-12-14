@@ -51,3 +51,37 @@ static func sync(mv: Node3D, traps: Array) -> void:
 		mv.sorted.add_child(n)
 		nodes[k] = n
 	mv.set_meta("trap_nodes", nodes)
+
+
+## 압력판 그림(2026-12-14 — world["plates"], plates.gd art_of: 숨은 판은 그리지 않음, 눌리면 pressed 그림). 서명이 같으면 노드를 그대로 둔다.
+static func sync_plates(mv: Node3D, plates: Array) -> void:
+	if mv == null or mv.get("kit") == null or mv.sorted == null:
+		return
+	var P: Variant = load("res://scripts/rules/plates.gd")
+	var nodes: Dictionary = mv.get_meta("plate_nodes", {})
+	var want := {}
+	for p: Dictionary in plates:
+		var art: String = P.art_of(p)
+		if art == "" or not "." in art:
+			continue
+		want["%s|%d,%d|%s" % [str(p.get("id", "")), int(p["cell"][0]), int(p["cell"][1]), art]] = [p, art]
+	for k: String in nodes.keys():
+		if not want.has(k):
+			if is_instance_valid(nodes[k]):
+				nodes[k].queue_free()
+			nodes.erase(k)
+	for k: String in want:
+		if nodes.has(k):
+			continue
+		var p: Dictionary = want[k][0]
+		var art: String = want[k][1]
+		var c := Vector2i(int(p["cell"][0]), int(p["cell"][1]))
+		var n: Node3D = Kit3D.make(mv.kit, art.get_slice(".", 0), art.get_slice(".", 1))
+		n.position = V.pos(c, float(mv.grid.height(c)))
+		n.position.y = mv.ground_at(Vector2(n.position.x, n.position.z)) + (0.003 if n.rotation.x != 0.0 else 0.0)
+		if n.rotation.x != 0.0:
+			mv.decor_b._lay_on_ground(n)
+		Kit3D.tint(n, mv._tint(c))
+		mv.sorted.add_child(n)
+		nodes[k] = n
+	mv.set_meta("plate_nodes", nodes)

@@ -128,6 +128,15 @@ func _process(_delta: float) -> bool:
 			_ok(not gg.blocks_movement(Vector2i(22, 10)), "레버로 잠긴 문 열기")
 			LeversS.pull(_scene.world, Vector2i(22, 3))
 			gg.remove_object(Vector2i(22, 3))
+			# 숨은 통로(발견 칸 켜짐 → 바로 드러남)·그 통로에 잇는 압력판
+			var sc: Dictionary = tr.make_secret(Vector2i(0, 5))
+			_ok(not sc.is_empty() and not gg.has_flag(Vector2i(0, 5), "wall") and gg.object_at(Vector2i(0, 5)).has("door"), "숨은 통로 만들기(드러남)")
+			var pl: Dictionary = tr.place_plate(Vector2i(23, 3), Vector2i(0, 5))
+			_ok(pl.get("links", [{}])[0].has("door") and _scene.world["plates"].has(pl), "압력판 놓기·숨은 통로 잇기")
+			_scene.world["plates"].erase(pl)
+			_scene.world["secrets"].erase(sc)
+			gg.remove_object(Vector2i(0, 5))
+			gg.set_flag(Vector2i(0, 5), "wall", true)
 			# 칸 찍기: 클릭 이벤트를 가로채 칸을 넘긴다
 			var got := [Vector2i(-9, -9)]
 			tr.start_pick(func(c: Vector2i) -> void: got[0] = c)

@@ -94,6 +94,9 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	world["spawn_cells"] = spawn_cells
 	world["transitions"] = RulesDB.get_entry("map", map_id).get("transitions", []).duplicate(true)
 	world["traps"] = loaded["traps"]
+	world["plates"] = loaded.get("plates", [])
+	world["secrets"] = loaded.get("secrets", [])
+	load("res://scripts/rules/secrets.gd").apply_found(world)  # 맵에 찾은 것으로 적힌 숨은 통로는 처음부터 드러남
 	world["examines"] = loaded["examines"]
 	world["zone_rewards"] = loaded.get("zone_rewards", {})
 	world["area_level"] = int(loaded.get("area_level", 1))

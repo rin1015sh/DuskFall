@@ -7,7 +7,8 @@ const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
 
 ## 결과: {"spawns": {spawn id: Vector2i}, "spawn_info": {spawn id: {"facing", "dialogue", "team"}},
-##        "traps": [...], "examines": [...]} — 함정·살펴보기는 world["traps"]·world["examines"]에 넣는다(Interact).
+##        "traps": [...], "plates": [...], "secrets": [...], "examines": [...]} — 함정·살펴보기는 world["traps"]·world["examines"]에 넣는다(Interact),
+##        압력판·숨은 통로는 world["plates"]·world["secrets"](plates.gd·secrets.gd).
 static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary:
 	# 글자 지도·도형 층·도장을 칸 표로 굽고(map_shapes.gd) 격자에 옮긴다
 	var tb: Dictionary = MapShapes.bake(map)
@@ -82,10 +83,13 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 		var tt := t.duplicate(true)
 		tt["state"] = "armed"
 		traps.append(tt)
+	var plates: Array = map.get("plates", []).duplicate(true)
+	var secrets: Array = map.get("secrets", []).duplicate(true)
+	preload("res://scripts/rules/secrets.gd").hide_all(grid, secrets)  # 숨은 통로: 찾기 전엔 벽
 	var rewards := {}
 	for r: Dictionary in map.get("zone_rewards", []):
 		rewards[r["zone"]] = str(r["step"])  # BG3 퀘스트 단계 종류(경험치는 구역 레벨로 — Levels.quest_step_xp)
-	return {"spawns": spawns, "spawn_info": info, "zone_rewards": rewards, "traps": traps, "examines": map.get("examines", []).duplicate(true),
+	return {"spawns": spawns, "spawn_info": info, "zone_rewards": rewards, "traps": traps, "plates": plates, "secrets": secrets, "examines": map.get("examines", []).duplicate(true),
 		"area_level": int(map.get("area_level", 1)), "discoveries": map.get("discoveries", []).duplicate(true)}
 
 
