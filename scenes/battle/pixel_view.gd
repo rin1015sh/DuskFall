@@ -43,7 +43,7 @@ var dither := 0.06
 const PALETTE_PATH := "res://assets/pixel/palette.png"
 const PAL_MAX := 128
 ## 외곽선 켜기
-var outline := true
+var outline := false  # 2026-12-14 사용자 결정: 외곽선 전부 걷음
 ## 화면에 씌우는 빛과 그림자(pixel_light.gdshader — 곱하기 판 + 더하기 판, 빛 지도는 map_view._build_lighting)
 var lighting := true
 var _light_mats: Array[ShaderMaterial] = []

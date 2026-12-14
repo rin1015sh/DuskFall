@@ -265,6 +265,7 @@ func _make_mat(sheet: String, shader: Shader, cutaway: bool, key: String = "") -
 	_mats[key if key != "" else sheet] = mat
 
 
+static var wall_style := "a"  # 벽 윗면 모양 견본(wall_styles.gd — --wall_style)
 const CHUNK_MATS := {"floor": "floors", "top": "wall_tops", "face": "wall_faces", "rim": "rim", "ruin": "ruin_tops", "water": "floors_overlay"}
 
 

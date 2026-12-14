@@ -418,18 +418,19 @@ func _parse_args() -> void:
 
 
 ## 도트 화면(pixel_view.gd): --pixel=<1도트 px>(0 = 끔), --pixel_ss=<초표본>, --pixel_palette=0이면 색 줄이기 끔,
-## --pixel_outline=0이면 외곽선 끔
+## 외곽선은 기본 끔(2026-12-14 사용자: 외곽선 전부 걷기) — --pixel_outline=1이면 켬(시험용)
 func _setup_pixel() -> void:
 	pixel = PixelView.new()
 	pixel.scale_px = int(args.get("pixel", str(pixel.scale_px)))
 	pixel.ss = maxi(1, int(args.get("pixel_ss", str(pixel.ss))))
 	pixel.palette = args.get("pixel_palette", "0") != "0"
-	pixel.outline = args.get("pixel_outline", "1") != "0"
+	pixel.outline = args.get("pixel_outline", "0") != "0"
 	pixel.lighting = args.get("pixel_light", "1") != "0"  # 화면에 씌우는 빛과 그림자(--pixel_light=0이면 끔)
 	if args.has("grade"):
 		pixel.grade_override = float(args["grade"])  # 해질녘 보정 세기(--grade=0이면 끔 — 비교용)
 	pixel.reflection = args.get("pixel_reflect", "1") != "0"  # 물 반사 거울 카메라(--pixel_reflect=0이면 끔)
 	MapView.reflect_doubles = pixel.reflection
+	MapView.wall_style = str(args.get("wall_style", "a"))  # 벽 윗면 모양 견본(scenes/battle/wall_styles.gd)
 	add_child(pixel)
 	pixel.setup(camera)
 	# 도트 화면이면 키트 그림도 도트 변환본(assets/pixel_kit — tools/pixelize_kit.py), --pixel_art=0이면 원본 그대로

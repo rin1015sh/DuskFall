@@ -44,6 +44,7 @@ const CAP_SHADE := [0.9, 0.82, 0.3]  # 윗면·앞 턱·그림자 띠 밝기
 const CANOPY_RES := 4
 const CANOPY_SHIFT := Vector2(0.25, 0.2)
 const MeshBuilder := preload("res://scenes/battle/mesh_builder.gd")
+const WallStyles := preload("res://scenes/battle/wall_styles.gd")
 
 var mv: MapView3D
 
@@ -280,7 +281,7 @@ func _build_canopy() -> void:
 ## 윗면은 assets/pixel_decor/wall_cap.png(tools/make_wall_cap.py — 바닥보다 밝은 큰 판석, 북서 테 밝게·남동 테 어둡게),
 ## 앞(남쪽)이 보이면 앞 턱 띠(빛 받은 모서리 → 그늘)와 그 밑 벽면에 내민 그림자 띠. 이웃 벽이 같거나 높으면 그쪽으로는 내밀지 않는다.
 func _ruin_cap(mb: MeshBuilder, c: Vector2i, top: float, k: float) -> void:
-	var size := Vector2(8.0 * V.T, 2.0 * V.T + CAP_LIP_PX)  # [돌 4×2칸 | 이끼 4×2칸] + 앞 턱 띠
+	var size := WallStyles.SHEET  # [돌 4×2칸 | 이끼 4×2칸] + 앞 턱 띠 + 다른 모양 견본(wall_styles.gd)
 	var moss := _patch(Vector2(c) * 0.9 + Vector2(31, 17)) > 1.85 or mv._rand(c, Vector2i(3, 3), 433) < CAP_MOSS
 	var u0 := 4.0 * V.T if moss else 0.0
 	var h := top + CAP_T
@@ -289,6 +290,16 @@ func _ruin_cap(mb: MeshBuilder, c: Vector2i, top: float, k: float) -> void:
 		var n := c + d
 		var open: bool = not mv.grid.in_bounds(n) or not mv.grid.has_flag(n, "wall") or _vis_top(n) < top - 0.01
 		ov[d] = CAP_OV if open and not mv._veil.has(n) else 0.0
+	var style := wall_style()
+	if style != "a":
+		var open := {}
+		for d: Vector2i in ov:
+			open[d] = float(ov[d]) > 0.0
+		var s := c + Vector2i.DOWN
+		var below := maxf(_vis_top(s), V.wall_base(mv.grid, c)) if mv.grid.in_bounds(s) else top
+		WallStyles.draw(style, mb, c, top, k, {"open": open, "face": below < top - 0.01, "below": below,
+			"cont_w": _face_at(c + Vector2i.LEFT), "cont_e": _face_at(c + Vector2i.RIGHT)})
+		return
 	var xa := float(c.x) - float(ov[Vector2i.LEFT])
 	var xb := float(c.x) + 1.0 + float(ov[Vector2i.RIGHT])
 	var za := float(c.y) - float(ov[Vector2i.UP])
@@ -327,11 +338,23 @@ static func _cut(a: float, b: float) -> Array[Vector2]:
 	return out
 
 
+## 벽 윗면 모양(wall_styles.gd): 맵 art.wall_style > --wall_style > "a"
+func wall_style() -> String:
+	return str(mv.art().get("wall_style", MapView3D.wall_style))
+
+
 ## 폐허 벽 높이(그림만 — 규칙은 벽 칸 그대로). 방 남쪽 낮은 벽·벽 아닌 칸은 원래 높이.
 func _vis_top(c: Vector2i) -> float:
 	if not mv._ruin or not mv.grid.in_bounds(c) or not mv.grid.has_flag(c, "wall") or V.is_low_wall(mv.grid, c):
 		return V.cell_top(mv.grid, c)
-	return V.wall_base(mv.grid, c) + V.WALL_H * mv._ruin_f(c)
+	var base := V.wall_base(mv.grid, c)
+	return WallStyles.vis_height(wall_style(), base, base + V.WALL_H * mv._ruin_f(c), mv._ruin_f(c))
+
+
+## 칸 c가 남쪽 벽면을 보이는 벽인가(벽 모양 견본 테두리 — 옆 칸 벽면과 이어지나)
+func _face_at(c: Vector2i) -> bool:
+	var s := c + Vector2i.DOWN
+	return mv.grid.in_bounds(c) and mv.grid.has_flag(c, "wall") and mv.grid.in_bounds(s) and _vis_top(s) < _vis_top(c) - 0.01
 
 
 ## 폐허 벽 장식: 남쪽이 열린 벽면에 덩굴·이끼·뿌리, 밑동에 잔해·풀 덤불, 윗면에 풀 덤불

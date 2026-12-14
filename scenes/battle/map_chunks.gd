@@ -13,6 +13,7 @@ const RIM_W := 0.12
 const RIM_ALPHA := 0.7
 const RUIN_TOP_TEX := "res://assets/pixel_decor/wall_cap.png"  # 벽 갓돌(tools/make_wall_cap.py)
 const MeshBuilder := preload("res://scenes/battle/mesh_builder.gd")
+const WallStyles := preload("res://scenes/battle/wall_styles.gd")
 
 var mv: MapView3D
 
@@ -103,7 +104,13 @@ func _chunk_cell(c: Vector2i, floors: MeshBuilder, tops: MeshBuilder, rtops: Mes
 			var ff: Array = face_info.get("variants", {}).get(state, {"frames": [face_frame]})["frames"][0]
 			var px := minf((top_c - y0) * V.STEP_PX, float(ff[3]))
 			var src := Rect2(float(ff[0]) + posmod(c.x, 4) * t, float(ff[1]) + float(ff[3]) - px, t, px)
-			_face(faces, x0, z0 + 1.0, y0, top_c, src, wsize, FACE_SHADE, k, not mv.grid.has_flag(south, "wall"))
+			var fsh: Color = FACE_SHADE * (WallStyles.face_mul(mv.surround_b.wall_style()) if mv._ruin else 1.0)
+			var y_frame := y0 + float(ff[3]) / V.STEP_PX
+			if top_c > y_frame + 0.01:  # 그림 한 장보다 높은 벽(모양 tall): 위로 쌓으며 점점 어둡게
+				_face(faces, x0, z0 + 1.0, y0, y_frame, src, wsize, fsh, k, not mv.grid.has_flag(south, "wall"))
+				_tall_face(faces, ff, wsize, x0, z0 + 1.0, y_frame, top_c, fsh, k)
+			else:
+				_face(faces, x0, z0 + 1.0, y0, top_c, src, wsize, fsh, k, not mv.grid.has_flag(south, "wall"))
 			if mv.natural != null and not mv.grid.has_flag(south, "wall"):
 				# 언덕 바닥이 벽 앞에서 기울어도 틈이 없게 벽면을 땅속으로 한 단계 더
 				_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, y0 - 1.0, y0, k, false)
@@ -119,6 +126,8 @@ func _chunk_cell(c: Vector2i, floors: MeshBuilder, tops: MeshBuilder, rtops: Mes
 		if has_south and top_s < top_c:
 			_cliff(faces, cliff_frame, wsize, x0, z0 + 1.0, top_s, top_c, k, not mv.grid.has_flag(south, "wall"))
 		_rims(rims, c, top_c, 1.0 - mv._dk(c))
+		if mv._ruin and mv.surround_b.wall_style() == "contrast":
+			_cast_shadow(rims, c, top_c)
 
 
 ## 셰이더용 칸 데이터: info(RG8: 높이·바닥 있음), cells(RGBA8: 변형 a·b 묶음 첫 조각)
@@ -185,6 +194,36 @@ func _cliff(mb: MeshBuilder, frame: Array, size: Vector2, x0: float, z: float, y
 		_face(mb, x0, z, y, y_next, src, size, FACE_SHADE * CLIFF_SHADE, k, foot and j == 0)
 		y = y_next
 		j += 1
+
+
+## 그림 한 장(ff)보다 높은 벽면: 한 단계씩 쌓고 위로 갈수록 어둡게(벽 모양 tall — 화면 위로 사라지는 벽)
+func _tall_face(mb: MeshBuilder, ff: Array, size: Vector2, x0: float, z: float, y0: float, y1: float, shade: Color, k: float) -> void:
+	var t := float(V.T)
+	var y := y0
+	var j := 0
+	while y < y1 - 0.001:
+		var y_next := minf(y + 1.0, y1)
+		var px := (y_next - y) * V.STEP_PX
+		var src := Rect2(float(ff[0]) + posmod(int(x0), 4) * t, float(ff[1]) + float(ff[3]) - V.STEP_PX * posmod(j, 4) - px, t, px)
+		var dim := maxf(0.15, 1.0 - 0.22 * float(j + 1))
+		_face(mb, x0, z, y, y_next, src, size, shade * dim, k, false)
+		y = y_next
+		j += 1
+
+
+## 바닥에 벽 그림자(벽 모양 contrast): 북쪽·서쪽 이웃이 높은 벽이면 남동쪽으로 드리운 진한 그림자(벽에 붙어 진하고 멀어지며 옅게)
+func _cast_shadow(mb: MeshBuilder, c: Vector2i, top_c: float) -> void:
+	var y := top_c + V.LIFT * 0.6
+	var x0 := float(c.x)
+	var z0 := float(c.y)
+	var dark := Color(0.04, 0.02, 0.08, 0.72)
+	var none := Color(0.04, 0.02, 0.08, 0.0)
+	var n := c + Vector2i.UP
+	if mv.grid.in_bounds(n) and mv.grid.has_flag(n, "wall") and mv.surround_b._vis_top(n) > top_c + 0.5:
+		mb.quad([Vector3(x0, y, z0), Vector3(x0 + 1, y, z0), Vector3(x0 + 1, y, z0 + 0.85), Vector3(x0, y, z0 + 0.85)], Rect2(0, 0, 1, 1), Vector2.ONE, [dark, dark, none, none])
+	var w := c + Vector2i.LEFT
+	if mv.grid.in_bounds(w) and mv.grid.has_flag(w, "wall") and mv.surround_b._vis_top(w) > top_c + 0.5:
+		mb.quad([Vector3(x0, y, z0), Vector3(x0 + 0.6, y, z0), Vector3(x0 + 0.6, y, z0 + 1), Vector3(x0, y, z0 + 1)], Rect2(0, 0, 1, 1), Vector2.ONE, [dark, none, none, dark])
 
 
 ## 높은 칸 턱 띠: 이웃 윗면이 더 낮은 변마다 윗면 가장자리를 어둡게(가장자리 진하고 안쪽으로 옅어짐)

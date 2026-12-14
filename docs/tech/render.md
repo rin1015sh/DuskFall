@@ -17,7 +17,8 @@
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
   도트 화면(scenes/battle/pixel_view.gd): 1칸 = 32도트(그림 1도트 = 세계 1/32유닛 = 화면 2 × 확대 px). 확대는 단계로 끊는다(ZOOM_STEPS 0.5·1·1.5·2 — 그림 1도트 = 화면 정수 칸, 굵고 얇은 도트가 섞이지 않게).
   3D 세계를 그림 도트 절반 크기 화소의 SubViewport에 그려(몬스터만 촘촘한 도트용) 가장 가까운 점으로 확대, 도트 카메라는 그림 도트 격자에 맞추고 끝수만큼 그림을 밀어 떨림 없음,
-  외곽선(pixel_outline.gdshader — 2026-12-14 규칙, ART_DIRECTION 4절): 그림 도트 묶음(ss 화소) 단위로 깊이를 이웃 도트와 비교해 정확히 1도트 — 이웃이 0.45유닛↑ 앞이면 이 도트(바깥 테)에 윤곽선,
+  외곽선은 기본 끔(2026-12-14 사용자: 전부 걷기 — pixel_view.outline false, `--pixel_outline=1`이면 아래 셰이더로 켬, 시험용).
+  옛 외곽선(pixel_outline.gdshader — 2026-12-14 규칙, 같은 날 걷음): 그림 도트 묶음(ss 화소) 단위로 깊이를 이웃 도트와 비교해 정확히 1도트 — 이웃이 0.45유닛↑ 앞이면 이 도트(바깥 테)에 윤곽선,
   위쪽이 수평면 기울기(0.025/도트)·아래쪽이 세운 면 기울기(0.039/도트)인 볼록 모서리에 꺾임선(벽·턱 윗면 앞 — 인형 굴곡엔 안 생김). 선 색 = 화면 색(hint_screen_texture)에서 이쪽·저쪽 색을 섞어 둘 중 어두운 쪽 × line_dark 0.5(꺾임 0.68), 곱하기라 빛 판 뒤에도 빛이 이어짐.
   잔풀·꽃·돌멩이 Kit3D.NO_OUTLINE(반투명 패스), 빛을 내는 물건(불·초·등·수정) Kit3D.GLOWING(glow_prop.gdshader — 불꽃은 그대로, 돌·쇠 몸통은 어둡고 살짝 차갑게)은 깊이를 쓰지 않아 외곽선 없음.
   그림에는 테두리를 굽지 않는다: 키트 그림에 구운 검은 테두리는 변환 때 안쪽 색으로 메우고(pixelize_kit recolor_outline), 몬스터 변환본·인형도 바깥 어두운 테 없음 — 윤곽선은 화면 외곽선 하나).
@@ -44,6 +45,8 @@
   폐허 벽(블록 지형 + 둘레 + 돌벽, 맵 `art.ruin`): 벽 높이를 칸마다 들쭉날쭉(그림만 — map_surround._vis_top, 무너진 홈), 윗면은 갓돌(2026-12-14 다시 그림 — map_surround._ruin_cap: 칸마다 두께 CAP_T 0.2 판석 한 장, 열린 쪽으로 CAP_OV 0.07 내밂, 윗면 assets/pixel_decor/wall_cap.png(tools/make_wall_cap.py — 4×2칸 반복 큰 판석, 돌·이끼 변형),
   남쪽이 보이면 앞 턱 띠 + 그 밑 벽면 그림자 띠 CAP_SHADOW, 밝기 CAP_SHADE [윗면, 턱, 그림자]),
   벽면 덩굴·이끼·뿌리, 밑동 잔해·풀, 윗면 풀(RUIN_DECOR).
+  벽 세우는 방식 견본(scenes/battle/wall_styles.gd — 맵 `art.wall_style` 또는 `--wall_style=<키>`, 기본 a = 위 갓돌): outline 테두리·contrast 센 명암(바닥 그림자 map_chunks._cast_shadow)·crenel 총안·버팀 기둥·
+  tall 높이 9 윗면 없음(벽면은 map_chunks._tall_face가 위로 쌓으며 어둡게)·cut 허리 높이 단면·tier 기단·처마. 견본은 한 높이(WallStyles.vis_height — 칸마다 다르면 칸 경계가 보임), 벽면 밝기 곱 FACE_MUL.
   물체 드리운 그림자(2026-11-28, Kit3D.make_cast_shadow·cast_shadow.gdshader): 서 있는 소품·캐릭터·몬스터 그림의 실루엣(알파 반↑)을 바닥에 눕혀 발을 축으로 남동쪽(해 반대)으로 그림 키 × CAST_LEN 1.1(해질녘 낮은 해, 2026-11-30) 늘인 푸른 보라 그늘 판
   (render_priority 2 — 바닥 위). 세기 Kit3D.cast_strength = 맵 빛 밝음 0.45·어스름 0.26·어둠 0(map_view), 나무는 수관 그늘이 있어 짧고(CAST_LEN_TREE 0.8) 옅게, 빛 내는 물건·잔풀·꽃·돌멩이는 없음.
   캐릭터는 그림(컷아웃 화면·방향 반전)을 따라 매 프레임 갱신(actor_view._update_cast).

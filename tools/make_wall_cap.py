@@ -117,14 +117,114 @@ def lip_strip(moss):
     return img
 
 
+def _blobs(img, cols, count, rmax, rng, alpha_only=None):
+    h, w, _ = img.shape
+    for _ in range(count):
+        cx, cy, r = rng.randrange(w), rng.randrange(h), rng.choice(list(range(1, rmax + 1)))
+        c = rng.choice(cols)
+        for dy in range(-r, r + 1):
+            for dx in range(-r, r + 1):
+                if dx * dx + dy * dy <= r * r + rng.choice([0, 1]):
+                    img[(cy + dy) % h, (cx + dx) % w] = c
+
+
+# ---- 벽 모양 견본(2026-12-14 사용자: 벽을 여러 방식으로 그려 비교) — wall_styles.gd가 쓴다 ----
+TURF = [(52, 70, 36), (70, 92, 44), (92, 116, 56), (118, 140, 70), (150, 166, 92)]
+PLASTER = [(150, 138, 116), (172, 160, 136), (186, 174, 150), (200, 190, 166)]
+VOID = [(26, 22, 30), (34, 29, 38), (42, 36, 46), (52, 45, 54)]
+RUBBLE = [(60, 52, 48), (84, 74, 66), (106, 96, 84), (128, 117, 102)]
+
+
+def turf_top():
+    img = np.zeros((N, W, 3), dtype=np.uint8)
+    img[:] = TURF[2]
+    _blobs(img, [TURF[1], TURF[1], TURF[3], TURF[0]], 260, 3, R)
+    for _ in range(140):                    # 풀잎 빛 점(짧은 세로 획)
+        x, y = R.randrange(W), R.randrange(N)
+        img[y, x] = TURF[4]
+        img[(y + 1) % N, x] = TURF[3]
+    return img
+
+
+def plaster_top():
+    img = np.zeros((N, W, 3), dtype=np.uint8)
+    img[:] = PLASTER[2]
+    _blobs(img, [PLASTER[1], PLASTER[3]], 60, 4, R)
+    for _ in range(10):                     # 가는 금
+        x, y = R.randrange(W), R.randrange(N)
+        for i in range(R.randint(4, 9)):
+            x = (x + R.choice([1, 1, 0])) % W
+            y = (y + R.choice([0, 1])) % N
+            img[y, x] = PLASTER[0]
+    return img
+
+
+def void_top():
+    img = np.zeros((N, W, 3), dtype=np.uint8)
+    img[:] = VOID[1]
+    _blobs(img, [VOID[0], VOID[2], VOID[2], VOID[3]], 120, 3, R)
+    return img
+
+
+def rubble_top():
+    # 잘라 낸 벽 단면: 크고 작은 돌 덩어리 사이 어두운 흙
+    img = np.zeros((N, W, 3), dtype=np.uint8)
+    img[:] = RUBBLE[0]
+    for _ in range(170):
+        cx, cy, r = R.randrange(W), R.randrange(N), R.choice([2, 3, 3, 4, 5])
+        base = R.choice(RUBBLE[1:])
+        for dy in range(-r, r + 1):
+            for dx in range(-r - 1, r + 2):
+                if dx * dx * 0.7 + dy * dy <= r * r:
+                    c = base
+                    if dy == -r or dx < -r + 1:
+                        c = mix(base, (220, 210, 190), 0.25)   # 북서 빛
+                    elif dy == r:
+                        c = mix(base, RUBBLE[0], 0.6)
+                    img[(cy + dy) % N, (cx + dx) % W] = c
+    return img
+
+
+def fringe(moss):
+    # 윗면 앞으로 늘어진 풀(알파): 위 2도트는 꽉 차고 아래로 들쭉날쭉 늘어짐
+    FR = 12
+    img = np.zeros((FR, W, 4), dtype=np.uint8)
+    x = 0
+    while x < W:
+        length = R.choice([2, 3, 3, 4, 5, 6, 8, 10, 11])
+        wdt = R.choice([1, 1, 2])
+        for xx in range(wdt):
+            for y in range(length):
+                k = 3 if y < 2 else (2 if y < length - 2 else 1)
+                if moss and R.random() < 0.3:
+                    k = max(0, k - 1)
+                img[y, (x + xx) % W, :3] = TURF[k]
+                img[y, (x + xx) % W, 3] = 255
+        x += wdt
+    return img
+
+
 def main():
     slabs = slabs_layout()
-    sheet = np.zeros((N + LIP, 2 * W, 4), dtype=np.uint8)
+    # 줄(도트): 0 판석·이끼 판석 | 64 앞 턱 띠 | 72 풀·회반죽 | 136 어둠·잘린 단면 | 200 늘어진 풀 두 변형(12) = 212
+    # + 212 흰 띠(4) — 한 색 칠하기용(벽 모양 견본의 테두리·그림자·면)
+    sheet = np.zeros((N + LIP + 2 * N + 12 + 4, 2 * W, 4), dtype=np.uint8)
     sheet[..., 3] = 255
     sheet[:N, :W, :3] = top_face(slabs, False)
     sheet[:N, W:, :3] = top_face(slabs, True)
-    sheet[N:, :W, :3] = lip_strip(False)
-    sheet[N:, W:, :3] = lip_strip(True)
+    sheet[N:N + LIP, :W, :3] = lip_strip(False)
+    sheet[N:N + LIP, W:, :3] = lip_strip(True)
+    y = N + LIP
+    sheet[y:y + N, :W, :3] = turf_top()
+    sheet[y:y + N, W:, :3] = plaster_top()
+    y += N
+    sheet[y:y + N, :W, :3] = void_top()
+    sheet[y:y + N, W:, :3] = rubble_top()
+    y += N
+    sheet[y:y + 12, :W] = fringe(False)
+    sheet[y:y + 12, W:] = fringe(True)
+    y += 12
+    sheet[y:y + 4, :, :3] = 255
     big = sheet.repeat(2, 0).repeat(2, 1)
     path = os.path.join(OUT, "wall_cap.png")
     Image.fromarray(big, "RGBA").save(path)

@@ -12,6 +12,7 @@ extends Node3D
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const SHADER := preload("res://scenes/battle/doll.gdshader")
 const LINE_SHADER := preload("res://scenes/battle/doll_line.gdshader")
+const INNER_LINE := false
 const FILL_SHADER := preload("res://scenes/battle/doll_fill.gdshader")
 ## 인형 카메라가 내려다보는 각(도). 맵 카메라(51.3°)보다 조금 눕혀 얼굴·몸이 읽히게.
 const PITCH := 40.0
@@ -150,19 +151,20 @@ func _build() -> void:
 	var back := Vector3(0, sin(p), cos(p))
 	cam.transform = Transform3D(Basis(Vector3.RIGHT, -p), up * (float(vp.y) * 0.5 - foot_px()) + back * 150.0)
 	add_child(cam)
-	# 안쪽 선 판(겹친 부위 가장자리 — doll_line.gdshader)
-	var mi := MeshInstance3D.new()
+	# 안쪽 선 판(겹친 부위 가장자리 — doll_line.gdshader). 2026-12-14 사용자 결정으로 외곽선 전부 걷음 — INNER_LINE이 거짓이면 두지 않는다
 	var q := QuadMesh.new()
 	q.size = Vector2(2, 2)
-	mi.mesh = q
-	var lm := ShaderMaterial.new()
-	lm.shader = LINE_SHADER
-	lm.set_shader_parameter("depth_range", cam.far - cam.near)
-	lm.render_priority = 100
-	mi.material_override = lm
-	mi.extra_cull_margin = 16384.0
-	mi.position = Vector3(0, 0, -2)
-	cam.add_child(mi)
+	if INNER_LINE:
+		var mi := MeshInstance3D.new()
+		mi.mesh = q
+		var lm := ShaderMaterial.new()
+		lm.shader = LINE_SHADER
+		lm.set_shader_parameter("depth_range", cam.far - cam.near)
+		lm.render_priority = 100
+		mi.material_override = lm
+		mi.extra_cull_margin = 16384.0
+		mi.position = Vector3(0, 0, -2)
+		cam.add_child(mi)
 	# 구멍 메우기 판(팔·몸 사이 1도트 틈 — doll_fill.gdshader, 안쪽 선 다음)
 	var fi := MeshInstance3D.new()
 	fi.mesh = q
