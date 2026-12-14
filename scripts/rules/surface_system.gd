@@ -263,6 +263,7 @@ func break_object(c: Vector2i, depth: int = 1, queue: Variant = null, cause: Str
 	if obj.is_empty():
 		return
 	grid.remove_object(c)
+	preload("res://scripts/rules/doors.gd").on_broken(grid, c, obj)  # 부서진 문은 시야를 막지 않는다
 	# 부서진 상자의 전리품은 바닥에 남는다(5단계 자물쇠의 다른 해법: 부수기)
 	if not obj.get("loot", {}).is_empty():
 		grid.place_object(c, {"id": "loot_pile", "material": "cloth", "hp": 1, "art": "sack.pile", "loot": obj["loot"]})

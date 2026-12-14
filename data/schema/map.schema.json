@@ -290,6 +290,17 @@
           "owner_dialogue": {
             "type": "string"
           },
+          "door": {
+            "type": "object",
+            "additionalProperties": false,
+            "$comment": "문(scripts/rules/doors.gd — BG3식): 닫히면 시야 막힘, 잠긴 문만 이동 막힘, 잠기지 않은 닫힌 문은 들어서면 열림. 잠금은 lock",
+            "properties": {
+              "open": {"type": "boolean"},
+              "art_closed": {"type": "string"},
+              "art_open": {"type": "string"},
+              "art_locked": {"type": "string"}
+            }
+          },
           "art_open": {
             "type": "string"
           }

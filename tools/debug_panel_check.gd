@@ -114,6 +114,12 @@ func _process(_delta: float) -> bool:
 			var oc := Vector2i(20, 3)  # 빈 바닥
 			var ob: Dictionary = tr.place_object("chest", oc)
 			_ok(not ob.is_empty() and not _scene.world["grid"].object_at(oc).is_empty(), "물체 놓기")
+			var dc := Vector2i(21, 3)
+			tr.place_object("door_locked", dc)
+			var gg: Node = _scene.world["grid"]
+			_ok(gg.blocks_movement(dc) and gg.has_flag(dc, "blocks_sight"), "잠긴 문 놓기(이동·시야 막힘)")
+			gg.remove_object(dc)
+			gg.set_flag(dc, "blocks_sight", false)
 			# 칸 찍기: 클릭 이벤트를 가로채 칸을 넘긴다
 			var got := [Vector2i(-9, -9)]
 			tr.start_pick(func(c: Vector2i) -> void: got[0] = c)

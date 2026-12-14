@@ -50,3 +50,10 @@
 - 확정하면 `Rest.respec(world, c, spec)`: 검증 → 100gp → 장비(옛 명세 equipment 또는 c.equipment) 유지한 1레벨 명세로 Builder.reapply, HP·자원 가득. 경험치는 파티 공용이라 레벨 업 창으로 다시 올린다. 전투 중·죽은 사람은 실패(이유를 알림으로).
 - 대화 선택지 `cost_gold`는 보이기(options)와 고르기(choose) 둘 다에서 말하는 사람 금화로 검사한다. 테스트 test_rest_dialogue·test_travel_shop.
 
+
+## 문(2026-12-14 — scripts/rules/doors.gd)
+
+- 데이터: 맵 objects에 `"door": {"open", "art_closed", "art_open", "art_locked"}`, 잠그려면 `"lock"`. MapLoader가 물체를 놓은 뒤 Doors.sync_all, 상태를 바꾸면 Doors.sync가 그림(art)·blocks_movement(잠김일 때만)·칸 플래그 blocks_sight(닫힘)를 맞춘다.
+- 자동 열기: GridWorld.move_creature가 들어선 칸마다 Doors.on_enter. 길찾기는 잠기지 않은 닫힌 문을 바닥으로 본다.
+- 여닫기: Doors.toggle(grid, cell, by) — 옆 칸, 문간 비어야 닫힘. 화면은 scene_explore.toggle_door(탐험·턴제 공용).
+- 그림: 키트 doorway(wood·open·iron…)·locked_door(wood_chained·wood_unlocked·iron_barred·iron_unbarred·open). 앞면 그림뿐이라 동서로 뻗은 벽에만 둔다.

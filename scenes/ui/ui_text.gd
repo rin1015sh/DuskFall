@@ -98,6 +98,8 @@ const TEXT := {
 	"talk": {"ko": "대화: %s", "en": "Talk: %s"},
 	"pick_lock": {"ko": "자물쇠 따기 DC %d · 성공 %d%% (도둑 도구 %d)", "en": "Pick lock DC %d · %d%% (tools %d)"},
 	"loot": {"ko": "열기", "en": "Open"},
+	"door_open": {"ko": "문 열기", "en": "Open door"},
+	"door_close": {"ko": "문 닫기", "en": "Close door"},
 	"loot_corpse": {"ko": "시체 뒤지기", "en": "Search corpse"},
 	"examine_btn": {"ko": "조사", "en": "Examine"},
 	"ic_weapon_ench": {"ko": "무기 마법 부여 +%d", "en": "Weapon Enchantment +%d"}, "ic_armor_ench": {"ko": "방어구 마법 부여 +%d", "en": "Armour Enchantment +%d"},

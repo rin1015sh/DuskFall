@@ -57,6 +57,7 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 		var obj := o.duplicate(true)
 		obj.erase("cell")
 		grid.place_object(_cell(o["cell"]), obj)
+	preload("res://scripts/rules/doors.gd").sync_all(grid)  # 문: 그림·이동·시야 막힘을 상태에 맞춤
 	var spawns := {}
 	var info := {}
 	for s: Dictionary in map.get("spawns", []):

@@ -2,6 +2,7 @@ extends RefCounted
 ## 탐험 중 칸 행동(살펴보기·열기·함정·도약·다가가기)과 WASD 걷기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const Doors := preload("res://scripts/rules/doors.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
@@ -100,6 +101,8 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	if corpse != null and target == null and not corpse in s.party and (not Interact.corpse_contents(corpse).is_empty() or Interact.corpse_item(corpse) != ""):
 		return {"kind": "corpse", "creature": corpse}
 	var obj: Dictionary = g.object_at(cell)
+	if Doors.is_door(obj) and not Doors.is_locked(obj):
+		return {"kind": "door", "obj": obj}  # 문 여닫기(옆 칸까지 걸어가서 — 행동 없음, BG3)
 	if obj.get("lock", {}).get("locked", false):
 		return {"kind": "lock", "obj": obj}
 	if not obj.get("loot", {}).is_empty():
@@ -168,6 +171,8 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			lines.append(UiText.t("pick_lock") % [int(lk["dc"]), roundi(pv["chance"] * 100), Interact.count(s.world, "thieves_tools", s.selected)])
 		"corpse":
 			lines.append(UiText.t("loot_corpse"))
+		"door":
+			lines.append(UiText.t("door_close") if Doors.is_open(a["obj"]) else UiText.t("door_open"))
 		"loot":
 			lines.append(UiText.t("loot"))
 			if a["obj"].get("owner", "") != "":
@@ -287,7 +292,7 @@ func _explore_execute(cell: Vector2i) -> void:
 					var r := Interact.open_lock(s.world, c0, cell, {} if res.is_empty() else {"result": res})
 					if r.get("success", false):
 						Sfx.play("unlock")
-					if r.get("success", false) and a["obj"].has("art_open"):
+					if r.get("success", false) and a["obj"].has("art_open") and not Doors.is_door(a["obj"]):
 						a["obj"]["art"] = a["obj"]["art_open"]
 					s._notify(r)
 					if r.get("success", false) and not a["obj"].get("loot", {}).is_empty():
@@ -300,6 +305,9 @@ func _explore_execute(cell: Vector2i) -> void:
 					s._notify({"ok": false, "reason": "도둑 도구가 없다"})
 				else:
 					s.dialog_ui._visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
+		"door":
+			if _approach(cell):
+				toggle_door(cell)
 		"loot":
 			if _approach(cell):
 				s.dialog_ui._open_loot(cell, null)  # BG3식 전리품 창(칸을 누르면 가져감)
@@ -335,3 +343,14 @@ func _explore_execute(cell: Vector2i) -> void:
 	s.map_view.refresh()
 	s._refresh()
 	s._check_combat()
+
+
+## 문 여닫기(탐험·턴제 공용 — 옆 칸에서, 행동 없음). 실패하면 이유 알림.
+func toggle_door(cell: Vector2i) -> void:
+	var r := Doors.toggle(s.world["grid"], cell, s.selected)
+	if r.get("ok", false):
+		Sfx.play("door_open")
+	else:
+		s._notify(r)
+	s.map_view.refresh()
+	s._refresh()

@@ -4,6 +4,7 @@ extends RefCounted
 ##   함정은 world["traps"](Interact가 그대로 다룸 — 지각·발동·해제·던져서 터뜨리기), 물체는 GridWorld.place_object(부수기·자물쇠·전리품).
 ##   아래 수치는 시험용 견본이다(맵 데이터의 함정과 같은 형식 — 실제 맵 함정은 맵 JSON traps에 따로 적는다).
 
+const Doors := preload("res://scripts/rules/doors.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 
@@ -45,6 +46,14 @@ const OBJECTS := [
 	{"id": "chest_hard", "name": {"ko": "단단한 잠긴 상자 (DC 25)", "en": "Locked Chest (DC 25)"}, "material": "metal", "hp": 30, "ac": 19,
 		"blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 25, "key": "", "locked": true},
 		"loot": {"gold": 100}},
+	{"id": "door_wood", "name": {"ko": "나무 문 (닫힘)", "en": "Wooden Door"}, "material": "wood", "hp": 18, "ac": 15,
+		"door": {"open": false, "art_closed": "doorway.wood", "art_open": "doorway.open"}},
+	{"id": "door_locked", "name": {"ko": "잠긴 문 (DC 15)", "en": "Locked Door (DC 15)"}, "material": "wood", "hp": 18, "ac": 15,
+		"lock": {"dc": 15, "key": "", "locked": true},
+		"door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_chained"}},
+	{"id": "door_iron", "name": {"ko": "쇠 문 (잠김 DC 20)", "en": "Iron Door (DC 20)"}, "material": "metal", "hp": 40, "ac": 19,
+		"lock": {"dc": 20, "key": "", "locked": true},
+		"door": {"open": false, "art_closed": "locked_door.iron_unbarred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"}},
 	{"id": "crate", "name": {"ko": "나무 상자 (전리품)", "en": "Crate"}, "material": "wood", "hp": 6, "ac": 15, "blocks_movement": true,
 		"art": "crate.intact", "loot": {"potion_of_healing": 1}},
 ]
@@ -245,6 +254,7 @@ func place_object(id: String, c: Vector2i) -> Dictionary:
 			var o: Dictionary = o0.duplicate(true)
 			o.erase("name")
 			g.place_object(c, o)
+			Doors.sync(g, c)  # 문이면 그림·시야·이동 막힘을 맞춘다
 			p._say(tx("placed") % [c.x, c.y, UiText.name_of(o0["name"])])
 			p.s.map_view.refresh()
 			_changed()

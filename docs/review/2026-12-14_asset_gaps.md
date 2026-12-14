@@ -20,7 +20,7 @@ DAS 키트 special·trap 61종 중 지금 규칙이 다루는 것: 압력판형 
 
 | 장치 | 키트 그림 | 필요한 규칙 |
 | --- | --- | --- |
-| 문(잠긴 문·쇠살문·사슬 문) | locked_door(wood_chained·iron_barred·open), doorway, gateway, bars | 열고 닫기·잠금·부수기·시야/이동 막기 |
+| 문(잠긴 문·쇠살문·사슬 문) | locked_door(wood_chained·iron_barred·open), doorway, gateway, bars | **2026-12-14 끝(scripts/rules/doors.gd)** — 남은 것: 앞면 그림뿐이라 남북 벽(옆벽) 문 그림이 없음, 쇠살문·2칸 gateway 미연결 |
 | 레버·단추·사슬·밸브·권양기 | lever, wall_lever, wall_button, floor_button, pull_chain, valve_wheel, winch, wall_switch, sconce_switch | 조작 → 연결된 대상(문·함정·다리·물) 상태 바꾸기 |
 | 숨은 통로 | secret_panel(closed·ajar·open), examine_spot | 살펴보기로 찾기 → 열림 |
 | 봉인·열쇠 받침 | seal_barrier, seal_wall, door_seal, keyhole_plate, lock_pedestal, chained_lock | 열쇠 아이템·주문으로 풀기 |

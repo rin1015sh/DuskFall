@@ -9,6 +9,7 @@ extends Node
 
 enum Light { DARK, DIM, BRIGHT }
 
+const Doors := preload("res://scripts/rules/doors.gd")
 const DIRS_8: Array[Vector2i] = [
 	Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1),
 	Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1)]
@@ -448,6 +449,9 @@ func move_creature(creature: Node, to: Vector2i) -> void:
 	EventBus.on_leave_tile.emit(creature, from)
 	_placement[creature]["cell"] = to
 	_place_rev += 1
+	for oc: Vector2i in occupied_cells(creature):
+		if objects.has(oc) and objects[oc].has("door"):
+			Doors.on_enter(self, oc)  # 잠기지 않은 닫힌 문은 들어서면 열린다(BG3 — doors.gd)
 	EventBus.on_enter_tile.emit(creature, to)
 
 

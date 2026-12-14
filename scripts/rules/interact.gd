@@ -11,6 +11,7 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
 const Goals := preload("res://scripts/rules/goals.gd")
+const Doors := preload("res://scripts/rules/doors.gd")
 
 ## 함정 자동 지각 반경(5단계: 3칸, 함정마다 캐릭터별 1회)
 const PERCEIVE_TILES := 3
@@ -285,12 +286,14 @@ static func open_lock(world: Dictionary, c: Node, cell: Vector2i, opts: Dictiona
 		return {"ok": false, "reason": "잠겨 있지 않다"}
 	if lock.get("key", "") != "" and (count(world, lock["key"], c) > 0 or count(world, lock["key"]) > 0):  # 열쇠는 파티 누구에게 있어도
 		lock["locked"] = false
+		Doors.sync(world["grid"], cell)
 		return {"ok": true, "success": true, "key": true}
 	if count(world, THIEVES_TOOLS, c) <= 0:
 		return {"ok": false, "reason": "도둑 도구가 없다"}
 	var r := visible_check(world, c, "dex", "sleight_of_hand", int(lock["dc"]), opts)
 	if r["success"]:
 		lock["locked"] = false
+		Doors.sync(world["grid"], cell)  # 문이면 이동 막힘·그림을 맞춘다(잠금이 풀려도 닫힌 채)
 		Goals.complete(world, "pick_lock")
 	else:
 		take(world, THIEVES_TOOLS, 1, c)
