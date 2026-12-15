@@ -227,7 +227,26 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 				inv.erase(item)
 	EventBus.on_long_rest.emit()
 	Dice.log_text("긴 휴식%s" % ("" if full else "(부분)"))
+	var rd := rest_dialogue(world)
+	if rd != "" and not world.has("pending_dialogue"):
+		world["pending_dialogue"] = {"id": rd, "npc": null, "reason": "long_rest"}  # 꿈·야영 장면(2026-12-15)
 	return {"ok": true, "partial": not full}
+
+
+## 긴 휴식 뒤 시작할 대화 id(없으면 ""). 대화 데이터의 on_long_rest.requires를 모두 만족하는 것 중 priority가 가장 큰 것.
+static func rest_dialogue(world: Dictionary) -> String:
+	var Dialogue: Variant = load("res://scripts/rules/dialogue.gd")
+	var best := ""
+	var best_p := -2147483648
+	for d: Dictionary in RulesDB.entries("dialogue"):
+		if not d.has("on_long_rest"):
+			continue
+		var r: Dictionary = d["on_long_rest"]
+		var p := int(r.get("priority", 0))
+		if p > best_p and Dialogue.requires_met(world, r.get("requires", [])):
+			best = str(d["id"])
+			best_p = p
+	return best
 
 
 static func _heal_to(c: Node, value: int) -> void:

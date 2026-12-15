@@ -120,7 +120,7 @@ func test_fallen_watch_map_is_sound() -> void:
 	var g: Node = w["grid"]
 	assert_eq(b["party"].size(), 2, "시작 파티 2명 + 영입 동료 2명")
 	var comps: Array = b["foes"].filter(func(c: Node) -> bool: return c.team == "neutral")
-	assert_eq(comps.size(), 2)
+	assert_eq(comps.size(), 3, "영입 동료 2(토르방·이세른) + 쓰러진 상인 하몬")
 	# 적대 생물은 모두 전투 구역 안
 	for c: Node in b["foes"]:
 		if c.team == "enemy":

@@ -1,0 +1,203 @@
+{
+  "schema": "dialogue_v1",
+  "id": "tis_rowena",
+  "note_ko": "[C-티스-2] 고요골의 로웨나. 스스로 떠난 엄마. 속여 데려가기(tis_mother_tricked)·놓아주기(tis_mother_let_go)·폭로(tis_mother_exposed).",
+  "speaker": {
+    "ko": "로웨나 마르로우",
+    "en": "Rowena Marrow"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(우물가. 하플링 여인이 아주 천천히 물을 긷는다. 웃는 얼굴로.) 어머, 손님이네. 고요골은 서두를 게 없어요. 물 한 잔 드릴까요?",
+        "en": "(By the well. A halfling woman draws water very slowly. Smiling.) Oh, visitors. There's no hurry in Stillvale. A cup of water?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[티스] (티스가 앞으로 나선다)",
+            "en": "[Tis] (Tis steps forward)"
+          },
+          "requires": [
+            "tis_in_party"
+          ],
+          "goto": "tis"
+        },
+        {
+          "text": {
+            "ko": "여기는 어떤 곳이오?",
+            "en": "What is this place?"
+          },
+          "goto": "place"
+        },
+        {
+          "text": {
+            "ko": "실례했소.",
+            "en": "Excuse us."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "text": {
+        "ko": "아무도 부르지 않는 곳이요. 일하라고, 밥하라고, 울지 말라고. 저녁의 집 원장님이 축복해 주셔서 시간이 아주 천천히 가요. 좋죠.",
+        "en": "A place where no one calls your name. Work, cook, stop crying. The Abbess blessed it, so time goes very slowly here. It's nice."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "tis",
+      "text": {
+        "ko": "(로웨나가 티스를 알아보는 데 한참 걸린다.) …티스? 우리 티스? 다 컸네. (손을 뻗었다가 멈춘다) 아빠는? 아직— 아니, 묻지 않을게. 물으면 내가 나쁜 사람이 되니까.",
+        "en": "(It takes Rowena a long while to recognise Tis.) ...Tis? My Tis? You've grown. (She reaches out, then stops.) And your father? Is he still — no. I won't ask. If I ask, I become the bad one."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "met_rowena"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "왜 떠나셨소?",
+            "en": "Why did you leave?"
+          },
+          "goto": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "text": {
+        "ko": "지쳤어. 아픈 남편, 우는 아이, 끝나지 않는 일. 그날 밤 경계가 마을을 스쳤을 때, 나는 무서워서 도망친 게 아니야. 걸어 들어간 거야. 아무것도 안 해도 되는 곳으로. 여기선 아무도 나를 부르지 않아. 그게 얼마나 좋은지 넌 모를 거야.",
+        "en": "I was tired. A sick husband, a crying child, work that never ended. The night the border brushed the village, I didn't flee in terror. I walked in. To a place where I didn't have to do anything. No one calls my name here. You can't know how good that is."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(티스를 본다)",
+            "en": "(Look at Tis)"
+          },
+          "goto": "slip"
+        }
+      ]
+    },
+    {
+      "id": "slip",
+      "text": {
+        "ko": "(티스의 장갑 밑에서 반원이 호박빛으로 달아오른다. 그녀의 입에서, 본인도 모르게, 엄마 목소리가 나온다.) '나 여기 있어, 페르. 자.' (로웨나가 얼어붙는다.) …그거 내 목소리잖아. 네가 그걸 어떻게— (티스) 8년 했어. 매일 밤.",
+        "en": "(Under Tis's glove, the half-circle flares amber. From her mouth, without her meaning it, comes her mother's voice.) 'I'm here, Per. Sleep.' (Rowena freezes.) ...That's my voice. How do you — (Tis) Eight years. Every night."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[기만] 티스, 엄마를 속여 데려 나가자. '아빠가 죽어 가요.'",
+            "en": "[Deception] Tis, let's trick her out. 'Dad is dying.'"
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "deception",
+            "dc": 17
+          },
+          "success": "tricked",
+          "fail": "caught"
+        },
+        {
+          "text": {
+            "ko": "티스, 네가 정해.",
+            "en": "Tis, you decide."
+          },
+          "goto": "let_go"
+        },
+        {
+          "text": {
+            "ko": "[위협] 이 마을이 어딘지 재망토에 알리겠소.",
+            "en": "[Intimidation] I'll tell the Ashcloaks where this village is."
+          },
+          "goto": "exposed"
+        }
+      ]
+    },
+    {
+      "id": "tricked",
+      "text": {
+        "ko": "(티스가 숨을 고른다. 그리고 가장 잘하는 일을 한다.) 엄마. 아빠가 죽어 가. 엄마 이름만 불러. (로웨나의 얼굴이 무너진다.) …가자. 가야지. (그날 밤 티스는 그 거짓말이 곧 사실이 되리라는 걸 아직 모른다.)",
+        "en": "(Tis steadies her breath. Then does what she does best.) Mum. Dad's dying. He only says your name. (Rowena's face crumbles.) ...Let's go. I have to go. (That night, Tis doesn't yet know the lie will soon be true.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_mother_tricked"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "caught",
+      "text": {
+        "ko": "(로웨나가 티스의 귀를 본다.) 넌 아빠 닮았구나. 거짓말할 때 귀가 빨개져. (웃는다. 슬프게.) 안 갈 거야, 티스. 미안해.",
+        "en": "(Rowena looks at Tis's ears.) You're like your father. Your ears go red when you lie. (She laughs, sadly.) I'm not going, Tis. I'm sorry."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "let_go"
+        }
+      ]
+    },
+    {
+      "id": "let_go",
+      "text": {
+        "ko": "(티스가 엄마를 오래 본다.) …엄마는 여기가 좋대. 그럼 됐어. (장갑을 벗어 우물가에 둔다. 처음으로 맨손으로 걸어 나간다. 로웨나가 그 등에 대고 뭐라 하려다, 하지 않는다.)",
+        "en": "(Tis looks at her mother a long time.) ...She likes it here. Then that's that. (She takes off her glove and leaves it by the well. For the first time, she walks away barehanded. Rowena starts to call after her, then doesn't.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_mother_let_go"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "exposed",
+      "text": {
+        "ko": "(티스가 그 말을 받아 먼저 터진다.) 엄마가 걸어 들어간 데가 어딘지 알아? 사람을 연료로 쓰는 데야! 다들 닳고 있다고! (로웨나가 물동이를 떨어뜨린다. 물이 아주 천천히 쏟아진다.)",
+        "en": "(Tis takes the words and explodes first.) Do you know what you walked into? They use people for fuel! Everyone here is wearing away! (Rowena drops her bucket. The water spills very, very slowly.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_mother_exposed"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "천천히 가세요.",
+        "en": "Go slowly."
+      },
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_leonic_act3",
+  "note_ko": "3막 캠프(레오닉).",
+  "speaker": {
+    "ko": "레오닉 바르탄",
+    "en": "Leonic Vartan"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(레오닉이 모자를 손에 들고 있다. 쓰지도, 내려놓지도 않는다.)",
+        "en": "(Leonic holds her hat. She neither puts it on nor sets it down.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "아버지가 저 안에 있다던데.",
+            "en": "They say your father's in there."
+          },
+          "goto": "father"
+        },
+        {
+          "text": {
+            "ko": "모자, 어떻게 할 거요?",
+            "en": "What'll you do with the hat?"
+          },
+          "goto": "hat"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "father",
+      "text": {
+        "ko": "예. 마지막 헌납을 하러 오셨답니다. 열 명. (모자를 쥔다) 열둘에 계약을 했을 때 저는 아버지가 저를 자랑스러워하길 바랐습니다. 지금은… 아버지가 부끄러워하셔도 괜찮을 것 같습니다. 제가 옳다면요.",
+        "en": "Yes. He's come to make one last tithe. Ten people. (She grips the hat.) When I made the pact at twelve, I wanted Father to be proud of me. Now... I think it'd be fine if he's ashamed of me. If I'm right."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "hat",
+      "text": {
+        "ko": "내일 정하겠습니다. 예의상 미뤄 두는 게 아니라, 정말 내일 정해야 해서요.",
+        "en": "I'll decide tomorrow. Not putting it off out of courtesy — I really do have to decide tomorrow."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "편히 쉬십시오.",
+        "en": "Rest well."
+      },
+      "end": true
+    }
+  ]
+}

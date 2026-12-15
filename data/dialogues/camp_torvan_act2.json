@@ -1,0 +1,237 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_torvan_act2",
+  "note_ko": "2막 캠프 대화(토르방). '그 밤' = [C-토르방-2] 직후. 저녁의 집을 차지하면 리네 때문에 떠남.",
+  "speaker": {
+    "ko": "토르방 하르크",
+    "en": "Torvan Hark"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(토르방이 나무 말을 깎는다. 다리 하나가 조금씩 모양을 갖춘다.) 뭐.",
+        "en": "(Torvan is carving the wooden horse. One leg is slowly taking shape.) What."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "애가 당신을 뭐라고 부르오?",
+            "en": "What does she call you?"
+          },
+          "requires": [
+            "torvan_daughter_woken"
+          ],
+          "goto": "woken"
+        },
+        {
+          "text": {
+            "ko": "그 손, 아직도 뻗고 있겠지.",
+            "en": "Her hand must still be reaching."
+          },
+          "requires": [
+            "torvan_daughter_left"
+          ],
+          "goto": "left"
+        },
+        {
+          "text": {
+            "ko": "마로크를 만나니 어땠소?",
+            "en": "How was it, meeting Marok?"
+          },
+          "requires": [
+            "torvan_met_marok"
+          ],
+          "goto": "marok"
+        },
+        {
+          "text": {
+            "ko": "(저녁의 집을 차지한 뒤) …토르방?",
+            "en": "(After seizing the House) ...Torvan?"
+          },
+          "requires": [
+            "house_seized",
+            "torvan_daughter_woken"
+          ],
+          "goto": "leave_seized"
+        },
+        {
+          "text": {
+            "ko": "(헌납 뒤 남은 토르방에게) 아직도 화났소?",
+            "en": "(He stayed after the tithe) Still angry?"
+          },
+          "requires": [
+            "torvan_stays_bitter"
+          ],
+          "goto": "bitter"
+        },
+        {
+          "text": {
+            "ko": "리네가 스튜를 잘 먹던데.",
+            "en": "Rine seems to like the stew."
+          },
+          "requires": [
+            "torvan_daughter_woken"
+          ],
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Get some rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "woken",
+      "text": {
+        "ko": "'아저씨.' (칼이 멈춘다) …괜찮다. 아저씨면 됐다. 살아만 있으면.",
+        "en": "'Mister.' (The knife stops.) ...It's fine. Mister is fine. As long as she's alive."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[통찰] 괜찮지 않잖소.",
+            "en": "[Insight] It's not fine."
+          },
+          "check": {
+            "ability": "wis",
+            "skill": "insight",
+            "dc": 12
+          },
+          "success": "woken2",
+          "fail": "woken3"
+        }
+      ]
+    },
+    {
+      "id": "woken2",
+      "text": {
+        "ko": "…안 괜찮다. 안 괜찮은데, 그래도 된다. 그게 아버지라는 거다.",
+        "en": "...It's not fine. It's not, and that's all right. That's what being a father is."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_accepts_rine"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "woken3",
+      "text": {
+        "ko": "괜찮다고 했다.",
+        "en": "I said it's fine."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "text": {
+        "ko": "15년째. 누가 잡아 주길. 내가 잡으면 그 애는 서른일곱 살 남자랑 사는 거다. 기다리면… 언젠가 해가 지면 그 애는 아빠를 만나겠지. 늙은 아빠를. (나무를 깎는다) 그때 이걸 다 깎아 놓을 거다.",
+        "en": "Fifteen years. Waiting for someone to take it. If I take it, she lives with a thirty-seven-year-old. If I wait... one day the sun sets, and she meets her father. Her old father. (He carves.) I'll have this finished by then."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "marok",
+      "text": {
+        "ko": "그 늙은이가 명령서에 서명했다. 15년 동안 그 서명을 미워했지. 막상 보니 나처럼 생겼더군. 문 닫고 산 얼굴.",
+        "en": "That old man signed the order. I hated that signature for fifteen years. Then I saw him. He looks like me. A face that's lived behind a shut gate."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave_seized",
+      "text": {
+        "ko": "애를 그런 사람들 곁에 둘 수 없다. 사람을 닳게 하는 집을 차지한 사람들 곁에. (리네의 손을 잡는다) 피난처로 간다. 잘 있어라.",
+        "en": "I can't keep her near people like that. People who took over a house that wears people away. (He takes Rine's hand.) We're going to the refuge. Take care."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_left"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "bitter",
+      "text": {
+        "ko": "…",
+        "en": "..."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "애들 입맛은 모르겠다. 그 짠 걸. (작게) 맛있다더라.",
+        "en": "I don't understand children. That salty stuff. (Quietly) She says it's good."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "그래.",
+        "en": "Right."
+      },
+      "end": true
+    }
+  ]
+}

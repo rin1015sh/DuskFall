@@ -1,0 +1,198 @@
+{
+  "schema": "dialogue_v1",
+  "id": "calledan_factions",
+  "note_ko": "[3-03] 칼레단 축제 광장 — 재망토·저녁의 집·황혼 물든 천문원이 해시계탑을 두고 맞섬. B3-1: 누구와 손잡나.",
+  "speaker": {
+    "ko": "축제 광장",
+    "en": "The Festival Square"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(굳은 축제 인파 한가운데, 세 무리가 서로를 겨누고 있다. 재 망토의 기사들, 흰 천의 수사들, 같은 주문을 되풀이하며 떠도는 마법사들. 해시계탑 정문은 광장 끝에 닫혀 있다. 종이 운다. 세 무리가 동시에 당신을 본다.)",
+        "en": "(In the middle of the frozen festival crowd, three groups face each other. Ash-cloaked knights, white-robed friars, and mages drifting as they repeat the same spells. The Gnomon's gate is shut at the far end. The bell tolls. All three turn to look at you at once.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(마로크에게) 약속대로 왔소.",
+            "en": "(To Marok) We came, as promised."
+          },
+          "requires": [
+            "ashcloak_allied",
+            "!dead_marok"
+          ],
+          "goto": "ashcloak"
+        },
+        {
+          "text": {
+            "ko": "(재망토 부관들에게) 단장은 없지만, 약속은 남았소.",
+            "en": "(To the Ashcloak lieutenants) Your commander is gone, but the promise stands."
+          },
+          "requires": [
+            "ashcloak_allied",
+            "dead_marok"
+          ],
+          "goto": "ashcloak_heir"
+        },
+        {
+          "text": {
+            "ko": "(세레이에게) 문을 열어 주시오.",
+            "en": "(To Serei) Open the door."
+          },
+          "requires": [
+            "house_protected",
+            "!dead_serei"
+          ],
+          "goto": "house"
+        },
+        {
+          "text": {
+            "ko": "(오렐 수사에게) 원장은 없지만, 문은 열 수 있겠지.",
+            "en": "(To Brother Orel) The Abbess is gone, but you can still open the door."
+          },
+          "requires": [
+            "house_protected",
+            "dead_serei",
+            "!dead_orel"
+          ],
+          "goto": "house_heir"
+        },
+        {
+          "text": {
+            "ko": "(수사들에게) 이 집은 우리 말을 듣는다.",
+            "en": "(To the friars) This House answers to us."
+          },
+          "requires": [
+            "house_seized"
+          ],
+          "goto": "house_seized"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 마법사들은 같은 말만 반복하는군. 오스렐을 찾자.",
+            "en": "[Insight] The mages repeat the same words. Find Osrel."
+          },
+          "requires": [
+            "isern_memory_restored",
+            "!dead_osrel"
+          ],
+          "goto": "osrel"
+        },
+        {
+          "text": {
+            "ko": "아무와도 손잡지 않는다.",
+            "en": "We side with no one."
+          },
+          "goto": "alone"
+        }
+      ]
+    },
+    {
+      "id": "ashcloak",
+      "text": {
+        "ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라. (`seventh_anchor_cut`이면 낮게) …카스 일은 고맙다. 아직 말 못 했지.",
+        "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up. (If Kas was cut, quietly) ...Thank you, for Kas. I never said it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_with_ashcloak"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "house",
+      "text": {
+        "ko": "(세레이가 망설이다 고개를 숙인다.) 왕의 손님이시니까요. 수사들, 문으로. (그녀가 당신 곁에서 작게) 그분이 정말 돌려주실까요? …대답하지 마세요.",
+        "en": "(Serei hesitates, then bows.) You're the King's guests. Brothers, to the door. (Quietly, at your side) Will he truly give them back? ...Don't answer."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_with_house"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "house_seized",
+      "text": {
+        "ko": "(수사들이 머뭇거리다 당신 뒤로 늘어선다.) 저녁은 누구의 것도 아니에요. 하지만 오늘은 당신들 것이네요.",
+        "en": "(The friars hesitate, then line up behind you.) The evening belongs to no one. But today, it's yours."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_with_house"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "osrel",
+      "text": {
+        "ko": "(이세른이 마법사들 사이에서 오스렐을 찾아낸다. 오스렐이 이세른을 보고 주문을 멈춘다. 마법사들이 하나둘 멈춘다.) …계산이 틀렸어, 이세른. 답이 같아. (이세른) 알아. 이번엔 같이 고치자.",
+        "en": "(Isern finds Osrel among the mages. Osrel sees Isern and stops casting. One by one, the mages stop.) ...The calculation's wrong, Isern. The answer's the same. (Isern) I know. Let's fix it together this time."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_alone"
+        },
+        {
+          "type": "set_flag",
+          "flag": "observatory_calmed"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "ashcloak_heir",
+      "text": {
+        "ko": "(재 망토의 기사들이 서로를 본다. 가장 나이 든 기사가 앞으로 나온다.) 단장님은 당신들 손에 쓰러졌지. 그래도 단장님이 맺은 약속이다. 우린 그분 말을 지킨다 — 그게 우리가 남은 이유니까. 등불은 우리가 붙잡겠다. (그는 당신과 눈을 맞추지 않는다.)",
+        "en": "(The ash-cloaked knights look at one another. The oldest steps forward.) The Commander fell by your hand. Still, it was his promise. We keep his word — that's why we're still here. We'll hold the lamp. (He won't meet your eyes.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_with_ashcloak"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "house_heir",
+      "text": {
+        "ko": "(오렐이 떨리는 손으로 원장의 열쇠를 꺼낸다.) 원장님은… 돌려주실 거라고 믿으셨어요. 저는 이제 뭘 믿어야 할지 모르겠지만, 문은 열 수 있어요. 수사들, 문으로.",
+        "en": "(Orel draws out the Abbess's key with shaking hands.) The Abbess believed... that he'd give them back. I don't know what to believe anymore, but I can open a door. Brothers, to the gate."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_with_house"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "alone",
+      "text": {
+        "ko": "(세 무리가 다시 서로를 겨눈다. 당신들은 그 사이로 빠져나간다. 정문은 닫혀 있다 — 점등인이 지킨다. 아니면 하수로.)",
+        "en": "(The three groups turn back on each other. You slip between them. The gate is shut — the Lamplighter guards it. Or there are the sewers.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_alone"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

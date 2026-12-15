@@ -1,0 +1,211 @@
+{
+  "schema": "dialogue_v1",
+  "id": "lamplighter_bill",
+  "note_ko": "[C-레오닉-2] 꺼진 가로등 길 끝 — 점등인(환영)이 계약의 값을 청구. 깨기·재협상·값 치르기(악).",
+  "on_long_rest": {
+    "requires": [
+      "leonic_in_party",
+      "act2_started",
+      "!leonic_pact_broken",
+      "!leonic_pact_renegotiated",
+      "!leonic_paid_with_ally"
+    ],
+    "priority": 30
+  },
+  "speaker": {
+    "ko": "점등인",
+    "en": "The Lamplighter"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(꺼진 가로등 줄 끝, 등 하나 아래.) 열한 해 동안 너의 눈으로 저녁 밖을 보았다, 레오닉. 덕분에 고를 수 있었지. 어느 마을이 다음인지. (등불이 흔들린다) 이제 값을 치를 때다. 반쪽 해를 지닌 눈 하나. 영원히.",
+        "en": "(Beneath the one lamp at the end of a row of dead streetlamps.) For eleven years I've looked beyond the evening through your eyes, Leonic. That's how I chose which village would be next. (The lamp flickers.) Now the price. One eye that bears the half-sun. Forever."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[레오닉] (레오닉이 앞으로 나선다)",
+            "en": "[Leonic] (Leonic steps forward)"
+          },
+          "requires": [
+            "leonic_in_party"
+          ],
+          "goto": "leonic"
+        },
+        {
+          "text": {
+            "ko": "누구의 눈 말이오?",
+            "en": "Whose eye?"
+          },
+          "goto": "whose"
+        }
+      ]
+    },
+    {
+      "id": "whose",
+      "text": {
+        "ko": "반쪽 해를 지닌 자. 너희 중 누구든. 그 아이가 고르게 될 거다. (등불이 레오닉 쪽으로 기운다.)",
+        "en": "One who bears the half-sun. Any of you. The girl will choose. (The lamp leans toward Leonic.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[레오닉] (레오닉이 앞으로 나선다)",
+            "en": "[Leonic] (Leonic steps forward)"
+          },
+          "requires": [
+            "leonic_in_party"
+          ],
+          "goto": "leonic"
+        },
+        {
+          "text": {
+            "ko": "(등불이 꺼진다)",
+            "en": "(The lamp goes out)"
+          },
+          "goto": "gone"
+        }
+      ]
+    },
+    {
+      "id": "gone",
+      "text": {
+        "ko": "(등불이 꺼진다. 다음 긴 휴식에 그 등은 다시 켜져 있을 것이다.)",
+        "en": "(The lamp goes out. By the next long rest, it will be lit again.)"
+      },
+      "end": true
+    },
+    {
+      "id": "leonic",
+      "text": {
+        "ko": "(레오닉) …제 눈으로 고르셨다고요. 다음 마을을. 아버지 장부의 일흔 명은— 제가 본 사람들이었습니까. (그녀의 그림자가 처음으로 그녀보다 먼저 움직인다.)",
+        "en": "(Leonic) ...You chose with my eyes. The next village. The seventy in Father's ledger — were they people I had seen? (For the first time, her shadow moves before she does.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "계약을 깨, 레오닉.",
+            "en": "Break the pact, Leonic."
+          },
+          "goto": "broken"
+        },
+        {
+          "text": {
+            "ko": "[기만] 눈 대신 다른 값을 치르게 하자.",
+            "en": "[Deception] Make him take a different price."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "deception",
+            "dc": 17
+          },
+          "success": "reneg",
+          "fail": "insist"
+        },
+        {
+          "text": {
+            "ko": "[기만] (레오닉, 모자를 벗고 말해) 다른 값을.",
+            "en": "[Deception] (Leonic, bareheaded) A different price."
+          },
+          "requires": [
+            "leonic_hat_off"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "deception",
+            "dc": 15
+          },
+          "success": "reneg",
+          "fail": "insist"
+        },
+        {
+          "text": {
+            "ko": "값을 치러, 레오닉.",
+            "en": "Pay it, Leonic."
+          },
+          "requires": [
+            "leonic_dark"
+          ],
+          "goto": "paid"
+        }
+      ]
+    },
+    {
+      "id": "insist",
+      "text": {
+        "ko": "눈 하나. 영원히. 그 외엔 받지 않는다.",
+        "en": "One eye. Forever. Nothing else."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "계약을 깨, 레오닉.",
+            "en": "Break the pact, Leonic."
+          },
+          "goto": "broken"
+        },
+        {
+          "text": {
+            "ko": "값을 치러, 레오닉.",
+            "en": "Pay it, Leonic."
+          },
+          "requires": [
+            "leonic_dark"
+          ],
+          "goto": "paid"
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "text": {
+        "ko": "(레오닉이 모자를 벗는다. 자기 그림자를 밟는다. 무언가 찢어지는 소리.) 계약은 끝났습니다. 예의상이 아니라. (점등인의 등불이 흔들린다.) 그럼 네 아버지 땅도 끝났다, 아이야. (멀리, 경계 밖 어딘가에서 빛의 벽이 한 걸음 내딛는다.)",
+        "en": "(Leonic takes off her hat. Steps on her own shadow. Something tears.) The pact is over. Not out of courtesy. (The Lamplighter's lamp wavers.) Then so is your father's land, child. (Far away, somewhere beyond the border, the wall of light takes a step.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_pact_broken"
+        },
+        {
+          "type": "xp",
+          "add": 200
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "reneg",
+      "text": {
+        "ko": "(레오닉) 그림자 하나의 눈을 드리지요. 반쪽 해를 지닌 자의 그림자. 제 것. (점등인이 웃는다 — 처음으로.) 영리해졌구나. 받지. (레오닉의 그림자가 땅에 붙은 채 움직이지 않는다. 그 뒤로 영원히.)",
+        "en": "(Leonic) I'll give you the eye of a shadow. The shadow of one who bears the half-sun. Mine. (The Lamplighter laughs — for the first time.) You've grown clever. Accepted. (Leonic's shadow stays flat on the ground, motionless. Forever after.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_pact_renegotiated"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "paid",
+      "text": {
+        "ko": "(레오닉이 모자를 깊이 쓴다. 파티를 둘러본다. 셈을 한다.) …하나와 이천. (그녀가 한 사람을 가리킨다. 등불이 그쪽으로 기운다.)",
+        "en": "(Leonic pulls her hat low. Looks around the party. Counts.) ...One, and two thousand. (She points at someone. The lamp tilts toward them.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_paid_with_ally"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

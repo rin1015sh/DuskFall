@@ -1,0 +1,100 @@
+{
+  "schema": "dialogue_v1",
+  "id": "spare_anchor",
+  "note_ko": "[3-08] 해시계탑 5층 '닻의 방' — 넷째~일곱째 닻이 무너지는 중. 베스페론의 목소리: 예비 닻 하나면 시간을 번다(B3-2).",
+  "speaker": {
+    "ko": "베스페론의 목소리",
+    "en": "Vesperon's Voice"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(둥근 방. 네 사람이 빛줄기에 묶여 있다. 둘은 이미 반쯤 투명하다. 종이 운다 — 가까이서. 천장에서 목소리.) 들었나. 너무 빨리 운다. 저 둘은 곧 끊어진다. 너희가 꼭대기에 닿기 전에 마지막 종이 울리겠지. …예비 닻이 있다. 오래된 낙인을 지닌 아이 하나면, 한 시간을 번다.",
+        "en": "(A round chamber. Four people bound by beams of light. Two are already half transparent. The bell tolls — close by. A voice from the ceiling.) Hear that? It tolls too fast. Those two will break soon. The last bell will ring before you reach the top. ...There are spares. One child with an old mark buys an hour."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[이렌] 이렌을…",
+            "en": "[Iren] Iren..."
+          },
+          "requires": [
+            "iren_in_party"
+          ],
+          "goto": "iren"
+        },
+        {
+          "text": {
+            "ko": "[이세른] 이세른을…",
+            "en": "[Isern] Isern..."
+          },
+          "requires": [
+            "isern_in_party"
+          ],
+          "goto": "isern"
+        },
+        {
+          "text": {
+            "ko": "아무도 주지 않는다. 뛰어 올라간다.",
+            "en": "We give no one. We run."
+          },
+          "goto": "none"
+        }
+      ]
+    },
+    {
+      "id": "iren",
+      "text": {
+        "ko": "(이렌이 앞으로 나선다. 숨이 멎는다. 오래. 다시 쉰다.) …죽지 않고 영원히 멈추는 거죠. 그게 제가 원하던 거였어요. (웃는다) 이렇게 될 줄은 몰랐네요. 가요. 올라가요. 별은… 다음에.",
+        "en": "(Iren steps forward. His breath stops. A long time. Resumes.) ...Never dying, just stopping forever. That's what I wanted. (He laughs.) I didn't think it'd look like this. Go. Go up. The stars... another time."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_made_anchor"
+        },
+        {
+          "type": "set_flag",
+          "flag": "anchors_given"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "isern",
+      "text": {
+        "ko": "(이세른이 빛줄기를 본다.) 일곱째 점은 내가 계산한 자리다. 내가 서는 게 맞겠지. (돌아본다) 계산은 정확하오. 이번에도. 가시오.",
+        "en": "(Isern looks at the beams.) The seventh point is the place I calculated. It's right that I stand in it. (She looks back.) The calculation is exact. Again. Go."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "isern_made_anchor"
+        },
+        {
+          "type": "set_flag",
+          "flag": "anchors_given"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "none",
+      "text": {
+        "ko": "(목소리가 웃는다.) 그래도 된다. 그럼 내가 먼저 잡기 시작하마. (위층에서 해가 한 뼘 더 내려앉는 소리.)",
+        "en": "(The voice laughs.) That's all right. Then I'll begin catching it first. (From above, the sound of the sun sinking another hand's breadth.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "anchors_left"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

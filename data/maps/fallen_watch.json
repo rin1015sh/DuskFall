@@ -545,6 +545,111 @@
           "en": "The tracks are a mess."
         }
       }
+    },
+    {
+      "id": "hamon_note",
+      "cell": [
+        3,
+        26
+      ],
+      "dc": 0,
+      "name": {
+        "ko": "마차 위 쪽지",
+        "en": "Note on the Wagon"
+      },
+      "success": {
+        "text": {
+          "ko": "「잿개울 사당 사제에게 약값 외상 남음 — 하몬」",
+          "en": "\"Still owe the Ashbrook shrine priest for medicine — Hamon\""
+        },
+        "unlock": [
+          "heard_ashbrook_healer"
+        ]
+      }
+    },
+    {
+      "id": "caravan_wreck",
+      "cell": [
+        5,
+        26
+      ],
+      "ability": "wis",
+      "skill": "medicine",
+      "dc": 10,
+      "name": {
+        "ko": "쓰러진 행렬",
+        "en": "The Fallen Caravan"
+      },
+      "success": {
+        "text": {
+          "ko": "죽은 이들 손등에도 반원이 있다. 낙인이 있는 자만 쓰러진 채 숨이 붙어 있었다 — 고블린 칼에 죽기 전까지.",
+          "en": "The dead bear half-circles on their hands too. Only the marked had still been breathing where they fell — until the goblin blades."
+        }
+      },
+      "fail": {
+        "text": {
+          "ko": "시신들이 손등을 움켜쥐고 있다.",
+          "en": "The bodies are clutching the backs of their hands."
+        }
+      }
+    },
+    {
+      "id": "caravan_packs",
+      "cell": [
+        27,
+        10
+      ],
+      "ability": "int",
+      "skill": "investigation",
+      "dc": 5,
+      "name": {
+        "ko": "행렬 짐 더미",
+        "en": "Caravan Packs"
+      },
+      "success": {
+        "text": {
+          "ko": "찢어진 짐 자루들. 식량은 다 털렸는데, 작은 나무 말 하나가 남아 있다. 고블린도 안 가져간 것. 다리 하나가 아직 나무토막이다. 바닥에 서툰 글씨: 리네.",
+          "en": "Torn packs. The food is all gone, but a small wooden horse remains. Even the goblins left it. One leg is still a block of wood. Clumsy letters on the base: RINE."
+        },
+        "unlock": [
+          "found_wooden_horse"
+        ]
+      },
+      "fail": {
+        "text": {
+          "ko": "찢어진 짐 자루들뿐이다.",
+          "en": "Nothing but torn packs."
+        }
+      }
+    },
+    {
+      "id": "watch_inscription_stone",
+      "cell": [
+        9,
+        10
+      ],
+      "ability": "int",
+      "skill": "history",
+      "dc": 12,
+      "name": {
+        "ko": "감시탑 비문",
+        "en": "Watchtower Inscription"
+      },
+      "success": {
+        "text": {
+          "ko": "「일곱째 순찰. 해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라. 순찰 기록: 동쪽 길 이상 없음. 늑대 둘. 상인 행렬 하나, 통과. ─────(긁힘)─────」 비문 끝에 덧새긴 반원과 그 아래 줄 다섯.",
+          "en": "\"Seventh patrol. Watch the leaning sun. When evening comes, shut the gate; when the bell rings, open it. Patrol log: east road clear. Two wolves. One merchant caravan, passed. ─────(scratched out)─────\" Carved after: a half-circle with five lines below it."
+        },
+        "unlock": [
+          "watch_inscription_read"
+        ]
+      },
+      "fail": {
+        "text": {
+          "ko": "오래된 순찰 기록이다. 끝에 반원 하나가 덧새겨져 있다.",
+          "en": "An old patrol log. A half-circle has been carved at the end."
+        }
+      }
     }
   ],
   "spawns": [
@@ -567,27 +672,27 @@
       ]
     },
     {
-      "id": "comp_cleric",
+      "id": "torvan",
       "cell": [
-        3,
-        4
+        43,
+        7
       ],
       "team": "neutral",
       "facing": [
-        1,
+        -1,
         0
       ],
-      "dialogue": "recruit_cleric",
+      "dialogue": "recruit_torvan",
       "companion": {
-        "class": "cleric",
+        "class": "fighter",
         "name": {
-          "ko": "브리엔 하솔",
-          "en": "Brien Hasol"
+          "ko": "토르방 하르크",
+          "en": "Torvan Hark"
         }
       }
     },
     {
-      "id": "comp_wizard",
+      "id": "isern",
       "cell": [
         8,
         10
@@ -597,12 +702,12 @@
         -1,
         0
       ],
-      "dialogue": "recruit_wizard",
+      "dialogue": "recruit_isern",
       "companion": {
         "class": "wizard",
         "name": {
-          "ko": "오렌 멜로",
-          "en": "Oren Mello"
+          "ko": "이세른 몰라스",
+          "en": "Isern Mollas"
         }
       }
     },
@@ -788,6 +893,20 @@
         -1
       ],
       "faction": "cliff_raiders"
+    },
+    {
+      "id": "hamon",
+      "cell": [
+        4,
+        25
+      ],
+      "team": "neutral",
+      "facing": [
+        1,
+        0
+      ],
+      "monster": "bandit",
+      "dialogue": "dying_merchant"
     }
   ],
   "waypoints": [

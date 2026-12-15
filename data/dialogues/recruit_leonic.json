@@ -1,0 +1,152 @@
+{
+  "schema": "dialogue_v1",
+  "id": "recruit_leonic",
+  "note_ko": "[1-15] 바르탄 피난민 캠프의 레오닉. 낙인 공유로 먼저 다가옴. 그림자 떡밥(점등인 계약).",
+  "speaker": {
+    "ko": "레오닉 바르탄",
+    "en": "Leonic Vartan"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "같은 걸 지니셨군요. (모자를 살짝 들어 인사하려다, 뿔이 보일까 다시 눌러쓴다) 레오닉 바르탄입니다. 이 영지 영주의… 둘째 딸이고요. 예의상 말씀드리면, 후계자는 아닙니다.",
+        "en": "You bear the same thing I do. (She starts to lift her hat in greeting, then presses it down again over her horns.) Leonic Vartan. The lord's... second daughter. For courtesy's sake: not the heir."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "perception",
+          "dc": 13,
+          "tag": "leonic_shadow_lag",
+          "line": {
+            "ko": "(지각) 그녀가 고개를 숙일 때, 그녀의 그림자는 반 박자 늦게 숙인다.",
+            "en": "(Perception) When she bows her head, her shadow bows half a beat later."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "같은 거라니?",
+            "en": "The same thing?"
+          },
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "당신 그림자, 늦게 움직이는군.",
+            "en": "Your shadow moves late."
+          },
+          "requires": [
+            "leonic_shadow_lag"
+          ],
+          "goto": "shadow"
+        },
+        {
+          "text": {
+            "ko": "이 캠프는 뭐요?",
+            "en": "What is this camp?"
+          },
+          "goto": "camp"
+        },
+        {
+          "text": {
+            "ko": "같이 다니겠소?",
+            "en": "Will you travel with us?"
+          },
+          "goto": "join"
+        },
+        {
+          "text": {
+            "ko": "실례.",
+            "en": "Excuse me."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "text": {
+        "ko": "(장갑을 벗는다. 반원.) 어젯밤에요. 아버지께는 아직 말씀 안 드렸습니다. 말씀드리면… 아마 걱정하실 겁니다. 예. 걱정하시겠지요.",
+        "en": "(She removes a glove: the half-circle.) Last night. I haven't told Father. If I did... he'd worry, I expect. Yes. He'd worry."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "text": {
+        "ko": "(웃음이 굳는다) 빛 때문입니다. 여기 빛은 다 이상하니까요. (모자를 고쳐 쓴다) 예의상, 그렇다고 해 주시겠습니까.",
+        "en": "(Her smile freezes.) It's the light. All the light here is strange. (She adjusts her hat.) For courtesy's sake — would you let it be that?"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_pact_glimpsed"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "text": {
+        "ko": "잿개울 쪽에서 온 피난민들입니다. 아버지께서 먹이고 재워 주시지요. 아버지는 엄격하시지만 영지를 지키신 분입니다. 그건… 사실입니다.",
+        "en": "Refugees from Ashbrook way. Father feeds and shelters them. He's strict, but he kept this land safe. That much... is true."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "text": {
+        "ko": "저와요? (진심으로 놀란다) 아버지께서 캠프 관리를 맡기셨는데… 아니, 낙인 얘기를 나눌 분은 당신들뿐이군요. 따라가겠습니다. 영지 안에서는요. 일단은.",
+        "en": "Me? (Genuinely surprised.) Father put me in charge of the camp, but... no, you're the only ones I can talk to about this mark. I'll come. Within the estate. For now."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "예의상, 조심히 가십시오.",
+        "en": "For courtesy's sake: travel safely."
+      },
+      "end": true
+    }
+  ]
+}

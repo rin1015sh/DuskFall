@@ -1,0 +1,68 @@
+{
+  "schema": "dialogue_v1",
+  "id": "per_arrives",
+  "note_ko": "[2-S04] 티스의 고향이 경계에 삼켜짐 — 이웃 마타가 아버지 페르를 데려옴(3막 [C-티스-3] 준비).",
+  "speaker": {
+    "ko": "이웃 마타",
+    "en": "Neighbour Mata"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(지친 하플링 아주머니가 노인을 업고 있다.) 티스! 아이고, 티스! 마을이 먹혔어. 저녁이 그냥 걸어 들어왔어. 너희 아빠 데려왔어. 여기 사람들이 길을 알려 줘서.",
+        "en": "(A tired halfling woman carries an old man on her back.) Tis! Oh, Tis! The village is gone. The evening just walked in. I brought your father. The people here showed me the way."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[티스] (티스가 달려간다)",
+            "en": "[Tis] (Tis runs to them)"
+          },
+          "requires": [
+            "tis_in_party"
+          ],
+          "goto": "tis"
+        },
+        {
+          "text": {
+            "ko": "쉴 곳을 찾아 드리겠소.",
+            "en": "We'll find you somewhere to rest."
+          },
+          "goto": "rest"
+        }
+      ]
+    },
+    {
+      "id": "tis",
+      "text": {
+        "ko": "(티스) 아빠. (페르가 눈을 뜬다. 딸을 보지 않고 주위를 둘러본다.) 로웨나? 로웨나 어딨어? (티스가 숨을 들이쉰다. 커튼은 없다. 그녀는 아버지의 등 뒤로 돌아가 엄마 목소리로 말한다.) '나 여기 있어, 페르. 자.' (페르가 웃으며 다시 잠든다. 티스는 한참 그 등 뒤에 서 있다.)",
+        "en": "(Tis) Dad. (Per opens his eyes. He doesn't look at his daughter; he looks around.) Rowena? Where's Rowena? (Tis draws a breath. There's no curtain. She steps behind her father and speaks in her mother's voice.) 'I'm here, Per. Sleep.' (Per smiles and falls asleep again. Tis stands behind him a long while.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "per_in_camp"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "rest",
+      "text": {
+        "ko": "고마워요. 정말. (페르가 중얼거린다) 로웨나…",
+        "en": "Thank you. Truly. (Per mumbles) Rowena..."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "per_in_camp"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

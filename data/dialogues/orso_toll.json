@@ -1,0 +1,151 @@
+{
+  "schema": "dialogue_v1",
+  "id": "orso_toll",
+  "note_ko": "[C-오르소-2] 호박 평원 동쪽. 3년 전 오르소가 반지를 턴 굳은 여인과, 아내를 찾아 들어온 남편 페란(늘어짐). 고백(orso_confessed)·거짓말(orso_lied)·돈(orso_paid_off).",
+  "speaker": {
+    "ko": "페란",
+    "en": "Peran"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(굳은 여인 곁에 아주 느리게 움직이는 남자가 있다. 그녀의 맨손가락을 감싸 쥐고.) …그 노래. (남자가 오르소를 본다. 천천히.) 3년 전 이 노래를 들었소. 아내가 굳은 걸 알고 쫓아 들어왔을 때, 아내 손에 반지가 없었지. 누가 노래를 부르며 가져갔다고, 들판의 아이가 말해 줬소.",
+        "en": "(Beside a frozen woman, a man moves very slowly, holding her bare finger.) ...That song. (He turns to look at Orso. Slowly.) I heard that song three years ago. When I learned my wife had frozen and followed her in, there was no ring on her hand. A child in the fields said someone took it, singing."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[오르소] (오르소가 숨을 멈춘다)",
+            "en": "[Orso] (Orso holds his breath)"
+          },
+          "requires": [
+            "orso_in_party"
+          ],
+          "goto": "orso"
+        },
+        {
+          "text": {
+            "ko": "미안하오.",
+            "en": "I'm sorry."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "orso",
+      "text": {
+        "ko": "(오르소) …입장료였어. 내가 그렇게 불렀지. 노래 한 곡에 반지 하나.",
+        "en": "(Orso) ...An entrance fee. That's what I called it. One song, one ring."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "사실대로 말해, 오르소.",
+            "en": "Tell him the truth, Orso."
+          },
+          "goto": "confessed"
+        },
+        {
+          "text": {
+            "ko": "[기만] 다른 가수였겠지.",
+            "en": "[Deception] It must have been another singer."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "deception",
+            "dc": 15
+          },
+          "success": "lied",
+          "fail": "caught"
+        },
+        {
+          "text": {
+            "ko": "보상하겠소. (금화 100)",
+            "en": "We'll pay you back. (100 gold)"
+          },
+          "goto": "paid",
+          "cost_gold": 100
+        }
+      ]
+    },
+    {
+      "id": "confessed",
+      "text": {
+        "ko": "(오르소) 내가 가져갔어. 팔았어. 칼레단 가는 여비로. 반지는 없어. 근데— (목에서 은방울 목걸이를 푼다) 이건 우리 엄마가 준 거야. 반지 대신은 못 돼. 그래도. (페란이 목걸이를 오래 본다.) …돌려받아야 할 건 반지가 아니었소. 이 사람이 깨어날 때 누가 옆에 있느냐지. 가시오.",
+        "en": "(Orso) I took it. I sold it. Travel money for Calledan. The ring's gone. But — (he unties a little silver bell from his neck) my mother gave me this. It can't replace a ring. Still. (Peran looks at the bell a long time.) ...It was never the ring I needed back. It's who'll be beside her when she wakes. Go."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_confessed"
+        },
+        {
+          "type": "xp",
+          "add": 200
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "caught",
+      "text": {
+        "ko": "(남자가 오르소의 목소리를 듣는다. 고개를 젓는다.) 같은 목소리요. (오르소의 어깨가 내려앉는다.)",
+        "en": "(The man listens to Orso's voice. Shakes his head.) Same voice. (Orso's shoulders drop.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "사실대로 말해, 오르소.",
+            "en": "Tell him the truth, Orso."
+          },
+          "goto": "confessed"
+        }
+      ]
+    },
+    {
+      "id": "lied",
+      "text": {
+        "ko": "(페란이 오래 오르소를 본다.) …그런가. 그럼 그 가수를 만나면 전해 주시오. 노래는 좋았다고. (오르소는 대답하지 않는다.)",
+        "en": "(Peran looks at Orso a long time.) ...I see. Then if you meet that singer, tell him: the song was good. (Orso doesn't answer.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_lied"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "paid",
+      "text": {
+        "ko": "(페란이 금화를 받는다. 아내의 굳은 손에 쥐여 준다. 손가락이 그것을 쥔 채 멈춘다.) 이 사람이 깨어나면 반지를 사 주겠소. …그때까지 이 사람이 금화를 쥐고 있겠지.",
+        "en": "(Peran takes the gold and presses it into his wife's frozen hand. Her fingers stop around it.) When she wakes, I'll buy her a ring. ...Until then, she can hold the gold."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_paid_off"
+        },
+        {
+          "type": "gold",
+          "add": -100
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "(남자는 아내의 손가락을 계속 감싸 쥐고 있다.)",
+        "en": "(The man keeps holding his wife's finger.)"
+      },
+      "end": true
+    }
+  ]
+}

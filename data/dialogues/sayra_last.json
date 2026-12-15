@@ -1,0 +1,90 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sayra_last",
+  "note_ko": "[C-사이라-3] 해시계탑 꼭대기 — sayra_took_oath + act3_claimed_seat일 때 사이라가 활을 겨눔(엔진: 조건부 대화 시작). 내려놓기(sayra_lowered_bow) / 싸움(sayra_fought_last).",
+  "speaker": {
+    "ko": "사이라 벨",
+    "en": "Sayra Bell"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(사이라가 활시위를 당긴다. 화살촉이 해를 향한 당신의 손을 겨눈다. 그녀의 손이 떨린다.) 뻗지 말라고 했잖아. 말했잖아.",
+        "en": "(Sayra draws her bowstring. The arrowhead points at your hand, reaching for the sun. Her hands are shaking.) I told you not to reach. I told you."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 사이라. 나는 끝을 남길 거요. 믿어 줘.",
+            "en": "[Persuasion] Sayra. I'll keep endings. Trust me."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "lower",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] 이번엔 손을 놓지 마. 쏘는 대신 내 손을 잡아.",
+            "en": "[Persuasion] Don't let go this time. Take my hand instead of shooting."
+          },
+          "requires": [
+            "sayra_let_go_revealed"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "lower",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "쏴라.",
+            "en": "Shoot."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "text": {
+        "ko": "(긴 침묵. 시위가 풀린다. 화살이 발치에 떨어진다.) …15년 전엔 손을 놓았어. 오늘은 활을 놓네. (그녀가 당신 옆에 선다.) 끝을 남겨. 약속했어.",
+        "en": "(A long silence. The string slackens. The arrow drops at her feet.) ...Fifteen years ago I let go of a hand. Today I let go of a bow. (She comes to stand beside you.) Keep the endings. You promised."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sayra_lowered_bow"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "미안해. 정말로.",
+        "en": "I'm sorry. Truly."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sayra_fought_last"
+        },
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

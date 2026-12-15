@@ -1,0 +1,130 @@
+{
+  "schema": "dialogue_v1",
+  "id": "debt_collector",
+  "note_ko": "[2-S02] 기회주의 루트 — 저녁의 집 수금 수사 페넬이 '미뤄진 헌납'을 받으러 옴. 영주에게 돌리기·위조 영수증·오르소를 넘기기(orso_given_to_house)·전투.",
+  "speaker": {
+    "ko": "수금 수사 페넬",
+    "en": "Brother Fennel, Collector"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "바르탄 영주님이 올해 헌납을 미루셨지요. 당신들 덕분에. 저녁은 기다리지만, 장부는 기다리지 않아요. 일흔 명분의 시간을 — 당신들 중 하나로 갈음하겠어요. 반쪽 해를 지닌 분이면 일흔 명보다 값지니까.",
+        "en": "His lordship deferred this year's tithe. Thanks to you. The evening waits, but the ledger does not. Seventy people's worth of time — I'll take one of you instead. One who bears the half-sun is worth more than seventy."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 빚은 영주가 진 거요.",
+            "en": "[Persuasion] The debt is the lord's."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "odric",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[기만] 여기 영수증이오. 영주가 이미 치렀소.",
+            "en": "[Deception] Here's the receipt. The lord already paid."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "deception",
+            "dc": 15
+          },
+          "success": "forged",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[오르소] 오르소를 데려가시오.",
+            "en": "[Orso] Take Orso."
+          },
+          "requires": [
+            "orso_in_party"
+          ],
+          "goto": "give_orso"
+        },
+        {
+          "text": {
+            "ko": "덤벼라.",
+            "en": "Come on, then."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "odric",
+      "text": {
+        "ko": "…맞는 말이네요. 영주님 장부로 돌리죠. (페넬이 장부에 줄을 긋는다.) 영주님은 다음 헌납을 서두르셔야겠군요.",
+        "en": "...Fair enough. I'll move it to his lordship's ledger. (Fennel strikes a line in the book.) His lordship will have to hurry the next tithe."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "debt_shifted_to_odric"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "forged",
+      "text": {
+        "ko": "(페넬이 영수증을 들여다본다. 오래.) …영주님 서명이 조금 떨렸네요. 연세가 있으시니까요. 좋아요. 받은 걸로 하죠.",
+        "en": "(Fennel studies the receipt. For a long time.) ...His lordship's signature is a little shaky. He's getting on. Very well. I'll mark it paid."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "debt_forged"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "give_orso",
+      "text": {
+        "ko": "(오르소) …뭐? (웃음이 굳는다) 하. 그래. 거래지. 나라도 그랬을 거야. 아마. (페넬) 하프오크 낙인자라. 좋은 손님이네요. (오르소가 류트를 당신에게 건넨다.) 이건 팔지 마. 반음 낮은 줄 하나는 원래 그런 거야.",
+        "en": "(Orso) ...What? (His laugh freezes.) Hah. Right. It's a deal. I'd have done the same. Probably. (Fennel) A marked half-orc. A fine guest. (Orso hands you his lute.) Don't sell this. The flat string is supposed to be like that."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_given_to_house"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "그럼 저녁이 직접 받으러 오겠지요.",
+        "en": "Then the evening will come to collect in person."
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

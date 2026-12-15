@@ -79,8 +79,12 @@ static func cond_met(world: Dictionary, cond: Dictionary) -> bool:
 			if not cond_met(world, c2):
 				return false
 		return true  # 모두(농가와 거미 숲을 다 정리 등)
+	if cond.has("not"):
+		return not cond_met(world, cond["not"])  # 2026-12-15: 사망·미선택 조건
 	if cond.has("flag"):
-		return world.get("flags", {}).has(str(cond["flag"]))
+		# 조사(unlock)는 대화 태그를 켜고 대화는 플래그를 켠다 — 같은 이름이면 둘 다 인정(H12)
+		var f := str(cond["flag"])
+		return world.get("flags", {}).has(f) or world.get("dialogue_tags", {}).has(f)
 	if cond.has("tag"):
 		return world.get("dialogue_tags", {}).has(str(cond["tag"]))
 	if cond.has("zone_cleared"):

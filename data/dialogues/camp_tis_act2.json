@@ -1,0 +1,204 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_tis_act2",
+  "note_ko": "2막 캠프 대화(티스). '그 밤' = [C-티스-2] 직후 — 동전을 처음 떨어뜨림. 자기 목소리(tis_own_voice). 폭로하면 떠남.",
+  "speaker": {
+    "ko": "티스 마르로우",
+    "en": "Tis Marrow"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(티스가 동전을 굴린다.)",
+        "en": "(Tis rolls a coin.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(로웨나를 만난 그날 밤) 티스.",
+            "en": "(The night after Rowena) Tis."
+          },
+          "requires": [
+            "met_rowena"
+          ],
+          "goto": "night"
+        },
+        {
+          "text": {
+            "ko": "아버지는 좀 어떻소?",
+            "en": "How's your father?"
+          },
+          "requires": [
+            "per_in_camp"
+          ],
+          "goto": "per"
+        },
+        {
+          "text": {
+            "ko": "엄마가 계속 물어보지? 아빠 괜찮냐고.",
+            "en": "Your mother keeps asking, doesn't she? If your dad's all right."
+          },
+          "requires": [
+            "tis_mother_tricked"
+          ],
+          "goto": "tricked"
+        },
+        {
+          "text": {
+            "ko": "모두에게 말하지. 네가 뭘 팔고 다녔는지.",
+            "en": "I'll tell everyone. What you've been selling."
+          },
+          "goto": "expose"
+        },
+        {
+          "text": {
+            "ko": "내 말투 흉내 내지 마.",
+            "en": "Stop copying how I talk."
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "잘 자.",
+            "en": "Night."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "text": {
+        "ko": "(동전이 떨어진다. 처음으로.) …떨어뜨렸네. 처음이야. 웃긴 게 뭔지 알아? 8년 동안 내가 흉내 낸 그 목소리, 엄마가 나한테 쓰던 목소리가 아니었어. 아빠한테 쓰던 목소리였지. 난 엄마가 나를 부르던 목소리는 기억도 안 나.",
+        "en": "(The coin drops. For the first time.) ...Dropped it. First time ever. You know what's funny? For eight years, the voice I did wasn't the one Mum used for me. It was the one she used for Dad. I can't even remember how she said my name."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 네 목소리로 불러 봐. 네 이름.",
+            "en": "[Persuasion] Say it in your own voice. Your name."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "success": "own",
+          "fail": "not_yet"
+        }
+      ]
+    },
+    {
+      "id": "own",
+      "text": {
+        "ko": "(티스가 입을 연다. 닫는다. 다시 연다.) …티스. (웃는다. 우는 것처럼.) 이상하다. 내 목소리가 제일 어색해.",
+        "en": "(Tis opens her mouth. Closes it. Opens it.) ...Tis. (She laughs, almost crying.) Weird. My own voice sounds the strangest."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_own_voice"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "not_yet",
+      "text": {
+        "ko": "다음에. 오늘은 남의 목소리도 안 나와.",
+        "en": "Another time. Tonight I can't even do other people's."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "per",
+      "text": {
+        "ko": "오늘은 나를 '로웨나'라고 불렀어. 커튼도 없는데. (동전을 쥔다) …그냥 '응' 했어. 엄마 목소리도 아니고, 내 목소리로.",
+        "en": "Today he called me 'Rowena'. There's no curtain. (She grips the coin.) ...I just said 'yeah'. Not in Mum's voice. In mine."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "tricked",
+      "text": {
+        "ko": "거짓말이 거짓말을 낳는 거, 나 원래 이 일 잘했는데. 요즘은 숨이 차.",
+        "en": "Lies breeding lies — I used to be good at this. These days I get short of breath."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "expose",
+      "text": {
+        "ko": "(티스가 웃는다. 웃음이 안 끝난다.) 아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 사람들이 알면 그 일은 끝이야. (짐을 싼다. 동전 하나를 당신 손에 쥐여 준다.) 거스름돈.",
+        "en": "(Tis laughs. The laugh doesn't stop.) Ah. Right. So everyone finds out. ...Then I'm going. Once people know, the job's over. (She packs. Presses a coin into your hand.) Your change."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_left"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "'자, 그러니까.' …어때, 똑같지? 당신 맨날 그래. 안 할게. 아마.",
+        "en": "'Right, so.' ...Spot on, isn't it? You always say that. I'll stop. Probably."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자.",
+        "en": "Night."
+      },
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bruna_bell",
+  "note_ko": "[C-브루나-3] 해시계탑 꼭대기, 마지막 종 직전. 브루나가 종을 칠지(bruna_rang_bell / bruna_silenced_bell).",
+  "speaker": {
+    "ko": "브루나 오스케",
+    "en": "Bruna Oske"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(브루나가 허리의 종을 푼다.) 이건 장례예요. 세상 전체의. 장례에는 종을 쳐요. 하루가 끝났다고. …치면 해가 질 거예요. 안 치면 — 안 치면 나는 또 종을 닦겠죠.",
+        "en": "(Bruna unhooks the bell from his waist.) This is a funeral. For the whole world. You ring the bell at a funeral. To say the day is done. ...If I ring it, the sun will set. If I don't — if I don't, I'll go back to polishing it."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "쳐, 브루나.",
+            "en": "Ring it, Bruna."
+          },
+          "goto": "rang"
+        },
+        {
+          "text": {
+            "ko": "치지 마.",
+            "en": "Don't."
+          },
+          "goto": "silent"
+        }
+      ]
+    },
+    {
+      "id": "rang",
+      "text": {
+        "ko": "(종소리. 15년 만에 처음으로 끝까지 울리는 종소리. 브루나가 노래를 시작한다. 이번엔 혼자가 아니다 — 아래 도시 어딘가에서 누군가 따라 부른다.)",
+        "en": "(The bell. For the first time in fifteen years, a bell that rings all the way out. Bruna begins to sing. This time he isn't alone — somewhere in the city below, someone joins in.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_rang_bell"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "silent",
+      "text": {
+        "ko": "(브루나가 종을 손바닥에 쥔다. 소리가 나지 않게.) …그래요. 오늘은 아니네요.",
+        "en": "(Bruna closes his hand around the bell, so it can't ring.) ...All right. Not today."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_silenced_bell"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

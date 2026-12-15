@@ -1,0 +1,260 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_last_night",
+  "note_ko": "[3-05] 해시계탑 오르기 전 마지막 긴 휴식(성문 밖 야영). 동료 사이 B13 + 각 동료 3단계 대화로 가는 안내.",
+  "on_long_rest": {
+    "requires": [
+      "dream4_seen",
+      "act3_alone|act3_with_ashcloak|act3_with_house",
+      "!last_night_seen"
+    ],
+    "priority": 70
+  },
+  "speaker": {
+    "ko": "마지막 야영",
+    "en": "The Last Camp"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(칼레단 성벽 아래. 모닥불. 위로 해시계탑 바늘이 해를 찌를 듯 서 있다. 종이 운다 — 여섯 번째. 다들 말이 없다가, 하나씩 입을 연다.)",
+        "en": "(Beneath Calledan's walls. A campfire. Above, the Gnomon's needle stands as if to pierce the sun. The bell tolls — the sixth time. No one speaks, then one by one, they do.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(토르방)",
+            "en": "(Torvan)"
+          },
+          "requires": [
+            "torvan_in_party"
+          ],
+          "goto": "torvan"
+        },
+        {
+          "text": {
+            "ko": "(티스)",
+            "en": "(Tis)"
+          },
+          "requires": [
+            "tis_in_party"
+          ],
+          "goto": "tis"
+        },
+        {
+          "text": {
+            "ko": "(이세른)",
+            "en": "(Isern)"
+          },
+          "requires": [
+            "isern_in_party"
+          ],
+          "goto": "isern"
+        },
+        {
+          "text": {
+            "ko": "(브루나)",
+            "en": "(Bruna)"
+          },
+          "requires": [
+            "bruna_in_party"
+          ],
+          "goto": "bruna"
+        },
+        {
+          "text": {
+            "ko": "(레오닉)",
+            "en": "(Leonic)"
+          },
+          "requires": [
+            "leonic_in_party"
+          ],
+          "goto": "leonic"
+        },
+        {
+          "text": {
+            "ko": "(이렌)",
+            "en": "(Iren)"
+          },
+          "requires": [
+            "iren_in_party"
+          ],
+          "goto": "iren"
+        },
+        {
+          "text": {
+            "ko": "(사이라)",
+            "en": "(Sayra)"
+          },
+          "requires": [
+            "sayra_in_party"
+          ],
+          "goto": "sayra"
+        },
+        {
+          "text": {
+            "ko": "(오르소)",
+            "en": "(Orso)"
+          },
+          "requires": [
+            "orso_in_party"
+          ],
+          "goto": "orso"
+        },
+        {
+          "text": {
+            "ko": "(불을 끄고 눕는다)",
+            "en": "(Put out the fire and lie down)"
+          },
+          "goto": "sleep"
+        }
+      ]
+    },
+    {
+      "id": "torvan",
+      "text": {
+        "ko": "고맙다는 말은 내려간 다음에.",
+        "en": "Thanks can wait till we're back down."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "tis",
+      "text": {
+        "ko": "내일 날씨는 저녁. 마지막으로.",
+        "en": "Tomorrow's weather: evening. One last time."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "isern",
+      "text": {
+        "ko": "틀리면 고쳐 주시오. 내일도.",
+        "en": "If I'm wrong, correct me. Tomorrow too."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "bruna",
+      "text": {
+        "ko": "종 닦아 놨어요.",
+        "en": "I've polished the bell."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leonic",
+      "text": {
+        "ko": "예의상이 아니라 — 함께여서 다행입니다.",
+        "en": "Not out of courtesy — I'm glad we're together."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "iren",
+      "text": {
+        "ko": "별 얘기, 내일 밤에 해요.",
+        "en": "Let's talk about the stars tomorrow night."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "sayra",
+      "text": {
+        "ko": "쏠 일 없게 해 줘. 부탁이야.",
+        "en": "Make sure I don't have to shoot. Please."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "orso",
+      "text": {
+        "ko": "끝나면 술 한잔. 내가 산다. …농담 아니고 진짜로.",
+        "en": "Drinks when it's over. On me. ...Not a joke. I mean it."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "text": {
+        "ko": "(불이 꺼진다. 해는 여전히 거기 있다. 마지막으로.)",
+        "en": "(The fire goes out. The sun is still there. For the last time.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "last_night_seen"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

@@ -1189,7 +1189,8 @@
     1,
     1
    ],
-   "faction": "hollow_goblins"
+   "faction": "hollow_goblins",
+   "dialogue": "greyear_hollow"
   },
   {
    "id": "hollow_goblin_a",
@@ -1267,6 +1268,61 @@
     0
    ],
    "faction": "grove_spiders"
+  },
+  {
+   "id": "brek",
+   "cell": [
+    44,
+    88
+   ],
+   "team": "neutral",
+   "facing": [
+    0,
+    1
+   ],
+   "monster": "bandit",
+   "faction": "vartan",
+   "dialogue": "vartan_recruiter"
+  },
+  {
+   "id": "tis",
+   "cell": [
+    76,
+    75
+   ],
+   "team": "neutral",
+   "facing": [
+    0,
+    -1
+   ],
+   "dialogue": "recruit_tis",
+   "companion": {
+    "class": "rogue",
+    "name": {
+     "ko": "티스 마르로우",
+     "en": "Tis Marlowe"
+    }
+   }
+  },
+  {
+   "id": "bruna",
+   "cell": [
+    64,
+    112
+   ],
+   "team": "neutral",
+   "facing": [
+    0,
+    1
+   ],
+   "dialogue": "recruit_bruna",
+   "companion": {
+    "class": "cleric",
+    "name": {
+     "ko": "브루나 오스케",
+     "en": "Bruna Oske"
+    }
+   }
   }
  ],
  "waypoints": [
@@ -2128,6 +2184,85 @@
      "ko": "그냥 재다.",
      "en": "Just ashes."
     }
+   }
+  },
+  {
+   "id": "farm_cellar",
+   "cell": [
+    22,
+    100
+   ],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 10,
+   "name": {
+    "ko": "농가 지하실 입구",
+    "en": "Farmhouse Cellar"
+   },
+   "success": {
+    "text": {
+     "ko": "서늘하고 축축하다. 버섯이 저절로 자라고 있다.",
+     "en": "Cool and damp. Mushrooms are growing on their own."
+    },
+    "unlock": [
+     "farm_cellar_known"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "어둡고 눅눅한 지하실이다.",
+     "en": "A dark, musty cellar."
+    }
+   }
+  },
+  {
+   "id": "dusk_wolf_corpse",
+   "cell": [
+    128,
+    52
+   ],
+   "ability": "wis",
+   "skill": "nature",
+   "dc": 12,
+   "name": {
+    "ko": "늑대 시체",
+    "en": "Wolf Carcass"
+   },
+   "success": {
+    "text": {
+     "ko": "늑대의 털끝이 호박빛으로 굳어 있다. 쓰러진 지 오래인데 썩지 않았다. 그림자가 몸보다 한 뼘 길다 — 해가 움직이지 않는데도.",
+     "en": "The wolf's fur-tips have gone stiff and amber. It fell long ago, yet hasn't rotted. Its shadow is a hand longer than its body — though the sun hasn't moved."
+    },
+    "unlock": [
+     "saw_dusk_wolf"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "죽은 늑대. 이상하게 냄새가 없다.",
+     "en": "A dead wolf. Strangely, it has no smell."
+    }
+   }
+  },
+  {
+   "id": "shrine_register",
+   "cell": [
+    66,
+    112
+   ],
+   "dc": 0,
+   "name": {
+    "ko": "장례 기록장",
+    "en": "Funeral Register"
+   },
+   "success": {
+    "text": {
+     "ko": "「…올해 묻은 이: 열하나. 그중 넷은 손등에 잿빛 반원. 경계 쪽 사람들은 이걸 '저녁 손자국'이라 부른다. 고칠 줄 아는 이는 없다. 서쪽 흰 천막의 수사들이 고친다고들 하는데, 거긴 돌아온 사람이 없다. — B. O.」",
+     "en": "\"...Buried this year: eleven. Four of them with a grey half-circle on the hand. Folk near the border call it an 'evening handprint'. No one knows how to cure it. They say the friars in the white tents to the west can, but no one comes back from there. — B. O.\""
+    },
+    "unlock": [
+     "knows_dusk_handprint"
+    ]
    }
   }
  ],

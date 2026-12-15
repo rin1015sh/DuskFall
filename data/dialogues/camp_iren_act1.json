@@ -1,0 +1,139 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_iren_act1",
+  "note_ko": "1막 캠프 대화(이렌, 악 루트).",
+  "speaker": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이렌이 불 곁에 등을 곧게 펴고 앉아 있다. 가끔 숨이 멎었다가 다시 쉰다.) 아, 앉으세요. 불은 좋네요. 저녁 안에는 불도 멈춰 있거든요. 타지만 줄지 않아요.",
+        "en": "(Iren sits straight-backed by the fire. Now and then his breath stops, then resumes.) Ah, sit. Fire is nice. Inside the evening, fire stands still too. It burns but never shrinks."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "왜 숨을 멈추오?",
+            "en": "Why does your breath stop?"
+          },
+          "goto": "breath"
+        },
+        {
+          "text": {
+            "ko": "고향 별은 어떤 곳이오?",
+            "en": "What's your home star like?"
+          },
+          "goto": "stars"
+        },
+        {
+          "text": {
+            "ko": "그 노인, 왜 보내 줬소?",
+            "en": "Why did you let that old man go?"
+          },
+          "requires": [
+            "iren_let_one_go"
+          ],
+          "goto": "oldman"
+        },
+        {
+          "text": {
+            "ko": "음식은 먹소?",
+            "en": "Do you eat?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "잘 자요.",
+            "en": "Good night."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "breath",
+      "text": {
+        "ko": "멈추는 게 아니라 쉬는 거예요. 몸이 기억하거든요. 아팠을 때 숨 쉬는 게 얼마나 힘들었는지. 그래서 가끔, 아무도 안 볼 때 쉬어요. …보셨네요.",
+        "en": "It's not stopping, it's resting. My body remembers how hard breathing was when I was ill. So sometimes, when nobody's looking, I rest. ...You saw."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "text": {
+        "ko": "여기서는 안 보여요. 저녁이니까. 별이 뜨려면 밤이 와야 하는데, 밤이 오면 저는… (웃는다) 별 얘기는 다음에 해요. 다음이 있으면.",
+        "en": "You can't see it from here. It's evening. For stars to rise, night has to come, and when night comes, I... (He laughs.) Let's talk about stars another time. If there's another time."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_mentioned_stars"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "oldman",
+      "text": {
+        "ko": "당신이 그러자고 해서요. …아니, 거짓말이네요. 그 사람 눈이 저를 닮아서요. 처음이었어요. 데려가지 않은 사람. 원장님께는 말하지 마세요.",
+        "en": "Because you said so. ...No, that's a lie. His eyes looked like mine. He was the first. The first one I didn't take. Don't tell the Abbess."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "경계 밖에선 맛이 나요. 그래서 좋아요. 저녁 안에선 뭘 먹어도 처음 한 입 맛만 나거든요. 계속. 아, 우르사 스튜는 소금이 너무 많아요.",
+        "en": "Outside the border, food has flavour. I like that. Inside the evening, everything tastes like the first bite. Forever. Oh — Ursa's stew has too much salt."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자요. 일어났을 때도 저녁일 거예요. 늘 그렇듯이.",
+        "en": "Sleep well. It'll be evening when you wake. As always."
+      },
+      "end": true
+    }
+  ]
+}

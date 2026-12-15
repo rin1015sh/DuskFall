@@ -1,0 +1,222 @@
+{
+  "schema": "dialogue_v1",
+  "id": "house_outpost",
+  "note_ko": "[1-16] 바르탄 영지의 저녁의 집 출장소. 오렐 수사. '치료' 제안(표면 목표 1), 헌납의 실마리, 이렌 첫 등장.",
+  "speaker": {
+    "ko": "오렐 수사",
+    "en": "Brother Orel"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "어서 오세요. 지치셨지요. 저녁의 집은 누구도 서두르게 하지 않습니다. 차 한 잔 드릴까요?",
+        "en": "Welcome. You look weary. The House of Evening hurries no one. A cup of tea?"
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 14,
+          "tag": "orel_rehearsed",
+          "line": {
+            "ko": "(통찰) 다정한 말투가 너무 매끄럽다. 수백 번 한 말이다.",
+            "en": "(Insight) The warmth is too smooth. He's said it hundreds of times."
+          }
+        },
+        {
+          "ability": "wis",
+          "skill": "perception",
+          "dc": 12,
+          "tag": "saw_iren_pause",
+          "line": {
+            "ko": "(지각) 천막 입구의 기사가 숨을 멈춘 듯 굳었다가, 다시 쉰다.",
+            "en": "(Perception) The knight at the tent flap freezes as if her breath stopped — then breathes again."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "이 낙인을 고칠 수 있다던데.",
+            "en": "They say you can cure this mark."
+          },
+          "goto": "cure"
+        },
+        {
+          "text": {
+            "ko": "저녁의 집은 뭐 하는 곳이오?",
+            "en": "What is the House of Evening?"
+          },
+          "goto": "what"
+        },
+        {
+          "text": {
+            "ko": "경계 안으로 사람을 데려간다고 들었소.",
+            "en": "I hear you take people into the border."
+          },
+          "goto": "convoy"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 그 말, 몇 번이나 해 봤소?",
+            "en": "[Insight] How many times have you said that?"
+          },
+          "requires": [
+            "orel_rehearsed"
+          ],
+          "goto": "rehearsed"
+        },
+        {
+          "text": {
+            "ko": "입구의 기사는 누구요?",
+            "en": "Who's the knight at the entrance?"
+          },
+          "requires": [
+            "saw_iren_pause"
+          ],
+          "goto": "iren"
+        },
+        {
+          "text": {
+            "ko": "다음에.",
+            "en": "Another time."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "cure",
+      "text": {
+        "ko": "물론이지요. (반원을 보고 눈이 반짝인다) 아, 축복받은 표식이군요. 이건 병이 아니라 부르심입니다. 본원에 가시면 원장님께서 그 짐을 내려 주실 겁니다. 경계 안, 사흘 걸음.",
+        "en": "Of course. (His eyes shine at the half-circle.) Ah, a blessed mark. It's not a sickness but a calling. At the mother house, the Abbess will lift that burden from you. Three days' walk inside the border."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "house_cure_offered"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "공짜요?",
+            "en": "Free?"
+          },
+          "goto": "free"
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "text": {
+        "ko": "저녁은 값을 받지 않습니다. 다만 — 가시는 길에 함께 갈 분들이 있어요. 아픈 분들. 호위를 서 주시면 저희야 감사하지요.",
+        "en": "The evening takes no payment. Only — there are others going your way. Sick folk. If you'd guard them, we'd be grateful."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "text": {
+        "ko": "요양원입니다. 죽어 가는 분들을 저녁 안으로 모시지요. 거기선 아프지 않거든요. 시간이 멈춰 있으니까. (미소) 끝을 조금 미루는 것뿐입니다. 누구에게나 미룰 권리가 있지요.",
+        "en": "A hospice. We bring the dying into the evening. There's no pain there, because time stands still. (A smile.) We only postpone the end a little. Everyone has a right to postpone."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "convoy",
+      "text": {
+        "ko": "원하는 분들만 모십니다. (잠깐 멈춘다) 대부분은요. 영주님께서 보내 주시는 분들도 있고. 영주님은 정말 좋은 분이세요.",
+        "en": "Only those who wish it. (A small pause.) Mostly. Some are sent to us by his lordship. His lordship is a very good man."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "heard_lord_sends"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "rehearsed",
+      "text": {
+        "ko": "(미소가 한 번 굳는다) …수천 번이요. 죽어 가는 사람에게 같은 말을 수천 번. 그게 이상한가요? 장례 사제들도 같은 노래를 부르잖아요.",
+        "en": "(The smile stiffens, once.) ...Thousands. The same words to thousands of dying people. Is that strange? Funeral priests sing the same song too."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "iren",
+      "text": {
+        "ko": "이렌 경이세요. 저녁의 집의 기사님. 경 자신도 우리 첫 환자셨죠. 경계 밖에 오래 계시면 안 되는 분이라 — 아, 제가 너무 많이 말했네요.",
+        "en": "That's Sir Iren. Our knight. He was our very first patient. He mustn't stay outside the border too long — oh, I've said too much."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "met_iren"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "저녁은 기다립니다.",
+        "en": "The evening waits."
+      },
+      "end": true
+    }
+  ]
+}

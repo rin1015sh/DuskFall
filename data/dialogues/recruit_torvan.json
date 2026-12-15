@@ -1,0 +1,283 @@
+{
+  "schema": "dialogue_v1",
+  "id": "recruit_torvan",
+  "note_ko": "[1-04] 감시탑 꼭대기(절벽 구역)의 토르방. 다친 다리를 숨기고 도움을 거절. 의학·설득으로 영입, 위협하면 영입되지만 torvan_coerced.",
+  "speaker": {
+    "ko": "토르방 하르크",
+    "en": "Torvan Hark"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "멈춰. 거기서. …고블린은 아니군. 그럼 됐다. 가던 길 가.",
+        "en": "Stop. Right there. ...Not goblins. Fine, then. Go on your way."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "medicine",
+          "dc": 10,
+          "tag": "torvan_leg_hurt",
+          "line": {
+            "ko": "(의학) 왼쪽 다리를 감싼 천이 검붉다. 서 있는 것도 버티는 중이다.",
+            "en": "(Medicine) The cloth around his left leg is dark with blood. Standing is an effort."
+          }
+        },
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 12,
+          "tag": "torvan_sees_mark",
+          "line": {
+            "ko": "(통찰) 그의 눈이 당신 손등의 낙인에 꽂혔다가 비켜 간다.",
+            "en": "(Insight) His eyes catch on the mark on your hand, then slide away."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "행렬은 어떻게 됐소?",
+            "en": "What happened to the caravan?"
+          },
+          "goto": "caravan"
+        },
+        {
+          "text": {
+            "ko": "[의학] 그 다리로는 못 내려가.",
+            "en": "[Medicine] You won't get down on that leg."
+          },
+          "requires": [
+            "torvan_leg_hurt"
+          ],
+          "check": {
+            "ability": "wis",
+            "skill": "medicine",
+            "dc": 10
+          },
+          "success": "accept_help",
+          "fail": "stubborn"
+        },
+        {
+          "text": {
+            "ko": "같이 내려갑시다. 혼자는 무리요.",
+            "en": "Come down with us. You can't do this alone."
+          },
+          "goto": "stubborn"
+        },
+        {
+          "text": {
+            "ko": "당신도 그 표식이 있지?",
+            "en": "You've got the mark too, don't you?"
+          },
+          "requires": [
+            "torvan_sees_mark"
+          ],
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "이거, 행렬 짐에서 나왔소. (나무 말 인형)",
+            "en": "This was in the caravan's packs. (Wooden horse)"
+          },
+          "requires": [
+            "found_wooden_horse"
+          ],
+          "goto": "horse"
+        },
+        {
+          "text": {
+            "ko": "[위협] 여기서 죽을 거면 칼이나 두고 가.",
+            "en": "[Intimidation] If you're dying up here, leave the sword."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "intimidation",
+            "dc": 12
+          },
+          "success": "forced",
+          "fail": "scoff"
+        },
+        {
+          "text": {
+            "ko": "알아서 하시오.",
+            "en": "Suit yourself."
+          },
+          "goto": "later"
+        }
+      ]
+    },
+    {
+      "id": "caravan",
+      "text": {
+        "ko": "행렬은 열넷이었다. 지금은 나 하나. 하늘이 꿀렁하고, 다들 손을 쥐고 쓰러지고, 그다음이 고블린이었지. 싸운 건 나 하나였다. 칭찬받을 일은 아니고.",
+        "en": "Fourteen in the caravan. Now it's me. The sky lurched, everyone grabbed their hands and dropped, and then came the goblins. I was the only one who fought. Nothing to be proud of."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "text": {
+        "ko": "…있다. 왼쪽 손등. 해 반쪽 같은 거. 아프진 않아. 이상하게… 아프진 않다.",
+        "en": "...I do. Left hand. Like half a sun. Doesn't hurt. Strange... it doesn't hurt."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "없애고 싶지 않소?",
+            "en": "Don't you want it gone?"
+          },
+          "goto": "mark2"
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "mark2",
+      "text": {
+        "ko": "글쎄. 그게 생긴 밤에 꿈을 꿨다. 오래된 꿈. (말을 끊는다) 됐다. 꿈 얘기는 애들이나 하는 거지.",
+        "en": "Maybe. The night it came, I dreamed. An old dream. (He cuts himself off.) Enough. Dreams are for children."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "horse",
+      "text": {
+        "ko": "…그거. (한참 말이 없다) 다 깎지도 못한 걸 뭐 하러 주워 왔어. (받아서 주머니에 넣는다. 손이 오래 주머니 안에 있다) …고맙다.",
+        "en": "...That. (A long silence.) Why'd you pick that up, it's not even finished. (He takes it and pockets it. His hand stays in the pocket a long time.) ...Thanks."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_horse_returned"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "accept_help",
+      "text": {
+        "ko": "…그래. 고집 부릴 때가 아니지. 손 좀 빌리자. 고맙다는 말은 살아서 내려간 다음에 하지.",
+        "en": "...Right. Not the time to be stubborn. Lend me a hand. I'll say thanks once we're down alive."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "stubborn",
+      "text": {
+        "ko": "내려갈 수 있다. 시간이 좀 걸릴 뿐이지.",
+        "en": "I can get down. It'll just take a while."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 고블린이 그 시간을 줄 것 같소?",
+            "en": "[Persuasion] Think the goblins will give you that while?"
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "accept_help",
+          "fail": "stubborn_end"
+        },
+        {
+          "text": {
+            "ko": "그럼 아래 고블린부터 치우고 오겠소.",
+            "en": "Then we'll clear the goblins first."
+          },
+          "goto": "later"
+        }
+      ]
+    },
+    {
+      "id": "stubborn_end",
+      "text": {
+        "ko": "됐다. 가. …정말 필요하면 부르지.",
+        "en": "Enough. Go. ...If I really need you, I'll call."
+      },
+      "end": true
+    },
+    {
+      "id": "forced",
+      "text": {
+        "ko": "하. 말은 고약한데 틀린 말은 아니군. 좋다, 같이 가 주지. 대신 등 뒤는 조심해.",
+        "en": "Hah. Nasty way of putting it, but not wrong. Fine, I'll come. Watch your back, though."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_recruited"
+        },
+        {
+          "type": "set_flag",
+          "flag": "torvan_coerced"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "scoff",
+      "text": {
+        "ko": "(코웃음) 칼은 내 손에 있을 때 제일 쓸모 있다. 가라.",
+        "en": "(He snorts.) A sword's most useful in my hand. Go."
+      },
+      "end": true
+    },
+    {
+      "id": "later",
+      "text": {
+        "ko": "그래. 가.",
+        "en": "Right. Go."
+      },
+      "end": true
+    }
+  ]
+}

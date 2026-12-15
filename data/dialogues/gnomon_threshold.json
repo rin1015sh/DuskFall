@@ -1,0 +1,63 @@
+{
+  "schema": "dialogue_v1",
+  "id": "gnomon_threshold",
+  "note_ko": "[3-10] 해시계탑 계단참 — 마지막 오르기 전 경고 + 등을 돌릴 기회(E6).",
+  "speaker": {
+    "ko": "해시계탑 계단",
+    "en": "The Gnomon Stair"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(마지막 계단. 위에서 해의 열기가 내려온다. 아래에서는 도시의 축제가 굳은 채 기다린다.) 이 계단 끝에서 모든 것이 정해진다. 돌아서면 — 누군가 다른 손이 해를 잡을 것이다.",
+        "en": "(The last stair. Heat from the sun pours down from above. Below, the city's festival waits, frozen.) Everything is decided at the top of these stairs. Turn back — and some other hand will catch the sun."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "올라간다.",
+            "en": "Climb."
+          },
+          "goto": "up"
+        },
+        {
+          "text": {
+            "ko": "돌아선다. 이건 우리 일이 아니다.",
+            "en": "Turn back. This isn't our business."
+          },
+          "goto": "away"
+        }
+      ]
+    },
+    {
+      "id": "up",
+      "text": {
+        "ko": "(계단이 끝난다. 바람이 세다.)",
+        "en": "(The stairs end. The wind is strong.)"
+      },
+      "end": true
+    },
+    {
+      "id": "away",
+      "text": {
+        "ko": "(당신들은 계단을 내려간다. 성문을 지나, 들판을 지나. 등 뒤에서 일곱 번째 종이 운다. 돌아보지 않는다.)",
+        "en": "(You walk back down the stairs. Through the gate, across the fields. Behind you, the seventh bell tolls. You don't look back.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_walked_away"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_endless"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

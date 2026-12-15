@@ -1,0 +1,237 @@
+{
+  "schema": "dialogue_v1",
+  "id": "last_bell",
+  "note_ko": "[3-13] 마지막 종 — 결말 판정(B3-4). 고른 선택지 하나가 결말 플래그 하나를 켠다.",
+  "speaker": {
+    "ko": "마지막 종",
+    "en": "The Last Bell"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(종이 운다. 일곱 번째. 해가 지평선 아래로 미끄러지기 시작한다. 당신 손등의 낙인이 해를 향해 당겨진다. 손을 뻗으면 닿는다.)",
+        "en": "(The bell tolls. The seventh time. The sun begins to slide below the horizon. The mark on your hand pulls toward it. Reach out, and you could touch it.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(해가 지게 둔다)",
+            "en": "(Let the sun set)"
+          },
+          "requires": [
+            "act3_vesperon_fell"
+          ],
+          "goto": "free_fell"
+        },
+        {
+          "text": {
+            "ko": "(해가 지게 둔다 — 늙은 왕이 이름을 읽는다)",
+            "en": "(Let the sun set — the old king reads the names)"
+          },
+          "requires": [
+            "act3_vesperon_yielded"
+          ],
+          "goto": "free_yielded"
+        },
+        {
+          "text": {
+            "ko": "(해를 잡는다)",
+            "en": "(Catch the sun)"
+          },
+          "requires": [
+            "act3_claimed_seat",
+            "mark_spread_3"
+          ],
+          "goto": "player"
+        },
+        {
+          "text": {
+            "ko": "(왕과 함께 당긴다)",
+            "en": "(Pull with the King)"
+          },
+          "requires": [
+            "act3_sided_with_vesperon"
+          ],
+          "goto": "vesperon"
+        },
+        {
+          "text": {
+            "ko": "(이세른의 계산대로 — 지는 해를 브루나에게 보낸다)",
+            "en": "(By Isern's calculation — send the setting sun to Bruna)"
+          },
+          "requires": [
+            "bruna_mantle_taken",
+            "isern_reversed_calc"
+          ],
+          "goto": "rewritten"
+        },
+        {
+          "text": {
+            "ko": "(해시계 바늘을 부순다)",
+            "en": "(Shatter the Gnomon's needle)"
+          },
+          "goto": "shatter"
+        }
+      ]
+    },
+    {
+      "id": "free_fell",
+      "text": {
+        "ko": "(해가 진다. 15년 만에. 하늘이 보라에서 남색으로, 남색에서 검정으로. 그리고 별.)",
+        "en": "(The sun sets. For the first time in fifteen years. The sky goes from violet to indigo, indigo to black. And then — stars.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_sun_set_free"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_sun_set"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "free_yielded",
+      "text": {
+        "ko": "(베스페론이 마지막 이름을 읽는다. 자기 이름. 해가 진다. 그가 별을 올려다본다.) …이렇게 생겼었지.",
+        "en": "(Vesperon reads the last name. His own. The sun sets. He looks up at the stars.) ...So this is what they looked like."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_sun_set_free"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_sun_set"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "player",
+      "text": {
+        "ko": "(해가 손바닥에 들어온다. 뜨겁지 않다. 세상의 모든 하루가 손안에서 숨 쉰다. 끝을 남길 것인가, 없앨 것인가.)",
+        "en": "(The sun settles into your palm. It doesn't burn. Every day in the world breathes in your hand. Will you keep endings, or end them?)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_player_caught_sun"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "끝을 남긴다.",
+            "en": "Keep endings."
+          },
+          "goto": "keep"
+        },
+        {
+          "text": {
+            "ko": "끝을 없앤다.",
+            "en": "End them."
+          },
+          "goto": "erase"
+        }
+      ]
+    },
+    {
+      "id": "keep",
+      "text": {
+        "ko": "(당신은 하루를 닫는다. 해가 진다. 당신의 손으로.)",
+        "en": "(You close the day. The sun sets — by your hand.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "player_kept_endings"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_sun_set"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "erase",
+      "text": {
+        "ko": "(당신은 손을 쥔다. 해가 멈춘다. 이번엔 영원히. 당신의 손안에서.)",
+        "en": "(You close your fist. The sun stops. Forever, this time. In your hand.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "player_erased_endings"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_endless"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "vesperon",
+      "text": {
+        "ko": "(둘이 함께 당긴다. 해가 지평선 바로 위에서 멈춘다. 그리고 다시는 움직이지 않는다. 베스페론이 웃는다. 처음으로 젊어 보인다.)",
+        "en": "(You pull together. The sun stops just above the horizon. And never moves again. Vesperon laughs. For the first time, he looks young.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_vesperon_caught_sun"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_endless"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "rewritten",
+      "text": {
+        "ko": "(이세른의 계산대로 해가 각도를 바꾼다. 아래층 계산의 방에서 이세른이 그 각도를 붙들고 있다. 해가 꼭대기가 아니라 브루나의 손등 쪽으로 기운다. 브루나가 종을 친다. 해가 진다 — 천천히. 아주 천천히. 멈춰 있던 모든 사람에게 저녁 하나만큼의 시간을 남기며.)",
+        "en": "(Following Isern's calculation, the sun changes its angle. Below, in the calculation room, Isern holds that angle steady. The sun leans not toward the summit, but toward the back of Bruna's hand. Bruna rings his bell. The sun sets — slowly. Very slowly. Leaving every stopped soul one evening's worth of time.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_rite_rewritten"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_sun_set"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "shatter",
+      "text": {
+        "ko": "(바늘이 부러진다. 해가 묶인 데 없이 떨어진다 — 한순간에. 칼레단 전체가 15년을 한꺼번에 받는다. 굳어 있던 축제 인파가… 재가 된다. 경계 밖 변경 땅에서는, 그날 밤 처음으로 해가 진다.)",
+        "en": "(The needle snaps. The sun falls, unbound — in an instant. All of Calledan receives fifteen years at once. The frozen festival crowd... becomes ash. Out in the borderlands, that night, the sun sets for the first time.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_gnomon_shattered"
+        },
+        {
+          "type": "set_flag",
+          "flag": "world_sun_set"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

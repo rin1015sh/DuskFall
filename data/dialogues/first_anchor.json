@@ -1,0 +1,98 @@
+{
+  "schema": "dialogue_v1",
+  "id": "first_anchor",
+  "note_ko": "[3-S01] 칼레단 서쪽 망루 — 첫째 닻 테반 루크(궁정 마법사). seventh_anchor_cut이면 이미 무너져 없음. 선택 지역.",
+  "speaker": {
+    "ko": "닻 테반 루크",
+    "en": "Teven Luk, the Anchor"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(망루 꼭대기. 늙은 마법사가 빛줄기에 묶여 있다. 손에 아직 지팡이를 쥐고.) 손님이 다 오는군. 15년 만에. …마지막에 오는 손님은 대개 장의사지. 자네들은?",
+        "en": "(The watchtower's top. An old mage bound by a beam, still gripping his staff.) Visitors, after fifteen years. ...The last visitors are usually undertakers. And you?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "당신을 끊으러 왔소.",
+            "en": "We've come to cut you free."
+          },
+          "goto": "cut"
+        },
+        {
+          "text": {
+            "ko": "왜 자원했소?",
+            "en": "Why did you volunteer?"
+          },
+          "goto": "why"
+        },
+        {
+          "text": {
+            "ko": "붙들고 계시오.",
+            "en": "Keep holding."
+          },
+          "goto": "keep"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "text": {
+        "ko": "왕이 울었으니까. 140년 왕 노릇에 처음으로. 리세아 왕비 기일이었지. 그 늙은이가 우는 걸 보고 나는 생각했네. 이 사람이 다시는 안 울 수 있다면, 해 하나쯤이야. (웃는다) 틀렸지. 그래도 그땐 맞았어.",
+        "en": "Because the King wept. For the first time in 140 years of reign. On Queen Lisea's death-day. Seeing that old man cry, I thought — if he never has to weep again, what's one sun? (He laughs.) I was wrong. But at the time, I was right."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_teven_why"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "text": {
+        "ko": "(빛줄기가 끊어진다. 종이 운다. 테반이 지팡이에 기대 웃는다.) 고맙네. 왕한테 전하게. 울어도 된다고.",
+        "en": "(The beam snaps. A bell tolls. Teven leans on his staff and smiles.) Thank you. Tell the King: it's all right to weep."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "first_anchor_cut"
+        },
+        {
+          "type": "xp",
+          "add": 500
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "keep",
+      "text": {
+        "ko": "그러지. 늙은이 일이 원래 붙들고 있는 거니까.",
+        "en": "Very well. Holding on is an old man's job anyway."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "first_anchor_kept"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "dialogue_v1",
+  "id": "recruit_orso",
+  "note_ko": "[1-S06] 기회주의 루트 전용 영입 — 오드릭을 협박해 얻은 서고 열쇠(act1_odric_blackmailed)로 장원 지하실을 연다. 갇힌 도굴꾼 오르소.",
+  "speaker": {
+    "ko": "오르소 케인",
+    "en": "Orso Kane"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(지하실 철창 안. 아래턱에 짧은 엄니가 솟은 회녹색 피부의 하프오크가 쇠창살에 기대 콧노래를 부른다. 손목에 사슬, 손등에 반쪽 해.) 오, 손님. 열쇠 소리가 좋네. 영주님 서고 열쇠는 금고 열쇠랑 소리가 달라. 난 그런 걸 구별하는 귀를 가졌지.",
+        "en": "(Behind the cellar bars, a grey-green half-orc with short tusks leans on the iron, humming. Chains on his wrists, half a sun on his hand.) Oh, a visitor. Nice sound, that key. The lord's archive key rings different from his vault key. I've got an ear for that sort of thing."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 12,
+          "tag": "orso_scared",
+          "line": {
+            "ko": "(통찰) 농담이 빠르다. 사흘은 굶었다.",
+            "en": "(Insight) The jokes come fast. He hasn't eaten in three days."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "누구요?",
+            "en": "Who are you?"
+          },
+          "goto": "who"
+        },
+        {
+          "text": {
+            "ko": "왜 갇혔소?",
+            "en": "Why are you locked up?"
+          },
+          "goto": "relics"
+        },
+        {
+          "text": {
+            "ko": "그 손등.",
+            "en": "That hand."
+          },
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 농담할 기운도 없어 보이는데.",
+            "en": "[Insight] You don't look like you have the strength for jokes."
+          },
+          "requires": [
+            "orso_scared"
+          ],
+          "goto": "scared"
+        },
+        {
+          "text": {
+            "ko": "꺼내 주겠소. 대신 같이 갑시다.",
+            "en": "I'll get you out. In return, you come with us."
+          },
+          "goto": "join"
+        },
+        {
+          "text": {
+            "ko": "다음에.",
+            "en": "Another time."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "text": {
+        "ko": "오르소 케인. 가수. 수집가. 법적으로는 도둑. 영주님 유물 창고에서 '수집'을 좀 하다 잡혔지.",
+        "en": "Orso Kane. Singer. Collector. Legally speaking, a thief. Got caught doing a little 'collecting' in his lordship's relic room."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "relics",
+      "text": {
+        "ko": "유물 창고. 헌납된 사람들 물건이야. 반지, 편지, 아이 신발. 저녁의 집이 '쉬러 가는 분들은 물건이 필요 없다'며 영주한테 팔지. 11년 치. …나? 나도 같은 장사를 해. 경계 안 굳은 사람들 물건을 팔아. 그래서 화가 나더라. 남이 하니까.",
+        "en": "The relic room. Things that belonged to the tithed. Rings, letters, a child's shoes. The House sells them to the lord — 'those going to rest don't need belongings.' Eleven years' worth. ...Me? I'm in the same trade. I sell the belongings of the frozen inside the border. That's why it made me angry. Seeing someone else do it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_relic_trade"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "text": {
+        "ko": "해가 흔들린 밤에. 경계 근처에서 '수집' 중이었지. 영주가 이걸 보고 눈이 반짝하더라. 저녁의 집이 낙인자를 비싸게 산대서. 날 팔 생각이었던 거지. 수집가가 수집품이 되다니.",
+        "en": "The night the sky lurched. I was out near the border, 'collecting'. When the lord saw this, his eyes lit up. The House pays well for the marked. He meant to sell me. The collector, collected."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "scared",
+      "text": {
+        "ko": "…들켰네. 사흘째 물만 먹었어. 노래는 배고플 때 더 잘 나와. 그래도.",
+        "en": "...Caught me. Three days on water. Songs come out better hungry. Still."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "text": {
+        "ko": "거래 좋지. 난 거래가 좋아. 내 몫은 — 아, 창고 얘기는 나가서 하자.",
+        "en": "A deal. I love a deal. As for my share — ah, let's talk about the relic room outside."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "열쇠는 두고 가면 안 될까? …안 되겠지.",
+        "en": "Couldn't you leave the key? ...No, I suppose not."
+      },
+      "end": true
+    }
+  ]
+}

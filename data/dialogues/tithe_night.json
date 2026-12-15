@@ -1,0 +1,365 @@
+{
+  "schema": "dialogue_v1",
+  "id": "tithe_night",
+  "note_ko": "[1-18] 헌납의 밤 — 1막 큰 갈림길(B1-1). 오드릭 바르탄. 구함(act1_refugees_saved)·넘김(act1_refugees_given)·협박(act1_odric_blackmailed). 레오닉 동행 시 평화 해결 갈래.",
+  "speaker": {
+    "ko": "오드릭 바르탄",
+    "en": "Lord Odric Vartan"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "아, 손님들. 마침 잘 왔소. 오늘 밤은 영지에 중요한 밤이니 소란은 삼가 주시오. 이 사람들은 저녁의 집으로 갑니다. 아프지 않은 곳으로.",
+        "en": "Ah, guests. Good timing. Tonight matters to this estate, so please, no fuss. These people are going to the House of Evening. Somewhere without pain."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 12,
+          "tag": "odric_lying",
+          "line": {
+            "ko": "(통찰) 줄 선 사람 대부분은 아파 보이지 않는다. 손목이 묶여 있다.",
+            "en": "(Insight) Most of those in line don't look sick. Their wrists are bound."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "이 사람들이 원해서 가는 거요?",
+            "en": "Do they want to go?"
+          },
+          "goto": "want"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 아픈 사람들이 아니군. 손이 묶였소.",
+            "en": "[Insight] They're not sick. Their hands are tied."
+          },
+          "requires": [
+            "odric_lying"
+          ],
+          "goto": "bound"
+        },
+        {
+          "text": {
+            "ko": "서고에서 장부를 봤소. 해마다 몇 명인지 다 적혀 있더군.",
+            "en": "I saw the ledger in your study. Every year, every head."
+          },
+          "requires": [
+            "tithe_ledger_found"
+          ],
+          "goto": "ledger"
+        },
+        {
+          "text": {
+            "ko": "[레오닉] (레오닉이 앞으로 나선다)",
+            "en": "[Leonic] (Leonic steps forward)"
+          },
+          "requires": [
+            "leonic_in_party"
+          ],
+          "goto": "leonic"
+        },
+        {
+          "text": {
+            "ko": "호송을 돕겠소. 대가는?",
+            "en": "We'll help with the convoy. What's it pay?"
+          },
+          "goto": "help"
+        },
+        {
+          "text": {
+            "ko": "칼로 막겠다.",
+            "en": "We'll stop this with steel."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "want",
+      "text": {
+        "ko": "원하는 사람은 없소. 원하는 게 중요하오? 경계가 오면 이 사람들은 어차피 삼켜지오. 내 영지 사람 이천 명도 같이. 일흔 명을 보내면 일 년을 법니다. 나는 셈을 할 줄 아는 영주요.",
+        "en": "None of them want it. Does that matter? When the border comes, they're swallowed anyway — along with my two thousand. Send seventy and I buy a year. I'm a lord who can count."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "bound",
+      "text": {
+        "ko": "도망치니까. 사람은 원래 좋은 걸 보고도 도망치오. (어깨를 으쓱한다) 아이가 쓴 약을 싫어한다고 약을 안 먹이지는 않지.",
+        "en": "Because they run. People run even from good things. (A shrug.) You don't stop giving a child medicine because it's bitter."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "text": {
+        "ko": "…훔쳐 봤군. (목소리가 낮아진다) 그래서? 그걸 사람들 앞에서 읽을 거요? 그럼 내 영지는 내일 불타겠지. 불타고 나면 저녁이 오고.",
+        "en": "...You've been reading. (His voice drops.) And? Read it to the crowd? Then my estate burns tomorrow. And after it burns, the evening comes."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "leonic",
+      "text": {
+        "ko": "(레오닉) 아버지. 이 사람들, 아버지가 보내신 거였습니까. 해마다. (오드릭) …들어가 있어라, 레오닉. 어른의 일이다. (레오닉) 저는 스물셋입니다, 아버지.",
+        "en": "(Leonic) Father. You sent these people. Every year. (Odric) ...Go inside, Leonic. This is a matter for grown-ups. (Leonic) I'm twenty-three, Father."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 레오닉, 네가 막아. 네 땅이기도 하다.",
+            "en": "[Persuasion] Leonic, stop him. It's your land too."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "leonic_defy",
+          "fail": "decide"
+        },
+        {
+          "text": {
+            "ko": "레오닉, 네 아버지 말이 맞다.",
+            "en": "Leonic, your father's right."
+          },
+          "goto": "leonic_stays"
+        }
+      ]
+    },
+    {
+      "id": "leonic_defy",
+      "text": {
+        "ko": "(레오닉이 모자를 벗는다. 뿔이 드러난다. 경비병 몇이 눈을 피한다.) 경비대. 줄을 풀어라. 영주의 딸로서 명한다. (오드릭이 딸을 한참 본다) …네가. 네가 나를. (그가 손을 젓는다) 풀어 줘라. 일 년. 일 년 안에 경계가 오면, 그건 네 몫이다, 레오닉.",
+        "en": "(Leonic takes off her hat. Her horns show. Some guards look away.) Guards. Untie them. I command it, as the lord's daughter. (Odric stares at his daughter a long time.) ...You. You, against me. (He waves a hand.) Let them go. One year. If the border comes within a year, that's on you, Leonic."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_refugees_saved"
+        },
+        {
+          "type": "set_flag",
+          "flag": "leonic_defied_father"
+        },
+        {
+          "type": "pacify"
+        },
+        {
+          "type": "xp",
+          "add": 250
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leonic_stays",
+      "text": {
+        "ko": "(레오닉이 모자를 더 깊이 눌러쓴다) …예. 그렇겠지요. 아버지는 영지를 지키신 분이니까. (그녀는 줄 선 사람들을 보지 않는다.)",
+        "en": "(Leonic pulls her hat lower.) ...Yes. I suppose so. Father kept the land safe. (She doesn't look at the people in line.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_stood_by_father"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "text": {
+        "ko": "그래서, 어쩌겠소. 길을 비키든지, 손을 보태든지.",
+        "en": "So. Stand aside, or lend a hand."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 다른 길이 있소. 피난민을 무장시켜 경계를 같이 지킵시다.",
+            "en": "[Persuasion] There's another way. Arm the refugees and hold the border together."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 18
+          },
+          "success": "stand_down",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[위협] 장부는 내 손에 있소. 올해 헌납은 없소.",
+            "en": "[Intimidation] The ledger's in my hands. No tithe this year."
+          },
+          "requires": [
+            "tithe_ledger_found"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "intimidation",
+            "dc": 14
+          },
+          "success": "blackmail",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "호송을 돕겠소. 대가는?",
+            "en": "We'll help with the convoy. What's it pay?"
+          },
+          "goto": "help"
+        },
+        {
+          "text": {
+            "ko": "칼로 막겠다.",
+            "en": "We'll stop this with steel."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "text": {
+        "ko": "현명하군. 호송대와 경계까지 동행해 주시오. 이렌 경이 이끌 거요. 보수는 금화 이백. 그리고 이 영지의 친구라는 이름.",
+        "en": "Wise. Escort the convoy to the border. Sir Iren leads it. Two hundred gold, and the name of friend to this house."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "좋소.",
+            "en": "Deal."
+          },
+          "goto": "given"
+        },
+        {
+          "text": {
+            "ko": "…생각이 바뀌었소.",
+            "en": "...I've changed my mind."
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "given",
+      "text": {
+        "ko": "(줄이 움직이기 시작한다. 누군가 당신을 본다. 오래. 그리고 앞을 본다.)",
+        "en": "(The line begins to move. Someone looks at you. For a long time. Then faces forward.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_refugees_given"
+        },
+        {
+          "type": "gold",
+          "add": 200
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "stand_down",
+      "text": {
+        "ko": "(오드릭이 한참 피난민들을 본다) …일 년. 일 년 안에 다른 길을 가져오시오. 못 가져오면, 그땐 내가 당신들을 보내겠소.",
+        "en": "(Odric looks at the refugees a long while.) ...A year. Bring me another way within a year. If you can't, I'll send you in their place."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_refugees_saved"
+        },
+        {
+          "type": "pacify"
+        },
+        {
+          "type": "xp",
+          "add": 250
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "blackmail",
+      "text": {
+        "ko": "(오드릭의 얼굴이 하얗게 질린다) …원하는 게 뭐요. (당신이 말한다. 그가 듣는다.) 좋소. 올해 헌납은 없소. 금화 삼백과 서고 열쇠. 그리고 당신은 그 장부를 잊는 거요. 일 년. 그 뒤엔 나도 모르오.",
+        "en": "(Odric goes pale.) ...What do you want? (You tell him. He listens.) Fine. No tithe this year. Three hundred gold and the key to my archive. And you forget that ledger. One year. After that, I make no promises."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_odric_blackmailed"
+        },
+        {
+          "type": "gold",
+          "add": 300
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "그럼 할 수 없지. 경비대!",
+        "en": "Then there's no help for it. Guards!"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_refugees_saved"
+        },
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

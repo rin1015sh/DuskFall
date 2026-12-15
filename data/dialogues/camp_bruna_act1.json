@@ -1,0 +1,189 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_bruna_act1",
+  "note_ko": "1막 캠프 대화(브루나). 악 루트 이탈 포함.",
+  "speaker": {
+    "ko": "브루나 오스케",
+    "en": "Bruna Oske"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(브루나가 허리의 작은 종을 닦는다. 닦고 또 닦는다. 울리지는 않는다.) 왜요. 장례 예약이면 다음 달까지 꽉 찼어요.",
+        "en": "(Bruna polishes the little bell at his waist. Polishes and polishes. Never rings it.) What? If it's a funeral booking, I'm full till next month."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(헌납을 도운 뒤) …브루나?",
+            "en": "(After the tithe) ...Bruna?"
+          },
+          "requires": [
+            "act1_refugees_given"
+          ],
+          "goto": "leaving"
+        },
+        {
+          "text": {
+            "ko": "그 목소리, 누구요?",
+            "en": "That voice — whose is it?"
+          },
+          "requires": [
+            "bruna_voice_answered"
+          ],
+          "goto": "voice"
+        },
+        {
+          "text": {
+            "ko": "부르지 말라고 해서 미안하오. 힘들었지?",
+            "en": "Sorry I told you not to call it. Was it hard?"
+          },
+          "requires": [
+            "bruna_voice_refused"
+          ],
+          "goto": "refused"
+        },
+        {
+          "text": {
+            "ko": "올루네는 어떤 신이오?",
+            "en": "What kind of god is Olune?"
+          },
+          "goto": "olune"
+        },
+        {
+          "text": {
+            "ko": "꿈이 뭐요? 사제 말고.",
+            "en": "What's your dream? Besides priesthood."
+          },
+          "goto": "dream"
+        },
+        {
+          "text": {
+            "ko": "종은 왜 안 울리오?",
+            "en": "Why don't you ring the bell?"
+          },
+          "goto": "bell"
+        },
+        {
+          "text": {
+            "ko": "잘 자요.",
+            "en": "Good night."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "text": {
+        "ko": "몰라요. 묻지 않았어요. 묻는 순간 대답할 것 같아서. (종을 내려놓는다) 대답이 마음에 안 들면, 그 아이 열은 누가 내려 준 게 되는 거예요?",
+        "en": "I don't know. I didn't ask. I think it'd answer the moment I did. (He sets the bell down.) And if I don't like the answer — then who broke that child's fever?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "refused",
+      "text": {
+        "ko": "힘들었죠. 근데 고마워요. 그 목소리 불렀으면 난 아마 계속 불렀을 거예요. 쉬우니까. (웃는다) 장례 사제는 쉬운 거 싫어해야 하는데.",
+        "en": "It was. But thanks. If I'd called it, I'd have kept calling. It's easy. (He laughs.) Funeral priests are supposed to hate easy."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "olune",
+      "text": {
+        "ko": "하루를 닫아 주는 엄마. 일 끝내고 신발 벗을 때 그 느낌 있죠? 아, 오늘은 끝났다. 그게 올루네예요. …요즘 아무도 신발을 못 벗어요. 하루가 안 끝나서.",
+        "en": "The mother who closes the day. You know that feeling when you finish work and take your boots off? Ah, today's done. That's Olune. ...Nobody gets to take their boots off these days. The day never ends."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "dream",
+      "text": {
+        "ko": "양조장. 동생 헤다랑. 이름도 정했어요. '하루 끝'. 장례 끝나면 다들 한잔하잖아요. 난 평생 그 한잔을 남이 따라 주는 걸 봤어요. 이젠 내가 따를 거예요. (손가락을 꼽는다) 흑맥주 하나, 꿀술 하나, 그리고 아주 쓴 거 하나. 쓴 건 장례용.",
+        "en": "A brewery. With my sister Heda. I've even picked the name: 'Day's End'. After a funeral, everyone has a drink. All my life I've watched other people pour that drink. Now I'll pour it. (He counts on his fingers.) A stout, a mead, and something very bitter. The bitter one's for funerals."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_told_brewery"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "text": {
+        "ko": "이건 하루를 닫을 때 치는 종이에요. 해가 지는 순간에. (종을 손바닥에 올린다) 해가 안 지니까 칠 때가 없죠. 15년 동안 올루네 사제들 종이 다 이래요. 닦기만 해요.",
+        "en": "This is the bell you ring to close the day. The moment the sun sets. (He sets it on his palm.) The sun doesn't set, so there's never a time to ring it. Every priest of Olune for fifteen years — same thing. We just polish them."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leaving",
+      "text": {
+        "ko": "(브루나가 이미 사제복을 갈아입었다.) 난 사람을 묻는 사람이에요. 산 사람을 묶어서 보내는 사람이 아니라. (종을 허리에 단다) 당신들 장례는… 아니에요. 그런 말은 안 할래요. 잘 있어요. 진심으로.",
+        "en": "(Bruna has already changed into his travelling robe.) I bury people. I don't tie up the living and send them off. (He hangs the bell at his waist.) Your funerals... no. I won't say that. Take care. I mean it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_left"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자요. 일어나면 안 돼요, 아침까지. 아, 아침이 없지.",
+        "en": "Sleep well. Don't get up till morning. Oh, right, there's no morning."
+      },
+      "end": true
+    }
+  ]
+}

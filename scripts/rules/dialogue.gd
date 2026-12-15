@@ -5,7 +5,7 @@ extends RefCounted
 ##     DC를 적지 않으면 기본 15, 상대가 적대면 +5, 우호면 −5.
 ##   대화 중 내성(save): 자연 20 자동 성공·자연 1 자동 실패(2단계 결정 1).
 ##   자동 판정(auto): 노드에 들어갈 때 숨은 굴림(통찰 = 지혜, 지식 = 지능). 성공하면 태그 + 추가 대사.
-##   requires: world["dialogue_tags"]·world["flags"]에 있어야 보이는 선택지(주문 해금 태그 포함).
+##   requires: world["dialogue_tags"]·world["flags"]에 있어야 보이는 선택지(주문 해금 태그 포함). "!x"는 x가 없어야 보인다.
 ##   전투 중에는 대화하지 않는다(3단계).
 
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -205,10 +205,32 @@ func _apply(effects: Array) -> void:
 
 
 func _has_all(tags: Array) -> bool:
+	return requires_met(world, tags)
+
+
+## requires 판정(선택지·긴 휴식 대화 공용). '!x' = x가 없어야. 'a|b' = 둘 중 하나라도.
+## '<이름>_in_party' = 그 이름의 생물이 파티에 살아 있음(동료 동행 선택지).
+static func requires_met(w: Dictionary, tags: Array) -> bool:
 	for t: String in tags:
-		if not world.get("dialogue_tags", {}).has(t) and not world.get("flags", {}).has(t):
+		var neg := t.begins_with("!")
+		var body := t.substr(1) if neg else t
+		var any := false
+		for k: String in body.split("|"):
+			any = any or _has_one(w, k)
+		if neg == any:
 			return false
 	return true
+
+
+static func _has_one(w: Dictionary, k: String) -> bool:
+	if w.get("dialogue_tags", {}).has(k) or w.get("flags", {}).has(k):
+		return true
+	if k.ends_with("_in_party"):
+		var who := k.trim_suffix("_in_party")
+		for c: Node in w.get("party", []):
+			if is_instance_valid(c) and not c.dead and str(c.name) == who:
+				return true
+	return false
 
 
 func _tag(t: String) -> void:

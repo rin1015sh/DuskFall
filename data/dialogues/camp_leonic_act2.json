@@ -1,0 +1,139 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_leonic_act2",
+  "note_ko": "2막 캠프 대화(레오닉). '그 밤' = [C-레오닉-2] 직후.",
+  "speaker": {
+    "ko": "레오닉 바르탄",
+    "en": "Leonic Vartan"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(레오닉이 불 곁에 앉아 있다.)",
+        "en": "(Leonic sits by the fire.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(계약을 깬 밤) 레오닉.",
+            "en": "(The night she broke the pact) Leonic."
+          },
+          "requires": [
+            "leonic_pact_broken"
+          ],
+          "goto": "broken"
+        },
+        {
+          "text": {
+            "ko": "(재협상한 밤) 레오닉.",
+            "en": "(The night she renegotiated) Leonic."
+          },
+          "requires": [
+            "leonic_pact_renegotiated"
+          ],
+          "goto": "reneg"
+        },
+        {
+          "text": {
+            "ko": "(값을 치른 밤) 레오닉.",
+            "en": "(The night she paid) Leonic."
+          },
+          "requires": [
+            "leonic_paid_with_ally"
+          ],
+          "goto": "paid"
+        },
+        {
+          "text": {
+            "ko": "예의상— 말고, 지금 어떻소?",
+            "en": "Not 'for courtesy' — how are you, really?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "text": {
+        "ko": "(모자가 없다.) 그림자가 이제 제때 움직입니다. 이상하죠. 열한 해 동안 늦는 게 정상이었는데. 아버지 땅은 이제 경계가 덮칠 겁니다. 제가 그렇게 만들었어요. …예의상 미안하다고 해야 하는데, 이번엔 진심으로 미안하지가 않습니다. 그게 무섭습니다.",
+        "en": "(No hat.) My shadow moves on time now. Strange. For eleven years, being late was normal. The border will swallow Father's land now. I did that. ...Courtesy says I should be sorry. This time, I honestly am not. That frightens me."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "reneg",
+      "text": {
+        "ko": "제 그림자는 이제 움직이지 않습니다. 걸어도, 뛰어도. 땅에 붙어서. (웃는다) 열두 살 때부터 저보다 한 발 늦던 놈이 이젠 아예 안 옵니다. 거짓말을 처음 해 봤어요. 잘했죠?",
+        "en": "My shadow doesn't move anymore. Walk, run — it stays stuck to the ground. (She laughs.) The thing that trailed a step behind me since I was twelve doesn't come at all now. First lie I ever told. Did well, didn't I?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "text": {
+        "ko": "셈을 했습니다. 하나와 이천. (모자를 더 깊이 쓴다) 아버지라면 칭찬하셨을 겁니다.",
+        "en": "I did the sums. One, and two thousand. (She pulls the hat lower.) Father would have praised me."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "…배고픕니다. 엄청. 장원에서는 배고프다는 말을 하면 안 됐거든요. 귀족은 배가 안 고픈 척해야 해서.",
+        "en": "...Hungry. Starving. At the manor I wasn't allowed to say so. Nobles have to pretend they're never hungry."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "편히 쉬십시오.",
+        "en": "Rest well."
+      },
+      "end": true
+    }
+  ]
+}

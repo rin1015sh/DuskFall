@@ -1,0 +1,165 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_iren_act2",
+  "note_ko": "2막 캠프 대화(이렌, 악 루트). '그 밤' = [C-이렌-2] 직후.",
+  "speaker": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이렌이 숨을 고른다. 오늘은 멈추지 않는다.)",
+        "en": "(Iren steadies his breathing. Tonight it doesn't stop.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(돌아선 밤) 이렌.",
+            "en": "(The night he turned) Iren."
+          },
+          "requires": [
+            "iren_turned"
+          ],
+          "goto": "turned"
+        },
+        {
+          "text": {
+            "ko": "(사람들을 깨운 밤) 이렌.",
+            "en": "(The night he woke them) Iren."
+          },
+          "requires": [
+            "iren_freed_kept"
+          ],
+          "goto": "turned"
+        },
+        {
+          "text": {
+            "ko": "(믿음을 지킨 밤) 이렌.",
+            "en": "(The night he kept faith) Iren."
+          },
+          "requires": [
+            "iren_faith_kept"
+          ],
+          "goto": "faith"
+        },
+        {
+          "text": {
+            "ko": "왕이 당신을 첫 번째로 고친다 했지.",
+            "en": "The King said he'd heal you first."
+          },
+          "requires": [
+            "bargain_for_iren"
+          ],
+          "goto": "bargain"
+        },
+        {
+          "text": {
+            "ko": "여기 음식은 어떻소?",
+            "en": "How's the food here?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "잘 자요.",
+            "en": "Good night."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "turned",
+      "text": {
+        "ko": "오늘은 안 쉬어요. 쉬면 세게 될까 봐. 남은 숨을. (웃는다) 웃기죠. 평생 시간이 멈추길 바랐는데, 이제 남은 걸 세고 있어요.",
+        "en": "I'm not resting tonight. If I rest, I'll start counting. My remaining breaths. (He laughs.) Funny, isn't it. All my life I wanted time to stop, and now I'm counting what's left."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "고향 별 얘기, 다음에 하자던 거.",
+            "en": "The story about your home star. You said next time."
+          },
+          "goto": "stars"
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "text": {
+        "ko": "…반짝이는 게 아니라 깜빡여요. 우리 별은. 숨 쉬듯이. 어릴 때 별이 숨 쉰다고 생각했어요. 그래서 저도 숨을 참으면 별이 기다려 줄 줄 알았어요.",
+        "en": "...It doesn't twinkle. It blinks. Our star. Like breathing. As a child I thought stars breathed. So I thought if I held my breath, the star would wait for me."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "faith",
+      "text": {
+        "ko": "원장님이 그러셨어요. 다 돌려받는다고. (숨이 멎는다. 오래. 다시 쉰다.) …지금 그거 봤어요? 점점 길어져요.",
+        "en": "The Abbess said so. We get it all back. (His breath stops. A long time. Resumes.) ...Did you see that? It's getting longer."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "bargain",
+      "text": {
+        "ko": "첫 번째로요. (손끝을 본다. 조금 비친다.) 첫 번째라는 말, 좋아요. 저는 한 번도 첫 번째였던 적이 없어서. 원정대에서도 마지막으로 남았을 뿐이고.",
+        "en": "First. (He looks at his fingertips. Slightly translucent.) I like that word, first. I've never been first. Even in the expedition, I was just the last one left."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "여기 음식은 다시 첫 한 입 맛만 나요. 경계 밖에서 먹은 그 스튜, 짠 거. 그게 그리워요. 이상하죠.",
+        "en": "Here everything tastes like the first bite again. That stew outside the border, the salty one. I miss it. Strange, isn't it."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자요.",
+        "en": "Good night."
+      },
+      "end": true
+    }
+  ]
+}

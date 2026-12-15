@@ -1,0 +1,129 @@
+{
+  "schema": "dialogue_v1",
+  "id": "seventh_anchor",
+  "note_ko": "[2-12] 일곱째 관문 탑 꼭대기의 닻 카스 엘스. B2-2 끊기/지키기. 어느 쪽이든 '끊으면 해넘이가 빨라진다'(진실 10·반전 2).",
+  "speaker": {
+    "ko": "닻 카스 엘스",
+    "en": "Kas Els, the Anchor"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(관문 탑 꼭대기. 젊은 기사가 반쯤 호박빛으로 굳은 채, 하늘의 해까지 이어진 빛줄기에 묶여 있다.) …사람이군. 15년 만에. 아버지가 보냈나.",
+        "en": "(The top of the gate tower. A young knight, half gone to amber, bound by a beam of light that runs all the way to the sun.) ...A person. First in fifteen years. Did my father send you?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "당신 아버지가 끊어 달라 했소.",
+            "en": "Your father asked us to cut you free."
+          },
+          "goto": "father"
+        },
+        {
+          "text": {
+            "ko": "끝내고 싶소?",
+            "en": "Do you want it to end?"
+          },
+          "goto": "want"
+        },
+        {
+          "text": {
+            "ko": "끊겠소.",
+            "en": "I'll cut it."
+          },
+          "goto": "cut"
+        },
+        {
+          "text": {
+            "ko": "아직은 아니오.",
+            "en": "Not yet."
+          },
+          "goto": "kept"
+        }
+      ]
+    },
+    {
+      "id": "father",
+      "text": {
+        "ko": "그 사람답군. 직접은 못 오고. (웃음) 끊으면 나는 끝난다. 그건 괜찮다. 문제는 — 끊으면 해가 빨리 진다는 거다. 아버지는 그걸 해방이라 믿지. 왕은 그날을 기다린다. 해가 질 때 잡으려고. 닻이 빨리 끊길수록 왕이 기다리는 날이 빨리 온다.",
+        "en": "That's him. Can't come himself. (A laugh.) If you cut it, I end. That's fine. The trouble is — cut it, and the sun sets sooner. My father calls that freedom. The King waits for that day, to catch the sun as it falls. The faster the anchors break, the sooner his day comes."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_cut_hastens"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "want",
+      "text": {
+        "ko": "…15년 동안 아무도 그걸 안 물었다. 끝내고 싶다. 하지만 원하는 것과 해야 하는 건 다르지. 아버지도 그걸 알아서 못 올라오는 거다.",
+        "en": "...Fifteen years and no one's asked me that. I want it to end. But what you want and what you must do are different. My father knows that too. That's why he can't climb up here."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "text": {
+        "ko": "고맙다. 아버지한테… 아니, 됐다. 말 안 해도 알 거다. (빛줄기가 끊어진다. 하늘이 손가락 한 마디만큼 내려앉는다. 멀리서 종이 한 번 운다. 탑 아래 관문 마을에서 누군가 숨을 몰아쉰다. 그리고 또 누군가. 카스의 얼굴에서 호박빛이 빠지고, 그는 늙지 않은 채로 눈을 감는다.)",
+        "en": "Thank you. Tell my father — no, never mind. He'll know. (The beam snaps. The sky drops a finger's width. Far off, a bell tolls once. Below the tower, in the gate village, someone gasps for breath. Then another. The amber drains from Kas's face, and he closes his eyes, unaged.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "seventh_anchor_cut"
+        },
+        {
+          "type": "set_flag",
+          "flag": "knows_cut_hastens"
+        },
+        {
+          "type": "xp",
+          "add": 300
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "kept",
+      "text": {
+        "ko": "그래. 그럼 나는 계속 붙들고 있겠다. 그게 내 일이니까. 알아 둬라 — 끊으면 해가 빨리 진다. 왕은 그걸 기다린다. 끊을 땐 그걸 알고 끊어라.",
+        "en": "All right. Then I'll keep holding. That's my job. But know this — cut, and the sun sets sooner. The King is waiting for exactly that. If you cut, cut knowing it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "seventh_anchor_kept"
+        },
+        {
+          "type": "set_flag",
+          "flag": "knows_cut_hastens"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

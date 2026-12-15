@@ -1,0 +1,84 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_iren_act3",
+  "note_ko": "3막 캠프(이렌).",
+  "speaker": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이렌이 손끝을 불빛에 비춰 본다. 빛이 손끝을 통과한다.)",
+        "en": "(Iren holds his fingertips to the firelight. The light passes through them.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "손이 비치는군.",
+            "en": "Your hand is translucent."
+          },
+          "goto": "hand"
+        },
+        {
+          "text": {
+            "ko": "내일 밤 별 얘기, 약속했지.",
+            "en": "You promised to talk about the stars tomorrow night."
+          },
+          "goto": "stars"
+        },
+        {
+          "text": {
+            "ko": "잘 자요.",
+            "en": "Good night."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "text": {
+        "ko": "내일이면 반대쪽 손도 그럴 거예요. 해가 지든 안 지든. (웃는다) 아이러니하죠. 멈춰 있어도 닳는다니. 원장님은 그걸 말 안 해 주셨어요.",
+        "en": "By tomorrow the other hand will be the same. Whether the sun sets or not. (He laughs.) Ironic, isn't it? Worn away even when stopped. The Abbess never told me that."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "text": {
+        "ko": "약속은 했죠. 지킬 수 있을지는 내일 정해져요. 제가 정하든, 누가 정하든.",
+        "en": "I promised. Whether I can keep it is decided tomorrow. Whether by me, or someone else."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자요.",
+        "en": "Good night."
+      },
+      "end": true
+    }
+  ]
+}

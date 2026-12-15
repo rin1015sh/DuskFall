@@ -1,0 +1,147 @@
+{
+  "schema": "dialogue_v1",
+  "id": "tis_ida",
+  "note_ko": "[C-티스-1] 바르탄 캠프의 과부 이다. 티스가 예전에 '남편 목소리'를 팔았던 사람. 고백(tis_widow_told) 또는 한 번 더(tis_widow_voiced — 표식이 진짜 목소리를 끌어옴).",
+  "speaker": {
+    "ko": "과부 이다",
+    "en": "Ida the Widow"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이다가 티스를 보고 손을 맞잡는다.) 당신! 그때 그 분이죠? 우리 바렌 목소리 들려준 분. 덕분에 일 년을 버텼어요. 정말로요.",
+        "en": "(Ida sees Tis and grabs her hands.) You! You're the one, aren't you? Who let me hear my Baren's voice. I got through a whole year because of you. Truly."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 14,
+          "tag": "ida_knows",
+          "line": {
+            "ko": "(통찰) 이다의 눈은 웃고 있지만, 이미 무언가를 알고 있는 눈이다.",
+            "en": "(Insight) Ida's eyes are smiling, but they already know something."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "[티스] (티스의 손이 굳는다)",
+            "en": "[Tis] (Tis's hands go stiff)"
+          },
+          "requires": [
+            "tis_in_party"
+          ],
+          "goto": "tis"
+        },
+        {
+          "text": {
+            "ko": "사람을 잘못 보셨소.",
+            "en": "You have the wrong person."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "tis",
+      "text": {
+        "ko": "(티스) …아, 네. 그랬죠. (이다) 염치없지만 한 번만 더 해 주실래요? 여기 떠나기 전에. 그 사람이 '이다야' 하고 부르는 거, 한 번만.",
+        "en": "(Tis) ...Ah, yes. That was me. (Ida) I know it's shameless, but — once more? Before I leave here. Him calling 'Ida, love', just once."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "티스, 사실대로 말해.",
+            "en": "Tis, tell her the truth."
+          },
+          "goto": "told"
+        },
+        {
+          "text": {
+            "ko": "[통찰] (이다 씨, 이미 알고 계시죠?)",
+            "en": "[Insight] (Ida, you already know, don't you?)"
+          },
+          "requires": [
+            "ida_knows"
+          ],
+          "goto": "knew"
+        },
+        {
+          "text": {
+            "ko": "티스, 한 번만 더 해 줘.",
+            "en": "Tis, do it once more."
+          },
+          "goto": "voiced"
+        }
+      ]
+    },
+    {
+      "id": "told",
+      "text": {
+        "ko": "(티스가 오래 입을 다물었다가 연다.) 그거… 저였어요. 제 목소리요. 바렌 씨 목소리 몰라요. 동네 사람들한테 말버릇 물어봐서 흉내 낸 거예요. (주머니를 턴다) 돈은 돌려드릴게요. (이다가 한참 티스를 본다.) …알았어요. 사실 알고 있었어요. 그 사람은 '이다야'라고 안 불렀거든요. '이다'라고 했지. 그래도 고마웠어요. 그 일 년은 진짜였으니까.",
+        "en": "(Tis is silent a long time, then speaks.) That... was me. My voice. I never knew Baren's voice. I asked the neighbours how he talked and copied it. (She empties her pocket.) I'll give the money back. (Ida looks at Tis for a long while.) ...I know. I knew, really. He never said 'Ida, love'. He just said 'Ida'. Still, I was grateful. That year was real."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_widow_told"
+        },
+        {
+          "type": "gold",
+          "add": -50
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "knew",
+      "text": {
+        "ko": "(이다가 웃는다.) 네. 알아요. 그래도 듣고 싶었어요. 거짓말인 거 알면서 듣는 것도… 위로가 되거든요. (티스가 고개를 숙인다.) 돈은 됐어요. 대신 진짜 이름 알려 줘요. (티스) …티스예요. 티스 마르로우.",
+        "en": "(Ida smiles.) Yes. I know. I still wanted to hear it. Hearing a lie you know is a lie... can be a comfort too. (Tis bows her head.) Keep the money. Just tell me your real name. (Tis) ...Tis. Tis Marrow."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_widow_told"
+        },
+        {
+          "type": "xp",
+          "add": 100
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "voiced",
+      "text": {
+        "ko": "(티스가 눈을 감는다. 목소리가 낮게 바뀐다. 그런데 그녀가 준비한 대사가 아니다.) '이다. 결혼식 날 내가 넘어졌을 때, 당신이 웃어서 다행이었어. 지금도 웃어.' (이다가 무너지듯 주저앉는다.) 그건… 아무한테도 말 안 한 건데. (티스가 눈을 뜬다. 얼굴이 하얗다. 장갑 밑 반원이 호박빛으로 식어 간다.)",
+        "en": "(Tis closes her eyes. Her voice drops. But these aren't the words she prepared.) 'Ida. When I fell at our wedding, I'm glad you laughed. Laugh now too.' (Ida sinks to the ground.) That's... I never told anyone that. (Tis opens her eyes. She's white. Under her glove, the half-circle cools from amber.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_widow_voiced"
+        },
+        {
+          "type": "gold",
+          "add": 20
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "아… 미안해요. 닮은 사람을.",
+        "en": "Oh... sorry. You look like someone."
+      },
+      "end": true
+    }
+  ]
+}

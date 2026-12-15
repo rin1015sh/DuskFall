@@ -1,0 +1,291 @@
+{
+  "schema": "dialogue_v1",
+  "id": "gnomon_gate",
+  "note_ko": "[3-06]·[C-레오닉-3] 해시계탑 정문 광장. 점등인 카일렌 모르(문지기 보스)와 오드릭 바르탄. 레오닉의 마지막 선택.",
+  "speaker": {
+    "ko": "점등인 카일렌 모르",
+    "en": "Kailen Mor, the Lamplighter"
+  },
+  "attitude": "hostile",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(정문 앞. 점등인이 가장 큰 등 아래 서 있다. 그 곁에 오드릭 바르탄이 저녁의 집 수사 둘과 함께 — 영지가 경계에 삼켜지는 중이라, 왕에게 마지막 헌납을 하러 왔다. 사슬에 묶인 바르탄 사람들 열.) 왔구나, 반쪽 해들. 이 문은 해 질 녘에만 열린다. 해는 지지 않지.",
+        "en": "(Before the gate. The Lamplighter stands under the largest lamp. Beside him, Odric Vartan with two House friars — his land is being swallowed, so he's come to make one last tithe to the King. Ten Vartan folk in chains.) So you've come, half-suns. This door opens only at dusk. And the sun doesn't set."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(아직이다. 성벽 아래로 물러나 마지막 밤을 보낸다)",
+            "en": "(Not yet. Fall back beneath the wall and spend one last night.)"
+          },
+          "requires": [
+            "!last_night_seen"
+          ],
+          "goto": "not_yet"
+        },
+        {
+          "text": {
+            "ko": "[레오닉] (레오닉이 앞으로 나선다)",
+            "en": "[Leonic] (Leonic steps forward)"
+          },
+          "requires": [
+            "leonic_in_party"
+          ],
+          "goto": "leonic"
+        },
+        {
+          "text": {
+            "ko": "(수사들이 문을 연다 — 저녁의 집과 왔다)",
+            "en": "(The friars open the door — you came with the House)"
+          },
+          "requires": [
+            "act3_with_house"
+          ],
+          "goto": "house_door"
+        },
+        {
+          "text": {
+            "ko": "[설득] 카일렌 모르. 궁정 점등관. 해 질 녘마다 등을 켜던 사람.",
+            "en": "[Persuasion] Kailen Mor. Court lamplighter. The man who lit the lamps every dusk."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 20
+          },
+          "success": "lamp_down",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] (계약은 깨졌다) 레오닉의 눈은 이제 당신 것이 아니오.",
+            "en": "[Persuasion] (The pact is broken) Leonic's eyes aren't yours anymore."
+          },
+          "requires": [
+            "leonic_pact_broken"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 18
+          },
+          "success": "lamp_down",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "(하수로로 돌아간다 — 회색귀 지도)",
+            "en": "(Take the sewers — Greyear map)"
+          },
+          "requires": [
+            "greyear_tunnel_map"
+          ],
+          "goto": "tunnel"
+        },
+        {
+          "text": {
+            "ko": "비켜라.",
+            "en": "Stand aside."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "leonic",
+      "text": {
+        "ko": "(오드릭) 레오닉. 네가 계약을 깼다지. 영지가 삼켜지고 있다. 이천 명이. (레오닉이 모자를 쥔다 — 또는 이미 쓰고 있지 않다.)",
+        "en": "(Odric) Leonic. They say you broke the pact. The estate is being swallowed. Two thousand people. (Leonic grips her hat — or she's no longer wearing one.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] (오드릭에게) 레오닉이 영지를 맡게 하시오.",
+            "en": "[Persuasion] (To Odric) Let Leonic take the estate."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "opened",
+          "fail": "odric_refuses"
+        },
+        {
+          "text": {
+            "ko": "레오닉, 네 아버지 방식대로 해.",
+            "en": "Leonic, do it your father's way."
+          },
+          "requires": [
+            "leonic_dark"
+          ],
+          "goto": "kept"
+        },
+        {
+          "text": {
+            "ko": "레오닉, 마지막 등불을 꺼.",
+            "en": "Leonic, put out the last lamp."
+          },
+          "goto": "lamp_out"
+        },
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "odric_refuses",
+      "text": {
+        "ko": "(오드릭) 셈을 할 줄 모르는 아이에게 이천 명을 맡기라고? (레오닉) …아버지. 셈은 제가 더 잘합니다. 이천 명을 다 살리는 셈을요. (오드릭이 처음으로 딸을 오래 본다.)",
+        "en": "(Odric) Leave two thousand to a girl who can't count? (Leonic) ...Father. I count better than you. I count all two thousand living. (For the first time, Odric looks at his daughter a long while.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 들으셨소. 그게 영주의 셈이오.",
+            "en": "[Persuasion] You heard him. That's a lord's arithmetic."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 14
+          },
+          "success": "opened",
+          "fail": "fight"
+        }
+      ]
+    },
+    {
+      "id": "opened",
+      "text": {
+        "ko": "(오드릭이 사슬 열쇠를 딸에게 건넨다. 손이 떨린다.) …네 땅이다. 네 셈대로 해라. (레오닉이 모자를 벗어 아버지 손에 쥐여 준다.) 예의상이 아니라, 진심으로요. 들어가 계십시오, 아버지. 이건 제 일입니다.",
+        "en": "(Odric hands his daughter the chain keys. His hand shakes.) ...It's your land. Count it your way. (Leonic takes off her hat and puts it in her father's hand.) Not out of courtesy — I mean it. Go inside, Father. This is my work now."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_opened_land"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(점등인을 본다)",
+            "en": "(Look at the Lamplighter)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "kept",
+      "text": {
+        "ko": "(레오닉이 모자를 고쳐 쓴다.) 아버지. 열은 적습니다. 이번엔 제가 고르겠습니다. (오드릭이 웃는다.) 그래. 그래야 내 딸이지. (점등인이 레오닉에게 고개를 숙인다. 그녀의 그림자가 늦지 않고 함께 숙인다.)",
+        "en": "(Leonic straightens her hat.) Father. Ten is too few. This time I'll choose. (Odric smiles.) Yes. That's my daughter. (The Lamplighter bows to Leonic. Her shadow bows with her, not a beat late.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_kept_tithe"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "lamp_out",
+      "text": {
+        "ko": "(레오닉이 가장 큰 등으로 걸어간다. 손을 뻗어 불꽃을 쥔다.) 열두 살 때 켜 주신 불이죠. 이제 끄겠습니다. (불이 꺼진다. 점등인의 몸이 반으로 흐려진다. 레오닉이 무릎을 꿇는다. 숨이 가쁘다.) …예의상, 괜찮다고 하겠습니다.",
+        "en": "(Leonic walks to the largest lamp. Reaches out and grips the flame.) You lit this for me when I was twelve. I'm putting it out now. (The flame dies. The Lamplighter's body fades by half. Leonic falls to her knees, breathing hard.) ...For courtesy's sake — I'm fine."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_lamp_out"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(점등인과 싸운다 — 반쯤 사라졌다)",
+            "en": "(Fight the Lamplighter — he's half gone)"
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "house_door",
+      "text": {
+        "ko": "(수사들이 정문의 빗장을 푼다. 점등인이 그들을 보다 등불을 내린다.) …저녁의 집이 연다면 열리는 거지. 올라가라. 꼭대기에서 왕께서 기다리신다.",
+        "en": "(The friars lift the gate's bar. The Lamplighter watches, then lowers his lamp.) ...If the House opens it, it opens. Go up. The King waits at the top."
+      },
+      "effects": [
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "lamp_down",
+      "text": {
+        "ko": "(점등인의 손에서 등이 흔들린다.) …해 질 녘마다. 그래. 그랬지. 궁의 등은 서른일곱 개였다. 마지막 해넘이 날 서른여섯 개를 켰는데— (등을 내려놓는다) 마지막 하나는 켜지 못했다. 해가 지지 않아서. (그가 옆으로 비킨다.)",
+        "en": "(The lamp wavers in the Lamplighter's hand.) ...Every dusk. Yes. I did. The palace had thirty-seven lamps. On the day of the last sunset I'd lit thirty-six — (He sets the lamp down.) I never lit the last one. The sun didn't set. (He steps aside.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "lamplighter_yielded"
+        },
+        {
+          "type": "pacify"
+        },
+        {
+          "type": "xp",
+          "add": 800
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "tunnel",
+      "text": {
+        "ko": "(그루샥이 그려 준 지도대로 하수로를 따라간다. 버섯이 길을 비춘다. 해시계탑 지하로 나온다.)",
+        "en": "(You follow the map Grushak drew, through the sewers. Mushrooms light the way. You emerge beneath the Gnomon.)"
+      },
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "그럼 등을 들지.",
+        "en": "Then I'll raise my lamp."
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "not_yet",
+      "text": {
+        "ko": "(점등인이 등불을 조금 낮춘다.) 가라. 문은 도망가지 않는다. 종도 오늘 밤은 한 번 더 참아 주겠지. …마지막 밤은 길게 보내라. 다들 그걸 후회하더군.",
+        "en": "(The Lamplighter lowers his lantern a little.) Go. The gate isn't going anywhere. The bell will hold its breath one more night. ...Make the last night a long one. Everyone regrets not doing so."
+      },
+      "end": true
+    }
+  ]
+}

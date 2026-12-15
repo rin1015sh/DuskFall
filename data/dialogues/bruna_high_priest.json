@@ -1,0 +1,89 @@
+{
+  "schema": "dialogue_v1",
+  "id": "bruna_high_priest",
+  "note_ko": "[C-브루나-3 변형] bruna_voice_embraced — 해시계탑 4층의 저녁의 대사제 브루나(적).",
+  "speaker": {
+    "ko": "저녁의 대사제 브루나",
+    "en": "Bruna, High Priest of Evening"
+  },
+  "attitude": "hostile",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(흰 사제복. 허리의 종에 천을 감아 소리를 막았다. 손등이 호박빛으로 탄다.) 왔네요. 올라가지 마요. 해가 지면 다들 죽어요. 장례가 너무 많아. 나 이제 그거 못 해요.",
+        "en": "(White robes. Cloth wrapped around the bell at his waist to silence it. The back of his hand burns amber.) You came. Don't go up. If the sun sets, everyone dies. Too many funerals. I can't do that anymore."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 양조장 이름이 뭐였지?",
+            "en": "[Persuasion] What was the brewery called?"
+          },
+          "requires": [
+            "bruna_told_brewery"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 15
+          },
+          "success": "brewery",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] 당신이 그 목소리를 부른 건 미오 때문이었소. 이건 미오를 멈추려는 손이오.",
+            "en": "[Persuasion] You called that voice for Mio. This hand wants to stop Mio forever."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 18
+          },
+          "success": "brewery",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "비켜, 브루나.",
+            "en": "Move, Bruna."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "brewery",
+      "text": {
+        "ko": "(종이 그 손에서 미끄러진다. 감았던 천이 풀린다. 종이 바닥에 떨어지며 운다.) …하루 끝. 하루 끝이었어요. (그가 계단에 주저앉는다.) 올라가요. 난 여기서… 장례 노래 연습이나 할게요.",
+        "en": "(The bell slips from his hand. The cloth unwinds. It hits the floor and rings.) ...Day's End. It was Day's End. (He sits down on the stairs.) Go up. I'll stay here and... practise the funeral song."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_put_down_bell"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "미안해요. 진짜로.",
+        "en": "I'm sorry. Really."
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

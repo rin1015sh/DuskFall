@@ -1,0 +1,84 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_isern_act3",
+  "note_ko": "3막 캠프(이세른) — 계산의 방 전.",
+  "speaker": {
+    "ko": "이세른 몰라스",
+    "en": "Isern Molas"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이세른이 분필 하나를 손안에서 굴린다.)",
+        "en": "(Isern rolls a stick of chalk in her palm.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "마렌을 만나면 뭐라고 할 거요?",
+            "en": "What will you say to Maren?"
+          },
+          "goto": "maren"
+        },
+        {
+          "text": {
+            "ko": "분필은 왜?",
+            "en": "Why the chalk?"
+          },
+          "goto": "chalk"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "maren",
+      "text": {
+        "ko": "'고맙다.' 연습하고 있소. (한숨) 그런데 그 사람은 분명 '순서가 틀렸어'라고 할 거요. 미안이 먼저라고. 그 사람은 늘 내 순서를 고쳤지.",
+        "en": "'Thank you.' I'm practising. (A sigh.) But he'll surely say, 'Wrong order.' That sorry comes first. He always corrected my order."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "chalk",
+      "text": {
+        "ko": "15년 전의 식을 고치려면 분필이 필요하오. 잉크로 쓴 건 지울 수 없으니까. …사람도 그런가 생각 중이오.",
+        "en": "To correct a fifteen-year-old equation, you need chalk. What's written in ink can't be erased. ...I'm wondering whether people are the same."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "(분필이 손안에서 멈춘다.)",
+        "en": "(The chalk stops in her hand.)"
+      },
+      "end": true
+    }
+  ]
+}

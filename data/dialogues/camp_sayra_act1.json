@@ -1,0 +1,219 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_sayra_act1",
+  "note_ko": "[C-사이라-1] 1막 캠프 대화. 장갑의 비밀(단장에게 말할지), 관문 마을 출신, 토르방을 알아봄.",
+  "speaker": {
+    "ko": "사이라 벨",
+    "en": "Sayra Bell"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(사이라가 활을 닦는다. 닦고 또 닦는다.)",
+        "en": "(Sayra polishes her bow. Again and again.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "장갑 일, 단장한테 언제 말할 거요?",
+            "en": "When will you tell the Commander about the glove?"
+          },
+          "goto": "secret"
+        },
+        {
+          "text": {
+            "ko": "어디 출신이오?",
+            "en": "Where are you from?"
+          },
+          "goto": "origin"
+        },
+        {
+          "text": {
+            "ko": "토르방이 일곱째 관문 경비병이었다던데.",
+            "en": "Torvan says he was a guard at the Seventh Gate."
+          },
+          "requires": [
+            "torvan_in_party",
+            "sayra_told_origin"
+          ],
+          "goto": "torvan"
+        },
+        {
+          "text": {
+            "ko": "활은 왜 그렇게 닦소?",
+            "en": "Why do you polish that bow so much?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "secret",
+      "text": {
+        "ko": "모르겠어. 단장님은 열네 살짜리 부랑아를 거둬서 키운 사람이야. 그 사람한테 '저도 쏴야 할 사람이에요'라고 어떻게 말해?",
+        "en": "I don't know. He took in a fourteen-year-old street rat and raised her. How do I tell that man, 'I'm one of the ones you have to shoot'?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 직접 말해. 숨기면 더 아프다.",
+            "en": "[Persuasion] Tell him yourself. Hiding it hurts more."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "success": "will_tell",
+          "fail": "not_yet"
+        },
+        {
+          "text": {
+            "ko": "말하지 마. 네 일이야.",
+            "en": "Don't. It's your business."
+          },
+          "goto": "kept"
+        }
+      ]
+    },
+    {
+      "id": "will_tell",
+      "text": {
+        "ko": "(활을 내려놓는다.) …경계 안에서 만나면 말할게. 내 입으로. 맞아. 다른 사람 입으로 들으면 단장님은 더 아플 거야.",
+        "en": "(She sets down the bow.) ...When we meet him inside the border, I'll tell him. Myself. You're right. Hearing it from someone else would hurt him more."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sayra_will_tell"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "not_yet",
+      "text": {
+        "ko": "…생각해 볼게. 그 말, 맞는 말인 건 알아.",
+        "en": "...I'll think about it. I know you're right."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "kept",
+      "text": {
+        "ko": "(작게 웃는다.) 고마워. 그런 말 해 준 사람 처음이야. 재망토에선 다들 '맹세가 먼저'라고 하거든.",
+        "en": "(A small laugh.) Thanks. First time anyone's said that. In the Ashcloaks, it's always 'the oath comes first'."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sayra_secret_kept"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "text": {
+        "ko": "일곱째 관문 마을. 열네 살 때까지. 그날 저녁에 빠져나왔어. 문이 닫히기 직전에. …그 얘긴 다음에.",
+        "en": "The Seventh Gate village. Until I was fourteen. I got out that evening, just before the gate shut. ...Another time."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sayra_told_origin"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "torvan",
+      "text": {
+        "ko": "(사이라가 얼어붙는다.) …그래? (모닥불 건너 토르방을 오래 본다.) 그 문 닫던 사람 얼굴, 나 기억하는데. 아니야. 아닐 거야. 그 사람은… 수염이 없었어.",
+        "en": "(Sayra freezes.) ...Really? (She stares across the fire at Torvan for a long time.) I remember the face of the man who shut that gate. No. It can't be. That man... didn't have a beard."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sayra_recognized_torvan"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "닦는 동안엔 아무도 말 안 걸거든. 지금 너 빼고.",
+        "en": "No one talks to you while you're polishing. Except you, apparently."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자. 보초는 내가 설게. 원래 잠이 없어.",
+        "en": "Sleep. I'll take the watch. I never sleep much anyway."
+      },
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_orso_act2",
+  "note_ko": "2막 캠프 대화(오르소). '그 밤' = [C-오르소-2] 직후.",
+  "speaker": {
+    "ko": "오르소 케인",
+    "en": "Orso Kane"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(오르소가 류트를 무릎에 올려놓고 치지 않는다.)",
+        "en": "(Orso has his lute on his knee and isn't playing.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "은방울을 줬다며.",
+            "en": "You gave away the silver bell."
+          },
+          "requires": [
+            "orso_confessed"
+          ],
+          "goto": "confessed"
+        },
+        {
+          "text": {
+            "ko": "거짓말, 잘하던데.",
+            "en": "You lied well."
+          },
+          "requires": [
+            "orso_lied"
+          ],
+          "goto": "lied"
+        },
+        {
+          "text": {
+            "ko": "돈으로 해결했군.",
+            "en": "You settled it with money."
+          },
+          "requires": [
+            "orso_paid_off"
+          ],
+          "goto": "paid"
+        },
+        {
+          "text": {
+            "ko": "창고 물건을 챙긴 거, 후회 안 하오?",
+            "en": "No regrets about taking the relics?"
+          },
+          "requires": [
+            "orso_took_loot"
+          ],
+          "goto": "took"
+        },
+        {
+          "text": {
+            "ko": "수도가 가까워지는군.",
+            "en": "The capital's getting close."
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "confessed",
+      "text": {
+        "ko": "엄마가 열여섯 살 생일에 줬어. 노래하는 놈은 목에 방울 하나쯤 달아야 한다고. 성가대 종소리 대신이라나. 15년 동안 안 팔았어. 그게 내 마지막 재산이었는데. …가벼워졌네. 이상하게.",
+        "en": "Mother gave it to me on my sixteenth birthday. Said a singer ought to wear a bell at his throat. Instead of the choir bells, she said. Fifteen years and I never sold it. It was the last thing I owned. ...I feel lighter. Strangely."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "lied",
+      "text": {
+        "ko": "원래 잘했어. 그게 문제야. 그 사람이 '노래는 좋았다고 전해 달라'고 했잖아. 그 말이 거짓말보다 오래 남네.",
+        "en": "I've always been good at it. That's the problem. He said, 'Tell him the song was good.' That line is outlasting the lie."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "text": {
+        "ko": "돈은 해결이 아니라 미뤄 두는 거야. 나 그거 잘 알아. 장사꾼이니까. 그 여자, 금화를 쥔 채로 몇 년을 더 서 있을까.",
+        "en": "Money doesn't settle anything, it postpones it. I know that well. I'm a merchant. How many more years will she stand there holding gold?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "took",
+      "text": {
+        "ko": "창고 물건? 반은 팔았어. 반은… 아직 가방에 있어. 털실 모자 하나 빼고. 그건 두고 왔잖아. 왜 그랬는지 모르겠어.",
+        "en": "The relics? Sold half. The other half's... still in my pack. Except the knitted cap. I left that one. Don't know why."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "응. 매년 조금씩 가까워졌는데, 이번엔 한 번에 가네. 엄마한테 뭐라고 하지. '나 왔어'? 15년 늦게?",
+        "en": "Yeah. Every year I crept a little closer, and now we're going all at once. What do I say to her? 'I'm home'? Fifteen years late?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자.",
+        "en": "Night."
+      },
+      "end": true
+    }
+  ]
+}

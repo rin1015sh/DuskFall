@@ -1,0 +1,113 @@
+{
+  "schema": "dialogue_v1",
+  "id": "iren_convoy",
+  "note_ko": "[C-이렌-1] 악 루트: 헌납 호송 길. 가고 싶지 않다는 노인 하스킨. 놓아주기(iren_let_one_go)/끝까지(iren_convoy_complete). 이렌 영입.",
+  "speaker": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(경계 앞 마지막 언덕. 줄 중간의 노인이 주저앉는다.) (노인 하스킨) 난 안 가오. 아파도 좋소. 손녀가 바르탄에 있소. 아파도 손녀 얼굴 보다 죽겠소. (이렌이 무릎을 꿇고 그의 손을 잡는다. 그리고 당신을 본다.)",
+        "en": "(The last hill before the border. An old man in the middle of the line sits down.) (Old Haskin) I won't go. I don't care if it hurts. My granddaughter's in Vartan. I'd rather hurt and die looking at his face. (Iren kneels and takes his hand. Then he looks at you.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "그 노인은 보내 줍시다.",
+            "en": "Let the old man go."
+          },
+          "goto": "let_go"
+        },
+        {
+          "text": {
+            "ko": "끝까지 데려갑시다. 약속은 약속이오.",
+            "en": "We take him. A deal's a deal."
+          },
+          "goto": "complete"
+        },
+        {
+          "text": {
+            "ko": "당신은 어떻게 하고 싶소?",
+            "en": "What do you want to do?"
+          },
+          "goto": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "text": {
+        "ko": "(이렌이 놀란 얼굴을 한다. 누가 그걸 묻는 게 처음인 얼굴.) 저요? …저는 데려가고 싶어요. 그게 자비니까. 그런데 이분 눈이 저를 닮았네요. 죽는 게 무서운 눈. 그러니까 — 모르겠어요. 당신이 정해 주세요.",
+        "en": "(Iren looks surprised — like no one has ever asked him that.) Me? ...I want to take him. That's mercy. But his eyes look like mine. Eyes afraid of dying. So — I don't know. You decide."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "보내 줍시다.",
+            "en": "Let him go."
+          },
+          "goto": "let_go"
+        },
+        {
+          "text": {
+            "ko": "데려갑시다.",
+            "en": "Take him."
+          },
+          "goto": "complete"
+        }
+      ]
+    },
+    {
+      "id": "let_go",
+      "text": {
+        "ko": "(긴 침묵. 숨이 멎었다가 다시 쉰다.) …한 명쯤은. 저녁은 한 명쯤은 기다릴 수 있으니까요. (노인의 줄을 풀어 준다. 노인이 비틀거리며 언덕을 내려간다. 이렌이 그 뒷모습을 끝까지 본다.) 경계 안까지 같이 가요. 원장님께 당신들을 소개해 드릴게요. 낙인을 거둬 주실 거예요.",
+        "en": "(A long silence. His breath stops, then starts.) ...One, perhaps. The evening can wait for one. (He unties his rope. The old man stumbles down the hill. Iren watches him until he's gone.) Come with me into the border. I'll introduce you to the Abbess. She'll lift your marks."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_let_one_go"
+        },
+        {
+          "type": "set_flag",
+          "flag": "iren_recruited"
+        },
+        {
+          "type": "recruit"
+        },
+        {
+          "type": "xp",
+          "add": 100
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "complete",
+      "text": {
+        "ko": "그래요. 그게 자비예요. (노인의 손을 다시 잡는다) 아프지 않을 거예요. 정말이에요. 저도 그랬으니까. (노인이 운다. 이렌은 손을 놓지 않는다.) …경계 안까지 같이 가요. 원장님께 소개해 드릴게요.",
+        "en": "Yes. That's mercy. (He takes his hand again.) It won't hurt. I promise. It didn't for me. (The old man weeps. Iren doesn't let go.) ...Come with me into the border. I'll introduce you to the Abbess."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_convoy_complete"
+        },
+        {
+          "type": "set_flag",
+          "flag": "iren_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

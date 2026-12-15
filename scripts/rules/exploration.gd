@@ -416,6 +416,7 @@ func tick() -> void:
 		return
 	if world.get("turns") != null:
 		world["turns"].tick()
+	record_story_deaths()
 	check_zone_rewards()
 	_decay_awareness()
 	var grid: Node = world["grid"]
@@ -476,6 +477,28 @@ func _decay_awareness() -> void:
 			if a["turns"] >= (SUSPICIOUS_TURNS if st == "suspicious" else SEARCHING_TURNS):
 				o.awareness.erase(k)
 				Dice.log_text("%s: 경계를 푼다" % o.label())
+
+
+# ---------- 이야기 인물의 죽음 ----------
+
+## story_id가 있는 NPC가 죽어 있으면 flags["dead_<id>"]와 death_flags를 켠다(2026-12-15, H13).
+## 파티(동료)는 빼고 센다 — 동료는 캠프에서 되살아나므로 죽음이 이야기 상태가 아니다.
+## 대화 없이 시작한 전투·한 방 처치·숨은 공격으로 죽은 경우도 다음 틱에 기록된다. 몇 번 불러도 같다.
+func record_story_deaths() -> void:
+	var changed := false
+	for o: Node in world["grid"].creatures():
+		if not o.dead or o.team == "party" or not o.has_meta("story_id"):
+			continue
+		if not world.has("flags"):
+			world["flags"] = {}
+		var keys: Array = ["dead_" + str(o.get_meta("story_id"))]
+		keys.append_array(o.get_meta("death_flags", []))
+		for k in keys:
+			if not world["flags"].has(str(k)):
+				world["flags"][str(k)] = true
+				changed = true
+	if changed:
+		load("res://scripts/rules/quests.gd").apply_flags(world)
 
 
 # ---------- 구역 보상 ----------

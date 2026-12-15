@@ -1,0 +1,224 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_leonic_act1",
+  "note_ko": "[C-레오닉-1] 헌납 뒤 캠프 대화. 아버지에게 맞섰는지·남았는지에 따라. leonic_dark 판정. 계약 첫 고백.",
+  "speaker": {
+    "ko": "레오닉 바르탄",
+    "en": "Leonic Vartan"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(레오닉이 모자를 무릎에 올려놓고 앉아 있다. 불빛에 뿔 그림자가 길다 — 그리고 그 그림자가 반 박자 늦게 흔들린다.) 아, 예. 앉으십시오. 예의상… 아니, 그냥 앉으세요.",
+        "en": "(Leonic sits with her hat on her knee. The firelight throws long horn-shadows — which sway half a beat late.) Ah, yes. Please, sit. For courtesy's — no. Just sit."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "아버지에게 맞선 거, 괜찮소?",
+            "en": "Standing up to your father — are you all right?"
+          },
+          "requires": [
+            "leonic_defied_father"
+          ],
+          "goto": "defied"
+        },
+        {
+          "text": {
+            "ko": "아버지 편에 섰더군.",
+            "en": "You stood with your father."
+          },
+          "requires": [
+            "leonic_stood_by_father"
+          ],
+          "goto": "stood"
+        },
+        {
+          "text": {
+            "ko": "'레오닉에게는 말하지 말 것.' 장부의 그 줄.",
+            "en": "'Do not tell Leonic.' That line in the ledger."
+          },
+          "requires": [
+            "tithe_ledger_found"
+          ],
+          "goto": "ledger"
+        },
+        {
+          "text": {
+            "ko": "모자 안 덥소?",
+            "en": "Isn't the hat hot?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Get some rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "defied",
+      "text": {
+        "ko": "괜찮지 않습니다. 예의상 괜찮다고 해야 하는데. (모자를 만지작거린다) 모자를 벗고 서 있던 게 처음이었어요. 다들 제 뿔을 봤죠. 아무도 웃지 않았습니다. …아버지만 빼고 모두가 저를 봤어요. 아버지는 줄 선 사람들을 보고 계셨죠. 끝까지.",
+        "en": "I'm not. Courtesy says I should be. (She fiddles with the hat.) That was the first time I've stood bareheaded in front of people. Everyone saw my horns. No one laughed. ...Everyone looked at me except Father. He was looking at the people in line. To the end."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_hat_off"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "stood",
+      "text": {
+        "ko": "(모자를 깊이 눌러쓴다.) 예. 아버지는 영지를 지키신 분이니까요.",
+        "en": "(She pulls the hat low.) Yes. Father kept the land safe."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 그게 정말 네 뜻이었나?",
+            "en": "[Persuasion] Was that really what you wanted?"
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "success": "doubts",
+          "fail": "hardens"
+        },
+        {
+          "text": {
+            "ko": "그게 맞소. 셈을 할 줄 아는 건 죄가 아니오.",
+            "en": "That was right. Knowing how to count isn't a crime."
+          },
+          "goto": "dark"
+        }
+      ]
+    },
+    {
+      "id": "doubts",
+      "text": {
+        "ko": "(그녀가 오래 대답하지 않는다.) …모르겠습니다. 열두 살 때부터 저는 아버지 땅을 제가 지키는 줄 알았어요. 오늘 그게 아니란 걸 알았는데, 아는 것과 아버지에게 맞서는 건 다른 일이더군요. (모자를 벗는다) 다음엔… 다음엔 벗고 서 보겠습니다. 아마도.",
+        "en": "(She doesn't answer for a long time.) ...I don't know. Since I was twelve, I thought I was the one keeping Father's land safe. Today I learned I wasn't. But knowing and standing against him are different things. (She takes off the hat.) Next time... next time I'll try standing bareheaded. Perhaps."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_doubts_father"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "hardens",
+      "text": {
+        "ko": "예의상, 그렇다고 하겠습니다. (그 뒤로 그녀는 그 밤 내내 모자를 벗지 않는다.)",
+        "en": "For courtesy's sake, I'll say so. (She doesn't take the hat off for the rest of the night.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "dark",
+      "text": {
+        "ko": "(레오닉의 얼굴에서 무언가가 조용히 꺼진다. 그리고 다른 것이 켜진다.) …그렇죠. 셈. 일흔과 이천. 아버지가 옳았습니다. 저도 셈을 배워야겠군요. (그녀의 그림자가 이번엔 늦지 않고 함께 고개를 끄덕인다.)",
+        "en": "(Something goes quietly out in Leonic's face. Something else comes on.) ...Of course. Counting. Seventy and two thousand. Father was right. I suppose I should learn to count too. (This time her shadow nods with her, not a beat late.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_dark"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "text": {
+        "ko": "…'그 애는 이걸로 경계가 멈춘 줄 안다.' (웃음 비슷한 소리) 예. 저는 정말 그렇게 믿었습니다. 열두 살 때 계약을 했거든요. 그림자하고. (손을 든다. 멈춘다.) 아니요. 지금은 말씀 못 드리겠습니다. 예의상이 아니라, 정말로 아직 못 하겠어요.",
+        "en": "...'The girl thinks she's the reason the border stopped.' (Something like a laugh.) Yes. I truly believed it. I made a pact when I was twelve. With a shadow. (She raises a hand. Stops.) No. I can't tell you now. Not out of courtesy — I truly can't, yet."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "leonic_pact_mentioned"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "덥습니다. 예의상, 안 덥다고 하겠습니다.",
+        "en": "It's hot. For courtesy's sake, I'll say it isn't."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "편히 쉬십시오. 예의상이 아니라 진심으로요.",
+        "en": "Rest well. Not out of courtesy. I mean it."
+      },
+      "end": true
+    }
+  ]
+}

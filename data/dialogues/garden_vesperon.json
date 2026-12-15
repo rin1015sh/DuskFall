@@ -1,0 +1,344 @@
+{
+  "schema": "dialogue_v1",
+  "id": "garden_vesperon",
+  "note_ko": "[2-15] 호박 정원 — 베스페론 첫 직접 대면(진실 9). B2-4 끝까지 듣기·거부·동료 소원 거래.",
+  "speaker": {
+    "ko": "베스페론",
+    "en": "Vesperon"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(정원. 꿈에서 본 그대로. 이번엔 꽃잎이 진짜로 떠 있다. 노인이 돌아본다. 백발 위에 가는 금관.) 왔구나. 이번엔 걸어서. 앉아라. 이제 이름을 말해도 되겠지. 베스페론이다. 에셀모어의 왕이었고, 아직 그렇다.",
+        "en": "(The garden, exactly as in the dream. This time the petals truly hang in the air. The old man turns. A thin gold circlet on his white hair.) You've come. On foot, this time. Sit. I suppose I may tell you my name now. Vesperon. I was the king of Ethelmore, and I still am."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 16,
+          "tag": "vesperon_sincere",
+          "line": {
+            "ko": "(통찰) 그는 한 마디도 거짓말을 하지 않는다. 다만 무언가를 말하지 않는다.",
+            "en": "(Insight) He hasn't told a single lie. But he's leaving something out."
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vesperon_met"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "왜 해를 멈췄소?",
+            "en": "Why did you stop the sun?"
+          },
+          "goto": "why1"
+        },
+        {
+          "text": {
+            "ko": "내 손의 이 점은 뭐요?",
+            "en": "What is this dot on my hand?"
+          },
+          "goto": "wick"
+        },
+        {
+          "text": {
+            "ko": "[토르방] 리네를 돌려줄 수 있소?",
+            "en": "[Torvan] Can you give Rine back?"
+          },
+          "requires": [
+            "torvan_in_party"
+          ],
+          "goto": "b_torvan"
+        },
+        {
+          "text": {
+            "ko": "[이세른] 마렌을 놓아줄 수 있소?",
+            "en": "[Isern] Can you free Maren?"
+          },
+          "requires": [
+            "isern_in_party"
+          ],
+          "goto": "b_isern"
+        },
+        {
+          "text": {
+            "ko": "[이렌] 이렌의 병을 고칠 수 있소?",
+            "en": "[Iren] Can you cure Iren?"
+          },
+          "requires": [
+            "iren_in_party"
+          ],
+          "goto": "b_iren"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 말하지 않는 게 있군.",
+            "en": "[Insight] There's something you're not saying."
+          },
+          "requires": [
+            "vesperon_sincere"
+          ],
+          "goto": "hidden"
+        },
+        {
+          "text": {
+            "ko": "당신을 막겠소.",
+            "en": "I'll stop you."
+          },
+          "goto": "defied"
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "text": {
+        "ko": "(그가 웃는다.) 늙은이는 늘 조금 남겨 둔다고 했지. 남겨 둔 건 — 해를 잡는 손이 내 손이 아니어도 좋다는 말의 뜻이다. 그날 알게 될 거다.",
+        "en": "(He smiles.) I said old men always keep a little back. What I've kept back is what it means when I say the hand that catches the sun needn't be mine. You'll learn on the day."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "why1",
+      "text": {
+        "ko": "나는 140년 동안 해마다 이름을 읽었다. 큰 해넘이제 날, 그해 죽은 이들의 이름을. 왕비 리세아. 첫째. 둘째. 셋째. 손자. 스승. 사람들은 그걸 슬픔이라 부르지만, 나는 그걸 세금이라 불렀다. 올루네는 해마다 거둬 갔다. 묻지도 않고.",
+        "en": "For a hundred and forty years I read names. Every year at the Great Sunset rite, the names of that year's dead. Queen Lisea. My first child. My second. My third. A grandson. My teacher. People call it grief. I called it a tax. Every year, Olune collected. Without asking."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(계속 듣는다)",
+            "en": "(Keep listening)"
+          },
+          "goto": "why2"
+        },
+        {
+          "text": {
+            "ko": "당신을 막겠소.",
+            "en": "I'll stop you."
+          },
+          "goto": "defied"
+        }
+      ]
+    },
+    {
+      "id": "why2",
+      "text": {
+        "ko": "모든 고통은 끝에서 온다. 굶주림도 끝이 두려워서고, 전쟁도 남의 끝을 가져와서다. 끝을 없애면 고통의 뿌리가 없어진다. 그래서 나는 올루네의 자리에 앉으려 한다. 하루를 닫는 손의 자리에. 그리고 다시는 닫지 않을 거다.",
+        "en": "All suffering comes from endings. Hunger is fear of the end; war is taking someone else's. Remove endings and you remove the root of suffering. So I mean to take Olune's seat. The seat of the hand that closes the day. And I will never close it again."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_vesperon_goal"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(끝까지 듣는다)",
+            "en": "(Hear him out)"
+          },
+          "goto": "why3"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 멈춘 사람들이 닳고 있소. 알고 있지?",
+            "en": "[Insight] The stopped people are wearing away. You know, don't you?"
+          },
+          "requires": [
+            "house_truth_seen"
+          ],
+          "goto": "fade"
+        },
+        {
+          "text": {
+            "ko": "당신을 막겠소.",
+            "en": "I'll stop you."
+          },
+          "goto": "defied"
+        }
+      ]
+    },
+    {
+      "id": "fade",
+      "text": {
+        "ko": "안다. 그들의 남은 시간이 내 손이 될 것이다. 그리고 내가 신이 되면 돌려준다. 하나도 빠짐없이.",
+        "en": "I know. Their remaining time will become my hand. And when I'm a god, I'll return it. Every moment."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "돌려받은 그들은 어떻게 되오?",
+            "en": "And what becomes of them?"
+          },
+          "goto": "fade2"
+        }
+      ]
+    },
+    {
+      "id": "fade2",
+      "text": {
+        "ko": "그 순간에 머문다. 영원히. 고통 없이. 아이는 아이로, 연인은 연인으로. (꽃잎 하나를 손끝으로 받친다) …너는 그게 사는 게 아니라고 말하려는구나. 너는 아직 젊어서 그 말을 쉽게 하는 거다.",
+        "en": "They stay in that moment. Forever. Without pain. The child stays a child, the lovers stay lovers. (He holds up a petal with a fingertip.) ...You're about to say that isn't living. You say it easily because you're still young."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(끝까지 듣는다)",
+            "en": "(Hear him out)"
+          },
+          "goto": "why3"
+        }
+      ]
+    },
+    {
+      "id": "why3",
+      "text": {
+        "ko": "나는 신이 되고 싶은 게 아니다. 나는 늙었다. 해를 잡는 손이 내 손이 아니어도 좋다. 끝이 없는 세상이면 된다. (당신을 본다) 기억해 둬라. 그날이 오면 묻겠다.",
+        "en": "I don't want to be a god. I'm old. The hand that catches the sun needn't be mine. A world without endings is enough. (He looks at you.) Remember that. When the day comes, I'll ask you."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(고개를 끄덕인다)",
+            "en": "(Nod)"
+          },
+          "goto": "heard"
+        },
+        {
+          "text": {
+            "ko": "그날 당신을 막겠소.",
+            "en": "On that day, I'll stop you."
+          },
+          "goto": "defied"
+        }
+      ]
+    },
+    {
+      "id": "heard",
+      "text": {
+        "ko": "들어 줘서 고맙다. 140년 동안 아무도 내 말을 끝까지 듣지 않았다. 다들 내가 읽는 이름만 들었지. …가거라. 정원은 늘 여기 있다.",
+        "en": "Thank you for listening. In a hundred and forty years no one has heard me out. They only ever listened to the names I read. ...Go. The garden will always be here."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vesperon_heard_out"
+        },
+        {
+          "type": "xp",
+          "add": 200
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "wick",
+      "text": {
+        "ko": "(그가 당신 손을 본다. 오래.) …심지가 있구나. 너는 내 자리에 맞는 손을 가졌다. 언젠가 그 얘기를 하자. 오늘은 아니다.",
+        "en": "(He studies your hand. For a long time.) ...There's a wick in it. You have a hand that fits my seat. We'll speak of it one day. Not today."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "b_torvan",
+      "text": {
+        "ko": "(토르방이 숨을 멈춘다.) 물론이다. 그 아이는 다섯 살 그대로, 아프지 않고, 아버지 곁에. 영원히. 내가 신이 되면. (토르방은 대답하지 않는다. 대답하지 않는다는 게 대답이다.)",
+        "en": "(Torvan holds his breath.) Of course. She'll stay five, without pain, at her father's side. Forever. When I'm a god. (Torvan doesn't answer. Not answering is an answer.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vesperon_bargained"
+        },
+        {
+          "type": "set_flag",
+          "flag": "bargain_for_torvan"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "b_isern",
+      "text": {
+        "ko": "마렌은 이미 풀렸다. 셋째 닻이 끊어진 밤에. 그 아이는 내 탑에 있다. 깨어서. 네가 오면 둘을 함께 두마. 내 학생과 그 연인을. 영원히. (이세른의 손이 떨린다.)",
+        "en": "Maren is already free — since the night the third anchor broke. He's in my tower. Awake. When you come, I'll keep the two of you together. My student and her love. Forever. (Isern's hands shake.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vesperon_bargained"
+        },
+        {
+          "type": "set_flag",
+          "flag": "bargain_for_isern"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "b_iren",
+      "text": {
+        "ko": "이렌. 내 첫 기사가 될 아이. 신이 되면 너를 첫 번째로 고치마. 약속한다. (이렌이 무릎을 꿇는다.)",
+        "en": "Iren. You'll be my first knight. When I'm a god, I'll heal you first. I promise. (Iren kneels.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vesperon_bargained"
+        },
+        {
+          "type": "set_flag",
+          "flag": "bargain_for_iren"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "defied",
+      "text": {
+        "ko": "(그가 웃는다. 정원이 흐려진다. 꽃잎이 한꺼번에 떨어지기 시작하고 — 그 사이로 정원지기 석상들이 움직인다.) 그래도 된다. 문은 늘 열려 있다.",
+        "en": "(He smiles. The garden blurs. The petals all begin to fall at once — and between them, the garden's stone keepers begin to move.) That's all right. The door is always open."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vesperon_defied"
+        },
+        {
+          "type": "set_flag",
+          "flag": "knows_vesperon_goal"
+        },
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "dialogue_v1",
+  "id": "dream_garden_4",
+  "note_ko": "[3-02] 3막 첫 긴 휴식의 마지막 꿈. 낙인 3단계(마지막 선물 — E3 조건) 또는 세 번째 거부(놓아 주기 조건).",
+  "on_long_rest": {
+    "requires": [
+      "act3_started",
+      "!dream4_seen"
+    ],
+    "priority": 80
+  },
+  "speaker": {
+    "ko": "정원의 노인",
+    "en": "Old Man in the Garden"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(정원. 꽃잎이 모두 떨어져 바닥에 쌓여 있다. 노인이 그 위에 앉아 있다. 금관을 벗어 무릎에 두었다.) 이게 마지막 꿈이다. 다음엔 탑 꼭대기에서 보자. …마지막 선물이 있다.",
+        "en": "(The garden. Every petal has fallen and lies piled on the ground. The old man sits among them, his circlet on his knee.) This is the last dream. Next time, we meet at the top of the tower. ...I have one last gift."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "무슨 선물이오?",
+            "en": "What gift?"
+          },
+          "goto": "gift"
+        },
+        {
+          "text": {
+            "ko": "꽃잎이 다 떨어졌군.",
+            "en": "All the petals have fallen."
+          },
+          "goto": "petals"
+        }
+      ]
+    },
+    {
+      "id": "petals",
+      "text": {
+        "ko": "그래. 다 떨어졌다. 그런데 봐라 — 하나도 끝나지 않았다. 떨어진 채로 여기 있지. (한 장을 집어 든다) 끝이 없다는 건 이런 거다. 무섭냐?",
+        "en": "Yes. All of them. But look — none of them has ended. They're here, fallen. (He picks one up.) This is what a world without endings looks like. Does it frighten you?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "gift"
+        }
+      ]
+    },
+    {
+      "id": "gift",
+      "text": {
+        "ko": "해를 쥐는 법. 네 손등의 심지가 해 전체를 견디게 하는 법. 이걸 받으면 마지막 종이 울릴 때 너는 해를 잡을 수 있다. 나 대신. 받지 않아도 된다. 그럼 내가 잡지. 아니면 아무도.",
+        "en": "How to hold the sun. How to make the wick in your hand bear the whole of it. Take this, and when the last bell rings, you'll be able to catch the sun. In my place. You needn't take it. Then I'll catch it. Or no one will."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "dream4_seen"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(손을 잡는다)",
+            "en": "(Take his hand)"
+          },
+          "goto": "accept"
+        },
+        {
+          "text": {
+            "ko": "(손을 잡지 않는다)",
+            "en": "(Don't)"
+          },
+          "goto": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "text": {
+        "ko": "(손등의 반원이 꽉 찬 원이 된다. 해 전체. 뜨겁지 않다.) …고맙다. 네 손이라면 안심이다. 끝을 남길지 없앨지는, 그때 네가 정해라.",
+        "en": "(The half-circle on your hand becomes a full circle. The whole sun. It doesn't burn.) ...Thank you. If it's your hand, I'm at ease. Whether to keep endings or end them — decide then."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "mark_spread_3"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "refuse",
+      "text": {
+        "ko": "(그가 오래 당신 손을 본다.) 세 번이구나. 세 번 다 뿌리쳤어. (웃는다. 처음으로 늙어 보인다.) 그럼 내 손이 닿지 않겠지. 네 손은 끝내 내 것이 아니니까.",
+        "en": "(He looks at your hand a long time.) Three times. You refused all three. (He laughs. For the first time, he looks old.) Then my reach won't touch you. Your hand was never going to be mine."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "mark_refused_3"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

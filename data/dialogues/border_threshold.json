@@ -1,0 +1,92 @@
+{
+  "schema": "dialogue_v1",
+  "id": "border_threshold",
+  "note_ko": "[1-20] 황혼 경계 — 막 전환 문턱. 되돌릴 수 없음 경고.",
+  "speaker": {
+    "ko": "황혼 경계",
+    "en": "The Dusk Border"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(눈앞에 빛의 벽이 서 있다. 안쪽은 호박빛으로 굳은 들판. 소리가 없다. 손등의 반원이 저절로 따뜻해진다.) 이 선을 넘으면 돌아올 수 없다. 변경에 남은 일 — 끝내지 못한 부탁, 만나지 못한 사람 — 은 저녁 너머로 사라진다.",
+        "en": "(A wall of light stands before you. Beyond it, fields gone stiff in amber light. No sound. The half-circle on your hand warms on its own.) Once you cross this line, there's no coming back. Whatever is left undone in the borderlands — unfinished favours, people not yet met — will be lost beyond the evening."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[토르방] (토르방이 경계를 오래 본다)",
+            "en": "[Torvan] (Torvan stares at the border a long time)"
+          },
+          "requires": [
+            "torvan_in_party"
+          ],
+          "goto": "torvan"
+        },
+        {
+          "text": {
+            "ko": "넘는다.",
+            "en": "Cross."
+          },
+          "goto": "cross"
+        },
+        {
+          "text": {
+            "ko": "아직이다.",
+            "en": "Not yet."
+          },
+          "goto": "wait"
+        }
+      ]
+    },
+    {
+      "id": "torvan",
+      "text": {
+        "ko": "(토르방) 15년 만이군. 이 빛을 등지고 섰던 게. (숨을 내쉰다) …가자. 이번엔 안쪽으로.",
+        "en": "(Torvan) Fifteen years since I stood with my back to this light. (He breathes out.) ...Let's go. Inward, this time."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "넘는다.",
+            "en": "Cross."
+          },
+          "goto": "cross"
+        },
+        {
+          "text": {
+            "ko": "아직이다.",
+            "en": "Not yet."
+          },
+          "goto": "wait"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "text": {
+        "ko": "(빛을 지나는 순간 귀가 먹먹해지고, 그림자가 몸보다 길게 늘어난다. 뒤를 돌아보면 변경의 빛이 물속처럼 흔들린다.)",
+        "en": "(As you pass through, your ears go dull and your shadow stretches longer than your body. Behind you, the borderland light ripples as if under water.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act2_started"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "wait",
+      "text": {
+        "ko": "(손등의 온기가 천천히 식는다.)",
+        "en": "(The warmth in your hand slowly fades.)"
+      },
+      "end": true
+    }
+  ]
+}

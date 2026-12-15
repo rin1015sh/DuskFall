@@ -1,0 +1,344 @@
+{
+  "schema": "dialogue_v1",
+  "id": "ashcloak_ambush",
+  "note_ko": "[1-12] 언덕길 매복. 재망토 부관 사이라 벨. 베스페론의 이름이 처음 나옴(knows_vesperon_name). B1-3: 휴전·물러남·전투.",
+  "speaker": {
+    "ko": "재망토 부관 사이라",
+    "en": "Sayra, Ashcloak Lieutenant"
+  },
+  "attitude": "hostile",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "거기 서. 소매 걷어. 손등. (바위 위에서 활시위가 당겨진다) …역시. 반쪽 해. 미안하지만 너희는 여기까지다.",
+        "en": "Stop there. Roll up your sleeve. The hand. (A bowstring creaks on the rocks above.) ...Thought so. Half a sun. Sorry, but this is as far as you go."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 13,
+          "tag": "ashcloak_reluctant",
+          "line": {
+            "ko": "(통찰) 목소리가 지쳤다. 좋아서 하는 일이 아니다.",
+            "en": "(Insight) Her voice is tired. She takes no joy in this."
+          }
+        },
+        {
+          "ability": "int",
+          "skill": "history",
+          "dc": 15,
+          "tag": "ashcloak_heraldry",
+          "line": {
+            "ko": "(역사) 재로 물들인 망토 — 사라진 왕국 에셀모어 기사들의 상복이다.",
+            "en": "(History) Ash-dyed cloaks: mourning dress of the knights of fallen Ethelmore."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "왜 우릴 죽이려는 거요? 우린 이게 뭔지도 모르오.",
+            "en": "Why kill us? We don't even know what this is."
+          },
+          "goto": "why"
+        },
+        {
+          "text": {
+            "ko": "재로 물들인 망토… 에셀모어 기사인가?",
+            "en": "Ash-dyed cloaks... knights of Ethelmore?"
+          },
+          "requires": [
+            "ashcloak_heraldry"
+          ],
+          "goto": "heraldry"
+        },
+        {
+          "text": {
+            "ko": "[토르방] 그 망토. 일곱째 관문의…",
+            "en": "[Torvan] That cloak. From the Seventh Gate..."
+          },
+          "requires": [
+            "torvan_in_party"
+          ],
+          "goto": "torvan"
+        },
+        {
+          "text": {
+            "ko": "[위협] 활 내려. 다섯으로 우릴 못 막는다.",
+            "en": "[Intimidation] Bows down. Five of you won't stop us."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "intimidation",
+            "dc": 16
+          },
+          "success": "withdraw",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "덤벼라.",
+            "en": "Come on, then."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "heraldry",
+      "text": {
+        "ko": "그래. 상복이다. 우린 15년째 장례 중이지. 끝나지 않는 장례.",
+        "en": "Yes. Mourning. We've been at this funeral for fifteen years. A funeral that never ends."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "왜 우릴 노리지?",
+            "en": "Why us?"
+          },
+          "goto": "why"
+        }
+      ]
+    },
+    {
+      "id": "torvan",
+      "text": {
+        "ko": "(토르방이 앞으로 나선다) 일곱째 관문. 그날 명령을 들고 온 기사들이 그 망토를 입었지. (사이라의 활끝이 흔들린다) …관문 경비병? 살아 있었나. 그럼 당신은 알겠군. 우리가 왜 이러는지.",
+        "en": "(Torvan steps forward.) The Seventh Gate. The knights who brought the order that day wore those cloaks. (Sayra's bow wavers.) ...A gate guard? You lived? Then you know why we do this."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_knew_ashcloak"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "우린 모르오. 말해 보시오.",
+            "en": "We don't. Tell us."
+          },
+          "goto": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "text": {
+        "ko": "모른다고? 그게 제일 위험한 거다. 15년 전에도 그랬지. 그 표식을 지닌 일곱이 있었고, 그게 뭔지 아무도 몰랐다. 그날 해가 멈췄다. 베스페론 왕이 그들을 골랐다. 그리고 지금 다시 고르고 있다 — 너희를.",
+        "en": "Don't know? That's the most dangerous part. It was the same fifteen years ago. Seven bore that mark, and no one knew what it meant. That day the sun stopped. King Vesperon chose them. And now he's choosing again — you."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_vesperon_name"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "베스페론?",
+            "en": "Vesperon?"
+          },
+          "goto": "vesperon"
+        },
+        {
+          "text": {
+            "ko": "그래서, 어쩌자는 거요?",
+            "en": "So what now?"
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "vesperon",
+      "text": {
+        "ko": "미친 왕. 에셀모어의 마지막 왕. 해를 지평선에 못 박은 자. (활이 조금 내려간다) 그 이름을 처음 듣는 얼굴이군. 진짜로.",
+        "en": "The mad king. Ethelmore's last. The man who nailed the sun to the horizon. (Her bow dips a little.) You've never heard the name. Truly."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "이세른, 괜찮소? 펜을 떨어뜨렸군.",
+            "en": "Isern, are you all right? You dropped your pen."
+          },
+          "requires": [
+            "isern_in_party"
+          ],
+          "goto": "isern"
+        },
+        {
+          "text": {
+            "ko": "그래서, 어쩌자는 거요?",
+            "en": "So what now?"
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "isern",
+      "text": {
+        "ko": "(이세른이 펜을 줍는다. 손이 떨린다.) 괜찮소. 손이 미끄러졌을 뿐이오. …계속하시오.",
+        "en": "(Isern picks up her pen. Her hand shakes.) I'm fine. It slipped, that's all. ...Go on."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "isern_flinched"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "그래서, 어쩌자는 거요?",
+            "en": "So what now?"
+          },
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "text": {
+        "ko": "해명할 말이 있으면 지금 해. 없으면 미안하다.",
+        "en": "If you have something to say, say it now. If not, I'm sorry."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 우릴 죽이면 정말 끝나는 거요? 확신하오?",
+            "en": "[Persuasion] Killing us really ends it? You're sure?"
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 15
+          },
+          "success": "truce",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] 당신도 이게 싫잖소. 다른 길을 같이 찾읍시다.",
+            "en": "[Persuasion] You hate this too. Let's find another way together."
+          },
+          "requires": [
+            "ashcloak_reluctant"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "truce",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] 이 힘, 쓰지 않았소. 앞으로도 안 쓸 거요.",
+            "en": "[Persuasion] I never used this power. I never will."
+          },
+          "requires": [
+            "mark_refused_1"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "truce",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[위협] 활 내려. 지금.",
+            "en": "[Intimidation] Bows down. Now."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "intimidation",
+            "dc": 16
+          },
+          "success": "withdraw",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "그럼 싸우는 수밖에.",
+            "en": "Then we fight."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "truce",
+      "text": {
+        "ko": "(긴 침묵) …좋다. 오늘은 활을 내리지. 하지만 기억해라. 그 표식이 번지는 게 보이면 다음엔 말 안 한다. 단장님께 너희 얘기를 하겠다. 마로크 엘스. 경계 안에서 우리를 찾게 될 거다. 아마.",
+        "en": "(A long silence.) ...Fine. Bows down, today. But remember: if I see that mark spread, next time there's no talking. I'll tell the Commander about you. Marok Els. You'll find us inside the border. Probably."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "ashcloak_truce"
+        },
+        {
+          "type": "pacify"
+        },
+        {
+          "type": "xp",
+          "add": 150
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "withdraw",
+      "text": {
+        "ko": "(기사들이 서로를 본다) …물러난다. 하지만 끝난 게 아니다.",
+        "en": "(The knights exchange looks.) ...We fall back. But this isn't over."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "ashcloak_fled"
+        },
+        {
+          "type": "set_flag",
+          "flag": "knows_vesperon_name"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "그럼 미안하다. 정말로.",
+        "en": "Then I'm sorry. Truly."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "ashcloak_slain"
+        },
+        {
+          "type": "set_flag",
+          "flag": "knows_vesperon_name"
+        },
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

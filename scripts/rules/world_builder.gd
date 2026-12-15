@@ -73,6 +73,10 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.faction = info["faction"]
 		if info.has("dialogue"):
 			c.set_meta("dialogue", info["dialogue"])
+		if info.has("story_id"):
+			c.set_meta("story_id", str(info["story_id"]))  # 죽으면 flags["dead_<id>"] (exploration.record_story_deaths)
+		if info.has("death_flags"):
+			c.set_meta("death_flags", info["death_flags"])
 		if info.has("patrol"):
 			c.set_meta("patrol", info["patrol"])
 		if info.get("ambush", false):

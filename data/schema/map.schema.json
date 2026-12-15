@@ -397,6 +397,16 @@
           "faction": {
             "type": "string"
           },
+          "story_id": {
+            "$comment": "이야기 인물 id — 죽으면 세계 플래그 dead_<id>가 켜진다(exploration.record_story_deaths)",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "death_flags": {
+            "$comment": "죽을 때 함께 켤 세계 플래그(예: 닻을 죽이면 seventh_anchor_cut)",
+            "type": "array",
+            "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+          },
           "light": {
             "type": "object",
             "required": [

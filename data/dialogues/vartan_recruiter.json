@@ -1,0 +1,90 @@
+{
+  "schema": "dialogue_v1",
+  "id": "vartan_recruiter",
+  "note_ko": "[1-08] 잿개울 농가 길목의 바르탄 광산 감독관. 고블린을 노역꾼으로 팔 수 있다는 정보(B1-2의 세 번째 갈래 열쇠).",
+  "speaker": {
+    "ko": "감독관 브렉",
+    "en": "Overseer Brek"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "일꾼 구하오. 바르탄 영지 광산. 먹여 주고 재워 주오. 사람이든 아니든 상관없소.",
+        "en": "Hiring workers. Vartan estate mines. Food and a roof. Human or not, doesn't matter."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "사람이 아니어도?",
+            "en": "Not human either?"
+          },
+          "goto": "gob"
+        },
+        {
+          "text": {
+            "ko": "바르탄 영지는 어떤 곳이오?",
+            "en": "What's the Vartan estate like?"
+          },
+          "goto": "estate"
+        },
+        {
+          "text": {
+            "ko": "관심 없소.",
+            "en": "Not interested."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "gob",
+      "text": {
+        "ko": "움푹 땅에 고블린 한 무리가 있다더군. 데려오면 머릿수당 쳐 주지. 사슬은 우리가 준비하오. 걱정 마시오, 밥은 진짜로 줘.",
+        "en": "Heard there's a goblin band in the hollow. Bring them in, I pay per head. We supply the chains. Don't worry, the food's real."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vartan_recruiter_met"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "estate",
+      "text": {
+        "ko": "경계 바로 앞인데 경계가 안 넘어오는 땅이오. 영주님 덕이지. 다들 그렇게 말하오. 어떻게 하시는지는 아무도 안 묻고.",
+        "en": "Right up against the border, but the border never crosses it. Thanks to the lord. Everyone says so. Nobody asks how."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "마음 바뀌면 오시오.",
+        "en": "Come back if you change your mind."
+      },
+      "end": true
+    }
+  ]
+}

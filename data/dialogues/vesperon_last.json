@@ -1,0 +1,325 @@
+{
+  "schema": "dialogue_v1",
+  "id": "vesperon_last",
+  "note_ko": "[3-11] 해시계탑 꼭대기 — 베스페론과 말로 겨루기(진실 12·반전 3). B3-3: 내려놓음(yielded)·전투(fell)·편듦(sided)·자리 요구(claimed).",
+  "speaker": {
+    "ko": "베스페론",
+    "en": "Vesperon"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(해시계 바늘 꼭대기. 해가 바로 앞, 지평선에 반쯤 걸려 손 닿을 듯 크다. 베스페론이 두 손을 해 쪽으로 뻗은 채 서 있다.) 왔구나. 앉을 자리가 없어 미안하다. 정원보다 바람이 세지.",
+        "en": "(The tip of the Gnomon's needle. The sun is right before you, half on the horizon, so large you could touch it. Vesperon stands with both hands reaching toward it.) You've come. I'm sorry there's nowhere to sit. It's windier than the garden."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "정원에서 다 들었소. 이제 내 말을 들으시오.",
+            "en": "I heard you out in the garden. Now hear me."
+          },
+          "requires": [
+            "vesperon_heard_out"
+          ],
+          "goto": "talk"
+        },
+        {
+          "text": {
+            "ko": "말로 하자.",
+            "en": "Let's talk."
+          },
+          "goto": "talk"
+        },
+        {
+          "text": {
+            "ko": "(정원에서 거부했다) 당신을 막으러 왔소.",
+            "en": "(Refused in the garden) I came to stop you."
+          },
+          "requires": [
+            "vesperon_defied"
+          ],
+          "goto": "defied"
+        },
+        {
+          "text": {
+            "ko": "당신을 돕겠소.",
+            "en": "I'll help you."
+          },
+          "goto": "sided"
+        },
+        {
+          "text": {
+            "ko": "[심지] 해는 내가 잡겠소.",
+            "en": "[Wick] I'll catch the sun."
+          },
+          "requires": [
+            "knows_wick"
+          ],
+          "goto": "claim"
+        },
+        {
+          "text": {
+            "ko": "칼로 하자.",
+            "en": "Let's use steel."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "defied",
+      "text": {
+        "ko": "그래. 정원에서도 그렇게 말했지. (해를 향한 손을 거두지 않는다) 그래도 들어 봐라. 마지막이니까.",
+        "en": "Yes. You said that in the garden too. (He doesn't lower his hands from the sun.) Still, listen. It's the last time."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "talk"
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "text": {
+        "ko": "해가 그냥 지면 어떻게 되는지 아느냐. 15년 치 끝이 한꺼번에 온다. 죽기 직전에 멈췄던 이, 오래 닳은 이 — 절반은 깨자마자 죽는다. 그 아이들 이름을 누가 읽지? 너냐? (처음으로 목소리가 떨린다) 너희가 '해방'이라 부르는 건 15년 미뤄 둔 장례다. 한꺼번에.",
+        "en": "Do you know what happens if the sun simply sets? Fifteen years of endings arrive at once. Those who stopped at death's door, those long worn away — half die the moment they wake. Who will read their names? You? (For the first time his voice shakes.) What you call 'freedom' is fifteen years of postponed funerals. All at once."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_sunset_cost"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 그래도 그들의 끝이오. 당신이 묻지 않았을 뿐.",
+            "en": "[Persuasion] They're still their endings. You just never asked them."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 20
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] (정원에서 끝까지 들었다) 당신은 140년 동안 이름을 읽었소. 이번엔 마지막으로 읽으시오. 당신 이름까지.",
+            "en": "[Persuasion] (Heard him out) You read names for 140 years. Read them one last time. Your own included."
+          },
+          "requires": [
+            "vesperon_heard_out"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] 쉼터에서 깨어난 사람들을 봤소. 아파도 살고 싶어 했소.",
+            "en": "[Persuasion] I saw the ones who woke in the sanctuary. In pain, and still wanting to live."
+          },
+          "requires": [
+            "house_kept_freed"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] 리네는 자라고 싶어 하오. 끝이 없으면 아이는 안 자라.",
+            "en": "[Persuasion] Rine wants to grow up. Without endings, children never grow."
+          },
+          "requires": [
+            "torvan_daughter_woken"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] 이렌이 당신 대신 물었소. 몇이 원했냐고. 셋이었소.",
+            "en": "[Persuasion] Iren asked what you never did — how many wanted it. Three."
+          },
+          "requires": [
+            "iren_withdrew"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] (예비 닻이 시간을 벌었다) 아직 한 시간 있소. 같이 셈해 봅시다.",
+            "en": "[Persuasion] (A spare bought time) There's still an hour. Let's count it together."
+          },
+          "requires": [
+            "anchors_given"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 18
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "(손을 편다) 세 번 다 뿌리쳤소. 내 손은 당신 것이 아니오.",
+            "en": "(Open your hand) I refused you three times. My hand isn't yours."
+          },
+          "requires": [
+            "mark_refused_1",
+            "mark_refused_2",
+            "mark_refused_3"
+          ],
+          "goto": "released"
+        },
+        {
+          "text": {
+            "ko": "[설득] 테반이 전해 달랬소. 울어도 된다고.",
+            "en": "[Persuasion] Teven asked me to tell you: it's all right to weep."
+          },
+          "requires": [
+            "first_anchor_cut"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 14
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "당신을 돕겠소.",
+            "en": "I'll help you."
+          },
+          "goto": "sided"
+        },
+        {
+          "text": {
+            "ko": "칼로 하자.",
+            "en": "Let's use steel."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "released",
+      "text": {
+        "ko": "(당신이 손을 편다. 낙인이 재가 되어 손등에서 떨어진다. 해를 향해 뻗던 베스페론의 손이 허공을 쥔다 — 심지가 없으니 해가 그에게 오지 않는다. 그가 오래 빈손을 본다.) …그래. 남의 손으로는 안 되는구나. 140년 동안 내 손으로도 못 한 걸. (그가 무릎을 꿇고, 이름을 읽기 시작한다.) 리세아. 첫째. 둘째…",
+        "en": "(You open your hand. The mark crumbles to ash and falls away. Vesperon's hands, reaching for the sun, close on air — without a wick, the sun won't come to him. He stares at his empty hands a long time.) ...So. It can't be done with another's hand. Nor could I do it with my own, in 140 years. (He kneels and begins to read the names.) Lisea. My first. My second..."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_vesperon_yielded"
+        },
+        {
+          "type": "set_flag",
+          "flag": "mark_ash_fallen"
+        },
+        {
+          "type": "xp",
+          "add": 2000
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "yield",
+      "text": {
+        "ko": "(베스페론의 손이 천천히 내려온다. 해가 그 손을 따라 한 뼘 내려앉는다.) …140번. 리세아, 첫째, 둘째, 셋째… (그가 이름을 읽기 시작한다. 목소리가 갈라진다.) 끝에 내 이름을 붙이마. 그게 맞겠지. 너는 젊어서— 아니. 너는 젊어서 옳구나.",
+        "en": "(Vesperon's hands come slowly down. The sun follows them, sinking a hand's breadth.) ...A hundred and forty times. Lisea, my first, my second, my third... (He begins reading names. His voice cracks.) I'll add my own at the end. That's right, I suppose. You say it because you're young — no. You're young, and you're right."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_vesperon_yielded"
+        },
+        {
+          "type": "xp",
+          "add": 2000
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "sided",
+      "text": {
+        "ko": "(그가 웃는다. 정원에서처럼.) 고맙다. 손을 빌려다오. 마지막 종이 울리면 같이 당기자. 아무도 다시는 이름을 읽지 않아도 되게.",
+        "en": "(He smiles, as in the garden.) Thank you. Lend me your hand. When the last bell rings, we'll pull together. So that no one ever has to read names again."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_sided_with_vesperon"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "claim",
+      "text": {
+        "ko": "(그가 당신 손을 본다. 반원 — 또는 꽉 찬 원.) …그래. 너라면. 내 손이 아니어도 좋다고 했지. 거짓말이 아니었다. (한 걸음 물러난다) 끝을 남길지 없앨지는 네가 정해라. 다만 — 잡아라.",
+        "en": "(He looks at your hand. The half-circle — or the full one.) ...Yes. You. I said it needn't be my hand. That wasn't a lie. (He steps back.) Whether to keep endings or end them is yours to decide. Only — catch it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_claimed_seat"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "(그가 한숨을 쉰다.) 그래도 된다. 문은 늘— 아니, 이번엔 닫혀 있구나. (해의 빛이 그의 손에서 칼처럼 늘어난다.)",
+        "en": "(He sighs.) That's all right. The door is always — no. This time it's shut. (The sunlight stretches from his hand like a blade.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_vesperon_fell"
+        },
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

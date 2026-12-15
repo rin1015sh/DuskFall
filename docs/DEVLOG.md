@@ -4,6 +4,16 @@
 > 지난 달 기록은 [archive/](archive/)로 옮긴다(달이 바뀌면 — 이 파일에는 최근 기록만, 2026-12-07 결정).
 > 규칙 결정은 [rules/changes/](rules/changes.md)(단계별), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-12-15
+
+### 황혼낙하 스토리보드 1차 반영(대화 80·퀘스트 28)
+- 무엇: 사용자가 준 스토리 데이터 패치 적용 — 대화 80개(data/dialogues/, 브리엔·오렌 영입 대화 삭제), 퀘스트 28개(brien_shrine 삭제·1막 5개 교체), fallen_watch·ashbrook_vale에 토르방·이세른·하몬·티스·브루나·브렉 배치.
+  엔진: 대화 requires `!x`(없어야)·`a|b`(하나라도)·`<이름>_in_party`(dialogue.requires_met), 긴 휴식 뒤 대화 데이터 `on_long_rest {requires, priority}`로 꿈·야영 장면(rest.rest_dialogue → pending_dialogue),
+  스폰 `story_id`·`death_flags` → 죽으면 `dead_<id>`(exploration.record_story_deaths, 파티 제외), 퀘스트 조건 `not`·`flag`가 대화 태그도 읽음. 캠프지기 이름 마렌 → 우르사(이세른의 누이와 겹침). 기획 문서 docs/story/.
+- 왜: 스토리보드가 나와야 맵·레벨 디자인을 한다는 12-14 결정의 첫 걸음.
+- 확인: 데이터 검증 오류 0, 테스트 1008개 통과(test_story_state — 휴식 장면 순서·사망 플래그·in_party), ashbrook_vale·fallen_watch 실행 캡처 오류 없음.
+- 남은 것: 맵에 놓인 대화 16개, 나머지 66개는 새 맵·엔진 기능 기다림(ROADMAP '이야기 반영 다음 단계', docs/story/engine_needs.md).
+
 ## 2026-12-14
 
 ### 벽 단차·벽 위 풀·문과 벽 맞물림 고침

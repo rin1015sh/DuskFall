@@ -1,0 +1,141 @@
+{
+  "schema": "dialogue_v1",
+  "id": "dream_garden_3",
+  "note_ko": "[2-08] 2막 두 번째 긴 휴식의 꿈. 노인이 정원의 실제 위치를 알려 줌(호박 정원 해금) + 낙인 2단계(저녁 걸음).",
+  "on_long_rest": {
+    "requires": [
+      "act2_started",
+      "!dream3_seen",
+      "house_truth_seen|knows_seven_anchors|has_dawn_shard|met_rowena|vesperon_met"
+    ],
+    "priority": 40
+  },
+  "speaker": {
+    "ko": "정원의 노인",
+    "en": "Old Man in the Garden"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(정원. 이번엔 노인이 서 있다. 꽃을 받치던 손이 비어 있다.) 이제 꿈으로 만나는 건 그만하자. 너는 저녁 안에 있으니까. 동쪽 들판 끝, 꽃잎이 떠 있는 곳으로 오너라. 걸어서.",
+        "en": "(The garden. This time the old man is standing. The hands that held the flower are empty.) Let's stop meeting in dreams. You're inside the evening now. Come to the end of the eastern fields, where the petals float. On foot."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "dream3_seen"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "가면 무엇이 있소?",
+            "en": "What's there if I come?"
+          },
+          "goto": "what"
+        },
+        {
+          "text": {
+            "ko": "손에 꽃이 없군.",
+            "en": "Your hands are empty."
+          },
+          "goto": "flower"
+        },
+        {
+          "text": {
+            "ko": "(손등이 따끔거린다)",
+            "en": "(The back of your hand prickles)"
+          },
+          "goto": "gift"
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "text": {
+        "ko": "나. 그리고 네가 묻고 싶은 것들의 답. 전부는 아니고. 늙은이는 늘 조금 남겨 두는 법이다.",
+        "en": "Me. And answers to what you want to ask. Not all of them. Old men always keep a little back."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "flower",
+      "text": {
+        "ko": "(그가 빈손을 본다) 떨어졌다. 네가 처음 손을 뿌리친 날이었나, 아니면 다른 날이었나. 상관없다. 꽃은 또 있다.",
+        "en": "(He looks at his empty hands.) It fell. Was it the day you first pulled away, or another day? It doesn't matter. There are other flowers."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "gift",
+      "text": {
+        "ko": "두 번째 선물이다. 그림자에서 그림자로 걷는 법. 저녁 안에선 그림자가 길어서 쓸모가 많을 거다. (손을 내민다)",
+        "en": "A second gift. How to walk from shadow to shadow. Inside the evening, shadows are long — you'll find it useful. (He holds out his hand.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(손을 잡는다)",
+            "en": "(Take his hand)"
+          },
+          "goto": "accept"
+        },
+        {
+          "text": {
+            "ko": "(손을 잡지 않는다)",
+            "en": "(Don't take it)"
+          },
+          "goto": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "text": {
+        "ko": "(그림자가 발밑에서 한 뼘 늘어난다. 당신의 의지대로.) 잘했다. 기다리마.",
+        "en": "(The shadow at your feet stretches a hand's length — at your will.) Good. I'll be waiting."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "mark_spread_2"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "refuse",
+      "text": {
+        "ko": "그래도 된다. 문은— 아, 이 말은 이미 했지. (그가 웃는다.) 기다리마.",
+        "en": "That's all right. The door is — ah, I've said that already. (He smiles.) I'll be waiting."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "mark_refused_2"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

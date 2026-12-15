@@ -1,0 +1,120 @@
+{
+  "schema": "dialogue_v1",
+  "id": "orso_relics",
+  "note_ko": "[C-오르소-1] 바르탄 장원 유물 창고. 헌납된 이들의 물건 11년 치. 챙기기(orso_took_loot) / 피난민 캠프에 돌려주기(orso_returned_relics) / 두기(orso_left_relics).",
+  "speaker": {
+    "ko": "오르소 케인",
+    "en": "Orso Kane"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(창고. 선반마다 이름표 붙은 상자. 반지, 편지, 털실 모자. 오르소가 휘파람을 분다.) 11년 치. 영주님 금고 이자보다 낫겠는데. 자, 어떻게 나눌까? 반반? 아니면 내가 감정 수수료로 6할?",
+        "en": "(The storeroom. Labelled boxes on every shelf. Rings, letters, a knitted cap. Orso whistles.) Eleven years' worth. Better than the interest on his lordship's vault. So how do we split it? Half and half? Or sixty-forty, with my appraisal fee?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[티스] (티스가 상자 하나의 이름표를 본다)",
+            "en": "[Tis] (Tis reads the label on one box)"
+          },
+          "requires": [
+            "tis_in_party"
+          ],
+          "goto": "tis"
+        },
+        {
+          "text": {
+            "ko": "다 가져가자.",
+            "en": "Take it all."
+          },
+          "goto": "took"
+        },
+        {
+          "text": {
+            "ko": "피난민 캠프에 돌려주자. 가족이 있을 거요.",
+            "en": "Return them to the refugee camp. There'll be family."
+          },
+          "goto": "returned"
+        },
+        {
+          "text": {
+            "ko": "건드리지 말자.",
+            "en": "Leave it alone."
+          },
+          "goto": "left"
+        }
+      ]
+    },
+    {
+      "id": "tis",
+      "text": {
+        "ko": "(티스) …'바렌'. 이다 아줌마 남편이야. 이 반지. (오르소가 티스를 본다.) 아는 사람이야? 그럼 이건 빼 줄게. 나도 그 정도 예의는 있어.",
+        "en": "(Tis) ...'Baren'. That's Ida's husband. This ring. (Orso looks at Tis.) Someone you know? Then I'll leave that one out. I have that much decency."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "took",
+      "text": {
+        "ko": "역시 말이 통하네. (상자를 열다 멈춘다. 털실 모자. 아주 작은.) …뭐, 이름표는 떼고 팔면 돼. (그는 그 모자만 선반에 다시 올려놓는다.)",
+        "en": "Now we're talking. (He opens a box and stops. A knitted cap. Very small.) ...Well, peel the labels off and they sell fine. (He puts only that cap back on the shelf.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_took_loot"
+        },
+        {
+          "type": "gold",
+          "add": 250
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "returned",
+      "text": {
+        "ko": "돌려준다고? 돈이 안 되는데? (한참 상자를 본다) …이름표가 붙어 있긴 하네. 이름표 붙은 물건은 잘 안 팔려. 그래, 그래. 돌려주자. 대신 내가 들고 간다. 감사 인사는 나한테 오게.",
+        "en": "Return them? There's no money in that. (He stares at the boxes a while.) ...They do have name tags. Tagged goods don't sell well. Fine, fine. We'll return them. But I'm carrying them. So the thank-yous come to me."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_returned_relics"
+        },
+        {
+          "type": "xp",
+          "add": 150
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "left",
+      "text": {
+        "ko": "아깝다. …근데 이상하게 손이 안 가긴 하네. 남이 턴 걸 다시 터는 건 품위가 없지.",
+        "en": "Shame. ...Strange, though — my hands won't move. Robbing what someone else already robbed has no class."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_left_relics"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

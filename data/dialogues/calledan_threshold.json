@@ -1,0 +1,62 @@
+{
+  "schema": "dialogue_v1",
+  "id": "calledan_threshold",
+  "note_ko": "[2-20] 칼레단 성문 — 3막 문턱. 되돌릴 수 없음 경고.",
+  "speaker": {
+    "ko": "칼레단 성문",
+    "en": "The Gates of Calledan"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(칼레단 성문. 큰 해넘이제의 꽃 장식이 15년째 시들지 않은 채 걸려 있다. 문 너머에서 종소리의 여운이 끝나지 않는다.) 이 문을 넘으면 돌아올 수 없다. 저녁 들판에 남은 일 — 깨우지 못한 사람, 묻지 못한 질문 — 은 남겨진다. 종은 기다려 주지 않는다.",
+        "en": "(The gates of Calledan. Garlands from the Great Sunset rite hang there, unwilted for fifteen years. Beyond the gate, the echo of the bell never fades.) Once through, there's no going back. Whatever remains in the evening fields — those not woken, questions not asked — will be left behind. The bell won't wait."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "넘는다.",
+            "en": "Enter."
+          },
+          "requires": [
+            "knows_wick"
+          ],
+          "goto": "cross"
+        },
+        {
+          "text": {
+            "ko": "아직이다.",
+            "en": "Not yet."
+          },
+          "goto": "wait"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "text": {
+        "ko": "(성문을 지나자 거리의 사람들이 축제 차림 그대로 굳어 있다. 꽃을 던지던 손, 웃던 입. 15년 전 오늘, 이 도시는 장례 축제 중이었다.)",
+        "en": "(Past the gate, the people in the streets stand frozen in festival dress. Hands mid-throw with flowers, mouths mid-laugh. Fifteen years ago today, this city was celebrating a funeral feast.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_started"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "wait",
+      "text": {
+        "ko": "(종소리의 여운이 조금 더 길어진다. 왕도 끝 언덕, 꺼진 가로등 줄의 마지막 하나만 아직 켜져 있다. 그 아래 누군가 서 있다.)",
+        "en": "(The bell's echo lengthens a little more. At the hilltop where the royal road ends, only the last lamp in the dead row is still lit. Someone is standing beneath it.)"
+      },
+      "end": true
+    }
+  ]
+}

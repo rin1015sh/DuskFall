@@ -1,0 +1,380 @@
+{
+  "schema": "dialogue_v1",
+  "id": "recruit_bruna",
+  "note_ko": "[1-10] 잿개울 길가 사당(옛 브리엔 자리)의 장례 사제 브루나. 낙인 = '저녁 손자국'(진실 2), 저녁의 집 소문. 장례 노래 판정으로 전투 없이 무덤을 눕히거나 함께 싸운 뒤 영입.",
+  "speaker": {
+    "ko": "브루나 오스케",
+    "en": "Bruna Oske"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "거기 멈춰요, 무덤 밟지 말고. …산 사람이네. 다행이다. 오늘 밤엔 산 사람 상대할 기운까진 없어서.",
+        "en": "Stop there, don't step on the graves. ...Oh, you're alive. Good. I don't have the strength for living folk tonight."
+      },
+      "auto": [
+        {
+          "ability": "int",
+          "skill": "religion",
+          "dc": 12,
+          "tag": "knows_olune",
+          "line": {
+            "ko": "(종교) 사제복의 재 무늬 — 해넘이의 여신 올루네를 섬기는 장례 사제다.",
+            "en": "(Religion) Ash patterns on his robe: a funeral priest of Olune, goddess of the sunset."
+          }
+        },
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 10,
+          "tag": "bruna_exhausted",
+          "line": {
+            "ko": "(통찰) 사흘은 못 잔 얼굴이다.",
+            "en": "(Insight) He hasn't slept in three days."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "치유사를 찾고 있소. 이 손등의 낙인 때문에.",
+            "en": "I'm looking for a healer. Because of this mark."
+          },
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "무덤이 많군.",
+            "en": "That's a lot of graves."
+          },
+          "goto": "graves"
+        },
+        {
+          "text": {
+            "ko": "[종교] 올루네의 사제시군요. 노래를 같이 부르겠습니다.",
+            "en": "[Religion] You serve Olune. Let me sing with you."
+          },
+          "requires": [
+            "knows_olune"
+          ],
+          "goto": "song_offer"
+        },
+        {
+          "text": {
+            "ko": "다 눕혔소. 이제 괜찮을 거요.",
+            "en": "They're all down. It should be quiet now."
+          },
+          "requires": [
+            "bruna_fight_together"
+          ],
+          "goto": "after_fight"
+        },
+        {
+          "text": {
+            "ko": "도울 일 있소?",
+            "en": "Need help?"
+          },
+          "goto": "help"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 좀 자야겠소. 얼굴이 말이 아니오.",
+            "en": "[Insight] You need sleep. You look terrible."
+          },
+          "requires": [
+            "bruna_exhausted"
+          ],
+          "goto": "sleep"
+        },
+        {
+          "text": {
+            "ko": "실례했소.",
+            "en": "Sorry to intrude."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "text": {
+        "ko": "(손을 잡아 본다. 오래.) …저녁 손자국. 경계 쪽에서 가끔 이런 게 묻어 와요. 죽은 사람 몸에. 산 사람한테 생긴 건 처음 봐요. 나도 못 고쳐요. 미안해요. (자기 소매를 끌어내려 손목을 가린다)",
+        "en": "(He takes your hand. Holds it a long time.) ...An evening handprint. Sometimes the dead come back from the border with these. Never seen one on the living. I can't fix it. Sorry. (He tugs his own sleeve down over his wrist.)"
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 13,
+          "tag": "bruna_hides_mark",
+          "line": {
+            "ko": "(통찰) 방금 그도 자기 손목을 가렸다.",
+            "en": "(Insight) He just covered his own wrist."
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_dusk_handprint"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "당신 손목에도 있지?",
+            "en": "You have one on your wrist, don't you?"
+          },
+          "requires": [
+            "bruna_hides_mark"
+          ],
+          "goto": "hermark"
+        },
+        {
+          "text": {
+            "ko": "그럼 누가 고칠 수 있소?",
+            "en": "Then who can?"
+          },
+          "goto": "who"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "text": {
+        "ko": "경계 앞 바르탄 영지에 저녁의 집 사람들이 와 있대요. 그 사람들은 뭐든 고친다고들 하더군요. (침을 뱉으려다 참는다) …올루네께서 들으시면 화내실 소리지만.",
+        "en": "They say the House of Evening has people at the Vartan estate by the border. Folk say they can fix anything. (He almost spits, then doesn't.) ...Olune would be cross to hear me say it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "heard_house_rumor"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        },
+        {
+          "text": {
+            "ko": "오늘 밤에 도울 일은?",
+            "en": "Anything I can help with tonight?"
+          },
+          "goto": "help"
+        }
+      ]
+    },
+    {
+      "id": "hermark",
+      "text": {
+        "ko": "…있어요. 어젯밤. 사제한테 이런 게 생기면 웃기죠. 여신께 여쭤봤는데 — 대답이 없어서. 요즘 자주 그래요.",
+        "en": "...I do. Last night. Funny, a priest getting one. I asked the goddess about it, but — no answer. That happens a lot lately."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "그럼 누가 고칠 수 있소?",
+            "en": "Then who can fix it?"
+          },
+          "goto": "who"
+        }
+      ]
+    },
+    {
+      "id": "graves",
+      "text": {
+        "ko": "피난민들이에요. 경계 쪽에서 걸어오다 여기서 멈춘 사람들. 내가 묻었어요. 문제는, 요즘 죽은 사람들이 잘 안 누워 있는다는 거죠. 해가 안 지면 하루가 안 끝나고, 하루가 안 끝나면… 끝난 줄을 모르나 봐요.",
+        "en": "Refugees. People who walked from the border and stopped here. I buried them. Trouble is, the dead don't stay down these days. If the sun doesn't set, the day doesn't end. And if the day doesn't end... I suppose they don't know they're done."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "오늘 밤도 일어나오?",
+            "en": "Will they rise tonight?"
+          },
+          "goto": "help"
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "text": {
+        "ko": "오늘 밤에 또 일어날 거예요. 여섯, 일곱. 혼자 막을 수는 있는데… 사실 못 해요. 거짓말했네. 사제가.",
+        "en": "They'll rise again tonight. Six, seven. I can hold them alone... no, I can't. That was a lie. From a priest."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "같이 막겠소.",
+            "en": "We'll hold them with you."
+          },
+          "goto": "fight_prep"
+        },
+        {
+          "text": {
+            "ko": "[종교] 장례 노래를 다시 부르면 눕지 않겠소?",
+            "en": "[Religion] What if we sing the funeral song again?"
+          },
+          "check": {
+            "ability": "int",
+            "skill": "religion",
+            "dc": 13
+          },
+          "success": "song_offer",
+          "fail": "song_fail"
+        },
+        {
+          "text": {
+            "ko": "알아서 하시오.",
+            "en": "That's your business."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "fight_prep",
+      "text": {
+        "ko": "고마워요. 정말로. 무덤 사이에 서지 말고 길 쪽에서 받아요. 기름 등잔은 내 거니까 깨도 돼요. 불은 저 사람들도 싫어하거든요.",
+        "en": "Thank you. Truly. Don't stand among the graves — take them from the road. The oil lamps are mine, smash them if you want. They hate fire too."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_fight_together"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "song_offer",
+      "text": {
+        "ko": "같이요? (눈이 커진다) …올루네의 노래는 혼자 부르면 기도고, 둘이 부르면 장례예요. 해 볼래요?",
+        "en": "Together? (His eyes widen.) ...Sung alone, Olune's song is a prayer. Sung by two, it's a funeral. Want to try?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[종교] (노래를 따라 부른다)",
+            "en": "[Religion] (Sing along)"
+          },
+          "check": {
+            "ability": "int",
+            "skill": "religion",
+            "dc": 13
+          },
+          "success": "song_success",
+          "fail": "song_fail"
+        },
+        {
+          "text": {
+            "ko": "[공연] 가사는 몰라도 음은 맞추겠소.",
+            "en": "[Performance] I don't know the words, but I can carry the tune."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "performance",
+            "dc": 15
+          },
+          "success": "song_success",
+          "fail": "song_fail"
+        }
+      ]
+    },
+    {
+      "id": "song_success",
+      "text": {
+        "ko": "(무덤 위로 노래가 낮게 깔린다. 흙이 들썩이다가 가라앉는다. 브루나가 노래를 끝내고 한참 운다.) …미안해요. 몇 년 만에 처음으로 그 사람들이 그냥 누워 있네요. 같이 가요. 어디든. 당신 노래가 필요할 것 같으니까.",
+        "en": "(The song settles low over the graves. The earth heaves, then stills. Bruna finishes and weeps for a long time.) ...Sorry. First time in years they've just lain there. Let me come with you. Anywhere. I think I'll need your voice."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_song_sung"
+        },
+        {
+          "type": "set_flag",
+          "flag": "bruna_recruited"
+        },
+        {
+          "type": "recruit"
+        },
+        {
+          "type": "xp",
+          "add": 100
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "song_fail",
+      "text": {
+        "ko": "(노래가 엇나간다. 흙 아래서 손이 하나 올라온다.) 아이고. 괜찮아요, 원래 다 그래요. 칼 들어요!",
+        "en": "(The song goes off-key. A hand pushes up through the dirt.) Oh, hell. It's fine, it happens. Weapons up!"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_fight_together"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "after_fight",
+      "text": {
+        "ko": "(흙투성이 얼굴로 웃는다) 고마워요. 정말로. …같이 가도 될까요? 혼자 무덤 지키는 것도 이젠 지쳐서. 그리고 그 손, 계속 봐야겠어요. 사제로서.",
+        "en": "(He grins through the dirt.) Thank you. Really. ...Can I come with you? I'm tired of guarding graves alone. And I want to keep an eye on that hand. As a priest."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "sleep",
+      "text": {
+        "ko": "잠이요? (웃음이 샌다) 그건 산 사람들 일이죠. 난 요즘 죽은 사람 시간에 살아서. …고마워요. 물어봐 준 사람, 오랜만이네요.",
+        "en": "Sleep? (A laugh slips out.) That's for the living. These days I keep the dead's hours. ...Thanks. Been a while since anyone asked."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "조심해요. 해 진 뒤엔— 아, 해가 안 지지. 그냥 조심해요.",
+        "en": "Be careful. After sunset — oh, right, it doesn't set. Just be careful."
+      },
+      "end": true
+    }
+  ]
+}

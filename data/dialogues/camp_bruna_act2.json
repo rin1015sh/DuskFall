@@ -1,0 +1,171 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_bruna_act2",
+  "note_ko": "2막 캠프 대화(브루나). '그 밤' = [C-브루나-2] 직후.",
+  "speaker": {
+    "ko": "브루나 오스케",
+    "en": "Bruna Oske"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(브루나가 종을 손에 쥐고 있다. 닦지 않는다.)",
+        "en": "(Bruna holds the bell. He isn't polishing it.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(여신을 보낸 밤) 브루나.",
+            "en": "(The night the goddess rested) Bruna."
+          },
+          "requires": [
+            "bruna_goddess_released"
+          ],
+          "goto": "released"
+        },
+        {
+          "text": {
+            "ko": "(빛을 받은 밤) 브루나.",
+            "en": "(The night he took the light) Bruna."
+          },
+          "requires": [
+            "bruna_mantle_taken"
+          ],
+          "goto": "mantle"
+        },
+        {
+          "text": {
+            "ko": "세레이 원장, 어땠소?",
+            "en": "What did you make of Abbess Serei?"
+          },
+          "requires": [
+            "serei_met_bruna"
+          ],
+          "goto": "serei"
+        },
+        {
+          "text": {
+            "ko": "헤다한테 편지는 썼소?",
+            "en": "Did you write to Heda?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "잘 자요.",
+            "en": "Good night."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "released",
+      "text": {
+        "ko": "칠 일이 생겼네요. 한 번. (웃다가 운다) 내가 내 신 장례를 치렀어요. 사제 이십 년에 이런 장례는 처음이야. 노래가 끝까지 안 틀렸어요.",
+        "en": "There was finally a reason to ring it. Once. (Laughs, then cries.) I held my own god's funeral. Twenty years a priest and never a funeral like that. I didn't miss a single note."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "이제 무엇을 섬기오?",
+            "en": "What will you serve now?"
+          },
+          "goto": "released2"
+        }
+      ]
+    },
+    {
+      "id": "released2",
+      "text": {
+        "ko": "섬기긴 뭘 섬겨요. 사람 묻고, 사람 고치고, 술 팔 거예요. 원래 하던 거. 신이 있을 때도 그게 다였어요.",
+        "en": "Serve what? I'll bury people, heal people, and sell beer. Same as always. Even when there was a god, that's all it was."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "mantle",
+      "text": {
+        "ko": "몸이 뜨거워요. 이게 신이 되는 느낌이면 별로네요. (손을 본다) 아무도 나한테 기도 안 했으면 좋겠어요. 들리거든요. 다.",
+        "en": "My body's burning. If this is what becoming a god feels like, it's not great. (He looks at his hand.) I hope no one prays to me. I can hear them. All of them."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "원치 않으면 내려놓을 수 있소?",
+            "en": "Can you put it down, if you don't want it?"
+          },
+          "goto": "mantle2"
+        }
+      ]
+    },
+    {
+      "id": "mantle2",
+      "text": {
+        "ko": "모르겠어요. 올루네도 원해서 된 게 아니었을걸요. 다들 그냥… 누가 해야 하니까.",
+        "en": "I don't know. Olune probably didn't want it either. Everyone just... someone has to."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "serei",
+      "text": {
+        "ko": "그 사람이 나예요. 내가 그 목소리를 계속 불렀으면 된 나. (종을 쥔다) 무서운 건 그 사람이 나빠 보이지 않았다는 거예요.",
+        "en": "He's me. The me I'd have become if I'd kept calling that voice. (He grips the bell.) The scary part is he didn't seem bad."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "썼어요. '양조장 터 알아봐 놔.' 답장 올 리 없는데. 경계 안이잖아. 그냥 써 봤어요.",
+        "en": "I did. 'Scout a spot for the brewery.' He'll never answer. We're inside the border. I just wanted to write it."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자요. 이번엔 진짜로.",
+        "en": "Good night. For real, this time."
+      },
+      "end": true
+    }
+  ]
+}

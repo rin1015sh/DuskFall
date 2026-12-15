@@ -1,0 +1,151 @@
+{
+  "schema": "dialogue_v1",
+  "id": "eve_of_border",
+  "note_ko": "[1-19] 경계 앞 마지막 긴 휴식. 루트별 읽을거리로 진실 6(15년 전의 일곱)을 알림 + 두 번째 꿈. 엔진: 긴 휴식 대화 필요.",
+  "on_long_rest": {
+    "requires": [
+      "act1_refugees_saved|act1_refugees_given|act1_odric_blackmailed",
+      "!act1_seven_truth"
+    ],
+    "priority": 50
+  },
+  "speaker": {
+    "ko": "경계 앞 마지막 밤",
+    "en": "Last Night Before the Border"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(모닥불이 낮게 탄다. 경계의 빛이 텐트 천을 호박색으로 물들인다. 잠들기 전, 낮에 받은 것을 꺼낸다.)",
+        "en": "(The fire burns low. The border's light stains the tent amber. Before sleep, you take out what you were given today.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(사이라의 전령이 두고 간 편지를 편다)",
+            "en": "(Open the letter Sayra's runner left)"
+          },
+          "requires": [
+            "ashcloak_truce"
+          ],
+          "goto": "letter"
+        },
+        {
+          "text": {
+            "ko": "(이렌이 건넨 낡은 찬송집을 편다)",
+            "en": "(Open the worn hymnal Iren gave you)"
+          },
+          "requires": [
+            "act1_refugees_given"
+          ],
+          "goto": "hymn"
+        },
+        {
+          "text": {
+            "ko": "(오드릭의 서고에서 가져온 공문 꾸러미를 푼다)",
+            "en": "(Untie the bundle of decrees from Odric's archive)"
+          },
+          "requires": [
+            "act1_odric_blackmailed"
+          ],
+          "goto": "decree"
+        },
+        {
+          "text": {
+            "ko": "(그냥 눈을 감는다)",
+            "en": "(Just close your eyes)"
+          },
+          "goto": "dream"
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "text": {
+        "ko": "「낙인자 일행에게. 단장님께 보고했다. 단장님이 이걸 전하라 하셨다. 15년 전 그날 아침, 천문원은 왕명으로 일곱을 탑에 올렸다. 일곱 모두 손등에 반쪽 해가 있었다. 해가 멈춘 건 그날 저녁이다. 우리는 그 일곱이 무엇이었는지 모른다. 너희도 모른다는 걸 이제 안다. 그래서 더 무섭다. 경계 안에서 우리를 찾아라. 표식이 번지면, 찾아오지 마라. — 사이라 벨」",
+        "en": "\"To the marked ones. I reported to the Commander. He told me to pass this on. Fifteen years ago, on the morning of that day, the Observatory sent seven up the tower by royal command. All seven bore half a sun on the hand. The sun stopped that evening. We don't know what those seven were. Now I know you don't either. That frightens me more. Find us inside the border. If your mark spreads, don't. — Sayra Bell\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_seven_truth"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(눈을 감는다)",
+            "en": "(Close your eyes)"
+          },
+          "goto": "dream"
+        }
+      ]
+    },
+    {
+      "id": "hymn",
+      "text": {
+        "ko": "「축복받은 일곱의 노래」 해가 가장 고울 때 왕께서 일곱을 부르셨네 / 그 손등에 저녁을 얹으시고 / 일곱은 해를 붙들었네, 우리가 아프지 않도록 / 다시 부르실 날을 기다리라, 반쪽 해를 지닌 자여. (책 안쪽에 이렌의 글씨: '너도 기다리는 사람이구나.')",
+        "en": "\"The Song of the Blessed Seven.\" When the light was loveliest the King called seven / He laid the evening on their hands / The seven held the sun, that we might feel no pain / Wait for the day he calls again, you who bear the half-sun. (Inside the cover, in Iren's hand: 'So you are one who waits, too.')"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_seven_truth"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(눈을 감는다)",
+            "en": "(Close your eyes)"
+          },
+          "goto": "dream"
+        }
+      ]
+    },
+    {
+      "id": "decree",
+      "text": {
+        "ko": "「에셀모어 천문원 공문 — 변경 영주 각위. 왕명으로 선택된 일곱의 신상을 알린다. 이들의 손등에는 반원의 표식이 있다. 이들을 본 자는 지체 없이 수도로 보내라.」 (서명란 옆, 오드릭의 아버지가 휘갈긴 메모: '이 공문이 온 지 사흘 뒤 해가 멈췄다. 낙인 있는 자는 영지에 들이지 마라.')",
+        "en": "\"Ethelmore Observatory decree — to all border lords. Herein the descriptions of the seven chosen by royal command. Each bears a half-circle mark upon the hand. Whoever sees them, send them to the capital without delay.\" (Beside the seal, a note scrawled by Odric's father: 'Three days after this came, the sun stopped. Let no marked one onto this land.')"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_seven_truth"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(눈을 감는다)",
+            "en": "(Close your eyes)"
+          },
+          "goto": "dream"
+        }
+      ]
+    },
+    {
+      "id": "dream",
+      "text": {
+        "ko": "(정원. 꽃잎은 여전히 떠 있다. 노인이 당신 옆에 앉는다.) 넘어올 거니? 그래, 다들 결국 넘어오지. 너 같은 아이들이 전에도 있었다. 일곱. 착한 아이들이었지. 해를 붙들어 주었단다. …걱정 마라. 이번엔 아무도 혼자 서 있지 않아도 된다.",
+        "en": "(The garden. The petals still hang in the air. The old man sits beside you.) Will you come across? Yes, everyone does in the end. There were children like you before. Seven. Good children. They held the sun for me. ...Don't worry. This time no one has to stand alone."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act1_seven_truth"
+        },
+        {
+          "type": "set_flag",
+          "flag": "dream2_seen"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

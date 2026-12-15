@@ -1,0 +1,179 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_isern_act2",
+  "note_ko": "2막 캠프 대화(이세른). '그 밤' = [C-이세른-2] 직후. '너도 공범'이면 떠남.",
+  "speaker": {
+    "ko": "이세른 몰라스",
+    "en": "Isern Molas"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이세른이 별 없는 하늘을 본다.)",
+        "en": "(Isern looks up at the starless sky.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(기억을 되찾은 밤) 이세른.",
+            "en": "(The night she remembered) Isern."
+          },
+          "requires": [
+            "isern_memory_restored"
+          ],
+          "goto": "restored"
+        },
+        {
+          "text": {
+            "ko": "(편지를 태운 밤) 이세른.",
+            "en": "(The night she burned it) Isern."
+          },
+          "requires": [
+            "isern_letter_burned"
+          ],
+          "goto": "burned"
+        },
+        {
+          "text": {
+            "ko": "그 노인이 당신을 '가장 좋은 학생'이라 불렀지.",
+            "en": "The old man called you his best student."
+          },
+          "requires": [
+            "vesperon_met"
+          ],
+          "goto": "student"
+        },
+        {
+          "text": {
+            "ko": "당신도 공범이오. 다들 알아야 하오.",
+            "en": "You're an accomplice. Everyone should know."
+          },
+          "requires": [
+            "isern_memory_restored"
+          ],
+          "goto": "accuse"
+        },
+        {
+          "text": {
+            "ko": "명상 중에 뭘 보오?",
+            "en": "What do you see when you meditate?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "restored",
+      "text": {
+        "ko": "편지는 이제 안 쓴다. 쓸 필요가 없지. 얼굴이 선명하니까. …웃기지. 마렌 얼굴이 선명해지니까 내가 무슨 짓을 했는지도 선명해졌다. 둘은 같이 오는 거였어.",
+        "en": "I don't write the letters anymore. No need. His face is clear. ...Funny. As Maren's face sharpened, so did what I did. They came together."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "예전 당신이 더 좋았소.",
+            "en": "I liked the old you better."
+          },
+          "goto": "restored2"
+        }
+      ]
+    },
+    {
+      "id": "restored2",
+      "text": {
+        "ko": "나도. 그 사람은 고맙다고 할 줄 알았으니까. (잠시) …고맙다. 그렇게 말해 줘서.",
+        "en": "So did I. She knew how to say thank you. (A pause.) ...Thank you. For saying that."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "burned",
+      "text": {
+        "ko": "편지는 계속 쓰오. 첫 줄이 바뀌었소. (보여 준다) '마렌에게. 미안하다.' 무엇이 미안한지 모르는 채로 쓰는 사과요. 그것도 사과가 되겠지.",
+        "en": "I still write the letters. The first line has changed. (She shows you.) 'To Maren. I'm sorry.' An apology written without knowing what for. I suppose it still counts."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "student",
+      "text": {
+        "ko": "그 노인이 나를 그렇게 부를 때, 나는 기뻤소. 한순간. 그 한순간이 나를 무섭게 하오.",
+        "en": "When he called me that, I was glad. For a moment. That moment frightens me."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "accuse",
+      "text": {
+        "ko": "(이세른이 오래 당신을 본다.) …맞다. 공범이다. 그럼 공범은 공범답게, 주인에게 돌아가지. (일어선다) 칼레단에서 보자. 어느 쪽에 서 있을지는 — 그때 계산해 보겠다.",
+        "en": "(Isern looks at you a long time.) ...Right. An accomplice. Then an accomplice should return to her master. (She stands.) See you in Calledan. Which side I'll be standing on — I'll calculate that then."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "isern_left"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "별. 여기선 안 뜨지만 위치는 외우고 있소. 지금 당신 머리 위엔 '류트자리'가 있소. 마렌이 이름 붙였지.",
+        "en": "Stars. They don't rise here, but I know where they are. Right above you now is the Lute. Maren named it."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "(별 없는 하늘을 계속 본다.)",
+        "en": "(She keeps looking at the starless sky.)"
+      },
+      "end": true
+    }
+  ]
+}

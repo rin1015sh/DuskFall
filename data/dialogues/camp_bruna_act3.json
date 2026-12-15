@@ -1,0 +1,84 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_bruna_act3",
+  "note_ko": "3막 캠프(브루나).",
+  "speaker": {
+    "ko": "브루나 오스케",
+    "en": "Bruna Oske"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(브루나가 종을 닦는다. 마지막으로.)",
+        "en": "(Bruna polishes his bell. For the last time.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "내일 끝나면 뭘 할 거요?",
+            "en": "What will you do when tomorrow's over?"
+          },
+          "goto": "after"
+        },
+        {
+          "text": {
+            "ko": "무섭소?",
+            "en": "Are you scared?"
+          },
+          "goto": "scared"
+        },
+        {
+          "text": {
+            "ko": "잘 자요.",
+            "en": "Good night."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "text": {
+        "ko": "장례. 아주 큰 거. 15년 치. 그다음에 술. 아주 많이. 그다음에… 잘 거예요. 신발 벗고.",
+        "en": "A funeral. A huge one. Fifteen years' worth. Then beer. Lots. Then... I'll sleep. With my boots off."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "scared",
+      "text": {
+        "ko": "무섭죠. 근데 장례 사제는 원래 무서운 날 일하는 사람이에요. 남들 제일 무서운 날.",
+        "en": "Of course. But a funeral priest works on frightening days. Other people's most frightening day."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자요. 내일 해 지면, 그땐 진짜 밤이에요.",
+        "en": "Good night. When the sun sets tomorrow, it'll be real night."
+      },
+      "end": true
+    }
+  ]
+}

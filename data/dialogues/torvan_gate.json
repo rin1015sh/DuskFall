@@ -1,0 +1,157 @@
+{
+  "schema": "dialogue_v1",
+  "id": "torvan_gate",
+  "note_ko": "[C-토르방-3] 마지막 야영. 토르방이 관문을 지키러 가겠다 함. 보내기(torvan_held_gate) / 붙잡기(torvan_stayed_with_rine).",
+  "speaker": {
+    "ko": "토르방 하르크",
+    "en": "Torvan Hark"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(토르방이 갑옷 끈을 두 번 확인한다. 세 번째로 확인한다.) 해가 지면 저 안 사람들이 다 한꺼번에 깬다. 관문으로 몰려들겠지. 15년 전처럼. …이번엔 문 앞에 누가 있어야 한다. 열어 두고 지키는 놈이.",
+        "en": "(Torvan checks his armour straps twice. Then a third time.) When the sun sets, everyone in there wakes at once. They'll rush the gates. Like fifteen years ago. ...This time someone has to be at the gate. Someone who holds it open."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[통찰] 정원에서 왕이 한 약속, 생각나오?",
+            "en": "[Insight] Do you think about the King's promise in the garden?"
+          },
+          "requires": [
+            "bargain_for_torvan"
+          ],
+          "goto": "bargain"
+        },
+        {
+          "text": {
+            "ko": "가시오, 토르방.",
+            "en": "Go, Torvan."
+          },
+          "goto": "held"
+        },
+        {
+          "text": {
+            "ko": "[설득] 이번엔 문 밖이 아니라 아이 곁에 있으시오.",
+            "en": "[Persuasion] This time, stand by your child — not the gate."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 18
+          },
+          "success": "stayed",
+          "fail": "held_sorry"
+        },
+        {
+          "text": {
+            "ko": "[설득] (믿음) 이번엔 문 밖이 아니라 아이 곁에 있으시오.",
+            "en": "[Persuasion] (Trust) This time, stand by your child — not the gate."
+          },
+          "requires": [
+            "torvan_trusts_party"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 14
+          },
+          "success": "stayed",
+          "fail": "held_sorry"
+        },
+        {
+          "text": {
+            "ko": "[설득] 리네 곁에 있으려면 해를 잡는 손을 막아야지. 같이 올라갑시다.",
+            "en": "[Persuasion] To be with Rine, we have to stop the hand that catches the sun. Climb with us."
+          },
+          "requires": [
+            "torvan_daughter_left"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "stayed_party",
+          "fail": "held_sorry"
+        }
+      ]
+    },
+    {
+      "id": "bargain",
+      "text": {
+        "ko": "…다섯 살 그대로. 아프지 않고. 영원히. (칼을 쥔다) 매일 밤 생각한다. 그리고 매일 아침 — 아침이 없지만 — 싫다고 생각한다. 애는 자라야 한다. 내가 늙는 걸 봐야 한다.",
+        "en": "...Five forever. Without pain. Forever. (He grips the sword.) I think about it every night. And every morning — though there's no morning — I decide no. A child should grow. She should watch me get old."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "text": {
+        "ko": "고맙다는 말은 살아서 돌아온 다음에 하지. (나무 말을 당신에게 맡긴다 — 리네를 깨웠다면 리네에게.) 다리 네 개. 다 깎았다.",
+        "en": "I'll say thanks when I get back alive. (He leaves the wooden horse with you — or with Rine, if she's awake.) Four legs. Finished."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_held_gate"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "held_sorry",
+      "text": {
+        "ko": "…미안하다. 이번엔 내가 정한다. (일어선다.) 고맙다는 말은 살아서 돌아온 다음에.",
+        "en": "...Sorry. This time I decide. (He stands.) Thanks, once I'm back alive."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_held_gate"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "stayed",
+      "text": {
+        "ko": "(토르방이 오래 불을 본다. 리네가 그의 무릎에 기대 잠들어 있다 — 또는 그의 손에 나무 말이 있다.) …그래. 15년 동안 문만 지켰다. 하루쯤은 애 곁에 있어도 되겠지.",
+        "en": "(Torvan stares at the fire a long time. Rine sleeps leaning on his knee — or the wooden horse is in his hand.) ...Right. Fifteen years guarding gates. I suppose I can stay by my child for one day."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_stayed_with_rine"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "stayed_party",
+      "text": {
+        "ko": "…그래. 그 애 곁에 있으려면 꼭대기에 가야지. 가자. 칼 들고.",
+        "en": "...Right. To be by her, I have to go to the top. Let's go. Blades out."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "torvan_stayed_with_rine"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

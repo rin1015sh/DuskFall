@@ -1,0 +1,174 @@
+{
+  "schema": "dialogue_v1",
+  "id": "lamplighter_bells",
+  "note_ko": "[2-19] 2막 끝 — 왕도 끝 언덕. 점등인 카일렌 모르. 일곱 번의 종(시한)·주인공 낙인의 심지(진실 11).",
+  "speaker": {
+    "ko": "점등인",
+    "en": "The Lamplighter"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(왕도 끝, 칼레단 성벽이 보이는 언덕. 꺼진 가로등 줄 끝에서 등 하나가 켜진다. 그 아래 길쭉한 그림자 같은 남자. 멀리서 종이 운다. 땅이 흔들린다.) 기다렸다, 반쪽 해의 손님들. 들었나. 해시계탑의 종이다. 닻이 하나씩 버티지 못할 때마다 울지. 일곱 번 울리면, 해가 진다.",
+        "en": "(The end of the royal road, a hill overlooking the walls of Calledan. At the end of a line of dead streetlamps, one lamp lights. Beneath it, a man like a stretched shadow. Far off, a bell tolls. The ground shakes.) I've been waiting, guests of the half-sun. Did you hear? The Gnomon's bell. It tolls each time an anchor gives way. When it has tolled seven times, the sun sets."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_seven_bells"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "무슨 종이오?",
+            "en": "What bell?"
+          },
+          "goto": "bells"
+        },
+        {
+          "text": {
+            "ko": "닻이 저절로 무너진다고?",
+            "en": "The anchors are failing on their own?"
+          },
+          "goto": "failing"
+        },
+        {
+          "text": {
+            "ko": "당신은 누구요?",
+            "en": "Who are you?"
+          },
+          "goto": "who"
+        },
+        {
+          "text": {
+            "ko": "[레오닉] (레오닉이 모자를 쥔다)",
+            "en": "[Leonic] (Leonic grips her hat)"
+          },
+          "requires": [
+            "leonic_in_party"
+          ],
+          "goto": "leonic"
+        },
+        {
+          "text": {
+            "ko": "내 손의 점은 뭐요?",
+            "en": "What is the dot on my hand?"
+          },
+          "goto": "wick"
+        },
+        {
+          "text": {
+            "ko": "칼레단으로 가겠소.",
+            "en": "We're going to Calledan."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "bells",
+      "text": {
+        "ko": "닻이 하나 버티지 못할 때마다 운다. 일곱 번 울리면 해가 진다. 마지막 해넘이. 왕께서 그때 해를 잡으신다. 몇 번 울렸는지는 직접 세어 봐라. 너희가 끊은 것까지.",
+        "en": "It tolls each time an anchor gives out. When it has tolled seven times, the sun sets. The last sunset. That's when the King catches it. Count the tolls yourself. Include the ones you cut."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "failing",
+      "text": {
+        "ko": "열다섯 해. 사람은 그렇게 오래 해를 붙들 수 없다. 너희가 끊지 않아도 무너진다. 끊으면 빨리 무너지고. 어느 쪽이든 종은 운다.",
+        "en": "Fifteen years. No one can hold the sun that long. They'll fail whether you cut them or not. Cut them, and they fail sooner. Either way, the bell tolls."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "text": {
+        "ko": "궁정 점등관이었다. 해 질 녘마다 궁의 등을 켰지. 이제 해가 지지 않으니 사람을 켠다. 거둬서, 저녁 안에. (등불이 흔들린다) 칼레단 해시계탑 문 앞에서 다시 보자. 나는 그 문을 지킨다.",
+        "en": "I was the court lamplighter. Every dusk I lit the palace lamps. Now the sun doesn't set, so I light people instead. I gather them into the evening. (The lamp flickers.) We'll meet again at the door of the Gnomon in Calledan. I keep that door."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leonic",
+      "text": {
+        "ko": "(점등인이 레오닉을 본다.) 오래간만이군, 내 눈. 값은 치렀나? (레오닉은 대답하지 않는다. 그녀의 그림자가 대신 고개를 숙인다 — 또는 움직이지 않는다.)",
+        "en": "(The Lamplighter looks at Leonic.) Long time, my eyes. Is the debt paid? (Leonic doesn't answer. Her shadow bows for her — or doesn't move at all.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "wick",
+      "text": {
+        "ko": "심지. 끊어진 셋째 닻에서 곧장 튄 해의 가운데. 다른 손등의 것은 해 부스러기고, 네 것은 해의 심이다. 왕께서 해를 잡으실 손이 하나 필요하다면, 그건 너다. 왕이 아니어도 좋다고 하셨지. 기억해라.",
+        "en": "The wick. The heart of the sun, flung straight from the broken third anchor. What the others carry are crumbs of sun; yours is its core. If the King needs one hand to catch the sun, it's yours. He said it needn't be him. Remember."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_wick"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "칼레단에서 보자. (돌아서다 멈춘다) …아, 그리고 네 손의 점. 다른 이들 손등의 것은 해 부스러기지만, 네 것은 해의 심지다. 왕께서 너를 기다리시는 이유지. 등을 켜 두마.",
+        "en": "See you in Calledan. (He turns, then stops.) ...Ah, and the dot on your hand. What the others carry are crumbs of sun; yours is its wick. That's why the King waits for you. I'll leave a lamp lit."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_wick"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

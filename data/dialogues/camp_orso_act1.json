@@ -1,0 +1,165 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_orso_act1",
+  "note_ko": "1막 캠프 대화(오르소).",
+  "speaker": {
+    "ko": "오르소 케인",
+    "en": "Orso Kane"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(오르소가 류트 줄을 고른다. 한 줄이 늘 반음 낮다.)",
+        "en": "(Orso tunes his lute. One string is always a half-step flat.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "어디 출신이오?",
+            "en": "Where are you from?"
+          },
+          "goto": "origin"
+        },
+        {
+          "text": {
+            "ko": "굳은 사람 물건 파는 거, 아무렇지 않소?",
+            "en": "Doesn't selling the frozen's belongings bother you?"
+          },
+          "goto": "trade"
+        },
+        {
+          "text": {
+            "ko": "[브루나] (브루나가 그를 노려본다)",
+            "en": "[Bruna] (Bruna glares at him)"
+          },
+          "requires": [
+            "bruna_in_party"
+          ],
+          "goto": "bruna"
+        },
+        {
+          "text": {
+            "ko": "이다 아줌마가 반지를 받았다며.",
+            "en": "I hear Ida got the ring back."
+          },
+          "requires": [
+            "orso_returned_relics"
+          ],
+          "goto": "returned"
+        },
+        {
+          "text": {
+            "ko": "노래 하나 해 주시오.",
+            "en": "Sing something."
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "text": {
+        "ko": "칼레단. 큰 해넘이제 날 아침에 집을 나왔어. 엄마랑 싸우고. 엄마는 내가 올루네 성가대에서 노래하길 바랐고, 나는 술집에서 부르고 싶었지. 그날 저녁 해가 멈췄어. 엄마는 그 거리 어딘가에 서 있을 거야. 꽃을 들고. 매년 조금씩 수도 쪽으로 '수집'하면서 가고 있어. 15년째 아직 못 갔지만.",
+        "en": "Calledan. I left home the morning of the Great Sunset. After a fight with my mother. She wanted me singing in Olune's choir; I wanted to sing in taverns. That evening the sun stopped. She'll be standing somewhere on that street. Holding a flower. Every year I 'collect' my way a little closer to the capital. Fifteen years, still haven't made it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "orso_told_mother"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "text": {
+        "ko": "죽은 게 아니라 멈춘 거야. 그리고 멈춘 사람은 반지를 안 껴. …이 말, 백 번째쯤 하는 거야. 아직도 내 귀엔 그럴듯하게 안 들려.",
+        "en": "They're not dead, they're stopped. And stopped people don't wear rings. ...That's about the hundredth time I've said that. It still doesn't sound convincing to my own ears."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "bruna",
+      "text": {
+        "ko": "(브루나) 그 손으로 무덤 파 본 적 있어요? (오르소) 무덤은 안 파. 무덤엔 아무것도 없거든. 다들 서 있잖아. (브루나) …그게 더 나빠요.",
+        "en": "(Bruna) Ever dug a grave with those hands? (Orso) I don't dig graves. There's nothing in them. Everyone's standing up. (Bruna) ...That's worse."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "returned",
+      "text": {
+        "ko": "받고 울더라. 돈 받을 때보다 기분이 이상했어. 좋은 쪽으로. 기록해 둬. 처음이야.",
+        "en": "She cried when she got it. Felt stranger than getting paid. The good kind of strange. Write it down. First time ever."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "유료야. …농담. 장례식 노래만 빼고 다 돼.",
+        "en": "That's extra. ...Joking. Anything but funeral songs."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자. 내 짐 뒤지지 마. 아무것도 없어. 진짜로.",
+        "en": "Night. Don't go through my pack. There's nothing in it. Really."
+      },
+      "end": true
+    }
+  ]
+}

@@ -138,12 +138,12 @@ func test_dialogue_check_auto_insight_and_tags() -> void:
 	w["grid"].place(c, Vector2i(0, 0))
 	w["party"] = [c]
 	c.inventory = {"gold": 20}
-	Dice.force([15])  # 자동 통찰 15 + 2 ≥ 12
+	Dice.force([15, 2])  # 자동 통찰 15 + 2 ≥ 12 / 자동 생존 2 + 2 < 10
 	var d: RefCounted = Dialogue.start(w, "goblin_toll", c)
 	assert_true(d != null)
-	assert_eq(d.extra_lines.size(), 1, "통찰 자동 판정 성공 → 추가 대사")
+	assert_eq(d.extra_lines.size(), 1, "통찰 자동 판정 성공 → 추가 대사(생존은 실패)")
 	var opts: Array = d.options()
-	assert_eq(opts.size(), 4, "속마음 읽기 선택지는 태그가 없어 숨는다")
+	assert_eq(opts.size(), 5, "속마음 읽기·굶주림 선택지는 태그가 없어 숨는다(설득·위협·출신·통행세·싸움)")
 	assert_eq(opts[0]["dc"], 20, "기본 15 + 적대 5")
 	assert_eq(opts[1]["dc"], 12)
 	Dice.force([14])  # 14 + 2 = 16 ≥ 12
@@ -167,15 +167,15 @@ func test_dialogue_spell_unlock_and_hostile() -> void:
 		w["grid"].add_zone(cell, "road")
 	w["dialogue_tags"] = {"thoughts": true}
 	c.inventory = {"gold": 20}
-	Dice.force([2])  # 통찰 실패
+	Dice.force([2, 2])  # 통찰·생존 실패
 	var d: RefCounted = Dialogue.start(w, "goblin_toll", c, npc)
-	assert_eq(d.options().size(), 4, "통찰 실패: 위협 숨김, 속마음 읽기 보임")
-	d.choose(2)
+	assert_eq(d.options().size(), 5, "통찰 실패: 위협·굶주림 숨김, 속마음 읽기 보임")
+	d.choose(3)
 	assert_eq(d.node_id, "secret")
 	assert_true(w["flags"].has("knows_cave_chest"))
 	d.choose(0)
 	assert_eq(d.node_id, "greet")
-	d.choose(4)
+	d.choose(6)
 	assert_eq(d.outcome, "hostile")
 	assert_eq(npc.team, "enemy")
 	assert_eq(buddy.team, "enemy", "같은 세력도 적대")

@@ -1,0 +1,361 @@
+{
+  "schema": "dialogue_v1",
+  "id": "greyear_hollow",
+  "note_ko": "[1-11] 움푹 땅 회색귀 고블린 무리의 늙은 이야기꾼 니브. B1-2: 정착(goblins_resettled)·팔기(goblins_sold)·쫓기(goblins_scattered)·전투(goblins_slain).",
+  "speaker": {
+    "ko": "이야기꾼 니브",
+    "en": "Niv the Storyteller"
+  },
+  "attitude": "hostile",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "흐흥, 키 큰 것들. 우리 아기들 겁주지 마라. 이 할매가 말할 테니.",
+        "en": "Hmph, tall ones. Don't scare my little ones. Gran will do the talking."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 12,
+          "tag": "hollow_hungry",
+          "line": {
+            "ko": "(통찰) 무리 절반이 새끼와 늙은이다. 싸울 수 있는 건 몇 안 된다.",
+            "en": "(Insight) Half the band are young or old. Few can fight."
+          }
+        },
+        {
+          "ability": "int",
+          "skill": "history",
+          "dc": 14,
+          "tag": "greyear_origin_known",
+          "line": {
+            "ko": "(역사) 회색귀 부족 — 원래 동쪽 국경 너머 버섯굴에 살던 고블린들이다.",
+            "en": "(History) The Greyear clan once lived in mushroom warrens beyond the eastern border."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "그루샥이 보냈소. 먹을 걸 나누기로 했지.",
+            "en": "Grushak sent us. We shared food."
+          },
+          "requires": [
+            "goblins_fed_watch"
+          ],
+          "goto": "grushak"
+        },
+        {
+          "text": {
+            "ko": "왜 여기 숨어 있소?",
+            "en": "Why are you hiding here?"
+          },
+          "goto": "why"
+        },
+        {
+          "text": {
+            "ko": "[역사] 버섯굴의 회색귀 부족이군요. 동쪽 국경 너머의.",
+            "en": "[History] The Greyear clan of the mushroom warrens. From beyond the eastern border."
+          },
+          "requires": [
+            "greyear_origin_known"
+          ],
+          "goto": "known"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 싸울 수 있는 건 몇 안 되는군. 우리도 싸울 생각 없소.",
+            "en": "[Insight] Few of you can fight. We don't want to either."
+          },
+          "requires": [
+            "hollow_hungry"
+          ],
+          "goto": "calm"
+        },
+        {
+          "text": {
+            "ko": "[설득] 남쪽 불탄 농가가 비어 있소. 거기라면 살 수 있을 거요.",
+            "en": "[Persuasion] The burned farm to the south is empty. You could live there."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 15
+          },
+          "success": "resettle",
+          "fail": "refuse"
+        },
+        {
+          "text": {
+            "ko": "[설득] 농가 지하실이면 버섯을 기를 수 있소.",
+            "en": "[Persuasion] The farm cellar could grow mushrooms."
+          },
+          "requires": [
+            "greyear_story_heard"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 11
+          },
+          "success": "resettle",
+          "fail": "refuse"
+        },
+        {
+          "text": {
+            "ko": "바르탄 영주가 일꾼을 구하더군. 밥은 준다던데.",
+            "en": "Lord Vartan is hiring. They say there's food."
+          },
+          "requires": [
+            "vartan_recruiter_met"
+          ],
+          "goto": "sold_offer"
+        },
+        {
+          "text": {
+            "ko": "[위협] 이 골짜기에서 나가라. 지금.",
+            "en": "[Intimidation] Get out of this vale. Now."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "intimidation",
+            "dc": 14
+          },
+          "success": "scatter",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "덤벼 봐라.",
+            "en": "Come and try."
+          },
+          "goto": "fight"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "text": {
+        "ko": "저녁이 우리 굴을 먹었다. 해가 안 지는 저녁. 버섯밭도, 우물도, 내 동생도. 서서 굳었지. 호박 속 벌레처럼. 그래서 걸었다. 키 큰 것들은 우리가 훔친다고 한다. 맞다. 배가 고프니까.",
+        "en": "The evening ate our warren. The evening where the sun won't set. Mushroom beds, the well, my brother. He stood there and went stiff, like a bug in amber. So we walked. The tall ones say we steal. True. We're hungry."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "greyear_story_heard"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "known",
+      "text": {
+        "ko": "오? 우리 이름을 아는 키 큰 것이라니. (니브가 처음으로 칼끝을 내린다) 그래. 그 굴. 이제는 없는 굴.",
+        "en": "Oh? A tall one who knows our name. (For the first time, Niv lowers her blade.) Yes. That warren. The warren that's gone."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "무슨 일이 있었소?",
+            "en": "What happened?"
+          },
+          "goto": "why"
+        }
+      ]
+    },
+    {
+      "id": "calm",
+      "text": {
+        "ko": "(니브가 뒤의 새끼들을 힐끗 본다) …눈이 좋군, 키 큰 것. 좋다. 말로 하지.",
+        "en": "(Niv glances back at the little ones.) ...Sharp eyes, tall one. Fine. We'll use words."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "grushak",
+      "text": {
+        "ko": "그 멍청한 손자 놈이 말을 다 하고 다니는군. (웃음) 약속을 지켰으니 이 할매도 듣지. 뭘 원하나?",
+        "en": "That fool grandson tells everyone everything. (She laughs.) You kept your word, so Gran will listen. What do you want?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 남쪽 농가로 가시오. 우리가 길을 봐 주지.",
+            "en": "[Persuasion] Go to the southern farm. We'll watch the road for you."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 10
+          },
+          "success": "resettle",
+          "fail": "refuse"
+        },
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "resettle",
+      "text": {
+        "ko": "…지붕이 있나? 지하에 그늘이 있나? (오래 생각한다) 좋다. 가 보지. 쫓겨나면 다시 여기 온다. 그리고 그땐 너를 저주한다. 다정하게.",
+        "en": "...Is there a roof? Shade below ground? (A long think.) Fine. We'll try it. If we're driven out, we come back here. And then I curse you. Kindly."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblins_resettled"
+        },
+        {
+          "type": "pacify"
+        },
+        {
+          "type": "xp",
+          "add": 75
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "refuse",
+      "text": {
+        "ko": "말은 쉽다, 키 큰 것. 농가 주인이 돌아오면? 너희 영주가 오면? …싫다.",
+        "en": "Easy to say, tall one. What if the farmer comes back? What if your lord comes? ...No."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "sold_offer",
+      "text": {
+        "ko": "밥을 준다고? (무리가 웅성거린다) …사슬을 채우진 않겠지? 대답해 봐, 키 큰 것.",
+        "en": "Food? (The band murmurs.) ...No chains, though? Answer me, tall one."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[기만] 사슬은 없소. 일하면 밥이 나오지.",
+            "en": "[Deception] No chains. You work, you eat."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "deception",
+            "dc": 12
+          },
+          "success": "sold",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "…사실은 모르겠소.",
+            "en": "...Honestly, I don't know."
+          },
+          "goto": "refuse_truth"
+        }
+      ]
+    },
+    {
+      "id": "sold",
+      "text": {
+        "ko": "좋다. 아기들이 먹을 수 있다면. (니브가 무리를 이끌고 동쪽 길로 향한다. 감독관 브렉이 멀리서 손을 흔든다.)",
+        "en": "Fine. If the little ones can eat. (Niv leads the band toward the eastern road. Overseer Brek waves from afar.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblins_sold"
+        },
+        {
+          "type": "pacify"
+        },
+        {
+          "type": "gold",
+          "add": 60
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "refuse_truth",
+      "text": {
+        "ko": "정직하군. 그럼 안 간다.",
+        "en": "Honest. Then we won't go."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "scatter",
+      "text": {
+        "ko": "가자, 아기들. 키 큰 것들은 늘 이렇지. (무리가 능선 너머로 흩어진다.)",
+        "en": "Come, little ones. Tall ones are always like this. (The band scatters over the ridge.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblins_scattered"
+        },
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "fight",
+      "text": {
+        "ko": "그럼 이 할매도 칼을 든다!",
+        "en": "Then Gran picks up a knife too!"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "goblins_slain"
+        },
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

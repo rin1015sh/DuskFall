@@ -1,0 +1,121 @@
+{
+  "schema": "dialogue_v1",
+  "id": "tis_last_night",
+  "note_ko": "[C-티스-3] 마지막 야영 천막. 아버지 페르의 마지막 밤. 커튼 뒤 엄마 목소리(tis_last_lie) / 커튼을 걷음(tis_curtain_opened).",
+  "speaker": {
+    "ko": "티스 마르로우",
+    "en": "Tis Marrow"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(커튼 너머 침상. 페르가 숨을 얕게 쉰다. 해가 지려 하자 멈춰 있던 그의 병도 다시 흐른다.) (페르) 로웨나? 거기 있어? (티스가 당신을 본다. 결정을 넘기는 눈이 아니다. 옆에 있어 달라는 눈이다.)",
+        "en": "(The cot behind the curtain. Per breathes shallowly. As the sun prepares to set, his stopped illness flows again.) (Per) Rowena? Are you there? (Tis looks at you. Not handing you the choice. Asking you to stay beside her.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_last_night_seen"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "(옆에 서 있는다)",
+            "en": "(Stand beside her)"
+          },
+          "goto": "lie"
+        },
+        {
+          "text": {
+            "ko": "[설득] 네 목소리로 해, 티스.",
+            "en": "[Persuasion] In your own voice, Tis."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "curtain",
+          "fail": "lie"
+        },
+        {
+          "text": {
+            "ko": "[설득] (네 이름을 불렀던 그 목소리로) 네 목소리로 해.",
+            "en": "[Persuasion] (The voice that said your name) In your own voice."
+          },
+          "requires": [
+            "tis_own_voice"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "success": "curtain",
+          "fail": "lie"
+        },
+        {
+          "text": {
+            "ko": "(밖에 선 로웨나를 들여보낸다)",
+            "en": "(Let Rowena in from outside)"
+          },
+          "requires": [
+            "tis_mother_tricked"
+          ],
+          "goto": "mother"
+        }
+      ]
+    },
+    {
+      "id": "lie",
+      "text": {
+        "ko": "(티스가 커튼 뒤에서 엄마 목소리로 말한다.) '나 여기 있어, 페르. 자.' (페르) …응. 거기 있구나. 다행이다. (그는 웃으며 잠든다. 티스는 커튼 뒤에서, 아침이 오지 않는 밤 내내 같은 말을 되풀이한다.)",
+        "en": "(From behind the curtain, Tis speaks in her mother's voice.) 'I'm here, Per. Sleep.' (Per) ...Yes. There you are. Good. (He falls asleep smiling. Behind the curtain, Tis repeats the words all through a night that has no morning.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_last_lie"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "curtain",
+      "text": {
+        "ko": "(티스가 커튼을 걷는다.) 아빠. 나야. 티스. (페르가 한참 본다.) …티스? 많이 컸네. 엄마는? (티스) 엄마는… 잘 있어. 아빠, 나 이제 거짓말 안 해. 그래서 이 말만 할게. 사랑해. (페르가 그 말을 기억할지는 모른다. 그는 웃으며 잠든다.)",
+        "en": "(Tis draws the curtain back.) Dad. It's me. Tis. (Per looks for a long time.) ...Tis? You've grown. Where's your mother? (Tis) Mum's... fine. Dad, I don't lie anymore. So I'll just say this. I love you. (Whether he'll remember, no one knows. He falls asleep smiling.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_curtain_opened"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "mother",
+      "text": {
+        "ko": "(로웨나가 천막에 들어선다. 커튼 앞에서 오래 멈춰 섰다가, 자기 목소리로 말한다.) 페르. 나 왔어. 늦었지. (페르가 눈을 뜬다.) …로웨나. 목소리가 좀 변했네. (티스가 처음으로 그 목소리를 '원본'으로 듣는다. 웃다가 운다.)",
+        "en": "(Rowena steps into the tent. She stands before the curtain a long time, then speaks in her own voice.) Per. I'm here. I'm late. (Per opens his eyes.) ...Rowena. Your voice has changed a little. (For the first time, Tis hears the voice as the original. She laughs, then cries.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "tis_curtain_opened"
+        },
+        {
+          "type": "set_flag",
+          "flag": "tis_family_together"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

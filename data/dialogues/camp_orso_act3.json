@@ -1,0 +1,113 @@
+{
+  "schema": "dialogue_v1",
+  "id": "camp_orso_act3",
+  "note_ko": "3막 캠프 대화(오르소).",
+  "speaker": {
+    "ko": "오르소 케인",
+    "en": "Orso Kane"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(오르소가 불 곁에 앉아 있다.)",
+        "en": "(Orso sits by the fire.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "엄마 앞에서 무슨 노래 불렀소?",
+            "en": "What did you sing for your mother?"
+          },
+          "requires": [
+            "orso_sang_for_mother"
+          ],
+          "goto": "sang"
+        },
+        {
+          "text": {
+            "ko": "그 반지.",
+            "en": "That ring."
+          },
+          "requires": [
+            "orso_took_ring"
+          ],
+          "goto": "ring"
+        },
+        {
+          "text": {
+            "ko": "끝나면 뭐 할 거요?",
+            "en": "What will you do when it's over?"
+          },
+          "goto": "daily"
+        },
+        {
+          "text": {
+            "ko": "쉬시오.",
+            "en": "Rest."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "sang",
+      "text": {
+        "ko": "성가대 노래. 엄마가 부르라던 거. 15년 늦게 소원 들어줬네. 해가 지면 — 엄마가 깨면 — 술집 노래도 하나 해 줘야지. 그게 공평하잖아.",
+        "en": "The choir song. The one she always wanted. Granted her wish fifteen years late. When the sun sets — if she wakes — I'll sing her a tavern song too. That's only fair."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "ring",
+      "text": {
+        "ko": "주머니에 있어. 무거워. 반지 하나가 이렇게 무거운 줄 몰랐어. 수백 개를 팔았는데.",
+        "en": "It's in my pocket. Heavy. Never knew one ring could weigh this much. And I've sold hundreds."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "text": {
+        "ko": "술집. 반음 낮은 줄 그대로 두고. 손님이 고치라고 하면, 이건 원래 그런 거라고 할 거야.",
+        "en": "A tavern. With the flat string left as it is. If anyone tells me to fix it, I'll say it's meant to be that way."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "잘 자.",
+        "en": "Night."
+      },
+      "end": true
+    }
+  ]
+}

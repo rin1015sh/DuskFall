@@ -3,8 +3,8 @@
   "note_ko": "캠프지기(자체 NPC): 부활(200gp)·재분배(100gp — 말하는 사람)·보급관 상점·떠나기.",
   "id": "camp_keeper",
   "speaker": {
-    "ko": "캠프지기 마렌",
-    "en": "Maren the Campkeeper"
+    "ko": "캠프지기 우르사",
+    "en": "Ursa the Campkeeper"
   },
   "attitude": "friendly",
   "start": "greet",

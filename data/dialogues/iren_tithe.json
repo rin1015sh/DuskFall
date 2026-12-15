@@ -1,0 +1,118 @@
+{
+  "schema": "dialogue_v1",
+  "id": "iren_tithe",
+  "note_ko": "[1-18] 헌납 집결지의 이렌(선 루트·전투 전). 설득 16으로 저녁의 집 쪽을 물러나게 함(iren_withdrew).",
+  "speaker": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이렌이 줄 맨 앞 노인의 손을 잡고 있다. 당신을 보고, 손을 놓지 않은 채 말한다.) 소란은 피우지 마세요. 이분들 놀라요.",
+        "en": "(Iren is holding the hand of an old man at the head of the line. He sees you and speaks without letting go.) Please don't make a scene. You'll frighten them."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "perception",
+          "dc": 12,
+          "tag": "saw_iren_pause",
+          "line": {
+            "ko": "(지각) 그가 숨을 멈췄다가, 다시 쉰다.",
+            "en": "(Perception) He stops breathing — then breathes again."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 이 줄에서 몇이 원했소?",
+            "en": "[Persuasion] How many in this line wanted to go?"
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "withdrew",
+          "fail": "peace"
+        },
+        {
+          "text": {
+            "ko": "당신은 왜 여기 있소?",
+            "en": "Why are you here?"
+          },
+          "goto": "why"
+        },
+        {
+          "text": {
+            "ko": "물러서시오.",
+            "en": "Stand aside."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "text": {
+        "ko": "저는 해가 지지 않아서 살아 있는 사람이에요. 십 년 전 이 집 사람들이 저를 저녁 안으로 데려갔고, 제 병이 멈췄어요. 여러분이 해를 지게 하려 한다면, 그건 저를 죽이겠다는 말이에요. (미소) 괜찮아요. 다들 언젠가는 그러니까요.",
+        "en": "I'm alive because the sun doesn't set. Ten years ago, these people carried me into the evening, and my illness stopped. If you mean to make the sun set, you mean to kill me. (A smile.) It's all right. Everyone does, eventually."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_told_illness"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "withdrew",
+      "text": {
+        "ko": "(그가 대답하려다 멈춘다. 숨이 멎는다. 다시 쉰다.) …셋. 일흔 중에 셋이요. (수사들을 돌아본다) 물러나세요. 오늘 밤은 저녁이 기다릴 수 있어요. (지나가며 당신에게만) 셋은 진심이었어요. 그건 기억해 주세요.",
+        "en": "(He starts to answer and stops. His breath halts. Resumes.) ...Three. Three out of seventy. (He turns to the friars.) Fall back. Tonight the evening can wait. (Passing, only to you) The three meant it. Remember that."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_withdrew"
+        },
+        {
+          "type": "xp",
+          "add": 150
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "peace",
+      "text": {
+        "ko": "원하지 않아도 평화는 평화예요. 아이가 쓴 약을 싫어한다고— 아, 영주님 말투가 옮았네요.",
+        "en": "Peace is peace even when unwanted. You don't stop giving a child medicine because — oh, I've caught his lordship's way of talking."
+      },
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "(그는 노인의 손을 놓지 않는다.)",
+        "en": "(He doesn't let go of the old man's hand.)"
+      },
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "schema": "dialogue_v1",
+  "id": "recruit_isern",
+  "note_ko": "[1-05] 감시탑 비문 앞의 이세른. '처음 보는 글자'라면서 막힘없이 읽음(숨은 과거의 첫 떡밥). 역사 판정·낙인 공유·설득으로 영입.",
+  "speaker": {
+    "ko": "이세른 몰라스",
+    "en": "Isern Molas"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "그림자 좀 치워 주시겠소. 글자가 안 보이니까. …고맙소. 아니, 아직 고맙지 않소. 아직 거기 서 있으니.",
+        "en": "Would you move your shadow? I can't see the letters. ...Thank you. No, not yet. You're still standing there."
+      },
+      "auto": [
+        {
+          "ability": "wis",
+          "skill": "insight",
+          "dc": 12,
+          "tag": "isern_knows_script",
+          "line": {
+            "ko": "(통찰) 처음 보는 글자라면서, 손가락이 글자 순서를 미리 따라간다.",
+            "en": "(Insight) She claims the script is new to her, yet her finger runs ahead of the letters."
+          }
+        },
+        {
+          "ability": "int",
+          "skill": "arcana",
+          "dc": 13,
+          "tag": "inscription_dusk_rune",
+          "line": {
+            "ko": "(지식) 비문 끝에 덧새긴 문양 — 반원 아래로 줄 몇 개. 당신 손등의 것과 닮았다.",
+            "en": "(Arcana) A symbol carved after the rest: a half-circle trailing lines. Like the one on your hand."
+          }
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "뭘 읽는 거요?",
+            "en": "What are you reading?"
+          },
+          "goto": "reading"
+        },
+        {
+          "text": {
+            "ko": "[역사] 그 셋째 줄, 경고문이 아니라 순찰 기록이오.",
+            "en": "[History] That third line is a patrol log, not a warning."
+          },
+          "check": {
+            "ability": "int",
+            "skill": "history",
+            "dc": 14
+          },
+          "success": "impressed",
+          "fail": "corrected_back"
+        },
+        {
+          "text": {
+            "ko": "비문 끝의 문양, 내 손에 있는 거랑 같군.",
+            "en": "That symbol at the end matches the one on my hand."
+          },
+          "requires": [
+            "inscription_dusk_rune"
+          ],
+          "goto": "rune"
+        },
+        {
+          "text": {
+            "ko": "처음 보는 글자를 참 잘 읽는군.",
+            "en": "For letters you've never seen, you read them well."
+          },
+          "requires": [
+            "isern_knows_script"
+          ],
+          "goto": "doubt"
+        },
+        {
+          "text": {
+            "ko": "같이 가겠소? 여긴 위험하오.",
+            "en": "Will you come with us? It's dangerous here."
+          },
+          "goto": "offer"
+        },
+        {
+          "text": {
+            "ko": "방해했군.",
+            "en": "Sorry to disturb you."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "text": {
+        "ko": "옛 변경 초소의 비문이오. 지워진 왕국 글자로 썼는데, 나도 처음 보는 서체라 짐작으로 읽는 거요. 대략 — '해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라.' 마지막 줄은 누가 긁어냈고.",
+        "en": "An old border watch inscription, in a lost kingdom's script. I've never seen this hand before, so I'm guessing. Roughly: 'Watch the leaning sun. When evening comes, shut the gate; when the bell rings, open it.' Someone scratched out the last line."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        },
+        {
+          "text": {
+            "ko": "같이 가지 않겠소?",
+            "en": "Won't you come with us?"
+          },
+          "goto": "offer"
+        }
+      ]
+    },
+    {
+      "id": "impressed",
+      "text": {
+        "ko": "…셋째 줄. (다시 들여다본다) 순찰 기록. 맞소. 어떻게 — 아니, 됐소. 틀린 걸 고쳐 준 사람은 오랜만이군. 동행해도 되겠소? 당신 곁에 있으면 덜 틀릴 것 같아서.",
+        "en": "...The third line. (She looks again.) A patrol log. Correct. How did you — no, never mind. It's been a long time since anyone corrected me. May I travel with you? I suspect I'd be wrong less often."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "isern_corrected"
+        },
+        {
+          "type": "set_flag",
+          "flag": "isern_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "corrected_back",
+      "text": {
+        "ko": "틀렸소. 아, 기분 나빠하지 마시오. 틀리는 건 배움의 첫 단계니까. 두 번째 단계는 내 말을 듣는 것이고.",
+        "en": "Wrong. Oh, don't take it badly. Being wrong is the first step of learning. The second is listening to me."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "같이 가지 않겠소?",
+            "en": "Won't you come with us?"
+          },
+          "goto": "offer"
+        },
+        {
+          "text": {
+            "ko": "그럼 공부 열심히 하시오.",
+            "en": "Then study hard."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "rune",
+      "text": {
+        "ko": "(손이 멈춘다) …같은 문양이군. 나도. (소매를 걷는다. 잿빛 반원) 어젯밤에 생겼소. 우연치고는 고약하지. 학자로서 말하건대, 같이 다니는 편이 낫겠소. 표본은 많을수록 좋으니까.",
+        "en": "(Her hand stops.) ...The same. Mine too. (She rolls up a sleeve: a grey half-circle.) It appeared last night. A nasty coincidence. Speaking as a scholar, we should travel together. The more samples, the better."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "isern_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "doubt",
+      "text": {
+        "ko": "…짐작이 좋은 편이오. (펜을 내려놓지 않는다) 변경을 오래 떠돌면 낯선 글자도 낯이 익는 법이오.",
+        "en": "...I'm a good guesser. (She doesn't put down her pen.) Wander the borderlands long enough and even strange letters start to look familiar."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "text": {
+        "ko": "위험? 고블린 말이오? 그 친구들은 글을 안 읽으니 내겐 관심이 없소.",
+        "en": "Dangerous? The goblins? They don't read, so they have no interest in me."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 동굴 벽에 더 오래된 글이 있다던데. 혼자선 못 들어가잖소.",
+            "en": "[Persuasion] I hear there's older writing on the cave wall. You can't get in alone."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "join",
+          "fail": "later"
+        },
+        {
+          "text": {
+            "ko": "알겠소.",
+            "en": "Understood."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "text": {
+        "ko": "…동굴 벽. 그래, 그게 있었지. 좋소. 잠깐만 동행하지. 잠깐만.",
+        "en": "...The cave wall. Yes, there was that. Very well. I'll come along for a while. Only a while."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "isern_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "later",
+      "text": {
+        "ko": "생각해 보겠소. 나는 여기 있을 거요. 이 줄이 끝날 때까지는.",
+        "en": "I'll consider it. I'll be here until this line is done."
+      },
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "(이미 다시 쓰고 있다.)",
+        "en": "(She's already writing again.)"
+      },
+      "end": true
+    }
+  ]
+}

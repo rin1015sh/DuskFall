@@ -47,24 +47,30 @@ func test_unlock_effect() -> void:
 
 func test_journal_from_world_state() -> void:
 	var w := _fallen_watch()
+	var q := func(j: Array, id: String) -> Dictionary:
+		for x: Dictionary in j:
+			if x["id"] == id:
+				return x
+		return {}
 	var j := Quests.journal(w)
-	var ids: Array = j.map(func(q: Dictionary) -> String: return q["id"])
+	var ids: Array = j.map(func(x: Dictionary) -> String: return x["id"])
 	assert_true("fallen_watch_goblins" in ids, "이 맵의 퀘스트")
+	assert_true("mq_halfsun" in ids, "메인(반해 낙인)은 감시탑에서 시작")
 	assert_false("ashbrook_toll" in ids, "가 보지 않은 맵의 퀘스트는 없음")
-	assert_eq(j[0]["steps"].size(), 0)
+	assert_eq(q.call(j, "fallen_watch_goblins")["steps"].size(), 0)
 	w["flags"] = {"knows_cave_chest": true}
 	j = Quests.journal(w)
-	assert_eq(j[0]["steps"][0]["id"], "chest")
-	assert_false(j[0]["done"])
+	assert_eq(q.call(j, "fallen_watch_goblins")["steps"][0]["id"], "chest")
+	assert_false(q.call(j, "fallen_watch_goblins")["done"])
 	w["quest_zones"] = {"cave": true}
 	j = Quests.journal(w)
-	assert_true(j[0]["done"], "끝 단계")
+	assert_true(q.call(j, "fallen_watch_goblins")["done"], "끝 단계")
 	# 다른 맵의 플래그만 있어도 시작
 	w["flags"]["tower_bluff"] = true
 	w["flags"]["bandit_toll_passed"] = true
 	j = Quests.journal(w)
-	assert_eq(j[0]["id"], "ashbrook_toll", "진행 중 먼저")
-	assert_eq(j[0]["steps"].size(), 2, "통과 + 둘러댐")
+	assert_false(j[0]["done"], "진행 중 먼저")
+	assert_eq(q.call(j, "ashbrook_toll")["steps"].size(), 2, "통과 + 둘러댐")
 
 
 func test_markers_saved() -> void:
@@ -88,16 +94,15 @@ func test_all_condition_and_companion_quests() -> void:
 	var beasts: Array = Quests.journal(w).filter(func(q: Dictionary) -> bool: return q["id"] == "ashbrook_beasts")
 	assert_eq(beasts.size(), 1)
 	assert_true(beasts[0]["done"], "농가 + 거미 숲 → 끝")
-	assert_eq(beasts[0]["steps"].size(), 3)
-	# 동료 이야기: 대화 판정 태그로 시작
+	assert_eq(beasts[0]["steps"].size(), 2, "농가 + 거미 숲(늑대 시체 조사는 따로)")
+	# 감시탑 비문: 감시탑에서 시작, 동굴 정리로 끝(2026-12-15 황혼낙하 1막 — 브리엔 사당 퀘스트는 없어짐)
 	var w2 := {"map_id": "fallen_watch"}
 	var ids: Array = Quests.journal(w2).map(func(q: Dictionary) -> String: return q["id"])
-	assert_false("brien_shrine" in ids, "통찰 판정 전에는 없음")
-	w2["dialogue_tags"] = {"brien_guilt": true, "watch_history": true}
+	assert_false("brien_shrine" in ids, "옛 동료 퀘스트는 없다")
+	w2["dialogue_tags"] = {"inscription_dusk_rune": true}
 	w2["quest_zones"] = {"cave": true}
 	var j := Quests.journal(w2)
-	ids = j.map(func(q: Dictionary) -> String: return q["id"])
-	assert_true("brien_shrine" in ids and "watch_inscription" in ids)
 	for q: Dictionary in j:
-		if q["id"] in ["brien_shrine", "watch_inscription"]:
-			assert_true(q["done"], q["id"] + " 동굴 정리로 끝")
+		if q["id"] == "watch_inscription":
+			assert_true(q["done"], "동굴 정리로 끝")
+			assert_eq(q["steps"][0]["id"], "rune", "비문의 반원(비전 판정 태그)")

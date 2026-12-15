@@ -1,0 +1,96 @@
+{
+  "schema": "dialogue_v1",
+  "id": "dying_merchant",
+  "note_ko": "[1-01] 습격당한 행렬의 상인. 첫 목표(치유사)를 주는 짧은 대화.",
+  "speaker": {
+    "ko": "쓰러진 상인 하몬",
+    "en": "Hamon, Fallen Merchant"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(마차 바퀴에 기댄 남자가 손등을 움켜쥐고 있다. 당신 손등에도 같은 잿빛 반원이 있다.) …너도냐. 너도 그거 생겼냐. 하늘이… 하늘이 한 번 꿀렁했어. 그러더니 다들 손을 쥐고 쓰러지고.",
+        "en": "(A man slumps against a wagon wheel, clutching the back of his hand. Yours bears the same grey half-circle.) ...You too? You got it too? The sky... the sky lurched. Then everyone grabbed their hands and fell."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "정신 차리시오. 상처를 봅시다.",
+            "en": "Stay with me. Let me see the wound."
+          },
+          "goto": "wound"
+        },
+        {
+          "text": {
+            "ko": "이게 뭐요? 이 손등의 거.",
+            "en": "What is this? On our hands?"
+          },
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "고블린은 몇이었소?",
+            "en": "How many goblins?"
+          },
+          "goto": "goblins"
+        }
+      ]
+    },
+    {
+      "id": "wound",
+      "text": {
+        "ko": "(배의 상처가 깊다. 이미 늦었다.) 됐어, 됐어. 장사꾼은 손해 보는 셈은 할 줄 알아. …잿개울. 골짜기 지나 길가 사당에, 사제가 있댔어. 사람도 고치고 죽은 것도 눕힌다고. 거기로 가. 그 손 보여 줘.",
+        "en": "(The belly wound is deep. Too late.) Leave it. A merchant knows a bad trade. ...Ashbrook. Past the vale, a roadside shrine. There's a priest. Mends the living, lays the dead. Go there. Show her that hand."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "heard_ashbrook_healer"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "mark",
+      "text": {
+        "ko": "몰라. 몰라서 무서운 거야. 아프지도 않아. 그게 더 무서워. …잿개울 사당에 사제가 있댔어. 거기 가 봐.",
+        "en": "Don't know. That's what scares me. Doesn't even hurt. That's worse. ...There's a priest at the Ashbrook shrine. Go see her."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "heard_ashbrook_healer"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "당신은?",
+            "en": "And you?"
+          },
+          "goto": "wound"
+        }
+      ]
+    },
+    {
+      "id": "goblins",
+      "text": {
+        "ko": "넷, 다섯. 굶은 눈이었어. 탑 위에 용병 하나가 버티고 있을 거야. 행렬 호위였는데… 고집이 세.",
+        "en": "Four, five. Starving eyes. There's a sellsword holding the tower top. He was our guard... stubborn as a mule."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "당신을 두고 갈 순 없소.",
+            "en": "I can't leave you."
+          },
+          "goto": "wound"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "dialogue_v1",
+  "id": "iren_hospice",
+  "note_ko": "[C-이렌-2] 저녁의 집 지하 쉼터. 닳아 가는 사람들. 믿음 지키기·돌아서기·깨우기. 선 루트(iren_withdrew)에서도 NPC로 같은 대화.",
+  "speaker": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(반투명한 첫 줄 앞. 이렌이 한 사람의 얼굴을 들여다본다.) …이분. 제가 처음 데려온 분이에요. 열 살쯤 된 여자아이— 아니, 아니에요. 할머니였어요. 제가 손을 잡았어요. 이렇게 흐렸나요? 이렇게… 비쳐 보였나요?",
+        "en": "(In front of the translucent first row. Iren studies one face.) ...This one. The first person I brought. A girl of about ten — no. No. An old woman. I held her hand. Was she this faded? This... see-through?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "저녁의 집은 아이를 받지 않았소. 당신 기억이 흐려지는 거요.",
+            "en": "The House never took children. Your memory is fading."
+          },
+          "goto": "fading"
+        },
+        {
+          "text": {
+            "ko": "이 사람들은 닳고 있소. 당신도.",
+            "en": "They're wearing away. So are you."
+          },
+          "goto": "truth"
+        },
+        {
+          "text": {
+            "ko": "(침묵)",
+            "en": "(Silence)"
+          },
+          "goto": "truth"
+        }
+      ]
+    },
+    {
+      "id": "fading",
+      "text": {
+        "ko": "(이렌이 자기 손을 본다. 손끝이 아주 조금 비친다.) …저도요? 저도 이렇게 되고 있어요? (숨이 멎는다. 오래. 다시 쉰다.)",
+        "en": "(Iren looks at his own hand. The fingertips are faintly translucent.) ...Me too? Is this happening to me? (His breath stops. A long time. Then resumes.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "truth"
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "text": {
+        "ko": "(세레이 원장의 목소리가 뒤에서 들린다.) 멈춘 게 아니란다, 이렌. 기다리는 거야. 왕께서 해를 잡으시는 날, 이분들 남은 시간이 그 손이 되고, 왕께서 모두 돌려주실 거야. 너도. (이렌) …저도요? 제 시간도요?",
+        "en": "(Abbess Serei's voice comes from behind.) They haven't stopped, Iren. They're waiting. The day the King catches the sun, their time becomes his hand, and he'll return everyone. You too. (Iren) ...Me too? My time too?"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "믿음을 지켜, 이렌.",
+            "en": "Keep your faith, Iren."
+          },
+          "goto": "faith"
+        },
+        {
+          "text": {
+            "ko": "[설득] 이건 자비가 아니라 저장고요.",
+            "en": "[Persuasion] This isn't mercy. It's a storehouse."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 16
+          },
+          "success": "turned",
+          "fail": "faith"
+        },
+        {
+          "text": {
+            "ko": "[설득] 당신이 놓아준 그 노인을 기억해.",
+            "en": "[Persuasion] Remember the old man you let go."
+          },
+          "requires": [
+            "iren_let_one_go"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "success": "turned",
+          "fail": "faith"
+        },
+        {
+          "text": {
+            "ko": "이 사람들을 깨우자. 당신이 앞장서.",
+            "en": "Let's wake them. You lead."
+          },
+          "goto": "freed"
+        }
+      ]
+    },
+    {
+      "id": "faith",
+      "text": {
+        "ko": "왕께서 돌려주실 거예요. 그렇게 말씀하셨어요. 저는… 믿어야 해요. 안 믿으면 제가 이분들한테 한 게 뭐가 돼요?",
+        "en": "The King will return them. He said so. I... have to believe it. If I don't, what did I do to these people?"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_faith_kept"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "turned",
+      "text": {
+        "ko": "(이렌이 흰 천을 벗는다. 천천히. 접어서 첫 줄 할머니의 발치에 놓는다.) 원장님. 저는 이제 이분들 손을 못 잡겠어요. 잡으면 — 무게가 느껴져요. 15년 치.",
+        "en": "(Iren takes off his white mantle. Slowly. Folds it and lays it at the old woman's feet in the first row.) Abbess. I can't hold their hands anymore. When I do — I feel the weight. Fifteen years of it."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_turned"
+        },
+        {
+          "type": "xp",
+          "add": 200
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "freed",
+      "text": {
+        "ko": "(이렌이 오래 당신을 본다.) 아프겠죠. 남은 시간만큼. …그래도 그 시간은 그분들 거예요. (그가 첫 줄로 걸어간다.) 제가 데려왔으니까, 제가 깨울게요.",
+        "en": "(Iren looks at you a long time.) It'll hurt. For whatever time they have left. ...But that time is theirs. (He walks to the first row.) I brought them. I'll wake them."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_freed_kept"
+        }
+      ],
+      "end": true
+    }
+  ]
+}
