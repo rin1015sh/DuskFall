@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_iren_act3",
   "note_ko": "3막 캠프(이렌).",
+  "companion_talk": {
+    "who": "iren",
+    "requires": [
+      "act3_started"
+    ],
+    "priority": 30
+  },
   "speaker": {
     "ko": "이렌 콜",
     "en": "Sir Iren Kol"

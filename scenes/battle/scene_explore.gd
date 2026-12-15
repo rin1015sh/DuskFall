@@ -7,6 +7,7 @@ const Levers := preload("res://scripts/rules/levers.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
+const CompanionTalk := preload("res://scripts/rules/companion_talk.gd")
 
 var s: BattleScene
 
@@ -87,6 +88,9 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	var g: Node = s.world["grid"]
 	var target: Node = g.creature_at(cell)
 	if target != null and target != s.selected:
+		var cid := CompanionTalk.talk_id(s.world, s.selected, target)
+		if cid != "":
+			return {"kind": "talk", "creature": target, "dialogue": cid}  # 캠프의 동료 — 대기 동료는 대화 안에서 교대
 		if s.world.get("at_camp", false) and target in s.world.get("roster", []):
 			return {"kind": "swap", "creature": target}
 		if target.has_meta("dialogue") and not target.dead and target.team != "party" and not target.get_meta("dialogue_done", false):
@@ -281,7 +285,7 @@ func _explore_execute(cell: Vector2i) -> void:
 			s.explore.hostile_action(s.selected, a["creature"])
 		"talk":
 			if _approach(cell):
-				s.dialog_ui._open_dialogue(a["creature"].get_meta("dialogue"), a["creature"])
+				s.dialog_ui._open_dialogue(a.get("dialogue", a["creature"].get_meta("dialogue", "")), a["creature"])
 		"swap":
 			var other: Node = a["creature"]
 			if Progression.swap(s.world, s.selected, other):

@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_leonic_act1",
   "note_ko": "[C-레오닉-1] 헌납 뒤 캠프 대화. 아버지에게 맞섰는지·남았는지에 따라. leonic_dark 판정. 계약 첫 고백.",
+  "companion_talk": {
+    "who": "leonic",
+    "requires": [
+      "!act2_started"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "레오닉 바르탄",
     "en": "Leonic Vartan"

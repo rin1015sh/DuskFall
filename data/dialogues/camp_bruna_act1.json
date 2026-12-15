@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_bruna_act1",
   "note_ko": "1막 캠프 대화(브루나). 악 루트 이탈 포함.",
+  "companion_talk": {
+    "who": "bruna",
+    "requires": [
+      "!act2_started"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "브루나 오스케",
     "en": "Bruna Oske"

@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "camp_leonic_act2",
   "note_ko": "2막 캠프 대화(레오닉). '그 밤' = [C-레오닉-2] 직후.",
+  "companion_talk": {
+    "who": "leonic",
+    "requires": [
+      "act2_started",
+      "!act3_started"
+    ],
+    "priority": 20
+  },
   "speaker": {
     "ko": "레오닉 바르탄",
     "en": "Leonic Vartan"

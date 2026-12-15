@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_leonic_act3",
   "note_ko": "3막 캠프(레오닉).",
+  "companion_talk": {
+    "who": "leonic",
+    "requires": [
+      "act3_started"
+    ],
+    "priority": 30
+  },
   "speaker": {
     "ko": "레오닉 바르탄",
     "en": "Leonic Vartan"

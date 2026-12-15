@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "tis_last_night",
   "note_ko": "[C-티스-3] 마지막 야영 천막. 아버지 페르의 마지막 밤. 커튼 뒤 엄마 목소리(tis_last_lie) / 커튼을 걷음(tis_curtain_opened).",
+  "companion_talk": {
+    "who": "tis",
+    "requires": [
+      "last_night_seen",
+      "!tis_last_night_seen"
+    ],
+    "priority": 50
+  },
   "speaker": {
     "ko": "티스 마르로우",
     "en": "Tis Marrow"

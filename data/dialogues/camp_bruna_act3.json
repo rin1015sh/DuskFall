@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_bruna_act3",
   "note_ko": "3막 캠프(브루나).",
+  "companion_talk": {
+    "who": "bruna",
+    "requires": [
+      "act3_started"
+    ],
+    "priority": 30
+  },
   "speaker": {
     "ko": "브루나 오스케",
     "en": "Bruna Oske"

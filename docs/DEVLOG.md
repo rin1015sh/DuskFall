@@ -6,6 +6,13 @@
 
 ## 2026-12-15
 
+### 동료에게 말 걸기(캠프)
+- 무엇: 캠프에서 영입 동료(파티·대기)를 누르면 그 동료 대화가 열린다(scripts/rules/companion_talk.gd). 어떤 대화인지는 대화 데이터 `companion_talk {who, requires, priority}` — 막별 캠프 대화 22개(1막 `!act2_started`, 2막 `act2_started`, 3막 `act3_started`, 3막 것이 없는 토르방·티스는 2막 것을 이어 씀)와 마지막 밤 3단계 `torvan_gate`·`tis_last_night`(`last_night_seen`, 한 번).
+  대기 동료와의 첫 노드엔 엔진이 '(파티 교대) 같이 가자' 선택지를 덧붙임(dialogue.SWAP_INDEX) — 동료 대화가 없으면 예전처럼 누르면 바로 교대.
+- 왜: 스토리보드 엔진 요구 H2. 캠프에서만 — 대사가 모닥불 가 장면으로 쓰였다(결정 기록 8단계).
+- 확인: 테스트 1012개 통과(test_companion_talk — 막·3단계 한 번·캠프 밖·대기 동료·교대), 캡처 `--map=fallen_watch --recruit=torvan,isern --camp --talk_mate=torvan`으로 토르방 1막 대화 창.
+- 남은 것: 캠프 밖에서 동료와 대화(BG3는 어디서나 — 대사가 생기면), 이야기 반영 ②~⑦.
+
 ### 황혼낙하 스토리보드 1차 반영(대화 80·퀘스트 28)
 - 무엇: 사용자가 준 스토리 데이터 패치 적용 — 대화 80개(data/dialogues/, 브리엔·오렌 영입 대화 삭제), 퀘스트 28개(brien_shrine 삭제·1막 5개 교체), fallen_watch·ashbrook_vale에 토르방·이세른·하몬·티스·브루나·브렉 배치.
   엔진: 대화 requires `!x`(없어야)·`a|b`(하나라도)·`<이름>_in_party`(dialogue.requires_met), 긴 휴식 뒤 대화 데이터 `on_long_rest {requires, priority}`로 꿈·야영 장면(rest.rest_dialogue → pending_dialogue),

@@ -315,6 +315,8 @@ func _ready() -> void:
 			load("res://scripts/rules/actions.gd").toggle_favorite(selected, sid)  # 시험용: 즐겨찾기 별
 		_refresh()
 		spellbook.show_for(world, selected)
+	if args.has("recruit"):
+		capture._capture_recruit()  # 시험: --recruit=id,id 그 동료를 영입한 채로 시작
 	if args.has("camp"):
 		flow._go_camp()
 	if args.has("shop"):
@@ -646,6 +648,8 @@ func _process(delta: float) -> void:
 		capture._capture_place()  # 먼저 옮겨 두고(화면이 미끄러져 들어가는 시간) 행동은 do_at에
 	if args.has("do") and _frames == int(args.get("do_at", "20")):
 		capture._capture_do()
+	if args.has("talk_mate") and _frames == int(args.get("talk_at", "40")):
+		capture._capture_talk()
 	if args.has("resize") and _frames == int(args.get("resize_at", "10")):
 		# 캡처용: --resize=WxH --resize_at=<프레임> 실행 중 창 크기 바꾸기(아이패드 돌리기 흉내)
 		var wh: PackedStringArray = str(args["resize"]).split("x")

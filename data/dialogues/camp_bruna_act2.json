@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "camp_bruna_act2",
   "note_ko": "2막 캠프 대화(브루나). '그 밤' = [C-브루나-2] 직후.",
+  "companion_talk": {
+    "who": "bruna",
+    "requires": [
+      "act2_started",
+      "!act3_started"
+    ],
+    "priority": 20
+  },
   "speaker": {
     "ko": "브루나 오스케",
     "en": "Bruna Oske"

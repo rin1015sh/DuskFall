@@ -14,6 +14,8 @@ const Goals := preload("res://scripts/rules/goals.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
 
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
+## 캠프 대기 동료와의 대화 첫 노드에 엔진이 덧붙이는 '파티 교대' 선택지 번호(companion_talk.gd)
+const SWAP_INDEX := 1000
 const BASE_DC := 15
 
 var world: Dictionary
@@ -75,11 +77,23 @@ func options() -> Array:
 			row["dc"] = int(o["save"]["dc"])
 			row["ability"] = o["save"]["ability"]
 		out.append(row)
+	if _can_swap():
+		out.append({"index": SWAP_INDEX, "kind": "swap", "text": {
+			"ko": "(파티 교대) 같이 가자. %s은(는) 캠프에서 쉰다." % speaker.label(),
+			"en": "(Swap) Come with us. %s rests at camp." % speaker.label()}})
 	return out
+
+
+## 캠프 대기 동료와 첫 노드에서만: 말하는 사람과 자리를 바꾼다(Progression.swap).
+func _can_swap() -> bool:
+	return npc != null and node_id == str(data.get("start", "")) and world.get("at_camp", false) \
+		and npc in world.get("roster", []) and speaker in world.get("party", [])
 
 
 ## 선택지의 능력 판정({ability, skill, dc}, 없으면 빈 사전) — 화면이 판정 창을 먼저 띄울 때 쓴다.
 func option_check(index: int) -> Dictionary:
+	if index == SWAP_INDEX:
+		return {}
 	var o: Dictionary = node()["options"][index]
 	if not o.has("check"):
 		return {}
@@ -97,6 +111,11 @@ func dc_of(ck: Dictionary) -> int:
 func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 	if finished:
 		return {"ok": false}
+	if index == SWAP_INDEX:
+		if not _can_swap() or not Progression.swap(world, speaker, npc):
+			return {"ok": false, "reason": "고를 수 없다"}
+		finished = true
+		return {"ok": true, "swapped": true}
 	var o: Dictionary = node()["options"][index]
 	if not _has_all(o.get("requires", [])) or Interact.count(world, "gold", speaker) < int(o.get("cost_gold", 0)):
 		return {"ok": false, "reason": "고를 수 없다"}

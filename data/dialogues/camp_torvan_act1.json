@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_torvan_act1",
   "note_ko": "1막 캠프 대화(토르방). 긴 휴식 때 토르방 클릭. 상황 플래그로 선택지가 열림. 악 루트 이탈 포함.",
+  "companion_talk": {
+    "who": "torvan",
+    "requires": [
+      "!act2_started"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "토르방 하르크",
     "en": "Torvan Hark"

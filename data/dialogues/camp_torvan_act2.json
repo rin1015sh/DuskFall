@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_torvan_act2",
   "note_ko": "2막 캠프 대화(토르방). '그 밤' = [C-토르방-2] 직후. 저녁의 집을 차지하면 리네 때문에 떠남.",
+  "companion_talk": {
+    "who": "torvan",
+    "requires": [
+      "act2_started"
+    ],
+    "priority": 20
+  },
   "speaker": {
     "ko": "토르방 하르크",
     "en": "Torvan Hark"

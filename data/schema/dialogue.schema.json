@@ -27,6 +27,17 @@
         "priority": {"type": "integer"}
       }
     },
+    "companion_talk": {
+      "$comment": "캠프에서 영입 동료(who = 스폰 id)를 누르면 여는 대화. requires를 모두 만족하는 것 중 priority가 가장 큰 하나(scripts/rules/companion_talk.gd).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["who"],
+      "properties": {
+        "who": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}},
+        "priority": {"type": "integer"}
+      }
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$"

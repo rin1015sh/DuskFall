@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "camp_sayra_act2",
   "note_ko": "2막 캠프 대화(사이라). '그 밤' = [C-사이라-2] 직후.",
+  "companion_talk": {
+    "who": "sayra",
+    "requires": [
+      "act2_started",
+      "!act3_started"
+    ],
+    "priority": 20
+  },
   "speaker": {
     "ko": "사이라 벨",
     "en": "Sayra Bell"

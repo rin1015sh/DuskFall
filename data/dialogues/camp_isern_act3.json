@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_isern_act3",
   "note_ko": "3막 캠프(이세른) — 계산의 방 전.",
+  "companion_talk": {
+    "who": "isern",
+    "requires": [
+      "act3_started"
+    ],
+    "priority": 30
+  },
   "speaker": {
     "ko": "이세른 몰라스",
     "en": "Isern Molas"

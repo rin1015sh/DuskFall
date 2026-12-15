@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_sayra_act1",
   "note_ko": "[C-사이라-1] 1막 캠프 대화. 장갑의 비밀(단장에게 말할지), 관문 마을 출신, 토르방을 알아봄.",
+  "companion_talk": {
+    "who": "sayra",
+    "requires": [
+      "!act2_started"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "사이라 벨",
     "en": "Sayra Bell"

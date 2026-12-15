@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_tis_act1",
   "note_ko": "1막 캠프 대화(티스).",
+  "companion_talk": {
+    "who": "tis",
+    "requires": [
+      "!act2_started"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "티스 마르로우",
     "en": "Tis Marrow"

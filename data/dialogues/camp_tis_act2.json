@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_tis_act2",
   "note_ko": "2막 캠프 대화(티스). '그 밤' = [C-티스-2] 직후 — 동전을 처음 떨어뜨림. 자기 목소리(tis_own_voice). 폭로하면 떠남.",
+  "companion_talk": {
+    "who": "tis",
+    "requires": [
+      "act2_started"
+    ],
+    "priority": 20
+  },
   "speaker": {
     "ko": "티스 마르로우",
     "en": "Tis Marrow"

@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_orso_act1",
   "note_ko": "1막 캠프 대화(오르소).",
+  "companion_talk": {
+    "who": "orso",
+    "requires": [
+      "!act2_started"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "오르소 케인",
     "en": "Orso Kane"

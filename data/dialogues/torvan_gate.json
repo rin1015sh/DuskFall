@@ -2,6 +2,15 @@
   "schema": "dialogue_v1",
   "id": "torvan_gate",
   "note_ko": "[C-토르방-3] 마지막 야영. 토르방이 관문을 지키러 가겠다 함. 보내기(torvan_held_gate) / 붙잡기(torvan_stayed_with_rine).",
+  "companion_talk": {
+    "who": "torvan",
+    "requires": [
+      "last_night_seen",
+      "!torvan_held_gate",
+      "!torvan_stayed_with_rine"
+    ],
+    "priority": 50
+  },
   "speaker": {
     "ko": "토르방 하르크",
     "en": "Torvan Hark"

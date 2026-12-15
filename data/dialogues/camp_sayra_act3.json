@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_sayra_act3",
   "note_ko": "[C-사이라-3] 마지막 야영. 마로크의 마지막 명령 — 해에 손을 뻗는 자를 쏘아라. 지키기(sayra_took_oath) / 망토를 태우기(sayra_cast_cloak).",
+  "companion_talk": {
+    "who": "sayra",
+    "requires": [
+      "act3_started"
+    ],
+    "priority": 30
+  },
   "speaker": {
     "ko": "사이라 벨",
     "en": "Sayra Bell"

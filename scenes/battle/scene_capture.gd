@@ -94,3 +94,22 @@ func _save_sheet(path: String) -> void:
 		sheet.blit_rect(c, Rect2i(Vector2i.ZERO, c.get_size()), Vector2i(x, 0))
 		x += c.get_width()
 	sheet.save_png(path)
+
+
+## 시험: --recruit=id,id 맵의 그 인물을 영입한 채로 시작(동료 대화 확인용 — 2026-12-15).
+func _capture_recruit() -> void:
+	for id: String in str(s.args["recruit"]).split(",", false):
+		for c: Node in s.world["grid"].creatures():
+			if str(c.name) == id:
+				preload("res://scripts/rules/progression.gd").recruit(s.world, c)
+
+
+## 시험: --talk_mate=<동료 id> [--talk_at=프레임] 그 동료를 누른 것처럼(캠프에서 동료 대화 — --camp와 함께).
+func _capture_talk() -> void:
+	for c: Node in s.world.get("party", []) + s.world.get("roster", []):
+		if str(c.name) == str(s.args["talk_mate"]):
+			var cell: Vector2i = s.world["grid"].cell_of(c)
+			var a: Dictionary = s.explore_ui._explore_action(cell)
+			print("talk_mate: ", a.get("kind", ""), " ", a.get("dialogue", ""))
+			s.explore_ui._explore_execute(cell)
+

@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "camp_isern_act1",
   "note_ko": "1막 캠프 대화(이세른) + [C-이세른-1] 낯익은 글자(불탄 마차 계산서 — 조사 태그 wreck_calc_found).",
+  "companion_talk": {
+    "who": "isern",
+    "requires": [
+      "!act2_started"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "이세른 몰라스",
     "en": "Isern Molas"

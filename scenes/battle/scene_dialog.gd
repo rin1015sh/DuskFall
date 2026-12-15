@@ -90,6 +90,15 @@ func _choose_option(index: int) -> void:
 
 func _finish_choice(index: int, opts: Dictionary) -> void:
 	var r: Dictionary = s.dlg.choose(index, opts)
+	if r.get("swapped", false):
+		# 파티 교대(캠프 대기 동료와의 대화): 말한 사람은 캠프로, 들어온 동료를 고른다
+		var other: Node = s.dlg.npc
+		s.party = s.world["party"]
+		s.explore.party = s.party.duplicate()
+		s.explore.leader = other
+		s.selected = other
+		_close_dialogue()
+		return
 	if s.world.has("pending_ui"):
 		_close_dialogue()
 		s._check_combat()

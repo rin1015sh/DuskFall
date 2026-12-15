@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "camp_isern_act2",
   "note_ko": "2막 캠프 대화(이세른). '그 밤' = [C-이세른-2] 직후. '너도 공범'이면 떠남.",
+  "companion_talk": {
+    "who": "isern",
+    "requires": [
+      "act2_started",
+      "!act3_started"
+    ],
+    "priority": 20
+  },
   "speaker": {
     "ko": "이세른 몰라스",
     "en": "Isern Molas"
