@@ -216,6 +216,10 @@
         {
           "type": "set_flag",
           "flag": "bruna_voice_embraced"
+        },
+        {
+          "type": "leave_party",
+          "who": "bruna"
         }
       ],
       "end": true

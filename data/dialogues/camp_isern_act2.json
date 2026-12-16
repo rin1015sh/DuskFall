@@ -155,6 +155,10 @@
         {
           "type": "set_flag",
           "flag": "isern_left"
+        },
+        {
+          "type": "leave_party",
+          "who": "isern"
         }
       ],
       "end": true

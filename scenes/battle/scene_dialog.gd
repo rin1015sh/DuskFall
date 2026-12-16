@@ -99,6 +99,10 @@ func _finish_choice(index: int, opts: Dictionary) -> void:
 		s.selected = other
 		_close_dialogue()
 		return
+	if not s.selected in s.world.get("party", []) and not s.world.get("party", []).is_empty():
+		# 말하던 사람이 파티를 떠났다(leave_party): 남은 첫 파티원을 고른다
+		s.party = s.world["party"]
+		s.selected = s.party[0]
 	if s.world.has("pending_ui"):
 		_close_dialogue()
 		s._check_combat()

@@ -91,7 +91,7 @@ func _teardown_world(keep: Array) -> void:
 		v.queue_free()
 	s.views.clear()
 	var gone: Array = [s.world["grid"], s.world["surfaces"], s.world["reactions"], s.world["turns"], s.explore, s.map_view, s.sorted]
-	for n: Node in gone + s.foes + s.world.get("summons", []) + s.party + s.world.get("roster", []) + StorySpawns.nodes(s.world):
+	for n: Node in gone + s.foes + s.world.get("summons", []) + s.party + s.world.get("roster", []) + StorySpawns.nodes(s.world) + s.world.get("departed", []):
 		if is_instance_valid(n) and not n in keep:
 			n.queue_free()
 	for id: Variant in Spellcasting.instances.keys():

@@ -266,7 +266,8 @@
             "open_shop",
             "open_respec",
             "camp_revive",
-            "leave_camp"
+            "leave_camp",
+            "leave_party"
           ]
         },
         "flag": {
@@ -286,6 +287,15 @@
         },
         "shop": {
           "type": "string"
+        },
+        "who": {
+          "$comment": "leave_party: 떠나는 동료의 스폰 id(없으면 대화 상대)",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "stay": {
+          "$comment": "leave_party: true면 맵에 중립으로 남는다",
+          "type": "boolean"
         }
       }
     }

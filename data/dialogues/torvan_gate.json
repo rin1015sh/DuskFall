@@ -116,6 +116,10 @@
         {
           "type": "set_flag",
           "flag": "torvan_held_gate"
+        },
+        {
+          "type": "leave_party",
+          "who": "torvan"
         }
       ],
       "end": true
@@ -130,6 +134,10 @@
         {
           "type": "set_flag",
           "flag": "torvan_held_gate"
+        },
+        {
+          "type": "leave_party",
+          "who": "torvan"
         }
       ],
       "end": true

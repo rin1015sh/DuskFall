@@ -60,6 +60,11 @@
         {
           "type": "set_flag",
           "flag": "anchors_given"
+        },
+        {
+          "type": "leave_party",
+          "who": "iren",
+          "stay": true
         }
       ],
       "end": true
@@ -78,6 +83,11 @@
         {
           "type": "set_flag",
           "flag": "anchors_given"
+        },
+        {
+          "type": "leave_party",
+          "who": "isern",
+          "stay": true
         }
       ],
       "end": true

@@ -180,6 +180,10 @@
         {
           "type": "set_flag",
           "flag": "bruna_left"
+        },
+        {
+          "type": "leave_party",
+          "who": "bruna"
         }
       ],
       "end": true

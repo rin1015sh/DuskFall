@@ -104,7 +104,7 @@ func _capture_recruit() -> void:
 				preload("res://scripts/rules/progression.gd").recruit(s.world, c)
 
 
-## 시험: --talk_mate=<동료 id> [--talk_at=프레임] 그 동료를 누른 것처럼(캠프에서 동료 대화 — --camp와 함께).
+## 시험: --talk_mate=<동료 id> [--talk_at=프레임] [--talk_pick=0,1] 그 동료를 누른 것처럼(캠프에서 동료 대화 — --camp와 함께), 선택지를 차례로 고름.
 func _capture_talk() -> void:
 	for c: Node in s.world.get("party", []) + s.world.get("roster", []):
 		if str(c.name) == str(s.args["talk_mate"]):
@@ -112,4 +112,8 @@ func _capture_talk() -> void:
 			var a: Dictionary = s.explore_ui._explore_action(cell)
 			print("talk_mate: ", a.get("kind", ""), " ", a.get("dialogue", ""))
 			s.explore_ui._explore_execute(cell)
+			for k: String in str(s.args.get("talk_pick", "")).split(",", false):  # --talk_pick=0,1 보이는 선택지를 차례로 고름
+				if s.dlg != null and not s.dlg.finished:
+					s.dialog_ui._finish_choice(s.dlg.options()[int(k)]["index"], {})
+			print("talk_mate after: party=", s.world["party"].map(func(c: Node) -> String: return str(c.name)), " selected=", s.selected.name)
 

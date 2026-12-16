@@ -26,6 +26,7 @@
   파티가 없던 구역에 누가 들어서면(world.zone_talk_inside — 저장 안 함, 맵 첫 걸음은 기준만) 맞는 것 priority 최대를 pending_dialogue로. once면 flags `seen_<id>`. 맵별 후보는 정적 캐시.
   플래그 스폰(2026-12-16): 맵 스폰 `when`(requires 문법) → StorySpawns. WorldBuilder.build(opts.story = StorySpawns.story_of(flags, tags, party) — travel.enter·SaveGame.rebuild)가 맞지 않으면 놓지 않고,
   Quests.apply_flags 첫 줄의 StorySpawns.sync가 그 뒤 놓고 치운다(world.held_spawns — 영입 동료·전투 중 제외). 화면은 _refresh에서 맵에 새로 생긴 생물 모두에 ActorView, 치울 때 StorySpawns.nodes도 같이.
+  동료 이탈(2026-12-16): 대화 효과 `leave_party {who(스폰 id, 없으면 대화 상대), stay}` → PartyLeave.leave(명단·explore에서 빼고, 짐 보관함, 맵을 떠나면 world.departed — 화면 teardown이 치움). 시험 `--talk_pick=0,1`(--talk_mate 뒤 선택지 차례로).
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
 
 - 소모품(2026-12-07, BG3 아이템 2단계): 아이템 행동(마시기·먹이기·물약 던지기·특수 화살·바르기)은 actions.gd가 키 "<동사>:<아이템>"만 넘기고 scripts/rules/consumables.gd(item_keys·execute)가 처리.

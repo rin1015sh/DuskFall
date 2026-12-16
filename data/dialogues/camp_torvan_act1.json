@@ -258,6 +258,10 @@
         {
           "type": "set_flag",
           "flag": "torvan_left"
+        },
+        {
+          "type": "leave_party",
+          "who": "torvan"
         }
       ],
       "end": true

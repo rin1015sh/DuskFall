@@ -109,6 +109,10 @@
         },
         {
           "type": "pacify"
+        },
+        {
+          "type": "leave_party",
+          "who": "orso"
         }
       ],
       "end": true

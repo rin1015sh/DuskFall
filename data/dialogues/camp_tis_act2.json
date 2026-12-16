@@ -179,6 +179,10 @@
         {
           "type": "set_flag",
           "flag": "tis_left"
+        },
+        {
+          "type": "leave_party",
+          "who": "tis"
         }
       ],
       "end": true

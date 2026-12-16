@@ -217,6 +217,10 @@ func _apply(effects: Array) -> void:
 			"recruit":
 				if npc != null:
 					Progression.recruit(world, npc)
+			"leave_party":
+				var PartyLeave: Variant = load("res://scripts/rules/party_leave.gd")
+				var who: Node = PartyLeave.find(world, str(e["who"])) if e.has("who") else npc
+				PartyLeave.leave(world, who, bool(e.get("stay", false)))
 			"xp":
 				Progression.award(world, int(e["add"]), "대화")
 			"end":

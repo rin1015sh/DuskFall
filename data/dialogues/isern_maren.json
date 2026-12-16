@@ -149,6 +149,11 @@
         {
           "type": "xp",
           "add": 1000
+        },
+        {
+          "type": "leave_party",
+          "who": "isern",
+          "stay": true
         }
       ],
       "end": true
@@ -181,6 +186,10 @@
         {
           "type": "set_flag",
           "flag": "maren_freed"
+        },
+        {
+          "type": "leave_party",
+          "who": "isern"
         }
       ],
       "end": true
