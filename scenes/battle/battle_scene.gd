@@ -235,6 +235,7 @@ func _ready() -> void:
 	hud._build_ui()
 	EventBus.on_item_gained.connect(_on_item_gained)  # 화면 알림(메서드라 장면이 사라지면 저절로 끊긴다)
 	EventBus.on_xp_gained.connect(_on_xp_gained)
+	EventBus.on_bark.connect(_on_bark)
 	if args.has("boss"):  # 캡처: --boss=<생물 이름> 그 적을 보스로(보스 등장·막대 점검 — 검토 P2-10)
 		for f: Node in foes:
 			if f.name == args["boss"]:
@@ -792,6 +793,12 @@ func _flush_gained() -> void:
 
 
 ## 경험치 → 굵은 글, 레벨 업을 할 수 있게 된 캐릭터도 한 번씩 굵은 글로(초상에는 노란 위 화살표).
+## 생물의 한마디(물러나는 적 등 — EventBus.on_bark): 알림 줄에 "이름: 말"
+func _on_bark(c: Object, text: Dictionary) -> void:
+	var who: String = c.label() if c != null and is_instance_valid(c) else ""
+	notify.push("bark:%s:%s" % [who, str(text.get("ko", ""))], "%s: %s" % [who, UiText.name_of(text)], 0, S.GOLD_SOFT)
+
+
 func _on_xp_gained(amount: int, _why: String) -> void:
 	notify.big("xp", UiText.t("xp_gain"), amount, S.GOLD_SOFT)
 	var ready: Array = []

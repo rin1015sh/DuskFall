@@ -176,6 +176,7 @@
 | 구역 진입 대화(H6) | **구현**(12-16): 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}`. 아래 '구역 진입 지정표'의 구역 id로 맵을 만든다 |
 | 플래그 스폰(H5) | **구현**(12-16): 맵 스폰 `when` — 맵 진입·플래그 변화 때 놓고 치움. 캠프 사이라·농가 고블린 넣음 |
 | 동료 이탈(H4) | **구현**(12-16): 대화 효과 `leave_party {who, stay}` — 이탈 장면 13곳에 넣음 |
+| 쓰러지면 퇴장·플래그 교체(M3·H11) | **구현**(12-16): 맵 스폰 `retreat {at_hp, set, clear, line, with_faction}`. 아래 '물러나는 적 지정표' |
 | **남은 엔진 기능** | 구역 진입 대화(H6) ③ 플래그 스폰(H5) ④ `leave_party` ⑤ 쓰러지면 퇴장(M3)·퇴장 시 플래그 교체(H11) ⑥ 오브젝트 상호작용 → 플래그(거울·가로등·밧줄) |
 
 
@@ -192,4 +193,14 @@
 | `orso_toll` [C-오르소-2] | `amber_fields` / `feran` | `feran` | `orso_in_party` | 예 |
 
 `sayra_last`는 해시계탑 꼭대기 순서(이렌 → 브루나 → 사이라)를 정할 때 붙인다.
+
+
+## 물러나는 적 지정표 (2026-12-16 — 맵을 만들 때 스폰에 `retreat`)
+
+| 스폰 | 맵 | `retreat` | 근거 |
+| --- | --- | --- | --- |
+| 사이라 벨 `sayra` | `ember_road` / ambush | `at_hp 0.5`, `with_faction`, set `ashcloak_fled` · clear `ashcloak_slain`, line "…그만. 그만해!" | [1-12] |
+| 이렌 `iren` | `vartan_march` / 헌납 | 0 HP, line(경계 안으로 물러남) — 2막 재등장 | [1-18] |
+| 오드릭 `odric` | `vartan_march` / 헌납 | 0 HP, line "…그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다." — 3막까지 살아야 함 | [1-18] |
+| 세레이 담 `serei` | `house_of_evening` | 0 HP(항복) | [2-05] |
 

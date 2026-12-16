@@ -7,7 +7,7 @@ const SaveGame := preload("res://scripts/rules/save_game.gd")
 
 ## 맵을 넘어 들고 가는 세계 값
 const CARRY := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
-	"goals_done", "xp", "options", "roster", "map_states", "shop_stock", "shop_gold", "shop_attitude", "shop_magic", "shop_roll", "return_to", "visited_maps", "quest_zones", "explored", "waypoints_found"]
+	"goals_done", "xp", "options", "roster", "map_states", "shop_stock", "shop_gold", "shop_attitude", "shop_magic", "shop_roll", "return_to", "visited_maps", "quest_zones", "explored", "waypoints_found", "gone"]
 
 
 ## 떠나기: 지금 맵 상태를 map_states에 넣고 들고 갈 값을 돌려준다.
@@ -31,7 +31,7 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 	var names: Array = party.map(func(c: Node) -> String: return str(c.name))
 	for c: Node in carry.get("roster", []):
 		names.append(str(c.name))
-	var story: Dictionary = load("res://scripts/rules/story_spawns.gd").story_of(carry.get("flags", {}), carry.get("dialogue_tags", {}), party)
+	var story: Dictionary = load("res://scripts/rules/story_spawns.gd").story_of(carry.get("flags", {}), carry.get("dialogue_tags", {}), party, carry.get("gone", {}))
 	var b := WorldBuilder.build(map_id, {"skip": names, "story": story})
 	var w: Dictionary = b["world"]
 	var grid: Node = w["grid"]

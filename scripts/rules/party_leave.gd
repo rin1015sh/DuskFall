@@ -20,6 +20,7 @@ static func leave(world: Dictionary, c: Node, stay: bool = false) -> bool:
 		return false
 	party.erase(c)
 	roster.erase(c)
+	load("res://scripts/rules/story_spawns.gd").mark_gone(world, c, true)  # 영입한 맵에 다시 가도 없다
 	_hand_over(world, c, stay)  # 먼저: 장비를 벗기면 명세로 다시 만들어진다(팀도 명세 값으로)
 	if c.has_meta("spec"):
 		var spec: Dictionary = c.get_meta("spec")

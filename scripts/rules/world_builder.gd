@@ -44,6 +44,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 		spawn_cells[sid] = loaded["spawns"][sid]
 		if sid in opts.get("skip", []) or sid.ends_with("_entry") or sid == "return":
 			continue  # 이미 있는 파티·동료(맵 이동), 들어오는 자리 표시
+		if StorySpawns.is_gone(opts.get("story", {}), map_id, sid):
+			continue  # 떠난 동료·물러난 적(story_spawns.mark_gone)
 		var info: Dictionary = loaded["spawn_info"].get(sid, {})
 		var c: Node
 		var mid: String = info.get("monster", "")
@@ -84,6 +86,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.set_meta("death_flags", info["death_flags"])
 		if info.has("patrol"):
 			c.set_meta("patrol", info["patrol"])
+		if info.has("retreat"):
+			c.set_meta("retreat", info["retreat"])  # 죽지 않고 물러남(retreat.gd)
 		if info.get("ambush", false):
 			c.sneaking = true  # 매복: 숨어서 기다린다(먼저 발견하면 알아채지 못한 파티원 기습 — Stealth.ambush_surprised)
 		if info.has("when"):

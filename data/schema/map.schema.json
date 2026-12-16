@@ -397,6 +397,18 @@
           "faction": {
             "type": "string"
           },
+          "retreat": {
+            "$comment": "죽지 않고 물러나는 적(retreat.gd): at_hp 0~1(0 = 0 HP 순간), set·clear 세계 플래그, line 한마디, with_faction 같은 세력도 함께",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "at_hp": {"type": "number", "minimum": 0, "maximum": 1},
+              "set": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+              "clear": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+              "line": {"type": "object", "required": ["ko", "en"], "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}},
+              "with_faction": {"type": "boolean"}
+            }
+          },
           "when": {
             "$comment": "이 조건이 맞을 때만 맵에 있다(대화 requires 문법 — x·!x·a|b·<이름>_in_party). 맵 진입·플래그 변화 때 다시 맞춘다(story_spawns.gd)",
             "type": "array",

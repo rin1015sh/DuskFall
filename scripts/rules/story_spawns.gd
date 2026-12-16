@@ -8,9 +8,22 @@ extends RefCounted
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 
 
-## 맵을 지을 때 쓸 이야기 상태(플래그·대화 태그·파티) — travel·불러오기가 만든다.
-static func story_of(flags: Dictionary, tags: Dictionary, party: Array) -> Dictionary:
-	return {"flags": flags, "dialogue_tags": tags, "party": party}
+## 맵을 지을 때 쓸 이야기 상태(플래그·대화 태그·파티·떠난 인물) — travel·불러오기가 만든다.
+static func story_of(flags: Dictionary, tags: Dictionary, party: Array, gone: Dictionary = {}) -> Dictionary:
+	return {"flags": flags, "dialogue_tags": tags, "party": party, "gone": gone}
+
+
+## 다시 짓지 않을 인물로 적는다(world["gone"] — 맵을 옮겨도·저장해도 남는다).
+##   맵 하나의 인물(물러난 적)은 "<맵>:<스폰 id>", 어느 맵에서든 안 나올 인물(떠난 동료)은 스폰 id만.
+static func mark_gone(world: Dictionary, c: Node, any_map: bool) -> void:
+	if not world.has("gone"):
+		world["gone"] = {}
+	world["gone"][str(c.name) if any_map else "%s:%s" % [str(world.get("map_id", "")), str(c.name)]] = true
+
+
+static func is_gone(story: Dictionary, map_id: String, sid: String) -> bool:
+	var g: Dictionary = story.get("gone", {})
+	return g.has(sid) or g.has("%s:%s" % [map_id, sid])
 
 
 static func wanted(world: Dictionary, when: Array) -> bool:
@@ -29,7 +42,8 @@ static func sync(world: Dictionary) -> int:
 	for sid: String in held:
 		var e: Dictionary = held[sid]
 		var c: Node = e["c"]
-		if not is_instance_valid(c) or c.team == "party" or c in world.get("party", []) or c in world.get("roster", []):
+		if not is_instance_valid(c) or c.team == "party" or c in world.get("party", []) or c in world.get("roster", []) \
+				or is_gone(world, str(world.get("map_id", "")), sid):
 			continue
 		var on: bool = grid.creatures().has(c)
 		var want := wanted(world, e["when"])

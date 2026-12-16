@@ -4,6 +4,7 @@ extends Node
 ## 순서가 이어진 아군(party)은 공유 턴으로 묶여 원하는 순서로 행동한다.
 ## 턴은 바깥(화면·AI·테스트)이 end_turn으로 끝낸다.
 
+const Retreat := preload("res://scripts/rules/retreat.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 ## 이니셔티브 주사위(BG3: d4 + 민첩 — 룰북 3단계)
@@ -41,6 +42,8 @@ func setup(w: Dictionary) -> Node:
 		EventBus.on_after_attack_roll.connect(_on_attacked)
 	if not EventBus.on_damage_taken.is_connected(_on_damaged):
 		EventBus.on_damage_taken.connect(_on_damaged)
+	if not EventBus.on_hp_zero.is_connected(_on_hp_zero):
+		EventBus.on_hp_zero.connect(_on_hp_zero)
 	return self
 
 
@@ -52,6 +55,8 @@ func _notification(what: int) -> void:
 			EventBus.on_after_attack_roll.disconnect(_on_attacked)
 		if EventBus.on_damage_taken.is_connected(_on_damaged):
 			EventBus.on_damage_taken.disconnect(_on_damaged)
+		if EventBus.on_hp_zero.is_connected(_on_hp_zero):
+			EventBus.on_hp_zero.disconnect(_on_hp_zero)
 
 
 ## 참가자에게 공격받거나 피해를 입은 구역 밖 생물은 다음 라운드에 합류한다
@@ -64,6 +69,12 @@ func _on_attacked(res: Dictionary) -> void:
 
 func _on_damaged(info: Dictionary) -> void:
 	_join_if_hit(info.get("opts", {}).get("attacker"), info.get("target"))
+	Retreat.on_damage(world, info)  # HP 비율로 물러나는 적(스폰 retreat)
+
+
+## 0 HP: 물러나는 적은 죽지 않고 떠난다(스폰 retreat — retreat.gd)
+func _on_hp_zero(info: Dictionary) -> void:
+	Retreat.on_hp_zero(world, info)
 
 
 func _join_if_hit(attacker: Variant, target: Variant) -> void:
