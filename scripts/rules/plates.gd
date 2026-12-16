@@ -48,7 +48,7 @@ static func update(world: Dictionary) -> Array[String]:
 		if now == down or (not now and not p.get("hold", true)):
 			continue
 		p["down"] = now
-		var notes := Devices.apply_links(world, p.get("links", []), now)
+		var notes := Devices.apply_links(world, p.get("links", []), now, "plate:%s" % str(p.get("id", cell_of(p))))
 		var msg := ("압력판이 눌렸다" if now else "압력판이 올라왔다") + ("" if notes.is_empty() else " — " + ", ".join(notes))
 		Dice.log_text(msg)
 		out.append(msg)

@@ -6,6 +6,11 @@
 
 ## 2026-12-16
 
+### 장치 세기 → 플래그(M9)
+- 무엇: 레버·압력판 연결 `{"count", "need", "flag"}`(scripts/rules/devices.gd) — 같은 id 장치가 need개 켜지면 플래그(남음). world.counters 맵 상태로 저장. tests/test_device_counter.gd.
+- 왜: 가로등 일곱·해시계 거울 넷·등잔·덧문. 레버 그림만 바꿔 쓰면 된다.
+- 남은 것: 해당 맵이 아직 없어 데이터는 없음. 가로등을 켜면 실제 빛·거울 보스전 다시 열기(M10)는 맵을 만들 때.
+
 ### 전투 결과 플래그(result_flags)
 - 무엇: 대화 효과 `result_flags {flags, on: death|defeat, who}`(scripts/rules/battle_results.gd) — 전투를 여는 노드가 결과를 미리 켜지 않고, 그 인물이 죽으면(death)·죽거나 물러나면(defeat) 켠다. 생물 메타 result_flags(저장됨), 탐험 틱·전투 끝·물러남 때 처리. 이야기 인물 사망 플래그(story_id)도 같은 곳으로 옮김(death_flags만 있는 스폰도 이제 처리).
   데이터 6곳: 재망토 전멸(사이라 death)·고블린 전멸(니브 death)·헌납 구원(오드릭 defeat)·저녁의 집 해방/장악(세레이 defeat)·베스페론 쓰러짐(defeat).

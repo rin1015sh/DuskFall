@@ -78,6 +78,7 @@
 - 그림: 키트 lever(left = 꺼짐·right = 켜짐·broken). 벽 레버(wall_lever)·단추(wall_button·floor_button)는 그림만 있고 아직 안 이음.
 - 디버그 패널 함정·장치 탭: '레버 놓기 → 레버 칸 → 연결할 문·함정 칸'(빈 칸 = 세계 플래그 debug_lever_N).
 - 연결 적용은 scripts/rules/devices.gd apply_links(레버·압력판 공용 — 문 연결은 숨은 통로면 먼저 드러냄).
+- 세기 연결(2026-12-16): `{"count", "need", "flag"}` — world.counters[id] = {장치 이름: true}(레버 "lever:x,y"·압력판 "plate:id"), 켜지면 넣고 꺼지면 뺌, need개면 flag를 켜고 Quests.apply_flags. 플래그는 남는다. counters는 맵 상태로 저장.
 
 ## 압력판·숨은 통로(2026-12-14 — scripts/rules/plates.gd·secrets.gd·devices.gd)
 

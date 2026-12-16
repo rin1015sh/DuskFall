@@ -4,6 +4,8 @@ extends RefCounted
 ##     {"door": [x, y], "do": "toggle"|"open"|"close"} — 문 여닫기(장치로 여는 문은 잠금도 풀린다). 그 칸이 아직 못 찾은 숨은 통로면 드러낸 뒤 연다.
 ##     {"trap": "<함정 id>", "do": "toggle"|"disarm"|"arm"} — 함정 장전·해제(world["traps"])
 ##     {"flag": "<이름>", "do": "toggle"|"on"|"off"} — 세계 플래그(world["flags"] — 대화·퀘스트 조건이 읽는다)
+##     {"count": "<세는 id>", "need": N, "flag": "<이름>"} — 같은 id를 단 장치가 켜진 수를 센다(world["counters"] — 맵 상태로 저장).
+##       N개가 함께 켜지면 flag를 켠다(한 번 켜지면 남는다 — 거울 넷·가로등 일곱, 2026-12-16 M9). 장치 하나는 한 번만 센다(껐다 켜도).
 ##     "do" 생략 = toggle: 장치 상태를 따른다(켜짐 = 열림·해제·true).
 ##   perceive: 숨은 장치(dc_find) 자동 지각 — 함정 발견과 같은 규칙(룰북 5단계: 3칸 안, 캐릭터마다 1회, 지혜(지각) 숨은 굴림).
 
@@ -12,17 +14,20 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const PERCEIVE_TILES := 3
 
 
-static func apply_links(world: Dictionary, links: Array, on: bool) -> Array[String]:
+## src: 장치 이름(세기 연결이 장치마다 한 번만 세도록 — "lever:x,y"·"plate:id")
+static func apply_links(world: Dictionary, links: Array, on: bool, src: String = "") -> Array[String]:
 	var notes: Array[String] = []
 	for link: Dictionary in links:
-		var n := apply_link(world, link, on)
+		var n := apply_link(world, link, on, src)
 		if n != "":
 			notes.append(n)
 	return notes
 
 
-static func apply_link(world: Dictionary, link: Dictionary, on: bool) -> String:
+static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: String = "") -> String:
 	var mode := str(link.get("do", "toggle"))
+	if link.has("count"):
+		return _count(world, link, on, src)
 	if link.has("door"):
 		var grid: Node = world["grid"]
 		var dc := Vector2i(int(link["door"][0]), int(link["door"][1]))
@@ -56,6 +61,28 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool) -> String:
 		else:
 			world["flags"].erase(f)
 	return ""
+
+
+static func _count(world: Dictionary, link: Dictionary, on: bool, src: String) -> String:
+	if not world.has("counters"):
+		world["counters"] = {}
+	var id := str(link["count"])
+	var got: Dictionary = world["counters"].get(id, {})
+	world["counters"][id] = got
+	var key := src if src != "" else str(got.size())
+	if on:
+		got[key] = true
+	else:
+		got.erase(key)
+	var need := int(link.get("need", 1))
+	var f := str(link.get("flag", ""))
+	if got.size() >= need and f != "":
+		if not world.has("flags"):
+			world["flags"] = {}
+		if not world["flags"].has(f):
+			world["flags"][f] = true
+			load("res://scripts/rules/quests.gd").apply_flags(world)
+	return "%d/%d" % [mini(got.size(), need), need]
 
 
 ## 숨은 것 e({"cell", "dc_find", "found", "checked"})를 파티원 c가 3칸 안에서 처음 보면 지각 굴림. 찾았으면 true(이번에 찾음).

@@ -308,6 +308,8 @@
                     "door": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
                     "trap": {"type": "string"},
                     "flag": {"type": "string"},
+                    "count": {"type": "string"},
+                    "need": {"type": "integer", "minimum": 1},
                     "do": {"enum": ["toggle", "open", "close", "arm", "disarm", "on", "off"]}
                   }
                 }
@@ -540,6 +542,13 @@
                 },
                 "flag": {
                   "type": "string"
+                },
+                "count": {
+                  "type": "string"
+                },
+                "need": {
+                  "type": "integer",
+                  "minimum": 1
                 },
                 "do": {
                   "enum": [

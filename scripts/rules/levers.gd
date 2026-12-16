@@ -48,6 +48,6 @@ static func pull(world: Dictionary, c: Vector2i, by: Node = null) -> Dictionary:
 	o2["lever"]["on"] = on
 	grid.place_object(c, o2)
 	sync(grid, c)
-	var notes := Devices.apply_links(world, o2["lever"].get("links", []), on)
+	var notes := Devices.apply_links(world, o2["lever"].get("links", []), on, "lever:%d,%d" % [c.x, c.y])
 	Dice.log_text("레버를 당겼다%s" % ("" if notes.is_empty() else " — " + ", ".join(notes)))
 	return {"ok": true, "on": on, "notes": notes}
