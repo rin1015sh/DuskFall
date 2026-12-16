@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "orso_toll",
   "note_ko": "[C-오르소-2] 호박 평원 동쪽. 3년 전 오르소가 반지를 턴 굳은 여인과, 아내를 찾아 들어온 남편 페란(늘어짐). 고백(orso_confessed)·거짓말(orso_lied)·돈(orso_paid_off).",
+  "on_enter": {
+    "map": "amber_fields",
+    "zone": "feran",
+    "npc": "feran",
+    "requires": [
+      "orso_in_party"
+    ]
+  },
   "speaker": {
     "ko": "페란",
     "en": "Peran"

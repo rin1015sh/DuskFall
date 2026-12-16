@@ -2,6 +2,15 @@
   "schema": "dialogue_v1",
   "id": "torvan_rine",
   "note_ko": "[C-토르방-2] 일곱째 관문 광장. 굳은 리네. 새벽 조각으로 깨우기(torvan_daughter_woken) / 끝까지 기다리기(torvan_daughter_left). 닻을 끊었으면 마을 전체가 깨어남.",
+  "on_enter": {
+    "map": "seventh_gate",
+    "zone": "square",
+    "npc": "torvan",
+    "requires": [
+      "torvan_in_party",
+      "act2_started"
+    ]
+  },
   "speaker": {
     "ko": "토르방 하르크",
     "en": "Torvan Hark"

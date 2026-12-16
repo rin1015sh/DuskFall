@@ -2,6 +2,10 @@
   "schema": "dialogue_v1",
   "id": "calledan_factions",
   "note_ko": "[3-03] 칼레단 축제 광장 — 재망토·저녁의 집·황혼 물든 천문원이 해시계탑을 두고 맞섬. B3-1: 누구와 손잡나.",
+  "on_enter": {
+    "map": "calledan",
+    "zone": "square"
+  },
   "speaker": {
     "ko": "축제 광장",
     "en": "The Festival Square"

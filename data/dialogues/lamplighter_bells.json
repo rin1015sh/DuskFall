@@ -2,6 +2,10 @@
   "schema": "dialogue_v1",
   "id": "lamplighter_bells",
   "note_ko": "[2-19] 2막 끝 — 왕도 끝 언덕. 점등인 카일렌 모르. 일곱 번의 종(시한)·주인공 낙인의 심지(진실 11).",
+  "on_enter": {
+    "map": "amber_fields",
+    "zone": "hill"
+  },
   "speaker": {
     "ko": "점등인",
     "en": "The Lamplighter"

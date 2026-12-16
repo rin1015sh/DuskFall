@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "calledan_threshold",
   "note_ko": "[2-20] 칼레단 성문 — 3막 문턱. 되돌릴 수 없음 경고.",
+  "on_enter": {
+    "map": "amber_fields",
+    "zone": "calledan_gate",
+    "once": false,
+    "requires": [
+      "!act3_started"
+    ]
+  },
   "speaker": {
     "ko": "칼레단 성문",
     "en": "The Gates of Calledan"

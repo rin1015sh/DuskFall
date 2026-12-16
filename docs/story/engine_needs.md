@@ -173,4 +173,21 @@
 | 사망 플래그 | **구현**(H13) |
 | 새벽 조각 아이템 | 보류 — 새 아이템은 아이콘 아틀라스를 다시 구워야 함(렌더링 필요). 지금은 `has_dawn_shard` 플래그만 |
 | 동료에게 말 걸기(H2) | **구현**(12-15): 대화 데이터 `companion_talk {who, requires, priority}`, 캠프에서만, 대기 동료는 대화 안에서 교대 |
-| **남은 엔진 기능** | ② 구역 진입 대화(H6) ③ 플래그 스폰(H5) ④ `leave_party` ⑤ 쓰러지면 퇴장(M3)·퇴장 시 플래그 교체(H11) ⑥ 오브젝트 상호작용 → 플래그(거울·가로등·밧줄) |
+| 구역 진입 대화(H6) | **구현**(12-16): 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}`. 아래 '구역 진입 지정표'의 구역 id로 맵을 만든다 |
+| **남은 엔진 기능** | 구역 진입 대화(H6) ③ 플래그 스폰(H5) ④ `leave_party` ⑤ 쓰러지면 퇴장(M3)·퇴장 시 플래그 교체(H11) ⑥ 오브젝트 상호작용 → 플래그(거울·가로등·밧줄) |
+
+
+## 구역 진입 지정표 (2026-12-16 — 맵을 만들 때 이 구역 id로 zones를 둔다)
+
+| 대화 | 맵 / 구역 | 상대(스폰 id) | 조건 | 한 번 |
+| --- | --- | --- | --- | --- |
+| `ashcloak_ambush` [1-12] | `ember_road` / `ambush` | `sayra` | — | 예 |
+| `border_threshold` [1-20] | `vartan_march` / `border` | — | `!act2_started`, B1-1 갈래 하나 | 아니오(기다리기) |
+| `torvan_rine` [C-토르방-2] | `seventh_gate` / `square` | `torvan` | `torvan_in_party`, `act2_started` | 예 |
+| `lamplighter_bells` [2-19] | `amber_fields` / `hill` | — | — | 예 |
+| `calledan_threshold` [2-20] | `amber_fields` / `calledan_gate` | — | `!act3_started` | 아니오 |
+| `calledan_factions` [3-03] | `calledan` / `square` | — | — | 예 |
+| `orso_toll` [C-오르소-2] | `amber_fields` / `feran` | `feran` | `orso_in_party` | 예 |
+
+`sayra_last`는 해시계탑 꼭대기 순서(이렌 → 브루나 → 사이라)를 정할 때 붙인다.
+

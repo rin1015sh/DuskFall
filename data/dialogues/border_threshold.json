@@ -2,6 +2,15 @@
   "schema": "dialogue_v1",
   "id": "border_threshold",
   "note_ko": "[1-20] 황혼 경계 — 막 전환 문턱. 되돌릴 수 없음 경고.",
+  "on_enter": {
+    "map": "vartan_march",
+    "zone": "border",
+    "once": false,
+    "requires": [
+      "!act2_started",
+      "act1_refugees_saved|act1_refugees_given|act1_odric_blackmailed"
+    ]
+  },
   "speaker": {
     "ko": "황혼 경계",
     "en": "The Dusk Border"

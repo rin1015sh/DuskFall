@@ -27,6 +27,20 @@
         "priority": {"type": "integer"}
       }
     },
+    "on_enter": {
+      "$comment": "파티가 그 맵의 구역에 새로 들어서면 여는 대화(scripts/rules/zone_talk.gd). npc = 상대 스폰 id(살아 있어야), once(기본 true) = flags seen_<id>로 한 번만.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["map", "zone"],
+      "properties": {
+        "map": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "zone": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "npc": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "once": {"type": "boolean"},
+        "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}},
+        "priority": {"type": "integer"}
+      }
+    },
     "companion_talk": {
       "$comment": "캠프에서 영입 동료(who = 스폰 id)를 누르면 여는 대화. requires를 모두 만족하는 것 중 priority가 가장 큰 하나(scripts/rules/companion_talk.gd).",
       "type": "object",

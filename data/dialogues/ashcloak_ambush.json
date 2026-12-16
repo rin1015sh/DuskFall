@@ -2,6 +2,11 @@
   "schema": "dialogue_v1",
   "id": "ashcloak_ambush",
   "note_ko": "[1-12] 언덕길 매복. 재망토 부관 사이라 벨. 베스페론의 이름이 처음 나옴(knows_vesperon_name). B1-3: 휴전·물러남·전투.",
+  "on_enter": {
+    "map": "ember_road",
+    "zone": "ambush",
+    "npc": "sayra"
+  },
   "speaker": {
     "ko": "재망토 부관 사이라",
     "en": "Sayra, Ashcloak Lieutenant"

@@ -10,6 +10,7 @@ const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Plates := preload("res://scripts/rules/plates.gd")
 const Secrets := preload("res://scripts/rules/secrets.gd")
+const ZoneTalk := preload("res://scripts/rules/zone_talk.gd")
 
 var world: Dictionary = {}
 ## 활성 파티(최대 4)
@@ -270,6 +271,7 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 		Secrets.on_party_enter(world, c)
 		_check_discovery(cell)
 		MapReveal.update(world)  # 큰 지도: 가 본 칸·길잡이 지점
+		ZoneTalk.on_party_enter(world, c, cell)  # 구역 진입 대화(대화 데이터 on_enter)
 		_check_cones_for(c)
 	else:
 		# 적이 움직이면 그 적의 원뿔도 다시 본다

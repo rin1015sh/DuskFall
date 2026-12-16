@@ -4,6 +4,16 @@
 > 지난 달 기록은 [archive/](archive/)로 옮긴다(달이 바뀌면 — 이 파일에는 최근 기록만, 2026-12-07 결정).
 > 규칙 결정은 [rules/changes/](rules/changes.md)(단계별), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-12-16
+
+### 구역 진입 대화
+- 무엇: 파티가 맵의 구역에 새로 들어서면 대화가 열린다(scripts/rules/zone_talk.gd, exploration._on_enter_tile에서). 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}` — npc는 상대 스폰 id(살아 있어야), once(기본)는 flags `seen_<id>`로 한 번. 문턱(경계·성문)은 once false + requires로 끝을 건다.
+  파티가 이미 있는 구역에 뒤따라 들어오는 건 들어섬이 아님, 맵 첫 걸음은 기준만(불러오기 직후 재발동 없음), 동료가 상대면(토르방과 리네) 다른 파티원이 말함.
+  데이터 7개: ashcloak_ambush(ember_road/ambush, sayra)·border_threshold(vartan_march/border)·torvan_rine(seventh_gate/square)·lamplighter_bells(amber_fields/hill)·calledan_threshold(amber_fields/calledan_gate)·calledan_factions(calledan/square)·orso_toll(amber_fields/feran, feran) — 맵이 아직 없어 구역 id를 미리 정함.
+- 왜: 스토리보드 엔진 요구 H6.
+- 확인: 테스트 1017개 통과(test_zone_talk 5개), fallen_watch clearing에 임시로 걸고 `--walk=6,19` 캡처 — 걸어 들어가자 경계 대화 창(데이터는 되돌림).
+- 남은 것: sayra_last(해시계탑 꼭대기 순서 — 이렌·브루나 뒤)는 3막 꼭대기 장면 설계 때. 이야기 반영 ③~⑦.
+
 ## 2026-12-15
 
 ### 동료에게 말 걸기(캠프)
