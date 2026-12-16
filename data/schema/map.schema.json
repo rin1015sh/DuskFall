@@ -397,6 +397,11 @@
           "faction": {
             "type": "string"
           },
+          "when": {
+            "$comment": "이 조건이 맞을 때만 맵에 있다(대화 requires 문법 — x·!x·a|b·<이름>_in_party). 맵 진입·플래그 변화 때 다시 맞춘다(story_spawns.gd)",
+            "type": "array",
+            "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}
+          },
           "story_id": {
             "$comment": "이야기 인물 id — 죽으면 세계 플래그 dead_<id>가 켜진다(exploration.record_story_deaths)",
             "type": "string",

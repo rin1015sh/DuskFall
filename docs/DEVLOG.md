@@ -6,6 +6,15 @@
 
 ## 2026-12-16
 
+### 플래그로 나타나고 사라지는 인물
+- 무엇: 맵 스폰 `when`(대화 requires 문법)이 맞을 때만 맵에 있다(scripts/rules/story_spawns.gd). 맵을 지을 때(travel·불러오기가 플래그를 opts.story로) 한 번, 그 뒤 Quests.apply_flags마다 다시 맞춤 — 같은 맵에 있어도 바로 나타나고 사라진다.
+  조건부 인물은 늘 world.held_spawns에(맵 밖이어도 노드 유지, 화면이 세계를 치울 때 같이), 영입 동료·전투 중은 건드리지 않음. 화면은 맵에 새로 생긴 생물 모두에 그림을 만든다(소환체만 하던 것을 넓힘).
+  데이터: 캠프 사이라(`act1_refugees_saved`+`ashcloak_truce`, recruit_sayra), 잿개울 농가 정착 고블린 셋(`goblins_resettled`).
+  고침: 맵 로더가 스폰의 `story_id`·`death_flags`를 넘기지 않아 실제 맵에서 사망 플래그가 안 켜지던 것(12-15 패치).
+- 왜: 스토리보드 엔진 요구 H5.
+- 확인: 테스트 1021개 통과(test_story_spawns 4개), 캡처 — `--flags=act1_refugees_saved,ashcloak_truce --camp` 모닥불 옆 사이라, `--map=ashbrook_vale --flags=goblins_resettled --cam=27,110` 농가 고블린 셋.
+- 남은 것: 움푹 땅 고블린은 정착 뒤에도 남음(대화 직후 눈앞에서 사라지면 어색 — '맵에 들어올 때만' 선택지가 필요하면 그때). 티스 재등장·리네·페르·세레이·보르스는 그 맵을 만들 때.
+
 ### 구역 진입 대화
 - 무엇: 파티가 맵의 구역에 새로 들어서면 대화가 열린다(scripts/rules/zone_talk.gd, exploration._on_enter_tile에서). 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}` — npc는 상대 스폰 id(살아 있어야), once(기본)는 flags `seen_<id>`로 한 번. 문턱(경계·성문)은 once false + requires로 끝을 건다.
   파티가 이미 있는 구역에 뒤따라 들어오는 건 들어섬이 아님, 맵 첫 걸음은 기준만(불러오기 직후 재발동 없음), 동료가 상대면(토르방과 리네) 다른 파티원이 말함.

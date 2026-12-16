@@ -24,6 +24,8 @@
   화면은 scene_explore._explore_action의 "talk"(dialogue 키), 대기 동료면 Dialogue.options()가 첫 노드에 교대 선택지(SWAP_INDEX → Progression.swap, scene_dialog가 고른 사람 바꿈). 시험 `--recruit=id,id --camp --talk_mate=<id> [--talk_at=프레임]`.
   구역 진입 대화(2026-12-16): 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}` → ZoneTalk.on_party_enter(exploration._on_enter_tile, 파티원 걸음마다).
   파티가 없던 구역에 누가 들어서면(world.zone_talk_inside — 저장 안 함, 맵 첫 걸음은 기준만) 맞는 것 priority 최대를 pending_dialogue로. once면 flags `seen_<id>`. 맵별 후보는 정적 캐시.
+  플래그 스폰(2026-12-16): 맵 스폰 `when`(requires 문법) → StorySpawns. WorldBuilder.build(opts.story = StorySpawns.story_of(flags, tags, party) — travel.enter·SaveGame.rebuild)가 맞지 않으면 놓지 않고,
+  Quests.apply_flags 첫 줄의 StorySpawns.sync가 그 뒤 놓고 치운다(world.held_spawns — 영입 동료·전투 중 제외). 화면은 _refresh에서 맵에 새로 생긴 생물 모두에 ActorView, 치울 때 StorySpawns.nodes도 같이.
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
 
 - 소모품(2026-12-07, BG3 아이템 2단계): 아이템 행동(마시기·먹이기·물약 던지기·특수 화살·바르기)은 actions.gd가 키 "<동사>:<아이템>"만 넘기고 scripts/rules/consumables.gd(item_keys·execute)가 처리.

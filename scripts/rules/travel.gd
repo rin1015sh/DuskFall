@@ -31,7 +31,8 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 	var names: Array = party.map(func(c: Node) -> String: return str(c.name))
 	for c: Node in carry.get("roster", []):
 		names.append(str(c.name))
-	var b := WorldBuilder.build(map_id, {"skip": names})
+	var story: Dictionary = load("res://scripts/rules/story_spawns.gd").story_of(carry.get("flags", {}), carry.get("dialogue_tags", {}), party)
+	var b := WorldBuilder.build(map_id, {"skip": names, "story": story})
 	var w: Dictionary = b["world"]
 	var grid: Node = w["grid"]
 	# 전에 와 본 맵이면 상태를 되살린다(파티는 빼고)

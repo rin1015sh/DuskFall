@@ -1139,6 +1139,9 @@
     1
    ],
    "faction": "vale_wolves", "patrol": [[25, 107], [20, 102], [28, 99]]},
+  {"id": "farm_settler_a", "cell": [22, 112], "monster": "goblin_warrior", "team": "neutral", "facing": [1, 0], "faction": "settled_goblins", "when": ["goblins_resettled"]},
+  {"id": "farm_settler_b", "cell": [24, 114], "monster": "goblin_warrior", "team": "neutral", "facing": [-1, 0], "faction": "settled_goblins", "when": ["goblins_resettled"]},
+  {"id": "farm_settler_c", "cell": [36, 110], "monster": "goblin_warrior", "team": "neutral", "facing": [0, 1], "faction": "settled_goblins", "when": ["goblins_resettled"]},
   {
    "id": "toll_boss",
    "cell": [

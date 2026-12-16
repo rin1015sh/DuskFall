@@ -10,9 +10,11 @@ const TurnManagerScript := preload("res://scripts/rules/turn_manager.gd")
 const MapLoader := preload("res://scripts/rules/map_loader.gd")
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const MonsterFactory := preload("res://scripts/rules/monster_factory.gd")
+const StorySpawns := preload("res://scripts/rules/story_spawns.gd")
 
 
-## opts: {"level": 시작 레벨, "monster_for": Callable(spawn id) -> 몬스터 ID(시험용 덮어쓰기)}
+## opts: {"level": 시작 레벨, "monster_for": Callable(spawn id) -> 몬스터 ID(시험용 덮어쓰기),
+##        "story": 이야기 상태(StorySpawns.story_of — 스폰 when을 판정, 없으면 빈 플래그)}
 static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	var level := int(opts.get("level", 1))
 	var grid: Node = GridWorldScript.new()
@@ -25,6 +27,9 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	var party: Array = []
 	var others: Array = []
 	var spawn_cells := {}
+	var held := {}  # 조건부 스폰(when — story_spawns.gd)
+	var held_off: Array = []  # 그중 지금 맵 밖
+	var story: Dictionary = opts.get("story", {})
 	# 생성 화면에서 만든 캐릭터(opts.leader_spec)는 파티 자리 하나를 차지한다 — 같은 클래스 자리, 없으면 첫 파티 자리
 	var leader_sid := ""
 	if opts.has("leader_spec"):
@@ -81,6 +86,11 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.set_meta("patrol", info["patrol"])
 		if info.get("ambush", false):
 			c.sneaking = true  # 매복: 숨어서 기다린다(먼저 발견하면 알아채지 못한 파티원 기습 — Stealth.ambush_surprised)
+		if info.has("when"):
+			held[sid] = {"c": c, "cell": loaded["spawns"][sid], "when": info["when"]}
+			if not StorySpawns.wanted(story, info["when"]):
+				held_off.append(c)  # 플래그가 맞으면 나타난다(StorySpawns.sync)
+				continue
 		grid.place(c, loaded["spawns"][sid], int(c.get_meta("cells", 1)))
 		var zs: PackedStringArray = grid.zones(loaded["spawns"][sid])
 		if not zs.is_empty():
@@ -96,6 +106,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	for wp: Dictionary in RulesDB.get_entry("map", map_id).get("waypoints", []):
 		spawn_cells["wp:" + str(wp["id"])] = Vector2i(int(wp["cell"][0]), int(wp["cell"][1]))  # 빠른 이동 도착(map_reveal.gd)
 	world["spawn_cells"] = spawn_cells
+	world["held_spawns"] = held
 	world["transitions"] = RulesDB.get_entry("map", map_id).get("transitions", []).duplicate(true)
 	world["traps"] = loaded["traps"]
 	world["plates"] = loaded.get("plates", [])
@@ -123,7 +134,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	world["xp"] = int(Progression_xp(level))
 	world["party"] = party
 	world["roster"] = []
-	return {"world": world, "party": party, "foes": others, "nodes": [grid, surfaces, rq, tm] + party + others}
+	return {"world": world, "party": party, "foes": others, "nodes": [grid, surfaces, rq, tm] + party + others + held_off}
 
 
 static func Progression_xp(level: int) -> int:

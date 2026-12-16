@@ -341,7 +341,9 @@ static func rebuild(snap: Dictionary) -> Dictionary:
 		r["creature"].name = n
 		made[n] = r["creature"]
 	var map_id := str(snap["world"].get("map_id", ""))
-	var b: Dictionary = load("res://scripts/rules/world_builder.gd").build(map_id, {"skip": made.keys()})
+	var story: Dictionary = load("res://scripts/rules/story_spawns.gd").story_of(snap["world"].get("flags", {}), snap["world"].get("dialogue_tags", {}),
+		snap.get("party", []).filter(func(n2: String) -> bool: return made.has(n2)).map(func(n2: String) -> Node: return made[n2]))
+	var b: Dictionary = load("res://scripts/rules/world_builder.gd").build(map_id, {"skip": made.keys(), "story": story})
 	var w: Dictionary = b["world"]
 	var grid: Node = w["grid"]
 	for n: String in made:

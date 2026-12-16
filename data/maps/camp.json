@@ -87,6 +87,15 @@
       "monster": "bandit_captain"
     },
     {
+      "id": "sayra",
+      "cell": [3, 5],
+      "team": "neutral",
+      "facing": [1, 0],
+      "dialogue": "recruit_sayra",
+      "companion": {"class": "ranger", "name": {"ko": "사이라 벨", "en": "Sayra Bell"}},
+      "when": ["act1_refugees_saved", "ashcloak_truce"]
+    },
+    {
       "id": "camp_entry",
       "cell": [
         5,

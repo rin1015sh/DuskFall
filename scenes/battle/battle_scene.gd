@@ -303,6 +303,7 @@ func _ready() -> void:
 		for fl: String in str(args["flags"]).split(","):
 			world["flags"][fl] = true
 		load("res://scripts/rules/quests.gd").apply_flags(world)
+		_refresh()  # 플래그로 나타난 인물의 그림(story_spawns)
 	if args.has("journal"):
 		hud._toggle_journal()
 	if args.has("map_win"):
@@ -908,8 +909,8 @@ func _refresh() -> void:
 			ch.queue_free()
 		for c: Node in party:
 			party_box.add_child(hud._party_card(c))
-	for m: Node in world.get("summons", []):
-		if is_instance_valid(m) and not views.has(m) and world["grid"].creatures().has(m):
+	for m: Node in on_grid:
+		if not views.has(m):  # 새로 생긴 생물(소환체·플래그로 나타난 인물 — story_spawns.gd)
 			var mv: Node3D = ActorView.new()
 			mv.ground = map_view.ground_at
 			mv.free_pos = _free_pos

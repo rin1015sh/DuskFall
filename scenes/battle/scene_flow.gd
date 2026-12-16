@@ -7,6 +7,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const MapLoader := preload("res://scripts/rules/map_loader.gd")
 const MapView := preload("res://scenes/battle/map_view.gd")
 const ActorView := preload("res://scenes/battle/actor_view.gd")
+const StorySpawns := preload("res://scripts/rules/story_spawns.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const SimpleAI := preload("res://scripts/ai/simple_ai.gd")
@@ -90,7 +91,7 @@ func _teardown_world(keep: Array) -> void:
 		v.queue_free()
 	s.views.clear()
 	var gone: Array = [s.world["grid"], s.world["surfaces"], s.world["reactions"], s.world["turns"], s.explore, s.map_view, s.sorted]
-	for n: Node in gone + s.foes + s.world.get("summons", []) + s.party + s.world.get("roster", []):
+	for n: Node in gone + s.foes + s.world.get("summons", []) + s.party + s.world.get("roster", []) + StorySpawns.nodes(s.world):
 		if is_instance_valid(n) and not n in keep:
 			n.queue_free()
 	for id: Variant in Spellcasting.instances.keys():
