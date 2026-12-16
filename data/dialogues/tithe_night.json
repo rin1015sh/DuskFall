@@ -352,8 +352,11 @@
       },
       "effects": [
         {
-          "type": "set_flag",
-          "flag": "act1_refugees_saved"
+          "type": "result_flags",
+          "flags": [
+            "act1_refugees_saved"
+          ],
+          "on": "defeat"
         },
         {
           "type": "hostile"

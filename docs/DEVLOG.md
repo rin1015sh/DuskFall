@@ -6,6 +6,13 @@
 
 ## 2026-12-16
 
+### 전투 결과 플래그(result_flags)
+- 무엇: 대화 효과 `result_flags {flags, on: death|defeat, who}`(scripts/rules/battle_results.gd) — 전투를 여는 노드가 결과를 미리 켜지 않고, 그 인물이 죽으면(death)·죽거나 물러나면(defeat) 켠다. 생물 메타 result_flags(저장됨), 탐험 틱·전투 끝·물러남 때 처리. 이야기 인물 사망 플래그(story_id)도 같은 곳으로 옮김(death_flags만 있는 스폰도 이제 처리).
+  데이터 6곳: 재망토 전멸(사이라 death)·고블린 전멸(니브 death)·헌납 구원(오드릭 defeat)·저녁의 집 해방/장악(세레이 defeat)·베스페론 쓰러짐(defeat).
+- 왜: 스토리보드 H9 — 전투에서 도망치거나 그만두면 실제와 다른 결과가 남았다.
+- 확인: 테스트 1035개 통과(test_battle_results 4개 — 열 때 안 켜짐·도망 안 켜짐·죽음·물러남·저장). 화면 확인은 못 함(그 대화를 여는 맵 장면을 캡처로 끝까지 몰기 어려움 — 규칙만 바뀌고 화면 코드는 그대로).
+- 남은 것: 이야기 반영 ⑦(오브젝트 상호작용 횟수 → 플래그).
+
 ### 죽지 않고 물러나는 적 · 떠난 인물 다시 짓지 않기
 - 무엇: 맵 스폰 `retreat {at_hp, set, clear, line, with_faction}`(scripts/rules/retreat.gd — TurnManager가 on_hp_zero·on_damage_taken을 받아 부름). 0 HP 순간(죽음을 막고 HP 1) 또는 HP 비율 이하에서 중립·전투 이탈·맵에서 사라짐, 플래그 켜고 끄기(H11 — 미리 켠 slain을 fled로), 한마디는 새 시그널 EventBus.on_bark → 알림 줄. 물러난 본인은 처치 경험치를 줌.
   떠난 인물: world.gone(전역 — 맵 이동·저장에 남음)에 물러난 적은 "<맵>:<id>", 떠난 동료는 id로 적고 WorldBuilder가 다시 짓지 않음 — 떠난 토르방이 fallen_watch에 다시 서 있던 문제(어제 leave_party)도 같이 막음.

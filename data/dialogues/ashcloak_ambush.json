@@ -332,8 +332,11 @@
       },
       "effects": [
         {
-          "type": "set_flag",
-          "flag": "ashcloak_slain"
+          "type": "result_flags",
+          "flags": [
+            "ashcloak_slain"
+          ],
+          "on": "death"
         },
         {
           "type": "set_flag",

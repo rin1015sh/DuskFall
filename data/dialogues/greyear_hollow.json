@@ -348,8 +348,11 @@
       },
       "effects": [
         {
-          "type": "set_flag",
-          "flag": "goblins_slain"
+          "type": "result_flags",
+          "flags": [
+            "goblins_slain"
+          ],
+          "on": "death"
         },
         {
           "type": "hostile"

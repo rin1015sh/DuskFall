@@ -217,6 +217,14 @@ func _apply(effects: Array) -> void:
 			"recruit":
 				if npc != null:
 					Progression.recruit(world, npc)
+			"result_flags":
+				# 전투 결과 플래그: 그 인물이 죽거나(death)·물러나면(defeat) 켠다 — 미리 켜지 않는다(battle_results.gd)
+				var tgt: Node = npc
+				if e.has("who"):
+					for o: Node in world["grid"].creatures():
+						if str(o.name) == str(e["who"]):
+							tgt = o
+				load("res://scripts/rules/battle_results.gd").mark(world, tgt, str(e.get("on", "death")), e.get("flags", []))
 			"leave_party":
 				var PartyLeave: Variant = load("res://scripts/rules/party_leave.gd")
 				var who: Node = PartyLeave.find(world, str(e["who"])) if e.has("who") else npc

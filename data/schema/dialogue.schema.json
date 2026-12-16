@@ -267,7 +267,8 @@
             "open_respec",
             "camp_revive",
             "leave_camp",
-            "leave_party"
+            "leave_party",
+            "result_flags"
           ]
         },
         "flag": {
@@ -292,6 +293,15 @@
           "$comment": "leave_party: 떠나는 동료의 스폰 id(없으면 대화 상대)",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "flags": {
+          "$comment": "result_flags: 켤 세계 플래그",
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+        },
+        "on": {
+          "$comment": "result_flags: death(죽으면) | defeat(죽거나 물러나면)",
+          "enum": ["death", "defeat"]
         },
         "stay": {
           "$comment": "leave_party: true면 맵에 중립으로 남는다",

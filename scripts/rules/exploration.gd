@@ -483,24 +483,11 @@ func _decay_awareness() -> void:
 
 # ---------- 이야기 인물의 죽음 ----------
 
-## story_id가 있는 NPC가 죽어 있으면 flags["dead_<id>"]와 death_flags를 켠다(2026-12-15, H13).
+## story_id가 있는 NPC가 죽어 있으면 flags["dead_<id>"]와 death_flags를, 대화가 건 결과 플래그(result_flags)를 켠다(H13·H9 — battle_results.gd).
 ## 파티(동료)는 빼고 센다 — 동료는 캠프에서 되살아나므로 죽음이 이야기 상태가 아니다.
 ## 대화 없이 시작한 전투·한 방 처치·숨은 공격으로 죽은 경우도 다음 틱에 기록된다. 몇 번 불러도 같다.
 func record_story_deaths() -> void:
-	var changed := false
-	for o: Node in world["grid"].creatures():
-		if not o.dead or o.team == "party" or not o.has_meta("story_id"):
-			continue
-		if not world.has("flags"):
-			world["flags"] = {}
-		var keys: Array = ["dead_" + str(o.get_meta("story_id"))]
-		keys.append_array(o.get_meta("death_flags", []))
-		for k in keys:
-			if not world["flags"].has(str(k)):
-				world["flags"][str(k)] = true
-				changed = true
-	if changed:
-		load("res://scripts/rules/quests.gd").apply_flags(world)
+	load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 결과 플래그(H9)도 함께
 
 
 # ---------- 구역 보상 ----------

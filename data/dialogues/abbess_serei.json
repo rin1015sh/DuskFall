@@ -417,8 +417,11 @@
       },
       "effects": [
         {
-          "type": "set_flag",
-          "flag": "house_kept_freed"
+          "type": "result_flags",
+          "flags": [
+            "house_kept_freed"
+          ],
+          "on": "defeat"
         },
         {
           "type": "hostile"
@@ -468,8 +471,11 @@
       },
       "effects": [
         {
-          "type": "set_flag",
-          "flag": "house_seized"
+          "type": "result_flags",
+          "flags": [
+            "house_seized"
+          ],
+          "on": "defeat"
         },
         {
           "type": "hostile"

@@ -56,6 +56,7 @@ static func retreat(world: Dictionary, c: Node) -> void:
 		flags[f] = true
 	for f: String in r.get("clear", []):
 		flags.erase(f)
+	load("res://scripts/rules/battle_results.gd").on_retreat(world, c)  # 대화가 건 '물리치면' 결과 플래그
 	if r.has("line"):
 		EventBus.on_bark.emit(c, r["line"])
 	Dice.log_text("%s 물러난다" % c.label())

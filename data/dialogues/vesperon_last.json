@@ -312,8 +312,11 @@
       },
       "effects": [
         {
-          "type": "set_flag",
-          "flag": "act3_vesperon_fell"
+          "type": "result_flags",
+          "flags": [
+            "act3_vesperon_fell"
+          ],
+          "on": "defeat"
         },
         {
           "type": "hostile"

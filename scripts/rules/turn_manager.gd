@@ -210,6 +210,8 @@ func end_combat(outcome: String = "victory") -> void:
 			c.stable = true
 			Resolver.heal(c, 1, "combat_end")
 		c.remove_condition("surprised")
+	if world.has("grid"):
+		load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 이야기 인물 사망·전투 결과 플래그(H9)
 	if outcome == "victory" and world.has("xp"):
 		load("res://scripts/rules/progression.gd").award_defeated(world, order)
 	order.clear()

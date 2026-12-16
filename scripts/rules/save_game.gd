@@ -15,7 +15,7 @@ const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resource
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",
 	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings"]
 ## 생물 메타 중 저장하는 것(대화를 이미 했는지, 경험치를 이미 줬는지, 레벨 업 명세)
-const CREATURE_METAS := ["dialogue_done", "xp_given", "spec", "beast_form", "wild_shape_hp", "spell_favorites", "leader", "dialogue"]
+const CREATURE_METAS := ["dialogue_done", "xp_given", "spec", "beast_form", "wild_shape_hp", "spell_favorites", "leader", "dialogue", "result_flags"]
 ## 저장 칸: 빠른 저장(quick)·자동 저장(auto)·직접 저장 1~3
 const SLOTS := ["quick", "auto", "slot1", "slot2", "slot3"]
 

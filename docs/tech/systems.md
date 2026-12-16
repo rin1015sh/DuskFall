@@ -29,6 +29,7 @@
   동료 이탈(2026-12-16): 대화 효과 `leave_party {who(스폰 id, 없으면 대화 상대), stay}` → PartyLeave.leave(명단·explore에서 빼고, 짐 보관함, 맵을 떠나면 world.departed — 화면 teardown이 치움). 시험 `--talk_pick=0,1`(--talk_mate 뒤 선택지 차례로).
   물러나는 적(2026-12-16): 맵 스폰 `retreat` → Retreat(TurnManager._on_hp_zero·_on_damaged에서). 0 HP는 info.prevented로 죽음을 막고 HP 1. turns.leave → check_end.
   떠난 인물: world.gone(CARRY·WORLD_KEYS) — StorySpawns.mark_gone(맵 인물 "<맵>:<id>" / 동료 id) → WorldBuilder가 opts.story.gone이면 짓지 않음, StorySpawns.sync도 건너뜀. 한마디 EventBus.on_bark → battle_scene 알림 줄.
+  전투 결과 플래그(2026-12-16): 대화 효과 `result_flags {flags, on, who}` → BattleResults.mark(생물 메타 result_flags). record_deaths(Exploration.record_story_deaths 틱·TurnManager.end_combat)가 죽은 생물의 것과 story_id 사망 플래그를, on_retreat(Retreat)가 defeat 것을 켠다.
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
 
 - 소모품(2026-12-07, BG3 아이템 2단계): 아이템 행동(마시기·먹이기·물약 던지기·특수 화살·바르기)은 actions.gd가 키 "<동사>:<아이템>"만 넘기고 scripts/rules/consumables.gd(item_keys·execute)가 처리.
