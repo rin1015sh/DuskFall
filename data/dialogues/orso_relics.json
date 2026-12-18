@@ -6,6 +6,14 @@
     "ko": "오르소 케인",
     "en": "Orso Kane"
   },
+  "on_enter": {
+    "map": "vartan_march",
+    "zone": "relic_vault",
+    "npc": "orso",
+    "requires": [
+      "orso_in_party"
+    ]
+  },
   "attitude": "friendly",
   "start": "greet",
   "source": "original",

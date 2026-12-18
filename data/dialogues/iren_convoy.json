@@ -6,6 +6,16 @@
     "ko": "이렌 콜",
     "en": "Sir Iren Kol"
   },
+  "on_enter": {
+    "map": "vartan_march",
+    "zone": "border",
+    "npc": "iren",
+    "requires": [
+      "act1_refugees_given",
+      "!iren_convoy_complete"
+    ],
+    "priority": 10
+  },
   "attitude": "friendly",
   "start": "greet",
   "source": "original",

@@ -4,6 +4,20 @@
 > 지난 달 기록은 [archive/](archive/)로 옮긴다(달이 바뀌면 — 이 파일에는 최근 기록만, 2026-12-07 결정).
 > 규칙 결정은 [rules/changes/](rules/changes.md)(단계별), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-12-18 (7)
+
+### 1막 바르탄 영지 맵(vartan_march)·무단 침입 장치
+- 무엇: 새 맵 `vartan_march`(160×140, 황혼낙하 1막 5절) — 남서 들머리(언덕길 북동과 이동 칸) → 피난민 캠프(천막 33·배급대·우물·장례 천막·용병 천막, 이다·보르스·미오 어머니·레오닉·조건 스폰 티스/토르방/브루나)
+  → 서쪽 저녁의 집 출장소(오렐 story_id orel) → 장원(높이 3 언덕, 정문 비탈·하인 문 자물쇠 15·북쪽 담 틈 + 서쪽 오르기, 2층 서고 장부 조사 DC 14 / 레오닉 동행 서랍 DC 5, 지하 창고 오르소 — 협박이면 flag_effects로 열림)
+  → 광산 입구(goblins_sold면 사슬 회색귀) → 높이 4 바위 능선의 동문 협로 = 헌납 집결지(오드릭·경비 5·이렌·수사 2·묶인 피난민 12, 기름통 3, 밧줄 조사 3) → 버려진 초소(호박 망령 3·꺼진 등잔 레버) → 황혼 경계(빛의 벽, border 구역).
+  대화 진입: tithe_night(tithe_gate)·iren_convoy(border, 넘김 뒤)·orso_relics(relic_vault).
+- 엔진: 무단 침입(private_zones — 보초가 보면 경고 → 2틱 뒤 적대, 레오닉 동행이면 허락), 능력 태그 light_bound(밝은 칸에서 턴 시작 시 굳음), 장치 연결 light(광원 켜고 끄기)·맵 광원 off,
+  조사 requires, 스폰 name. 꺼진 광원(off)이 규칙·화면 빛에 반영 안 되던 버그 고침(소마법류 켜고 끄기도 이제 실제로 빛이 바뀜). 몬스터 commoner·vartan_guard·odric_vartan·amber_wraith.
+- 왜: 사용자 — vartan_march 진행, 장원 잠입은 BG3식 무단 침입 장치로.
+- 확인: 테스트 1065개 통과(test_vartan_engine 6·test_vartan_march 5 새로), 데이터 검증 통과(경고 3 — 잠긴 지하 창고는 걸어서 못 닿음, 의도), 캡처 캠프·장원·동문·초소.
+  시뮬 100회: vm_manor(4레벨, 경비 4) 100%·4.9라운드, vm_tithe(5레벨, 전원) 98%·8.1라운드·쓰러짐 5.1, 이렌 따로 설득 뒤 100%·5.9라운드, vm_border_watch(5레벨, 등잔 꺼짐) 100%·3.7라운드.
+- 남은 것: camp_night 밤 습격(긴 휴식 사건), 밧줄 끊기 → 경비 분산·묶인 사람 불 피해 바크, 하인 대화 manor_servant, 동쪽으로 짙어지는 호박빛 색조, 이렌은 시뮬에서 재망토 기사로 대신(동료 클래스 적 시뮬 없음).
+
 ## 2026-12-18 (6)
 
 ### 1막 언덕길 맵(ember_road)·몬스터 셋

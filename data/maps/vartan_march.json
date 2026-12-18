@@ -1,0 +1,6334 @@
+{
+ "schema": "map_v2",
+ "id": "vartan_march",
+ "name": {
+  "ko": "바르탄 영지",
+  "en": "The Vartan March"
+ },
+ "note_ko": "황혼낙하 1막 5절(160×140): 경계 앞 바르탄 영지. 남서 들머리(언덕길) → 피난민 캠프(천막 30여·장례 천막·배급대·우물) → 서쪽 저녁의 집 출장소 → 북쪽 장원(높이 3 언덕·돌담·정문·하인 문·북쪽 담 틈·2층 서고·지하 창고) → 북동 광산 입구 → 동쪽 바위 능선(높이 4)의 동문 협로 = 헌납 집결지(경계로 가는 유일한 길) → 버려진 초소(등잔·호박 망령) → 황혼 경계(빛의 벽). 장원은 무단 침입 구역(private_zones — 레오닉 동행이면 허락).",
+ "size": [
+  160,
+  140
+ ],
+ "seed": 5120,
+ "light": "bright",
+ "layers": [
+  {
+   "type": "fill",
+   "material": "grass",
+   "floor": "ground_grass",
+   "height": 1
+  },
+  {
+   "type": "region",
+   "note_ko": "장원 언덕(높이 3, 둘레 절벽 — 정문 길만 비탈, 서쪽 오르기 지점)",
+   "points": [
+    [
+     40,
+     6
+    ],
+    [
+     96,
+     6
+    ],
+    [
+     99,
+     28
+    ],
+    [
+     92,
+     54
+    ],
+    [
+     44,
+     54
+    ],
+    [
+     36,
+     30
+    ]
+   ],
+   "height": 3,
+   "wobble": 1.2,
+   "material": "grass",
+   "floor": "ground_meadow",
+   "edge": "cliff",
+   "climb": [
+    [
+     36,
+     31
+    ]
+   ]
+  },
+  {
+   "type": "region",
+   "note_ko": "동쪽 바위 능선 북쪽(높이 4 절벽) — 동문 협로만 경계로 이어진다",
+   "points": [
+    [
+     108,
+     0
+    ],
+    [
+     122,
+     0
+    ],
+    [
+     123,
+     83
+    ],
+    [
+     109,
+     83
+    ]
+   ],
+   "height": 4,
+   "wobble": 1.0,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "동쪽 바위 능선 남쪽(높이 4 절벽)",
+   "points": [
+    [
+     109,
+     105
+    ],
+    [
+     123,
+     105
+    ],
+    [
+     122,
+     139
+    ],
+    [
+     108,
+     139
+    ]
+   ],
+   "height": 4,
+   "wobble": 1.0,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "남서 들머리 둔덕(높이 2)",
+   "points": [
+    [
+     0,
+     112
+    ],
+    [
+     22,
+     108
+    ],
+    [
+     30,
+     124
+    ],
+    [
+     24,
+     139
+    ],
+    [
+     0,
+     139
+    ]
+   ],
+   "height": 2,
+   "wobble": 2.0,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "경계 앞 호박빛 들(굳은 흙)",
+   "points": [
+    [
+     124,
+     0
+    ],
+    [
+     159,
+     0
+    ],
+    [
+     159,
+     139
+    ],
+    [
+     124,
+     139
+    ]
+   ],
+   "material": "earth",
+   "floor": "ground_redsoil",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "피난민 캠프 바닥(밟힌 흙)",
+   "points": [
+    [
+     42,
+     80
+    ],
+    [
+     98,
+     80
+    ],
+    [
+     98,
+     120
+    ],
+    [
+     42,
+     120
+    ]
+   ],
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "edge": "none",
+   "wobble": 1.5
+  },
+  {
+   "type": "region",
+   "note_ko": "장원 마당(자갈)",
+   "points": [
+    [
+     51,
+     17
+    ],
+    [
+     85,
+     17
+    ],
+    [
+     85,
+     45
+    ],
+    [
+     51,
+     45
+    ]
+   ],
+   "material": "stone",
+   "floor": "floor_cobble",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "장원 본채 바닥",
+   "points": [
+    [
+     57,
+     22
+    ],
+    [
+     79,
+     22
+    ],
+    [
+     79,
+     36
+    ],
+    [
+     57,
+     36
+    ]
+   ],
+   "material": "wood",
+   "floor": "floor_old",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "본채 2층 서고(높이 4 — 한 단 올라감)",
+   "points": [
+    [
+     70,
+     22
+    ],
+    [
+     79,
+     22
+    ],
+    [
+     79,
+     30
+    ],
+    [
+     70,
+     30
+    ]
+   ],
+   "height": 4,
+   "material": "wood",
+   "floor": "floor_brick",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "지하 창고(높이 3, 돌바닥)",
+   "points": [
+    [
+     57,
+     22
+    ],
+    [
+     64,
+     22
+    ],
+    [
+     64,
+     28
+    ],
+    [
+     57,
+     28
+    ]
+   ],
+   "material": "stone",
+   "floor": "floor_stained",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "버려진 초소 바닥",
+   "points": [
+    [
+     131,
+     40
+    ],
+    [
+     145,
+     40
+    ],
+    [
+     145,
+     56
+    ],
+    [
+     131,
+     56
+    ]
+   ],
+   "material": "stone",
+   "floor": "floor_cracked",
+   "edge": "none"
+  },
+  {
+   "type": "wall",
+   "note_ko": "맵 테두리",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     159,
+     0
+    ],
+    [
+     159,
+     139
+    ],
+    [
+     0,
+     139
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "wall",
+   "note_ko": "장원 돌담",
+   "points": [
+    [
+     50,
+     16
+    ],
+    [
+     86,
+     16
+    ],
+    [
+     86,
+     46
+    ],
+    [
+     50,
+     46
+    ],
+    [
+     50,
+     16
+    ]
+   ],
+   "thick": 1,
+   "material": "stone"
+  },
+  {
+   "type": "wall",
+   "note_ko": "본채 벽",
+   "points": [
+    [
+     56,
+     21
+    ],
+    [
+     80,
+     21
+    ],
+    [
+     80,
+     37
+    ],
+    [
+     56,
+     37
+    ],
+    [
+     56,
+     21
+    ]
+   ],
+   "thick": 1,
+   "material": "stone"
+  },
+  {
+   "type": "wall",
+   "note_ko": "지하 창고 벽(본채 안)",
+   "points": [
+    [
+     65,
+     21
+    ],
+    [
+     65,
+     29
+    ],
+    [
+     56,
+     29
+    ]
+   ],
+   "thick": 1,
+   "material": "stone"
+  },
+  {
+   "type": "wall",
+   "note_ko": "서고 칸막이(문 자리 틈)",
+   "points": [
+    [
+     69,
+     21
+    ],
+    [
+     69,
+     27
+    ]
+   ],
+   "thick": 1,
+   "material": "stone"
+  },
+  {
+   "type": "wall",
+   "note_ko": "버려진 초소 무너진 담",
+   "points": [
+    [
+     130,
+     39
+    ],
+    [
+     146,
+     39
+    ],
+    [
+     146,
+     57
+    ],
+    [
+     130,
+     57
+    ],
+    [
+     130,
+     39
+    ]
+   ],
+   "thick": 1,
+   "breaks": 0.25,
+   "material": "stone"
+  },
+  {
+   "type": "scatter",
+   "note_ko": "북서 숲",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     34,
+     28
+    ],
+    [
+     30,
+     46
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     4,
+     "a"
+    ],
+    [
+     "tree_pine",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "autumn"
+    ]
+   ],
+   "density": 0.42,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 들 숲(출장소 남쪽)",
+   "points": [
+    [
+     0,
+     84
+    ],
+    [
+     32,
+     86
+    ],
+    [
+     36,
+     104
+    ],
+    [
+     0,
+     106
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     4,
+     "a"
+    ],
+    [
+     "tree_pine",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "autumn"
+    ]
+   ],
+   "density": 0.35,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 숲",
+   "points": [
+    [
+     32,
+     126
+    ],
+    [
+     104,
+     124
+    ],
+    [
+     106,
+     139
+    ],
+    [
+     30,
+     139
+    ]
+   ],
+   "props": [
+    [
+     "tree_broadleaf",
+     3,
+     "autumn"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "bare"
+    ],
+    [
+     "tree_pine",
+     2,
+     "a"
+    ]
+   ],
+   "density": 0.35,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "장원 언덕 동쪽 기슭 숲",
+   "points": [
+    [
+     100,
+     58
+    ],
+    [
+     106,
+     58
+    ],
+    [
+     106,
+     80
+    ],
+    [
+     98,
+     80
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     4,
+     "a"
+    ],
+    [
+     "tree_pine",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "autumn"
+    ]
+   ],
+   "density": 0.3,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "경계 앞 마른 나무(빛에 반쯤 굳음)",
+   "points": [
+    [
+     124,
+     2
+    ],
+    [
+     150,
+     2
+    ],
+    [
+     150,
+     36
+    ],
+    [
+     124,
+     36
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     3,
+     "dead"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "bare"
+    ]
+   ],
+   "density": 0.12,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "경계 앞 마른 나무 남쪽",
+   "points": [
+    [
+     124,
+     108
+    ],
+    [
+     150,
+     108
+    ],
+    [
+     150,
+     138
+    ],
+    [
+     124,
+     138
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     3,
+     "dead"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "bare"
+    ]
+   ],
+   "density": 0.12,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들판 덤불·바위",
+   "props": [
+    [
+     "bush",
+     3,
+     "dry"
+    ],
+    [
+     "grass_tall",
+     3,
+     "dry"
+    ],
+    [
+     "rock",
+     1,
+     "medium_a"
+    ],
+    [
+     "stump",
+     1,
+     "a"
+    ]
+   ],
+   "density": 0.02,
+   "min_gap": 1
+  },
+  {
+   "type": "path",
+   "note_ko": "언덕길에서 캠프로(남서 들머리)",
+   "points": [
+    [
+     3,
+     136
+    ],
+    [
+     14,
+     129
+    ],
+    [
+     28,
+     124
+    ],
+    [
+     46,
+     120
+    ],
+    [
+     58,
+     110
+    ],
+    [
+     66,
+     101
+    ]
+   ],
+   "width": 3,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "캠프에서 장원 정문으로(언덕 비탈)",
+   "points": [
+    [
+     68,
+     100
+    ],
+    [
+     68,
+     84
+    ],
+    [
+     68,
+     68
+    ],
+    [
+     68,
+     56
+    ],
+    [
+     68,
+     47
+    ],
+    [
+     68,
+     38
+    ]
+   ],
+   "width": 3,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "캠프에서 출장소로",
+   "points": [
+    [
+     60,
+     98
+    ],
+    [
+     46,
+     92
+    ],
+    [
+     34,
+     82
+    ],
+    [
+     27,
+     75
+    ]
+   ],
+   "width": 2.5,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "캠프 동문 → 헌납 집결지 → 경계",
+   "points": [
+    [
+     70,
+     100
+    ],
+    [
+     86,
+     96
+    ],
+    [
+     100,
+     94
+    ],
+    [
+     116,
+     94
+    ],
+    [
+     132,
+     94
+    ],
+    [
+     150,
+     94
+    ]
+   ],
+   "width": 3,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "경계 앞 길 → 버려진 초소",
+   "points": [
+    [
+     132,
+     94
+    ],
+    [
+     136,
+     78
+    ],
+    [
+     138,
+     64
+    ],
+    [
+     138,
+     56
+    ]
+   ],
+   "width": 2,
+   "material": "earth",
+   "floor": "ground_hardpan"
+  },
+  {
+   "type": "path",
+   "note_ko": "캠프 북동 → 광산 입구(언덕과 능선 사이)",
+   "points": [
+    [
+     84,
+     82
+    ],
+    [
+     96,
+     66
+    ],
+    [
+     101,
+     48
+    ],
+    [
+     102,
+     32
+    ],
+    [
+     104,
+     24
+    ]
+   ],
+   "width": 2.5,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "출장소 북쪽 → 장원 서쪽 절벽 밑(오르기 지점)",
+   "points": [
+    [
+     27,
+     72
+    ],
+    [
+     30,
+     56
+    ],
+    [
+     33,
+     40
+    ],
+    [
+     35,
+     32
+    ]
+   ],
+   "width": 1.5,
+   "material": "earth",
+   "floor": "ground_hardpan"
+  },
+  {
+   "type": "flags",
+   "note_ko": "문·틈 자리",
+   "points": [
+    [
+     50,
+     34
+    ],
+    [
+     51,
+     34
+    ],
+    [
+     51,
+     35
+    ],
+    [
+     50,
+     35
+    ]
+   ],
+   "flags": [
+    "wall"
+   ],
+   "remove": true
+  },
+  {
+   "type": "flags",
+   "note_ko": "문·틈 자리",
+   "points": [
+    [
+     68,
+     37
+    ],
+    [
+     69,
+     37
+    ],
+    [
+     69,
+     38
+    ],
+    [
+     68,
+     38
+    ]
+   ],
+   "flags": [
+    "wall"
+   ],
+   "remove": true
+  },
+  {
+   "type": "flags",
+   "note_ko": "문·틈 자리",
+   "points": [
+    [
+     61,
+     29
+    ],
+    [
+     62,
+     29
+    ],
+    [
+     62,
+     30
+    ],
+    [
+     61,
+     30
+    ]
+   ],
+   "flags": [
+    "wall"
+   ],
+   "remove": true
+  },
+  {
+   "type": "flags",
+   "note_ko": "문·틈 자리",
+   "points": [
+    [
+     69,
+     25
+    ],
+    [
+     70,
+     25
+    ],
+    [
+     70,
+     26
+    ],
+    [
+     69,
+     26
+    ]
+   ],
+   "flags": [
+    "wall"
+   ],
+   "remove": true
+  },
+  {
+   "type": "flags",
+   "note_ko": "문·틈 자리",
+   "points": [
+    [
+     60,
+     16
+    ],
+    [
+     61,
+     16
+    ],
+    [
+     61,
+     17
+    ],
+    [
+     60,
+     17
+    ]
+   ],
+   "flags": [
+    "wall"
+   ],
+   "remove": true
+  },
+  {
+   "type": "flags",
+   "note_ko": "문·틈 자리",
+   "points": [
+    [
+     61,
+     16
+    ],
+    [
+     62,
+     16
+    ],
+    [
+     62,
+     17
+    ],
+    [
+     61,
+     17
+    ]
+   ],
+   "flags": [
+    "wall"
+   ],
+   "remove": true
+  },
+  {
+   "type": "flags",
+   "note_ko": "황혼 경계 — 빛의 벽(지나갈 수 없다)",
+   "points": [
+    [
+     155,
+     1
+    ],
+    [
+     158,
+     1
+    ],
+    [
+     158,
+     138
+    ],
+    [
+     155,
+     138
+    ]
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "type": "light",
+   "note_ko": "버려진 초소 그늘(망령이 움직이는 곳 — 등잔을 켜면 굳는다)",
+   "points": [
+    [
+     131,
+     40
+    ],
+    [
+     145,
+     40
+    ],
+    [
+     145,
+     56
+    ],
+    [
+     131,
+     56
+    ]
+   ],
+   "light": "dim"
+  },
+  {
+   "type": "light",
+   "note_ko": "지하 창고 그늘",
+   "points": [
+    [
+     57,
+     22
+    ],
+    [
+     64,
+     22
+    ],
+    [
+     64,
+     28
+    ],
+    [
+     57,
+     28
+    ]
+   ],
+   "light": "dim"
+  }
+ ],
+ "spawns": [
+  {
+   "id": "fighter",
+   "cell": [
+    6,
+    132
+   ]
+  },
+  {
+   "id": "rogue",
+   "cell": [
+    7,
+    132
+   ]
+  },
+  {
+   "id": "cleric",
+   "cell": [
+    6,
+    133
+   ]
+  },
+  {
+   "id": "wizard",
+   "cell": [
+    7,
+    133
+   ]
+  },
+  {
+   "id": "ember_road_entry",
+   "cell": [
+    6,
+    132
+   ]
+  },
+  {
+   "id": "leonic",
+   "cell": [
+    71,
+    92
+   ],
+   "team": "neutral",
+   "dialogue": "recruit_leonic",
+   "companion": {
+    "class": "warlock",
+    "name": {
+     "ko": "레오닉 바르탄",
+     "en": "Leonic Vartan"
+    }
+   },
+   "facing": [
+    0,
+    1
+   ],
+   "when": [
+    "!leonic_recruited"
+   ]
+  },
+  {
+   "id": "ida",
+   "cell": [
+    58,
+    104
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "과부 이다",
+    "en": "Ida the Widow"
+   },
+   "dialogue": "tis_ida",
+   "faction": "refugees",
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "tis",
+   "cell": [
+    59,
+    105
+   ],
+   "team": "neutral",
+   "dialogue": "recruit_tis_camp",
+   "companion": {
+    "class": "rogue",
+    "name": {
+     "ko": "티스 마르로우",
+     "en": "Tis Marlowe"
+    }
+   },
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "tis_fled_toll",
+    "!tis_recruited"
+   ]
+  },
+  {
+   "id": "bors",
+   "cell": [
+    49,
+    101
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "보르스 데일",
+    "en": "Bors Dale"
+   },
+   "dialogue": "torvan_bors",
+   "faction": "refugees",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "mio_mother",
+   "cell": [
+    62,
+    87
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "미오의 어머니",
+    "en": "Mio's Mother"
+   },
+   "dialogue": "bruna_mio",
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "torvan",
+   "cell": [
+    86,
+    105
+   ],
+   "team": "neutral",
+   "dialogue": "recruit_torvan",
+   "companion": {
+    "class": "fighter",
+    "name": {
+     "ko": "토르방 하르크",
+     "en": "Torvan Hark"
+    }
+   },
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!torvan_recruited"
+   ]
+  },
+  {
+   "id": "bruna",
+   "cell": [
+    52,
+    95
+   ],
+   "team": "neutral",
+   "dialogue": "recruit_bruna",
+   "companion": {
+    "class": "cleric",
+    "name": {
+     "ko": "브루나 오스케",
+     "en": "Bruna Oske"
+    }
+   },
+   "facing": [
+    0,
+    1
+   ],
+   "when": [
+    "!bruna_recruited"
+   ]
+  },
+  {
+   "id": "refugee_0",
+   "cell": [
+    66,
+    92
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "refugee_1",
+   "cell": [
+    74,
+    93
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "refugee_2",
+   "cell": [
+    57,
+    90
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "refugee_3",
+   "cell": [
+    80,
+    95
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "refugee_4",
+   "cell": [
+    62,
+    108
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "refugee_5",
+   "cell": [
+    88,
+    88
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "refugee_6",
+   "cell": [
+    53,
+    86
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "refugee_7",
+   "cell": [
+    77,
+    112
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "피난민",
+    "en": "Refugee"
+   },
+   "faction": "refugees",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "orel",
+   "cell": [
+    24,
+    70
+   ],
+   "monster": "priest_acolyte",
+   "team": "neutral",
+   "name": {
+    "ko": "오렐 수사",
+    "en": "Brother Orel"
+   },
+   "dialogue": "house_outpost",
+   "faction": "house",
+   "story_id": "orel",
+   "facing": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "house_monk",
+   "cell": [
+    28,
+    73
+   ],
+   "monster": "priest_acolyte",
+   "team": "neutral",
+   "name": {
+    "ko": "저녁의 집 수사",
+    "en": "Brother of the House"
+   },
+   "faction": "house",
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "manor_guard_0",
+   "cell": [
+    65,
+    48
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan_manor",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "manor_guard_1",
+   "cell": [
+    71,
+    48
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan_manor",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "manor_guard_2",
+   "cell": [
+    53,
+    42
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan_manor",
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "manor_guard_3",
+   "cell": [
+    84,
+    30
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan_manor",
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "id": "manor_guard_4",
+   "cell": [
+    76,
+    18
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan_manor",
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "manor_guard_5",
+   "cell": [
+    64,
+    34
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan_manor",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "orso",
+   "cell": [
+    60,
+    23
+   ],
+   "team": "neutral",
+   "dialogue": "recruit_orso",
+   "companion": {
+    "class": "bard",
+    "name": {
+     "ko": "오르소 케인",
+     "en": "Orso Kane"
+    }
+   },
+   "facing": [
+    0,
+    1
+   ],
+   "when": [
+    "act1_odric_blackmailed",
+    "!orso_recruited"
+   ]
+  },
+  {
+   "id": "chained_greyear_0",
+   "cell": [
+    102,
+    22
+   ],
+   "monster": "goblin_minion",
+   "team": "neutral",
+   "name": {
+    "ko": "사슬에 묶인 회색귀",
+    "en": "Chained Greyear"
+   },
+   "faction": "greyears",
+   "facing": [
+    0,
+    1
+   ],
+   "when": [
+    "goblins_sold"
+   ]
+  },
+  {
+   "id": "chained_greyear_1",
+   "cell": [
+    100,
+    21
+   ],
+   "monster": "goblin_minion",
+   "team": "neutral",
+   "name": {
+    "ko": "사슬에 묶인 회색귀",
+    "en": "Chained Greyear"
+   },
+   "faction": "greyears",
+   "facing": [
+    0,
+    1
+   ],
+   "when": [
+    "goblins_sold"
+   ]
+  },
+  {
+   "id": "chained_greyear_2",
+   "cell": [
+    101,
+    20
+   ],
+   "monster": "goblin_minion",
+   "team": "neutral",
+   "name": {
+    "ko": "사슬에 묶인 회색귀",
+    "en": "Chained Greyear"
+   },
+   "faction": "greyears",
+   "facing": [
+    0,
+    1
+   ],
+   "when": [
+    "goblins_sold"
+   ]
+  },
+  {
+   "id": "odric",
+   "cell": [
+    108,
+    94
+   ],
+   "monster": "odric_vartan",
+   "team": "neutral",
+   "dialogue": "tithe_night",
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ],
+   "retreat": {
+    "at_hp": 0.25,
+    "with_faction": true,
+    "set": [
+     "odric_yielded"
+    ],
+    "line": {
+     "ko": "…그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다.",
+     "en": "...Enough. Take them. One year. After that, they're yours to answer for."
+    }
+   }
+  },
+  {
+   "id": "iren",
+   "cell": [
+    110,
+    97
+   ],
+   "team": "neutral",
+   "dialogue": "iren_tithe",
+   "companion": {
+    "class": "paladin",
+    "name": {
+     "ko": "이렌 콜",
+     "en": "Sir Iren Kol"
+    }
+   },
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!iren_withdrew",
+    "!iren_recruited",
+    "!act1_refugees_saved",
+    "!act1_odric_blackmailed"
+   ],
+   "retreat": {
+    "at_hp": 0.15,
+    "set": [
+     "iren_fled_tithe"
+    ],
+    "line": {
+     "ko": "…여기까지입니다. 경계 안에서 다시 뵙지요.",
+     "en": "...That's enough. We'll meet again inside the border."
+    }
+   }
+  },
+  {
+   "id": "tithe_monk_0",
+   "cell": [
+    113,
+    92
+   ],
+   "monster": "priest_acolyte",
+   "team": "neutral",
+   "name": {
+    "ko": "저녁의 집 수사",
+    "en": "Brother of the House"
+   },
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!iren_withdrew",
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ]
+  },
+  {
+   "id": "tithe_monk_1",
+   "cell": [
+    113,
+    97
+   ],
+   "monster": "priest_acolyte",
+   "team": "neutral",
+   "name": {
+    "ko": "저녁의 집 수사",
+    "en": "Brother of the House"
+   },
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!iren_withdrew",
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ]
+  },
+  {
+   "id": "tithe_guard_0",
+   "cell": [
+    105,
+    90
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ]
+  },
+  {
+   "id": "tithe_guard_1",
+   "cell": [
+    105,
+    98
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ]
+  },
+  {
+   "id": "tithe_guard_2",
+   "cell": [
+    111,
+    89
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ]
+  },
+  {
+   "id": "tithe_guard_3",
+   "cell": [
+    111,
+    100
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ]
+  },
+  {
+   "id": "tithe_guard_4",
+   "cell": [
+    116,
+    94
+   ],
+   "monster": "vartan_guard",
+   "team": "neutral",
+   "faction": "vartan",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_saved",
+    "!act1_refugees_given",
+    "!act1_odric_blackmailed"
+   ]
+  },
+  {
+   "id": "bound_refugee_0",
+   "cell": [
+    119,
+    87
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_1",
+   "cell": [
+    120,
+    88
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_2",
+   "cell": [
+    119,
+    89
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_3",
+   "cell": [
+    121,
+    90
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_4",
+   "cell": [
+    119,
+    92
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_5",
+   "cell": [
+    120,
+    93
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_6",
+   "cell": [
+    121,
+    95
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_7",
+   "cell": [
+    119,
+    96
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_8",
+   "cell": [
+    120,
+    98
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_9",
+   "cell": [
+    119,
+    99
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_10",
+   "cell": [
+    121,
+    100
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "bound_refugee_11",
+   "cell": [
+    120,
+    101
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "묶인 피난민",
+    "en": "Bound Refugee"
+   },
+   "faction": "bound_refugees",
+   "facing": [
+    -1,
+    0
+   ],
+   "when": [
+    "!act1_refugees_given"
+   ]
+  },
+  {
+   "id": "amber_wraith_0",
+   "cell": [
+    139,
+    45
+   ],
+   "monster": "amber_wraith",
+   "faction": "amber_dead",
+   "facing": [
+    -1,
+    1
+   ]
+  },
+  {
+   "id": "amber_wraith_1",
+   "cell": [
+    141,
+    51
+   ],
+   "monster": "amber_wraith",
+   "faction": "amber_dead",
+   "facing": [
+    -1,
+    1
+   ]
+  },
+  {
+   "id": "amber_wraith_2",
+   "cell": [
+    135,
+    53
+   ],
+   "monster": "amber_wraith",
+   "faction": "amber_dead",
+   "facing": [
+    -1,
+    1
+   ]
+  }
+ ],
+ "waypoints": [
+  {
+   "id": "march_road",
+   "cell": [
+    10,
+    128
+   ],
+   "name": {
+    "ko": "영지 들머리",
+    "en": "March Road"
+   }
+  },
+  {
+   "id": "camp_square",
+   "cell": [
+    66,
+    98
+   ],
+   "name": {
+    "ko": "피난민 캠프",
+    "en": "Refugee Camp"
+   }
+  },
+  {
+   "id": "outpost",
+   "cell": [
+    30,
+    78
+   ],
+   "name": {
+    "ko": "저녁의 집 출장소",
+    "en": "House Outpost"
+   }
+  },
+  {
+   "id": "manor_gate",
+   "cell": [
+    68,
+    56
+   ],
+   "name": {
+    "ko": "장원 정문 길",
+    "en": "Manor Gate Road"
+   }
+  },
+  {
+   "id": "east_gate",
+   "cell": [
+    96,
+    94
+   ],
+   "name": {
+    "ko": "캠프 동문",
+    "en": "Camp East Gate"
+   }
+  },
+  {
+   "id": "border_road",
+   "cell": [
+    132,
+    92
+   ],
+   "name": {
+    "ko": "경계 앞 길",
+    "en": "Border Road"
+   }
+  }
+ ],
+ "transitions": [
+  {
+   "cell": [
+    2,
+    136
+   ],
+   "to": "ember_road",
+   "spawn": "vartan_entry",
+   "name": {
+    "ko": "언덕길로",
+    "en": "To the Hill Road"
+   }
+  },
+  {
+   "cell": [
+    3,
+    137
+   ],
+   "to": "ember_road",
+   "spawn": "vartan_entry",
+   "name": {
+    "ko": "언덕길로",
+    "en": "To the Hill Road"
+   }
+  },
+  {
+   "cell": [
+    1,
+    135
+   ],
+   "to": "ember_road",
+   "spawn": "vartan_entry",
+   "name": {
+    "ko": "언덕길로",
+    "en": "To the Hill Road"
+   }
+  }
+ ],
+ "source": "original",
+ "art": {
+  "terrain": "natural",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "props": [
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     42,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     44,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     44,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     46,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     46,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     48,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     48,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     50,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     50,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     52,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     54,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     56,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     58,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     60,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     62,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     62,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     64,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     66,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     68,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     70,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     72,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     72,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     74,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     74,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     76,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     76,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     78,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     78,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     80,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     80,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     82,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     82,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     84,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     84,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     86,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     86,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     88,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     88,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     90,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     90,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     92,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     92,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     94,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     94,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     96,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     96,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     98,
+     80
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_a",
+    "at": [
+     98,
+     120
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     82
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     82
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     84
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     84
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     86
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     86
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     88
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     90
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     100
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     102
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     102
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     104
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     104
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     106
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     106
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     42,
+     108
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     108
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     110
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     112
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     114
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     116
+    ]
+   },
+   {
+    "id": "palisade",
+    "v": "straight_b",
+    "at": [
+     98,
+     118
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     46,
+     84
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "out",
+    "at": [
+     47,
+     85
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     51,
+     84
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     55,
+     83
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     62,
+     83
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "used",
+    "at": [
+     63,
+     84
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     81,
+     83
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     86,
+     85
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "out",
+    "at": [
+     87,
+     86
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     90,
+     83
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     55,
+     87
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     80,
+     88
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     87,
+     87
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     90,
+     88
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     45,
+     100
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     45,
+     103
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     71,
+     104
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "out",
+    "at": [
+     72,
+     105
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     76,
+     105
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "used",
+    "at": [
+     77,
+     106
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     92,
+     104
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "rolled",
+    "at": [
+     93,
+     105
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     45,
+     107
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     72,
+     108
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "used",
+    "at": [
+     73,
+     109
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     77,
+     109
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "rolled",
+    "at": [
+     78,
+     110
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     92,
+     108
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     46,
+     112
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     71,
+     112
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     77,
+     113
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     81,
+     113
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "used",
+    "at": [
+     82,
+     114
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas",
+    "at": [
+     87,
+     111
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     92,
+     113
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     47,
+     115
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "rolled",
+    "at": [
+     48,
+     116
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     52,
+     115
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     72,
+     117
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     76,
+     115
+    ]
+   },
+   {
+    "id": "bedroll",
+    "v": "used",
+    "at": [
+     77,
+     116
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     81,
+     117
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     85,
+     115
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     90,
+     116
+    ]
+   },
+   {
+    "id": "long_table",
+    "v": "set",
+    "at": [
+     70,
+     90
+    ]
+   },
+   {
+    "id": "long_table",
+    "v": "empty",
+    "at": [
+     72,
+     90
+    ]
+   },
+   {
+    "id": "produce_crate",
+    "v": "roots",
+    "at": [
+     71,
+     88
+    ]
+   },
+   {
+    "id": "sack",
+    "v": "full",
+    "at": [
+     73,
+     88
+    ]
+   },
+   {
+    "id": "well",
+    "v": "roofed",
+    "at": [
+     64,
+     95
+    ]
+   },
+   {
+    "id": "firepit",
+    "v": "lit",
+    "at": [
+     60,
+     92
+    ]
+   },
+   {
+    "id": "firepit",
+    "v": "embers",
+    "at": [
+     76,
+     104
+    ]
+   },
+   {
+    "id": "queue_posts",
+    "v": "rope",
+    "at": [
+     70,
+     92
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "collapsed",
+    "at": [
+     50,
+     98
+    ]
+   },
+   {
+    "id": "shrine_altar",
+    "v": "plain",
+    "at": [
+     51,
+     96
+    ]
+   },
+   {
+    "id": "candles",
+    "v": "lit",
+    "at": [
+     52,
+     97
+    ]
+   },
+   {
+    "id": "barrel",
+    "v": "intact",
+    "at": [
+     48,
+     100
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "hide",
+    "at": [
+     85,
+     103
+    ]
+   },
+   {
+    "id": "weapon_rack",
+    "v": "full",
+    "at": [
+     87,
+     103
+    ]
+   },
+   {
+    "id": "flag_pole",
+    "v": "tattered",
+    "at": [
+     83,
+     101
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     20,
+     66
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     26,
+     64
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     30,
+     70
+    ]
+   },
+   {
+    "id": "tent",
+    "v": "canvas_b",
+    "at": [
+     18,
+     74
+    ]
+   },
+   {
+    "id": "shrine_altar",
+    "v": "dressed",
+    "at": [
+     24,
+     68
+    ]
+   },
+   {
+    "id": "statue_robed",
+    "v": "intact",
+    "at": [
+     22,
+     64
+    ]
+   },
+   {
+    "id": "lantern",
+    "v": "lit",
+    "at": [
+     27,
+     71
+    ]
+   },
+   {
+    "id": "bench",
+    "v": "base",
+    "at": [
+     25,
+     72
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     65,
+     47
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     71,
+     47
+    ]
+   },
+   {
+    "id": "flag_pole",
+    "v": "quartered",
+    "at": [
+     60,
+     44
+    ]
+   },
+   {
+    "id": "flag_pole",
+    "v": "quartered",
+    "at": [
+     76,
+     44
+    ]
+   },
+   {
+    "id": "hay_bale",
+    "v": "stack",
+    "at": [
+     54,
+     20
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "hay",
+    "at": [
+     82,
+     20
+    ]
+   },
+   {
+    "id": "well",
+    "v": "plain",
+    "at": [
+     82,
+     41
+    ]
+   },
+   {
+    "id": "rubble",
+    "v": "scatter",
+    "at": [
+     60,
+     15
+    ]
+   },
+   {
+    "id": "rubble",
+    "v": "large",
+    "at": [
+     62,
+     17
+    ]
+   },
+   {
+    "id": "torch_wall",
+    "v": "lit",
+    "at": [
+     66,
+     38
+    ]
+   },
+   {
+    "id": "long_table",
+    "v": "set",
+    "at": [
+     73,
+     33
+    ]
+   },
+   {
+    "id": "chair",
+    "v": "e",
+    "at": [
+     72,
+     33
+    ]
+   },
+   {
+    "id": "armchair",
+    "v": "w",
+    "at": [
+     76,
+     34
+    ]
+   },
+   {
+    "id": "pelt_rug",
+    "v": "bear",
+    "at": [
+     62,
+     33
+    ]
+   },
+   {
+    "id": "bookshelf_tall",
+    "v": "full",
+    "at": [
+     72,
+     22
+    ]
+   },
+   {
+    "id": "bookshelf_tall",
+    "v": "full",
+    "at": [
+     74,
+     22
+    ]
+   },
+   {
+    "id": "bookshelf",
+    "v": "full",
+    "at": [
+     78,
+     23
+    ]
+   },
+   {
+    "id": "bookshelf",
+    "v": "half",
+    "at": [
+     78,
+     27
+    ]
+   },
+   {
+    "id": "desk",
+    "v": "cluttered",
+    "at": [
+     75,
+     25
+    ]
+   },
+   {
+    "id": "candlestick",
+    "v": "lit",
+    "at": [
+     76,
+     26
+    ]
+   },
+   {
+    "id": "bars",
+    "v": "door",
+    "at": [
+     60,
+     25
+    ]
+   },
+   {
+    "id": "bars",
+    "v": "panel",
+    "at": [
+     59,
+     25
+    ]
+   },
+   {
+    "id": "bars",
+    "v": "panel",
+    "at": [
+     61,
+     25
+    ]
+   },
+   {
+    "id": "gem_case",
+    "v": "coffer_closed",
+    "at": [
+     62,
+     23
+    ]
+   },
+   {
+    "id": "statue_gem",
+    "v": "dark",
+    "at": [
+     63,
+     23
+    ]
+   },
+   {
+    "id": "crate",
+    "v": "stack",
+    "at": [
+     57,
+     27
+    ]
+   },
+   {
+    "id": "mine_support",
+    "v": "intact",
+    "at": [
+     104,
+     22
+    ]
+   },
+   {
+    "id": "mine_support",
+    "v": "sagging",
+    "at": [
+     106,
+     22
+    ]
+   },
+   {
+    "id": "mine_cart",
+    "v": "ore",
+    "at": [
+     101,
+     26
+    ]
+   },
+   {
+    "id": "mine_track",
+    "v": "straight_v",
+    "at": [
+     103,
+     25
+    ]
+   },
+   {
+    "id": "mine_track",
+    "v": "straight_v",
+    "at": [
+     103,
+     27
+    ]
+   },
+   {
+    "id": "rope_coil",
+    "v": "stack",
+    "at": [
+     100,
+     24
+    ]
+   },
+   {
+    "id": "bars",
+    "v": "post",
+    "at": [
+     98,
+     22
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     103,
+     88
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     103,
+     100
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     114,
+     87
+    ]
+   },
+   {
+    "id": "torch_stand",
+    "v": "lit",
+    "at": [
+     114,
+     101
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "empty",
+    "at": [
+     108,
+     104
+    ]
+   },
+   {
+    "id": "hitching_post",
+    "v": "rail_rope",
+    "at": [
+     117,
+     87
+    ]
+   },
+   {
+    "id": "hitching_post",
+    "v": "rail_rope",
+    "at": [
+     117,
+     101
+    ]
+   },
+   {
+    "id": "watchtower",
+    "v": "ruined",
+    "at": [
+     143,
+     42
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     144,
+     50
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     142,
+     53
+    ]
+   },
+   {
+    "id": "table",
+    "v": "toppled",
+    "at": [
+     135,
+     44
+    ]
+   },
+   {
+    "id": "weapon_rack",
+    "v": "full",
+    "at": [
+     132,
+     42
+    ]
+   },
+   {
+    "id": "lantern",
+    "v": "unlit",
+    "at": [
+     138,
+     48
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     2
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     5
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     8
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     11
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     14
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     17
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     20
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     23
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     26
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     29
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     32
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     35
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     38
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     41
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     44
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     47
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     50
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     53
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     56
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     59
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     62
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     65
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     68
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     71
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     74
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     77
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     80
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     83
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     86
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     89
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     92
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     95
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     98
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     101
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     104
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     107
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     110
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     113
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     116
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     119
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     122
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     125
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     128
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     131
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_small",
+    "at": [
+     154,
+     134
+    ]
+   },
+   {
+    "id": "crystal",
+    "v": "red_large",
+    "at": [
+     154,
+     137
+    ]
+   },
+   {
+    "id": "stone_tablet",
+    "v": "glowing",
+    "at": [
+     150,
+     92
+    ]
+   },
+   {
+    "id": "signpost",
+    "v": "two",
+    "at": [
+     8,
+     130
+    ]
+   },
+   {
+    "id": "signpost",
+    "v": "leaning",
+    "at": [
+     98,
+     108
+    ]
+   }
+  ]
+ },
+ "zones": [
+  {
+   "id": "camp",
+   "points": [
+    [
+     42,
+     80
+    ],
+    [
+     98,
+     80
+    ],
+    [
+     98,
+     120
+    ],
+    [
+     42,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "outpost",
+   "points": [
+    [
+     14,
+     60
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     34,
+     80
+    ],
+    [
+     14,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "manor",
+   "points": [
+    [
+     51,
+     17
+    ],
+    [
+     85,
+     17
+    ],
+    [
+     85,
+     45
+    ],
+    [
+     51,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "relic_vault",
+   "points": [
+    [
+     62,
+     22
+    ],
+    [
+     64,
+     22
+    ],
+    [
+     64,
+     25
+    ],
+    [
+     62,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "mine",
+   "points": [
+    [
+     94,
+     16
+    ],
+    [
+     108,
+     16
+    ],
+    [
+     108,
+     30
+    ],
+    [
+     94,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "tithe_gate",
+   "points": [
+    [
+     99,
+     82
+    ],
+    [
+     124,
+     82
+    ],
+    [
+     124,
+     106
+    ],
+    [
+     99,
+     106
+    ]
+   ]
+  },
+  {
+   "id": "border_watch",
+   "points": [
+    [
+     130,
+     39
+    ],
+    [
+     146,
+     39
+    ],
+    [
+     146,
+     57
+    ],
+    [
+     130,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "border",
+   "points": [
+    [
+     146,
+     1
+    ],
+    [
+     155,
+     1
+    ],
+    [
+     155,
+     138
+    ],
+    [
+     146,
+     138
+    ]
+   ]
+  }
+ ],
+ "private_zones": [
+  {
+   "zone": "manor",
+   "faction": "vartan_manor",
+   "allow": [
+    "leonic_in_party"
+   ],
+   "warn": {
+    "ko": "거기 서! 장원은 손님 아니면 못 들어온다. 당장 나가.",
+    "en": "Halt! The manor's for guests only. Out, now."
+   }
+  }
+ ],
+ "flag_effects": [
+  {
+   "flag": "act1_odric_blackmailed",
+   "effects": [
+    {
+     "type": "unlock",
+     "object": "cellar_door"
+    },
+    {
+     "type": "mark",
+     "object": "cellar_door",
+     "text": {
+      "ko": "서고 열쇠 — 지하 창고",
+      "en": "Archive key — the cellar"
+     }
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "cell": [
+    50,
+    34
+   ],
+   "id": "servant_door",
+   "material": "wood",
+   "hp": 18,
+   "ac": 15,
+   "lock": {
+    "dc": 15,
+    "key": "",
+    "locked": true
+   },
+   "door": {
+    "open": false,
+    "art_closed": "locked_door.wood_unlocked",
+    "art_open": "locked_door.open",
+    "art_locked": "locked_door.wood_chained"
+   }
+  },
+  {
+   "cell": [
+    68,
+    37
+   ],
+   "id": "manor_door",
+   "material": "wood",
+   "hp": 18,
+   "ac": 15,
+   "door": {
+    "open": false,
+    "art_closed": "doorway.wood",
+    "art_open": "doorway.open"
+   }
+  },
+  {
+   "cell": [
+    61,
+    29
+   ],
+   "id": "cellar_door",
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "lock": {
+    "dc": 25,
+    "key": "",
+    "locked": true
+   },
+   "door": {
+    "open": false,
+    "art_closed": "locked_door.wood_unlocked",
+    "art_open": "locked_door.open",
+    "art_locked": "locked_door.wood_chained"
+   }
+  },
+  {
+   "cell": [
+    134,
+    50
+   ],
+   "id": "watch_lamp_lever",
+   "material": "metal",
+   "art": "lever.left",
+   "hp": 20,
+   "ac": 19,
+   "lever": {
+    "on": false,
+    "art_off": "lever.left",
+    "art_on": "lever.right",
+    "links": [
+     {
+      "light": "watch_lamp"
+     }
+    ]
+   }
+  },
+  {
+   "cell": [
+    104,
+    86
+   ],
+   "id": "tithe_oil_a",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    104,
+    102
+   ],
+   "id": "tithe_oil_b",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    110,
+    103
+   ],
+   "id": "tithe_oil_c",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    62,
+    27
+   ],
+   "id": "relic_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {
+    "dc": 20,
+    "key": "",
+    "locked": true
+   },
+   "loot": {
+    "gold": 80,
+    "potion_of_healing": 2
+   }
+  },
+  {
+   "cell": [
+    77,
+    31
+   ],
+   "id": "manor_strongbox",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {
+    "dc": 15,
+    "key": "",
+    "locked": true
+   },
+   "loot": {
+    "gold": 120,
+    "spell_scroll_cure_wounds": 1
+   }
+  },
+  {
+   "cell": [
+    136,
+    42
+   ],
+   "id": "watch_locker",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {
+    "potion_of_healing": 2,
+    "gold": 40
+   }
+  },
+  {
+   "cell": [
+    72,
+    88
+   ],
+   "id": "ration_sacks",
+   "material": "cloth",
+   "hp": 4,
+   "ac": 10,
+   "art": "sack.slumped",
+   "owner": "refugees",
+   "loot": {
+    "honeyed_ham": 2
+   }
+  }
+ ],
+ "light_sources": [
+  {
+   "id": "watch_lamp",
+   "cell": [
+    138,
+    48
+   ],
+   "bright": 6,
+   "dim": 2,
+   "off": true
+  },
+  {
+   "id": "manor_hall",
+   "cell": [
+    66,
+    33
+   ],
+   "bright": 2,
+   "dim": 2
+  },
+  {
+   "id": "cellar_candle",
+   "cell": [
+    62,
+    24
+   ],
+   "bright": 0,
+   "dim": 2
+  },
+  {
+   "id": "tithe_torch_a",
+   "cell": [
+    103,
+    88
+   ],
+   "bright": 2,
+   "dim": 2
+  },
+  {
+   "id": "tithe_torch_b",
+   "cell": [
+    103,
+    100
+   ],
+   "bright": 2,
+   "dim": 2
+  }
+ ],
+ "traps": [],
+ "examines": [
+  {
+   "id": "tithe_ledger",
+   "cell": [
+    76,
+    25
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 14,
+   "name": {
+    "ko": "영주의 장부",
+    "en": "The Lord's Ledgers"
+   },
+   "success": {
+    "text": {
+     "ko": "「바르탄 영지 — 올해의 헌납. 4년째: 72명. 경계 멈춤 확인. 저녁의 집 담 수사에게 인계. 5년째: 68명. 그중 아이 셋 — 수사가 아이는 받지 않겠다 함. 다른 마을로 보냄. … 11년째: 70명 예정. 잿개울 피난민으로 채울 것. 레오닉에게는 말하지 말 것. 그 애는 이걸로 경계가 멈춘 줄 안다. 그렇게 두는 게 낫다.」",
+     "en": "\"Vartan Estate — This Year's Tithe. Year 4: 72. Border halt confirmed. Handed to Sister Dahm of the House. Year 5: 68. Three children among them — the Sister refused children. Sent to another village. ... Year 11: 70 planned. Fill from the Ashbrook refugees. Do not tell Leonic. The girl thinks she's the reason the border stopped. Better to leave it so.\""
+    },
+    "unlock": [
+     "tithe_ledger_found"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "장부가 많다. 무엇이 무엇인지 모르겠다.",
+     "en": "So many ledgers. You can't tell which is which."
+    }
+   }
+  },
+  {
+   "id": "tithe_ledger_leonic",
+   "cell": [
+    74,
+    26
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 5,
+   "requires": [
+    "leonic_in_party",
+    "!tithe_ledger_found"
+   ],
+   "name": {
+    "ko": "맨 아래 서랍",
+    "en": "The Bottom Drawer"
+   },
+   "success": {
+    "text": {
+     "ko": "레오닉이 맨 아래 서랍을 연다. \"아버지는 중요한 건 늘 여기 두셨습니다.\" …그녀의 손이 멈춘다. \"…'레오닉에게는 말하지 말 것.'\"",
+     "en": "Leonic opens the bottom drawer. \"Father always kept the important things here.\" ...Her hand stops. \"...'Do not tell Leonic.'\""
+    },
+    "unlock": [
+     "tithe_ledger_found"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "레오닉이 서랍을 열다 멈춘다. 다시 연다.",
+     "en": "Leonic opens the drawer, stops, opens it again."
+    },
+    "unlock": [
+     "tithe_ledger_found"
+    ]
+   }
+  },
+  {
+   "id": "watch_log",
+   "cell": [
+    140,
+    44
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 8,
+   "name": {
+    "ko": "초소 일지",
+    "en": "The Post's Logbook"
+   },
+   "success": {
+    "text": {
+     "ko": "「경계가 오늘 아침 이백 걸음 왔다. 대장은 영주님이 막으실 거라 했다. 점심때 멈췄다. 저녁에 동쪽 천막 사람들이 안 보였다. 대장은 묻지 말라 했다.」",
+     "en": "\"The border came two hundred paces this morning. The captain said the Lord would stop it. It stopped at noon. By evening the people from the east tents were gone. The captain said not to ask.\""
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "마지막 장이 호박빛으로 굳어 넘어가지 않는다. '…묻지 말라'만 읽힌다.",
+     "en": "The last page has hardened amber and won't turn. Only '...not to ask' is legible."
+    }
+   }
+  },
+  {
+   "id": "watch_lamp_note",
+   "cell": [
+    135,
+    49
+   ],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 10,
+   "name": {
+    "ko": "초소 등잔",
+    "en": "The Post Lamp"
+   },
+   "success": {
+    "text": {
+     "ko": "등잔 옆 지렛대에 손때가 짙다. 굳은 경비병들은 모두 등잔 불빛이 닿지 않는 자리에 서 있다.",
+     "en": "The lever by the lamp is worn smooth by hands. Every frozen guard stands just where the lamplight wouldn't reach."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "꺼진 등잔과 지렛대.",
+     "en": "An unlit lamp and a lever."
+    }
+   }
+  },
+  {
+   "id": "rope_north",
+   "cell": [
+    118,
+    88
+   ],
+   "ability": "dex",
+   "skill": "sleight_of_hand",
+   "dc": 12,
+   "name": {
+    "ko": "묶인 줄(북쪽)",
+    "en": "Tied Rope (North)"
+   },
+   "requires": [
+    "!act1_refugees_given"
+   ],
+   "success": {
+    "text": {
+     "ko": "밧줄이 소리 없이 풀린다. 묶인 사람이 숨을 멈춘다 — 그리고 고개를 끄덕인다.",
+     "en": "The rope slips loose without a sound. The bound man holds his breath — then nods."
+    },
+    "unlock": [
+     "rope_cut_north"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "매듭이 단단하다. 경비 하나가 이쪽을 돌아본다.",
+     "en": "The knot holds. A guard glances your way."
+    }
+   }
+  },
+  {
+   "id": "rope_middle",
+   "cell": [
+    118,
+    94
+   ],
+   "ability": "dex",
+   "skill": "sleight_of_hand",
+   "dc": 12,
+   "name": {
+    "ko": "묶인 줄(가운데)",
+    "en": "Tied Rope (Middle)"
+   },
+   "requires": [
+    "!act1_refugees_given"
+   ],
+   "success": {
+    "text": {
+     "ko": "밧줄이 풀린다. 아이를 안은 여자가 줄 뒤로 물러선다.",
+     "en": "The rope comes loose. A woman holding a child steps back behind the line."
+    },
+    "unlock": [
+     "rope_cut_middle"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "밧줄이 삐걱인다. 경비 하나가 이쪽으로 걸어온다.",
+     "en": "The rope creaks. A guard starts walking this way."
+    }
+   }
+  },
+  {
+   "id": "rope_south",
+   "cell": [
+    118,
+    100
+   ],
+   "ability": "dex",
+   "skill": "sleight_of_hand",
+   "dc": 12,
+   "name": {
+    "ko": "묶인 줄(남쪽)",
+    "en": "Tied Rope (South)"
+   },
+   "requires": [
+    "!act1_refugees_given"
+   ],
+   "success": {
+    "text": {
+     "ko": "마지막 매듭이 풀린다. 줄 끝의 노인이 손목을 문지른다.",
+     "en": "The last knot gives. The old man at the end of the line rubs his wrists."
+    },
+    "unlock": [
+     "rope_cut_south"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "손이 미끄러진다. 누군가 기침한다.",
+     "en": "Your hand slips. Someone coughs."
+    }
+   }
+  },
+  {
+   "id": "chained_greyears",
+   "cell": [
+    99,
+    23
+   ],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "requires": [
+    "goblins_sold"
+   ],
+   "name": {
+    "ko": "사슬에 묶인 회색귀",
+    "en": "Chained Greyears"
+   },
+   "success": {
+    "text": {
+     "ko": "낯익은 얼굴들이다. 아무도 당신을 보지 않는다. 늙은 니브만이 고개를 들었다가, 다시 숙인다.",
+     "en": "Familiar faces. None of them look at you. Only old Niv lifts her head — then lowers it again."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "사슬 소리. 곡괭이 소리.",
+     "en": "The sound of chains. The sound of picks."
+    }
+   }
+  },
+  {
+   "id": "border_stone",
+   "cell": [
+    151,
+    92
+   ],
+   "ability": "int",
+   "skill": "arcana",
+   "dc": 12,
+   "name": {
+    "ko": "경계 앞 표지석",
+    "en": "Marker Stone"
+   },
+   "success": {
+    "text": {
+     "ko": "빛이 돌 위에서 아주 천천히 움직인다. 해가 지는 속도로. 저 너머 들판은 같은 저녁에 멈춰 있다.",
+     "en": "The light moves over the stone very slowly — at the speed of a setting sun. The fields beyond are stopped in the same evening."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "따뜻한 돌. 손을 대면 저녁 냄새가 난다.",
+     "en": "A warm stone. Touch it and it smells of evening."
+    }
+   }
+  }
+ ],
+ "discoveries": [
+  {
+   "zone": "camp",
+   "size": "medium",
+   "name": {
+    "ko": "피난민 캠프",
+    "en": "The Refugee Camp"
+   }
+  },
+  {
+   "zone": "outpost",
+   "size": "small",
+   "name": {
+    "ko": "저녁의 집 출장소",
+    "en": "The House Outpost"
+   }
+  },
+  {
+   "zone": "manor",
+   "size": "medium",
+   "name": {
+    "ko": "바르탄 장원",
+    "en": "Vartan Manor"
+   }
+  },
+  {
+   "zone": "mine",
+   "size": "small",
+   "name": {
+    "ko": "바르탄 광산",
+    "en": "The Vartan Mine"
+   }
+  },
+  {
+   "zone": "border_watch",
+   "size": "medium",
+   "name": {
+    "ko": "버려진 초소",
+    "en": "The Abandoned Post"
+   }
+  },
+  {
+   "zone": "border",
+   "size": "big",
+   "name": {
+    "ko": "황혼 경계",
+    "en": "The Dusk Border"
+   }
+  }
+ ],
+ "zone_rewards": [
+  {
+   "zone": "manor",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "tithe_gate",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "border_watch",
+   "step": "combat_close_major"
+  }
+ ],
+ "area_level": 4,
+ "flags": [
+  {
+   "cell": [
+    42,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    44,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    44,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    46,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    46,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    48,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    48,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    50,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    50,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    52,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    54,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    56,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    58,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    60,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    62,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    62,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    64,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    66,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    68,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    70,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    76,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    76,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    78,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    78,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    80,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    80,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    82,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    82,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    84,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    84,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    86,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    86,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    88,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    88,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    92,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    92,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    94,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    94,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    96,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    96,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    120
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    82
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    82
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    84
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    84
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    86
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    86
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    88
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    90
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    100
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    102
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    102
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    104
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    104
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    106
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    106
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    108
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    108
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    110
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    112
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    114
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    116
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    118
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    46,
+    84
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    51,
+    84
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    55,
+    83
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    62,
+    83
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    81,
+    83
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    86,
+    85
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    83
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    55,
+    87
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    80,
+    88
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    87,
+    87
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    88
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    45,
+    100
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    45,
+    103
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    71,
+    104
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    76,
+    105
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    92,
+    104
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    45,
+    107
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    108
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    77,
+    109
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    92,
+    108
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    46,
+    112
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    71,
+    112
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    77,
+    113
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    81,
+    113
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    87,
+    111
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    92,
+    113
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    47,
+    115
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    52,
+    115
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    117
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    76,
+    115
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    81,
+    117
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    85,
+    115
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    116
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    70,
+    90
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    90
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    71,
+    88
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    64,
+    95
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    50,
+    98
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    51,
+    96
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    48,
+    100
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    85,
+    103
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    87,
+    103
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    83,
+    101
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    20,
+    66
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    26,
+    64
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    30,
+    70
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    18,
+    74
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    24,
+    68
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    22,
+    64
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    60,
+    44
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    76,
+    44
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    54,
+    20
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    82,
+    20
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    82,
+    41
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    73,
+    33
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    78,
+    23
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    78,
+    27
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    75,
+    25
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    60,
+    25
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    59,
+    25
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    61,
+    25
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    62,
+    23
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    63,
+    23
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    57,
+    27
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    104,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    106,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    101,
+    26
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    108,
+    104
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    117,
+    87
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    117,
+    101
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    143,
+    42
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    144,
+    50
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    132,
+    42
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    138,
+    48
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    150,
+    92
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    8,
+    130
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    98,
+    108
+   ],
+   "flags": [
+    "impassable"
+   ]
+  }
+ ]
+}

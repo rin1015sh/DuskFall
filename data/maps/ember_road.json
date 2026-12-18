@@ -1031,6 +1031,13 @@
    ]
   },
   {
+   "id": "vartan_entry",
+   "cell": [
+    75,
+    9
+   ]
+  },
+  {
    "id": "sayra",
    "cell": [
     40,
@@ -1283,6 +1290,42 @@
    "name": {
     "ko": "잿개울 골짜기로",
     "en": "To Ashbrook Vale"
+   }
+  },
+  {
+   "cell": [
+    78,
+    6
+   ],
+   "to": "vartan_march",
+   "spawn": "ember_road_entry",
+   "name": {
+    "ko": "바르탄 영지로",
+    "en": "To the Vartan March"
+   }
+  },
+  {
+   "cell": [
+    78,
+    7
+   ],
+   "to": "vartan_march",
+   "spawn": "ember_road_entry",
+   "name": {
+    "ko": "바르탄 영지로",
+    "en": "To the Vartan March"
+   }
+  },
+  {
+   "cell": [
+    78,
+    8
+   ],
+   "to": "vartan_march",
+   "spawn": "ember_road_entry",
+   "name": {
+    "ko": "바르탄 영지로",
+    "en": "To the Vartan March"
    }
   }
  ],

@@ -53,7 +53,7 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 			for x in range(r[0], r[0] + r[2]):
 				grid.add_zone(Vector2i(x, y), z["id"])
 	for ls: Dictionary in map.get("light_sources", []):
-		grid.light_sources.append({"id": ls["id"], "cell": _cell(ls["cell"]), "bright": ls["bright"], "dim": ls.get("dim", 0)})
+		grid.light_sources.append({"id": ls["id"], "cell": _cell(ls["cell"]), "bright": ls["bright"], "dim": ls.get("dim", 0), "off": bool(ls.get("off", false))})
 	for o: Dictionary in map.get("objects", []):
 		var obj := o.duplicate(true)
 		obj.erase("cell")

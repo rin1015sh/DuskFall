@@ -95,6 +95,10 @@
         ],
         "additionalProperties": false,
         "properties": {
+          "off": {
+            "type": "boolean",
+            "$comment": "처음엔 꺼진 광원(장치 연결 light로 켬 — 2026-12-18)"
+          },
           "id": {
             "type": "string"
           },
@@ -308,6 +312,7 @@
                     "door": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
                     "trap": {"type": "string"},
                     "flag": {"type": "string"},
+                    "light": {"type": "string"},
                     "count": {"type": "string"},
                     "need": {"type": "integer", "minimum": 1},
                     "do": {"enum": ["toggle", "open", "close", "arm", "disarm", "on", "off"]}
@@ -548,6 +553,9 @@
                   "type": "string"
                 },
                 "flag": {
+                  "type": "string"
+                },
+                "light": {
                   "type": "string"
                 },
                 "count": {

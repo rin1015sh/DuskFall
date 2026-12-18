@@ -78,6 +78,7 @@
 - 그림: 키트 lever(left = 꺼짐·right = 켜짐·broken). 벽 레버(wall_lever)·단추(wall_button·floor_button)는 그림만 있고 아직 안 이음.
 - 디버그 패널 함정·장치 탭: '레버 놓기 → 레버 칸 → 연결할 문·함정 칸'(빈 칸 = 세계 플래그 debug_lever_N).
 - 연결 적용은 scripts/rules/devices.gd apply_links(레버·압력판 공용 — 문 연결은 숨은 통로면 먼저 드러냄).
+- 광원 연결(2026-12-18): `{"light": "<광원 id>"}` — 켜짐이면 맵 광원을 켜고 꺼짐이면 끔(src["off"]). 꺼진 광원은 GridWorld.light_at·화면 빛(light_field·map_view)이 건너뛴다. 맵 light_sources `"off": true`면 처음부터 꺼짐.
 - 세기 연결(2026-12-16): `{"count", "need", "flag"}` — world.counters[id] = {장치 이름: true}(레버 "lever:x,y"·압력판 "plate:id"), 켜지면 넣고 꺼지면 뺌, need개면 flag를 켜고 Quests.apply_flags. 플래그는 남는다. counters는 맵 상태로 저장.
 
 ## 압력판·숨은 통로(2026-12-14 — scripts/rules/plates.gd·secrets.gd·devices.gd)
@@ -91,3 +92,15 @@
 - 그림: map_traps.sync_plates(battle_scene._refresh — 숨은 판 제외, pressure_plate.up/pressed 바닥 데칼).
 - 디버그 패널: '압력판 놓기 → 판 칸 → 연결할 칸'(hold, 발견 끄면 숨김 DC 13)·'숨은 통로 만들기 → 벽 칸'(발견 끄면 숨김 DC 12)·'모두 발견 처리'가 판·통로도 드러냄.
 - 테스트 공간: 압력판(16,12) → 방 서쪽 숨은 통로(19,12, DC 20), 숨은 압력판(12,13, DC 13·고정·플래그 sandbox_plate), 방 북쪽 숨은 통로(23,10, DC 12).
+
+## 무단 침입(2026-12-18 — scripts/rules/trespass.gd)
+
+- 맵 `private_zones: [{zone, faction, allow, warn, grace}]` → world.private_zones. Exploration이 파티원 걸음마다(구역 진입 대화 뒤)·틱마다 Trespass.check.
+- 그 세력의 중립 생물(무력화 아님)이 시야 원뿔로 보면(어스름에서 숨어 있으면 은신 대 수동 지각 — Stealth.sight_of) 처음엔 바크 경고, 경고 뒤 grace틱(기본 2) 지나 다시 보이면 Resolver.provoke(그 세력 전부 적대) → 탐험이 전투를 연다.
+- allow(대화 requires 문법 — 예 `leonic_in_party`)가 맞으면 침입 아님. 전투 중·대화 대기 중엔 보지 않음. 상태 world.trespass[구역] = {warned, left}(맵 상태로 저장).
+- 같은 영주 밑이라도 장원 보초와 헌납 행렬은 세력을 나눈다(vartan_manor·vartan) — 장원에서 들켜도 헌납 장면은 남는다.
+
+## 조사 조건·스폰 이름(2026-12-18)
+
+- 조사(examines) `requires`: Interact.examine_open(완료 아님 + 대화 requires 맞음)일 때만 강조·살펴보기(scene_explore·highlights 같은 함수).
+- 맵 스폰 `name {ko, en}`: 몬스터 데이터 이름을 덮어씀(평민 몬스터로 만든 이야기 인물 — 과부 이다 등).

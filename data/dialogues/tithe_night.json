@@ -6,6 +6,17 @@
     "ko": "오드릭 바르탄",
     "en": "Lord Odric Vartan"
   },
+  "on_enter": {
+    "map": "vartan_march",
+    "zone": "tithe_gate",
+    "npc": "odric",
+    "requires": [
+      "!act1_refugees_saved",
+      "!act1_refugees_given",
+      "!act1_odric_blackmailed"
+    ],
+    "priority": 5
+  },
   "attitude": "indifferent",
   "start": "greet",
   "source": "original",
