@@ -149,7 +149,7 @@ func test_arcane_archer() -> void:
 func test_curving_shot_and_magic_arrow() -> void:
 	var c := _pc(7, {"subclass": "arcane_archer", "arcane_archer_lore": "light", "arcane_shot": ["wa_a_bursting"],
 		"weapons": {"melee": {"main": "longsword", "off": ""}, "ranged": {"main": "longbow"}}})
-	assert_true(Combat.build_weapon_attack(c, "longbow")["magical"], "마법 화살")
+	assert_true(Combat.build_weapon_attack(c, "longbow")["magical"], "마력탄")
 	var a := _foe({"ac_base": 30})
 	var b := _foe()
 	var w := make_world(["..........", ".........."])

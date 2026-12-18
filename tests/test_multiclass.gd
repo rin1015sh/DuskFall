@@ -121,19 +121,19 @@ func test_mage_armor_does_not_stack_with_unarmored_defense() -> void:
 	assert_eq(c.ac(), maxi(before, 13 + c.ability_mod("dex")), "맨몸 방어 %d와 마법 갑옷 13+민첩 중 높은 쪽(전: %d)" % [unarmored, before])
 
 
-## 시전이 끝난 뒤의 주문 효과(영체 무기 다음 턴 공격 등)도 그 주문을 준비한 클래스 능력을 쓴다(2026-12-05).
+## 시전이 끝난 뒤의 주문 효과(영적 무기 다음 턴 공격 등)도 그 주문을 준비한 클래스 능력을 쓴다(2026-12-05).
 func test_followup_uses_spell_class_ability() -> void:
 	var c := _multi("wizard", [{"class": "wizard", "level": 3, "subclass": "evoker"},
 		{"class": "cleric", "level": 3, "subclass": "life", "cantrips": ["sacred_flame"], "spells": ["healing_word", "bless", "spiritual_weapon"]}])
 	c.abilities["int"] = 10
 	c.abilities["wis"] = 18
-	assert_true(c.spells.has("spiritual_weapon"), "클레릭 3레벨: 영체 무기")
+	assert_true(c.spells.has("spiritual_weapon"), "클레릭 3레벨: 영적 무기")
 	assert_eq(Spellcasting.spell_mod(c), 0, "시전 밖 기본은 주 클래스(위저드 지능 10)")
 	var pushed: Variant = Spellcasting.push_ability(c, "spiritual_weapon")
-	assert_eq(Spellcasting.spell_mod(c), 4, "영체 무기 효과는 지혜 18")
+	assert_eq(Spellcasting.spell_mod(c), 4, "영적 무기 효과는 지혜 18")
 	Spellcasting.pop_ability(c, pushed)
 	assert_false(c.has_meta("casting_ability"), "되돌림")
-	# 영체 무기 공격 명중 보너스 = 숙련 + 지혜
+	# 영적 무기 공격 명중 보너스 = 숙련 + 지혜
 	var w := make_world([".....", "....."])
 	var foe := make_creature({"team": "enemy", "hp_max": 99, "ac_base": 30})
 	w["grid"].place(c, Vector2i(0, 0))

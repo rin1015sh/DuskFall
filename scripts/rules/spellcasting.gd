@@ -34,7 +34,7 @@ static func ability_for(c: Node, spell_id: String) -> String:
 	return c.spellcasting_ability
 
 
-## 시전이 끝난 뒤 그 주문 효과(영체 무기 공격·화염 구체·강타 탈출 DC)가 쓰는 능력: 그 주문을 준비한 클래스(멀티클래스 — 2026-12-05).
+## 시전이 끝난 뒤 그 주문 효과(영적 무기 공격·화염 구체·강타 탈출 DC)가 쓰는 능력: 그 주문을 준비한 클래스(멀티클래스 — 2026-12-05).
 ## push_ability로 바꾸고 결과를 pop_ability에 돌려준다. 이미 시전 중(casting_ability 있음)이면 그대로.
 static func push_ability(c: Node, spell_id: String) -> Variant:
 	if spell_id == "" or c.has_meta("casting_ability"):
@@ -369,7 +369,7 @@ static func targets_for(world: Dictionary, caster: Node, spell: Dictionary, aim:
 	var grid: Node = world["grid"]
 	if spell.get("area") != null:
 		var hostile_only: bool = spell["effects"].has("check")
-		var allies_only: bool = str(spell.get("area_targets", "")) == "allies"  # 아군만(생명의 오라·집단 상처 치료)
+		var allies_only: bool = str(spell.get("area_targets", "")) == "allies"  # 아군만(생명의 오라·다중 상처 치료)
 		var enemies_only: bool = str(spell.get("area_targets", "")) == "enemies"  # 적만(분쇄의 파동 — BG3)
 		var found: Array = Area.creatures_in(grid, cells).filter(func(c: Node) -> bool:
 			return not c.dead and (c != caster or not hostile_only or str(spell["area"]["shape"]) != "emanation") and (not allies_only or not c.is_hostile_to(caster)) \
@@ -479,7 +479,7 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 		if grid.distance(grid.cell_of(caster), aim) > reach_rt:
 			return "사거리 밖"
 		if not grid.has_line_of_sight(grid.cell_of(caster), aim) and not spell.get("no_sight", false):
-			return "보이지 않는다"  # no_sight: 보이지 않는 곳도(차원 문)
+			return "보이지 않는다"  # no_sight: 보이지 않는 곳도(차원문)
 		var chk: Dictionary = spell.get("effects", {}).get("check", {})
 		if chk.get("type") == "attack" and str(chk.get("kind", "ranged")) == "ranged" \
 				and (Combat.blocks_ranged(grid, grid.cell_of(caster)) or Combat.blocks_ranged(grid, aim)):
@@ -659,7 +659,7 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 	var spell := RulesDB.get_entry("spell", spell_id)
 	var level := int(spell["level"])
 	var rinst := recast_instance(caster, spell_id) if not opts.get("fresh", false) else {}
-	if not rinst.is_empty():  # 다시 쓰기: 슬롯·집중 없이 인스턴스로 발동(BG3 번개 부르기 등)
+	if not rinst.is_empty():  # 다시 쓰기: 슬롯·집중 없이 인스턴스로 발동(BG3 낙뢰 소환 등)
 		Combat.spend(caster, str(spell["recast"].get("cost", "action")).replace("bonus_action", "bonus"))
 		Dice.log_text("%s: %s 다시 쓰기" % [caster.label(), spell["name"]["en"]])
 		var rctx := {"world": world, "self": caster, "spell": spell, "aim": aim, "opts": opts, "instance": rinst, "slot": int(rinst["slot"])}

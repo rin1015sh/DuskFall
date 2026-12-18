@@ -1107,7 +1107,7 @@
       "id": "ensnaring_ready",
       "icon": "trap_set",
       "name": {
-        "ko": "얽어매는 일격 준비",
+        "ko": "속박의 일격 준비",
         "en": "Ensnaring Strike Ready"
       },
       "category": "spell",
@@ -1319,7 +1319,7 @@
       "id": "searing_smite_ready",
       "icon": "whetted",
       "name": {
-        "ko": "타오르는 강타 준비",
+        "ko": "작열의 강타 준비",
         "en": "Searing Smite Ready"
       },
       "category": "spell",
@@ -1957,7 +1957,7 @@
       "id": "free_movement",
       "icon": "haste",
       "name": {
-        "ko": "이동의 자유",
+        "ko": "자유 이동",
         "en": "Freedom of Movement"
       },
       "category": "spell",
@@ -2099,7 +2099,7 @@
       "id": "feasted",
       "icon": "meal",
       "name": {
-        "ko": "영웅들의 만찬",
+        "ko": "영웅의 연회",
         "en": "Heroes' Feast"
       },
       "category": "spell",
@@ -4119,7 +4119,7 @@
           "value": "disadvantage"
         }
       ],
-      "notes_ko": "금속 달구기: 공격·능력 판정 불리.",
+      "notes_ko": "금속 가열: 공격·능력 판정 불리.",
       "source": "original"
     },
     {

@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 4·5레벨 주문(1구간): 추방·죽음 방비·화염 방패·이동의 자유·집단 상처 치료·차원 문·상급 회복·고정 범위(죽음의 구름).
+## 4·5레벨 주문(1구간): 추방·죽음 방비·화염 방패·자유 이동·다중 상처 치료·차원문·상급 회복·고정 범위(죽음의 구름).
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")

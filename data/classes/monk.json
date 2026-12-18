@@ -656,7 +656,7 @@
         {
           "id": "shadow_arts_pass_without_trace",
           "name": {
-            "ko": "그림자 기술: 흔적 없는 이동",
+            "ko": "그림자 기술: 신출귀몰",
             "en": "Shadow Arts: Pass without Trace"
           },
           "level": 3,
@@ -669,7 +669,7 @@
           "icon": "statuses/invisible.webp",
           "glyph": "eye",
           "explore": true,
-          "notes_ko": "BG3: 기 2, 흔적 없는 이동.",
+          "notes_ko": "BG3: 기 2, 신출귀몰.",
           "source": "original"
         },
         {
@@ -1064,7 +1064,7 @@
           "requires_cap": "disc_sweeping_cinder_strike",
           "icon": "statuses/blast_scorched.webp",
           "glyph": "burst",
-          "notes_ko": "기 2: 불타는 손(지혜, 슬롯 없이).",
+          "notes_ko": "기 2: 불타는 손길(지혜, 슬롯 없이).",
           "source": "original"
         },
         {
@@ -1147,7 +1147,7 @@
           "requires_cap": "disc_clench_of_the_north_wind",
           "icon": "statuses/blast_scorched.webp",
           "glyph": "burst",
-          "notes_ko": "기 3: 인간형 속박(지혜, 슬롯 없이).",
+          "notes_ko": "기 3: 인간형 포박(지혜, 슬롯 없이).",
           "source": "original"
         },
         {

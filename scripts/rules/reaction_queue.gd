@@ -500,7 +500,7 @@ static func ac_reaction_add(sid: String) -> int:
 	return add
 
 
-## 자동 명중 다트(마법 화살 — split_darts) 대 방패(BG3): 이미 방패가 걸려 있거나, 지금 반응으로 방패를 쓰면 다트가 막힌다.
+## 자동 명중 다트(마력탄 — split_darts) 대 방패(BG3): 이미 방패가 걸려 있거나, 지금 반응으로 방패를 쓰면 다트가 막힌다.
 func blocks_darts(t: Node, caster: Node, spell_id: String) -> bool:
 	if t.extra_modifiers.any(func(m: Dictionary) -> bool: return ac_reaction_add(str(m.get("source", ""))) > 0):
 		return true

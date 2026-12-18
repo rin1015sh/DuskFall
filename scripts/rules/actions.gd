@@ -17,8 +17,8 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const SpellUtil := preload("res://scripts/rules/spell_util.gd")
 ## 소환 존재 조종(주문이 남긴 entity): 원문 비용·거리
 const ENTITY_ACTIONS := {
-	"spiritual_weapon": {"id": "entity:spiritual_weapon", "name": {"ko": "영체 무기 휘두르기", "en": "Spiritual Weapon Strike"},
-		"desc": {"ko": "영체 무기를 4칸까지 옮겨 곁의 적을 친다(1d8 + 주문 수정치 역장).", "en": "Move the weapon up to 4 tiles and strike."},
+	"spiritual_weapon": {"id": "entity:spiritual_weapon", "name": {"ko": "영적 무기 휘두르기", "en": "Spiritual Weapon Strike"},
+		"desc": {"ko": "영적 무기를 4칸까지 옮겨 곁의 적을 친다(1d8 + 주문 수정치 역장).", "en": "Move the weapon up to 4 tiles and strike."},
 		"cost": "bonus", "target": "enemy", "tab": "spells", "icon": "res://assets/statuses/whetted.webp", "explore": false},
 	"flaming_sphere": {"id": "entity:flaming_sphere", "name": {"ko": "불구체 굴리기", "en": "Roll Flaming Sphere"},
 		"desc": {"ko": "불구체를 6칸까지 굴린다. 생물 칸에 닿으면 민첩 내성 2d6 화염, 지나간 가연성 칸에 불이 붙는다.", "en": "Roll the sphere up to 6 tiles."},
@@ -488,7 +488,7 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 
 
 ## 적대 주문(탐험 → 전투 시작): 판정·피해·상태를 거는 주문이 적(범위 안 또는 대상)에게 닿는다(2026-12-05 —
-## 전에는 조준 칸에 적이 선 판정 주문만 셌다: 적 옆 빈칸 화염구·마법 화살로는 전투가 시작되지 않았다).
+## 전에는 조준 칸에 적이 선 판정 주문만 셌다: 적 옆 빈칸 화염구·마력탄로는 전투가 시작되지 않았다).
 static func spell_hostile_target(world: Dictionary, c: Node, sp: Dictionary, cell: Vector2i) -> Node:
 	if sp.is_empty():
 		return null

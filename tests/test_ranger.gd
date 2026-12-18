@@ -1,7 +1,7 @@
 extends "res://tests/test_case.gd"
 ## 시범 클래스 레인저(데이터만 + 일반 엔진 장치): 선호하는 적(사냥꾼의 표식 무료 시전), 표식 추가 피해·자동 옮기기,
-## 얽어매는 일격(다음 무기 명중 → 내성 → 휘감김, 행동으로 풀기), 휘감기(덩굴 표면·속박 풀기), 나무껍질 피부(AC 17 바닥),
-## 좋은열매(소지품·긴 휴식에 사라짐), 사냥꾼의 먹잇감(거상 학살자·무리 파괴자), 5레벨 추가 공격.
+## 속박의 일격(다음 무기 명중 → 내성 → 휘감김, 행동으로 풀기), 휘감기(덩굴 표면·속박 풀기), 나무껍질 피부(AC 17 바닥),
+## 맛있는 열매(소지품·긴 휴식에 사라짐), 사냥꾼의 먹잇감(거상 학살자·무리 파괴자), 5레벨 추가 공격.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
@@ -98,7 +98,7 @@ func test_entangle_barkskin_goodberry() -> void:
 	assert_eq(ally.ac(), 17, "AC 17 바닥")
 	r.reset_turn()
 	assert_true(Spellcasting.cast(w, r, "goodberry", Vector2i(0, 0)).get("ok", false))
-	assert_eq(int(r.inventory.get("goodberry", 0)), 10, "좋은열매 10개(시전자 소지품)")
+	assert_eq(int(r.inventory.get("goodberry", 0)), 10, "맛있는 열매 10개(시전자 소지품)")
 	var keys: Array = Actions.list_for(w, r)["items"]
 	assert_true("drink:goodberry" in keys and not "throw_potion:goodberry" in keys, "먹기는 되고 던지기는 없다")
 	Rest.long_rest(w, [r], {"tiny_hut": true})

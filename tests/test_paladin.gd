@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## 팔라딘(데이터만 + 일반 장치): 신성한 손길(풀·해독), 팔라딘의 강타(항상 준비·무료 1회), 신성한 강타(근접 명중에 발동·상위 슬롯·언데드),
-## 타오르는 강타(지속 피해·반복 내성), 신의 은총(명중마다), 영웅심(턴 시작 임시 HP), 신성 변환·신성한 무기, 맹세 주문, 반쪽 시전자 슬롯.
+## 작열의 강타(지속 피해·반복 내성), 신의 은총(명중마다), 영웅심(턴 시작 임시 HP), 신성 변환·신성한 무기, 맹세 주문, 반쪽 시전자 슬롯.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")

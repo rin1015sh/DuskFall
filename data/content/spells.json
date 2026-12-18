@@ -64,7 +64,7 @@
     {
       "id": "acid_splash",
       "name": {
-        "ko": "산성 튀기기",
+        "ko": "산성 거품",
         "en": "Acid Splash"
       },
       "level": 0,
@@ -133,7 +133,7 @@
     {
       "id": "aid",
       "name": {
-        "ko": "원조",
+        "ko": "지원",
         "en": "Aid"
       },
       "level": 2,
@@ -280,7 +280,7 @@
     {
       "id": "animate_dead",
       "name": {
-        "ko": "시체 조종",
+        "ko": "망자 조종",
         "en": "Animate Dead"
       },
       "level": 3,
@@ -527,7 +527,7 @@
     {
       "id": "beacon_of_hope",
       "name": {
-        "ko": "희망의 봉화",
+        "ko": "희망의 등불",
         "en": "Beacon of Hope"
       },
       "level": 3,
@@ -808,7 +808,7 @@
     {
       "id": "blur",
       "name": {
-        "ko": "흐릿함",
+        "ko": "잔상",
         "en": "Blur"
       },
       "level": 2,
@@ -859,7 +859,7 @@
     {
       "id": "burning_hands",
       "name": {
-        "ko": "불타는 손",
+        "ko": "불타는 손길길",
         "en": "Burning Hands"
       },
       "level": 1,
@@ -938,7 +938,7 @@
     {
       "id": "calm_emotions",
       "name": {
-        "ko": "감정 진정",
+        "ko": "평정심",
         "en": "Calm Emotions"
       },
       "level": 2,
@@ -1129,7 +1129,7 @@
     {
       "id": "chromatic_orb",
       "name": {
-        "ko": "오색 구체",
+        "ko": "오색 보주",
         "en": "Chromatic Orb"
       },
       "level": 1,
@@ -1548,7 +1548,7 @@
     {
       "id": "create_or_destroy_water",
       "name": {
-        "ko": "물 창조/파괴",
+        "ko": "물 생성 또는 제거",
         "en": "Create or Destroy Water"
       },
       "level": 1,
@@ -1724,7 +1724,7 @@
     {
       "id": "darkness",
       "name": {
-        "ko": "암흑",
+        "ko": "어둠",
         "en": "Darkness"
       },
       "level": 2,
@@ -2036,7 +2036,7 @@
     {
       "id": "detect_thoughts",
       "name": {
-        "ko": "생각 감지",
+        "ko": "생각 탐지",
         "en": "Detect Thoughts"
       },
       "level": 2,
@@ -2457,7 +2457,7 @@
     {
       "id": "expeditious_retreat",
       "name": {
-        "ko": "신속한 후퇴",
+        "ko": "신속 후퇴",
         "en": "Expeditious Retreat"
       },
       "level": 1,
@@ -2571,7 +2571,7 @@
     {
       "id": "false_life",
       "name": {
-        "ko": "거짓 생명",
+        "ko": "거짓 목숨",
         "en": "False Life"
       },
       "level": 1,
@@ -2745,7 +2745,7 @@
     {
       "id": "find_familiar",
       "name": {
-        "ko": "사역마 찾기",
+        "ko": "소환수 찾기",
         "en": "Find Familiar"
       },
       "level": 1,
@@ -2984,7 +2984,7 @@
     {
       "id": "flaming_sphere",
       "name": {
-        "ko": "불꽃 구체",
+        "ko": "화염 구체",
         "en": "Flaming Sphere"
       },
       "level": 2,
@@ -3295,7 +3295,7 @@
     {
       "id": "glyph_of_warding",
       "name": {
-        "ko": "수호 문양",
+        "ko": "결계 문양",
         "en": "Glyph of Warding"
       },
       "level": 3,
@@ -3473,7 +3473,7 @@
     {
       "id": "guiding_bolt",
       "name": {
-        "ko": "인도의 화살",
+        "ko": "유도 화살",
         "en": "Guiding Bolt"
       },
       "level": 1,
@@ -3651,7 +3651,7 @@
     {
       "id": "healing_word",
       "name": {
-        "ko": "치유의 말",
+        "ko": "치유의 단어",
         "en": "Healing Word"
       },
       "level": 1,
@@ -3850,7 +3850,7 @@
     {
       "id": "hold_person",
       "name": {
-        "ko": "인간형 속박",
+        "ko": "인간형 포박",
         "en": "Hold Person"
       },
       "level": 2,
@@ -3918,7 +3918,7 @@
     {
       "id": "hypnotic_pattern",
       "name": {
-        "ko": "최면 무늬",
+        "ko": "최면 문양",
         "en": "Hypnotic Pattern"
       },
       "level": 3,
@@ -3986,7 +3986,7 @@
     {
       "id": "ice_knife",
       "name": {
-        "ko": "얼음 단검",
+        "ko": "얼음 칼",
         "en": "Ice Knife"
       },
       "level": 1,
@@ -4132,7 +4132,7 @@
     {
       "id": "inflict_wounds",
       "name": {
-        "ko": "상처 입히기",
+        "ko": "상처 유발",
         "en": "Inflict Wounds"
       },
       "level": 1,
@@ -4310,7 +4310,7 @@
     {
       "id": "knock",
       "name": {
-        "ko": "개방",
+        "ko": "노크",
         "en": "Knock"
       },
       "level": 2,
@@ -4506,7 +4506,7 @@
     {
       "id": "lightning_bolt",
       "name": {
-        "ko": "번개 화살",
+        "ko": "번개 줄기",
         "en": "Lightning Bolt"
       },
       "level": 3,
@@ -4632,7 +4632,7 @@
     {
       "id": "longstrider",
       "name": {
-        "ko": "보폭 늘리기",
+        "ko": "활보",
         "en": "Longstrider"
       },
       "level": 1,
@@ -4845,7 +4845,7 @@
     {
       "id": "magic_missile",
       "name": {
-        "ko": "마법 화살",
+        "ko": "마력탄",
         "en": "Magic Missile"
       },
       "level": 1,
@@ -5056,7 +5056,7 @@
     {
       "id": "mass_healing_word",
       "name": {
-        "ko": "집단 치유의 말",
+        "ko": "다중 치유의 단어",
         "en": "Mass Healing Word"
       },
       "level": 3,
@@ -5524,7 +5524,7 @@
     {
       "id": "pass_without_trace",
       "name": {
-        "ko": "흔적 없는 이동",
+        "ko": "신출귀몰",
         "en": "Pass without Trace"
       },
       "level": 2,
@@ -5993,7 +5993,7 @@
     {
       "id": "ray_of_enfeeblement",
       "name": {
-        "ko": "쇠약 광선",
+        "ko": "약화 광선",
         "en": "Ray of Enfeeblement"
       },
       "level": 2,
@@ -6117,7 +6117,7 @@
     {
       "id": "ray_of_sickness",
       "name": {
-        "ko": "질병 광선",
+        "ko": "독 광선",
         "en": "Ray of Sickness"
       },
       "level": 1,
@@ -6274,7 +6274,7 @@
     {
       "id": "revivify",
       "name": {
-        "ko": "소생",
+        "ko": "생환",
         "en": "Revivify"
       },
       "level": 3,
@@ -6356,7 +6356,7 @@
     {
       "id": "sacred_flame",
       "name": {
-        "ko": "신성한 불꽃",
+        "ko": "신성한 불길",
         "en": "Sacred Flame"
       },
       "level": 0,
@@ -6620,7 +6620,7 @@
     {
       "id": "shatter",
       "name": {
-        "ko": "산산조각",
+        "ko": "파쇄",
         "en": "Shatter"
       },
       "level": 2,
@@ -6694,7 +6694,7 @@
     {
       "id": "shield",
       "name": {
-        "ko": "방패",
+        "ko": "방어막",
         "en": "Shield"
       },
       "level": 1,
@@ -7093,7 +7093,7 @@
     {
       "id": "slow",
       "name": {
-        "ko": "감속",
+        "ko": "둔화",
         "en": "Slow"
       },
       "level": 3,
@@ -7344,7 +7344,7 @@
     {
       "id": "spirit_guardians",
       "name": {
-        "ko": "영체 수호자",
+        "ko": "영혼 수호자",
         "en": "Spirit Guardians"
       },
       "level": 3,
@@ -7417,7 +7417,7 @@
     {
       "id": "spiritual_weapon",
       "name": {
-        "ko": "영체 무기",
+        "ko": "영적 무기",
         "en": "Spiritual Weapon"
       },
       "level": 2,
@@ -8309,7 +8309,7 @@
       "source": "SRD 5.2.1",
       "id": "ensnaring_strike",
       "name": {
-        "ko": "얽어매는 일격",
+        "ko": "속박의 일격",
         "en": "Ensnaring Strike"
       },
       "level": 1,
@@ -8431,7 +8431,7 @@
       "source": "SRD 5.2.1",
       "id": "goodberry",
       "name": {
-        "ko": "좋은열매",
+        "ko": "맛있는 열매",
         "en": "Goodberry"
       },
       "level": 1,
@@ -8464,7 +8464,7 @@
       "ai": {
         "role": "none"
       },
-      "notes_ko": "좋은열매 10개(소지품): 보너스 행동으로 먹으면 HP 1. 24시간 → 긴 휴식에 사라짐. 하루치 음식은 1차 생략."
+      "notes_ko": "맛있는 열매 10개(소지품): 보너스 행동으로 먹으면 HP 1. 24시간 → 긴 휴식에 사라짐. 하루치 음식은 1차 생략."
     },
     {
       "granted_by": [],
@@ -8532,7 +8532,7 @@
       "source": "SRD 5.2.1",
       "id": "spike_growth",
       "name": {
-        "ko": "가시 성장",
+        "ko": "가시밭",
         "en": "Spike Growth"
       },
       "level": 2,
@@ -8642,7 +8642,7 @@
       "source": "SRD 5.2.1",
       "id": "searing_smite",
       "name": {
-        "ko": "타오르는 강타",
+        "ko": "작열의 강타",
         "en": "Searing Smite"
       },
       "level": 1,
@@ -9052,7 +9052,7 @@
       "source": "SRD 5.2.1",
       "id": "eldritch_blast",
       "name": {
-        "ko": "섬뜩한 화살",
+        "ko": "섬뜩한 파동",
         "en": "Eldritch Blast"
       },
       "level": 0,
@@ -9107,7 +9107,7 @@
       "source": "SRD 5.2.1",
       "id": "hex",
       "name": {
-        "ko": "저주",
+        "ko": "주술",
         "en": "Hex"
       },
       "level": 1,
@@ -9162,7 +9162,7 @@
       "source": "SRD 5.2.1",
       "id": "produce_flame",
       "name": {
-        "ko": "불꽃 만들기",
+        "ko": "불꽃 생성",
         "en": "Produce Flame"
       },
       "level": 0,
@@ -9506,7 +9506,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "고사",
+        "ko": "역병",
         "en": "Blight"
       },
       "targets_max": 1,
@@ -9681,7 +9681,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "차원 문",
+        "ko": "차원문",
         "en": "Dimension Door"
       },
       "notes_ko": "100칸 안 빈 칸으로 순간 이동(보이지 않아도 됨). 함께 가는 생물·막힌 칸 피해는 생략",
@@ -9778,7 +9778,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "이동의 자유",
+        "ko": "자유 이동",
         "en": "Freedom of Movement"
       },
       "targets_max": 1,
@@ -9835,7 +9835,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "상급 투명화",
+        "ko": "상급 투명",
         "en": "Greater Invisibility"
       },
       "targets_max": 1,
@@ -10063,7 +10063,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "돌피부",
+        "ko": "바위 피부",
         "en": "Stoneskin"
       },
       "targets_max": 1,
@@ -10384,7 +10384,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "죽음의 구름",
+        "ko": "죽음 구름",
         "en": "Cloudkill"
       },
       "script": "aura_emanation",
@@ -10461,7 +10461,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "냉기 원뿔",
+        "ko": "냉기 분사",
         "en": "Cone of Cold"
       },
       "tiles": [
@@ -10513,7 +10513,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "전염병",
+        "ko": "감염",
         "en": "Contagion"
       },
       "targets_max": 1,
@@ -10574,7 +10574,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "선악 퇴산",
+        "ko": "선악 해제",
         "en": "Dispel Evil and Good"
       },
       "notes_ko": "천상체·정령·요정·악마·언데드의 공격 불리. 매혹 해제·되돌려 보내기는 생략",
@@ -10768,7 +10768,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "괴물 속박",
+        "ko": "괴물 포박",
         "en": "Hold Monster"
       },
       "targets_max": 1,
@@ -10907,7 +10907,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "집단 상처 치료",
+        "ko": "다중 상처 치료",
         "en": "Mass Cure Wounds"
       },
       "area_targets": "allies",
@@ -11394,7 +11394,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "신앙의 수호자",
+        "ko": "믿음의 수호자",
         "en": "Guardian of Faith"
       },
       "notes_ko": "고정 수호 개체가 필요해 1차 제외 — 다음 단계"
@@ -12378,7 +12378,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "이계 결박",
+        "ko": "이차원인 속박",
         "en": "Planar Binding"
       },
       "notes_ko": "서술형 — 1차 제외"
@@ -12497,7 +12497,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "외모 위장",
+        "ko": "외견",
         "en": "Seeming"
       },
       "notes_ko": "서술형 — 1차 제외"
@@ -12575,7 +12575,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "염동력",
+        "ko": "염력",
         "en": "Telekinesis"
       },
       "notes_ko": "조종 장치가 필요해 1차 제외"
@@ -12775,7 +12775,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "돌 벽",
+        "ko": "바위의 벽",
         "en": "Wall of Stone"
       },
       "notes_ko": "벽 생성 장치가 필요해 1차 제외 — 다음 단계"
@@ -13031,7 +13031,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "석화",
+        "ko": "육신 석화",
         "en": "Flesh to Stone"
       },
       "targets_max": 1,
@@ -13298,7 +13298,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "영웅들의 만찬",
+        "ko": "영웅의 연회",
         "en": "Heroes' Feast"
       },
       "area_targets": "allies",
@@ -13433,7 +13433,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "햇살 광선",
+        "ko": "햇살",
         "en": "Sunbeam"
       },
       "notes_ko": "12칸 선, 실패 시 실명 1턴. 매 턴 다시 쏘기는 생략(집중 없이 한 번)",
@@ -13476,7 +13476,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "칼날 장벽",
+        "ko": "검 방벽",
         "en": "Blade Barrier"
       },
       "notes_ko": "벽 생성 장치가 필요해 1차 제외 — 다음 단계"
@@ -13592,7 +13592,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "언데드 창조",
+        "ko": "언데드 생성",
         "en": "Create Undead"
       },
       "notes_ko": "소환 능력치 블록이 필요해 1차 제외"
@@ -13633,7 +13633,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "사악한 눈길",
+        "ko": "깨무는 눈길",
         "en": "Eyebite"
       },
       "notes_ko": "매 턴 고르는 효과 장치가 필요해 1차 제외"
@@ -13978,7 +13978,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "이계의 협력자",
+        "ko": "이차원인 아군",
         "en": "Planar Ally"
       },
       "notes_ko": "서술형 — 1차 제외"
@@ -14136,7 +14136,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "얼음 벽",
+        "ko": "얼음의 벽",
         "en": "Wall of Ice"
       },
       "notes_ko": "벽 생성 장치가 필요해 1차 제외 — 다음 단계"
@@ -14175,7 +14175,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "가시 벽",
+        "ko": "가시의 벽",
         "en": "Wall of Thorns"
       },
       "notes_ko": "벽 생성 장치가 필요해 1차 제외 — 다음 단계"
@@ -14213,7 +14213,7 @@
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
-        "ko": "바람 걷기",
+        "ko": "바람 걸음",
         "en": "Wind Walk"
       },
       "notes_ko": "비행 장치가 필요해 1차 제외"
@@ -15225,7 +15225,7 @@
     {
       "id": "enthrall",
       "name": {
-        "ko": "매료",
+        "ko": "미혹",
         "en": "Enthrall"
       },
       "level": 2,
@@ -15282,7 +15282,7 @@
     {
       "id": "flame_blade",
       "name": {
-        "ko": "불꽃 칼날",
+        "ko": "화염 검",
         "en": "Flame Blade"
       },
       "level": 2,
@@ -15331,7 +15331,7 @@
     {
       "id": "heat_metal",
       "name": {
-        "ko": "금속 달구기",
+        "ko": "금속 가열",
         "en": "Heat Metal"
       },
       "level": 2,
@@ -15391,7 +15391,7 @@
     {
       "id": "moonbeam",
       "name": {
-        "ko": "달빛",
+        "ko": "달빛 광선",
         "en": "Moonbeam"
       },
       "level": 2,
@@ -15624,7 +15624,7 @@
     {
       "id": "call_lightning",
       "name": {
-        "ko": "번개 부르기",
+        "ko": "낙뢰 소환",
         "en": "Call Lightning"
       },
       "level": 3,

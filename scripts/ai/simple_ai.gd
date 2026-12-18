@@ -41,7 +41,7 @@ static func take_turn(world: Dictionary, c: Node) -> void:
 				_approach(world, c, ally)
 				if grid.distance_between(c, ally) <= 1:
 					Combat.help(world, c, ally)
-	# 1-2. 기능: 기능 데이터 ai.when(HP 절반 이하·적 둘 이상)이 맞으면 쓴다(재기의 숨결·행동 연쇄 등), 영체 수호자·범위 주문
+	# 1-2. 기능: 기능 데이터 ai.when(HP 절반 이하·적 둘 이상)이 맞으면 쓴다(재기의 숨결·행동 연쇄 등), 영혼 수호자·범위 주문
 	var Features := preload("res://scripts/rules/features.gd")
 	for fid: String in c.feature_data.keys():
 		var when := str(c.feature_data[fid].get("ai", {}).get("when", ""))
@@ -306,7 +306,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 
 ## 주문 쓰는 몬스터(SRD 5.2.1 Spellcasting — 하루 횟수, 2026-12-05): 주문 데이터 분류(SpellRoles)로 고른다.
 ## ① 회복 — 쓰러졌거나 HP 절반 이하인 아군(자신 포함, 보너스 행동 회복 먼저) ② 강화(주문 ai.role buff — 축복) — 적이 있고 집중 중이 아니면 아군에게
-## ③ 범위·오라(영혼 수호자) ④ 단일 제압(괴물 속박·명령 — 역할 목표부터, HP 기준 없음) ⑤ 보너스 행동 공격 주문(영체 무기).
+## ③ 범위·오라(영혼 수호자) ④ 단일 제압(괴물 포박·명령 — 역할 목표부터, HP 기준 없음) ⑤ 보너스 행동 공격 주문(영적 무기).
 ## 남은 행동은 평소처럼 무기 공격. 슬롯이 아니라 innate 횟수를 쓰므로 하루 횟수가 떨어지면 저절로 무기만.
 static func _monster_spells(world: Dictionary, m: Node) -> void:
 	if m.spells.is_empty() or m.has_flag("no_spellcasting"):

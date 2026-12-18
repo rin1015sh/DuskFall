@@ -23,7 +23,7 @@ func test_spell_scroll_reads_only_class_list_and_is_consumed() -> void:
 	wiz.inventory = {"spell_scroll_magic_missile": 1}
 	fighter.inventory = {"spell_scroll_magic_missile": 1}
 	var keys: Array = Actions.list_for(w, wiz)["items"]
-	assert_true("read_scroll:spell_scroll_magic_missile" in keys, "위저드는 마법 화살 두루마리를 읽는다")
+	assert_true("read_scroll:spell_scroll_magic_missile" in keys, "위저드는 마력탄 두루마리를 읽는다")
 	assert_true("read_scroll:spell_scroll_magic_missile" in Actions.list_for(w, fighter)["items"], "BG3: 전사도 읽는다")
 	assert_eq(Actions.scroll_ability(fighter), "int", "시전 능력 없는 클래스는 지능")
 	for k: String in wiz.resources.keys():
@@ -33,14 +33,14 @@ func test_spell_scroll_reads_only_class_list_and_is_consumed() -> void:
 	var hp: int = foe.hp
 	var r: Dictionary = Actions.execute(w, wiz, "read_scroll:spell_scroll_magic_missile", Vector2i(4, 0))
 	assert_true(r.get("ok", false), "슬롯 없이 두루마리로 시전 %s" % str(r))
-	assert_true(foe.hp < hp, "마법 화살 피해")
+	assert_true(foe.hp < hp, "마력탄 피해")
 	assert_eq(int(wiz.inventory.get("spell_scroll_magic_missile", 0)), 0, "두루마리는 사라진다")
 	assert_false(wiz.has_meta("scroll_cast"), "두루마리 DC 설정은 시전 뒤 지운다")
 	fighter.reset_turn()
 	hp = foe.hp
 	r = Actions.execute(w, fighter, "read_scroll:spell_scroll_magic_missile", Vector2i(4, 0))
 	assert_true(r.get("ok", false), "BG3: 모르는 주문도 두루마리로 시전 %s" % str(r))
-	assert_true(foe.hp < hp, "전사의 마법 화살 피해")
+	assert_true(foe.hp < hp, "전사의 마력탄 피해")
 	assert_eq(int(fighter.inventory.get("spell_scroll_magic_missile", 0)), 0, "전사가 읽은 두루마리도 사라진다")
 
 

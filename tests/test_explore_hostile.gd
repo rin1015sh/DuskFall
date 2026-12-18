@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 탐험 중 적대 주문이 전투를 시작하는가(2026-12-05): 범위 주문을 적 옆 빈칸에 쏘거나, 판정 없는 피해 주문(마법 화살)도 적대 행동이다.
+## 탐험 중 적대 주문이 전투를 시작하는가(2026-12-05): 범위 주문을 적 옆 빈칸에 쏘거나, 판정 없는 피해 주문(마력탄)도 적대 행동이다.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Actions := preload("res://scripts/rules/actions.gd")

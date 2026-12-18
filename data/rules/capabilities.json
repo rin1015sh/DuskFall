@@ -413,7 +413,7 @@
         "ko": "고통의 화살",
         "en": "Agonizing Blast"
       },
-      "note_ko": "섬뜩한 화살 피해 + 매력(스크립트 eldritch_blast)",
+      "note_ko": "섬뜩한 파동 피해 + 매력(스크립트 eldritch_blast)",
       "source": "original"
     },
     {
@@ -422,7 +422,7 @@
         "ko": "밀어내는 화살",
         "en": "Repelling Blast"
       },
-      "note_ko": "섬뜩한 화살 명중 시 2칸 밀기(스크립트 eldritch_blast)",
+      "note_ko": "섬뜩한 파동 명중 시 2칸 밀기(스크립트 eldritch_blast)",
       "source": "original"
     },
     {
@@ -986,7 +986,7 @@
     {
       "id": "magic_ranged",
       "name": {
-        "ko": "마법 화살",
+        "ko": "마력탄",
         "en": "Magic Arrow"
       },
       "note_ko": "원거리 무기 공격이 마법 공격(atk.magical)",

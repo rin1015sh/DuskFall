@@ -657,7 +657,7 @@
         "en": "Rite Keeper"
       },
       "desc": {
-        "ko": "망자와 대화·사역마 찾기·보폭 늘리기·도약·변장·동물과 대화 중 2개를 배워 슬롯 없이 쓴다. 시전 능력은 지능·지혜·매력 중 가장 높은 것(시전자면 그 능력).",
+        "ko": "망자와 대화·소환수 찾기·활보·도약·변장·동물과 대화 중 2개를 배워 슬롯 없이 쓴다. 시전 능력은 지능·지혜·매력 중 가장 높은 것(시전자면 그 능력).",
         "en": "Learn 2 of Speak with Dead, Find Familiar, Longstrider, Jump, Disguise Self and Speak with Animals; cast them without spell slots."
       },
       "category": "general",
@@ -717,7 +717,7 @@
         "en": "Spell Marksman"
       },
       "desc": {
-        "ko": "공격 소마법 하나를 배운다(냉기 손길·섬뜩한 화살·화염탄·서리 광선·전격 손길·별빛 탄). 주문 공격 치명타가 1 낮은 눈에서 난다(겹친다).",
+        "ko": "공격 소마법 하나를 배운다(냉기 손길·섬뜩한 파동·화염탄·서리 광선·전격 손길·별빛 탄). 주문 공격 치명타가 1 낮은 눈에서 난다(겹친다).",
         "en": "Learn one attack cantrip (Chill Touch, Eldritch Blast, Fire Bolt, Ray of Frost, Shocking Grasp, Starry Wisp). Your spell attacks score a critical hit on a roll 1 lower (stacks)."
       },
       "category": "general",

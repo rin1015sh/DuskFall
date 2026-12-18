@@ -416,7 +416,7 @@
         "en": "Sanctified Stalker"
       },
       "desc": {
-        "ko": "종교 숙련. 신성한 불꽃을 자유롭게 시전.",
+        "ko": "종교 숙련. 신성한 불길을 자유롭게 시전.",
         "en": "Religion proficiency. Cast Sacred Flame at will."
       },
       "glyph": "sun",
@@ -431,7 +431,7 @@
         "en": "Beast Tamer"
       },
       "desc": {
-        "ko": "사역마 찾기를 자유롭게 시전.",
+        "ko": "소환수 찾기를 자유롭게 시전.",
         "en": "Cast Find Familiar at will."
       },
       "glyph": "paw",
@@ -851,7 +851,7 @@
         "en": "Red (Fire)"
       },
       "desc": {
-        "ko": "붉은 용의 피 — 용 혈통 기능의 피해 종류는 화염. 불타는 손을(를) 항상 준비한다.",
+        "ko": "붉은 용의 피 — 용 혈통 기능의 피해 종류는 화염. 불타는 손길을(를) 항상 준비한다.",
         "en": "Red dragon blood — your draconic damage type is Fire. Burning Hands is always prepared."
       },
       "glyph": "flame",
@@ -896,7 +896,7 @@
         "en": "Agonizing Blast"
       },
       "desc": {
-        "ko": "섬뜩한 화살 피해에 매력 수정치를 더한다.",
+        "ko": "섬뜩한 파동 피해에 매력 수정치를 더한다.",
         "en": "Add your Charisma modifier to Eldritch Blast damage."
       },
       "glyph": "rays",
@@ -911,7 +911,7 @@
         "en": "Repelling Blast"
       },
       "desc": {
-        "ko": "섬뜩한 화살이 명중하면 대상을 2칸 밀어낸다.",
+        "ko": "섬뜩한 파동이 명중하면 대상을 2칸 밀어낸다.",
         "en": "Eldritch Blast pushes the target 2 tiles on a hit."
       },
       "glyph": "shove",
@@ -956,7 +956,7 @@
         "en": "Fiendish Vigour"
       },
       "desc": {
-        "ko": "거짓 생명을 슬롯 없이 자유롭게 시전.",
+        "ko": "거짓 목숨을 슬롯 없이 자유롭게 시전.",
         "en": "Cast False Life at will without a spell slot."
       },
       "glyph": "heart",
@@ -1151,7 +1151,7 @@
         "en": "Pact of the Chain"
       },
       "desc": {
-        "ko": "사역마 찾기를 슬롯 없이 시전한다.",
+        "ko": "소환수 찾기를 슬롯 없이 시전한다.",
         "en": "Cast Find Familiar without a spell slot."
       },
       "glyph": "chains",

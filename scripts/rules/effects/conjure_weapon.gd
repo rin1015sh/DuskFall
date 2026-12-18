@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 손에 무기를 불러낸다(불꽃 칼날·그늘 칼날, BG3 수치): 주문 동안 주무기를 불러낸 무기로 바꾸고, 끝나면 되돌린다.
+## 손에 무기를 불러낸다(화염 검·그늘 칼날, BG3 수치): 주문 동안 주무기를 불러낸 무기로 바꾸고, 끝나면 되돌린다.
 ## 무기 id와 상위 슬롯 주사위는 아래 표(무기 데이터 conjured: true — 상점·전리품에 나오지 않는다).
 const U := preload("res://scripts/rules/spell_util.gd")
 

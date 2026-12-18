@@ -211,7 +211,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		if f.is_valid():
 			f.call()
 	world["on_long_rest"] = []
-	# 긴 휴식에 사라지는 아이템(아이템 데이터 expires: long_rest — 좋은열매)
+	# 긴 휴식에 사라지는 아이템(아이템 데이터 expires: long_rest — 맛있는 열매)
 	if world.has("grid"):
 		for o: Node in world["grid"].creatures():
 			if o.has_meta("controlled_from_team"):

@@ -77,7 +77,7 @@ func test_enemy_reactions_never_ask_player() -> void:
 
 
 func test_shield_blocks_magic_missile() -> void:
-	# 감사 P2: 방패가 마법 화살에 반응하지 않았다(BG3: 다트 피해 0)
+	# 감사 P2: 방패가 마력탄에 반응하지 않았다(BG3: 다트 피해 0)
 	var w := make_world(["......"])
 	var caster: Node = own(Builder.build(Builder.default_spec("wizard", 1))["creature"])
 	var tgt: Node = own(Builder.build(Builder.default_spec("wizard", 1))["creature"])

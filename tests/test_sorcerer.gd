@@ -61,7 +61,7 @@ func test_metamagic_quickened_distant() -> void:
 	s.resources["sorcery_points"]["current"] = 3
 	s.options["metamagic"] = "quickened"
 	w["grid"].move_creature(foe, Vector2i(5, 0))
-	Dice.force([3, 3, 3])  # 마법 화살: 명중 굴림 없음
+	Dice.force([3, 3, 3])  # 마력탄: 명중 굴림 없음
 	assert_true(Spellcasting.cast(w, s, "magic_missile", Vector2i(5, 0)).get("ok", false))
 	assert_eq(int(s.turn["action"]), 1, "빠른 주문: 행동이 남는다")
 	assert_eq(int(s.turn["bonus"]), 0)

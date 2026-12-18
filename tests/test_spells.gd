@@ -362,7 +362,7 @@ func test_upcast_effect_add_aid_and_magic_weapon() -> void:
 	assert_eq(int(sp.upcast_add(mw, e, 4)["add"]), 2)
 	assert_eq(int(sp.upcast_add(mw, e, 6)["add"]), 3)
 	var fl: Dictionary = RulesDB.get_entry("spell", "false_life")
-	assert_eq(sp.upcast_add(fl, fl["effects"]["apply"][0], 3)["dice"], "17", "거짓 생명 7 + 5 × 2")
+	assert_eq(sp.upcast_add(fl, fl["effects"]["apply"][0], 3)["dice"], "17", "거짓 목숨 7 + 5 × 2")
 
 
 ## B22(2026-12-12): 집중이 깨질 때 주문 정리(end_instance)가 생물이 남긴 표면(던진 기름병 등 — source가 생물)을 만나도

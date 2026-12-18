@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## 워락: 계약 마법(같은 레벨 슬롯·짧은 휴식·올려 시전), 영창(고통·밀어내는 화살, 그림자 갑옷 무료 시전, 악마의 시야, 선행 레벨),
-## 섬뜩한 화살(5레벨 광선 2개), 저주(명중 +1d6·자동 옮김), 마법적 기지, 악마 후원자(어둠의 축복·항상 준비).
+## 섬뜩한 파동(5레벨 광선 2개), 저주(명중 +1d6·자동 옮김), 마법적 기지, 악마 후원자(어둠의 축복·항상 준비).
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Features := preload("res://scripts/rules/features.gd")
