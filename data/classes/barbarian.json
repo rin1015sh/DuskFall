@@ -97,7 +97,10 @@
   ],
   "features": [
     {
-      "id": "rage", "fx": {"theme": "rage"},
+      "id": "rage",
+      "fx": {
+        "theme": "rage"
+      },
       "name": {
         "ko": "분노",
         "en": "Rage"
@@ -334,7 +337,11 @@
           "source": "original"
         },
         {
-          "id": "intimidating_presence", "fx": {"theme": "shout", "family": "necrotic"},
+          "id": "intimidating_presence",
+          "fx": {
+            "theme": "shout",
+            "family": "necrotic"
+          },
           "name": {
             "ko": "위협적인 존재감",
             "en": "Intimidating Presence"
@@ -349,7 +356,10 @@
           "source": "original"
         },
         {
-          "id": "maintain_intimidation", "fx": {"theme": "fear"},
+          "id": "maintain_intimidation",
+          "fx": {
+            "theme": "fear"
+          },
           "name": {
             "ko": "위협 유지",
             "en": "Maintain Intimidating Presence"
@@ -517,7 +527,12 @@
           "source": "original"
         },
         {
-          "id": "inciting_howl", "fx": {"theme": "shout", "family": "fire", "area": 3},
+          "id": "inciting_howl",
+          "fx": {
+            "theme": "shout",
+            "family": "fire",
+            "area": 3
+          },
           "name": {
             "ko": "선동의 울부짖음",
             "en": "Inciting Howl"
@@ -767,7 +782,10 @@
           "source": "original"
         },
         {
-          "id": "wild_bolt_of_light", "fx": {"family": "radiant"},
+          "id": "wild_bolt_of_light",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
             "ko": "빛의 화살",
             "en": "Bolt of Light"
@@ -981,7 +999,10 @@
           "source": "original"
         },
         {
-          "id": "elemental_cleaver", "fx": {"family": "fire"},
+          "id": "elemental_cleaver",
+          "fx": {
+            "family": "fire"
+          },
           "name": {
             "ko": "원소 쪼개기",
             "en": "Elemental Cleaver"
@@ -1112,7 +1133,10 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple", "martial"],
+    "weapon_training": [
+      "simple",
+      "martial"
+    ],
     "armor_training": [
       "shield"
     ]
@@ -1121,5 +1145,19 @@
   "summary": {
     "ko": "분노로 싸우는 원초의 전사. 체력이 높고 받는 물리 피해를 줄인다.",
     "en": "A primal warrior who fights in a rage, tough and hard to hurt."
+  },
+  "outfit": {
+    "tunic": "#6a4a2e",
+    "accent": "#b8a070",
+    "bare_chest": true,
+    "skirt_color": "#8a7458",
+    "hands": {
+      "shape": "wraps",
+      "color": "#7a6048"
+    },
+    "parts": [
+      "fur_mantle",
+      "straps_x"
+    ]
   }
 }

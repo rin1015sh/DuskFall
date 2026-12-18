@@ -189,9 +189,6 @@ static func detail(w: Object, body: VBoxContainer) -> void:
 		body.add_child(_label(T("왼쪽에서 재주를 고른다.", "Pick a feat on the left."), 13, S.TEXT_DIM))
 		return
 	var ft := RulesDB.get_entry("feat", fid)
-	var pad := Control.new()
-	pad.custom_minimum_size = Vector2(0, 26)  # 화면 위 가운데 살펴보기(T) 단추 아래로
-	body.add_child(pad)
 	var title: Label = S.title(UiText.name_of(ft.get("name", {"ko": fid, "en": fid})), 20)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(title)
@@ -279,9 +276,21 @@ static func _check_row(w: Object, fid: String, slot: String, o: Dictionary, got:
 	b.add_theme_font_size_override("font_size", 14)
 	b.add_theme_color_override("font_color", S.TEXT_DIM if known else (S.GOLD if on else S.TEXT))
 	b.disabled = known
-	b.tooltip_text = T("이미 가졌다", "Already known") if known else nm
+	b.tooltip_text = T("이미 가졌다", "Already known") if known else _opt_tip(fid, slot, o, nm)
 	b.pressed.connect(toggle.bind(w, fid, slot, str(o["id"]), n))
 	return b
+
+
+## 마우스를 올리면 이름 + 설명(T를 누르면 살펴보기 카드로 고정 — TermInspect)
+static func _opt_tip(fid: String, slot: String, o: Dictionary, nm: String) -> String:
+	var id := str(o["id"])
+	var d := ""
+	if RulesDB.has_entry("weapon_action", id):
+		d = UiText.name_of(RulesDB.get_entry("weapon_action", id).get("desc", {"ko": "", "en": ""}))
+	elif slot in ["cantrips", "spells"] or RulesDB.has_entry("spell", id):
+		var i: Dictionary = load("res://scenes/ui/action_info.gd").describe({}, null, "spell:" + id, false)
+		d = "\n".join([str(i["meta"]), str(i["dice"]), str(i["desc"])].filter(func(x: String) -> bool: return x != ""))
+	return nm + ("\n" + d if d != "" else "")
 
 
 static func _opt_name(fid: String, o: Dictionary) -> String:

@@ -161,7 +161,7 @@ func test_doll_anims_keys_hold_and_fallback() -> void:
 	for a: String in ["idle", "walk", "attack_slash", "attack_thrust", "attack_blunt", "attack_ranged", "cast", "cast_point", "hit", "dodge", "jump", "shove", "rise", "down"]:
 		assert_true(d.has_anim(a), "동작 %s" % a)
 		for id: String in d.anims()[a]["keys"]:
-			assert_true(id in ["hips_pos", "spin", "draw"] or d.j.has(id), "%s: 없는 관절 %s" % [a, id])  # draw = 활 시위(doll_bow)
+			assert_true(id in ["hips_pos", "spin", "draw"] or d.j.has(id) or (id.ends_with("_pos") and d.j.has(id.trim_suffix("_pos"))), "%s: 없는 관절 %s" % [a, id])  # draw = 활 시위(doll_bow), <관절>_pos = 자리 이동
 	# 근접: 0.14초 준비 자세에서 팔을 머리 위 뒤로, 맞는 순간(vfx SWING_HIT 0.26)엔 앞으로 내려침
 	d.pose("attack_blunt", 0.16)
 	assert_true(d.j["hand_r"].global_position.y > d.j["head"].global_position.y, "준비: 손을 머리 위로")
@@ -329,3 +329,43 @@ func test_item_looks_override_type_but_keep_motion() -> void:
 	for o: Dictionary in data.get("item_looks", []):
 		var item_id := str(o["id"]).trim_prefix("look_")
 		assert_false(preload("res://scripts/rules/equipment.gd").entry(item_id).is_empty(), "아이템 외형 %s의 아이템이 있다" % item_id)
+
+
+## 서 있기 숨쉬기(2026-12-18 — '몸이 일그러져 보임'): 무릎·고개를 꺾지 않고 윗몸 자리만 옮기며, 동작이 끝나면 제자리로 돌아온다
+func test_idle_breath_moves_chest_without_bending() -> void:
+	const Doll := preload("res://scenes/battle/doll_rig.gd")
+	var d: Node3D = Doll.new()
+	tree.root.add_child(d)
+	own(d)
+	d.apply_look(Cutout.look(_pc("fighter")))
+	var keys: Dictionary = d.anims()["idle"]["keys"]
+	for id: String in ["knee_r", "knee_l", "hip_r", "hip_l", "head", "hips_pos"]:
+		assert_false(keys.has(id), "idle에 %s 키가 없어야 한다(도트가 일그러짐)" % id)
+	var rest: Vector3 = d.j["chest"].position
+	d.pose("idle", 1.2)
+	assert_true(d.j["chest"].position.y > rest.y + 0.5, "숨을 들이쉬면 윗몸이 오른다")
+	d.pose("walk", 0.1)
+	assert_true(d.j["chest"].position.is_equal_approx(rest), "다른 동작에서는 제자리")
+
+
+## 클래스 기본 복장(2026-12-18): 클래스 데이터 outfit이 빈 장비 칸을 채우고(마법사 로브·모자), 장비를 입으면 장비가 이긴다
+func test_class_outfit_fills_empty_slots() -> void:
+	var wz := _pc("wizard")
+	var lk := Cutout.look(wz)
+	assert_eq(str(lk["head_look"].get("shape", "")), "hat", "마법사 기본 모자")
+	assert_eq(str(lk["armor"].get("form", {}).get("family", "")), "robe", "갑옷이 없으면 로브")
+	var ft := Cutout.look(_pc("fighter"))
+	assert_true("tabard" in ft["outfit"]["parts"], "전사 겉옷 판")
+	assert_false(str(lk["tunic"]) == str(ft["tunic"]), "마법사·전사 겉옷 색이 다르다")
+	wz.equipment["head"] = "keen_scholars_cap"
+	var lk2 := Cutout.look(wz)
+	assert_false(str(lk2["head_look"].get("shape", "")) == "hat", "머리 장비를 쓰면 그 장비 모양")
+	# 모든 클래스가 복장을 갖고, 인형이 오류 없이 만들어진다
+	const Doll := preload("res://scenes/battle/doll_rig.gd")
+	for cid: String in RulesDB.ids("class"):
+		assert_false((RulesDB.get_entry("class", cid).get("outfit", {}) as Dictionary).is_empty(), "%s 복장 없음" % cid)
+		var d: Node3D = Doll.new()
+		tree.root.add_child(d)
+		own(d)
+		d.apply_look(Cutout.look(_pc(cid)))
+		assert_true(d.j.has("chest"), cid)

@@ -1,0 +1,27 @@
+{
+  "$comment": "고르는 기능 선택지의 보이는 글(data/rules/choice_options.json, 2026-12-18). 효과는 클래스 데이터 choice_grants.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "options"],
+  "properties": {
+    "schema": {"const": "choice_option_v1"},
+    "note_ko": {"type": "string"},
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "group", "option", "name", "desc", "source"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "group": {"type": "string", "$comment": "기능 id(뒤 _숫자 뺀 것 — eldritch_invocations_5 → eldritch_invocations)"},
+          "option": {"type": "string"},
+          "name": {"type": "object", "required": ["ko", "en"]},
+          "desc": {"type": "object", "required": ["ko", "en"]},
+          "glyph": {"type": "string", "$comment": "action_icons 문양"},
+          "source": {"enum": ["original", "SRD 5.2.1"]}
+        }
+      }
+    }
+  }
+}

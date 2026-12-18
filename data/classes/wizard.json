@@ -407,7 +407,10 @@
           "source": "original"
         },
         {
-          "id": "minor_conjuration", "fx": {"family": "cold"},
+          "id": "minor_conjuration",
+          "fx": {
+            "family": "cold"
+          },
           "name": {
             "ko": "하급 소환: 물",
             "en": "Minor Conjuration: Water"
@@ -972,7 +975,10 @@
           "source": "original"
         },
         {
-          "id": "bladesong", "fx": {"family": "arcane"},
+          "id": "bladesong",
+          "fx": {
+            "family": "arcane"
+          },
           "name": {
             "ko": "칼날노래",
             "en": "Bladesong"
@@ -1127,5 +1133,20 @@
   "summary": {
     "ko": "책으로 마법을 공부하는 학자. 가장 많은 주문을 익힌다.",
     "en": "A scholar of arcane lore with the widest choice of spells."
+  },
+  "outfit": {
+    "tunic": "#2f4a8a",
+    "accent": "#d0b870",
+    "robe": true,
+    "head": {
+      "shape": "hat",
+      "color": "#283c74",
+      "form": {
+        "accent": "#d0b870"
+      }
+    },
+    "parts": [
+      "pouches"
+    ]
   }
 }

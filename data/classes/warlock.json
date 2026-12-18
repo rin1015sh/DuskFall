@@ -1138,7 +1138,11 @@
           "source": "original"
         },
         {
-          "id": "fey_presence", "fx": {"theme": "charm", "area": 2},
+          "id": "fey_presence",
+          "fx": {
+            "theme": "charm",
+            "area": 2
+          },
           "name": {
             "ko": "요정의 존재감",
             "en": "Fey Presence"
@@ -1358,7 +1362,10 @@
           "source": "original"
         },
         {
-          "id": "bind_hexed_weapon", "fx": {"family": "necrotic"},
+          "id": "bind_hexed_weapon",
+          "fx": {
+            "family": "necrotic"
+          },
           "name": {
             "ko": "저주 무기 결속",
             "en": "Bind Hexed Weapon"
@@ -1521,5 +1528,26 @@
   "summary": {
     "ko": "이계의 후원자와 계약한 술사. 적은 슬롯을 짧은 휴식마다 되찾는다.",
     "en": "A caster bound to an otherworldly patron, recovering power on short rests."
+  },
+  "outfit": {
+    "tunic": "#3a2a4a",
+    "accent": "#8a5bd6",
+    "head": {
+      "shape": "hood",
+      "color": "#24182e"
+    },
+    "cloak": {
+      "color": "#24182e",
+      "form": {
+        "cut": "long"
+      }
+    },
+    "hands": {
+      "shape": "gloves",
+      "color": "#1e1824"
+    },
+    "parts": [
+      "straps_x"
+    ]
   }
 }

@@ -733,13 +733,14 @@ func _page_subclass() -> void:
 		var cfid := str(f["id"])
 		if not str(model.spec.get(cfid, "")) in f["choices"]:
 			model.spec[cfid] = str(f["choices"][0])
-		var feat_kind := str(f.get("choice_kind", "")) == "feat"
+		var ckind := str(f.get("choice_kind", "option"))
 		_option_row(UiText.name_of(f["name"]), f["choices"], str(model.spec[cfid]), func(id: String) -> void:
 			model.spec[cfid] = id
 			_refresh(), func(id: String) -> String:
-				if feat_kind:
-					return UiText.name_of(RulesDB.get_entry("feat", id).get("name", {"ko": id, "en": id}))
-				return UiText.choice_name(id))
+				return str(load("res://scenes/ui/choice_info.gd").info(ckind, cfid, id)["name"]))  # 이름 데이터(id 그대로 보이지 않게)
+		var cur := load("res://scenes/ui/choice_info.gd").info(ckind, cfid, str(model.spec[cfid])) as Dictionary
+		if str(cur["desc"]) != "":
+			_text(str(cur["desc"]), 12)  # 고른 선택지 설명(용어 링크 — 살펴보기 T)
 
 
 func _page_background() -> void:

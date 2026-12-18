@@ -125,7 +125,10 @@
       "choice_kind": "feat"
     },
     {
-      "id": "second_wind", "fx": {"theme": "heal"},
+      "id": "second_wind",
+      "fx": {
+        "theme": "heal"
+      },
       "name": {
         "ko": "재기의 숨결",
         "en": "Second Wind"
@@ -144,7 +147,10 @@
       }
     },
     {
-      "id": "action_surge", "fx": {"theme": "surge"},
+      "id": "action_surge",
+      "fx": {
+        "theme": "surge"
+      },
       "name": {
         "ko": "행동 연쇄",
         "en": "Action Surge"
@@ -612,7 +618,10 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple", "martial"],
+    "weapon_training": [
+      "simple",
+      "martial"
+    ],
     "armor_training": [
       "light",
       "medium",
@@ -623,5 +632,21 @@
   "summary": {
     "ko": "무기와 갑옷을 가장 잘 다루는 전투 전문가. 한 차례에 더 많이 움직인다.",
     "en": "A master of weapons and armour who presses on when others falter."
+  },
+  "outfit": {
+    "tunic": "#8a2e2a",
+    "accent": "#d0a24a",
+    "parts": [
+      "tabard",
+      "belt"
+    ],
+    "hands": {
+      "shape": "gloves",
+      "color": "#4a3424"
+    },
+    "feet": {
+      "shape": "boots",
+      "color": "#3a2a1e"
+    }
   }
 }

@@ -257,7 +257,10 @@
       "source": "SRD 5.2.1"
     },
     {
-      "id": "song_of_rest", "fx": {"theme": "heal"},
+      "id": "song_of_rest",
+      "fx": {
+        "theme": "heal"
+      },
       "name": {
         "ko": "휴식의 노래",
         "en": "Song of Rest"
@@ -298,7 +301,10 @@
       "source": "original"
     },
     {
-      "id": "countercharm", "fx": {"area": 6},
+      "id": "countercharm",
+      "fx": {
+        "area": 6
+      },
       "name": {
         "ko": "대항 매혹",
         "en": "Countercharm"
@@ -724,5 +730,25 @@
   "summary": {
     "ko": "노래와 이야기로 마법을 엮는 재주꾼. 동료를 돕고 적을 흔든다.",
     "en": "A performer who weaves magic through song, aiding allies and unsettling foes."
+  },
+  "outfit": {
+    "tunic": "#7a3a8a",
+    "accent": "#e0c060",
+    "head": {
+      "shape": "cavalier",
+      "color": "#4a2a5a",
+      "form": {
+        "crest": "plume",
+        "accent": "#e8d06a"
+      }
+    },
+    "cloak": {
+      "color": "#c9a24a",
+      "form": {}
+    },
+    "parts": [
+      "strap",
+      "sash"
+    ]
   }
 }

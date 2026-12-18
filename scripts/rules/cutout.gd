@@ -134,9 +134,31 @@ static func look(c: Node) -> Dictionary:
 		"offhand": item_look(off),
 		"set": set_name,
 	}
+	apply_outfit(out, str(c.class_id))  # 클래스 기본 복장(2026-12-18)
 	Appearance.apply_to_look(out, appearance_of(c))  # 생성 화면에서 고른 외형(머리 모양·색·눈·수염·체형)
 	out["key"] = JSON.stringify(out)
 	return out
+
+
+## 클래스 기본 복장(2026-12-18 사용자 — 색만 다른 윗옷 대신 클래스 컨셉 옷, 클래스 데이터 outfit): 장비가 없는 칸(머리·망토·손·발)을
+## 그 모양으로 채우고, 갑옷이 없으면 로브(robe)·맨 윗몸(bare_chest), 덧옷 부품은 모습 outfit → scenes/battle/doll_outfit.gd. 장비를 입으면 장비가 이긴다.
+static func apply_outfit(out: Dictionary, class_id: String) -> void:
+	var o: Dictionary = RulesDB.get_entry("class", class_id).get("outfit", {})
+	if o.is_empty():
+		return
+	if o.has("tunic"):
+		out["tunic"] = str(o["tunic"])
+	out["outfit"] = {"parts": Array(o.get("parts", [])).duplicate(), "accent": str(o.get("accent", "#c9a24a"))}
+	for pair: Array in [["head", "head_look"], ["cloak", "cloak_look"], ["hands", "hands_look"], ["feet", "feet_look"]]:
+		if o.has(pair[0]) and (out.get(pair[1], {}) as Dictionary).is_empty() and not bool(out.get({"head": "helmet", "cloak": "cloak", "hands": "gloves", "feet": "boots"}[pair[0]], false)):
+			out[pair[1]] = (o[pair[0]] as Dictionary).duplicate(true)
+	if (out.get("armor", {}) as Dictionary).is_empty():
+		if bool(o.get("robe", false)):  # 긴 로브: 천 계열 로브 짜임(doll_armor.robe — 넓은 소매·허리 천·앞 자락)
+			out["armor"] = {"cover": ["torso", "upper_arm", "forearm"], "color": str(out["tunic"]), "material": "mat_cloth", "clothes": true,
+				"form": {"family": "robe", "rank": 1, "base": "padded_armor"}}
+		elif bool(o.get("bare_chest", false)):  # 맨 윗몸 + 짧은 털 자락 + 허리띠
+			out["armor"] = {"cover": ["skirt"], "color": str(o.get("skirt_color", "#8a7458")), "material": "mat_cloth", "clothes": true}
+			(out["outfit"]["parts"] as Array).append("belt")
 
 
 ## 생물의 외형(spec.appearance — 저장·불러오기는 spec 메타째). 없으면 {}(종족 기본 모습).
@@ -160,6 +182,7 @@ static func look_for(species_id: String, app: Dictionary, class_id: String = "",
 		"hands_look": {}, "feet_look": item_look(str(gear.get("feet", ""))),
 		"weapon": item_look(str(gear.get("weapon", ""))), "offhand": item_look(str(gear.get("offhand", ""))), "set": "melee",
 	}
+	apply_outfit(out, class_id)
 	Appearance.apply_to_look(out, app)
 	out["key"] = JSON.stringify(out)
 	return out

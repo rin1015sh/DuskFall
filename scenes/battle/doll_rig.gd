@@ -400,7 +400,8 @@ func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair:
 
 
 ## 눈(외형 eye_style → appearance.json eye_styles doll → 모습 eye_doll): 눈동자 상자 iris [가로, 세로] 도트, white = 바깥쪽 흰자 1도트(기본 켬, false = 끔),
-## lash = 위 속눈썹, lid = 내려온 눈꺼풀(졸린 눈), tilt = 바깥 끝 올림(도), brow = 눈썹 기울기(도, 안쪽이 내려감 — 0이면 눈썹 없음), y = 높이 보정(도트).
+## lash = 위 속눈썹, lid = 내려온 눈꺼풀(졸린 눈), tilt = 바깥 끝 올림(도), brow = 눈썹 기울기(도, 안쪽이 내려감 — 0이면 눈썹 없음), y = 높이 보정(도트),
+## glint = 눈동자 위 반짝임 1도트. 2026-12-18 사용자 '인게임에서도 눈이 바뀌게': 속눈썹·눈꺼풀·눈썹을 1도트 굵기로(0.6이면 화면에서 사라졌다).
 func _build_eyes(head: Node3D, hr: float, c: Vector3, m_eye: Material, hair: Color) -> void:
 	var dv: Dictionary = look.get("eye_doll", {})
 	var iris: Array = dv.get("iris", [1.0, 1.4])
@@ -422,13 +423,15 @@ func _build_eyes(head: Node3D, hr: float, c: Vector3, m_eye: Material, hair: Col
 			var wx := ex + sx * (w * 0.5 + 0.4)
 			var wz := sqrt(maxf(0.0, 1.0 - pow(ey / hr, 2) - pow(wx / hr, 2))) * hr * 0.95  # 머리 겉면(옆모습에서 튀어나오지 않게)
 			_box(head, Vector3(0.8, 0.8, 0.8), m_white, c + Vector3(wx, ey - minf(h, 1.2) * 0.2, wz - 0.25), Vector3(0, 0, tilt))
-		if bool(dv.get("lash", false)):
-			_box(head, Vector3(w + 1.0, 0.6, 1.0), m_lash, p + Vector3(sx * 0.3, h * 0.5 + 0.25, 0.05), Vector3(0, 0, tilt + sx * 10.0))
-		if bool(dv.get("lid", false)):
-			_box(head, Vector3(w + 0.6, 0.6, 1.05), m_lid, p + Vector3(0, h * 0.5 + 0.3, 0.05))
+		if bool(dv.get("glint", false)):  # 반짝임: 눈동자 위 바깥 1도트
+			_box(head, Vector3(0.7, 0.7, 0.6), m_white, p + Vector3(sx * w * 0.2, h * 0.25, 0.3))
+		if bool(dv.get("lash", false)):  # 바깥 끝 위로 삐친 속눈썹 1도트
+			_box(head, Vector3(1.0, 1.0, 1.0), m_lash, p + Vector3(sx * (w * 0.5 + 0.6), h * 0.5 + 0.4, 0.05))
+		if bool(dv.get("lid", false)):  # 눈동자 위를 덮는 눈꺼풀(1도트)
+			_box(head, Vector3(w + 0.8, 1.0, 1.05), m_lid, p + Vector3(0, h * 0.5 + 0.55, 0.08))  # 눈동자 바로 위(덮지 않게)
 		var bw := float(dv.get("brow", 0.0))
 		if bw != 0.0:
-			_box(head, Vector3(w + 1.0, 0.6, 1.0), m_brow, p + Vector3(sx * 0.2, h * 0.5 + 1.0, 0.0), Vector3(0, 0, sx * bw))
+			_box(head, Vector3(w + 1.2, 1.0, 1.0), m_brow, p + Vector3(sx * 0.2, h * 0.5 + 1.3, 0.0), Vector3(0, 0, sx * bw))
 
 
 ## 박쥐 날개 둘(사람 인형 악마도 씀): 관절 wing_r·wing_l — 뼈(앞 가장자리) + 뒤로 늘어진 막(두 장, 끝이 좁게)
@@ -760,6 +763,9 @@ func pose(name: String, t: float) -> void:
 		elif n.name != "tail":
 			n.rotation = Vector3.ZERO
 	j["hips"].position = Vector3(0, _d("leg", 24), 0)
+	for n: Node3D in j.values():
+		if n.has_meta("rest_pos"):
+			n.position = n.get_meta("rest_pos")  # <관절>_pos 키로 옮긴 관절을 제자리로(2026-12-18 숨쉬기)
 	root.rotation.y = _yaw(name, t)
 	var two: bool = j.has("weapon_r") and j["weapon_r"].has_meta("grip2")
 	var carry := _pole_carry(name)
@@ -777,6 +783,11 @@ func pose(name: String, t: float) -> void:
 		var v := _sample3(keys[id], tt, step)
 		if id == "hips_pos":
 			j["hips"].position += v
+		elif id.ends_with("_pos") and j.has(id.trim_suffix("_pos")):  # 관절 자리 이동(도트 단위 — 돌리지 않아 도트 모양이 그대로)
+			var jn: Node3D = j[id.trim_suffix("_pos")]
+			if not jn.has_meta("rest_pos"):
+				jn.set_meta("rest_pos", jn.position)
+			jn.position = Vector3(jn.get_meta("rest_pos")) + v
 		elif id == "spin":
 			continue
 		elif j.has(id):

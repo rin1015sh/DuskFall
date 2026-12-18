@@ -4,6 +4,14 @@
 > 지난 달 기록은 [archive/](archive/)로 옮긴다(달이 바뀌면 — 이 파일에는 최근 기록만, 2026-12-07 결정).
 > 규칙 결정은 [rules/changes/](rules/changes.md)(단계별), 아트 결정은 [art/ART_DIRECTION.md](art/ART_DIRECTION.md) '결정 기록', 맵 결정은 [maps/MAP_PIPELINE.md](maps/MAP_PIPELINE.md).
 
+## 2026-12-18
+
+### 레벨 업 선택지 설명·T 살펴보기·숨쉬기 서 있기·클래스 복장
+- 무엇: 레벨 업 창 선택지가 코드 id(예: 배틀 마스터 기법·워락 영창·드루이드 땅·레인저 적)로 나오던 것을 전 클래스 점검 — data/rules/choice_options.json(81개, ko/en 이름·설명·문양) + scenes/ui/choice_info.gd로 이름·아이콘·설명·용어 풀이. 기능·주문 단계에 설명 카드(level_up_detail.gd), 아이콘을 누르면 전투 화면 설명 카드(info_card.gd). T 단추는 설명 카드 위 작게, 툴팁도 T로 고정 — 모든 창에서. idle은 가슴 위치 숨쉬기(`<관절>_pos` 키), 인형 눈이 고른 눈 모양을 따름, 클래스 12종 기본 복장(outfit 데이터·doll_outfit.gd·깃 모자).
+- 왜: 사용자 요청. 옛 idle은 작은 관절 회전이 도트를 다시 찍어 몸이 일그러져 보였다. 첨부한다던 참고 그림은 세션에 없어 자연스러운 숨쉬기로 맞춤.
+- 확인: 테스트 1043개 통과(test_choice_info 새로, test_cutout 숨쉬기·복장), 데이터 검증 통과, 캡처 — 배틀 마스터 기법 이름·아이콘·설명 카드·작은 T 단추, idle 프레임, 눈 8종, 12클래스 앞·뒤 복장.
+- 남은 것: 손맛 확인(숨쉬기 폭·복장 모양), 참고 그림을 주면 idle 다시 맞춤.
+
 ## 2026-12-16
 
 ### 장치 세기 → 플래그(M9)

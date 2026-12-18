@@ -171,7 +171,10 @@
       }
     },
     {
-      "id": "patient_defense", "fx": {"theme": "guard"},
+      "id": "patient_defense",
+      "fx": {
+        "theme": "guard"
+      },
       "name": {
         "ko": "인내의 방어",
         "en": "Patient Defense"
@@ -541,7 +544,10 @@
           "source": "original"
         },
         {
-          "id": "ki_resonation_blast", "fx": {"family": "arcane"},
+          "id": "ki_resonation_blast",
+          "fx": {
+            "family": "arcane"
+          },
           "name": {
             "ko": "기 공명: 폭발",
             "en": "Ki Resonation: Blast"
@@ -940,7 +946,10 @@
           "source": "original"
         },
         {
-          "id": "fangs_of_the_fire_snake", "fx": {"family": "fire"},
+          "id": "fangs_of_the_fire_snake",
+          "fx": {
+            "family": "fire"
+          },
           "name": {
             "ko": "불뱀의 송곳니",
             "en": "Fangs of the Fire Snake"
@@ -978,7 +987,10 @@
           "source": "original"
         },
         {
-          "id": "fist_of_unbroken_air", "fx": {"family": "thunder"},
+          "id": "fist_of_unbroken_air",
+          "fx": {
+            "family": "thunder"
+          },
           "name": {
             "ko": "꺾이지 않는 바람의 주먹",
             "en": "Fist of Unbroken Air"
@@ -1076,7 +1088,10 @@
           "source": "original"
         },
         {
-          "id": "water_whip", "fx": {"family": "cold"},
+          "id": "water_whip",
+          "fx": {
+            "family": "cold"
+          },
           "name": {
             "ko": "물 채찍",
             "en": "Water Whip"
@@ -1478,11 +1493,29 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple", "shortsword"]
+    "weapon_training": [
+      "simple",
+      "shortsword"
+    ]
   },
   "glyph": "hand",
   "summary": {
     "ko": "몸을 단련해 맨손으로 싸우는 수도자. 빠르고 기(氣)를 다룬다.",
     "en": "A disciplined martial artist who strikes fast with fists and focus."
+  },
+  "outfit": {
+    "tunic": "#d8ccaa",
+    "accent": "#2f8a9a",
+    "head": {
+      "shape": "headband",
+      "color": "#2f8a9a"
+    },
+    "hands": {
+      "shape": "wraps",
+      "color": "#d8d0b8"
+    },
+    "parts": [
+      "sash"
+    ]
   }
 }

@@ -59,3 +59,8 @@
 - **아이템 아이콘(2026-12-12 2차)**: 장비 아이콘은 인형을 찍지 않고 같은 외형 데이터(Cutout.item_look — 모양·머리·코등이·폭·휨·form 부품·색)로 2D 도트를 그린다(docs/tech/ui.md 아이템 아이콘).
   장갑 모양(손바닥·굽은 손가락·엄지·건틀릿 손등 판)과 무릎 덮개 장화 = 무릎까지(덮개가 떠 보이지 않게)는 입은 인형에 그대로.
 
+## 숨쉬기 서 있기·눈·클래스 복장(2026-12-18)
+- idle·idle_2h(body_templates.json): 관절을 돌리지 않고 `chest_pos`(가슴 관절 위치 키 — doll_rig.pose가 `<관절>_pos` 키를 rest_pos 메타 기준으로 옮김)를 3.2초 고리로 1.3도트 들었다 내리고 어깨만 1~2° 따라 흔든다. 무릎·엉덩이·머리 회전 키 없음 — 작은 회전은 도트를 다시 찍으며 몸이 일그러져 보였다. test_cutout test_idle_breath_moves_chest_without_bending.
+- 눈(doll_rig._build_eyes): appearance.json eye_styles[].doll {iris [w,h], white, lid, lash, brow, tilt, glint} — 캐릭터 생성에서 고른 눈 모양이 인형에도 나온다. 눈꺼풀·눈썹·속눈썹은 1도트.
+- 클래스 기본 복장: 클래스 데이터 `outfit {tunic, accent, robe, bare_chest, skirt_color, head, cloak, hands, feet, parts}`(class.schema.json) → Cutout.apply_outfit이 비어 있는 장비 칸만 채운다(장비를 입으면 장비가 이김; robe = 갑옷 없을 때 천 로브, bare_chest = 맨몸 + 치마·허리띠). 덧옷 부품은 scenes/battle/doll_outfit.gd(tabard·emblem_sun·strap·straps_x·scarf·leaves·quiver·pouches·fur_mantle·sash·belt), 머리 모양 cavalier(깃 모자)는 doll_gear.
+

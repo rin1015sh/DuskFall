@@ -729,7 +729,10 @@
           "source": "original"
         },
         {
-          "id": "tides_of_chaos", "fx": {"theme": "arcane"},
+          "id": "tides_of_chaos",
+          "fx": {
+            "theme": "arcane"
+          },
           "name": {
             "ko": "혼돈의 물결",
             "en": "Tides of Chaos"
@@ -935,7 +938,11 @@
           "source": "original"
         },
         {
-          "id": "hound_of_ill_omen", "fx": {"theme": "poof", "family": "necrotic"},
+          "id": "hound_of_ill_omen",
+          "fx": {
+            "theme": "poof",
+            "family": "necrotic"
+          },
           "name": {
             "ko": "불길한 징조의 사냥개",
             "en": "Hound of Ill Omen"
@@ -1062,5 +1069,24 @@
   "summary": {
     "ko": "핏속에 마법을 타고난 술사. 주문을 비틀어 다르게 쓴다.",
     "en": "A caster born with magic in the blood, bending spells to their will."
+  },
+  "outfit": {
+    "tunic": "#9a3424",
+    "accent": "#e0a040",
+    "robe": true,
+    "head": {
+      "shape": "circlet",
+      "color": "#d8b04a",
+      "form": {
+        "accent": "#ff7a3a"
+      }
+    },
+    "cloak": {
+      "color": "#5a1e18",
+      "form": {
+        "mantle": "mantle"
+      }
+    },
+    "parts": []
   }
 }

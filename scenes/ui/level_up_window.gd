@@ -18,6 +18,9 @@ const Doll := preload("res://scenes/battle/doll_rig.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
 const FeatPage := preload("res://scenes/ui/level_up_feat_page.gd")
+const Detail := preload("res://scenes/ui/level_up_detail.gd")
+const ChoiceInfo := preload("res://scenes/ui/choice_info.gd")
+const InfoCard := preload("res://scenes/ui/info_card.gd")
 
 const STEP_NAMES := {"class": ["레벨 업", "Level Up"], "subclass": ["하위 직업", "Subclass"], "features": ["기능 선택", "Features"],
 	"feat": ["재주", "Feat"], "spells": ["주문", "Spells"], "prepare": ["주문 준비", "Prepare Spells"], "summary": ["확인", "Review"]}
@@ -32,6 +35,7 @@ var _plan: Dictionary = {}
 var _choices: Array = []
 var _feat_cache: Dictionary = {}  # 클래스 → feat_choices
 var _info: Dictionary = {}  # 미리보기(새 HP·방어도·능력치·새 기능·새 주문)
+var _focus: Dictionary = {}  # 옆 설명 창에 보일 칸(level_up_detail.gd)
 var mc_open := false  # 멀티클래스 고르기 창(직업 단계 왼쪽 위 버튼 — 2026-12-06 BG3식, 기본은 지금 직업 바로 올리기)
 
 var _steps_box: VBoxContainer
@@ -71,6 +75,7 @@ func open(w: Dictionary, who: Node) -> void:
 
 
 func _set_class(cid: String) -> void:
+	_focus = {}
 	picks = Plan.default_picks(c, cid)
 	_plan = Plan.plan(c, cid)
 	_choices = Plan.choices(c, cid, str(picks["subclass"]))
@@ -290,6 +295,8 @@ func _goto(s: String) -> void:
 		visited["feat"] = true
 		FeatPage.choose(self, s.trim_prefix("feat:"))
 		return
+	if step != s:
+		_focus = {}
 	step = s
 	visited[s] = true
 	_refresh()
@@ -377,9 +384,13 @@ func _refresh() -> void:
 	for ch in _detail_body.get_children():
 		_detail_body.remove_child(ch)
 		ch.queue_free()
-	_detail.visible = step == "feat"
-	_doll_rect.get_parent().visible = step != "feat"
+	var side := step == "feat" or Detail.wanted(self)  # 인형 자리에 설명 창(BG3)
+	_detail.visible = side
+	_doll_rect.get_parent().visible = not side
+	InfoCard.close_popup(self)
 	call("_page_" + step)
+	if Detail.wanted(self):
+		Detail.fill(self, _detail_body)
 	_build_right()
 	_doll.apply_look(Cutout.look(c))
 	_doll_vp.size = _doll.canvas_px()
@@ -519,18 +530,6 @@ func _feature_list(feats: Array, lv: int) -> String:
 	return " · ".join(names)
 
 
-## 고르는 기능 선택지 이름
-func _option_name(kind: String, id: String) -> String:
-	match kind:
-		"feat":
-			return UiText.name_of(RulesDB.get_entry("feat", id).get("name", {"ko": id, "en": id}))
-		"spell_pick":
-			return UiText.name_of(RulesDB.get_entry("spell", id).get("name", {"ko": id, "en": id}))
-		"expertise", "skill":
-			return CC._tn(CC.SKILL_NAMES[id]) if CC.SKILL_NAMES.has(id) else id
-	return UiText.choice_name(id)
-
-
 ## 여러 개 고르기: 넘치면 가장 먼저 고른 것을 뺀다
 static func toggle_many(list: Array, id: String, n: int) -> Array:
 	var out := list.duplicate()
@@ -596,6 +595,7 @@ func _page_overview() -> void:
 			var ic := _glyph("feature:" + str(fids[i]))
 			ic.custom_minimum_size = Vector2(34, 34)
 			ic.tooltip_text = str(_info["features"][i])
+			InfoCard.clickable(ic, self, world, c, "feature:" + str(fids[i]))  # 누르면 전투 화면 설명 창
 			fl.add_child(ic)
 		fs.add_child(_center_label(" · ".join(_info["features"]), 12, S.TEXT))
 	if _plan["new_class"]:
@@ -624,6 +624,7 @@ func _page_overview() -> void:
 			var ic := _glyph("spell:" + sp)
 			ic.custom_minimum_size = Vector2(30, 30)
 			ic.tooltip_text = UiText.name_of(RulesDB.get_entry("spell", sp).get("name", {"ko": sp, "en": sp}))
+			InfoCard.clickable(ic, self, world, c, "spell:" + sp)
 			sg.add_child(ic)
 	var todo: Array = []
 	if not (_plan.get("subclass_options", []) as Array).is_empty():
@@ -740,15 +741,21 @@ func _page_features() -> void:
 		for o: Variant in ch["options"]:
 			var oid := str(o)
 			var on: bool = (oid in cur) if ch["many"] else oid == str(cur)
-			var icon: Control = _glyph("spell:" + oid) if ch["kind"] == "spell_pick" else null
 			var fid := str(ch["id"])
+			var kind := str(ch["kind"])
+			var ci := ChoiceInfo.info(kind, fid, oid)  # 이름·아이콘(id 그대로 보이지 않게 — 2026-12-18)
+			var icon: Control = _glyph(str(ci["icon"]))
 			var many: bool = ch["many"]
-			g.add_child(_card(icon, _option_name(str(ch["kind"]), oid), on, func() -> void:
+			g.add_child(_card(icon, str(ci["name"]), on, func() -> void:
+				var was: bool = (oid in picks["choices"].get(fid, [])) if many else str(picks["choices"].get(fid, "")) == oid
+				var focused := str(_focus.get("oid", "")) == oid and str(_focus.get("fid", "")) == fid
+				_focus = {"kind": kind, "fid": fid, "oid": oid}
 				if many:
-					picks["choices"][fid] = toggle_many(picks["choices"].get(fid, []), oid, n)
+					if not was or focused:  # 고른 칸을 처음 누르면 설명만, 한 번 더 누르면 빼기
+						picks["choices"][fid] = toggle_many(picks["choices"].get(fid, []), oid, n)
 				else:
 					picks["choices"][fid] = oid
-				_refresh(), 84.0 if icon != null else 84.0))
+				_refresh(), 76.0, str(ci["name"])))
 
 
 func _page_feat() -> void:
@@ -785,7 +792,9 @@ func _page_spells() -> void:
 			var nm := UiText.name_of(e.get("name", {"ko": sid, "en": sid}))
 			var lv := int(e.get("level", 0))
 			g.add_child(_card(_glyph("spell:" + sid), nm, sid in picks[key], func() -> void:
-				picks[key] = toggle_many(picks[key], sid, n)
+				if not (sid in picks[key]) or str(_focus.get("action", "")) == "spell:" + sid:
+					picks[key] = toggle_many(picks[key], sid, n)
+				_focus = {"action": "spell:" + sid}
 				_refresh(), 66.0, "%s — %s" % [nm, T("소마법", "Cantrip") if lv == 0 else T("%d레벨", "Level %d") % lv]))
 
 
@@ -798,6 +807,7 @@ func _swap_section() -> void:
 	for sid: String in _plan["swap_out_pool"]:
 		var nm := UiText.name_of(RulesDB.get_entry("spell", sid).get("name", {"ko": sid, "en": sid}))
 		g.add_child(_card(_glyph("spell:" + sid), nm, sid == str(picks.get("swap_out", "")), func() -> void:
+			_focus = {"action": "spell:" + sid}
 			picks["swap_out"] = "" if picks.get("swap_out", "") == sid else sid
 			if picks["swap_out"] == "":
 				picks["swap_in"] = ""
@@ -812,6 +822,7 @@ func _swap_section() -> void:
 		var e := RulesDB.get_entry("spell", sid)
 		var nm := UiText.name_of(e.get("name", {"ko": sid, "en": sid}))
 		g2.add_child(_card(_glyph("spell:" + sid), nm, sid == str(picks.get("swap_in", "")), func() -> void:
+			_focus = {"action": "spell:" + sid}
 			picks["swap_in"] = "" if picks.get("swap_in", "") == sid else sid
 			_refresh(), 66.0, "%s — %s" % [nm, T("%d레벨", "Level %d") % int(e.get("level", 0))]))
 
@@ -838,7 +849,9 @@ func _page_prepare() -> void:
 		var e := RulesDB.get_entry("spell", sid)
 		var nm := UiText.name_of(e.get("name", {"ko": sid, "en": sid}))
 		g.add_child(_card(_glyph("spell:" + sid), nm, sid in picks["prepare"], func() -> void:
-			picks["prepare"] = toggle_many(picks["prepare"], sid, n)
+			if not (sid in picks["prepare"]) or str(_focus.get("action", "")) == "spell:" + sid:
+				picks["prepare"] = toggle_many(picks["prepare"], sid, n)
+			_focus = {"action": "spell:" + sid}
 			_refresh(), 66.0, "%s — %s" % [nm, T("%d레벨", "Level %d") % int(e.get("level", 0))]))
 
 
@@ -873,7 +886,7 @@ func _page_summary() -> void:
 		var g := _grid(6)
 		for sid: String in sps:
 			var nm := UiText.name_of(RulesDB.get_entry("spell", sid).get("name", {"ko": sid, "en": sid}))
-			g.add_child(_card(_glyph("spell:" + sid), nm, false, func() -> void: pass, 54.0))
+			g.add_child(_card(_glyph("spell:" + sid), nm, false, func() -> void: InfoCard.popup(self, InfoCard.from_action(world, c, "spell:" + sid)), 54.0))
 
 
 func _build_right() -> void:
@@ -928,12 +941,21 @@ func _build_right() -> void:
 	var feats: Array = _info.get("features", [])
 	if not feats.is_empty():
 		_right_box.add_child(S.section(T("새 특성", "New Features"), 14))
-		var fl := Label.new()
-		fl.text = " · ".join(feats.slice(0, 14))
-		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		fl.custom_minimum_size = Vector2(240, 0)
-		fl.add_theme_font_size_override("font_size", 12)
-		_right_box.add_child(fl)
+		var fids: Array = _info.get("feature_ids", [])
+		for i in mini(feats.size(), 14):  # 아이콘 + 이름 — 누르면 전투 화면 설명 창(2026-12-18)
+			var chip := HBoxContainer.new()
+			chip.add_theme_constant_override("separation", 6)
+			var ic := _glyph("feature:" + str(fids[i]))
+			ic.custom_minimum_size = Vector2(26, 26)
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			chip.add_child(ic)
+			var fl := Label.new()
+			fl.text = str(feats[i])
+			fl.add_theme_font_size_override("font_size", 12)
+			chip.add_child(fl)
+			chip.tooltip_text = str(feats[i])
+			InfoCard.clickable(chip, self, world, c, "feature:" + str(fids[i]))
+			_right_box.add_child(chip)
 	var sps: Array = _info.get("spells", [])
 	if not sps.is_empty():
 		_right_box.add_child(S.section(T("새 주문", "New Spells"), 14))
@@ -945,6 +967,7 @@ func _build_right() -> void:
 			var ic := _glyph("spell:" + sp)
 			ic.custom_minimum_size = Vector2(34, 34)
 			ic.tooltip_text = UiText.name_of(RulesDB.get_entry("spell", sp).get("name", {"ko": sp, "en": sp}))
+			InfoCard.clickable(ic, self, world, c, "spell:" + sp)
 			sg.add_child(ic)
 	if _info.has("error"):
 		var er := Label.new()

@@ -1,0 +1,1221 @@
+{
+  "schema": "choice_option_v1",
+  "note_ko": "고르는 기능(choice_kind option)의 선택지 이름·설명·문양(2026-12-18 — 레벨 업·생성 화면에 id가 그대로 보이던 것). group = 기능 id(뒤 _숫자 뺀 것), option = 선택지 값. 효과는 클래스 데이터 choice_grants가 정하고, 여기는 보이는 글만.",
+  "options": [
+    {
+      "id": "bestial_heart__bear",
+      "group": "bestial_heart",
+      "option": "bear",
+      "name": {
+        "ko": "곰의 심장",
+        "en": "Heart of the Bear"
+      },
+      "desc": {
+        "ko": "분노 중 정신 피해를 뺀 모든 피해에 저항. 굽히지 않는 흉포함: 분노마다 한 번 행동으로 1d8 + 건강 수정치만큼 회복.",
+        "en": "While raging, Resistance to all damage except Psychic. Unyielding Ferocity: once per rage, use an action to regain 1d8 + Constitution modifier HP."
+      },
+      "glyph": "paw",
+      "source": "original"
+    },
+    {
+      "id": "bestial_heart__eagle",
+      "group": "bestial_heart",
+      "option": "eagle",
+      "name": {
+        "ko": "독수리의 심장",
+        "en": "Heart of the Eagle"
+      },
+      "desc": {
+        "ko": "분노 중 나를 노리는 기회 공격이 불리, 질주를 보너스 행동으로. 급강하 일격: 낮은 곳의 적에게 뛰어내려 무기 공격 + 넘어짐.",
+        "en": "While raging, opportunity attacks against you have Disadvantage and you can Dash as a bonus action. Diving Strike: leap down onto a lower enemy for a weapon attack that knocks it Prone."
+      },
+      "glyph": "wing",
+      "source": "original"
+    },
+    {
+      "id": "bestial_heart__elk",
+      "group": "bestial_heart",
+      "option": "elk",
+      "name": {
+        "ko": "엘크의 심장",
+        "en": "Heart of the Elk"
+      },
+      "desc": {
+        "ko": "분노 중 이동 +3칸. 원초의 쇄도: 6칸 돌진, 지나는 적마다 1d4 + 근력 피해, 근력 내성 실패 시 넘어짐.",
+        "en": "While raging, +3 tiles movement. Primal Stampede: charge 6 tiles, dealing 1d4 + Strength to each enemy in the way; a failed Strength save knocks them Prone."
+      },
+      "glyph": "chevrons",
+      "source": "original"
+    },
+    {
+      "id": "bestial_heart__tiger",
+      "group": "bestial_heart",
+      "option": "tiger",
+      "name": {
+        "ko": "호랑이의 심장",
+        "en": "Heart of the Tiger"
+      },
+      "desc": {
+        "ko": "분노 중 도약 거리 +3칸. 피의 갈망: 옆 적 3명까지 무기 피해 절반 + 출혈.",
+        "en": "While raging, +3 tiles jump distance. Tiger's Bloodlust: up to 3 adjacent enemies take half weapon damage and start Bleeding."
+      },
+      "glyph": "sweep",
+      "source": "original"
+    },
+    {
+      "id": "bestial_heart__wolf",
+      "group": "bestial_heart",
+      "option": "wolf",
+      "name": {
+        "ko": "늑대의 심장",
+        "en": "Heart of the Wolf"
+      },
+      "desc": {
+        "ko": "분노 중 내 1칸 안의 적을 아군이 근접 공격하면 유리. 선동의 울부짖음: 6칸 안 아군의 다음 턴 이동 +2칸.",
+        "en": "While raging, allies have Advantage on melee attacks against enemies within 1 tile of you. Inciting Howl: allies within 6 tiles get +2 tiles movement on their next turn."
+      },
+      "glyph": "voice",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__bear",
+      "group": "animal_aspect",
+      "option": "bear",
+      "name": {
+        "ko": "곰의 면모",
+        "en": "Aspect of the Bear"
+      },
+      "desc": {
+        "ko": "근력 판정이 유리하다.",
+        "en": "Advantage on Strength checks."
+      },
+      "glyph": "paw",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__chimpanzee",
+      "group": "animal_aspect",
+      "option": "chimpanzee",
+      "name": {
+        "ko": "침팬지의 면모",
+        "en": "Aspect of the Chimpanzee"
+      },
+      "desc": {
+        "ko": "낙하 피해에 저항.",
+        "en": "Resistance to falling damage."
+      },
+      "glyph": "jump",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__crocodile",
+      "group": "animal_aspect",
+      "option": "crocodile",
+      "name": {
+        "ko": "악어의 면모",
+        "en": "Aspect of the Crocodile"
+      },
+      "desc": {
+        "ko": "물·진흙 표면에서 턴을 시작하면 이동 +2칸.",
+        "en": "Start your turn in water or mud: +2 tiles movement."
+      },
+      "glyph": "waves",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__eagle",
+      "group": "animal_aspect",
+      "option": "eagle",
+      "name": {
+        "ko": "독수리의 면모",
+        "en": "Aspect of the Eagle"
+      },
+      "desc": {
+        "ko": "암시야 8칸(12m), 지각 판정 유리.",
+        "en": "Darkvision 8 tiles (12 m) and Advantage on Perception checks."
+      },
+      "glyph": "eye",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__elk",
+      "group": "animal_aspect",
+      "option": "elk",
+      "name": {
+        "ko": "엘크의 면모",
+        "en": "Aspect of the Elk"
+      },
+      "desc": {
+        "ko": "나와 12칸 안의 아군 이동 +1칸.",
+        "en": "Allies within 12 tiles of you gain +1 tile movement."
+      },
+      "glyph": "chevrons",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__honey_badger",
+      "group": "animal_aspect",
+      "option": "honey_badger",
+      "name": {
+        "ko": "벌꿀오소리의 면모",
+        "en": "Aspect of the Honey Badger"
+      },
+      "desc": {
+        "ko": "턴 시작에 중독·공포·매혹 상태면 50% 확률로 횟수를 쓰지 않고 분노.",
+        "en": "At the start of your turn, if Poisoned, Frightened or Charmed, 50% chance to Rage without spending a use."
+      },
+      "glyph": "skull",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__stallion",
+      "group": "animal_aspect",
+      "option": "stallion",
+      "name": {
+        "ko": "종마의 면모",
+        "en": "Aspect of the Stallion"
+      },
+      "desc": {
+        "ko": "질주하면 임시 HP = 바바리안 레벨 × 2.",
+        "en": "When you Dash, gain temporary HP equal to twice your Barbarian level."
+      },
+      "glyph": "chevrons",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__tiger",
+      "group": "animal_aspect",
+      "option": "tiger",
+      "name": {
+        "ko": "호랑이의 면모",
+        "en": "Aspect of the Tiger"
+      },
+      "desc": {
+        "ko": "출혈·중독 대상에게 명중하면 피해 + 근력 수정치. 생존 숙련.",
+        "en": "Hits against Bleeding or Poisoned targets deal + Strength modifier damage. Survival proficiency."
+      },
+      "glyph": "sweep",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__wolf",
+      "group": "animal_aspect",
+      "option": "wolf",
+      "name": {
+        "ko": "늑대의 면모",
+        "en": "Aspect of the Wolf"
+      },
+      "desc": {
+        "ko": "나와 12칸 안 아군의 은신 판정 + 내 민첩 수정치.",
+        "en": "Allies within 12 tiles add your Dexterity modifier to Stealth checks."
+      },
+      "glyph": "eye_slash",
+      "source": "original"
+    },
+    {
+      "id": "animal_aspect__wolverine",
+      "group": "animal_aspect",
+      "option": "wolverine",
+      "name": {
+        "ko": "울버린의 면모",
+        "en": "Aspect of the Wolverine"
+      },
+      "desc": {
+        "ko": "출혈·중독 대상을 공격하면 2턴 동안 불구.",
+        "en": "Attacking a Bleeding or Poisoned target Maims it for 2 turns."
+      },
+      "glyph": "hamstring",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__arctic",
+      "group": "circle_land_spells",
+      "option": "arctic",
+      "name": {
+        "ko": "극지의 땅",
+        "en": "Arctic Land"
+      },
+      "desc": {
+        "ko": "극지의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Arctic spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "snowflake",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__coast",
+      "group": "circle_land_spells",
+      "option": "coast",
+      "name": {
+        "ko": "해안의 땅",
+        "en": "Coast Land"
+      },
+      "desc": {
+        "ko": "해안의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Coast spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "waves",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__desert",
+      "group": "circle_land_spells",
+      "option": "desert",
+      "name": {
+        "ko": "사막의 땅",
+        "en": "Desert Land"
+      },
+      "desc": {
+        "ko": "사막의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Desert spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "sun",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__forest",
+      "group": "circle_land_spells",
+      "option": "forest",
+      "name": {
+        "ko": "숲의 땅",
+        "en": "Forest Land"
+      },
+      "desc": {
+        "ko": "숲의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Forest spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "leaf",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__grassland",
+      "group": "circle_land_spells",
+      "option": "grassland",
+      "name": {
+        "ko": "초원의 땅",
+        "en": "Grassland Land"
+      },
+      "desc": {
+        "ko": "초원의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Grassland spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "wind",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__mountain",
+      "group": "circle_land_spells",
+      "option": "mountain",
+      "name": {
+        "ko": "산의 땅",
+        "en": "Mountain Land"
+      },
+      "desc": {
+        "ko": "산의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Mountain spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "mountain",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__swamp",
+      "group": "circle_land_spells",
+      "option": "swamp",
+      "name": {
+        "ko": "늪의 땅",
+        "en": "Swamp Land"
+      },
+      "desc": {
+        "ko": "늪의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Swamp spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "drops",
+      "source": "original"
+    },
+    {
+      "id": "circle_land_spells__underdark",
+      "group": "circle_land_spells",
+      "option": "underdark",
+      "name": {
+        "ko": "지하의 땅",
+        "en": "Underdark Land"
+      },
+      "desc": {
+        "ko": "지하의 땅에 맞는 주문을 3·5·7·9레벨에 항상 준비한다(준비 수에 들지 않음).",
+        "en": "Always have the Underdark spells prepared at levels 3, 5, 7 and 9 (they don't count against prepared spells)."
+      },
+      "glyph": "web",
+      "source": "original"
+    },
+    {
+      "id": "favoured_enemy__bounty_hunter",
+      "group": "favoured_enemy",
+      "option": "bounty_hunter",
+      "name": {
+        "ko": "현상금 사냥꾼",
+        "en": "Bounty Hunter"
+      },
+      "desc": {
+        "ko": "조사 숙련. 내 옭아매는 일격의 내성 굴림이 불리.",
+        "en": "Investigation proficiency. Creatures have Disadvantage on saves against your Ensnaring Strike."
+      },
+      "glyph": "chains",
+      "source": "original"
+    },
+    {
+      "id": "favoured_enemy__keeper_of_the_veil",
+      "group": "favoured_enemy",
+      "option": "keeper_of_the_veil",
+      "name": {
+        "ko": "장막의 수호자",
+        "en": "Keeper of the Veil"
+      },
+      "desc": {
+        "ko": "비전 숙련. 악과 선으로부터 보호를 항상 준비.",
+        "en": "Arcana proficiency. Protection from Evil and Good is always prepared."
+      },
+      "glyph": "dome",
+      "source": "original"
+    },
+    {
+      "id": "favoured_enemy__mage_breaker",
+      "group": "favoured_enemy",
+      "option": "mage_breaker",
+      "name": {
+        "ko": "마법 파괴자",
+        "en": "Mage Breaker"
+      },
+      "desc": {
+        "ko": "비전 숙련. 진실의 일격을 자유롭게 시전.",
+        "en": "Arcana proficiency. Cast True Strike at will."
+      },
+      "glyph": "crosshair",
+      "source": "original"
+    },
+    {
+      "id": "favoured_enemy__ranger_knight",
+      "group": "favoured_enemy",
+      "option": "ranger_knight",
+      "name": {
+        "ko": "레인저 기사",
+        "en": "Ranger Knight"
+      },
+      "desc": {
+        "ko": "역사 숙련. 중갑 숙련.",
+        "en": "History proficiency. Heavy armour proficiency."
+      },
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "favoured_enemy__sanctified_stalker",
+      "group": "favoured_enemy",
+      "option": "sanctified_stalker",
+      "name": {
+        "ko": "성별된 추적자",
+        "en": "Sanctified Stalker"
+      },
+      "desc": {
+        "ko": "종교 숙련. 신성한 불꽃을 자유롭게 시전.",
+        "en": "Religion proficiency. Cast Sacred Flame at will."
+      },
+      "glyph": "sun",
+      "source": "original"
+    },
+    {
+      "id": "natural_explorer__beast_tamer",
+      "group": "natural_explorer",
+      "option": "beast_tamer",
+      "name": {
+        "ko": "짐승 조련사",
+        "en": "Beast Tamer"
+      },
+      "desc": {
+        "ko": "사역마 찾기를 자유롭게 시전.",
+        "en": "Cast Find Familiar at will."
+      },
+      "glyph": "paw",
+      "source": "original"
+    },
+    {
+      "id": "natural_explorer__urban_tracker",
+      "group": "natural_explorer",
+      "option": "urban_tracker",
+      "name": {
+        "ko": "도시 추적자",
+        "en": "Urban Tracker"
+      },
+      "desc": {
+        "ko": "손재주 숙련.",
+        "en": "Sleight of Hand proficiency."
+      },
+      "glyph": "hand",
+      "source": "original"
+    },
+    {
+      "id": "natural_explorer__wasteland_cold",
+      "group": "natural_explorer",
+      "option": "wasteland_cold",
+      "name": {
+        "ko": "황무지 방랑자: 냉기",
+        "en": "Wasteland Wanderer: Cold"
+      },
+      "desc": {
+        "ko": "냉기 피해 저항.",
+        "en": "Resistance to Cold damage."
+      },
+      "glyph": "snowflake",
+      "source": "original"
+    },
+    {
+      "id": "natural_explorer__wasteland_fire",
+      "group": "natural_explorer",
+      "option": "wasteland_fire",
+      "name": {
+        "ko": "황무지 방랑자: 화염",
+        "en": "Wasteland Wanderer: Fire"
+      },
+      "desc": {
+        "ko": "화염 피해 저항.",
+        "en": "Resistance to Fire damage."
+      },
+      "glyph": "flame",
+      "source": "original"
+    },
+    {
+      "id": "natural_explorer__wasteland_poison",
+      "group": "natural_explorer",
+      "option": "wasteland_poison",
+      "name": {
+        "ko": "황무지 방랑자: 독",
+        "en": "Wasteland Wanderer: Poison"
+      },
+      "desc": {
+        "ko": "독 피해 저항.",
+        "en": "Resistance to Poison damage."
+      },
+      "glyph": "drop",
+      "source": "original"
+    },
+    {
+      "id": "hunters_prey__colossus_slayer",
+      "group": "hunters_prey",
+      "option": "colossus_slayer",
+      "name": {
+        "ko": "거상 학살자",
+        "en": "Colossus Slayer"
+      },
+      "desc": {
+        "ko": "턴당 한 번, HP가 줄어든 대상에게 무기로 명중하면 피해 +1d8.",
+        "en": "Once per turn, your weapon hit deals an extra 1d8 damage to a target that is missing HP."
+      },
+      "glyph": "sword",
+      "source": "original"
+    },
+    {
+      "id": "hunters_prey__giant_killer",
+      "group": "hunters_prey",
+      "option": "giant_killer",
+      "name": {
+        "ko": "거인 사냥꾼",
+        "en": "Giant Killer"
+      },
+      "desc": {
+        "ko": "큰 크기 이상의 생물이 1칸 안에서 나를 공격하면 반응으로 근접 공격.",
+        "en": "When a Large or bigger creature within 1 tile attacks you, use your reaction to make a melee attack against it."
+      },
+      "glyph": "counter",
+      "source": "original"
+    },
+    {
+      "id": "hunters_prey__horde_breaker",
+      "group": "hunters_prey",
+      "option": "horde_breaker",
+      "name": {
+        "ko": "무리 파괴자",
+        "en": "Horde Breaker"
+      },
+      "desc": {
+        "ko": "턴당 한 번, 무기 공격 뒤 1칸 안의 다른 적에게 한 번 더 공격(자동).",
+        "en": "Once per turn, after a weapon attack, automatically attack another enemy within 1 tile."
+      },
+      "glyph": "sweep",
+      "source": "original"
+    },
+    {
+      "id": "defensive_tactics__escape_the_horde",
+      "group": "defensive_tactics",
+      "option": "escape_the_horde",
+      "name": {
+        "ko": "무리 탈출",
+        "en": "Escape the Horde"
+      },
+      "desc": {
+        "ko": "나를 노리는 기회 공격이 불리.",
+        "en": "Opportunity attacks against you have Disadvantage."
+      },
+      "glyph": "chevrons",
+      "source": "original"
+    },
+    {
+      "id": "defensive_tactics__steel_will",
+      "group": "defensive_tactics",
+      "option": "steel_will",
+      "name": {
+        "ko": "강철 의지",
+        "en": "Steel Will"
+      },
+      "desc": {
+        "ko": "공포 상태에 대한 내성 굴림이 유리.",
+        "en": "Advantage on saving throws against being Frightened."
+      },
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "defensive_tactics__multiattack_defense",
+      "group": "defensive_tactics",
+      "option": "multiattack_defense",
+      "name": {
+        "ko": "다중 공격 방어",
+        "en": "Multiattack Defence"
+      },
+      "desc": {
+        "ko": "나를 공격한 적은 다음 턴 시작까지 나에게 하는 이후 공격이 −4.",
+        "en": "A creature that attacks you takes −4 to further attacks against you until the start of its next turn."
+      },
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "gathered_swarm__jellyfish",
+      "group": "gathered_swarm",
+      "option": "jellyfish",
+      "name": {
+        "ko": "해파리 구름",
+        "en": "Cloud of Jellyfish"
+      },
+      "desc": {
+        "ko": "턴당 한 번 무기 명중 뒤 반응으로 1d6 번개 피해(사냥꾼의 표식 대상 +1d6). 건강 내성 실패 시 대상은 반응을 쓸 수 없다.",
+        "en": "Once per turn after a weapon hit, use your reaction for 1d6 Lightning damage (+1d6 vs Hunter's Mark target). On a failed Constitution save the target can't take reactions."
+      },
+      "glyph": "bolt",
+      "source": "original"
+    },
+    {
+      "id": "gathered_swarm__moths",
+      "group": "gathered_swarm",
+      "option": "moths",
+      "name": {
+        "ko": "나방 떼",
+        "en": "Flurry of Moths"
+      },
+      "desc": {
+        "ko": "턴당 한 번 무기 명중 뒤 반응으로 1d6 정신 피해(사냥꾼의 표식 대상 +1d6). 건강 내성 실패 시 1턴 실명.",
+        "en": "Once per turn after a weapon hit, use your reaction for 1d6 Psychic damage (+1d6 vs Hunter's Mark target). On a failed Constitution save the target is Blinded for 1 turn."
+      },
+      "glyph": "wing",
+      "source": "original"
+    },
+    {
+      "id": "gathered_swarm__bees",
+      "group": "gathered_swarm",
+      "option": "bees",
+      "name": {
+        "ko": "벌 군단",
+        "en": "Legion of Bees"
+      },
+      "desc": {
+        "ko": "턴당 한 번 무기 명중 뒤 반응으로 1d6 관통 피해(사냥꾼의 표식 대상 +1d6). 근력 내성 실패 시 3칸 밀려난다.",
+        "en": "Once per turn after a weapon hit, use your reaction for 1d6 Piercing damage (+1d6 vs Hunter's Mark target). On a failed Strength save the target is pushed 3 tiles."
+      },
+      "glyph": "spore",
+      "source": "original"
+    },
+    {
+      "id": "metamagic__twinned",
+      "group": "metamagic",
+      "option": "twinned",
+      "name": {
+        "ko": "쌍둥이 주문",
+        "en": "Twinned Spell"
+      },
+      "desc": {
+        "ko": "한 생물만 노리는 주문이 한 생물을 더 노린다. 마법 점수 = 슬롯 레벨(소마법 1).",
+        "en": "A spell that targets only one creature targets a second one. Costs sorcery points equal to the spell slot level (1 for cantrips)."
+      },
+      "glyph": "swap",
+      "source": "original"
+    },
+    {
+      "id": "metamagic__quickened",
+      "group": "metamagic",
+      "option": "quickened",
+      "name": {
+        "ko": "빠른 주문",
+        "en": "Quickened Spell"
+      },
+      "desc": {
+        "ko": "행동 주문을 보너스 행동으로 시전. 마법 점수 3. 3레벨부터.",
+        "en": "Cast an action spell as a bonus action. 3 sorcery points. From level 3."
+      },
+      "glyph": "chevrons",
+      "source": "original"
+    },
+    {
+      "id": "metamagic__distant",
+      "group": "metamagic",
+      "option": "distant",
+      "name": {
+        "ko": "원거리 주문",
+        "en": "Distant Spell"
+      },
+      "desc": {
+        "ko": "주문 사거리 +50%, 접촉 주문은 6칸(9m). 마법 점수 1.",
+        "en": "Spell range +50%; touch spells reach 6 tiles (9 m). 1 sorcery point."
+      },
+      "glyph": "arrow",
+      "source": "original"
+    },
+    {
+      "id": "metamagic__heightened",
+      "group": "metamagic",
+      "option": "heightened",
+      "name": {
+        "ko": "고양된 주문",
+        "en": "Heightened Spell"
+      },
+      "desc": {
+        "ko": "대상이 주문의 내성 굴림에 불리. 마법 점수 3. 3레벨부터.",
+        "en": "Targets have Disadvantage on saves against the spell. 3 sorcery points. From level 3."
+      },
+      "glyph": "up_arrows",
+      "source": "original"
+    },
+    {
+      "id": "metamagic__extended",
+      "group": "metamagic",
+      "option": "extended",
+      "name": {
+        "ko": "연장된 주문",
+        "en": "Extended Spell"
+      },
+      "desc": {
+        "ko": "지속 시간 2배(1분 이상인 주문). 마법 점수 1.",
+        "en": "Double the duration of a spell lasting 1 minute or more. 1 sorcery point."
+      },
+      "glyph": "spiral",
+      "source": "original"
+    },
+    {
+      "id": "metamagic__careful",
+      "group": "metamagic",
+      "option": "careful",
+      "name": {
+        "ko": "신중한 주문",
+        "en": "Careful Spell"
+      },
+      "desc": {
+        "ko": "범위 내성 주문에서 범위 안 아군 모두 내성에 자동 성공하고 피해를 받지 않는다. 마법 점수 1.",
+        "en": "Allies in the area automatically succeed on the spell's saving throw and take no damage. 1 sorcery point."
+      },
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "metamagic__subtle",
+      "group": "metamagic",
+      "option": "subtle",
+      "name": {
+        "ko": "은밀한 주문",
+        "en": "Subtle Spell"
+      },
+      "desc": {
+        "ko": "침묵 속에서도 시전한다(주문 방해는 받는다). 마법 점수 1. 3레벨부터.",
+        "en": "Cast even while Silenced (can still be counterspelled). 1 sorcery point. From level 3."
+      },
+      "glyph": "voice_slash",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__black",
+      "group": "draconic_ancestry",
+      "option": "black",
+      "name": {
+        "ko": "검은 용(산)",
+        "en": "Black (Acid)"
+      },
+      "desc": {
+        "ko": "검은 용의 피 — 용 혈통 기능의 피해 종류는 산. 기름칠을(를) 항상 준비한다.",
+        "en": "Black dragon blood — your draconic damage type is Acid. Grease is always prepared."
+      },
+      "glyph": "drop",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__blue",
+      "group": "draconic_ancestry",
+      "option": "blue",
+      "name": {
+        "ko": "푸른 용(번개)",
+        "en": "Blue (Lightning)"
+      },
+      "desc": {
+        "ko": "푸른 용의 피 — 용 혈통 기능의 피해 종류는 번개. 전격 손길을(를) 항상 준비한다.",
+        "en": "Blue dragon blood — your draconic damage type is Lightning. Shocking Grasp is always prepared."
+      },
+      "glyph": "bolt",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__brass",
+      "group": "draconic_ancestry",
+      "option": "brass",
+      "name": {
+        "ko": "놋쇠 용(화염)",
+        "en": "Brass (Fire)"
+      },
+      "desc": {
+        "ko": "놋쇠 용의 피 — 용 혈통 기능의 피해 종류는 화염. 수면을(를) 항상 준비한다.",
+        "en": "Brass dragon blood — your draconic damage type is Fire. Sleep is always prepared."
+      },
+      "glyph": "flame",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__bronze",
+      "group": "draconic_ancestry",
+      "option": "bronze",
+      "name": {
+        "ko": "청동 용(번개)",
+        "en": "Bronze (Lightning)"
+      },
+      "desc": {
+        "ko": "청동 용의 피 — 용 혈통 기능의 피해 종류는 번개. 안개 구름을(를) 항상 준비한다.",
+        "en": "Bronze dragon blood — your draconic damage type is Lightning. Fog Cloud is always prepared."
+      },
+      "glyph": "bolt",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__copper",
+      "group": "draconic_ancestry",
+      "option": "copper",
+      "name": {
+        "ko": "구리 용(산)",
+        "en": "Copper (Acid)"
+      },
+      "desc": {
+        "ko": "구리 용의 피 — 용 혈통 기능의 피해 종류는 산. 끔찍한 웃음을(를) 항상 준비한다.",
+        "en": "Copper dragon blood — your draconic damage type is Acid. Hideous Laughter is always prepared."
+      },
+      "glyph": "drop",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__gold",
+      "group": "draconic_ancestry",
+      "option": "gold",
+      "name": {
+        "ko": "황금 용(화염)",
+        "en": "Gold (Fire)"
+      },
+      "desc": {
+        "ko": "황금 용의 피 — 용 혈통 기능의 피해 종류는 화염. 변장을(를) 항상 준비한다.",
+        "en": "Gold dragon blood — your draconic damage type is Fire. Disguise Self is always prepared."
+      },
+      "glyph": "flame",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__green",
+      "group": "draconic_ancestry",
+      "option": "green",
+      "name": {
+        "ko": "초록 용(독)",
+        "en": "Green (Poison)"
+      },
+      "desc": {
+        "ko": "초록 용의 피 — 용 혈통 기능의 피해 종류는 독. 병약 광선을(를) 항상 준비한다.",
+        "en": "Green dragon blood — your draconic damage type is Poison. Ray of Sickness is always prepared."
+      },
+      "glyph": "spore",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__red",
+      "group": "draconic_ancestry",
+      "option": "red",
+      "name": {
+        "ko": "붉은 용(화염)",
+        "en": "Red (Fire)"
+      },
+      "desc": {
+        "ko": "붉은 용의 피 — 용 혈통 기능의 피해 종류는 화염. 불타는 손을(를) 항상 준비한다.",
+        "en": "Red dragon blood — your draconic damage type is Fire. Burning Hands is always prepared."
+      },
+      "glyph": "flame",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__silver",
+      "group": "draconic_ancestry",
+      "option": "silver",
+      "name": {
+        "ko": "은빛 용(냉기)",
+        "en": "Silver (Cold)"
+      },
+      "desc": {
+        "ko": "은빛 용의 피 — 용 혈통 기능의 피해 종류는 냉기. 깃털 낙하을(를) 항상 준비한다.",
+        "en": "Silver dragon blood — your draconic damage type is Cold. Feather Fall is always prepared."
+      },
+      "glyph": "snowflake",
+      "source": "original"
+    },
+    {
+      "id": "draconic_ancestry__white",
+      "group": "draconic_ancestry",
+      "option": "white",
+      "name": {
+        "ko": "하얀 용(냉기)",
+        "en": "White (Cold)"
+      },
+      "desc": {
+        "ko": "하얀 용의 피 — 용 혈통 기능의 피해 종류는 냉기. 서리 광선을(를) 항상 준비한다.",
+        "en": "White dragon blood — your draconic damage type is Cold. Ray of Frost is always prepared."
+      },
+      "glyph": "snowflake",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__agonizing_blast",
+      "group": "eldritch_invocations",
+      "option": "agonizing_blast",
+      "name": {
+        "ko": "고통의 화살",
+        "en": "Agonizing Blast"
+      },
+      "desc": {
+        "ko": "섬뜩한 화살 피해에 매력 수정치를 더한다.",
+        "en": "Add your Charisma modifier to Eldritch Blast damage."
+      },
+      "glyph": "rays",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__repelling_blast",
+      "group": "eldritch_invocations",
+      "option": "repelling_blast",
+      "name": {
+        "ko": "밀어내는 화살",
+        "en": "Repelling Blast"
+      },
+      "desc": {
+        "ko": "섬뜩한 화살이 명중하면 대상을 2칸 밀어낸다.",
+        "en": "Eldritch Blast pushes the target 2 tiles on a hit."
+      },
+      "glyph": "shove",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__armor_of_shadows",
+      "group": "eldritch_invocations",
+      "option": "armor_of_shadows",
+      "name": {
+        "ko": "그림자 갑옷",
+        "en": "Armour of Shadows"
+      },
+      "desc": {
+        "ko": "마법 갑옷을 슬롯 없이 자유롭게 시전.",
+        "en": "Cast Mage Armour at will without a spell slot."
+      },
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__devils_sight",
+      "group": "eldritch_invocations",
+      "option": "devils_sight",
+      "name": {
+        "ko": "악마의 시야",
+        "en": "Devil's Sight"
+      },
+      "desc": {
+        "ko": "암시야 16칸(24m), 마법 어둠 속도 볼 수 있다.",
+        "en": "Darkvision 16 tiles (24 m), and you can see through magical darkness."
+      },
+      "glyph": "eye",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__fiendish_vigor",
+      "group": "eldritch_invocations",
+      "option": "fiendish_vigor",
+      "name": {
+        "ko": "악마의 활력",
+        "en": "Fiendish Vigour"
+      },
+      "desc": {
+        "ko": "거짓 생명을 슬롯 없이 자유롭게 시전.",
+        "en": "Cast False Life at will without a spell slot."
+      },
+      "glyph": "heart",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__otherworldly_leap",
+      "group": "eldritch_invocations",
+      "option": "otherworldly_leap",
+      "name": {
+        "ko": "이계의 도약",
+        "en": "Otherworldly Leap"
+      },
+      "desc": {
+        "ko": "도약 강화를 슬롯 없이 자유롭게 시전. 9레벨부터.",
+        "en": "Cast Jump at will without a spell slot. From level 9."
+      },
+      "glyph": "jump",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__mask_of_many_faces",
+      "group": "eldritch_invocations",
+      "option": "mask_of_many_faces",
+      "name": {
+        "ko": "천의 얼굴",
+        "en": "Mask of Many Faces"
+      },
+      "desc": {
+        "ko": "변장을 슬롯 없이 자유롭게 시전.",
+        "en": "Cast Disguise Self at will without a spell slot."
+      },
+      "glyph": "mask",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__beast_speech",
+      "group": "eldritch_invocations",
+      "option": "beast_speech",
+      "name": {
+        "ko": "짐승의 말",
+        "en": "Beast Speech"
+      },
+      "desc": {
+        "ko": "동물과 대화를 슬롯 없이 자유롭게 시전.",
+        "en": "Cast Speak with Animals at will without a spell slot."
+      },
+      "glyph": "paw",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__beguiling_influence",
+      "group": "eldritch_invocations",
+      "option": "beguiling_influence",
+      "name": {
+        "ko": "현혹하는 영향력",
+        "en": "Beguiling Influence"
+      },
+      "desc": {
+        "ko": "기만·설득 숙련.",
+        "en": "Deception and Persuasion proficiency."
+      },
+      "glyph": "voice",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__one_with_shadows",
+      "group": "eldritch_invocations",
+      "option": "one_with_shadows",
+      "name": {
+        "ko": "그림자와 하나",
+        "en": "One with Shadows"
+      },
+      "desc": {
+        "ko": "어둡거나 가려진 곳에서 행동으로 투명해진다(움직이거나 행동하면 풀림).",
+        "en": "In darkness or obscurement, use an action to turn Invisible until you move or act."
+      },
+      "glyph": "eye_slash",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__thief_of_five_fates",
+      "group": "eldritch_invocations",
+      "option": "thief_of_five_fates",
+      "name": {
+        "ko": "다섯 운명의 도둑",
+        "en": "Thief of Five Fates"
+      },
+      "desc": {
+        "ko": "약화를 긴 휴식마다 한 번 워락 슬롯으로 시전.",
+        "en": "Cast Bane once per long rest using a warlock spell slot."
+      },
+      "glyph": "spiral",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__sign_of_ill_omen",
+      "group": "eldritch_invocations",
+      "option": "sign_of_ill_omen",
+      "name": {
+        "ko": "불길한 징조",
+        "en": "Sign of Ill Omen"
+      },
+      "desc": {
+        "ko": "저주 내리기를 긴 휴식마다 한 번 워락 슬롯으로 시전. 5레벨부터.",
+        "en": "Cast Bestow Curse once per long rest using a warlock spell slot. From level 5."
+      },
+      "glyph": "skull",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__mire_the_mind",
+      "group": "eldritch_invocations",
+      "option": "mire_the_mind",
+      "name": {
+        "ko": "마음의 수렁",
+        "en": "Mire the Mind"
+      },
+      "desc": {
+        "ko": "둔화를 긴 휴식마다 한 번 워락 슬롯으로 시전. 5레벨부터.",
+        "en": "Cast Slow once per long rest using a warlock spell slot. From level 5."
+      },
+      "glyph": "spiral",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__book_of_ancient_secrets",
+      "group": "eldritch_invocations",
+      "option": "book_of_ancient_secrets",
+      "name": {
+        "ko": "고대 비밀의 책",
+        "en": "Book of Ancient Secrets"
+      },
+      "desc": {
+        "ko": "주문서의 의식 주문을 준비하지 않아도 탐험 중 의식으로 시전. 책의 계약 필요, 7레벨부터.",
+        "en": "Cast ritual spells from your book as rituals without preparing them. Requires Pact of the Tome; from level 7."
+      },
+      "glyph": "book",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__whispers_of_the_grave",
+      "group": "eldritch_invocations",
+      "option": "whispers_of_the_grave",
+      "name": {
+        "ko": "무덤의 속삭임",
+        "en": "Whispers of the Grave"
+      },
+      "desc": {
+        "ko": "망자와 대화를 슬롯 없이 자유롭게 시전. 9레벨부터.",
+        "en": "Cast Speak with Dead at will without a spell slot. From level 9."
+      },
+      "glyph": "skull",
+      "source": "original"
+    },
+    {
+      "id": "eldritch_invocations__lifedrinker",
+      "group": "eldritch_invocations",
+      "option": "lifedrinker",
+      "name": {
+        "ko": "생명을 마시는 자",
+        "en": "Lifedrinker"
+      },
+      "desc": {
+        "ko": "계약 무기로 명중하면 매력 수정치만큼 사령 피해를 더한다. 칼날의 계약 필요, 12레벨부터.",
+        "en": "Your pact weapon hits deal extra Necrotic damage equal to your Charisma modifier. Requires Pact of the Blade; from level 12."
+      },
+      "glyph": "sword",
+      "source": "original"
+    },
+    {
+      "id": "pact_boon__blade",
+      "group": "pact_boon",
+      "option": "blade",
+      "name": {
+        "ko": "칼날의 계약",
+        "en": "Pact of the Blade"
+      },
+      "desc": {
+        "ko": "계약 무기: 근접 무기 공격에 매력 수정치를 쓰고, 군용 무기 숙련을 얻는다.",
+        "en": "Pact weapon: use Charisma for melee weapon attacks, and gain martial weapon proficiency."
+      },
+      "glyph": "sword",
+      "source": "original"
+    },
+    {
+      "id": "pact_boon__chain",
+      "group": "pact_boon",
+      "option": "chain",
+      "name": {
+        "ko": "사슬의 계약",
+        "en": "Pact of the Chain"
+      },
+      "desc": {
+        "ko": "사역마 찾기를 슬롯 없이 시전한다.",
+        "en": "Cast Find Familiar without a spell slot."
+      },
+      "glyph": "chains",
+      "source": "original"
+    },
+    {
+      "id": "pact_boon__tome",
+      "group": "pact_boon",
+      "option": "tome",
+      "name": {
+        "ko": "책의 계약",
+        "en": "Pact of the Tome"
+      },
+      "desc": {
+        "ko": "그림자 책: 인도·악의적 조롱·불꽃 생성 소마법을 얻는다.",
+        "en": "Book of Shadows: learn the Guidance, Vicious Mockery and Produce Flame cantrips."
+      },
+      "glyph": "book",
+      "source": "original"
+    },
+    {
+      "id": "deepened_pact__blade",
+      "group": "deepened_pact",
+      "option": "blade",
+      "name": {
+        "ko": "깊어진 계약: 칼날",
+        "en": "Deepened Pact: Blade"
+      },
+      "desc": {
+        "ko": "추가 공격 — 공격 행동 한 번에 두 번 공격한다.",
+        "en": "Extra Attack — attack twice with the Attack action."
+      },
+      "glyph": "sword",
+      "source": "original"
+    },
+    {
+      "id": "deepened_pact__chain",
+      "group": "deepened_pact",
+      "option": "chain",
+      "name": {
+        "ko": "깊어진 계약: 사슬",
+        "en": "Deepened Pact: Chain"
+      },
+      "desc": {
+        "ko": "사역마가 더 강해진다(표시만 — 사역마 추가 공격은 아직).",
+        "en": "Your familiar grows stronger (display only — familiar extra attack not yet implemented)."
+      },
+      "glyph": "chains",
+      "source": "original"
+    },
+    {
+      "id": "deepened_pact__tome",
+      "group": "deepened_pact",
+      "option": "tome",
+      "name": {
+        "ko": "깊어진 계약: 책",
+        "en": "Deepened Pact: Tome"
+      },
+      "desc": {
+        "ko": "시체 되살리기·가속·번개 줄기를 긴 휴식마다 한 번씩 시전.",
+        "en": "Cast Animate Dead, Haste and Lightning Bolt once each per long rest."
+      },
+      "glyph": "book",
+      "source": "original"
+    }
+  ]
+}

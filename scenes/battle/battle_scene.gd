@@ -284,6 +284,12 @@ func _ready() -> void:
 		hud._open_level_up()
 		if level_win != null and str(args["level_win"]) not in ["", "true", "1"]:
 			level_win._set_class(str(args["level_win"]))
+		if level_win != null and args.has("level_sub"):  # --level_sub=<하위 직업 id>
+			level_win.picks["subclass"] = str(args["level_sub"])
+			level_win._choices = load("res://scripts/rules/level_up_plan.gd").choices(level_win.c, str(level_win.picks["class"]), str(args["level_sub"]))
+			for ch: Dictionary in level_win._choices:
+				level_win.picks["choices"][ch["id"]] = ch["default"]
+			level_win._refresh()
 		if level_win != null and args.has("level_step"):
 			level_win._goto(str(args["level_step"]))
 		if level_win != null and args.has("level_mc"):  # --level_mc = 멀티클래스 고르기 창

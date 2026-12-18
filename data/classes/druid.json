@@ -196,7 +196,10 @@
   ],
   "features": [
     {
-      "id": "wild_shape", "fx": {"theme": "poof"},
+      "id": "wild_shape",
+      "fx": {
+        "theme": "poof"
+      },
       "name": {
         "ko": "야생 변신",
         "en": "Wild Shape"
@@ -233,7 +236,10 @@
       }
     },
     {
-      "id": "revert_wild_shape", "fx": {"theme": "poof"},
+      "id": "revert_wild_shape",
+      "fx": {
+        "theme": "poof"
+      },
       "name": {
         "ko": "변신 풀기",
         "en": "Revert Wild Shape"
@@ -573,7 +579,10 @@
           "source": "original"
         },
         {
-          "id": "lunar_mend", "fx": {"family": "radiant"},
+          "id": "lunar_mend",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
             "ko": "달빛 치유",
             "en": "Lunar Mend"
@@ -678,7 +687,11 @@
           "source": "original"
         },
         {
-          "id": "spreading_spores", "fx": {"family": "poison", "area": 1},
+          "id": "spreading_spores",
+          "fx": {
+            "family": "poison",
+            "area": 1
+          },
           "name": {
             "ko": "퍼지는 포자",
             "en": "Spreading Spores"
@@ -722,7 +735,11 @@
           "source": "original"
         },
         {
-          "id": "starry_form", "fx": {"theme": "arcane", "family": "radiant"},
+          "id": "starry_form",
+          "fx": {
+            "theme": "arcane",
+            "family": "radiant"
+          },
           "name": {
             "ko": "별의 형상",
             "en": "Starry Form"
@@ -767,7 +784,10 @@
           "source": "original"
         },
         {
-          "id": "luminous_arrow", "fx": {"family": "radiant"},
+          "id": "luminous_arrow",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
             "ko": "빛의 화살",
             "en": "Luminous Arrow"
@@ -782,7 +802,10 @@
           "source": "original"
         },
         {
-          "id": "dazzling_breath", "fx": {"family": "radiant"},
+          "id": "dazzling_breath",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
             "ko": "눈부신 숨결",
             "en": "Dazzling Breath"
@@ -948,5 +971,21 @@
   "summary": {
     "ko": "자연의 힘을 부르는 수호자. 짐승으로 변하고 땅의 주문을 쓴다.",
     "en": "A guardian of nature who takes beast shapes and calls on the wild."
+  },
+  "outfit": {
+    "tunic": "#5a6a3a",
+    "accent": "#8a6a3a",
+    "head": {
+      "shape": "hood",
+      "color": "#4a5a32"
+    },
+    "parts": [
+      "leaves",
+      "pouches"
+    ],
+    "hands": {
+      "shape": "bracers",
+      "color": "#6a4a2e"
+    }
   }
 }

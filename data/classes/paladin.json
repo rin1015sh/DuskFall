@@ -183,7 +183,11 @@
       }
     },
     {
-      "id": "lay_on_hands_cure", "fx": {"theme": "heal", "family": "radiant"},
+      "id": "lay_on_hands_cure",
+      "fx": {
+        "theme": "heal",
+        "family": "radiant"
+      },
       "name": {
         "ko": "신성한 손길: 치료",
         "en": "Lay On Hands: Cure"
@@ -212,7 +216,12 @@
       "source": "original"
     },
     {
-      "id": "divine_sense", "fx": {"theme": "sense", "family": "radiant", "area": 12},
+      "id": "divine_sense",
+      "fx": {
+        "theme": "sense",
+        "family": "radiant",
+        "area": 12
+      },
       "name": {
         "ko": "신성 감지",
         "en": "Divine Sense"
@@ -386,7 +395,10 @@
           "source": "original"
         },
         {
-          "id": "sacred_weapon", "fx": {"theme": "weapon"},
+          "id": "sacred_weapon",
+          "fx": {
+            "theme": "weapon"
+          },
           "name": {
             "ko": "신성한 무기",
             "en": "Sacred Weapon"
@@ -473,7 +485,11 @@
           "source": "original"
         },
         {
-          "id": "healing_radiance", "fx": {"theme": "heal", "area": 6},
+          "id": "healing_radiance",
+          "fx": {
+            "theme": "heal",
+            "area": 6
+          },
           "name": {
             "ko": "치유의 광휘",
             "en": "Healing Radiance"
@@ -602,7 +618,11 @@
           "source": "original"
         },
         {
-          "id": "abjure_enemy", "fx": {"theme": "fear", "family": "radiant"},
+          "id": "abjure_enemy",
+          "fx": {
+            "theme": "fear",
+            "family": "radiant"
+          },
           "name": {
             "ko": "적 물리치기",
             "en": "Abjure Enemy"
@@ -712,7 +732,11 @@
           "source": "original"
         },
         {
-          "id": "champion_challenge", "fx": {"theme": "shout", "family": "radiant"},
+          "id": "champion_challenge",
+          "fx": {
+            "theme": "shout",
+            "family": "radiant"
+          },
           "name": {
             "ko": "투사의 도전",
             "en": "Champion Challenge"
@@ -796,7 +820,10 @@
           "source": "original"
         },
         {
-          "id": "spiteful_suffering", "fx": {"family": "necrotic"},
+          "id": "spiteful_suffering",
+          "fx": {
+            "family": "necrotic"
+          },
           "name": {
             "ko": "앙심 어린 고통",
             "en": "Spiteful Suffering"
@@ -833,7 +860,10 @@
           "source": "original"
         },
         {
-          "id": "dreadful_aspect", "fx": {"family": "necrotic"},
+          "id": "dreadful_aspect",
+          "fx": {
+            "family": "necrotic"
+          },
           "name": {
             "ko": "무시무시한 모습",
             "en": "Dreadful Aspect"
@@ -954,5 +984,23 @@
   "summary": {
     "ko": "맹세로 힘을 얻는 성기사. 무기에 신성한 강타를 싣고 동료를 지킨다.",
     "en": "A holy knight bound by an oath, smiting foes and shielding allies."
+  },
+  "outfit": {
+    "tunic": "#ece4d4",
+    "accent": "#d8b04a",
+    "cloak": {
+      "color": "#2f4a8a",
+      "form": {
+        "cut": "long"
+      }
+    },
+    "parts": [
+      "tabard",
+      "emblem_sun"
+    ],
+    "hands": {
+      "shape": "gauntlets",
+      "color": "#a8acb4"
+    }
   }
 }
