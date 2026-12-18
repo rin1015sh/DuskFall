@@ -131,7 +131,7 @@
     {
       "id": "umbral_shroud",
       "name": {
-        "ko": "그늘 장막",
+        "ko": "암영 장막",
         "en": "Umbral Shroud"
       },
       "max": {
@@ -219,7 +219,7 @@
     {
       "id": "natural_explorer",
       "name": {
-        "ko": "자연 탐험가",
+        "ko": "타고난 탐험가",
         "en": "Natural Explorer"
       },
       "level": 1,
@@ -358,7 +358,7 @@
     {
       "id": "natural_explorer_6",
       "name": {
-        "ko": "자연 탐험가(6레벨)",
+        "ko": "타고난 탐험가(6레벨)",
         "en": "Natural Explorer"
       },
       "level": 6,
@@ -478,7 +478,7 @@
     {
       "id": "natural_explorer_10",
       "name": {
-        "ko": "자연 탐험가(10레벨)",
+        "ko": "타고난 탐험가(10레벨)",
         "en": "Natural Explorer"
       },
       "level": 10,
@@ -776,7 +776,7 @@
         {
           "id": "umbral_shroud",
           "name": {
-            "ko": "그늘 장막",
+            "ko": "암영 장막",
             "en": "Umbral Shroud"
           },
           "level": 3,

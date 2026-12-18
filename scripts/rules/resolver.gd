@@ -83,7 +83,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 	res["total"] = res["natural"] + res["attack_bonus"] + bonus_dice
 	_decide_hit(res)
 	if not res["hit"] and res["natural"] != 1:
-		res["total"] += ResolverFeats.inspire(attacker)  # 바드의 영감: 실패한 d20 시험에 주사위를 더한다
+		res["total"] += ResolverFeats.inspire(attacker)  # 바드의 격려: 실패한 d20 시험에 주사위를 더한다
 		_decide_hit(res)
 	if not res["hit"] and ResolverFeats.heroic(attacker):
 		var d2 := ResolverFeats.luck(attacker, Dice.d20(res["mode"], "%s 공격(영웅적 영감)" % attacker.label()))
@@ -104,7 +104,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 			_decide_hit(res)
 	if not res["hit"] and res["natural"] != 1 and attacker.has_cap("guided_strike") and str(attacker.options.get("guided_strike", "on")) == "on" \
 			and attacker.resource("channel_divinity") > 0 and res["total"] + 10 >= res["ac"] + res["ac_bonus"]:
-		attacker.spend_resource("channel_divinity")  # 인도된 일격(전쟁 영역): 신성 변환으로 빗나간 공격 +10
+		attacker.spend_resource("channel_divinity")  # 인도된 일격(전쟁 영역): 신성한 권능으로 빗나간 공격 +10
 		res["total"] += 10
 		Dice.log_text("%s 인도된 일격: +10" % attacker.label())
 		_decide_hit(res)
@@ -140,7 +140,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		if m.get("consume_on_attack", false) and (m.get("target_only") == null or m.get("target_only") == target):
 			attacker.extra_modifiers.erase(m)
 	# 숨기로 얻은 투명은 공격 굴림을 하면 풀린다(원문 Hide, 5단계 은신 공격).
-	# 최상급 은신(능력 태그 stealth_attack, 설정 켬): 급소 공격 주사위 1개를 쓰면 숨기가 풀리지 않는다 — 명중 처리 뒤에 정한다.
+	# 최상급 은신(능력 태그 stealth_attack, 설정 켬): 암습 주사위 1개를 쓰면 숨기가 풀리지 않는다 — 명중 처리 뒤에 정한다.
 	var hide: Dictionary = attacker.condition_instance("invisible")
 	var hidden: bool = not hide.is_empty() and hide["source"] is String and hide["source"] == "hide"
 	var keep_hide: bool = hidden and attacker.has_cap("stealth_attack") and str(attacker.options.get("supreme_sneak", "on")) == "on"
@@ -399,7 +399,7 @@ static func mode_of(advantage: Array, disadvantage: Array) -> int:
 
 static func _decide_hit(res: Dictionary) -> void:
 	if res.get("forced_miss", false):
-		res["hit"] = false  # 환영 분신·본능적 매혹: 이 공격은 빗나간다
+		res["hit"] = false  # 착시적 자아·본능적 매혹: 이 공격은 빗나간다
 		res["crit"] = false
 		return
 	var n: int = res["natural"]
@@ -434,7 +434,7 @@ static func lore_lines(c: Node, t: Node) -> Array:
 	return ["사냥꾼의 지식: " + ("; ".join(parts) if not parts.is_empty() else "면역·저항·취약 없음")]
 
 
-## 기능 판정 보너스: 숙련이면 그 값, 아니면 능력 태그 jack_of_all_trades(바드 만물박사)로 숙련 보너스 절반(내림).
+## 기능 판정 보너스: 숙련이면 그 값, 아니면 능력 태그 jack_of_all_trades(바드 팔방미인)로 숙련 보너스 절반(내림).
 ## 능력 판정 유리·불리(굴림 없이): 1 유리, −1 불리, 0.
 static func check_mode(c: Node, ability: String) -> int:
 	var res := {"advantage": [], "disadvantage": [], "distance": 1}
@@ -497,13 +497,13 @@ static func rage_bonus(c: Node) -> int:
 	return n
 
 
-## 파괴의 분노(폭풍 영역, 능력 태그 destructive_wrath, 설정 켬): 번개·천둥 피해를 굴릴 때 신성 변환으로 최대. 쓰면 true.
+## 파괴적 분노(폭풍 영역, 능력 태그 destructive_wrath, 설정 켬): 번개·천둥 피해를 굴릴 때 신성한 권능으로 최대. 쓰면 true.
 static func destructive_max(c: Variant, dtype: String) -> bool:
 	if not (c is Node) or not dtype in ["lightning", "thunder"] or not c.has_cap("destructive_wrath") \
 			or str(c.options.get("destructive_wrath", "on")) != "on" or c.resource("channel_divinity") <= 0:
 		return false
 	c.spend_resource("channel_divinity")
-	Dice.log_text("%s 파괴의 분노: %s 피해 최대" % [c.label(), dtype])
+	Dice.log_text("%s 파괴적 분노: %s 피해 최대" % [c.label(), dtype])
 	return true
 
 
@@ -628,7 +628,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 			var gslot := int(gsrc.get_meta("casting_slot", gsp.get("level", 0)))
 			if gslot > 0:
 				gsrc.turn["grim_harvest_used"] = true
-				heal(gsrc, gslot * (3 if str(gsp.get("school", "")) == "necromancy" else 2), "grim_harvest")  # 섬뜩한 수확(사령학파)
+				heal(gsrc, gslot * (3 if str(gsp.get("school", "")) == "necromancy" else 2), "grim_harvest")  # 암울한 수확(사령학파)
 	var parts_text: PackedStringArray = []
 	for t: String in out["by_type"].keys():
 		parts_text.append("%s %d" % [DAMAGE_KO.get(t, t), out["by_type"][t]])
@@ -661,7 +661,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 	# 집중 유지 내성(피해를 받으면 — 임시 HP가 막아도 받은 것이다)
 	if not target.concentration.is_empty() and target.hp > 0:
 		out["concentration"] = concentration_check(target, total, opts.get("attacker"))
-	# 10. 0 HP — 야생 변신 형태 HP가 다하면 원래 모습·원래 HP로(BG3, 쓰러지지 않음)
+	# 10. 0 HP — 야생 형상 형태 HP가 다하면 원래 모습·원래 HP로(BG3, 쓰러지지 않음)
 	if not was_down and target.hp == 0 and target.has_meta("beast_form") and target.has_meta("wild_shape_hp"):
 		load("res://scripts/rules/effects/wild_shape.gd").revert(target)
 		return out
@@ -691,7 +691,7 @@ static func _hp_zero(target: Node, remainder: int, opts: Dictionary, out: Dictio
 		var hsrc: Node = hcs["source"]
 		heal(hsrc, maxi(1, hsrc.feature_level("hexblades_curse") + hsrc.ability_mod("cha")), "hexblades_curse")  # 저주받은 대상이 죽으면 회복
 	if target.has_meta("beast_form"):
-		load("res://scripts/rules/effects/wild_shape.gd").revert(target)  # 0 HP(무력화)면 야생 변신이 풀린다
+		load("res://scripts/rules/effects/wild_shape.gd").revert(target)  # 0 HP(무력화)면 야생 형상이 풀린다
 	if not target.is_player_character:
 		_die(target, "몬스터는 0 HP에서 즉사")
 	elif remainder >= target.hp_max:
@@ -859,7 +859,7 @@ static func _save_setup(creature: Node, ability: String, dc: int, opts: Dictiona
 		else:
 			for ac: Dictionary in creature.active_conditions():
 				if cid in ac["def"].get("save_advantage_vs", []):
-					res["advantage"].append("%s 내성 유리" % cid)  # 상태가 주는 내성 유리(대항 매혹 — BG3)
+					res["advantage"].append("%s 내성 유리" % cid)  # 상태가 주는 내성 유리(매혹 대항 — BG3)
 					break
 	if ability in creature.save_advantage_abilities:
 		res["advantage"].append("%s 내성 유리" % ability)
@@ -879,7 +879,7 @@ static func concentration_check(creature: Node, damage: int, attacker: Variant =
 	var dc := clampi(maxi(CONCENTRATION_DC_MIN, damage / 2), CONCENTRATION_DC_MIN, CONCENTRATION_DC_MAX)
 	var copts := {"natural_rules": true}
 	if creature.has_cap("eldritch_mind") or creature.has_cap("concentration_advantage") or bool(creature.concentration.get("advantage", false)):
-		copts["advantage"] = ["집중 유리"]  # 섬뜩한 정신(워락 영창)·연장된 주문·전투 시전자
+		copts["advantage"] = ["집중 유리"]  # 섬뜩한 정신(워락 영창)·연장 주문·전투 시전자
 	if attacker is Node and attacker.has_cap("mage_slayer"):
 		copts["disadvantage"] = ["마법사 사냥꾼"]  # 내가 맞힌 적의 집중 유지 불리
 	if creature.has_flag("concentration_floor_10"):
@@ -1058,7 +1058,7 @@ static func start_turn(creature: Node, ctx: Dictionary = {}) -> void:
 				if str(ha) == "param":
 					creature.remove_condition(a["id"])  # 한 번만(치유의 광휘: 다음 턴)
 			elif e["type"] == "resource" and creature.resources.has(str(e["resource"])):
-				var rr: Dictionary = creature.resources[str(e["resource"])]  # 몸의 완전함: 턴마다 기 1
+				var rr: Dictionary = creature.resources[str(e["resource"])]  # 육체의 완전성: 턴마다 기 1
 				rr["current"] = mini(int(rr["max"]), int(rr["current"]) + int(e.get("amount", 1)))
 			elif e["type"] == "temp_hp" and e.get("amount", "") == "source_spell_mod":
 				var src: Variant = a["instance"].get("source")

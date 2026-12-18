@@ -33,7 +33,7 @@ func test_fighter_1_to_5() -> void:
 	var l1 := _build("fighter", 1)
 	assert_eq(l1.hp_max, 12, "d10 최대 + 건강 2")
 	assert_eq(l1.resources["second_wind"]["max"], 1, "BG3: 짧은 휴식마다 1회")
-	assert_false(l1.resources.has("action_surge"), "행동 연쇄는 2레벨")
+	assert_false(l1.resources.has("action_surge"), "행동 폭증은 2레벨")
 	assert_eq(l1.ac(), 19, "사슬 갑옷 16 + 방패 2 + 방어 1")
 	assert_eq(l1.initiative_bonus, 0, "출신 재주 없음(BG3식 — 배경·인간이 재주를 주지 않는다)")
 	var l5 := _build("fighter", 5)
@@ -86,7 +86,7 @@ func test_wizard_1_to_5() -> void:
 	assert_eq(l5.hp_max, 27, "7 + 4 × (4 + 1) — 룰북 예시 전투 3의 HP 27")
 	assert_true(l5.spells.has("fireball") and l5.spells.has("misty_step"), "준비 주문 + 혈통 5레벨 주문")
 	assert_eq(l5.skill_bonuses["arcana"], 3, "학자 없음(BG3)")
-	assert_true(l5.has_feature("sculpt_spells"), "BG3 방출학파 2레벨 주문 조각")
+	assert_true(l5.has_feature("sculpt_spells"), "BG3 방출학파 2레벨 주문 조정")
 	assert_eq(l5.abilities["int"], 19)
 
 

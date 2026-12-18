@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 로그 BG3 서브클래스(4단계): 도둑 BG3판·비전 사기꾼·그림자 칼날(암살자)·허세꾼(스워시버클러).
+## 로그 BG3 서브클래스(4단계): 도둑 BG3판·비전 사기꾼·그림자 검(암살자)·허세꾼(스워시버클러).
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Actions := preload("res://scripts/rules/actions.gd")
@@ -58,7 +58,7 @@ func test_swashbuckler() -> void:
 	r.reset_turn()
 	Dice.force([12, 3, 3, 3])
 	var res := Combat.attack(w, r, e)
-	assert_true(int(res.get("sneak_attack", 0)) > 0, "곁에 다른 생물이 없으면 급소 공격")
+	assert_true(int(res.get("sneak_attack", 0)) > 0, "곁에 다른 생물이 없으면 암습")
 	var list: Array = Actions.list_for(w, r)["class"]
 	assert_true("wa_d_flick" in list and "wa_d_sand" in list and "wa_d_mockery" in list, "지저분한 수법")
 	r.reset_turn()

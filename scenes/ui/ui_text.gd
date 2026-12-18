@@ -181,7 +181,7 @@ const TEXT := {
 	"roll_accept": {"ko": "받아들이기", "en": "Accept"},
 	"roll_go": {"ko": "굴리기", "en": "Roll"},
 	"roll_inspiration": {"ko": "영감으로 다시 굴림 (%d)", "en": "Reroll with Inspiration (%d)"},
-	"roll_tactical": {"ko": "전술적 판단 +1d10 (재기의 숨결 %d)", "en": "Tactical Mind +1d10 (Second Wind %d)"},
+	"roll_tactical": {"ko": "전술적 판단 +1d10 (재기의 바람 %d)", "en": "Tactical Mind +1d10 (Second Wind %d)"},
 	"tab_all": {"ko": "전체", "en": "All"},
 	"set_melee": {"ko": "근거리", "en": "Melee"},
 	"set_ranged": {"ko": "원거리", "en": "Ranged"},

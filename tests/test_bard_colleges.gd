@@ -38,7 +38,7 @@ func test_valour_combat_inspiration() -> void:
 	assert_true(Features.use(w, b, "bardic_inspiration", ally)["ok"])
 	Dice.force([8, 6])  # 8 + 5 = 13 vs AC 12 → 영감 d8=6 → AC 18 빗나감
 	var r: Dictionary = Combat._do_attack(w, e, ally, CLUB)
-	assert_false(r.get("hit", false), "전투 영감으로 AC")
+	assert_false(r.get("hit", false), "전투의 고양감으로 AC")
 	assert_false(ally.has_condition("bardic_inspiration"), "영감을 썼다")
 
 

@@ -27,7 +27,7 @@ func test_barbarian_6_10() -> void:
 	b.apply_condition("frightened", 10, foe)
 	var mv: int = int(b.turn["movement"])
 	assert_true(Features.use(w, b, "rage")["ok"])
-	assert_false(b.has_condition("frightened"), "광기 없는 분노: 공포가 끝난다")
+	assert_false(b.has_condition("frightened"), "무의식적 격노: 공포가 끝난다")
 	assert_false(b.apply_condition("charmed", 10, foe), "분노 중 매혹 면역")
 	assert_true(b.has_cap("brutal_critical"), "잔혹한 치명타(BG3 — 잔혹한 일격·본능적 도약 대신)")
 	Dice.force([20, 5, 5, 5, 5])
@@ -41,7 +41,7 @@ func test_bard_6_10() -> void:
 	assert_true(bd.spells.has("spirit_guardians") and bd.spells.has("counterspell"), "마법의 발견 항상 준비")
 	assert_true(bd.spells.has("fireball") and bd.spells.has("haste"), "마법의 비밀: 고른 2개 항상 준비(BG3)")
 	assert_eq(int(bd.skill_bonuses["insight"]), bd.proficiency_bonus * 2, "10레벨 전문화")
-	# 대항 매혹(BG3 — 행동, 2026-12-06): 반응으로 다시 굴리지 않는다(행동은 test_bard.test_countercharm_action)
+	# 매혹 대항(BG3 — 행동, 2026-12-06): 반응으로 다시 굴리지 않는다(행동은 test_bard.test_countercharm_action)
 	var w := make_world(["......"])
 	var ally := make_creature({"team": "party", "hp_max": 30})
 	w["grid"].place(bd, Vector2i(0, 0))
@@ -49,14 +49,14 @@ func test_bard_6_10() -> void:
 	bd.refresh_reaction()
 	Dice.force([2, 18, 18])
 	var s := Resolver.saving_throw(ally, "wis", 15, {"against_conditions": ["frightened"]})
-	assert_false(s["success"], "대항 매혹 반응 없음")
+	assert_false(s["success"], "매혹 대항 반응 없음")
 	assert_true(bd.can_react(), "반응을 쓰지 않는다")
 
 
 func test_druid_6_10() -> void:
 	var d := _pc("druid", 10)
 	assert_true(d.has_cap("improved_wild_strike"), "향상된 야생의 일격(BG3 — 원소의 격노 대신)")
-	assert_true("poison" in d.damage_immunities and "poisoned" in d.condition_immunities, "자연의 수호(BG3): 독 면역")
+	assert_true("poison" in d.damage_immunities and "poisoned" in d.condition_immunities, "자연의 결계(BG3): 독 면역")
 	var w := make_world(["......"])
 	w["grid"].place(d, Vector2i(0, 0))
 	for i in range(1, 4):
@@ -74,21 +74,21 @@ func test_monk_6_10() -> void:
 	var foe := make_creature({"team": "enemy", "hp_max": 300, "ac_base": 1})
 	w["grid"].place(m, Vector2i(0, 0))
 	w["grid"].place(foe, Vector2i(1, 0))
-	assert_true(Combat.build_weapon_attack(m, "unarmed")["magical"], "기 강화 타격: 마법 공격(BG3)")
-	assert_true(m.has_cap("evasion") and m.has_cap("ignore_difficult_terrain"), "고급 맨몸 이동")
+	assert_true(Combat.build_weapon_attack(m, "unarmed")["magical"], "기로 강화한 공격: 마법 공격(BG3)")
+	assert_true(m.has_cap("evasion") and m.has_cap("ignore_difficult_terrain"), "고급 비무장 이동")
 	m.reset_turn()
 	var r := Features.use(w, m, "flurry_of_blows", foe)
 	assert_true(r["ok"])
 	m.reset_turn()
 	assert_true(Features.use(w, m, "patient_defense")["ok"])
-	assert_false(m.apply_condition("poisoned", 10, foe), "신체의 순수: 중독 면역(BG3)")
+	assert_false(m.apply_condition("poisoned", 10, foe), "육체의 순수성: 중독 면역(BG3)")
 	m.apply_condition("frightened", 10, foe)
 	load("res://scripts/rules/primal.gd").turn_start(w, m)
-	assert_false(m.has_condition("frightened"), "마음의 고요")
+	assert_false(m.has_condition("frightened"), "마음의 평온")
 	m.hp = 10
 	m.reset_turn()
 	assert_true(Features.use(w, m, "wholeness_of_body")["ok"])
-	assert_true(m.hp > 10, "몸의 완전함")
+	assert_true(m.hp > 10, "육체의 완전성")
 
 
 func test_paladin_6_10() -> void:

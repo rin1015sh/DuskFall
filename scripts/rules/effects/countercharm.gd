@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 대항 매혹(바드 6레벨, BG3): 행동. 나와 range_tiles(6칸 = 9m) 안 아군에게 상태 countercharm(turns 3턴 — 매혹·공포 내성 유리).
+## 매혹 대항(바드 6레벨, BG3): 행동. 나와 range_tiles(6칸 = 9m) 안 아군에게 상태 countercharm(turns 3턴 — 매혹·공포 내성 유리).
 func is_implemented() -> bool:
 	return true
 

@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 적대의 맹세(복수의 맹세, BG3): 보너스 행동 + 신성 변환, 2칸(3m) 안 적 하나 — 10턴 동안 그 적을 공격할 때 유리.
+## 적대의 맹세(복수의 맹세, BG3): 보너스 행동 + 신성한 권능, 2칸(3m) 안 적 하나 — 10턴 동안 그 적을 공격할 때 유리.
 ## 자신에게 쓰면 모든 대상(BG3 그대로).
 func is_implemented() -> bool:
 	return true

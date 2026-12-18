@@ -169,7 +169,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		c.death_saves = {"successes": 0, "failures": 0}
 		SpellPrep.open_window(c, "long")  # 준비 주문 교체 창(다음 전투까지)
 		for sk: String in c.get_meta("temp_skills", []):
-			c.skill_bonuses.erase(sk)  # 시대의 지식(지식 영역): 긴 휴식까지
+			c.skill_bonuses.erase(sk)  # 시대에 대한 지식(지식 영역): 긴 휴식까지
 		c.set_meta("temp_skills", [])
 		for sn: String in c.get_meta("temp_senses", []):
 			c.senses.erase(sn)  # 셋째 눈: 긴 휴식까지
@@ -189,7 +189,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		if c.has_cap("portent"):
 			c.set_meta("portent_values", roll_portent(c, c.resources.get("portent_dice", {}).get("max", 2)))  # 예지: 긴 휴식에 새로 굴린다
 		if c.has_meta("beast_form"):
-			load("res://scripts/rules/effects/wild_shape.gd").revert(c)  # 야생 변신은 긴 휴식까지(레벨 절반 시간)
+			load("res://scripts/rules/effects/wild_shape.gd").revert(c)  # 야생 형상은 긴 휴식까지(레벨 절반 시간)
 		if full:
 			_heal_to(c, c.hp_max)
 			for id: String in c.resources:

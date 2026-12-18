@@ -144,7 +144,7 @@
     {
       "id": "arcane_ward",
       "name": {
-        "ko": "비전 결계",
+        "ko": "비전 방호",
         "en": "Arcane Ward"
       },
       "max": {
@@ -215,7 +215,7 @@
     {
       "id": "hypnotic_gaze",
       "name": {
-        "ko": "최면 응시",
+        "ko": "최면의 시선",
         "en": "Hypnotic Gaze"
       },
       "max": {
@@ -239,7 +239,7 @@
     {
       "id": "reveal_invisible",
       "name": {
-        "ko": "투명 간파",
+        "ko": "투명화 확인",
         "en": "See Invisibility"
       },
       "max": {
@@ -251,7 +251,7 @@
     {
       "id": "illusory_self",
       "name": {
-        "ko": "환영 분신",
+        "ko": "착시적 자아",
         "en": "Illusory Self"
       },
       "max": {
@@ -263,7 +263,7 @@
     {
       "id": "transmuters_stone",
       "name": {
-        "ko": "변환자의 돌",
+        "ko": "변환술사의 돌",
         "en": "Transmuter's Stone"
       },
       "max": {
@@ -345,7 +345,7 @@
         {
           "id": "arcane_ward",
           "name": {
-            "ko": "비전 결계",
+            "ko": "비전 방호",
             "en": "Arcane Ward"
           },
           "level": 2,
@@ -359,7 +359,7 @@
         {
           "id": "projected_ward",
           "name": {
-            "ko": "투사 결계",
+            "ko": "결계 투영",
             "en": "Projected Ward"
           },
           "level": 6,
@@ -484,7 +484,7 @@
         {
           "id": "portent",
           "name": {
-            "ko": "예지",
+            "ko": "전조",
             "en": "Portent"
           },
           "level": 2,
@@ -536,7 +536,7 @@
               {
                 "id": "see_invisible",
                 "name": {
-                  "ko": "투명 보기",
+                  "ko": "투명화 확인",
                   "en": "See Invisibility"
                 }
               }
@@ -546,7 +546,7 @@
               "en": "Third Eye sense"
             }
           },
-          "notes_ko": "BG3: 행동, 긴 휴식까지 암시야 24칸 또는 투명 보기(상시 설정), 긴 휴식 1회.",
+          "notes_ko": "BG3: 행동, 긴 휴식까지 암시야 24칸 또는 투명화 확인(상시 설정), 긴 휴식 1회.",
           "source": "original"
         }
       ]
@@ -577,7 +577,7 @@
         {
           "id": "hypnotic_gaze",
           "name": {
-            "ko": "최면 응시",
+            "ko": "최면의 시선",
             "en": "Hypnotic Gaze"
           },
           "level": 2,
@@ -606,7 +606,7 @@
         {
           "id": "split_enchantment",
           "name": {
-            "ko": "갈라진 환혹",
+            "ko": "분할 환혹술",
             "en": "Split Enchantment"
           },
           "level": 10,
@@ -644,7 +644,7 @@
         {
           "id": "sculpt_spells",
           "name": {
-            "ko": "주문 조각",
+            "ko": "주문 조정",
             "en": "Sculpt Spells"
           },
           "level": 2,
@@ -670,7 +670,7 @@
         {
           "id": "empowered_evocation",
           "name": {
-            "ko": "강화된 방출",
+            "ko": "강력한 방출",
             "en": "Empowered Evocation"
           },
           "level": 10,
@@ -708,7 +708,7 @@
         {
           "id": "improved_minor_illusion",
           "name": {
-            "ko": "향상된 하급 환영",
+            "ko": "개선된 하급환영",
             "en": "Improved Minor Illusion"
           },
           "level": 2,
@@ -723,7 +723,7 @@
         {
           "id": "reveal_invisible",
           "name": {
-            "ko": "투명 간파",
+            "ko": "투명화 확인",
             "en": "See Invisibility"
           },
           "level": 6,
@@ -739,7 +739,7 @@
         {
           "id": "illusory_self",
           "name": {
-            "ko": "환영 분신",
+            "ko": "착시적 자아",
             "en": "Illusory Self"
           },
           "level": 10,
@@ -782,7 +782,7 @@
         {
           "id": "grim_harvest",
           "name": {
-            "ko": "섬뜩한 수확",
+            "ko": "암울한 수확",
             "en": "Grim Harvest"
           },
           "level": 2,
@@ -806,7 +806,7 @@
         {
           "id": "inured_to_undeath",
           "name": {
-            "ko": "죽음에 익숙함",
+            "ko": "죽음 귀속",
             "en": "Inured to Undeath"
           },
           "level": 10,
@@ -851,7 +851,7 @@
         {
           "id": "experimental_alchemy",
           "name": {
-            "ko": "실험 연금술",
+            "ko": "실험적 연금술",
             "en": "Experimental Alchemy"
           },
           "level": 2,
@@ -862,7 +862,7 @@
         {
           "id": "transmuters_stone",
           "name": {
-            "ko": "변환자의 돌",
+            "ko": "변환술사의 돌",
             "en": "Transmuter's Stone"
           },
           "level": 6,
@@ -919,7 +919,7 @@
               }
             ],
             "desc": {
-              "ko": "변환자의 돌 이득",
+              "ko": "변환술사의 돌 이득",
               "en": "Transmuter's Stone benefit"
             }
           },
@@ -929,7 +929,7 @@
         {
           "id": "shapechanger",
           "name": {
-            "ko": "변신술사",
+            "ko": "셰이프 체인저",
             "en": "Shapechanger"
           },
           "level": 10,

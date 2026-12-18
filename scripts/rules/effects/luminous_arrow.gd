@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 빛의 화살(별 궁수 형상): 보너스 행동, 12칸 원거리 주문 공격 — 광휘 1d8(10레벨 2d8) + 지혜.
+## 발광 화살(별 궁수 형상): 보너스 행동, 12칸 원거리 주문 공격 — 광휘 1d8(10레벨 2d8) + 지혜.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
@@ -17,7 +17,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if not (t is Node) or t.dead or not c.is_hostile_to(t) or w["grid"].distance_between(c, t) > 12:
 		return {"ok": false, "reason": "12칸 안 적을 골라야 한다"}
 	var n := 2 if c.has_cap("twinkling_constellations") else 1
-	var atk := {"name": "빛의 화살", "bonus": c.proficiency_bonus + c.ability_mod("wis"), "kind": "ranged", "weapon": false, "spell": "luminous_arrow",
+	var atk := {"name": "발광 화살", "bonus": c.proficiency_bonus + c.ability_mod("wis"), "kind": "ranged", "weapon": false, "spell": "luminous_arrow",
 		"damage": [{"dice": "%dd8%+d" % [n, c.ability_mod("wis")], "damage_type": "radiant"}], "magical": true}
 	var r := spell_attack(ctx, c, t, atk)
 	if w.get("turns") != null:

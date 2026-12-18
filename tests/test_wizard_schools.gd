@@ -35,14 +35,14 @@ func test_abjurer_ward() -> void:
 	assert_eq(int(out["total"]), 0, "충전 12가 8을 막는다")
 	assert_eq(c.resource("arcane_ward"), 11, "충전 1 잃음")
 	assert_eq(SpellPrep.learn_cost("shield", c), 25, "방호학파 옮겨 적기 절반")
-	# 투사 결계
+	# 결계 투영
 	var ally := make_creature({"team": "party", "hp_max": 30})
 	var w := make_world(["....."])
 	w["grid"].place(c, Vector2i(0, 0))
 	w["grid"].place(ally, Vector2i(2, 0))
 	c.refresh_reaction()
 	Resolver.apply_damage(ally, [{"amount": 8, "damage_type": "fire"}])
-	assert_eq(ally.hp, 30, "투사 결계가 막았다")
+	assert_eq(ally.hp, 30, "결계 투영이 막았다")
 
 
 func test_diviner_portent() -> void:
@@ -89,7 +89,7 @@ func test_enchanter_and_illusionist() -> void:
 	il.refresh_reaction()
 	Dice.force([20])
 	var r2 := Resolver.attack(e2, il, CLUB, w2["grid"].attack_context(e2, il))
-	assert_false(r2["hit"], "환영 분신: 치명타도 빗나감")
+	assert_false(r2["hit"], "착시적 자아: 치명타도 빗나감")
 
 
 func test_necromancer_and_conjurer() -> void:

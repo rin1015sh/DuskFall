@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 생명 보존(생명 영역 2레벨, BG3): 행동 + 신성 변환. 6칸(9m) 안 아군 각자 클레릭 레벨 × 3 회복(최대 HP 절반까지 — 그보다 많으면 안 채운다).
+## 생명 보존(생명 영역 2레벨, BG3): 행동 + 신성한 권능. 6칸(9m) 안 아군 각자 클레릭 레벨 × 3 회복(최대 HP 절반까지 — 그보다 많으면 안 채운다).
 
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const RANGE := 6

@@ -74,7 +74,7 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 		var had: Dictionary = a["def"].get("hit_against_damage", {})
 		if not had.is_empty():
 			res["extra_damage"].append({"dice": str(int(had["amount"])), "damage_type": str(had["damage_type"])})
-	# 죽음의 손길(죽음 영역, 능력 태그 touch_of_death, 설정 켬): 근접 명중에 신성 변환 — 사령 5 + 클레릭 레벨 × 2
+	# 죽음의 손길(죽음 영역, 능력 태그 touch_of_death, 설정 켬): 근접 명중에 신성한 권능 — 사령 5 + 클레릭 레벨 × 2
 	if attacker.has_cap("touch_of_death") and str(atk.get("kind", "")) == "melee" and str(attacker.options.get("touch_of_death", "on")) == "on" \
 			and attacker.resource("channel_divinity") > 0:
 		attacker.spend_resource("channel_divinity")
@@ -211,7 +211,7 @@ static func _mark_spread(attacker: Node, target: Node, e: Dictionary) -> void:
 	Resolver.apply_damage(best, [{"amount": Dice.roll(str(e["dice"]), "먹잇감 확산")["total"], "damage_type": str(e["damage_type"])}], {"attacker": attacker})
 
 
-## 기능 부여 weapon_hit_bonus(신성한 일격·원초의 일격): 턴당 1회 무기 명중에 dice_by_level(기능의 클래스 레벨) 추가 피해.
+## 기능 부여 weapon_hit_bonus(신성한 일격·원초적 일격): 턴당 1회 무기 명중에 dice_by_level(기능의 클래스 레벨) 추가 피해.
 ## damage_types 중 대상이 면역·저항이 아닌 첫 종류(BG3식 자동 고르기).
 static func _feature_hit_bonus(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
 	for hb: Dictionary in attacker.get_meta("weapon_hit_bonus", []):

@@ -32,7 +32,7 @@ func test_domain_spells_and_armor() -> void:
 	assert_true(t.spells.has("thunderwave") and t.spells.has("fog_cloud"), "영역 주문 항상 준비")
 	assert_true("heavy" in t.get_meta("armor_training") and t.weapon_proficiencies.has("martial"))
 	var k := _cl(1, "knowledge", {"blessings_of_knowledge": ["arcana", "history"]})
-	assert_eq(int(k.skill_bonuses["arcana"]), k.proficiency_bonus * 2, "앎의 축복: 숙련 + 전문화")
+	assert_eq(int(k.skill_bonuses["arcana"]), k.proficiency_bonus * 2, "지식의 축복: 숙련 + 전문화")
 
 
 func test_warding_flare() -> void:
@@ -88,7 +88,7 @@ func test_tempest() -> void:
 	Combat._do_attack(w, e, c, CLUB)
 	assert_eq(e.hp, 100 - 8, "폭풍의 분노 2d8")
 	assert_eq(w["grid"].cell_of(e), Vector2i(3, 0), "벼락 일격: 2칸 밀림")
-	# 파괴의 분노: 번개 피해 최대
+	# 파괴적 분노: 번개 피해 최대
 	var e2 := _foe()
 	w["grid"].place(e2, Vector2i(1, 0))
 	c.options["destructive_wrath"] = "on"

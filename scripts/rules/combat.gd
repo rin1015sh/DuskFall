@@ -196,7 +196,7 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 		"kind": "ranged" if ranged else "melee", "weapon": true, "properties": props, "thrown": bool(opts.get("thrown", false)),
 		"damage": [{"dice": expr, "damage_type": w["damage_type"]}],
 		"extra_disadvantage": dis, "flat_damage": flat,
-		"magical": shillelagh or bool(w.get("conjured", false)) or (ranged and c.has_cap("magic_ranged")) or (w["id"] == "unarmed" and c.has_cap("empowered_strikes")),  # 기 강화 타격(BG3): 비무장이 마법 공격
+		"magical": shillelagh or bool(w.get("conjured", false)) or (ranged and c.has_cap("magic_ranged")) or (w["id"] == "unarmed" and c.has_cap("empowered_strikes")),  # 기로 강화한 공격(BG3): 비무장이 마법 공격
 		"range_tiles": w.get("range_tiles", [reach_of(c), reach_of(c)]) if ranged else [1, 1]}
 
 

@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 퍼지는 포자(포자 회합 10레벨, BG3): 보너스 행동, 공생체 중. 6칸 안 칸 둘레 1칸의 적 건강 내성 — 실패 사령 2d8.
+## 분산 포자(포자 회합 10레벨, BG3): 보너스 행동, 공생체 중. 6칸 안 칸 둘레 1칸의 적 건강 내성 — 실패 사령 2d8.
 ## (BG3는 남는 포자 구름 — 지금은 한 번 터지는 것으로 단순화)
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")

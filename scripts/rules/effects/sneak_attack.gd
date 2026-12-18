@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 급소 공격(로그 1레벨, SRD): 턴당 1회. 교묘·원거리 무기로 명중했고, 유리이거나
+## 암습(로그 1레벨, SRD): 턴당 1회. 교묘·원거리 무기로 명중했고, 유리이거나
 ## 대상 인접 8칸에 무력화되지 않은 아군이 있고 불리가 없을 때. 조건이 맞는 첫 명중에 자동(룰북 6단계).
 ## 교활한 일격(5레벨): turn["cunning_strike"]에 고른 효과가 있으면 주사위 1개를 쓴다.
 
@@ -17,7 +17,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	var res: Dictionary = ctx["res"]
 	if res.get("attacker") != c or c.turn.get("sneak_used", false):
 		return {"ok": false}
-	# 수동 설정(BG3식)이면 '급소 공격' 행동으로 한 공격에만
+	# 수동 설정(BG3식)이면 '암습' 행동으로 한 공격에만
 	if c.options.get("sneak_attack", "auto") == "manual" and not c.turn.get("sneak_armed", false):
 		return {"ok": false}
 	var atk: Dictionary = res["attack"]
@@ -77,7 +77,7 @@ func _ally_adjacent(c: Node, target: Node) -> bool:
 	return false
 
 
-## 대담한 급소(스워시버클러형, 능력 태그 rakish_sneak): 대상 곁(1칸)에 나 말고 다른 생물이 없으면 유리 없이도 급소 공격.
+## 대담한 급소(스워시버클러형, 능력 태그 rakish_sneak): 대상 곁(1칸)에 나 말고 다른 생물이 없으면 유리 없이도 암습.
 func _isolated(c: Node, target: Node) -> bool:
 	var rq: Node = EventBus.reaction_queue
 	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid"):

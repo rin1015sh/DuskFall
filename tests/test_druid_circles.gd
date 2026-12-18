@@ -33,7 +33,7 @@ func test_land() -> void:
 	assert_true(d.has_cap("ignore_difficult_terrain"), "대지 걸음")
 	assert_true(d.resources.has("natural_recovery"))
 	var d10 := _dr(10, "land")
-	assert_true("poison" in d10.damage_immunities and "poisoned" in d10.condition_immunities, "자연의 수호")
+	assert_true("poison" in d10.damage_immunities and "poisoned" in d10.condition_immunities, "자연의 결계")
 	var fey := _foe({"creature_type": "fey"})
 	assert_false(d10.apply_condition("charmed", 2, fey), "요정이 거는 매혹 면역")
 
@@ -53,7 +53,7 @@ func test_moon() -> void:
 	d10.hp -= 20
 	var hp: int = d10.hp
 	d10.reset_turn()
-	assert_true(Features.use(w, d10, "lunar_mend")["ok"], "달빛 치유")
+	assert_true(Features.use(w, d10, "lunar_mend")["ok"], "달의 회복")
 	assert_true(d10.hp > hp)
 
 
@@ -89,7 +89,7 @@ func test_stars() -> void:
 	Dice.force([15, 4])
 	var r: Dictionary = Features.use(w, d, "luminous_arrow", e)
 	assert_true(r.get("hit", false), str(r))
-	assert_eq(e.hp, 100 - 4 - d.ability_mod("wis"), "빛의 화살")
+	assert_eq(e.hp, 100 - 4 - d.ability_mod("wis"), "발광 화살")
 	d.remove_condition("starry_archer")
 	d.apply_condition("starry_dragon", -1, d)
 	d.concentration = {"spell": "bless"}

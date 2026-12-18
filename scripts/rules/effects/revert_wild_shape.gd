@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 야생 변신 풀기(보너스 행동).
+## 야생 형상 풀기(보너스 행동).
 
 
 func is_implemented() -> bool:

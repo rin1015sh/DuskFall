@@ -225,7 +225,7 @@
     {
       "id": "create_slot",
       "name": {
-        "ko": "마법 점수로 슬롯",
+        "ko": "주문 슬롯 생성",
         "en": "Create Spell Slot"
       },
       "level": 2,
@@ -238,7 +238,7 @@
     {
       "id": "metamagic",
       "name": {
-        "ko": "주문 변형",
+        "ko": "변형 마법",
         "en": "Metamagic"
       },
       "level": 2,
@@ -302,21 +302,21 @@
           {
             "id": "twinned",
             "name": {
-              "ko": "쌍둥이 주문",
+              "ko": "이중 주문",
               "en": "Twinned Spell"
             }
           },
           {
             "id": "quickened",
             "name": {
-              "ko": "빠른 주문",
+              "ko": "신속 주문",
               "en": "Quickened Spell"
             }
           },
           {
             "id": "distant",
             "name": {
-              "ko": "원거리 주문",
+              "ko": "원격 주문",
               "en": "Distant Spell"
             }
           },
@@ -330,7 +330,7 @@
           {
             "id": "extended",
             "name": {
-              "ko": "연장된 주문",
+              "ko": "연장 주문",
               "en": "Extended Spell"
             }
           },
@@ -344,7 +344,7 @@
           {
             "id": "subtle",
             "name": {
-              "ko": "은밀한 주문",
+              "ko": "은밀 주문",
               "en": "Subtle Spell"
             }
           }
@@ -369,7 +369,7 @@
     {
       "id": "metamagic_10",
       "name": {
-        "ko": "주문 변형(10레벨)",
+        "ko": "변형 마법(10레벨)",
         "en": "Metamagic (level 10)"
       },
       "level": 10,

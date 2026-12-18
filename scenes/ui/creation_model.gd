@@ -169,7 +169,7 @@ func randomize_all(rng: RandomNumberGenerator) -> void:
 	spec["appearance"] = Appearance.randomized(str(spec["species"]), str(spec.get("lineage", "")), body, rng)
 
 
-## 1레벨 클래스·하위 클래스의 고르는 기능(하나 고르는 option·feat — 전투 방식·선호하는 적·자연 탐험가·용의 조상 등).
+## 1레벨 클래스·하위 클래스의 고르는 기능(하나 고르는 option·feat — 전투 방식·선호하는 적·타고난 탐험가·용의 조상 등).
 func class_choices() -> Array:
 	var out: Array = []
 	var cls := RulesDB.get_entry("class", str(spec.get("class", "")))

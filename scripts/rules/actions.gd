@@ -103,7 +103,7 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 		if d["tab"] == "items":
 			continue
 		if str(d.get("requires", "")) != "" and not c.has_cap(str(d["requires"])):
-			continue  # 행동 데이터 requires: 이 능력 태그가 있어야 뜬다(교활한 행동·급소 공격 등)
+			continue  # 행동 데이터 requires: 이 능력 태그가 있어야 뜬다(교활한 행동·암습 등)
 		if id == "offhand_attack" and c.weapon("off") == "":
 			continue
 		if explore and not d["explore"]:
@@ -182,7 +182,7 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 		if (key in ["attack", "ranged_attack", "throw"] or key.get_slice(":", 0) in ["throw_item", "throw_weapon", "shoot_arrow"]) and int(c.turn.get("attacks_left", 0)) > 0:
 			cost = "free"  # 공격 행동의 남은 공격(추가 공격) — 던지기도 공격 하나(bg3.wiki Throw: 추가 공격을 일으키고 남은 공격으로 던진다)
 		if key.begins_with("spell:") and d.has("spell") and not (d["spell"] as Dictionary).is_empty():
-			cost = Spellcasting._mm_cost(c, d["spell"])  # 보너스 행동으로 바뀐 주문(향상된 하급 환영·빠른 주문)
+			cost = Spellcasting._mm_cost(c, d["spell"])  # 보너스 행동으로 바뀐 주문(개선된 하급환영·신속 주문)
 			if cost == "attack":  # 강타(BG3): 공격 행동의 공격 하나
 				cost = "free" if int(c.turn.get("attacks_left", 0)) > 0 else "action"
 		if key.begins_with("wa_") and cost == "action" and int(c.turn.get("attacks_left", 0)) > 0:
@@ -210,7 +210,7 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 				return "옆에 던질 물체가 없다"
 		"sneak_melee", "sneak_ranged":
 			if c.turn.get("sneak_used", false) and not explore:
-				return "이번 턴에 이미 급소 공격을 했다"
+				return "이번 턴에 이미 암습을 했다"
 			if key == "sneak_ranged" and c.weapon_sets.get("ranged", {}).get("main", "") == "":
 				return "원거리 무기가 없다"
 	if key.begins_with("wa_") and not explore:
@@ -360,7 +360,7 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 			out["damage"] = p["damage"]  # 대상 판 피해 미리보기(검토 P2-2)
 			out.merge(roll_chips(p), true)
 			if key.begins_with("sneak_"):
-				out["lines"].append("급소 공격 +%dd6(조건이 맞으면)" % sneak_dice(c))
+				out["lines"].append("암습 +%dd6(조건이 맞으면)" % sneak_dice(c))
 		"jump":
 			var reach := Combat.jump_distance(c)
 			var jwhy := Combat.jump_problem(grid, c, cell)

@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 꺾이지 않는 바람의 주먹(4원소, BG3): 행동 + 기 2, 6칸 안 대상 근력 내성(DC 8 + 숙련 + 지혜) — 실패 3d10 타격(향상된 원소 시전 4d10),
+## 굳건한 대기의 주먹(4원소, BG3): 행동 + 기 2, 6칸 안 대상 근력 내성(DC 8 + 숙련 + 지혜) — 실패 3d10 타격(향상된 원소 시전 4d10),
 ## 4칸(6m) 밀림 + 넘어짐. 성공 절반.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Combat := preload("res://scripts/rules/combat.gd")

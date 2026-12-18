@@ -117,13 +117,13 @@ func test_sculpt_and_empowered_evocation() -> void:
 	w["grid"].place(foe, Vector2i(8, 1))
 	wz.reset_turn()
 	var spell := RulesDB.get_entry("spell", "fireball")
-	assert_eq(Spellcasting.damage_bonus(wz, spell), wz.ability_mod("int"), "강화된 방출")
+	assert_eq(Spellcasting.damage_bonus(wz, spell), wz.ability_mod("int"), "강력한 방출")
 	var forced: Array = [1]  # 적 내성(아군은 조각으로 굴리지 않음)
 	for i in 8:
 		forced.append(3)
 	Dice.force(forced)
 	assert_true(Spellcasting.cast(w, wz, "fireball", Vector2i(8, 1)).get("ok", false))
-	assert_eq(ally.hp, 100, "주문 조각: 아군 피해 없음")
+	assert_eq(ally.hp, 100, "주문 조정: 아군 피해 없음")
 	assert_eq(foe.hp, 200 - 24 - wz.ability_mod("int"), "화염구 + 지능")
 
 

@@ -106,7 +106,7 @@ static func _cost(spell: Dictionary) -> String:
 	return "action"
 
 
-## 주문 변형(소서러 메타매직, 설정 options.metamagic — 다음 주문 한 번에 쓰고 꺼진다). 값 = 마법 점수.
+## 변형 마법(소서러 메타매직, 설정 options.metamagic — 다음 주문 한 번에 쓰고 꺼진다). 값 = 마법 점수.
 ## 능력 태그 metamagic_<id>(고른 변형)가 있어야 한다. 점수는 BG3(bg3.wiki Metamagic, 2026-11-24): 빠른·고양 3, 나머지 1,
 ## 쌍둥이는 슬롯 레벨(소마법 1 — metamagic_points). 추적은 일반 선택지가 아니다(장비·기능 태그로만).
 const METAMAGIC := {"quickened": 3, "distant": 1, "heightened": 3, "extended": 1, "careful": 1, "subtle": 1, "seeking": 1, "twinned": 1}
@@ -151,7 +151,7 @@ static func _careful_targets(caster: Node, targets: Array) -> Array:
 	return targets.filter(func(t: Node) -> bool: return t != caster and not t.is_hostile_to(caster))
 
 
-## 쌍둥이 주문의 두 번째 대상: opts.targets[1](직접 고름) 또는 첫 대상과 같은 편 중 첫 대상에 가장 가까운 생물
+## 이중 주문의 두 번째 대상: opts.targets[1](직접 고름) 또는 첫 대상과 같은 편 중 첫 대상에 가장 가까운 생물
 ## (여러 대상 고르기 화면이 없어 자동 — 룰북 6단계 [변형]). 사거리·시야 안이어야 한다. 없으면 null.
 static func _twin_target(world: Dictionary, caster: Node, spell: Dictionary, aim: Vector2i, opts: Dictionary) -> Node:
 	var grid: Node = world["grid"]
@@ -173,23 +173,23 @@ static func _twin_target(world: Dictionary, caster: Node, spell: Dictionary, aim
 	return best
 
 
-## 내성 효과에서 보호할 아군: 신중한 주문(소서러) + 주문 조각(능력 태그 sculpt_spells — 방출학파 6레벨: 방출학파 주문, 1 + 주문 레벨명).
+## 내성 효과에서 보호할 아군: 신중한 주문(소서러) + 주문 조정(능력 태그 sculpt_spells — 방출학파 6레벨: 방출학파 주문, 1 + 주문 레벨명).
 static func _protected_targets(caster: Node, spell: Dictionary, targets: Array, opts: Dictionary) -> Array:
 	var out: Array = _careful_targets(caster, targets) if opts.get("metamagic", "") == "careful" else []
 	if caster.has_cap("sculpt_spells") and str(spell.get("school", "")) == "evocation":
 		var allies: Array = targets.filter(func(t: Node) -> bool: return not t in out and (t == caster or not t.is_hostile_to(caster)))
-		out.append_array(allies)  # 주문 조각(BG3): 방출학파 주문의 아군 모두 자동 성공·피해 없음
+		out.append_array(allies)  # 주문 조정(BG3): 방출학파 주문의 아군 모두 자동 성공·피해 없음
 	return out
 
 
-## 빠른 주문이면 행동 → 보너스 행동.
+## 신속 주문이면 행동 → 보너스 행동.
 static func _mm_cost(caster: Node, spell: Dictionary) -> String:
 	if caster.has_meta("scroll_cast") and _cost(spell) == "bonus":
 		return "action"  # 두루마리는 행동(룰북 3단계 행동 표 — 감사 P3). 반응 주문 두루마리는 반응 그대로
 	if metamagic_for(caster, spell) == "quickened":
 		return "bonus"
 	if str(spell.get("id", "")) in caster.get_meta("bonus_action_spells", []):
-		return "bonus"  # 향상된 하급 환영(환영학파): 보너스 행동
+		return "bonus"  # 개선된 하급환영(환영학파): 보너스 행동
 	return _cost(spell)
 
 
@@ -228,7 +228,7 @@ static func scaled_dice(c: Node, spell: Dictionary, dice: String, slot: int) -> 
 	return out
 
 
-## 주문 피해 주사위 = 올려 쓴 주사위 + 기능 보너스(강력한 주문 시전: 소마법 + 주문 능력, 강화된 방출: 방출학파 + 주문 능력).
+## 주문 피해 주사위 = 올려 쓴 주사위 + 기능 보너스(강력한 주문 시전: 소마법 + 주문 능력, 강력한 방출: 방출학파 + 주문 능력).
 static func damage_dice(c: Node, spell: Dictionary, dice: String, slot: int, dtype: String = "") -> String:
 	var out := scaled_dice(c, spell, dice, slot)
 	var b := damage_bonus(c, spell, dtype)
@@ -459,14 +459,14 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 	elif not Combat.can_spend(caster, cost):
 		return "비용이 없다"
 	if cost == "action" and not opts.get("free", false) and int(caster.turn.get("action", 0)) <= int(caster.turn.get("surge_actions", 0)):
-		return "행동 연쇄로 얻은 행동은 주문에 쓸 수 없다"
+		return "행동 폭증로 얻은 행동은 주문에 쓸 수 없다"
 	if int(spell["level"]) > 0 and not opts.get("no_slot", false) and not opts.get("free", false) and _slot(caster, int(opts.get("slot", spell["level"]))) == "" \
 			and caster.resource(innate_res(caster, spell_id)) <= 0:
 		return "주문 슬롯이 없다"
 	if caster.has_condition("incapacitated"):
 		return "무력화"
 	if caster.has_flag("no_spellcasting") and not _beast_spells(caster):
-		return "지금은 주문을 쓸 수 없다(숙련 없는 갑옷·분노·야생 변신)"
+		return "지금은 주문을 쓸 수 없다(숙련 없는 갑옷·분노·야생 형상)"
 	if spell.get("components", {}).get("verbal", false) and metamagic_for(caster, spell) != "subtle" and world.has("grid") and world["grid"].creatures().has(caster) \
 			and world["grid"].has_flag(world["grid"].cell_of(caster), "silence"):
 		return "침묵 구역에서는 음성 구성 요소 주문을 쓸 수 없다"
@@ -499,8 +499,8 @@ static func _beast_spells(c: Node) -> bool:
 	return true
 
 
-## 능력 태그 free_cast_class_spell(신성 개입 — 클레릭 10레벨): 설정을 켜 두면 다음 그 클래스 주문(1 ~ max_spell_level, 반응 주문 제외)을
-## 슬롯 없이 자원 1회로 시전하고 설정이 꺼진다(BG3식 토글 — 주문 변형과 같은 방식). 해당 기능 id, 없으면 "".
+## 능력 태그 free_cast_class_spell(신성한 개입 — 클레릭 10레벨): 설정을 켜 두면 다음 그 클래스 주문(1 ~ max_spell_level, 반응 주문 제외)을
+## 슬롯 없이 자원 1회로 시전하고 설정이 꺼진다(BG3식 토글 — 변형 마법과 같은 방식). 해당 기능 id, 없으면 "".
 static func free_cast_feature(c: Node, spell: Dictionary) -> String:
 	if int(spell.get("level", 0)) < 1 or _cost(spell) == "reaction":
 		return ""
@@ -621,7 +621,7 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 	var had := caster.has_meta("casting_ability")
 	var prev: Variant = caster.get_meta("casting_ability", "")
 	caster.set_meta("casting_ability", str(opts.get("ability", ability_for(caster, spell_id))))  # opts ability: 기 주문(몽크 — 지혜)
-	caster.set_meta("casting_spell", spell_id)  # 섬뜩한 수확: 이 주문으로 쓰러뜨렸나
+	caster.set_meta("casting_spell", spell_id)  # 암울한 수확: 이 주문으로 쓰러뜨렸나
 	caster.set_meta("casting_slot", int(opts.get("slot", RulesDB.get_entry("spell", spell_id).get("level", 0))))
 	var r := _cast(world, caster, spell_id, aim, opts)
 	if picked and r.get("ok", false) and is_instance_valid(caster):
@@ -638,7 +638,7 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 	if r.get("ok", false) and int(RulesDB.get_entry("spell", spell_id).get("level", 0)) > 0:
 		var sch := str(RulesDB.get_entry("spell", spell_id).get("school", ""))
 		if sch == "abjuration" and caster.has_cap("arcane_ward") and caster.resources.has("arcane_ward"):
-			caster.resources["arcane_ward"]["current"] = int(caster.resources["arcane_ward"]["current"]) + int(opts.get("slot", RulesDB.get_entry("spell", spell_id)["level"]))  # 비전 결계: 방호학파 주문 레벨만큼
+			caster.resources["arcane_ward"]["current"] = int(caster.resources["arcane_ward"]["current"]) + int(opts.get("slot", RulesDB.get_entry("spell", spell_id)["level"]))  # 비전 방호: 방호학파 주문 레벨만큼
 		if sch == "conjuration" and caster.resources.has("benign_transposition"):
 			caster.resources["benign_transposition"]["current"] = caster.resources["benign_transposition"]["max"]  # 선한 자리바꿈: 소환학파 주문으로 되찾음
 	if had:
@@ -705,11 +705,11 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 		opts["metamagic"] = mm
 		if mm == "extended":
 			opts["duration_mult"] = 2
-		Dice.log_text("%s: 주문 변형 — %s" % [caster.label(), mm])
+		Dice.log_text("%s: 변형 마법 — %s" % [caster.label(), mm])
 	# 시전 시작(on_spell_cast): Counterspell 같은 반응이 끊을 수 있다. 끊기면 슬롯은 쓰지 않는다(원문).
 	var cast_ctx := {"caster": caster, "spell": spell_id, "aim": aim, "slot": slot, "countered": false, "world": world,
 		"subtle": opts.get("metamagic", "") == "subtle",
-		"targets": opts.get("targets", [])}  # 고른 대상들(여러 대상 주문 — 화면이 대상마다 효과)  # 은밀한 주문: 침묵 속에서도 시전(BG3 — 주문 방해는 받는다)
+		"targets": opts.get("targets", [])}  # 고른 대상들(여러 대상 주문 — 화면이 대상마다 효과)  # 은밀 주문: 침묵 속에서도 시전(BG3 — 주문 방해는 받는다)
 	EventBus.on_spell_cast.emit(cast_ctx)
 	SpellEffects._end_on_cast(caster)
 	if cast_ctx["countered"]:
@@ -728,7 +728,7 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 	var inst := new_instance(world, caster, spell, slot)
 	if spell["concentration"]:
 		caster.start_concentration(spell_id, {"instance": inst["id"], "turns_left": _dur(spell, opts),
-			"advantage": opts.get("metamagic", "") == "extended"})  # 연장된 주문: 집중 유지 내성 유리
+			"advantage": opts.get("metamagic", "") == "extended"})  # 연장 주문: 집중 유지 내성 유리
 	if world.get("turns") != null:
 		world["turns"].notify_hostile_action(caster)
 	var ctx := {"world": world, "self": caster, "spell": spell, "aim": aim, "opts": opts, "instance": inst, "slot": slot}

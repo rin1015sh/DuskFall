@@ -1,7 +1,7 @@
 extends "res://scripts/rules/effect_script.gd"
 ## Contagion(BG3): 근접 주문 공격. 맞으면 전염 중독(공격·능력 판정 불리) — 턴 끝마다 건강 내성(시전자 주문 DC),
 ## 3번 성공하면 낫고 3번 실패하면 고른 질병(opts.choice — 오물 열병·살 썩음·점액 파멸·발작·정신의 불·실명병)에 걸린다.
-## 질병은 긴 휴식으로 낫지 않고 하급 회복·신성한 손길: 치료로 푼다. 상위 슬롯 효과 없음(bg3.wiki Contagion).
+## 질병은 긴 휴식으로 낫지 않고 하급 회복·치유의 손길: 치료로 푼다. 상위 슬롯 효과 없음(bg3.wiki Contagion).
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 

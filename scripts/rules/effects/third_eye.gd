@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 셋째 눈(예언학파 10레벨, BG3): 행동, 긴 휴식까지 — 상시 설정 third_eye로 암시야 24칸 또는 투명 보기. 긴 휴식 1회.
+## 셋째 눈(예언학파 10레벨, BG3): 행동, 긴 휴식까지 — 상시 설정 third_eye로 암시야 24칸 또는 투명화 확인. 긴 휴식 1회.
 func is_implemented() -> bool:
 	return true
 

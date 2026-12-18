@@ -41,7 +41,7 @@ static func take_turn(world: Dictionary, c: Node) -> void:
 				_approach(world, c, ally)
 				if grid.distance_between(c, ally) <= 1:
 					Combat.help(world, c, ally)
-	# 1-2. 기능: 기능 데이터 ai.when(HP 절반 이하·적 둘 이상)이 맞으면 쓴다(재기의 숨결·행동 연쇄 등), 영혼 수호자·범위 주문
+	# 1-2. 기능: 기능 데이터 ai.when(HP 절반 이하·적 둘 이상)이 맞으면 쓴다(재기의 바람·행동 폭증 등), 영혼 수호자·범위 주문
 	var Features := preload("res://scripts/rules/features.gd")
 	for fid: String in c.feature_data.keys():
 		var when := str(c.feature_data[fid].get("ai", {}).get("when", ""))
@@ -53,7 +53,7 @@ static func take_turn(world: Dictionary, c: Node) -> void:
 		elif when == "ally_buff":
 			for ally: Node in _allies(world, c):
 				if ally != c and not ally.is_down() and Features.use(world, c, fid, ally).get("ok", false):
-					break  # 바드의 영감 등: 받을 수 있는 첫 아군
+					break  # 바드의 격려 등: 받을 수 있는 첫 아군
 	Tactics.pre_turn(world, c)
 	_cast_best_area(world, c)
 	_cast_best_single(world, c)

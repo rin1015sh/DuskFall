@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 신성한 불길(클레릭 2레벨 신성 변환, SRD): 6칸 안 보이는 생물. 1d8(7레벨 2d8) + 지혜 수정치.
+## 신성한 불길(클레릭 2레벨 신성한 권능, SRD): 6칸 안 보이는 생물. 1d8(7레벨 2d8) + 지혜 수정치.
 ## opts.mode = "heal"이면 회복, 아니면 건강 내성(실패 전부·성공 절반) 광휘 피해(opts.damage_type로 사령 선택).
 
 const Resolver := preload("res://scripts/rules/resolver.gd")

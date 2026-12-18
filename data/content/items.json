@@ -9245,7 +9245,7 @@
       "slot": "armor",
       "base": "leather_armor",
       "bonus": 2,
-      "notes_ko": "AC +2(야생 변신 중에도 유지). [생략] 야생 변신 뒤 임시 HP 22·그동안 받는 피해 1 감소, 주문에 대한 내성 유리.",
+      "notes_ko": "AC +2(야생 형상 중에도 유지). [생략] 야생 형상 뒤 임시 HP 22·그동안 받는 피해 1 감소, 주문에 대한 내성 유리.",
       "source": "original",
       "icon": "elder_dragon_leather_armor"
     },
@@ -11043,7 +11043,7 @@
           }
         ]
       },
-      "notes_ko": "이니셔티브 +1. [생략] 근접 급소 공격 역장 1d4 추가.",
+      "notes_ko": "이니셔티브 +1. [생략] 근접 암습 역장 1d4 추가.",
       "source": "original",
       "icon": "troll_hide_gloves"
     },
@@ -11123,7 +11123,7 @@
       "equip": {
         "ac": 1
       },
-      "notes_ko": "AC +1. [생략] 바드의 영감이 있으면 사용 횟수 +1.",
+      "notes_ko": "AC +1. [생략] 바드의 격려가 있으면 사용 횟수 +1.",
       "source": "original",
       "icon": "elder_dragon_gloves"
     },
@@ -13060,7 +13060,7 @@
           "nature": 1
         }
       },
-      "notes_ko": "자연 판정 +1. [생략] 야생 변신 충전 +1.",
+      "notes_ko": "자연 판정 +1. [생략] 야생 형상 충전 +1.",
       "source": "original",
       "icon": "ogre_hood"
     },
@@ -14447,7 +14447,7 @@
           }
         ]
       },
-      "notes_ko": "주문 내성 DC +2. [생략] 신성 변환 사용 횟수 +1(긴 휴식).",
+      "notes_ko": "주문 내성 DC +2. [생략] 신성한 권능 사용 횟수 +1(긴 휴식).",
       "source": "original",
       "icon": "tomb_ritual_amulet"
     },

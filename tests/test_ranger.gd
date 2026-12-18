@@ -27,7 +27,7 @@ func _foe(hp := 40, ac := 5) -> Node:
 func test_build_and_favored_enemy_free_casts() -> void:
 	var r1 := _ranger(1)
 	assert_true(r1.skill_bonuses.has("history"), "선호하는 적: 레인저 기사(역사)")
-	assert_true("poison" in r1.damage_resistances, "자연 탐험가: 황무지 방랑자(독)")
+	assert_true("poison" in r1.damage_resistances, "타고난 탐험가: 황무지 방랑자(독)")
 	assert_eq(_ranger(5).attacks_per_action, 2, "5레벨 추가 공격")
 	assert_true(_ranger(3).has_cap("extra_damage_wounded"), "추천 빌드: 거상 학살자")
 	var w := make_world(["......"])

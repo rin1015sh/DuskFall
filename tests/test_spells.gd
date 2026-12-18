@@ -110,7 +110,7 @@ func test_upcast_dice_and_targets() -> void:
 	f.hp = 1
 	Dice.force([1, 1])
 	_cast(w, cleric, "healing_word", Vector2i(1, 0), {"slot": 2})
-	assert_eq(f.hp, 1 + 2 + 4 + 4, "2레벨 슬롯: 2d4(BG3 1d4 + 슬롯당 1d4) + 지혜 4 + 생명의 제자(2 + 2)")
+	assert_eq(f.hp, 1 + 2 + 4 + 4, "2레벨 슬롯: 2d4(BG3 1d4 + 슬롯당 1d4) + 지혜 4 + 생명의 사도(2 + 2)")
 	assert_eq(Spellcasting.max_targets(RulesDB.get_entry("spell", "hold_person"), 4), 3, "상위 슬롯 대상 +1씩")
 
 

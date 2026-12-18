@@ -7,7 +7,7 @@ const Combat := preload("res://scripts/rules/combat.gd")
 const CombatMonster := preload("res://scripts/rules/combat_monster.gd")
 
 
-## 야생 변신 중 공격: 짐승의 첫 근접 공격(명중 보너스·피해·맞으면 효과는 몬스터 데이터 그대로).
+## 야생 형상 중 공격: 짐승의 첫 근접 공격(명중 보너스·피해·맞으면 효과는 몬스터 데이터 그대로).
 static func _beast_attack(world: Dictionary, attacker: Node, target: Node) -> Dictionary:
 	var m := RulesDB.get_entry("monster", str(attacker.get_meta("beast_form")))
 	var a: Dictionary = {}
@@ -26,7 +26,7 @@ static func _beast_attack(world: Dictionary, attacker: Node, target: Node) -> Di
 	if bonus_die != "":
 		batk["damage"] = batk["damage"] + [{"dice": bonus_die, "damage_type": batk["damage"][0]["damage_type"]}]  # 형태 피해 증가(BG3 — 4레벨 1d6, 8레벨 1d8)
 	if attacker.has_cap("primal_strike"):
-		batk["magical"] = true  # 원초의 일격(달 회합): 짐승 공격은 마법 공격
+		batk["magical"] = true  # 원초적 일격(달 회합): 짐승 공격은 마법 공격
 	var res := Combat._do_attack(world, attacker, target, batk)
 	if not res.get("ok", true):
 		return res
@@ -62,7 +62,7 @@ static func _horde_breaker(world: Dictionary, attacker: Node, target: Node, wid:
 			return
 
 
-## 공격 뒤 기능: 교활한 일격(급소 공격이 정해 둔 효과).
+## 공격 뒤 기능: 교활한 일격(암습이 정해 둔 효과).
 static func _after_attack_features(world: Dictionary, attacker: Node, target: Node, res: Dictionary) -> void:
 	var Features := preload("res://scripts/rules/features.gd")
 	for k: String in ["cunning_strike", "cunning_strike_2"]:  # 향상된 교활한 일격(로그 11레벨): 효과 둘

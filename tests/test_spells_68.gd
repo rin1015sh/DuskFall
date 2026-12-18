@@ -50,7 +50,7 @@ func test_disintegrate_and_heal() -> void:
 	ally.hp = 10
 	ally.apply_condition("poisoned", 10)
 	assert_true(Spellcasting.cast(w, cl, "heal", Vector2i(2, 2)).get("ok", false))
-	assert_eq(ally.hp, 10 + 70 + 8, "치유 70 + 생명의 제자(2 + 슬롯 6)")
+	assert_eq(ally.hp, 10 + 70 + 8, "치유 70 + 생명의 사도(2 + 슬롯 6)")
 	assert_false(ally.has_condition("poisoned"))
 
 

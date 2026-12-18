@@ -41,7 +41,7 @@ func test_fighter_maneuver_reads_as_name() -> void:
 	var land := ChoiceInfo.info("option", "circle_land_spells", "arctic")
 	assert_true(str(land["desc"]).contains("항상 준비"), str(land["desc"]))
 	var disc := ChoiceInfo.info("option", "elemental_disciplines", "blade_of_rime")
-	assert_eq(disc["name"], "서리 칼날")
+	assert_eq(disc["name"], "서리의 검")
 	assert_true(str(disc["action"]).begins_with("feature:"), str(disc))
 
 

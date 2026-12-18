@@ -161,7 +161,7 @@
     {
       "id": "bardic_inspiration",
       "name": {
-        "ko": "바드의 영감",
+        "ko": "바드의 격려",
         "en": "Bardic Inspiration"
       },
       "max": {
@@ -202,7 +202,7 @@
     {
       "id": "bardic_inspiration",
       "name": {
-        "ko": "바드의 영감",
+        "ko": "바드의 격려",
         "en": "Bardic Inspiration"
       },
       "level": 1,
@@ -247,7 +247,7 @@
     {
       "id": "jack_of_all_trades",
       "name": {
-        "ko": "만물박사",
+        "ko": "팔방미인",
         "en": "Jack of All Trades"
       },
       "level": 2,
@@ -284,7 +284,7 @@
       },
       "level": 5,
       "handled_by": "자원 recharge",
-      "notes_ko": "BG3: 바드의 영감을 짧은 휴식에도 회복(자원 recharge 레벨표).",
+      "notes_ko": "BG3: 바드의 격려를 짧은 휴식에도 회복(자원 recharge 레벨표).",
       "source": "original"
     },
     {
@@ -306,7 +306,7 @@
         "area": 6
       },
       "name": {
-        "ko": "대항 매혹",
+        "ko": "매혹 대항",
         "en": "Countercharm"
       },
       "level": 6,
@@ -387,7 +387,7 @@
         {
           "id": "cutting_words",
           "name": {
-            "ko": "비꼬는 말",
+            "ko": "날카로운 독설",
             "en": "Cutting Words"
           },
           "level": 3,
@@ -449,14 +449,14 @@
         {
           "id": "combat_inspiration",
           "name": {
-            "ko": "전투 영감",
+            "ko": "전투의 고양감",
             "en": "Combat Inspiration"
           },
           "level": 3,
           "caps": [
             "combat_inspiration"
           ],
-          "notes_ko": "BG3: 내가 준 바드의 영감은 공격·판정·내성 실패에 더하는 것 말고도, 맞을 공격을 AC로 막을 수 있으면 AC에 더한다(자동).",
+          "notes_ko": "BG3: 내가 준 바드의 격려는 공격·판정·내성 실패에 더하는 것 말고도, 맞을 공격을 AC로 막을 수 있으면 AC에 더한다(자동).",
           "source": "original"
         },
         {
@@ -534,7 +534,7 @@
               "wa_f_mobile"
             ]
           },
-          "notes_ko": "BG3: 바드의 영감으로 방어·베기·이동 묘기(맞혀야 영감을 쓴다).",
+          "notes_ko": "BG3: 바드의 격려로 방어·베기·이동 묘기(맞혀야 영감을 쓴다).",
           "source": "original"
         },
         {
@@ -578,7 +578,7 @@
           "target": "self",
           "icon": "statuses/charm.webp",
           "glyph": "heart_plus",
-          "notes_ko": "BG3: 보너스 행동 + 바드의 영감, 6칸 안 아군 2명(6레벨 3, 10레벨 4)에게 임시 HP 5(8·11), 근접 공격자는 1턴 매혹.",
+          "notes_ko": "BG3: 보너스 행동 + 바드의 격려, 6칸 안 아군 2명(6레벨 3, 10레벨 4)에게 임시 HP 5(8·11), 근접 공격자는 1턴 매혹.",
           "source": "original"
         },
         {

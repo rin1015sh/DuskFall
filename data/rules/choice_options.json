@@ -637,7 +637,7 @@
       "group": "metamagic",
       "option": "twinned",
       "name": {
-        "ko": "쌍둥이 주문",
+        "ko": "이중 주문",
         "en": "Twinned Spell"
       },
       "desc": {
@@ -652,7 +652,7 @@
       "group": "metamagic",
       "option": "quickened",
       "name": {
-        "ko": "빠른 주문",
+        "ko": "신속 주문",
         "en": "Quickened Spell"
       },
       "desc": {
@@ -697,7 +697,7 @@
       "group": "metamagic",
       "option": "extended",
       "name": {
-        "ko": "연장된 주문",
+        "ko": "연장 주문",
         "en": "Extended Spell"
       },
       "desc": {
@@ -727,7 +727,7 @@
       "group": "metamagic",
       "option": "subtle",
       "name": {
-        "ko": "은밀한 주문",
+        "ko": "은밀 주문",
         "en": "Subtle Spell"
       },
       "desc": {
@@ -997,7 +997,7 @@
       "group": "eldritch_invocations",
       "option": "beast_speech",
       "name": {
-        "ko": "짐승의 말",
+        "ko": "동물과 대화",
         "en": "Beast Speech"
       },
       "desc": {
@@ -1027,7 +1027,7 @@
       "group": "eldritch_invocations",
       "option": "one_with_shadows",
       "name": {
-        "ko": "그림자와 하나",
+        "ko": "그림자 동행",
         "en": "One with Shadows"
       },
       "desc": {

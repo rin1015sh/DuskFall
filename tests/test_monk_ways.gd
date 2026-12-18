@@ -120,7 +120,7 @@ func test_drunken_master() -> void:
 	assert_true(Features.use(w, m, "intoxicating_strike", e)["hit"])
 	assert_true(e.has_condition("drunk") and m.has_condition("life_of_the_party"))
 	var ctx := Combat.attack_context(w, m, e, {"kind": "melee"})
-	assert_eq(int(ctx.get("attack_add", 0)), m.ability_mod("wis"), "파티의 주인공 명중 + 지혜")
+	assert_eq(int(ctx.get("attack_add", 0)), m.ability_mod("wis"), "연회의 주인공 명중 + 지혜")
 	m.reset_turn()
 	var hp: int = e.hp
 	Dice.force([15, 3, 4, 4])

@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 기 공명: 폭발(열린 손 9레벨, BG3): 기 1, 턴당 1회. 12칸 안 내가 공명시킨 생물을 터뜨린다 — 그 생물과 3칸(5m) 안 아군 아닌 생물
+## 기의 공명: 폭발(열린 손 9레벨, BG3): 기 1, 턴당 1회. 12칸 안 내가 공명시킨 생물을 터뜨린다 — 그 생물과 3칸(5m) 안 아군 아닌 생물
 ## 민첩 내성(DC 8 + 숙련 + 지혜) 실패 3d6 역장(성공 절반). 폭발 안의 다른 공명 생물도 연쇄로 터진다.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 

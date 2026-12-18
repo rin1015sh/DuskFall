@@ -25,11 +25,11 @@ func test_fighter_rogue() -> void:
 	assert_eq(c.class_level("rogue"), 2)
 	var con: int = c.ability_mod("con")
 	assert_eq(c.hp_max, 10 + con + 2 * (6 + con) + 2 * (5 + con), "1레벨만 최대, 나머지 평균")
-	assert_true(c.resources.has("action_surge"), "전사 2레벨 행동 연쇄")
+	assert_true(c.resources.has("action_surge"), "전사 2레벨 행동 폭증")
 	assert_true(c.feature_data.has("cunning_action"), "로그 2레벨 교활한 행동")
 	assert_eq(c.save_proficiencies, ["str", "con"], "내성은 주 클래스만")
 	assert_true(c.skill_bonuses.has("stealth"), "로그 멀티클래스 기능 1")
-	assert_eq(Actions.sneak_dice(c), 1, "급소 공격은 로그 레벨(2) 기준 1d6")
+	assert_eq(Actions.sneak_dice(c), 1, "암습은 로그 레벨(2) 기준 1d6")
 	assert_eq(c.attacks_per_action, 1, "추가 공격은 전사 5레벨부터")
 
 

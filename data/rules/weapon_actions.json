@@ -1193,7 +1193,7 @@
         "en": "Defensive Flourish"
       },
       "desc": {
-        "ko": "바드의 영감: 무기 피해 + 영감 주사위, 맞히면 다음 턴까지 AC +4.",
+        "ko": "바드의 격려: 무기 피해 + 영감 주사위, 맞히면 다음 턴까지 AC +4.",
         "en": "Bardic Inspiration: weapon damage + inspiration die; on hit, +4 AC until your next turn."
       },
       "cost": "action",
@@ -1221,7 +1221,7 @@
         "en": "Slashing Flourish"
       },
       "desc": {
-        "ko": "바드의 영감: 앞쪽 적 2명까지 무기 피해 + 영감 주사위(하나라도 맞히면 영감을 쓴다).",
+        "ko": "바드의 격려: 앞쪽 적 2명까지 무기 피해 + 영감 주사위(하나라도 맞히면 영감을 쓴다).",
         "en": "Bardic Inspiration: strike up to 2 foes in front, weapon damage + inspiration die (spent if any hits)."
       },
       "cost": "action",
@@ -1250,7 +1250,7 @@
         "en": "Mobile Flourish"
       },
       "desc": {
-        "ko": "바드의 영감: 무기 피해 + 영감 주사위, 맞으면 4칸(6m) 밀려난다(뒤따라 순간 이동은 생략).",
+        "ko": "바드의 격려: 무기 피해 + 영감 주사위, 맞으면 4칸(6m) 밀려난다(뒤따라 순간 이동은 생략).",
         "en": "Bardic Inspiration: weapon damage + inspiration die; on hit, push 4 tiles (6 m)."
       },
       "cost": "action",

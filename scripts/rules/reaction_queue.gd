@@ -180,7 +180,7 @@ func _on_before_attack_roll(res: Dictionary) -> void:
 	var target: Node = res["target"]
 	if not grid.creatures().has(attacker) or not grid.creatures().has(target):
 		return
-	# 경고의 섬광(빛 영역, trigger attack_before_disadvantage): 나(include_self) 또는 ally_range_tiles 안 아군을 노린 보이는 적의 공격에 반응 + 자원으로 불리
+	# 방호의 불길(빛 영역, trigger attack_before_disadvantage): 나(include_self) 또는 ally_range_tiles 안 아군을 노린 보이는 적의 공격에 반응 + 자원으로 불리
 	for o: Node in _by_initiative(grid):
 		if o.dead or o == attacker or not o.is_hostile_to(attacker) or o.is_hostile_to(target) or not o.can_react():
 			continue
@@ -198,7 +198,7 @@ func _on_before_attack_roll(res: Dictionary) -> void:
 				if rid != "":
 					o.spend_resource(rid)
 				res["disadvantage"].append("섬광")
-				Dice.log_text("%s 경고의 섬광: %s의 공격이 불리" % [o.label(), attacker.label()])):
+				Dice.log_text("%s 방호의 불길: %s의 공격이 불리" % [o.label(), attacker.label()])):
 				break
 	# 본능적 매혹(환혹학파 6레벨, trigger attacked_charm + 자원): 나를 공격하는 적이 지혜 내성(유리)에 실패하면 1턴 매혹, 그 공격은 빗나간다
 	var cf := _trigger_feature(target, "attacked_charm")
@@ -393,7 +393,7 @@ func miss_bonus(res: Dictionary) -> void:
 			return
 
 
-## 전투 영감(용맹 학파): 받은 영감(params.combat)으로 맞을 공격을 AC로 막을 수 있으면 자동으로 쓴다(반응 아님).
+## 전투의 고양감(용맹 학파): 받은 영감(params.combat)으로 맞을 공격을 AC로 막을 수 있으면 자동으로 쓴다(반응 아님).
 func _combat_inspiration_ac(res: Dictionary) -> void:
 	var t: Node = res["target"]
 	var inst: Dictionary = t.condition_instance("bardic_inspiration")
@@ -402,13 +402,13 @@ func _combat_inspiration_ac(res: Dictionary) -> void:
 	var die := str(inst["params"].get("die", "1d6"))
 	if res["total"] >= res["ac"] + res["ac_bonus"] + int(die.get_slice("d", 1)):
 		return
-	var n: int = Dice.roll(die, "전투 영감")["total"]
+	var n: int = Dice.roll(die, "전투의 고양감")["total"]
 	t.remove_condition("bardic_inspiration")
 	res["ac_bonus"] += n
-	Dice.log_text("%s 전투 영감: AC +%d" % [t.label(), n])
+	Dice.log_text("%s 전투의 고양감: AC +%d" % [t.label(), n])
 
 
-## 환영 분신(환영학파 10레벨, trigger self_hit_any + 자원): 나를 맞힌 공격을 반응으로 빗나가게 한다.
+## 착시적 자아(환영학파 10레벨, trigger self_hit_any + 자원): 나를 맞힌 공격을 반응으로 빗나가게 한다.
 func _illusory_self(res: Dictionary) -> void:
 	var t: Node = res["target"]
 	var fid := _trigger_feature(t, "self_hit_any")
@@ -423,7 +423,7 @@ func _illusory_self(res: Dictionary) -> void:
 			t.spend_resource(rid)
 		res["forced_miss"] = true
 		res["hit"] = false
-		Dice.log_text("%s 환영 분신: 공격이 빗나갔다" % t.label()))
+		Dice.log_text("%s 착시적 자아: 공격이 빗나갔다" % t.label()))
 
 
 ## 방어의 노래(칼날노래 10레벨, trigger song_of_defence): 칼날노래 중 공격에 맞으면 반응 + 가장 낮은 주문 슬롯 — 피해 5 × 슬롯 레벨 줄이기.
@@ -448,7 +448,7 @@ func _song_of_defence(res: Dictionary) -> void:
 
 func _on_after_attack_roll(res: Dictionary) -> void:
 	if not res.get("preview", false) and res.get("hit", false) and res.get("crit", false):
-		# 치명타: AC를 올리는 반응은 소용없고, 빗나가게 하는 것(환영 분신·저주의 갑옷)과 피해 줄이기(방어의 노래)는 된다(B19)
+		# 치명타: AC를 올리는 반응은 소용없고, 빗나가게 하는 것(착시적 자아·저주의 갑옷)과 피해 줄이기(방어의 노래)는 된다(B19)
 		for f: Callable in [_illusory_self, _armour_of_hexes, _song_of_defence]:
 			if res.get("hit", false) and not res.get("forced_miss", false):
 				f.call(res)
@@ -516,7 +516,7 @@ func blocks_darts(t: Node, caster: Node, spell_id: String) -> bool:
 	return false
 
 
-## 제3자 반응 기능(기능 데이터 kind reaction + trigger "enemy_attack_hit" — 바드 비꼬는 말):
+## 제3자 반응 기능(기능 데이터 kind reaction + trigger "enemy_attack_hit" — 바드 날카로운 독설):
 ## 사거리 안 보이는 적이 명중하면, 반응과 자원(feature.resource)을 써서 기능 주사위(dice_by_level)를 명중 굴림에서 뺀다.
 ## 자동 설정이면 평균값으로 빗나감이 될 때만 쓴다.
 func _enemy_hit_reactions(res: Dictionary) -> void:
@@ -552,7 +552,7 @@ func _enemy_hit_reactions(res: Dictionary) -> void:
 				return
 
 
-## 기능 주사위(dice_by_level, 없으면 같은 자원을 쓰는 기능의 표 — 바드의 영감 주사위).
+## 기능 주사위(dice_by_level, 없으면 같은 자원을 쓰는 기능의 표 — 바드의 격려 주사위).
 static func _feature_die(c: Node, f: Dictionary) -> String:
 	var table: Dictionary = f.get("dice_by_level", {})
 	if table.is_empty():
@@ -570,8 +570,8 @@ static func _feature_die(c: Node, f: Dictionary) -> String:
 
 func _on_spell_cast(ctx: Dictionary) -> void:
 	var caster: Node = ctx["caster"]
-	if ctx.get("countered", false) or not world.has("grid"):  # 은밀한 주문도 주문 방해를 받는다(BG3)
-		return  # 은밀한 주문은 시전을 알아챌 수 없다
+	if ctx.get("countered", false) or not world.has("grid"):  # 은밀 주문도 주문 방해를 받는다(BG3)
+		return  # 은밀 주문은 시전을 알아챌 수 없다
 	if str(RulesDB.get_entry("spell", str(ctx.get("spell", ""))).get("cast", {}).get("trigger", "")) == "on_spell_cast":
 		return  # 방해 주문은 다시 방해하지 않는다
 	var grid: Node = world["grid"]
@@ -668,7 +668,7 @@ static func lowest_slot(c: Node, min_level: int) -> String:
 	return ""
 
 
-## 불안정한 반발(야생 마법 10레벨, 능력 태그 unstable_backlash): 분노 중 피해를 받거나 내성에 실패하면 반응으로 야생 마법을 다시 일으킨다.
+## 불안정한 반동(야생 마법 10레벨, 능력 태그 unstable_backlash): 분노 중 피해를 받거나 내성에 실패하면 반응으로 야생 마법을 다시 일으킨다.
 func _unstable_backlash(t: Node) -> void:
 	if t.dead or t.hp <= 0 or not t.has_cap("unstable_backlash") or not t.has_condition("raging") or not world.has("grid"):
 		return

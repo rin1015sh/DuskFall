@@ -153,7 +153,7 @@ func test_divine_spark_and_preserve_life() -> void:
 	assert_true(Features.use(w, cleric, "preserve_life")["ok"])
 	assert_eq(r2.hp, mini(3 + 9, r2.hp_max / 2), "BG3: 아군 각자 클레릭 레벨 × 3(최대 HP 절반까지)")
 	assert_eq(f.hp, mini(4 + 9, f.hp_max / 2), "전사도 따로 9")
-	assert_eq(cleric.resource("channel_divinity"), 0, "BG3: 3레벨 신성 변환 1회")
+	assert_eq(cleric.resource("channel_divinity"), 0, "BG3: 3레벨 신성한 권능 1회")
 	assert_false(cleric.feature_data.has("divine_spark"), "신성한 불길 없음(BG3)")
 
 
@@ -228,7 +228,7 @@ func test_cunning_action() -> void:
 	w["grid"].place(g, Vector2i(1, 0))
 
 
-## B19: 교묘한 회피는 볼 수 있는 공격자에게만(투명한 공격자면 못 쓴다).
+## B19: 기묘한 회피는 볼 수 있는 공격자에게만(투명한 공격자면 못 쓴다).
 func test_uncanny_dodge_needs_to_see_attacker() -> void:
 	var w := _world()
 	var rogue := _pc("rogue", 5)

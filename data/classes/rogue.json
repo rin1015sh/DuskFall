@@ -76,7 +76,7 @@
     {
       "id": "sneak_attack",
       "name": {
-        "ko": "급소 공격",
+        "ko": "암습",
         "en": "Sneak Attack"
       },
       "level": 1,
@@ -119,7 +119,7 @@
           }
         ],
         "desc": {
-          "ko": "자동: 조건이 맞는 첫 명중에. 수동: '급소 공격' 행동으로 쓴 공격에만.",
+          "ko": "자동: 조건이 맞는 첫 명중에. 수동: '암습' 행동으로 쓴 공격에만.",
           "en": "Auto: first eligible hit. Manual: only via the Sneak Attack action."
         }
       }
@@ -141,7 +141,7 @@
     {
       "id": "uncanny_dodge",
       "name": {
-        "ko": "교묘한 회피",
+        "ko": "기묘한 회피",
         "en": "Uncanny Dodge"
       },
       "level": 5,
@@ -345,7 +345,7 @@
       "id": "assassin",
       "glyph": "dagger_eye",
       "name": {
-        "ko": "그림자 칼날",
+        "ko": "그림자 검",
         "en": "Shadowblade"
       },
       "level": 3,
@@ -424,7 +424,7 @@
           "grants": {
             "initiative_bonus_from": "proficiency_bonus"
           },
-          "notes_ko": "BG3: 이니셔티브 + 숙련 보너스(레벨에 따라 오름 — 3레벨 +2). 대상 곁에 다른 생물이 없으면 유리 없이도 근접 급소 공격.",
+          "notes_ko": "BG3: 이니셔티브 + 숙련 보너스(레벨에 따라 오름 — 3레벨 +2). 대상 곁에 다른 생물이 없으면 유리 없이도 근접 암습.",
           "source": "original"
         },
         {

@@ -1517,7 +1517,7 @@
       "id": "bardic_inspiration",
       "icon": "dread_buff_echo",
       "name": {
-        "ko": "바드의 영감",
+        "ko": "바드의 격려",
         "en": "Bardic Inspiration"
       },
       "category": "combat",
@@ -1868,7 +1868,7 @@
       "id": "wild_shaped",
       "icon": "moon_frenzy",
       "name": {
-        "ko": "야생 변신",
+        "ko": "야생 형상",
         "en": "Wild Shape"
       },
       "category": "combat",
@@ -1876,19 +1876,19 @@
       "flags": {
         "no_spellcasting": true
       },
-      "notes_ko": "드루이드 야생 변신 중: 주문 시전 불가(집중은 유지). 짐승 능력치·공격은 wild_shape.gd.",
+      "notes_ko": "드루이드 야생 형상 중: 주문 시전 불가(집중은 유지). 짐승 능력치·공격은 wild_shape.gd.",
       "source": "SRD 5.2.1"
     },
     {
       "id": "divine_sensed",
       "icon": "f3_witch_eye",
       "name": {
-        "ko": "신성 감지됨",
+        "ko": "신성한 감각에 드러남",
         "en": "Divinely Sensed"
       },
       "category": "spell",
       "stack": "keep_longest",
-      "notes_ko": "팔라딘 신성 감지: 위치·종류가 드러났다(표시). 숨어도 감춰지지 않는다(신성 감지가 숨기 투명을 지운다).",
+      "notes_ko": "팔라딘 신성한 감각: 위치·종류가 드러났다(표시). 숨어도 감춰지지 않는다(신성한 감각이 숨기 투명을 지운다).",
       "source": "SRD 5.2.1"
     },
     {
@@ -2393,7 +2393,7 @@
           "value": "advantage"
         }
       ],
-      "notes_ko": "이중 존재(속임 영역): 이 생물을 노린 공격 유리.",
+      "notes_ko": "분신 소환(속임 영역): 이 생물을 노린 공격 유리.",
       "source": "original"
     },
     {
@@ -2435,14 +2435,14 @@
         "incapacitated": true
       },
       "default_duration_turns": 2,
-      "notes_ko": "최면 응시(환혹학파): 매혹 + 무력화. 피해를 받으면 풀린다.",
+      "notes_ko": "최면의 시선(환혹학파): 매혹 + 무력화. 피해를 받으면 풀린다.",
       "source": "original"
     },
     {
       "id": "transmuters_stone_speed",
       "icon": "haste",
       "name": {
-        "ko": "변환자의 돌: 속도",
+        "ko": "변환술사의 돌: 속도",
         "en": "Transmuter's Stone: Speed"
       },
       "category": "spell",
@@ -2454,14 +2454,14 @@
           "add": 2
         }
       ],
-      "notes_ko": "변환자의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
       "source": "original"
     },
     {
       "id": "transmuters_stone_acid",
       "icon": "acid_corrosion",
       "name": {
-        "ko": "변환자의 돌: 산",
+        "ko": "변환술사의 돌: 산",
         "en": "Transmuter's Stone: Acid"
       },
       "category": "spell",
@@ -2475,14 +2475,14 @@
           ]
         }
       ],
-      "notes_ko": "변환자의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
       "source": "original"
     },
     {
       "id": "transmuters_stone_cold",
       "icon": "frost",
       "name": {
-        "ko": "변환자의 돌: 냉기",
+        "ko": "변환술사의 돌: 냉기",
         "en": "Transmuter's Stone: Cold"
       },
       "category": "spell",
@@ -2496,14 +2496,14 @@
           ]
         }
       ],
-      "notes_ko": "변환자의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
       "source": "original"
     },
     {
       "id": "transmuters_stone_fire",
       "icon": "heat",
       "name": {
-        "ko": "변환자의 돌: 화염",
+        "ko": "변환술사의 돌: 화염",
         "en": "Transmuter's Stone: Fire"
       },
       "category": "spell",
@@ -2517,14 +2517,14 @@
           ]
         }
       ],
-      "notes_ko": "변환자의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
       "source": "original"
     },
     {
       "id": "transmuters_stone_lightning",
       "icon": "paralysis",
       "name": {
-        "ko": "변환자의 돌: 번개",
+        "ko": "변환술사의 돌: 번개",
         "en": "Transmuter's Stone: Lightning"
       },
       "category": "spell",
@@ -2538,14 +2538,14 @@
           ]
         }
       ],
-      "notes_ko": "변환자의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
       "source": "original"
     },
     {
       "id": "transmuters_stone_thunder",
       "icon": "f3_auditory",
       "name": {
-        "ko": "변환자의 돌: 천둥",
+        "ko": "변환술사의 돌: 천둥",
         "en": "Transmuter's Stone: Thunder"
       },
       "category": "spell",
@@ -2559,7 +2559,7 @@
           ]
         }
       ],
-      "notes_ko": "변환자의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
       "source": "original"
     },
     {
@@ -2667,7 +2667,7 @@
       },
       "category": "spell",
       "stack": "keep_longest",
-      "notes_ko": "보너스 행동 빛의 화살.",
+      "notes_ko": "보너스 행동 발광 화살.",
       "source": "original"
     },
     {
@@ -2694,7 +2694,7 @@
       "flags": {
         "concentration_floor_10": true
       },
-      "notes_ko": "집중 유지 내성 9 이하는 10, 보너스 행동 눈부신 숨결.",
+      "notes_ko": "집중 유지 내성 9 이하는 10, 보너스 행동 찬란한 숨결.",
       "source": "original"
     },
     {
@@ -2756,7 +2756,7 @@
       "category": "combat",
       "stack": "keep_longest",
       "ends_with": "raging",
-      "notes_ko": "광전사 분노(광란의 일격·격노의 투척).",
+      "notes_ko": "광전사 분노(광란의 일격·분노의 투척).",
       "source": "original"
     },
     {
@@ -2917,13 +2917,13 @@
       "id": "wm_bolt_of_light",
       "icon": "dread_hatred_burst",
       "name": {
-        "ko": "야생 마법: 빛의 화살",
+        "ko": "야생 마법: 발광 화살",
         "en": "Wild Magic: Bolt of Light"
       },
       "category": "spell",
       "stack": "keep_longest",
       "ends_with": "raging",
-      "notes_ko": "매 턴 보너스 행동 빛의 화살.",
+      "notes_ko": "매 턴 보너스 행동 발광 화살.",
       "source": "original"
     },
     {
@@ -2943,7 +2943,7 @@
       "id": "wm_intangible_spirit",
       "icon": "dread_hatred_burst",
       "name": {
-        "ko": "야생 마법: 무형의 정령",
+        "ko": "야생 마법: 무형의 영혼",
         "en": "Wild Magic: Intangible Spirit"
       },
       "category": "spell",
@@ -3219,7 +3219,7 @@
       "category": "combat",
       "stack": "keep_longest",
       "default_duration_turns": 10,
-      "notes_ko": "공명시킨 몽크가 기 공명: 폭발로 터뜨릴 수 있다.",
+      "notes_ko": "공명시킨 몽크가 기의 공명: 폭발로 터뜨릴 수 있다.",
       "source": "original"
     },
     {
@@ -3261,7 +3261,7 @@
       "id": "fire_snake_fangs",
       "icon": "golem_burned",
       "name": {
-        "ko": "불뱀의 송곳니",
+        "ko": "불 뱀의 송곳니",
         "en": "Fangs of the Fire Snake"
       },
       "category": "combat",
@@ -3309,7 +3309,7 @@
       "id": "life_of_the_party",
       "icon": "meal",
       "name": {
-        "ko": "파티의 주인공",
+        "ko": "연회의 주인공",
         "en": "Life of the Party"
       },
       "category": "combat",
@@ -3391,7 +3391,7 @@
       "id": "countercharm",
       "icon": "dread_buff_echo",
       "name": {
-        "ko": "대항 매혹",
+        "ko": "매혹 대항",
         "en": "Countercharm"
       },
       "category": "spell",
@@ -3400,7 +3400,7 @@
         "charmed",
         "frightened"
       ],
-      "notes_ko": "BG3 대항 매혹(바드 6레벨 행동): 3턴 동안 매혹·공포 내성 유리.",
+      "notes_ko": "BG3 매혹 대항(바드 6레벨 행동): 3턴 동안 매혹·공포 내성 유리.",
       "source": "original"
     },
     {
@@ -3651,7 +3651,7 @@
       "id": "divine_sense_active",
       "icon": "f3_witch_eye",
       "name": {
-        "ko": "신성 감지",
+        "ko": "신성한 감각",
         "en": "Divine Sense"
       },
       "category": "spell",

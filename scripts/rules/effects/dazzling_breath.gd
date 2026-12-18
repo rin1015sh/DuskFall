@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 눈부신 숨결(별 용 형상): 보너스 행동, 앞쪽 3칸 원뿔 적 민첩 내성 — 광휘 2d6(5레벨 3d6, 10레벨 4d6) + 지혜, 성공 절반.
+## 찬란한 숨결(별 용 형상): 보너스 행동, 앞쪽 3칸 원뿔 적 민첩 내성 — 광휘 2d6(5레벨 3d6, 10레벨 4d6) + 지혜, 성공 절반.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 

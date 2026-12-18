@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 드루이드: 야생 변신(짐승 능력치·AC·속도·공격, HP 유지 + 임시 HP, 주문 불가, 풀기·0 HP·긴 휴식, 저장), 원초의 질서(마법사),
+## 드루이드: 야생 형상(짐승 능력치·AC·속도·공격, HP 유지 + 임시 HP, 주문 불가, 풀기·0 HP·긴 휴식, 저장), 원초의 질서(마법사),
 ## 드루이드어(항상 준비), 대지 회합(땅 주문·땅의 도움), 야생의 부활, 긴 휴식 뒤 전부 교체.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
@@ -95,7 +95,7 @@ func test_lands_aid_and_resurgence() -> void:
 
 
 func test_wild_shape_full_recharge_on_short_rest() -> void:
-	# BG3: 야생 변신 2회(레벨로 늘지 않음), 짧은 휴식에 모두 회복
+	# BG3: 야생 형상 2회(레벨로 늘지 않음), 짧은 휴식에 모두 회복
 	var d := _dru(6)
 	var w := make_world(["...."])
 	w["grid"].place(d, Vector2i(0, 0))

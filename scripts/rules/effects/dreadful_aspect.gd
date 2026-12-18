@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 무시무시한 모습(맹세 파기자, BG3): 행동 + 신성 변환, 6칸(9m) 안 적 지혜 내성 실패 시 공포 2턴(턴 끝 다시 내성).
+## 무시무시한 모습(맹세 파기자, BG3): 행동 + 신성한 권능, 6칸(9m) 안 적 지혜 내성 실패 시 공포 2턴(턴 끝 다시 내성).
 const Resolver := preload("res://scripts/rules/resolver.gd")
 
 

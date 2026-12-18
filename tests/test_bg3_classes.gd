@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
-## 클래스 기능 BG3식 개편(사용자 결정 2026-11-22): 재기의 숨결 1회, 뛰어난 운동선수 도약, 생명 영역 1레벨,
-## 빠른 손 추가 보너스 행동, 2층 작업, 비전 회복 전투 밖, 급소 공격 수동, 교활한 일격 선택, 무기 액션, 상시 발동, 판정 실패 창.
+## 클래스 기능 BG3식 개편(사용자 결정 2026-11-22): 재기의 바람 1회, 뛰어난 운동선수 도약, 생명 영역 1레벨,
+## 빠른 손 추가 보너스 행동, 2층 작업, 비전 회복 전투 밖, 암습 수동, 교활한 일격 선택, 무기 액션, 상시 발동, 판정 실패 창.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Actions := preload("res://scripts/rules/actions.gd")
@@ -72,7 +72,7 @@ func test_sneak_attack_manual_mode() -> void:
 	r.reset_turn()
 	Dice.force([15, 3, 4])
 	var s: Dictionary = Actions.execute(w, r, "sneak_melee", Vector2i(1, 0))
-	assert_eq(int(s.get("sneak_attack", 0)), 1, "급소 공격 행동이면 붙는다")
+	assert_eq(int(s.get("sneak_attack", 0)), 1, "암습 행동이면 붙는다")
 	assert_false(r.feature_data.has("cunning_strike"), "교활한 일격 없음(BG3)")
 
 func test_passives_reaction_toggle() -> void:

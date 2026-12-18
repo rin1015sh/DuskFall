@@ -1,6 +1,6 @@
 extends "res://scripts/rules/effect_script.gd"
-## 취하게 하는 일격(술 취한 달인 4레벨, BG3): 행동(또는 보너스 행동판) + 기 1, 비무장 공격 — 맞으면 건강 내성(DC 8 + 숙련 + 지혜)
-## 실패 시 5턴 취함. 맞히면 나는 1턴 '파티의 주인공'(취한 대상에게 AC +1·명중 + 지혜).
+## 숙취의 일격(술 취한 달인 4레벨, BG3): 행동(또는 보너스 행동판) + 기 1, 비무장 공격 — 맞으면 건강 내성(DC 8 + 숙련 + 지혜)
+## 실패 시 5턴 취함. 맞히면 나는 1턴 '연회의 주인공'(취한 대상에게 AC +1·명중 + 지혜).
 const Combat := preload("res://scripts/rules/combat.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 
@@ -15,7 +15,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if not (t is Node) or t.dead or not t.is_hostile_to(c):
 		return {"ok": false, "reason": "적을 골라야 한다"}
 	var atk := Combat.build_weapon_attack(c, "unarmed")
-	atk["name"] = "취하게 하는 일격"
+	atk["name"] = "숙취의 일격"
 	var r := Combat._do_attack(ctx["world"], c, t, atk)
 	if not r.get("ok", true):
 		return r

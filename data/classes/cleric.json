@@ -134,7 +134,7 @@
     {
       "id": "channel_divinity",
       "name": {
-        "ko": "신성 변환",
+        "ko": "신성한 권능",
         "en": "Channel Divinity"
       },
       "max": {
@@ -155,7 +155,7 @@
     {
       "id": "divine_intervention",
       "name": {
-        "ko": "신성 개입",
+        "ko": "신성한 개입",
         "en": "Divine Intervention"
       },
       "max": {
@@ -166,7 +166,7 @@
     {
       "id": "warding_flare",
       "name": {
-        "ko": "경고의 섬광",
+        "ko": "방호의 불길",
         "en": "Warding Flare"
       },
       "max": "ability_mod:wis",
@@ -203,7 +203,7 @@
     {
       "id": "channel_divinity",
       "name": {
-        "ko": "신성 변환",
+        "ko": "신성한 권능",
         "en": "Channel Divinity"
       },
       "level": 2,
@@ -245,7 +245,7 @@
     {
       "id": "divine_intervention",
       "name": {
-        "ko": "신성 개입",
+        "ko": "신성한 개입",
         "en": "Divine Intervention"
       },
       "level": 10,
@@ -254,7 +254,7 @@
       ],
       "max_spell_level": 5,
       "resource": "divine_intervention",
-      "notes_ko": "켜 두면 다음 클레릭 주문(5레벨 이하, 반응 제외)을 슬롯 없이 시전한다. 긴 휴식마다 1회. 원문은 아무 클레릭 주문 — 준비한 주문 중에서 고른다. [변형] BG3의 신성 개입(이단 분쇄·종에게 무기·호화로운 부활·황금 관대함 — 한 번뿐인 보상형)은 보물·대화 장치가 없어 SRD식 무료 시전을 유지.",
+      "notes_ko": "켜 두면 다음 클레릭 주문(5레벨 이하, 반응 제외)을 슬롯 없이 시전한다. 긴 휴식마다 1회. 원문은 아무 클레릭 주문 — 준비한 주문 중에서 고른다. [변형] BG3의 신성한 개입(이단 분쇄·종에게 무기·호화로운 부활·황금 관대함 — 한 번뿐인 보상형)은 보물·대화 장치가 없어 SRD식 무료 시전을 유지.",
       "source": "SRD 5.2.1",
       "toggle": {
         "values": [
@@ -316,7 +316,7 @@
         {
           "id": "disciple_of_life",
           "name": {
-            "ko": "생명의 제자",
+            "ko": "생명의 사도",
             "en": "Disciple of Life"
           },
           "level": 1,
@@ -347,7 +347,7 @@
           "icon": "statuses/vitality_drain.webp",
           "glyph": "heart",
           "target": "self",
-          "notes_ko": "BG3: 행동 + 신성 변환, 6칸 안 아군 각자 클레릭 레벨 × 3(최대 HP 절반까지).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 6칸 안 아군 각자 클레릭 레벨 × 3(최대 HP 절반까지).",
           "source": "original"
         },
         {
@@ -421,7 +421,7 @@
         {
           "id": "warding_flare",
           "name": {
-            "ko": "경고의 섬광",
+            "ko": "방호의 불길",
             "en": "Warding Flare"
           },
           "level": 1,
@@ -448,13 +448,13 @@
           "icon": "statuses/heat.webp",
           "glyph": "sun",
           "target": "self",
-          "notes_ko": "BG3: 행동 + 신성 변환, 6칸 안 적 건강 내성 — 2d10 + 레벨 광휘(성공 절반), 마법 어둠 제거.",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 6칸 안 적 건강 내성 — 2d10 + 레벨 광휘(성공 절반), 마법 어둠 제거.",
           "source": "original"
         },
         {
           "id": "improved_warding_flare",
           "name": {
-            "ko": "넓어진 섬광",
+            "ko": "개선된 방호의 불길",
             "en": "Improved Warding Flare"
           },
           "level": 6,
@@ -462,7 +462,7 @@
           "trigger": "attack_before_disadvantage",
           "ally_range_tiles": 6,
           "resource": "warding_flare",
-          "notes_ko": "BG3: 6칸 안 아군을 노린 공격에도 경고의 섬광.",
+          "notes_ko": "BG3: 6칸 안 아군을 노린 공격에도 방호의 불길.",
           "source": "original"
         },
         {
@@ -518,7 +518,7 @@
         {
           "id": "blessings_of_knowledge",
           "name": {
-            "ko": "앎의 축복",
+            "ko": "지식의 축복",
             "en": "Blessings of Knowledge"
           },
           "level": 1,
@@ -537,7 +537,7 @@
         {
           "id": "knowledge_of_the_ages",
           "name": {
-            "ko": "시대의 지식",
+            "ko": "시대에 대한 지식",
             "en": "Knowledge of the Ages"
           },
           "level": 2,
@@ -587,11 +587,11 @@
               }
             ],
             "desc": {
-              "ko": "시대의 지식으로 숙련할 능력",
+              "ko": "시대에 대한 지식으로 숙련할 능력",
               "en": "Ability for Knowledge of the Ages"
             }
           },
-          "notes_ko": "BG3: 행동 + 신성 변환, 고른 능력(상시 설정)의 모든 기능에 긴 휴식까지 숙련.",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 고른 능력(상시 설정)의 모든 기능에 긴 휴식까지 숙련.",
           "source": "original"
         },
         {
@@ -652,7 +652,7 @@
         {
           "id": "acolyte_of_nature",
           "name": {
-            "ko": "자연의 시종",
+            "ko": "자연의 제자",
             "en": "Acolyte of Nature"
           },
           "level": 1,
@@ -684,13 +684,13 @@
           "icon": "statuses/charm.webp",
           "glyph": "leaf",
           "target": "self",
-          "notes_ko": "BG3: 행동 + 신성 변환, 6칸 안 적 짐승·식물 지혜 내성 → 10턴 매혹(피해로 풀림).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 6칸 안 적 짐승·식물 지혜 내성 → 10턴 매혹(피해로 풀림).",
           "source": "original"
         },
         {
           "id": "dampen_elements",
           "name": {
-            "ko": "원소 누그러뜨리기",
+            "ko": "원소 감퇴",
             "en": "Dampen Elements"
           },
           "level": 6,
@@ -800,7 +800,7 @@
         {
           "id": "destructive_wrath",
           "name": {
-            "ko": "파괴의 분노",
+            "ko": "파괴적 분노",
             "en": "Destructive Wrath"
           },
           "level": 2,
@@ -825,11 +825,11 @@
               }
             ],
             "desc": {
-              "ko": "번개·천둥 피해에 신성 변환을 자동으로",
+              "ko": "번개·천둥 피해에 신성한 권능을 자동으로",
               "en": "Spend Channel Divinity to maximise lightning/thunder damage"
             }
           },
-          "notes_ko": "BG3: 켜 두면 번개·천둥 피해를 굴릴 때 신성 변환으로 최대.",
+          "notes_ko": "BG3: 켜 두면 번개·천둥 피해를 굴릴 때 신성한 권능으로 최대.",
           "source": "original"
         },
         {
@@ -919,7 +919,7 @@
         {
           "id": "invoke_duplicity",
           "name": {
-            "ko": "이중 존재",
+            "ko": "분신 소환",
             "en": "Invoke Duplicity"
           },
           "level": 2,
@@ -929,7 +929,7 @@
           "icon": "statuses/f3_hallucination.webp",
           "glyph": "mask",
           "target": "cell",
-          "notes_ko": "BG3: 행동 + 신성 변환, 6칸 안 칸에 환영 — 그 둘레 2칸 적을 노린 공격 유리(10턴, 단순화).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 6칸 안 칸에 환영 — 그 둘레 2칸 적을 노린 공격 유리(10턴, 단순화).",
           "source": "original"
         },
         {
@@ -946,7 +946,7 @@
           "glyph": "eye_slash",
           "target": "self",
           "explore": true,
-          "notes_ko": "BG3: 행동 + 신성 변환, 2턴 투명(공격·주문으로 풀림).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 2턴 투명(공격·주문으로 풀림).",
           "source": "original"
         },
         {
@@ -1053,11 +1053,11 @@
               }
             ],
             "desc": {
-              "ko": "빗나간 공격에 신성 변환 +10",
+              "ko": "빗나간 공격에 신성한 권능 +10",
               "en": "Spend Channel Divinity for +10 on a miss"
             }
           },
-          "notes_ko": "BG3: 켜 두면 빗나간 공격(10 이내)에 신성 변환으로 +10.",
+          "notes_ko": "BG3: 켜 두면 빗나간 공격(10 이내)에 신성한 권능으로 +10.",
           "source": "original"
         },
         {
@@ -1072,7 +1072,7 @@
           "resource": "channel_divinity",
           "attack_bonus": 10,
           "range_tiles": 6,
-          "notes_ko": "BG3: 반응 + 신성 변환 — 6칸 안 아군의 빗나간 공격(10 이내)에 +10.",
+          "notes_ko": "BG3: 반응 + 신성한 권능 — 6칸 안 아군의 빗나간 공격(10 이내)에 +10.",
           "source": "original"
         },
         {
@@ -1177,11 +1177,11 @@
               }
             ],
             "desc": {
-              "ko": "근접 명중에 신성 변환 사령 피해",
+              "ko": "근접 명중에 신성한 권능 사령 피해",
               "en": "Spend Channel Divinity for necrotic damage on a melee hit"
             }
           },
-          "notes_ko": "BG3: 켜 두면 근접 명중에 신성 변환 — 사령 5 + 클레릭 레벨 × 2.",
+          "notes_ko": "BG3: 켜 두면 근접 명중에 신성한 권능 — 사령 5 + 클레릭 레벨 × 2.",
           "source": "original"
         },
         {

@@ -36,7 +36,7 @@ func test_bard() -> void:
 
 func test_cleric() -> void:
 	var c := _pc("cleric", 6)
-	assert_eq(c.resources["channel_divinity"]["max"], 2, "6레벨 신성 변환 2회")
+	assert_eq(c.resources["channel_divinity"]["max"], 2, "6레벨 신성한 권능 2회")
 	assert_false(c.feature_data.has("divine_order") or c.feature_data.has("divine_spark"))
 	var u := make_creature({"team": "enemy", "hp_max": 60, "creature_type": "undead", "abilities": {"wis": 1}})
 	var w := make_world(["......"])
@@ -73,7 +73,7 @@ func test_monk() -> void:
 	assert_true(m.feature_data.has("flurry_of_blows"), "1레벨 연타")
 	var m9 := _pc("monk", 9)
 	assert_eq(load("res://scripts/rules/combat.gd").martial_arts_die(m9), "1d8")
-	assert_eq(load("res://scripts/rules/combat.gd").jump_distance(m9) >= 7, true, "고급 맨몸 이동 도약 +4칸")
+	assert_eq(load("res://scripts/rules/combat.gd").jump_distance(m9) >= 7, true, "고급 비무장 이동 도약 +4칸")
 
 
 func test_rogue_sorcerer_wizard() -> void:
@@ -90,7 +90,7 @@ func test_rogue_sorcerer_wizard() -> void:
 func test_paladin() -> void:
 	var p := _pc("paladin", 1)
 	assert_eq(p.resources["lay_on_hands"]["max"], 3)
-	assert_true(p.feature_data.has("divine_sense"), "1레벨 신성 감지")
+	assert_true(p.feature_data.has("divine_sense"), "1레벨 신성한 감각")
 	var u := make_creature({"team": "enemy", "hp_max": 60, "creature_type": "undead"})
 	var w := make_world(["...."])
 	w["grid"].place(p, Vector2i(0, 0))
@@ -98,7 +98,7 @@ func test_paladin() -> void:
 	p.reset_turn()
 	assert_true(Features.use(w, p, "divine_sense")["ok"])
 	var ctx: Dictionary = load("res://scripts/rules/combat.gd").attack_context(w, p, u, {"kind": "melee"})
-	assert_true("신성 감지" in ctx["advantage"])
+	assert_true("신성한 감각" in ctx["advantage"])
 	p.hp = 2
 	p.reset_turn()
 	assert_true(Features.use(w, p, "lay_on_hands", p)["ok"])
