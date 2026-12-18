@@ -1,0 +1,82 @@
+{
+  "schema": "dialogue_v1",
+  "id": "halda_mill",
+  "note_ko": "[2-02] 선 루트 거점 물방앗간 — 피난민 대표 할다. 상점 shop_mill. 늘어짐 바크(배고프지 않음).",
+  "speaker": {
+    "ko": "할다",
+    "en": "Halda"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "이상하네, 하루 종일 일해도 안 배고파요. …1년이라던 영주 말, 들었죠? 1년 안에 경계가 우리 마을 다 먹고 우릴 따라 들어올 거래요. 그럼 여기서 살아야죠. 방앗간 바퀴는 안 돌지만 지붕은 있어요.",
+        "en": "Strange — I work all day and never get hungry. ...You heard what the lord said, one year? Within a year the border'll eat our whole village and follow us in. So we live here. The wheel doesn't turn, but there's a roof."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "물건 좀 보자.",
+            "en": "Let's see what you have."
+          },
+          "goto": "shop",
+          "effects": [
+            {
+              "type": "open_shop",
+              "shop": "shop_mill"
+            }
+          ]
+        },
+        {
+          "text": {
+            "ko": "다들 괜찮아?",
+            "en": "Is everyone all right?"
+          },
+          "goto": "well"
+        },
+        {
+          "text": {
+            "ko": "또 올게.",
+            "en": "We'll be back."
+          },
+          "goto": "bye"
+        }
+      ]
+    },
+    {
+      "id": "well",
+      "text": {
+        "ko": "괜찮아요. 너무 괜찮아서 무서워요. 아무도 안 아프고, 아무도 안 늙어요. 이다 아주머니는 매일 같은 노래를 불러요. 매일 처음인 것처럼.",
+        "en": "We're fine. So fine it scares me. Nobody gets sick, nobody gets older. Ida sings the same song every day. Every day like it's the first time."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…알겠어.",
+            "en": "...I see."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "text": {
+        "ko": "많진 않아요. 그래도 골라 봐요.",
+        "en": "It isn't much. Take a look anyway."
+      },
+      "end": true
+    },
+    {
+      "id": "bye",
+      "text": {
+        "ko": "바퀴가 돌면 알려 드릴게요. 안 돌겠지만.",
+        "en": "I'll tell you if the wheel turns. It won't."
+      },
+      "end": true
+    }
+  ]
+}

@@ -6,6 +6,14 @@
     "ko": "수금 수사 페넬",
     "en": "Brother Fennel, Collector"
   },
+  "on_enter": {
+    "map": "amber_fields",
+    "zone": "debt_ambush",
+    "npc": "fenel",
+    "requires": [
+      "act1_odric_blackmailed"
+    ]
+  },
   "attitude": "indifferent",
   "start": "greet",
   "source": "original",

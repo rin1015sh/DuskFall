@@ -229,6 +229,8 @@ func _apply(effects: Array) -> void:
 				var PartyLeave: Variant = load("res://scripts/rules/party_leave.gd")
 				var who: Node = PartyLeave.find(world, str(e["who"])) if e.has("who") else npc
 				PartyLeave.leave(world, who, bool(e.get("stay", false)))
+			"travel":
+				world["pending_travel"] = {"to": str(e["to"]), "spawn": str(e.get("spawn", "return"))}  # 막 넘기(2026-12-18) — 맵 이동 칸과 같은 길
 			"xp":
 				Progression.award(world, int(e["add"]), "대화")
 			"end":

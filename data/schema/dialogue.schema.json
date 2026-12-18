@@ -268,7 +268,8 @@
             "camp_revive",
             "leave_camp",
             "leave_party",
-            "result_flags"
+            "result_flags",
+            "travel"
           ]
         },
         "flag": {
@@ -302,6 +303,14 @@
         "on": {
           "$comment": "result_flags: death(죽으면) | defeat(죽거나 물러나면)",
           "enum": ["death", "defeat"]
+        },
+        "to": {
+          "$comment": "travel: 옮겨 갈 맵 id(대화가 끝나면 화면이 맵을 바꾼다 — 경계·성문 넘기)",
+          "type": "string"
+        },
+        "spawn": {
+          "$comment": "travel: 들어갈 맵의 스폰 id(<x>_entry) 또는 wp:<길잡이 지점>",
+          "type": "string"
         },
         "stay": {
           "$comment": "leave_party: true면 맵에 중립으로 남는다",

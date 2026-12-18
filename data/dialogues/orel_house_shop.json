@@ -1,0 +1,80 @@
+{
+  "schema": "dialogue_v1",
+  "id": "orel_house_shop",
+  "note_ko": "[2-02] 악 루트 거점 출장 수도원 — 오렐 수사. 상점 shop_house(마비·수면 계열).",
+  "speaker": {
+    "ko": "오렐 수사",
+    "en": "Brother Orel"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "다시 뵙네요. 저녁은 기다린다고 했지요. 필요한 건 다 있습니다. 잠이 필요하시면, 잠도.",
+        "en": "We meet again. I said the evening waits. We have all you need. Even sleep, if you need it."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "물품을 보여 줘.",
+            "en": "Show me your provisions."
+          },
+          "goto": "shop",
+          "effects": [
+            {
+              "type": "open_shop",
+              "shop": "shop_house"
+            }
+          ]
+        },
+        {
+          "text": {
+            "ko": "쓰러진 동료를 깨워 줘. (금화 200닢)",
+            "en": "Wake our fallen. (200 gold)"
+          },
+          "cost_gold": 200,
+          "goto": "revived",
+          "effects": [
+            {
+              "type": "camp_revive"
+            }
+          ]
+        },
+        {
+          "text": {
+            "ko": "가 보겠다.",
+            "en": "We'll go."
+          },
+          "goto": "bye"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "text": {
+        "ko": "천천히 고르세요. 서두를 이유가 없지요.",
+        "en": "Choose at your leisure. There's no reason to hurry."
+      },
+      "end": true
+    },
+    {
+      "id": "revived",
+      "text": {
+        "ko": "돌아오셨군요. 다음엔 조금 더 오래 쉬셔도 됩니다.",
+        "en": "Welcome back. Next time you may rest a little longer."
+      },
+      "end": true
+    },
+    {
+      "id": "bye",
+      "text": {
+        "ko": "저녁이 함께하길.",
+        "en": "May the evening be with you."
+      },
+      "end": true
+    }
+  ]
+}

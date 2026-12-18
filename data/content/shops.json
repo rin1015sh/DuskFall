@@ -120,6 +120,112 @@
           ]
         }
       }
+    },
+    {
+      "id": "shop_mill",
+      "name": {
+        "ko": "물방앗간 보급",
+        "en": "Mill Supplies"
+      },
+      "source": "original",
+      "gold": 250,
+      "stock": [
+        {
+          "item": "potion_of_healing",
+          "count": 3
+        },
+        {
+          "item": "white_bread",
+          "count": 6
+        },
+        {
+          "item": "red_apple",
+          "count": 6
+        },
+        {
+          "item": "honeyed_ham",
+          "count": 2
+        },
+        {
+          "item": "supply_pack",
+          "count": 1
+        },
+        {
+          "item": "oil_flask",
+          "count": 3
+        },
+        {
+          "item": "holy_water",
+          "count": 2
+        },
+        {
+          "item": "antidote",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "shop_house",
+      "name": {
+        "ko": "저녁의 집 물품",
+        "en": "House of Evening Provisions"
+      },
+      "source": "original",
+      "gold": 900,
+      "stock": [
+        {
+          "item": "potion_of_healing",
+          "count": 4
+        },
+        {
+          "item": "potion_of_greater_healing",
+          "count": 2
+        },
+        {
+          "item": "potion_of_sleep",
+          "count": 3
+        },
+        {
+          "item": "spell_scroll_sleep",
+          "count": 2
+        },
+        {
+          "item": "basic_poison",
+          "count": 3
+        },
+        {
+          "item": "dark_elf_poison",
+          "count": 1
+        },
+        {
+          "item": "honeyed_ham",
+          "count": 4
+        },
+        {
+          "item": "supply_pack",
+          "count": 2
+        }
+      ],
+      "magic": {
+        "count": 6,
+        "rarity_by_level": {
+          "1": [
+            "common",
+            "uncommon"
+          ],
+          "5": [
+            "common",
+            "uncommon",
+            "rare"
+          ],
+          "9": [
+            "common",
+            "uncommon",
+            "rare",
+            "very_rare"
+          ]
+        }
+      }
     }
   ]
 }

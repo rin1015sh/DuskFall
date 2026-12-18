@@ -85,6 +85,11 @@
         {
           "type": "set_flag",
           "flag": "act2_started"
+        },
+        {
+          "type": "travel",
+          "to": "amber_fields",
+          "spawn": "border_entry"
         }
       ],
       "end": true

@@ -1,0 +1,110 @@
+{
+  "schema": "monster_v1",
+  "id": "ashcloak_veteran",
+  "name": {
+    "ko": "재망토 고참 기사",
+    "en": "Ashcloak Veteran"
+  },
+  "notes_ko": "자체 몬스터(황혼낙하 2막 재망토 기사). 바탕 SRD 노련한 전사(Warrior Veteran) CR 3 — 장궁 화살에 재(화염 1d6). 1막판 ashcloak_knight(CR 1/2)의 2막판.",
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 17,
+  "hp": 65,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 16,
+    "dex": 13,
+    "con": 14,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+  },
+  "saves": {
+    "str": 3,
+    "dex": 1,
+    "con": 2,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "skills": {
+    "athletics": 5,
+    "perception": 2
+  },
+  "actions": [
+    {
+      "id": "greatsword",
+      "name": {
+        "ko": "대검",
+        "en": "Greatsword"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+3",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "longbow",
+      "name": {
+        "ko": "장궁",
+        "en": "Longbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 3,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+1",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "fire"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "weight_kg": 75,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_archer.webp",
+    "doll": {
+      "skin": "#c09070",
+      "hair": "#4a4440",
+      "tunic": "#4a4644",
+      "armor": "splint_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#6a6460",
+      "weapon": "greatsword",
+      "ranged": "longbow"
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "skirmisher"
+  },
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "greatsword",
+      "longbow"
+    ]
+  }
+}

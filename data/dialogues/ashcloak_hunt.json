@@ -1,0 +1,101 @@
+{
+  "schema": "dialogue_v1",
+  "id": "ashcloak_hunt",
+  "note_ko": "[2-S03] 재망토의 추격 — 협곡. fled: 정찰대 3이 보내 줌(낙인 2단계면 전투). slain: 복수조 5 전투.",
+  "speaker": {
+    "ko": "재망토 정찰대",
+    "en": "Ashcloak Patrol"
+  },
+  "on_enter": {
+    "map": "amber_fields",
+    "zone": "ashcloak_hunt",
+    "requires": [
+      "ashcloak_fled|ashcloak_slain"
+    ]
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(협곡 위에서 재 묻은 망토들이 내려다본다. 활시위가 당겨져 있다.)",
+        "en": "(Ash-stained cloaks look down from the canyon rim. Bowstrings are drawn.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(기다린다.)",
+            "en": "(Wait.)"
+          },
+          "requires": [
+            "ashcloak_fled",
+            "!mark_spread_2"
+          ],
+          "goto": "pass"
+        },
+        {
+          "text": {
+            "ko": "(기다린다.)",
+            "en": "(Wait.)"
+          },
+          "requires": [
+            "ashcloak_fled",
+            "mark_spread_2"
+          ],
+          "goto": "spread"
+        },
+        {
+          "text": {
+            "ko": "(기다린다.)",
+            "en": "(Wait.)"
+          },
+          "requires": [
+            "ashcloak_slain"
+          ],
+          "goto": "vengeance"
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "text": {
+        "ko": "아직 안 번졌군. 다행이다. …오늘은 지나가라.",
+        "en": "It hasn't spread yet. Good. ...Pass, today."
+      },
+      "effects": [
+        {
+          "type": "pacify"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "spread",
+      "text": {
+        "ko": "번졌군. 손등을 봐라. …미안하다.",
+        "en": "It's spread. Look at your hand. ...I'm sorry."
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "vengeance",
+      "text": {
+        "ko": "언덕길의 다섯. 이름을 하나씩 불러 주지. 네가 쓰러질 때까지.",
+        "en": "The five on the hill road. I'll say their names one by one. Until you fall."
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

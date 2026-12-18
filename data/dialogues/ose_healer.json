@@ -1,0 +1,59 @@
+{
+  "schema": "dialogue_v1",
+  "id": "ose_healer",
+  "note_ko": "[2-02] 선 루트 물방앗간 — 피난민 치유사 오세. 부활(캠프지기와 같은 값).",
+  "speaker": {
+    "ko": "치유사 오세",
+    "en": "Ose the Healer"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "다친 사람이 있으면 데려와요. 여기선 피가 천천히 흘러요. 그래서 시간이 있어요.",
+        "en": "Bring me anyone who's hurt. Blood runs slowly here. So there's time."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "쓰러진 동료를 살려 줘. (한 명에 금화 200닢)",
+            "en": "Bring back our fallen. (200 gold each)"
+          },
+          "cost_gold": 200,
+          "goto": "revived",
+          "effects": [
+            {
+              "type": "camp_revive"
+            }
+          ]
+        },
+        {
+          "text": {
+            "ko": "고마워.",
+            "en": "Thanks."
+          },
+          "goto": "bye"
+        }
+      ]
+    },
+    {
+      "id": "revived",
+      "text": {
+        "ko": "…돌아왔네요. 숨이 느려요. 곧 제 속도로 돌아올 거예요.",
+        "en": "...There. The breath is slow. It'll find its own pace soon."
+      },
+      "end": true
+    },
+    {
+      "id": "bye",
+      "text": {
+        "ko": "천천히 가요. 여기선 다 그래요.",
+        "en": "Go slowly. Everything does here."
+      },
+      "end": true
+    }
+  ]
+}
