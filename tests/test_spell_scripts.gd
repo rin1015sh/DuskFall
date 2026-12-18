@@ -178,7 +178,7 @@ func test_tiny_hut_prayer_gust_disguise() -> void:
 	wz.hp = 5
 	Dice.force([3, 4])
 	_cast(w, cl, "prayer_of_healing", Vector2i(0, 0))
-	assert_true(wz.hp >= mini(wz.hp_max, 5 + 7 + cl.ability_mod("wis")), "BG3: 주변 아군 2d8 + 수정치(생명 영역 보너스 별도)")
+	assert_true(wz.hp >= mini(wz.hp_max, 5 + 7 + cl.ability_mod("wis")), "BG3: 주변 아군 2d8 + 수정치(생명 권역 보너스 별도)")
 	var e := _foe()
 	w["grid"].place(e, Vector2i(2, 0))
 	Dice.force([1])

@@ -33,6 +33,7 @@ const APP_TABS := {"body": ["체형", "Body"], "skin": ["피부", "Skin"], "hair
 	"eye_style": ["눈", "Eyes"], "eye_color": ["눈 색", "Eye Colour"], "beard": ["수염", "Facial Hair"], "horn_color": ["뿔 색", "Horns"]}
 ## 미리보기 인형 배율(창 1화소 → 화면 화소, 정수 — 도트가 고르게)
 const DOLL_SCALE := 6
+const RotateButton := preload("res://scenes/ui/rotate_button.gd")
 const FACING_ORDER: Array = preload("res://scenes/battle/facing8.gd").ORDER  # 8방향 돌려 보기
 ## 무기·갑옷 훈련 이름(요약 창)
 const TRAINING := {"simple": ["단순 무기", "Simple weapons"], "martial": ["군용 무기", "Martial weapons"], "light": ["경갑", "Light"],
@@ -251,8 +252,7 @@ func _build_frame() -> void:
 	turn.add_theme_constant_override("separation", 8)
 	mid.add_child(turn)
 	for d: int in [-1, 1]:
-		var b := Button.new()
-		b.text = "⟲" if d < 0 else "⟳"
+		var b: Button = RotateButton.make(d)
 		b.tooltip_text = T("돌려 보기", "Rotate")
 		b.custom_minimum_size = Vector2(44, 32)
 		b.pressed.connect(func() -> void:
@@ -733,13 +733,14 @@ func _page_subclass() -> void:
 		var cfid := str(f["id"])
 		if not str(model.spec.get(cfid, "")) in f["choices"]:
 			model.spec[cfid] = str(f["choices"][0])
-		var feat_kind := str(f.get("choice_kind", "")) == "feat"
+		var ckind := str(f.get("choice_kind", "option"))
 		_option_row(UiText.name_of(f["name"]), f["choices"], str(model.spec[cfid]), func(id: String) -> void:
 			model.spec[cfid] = id
 			_refresh(), func(id: String) -> String:
-				if feat_kind:
-					return UiText.name_of(RulesDB.get_entry("feat", id).get("name", {"ko": id, "en": id}))
-				return UiText.choice_name(id))
+				return str(load("res://scenes/ui/choice_info.gd").info(ckind, cfid, id)["name"]))  # 이름 데이터(id 그대로 보이지 않게)
+		var cur := load("res://scenes/ui/choice_info.gd").info(ckind, cfid, str(model.spec[cfid])) as Dictionary
+		if str(cur["desc"]) != "":
+			_text(str(cur["desc"]), 12)  # 고른 선택지 설명(용어 링크 — 살펴보기 T)
 
 
 func _page_background() -> void:

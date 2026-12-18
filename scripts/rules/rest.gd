@@ -34,7 +34,7 @@ static func blocked_reason(world: Dictionary, party: Array) -> String:
 # ---------- 짧은 휴식 ----------
 
 ## 짧은 휴식: 긴 휴식 사이 2회, 활성 파티원 HP를 최대치 절반만큼 회복, 짧은 휴식 자원 회복, 1시간 경과.
-## 예지 주사위 굴리기(예언학파)
+## 예지 주사위 굴리기(예지술)
 static func roll_portent(c: Node, n: int) -> Array:
 	var out: Array = []
 	for i in maxi(0, n):
@@ -55,7 +55,7 @@ static func short_rest(world: Dictionary, party: Array) -> Dictionary:
 	for c: Node in party:
 		if c.dead:
 			continue
-		_heal_to(c, c.hp_max if c.has_cap("short_rest_full_heal") else mini(c.hp_max, c.hp + c.hp_max / 2))  # 회복 체질: 전부
+		_heal_to(c, c.hp_max if c.has_cap("short_rest_full_heal") else mini(c.hp_max, c.hp + c.hp_max / 2))  # 불굴: 전부
 		SpellPrep.open_window(c, "short")  # 주문 암기(능력 태그 prepare_swap_short_rest): 1개 교체
 		for id: String in c.resources:
 			var r: Dictionary = c.resources[id]
@@ -169,7 +169,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		c.death_saves = {"successes": 0, "failures": 0}
 		SpellPrep.open_window(c, "long")  # 준비 주문 교체 창(다음 전투까지)
 		for sk: String in c.get_meta("temp_skills", []):
-			c.skill_bonuses.erase(sk)  # 시대의 지식(지식 영역): 긴 휴식까지
+			c.skill_bonuses.erase(sk)  # 시대에 대한 지식(지식 영역): 긴 휴식까지
 		c.set_meta("temp_skills", [])
 		for sn: String in c.get_meta("temp_senses", []):
 			c.senses.erase(sn)  # 셋째 눈: 긴 휴식까지
@@ -189,7 +189,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		if c.has_cap("portent"):
 			c.set_meta("portent_values", roll_portent(c, c.resources.get("portent_dice", {}).get("max", 2)))  # 예지: 긴 휴식에 새로 굴린다
 		if c.has_meta("beast_form"):
-			load("res://scripts/rules/effects/wild_shape.gd").revert(c)  # 야생 변신은 긴 휴식까지(레벨 절반 시간)
+			load("res://scripts/rules/effects/wild_shape.gd").revert(c)  # 야생 형상은 긴 휴식까지(레벨 절반 시간)
 		if full:
 			_heal_to(c, c.hp_max)
 			for id: String in c.resources:
@@ -211,11 +211,11 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		if f.is_valid():
 			f.call()
 	world["on_long_rest"] = []
-	# 긴 휴식에 사라지는 아이템(아이템 데이터 expires: long_rest — 좋은열매)
+	# 긴 휴식에 사라지는 아이템(아이템 데이터 expires: long_rest — 맛있는 열매)
 	if world.has("grid"):
 		for o: Node in world["grid"].creatures():
 			if o.has_meta("controlled_from_team"):
-				o.team = str(o.get_meta("controlled_from_team"))  # 언데드 조종(맹세 파기자): 긴 휴식까지
+				o.team = str(o.get_meta("controlled_from_team"))  # 언데드 조종(맹세파기자): 긴 휴식까지
 				o.remove_meta("controlled_from_team")
 	var bags := _bags(world)
 	for c: Node in everyone:

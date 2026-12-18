@@ -507,7 +507,7 @@
       "kind": "condition",
       "ref": "frenzy",
       "desc": {
-        "ko": "광란의 분노. 보너스 행동으로 광란의 일격(근접 공격, 턴당 1회)이나 격노의 투척을 할 수 있다. 분노가 끝나면 사라진다.",
+        "ko": "광란의 분노. 보너스 행동으로 광란의 일격(근접 공격, 턴당 1회)이나 분노의 투척을 할 수 있다. 분노가 끝나면 사라진다.",
         "en": "Frenzied rage. Can use a bonus action for a Frenzied Strike (melee attack, once per turn) or a Furious Throw. Ends when the rage ends."
       },
       "source": "original"

@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 소서러: 타고난 마법(DC +1·주문 공격 유리), 마법의 샘(슬롯 ↔ 점수), 주문 변형(빠른·원거리·고양된 — 설정, 한 번 쓰면 꺼짐),
+## 소서러: 타고난 마법(DC +1·주문 공격 유리), 마법의 샘(슬롯 ↔ 점수), 변형 마법(빠른·원거리·고양된 — 설정, 한 번 쓰면 꺼짐),
 ## 마법 회복(짧은 휴식), 용의 혈통(HP·AC·항상 준비).
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
@@ -61,11 +61,11 @@ func test_metamagic_quickened_distant() -> void:
 	s.resources["sorcery_points"]["current"] = 3
 	s.options["metamagic"] = "quickened"
 	w["grid"].move_creature(foe, Vector2i(5, 0))
-	Dice.force([3, 3, 3])  # 마법 화살: 명중 굴림 없음
+	Dice.force([3, 3, 3])  # 마력탄: 명중 굴림 없음
 	assert_true(Spellcasting.cast(w, s, "magic_missile", Vector2i(5, 0)).get("ok", false))
-	assert_eq(int(s.turn["action"]), 1, "빠른 주문: 행동이 남는다")
+	assert_eq(int(s.turn["action"]), 1, "신속 주문: 행동이 남는다")
 	assert_eq(int(s.turn["bonus"]), 0)
-	assert_eq(s.resource("sorcery_points"), 0, "빠른 주문 3점(BG3)")
+	assert_eq(s.resource("sorcery_points"), 0, "신속 주문 3점(BG3)")
 
 
 func test_metamagic_careful_all_allies_and_choices() -> void:
@@ -90,10 +90,10 @@ func test_metamagic_careful_all_allies_and_choices() -> void:
 	assert_eq(ally.hp, 30, "신중한 주문: 아군 피해 없음")
 	assert_eq(ally2.hp, 30, "BG3: 매력 수정치 수가 아니라 아군 모두")
 	assert_true(foe.hp < 30)
-	assert_true(s.has_cap("metamagic_subtle"), "은밀한 주문은 3레벨부터")
+	assert_true(s.has_cap("metamagic_subtle"), "은밀 주문은 3레벨부터")
 	var low := Builder.default_spec("sorcerer", 2)
 	low["metamagic"] = ["quickened", "twinned"]
-	assert_false(Builder.build(low)["creature"].has_cap("metamagic_quickened"), "빠른 주문은 3레벨부터(BG3)")
+	assert_false(Builder.build(low)["creature"].has_cap("metamagic_quickened"), "신속 주문은 3레벨부터(BG3)")
 	var sk := Builder.default_spec("sorcerer", 3)
 	sk["metamagic"] = ["seeking", "careful", "distant"]
 	var ss: Node = own(Builder.build(sk)["creature"])
@@ -137,7 +137,7 @@ func test_metamagic_twinned() -> void:
 
 
 func test_subtle_spell_can_still_be_counterspelled() -> void:
-	# BG3: 은밀한 주문은 침묵 속 시전만 — 주문 방해는 받는다
+	# BG3: 은밀 주문은 침묵 속 시전만 — 주문 방해는 받는다
 	var w := make_world(["..........", ".........."])
 	var s := _sorc(5)
 	var r := Builder.build(Builder.default_spec("wizard", 5))

@@ -207,6 +207,6 @@ func test_concentration_protection_reads_held_spell() -> void:
 	var w := make_creature({"hp_max": 200})
 	w.caps.append("focused_conjuration")
 	w.start_concentration("fog_cloud")
-	assert_true(Resolver.concentration_check(w, 60).get("auto", false), "소환학파 집중은 피해로 안 깨진다")
+	assert_true(Resolver.concentration_check(w, 60).get("auto", false), "창조술 집중은 피해로 안 깨진다")
 	w.start_concentration("bless")
 	assert_false(Resolver.concentration_check(w, 60).get("auto", false), "다른 학파는 그대로 내성")

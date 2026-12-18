@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 짐승·식물 매혹(자연 영역 2레벨, BG3): 행동 + 신성 변환. 6칸(9m) 안 적 짐승·식물 지혜 내성, 실패하면 10턴 매혹(피해를 받으면 풀린다).
+## 짐승·식물 매혹(자연 영역 2레벨, BG3): 행동 + 신성한 권능. 6칸(9m) 안 적 짐승·식물 지혜 내성, 실패하면 10턴 매혹(피해를 받으면 풀린다).
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 

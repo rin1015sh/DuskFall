@@ -36,7 +36,7 @@ func _ready() -> void:
 	body.add_theme_constant_override("separation", 6)
 	scroll.add_child(body)
 	var close := Button.new()
-	close.text = "✕"
+	close.text = "×"
 	close.anchor_left = 1.0
 	close.anchor_right = 1.0
 	close.offset_left = -46
@@ -62,12 +62,7 @@ func show_for(world: Dictionary) -> void:
 		if q["done"]:
 			head.modulate = Color(1, 1, 1, 0.55)
 		body.add_child(head)
-		var d := Label.new()
-		d.text = UiText.name_of(q["desc"])
-		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		d.add_theme_color_override("font_color", S.TEXT_DIM)
-		d.add_theme_font_size_override("font_size", 13)
-		body.add_child(d)
+		body.add_child(load("res://scenes/ui/term_text.gd").make(UiText.name_of(q["desc"]), 13, S.TEXT_DIM))  # 용어 링크(살펴보기 T)
 		for st: Dictionary in q["steps"]:
 			var l2 := Label.new()
 			l2.text = "· " + UiText.name_of(st["text"])

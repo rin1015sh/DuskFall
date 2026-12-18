@@ -7,18 +7,18 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const ResolverHit := preload("res://scripts/rules/resolver_hit.gd")
 
 
-## 바드의 영감(상태 bardic_inspiration, params.die): 실패한 d20 시험에 자동으로 굴려 더하고 사라진다(BG3식 자동). 더한 값.
+## 바드의 격려(상태 bardic_inspiration, params.die): 실패한 d20 시험에 자동으로 굴려 더하고 사라진다(BG3식 자동). 더한 값.
 static func inspire(c: Node) -> int:
 	var inst: Dictionary = c.condition_instance("bardic_inspiration")
 	if inst.is_empty():
 		return 0
-	var n: int = Dice.roll(str(inst.get("params", {}).get("die", "1d6")), "바드의 영감")["total"]
+	var n: int = Dice.roll(str(inst.get("params", {}).get("die", "1d6")), "바드의 격려")["total"]
 	c.remove_condition("bardic_inspiration")
-	Dice.log_text("%s: 바드의 영감 +%d" % [c.label(), n])
+	Dice.log_text("%s: 바드의 격려 +%d" % [c.label(), n])
 	return n
 
 
-## 반응 대항 매혹(능력 태그 countercharm을 caps로 준 것만 — 바드 대항 매혹은 2026-12-06부터 BG3식 행동 effects/countercharm.gd): 자신 또는 6칸 안 생물이 매혹·공포를 거는 효과의 내성에 실패하면
+## 반응 매혹 대항(능력 태그 countercharm을 caps로 준 것만 — 바드 매혹 대항은 2026-12-06부터 BG3식 행동 effects/countercharm.gd): 자신 또는 6칸 안 생물이 매혹·공포를 거는 효과의 내성에 실패하면
 ## 반응으로 유리하게 다시 굴린다(반응 설정을 따른다 — 자동 기본).
 static func _countercharm(creature: Node, res: Dictionary, opts: Dictionary) -> void:
 	var against: Array = opts.get("against_conditions", [])
@@ -37,11 +37,11 @@ static func _countercharm(creature: Node, res: Dictionary, opts: Dictionary) -> 
 			continue
 		Features.offer_reaction(b, "countercharm", {"target": creature}, func() -> void:
 			b.turn["reaction"] = 0
-			var d := luck(creature, Dice.d20(1, "%s 대항 매혹" % creature.label()))
+			var d := luck(creature, Dice.d20(1, "%s 매혹 대항" % creature.label()))
 			res["natural"] = d["natural"]
 			res["total"] = int(d["natural"]) + int(res["bonus"]) + Resolver.roll_bonus_dice(creature, "saving_throw")
 			res["success"] = res["total"] >= int(res["dc"])
-			Dice.log_text("%s 대항 매혹(%s): %d → %s" % [creature.label(), b.label(), res["total"], "성공" if res["success"] else "실패"]))
+			Dice.log_text("%s 매혹 대항(%s): %d → %s" % [creature.label(), b.label(), res["total"], "성공" if res["success"] else "실패"]))
 		return
 
 
@@ -61,7 +61,7 @@ static func _reliable(c: Node, skill: String, natural: int) -> int:
 	return natural
 
 
-## 능력 태그 dark_ones_blessing(악마 후원자): 적을 0 HP로 만들면(또는 2칸 안에서 누가 만들면) 임시 HP = 매력 + 워락 레벨(최소 1).
+## 능력 태그 dark_ones_blessing(마족): 적을 0 HP로 만들면(또는 2칸 안에서 누가 만들면) 임시 HP = 매력 + 워락 레벨(최소 1).
 static func _dark_ones_blessing(target: Node, opts: Dictionary) -> void:
 	var cands: Array = []
 	var atk: Variant = opts.get("attacker")
@@ -110,7 +110,7 @@ static func _transfer_on_drop(target: Node) -> void:
 			Dice.log_text("%s → %s로 옮김" % [a["def"]["name"]["ko"], best.label()])
 
 
-## 예지(예언학파, 능력 태그 portent — 반응 기능 portent, 반응은 쓰지 않음): 긴 휴식에 굴려 둔 d20(meta portent_values)으로
+## 예지(예지술, 능력 태그 portent — 반응 기능 portent, 반응은 쓰지 않음): 긴 휴식에 굴려 둔 d20(meta portent_values)으로
 ## 12칸 안 생물의 d20을 바꾼다. 자동: 적의 명중을 빗나감으로, 아군의 빗나감을 명중으로 바꿀 수 있는 가장 알맞은 눈을 쓴다.
 static func _diviners(a: Node, b: Variant) -> Array:
 	var rq: Node = EventBus.reaction_queue
@@ -190,14 +190,14 @@ static func _portent_save(res: Dictionary, creature: Node, dc: int, src: Variant
 		return
 
 
-## 비전 결계(방호학파, 능력 태그 arcane_ward — 자원 arcane_ward = 충전): 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.
-## 투사 결계(반응 trigger projected_ward): 6칸 안 아군이 피해를 받으면 반응으로 내 결계가 대신 막는다.
+## 비전 방호(방호술, 능력 태그 arcane_ward — 자원 arcane_ward = 충전): 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.
+## 결계 투영(반응 trigger projected_ward): 6칸 안 아군이 피해를 받으면 반응으로 내 결계가 대신 막는다.
 static func _arcane_ward(target: Node, total: int, out: Dictionary) -> int:
 	if target.has_cap("arcane_ward") and target.resource("arcane_ward") > 0:
 		var block := mini(total, mini(target.resource("arcane_ward"), 20))
 		target.resources["arcane_ward"]["current"] = target.resource("arcane_ward") - 1
 		out["ward_blocked"] = block
-		Dice.log_text("%s 비전 결계: %d 막음" % [target.label(), block])
+		Dice.log_text("%s 비전 방호: %d 막음" % [target.label(), block])
 		return total - block
 	var rq: Node = EventBus.reaction_queue
 	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid") or EventBus.realtime:
@@ -215,13 +215,13 @@ static func _arcane_ward(target: Node, total: int, out: Dictionary) -> int:
 		if rq.offer(o, fid, {"target": target}, func() -> void:
 			o.turn["reaction"] = int(o.turn.get("reaction", 1)) - 1
 			o.resources["arcane_ward"]["current"] = o.resource("arcane_ward") - 1
-			Dice.log_text("%s 투사 결계: %s의 피해 %d 막음" % [o.label(), target.label(), block2])):
+			Dice.log_text("%s 결계 투영: %s의 피해 %d 막음" % [o.label(), target.label(), block2])):
 			out["ward_blocked"] = block2
 			return total - block2
 	return total
 
 
-## 원소 누그러뜨리기(자연 영역, 반응 trigger ally_elemental_damage): 나 또는 6칸 안 아군이 산·냉기·화염·번개·천둥 피해를 받으면
+## 원소 감퇴(자연 영역, 반응 trigger ally_elemental_damage): 나 또는 6칸 안 아군이 산·냉기·화염·번개·천둥 피해를 받으면
 ## 반응으로 그 피해를 절반(저항). 자동 설정이면 그 종류 피해가 있을 때 쓴다.
 static func _dampen_elements(target: Node, raw: Dictionary, opts: Dictionary) -> void:
 	var kinds: Array = raw.keys().filter(func(t: String) -> bool: return t in ["acid", "cold", "fire", "lightning", "thunder"] and int(raw[t]) > 0 \
@@ -242,7 +242,7 @@ static func _dampen_elements(target: Node, raw: Dictionary, opts: Dictionary) ->
 			o.turn["reaction"] = int(o.turn.get("reaction", 1)) - 1
 			for t: String in kinds:
 				raw[t] = int(raw[t]) / 2
-			Dice.log_text("%s 원소 누그러뜨리기: %s 피해 절반" % [o.label(), target.label()])):
+			Dice.log_text("%s 원소 감퇴: %s 피해 절반" % [o.label(), target.label()])):
 			return
 
 

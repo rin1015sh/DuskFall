@@ -1,7 +1,7 @@
 extends RefCounted
 ## 클래스·종족·재주 기능 실행(상태 없음). 기능 데이터의 "script"를 scripts/rules/effects/<id>.gd로 돌린다.
 ## - hook(): 판정 엔진이 훅 시점에 부른다(on_hit, on_hp_zero, on_check_failed ...).
-## - use(): 행동·보너스 행동으로 쓰는 기능(재기의 숨결 등). 비용과 자원을 확인·소모한다.
+## - use(): 행동·보너스 행동으로 쓰는 기능(재기의 바람 등). 비용과 자원을 확인·소모한다.
 ## - offer_reaction(): 반응형 기능이 반응 설정(매번 묻기·자동·끄기)을 따르게 한다.
 
 static var _cache := {}

@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 투명 간파(환영학파 6레벨, BG3): 행동, 12칸 안 투명한 적 민첩 내성 — 실패하면 투명이 풀리고 2턴 윤곽. 짧은 휴식 1회.
+## 투명화 확인(환영술 6레벨, BG3): 행동, 12칸 안 투명한 적 민첩 내성 — 실패하면 투명이 풀리고 2턴 윤곽. 짧은 휴식 1회.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 

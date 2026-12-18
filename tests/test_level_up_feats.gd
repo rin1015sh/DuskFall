@@ -46,7 +46,7 @@ func test_choose_feats_give_something() -> void:
 	var mi := _level_with_feat("magic_initiate_wizard")
 	assert_eq(mi.spells.size(), before.spells.size() + 3, "마법 입문: 소마법 2 + 1레벨 1")
 	var ss := _level_with_feat("spell_sniper")
-	assert_true(ss.spells.size() > before.spells.size(), "주문 저격: 소마법 1")
+	assert_true(ss.spells.size() > before.spells.size(), "주문 저격수: 소마법 1")
 	var ma := _level_with_feat("martial_adept")
 	assert_eq((ma.get_meta("special_attacks", []) as Array).size(), 2, "전투 기법 연마: 기법 2")
 
@@ -101,7 +101,7 @@ func test_asi_split_one_one() -> void:
 	assert_eq([c.abilities["wis"], c.abilities["cha"]], [s0 + 1, c0 + 1], "두 능력치에 +1씩")
 
 
-## 고른 하위 선택이 레벨 업에 그대로 들어간다(무기 수련 → 그 무기 숙련).
+## 고른 하위 선택이 레벨 업에 그대로 들어간다(무기의 달인 → 그 무기 숙련).
 func test_feat_page_choice_applies() -> void:
 	const FeatPage := preload("res://scenes/ui/level_up_feat_page.gd")
 	const Plan := preload("res://scripts/rules/level_up_plan.gd")

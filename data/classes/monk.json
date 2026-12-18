@@ -61,7 +61,7 @@
     {
       "id": "wholeness_of_body",
       "name": {
-        "ko": "몸의 완전함",
+        "ko": "육체의 완전성",
         "en": "Wholeness of Body"
       },
       "max": {
@@ -154,7 +154,7 @@
     {
       "id": "flurry_of_blows",
       "name": {
-        "ko": "연타",
+        "ko": "연속 타격",
         "en": "Flurry of Blows"
       },
       "level": 1,
@@ -171,7 +171,10 @@
       }
     },
     {
-      "id": "patient_defense", "fx": {"theme": "guard"},
+      "id": "patient_defense",
+      "fx": {
+        "theme": "guard"
+      },
       "name": {
         "ko": "인내의 방어",
         "en": "Patient Defense"
@@ -203,7 +206,7 @@
     {
       "id": "step_of_the_wind_disengage",
       "name": {
-        "ko": "바람의 걸음: 이탈",
+        "ko": "바람의 발걸음: 철수",
         "en": "Step of the Wind: Disengage"
       },
       "level": 2,
@@ -246,7 +249,7 @@
     {
       "id": "deflect_missiles",
       "name": {
-        "ko": "화살 튕기기",
+        "ko": "투사체 반사",
         "en": "Deflect Missiles"
       },
       "level": 3,
@@ -260,7 +263,7 @@
     {
       "id": "slow_fall",
       "name": {
-        "ko": "느린 낙하",
+        "ko": "낙하 둔화",
         "en": "Slow Fall"
       },
       "level": 4,
@@ -324,7 +327,7 @@
     {
       "id": "empowered_strikes",
       "name": {
-        "ko": "기 강화 타격",
+        "ko": "기로 강화한 공격",
         "en": "Ki-Empowered Strikes"
       },
       "level": 6,
@@ -332,7 +335,7 @@
         "empowered_strikes"
       ],
       "source": "SRD 5.2.1",
-      "notes_ko": "BG3 기 강화 타격: 비무장 공격이 마법 공격(비마법 저항·면역 무시)."
+      "notes_ko": "BG3 기로 강화한 공격: 비무장 공격이 마법 공격(비마법 저항·면역 무시)."
     },
     {
       "id": "evasion",
@@ -350,7 +353,7 @@
     {
       "id": "stillness_of_mind",
       "name": {
-        "ko": "마음의 고요",
+        "ko": "마음의 평온",
         "en": "Stillness of Mind"
       },
       "level": 7,
@@ -363,7 +366,7 @@
     {
       "id": "advanced_unarmoured_movement",
       "name": {
-        "ko": "고급 맨몸 이동",
+        "ko": "고급 비무장 이동",
         "en": "Advanced Unarmoured Movement"
       },
       "level": 9,
@@ -380,7 +383,7 @@
     {
       "id": "purity_of_body",
       "name": {
-        "ko": "신체의 순수",
+        "ko": "육체의 순수성",
         "en": "Purity of Body"
       },
       "level": 10,
@@ -494,7 +497,7 @@
         {
           "id": "wholeness_of_body",
           "name": {
-            "ko": "몸의 완전함",
+            "ko": "육체의 완전성",
             "en": "Wholeness of Body"
           },
           "level": 6,
@@ -513,7 +516,7 @@
         {
           "id": "ki_resonation_punch",
           "name": {
-            "ko": "기 공명: 주먹",
+            "ko": "기의 공명: 주먹질",
             "en": "Ki Resonation: Punch"
           },
           "level": 9,
@@ -528,7 +531,7 @@
         {
           "id": "ki_resonation_punch_bonus",
           "name": {
-            "ko": "기 공명: 주먹(보너스)",
+            "ko": "기의 공명: 주먹질(보너스)",
             "en": "Ki Resonation: Punch (Bonus)"
           },
           "level": 9,
@@ -541,9 +544,12 @@
           "source": "original"
         },
         {
-          "id": "ki_resonation_blast", "fx": {"family": "arcane"},
+          "id": "ki_resonation_blast",
+          "fx": {
+            "family": "arcane"
+          },
           "name": {
-            "ko": "기 공명: 폭발",
+            "ko": "기의 공명: 폭발",
             "en": "Ki Resonation: Blast"
           },
           "level": 9,
@@ -650,7 +656,7 @@
         {
           "id": "shadow_arts_pass_without_trace",
           "name": {
-            "ko": "그림자 기술: 흔적 없는 이동",
+            "ko": "그림자 기술: 신출귀몰",
             "en": "Shadow Arts: Pass without Trace"
           },
           "level": 3,
@@ -663,7 +669,7 @@
           "icon": "statuses/invisible.webp",
           "glyph": "eye",
           "explore": true,
-          "notes_ko": "BG3: 기 2, 흔적 없는 이동.",
+          "notes_ko": "BG3: 기 2, 신출귀몰.",
           "source": "original"
         },
         {
@@ -737,7 +743,7 @@
       "id": "four_elements",
       "glyph": "orb",
       "name": {
-        "ko": "사대 원소의 길",
+        "ko": "사원소의 길",
         "en": "Way of the Four Elements"
       },
       "level": 3,
@@ -866,7 +872,7 @@
               ]
             }
           },
-          "notes_ko": "BG3: 원소 수련을 고른다 — 3레벨 3개, 6·9·11레벨 하나씩 더(6레벨 수련은 6레벨부터, 11레벨 수련은 11레벨부터). 기로 시전, DC 8 + 숙련 + 지혜. 목록: 서리 칼날(기 2, 3레벨) / 산의 냉기(기 1, 3레벨) / 불뱀의 송곳니(기 1, 3레벨) / 네 천둥의 주먹(기 2, 3레벨) / 꺾이지 않는 바람의 주먹(기 2, 3레벨) / 돌풍 정령의 쇄도(기 2, 3레벨) / 원소 균형의 구(기 2, 3레벨) / 휩쓰는 불씨 일격(기 2, 3레벨) / 폭풍의 손길(기 1, 3레벨) / 물 채찍(기 2, 3레벨) / 북풍의 움켜쥠(기 3, 6레벨) / 지옥불의 포옹(기 3, 6레벨) / 정상의 징(기 3, 6레벨) / 불사조의 불꽃(기 4, 11레벨) / 안개 자세(기 4, 11레벨) / 바람 타기(기 4, 11레벨)",
+          "notes_ko": "BG3: 원소 수련을 고른다 — 3레벨 3개, 6·9·11레벨 하나씩 더(6레벨 수련은 6레벨부터, 11레벨 수련은 11레벨부터). 기로 시전, DC 8 + 숙련 + 지혜. 목록: 서리의 검(기 2, 3레벨) / 산의 냉기(기 1, 3레벨) / 불 뱀의 송곳니(기 1, 3레벨) / 네 천둥의 주먹(기 2, 3레벨) / 굳건한 대기의 주먹(기 2, 3레벨) / 강풍 영혼의 돌진(기 2, 3레벨) / 원소 균형의 구체(기 2, 3레벨) / 휩쓰는 재의 일격(기 2, 3레벨) / 폭풍의 손길(기 1, 3레벨) / 물 채찍(기 2, 3레벨) / 북풍의 손아귀(기 3, 6레벨) / 불지옥의 포옹(기 3, 6레벨) / 정상의 징(기 3, 6레벨) / 불사조의 불꽃(기 4, 11레벨) / 안개 태세(기 4, 11레벨) / 바람 타기(기 4, 11레벨)",
           "source": "original"
         },
         {
@@ -902,7 +908,7 @@
         {
           "id": "blade_of_rime",
           "name": {
-            "ko": "서리 칼날",
+            "ko": "서리의 검",
             "en": "Blade of Rime"
           },
           "level": 3,
@@ -940,9 +946,12 @@
           "source": "original"
         },
         {
-          "id": "fangs_of_the_fire_snake", "fx": {"family": "fire"},
+          "id": "fangs_of_the_fire_snake",
+          "fx": {
+            "family": "fire"
+          },
           "name": {
-            "ko": "불뱀의 송곳니",
+            "ko": "불 뱀의 송곳니",
             "en": "Fangs of the Fire Snake"
           },
           "level": 3,
@@ -978,9 +987,12 @@
           "source": "original"
         },
         {
-          "id": "fist_of_unbroken_air", "fx": {"family": "thunder"},
+          "id": "fist_of_unbroken_air",
+          "fx": {
+            "family": "thunder"
+          },
           "name": {
-            "ko": "꺾이지 않는 바람의 주먹",
+            "ko": "굳건한 대기의 주먹",
             "en": "Fist of Unbroken Air"
           },
           "level": 3,
@@ -998,7 +1010,7 @@
         {
           "id": "rush_of_the_gale_spirits",
           "name": {
-            "ko": "돌풍 정령의 쇄도",
+            "ko": "강풍 영혼의 돌진",
             "en": "Rush of the Gale Spirits"
           },
           "level": 3,
@@ -1018,7 +1030,7 @@
         {
           "id": "sphere_of_elemental_balance",
           "name": {
-            "ko": "원소 균형의 구",
+            "ko": "원소 균형의 구체체",
             "en": "Sphere of Elemental Balance"
           },
           "level": 3,
@@ -1038,7 +1050,7 @@
         {
           "id": "sweeping_cinder_strike",
           "name": {
-            "ko": "휩쓰는 불씨 일격",
+            "ko": "휩쓰는 재의 일격",
             "en": "Sweeping Cinder Strike"
           },
           "level": 3,
@@ -1052,7 +1064,7 @@
           "requires_cap": "disc_sweeping_cinder_strike",
           "icon": "statuses/blast_scorched.webp",
           "glyph": "burst",
-          "notes_ko": "기 2: 불타는 손(지혜, 슬롯 없이).",
+          "notes_ko": "기 2: 불타는 손길(지혜, 슬롯 없이).",
           "source": "original"
         },
         {
@@ -1076,7 +1088,10 @@
           "source": "original"
         },
         {
-          "id": "water_whip", "fx": {"family": "cold"},
+          "id": "water_whip",
+          "fx": {
+            "family": "cold"
+          },
           "name": {
             "ko": "물 채찍",
             "en": "Water Whip"
@@ -1118,7 +1133,7 @@
         {
           "id": "clench_of_the_north_wind",
           "name": {
-            "ko": "북풍의 움켜쥠",
+            "ko": "북풍의 손아귀",
             "en": "Clench of the North Wind"
           },
           "level": 3,
@@ -1132,13 +1147,13 @@
           "requires_cap": "disc_clench_of_the_north_wind",
           "icon": "statuses/blast_scorched.webp",
           "glyph": "burst",
-          "notes_ko": "기 3: 인간형 속박(지혜, 슬롯 없이).",
+          "notes_ko": "기 3: 인간형 포박(지혜, 슬롯 없이).",
           "source": "original"
         },
         {
           "id": "embrace_of_the_inferno",
           "name": {
-            "ko": "지옥불의 포옹",
+            "ko": "불지옥의 포옹",
             "en": "Embrace of the Inferno"
           },
           "level": 3,
@@ -1198,7 +1213,7 @@
         {
           "id": "mist_stance",
           "name": {
-            "ko": "안개 자세",
+            "ko": "안개 태세",
             "en": "Mist Stance"
           },
           "level": 3,
@@ -1241,7 +1256,7 @@
       "id": "drunken_master",
       "glyph": "drops",
       "name": {
-        "ko": "술 취한 달인의 길",
+        "ko": "취권 달인의 길",
         "en": "Way of the Drunken Master"
       },
       "level": 3,
@@ -1280,7 +1295,7 @@
         {
           "id": "drunken_technique",
           "name": {
-            "ko": "취권",
+            "ko": "취권 기술",
             "en": "Drunken Technique"
           },
           "level": 3,
@@ -1300,7 +1315,7 @@
         {
           "id": "intoxicating_strike",
           "name": {
-            "ko": "취하게 하는 일격",
+            "ko": "숙취의 일격",
             "en": "Intoxicating Strike"
           },
           "level": 4,
@@ -1316,7 +1331,7 @@
         {
           "id": "intoxicating_strike_bonus",
           "name": {
-            "ko": "취하게 하는 일격(보너스)",
+            "ko": "숙취의 일격(보너스)",
             "en": "Intoxicating Strike (Bonus)"
           },
           "level": 4,
@@ -1332,14 +1347,14 @@
         {
           "id": "life_of_the_party",
           "name": {
-            "ko": "파티의 주인공",
+            "ko": "연회의 주인공",
             "en": "Life of the Party"
           },
           "level": 4,
           "caps": [
             "life_of_the_party"
           ],
-          "notes_ko": "BG3: 취하게 하는 일격이 맞으면 1턴 동안 취한 대상에게 AC +1·명중 + 지혜.",
+          "notes_ko": "BG3: 숙취의 일격이 맞으면 1턴 동안 취한 대상에게 AC +1·명중 + 지혜.",
           "source": "original"
         },
         {
@@ -1371,7 +1386,7 @@
         {
           "id": "sobering_realisation",
           "name": {
-            "ko": "술 깨는 깨달음",
+            "ko": "술 깨우기",
             "en": "Sobering Realisation"
           },
           "level": 9,
@@ -1478,11 +1493,29 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple", "shortsword"]
+    "weapon_training": [
+      "simple",
+      "shortsword"
+    ]
   },
   "glyph": "hand",
   "summary": {
     "ko": "몸을 단련해 맨손으로 싸우는 수도자. 빠르고 기(氣)를 다룬다.",
     "en": "A disciplined martial artist who strikes fast with fists and focus."
+  },
+  "outfit": {
+    "tunic": "#d8ccaa",
+    "accent": "#2f8a9a",
+    "head": {
+      "shape": "headband",
+      "color": "#2f8a9a"
+    },
+    "hands": {
+      "shape": "wraps",
+      "color": "#d8d0b8"
+    },
+    "parts": [
+      "sash"
+    ]
   }
 }

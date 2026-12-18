@@ -110,7 +110,7 @@ func test_upcast_dice_and_targets() -> void:
 	f.hp = 1
 	Dice.force([1, 1])
 	_cast(w, cleric, "healing_word", Vector2i(1, 0), {"slot": 2})
-	assert_eq(f.hp, 1 + 2 + 4 + 4, "2레벨 슬롯: 2d4(BG3 1d4 + 슬롯당 1d4) + 지혜 4 + 생명의 제자(2 + 2)")
+	assert_eq(f.hp, 1 + 2 + 4 + 4, "2레벨 슬롯: 2d4(BG3 1d4 + 슬롯당 1d4) + 지혜 4 + 생명의 사도(2 + 2)")
 	assert_eq(Spellcasting.max_targets(RulesDB.get_entry("spell", "hold_person"), 4), 3, "상위 슬롯 대상 +1씩")
 
 
@@ -362,7 +362,7 @@ func test_upcast_effect_add_aid_and_magic_weapon() -> void:
 	assert_eq(int(sp.upcast_add(mw, e, 4)["add"]), 2)
 	assert_eq(int(sp.upcast_add(mw, e, 6)["add"]), 3)
 	var fl: Dictionary = RulesDB.get_entry("spell", "false_life")
-	assert_eq(sp.upcast_add(fl, fl["effects"]["apply"][0], 3)["dice"], "17", "거짓 생명 7 + 5 × 2")
+	assert_eq(sp.upcast_add(fl, fl["effects"]["apply"][0], 3)["dice"], "17", "거짓 목숨 7 + 5 × 2")
 
 
 ## B22(2026-12-12): 집중이 깨질 때 주문 정리(end_instance)가 생물이 남긴 표면(던진 기름병 등 — source가 생물)을 만나도

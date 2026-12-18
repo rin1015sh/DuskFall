@@ -44,7 +44,7 @@ func test_alert_tough_actor_resilient() -> void:
 	assert_eq(c.initiative_bonus, 5, "경계 +5")
 	assert_true(c.has_cap("surprise_immune"))
 	assert_eq(c.hp_max - base.hp_max, 24 - (base.ability_mod("con") - c.ability_mod("con")) * 12, "강골 +2 × 12")
-	assert_eq(int(c.skill_bonuses["deception"]), c.proficiency_bonus * 2, "무대 체질: 기만 전문화")
+	assert_eq(int(c.skill_bonuses["deception"]), c.proficiency_bonus * 2, "배우: 기만 전문화")
 	assert_eq(int(c.abilities["cha"]), int(base.abilities["cha"]) + 1, "매력 +1")
 	assert_true("wis" in c.save_proficiencies, "단단한 의지: 지혜 내성")
 	assert_eq(int(c.abilities["wis"]), int(base.abilities["wis"]) + 1)
@@ -156,7 +156,7 @@ func test_spell_sniper_ritual_weapon_master_skilled() -> void:
 	var c := _f({"4": {"feat": "spell_sniper"}, "6": {"feat": "ritual_caster"}, "8": {"feat": "weapon_master", "str": 1}, "12": {"feat": "skilled"}},
 		{"spell_sniper": ["fire_bolt"], "ritual_caster": ["longstrider", "jump"], "weapon_master": ["trident"], "skilled": ["arcana", "history", "religion"]})
 	assert_true(c.spells.has("fire_bolt"))
-	assert_true(c.spells.has("longstrider") and "longstrider" in c.get_meta("at_will"), "의식 주문가: 슬롯 없이")
+	assert_true(c.spells.has("longstrider") and "longstrider" in c.get_meta("at_will"), "의식 시전자: 슬롯 없이")
 	assert_true(c.skill_bonuses.has("arcana") and c.skill_bonuses.has("religion"), "숙련 3개")
 	var w := make_world(["......"])
 	var e := _foe({"ac_base": 30})
@@ -165,7 +165,7 @@ func test_spell_sniper_ritual_weapon_master_skilled() -> void:
 	c.reset_turn()
 	Dice.force([19, 5])
 	var r: Dictionary = Spellcasting.cast(w, c, "fire_bolt", Vector2i(3, 0))
-	assert_true(e.hp < 80, "19에서 치명타(주문 저격) %s" % str(r))
+	assert_true(e.hp < 80, "19에서 치명타(주문 저격수) %s" % str(r))
 
 
 func test_brawler_and_crossbow() -> void:
@@ -179,7 +179,7 @@ func test_brawler_and_crossbow() -> void:
 	w["grid"].place(c, Vector2i(0, 0))
 	w["grid"].place(e, Vector2i(1, 0))
 	var atk := Combat.build_weapon_attack(c, "light_crossbow")
-	assert_false("근접 위협" in Combat.attack_context(w, c, e, atk)["disadvantage"], "석궁 명수")
+	assert_false("근접 위협" in Combat.attack_context(w, c, e, atk)["disadvantage"], "쇠뇌 전문가")
 
 
 # ---------- 묶음 B: 켜고 끄는·반응 재주 ----------
@@ -301,7 +301,7 @@ func test_war_caster_and_mage_slayer() -> void:
 	assert_eq(int(cres["mode"]), 1, "집중 유지 유리")
 	var foe := _brute()
 	foe.concentration = {"spell": "bless"}
-	assert_eq(int(Resolver.concentration_check(foe, 10, c)["mode"]), -1, "마법사 사냥꾼이 맞힌 적: 집중 불리")
+	assert_eq(int(Resolver.concentration_check(foe, 10, c)["mode"]), -1, "마법사 슬레이어가 맞힌 적: 집중 불리")
 	# 곁에서 주문을 쓰면 반응 공격
 	var w := _arena()
 	var mage := _brute({"spellcasting_ability": "int", "spells": ["fire_bolt"], "abilities": {"str": 10, "dex": 10, "con": 10, "int": 16}})
@@ -311,8 +311,8 @@ func test_war_caster_and_mage_slayer() -> void:
 	mage.reset_turn()
 	Dice.force([15, 3, 1, 1])
 	Spellcasting.cast(w, mage, "fire_bolt", Vector2i(1, 1))
-	assert_false(c.can_react(), "마법사 사냥꾼: 시전자에게 반응 공격")
-	# 전투 시전자: 기회 공격 대신 전격 손길
+	assert_false(c.can_react(), "마법사 슬레이어: 시전자에게 반응 공격")
+	# 전쟁 시전자: 기회 공격 대신 전격 손길
 	var w2 := _arena()
 	var runner := _brute()
 	w2["grid"].place(c, Vector2i(1, 1))
@@ -336,7 +336,7 @@ func test_defensive_duellist_and_protection() -> void:
 	var atk := {"name": "몽둥이", "bonus": 0, "kind": "melee", "weapon": false, "damage": [{"dice": "5", "damage_type": "bludgeoning"}]}
 	Dice.force([c.ac()])  # 딱 맞는 명중
 	var r := Resolver.attack(e, c, atk, w["grid"].attack_context(e, c))
-	assert_false(r["hit"], "막아내기 검술: AC + 숙련으로 빗나감")
+	assert_false(r["hit"], "방어적인 결투가: AC + 숙련으로 빗나감")
 	assert_false(c.can_react())
 	# 보호: 방패를 든 전사 곁의 아군을 노린 공격이 불리
 	var p := _f({}, {"fighting_style": "protection", "shield": true}, "fighter", 1)
@@ -361,13 +361,13 @@ func test_shield_master_and_lucky() -> void:
 	c.refresh_reaction()
 	c.options["lucky"] = "off"
 	var res := Resolver.save_effect([c], {"ability": "dex", "dc": 40}, [{"type": "damage", "dice": "10", "damage_type": "fire"}], [], {"magic": true})
-	assert_eq(int(res[0]["damage"]["total"]), 5, "방패 달인: 실패해도 절반")
+	assert_eq(int(res[0]["damage"]["total"]), 5, "방패의 달인: 실패해도 절반")
 	assert_false(c.can_react())
 	assert_true(base < 1.0)
 	c.options["lucky"] = "on"
 	Dice.force([2, 18])
 	var s := Resolver.saving_throw(c, "wis", 15)
-	assert_true(s["success"], "행운의 별: 다시 굴려 좋은 쪽")
+	assert_true(s["success"], "행운: 다시 굴려 좋은 쪽")
 	assert_eq(c.resource("luck_points"), 2)
 	# 적의 명중을 다시 굴리게 한다
 	var e := _brute()

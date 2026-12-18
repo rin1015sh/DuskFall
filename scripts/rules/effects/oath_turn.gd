@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 맹세의 퇴치(헌신: 부정한 것 퇴치 — 언데드·악마 / 고대인: 신앙 없는 자 퇴치 — 요정·악마, BG3): 행동 + 신성 변환,
+## 맹세의 퇴치(헌신: 부정한 것 퇴치 — 언데드·악마 / 고대인: 신앙 없는 자 퇴치 — 요정·악마, BG3): 행동 + 신성한 권능,
 ## 6칸(9m) 안 기능 turn_types 종류 적 지혜 내성(DC 8 + 숙련 + 매력) 실패 시 3턴 퇴치(공포 + 무력화, 피해를 받으면 끝).
 const Resolver := preload("res://scripts/rules/resolver.gd")
 

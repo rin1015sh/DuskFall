@@ -87,7 +87,7 @@ func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node =
 		if not was.is_empty():
 			var wcat := str(RulesDB.get_entry("weapon", base).get("category", "")).get_slice("_", 0)
 			var prof: bool = who == null or who.weapon_proficiencies.has(base) or who.weapon_proficiencies.has(wcat)
-			right.add_child(TermText.make("⚔ " + " · ".join(was) + ("" if prof else "  " + UiText.t("ic_needs_prof")), 14,
+			right.add_child(TermText.make("◆ " + " · ".join(was) + ("" if prof else "  " + UiText.t("ic_needs_prof")), 14,
 				Color(0.88, 0.45, 0.35) if prof else S.TEXT_DIM, 250))
 	v.add_child(HSeparator.new())
 	# 아래 줄: 종류·속성·무게·값

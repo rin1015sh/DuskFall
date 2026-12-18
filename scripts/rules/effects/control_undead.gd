@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 언데드 조종(맹세 파기자, BG3): 행동 + 신성 변환, 4칸(6m) 안 언데드 지혜 내성 실패 시 긴 휴식까지 내 편(팀이 바뀐다).
+## 언데드 조종(맹세파기자, BG3): 행동 + 신성한 권능, 4칸(6m) 안 언데드 지혜 내성 실패 시 긴 휴식까지 내 편(팀이 바뀐다).
 const Resolver := preload("res://scripts/rules/resolver.gd")
 
 

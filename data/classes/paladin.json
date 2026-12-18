@@ -109,7 +109,7 @@
     {
       "id": "lay_on_hands",
       "name": {
-        "ko": "신성한 손길",
+        "ko": "치유의 손길",
         "en": "Lay On Hands"
       },
       "max": {
@@ -131,7 +131,7 @@
     {
       "id": "channel_divinity",
       "name": {
-        "ko": "맹세 변환",
+        "ko": "맹세의 권능",
         "en": "Channel Oath"
       },
       "max": {
@@ -153,7 +153,7 @@
     {
       "id": "divine_sense",
       "name": {
-        "ko": "신성 감지",
+        "ko": "신성한 감각",
         "en": "Divine Sense"
       },
       "max": {
@@ -166,7 +166,7 @@
     {
       "id": "lay_on_hands",
       "name": {
-        "ko": "신성한 손길",
+        "ko": "치유의 손길",
         "en": "Lay On Hands"
       },
       "level": 1,
@@ -174,7 +174,7 @@
       "resource": "lay_on_hands",
       "script": "lay_on_hands",
       "target": "ally",
-      "notes_ko": "BG3: 행동 + 충전 1, 옆 생물(자신 포함) 팔라딘 레벨 × 2 회복. 1레벨 3회·4레벨 4회·10레벨 5회(긴 휴식). 해독·질병 치료는 '신성한 손길: 치료'(충전 2).",
+      "notes_ko": "BG3: 행동 + 충전 1, 옆 생물(자신 포함) 팔라딘 레벨 × 2 회복. 1레벨 3회·4레벨 4회·10레벨 5회(긴 휴식). 해독·질병 치료는 '치유의 손길: 치료'(충전 2).",
       "source": "original",
       "glyph": "hand",
       "explore": true,
@@ -183,9 +183,13 @@
       }
     },
     {
-      "id": "lay_on_hands_cure", "fx": {"theme": "heal", "family": "radiant"},
+      "id": "lay_on_hands_cure",
+      "fx": {
+        "theme": "heal",
+        "family": "radiant"
+      },
       "name": {
-        "ko": "신성한 손길: 치료",
+        "ko": "치유의 손길: 치료",
         "en": "Lay On Hands: Cure"
       },
       "level": 1,
@@ -203,18 +207,23 @@
     {
       "id": "channel_oath",
       "name": {
-        "ko": "맹세 변환",
+        "ko": "맹세의 권능",
         "en": "Channel Oath"
       },
       "level": 1,
       "handled_by": "자원 channel_divinity",
-      "notes_ko": "BG3: 맹세 변환 1회(짧은 휴식) — 맹세 기능이 쓴다(자원 channel_divinity).",
+      "notes_ko": "BG3: 맹세의 권능 1회(짧은 휴식) — 맹세 기능이 쓴다(자원 channel_divinity).",
       "source": "original"
     },
     {
-      "id": "divine_sense", "fx": {"theme": "sense", "family": "radiant", "area": 12},
+      "id": "divine_sense",
+      "fx": {
+        "theme": "sense",
+        "family": "radiant",
+        "area": 12
+      },
       "name": {
-        "ko": "신성 감지",
+        "ko": "신성한 감각",
         "en": "Divine Sense"
       },
       "level": 1,
@@ -256,7 +265,7 @@
     {
       "id": "divine_health",
       "name": {
-        "ko": "신성한 건강",
+        "ko": "신성한 체력",
         "en": "Divine Health"
       },
       "level": 3,
@@ -382,11 +391,14 @@
           "icon": "statuses/shining.webp",
           "glyph": "shield",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 12칸 안 나나 아군 2턴 — 근접으로 맞힌 생물 1d4 광휘.",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 12칸 안 나나 아군 2턴 — 근접으로 맞힌 생물 1d4 광휘.",
           "source": "original"
         },
         {
-          "id": "sacred_weapon", "fx": {"theme": "weapon"},
+          "id": "sacred_weapon",
+          "fx": {
+            "theme": "weapon"
+          },
           "name": {
             "ko": "신성한 무기",
             "en": "Sacred Weapon"
@@ -397,7 +409,7 @@
           "target": "self",
           "glyph": "sword",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 10턴 무기 명중 + 매력(최소 +1). 빛은 생략.",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 10턴 무기 명중 + 매력(최소 +1). 빛은 생략.",
           "source": "original"
         },
         {
@@ -417,7 +429,7 @@
           "icon": "statuses/fear.webp",
           "glyph": "skull_rays",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 6칸 안 언데드·악마 지혜 내성 실패 시 3턴 퇴치(공포 + 무력화, 피해를 받으면 끝).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 6칸 안 언데드·악마 지혜 내성 실패 시 3턴 퇴치(공포 + 무력화, 피해를 받으면 끝).",
           "source": "original"
         },
         {
@@ -441,7 +453,7 @@
       "id": "ancients",
       "glyph": "leaf",
       "name": {
-        "ko": "고대인의 맹세",
+        "ko": "선조의 맹세",
         "en": "Oath of the Ancients"
       },
       "level": 1,
@@ -473,7 +485,11 @@
           "source": "original"
         },
         {
-          "id": "healing_radiance", "fx": {"theme": "heal", "area": 6},
+          "id": "healing_radiance",
+          "fx": {
+            "theme": "heal",
+            "area": 6
+          },
           "name": {
             "ko": "치유의 광휘",
             "en": "Healing Radiance"
@@ -488,7 +504,7 @@
             "when": "hp_below_half"
           },
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 보너스 행동 + 신성 변환, 나와 6칸 안 아군 숙련 + 레벨 + 매력 회복, 다음 턴 한 번 더.",
+          "notes_ko": "BG3: 보너스 행동 + 신성한 권능, 나와 6칸 안 아군 숙련 + 레벨 + 매력 회복, 다음 턴 한 번 더.",
           "source": "original"
         },
         {
@@ -509,7 +525,7 @@
           "icon": "statuses/restrained.webp",
           "glyph": "vine",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 2칸(3m) 안 적 근력 내성 실패 시 10턴 속박(턴 끝 다시 내성).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 2칸(3m) 안 적 근력 내성 실패 시 10턴 속박(턴 끝 다시 내성).",
           "source": "original"
         },
         {
@@ -529,7 +545,7 @@
           "icon": "statuses/fear.webp",
           "glyph": "skull_rays",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 6칸 안 요정·악마 지혜 내성 실패 시 3턴 퇴치.",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 6칸 안 요정·악마 지혜 내성 실패 시 3턴 퇴치.",
           "source": "original"
         },
         {
@@ -579,7 +595,7 @@
           },
           "level": 3,
           "handled_by": "하위 클래스 always_prepared",
-          "notes_ko": "BG3: 3 약화·사냥꾼의 표식, 5 안개 걸음·인간형 속박, 9 가속·에너지 보호.",
+          "notes_ko": "BG3: 3 약화·사냥꾼의 표식, 5 안개 걸음·인간형 포박, 9 가속·에너지 보호.",
           "source": "original"
         },
         {
@@ -598,11 +614,15 @@
           "icon": "statuses/shining.webp",
           "glyph": "sword",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 보너스 행동 + 신성 변환, 6칸 안 나나 아군 2턴 — 무기 명중 + 매력(최소 1) 광휘, 맞으면 1턴 멍함(내성 없음).",
+          "notes_ko": "BG3: 보너스 행동 + 신성한 권능, 6칸 안 나나 아군 2턴 — 무기 명중 + 매력(최소 1) 광휘, 맞으면 1턴 멍함(내성 없음).",
           "source": "original"
         },
         {
-          "id": "abjure_enemy", "fx": {"theme": "fear", "family": "radiant"},
+          "id": "abjure_enemy",
+          "fx": {
+            "theme": "fear",
+            "family": "radiant"
+          },
           "name": {
             "ko": "적 물리치기",
             "en": "Abjure Enemy"
@@ -623,7 +643,7 @@
           "icon": "statuses/fear.webp",
           "glyph": "skull_rays",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 12칸 안 적 지혜 내성(악마·언데드 불리) 실패 시 3턴 공포 + 이동 불가(턴 끝 다시 내성).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 12칸 안 적 지혜 내성(악마·언데드 불리) 실패 시 3턴 공포 + 이동 불가(턴 끝 다시 내성).",
           "source": "original"
         },
         {
@@ -639,7 +659,7 @@
           "icon": "statuses/hunters_mark.webp",
           "glyph": "target",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 보너스 행동 + 신성 변환, 2칸 안 적에게 10턴 공격 유리(나에게 쓰면 모든 대상).",
+          "notes_ko": "BG3: 보너스 행동 + 신성한 권능, 2칸 안 적에게 10턴 공격 유리(나에게 쓰면 모든 대상).",
           "source": "original"
         },
         {
@@ -708,11 +728,15 @@
           "icon": "statuses/buff.webp",
           "glyph": "target",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 보너스 행동 + 신성 변환, 12칸 안 나나 아군 10턴 명중 + 숙련 보너스.",
+          "notes_ko": "BG3: 보너스 행동 + 신성한 권능, 12칸 안 나나 아군 10턴 명중 + 숙련 보너스.",
           "source": "original"
         },
         {
-          "id": "champion_challenge", "fx": {"theme": "shout", "family": "radiant"},
+          "id": "champion_challenge",
+          "fx": {
+            "theme": "shout",
+            "family": "radiant"
+          },
           "name": {
             "ko": "투사의 도전",
             "en": "Champion Challenge"
@@ -724,7 +748,7 @@
           "icon": "statuses/goaded.webp",
           "glyph": "voice",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 보너스 행동 + 신성 변환, 6칸 안 적 지혜 내성 실패 시 10턴 나 말고 다른 대상 공격 불리.",
+          "notes_ko": "BG3: 보너스 행동 + 신성한 권능, 6칸 안 적 지혜 내성 실패 시 10턴 나 말고 다른 대상 공격 불리.",
           "source": "original"
         },
         {
@@ -743,7 +767,7 @@
             "when": "hp_below_half"
           },
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 보너스 행동 + 신성 변환, 6칸 안 적 아닌 생물 1d6 + 레벨 + 매력 회복.",
+          "notes_ko": "BG3: 보너스 행동 + 신성한 권능, 6칸 안 적 아닌 생물 1d6 + 레벨 + 매력 회복.",
           "source": "original"
         },
         {
@@ -764,7 +788,7 @@
       "id": "oathbreaker",
       "glyph": "skull",
       "name": {
-        "ko": "맹세 파기자",
+        "ko": "맹세파기자",
         "en": "Oathbreaker"
       },
       "level": 1,
@@ -792,11 +816,14 @@
           },
           "level": 3,
           "handled_by": "하위 클래스 always_prepared",
-          "notes_ko": "BG3: 3 지옥의 질책·상처 입히기, 5 인간형 속박(광기의 왕관 대신 — SRD 없음)·어둠, 9 저주 내리기·시체 되살리기. [변형] 맹세 파기 사건 없이 처음부터 고를 수 있다.",
+          "notes_ko": "BG3: 3 지옥의 질책·상처 유발, 5 인간형 포박(광기의 왕관 대신 — SRD 없음)·어둠, 9 저주 내리기·시체 되살리기. [변형] 맹세 파기 사건 없이 처음부터 고를 수 있다.",
           "source": "original"
         },
         {
-          "id": "spiteful_suffering", "fx": {"family": "necrotic"},
+          "id": "spiteful_suffering",
+          "fx": {
+            "family": "necrotic"
+          },
           "name": {
             "ko": "앙심 어린 고통",
             "en": "Spiteful Suffering"
@@ -813,7 +840,7 @@
           "icon": "statuses/necrotic.webp",
           "glyph": "skull",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 2칸 안 적 매력 내성 실패 시 3턴 매 턴 1d4 + 매력 사령, 공격받을 때 유리.",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 2칸 안 적 매력 내성 실패 시 3턴 매 턴 1d4 + 매력 사령, 공격받을 때 유리.",
           "source": "original"
         },
         {
@@ -829,11 +856,14 @@
           "icon": "statuses/charm.webp",
           "glyph": "skull",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 4칸 안 언데드 지혜 내성 실패 시 긴 휴식까지 내 편.",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 4칸 안 언데드 지혜 내성 실패 시 긴 휴식까지 내 편.",
           "source": "original"
         },
         {
-          "id": "dreadful_aspect", "fx": {"family": "necrotic"},
+          "id": "dreadful_aspect",
+          "fx": {
+            "family": "necrotic"
+          },
           "name": {
             "ko": "무시무시한 모습",
             "en": "Dreadful Aspect"
@@ -845,7 +875,7 @@
           "icon": "statuses/fear.webp",
           "glyph": "skull_rays",
           "resource": "channel_divinity",
-          "notes_ko": "BG3: 행동 + 신성 변환, 6칸 안 적 지혜 내성 실패 시 공포(턴 끝 다시 내성, 2턴).",
+          "notes_ko": "BG3: 행동 + 신성한 권능, 6칸 안 적 지혜 내성 실패 시 공포(턴 끝 다시 내성, 2턴).",
           "source": "original"
         },
         {
@@ -954,5 +984,23 @@
   "summary": {
     "ko": "맹세로 힘을 얻는 성기사. 무기에 신성한 강타를 싣고 동료를 지킨다.",
     "en": "A holy knight bound by an oath, smiting foes and shielding allies."
+  },
+  "outfit": {
+    "tunic": "#ece4d4",
+    "accent": "#d8b04a",
+    "cloak": {
+      "color": "#2f4a8a",
+      "form": {
+        "cut": "long"
+      }
+    },
+    "parts": [
+      "tabard",
+      "emblem_sun"
+    ],
+    "hands": {
+      "shape": "gauntlets",
+      "color": "#a8acb4"
+    }
   }
 }

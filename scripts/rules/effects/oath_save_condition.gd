@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 맹세 신성 변환 — 대상 하나 내성 실패 시 상태(BG3): 기능 range_tiles·save(능력)·condition·turns, repeat_save면 턴 끝 다시 내성,
+## 맹세 신성한 권능 — 대상 하나 내성 실패 시 상태(BG3): 기능 range_tiles·save(능력)·condition·turns, repeat_save면 턴 끝 다시 내성,
 ## save_disadvantage_types(그 종류는 내성 불리 — 적 물리치기: 악마·언데드). DC 8 + 숙련 + 매력.
 ## 자연의 분노(속박 10턴, 근력) / 적 물리치기(공포·이동 불가 3턴, 지혜) / 앙심 어린 고통(정신, 매 턴 1d4 + 매력 사령·공격받을 때 유리 3턴, 매력).
 const Resolver := preload("res://scripts/rules/resolver.gd")

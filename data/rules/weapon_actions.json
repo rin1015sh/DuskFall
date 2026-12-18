@@ -521,7 +521,7 @@
     {
       "id": "wa_m_disarming_attack",
       "name": {
-        "ko": "무장 해제 공격",
+        "ko": "무장 해제 일격",
         "en": "Disarming Strike"
       },
       "desc": {
@@ -801,7 +801,7 @@
     {
       "id": "wa_m_riposte",
       "name": {
-        "ko": "반격",
+        "ko": "응수",
         "en": "Riposte"
       },
       "desc": {
@@ -1189,11 +1189,11 @@
     {
       "id": "wa_f_defensive",
       "name": {
-        "ko": "방어 묘기",
+        "ko": "방어적 기만 공격",
         "en": "Defensive Flourish"
       },
       "desc": {
-        "ko": "바드의 영감: 무기 피해 + 영감 주사위, 맞히면 다음 턴까지 AC +4.",
+        "ko": "바드의 격려: 무기 피해 + 영감 주사위, 맞히면 다음 턴까지 AC +4.",
         "en": "Bardic Inspiration: weapon damage + inspiration die; on hit, +4 AC until your next turn."
       },
       "cost": "action",
@@ -1217,11 +1217,11 @@
     {
       "id": "wa_f_slashing",
       "name": {
-        "ko": "베기 묘기",
+        "ko": "격렬한 기만 공격",
         "en": "Slashing Flourish"
       },
       "desc": {
-        "ko": "바드의 영감: 앞쪽 적 2명까지 무기 피해 + 영감 주사위(하나라도 맞히면 영감을 쓴다).",
+        "ko": "바드의 격려: 앞쪽 적 2명까지 무기 피해 + 영감 주사위(하나라도 맞히면 영감을 쓴다).",
         "en": "Bardic Inspiration: strike up to 2 foes in front, weapon damage + inspiration die (spent if any hits)."
       },
       "cost": "action",
@@ -1246,11 +1246,11 @@
     {
       "id": "wa_f_mobile",
       "name": {
-        "ko": "이동 묘기",
+        "ko": "기동적 기만 공격",
         "en": "Mobile Flourish"
       },
       "desc": {
-        "ko": "바드의 영감: 무기 피해 + 영감 주사위, 맞으면 4칸(6m) 밀려난다(뒤따라 순간 이동은 생략).",
+        "ko": "바드의 격려: 무기 피해 + 영감 주사위, 맞으면 4칸(6m) 밀려난다(뒤따라 순간 이동은 생략).",
         "en": "Bardic Inspiration: weapon damage + inspiration die; on hit, push 4 tiles (6 m)."
       },
       "cost": "action",

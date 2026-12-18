@@ -8,11 +8,12 @@ extends RefCounted
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Weapon := preload("res://scenes/battle/doll_weapon.gd")
 const Armor := preload("res://scenes/battle/doll_armor.gd")
+const Outfit := preload("res://scenes/battle/doll_outfit.gd")
 enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }  # doll_rig.K와 같은 순서
 const PATTERN := {"chain": 1, "scale": 2, "studs": 3, "quilt": 5, "bands": 6}
 const UNDER := Color("#4a3a2c")  # 갑옷 밑 바지·속옷
 ## 머리카락을 덮는 머리 장비
-const COVERS_HAIR := ["helmet", "greathelm", "hood"]
+const COVERS_HAIR := ["helmet", "greathelm", "hood", "hat", "cavalier"]  # 모자도 정수리 머리카락을 덮는다(뒤로 늘어진 머리만)
 const SIDES := {"r": -1.0, "l": 1.0}
 
 
@@ -112,6 +113,7 @@ static func build(r: Node3D) -> void:
 			r._mesh(j["hips"], skm, m, Vector3(0, -skm.height * 0.5, 0), Vector3.ZERO, Vector3(1, 1, (depth + t) / (waist + t)))
 		Armor.limbs(r, armor, dm, col, ak, look)
 		_armor_form(r, form, col, ak, dm, look)
+	Outfit.build(r, dm)  # 클래스 기본 복장 덧옷(doll_outfit.gd — 겉옷 판·끈·가리개·잎·화살통…)
 	_head(r, dm)
 	_cloak(r, dm)
 	_hands(r, dm)
@@ -292,6 +294,16 @@ static func _head(r: Node3D, dm: Dictionary) -> void:
 			r._cone(head, hr * 0.95, hr * 1.5, hm3, hc + Vector3(0, hr * 1.3, -hr * 0.1))
 			_spike3(r, head, hc + Vector3(0, hr * 1.95, -hr * 0.15), Vector3(0.3, 0.5, -1), hr * 0.42, hr * 1.1, hm3)
 			r._box(head, Vector3(hr * 1.75, hr * 0.28, hr * 1.75), r._mat(accent.darkened(0.4), 0, K.CLOTH), hc + Vector3(0, hr * 0.72, -hr * 0.05), Vector3(-10, 0, 0))
+		"cavalier":  # 넓은 챙 + 낮고 둥근 꼭대기(음유시인 깃털 모자 — form crest plume이면 옆에 깃털)
+			var hm4: Material = r._mat(hcol, 0, K.CLOTH)
+			var brim2 := CylinderMesh.new()
+			brim2.top_radius = hr * 1.55
+			brim2.bottom_radius = hr * 1.65
+			brim2.height = 0.9
+			brim2.radial_segments = 16
+			r._mesh(head, brim2, hm4, hc + Vector3(0, hr * 0.6, -hr * 0.05), Vector3(-12, 0, 8))
+			r._ball(head, hr * 0.98, hm4, hc + Vector3(0, hr * 0.85, -hr * 0.1), Vector3(1.0, 0.75, 1.0))
+			r._box(head, Vector3(hr * 1.95, hr * 0.3, hr * 1.95), r._mat(accent.darkened(0.2), 0, K.CLOTH), hc + Vector3(0, hr * 0.72, -hr * 0.08), Vector3(-12, 0, 8))
 		"circlet", "headband":
 			var tm2 := TorusMesh.new()
 			tm2.inner_radius = hr * 0.98
@@ -322,7 +334,7 @@ static func _head(r: Node3D, dm: Dictionary) -> void:
 					_bar3(r, head, hc + Vector3(s * hr * 1.0, hr * 0.1, -hr * 0.2), Vector3(s * 0.9, 0.6, -0.5), hr * 1.2 * fs, 1.1, hr * 0.4, wm)
 			"plume":  # 꼭대기에서 뒤로 넘어가는 깃털 장식
 				var pm: Material = r._mat(accent.darkened(0.25), 0, K.CLOTH)
-				var hat := hshape == "hat"  # 모자는 띠 옆에 꽂은 깃털이 위·뒤로
+				var hat := hshape in ["hat", "cavalier"]  # 모자는 띠 옆에 꽂은 깃털이 위·뒤로
 				for k in 4:
 					var at := hc + (Vector3(hr * 1.1, hr * (0.9 + k * 0.35), -hr * (0.1 + k * 0.3)) if hat else Vector3(0, hr * (1.25 - k * 0.12), -hr * (0.1 + k * 0.42)))
 					r._ball(head, hr * (0.45 - k * 0.05) * fs, pm, at, Vector3(0.6, 1.0, 1.0))

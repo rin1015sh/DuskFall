@@ -103,7 +103,7 @@ func test_four_elements() -> void:
 	assert_eq(e.hp, 80, "향상된 원소 시전 4d10")
 	assert_eq(m.resource("focus"), ki - 2)
 	m.reset_turn()
-	assert_true(Features.use(w, m, "sweeping_cinder_strike", Vector2i(1, 0))["ok"], "불타는 손(기 주문)")
+	assert_true(Features.use(w, m, "sweeping_cinder_strike", Vector2i(1, 0))["ok"], "불타는 손길(기 주문)")
 	assert_eq(m.resource("focus"), ki - 4)
 
 
@@ -120,7 +120,7 @@ func test_drunken_master() -> void:
 	assert_true(Features.use(w, m, "intoxicating_strike", e)["hit"])
 	assert_true(e.has_condition("drunk") and m.has_condition("life_of_the_party"))
 	var ctx := Combat.attack_context(w, m, e, {"kind": "melee"})
-	assert_eq(int(ctx.get("attack_add", 0)), m.ability_mod("wis"), "파티의 주인공 명중 + 지혜")
+	assert_eq(int(ctx.get("attack_add", 0)), m.ability_mod("wis"), "연회의 주인공 명중 + 지혜")
 	m.reset_turn()
 	var hp: int = e.hp
 	Dice.force([15, 3, 4, 4])

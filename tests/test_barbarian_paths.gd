@@ -41,7 +41,7 @@ func test_berserker_frenzy() -> void:
 	b.reset_turn()
 	Dice.force([15, 2])
 	var r: Dictionary = Features.use(w, b, "enraged_throw", e)
-	assert_true(r.get("hit", false) and e.has_condition("prone"), "격노의 투척 넘어짐")
+	assert_true(r.get("hit", false) and e.has_condition("prone"), "분노의 투척 넘어짐")
 	b.remove_condition("raging")
 	assert_false(b.has_condition("frenzy") or b.has_condition("frenzied_strain"), "분노와 함께 끝남")
 	b.reset_turn()

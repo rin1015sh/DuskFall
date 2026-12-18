@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 새벽의 광휘(빛 영역 2레벨, BG3): 행동 + 신성 변환. 6칸(9m) 안 적 건강 내성 — 실패 2d10 + 캐릭터 레벨 광휘, 성공 절반.
+## 새벽의 광휘(빛 영역 2레벨, BG3): 행동 + 신성한 권능. 6칸(9m) 안 적 건강 내성 — 실패 2d10 + 캐릭터 레벨 광휘, 성공 절반.
 ## 그 안의 마법 어둠(구름)을 걷어 낸다.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")

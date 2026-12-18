@@ -284,6 +284,12 @@ func _ready() -> void:
 		hud._open_level_up()
 		if level_win != null and str(args["level_win"]) not in ["", "true", "1"]:
 			level_win._set_class(str(args["level_win"]))
+		if level_win != null and args.has("level_sub"):  # --level_sub=<하위 직업 id>
+			level_win.picks["subclass"] = str(args["level_sub"])
+			level_win._choices = load("res://scripts/rules/level_up_plan.gd").choices(level_win.c, str(level_win.picks["class"]), str(args["level_sub"]))
+			for ch: Dictionary in level_win._choices:
+				level_win.picks["choices"][ch["id"]] = ch["default"]
+			level_win._refresh()
 		if level_win != null and args.has("level_step"):
 			level_win._goto(str(args["level_step"]))
 		if level_win != null and args.has("level_mc"):  # --level_mc = 멀티클래스 고르기 창
@@ -525,6 +531,14 @@ func _input(event: InputEvent) -> void:
 	# 마지막 입력 장치(터치·진짜 마우스)만 기록한다 — 이벤트는 소비하지 않는다
 	if event is InputEventScreenTouch:
 		touch_ui = true
+	# 맵에서 시작한 손가락의 끌기·떼기는 창 위로 넘어가도 맵이 받는다(창이 가져가면 터치 기록이 남아 다음 터치가 핀치로 잡혔다)
+	if router != null and (event is InputEventScreenDrag or (event is InputEventScreenTouch and not event.pressed)) \
+			and router.tracking(event.index):
+		router.handle(event, Time.get_ticks_msec())
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventScreenTouch:
+		pass
 	elif event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION and event.relative.length() > 0.5:
 		touch_ui = false
 

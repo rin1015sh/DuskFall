@@ -65,7 +65,7 @@ static func _attack_damage_parts(attacker: Node, atk: Dictionary, res: Dictionar
 
 ## 명중에 붙는 데이터 장치(주문·기능 이름을 모른다):
 ## - 대상의 상태 hooks.on_hit_by_source: 그 상태를 건 생물이 맞히면 피해를 더한다(사냥꾼의 표식).
-## - 공격자의 상태 hooks.on_weapon_hit: 무기로 맞히면 대상 내성 → 실패 효과(얽어매는 일격). consume_on_trigger면 상태를 지운다.
+## - 공격자의 상태 hooks.on_weapon_hit: 무기로 맞히면 대상 내성 → 실패 효과(속박의 일격). consume_on_trigger면 상태를 지운다.
 ## - 능력 태그 extra_damage_wounded: 턴당 1회 HP가 줄어든 대상에게 무기 명중 +1d8(거상 학살자).
 static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
 	res["extra_damage"] = res.get("extra_damage", []) + load("res://scripts/rules/item_riders.gd").extra(attacker, target, atk)  # 특수 화살·장비 명중 효과(item_riders.gd)
@@ -74,7 +74,7 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 		var had: Dictionary = a["def"].get("hit_against_damage", {})
 		if not had.is_empty():
 			res["extra_damage"].append({"dice": str(int(had["amount"])), "damage_type": str(had["damage_type"])})
-	# 죽음의 손길(죽음 영역, 능력 태그 touch_of_death, 설정 켬): 근접 명중에 신성 변환 — 사령 5 + 클레릭 레벨 × 2
+	# 죽음의 손길(죽음 영역, 능력 태그 touch_of_death, 설정 켬): 근접 명중에 신성한 권능 — 사령 5 + 클레릭 레벨 × 2
 	if attacker.has_cap("touch_of_death") and str(atk.get("kind", "")) == "melee" and str(attacker.options.get("touch_of_death", "on")) == "on" \
 			and attacker.resource("channel_divinity") > 0:
 		attacker.spend_resource("channel_divinity")
@@ -211,7 +211,7 @@ static func _mark_spread(attacker: Node, target: Node, e: Dictionary) -> void:
 	Resolver.apply_damage(best, [{"amount": Dice.roll(str(e["dice"]), "먹잇감 확산")["total"], "damage_type": str(e["damage_type"])}], {"attacker": attacker})
 
 
-## 기능 부여 weapon_hit_bonus(신성한 일격·원초의 일격): 턴당 1회 무기 명중에 dice_by_level(기능의 클래스 레벨) 추가 피해.
+## 기능 부여 weapon_hit_bonus(신성한 일격·원초적 일격): 턴당 1회 무기 명중에 dice_by_level(기능의 클래스 레벨) 추가 피해.
 ## damage_types 중 대상이 면역·저항이 아닌 첫 종류(BG3식 자동 고르기).
 static func _feature_hit_bonus(attacker: Node, target: Node, atk: Dictionary, res: Dictionary) -> void:
 	for hb: Dictionary in attacker.get_meta("weapon_hit_bonus", []):
@@ -233,7 +233,7 @@ static func _feature_hit_bonus(attacker: Node, target: Node, atk: Dictionary, re
 			continue
 		var types: Array = hb.get("damage_types", ["radiant"])
 		if types == ["weapon"]:
-			types = [str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"]  # 전장 영역: 무기 피해 종류
+			types = [str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"]  # 전쟁 권역: 무기 피해 종류
 		var dtype := str(types[0])
 		for t: String in types:
 			if not t in target.damage_immunities and not t in target.damage_resistances:

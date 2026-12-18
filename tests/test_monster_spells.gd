@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## 주문 쓰는 몬스터(2026-12-05 — SRD 5.2.1 Spellcasting): 슬롯 없이 하루 횟수(uses), 여러 주문이 한 묶음을 나눠 씀(Divine Aid),
-## 보너스 행동 시전, 원문 DC. AI: 지원형은 다친 아군 회복·축복, 시전형은 괴물 속박 같은 제압부터.
+## 보너스 행동 시전, 원문 DC. AI: 지원형은 다친 아군 회복·축복, 시전형은 괴물 포박 같은 제압부터.
 
 const AI := preload("res://scripts/ai/simple_ai.gd")
 const MF := preload("res://scripts/rules/monster_factory.gd")
@@ -25,7 +25,7 @@ func test_spellcasting_data_to_creature() -> void:
 	var f := _spawn("cultist_fanatic")
 	for sid: String in ["light", "thaumaturgy", "hold_person", "command", "spiritual_weapon"]:
 		assert_true(f.spells.has(sid), "주문 " + sid)
-	assert_eq(f.resource("innate_hold_person"), 1, "괴물 속박 하루 1번")
+	assert_eq(f.resource("innate_hold_person"), 1, "괴물 포박 하루 1번")
 	assert_eq(f.resource("innate_command"), 2, "명령 하루 2번")
 	assert_eq(Spellcasting.spell_dc(f), 12, "원문 DC 12")
 	assert_eq(Spellcasting.spell_attack_bonus(f), 4, "원문 주문 공격 +4")
@@ -72,8 +72,8 @@ func test_caster_controls_first() -> void:
 	w["grid"].place(f, Vector2i(0, 0))
 	w["grid"].place(p, Vector2i(5, 0))
 	AI.monster_turn(w, f)
-	assert_eq(f.resource("innate_hold_person"), 0, "괴물 속박부터")
-	assert_true(f.resource("innate_spiritual_weapon") <= 1, "보너스 행동으로 영체 무기")
+	assert_eq(f.resource("innate_hold_person"), 0, "괴물 포박부터")
+	assert_true(f.resource("innate_spiritual_weapon") <= 1, "보너스 행동으로 영적 무기")
 	f.reset_turn()
 	AI.monster_turn(w, f)
 	assert_eq(f.resource("innate_command"), 1, "다음 턴엔 명령(집중 없는 제압)")
@@ -83,7 +83,7 @@ func test_caster_controls_first() -> void:
 func test_ai_area_spell_avoids_hitting_self() -> void:
 	# 감사 D-10: 적 시전자가 붙어 있는 적들에게 화구를 쏴서 자기도 맞았다 — 시전자도 '아군'으로 센다
 	var Builder := load("res://scripts/rules/character_builder.gd")
-	var c: Node = own(Builder.build(Builder.default_spec("sorcerer", 5))["creature"])  # 위저드 기본은 방출학파(주문 조각 — 자기 보호)
+	var c: Node = own(Builder.build(Builder.default_spec("sorcerer", 5))["creature"])  # 위저드 기본은 방출술(주문 조정 — 자기 보호)
 	c.team = "enemy"
 	if not c.spells.has("fireball"):
 		c.spells.append("fireball")

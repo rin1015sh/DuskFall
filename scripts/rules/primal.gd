@@ -6,7 +6,7 @@ extends RefCounted
 ##   짐승의 면모: 울버린(aspect_wolverine — 출혈·중독 대상을 공격하면 불구).
 ## - turn_start: 짐승의 면모 엘크(aspect_elk — 12칸 안 아군 이동 +1칸), 벌꿀오소리(aspect_honey_badger — 중독·공포·매혹이면 50% 무료 분노),
 ##   악어(aspect_crocodile — 물 표면에서 이동 +2칸).
-## - surge: 야생 마법 분노 효과(d8 — 이전 효과를 바꾼다).
+## - surge: 격노: 야생 마법 효과(d8 — 이전 효과를 바꾼다).
 
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const SURGES := ["wm_bolt_of_light", "wm_dark_tendrils", "wm_intangible_spirit", "wm_magic_retribution",
@@ -36,7 +36,7 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 		elif not ctx.get("preview", false):
 			attacker.turn[key] = true
 	if attacker.has_condition("divine_sense_active") and str(target.creature_type) in ["celestial", "fiend", "undead"]:
-		ctx["advantage"].append("신성 감지")
+		ctx["advantage"].append("신성한 감각")
 	var rc: Dictionary = attacker.condition_instance("righteous_clarity")
 	if not rc.is_empty():
 		ctx["attack_add"] = int(ctx.get("attack_add", 0)) + int(rc.get("params", {}).get("bonus", 2))  # 올바른 명료함(왕관): 명중 + 숙련
@@ -44,7 +44,7 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 	if not strain.is_empty():
 		ctx["attack_add"] = int(ctx.get("attack_add", 0)) - int(strain.get("params", {}).get("n", 1))
 	if attacker.has_condition("life_of_the_party") and target.has_condition("drunk"):
-		ctx["attack_add"] = int(ctx.get("attack_add", 0)) + maxi(attacker.ability_mod("wis"), 0)  # 파티의 주인공: 취한 대상 명중 + 지혜
+		ctx["attack_add"] = int(ctx.get("attack_add", 0)) + maxi(attacker.ability_mod("wis"), 0)  # 연회의 주인공: 취한 대상 명중 + 지혜
 	if target.has_condition("life_of_the_party") and attacker.has_condition("drunk"):
 		ctx["ac_add"] = int(ctx.get("ac_add", 0)) + 1  # 취한 공격자에게 AC +1
 	var weak: bool = target.has_condition("bleeding") or target.has_condition("poisoned")
@@ -58,8 +58,8 @@ static func turn_start(world: Dictionary, c: Node) -> void:
 	if c.has_cap("stillness_of_mind") and (c.has_condition("charmed") or c.has_condition("frightened")):
 		c.remove_condition("charmed")
 		c.remove_condition("frightened")
-		c.turn["action"] = 0  # 마음의 고요(몽크 7레벨, BG3): 자동으로 풀고 행동을 쓴다
-		Dice.log_text("%s 마음의 고요: 매혹·공포 해제" % c.label())
+		c.turn["action"] = 0  # 마음의 평온(몽크 7레벨, BG3): 자동으로 풀고 행동을 쓴다
+		Dice.log_text("%s 마음의 평온: 매혹·공포 해제" % c.label())
 	var grid: Node = world["grid"]
 	if not grid.creatures().has(c):
 		return
@@ -79,7 +79,7 @@ static func turn_start(world: Dictionary, c: Node) -> void:
 				load("res://scripts/rules/features.gd").run(str(f["script"]), {"world": world, "self": c, "feature": f, "free": true})
 
 
-## 야생 마법(분노에 들어갈 때·불안정한 반발): d8 효과 하나. 이전 효과는 끝난다. 효과 상태는 분노와 함께 끝난다(ends_with raging).
+## 야생 마법(분노에 들어갈 때·불안정한 반동): d8 효과 하나. 이전 효과는 끝난다. 효과 상태는 분노와 함께 끝난다(ends_with raging).
 static func surge(world: Dictionary, c: Node, forced: String = "") -> String:
 	for id: String in SURGES:
 		c.remove_condition(id)

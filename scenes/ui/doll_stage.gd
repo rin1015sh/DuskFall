@@ -1,7 +1,7 @@
 extends Control
 ## 탐험 화면 인형 무대(2026-12-08 — 소지품 창 전신 그림을 탐험 화면의 도트 인형으로): 작은 창(SubViewport)에 doll_rig를
 ## 그려 정수 배율로 키운다(1화소 = 1도트, 생성 화면과 같은 제 색 외곽선). 발밑에 단상. 장비가 바뀌면 show_creature로 다시 입힌다.
-## 돌려 보기 단추(⟲ ⟳)는 부르는 쪽이 turn(±1)로.
+## 돌려 보기 단추(rotate_button.gd)는 부르는 쪽이 turn(±1)로.
 
 const CC := preload("res://scenes/ui/character_creation.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")

@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## 몽크: 무술(민첩·무술 주사위·보너스 비무장 공격), 맨몸 방어·이동, 기(연타·인내의 방어·바람의 걸음), 신비한 대사,
-## 공격 쳐내기, 느린 낙하, 충격의 일격(설정), 열린 손 기법.
+## 공격 쳐내기, 낙하 둔화, 충격의 일격(설정), 열린 손 기법.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -76,7 +76,7 @@ func test_deflect_slow_fall_stunning() -> void:
 	m.reset_turn()
 	f.reset_turn()
 	var hp: int = m.hp
-	Dice.force([18, 4])  # 근접 단검: 화살 튕기기는 원거리만(BG3) — 피해 그대로
+	Dice.force([18, 4])  # 근접 단검: 투사체 반사는 원거리만(BG3) — 피해 그대로
 	Combat.attack(w, f, m, {"weapon": "dagger"})
 	assert_true(m.hp < hp, "근접은 튕기지 못한다")
 	m.hp = hp
@@ -84,13 +84,13 @@ func test_deflect_slow_fall_stunning() -> void:
 	w["grid"].move_creature(f, Vector2i(4, 0))
 	Dice.force([18, 10, 4])
 	Combat.attack(w, f, m, {"weapon": "shortbow"})
-	assert_eq(m.hp, hp, "화살 튕기기로 피해 0")
+	assert_eq(m.hp, hp, "투사체 반사로 피해 0")
 	w["grid"].move_creature(f, Vector2i(1, 0))
 	m.reset_turn()
 	m.refresh_reaction()  # 반응은 라운드마다 돌아온다
 	Dice.force([6, 6, 6])
 	var fr := Physics.fall(m, 6)
-	assert_eq(int(fr["damage"]), 0, "느린 낙하 −25")
+	assert_eq(int(fr["damage"]), 0, "낙하 둔화 −25")
 	m.reset_turn()
 	Dice.force([18, 3, 1])  # 명중·피해·건강 내성 1
 	Combat.attack(w, m, f, {"weapon": "unarmed"})

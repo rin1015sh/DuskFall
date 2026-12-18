@@ -76,7 +76,7 @@
     {
       "id": "sneak_attack",
       "name": {
-        "ko": "급소 공격",
+        "ko": "암습",
         "en": "Sneak Attack"
       },
       "level": 1,
@@ -119,7 +119,7 @@
           }
         ],
         "desc": {
-          "ko": "자동: 조건이 맞는 첫 명중에. 수동: '급소 공격' 행동으로 쓴 공격에만.",
+          "ko": "자동: 조건이 맞는 첫 명중에. 수동: '암습' 행동으로 쓴 공격에만.",
           "en": "Auto: first eligible hit. Manual: only via the Sneak Attack action."
         }
       }
@@ -141,7 +141,7 @@
     {
       "id": "uncanny_dodge",
       "name": {
-        "ko": "교묘한 회피",
+        "ko": "기묘한 회피",
         "en": "Uncanny Dodge"
       },
       "level": 5,
@@ -252,7 +252,7 @@
       "id": "arcane_trickster",
       "glyph": "spiral",
       "name": {
-        "ko": "비전 사기꾼",
+        "ko": "비전 괴도",
         "en": "Arcane Rogue"
       },
       "level": 3,
@@ -307,12 +307,12 @@
         {
           "id": "at_spellcasting",
           "name": {
-            "ko": "주문 시전(비전 사기꾼)",
+            "ko": "주문 시전(비전 괴도)",
             "en": "Spellcasting (Arcane Rogue)"
           },
           "level": 3,
           "handled_by": "생성기 — 하위 클래스 spellcasting(1/3 시전자, 위저드 목록, 지능, 명세 subclass_spells)",
-          "notes_ko": "마법사의 손 + 소마법 2(10레벨 3), 아는 주문 3·4·5·6·7·8(환혹·환영, 3·8레벨에 아무 학파 하나씩), 슬롯은 비전 기사와 같다.",
+          "notes_ko": "마법사의 손 + 소마법 2(10레벨 3), 아는 주문 3·4·5·6·7·8(환혹·환영, 3·8레벨에 아무 학파 하나씩), 슬롯은 비술 기사와 같다.",
           "source": "original"
         },
         {
@@ -345,7 +345,7 @@
       "id": "assassin",
       "glyph": "dagger_eye",
       "name": {
-        "ko": "그림자 칼날",
+        "ko": "암살자",
         "en": "Shadowblade"
       },
       "level": 3,
@@ -392,7 +392,7 @@
       "id": "swashbuckler",
       "glyph": "sweep",
       "name": {
-        "ko": "허세꾼",
+        "ko": "칼잡이",
         "en": "Daredevil"
       },
       "level": 3,
@@ -424,7 +424,7 @@
           "grants": {
             "initiative_bonus_from": "proficiency_bonus"
           },
-          "notes_ko": "BG3: 이니셔티브 + 숙련 보너스(레벨에 따라 오름 — 3레벨 +2). 대상 곁에 다른 생물이 없으면 유리 없이도 근접 급소 공격.",
+          "notes_ko": "BG3: 이니셔티브 + 숙련 보너스(레벨에 따라 오름 — 3레벨 +2). 대상 곁에 다른 생물이 없으면 유리 없이도 근접 암습.",
           "source": "original"
         },
         {
@@ -548,5 +548,26 @@
   "summary": {
     "ko": "그림자 속의 솜씨꾼. 급소를 노리고 자물쇠·함정을 다룬다.",
     "en": "A cunning expert who strikes weak spots and handles locks and traps."
+  },
+  "outfit": {
+    "tunic": "#2e2a34",
+    "accent": "#6a5a7a",
+    "head": {
+      "shape": "hood",
+      "color": "#262230"
+    },
+    "hands": {
+      "shape": "gloves",
+      "color": "#22202a"
+    },
+    "feet": {
+      "shape": "boots",
+      "color": "#22202a"
+    },
+    "parts": [
+      "scarf",
+      "straps_x",
+      "pouches"
+    ]
   }
 }

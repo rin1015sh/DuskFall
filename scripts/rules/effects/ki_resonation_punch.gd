@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 기 공명: 주먹(열린 손 9레벨, BG3): 행동(또는 보너스 행동 판 — 기능 kind), 비무장 공격 — 맞으면 10턴 '기 공명'(내가 터뜨릴 수 있다).
+## 기의 공명: 주먹질(열린 손 9레벨, BG3): 행동(또는 보너스 행동 판 — 기능 kind), 비무장 공격 — 맞으면 10턴 '기 공명'(내가 터뜨릴 수 있다).
 const Combat := preload("res://scripts/rules/combat.gd")
 
 
@@ -15,7 +15,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if t.has_condition("resonating_ki"):
 		return {"ok": false, "reason": "이미 공명 중"}
 	var atk := Combat.build_weapon_attack(c, "unarmed")
-	atk["name"] = "기 공명: 주먹"
+	atk["name"] = "기의 공명: 주먹질"
 	var r := Combat._do_attack(ctx["world"], c, t, atk)
 	if not r.get("ok", true):
 		return r

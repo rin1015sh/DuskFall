@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 신성한 손길(팔라딘 1레벨, BG3): 행동, 옆 생물(자신 포함). 충전 1레벨 3회·4레벨 4회·10레벨 5회(긴 휴식).
+## 치유의 손길(팔라딘 1레벨, BG3): 행동, 옆 생물(자신 포함). 충전 1레벨 3회·4레벨 4회·10레벨 5회(긴 휴식).
 ## 기능 mode "heal"(기본, 충전 1) = 팔라딘 레벨 × 2 회복, mode "cure"(충전 2 — 기능 resource_amount) = 독·질병 모두 치료.
 ## 언데드·구조물에는 효과 없음(bg3.wiki Lay on Hands).
 const Resolver := preload("res://scripts/rules/resolver.gd")
@@ -36,10 +36,10 @@ func apply(ctx: Dictionary) -> Dictionary:
 			return {"ok": false, "reason": "치료할 독·질병이 없다"}
 		for cid: String in ids:
 			t.remove_condition(cid)
-		Dice.log_text("%s: 신성한 손길 치료 → %s (%s)" % [c.label(), t.label(), ", ".join(ids)])
+		Dice.log_text("%s: 치유의 손길 치료 → %s (%s)" % [c.label(), t.label(), ", ".join(ids)])
 		return {"ok": true, "cured": true}
 	if t.hp >= t.hp_max:
 		return {"ok": false, "reason": "회복할 것이 없다"}
 	var n: int = Resolver.heal(t, 2 * c.feature_level("lay_on_hands"), c)
-	Dice.log_text("%s: 신성한 손길 → %s %d 회복" % [c.label(), t.label(), n])
+	Dice.log_text("%s: 치유의 손길 → %s %d 회복" % [c.label(), t.label(), n])
 	return {"ok": true, "healed": n}

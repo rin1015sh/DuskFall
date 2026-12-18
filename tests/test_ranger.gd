@@ -1,7 +1,7 @@
 extends "res://tests/test_case.gd"
 ## 시범 클래스 레인저(데이터만 + 일반 엔진 장치): 선호하는 적(사냥꾼의 표식 무료 시전), 표식 추가 피해·자동 옮기기,
-## 얽어매는 일격(다음 무기 명중 → 내성 → 휘감김, 행동으로 풀기), 휘감기(덩굴 표면·속박 풀기), 나무껍질 피부(AC 17 바닥),
-## 좋은열매(소지품·긴 휴식에 사라짐), 사냥꾼의 먹잇감(거상 학살자·무리 파괴자), 5레벨 추가 공격.
+## 속박의 일격(다음 무기 명중 → 내성 → 휘감김, 행동으로 풀기), 휘감기(덩굴 표면·속박 풀기), 나무껍질 피부(AC 17 바닥),
+## 맛있는 열매(소지품·긴 휴식에 사라짐), 사냥꾼의 먹잇감(거상 학살자·무리 파괴자), 5레벨 추가 공격.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
@@ -27,7 +27,7 @@ func _foe(hp := 40, ac := 5) -> Node:
 func test_build_and_favored_enemy_free_casts() -> void:
 	var r1 := _ranger(1)
 	assert_true(r1.skill_bonuses.has("history"), "선호하는 적: 레인저 기사(역사)")
-	assert_true("poison" in r1.damage_resistances, "자연 탐험가: 황무지 방랑자(독)")
+	assert_true("poison" in r1.damage_resistances, "타고난 탐험가: 황무지 방랑자(독)")
 	assert_eq(_ranger(5).attacks_per_action, 2, "5레벨 추가 공격")
 	assert_true(_ranger(3).has_cap("extra_damage_wounded"), "추천 빌드: 거상 학살자")
 	var w := make_world(["......"])
@@ -98,7 +98,7 @@ func test_entangle_barkskin_goodberry() -> void:
 	assert_eq(ally.ac(), 17, "AC 17 바닥")
 	r.reset_turn()
 	assert_true(Spellcasting.cast(w, r, "goodberry", Vector2i(0, 0)).get("ok", false))
-	assert_eq(int(r.inventory.get("goodberry", 0)), 10, "좋은열매 10개(시전자 소지품)")
+	assert_eq(int(r.inventory.get("goodberry", 0)), 10, "맛있는 열매 10개(시전자 소지품)")
 	var keys: Array = Actions.list_for(w, r)["items"]
 	assert_true("drink:goodberry" in keys and not "throw_potion:goodberry" in keys, "먹기는 되고 던지기는 없다")
 	Rest.long_rest(w, [r], {"tiny_hut": true})

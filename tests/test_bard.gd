@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
-## 바드: 바드의 영감(실패한 d20 시험에 자동, 매력 횟수, 5레벨 d8·짧은 휴식), 만물박사, 전문화, 영감의 샘(슬롯 → 영감),
-## 지식 학파(기능 3개, 비꼬는 말 — 적 명중 굴림 빼기), 신랄한 조롱(다음 공격 불리), 레벨 업 때만 준비 교체.
+## 바드: 바드의 격려(실패한 d20 시험에 자동, 매력 횟수, 5레벨 d8·짧은 휴식), 팔방미인, 전문화, 영감의 샘(슬롯 → 영감),
+## 전승학파(기능 3개, 날카로운 독설 — 적 명중 굴림 빼기), 신랄한 조롱(다음 공격 불리), 레벨 업 때만 준비 교체.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Features := preload("res://scripts/rules/features.gd")
@@ -21,10 +21,10 @@ func test_build_skills_jack_swap() -> void:
 	var b := _bard(3)
 	assert_eq(b.resource("bardic_inspiration"), maxi(1, b.ability_mod("cha")), "횟수 = 매력")
 	assert_eq(int(b.skill_bonuses["persuasion"]), b.proficiency_bonus * 2, "전문화")
-	assert_true(b.skill_bonuses.has("arcana") and b.skill_bonuses.has("medicine"), "지식 학파 기능 3개")
+	assert_true(b.skill_bonuses.has("arcana") and b.skill_bonuses.has("medicine"), "전승학파 기능 3개")
 	Dice.force([10])
 	var r := Resolver.ability_check(b, "str", 30, {"skill": "athletics"})
-	assert_eq(int(r["bonus"]), b.ability_mod("str") + 1, "만물박사 +1")
+	assert_eq(int(r["bonus"]), b.ability_mod("str") + 1, "팔방미인 +1")
 	assert_eq(b.prep_swaps, 0, "바드는 긴 휴식 교체가 없다")
 	SpellPrep.open_window(b, "level_up")
 	assert_eq(b.prep_swaps, 1, "레벨 업 때 1개")
@@ -60,9 +60,9 @@ func test_cutting_words_and_font() -> void:
 	b.reset_turn()
 	foe.reset_turn()
 	var left: int = b.resource("bardic_inspiration")
-	Dice.force([14, 8])  # 적 명중 14 + 2 = 16 vs AC 15, 비꼬는 말 8 → 빗나감
+	Dice.force([14, 8])  # 적 명중 14 + 2 = 16 vs AC 15, 날카로운 독설 8 → 빗나감
 	var res: Dictionary = Combat.attack(w, foe, ally, {"weapon": "unarmed"})
-	assert_false(res["hit"], "비꼬는 말로 빗나감 %s" % str(res.get("total")))
+	assert_false(res["hit"], "날카로운 독설로 빗나감 %s" % str(res.get("total")))
 	assert_eq(b.resource("bardic_inspiration"), left - 1)
 	assert_false(b.can_react(), "반응을 썼다")
 	var slots: int = b.resource("spell_slot_1")
@@ -88,7 +88,7 @@ func test_vicious_mockery() -> void:
 	assert_false(foe.has_condition("mocked"), "공격하면 끝")
 
 
-## 대항 매혹(BG3, 2026-12-06): 행동 — 나와 6칸 안 아군이 3턴 동안 매혹·공포 내성 유리(옛 반응 다시 굴리기 대신).
+## 매혹 대항(BG3, 2026-12-06): 행동 — 나와 6칸 안 아군이 3턴 동안 매혹·공포 내성 유리(옛 반응 다시 굴리기 대신).
 func test_countercharm_action() -> void:
 	var b := _bard(6)
 	var ally := make_creature({"team": "party", "hp_max": 20})

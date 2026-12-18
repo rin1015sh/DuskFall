@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 투사의 도전(왕관의 맹세, BG3): 보너스 행동 + 신성 변환, 6칸(9m) 안 적 지혜 내성 실패 시 10턴 — 나 말고 다른 대상 공격 불리.
+## 투사의 도전(왕관의 맹세, BG3): 보너스 행동 + 신성한 권능, 6칸(9m) 안 적 지혜 내성 실패 시 10턴 — 나 말고 다른 대상 공격 불리.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 
 

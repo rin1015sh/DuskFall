@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 섬뜩한 화살(워락 소마법, SRD): 광선 1개(5레벨 2개), 광선마다 원거리 주문 공격, 명중 1d10 역장.
+## 섬뜩한 파동(워락 소마법, SRD): 광선 1개(5레벨 2개), 광선마다 원거리 주문 공격, 명중 1d10 역장.
 ## 능력 태그 agonizing_blast(고통의 화살): 피해 + 매력 수정치. repelling_blast(밀어내는 화살): 명중한 큰 생물 이하를 2칸 밀어낸다.
 
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")

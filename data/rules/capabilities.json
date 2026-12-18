@@ -86,10 +86,10 @@
     {
       "id": "sneak_attack",
       "name": {
-        "ko": "급소 공격",
+        "ko": "암습",
         "en": "Sneak Attack"
       },
-      "note_ko": "급소 공격 행동·상시 발동 설정을 연다(행동 목록 requires). 주사위는 기능 dice_by_level",
+      "note_ko": "암습 행동·상시 발동 설정을 연다(행동 목록 requires). 주사위는 기능 dice_by_level",
       "source": "original"
     },
     {
@@ -98,7 +98,7 @@
         "ko": "교활한 일격",
         "en": "Cunning Strike"
       },
-      "note_ko": "급소 공격 주사위로 추가 효과 설정(상시 발동 탭)",
+      "note_ko": "암습 주사위로 추가 효과 설정(상시 발동 탭)",
       "source": "original"
     },
     {
@@ -149,7 +149,7 @@
     {
       "id": "spell_heal_bonus",
       "name": {
-        "ko": "생명의 제자",
+        "ko": "생명의 사도",
         "en": "Disciple of Life"
       },
       "note_ko": "1레벨 이상 주문 회복 +2 + 슬롯 레벨(spellcasting)",
@@ -257,7 +257,7 @@
     {
       "id": "fast_movement",
       "name": {
-        "ko": "빠른 이동",
+        "ko": "빠른 움직임",
         "en": "Fast Movement"
       },
       "note_ko": "중갑이 아니면 속도 +2칸(생성기)",
@@ -284,7 +284,7 @@
     {
       "id": "jack_of_all_trades",
       "name": {
-        "ko": "만물박사",
+        "ko": "팔방미인",
         "en": "Jack of All Trades"
       },
       "note_ko": "숙련 없는 기능 판정에 숙련 보너스 절반(내림)(resolver._skill_bonus)",
@@ -329,7 +329,7 @@
     {
       "id": "slow_fall",
       "name": {
-        "ko": "느린 낙하",
+        "ko": "낙하 둔화",
         "en": "Slow Fall"
       },
       "note_ko": "낙하 피해를 반응으로 몽크 레벨 × 5 줄인다(physics.fall)",
@@ -374,19 +374,19 @@
     {
       "id": "metamagic_quickened",
       "name": {
-        "ko": "빠른 주문",
+        "ko": "신속 주문",
         "en": "Quickened Spell"
       },
-      "note_ko": "주문 변형: 행동 주문을 보너스 행동으로(3점, BG3)",
+      "note_ko": "변형 마법: 행동 주문을 보너스 행동으로(3점, BG3)",
       "source": "original"
     },
     {
       "id": "metamagic_distant",
       "name": {
-        "ko": "원거리 주문",
+        "ko": "원격 주문",
         "en": "Distant Spell"
       },
-      "note_ko": "주문 변형: 사거리 +50%·접촉은 6칸(1점, BG3)",
+      "note_ko": "변형 마법: 사거리 +50%·접촉은 6칸(1점, BG3)",
       "source": "original"
     },
     {
@@ -395,16 +395,16 @@
         "ko": "고양된 주문",
         "en": "Heightened Spell"
       },
-      "note_ko": "주문 변형: 내성 불리(3점, BG3)",
+      "note_ko": "변형 마법: 내성 불리(3점, BG3)",
       "source": "original"
     },
     {
       "id": "metamagic_extended",
       "name": {
-        "ko": "연장된 주문",
+        "ko": "연장 주문",
         "en": "Extended Spell"
       },
-      "note_ko": "주문 변형: 1분 이상 지속 2배(1점)",
+      "note_ko": "변형 마법: 1분 이상 지속 2배(1점)",
       "source": "original"
     },
     {
@@ -413,7 +413,7 @@
         "ko": "고통의 화살",
         "en": "Agonizing Blast"
       },
-      "note_ko": "섬뜩한 화살 피해 + 매력(스크립트 eldritch_blast)",
+      "note_ko": "섬뜩한 파동 피해 + 매력(스크립트 eldritch_blast)",
       "source": "original"
     },
     {
@@ -422,7 +422,7 @@
         "ko": "밀어내는 화살",
         "en": "Repelling Blast"
       },
-      "note_ko": "섬뜩한 화살 명중 시 2칸 밀기(스크립트 eldritch_blast)",
+      "note_ko": "섬뜩한 파동 명중 시 2칸 밀기(스크립트 eldritch_blast)",
       "source": "original"
     },
     {
@@ -455,10 +455,10 @@
     {
       "id": "metamagic_twinned",
       "name": {
-        "ko": "쌍둥이 주문",
+        "ko": "이중 주문",
         "en": "Twinned Spell"
       },
-      "note_ko": "주문 변형: 한 생물만 노리는 주문이 한 생물을 더(슬롯 레벨만큼 점수, 소마법 1 — BG3). 두 번째 대상은 opts.targets[1] 또는 첫 대상과 같은 편의 가장 가까운 생물",
+      "note_ko": "변형 마법: 한 생물만 노리는 주문이 한 생물을 더(슬롯 레벨만큼 점수, 소마법 1 — BG3). 두 번째 대상은 opts.targets[1] 또는 첫 대상과 같은 편의 가장 가까운 생물",
       "source": "original"
     },
     {
@@ -467,16 +467,16 @@
         "ko": "신중한 주문",
         "en": "Careful Spell"
       },
-      "note_ko": "주문 변형: 범위 내성 주문에서 범위 안 아군 모두 자동 성공·피해 없음(1점, BG3)",
+      "note_ko": "변형 마법: 범위 내성 주문에서 범위 안 아군 모두 자동 성공·피해 없음(1점, BG3)",
       "source": "original"
     },
     {
       "id": "metamagic_subtle",
       "name": {
-        "ko": "은밀한 주문",
+        "ko": "은밀 주문",
         "en": "Subtle Spell"
       },
-      "note_ko": "주문 변형: 침묵 속에서도 시전(1점, 3레벨). 주문 방해는 받는다(BG3)",
+      "note_ko": "변형 마법: 침묵 속에서도 시전(1점, 3레벨). 주문 방해는 받는다(BG3)",
       "source": "original"
     },
     {
@@ -485,7 +485,7 @@
         "ko": "추적 주문",
         "en": "Seeking Spell"
       },
-      "note_ko": "주문 변형: 주문 공격이 빗나가면 한 번 다시 굴림(1점)",
+      "note_ko": "변형 마법: 주문 공격이 빗나가면 한 번 다시 굴림(1점)",
       "source": "original"
     },
     {
@@ -530,7 +530,7 @@
         "ko": "은신 공격",
         "en": "Stealth Attack"
       },
-      "note_ko": "숨은 채 급소 공격하면 주사위 1개를 더 써서 숨기를 유지(resolver.attack, 스크립트 sneak_attack, 설정 on/off)",
+      "note_ko": "숨은 채 암습하면 주사위 1개를 더 써서 숨기를 유지(resolver.attack, 스크립트 sneak_attack, 설정 on/off)",
       "source": "original"
     },
     {
@@ -554,25 +554,25 @@
     {
       "id": "evocation_add_mod",
       "name": {
-        "ko": "강화된 방출",
+        "ko": "강력한 방출",
         "en": "Empowered Evocation"
       },
-      "note_ko": "방출학파 주문 피해 + 주문 능력 수정치(spellcasting.damage_dice)",
+      "note_ko": "방출술 주문 피해 + 주문 능력 수정치(spellcasting.damage_dice)",
       "source": "original"
     },
     {
       "id": "sculpt_spells",
       "name": {
-        "ko": "주문 조각",
+        "ko": "주문 조정",
         "en": "Sculpt Spells"
       },
-      "note_ko": "방출학파 내성 주문에서 아군 1 + 주문 레벨명 자동 성공·피해 없음(spellcasting._protected_targets)",
+      "note_ko": "방출술 내성 주문에서 아군 1 + 주문 레벨명 자동 성공·피해 없음(spellcasting._protected_targets)",
       "source": "original"
     },
     {
       "id": "free_cast_class_spell",
       "name": {
-        "ko": "신성 개입",
+        "ko": "신성한 개입",
         "en": "Divine Intervention"
       },
       "note_ko": "설정을 켜면 다음 그 클래스 주문(max_spell_level 이하)을 슬롯 없이 기능 resource로(spellcasting.free_cast_feature)",
@@ -599,7 +599,7 @@
     {
       "id": "mindless_rage",
       "name": {
-        "ko": "광기 없는 분노",
+        "ko": "무의식적 격노",
         "en": "Mindless Rage"
       },
       "note_ko": "분노 중 매혹·공포 면역(creature.is_condition_immune, 스크립트 rage)",
@@ -617,10 +617,10 @@
     {
       "id": "countercharm",
       "name": {
-        "ko": "대항 매혹",
+        "ko": "매혹 대항",
         "en": "Countercharm"
       },
-      "note_ko": "자신·6칸 안 생물이 매혹·공포 내성 실패 시 반응으로 유리하게 다시 굴림(resolver._countercharm). 바드 대항 매혹은 2026-12-06부터 BG3식 행동(effects/countercharm.gd)이라 이 태그를 주지 않는다 — 다른 출처용으로 남김",
+      "note_ko": "자신·6칸 안 생물이 매혹·공포 내성 실패 시 반응으로 유리하게 다시 굴림(resolver._countercharm). 바드 매혹 대항은 2026-12-06부터 BG3식 행동(effects/countercharm.gd)이라 이 태그를 주지 않는다 — 다른 출처용으로 남김",
       "source": "original"
     },
     {
@@ -788,7 +788,7 @@
     {
       "id": "medium_armor_master",
       "name": {
-        "ko": "중형 갑옷 숙달",
+        "ko": "평갑의 달인",
         "en": "Brigandine Adept"
       },
       "note_ko": "중형 갑옷 민첩 상한 3·은신 불리 없음(character_builder.armor_class, resolver.ability_check)",
@@ -824,7 +824,7 @@
     {
       "id": "brawler",
       "name": {
-        "ko": "주먹다짐",
+        "ko": "술집 싸움꾼",
         "en": "Brawler"
       },
       "note_ko": "맨손·던지기(물건·투척 무기)에 근력 수정치를 명중·피해에 한 번 더(combat)",
@@ -917,7 +917,7 @@
         "ko": "집중 유리",
         "en": "Steady Focus"
       },
-      "note_ko": "집중 유지 내성 유리(전투 시전자)",
+      "note_ko": "집중 유지 내성 유리(전쟁 시전자)",
       "source": "original"
     },
     {
@@ -932,7 +932,7 @@
     {
       "id": "mage_slayer",
       "name": {
-        "ko": "마법사 사냥꾼",
+        "ko": "마법사 슬레이어",
         "en": "Spellbreaker"
       },
       "note_ko": "1칸 안 시전자의 주문 내성 유리, 내가 맞힌 적 집중 유지 불리",
@@ -950,7 +950,7 @@
     {
       "id": "lucky",
       "name": {
-        "ko": "행운의 별",
+        "ko": "행운",
         "en": "Lucky Star"
       },
       "note_ko": "행운 점수로 실패한 굴림 다시·적 명중 다시(resolver)",
@@ -1052,7 +1052,7 @@
         "ko": "대담한 급소",
         "en": "Audacious Sneak"
       },
-      "note_ko": "대상 곁에 다른 생물이 없으면 근접 급소 공격(sneak_attack)",
+      "note_ko": "대상 곁에 다른 생물이 없으면 근접 암습(sneak_attack)",
       "source": "original"
     },
     {
@@ -1067,10 +1067,10 @@
     {
       "id": "destructive_wrath",
       "name": {
-        "ko": "파괴의 분노",
+        "ko": "파괴적 분노",
         "en": "Destructive Wrath"
       },
-      "note_ko": "번개·천둥 피해 굴림을 신성 변환으로 최대(resolver.destructive_max)",
+      "note_ko": "번개·천둥 피해 굴림을 신성한 권능으로 최대(resolver.destructive_max)",
       "source": "original"
     },
     {
@@ -1097,7 +1097,7 @@
         "ko": "인도된 일격",
         "en": "Guided Strike"
       },
-      "note_ko": "빗나간 공격 +10(신성 변환, resolver.attack)",
+      "note_ko": "빗나간 공격 +10(신성한 권능, resolver.attack)",
       "source": "original"
     },
     {
@@ -1115,13 +1115,13 @@
         "ko": "죽음의 손길",
         "en": "Touch of Death"
       },
-      "note_ko": "근접 명중 신성 변환 사령 5 + 레벨 × 2(resolver._hit_riders)",
+      "note_ko": "근접 명중 신성한 권능 사령 5 + 레벨 × 2(resolver._hit_riders)",
       "source": "original"
     },
     {
       "id": "arcane_ward",
       "name": {
-        "ko": "비전 결계",
+        "ko": "비전 방호",
         "en": "Arcane Ward"
       },
       "note_ko": "받는 피해를 결계 충전만큼 막음(resolver._arcane_ward)",
@@ -1142,13 +1142,13 @@
         "ko": "집중된 소환",
         "en": "Focused Conjuration"
       },
-      "note_ko": "피해로 소환학파 집중이 깨지지 않음",
+      "note_ko": "피해로 창조술 집중이 깨지지 않음",
       "source": "original"
     },
     {
       "id": "portent",
       "name": {
-        "ko": "예지",
+        "ko": "전조",
         "en": "Portent"
       },
       "note_ko": "예지 주사위로 d20 바꾸기(resolver._portent_*)",
@@ -1166,16 +1166,16 @@
     {
       "id": "split_enchantment",
       "name": {
-        "ko": "갈라진 환혹",
+        "ko": "분할 환혹술",
         "en": "Split Enchantment"
       },
-      "note_ko": "단일 대상 환혹학파 주문을 한 생물 더",
+      "note_ko": "단일 대상 환혹술 주문을 한 생물 더",
       "source": "original"
     },
     {
       "id": "cantrip_half_on_save",
       "name": {
-        "ko": "강력한 소마법(BG3)",
+        "ko": "강력한 소마법",
         "en": "Potent Cantrip"
       },
       "note_ko": "내성 소마법 성공 시 절반",
@@ -1184,7 +1184,7 @@
     {
       "id": "grim_harvest",
       "name": {
-        "ko": "섬뜩한 수확",
+        "ko": "암울한 수확",
         "en": "Grim Harvest"
       },
       "note_ko": "주문으로 쓰러뜨리면 회복(resolver.apply_damage)",
@@ -1220,7 +1220,7 @@
     {
       "id": "primal_strike",
       "name": {
-        "ko": "원초의 일격",
+        "ko": "원초적 일격",
         "en": "Primal Strike"
       },
       "note_ko": "짐승 형태 공격이 마법 공격(combat._beast_attack)",
@@ -1229,10 +1229,10 @@
     {
       "id": "combat_inspiration",
       "name": {
-        "ko": "전투 영감",
+        "ko": "전투의 고양감",
         "en": "Combat Inspiration"
       },
-      "note_ko": "내가 준 바드의 영감을 AC에도(reaction_queue._combat_inspiration_ac)",
+      "note_ko": "내가 준 바드의 격려를 AC에도(reaction_queue._combat_inspiration_ac)",
       "source": "original"
     },
     {
@@ -1292,7 +1292,7 @@
     {
       "id": "wild_magic_rage",
       "name": {
-        "ko": "야생 마법 분노",
+        "ko": "격노: 야생 마법",
         "en": "wild_magic_rage"
       },
       "note_ko": "분노에 들어가면 primal.surge",
@@ -1301,7 +1301,7 @@
     {
       "id": "unstable_backlash",
       "name": {
-        "ko": "불안정한 반발",
+        "ko": "불안정한 반동",
         "en": "unstable_backlash"
       },
       "note_ko": "reaction_queue._unstable_backlash",
@@ -1418,7 +1418,7 @@
     {
       "id": "disc_blade_of_rime",
       "name": {
-        "ko": "서리 칼날",
+        "ko": "서리의 검",
         "en": "disc_blade_of_rime"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1436,7 +1436,7 @@
     {
       "id": "disc_fangs_of_the_fire_snake",
       "name": {
-        "ko": "불뱀의 송곳니",
+        "ko": "불 뱀의 송곳니",
         "en": "disc_fangs_of_the_fire_snake"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1454,7 +1454,7 @@
     {
       "id": "disc_fist_of_unbroken_air",
       "name": {
-        "ko": "꺾이지 않는 바람의 주먹",
+        "ko": "굳건한 대기의 주먹",
         "en": "disc_fist_of_unbroken_air"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1463,7 +1463,7 @@
     {
       "id": "disc_rush_of_the_gale_spirits",
       "name": {
-        "ko": "돌풍 정령의 쇄도",
+        "ko": "강풍 영혼의 돌진",
         "en": "disc_rush_of_the_gale_spirits"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1472,7 +1472,7 @@
     {
       "id": "disc_sphere_of_elemental_balance",
       "name": {
-        "ko": "원소 균형의 구",
+        "ko": "원소 균형의 구체",
         "en": "disc_sphere_of_elemental_balance"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1481,7 +1481,7 @@
     {
       "id": "disc_sweeping_cinder_strike",
       "name": {
-        "ko": "휩쓰는 불씨 일격",
+        "ko": "휩쓰는 재의 일격",
         "en": "disc_sweeping_cinder_strike"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1508,7 +1508,7 @@
     {
       "id": "disc_clench_of_the_north_wind",
       "name": {
-        "ko": "북풍의 움켜쥠",
+        "ko": "북풍의 손아귀",
         "en": "disc_clench_of_the_north_wind"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1517,7 +1517,7 @@
     {
       "id": "disc_embrace_of_the_inferno",
       "name": {
-        "ko": "지옥불의 포옹",
+        "ko": "불지옥의 포옹",
         "en": "disc_embrace_of_the_inferno"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1544,7 +1544,7 @@
     {
       "id": "disc_mist_stance",
       "name": {
-        "ko": "안개 자세",
+        "ko": "안개 태세",
         "en": "disc_mist_stance"
       },
       "note_ko": "원소 수련 requires_cap",
@@ -1562,10 +1562,10 @@
     {
       "id": "life_of_the_party",
       "name": {
-        "ko": "파티의 주인공",
+        "ko": "연회의 주인공",
         "en": "life_of_the_party"
       },
-      "note_ko": "취하게 하는 일격 명중 시 상태",
+      "note_ko": "숙취의 일격 명중 시 상태",
       "source": "original"
     },
     {
@@ -1826,7 +1826,7 @@
         "ko": "야생의 일격",
         "en": "wild_strike"
       },
-      "note_ko": "야생 변신 중 공격 횟수(Combat.attack)",
+      "note_ko": "야생 형상 중 공격 횟수(Combat.attack)",
       "source": "original"
     },
     {
@@ -1835,13 +1835,13 @@
         "ko": "향상된 야생의 일격",
         "en": "improved_wild_strike"
       },
-      "note_ko": "야생 변신 중 공격 횟수(Combat.attack)",
+      "note_ko": "야생 형상 중 공격 횟수(Combat.attack)",
       "source": "original"
     },
     {
       "id": "stillness_of_mind",
       "name": {
-        "ko": "마음의 고요",
+        "ko": "마음의 평온",
         "en": "Stillness of Mind"
       },
       "note_ko": "primal.turn_start 매혹·공포 해제(행동 소모)",
@@ -1859,7 +1859,7 @@
     {
       "id": "one_with_shadows",
       "name": {
-        "ko": "그림자와 하나",
+        "ko": "그림자 동행",
         "en": "one_with_shadows"
       },
       "note_ko": "가려진 곳에서 투명(기능 one_with_shadows_action)",

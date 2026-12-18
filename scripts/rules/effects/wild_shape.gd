@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 야생 변신(드루이드 2레벨, SRD 5.2.1): 보너스 행동으로 아는 짐승 형태가 된다(형태 = 기능 데이터 forms 레벨표의 몬스터 ID,
+## 야생 형상(드루이드 2레벨, SRD 5.2.1): 보너스 행동으로 아는 짐승 형태가 된다(형태 = 기능 데이터 forms 레벨표의 몬스터 ID,
 ## 최대 도전 등급 cr_by_level, 비행 불가). 고르는 형태는 opts.form → 설정 options.wild_shape_form → 첫 형태.
 ## 변신 중: 근력·민첩·건강·AC·속도·크기·공격은 짐승 것(공격 = 짐승의 첫 근접 공격 — combat.attack), 주문 불가(상태 wild_shaped).
 ## HP(BG3식, changes.md 2026-11-24): 형태의 HP를 따로 쓴다(드루이드 HP·임시 HP는 meta wild_shape_hp에 남겨 둔다). 형태 HP가 0이 되면
@@ -52,7 +52,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 		revert(c)
 	shape_stats(c, want)
 	c.apply_condition("wild_shaped", -1, c)
-	Dice.log_text("%s: 야생 변신 — %s" % [c.label(), RulesDB.get_entry("monster", want)["name"]["ko"]])
+	Dice.log_text("%s: 야생 형상 — %s" % [c.label(), RulesDB.get_entry("monster", want)["name"]["ko"]])
 	return {"ok": true, "form": want}
 
 

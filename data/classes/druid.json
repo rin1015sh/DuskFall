@@ -143,7 +143,7 @@
     {
       "id": "wild_shape",
       "name": {
-        "ko": "야생 변신",
+        "ko": "야생 형상",
         "en": "Wild Shape"
       },
       "max": {
@@ -196,9 +196,12 @@
   ],
   "features": [
     {
-      "id": "wild_shape", "fx": {"theme": "poof"},
+      "id": "wild_shape",
+      "fx": {
+        "theme": "poof"
+      },
       "name": {
-        "ko": "야생 변신",
+        "ko": "야생 형상",
         "en": "Wild Shape"
       },
       "level": 2,
@@ -233,7 +236,10 @@
       }
     },
     {
-      "id": "revert_wild_shape", "fx": {"theme": "poof"},
+      "id": "revert_wild_shape",
+      "fx": {
+        "theme": "poof"
+      },
       "name": {
         "ko": "변신 풀기",
         "en": "Revert Wild Shape"
@@ -254,7 +260,7 @@
       "caps": [
         "wild_strike"
       ],
-      "notes_ko": "BG3: 야생 변신 중 공격 행동에 공격 1회 더.",
+      "notes_ko": "BG3: 야생 형상 중 공격 행동에 공격 1회 더.",
       "source": "original"
     },
     {
@@ -267,7 +273,7 @@
       "caps": [
         "improved_wild_strike"
       ],
-      "notes_ko": "BG3: 야생 변신 중 공격 행동에 공격 2회 더.",
+      "notes_ko": "BG3: 야생 형상 중 공격 행동에 공격 2회 더.",
       "source": "original"
     }
   ],
@@ -276,7 +282,7 @@
       "id": "land",
       "glyph": "mountain",
       "name": {
-        "ko": "대지 회합",
+        "ko": "땅의 회합",
         "en": "Circle of the Land"
       },
       "level": 2,
@@ -318,7 +324,7 @@
         {
           "id": "circle_land_spells",
           "name": {
-            "ko": "대지 회합 주문",
+            "ko": "땅의 회합 주문",
             "en": "Circle of the Land Spells"
           },
           "level": 3,
@@ -511,7 +517,7 @@
         {
           "id": "natures_ward",
           "name": {
-            "ko": "자연의 수호",
+            "ko": "자연의 결계",
             "en": "Nature's Ward"
           },
           "level": 10,
@@ -542,7 +548,7 @@
       "id": "moon",
       "glyph": "moon",
       "name": {
-        "ko": "월광 회합",
+        "ko": "달의 회합",
         "en": "Circle of the Moonlight"
       },
       "level": 2,
@@ -551,7 +557,7 @@
         {
           "id": "combat_wild_shape",
           "name": {
-            "ko": "전투 야생 변신",
+            "ko": "전투 야생 형상",
             "en": "Combat Wild Shape"
           },
           "level": 2,
@@ -568,14 +574,17 @@
               "water_elemental"
             ]
           },
-          "handled_by": "야생 변신 형태 목록(wild_shape.forms_for)",
+          "handled_by": "야생 형상 형태 목록(wild_shape.forms_for)",
           "notes_ko": "BG3: 보너스 행동으로 변신(바탕 기능과 같다). 전투 형태: 2레벨 갈색 곰, 8레벨 검치호랑이, 10레벨 흙·불·물 정령(도전 등급 상한 없음). BG3의 큰까마귀·바람 미르미돈은 비행이라 뺐다.",
           "source": "original"
         },
         {
-          "id": "lunar_mend", "fx": {"family": "radiant"},
+          "id": "lunar_mend",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
-            "ko": "달빛 치유",
+            "ko": "달의 회복",
             "en": "Lunar Mend"
           },
           "level": 2,
@@ -584,13 +593,13 @@
           "target": "self",
           "icon": "statuses/moon_frenzy.webp",
           "glyph": "moon",
-          "notes_ko": "BG3: 보너스 행동, 야생 변신 중 가장 낮은 슬롯으로 슬롯 레벨 × 1d8 회복.",
+          "notes_ko": "BG3: 보너스 행동, 야생 형상 중 가장 낮은 슬롯으로 슬롯 레벨 × 1d8 회복.",
           "source": "original"
         },
         {
           "id": "primal_strike",
           "name": {
-            "ko": "원초의 일격",
+            "ko": "원초적 일격",
             "en": "Primal Strike"
           },
           "level": 6,
@@ -606,7 +615,7 @@
       "id": "spores",
       "glyph": "spore",
       "name": {
-        "ko": "균사 회합",
+        "ko": "포자의 회합",
         "en": "Circle of Mycelium"
       },
       "level": 2,
@@ -663,7 +672,7 @@
           "target": "self",
           "icon": "statuses/rot.webp",
           "glyph": "leaf",
-          "notes_ko": "BG3: 행동 + 야생 변신 1회, 임시 HP 레벨 × 4(긴 휴식까지, 임시 HP가 다 하면 끝), 무기·맨손 명중 사령 1d6, 포자 후광 두 배.",
+          "notes_ko": "BG3: 행동 + 야생 형상 1회, 임시 HP 레벨 × 4(긴 휴식까지, 임시 HP가 다 하면 끝), 무기·맨손 명중 사령 1d6, 포자 후광 두 배.",
           "source": "original"
         },
         {
@@ -678,9 +687,13 @@
           "source": "original"
         },
         {
-          "id": "spreading_spores", "fx": {"family": "poison", "area": 1},
+          "id": "spreading_spores",
+          "fx": {
+            "family": "poison",
+            "area": 1
+          },
           "name": {
-            "ko": "퍼지는 포자",
+            "ko": "분산 포자",
             "en": "Spreading Spores"
           },
           "level": 10,
@@ -698,7 +711,7 @@
       "id": "stars",
       "glyph": "star",
       "name": {
-        "ko": "별빛 회합",
+        "ko": "별의 회합",
         "en": "Circle of Starlight"
       },
       "level": 2,
@@ -722,7 +735,11 @@
           "source": "original"
         },
         {
-          "id": "starry_form", "fx": {"theme": "arcane", "family": "radiant"},
+          "id": "starry_form",
+          "fx": {
+            "theme": "arcane",
+            "family": "radiant"
+          },
           "name": {
             "ko": "별의 형상",
             "en": "Starry Form"
@@ -763,13 +780,16 @@
               "en": "Starry Form"
             }
           },
-          "notes_ko": "BG3: 보너스 행동 + 야생 변신 1회, 긴 휴식까지 — 궁수(보너스 행동 빛의 화살 1d8 + 지혜)·성배(슬롯 회복 주문에 1d8 + 지혜 더)·용(집중 유지 내성 9 이하는 10, 5레벨부터 눈부신 숨결). 상시 설정으로 형상을 고른다.",
+          "notes_ko": "BG3: 보너스 행동 + 야생 형상 1회, 긴 휴식까지 — 궁수(보너스 행동 발광 화살 1d8 + 지혜)·성배(슬롯 회복 주문에 1d8 + 지혜 더)·용(집중 유지 내성 9 이하는 10, 5레벨부터 찬란한 숨결). 상시 설정으로 형상을 고른다.",
           "source": "original"
         },
         {
-          "id": "luminous_arrow", "fx": {"family": "radiant"},
+          "id": "luminous_arrow",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
-            "ko": "빛의 화살",
+            "ko": "발광 화살",
             "en": "Luminous Arrow"
           },
           "level": 2,
@@ -782,9 +802,12 @@
           "source": "original"
         },
         {
-          "id": "dazzling_breath", "fx": {"family": "radiant"},
+          "id": "dazzling_breath",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
-            "ko": "눈부신 숨결",
+            "ko": "찬란한 숨결",
             "en": "Dazzling Breath"
           },
           "level": 2,
@@ -948,5 +971,21 @@
   "summary": {
     "ko": "자연의 힘을 부르는 수호자. 짐승으로 변하고 땅의 주문을 쓴다.",
     "en": "A guardian of nature who takes beast shapes and calls on the wild."
+  },
+  "outfit": {
+    "tunic": "#5a6a3a",
+    "accent": "#8a6a3a",
+    "head": {
+      "shape": "hood",
+      "color": "#4a5a32"
+    },
+    "parts": [
+      "leaves",
+      "pouches"
+    ],
+    "hands": {
+      "shape": "bracers",
+      "color": "#6a4a2e"
+    }
   }
 }

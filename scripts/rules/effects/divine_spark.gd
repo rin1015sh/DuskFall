@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 신성한 불꽃(클레릭 2레벨 신성 변환, SRD): 6칸 안 보이는 생물. 1d8(7레벨 2d8) + 지혜 수정치.
+## 신성한 불길(클레릭 2레벨 신성한 권능, SRD): 6칸 안 보이는 생물. 1d8(7레벨 2d8) + 지혜 수정치.
 ## opts.mode = "heal"이면 회복, 아니면 건강 내성(실패 전부·성공 절반) 광휘 피해(opts.damage_type로 사령 선택).
 
 const Resolver := preload("res://scripts/rules/resolver.gd")
@@ -20,7 +20,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if w.has("grid") and (w["grid"].distance_between(c, t) > RANGE or not w["grid"].can_see(c, t)):
 		return {"ok": false, "reason": "6칸 안 보이는 대상만"}
 	var dice := "2d8" if c.feature_level("divine_spark") >= 7 else "1d8"
-	var total: int = Dice.roll(dice, "신성한 불꽃")["total"] + c.ability_mod("wis")
+	var total: int = Dice.roll(dice, "신성한 불길")["total"] + c.ability_mod("wis")
 	var opts: Dictionary = ctx.get("opts", {})
 	if opts.get("mode", "damage") == "heal":
 		Resolver.heal(t, total, c)

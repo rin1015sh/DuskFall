@@ -8,7 +8,7 @@ extends RefCounted
 ##   "scores": {"str": 8, ...}(포인트 구매 전 값 8~15), "bonus": {"int": 2, "con": 1}(+2/+1 또는 +1/+1/+1),
 ##   "skills": [클래스 기능], "species_skill": "perception", "expertise": [...], "extra_skills": [숙련 재주 등],
 ##   <고르는 기능 id>: 고른 것 — 기능 데이터 choice_kind(feat·expertise·option)대로. 예 "fighting_style": "defense", "divine_order": "protector", "scholar": "arcana",
-##   "asi": {"4": {"str": 2}}(4레벨 능력치 향상 또는 {"feat": id, <고르는 +1 능력>: 1}), <고르는 재주 id>: [고른 것](숙련·무기 수련·의식 주문가 등),
+##   "asi": {"4": {"str": 2}}(4레벨 능력치 향상 또는 {"feat": id, <고르는 +1 능력>: 1}), <고르는 재주 id>: [고른 것](숙련·무기의 달인·의식 시전자 등),
 ##   "cantrips": [...], "spells": [준비 주문 / 주문서],
 ##   "armor": "chain_mail", "shield": true, "weapons": {"melee": {"main", "off"}, "ranged": {"main"}}
 ## }
@@ -326,24 +326,24 @@ static func apply(c: Node, spec: Dictionary) -> void:
 				if c.feature_level(fid) < int(f.get("choice_min_level", {}).get(str(pick), 0)):
 					continue  # 선행 레벨이 안 된 선택지(워락 영창)
 				if f.get("choice_grants", {}).has(str(pick)):
-					grants.append([fid, f["choice_grants"][str(pick)]])  # 여러 개 고르기(소서러 주문 변형 2)
+					grants.append([fid, f["choice_grants"][str(pick)]])  # 여러 개 고르기(소서러 변형 마법 2)
 			continue
 		if kind == "expertise" and spec.get(fid) is Array:
 			for pick: Variant in (spec[fid] as Array).slice(0, int(f.get("count", 1))):
 				if str(pick) in f.get("choices", []) or f.get("choices", []).is_empty():
 					expertise.append(str(pick))  # 여러 개 고르기(로그 6레벨 전문화 2)
 					if f.get("also_proficiency", false):
-						extra_skill.append(str(pick))  # 숙련 + 전문화(앎의 축복)
+						extra_skill.append(str(pick))  # 숙련 + 전문화(지식의 축복)
 			continue
 		if kind == "skill" and spec.get(fid) is Array:
 			for pick: Variant in (spec[fid] as Array).slice(0, int(f.get("count", 1))):
 				if str(pick) in f.get("choices", []):
-					extra_skill.append(str(pick))  # 여러 개 고르기(지식 학파 추가 숙련 3)
+					extra_skill.append(str(pick))  # 여러 개 고르기(전승학파 추가 숙련 3)
 			continue
 		if kind == "spell" and spec.get(fid) is Array:
 			continue  # 고른 주문(마법의 발견): 아래 주문 단계에서 항상 준비로
 		if kind == "special_attack" and spec.get(fid) is Array:
-			# 기법·비전 사격(배틀 마스터·아케인 아처·전투 기법 입문): 레벨표 count_by_level만큼 배운다(무기 액션 group 항목)
+			# 기법·비전 사격(배틀 마스터·아케인 아처·무예 숙련): 레벨표 count_by_level만큼 배운다(무기 액션 group 항목)
 			var n := _by_level(f.get("count_by_level", {}), c.feature_level(fid), int(f.get("count", 1)))
 			var learned: Array = c.get_meta("special_attacks", []).duplicate()
 			for pick: Variant in (spec[fid] as Array).slice(0, n):
@@ -353,7 +353,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 					c.caps.append_array(wa.get("caps", []))  # 반격·정밀 공격
 			c.set_meta("special_attacks", learned)
 			continue
-		var chosen := str(spec.get(str(f.get("choice_from", fid)), ""))  # choice_from: 다른 기능의 선택을 따른다(자연의 수호 = 대지 종류)
+		var chosen := str(spec.get(str(f.get("choice_from", fid)), ""))  # choice_from: 다른 기능의 선택을 따른다(자연의 결계 = 대지 종류)
 		if kind in ["option", "feat"]:
 			# 다른 클래스(명세 classes[i])가 같은 기능으로 고른 것도 — 전투 방식 둘(전사 + 팔라딘)
 			for e: Dictionary in entries:
@@ -439,7 +439,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	c.remove_meta("scribe_discount")
 	c.remove_meta("bonus_action_spells")
 	c.remove_meta("condition_immunity_from")
-	wt.append_array(feat_weapons)  # 무기 수련: 고른 무기 4종
+	wt.append_array(feat_weapons)  # 무기의 달인: 고른 무기 4종
 	for g: Array in grants:
 		var gr: Dictionary = g[1]
 		c.attacks_per_action = maxi(c.attacks_per_action, int(gr.get("attacks_per_action", 1)))
@@ -452,7 +452,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		innate_grants.append_array(gr.get("innate_spells", []))  # 긴 휴식마다 슬롯 없이 1회(워락 영창·깊어진 계약 — BG3)
 		for k: String in gr.get("always_prepared", {}):
 			if c.feature_level(str(g[0])) >= int(k):
-				grant_spells.append_array(gr["always_prepared"][k])  # 선택에 따른 항상 준비(대지 회합 주문)
+				grant_spells.append_array(gr["always_prepared"][k])  # 선택에 따른 항상 준비(땅의 회합 주문)
 		for sk: String in gr.get("skill_bonus_ability", {}):
 			skill_bonus_ability[sk] = str(gr["skill_bonus_ability"][sk])  # 원초의 질서 마법사: 비전·자연 + 지혜
 		if int(gr.get("darkvision_tiles", 0)) > c.darkvision_tiles:
@@ -463,7 +463,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		c.save_advantage_vs.append_array(gr.get("save_advantage_vs", []))  # 장비·기능: 이 상태를 거는 효과의 내성 유리
 		for r: String in gr.get("resistances", []):
 			if not r in c.damage_resistances:
-				c.damage_resistances.append(r)  # 자연의 수호·악마의 회복력
+				c.damage_resistances.append(r)  # 자연의 결계·악마의 회복력
 		for ci: String in gr.get("condition_immunities", []):
 			if not ci in c.condition_immunities:
 				c.condition_immunities.append(ci)
@@ -472,10 +472,10 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		if gr.has("weapon_hit_bonus"):
 			var hb: Dictionary = gr["weapon_hit_bonus"].duplicate(true)
 			hb["feature"] = str(g[0])
-			hit_bonus.append(hb)  # 신성한 일격·원초의 일격: 턴당 1회 무기 명중 추가 피해(resolver._hit_riders)
+			hit_bonus.append(hb)  # 신성한 일격·원초적 일격: 턴당 1회 무기 명중 추가 피해(resolver._hit_riders)
 		for adv: Dictionary in gr.get("advantage", []):
 			c.extra_modifiers.append({"effect": adv.duplicate(true), "source": g[0], "builder": true})
-		extra_skill.append_array(gr.get("skills", []))  # 무대 체질: 기만·공연
+		extra_skill.append_array(gr.get("skills", []))  # 배우: 기만·공연
 		expertise.append_array(gr.get("expertise", []))
 		init_bonus += int(gr.get("initiative_bonus", 0))  # 경계 +5
 		if str(gr.get("initiative_bonus_from", "")) == "proficiency_bonus":
@@ -572,11 +572,11 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			if rc is Dictionary:
 				rc = _by_level_str(rc, int(row[1]), "long")  # 레벨표(바드: 5레벨부터 짧은 휴식 — 영감의 샘)
 			if c.resources.has(r["id"]) and r.get("add", false):
-				c.resources[r["id"]]["max"] = int(c.resources[r["id"]]["max"]) + mx  # add: 더한다(전투 기법 입문 우월 주사위 +1)
+				c.resources[r["id"]]["max"] = int(c.resources[r["id"]]["max"]) + mx  # add: 더한다(무예 숙련 우월 주사위 +1)
 				c.resources[r["id"]]["current"] = c.resources[r["id"]]["max"]
 				continue
 			if c.resources.has(r["id"]) and int(c.resources[r["id"]]["max"]) >= mx:
-				continue  # 같은 자원을 두 클래스가 주면 큰 쪽(신성 변환 등)
+				continue  # 같은 자원을 두 클래스가 주면 큰 쪽(신성한 권능 등)
 			c.resources[r["id"]] = {"current": mx, "max": mx, "recharge": str(rc)}
 	# 장비·AC: 칸에서 갑옷·방패·무기 묶음과 착용 효과(마법 보너스·반지·망토 등은 수정치 source "item:<칸>")
 	c.set_meta("armor_training", armor_training)
@@ -592,7 +592,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	# 주문
 	BuilderSpells._apply_spells(c, entries, sp, lin, spec, lv, extra_cantrips)
 	BuilderSpells._apply_feat_spells(c, feats, spec)
-	# 고른 재주 주문(의식 주문가·주문 저격): 소마법은 그냥, 1레벨 이상은 슬롯 없이(BG3 의식). 시전 능력은 내 시전 능력 — 없으면 지능·지혜·매력 중 높은 것
+	# 고른 재주 주문(의식 시전자·주문 저격수): 소마법은 그냥, 1레벨 이상은 슬롯 없이(BG3 의식). 시전 능력은 내 시전 능력 — 없으면 지능·지혜·매력 중 높은 것
 	var sab: Dictionary = c.get_meta("spell_ability", {})
 	for sid: String in feat_spells + c.get_meta("picked_spells", []):
 		if int(RulesDB.get_entry("spell", sid).get("level", 0)) == 0:
@@ -659,7 +659,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			c.known_reactions.append(sid)  # 반응 주문(주문 데이터 cast.cost — 반응 처리는 reaction_queue)
 	for fid: String in c.feature_data:
 		if str(c.feature_data[fid].get("kind", "")) == "reaction":
-			c.known_reactions.append(fid)  # 반응 기능(교묘한 회피 등)
+			c.known_reactions.append(fid)  # 반응 기능(기묘한 회피 등)
 	if c.has_cap("riposte"):
 		c.known_reactions.append("riposte")  # 반격(기법 — 무기 액션 능력 태그): 반응 설정·기록을 따른다(2026-12-05)
 	if c.has_cap("cosmic_omen"):
@@ -739,7 +739,7 @@ static func armor_class(c: Node, armor_id: String, shield: bool, training: Array
 		var cap: Variant = a.get("dex_cap")
 		# 중갑(상한 0)은 민첩을 더하지도 빼지도 않는다(SRD Heavy Armor)
 		if cap != null and str(a.get("category", "")) == "medium" and c.has_cap("medium_armor_master"):
-			cap = 3  # 중형 갑옷 숙달: 민첩 +3까지
+			cap = 3  # 평갑의 달인: 민첩 +3까지
 		ac = int(a["ac_base"]) + (dex if cap == null else (0 if int(cap) == 0 else mini(dex, int(cap))))
 		if c.has_cap("armor_ac_plus_1"):
 			ac += 1  # 방어(전투 방식)
@@ -835,7 +835,7 @@ static func _resource_max(mx: Variant, lv: int, pb: int, c: Node = null) -> int:
 	if typeof(mx) == TYPE_STRING and mx == "proficiency_bonus":
 		return pb
 	if typeof(mx) == TYPE_STRING and str(mx).begins_with("ability_mod:") and c != null:
-		return maxi(1, c.ability_mod(str(mx).get_slice(":", 1)))  # 능력 수정치(최소 1 — 바드의 영감 = 매력)
+		return maxi(1, c.ability_mod(str(mx).get_slice(":", 1)))  # 능력 수정치(최소 1 — 바드의 격려 = 매력)
 	if typeof(mx) == TYPE_DICTIONARY:
 		return _by_level(mx, lv, 0)
 	return int(mx)

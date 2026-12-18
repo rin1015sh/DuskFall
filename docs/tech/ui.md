@@ -16,6 +16,7 @@
   T 키·화면 위 [살펴보기] 단추(오토로드 TermInspect — 설명 글이 보일 때만 뜸)로 모드를 켜면 링크를 눌러 풀이 카드, 카드 속 말도 눌러 겹쳐 연다(최대 4겹), 카드 밖 = 닫기, T·Esc = 끄기.
   글이 아닌 것(상태 칩·주문서 칸)은 TermText.attach(칸, 키). 풀이: data/rules/glossary.json(손으로 쓴 ko·en — 상태 90·표면 24·용어 49), 없으면 Glossary.auto_condition(효과 데이터), 주문은 행동 설명(레벨·사거리·주사위).
   쓰는 곳: 아이템 카드·행동 설명 카드(battle_scene info_body)·레벨 업·캐릭터 생성 글·살펴보기 창 줄·캐릭터 창 상태 칩·주문서 칸. 수동 턴제는 B로 옮김(사용자 결정).
+  단추·모든 창(2026-12-18): [T 살펴보기] 단추는 화면 위가 아니라 가장 최근에 보인 설명 글(TermText)을 감싼 카드(PanelContainer) 오른쪽 위에 작게 붙는다(term_inspect.gd — 카드가 화면 밖이면 안쪽, 앵커가 없으면 위 가운데). 툴팁이 떠 있을 때 T = 그 툴팁을 풀이 카드로 고정(TermInspect.open_text — 첫 줄 제목, 나머지 TermText), 켜진 상태에서 툴팁 있는 칸(위로 4단계 부모까지)을 누르면 고정 — 글이 Label·툴팁뿐인 창에서도 T가 된다.
   색·틀은 scenes/ui/ui_style.gd 하나로(어두운 갈색 바탕, 청동·금 테두리, 둥근 모서리, 채도 낮춘 색, 제목 명조체). 새 화면도 이 스타일을 쓴다.
   틀 그림은 scenes/ui/ornate_box.gd(StyleBox — kind window·tooltip·slot·pill·bar·fill·sep: 둥근 모서리 없이 살짝 깎은 모서리·칸은 정사각, 어두운 바탕 하나(흰 그라데이션 없음), 가는 금선 + 바깥 어두운 선, 금선 덩굴 — 모서리 덩굴·위아래 매듭). panel()·slot()·pill()·bar_*()·테마 구분선·스크롤바·글 입력칸이 모두 이것을 돌려준다 — StyleBoxFlat을 새로 만들지 말고 이 함수들을 쓴다(덮어쓸 때는 duplicate()).
   장식 부품 scenes/ui/ornate_parts.gd: 덩굴 제목(S.section — 창 안 소제목), 메달 탭 + 덩굴 받침(캐릭터 창 위 가운데 소지품·캐릭터·주문서), 능력치 배지(ability_row — 내성 숙련 육각·주문 능력 별).
@@ -23,6 +24,7 @@
   BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J·지도 M), 미니맵 아래 둥근 아이콘(HP H·턴제 B·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).
   텍스트 기록 창 없음(2026-12-06 — 규칙 기록 roll_log 글은 시험·sim용으로 그대로). 결과는 화면 알림(scenes/ui/notify_feed.gd): 오른쪽 = 획득(EventBus.on_item_gained ← Interact.gain — 줍기·전리품·대화·상점·주문, 파티 안 넘기기는 give라 없음)·일지 갱신·저장,
   위 가운데 굵은 글 = 경험치(on_xp_gained, 합침)·레벨 업 가능·레벨 업!, 단축 막대 위 가운데 = 실패 이유(_notify·못 쓰는 행동). 레벨 업은 왼쪽 초상 노란 위 화살표(scene_hud._level_badge) → 레벨 업 창(재주 단계는 scenes/ui/level_up_feat_page.gd — BG3식: 왼쪽 재주 목록(능력치 향상도 재주 하나, 못 고르는 것 자물쇠)·인형 자리에 설명 창(능력치 − 값 + 배정 k/n, 숙련·무기·주문·기법 고르기 k/n, 다 안 하면 "선택 보류 중!"), 캡처 `--level_step=feat:<재주>`; scenes/ui/level_up_window.gd — 생성 화면 배치: 첫 단계 '레벨 업' = 지금 직업 바로 올리기(큰 인장·얻는 것 칸 — 체력·특성·숙련·슬롯·주문·고를 것), 멀티클래스는 왼쪽 위 + 버튼 → 고르기 창(mc_open, 캡처 `--level_mc`)·하위 직업(인장 아이콘 scenes/ui/crest_icon.gd — 클래스 데이터 subclasses[].glyph, 생성 화면 직업·하위 직업도)·기능 선택·재주·주문(아는 주문형·주문서형만)·확인, 규칙 scripts/rules/level_up_plan.gd(이미 가진 고르는 기능이 count_by_level로 늘면 늘어난 수만 묻고 keep 뒤에 붙임 — 배틀 마스터 기법 등) → Progression.next_spec extra subclass·choices·learn_cantrips·learn_spells·swap_spell(아는 주문 하나 바꾸기 — 주문 단계 맨 위, 2026-12-13)·prepare(준비형·주문서형 '주문 준비' 단계 — LevelUpPlan.prepare_gain, 2026-12-13)·asi_pick, 캡처 `--xp= --level_win[=클래스] --level_step=`).
+  레벨 업 선택지·설명 카드(2026-12-18): 고르는 기능의 선택지 이름·설명·아이콘은 scenes/ui/choice_info.gd 하나로(재주·주문·무기 액션·숙련/전문·option — option은 data/rules/choice_options.json(id `<그룹>__<선택지>`, 그룹 = 기능 id에서 끝 _N 뺀 것, name·desc ko/en·glyph) → requires_cap으로 열리는 기능 → 능력 태그 이름 → 피해 종류 순, 못 찾으면 found=false). 기능·주문·준비 단계는 인형 자리에 설명 카드(scenes/ui/level_up_detail.gd — 처음 누르면 설명만, 같은 칸 다시 누르면 고르기/빼기), 개요·요약·'새 특성' 칩의 아이콘을 누르면 전투 화면과 같은 행동 설명 카드(scenes/ui/info_card.gd — ActionInfo.describe를 popup, 바깥 누르면 닫힘). 캡처 `--level_sub=<하위 직업>`(배틀 마스터 기법 등).
   손맛(2026-12-06 검토 P1·P2): 못 쓰는 칸 흔들기 hotbar.shake·상자 S.slot_off/slot_pressed/pill_pressed, 패배 화면 scenes/ui/defeat_screen.gd(캡처 `--defeat_win`), 전환 페이드·지역 이름 scenes/ui/screen_fade.gd(캡처 `--fade=1`),
   Esc = close_top_window, 따라오는 HP 막대 scenes/ui/hp_bar.gd(대상 판 피해 미리보기·☠ 처치 가능 — preview damage, 주문도 Spellcasting.preview targets[].damage — 내성 주문은 실패 피해·저항 반영, 2026-12-12), 피해 숫자 vfx._text_fx(튀어 오름·비켜 쌓기), 마지막 적 vfx.finale(멈칫·느린 화면 → 승리 배너 페이드).
   흰 번쩍(actor_view FLASH_WHITE), 상태 이상 이름 글 vfx._cond_text, 고른 행동이 쓸 자원 깜박임(hotbar set_blink), 올려 쓰기 = 레벨 주문을 고른 뒤 단축 막대 위 슬롯 레벨을 누름(SpellSlotPips — 로마 숫자 + 회색 칸 안에 파란 네모 두 줄(2026-12-13 사용자, BG3식), level_pressed → hotbar._pick_slot → 시전자 meta slot_pick {spell, level} → Spellcasting.with_pick이 opts.slot으로, 한 번 쓰면 풀림 — 반응·두루마리엔 안 씀), 주사위 누르면 건너뜀(dice_roll.skip), 파티가 못 보는 적 턴은 쉼 0(_party_sees),
@@ -47,6 +49,8 @@
   이동·도약·밀치기 경로는 흰 선(걷는 길 = 칸 가운데를 둥글게 이은 곡선, 도약 = 점선 호)이고 도착 칸만 칸으로 칠한다(highlights.gd _path_line — 미리보기 path·path_from·jump, 2026-12-01).
   행동을 고르면 단축 막대 위에 설명 카드(scenes/ui/action_info.gd — 툴팁과 같은 글)가 떠 있다(마우스 올리기 대신). 터치면 자신 대상 행동도 첫 탭 = 고르기·카드, 같은 칸 다시 탭 = 실행. 고른 칸 다시 누르기·× = 취소.
   창·버튼은 터치 → 마우스 흉내로 받고(project.godot), 맵 입력 상태기계는 흉내 낸 마우스를 버린다.
+  터치 끌기(2026-12-18): Godot ScrollContainer는 단추(STOP) 위에서 시작한 끌기로 스크롤하지 않아 오토로드 TouchScroll(scenes/ui/touch_scroll.gd)이 손가락 밑 가장 안쪽 스크롤 영역을 직접 움직이고(10px 넘으면 시작, 위에 뜬 CanvasLayer 우선), 끌기 중·뒤의 흉내 낸 마우스는 삼켜 단추가 눌리지 않는다. 맵(InputRouter)은 맵에서 시작한 손가락의 끌기·떼기를 창 위로 넘어가도 battle_scene._input에서 받고(tracking), 첫 손가락(index 0)이 새로 닿으면 남은 기록을 지운다(떼는 신호를 놓쳐 다음 터치가 핀치로 잡히던 문제), 핀치 뒤 남은 손가락 = 이동, 취소된 터치는 탭이 아님. tests/test_touch_scroll.gd.
+  글꼴에 없는 기호 금지(2026-12-18): 웹·iPad에는 대체 글꼴이 없어 NotoSansKR에 없는 글자(⟲ ✕ ☠ ⚔ 등)는 이상한 문양으로 나온다 — tests/test_font_glyphs.gd가 코드 문자열·데이터 글을 글꼴과 대조. 돌려 보기 단추는 그린 둥근 화살표(scenes/ui/rotate_button.gd — make(±1)), 닫기는 ×.
 
 ## 큰 지도 창(2026-12-11)
 

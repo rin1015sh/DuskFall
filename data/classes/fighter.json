@@ -2,7 +2,7 @@
   "schema": "class_v1",
   "id": "fighter",
   "name": {
-    "ko": "전사",
+    "ko": "파이터",
     "en": "Fighter"
   },
   "hit_die": 10,
@@ -47,7 +47,7 @@
     {
       "id": "second_wind",
       "name": {
-        "ko": "재기의 숨결",
+        "ko": "재기의 바람",
         "en": "Second Wind"
       },
       "max": {
@@ -58,7 +58,7 @@
     {
       "id": "action_surge",
       "name": {
-        "ko": "행동 연쇄",
+        "ko": "행동 폭증",
         "en": "Action Surge"
       },
       "max": {
@@ -69,7 +69,7 @@
     {
       "id": "indomitable",
       "name": {
-        "ko": "불굴",
+        "ko": "불요불굴",
         "en": "Indomitable"
       },
       "max": {
@@ -125,9 +125,12 @@
       "choice_kind": "feat"
     },
     {
-      "id": "second_wind", "fx": {"theme": "heal"},
+      "id": "second_wind",
+      "fx": {
+        "theme": "heal"
+      },
       "name": {
-        "ko": "재기의 숨결",
+        "ko": "재기의 바람",
         "en": "Second Wind"
       },
       "level": 1,
@@ -144,9 +147,12 @@
       }
     },
     {
-      "id": "action_surge", "fx": {"theme": "surge"},
+      "id": "action_surge",
+      "fx": {
+        "theme": "surge"
+      },
       "name": {
-        "ko": "행동 연쇄",
+        "ko": "행동 폭증",
         "en": "Action Surge"
       },
       "level": 2,
@@ -179,7 +185,7 @@
     {
       "id": "indomitable",
       "name": {
-        "ko": "불굴",
+        "ko": "불요불굴",
         "en": "Indomitable"
       },
       "level": 9,
@@ -211,7 +217,7 @@
       "id": "champion",
       "glyph": "crown",
       "name": {
-        "ko": "챔피언",
+        "ko": "투사",
         "en": "Champion"
       },
       "level": 3,
@@ -270,7 +276,7 @@
       "id": "battle_master",
       "glyph": "chevrons",
       "name": {
-        "ko": "전술의 대가",
+        "ko": "전투의 대가",
         "en": "War Tactician"
       },
       "level": 3,
@@ -435,7 +441,7 @@
           "caps": [
             "magic_ranged"
           ],
-          "notes_ko": "원거리 공격이 마법 공격으로 친다(마법이 아닌 공격 저항·중갑 숙달 등을 넘는다).",
+          "notes_ko": "원거리 공격이 마법 공격으로 친다(마법이 아닌 공격 저항·중갑의 달인 등을 넘는다).",
           "source": "original"
         }
       ]
@@ -444,7 +450,7 @@
       "id": "eldritch_knight",
       "glyph": "rune",
       "name": {
-        "ko": "비전 기사",
+        "ko": "비술 기사",
         "en": "Arcane Knight"
       },
       "level": 3,
@@ -494,7 +500,7 @@
         {
           "id": "ek_spellcasting",
           "name": {
-            "ko": "주문 시전(비전 기사)",
+            "ko": "주문 시전(비술 기사)",
             "en": "Spellcasting (Arcane Knight)"
           },
           "level": 3,
@@ -612,7 +618,10 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple", "martial"],
+    "weapon_training": [
+      "simple",
+      "martial"
+    ],
     "armor_training": [
       "light",
       "medium",
@@ -623,5 +632,21 @@
   "summary": {
     "ko": "무기와 갑옷을 가장 잘 다루는 전투 전문가. 한 차례에 더 많이 움직인다.",
     "en": "A master of weapons and armour who presses on when others falter."
+  },
+  "outfit": {
+    "tunic": "#8a2e2a",
+    "accent": "#d0a24a",
+    "parts": [
+      "tabard",
+      "belt"
+    ],
+    "hands": {
+      "shape": "gloves",
+      "color": "#4a3424"
+    },
+    "feet": {
+      "shape": "boots",
+      "color": "#3a2a1e"
+    }
   }
 }

@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 최면 응시(환혹학파 2레벨, BG3): 행동, 곁(1칸)의 생물 지혜 내성 — 실패하면 2턴 동안 최면(매혹 + 무력화, 피해를 받으면 풀림). 긴 휴식 1회.
+## 최면의 시선(환혹술 2레벨, BG3): 행동, 곁(1칸)의 생물 지혜 내성 — 실패하면 2턴 동안 최면(매혹 + 무력화, 피해를 받으면 풀림). 긴 휴식 1회.
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 

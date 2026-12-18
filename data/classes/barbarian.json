@@ -42,7 +42,7 @@
     {
       "id": "rage",
       "name": {
-        "ko": "분노",
+        "ko": "격노",
         "en": "Rage"
       },
       "max": {
@@ -64,7 +64,7 @@
     {
       "id": "relentless_rage",
       "name": {
-        "ko": "끈질긴 분노",
+        "ko": "끈질긴 격노",
         "en": "Relentless Rage"
       },
       "max": {
@@ -97,9 +97,12 @@
   ],
   "features": [
     {
-      "id": "rage", "fx": {"theme": "rage"},
+      "id": "rage",
+      "fx": {
+        "theme": "rage"
+      },
       "name": {
-        "ko": "분노",
+        "ko": "격노",
         "en": "Rage"
       },
       "level": 1,
@@ -209,7 +212,7 @@
     {
       "id": "fast_movement",
       "name": {
-        "ko": "빠른 이동",
+        "ko": "빠른 움직임",
         "en": "Fast Movement"
       },
       "level": 5,
@@ -222,7 +225,7 @@
     {
       "id": "feral_instinct",
       "name": {
-        "ko": "야성의 본능",
+        "ko": "야수 본능",
         "en": "Feral Instinct"
       },
       "level": 7,
@@ -251,7 +254,7 @@
     {
       "id": "relentless_rage",
       "name": {
-        "ko": "끈질긴 분노",
+        "ko": "끈질긴 격노",
         "en": "Relentless Rage"
       },
       "level": 11,
@@ -282,7 +285,7 @@
           "caps": [
             "frenzy"
           ],
-          "notes_ko": "BG3: 분노가 광란이 된다 — 광란의 일격(보너스 행동 근접 무기 공격, 턴당 1회, 쓸 때마다 명중 −1 누적)·격노의 투척(보너스 행동 12칸 던지기, 넘어짐).",
+          "notes_ko": "BG3: 분노가 광란이 된다 — 광란의 일격(보너스 행동 근접 무기 공격, 턴당 1회, 쓸 때마다 명중 −1 누적)·분노의 투척(보너스 행동 12칸 던지기, 넘어짐).",
           "source": "original"
         },
         {
@@ -307,7 +310,7 @@
         {
           "id": "enraged_throw",
           "name": {
-            "ko": "격노의 투척",
+            "ko": "분노의 투척",
             "en": "Enraged Throw"
           },
           "level": 3,
@@ -323,7 +326,7 @@
         {
           "id": "mindless_rage",
           "name": {
-            "ko": "광기 없는 분노",
+            "ko": "무의식적 격노",
             "en": "Mindless Rage"
           },
           "level": 6,
@@ -334,7 +337,11 @@
           "source": "original"
         },
         {
-          "id": "intimidating_presence", "fx": {"theme": "shout", "family": "necrotic"},
+          "id": "intimidating_presence",
+          "fx": {
+            "theme": "shout",
+            "family": "necrotic"
+          },
           "name": {
             "ko": "위협적인 존재감",
             "en": "Intimidating Presence"
@@ -349,7 +356,10 @@
           "source": "original"
         },
         {
-          "id": "maintain_intimidation", "fx": {"theme": "fear"},
+          "id": "maintain_intimidation",
+          "fx": {
+            "theme": "fear"
+          },
           "name": {
             "ko": "위협 유지",
             "en": "Maintain Intimidating Presence"
@@ -379,7 +389,7 @@
         {
           "id": "wildheart_speech",
           "name": {
-            "ko": "짐승의 말",
+            "ko": "동물과 대화",
             "en": "Speak with Animals"
           },
           "level": 3,
@@ -394,7 +404,7 @@
         {
           "id": "bestial_heart",
           "name": {
-            "ko": "짐승의 심장",
+            "ko": "야수의 심장",
             "en": "Bestial Heart"
           },
           "level": 3,
@@ -517,7 +527,12 @@
           "source": "original"
         },
         {
-          "id": "inciting_howl", "fx": {"theme": "shout", "family": "fire", "area": 3},
+          "id": "inciting_howl",
+          "fx": {
+            "theme": "shout",
+            "family": "fire",
+            "area": 3
+          },
           "name": {
             "ko": "선동의 울부짖음",
             "en": "Inciting Howl"
@@ -756,20 +771,23 @@
         {
           "id": "wild_magic_rage",
           "name": {
-            "ko": "야생 마법 분노",
+            "ko": "격노: 야생 마법",
             "en": "Rage: Wild Magic"
           },
           "level": 3,
           "caps": [
             "wild_magic_rage"
           ],
-          "notes_ko": "BG3: 분노에 들어가면 야생 마법 효과 하나(d8 — 빛의 화살·어둠의 덩굴손·무형의 정령·마법 응징·보호의 빛·순간 이동·덩굴 자라기·무기 주입). 분노가 끝나면 함께 끝난다.",
+          "notes_ko": "BG3: 분노에 들어가면 야생 마법 효과 하나(d8 — 발광 화살·어둠의 덩굴손·무형의 영혼·마법 응징·보호의 빛·순간 이동·덩굴 자라기·무기 주입). 분노가 끝나면 함께 끝난다.",
           "source": "original"
         },
         {
-          "id": "wild_bolt_of_light", "fx": {"family": "radiant"},
+          "id": "wild_bolt_of_light",
+          "fx": {
+            "family": "radiant"
+          },
           "name": {
-            "ko": "빛의 화살",
+            "ko": "발광 화살",
             "en": "Bolt of Light"
           },
           "level": 3,
@@ -785,7 +803,7 @@
         {
           "id": "wild_intangible_spirit",
           "name": {
-            "ko": "무형의 정령",
+            "ko": "무형의 영혼",
             "en": "Intangible Spirit"
           },
           "level": 3,
@@ -833,7 +851,7 @@
         {
           "id": "bolstering_magic_boon",
           "name": {
-            "ko": "강화 마법: 축복",
+            "ko": "마법 강화: 혜택",
             "en": "Bolstering Magic: Boon"
           },
           "level": 6,
@@ -901,7 +919,7 @@
         {
           "id": "unstable_backlash",
           "name": {
-            "ko": "불안정한 반발",
+            "ko": "불안정한 반동",
             "en": "Unstable Backlash"
           },
           "level": 10,
@@ -981,7 +999,10 @@
           "source": "original"
         },
         {
-          "id": "elemental_cleaver", "fx": {"family": "fire"},
+          "id": "elemental_cleaver",
+          "fx": {
+            "family": "fire"
+          },
           "name": {
             "ko": "원소 쪼개기",
             "en": "Elemental Cleaver"
@@ -1112,7 +1133,10 @@
   },
   "source": "SRD 5.2.1",
   "multiclass": {
-    "weapon_training": ["simple", "martial"],
+    "weapon_training": [
+      "simple",
+      "martial"
+    ],
     "armor_training": [
       "shield"
     ]
@@ -1121,5 +1145,19 @@
   "summary": {
     "ko": "분노로 싸우는 원초의 전사. 체력이 높고 받는 물리 피해를 줄인다.",
     "en": "A primal warrior who fights in a rage, tough and hard to hurt."
+  },
+  "outfit": {
+    "tunic": "#6a4a2e",
+    "accent": "#b8a070",
+    "bare_chest": true,
+    "skirt_color": "#8a7458",
+    "hands": {
+      "shape": "wraps",
+      "color": "#7a6048"
+    },
+    "parts": [
+      "fur_mantle",
+      "straps_x"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 하급 소환: 물 만들기(소환학파 2레벨, BG3): 행동, 6칸 안 칸 둘레 3칸에 비 — 불을 끄고 물 표면·젖음. 짧은 휴식 1회.
+## 하급 소환: 물 만들기(창조술 2레벨, BG3): 행동, 6칸 안 칸 둘레 3칸에 비 — 불을 끄고 물 표면·젖음. 짧은 휴식 1회.
 const Area := preload("res://scripts/rules/area.gd")
 
 

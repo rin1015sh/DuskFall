@@ -225,7 +225,7 @@
     {
       "id": "create_slot",
       "name": {
-        "ko": "마법 점수로 슬롯",
+        "ko": "주문 슬롯 생성",
         "en": "Create Spell Slot"
       },
       "level": 2,
@@ -238,7 +238,7 @@
     {
       "id": "metamagic",
       "name": {
-        "ko": "주문 변형",
+        "ko": "변형 마법",
         "en": "Metamagic"
       },
       "level": 2,
@@ -302,21 +302,21 @@
           {
             "id": "twinned",
             "name": {
-              "ko": "쌍둥이 주문",
+              "ko": "이중 주문",
               "en": "Twinned Spell"
             }
           },
           {
             "id": "quickened",
             "name": {
-              "ko": "빠른 주문",
+              "ko": "신속 주문",
               "en": "Quickened Spell"
             }
           },
           {
             "id": "distant",
             "name": {
-              "ko": "원거리 주문",
+              "ko": "원격 주문",
               "en": "Distant Spell"
             }
           },
@@ -330,7 +330,7 @@
           {
             "id": "extended",
             "name": {
-              "ko": "연장된 주문",
+              "ko": "연장 주문",
               "en": "Extended Spell"
             }
           },
@@ -344,7 +344,7 @@
           {
             "id": "subtle",
             "name": {
-              "ko": "은밀한 주문",
+              "ko": "은밀 주문",
               "en": "Subtle Spell"
             }
           }
@@ -369,7 +369,7 @@
     {
       "id": "metamagic_10",
       "name": {
-        "ko": "주문 변형(10레벨)",
+        "ko": "변형 마법(10레벨)",
         "en": "Metamagic (level 10)"
       },
       "level": 10,
@@ -729,7 +729,10 @@
           "source": "original"
         },
         {
-          "id": "tides_of_chaos", "fx": {"theme": "arcane"},
+          "id": "tides_of_chaos",
+          "fx": {
+            "theme": "arcane"
+          },
           "name": {
             "ko": "혼돈의 물결",
             "en": "Tides of Chaos"
@@ -793,7 +796,7 @@
       "id": "storm",
       "glyph": "bolt",
       "name": {
-        "ko": "폭풍 마법",
+        "ko": "폭풍 술사",
         "en": "Storm Sorcery"
       },
       "level": 1,
@@ -856,7 +859,7 @@
               "thunder"
             ]
           },
-          "notes_ko": "BG3: 번개·천둥 저항, 번개·천둥 레벨 주문을 쓰면 4칸 안 적 소서러 레벨/2 피해. 주문(BG3 폭풍 주문): 천둥파·돌풍·진눈깨비 폭풍·번개(번개 부르기 대신 — 미포함). 물 만들기 생략.",
+          "notes_ko": "BG3: 번개·천둥 저항, 번개·천둥 레벨 주문을 쓰면 4칸 안 적 소서러 레벨/2 피해. 주문(BG3 폭풍 주문): 천둥파·돌풍·진눈깨비 폭풍·번개(낙뢰 소환 대신 — 미포함). 물 만들기 생략.",
           "source": "original"
         },
         {
@@ -935,7 +938,11 @@
           "source": "original"
         },
         {
-          "id": "hound_of_ill_omen", "fx": {"theme": "poof", "family": "necrotic"},
+          "id": "hound_of_ill_omen",
+          "fx": {
+            "theme": "poof",
+            "family": "necrotic"
+          },
           "name": {
             "ko": "불길한 징조의 사냥개",
             "en": "Hound of Ill Omen"
@@ -1062,5 +1069,24 @@
   "summary": {
     "ko": "핏속에 마법을 타고난 술사. 주문을 비틀어 다르게 쓴다.",
     "en": "A caster born with magic in the blood, bending spells to their will."
+  },
+  "outfit": {
+    "tunic": "#9a3424",
+    "accent": "#e0a040",
+    "robe": true,
+    "head": {
+      "shape": "circlet",
+      "color": "#d8b04a",
+      "form": {
+        "accent": "#ff7a3a"
+      }
+    },
+    "cloak": {
+      "color": "#5a1e18",
+      "form": {
+        "mantle": "mantle"
+      }
+    },
+    "parts": []
   }
 }

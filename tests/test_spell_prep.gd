@@ -153,8 +153,8 @@ func test_save_restore_keeps_prepared_and_spellbook() -> void:
 	assert_false("shield" in wz.known_reactions, "반응 목록 복원")
 
 
-## 방출 학자(grants.spellbook_school): 주문서 크기 + 방출학파 2개 + 3레벨 뒤 새 슬롯 레벨마다 1개(5레벨 = +3).
+## 방출 학자(grants.spellbook_school): 주문서 크기 + 방출술 2개 + 3레벨 뒤 새 슬롯 레벨마다 1개(5레벨 = +3).
 func test_evocation_savant_spellbook_bonus() -> void:
 	var wz := _pc("wizard", 5)
-	assert_eq(SpellPrep.learn_cost("fireball", wz), 75, "BG3 방출학파: 방출학파 주문 옮겨 적기 절반(25gp × 3)")
+	assert_eq(SpellPrep.learn_cost("fireball", wz), 75, "BG3 방출술: 방출술 주문 옮겨 적기 절반(25gp × 3)")
 	assert_eq(SpellPrep.learn_cost("counterspell", wz), 150, "다른 학파는 50gp × 3")

@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
-## 팔라딘(데이터만 + 일반 장치): 신성한 손길(풀·해독), 팔라딘의 강타(항상 준비·무료 1회), 신성한 강타(근접 명중에 발동·상위 슬롯·언데드),
-## 타오르는 강타(지속 피해·반복 내성), 신의 은총(명중마다), 영웅심(턴 시작 임시 HP), 신성 변환·신성한 무기, 맹세 주문, 반쪽 시전자 슬롯.
+## 팔라딘(데이터만 + 일반 장치): 치유의 손길(풀·해독), 팔라딘의 강타(항상 준비·무료 1회), 신성한 강타(근접 명중에 발동·상위 슬롯·언데드),
+## 작열의 강타(지속 피해·반복 내성), 신의 은총(명중마다), 영웅심(턴 시작 임시 HP), 신성한 권능·신성한 무기, 맹세 주문, 반쪽 시전자 슬롯.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
@@ -25,7 +25,7 @@ func _foe(hp := 60, extra := {}) -> Node:
 
 func test_build_and_spells() -> void:
 	var p1 := _pal(1)
-	assert_eq(p1.resource("lay_on_hands"), 3, "BG3: 신성한 손길 3회")
+	assert_eq(p1.resource("lay_on_hands"), 3, "BG3: 치유의 손길 3회")
 	assert_false(p1.spells.has("divine_smite"), "강타는 2레벨부터")
 	var p5 := _pal(5)
 	assert_eq(p5.resource("lay_on_hands"), 4, "4레벨 4회")
@@ -33,7 +33,7 @@ func test_build_and_spells() -> void:
 	assert_eq(p5.attacks_per_action, 2)
 	for s: String in ["divine_smite", "protection_from_evil_and_good", "sanctuary", "lesser_restoration", "silence"]:
 		assert_true(p5.spells.has(s), "항상 준비 %s" % s)
-	assert_eq(p5.resource("channel_divinity"), 1, "맹세 변환 1회(BG3)")
+	assert_eq(p5.resource("channel_divinity"), 1, "맹세의 권능 1회(BG3)")
 	assert_false(p5.resources.has("innate_divine_smite"), "무료 강타 없음(BG3)")
 
 
@@ -155,11 +155,11 @@ func test_divine_sense_and_faithful_steed() -> void:
 	assert_true(Features.use(w, p, "divine_sense")["ok"])
 	assert_true(undead.has_condition("divine_sensed") and not undead.has_condition("invisible"), "언데드가 드러난다")
 	assert_false(orc.has_condition("divine_sensed"))
-	assert_true(p.has_condition("divine_sense_active"), "신성 감지: 공격 유리(BG3)")
+	assert_true(p.has_condition("divine_sense_active"), "신성한 감각: 공격 유리(BG3)")
 
 
 func test_oath_at_level_1_bg3() -> void:
-	# BG3: 맹세는 1레벨 — 맹세의 1레벨 기능(신성한 질책)과 맹세 변환, 나머지 맹세 기능은 3레벨
+	# BG3: 맹세는 1레벨 — 맹세의 1레벨 기능(신성한 질책)과 맹세의 권능, 나머지 맹세 기능은 3레벨
 	var p := _pal(1)
 	assert_eq(str(p.subclass_id), "devotion", "1레벨에 맹세")
 	assert_true(p.has_feature("holy_rebuke"), "신성한 질책 1레벨")

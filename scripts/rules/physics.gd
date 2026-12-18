@@ -139,9 +139,9 @@ static func fall(creature: Node, levels: int, landing: String = "") -> Dictionar
 	var amount := fall_damage(creature, levels)
 	Dice.log_text("%s 낙하 %.1fm: %d" % [creature.label(), meters, amount])
 	if creature.has_cap("slow_fall") and creature.can_react() and creature.reaction_setting("slow_fall") != "off":
-		creature.turn["reaction"] = int(creature.turn.get("reaction", 1)) - 1  # 몽크 느린 낙하: 반응, 몽크 레벨 × 5 줄이기
+		creature.turn["reaction"] = int(creature.turn.get("reaction", 1)) - 1  # 몽크 낙하 둔화: 반응, 몽크 레벨 × 5 줄이기
 		amount = maxi(0, amount - 5 * creature.feature_level("slow_fall"))
-		Dice.log_text("%s 느린 낙하: 낙하 피해 −%d" % [creature.label(), 5 * creature.feature_level("slow_fall")])
+		Dice.log_text("%s 낙하 둔화: 낙하 피해 −%d" % [creature.label(), 5 * creature.feature_level("slow_fall")])
 	if creature.has_cap("fall_resistance"):
 		amount = amount / 2  # 2층 작업(BG3): 낙하 피해 저항
 	var dmg := Resolver.apply_damage(creature, [{"amount": amount, "damage_type": "bludgeoning"}], {"in_combat": not EventBus.realtime})

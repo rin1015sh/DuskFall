@@ -144,7 +144,7 @@
     {
       "id": "arcane_ward",
       "name": {
-        "ko": "비전 결계",
+        "ko": "비전 방호",
         "en": "Arcane Ward"
       },
       "max": {
@@ -215,7 +215,7 @@
     {
       "id": "hypnotic_gaze",
       "name": {
-        "ko": "최면 응시",
+        "ko": "최면의 시선",
         "en": "Hypnotic Gaze"
       },
       "max": {
@@ -239,7 +239,7 @@
     {
       "id": "reveal_invisible",
       "name": {
-        "ko": "투명 간파",
+        "ko": "투명화 확인",
         "en": "See Invisibility"
       },
       "max": {
@@ -251,7 +251,7 @@
     {
       "id": "illusory_self",
       "name": {
-        "ko": "환영 분신",
+        "ko": "착시적 자아",
         "en": "Illusory Self"
       },
       "max": {
@@ -263,7 +263,7 @@
     {
       "id": "transmuters_stone",
       "name": {
-        "ko": "변환자의 돌",
+        "ko": "변환술사의 돌",
         "en": "Transmuter's Stone"
       },
       "max": {
@@ -323,7 +323,7 @@
       "id": "abjurer",
       "glyph": "shield",
       "name": {
-        "ko": "방호학파",
+        "ko": "방호술",
         "en": "Abjurer"
       },
       "level": 2,
@@ -332,20 +332,20 @@
         {
           "id": "abjurer_savant",
           "name": {
-            "ko": "방호학파 학자",
+            "ko": "방호술 학자",
             "en": "Abjurer Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "abjuration"
           },
-          "notes_ko": "BG3: 방호학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 방호술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
           "id": "arcane_ward",
           "name": {
-            "ko": "비전 결계",
+            "ko": "비전 방호",
             "en": "Arcane Ward"
           },
           "level": 2,
@@ -353,13 +353,13 @@
             "arcane_ward"
           ],
           "resource": "arcane_ward",
-          "notes_ko": "BG3: 결계 충전 = 위저드 레벨 × 2(긴 휴식), 방호학파 주문을 쓰면 주문 레벨만큼 더. 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.",
+          "notes_ko": "BG3: 결계 충전 = 위저드 레벨 × 2(긴 휴식), 방호술 주문을 쓰면 주문 레벨만큼 더. 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.",
           "source": "original"
         },
         {
           "id": "projected_ward",
           "name": {
-            "ko": "투사 결계",
+            "ko": "결계 투영",
             "en": "Projected Ward"
           },
           "level": 6,
@@ -387,7 +387,7 @@
       "id": "conjurer",
       "glyph": "orb",
       "name": {
-        "ko": "소환학파",
+        "ko": "창조술",
         "en": "Conjurer"
       },
       "level": 2,
@@ -396,18 +396,21 @@
         {
           "id": "conjurer_savant",
           "name": {
-            "ko": "소환학파 학자",
+            "ko": "창조술 학자",
             "en": "Conjurer Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "conjuration"
           },
-          "notes_ko": "BG3: 소환학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 창조술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
-          "id": "minor_conjuration", "fx": {"family": "cold"},
+          "id": "minor_conjuration",
+          "fx": {
+            "family": "cold"
+          },
           "name": {
             "ko": "하급 소환: 물",
             "en": "Minor Conjuration: Water"
@@ -437,7 +440,7 @@
           "icon": "statuses/haste.webp",
           "glyph": "swap",
           "explore": true,
-          "notes_ko": "BG3: 행동, 6칸 안 빈 칸으로 순간 이동하거나 아군과 자리 바꾸기. 긴 휴식 1회, 소환학파 주문을 쓰면 되찾는다.",
+          "notes_ko": "BG3: 행동, 6칸 안 빈 칸으로 순간 이동하거나 아군과 자리 바꾸기. 긴 휴식 1회, 창조술 주문을 쓰면 되찾는다.",
           "source": "original"
         },
         {
@@ -450,7 +453,7 @@
           "caps": [
             "focused_conjuration"
           ],
-          "notes_ko": "BG3: 피해로 소환학파 주문 집중이 깨지지 않는다.",
+          "notes_ko": "BG3: 피해로 창조술 주문 집중이 깨지지 않는다.",
           "source": "original"
         }
       ]
@@ -459,7 +462,7 @@
       "id": "diviner",
       "glyph": "eye",
       "name": {
-        "ko": "예언학파",
+        "ko": "예지술",
         "en": "Diviner"
       },
       "level": 2,
@@ -468,20 +471,20 @@
         {
           "id": "diviner_savant",
           "name": {
-            "ko": "예언학파 학자",
+            "ko": "예지술 학자",
             "en": "Diviner Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "divination"
           },
-          "notes_ko": "BG3: 예언학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 예지술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
           "id": "portent",
           "name": {
-            "ko": "예지",
+            "ko": "전조",
             "en": "Portent"
           },
           "level": 2,
@@ -533,7 +536,7 @@
               {
                 "id": "see_invisible",
                 "name": {
-                  "ko": "투명 보기",
+                  "ko": "투명화 확인",
                   "en": "See Invisibility"
                 }
               }
@@ -543,7 +546,7 @@
               "en": "Third Eye sense"
             }
           },
-          "notes_ko": "BG3: 행동, 긴 휴식까지 암시야 24칸 또는 투명 보기(상시 설정), 긴 휴식 1회.",
+          "notes_ko": "BG3: 행동, 긴 휴식까지 암시야 24칸 또는 투명화 확인(상시 설정), 긴 휴식 1회.",
           "source": "original"
         }
       ]
@@ -552,7 +555,7 @@
       "id": "enchanter",
       "glyph": "star",
       "name": {
-        "ko": "환혹학파",
+        "ko": "환혹술",
         "en": "Enchanter"
       },
       "level": 2,
@@ -561,20 +564,20 @@
         {
           "id": "enchanter_savant",
           "name": {
-            "ko": "환혹학파 학자",
+            "ko": "환혹술 학자",
             "en": "Enchanter Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "enchantment"
           },
-          "notes_ko": "BG3: 환혹학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 환혹술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
           "id": "hypnotic_gaze",
           "name": {
-            "ko": "최면 응시",
+            "ko": "최면의 시선",
             "en": "Hypnotic Gaze"
           },
           "level": 2,
@@ -603,14 +606,14 @@
         {
           "id": "split_enchantment",
           "name": {
-            "ko": "갈라진 환혹",
+            "ko": "분할 환혹술",
             "en": "Split Enchantment"
           },
           "level": 10,
           "caps": [
             "split_enchantment"
           ],
-          "notes_ko": "BG3: 한 생물만 노리는 환혹학파 주문이 가장 가까운 다른 적에게도.",
+          "notes_ko": "BG3: 한 생물만 노리는 환혹술 주문이 가장 가까운 다른 적에게도.",
           "source": "original"
         }
       ]
@@ -619,7 +622,7 @@
       "id": "evoker",
       "glyph": "fireball",
       "name": {
-        "ko": "방출학파",
+        "ko": "방출술",
         "en": "Evoker"
       },
       "level": 2,
@@ -628,27 +631,27 @@
         {
           "id": "evoker_savant",
           "name": {
-            "ko": "방출학파 학자",
+            "ko": "방출술 학자",
             "en": "Evoker Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "evocation"
           },
-          "notes_ko": "BG3: 방출학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 방출술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
           "id": "sculpt_spells",
           "name": {
-            "ko": "주문 조각",
+            "ko": "주문 조정",
             "en": "Sculpt Spells"
           },
           "level": 2,
           "caps": [
             "sculpt_spells"
           ],
-          "notes_ko": "BG3: 방출학파 주문의 아군 모두 자동 성공·피해 없음.",
+          "notes_ko": "BG3: 방출술 주문의 아군 모두 자동 성공·피해 없음.",
           "source": "original"
         },
         {
@@ -667,14 +670,14 @@
         {
           "id": "empowered_evocation",
           "name": {
-            "ko": "강화된 방출",
+            "ko": "강력한 방출",
             "en": "Empowered Evocation"
           },
           "level": 10,
           "caps": [
             "evocation_add_mod"
           ],
-          "notes_ko": "방출학파 주문 피해 + 지능 수정치.",
+          "notes_ko": "방출술 주문 피해 + 지능 수정치.",
           "source": "original"
         }
       ]
@@ -683,7 +686,7 @@
       "id": "illusionist",
       "glyph": "mask",
       "name": {
-        "ko": "환영학파",
+        "ko": "환영술",
         "en": "Illusionist"
       },
       "level": 2,
@@ -692,20 +695,20 @@
         {
           "id": "illusionist_savant",
           "name": {
-            "ko": "환영학파 학자",
+            "ko": "환영술 학자",
             "en": "Illusionist Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "illusion"
           },
-          "notes_ko": "BG3: 환영학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 환영술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
           "id": "improved_minor_illusion",
           "name": {
-            "ko": "향상된 하급 환영",
+            "ko": "개선된 하급환영",
             "en": "Improved Minor Illusion"
           },
           "level": 2,
@@ -720,7 +723,7 @@
         {
           "id": "reveal_invisible",
           "name": {
-            "ko": "투명 간파",
+            "ko": "투명화 확인",
             "en": "See Invisibility"
           },
           "level": 6,
@@ -736,7 +739,7 @@
         {
           "id": "illusory_self",
           "name": {
-            "ko": "환영 분신",
+            "ko": "착시적 자아",
             "en": "Illusory Self"
           },
           "level": 10,
@@ -757,7 +760,7 @@
       "id": "necromancer",
       "glyph": "skull",
       "name": {
-        "ko": "사령학파",
+        "ko": "사령술",
         "en": "Necromancer"
       },
       "level": 2,
@@ -766,27 +769,27 @@
         {
           "id": "necromancer_savant",
           "name": {
-            "ko": "사령학파 학자",
+            "ko": "사령술 학자",
             "en": "Necromancer Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "necromancy"
           },
-          "notes_ko": "BG3: 사령학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 사령술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
           "id": "grim_harvest",
           "name": {
-            "ko": "섬뜩한 수확",
+            "ko": "암울한 수확",
             "en": "Grim Harvest"
           },
           "level": 2,
           "caps": [
             "grim_harvest"
           ],
-          "notes_ko": "BG3: 턴마다 한 번, 주문으로 생물을 쓰러뜨리면 슬롯 레벨 × 2(사령학파 × 3) 회복(언데드·구조물 제외).",
+          "notes_ko": "BG3: 턴마다 한 번, 주문으로 생물을 쓰러뜨리면 슬롯 레벨 × 2(사령술 × 3) 회복(언데드·구조물 제외).",
           "source": "original"
         },
         {
@@ -803,7 +806,7 @@
         {
           "id": "inured_to_undeath",
           "name": {
-            "ko": "죽음에 익숙함",
+            "ko": "죽음 귀속",
             "en": "Inured to Undeath"
           },
           "level": 10,
@@ -826,7 +829,7 @@
       "id": "transmuter",
       "glyph": "swap",
       "name": {
-        "ko": "변환학파",
+        "ko": "변환술",
         "en": "Transmuter"
       },
       "level": 2,
@@ -835,20 +838,20 @@
         {
           "id": "transmuter_savant",
           "name": {
-            "ko": "변환학파 학자",
+            "ko": "변환술 학자",
             "en": "Transmuter Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "transmutation"
           },
-          "notes_ko": "BG3: 변환학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 변환술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
           "id": "experimental_alchemy",
           "name": {
-            "ko": "실험 연금술",
+            "ko": "실험적 연금술",
             "en": "Experimental Alchemy"
           },
           "level": 2,
@@ -859,7 +862,7 @@
         {
           "id": "transmuters_stone",
           "name": {
-            "ko": "변환자의 돌",
+            "ko": "변환술사의 돌",
             "en": "Transmuter's Stone"
           },
           "level": 6,
@@ -916,7 +919,7 @@
               }
             ],
             "desc": {
-              "ko": "변환자의 돌 이득",
+              "ko": "변환술사의 돌 이득",
               "en": "Transmuter's Stone benefit"
             }
           },
@@ -926,7 +929,7 @@
         {
           "id": "shapechanger",
           "name": {
-            "ko": "변신술사",
+            "ko": "셰이프 체인저",
             "en": "Shapechanger"
           },
           "level": 10,
@@ -940,7 +943,7 @@
       "id": "bladesinger",
       "glyph": "sweep",
       "name": {
-        "ko": "검무가",
+        "ko": "칼날 노래",
         "en": "Blade Dancer"
       },
       "level": 2,
@@ -972,7 +975,10 @@
           "source": "original"
         },
         {
-          "id": "bladesong", "fx": {"family": "arcane"},
+          "id": "bladesong",
+          "fx": {
+            "family": "arcane"
+          },
           "name": {
             "ko": "칼날노래",
             "en": "Bladesong"
@@ -990,7 +996,7 @@
         {
           "id": "bladesinger_extra_attack",
           "name": {
-            "ko": "추가 공격(검무가)",
+            "ko": "추가 공격(칼날 노래)",
             "en": "Extra Attack (Blade Dancer)"
           },
           "level": 6,
@@ -1127,5 +1133,20 @@
   "summary": {
     "ko": "책으로 마법을 공부하는 학자. 가장 많은 주문을 익힌다.",
     "en": "A scholar of arcane lore with the widest choice of spells."
+  },
+  "outfit": {
+    "tunic": "#2f4a8a",
+    "accent": "#d0b870",
+    "robe": true,
+    "head": {
+      "shape": "hat",
+      "color": "#283c74",
+      "form": {
+        "accent": "#d0b870"
+      }
+    },
+    "parts": [
+      "pouches"
+    ]
   }
 }

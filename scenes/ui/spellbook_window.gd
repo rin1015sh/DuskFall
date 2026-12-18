@@ -78,7 +78,7 @@ func _ready() -> void:
 	body.add_theme_constant_override("separation", 8)
 	scroll.add_child(body)
 	var close := Button.new()
-	close.text = "✕"
+	close.text = "×"
 	close.anchor_left = 1.0
 	close.anchor_right = 1.0
 	close.offset_left = -46

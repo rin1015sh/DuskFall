@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## BG3 수치 우선(2026-11-24) 주문 재정렬: 치료 1d8·치유의 말 1d4, 인도(능력 판정 +1d4)·저항(내성 +1d4) 등(룰북 6단계, 주문 변환표).
+## BG3 수치 우선(2026-11-24) 주문 재정렬: 치료 1d8·치유의 단어 1d4, 인도(능력 판정 +1d4)·저항(내성 +1d4) 등(룰북 6단계, 주문 변환표).
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
@@ -31,7 +31,7 @@ func test_heal_dice_bg3() -> void:
 	assert_eq(str(cw["effects"]["apply"][0]["dice"]), "1d8", "치료 1d8 + 수정치")
 	assert_eq(str(cw["upcast"]["per_slot_level"]["dice_add"]), "1d8")
 	var hw := RulesDB.get_entry("spell", "healing_word")
-	assert_eq(str(hw["effects"]["apply"][0]["dice"]), "1d4", "치유의 말 1d4 + 수정치")
+	assert_eq(str(hw["effects"]["apply"][0]["dice"]), "1d4", "치유의 단어 1d4 + 수정치")
 	assert_eq(str(hw["upcast"]["per_slot_level"]["dice_add"]), "1d4")
 
 
@@ -152,13 +152,13 @@ func test_cantrips_scale_at_5_and_10() -> void:
 	var vm := RulesDB.get_entry("spell", "vicious_mockery")
 	assert_eq(str(vm["effects"]["fail"][0]["dice"]), "1d4", "악랄한 조롱 1d4")
 	var iw := RulesDB.get_entry("spell", "inflict_wounds")
-	assert_eq(str(iw["effects"]["check"]["type"]), "attack", "상처 입히기: 근접 주문 공격")
+	assert_eq(str(iw["effects"]["check"]["type"]), "attack", "상처 유발: 근접 주문 공격")
 	assert_eq(str(iw["effects"]["hit"][0]["dice"]), "3d10")
 
 
 func test_target_plan_bg3_multi_pick() -> void:
 	var wz := _pc("wizard", 5)
-	assert_eq(int(Spellcasting.target_plan(wz, "magic_missile")["count"]), 3, "마법 화살 3개")
+	assert_eq(int(Spellcasting.target_plan(wz, "magic_missile")["count"]), 3, "마력탄 3개")
 	assert_true(Spellcasting.target_plan(wz, "magic_missile")["repeat"], "같은 대상 여러 번")
 	assert_eq(int(Spellcasting.target_plan(wz, "magic_missile", 3)["count"]), 5, "3레벨 슬롯 5개")
 	assert_eq(int(Spellcasting.target_plan(wz, "scorching_ray")["count"]), 3)
@@ -171,7 +171,7 @@ func test_target_plan_bg3_multi_pick() -> void:
 	assert_false(bless["repeat"])
 	assert_eq(int(Spellcasting.target_plan(cl, "bless", 2)["count"]), 4, "상위 슬롯 +1")
 	var wl := _pc("warlock", 5)
-	assert_eq(int(Spellcasting.target_plan(wl, "eldritch_blast")["count"]), 2, "섬뜩한 화살 광선 2개(5레벨)")
+	assert_eq(int(Spellcasting.target_plan(wl, "eldritch_blast")["count"]), 2, "섬뜩한 파동 광선 2개(5레벨)")
 
 
 func test_eldritch_blast_beams_split_between_picked_targets() -> void:

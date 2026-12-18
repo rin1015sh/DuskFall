@@ -35,7 +35,7 @@ static func after_attack(world: Dictionary, attacker: Node, target: Node, atk: D
 	if res.get("hit", false) and attacker.has_meta("hexed_weapon") and str(atk.get("weapon_id", "")) == str(attacker.get_meta("hexed_weapon")) \
 			and not target.dead and not target.has_condition("hexblades_curse") and Dice.roll("1d20", "저주 무기")["total"] >= 17:
 		target.apply_condition("hexblades_curse", -1, attacker)
-	# 필멸의 상기(위대한 옛것 1레벨, BG3): 치명타면 대상과 2칸 안 적 지혜 내성 실패 시 1턴 공포
+	# 필멸의 상기(고대의 지배자 1레벨, BG3): 치명타면 대상과 2칸 안 적 지혜 내성 실패 시 1턴 공포
 	if res.get("crit", false) and attacker.has_cap("mortal_reminder"):
 		var dc: int = load("res://scripts/rules/spellcasting.gd").spell_dc(attacker)
 		for o: Node in grid.creatures():

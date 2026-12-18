@@ -29,7 +29,7 @@ static func _reaper(world: Dictionary, caster: Node, spell_id: String, aim: Vect
 	if sp.get("area") != null or sp.get("range", {}).get("type", "") == "self":
 		return
 	var reap: bool = caster.has_cap("reaper") and int(sp.get("level", 1)) == 0 and str(sp.get("school", "")) == "necromancy"
-	var split: bool = caster.has_cap("split_enchantment") and str(sp.get("school", "")) == "enchantment"  # 갈라진 환혹(환혹학파 10레벨): 한 생물 주문을 둘에게
+	var split: bool = caster.has_cap("split_enchantment") and str(sp.get("school", "")) == "enchantment"  # 분할 환혹술(환혹술 10레벨): 한 생물 주문을 둘에게
 	if not reap and not split:
 		return
 	var grid: Node = world["grid"]
@@ -61,14 +61,14 @@ static func apply_effect(ctx: Dictionary, t: Node, e: Dictionary) -> void:
 			var r := Dice.roll(Spellcasting.damage_dice(caster, spell, e["dice"], slot, dtype), spell["name"]["en"], false,
 				2 if dtype in Resolver.adept_types(caster) else 0)  # 원소 통달: 1 → 2
 			if Resolver.destructive_max(caster, dtype):
-				r["total"] = int(DiceExpr.stats(Spellcasting.damage_dice(caster, spell, e["dice"], slot, dtype))["max"])  # 파괴의 분노
+				r["total"] = int(DiceExpr.stats(Spellcasting.damage_dice(caster, spell, e["dice"], slot, dtype))["max"])  # 파괴적 분노
 			Resolver.apply_damage(t, [{"amount": r["total"], "damage_type": dtype}], {"attacker": caster})
 		"heal":
 			var amount: int = Dice.roll(Spellcasting.scaled_dice(caster, spell, e["dice"], slot), spell["name"]["en"])["total"]
 			if e.get("add") == "spell_mod":
 				amount += Spellcasting.spell_mod(caster)
 			if Spellcasting.level_of(spell) > 0 and caster.has_cap("spell_heal_bonus"):
-				amount += 2 + slot  # 생명의 제자: 2 + 슬롯 레벨
+				amount += 2 + slot  # 생명의 사도: 2 + 슬롯 레벨
 			if has_max_healing(t):
 				amount = _max_heal(caster, spell, e, slot)  # Beacon of Hope
 			Resolver.heal(t, amount, caster)
@@ -76,7 +76,7 @@ static func apply_effect(ctx: Dictionary, t: Node, e: Dictionary) -> void:
 				inst["chalice"] = true
 				_chalice(Spellcasting.world_of(inst), caster)
 			if Spellcasting.level_of(spell) > 0 and t != caster and caster.has_cap("blessed_healer") and not inst.get("blessed_healer", false):
-				inst["blessed_healer"] = true  # 축복받은 치유자(생명 영역 6레벨): 남을 치유하면 나도 2 + 슬롯 레벨
+				inst["blessed_healer"] = true  # 축복받은 치유자(생명 권역 6레벨): 남을 치유하면 나도 2 + 슬롯 레벨
 				Resolver.heal(caster, 2 + slot, caster)
 		"temp_hp":
 			Resolver.grant_temp_hp(t, Dice.roll(Spellcasting.scaled_dice(caster, spell, e["dice"], slot), spell["name"]["en"])["total"])

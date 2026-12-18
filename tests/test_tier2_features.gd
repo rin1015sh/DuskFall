@@ -37,7 +37,7 @@ func test_barbarian_11() -> void:
 	var w := _arena(b, foe)
 	assert_true(Features.use(w, b, "rage")["ok"])
 	Resolver.apply_damage(b, [{"amount": b.hp + 5, "damage_type": "fire"}])
-	assert_eq(b.hp, 1, "BG3 끈질긴 분노: 내성 없이 HP 1")
+	assert_eq(b.hp, 1, "BG3 끈질긴 격노: 내성 없이 HP 1")
 	assert_eq(b.resource("relentless_rage"), 0, "짧은 휴식 1회")
 
 

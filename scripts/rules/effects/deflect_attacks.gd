@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 화살 튕기기(몽크 3레벨, BG3 — 기능 ranged_only면 원거리 무기 공격만; SRD 공격 쳐내기 장치 공용): 타격·관통·참격이 섞인 공격에 맞으면 반응으로 그 공격 피해를 1d10 + 민첩 + 몽크 레벨만큼 줄인다.
+## 투사체 반사(몽크 3레벨, BG3 — 기능 ranged_only면 원거리 무기 공격만; SRD 공격 쳐내기 장치 공용): 타격·관통·참격이 섞인 공격에 맞으면 반응으로 그 공격 피해를 1d10 + 민첩 + 몽크 레벨만큼 줄인다.
 ## 반응 설정 대상. 0으로 줄였을 때 기 1로 되돌려 보내기는 1차 생략.
 
 const Features := preload("res://scripts/rules/features.gd")
@@ -23,7 +23,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 		return {"ok": false}
 	var fid := "deflect_missiles" if c.feature_data.has("deflect_missiles") else "deflect_attacks"
 	if c.feature_data.get(fid, {}).get("ranged_only", false) and str(res.get("attack", {}).get("kind", "")) != "ranged":
-		return {"ok": false}  # 화살 튕기기(BG3): 원거리 무기 공격만
+		return {"ok": false}  # 투사체 반사(BG3): 원거리 무기 공격만
 	var used := Features.offer_reaction(c, fid, {"attack": res}, func() -> void:
 		c.turn["reaction"] = int(c.turn.get("reaction", 1)) - 1
 		var n: int = Dice.roll("1d10", "공격 쳐내기")["total"] + c.ability_mod("dex") + c.feature_level(fid)

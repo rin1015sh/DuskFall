@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 전세 역전(왕관의 맹세, BG3): 보너스 행동 + 신성 변환, 6칸 안 적 아닌 생물 1d6 + 팔라딘 레벨 + 매력 회복(한 번 굴려 모두).
+## 전세 역전(왕관의 맹세, BG3): 보너스 행동 + 신성한 권능, 6칸 안 적 아닌 생물 1d6 + 팔라딘 레벨 + 매력 회복(한 번 굴려 모두).
 const Resolver := preload("res://scripts/rules/resolver.gd")
 
 

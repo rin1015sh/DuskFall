@@ -162,7 +162,7 @@ func class_level(cid: String = "") -> int:
 	return int(class_levels.get(cid if cid != "" else class_id, 0))
 
 
-## 기능을 준 클래스의 레벨(기능 스크립트의 레벨표 — 급소 공격·무술 주사위·몽크 레벨 등).
+## 기능을 준 클래스의 레벨(기능 스크립트의 레벨표 — 암습·무술 주사위·몽크 레벨 등).
 func feature_level(fid: String) -> int:
 	if class_levels.is_empty():
 		return level
@@ -199,7 +199,7 @@ func ac() -> int:
 		# Mage Armor: 10 + 민첩 → 13 + 민첩. 맨몸 방어 공식과는 겹치지 않고 높은 쪽(2026-12-05 — 전에는 +3을 그냥 더했다)
 		value += maxi(0, 3 - int(load("res://scripts/rules/character_builder.gd").unarmored_extra(self, bool(get_meta("shield", false)))))
 	if has_cap("dual_wield_ac") and weapon("off") != "" and weapon("main") != "" and active_set == "melee":
-		value += 1  # 양손 무기술: 양손에 근접 무기
+		value += 1  # 쌍수 전문가: 양손에 근접 무기
 	if has_flag("no_dex_ac"):
 		value -= dex_ac_part()  # 비틀거림(무기 액션): AC에 민첩 보너스 없음
 	return maxi(value, floor_ac)
@@ -241,7 +241,7 @@ func reset_turn() -> void:
 		remove_meta("sentinel_stopped")
 	var can_act := not is_incapacitated() and not has_flag("cannot_act")
 	# 추가 보너스 행동(빠른 손 등 — changes.md 2026-11-22)
-	var bonus := ((2 if has_cap("extra_bonus_action") else 1) + (1 if has_flag("extra_bonus_action") else 0)) if can_act else 0  # 상태 플래그: 몸의 완전함
+	var bonus := ((2 if has_cap("extra_bonus_action") else 1) + (1 if has_flag("extra_bonus_action") else 0)) if can_act else 0  # 상태 플래그: 육체의 완전성
 	turn = {"action": 1 if can_act else 0, "bonus": bonus, "movement": speed(),
 		"interaction": 1, "attacks_left": 0, "light_attack_done": false,
 		"disengaged": false, "dashed": false, "reaction": turn.get("reaction", 1),
@@ -268,7 +268,7 @@ func cap_count(cap: String) -> int:
 	return caps.count(cap)
 
 
-## 그 태그를 준 기능이 쓰는 자원 ID(전술적 판단 = 재기의 숨결 등). 없으면 "".
+## 그 태그를 준 기능이 쓰는 자원 ID(전술적 판단 = 재기의 바람 등). 없으면 "".
 func cap_resource(cap: String) -> String:
 	for fid: String in feature_data:
 		var f: Dictionary = feature_data[fid]
@@ -397,7 +397,7 @@ func is_condition_immune(id: String) -> bool:
 	if condition_immunities.has(id):
 		return true
 	if id in ["charmed", "frightened"] and has_cap("mindless_rage") and has_condition("raging"):
-		return true  # 광기 없는 분노(광전사 6레벨)
+		return true  # 무의식적 격노(광전사 6레벨)
 	if load("res://scripts/rules/auras.gd").immune(self, id):
 		return true  # 용기·헌신의 오라(팔라딘)
 	for a in active_conditions():
@@ -416,7 +416,7 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 	if dead or is_condition_immune(id) or creature_type in def.get("immune_creature_types", []):
 		return false
 	if source is Node and str(source.creature_type) in get_meta("condition_immunity_from", {}).get(id, []):
-		return false  # 자연의 수호(대지 회합): 원소·요정이 거는 매혹·공포 면역
+		return false  # 자연의 결계(땅의 회합): 원소·요정이 거는 매혹·공포 면역
 	for other: String in def.get("combines", {}):
 		if has_condition(other):
 			remove_condition(other)  # 상태 조합(BG3 냉기 + 젖음 → 빙결): 둘 다 없어지고 결과 상태가 걸린다

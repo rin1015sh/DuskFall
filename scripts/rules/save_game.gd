@@ -166,7 +166,7 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 		for m: String in e.get("metas", {}):
 			c.set_meta(m, e["metas"][m])
 		if c.has_meta("beast_form"):
-			load("res://scripts/rules/effects/wild_shape.gd").shape_stats(c, str(c.get_meta("beast_form")), true)  # 야생 변신 중 저장(HP는 저장값)
+			load("res://scripts/rules/effects/wild_shape.gd").shape_stats(c, str(c.get_meta("beast_form")), true)  # 야생 형상 중 저장(HP는 저장값)
 		elif c.has_condition("wild_shaped"):
 			c.remove_condition("wild_shaped")
 		c.awareness.clear()

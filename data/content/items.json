@@ -163,7 +163,7 @@
     {
       "id": "spell_scroll_magic_missile",
       "name": {
-        "ko": "주문 두루마리: 마법 화살",
+        "ko": "주문 두루마리: 마력탄",
         "en": "Spell Scroll: Magic Missile"
       },
       "category": "scroll",
@@ -197,7 +197,7 @@
     {
       "id": "goodberry",
       "name": {
-        "ko": "좋은열매",
+        "ko": "맛있는 열매",
         "en": "Goodberry"
       },
       "category": "potion",
@@ -4758,7 +4758,7 @@
       "throwable": false,
       "duration": "until_long_rest",
       "exclusive": "elixir",
-      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 이동의 자유(마비·속박 면역).",
+      "notes_ko": "BG3(bg3.wiki Potions·Elixirs) 수치. 긴 휴식까지 자유 이동(마비·속박 면역).",
       "source": "original",
       "icon": "medium_potion"
     },
@@ -5176,7 +5176,7 @@
     {
       "id": "arrow_of_lightning",
       "name": {
-        "ko": "번개 화살",
+        "ko": "번개 줄기",
         "en": "Arrow of Lightning"
       },
       "category": "gear",
@@ -5892,7 +5892,7 @@
     {
       "id": "spell_scroll_animate_dead",
       "name": {
-        "ko": "주문 두루마리: 시체 조종",
+        "ko": "주문 두루마리: 망자 조종",
         "en": "Spell Scroll: Animate Dead"
       },
       "category": "scroll",
@@ -5946,7 +5946,7 @@
     {
       "id": "spell_scroll_beacon_of_hope",
       "name": {
-        "ko": "주문 두루마리: 희망의 봉화",
+        "ko": "주문 두루마리: 희망의 등불",
         "en": "Spell Scroll: Beacon of Hope"
       },
       "category": "scroll",
@@ -6054,7 +6054,7 @@
     {
       "id": "spell_scroll_burning_hands",
       "name": {
-        "ko": "주문 두루마리: 불타는 손",
+        "ko": "주문 두루마리: 불타는 손길",
         "en": "Spell Scroll: Burning Hands"
       },
       "category": "scroll",
@@ -6108,7 +6108,7 @@
     {
       "id": "spell_scroll_chromatic_orb",
       "name": {
-        "ko": "주문 두루마리: 오색 구체",
+        "ko": "주문 두루마리: 오색 보주",
         "en": "Spell Scroll: Chromatic Orb"
       },
       "category": "scroll",
@@ -6180,7 +6180,7 @@
     {
       "id": "spell_scroll_create_or_destroy_water",
       "name": {
-        "ko": "주문 두루마리: 물 창조/파괴",
+        "ko": "주문 두루마리: 물 생성 또는 제거",
         "en": "Spell Scroll: Create or Destroy Water"
       },
       "category": "scroll",
@@ -6252,7 +6252,7 @@
     {
       "id": "spell_scroll_detect_thoughts",
       "name": {
-        "ko": "주문 두루마리: 생각 감지",
+        "ko": "주문 두루마리: 생각 탐지",
         "en": "Spell Scroll: Detect Thoughts"
       },
       "category": "scroll",
@@ -6324,7 +6324,7 @@
     {
       "id": "spell_scroll_expeditious_retreat",
       "name": {
-        "ko": "주문 두루마리: 신속한 후퇴",
+        "ko": "주문 두루마리: 신속 후퇴",
         "en": "Spell Scroll: Expeditious Retreat"
       },
       "category": "scroll",
@@ -6360,7 +6360,7 @@
     {
       "id": "spell_scroll_false_life",
       "name": {
-        "ko": "주문 두루마리: 거짓 생명",
+        "ko": "주문 두루마리: 거짓 목숨",
         "en": "Spell Scroll: False Life"
       },
       "category": "scroll",
@@ -6414,7 +6414,7 @@
     {
       "id": "spell_scroll_find_familiar",
       "name": {
-        "ko": "주문 두루마리: 사역마 찾기",
+        "ko": "주문 두루마리: 소환수 찾기",
         "en": "Spell Scroll: Find Familiar"
       },
       "category": "scroll",
@@ -6450,7 +6450,7 @@
     {
       "id": "spell_scroll_flaming_sphere",
       "name": {
-        "ko": "주문 두루마리: 불꽃 구체",
+        "ko": "주문 두루마리: 화염 구체",
         "en": "Spell Scroll: Flaming Sphere"
       },
       "category": "scroll",
@@ -6504,7 +6504,7 @@
     {
       "id": "spell_scroll_glyph_of_warding",
       "name": {
-        "ko": "주문 두루마리: 수호 문양",
+        "ko": "주문 두루마리: 결계 문양",
         "en": "Spell Scroll: Glyph of Warding"
       },
       "category": "scroll",
@@ -6540,7 +6540,7 @@
     {
       "id": "spell_scroll_guiding_bolt",
       "name": {
-        "ko": "주문 두루마리: 인도의 화살",
+        "ko": "주문 두루마리: 유도 화살",
         "en": "Spell Scroll: Guiding Bolt"
       },
       "category": "scroll",
@@ -6594,7 +6594,7 @@
     {
       "id": "spell_scroll_healing_word",
       "name": {
-        "ko": "주문 두루마리: 치유의 말",
+        "ko": "주문 두루마리: 치유의 단어",
         "en": "Spell Scroll: Healing Word"
       },
       "category": "scroll",
@@ -6648,7 +6648,7 @@
     {
       "id": "spell_scroll_hold_person",
       "name": {
-        "ko": "주문 두루마리: 인간형 속박",
+        "ko": "주문 두루마리: 인간형 포박",
         "en": "Spell Scroll: Hold Person"
       },
       "category": "scroll",
@@ -6666,7 +6666,7 @@
     {
       "id": "spell_scroll_hypnotic_pattern",
       "name": {
-        "ko": "주문 두루마리: 최면 무늬",
+        "ko": "주문 두루마리: 최면 문양",
         "en": "Spell Scroll: Hypnotic Pattern"
       },
       "category": "scroll",
@@ -6684,7 +6684,7 @@
     {
       "id": "spell_scroll_ice_knife",
       "name": {
-        "ko": "주문 두루마리: 얼음 단검",
+        "ko": "주문 두루마리: 얼음 칼",
         "en": "Spell Scroll: Ice Knife"
       },
       "category": "scroll",
@@ -6702,7 +6702,7 @@
     {
       "id": "spell_scroll_inflict_wounds",
       "name": {
-        "ko": "주문 두루마리: 상처 입히기",
+        "ko": "주문 두루마리: 상처 유발",
         "en": "Spell Scroll: Inflict Wounds"
       },
       "category": "scroll",
@@ -6792,7 +6792,7 @@
     {
       "id": "spell_scroll_lightning_bolt",
       "name": {
-        "ko": "주문 두루마리: 번개 화살",
+        "ko": "주문 두루마리: 번개 줄기",
         "en": "Spell Scroll: Lightning Bolt"
       },
       "category": "scroll",
@@ -6810,7 +6810,7 @@
     {
       "id": "spell_scroll_longstrider",
       "name": {
-        "ko": "주문 두루마리: 보폭 늘리기",
+        "ko": "주문 두루마리: 활보",
         "en": "Spell Scroll: Longstrider"
       },
       "category": "scroll",
@@ -6864,7 +6864,7 @@
     {
       "id": "spell_scroll_mass_healing_word",
       "name": {
-        "ko": "주문 두루마리: 집단 치유의 말",
+        "ko": "주문 두루마리: 다중 치유의 단어",
         "en": "Spell Scroll: Mass Healing Word"
       },
       "category": "scroll",
@@ -6918,7 +6918,7 @@
     {
       "id": "spell_scroll_pass_without_trace",
       "name": {
-        "ko": "주문 두루마리: 흔적 없는 이동",
+        "ko": "주문 두루마리: 신출귀몰",
         "en": "Spell Scroll: Pass without Trace"
       },
       "category": "scroll",
@@ -7008,7 +7008,7 @@
     {
       "id": "spell_scroll_ray_of_enfeeblement",
       "name": {
-        "ko": "주문 두루마리: 쇠약 광선",
+        "ko": "주문 두루마리: 약화 광선",
         "en": "Spell Scroll: Ray of Enfeeblement"
       },
       "category": "scroll",
@@ -7026,7 +7026,7 @@
     {
       "id": "spell_scroll_ray_of_sickness",
       "name": {
-        "ko": "주문 두루마리: 질병 광선",
+        "ko": "주문 두루마리: 독 광선",
         "en": "Spell Scroll: Ray of Sickness"
       },
       "category": "scroll",
@@ -7296,7 +7296,7 @@
     {
       "id": "spell_scroll_spirit_guardians",
       "name": {
-        "ko": "주문 두루마리: 영체 수호자",
+        "ko": "주문 두루마리: 영혼 수호자",
         "en": "Spell Scroll: Spirit Guardians"
       },
       "category": "scroll",
@@ -7314,7 +7314,7 @@
     {
       "id": "spell_scroll_spiritual_weapon",
       "name": {
-        "ko": "주문 두루마리: 영체 무기",
+        "ko": "주문 두루마리: 영적 무기",
         "en": "Spell Scroll: Spiritual Weapon"
       },
       "category": "scroll",
@@ -7440,7 +7440,7 @@
     {
       "id": "spell_scroll_ensnaring_strike",
       "name": {
-        "ko": "주문 두루마리: 얽어매는 일격",
+        "ko": "주문 두루마리: 속박의 일격",
         "en": "Spell Scroll: Ensnaring Strike"
       },
       "category": "scroll",
@@ -7476,7 +7476,7 @@
     {
       "id": "spell_scroll_goodberry",
       "name": {
-        "ko": "주문 두루마리: 좋은열매",
+        "ko": "주문 두루마리: 맛있는 열매",
         "en": "Spell Scroll: Goodberry"
       },
       "category": "scroll",
@@ -7512,7 +7512,7 @@
     {
       "id": "spell_scroll_spike_growth",
       "name": {
-        "ko": "주문 두루마리: 가시 성장",
+        "ko": "주문 두루마리: 가시밭",
         "en": "Spell Scroll: Spike Growth"
       },
       "category": "scroll",
@@ -7548,7 +7548,7 @@
     {
       "id": "spell_scroll_searing_smite",
       "name": {
-        "ko": "주문 두루마리: 타오르는 강타",
+        "ko": "주문 두루마리: 작열의 강타",
         "en": "Spell Scroll: Searing Smite"
       },
       "category": "scroll",
@@ -7710,7 +7710,7 @@
     {
       "id": "spell_scroll_dimension_door",
       "name": {
-        "ko": "주문 두루마리: 차원 문",
+        "ko": "주문 두루마리: 차원문",
         "en": "Spell Scroll: Dimension Door"
       },
       "category": "scroll",
@@ -7746,7 +7746,7 @@
     {
       "id": "spell_scroll_freedom_of_movement",
       "name": {
-        "ko": "주문 두루마리: 이동의 자유",
+        "ko": "주문 두루마리: 자유 이동",
         "en": "Spell Scroll: Freedom of Movement"
       },
       "category": "scroll",
@@ -7764,7 +7764,7 @@
     {
       "id": "spell_scroll_greater_invisibility",
       "name": {
-        "ko": "주문 두루마리: 상급 투명화",
+        "ko": "주문 두루마리: 상급 투명",
         "en": "Spell Scroll: Greater Invisibility"
       },
       "category": "scroll",
@@ -7818,7 +7818,7 @@
     {
       "id": "spell_scroll_stoneskin",
       "name": {
-        "ko": "주문 두루마리: 돌피부",
+        "ko": "주문 두루마리: 바위 피부",
         "en": "Spell Scroll: Stoneskin"
       },
       "category": "scroll",
@@ -7890,7 +7890,7 @@
     {
       "id": "spell_scroll_cone_of_cold",
       "name": {
-        "ko": "주문 두루마리: 냉기 원뿔",
+        "ko": "주문 두루마리: 냉기 분사",
         "en": "Spell Scroll: Cone of Cold"
       },
       "category": "scroll",
@@ -7926,7 +7926,7 @@
     {
       "id": "spell_scroll_dispel_evil_and_good",
       "name": {
-        "ko": "주문 두루마리: 선악 퇴산",
+        "ko": "주문 두루마리: 선악 해제",
         "en": "Spell Scroll: Dispel Evil and Good"
       },
       "category": "scroll",
@@ -7980,7 +7980,7 @@
     {
       "id": "spell_scroll_hold_monster",
       "name": {
-        "ko": "주문 두루마리: 괴물 속박",
+        "ko": "주문 두루마리: 괴물 포박",
         "en": "Spell Scroll: Hold Monster"
       },
       "category": "scroll",
@@ -8016,7 +8016,7 @@
     {
       "id": "spell_scroll_mass_cure_wounds",
       "name": {
-        "ko": "주문 두루마리: 집단 상처 치료",
+        "ko": "주문 두루마리: 다중 상처 치료",
         "en": "Spell Scroll: Mass Cure Wounds"
       },
       "category": "scroll",
@@ -8160,7 +8160,7 @@
     {
       "id": "spell_scroll_heroes_feast",
       "name": {
-        "ko": "주문 두루마리: 영웅들의 만찬",
+        "ko": "주문 두루마리: 영웅의 연회",
         "en": "Spell Scroll: Heroes' Feast"
       },
       "category": "scroll",
@@ -8196,7 +8196,7 @@
     {
       "id": "spell_scroll_sunbeam",
       "name": {
-        "ko": "주문 두루마리: 햇살 광선",
+        "ko": "주문 두루마리: 햇살",
         "en": "Spell Scroll: Sunbeam"
       },
       "category": "scroll",
@@ -8412,7 +8412,7 @@
     {
       "id": "spell_scroll_flame_blade",
       "name": {
-        "ko": "주문 두루마리: 불꽃 칼날",
+        "ko": "주문 두루마리: 화염 검",
         "en": "Spell Scroll: Flame Blade"
       },
       "category": "scroll",
@@ -8430,7 +8430,7 @@
     {
       "id": "spell_scroll_heat_metal",
       "name": {
-        "ko": "주문 두루마리: 금속 달구기",
+        "ko": "주문 두루마리: 금속 가열",
         "en": "Spell Scroll: Heat Metal"
       },
       "category": "scroll",
@@ -8520,7 +8520,7 @@
     {
       "id": "spell_scroll_call_lightning",
       "name": {
-        "ko": "주문 두루마리: 번개 부르기",
+        "ko": "주문 두루마리: 낙뢰 소환",
         "en": "Spell Scroll: Call Lightning"
       },
       "category": "scroll",
@@ -9245,7 +9245,7 @@
       "slot": "armor",
       "base": "leather_armor",
       "bonus": 2,
-      "notes_ko": "AC +2(야생 변신 중에도 유지). [생략] 야생 변신 뒤 임시 HP 22·그동안 받는 피해 1 감소, 주문에 대한 내성 유리.",
+      "notes_ko": "AC +2(야생 형상 중에도 유지). [생략] 야생 형상 뒤 임시 HP 22·그동안 받는 피해 1 감소, 주문에 대한 내성 유리.",
       "source": "original",
       "icon": "elder_dragon_leather_armor"
     },
@@ -10496,7 +10496,7 @@
           ]
         }
       },
-      "notes_ko": "건강 내성 유리, 모든 내성 +1, 불꽃 만들기 마음대로(소마법). [생략] 수호 행동(긴 휴식), 마법 갑옷 중 내성 성공 시 원인에게 광휘 1d4. 옷(갑옷 아님, BG3 AC 10)을 누비 갑옷 바탕으로 넣고 bonus를 1 낮춰 AC를 맞춤.",
+      "notes_ko": "건강 내성 유리, 모든 내성 +1, 불꽃 생성 마음대로(소마법). [생략] 수호 행동(긴 휴식), 마법 갑옷 중 내성 성공 시 원인에게 광휘 1d4. 옷(갑옷 아님, BG3 AC 10)을 누비 갑옷 바탕으로 넣고 bonus를 1 낮춰 AC를 맞춤.",
       "source": "original",
       "icon": "moon_silk_robe"
     },
@@ -10919,7 +10919,7 @@
           }
         ]
       },
-      "notes_ko": "사역마 찾기 시전, 짧은 휴식마다 1회(원작은 부리로 실명시키는 까마귀 소환 — 사역마 찾기로 옮김).",
+      "notes_ko": "소환수 찾기 시전, 짧은 휴식마다 1회(원작은 부리로 실명시키는 까마귀 소환 — 소환수 찾기로 옮김).",
       "source": "original",
       "icon": "troll_hide_gloves"
     },
@@ -11043,7 +11043,7 @@
           }
         ]
       },
-      "notes_ko": "이니셔티브 +1. [생략] 근접 급소 공격 역장 1d4 추가.",
+      "notes_ko": "이니셔티브 +1. [생략] 근접 암습 역장 1d4 추가.",
       "source": "original",
       "icon": "troll_hide_gloves"
     },
@@ -11123,7 +11123,7 @@
       "equip": {
         "ac": 1
       },
-      "notes_ko": "AC +1. [생략] 바드의 영감이 있으면 사용 횟수 +1.",
+      "notes_ko": "AC +1. [생략] 바드의 격려가 있으면 사용 횟수 +1.",
       "source": "original",
       "icon": "elder_dragon_gloves"
     },
@@ -11361,7 +11361,7 @@
           }
         ]
       },
-      "notes_ko": "모든 명중 +1. 상처 입히기 시전(원작은 4레벨로 올려 시전), 긴 휴식마다 1회. 근력 내성 +1.",
+      "notes_ko": "모든 명중 +1. 상처 유발 시전(원작은 4레벨로 올려 시전), 긴 휴식마다 1회. 근력 내성 +1.",
       "source": "original",
       "icon": "ark_gauntlets"
     },
@@ -11694,7 +11694,7 @@
           "athletics": 1
         }
       },
-      "notes_ko": "보폭 늘리기 상시: 속도 +2칸(3m). 운동 +1.",
+      "notes_ko": "활보 상시: 속도 +2칸(3m). 운동 +1.",
       "source": "original",
       "icon": "ark_sabatons"
     },
@@ -11731,7 +11731,7 @@
           ]
         }
       },
-      "notes_ko": "이동의 자유·보폭 늘리기 상시: 마비·속박 면역, 속도 +2칸(3m). 민첩 내성 +1. [생략] 이동의 자유의 험지 무시 등 BG3 부가 효과.",
+      "notes_ko": "자유 이동·활보 상시: 마비·속박 면역, 속도 +2칸(3m). 민첩 내성 +1. [생략] 자유 이동의 험지 무시 등 BG3 부가 효과.",
       "source": "original",
       "icon": "mithril_sabatons"
     },
@@ -13060,7 +13060,7 @@
           "nature": 1
         }
       },
-      "notes_ko": "자연 판정 +1. [생략] 야생 변신 충전 +1.",
+      "notes_ko": "자연 판정 +1. [생략] 야생 형상 충전 +1.",
       "source": "original",
       "icon": "ogre_hood"
     },
@@ -13462,7 +13462,7 @@
           }
         ]
       },
-      "notes_ko": "흔적 없는 이동을 긴 휴식마다 1회.",
+      "notes_ko": "신출귀몰을 긴 휴식마다 1회.",
       "source": "original",
       "icon": "obsidian_ring"
     },
@@ -14151,7 +14151,7 @@
           }
         ]
       },
-      "notes_ko": "마법 화살(1레벨)을 긴 휴식마다 1회. [생략] 마법 화살을 쓸 때 화살 하나 더.",
+      "notes_ko": "마력탄(1레벨)을 긴 휴식마다 1회. [생략] 마력탄을 쓸 때 화살 하나 더.",
       "source": "original",
       "icon": "bluestone_amulet"
     },
@@ -14231,7 +14231,7 @@
     {
       "id": "amulet_of_mending_words",
       "name": {
-        "ko": "치유의 말 목걸이",
+        "ko": "치유의 단어 목걸이",
         "en": "Amulet of Mending Words"
       },
       "category": "magic",
@@ -14254,7 +14254,7 @@
           }
         ]
       },
-      "notes_ko": "치유의 말(1레벨)과 집단 치유의 말(3레벨)을 각각 긴 휴식마다 1회.",
+      "notes_ko": "치유의 단어(1레벨)과 다중 치유의 단어(3레벨)을 각각 긴 휴식마다 1회.",
       "source": "original",
       "icon": "jade_amulet"
     },
@@ -14447,7 +14447,7 @@
           }
         ]
       },
-      "notes_ko": "주문 내성 DC +2. [생략] 신성 변환 사용 횟수 +1(긴 휴식).",
+      "notes_ko": "주문 내성 DC +2. [생략] 신성한 권능 사용 횟수 +1(긴 휴식).",
       "source": "original",
       "icon": "tomb_ritual_amulet"
     },
@@ -16030,7 +16030,7 @@
           }
         ]
       },
-      "notes_ko": "+2, 명중 시 광휘 1d4, 생각 감지 긴 휴식마다 1회. [생략] 악마·언데드에게 타격 1d6 추가.",
+      "notes_ko": "+2, 명중 시 광휘 1d4, 생각 탐지 긴 휴식마다 1회. [생략] 악마·언데드에게 타격 1d6 추가.",
       "source": "original",
       "icon": "mithril_warhammer"
     },
@@ -16657,7 +16657,7 @@
           }
         ]
       },
-      "notes_ko": "+2, 영체 무기·확대/축소 각각 긴 휴식마다 1회(원래는 도끼 쌍둥이 소환 3d8 역장, 축소만).",
+      "notes_ko": "+2, 영적 무기·확대/축소 각각 긴 휴식마다 1회(원래는 도끼 쌍둥이 소환 3d8 역장, 축소만).",
       "source": "original",
       "icon": "orichalcum_axe"
     },
@@ -17071,7 +17071,7 @@
           }
         ]
       },
-      "notes_ko": "+1, 얽어매는 일격 긴 휴식마다 1회. [생략] 집중 중 근접 무기 공격 독 1d4 추가.",
+      "notes_ko": "+1, 속박의 일격 긴 휴식마다 1회. [생략] 집중 중 근접 무기 공격 독 1d4 추가.",
       "source": "original",
       "icon": "mithril_sword"
     },
@@ -17745,7 +17745,7 @@
           }
         ]
       },
-      "notes_ko": "+1 손쇠뇌. 마법 화살 짧은 휴식마다 1회. [생략] 3레벨로 시전(상향). [생략] 무기 피해가 역장 피해로 바뀜.",
+      "notes_ko": "+1 손쇠뇌. 마력탄 짧은 휴식마다 1회. [생략] 3레벨로 시전(상향). [생략] 무기 피해가 역장 피해로 바뀜.",
       "source": "original",
       "icon": "moonstone_crossbow"
     },
@@ -18385,7 +18385,7 @@
           }
         ]
       },
-      "notes_ko": "+1 육척봉. 긴 휴식마다 1회 영체 무기(BG3는 6레벨로 시전, 보조 행동).",
+      "notes_ko": "+1 육척봉. 긴 휴식마다 1회 영적 무기(BG3는 6레벨로 시전, 보조 행동).",
       "source": "original",
       "icon": "world_tree_staff"
     },
@@ -19213,7 +19213,7 @@
           }
         ]
       },
-      "notes_ko": "육척봉. 짧은 휴식마다 1회 질병 광선.",
+      "notes_ko": "육척봉. 짧은 휴식마다 1회 독 광선.",
       "source": "original",
       "icon": "glacier_orc_staff"
     },

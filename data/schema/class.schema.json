@@ -534,9 +534,15 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "theme": {"type": "string"},
-            "family": {"type": "string"},
-            "area": {"type": "number"}
+            "theme": {
+              "type": "string"
+            },
+            "family": {
+              "type": "string"
+            },
+            "area": {
+              "type": "number"
+            }
           }
         },
         "target": {
@@ -1273,6 +1279,67 @@
     },
     "summary": {
       "type": "object"
+    },
+    "outfit": {
+      "type": "object",
+      "additionalProperties": false,
+      "$comment": "클래스 기본 복장(2026-12-18 — 색만 다른 윗옷 대신 클래스 컨셉 옷): 인형(doll_outfit.gd)이 장비가 없는 칸을 채운다. 장비를 입으면 그 장비가 이긴다.",
+      "properties": {
+        "tunic": {
+          "type": "string",
+          "$comment": "기본 윗옷·허리 천 색"
+        },
+        "accent": {
+          "type": "string",
+          "$comment": "장식 색(앞치마 문장·테·끈)"
+        },
+        "robe": {
+          "type": "boolean",
+          "$comment": "갑옷이 없으면 긴 로브(넓은 소매·허리 천)"
+        },
+        "bare_chest": {
+          "type": "boolean",
+          "$comment": "갑옷이 없으면 맨 윗몸 + 짧은 자락(털)"
+        },
+        "skirt_color": {
+          "type": "string"
+        },
+        "head": {
+          "type": "object",
+          "$comment": "머리 장비가 없을 때: {shape hood·hat·circlet·headband·mask, color, form}"
+        },
+        "cloak": {
+          "type": "object",
+          "$comment": "망토가 없을 때: {color, form{cut long·, mantle mantle·fur}}"
+        },
+        "hands": {
+          "type": "object",
+          "$comment": "손 장비가 없을 때: {shape wraps·bracers·gloves, color}"
+        },
+        "feet": {
+          "type": "object",
+          "$comment": "발 장비가 없을 때: {shape boots·shoes, color}"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "tabard",
+              "strap",
+              "straps_x",
+              "scarf",
+              "leaves",
+              "quiver",
+              "pouches",
+              "emblem_sun",
+              "fur_mantle",
+              "sash",
+              "belt"
+            ]
+          },
+          "$comment": "덧옷 부품(doll_outfit.gd)"
+        }
+      }
     }
   }
 }

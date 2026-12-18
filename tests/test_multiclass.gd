@@ -25,11 +25,11 @@ func test_fighter_rogue() -> void:
 	assert_eq(c.class_level("rogue"), 2)
 	var con: int = c.ability_mod("con")
 	assert_eq(c.hp_max, 10 + con + 2 * (6 + con) + 2 * (5 + con), "1레벨만 최대, 나머지 평균")
-	assert_true(c.resources.has("action_surge"), "전사 2레벨 행동 연쇄")
+	assert_true(c.resources.has("action_surge"), "전사 2레벨 행동 폭증")
 	assert_true(c.feature_data.has("cunning_action"), "로그 2레벨 교활한 행동")
 	assert_eq(c.save_proficiencies, ["str", "con"], "내성은 주 클래스만")
 	assert_true(c.skill_bonuses.has("stealth"), "로그 멀티클래스 기능 1")
-	assert_eq(Actions.sneak_dice(c), 1, "급소 공격은 로그 레벨(2) 기준 1d6")
+	assert_eq(Actions.sneak_dice(c), 1, "암습은 로그 레벨(2) 기준 1d6")
 	assert_eq(c.attacks_per_action, 1, "추가 공격은 전사 5레벨부터")
 
 
@@ -121,19 +121,19 @@ func test_mage_armor_does_not_stack_with_unarmored_defense() -> void:
 	assert_eq(c.ac(), maxi(before, 13 + c.ability_mod("dex")), "맨몸 방어 %d와 마법 갑옷 13+민첩 중 높은 쪽(전: %d)" % [unarmored, before])
 
 
-## 시전이 끝난 뒤의 주문 효과(영체 무기 다음 턴 공격 등)도 그 주문을 준비한 클래스 능력을 쓴다(2026-12-05).
+## 시전이 끝난 뒤의 주문 효과(영적 무기 다음 턴 공격 등)도 그 주문을 준비한 클래스 능력을 쓴다(2026-12-05).
 func test_followup_uses_spell_class_ability() -> void:
 	var c := _multi("wizard", [{"class": "wizard", "level": 3, "subclass": "evoker"},
 		{"class": "cleric", "level": 3, "subclass": "life", "cantrips": ["sacred_flame"], "spells": ["healing_word", "bless", "spiritual_weapon"]}])
 	c.abilities["int"] = 10
 	c.abilities["wis"] = 18
-	assert_true(c.spells.has("spiritual_weapon"), "클레릭 3레벨: 영체 무기")
+	assert_true(c.spells.has("spiritual_weapon"), "클레릭 3레벨: 영적 무기")
 	assert_eq(Spellcasting.spell_mod(c), 0, "시전 밖 기본은 주 클래스(위저드 지능 10)")
 	var pushed: Variant = Spellcasting.push_ability(c, "spiritual_weapon")
-	assert_eq(Spellcasting.spell_mod(c), 4, "영체 무기 효과는 지혜 18")
+	assert_eq(Spellcasting.spell_mod(c), 4, "영적 무기 효과는 지혜 18")
 	Spellcasting.pop_ability(c, pushed)
 	assert_false(c.has_meta("casting_ability"), "되돌림")
-	# 영체 무기 공격 명중 보너스 = 숙련 + 지혜
+	# 영적 무기 공격 명중 보너스 = 숙련 + 지혜
 	var w := make_world([".....", "....."])
 	var foe := make_creature({"team": "enemy", "hp_max": 99, "ac_base": 30})
 	w["grid"].place(c, Vector2i(0, 0))

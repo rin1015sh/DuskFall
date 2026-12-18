@@ -25,7 +25,7 @@ static func role_of(spell: Dictionary) -> String:
 		return "attack_cantrip"
 	if int(spell.get("level", 0)) > 0 and area == null and check in ["attack", "save"] and ("damage" in types or "apply_condition" in types) \
 			and str(spell.get("range", {}).get("type", "")) != "self":
-		return "single"  # 단일 대상 슬롯 주문(고사·괴물 속박·추방 등) — 강한 적에게
+		return "single"  # 단일 대상 슬롯 주문(고사·괴물 포박·추방 등) — 강한 적에게
 	return "none"
 
 

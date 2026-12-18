@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 신성한 질책(헌신의 맹세, BG3): 행동 + 신성 변환, 12칸 안 나나 아군 2턴 — 근접 공격으로 맞힌 생물 1d4 광휘.
+## 신성한 질책(헌신의 맹세, BG3): 행동 + 신성한 권능, 12칸 안 나나 아군 2턴 — 근접 공격으로 맞힌 생물 1d4 광휘.
 func is_implemented() -> bool:
 	return true
 

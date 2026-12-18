@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 언데드 퇴치(클레릭 2레벨 신성 변환, BG3): 6칸 안 언데드 지혜 내성. 실패 → 공포 + 무력화 3턴(피해를 받으면 끝 — 6단계).
+## 언데드 퇴치(클레릭 2레벨 신성한 권능, BG3): 6칸 안 언데드 지혜 내성. 실패 → 공포 + 무력화 3턴(피해를 받으면 끝 — 6단계).
 ## 언데드 파괴(5레벨, BG3): 퇴치된 언데드에게 4d6 광휘.
 
 const Resolver := preload("res://scripts/rules/resolver.gd")

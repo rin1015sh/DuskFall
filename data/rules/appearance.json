@@ -783,8 +783,8 @@
       "cell": 0,
       "doll": {
         "iris": [
-          1.3,
-          1.3
+          1.4,
+          1.4
         ],
         "white": true
       }
@@ -798,11 +798,11 @@
       "cell": 1,
       "doll": {
         "iris": [
-          1.0,
-          1.2
+          2.0,
+          0.8
         ],
         "white": true,
-        "tilt": 12
+        "tilt": 14
       }
     },
     {
@@ -814,10 +814,10 @@
       "cell": 2,
       "doll": {
         "iris": [
-          1.8,
+          2.7,
           0.7
         ],
-        "white": true
+        "white": false
       }
     },
     {
@@ -829,11 +829,10 @@
       "cell": 3,
       "doll": {
         "iris": [
-          1.4,
+          1.9,
           1.0
         ],
         "lid": true,
-        "y": -0.3,
         "white": true
       }
     },
@@ -846,11 +845,11 @@
       "cell": 4,
       "doll": {
         "iris": [
-          1.4,
+          1.8,
           0.9
         ],
-        "tilt": 25,
-        "brow": 20,
+        "tilt": 26,
+        "brow": 28,
         "white": true
       }
     },
@@ -863,10 +862,11 @@
       "cell": 5,
       "doll": {
         "iris": [
-          1.2,
-          1.5
+          1.8,
+          2.6
         ],
-        "white": true
+        "white": true,
+        "glint": true
       }
     },
     {
@@ -878,8 +878,8 @@
       "cell": 6,
       "doll": {
         "iris": [
-          1.1,
-          1.4
+          1.3,
+          1.7
         ],
         "lash": true,
         "white": true
@@ -894,10 +894,10 @@
       "cell": 7,
       "doll": {
         "iris": [
-          1.2,
-          1.0
+          1.3,
+          1.1
         ],
-        "brow": 30,
+        "brow": 38,
         "white": true
       }
     }
