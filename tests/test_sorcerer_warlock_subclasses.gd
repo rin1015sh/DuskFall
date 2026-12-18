@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 소서러·워락 BG3 하위 클래스(4단계, 1레벨): 용의 혈통 BG3판·야생 마법·폭풍·그림자 / 악마 BG3판·요정·위대한 옛것·주술검사.
+## 소서러·워락 BG3 하위 클래스(4단계, 1레벨): 용의 혈통 BG3판·야생 마법·폭풍·그림자 / 악마 BG3판·요정·고대의 지배자·주술검사.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Combat := preload("res://scripts/rules/combat.gd")

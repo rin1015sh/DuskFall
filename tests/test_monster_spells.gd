@@ -83,7 +83,7 @@ func test_caster_controls_first() -> void:
 func test_ai_area_spell_avoids_hitting_self() -> void:
 	# 감사 D-10: 적 시전자가 붙어 있는 적들에게 화구를 쏴서 자기도 맞았다 — 시전자도 '아군'으로 센다
 	var Builder := load("res://scripts/rules/character_builder.gd")
-	var c: Node = own(Builder.build(Builder.default_spec("sorcerer", 5))["creature"])  # 위저드 기본은 방출학파(주문 조정 — 자기 보호)
+	var c: Node = own(Builder.build(Builder.default_spec("sorcerer", 5))["creature"])  # 위저드 기본은 방출술(주문 조정 — 자기 보호)
 	c.team = "enemy"
 	if not c.spells.has("fireball"):
 		c.spells.append("fireball")

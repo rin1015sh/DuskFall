@@ -338,7 +338,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		if kind == "skill" and spec.get(fid) is Array:
 			for pick: Variant in (spec[fid] as Array).slice(0, int(f.get("count", 1))):
 				if str(pick) in f.get("choices", []):
-					extra_skill.append(str(pick))  # 여러 개 고르기(지식 학파 추가 숙련 3)
+					extra_skill.append(str(pick))  # 여러 개 고르기(전승학파 추가 숙련 3)
 			continue
 		if kind == "spell" and spec.get(fid) is Array:
 			continue  # 고른 주문(마법의 발견): 아래 주문 단계에서 항상 준비로
@@ -452,7 +452,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		innate_grants.append_array(gr.get("innate_spells", []))  # 긴 휴식마다 슬롯 없이 1회(워락 영창·깊어진 계약 — BG3)
 		for k: String in gr.get("always_prepared", {}):
 			if c.feature_level(str(g[0])) >= int(k):
-				grant_spells.append_array(gr["always_prepared"][k])  # 선택에 따른 항상 준비(대지 회합 주문)
+				grant_spells.append_array(gr["always_prepared"][k])  # 선택에 따른 항상 준비(땅의 회합 주문)
 		for sk: String in gr.get("skill_bonus_ability", {}):
 			skill_bonus_ability[sk] = str(gr["skill_bonus_ability"][sk])  # 원초의 질서 마법사: 비전·자연 + 지혜
 		if int(gr.get("darkvision_tiles", 0)) > c.darkvision_tiles:

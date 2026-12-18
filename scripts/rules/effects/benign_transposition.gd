@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 선한 자리바꿈(소환학파 6레벨, BG3): 행동, 6칸 안 빈 칸으로 순간 이동하거나 아군과 자리를 바꾼다. 긴 휴식 1회(소환학파 주문을 쓰면 되찾음).
+## 선한 자리바꿈(창조술 6레벨, BG3): 행동, 6칸 안 빈 칸으로 순간 이동하거나 아군과 자리를 바꾼다. 긴 휴식 1회(창조술 주문을 쓰면 되찾음).
 func is_implemented() -> bool:
 	return true
 

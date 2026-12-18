@@ -323,7 +323,7 @@
       "id": "abjurer",
       "glyph": "shield",
       "name": {
-        "ko": "방호학파",
+        "ko": "방호술",
         "en": "Abjurer"
       },
       "level": 2,
@@ -332,14 +332,14 @@
         {
           "id": "abjurer_savant",
           "name": {
-            "ko": "방호학파 학자",
+            "ko": "방호술 학자",
             "en": "Abjurer Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "abjuration"
           },
-          "notes_ko": "BG3: 방호학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 방호술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -353,7 +353,7 @@
             "arcane_ward"
           ],
           "resource": "arcane_ward",
-          "notes_ko": "BG3: 결계 충전 = 위저드 레벨 × 2(긴 휴식), 방호학파 주문을 쓰면 주문 레벨만큼 더. 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.",
+          "notes_ko": "BG3: 결계 충전 = 위저드 레벨 × 2(긴 휴식), 방호술 주문을 쓰면 주문 레벨만큼 더. 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.",
           "source": "original"
         },
         {
@@ -387,7 +387,7 @@
       "id": "conjurer",
       "glyph": "orb",
       "name": {
-        "ko": "소환학파",
+        "ko": "창조술",
         "en": "Conjurer"
       },
       "level": 2,
@@ -396,14 +396,14 @@
         {
           "id": "conjurer_savant",
           "name": {
-            "ko": "소환학파 학자",
+            "ko": "창조술 학자",
             "en": "Conjurer Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "conjuration"
           },
-          "notes_ko": "BG3: 소환학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 창조술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -440,7 +440,7 @@
           "icon": "statuses/haste.webp",
           "glyph": "swap",
           "explore": true,
-          "notes_ko": "BG3: 행동, 6칸 안 빈 칸으로 순간 이동하거나 아군과 자리 바꾸기. 긴 휴식 1회, 소환학파 주문을 쓰면 되찾는다.",
+          "notes_ko": "BG3: 행동, 6칸 안 빈 칸으로 순간 이동하거나 아군과 자리 바꾸기. 긴 휴식 1회, 창조술 주문을 쓰면 되찾는다.",
           "source": "original"
         },
         {
@@ -453,7 +453,7 @@
           "caps": [
             "focused_conjuration"
           ],
-          "notes_ko": "BG3: 피해로 소환학파 주문 집중이 깨지지 않는다.",
+          "notes_ko": "BG3: 피해로 창조술 주문 집중이 깨지지 않는다.",
           "source": "original"
         }
       ]
@@ -462,7 +462,7 @@
       "id": "diviner",
       "glyph": "eye",
       "name": {
-        "ko": "예언학파",
+        "ko": "예지술",
         "en": "Diviner"
       },
       "level": 2,
@@ -471,14 +471,14 @@
         {
           "id": "diviner_savant",
           "name": {
-            "ko": "예언학파 학자",
+            "ko": "예지술 학자",
             "en": "Diviner Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "divination"
           },
-          "notes_ko": "BG3: 예언학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 예지술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -555,7 +555,7 @@
       "id": "enchanter",
       "glyph": "star",
       "name": {
-        "ko": "환혹학파",
+        "ko": "환혹술",
         "en": "Enchanter"
       },
       "level": 2,
@@ -564,14 +564,14 @@
         {
           "id": "enchanter_savant",
           "name": {
-            "ko": "환혹학파 학자",
+            "ko": "환혹술 학자",
             "en": "Enchanter Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "enchantment"
           },
-          "notes_ko": "BG3: 환혹학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 환혹술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -613,7 +613,7 @@
           "caps": [
             "split_enchantment"
           ],
-          "notes_ko": "BG3: 한 생물만 노리는 환혹학파 주문이 가장 가까운 다른 적에게도.",
+          "notes_ko": "BG3: 한 생물만 노리는 환혹술 주문이 가장 가까운 다른 적에게도.",
           "source": "original"
         }
       ]
@@ -622,7 +622,7 @@
       "id": "evoker",
       "glyph": "fireball",
       "name": {
-        "ko": "방출학파",
+        "ko": "방출술",
         "en": "Evoker"
       },
       "level": 2,
@@ -631,14 +631,14 @@
         {
           "id": "evoker_savant",
           "name": {
-            "ko": "방출학파 학자",
+            "ko": "방출술 학자",
             "en": "Evoker Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "evocation"
           },
-          "notes_ko": "BG3: 방출학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 방출술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -651,7 +651,7 @@
           "caps": [
             "sculpt_spells"
           ],
-          "notes_ko": "BG3: 방출학파 주문의 아군 모두 자동 성공·피해 없음.",
+          "notes_ko": "BG3: 방출술 주문의 아군 모두 자동 성공·피해 없음.",
           "source": "original"
         },
         {
@@ -677,7 +677,7 @@
           "caps": [
             "evocation_add_mod"
           ],
-          "notes_ko": "방출학파 주문 피해 + 지능 수정치.",
+          "notes_ko": "방출술 주문 피해 + 지능 수정치.",
           "source": "original"
         }
       ]
@@ -686,7 +686,7 @@
       "id": "illusionist",
       "glyph": "mask",
       "name": {
-        "ko": "환영학파",
+        "ko": "환영술",
         "en": "Illusionist"
       },
       "level": 2,
@@ -695,14 +695,14 @@
         {
           "id": "illusionist_savant",
           "name": {
-            "ko": "환영학파 학자",
+            "ko": "환영술 학자",
             "en": "Illusionist Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "illusion"
           },
-          "notes_ko": "BG3: 환영학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 환영술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -760,7 +760,7 @@
       "id": "necromancer",
       "glyph": "skull",
       "name": {
-        "ko": "사령학파",
+        "ko": "사령술",
         "en": "Necromancer"
       },
       "level": 2,
@@ -769,14 +769,14 @@
         {
           "id": "necromancer_savant",
           "name": {
-            "ko": "사령학파 학자",
+            "ko": "사령술 학자",
             "en": "Necromancer Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "necromancy"
           },
-          "notes_ko": "BG3: 사령학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 사령술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -789,7 +789,7 @@
           "caps": [
             "grim_harvest"
           ],
-          "notes_ko": "BG3: 턴마다 한 번, 주문으로 생물을 쓰러뜨리면 슬롯 레벨 × 2(사령학파 × 3) 회복(언데드·구조물 제외).",
+          "notes_ko": "BG3: 턴마다 한 번, 주문으로 생물을 쓰러뜨리면 슬롯 레벨 × 2(사령술 × 3) 회복(언데드·구조물 제외).",
           "source": "original"
         },
         {
@@ -829,7 +829,7 @@
       "id": "transmuter",
       "glyph": "swap",
       "name": {
-        "ko": "변환학파",
+        "ko": "변환술",
         "en": "Transmuter"
       },
       "level": 2,
@@ -838,14 +838,14 @@
         {
           "id": "transmuter_savant",
           "name": {
-            "ko": "변환학파 학자",
+            "ko": "변환술 학자",
             "en": "Transmuter Savant"
           },
           "level": 2,
           "grants": {
             "scribe_discount": "transmutation"
           },
-          "notes_ko": "BG3: 변환학파 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
+          "notes_ko": "BG3: 변환술 학파 주문을 두루마리에서 옮겨 적는 비용 절반(25gp/레벨).",
           "source": "original"
         },
         {
@@ -943,7 +943,7 @@
       "id": "bladesinger",
       "glyph": "sweep",
       "name": {
-        "ko": "검무가",
+        "ko": "칼날 노래",
         "en": "Blade Dancer"
       },
       "level": 2,
@@ -996,7 +996,7 @@
         {
           "id": "bladesinger_extra_attack",
           "name": {
-            "ko": "추가 공격(검무가)",
+            "ko": "추가 공격(칼날 노래)",
             "en": "Extra Attack (Blade Dancer)"
           },
           "level": 6,

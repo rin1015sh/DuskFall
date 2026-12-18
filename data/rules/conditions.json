@@ -2393,7 +2393,7 @@
           "value": "advantage"
         }
       ],
-      "notes_ko": "분신 소환(속임 영역): 이 생물을 노린 공격 유리.",
+      "notes_ko": "분신 소환(기만 권역): 이 생물을 노린 공격 유리.",
       "source": "original"
     },
     {
@@ -2435,7 +2435,7 @@
         "incapacitated": true
       },
       "default_duration_turns": 2,
-      "notes_ko": "최면의 시선(환혹학파): 매혹 + 무력화. 피해를 받으면 풀린다.",
+      "notes_ko": "최면의 시선(환혹술): 매혹 + 무력화. 피해를 받으면 풀린다.",
       "source": "original"
     },
     {
@@ -2454,7 +2454,7 @@
           "add": 2
         }
       ],
-      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환술): 긴 휴식까지.",
       "source": "original"
     },
     {
@@ -2475,7 +2475,7 @@
           ]
         }
       ],
-      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환술): 긴 휴식까지.",
       "source": "original"
     },
     {
@@ -2496,7 +2496,7 @@
           ]
         }
       ],
-      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환술): 긴 휴식까지.",
       "source": "original"
     },
     {
@@ -2517,7 +2517,7 @@
           ]
         }
       ],
-      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환술): 긴 휴식까지.",
       "source": "original"
     },
     {
@@ -2538,7 +2538,7 @@
           ]
         }
       ],
-      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환술): 긴 휴식까지.",
       "source": "original"
     },
     {
@@ -2559,7 +2559,7 @@
           ]
         }
       ],
-      "notes_ko": "변환술사의 돌(변환학파): 긴 휴식까지.",
+      "notes_ko": "변환술사의 돌(변환술): 긴 휴식까지.",
       "source": "original"
     },
     {
@@ -2655,7 +2655,7 @@
           }
         ]
       },
-      "notes_ko": "공생체(균사 회합): 무기·맨손 명중 사령 1d6. 임시 HP가 다 하면 끝.",
+      "notes_ko": "공생체(포자의 회합): 무기·맨손 명중 사령 1d6. 임시 HP가 다 하면 끝.",
       "source": "original"
     },
     {
@@ -2701,7 +2701,7 @@
       "id": "defensive_flourish",
       "icon": "shield_wall",
       "name": {
-        "ko": "방어 묘기",
+        "ko": "방어적 기만 공격",
         "en": "Defensive Flourish"
       },
       "category": "combat",

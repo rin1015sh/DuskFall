@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 팔라딘 BG3 맹세(4단계, 3레벨): 헌신 BG3판·고대인·복수·왕관·맹세 파기자.
+## 팔라딘 BG3 맹세(4단계, 3레벨): 헌신 BG3판·고대인·복수·왕관·맹세파기자.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Combat := preload("res://scripts/rules/combat.gd")

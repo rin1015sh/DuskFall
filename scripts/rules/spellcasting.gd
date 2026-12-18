@@ -173,12 +173,12 @@ static func _twin_target(world: Dictionary, caster: Node, spell: Dictionary, aim
 	return best
 
 
-## 내성 효과에서 보호할 아군: 신중한 주문(소서러) + 주문 조정(능력 태그 sculpt_spells — 방출학파 6레벨: 방출학파 주문, 1 + 주문 레벨명).
+## 내성 효과에서 보호할 아군: 신중한 주문(소서러) + 주문 조정(능력 태그 sculpt_spells — 방출술 6레벨: 방출술 주문, 1 + 주문 레벨명).
 static func _protected_targets(caster: Node, spell: Dictionary, targets: Array, opts: Dictionary) -> Array:
 	var out: Array = _careful_targets(caster, targets) if opts.get("metamagic", "") == "careful" else []
 	if caster.has_cap("sculpt_spells") and str(spell.get("school", "")) == "evocation":
 		var allies: Array = targets.filter(func(t: Node) -> bool: return not t in out and (t == caster or not t.is_hostile_to(caster)))
-		out.append_array(allies)  # 주문 조정(BG3): 방출학파 주문의 아군 모두 자동 성공·피해 없음
+		out.append_array(allies)  # 주문 조정(BG3): 방출술 주문의 아군 모두 자동 성공·피해 없음
 	return out
 
 
@@ -189,7 +189,7 @@ static func _mm_cost(caster: Node, spell: Dictionary) -> String:
 	if metamagic_for(caster, spell) == "quickened":
 		return "bonus"
 	if str(spell.get("id", "")) in caster.get_meta("bonus_action_spells", []):
-		return "bonus"  # 개선된 하급환영(환영학파): 보너스 행동
+		return "bonus"  # 개선된 하급환영(환영술): 보너스 행동
 	return _cost(spell)
 
 
@@ -228,7 +228,7 @@ static func scaled_dice(c: Node, spell: Dictionary, dice: String, slot: int) -> 
 	return out
 
 
-## 주문 피해 주사위 = 올려 쓴 주사위 + 기능 보너스(강력한 주문 시전: 소마법 + 주문 능력, 강력한 방출: 방출학파 + 주문 능력).
+## 주문 피해 주사위 = 올려 쓴 주사위 + 기능 보너스(강력한 주문 시전: 소마법 + 주문 능력, 강력한 방출: 방출술 + 주문 능력).
 static func damage_dice(c: Node, spell: Dictionary, dice: String, slot: int, dtype: String = "") -> String:
 	var out := scaled_dice(c, spell, dice, slot)
 	var b := damage_bonus(c, spell, dtype)
@@ -512,7 +512,7 @@ static func free_cast_feature(c: Node, spell: Dictionary) -> String:
 			continue
 		if str(f.get("free_cast_from", "")) == "subclass":
 			if spell["id"] in c.get_meta("subclass_spells", []):
-				return fid  # 자연 회복(대지 회합 6레벨): 회합 주문 하나
+				return fid  # 자연 회복(땅의 회합 6레벨): 회합 주문 하나
 			continue
 		var cls := RulesDB.get_entry("class", str(c.feature_class.get(fid, c.class_id)))
 		if str(cls.get("spellcasting", {}).get("list", "")) in spell.get("classes", []):
@@ -638,9 +638,9 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 	if r.get("ok", false) and int(RulesDB.get_entry("spell", spell_id).get("level", 0)) > 0:
 		var sch := str(RulesDB.get_entry("spell", spell_id).get("school", ""))
 		if sch == "abjuration" and caster.has_cap("arcane_ward") and caster.resources.has("arcane_ward"):
-			caster.resources["arcane_ward"]["current"] = int(caster.resources["arcane_ward"]["current"]) + int(opts.get("slot", RulesDB.get_entry("spell", spell_id)["level"]))  # 비전 방호: 방호학파 주문 레벨만큼
+			caster.resources["arcane_ward"]["current"] = int(caster.resources["arcane_ward"]["current"]) + int(opts.get("slot", RulesDB.get_entry("spell", spell_id)["level"]))  # 비전 방호: 방호술 주문 레벨만큼
 		if sch == "conjuration" and caster.resources.has("benign_transposition"):
-			caster.resources["benign_transposition"]["current"] = caster.resources["benign_transposition"]["max"]  # 선한 자리바꿈: 소환학파 주문으로 되찾음
+			caster.resources["benign_transposition"]["current"] = caster.resources["benign_transposition"]["max"]  # 선한 자리바꿈: 창조술 주문으로 되찾음
 	if had:
 		caster.set_meta("casting_ability", prev)
 	elif is_instance_valid(caster):
@@ -774,7 +774,7 @@ static func resolve_effects(ctx: Dictionary) -> Dictionary:
 					if e["type"] != "damage":
 						SpellEffects.apply_effect(ctx, t, e)
 			elif r["valid"] and level_of(spell) == 0 and caster.has_cap("cantrip_half_on_miss"):
-				# 강력한 소마법(방출학파 3레벨): 빗나가도 절반 피해, 추가 효과 없음
+				# 강력한 소마법(방출술 3레벨): 빗나가도 절반 피해, 추가 효과 없음
 				var half: Array = []
 				for p: Dictionary in atk["damage"]:
 					half.append({"amount": Dice.roll(p["dice"], "강력한 소마법")["total"], "damage_type": p["damage_type"], "multiplier": 0.5})

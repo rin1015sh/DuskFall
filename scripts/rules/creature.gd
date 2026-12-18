@@ -416,7 +416,7 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 	if dead or is_condition_immune(id) or creature_type in def.get("immune_creature_types", []):
 		return false
 	if source is Node and str(source.creature_type) in get_meta("condition_immunity_from", {}).get(id, []):
-		return false  # 자연의 결계(대지 회합): 원소·요정이 거는 매혹·공포 면역
+		return false  # 자연의 결계(땅의 회합): 원소·요정이 거는 매혹·공포 면역
 	for other: String in def.get("combines", {}):
 		if has_condition(other):
 			remove_condition(other)  # 상태 조합(BG3 냉기 + 젖음 → 빙결): 둘 다 없어지고 결과 상태가 걸린다

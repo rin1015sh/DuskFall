@@ -282,7 +282,7 @@
       "id": "land",
       "glyph": "mountain",
       "name": {
-        "ko": "대지 회합",
+        "ko": "땅의 회합",
         "en": "Circle of the Land"
       },
       "level": 2,
@@ -324,7 +324,7 @@
         {
           "id": "circle_land_spells",
           "name": {
-            "ko": "대지 회합 주문",
+            "ko": "땅의 회합 주문",
             "en": "Circle of the Land Spells"
           },
           "level": 3,
@@ -548,7 +548,7 @@
       "id": "moon",
       "glyph": "moon",
       "name": {
-        "ko": "월광 회합",
+        "ko": "달의 회합",
         "en": "Circle of the Moonlight"
       },
       "level": 2,
@@ -615,7 +615,7 @@
       "id": "spores",
       "glyph": "spore",
       "name": {
-        "ko": "균사 회합",
+        "ko": "포자의 회합",
         "en": "Circle of Mycelium"
       },
       "level": 2,
@@ -711,7 +711,7 @@
       "id": "stars",
       "glyph": "star",
       "name": {
-        "ko": "별빛 회합",
+        "ko": "별의 회합",
         "en": "Circle of Starlight"
       },
       "level": 2,

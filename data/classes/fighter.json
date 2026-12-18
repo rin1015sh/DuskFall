@@ -2,7 +2,7 @@
   "schema": "class_v1",
   "id": "fighter",
   "name": {
-    "ko": "전사",
+    "ko": "파이터",
     "en": "Fighter"
   },
   "hit_die": 10,
@@ -217,7 +217,7 @@
       "id": "champion",
       "glyph": "crown",
       "name": {
-        "ko": "챔피언",
+        "ko": "투사",
         "en": "Champion"
       },
       "level": 3,
@@ -276,7 +276,7 @@
       "id": "battle_master",
       "glyph": "chevrons",
       "name": {
-        "ko": "전술의 대가",
+        "ko": "전투의 대가",
         "en": "War Tactician"
       },
       "level": 3,
@@ -450,7 +450,7 @@
       "id": "eldritch_knight",
       "glyph": "rune",
       "name": {
-        "ko": "비전 기사",
+        "ko": "비술 기사",
         "en": "Arcane Knight"
       },
       "level": 3,
@@ -500,7 +500,7 @@
         {
           "id": "ek_spellcasting",
           "name": {
-            "ko": "주문 시전(비전 기사)",
+            "ko": "주문 시전(비술 기사)",
             "en": "Spellcasting (Arcane Knight)"
           },
           "level": 3,

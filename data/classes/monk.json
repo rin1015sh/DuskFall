@@ -743,7 +743,7 @@
       "id": "four_elements",
       "glyph": "orb",
       "name": {
-        "ko": "사대 원소의 길",
+        "ko": "사원소의 길",
         "en": "Way of the Four Elements"
       },
       "level": 3,
@@ -1256,7 +1256,7 @@
       "id": "drunken_master",
       "glyph": "drops",
       "name": {
-        "ko": "술 취한 달인의 길",
+        "ko": "취권 달인의 길",
         "en": "Way of the Drunken Master"
       },
       "level": 3,

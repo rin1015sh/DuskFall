@@ -115,7 +115,7 @@ func test_ranger() -> void:
 
 func test_default_armor_fits_subclass() -> void:
 	var life := _pc("cleric", 3)
-	assert_eq(str(life.get_meta("armor")), "chain_mail", "생명 영역은 중갑 숙련 — 사슬 갑옷 그대로")
+	assert_eq(str(life.get_meta("armor")), "chain_mail", "생명 권역은 중갑 숙련 — 사슬 갑옷 그대로")
 	var death := _pc("cleric", 3, {"subclass": "death"})
 	assert_false(death.has_condition("armor_unproficient"), "죽음 영역: 숙련 있는 갑옷으로 바뀐다")
 	assert_eq(RulesDB.get_entry("armor", str(death.get_meta("armor")))["category"], "medium")

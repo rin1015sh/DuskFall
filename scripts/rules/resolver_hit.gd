@@ -233,7 +233,7 @@ static func _feature_hit_bonus(attacker: Node, target: Node, atk: Dictionary, re
 			continue
 		var types: Array = hb.get("damage_types", ["radiant"])
 		if types == ["weapon"]:
-			types = [str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"]  # 전장 영역: 무기 피해 종류
+			types = [str(atk["damage"][0]["damage_type"]) if not atk.get("damage", []).is_empty() else "bludgeoning"]  # 전쟁 권역: 무기 피해 종류
 		var dtype := str(types[0])
 		for t: String in types:
 			if not t in target.damage_immunities and not t in target.damage_resistances:

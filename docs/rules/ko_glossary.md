@@ -271,3 +271,67 @@
 | capabilities.json | Portent | 예지 | 전조 |
 | capabilities.json | Potent Cantrip | 강력한 소마법(BG3) | 강력한 소마법 |
 | choice_options.json | Distant Spell | 원거리 주문 | 원격 주문 |
+
+## 4차: 클래스·하위 직업·무기 기술(47개)
+
+출처: BG3 클래스 문서의 하위 직업 제목(`권역`·`회합`·`술` 등)과 무기 기술·기만 공격 표기. 하위 직업은 id로 대응. 파이터는 클래스 이름도 BG3 표기. 하위 직업 이름이 다른 이름과 겹치는 말(그림자 검·챔피언 등)은 본문을 손대지 않았다.
+
+| 파일 | 영문 | 이전 | 정식 |
+| --- | --- | --- | --- |
+| bard.json | College of Lore | 지식 학파 | 전승학파 |
+| bard.json | College of Daring | 용맹 학파 | 용맹학파 |
+| bard.json | College of Blades | 칼날 학파 | 검술학파 |
+| bard.json | College of Allure | 매혹 학파 | 요술학파 |
+| cleric.json | Life Domain | 생명 영역 | 생명 권역 |
+| cleric.json | Dawn Domain | 새벽 영역 | 빛 권역 |
+| cleric.json | Lore Domain | 앎 영역 | 지식 권역 |
+| cleric.json | Wild Domain | 숲 영역 | 자연 권역 |
+| cleric.json | Storm Domain | 뇌우 영역 | 폭풍 권역 |
+| cleric.json | Guile Domain | 속임 영역 | 기만 권역 |
+| cleric.json | Battle Domain | 전장 영역 | 전쟁 권역 |
+| cleric.json | Grave Domain | 종말 영역 | 죽음 권역 |
+| druid.json | Circle of the Land | 대지 회합 | 땅의 회합 |
+| druid.json | Circle of the Moonlight | 월광 회합 | 달의 회합 |
+| druid.json | Circle of Mycelium | 균사 회합 | 포자의 회합 |
+| druid.json | Circle of Starlight | 별빛 회합 | 별의 회합 |
+| fighter.json | Champion | 챔피언 | 투사 |
+| fighter.json | War Tactician | 전술의 대가 | 전투의 대가 |
+| fighter.json | Arcane Knight | 비전 기사 | 비술 기사 |
+| monk.json | Way of the Four Elements | 사대 원소의 길 | 사원소의 길 |
+| monk.json | Way of the Drunken Master | 술 취한 달인의 길 | 취권 달인의 길 |
+| paladin.json | Oath of the Ancients | 고대인의 맹세 | 선조의 맹세 |
+| paladin.json | Oathbreaker | 맹세 파기자 | 맹세파기자 |
+| rogue.json | Arcane Rogue | 비전 사기꾼 | 비전 괴도 |
+| rogue.json | Shadowblade | 그림자 검 | 암살자 |
+| rogue.json | Daredevil | 허세꾼 | 칼잡이 |
+| sorcerer.json | Storm Sorcery | 폭풍 마법 | 폭풍 술사 |
+| warlock.json | Fiend Patron | 악마 후원자 | 마족 |
+| warlock.json | The Archfey | 요정 후원자 | 대요정 |
+| warlock.json | The Great Old One | 위대한 옛것 | 고대의 지배자 |
+| warlock.json | The Hexblade | 주술검사 | 주술 칼날 |
+| wizard.json | Abjurer | 방호학파 | 방호술 |
+| wizard.json | Conjurer | 소환학파 | 창조술 |
+| wizard.json | Diviner | 예언학파 | 예지술 |
+| wizard.json | Enchanter | 환혹학파 | 환혹술 |
+| wizard.json | Evoker | 방출학파 | 방출술 |
+| wizard.json | Illusionist | 환영학파 | 환영술 |
+| wizard.json | Necromancer | 사령학파 | 사령술 |
+| wizard.json | Transmuter | 변환학파 | 변환술 |
+| wizard.json | Blade Dancer | 검무가 | 칼날 노래 |
+| fighter.json | Fighter | 전사 | 파이터 |
+| weapon_actions.json | Disarming Strike | 무장 해제 공격 | 무장 해제 일격 |
+| weapon_actions.json | Riposte | 반격 | 응수 |
+| weapon_actions.json | Defensive Flourish | 방어 묘기 | 방어적 기만 공격 |
+| weapon_actions.json | Slashing Flourish | 베기 묘기 | 격렬한 기만 공격 |
+| weapon_actions.json | Mobile Flourish | 이동 묘기 | 기동적 기만 공격 |
+| conditions.json | Defensive Flourish | 방어 묘기 | 방어적 기만 공격 |
+
+## 확인하지 못해 바꾸지 않은 것 (2026-12-18 기준)
+
+BG3 한국어판 문서에 없고 웹에서 정식 번역을 확인할 수 없었다. 추측으로 바꾸지 않고 그대로 뒀다.
+
+- BG3에 없는 주문 약 140개(경보·점술·비전 시전자의 마법 오라 등)
+- SRD 5.2 신규 클래스 기능·하위 직업 기능(야생의 심장의 길·광휘 등) 약 360개
+- 배경 12개, 아이템 884개(BG3 아이템 이름을 바꿔 만든 우리 고유 이름이라 대응하는 정식 이름이 없다), 몬스터, 퀘스트
+- 상태이상 중 우리가 이름 붙인 것(젖음·출혈·무기 놓침 등)
+- 핵심 규칙 용어(기회 공격·반응·주문 내성 DC 등)는 BG3 표기(허점 공격·대응·주문 내성 난이도)와 다르지만 일반 D&D 한국어 용어이므로 그대로 뒀다.

@@ -65,7 +65,7 @@ func test_cleric_level8_divine_strike_and_potent_spellcasting() -> void:
 	Dice.force([19])
 	var res := Resolver.attack(war, foe, Combat.build_weapon_attack(war, war.weapon("main")), w["grid"].attack_context(war, foe))
 	var wtype := str(Combat.weapon_data(war.weapon("main"))["damage_type"])
-	assert_true(res["extra_damage"].any(func(e: Dictionary) -> bool: return e["dice"] == "1d8" and e["damage_type"] == wtype), "전장 영역: 무기 피해 종류 1d8")
+	assert_true(res["extra_damage"].any(func(e: Dictionary) -> bool: return e["dice"] == "1d8" and e["damage_type"] == wtype), "전쟁 권역: 무기 피해 종류 1d8")
 	Dice.force([19])
 	var res2 := Resolver.attack(war, foe, Combat.build_weapon_attack(war, war.weapon("main")), w["grid"].attack_context(war, foe))
 	assert_false(res2["extra_damage"].any(func(e: Dictionary) -> bool: return e["dice"] == "1d8"), "턴당 1회")

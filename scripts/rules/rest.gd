@@ -34,7 +34,7 @@ static func blocked_reason(world: Dictionary, party: Array) -> String:
 # ---------- 짧은 휴식 ----------
 
 ## 짧은 휴식: 긴 휴식 사이 2회, 활성 파티원 HP를 최대치 절반만큼 회복, 짧은 휴식 자원 회복, 1시간 경과.
-## 예지 주사위 굴리기(예언학파)
+## 예지 주사위 굴리기(예지술)
 static func roll_portent(c: Node, n: int) -> Array:
 	var out: Array = []
 	for i in maxi(0, n):
@@ -215,7 +215,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 	if world.has("grid"):
 		for o: Node in world["grid"].creatures():
 			if o.has_meta("controlled_from_team"):
-				o.team = str(o.get_meta("controlled_from_team"))  # 언데드 조종(맹세 파기자): 긴 휴식까지
+				o.team = str(o.get_meta("controlled_from_team"))  # 언데드 조종(맹세파기자): 긴 휴식까지
 				o.remove_meta("controlled_from_team")
 	var bags := _bags(world)
 	for c: Node in everyone:

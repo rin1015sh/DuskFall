@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 요정의 존재감(요정 후원자 1레벨, BG3): 행동, 짧은 휴식 1회. 2칸(3m) 안 적 지혜 내성(주문 DC) 실패 시 1턴 매혹 또는 공포(설정 fey_presence).
+## 요정의 존재감(대요정 1레벨, BG3): 행동, 짧은 휴식 1회. 2칸(3m) 안 적 지혜 내성(주문 DC) 실패 시 1턴 매혹 또는 공포(설정 fey_presence).
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 

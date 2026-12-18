@@ -64,7 +64,7 @@ static func spell_resistance(c: Node) -> bool:
 	return false
 
 
-## 증오의 오라(aura melee_bonus_types — 맹세 파기자 7레벨, BG3): 주인과 범위 안 그 종류(악마·언데드 — 적 포함) 생물의 근접 무기 피해 + 주인 매력 수정치.
+## 증오의 오라(aura melee_bonus_types — 맹세파기자 7레벨, BG3): 주인과 범위 안 그 종류(악마·언데드 — 적 포함) 생물의 근접 무기 피해 + 주인 매력 수정치.
 static func melee_bonus(attacker: Node) -> int:
 	var grid := _grid()
 	if grid == null or not grid.creatures().has(attacker):

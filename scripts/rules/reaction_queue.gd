@@ -200,7 +200,7 @@ func _on_before_attack_roll(res: Dictionary) -> void:
 				res["disadvantage"].append("섬광")
 				Dice.log_text("%s 방호의 불길: %s의 공격이 불리" % [o.label(), attacker.label()])):
 				break
-	# 본능적 매혹(환혹학파 6레벨, trigger attacked_charm + 자원): 나를 공격하는 적이 지혜 내성(유리)에 실패하면 1턴 매혹, 그 공격은 빗나간다
+	# 본능적 매혹(환혹술 6레벨, trigger attacked_charm + 자원): 나를 공격하는 적이 지혜 내성(유리)에 실패하면 1턴 매혹, 그 공격은 빗나간다
 	var cf := _trigger_feature(target, "attacked_charm")
 	if cf != "" and target.can_react() and target.is_hostile_to(attacker):
 		var crid := str(target.feature_data[cf].get("resource", ""))
@@ -393,7 +393,7 @@ func miss_bonus(res: Dictionary) -> void:
 			return
 
 
-## 전투의 고양감(용맹 학파): 받은 영감(params.combat)으로 맞을 공격을 AC로 막을 수 있으면 자동으로 쓴다(반응 아님).
+## 전투의 고양감(용맹학파): 받은 영감(params.combat)으로 맞을 공격을 AC로 막을 수 있으면 자동으로 쓴다(반응 아님).
 func _combat_inspiration_ac(res: Dictionary) -> void:
 	var t: Node = res["target"]
 	var inst: Dictionary = t.condition_instance("bardic_inspiration")
@@ -408,7 +408,7 @@ func _combat_inspiration_ac(res: Dictionary) -> void:
 	Dice.log_text("%s 전투의 고양감: AC +%d" % [t.label(), n])
 
 
-## 착시적 자아(환영학파 10레벨, trigger self_hit_any + 자원): 나를 맞힌 공격을 반응으로 빗나가게 한다.
+## 착시적 자아(환영술 10레벨, trigger self_hit_any + 자원): 나를 맞힌 공격을 반응으로 빗나가게 한다.
 func _illusory_self(res: Dictionary) -> void:
 	var t: Node = res["target"]
 	var fid := _trigger_feature(t, "self_hit_any")
@@ -728,7 +728,7 @@ func _divine_allegiance(t: Node, amount: int) -> void:
 			return
 
 
-## 안개 탈출(요정 후원자 6레벨, BG3 — 능력 태그 misty_escape + 자원): 피해를 받으면 반응으로 2턴 투명(공격하면 풀림).
+## 안개 탈출(대요정 6레벨, BG3 — 능력 태그 misty_escape + 자원): 피해를 받으면 반응으로 2턴 투명(공격하면 풀림).
 ## [변형] 다음 턴 무료 안개 걸음은 생략.
 func _misty_escape(t: Node) -> void:
 	if t.dead or t.hp <= 0 or not t.has_cap("misty_escape") or t.resource("misty_escape") <= 0 or not world.has("grid"):

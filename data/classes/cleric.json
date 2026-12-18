@@ -285,7 +285,7 @@
       "id": "life",
       "glyph": "heal_cross",
       "name": {
-        "ko": "생명 영역",
+        "ko": "생명 권역",
         "en": "Life Domain"
       },
       "level": 1,
@@ -390,7 +390,7 @@
       "id": "light",
       "glyph": "sun",
       "name": {
-        "ko": "새벽 영역",
+        "ko": "빛 권역",
         "en": "Dawn Domain"
       },
       "level": 1,
@@ -484,7 +484,7 @@
       "id": "knowledge",
       "glyph": "rune",
       "name": {
-        "ko": "앎 영역",
+        "ko": "지식 권역",
         "en": "Lore Domain"
       },
       "level": 1,
@@ -624,7 +624,7 @@
       "id": "nature",
       "glyph": "leaf",
       "name": {
-        "ko": "숲 영역",
+        "ko": "자연 권역",
         "en": "Wild Domain"
       },
       "level": 1,
@@ -728,7 +728,7 @@
       "id": "tempest",
       "glyph": "bolt",
       "name": {
-        "ko": "뇌우 영역",
+        "ko": "폭풍 권역",
         "en": "Storm Domain"
       },
       "level": 1,
@@ -872,7 +872,7 @@
       "id": "trickery",
       "glyph": "mask",
       "name": {
-        "ko": "속임 영역",
+        "ko": "기만 권역",
         "en": "Guile Domain"
       },
       "level": 1,
@@ -976,7 +976,7 @@
       "id": "war",
       "glyph": "sword",
       "name": {
-        "ko": "전장 영역",
+        "ko": "전쟁 권역",
         "en": "Battle Domain"
       },
       "level": 1,
@@ -1102,7 +1102,7 @@
       "id": "death",
       "glyph": "skull",
       "name": {
-        "ko": "종말 영역",
+        "ko": "죽음 권역",
         "en": "Grave Domain"
       },
       "level": 1,

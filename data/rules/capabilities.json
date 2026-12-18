@@ -557,7 +557,7 @@
         "ko": "강력한 방출",
         "en": "Empowered Evocation"
       },
-      "note_ko": "방출학파 주문 피해 + 주문 능력 수정치(spellcasting.damage_dice)",
+      "note_ko": "방출술 주문 피해 + 주문 능력 수정치(spellcasting.damage_dice)",
       "source": "original"
     },
     {
@@ -566,7 +566,7 @@
         "ko": "주문 조정",
         "en": "Sculpt Spells"
       },
-      "note_ko": "방출학파 내성 주문에서 아군 1 + 주문 레벨명 자동 성공·피해 없음(spellcasting._protected_targets)",
+      "note_ko": "방출술 내성 주문에서 아군 1 + 주문 레벨명 자동 성공·피해 없음(spellcasting._protected_targets)",
       "source": "original"
     },
     {
@@ -1142,7 +1142,7 @@
         "ko": "집중된 소환",
         "en": "Focused Conjuration"
       },
-      "note_ko": "피해로 소환학파 집중이 깨지지 않음",
+      "note_ko": "피해로 창조술 집중이 깨지지 않음",
       "source": "original"
     },
     {
@@ -1169,7 +1169,7 @@
         "ko": "분할 환혹술",
         "en": "Split Enchantment"
       },
-      "note_ko": "단일 대상 환혹학파 주문을 한 생물 더",
+      "note_ko": "단일 대상 환혹술 주문을 한 생물 더",
       "source": "original"
     },
     {

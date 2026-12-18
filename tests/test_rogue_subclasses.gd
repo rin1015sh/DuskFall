@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 로그 BG3 서브클래스(4단계): 도둑 BG3판·비전 사기꾼·그림자 검(암살자)·허세꾼(스워시버클러).
+## 로그 BG3 서브클래스(4단계): 도둑 BG3판·비전 괴도·그림자 검(암살자)·칼잡이(스워시버클러).
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Actions := preload("res://scripts/rules/actions.gd")

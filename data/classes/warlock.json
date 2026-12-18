@@ -941,7 +941,7 @@
       "id": "fiend",
       "glyph": "flame",
       "name": {
-        "ko": "악마 후원자",
+        "ko": "마족",
         "en": "Fiend Patron"
       },
       "level": 1,
@@ -1099,7 +1099,7 @@
       "id": "archfey",
       "glyph": "feather",
       "name": {
-        "ko": "요정 후원자",
+        "ko": "대요정",
         "en": "The Archfey"
       },
       "level": 1,
@@ -1129,7 +1129,7 @@
         {
           "id": "archfey_spells",
           "name": {
-            "ko": "요정 후원자 주문",
+            "ko": "대요정 주문",
             "en": "Archfey Spells"
           },
           "level": 1,
@@ -1214,7 +1214,7 @@
       "id": "great_old_one",
       "glyph": "tentacle",
       "name": {
-        "ko": "위대한 옛것",
+        "ko": "고대의 지배자",
         "en": "The Great Old One"
       },
       "level": 1,
@@ -1244,7 +1244,7 @@
         {
           "id": "goo_spells",
           "name": {
-            "ko": "위대한 옛것 주문",
+            "ko": "고대의 지배자 주문",
             "en": "Great Old One Spells"
           },
           "level": 1,
@@ -1303,7 +1303,7 @@
       "id": "hexblade",
       "glyph": "sword",
       "name": {
-        "ko": "주술검사",
+        "ko": "주술 칼날",
         "en": "The Hexblade"
       },
       "level": 1,

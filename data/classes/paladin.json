@@ -453,7 +453,7 @@
       "id": "ancients",
       "glyph": "leaf",
       "name": {
-        "ko": "고대인의 맹세",
+        "ko": "선조의 맹세",
         "en": "Oath of the Ancients"
       },
       "level": 1,
@@ -788,7 +788,7 @@
       "id": "oathbreaker",
       "glyph": "skull",
       "name": {
-        "ko": "맹세 파기자",
+        "ko": "맹세파기자",
         "en": "Oathbreaker"
       },
       "level": 1,

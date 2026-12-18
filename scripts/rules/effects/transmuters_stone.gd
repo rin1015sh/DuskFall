@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 변환술사의 돌(변환학파 6레벨, BG3): 행동, 곁의 아군(또는 자신)에게 긴 휴식까지 고른 이득(상시 설정 transmuters_stone) —
+## 변환술사의 돌(변환술 6레벨, BG3): 행동, 곁의 아군(또는 자신)에게 긴 휴식까지 고른 이득(상시 설정 transmuters_stone) —
 ## 속도 +2칸 또는 산·냉기·화염·번개·천둥 저항. 새로 만들면 예전 돌은 사라진다. 긴 휴식 1회.
 const KINDS := ["speed", "acid", "cold", "fire", "lightning", "thunder"]
 

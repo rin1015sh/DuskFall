@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 위저드 BG3 학파(4단계, 2레벨에 고름): 방호·소환·예언·환혹·방출·환영·사령·변환·검무가(칼날노래).
+## 위저드 BG3 학파(4단계, 2레벨에 고름): 방호·소환·예언·환혹·방출·환영·사령·변환·칼날 노래(칼날노래).
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -34,7 +34,7 @@ func test_abjurer_ward() -> void:
 	var out := Resolver.apply_damage(c, [{"amount": 8, "damage_type": "fire"}])
 	assert_eq(int(out["total"]), 0, "충전 12가 8을 막는다")
 	assert_eq(c.resource("arcane_ward"), 11, "충전 1 잃음")
-	assert_eq(SpellPrep.learn_cost("shield", c), 25, "방호학파 옮겨 적기 절반")
+	assert_eq(SpellPrep.learn_cost("shield", c), 25, "방호술 옮겨 적기 절반")
 	# 결계 투영
 	var ally := make_creature({"team": "party", "hp_max": 30})
 	var w := make_world(["....."])

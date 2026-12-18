@@ -521,7 +521,7 @@
     {
       "id": "wa_m_disarming_attack",
       "name": {
-        "ko": "무장 해제 공격",
+        "ko": "무장 해제 일격",
         "en": "Disarming Strike"
       },
       "desc": {
@@ -801,7 +801,7 @@
     {
       "id": "wa_m_riposte",
       "name": {
-        "ko": "반격",
+        "ko": "응수",
         "en": "Riposte"
       },
       "desc": {
@@ -1189,7 +1189,7 @@
     {
       "id": "wa_f_defensive",
       "name": {
-        "ko": "방어 묘기",
+        "ko": "방어적 기만 공격",
         "en": "Defensive Flourish"
       },
       "desc": {
@@ -1217,7 +1217,7 @@
     {
       "id": "wa_f_slashing",
       "name": {
-        "ko": "베기 묘기",
+        "ko": "격렬한 기만 공격",
         "en": "Slashing Flourish"
       },
       "desc": {
@@ -1246,7 +1246,7 @@
     {
       "id": "wa_f_mobile",
       "name": {
-        "ko": "이동 묘기",
+        "ko": "기동적 기만 공격",
         "en": "Mobile Flourish"
       },
       "desc": {

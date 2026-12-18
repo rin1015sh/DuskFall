@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 땅의 도움(대지 회합 3레벨, SRD): 행동, 야생 형상 1회. 12칸 안 한 점의 반지름 2칸 구 — 안의 적은 건강 내성(주문 DC)
+## 땅의 도움(땅의 회합 3레벨, SRD): 행동, 야생 형상 1회. 12칸 안 한 점의 반지름 2칸 구 — 안의 적은 건강 내성(주문 DC)
 ## 실패 2d6 사령·성공 절반, 안의 아군 하나(HP 비율이 가장 낮은)는 2d6 회복.
 
 const Resolver := preload("res://scripts/rules/resolver.gd")

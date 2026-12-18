@@ -61,7 +61,7 @@ static func _reliable(c: Node, skill: String, natural: int) -> int:
 	return natural
 
 
-## 능력 태그 dark_ones_blessing(악마 후원자): 적을 0 HP로 만들면(또는 2칸 안에서 누가 만들면) 임시 HP = 매력 + 워락 레벨(최소 1).
+## 능력 태그 dark_ones_blessing(마족): 적을 0 HP로 만들면(또는 2칸 안에서 누가 만들면) 임시 HP = 매력 + 워락 레벨(최소 1).
 static func _dark_ones_blessing(target: Node, opts: Dictionary) -> void:
 	var cands: Array = []
 	var atk: Variant = opts.get("attacker")
@@ -110,7 +110,7 @@ static func _transfer_on_drop(target: Node) -> void:
 			Dice.log_text("%s → %s로 옮김" % [a["def"]["name"]["ko"], best.label()])
 
 
-## 예지(예언학파, 능력 태그 portent — 반응 기능 portent, 반응은 쓰지 않음): 긴 휴식에 굴려 둔 d20(meta portent_values)으로
+## 예지(예지술, 능력 태그 portent — 반응 기능 portent, 반응은 쓰지 않음): 긴 휴식에 굴려 둔 d20(meta portent_values)으로
 ## 12칸 안 생물의 d20을 바꾼다. 자동: 적의 명중을 빗나감으로, 아군의 빗나감을 명중으로 바꿀 수 있는 가장 알맞은 눈을 쓴다.
 static func _diviners(a: Node, b: Variant) -> Array:
 	var rq: Node = EventBus.reaction_queue
@@ -190,7 +190,7 @@ static func _portent_save(res: Dictionary, creature: Node, dc: int, src: Variant
 		return
 
 
-## 비전 방호(방호학파, 능력 태그 arcane_ward — 자원 arcane_ward = 충전): 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.
+## 비전 방호(방호술, 능력 태그 arcane_ward — 자원 arcane_ward = 충전): 받는 피해를 충전만큼(최대 20) 막고 충전 1을 잃는다.
 ## 결계 투영(반응 trigger projected_ward): 6칸 안 아군이 피해를 받으면 반응으로 내 결계가 대신 막는다.
 static func _arcane_ward(target: Node, total: int, out: Dictionary) -> int:
 	if target.has_cap("arcane_ward") and target.resource("arcane_ward") > 0:

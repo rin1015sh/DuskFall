@@ -92,7 +92,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		res["total"] = res["natural"] + res["attack_bonus"] + bonus_dice
 		_decide_hit(res)
 	if not res["hit"] and res["natural"] != 1:
-		Features.hook("on_attack_missed", attacker, {"res": res})  # 비할 데 없는 기술(지식 학파 14레벨) — 스크립트가 total을 고친다
+		Features.hook("on_attack_missed", attacker, {"res": res})  # 비할 데 없는 기술(전승학파 14레벨) — 스크립트가 total을 고친다
 		_decide_hit(res)
 	if not res["hit"] and res["natural"] != 1 and attacker.has_cap("precision_attack") and atk.get("weapon", false) \
 			and str(attacker.options.get("wa_m_precision_attack", "on")) == "on" and attacker.resource("superiority_dice") > 0:
@@ -581,14 +581,14 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 		if src is Node and (t in adept_types(src) or t in src.get_meta("ignore_resistance", [])) and target.resists(t) and not target.immune_to(t) and not target.vulnerable_to(t):
 			v = int(raw[t])  # 원소 통달: 그 원소 저항 무시
 		if src is Node and src.has_meta("casting_spell") and src != target and not target.resists(t) and not target.immune_to(t) and Auras.spell_resistance(target):
-			v = v / 2  # 수호의 오라(고대인의 맹세 7레벨, BG3): 주문 피해 절반(다른 저항과 겹치지 않는다)
+			v = v / 2  # 수호의 오라(선조의 맹세 7레벨, BG3): 주문 피해 절반(다른 저항과 겹치지 않는다)
 		out["by_type"][t] = v
 		total += v
 	out["total"] = total
 	target.set_meta("last_damage_total", total)
 	var psrc: Variant = opts.get("attacker")
 	if target.has_cap("thought_shield") and int(out["by_type"].get("psychic", 0)) > 0 and psrc is Node and psrc != target and not opts.get("reflected", false):
-		apply_damage(psrc, [{"amount": int(out["by_type"]["psychic"]), "damage_type": "psychic"}], {"attacker": target, "reflected": true})  # 생각의 방패(위대한 옛것 10레벨, BG3)
+		apply_damage(psrc, [{"amount": int(out["by_type"]["psychic"]), "damage_type": "psychic"}], {"attacker": target, "reflected": true})  # 생각의 방패(고대의 지배자 10레벨, BG3)
 	var tsrc: Variant = opts.get("attacker")
 	if tsrc is Node and tsrc != target and tsrc.has_cap("thunderbolt_strike") and (int(out["by_type"].get("lightning", 0)) > 0 or int(out["by_type"].get("thunder", 0)) > 0) \
 			and ["tiny", "small", "medium", "large"].has(str(target.size)):
@@ -628,7 +628,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 			var gslot := int(gsrc.get_meta("casting_slot", gsp.get("level", 0)))
 			if gslot > 0:
 				gsrc.turn["grim_harvest_used"] = true
-				heal(gsrc, gslot * (3 if str(gsp.get("school", "")) == "necromancy" else 2), "grim_harvest")  # 암울한 수확(사령학파)
+				heal(gsrc, gslot * (3 if str(gsp.get("school", "")) == "necromancy" else 2), "grim_harvest")  # 암울한 수확(사령술)
 	var parts_text: PackedStringArray = []
 	for t: String in out["by_type"].keys():
 		parts_text.append("%s %d" % [DAMAGE_KO.get(t, t), out["by_type"][t]])
@@ -872,7 +872,7 @@ static func _save_setup(creature: Node, ability: String, dc: int, opts: Dictiona
 static func concentration_check(creature: Node, damage: int, attacker: Variant = null) -> Dictionary:
 	var held := str(creature.concentration.get("id", ""))
 	if held != "" and creature.has_cap("focused_conjuration") and str(RulesDB.get_entry("spell", held).get("school", "")) == "conjuration":
-		return {"success": true, "auto": true}  # 집중된 소환(소환학파 10레벨): 피해로 소환학파 집중이 깨지지 않는다
+		return {"success": true, "auto": true}  # 집중된 소환(창조술 10레벨): 피해로 창조술 집중이 깨지지 않는다
 	for f: Dictionary in creature.feature_data.values():
 		if held != "" and held in f.get("protects_concentration", []):
 			return {"success": true, "auto": true}  # 끈질긴 사냥꾼(레인저 13레벨): 피해로 사냥꾼의 표식 집중이 깨지지 않는다

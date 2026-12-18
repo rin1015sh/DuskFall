@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## 바드: 바드의 격려(실패한 d20 시험에 자동, 매력 횟수, 5레벨 d8·짧은 휴식), 팔방미인, 전문화, 영감의 샘(슬롯 → 영감),
-## 지식 학파(기능 3개, 날카로운 독설 — 적 명중 굴림 빼기), 신랄한 조롱(다음 공격 불리), 레벨 업 때만 준비 교체.
+## 전승학파(기능 3개, 날카로운 독설 — 적 명중 굴림 빼기), 신랄한 조롱(다음 공격 불리), 레벨 업 때만 준비 교체.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Features := preload("res://scripts/rules/features.gd")
@@ -21,7 +21,7 @@ func test_build_skills_jack_swap() -> void:
 	var b := _bard(3)
 	assert_eq(b.resource("bardic_inspiration"), maxi(1, b.ability_mod("cha")), "횟수 = 매력")
 	assert_eq(int(b.skill_bonuses["persuasion"]), b.proficiency_bonus * 2, "전문화")
-	assert_true(b.skill_bonuses.has("arcana") and b.skill_bonuses.has("medicine"), "지식 학파 기능 3개")
+	assert_true(b.skill_bonuses.has("arcana") and b.skill_bonuses.has("medicine"), "전승학파 기능 3개")
 	Dice.force([10])
 	var r := Resolver.ability_check(b, "str", 30, {"skill": "athletics"})
 	assert_eq(int(r["bonus"]), b.ability_mod("str") + 1, "팔방미인 +1")

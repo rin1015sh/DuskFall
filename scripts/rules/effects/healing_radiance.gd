@@ -1,5 +1,5 @@
 extends "res://scripts/rules/effect_script.gd"
-## 치유의 광휘(고대인의 맹세, BG3): 보너스 행동 + 신성한 권능, 나와 6칸 안 아군 숙련 + 팔라딘 레벨 + 매력 회복, 다음 턴에 한 번 더(상태 healing_radiance).
+## 치유의 광휘(선조의 맹세, BG3): 보너스 행동 + 신성한 권능, 나와 6칸 안 아군 숙련 + 팔라딘 레벨 + 매력 회복, 다음 턴에 한 번 더(상태 healing_radiance).
 const Resolver := preload("res://scripts/rules/resolver.gd")
 
 

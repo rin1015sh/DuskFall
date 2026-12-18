@@ -346,7 +346,7 @@
       "id": "lore",
       "glyph": "book",
       "name": {
-        "ko": "지식 학파",
+        "ko": "전승학파",
         "en": "College of Lore"
       },
       "level": 3,
@@ -421,7 +421,7 @@
       "id": "valour",
       "glyph": "shield",
       "name": {
-        "ko": "용맹 학파",
+        "ko": "용맹학파",
         "en": "College of Daring"
       },
       "level": 3,
@@ -481,7 +481,7 @@
       "id": "swords",
       "glyph": "sweep",
       "name": {
-        "ko": "칼날 학파",
+        "ko": "검술학파",
         "en": "College of Blades"
       },
       "level": 3,
@@ -534,7 +534,7 @@
               "wa_f_mobile"
             ]
           },
-          "notes_ko": "BG3: 바드의 격려로 방어·베기·이동 묘기(맞혀야 영감을 쓴다).",
+          "notes_ko": "BG3: 바드의 격려로 방어·베기·기동적 기만 공격(맞혀야 영감을 쓴다).",
           "source": "original"
         },
         {
@@ -559,7 +559,7 @@
       "id": "glamour",
       "glyph": "sparkle",
       "name": {
-        "ko": "매혹 학파",
+        "ko": "요술학파",
         "en": "College of Allure"
       },
       "level": 3,

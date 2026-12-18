@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## 전사 BG3 서브클래스(4단계): 전술의 대가(배틀 마스터)·비전 궁수(아케인 아처)·무예 숙련 재주.
+## 전사 BG3 서브클래스(4단계): 전투의 대가(배틀 마스터)·비전 궁수(아케인 아처)·무예 숙련 재주.
 
 const Builder := preload("res://scripts/rules/character_builder.gd")
 const Actions := preload("res://scripts/rules/actions.gd")

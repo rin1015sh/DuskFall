@@ -127,7 +127,7 @@ static func _apply_spells(c: Node, entries: Array, sp: Dictionary, lin: Dictiona
 	for e: Dictionary in pact:
 		var scp: Dictionary = e["cls"]["spellcasting"]
 		var tp: Array = scp["slots"].get(str(e["level"]), [])
-		# 계약 마법은 다른 시전 슬롯과 따로(짧은 휴식). 하위 클래스 시전자(엘드리치 나이트·비전 사기꾼)도 다른 시전자다(2026-12-05)
+		# 계약 마법은 다른 시전 슬롯과 따로(짧은 휴식). 하위 클래스 시전자(엘드리치 나이트·비전 괴도)도 다른 시전자다(2026-12-05)
 		var alone: bool = normal.is_empty() and subcasters.is_empty()
 		var key := "spell_slot_%d" if alone else "pact_slot_%d"
 		for i in tp.size():
