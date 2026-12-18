@@ -46,7 +46,7 @@
         },
         {
           "text": {
-            "ko": "아직도 화났소? 탑 위에서 협박한 거.",
+            "ko": "아직도 화났어요? 탑 위에서 협박한 거.",
             "en": "Still angry? About the threat on the tower?"
           },
           "requires": [
@@ -56,7 +56,7 @@
         },
         {
           "text": {
-            "ko": "베스페론이라는 이름, 아오?",
+            "ko": "베스페론이라는 이름, 알아요?",
             "en": "Do you know the name Vesperon?"
           },
           "requires": [
@@ -66,7 +66,7 @@
         },
         {
           "text": {
-            "ko": "오늘 그 줄. 괜찮소?",
+            "ko": "오늘 그 줄. 괜찮아요?",
             "en": "That line tonight. Are you all right?"
           },
           "requires": [
@@ -76,14 +76,14 @@
         },
         {
           "text": {
-            "ko": "무슨 생각 하오?",
+            "ko": "무슨 생각 해요?",
             "en": "What are you thinking about?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Get some rest."
           },
           "goto": "leave"
@@ -128,7 +128,7 @@
         },
         {
           "text": {
-            "ko": "말하고 싶지 않소.",
+            "ko": "말하고 싶지 않아요.",
             "en": "I'd rather not say."
           },
           "goto": "greet"
@@ -214,7 +214,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 경계 안에 당신 딸이 있소. 우리와 가야 찾소.",
+            "ko": "[설득] 경계 안에 당신 딸이 있어요. 우리와 가야 찾아요.",
             "en": "[Persuasion] Your daughter's beyond the border. With us, you can find her."
           },
           "check": {
@@ -227,7 +227,7 @@
         },
         {
           "text": {
-            "ko": "가시오.",
+            "ko": "가요.",
             "en": "Go."
           },
           "goto": "gone"

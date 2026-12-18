@@ -57,7 +57,7 @@
         },
         {
           "text": {
-            "ko": "당신도 공범이오. 다들 알아야 하오.",
+            "ko": "당신도 공범이에요. 다들 알아야 해요.",
             "en": "You're an accomplice. Everyone should know."
           },
           "requires": [
@@ -67,14 +67,14 @@
         },
         {
           "text": {
-            "ko": "명상 중에 뭘 보오?",
+            "ko": "명상 중에 뭘 봐요?",
             "en": "What do you see when you meditate?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"
@@ -90,7 +90,7 @@
       "options": [
         {
           "text": {
-            "ko": "예전 당신이 더 좋았소.",
+            "ko": "예전 당신이 더 좋았어요.",
             "en": "I liked the old you better."
           },
           "goto": "restored2"
@@ -116,7 +116,7 @@
     {
       "id": "burned",
       "text": {
-        "ko": "편지는 계속 쓰오. 첫 줄이 바뀌었소. (보여 준다) '마렌에게. 미안하다.' 무엇이 미안한지 모르는 채로 쓰는 사과요. 그것도 사과가 되겠지.",
+        "ko": "편지는 계속 써요. 첫 줄이 바뀌었어요. (보여 준다) '마렌에게. 미안하다.' 무엇이 미안한지 모르는 채로 쓰는 사과예요. 그것도 사과가 되겠죠.",
         "en": "I still write the letters. The first line has changed. (She shows you.) 'To Maren. I'm sorry.' An apology written without knowing what for. I suppose it still counts."
       },
       "options": [
@@ -132,7 +132,7 @@
     {
       "id": "student",
       "text": {
-        "ko": "그 노인이 나를 그렇게 부를 때, 나는 기뻤소. 한순간. 그 한순간이 나를 무섭게 하오.",
+        "ko": "그 노인이 나를 그렇게 부를 때, 나는 기뻤어요. 한순간. 그 한순간이 나를 무섭게 해요.",
         "en": "When he called me that, I was glad. For a moment. That moment frightens me."
       },
       "options": [
@@ -166,7 +166,7 @@
     {
       "id": "daily",
       "text": {
-        "ko": "별. 여기선 안 뜨지만 위치는 외우고 있소. 지금 당신 머리 위엔 '류트자리'가 있소. 마렌이 이름 붙였지.",
+        "ko": "별. 여기선 안 뜨지만 위치는 외우고 있어요. 지금 당신 머리 위엔 '류트자리'가 있어요. 마렌이 이름 붙였죠.",
         "en": "Stars. They don't rise here, but I know where they are. Right above you now is the Lute. Maren named it."
       },
       "options": [

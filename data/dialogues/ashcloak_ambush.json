@@ -46,7 +46,7 @@
       "options": [
         {
           "text": {
-            "ko": "왜 우릴 죽이려는 거요? 우린 이게 뭔지도 모르오.",
+            "ko": "왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.",
             "en": "Why kill us? We don't even know what this is."
           },
           "goto": "why"
@@ -124,7 +124,7 @@
       "options": [
         {
           "text": {
-            "ko": "우린 모르오. 말해 보시오.",
+            "ko": "우린 몰라요. 말해 봐요.",
             "en": "We don't. Tell us."
           },
           "goto": "why"
@@ -169,7 +169,7 @@
       "options": [
         {
           "text": {
-            "ko": "이세른, 괜찮소? 펜을 떨어뜨렸군.",
+            "ko": "이세른, 괜찮아요? 펜을 떨어뜨렸네요.",
             "en": "Isern, are you all right? You dropped your pen."
           },
           "requires": [
@@ -189,7 +189,7 @@
     {
       "id": "isern",
       "text": {
-        "ko": "(이세른이 펜을 줍는다. 손이 떨린다.) 괜찮소. 손이 미끄러졌을 뿐이오. …계속하시오.",
+        "ko": "(이세른이 펜을 줍는다. 손이 떨린다.) 괜찮아요. 손이 미끄러졌을 뿐이에요. …계속하세요.",
         "en": "(Isern picks up her pen. Her hand shakes.) I'm fine. It slipped, that's all. ...Go on."
       },
       "effects": [
@@ -217,7 +217,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 우릴 죽이면 정말 끝나는 거요? 확신하오?",
+            "ko": "[설득] 우릴 죽이면 정말 끝나는 거예요? 확신해요?",
             "en": "[Persuasion] Killing us really ends it? You're sure?"
           },
           "check": {
@@ -230,7 +230,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 당신도 이게 싫잖소. 다른 길을 같이 찾읍시다.",
+            "ko": "[설득] 당신도 이게 싫잖아요. 다른 길을 같이 찾아요.",
             "en": "[Persuasion] You hate this too. Let's find another way together."
           },
           "requires": [
@@ -246,7 +246,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 이 힘, 쓰지 않았소. 앞으로도 안 쓸 거요.",
+            "ko": "[설득] 이 힘, 쓰지 않았어요. 앞으로도 안 쓸 거예요.",
             "en": "[Persuasion] I never used this power. I never will."
           },
           "requires": [

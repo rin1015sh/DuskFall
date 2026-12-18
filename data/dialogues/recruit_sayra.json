@@ -31,14 +31,14 @@
       "options": [
         {
           "text": {
-            "ko": "왜 왔소?",
+            "ko": "왜 왔어요?",
             "en": "Why are you here?"
           },
           "goto": "why"
         },
         {
           "text": {
-            "ko": "[통찰] 그 장갑 밑, 보여 주시오.",
+            "ko": "[통찰] 그 장갑 밑, 보여 줘요.",
             "en": "[Insight] Show me what's under that glove."
           },
           "requires": [
@@ -48,14 +48,14 @@
         },
         {
           "text": {
-            "ko": "언덕길에서 왜 활을 내렸소?",
+            "ko": "언덕길에서 왜 활을 내렸어요?",
             "en": "Why did you lower your bow on the hill road?"
           },
           "goto": "hint"
         },
         {
           "text": {
-            "ko": "잘 가시오.",
+            "ko": "잘 가요.",
             "en": "Goodbye."
           },
           "goto": "leave"
@@ -117,7 +117,7 @@
         },
         {
           "text": {
-            "ko": "단장에게 직접 말해야 하지 않소?",
+            "ko": "단장에게 직접 말해야 하지 않아요?",
             "en": "Shouldn't you tell him yourself?"
           },
           "goto": "tell_first"
@@ -133,7 +133,7 @@
       "options": [
         {
           "text": {
-            "ko": "좋소.",
+            "ko": "좋아요.",
             "en": "All right."
           },
           "goto": "join"

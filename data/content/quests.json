@@ -388,7 +388,7 @@
         {"id": "spared", "when": {"flag": "isern_spared_doubt"}, "text": {"ko": "계산서 이야기는 넘어갔다. 그는 이유도 모른 채 고맙다고 했다.", "en": "We let the matter of the calculation go. He thanked us without knowing why."}},
         {"id": "restored", "when": {"flag": "isern_memory_restored"}, "text": {"ko": "기억의 봉인을 풀었다. 그는 베스페론의 수석 천문학자였다.", "en": "He broke the seal on his memory. He was Vesperon's chief astronomer."}},
         {"id": "burned", "when": {"flag": "isern_letter_burned"}, "text": {"ko": "자신에게 쓴 편지를 태웠다. 지금의 그로 남기로 했다.", "en": "He burned the letter to himself. He chose to stay who he is."}},
-        {"id": "chose", "when": {"flag": "isern_chose_himself"}, "text": {"ko": "'마렌의 얼굴이 보고 싶소. 그게 다요.'", "en": "'I want to see Maren's face. That's all.'"}},
+        {"id": "chose", "when": {"flag": "isern_chose_himself"}, "text": {"ko": "'마렌의 얼굴이 보고 싶어요. 그게 다예요.'", "en": "'I want to see Maren's face. That's all.'"}},
         {"id": "isern_left", "when": {"flag": "isern_left"}, "text": {"ko": "이세른이 떠났다. '어느 쪽에 서 있을지는 그때 계산해 보겠다.'", "en": "Isern left. 'Which side I'll stand on — I'll calculate that then.'"}},
         {"id": "maren_met", "when": {"flag": "maren_met"}, "text": {"ko": "계산의 방에서 마렌을 만났다. '순서가 틀렸어. 미안이 먼저지.'", "en": "Met Maren in the calculation room. 'Wrong order. Sorry comes first.'"}},
         {"id": "holds", "when": {"flag": "isern_holds_angle"}, "text": {"ko": "이세른이 계산의 방에 남아 각도를 붙든다. 해가 어떻게 지느냐에 따라 그녀도 내려오거나, 끝난다.", "en": "Isern stays in the calculation room, holding the angle. Depending on how the sun sets, she'll walk down — or end."}},

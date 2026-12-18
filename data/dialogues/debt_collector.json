@@ -32,7 +32,7 @@
         },
         {
           "text": {
-            "ko": "[기만] 여기 영수증이오. 영주가 이미 치렀소.",
+            "ko": "[기만] 여기 영수증이에요. 영주가 이미 치렀어요.",
             "en": "[Deception] Here's the receipt. The lord already paid."
           },
           "check": {
@@ -45,7 +45,7 @@
         },
         {
           "text": {
-            "ko": "[오르소] 오르소를 데려가시오.",
+            "ko": "[오르소] 오르소를 데려가세요.",
             "en": "[Orso] Take Orso."
           },
           "requires": [

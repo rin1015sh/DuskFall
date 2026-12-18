@@ -26,7 +26,7 @@
       "options": [
         {
           "text": {
-            "ko": "엄마 앞에서 무슨 노래 불렀소?",
+            "ko": "엄마 앞에서 무슨 노래 불렀어요?",
             "en": "What did you sing for your mother?"
           },
           "requires": [
@@ -53,7 +53,7 @@
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"

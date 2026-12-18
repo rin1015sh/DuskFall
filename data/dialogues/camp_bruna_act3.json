@@ -33,7 +33,7 @@
         },
         {
           "text": {
-            "ko": "무섭소?",
+            "ko": "무서워요?",
             "en": "Are you scared?"
           },
           "goto": "scared"

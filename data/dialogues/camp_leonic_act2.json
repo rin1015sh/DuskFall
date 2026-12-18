@@ -57,14 +57,14 @@
         },
         {
           "text": {
-            "ko": "예의상— 말고, 지금 어떻소?",
+            "ko": "예의상— 말고, 지금 어때요?",
             "en": "Not 'for courtesy' — how are you, really?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"

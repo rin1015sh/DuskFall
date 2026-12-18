@@ -38,7 +38,7 @@
         },
         {
           "text": {
-            "ko": "왜 갇혔소?",
+            "ko": "왜 갇혔어요?",
             "en": "Why are you locked up?"
           },
           "goto": "relics"
@@ -62,7 +62,7 @@
         },
         {
           "text": {
-            "ko": "꺼내 주겠소. 대신 같이 갑시다.",
+            "ko": "꺼내 줄게요. 대신 같이 가요.",
             "en": "I'll get you out. In return, you come with us."
           },
           "goto": "join"

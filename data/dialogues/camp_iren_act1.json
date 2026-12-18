@@ -26,21 +26,21 @@
       "options": [
         {
           "text": {
-            "ko": "왜 숨을 멈추오?",
+            "ko": "왜 숨을 멈춰요?",
             "en": "Why does your breath stop?"
           },
           "goto": "breath"
         },
         {
           "text": {
-            "ko": "고향 별은 어떤 곳이오?",
+            "ko": "고향 별은 어떤 곳이에요?",
             "en": "What's your home star like?"
           },
           "goto": "stars"
         },
         {
           "text": {
-            "ko": "그 노인, 왜 보내 줬소?",
+            "ko": "그 노인, 왜 보내 줬어요?",
             "en": "Why did you let that old man go?"
           },
           "requires": [
@@ -50,7 +50,7 @@
         },
         {
           "text": {
-            "ko": "음식은 먹소?",
+            "ko": "음식은 먹어요?",
             "en": "Do you eat?"
           },
           "goto": "daily"

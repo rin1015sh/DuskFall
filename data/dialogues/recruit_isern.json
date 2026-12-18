@@ -13,7 +13,7 @@
     {
       "id": "greet",
       "text": {
-        "ko": "그림자 좀 치워 주시겠소. 글자가 안 보이니까. …고맙소. 아니, 아직 고맙지 않소. 아직 거기 서 있으니.",
+        "ko": "그림자 좀 치워 줄래요? 글자가 안 보이니까. …고마워요. 아니, 아직 고맙지 않네요. 아직 거기 서 있으니.",
         "en": "Would you move your shadow? I can't see the letters. ...Thank you. No, not yet. You're still standing there."
       },
       "auto": [
@@ -48,7 +48,7 @@
         },
         {
           "text": {
-            "ko": "[역사] 그 셋째 줄, 경고문이 아니라 순찰 기록이오.",
+            "ko": "[역사] 그 셋째 줄, 경고문이 아니라 순찰 기록이에요.",
             "en": "[History] That third line is a patrol log, not a warning."
           },
           "check": {
@@ -81,7 +81,7 @@
         },
         {
           "text": {
-            "ko": "같이 가겠소? 여긴 위험하오.",
+            "ko": "같이 갈래요? 여긴 위험해요.",
             "en": "Will you come with us? It's dangerous here."
           },
           "goto": "offer"
@@ -98,7 +98,7 @@
     {
       "id": "reading",
       "text": {
-        "ko": "옛 변경 초소의 비문이오. 지워진 왕국 글자로 썼는데, 나도 처음 보는 서체라 짐작으로 읽는 거요. 대략 — '해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라.' 마지막 줄은 누가 긁어냈고.",
+        "ko": "옛 변경 초소의 비문이에요. 지워진 왕국 글자로 썼는데, 나도 처음 보는 서체라 짐작으로 읽는 거예요. 대략 — '해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라.' 마지막 줄은 누가 긁어냈고.",
         "en": "An old border watch inscription, in a lost kingdom's script. I've never seen this hand before, so I'm guessing. Roughly: 'Watch the leaning sun. When evening comes, shut the gate; when the bell rings, open it.' Someone scratched out the last line."
       },
       "options": [
@@ -111,7 +111,7 @@
         },
         {
           "text": {
-            "ko": "같이 가지 않겠소?",
+            "ko": "같이 가지 않을래요?",
             "en": "Won't you come with us?"
           },
           "goto": "offer"
@@ -121,7 +121,7 @@
     {
       "id": "impressed",
       "text": {
-        "ko": "…셋째 줄. (다시 들여다본다) 순찰 기록. 맞소. 어떻게 — 아니, 됐소. 틀린 걸 고쳐 준 사람은 오랜만이군. 동행해도 되겠소? 당신 곁에 있으면 덜 틀릴 것 같아서.",
+        "ko": "…셋째 줄. (다시 들여다본다) 순찰 기록. 맞아요. 어떻게 — 아니, 됐어요. 틀린 걸 고쳐 준 사람은 오랜만이네요. 동행해도 될까요? 당신 곁에 있으면 덜 틀릴 것 같아서.",
         "en": "...The third line. (She looks again.) A patrol log. Correct. How did you — no, never mind. It's been a long time since anyone corrected me. May I travel with you? I suspect I'd be wrong less often."
       },
       "effects": [
@@ -142,20 +142,20 @@
     {
       "id": "corrected_back",
       "text": {
-        "ko": "틀렸소. 아, 기분 나빠하지 마시오. 틀리는 건 배움의 첫 단계니까. 두 번째 단계는 내 말을 듣는 것이고.",
+        "ko": "틀렸어요. 아, 기분 나빠하지 마요. 틀리는 건 배움의 첫 단계니까. 두 번째 단계는 내 말을 듣는 거고요.",
         "en": "Wrong. Oh, don't take it badly. Being wrong is the first step of learning. The second is listening to me."
       },
       "options": [
         {
           "text": {
-            "ko": "같이 가지 않겠소?",
+            "ko": "같이 가지 않을래요?",
             "en": "Won't you come with us?"
           },
           "goto": "offer"
         },
         {
           "text": {
-            "ko": "그럼 공부 열심히 하시오.",
+            "ko": "그럼 공부 열심히 해요.",
             "en": "Then study hard."
           },
           "goto": "leave"
@@ -165,7 +165,7 @@
     {
       "id": "rune",
       "text": {
-        "ko": "(손이 멈춘다) …같은 문양이군. 나도. (소매를 걷는다. 잿빛 반원) 어젯밤에 생겼소. 우연치고는 고약하지. 학자로서 말하건대, 같이 다니는 편이 낫겠소. 표본은 많을수록 좋으니까.",
+        "ko": "(손이 멈춘다) …같은 문양이군. 나도. (소매를 걷는다. 잿빛 반원) 어젯밤에 생겼어요. 우연치고는 고약하죠. 학자로서 말하건대, 같이 다니는 편이 낫겠어요. 표본은 많을수록 좋으니까.",
         "en": "(Her hand stops.) ...The same. Mine too. (She rolls up a sleeve: a grey half-circle.) It appeared last night. A nasty coincidence. Speaking as a scholar, we should travel together. The more samples, the better."
       },
       "effects": [
@@ -182,7 +182,7 @@
     {
       "id": "doubt",
       "text": {
-        "ko": "…짐작이 좋은 편이오. (펜을 내려놓지 않는다) 변경을 오래 떠돌면 낯선 글자도 낯이 익는 법이오.",
+        "ko": "…짐작이 좋은 편이에요. (펜을 내려놓지 않는다) 변경을 오래 떠돌면 낯선 글자도 낯이 익는 법이에요.",
         "en": "...I'm a good guesser. (She doesn't put down her pen.) Wander the borderlands long enough and even strange letters start to look familiar."
       },
       "options": [
@@ -198,13 +198,13 @@
     {
       "id": "offer",
       "text": {
-        "ko": "위험? 고블린 말이오? 그 친구들은 글을 안 읽으니 내겐 관심이 없소.",
+        "ko": "위험? 고블린 말이에요? 그 친구들은 글을 안 읽으니 내겐 관심이 없어요.",
         "en": "Dangerous? The goblins? They don't read, so they have no interest in me."
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 동굴 벽에 더 오래된 글이 있다던데. 혼자선 못 들어가잖소.",
+            "ko": "[설득] 동굴 벽에 더 오래된 글이 있다던데요. 혼자선 못 들어가잖아요.",
             "en": "[Persuasion] I hear there's older writing on the cave wall. You can't get in alone."
           },
           "check": {
@@ -217,7 +217,7 @@
         },
         {
           "text": {
-            "ko": "알겠소.",
+            "ko": "알겠어요.",
             "en": "Understood."
           },
           "goto": "leave"
@@ -227,7 +227,7 @@
     {
       "id": "join",
       "text": {
-        "ko": "…동굴 벽. 그래, 그게 있었지. 좋소. 잠깐만 동행하지. 잠깐만.",
+        "ko": "…동굴 벽. 그래요, 그게 있었죠. 좋아요. 잠깐만 동행할게요. 잠깐만.",
         "en": "...The cave wall. Yes, there was that. Very well. I'll come along for a while. Only a while."
       },
       "effects": [
@@ -244,7 +244,7 @@
     {
       "id": "later",
       "text": {
-        "ko": "생각해 보겠소. 나는 여기 있을 거요. 이 줄이 끝날 때까지는.",
+        "ko": "생각해 볼게요. 나는 여기 있을 거예요. 이 줄이 끝날 때까지는.",
         "en": "I'll consider it. I'll be here until this line is done."
       },
       "end": true

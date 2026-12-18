@@ -41,7 +41,7 @@
         },
         {
           "text": {
-            "ko": "사람을 잘못 보셨소.",
+            "ko": "사람을 잘못 보셨어요.",
             "en": "You have the wrong person."
           },
           "goto": "leave"

@@ -38,7 +38,7 @@
         },
         {
           "text": {
-            "ko": "[통찰] 아픈 사람들이 아니군. 손이 묶였소.",
+            "ko": "[통찰] 아픈 사람들이 아니네요. 손이 묶였어요.",
             "en": "[Insight] They're not sick. Their hands are tied."
           },
           "requires": [
@@ -48,7 +48,7 @@
         },
         {
           "text": {
-            "ko": "서고에서 장부를 봤소. 해마다 몇 명인지 다 적혀 있더군.",
+            "ko": "서고에서 장부를 봤어요. 해마다 몇 명인지 다 적혀 있더군요.",
             "en": "I saw the ledger in your study. Every year, every head."
           },
           "requires": [
@@ -68,7 +68,7 @@
         },
         {
           "text": {
-            "ko": "호송을 돕겠소. 대가는?",
+            "ko": "호송을 도울게요. 대가는요?",
             "en": "We'll help with the convoy. What's it pay?"
           },
           "goto": "help"
@@ -215,7 +215,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 다른 길이 있소. 피난민을 무장시켜 경계를 같이 지킵시다.",
+            "ko": "[설득] 다른 길이 있어요. 피난민을 무장시켜 경계를 같이 지켜요.",
             "en": "[Persuasion] There's another way. Arm the refugees and hold the border together."
           },
           "check": {
@@ -228,7 +228,7 @@
         },
         {
           "text": {
-            "ko": "[위협] 장부는 내 손에 있소. 올해 헌납은 없소.",
+            "ko": "[위협] 장부는 내 손에 있어. 올해 헌납은 없다.",
             "en": "[Intimidation] The ledger's in my hands. No tithe this year."
           },
           "requires": [
@@ -244,7 +244,7 @@
         },
         {
           "text": {
-            "ko": "호송을 돕겠소. 대가는?",
+            "ko": "호송을 도울게요. 대가는요?",
             "en": "We'll help with the convoy. What's it pay?"
           },
           "goto": "help"
@@ -267,14 +267,14 @@
       "options": [
         {
           "text": {
-            "ko": "좋소.",
+            "ko": "좋아요.",
             "en": "Deal."
           },
           "goto": "given"
         },
         {
           "text": {
-            "ko": "…생각이 바뀌었소.",
+            "ko": "…생각이 바뀌었어요.",
             "en": "...I've changed my mind."
           },
           "goto": "decide"

@@ -33,7 +33,7 @@
       "options": [
         {
           "text": {
-            "ko": "가면 무엇이 있소?",
+            "ko": "가면 무엇이 있어요?",
             "en": "What's there if I come?"
           },
           "goto": "what"

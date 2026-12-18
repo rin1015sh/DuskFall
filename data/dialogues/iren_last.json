@@ -19,7 +19,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 별을 보고 싶다 했잖소. 밤이 와야 뜬다.",
+            "ko": "[설득] 별을 보고 싶다 했잖아요. 밤이 와야 떠요.",
             "en": "[Persuasion] You said you wanted to see the stars. Night has to come for them to rise."
           },
           "check": {
@@ -32,7 +32,7 @@
         },
         {
           "text": {
-            "ko": "[설득] (돌아선 이렌) 별을 보고 싶다 했잖소.",
+            "ko": "[설득] (돌아선 이렌) 별을 보고 싶다 했잖아요.",
             "en": "[Persuasion] (Iren who turned) You wanted to see the stars."
           },
           "requires": [
@@ -48,7 +48,7 @@
         },
         {
           "text": {
-            "ko": "[설득] (하스킨을 놓아준 이렌) 그 노인은 손녀 얼굴을 보고 죽었을 거요. 당신도 고르시오.",
+            "ko": "[설득] (하스킨을 놓아준 이렌) 그 노인은 손녀 얼굴을 보고 죽었을 거예요. 당신도 골라요.",
             "en": "[Persuasion] (He let Haskin go) That old man died looking at his granddaughter's face. You choose too."
           },
           "requires": [
@@ -64,7 +64,7 @@
         },
         {
           "text": {
-            "ko": "(해를 잡겠다고 했다) 살고 싶소?",
+            "ko": "(해를 잡겠다고 했다) 살고 싶어요?",
             "en": "(You claimed the sun) Do you want to live?"
           },
           "requires": [
@@ -74,7 +74,7 @@
         },
         {
           "text": {
-            "ko": "(왕 편에 섰다) 왕의 곁에 서시오.",
+            "ko": "(왕 편에 섰다) 왕의 곁에 서요.",
             "en": "(You sided with the King) Stand by the King."
           },
           "requires": [
@@ -84,7 +84,7 @@
         },
         {
           "text": {
-            "ko": "검을 내려놓지 않으면 싸우겠소.",
+            "ko": "검을 내려놓지 않으면 싸울 수밖에 없어요.",
             "en": "Put down the sword or we fight."
           },
           "goto": "fight"

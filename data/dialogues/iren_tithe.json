@@ -31,7 +31,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 이 줄에서 몇이 원했소?",
+            "ko": "[설득] 이 줄에서 몇이 원했어요?",
             "en": "[Persuasion] How many in this line wanted to go?"
           },
           "check": {
@@ -44,14 +44,14 @@
         },
         {
           "text": {
-            "ko": "당신은 왜 여기 있소?",
+            "ko": "당신은 왜 여기 있어요?",
             "en": "Why are you here?"
           },
           "goto": "why"
         },
         {
           "text": {
-            "ko": "물러서시오.",
+            "ko": "물러서요.",
             "en": "Stand aside."
           },
           "goto": "leave"

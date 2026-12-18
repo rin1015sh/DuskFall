@@ -57,7 +57,7 @@
         },
         {
           "text": {
-            "ko": "창고 물건을 챙긴 거, 후회 안 하오?",
+            "ko": "창고 물건을 챙긴 거, 후회 안 해요?",
             "en": "No regrets about taking the relics?"
           },
           "requires": [
@@ -74,7 +74,7 @@
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"

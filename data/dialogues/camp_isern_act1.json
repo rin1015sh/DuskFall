@@ -20,7 +20,7 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(이세른이 무릎에 편지지를 올려 두고 쓴다. 첫 줄은 늘 같다: '마렌에게.') …말하시오. 쓰면서 들을 수 있소.",
+        "ko": "(이세른이 무릎에 편지지를 올려 두고 쓴다. 첫 줄은 늘 같다: '마렌에게.') …말해요. 쓰면서 들을 수 있어요.",
         "en": "(Isern writes on paper across her knee. The first line is always the same: 'To Maren.') ...Speak. I can listen while I write."
       },
       "options": [
@@ -36,14 +36,14 @@
         },
         {
           "text": {
-            "ko": "누구에게 편지를 쓰오?",
+            "ko": "누구에게 편지를 써요?",
             "en": "Who are you writing to?"
           },
           "goto": "maren"
         },
         {
           "text": {
-            "ko": "요새도 자주 틀리오?",
+            "ko": "요새도 자주 틀려요?",
             "en": "Still wrong often?"
           },
           "requires": [
@@ -76,7 +76,7 @@
       "options": [
         {
           "text": {
-            "ko": "필체도 같소. 당신 편지랑. 그리고 베스페론 이름에 펜을 떨어뜨렸지.",
+            "ko": "필체도 같아요. 당신 편지랑. 그리고 베스페론 이름에 펜을 떨어뜨렸잖아요.",
             "en": "The handwriting matches your letters too. And you dropped your pen at Vesperon's name."
           },
           "requires": [
@@ -86,7 +86,7 @@
         },
         {
           "text": {
-            "ko": "필체도 같소. 당신 편지랑.",
+            "ko": "필체도 같아요. 당신 편지랑.",
             "en": "The handwriting matches your letters."
           },
           "goto": "pressed"
@@ -103,7 +103,7 @@
     {
       "id": "pressed",
       "text": {
-        "ko": "(긴 침묵. 그녀가 편지지를 내려놓는다.) …같은 필체군. 그래. 같소. 그런데 나는 그걸 쓴 기억이 없소. 해의 길을 일곱 점에 묶는 계산 같은 건 해 본 적이 없소. (손이 떨린다) 기억이 없는데 손이 기억한다. 그게 더 무섭지 않소? …오늘은 그만하겠소.",
+        "ko": "(긴 침묵. 그녀가 편지지를 내려놓는다.) …같은 필체네요. 그래요. 같아요. 그런데 나는 그걸 쓴 기억이 없어요. 해의 길을 일곱 점에 묶는 계산 같은 건 해 본 적이 없어요. (손이 떨린다) 기억이 없는데 손이 기억한다. 그게 더 무섭지 않아요? …오늘은 그만할게요.",
         "en": "(A long silence. She sets down the paper.) ...The same hand. Yes. The same. But I have no memory of writing it. I have never calculated binding the sun's path at seven points. (Her hands shake.) My memory says no, and my hand says yes. Isn't that worse? ...I'd like to stop for today."
       },
       "effects": [
@@ -117,7 +117,7 @@
     {
       "id": "spared",
       "text": {
-        "ko": "(그녀가 고개를 든다. 무언가 말하려다 그만둔다.) …고맙소. 왜 고마운지는 모르겠지만.",
+        "ko": "(그녀가 고개를 든다. 무언가 말하려다 그만둔다.) …고마워요. 왜 고마운지는 모르겠지만.",
         "en": "(She looks up. Starts to say something, then doesn't.) ...Thank you. I'm not sure what for."
       },
       "effects": [
@@ -139,7 +139,7 @@
     {
       "id": "maren",
       "text": {
-        "ko": "마렌에게. 수도에 두고 온 동반자요. 류트를 탔지. 내가 별 이야기를 하면 그걸 곡으로 만들었소. 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈고. (편지를 접는다) …부치지 않소. 부칠 데가 없으니. 쓰는 건 잊지 않으려고요. 얼굴이 자꾸 흐려져서.",
+        "ko": "마렌에게. 수도에 두고 온 동반자예요. 류트를 탔죠. 내가 별 이야기를 하면 그걸 곡으로 만들었어요. 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈고. (편지를 접는다) …부치지 않아요. 부칠 데가 없으니. 쓰는 건 잊지 않으려고요. 얼굴이 자꾸 흐려져서.",
         "en": "To Maren. My companion, left behind in the capital. He played the lute. When I talked about the stars, he turned it into songs. He'd get angry when I corrected the errors — said I was ruining the tune. (She folds the letter.) ...I don't send them. There's nowhere to send them. I write so I won't forget. His face keeps blurring."
       },
       "effects": [
@@ -161,7 +161,7 @@
     {
       "id": "corrected",
       "text": {
-        "ko": "당신 덕에 하루 두 번으로 줄었소. 목표는 한 번이오. 영원히 못 이룰 목표라 마음에 드오.",
+        "ko": "당신 덕에 하루 두 번으로 줄었어요. 목표는 한 번이에요. 영원히 못 이룰 목표라 마음에 들어요.",
         "en": "Thanks to you, it's down to twice a day. The goal is once. A goal I'll never reach. I find that comforting."
       },
       "options": [
@@ -177,7 +177,7 @@
     {
       "id": "daily",
       "text": {
-        "ko": "명상이오. 네 시간. 그 동안 당신들 코 고는 소리를 세지. 토르방이 일등이오. 놀랍게도 티스가 이등이고.",
+        "ko": "명상이에요. 네 시간. 그 동안 당신들 코 고는 소리를 세죠. 토르방이 일등이에요. 놀랍게도 티스가 이등이고.",
         "en": "Meditation. Four hours. Meanwhile I count your snoring. Torvan is first. Surprisingly, Tis is second."
       },
       "options": [

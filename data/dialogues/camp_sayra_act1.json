@@ -33,7 +33,7 @@
         },
         {
           "text": {
-            "ko": "어디 출신이오?",
+            "ko": "어디 출신이에요?",
             "en": "Where are you from?"
           },
           "goto": "origin"
@@ -51,14 +51,14 @@
         },
         {
           "text": {
-            "ko": "활은 왜 그렇게 닦소?",
+            "ko": "활은 왜 그렇게 닦아요?",
             "en": "Why do you polish that bow so much?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"

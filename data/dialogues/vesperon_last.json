@@ -19,7 +19,7 @@
       "options": [
         {
           "text": {
-            "ko": "정원에서 다 들었소. 이제 내 말을 들으시오.",
+            "ko": "정원에서 다 들었어요. 이제 내 말을 들어요.",
             "en": "I heard you out in the garden. Now hear me."
           },
           "requires": [
@@ -36,7 +36,7 @@
         },
         {
           "text": {
-            "ko": "(정원에서 거부했다) 당신을 막으러 왔소.",
+            "ko": "(정원에서 거부했다) 당신을 막으러 왔어요.",
             "en": "(Refused in the garden) I came to stop you."
           },
           "requires": [
@@ -46,14 +46,14 @@
         },
         {
           "text": {
-            "ko": "당신을 돕겠소.",
+            "ko": "당신을 도울게요.",
             "en": "I'll help you."
           },
           "goto": "sided"
         },
         {
           "text": {
-            "ko": "[심지] 해는 내가 잡겠소.",
+            "ko": "[심지] 해는 내가 잡을게요.",
             "en": "[Wick] I'll catch the sun."
           },
           "requires": [
@@ -101,7 +101,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 그래도 그들의 끝이오. 당신이 묻지 않았을 뿐.",
+            "ko": "[설득] 그래도 그들의 끝이에요. 당신이 묻지 않았을 뿐.",
             "en": "[Persuasion] They're still their endings. You just never asked them."
           },
           "check": {
@@ -114,7 +114,7 @@
         },
         {
           "text": {
-            "ko": "[설득] (정원에서 끝까지 들었다) 당신은 140년 동안 이름을 읽었소. 이번엔 마지막으로 읽으시오. 당신 이름까지.",
+            "ko": "[설득] (정원에서 끝까지 들었다) 당신은 140년 동안 이름을 읽었어요. 이번엔 마지막으로 읽어요. 당신 이름까지.",
             "en": "[Persuasion] (Heard him out) You read names for 140 years. Read them one last time. Your own included."
           },
           "requires": [
@@ -130,7 +130,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 쉼터에서 깨어난 사람들을 봤소. 아파도 살고 싶어 했소.",
+            "ko": "[설득] 쉼터에서 깨어난 사람들을 봤어요. 아파도 살고 싶어 했어요.",
             "en": "[Persuasion] I saw the ones who woke in the sanctuary. In pain, and still wanting to live."
           },
           "requires": [
@@ -146,7 +146,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 리네는 자라고 싶어 하오. 끝이 없으면 아이는 안 자라.",
+            "ko": "[설득] 리네는 자라고 싶어 해요. 끝이 없으면 아이는 안 자라요.",
             "en": "[Persuasion] Rine wants to grow up. Without endings, children never grow."
           },
           "requires": [
@@ -162,7 +162,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 이렌이 당신 대신 물었소. 몇이 원했냐고. 셋이었소.",
+            "ko": "[설득] 이렌이 당신 대신 물었어요. 몇이 원했냐고. 셋이었어요.",
             "en": "[Persuasion] Iren asked what you never did — how many wanted it. Three."
           },
           "requires": [
@@ -178,7 +178,7 @@
         },
         {
           "text": {
-            "ko": "[설득] (예비 닻이 시간을 벌었다) 아직 한 시간 있소. 같이 셈해 봅시다.",
+            "ko": "[설득] (예비 닻이 시간을 벌었다) 아직 한 시간 있어요. 같이 셈해 봐요.",
             "en": "[Persuasion] (A spare bought time) There's still an hour. Let's count it together."
           },
           "requires": [
@@ -194,7 +194,7 @@
         },
         {
           "text": {
-            "ko": "(손을 편다) 세 번 다 뿌리쳤소. 내 손은 당신 것이 아니오.",
+            "ko": "(손을 편다) 세 번 다 뿌리쳤어요. 내 손은 당신 것이 아니에요.",
             "en": "(Open your hand) I refused you three times. My hand isn't yours."
           },
           "requires": [
@@ -206,7 +206,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 테반이 전해 달랬소. 울어도 된다고.",
+            "ko": "[설득] 테반이 전해 달랬어요. 울어도 된다고.",
             "en": "[Persuasion] Teven asked me to tell you: it's all right to weep."
           },
           "requires": [
@@ -222,7 +222,7 @@
         },
         {
           "text": {
-            "ko": "당신을 돕겠소.",
+            "ko": "당신을 도울게요.",
             "en": "I'll help you."
           },
           "goto": "sided"

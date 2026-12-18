@@ -29,7 +29,7 @@
       "options": [
         {
           "text": {
-            "ko": "무슨 종이오?",
+            "ko": "무슨 종이에요?",
             "en": "What bell?"
           },
           "goto": "bells"
@@ -67,7 +67,7 @@
         },
         {
           "text": {
-            "ko": "칼레단으로 가겠소.",
+            "ko": "칼레단으로 갈게요.",
             "en": "We're going to Calledan."
           },
           "goto": "leave"

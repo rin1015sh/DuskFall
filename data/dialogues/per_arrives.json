@@ -29,7 +29,7 @@
         },
         {
           "text": {
-            "ko": "쉴 곳을 찾아 드리겠소.",
+            "ko": "쉴 곳을 찾아 드릴게요.",
             "en": "We'll find you somewhere to rest."
           },
           "goto": "rest"

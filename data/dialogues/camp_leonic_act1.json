@@ -26,7 +26,7 @@
       "options": [
         {
           "text": {
-            "ko": "아버지에게 맞선 거, 괜찮소?",
+            "ko": "아버지에게 맞선 거, 괜찮아요?",
             "en": "Standing up to your father — are you all right?"
           },
           "requires": [
@@ -56,14 +56,14 @@
         },
         {
           "text": {
-            "ko": "모자 안 덥소?",
+            "ko": "모자 안 더워요?",
             "en": "Isn't the hat hot?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Get some rest."
           },
           "goto": "leave"
@@ -114,7 +114,7 @@
         },
         {
           "text": {
-            "ko": "그게 맞소. 셈을 할 줄 아는 건 죄가 아니오.",
+            "ko": "그게 맞아요. 셈을 할 줄 아는 건 죄가 아니에요.",
             "en": "That was right. Knowing how to count isn't a crime."
           },
           "goto": "dark"

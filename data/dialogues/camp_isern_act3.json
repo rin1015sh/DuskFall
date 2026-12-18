@@ -40,7 +40,7 @@
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"
@@ -50,7 +50,7 @@
     {
       "id": "maren",
       "text": {
-        "ko": "'고맙다.' 연습하고 있소. (한숨) 그런데 그 사람은 분명 '순서가 틀렸어'라고 할 거요. 미안이 먼저라고. 그 사람은 늘 내 순서를 고쳤지.",
+        "ko": "'고맙다.' 연습하고 있어요. (한숨) 그런데 그 사람은 분명 '순서가 틀렸어'라고 할 거예요. 미안이 먼저라고. 그 사람은 늘 내 순서를 고쳤죠.",
         "en": "'Thank you.' I'm practising. (A sigh.) But he'll surely say, 'Wrong order.' That sorry comes first. He always corrected my order."
       },
       "options": [
@@ -66,7 +66,7 @@
     {
       "id": "chalk",
       "text": {
-        "ko": "15년 전의 식을 고치려면 분필이 필요하오. 잉크로 쓴 건 지울 수 없으니까. …사람도 그런가 생각 중이오.",
+        "ko": "15년 전의 식을 고치려면 분필이 필요해요. 잉크로 쓴 건 지울 수 없으니까. …사람도 그런가 생각 중이에요.",
         "en": "To correct a fifteen-year-old equation, you need chalk. What's written in ink can't be erased. ...I'm wondering whether people are the same."
       },
       "options": [

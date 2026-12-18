@@ -62,7 +62,7 @@
         },
         {
           "text": {
-            "ko": "[설득] (계약은 깨졌다) 레오닉의 눈은 이제 당신 것이 아니오.",
+            "ko": "[설득] (계약은 깨졌다) 레오닉의 눈은 이제 당신 것이 아니에요.",
             "en": "[Persuasion] (The pact is broken) Leonic's eyes aren't yours anymore."
           },
           "requires": [
@@ -104,7 +104,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] (오드릭에게) 레오닉이 영지를 맡게 하시오.",
+            "ko": "[설득] (오드릭에게) 레오닉이 영지를 맡게 하세요.",
             "en": "[Persuasion] (To Odric) Let Leonic take the estate."
           },
           "check": {
@@ -150,7 +150,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 들으셨소. 그게 영주의 셈이오.",
+            "ko": "[설득] 들으셨죠. 그게 영주의 셈이에요.",
             "en": "[Persuasion] You heard him. That's a lord's arithmetic."
           },
           "check": {

@@ -26,14 +26,14 @@
       "options": [
         {
           "text": {
-            "ko": "어디 출신이오?",
+            "ko": "어디 출신이에요?",
             "en": "Where are you from?"
           },
           "goto": "origin"
         },
         {
           "text": {
-            "ko": "굳은 사람 물건 파는 거, 아무렇지 않소?",
+            "ko": "굳은 사람 물건 파는 거, 아무렇지 않아요?",
             "en": "Doesn't selling the frozen's belongings bother you?"
           },
           "goto": "trade"
@@ -60,14 +60,14 @@
         },
         {
           "text": {
-            "ko": "노래 하나 해 주시오.",
+            "ko": "노래 하나 해 줘요.",
             "en": "Sing something."
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"

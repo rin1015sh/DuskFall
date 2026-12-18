@@ -58,7 +58,7 @@
         },
         {
           "text": {
-            "ko": "아무한테도 말하지 않겠소.",
+            "ko": "아무한테도 말하지 않을게요.",
             "en": "I won't tell anyone."
           },
           "goto": "kept"
@@ -74,7 +74,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 토르방, 그 손을 놓게 만든 건 당신이 닫던 문이오.",
+            "ko": "[설득] 토르방, 그 손을 놓게 만든 건 당신이 닫던 문이에요.",
             "en": "[Persuasion] Torvan, it was the gate you were closing that made her let go."
           },
           "check": {

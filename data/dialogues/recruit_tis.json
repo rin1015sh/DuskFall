@@ -41,7 +41,7 @@
       "options": [
         {
           "text": {
-            "ko": "점이나 봐 주시오.",
+            "ko": "점이나 봐 주세요.",
             "en": "Read my fortune, then."
           },
           "goto": "fortune"
@@ -166,14 +166,14 @@
         },
         {
           "text": {
-            "ko": "아무 말 안 하겠소. 대신 같이 가지.",
+            "ko": "아무 말 안 할게요. 대신 같이 가요.",
             "en": "I'll keep quiet. But you come with us."
           },
           "goto": "covered"
         },
         {
           "text": {
-            "ko": "[기만] 사실 나도 저 자루 노리고 왔소. 같이 털까?",
+            "ko": "[기만] 사실 나도 저 자루 노리고 왔어요. 같이 털까요?",
             "en": "[Deception] Actually, I came for that sack too. Want to split it?"
           },
           "check": {

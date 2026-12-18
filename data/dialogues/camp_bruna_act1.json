@@ -46,7 +46,7 @@
         },
         {
           "text": {
-            "ko": "부르지 말라고 해서 미안하오. 힘들었지?",
+            "ko": "부르지 말라고 해서 미안해요. 힘들었죠?",
             "en": "Sorry I told you not to call it. Was it hard?"
           },
           "requires": [
@@ -56,7 +56,7 @@
         },
         {
           "text": {
-            "ko": "올루네는 어떤 신이오?",
+            "ko": "올루네는 어떤 신이에요?",
             "en": "What kind of god is Olune?"
           },
           "goto": "olune"
@@ -70,7 +70,7 @@
         },
         {
           "text": {
-            "ko": "종은 왜 안 울리오?",
+            "ko": "종은 왜 안 울려요?",
             "en": "Why don't you ring the bell?"
           },
           "goto": "bell"

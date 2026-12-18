@@ -19,7 +19,7 @@
       "options": [
         {
           "text": {
-            "ko": "정신 차리시오. 상처를 봅시다.",
+            "ko": "정신 차려요. 상처를 볼게요.",
             "en": "Stay with me. Let me see the wound."
           },
           "goto": "wound"
@@ -33,7 +33,7 @@
         },
         {
           "text": {
-            "ko": "고블린은 몇이었소?",
+            "ko": "고블린은 몇이었어요?",
             "en": "How many goblins?"
           },
           "goto": "goblins"
@@ -85,7 +85,7 @@
       "options": [
         {
           "text": {
-            "ko": "당신을 두고 갈 순 없소.",
+            "ko": "당신을 두고 갈 순 없어요.",
             "en": "I can't leave you."
           },
           "goto": "wound"

@@ -38,7 +38,7 @@
         },
         {
           "text": {
-            "ko": "새벽 조각이 있소. 깨우겠소?",
+            "ko": "새벽 조각이 있어요. 깨울래요?",
             "en": "We have the dawn shard. Shall we wake her?"
           },
           "requires": [
@@ -48,14 +48,14 @@
         },
         {
           "text": {
-            "ko": "끝까지 기다리겠소?",
+            "ko": "끝까지 기다릴래요?",
             "en": "Will you wait, until the end?"
           },
           "goto": "left"
         },
         {
           "text": {
-            "ko": "[통찰] 토르방, 당신이 정할 일이오.",
+            "ko": "[통찰] 토르방, 당신이 정할 일이에요.",
             "en": "[Insight] Torvan, this is yours to decide."
           },
           "goto": "torvan_decides"

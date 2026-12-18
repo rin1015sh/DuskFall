@@ -19,14 +19,14 @@
       "options": [
         {
           "text": {
-            "ko": "저녁의 집은 아이를 받지 않았소. 당신 기억이 흐려지는 거요.",
+            "ko": "저녁의 집은 아이를 받지 않았어요. 당신 기억이 흐려지는 거예요.",
             "en": "The House never took children. Your memory is fading."
           },
           "goto": "fading"
         },
         {
           "text": {
-            "ko": "이 사람들은 닳고 있소. 당신도.",
+            "ko": "이 사람들은 닳고 있어요. 당신도.",
             "en": "They're wearing away. So are you."
           },
           "goto": "truth"

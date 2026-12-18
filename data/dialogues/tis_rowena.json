@@ -29,14 +29,14 @@
         },
         {
           "text": {
-            "ko": "여기는 어떤 곳이오?",
+            "ko": "여기는 어떤 곳이에요?",
             "en": "What is this place?"
           },
           "goto": "place"
         },
         {
           "text": {
-            "ko": "실례했소.",
+            "ko": "실례했어요.",
             "en": "Excuse us."
           },
           "goto": "leave"
@@ -74,7 +74,7 @@
       "options": [
         {
           "text": {
-            "ko": "왜 떠나셨소?",
+            "ko": "왜 떠나셨어요?",
             "en": "Why did you leave?"
           },
           "goto": "why"
@@ -126,7 +126,7 @@
         },
         {
           "text": {
-            "ko": "[위협] 이 마을이 어딘지 재망토에 알리겠소.",
+            "ko": "[위협] 이 마을이 어딘지 재망토에 알릴 거예요.",
             "en": "[Intimidation] I'll tell the Ashcloaks where this village is."
           },
           "goto": "exposed"

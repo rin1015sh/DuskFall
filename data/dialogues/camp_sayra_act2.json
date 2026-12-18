@@ -27,7 +27,7 @@
       "options": [
         {
           "text": {
-            "ko": "토르방과는 어떻소?",
+            "ko": "토르방과는 어때요?",
             "en": "How are things with Torvan?"
           },
           "requires": [
@@ -57,7 +57,7 @@
         },
         {
           "text": {
-            "ko": "야영지에서 쫓겨난 거, 괜찮소?",
+            "ko": "야영지에서 쫓겨난 거, 괜찮아요?",
             "en": "Being driven out of the camp — are you all right?"
           },
           "requires": [
@@ -77,14 +77,14 @@
         },
         {
           "text": {
-            "ko": "쏘는 것 말고 할 줄 아는 거 있소?",
+            "ko": "쏘는 것 말고 할 줄 아는 거 있어요?",
             "en": "Anything you can do besides shoot?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Rest."
           },
           "goto": "leave"

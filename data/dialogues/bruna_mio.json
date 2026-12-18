@@ -42,7 +42,7 @@
         },
         {
           "text": {
-            "ko": "미안하오.",
+            "ko": "미안해요.",
             "en": "I'm sorry."
           },
           "goto": "leave"
@@ -99,7 +99,7 @@
       "options": [
         {
           "text": {
-            "ko": "[의학] 같이 돌보겠소.",
+            "ko": "[의학] 같이 돌볼게요.",
             "en": "[Medicine] I'll help tend him."
           },
           "check": {

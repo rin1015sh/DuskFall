@@ -23,7 +23,7 @@
       "options": [
         {
           "text": {
-            "ko": "(마로크에게) 약속대로 왔소.",
+            "ko": "(마로크에게) 약속대로 왔어요.",
             "en": "(To Marok) We came, as promised."
           },
           "requires": [
@@ -34,7 +34,7 @@
         },
         {
           "text": {
-            "ko": "(재망토 부관들에게) 단장은 없지만, 약속은 남았소.",
+            "ko": "(재망토 부관들에게) 단장은 없지만, 약속은 남았어요.",
             "en": "(To the Ashcloak lieutenants) Your commander is gone, but the promise stands."
           },
           "requires": [
@@ -45,7 +45,7 @@
         },
         {
           "text": {
-            "ko": "(세레이에게) 문을 열어 주시오.",
+            "ko": "(세레이에게) 문을 열어 주세요.",
             "en": "(To Serei) Open the door."
           },
           "requires": [

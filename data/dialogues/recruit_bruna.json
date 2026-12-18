@@ -41,7 +41,7 @@
       "options": [
         {
           "text": {
-            "ko": "치유사를 찾고 있소. 이 손등의 낙인 때문에.",
+            "ko": "치유사를 찾고 있어요. 이 손등의 낙인 때문에.",
             "en": "I'm looking for a healer. Because of this mark."
           },
           "goto": "mark"
@@ -65,7 +65,7 @@
         },
         {
           "text": {
-            "ko": "다 눕혔소. 이제 괜찮을 거요.",
+            "ko": "다 눕혔어요. 이제 괜찮을 거예요.",
             "en": "They're all down. It should be quiet now."
           },
           "requires": [
@@ -75,14 +75,14 @@
         },
         {
           "text": {
-            "ko": "도울 일 있소?",
+            "ko": "도울 일 있어요?",
             "en": "Need help?"
           },
           "goto": "help"
         },
         {
           "text": {
-            "ko": "[통찰] 좀 자야겠소. 얼굴이 말이 아니오.",
+            "ko": "[통찰] 좀 자야겠어요. 얼굴이 말이 아니에요.",
             "en": "[Insight] You need sleep. You look terrible."
           },
           "requires": [
@@ -92,7 +92,7 @@
         },
         {
           "text": {
-            "ko": "실례했소.",
+            "ko": "실례했어요.",
             "en": "Sorry to intrude."
           },
           "goto": "leave"
@@ -136,7 +136,7 @@
         },
         {
           "text": {
-            "ko": "그럼 누가 고칠 수 있소?",
+            "ko": "그럼 누가 고칠 수 있어요?",
             "en": "Then who can?"
           },
           "goto": "who"
@@ -181,7 +181,7 @@
       "options": [
         {
           "text": {
-            "ko": "그럼 누가 고칠 수 있소?",
+            "ko": "그럼 누가 고칠 수 있어요?",
             "en": "Then who can fix it?"
           },
           "goto": "who"
@@ -197,7 +197,7 @@
       "options": [
         {
           "text": {
-            "ko": "오늘 밤도 일어나오?",
+            "ko": "오늘 밤도 일어나요?",
             "en": "Will they rise tonight?"
           },
           "goto": "help"
@@ -220,14 +220,14 @@
       "options": [
         {
           "text": {
-            "ko": "같이 막겠소.",
+            "ko": "같이 막을게요.",
             "en": "We'll hold them with you."
           },
           "goto": "fight_prep"
         },
         {
           "text": {
-            "ko": "[종교] 장례 노래를 다시 부르면 눕지 않겠소?",
+            "ko": "[종교] 장례 노래를 다시 부르면 눕지 않을까요?",
             "en": "[Religion] What if we sing the funeral song again?"
           },
           "check": {
@@ -240,7 +240,7 @@
         },
         {
           "text": {
-            "ko": "알아서 하시오.",
+            "ko": "알아서 해요.",
             "en": "That's your business."
           },
           "goto": "leave"
@@ -283,7 +283,7 @@
         },
         {
           "text": {
-            "ko": "[공연] 가사는 몰라도 음은 맞추겠소.",
+            "ko": "[공연] 가사는 몰라도 음은 맞출게요.",
             "en": "[Performance] I don't know the words, but I can carry the tune."
           },
           "check": {

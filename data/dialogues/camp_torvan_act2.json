@@ -26,7 +26,7 @@
       "options": [
         {
           "text": {
-            "ko": "애가 당신을 뭐라고 부르오?",
+            "ko": "애가 당신을 뭐라고 불러요?",
             "en": "What does she call you?"
           },
           "requires": [
@@ -46,7 +46,7 @@
         },
         {
           "text": {
-            "ko": "마로크를 만나니 어땠소?",
+            "ko": "마로크를 만나니 어땠어요?",
             "en": "How was it, meeting Marok?"
           },
           "requires": [
@@ -67,7 +67,7 @@
         },
         {
           "text": {
-            "ko": "(헌납 뒤 남은 토르방에게) 아직도 화났소?",
+            "ko": "(헌납 뒤 남은 토르방에게) 아직도 화났어요?",
             "en": "(He stayed after the tithe) Still angry?"
           },
           "requires": [
@@ -87,7 +87,7 @@
         },
         {
           "text": {
-            "ko": "쉬시오.",
+            "ko": "쉬어요.",
             "en": "Get some rest."
           },
           "goto": "leave"
@@ -103,7 +103,7 @@
       "options": [
         {
           "text": {
-            "ko": "[통찰] 괜찮지 않잖소.",
+            "ko": "[통찰] 괜찮지 않잖아요.",
             "en": "[Insight] It's not fine."
           },
           "check": {

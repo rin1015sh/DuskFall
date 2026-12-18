@@ -29,7 +29,7 @@
         },
         {
           "text": {
-            "ko": "사람을 잘못 봤소.",
+            "ko": "사람을 잘못 봤어요.",
             "en": "Wrong man."
           },
           "goto": "leave"
@@ -45,14 +45,14 @@
       "options": [
         {
           "text": {
-            "ko": "그날 명령, 누가 내렸소?",
+            "ko": "그날 명령, 누가 내렸어요?",
             "en": "Who gave the order that day?"
           },
           "goto": "order"
         },
         {
           "text": {
-            "ko": "저녁의 집에 간다고 들었소.",
+            "ko": "저녁의 집에 간다고 들었어요.",
             "en": "I hear you're going to the House of Evening."
           },
           "goto": "house"
@@ -81,7 +81,7 @@
       "options": [
         {
           "text": {
-            "ko": "[토르방] 재망토라면 언덕길에서 봤소.",
+            "ko": "[토르방] 재망토라면 언덕길에서 봤어요.",
             "en": "[Torvan] We met the Ashcloaks on the hill road."
           },
           "requires": [
@@ -139,14 +139,14 @@
       "options": [
         {
           "text": {
-            "ko": "이 자가 문을 닫으라 했소. 갚아 줘, 토르방.",
+            "ko": "이 자가 문을 닫으라 했어요. 갚아 줘요, 토르방.",
             "en": "He told you to shut the gate. Pay him back, Torvan."
           },
           "goto": "killed"
         },
         {
           "text": {
-            "ko": "[설득] 명령은 위에서 왔소. 이 사람도 도구였을 뿐이오.",
+            "ko": "[설득] 명령은 위에서 왔어요. 이 사람도 도구였을 뿐이에요.",
             "en": "[Persuasion] The order came from above. He was a tool too."
           },
           "check": {

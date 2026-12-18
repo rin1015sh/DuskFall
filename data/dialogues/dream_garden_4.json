@@ -26,7 +26,7 @@
       "options": [
         {
           "text": {
-            "ko": "무슨 선물이오?",
+            "ko": "무슨 선물이에요?",
             "en": "What gift?"
           },
           "goto": "gift"

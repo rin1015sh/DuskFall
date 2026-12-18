@@ -26,14 +26,14 @@
         },
         {
           "text": {
-            "ko": "바르탄 영지는 어떤 곳이오?",
+            "ko": "바르탄 영지는 어떤 곳이에요?",
             "en": "What's the Vartan estate like?"
           },
           "goto": "estate"
         },
         {
           "text": {
-            "ko": "관심 없소.",
+            "ko": "관심 없어요.",
             "en": "Not interested."
           },
           "goto": "leave"

@@ -41,7 +41,7 @@
       "options": [
         {
           "text": {
-            "ko": "행렬은 어떻게 됐소?",
+            "ko": "행렬은 어떻게 됐어요?",
             "en": "What happened to the caravan?"
           },
           "goto": "caravan"
@@ -81,7 +81,7 @@
         },
         {
           "text": {
-            "ko": "이거, 행렬 짐에서 나왔소. (나무 말 인형)",
+            "ko": "이거, 행렬 짐에서 나왔어요. (나무 말 인형)",
             "en": "This was in the caravan's packs. (Wooden horse)"
           },
           "requires": [
@@ -104,7 +104,7 @@
         },
         {
           "text": {
-            "ko": "알아서 하시오.",
+            "ko": "알아서 해요.",
             "en": "Suit yourself."
           },
           "goto": "later"
@@ -136,7 +136,7 @@
       "options": [
         {
           "text": {
-            "ko": "없애고 싶지 않소?",
+            "ko": "없애고 싶지 않아요?",
             "en": "Don't you want it gone?"
           },
           "goto": "mark2"
@@ -214,7 +214,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 고블린이 그 시간을 줄 것 같소?",
+            "ko": "[설득] 고블린이 그 시간을 줄 것 같아요?",
             "en": "[Persuasion] Think the goblins will give you that while?"
           },
           "check": {
@@ -227,7 +227,7 @@
         },
         {
           "text": {
-            "ko": "그럼 아래 고블린부터 치우고 오겠소.",
+            "ko": "그럼 아래 고블린부터 치우고 올게요.",
             "en": "Then we'll clear the goblins first."
           },
           "goto": "later"

@@ -47,7 +47,7 @@
         },
         {
           "text": {
-            "ko": "세레이 원장, 어땠소?",
+            "ko": "세레이 원장, 어땠어요?",
             "en": "What did you make of Abbess Serei?"
           },
           "requires": [
@@ -57,7 +57,7 @@
         },
         {
           "text": {
-            "ko": "헤다한테 편지는 썼소?",
+            "ko": "헤다한테 편지는 썼어요?",
             "en": "Did you write to Heda?"
           },
           "goto": "daily"
@@ -80,7 +80,7 @@
       "options": [
         {
           "text": {
-            "ko": "이제 무엇을 섬기오?",
+            "ko": "이제 무엇을 섬겨요?",
             "en": "What will you serve now?"
           },
           "goto": "released2"
@@ -112,7 +112,7 @@
       "options": [
         {
           "text": {
-            "ko": "원치 않으면 내려놓을 수 있소?",
+            "ko": "원치 않으면 내려놓을 수 있어요?",
             "en": "Can you put it down, if you don't want it?"
           },
           "goto": "mantle2"

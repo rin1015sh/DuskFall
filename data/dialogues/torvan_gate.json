@@ -28,7 +28,7 @@
       "options": [
         {
           "text": {
-            "ko": "[통찰] 정원에서 왕이 한 약속, 생각나오?",
+            "ko": "[통찰] 정원에서 왕이 한 약속, 생각나요?",
             "en": "[Insight] Do you think about the King's promise in the garden?"
           },
           "requires": [
@@ -38,14 +38,14 @@
         },
         {
           "text": {
-            "ko": "가시오, 토르방.",
+            "ko": "가요, 토르방.",
             "en": "Go, Torvan."
           },
           "goto": "held"
         },
         {
           "text": {
-            "ko": "[설득] 이번엔 문 밖이 아니라 아이 곁에 있으시오.",
+            "ko": "[설득] 이번엔 문 밖이 아니라 아이 곁에 있어요.",
             "en": "[Persuasion] This time, stand by your child — not the gate."
           },
           "check": {
@@ -58,7 +58,7 @@
         },
         {
           "text": {
-            "ko": "[설득] (믿음) 이번엔 문 밖이 아니라 아이 곁에 있으시오.",
+            "ko": "[설득] (믿음) 이번엔 문 밖이 아니라 아이 곁에 있어요.",
             "en": "[Persuasion] (Trust) This time, stand by your child — not the gate."
           },
           "requires": [

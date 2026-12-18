@@ -37,7 +37,7 @@
         },
         {
           "text": {
-            "ko": "미안하오.",
+            "ko": "미안해요.",
             "en": "I'm sorry."
           },
           "goto": "leave"
@@ -73,7 +73,7 @@
         },
         {
           "text": {
-            "ko": "보상하겠소. (금화 100)",
+            "ko": "보상할게요. (금화 100)",
             "en": "We'll pay you back. (100 gold)"
           },
           "goto": "paid",

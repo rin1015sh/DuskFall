@@ -48,21 +48,21 @@
         },
         {
           "text": {
-            "ko": "저녁의 집은 뭐 하는 곳이오?",
+            "ko": "저녁의 집은 뭐 하는 곳이에요?",
             "en": "What is the House of Evening?"
           },
           "goto": "what"
         },
         {
           "text": {
-            "ko": "경계 안으로 사람을 데려간다고 들었소.",
+            "ko": "경계 안으로 사람을 데려간다고 들었어요.",
             "en": "I hear you take people into the border."
           },
           "goto": "convoy"
         },
         {
           "text": {
-            "ko": "[통찰] 그 말, 몇 번이나 해 봤소?",
+            "ko": "[통찰] 그 말, 몇 번이나 해 봤어요?",
             "en": "[Insight] How many times have you said that?"
           },
           "requires": [

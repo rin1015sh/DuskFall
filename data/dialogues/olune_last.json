@@ -29,7 +29,7 @@
         },
         {
           "text": {
-            "ko": "당신은 왜 죽지 못하오?",
+            "ko": "당신은 왜 죽지 못해요?",
             "en": "Why can't you die?"
           },
           "goto": "why"
@@ -52,7 +52,7 @@
       "options": [
         {
           "text": {
-            "ko": "당신은 왜 죽지 못하오?",
+            "ko": "당신은 왜 죽지 못해요?",
             "en": "Why can't you die?"
           },
           "goto": "why"
@@ -127,21 +127,21 @@
         },
         {
           "text": {
-            "ko": "해가 그냥 지면 어떻게 되오?",
+            "ko": "해가 그냥 지면 어떻게 돼요?",
             "en": "What happens if the sun simply sets?"
           },
           "goto": "cost"
         },
         {
           "text": {
-            "ko": "(직접) 편히 보내 드리겠소.",
+            "ko": "(직접) 편히 보내 드릴게요.",
             "en": "(Yourself) I'll let you rest."
           },
           "goto": "o_released"
         },
         {
           "text": {
-            "ko": "(직접) 당신 자리를 왕에게 넘기시오.",
+            "ko": "(직접) 당신 자리를 왕에게 넘기세요.",
             "en": "(Yourself) Give your seat to the King."
           },
           "goto": "o_given"

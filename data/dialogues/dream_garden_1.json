@@ -58,7 +58,7 @@
         },
         {
           "text": {
-            "ko": "꽃을 놓아 주시오. 이미 졌소.",
+            "ko": "꽃을 놓아 주세요. 이미 졌어요.",
             "en": "Let the flower go. It's already wilted."
           },
           "requires": [
@@ -109,14 +109,14 @@
       "options": [
         {
           "text": {
-            "ko": "(손을 잡는다) 어떻게 쓰는지 알려 주시오.",
+            "ko": "(손을 잡는다) 어떻게 쓰는지 알려 주세요.",
             "en": "(Take his hand) Show me how."
           },
           "goto": "accept"
         },
         {
           "text": {
-            "ko": "(손을 뺀다) 남의 것 같은 힘은 싫소.",
+            "ko": "(손을 뺀다) 남의 것 같은 힘은 싫어요.",
             "en": "(Pull away) I don't want power that isn't mine."
           },
           "goto": "refuse"

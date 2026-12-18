@@ -37,7 +37,7 @@
       "options": [
         {
           "text": {
-            "ko": "왜 해를 멈췄소?",
+            "ko": "왜 해를 멈췄어요?",
             "en": "Why did you stop the sun?"
           },
           "goto": "why1"
@@ -51,7 +51,7 @@
         },
         {
           "text": {
-            "ko": "[토르방] 리네를 돌려줄 수 있소?",
+            "ko": "[토르방] 리네를 돌려줄 수 있어요?",
             "en": "[Torvan] Can you give Rine back?"
           },
           "requires": [
@@ -61,7 +61,7 @@
         },
         {
           "text": {
-            "ko": "[이세른] 마렌을 놓아줄 수 있소?",
+            "ko": "[이세른] 마렌을 놓아줄 수 있어요?",
             "en": "[Isern] Can you free Maren?"
           },
           "requires": [
@@ -71,7 +71,7 @@
         },
         {
           "text": {
-            "ko": "[이렌] 이렌의 병을 고칠 수 있소?",
+            "ko": "[이렌] 이렌의 병을 고칠 수 있어요?",
             "en": "[Iren] Can you cure Iren?"
           },
           "requires": [
@@ -91,7 +91,7 @@
         },
         {
           "text": {
-            "ko": "당신을 막겠소.",
+            "ko": "당신을 막겠어요.",
             "en": "I'll stop you."
           },
           "goto": "defied"
@@ -130,7 +130,7 @@
         },
         {
           "text": {
-            "ko": "당신을 막겠소.",
+            "ko": "당신을 막겠어요.",
             "en": "I'll stop you."
           },
           "goto": "defied"
@@ -159,7 +159,7 @@
         },
         {
           "text": {
-            "ko": "[통찰] 멈춘 사람들이 닳고 있소. 알고 있지?",
+            "ko": "[통찰] 멈춘 사람들이 닳고 있어요. 알고 있죠?",
             "en": "[Insight] The stopped people are wearing away. You know, don't you?"
           },
           "requires": [
@@ -169,7 +169,7 @@
         },
         {
           "text": {
-            "ko": "당신을 막겠소.",
+            "ko": "당신을 막겠어요.",
             "en": "I'll stop you."
           },
           "goto": "defied"
@@ -185,7 +185,7 @@
       "options": [
         {
           "text": {
-            "ko": "돌려받은 그들은 어떻게 되오?",
+            "ko": "돌려받은 그들은 어떻게 돼요?",
             "en": "And what becomes of them?"
           },
           "goto": "fade2"
@@ -224,7 +224,7 @@
         },
         {
           "text": {
-            "ko": "그날 당신을 막겠소.",
+            "ko": "그날 당신을 막겠어요.",
             "en": "On that day, I'll stop you."
           },
           "goto": "defied"

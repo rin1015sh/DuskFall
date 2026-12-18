@@ -26,14 +26,14 @@
         },
         {
           "text": {
-            "ko": "끝까지 데려갑시다. 약속은 약속이오.",
+            "ko": "끝까지 데려가요. 약속은 약속이에요.",
             "en": "We take him. A deal's a deal."
           },
           "goto": "complete"
         },
         {
           "text": {
-            "ko": "당신은 어떻게 하고 싶소?",
+            "ko": "당신은 어떻게 하고 싶어요?",
             "en": "What do you want to do?"
           },
           "goto": "ask"

@@ -41,7 +41,7 @@
       "options": [
         {
           "text": {
-            "ko": "그루샥이 보냈소. 먹을 걸 나누기로 했지.",
+            "ko": "그루샥이 보냈어요. 먹을 걸 나누기로 했거든요.",
             "en": "Grushak sent us. We shared food."
           },
           "requires": [
@@ -51,7 +51,7 @@
         },
         {
           "text": {
-            "ko": "왜 여기 숨어 있소?",
+            "ko": "왜 여기 숨어 있어요?",
             "en": "Why are you hiding here?"
           },
           "goto": "why"
@@ -68,7 +68,7 @@
         },
         {
           "text": {
-            "ko": "[통찰] 싸울 수 있는 건 몇 안 되는군. 우리도 싸울 생각 없소.",
+            "ko": "[통찰] 싸울 수 있는 건 몇 안 되네요. 우리도 싸울 생각 없어요.",
             "en": "[Insight] Few of you can fight. We don't want to either."
           },
           "requires": [
@@ -78,7 +78,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 남쪽 불탄 농가가 비어 있소. 거기라면 살 수 있을 거요.",
+            "ko": "[설득] 남쪽 불탄 농가가 비어 있어요. 거기라면 살 수 있을 거예요.",
             "en": "[Persuasion] The burned farm to the south is empty. You could live there."
           },
           "check": {
@@ -91,7 +91,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 농가 지하실이면 버섯을 기를 수 있소.",
+            "ko": "[설득] 농가 지하실이면 버섯을 기를 수 있어요.",
             "en": "[Persuasion] The farm cellar could grow mushrooms."
           },
           "requires": [
@@ -168,7 +168,7 @@
       "options": [
         {
           "text": {
-            "ko": "무슨 일이 있었소?",
+            "ko": "무슨 일이 있었어요?",
             "en": "What happened?"
           },
           "goto": "why"
@@ -200,7 +200,7 @@
       "options": [
         {
           "text": {
-            "ko": "[설득] 남쪽 농가로 가시오. 우리가 길을 봐 주지.",
+            "ko": "[설득] 남쪽 농가로 가요. 우리가 길을 봐 줄게요.",
             "en": "[Persuasion] Go to the southern farm. We'll watch the road for you."
           },
           "check": {
@@ -266,7 +266,7 @@
       "options": [
         {
           "text": {
-            "ko": "[기만] 사슬은 없소. 일하면 밥이 나오지.",
+            "ko": "[기만] 사슬은 없어요. 일하면 밥이 나오고요.",
             "en": "[Deception] No chains. You work, you eat."
           },
           "check": {
@@ -279,7 +279,7 @@
         },
         {
           "text": {
-            "ko": "…사실은 모르겠소.",
+            "ko": "…사실은 모르겠어요.",
             "en": "...Honestly, I don't know."
           },
           "goto": "refuse_truth"

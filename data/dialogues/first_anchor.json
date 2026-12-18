@@ -19,21 +19,21 @@
       "options": [
         {
           "text": {
-            "ko": "당신을 끊으러 왔소.",
+            "ko": "당신을 끊으러 왔어요.",
             "en": "We've come to cut you free."
           },
           "goto": "cut"
         },
         {
           "text": {
-            "ko": "왜 자원했소?",
+            "ko": "왜 자원했어요?",
             "en": "Why did you volunteer?"
           },
           "goto": "why"
         },
         {
           "text": {
-            "ko": "붙들고 계시오.",
+            "ko": "붙들고 계세요.",
             "en": "Keep holding."
           },
           "goto": "keep"

@@ -26,14 +26,14 @@
       "options": [
         {
           "text": {
-            "ko": "목소리 흉내, 언제부터 했소?",
+            "ko": "목소리 흉내, 언제부터 했어요?",
             "en": "When did you start doing voices?"
           },
           "goto": "father"
         },
         {
           "text": {
-            "ko": "이다 씨 남편 목소리… 그거 뭐였소?",
+            "ko": "이다 씨 남편 목소리… 그거 뭐였어요?",
             "en": "Ida's husband's voice... what was that?"
           },
           "requires": [
@@ -43,7 +43,7 @@
         },
         {
           "text": {
-            "ko": "이다 씨한테 사실대로 말했잖소. 어떻소?",
+            "ko": "이다 씨한테 사실대로 말했잖아요. 어때요?",
             "en": "You told Ida the truth. How do you feel?"
           },
           "requires": [
@@ -53,7 +53,7 @@
         },
         {
           "text": {
-            "ko": "협박한 거, 미안하오.",
+            "ko": "협박한 거, 미안해요.",
             "en": "Sorry for blackmailing you."
           },
           "requires": [
@@ -63,7 +63,7 @@
         },
         {
           "text": {
-            "ko": "산적 자루는 왜 털었소?",
+            "ko": "산적 자루는 왜 털었어요?",
             "en": "Why skim from the bandits?"
           },
           "requires": [
@@ -73,7 +73,7 @@
         },
         {
           "text": {
-            "ko": "내 거짓말이 그렇게 형편없었소?",
+            "ko": "내 거짓말이 그렇게 형편없었어요?",
             "en": "Was my lie really that bad?"
           },
           "requires": [

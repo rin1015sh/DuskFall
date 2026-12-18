@@ -55,7 +55,7 @@
         },
         {
           "text": {
-            "ko": "같이 다니겠소?",
+            "ko": "같이 다닐래요?",
             "en": "Will you travel with us?"
           },
           "goto": "join"

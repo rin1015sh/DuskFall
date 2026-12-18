@@ -31,7 +31,7 @@
       "options": [
         {
           "text": {
-            "ko": "치료를 받으러 왔소.",
+            "ko": "치료를 받으러 왔어요.",
             "en": "I've come for the cure."
           },
           "requires": [
@@ -41,7 +41,7 @@
         },
         {
           "text": {
-            "ko": "이렌 경을 데려왔소.",
+            "ko": "이렌 경을 데려왔어요.",
             "en": "I've brought Sir Iren back."
           },
           "requires": [
@@ -51,7 +51,7 @@
         },
         {
           "text": {
-            "ko": "올루네 사제였다고 들었소.",
+            "ko": "올루네 사제였다고 들었어요.",
             "en": "I hear you were a priest of Olune."
           },
           "goto": "priest"
@@ -68,7 +68,7 @@
         },
         {
           "text": {
-            "ko": "쉼터를 보고 싶소.",
+            "ko": "쉼터를 보고 싶어요.",
             "en": "I'd like to see the sanctuary."
           },
           "goto": "shelter"
@@ -146,7 +146,7 @@
       "options": [
         {
           "text": {
-            "ko": "쉼터를 보여 주시오.",
+            "ko": "쉼터를 보여 주세요.",
             "en": "Show me the sanctuary."
           },
           "goto": "shelter"
@@ -241,7 +241,7 @@
       "options": [
         {
           "text": {
-            "ko": "[통찰] 앞줄 사람들, 닳고 있소.",
+            "ko": "[통찰] 앞줄 사람들, 닳고 있어요.",
             "en": "[Insight] The front rows are wearing away."
           },
           "requires": [
@@ -271,7 +271,7 @@
         },
         {
           "text": {
-            "ko": "[설득] 이 사람들을 놓아주시오.",
+            "ko": "[설득] 이 사람들을 놓아주세요.",
             "en": "[Persuasion] Let these people go."
           },
           "check": {
@@ -291,7 +291,7 @@
         },
         {
           "text": {
-            "ko": "그대로 두시오. 대신 왕께 가는 길을 열어 주시오.",
+            "ko": "그대로 두세요. 대신 왕께 가는 길을 열어 주세요.",
             "en": "Leave them. In return, open the way to the King."
           },
           "goto": "protected"
@@ -311,7 +311,7 @@
         },
         {
           "text": {
-            "ko": "생각해 보겠소.",
+            "ko": "생각해 볼게요.",
             "en": "I'll think about it."
           },
           "goto": "leave"
