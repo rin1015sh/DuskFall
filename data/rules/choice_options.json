@@ -667,7 +667,7 @@
       "group": "metamagic",
       "option": "distant",
       "name": {
-        "ko": "원거리 주문",
+        "ko": "원격 주문",
         "en": "Distant Spell"
       },
       "desc": {

@@ -26,7 +26,7 @@ static func spell_mod(c: Node) -> int:
 static func ability_for(c: Node, spell_id: String) -> String:
 	var cid := str(c.spell_class.get(spell_id, ""))
 	if cid == "" and c.get_meta("spell_ability", {}).has(spell_id):
-		return str(c.get_meta("spell_ability")[spell_id])  # 재주 주문(마법 입문 목록 능력, 의식 주문가·주문 저격)
+		return str(c.get_meta("spell_ability")[spell_id])  # 재주 주문(마법 입문 목록 능력, 의식 시전자·주문 저격수)
 	if cid != "":
 		var ab := str(RulesDB.get_entry("class", cid).get("spellcasting", {}).get("ability", ""))
 		if ab != "":
@@ -437,7 +437,7 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 			return "무력화"
 		return "" if Combat.can_spend(caster, rc) else "비용이 없다"
 	if spell.is_empty() or not (caster.spells.has(spell_id) or ritual_from_book(world, caster, spell_id) or opts.get("granted", false)):
-		return "모르는 주문"  # granted: 기능이 주는 한 번의 시전(전투 시전자 기회 공격 — 전격 손길)
+		return "모르는 주문"  # granted: 기능이 주는 한 번의 시전(전쟁 시전자 기회 공격 — 전격 손길)
 	if ritual_free(world, spell, opts) or spell_id in caster.get_meta("at_will", []) or free_cast_feature(caster, spell) != "":
 		opts = opts.duplicate()
 		opts["no_slot"] = true

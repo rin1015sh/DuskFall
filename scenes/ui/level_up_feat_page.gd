@@ -63,7 +63,7 @@ static func done(picks: Dictionary, c: Node = null) -> bool:
 
 
 ## 하위 선택 [[칸("" = 목록 하나), 개수]]
-## 고를 것이 고를 수 있는 수보다 많으면(전사의 무기 수련 — 이미 다 숙련) 고를 수 있는 만큼만.
+## 고를 것이 고를 수 있는 수보다 많으면(전사의 무기의 달인 — 이미 다 숙련) 고를 수 있는 만큼만.
 static func _needs(fid: String, c: Node = null) -> Array:
 	var ft := RulesDB.get_entry("feat", fid)
 	var free := func(opts: Array) -> int: return opts.filter(func(o: Dictionary) -> bool: return not o["known"]).size()

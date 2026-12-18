@@ -1,11 +1,11 @@
 {
   "schema": "feat_v1",
-  "note_ko": "BG3 재주(수치 BG3 그대로, 이름·설명 자체 — 사용자 결정 2026-11-23). 출신 재주 없음(배경·인간이 재주를 주지 않는다). 재주는 4·8·12레벨(전사 6, 로그 10 추가) 능력치 향상 칸에 명세 asi {\"<레벨>\": {\"feat\": id, <능력>: n}}. ability_increase.choose = 고르는 +1(명세 asi에 능력을 적는다), grants.ability_increase = 고정. choose = 명세 키 재주 id로 고르는 것(skills·weapons·spells). requires = 선행 조건. 전투 방식 6종(BG3). 토글·반응 재주(묶음 B)는 기능과 같은 장치(toggle·kind reaction·trigger·resources)로 feature_data에 들어간다. 전투 기법 입문은 4단계 배틀 마스터형과 함께.",
+  "note_ko": "BG3 재주(수치 BG3 그대로, 이름·설명 자체 — 사용자 결정 2026-11-23). 출신 재주 없음(배경·인간이 재주를 주지 않는다). 재주는 4·8·12레벨(전사 6, 로그 10 추가) 능력치 향상 칸에 명세 asi {\"<레벨>\": {\"feat\": id, <능력>: n}}. ability_increase.choose = 고르는 +1(명세 asi에 능력을 적는다), grants.ability_increase = 고정. choose = 명세 키 재주 id로 고르는 것(skills·weapons·spells). requires = 선행 조건. 전투 방식 6종(BG3). 토글·반응 재주(묶음 B)는 기능과 같은 장치(toggle·kind reaction·trigger·resources)로 feature_data에 들어간다. 무예 숙련은 4단계 배틀 마스터형과 함께.",
   "feats": [
     {
       "id": "ability_score_improvement",
       "name": {
-        "ko": "능력치 향상",
+        "ko": "능력 향상",
         "en": "Ability Score Improvement"
       },
       "desc": {
@@ -22,7 +22,7 @@
     {
       "id": "actor",
       "name": {
-        "ko": "무대 체질",
+        "ko": "배우",
         "en": "Stagecraft"
       },
       "desc": {
@@ -68,7 +68,7 @@
     {
       "id": "athlete",
       "name": {
-        "ko": "단련된 몸",
+        "ko": "운동선수",
         "en": "Conditioned"
       },
       "desc": {
@@ -95,7 +95,7 @@
     {
       "id": "crossbow_expert",
       "name": {
-        "ko": "석궁 명수",
+        "ko": "쇠뇌 전문가",
         "en": "Bolt Specialist"
       },
       "desc": {
@@ -114,7 +114,7 @@
     {
       "id": "dual_wielder",
       "name": {
-        "ko": "양손 무기술",
+        "ko": "쌍수 전문가",
         "en": "Twin Blades"
       },
       "desc": {
@@ -133,7 +133,7 @@
     {
       "id": "dungeon_delver",
       "name": {
-        "ko": "함정 감각",
+        "ko": "던전 탐구자",
         "en": "Trap Sense"
       },
       "desc": {
@@ -151,7 +151,7 @@
     {
       "id": "durable",
       "name": {
-        "ko": "회복 체질",
+        "ko": "불굴",
         "en": "Hardy Recovery"
       },
       "desc": {
@@ -173,7 +173,7 @@
     {
       "id": "elemental_adept_acid",
       "name": {
-        "ko": "원소 통달: 산",
+        "ko": "원소 숙련: 산",
         "en": "Element Mastery: Acid"
       },
       "desc": {
@@ -189,7 +189,7 @@
     {
       "id": "elemental_adept_cold",
       "name": {
-        "ko": "원소 통달: 냉기",
+        "ko": "원소 숙련: 냉기",
         "en": "Element Mastery: Cold"
       },
       "desc": {
@@ -205,7 +205,7 @@
     {
       "id": "elemental_adept_fire",
       "name": {
-        "ko": "원소 통달: 화염",
+        "ko": "원소 숙련: 화염",
         "en": "Element Mastery: Fire"
       },
       "desc": {
@@ -221,7 +221,7 @@
     {
       "id": "elemental_adept_lightning",
       "name": {
-        "ko": "원소 통달: 번개",
+        "ko": "원소 숙련: 번개",
         "en": "Element Mastery: Lightning"
       },
       "desc": {
@@ -237,7 +237,7 @@
     {
       "id": "elemental_adept_thunder",
       "name": {
-        "ko": "원소 통달: 천둥",
+        "ko": "원소 숙련: 천둥",
         "en": "Element Mastery: Thunder"
       },
       "desc": {
@@ -253,7 +253,7 @@
     {
       "id": "heavily_armoured",
       "name": {
-        "ko": "중갑 훈련",
+        "ko": "중갑 무장",
         "en": "Heavy Armor Training"
       },
       "desc": {
@@ -278,7 +278,7 @@
     {
       "id": "heavy_armour_master",
       "name": {
-        "ko": "중갑 숙달",
+        "ko": "중갑의 달인",
         "en": "Ironclad"
       },
       "desc": {
@@ -303,7 +303,7 @@
     {
       "id": "lightly_armoured",
       "name": {
-        "ko": "경갑 훈련",
+        "ko": "경갑 무장",
         "en": "Light Armor Training"
       },
       "desc": {
@@ -329,7 +329,7 @@
     {
       "id": "moderately_armoured",
       "name": {
-        "ko": "중형 갑옷 훈련",
+        "ko": "평갑 무장",
         "en": "Medium Armor Training"
       },
       "desc": {
@@ -359,7 +359,7 @@
     {
       "id": "medium_armour_master",
       "name": {
-        "ko": "중형 갑옷 숙달",
+        "ko": "평갑의 달인",
         "en": "Brigandine Adept"
       },
       "desc": {
@@ -380,7 +380,7 @@
     {
       "id": "magic_initiate_bard",
       "name": {
-        "ko": "마법 입문(바드)",
+        "ko": "마법 입문: 바드",
         "en": "Magic Initiate (Bard)"
       },
       "desc": {
@@ -397,7 +397,7 @@
     {
       "id": "magic_initiate_cleric",
       "name": {
-        "ko": "마법 입문(클레릭)",
+        "ko": "마법 입문: 클레릭",
         "en": "Magic Initiate (Cleric)"
       },
       "desc": {
@@ -414,7 +414,7 @@
     {
       "id": "magic_initiate_druid",
       "name": {
-        "ko": "마법 입문(드루이드)",
+        "ko": "마법 입문: 드루이드",
         "en": "Magic Initiate (Druid)"
       },
       "desc": {
@@ -431,7 +431,7 @@
     {
       "id": "magic_initiate_sorcerer",
       "name": {
-        "ko": "마법 입문(소서러)",
+        "ko": "마법 입문: 소서러",
         "en": "Magic Initiate (Sorcerer)"
       },
       "desc": {
@@ -448,7 +448,7 @@
     {
       "id": "magic_initiate_warlock",
       "name": {
-        "ko": "마법 입문(워락)",
+        "ko": "마법 입문: 워락",
         "en": "Magic Initiate (Warlock)"
       },
       "desc": {
@@ -465,7 +465,7 @@
     {
       "id": "magic_initiate_wizard",
       "name": {
-        "ko": "마법 입문(위저드)",
+        "ko": "마법 입문: 위저드",
         "en": "Magic Initiate (Wizard)"
       },
       "desc": {
@@ -482,7 +482,7 @@
     {
       "id": "mobile",
       "name": {
-        "ko": "날랜 발",
+        "ko": "기동력",
         "en": "Fleet-Footed"
       },
       "desc": {
@@ -502,7 +502,7 @@
     {
       "id": "performer",
       "name": {
-        "ko": "무대 경험",
+        "ko": "공연가",
         "en": "Showmanship"
       },
       "desc": {
@@ -521,7 +521,7 @@
     {
       "id": "resilient_str",
       "name": {
-        "ko": "단단한 의지: 근력",
+        "ko": "저항력: 근력",
         "en": "Steeled: Strength"
       },
       "desc": {
@@ -543,7 +543,7 @@
     {
       "id": "resilient_dex",
       "name": {
-        "ko": "단단한 의지: 민첩",
+        "ko": "저항력: 민첩",
         "en": "Steeled: Dexterity"
       },
       "desc": {
@@ -565,7 +565,7 @@
     {
       "id": "resilient_con",
       "name": {
-        "ko": "단단한 의지: 건강",
+        "ko": "저항력: 건강",
         "en": "Steeled: Constitution"
       },
       "desc": {
@@ -587,7 +587,7 @@
     {
       "id": "resilient_int",
       "name": {
-        "ko": "단단한 의지: 지능",
+        "ko": "저항력: 지능",
         "en": "Steeled: Intelligence"
       },
       "desc": {
@@ -609,7 +609,7 @@
     {
       "id": "resilient_wis",
       "name": {
-        "ko": "단단한 의지: 지혜",
+        "ko": "저항력: 지혜",
         "en": "Steeled: Wisdom"
       },
       "desc": {
@@ -631,7 +631,7 @@
     {
       "id": "resilient_cha",
       "name": {
-        "ko": "단단한 의지: 매력",
+        "ko": "저항력: 매력",
         "en": "Steeled: Charisma"
       },
       "desc": {
@@ -653,7 +653,7 @@
     {
       "id": "ritual_caster",
       "name": {
-        "ko": "의식 주문가",
+        "ko": "의식 시전자",
         "en": "Rite Keeper"
       },
       "desc": {
@@ -678,7 +678,7 @@
     {
       "id": "savage_attacker",
       "name": {
-        "ko": "야만적 공격",
+        "ko": "맹렬한 공격자",
         "en": "Savage Attacker"
       },
       "desc": {
@@ -696,7 +696,7 @@
     {
       "id": "skilled",
       "name": {
-        "ko": "숙련",
+        "ko": "숙련가",
         "en": "Skilled"
       },
       "desc": {
@@ -713,7 +713,7 @@
     {
       "id": "spell_sniper",
       "name": {
-        "ko": "주문 저격",
+        "ko": "주문 저격수",
         "en": "Spell Marksman"
       },
       "desc": {
@@ -742,7 +742,7 @@
     {
       "id": "tavern_brawler",
       "name": {
-        "ko": "주먹다짐",
+        "ko": "술집 싸움꾼",
         "en": "Brawler"
       },
       "desc": {
@@ -784,7 +784,7 @@
     {
       "id": "weapon_master",
       "name": {
-        "ko": "무기 수련",
+        "ko": "무기의 달인",
         "en": "Arms Training"
       },
       "desc": {
@@ -825,7 +825,7 @@
     {
       "id": "defense",
       "name": {
-        "ko": "방어",
+        "ko": "방어술",
         "en": "Defense"
       },
       "desc": {
@@ -841,7 +841,7 @@
     {
       "id": "dueling",
       "name": {
-        "ko": "결투",
+        "ko": "결투술",
         "en": "Duelist"
       },
       "desc": {
@@ -873,7 +873,7 @@
     {
       "id": "two_weapon_fighting",
       "name": {
-        "ko": "쌍수 전투",
+        "ko": "쌍수 무기 전투술",
         "en": "Two-Weapon Fighting"
       },
       "desc": {
@@ -889,7 +889,7 @@
     {
       "id": "great_weapon_master",
       "name": {
-        "ko": "대형 무기 강타",
+        "ko": "대형 무기의 달인",
         "en": "Heavy Swing"
       },
       "desc": {
@@ -933,7 +933,7 @@
     {
       "id": "sharpshooter",
       "name": {
-        "ko": "저격수",
+        "ko": "명사수",
         "en": "Deadeye"
       },
       "desc": {
@@ -977,7 +977,7 @@
     {
       "id": "polearm_master",
       "name": {
-        "ko": "장병기 달인",
+        "ko": "장병기의 달인",
         "en": "Haft Fighter"
       },
       "desc": {
@@ -998,7 +998,7 @@
     {
       "id": "sentinel",
       "name": {
-        "ko": "파수",
+        "ko": "파수꾼",
         "en": "Warden's Stance"
       },
       "desc": {
@@ -1018,7 +1018,7 @@
     {
       "id": "war_caster",
       "name": {
-        "ko": "전투 시전자",
+        "ko": "전쟁 시전자",
         "en": "Battle Caster"
       },
       "desc": {
@@ -1059,7 +1059,7 @@
     {
       "id": "mage_slayer",
       "name": {
-        "ko": "마법사 사냥꾼",
+        "ko": "마법사 슬레이어",
         "en": "Spellbreaker"
       },
       "desc": {
@@ -1079,7 +1079,7 @@
     {
       "id": "defensive_duellist",
       "name": {
-        "ko": "막아내기 검술",
+        "ko": "방어적인 결투가",
         "en": "Parrying Blade"
       },
       "desc": {
@@ -1095,7 +1095,7 @@
     {
       "id": "shield_master",
       "name": {
-        "ko": "방패 달인",
+        "ko": "방패의 달인",
         "en": "Shield Expert"
       },
       "desc": {
@@ -1115,7 +1115,7 @@
     {
       "id": "lucky",
       "name": {
-        "ko": "행운의 별",
+        "ko": "행운",
         "en": "Lucky Star"
       },
       "desc": {
@@ -1166,7 +1166,7 @@
     {
       "id": "charger",
       "name": {
-        "ko": "돌격병",
+        "ko": "돌격자",
         "en": "Vanguard Rush"
       },
       "desc": {
@@ -1184,7 +1184,7 @@
     {
       "id": "protection",
       "name": {
-        "ko": "보호",
+        "ko": "엄호술",
         "en": "Protection"
       },
       "desc": {
@@ -1200,7 +1200,7 @@
     {
       "id": "martial_adept",
       "name": {
-        "ko": "전투 기법 입문",
+        "ko": "무예 숙련",
         "en": "Tactician's Training"
       },
       "desc": {

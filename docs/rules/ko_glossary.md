@@ -190,3 +190,84 @@
 | Inured to Undeath | 죽음에 익숙함 | 죽음 귀속 |
 | Experimental Alchemy | 실험 연금술 | 실험적 연금술 |
 | Shapechanger | 변신술사 | 셰이프 체인저 |
+
+## 3차: 재주·종족·상태이상(+동기화 74개)
+
+출처: BG3 '공용 특성'(재주)·'종족' 문서. 우리 재주는 5e 재주의 이름만 바꾼 것이라 id로 대응시켰다(예: crossbow_expert = 쇠뇌 전문가). 상태이상은 BG3 문서 표기(행동 불능·의식 불명·둔화·혼미)와, 이미 바꾼 주문·클래스 기능과 영문이 같은 항목(격노 상태 등)을 맞췄다. 종족은 BG3 한국어판 표기와 띄어쓰기만 맞춘 4곳. 설명문 속 옛 이름은 다른 뜻으로 쓰이지 않는 것만 바꿨다(숙련·방어·결투·파수·보호 등은 이름 칸만).
+
+| 파일 | 영문 | 이전 | 정식 |
+| --- | --- | --- | --- |
+| species.json | High Half-Elf | 하이 하프엘프 | 하이 하프 엘프 |
+| species.json | Wood Half-Elf | 우드 하프엘프 | 우드 하프 엘프 |
+| species.json | Drow Half-Elf | 드로우 하프엘프 | 드로우 하프 엘프 |
+| species.json | Stoutheart Halfling | 굳센심장 하플링 | 스트롱하트 하플링 |
+| feats.json | Ability Score Improvement | 능력치 향상 | 능력 향상 |
+| feats.json | Stagecraft | 무대 체질 | 배우 |
+| feats.json | Conditioned | 단련된 몸 | 운동선수 |
+| feats.json | Bolt Specialist | 석궁 명수 | 쇠뇌 전문가 |
+| feats.json | Twin Blades | 양손 무기술 | 쌍수 전문가 |
+| feats.json | Trap Sense | 함정 감각 | 던전 탐구자 |
+| feats.json | Hardy Recovery | 회복 체질 | 불굴 |
+| feats.json | Element Mastery: Acid | 원소 통달: 산 | 원소 숙련: 산 |
+| feats.json | Element Mastery: Cold | 원소 통달: 냉기 | 원소 숙련: 냉기 |
+| feats.json | Element Mastery: Fire | 원소 통달: 화염 | 원소 숙련: 화염 |
+| feats.json | Element Mastery: Lightning | 원소 통달: 번개 | 원소 숙련: 번개 |
+| feats.json | Element Mastery: Thunder | 원소 통달: 천둥 | 원소 숙련: 천둥 |
+| feats.json | Heavy Armor Training | 중갑 훈련 | 중갑 무장 |
+| feats.json | Ironclad | 중갑 숙달 | 중갑의 달인 |
+| feats.json | Light Armor Training | 경갑 훈련 | 경갑 무장 |
+| feats.json | Medium Armor Training | 중형 갑옷 훈련 | 평갑 무장 |
+| feats.json | Brigandine Adept | 중형 갑옷 숙달 | 평갑의 달인 |
+| feats.json | Magic Initiate (Bard) | 마법 입문(바드) | 마법 입문: 바드 |
+| feats.json | Magic Initiate (Cleric) | 마법 입문(클레릭) | 마법 입문: 클레릭 |
+| feats.json | Magic Initiate (Druid) | 마법 입문(드루이드) | 마법 입문: 드루이드 |
+| feats.json | Magic Initiate (Sorcerer) | 마법 입문(소서러) | 마법 입문: 소서러 |
+| feats.json | Magic Initiate (Warlock) | 마법 입문(워락) | 마법 입문: 워락 |
+| feats.json | Magic Initiate (Wizard) | 마법 입문(위저드) | 마법 입문: 위저드 |
+| feats.json | Fleet-Footed | 날랜 발 | 기동력 |
+| feats.json | Showmanship | 무대 경험 | 공연가 |
+| feats.json | Steeled: Strength | 단단한 의지: 근력 | 저항력: 근력 |
+| feats.json | Steeled: Dexterity | 단단한 의지: 민첩 | 저항력: 민첩 |
+| feats.json | Steeled: Constitution | 단단한 의지: 건강 | 저항력: 건강 |
+| feats.json | Steeled: Intelligence | 단단한 의지: 지능 | 저항력: 지능 |
+| feats.json | Steeled: Wisdom | 단단한 의지: 지혜 | 저항력: 지혜 |
+| feats.json | Steeled: Charisma | 단단한 의지: 매력 | 저항력: 매력 |
+| feats.json | Rite Keeper | 의식 주문가 | 의식 시전자 |
+| feats.json | Savage Attacker | 야만적 공격 | 맹렬한 공격자 |
+| feats.json | Skilled | 숙련 | 숙련가 |
+| feats.json | Spell Marksman | 주문 저격 | 주문 저격수 |
+| feats.json | Brawler | 주먹다짐 | 술집 싸움꾼 |
+| feats.json | Arms Training | 무기 수련 | 무기의 달인 |
+| feats.json | Defense | 방어 | 방어술 |
+| feats.json | Duelist | 결투 | 결투술 |
+| feats.json | Two-Weapon Fighting | 쌍수 전투 | 쌍수 무기 전투술 |
+| feats.json | Heavy Swing | 대형 무기 강타 | 대형 무기의 달인 |
+| feats.json | Deadeye | 저격수 | 명사수 |
+| feats.json | Haft Fighter | 장병기 달인 | 장병기의 달인 |
+| feats.json | Warden's Stance | 파수 | 파수꾼 |
+| feats.json | Battle Caster | 전투 시전자 | 전쟁 시전자 |
+| feats.json | Spellbreaker | 마법사 사냥꾼 | 마법사 슬레이어 |
+| feats.json | Parrying Blade | 막아내기 검술 | 방어적인 결투가 |
+| feats.json | Shield Expert | 방패 달인 | 방패의 달인 |
+| feats.json | Lucky Star | 행운의 별 | 행운 |
+| feats.json | Vanguard Rush | 돌격병 | 돌격자 |
+| feats.json | Protection | 보호 | 엄호술 |
+| feats.json | Tactician's Training | 전투 기법 입문 | 무예 숙련 |
+| conditions.json | Incapacitated | 무력화 | 행동 불능 |
+| conditions.json | Unconscious | 무의식 | 의식 불명 |
+| conditions.json | Slowed | 느려짐 | 둔화 |
+| conditions.json | Dazed | 현혹 | 혼미 |
+| conditions.json | Surge: Blur | 급증: 흐릿함 | 급증: 잔상 |
+| conditions.json | Surge: Shield | 급증: 방패 | 급증: 방어막 |
+| conditions.json | Rage | 분노 | 격노 |
+| conditions.json | Rage: Bear Heart | 분노: 곰의 심장 | 격노: 곰의 심장 |
+| conditions.json | Rage: Eagle Heart | 분노: 독수리의 심장 | 격노: 독수리의 심장 |
+| conditions.json | Rage: Elk Heart | 분노: 엘크의 심장 | 격노: 엘크의 심장 |
+| conditions.json | Rage: Tiger Heart | 분노: 호랑이의 심장 | 격노: 호랑이의 심장 |
+| conditions.json | Rage: Wolf Heart | 분노: 늑대의 심장 | 격노: 늑대의 심장 |
+| capabilities.json | Fast Movement | 빠른 이동 | 빠른 움직임 |
+| capabilities.json | Distant Spell | 원거리 주문 | 원격 주문 |
+| capabilities.json | Magic Arrow | 마력탄 | 마법 화살 |
+| capabilities.json | Portent | 예지 | 전조 |
+| capabilities.json | Potent Cantrip | 강력한 소마법(BG3) | 강력한 소마법 |
+| choice_options.json | Distant Spell | 원거리 주문 | 원격 주문 |

@@ -829,7 +829,7 @@
       "id": "half_elf_high",
       "parent": "half_elf",
       "name": {
-        "ko": "하이 하프엘프",
+        "ko": "하이 하프 엘프",
         "en": "High Half-Elf"
       },
       "features": [
@@ -865,7 +865,7 @@
       "id": "half_elf_wood",
       "parent": "half_elf",
       "name": {
-        "ko": "우드 하프엘프",
+        "ko": "우드 하프 엘프",
         "en": "Wood Half-Elf"
       },
       "speed_tiles": 7,
@@ -891,7 +891,7 @@
       "id": "half_elf_drow",
       "parent": "half_elf",
       "name": {
-        "ko": "드로우 하프엘프",
+        "ko": "드로우 하프 엘프",
         "en": "Drow Half-Elf"
       },
       "spells": [
@@ -951,7 +951,7 @@
       "id": "halfling_stoutheart",
       "parent": "halfling",
       "name": {
-        "ko": "굳센심장 하플링",
+        "ko": "스트롱하트 하플링",
         "en": "Stoutheart Halfling"
       },
       "resistances": [

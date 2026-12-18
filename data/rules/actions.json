@@ -460,7 +460,7 @@
         "en": "Haft Strike"
       },
       "desc": {
-        "ko": "장병기 달인: 장병기로 공격한 턴에 보너스 행동으로 1d4 타격 + 근력·민첩.",
+        "ko": "장병기의 달인: 장병기로 공격한 턴에 보너스 행동으로 1d4 타격 + 근력·민첩.",
         "en": "Haft Fighter: after attacking with a polearm this turn, a bonus-action 1d4 bludgeoning strike."
       },
       "cost": "bonus",

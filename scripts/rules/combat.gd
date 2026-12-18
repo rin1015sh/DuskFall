@@ -101,7 +101,7 @@ static func reach_of(c: Node) -> int:
 	return 2 if "reach" in w.get("properties", []) else 1
 
 
-## 장병기 달인(재주)이 쓰는 무기(BG3: 글레이브·핼버드·파이크·쿼터스태프·창)
+## 장병기의 달인(재주)이 쓰는 무기(BG3: 글레이브·핼버드·파이크·쿼터스태프·창)
 const POLEARMS := ["glaive", "halberd", "pike", "quarterstaff", "spear"]
 
 
@@ -157,7 +157,7 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 		str_bonus += 2  # 결투(전투 방식): 한 손 근접 무기만 쥐면 피해 +2(피해만 — str_bonus는 피해에만 더한다)
 	var brawl := 0
 	if c.has_cap("brawler") and (w["id"] == "unarmed" or opts.get("thrown", false)):
-		brawl = c.ability_mod("str")  # 주먹다짐: 맨손·투척에 근력 수정치를 한 번 더(명중·피해)
+		brawl = c.ability_mod("str")  # 술집 싸움꾼: 맨손·투척에 근력 수정치를 한 번 더(명중·피해)
 		dmg_bonus += brawl
 	var expr := dice if dmg_mod + dmg_bonus + str_bonus == 0 else "%s%+d" % [dice, dmg_mod + dmg_bonus + str_bonus]
 	if w["id"] == "unarmed":
@@ -222,7 +222,7 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 		elif dist > normal:
 			ctx["disadvantage"].append("먼 사거리")
 		if is_threatened(world, attacker) and not (attacker.has_cap("crossbow_point_blank") and "crossbow" in str(atk.get("weapon_id", ""))):
-			ctx["disadvantage"].append("근접 위협")  # 석궁 명수: 석궁은 근접 위협 불리 없음
+			ctx["disadvantage"].append("근접 위협")  # 쇠뇌 전문가: 석궁은 근접 위협 불리 없음
 		if blocks_ranged(grid, grid.cell_of(attacker)) or blocks_ranged(grid, grid.cell_of(target)):
 			ctx["invalid"] = "어둠·안개 안팎으로는 원거리 공격을 할 수 없다"  # BG3
 			ctx["line_blocked"] = true
@@ -309,7 +309,7 @@ static func attack(world: Dictionary, attacker: Node, target: Node, opts: Dictio
 	if not attacker.turn.get("war_priest_used", false):
 		attacker.turn["weapon_attacked"] = true  # 전쟁 사제: 공격 행동으로 무기 공격한 턴
 	if atk["kind"] == "melee" and attacker.has_cap("polearm_haft") and str(atk.get("weapon_id", "")) in POLEARMS and not attacker.turn.get("haft_used", false):
-		attacker.turn["haft_ready"] = true  # 장병기 달인: 이번 턴 자루 공격(보너스 행동)
+		attacker.turn["haft_ready"] = true  # 장병기의 달인: 이번 턴 자루 공격(보너스 행동)
 	if atk["kind"] == "melee":
 		var mt: Array = attacker.turn.get("melee_targets", [])
 		mt.append(target)
@@ -427,7 +427,7 @@ static func offhand_attack(world: Dictionary, attacker: Node, target: Node) -> D
 	var off: String = attacker.weapon("off")
 	var w := weapon_data(off)
 	var heavy_ok: bool = attacker.has_cap("dual_wield_any") and not "two_handed" in w.get("properties", []) \
-		and not "two_handed" in weapon_data(attacker.weapon("main")).get("properties", [])  # 양손 무기술: 가볍지 않은 한 손 무기도
+		and not "two_handed" in weapon_data(attacker.weapon("main")).get("properties", [])  # 쌍수 전문가: 가볍지 않은 한 손 무기도
 	if off == "" or not heavy_ok and (not "light" in w.get("properties", []) or not "light" in weapon_data(attacker.weapon("main")).get("properties", [])):
 		return _fail("양손에 가벼운 무기가 필요하다")
 	if not spend(attacker, "bonus"):
@@ -455,7 +455,7 @@ static func opportunity_attack(world: Dictionary, attacker: Node, target: Node) 
 				CombatMonster._monster_on_hit(world, attacker, target, a, mres)
 				return mres
 	if attacker.has_cap("war_caster_oa") and str(attacker.options.get("war_caster", "off")) == "on":
-		# 전투 시전자: 기회 공격 대신 전격 손길(내 시전 능력, 모르는 주문이어도)
+		# 전쟁 시전자: 기회 공격 대신 전격 손길(내 시전 능력, 모르는 주문이어도)
 		return load("res://scripts/rules/spellcasting.gd").cast(world, attacker, "shocking_grasp", world["grid"].cell_of(target), {"free": true, "granted": true})
 	var atk := build_weapon_attack(attacker, attacker.weapon_sets.get("melee", {}).get("main", ""))
 	atk["name"] = "기회 공격(%s)" % atk["name"]
@@ -764,7 +764,7 @@ static func jump_distance(c: Node) -> int:
 		if e["type"] == "modify" and e["stat"] == "jump_tiles" and e.has("add"):
 			base += int(e["add"])  # 호랑이의 심장: 도약 +3칸
 	if c.has_cap("jump_half_more"):
-		base = floori(base * 1.5)  # 단련된 몸: 도약 +50%
+		base = floori(base * 1.5)  # 운동선수: 도약 +50%
 	for m in c.modifier_entries():
 		var e: Dictionary = m["effect"]
 		if e["type"] == "modify" and e["stat"] == "jump_tiles" and e.has("multiply"):
@@ -836,7 +836,7 @@ static func throw_object(world: Dictionary, c: Node, target: Node, weight_kg: fl
 			return _fail("행동이 없다")
 		c.turn["attacks_left"] = c.attacks_per_action
 	c.turn["attacks_left"] -= 1
-	var brawl: int = c.ability_mod("str") if c.has_cap("brawler") else 0  # 주먹다짐: 근력 수정치를 한 번 더
+	var brawl: int = c.ability_mod("str") if c.has_cap("brawler") else 0  # 술집 싸움꾼: 근력 수정치를 한 번 더
 	var rb := Resolver.rage_bonus(c) * (2 if c.has_flag("throw_rage_double") else 1)  # 분노 피해는 던지기에도(BG3), 거인의 분노는 두 배
 	var extra := rb + brawl
 	var dice := Physics.throw_damage_dice(weight_kg)

@@ -327,7 +327,7 @@ static func _wa_condition(c: Node, key: String, t: Node, res: Dictionary) -> voi
 	if not sv["success"]:
 		var turns := int(wa.get("turns", 1))
 		if wa.has("double_turns_cap") and c.has_cap(str(wa["double_turns_cap"])):
-			turns *= 2  # 석궁 명수: 관통 사격 상처 2배
+			turns *= 2  # 쇠뇌 전문가: 관통 사격 상처 2배
 		t.apply_condition(str(wa["condition"]), turns, c)
 
 
@@ -358,7 +358,7 @@ static func _bonus_weapon_attack(world: Dictionary, c: Node, t: Node, flag: Stri
 	return Combat._do_attack(world, c, t, atk)
 
 
-## 자루 공격(장병기 달인): 장병기로 공격한 턴에 보너스 행동 1d4 타격 + 근력·민첩 중 높은 수정치(턴당 1회).
+## 자루 공격(장병기의 달인): 장병기로 공격한 턴에 보너스 행동 1d4 타격 + 근력·민첩 중 높은 수정치(턴당 1회).
 static func _haft_strike(world: Dictionary, c: Node, t: Node) -> Dictionary:
 	if t == null or not c.turn.get("haft_ready", false):
 		return {"ok": false, "reason": "지금은 쓸 수 없다"}

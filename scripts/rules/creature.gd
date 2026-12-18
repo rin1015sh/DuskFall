@@ -199,7 +199,7 @@ func ac() -> int:
 		# Mage Armor: 10 + 민첩 → 13 + 민첩. 맨몸 방어 공식과는 겹치지 않고 높은 쪽(2026-12-05 — 전에는 +3을 그냥 더했다)
 		value += maxi(0, 3 - int(load("res://scripts/rules/character_builder.gd").unarmored_extra(self, bool(get_meta("shield", false)))))
 	if has_cap("dual_wield_ac") and weapon("off") != "" and weapon("main") != "" and active_set == "melee":
-		value += 1  # 양손 무기술: 양손에 근접 무기
+		value += 1  # 쌍수 전문가: 양손에 근접 무기
 	if has_flag("no_dex_ac"):
 		value -= dex_ac_part()  # 비틀거림(무기 액션): AC에 민첩 보너스 없음
 	return maxi(value, floor_ac)

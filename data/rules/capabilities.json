@@ -257,7 +257,7 @@
     {
       "id": "fast_movement",
       "name": {
-        "ko": "빠른 이동",
+        "ko": "빠른 움직임",
         "en": "Fast Movement"
       },
       "note_ko": "중갑이 아니면 속도 +2칸(생성기)",
@@ -383,7 +383,7 @@
     {
       "id": "metamagic_distant",
       "name": {
-        "ko": "원거리 주문",
+        "ko": "원격 주문",
         "en": "Distant Spell"
       },
       "note_ko": "변형 마법: 사거리 +50%·접촉은 6칸(1점, BG3)",
@@ -788,7 +788,7 @@
     {
       "id": "medium_armor_master",
       "name": {
-        "ko": "중형 갑옷 숙달",
+        "ko": "평갑의 달인",
         "en": "Brigandine Adept"
       },
       "note_ko": "중형 갑옷 민첩 상한 3·은신 불리 없음(character_builder.armor_class, resolver.ability_check)",
@@ -824,7 +824,7 @@
     {
       "id": "brawler",
       "name": {
-        "ko": "주먹다짐",
+        "ko": "술집 싸움꾼",
         "en": "Brawler"
       },
       "note_ko": "맨손·던지기(물건·투척 무기)에 근력 수정치를 명중·피해에 한 번 더(combat)",
@@ -917,7 +917,7 @@
         "ko": "집중 유리",
         "en": "Steady Focus"
       },
-      "note_ko": "집중 유지 내성 유리(전투 시전자)",
+      "note_ko": "집중 유지 내성 유리(전쟁 시전자)",
       "source": "original"
     },
     {
@@ -932,7 +932,7 @@
     {
       "id": "mage_slayer",
       "name": {
-        "ko": "마법사 사냥꾼",
+        "ko": "마법사 슬레이어",
         "en": "Spellbreaker"
       },
       "note_ko": "1칸 안 시전자의 주문 내성 유리, 내가 맞힌 적 집중 유지 불리",
@@ -950,7 +950,7 @@
     {
       "id": "lucky",
       "name": {
-        "ko": "행운의 별",
+        "ko": "행운",
         "en": "Lucky Star"
       },
       "note_ko": "행운 점수로 실패한 굴림 다시·적 명중 다시(resolver)",
@@ -986,7 +986,7 @@
     {
       "id": "magic_ranged",
       "name": {
-        "ko": "마력탄",
+        "ko": "마법 화살",
         "en": "Magic Arrow"
       },
       "note_ko": "원거리 무기 공격이 마법 공격(atk.magical)",
@@ -1148,7 +1148,7 @@
     {
       "id": "portent",
       "name": {
-        "ko": "예지",
+        "ko": "전조",
         "en": "Portent"
       },
       "note_ko": "예지 주사위로 d20 바꾸기(resolver._portent_*)",
@@ -1175,7 +1175,7 @@
     {
       "id": "cantrip_half_on_save",
       "name": {
-        "ko": "강력한 소마법(BG3)",
+        "ko": "강력한 소마법",
         "en": "Potent Cantrip"
       },
       "note_ko": "내성 소마법 성공 시 절반",

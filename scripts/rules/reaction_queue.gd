@@ -260,7 +260,7 @@ func _on_miss(res: Dictionary) -> void:
 		Combat._do_attack(world, t, attacker, atk, true))  # 반응 설정(끔·묻기)을 따른다 — 전에는 offer를 거치지 않았다
 
 
-## 막아내기 검술(trigger self_hit_melee): 숙련 교묘 무기를 주 무기로 쥐고 근접 공격에 맞으면 반응으로 그 공격에 AC + 숙련 보너스.
+## 방어적인 결투가(trigger self_hit_melee): 숙련 교묘 무기를 주 무기로 쥐고 근접 공격에 맞으면 반응으로 그 공격에 AC + 숙련 보너스.
 ## 빗나가게 할 수 있을 때만(BG3). 명중 굴림에서 숙련 보너스를 빼는 것과 같다.
 func _self_hit_reactions(res: Dictionary) -> void:
 	var t: Node = res["target"]
@@ -278,7 +278,7 @@ func _self_hit_reactions(res: Dictionary) -> void:
 	offer(t, fid, {"attack": res, "would_miss": true}, func() -> void:
 		t.turn["reaction"] = int(t.turn.get("reaction", 1)) - 1
 		res["ac_bonus"] += pb
-		Dice.log_text("%s 막아내기 검술: AC +%d" % [t.label(), pb]))
+		Dice.log_text("%s 방어적인 결투가: AC +%d" % [t.label(), pb]))
 
 
 ## 파수(trigger enemy_attacks_ally): 내 도달 안의 적이 다른 아군(파수가 없는)을 공격하면 반응으로 그 적에게 무기 공격.
@@ -575,7 +575,7 @@ func _on_spell_cast(ctx: Dictionary) -> void:
 	if str(RulesDB.get_entry("spell", str(ctx.get("spell", ""))).get("cast", {}).get("trigger", "")) == "on_spell_cast":
 		return  # 방해 주문은 다시 방해하지 않는다
 	var grid: Node = world["grid"]
-	# 마법사 사냥꾼(trigger enemy_casts_adjacent): 곁(1칸)의 적이 주문을 시전하면 반응으로 그 시전자에게 무기 공격
+	# 마법사 슬레이어(trigger enemy_casts_adjacent): 곁(1칸)의 적이 주문을 시전하면 반응으로 그 시전자에게 무기 공격
 	if grid.creatures().has(caster) and not EventBus.realtime:
 		var Combat: Variant = load("res://scripts/rules/combat.gd")
 		for o: Node in _by_initiative(grid):
@@ -587,7 +587,7 @@ func _on_spell_cast(ctx: Dictionary) -> void:
 			offer(o, fid, {"cast": ctx}, func() -> void:
 				o.turn["reaction"] = int(o.turn.get("reaction", 1)) - 1
 				var atk: Dictionary = Combat.build_weapon_attack(o, o.weapon("main"))
-				atk["name"] = "마법사 사냥꾼(%s)" % atk["name"]
+				atk["name"] = "마법사 슬레이어(%s)" % atk["name"]
 				Combat._do_attack(world, o, caster, atk, true))
 	var list: Array = grid.creatures().filter(func(o: Node) -> bool:
 		return o != caster and not o.dead and o.is_hostile_to(caster) and not reaction_spells(o, "on_spell_cast").is_empty() \

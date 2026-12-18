@@ -115,12 +115,12 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 			_decide_hit(res)
 	if not res["hit"] and lucky(attacker, "공격"):
 		var nat := Dice.die(20)
-		if nat > int(res["natural"]):  # 행운의 별: 다시 굴려 좋은 쪽(유리)
+		if nat > int(res["natural"]):  # 행운: 다시 굴려 좋은 쪽(유리)
 			res["natural"] = nat
 			res["total"] = nat + res["attack_bonus"] + bonus_dice
 			_decide_hit(res)
 	if res["hit"] and attacker.is_hostile_to(target) and lucky(target, "적 공격 다시"):
-		var nat2 := Dice.die(20)  # 행운의 별: 나를 맞힌 적의 공격을 다시 굴리게 한다(새 값)
+		var nat2 := Dice.die(20)  # 행운: 나를 맞힌 적의 공격을 다시 굴리게 한다(새 값)
 		res["natural"] = nat2
 		res["total"] = nat2 + res["attack_bonus"] + bonus_dice
 		_decide_hit(res)
@@ -192,7 +192,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 			for r: Dictionary in rolled:
 				r["multiplier"] = mult
 		if target.has_cap("heavy_armor_damage_reduction") and _wearing_heavy(target) and _nonmagical_attack(atk):
-			var ham := 3  # 중갑 숙달: 마법이 아닌 공격의 타격·관통·참격 −3
+			var ham := 3  # 중갑의 달인: 마법이 아닌 공격의 타격·관통·참격 −3
 			for r: Dictionary in rolled:
 				if ham > 0 and str(r["damage_type"]) in ["bludgeoning", "piercing", "slashing"]:
 					var k0 := mini(ham, int(r["amount"]))
@@ -238,11 +238,11 @@ static func preview_attack(attacker: Node, target: Node, atk: Dictionary, ctx: D
 	return res
 
 
-## 치명타 눈: 무기 공격은 생물의 crit_threshold(챔피언 등), 주문 공격은 20 − 주문 저격, 주술검사의 저주 −1.
+## 치명타 눈: 무기 공격은 생물의 crit_threshold(챔피언 등), 주문 공격은 20 − 주문 저격수, 주술검사의 저주 −1.
 static func crit_threshold_for(attacker: Node, target: Node, atk: Dictionary) -> int:
 	var thr: int = attacker.crit_threshold - load("res://scripts/rules/consumables.gd").stat_sum(attacker, "crit_range")  # 향상된 치명타(BG3 — 모든 공격)·영약
 	if atk.has("spell"):
-		thr -= attacker.cap_count("spell_crit_minus_1")  # 주문 저격: 주문 공격 치명타 눈 −1(겹친다)
+		thr -= attacker.cap_count("spell_crit_minus_1")  # 주문 저격수: 주문 공격 치명타 눈 −1(겹친다)
 	if is_same(target.condition_instance("hexblades_curse").get("source"), attacker):
 		thr -= 1  # 주술검사의 저주: 치명타 범위 −1
 	return thr
@@ -465,12 +465,12 @@ static func _adjacent(a: Node, b: Node) -> bool:
 	return grid.creatures().has(a) and grid.creatures().has(b) and grid.distance_between(a, b) <= 1
 
 
-## 행운의 별(능력 태그 lucky, 설정 켬): 행운 점수 1을 쓴다. 쓸 수 있으면 true.
+## 행운(능력 태그 lucky, 설정 켬): 행운 점수 1을 쓴다. 쓸 수 있으면 true.
 static func lucky(c: Node, what: String) -> bool:
 	if c == null or not c.has_cap("lucky") or str(c.options.get("lucky", "on")) != "on" or c.resource("luck_points") <= 0:
 		return false
 	c.spend_resource("luck_points")
-	Dice.log_text("%s 행운의 별(%s)" % [c.label(), what])
+	Dice.log_text("%s 행운(%s)" % [c.label(), what])
 	return true
 
 
@@ -517,7 +517,7 @@ static func _wearing_heavy(c: Node) -> bool:
 	return a != "" and str(RulesDB.get_entry("armor", a).get("category", "")) == "heavy"
 
 
-## 마법이 아닌 공격: 주문 공격이 아니고 마법 무기(+N)가 아닌 것(몬스터 자연 공격 포함 — 중갑 숙달)
+## 마법이 아닌 공격: 주문 공격이 아니고 마법 무기(+N)가 아닌 것(몬스터 자연 공격 포함 — 중갑의 달인)
 static func _nonmagical_attack(atk: Dictionary) -> bool:
 	if atk.has("spell") or atk.get("magical", false):
 		return false
@@ -773,17 +773,17 @@ static func saving_throw(creature: Node, ability: String, dc: int, opts: Diction
 		src.turn["rage_kept"] = true  # 분노 연장: 적에게 내성을 강요했다
 	var res := _save_setup(creature, ability, dc, opts)
 	if src is Node and opts.get("magic", false) and creature.has_cap("mage_slayer") and _adjacent(src, creature):
-		res["advantage"].append("마법사 사냥꾼")  # 곁에서 시전한 주문의 내성 유리
+		res["advantage"].append("마법사 슬레이어")  # 곁에서 시전한 주문의 내성 유리
 	if src is Node and opts.get("magic", false) and src.has_cap("magical_ambush"):
 		var hide: Dictionary = src.condition_instance("invisible")
 		if not hide.is_empty() and hide["source"] is String and hide["source"] == "hide":
 			res["disadvantage"].append("마법 매복")  # 숨은 채 쓴 주문의 내성 불리
 	if src is Node and opts.get("magic", false) and creature.has_meta("eldritch_strike") and creature.get_meta("eldritch_strike") == src:
 		creature.remove_meta("eldritch_strike")
-		res["advantage"].erase("마법사 사냥꾼")
+		res["advantage"].erase("마법사 슬레이어")
 		res["disadvantage"].append("비전 일격")  # 비전 일격: 내 무기에 맞은 생물의 다음 내 주문 내성 불리
 	if ability == "dex" and creature.has_cap("shield_dex_save_bonus") and bool(creature.get_meta("shield", false)):
-		res["bonus"] += 2  # 방패 달인: 방패를 들면 민첩 내성 +2
+		res["bonus"] += 2  # 방패의 달인: 방패를 들면 민첩 내성 +2
 	if res["auto"]:
 		Dice.log_text("%s %s 내성 자동 실패 vs DC %d" % [creature.label(), ability, dc])
 		return res
@@ -879,9 +879,9 @@ static func concentration_check(creature: Node, damage: int, attacker: Variant =
 	var dc := clampi(maxi(CONCENTRATION_DC_MIN, damage / 2), CONCENTRATION_DC_MIN, CONCENTRATION_DC_MAX)
 	var copts := {"natural_rules": true}
 	if creature.has_cap("eldritch_mind") or creature.has_cap("concentration_advantage") or bool(creature.concentration.get("advantage", false)):
-		copts["advantage"] = ["집중 유리"]  # 섬뜩한 정신(워락 영창)·연장 주문·전투 시전자
+		copts["advantage"] = ["집중 유리"]  # 섬뜩한 정신(워락 영창)·연장 주문·전쟁 시전자
 	if attacker is Node and attacker.has_cap("mage_slayer"):
-		copts["disadvantage"] = ["마법사 사냥꾼"]  # 내가 맞힌 적의 집중 유지 불리
+		copts["disadvantage"] = ["마법사 슬레이어"]  # 내가 맞힌 적의 집중 유지 불리
 	if creature.has_flag("concentration_floor_10"):
 		copts["min_natural"] = 10  # 별자리 용: 집중 유지 내성 9 이하는 10
 	var res := saving_throw(creature, "con", dc, copts)
@@ -977,12 +977,12 @@ static func save_effect(targets: Array, check: Dictionary, fail: Array, success:
 		# 회피(능력 태그 evasion — 로그·몽크 7레벨): 성공 시 절반인 민첩 내성 피해 → 성공 0, 실패 절반. 무력화되면 못 쓴다.
 		var evade: bool = str(check.get("ability", "")) == "dex" and t.has_cap("evasion") and not t.is_incapacitated() \
 			and success.any(func(e: Dictionary) -> bool: return e["type"] == "damage")
-		# 방패 달인(반응 재주 shield_master): 민첩 내성 주문 — 반응으로 실패면 절반, 성공이면 0(회피와 같은 결과)
+		# 방패의 달인(반응 재주 shield_master): 민첩 내성 주문 — 반응으로 실패면 절반, 성공이면 0(회피와 같은 결과)
 		if not evade and str(check.get("ability", "")) == "dex" and opts.get("magic", false) and t.feature_data.has("shield_master") \
 				and bool(t.get_meta("shield", false)) and (fail + success).any(func(e: Dictionary) -> bool: return e["type"] == "damage"):
 			evade = Features.offer_reaction(t, "shield_master", {"save": s}, func() -> void:
 				t.turn["reaction"] = int(t.turn.get("reaction", 1)) - 1
-				Dice.log_text("%s 방패 달인: 방패로 막는다" % t.label()))
+				Dice.log_text("%s 방패의 달인: 방패로 막는다" % t.label()))
 		if evade and s["success"]:
 			effects = effects.filter(func(e: Dictionary) -> bool: return e["type"] != "damage")
 		elif evade:

@@ -89,7 +89,7 @@
       "id": "incapacitated",
       "icon": "daze",
       "name": {
-        "ko": "무력화",
+        "ko": "행동 불능",
         "en": "Incapacitated"
       },
       "category": "srd",
@@ -342,7 +342,7 @@
       "id": "unconscious",
       "icon": "stamina_depleted",
       "name": {
-        "ko": "무의식",
+        "ko": "의식 불명",
         "en": "Unconscious"
       },
       "category": "srd",
@@ -630,7 +630,7 @@
       "id": "slowed",
       "icon": "lethargy",
       "name": {
-        "ko": "느려짐",
+        "ko": "둔화",
         "en": "Slowed"
       },
       "category": "spell",
@@ -1468,7 +1468,7 @@
       "id": "raging",
       "icon": "dread_rage",
       "name": {
-        "ko": "분노",
+        "ko": "격노",
         "en": "Rage"
       },
       "category": "combat",
@@ -2083,7 +2083,7 @@
       "id": "dazed",
       "icon": "daze",
       "name": {
-        "ko": "현혹",
+        "ko": "혼미",
         "en": "Dazed"
       },
       "category": "combat",
@@ -2776,7 +2776,7 @@
       "id": "rage_bear_heart",
       "icon": "dread_rage",
       "name": {
-        "ko": "분노: 곰의 심장",
+        "ko": "격노: 곰의 심장",
         "en": "Rage: Bear Heart"
       },
       "category": "combat",
@@ -2809,7 +2809,7 @@
       "id": "rage_eagle_heart",
       "icon": "dread_rage",
       "name": {
-        "ko": "분노: 독수리의 심장",
+        "ko": "격노: 독수리의 심장",
         "en": "Rage: Eagle Heart"
       },
       "category": "combat",
@@ -2825,7 +2825,7 @@
       "id": "rage_elk_heart",
       "icon": "dread_rage",
       "name": {
-        "ko": "분노: 엘크의 심장",
+        "ko": "격노: 엘크의 심장",
         "en": "Rage: Elk Heart"
       },
       "category": "combat",
@@ -2845,7 +2845,7 @@
       "id": "rage_tiger_heart",
       "icon": "dread_rage",
       "name": {
-        "ko": "분노: 호랑이의 심장",
+        "ko": "격노: 호랑이의 심장",
         "en": "Rage: Tiger Heart"
       },
       "category": "combat",
@@ -2865,7 +2865,7 @@
       "id": "rage_wolf_heart",
       "icon": "dread_rage",
       "name": {
-        "ko": "분노: 늑대의 심장",
+        "ko": "격노: 늑대의 심장",
         "en": "Rage: Wolf Heart"
       },
       "category": "combat",
@@ -3568,7 +3568,7 @@
       "id": "surge_blur",
       "icon": "smoke_cover",
       "name": {
-        "ko": "급증: 흐릿함",
+        "ko": "급증: 잔상",
         "en": "Surge: Blur"
       },
       "category": "spell",
@@ -3588,7 +3588,7 @@
       "id": "surge_shield",
       "icon": "covered",
       "name": {
-        "ko": "급증: 방패",
+        "ko": "급증: 방어막",
         "en": "Surge: Shield"
       },
       "category": "spell",

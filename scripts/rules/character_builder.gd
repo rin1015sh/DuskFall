@@ -8,7 +8,7 @@ extends RefCounted
 ##   "scores": {"str": 8, ...}(포인트 구매 전 값 8~15), "bonus": {"int": 2, "con": 1}(+2/+1 또는 +1/+1/+1),
 ##   "skills": [클래스 기능], "species_skill": "perception", "expertise": [...], "extra_skills": [숙련 재주 등],
 ##   <고르는 기능 id>: 고른 것 — 기능 데이터 choice_kind(feat·expertise·option)대로. 예 "fighting_style": "defense", "divine_order": "protector", "scholar": "arcana",
-##   "asi": {"4": {"str": 2}}(4레벨 능력치 향상 또는 {"feat": id, <고르는 +1 능력>: 1}), <고르는 재주 id>: [고른 것](숙련·무기 수련·의식 주문가 등),
+##   "asi": {"4": {"str": 2}}(4레벨 능력치 향상 또는 {"feat": id, <고르는 +1 능력>: 1}), <고르는 재주 id>: [고른 것](숙련·무기의 달인·의식 시전자 등),
 ##   "cantrips": [...], "spells": [준비 주문 / 주문서],
 ##   "armor": "chain_mail", "shield": true, "weapons": {"melee": {"main", "off"}, "ranged": {"main"}}
 ## }
@@ -343,7 +343,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		if kind == "spell" and spec.get(fid) is Array:
 			continue  # 고른 주문(마법의 발견): 아래 주문 단계에서 항상 준비로
 		if kind == "special_attack" and spec.get(fid) is Array:
-			# 기법·비전 사격(배틀 마스터·아케인 아처·전투 기법 입문): 레벨표 count_by_level만큼 배운다(무기 액션 group 항목)
+			# 기법·비전 사격(배틀 마스터·아케인 아처·무예 숙련): 레벨표 count_by_level만큼 배운다(무기 액션 group 항목)
 			var n := _by_level(f.get("count_by_level", {}), c.feature_level(fid), int(f.get("count", 1)))
 			var learned: Array = c.get_meta("special_attacks", []).duplicate()
 			for pick: Variant in (spec[fid] as Array).slice(0, n):
@@ -439,7 +439,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	c.remove_meta("scribe_discount")
 	c.remove_meta("bonus_action_spells")
 	c.remove_meta("condition_immunity_from")
-	wt.append_array(feat_weapons)  # 무기 수련: 고른 무기 4종
+	wt.append_array(feat_weapons)  # 무기의 달인: 고른 무기 4종
 	for g: Array in grants:
 		var gr: Dictionary = g[1]
 		c.attacks_per_action = maxi(c.attacks_per_action, int(gr.get("attacks_per_action", 1)))
@@ -475,7 +475,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			hit_bonus.append(hb)  # 신성한 일격·원초적 일격: 턴당 1회 무기 명중 추가 피해(resolver._hit_riders)
 		for adv: Dictionary in gr.get("advantage", []):
 			c.extra_modifiers.append({"effect": adv.duplicate(true), "source": g[0], "builder": true})
-		extra_skill.append_array(gr.get("skills", []))  # 무대 체질: 기만·공연
+		extra_skill.append_array(gr.get("skills", []))  # 배우: 기만·공연
 		expertise.append_array(gr.get("expertise", []))
 		init_bonus += int(gr.get("initiative_bonus", 0))  # 경계 +5
 		if str(gr.get("initiative_bonus_from", "")) == "proficiency_bonus":
@@ -572,7 +572,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			if rc is Dictionary:
 				rc = _by_level_str(rc, int(row[1]), "long")  # 레벨표(바드: 5레벨부터 짧은 휴식 — 영감의 샘)
 			if c.resources.has(r["id"]) and r.get("add", false):
-				c.resources[r["id"]]["max"] = int(c.resources[r["id"]]["max"]) + mx  # add: 더한다(전투 기법 입문 우월 주사위 +1)
+				c.resources[r["id"]]["max"] = int(c.resources[r["id"]]["max"]) + mx  # add: 더한다(무예 숙련 우월 주사위 +1)
 				c.resources[r["id"]]["current"] = c.resources[r["id"]]["max"]
 				continue
 			if c.resources.has(r["id"]) and int(c.resources[r["id"]]["max"]) >= mx:
@@ -592,7 +592,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	# 주문
 	BuilderSpells._apply_spells(c, entries, sp, lin, spec, lv, extra_cantrips)
 	BuilderSpells._apply_feat_spells(c, feats, spec)
-	# 고른 재주 주문(의식 주문가·주문 저격): 소마법은 그냥, 1레벨 이상은 슬롯 없이(BG3 의식). 시전 능력은 내 시전 능력 — 없으면 지능·지혜·매력 중 높은 것
+	# 고른 재주 주문(의식 시전자·주문 저격수): 소마법은 그냥, 1레벨 이상은 슬롯 없이(BG3 의식). 시전 능력은 내 시전 능력 — 없으면 지능·지혜·매력 중 높은 것
 	var sab: Dictionary = c.get_meta("spell_ability", {})
 	for sid: String in feat_spells + c.get_meta("picked_spells", []):
 		if int(RulesDB.get_entry("spell", sid).get("level", 0)) == 0:
@@ -739,7 +739,7 @@ static func armor_class(c: Node, armor_id: String, shield: bool, training: Array
 		var cap: Variant = a.get("dex_cap")
 		# 중갑(상한 0)은 민첩을 더하지도 빼지도 않는다(SRD Heavy Armor)
 		if cap != null and str(a.get("category", "")) == "medium" and c.has_cap("medium_armor_master"):
-			cap = 3  # 중형 갑옷 숙달: 민첩 +3까지
+			cap = 3  # 평갑의 달인: 민첩 +3까지
 		ac = int(a["ac_base"]) + (dex if cap == null else (0 if int(cap) == 0 else mini(dex, int(cap))))
 		if c.has_cap("armor_ac_plus_1"):
 			ac += 1  # 방어(전투 방식)

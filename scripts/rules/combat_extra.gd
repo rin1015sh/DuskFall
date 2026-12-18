@@ -125,7 +125,7 @@ static func _curving_shot(world: Dictionary, attacker: Node, target: Node, atk: 
 	res["curving"] = Combat._do_attack(world, attacker, best, atk2)
 
 
-## 장병기 달인(능력 태그 polearm_enter_oa): 장병기를 쥔 적의 도달 밖에서 안으로 들어오면 그 적이 반응으로 기회 공격(반응 id = 재주 기능).
+## 장병기의 달인(능력 태그 polearm_enter_oa): 장병기를 쥔 적의 도달 밖에서 안으로 들어오면 그 적이 반응으로 기회 공격(반응 id = 재주 기능).
 static func _polearm_enter_oa(world: Dictionary, mover: Node, prev: Vector2i, now: Vector2i) -> void:
 	var grid: Node = world["grid"]
 	var sz: int = grid.size_of(mover)

@@ -679,7 +679,7 @@ static func _wa_weapon(c: Node, key: String) -> String:
 	return ""
 
 
-## 기법·비전 사격 자원의 주사위(우월 주사위: 그 자원을 쓰는 기능의 dice_by_level 중 가장 큰 것 — 배틀 마스터 d8→d10, 전투 기법 입문 d6)
+## 기법·비전 사격 자원의 주사위(우월 주사위: 그 자원을 쓰는 기능의 dice_by_level 중 가장 큰 것 — 배틀 마스터 d8→d10, 무예 숙련 d6)
 static func special_die(c: Node, resource_id: String) -> String:
 	var best := "1d6"
 	var best_avg := 0.0
