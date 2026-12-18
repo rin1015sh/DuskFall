@@ -336,8 +336,8 @@ func begin_turn(c: Node) -> void:
 		if c.has_condition("prone") and c.speed() > 0 and not c.is_incapacitated():
 			load("res://scripts/rules/combat.gd").stand_up(c)  # BG3: 턴 시작에 남은 이동력 절반으로 일어선다
 		load("res://scripts/rules/primal.gd").turn_start(world, c)
-		if c.has_cap("light_bound") and world["grid"].light_at(world["grid"].cell_of(c)) == world["grid"].Light.BRIGHT:
-			# 빛에 묶임(2026-12-18 — 호박 망령): 밝은 칸에서 턴을 시작하면 굳어 움직이지도 행동하지도 못한다(반응도)
+		if c.has_cap("light_bound") and load("res://scripts/rules/shadow.gd").frozen_at(world["grid"], world["grid"].cell_of(c)):
+			# 빛에 묶임(2026-12-18 — 호박 망령): 밝은 칸(그림자 칸은 광원이 비출 때만)에서 턴을 시작하면 굳는다(반응도)
 			c.turn["action"] = 0
 			c.turn["bonus"] = 0
 			c.turn["movement"] = 0

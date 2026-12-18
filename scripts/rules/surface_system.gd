@@ -269,6 +269,8 @@ func break_object(c: Vector2i, depth: int = 1, queue: Variant = null, cause: Str
 		grid.place_object(c, {"id": "loot_pile", "material": "cloth", "hp": 1, "art": "sack.pile", "loot": obj["loot"]})
 	_changed += 1
 	history.append({"cell": c, "reaction": "break:" + str(obj.get("id", "")), "depth": depth})
+	if obj.has("burst"):
+		preload("res://scripts/rules/burst.gd").explode(grid, c, obj["burst"])  # 해 조각 등 — 깨지면 터진다
 	var contents: Dictionary = obj.get("contents", {})
 	if contents.is_empty():
 		return

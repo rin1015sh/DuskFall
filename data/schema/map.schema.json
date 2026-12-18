@@ -238,6 +238,19 @@
           "blocks_movement": {
             "type": "boolean"
           },
+          "burst": {
+            "type": "object",
+            "$comment": "깨지면 터짐(scripts/rules/burst.gd, 2026-12-18): 반지름 안 생물 내성(성공 절반) 피해",
+            "required": ["damage", "damage_type"],
+            "additionalProperties": false,
+            "properties": {
+              "damage": {"type": "string"},
+              "damage_type": {"type": "string"},
+              "radius": {"type": "integer", "minimum": 0},
+              "save": {"enum": ["str", "dex", "con", "int", "wis", "cha"]},
+              "dc": {"type": "integer"}
+            }
+          },
           "contents": {
             "type": "object",
             "required": [

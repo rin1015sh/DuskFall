@@ -9,6 +9,8 @@ const V := preload("res://scenes/battle/view3d.gd")
 
 ## 광원 빛이 가장 밝은 곳의 어둠(DARK_ALPHA 밝음과 같다)
 const LIT_DARK := 0.06
+## 저녁 그림자 칸(shadow 플래그)의 어둠 — 밝음 테두리(0.36) 안
+const SHADOW_DARK := 0.3
 ## 광원 높이(땅 위 유닛): 들고 다니는 횃불·놓인 광원(화로·모닥불)
 const HELD_H := 1.25
 const FIXED_H := 0.8
@@ -17,6 +19,8 @@ const FIXED_H := 0.8
 ## 칸 c의 그림 어둠(0 = 밝음 ~ 0.82 = 어둠). lv = 규칙 빛 단계(구름이 빛을 막으면 어둠 그대로).
 static func dark_of(grid: Node, c: Vector2i, lv: int) -> float:
 	var base: float = V.DARK_ALPHA[clampi(grid.base_light(c), 0, 2)]
+	if base <= LIT_DARK and grid.has_flag(c, "shadow"):
+		base = SHADOW_DARK  # 저녁 그림자 칸(규칙 빛은 밝음 — shadow.gd): 조금만 어둡게, 광원이 비추면 다시 밝게
 	if base <= LIT_DARK:
 		return base
 	var best := base
