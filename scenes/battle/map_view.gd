@@ -443,6 +443,8 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	# 광원 빛: 광원 반지름 안 화소만, 광원에서 시야선이 닿는 칸만
 	var now := {}
 	for src: Dictionary in grid.light_sources:
+		if src.get("off", false):
+			continue
 		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) else src.get("cell", Vector2i(-99, -99))
 		if not grid.in_bounds(sc):
 			continue

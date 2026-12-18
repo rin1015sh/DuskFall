@@ -88,6 +88,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.set_meta("patrol", info["patrol"])
 		if info.has("retreat"):
 			c.set_meta("retreat", info["retreat"])  # 죽지 않고 물러남(retreat.gd)
+		if info.has("name"):
+			c.display_name = info["name"].duplicate()  # 화면 이름(몬스터 이름 대신 — 2026-12-18)
 		if info.get("ambush", false):
 			c.sneaking = true  # 매복: 숨어서 기다린다(먼저 발견하면 알아채지 못한 파티원 기습 — Stealth.ambush_surprised)
 		if info.has("when"):
@@ -117,6 +119,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	world["secrets"] = loaded.get("secrets", [])
 	load("res://scripts/rules/secrets.gd").apply_found(world)  # 맵에 찾은 것으로 적힌 숨은 통로는 처음부터 드러남
 	world["examines"] = loaded["examines"]
+	world["private_zones"] = RulesDB.get_entry("map", map_id).get("private_zones", []).duplicate(true)  # 무단 침입(trespass.gd)
 	world["zone_rewards"] = loaded.get("zone_rewards", {})
 	world["area_level"] = int(loaded.get("area_level", 1))
 	world["discoveries"] = loaded.get("discoveries", [])

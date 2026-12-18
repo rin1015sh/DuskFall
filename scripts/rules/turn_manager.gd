@@ -336,6 +336,13 @@ func begin_turn(c: Node) -> void:
 		if c.has_condition("prone") and c.speed() > 0 and not c.is_incapacitated():
 			load("res://scripts/rules/combat.gd").stand_up(c)  # BG3: 턴 시작에 남은 이동력 절반으로 일어선다
 		load("res://scripts/rules/primal.gd").turn_start(world, c)
+		if c.has_cap("light_bound") and world["grid"].light_at(world["grid"].cell_of(c)) == world["grid"].Light.BRIGHT:
+			# 빛에 묶임(2026-12-18 — 호박 망령): 밝은 칸에서 턴을 시작하면 굳어 움직이지도 행동하지도 못한다(반응도)
+			c.turn["action"] = 0
+			c.turn["bonus"] = 0
+			c.turn["movement"] = 0
+			c.turn["reaction"] = 0
+			Dice.log_text("%s: 빛 속에서 굳었다" % c.label())
 		if c.has_cap("dread_ambusher") and round_number == 1:
 			c.turn["movement"] = int(c.turn.get("movement", 0)) + 2  # 공포의 매복자(어둠 추적자, BG3): 첫 턴 이동 +2칸·추가 공격 1회(+1d8)
 			c.turn["dread_ambush"] = true

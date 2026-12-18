@@ -10,7 +10,7 @@ const VERSION := 2
 const SAVE_DIR := "user://saves"
 ## 세계에서 그대로 저장하는 값(맵 이동이 들고 가는 값 travel.gd CARRY를 모두 포함해야 한다 — test_save_web)
 const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
-	"goals_done", "xp", "options", "map_id", "traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "markers", "visited_maps", "quest_zones",
+	"goals_done", "xp", "options", "map_id", "traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "trespass", "markers", "visited_maps", "quest_zones",
 	"map_states", "shop_stock", "shop_gold", "shop_attitude", "shop_magic", "shop_roll", "return_to", "at_camp", "explored", "waypoints_found", "gone", "counters"]
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",
 	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings"]
@@ -121,7 +121,7 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 	if not int(snap.get("version", 0)) in [1, VERSION]:
 		return false
 	for k: String in snap["world"]:
-		if opts.get("skip", []).is_empty() or k in ["traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "map_id", "counters"]:
+		if opts.get("skip", []).is_empty() or k in ["traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "map_id", "counters", "trespass"]:
 			world[k] = snap["world"][k]  # 맵 이동이면 맵 고유 값만(소지품 등은 들고 온 값)
 	var grid: Node = world["grid"]
 	var by_name := {}

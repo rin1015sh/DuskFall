@@ -11,6 +11,7 @@ const Physics := preload("res://scripts/rules/physics.gd")
 const Plates := preload("res://scripts/rules/plates.gd")
 const Secrets := preload("res://scripts/rules/secrets.gd")
 const ZoneTalk := preload("res://scripts/rules/zone_talk.gd")
+const Trespass := preload("res://scripts/rules/trespass.gd")
 
 var world: Dictionary = {}
 ## 활성 파티(최대 4)
@@ -272,6 +273,7 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 		_check_discovery(cell)
 		MapReveal.update(world)  # 큰 지도: 가 본 칸·길잡이 지점
 		ZoneTalk.on_party_enter(world, c, cell)  # 구역 진입 대화(대화 데이터 on_enter)
+		_check_trespass(c, false)
 		_check_cones_for(c)
 	else:
 		# 적이 움직이면 그 적의 원뿔도 다시 본다
@@ -437,6 +439,17 @@ func tick() -> void:
 					continue
 			if Stealth.in_cone(grid, o, p):
 				_observe(o, p, true)
+	for p: Node in party:
+		_check_trespass(p, true)
+
+
+## 무단 침입(trespass.gd): 경고 뒤에도 보이면 주인 세력이 적대 → 전투
+func _check_trespass(c: Node, on_tick: bool) -> void:
+	if in_combat() or world.has("pending_dialogue"):
+		return
+	var r := Trespass.check(world, c, on_tick)
+	if r.has("hostile"):
+		_request_combat(r["hostile"], [], "무단 침입", [c])
 
 
 ## 실시간 적 이동: 칸 쪽으로 최대 n칸(틱 6초 — 걸음 반)

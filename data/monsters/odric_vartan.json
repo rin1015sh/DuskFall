@@ -1,0 +1,106 @@
+{
+  "schema": "monster_v1",
+  "id": "odric_vartan",
+  "name": {
+    "ko": "오드릭 바르탄",
+    "en": "Odric Vartan"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 16,
+  "hp": 58,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 15,
+    "dex": 16,
+    "con": 14,
+    "int": 14,
+    "wis": 11,
+    "cha": 14
+  },
+  "saves": {
+    "str": 4,
+    "dex": 5,
+    "con": 2,
+    "int": 2,
+    "wis": 2,
+    "cha": 2
+  },
+  "actions": [
+    {
+      "id": "longsword",
+      "name": {
+        "ko": "장검",
+        "en": "Longsword"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "slashing"
+        }
+      ]
+    },
+    {
+      "id": "light_crossbow",
+      "name": {
+        "ko": "경쇠뇌",
+        "en": "Light Crossbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "weight_kg": 80,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_archer.webp",
+    "doll": {
+      "skin": "#d0a888",
+      "hair": "#2a2a2a",
+      "tunic": "#5a1a1a",
+      "armor": "breastplate",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#3a1218",
+      "weapon": "longsword",
+      "ranged": "light_crossbow"
+    }
+  },
+  "source": "original",
+  "skills": {
+    "intimidation": 4,
+    "deception": 4
+  },
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "longsword",
+      "light_crossbow"
+    ]
+  },
+  "ai": {
+    "style": "skirmisher"
+  },
+  "notes_ko": "자체 인물(황혼낙하 — 오드릭 바르탄, 영주). 바탕 SRD 산적 두목(Bandit Captain) CR 2 — 장검·흉갑(AC 16, HP 58). 헌납의 밤 지휘관, 맵 retreat로 HP 절반에 물러난다."
+}

@@ -417,6 +417,8 @@ static func _ko_name(item: String) -> String:
 static func examine(world: Dictionary, c: Node, ex: Dictionary, opts: Dictionary = {}) -> Dictionary:
 	if ex.get("done", false):
 		return {"ok": false, "reason": "이미 살펴봤다"}
+	if not examine_open(world, ex):
+		return {"ok": false, "reason": "지금은 살펴볼 수 없다"}
 	var r := visible_check(world, c, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]), opts)
 	ex["done"] = true
 	var out: Dictionary = ex.get("success" if r["success"] else "fail", {})
@@ -429,6 +431,11 @@ static func examine(world: Dictionary, c: Node, ex: Dictionary, opts: Dictionary
 	if out.has("goal"):
 		Goals.complete(world, out["goal"])
 	return {"ok": true, "success": r["success"], "check": r, "result": out}
+
+
+## 살펴볼 수 있나: 아직 안 했고 requires(대화 조건 문법 — 2026-12-18)가 맞는다
+static func examine_open(world: Dictionary, ex: Dictionary) -> bool:
+	return not ex.get("done", false) and load("res://scripts/rules/dialogue.gd").requires_met(world, ex.get("requires", []))
 
 
 # ---------- 보이는 굴림 ----------

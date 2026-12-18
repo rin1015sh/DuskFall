@@ -4,6 +4,7 @@ extends Node3D
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
+const Interact := preload("res://scripts/rules/interact.gd")
 
 ## 바닥 위 표시(이동 경로·범위·미리보기 칸·시야 원뿔 등): 칸 윗면 높이에 얇게 깐 판(ImmediateMesh).
 var scene: Node
@@ -105,7 +106,7 @@ func _draw() -> void:
 			if not obj.get("loot", {}).is_empty() or obj.has("lock") or obj.has("door") or obj.has("contents"):
 				_cell(g, oc, Color(1, 0.85, 0.3, 0.18), Color(1, 0.85, 0.3, 1.0))
 		for e: Dictionary in scene.world.get("examines", []):
-			if not e.get("done", false):
+			if Interact.examine_open(scene.world, e):
 				_cell(g, Vector2i(int(e["cell"][0]), int(e["cell"][1])), Color(1, 0.85, 0.3, 0.18), Color(1, 0.85, 0.3, 1.0))
 	_range_ring(g)
 	var partial: Array = d.get("partial", [])
@@ -292,7 +293,7 @@ func _explore_marks(g: Node) -> void:
 			var tc := Vector2i(int(t["cell"][0]), int(t["cell"][1]))
 			_cell(g, tc, Color(1, 0, 0, 0.35), Color(1, 0.1, 0.1, 1.0))
 	for e: Dictionary in scene.world.get("examines", []):
-		if not e.get("done", false):
+		if Interact.examine_open(scene.world, e):
 			var ec := Vector2i(int(e["cell"][0]), int(e["cell"][1]))
 			_cell(g, ec, Color(1, 0.9, 0.3, 0.06), Color(1, 0.9, 0.3, 0.7))
 

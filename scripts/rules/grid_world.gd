@@ -1082,6 +1082,8 @@ func light_at(c: Vector2i) -> int:
 	for src in light_sources + lit_surfaces.values() if not lit_surfaces.is_empty() else light_sources:
 		if level == Light.BRIGHT:
 			break
+		if src.get("off", false):
+			continue  # 꺼진 광원(소마법·장치 연결 — 2026-12-18)
 		var src_cell: Vector2i = cell_of(src["creature"]) if src.get("creature") != null and _placement.has(src["creature"]) else src["cell"]
 		var d: Vector2i = c - src_cell
 		var r2 := d.x * d.x + d.y * d.y

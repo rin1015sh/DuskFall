@@ -1,0 +1,70 @@
+{
+  "schema": "monster_v1",
+  "id": "commoner",
+  "name": {
+    "ko": "평민",
+    "en": "Commoner"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 0,
+  "xp": 10,
+  "level": 1,
+  "xp_category": "civilian",
+  "proficiency_bonus": 2,
+  "ac": 10,
+  "hp": 4,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+  },
+  "saves": {
+    "str": 0,
+    "dex": 0,
+    "con": 0,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "actions": [
+    {
+      "id": "club",
+      "name": {
+        "ko": "곤봉",
+        "en": "Club"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 2,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4",
+          "damage_type": "bludgeoning"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 70,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_cutthroat.webp",
+    "doll": {
+      "skin": "#c8a080",
+      "hair": "#5a4030",
+      "tunic": "#7a6a50",
+      "weapon": "club"
+    }
+  },
+  "source": "SRD 5.2.1",
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "SRD 평민(Commoner). 피란민·마을 사람 — 대개 중립 배경 인물로 둔다."
+}

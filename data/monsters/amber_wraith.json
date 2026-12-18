@@ -1,0 +1,109 @@
+{
+  "schema": "monster_v1",
+  "id": "amber_wraith",
+  "name": {
+    "ko": "호박 망령",
+    "en": "Amber Wraith"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 12,
+  "hp": 45,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 15,
+    "dex": 14,
+    "con": 16,
+    "int": 6,
+    "wis": 10,
+    "cha": 8
+  },
+  "saves": {
+    "str": 2,
+    "dex": 2,
+    "con": 5,
+    "int": -2,
+    "wis": 2,
+    "cha": -1
+  },
+  "actions": [
+    {
+      "id": "amber_touch",
+      "name": {
+        "ko": "호박 손길",
+        "en": "Amber Touch"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 4,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+2",
+          "damage_type": "necrotic"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 70,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/wraith.webp",
+    "doll": {
+      "skin": "#b08040",
+      "hair": "#00000000",
+      "tunic": "#6a4a20",
+      "eye_color": "#ffc060",
+      "eye_doll": {
+        "white": false
+      },
+      "hunch": 12,
+      "arms_forward": true,
+      "body_mul": {
+        "arm": 1.2,
+        "waist": 0.85
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "traits": [
+    {
+      "id": "light_bound",
+      "name": {
+        "ko": "빛에 묶임",
+        "en": "Light-Bound"
+      }
+    }
+  ],
+  "ai": {
+    "style": "melee",
+    "role": "brute"
+  },
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "amber_touch",
+      "amber_touch"
+    ]
+  },
+  "resistances": [
+    "cold",
+    "necrotic"
+  ],
+  "notes_ko": "자체 몬스터(황혼낙하 — 경계의 호박빛에 갇힌 망령). 바탕 SRD 좀비, CR 2(SRD 구울·그림자 사이). 빛에 묶임: 밝은 칸에서 턴을 시작하면 굳는다 — 등잔을 켜 잡는다."
+}

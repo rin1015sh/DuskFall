@@ -51,6 +51,16 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 			t["state"] = "disarmed" if disarm else "armed"
 			return "함정이 멈췄다" if disarm else "함정이 다시 움직인다"
 		return ""
+	if link.has("light"):
+		# 광원 켜고 끄기(2026-12-18 — 경계 초소 등잔): toggle은 장치가 켜지면 광원도 켠다, on/off는 고정
+		for ls: Dictionary in world["grid"].light_sources:
+			if str(ls.get("id", "")) != str(link["light"]):
+				continue
+			var lit: bool = on if mode == "toggle" else mode != "off"
+			ls["off"] = not lit
+			world["grid"]._mark(ls["cell"], world["grid"].Change.LIGHT)  # 화면이 광원 모음을 다시 잰다(light_field.source_snapshot)
+			return "불이 켜졌다" if lit else "불이 꺼졌다"
+		return ""
 	if link.has("flag"):
 		if not world.has("flags"):
 			world["flags"] = {}

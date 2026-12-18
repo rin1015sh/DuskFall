@@ -75,6 +75,15 @@
       "source": "original"
     },
     {
+      "id": "light_bound",
+      "name": {
+        "ko": "빛에 묶임",
+        "en": "Light-Bound"
+      },
+      "note_ko": "밝은 빛 칸에서 턴을 시작하면 행동·추가 행동·이동·반응을 못 한다(turn_manager) — 호박 망령(2026-12-18)",
+      "source": "original"
+    },
+    {
       "id": "bonus_dash_disengage_hide",
       "name": {
         "ko": "교활한 행동",

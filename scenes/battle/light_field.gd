@@ -48,7 +48,8 @@ static func falloff(d: float, bright_r: float, outer: float) -> float:
 
 
 static func _sources(grid: Node) -> Array:
-	return grid.light_sources + grid.lit_surfaces.values() if not grid.lit_surfaces.is_empty() else grid.light_sources
+	var all: Array = grid.light_sources + grid.lit_surfaces.values() if not grid.lit_surfaces.is_empty() else grid.light_sources
+	return all.filter(func(s: Dictionary) -> bool: return not s.get("off", false))  # 꺼진 광원은 빼고
 
 
 static func src_cell(grid: Node, src: Dictionary) -> Vector2i:
@@ -96,6 +97,8 @@ static func init_light(mv: Node) -> void:
 static func source_snapshot(grid: Node) -> Dictionary:
 	var out := {}
 	for src: Dictionary in grid.light_sources:
+		if src.get("off", false):
+			continue
 		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) and grid.creatures().has(src["creature"]) else src.get("cell", Vector2i(-999, -999))
 		var key := "%d,%d,%d,%d" % [sc.x, sc.y, int(src.get("bright", 0)), int(src.get("dim", 0))]
 		out[key] = int(out.get(key, 0)) + 1

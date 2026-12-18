@@ -441,6 +441,13 @@
               }
             }
           },
+          "name": {
+            "description": "화면에 보이는 이름(몬스터 이름 대신 — 과부 이다·장원 경비 등, 2026-12-18)",
+            "type": "object",
+            "required": ["ko", "en"],
+            "additionalProperties": false,
+            "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}
+          },
           "companion": {
             "type": "object",
             "required": [
@@ -729,6 +736,11 @@
           "skill": {
             "type": "string"
           },
+          "requires": {
+            "description": "이 조건(대화 requires 문법)이 맞을 때만 보인다·할 수 있다(2026-12-18 — 레오닉과 함께일 때 서랍)",
+            "type": "array",
+            "items": {"type": "string"}
+          },
           "dc": {
             "type": "integer"
           },
@@ -906,6 +918,22 @@
               }
             }
           }
+        }
+      }
+    },
+    "private_zones": {
+      "description": "무단 침입 구역(scripts/rules/trespass.gd, 2026-12-18): 주인 세력 보초가 보면 경고, grace 틱 뒤에도 보이면 적대",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["zone", "faction"],
+        "additionalProperties": false,
+        "properties": {
+          "zone": {"type": "string"},
+          "faction": {"type": "string"},
+          "allow": {"type": "array", "items": {"type": "string"}},
+          "grace": {"type": "integer", "minimum": 0},
+          "warn": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
         }
       }
     },

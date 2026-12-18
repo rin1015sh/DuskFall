@@ -66,7 +66,7 @@ func _trap_at(cell: Vector2i) -> Dictionary:
 
 func _examine_at(cell: Vector2i) -> Dictionary:
 	for e: Dictionary in s.world.get("examines", []):
-		if not e.get("done", false) and Vector2i(int(e["cell"][0]), int(e["cell"][1])) == cell:
+		if Interact.examine_open(s.world, e) and Vector2i(int(e["cell"][0]), int(e["cell"][1])) == cell:
 			return e
 	return {}
 
