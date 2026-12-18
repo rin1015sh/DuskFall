@@ -5,7 +5,7 @@
     "ko": "마로크 엘스",
     "en": "Marok Els"
   },
-  "notes_ko": "자체 인물(황혼낙하 — 재망토 단장 마로크 엘스, 61세 인간 팔라딘). 바탕 SRD 기사(Knight) — 대검·광휘, 공격 3회로 CR 7까지 올림(HP 120·AC 18). 2막 야영지 대화 실패 시 보스.",
+  "notes_ko": "자체 인물(황혼낙하 — 재망토 단장 마로크 엘스, 61세 인간 팔라딘). 바탕 SRD 기사(Knight) — 대검 + 광휘 1d8, CR 7 체급(HP 110·AC 18). 2막 야영지 대화 실패 시 보스. 시뮬(2026-12-18)로 공격 3회 → 2회.",
   "size": "medium",
   "creature_type": "humanoid",
   "cr": 7,
@@ -14,7 +14,7 @@
   "xp_category": "miniboss",
   "proficiency_bonus": 3,
   "ac": 18,
-  "hp": 120,
+  "hp": 110,
   "speed_tiles": 6,
   "abilities": {
     "str": 18,
@@ -106,9 +106,8 @@
     "style": "skirmisher"
   },
   "multiattack": {
-    "count": 3,
+    "count": 2,
     "actions": [
-      "greatsword",
       "greatsword",
       "heavy_crossbow"
     ]

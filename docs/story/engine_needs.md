@@ -87,7 +87,7 @@
 | --- | --- | --- | --- |
 | `ember_road` | 중간 | 1 | 01_act1 4절 — **만듦 2026-12-18**(80×80, 잿개울 동쪽 고갯길과 이어짐. 북동 바르탄 출구는 vartan_march 때) |
 | `vartan_march` | 큰 | 1 | 01_act1 5절 — **만듦 2026-12-18**(160×140, 언덕길 북동과 이어짐. camp_night 밤 습격·호박빛 색조·하인 대화 manor_servant는 아직) |
-| `amber_fields` | 큰 | 2 | 02_act2 1절 |
+| `amber_fields` | 큰 | 2 | 02_act2 1절 — **1차 만듦 2026-12-18**(지형 전부·서/중/남/북 장면. 2차: 동쪽 왕도 — 꺼진 가로등·왕도 매복·점등인 언덕·칼레단 성문·페란, 출구 이동 칸, 새벽 조각 아이템) |
 | `house_of_evening` | 큰 | 2 | 02_act2 2절 |
 | `old_observatory` | 중간(3층) | 2 | 02_act2 5절 |
 | `seventh_gate` | 중간 | 2 | 02_act2 6절 |
@@ -102,14 +102,14 @@
 ### 6.2 새 몬스터 (바탕은 기존 데이터)
 | 이름 | CR | 바탕 | 막 |
 | --- | --- | --- | --- |
-| 재망토 기사 | 1/2 / 3 | bandit + 활 / bandit_captain | 1 / 2 — 1막판 `ashcloak_knight` 만듦(12-18, 시뮬로 CR 1 → 1/2) |
+| 재망토 기사 | 1/2 / 3 | bandit + 활 / bandit_captain | 1 / 2 — 1막판 `ashcloak_knight`(12-18, 시뮬로 CR 1 → 1/2)·2막판 `ashcloak_veteran`(CR 3 → 시뮬로 CR 2, SRD 노련한 전사) 만듦 |
 | 사이라 벨 | 2 | bandit_captain | 1 — `sayra_bell` 만듦(12-18) |
 | 늘어진 그림자 | 1/2~2 | ghoul + 은신, 빛에 약함 | 1~3 — 1/2판 `long_shadow` 만듦(12-18, 능력 태그 light_sensitivity) |
 | 호박 망령 | 2~4 | zombie / wight — 그림자 구역에서만 움직임 | 1~3 — 1막판 `amber_wraith` 만듦(12-18, CR 2, 능력 태그 light_bound). 함께: `commoner`(SRD 평민)·`vartan_guard`·`odric_vartan` |
 | 황혼 물든 마법사 / 궁정 마법사 | 3~5 / 6~7 | priest·cultist_fanatic — 같은 주문 반복 AI | 2~3 |
 | 부원장 오스렐 | 6 | 위저드 | 2 |
 | 세레이 담 | 5 | priest | 2 |
-| 재망토 단장 마로크 | 7 | bandit_captain + 팔라딘 주문 | 2 |
+| 재망토 단장 마로크 | 7 | bandit_captain + 팔라딘 주문 | 2 — `marok_els` 만듦(12-18, SRD 기사 바탕 공격 2회(시뮬로 3 → 2)·광휘·HP 110, 주문 없음) |
 | 정원 수호자 | 4 | 돌 골렘 약화판 | 2 |
 | 종 지기 | 5 | wight | 2 |
 | 점등인 카일렌 모르 | 9 | wight + 마법(빛 흡수·그림자 소환·사람을 등불로 굳힘) | 3 |

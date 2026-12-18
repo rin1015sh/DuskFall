@@ -194,8 +194,8 @@
    ],
    "height": 0,
    "wobble": 1.2,
-   "material": "glass",
-   "floor": "ground_crack",
+   "material": "earth",
+   "floor": "ground_ash",
    "edge": "slope",
    "run": 3,
    "surface": "ice",
@@ -1941,42 +1941,6 @@
   {
    "id": "ashcloak_camp_2",
    "cell": [
-    68,
-    16
-   ],
-   "monster": "ashcloak_veteran",
-   "team": "neutral",
-   "name": {
-    "ko": "재망토 기사",
-    "en": "Ashcloak Knight"
-   },
-   "faction": "ashcloak",
-   "facing": [
-    -1,
-    1
-   ]
-  },
-  {
-   "id": "ashcloak_camp_3",
-   "cell": [
-    96,
-    16
-   ],
-   "monster": "ashcloak_veteran",
-   "team": "neutral",
-   "name": {
-    "ko": "재망토 기사",
-    "en": "Ashcloak Knight"
-   },
-   "faction": "ashcloak",
-   "facing": [
-    1,
-    1
-   ]
-  },
-  {
-   "id": "ashcloak_camp_4",
-   "cell": [
     78,
     24
    ],
@@ -1993,7 +1957,7 @@
    ]
   },
   {
-   "id": "ashcloak_camp_5",
+   "id": "ashcloak_camp_3",
    "cell": [
     88,
     26

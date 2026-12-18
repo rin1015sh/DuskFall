@@ -67,6 +67,21 @@ const ENCOUNTERS := {
 	"vm_border_watch": {"note": "바르탄 영지 ③ 버려진 초소(5레벨, 호박 망령 3 — 등잔 꺼짐)", "level": 5, "map": "vartan_march", "zone": "border_watch",
 		"party_at": [[137, 59], [138, 59], [136, 60], [139, 60]],
 		"foes": [["amber_wraith", "amber_wraith_0"], ["amber_wraith", "amber_wraith_1"], ["amber_wraith", "amber_wraith_2"]]},
+	"af_crater": {"note": "호박 평원 ① 떨어진 해 구덩이(6레벨, 호박 망령 4 — 그림자 칸, 조각 깨기 없이)", "level": 6, "map": "amber_fields", "zone": "crater",
+		"party_at": [[92, 56], [93, 57], [91, 57], [92, 58]],
+		"foes": [["amber_wraith", "crater_wraith_0"], ["amber_wraith", "crater_wraith_1"], ["amber_wraith", "crater_wraith_2"], ["amber_wraith", "crater_wraith_3"]]},
+	"af_wraiths_b": {"note": "호박 평원 ② 남동 들 그림자(6레벨, 호박 망령 4 + 와이번)", "level": 6, "map": "amber_fields", "zone": "field_wraiths_b",
+		"party_at": [[118, 100], [119, 101], [117, 101], [118, 102]],
+		"foes": [["amber_wraith", "field_wraith_b_0"], ["amber_wraith", "field_wraith_b_1"], ["amber_wraith", "field_wraith_b_2"], ["amber_wraith", "field_wraith_b_3"], ["wyvern", "field_wyvern"]]},
+	"af_ashcloak_camp": {"note": "호박 평원 ③ 재망토 야영지 적대(7레벨, 마로크 + 고참 기사 4 — 정면)", "level": 7, "map": "amber_fields", "zone": "ashcloak_camp",
+		"party_at": [[80, 30], [81, 31], [79, 31], [80, 32]],
+		"foes": [["marok_els", "marok"], ["ashcloak_veteran", "ashcloak_camp_0"], ["ashcloak_veteran", "ashcloak_camp_1"], ["ashcloak_veteran", "ashcloak_camp_2"], ["ashcloak_veteran", "ashcloak_camp_3"]]},
+	"af_ashcloak_hunt": {"note": "호박 평원 ④ 협곡 복수조(6레벨, 고참 기사 5)", "level": 6, "map": "amber_fields", "zone": "ashcloak_hunt",
+		"party_at": [[41, 32], [42, 33], [40, 33], [41, 34]],
+		"foes": [["ashcloak_veteran", "hunt_avenger_0"], ["ashcloak_veteran", "hunt_avenger_1"], ["ashcloak_veteran", "hunt_avenger_2"], ["ashcloak_veteran", "hunt_avenger_3"], ["ashcloak_veteran", "hunt_avenger_4"]]},
+	"af_debt": {"note": "호박 평원 ⑤ 빚 매복(6레벨, 페넬(사제) + 수사 2 + 경비 2)", "level": 6, "map": "amber_fields", "zone": "debt_ambush",
+		"party_at": [[38, 91], [38, 93], [37, 92], [37, 94]],
+		"foes": [["priest", "fenel"], ["priest_acolyte", "debt_0"], ["priest_acolyte", "debt_1"], ["vartan_guard", "debt_2"], ["vartan_guard", "debt_3"]]},
 	"hill_path": {"note": "시범 맵 hill_path(1레벨, 고원 궁수 2·둔덕 1·지면 1 고블린 전사 + 동굴 입구 고블린 두목)", "level": 1, "map": "hill_path", "zone": "hill",
 		"foes": [["goblin_warrior", "hill_archer_a"], ["goblin_warrior", "hill_archer_b"], ["goblin_warrior", "mound_goblin"],
 			["goblin_boss", "cave_guard"], ["goblin_warrior", "path_goblin"]]},
@@ -194,6 +209,13 @@ func report(id: String, runs: int, swap: String = "") -> void:
 const ROLE_SLOT := {"melee": "fighter", "ranged": "rogue", "caster": "wizard", "healer": "cleric"}
 
 
+func _map_spawn_cell(map_id: String, sid: String) -> Vector2i:
+	for sp: Dictionary in root.get_node("RulesDB").get_entry("map", map_id).get("spawns", []):
+		if str(sp["id"]) == sid:
+			return Vector2i(int(sp["cell"][0]), int(sp["cell"][1]))
+	return Vector2i.ZERO
+
+
 func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	var Roster: Variant = load("res://scenes/battle/test_roster.gd")
 	var MF: Variant = load("res://scripts/rules/monster_factory.gd")
@@ -247,7 +269,7 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	var foes: Array = []
 	for f: Array in enc["foes"]:
 		var m: Node = MF.spawn(f[0])
-		var cell: Vector2i = spawns.get(f[1], Vector2i.ZERO)
+		var cell: Vector2i = spawns.get(f[1], _map_spawn_cell(enc["map"], str(f[1])))  # 조건 스폰(when)은 맵 데이터 자리
 		if str(f[1]).begins_with("x:"):
 			var p: PackedStringArray = str(f[1]).trim_prefix("x:").split(",")
 			cell = Vector2i(int(p[0]), int(p[1]))

@@ -29,6 +29,7 @@
   동료 이탈(2026-12-16): 대화 효과 `leave_party {who(스폰 id, 없으면 대화 상대), stay}` → PartyLeave.leave(명단·explore에서 빼고, 짐 보관함, 맵을 떠나면 world.departed — 화면 teardown이 치움). 시험 `--talk_pick=0,1`(--talk_mate 뒤 선택지 차례로).
   물러나는 적(2026-12-16): 맵 스폰 `retreat` → Retreat(TurnManager._on_hp_zero·_on_damaged에서). 0 HP는 info.prevented로 죽음을 막고 HP 1. turns.leave → check_end.
   떠난 인물: world.gone(CARRY·WORLD_KEYS) — StorySpawns.mark_gone(맵 인물 "<맵>:<id>" / 동료 id) → WorldBuilder가 opts.story.gone이면 짓지 않음, StorySpawns.sync도 건너뜀. 한마디 EventBus.on_bark → battle_scene 알림 줄.
+  맵 옮기기(2026-12-18): 대화 효과 `travel {to, spawn}` → world.pending_travel(맵 이동 칸과 같은 길 — battle_scene이 탐험 중 대화가 끝나면 옮김). 경계 넘기(border_threshold → amber_fields border_entry).
   전투 결과 플래그(2026-12-16): 대화 효과 `result_flags {flags, on, who}` → BattleResults.mark(생물 메타 result_flags). record_deaths(Exploration.record_story_deaths 틱·TurnManager.end_combat)가 죽은 생물의 것과 story_id 사망 플래그를, on_retreat(Retreat)가 defeat 것을 켠다.
   주문 쓰는 몬스터(2026-12-05): 몬스터 데이터 spellcasting(at_will·uses 하루 횟수 묶음·cost bonus_action) → monster_factory._spellcasting(innate_pool), AI simple_ai._monster_spells, 시험 sim_battle cult_l3 `--log`.
 
@@ -104,3 +105,9 @@
 
 - 조사(examines) `requires`: Interact.examine_open(완료 아님 + 대화 requires 맞음)일 때만 강조·살펴보기(scene_explore·highlights 같은 함수).
 - 맵 스폰 `name {ko, en}`: 몬스터 데이터 이름을 덮어씀(평민 몬스터로 만든 이야기 인물 — 과부 이다 등).
+
+## 그림자 칸·깨지면 터지는 물체(2026-12-18 — scripts/rules/shadow.gd·burst.gd)
+
+- 칸 플래그 `shadow`(맵 flags 층): 규칙 빛 단계는 그대로. 빛에 묶인 생물(light_bound)은 Shadow.frozen_at — 밝음이고 (그림자 칸이 아니거나 광원 밝음 반경 안)이면 턴 시작에 굳음(TurnManager.begin_turn).
+  화면: light_field.dark_of가 그림자 칸 기본 어둠을 SHADOW_DARK(0.3)로 — 광원이 비추면 다시 밝게.
+- 물체 `burst {damage, damage_type, radius, save, dc}`: SurfaceSystem.break_object → Burst.explode(원형 마스크 안 생물 내성 성공 절반). 해 조각(amber_fields 구덩이).

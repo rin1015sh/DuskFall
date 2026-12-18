@@ -5,16 +5,16 @@
     "ko": "재망토 고참 기사",
     "en": "Ashcloak Veteran"
   },
-  "notes_ko": "자체 몬스터(황혼낙하 2막 재망토 기사). 바탕 SRD 노련한 전사(Warrior Veteran) CR 3 — 장궁 화살에 재(화염 1d6). 1막판 ashcloak_knight(CR 1/2)의 2막판.",
+  "notes_ko": "자체 몬스터(황혼낙하 2막 재망토 기사). 바탕 SRD 노련한 전사(Warrior Veteran) — 장궁 화살에 재(화염 1d6). 시뮬(2026-12-18)로 CR 3(HP 65·AC 17) → CR 2(HP 45·AC 16·대검 2d6+2): 다섯이 6레벨 파티를 58%로 이겨서. 1막판 ashcloak_knight의 2막판.",
   "size": "medium",
   "creature_type": "humanoid",
-  "cr": 3,
-  "xp": 700,
-  "level": 5,
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
   "xp_category": "combatant",
   "proficiency_bonus": 2,
-  "ac": 17,
-  "hp": 65,
+  "ac": 16,
+  "hp": 45,
   "speed_tiles": 6,
   "abilities": {
     "str": 16,
@@ -49,7 +49,7 @@
       "reach_tiles": 1,
       "damage": [
         {
-          "dice": "2d6+3",
+          "dice": "2d6+2",
           "damage_type": "slashing"
         }
       ]
