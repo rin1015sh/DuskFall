@@ -1,6 +1,7 @@
 {
   "maps": {
-    "ashbrook_vale": "5a6d7b1a6ceedb813f13c15da873409e",
+    "ashbrook_vale": "5813dc8e489bbb4dbb98529086f1fe82",
+    "ember_road": "be8abcd222bfcde0c44486d820882ad0",
     "forest_ford": "6aac6d55461fdb84756c48f84d748496",
     "hill_path": "1a8f76f9ea01cca3debfcefd28ee8f45",
     "terrain_presets_demo": "7271baa77c8c8b5c7dc555b9f7000e34"

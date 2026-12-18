@@ -1,0 +1,110 @@
+{
+  "schema": "monster_v1",
+  "id": "sayra_bell",
+  "name": {
+    "ko": "재망토 부관 사이라",
+    "en": "Ashcloak Lieutenant Sayra"
+  },
+  "notes_ko": "자체 인물(황혼낙하 — 사이라 벨, 하프엘프 파이터). 바탕 SRD 산적 두목(Bandit Captain) CR 2 — 활 쪽으로 돌림(다중 공격 활 2). 1막 매복 지휘관, 맵 retreat로 HP 절반에 물러난다.",
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 2,
+  "xp": 450,
+  "level": 4,
+  "xp_category": "elite",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 45,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 14,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+  },
+  "saves": {
+    "str": 3,
+    "dex": 5,
+    "con": 2,
+    "int": 1,
+    "wis": 2,
+    "cha": 1
+  },
+  "skills": {
+    "perception": 4,
+    "stealth": 5,
+    "athletics": 3
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "shortsword",
+      "name": {
+        "ko": "소검",
+        "en": "Shortsword"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+3",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "longbow",
+      "name": {
+        "ko": "장궁",
+        "en": "Longbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "piercing"
+        }
+      ],
+      "range_tiles": [
+        12,
+        12
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "longbow",
+      "shortsword"
+    ]
+  },
+  "weight_kg": 65,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_archer.webp",
+    "doll": {
+      "skin": "#d8b090",
+      "hair": "#7a3a22",
+      "tunic": "#3a3836",
+      "armor": "studded_leather_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#8a8480",
+      "weapon": "shortsword",
+      "ranged": "longbow"
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "skirmisher"
+  }
+}

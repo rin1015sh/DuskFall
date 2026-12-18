@@ -1,0 +1,2066 @@
+{
+ "schema": "map_v2",
+ "id": "ember_road",
+ "name": {
+  "ko": "언덕길",
+  "en": "The Hill Road"
+ },
+ "note_ko": "황혼낙하 1막 4절(80×80): 잿개울 동쪽에서 바르탄 영지로 오르는 언덕길. 높이 1(길)·2(마차 터)·3(바위 턱·언덕·능선)·4(사이라 바위). 전투 3곳 — ambush(재망토 매복: 정면 길·남동 능선 몰래 길·서쪽 언덕 높은 길, 오르기 2곳, 마른 덤불·기름통, 턱 절벽 낙하), wreck(불탄 마차·어둠·늘어진 그림자 — 빛이 해법), wolf_den(절벽 골짜기 — 위에서 내려다봄).",
+ "size": [
+  80,
+  80
+ ],
+ "seed": 4212,
+ "light": "bright",
+ "layers": [
+  {
+   "type": "fill",
+   "material": "grass",
+   "floor": "ground_grass",
+   "height": 1
+  },
+  {
+   "type": "region",
+   "note_ko": "서쪽 숲 언덕(높이 3) — 매복 바위 뒤로 이어지는 높은 길",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     44,
+     20
+    ],
+    [
+     36,
+     28
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     24,
+     50
+    ],
+    [
+     0,
+     54
+    ]
+   ],
+   "height": 3,
+   "wobble": 2.0,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "북동 출구 고원(높이 2)",
+   "points": [
+    [
+     54,
+     0
+    ],
+    [
+     80,
+     0
+    ],
+    [
+     80,
+     16
+    ],
+    [
+     68,
+     12
+    ],
+    [
+     58,
+     8
+    ]
+   ],
+   "height": 2,
+   "wobble": 1.5,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "남동 능선(높이 3) — 몰래 가는 뒷길",
+   "points": [
+    [
+     28,
+     66
+    ],
+    [
+     38,
+     56
+    ],
+    [
+     48,
+     50
+    ],
+    [
+     54,
+     46
+    ],
+    [
+     62,
+     54
+    ],
+    [
+     52,
+     66
+    ],
+    [
+     38,
+     72
+    ],
+    [
+     28,
+     72
+    ]
+   ],
+   "height": 3,
+   "wobble": 2.0,
+   "material": "grass",
+   "floor": "ground_rock",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "region",
+   "note_ko": "늑대 굴 골짜기(높이 1 — 언덕 안 움푹, 둘레는 절벽)",
+   "points": [
+    [
+     4,
+     20
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     14,
+     42
+    ],
+    [
+     4,
+     38
+    ]
+   ],
+   "height": 1,
+   "wobble": 1.2,
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "북서 바위 턱(높이 3, 길 쪽 절벽 — 기사 둘)",
+   "points": [
+    [
+     30,
+     40
+    ],
+    [
+     36,
+     34
+    ],
+    [
+     42,
+     35
+    ],
+    [
+     38,
+     41
+    ],
+    [
+     32,
+     45
+    ]
+   ],
+   "height": 3,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "climb": [
+    [
+     31,
+     43
+    ]
+   ]
+  },
+  {
+   "type": "region",
+   "note_ko": "남동 바위 턱(높이 3, 길 쪽 절벽 — 기사 둘, 남쪽 능선과 이어짐)",
+   "points": [
+    [
+     43,
+     45
+    ],
+    [
+     48,
+     39
+    ],
+    [
+     54,
+     41
+    ],
+    [
+     54,
+     47
+    ],
+    [
+     46,
+     50
+    ]
+   ],
+   "height": 3,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff",
+   "climb": [
+    [
+     44,
+     47
+    ]
+   ]
+  },
+  {
+   "type": "region",
+   "note_ko": "북쪽 큰 바위(높이 4 — 사이라, 뒤 언덕과 한 단 차이로 이어짐)",
+   "points": [
+    [
+     33,
+     29
+    ],
+    [
+     40,
+     25
+    ],
+    [
+     47,
+     28
+    ],
+    [
+     44,
+     33
+    ],
+    [
+     37,
+     34
+    ]
+   ],
+   "height": 4,
+   "wobble": 0.5,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "불탄 마차 행렬 터(높이 2, 재)",
+   "points": [
+    [
+     58,
+     20
+    ],
+    [
+     68,
+     15
+    ],
+    [
+     78,
+     18
+    ],
+    [
+     78,
+     32
+    ],
+    [
+     62,
+     32
+    ]
+   ],
+   "height": 2,
+   "wobble": 1.5,
+   "material": "burnt_ground",
+   "floor": "ground_ash",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "wall",
+   "note_ko": "맵 테두리",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     79,
+     0
+    ],
+    [
+     79,
+     79
+    ],
+    [
+     0,
+     79
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 소나무 숲(굴 북쪽)",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     42,
+     13
+    ],
+    [
+     0,
+     13
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     4,
+     "a"
+    ],
+    [
+     "tree_pine",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     1,
+     "autumn"
+    ]
+   ],
+   "density": 0.5,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 소나무 숲(굴 동쪽)",
+   "points": [
+    [
+     28,
+     13
+    ],
+    [
+     42,
+     13
+    ],
+    [
+     40,
+     22
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     29,
+     24
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     4,
+     "a"
+    ],
+    [
+     "tree_pine",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     1,
+     "autumn"
+    ]
+   ],
+   "density": 0.5,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 소나무 숲(굴 남쪽)",
+   "points": [
+    [
+     0,
+     45
+    ],
+    [
+     12,
+     46
+    ],
+    [
+     22,
+     47
+    ],
+    [
+     21,
+     52
+    ],
+    [
+     0,
+     53
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     4,
+     "a"
+    ],
+    [
+     "tree_pine",
+     3,
+     "b"
+    ],
+    [
+     "tree_broadleaf",
+     1,
+     "autumn"
+    ]
+   ],
+   "density": 0.5,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남동 능선 듬성한 소나무(뒷길 가림)",
+   "points": [
+    [
+     30,
+     66
+    ],
+    [
+     40,
+     58
+    ],
+    [
+     50,
+     52
+    ],
+    [
+     60,
+     54
+    ],
+    [
+     52,
+     64
+    ],
+    [
+     40,
+     70
+    ]
+   ],
+   "props": [
+    [
+     "tree_pine",
+     3,
+     "a"
+    ],
+    [
+     "tree_pine",
+     2,
+     "young"
+    ],
+    [
+     "boulder_mossy",
+     1,
+     "a"
+    ]
+   ],
+   "density": 0.18,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 들 숲",
+   "points": [
+    [
+     0,
+     58
+    ],
+    [
+     24,
+     56
+    ],
+    [
+     26,
+     78
+    ],
+    [
+     0,
+     78
+    ]
+   ],
+   "props": [
+    [
+     "tree_broadleaf",
+     3,
+     "a"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "autumn"
+    ],
+    [
+     "tree_pine",
+     2,
+     "a"
+    ]
+   ],
+   "density": 0.35,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "동쪽 들 숲",
+   "points": [
+    [
+     60,
+     36
+    ],
+    [
+     79,
+     34
+    ],
+    [
+     79,
+     79
+    ],
+    [
+     56,
+     79
+    ],
+    [
+     64,
+     60
+    ]
+   ],
+   "props": [
+    [
+     "tree_broadleaf",
+     3,
+     "autumn"
+    ],
+    [
+     "tree_broadleaf",
+     2,
+     "bare"
+    ],
+    [
+     "tree_pine",
+     2,
+     "a"
+    ]
+   ],
+   "density": 0.32,
+   "min_gap": 2,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들판 덤불·바위",
+   "props": [
+    [
+     "bush",
+     3,
+     "dry"
+    ],
+    [
+     "grass_tall",
+     3,
+     "dry"
+    ],
+    [
+     "rock",
+     1,
+     "medium_a"
+    ],
+    [
+     "stump",
+     1,
+     "a"
+    ]
+   ],
+   "density": 0.03,
+   "min_gap": 1
+  },
+  {
+   "type": "path",
+   "note_ko": "언덕길: 잿개울(남서) → 매복 협로 → 바르탄 영지(북동)",
+   "points": [
+    [
+     3,
+     78
+    ],
+    [
+     10,
+     71
+    ],
+    [
+     18,
+     64
+    ],
+    [
+     26,
+     56
+    ],
+    [
+     33,
+     48
+    ],
+    [
+     39,
+     41
+    ],
+    [
+     45,
+     34
+    ],
+    [
+     52,
+     27
+    ],
+    [
+     60,
+     20
+    ],
+    [
+     68,
+     13
+    ],
+    [
+     76,
+     8
+    ],
+    [
+     78,
+     7
+    ]
+   ],
+   "width": 3,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "path",
+   "note_ko": "늑대 굴로 내려가는 갈래길",
+   "points": [
+    [
+     16,
+     66
+    ],
+    [
+     15,
+     58
+    ],
+    [
+     14,
+     50
+    ],
+    [
+     13,
+     43
+    ],
+    [
+     12,
+     37
+    ]
+   ],
+   "width": 2,
+   "material": "earth",
+   "floor": "ground_hardpan"
+  },
+  {
+   "type": "path",
+   "note_ko": "남동 능선 몰래 길(뒤에서 남동 바위 턱으로)",
+   "points": [
+    [
+     14,
+     72
+    ],
+    [
+     24,
+     70
+    ],
+    [
+     34,
+     66
+    ],
+    [
+     42,
+     60
+    ],
+    [
+     48,
+     54
+    ],
+    [
+     50,
+     49
+    ]
+   ],
+   "width": 1.5,
+   "material": "earth",
+   "floor": "ground_hardpan"
+  },
+  {
+   "type": "path",
+   "note_ko": "서쪽 언덕 높은 길(사이라 바위 뒤로)",
+   "points": [
+    [
+     20,
+     58
+    ],
+    [
+     22,
+     48
+    ],
+    [
+     26,
+     38
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     35,
+     29
+    ]
+   ],
+   "width": 1.5,
+   "material": "earth",
+   "floor": "ground_hardpan"
+  },
+  {
+   "type": "path",
+   "note_ko": "불탄 마차 터로 가는 수레 자국",
+   "points": [
+    [
+     58,
+     22
+    ],
+    [
+     64,
+     24
+    ],
+    [
+     70,
+     25
+    ]
+   ],
+   "width": 2,
+   "material": "burnt_ground",
+   "floor": "ground_ash"
+  },
+  {
+   "type": "region",
+   "note_ko": "협로 마른 덤불(불이 붙는다)",
+   "points": [
+    [
+     35,
+     42
+    ],
+    [
+     40,
+     37
+    ],
+    [
+     46,
+     38
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     38,
+     47
+    ]
+   ],
+   "material": "brush",
+   "floor": "ground_grass",
+   "edge": "none"
+  },
+  {
+   "type": "light",
+   "note_ko": "마차 밑 그늘(그림자가 숨는 곳 — 빛을 들고 가면 드러난다)",
+   "points": [
+    [
+     63,
+     20
+    ],
+    [
+     67,
+     19
+    ],
+    [
+     68,
+     23
+    ],
+    [
+     64,
+     24
+    ]
+   ],
+   "light": "dim"
+  },
+  {
+   "type": "light",
+   "note_ko": "마차 밑 그늘 2",
+   "points": [
+    [
+     69,
+     21
+    ],
+    [
+     73,
+     21
+    ],
+    [
+     73,
+     25
+    ],
+    [
+     69,
+     25
+    ]
+   ],
+   "light": "dim"
+  },
+  {
+   "type": "light",
+   "note_ko": "마차 밑 그늘 3",
+   "points": [
+    [
+     71,
+     24
+    ],
+    [
+     76,
+     24
+    ],
+    [
+     76,
+     28
+    ],
+    [
+     72,
+     28
+    ]
+   ],
+   "light": "dim"
+  },
+  {
+   "type": "light",
+   "note_ko": "마차 밑 그늘 4",
+   "points": [
+    [
+     65,
+     27
+    ],
+    [
+     70,
+     27
+    ],
+    [
+     70,
+     31
+    ],
+    [
+     65,
+     31
+    ]
+   ],
+   "light": "dim"
+  },
+  {
+   "type": "light",
+   "note_ko": "남동 능선 뒷길 — 바위 그늘",
+   "points": [
+    [
+     14,
+     70
+    ],
+    [
+     34,
+     64
+    ],
+    [
+     44,
+     56
+    ],
+    [
+     52,
+     48
+    ],
+    [
+     56,
+     52
+    ],
+    [
+     44,
+     62
+    ],
+    [
+     30,
+     70
+    ],
+    [
+     14,
+     75
+    ]
+   ],
+   "light": "dim"
+  },
+  {
+   "type": "light",
+   "note_ko": "늑대 굴 골짜기 그늘",
+   "points": [
+    [
+     4,
+     20
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     14,
+     42
+    ],
+    [
+     4,
+     38
+    ]
+   ],
+   "light": "dim"
+  }
+ ],
+ "spawns": [
+  {
+   "id": "fighter",
+   "cell": [
+    5,
+    75
+   ]
+  },
+  {
+   "id": "rogue",
+   "cell": [
+    6,
+    75
+   ]
+  },
+  {
+   "id": "cleric",
+   "cell": [
+    5,
+    76
+   ]
+  },
+  {
+   "id": "wizard",
+   "cell": [
+    6,
+    76
+   ]
+  },
+  {
+   "id": "ashbrook_entry",
+   "cell": [
+    5,
+    75
+   ]
+  },
+  {
+   "id": "sayra",
+   "cell": [
+    40,
+    29
+   ],
+   "monster": "sayra_bell",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "ashcloak",
+   "dialogue": "ashcloak_ambush",
+   "retreat": {
+    "at_hp": 0.5,
+    "with_faction": true,
+    "set": [
+     "ashcloak_fled"
+    ],
+    "clear": [
+     "ashcloak_slain"
+    ],
+    "line": {
+     "ko": "…그만. 그만해!",
+     "en": "...Enough. Enough!"
+    }
+   }
+  },
+  {
+   "id": "ashcloak_nw_a",
+   "cell": [
+    34,
+    39
+   ],
+   "monster": "ashcloak_knight",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "ashcloak"
+  },
+  {
+   "id": "ashcloak_nw_b",
+   "cell": [
+    37,
+    37
+   ],
+   "monster": "ashcloak_knight",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "ashcloak"
+  },
+  {
+   "id": "ashcloak_se_a",
+   "cell": [
+    48,
+    44
+   ],
+   "monster": "ashcloak_knight",
+   "facing": [
+    -1,
+    -1
+   ],
+   "faction": "ashcloak"
+  },
+  {
+   "id": "ashcloak_se_b",
+   "cell": [
+    51,
+    42
+   ],
+   "monster": "ashcloak_knight",
+   "facing": [
+    -1,
+    -1
+   ],
+   "faction": "ashcloak"
+  },
+  {
+   "id": "shade_a",
+   "cell": [
+    65,
+    22
+   ],
+   "monster": "long_shadow",
+   "faction": "dusk_shades",
+   "ambush": true
+  },
+  {
+   "id": "shade_b",
+   "cell": [
+    70,
+    23
+   ],
+   "monster": "long_shadow",
+   "faction": "dusk_shades",
+   "ambush": true
+  },
+  {
+   "id": "shade_c",
+   "cell": [
+    73,
+    25
+   ],
+   "monster": "long_shadow",
+   "faction": "dusk_shades",
+   "ambush": true
+  },
+  {
+   "id": "shade_d",
+   "cell": [
+    68,
+    29
+   ],
+   "monster": "long_shadow",
+   "faction": "dusk_shades",
+   "ambush": true
+  },
+  {
+   "id": "isern",
+   "cell": [
+    58,
+    28
+   ],
+   "team": "neutral",
+   "facing": [
+    1,
+    0
+   ],
+   "dialogue": "recruit_isern",
+   "companion": {
+    "class": "wizard",
+    "name": {
+     "ko": "이세른 몰라스",
+     "en": "Isern Mollas"
+    }
+   },
+   "when": [
+    "!isern_recruited"
+   ]
+  },
+  {
+   "id": "den_alpha",
+   "cell": [
+    12,
+    24
+   ],
+   "monster": "dire_wolf",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "den_wolves"
+  },
+  {
+   "id": "den_wolf_a",
+   "cell": [
+    8,
+    29
+   ],
+   "monster": "wolf",
+   "faction": "den_wolves"
+  },
+  {
+   "id": "den_wolf_b",
+   "cell": [
+    17,
+    27
+   ],
+   "monster": "wolf",
+   "faction": "den_wolves"
+  },
+  {
+   "id": "den_wolf_c",
+   "cell": [
+    11,
+    33
+   ],
+   "monster": "wolf",
+   "faction": "den_wolves"
+  }
+ ],
+ "waypoints": [
+  {
+   "id": "hill_foot",
+   "cell": [
+    8,
+    72
+   ],
+   "name": {
+    "ko": "언덕길 들머리",
+    "en": "Hill Road Foot"
+   }
+  },
+  {
+   "id": "pass_south",
+   "cell": [
+    26,
+    57
+   ],
+   "name": {
+    "ko": "협로 남쪽",
+    "en": "Below the Pass"
+   }
+  },
+  {
+   "id": "wreck_lane",
+   "cell": [
+    56,
+    24
+   ],
+   "name": {
+    "ko": "불탄 마차 앞",
+    "en": "By the Burned Wagons"
+   }
+  },
+  {
+   "id": "march_gate",
+   "cell": [
+    72,
+    11
+   ],
+   "name": {
+    "ko": "바르탄 쪽 고갯마루",
+    "en": "Crest toward Vartan"
+   }
+  }
+ ],
+ "transitions": [
+  {
+   "cell": [
+    2,
+    76
+   ],
+   "to": "ashbrook_vale",
+   "spawn": "ember_road_entry",
+   "name": {
+    "ko": "잿개울 골짜기로",
+    "en": "To Ashbrook Vale"
+   }
+  },
+  {
+   "cell": [
+    3,
+    78
+   ],
+   "to": "ashbrook_vale",
+   "spawn": "ember_road_entry",
+   "name": {
+    "ko": "잿개울 골짜기로",
+    "en": "To Ashbrook Vale"
+   }
+  }
+ ],
+ "source": "original",
+ "art": {
+  "terrain": "natural",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "wall": "cave",
+  "wall_top": "cave",
+  "cliff": "cave",
+  "props": [
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     63,
+     23
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     67,
+     20
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     72,
+     22
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     66,
+     28
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     74,
+     27
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     70,
+     30
+    ]
+   },
+   {
+    "id": "ash_pile",
+    "v": "pyre",
+    "at": [
+     65,
+     25
+    ]
+   },
+   {
+    "id": "ash_pile",
+    "v": "ash",
+    "at": [
+     71,
+     26
+    ]
+   },
+   {
+    "id": "ash_pile",
+    "v": "ash",
+    "at": [
+     69,
+     21
+    ]
+   },
+   {
+    "id": "ash_pile",
+    "v": "pyre",
+    "at": [
+     75,
+     24
+    ]
+   },
+   {
+    "id": "debris_wood",
+    "v": "planks",
+    "at": [
+     62,
+     26
+    ]
+   },
+   {
+    "id": "debris_wood",
+    "v": "splinters",
+    "at": [
+     68,
+     24
+    ]
+   },
+   {
+    "id": "debris_wood",
+    "v": "planks",
+    "at": [
+     73,
+     29
+    ]
+   },
+   {
+    "id": "bones",
+    "v": "scatter_b",
+    "at": [
+     70,
+     28
+    ]
+   },
+   {
+    "id": "chest",
+    "v": "broken",
+    "at": [
+     71,
+     24
+    ]
+   },
+   {
+    "id": "lantern",
+    "v": "lit",
+    "at": [
+     59,
+     29
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "large_a",
+    "at": [
+     41,
+     30
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "medium_b",
+    "at": [
+     36,
+     31
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "large_b",
+    "at": [
+     49,
+     43
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "medium_a",
+    "at": [
+     33,
+     38
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "slab_a",
+    "at": [
+     52,
+     44
+    ]
+   },
+   {
+    "id": "sack",
+    "v": "full",
+    "at": [
+     44,
+     30
+    ]
+   },
+   {
+    "id": "banner_hanging",
+    "v": "torn",
+    "at": [
+     38,
+     33
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "large_a",
+    "at": [
+     8,
+     22
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "large_b",
+    "at": [
+     12,
+     20
+    ]
+   },
+   {
+    "id": "rock",
+    "v": "medium_a",
+    "at": [
+     6,
+     26
+    ]
+   },
+   {
+    "id": "bones",
+    "v": "pile",
+    "at": [
+     10,
+     25
+    ]
+   },
+   {
+    "id": "skull",
+    "v": "single",
+    "at": [
+     13,
+     27
+    ]
+   },
+   {
+    "id": "nest",
+    "v": "base",
+    "at": [
+     9,
+     24
+    ]
+   },
+   {
+    "id": "bones",
+    "v": "ribcage",
+    "at": [
+     16,
+     30
+    ]
+   },
+   {
+    "id": "signpost",
+    "v": "two",
+    "at": [
+     7,
+     72
+    ]
+   },
+   {
+    "id": "signpost",
+    "v": "leaning",
+    "at": [
+     74,
+     10
+    ]
+   },
+   {
+    "id": "cart",
+    "v": "broken",
+    "at": [
+     22,
+     62
+    ]
+   }
+  ]
+ },
+ "zones": [
+  {
+   "id": "ambush",
+   "points": [
+    [
+     28,
+     26
+    ],
+    [
+     50,
+     24
+    ],
+    [
+     58,
+     40
+    ],
+    [
+     56,
+     50
+    ],
+    [
+     44,
+     54
+    ],
+    [
+     28,
+     50
+    ],
+    [
+     26,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "wreck",
+   "points": [
+    [
+     59,
+     17
+    ],
+    [
+     69,
+     13
+    ],
+    [
+     79,
+     17
+    ],
+    [
+     79,
+     33
+    ],
+    [
+     61,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "wolf_den",
+   "points": [
+    [
+     3,
+     15
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     28,
+     24
+    ],
+    [
+     26,
+     38
+    ],
+    [
+     14,
+     44
+    ],
+    [
+     3,
+     40
+    ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "cell": [
+    43,
+    31
+   ],
+   "id": "ashcloak_satchel",
+   "material": "cloth",
+   "hp": 4,
+   "ac": 10,
+   "art": "sack.full",
+   "loot": {
+    "potion_of_healing": 1,
+    "gold": 25
+   }
+  },
+  {
+   "cell": [
+    61,
+    30
+   ],
+   "id": "isern_lamp_oil",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    40,
+    46
+   ],
+   "id": "oil_barrel",
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.intact",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
+  },
+  {
+   "cell": [
+    7,
+    26
+   ],
+   "id": "den_hoard",
+   "material": "cloth",
+   "hp": 4,
+   "ac": 10,
+   "art": "sack.slumped",
+   "loot": {
+    "cloak_of_protection": 1,
+    "gold": 35
+   }
+  },
+  {
+   "cell": [
+    66,
+    31
+   ],
+   "id": "wagon_strongbox",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {
+    "dc": 10,
+    "key": "",
+    "locked": true
+   },
+   "loot": {
+    "gold": 60,
+    "spell_scroll_cure_wounds": 1
+   }
+  },
+  {
+   "cell": [
+    50,
+    62
+   ],
+   "id": "ridge_cache",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {
+    "honeyed_ham": 2,
+    "potion_of_healing": 1
+   }
+  },
+  {
+   "cell": [
+    24,
+    61
+   ],
+   "id": "wayside_supplies",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {
+    "honeyed_ham": 2
+   }
+  }
+ ],
+ "light_sources": [
+  {
+   "id": "isern_lantern",
+   "cell": [
+    59,
+    29
+   ],
+   "bright": 1,
+   "dim": 3
+  },
+  {
+   "id": "wreck_embers",
+   "cell": [
+    65,
+    25
+   ],
+   "bright": 0,
+   "dim": 1
+  }
+ ],
+ "traps": [],
+ "examines": [
+  {
+   "id": "wreck_chest",
+   "cell": [
+    71,
+    24
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 12,
+   "name": {
+    "ko": "불탄 문서함",
+    "en": "Burned Document Case"
+   },
+   "success": {
+    "text": {
+     "ko": "…(불탄 종이) 해의 길 계산, 제7항. 기울기 0.0037. 일곱 점에서 묶을 것. 서명: I. M.",
+     "en": "...(burned paper) Calculation of the sun's path, item 7. Inclination 0.0037. Bind at seven points. Signed: I. M."
+    },
+    "unlock": [
+     "wreck_calc_found"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "종이는 대부분 재가 됐다. 숫자 몇 개와 'I.'로 시작하는 서명만 남았다.",
+     "en": "Most of the paper is ash. A few numbers and a signature beginning with 'I.' survive."
+    },
+    "unlock": [
+     "wreck_calc_found"
+    ]
+   }
+  },
+  {
+   "id": "ashcloak_orders",
+   "cell": [
+    44,
+    30
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 8,
+   "name": {
+    "ko": "재망토 가방",
+    "en": "Ashcloak Satchel"
+   },
+   "success": {
+    "text": {
+     "ko": "「낙인자는 보는 즉시. 말을 섞지 말 것. 그들은 자기가 무엇인지 모른다 — 그래서 위험하다. 왕은 다시 고르고 있다. — 마로크 엘스」 일지도 한 권: 「베스페론. 오늘도 그 이름을 쓰지 않으려고 '왕'이라고 썼다.」",
+     "en": "\"The marked, on sight. Do not speak with them. They don't know what they are — that is why they are dangerous. The king is choosing again. — Marok Els\" And a journal: \"Vesperon. Today again I wrote 'the king' so I wouldn't write the name.\""
+    },
+    "unlock": [
+     "knows_vesperon_name"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "명령서 한 장. '낙인자는 보는 즉시.' 서명은 마로크 엘스.",
+     "en": "A single order. 'The marked, on sight.' Signed Marok Els."
+    }
+   }
+  },
+  {
+   "id": "amber_pup",
+   "cell": [
+    9,
+    23
+   ],
+   "ability": "wis",
+   "skill": "animal_handling",
+   "dc": 10,
+   "name": {
+    "ko": "새끼 늑대",
+    "en": "Wolf Pup"
+   },
+   "success": {
+    "text": {
+     "ko": "눈이 호박빛이다. 울지 않는다. 숨은 쉰다 — 아주 느리게, 해가 지는 속도로.",
+     "en": "Its eyes are amber. It doesn't cry. It breathes — very slowly, at the speed of a setting sun."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "눈이 호박빛이다. 울지 않는다.",
+     "en": "Its eyes are amber. It doesn't cry."
+    }
+   }
+  },
+  {
+   "id": "ambush_tracks",
+   "cell": [
+    30,
+    52
+   ],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 12,
+   "name": {
+    "ko": "길 위의 발자국",
+    "en": "Tracks on the Road"
+   },
+   "success": {
+    "text": {
+     "ko": "장화 다섯 켤레가 길을 벗어나 양쪽 바위로 올라갔다. 하나는 가볍고, 큰 바위 쪽이다. 활시위 밀랍 냄새.",
+     "en": "Five pairs of boots left the road and climbed the rocks on both sides. One set is light, heading for the big rock. A smell of bowstring wax."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "수레 자국 위로 발자국이 어지럽다.",
+     "en": "Footprints crowd the old cart ruts."
+    }
+   }
+  }
+ ],
+ "discoveries": [
+  {
+   "zone": "ambush",
+   "size": "medium",
+   "name": {
+    "ko": "바위 협로",
+    "en": "The Rock Pass"
+   }
+  },
+  {
+   "zone": "wreck",
+   "size": "medium",
+   "name": {
+    "ko": "불탄 마차 행렬",
+    "en": "The Burned Caravan"
+   }
+  },
+  {
+   "zone": "wolf_den",
+   "size": "small",
+   "name": {
+    "ko": "늑대 굴",
+    "en": "The Wolf Den"
+   }
+  }
+ ],
+ "zone_rewards": [
+  {
+   "zone": "ambush",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "wreck",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "wolf_den",
+   "step": "combat_close_major"
+  }
+ ],
+ "area_level": 3,
+ "flags": [
+  {
+   "cell": [
+    63,
+    23
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    67,
+    20
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    66,
+    28
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    27
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    70,
+    30
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    71,
+    24
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    8,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    12,
+    20
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    6,
+    26
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    7,
+    72
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    10
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    22,
+    62
+   ],
+   "flags": [
+    "impassable"
+   ]
+  }
+ ]
+}

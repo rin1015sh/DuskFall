@@ -246,6 +246,9 @@ static func situational(world: Dictionary, attacker: Node, target: Node, atk: Di
 	if attacker.has_cap("sunlight_sensitivity") and grid.has_meta("sunlight") \
 			and grid.light_at(grid.cell_of(attacker)) == grid.Light.BRIGHT:
 		ctx["disadvantage"].append("햇빛 민감")
+	# 빛 민감(2026-12-18 — 황혼 그림자): 어떤 빛이든 밝은 칸이면 공격 불리
+	if attacker.has_cap("light_sensitivity") and grid.light_at(grid.cell_of(attacker)) == grid.Light.BRIGHT:
+		ctx["disadvantage"].append("빛 민감")
 	load("res://scripts/rules/primal.gd").attack_context(world, attacker, target, atk, ctx)
 
 

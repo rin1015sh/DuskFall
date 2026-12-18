@@ -66,6 +66,15 @@
       "source": "original"
     },
     {
+      "id": "light_sensitivity",
+      "name": {
+        "ko": "빛 민감",
+        "en": "Light Sensitivity"
+      },
+      "note_ko": "밝은 빛(햇빛·횃불·빛 주문 무엇이든) 칸에서 공격 불리(combat) — 황혼 그림자(2026-12-18)",
+      "source": "original"
+    },
+    {
       "id": "bonus_dash_disengage_hide",
       "name": {
         "ko": "교활한 행동",

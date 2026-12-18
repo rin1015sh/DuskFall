@@ -85,7 +85,7 @@
 ### 6.1 새 맵 13개
 | id | 크기 | 막 | 문서 |
 | --- | --- | --- | --- |
-| `ember_road` | 중간 | 1 | 01_act1 4절 |
+| `ember_road` | 중간 | 1 | 01_act1 4절 — **만듦 2026-12-18**(80×80, 잿개울 동쪽 고갯길과 이어짐. 북동 바르탄 출구는 vartan_march 때) |
 | `vartan_march` | 큰 | 1 | 01_act1 5절 |
 | `amber_fields` | 큰 | 2 | 02_act2 1절 |
 | `house_of_evening` | 큰 | 2 | 02_act2 2절 |
@@ -102,9 +102,9 @@
 ### 6.2 새 몬스터 (바탕은 기존 데이터)
 | 이름 | CR | 바탕 | 막 |
 | --- | --- | --- | --- |
-| 재망토 기사 | 1~2 / 3 | bandit + 활 / bandit_captain | 1 / 2 |
-| 사이라 벨 | 2 | bandit_captain | 1 |
-| 늘어진 그림자 | 1/2~2 | ghoul + 은신, 빛에 약함 | 1~3 |
+| 재망토 기사 | 1/2 / 3 | bandit + 활 / bandit_captain | 1 / 2 — 1막판 `ashcloak_knight` 만듦(12-18, 시뮬로 CR 1 → 1/2) |
+| 사이라 벨 | 2 | bandit_captain | 1 — `sayra_bell` 만듦(12-18) |
+| 늘어진 그림자 | 1/2~2 | ghoul + 은신, 빛에 약함 | 1~3 — 1/2판 `long_shadow` 만듦(12-18, 능력 태그 light_sensitivity) |
 | 호박 망령 | 2~4 | zombie / wight — 그림자 구역에서만 움직임 | 1~3 |
 | 황혼 물든 마법사 / 궁정 마법사 | 3~5 / 6~7 | priest·cultist_fanatic — 같은 주문 반복 AI | 2~3 |
 | 부원장 오스렐 | 6 | 위저드 | 2 |
