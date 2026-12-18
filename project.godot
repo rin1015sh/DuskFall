@@ -44,6 +44,7 @@ Dice="*res://scripts/rules/dice.gd"
 EventBus="*res://scripts/rules/event_bus.gd"
 Sfx="*res://scenes/audio/sfx.gd"
 TermInspect="*res://scenes/ui/term_inspect.gd"
+TouchScroll="*res://scenes/ui/touch_scroll.gd"
 
 [gui]
 

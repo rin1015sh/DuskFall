@@ -110,6 +110,10 @@ func _mouse_button(e: InputEventMouseButton) -> void:
 
 func _touch(e: InputEventScreenTouch, now_ms: int) -> void:
 	if e.pressed:
+		# 첫 손가락(index 0)이 새로 닿았으면 다른 손가락은 이미 떨어졌다 — 떼는 신호를 놓쳐 남은 기록을 지운다
+		# (맵에서 시작한 끌기를 창 위에서 떼면 창이 신호를 가져가 기록이 남고, 다음 터치가 핀치로 잡혀 끌기·탭이 안 먹었다)
+		if e.index == 0 or _touches.has(e.index):
+			_touches.clear()
 		_touches[e.index] = e.position
 		if _touches.size() == 1:
 			state = State.TOUCH_DOWN
@@ -120,6 +124,13 @@ func _touch(e: InputEventScreenTouch, now_ms: int) -> void:
 			_pinch_dist = _touch_distance()
 		return
 	_touches.erase(e.index)
+	if e.canceled:
+		if _touches.is_empty():
+			state = State.IDLE
+		return  # 시스템이 취소한 터치(제스처 가로챔 등)는 탭으로 치지 않는다
+	if state == State.PINCH and _touches.size() == 1:
+		state = State.TOUCH_PAN  # 핀치 뒤 남은 한 손가락으로 이어서 화면 이동(떼어도 탭이 아니다)
+		return
 	if state == State.TOUCH_DOWN and _touches.is_empty():
 		var cell: Variant = cell_at.call(e.position) if cell_at.is_valid() else null
 		var near: bool = previewed_cell.x >= 0 and e.position.distance_to(_preview_pos) <= SAME_TAP_PX
@@ -133,7 +144,14 @@ func _touch(e: InputEventScreenTouch, now_ms: int) -> void:
 		state = State.IDLE
 
 
+## 이 손가락을 맵이 따라가는 중인가(battle_scene가 창 위로 끌려간 끌기·떼기도 여기로 보낸다).
+func tracking(index: int) -> bool:
+	return _touches.has(index)
+
+
 func _drag(e: InputEventScreenDrag) -> void:
+	if not _touches.has(e.index):
+		return  # 맵에서 시작하지 않은 손가락(창에서 시작한 스크롤 등)
 	_touches[e.index] = e.position
 	match state:
 		State.TOUCH_DOWN:

@@ -86,7 +86,7 @@ func _ready() -> void:
 	card.z_index = 10
 	add_child(card)
 	var close := Button.new()
-	close.text = "✕"
+	close.text = "×"
 	close.anchor_left = 1.0
 	close.anchor_right = 1.0
 	close.offset_left = -46
@@ -261,12 +261,10 @@ func _doll_stage(c: Node, sz: Vector2, turnable := false) -> Control:
 	st.custom_minimum_size = sz
 	st.max_scale = 6.0 if sz.y > 200 else 4.0
 	st.show_creature(c)
-	if turnable:  # 돌려 보기(⟲ ⟳ — 무대 아래 양쪽)
+	if turnable:  # 돌려 보기(둥근 화살표 단추 rotate_button.gd — 무대 아래 양쪽)
 		for d: int in [-1, 1]:
-			var b := Button.new()
-			b.text = "⟲" if d < 0 else "⟳"
+			var b: Button = load("res://scenes/ui/rotate_button.gd").make(d)
 			b.tooltip_text = UiText.t("rotate_view")
-			b.focus_mode = Control.FOCUS_NONE
 			b.anchor_top = 1.0
 			b.anchor_bottom = 1.0
 			b.anchor_left = 0.0 if d < 0 else 1.0

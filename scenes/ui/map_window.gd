@@ -76,7 +76,7 @@ func _ready() -> void:
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(head)
 	for spec: Array in [["−", func() -> void: canvas.zoom_by(1 / 1.4, canvas.size / 2)], ["+", func() -> void: canvas.zoom_by(1.4, canvas.size / 2)],
-			[t("fit"), func() -> void: canvas.fit()], ["✕", func() -> void: visible = false]]:
+			[t("fit"), func() -> void: canvas.fit()], ["×", func() -> void: visible = false]]:
 		var b := Button.new()
 		b.text = spec[0]
 		b.custom_minimum_size = Vector2(36, 32)

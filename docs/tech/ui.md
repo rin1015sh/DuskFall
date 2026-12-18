@@ -49,6 +49,8 @@
   이동·도약·밀치기 경로는 흰 선(걷는 길 = 칸 가운데를 둥글게 이은 곡선, 도약 = 점선 호)이고 도착 칸만 칸으로 칠한다(highlights.gd _path_line — 미리보기 path·path_from·jump, 2026-12-01).
   행동을 고르면 단축 막대 위에 설명 카드(scenes/ui/action_info.gd — 툴팁과 같은 글)가 떠 있다(마우스 올리기 대신). 터치면 자신 대상 행동도 첫 탭 = 고르기·카드, 같은 칸 다시 탭 = 실행. 고른 칸 다시 누르기·× = 취소.
   창·버튼은 터치 → 마우스 흉내로 받고(project.godot), 맵 입력 상태기계는 흉내 낸 마우스를 버린다.
+  터치 끌기(2026-12-18): Godot ScrollContainer는 단추(STOP) 위에서 시작한 끌기로 스크롤하지 않아 오토로드 TouchScroll(scenes/ui/touch_scroll.gd)이 손가락 밑 가장 안쪽 스크롤 영역을 직접 움직이고(10px 넘으면 시작, 위에 뜬 CanvasLayer 우선), 끌기 중·뒤의 흉내 낸 마우스는 삼켜 단추가 눌리지 않는다. 맵(InputRouter)은 맵에서 시작한 손가락의 끌기·떼기를 창 위로 넘어가도 battle_scene._input에서 받고(tracking), 첫 손가락(index 0)이 새로 닿으면 남은 기록을 지운다(떼는 신호를 놓쳐 다음 터치가 핀치로 잡히던 문제), 핀치 뒤 남은 손가락 = 이동, 취소된 터치는 탭이 아님. tests/test_touch_scroll.gd.
+  글꼴에 없는 기호 금지(2026-12-18): 웹·iPad에는 대체 글꼴이 없어 NotoSansKR에 없는 글자(⟲ ✕ ☠ ⚔ 등)는 이상한 문양으로 나온다 — tests/test_font_glyphs.gd가 코드 문자열·데이터 글을 글꼴과 대조. 돌려 보기 단추는 그린 둥근 화살표(scenes/ui/rotate_button.gd — make(±1)), 닫기는 ×.
 
 ## 큰 지도 창(2026-12-11)
 
