@@ -21,6 +21,7 @@ uniform bool pixel_sharp = true;
 uniform bool filmic = false;
 uniform float exposure = 1.0;
 uniform int kuwa = 0;              // 유화 필터 반지름(0 = 끔) — 네 사분면 중 분산이 가장 작은 쪽 평균
+uniform int levels = 0;            // 0 = 끔 — 밝기를 N계단으로(색조는 그대로) 도트처럼 명암 계단
 uniform int pal_n = 0;             // 0 = 색 줄이기 없음
 uniform vec3 pal[96];
 
@@ -107,6 +108,12 @@ void fragment() {
 		vec3 lo = vec3(0.62, 0.6, 0.92);
 		c *= mix(lo, hi, smoothstep(0.05, 0.75, l)) * warm + vec3(1.0 - warm);
 	}
+	if (levels > 0) {
+		float lv = max(dot(c, vec3(0.299, 0.587, 0.114)), 1e-4);
+		float g = pow(lv, 1.0 / 1.6) * float(levels);
+		float q = pow((floor(g) + step(0.5, fract(g))) / float(levels), 1.6);
+		c *= max(q, 0.02) / lv;
+	}
 	if (pal_n > 0) {
 		// 가장 가까운 팔레트 색(밝기 무게) — 도트 하나 안에서는 같은 색이 되도록 원본 도트 자리에서 고른다
 		float best = 1e9;
@@ -119,7 +126,7 @@ void fragment() {
 		}
 		c = mix(c, bc, 0.85);
 	}
-	vec2 d = uv - 0.5;
+	vec2 d = (pixel_sharp ? (floor(uv * src_size) + 0.5) / src_size : uv) - 0.5;
 	c *= 1.0 - vignette * smoothstep(0.25, 0.85, length(d * vec2(1.25, 1.0)));
 	if (grain > 0.0) c += (hash(uv * 1000.0 + fract(TIME)) - 0.5) * grain;
 	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);

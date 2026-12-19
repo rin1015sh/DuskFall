@@ -45,6 +45,7 @@
    tools/style_lab(게임과 따로): 칸 높이를 실제 3D 덩어리(자연 바위 면·쌓은 돌 상자·계단 단·실제 소품)로 세운 디오라마 「협곡 유적」을 네 기법으로 —
    A HD-2D · B 도트 완전 3D(셀) · C 손그림 도트 · D 도트 + HD 렌즈. 견본 docs/art/samples/style_lab/(compare_dusk·night·south, diorama_wide).
    2차(같은 날, 사용자 '더 반실사'): E 반실사 HD-2D · F 반실사 게임 카메라 · G 반실사 유화 · H 반실사 밤 — compare_real.png.
+   3차: 사용자 'F로, 도트는 살려서' → real_pixel(compare_real_pixel.png) 확인 기다림.
    고르면 게임 표현 계층(map_view·terrain_natural·소품)을 그 기법으로 옮기는 계획을 먼저 보여 주고 확인받는다(위 맵 개편 E는 그 뒤로).
 
 **지금(2026-12-19 사용자 지시): 이야기 맵 8장 전면 개편** — BG3급 입체 지형(지시문: 산·능선·골짜기·절벽·동굴·강·다층 건물, 수직 연결, 지형에 박힌 건물).

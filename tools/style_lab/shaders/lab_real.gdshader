@@ -6,6 +6,7 @@ render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specula
 uniform sampler2D tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ntex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool has_n = false;
+uniform float lod_bias = 0.0;     // 도트 화면에서 재질 잔무늬를 한 단계 뭉개 잡티 도트를 줄인다
 uniform int uv_mode = 0;
 uniform float tex_units = 4.0;
 uniform vec3 tint : source_color = vec3(1.0);
@@ -45,7 +46,7 @@ void fragment() {
 		else if (n.x > n.z) uv = vec2(wpos.z, -wpos.y) / tex_units;
 		else uv = vec2(wpos.x, -wpos.y) / tex_units;
 	}
-	vec4 c = texture(tex, uv);
+	vec4 c = texture(tex, uv, lod_bias);
 	if (alpha_cut > 0.0 && c.a < alpha_cut) discard;
 	if (edge_blend) {
 		float big = sin(wpos.x * 2.7 + sin(wpos.z * 2.1) * 1.6) * 0.5 + 0.5;
@@ -54,7 +55,7 @@ void fragment() {
 	}
 	ALBEDO = c.rgb * tint * mix(vec3(1.0), COLOR.rgb, ao_k);
 	if (has_n) {
-		NORMAL_MAP = texture(ntex, uv).rgb;
+		NORMAL_MAP = texture(ntex, uv, lod_bias).rgb;
 		NORMAL_MAP_DEPTH = n_depth;
 	}
 	ROUGHNESS = rough;

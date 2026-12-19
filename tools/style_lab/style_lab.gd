@@ -25,6 +25,10 @@ const TECH := {
 		"tilt": 0.0, "vig": 0.4, "sat": 1.12, "con": 1.12, "warm": 0.3, "grain": 0.0, "shafts": true, "fog": 0.002, "exposure": 1.2, "kuwa": 4},
 	"real_night": {"real": true, "night": true, "lo": false, "persp": true, "bands": 0, "dither": 0.0, "edges": false, "bloom": 0.7, "bloom_thr": 0.6, "bloom_r": 12.0,
 		"tilt": 6.0, "vig": 0.55, "sat": 1.0, "con": 1.08, "warm": 0.15, "grain": 0.025, "shafts": true, "fog": 0.006, "exposure": 1.25},
+	# 반실사 도트(2026-12-19 3차): F를 게임 도트 해상도(640×360·1칸 32도트)로 — 재질·빛은 F, 테두리 1도트·밝기 계단
+	"real_pixel": {"real": true, "lo": true, "persp": false, "bands": 0, "dither": 0.0, "edges": true, "edge_mode": 0, "bloom": 0.25, "bloom_thr": 0.8, "bloom_r": 4.0,
+		"tilt": 0.0, "vig": 0.3, "sat": 1.12, "con": 1.12, "warm": 0.2, "grain": 0.0, "shafts": false, "fog": 0.0015, "exposure": 1.15, "levels": 12,
+		"lod_bias": 1.2, "grass_cards": false, "crease_k": 0.0, "ridge_k": 0.1},
 	"hd2d": {"lo": false, "persp": true, "bands": 0, "dither": 0.0, "edges": false, "bloom": 0.55, "bloom_thr": 0.72, "bloom_r": 10.0,
 		"tilt": 7.0, "vig": 0.5, "sat": 1.05, "con": 1.08, "warm": 0.35, "grain": 0.025, "shafts": true},
 	"cel": {"lo": true, "persp": false, "bands": 3, "dither": 0.0, "edges": true, "edge_mode": 0, "bloom": 0.0, "tilt": 0.0, "vig": 0.22,
@@ -63,7 +67,7 @@ func _ready() -> void:
 	var lm := LabMesh.new()
 	var terr := LabTerrain.new(lm)
 	terr.cam_pitch = deg_to_rad(40.0 if cfg.persp else 51.3)
-	terr.grass_cards = cfg.get("real", false)
+	terr.grass_cards = cfg.get("grass_cards", cfg.get("real", false))
 	terr.build()
 	var props := LabProps.new(lm)
 	props.cam_pitch = deg_to_rad(40.0 if cfg.persp else 51.3)
@@ -139,6 +143,7 @@ func _make_viewport() -> void:
 	pm.set_shader_parameter("filmic", cfg.get("real", false))
 	pm.set_shader_parameter("exposure", cfg.get("exposure", 1.0))
 	pm.set_shader_parameter("kuwa", cfg.get("kuwa", 0))
+	pm.set_shader_parameter("levels", cfg.get("levels", 0))
 	if cfg.get("palette", false):
 		var pal := _dusk_palette()
 		pm.set_shader_parameter("pal_n", pal.size())
@@ -198,6 +203,7 @@ func _surf_real(tex_name: String, units: float, uv_mode: int, tint: Color) -> Sh
 		m.set_shader_parameter("has_n", true)
 	m.set_shader_parameter("tex_units", REAL_UNITS.get(nm, units))
 	m.set_shader_parameter("uv_mode", uv_mode)
+	m.set_shader_parameter("lod_bias", cfg.get("lod_bias", 0.0))
 	m.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
 	if nm in ["tuft", "tuft_autumn", "grass_card"]:
 		m.set_shader_parameter("rough", 0.7)
@@ -508,6 +514,9 @@ func _edges() -> void:
 			m.set_shader_parameter("edge_k", 0.62)
 			m.set_shader_parameter("crease_k", 0.45)
 			m.set_shader_parameter("ridge_k", 0.22)
+		if cfg.has("crease_k"):
+			m.set_shader_parameter("crease_k", cfg.crease_k)
+			m.set_shader_parameter("ridge_k", cfg.ridge_k)
 		m.render_priority = 10 + kind
 		q.material_override = m
 		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
