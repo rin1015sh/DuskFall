@@ -16,6 +16,15 @@ const TEX := "res://tools/style_lab/tex/"
 const SH := "res://tools/style_lab/shaders/"
 
 const TECH := {
+	# 반실사(2026-12-19 2차): 고해상도 재질 + 법선 맵 + 실제 빛·안개·필름 톤, 3D 풀 덤불
+	"real_hd2d": {"real": true, "lo": false, "persp": true, "bands": 0, "dither": 0.0, "edges": false, "bloom": 0.45, "bloom_thr": 0.78, "bloom_r": 10.0,
+		"tilt": 6.0, "vig": 0.45, "sat": 1.08, "con": 1.12, "warm": 0.22, "grain": 0.02, "shafts": true, "fog": 0.0025, "exposure": 1.15},
+	"real_ortho": {"real": true, "lo": false, "persp": false, "bands": 0, "dither": 0.0, "edges": false, "bloom": 0.3, "bloom_thr": 0.8, "bloom_r": 8.0,
+		"tilt": 0.0, "vig": 0.3, "sat": 1.08, "con": 1.12, "warm": 0.2, "grain": 0.015, "shafts": false, "fog": 0.0015, "exposure": 1.15},
+	"real_paint": {"real": true, "lo": false, "persp": false, "bands": 0, "dither": 0.0, "edges": false, "bloom": 0.35, "bloom_thr": 0.78, "bloom_r": 8.0,
+		"tilt": 0.0, "vig": 0.4, "sat": 1.12, "con": 1.12, "warm": 0.3, "grain": 0.0, "shafts": true, "fog": 0.002, "exposure": 1.2, "kuwa": 4},
+	"real_night": {"real": true, "night": true, "lo": false, "persp": true, "bands": 0, "dither": 0.0, "edges": false, "bloom": 0.7, "bloom_thr": 0.6, "bloom_r": 12.0,
+		"tilt": 6.0, "vig": 0.55, "sat": 1.0, "con": 1.08, "warm": 0.15, "grain": 0.025, "shafts": true, "fog": 0.006, "exposure": 1.25},
 	"hd2d": {"lo": false, "persp": true, "bands": 0, "dither": 0.0, "edges": false, "bloom": 0.55, "bloom_thr": 0.72, "bloom_r": 10.0,
 		"tilt": 7.0, "vig": 0.5, "sat": 1.05, "con": 1.08, "warm": 0.35, "grain": 0.025, "shafts": true},
 	"cel": {"lo": true, "persp": false, "bands": 3, "dither": 0.0, "edges": true, "edge_mode": 0, "bloom": 0.0, "tilt": 0.0, "vig": 0.22,
@@ -46,12 +55,15 @@ func _ready() -> void:
 	tech = _arg("tech", "cel")
 	time_of = _arg("time", "dusk")
 	cfg = TECH[tech]
+	if cfg.get("night", false):
+		time_of = "night"
 	RenderingServer.directional_shadow_atlas_set_size(4096, true)
 	_make_viewport()
 	_make_materials()
 	var lm := LabMesh.new()
 	var terr := LabTerrain.new(lm)
 	terr.cam_pitch = deg_to_rad(40.0 if cfg.persp else 51.3)
+	terr.grass_cards = cfg.get("real", false)
 	terr.build()
 	var props := LabProps.new(lm)
 	props.cam_pitch = deg_to_rad(40.0 if cfg.persp else 51.3)
@@ -90,8 +102,16 @@ func _make_viewport() -> void:
 	env.background_color = Color("#14121c") if time_of == "night" else Color("#1f1d2b")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.36, 0.36, 0.56) if time_of == "dusk" else Color(0.2, 0.22, 0.4)
-	env.ambient_light_energy = 0.55 if time_of == "dusk" else 0.42
+	env.ambient_light_energy = (0.55 if time_of == "dusk" else 0.42) * (0.75 if cfg.get("real", false) else 1.0)
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	if cfg.get("fog", 0.0) > 0.0:
+		env.fog_enabled = true
+		env.fog_light_color = Color(0.55, 0.45, 0.42) if time_of == "dusk" else Color(0.16, 0.18, 0.3)
+		env.fog_density = cfg.fog
+		env.fog_sky_affect = 0.0
+		env.fog_height = 0.5
+		env.fog_height_density = 0.6
+		env.fog_aerial_perspective = 0.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	world.add_child(we)
@@ -116,6 +136,9 @@ func _make_viewport() -> void:
 	pm.set_shader_parameter("warm", cfg.warm)
 	pm.set_shader_parameter("grain", cfg.grain)
 	pm.set_shader_parameter("pixel_sharp", cfg.lo)
+	pm.set_shader_parameter("filmic", cfg.get("real", false))
+	pm.set_shader_parameter("exposure", cfg.get("exposure", 1.0))
+	pm.set_shader_parameter("kuwa", cfg.get("kuwa", 0))
 	if cfg.get("palette", false):
 		var pal := _dusk_palette()
 		pm.set_shader_parameter("pal_n", pal.size())
@@ -142,7 +165,14 @@ func _dusk_palette() -> PackedVector3Array:
 
 
 # ── 재질 ───────────────────────────────────────────
+const REAL_UNITS := {"grass": 4.0, "dirt": 4.0, "bed": 4.0, "cobble": 3.0, "slab": 4.0, "rock": 2.5, "rock_warm": 2.5, "rockb": 2.0,
+	"masonry": 4.0, "bark": 1.0, "plaster": 2.0, "cloth": 1.0, "cloth_red": 1.0, "iron": 1.0, "fruit": 1.0, "window": 1.0}
+const REAL_NAME := {"grass_b": "grass", "leaves": "tuft", "leaves_autumn": "tuft_autumn"}
+
+
 func _surf(tex_name: String, units := 2.0, uv_mode := 0, tint := Color.WHITE) -> ShaderMaterial:
+	if cfg.get("real", false):
+		return _surf_real(tex_name, units, uv_mode, tint)
 	var m := ShaderMaterial.new()
 	m.shader = load(SH + "lab_surface.gdshader")
 	m.set_shader_parameter("tex", load(TEX + tex_name + ".png"))
@@ -151,6 +181,32 @@ func _surf(tex_name: String, units := 2.0, uv_mode := 0, tint := Color.WHITE) ->
 	m.set_shader_parameter("bands", cfg.bands)
 	m.set_shader_parameter("dither_k", cfg.dither)
 	m.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
+	return m
+
+
+func _surf_real(tex_name: String, units: float, uv_mode: int, tint: Color) -> ShaderMaterial:
+	var nm: String = REAL_NAME.get(tex_name, tex_name)
+	var m := ShaderMaterial.new()
+	m.shader = load(SH + "lab_real.gdshader")
+	var path := "res://tools/style_lab/tex_hi/" + nm + ".png"
+	if not ResourceLoader.exists(path):
+		path = TEX + nm + ".png"
+	m.set_shader_parameter("tex", load(path))
+	var npath := "res://tools/style_lab/tex_hi/" + nm + "_n.png"
+	if ResourceLoader.exists(npath):
+		m.set_shader_parameter("ntex", load(npath))
+		m.set_shader_parameter("has_n", true)
+	m.set_shader_parameter("tex_units", REAL_UNITS.get(nm, units))
+	m.set_shader_parameter("uv_mode", uv_mode)
+	m.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
+	if nm in ["tuft", "tuft_autumn", "grass_card"]:
+		m.set_shader_parameter("rough", 0.7)
+		m.set_shader_parameter("n_depth", 0.6)
+	if nm in ["rock", "rock_warm", "rockb"]:
+		m.set_shader_parameter("n_depth", 1.8)
+		m.set_shader_parameter("tint", Vector3(tint.r * 1.05, tint.g * 0.98, tint.b * 0.88))
+	if nm == "window":
+		m.set_shader_parameter("spec", 0.0)
 	return m
 
 
@@ -171,7 +227,7 @@ func _make_materials() -> void:
 		var bm := _surf(k)
 		bm.set_shader_parameter("edge_blend", true)
 		mats[k + "_blend"] = bm
-	for k in ["tuft", "tuft_autumn"]:
+	for k in ["tuft", "tuft_autumn", "grass_card"]:
 		var tm := _surf(k, 1.0, 1)
 		tm.set_shader_parameter("alpha_cut", 0.5)
 		mats[k] = tm
@@ -204,12 +260,19 @@ func _water() -> void:
 	m.shader = load(SH + "lab_water.gdshader")
 	m.set_shader_parameter("ripple", load(TEX + "ripple.png"))
 	m.set_shader_parameter("bands", 3 if cfg.lo else 0)
-	m.set_shader_parameter("time_off", 0.35)
 	var night := time_of == "night"
 	m.set_shader_parameter("shallow", Color(0.36, 0.55, 0.52) if not night else Color(0.2, 0.3, 0.42))
 	m.set_shader_parameter("deep", Color(0.1, 0.19, 0.24) if not night else Color(0.05, 0.08, 0.15))
 	m.set_shader_parameter("glint", Color(0.98, 0.78, 0.48) if not night else Color(0.6, 0.7, 0.95))
 	m.set_shader_parameter("bright", 1.0 if not night else 0.8)
+	if cfg.get("real", false):
+		m.set_shader_parameter("real", true)
+		m.set_shader_parameter("shallow", Color(0.24, 0.36, 0.34) if time_of == "dusk" else Color(0.12, 0.18, 0.26))
+		m.set_shader_parameter("deep", Color(0.05, 0.1, 0.12) if time_of == "dusk" else Color(0.03, 0.05, 0.1))
+		m.set_shader_parameter("glint_k", 0.25)
+		m.set_shader_parameter("wn", load("res://tools/style_lab/tex_hi/water_n.png"))
+		m.set_shader_parameter("sun_dir", Vector3(0.55, -0.5, 0.65).normalized() if time_of == "dusk" else Vector3(0.35, -0.75, 0.55).normalized())
+	m.set_shader_parameter("time_off", 0.35)
 	m.render_priority = -1
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -265,7 +328,7 @@ func _lights(props) -> void:
 		d = Vector3(0.35, -0.75, 0.55).normalized()
 	sun.look_at_from_position(Vector3.ZERO, d, Vector3.UP)
 	sun.light_color = Color(1.0, 0.78, 0.52) if time_of == "dusk" else Color(0.55, 0.64, 0.95)
-	sun.light_energy = 1.7 if time_of == "dusk" else 0.55
+	sun.light_energy = (1.7 if time_of == "dusk" else 0.55) * (1.3 if cfg.get("real", false) else 1.0)
 	sun.shadow_enabled = _arg("shadow", "1") == "1"
 	sun.shadow_bias = 0.04
 	sun.shadow_normal_bias = 1.0
@@ -279,6 +342,9 @@ func _lights(props) -> void:
 	fill.look_at_from_position(Vector3.ZERO, Vector3(0.35, -0.35, -0.85).normalized(), Vector3.UP)
 	fill.light_color = Color(0.55, 0.55, 0.85) if not night else Color(0.35, 0.4, 0.7)
 	fill.light_energy = 0.55 if not night else 0.3
+	if cfg.get("real", false):
+		fill.light_color = Color(0.62, 0.62, 0.78) if not night else Color(0.35, 0.4, 0.7)
+		fill.light_energy *= 0.7
 	fill.shadow_enabled = false
 	for L in props.lights:
 		var o := OmniLight3D.new()
@@ -325,7 +391,7 @@ func _lights(props) -> void:
 func _actors(props) -> void:
 	var sheets := {"party": load(TEX + "party_sheet.png"), "mon": load(TEX + "mon_sheet.png")}
 	var blob_sh := Shader.new()
-	blob_sh.code = "shader_type spatial;\nrender_mode blend_mul, unshaded, depth_draw_never, cull_disabled, shadows_disabled;\nvoid fragment(){ float d = length((UV - 0.5) * vec2(2.0, 2.0)); float a = 1.0 - smoothstep(0.6, 1.0, d); ALBEDO = mix(vec3(1.0), vec3(0.42, 0.4, 0.55), a); }"
+	blob_sh.code = "shader_type spatial;\nrender_mode blend_mul, unshaded, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;\nvoid fragment(){ float d = length((UV - 0.5) * vec2(2.0, 2.0)); float a = 1.0 - smoothstep(0.6, 1.0, d); ALBEDO = mix(vec3(1.0), vec3(0.42, 0.4, 0.55), a); }"
 	for a in props.actors:
 		var tex: Texture2D = sheets[a[0]]
 		var tw := float(tex.get_width())

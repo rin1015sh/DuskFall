@@ -18,6 +18,9 @@ uniform float warm = 0.0;          // 밝은 곳 호박빛·어두운 곳 푸른
 uniform float grain = 0.0;
 uniform float lift = 0.0;
 uniform bool pixel_sharp = true;
+uniform bool filmic = false;
+uniform float exposure = 1.0;
+uniform int kuwa = 0;              // 유화 필터 반지름(0 = 끔) — 네 사분면 중 분산이 가장 작은 쪽 평균
 uniform int pal_n = 0;             // 0 = 색 줄이기 없음
 uniform vec3 pal[96];
 
@@ -34,6 +37,29 @@ float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.545
 void fragment() {
 	vec2 uv = UV;
 	vec3 c = src_px(uv);
+	if (kuwa > 0) {
+		vec2 px = 1.0 / src_size;
+		vec3 m[4]; vec3 s2[4];
+		for (int q = 0; q < 4; q++) { m[q] = vec3(0.0); s2[q] = vec3(0.0); }
+		float cnt = float((kuwa + 1) * (kuwa + 1));
+		for (int j = 0; j <= kuwa; j++) {
+			for (int i = 0; i <= kuwa; i++) {
+				vec3 a = texture(src_lin, uv + vec2(float(-i), float(-j)) * px).rgb;
+				vec3 b = texture(src_lin, uv + vec2(float(i), float(-j)) * px).rgb;
+				vec3 cc = texture(src_lin, uv + vec2(float(-i), float(j)) * px).rgb;
+				vec3 d = texture(src_lin, uv + vec2(float(i), float(j)) * px).rgb;
+				m[0] += a; s2[0] += a * a; m[1] += b; s2[1] += b * b;
+				m[2] += cc; s2[2] += cc * cc; m[3] += d; s2[3] += d * d;
+			}
+		}
+		float best = 1e9;
+		for (int q = 0; q < 4; q++) {
+			vec3 mu = m[q] / cnt;
+			vec3 v = abs(s2[q] / cnt - mu * mu);
+			float vs = v.r + v.g + v.b;
+			if (vs < best) { best = vs; c = mu; }
+		}
+	}
 	// 틸트시프트
 	if (tilt_k > 0.0) {
 		float b = smoothstep(tilt_w, tilt_w + 0.28, abs(uv.y - tilt_c)) * tilt_k;
@@ -66,6 +92,11 @@ void fragment() {
 			}
 		}
 		c += acc / wsum * bloom_k * 2.0;
+	}
+	if (filmic) {
+		// ACES 근사(필름 톤) — 밝은 불빛이 하얗게 날아가지 않고 부드럽게 눌림
+		vec3 x = c * exposure * 0.8;
+		c = clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
 	}
 	// 보정
 	float l = dot(c, vec3(0.299, 0.587, 0.114));

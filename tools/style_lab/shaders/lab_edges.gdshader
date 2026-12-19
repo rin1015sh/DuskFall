@@ -4,7 +4,7 @@ shader_type spatial;
 //                       오목 골 — 이웃 평균보다 멀면(틈·벽 밑) 살짝 어둡게.
 // pass_kind 1(더하기): 볼록 모서리 — 이웃 평균보다 가까우면(절벽 턱·상자 모서리·계단 코) 호박빛 1도트.
 // mode 1(손그림): 윤곽을 진하게, 골 그늘을 2도트로 넓히고 Bayer로 섞음.
-render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, shadows_disabled, blend_mul;
+render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, shadows_disabled, blend_mul, fog_disabled;
 
 uniform sampler2D dep : hint_depth_texture, filter_nearest;
 uniform int pass_kind = 0;

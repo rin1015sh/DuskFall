@@ -1,6 +1,6 @@
 shader_type spatial;
 // 더하기 빛 판: 불꽃·빛줄기·먼지. 그림 도트 재질이 있으면 알파로, 없으면 가운데 밝은 둥근 빛.
-render_mode blend_add, depth_draw_never, cull_disabled, unshaded, shadows_disabled;
+render_mode blend_add, depth_draw_never, cull_disabled, unshaded, shadows_disabled, fog_disabled;
 
 uniform sampler2D tex : source_color, filter_nearest;
 uniform bool use_tex = false;

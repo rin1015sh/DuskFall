@@ -14,6 +14,7 @@ var nx := FastNoiseLite.new()
 var nz := FastNoiseLite.new()
 var nb := FastNoiseLite.new()
 var cam_pitch := deg_to_rad(51.3)
+var grass_cards := false
 
 
 func _init(m) -> void:
@@ -111,6 +112,23 @@ func _top(x: int, z: int) -> void:
 		_top_quads(x, z, hc - 0.004, "grass", [])
 		key = key + "_blend"
 	_top_quads(x, z, hc, key, gnb)
+	if grass_cards and key in ["grass", "grass_b"]:
+		_grass_cards(x, z, hc)
+
+
+## 반실사: 풀 칸에 카메라를 보는 풀 덤불 판(잎 끝이 위로 — 땅이 평평한 판으로 안 보이게)
+func _grass_cards(x: int, z: int, hc: float) -> void:
+	var rr := RandomNumberGenerator.new()
+	rr.seed = hash(Vector2i(x, z)) + 99
+	var up := Vector3(0, 1, 0)
+	var face := Vector3(0, sin(cam_pitch), cos(cam_pitch))
+	for k in rr.randi_range(3, 7):
+		var b := Vector3(x + rr.randf_range(0.08, 0.92), hc, z + rr.randf_range(0.08, 0.92))
+		var p := disp(b)
+		var sz := rr.randf_range(0.14, 0.26)
+		var tint := Color.WHITE.darkened(rr.randf_range(0.0, 0.25)) * _ao(x, z, b.x, b.z)
+		tint.a = 1.0
+		mesh.card("grass_card", p + Vector3(0, sz, 0), Vector3.RIGHT * sz * 1.3, up * sz, face, Vector3(0.0, 1.0, 0.25).normalized(), tint)
 
 
 func _top_quads(x: int, z: int, hc: float, key: String, gnb: Array) -> void:
