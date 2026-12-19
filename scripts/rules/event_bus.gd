@@ -86,6 +86,9 @@ signal on_xp_gained(amount: int, why: String)
 ## 큰 지도 길잡이 지점을 찾았다(map_reveal.gd — 화면 알림)
 signal on_waypoint_found(map_id: String, waypoint_id: String)
 
+## 맵 장치가 움직였다(contraptions.gd — 화면 연출만): {kind "roll", from, to, art, hit_cells} · {kind "collapse", cells, drop}
+signal on_contraption(ctx: Dictionary)
+
 
 ## 훅 이름 목록(데이터 검증에서 쓴다).
 func hook_names() -> PackedStringArray:

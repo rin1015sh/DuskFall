@@ -2,7 +2,7 @@ extends RefCounted
 ## 전술 AI(구현 어려운 것 묶음 2): 단순 AI 앞에서 한 번 '좋은 수'를 찾아 쓴다. 규칙은 Combat·Physics·Spellcasting이 처리한다.
 ##   1. 목표 고르기: 가깝고, HP 비율이 낮고, 집중 중인 시전자를 먼저(쓰러진 적은 노리지 않음 — 보통 난이도).
 ##   2. 위험 지형 밀치기(파티 AI만 — 적은 밀치기를 쓰지 않음): 인접 적을 2단계 이상 낙하나 피해 표면으로 밀 수 있으면(성공 확률 35% 이상) 보너스 행동으로 민다.
-##   3. 폭발물: 내용물이 있는 물체(기름통 등) 반경 안에 적이 둘 이상이고 아군이 없으면 그 물체를 쏜다.
+##   3. 환경 해법(hazards.gd): 기름통·화약통·매단 짐(적 2명↑) · 쐐기(바위 길)·받침(무너짐 — 적 1명↑)을, 효과 칸에 적이 아닌 생물이 없으면 쏜다(몬스터도 원거리 행동으로).
 ##   4. 고지: 원거리 공격자는 이동력 안에서 2단계 이상 높고, 목표가 사거리·시야 안이며, 적과 붙지 않는 칸으로 먼저 간다.
 ##   5. 물약: 파티원은 HP 30% 이하이고 물약이 있으면 보너스 행동으로 마신다.
 
@@ -11,6 +11,7 @@ const Physics := preload("res://scripts/rules/physics.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const MF := preload("res://scripts/rules/monster_factory.gd")
+const Hazards := preload("res://scripts/ai/hazards.gd")
 
 
 ## 목표 점수(낮을수록 먼저): 거리 + HP 비율×4 − 집중 중이면 2(+ 몬스터 역할 가중치 — role_score).
@@ -142,7 +143,7 @@ static func pre_turn(world: Dictionary, c: Node) -> bool:
 		used = true
 	if _shove_hazard(world, c):
 		used = true
-	if _explode(world, c):
+	if Hazards.try(world, c):
 		used = true
 	if _high_ground(world, c):
 		used = true
@@ -219,39 +220,6 @@ static func _shove_hazard(world: Dictionary, c: Node) -> bool:
 			continue
 		if int(p["fall_levels"]) >= 2 or _hazard(grid, p["landing"]):
 			return Combat.shove(world, c, o).get("ok", false)
-	return false
-
-
-static func _explode(world: Dictionary, c: Node) -> bool:
-	if int(c.turn.get("action", 0)) <= 0:
-		return false
-	var grid: Node = world["grid"]
-	for cell in grid.objects.keys():
-		var obj: Dictionary = grid.objects[cell]
-		var contents: Dictionary = obj.get("contents", {})
-		if contents.is_empty():
-			continue
-		var r: int = int(contents.get("radius", 0)) + 1
-		var foes := 0
-		var friends := 0
-		for o: Node in grid.creatures():
-			if o.dead or grid.distance(grid.cell_of(o), cell) > r:
-				continue
-			if c.is_hostile_to(o):
-				foes += 1
-			elif o.team == c.team:
-				friends += 1
-		if foes < 2 or friends > 0:
-			continue
-		if c.has_meta("monster"):
-			continue  # 몬스터 행동은 데이터 공격만(물체 공격 미지원)
-		var ranged: String = c.weapon_sets.get("ranged", {}).get("main", "")
-		if ranged == "" or not grid.has_line_of_sight(grid.cell_of(c), cell):
-			continue
-		if c.active_set != "ranged":
-			Combat.switch_weapon_set(c)
-		if Combat.attack_object(world, c, cell).get("ok", false):
-			return true
 	return false
 
 

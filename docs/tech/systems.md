@@ -121,3 +121,9 @@
 - 무너지는 바닥: 맵 `collapses [{id, cells, drop, max_kg?, surface?}]` → world["collapses"](저장 WORLD_KEYS). max_kg는 Plates.update가 잴 때마다(생물 weight_kg + 물체 무게 합),
   무너지면 칸 높이 −drop(0 아래 없음)·칸마다 실제로 내려간 만큼 낙하(Physics.fall)·surface. 불러오면 Contraptions.restore가 높이를 다시 내림.
 - burst `note`: 터질 때 기록 글(화약통·매단 짐). 물체 `art_up`: 그림을 키트 도트만큼 위에(map_surfaces — 매단 짐·샹들리에).
+- 화면 알림: `EventBus.on_contraption` {kind roll, from, to, art, hit_cells} · {kind collapse, cells, drop} — 연출은 scenes/battle/vfx_contraptions.gd(docs/tech/fx.md).
+  `Contraptions.roll_path(grid, id)`: 지형·물체만 보고 굴러갈 칸 미리 보기(생물 무시 — AI용).
+- AI 환경 해법(scripts/ai/hazards.gd — tactics.pre_turn 3번, 옛 `_explode`를 넓힘): 쏠 물체 = 내용물(반지름 + 1)·burst(반지름)·on_break roll(roll_path)·collapse(그 칸).
+  효과 칸에 적이 아닌 생물(자신·아군·중립)이 하나라도 있으면 고르지 않는다. 적 수 기준: 바위·무너짐 1명↑, 나머지 2명↑. 사거리(effective_range)·시야 안의 것만, 적 많은 것 → 가까운 것.
+  파티 AI는 원거리 묶음 Combat.attack_object, 몬스터는 가장 긴 원거리·both 행동으로 `CombatMonster.monster_attack_object`(행동 하나, d20 + bonus ≥ 물체 AC, 20 명중·1 빗나감, 첫 피해 주사위 → tile_damage).
+  리허설(반응 묻기)은 격자 변수를 찍고 시그널을 끄므로 미리 돌린 사격·연출은 되돌려진다.

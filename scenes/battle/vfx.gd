@@ -26,6 +26,7 @@ const FX_LIGHT := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.5, 0.75, 1.0),
 ## 상태 이상 → 고리 효과(머리 위 head = true / 발밑) — 표는 vfx_status.gd(2026-12-13 넓힘)
 const Status := preload("res://scenes/battle/vfx_status.gd")
 const Spells := preload("res://scenes/battle/vfx_spells.gd")
+const Contraptions := preload("res://scenes/battle/vfx_contraptions.gd")  # 굴러가는 바위·무너지는 바닥(2026-12-19)
 const STATUS_FX := Status.FX
 ## 바닥 효과(fx_floor.gdshader — 바닥에 눕힌 판, 카메라 각도·실제 범위 크기): 꼬리 → [셰이더 style, 길이(초), 색 계단 5단(어두움 → 밝음, 게임 그림 색에서)]
 const FLOOR_STYLE := {
@@ -93,6 +94,7 @@ func _ready() -> void:
 	EventBus.on_monster_action.connect(_on_monster)
 	EventBus.on_item_use.connect(_on_item)
 	EventBus.on_feature_use.connect(_on_feature)
+	EventBus.on_contraption.connect(_on_contraption)
 
 
 func _exit_tree() -> void:
@@ -100,7 +102,7 @@ func _exit_tree() -> void:
 			[EventBus.on_heal, _on_heal], [EventBus.on_spell_cast, _on_spell], [EventBus.on_condition_applied, _on_cond_on],
 			[EventBus.on_condition_removed, _on_cond_off], [EventBus.on_hp_zero, _on_down], [EventBus.on_save, _on_save],
 			[EventBus.on_monster_action, _on_monster], [EventBus.on_item_use, _on_item],
-			[EventBus.on_feature_use, _on_feature]]:
+			[EventBus.on_feature_use, _on_feature], [EventBus.on_contraption, _on_contraption]]:
 		if pair[0].is_connected(pair[1]):
 			pair[0].disconnect(pair[1])
 
@@ -474,6 +476,10 @@ func _on_monster(ctx: Dictionary) -> void:
 
 func _on_item(ctx: Dictionary) -> void:
 	Items.on_use(self, ctx)
+
+
+func _on_contraption(ctx: Dictionary) -> void:
+	Contraptions.on_event(self, ctx)
 
 
 func _on_feature(ctx: Dictionary) -> void:

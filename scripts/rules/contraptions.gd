@@ -100,8 +100,34 @@ static func roll_at(world: Dictionary, id: String) -> Dictionary:
 	if grid.creature_at(pos) != null and pos != start:
 		pos -= dir  # 생물 위에 멈추지 않는다(지나간 자리 바로 앞)
 	grid.place_object(pos, rest)
+	var hit_cells: Array = []
+	for c: Node in hit:
+		hit_cells.append(grid.cell_of(c))
+	EventBus.on_contraption.emit({"kind": "roll", "from": start, "to": pos, "art": str(rest.get("art", "")), "hit_cells": hit_cells})
 	Dice.log_text("바위가 굴렀다 — %d칸, %d명" % [maxi(absi(pos.x - start.x), absi(pos.y - start.y)), hit.size()])
 	return {"from": start, "to": pos, "hit": hit}
+
+
+## 굴러갈 칸 미리 보기(생물은 보지 않음 — AI·미리보기용). 바위가 없거나 이미 굴렀으면 빈 배열.
+static func roll_path(grid: Node, id: String) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var pos := find_object(grid, id)
+	if pos.x < 0 or not grid.object_at(pos).has("roll"):
+		return out
+	var spec: Dictionary = grid.object_at(pos)["roll"]
+	var dir := Vector2i(int(spec["dir"][0]), int(spec["dir"][1]))
+	for _i in int(spec.get("max", 12)):
+		var nxt := pos + dir
+		if not grid.in_bounds(nxt) or grid.has_flag(nxt, "wall") or grid.has_flag(nxt, "impassable") or grid.height(nxt) > grid.height(pos):
+			break
+		if dir.x != 0 and dir.y != 0 and (grid.blocks_movement(pos + Vector2i(dir.x, 0)) or grid.blocks_movement(pos + Vector2i(0, dir.y))):
+			break
+		var o2: Dictionary = grid.object_at(nxt)
+		if not o2.is_empty() and o2.get("blocks_movement", true):
+			break
+		out.append(nxt)
+		pos = nxt
+	return out
 
 
 static func roll(world: Dictionary, id: String) -> String:
@@ -150,6 +176,7 @@ static func collapse(world: Dictionary, id: String) -> String:
 	_lower(grid, e)
 	if e.has("surface") and world.get("surfaces") != null:
 		world["surfaces"].place_surface(_cells(e), str(e["surface"]))
+	EventBus.on_contraption.emit({"kind": "collapse", "cells": _cells(e), "drop": int(e.get("drop", 1))})
 	for cell in _cells(e):
 		var c: Node = grid.creature_at(cell)
 		var fell: int = int(before[cell]) - int(grid.height(cell))  # 칸마다 실제로 내려간 만큼(0 아래로는 안 내려감)

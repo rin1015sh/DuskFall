@@ -134,6 +134,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 			on.position = V.pos(c, h) + Vector3(0, 0, 0.3)
 			on.position.y = mv.ground_at(Vector2(on.position.x, on.position.z))
 			Kit3D.tint(on, tint)
+			on.set_meta("map_object", true)  # 굴러가는 바위 연출이 도착 전까지 가린다(vfx_contraptions)
 			mv.sorted.add_child(on)
 			nodes.append(on)
 		if not nodes.is_empty():

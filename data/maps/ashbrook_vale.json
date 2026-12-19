@@ -1084,10 +1084,702 @@
    "material": "earth",
    "floor": "floor_dirt"
   },
-  {"type": "path", "note_ko": "동쪽 고갯길: 동쪽 길 → 거미 숲 남쪽 → 언덕길(ember_road)", "points": [[112, 62], [126, 68], [140, 72], [152, 72], [159, 72]], "width": 2.5, "material": "earth", "floor": "floor_dirt"}
+  {
+   "type": "path",
+   "note_ko": "동쪽 고갯길: 동쪽 길 → 거미 숲 남쪽 → 언덕길(ember_road)",
+   "points": [
+    [
+     112,
+     62
+    ],
+    [
+     126,
+     68
+    ],
+    [
+     140,
+     72
+    ],
+    [
+     152,
+     72
+    ],
+    [
+     159,
+     72
+    ]
+   ],
+   "width": 2.5,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들 풀·꽃",
+   "props": [
+    [
+     "grass_tall",
+     4,
+     "a"
+    ],
+    [
+     "grass_tall",
+     2,
+     "b"
+    ],
+    [
+     "flowers",
+     2,
+     "white"
+    ],
+    [
+     "flowers",
+     1,
+     "violet"
+    ],
+    [
+     "flowers",
+     1,
+     "mixed_b"
+    ],
+    [
+     "weeds",
+     2,
+     "tuft_a"
+    ],
+    [
+     "fallen_leaves",
+     1,
+     "scatter"
+    ],
+    [
+     "bush",
+     1,
+     "flowering"
+    ]
+   ],
+   "density": 0.035,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들 바위(막음)",
+   "props": [
+    [
+     "rock",
+     2,
+     "medium_a"
+    ],
+    [
+     "rock",
+     1,
+     "mossy"
+    ],
+    [
+     "boulder_mossy",
+     1,
+     "b"
+    ],
+    [
+     "stump",
+     1,
+     "mossy"
+    ]
+   ],
+   "density": 0.003,
+   "min_gap": 5,
+   "block": true,
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "숲 바닥",
+   "props": [
+    [
+     "fallen_leaves",
+     3,
+     "autumn"
+    ],
+    [
+     "mushroom",
+     2,
+     "cluster_a"
+    ],
+    [
+     "weeds",
+     2,
+     "fern"
+    ],
+    [
+     "log",
+     1,
+     "mossy"
+    ],
+    [
+     "stump",
+     1,
+     "a"
+    ],
+    [
+     "moss_patch",
+     1,
+     "b"
+    ]
+   ],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     1,
+     122
+    ],
+    [
+     60,
+     118
+    ],
+    [
+     70,
+     128
+    ],
+    [
+     100,
+     126
+    ],
+    [
+     158,
+     118
+    ],
+    [
+     158,
+     138
+    ],
+    [
+     1,
+     138
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "숲 바닥",
+   "props": [
+    [
+     "fallen_leaves",
+     3,
+     "autumn"
+    ],
+    [
+     "mushroom",
+     2,
+     "cluster_a"
+    ],
+    [
+     "weeds",
+     2,
+     "fern"
+    ],
+    [
+     "log",
+     1,
+     "mossy"
+    ],
+    [
+     "stump",
+     1,
+     "a"
+    ],
+    [
+     "moss_patch",
+     1,
+     "b"
+    ]
+   ],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     1,
+     50
+    ],
+    [
+     10,
+     54
+    ],
+    [
+     14,
+     90
+    ],
+    [
+     8,
+     120
+    ],
+    [
+     1,
+     120
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "숲 바닥",
+   "props": [
+    [
+     "fallen_leaves",
+     3,
+     "autumn"
+    ],
+    [
+     "mushroom",
+     2,
+     "cluster_a"
+    ],
+    [
+     "weeds",
+     2,
+     "fern"
+    ],
+    [
+     "log",
+     1,
+     "mossy"
+    ],
+    [
+     "stump",
+     1,
+     "a"
+    ],
+    [
+     "moss_patch",
+     1,
+     "b"
+    ]
+   ],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     1,
+     1
+    ],
+    [
+     158,
+     1
+    ],
+    [
+     158,
+     10
+    ],
+    [
+     100,
+     6
+    ],
+    [
+     60,
+     6
+    ],
+    [
+     1,
+     8
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "농가 마당 잔해",
+   "props": [
+    [
+     "scorch",
+     2,
+     "a"
+    ],
+    [
+     "ash_pile",
+     2,
+     "ash"
+    ],
+    [
+     "footprints",
+     2,
+     "bloody_fade"
+    ],
+    [
+     "broken_weapon",
+     1,
+     "axe"
+    ],
+    [
+     "straw_scatter",
+     2,
+     "a"
+    ],
+    [
+     "ground_ash",
+     1,
+     "a"
+    ]
+   ],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     18,
+     98
+    ],
+    [
+     42,
+     96
+    ],
+    [
+     44,
+     114
+    ],
+    [
+     20,
+     116
+    ]
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "통행소 바닥",
+   "props": [
+    [
+     "footprints",
+     3,
+     "dust"
+    ],
+    [
+     "straw_scatter",
+     1,
+     "b"
+    ],
+    [
+     "gravel",
+     2,
+     "a"
+    ],
+    [
+     "rope_coil",
+     1,
+     "single"
+    ]
+   ],
+   "density": 0.05,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     60,
+     58
+    ],
+    [
+     90,
+     58
+    ],
+    [
+     90,
+     74
+    ],
+    [
+     60,
+     74
+    ]
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "움푹 땅 바닥",
+   "props": [
+    [
+     "bones",
+     2,
+     "scatter_a"
+    ],
+    [
+     "trash_heap",
+     1,
+     "small"
+    ],
+    [
+     "broken_weapon",
+     1,
+     "arrows"
+    ],
+    [
+     "footprints",
+     2,
+     "dust"
+    ],
+    [
+     "ash_pile",
+     1,
+     "campfire"
+    ],
+    [
+     "skull",
+     1,
+     "single"
+    ],
+    [
+     "gravel",
+     2,
+     "b"
+    ]
+   ],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     16,
+     34
+    ],
+    [
+     34,
+     30
+    ],
+    [
+     44,
+     36
+    ],
+    [
+     46,
+     50
+    ],
+    [
+     34,
+     58
+    ],
+    [
+     18,
+     56
+    ],
+    [
+     12,
+     46
+    ]
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "감시탑 고원 잔해",
+   "props": [
+    [
+     "rubble",
+     2,
+     "small"
+    ],
+    [
+     "rubble",
+     1,
+     "brick"
+    ],
+    [
+     "gravel",
+     2,
+     "c"
+    ],
+    [
+     "moss_patch",
+     1,
+     "dry"
+    ],
+    [
+     "broken_weapon",
+     1,
+     "helmet"
+    ],
+    [
+     "grass_tall",
+     2,
+     "dry"
+    ]
+   ],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     70,
+     10
+    ],
+    [
+     92,
+     8
+    ],
+    [
+     100,
+     22
+    ],
+    [
+     90,
+     32
+    ],
+    [
+     72,
+     30
+    ],
+    [
+     66,
+     20
+    ]
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "거미 숲 바닥",
+   "props": [
+    [
+     "cobweb",
+     2,
+     "floor"
+    ],
+    [
+     "cobweb",
+     1,
+     "span"
+    ],
+    [
+     "bones",
+     1,
+     "scatter_b"
+    ],
+    [
+     "mushroom",
+     2,
+     "pale"
+    ],
+    [
+     "fallen_leaves",
+     2,
+     "wet"
+    ],
+    [
+     "web_cocoon",
+     1,
+     "standing"
+    ]
+   ],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     124,
+     44
+    ],
+    [
+     152,
+     40
+    ],
+    [
+     156,
+     64
+    ],
+    [
+     140,
+     70
+    ],
+    [
+     122,
+     62
+    ]
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "언덕 꽃",
+   "props": [
+    [
+     "flowers",
+     3,
+     "red"
+    ],
+    [
+     "flowers",
+     2,
+     "white"
+    ],
+    [
+     "grass_tall",
+     2,
+     "c"
+    ],
+    [
+     "rock",
+     1,
+     "small_a"
+    ]
+   ],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     118,
+     96
+    ],
+    [
+     146,
+     90
+    ],
+    [
+     152,
+     108
+    ],
+    [
+     132,
+     116
+    ],
+    [
+     116,
+     108
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  }
  ],
  "spawns": [
-  {"id": "ember_road_entry", "cell": [154, 72]},
+  {
+   "id": "ember_road_entry",
+   "cell": [
+    154,
+    72
+   ]
+  },
   {
    "id": "fighter",
    "cell": [
@@ -1140,10 +1832,73 @@
     1,
     1
    ],
-   "faction": "vale_wolves", "patrol": [[25, 107], [20, 102], [28, 99]]},
-  {"id": "farm_settler_a", "cell": [22, 112], "monster": "goblin_warrior", "team": "neutral", "facing": [1, 0], "faction": "settled_goblins", "when": ["goblins_resettled"]},
-  {"id": "farm_settler_b", "cell": [24, 114], "monster": "goblin_warrior", "team": "neutral", "facing": [-1, 0], "faction": "settled_goblins", "when": ["goblins_resettled"]},
-  {"id": "farm_settler_c", "cell": [36, 110], "monster": "goblin_warrior", "team": "neutral", "facing": [0, 1], "faction": "settled_goblins", "when": ["goblins_resettled"]},
+   "faction": "vale_wolves",
+   "patrol": [
+    [
+     25,
+     107
+    ],
+    [
+     20,
+     102
+    ],
+    [
+     28,
+     99
+    ]
+   ]
+  },
+  {
+   "id": "farm_settler_a",
+   "cell": [
+    22,
+    112
+   ],
+   "monster": "goblin_warrior",
+   "team": "neutral",
+   "facing": [
+    1,
+    0
+   ],
+   "faction": "settled_goblins",
+   "when": [
+    "goblins_resettled"
+   ]
+  },
+  {
+   "id": "farm_settler_b",
+   "cell": [
+    24,
+    114
+   ],
+   "monster": "goblin_warrior",
+   "team": "neutral",
+   "facing": [
+    -1,
+    0
+   ],
+   "faction": "settled_goblins",
+   "when": [
+    "goblins_resettled"
+   ]
+  },
+  {
+   "id": "farm_settler_c",
+   "cell": [
+    36,
+    110
+   ],
+   "monster": "goblin_warrior",
+   "team": "neutral",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "settled_goblins",
+   "when": [
+    "goblins_resettled"
+   ]
+  },
   {
    "id": "toll_boss",
    "cell": [
@@ -1182,7 +1937,22 @@
     -1,
     1
    ],
-   "faction": "toll_bandits", "patrol": [[78, 69], [82, 66], [78, 64]]},
+   "faction": "toll_bandits",
+   "patrol": [
+    [
+     78,
+     69
+    ],
+    [
+     82,
+     66
+    ],
+    [
+     78,
+     64
+    ]
+   ]
+  },
   {
    "id": "hollow_boss",
    "cell": [
@@ -1247,7 +2017,26 @@
     0,
     1
    ],
-   "faction": "tower_bandits", "patrol": [[76, 23], [72, 19], [79, 17], [84, 25]]},
+   "faction": "tower_bandits",
+   "patrol": [
+    [
+     76,
+     23
+    ],
+    [
+     72,
+     19
+    ],
+    [
+     79,
+     17
+    ],
+    [
+     84,
+     25
+    ]
+   ]
+  },
   {
    "id": "grove_spider_a",
    "cell": [
@@ -1331,18 +2120,121 @@
   }
  ],
  "transitions": [
-  {"cell": [158, 71], "to": "ember_road", "spawn": "ashbrook_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}},
-  {"cell": [158, 72], "to": "ember_road", "spawn": "ashbrook_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}},
-  {"cell": [158, 73], "to": "ember_road", "spawn": "ashbrook_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}}
+  {
+   "cell": [
+    158,
+    71
+   ],
+   "to": "ember_road",
+   "spawn": "ashbrook_entry",
+   "name": {
+    "ko": "언덕길로",
+    "en": "To the Hill Road"
+   }
+  },
+  {
+   "cell": [
+    158,
+    72
+   ],
+   "to": "ember_road",
+   "spawn": "ashbrook_entry",
+   "name": {
+    "ko": "언덕길로",
+    "en": "To the Hill Road"
+   }
+  },
+  {
+   "cell": [
+    158,
+    73
+   ],
+   "to": "ember_road",
+   "spawn": "ashbrook_entry",
+   "name": {
+    "ko": "언덕길로",
+    "en": "To the Hill Road"
+   }
+  }
  ],
  "waypoints": [
-  {"id": "vale_gate", "cell": [79, 131], "name": {"ko": "골짜기 남쪽 길목", "en": "Vale South Gate"}},
-  {"id": "farm_lane", "cell": [52, 106], "name": {"ko": "농가 동쪽 길", "en": "Farmstead Lane"}},
-  {"id": "toll_road", "cell": [75, 90], "name": {"ko": "통행소 남쪽 길", "en": "Tollpost Road"}},
-  {"id": "west_wood", "cell": [60, 40], "name": {"ko": "서쪽 숲길", "en": "West Woodpath"}},
-  {"id": "tower_foot", "cell": [86, 46], "name": {"ko": "감시탑 아래", "en": "Tower Foot"}},
-  {"id": "grove_edge", "cell": [118, 58], "name": {"ko": "숲 언저리", "en": "Grove Edge"}},
-  {"id": "east_pass", "cell": [146, 72], "name": {"ko": "동쪽 고갯길", "en": "East Pass"}}
+  {
+   "id": "vale_gate",
+   "cell": [
+    79,
+    131
+   ],
+   "name": {
+    "ko": "골짜기 남쪽 길목",
+    "en": "Vale South Gate"
+   }
+  },
+  {
+   "id": "farm_lane",
+   "cell": [
+    52,
+    106
+   ],
+   "name": {
+    "ko": "농가 동쪽 길",
+    "en": "Farmstead Lane"
+   }
+  },
+  {
+   "id": "toll_road",
+   "cell": [
+    75,
+    90
+   ],
+   "name": {
+    "ko": "통행소 남쪽 길",
+    "en": "Tollpost Road"
+   }
+  },
+  {
+   "id": "west_wood",
+   "cell": [
+    60,
+    40
+   ],
+   "name": {
+    "ko": "서쪽 숲길",
+    "en": "West Woodpath"
+   }
+  },
+  {
+   "id": "tower_foot",
+   "cell": [
+    86,
+    46
+   ],
+   "name": {
+    "ko": "감시탑 아래",
+    "en": "Tower Foot"
+   }
+  },
+  {
+   "id": "grove_edge",
+   "cell": [
+    118,
+    58
+   ],
+   "name": {
+    "ko": "숲 언저리",
+    "en": "Grove Edge"
+   }
+  },
+  {
+   "id": "east_pass",
+   "cell": [
+    146,
+    72
+   ],
+   "name": {
+    "ko": "동쪽 고갯길",
+    "en": "East Pass"
+   }
+  }
  ],
  "source": "original",
  "art": {
@@ -1760,6 +2652,2614 @@
      136,
      96
     ]
+   },
+   {
+    "id": "rubble",
+    "at": [
+     86,
+     24
+    ],
+    "v": "scatter"
+   },
+   {
+    "id": "rubble",
+    "at": [
+     87,
+     25
+    ],
+    "v": "small"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     80,
+     137
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     79,
+     130
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     78,
+     127
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     78,
+     123
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     76,
+     120
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     74,
+     117
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     72,
+     114
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     71,
+     111
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     70,
+     108
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     70,
+     104
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     71,
+     101
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     71,
+     97
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     71,
+     94
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     71,
+     90
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     71,
+     87
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     71,
+     83
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     71,
+     80
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     71,
+     76
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     71,
+     73
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     72,
+     69
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     73,
+     66
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     74,
+     63
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     75,
+     60
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     82,
+     131
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     77,
+     117
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "crows",
+    "at": [
+     73,
+     105
+    ],
+    "v": "few"
+   },
+   {
+    "id": "flowers",
+    "at": [
+     74,
+     91
+    ],
+    "v": "yellow"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     74,
+     77
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     77,
+     65
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     75,
+     58
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     72,
+     56
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     69,
+     54
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     66,
+     53
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     63,
+     51
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     61,
+     48
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     61,
+     46
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     65,
+     45
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     68,
+     44
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     71,
+     43
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     75,
+     42
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     78,
+     41
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     81,
+     40
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     85,
+     38
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     84,
+     37
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     81,
+     35
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     78,
+     34
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     80,
+     31
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     71,
+     53
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "crows",
+    "at": [
+     75,
+     45
+    ],
+    "v": "few"
+   },
+   {
+    "id": "flowers",
+    "at": [
+     86,
+     35
+    ],
+    "v": "yellow"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     71,
+     104
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     68,
+     103
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     64,
+     103
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     61,
+     103
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     57,
+     102
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     54,
+     102
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     50,
+     103
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     47,
+     104
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     43,
+     105
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     40,
+     105
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     65,
+     101
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     51,
+     100
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     69,
+     96
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     66,
+     95
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     62,
+     93
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     59,
+     92
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     56,
+     91
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     52,
+     90
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     49,
+     89
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     46,
+     88
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     42,
+     88
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     39,
+     87
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     36,
+     86
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     32,
+     84
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     64,
+     91
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     51,
+     87
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "crows",
+    "at": [
+     37,
+     84
+    ],
+    "v": "few"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     30,
+     67
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     30,
+     70
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     30,
+     74
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     30,
+     77
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     30,
+     81
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     27,
+     73
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     31,
+     65
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     32,
+     62
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     34,
+     59
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     36,
+     56
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     36,
+     62
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     6,
+     63
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     6,
+     60
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     6,
+     56
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     6,
+     52
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     7,
+     49
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     8,
+     46
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     9,
+     43
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     11,
+     40
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     14,
+     39
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     18,
+     38
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     9,
+     57
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     11,
+     44
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     118,
+     91
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     120,
+     88
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     121,
+     85
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     121,
+     81
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     122,
+     78
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     122,
+     74
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     123,
+     71
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     124,
+     67
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     123,
+     86
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     125,
+     72
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     75,
+     68
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     78,
+     67
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     82,
+     67
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     85,
+     66
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     89,
+     65
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     92,
+     65
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     96,
+     64
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     99,
+     64
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     103,
+     63
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     106,
+     63
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     110,
+     62
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     113,
+     62
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     116,
+     61
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     120,
+     59
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     123,
+     58
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     81,
+     69
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     95,
+     67
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "crows",
+    "at": [
+     109,
+     65
+    ],
+    "v": "few"
+   },
+   {
+    "id": "flowers",
+    "at": [
+     123,
+     61
+    ],
+    "v": "yellow"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     116,
+     64
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     119,
+     65
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     123,
+     67
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     126,
+     68
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     129,
+     69
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     133,
+     70
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     136,
+     71
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     139,
+     72
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     143,
+     72
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     146,
+     72
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "gravel",
+    "at": [
+     150,
+     72
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     153,
+     72
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     157,
+     72
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     117,
+     67
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     131,
+     72
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "crows",
+    "at": [
+     145,
+     75
+    ],
+    "v": "few"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     2,
+     80
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     4,
+     80
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     6,
+     80
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     8,
+     79
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     10,
+     79
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     13,
+     79
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     15,
+     78
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     17,
+     78
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     19,
+     77
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     21,
+     77
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     23,
+     77
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     24,
+     77
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     26,
+     77
+    ],
+    "v": "b"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     35,
+     78
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     37,
+     79
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     39,
+     79
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     41,
+     80
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     44,
+     80
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     46,
+     80
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     48,
+     81
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     50,
+     81
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     52,
+     81
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     54,
+     82
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     57,
+     82
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     59,
+     82
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     61,
+     83
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     63,
+     83
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     65,
+     84
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     68,
+     84
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     70,
+     84
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     74,
+     84
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     76,
+     84
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     78,
+     83
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     80,
+     83
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     82,
+     83
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     84,
+     82
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     86,
+     82
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     89,
+     81
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     91,
+     81
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     93,
+     80
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     95,
+     80
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     97,
+     79
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     99,
+     79
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     100,
+     79
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     102,
+     79
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     104,
+     79
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     106,
+     80
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     108,
+     80
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     111,
+     80
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     113,
+     81
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     115,
+     81
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     117,
+     82
+    ],
+    "v": "a"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     126,
+     83
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     128,
+     83
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     130,
+     84
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     132,
+     84
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     135,
+     84
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     137,
+     85
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     139,
+     85
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     141,
+     86
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     143,
+     86
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     145,
+     86
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     148,
+     87
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     150,
+     87
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     152,
+     87
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     154,
+     88
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     156,
+     88
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     158,
+     88
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     1,
+     71
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     3,
+     71
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     6,
+     70
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     8,
+     70
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     10,
+     70
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     12,
+     69
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     14,
+     69
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     17,
+     69
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     19,
+     68
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     21,
+     68
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     23,
+     68
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     35,
+     69
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     38,
+     70
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     40,
+     70
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     42,
+     70
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     44,
+     71
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     46,
+     71
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     48,
+     71
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     51,
+     72
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     53,
+     72
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     55,
+     72
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     57,
+     73
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     59,
+     73
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     61,
+     74
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     64,
+     74
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     66,
+     74
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     75,
+     75
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     77,
+     74
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     79,
+     74
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     81,
+     73
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     83,
+     73
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     86,
+     72
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     88,
+     72
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     90,
+     71
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     92,
+     71
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     94,
+     71
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     96,
+     70
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     99,
+     70
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     102,
+     70
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     105,
+     70
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     107,
+     70
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     109,
+     71
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     111,
+     71
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     113,
+     72
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     115,
+     72
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     118,
+     72
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     120,
+     73
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     122,
+     73
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     124,
+     73
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     126,
+     74
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     128,
+     74
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     131,
+     74
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     133,
+     75
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     135,
+     75
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     137,
+     76
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     139,
+     76
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     141,
+     76
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     144,
+     77
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     146,
+     77
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     148,
+     77
+    ],
+    "v": "b"
+   },
+   {
+    "id": "moss_patch",
+    "at": [
+     150,
+     78
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     152,
+     78
+    ],
+    "v": "a"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     154,
+     78
+    ],
+    "v": "a"
+   },
+   {
+    "id": "reed_thorn",
+    "at": [
+     157,
+     79
+    ],
+    "v": "sparse"
+   },
+   {
+    "id": "cattail",
+    "at": [
+     159,
+     79
+    ],
+    "v": "b"
+   },
+   {
+    "id": "boat",
+    "at": [
+     52,
+     72
+    ],
+    "v": "beached"
+   },
+   {
+    "id": "rope_coil",
+    "at": [
+     53,
+     73
+    ],
+    "v": "single"
+   },
+   {
+    "id": "boat",
+    "at": [
+     96,
+     80
+    ],
+    "v": "beached"
+   },
+   {
+    "id": "rope_coil",
+    "at": [
+     97,
+     81
+    ],
+    "v": "single"
+   },
+   {
+    "id": "boat",
+    "at": [
+     138,
+     88
+    ],
+    "v": "beached"
+   },
+   {
+    "id": "rope_coil",
+    "at": [
+     139,
+     89
+    ],
+    "v": "single"
+   },
+   {
+    "id": "fallen_leaves",
+    "at": [
+     137,
+     88
+    ],
+    "v": "wet"
+   },
+   {
+    "id": "boat",
+    "at": [
+     14,
+     78
+    ],
+    "v": "beached"
+   },
+   {
+    "id": "rope_coil",
+    "at": [
+     15,
+     79
+    ],
+    "v": "single"
+   },
+   {
+    "id": "fallen_leaves",
+    "at": [
+     13,
+     78
+    ],
+    "v": "wet"
+   },
+   {
+    "id": "burnt_furniture",
+    "at": [
+     24,
+     99
+    ],
+    "v": "table"
+   },
+   {
+    "id": "burnt_furniture",
+    "at": [
+     29,
+     99
+    ],
+    "v": "bed"
+   },
+   {
+    "id": "burnt_furniture",
+    "at": [
+     25,
+     103
+    ],
+    "v": "chair"
+   },
+   {
+    "id": "wood_fence",
+    "at": [
+     19,
+     108
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "wood_fence",
+    "at": [
+     19,
+     109
+    ],
+    "v": "rail"
+   },
+   {
+    "id": "handcart",
+    "at": [
+     41,
+     102
+    ],
+    "v": "tipped"
+   },
+   {
+    "id": "water_bucket",
+    "at": [
+     33,
+     108
+    ],
+    "v": "toppled"
+   },
+   {
+    "id": "washtub",
+    "at": [
+     35,
+     106
+    ],
+    "v": "empty"
+   },
+   {
+    "id": "tree_burning",
+    "at": [
+     43,
+     98
+    ],
+    "v": "charred"
+   },
+   {
+    "id": "stump",
+    "at": [
+     21,
+     114
+    ],
+    "v": "burnt"
+   },
+   {
+    "id": "log",
+    "at": [
+     26,
+     115
+    ],
+    "v": "burnt"
+   },
+   {
+    "id": "crows",
+    "at": [
+     37,
+     115
+    ],
+    "v": "flock"
+   },
+   {
+    "id": "crate",
+    "at": [
+     84,
+     70
+    ],
+    "v": "stack"
+   },
+   {
+    "id": "barrel",
+    "at": [
+     86,
+     70
+    ],
+    "v": "stack"
+   },
+   {
+    "id": "sack",
+    "at": [
+     83,
+     66
+    ],
+    "v": "pile"
+   },
+   {
+    "id": "horse_trough",
+    "at": [
+     63,
+     68
+    ],
+    "v": "wood"
+   },
+   {
+    "id": "signpost",
+    "at": [
+     74,
+     78
+    ],
+    "v": "two"
+   },
+   {
+    "id": "weapon_rack",
+    "at": [
+     70,
+     64
+    ],
+    "v": "half"
+   },
+   {
+    "id": "cooking_pot",
+    "at": [
+     80,
+     71
+    ],
+    "v": "stew"
+   },
+   {
+    "id": "lantern",
+    "at": [
+     76,
+     64
+    ],
+    "v": "lit"
+   },
+   {
+    "id": "banner_hanging",
+    "at": [
+     72,
+     60
+    ],
+    "v": "torn"
+   },
+   {
+    "id": "produce_crate",
+    "at": [
+     87,
+     64
+    ],
+    "v": "roots"
+   },
+   {
+    "id": "skull",
+    "at": [
+     18,
+     40
+    ],
+    "v": "pike"
+   },
+   {
+    "id": "skull",
+    "at": [
+     40,
+     54
+    ],
+    "v": "pike"
+   },
+   {
+    "id": "trash_heap",
+    "at": [
+     42,
+     44
+    ],
+    "v": "rotten"
+   },
+   {
+    "id": "spit_hearth",
+    "at": [
+     28,
+     47
+    ],
+    "v": "cold"
+   },
+   {
+    "id": "pillar",
+    "at": [
+     78,
+     12
+    ],
+    "v": "fallen"
+   },
+   {
+    "id": "ruin_wall",
+    "at": [
+     96,
+     20
+    ],
+    "v": "low"
+   },
+   {
+    "id": "weapon_rack",
+    "at": [
+     89,
+     22
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "banner_hanging",
+    "at": [
+     84,
+     15
+    ],
+    "v": "torn"
+   },
+   {
+    "id": "crate",
+    "at": [
+     79,
+     21
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "shrine_statue",
+    "at": [
+     67,
+     110
+    ],
+    "v": "offerings"
+   },
+   {
+    "id": "offerings",
+    "at": [
+     65,
+     111
+    ],
+    "v": "flowers"
+   },
+   {
+    "id": "candles",
+    "at": [
+     68,
+     112
+    ],
+    "v": "lit"
+   },
+   {
+    "id": "offerings",
+    "at": [
+     66,
+     110
+    ],
+    "v": "candles"
+   },
+   {
+    "id": "bench",
+    "at": [
+     63,
+     113
+    ],
+    "v": "base"
    }
   ]
  },
@@ -2044,6 +5544,320 @@
     "honeyed_ham": 2,
     "potion_of_healing": 1
    }
+  },
+  {
+   "id": "hollow_boulder",
+   "cell": [
+    28,
+    27
+   ],
+   "material": "stone",
+   "hp": 60,
+   "ac": 17,
+   "weight_kg": 900,
+   "art": "boulder_mossy.a",
+   "roll": {
+    "dir": [
+     0,
+     1
+    ],
+    "max": 16,
+    "damage": "4d6",
+    "damage_type": "bludgeoning",
+    "save": "dex",
+    "dc": 13
+   }
+  },
+  {
+   "id": "hollow_wedge",
+   "cell": [
+    28,
+    26
+   ],
+   "material": "wood",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "wood_post.braced",
+   "on_break": [
+    {
+     "roll": "hollow_boulder"
+    }
+   ]
+  },
+  {
+   "id": "hollow_keg",
+   "cell": [
+    36,
+    41
+   ],
+   "material": "wood",
+   "hp": 3,
+   "ac": 13,
+   "weight_kg": 30,
+   "art": "powder_keg.intact",
+   "burst": {
+    "damage": "3d6",
+    "damage_type": "fire",
+    "radius": 2,
+    "save": "dex",
+    "dc": 13,
+    "note": "화약통이 터졌다"
+   },
+   "contents": {
+    "surface": "fire",
+    "radius": 1
+   }
+  },
+  {
+   "id": "hollow_rocknet",
+   "cell": [
+    33,
+    48
+   ],
+   "material": "cloth",
+   "hp": 2,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "hanging_bags.few",
+   "art_up": 40,
+   "burst": {
+    "damage": "2d6",
+    "damage_type": "bludgeoning",
+    "radius": 1,
+    "save": "dex",
+    "dc": 13,
+    "note": "매단 짐이 떨어졌다"
+   }
+  },
+  {
+   "id": "tower_boulder",
+   "cell": [
+    81,
+    28
+   ],
+   "material": "stone",
+   "hp": 60,
+   "ac": 17,
+   "weight_kg": 900,
+   "art": "boulder_mossy.a",
+   "roll": {
+    "dir": [
+     0,
+     1
+    ],
+    "max": 14,
+    "damage": "4d6",
+    "damage_type": "bludgeoning",
+    "save": "dex",
+    "dc": 14
+   }
+  },
+  {
+   "id": "tower_wedge",
+   "cell": [
+    81,
+    27
+   ],
+   "material": "wood",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "wood_post.braced",
+   "on_break": [
+    {
+     "roll": "tower_boulder"
+    }
+   ]
+  },
+  {
+   "id": "undercroft_cache",
+   "cell": [
+    87,
+    25
+   ],
+   "material": "cloth",
+   "hp": 4,
+   "ac": 10,
+   "blocks_movement": false,
+   "art": "sack.full",
+   "loot": {
+    "potion_of_healing": 1,
+    "arrow_of_fire": 3
+   }
+  },
+  {
+   "id": "toll_gate_load",
+   "cell": [
+    73,
+    75
+   ],
+   "material": "cloth",
+   "hp": 2,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "hanging_bags.full",
+   "art_up": 40,
+   "burst": {
+    "damage": "2d8",
+    "damage_type": "bludgeoning",
+    "radius": 1,
+    "save": "dex",
+    "dc": 13,
+    "note": "매단 짐이 떨어졌다"
+   }
+  },
+  {
+   "id": "toll_keg",
+   "cell": [
+    80,
+    67
+   ],
+   "material": "wood",
+   "hp": 3,
+   "ac": 13,
+   "weight_kg": 30,
+   "art": "powder_keg.intact",
+   "burst": {
+    "damage": "3d6",
+    "damage_type": "fire",
+    "radius": 2,
+    "save": "dex",
+    "dc": 13,
+    "note": "화약통이 터졌다"
+   },
+   "contents": {
+    "surface": "fire",
+    "radius": 1
+   }
+  },
+  {
+   "id": "toll_water",
+   "cell": [
+    67,
+    73
+   ],
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.water",
+   "contents": {
+    "surface": "water",
+    "radius": 1
+   }
+  },
+  {
+   "id": "farm_water_a",
+   "cell": [
+    31,
+    105
+   ],
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "rain_barrel.full",
+   "contents": {
+    "surface": "water",
+    "radius": 1
+   }
+  },
+  {
+   "id": "farm_water_b",
+   "cell": [
+    25,
+    104
+   ],
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.water",
+   "contents": {
+    "surface": "water",
+    "radius": 1
+   }
+  },
+  {
+   "id": "farm_hayhoist",
+   "cell": [
+    39,
+    104
+   ],
+   "material": "cloth",
+   "hp": 2,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "hanging_bags.full",
+   "art_up": 40,
+   "burst": {
+    "damage": "2d6",
+    "damage_type": "bludgeoning",
+    "radius": 1,
+    "save": "dex",
+    "dc": 13,
+    "note": "매단 짐이 떨어졌다"
+   }
+  },
+  {
+   "id": "grove_cocoon_a",
+   "cell": [
+    139,
+    51
+   ],
+   "material": "cloth",
+   "hp": 2,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "web_cocoon.hanging",
+   "art_up": 48,
+   "burst": {
+    "damage": "2d6",
+    "damage_type": "bludgeoning",
+    "radius": 1,
+    "save": "dex",
+    "dc": 13,
+    "note": "매단 짐이 떨어졌다"
+   }
+  },
+  {
+   "id": "grove_cocoon_b",
+   "cell": [
+    144,
+    57
+   ],
+   "material": "cloth",
+   "hp": 2,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "web_cocoon.hanging",
+   "art_up": 48,
+   "burst": {
+    "damage": "2d6",
+    "damage_type": "bludgeoning",
+    "radius": 1,
+    "save": "dex",
+    "dc": 13,
+    "note": "매단 짐이 떨어졌다"
+   }
+  },
+  {
+   "id": "trapper_oil",
+   "cell": [
+    125,
+    57
+   ],
+   "material": "glass",
+   "hp": 1,
+   "ac": 10,
+   "weight_kg": 8,
+   "blocks_movement": false,
+   "art": "storage_jar.amphora",
+   "contents": {
+    "surface": "oil",
+    "radius": 1
+   }
   }
  ],
  "light_sources": [
@@ -2138,6 +5952,52 @@
     {
      "type": "damage",
      "dice": "1d6",
+     "damage_type": "piercing"
+    }
+   ]
+  },
+  {
+   "id": "trapper_trap_a",
+   "cell": [
+    131,
+    64
+   ],
+   "dc_find": 14,
+   "dc_disarm": 13,
+   "save": {
+    "ability": "dex",
+    "dc": 13
+   },
+   "half_on_save": true,
+   "art": "spike_trap.half",
+   "art_spent": "spike_trap.bloody",
+   "effects": [
+    {
+     "type": "damage",
+     "dice": "2d6",
+     "damage_type": "piercing"
+    }
+   ]
+  },
+  {
+   "id": "trapper_trap_b",
+   "cell": [
+    146,
+    66
+   ],
+   "dc_find": 14,
+   "dc_disarm": 13,
+   "save": {
+    "ability": "dex",
+    "dc": 13
+   },
+   "half_on_save": true,
+   "art": "spike_trap.half",
+   "art_spent": "spike_trap.bloody",
+   "effects": [
+    {
+     "type": "damage",
+     "dice": "2d6",
      "damage_type": "piercing"
     }
    ]
@@ -2274,6 +6134,86 @@
     "unlock": [
      "knows_dusk_handprint"
     ]
+   }
+  },
+  {
+   "id": "hollow_boulder_look",
+   "cell": [
+    27,
+    28
+   ],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 11,
+   "name": {
+    "ko": "능선 끝 바위",
+    "en": "Boulder on the Ridge"
+   },
+   "success": {
+    "text": {
+     "ko": "고블린들이 쌓아 둔 '손님맞이' 바위다 — 그런데 쐐기가 야영지 쪽을 보고 박혀 있다. 이 바위가 내려가면 모닥불까지 간다.",
+     "en": "The goblins' 'welcome' rock — but the wedge was driven in facing their own camp. If it goes, it goes all the way to the fire."
+    }
+   }
+  },
+  {
+   "id": "tower_undercroft_look",
+   "cell": [
+    85,
+    26
+   ],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 12,
+   "name": {
+    "ko": "꺼진 마루",
+    "en": "Sagging Boards"
+   },
+   "success": {
+    "text": {
+     "ko": "돌바닥 사이 마루가 내려앉았다. 밑이 비었다 — 옛 수비대 지하. 둘이 올라서면 버티지 못한다.",
+     "en": "The boards between the flagstones sag. Hollow beneath — the old garrison's undercroft. It won't hold two."
+    }
+   }
+  },
+  {
+   "id": "toll_board",
+   "cell": [
+    70,
+    77
+   ],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 0,
+   "name": {
+    "ko": "통행세 판",
+    "en": "Toll Board"
+   },
+   "success": {
+    "text": {
+     "ko": "'다리 하나 — 은화 다섯. 짐수레 — 열. 군말 — 스물.' 아래 누가 긁어 써 놓았다: '강 하류에 여울 있음.'",
+     "en": "'Bridge — five silver. Cart — ten. Back-talk — twenty.' Scratched below: 'Ford downstream.'"
+    }
+   }
+  },
+  {
+   "id": "trapper_mark",
+   "cell": [
+    124,
+    59
+   ],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 12,
+   "name": {
+    "ko": "덫꾼 표시",
+    "en": "Trapper's Mark"
+   },
+   "success": {
+    "text": {
+     "ko": "나무껍질에 칼집 셋 — 이 근처에 곰덫을 묻었다는 덫꾼 표시다. 숲으로 들어가는 길 양옆을 조심하라.",
+     "en": "Three knife-notches in the bark — a trapper's sign for buried bear traps. Mind both sides of the trail in."
+    }
    }
   }
  ],
@@ -2603,6 +6543,221 @@
    "flags": [
     "impassable"
    ]
+  },
+  {
+   "cell": [
+    52,
+    72
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    96,
+    80
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    138,
+    88
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    14,
+    78
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    24,
+    99
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    29,
+    99
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    41,
+    102
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    43,
+    98
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    84,
+    70
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    86,
+    70
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    63,
+    68
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    78
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    70,
+    64
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    18,
+    40
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    40,
+    54
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    42,
+    44
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    28,
+    47
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    78,
+    12
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    96,
+    20
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    89,
+    22
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    67,
+    110
+   ],
+   "flags": [
+    "impassable"
+   ]
+  }
+ ],
+ "collapses": [
+  {
+   "id": "tower_undercroft",
+   "cells": [
+    [
+     86,
+     24
+    ],
+    [
+     87,
+     24
+    ],
+    [
+     86,
+     25
+    ],
+    [
+     87,
+     25
+    ]
+   ],
+   "drop": 2,
+   "note_ko": "감시탑 옛 지하 썩은 마루",
+   "max_kg": 140
   }
  ]
 }

@@ -108,3 +108,29 @@ static func _monster_area_save(world: Dictionary, m: Node, a: Dictionary, target
 		world["surfaces"].tile_damage(cells, dtype, amount, m)
 	Dice.log_text("%s %s: %d명" % [m.label(), a["name"]["ko"], targets.size()])
 	return {"ok": true, "results": results, "cells": cells}
+
+
+## 몬스터가 물체를 원거리 행동으로 친다(2026-12-19 — AI가 쐐기·화약통·매단 짐을 쏜다, scripts/ai/hazards.gd).
+## 행동 하나를 쓴다(여러 번 공격과 섞지 않음). 명중 = d20 + 행동 bonus ≥ 물체 AC(20은 늘 명중, 1은 늘 빗나감), 피해는 행동 첫 피해 주사위.
+static func monster_attack_object(world: Dictionary, m: Node, action_id: String, cell: Vector2i) -> Dictionary:
+	var MF := preload("res://scripts/rules/monster_factory.gd")
+	var grid: Node = world["grid"]
+	var a := MF.action(m, action_id)
+	var obj: Dictionary = grid.object_at(cell)
+	if a.is_empty() or obj.is_empty() or not str(a.get("kind", "")) in ["ranged", "both"]:
+		return {"ok": false, "reason": "쏠 수 없다"}
+	var rng: int = int(a.get("range_tiles", [6, 6])[0])
+	if grid.distance(grid.cell_of(m), cell) > grid.effective_range(m, cell, rng) or not grid.has_line_of_sight(grid.cell_of(m), cell):
+		return {"ok": false, "reason": "닿지 않거나 보이지 않는다"}
+	if not Combat.spend(m, "action"):
+		return {"ok": false, "reason": "행동이 없다"}
+	var d := Dice.d20(0, "%s → 물체" % m.label())
+	var total: int = int(d["natural"]) + int(a.get("bonus", 0))
+	var hit: bool = d["natural"] == 20 or (d["natural"] != 1 and total >= int(obj.get("ac", 10)))
+	Dice.log_text("%s → %s: %d vs AC %d → %s" % [m.label(), obj.get("id", "물체"), total, int(obj.get("ac", 10)), "명중" if hit else "빗나감"])
+	if hit and world.get("surfaces") != null:
+		var dm: Dictionary = a.get("damage", [{"dice": "1d6", "damage_type": "piercing"}])[0]
+		world["surfaces"].tile_damage([cell], str(dm["damage_type"]), maxi(1, int(Dice.roll(str(dm["dice"]), "물체 피해")["total"])), m)
+	if world.get("turns") != null:
+		world["turns"].notify_hostile_action(m)
+	return {"ok": true, "hit": hit}

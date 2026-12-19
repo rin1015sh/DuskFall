@@ -43,6 +43,9 @@
   fx.family = 원소 꼬리(빛 색·hit_/bolt_ 그림), fx.area = 자기 둘레 바닥 판 반지름(칸). 갈래마다 인형 동작(cast·cast_point·wa_gather_strength·wa_m_rally·wa_set_stance)과 효과(대상 또는 자신), move는 자리가 1.5칸 넘게 바뀌면 떠난 자리·닿은 자리.
   기능이 공격·주문을 일으켰으면(vfx._on_attack·_on_spell이 _feat covered) 몸짓·맞음 효과는 그 신호에 맡긴다(연타·기 주문 등 겹치지 않게).
   캡처: `--fx=이름,이름 --fx_lead=<프레임>`(기준 생물 옆에 늘어놓기, `area:<꼬리>:<반지름>[:dx:dz]` = 범위 효과), 캡처 중엔 효과 시계를 1/30초씩(vfx.fixed_dt).
+  맵 장치(2026-12-19, scenes/battle/vfx_contraptions.gd — EventBus.on_contraption): 굴러가는 바위는 판정이 즉시 끝나고 맵이 멈춘 칸에 바위를 다시 그리므로,
+  화면은 같은 키트 그림을 출발 칸에서 칸마다 0.09초·0.12유닛 튀며 굴리고(Tween — 실제 시간), 도착 전까지 멈춘 칸의 진짜 바위(map_surfaces가 meta map_object를 단 물체 그림)를 0.05초마다 가린다.
+  지나는 칸마다 흙먼지(hit_thunder 0.55배·흙빛), 생물을 친 칸은 blunt, 멈출 때 흔들림 0.08. 무너짐은 무너진 칸 가운데 area_burst thunder + 칸마다 먼지 + 흔들림(0.06 + 0.05×drop).
 
 - 오토로드: `RulesDB`(JSON 로드·스키마 검사), `Dice`(시드 난수·굴림 로그), `EventBus`(훅 시그널), `Sfx`(효과음 — 표현 계층 scenes/audio/sfx.gd, 표 data/rules/audio.json:
   키 → 파일·사건 → 키, 같은 키 0.06초 안 한 번·높이 ±5%, 버스 SFX·UI·Steps·Ambience. 연출 박자는 vfx._later로, 모든 버튼 딸깍(meta sfx로 바꿈·"" = 끔), 맵 art.ambience, 확인 `--sfx_log`).

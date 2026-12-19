@@ -268,6 +268,22 @@
         "potion_of_healing": 1,
         "gold": 25
       }
+    },
+    {
+      "id": "puddle_barrel",
+      "cell": [
+        11,
+        13
+      ],
+      "material": "wood",
+      "hp": 4,
+      "ac": 15,
+      "weight_kg": 60,
+      "art": "rain_barrel.overflow",
+      "contents": {
+        "surface": "water",
+        "radius": 1
+      }
     }
   ],
   "spawns": [
@@ -515,7 +531,149 @@
           15,
           13
         ]
+      },
+      {
+        "id": "flowers",
+        "at": [
+          9,
+          11
+        ],
+        "v": "white"
+      },
+      {
+        "id": "flowers",
+        "at": [
+          17,
+          13
+        ],
+        "v": "violet"
+      },
+      {
+        "id": "grass_tall",
+        "at": [
+          13,
+          7
+        ],
+        "v": "a"
+      },
+      {
+        "id": "grass_tall",
+        "at": [
+          21,
+          6
+        ],
+        "v": "c"
+      },
+      {
+        "id": "weeds",
+        "at": [
+          2,
+          6
+        ],
+        "v": "fern"
+      },
+      {
+        "id": "fallen_leaves",
+        "at": [
+          16,
+          6
+        ],
+        "v": "scatter"
+      },
+      {
+        "id": "rock",
+        "at": [
+          10,
+          9
+        ],
+        "v": "small_a"
+      },
+      {
+        "id": "mushroom",
+        "at": [
+          4,
+          12
+        ],
+        "v": "cluster_c"
+      },
+      {
+        "id": "moss_patch",
+        "at": [
+          8,
+          13
+        ],
+        "v": "a"
+      },
+      {
+        "id": "cattail",
+        "at": [
+          10,
+          12
+        ],
+        "v": "a"
+      },
+      {
+        "id": "cattail",
+        "at": [
+          7,
+          12
+        ],
+        "v": "b"
+      },
+      {
+        "id": "footprints",
+        "at": [
+          6,
+          11
+        ],
+        "v": "dust"
+      },
+      {
+        "id": "broken_weapon",
+        "at": [
+          14,
+          5
+        ],
+        "v": "arrows"
+      },
+      {
+        "id": "crows",
+        "at": [
+          18,
+          6
+        ],
+        "v": "few"
+      },
+      {
+        "id": "bush",
+        "at": [
+          22,
+          12
+        ],
+        "v": "dry"
       }
     ]
-  }
+  },
+  "examines": [
+    {
+      "id": "archer_perch",
+      "cell": [
+        12,
+        6
+      ],
+      "ability": "wis",
+      "skill": "perception",
+      "dc": 10,
+      "name": {
+        "ko": "고지 사수 자리",
+        "en": "Archer's Perch"
+      },
+      "success": {
+        "text": {
+          "ko": "절벽 위 화살 통 자국과 발자국. 고지에서 쏘면 맞히기 쉽다 — 비탈로 돌아 오르거나 동쪽 사다리로 붙어라.",
+          "en": "Quiver marks and footprints up on the cliff. Shots from up there land easier — go round by the slope or climb the east ladder."
+        }
+      }
+    }
+  ]
 }

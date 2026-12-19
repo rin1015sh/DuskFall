@@ -67,6 +67,51 @@
       "flags": [
         "impassable"
       ]
+    },
+    {
+      "cell": [
+        1,
+        4
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        10,
+        4
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        10,
+        1
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "flags": [
+        "impassable"
+      ]
     }
   ],
   "zones": [],
@@ -88,12 +133,27 @@
     },
     {
       "id": "sayra",
-      "cell": [3, 5],
+      "cell": [
+        3,
+        5
+      ],
       "team": "neutral",
-      "facing": [1, 0],
+      "facing": [
+        1,
+        0
+      ],
       "dialogue": "recruit_sayra",
-      "companion": {"class": "ranger", "name": {"ko": "사이라 벨", "en": "Sayra Bell"}},
-      "when": ["act1_refugees_saved", "ashcloak_truce"]
+      "companion": {
+        "class": "ranger",
+        "name": {
+          "ko": "사이라 벨",
+          "en": "Sayra Bell"
+        }
+      },
+      "when": [
+        "act1_refugees_saved",
+        "ashcloak_truce"
+      ]
     },
     {
       "id": "camp_entry",
@@ -130,7 +190,17 @@
     }
   ],
   "waypoints": [
-    {"id": "camp_fire", "cell": [5, 7], "name": {"ko": "캠프", "en": "Camp"}}
+    {
+      "id": "camp_fire",
+      "cell": [
+        5,
+        7
+      ],
+      "name": {
+        "ko": "캠프",
+        "en": "Camp"
+      }
+    }
   ],
   "source": "original",
   "art": {
@@ -204,7 +274,136 @@
           8,
           6
         ]
+      },
+      {
+        "id": "cooking_pot",
+        "at": [
+          4,
+          4
+        ],
+        "v": "stew"
+      },
+      {
+        "id": "firewood",
+        "at": [
+          1,
+          4
+        ],
+        "v": "cord"
+      },
+      {
+        "id": "spit_hearth",
+        "at": [
+          6,
+          3
+        ],
+        "v": "lit"
+      },
+      {
+        "id": "washtub",
+        "at": [
+          10,
+          4
+        ],
+        "v": "laundry"
+      },
+      {
+        "id": "clothesline_hanging",
+        "at": [
+          10,
+          3
+        ],
+        "v": "laundry"
+      },
+      {
+        "id": "weapon_rack",
+        "at": [
+          1,
+          1
+        ],
+        "v": "full"
+      },
+      {
+        "id": "barrel",
+        "at": [
+          10,
+          1
+        ],
+        "v": "water"
+      },
+      {
+        "id": "lantern",
+        "at": [
+          3,
+          7
+        ],
+        "v": "lit"
+      },
+      {
+        "id": "bench",
+        "at": [
+          7,
+          5
+        ],
+        "v": "base"
+      },
+      {
+        "id": "flowers",
+        "at": [
+          1,
+          7
+        ],
+        "v": "mixed_a"
+      },
+      {
+        "id": "grass_tall",
+        "at": [
+          10,
+          7
+        ],
+        "v": "a"
+      },
+      {
+        "id": "basket",
+        "at": [
+          3,
+          6
+        ],
+        "v": "food"
+      },
+      {
+        "id": "bedroll",
+        "at": [
+          4,
+          2
+        ],
+        "v": "rolled"
+      },
+      {
+        "id": "banner_hanging",
+        "at": [
+          6,
+          1
+        ],
+        "v": "chevron"
+      },
+      {
+        "id": "crate",
+        "at": [
+          10,
+          6
+        ],
+        "v": "open"
+      },
+      {
+        "id": "hay_bale",
+        "at": [
+          1,
+          2
+        ],
+        "v": "bale"
       }
     ]
-  }
+  },
+  "examines": []
 }

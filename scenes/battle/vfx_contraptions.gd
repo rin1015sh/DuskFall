@@ -1,0 +1,100 @@
+extends RefCounted
+## 맵 장치 연출(2026-12-19 — 사용자 '남은 것': 바위가 멈춘 칸에 그냥 나타나던 것). EventBus.on_contraption을 vfx가 넘겨준다.
+##   굴러가는 바위: 판정은 즉시 끝난다(맵은 멈춘 칸에 바위를 다시 그림). 화면은 출발 칸에서 같은 그림을 칸마다 통통 튀며 굴리고,
+##     도착할 때까지 멈춘 칸의 진짜 바위(map_surfaces가 meta map_object를 단 물체 그림)를 가린다. 지나는 칸마다 흙먼지(hit_thunder 작게),
+##     생물을 친 칸은 둔기 맞음(blunt), 멈출 때 화면 흔들림.
+##   무너지는 바닥: 무너진 칸 가운데에 흙빛 바닥 판(area_burst thunder — 갈색·회색 고리와 먼지 점), 칸마다 먼지, 떨어진 높이만큼 흔들림.
+
+const V := preload("res://scenes/battle/view3d.gd")
+const Kit3D := preload("res://scenes/kit/kit3d.gd")
+const STEP := 0.09  # 한 칸 굴러가는 시간(초)
+const HOP := 0.12  # 한 칸마다 튀는 높이(유닛)
+
+
+static func on_event(fx: Node, ctx: Dictionary) -> void:
+	var scene: Node = fx.scene
+	if scene == null or scene.get("map_view") == null or scene.map_view == null:
+		return
+	match str(ctx.get("kind", "")):
+		"roll":
+			_roll(fx, scene.map_view, ctx)
+		"collapse":
+			_collapse(fx, scene.map_view, ctx)
+
+
+static func _ground(mv: Node3D, cell: Vector2i) -> Vector3:
+	var p: Vector3 = V.pos(cell, 0.0) + Vector3(0, 0, 0.3)
+	p.y = mv.ground_at(Vector2(p.x, p.z))
+	return p
+
+
+static func _roll(fx: Node, mv: Node3D, ctx: Dictionary) -> void:
+	var a: Vector2i = ctx["from"]
+	var b: Vector2i = ctx["to"]
+	var n := maxi(absi(b.x - a.x), absi(b.y - a.y))
+	var art := str(ctx.get("art", ""))
+	if n <= 0 or art == "" or mv.kit == null:
+		return
+	var node: Node3D = Kit3D.make(mv.kit, art.get_slice(".", 0), art.get_slice(".", 1))
+	if node == null:
+		return
+	var dir := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+	var p0 := _ground(mv, a)
+	node.position = p0
+	mv.sorted.add_child(node)
+	var dur := STEP * float(n)
+	# 진짜 바위는 맵이 다음 그리기에서 멈춘 칸에 세운다 — 도착 전까지 거듭 가린다(그리기가 언제 오든)
+	var k := 0.0
+	while k < dur:
+		fx._later(k + 0.01, func() -> void: _show_real(mv, b, false))
+		k += 0.05
+	var hits := {}
+	for c: Vector2i in ctx.get("hit_cells", []):
+		hits[c] = true
+	for i in n:
+		var cell := a + dir * (i + 1)
+		var t := STEP * float(i + 1)
+		fx._play("hit_thunder", _ground(mv, cell), {"delay": t - STEP * 0.5, "scale": 0.55, "depth": true, "tint": Color(0.82, 0.72, 0.58, 0.85)})
+		if hits.has(cell):
+			fx._play("blunt", _ground(mv, cell) + Vector3(0, 0.6, 0), {"delay": t - STEP * 0.3})
+	var step := func(u: float) -> void:
+		if not is_instance_valid(node):
+			return
+		var f := u * float(n)
+		var i0 := mini(int(f), n - 1)
+		var w := f - float(i0)
+		node.position = _ground(mv, a + dir * i0).lerp(_ground(mv, a + dir * (i0 + 1)), w) + Vector3(0, absf(sin(w * PI)) * HOP, 0)
+	var land := func() -> void:
+		_show_real(mv, b, true)
+		if is_instance_valid(node):
+			node.queue_free()
+		fx.shake(0.08)
+	var tw := node.create_tween()
+	tw.tween_method(step, 0.0, 1.0, dur)
+	tw.tween_callback(land)
+
+static func _show_real(mv: Node3D, cell: Vector2i, on: bool) -> void:
+	for nd: Variant in mv._surf_nodes.get(cell, []):
+		if nd is Node3D and is_instance_valid(nd) and (nd as Node3D).has_meta("map_object"):
+			(nd as Node3D).visible = on
+
+
+static func _collapse(fx: Node, mv: Node3D, ctx: Dictionary) -> void:
+	var cells: Array = ctx.get("cells", [])
+	if cells.is_empty():
+		return
+	var sum := Vector3.ZERO
+	var lo := Vector2i(1 << 20, 1 << 20)
+	var hi := Vector2i(-(1 << 20), -(1 << 20))
+	for c: Vector2i in cells:
+		sum += _ground(mv, c)
+		lo = Vector2i(mini(lo.x, c.x), mini(lo.y, c.y))
+		hi = Vector2i(maxi(hi.x, c.x), maxi(hi.y, c.y))
+	var center := sum / float(cells.size())
+	var rad := maxf(1.0, float(maxi(hi.x - lo.x, hi.y - lo.y)) * 0.5 + 0.8)
+	fx.area_burst("thunder", center, rad)
+	var i := 0
+	for c: Vector2i in cells:
+		fx._play("hit_thunder", _ground(mv, c), {"delay": 0.04 * float(i % 6), "scale": 0.7, "depth": true, "tint": Color(0.78, 0.68, 0.55, 0.9)})
+		i += 1
+	fx.shake(0.06 + 0.05 * float(int(ctx.get("drop", 1))))

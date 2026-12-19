@@ -228,6 +228,69 @@
       "flags": [
         "climb"
       ]
+    },
+    {
+      "cell": [
+        3,
+        2
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        10,
+        4
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        9,
+        16
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        21,
+        23
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        36,
+        10
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        38,
+        12
+      ],
+      "flags": [
+        "impassable"
+      ]
+    },
+    {
+      "cell": [
+        43,
+        24
+      ],
+      "flags": [
+        "impassable"
+      ]
     }
   ],
   "flag_rects": [
@@ -296,8 +359,32 @@
   ],
   "area_level": 1,
   "flag_effects": [
-    {"flag": "knows_cave_chest", "effects": [{"type": "mark", "object": "cave_chest", "text": {"ko": "식량 상자(열쇠 없음)", "en": "Food chest (no key)"}}]},
-    {"flag": "knows_cave_ledge", "effects": [{"type": "mark", "spawn": "cave_gob_a", "text": {"ko": "바위 턱의 숨은 고블린", "en": "Goblin hidden on the ledge"}}]}
+    {
+      "flag": "knows_cave_chest",
+      "effects": [
+        {
+          "type": "mark",
+          "object": "cave_chest",
+          "text": {
+            "ko": "식량 상자(열쇠 없음)",
+            "en": "Food chest (no key)"
+          }
+        }
+      ]
+    },
+    {
+      "flag": "knows_cave_ledge",
+      "effects": [
+        {
+          "type": "mark",
+          "spawn": "cave_gob_a",
+          "text": {
+            "ko": "바위 턱의 숨은 고블린",
+            "en": "Goblin hidden on the ledge"
+          }
+        }
+      ]
+    }
   ],
   "zone_rewards": [
     {
@@ -436,6 +523,147 @@
       "loot": {
         "potion_of_superior_healing": 1,
         "gold": 200
+      }
+    },
+    {
+      "id": "cave_boulder",
+      "cell": [
+        27,
+        4
+      ],
+      "material": "stone",
+      "hp": 60,
+      "ac": 17,
+      "weight_kg": 900,
+      "art": "boulder_mossy.a",
+      "roll": {
+        "dir": [
+          0,
+          1
+        ],
+        "max": 10,
+        "damage": "3d6",
+        "damage_type": "bludgeoning",
+        "save": "dex",
+        "dc": 12
+      }
+    },
+    {
+      "id": "cave_wedge",
+      "cell": [
+        27,
+        3
+      ],
+      "material": "wood",
+      "hp": 6,
+      "ac": 12,
+      "blocks_movement": false,
+      "art": "wood_post.braced",
+      "on_break": [
+        {
+          "roll": "cave_boulder"
+        }
+      ]
+    },
+    {
+      "id": "cliff_boulder",
+      "cell": [
+        41,
+        7
+      ],
+      "material": "stone",
+      "hp": 60,
+      "ac": 17,
+      "weight_kg": 900,
+      "art": "boulder_mossy.a",
+      "roll": {
+        "dir": [
+          0,
+          1
+        ],
+        "max": 14,
+        "damage": "4d6",
+        "damage_type": "bludgeoning",
+        "save": "dex",
+        "dc": 13
+      }
+    },
+    {
+      "id": "cliff_wedge",
+      "cell": [
+        41,
+        6
+      ],
+      "material": "wood",
+      "hp": 6,
+      "ac": 12,
+      "blocks_movement": false,
+      "art": "wood_post.braced",
+      "on_break": [
+        {
+          "roll": "cliff_boulder"
+        }
+      ]
+    },
+    {
+      "id": "clearing_meat_rack",
+      "cell": [
+        17,
+        23
+      ],
+      "material": "cloth",
+      "hp": 2,
+      "ac": 12,
+      "blocks_movement": false,
+      "art": "kitchen_hangings.sausages",
+      "art_up": 40,
+      "burst": {
+        "damage": "1d6",
+        "damage_type": "bludgeoning",
+        "radius": 1,
+        "save": "dex",
+        "dc": 13,
+        "note": "매단 짐이 떨어졌다"
+      }
+    },
+    {
+      "id": "clearing_keg",
+      "cell": [
+        9,
+        19
+      ],
+      "material": "wood",
+      "hp": 3,
+      "ac": 13,
+      "weight_kg": 30,
+      "art": "powder_keg.intact",
+      "burst": {
+        "damage": "3d6",
+        "damage_type": "fire",
+        "radius": 2,
+        "save": "dex",
+        "dc": 13,
+        "note": "화약통이 터졌다"
+      },
+      "contents": {
+        "surface": "fire",
+        "radius": 1
+      }
+    },
+    {
+      "id": "camp_water",
+      "cell": [
+        4,
+        5
+      ],
+      "material": "wood",
+      "hp": 4,
+      "ac": 15,
+      "weight_kg": 60,
+      "art": "rain_barrel.full",
+      "contents": {
+        "surface": "water",
+        "radius": 1
       }
     }
   ],
@@ -648,6 +876,26 @@
         "text": {
           "ko": "오래된 순찰 기록이다. 끝에 반원 하나가 덧새겨져 있다.",
           "en": "An old patrol log. A half-circle has been carved at the end."
+        }
+      }
+    },
+    {
+      "id": "cliff_boulder_look",
+      "cell": [
+        40,
+        9
+      ],
+      "ability": "wis",
+      "skill": "perception",
+      "dc": 11,
+      "name": {
+        "ko": "절벽 위 바위",
+        "en": "Boulder Up Top"
+      },
+      "success": {
+        "text": {
+          "ko": "절벽 끝에 바위 하나가 나무 쐐기에 걸려 있다. 남쪽 들로 곧장 굴러 내려갈 자리다.",
+          "en": "A boulder sits on a wooden wedge at the cliff edge, lined straight down the southern field."
         }
       }
     }
@@ -910,9 +1158,39 @@
     }
   ],
   "waypoints": [
-    {"id": "watch_yard", "cell": [5, 6], "name": {"ko": "감시초소 마당", "en": "Watch Yard"}},
-    {"id": "south_trail", "cell": [5, 16], "name": {"ko": "남쪽 오솔길", "en": "South Trail"}},
-    {"id": "cliff_foot", "cell": [38, 26], "name": {"ko": "절벽 아래", "en": "Cliff Foot"}}
+    {
+      "id": "watch_yard",
+      "cell": [
+        5,
+        6
+      ],
+      "name": {
+        "ko": "감시초소 마당",
+        "en": "Watch Yard"
+      }
+    },
+    {
+      "id": "south_trail",
+      "cell": [
+        5,
+        16
+      ],
+      "name": {
+        "ko": "남쪽 오솔길",
+        "en": "South Trail"
+      }
+    },
+    {
+      "id": "cliff_foot",
+      "cell": [
+        38,
+        26
+      ],
+      "name": {
+        "ko": "절벽 아래",
+        "en": "Cliff Foot"
+      }
+    }
   ],
   "source": "original",
   "art": {
@@ -1184,7 +1462,497 @@
           44,
           20
         ]
+      },
+      {
+        "id": "collapse_crack",
+        "at": [
+          33,
+          3
+        ],
+        "v": "web"
+      },
+      {
+        "id": "collapse_crack",
+        "at": [
+          34,
+          4
+        ],
+        "v": "seed"
+      },
+      {
+        "id": "crate",
+        "at": [
+          3,
+          2
+        ],
+        "v": "stack"
+      },
+      {
+        "id": "sack",
+        "at": [
+          4,
+          2
+        ],
+        "v": "pile"
+      },
+      {
+        "id": "lantern",
+        "at": [
+          8,
+          5
+        ],
+        "v": "lit"
+      },
+      {
+        "id": "cooking_pot",
+        "at": [
+          5,
+          4
+        ],
+        "v": "stew"
+      },
+      {
+        "id": "firewood",
+        "at": [
+          7,
+          5
+        ],
+        "v": "pile"
+      },
+      {
+        "id": "signpost",
+        "at": [
+          10,
+          4
+        ],
+        "v": "one"
+      },
+      {
+        "id": "bedroll",
+        "at": [
+          3,
+          9
+        ],
+        "v": "rolled"
+      },
+      {
+        "id": "wood_fence",
+        "at": [
+          10,
+          9
+        ],
+        "v": "rail"
+      },
+      {
+        "id": "hay_bale",
+        "at": [
+          2,
+          11
+        ],
+        "v": "loose"
+      },
+      {
+        "id": "flowers",
+        "at": [
+          8,
+          11
+        ],
+        "v": "yellow"
+      },
+      {
+        "id": "grass_tall",
+        "at": [
+          6,
+          11
+        ],
+        "v": "a"
+      },
+      {
+        "id": "weeds",
+        "at": [
+          9,
+          2
+        ],
+        "v": "tuft_a"
+      },
+      {
+        "id": "cobweb",
+        "at": [
+          13,
+          1
+        ],
+        "v": "corner_l"
+      },
+      {
+        "id": "cobweb",
+        "at": [
+          30,
+          5
+        ],
+        "v": "corner_r"
+      },
+      {
+        "id": "bones",
+        "at": [
+          22,
+          11
+        ],
+        "v": "scatter_a"
+      },
+      {
+        "id": "rubble",
+        "at": [
+          18,
+          2
+        ],
+        "v": "small"
+      },
+      {
+        "id": "rubble",
+        "at": [
+          26,
+          10
+        ],
+        "v": "small_b"
+      },
+      {
+        "id": "mushroom",
+        "at": [
+          21,
+          12
+        ],
+        "v": "cluster_b"
+      },
+      {
+        "id": "mushroom",
+        "at": [
+          13,
+          11
+        ],
+        "v": "pale"
+      },
+      {
+        "id": "moss_patch",
+        "at": [
+          16,
+          10
+        ],
+        "v": "c"
+      },
+      {
+        "id": "glow_crack",
+        "at": [
+          28,
+          11
+        ],
+        "v": "blue"
+      },
+      {
+        "id": "skull",
+        "at": [
+          24,
+          12
+        ],
+        "v": "cracked"
+      },
+      {
+        "id": "broken_weapon",
+        "at": [
+          20,
+          3
+        ],
+        "v": "sword"
+      },
+      {
+        "id": "gravel",
+        "at": [
+          15,
+          5
+        ],
+        "v": "c"
+      },
+      {
+        "id": "fallen_leaves",
+        "at": [
+          13,
+          7
+        ],
+        "v": "wet"
+      },
+      {
+        "id": "puddle",
+        "at": [
+          22,
+          9
+        ],
+        "v": "small"
+      },
+      {
+        "id": "bedroll",
+        "at": [
+          11,
+          18
+        ],
+        "v": "used"
+      },
+      {
+        "id": "bedroll",
+        "at": [
+          18,
+          20
+        ],
+        "v": "out"
+      },
+      {
+        "id": "skull",
+        "at": [
+          9,
+          16
+        ],
+        "v": "pike"
+      },
+      {
+        "id": "trash_heap",
+        "at": [
+          4,
+          21
+        ],
+        "v": "small"
+      },
+      {
+        "id": "bones",
+        "at": [
+          16,
+          26
+        ],
+        "v": "pile"
+      },
+      {
+        "id": "weapon_rack",
+        "at": [
+          21,
+          23
+        ],
+        "v": "broken"
+      },
+      {
+        "id": "sack",
+        "at": [
+          19,
+          19
+        ],
+        "v": "slumped"
+      },
+      {
+        "id": "crate",
+        "at": [
+          13,
+          25
+        ],
+        "v": "broken"
+      },
+      {
+        "id": "cooking_pot",
+        "at": [
+          15,
+          19
+        ],
+        "v": "ground"
+      },
+      {
+        "id": "crows",
+        "at": [
+          6,
+          24
+        ],
+        "v": "few"
+      },
+      {
+        "id": "footprints",
+        "at": [
+          12,
+          21
+        ],
+        "v": "dust"
+      },
+      {
+        "id": "footprints",
+        "at": [
+          17,
+          21
+        ],
+        "v": "dust"
+      },
+      {
+        "id": "ash_pile",
+        "at": [
+          13,
+          20
+        ],
+        "v": "campfire"
+      },
+      {
+        "id": "broken_weapon",
+        "at": [
+          10,
+          25
+        ],
+        "v": "arrows"
+      },
+      {
+        "id": "straw_scatter",
+        "at": [
+          19,
+          23
+        ],
+        "v": "a"
+      },
+      {
+        "id": "rock",
+        "at": [
+          27,
+          17
+        ],
+        "v": "small_a"
+      },
+      {
+        "id": "weeds",
+        "at": [
+          29,
+          23
+        ],
+        "v": "dead_bush"
+      },
+      {
+        "id": "grass_tall",
+        "at": [
+          26,
+          26
+        ],
+        "v": "dry"
+      },
+      {
+        "id": "tent",
+        "at": [
+          36,
+          10
+        ],
+        "v": "hide"
+      },
+      {
+        "id": "firepit",
+        "at": [
+          38,
+          12
+        ],
+        "v": "embers"
+      },
+      {
+        "id": "bones",
+        "at": [
+          40,
+          16
+        ],
+        "v": "crossed"
+      },
+      {
+        "id": "broken_weapon",
+        "at": [
+          35,
+          18
+        ],
+        "v": "axe"
+      },
+      {
+        "id": "giant_bone",
+        "at": [
+          37,
+          20
+        ],
+        "v": "femur"
+      },
+      {
+        "id": "rock",
+        "at": [
+          43,
+          24
+        ],
+        "v": "slab_a"
+      },
+      {
+        "id": "rubble",
+        "at": [
+          34,
+          8
+        ],
+        "v": "scatter"
+      },
+      {
+        "id": "gravel",
+        "at": [
+          39,
+          22
+        ],
+        "v": "a"
+      },
+      {
+        "id": "weeds",
+        "at": [
+          42,
+          18
+        ],
+        "v": "bramble"
+      },
+      {
+        "id": "crows",
+        "at": [
+          38,
+          25
+        ],
+        "v": "flock"
+      },
+      {
+        "id": "grass_tall",
+        "at": [
+          33,
+          15
+        ],
+        "v": "dry"
+      },
+      {
+        "id": "moss_patch",
+        "at": [
+          43,
+          10
+        ],
+        "v": "dry"
       }
     ]
-  }
+  },
+  "collapses": [
+    {
+      "id": "cliff_sinkhole",
+      "cells": [
+        [
+          33,
+          3
+        ],
+        [
+          34,
+          3
+        ],
+        [
+          33,
+          4
+        ],
+        [
+          34,
+          4
+        ]
+      ],
+      "drop": 1,
+      "note_ko": "절벽 동쪽 속 빈 흙",
+      "max_kg": 120
+    }
+  ]
 }
