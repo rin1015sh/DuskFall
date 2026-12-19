@@ -15,6 +15,8 @@ const SUN := Vector3(-0.5, 0.8, -0.5)
 ## 바위(가파른 곳) 밝기 = FACE_BASE + FACE_K × (면 방향·햇빛)
 const FACE_BASE := 0.74
 const FACE_K := 0.42
+## 남쪽(카메라 쪽)을 보는 바위 면 채움 빛(하늘·되비침, 2026-12-19) — 해를 등진 면이 화면에서 늘 검은 구멍처럼 보이지 않게
+const FILL_K := 0.26
 ## 바닥: 평지 밝기 FLOOR_BASE(셰이더가 1/FLOOR_BASE배로 되돌려 평지는 블록 지형과 같다), 기울기 음영 FLOOR_K
 const FLOOR_K := 0.7
 const FLOOR_BASE := 0.88
@@ -605,13 +607,15 @@ func steep_at(p: Vector2) -> float:
 
 ## 바위 밝기(면 법선)
 static func sun_shade(n: Vector3) -> float:
-	return clampf(FACE_BASE + FACE_K * n.normalized().dot(SUN.normalized()), 0.35, 1.0)
+	var nn := n.normalized()
+	return clampf(FACE_BASE + FACE_K * nn.dot(SUN.normalized()) + FILL_K * maxf(0.0, nn.z), 0.35, 1.0)
 
 
 ## 바닥 밝기(평지 = FLOOR_BASE)
 static func floor_shade(n: Vector3) -> float:
 	var l := SUN.normalized()
-	return clampf(FLOOR_BASE + FLOOR_K * (n.normalized().dot(l) - l.y), 0.45, 1.0)
+	var nn := n.normalized()
+	return clampf(FLOOR_BASE + FLOOR_K * (nn.dot(l) - l.y) + FILL_K * maxf(0.0, nn.z), 0.45, 1.0)
 
 
 ## 드리운 그림자: 격자 점마다 해 쪽으로 높이를 훑어 빛줄기보다 높으면 그늘(반그림자). 높이만 보므로 한 번만.
@@ -711,6 +715,7 @@ func build_floor(dark_corner: PackedFloat32Array, rect: Rect2i) -> ArrayMesh:
 	var map := {}  # 격자 점 → 정점 번호(덩어리 안)
 	var verts := PackedVector3Array()
 	var cols := PackedColorArray()
+	var uvs := PackedVector2Array()  # (가파름, 마루 턱) — 셰이더가 바위 그림·턱 빛에 쓴다
 	var nrms := PackedVector3Array()
 	var idx := PackedInt32Array()
 	var cw := rect.size.x + 1
@@ -742,11 +747,14 @@ func build_floor(dark_corner: PackedFloat32Array, rect: Rect2i) -> ArrayMesh:
 						var dk := lerpf(lerpf(dark_corner[iz * cw + ix], dark_corner[iz * cw + ix + 1], u), lerpf(dark_corner[(iz + 1) * cw + ix], dark_corner[(iz + 1) * cw + ix + 1], u), w)
 						var st := _steep[k]
 						var sh := lerpf(floor_shade(_nrm[k]), sun_shade(_nrm[k]) * FLOOR_BASE, st)
-						var v: float = (1.0 - dk) * sh * lerpf(1.0, SHADOW, _shadow[k]) * _ao[k]
+						# 바위 면은 면 방향 음영(sun_shade)이 이미 해를 등진 것을 담는다 — 드리운 그림자·오목 그늘을 겹치면 울퉁불퉁한 자리마다 검은 얼룩(2026-12-19)
+						var v: float = (1.0 - dk) * sh * lerpf(1.0, SHADOW, _shadow[k] * (1.0 - st)) * lerpf(_ao[k], 1.0, st * 0.7)
 						cols.append(Color(v, v, v))
+						uvs.append(Vector2(st, _crest(gi, gj, k)))
 					vi.append(map[k])
 				idx.append_array(PackedInt32Array([vi[0], vi[1], vi[2], vi[0], vi[2], vi[3]]))
 	_add_skirts(verts, nrms, cols, idx, map, cells)
+	uvs.resize(verts.size())  # 치맛단 점은 (0, 0) — 법선으로 바위
 	var m := ArrayMesh.new()
 	if verts.is_empty():
 		return m
@@ -755,9 +763,46 @@ func build_floor(dark_corner: PackedFloat32Array, rect: Rect2i) -> ArrayMesh:
 	arr[Mesh.ARRAY_VERTEX] = verts
 	arr[Mesh.ARRAY_NORMAL] = nrms
 	arr[Mesh.ARRAY_COLOR] = cols
+	arr[Mesh.ARRAY_TEX_UV] = uvs
 	arr[Mesh.ARRAY_INDEX] = idx
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	return m
+
+
+## 높이 읽힘 셰이더 값(floor.gdshader — 2026-12-19): 바닥 칸 높이 폭, 높이 색 세기(폭 10단계면 다 — 낮은 맵은 옅게),
+## 마루 턱 빛·바위 층리·가림 걷어 내기 반지름. 맵 art.relief {키: 값}로 덮어쓴다.
+func relief_params(art: Dictionary) -> Dictionary:
+	var lo := 99
+	var hi := 0
+	for i in _hh.size():
+		if _fl[i] == 1:
+			lo = mini(lo, _hh[i])
+			hi = maxi(hi, _hh[i])
+	lo = mini(lo, hi)
+	var d := {"h_lo": float(lo), "h_hi": float(maxi(hi, lo + 1)), "elev_k": clampf(float(hi - lo) / 10.0, 0.3, 1.0),
+		"crest_k": 1.0, "strata_k": 0.12, "cut_r": 1.6, "rock_post": 6.0}
+	d.merge(art.get("relief", {}), true)
+	return d
+
+
+## 마루 턱(0..1): 평평한 점인데 0.4유닛 안 이웃 점이 CREST_DROP보다 낮다 — 절벽·가파른 비탈 위 가장자리(셰이더가 밝은 테로 그린다).
+func _crest(gi: int, gj: int, k: int) -> float:
+	if _steep[k] > 0.45:
+		return 0.0
+	var y := _pos[k].y
+	var drop := 0.0
+	for o: Vector2i in CREST_PROBE:
+		var i := gi + o.x
+		var j := gj + o.y
+		if i < 0 or j < 0 or i >= LW or j >= LH or _valid[_idx(i, j)] == 0:
+			continue
+		drop = maxf(drop, y - _pos[_idx(i, j)].y)
+	return smoothstep(CREST_DROP, CREST_DROP + 0.5, drop) * (1.0 - _steep[k] * 2.0)
+
+
+const CREST_DROP := 0.45
+const CREST_PROBE: Array[Vector2i] = [Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, 0), Vector2i(-1, 0),
+	Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, -1), Vector2i(0, -2), Vector2i(1, -1), Vector2i(-1, -1)]
 
 
 ## 가장자리 치맛단: 바닥 칸이 벽·맵 밖과 맞닿은 변에서 그물 끝을 SKIRT만큼 아래로 내린 바위 띠(언덕이 벽 앞에서 끊겨 빈틈이 보이지 않게).

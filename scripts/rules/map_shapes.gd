@@ -9,6 +9,7 @@ extends RefCounted
 ##
 ## 층(type) — 좌표는 칸 단위(소수 가능, 칸 가운데 = x + 0.5):
 ##   fill    {material, floor, height}                       온 맵
+##   terrain {base, noise, features, erode, paint, ...}      자연 지형 높이 밭(봉우리·능선·고원·골짜기 — map_terrain.gd 머리말)
 ##   region  {points, height, height_mode set|add, wobble, material, floor, edge slope|cliff|none, run, climb: [[x, y]],
 ##            surface(""면 지움), surface_chance(칸마다 확률 — 거미줄 덩어리 등)}
 ##           다각형 안(외곽선을 wobble칸 잡음으로 흔듦). edge slope = 바깥으로 run칸마다 1단계씩 내려가는 비탈 띠(걸어서 오른다),
@@ -33,6 +34,7 @@ extends RefCounted
 ##         "props": [{"id", "v", "at", "flip"}](층이 만든 소품 — 맵 art.props·stamps 소품은 따로)}
 
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
+const MapTerrain := preload("res://scripts/rules/map_terrain.gd")
 const LIGHT := {"bright": 2, "dim": 1, "dark": 0}
 const DEFAULT_MATERIAL := "stone"
 
@@ -78,6 +80,8 @@ static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
 		match String(layer.get("type", "")):
 			"fill":
 				_layer_fill(t, layer)
+			"terrain":
+				MapTerrain.apply(t, layer, li)
 			"region":
 				_layer_region(t, layer, li)
 			"path":

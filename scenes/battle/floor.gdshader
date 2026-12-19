@@ -49,9 +49,24 @@ uniform bool rock_on = false;
 uniform sampler2D rock_tex : source_color, filter_nearest;
 uniform vec4 rock_frame = vec4(0.0, 0.0, 256.0, 160.0);
 uniform vec2 rock_atlas = vec2(1024.0, 1024.0);
+uniform vec3 rock_mid = vec3(0.42, 0.38, 0.34);
+// 바위 면 음영 끊기: 단계 수(0 = 끔)·누르기(평균 rock_flat 쪽으로 rock_amp만 남김)
+uniform float rock_post = 0.0;
+uniform float rock_flat = 0.8;
+uniform float rock_amp = 0.6;
 uniform vec4 actors[24];
 uniform int actor_count = 0;
 // 칸 어둠 그림(terrain.gdshader와 같다 — 정점 색에 어둠을 굽지 않는다, 둘레 바닥은 끔)
+// 높이 읽힘(2026-12-19 맵 개편 — 자연 지형만): 높을수록 따뜻하고 밝게, 낮을수록 푸르고 어둡게(골짜기 안개). elev_k = 세기(맵 높이 폭에 맞춰 map_view가 준다)
+uniform float h_lo = 0.0;
+uniform float h_hi = 1.0;
+uniform float elev_k = 0.0;
+// 절벽 마루 턱 빛(UV.y = 마루 정도, UV.x = 가파름 — terrain_natural.build_floor)·바위 층리 줄 세기
+uniform float crest_k = 0.0;
+uniform float strata_k = 0.0;
+// 가림 걷어 내기: 캐릭터보다 남쪽·발보다 cut_h 넘게 높은 지형은 캐릭터 둘레 화면 원(반지름 cut_r × 크기)에서 지운다(가장자리는 디더)
+uniform float cut_r = 0.0;
+uniform float cut_h = 0.6;
 uniform bool dark_on = false;
 uniform sampler2D dark_tex : filter_linear, repeat_disable;
 uniform vec2 dark_size = vec2(1.0);
@@ -91,6 +106,7 @@ ivec2 wrap4(ivec2 v) {
 
 // 카메라가 내려다보는 각(sin) — 바닥 세로 1유닛이 화면에서 이만큼 눌린다
 const float SIN_P = 0.7806247498;
+const float BAYER4[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
 
 // 그림을 입히는 좌표: 도트 화면이면 세로를 원근만큼 늘려(z × sin) 그림 1줄 = 화면 1도트 줄(바닥 도트가 빠지거나 얇아지지 않게).
 // 그림 묶음이 칸보다 세로로 조금 길어지지만 이어 까는 바닥이라 드러나지 않는다.
@@ -205,7 +221,8 @@ void fragment() {
 	}
 	if (rock_on) {
 		vec3 n = normalize(wnormal);
-		float rw = smoothstep(0.58, 0.38, n.y);
+		// 법선만 보면 울퉁불퉁한 바위 면의 누운 조각마다 바닥 그림이 얼룩으로 드러난다 — 다듬은 가파름(UV.x, terrain_natural)도 본다
+		float rw = max(smoothstep(0.58, 0.38, n.y), smoothstep(0.14, 0.4, UV.x));
 		if (rw > 0.001) {
 			// 면 방향으로 감기: 남북을 보면 x, 동서를 보면 z를 따라. 단(160px)마다 가로로 어긋나게.
 			float along = abs(n.z) >= abs(n.x) ? p.x : p.y;
@@ -218,11 +235,26 @@ void fragment() {
 				u = rock_frame.x + mod(floor(wpos.x * 64.0), rock_frame.z);
 				v = rock_frame.y + mod(floor(-sy), rock_frame.w);
 			}
-			vec3 rock = texture(rock_tex, vec2(u, v) / rock_atlas).rgb;
+			// 벽면 그림의 투명한 자리(부서진 가장자리)는 검게 읽혀 얼룩이 된다 — 비켜 한 번 더 뽑고, 그래도 비면 바위 중간색
+			vec4 r4 = texture(rock_tex, vec2(u, v) / rock_atlas);
+			if (r4.a < 0.5) {
+				vec2 uv2 = vec2(rock_frame.x + mod(u - rock_frame.x + rock_frame.z * 0.5, rock_frame.z), rock_frame.y + mod(v - rock_frame.y + rock_frame.w * 0.37, rock_frame.w));
+				vec4 r5 = texture(rock_tex, uv2 / rock_atlas);
+				r4 = r5.a > r4.a ? r5 : r4;
+			}
+			vec3 rock = mix(rock_mid, r4.rgb, smoothstep(0.2, 0.6, r4.a));
 			vec2 q = vec2(along, wpos.y);
 			rock *= mix(0.74, 1.08, vnoise(q * 0.8 + 5.0) * 0.7 + vnoise(q * 2.9) * 0.3);
+			if (strata_k > 0.0) {
+				// 층리: 높이 1단계쯤마다 흔들린 가로 금(그늘) + 그 위 밝은 턱 — 바위 면이 몇 층인지 읽힌다
+				float sy = wpos.y + (vnoise(vec2(along * 0.7, 3.1)) - 0.5) * 0.5;
+				float fr = fract(sy);
+				rock *= 1.0 - strata_k * smoothstep(0.1, 0.0, fr) + strata_k * 0.5 * smoothstep(0.1, 0.18, fr) * smoothstep(0.3, 0.18, fr);
+				// 바위 면은 위가 밝고(해) 발치가 어둡다
+				rock *= mix(0.84, 1.1, smoothstep(h_lo, h_hi, wpos.y) * 0.4 + fr * 0.6);
+			}
 			col = mix(col, rock, rw);
-			if (rw > 0.35) {
+			if (rw > 0.35 && cut_r <= 0.0) {
 				for (int i = 0; i < actor_count; i++) {
 					vec4 a = actors[i];
 					if (wpos.z > a.z + 0.35) {
@@ -233,6 +265,34 @@ void fragment() {
 								discard;
 							}
 						}
+					}
+				}
+			}
+		}
+		if (crest_k > 0.0 && UV.y > 0.001) {
+			// 마루 턱: 아래가 꺼지는 가장자리를 밝고 따뜻하게(1~2도트 테)
+			float cr = UV.y;
+			col = mix(col, col * 1.32 + vec3(0.05, 0.035, 0.0), cr * crest_k);
+		}
+		if (elev_k > 0.0) {
+			float e = clamp((wpos.y - h_lo) / max(h_hi - h_lo, 1.0), 0.0, 1.0);
+			col *= mix(vec3(1.0) - elev_k * vec3(0.3, 0.24, 0.1), vec3(1.0) + elev_k * vec3(0.14, 0.1, 0.0), e);
+		}
+	}
+	if (cut_r > 0.0) {
+		for (int i = 0; i < actor_count; i++) {
+			vec4 a = actors[i];
+			if (wpos.z > a.z + 0.3 && wpos.y > a.y + cut_h) {
+				vec3 av = (VIEW_MATRIX * vec4(a.xyz + vec3(0.0, 0.8 * a.w, 0.0), 1.0)).xyz;
+				float feet = (VIEW_MATRIX * vec4(a.xyz, 1.0)).y;
+				float dd = length(VERTEX.xy - av.xy) / (cut_r * a.w);
+				// 화면에서 발보다 아래(= 캐릭터 앞 땅)는 지우지 않는다 — 그 뒤는 땅속이라 빈 구멍만 보인다
+				if (dd < 1.0 && VERTEX.y > feet - 0.05) {
+					// 4×4 베이어 디더: 가장자리 0.7..1에서 차츰
+					int bi = int(mod(FRAGCOORD.y, 4.0)) * 4 + int(mod(FRAGCOORD.x, 4.0));
+					float bayer = (BAYER4[bi] + 0.5) / 16.0;
+					if (smoothstep(1.0, 0.7, dd) > bayer) {
+						discard;
 					}
 				}
 			}
@@ -248,5 +308,13 @@ void fragment() {
 			col *= 1.0 - canopy_dark * band * (1.0 - hole * 0.85);
 		}
 	}
-	ALBEDO = col * COLOR.rgb * shade_gain * (dark_on ? texture(dark_tex, wpos.xz / dark_size).r : 1.0);
+	vec3 shade = COLOR.rgb;
+	if (rock_on && rock_post > 0.0) {
+		// 바위 면 음영: 울퉁불퉁한 법선이 만든 흐린 얼룩 대신 몇 단계로 끊은 면 — 도트 그림의 바위 덩어리처럼(2026-12-19)
+		float rwv = max(smoothstep(0.58, 0.38, normalize(wnormal).y), smoothstep(0.14, 0.4, UV.x));
+		float l = mix(rock_flat, COLOR.r, rock_amp);
+		l = (floor(l * rock_post + 0.5)) / rock_post;
+		shade = mix(shade, vec3(l), rwv);
+	}
+	ALBEDO = col * shade * shade_gain * (dark_on ? texture(dark_tex, wpos.xz / dark_size).r : 1.0);
 }

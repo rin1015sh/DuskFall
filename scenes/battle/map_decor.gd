@@ -91,6 +91,12 @@ func _build_props() -> void:
 			_build_cliff_decor()
 		_build_climb_art()
 		for n: Node3D in mv._prop_cells:
+			if _over_drop(n):
+				# 절벽 마루에 선 소품: 그늘 판이 허공에 떠 아래 바위 면에 검은 얼룩으로 보인다(2026-12-19) — 그림자를 뺀다
+				var cs := n.get_node_or_null("CastShadow")
+				if cs != null:
+					cs.free()
+				continue
 			if String(n.get_meta("kit_layer", "")) == "stand" and n.get_meta("kit_id", "") != "ladder" and float(n.get_meta("alpha", 1.0)) >= 0.75:
 				_blob_shadow(n)
 	mv._prof("cliff_climb_blob")
@@ -109,6 +115,17 @@ func _make_translucent(node: Node3D, a: float) -> void:
 		for ch: Node in node.get_children():
 			if ch != sp:
 				ch.queue_free()
+
+
+## 소품 남동쪽(그림자 쪽) 1.4칸 안에서 땅이 0.35유닛 넘게 꺼지나(절벽 마루·가파른 비탈)
+func _over_drop(n: Node3D) -> bool:
+	var l := TerrainNatural.SUN.normalized()
+	var away := -Vector2(l.x, l.z).normalized()
+	var p := Vector2(n.position.x, n.position.z)
+	for t: float in [0.35, 0.7, 1.05, 1.4]:
+		if n.position.y - mv.ground_at(p + away * t) > 0.35:
+			return true
+	return false
 
 
 ## 서 있는 소품 발밑 그림자(자연 지형): 그림 폭에 맞춘 부드러운 타원, 키가 클수록 햇빛 반대쪽(남동)으로 밀린다.
@@ -227,6 +244,8 @@ func _build_cliff_decor() -> void:
 					var along := (mv._rand(cell, d, side + 7) - 0.5) * 0.7
 					var edge_pt := Vector2(cell) + Vector2(0.5, 0.5) + Vector2(d) * (0.28 if side == 0 else -0.2)
 					var pt := edge_pt + Vector2(absf(d.y), absf(d.x)) * along
+					if mv.natural.steep_at(pt) > 0.35:
+						break  # 여러 칸에 걸친 가파른 바위 면 한가운데(높은 지형) — 마루·발치에만
 					_add_prop(row[0], row[1], Vector3(pt.x, mv.ground_at(pt), pt.y), cell, {"flip": mv._rand(cell, d, 3) < 0.5})
 					break
 

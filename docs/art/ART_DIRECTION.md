@@ -118,6 +118,7 @@
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
 | 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` (외형: `--hairs=hair_long,hair_braid --body=body_f --hair_color=#d8c27a --beard=`, 줄마다 눈 `--eyes=`·수염 `--beards=`) | 인형 동작·장비·머리 모양 손볼 때 |
 | 인형 동작 도트 점검 | doll_sheet 시트(`--scale=1 --frames=8 --dirs=0,2,3,1`) → 외톨이 점·1도트 구멍·창 가장자리 잘림 목록 | `python3 tools/doll_check.py <png> idle,walk [--diag]` (8방향 시트 `--dirs=0,5,2,7,3,6,1,4`면 `--dirs8`) | 동작 키·무기 모양·인형 창 크기 손본 뒤 |
+| 자연 절벽 바위 | tools/make_cliff_rock.py → assets/pixel_decor/cliff_rock.png | `python3 tools/make_cliff_rock.py` | 맵 art.cliff_rock cliff_* 그림 손볼 때 |
 | 무기 스킬 동작 | tools/skill_motions.py의 동작 표 → data/rules/body_templates.json 보통 체형 doll_anims(wa_* + 근접 _2h) | `python3 tools/skill_motions.py` (`--check` = 빠진 액션만) | 무기 액션 추가·스킬 동작 손볼 때(tests/test_skill_motions.gd가 빠진 동작·박자를 잡는다) |
 | 눈 모양 시트(외형) | tools/make_eyes.py 안 도트 문자 → assets/ui/creation/eyes.png(열쇠 색 — 초상이 눈 색으로 칠함, 가져오기 무손실 compress/mode=0) | `python3 tools/make_eyes.py` 후 `godot --headless --path . --import` | 눈 모양 추가·수정(appearance.json eye_styles cell과 순서 맞춤) |
 | 외형 확인 시트(초상) | appearance.json → png(머리 모양 전부·눈 전부·수염 전부) | `godot --headless --path . -s res://tools/appearance_sheet.gd -- --out=<png> --species=elf --body=body_f` | 외형 데이터·초상 손볼 때 |
@@ -132,6 +133,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-19 | 높이 읽힘: 자연 절벽은 새 도트 바위 그림(지층·절리 — cliff_warm·gray·dark, tools/make_cliff_rock.py), 카메라 쪽 절벽 면 채움 빛, 바위 음영 단계 끊기, 마루 턱 밝은 테, 낮은 곳 서늘·어둡게(빛 판), 높은 지형 가림은 캐릭터 둘레 걷어 내기 | 시험 맵 캡처: 키트 벽면 바위가 벽돌·검은 얼룩으로, 남쪽 절벽 면이 늘 해를 등져 검은 구멍처럼, 고원 윗면과 아래 들이 같은 초록이라 높이가 안 읽혔다 |
 | 2026-11-26 | 참고 화풍처럼 격자가 드러나지 않게 어우러진 깔끔한 도트, 새 그림 추가 허용, 시간대·분위기 그대로(→ 2026-11-30에 시간대·분위기는 해질녘으로 바뀜) | 사용자 첨부 참고 |
 | 2026-11-27 | 몬스터만 지형 도트보다 2배 촘촘 | 반실사 원화를 줄이면 형체가 뭉개짐 |
 | 2026-11-28 | 물은 반사만(반짝임 점 없음), 물결 줄무늬 | 사용자 확인 |

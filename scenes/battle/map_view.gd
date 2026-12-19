@@ -12,10 +12,12 @@ extends Node3D
 ## - 소품: 맵 데이터 art.props(키트 물건 — 서 있는 것은 세운 판, 바닥 무늬는 눕힌 판). 규칙 물체(기름통 등)는 art 키 또는 기본 그림.
 ## - 표면·구름: 키트 바닥(물·얼음·진흙 — overlay.gdshader가 가장자리를 웅덩이처럼 흔듦)·불꽃 애니메이션·얼룩·안개로 그린다(규칙 상태를 그리기만).
 ## - 자연 지형(art.terrain = "natural", terrain_natural.gd): 높이 차 1단계 이하 이웃끼리는 부드러운 언덕, 2단계 이상은 바위 절벽
-##   (art.cliff_rock = 키트 벽면 바위 그림 wall_<값>: cave·sandstone). 절벽 위·아래에 풀·바위를 흩고(art.cliff_decor = false로 끔),
+##   (art.cliff_rock = 키트 벽면 바위 그림 wall_<값>: cave·sandstone, 또는 자연 절벽 도트 그림 cliff_warm·cliff_gray·cliff_dark). 절벽 위·아래에 풀·바위를 흩고(art.cliff_decor = false로 끔),
 ##   오르기 지점(climb) 칸의 보이는 절벽 면에 사다리(art.climb_art = ladder·vines)를 세운다. 규칙 높이는 그대로(칸 가운데 = 규칙 높이).
 ## - 빛: 규칙의 빛 단계로 정점 색을 어둡게(칸 모서리마다 이웃 평균). 캐릭터를 가리는 앞쪽 벽·절벽은 체크무늬로 비친다.
 
+const CLIFF_ROCK_TEX := "res://assets/pixel_decor/cliff_rock.png"
+const CLIFF_ROCKS: Array[String] = ["cliff_warm", "cliff_gray", "cliff_dark"]
 const V := preload("res://scenes/battle/view3d.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
@@ -114,6 +116,8 @@ const RUIN_H := 1.0
 ## 그림 도트 밀도(칸당 도트, 0 = 도트 아님). 도트 화면이 켜지면 battle_scene이 정한다(assets/pixel_kit = 32).
 ## 바닥 경계를 이 격자에 맞추고, 흩뿌림 장식 크기도 도트에 맞춘다.
 static var art_dots := 0.0
+## 높이 색(자연 지형 — h_lo, h_hi, 세기): 도트 화면 빛 판이 낮은 곳을 서늘하고 어둡게(terrain_natural.relief_params)
+var _elev := Vector3.ZERO
 
 var grid: Node
 var map: Dictionary = {}
@@ -217,9 +221,22 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 		_prof("natural_mesh")
 		var fm: ShaderMaterial = _mats["floors"]
 		fm.set_shader_parameter("rock_on", true)
-		fm.set_shader_parameter("rock_tex", kit._sheet("wall_faces"))
-		fm.set_shader_parameter("rock_frame", Vector4(float(rock_f[0]), float(rock_f[1]), float(rock_f[2]), float(rock_f[3])))
-		fm.set_shader_parameter("rock_atlas", _sheet_size("wall_faces"))
+		var cr := String(art().get("cliff_rock", "cave"))
+		if CLIFF_ROCKS.has(cr):
+			# 자연 절벽 도트 그림(tools/make_cliff_rock.py — 지층·절리, 2026-12-19)
+			fm.set_shader_parameter("rock_tex", load(CLIFF_ROCK_TEX))
+			fm.set_shader_parameter("rock_frame", Vector4(256.0 * CLIFF_ROCKS.find(cr), 0.0, 256.0, 160.0))
+			fm.set_shader_parameter("rock_atlas", Vector2(768.0, 160.0))
+		else:
+			fm.set_shader_parameter("rock_tex", kit._sheet("wall_faces"))
+			fm.set_shader_parameter("rock_frame", Vector4(float(rock_f[0]), float(rock_f[1]), float(rock_f[2]), float(rock_f[3])))
+			fm.set_shader_parameter("rock_atlas", _sheet_size("wall_faces"))
+		var rel: Dictionary = natural.relief_params(art())
+		_elev = Vector3(rel["h_lo"], rel["h_hi"], rel["elev_k"])
+		if art_dots > 0.0:
+			rel["elev_k"] = 0.0  # 도트 화면은 빛 판(pixel_light)이 소품·인형까지 한꺼번에 — 바닥만 두 번 먹지 않게
+		for k: String in rel:
+			fm.set_shader_parameter(k, rel[k])
 	var rim_mat := StandardMaterial3D.new()
 	rim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	rim_mat.vertex_color_use_as_albedo = true
@@ -489,6 +506,7 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	lighting = {"glow": _l_glow_tex, "info": _l_info_tex, "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
 	lighting["patch"] = _patch_strength()
 	lighting["grade"] = _grade_strength()
+	lighting["elev"] = _elev
 	lighting_version += 1
 	# 물 그림 층(그림자·빛 반짝임)도 같은 빛 지도를 본다
 	var om: ShaderMaterial = _mats.get("floors_overlay")

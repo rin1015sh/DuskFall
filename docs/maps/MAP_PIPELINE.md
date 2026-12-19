@@ -45,6 +45,7 @@
 | 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별, `--pf_live=1` 시간에 따라 걷기 — 파티 따라오기·순찰 포함) |
 | 자연 지형 미리 굽기(첫 로딩 — 2026-12-13) | `godot --headless --path . -s res://tools/bake_terrain.gd [-- --map=<id>]` → data/terrain_cache(맵 높이·벽이나 terrain_natural.gd를 바꾸면 다시 — 낡으면 test_terrain_cache 실패) |
 | 게임 화면 연기 시험(나누기·고치기 전후 비교) | `godot --headless --path . -s res://tools/scene_smoke.gd -- --autoplay --seed=7 --fast` — 판정 기록 해시·라운드·HP (몇십 초) |
+| 자연 절벽 바위 그림 다시 굽기 | `python3 tools/make_cliff_rock.py` → assets/pixel_decor/cliff_rock.png(cliff_warm·gray·dark) |
 | 실제 화면 | `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30` |
 
 밸런스 목표: 단순 AI 시뮬레이션 승률 80%↑(플레이어는 접근로를 고르니 더 잘한다). 같은 AI 기준: 예시 전투 1 100%, hill_path 50%.
@@ -75,6 +76,7 @@
 | 2026-12-18 | 꼭 지나야 하는 장면(헌납의 밤)은 지형으로 길을 하나로 — 높이 4 절벽 능선에 동문 협로 하나 | 스토리보드 "동문이 경계로 가는 유일한 길" — 플래그로 막지 않고 땅으로 |
 | 2026-12-18 | 2막 그림자 구역은 빛 층이 아니라 칸 플래그 shadow(화면은 조금만 어둡게) | 해질녘 밝음 맵에 어스름을 넓게 깔면 검게 보임 — 사용자 결정 |
 | 2026-12-18 | 아직 없는 맵으로 가는 출구는 표지판만 두고 이동 칸은 그 맵이 생길 때 | 검증이 없는 맵 이동을 막음 |
+| 2026-12-19 | **맵 전면 개편**: 이야기 맵 8장을 자연 지형 층(terrain — 봉우리·능선·고원·골짜기·터 닦기·침식)으로 다시 짓는다. 높이 0~16, 지형 가림은 걷어 내기, 지하·실내는 엔진 다층 칸, 잿개울 골짜기부터 시범 | 사용자: 맵이 평면적이고 장식만 억지로 채운 느낌 — BG3급 입체 지형(전면 개편 지시문) |
 | 2026-12-13 | 자연 지형 계산은 미리 구워 게임에 넣는다(data/terrain_cache — tools/bake_terrain.gd, 높이·벽을 바꾸면 다시) | 첫 로딩 13 → 7초. 사용자가 셋(C#·GDExtension·미리 굽기) 중 고르기를 맡김 — 웹·아이패드 대상이라 C#·GDExtension은 위험 |
 
 ## 6. 맵 목록

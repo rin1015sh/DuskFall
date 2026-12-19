@@ -79,3 +79,10 @@
   꽃은 무리로(_build_scatter 꽃 얼룩), 인형 테두리 빛(doll.gdshader rim·rim_col), 접지 그림자 두 단, 갑옷 위 클래스 색 허리띠, 얼굴 초상 = scenes/ui/pixel_portrait.gd(ui_style.portrait_tex 작은 영역),
   키트 변환 BLADE_LIFT·TREE_LIFT(tools/pixelize_kit.py). tests/test_art_pass.gd.
 
+- 높이 읽힘(2026-12-19 맵 전면 개편 — 자연 지형, terrain_natural.relief_params → floor.gdshader, 맵 art.relief {키: 값}로 덮어씀):
+  ① 높이 색: 낮은 곳일수록 서늘하고 어둡게(도트 화면은 pixel_light 곱하기 판 `elev` = (가장 낮은 바닥, 가장 높은 바닥, 세기) — 소품·인형까지, 3D 화면은 바닥 셰이더 elev_k). 세기 = 바닥 높이 폭/10(0.3~1).
+  ② 마루 턱: 정점 UV.y = 평평한 점 0.4유닛 안에 0.45↑ 꺼지는 이웃(terrain_natural._crest) → 밝고 따뜻한 테(crest_k). UV.x = 다듬은 가파름 — 바위 그림 무게가 법선만 보지 않게(울퉁불퉁한 면의 누운 조각마다 바닥 그림 얼룩이 생겼다).
+  ③ 바위 면: 자연 절벽 도트 그림 `art.cliff_rock` = cliff_warm·cliff_gray·cliff_dark(assets/pixel_decor/cliff_rock.png — tools/make_cliff_rock.py, 지층 띠·절리·턱 빛), 옛 키트 벽면(cave·sandstone)은 벽돌 줄눈·얼룩이 그대로 보여 새 맵에는 쓰지 않는다.
+  바위 음영은 rock_post 단계로 끊고(흐린 얼룩 대신 면), 남쪽(카메라 쪽)을 보는 면은 채움 빛 FILL_K(해를 등져 늘 검던 절벽 면), 바위 면에는 드리운 그림자·오목 그늘을 덜 겹친다. 층리 금 strata_k.
+  절벽 마루에 선 소품은 그늘 판이 허공에 떠 바위 면에 얼룩이 되므로 드리운 그림자·발밑 그림자를 뺀다(map_decor._over_drop). 절벽 장식은 가파른 면 한가운데에 놓지 않는다.
+  ④ 가림 걷어 내기(cut_r 1.6, cut_h 0.6): 파티 편 캐릭터보다 남쪽·발보다 0.6 넘게 높은 지형은 캐릭터 몸 둘레 화면 원에서 지운다(가장자리 4×4 베이어 디더). 화면에서 발보다 아래(캐릭터 앞 땅)는 지우지 않는다 — 그 뒤는 땅속이라 빈 구멍. 남은 가림은 실루엣(xray).

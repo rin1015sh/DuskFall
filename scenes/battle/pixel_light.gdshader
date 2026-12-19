@@ -30,6 +30,8 @@ uniform float vignette = 0.22;
 uniform float patch_k = 0.0;
 uniform float patch_scale = 18.0;  // 덩어리 크기(칸)
 uniform float glow_gain = 0.42;
+// 높이 색(자연 지형, 2026-12-19): (가장 낮은 바닥, 가장 높은 바닥, 세기) — 낮은 곳일수록 서늘하고 어둡게(골짜기 그늘·안개). 곱하기 판이라 어둡게만.
+uniform vec3 elev = vec3(0.0);
 // 효과 광원(pixel_view.set_dyn_lights): xy = 세계 x·z, z = 반지름(칸), w = 세기 / 색
 uniform vec4 dyn_pos[8];
 uniform vec4 dyn_col[8];
@@ -196,6 +198,10 @@ void fragment() {
 				float flo = smoothstep(0.88, 0.96, nrm.y);
 				float ao = flo > 0.0 ? contact_ao(SCREEN_UV, w, nrm, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX) * flo : 0.0;
 				outc *= mix(vec3(1.0), shade_ao, ao * ao_k);
+			}
+			if (elev.z > 0.0) {
+				float e = clamp((w.y - elev.x) / max(elev.y - elev.x, 1.0), 0.0, 1.0);
+				outc *= mix(vec3(1.0) - elev.z * vec3(0.34, 0.28, 0.14), vec3(1.0), sqrt(e));
 			}
 			if (patch_k > 0.0) {
 				vec3 gl = texture(glow_tex, uv).rgb;

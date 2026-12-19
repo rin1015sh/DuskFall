@@ -14,3 +14,7 @@
 
 
 - scatter `avoid_floors`(2026-12-19): 이 바닥 그림 칸은 비운다 — 장식이 길(floor_dirt·floor_cobble·ground_hardpan)을 막지 않게. 마을·캠프처럼 바닥 자체가 흙길 그림인 곳은 빈 목록.
+- 자연 지형 층 `terrain`(2026-12-19 맵 전면 개편 — scripts/rules/map_terrain.gd): 실수 높이 밭 = base + 잡음 기복(noise amp·scale) + 요소(peak 봉우리·ridge 능선(마루가 오르내림)·plateau 고원(올리기만, soft 작을수록 절벽)·
+  flat 터 닦기(올리고 내림, 침식 안 받음 — 마을·밭·건물 터)·valley 골짜기(시작 → 끝 높이로 내려감)·basin 분지), 요소 좌표는 warp칸만큼 잡음으로 흔듦 → 열 침식(erode passes·talus) → 반올림해 0~16.
+  paint {ground·steep(아래로 2단계↑ 꺼지는 칸)·scree(2단계↑ 높은 이웃이 있는 발치)·high{above}·low{below}}로 경사·높이별 재질, climb 오르기 지점. 길(path grade)·강(river)은 이 층 뒤에 두면 깎고 메운다.
+  시험 tests/test_map_terrain.gd.

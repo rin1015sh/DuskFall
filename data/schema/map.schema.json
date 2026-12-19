@@ -1544,11 +1544,57 @@
               "stamp",
               "flags",
               "light",
-              "scatter"
+              "scatter",
+              "terrain"
             ]
           },
           "note_ko": {
             "type": "string"
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "mode": {
+            "enum": [
+              "set",
+              "add"
+            ]
+          },
+          "warp": {
+            "type": "number",
+            "minimum": 0
+          },
+          "noise": {
+            "type": "object"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "peak",
+                    "ridge",
+                    "plateau",
+                    "flat",
+                    "valley",
+                    "basin"
+                  ]
+                }
+              }
+            }
+          },
+          "erode": {
+            "type": "object"
+          },
+          "paint": {
+            "type": "object"
           },
           "points": {
             "type": "array",
@@ -1673,7 +1719,7 @@
             "type": "boolean"
           },
           "base": {
-            "type": "integer",
+            "type": "number",
             "minimum": 0
           },
           "flags": {
