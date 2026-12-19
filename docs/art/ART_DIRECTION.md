@@ -123,6 +123,7 @@
 | 눈 모양 시트(외형) | tools/make_eyes.py 안 도트 문자 → assets/ui/creation/eyes.png(열쇠 색 — 초상이 눈 색으로 칠함, 가져오기 무손실 compress/mode=0) | `python3 tools/make_eyes.py` 후 `godot --headless --path . --import` | 눈 모양 추가·수정(appearance.json eye_styles cell과 순서 맞춤) |
 | 외형 확인 시트(초상) | appearance.json → png(머리 모양 전부·눈 전부·수염 전부) | `godot --headless --path . -s res://tools/appearance_sheet.gd -- --out=<png> --species=elf --body=body_f` | 외형 데이터·초상 손볼 때 |
 | 아이템 도트 아이콘(32×32) | 모두 2D 도트: 장비 = 외형 데이터(scenes/ui/icon_weapon.gd·icon_ranged.gd·icon_wear.gd), 나머지 = 종류 틀(scenes/ui/icon_paint.gd·icon_food.gd) → assets/icons/items.png + items.json(가져오기 무손실 compress/mode=0) | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/icon_bake.tscn` (미리보기 `-- --only=a,b --preview=<png> --scale=4`, `--cat=food`) | 아이템 추가·장비 외형·틀 손볼 때(tests/test_item_icons.gd가 빠진 것을 잡는다) |
+| 스타일 실험실(화풍 견본 4기법) | tools/style_lab(make_textures.py 도트 재질 → tex/, 디오라마 style_lab.tscn) → docs/art/samples/style_lab | `python3 tools/style_lab/make_textures.py` 후 `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/style_lab/style_lab.tscn -- --tech=hd2d\|cel\|paint\|hybrid --time=dusk\|night --cam=11,9 [--zoom=0.55] --out=<png>` | 화풍 기법 비교·고친 뒤 다시 볼 때 |
 | 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
 
 키트에 새 에셋 더하기·다시 굽기: [docs/from_dungeon_and_stone/DUNGEON_KIT.md](../from_dungeon_and_stone/DUNGEON_KIT.md) 4절.
