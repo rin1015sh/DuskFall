@@ -6,6 +6,12 @@
 
 ## 2026-12-19
 
+### 유적 지형 풀 = 원래 키트 풀
+- 무엇: 사용자 "잔디 질감이 너무 자글자글" → 조용한 얼룩 판은 "더 별론데. 원래 쓰던것과 같은 느낌으로" → 유적 지형 grass·grass_dry를 원래 쓰던 키트 바닥 그림(pixel_kit floors.webp ground_grass a·b·dry)으로.
+  make_ruin_textures.py kit_grass(--out일 때): 키트 그림은 2×2 도트라 반으로 줄여 32도트/칸, a b / b a로 붙여 256 = 8칸(tex_units 8 그대로).
+- 확인: 잿개울 골짜기·바르탄 장원 캡처(game_grass_kit.png), 테스트 1104 통과, 검증 경고 3(전부터 있던 바르탄).
+- 남은 것: 이끼(moss)·흙 등 다른 바닥은 새로 그린 그대로 — 자글거리면 같은 식으로 키트 그림으로.
+
 ### 유적 화풍 게임 적용 4단계 — 나머지 맵 7장
 - 무엇: 사용자 'ㄱㄱ' → fallen_watch·ember_road·vartan_march·amber_fields·house_of_evening·camp·hill_path를 유적 지형·청록 물로.
   dress_maps.py에 Snap(대충 준 자리 → 가장 가까운 빈 평지 칸, 길 위 안 됨, 다시 돌려도 같은 자리 — 막았던 칸은 둘레 높이로 되돌려 보고 고름), map_cells.gd에 길 바닥(=) 글자.

@@ -404,6 +404,21 @@ def sand(size=64):
     save("sand", paint(clean(np.clip(lv, 0, 3)), SAND))
 
 
+KIT_FLOORS = os.path.join(ROOT, "..", "..", "..", "assets", "pixel_kit", "floors.webp")
+
+
+def kit_grass():
+    """게임 풀 = 원래 쓰던 키트 바닥 그림(도트 변환본 floors.webp, 2026-12-19).
+    키트 칸 그림은 256도트 = 4칸에 2×2 도트라 반으로 줄이면 32도트/칸. 두 갈래(a·b)를 a b / b a로 붙여 256 = 8칸."""
+    im = Image.open(KIT_FLOORS).convert("RGB")
+    fr = lambda x, y: im.crop((x, y, x + 256, y + 256)).resize((128, 128), Image.NEAREST)
+    for name, a, b in [("grass", (1280, 768), (1536, 768)), ("grass_dry", (1792, 768), (1792, 768))]:
+        fa, fb = fr(*a), fr(*b)
+        t = Image.new("RGB", (256, 256))
+        t.paste(fa, (0, 0)); t.paste(fb, (128, 0)); t.paste(fb, (0, 128)); t.paste(fa, (128, 128))
+        t.convert("RGBA").save(os.path.join(OUT, name + ".png"))
+
+
 def flat(name, c):
     save(name, np.tile(hx(c), (4, 4, 1)))
 
@@ -413,6 +428,8 @@ def main():
     flag(); cobble(); grass(BIG); grass_dry(BIG); moss(BIG); dirt(BIG); rock(); rock_top(BIG); masonry(); block_top(); carved()
     leaf_card("leaves_red", RED, 151); leaf_card("leaves_green", LEAF, 152); leaf_card("leaves_dark", MOSS, 153)
     ivy_card(); fern(); bark(); sand(BIG)
+    if BIG > 64:
+        kit_grass()
     flat("iron", "#2a2a2e"); flat("ember", "#ffb050"); flat("void", "#0a0c0e")
     print("재질", len(os.listdir(OUT)))
 

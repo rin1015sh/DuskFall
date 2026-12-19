@@ -27,7 +27,7 @@
   그림 높이와 규칙 높이가 다른 칸은 `art.ruin_under` {"x,y": [높이, 재질 키]}(다리 밑 물 등 — top_h·top_key), 물 판 높이·정보 텍스처 높이는 map_view.vis_height(c). 규칙 쪽 막힘(기둥·석상·나무 impassable)과 빛(light_sources)은 맵 데이터가 따로 가진다.
   기존 맵 옮기기(4단계, 2026-12-19): tools/style_lab/ruin/dress_maps.py가 맵 JSON에 art.terrain ruin·art.water·art.ruin_build·막는 칸(art.ruin_block + flags impassable)을 쓴다 — 자리 점검은 tools/map_cells.gd 칸 글자(벽·막힘·물·오르기·물체·소품·생물 자리·맵 데이터가 쓰는 칸이면 멈춤). 잿개울 밖 맵은 대충 준 자리에서 가장 가까운 빈 평지 칸으로 붙인다(Snap — 둘레 1칸이 같은 높이, 길(=) 위는 안 됨, 다시 돌려도 같은 자리).
   옮긴 맵(2026-12-19): ashbrook_vale·fallen_watch·ember_road·vartan_march·amber_fields·house_of_evening·camp·hill_path. 자연 지형으로 남은 것은 시험 맵 forest_ford·terrain_presets_demo(자연 지형 테스트·굽기 테스트가 씀).
-  키트 소품(어두운 돌)과 섞인 맵은 `art.ruin_prop_gain`(ashbrook 0.72)으로 소품 재질만 복제해 어둡게(mv._mats "rt_p_<키>" — 어둠·비침이 같이 찾음). 바닥 재질 그림은 256도트 = 8칸(재질 tex_units = 그림 폭/32 — 2칸마다 되풀이가 넓은 맵에서 칸 격자로 읽혔다), 큰 얼룩(macro) 한 단계.
+  키트 소품(어두운 돌)과 섞인 맵은 `art.ruin_prop_gain`(ashbrook 0.72)으로 소품 재질만 복제해 어둡게(mv._mats "rt_p_<키>" — 어둠·비침이 같이 찾음). 바닥 재질 그림은 256도트 = 8칸(재질 tex_units = 그림 폭/32 — 2칸마다 되풀이가 넓은 맵에서 칸 격자로 읽혔다), 큰 얼룩(macro) 한 단계. 풀·마른 풀(grass·grass_dry)만은 원래 키트 바닥 그림(pixel_kit floors.webp ground_grass)을 옮겨 씀(make_ruin_textures.py kit_grass — 2026-12-19).
   물 색 맵은 물·깊은 물이 맞닿은 곳을 물가로 치지 않는다(overlay — 둘째로 센 표면도 물이면 margin을 넓힘; 강 가운데 밝은 테 줄).
   짓기 시간: 1/S 격자점 흔들기 기억(덩어리마다)·칸 미리 계산(_prep — 높이·재질 번호·표시 배열)·둘레 칸이 높이·재질 같으면 흔들지 않음(평지 3×3 칸 = 네모 하나 _uniform9)·더 높은 이웃 없으면 _ao 건너뜀 — ashbrook 244×140 지형 18.8 → 9.2초(헤드리스), 화면 만들기 14.1초 = 자연 지형 미리 굽기와 같음.
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
