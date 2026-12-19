@@ -90,7 +90,8 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 	# (칸 정수 높이로 재면 완만한 비탈의 1단계 턱마다 네모난 그늘 띠가 생긴다)
 	for c: Vector2i in mv.grid.all_cells():
 		var wall: bool = mv.grid.has_flag(c, "wall")
-		if mv._veil.has(c) or (mv.natural != null and not wall):
+		# 유적 지형도 같다 — 칸 높이로 잰 그늘은 칸 모양 계단이 보인다(절벽 면은 ruin_terrain 셰이더가 면 방향으로 그늘진다)
+		if mv._veil.has(c) or ((mv.natural != null or mv.ruin_t != null) and not wall):
 			tops[mv._ci(c)] = -INF
 		else:
 			tops[mv._ci(c)] = mv.surround_b._vis_top(c) if wall else float(mv.grid.height(c))
@@ -130,7 +131,11 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 
 
 func _dark_mats() -> Array:
-	return [mv._mats.get("floors"), mv._mats.get("wall_tops"), mv._mats.get("wall_faces"), mv._mats.get("ruin_tops"), mv._mats.get("floors_overlay")]
+	var out: Array = [mv._mats.get("floors"), mv._mats.get("wall_tops"), mv._mats.get("wall_faces"), mv._mats.get("ruin_tops"), mv._mats.get("floors_overlay")]
+	for k: String in mv._mats:
+		if k.begins_with("rt_"):
+			out.append(mv._mats[k])  # 유적 지형 재질(terrain_ruin)
+	return out
 
 
 func _init_dark_tex() -> void:

@@ -1,0 +1,94 @@
+// 유적 지형(맵 art.terrain = "ruin", terrain_ruin.gd — 2026-12-19, 유적 실험실 견본 6을 게임으로):
+// 도트 재질(assets/ruin_tex — 1유닛 = 32도트)을 세계 좌표 삼면 투영으로, 빛 없음(unshaded) — 해 음영은 여기서 직접(면 법선 · 해 방향, 단계로 끊음),
+// 드리운 그림자·빛 웅덩이·깊이 어둠은 도트 화면 빛 판(pixel_light)이 소품·인형과 함께 얹는다.
+// edge_blend: 정점 알파 0인 가장자리를 3도트 덩이 잡음으로 잘라 아래 풀과 섞음(재질 경계가 칸 모양으로 안 보이게).
+// 어둠(dark_tex)·층 자르기(view_clip)·거울 카메라 버림·벽 앞 캐릭터 비침(cutaway)은 terrain.gdshader와 같다.
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+#include "res://scenes/battle/view_clip.gdshaderinc"
+
+uniform sampler2D tex : source_color, filter_nearest, repeat_enable;
+uniform float tex_units = 2.0;
+uniform int uv_mode = 0;          // 0 = 세계 좌표 삼면 투영, 1 = 그물 UV(담쟁이 판)
+uniform bool edge_blend = false;
+uniform vec3 sun = vec3(-0.6, 0.72, 0.3);
+uniform float sun_k = 0.45;      // 면 방향 음영 세기(평지 = 1)
+uniform float fill_k = 0.12;     // 카메라 쪽(남) 면 채움 빛
+uniform float wrap = 0.3;
+uniform int bands = 3;
+uniform float shade_min = 0.6;
+uniform float top_gain = 1.08;   // 해 받는 윗면(바닥)을 조금 밝게 — 견본 6의 밝은 판석
+uniform bool cutaway = false;
+uniform vec4 actors[24];
+uniform int actor_count = 0;
+uniform bool dark_on = false;
+uniform sampler2D dark_tex : filter_linear, repeat_disable;
+uniform vec2 dark_size = vec2(1.0);
+
+varying vec3 wpos;
+varying vec3 wnrm;
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+float h2(vec2 q) {
+	return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
+		discard;
+	}
+	vec3 n = normalize(wnrm);
+	if (!FRONT_FACING) {
+		n = -n;  // 뒷면이 보이는 면(모서리 깎기로 꺾인 바위 기둥 등) — 보이는 쪽 법선으로 음영(안 그러면 등진 면이라 검은 판)
+	}
+	if (INV_VIEW_MATRIX[2].y < 0.0 && n.y > 0.6) {
+		discard;  // 거울 카메라: 위를 보는 면은 아래서 안 보인다
+	}
+	vec3 an = abs(n);
+	vec2 uv;
+	if (uv_mode == 1) uv = UV;
+	else if (an.y > 0.55) uv = wpos.xz / tex_units;
+	else if (an.x > an.z) uv = vec2(wpos.z, -wpos.y) / tex_units;
+	else uv = vec2(wpos.x, -wpos.y) / tex_units;
+	vec4 c = texture(tex, uv);
+	if (c.a < 0.5) discard;
+	if (edge_blend) {
+		vec2 q = floor(wpos.xz * 32.0 / 3.0);
+		float nse = h2(q);
+		vec2 big = wpos.xz * 1.3;
+		float lo = sin(big.x * 2.1 + sin(big.y * 1.7) * 1.5) * 0.5 + 0.5;
+		if (COLOR.a < mix(nse, lo, 0.5) * 0.9 + 0.05) discard;
+	}
+	vec3 l = normalize(sun);
+	float ndl = (dot(n, l) + wrap) / (1.0 + wrap);
+	float flat_l = (l.y + wrap) / (1.0 + wrap);
+	float s = 1.0 + sun_k * (ndl - flat_l) + fill_k * max(0.0, n.z) * (1.0 - an.y);
+	if (bands > 0) {
+		s = floor(s * float(bands) * 2.0 + 0.5) / (float(bands) * 2.0);
+	}
+	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
+	vec3 col = c.rgb * COLOR.rgb * s;
+	if (dark_on) {
+		vec2 q = wpos.xz + (an.y < 0.6 ? n.xz * 0.5 : vec2(0.0));
+		col *= texture(dark_tex, q / dark_size).r;
+	}
+	ALBEDO = col;
+	if (cutaway && an.y < 0.6) {
+		for (int i = 0; i < actor_count; i++) {
+			vec4 a = actors[i];
+			if (wpos.z > a.z + 0.35) {
+				vec3 av = (VIEW_MATRIX * vec4(a.xyz, 1.0)).xyz;
+				vec2 d = VERTEX.xy - av.xy;
+				if (abs(d.x) < 0.42 * a.w && d.y > -0.3 && d.y < 1.6 * a.w) {
+					if (mod(floor(FRAGCOORD.x) + floor(FRAGCOORD.y), 2.0) < 1.0) {
+						discard;
+					}
+				}
+			}
+		}
+	}
+}

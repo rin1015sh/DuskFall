@@ -1,6 +1,7 @@
 """유적 실험실 도트 재질 — 1유닛 = 32도트, 색 덩이를 깨끗하게(홀로 선 1도트 지움), 재질마다 3~5색 계단.
 
 python3 tools/style_lab/ruin/make_ruin_textures.py  → tools/style_lab/ruin/tex/*.png
+python3 tools/style_lab/ruin/make_ruin_textures.py --out assets/ruin_tex  → 게임 유적 지형(scenes/battle/terrain_ruin.gd)
 색은 자연색 바탕(회록 돌·올리브 풀·황토 마른 풀·청록 담쟁이·붉은 잎). 장면 색 맞춤은 화면 끝 팔레트가 한다.
 """
 import os
@@ -8,7 +9,11 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+import sys
 OUT = os.path.join(ROOT, "tex")
+if "--out" in sys.argv:
+    OUT = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
+    os.makedirs(OUT, exist_ok=True)
 
 
 def hx(c):

@@ -1,0 +1,412 @@
+{
+ "schema": "map_v1",
+ "id": "sunken_ruin",
+ "name": {
+  "ko": "가라앉은 성소 협곡",
+  "en": "Sunken Sanctum Gorge"
+ },
+ "note_ko": "유적 지형 시범 맵(2026-12-19 — art.terrain ruin, 유적 실험실 견본 6). tools/style_lab/ruin/gen_game_map.py가 ruin_map.gd에서 만든다 — 손으로 고치지 말고 생성기를 고친다. 고리 단(물가 2·4·6·8)·뒤 바위벽 12·북쪽 회랑 단 8·가운데 섬·남쪽 협곡 출구, 계단 10곳(오르기 지점).",
+ "legend": {
+  "a": {
+   "material": "stone",
+   "height": 12
+  },
+  "b": {
+   "material": "grass",
+   "height": 12
+  },
+  "c": {
+   "material": "grass",
+   "height": 12
+  },
+  "d": {
+   "material": "grass",
+   "height": 10
+  },
+  "e": {
+   "material": "stone",
+   "height": 8
+  },
+  "f": {
+   "material": "grass",
+   "height": 8
+  },
+  "g": {
+   "material": "earth",
+   "height": 7,
+   "surface": "water"
+  },
+  "h": {
+   "material": "stone",
+   "height": 10
+  },
+  "i": {
+   "material": "grass",
+   "height": 8
+  },
+  "j": {
+   "material": "grass",
+   "height": 6
+  },
+  "k": {
+   "material": "grass",
+   "height": 4
+  },
+  "l": {
+   "material": "grass",
+   "height": 4
+  },
+  "m": {
+   "material": "stone",
+   "height": 2
+  },
+  "n": {
+   "material": "earth",
+   "surface": "water"
+  },
+  "o": {
+   "material": "grass",
+   "height": 2
+  },
+  "p": {
+   "material": "stone",
+   "height": 4
+  },
+  "q": {
+   "material": "grass",
+   "height": 6
+  },
+  "r": {
+   "material": "earth",
+   "height": 6
+  },
+  "s": {
+   "material": "grass",
+   "height": 8
+  },
+  "t": {
+   "material": "stone",
+   "height": 2
+  },
+  "u": {
+   "material": "stone",
+   "height": 1
+  }
+ },
+ "rows": [
+  "abbaaacbaabbabcbaabbbbbbaabcbaab",
+  "bbbbabcbaabbbbcbaaccbbbbabccbabb",
+  "bbccbcccbbccccccbbccbbccbcccbbcc",
+  "dbceeecbabffeeggggffeabfeefcbach",
+  "dddeeeeeeeeeeeggggeeeeeeeeeeeedh",
+  "ddffeeeeeefeeeggggfeeeffeeeeeehh",
+  "dhffeeffefffeeggggffeeffeeefehhh",
+  "ddhiiijjjjjklmnnnnoklkpqjrjsiidd",
+  "ddhiirjjjjkllmnnnnmkllkkrrjqiidd",
+  "dhsijjqpkkkootnnnnttootklkqqjidh",
+  "dhsjjqppkkttnnnnnnnnnnttkkpqjjhh",
+  "ddijjkkkmmonnnnnnnnnnnnomlkkrddh",
+  "dddjjkkmmnnnnnnnnnnnnnnnomkkrrdh",
+  "ddhqjkponnnnnnnnuunnnnnnnoppjjhh",
+  "ddhqjkkonnnnnnnuuuunnnnnnmkkjjhh",
+  "ddsjrlkmnnnnnnnuuuunnnnnnmlkjddd",
+  "dhhjrlktnnnnnnnuuuunnnnnmmkpjddd",
+  "sssjjkptnnnnnnnnuunnnnnnokppqjss",
+  "issjrkptmnnnnnnnnnnnnnnollpqjris",
+  "llkllkkkmmonnnnnnunnnnmmllkklllk",
+  "lkkkkkpklkttoonnunntomokkkppllkp",
+  "mottottomottootnnuttomtttottoott",
+  "mmtommommmtommnnnntommotomoommtt",
+  "mmtommommotommnnnnnmmmotmmmommot"
+ ],
+ "light": "bright",
+ "flags": [
+  {
+   "cell": [
+    5,
+    7
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    5,
+    10
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    6,
+    13
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    27,
+    7
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    27,
+    10
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    26,
+    13
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    10,
+    6
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    23,
+    6
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    7,
+    19
+   ],
+   "flags": [
+    "climb"
+   ]
+  },
+  {
+   "cell": [
+    24,
+    19
+   ],
+   "flags": [
+    "climb"
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "id": "gorge",
+   "rect": [
+    0,
+    0,
+    32,
+    24
+   ]
+  }
+ ],
+ "area_level": 1,
+ "spawns": [
+  {
+   "id": "fighter",
+   "cell": [
+    14,
+    22
+   ]
+  },
+  {
+   "id": "rogue",
+   "cell": [
+    15,
+    22
+   ]
+  },
+  {
+   "id": "cleric",
+   "cell": [
+    16,
+    22
+   ]
+  },
+  {
+   "id": "wizard",
+   "cell": [
+    17,
+    22
+   ]
+  },
+  {
+   "id": "isle_goblin",
+   "cell": [
+    16,
+    15
+   ],
+   "monster": "goblin_warrior",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "ruin_goblins"
+  },
+  {
+   "id": "terrace_goblin",
+   "cell": [
+    9,
+    11
+   ],
+   "monster": "goblin_warrior",
+   "facing": [
+    1,
+    1
+   ],
+   "faction": "ruin_goblins"
+  },
+  {
+   "id": "gallery_goblin",
+   "cell": [
+    20,
+    8
+   ],
+   "monster": "goblin_warrior",
+   "facing": [
+    0,
+    1
+   ],
+   "faction": "ruin_goblins"
+  }
+ ],
+ "source": "original",
+ "art": {
+  "terrain": "ruin",
+  "surround": false,
+  "wall": "cave",
+  "floors": {
+   "a": "ground_rock",
+   "b": "ground_grass",
+   "c": "ground_hardpan",
+   "d": "ground_grass",
+   "e": "floor_flag",
+   "f": "floor_wet",
+   "g": "ground_mud",
+   "h": "ground_rock",
+   "i": "ground_grass",
+   "j": "ground_grass",
+   "k": "ground_grass",
+   "l": "ground_hardpan",
+   "m": "floor_cobble",
+   "n": "ground_mud",
+   "o": "floor_wet",
+   "p": "floor_cobble",
+   "q": "ground_hardpan",
+   "r": "floor_dirt",
+   "s": "ground_hardpan",
+   "t": "floor_flag",
+   "u": "floor_flag"
+  },
+  "ruin_floor": {
+   "ground_mud": "sand"
+  },
+  "water": {
+   "col": "#4fb3a6",
+   "deep": "#0c4a52",
+   "k": 0.85,
+   "lift": 1.1
+  },
+  "ruin_cliff": [
+   "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+   "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+   "nnnnnnnnnnmmmmmmmmmmmmnnnnnnnnnn",
+   "nnnmmmnnnnmmmmnnnnmmmnnmmmmnnnnn",
+   "nnnmmmmmmmmmmmnnnnmmmmmmmmmmmmnn",
+   "nnmmmmmmmmmmmmnnnnmmmmmmmmmmmmnn",
+   "nnmmmmmmmmmmmmnnnnmmmmmmmmmmmnnn",
+   "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+   "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+   "nnnnnnnnnnnnnmnnnnnnnmmnnnnnnnnn",
+   "nnnnnnnnnnmnnnnnnnnnnnmmnnnnnnnn",
+   "nnnnnnnnnmnnnnnnnnnnnnnnnnnnnnnn",
+   "nnnnnnnnmnnnnnnnnnnnnnnnnnnnnnnn",
+   "nnnnnnnmnnnnnnnnmmnnnnnnnnnnnnnn",
+   "nnnnnnnmnnnnnnnmmmmnnnnnnnnnnnnn",
+   "nnnnnnnmnnnnnnnmmmmnnnnnnnnnnnnn",
+   "nnnnnnnnnnnnnnnmmmmnnnnnnnnnnnnn",
+   "nnnnnnnnnnnnnnnnmmnnnnnnnnnnnnnn",
+   "nnnnnnnnnnnnnnnnnnnnnnnmnnnnnnnn",
+   "nnnnnnnnmmnnnnnnnmnnnnmmnnnnnnnn",
+   "nnnnnnnnnnnnnnnnmnnnnnmnnnnnnnnn",
+   "nnnnnnnnnnnnnnnnnmnnnnmnnnnnnnnn",
+   "nnnnnnnnnmnnnnnnnnnnnnmnnnnnnnnn",
+   "mmnnnnnmmmmnnnnnnnnnnmmmnnnnnmmm"
+  ],
+  "ruin_stairs": [
+   [
+    5,
+    7,
+    "<"
+   ],
+   [
+    5,
+    10,
+    "<"
+   ],
+   [
+    6,
+    13,
+    "<"
+   ],
+   [
+    27,
+    7,
+    ">"
+   ],
+   [
+    27,
+    10,
+    ">"
+   ],
+   [
+    26,
+    13,
+    ">"
+   ],
+   [
+    10,
+    6,
+    "^"
+   ],
+   [
+    23,
+    6,
+    "^"
+   ],
+   [
+    7,
+    19,
+    "<"
+   ],
+   [
+    24,
+    19,
+    ">"
+   ]
+  ]
+ }
+}

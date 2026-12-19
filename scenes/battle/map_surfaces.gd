@@ -158,6 +158,13 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 	var om: ShaderMaterial = mv._mats["floors_overlay"]
 	om.set_shader_parameter("surf", mv._surf_tex)
 	om.set_shader_parameter("tints", tints)
+	var wa: Dictionary = mv.art().get("water", {})
+	if not wa.is_empty():  # 맵 물 색(유적 화풍 — overlay water_col·water_deep·water_k)
+		om.set_shader_parameter("water_col", Color(String(wa.get("col", "#47a89e"))))
+		om.set_shader_parameter("water_deep", Color(String(wa.get("deep", "#083842"))))
+		om.set_shader_parameter("water_k", float(wa.get("k", 0.8)))
+		var ev: Vector3 = mv.light_b.elev_from_grid()
+		om.set_shader_parameter("water_elev", Vector3(ev.x, ev.y, float(wa.get("lift", 0.8))))
 	var refl_a := PackedFloat32Array()
 	for i in 8:
 		refl_a.append(float(SURFACE_REFLECT.get(mv._palette[i], 0.0)) if i < mv._palette.size() else 0.0)

@@ -31,6 +31,9 @@ func _build_chunk(ch: Vector2i) -> void:
 
 func _build_chunk_inner(ch: Vector2i) -> void:
 	var rect := mv._chunk_rect(ch)
+	if mv.ruin_t != null:
+		_build_ruin_chunk(ch, rect)
+		return
 	var floors := MeshBuilder.new()
 	var tops := MeshBuilder.new()
 	var rtops := MeshBuilder.new()
@@ -64,6 +67,16 @@ func _build_chunk_inner(ch: Vector2i) -> void:
 			mv._mats["ruin_tops"] = rm
 		mv._chunk_mi(ch, "ruin").mesh = rtops.mesh()
 	mv._chunk_mi(ch, "face").mesh = faces.mesh()
+
+
+## 유적 지형(terrain_ruin): 재질 키마다 "rt_<키>" 그물 칸 — 이번에 없는 재질은 비운다
+func _build_ruin_chunk(ch: Vector2i, rect: Rect2i) -> void:
+	var meshes: Dictionary = mv.ruin_t.build_chunk(rect)
+	for k: String in meshes:
+		mv._chunk_mi(ch, "rt_" + k).mesh = meshes[k]
+	for kind: String in mv._chunks.get(ch, {}):
+		if kind.begins_with("rt_") and not meshes.has(kind.substr(3)):
+			(mv._chunks[ch][kind] as MeshInstance3D).mesh = null
 
 
 ## 칸 하나의 그물 조각을 덩어리 그물들에 더한다. a = [바닥·윗면·벽면 그림 크기, 벽면 정보, 윗면·벽면·절벽 조각, 칸 px]

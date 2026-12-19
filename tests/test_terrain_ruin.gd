@@ -1,0 +1,81 @@
+extends "res://tests/test_case.gd"
+## 유적 지형(art.terrain = "ruin", scenes/battle/terrain_ruin.gd — 2026-12-19): 규칙 높이는 그대로, 그림만 바위 기둥·쌓은 돌·계단.
+
+const MapView := preload("res://scenes/battle/map_view.gd")
+const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
+
+
+func _ruin_rows() -> Array:
+	return ["......", "......", "......", "......"]
+
+
+## 유적 지형 맵은 재질 키마다 rt_ 그물을 만들고, 옛 바닥 그물은 만들지 않는다.
+func test_ruin_chunk_meshes() -> void:
+	var g := make_grid(_ruin_rows(), "grass")
+	for x in 6:
+		g.set_height(Vector2i(x, 0), 3)
+		g.set_height(Vector2i(x, 1), 3)
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false}})
+	assert_true(view.ruin_t != null, "유적 지형")
+	assert_true(view.natural == null)
+	var d: Dictionary = view._chunks.get(Vector2i(0, 0), {})
+	assert_true(d.has("rt_rock"), "높이 3 절벽은 바위 기둥(기본 — 풀 윗면)")
+	assert_true(d.has("rt_grass"), "풀 윗면")
+	assert_false(d.has("floor"), "옛 바닥 그물 없음")
+	assert_true((d["rt_rock"] as MeshInstance3D).mesh.get_surface_count() > 0)
+
+
+## 바닥 높이는 칸 높이 그대로(윗면은 평평 — 흔들림은 가로만), 계단은 높은 쪽 끝 ~ 낮은 쪽 끝 비탈.
+func test_ruin_ground_and_stairs() -> void:
+	var g := make_grid(_ruin_rows(), "grass")
+	for x in 3:
+		for y in 4:
+			g.set_height(Vector2i(x, y), 4)
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "ruin_stairs": [[2, 1, "<"]]}})
+	assert_near(view.ground_at(Vector2(0.5, 2.5)), 4.0, 0.001, "평평한 윗면")
+	assert_near(view.ground_at(Vector2(4.5, 2.5)), 0.0, 0.001)
+	var hi: float = view.ground_at(Vector2(2.05, 1.5))
+	var mid: float = view.ground_at(Vector2(2.5, 1.5))
+	var lo: float = view.ground_at(Vector2(2.95, 1.5))
+	assert_true(hi > mid and mid > lo, "계단은 서쪽(오르는 쪽)이 높다")
+	assert_near(mid, 2.0, 0.01, "가운데 = 반 높이")
+	var d: Dictionary = view._chunks.get(Vector2i(0, 0), {})
+	assert_true(d.has("rt_masonry") and d.has("rt_block_top"), "계단 돌")
+
+
+## 절벽 종류: art.ruin_cliff 글자가 정하고, 없으면 박석·판석 윗면 = 쌓은 돌, 나머지 = 바위.
+func test_ruin_cliff_kind() -> void:
+	var g := make_grid(_ruin_rows(), "grass")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "ruin_cliff": ["mnnnnn"]}})
+	var rt: RefCounted = view.ruin_t
+	assert_eq(rt.cliff_kind(Vector2i(0, 0)), "m")
+	assert_eq(rt.cliff_kind(Vector2i(1, 0)), "n")
+	assert_eq(TerrainRuin.FLOOR_KEYS["floor_flag"], "flag")
+	assert_true("flag" in TerrainRuin.BUILT)
+
+
+## 시범 맵 sunken_ruin은 유적 지형이고 계단 칸은 오르기 지점이다(높이 2 차이를 걸어서 오르내림).
+func test_sunken_ruin_map_data() -> void:
+	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/sunken_ruin.json"))
+	assert_eq(String(m["art"]["terrain"]), "ruin")
+	var climbs := {}
+	for fl: Dictionary in m["flags"]:
+		if "climb" in fl["flags"]:
+			climbs[Vector2i(int(fl["cell"][0]), int(fl["cell"][1]))] = true
+	for s: Array in m["art"]["ruin_stairs"]:
+		assert_true(climbs.has(Vector2i(int(s[0]), int(s[1]))), "계단 %s는 오르기 지점" % [s])

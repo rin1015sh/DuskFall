@@ -14,6 +14,13 @@
   외곽선을 잡음으로 흔들고 그물을 다듬어 둥글고 울퉁불퉁한 가파른 바위 경사(floor.gdshader가 기울기로 바위 그림 `art.cliff_rock` = wall_cave 등을 섞음),
   절벽 위·아래 풀·바위 자동 장식(`art.cliff_decor`), 오르기 지점 절벽 면에 사다리(`art.climb_art`). 비탈은 이어진 칸 높이를 넓게 평균해 곧고 완만하게 그리고,
   캐릭터·소품·하이라이트는 그려진 바닥(map_view.ground_at)에 선다. 규칙 높이는 칸 정수 그대로. 그림자는 서남서 높은 햇빛 하나로(드리운 그림자·면 음영 — terrain_natural.SUN (-0.6, 0.72, 0.3), 2026-12-19 북서에서 바꿈. 지형 그늘·벽 그림자(map_light)·소품 드리운 그림자(kit3d.set_cast_transform)·장식 모두 이 상수를 읽음 — 바꾸면 tools/bake_terrain.gd로 다시 굽기, 소스가 바뀌면 옛 .bin을 먼저 지움).
+  유적 지형(맵 `art.terrain: "ruin"`, 2026-12-19 — scenes/battle/terrain_ruin.gd, 유적 실험실 견본 6): 규칙 높이는 블록 지형 그대로(ground_at = 칸 높이, 계단만 비탈), 그림은
+  윗면 칸을 3×3으로 나눠 공유 잡음으로 가로 흔들고(AMP 0.18) 꼭짓점 둘레 가장 높은 칸이 하나·셋이면 모서리를 0.3 깎음, 높은 이웃 밑 그늘(정점 색), 다른 재질 이웃 쪽 가장자리는 풀 밑깔개 위에 덩이 모양으로 잘라 섞음(edge_blend).
+  절벽 종류 `art.ruin_cliff`(줄마다 n·m) — 없으면 박석·판석 윗면이면 쌓은 돌(m), 나머지 쪼개진 바위 기둥(n — 윗면 가장자리 꺾은선을 따라 판 2~3개, 앞뒤 들쭉·깎은 윗 모서리·중간 턱 이끼·풀 턱·담쟁이).
+  계단 `art.ruin_stairs` [[x, y, "<"|">"|"^"|"v"(오르는 쪽)]] — 칸 높이 = 높은 쪽, 낮은 이웃까지 돌계단(규칙은 flags climb). 벽 칸은 쌓은 돌 기둥, 맵 밖은 OUT_DROP 4 낮은 낭떠러지, 북쪽 보는 면은 안 그림.
+  재질 = 키트 바닥 id → 유적 재질(FLOOR_KEYS, `art.ruin_floor`가 덮어씀), 그림 assets/ruin_tex(make_ruin_textures.py --out). 덩어리마다 재질 키별 그물 "rt_<키>"(map_chunks._build_ruin_chunk), 재질 셰이더 ruin_terrain.gdshader:
+  빛 없음, 세계 좌표 삼면 투영(1유닛 = 32도트), 해 음영 = 면 법선·SUN(sun_k 0.45·wrap 0.3·3단·최저 0.6·남쪽 채움 0.12·윗면 top_gain 1.08), 뒷면이 보이면 법선 뒤집기(모서리 깎기로 꺾인 기둥이 검은 판으로 보이던 것), 어둠 dark_tex·층 자르기·거울 버림·캐릭터 비침은 terrain.gdshader와 같다.
+  땅이 드리우는 칸 그늘은 끔(map_light — 칸 높이로 재면 칸 모양 계단, 자연 지형처럼 벽만). 물 색 맵 `art.water` {col, deep, k, lift}(overlay water_col·water_deep·water_k — 반사 뒤 물 색으로 덮고, 빛 판 깊이 어둠을 낮은 물만큼 lift로 되돌림). 시범 맵 sunken_ruin(tools/style_lab/ruin/gen_game_map.py가 만든다). tests/test_terrain_ruin.gd.
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
   도트 화면(scenes/battle/pixel_view.gd): 1칸 = 32도트(그림 1도트 = 세계 1/32유닛 = 화면 2 × 확대 px). 확대는 단계로 끊는다(ZOOM_STEPS 0.5·1·1.5·2 — 그림 1도트 = 화면 정수 칸, 굵고 얇은 도트가 섞이지 않게).
   3D 세계를 그림 도트 절반 크기 화소의 SubViewport에 그려(몬스터만 촘촘한 도트용) 가장 가까운 점으로 확대, 도트 카메라는 그림 도트 격자에 맞추고 끝수만큼 그림을 밀어 떨림 없음,

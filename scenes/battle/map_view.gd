@@ -25,6 +25,8 @@ const TERRAIN_SHADER := preload("res://scenes/battle/terrain.gdshader")
 const OVERLAY_SHADER := preload("res://scenes/battle/overlay.gdshader")
 const FLOOR_SHADER := preload("res://scenes/battle/floor.gdshader")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
+const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
+const RUIN_SHADER := preload("res://scenes/battle/ruin_terrain.gdshader")
 const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
 ## 흩뿌림 장식(도트 화면 — assets/pixel_decor, tools/make_decor.py): 키트 바닥 id → [칸당 개수, [[장식 id, 무게], ...]].
@@ -129,6 +131,7 @@ const CHUNK := 16
 var _chunks := {}
 ## 자연 지형(없으면 블록 지형)
 var natural: RefCounted
+var ruin_t: RefCounted  # 유적 지형(art.terrain = "ruin", terrain_ruin.gd) — 규칙 높이는 블록 지형과 같고 그림만 바뀐다
 ## 맵 칸 표(scripts/rules/map_shapes.gd — 규칙 쪽과 같은 굽기): 칸 바닥 그림·층이 만든 소품
 var _table := {}
 ## 다리: 칸 → 그 밑에 그릴 원래 표면(물), 칸 → 판 높이(캐릭터·하이라이트가 그 위에 선다)
@@ -237,6 +240,10 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 			rel["elev_k"] = 0.0  # 도트 화면은 빛 판(pixel_light)이 소품·인형까지 한꺼번에 — 바닥만 두 번 먹지 않게
 		for k: String in rel:
 			fm.set_shader_parameter(k, rel[k])
+	elif String(art().get("terrain", "block")) == "ruin":
+		ruin_t = TerrainRuin.new(self)
+		for k: String in TerrainRuin.mat_keys():
+			_mats["rt_" + k] = TerrainRuin.make_mat(k, RUIN_SHADER)
 	var rim_mat := StandardMaterial3D.new()
 	rim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	rim_mat.vertex_color_use_as_albedo = true
@@ -288,7 +295,7 @@ func _chunk_mi(ch: Vector2i, kind: String) -> MeshInstance3D:
 	var d: Dictionary = _chunks.get(ch, {})
 	if not d.has(kind):
 		var mi := MeshInstance3D.new()
-		mi.material_override = _mats[CHUNK_MATS[kind]]
+		mi.material_override = _mats[CHUNK_MATS.get(kind, kind)]
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if kind == "water":
 			mi.layers = PixelView.WATER_LAYER  # 물 전용 층(도트 카메라는 보고 거울 카메라는 안 본다 — 층은 한 비트라도 겹치면 보인다)
@@ -586,6 +593,8 @@ func ground_at(p: Vector2) -> float:
 	var g: float
 	if natural != null:
 		g = natural.ground_at(p)
+	elif ruin_t != null:
+		g = ruin_t.ground_at(p)
 	else:
 		g = V.cell_top(grid, c) if grid.in_bounds(c) else 0.0
 	if _bridge_h.has(c):
@@ -611,7 +620,7 @@ func _prop_pos(cell: Vector2i, dx: float, dy: float) -> Vector3:
 		# 옛 2D: 발이 벽면 아래 끝에서 (0.2칸 − dy)px 위
 		return Vector3(x, base + maxf(0.0, (V.T * 0.2 - dy) / V.STEP_PX), cell.y + 1.02)
 	var z := cell.y + 0.8 + dy / V.T
-	return Vector3(x, ground_at(Vector2(x, z)) if natural != null else (float(grid.height(cell)) if grid.in_bounds(cell) else 0.0), z)
+	return Vector3(x, ground_at(Vector2(x, z)) if natural != null or ruin_t != null else (float(grid.height(cell)) if grid.in_bounds(cell) else 0.0), z)
 
 
 ## 칸 데이터가 바뀌면(표면·재질·빛·높이·물체) 다시 그린다 — 바뀐 칸(GridWorld.take_changes)과 빛이 달라진 칸이 든 덩어리만.
@@ -765,7 +774,7 @@ func update_occlusion(actors: Array) -> void:
 		arr.append(Vector4(p.x, p.y, p.z, float(a[1])))
 	var count := arr.size()
 	arr.resize(24)
-	for key: String in ["wall_tops", "wall_faces", "floors", "ruin_tops"]:
+	for key: String in ["wall_tops", "wall_faces", "floors", "ruin_tops", "rt_rock", "rt_masonry", "rt_block_top"]:
 		if not _mats.has(key):
 			continue
 		var mat: ShaderMaterial = _mats[key]

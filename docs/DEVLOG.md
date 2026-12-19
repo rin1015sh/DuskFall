@@ -6,6 +6,13 @@
 
 ## 2026-12-19
 
+### 유적 화풍 게임 적용 2단계 — 새 지형 그물(유적 지형)
+- 무엇: 사용자 'ㄱㄱ' → 맵 `art.terrain: "ruin"` 새 지형(scenes/battle/terrain_ruin.gd·ruin_terrain.gdshader): 실험실 지형(윗면 흔들기·모서리 깎기, 쪼개진 바위 기둥·쌓은 돌, 계단, 담쟁이)을 게임 칸 데이터로.
+  재질 assets/ruin_tex(make_ruin_textures.py --out), 시범 맵 data/maps/sunken_ruin.json(gen_game_map.py — 실험실 협곡 맵, 계단 10곳 = 오르기 지점), 맵 물 색 art.water(overlay — 맑은 청록).
+- 확인: 처음 칸 높이 드리운 그늘이 칸 모양 계단 → 유적 지형은 벽만 그늘. 물이 남색(빛 판 깊이 어둠·하늘 반사) → 반사 뒤 물 색, 낮은 물 밝힘. 절벽에 검은 판 → 법선 색으로 찍어 보니 뒷면이 보이는 기둥 면(모서리 깎기로 꺾임) → 셰이더에서 뒷면이면 법선 뒤집기.
+  테스트 1102 통과(tests/test_terrain_ruin.gd 4개), 기존 맵은 그대로(art.terrain ruin일 때만).
+- 남은 것: 3단계 3D 건축 소품(아치 회랑·다리·폭포·제단·탑·나무), 칸 그늘 대신 지형을 따르는 그림자, 이음매 작은 틈(1도트).
+
 ### 유적 화풍 게임 적용 1단계 — 화면 마감
 - 무엇: 사용자 'ㄱㄱ'(4단계 계획·외곽선 켜기·해질녘 디렉션 교체·해 서남서 승인) → 기존 맵에 견본 6 색·빛.
   새 scenes/battle/screen_look.gd(화면 모습 한 곳 — `--look=ruin` 기본, `dusk` 옛 모습), 유적 팔레트 assets/pixel/ruin_palette.json(88색) 끌어당김 0.42, 해질녘 보정 끔,

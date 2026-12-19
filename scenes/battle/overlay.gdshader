@@ -44,6 +44,11 @@ uniform vec3 sky_day = vec3(0.56, 0.66, 0.74);
 uniform vec3 sky_night = vec3(0.05, 0.07, 0.11);
 // 숲 맵(map_view — 둘레 지형 forest): 빈 반사 자리에 둘레 숲이 비친 짙은 청록 얼룩
 uniform float sky_leafy = 0.0;
+// 물 색(맵 art.water — 유적 화풍 2026-12-19): water_k > 0이면 물 몸통을 water_col(물가 쪽 밝게·깊은 곳 water_deep)로 — 참고 그림의 맑은 청록 물
+uniform vec3 water_col = vec3(0.28, 0.66, 0.62);
+uniform vec3 water_deep = vec3(0.03, 0.22, 0.26);
+uniform float water_k = 0.0;
+uniform vec3 water_elev = vec3(0.0, 1.0, 0.0);  // 깊이 어둠 되돌림: 낮은 높이·높은 높이·세기
 uniform vec3 leafy_dark = vec3(0.07, 0.15, 0.13);
 uniform vec3 leafy_light = vec3(0.27, 0.42, 0.28);
 // 빛 지도(map_view._build_lighting — pixel_light와 같다)
@@ -218,6 +223,14 @@ void fragment() {
 		float deep = ice ? 0.0 : smoothstep(rim * 1.4, rim * 6.0, margin);  // 얼음은 깊이 어둡게 없음
 		col.rgb *= mix(0.9, 0.62, deep);
 		col.a = mix(col.a, 0.97, deep * 0.6);
+		vec3 wc = vec3(0.0);
+		if (water_k > 0.0 && !ice) {
+			float lum = dot(col.rgb, vec3(0.3, 0.5, 0.2));
+			wc = mix(water_col * 1.15, water_deep, deep) * (0.75 + 0.5 * lum);
+			// 빛 판의 깊이 어둠(낮은 곳일수록 어둡게)을 물은 덜 받는다 — 맑은 물이 협곡 바닥에서 밝게 보이게
+			float low = 1.0 - clamp((wpos.y - water_elev.x) / max(0.01, water_elev.y - water_elev.x), 0.0, 1.0);
+			wc *= 1.0 + water_elev.z * low;
+		}
 		// 2) 반사: 화면 줄(도트) 단위로 가로 흔들림(물결 줄무늬). 반짝임 점은 넣지 않는다(2026-11-28 사용자 결정)
 		float row = floor(ps.y * SIN_P * max(dot_px, 32.0));
 		float tq = floor(TIME * 6.0) / 6.0;
@@ -247,6 +260,10 @@ void fragment() {
 		float bank = smoothstep(rim * 0.5, rim * 3.0, margin);  // 물가 둑 그늘
 		float rk = mix(R * mix(0.45, 1.0, bank), 0.85, bright) * (ice ? 0.35 : 1.0);  // 얼음은 옅은 윤기만
 		col.rgb = mix(col.rgb, refl * mix(vec3(0.8, 0.9, 0.95), vec3(1.0), bright), rk);
+		if (water_k > 0.0 && !ice) {
+			col.rgb = mix(col.rgb, wc + refl * 0.2, water_k);
+			col.a = mix(col.a, 0.97, water_k);
+		}
 		// 빛 웅덩이 안: 화면 빛 층이 위에 퍼진 빛을 더하므로 물은 미리 어둡게(물은 퍼지는 빛을 덜 받는다 — 불빛 반사는 그대로)
 		col.rgb *= 1.0 - 0.5 * clamp(max(max(glow.r, glow.g), glow.b), 0.0, 1.0) * (1.0 - bright);
 	}

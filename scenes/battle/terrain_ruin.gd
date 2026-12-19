@@ -1,0 +1,525 @@
+extends RefCounted
+## 유적 지형(맵 `art.terrain: "ruin"`, 2026-12-19 — 유적 실험실 견본 6을 게임 그리기 계층으로, tools/style_lab/ruin/ruin_terrain.gd에서 옮김).
+## 규칙 칸 높이는 그대로(윗면은 칸 높이에 평평), 그림만 격자가 아니게:
+## - 윗면: 칸을 3×3으로 나눠 공유 잡음으로 가로 흔듦 + 볼록·오목 모서리 깎기 + 높은 이웃 밑 그늘(정점 색) + 다른 재질 이웃 쪽 가장자리를 풀 밑깔개와 덩이 모양으로 섞음.
+## - 절벽(높이 차가 있는 칸 경계): 바위(n) = 쪼개진 세로 바위 기둥(판 2~3개, 앞뒤 들쭉·깎은 윗 모서리·중간 턱 이끼), 쌓은 돌(m) = 크게 다듬은 돌 + 갓돌.
+##   종류는 맵 `art.ruin_cliff`(줄마다 n·m 글자) → 없으면 윗면 재질이 박석·판석이면 쌓은 돌.
+## - 계단: 맵 `art.ruin_stairs` [[x, y, "<"|">"|"^"|"v"(오르는 쪽)], ...] — 칸 높이 = 높은 쪽, 그림은 낮은 이웃까지 돌계단(규칙은 오르기 지점 flags climb).
+## - 맵 밖은 OUT_DROP만큼 낮은 낭떠러지(가장자리 절벽 면).
+## 재질 = 키트 바닥 id → 유적 재질 키(FLOOR_KEYS, 맵 `art.ruin_floor`가 덮어씀), 그림 assets/ruin_tex(tools/style_lab/ruin/make_ruin_textures.py --out assets/ruin_tex).
+## 덩어리마다 재질 키별 그물을 만들어 map_chunks가 "rt_<키>" 그물 칸에 넣는다(재질 셰이더 ruin_terrain.gdshader).
+
+const V := preload("res://scenes/battle/view3d.gd")
+const TEX_DIR := "res://assets/ruin_tex/"
+const S := 3
+const AMP := 0.18
+const CORNER := 0.3
+const OUT_DROP := 4.0
+const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand"]
+const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_thicket": "grass", "ground_hardpan": "grass_dry",
+	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "flag",
+	"floor_old": "flag", "room_wood": "flag", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand"}
+const BUILT := ["flag", "cobble"]
+const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
+
+var mv
+var grid: Node
+var _nx := FastNoiseLite.new()
+var _nz := FastNoiseLite.new()
+var _stairs := {}  # 칸 → 낮은 쪽 방향
+var _cliff_rows: Array = []
+var _floor_over: Dictionary = {}
+var _out_h := -OUT_DROP
+var _key_memo := {}
+var _tools := {}
+
+
+func _init(host) -> void:
+	mv = host
+	grid = mv.grid
+	_nx.seed = 7
+	_nz.seed = 19
+	_nx.frequency = 0.9
+	_nz.frequency = 0.9
+	var art: Dictionary = mv.art()
+	for s: Array in art.get("ruin_stairs", []):
+		_stairs[Vector2i(int(s[0]), int(s[1]))] = LOW_DIR.get(String(s[2]), Vector2i(0, 1))
+	_cliff_rows = art.get("ruin_cliff", [])
+	_floor_over = art.get("ruin_floor", {})
+	var lo := 999
+	for c: Vector2i in grid.all_cells():
+		lo = mini(lo, grid.height(c))
+	_out_h = float(lo) - OUT_DROP
+
+
+## 재질 키 목록(맵이 만들 재질) — 윗면·섞임판·절벽·계단·담쟁이
+static func mat_keys() -> Array[String]:
+	var out: Array[String] = []
+	for k: String in TOP_KEYS:
+		out.append(k)
+		out.append(k + "_blend")
+	out.append_array(["rock", "masonry", "block_top", "ivy"])
+	return out
+
+
+## 재질 키 → 셰이더 재질(map_view가 한 번 만들어 rt_<키>로 둔다)
+static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = shader
+	var base := key.trim_suffix("_blend")
+	m.set_shader_parameter("tex", load(TEX_DIR + base + ".png"))
+	m.set_shader_parameter("tex_units", 1.0 if base in ["block_top", "ivy"] else 2.0)
+	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
+	m.set_shader_parameter("uv_mode", 1 if base == "ivy" else 0)
+	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "block_top"])
+	return m
+
+
+func is_stair(c: Vector2i) -> bool:
+	return _stairs.has(c)
+
+
+## 그림 높이(칸 윗면) — 벽은 보이는 벽 꼭대기, 맵 밖은 낭떠러지 바닥
+func top_h(c: Vector2i) -> float:
+	if not grid.in_bounds(c):
+		return _out_h
+	if grid.has_flag(c, "wall"):
+		return mv.surround_b._vis_top(c)
+	return float(grid.height(c))
+
+
+## 발 높이(계단은 낮은 이웃 높이 — 그림이 거기서 올라간다)
+func floor_h(c: Vector2i) -> float:
+	if _stairs.has(c):
+		return minf(top_h(c), top_h(c + (_stairs[c] as Vector2i)))
+	return top_h(c)
+
+
+## 바닥 높이(캐릭터·소품이 서는 곳): 계단은 비탈, 나머지는 칸 윗면
+func ground_at(p: Vector2) -> float:
+	var c := Vector2i(floori(p.x), floori(p.y))
+	if not _stairs.has(c):
+		return top_h(c) if grid.in_bounds(c) else 0.0
+	var o: Vector2i = _stairs[c]
+	var f := Vector2(p.x - c.x - 0.5, p.y - c.y - 0.5).dot(Vector2(o)) + 0.5  # 0 = 높은 쪽 끝, 1 = 낮은 쪽 끝
+	return lerpf(top_h(c), floor_h(c), clampf(f, 0.0, 1.0))
+
+
+func top_key(c: Vector2i) -> String:
+	if _key_memo.has(c):
+		return _key_memo[c]
+	var k := "grass"
+	if not grid.in_bounds(c):
+		k = "grass"
+	elif grid.has_flag(c, "wall"):
+		k = "rock_top"
+	else:
+		var fid: String = mv._floor_id(c)
+		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
+		if k == "":
+			k = "grass" if fid.contains("grass") or fid.contains("meadow") else ("dirt" if fid.contains("dirt") or fid.contains("mud") else "flag")
+	_key_memo[c] = k
+	return k
+
+
+func cliff_kind(c: Vector2i) -> String:
+	if _stairs.has(c) or (grid.in_bounds(c) and grid.has_flag(c, "wall")):
+		return "m"
+	if c.y >= 0 and c.y < _cliff_rows.size():
+		var row := String(_cliff_rows[c.y])
+		if c.x >= 0 and c.x < row.length():
+			return row[c.x]
+	return "m" if top_key(c) in BUILT else "n"
+
+
+func _skip(c: Vector2i) -> bool:
+	return grid.in_bounds(c) and mv._veil.has(c)
+
+
+# ── 흔들기 ─────────────────────────────────────────
+func _rigid(p: Vector3) -> bool:
+	var xs := [floori(p.x)]
+	var zs := [floori(p.z)]
+	if absf(p.x - roundf(p.x)) < 0.01:
+		xs = [roundi(p.x) - 1, roundi(p.x)]
+	if absf(p.z - roundf(p.z)) < 0.01:
+		zs = [roundi(p.z) - 1, roundi(p.z)]
+	for cz: int in zs:
+		for cx: int in xs:
+			var c := Vector2i(cx, cz)
+			if grid.in_bounds(c) and (cliff_kind(c) == "m" or _stairs.has(c)):
+				return true
+	return false
+
+
+func disp(p: Vector3) -> Vector3:
+	if _rigid(p):
+		return p
+	return p + _round_corner(p) + Vector3(_nx.get_noise_2d(p.x, p.z), 0, _nz.get_noise_2d(p.x, p.z)) * AMP
+
+
+## 격자 꼭짓점 둘레 네 칸 중 가장 높은 칸이 하나면(볼록) 그 칸 안쪽으로, 셋이면(오목) 낮은 칸 쪽으로 당겨 모서리를 깎는다
+func _round_corner(p: Vector3) -> Vector3:
+	if absf(p.x - roundf(p.x)) > 0.01 or absf(p.z - roundf(p.z)) > 0.01:
+		return Vector3.ZERO
+	var gx := roundi(p.x)
+	var gz := roundi(p.z)
+	var cells := [Vector2i(gx - 1, gz - 1), Vector2i(gx, gz - 1), Vector2i(gx - 1, gz), Vector2i(gx, gz)]
+	var hs := []
+	var top := -INF
+	for c: Vector2i in cells:
+		var hh := floor_h(c)
+		hs.append(hh)
+		top = maxf(top, hh)
+	var hi := []
+	var lo := []
+	for i in 4:
+		if is_equal_approx(float(hs[i]), top):
+			hi.append(i)
+		else:
+			lo.append(i)
+	var dirs := [Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(-1, 0, 1), Vector3(1, 0, 1)]
+	if hi.size() == 1:
+		return dirs[hi[0]] * CORNER
+	if hi.size() == 3:
+		return dirs[lo[0]] * CORNER
+	return Vector3.ZERO
+
+
+# ── 그물 모으기 ────────────────────────────────────
+func _st(key: String) -> SurfaceTool:
+	if not _tools.has(key):
+		var t := SurfaceTool.new()
+		t.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_tools[key] = t
+	return _tools[key]
+
+
+func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
+	var n := (b - a).cross(c - a)
+	if n.length_squared() < 1e-12:
+		return
+	n = n.normalized()
+	if n.dot(hint) < 0.0:
+		n = -n
+		var t := b; b = c; c = t
+		var tc := cb; cb = cc; cc = tc
+		var tu := ub; ub = uc; uc = tu
+	var s := _st(key)
+	for p: Array in [[a, ca, ua], [c, cc, uc], [b, cb, ub]]:
+		s.set_normal(n)
+		s.set_color(p[1])
+		s.set_uv(p[2])
+		s.add_vertex(p[0])
+
+
+func _quad(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Array) -> void:
+	_tri(key, a, b, c, hint, col[0], col[1], col[2])
+	_tri(key, a, c, d, hint, col[0], col[2], col[3])
+
+
+func _quad1(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Color) -> void:
+	_quad(key, a, b, c, d, hint, [col, col, col, col])
+
+
+## 상자(가운데·반 크기·회전). 윗면만 top_key 재질.
+func _box(key: String, c: Vector3, e: Vector3, b: Basis, col: Color, top_k: String) -> void:
+	var ax := [b.x * e.x, b.y * e.y, b.z * e.z]
+	for i in 3:
+		for sgn: float in [-1.0, 1.0]:
+			var n: Vector3 = ax[i] * sgn
+			var u: Vector3
+			var v: Vector3
+			if i == 1:
+				u = ax[0]; v = ax[2]
+			elif i == 0:
+				u = ax[2]; v = ax[1]
+			else:
+				u = ax[0]; v = ax[1]
+			var o: Vector3 = c + n
+			var k := top_k if i == 1 and sgn > 0.0 else key
+			var shade := col.darkened(0.4) if i == 1 and sgn < 0.0 else col
+			_quad1(k, o - u + v, o + u + v, o + u - v, o - u - v, n.normalized(), shade)
+
+
+## 카메라를 보는 판(담쟁이) — 그림 UV 0~1
+func _card(key: String, c: Vector3, right: Vector3, up: Vector3, face: Vector3) -> void:
+	var a := c - right + up
+	var b := c + right + up
+	var d := c + right - up
+	var e := c - right - up
+	var w := Color.WHITE
+	_tri(key, a, b, d, face, w, w, w, Vector2(0, 0), Vector2(1, 0), Vector2(1, 1))
+	_tri(key, a, d, e, face, w, w, w, Vector2(0, 0), Vector2(1, 1), Vector2(0, 1))
+
+
+## 덩어리 rect의 그물: {재질 키: ArrayMesh}
+func build_chunk(rect: Rect2i) -> Dictionary:
+	_tools = {}
+	for cy in range(rect.position.y, rect.end.y):
+		for cx in range(rect.position.x, rect.end.x):
+			var c := Vector2i(cx, cy)
+			if _skip(c):
+				continue
+			if _stairs.has(c):
+				_stair(c)
+			else:
+				_top(c)
+			_faces(c)
+	var out := {}
+	for k: String in _tools:
+		out[k] = (_tools[k] as SurfaceTool).commit()
+	_tools = {}
+	return out
+
+
+# ── 윗면 ───────────────────────────────────────────
+func _ao(c: Vector2i, px: float, pz: float) -> float:
+	var hc := floor_h(c)
+	var dark := 0.0
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var n := c + Vector2i(dx, dz)
+			if not grid.in_bounds(n):
+				continue
+			var nh := top_h(n)
+			if nh <= hc:
+				continue
+			var rx := clampf(px, n.x, n.x + 1)
+			var rz := clampf(pz, n.y, n.y + 1)
+			var d := Vector2(px - rx, pz - rz).length()
+			dark = maxf(dark, clampf(1.0 - d / 0.9, 0.0, 1.0) * minf(1.0, (nh - hc) * 0.35))
+	return 1.0 - 0.5 * dark
+
+
+func _top(c: Vector2i) -> void:
+	var key := top_key(c)
+	var hc := top_h(c)
+	var fade := [false, false, false, false]  # -x +x -z +z
+	var any := false
+	if key != "grass" and key != "sand":
+		var os := [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+		for i in 4:
+			var n: Vector2i = c + (os[i] as Vector2i)
+			if grid.in_bounds(n) and is_equal_approx(floor_h(n), hc) and top_key(n) != key and top_key(n) != "sand" and not _stairs.has(n):
+				fade[i] = true
+				any = true
+	if any:
+		_top_quads(c, hc - 0.005, "grass", [false, false, false, false])
+	_top_quads(c, hc, key + ("_blend" if any else ""), fade)
+
+
+func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:
+	var pts := []
+	for j in S + 1:
+		var row := []
+		for i in S + 1:
+			var p := disp(Vector3(c.x + float(i) / S, hc, c.y + float(j) / S))
+			var a := 1.0
+			if (fade[0] and i == 0) or (fade[1] and i == S) or (fade[2] and j == 0) or (fade[3] and j == S):
+				a = 0.0
+			var ao := _ao(c, c.x + float(i) / S, c.y + float(j) / S)
+			row.append([p, Color(ao, ao, ao, a)])
+		pts.append(row)
+	for j in S:
+		for i in S:
+			var a: Array = pts[j][i]
+			var b: Array = pts[j][i + 1]
+			var cc: Array = pts[j + 1][i + 1]
+			var d: Array = pts[j + 1][i]
+			_quad(key, a[0], b[0], cc[0], d[0], Vector3.UP, [a[1], b[1], cc[1], d[1]])
+
+
+# ── 옆면 ───────────────────────────────────────────
+const EDGES := [
+	[Vector2i(0, -1), Vector2(1, 0), Vector2(0, 0), Vector3(0, 0, -1)],
+	[Vector2i(1, 0), Vector2(1, 1), Vector2(1, 0), Vector3(1, 0, 0)],
+	[Vector2i(0, 1), Vector2(0, 1), Vector2(1, 1), Vector3(0, 0, 1)],
+	[Vector2i(-1, 0), Vector2(0, 0), Vector2(0, 1), Vector3(-1, 0, 0)],
+]
+
+
+func _faces(c: Vector2i) -> void:
+	var top := floor_h(c) if _stairs.has(c) else top_h(c)
+	for e: Array in EDGES:
+		var o: Vector2i = e[0]
+		var n := c + o
+		var nh := top_h(n)
+		if _stairs.has(n):
+			nh = minf(nh, floor_h(n))
+		if nh >= top - 0.01:
+			continue
+		if o == Vector2i(0, -1) and grid.in_bounds(n):
+			continue  # 북쪽을 보는 면은 카메라에서 안 보인다
+		var c0 := Vector3(c.x + (e[1] as Vector2).x, 0, c.y + (e[1] as Vector2).y)
+		var c1 := Vector3(c.x + (e[2] as Vector2).x, 0, c.y + (e[2] as Vector2).y)
+		if cliff_kind(c) == "m":
+			_masonry(c, c0, c1, e[3], nh, top, o)
+		else:
+			_rock(c, c0, c1, e[3], nh, top, o)
+
+
+func _shade(y: float, y0: float, y1: float) -> Color:
+	var f := clampf((y - y0) / maxf(1.5, y1 - y0), 0.0, 1.0)
+	return Color.WHITE.darkened(0.3 * (1.0 - f))
+
+
+## 꺾은선 위 t(0~1) 자리 — 바위 기둥이 윗면 가장자리를 따라 선다(뒤 판이 기둥 앞으로 비어져 나오지 않게)
+func _along(ep: Array, t: float) -> Vector3:
+	var f := clampf(t, 0.0, 1.0) * S
+	var i := mini(floori(f), S - 1)
+	return (ep[i] as Vector3).lerp(ep[i + 1], f - i)
+
+
+## 윗면 가장자리 꺾은선(윗면 3×3 점과 같은 흔들림 — 틈 없음)
+func _edge_pts(c0: Vector3, c1: Vector3, y: float) -> Array:
+	var out := []
+	for i in S + 1:
+		out.append(disp(c0.lerp(c1, float(i) / S) + Vector3(0, y, 0)))
+	return out
+
+
+func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float, o: Vector2i) -> void:
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = hash(Vector3i(c.x, c.y, o.x * 3 + o.y))
+	var along := (c1 - c0).normalized()
+	var tk := top_key(c)
+	var ledge_key := "moss" if rnd.randf() < 0.6 else "rock_top"
+	# 뒤 판(틈 그늘) — 윗면 가장자리 꺾은선을 따라 아래로
+	var ep := _edge_pts(c0, c1, y1)
+	var dk := Color(0.5, 0.5, 0.52)
+	for i in S:
+		var a: Vector3 = ep[i]
+		var b: Vector3 = ep[i + 1]
+		_quad1("rock", Vector3(a.x, y0, a.z) - n * 0.02, Vector3(b.x, y0, b.z) - n * 0.02, b - n * 0.02, a - n * 0.02, n, dk)
+	var p0: Vector3 = ep[0]
+	var p1: Vector3 = ep[S]
+	var cuts := [0.0]
+	var t := 0.0
+	while true:
+		t += rnd.randf_range(0.3, 0.55)
+		if t > 0.85:
+			break
+		cuts.append(t)
+	cuts.append(1.0)
+	for ci in cuts.size() - 1:
+		var t0: float = cuts[ci] + 0.015
+		var t1: float = cuts[ci + 1] - 0.015
+		var a := _along(ep, t0)
+		var b := _along(ep, t1)
+		var pro := rnd.randf_range(0.02, 0.17)
+		var drop := 0.0
+		if y1 - y0 > 1.5 and rnd.randf() < 0.45:
+			drop = rnd.randf_range(0.25, minf(0.9, (y1 - y0) * 0.3))
+		var ytop := y1 - drop
+		var ys := [ytop]
+		var y := ytop
+		while y - y0 > 1.3:
+			y -= rnd.randf_range(0.7, 1.4)
+			ys.append(y)
+		ys.append(y0)
+		for si in ys.size() - 1:
+			var yt: float = ys[si]
+			var yb: float = ys[si + 1]
+			var pr := maxf(0.01, pro + rnd.randf_range(-0.05, 0.05) if si > 0 else pro)
+			var bev := minf(0.09, (yt - yb) * 0.2)
+			var fa := a + n * pr
+			var fb := b + n * pr
+			var ct := _shade(yt, y0, y1)
+			var cb := _shade(yb, y0, y1)
+			_quad("rock", Vector3(fa.x, yb, fa.z), Vector3(fb.x, yb, fb.z), Vector3(fb.x, yt - bev, fb.z), Vector3(fa.x, yt - bev, fa.z), n, [cb, cb, ct, ct])
+			var ba := a + n * maxf(0.0, pr - bev)
+			var bb := b + n * maxf(0.0, pr - bev)
+			_quad1("rock", Vector3(fa.x, yt - bev, fa.z), Vector3(fb.x, yt - bev, fb.z), Vector3(bb.x, yt, bb.z), Vector3(ba.x, yt, ba.z), (n + Vector3.UP).normalized(), ct.lightened(0.15))
+			for side: Array in [[a, fa, -along], [b, fb, along]]:
+				if (side[2] as Vector3).z < -0.5:
+					continue  # 북쪽을 보는 옆면은 카메라(남쪽)에서 안 보여야 한다 — 그리면 뒷면이 어두운 판으로 비친다
+				var q0: Vector3 = side[0]
+				var q1: Vector3 = side[1]
+				var sc := cb.darkened(0.15)
+				_quad("rock", Vector3(q0.x, yb, q0.z), Vector3(q1.x, yb, q1.z), Vector3(q1.x, yt - bev, q1.z), Vector3(q0.x, yt - bev, q0.z), side[2], [sc, sc, ct.darkened(0.15), ct.darkened(0.15)])
+			if si == 0 and drop > 0.0:
+				_quad1(ledge_key, Vector3(a.x, yt, a.z) - n * 0.04, Vector3(b.x, yt, b.z) - n * 0.04, Vector3(bb.x, yt, bb.z), Vector3(ba.x, yt, ba.z), Vector3.UP, Color.WHITE)
+	# 풀 턱: 윗면이 풀이면 테두리를 살짝 내밀어 덮음
+	if tk in ["grass", "grass_dry", "moss"]:
+		var lip := 0.12
+		var dc := Color.WHITE.darkened(0.3)
+		for i in S:
+			var a: Vector3 = ep[i]
+			var b: Vector3 = ep[i + 1]
+			var la := a + n * 0.1
+			var lb := b + n * 0.1
+			_quad1(tk, a, b, lb, la, Vector3.UP, Color.WHITE)
+			_quad(tk, la, lb, lb - Vector3(0, lip, 0), la - Vector3(0, lip, 0), n, [Color.WHITE, Color.WHITE, dc, dc])
+	# 담쟁이(높은 벽 몇 곳)
+	if y1 - y0 >= 2.0 and rnd.randf() < 0.14:
+		var hp := p0.lerp(p1, rnd.randf_range(0.2, 0.8)) + n * 0.2
+		var ln := rnd.randf_range(1.0, minf(3.0, y1 - y0))
+		var k := 0.0
+		while k < ln:
+			var pc := Vector3(hp.x, y1 - 0.25 - k, hp.z) + along * rnd.randf_range(-0.12, 0.12)
+			_card("ivy", pc, along * 0.42, Vector3.UP * 0.36, n)
+			k += 0.42
+
+
+func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float, o: Vector2i) -> void:
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = hash(Vector3i(c.x, c.y, o.x * 5 + o.y))
+	_quad1("masonry", Vector3(c0.x, y0, c0.z), Vector3(c1.x, y0, c1.z), Vector3(c1.x, y1, c1.z), Vector3(c0.x, y1, c0.z), n, Color(0.3, 0.3, 0.32))
+	var along := (c1 - c0).normalized()
+	var bas := Basis(along, Vector3.UP, n)
+	var y := y1
+	var row := 0
+	while y > y0 + 0.01:
+		var rh := 0.5 if row % 3 != 2 else 0.34
+		var yb := maxf(y0, y - rh)
+		var t := 0.0 if row % 2 == 0 else -rnd.randf_range(0.2, 0.45)
+		while t < 1.0:
+			var wdt := rnd.randf_range(0.55, 1.05)
+			var t0 := maxf(0.0, t)
+			var t1 := minf(1.0, t + wdt)
+			if t1 - t0 > 0.1 and rnd.randf() > 0.04:
+				var pro := rnd.randf_range(0.0, 0.04)
+				var ctr := c0.lerp(c1, (t0 + t1) * 0.5) + n * (pro * 0.5 + 0.04)
+				ctr.y = (y + yb) * 0.5
+				var shade := _shade(ctr.y, y0, y1).darkened(rnd.randf_range(0.0, 0.12))
+				_box("masonry", ctr, Vector3((t1 - t0) * 0.5 - 0.02, (y - yb) * 0.5 - 0.02, 0.05 + pro * 0.5), bas, shade, "block_top")
+			t += wdt
+		y = yb
+		row += 1
+	# 갓돌
+	if not _stairs.has(c) and y1 - y0 >= 0.9 and grid.in_bounds(c) and not grid.has_flag(c, "wall"):
+		var t := 0.0
+		while t < 1.0:
+			var wdt := rnd.randf_range(0.45, 0.75)
+			var t1 := minf(1.0, t + wdt)
+			if rnd.randf() > 0.12:
+				var ctr := c0.lerp(c1, (t + t1) * 0.5) - n * 0.1
+				ctr.y = y1 + 0.06
+				_box("masonry", ctr, Vector3((t1 - t) * 0.5 - 0.02, 0.07, 0.2), bas, Color.WHITE, "block_top")
+			t = t1
+	if y1 - y0 >= 1.5 and rnd.randf() < 0.12:
+		var hp := c0.lerp(c1, rnd.randf_range(0.2, 0.8)) + n * 0.15
+		var k := 0.0
+		var ln := rnd.randf_range(0.8, minf(2.5, y1 - y0))
+		while k < ln:
+			_card("ivy", Vector3(hp.x, y1 - 0.2 - k, hp.z), along * 0.3, Vector3.UP * 0.3, n)
+			k += 0.4
+
+
+func _stair(c: Vector2i) -> void:
+	var o: Vector2i = _stairs[c]
+	var lo := floor_h(c)
+	var hi := top_h(c)
+	var steps := maxi(1, roundi((hi - lo) * 3.0))
+	var low_dir := Vector3(o.x, 0, o.y)
+	var side := Vector3(-low_dir.z, 0, low_dir.x)
+	var ctr := Vector3(c.x + 0.5, 0, c.y + 0.5)
+	var bas := Basis(side, Vector3.UP, low_dir)
+	for k in steps:
+		var ytop := lo + (hi - lo) * float(k + 1) / steps
+		var near := 0.5 - float(k) / steps
+		var far := -0.5
+		var mid := ctr + low_dir * ((near + far) * 0.5)
+		mid.y = (ytop + lo) * 0.5
+		_box("masonry", mid, Vector3(0.48, (ytop - lo) * 0.5, (near - far) * 0.5), bas, Color.WHITE.darkened(0.08 * (steps - k) / steps), "block_top")
