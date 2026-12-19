@@ -357,7 +357,15 @@ func _actors(props) -> void:
 		m.set_shader_parameter("tex", tex)
 		m.set_shader_parameter("region", Vector4((a[2] * 128 + 32) / tw, (a[1] * 130 + 40) / th, 64.0 / tw, 56.0 / th))
 		m.set_shader_parameter("bands", 2)
-		m.set_shader_parameter("self_k", 0.35)
+		# 캐릭터도 장면 빛에 묻히게: 자체 밝기 거의 없이, 빛은 지형보다 약하게(판은 모든 빛을 정면으로 받으므로), 깊이 어둠 같이
+		m.set_shader_parameter("self_k", 0.12)
+		m.set_shader_parameter("light_k", 0.48)
+		var d: Array = cfg.depth
+		m.set_shader_parameter("depth_k", d[0])
+		m.set_shader_parameter("depth_lo", d[1])
+		m.set_shader_parameter("depth_hi", d[2])
+		m.set_shader_parameter("depth_col", d[3])
+		m.set_shader_parameter("depth_pow", d[4])
 		q.material_override = m
 		q.position = a[3]
 		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

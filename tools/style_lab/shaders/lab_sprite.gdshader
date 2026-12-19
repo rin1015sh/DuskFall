@@ -8,18 +8,28 @@ uniform vec2 size = vec2(4.0, 4.0);                // 유닛
 uniform float light_k = 0.55;
 uniform float self_k = 0.35;                       // 자체 밝기(빛 없어도 보이게)
 uniform int bands = 0;
+uniform vec3 depth_col : source_color = vec3(0.0);  // 지형과 같은 깊이 어둠(낮은 곳일수록 그늘 색으로)
+uniform float depth_k = 0.0;
+uniform float depth_lo = -1.0;
+uniform float depth_hi = 10.0;
+uniform float depth_pow = 1.0;
+
+varying float wy;
 
 void vertex() {
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
 	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
+	wy = MODEL_MATRIX[3].y;
 }
 
 void fragment() {
 	vec2 uv = region.xy + UV * region.zw;
 	vec4 c = texture(tex, uv);
 	if (c.a < 0.5) discard;
-	ALBEDO = c.rgb;
-	EMISSION = c.rgb * self_k;
+	float dk = 1.0 - pow(clamp((wy - depth_lo) / (depth_hi - depth_lo), 0.0, 1.0), depth_pow);
+	vec3 al = mix(c.rgb, depth_col * (0.6 + 0.4 * c.rgb), dk * depth_k);
+	ALBEDO = al;
+	EMISSION = al * self_k;
 }
 
 void light() {
