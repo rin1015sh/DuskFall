@@ -5562,7 +5562,7 @@
      1
     ],
     "max": 16,
-    "damage": "4d6",
+    "damage": "3d6",
     "damage_type": "bludgeoning",
     "save": "dex",
     "dc": 13
@@ -5647,10 +5647,10 @@
      1
     ],
     "max": 14,
-    "damage": "4d6",
+    "damage": "3d6",
     "damage_type": "bludgeoning",
     "save": "dex",
-    "dc": 14
+    "dc": 13
    }
   },
   {

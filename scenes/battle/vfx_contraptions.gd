@@ -1,6 +1,6 @@
 extends RefCounted
 ## 맵 장치 연출(2026-12-19 — 사용자 '남은 것': 바위가 멈춘 칸에 그냥 나타나던 것). EventBus.on_contraption을 vfx가 넘겨준다.
-##   굴러가는 바위: 판정은 즉시 끝난다(맵은 멈춘 칸에 바위를 다시 그림). 화면은 출발 칸에서 같은 그림을 칸마다 통통 튀며 굴리고,
+##   굴러가는 바위: 판정은 즉시 끝난다(맵은 멈춘 칸에 바위를 다시 그림). 화면은 출발 칸에서 같은 그림을 칸마다 통통 튀며 굴리고(반 칸마다 좌우 뒤집기·닿을 때 눌림 — 구르는 척),
 ##     도착할 때까지 멈춘 칸의 진짜 바위(map_surfaces가 meta map_object를 단 물체 그림)를 가린다. 지나는 칸마다 흙먼지(hit_thunder 작게),
 ##     생물을 친 칸은 둔기 맞음(blunt), 멈출 때 화면 흔들림.
 ##   무너지는 바닥: 무너진 칸 가운데에 흙빛 바닥 판(area_burst thunder — 갈색·회색 고리와 먼지 점), 칸마다 먼지, 떨어진 높이만큼 흔들림.
@@ -57,6 +57,7 @@ static func _roll(fx: Node, mv: Node3D, ctx: Dictionary) -> void:
 		fx._play("hit_thunder", _ground(mv, cell), {"delay": t - STEP * 0.5, "scale": 0.55, "depth": true, "tint": Color(0.82, 0.72, 0.58, 0.85)})
 		if hits.has(cell):
 			fx._play("blunt", _ground(mv, cell) + Vector3(0, 0.6, 0), {"delay": t - STEP * 0.3})
+	var spr: SpriteBase3D = node.get_meta("sprite", null) as SpriteBase3D
 	var step := func(u: float) -> void:
 		if not is_instance_valid(node):
 			return
@@ -64,6 +65,11 @@ static func _roll(fx: Node, mv: Node3D, ctx: Dictionary) -> void:
 		var i0 := mini(int(f), n - 1)
 		var w := f - float(i0)
 		node.position = _ground(mv, a + dir * i0).lerp(_ground(mv, a + dir * (i0 + 1)), w) + Vector3(0, absf(sin(w * PI)) * HOP, 0)
+		# 구르는 척: 도트 그림은 돌리면 깨지므로 칸마다 두 번 좌우로 뒤집고, 땅에 닿을 때 살짝 눌린다
+		if spr != null:
+			spr.flip_h = int(f * 2.0) % 2 == 1
+			var sq := 1.0 - 0.12 * (1.0 - absf(sin(w * PI)))
+			node.scale = Vector3(2.0 - sq, sq, 1.0)
 	var land := func() -> void:
 		_show_real(mv, b, true)
 		if is_instance_valid(node):

@@ -175,7 +175,7 @@ var _log := false
 func report(id: String, runs: int, swap: String = "") -> void:
 	var enc: Dictionary = ENCOUNTERS[id]
 	var Dice: Node = root.get_node("Dice")
-	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0}
+	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0, "hz": 0, "hz_party": 0, "hz_foes": 0}
 	var xp := 0
 	for f: Array in enc["foes"]:
 		xp += int(root.get_node("RulesDB").get_entry("monster", f[0])["xp"])
@@ -191,6 +191,9 @@ func report(id: String, runs: int, swap: String = "") -> void:
 		stats["downs"] += r["downs"]
 		stats["deaths"] += r["deaths"]
 		stats["slots"] += r["slots"]
+		stats["hz"] += r["hz"]
+		stats["hz_party"] += r["hz_party"]
+		stats["hz_foes"] += r["hz_foes"]
 	var b: Array = BUDGET[enc["level"]]
 	var diff := "낮음 미만"
 	if xp >= b[2] * 4:
@@ -204,6 +207,9 @@ func report(id: String, runs: int, swap: String = "") -> void:
 	print("   %d회: 승률 %.0f%%, 평균 %.1f라운드, 쓰러짐 %.2f회/전투, 사망 %.2f명/전투, 주문 슬롯 %.1f개/전투" % [
 		runs, 100.0 * stats["wins"] / runs, float(stats["rounds"]) / runs, float(stats["downs"]) / runs,
 		float(stats["deaths"]) / runs, float(stats["slots"]) / runs])
+	if stats["hz"] > 0:
+		print("   장치(2026-12-19): %.2f개 터짐/전투, 바위·무너짐에 맞은 파티 %.2f명·적 %.2f명/전투" % [
+			float(stats["hz"]) / runs, float(stats["hz_party"]) / runs, float(stats["hz_foes"]) / runs])
 
 
 const ROLE_SLOT := {"melee": "fighter", "ranged": "rogue", "caster": "wizard", "healer": "cleric"}
@@ -287,6 +293,19 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 			if info["creature"] == swapped:
 				dealt["downs"] += 1
 	root.get_node("EventBus").on_hp_zero.connect(on_zero)
+	# 장치(기름통·화약통·매단 짐·쐐기·받침): 전투 중 없어진 수, 바위·무너짐에 맞은 편
+	var hz_before := 0
+	for o: Dictionary in grid.objects.values():
+		if o.has("contents") or o.has("burst") or o.has("on_break"):
+			hz_before += 1
+	var hz := {"party": 0, "foes": 0}
+	var on_hz := func(ctx: Dictionary) -> void:
+		var cells: Array = ctx.get("hit_cells", ctx.get("cells", []))
+		for cc: Vector2i in cells:
+			var who: Node = grid.creature_at(cc)
+			if who != null:
+				hz["party" if who.team == "party" else "foes"] += 1
+	root.get_node("EventBus").on_contraption.connect(on_hz)
 	var tm: Node = w["turns"]
 	tm.start_combat(enc.get("zone", "arena"))
 	var steps := 0
@@ -299,6 +318,11 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		if tm.in_combat:
 			tm.end_turn(g[0])
 	root.get_node("EventBus").on_hp_zero.disconnect(on_zero)
+	root.get_node("EventBus").on_contraption.disconnect(on_hz)
+	var hz_after := 0
+	for o: Dictionary in grid.objects.values():
+		if o.has("contents") or o.has("burst") or o.has("on_break"):
+			hz_after += 1
 	root.get_node("EventBus").on_damage_taken.disconnect(on_dmg)
 	var slots_after := 0
 	for c: Node in b["party"]:
@@ -307,7 +331,8 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 				slots_after += int(c.resources[k]["current"])
 	var out := {"win": tm.result == "victory", "rounds": tm.round_number, "downs": downs["n"],
 		"deaths": b["party"].filter(func(c: Node) -> bool: return c.dead).size(), "slots": slots_before - slots_after,
-		"swap_damage": dealt["n"], "swap_downs": dealt["downs"], "swap_slot": slot_class}
+		"swap_damage": dealt["n"], "swap_downs": dealt["downs"], "swap_slot": slot_class,
+		"hz": hz_before - hz_after, "hz_party": hz["party"], "hz_foes": hz["foes"]}
 	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
 	for id: Variant in Sp.instances.keys():
 		Sp.end_instance(id)

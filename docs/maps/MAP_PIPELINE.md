@@ -40,7 +40,7 @@
 | 위에서 본 미리보기(몇 초) | `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png> --px=6` (초안 `--file=<json>`) |
 | 걸어서 닿는지·2×2 길 | 데이터 검증 `godot --headless --path . -s res://tools/validate_data.gd` (경고) — scripts/rules/map_check.gd |
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등) |
-| 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` |
+| 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` 장치를 하나라도 쓰면 '장치' 줄(터진 수·바위·무너짐에 맞은 파티/적 — 2026-12-19) |
 | 로딩·갱신 시간 | `godot --headless --path . -s res://tools/perf_map.gd -- --base=<맵 id>` (자연 지형 계산 기억은 기본 끔 — `--terrain_cache=1`이면 두 번째 실행부터 기억에서) |
 | 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별, `--pf_live=1` 시간에 따라 걷기 — 파티 따라오기·순찰 포함) |
 | 자연 지형 미리 굽기(첫 로딩 — 2026-12-13) | `godot --headless --path . -s res://tools/bake_terrain.gd [-- --map=<id>]` → data/terrain_cache(맵 높이·벽이나 terrain_natural.gd를 바꾸면 다시 — 낡으면 test_terrain_cache 실패) |

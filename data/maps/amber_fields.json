@@ -7265,10 +7265,10 @@
      0
     ],
     "max": 14,
-    "damage": "5d6",
+    "damage": "6d6",
     "damage_type": "bludgeoning",
     "save": "dex",
-    "dc": 14
+    "dc": 15
    }
   },
   {
@@ -7305,10 +7305,10 @@
      0
     ],
     "max": 14,
-    "damage": "5d6",
+    "damage": "6d6",
     "damage_type": "bludgeoning",
     "save": "dex",
-    "dc": 14
+    "dc": 15
    }
   },
   {
@@ -7340,11 +7340,11 @@
    "weight_kg": 30,
    "art": "powder_keg.intact",
    "burst": {
-    "damage": "3d6",
+    "damage": "4d6",
     "damage_type": "fire",
     "radius": 2,
     "save": "dex",
-    "dc": 13,
+    "dc": 15,
     "note": "화약통이 터졌다"
    },
    "contents": {
@@ -7364,11 +7364,11 @@
    "weight_kg": 30,
    "art": "powder_keg.intact",
    "burst": {
-    "damage": "3d6",
+    "damage": "4d6",
     "damage_type": "fire",
     "radius": 2,
     "save": "dex",
-    "dc": 13,
+    "dc": 15,
     "note": "화약통이 터졌다"
    },
    "contents": {
@@ -7459,11 +7459,11 @@
    "art": "hanging_bags.full",
    "art_up": 40,
    "burst": {
-    "damage": "2d8",
+    "damage": "3d8",
     "damage_type": "bludgeoning",
     "radius": 1,
     "save": "dex",
-    "dc": 13,
+    "dc": 15,
     "note": "매단 짐이 떨어졌다"
    }
   },
