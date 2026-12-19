@@ -73,7 +73,7 @@
   전체 채도 약 20% 낮춤, 팔레트 assets/pixel/dusk_palette.json(지형 채도·밝기 예산), 화면 위계(일행·적 → 상호작용·빛 → 지형 → 둘레), 구성 = 여백 + 액자(놀이 공간 트이게·숲은 가장자리).
   해질녘 보정(pixel_post.gdshader grade — 화면 후처리, 채도 0.78배·어두운 곳 푸른 보라·밝은 곳 호박빛, 채도 높고 밝은 불·효과는 지킴): 맵 `art.time`(기본 dusk 1, "day" 0, 숫자 = 세기) → map_view._grade_strength → lighting.grade → pixel_view, 비교 `--grade=0`.
   캡처: `--shot=<png> --frames=<n>`, 카메라 고정 `--cam=x,y --zoom=<배율>`. 맵 그림은 던전 에셋 키트로 그린다:
-  맵 데이터 `art`(wall·wall_top·cliff·floors[범례 글자 → 키트 바닥]·props[키트 물건 at/id/v]). 키트 목록은 `docs/from_dungeon_and_stone/DUNGEON_KIT.md`·`asset_library/`.
+  맵 데이터 `art`(wall·wall_top·cliff·floors[범례 글자 → 키트 바닥]·props[키트 물건 at/id/v — 선택 flip·up·scale·dx·dy·alpha(반투명, 2026-12-19: map_decor._make_translucent — 반투명 패스·묶지 않음·Kit3D.tint가 meta alpha를 곱해 지킴, 0.75 미만은 그림자 없음)]). 키트 목록은 `docs/from_dungeon_and_stone/DUNGEON_KIT.md`·`asset_library/`.
 
 - 아트 정리(2026-11-29, ART_DIRECTION 4절): 빛 층 그늘 얼룩(pixel_light patch_k — map_view._patch_strength: 바깥 맵 밝음 1·어스름 0.6·작은 맵 반·art.patches),
   꽃은 무리로(_build_scatter 꽃 얼룩), 인형 테두리 빛(doll.gdshader rim·rim_col), 접지 그림자 두 단, 갑옷 위 클래스 색 허리띠, 얼굴 초상 = scenes/ui/pixel_portrait.gd(ui_style.portrait_tex 작은 영역),

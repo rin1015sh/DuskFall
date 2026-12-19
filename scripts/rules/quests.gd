@@ -1,6 +1,6 @@
 extends RefCounted
 ## 세계 플래그 읽기·퀘스트 일지(2026-12-05, B17 기반 — 7단계 세계 반응).
-## 1) 맵 flag_effects: 대화가 켠 세계 플래그(world.flags)에 맞춰 맵에 일을 한다 — mark(미니맵 표시), unlock(자물쇠 풀기).
+## 1) 맵 flag_effects: 대화가 켠 세계 플래그(world.flags)에 맞춰 맵에 일을 한다 — mark(미니맵 표시), unlock(자물쇠 풀기), break(물체 부수기 — 2026-12-19).
 ##    apply_flags(world)는 몇 번 불러도 같다(표시는 키로 덮어씀, 자물쇠는 푼 채). 대화 set_flag 뒤·맵을 만든 뒤·불러온 뒤 부른다.
 ## 2) 일지: data/content/quests.json — 저장 상태 없이 세계 상태(플래그·대화 태그·구역 정리·배경 목표·맵)에서 그때그때 만든다.
 ## 코드에는 퀘스트·플래그 이름을 적지 않는다(데이터가 정한다).
@@ -39,6 +39,13 @@ static func _apply(world: Dictionary, flag: String, e: Dictionary) -> bool:
 			elif e.has("cell"):
 				m["cell"] = e["cell"]
 			world["markers"][key] = m
+			return true
+		"break":
+			# 플래그로 물체가 부서진다(2026-12-19 — 대화에서 '저녁 등불을 깬다'): 부서짐 연결(on_break)·내용물도 그대로
+			var cell3: Variant = object_cell(world, str(e.get("object", "")))
+			if cell3 == null or world.get("surfaces") == null:
+				return false
+			world["surfaces"].break_object(cell3)
 			return true
 		"unlock":
 			var cell2: Variant = object_cell(world, str(e.get("object", "")))

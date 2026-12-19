@@ -1,0 +1,52 @@
+{
+  "schema": "dialogue_v1",
+  "id": "shelter_threshold",
+  "note_ko": "[2-05] 지하 쉼터 문턱(원장 없이 몰래 들어섰을 때). 세레이가 촛불을 들고 내려온다 — serei_went_down(쉼터 스폰으로 바뀜, 다음 대화는 shelter 노드).",
+  "on_enter": {
+    "map": "house_of_evening",
+    "zone": "shelter",
+    "requires": [
+      "!serei_went_down"
+    ],
+    "priority": 1
+  },
+  "speaker": {
+    "ko": "원장 세레이 담",
+    "en": "Abbess Serei Dahm"
+  },
+  "attitude": "friendly",
+  "start": "rows",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "rows",
+      "text": {
+        "ko": "(계단 끝. 긴 홀 여섯에 사람들이 줄지어 서 있다. 숨소리가 없다. 천장 가운데 등불 하나가 해 질 녘 빛으로 타고 있다.)",
+        "en": "(The foot of the stairs. Six long halls of people standing in rows. No breathing. In the middle of the ceiling a single lamp burns with the light of sundown.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "steps"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "text": {
+        "ko": "(뒤에서 촛불 — 계단을 내려오는 발소리. 원장 세레이다. 놀라지도, 화내지도 않는다.) 여기까지 오셨군요. 괜찮아요. 아무도 깨지 않아요. 이리 오세요 — 보여 드릴게요.",
+        "en": "(Candlelight behind you — footsteps on the stairs. Abbess Serei. Neither startled nor angry.) You've come all the way down. It's all right. No one wakes. Come — let me show you."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "serei_went_down"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "monster_v1",
+  "id": "serei_dahm",
+  "name": {
+    "ko": "원장 세레이 담",
+    "en": "Abbess Serei Dahm"
+  },
+  "notes_ko": "자체 인물(황혼낙하 2막 — 저녁의 집 원장, 옛 올루네 사제). 바탕 SRD 사제(Priest)를 CR 5 체급으로(HP 82·AC 15·숙련 +3). 치유(신성한 도움)·수면 주문(저녁의 자장가: 수면·인간형 포박) — 스토리보드 [2-05]. 쉼터 전투 he_shelter.",
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 5,
+  "xp": 1800,
+  "level": 7,
+  "xp_category": "miniboss",
+  "proficiency_bonus": 3,
+  "ac": 15,
+  "hp": 82,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 12,
+    "dex": 10,
+    "con": 14,
+    "int": 13,
+    "wis": 18,
+    "cha": 15
+  },
+  "saves": {
+    "str": 1,
+    "dex": 0,
+    "con": 5,
+    "int": 1,
+    "wis": 7,
+    "cha": 2
+  },
+  "skills": {
+    "insight": 7,
+    "medicine": 7,
+    "persuasion": 5,
+    "religion": 4,
+    "perception": 7
+  },
+  "actions": [
+    {
+      "id": "mace",
+      "name": {
+        "ko": "종지기 철퇴",
+        "en": "Bell-Keeper's Mace"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+1",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "2d6",
+          "damage_type": "radiant"
+        }
+      ]
+    },
+    {
+      "id": "evening_flame",
+      "name": {
+        "ko": "저녁의 불꽃",
+        "en": "Evening Flame"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 7,
+      "range_tiles": [
+        12,
+        12
+      ],
+      "damage": [
+        {
+          "dice": "2d10",
+          "damage_type": "radiant"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "mace",
+      "evening_flame"
+    ]
+  },
+  "spellcasting": {
+    "ability": "wis",
+    "at_will": [
+      "light",
+      "thaumaturgy"
+    ],
+    "uses": [
+      {
+        "id": "evening_lullaby",
+        "per_day": 2,
+        "spells": [
+          "sleep",
+          "hold_person"
+        ],
+        "name": {
+          "ko": "저녁의 자장가",
+          "en": "Evening Lullaby"
+        }
+      },
+      {
+        "id": "spirit_guardians",
+        "per_day": 1,
+        "spells": [
+          "spirit_guardians"
+        ]
+      },
+      {
+        "id": "divine_aid",
+        "per_day": 3,
+        "spells": [
+          "healing_word",
+          "mass_healing_word",
+          "bless"
+        ],
+        "cost": "bonus_action",
+        "name": {
+          "ko": "신성한 도움",
+          "en": "Divine Aid"
+        }
+      }
+    ]
+  },
+  "senses": {
+    "passive_perception": 17
+  },
+  "weight_kg": 60,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/dried_pilgrim.webp",
+    "doll": {
+      "skin": "#d4b096",
+      "hair": "#e8e2d8",
+      "tunic": "#eee8dc",
+      "armor": "chain_shirt",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#d8cfbc",
+      "weapon": "mace"
+    }
+  },
+  "ai": {
+    "role": "support"
+  },
+  "source": "original"
+}

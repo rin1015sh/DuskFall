@@ -1217,7 +1217,8 @@
                 "type": {
                   "enum": [
                     "mark",
-                    "unlock"
+                    "unlock",
+                    "break"
                   ]
                 },
                 "object": {

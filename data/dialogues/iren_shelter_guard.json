@@ -1,0 +1,118 @@
+{
+  "schema": "dialogue_v1",
+  "id": "iren_shelter_guard",
+  "note_ko": "[C-이렌-2] 적 갈래 — 이렌을 데려오지도 물러나게 하지도 않았을 때(!iren_recruited·!iren_withdrew) 쉼터 계단 아래를 지킨다. 설득 18이면 물러남(iren_withdrew — 첫 줄 앞 NPC로 바뀌어 iren_hospice가 열린다), 실패면 저녁의 집 전체 적대.",
+  "on_enter": {
+    "map": "house_of_evening",
+    "zone": "shelter_stairs",
+    "npc": "iren_guard",
+    "priority": 2
+  },
+  "speaker": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(계단 아래. 흰 천을 두른 기사가 길을 막고 서 있다. 헌납의 밤에 본 얼굴이다.) 여기는 쉬는 곳이에요. 소란을 피우실 거면 돌아가세요. …제발요.",
+        "en": "(The foot of the stairs. A knight wrapped in white cloth blocks the way. The face from the night of the tithe.) This is a place of rest. If you've come to make trouble, turn back. ...Please."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[설득] 당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.",
+            "en": "[Persuasion] The people you brought here are wearing away. Come and look with me."
+          },
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 18
+          },
+          "success": "stood_aside",
+          "fail": "blocked"
+        },
+        {
+          "text": {
+            "ko": "당신 손끝, 비쳐 보여요.",
+            "en": "Your fingertips. I can see through them."
+          },
+          "goto": "hands"
+        },
+        {
+          "text": {
+            "ko": "비켜.",
+            "en": "Move."
+          },
+          "goto": "blocked"
+        },
+        {
+          "text": {
+            "ko": "(돌아선다)",
+            "en": "(Turn back)"
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "text": {
+        "ko": "(이렌이 손을 등 뒤로 숨긴다.) 등불 그늘이 그래요. 아무것도 아니에요.",
+        "en": "(Iren hides his hands behind his back.) It's the lamp's shadow. It's nothing."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
+    },
+    {
+      "id": "stood_aside",
+      "text": {
+        "ko": "(긴 침묵. 그가 숨을 멈췄다가, 다시 쉰다.) …첫 줄. 제가 처음 데려온 사람들이 거기 있어요. 같이… 가 주세요.",
+        "en": "(A long silence. He stops breathing — then breathes again.) ...The first row. The first people I brought are there. Come with me... please."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "iren_withdrew"
+        },
+        {
+          "type": "xp",
+          "add": 200
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "blocked",
+      "text": {
+        "ko": "(그가 칼을 뽑는다. 천천히, 미안하다는 듯이.) 그럼 쉬게 해 드릴게요. 수사님들!",
+        "en": "(He draws his sword. Slowly, as if apologising.) Then I'll help you rest. Brothers!"
+      },
+      "effects": [
+        {
+          "type": "hostile"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "(그는 길에서 비키지 않는다.)",
+        "en": "(He doesn't move from the path.)"
+      },
+      "end": true
+    }
+  ]
+}

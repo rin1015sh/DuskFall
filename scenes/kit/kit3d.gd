@@ -199,10 +199,11 @@ static func _add_glow(sp: SpriteBase3D) -> void:
 	sp.material_override = _mats[key]
 
 
-## 빛 단계 어둠·색 입히기(그림 판에)
+## 빛 단계 어둠·색 입히기(그림 판에) — 맵 소품 투명도(meta "alpha", 2026-12-19)는 지킨다
 static func tint(holder: Node3D, col: Color) -> void:
 	var s: Variant = holder.get_meta("sprite", null)
 	if s is SpriteBase3D:
+		col.a *= float(holder.get_meta("alpha", 1.0))
 		(s as SpriteBase3D).modulate = col
 
 

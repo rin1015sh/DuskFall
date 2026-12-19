@@ -42,8 +42,17 @@ static func start(w: Dictionary, id: String, who: Node, with_npc: Node = null) -
 	s.data = d
 	s.speaker = who
 	s.npc = with_npc
-	s._enter(d["start"])
+	s._enter(start_node(w, d))
 	return s
+
+
+## 시작 노드(2026-12-19): `starts [{requires, node}]` 중 조건이 맞는 첫 것, 없으면 `start`.
+## 같은 인물이 장소·이야기 단계에 따라 다른 데서 말을 시작할 때(원장실의 세레이 → 쉼터의 세레이).
+static func start_node(w: Dictionary, d: Dictionary) -> String:
+	for st: Dictionary in d.get("starts", []):
+		if requires_met(w, st.get("requires", [])):
+			return str(st["node"])
+	return str(d["start"])
 
 
 func node() -> Dictionary:

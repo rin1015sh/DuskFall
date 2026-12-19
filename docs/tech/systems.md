@@ -16,13 +16,14 @@
   추천 빌드는 클래스 `default_build`, AI 주문은 주문 데이터로 분류(scripts/ai/spell_roles.gd), 주문 아이콘은 주문 `icon`.
 
 - 반응 '묻기'(2026-12-05): 엔진이 동기식이라 적 턴을 리허설(scripts/rules/rehearsal.gd — 상태 찍기·연출 끄기·되돌리기)로 미리 돌려 첫 질문을 찾고 팝업(scenes/ui/reaction_prompt.gd)으로 물은 뒤 같은 난수로 다시 돌린다(scene_flow._ai_turn, 시험 `--ask_answer=yes --ask=all`). 몬스터 역할은 데이터 ai.role(scripts/ai/tactics.gd role_score — 난이도 hard면 옛 ai.style도, `--difficulty=hard`) 붙어 있는 적이 있으면(tactics.pinned_by — 떠나면 기회 공격할 적, 이탈했으면 없음) 닿지 않는 목표마다 점수 +OA_WEIGHT(4)×수(지능 4 이하 절반) — 탱커를 두고 시전자에게 가다 기회 공격 맞던 것(감사 P1).
-- 세계 플래그·퀘스트(2026-12-05): 맵 flag_effects(mark·unlock)·퀘스트 일지 data/content/quests.json → scripts/rules/quests.gd(apply_flags는 대화 set_flag·맵 진입·불러오기 뒤), 일지 창 scenes/ui/journal_window.gd(J), 미니맵 금빛 표시.
+- 세계 플래그·퀘스트(2026-12-05): 맵 flag_effects(mark·unlock·break — break는 2026-12-19, 플래그로 물체를 부숨: SurfaceSystem.break_object라 부서짐 연결도 돎)·퀘스트 일지 data/content/quests.json → scripts/rules/quests.gd(apply_flags는 대화 set_flag·맵 진입·불러오기 뒤), 일지 창 scenes/ui/journal_window.gd(J), 미니맵 금빛 표시.
   이야기 상태(2026-12-15): 대화 requires는 Dialogue.requires_met 하나(`!x` 없어야·`a|b` 하나라도·`<이름>_in_party` 그 스폰 id의 동료가 파티에 살아 있음).
   긴 휴식 장면: 대화 데이터 `on_long_rest {requires, priority}` → Rest.rest_dialogue가 조건 맞는 것 중 priority 최대를 world.pending_dialogue로(npc 없음). 한 번만 보이게 하려면 대화가 플래그를 켜고 requires에 `!그 플래그`.
   스폰 `story_id`(+`death_flags`) → 죽으면 flags `dead_<id>`(exploration.record_story_deaths — 탐험 틱마다, 파티 제외). 퀘스트 조건 `not`, `flag`는 대화 태그도 인정. 지정표 docs/story/engine_needs.md.
   동료에게 말 걸기(2026-12-15): 캠프(at_camp)에서 영입 동료를 누르면 CompanionTalk.talk_id — 대화 데이터 `companion_talk {who(스폰 id), requires, priority}` 중 맞는 것 priority 최대.
   화면은 scene_explore._explore_action의 "talk"(dialogue 키), 대기 동료면 Dialogue.options()가 첫 노드에 교대 선택지(SWAP_INDEX → Progression.swap, scene_dialog가 고른 사람 바꿈). 시험 `--recruit=id,id --camp --talk_mate=<id> [--talk_at=프레임]`.
   구역 진입 대화(2026-12-16): 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}` → ZoneTalk.on_party_enter(exploration._on_enter_tile, 파티원 걸음마다).
+  대화 조건부 시작 노드(2026-12-19): 대화 데이터 `starts [{requires, node}]` → Dialogue.start_node(맞는 첫 항목, 없으면 start) — 장소·단계마다 다른 데서 시작(원장실/쉼터의 세레이).
   파티가 없던 구역에 누가 들어서면(world.zone_talk_inside — 저장 안 함, 맵 첫 걸음은 기준만) 맞는 것 priority 최대를 pending_dialogue로. once면 flags `seen_<id>`. 맵별 후보는 정적 캐시.
   플래그 스폰(2026-12-16): 맵 스폰 `when`(requires 문법) → StorySpawns. WorldBuilder.build(opts.story = StorySpawns.story_of(flags, tags, party) — travel.enter·SaveGame.rebuild)가 맞지 않으면 놓지 않고,
   Quests.apply_flags 첫 줄의 StorySpawns.sync가 그 뒤 놓고 치운다(world.held_spawns — 영입 동료·전투 중 제외). 화면은 _refresh에서 맵에 새로 생긴 생물 모두에 ActorView, 치울 때 StorySpawns.nodes도 같이.

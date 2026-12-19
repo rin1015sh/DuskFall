@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "iren_hospice",
   "note_ko": "[C-이렌-2] 저녁의 집 지하 쉼터. 닳아 가는 사람들. 믿음 지키기·돌아서기·깨우기. 선 루트(iren_withdrew)에서도 NPC로 같은 대화.",
+  "on_enter": {
+    "map": "house_of_evening",
+    "zone": "shelter_old",
+    "npc": "iren",
+    "requires": [
+      "iren_recruited|iren_withdrew"
+    ]
+  },
   "speaker": {
     "ko": "이렌 콜",
     "en": "Sir Iren Kol"

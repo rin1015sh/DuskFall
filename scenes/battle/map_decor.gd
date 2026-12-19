@@ -41,7 +41,7 @@ func _batch_decor(into: Node3D = null) -> void:
 			keep[n] = true
 	var hs: Array = []
 	for n: Node in mv.sorted.get_children():
-		if not (n is Node3D) or not n.has_meta("kit_id") or Kit3D.BATCH_SKIP.has(String(n.get_meta("kit_id"))) or Kit3D.GLOWING.has(String(n.get_meta("kit_id"))) or keep.has(n):
+		if not (n is Node3D) or not n.has_meta("kit_id") or Kit3D.BATCH_SKIP.has(String(n.get_meta("kit_id"))) or Kit3D.GLOWING.has(String(n.get_meta("kit_id"))) or n.has_meta("alpha") or keep.has(n):
 			continue
 		hs.append(n)
 	# 물 반사: 묶은 판은 늘 거울용 짝(발을 바닥에 내린 판)을 함께 둔다 — 거울은 화면에 보이는 물만 그리니 물 없는 곳 짝은 그리지 않는다
@@ -59,6 +59,8 @@ func _build_props() -> void:
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		mv.sorted.add_child(node)
 		_lay_on_ground(node)
+		if p.has("alpha"):
+			_make_translucent(node, float(p["alpha"]))
 		if bool(mv.kit.info(p["id"]).get("meta", {}).get("walkable", false)):
 			# 밟고 지나가는 바닥 판(다리): 물 판(우선순위 1·바닥 + LIFT × 2)보다 위에
 			node.position.y += V.LIFT * 3.0
@@ -89,9 +91,24 @@ func _build_props() -> void:
 			_build_cliff_decor()
 		_build_climb_art()
 		for n: Node3D in mv._prop_cells:
-			if String(n.get_meta("kit_layer", "")) == "stand" and n.get_meta("kit_id", "") != "ladder":
+			if String(n.get_meta("kit_layer", "")) == "stand" and n.get_meta("kit_id", "") != "ladder" and float(n.get_meta("alpha", 1.0)) >= 0.75:
 				_blob_shadow(n)
 	mv._prof("cliff_climb_blob")
+
+
+## 반투명 소품(맵 데이터 alpha — 2026-12-19, 쉼터의 오래된 줄처럼 닳아 비치는 것): 반투명 패스로 그리고 묶지 않는다.
+## 흐린 것(0.75 미만)은 드리운 그림자도 뺀다. 빛 단계 색(Kit3D.tint)은 meta "alpha"를 곱해 지킨다.
+func _make_translucent(node: Node3D, a: float) -> void:
+	a = clampf(a, 0.1, 1.0)
+	node.set_meta("alpha", a)
+	var sp: Variant = node.get_meta("sprite", null)
+	if sp is SpriteBase3D:
+		(sp as SpriteBase3D).alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		(sp as SpriteBase3D).modulate.a = a
+	if a < 0.75:
+		for ch: Node in node.get_children():
+			if ch != sp:
+				ch.queue_free()
 
 
 ## 서 있는 소품 발밑 그림자(자연 지형): 그림 폭에 맞춘 부드러운 타원, 키가 클수록 햇빛 반대쪽(남동)으로 밀린다.

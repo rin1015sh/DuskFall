@@ -2300,6 +2300,13 @@
    ]
   },
   {
+   "id": "house_entry",
+   "cell": [
+    8,
+    42
+   ]
+  },
+  {
    "id": "halda",
    "cell": [
     32,
@@ -3325,7 +3332,56 @@
    }
   }
  ],
- "transitions": [],
+ "transitions": [
+  {
+   "cell": [
+    2,
+    39
+   ],
+   "to": "house_of_evening",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "저녁의 집 본원으로",
+    "en": "To the House of Evening"
+   }
+  },
+  {
+   "cell": [
+    2,
+    40
+   ],
+   "to": "house_of_evening",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "저녁의 집 본원으로",
+    "en": "To the House of Evening"
+   }
+  },
+  {
+   "cell": [
+    2,
+    41
+   ],
+   "to": "house_of_evening",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "저녁의 집 본원으로",
+    "en": "To the House of Evening"
+   }
+  },
+  {
+   "cell": [
+    3,
+    42
+   ],
+   "to": "house_of_evening",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "저녁의 집 본원으로",
+    "en": "To the House of Evening"
+   }
+  }
+ ],
  "source": "original",
  "art": {
   "terrain": "natural",
