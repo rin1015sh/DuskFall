@@ -13,11 +13,11 @@
   자연 지형(맵 `art.terrain: "natural"`, terrain_natural.gd): 맵 전체를 칸당 5×5 점의 한 그물로 — 높이 차 1단계 이웃은 부드러운 비탈, 2단계 이상은
   외곽선을 잡음으로 흔들고 그물을 다듬어 둥글고 울퉁불퉁한 가파른 바위 경사(floor.gdshader가 기울기로 바위 그림 `art.cliff_rock` = wall_cave 등을 섞음),
   절벽 위·아래 풀·바위 자동 장식(`art.cliff_decor`), 오르기 지점 절벽 면에 사다리(`art.climb_art`). 비탈은 이어진 칸 높이를 넓게 평균해 곧고 완만하게 그리고,
-  캐릭터·소품·하이라이트는 그려진 바닥(map_view.ground_at)에 선다. 규칙 높이는 칸 정수 그대로. 그림자는 북서쪽 햇빛 하나로(드리운 그림자·면 음영).
+  캐릭터·소품·하이라이트는 그려진 바닥(map_view.ground_at)에 선다. 규칙 높이는 칸 정수 그대로. 그림자는 서남서 높은 햇빛 하나로(드리운 그림자·면 음영 — terrain_natural.SUN (-0.6, 0.72, 0.3), 2026-12-19 북서에서 바꿈. 지형 그늘·벽 그림자(map_light)·소품 드리운 그림자(kit3d.set_cast_transform)·장식 모두 이 상수를 읽음 — 바꾸면 tools/bake_terrain.gd로 다시 굽기, 소스가 바뀌면 옛 .bin을 먼저 지움).
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
   도트 화면(scenes/battle/pixel_view.gd): 1칸 = 32도트(그림 1도트 = 세계 1/32유닛 = 화면 2 × 확대 px). 확대는 단계로 끊는다(ZOOM_STEPS 0.5·1·1.5·2 — 그림 1도트 = 화면 정수 칸, 굵고 얇은 도트가 섞이지 않게).
   3D 세계를 그림 도트 절반 크기 화소의 SubViewport에 그려(몬스터만 촘촘한 도트용) 가장 가까운 점으로 확대, 도트 카메라는 그림 도트 격자에 맞추고 끝수만큼 그림을 밀어 떨림 없음,
-  외곽선은 기본 끔(2026-12-14 사용자: 전부 걷기 — pixel_view.outline false, `--pixel_outline=1`이면 아래 셰이더로 켬, 시험용).
+  외곽선은 다시 기본 켬(2026-12-19 유적 화풍 — 화면 모습 LOOKS[look].outline, `--pixel_outline=0`이면 끔; 2026-12-14에는 전부 걷었었다).
   옛 외곽선(pixel_outline.gdshader — 2026-12-14 규칙, 같은 날 걷음): 그림 도트 묶음(ss 화소) 단위로 깊이를 이웃 도트와 비교해 정확히 1도트 — 이웃이 0.45유닛↑ 앞이면 이 도트(바깥 테)에 윤곽선,
   위쪽이 수평면 기울기(0.025/도트)·아래쪽이 세운 면 기울기(0.039/도트)인 볼록 모서리에 꺾임선(벽·턱 윗면 앞 — 인형 굴곡엔 안 생김). 선 색 = 화면 색(hint_screen_texture)에서 이쪽·저쪽 색을 섞어 둘 중 어두운 쪽 × line_dark 0.5(꺾임 0.68), 곱하기라 빛 판 뒤에도 빛이 이어짐.
   잔풀·꽃·돌멩이 Kit3D.NO_OUTLINE(반투명 패스), 빛을 내는 물건(불·초·등·수정) Kit3D.GLOWING(glow_prop.gdshader — 불꽃은 그대로, 돌·쇠 몸통은 어둡고 살짝 차갑게)은 깊이를 쓰지 않아 외곽선 없음.
@@ -71,6 +71,10 @@
   그림체 방향(2026-11-26): 첨부 참고 화풍처럼 격자가 드러나지 않게 어우러진 깔끔한 도트. 새 그림 추가 허용.
   게임 전체 디렉션(2026-11-30, docs/art/ART_DIRECTION.md 1절 — 새 그림·맵은 먼저 본다): **해질녘 변경** — 늦은 오후~해질녘 빛, 빛은 호박빛·그늘은 푸른 보라(검정 아님),
   전체 채도 약 20% 낮춤, 팔레트 assets/pixel/dusk_palette.json(지형 채도·밝기 예산), 화면 위계(일행·적 → 상호작용·빛 → 지형 → 둘레), 구성 = 여백 + 액자(놀이 공간 트이게·숲은 가장자리).
+  **화면 모습(2026-12-19 — scenes/battle/screen_look.gd)**: `--look=ruin`(기본)·`dusk`(옛 해질녘). 한 곳에서 외곽선 여부·해질녘 보정 세기·후처리(pixel_post: 팔레트 끌어당김 pull_palette·pull_k, 딱 맞추기 snap_k — 지금 0, 대비·채도·번짐)·
+  빛 판(pixel_light: shade·shade_ao·bounce_tint·warm·dusk·vignette·깊이 어둠 elev_col·elev_pow)·외곽선 색(pixel_outline)을 정한다. pixel_view.setup이 _setup_light2 뒤에 apply_post/light/line.
+  유적 모습: 해질녘 보정 0, 참고 그림 팔레트 assets/pixel/ruin_palette.json(88색, Oklab 가까운 색으로 0.42 끌어당김 — 팔레트 배열 96까지), 깊이 어둠은 낮은 곳일수록(빛 판 elev = 맵 art 높이 또는 블록 맵이면 map_light.elev_from_grid — 벽·가림 아닌 바닥의 최저·최고 높이).
+  인형(doll.gdshader): 테두리 빛 rim 0.3·중립 색, 전체 밝기 bright 0.76 — 캐릭터가 장면보다 떠 보이지 않게.
   해질녘 보정(pixel_post.gdshader grade — 화면 후처리, 채도 0.78배·어두운 곳 푸른 보라·밝은 곳 호박빛, 채도 높고 밝은 불·효과는 지킴): 맵 `art.time`(기본 dusk 1, "day" 0, 숫자 = 세기) → map_view._grade_strength → lighting.grade → pixel_view, 비교 `--grade=0`.
   캡처: `--shot=<png> --frames=<n>`, 카메라 고정 `--cam=x,y --zoom=<배율>`. 맵 그림은 던전 에셋 키트로 그린다:
   맵 데이터 `art`(wall·wall_top·cliff·floors[범례 글자 → 키트 바닥]·props[키트 물건 at/id/v — 선택 flip·up·scale·dx·dy·alpha(반투명, 2026-12-19: map_decor._make_translucent — 반투명 패스·묶지 않음·Kit3D.tint가 meta alpha를 곱해 지킴, 0.75 미만은 그림자 없음)]). 키트 목록은 `docs/from_dungeon_and_stone/DUNGEON_KIT.md`·`asset_library/`.

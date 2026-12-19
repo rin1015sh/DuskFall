@@ -36,3 +36,4 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2000x1120 res
 ```
 
 맵 다시 만들기: `python3 tools/style_lab/ruin/gen_ruin_map.py <출력.txt>`로 높이·재질·절벽 글자를 뽑아 ruin_map.gd에 붙인다(회랑 뒤 절벽 2줄 x10~21은 손으로 m).
+- game_stage1.png·game_stage1_zoom.png: 게임 적용 1단계 전후(왼쪽 옛 해질녘, 오른쪽 유적 모습 — hill_path·forest_ford·fallen_watch, 확대 2)

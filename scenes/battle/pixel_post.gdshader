@@ -28,9 +28,15 @@ uniform float g_dim = 0.95;
 uniform float bloom_k = 0.4;
 uniform float bloom_thr = 0.86;  // 불꽃·빛나는 것만(빛 받은 벽·밝은 풀은 번지지 않게)
 uniform int dusk_n = 0;
-uniform vec3 dusk_rgb[48];
-uniform vec3 dusk_lab[48];
+uniform vec3 dusk_rgb[96];
+uniform vec3 dusk_lab[96];
 uniform float pull_k = 0.28;
+// 유적 화풍 색 맞춤(2026-12-19 — screen_look.gd ruin): 도트마다 참고 그림 팔레트의 가장 가까운 색(Oklab)으로. 디더 없음(깨끗한 덩이).
+// 불·효과·강조처럼 밝고 진한 색은 그대로(keep).
+uniform int snap_n = 0;
+uniform vec3 snap_rgb[96];
+uniform vec3 snap_lab[96];
+uniform float snap_k = 0.0;
 
 const float BAYER[16] = float[16](
 	0.0, 8.0, 2.0, 10.0,
@@ -103,7 +109,7 @@ void fragment() {
 		float keep = smoothstep(0.12, 0.2, chroma) * smoothstep(0.6, 0.85, lab.x);  // 불·효과·강조는 그대로
 		vec3 acc = vec3(0.0);
 		float wsum = 0.0;
-		for (int k = 0; k < 48; k++) {
+		for (int k = 0; k < 96; k++) {
 			if (k >= dusk_n) {
 				break;
 			}
@@ -118,6 +124,26 @@ void fragment() {
 			pc *= dot(c, vec3(0.299, 0.587, 0.114)) / max(dot(pc, vec3(0.299, 0.587, 0.114)), 1e-3);  // 밝기는 원래대로
 			c = mix(c, pc, pull_k * (1.0 - keep) * smoothstep(1e-5, 1e-3, wsum));
 		}
+	}
+	if (snap_n > 0 && snap_k > 0.0) {
+		vec3 lab = oklab(clamp(c, 0.0, 1.0));
+		float chroma = length(lab.yz);
+		float keep = smoothstep(0.13, 0.2, chroma) * smoothstep(0.62, 0.85, lab.x);
+		float best = 1e9;
+		vec3 pick = c;
+		for (int k = 0; k < 96; k++) {
+			if (k >= snap_n) {
+				break;
+			}
+			vec3 d = lab - snap_lab[k];
+			d.x *= 1.3;
+			float e = dot(d, d);
+			if (e < best) {
+				best = e;
+				pick = snap_rgb[k];
+			}
+		}
+		c = mix(c, pick, snap_k * (1.0 - keep));
 	}
 	if (pal_count > 0) {
 		ivec2 w = px + origin_px;

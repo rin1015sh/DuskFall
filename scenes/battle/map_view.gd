@@ -382,7 +382,7 @@ func _floor_ab(id: String) -> Vector4i:
 
 ## 화면에 씌우는 빛과 그림자의 빛 지도(pixel_light.gdshader가 화면 깊이로 세계 위치를 되짚어 찾는다). 그림만 — 규칙 빛 단계는 그대로.
 ## glow(RGBA8): 광원 빛 = 색 × 세기(가장자리로 갈수록 약하게, 광원에서 시야선이 닿는 칸만), info(RGB8): 빛 단계·드리운 그림자·광원 뺀 기본 빛.
-## 드리운 그림자: 북서쪽 해(높이각 tan = SUN_TAN) — 북서쪽으로 거슬러 올라가며 더 높은 칸(벽 윗면·높은 땅)이 해를 가리면 그늘.
+## 드리운 그림자: 해(TerrainNatural.SUN 방향, 높이각 tan = SUN_TAN) — 해 쪽으로 거슬러 올라가며 더 높은 칸(벽 윗면·높은 땅)이 해를 가리면 그늘.
 ## 맵 밖(둘레)은 맵 기본 빛 단계, 그림자 없음. 갱신은 칸 빛·높이가 바뀔 때(refresh의 지형 키).
 const LIGHT_RES := 4
 const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
@@ -506,7 +506,7 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	lighting = {"glow": _l_glow_tex, "info": _l_info_tex, "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
 	lighting["patch"] = _patch_strength()
 	lighting["grade"] = _grade_strength()
-	lighting["elev"] = _elev
+	lighting["elev"] = _elev if _elev.z > 0.0 else light_b.elev_from_grid()  # 블록 지형도 낮은 곳 어둡게(유적 화풍)
 	lighting_version += 1
 	# 물 그림 층(그림자·빛 반짝임)도 같은 빛 지도를 본다
 	var om: ShaderMaterial = _mats.get("floors_overlay")

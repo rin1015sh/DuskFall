@@ -14,8 +14,10 @@ uniform float pat_step = 1.6;
 // 인형 세계 기준 빛 쪽: 왼쪽 위, 살짝 앞(카메라 쪽 +z) — 얼굴·가슴이 그늘에 묻히지 않게(도트 캐릭터 관례)
 uniform vec3 light_dir = vec3(-0.55, 0.75, 0.35);
 // 테두리 빛(2026-11-29 — 캐릭터가 바닥에서 읽히게): 화면 왼쪽 위 쪽 윤곽 가장자리에 따뜻한 빛 한 단(해 색). 0이면 끔.
-uniform float rim = 0.75;
-uniform vec3 rim_col : source_color = vec3(1.0, 0.92, 0.7);
+// 2026-12-19 유적 화풍: 캐릭터가 장면보다 떠 보여(사용자 '너무 밝다') 테두리 빛을 약하고 중립 색으로, 전체 밝기 bright로 누른다.
+uniform float rim = 0.3;
+uniform vec3 rim_col : source_color = vec3(0.92, 0.94, 0.9);
+uniform float bright = 0.76;
 
 varying vec3 wn;
 varying vec3 lp;
@@ -44,7 +46,7 @@ vec3 desat(vec3 c, float k) {
 void fragment() {
 	vec3 c = col;
 	if (pattern == 4) {
-		ALBEDO = c;
+		ALBEDO = c * bright;
 	} else {
 		c = desat(c, 0.1) * 0.92;  // 맵 색에 맞춰 채도·밝기를 조금 누름(맵보다는 덜 — 캐릭터가 바닥에서 도드라지게)
 		float n = blot(lp);
@@ -118,6 +120,6 @@ void fragment() {
 		if (rim > 0.0 && edge > 0.45 && side > 0.15 && kind != 3 && kind != 6) {
 			o = mix(o, max(o, rim_col * (0.55 + dot(c, vec3(0.33)) * 0.5)), rim);
 		}
-		ALBEDO = o;
+		ALBEDO = o * bright;
 	}
 }

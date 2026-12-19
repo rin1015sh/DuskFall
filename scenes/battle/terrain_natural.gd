@@ -7,11 +7,12 @@ extends RefCounted
 ##    → 가파른 곳은 부드러운 잡음으로 들고 밀어 울퉁불퉁하게. 바닥·절벽이 한 그물이라 틈이 없다.
 ##    셰이더(floor.gdshader)가 기울기를 보고 가파른 곳에 바위 그림을 입힌다.
 ## 캐릭터·소품·하이라이트는 ground_at(그려진 면)에 선다. 규칙 판정은 언제나 칸 정수 높이.
-## 밝기(입체감): 햇빛 하나(북서쪽 위) — 면 방향 음영(바닥/바위), 드리운 그림자(해 쪽으로 높이를 훑음), 오목한 절벽 발치 그늘 × 빛 단계 어둠.
+## 밝기(입체감): 햇빛 하나(SUN — 서남서 위) — 면 방향 음영(바닥/바위), 드리운 그림자(해 쪽으로 높이를 훑음), 오목한 절벽 발치 그늘 × 빛 단계 어둠.
 
 const V := preload("res://scenes/battle/view3d.gd")
-## 햇빛 방향(해 쪽을 가리킴): 북서쪽 위. 그림자는 남동쪽(카메라 쪽)으로 드리워 화면에서 보인다.
-const SUN := Vector3(-0.5, 0.8, -0.5)
+## 햇빛 방향(해 쪽을 가리킴): 서남서 위(2026-12-19 유적 화풍 — 화면 쪽(남쪽) 면이 빛을 받게, ART_DIRECTION 4절).
+## 그림자는 동북동(화면 오른쪽 위)으로 드리운다. 해 방향을 쓰는 곳(그림자 굽기·소품 그림자 판·발밑 그림자)은 모두 이 값을 본다.
+const SUN := Vector3(-0.6, 0.72, 0.3)
 ## 바위(가파른 곳) 밝기 = FACE_BASE + FACE_K × (면 방향·햇빛)
 const FACE_BASE := 0.74
 const FACE_K := 0.42
@@ -63,7 +64,7 @@ var _fl := PackedByteArray()
 ## 고요한 칸: 둘레 5×5칸이 모두 맵 안 바닥이고 평평하게 채워진(_flat_around) 같은 높이 — 그 칸의 격자 점은 계산할 것 없이
 ## 높이 그대로·가파름 0·법선 위(흔들기·다듬기·울퉁불퉁이 모두 그 높이에서 닫힌다 — 결과는 계산한 것과 똑같다)
 var _calm := PackedByteArray()
-## 드리운 그림자 빨리 끝내기: 칸마다 해 쪽(북서) 상자 안 바닥 칸 높이의 최댓값 — 점 높이 이하면 그림자 0
+## 드리운 그림자 빨리 끝내기: 칸마다 해 쪽 상자 안 바닥 칸 높이의 최댓값 — 점 높이 이하면 그림자 0
 var _sun_max := PackedInt32Array()
 ## 빠른 길 끄기(검사용 — 켠 것과 결과가 같아야 한다)
 static var fast := true
@@ -304,7 +305,7 @@ func linked(a: Vector2i, b: Vector2i) -> bool:
 	return _floor(a) and _floor(b) and absi(_hgt(a) - _hgt(b)) <= 1
 
 
-## 칸마다 해 쪽 상자(북서로 그림자 길이 + 6칸, 남동으로 6칸) 안 바닥 칸 최고 높이. 그려진 면 높이는 둘레 칸 높이의 가중 평균이라
+## 칸마다 해 쪽 상자(해 쪽으로 그림자 길이 + 6칸, 반대로 6칸) 안 바닥 칸 최고 높이. 그려진 면 높이는 둘레 칸 높이의 가중 평균이라
 ## (다듬기 0.6 + 흔들기 0.27 + 비탈 층 반경 2.71 + 칸 안 간격 — 5칸 안) 상자 최고 높이를 넘지 않는다.
 ## 행·열로 나눈 미끄럼 창 최댓값.
 func _build_sun_max() -> void:
@@ -315,14 +316,19 @@ func _build_sun_max() -> void:
 		if _fl[i] == 1:
 			lo_h = mini(lo_h, _hh[i])
 	var reach := (_max_h - float(mini(lo_h, int(_max_h))) + PENUMBRA) / rise
-	var back := ceili(reach * 0.7072) + 6
+	var back := ceili(reach) + 6
 	var fwd := 6
+	# 해 쪽(back)은 해가 있는 방향으로 — x·z 따로
+	var bx0 := back if l.x < 0.0 else fwd
+	var bx1 := fwd if l.x < 0.0 else back
+	var bz0 := back if l.z < 0.0 else fwd
+	var bz1 := fwd if l.z < 0.0 else back
 	var rowm := PackedInt32Array()
 	rowm.resize(_gw * _gh)
 	for y in _gh:
 		for x in _gw:
 			var m := -(1 << 30)
-			for xx in range(maxi(x - back, 0), mini(x + fwd + 1, _gw)):
+			for xx in range(maxi(x - bx0, 0), mini(x + bx1 + 1, _gw)):
 				var j := y * _gw + xx
 				if _fl[j] == 1 and _hh[j] > m:
 					m = _hh[j]
@@ -331,7 +337,7 @@ func _build_sun_max() -> void:
 	for y in _gh:
 		for x in _gw:
 			var m2 := -(1 << 30)
-			for yy in range(maxi(y - back, 0), mini(y + fwd + 1, _gh)):
+			for yy in range(maxi(y - bz0, 0), mini(y + bz1 + 1, _gh)):
 				m2 = maxi(m2, rowm[yy * _gw + x])
 			_sun_max[y * _gw + x] = m2
 

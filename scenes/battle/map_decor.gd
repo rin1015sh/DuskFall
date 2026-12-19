@@ -117,7 +117,7 @@ func _make_translucent(node: Node3D, a: float) -> void:
 				ch.queue_free()
 
 
-## 소품 남동쪽(그림자 쪽) 1.4칸 안에서 땅이 0.35유닛 넘게 꺼지나(절벽 마루·가파른 비탈)
+## 소품 그림자 쪽(해 반대) 1.4칸 안에서 땅이 0.35유닛 넘게 꺼지나(절벽 마루·가파른 비탈)
 func _over_drop(n: Node3D) -> bool:
 	var l := TerrainNatural.SUN.normalized()
 	var away := -Vector2(l.x, l.z).normalized()
@@ -128,7 +128,7 @@ func _over_drop(n: Node3D) -> bool:
 	return false
 
 
-## 서 있는 소품 발밑 그림자(자연 지형): 그림 폭에 맞춘 부드러운 타원, 키가 클수록 햇빛 반대쪽(남동)으로 밀린다.
+## 서 있는 소품 발밑 그림자(자연 지형): 그림 폭에 맞춘 부드러운 타원, 키가 클수록 햇빛 반대쪽으로 밀린다.
 func _blob_shadow(n: Node3D) -> void:
 	var sp: Variant = n.get_meta("sprite", null)
 	if not (sp is SpriteBase3D):

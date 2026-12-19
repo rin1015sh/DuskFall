@@ -5,10 +5,11 @@ extends RefCounted
 ## 노드 안 좌표: 그림 1px = 1/px 유닛(가로·화면 세로 모두).
 
 const V := preload("res://scenes/battle/view3d.gd")
+const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")  # 해 방향(SUN)
 const PROP_SHADER := preload("res://scenes/kit/prop.gdshader")
 const GLOW_SHADER := preload("res://scenes/kit/glow_prop.gdshader")
 const CAST_SHADER := preload("res://scenes/kit/cast_shadow.gdshader")
-## 드리운 그림자(도트 화면, 맵 빛이 밝음·어스름일 때 — map_view가 정한다): 세기(0 = 끔). 해는 북서쪽 → 그림자는 남동쪽으로 길이 CAST_LEN × 그림 키.
+## 드리운 그림자(도트 화면, 맵 빛이 밝음·어스름일 때 — map_view가 정한다): 세기(0 = 끔). 해는 TerrainNatural.SUN 쪽 → 그림자는 반대쪽으로 길이 CAST_LEN × 그림 키.
 static var cast_strength := 0.0
 const CAST_LEN := 1.1  # 해질녘 낮은 해(2026-11-30 — 0.7에서 늘림)
 const CAST_LEN_TREE := 0.8  # 나무는 수관 그늘이 있어 조금 짧게
@@ -137,7 +138,7 @@ static func setup_sprite(s: SpriteBase3D, pixel_size: float, flat: bool = false)
 		s.render_priority = 1
 
 
-## 드리운 그림자 판: src 그림(같은 조각)을 바닥에 눕혀 발(그림 px foot)을 축으로 남동쪽으로 늘인다. 부모 = 발이 원점인 노드.
+## 드리운 그림자 판: src 그림(같은 조각)을 바닥에 눕혀 발(그림 px foot)을 축으로 해 반대쪽으로 늘인다. 부모 = 발이 원점인 노드.
 ## 나무는 수관 그늘(map_view._build_canopy)이 발밑을 맡아 짧고 옅게(strength·length).
 static func make_cast_shadow(src: Sprite3D, foot: Vector2, size: Vector2, ps: float, flip: bool, strength := -1.0, length := CAST_LEN) -> Sprite3D:
 	var sh := Sprite3D.new()
@@ -169,9 +170,10 @@ static func make_cast_shadow(src: Sprite3D, foot: Vector2, size: Vector2, ps: fl
 	return sh
 
 
-## 그림자 판 자세: 눕히고(위 → 북) 남동쪽으로 돌려 CAST_LEN만큼 늘이고, 발 픽셀이 원점에 오게 민다
+## 그림자 판 자세: 눕히고(위 → 북) 해 반대쪽으로 돌려 CAST_LEN만큼 늘이고, 발 픽셀이 원점에 오게 민다
 static func set_cast_transform(sh: Sprite3D, foot: Vector2, size: Vector2, ps: float, flip: bool) -> void:
-	var b := Basis(Vector3.UP, -3.0 * PI / 4.0) * Basis(Vector3.RIGHT, -PI / 2.0) * Basis.from_scale(Vector3(1.0, float(sh.get_meta("cast_len", CAST_LEN)), 1.0))
+	var away := -Vector2(TerrainNatural.SUN.x, TerrainNatural.SUN.z).normalized()  # 해 반대쪽
+	var b := Basis(Vector3.UP, atan2(-away.x, -away.y)) * Basis(Vector3.RIGHT, -PI / 2.0) * Basis.from_scale(Vector3(1.0, float(sh.get_meta("cast_len", CAST_LEN)), 1.0))
 	var fx := (foot.x - size.x * 0.5) * (-1.0 if flip else 1.0)
 	var local := Vector3(-fx, -(size.y * 0.5 - foot.y), 0.0) * ps
 	sh.transform = Transform3D(b, b * local + Vector3(0, 0.012, 0))

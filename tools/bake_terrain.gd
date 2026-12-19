@@ -20,10 +20,15 @@ func _init() -> void:
 	var ids: Array = natural_maps(db)
 	DirAccess.make_dir_recursive_absolute(OUT)
 	var index := {"src_md5": TN.src_md5(), "maps": {}}
-	if only != "" and FileAccess.file_exists(OUT + "/index.txt"):
-		var old: Variant = JSON.parse_string(FileAccess.get_file_as_string(OUT + "/index.txt"))
-		if old is Dictionary and String(old.get("src_md5", "")) == TN.src_md5():
+	var old: Variant = JSON.parse_string(FileAccess.get_file_as_string(OUT + "/index.txt")) if FileAccess.file_exists(OUT + "/index.txt") else null
+	if old is Dictionary and String(old.get("src_md5", "")) == TN.src_md5():
+		if only != "":
 			index["maps"] = old.get("maps", {})
+	else:
+		# 소스가 바뀌면(해 방향 등) 열쇠는 같아도 내용이 달라진다 — 옛 굽기를 읽어 오지 않게 먼저 지운다(2026-12-19)
+		for fn: String in DirAccess.get_files_at(OUT):
+			if fn.ends_with(".bin"):
+				DirAccess.remove_absolute(OUT + "/" + fn)
 	TN.cache_on = true
 	TN.disk_cache = true
 	TN.bake_dir = ProjectSettings.globalize_path(OUT)

@@ -372,7 +372,7 @@ func test_cast_shadow() -> void:
 	assert_true(sh != null, "통 그림자")
 	if sh != null:
 		var fwd := sh.transform.basis.y  # 그림 위 방향 = 그림자가 뻗는 쪽
-		assert_true(fwd.x > 0.0 and fwd.z > 0.0, "남동쪽으로")
+		assert_true(fwd.x > 0.0 and fwd.z < 0.0 and fwd.x > -fwd.z, "동북동쪽으로(해가 서남서 — 2026-12-19)")
 	n.free()
 	var f: Node3D = Kit3D.make(kit, "firepit", "lit")
 	assert_true(f.get_node_or_null("CastShadow") == null, "빛 내는 물건은 그림자 없음")

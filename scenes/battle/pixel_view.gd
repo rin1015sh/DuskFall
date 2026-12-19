@@ -43,7 +43,10 @@ var dither := 0.06
 const PALETTE_PATH := "res://assets/pixel/palette.png"
 const PAL_MAX := 128
 ## 외곽선 켜기
-var outline := false  # 2026-12-14 사용자 결정: 외곽선 전부 걷음
+var outline := true  # 2026-12-19 유적 화풍(견본 6) — 1도트 진한 외곽선 다시 켬(2026-12-14 걷음을 뒤집음, ART_DIRECTION 4절)
+## 화면 마감 묶음(screen_look.gd — "ruin" 기본, "dusk" 옛 해질녘 비교용)
+var look := "ruin"
+const ScreenLook := preload("res://scenes/battle/screen_look.gd")
 ## 화면에 씌우는 빛과 그림자(pixel_light.gdshader — 곱하기 판 + 더하기 판, 빛 지도는 map_view._build_lighting)
 var lighting := true
 var _light_mats: Array[ShaderMaterial] = []
@@ -109,6 +112,12 @@ func setup(main_camera: Camera3D) -> void:
 	if palette:
 		_load_palette()
 	_setup_light2()
+	var lk := ScreenLook.get_look(look)
+	ScreenLook.apply_post(_post, lk)
+	ScreenLook.apply_light(_light_mats, lk)
+	ScreenLook.apply_line(_line, lk)
+	if float(lk["grade"]) >= 0.0 and grade_override < 0.0:
+		grade_override = float(lk["grade"])
 	layer.add_child(rect)
 	main_vp.disable_3d = true  # 본 화면은 3D를 다시 그리지 않는다(도트 화면이 대신)
 	sync()
@@ -396,9 +405,9 @@ func _setup_light2() -> void:
 			var c := Color(hex)
 			rgb.append(Vector3(c.r, c.g, c.b))
 			lab.append(oklab(c))
-	var n := mini(rgb.size(), 48)
-	rgb.resize(48)
-	lab.resize(48)
+	var n := mini(rgb.size(), 96)
+	rgb.resize(96)
+	lab.resize(96)
 	_post.set_shader_parameter("dusk_rgb", rgb)
 	_post.set_shader_parameter("dusk_lab", lab)
 	_post.set_shader_parameter("dusk_n", n)

@@ -11,6 +11,7 @@ extends Node3D
 const Roster := preload("res://scenes/battle/test_roster.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const MapView := preload("res://scenes/battle/map_view.gd")
+const ScreenLook := preload("res://scenes/battle/screen_look.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const PIXEL_KIT_DIR := "res://assets/pixel_kit"
 const ActorView := preload("res://scenes/battle/actor_view.gd")
@@ -429,13 +430,14 @@ func _parse_args() -> void:
 
 
 ## 도트 화면(pixel_view.gd): --pixel=<1도트 px>(0 = 끔), --pixel_ss=<초표본>, --pixel_palette=0이면 색 줄이기 끔,
-## 외곽선은 기본 끔(2026-12-14 사용자: 외곽선 전부 걷기) — --pixel_outline=1이면 켬(시험용)
+## 외곽선은 화면 마감(--look, 기본 ruin = 켬, 2026-12-19)을 따르고 --pixel_outline=0/1로 덮어씀
 func _setup_pixel() -> void:
 	pixel = PixelView.new()
 	pixel.scale_px = int(args.get("pixel", str(pixel.scale_px)))
 	pixel.ss = maxi(1, int(args.get("pixel_ss", str(pixel.ss))))
 	pixel.palette = args.get("pixel_palette", "0") != "0"
-	pixel.outline = args.get("pixel_outline", "0") != "0"
+	pixel.look = str(args.get("look", "ruin"))  # 화면 마감(screen_look.gd — ruin 기본, dusk 옛 해질녘)
+	pixel.outline = args.get("pixel_outline", "1" if ScreenLook.get_look(pixel.look)["outline"] else "0") != "0"
 	pixel.lighting = args.get("pixel_light", "1") != "0"  # 화면에 씌우는 빛과 그림자(--pixel_light=0이면 끔)
 	if args.has("grade"):
 		pixel.grade_override = float(args["grade"])  # 해질녘 보정 세기(--grade=0이면 끔 — 비교용)

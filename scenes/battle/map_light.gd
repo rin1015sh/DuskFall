@@ -5,6 +5,7 @@ extends RefCounted
 const LIGHT_RES := 4
 const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
 const LightField := preload("res://scenes/battle/light_field.gd")
+const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")  # 해 방향(SUN)
 
 var mv: MapView3D
 
@@ -75,11 +76,11 @@ func _glow_rect(r: Rect2i) -> void:
 			i += 1
 
 
-## 드리운 그림자 그림(L8, 1 없음 → 0 짙음): 맵 안 바닥 화소마다 북서쪽으로 거슬러 가며 해를 가리는 더 높은 칸(벽 윗면·높은 땅)
+## 드리운 그림자 그림(L8, 1 없음 → 0 짙음): 맵 안 바닥 화소마다 해 쪽(TerrainNatural.SUN)으로 거슬러 가며 해를 가리는 더 높은 칸(벽 윗면·높은 땅)
 func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 	var img := Image.create(iw, ih, false, Image.FORMAT_L8)
 	img.fill(Color(1, 1, 1))
-	var dir := Vector2(-0.7071, -0.7071)
+	var dir := Vector2(TerrainNatural.SUN.x, TerrainNatural.SUN.z).normalized()  # 해 쪽
 	var gw: int = mv.grid.size.x
 	var gh: int = mv.grid.size.y
 	# 칸마다 해를 가리는 높이(벽 = 그려진 벽 윗면, 바닥 = 칸 높이, 덮은 가장자리는 없음 −∞) — 한 번만 잰다
@@ -97,10 +98,10 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 		if mv.grid.has_flag(c, "wall"):
 			continue
 		var h := float(mv.grid.height(c))
-		# 북서쪽 6칸 안에 더 높은 칸이 없으면 건너뛴다(낮은 해 — 그림자가 길다)
+		# 해 쪽 6칸 안에 더 높은 칸이 없으면 건너뛴다(낮은 해 — 그림자가 길다)
 		var any := false
-		for dy in range(-6, 1):
-			for dx in range(-6, 1):
+		for dy in range(-6 if dir.y < 0.0 else 0, 1 if dir.y < 0.0 else 7):
+			for dx in range(-6 if dir.x < 0.0 else 0, 1 if dir.x < 0.0 else 7):
 				var qx := c.x + dx
 				var qy := c.y + dy
 				if qx >= 0 and qy >= 0 and qx < gw and qy < gh and tops[qy * gw + qx] > h + 0.2:
@@ -205,3 +206,19 @@ func _dark_point(p: Vector2) -> float:
 	var d01 := _corner_dark(q, Vector2i(0, 1))
 	var d11 := _corner_dark(q, Vector2i(1, 1))
 	return lerpf(lerpf(d00, d10, u), lerpf(d01, d11, u), v)
+
+
+## 높이 색(빛 판 elev = 가장 낮은 바닥, 가장 높은 바닥, 세기) — 자연 지형이 아닌 맵(블록·폐허)도 낮은 곳일수록 어둡게(2026-12-19 유적 화풍).
+## 높이 차가 없으면 0(끔). 세기는 자연 지형(terrain_natural.relief_params)과 같은 식.
+func elev_from_grid() -> Vector3:
+	var lo := 1 << 30
+	var hi := -(1 << 30)
+	for c: Vector2i in mv.grid.all_cells():
+		if mv.grid.has_flag(c, "wall") or mv._veil.has(c):
+			continue
+		var h: int = mv.grid.height(c)
+		lo = mini(lo, h)
+		hi = maxi(hi, h)
+	if hi <= lo:
+		return Vector3.ZERO
+	return Vector3(float(lo), float(hi), clampf(float(hi - lo) / 10.0, 0.3, 1.0))
