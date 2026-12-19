@@ -73,8 +73,124 @@ def ashbrook():
     return b, block
 
 
-DRESS = {"ashbrook_vale": ashbrook}
-PROP_GAIN = {"ashbrook_vale": 0.72}  # 키트 소품(어두운 돌)과 섞일 때 유적 돌 밝기
+def bare():
+    return [], []
+
+
+class Snap:
+    """대충 준 자리에서 가장 가까운 빈 평지 칸으로(나선 r칸 안): 칸이 바닥 숫자이고 둘레(막는 크기 + 1칸)가 같은 높이 바닥·길이며,
+    맵 데이터가 쓰는 칸·다른 막는 소품과 붙지 않는 곳. 길(=)에는 놓지 않는다(둘레로는 괜찮다)."""
+
+    def __init__(self, rows, used):
+        self.rows, self.used, self.taken, self.b, self.block, self.miss = rows, used, set(), [], [], []
+
+    def ch(self, x, y):
+        if 0 <= y < len(self.rows) and 0 <= x < len(self.rows[y]):
+            return self.rows[y][x]
+        return "#"
+
+    def ok(self, cx, cy, half):
+        h = self.ch(cx, cy)
+        if not h.isdigit() and h not in "abcdefg":
+            return False
+        for dy in range(-half - 1, half + 2):
+            for dx in range(-half - 1, half + 2):
+                x, y = cx + dx, cy + dy
+                c = self.ch(x, y)
+                inner = abs(dx) <= half and abs(dy) <= half
+                if inner and (c != h or (x, y) in self.used):
+                    return False
+                if not inner and c != h and c not in "=@":
+                    return False
+                if (x, y) in self.taken:
+                    return False
+        return True
+
+    def put(self, kind, x, z, half=0, block=True, reach=5, **kw):
+        cx, cy = int(x), int(z)
+        best = None
+        for d in range(reach + 1):
+            for dy in range(-d, d + 1):
+                for dx in range(-d, d + 1):
+                    if max(abs(dx), abs(dy)) == d and self.ok(cx + dx, cy + dy, half):
+                        best = (cx + dx, cy + dy)
+                        break
+                if best:
+                    break
+            if best:
+                break
+        if best is None:
+            self.miss.append("%s %s,%s" % (kind, x, z))
+            return
+        e = {"kind": kind, "x": best[0] + 0.5 + (x - int(x) - 0.5) * 0.4, "z": best[1] + 0.5}
+        e.update(kw)
+        self.b.append(e)
+        for dy in range(-half, half + 1):
+            for dx in range(-half, half + 1):
+                c = (best[0] + dx, best[1] + dy)
+                self.taken.add(c)
+                if block:
+                    self.block.append(c)
+
+
+def vartan(sn):
+    # 장원 정문(67~68, 46) 밖 석상 둘, 서쪽 들 무너진 망루(북서는 숲이라 들 가운데), 길가 부서진 기둥·비석, 붉은·초록 나무, 동쪽 능선 비석
+    sn.put("statue", 64.5, 48.5, s=1.3)
+    sn.put("statue", 71.5, 48.5, s=1.3)
+    sn.put("tower", 24.5, 80.5, half=1, reach=15, h=3.2)
+    for x, z, h in [(34.5, 62.5, 1.4), (40.5, 72.5, 1.0), (104.5, 70.5, 1.6)]:
+        sn.put("column", x, z, h=h, r=0.22, broken=True)
+    for x, z, s_ in [(30.5, 55.5, 0.8), (100.5, 40.5, 0.9), (116.5, 40.5, 1.0), (116.5, 96.5, 0.9)]:
+        sn.put("stele", x, z, s=s_, tilt=0.05)
+    for x, z, s_, leaf in [(12.5, 22.5, 1.1, "leaves_red"), (28.5, 46.5, 1.0, "leaves_red"), (14.5, 86.5, 1.15, "leaves_green"),
+                           (100.5, 58.5, 1.0, "leaves_red"), (96.5, 128.5, 1.1, "leaves_red"), (40.5, 128.5, 1.0, "leaves_green")]:
+        sn.put("tree", x, z, s=s_, leaf=leaf)
+    sn.put("wall_low", 26.5, 60.5, block=False, len=3.0)
+    sn.put("fallen", 37.5, 66.5, block=False, rot=0.3)
+
+
+def amber(sn):
+    # 떨어진 해 구덩이 둘레 선돌 고리, 출장 수도원 앞 석상, 들 무너진 담·기둥, 나무
+    for x, z, s_ in [(92.5, 38.5, 1.0), (95.5, 60.5, 0.85), (128.5, 31.5, 0.9), (131.5, 52.5, 1.0), (111.5, 67.5, 0.8), (108.5, 24.5, 0.9)]:
+        sn.put("stele", x, z, s=s_, tilt=0.06)
+    sn.put("statue", 18.5, 54.5, s=1.2)
+    sn.put("statue", 25.5, 54.5, s=1.2)
+    for x, z, h in [(52.5, 82.5, 1.5), (70.5, 56.5, 1.1), (140.5, 70.5, 1.3)]:
+        sn.put("column", x, z, h=h, r=0.22, broken=True)
+    sn.put("wall_low", 56.5, 84.5, block=False, len=3.0)
+    sn.put("fallen", 72.5, 58.5, block=False, rot=-0.3)
+    for x, z, s_, leaf in [(60.5, 62.5, 1.1, "leaves_red"), (40.5, 82.5, 1.0, "leaves_green"), (140.5, 16.5, 1.1, "leaves_red"),
+                           (150.5, 90.5, 1.0, "leaves_red"), (8.5, 70.5, 1.0, "leaves_green"), (120.5, 86.5, 1.05, "leaves_red")]:
+        sn.put("tree", x, z, s=s_, leaf=leaf)
+
+
+def evening(sn):
+    # 정문(82, 118) 밖 석상 둘, 순례자 들 비석, 강 서쪽·동쪽 들 나무, 정원 쪽 무너진 기둥
+    sn.put("statue", 78.5, 122.5, s=1.3)
+    sn.put("statue", 87.5, 122.5, s=1.3)
+    for x, z, s_ in [(62.5, 130.5, 0.8), (108.5, 130.5, 0.85)]:
+        sn.put("stele", x, z, s=s_, tilt=-0.05)
+    for x, z, h in [(28.5, 70.5, 1.5), (26.5, 100.5, 1.0)]:
+        sn.put("column", x, z, h=h, r=0.22, broken=True)
+    for x, z, s_, leaf in [(4.5, 40.5, 1.0, "leaves_green"), (30.5, 128.5, 1.1, "leaves_red"), (140.5, 100.5, 1.1, "leaves_red"),
+                           (150.5, 60.5, 1.0, "leaves_green"), (134.5, 128.5, 1.0, "leaves_red")]:
+        sn.put("tree", x, z, s=s_, leaf=leaf)
+
+
+def ember(sn):
+    # 언덕길 가 비석·부서진 기둥, 바위 턱 위 무너진 망루, 나무
+    for x, z, s_ in [(24.5, 60.5, 0.8), (46.5, 52.5, 0.9), (62.5, 40.5, 0.8)]:
+        sn.put("stele", x, z, s=s_, tilt=0.05)
+    sn.put("column", 34.5, 54.5, h=1.3, r=0.22, broken=True)
+    sn.put("tower", 70.5, 55.5, half=1, reach=12, h=2.8)
+    for x, z, s_, leaf in [(10.5, 60.5, 1.0, "leaves_red"), (30.5, 72.5, 1.1, "leaves_red"), (60.5, 66.5, 1.0, "leaves_green"),
+                           (6.5, 6.5, 1.0, "leaves_red"), (74.5, 40.5, 1.0, "leaves_red")]:
+        sn.put("tree", x, z, s=s_, leaf=leaf)
+
+
+DRESS = {"ashbrook_vale": ashbrook, "fallen_watch": bare, "ember_road": ember, "vartan_march": vartan, "amber_fields": amber,
+         "house_of_evening": evening, "camp": bare, "hill_path": bare}
+PROP_GAIN = 0.72  # 키트 소품(어두운 돌)과 섞일 때 유적 돌 밝기 — 옮기는 맵은 모두 키트 소품이 있다
 
 
 def used_cells(o, out):
@@ -99,13 +215,31 @@ def used_cells(o, out):
 def main():
     mid, cells_txt = sys.argv[1], sys.argv[2]
     path = os.path.join(ROOT, "data", "maps", mid + ".json")
-    m = json.load(open(path, encoding="utf-8"))
+    src = open(path, encoding="utf-8").read()
+    m = json.loads(src)
+    indent = 2 if json.dumps(m, indent=2, ensure_ascii=False) + "\n" == src else 1  # 맵 파일 원래 들여쓰기 그대로
     rows = open(cells_txt, encoding="utf-8").read().splitlines()
-    build, block = DRESS[mid]()
     old = {tuple(c) for c in m["art"].get("ruin_block", [])}
     m["flags"] = [f for f in m.get("flags", []) if not (tuple(f["cell"]) in old and f["flags"] == ["impassable"])]
     used = set()
     used_cells({k: v for k, v in m.items() if k not in ("art",)}, used)
+    used |= {tuple(int(t) for t in p["at"]) for p in m["art"].get("props", []) if "at" in p}
+    fn = DRESS[mid]
+    if fn in (ashbrook, bare):
+        build, block = fn()
+    else:
+        # 막는 칸 둘레는 새로 단 막힘이 아니면(old) 칸 글자에서 막힘(x)으로 보이므로 그 칸은 바닥으로 되돌려 본다
+        rows = [list(r) for r in rows]
+        for x, y in old:
+            near = [rows[y + dy][x + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                    if 0 <= y + dy < len(rows) and 0 <= x + dx < len(rows[y + dy]) and rows[y + dy][x + dx] in "0123456789abcdefg"]
+            if near:
+                rows[y][x] = max(set(near), key=near.count)
+        sn = Snap(["".join(r) for r in rows], used)
+        fn(sn)
+        if sn.miss:
+            print("빈 자리 없음: " + ", ".join(sn.miss))
+        build, block = sn.b, sn.block
     bad = []
     cells = sorted({(int(x), int(z)) for x, z in block})
     for c in cells:
@@ -123,9 +257,9 @@ def main():
     m["art"]["water"] = WATER
     m["art"]["ruin_build"] = build
     m["art"]["ruin_block"] = [list(c) for c in cells]
-    if mid in PROP_GAIN:
-        m["art"]["ruin_prop_gain"] = PROP_GAIN[mid]
-    open(path, "w", encoding="utf-8").write(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    if build:
+        m["art"]["ruin_prop_gain"] = PROP_GAIN
+    open(path, "w", encoding="utf-8").write(json.dumps(m, indent=indent, ensure_ascii=False) + "\n")
     print("%s: 소품 %d · 막는 칸 %d" % (mid, len(build), len(cells)))
 
 

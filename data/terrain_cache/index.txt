@@ -1,12 +1,7 @@
 {
   "maps": {
-    "amber_fields": "3597fadc65e45b17f483c9ae3227bade",
-    "ember_road": "be8abcd222bfcde0c44486d820882ad0",
     "forest_ford": "6aac6d55461fdb84756c48f84d748496",
-    "hill_path": "1a8f76f9ea01cca3debfcefd28ee8f45",
-    "house_of_evening": "2ee3e02bd59cb8a3cbb61a322778376c",
-    "terrain_presets_demo": "7271baa77c8c8b5c7dc555b9f7000e34",
-    "vartan_march": "d3f3ed72a3ddeb1855b810b382307519"
+    "terrain_presets_demo": "7271baa77c8c8b5c7dc555b9f7000e34"
   },
   "src_md5": "acdbfc47f6c8c581fcff6c454223eb04"
 }
