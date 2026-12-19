@@ -56,3 +56,17 @@ func test_same_seed_same_terrain() -> void:
 	MapShapes._cache.clear()
 	var b: PackedInt32Array = MapShapes.bake(m)["height"]
 	assert_eq(a, b, "같은 seed면 같은 지형")
+
+
+## 강 height: 띠 전체가 물높이 하나(깎기 높이가 오르내리며 물이 계단처럼 보이지 않게)
+func test_river_level_height() -> void:
+	var MS := preload("res://scripts/rules/map_shapes.gd")
+	var map := {"schema": "map_v2", "size": [40, 20], "seed": 3, "layers": [
+		{"type": "fill", "material": "grass", "height": 4},
+		{"type": "terrain", "base": 4, "noise": {"amp": 2.0, "scale": 4}},
+		{"type": "river", "points": [[0, 10], [40, 10]], "width": 4, "height": 1}]}
+	var t: Dictionary = MS.bake(map)
+	var hs := {}
+	for i: int in t["surface"]:
+		hs[int(t["height"][i])] = true
+	assert_eq(hs.keys(), [1], "물 칸은 모두 높이 1")

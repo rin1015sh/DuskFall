@@ -201,7 +201,8 @@ func test_ashbrook_vale_region() -> void:
 	var g: Node = own(GridWorldScript.new())
 	var s := make_surfaces(g)
 	MapLoader.load_into(g, s, map)
-	assert_eq(g.size, Vector2i(160, 140))
+	assert_eq(g.size, Vector2i(244, 140), "본 지역 160×140 + 떼어 둔 층 구역")
+	assert_eq(Array(map["world_rect"]).map(func(v: Variant) -> int: return int(v)), [0, 0, 160, 140])
 	var r: Dictionary = MapCheck.run(g, map)
 	assert_eq(r["unreached"], [], "닿지 않는 곳 없음")
 	assert_eq(r["big_blocked"], [], "2×2 생물도 구역마다 간다")
@@ -225,7 +226,26 @@ func test_ashbrook_vale_region() -> void:
 	for z: Dictionary in map["zones"]:
 		assert_true(zones.has(z["id"]), "구역 %s에 적" % z["id"])
 	assert_false(_db().get_entry("dialogue", "bandit_toll").is_empty(), "통행소 대화")
-	assert_eq(g.height(Vector2i(83, 20)), 6, "감시탑 고원 높이 6")
+	# 맵 전면 개편(2026-12-19): 높이 0~16 — 감시탑 대지 10, 고블린 분지 2, 거미 숲 고원 7, 북쪽 산줄기 12↑
+	assert_eq(g.height(Vector2i(83, 20)), 10, "감시탑 대지 높이 10")
+	assert_eq(g.height(Vector2i(30, 44)), 2, "고블린 분지 바닥 2")
+	assert_eq(g.height(Vector2i(140, 54)), 7, "거미 숲 고원 7")
+	var top := 0
+	for x in range(0, 160):
+		top = maxi(top, g.height(Vector2i(x, 3)))
+	assert_true(top >= 12, "북쪽 산줄기(%d)" % top)
+	# 층: 거미 굴·농가 지하실 — 연결로만 닿는다
+	var reached: Dictionary = r["reached"]
+	for f: Dictionary in map["floors"]:
+		var fr: Array = f["rect"]
+		assert_true(fr[0] >= 160 + 44, "층 %s는 본 지역에서 44칸 넘게 떨어짐" % f["id"])
+		var any := false
+		for c: Vector2i in reached:
+			if c.x >= fr[0] and c.x < fr[0] + fr[2] and c.y >= fr[1] and c.y < fr[1] + fr[3]:
+				any = true
+				break
+		assert_true(any, "층 %s에 닿는다" % f["id"])
+	assert_eq(map["links"].size(), 2, "거미 굴 입구·지하실 뚜껑문")
 	assert_true(g.has_flag(Vector2i(82, 9), "climb") or g.has_flag(Vector2i(82, 8), "climb"), "고원 뒤 오르기 지점")
 
 

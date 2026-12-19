@@ -19,7 +19,7 @@ extends RefCounted
 ##           surface = ""면 표면을 지운다(물을 건너는 여울·다리 자리). bridge = "wood"면 물을 건너는 구간이 다리:
 ##           규칙상 마른 칸, 그림은 그 아래에 원래 물을 그리고 곡선을 따라 이어진 판자 그물을 놓는다(칸 표 bridges·bridge_cells)
 ##   river   {points, width: n 또는 [시작, 끝], surface(기본 water), material, floor, bank, bank_floor, bank_width,
-##            deep_width, deep_surface(기본 deep_water), deep_flags(기본 ["impassable"])}
+##            deep_width, deep_surface(기본 deep_water), deep_flags(기본 ["impassable"]), height(물높이 하나 — 띠 전체를 그 높이로)}
 ##           곡선 띠에 물 표면, 높이는 깎기만(물은 언덕을 오르지 않는다), 둑 재질. deep_width면 가운데 깊은 물길(기본 통행 막힘 —
 ##           다리·여울 길(path)이 건너는 자리만 지나간다)
 ##   wall    {points, thick, breaks, material}          꺾인 선을 따라 벽(breaks = 무너진 틈 비율 — 다른 길이 된다)
@@ -316,6 +316,8 @@ static func _layer_path(t: Dictionary, layer: Dictionary, li: int, river: bool) 
 		prof.resize(hs.size())
 		for k in hs.size():
 			prof[k] = cut[k] if river else floori((cut[k] + fill[k]) / 2.0)
+		if river and layer.has("height"):
+			prof.fill(int(layer["height"]))  # 강 물높이 하나(2026-12-19 — 깎기 높이가 오르내리면 물이 계단처럼 보였다)
 	# 띠 칸: 가장 가까운 표본까지 거리 ≤ 너비 반(흔들기)
 	var lo := samples[0]
 	var hi := samples[0]
