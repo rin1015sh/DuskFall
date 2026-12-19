@@ -22,7 +22,8 @@ uniform bool filmic = false;
 uniform float exposure = 1.0;
 uniform int kuwa = 0;              // 유화 필터 반지름(0 = 끔) — 네 사분면 중 분산이 가장 작은 쪽 평균
 uniform int levels = 0;            // 0 = 끔 — 밝기를 N계단으로(색조는 그대로) 도트처럼 명암 계단
-uniform int pal_n = 0;             // 0 = 색 줄이기 없음
+uniform int pal_n = 0;
+uniform float pal_mix = 0.85;      // 팔레트 색으로 얼마나 붙일지(1 = 팔레트 색만)             // 0 = 색 줄이기 없음
 uniform vec3 pal[96];
 
 vec3 src_px(vec2 uv) {
@@ -112,7 +113,8 @@ void fragment() {
 		float lv = max(dot(c, vec3(0.299, 0.587, 0.114)), 1e-4);
 		float g = pow(lv, 1.0 / 1.6) * float(levels);
 		float q = pow((floor(g) + step(0.5, fract(g))) / float(levels), 1.6);
-		c *= max(q, 0.02) / lv;
+		// 아주 어두운 점은 그대로(나누기로 색 잡음이 커져 튀는 점이 생기지 않게)
+		if (lv > 0.05) c *= clamp(q / lv, 0.5, 1.6);
 	}
 	if (pal_n > 0) {
 		// 가장 가까운 팔레트 색(밝기 무게) — 도트 하나 안에서는 같은 색이 되도록 원본 도트 자리에서 고른다
@@ -124,7 +126,7 @@ void fragment() {
 			float e = dot(dd * dd, vec3(0.3, 0.5, 0.2)) + pow(dot(c, vec3(0.3, 0.55, 0.15)) - dot(pal[i], vec3(0.3, 0.55, 0.15)), 2.0) * 0.6;
 			if (e < best) { best = e; bc = pal[i]; }
 		}
-		c = mix(c, bc, 0.85);
+		c = mix(c, bc, pal_mix);
 	}
 	vec2 d = (pixel_sharp ? (floor(uv * src_size) + 0.5) / src_size : uv) - 0.5;
 	c *= 1.0 - vignette * smoothstep(0.25, 0.85, length(d * vec2(1.25, 1.0)));
