@@ -39,7 +39,8 @@
 | --- | --- |
 | 위에서 본 미리보기(몇 초) | `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png> --px=6` (초안 `--file=<json>`) |
 | 걸어서 닿는지·2×2 길 | 데이터 검증 `godot --headless --path . -s res://tools/validate_data.gd` (경고) — scripts/rules/map_check.gd |
-| 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등) |
+| 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등). 높이·벽·막힘·물체·소품 글자표: `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --rect=x0,y0,x1,y1`(`--out=<txt>` 맵 전체) |
+| 유적 화풍 옮기기(4단계) | `map_cells.gd --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` — 유적 지형·물 색·건축 소품·막는 칸(자리 어긋나면 멈춤, 다시 돌려도 같은 결과) |
 | 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` 장치를 하나라도 쓰면 '장치' 줄(터진 수·바위·무너짐에 맞은 파티/적 — 2026-12-19) |
 | 로딩·갱신 시간 | `godot --headless --path . -s res://tools/perf_map.gd -- --base=<맵 id>` (자연 지형 계산 기억은 기본 끔 — `--terrain_cache=1`이면 두 번째 실행부터 기억에서) |
 | 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별, `--pf_live=1` 시간에 따라 걷기 — 파티 따라오기·순찰 포함) |
@@ -80,6 +81,8 @@
 | 2026-12-19 | **다층 칸**: 동굴·지하실·건물 안·위층은 같은 격자의 떼어 둔 칸 구역(`floors` — rect, kind cave·cellar·interior·upper)과 연결(`links` — a·b 끝, kind stairs·ladder·cave·hatch). 본 지역은 `world_rect`, 층 구역은 그 오른쪽(또는 아래)으로 **44칸 넘게** 떼어 둔다(본 지역에서 카메라가 가장 멀리 봐도 안 닿게 — 사이 칸은 벽, 둘레 그림이 덮음). 동굴 벽은 벽 칸 대신 높은 바위 덩이(높이 +6↑, impassable·blocks_sight — 자연 지형이 바위 절벽으로 그림), 지하실·실내는 벽 칸. 층 구역 rect는 둘레 벽·바위까지 넣는다(남쪽 끝 벽·바위 줄은 화면이 저절로 걷어 냄) | 엔진은 칸 하나에 높이 하나 그대로 두고(판정 코드를 안 건드림) 화면만 층마다 잘라 보임. 시험 맵 캡처: 벽 칸 동굴은 검은 판으로만 보였고 바위 덩이는 절벽으로 읽힘 |
 | 2026-12-19 | **잿개울 골짜기 시범 개편(D)**: 244×140(본 지역 160×140 = world_rect, x 204↑ = 층 구역). 옛 높이 region을 지우고 자연 지형 층으로 — 북쪽 산줄기 12~15·북동 봉우리 16, 감시탑 대지 10(절벽 3면 + 동쪽 돌무더기 비탈), 고블린 분지 2(서쪽 좁은 협곡 = 몰래 길), 동쪽 고원 7(거미 숲), 남동 바위 봉우리 9(갈지자 오르막), 남쪽 강둑 고지 5(협곡 남벽), 통행소 서쪽 벼랑 7, 고개 양쪽 등성이·바위 봉우리 10~12(한 단 낮은 어깨 바위를 붙여 상자꼴을 깸). 다층 칸 둘 — 거미 굴(동굴, 고원 북동 입구)·농가 지하실(뚜껑문). 강은 river `height`로 물높이를 한 단계에 고름(골짜기 높이를 따라가면 물이 계단처럼 보임), 절벽 그림 cliff_warm | 사용자 시범 맵. 첫 캡처: 물 계단·키트 동굴 절벽 무늬(규칙적 띠)·작은 바위 봉우리가 네모 상자·마당 장식에 섞인 바닥 타일(ground_ash 8×8칸)이 네모 판으로 보임 → 고침. 시야는 높이로 막지 않음(rules/changes/4_environment.md) |
 | 2026-12-13 | 자연 지형 계산은 미리 구워 게임에 넣는다(data/terrain_cache — tools/bake_terrain.gd, 높이·벽을 바꾸면 다시) | 첫 로딩 13 → 7초. 사용자가 셋(C#·GDExtension·미리 굽기) 중 고르기를 맡김 — 웹·아이패드 대상이라 C#·GDExtension은 위험 |
+
+| 2026-12-19 | **유적 화풍 4단계 — 잿개울 골짜기 옮기기**: art.terrain natural → ruin(높이 1단계 차도 낮은 바위 턱 — 계단식 언덕), 물 색 청록, 건축 소품(dress_maps.py): 감시탑 고원 옛 성소 열주(기둥 셋·아치 둘)·비석·붉은 나무, 고블린 분지 무너진 담·부서진 기둥, 농가 동쪽 언덕 무너진 망루, 남동 언덕 비석, 다리 남쪽 길 석상 둘. 막는 칸 27(그림과 규칙 맞춤). 남동 바위 봉우리 선돌은 숲 지붕에 가려 뺌. 자연 지형 굽기(.bin 11.7MB)는 지움 | 사용자 'ㄱㄱ'(4단계 — 잿개울부터). 전후 docs/art/samples/ruin_lab/game_stage4_ashbrook.png |
 
 ## 6. 맵 목록
 

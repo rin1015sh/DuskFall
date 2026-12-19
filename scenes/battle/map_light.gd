@@ -213,9 +213,22 @@ func _dark_point(p: Vector2) -> float:
 	return lerpf(lerpf(d00, d10, u), lerpf(d01, d11, u), v)
 
 
+var _elev_grid: Object = null  # elev_from_grid 기억(맵마다 한 번 — 갱신마다 모든 칸을 훑으면 큰 맵에서 40ms)
+var _elev_memo := Vector3.ZERO
+
+
 ## 높이 색(빛 판 elev = 가장 낮은 바닥, 가장 높은 바닥, 세기) — 자연 지형이 아닌 맵(블록·폐허)도 낮은 곳일수록 어둡게(2026-12-19 유적 화풍).
 ## 높이 차가 없으면 0(끔). 세기는 자연 지형(terrain_natural.relief_params)과 같은 식.
+## 깊이 어둠 범위(바닥 최저·최고 높이) — 칸 높이가 무너져 바뀌어도 범위는 맵을 지을 때 것 그대로 쓴다
 func elev_from_grid() -> Vector3:
+	if _elev_grid == mv.grid:
+		return _elev_memo
+	_elev_grid = mv.grid
+	_elev_memo = _elev_scan()
+	return _elev_memo
+
+
+func _elev_scan() -> Vector3:
 	var lo := 1 << 30
 	var hi := -(1 << 30)
 	for c: Vector2i in mv.grid.all_cells():

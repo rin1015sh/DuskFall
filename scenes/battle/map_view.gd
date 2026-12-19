@@ -784,7 +784,7 @@ func update_occlusion(actors: Array) -> void:
 		arr.append(Vector4(p.x, p.y, p.z, float(a[1])))
 	var count := arr.size()
 	arr.resize(24)
-	for key: String in ["wall_tops", "wall_faces", "floors", "ruin_tops", "rt_rock", "rt_masonry", "rt_block_top", "rt_carved"]:
+	for key: String in ["wall_tops", "wall_faces", "floors", "ruin_tops", "rt_rock", "rt_masonry", "rt_block_top", "rt_carved", "rt_p_masonry", "rt_p_carved"]:
 		if not _mats.has(key):
 			continue
 		var mat: ShaderMaterial = _mats[key]

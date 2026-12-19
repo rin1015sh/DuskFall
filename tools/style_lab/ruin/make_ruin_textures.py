@@ -14,6 +14,9 @@ OUT = os.path.join(ROOT, "tex")
 if "--out" in sys.argv:
     OUT = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
     os.makedirs(OUT, exist_ok=True)
+# 게임 바닥 재질은 4배 크게(256도트 = 8칸 — 넓은 맵에서 2칸마다 되풀이 무늬가 칸 격자로 읽혔다, 2026-12-19). 실험실은 64 그대로.
+BIG = 256 if "--out" in sys.argv else 64
+K = BIG // 64
 
 
 def hx(c):
@@ -162,7 +165,7 @@ def cobble(size=64):
 def tufts(size, pal, base, seed, count, rmin=3, rmax=6, dense=0.0):
     """풀 무리: 큰 잡음 바탕 2단계 + 둥근 무리(위 밝게·아래 그늘) — 잎 끝 1도트는 쓰지 않는다."""
     rng = np.random.default_rng(seed)
-    n = noise(size, 4, seed)
+    n = noise(size, 4 * (size // 64), seed)
     lv = np.where(n > 0.55, base + 1, base).astype(int)
     lv = np.where(n < 0.35, base - 1, lv)
     yy, xx = np.mgrid[0:size, 0:size]
@@ -180,29 +183,40 @@ def tufts(size, pal, base, seed, count, rmin=3, rmax=6, dense=0.0):
     return clean(np.clip(lv, 0, len(pal) - 1))
 
 
+def macro(size, seed, lo=0.33, hi=0.67):
+    """큰 얼룩(8칸 그림 안 2~3덩이) — 밝기 한 단계 오르내림. 64 그림이면 없음."""
+    if size < 128:
+        return np.zeros((size, size), int)
+    n = noise(size, 3, seed, octaves=2)
+    return np.where(n > hi, 1, np.where(n < lo, -1, 0))
+
+
 def grass(size=64):
-    lv = tufts(size, GRASS, 2, 31, 14)
+    lv = tufts(size, GRASS, 2, 31, 14 * (size // 64) ** 2)
+    lv = clean(np.clip(lv + macro(size, 34), 0, 4))
     save("grass", paint(lv, GRASS))
 
 
 def grass_dry(size=64):
-    lv = tufts(size, DRY, 2, 41, 16)
+    k = size // 64
+    lv = clean(np.clip(tufts(size, DRY, 2, 41, 16 * k * k) + macro(size, 44), 0, 4))
     rgb = paint(lv, DRY)
-    n = noise(size, 5, 42)
-    g = paint(tufts(size, GRASS, 2, 43, 8), GRASS)
+    n = noise(size, 5 * k, 42)
+    g = paint(tufts(size, GRASS, 2, 43, 8 * k * k), GRASS)
     rgb = np.where((n < 0.38)[..., None], g, rgb)  # 마른 풀 사이 초록
     save("grass_dry", rgb)
 
 
 def moss(size=64):
-    lv = tufts(size, MOSS, 2, 51, 18, 2, 4)
+    lv = clean(np.clip(tufts(size, MOSS, 2, 51, 18 * (size // 64) ** 2, 2, 4) + macro(size, 54), 0, 4))
     save("moss", paint(lv, MOSS))
 
 
 def dirt(size=64):
-    n = noise(size, 5, 61)
-    lv = (n * 3.2).astype(int) + 1
-    idx, edge = voronoi(size, 25, 62)
+    k = size // 64
+    n = noise(size, 5 * k, 61)
+    lv = (n * 3.2).astype(int) + 1 + macro(size, 64)
+    idx, edge = voronoi(size, 25 * k * k, 62)
     rng = np.random.default_rng(63)
     peb = rng.random(idx.max() + 1) < 0.25
     lv = np.where(peb[idx] & (edge > 2.5), 4, lv)
@@ -232,11 +246,12 @@ def rock(size=64):
 
 
 def rock_top(size=64):
-    idx, edge = voronoi(size, 12, 81)
+    k = size // 64
+    idx, edge = voronoi(size, 12 * k * k, 81)
     lv = shade_cells(idx, edge, size, ROCK, 3, 81)
     rgb = paint(clean(np.clip(lv, 0, 5)), ROCK)
-    m = tufts(size, MOSS, 2, 82, 10)
-    n = noise(size, 4, 83)
+    m = tufts(size, MOSS, 2, 82, 10 * k * k)
+    n = noise(size, 4 * k, 83)
     rgb = np.where((n > 0.5)[..., None], paint(m, MOSS), rgb)
     save("rock_top", rgb)
 
@@ -384,7 +399,7 @@ def bark(size=32):
 
 
 def sand(size=64):
-    idx, edge = voronoi(size, 30, 141)
+    idx, edge = voronoi(size, 30 * (size // 64) ** 2, 141)
     lv = shade_cells(idx, edge, size, SAND, 2, 141, gap_w=1.0)
     save("sand", paint(clean(np.clip(lv, 0, 3)), SAND))
 
@@ -395,9 +410,9 @@ def flat(name, c):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    flag(); cobble(); grass(); grass_dry(); moss(); dirt(); rock(); rock_top(); masonry(); block_top(); carved()
+    flag(); cobble(); grass(BIG); grass_dry(BIG); moss(BIG); dirt(BIG); rock(); rock_top(BIG); masonry(); block_top(); carved()
     leaf_card("leaves_red", RED, 151); leaf_card("leaves_green", LEAF, 152); leaf_card("leaves_dark", MOSS, 153)
-    ivy_card(); fern(); bark(); sand()
+    ivy_card(); fern(); bark(); sand(BIG)
     flat("iron", "#2a2a2e"); flat("ember", "#ffb050"); flat("void", "#0a0c0e")
     print("재질", len(os.listdir(OUT)))
 

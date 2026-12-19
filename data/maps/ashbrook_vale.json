@@ -3795,7 +3795,7 @@
  ],
  "source": "original",
  "art": {
-  "terrain": "natural",
+  "terrain": "ruin",
   "cliff_rock": "cliff_warm",
   "climb_art": "ladder",
   "wall": "cave",
@@ -6818,7 +6818,335 @@
     ],
     "v": "base"
    }
-  ]
+  ],
+  "water": {
+   "col": "#4fb3a6",
+   "deep": "#0c4a52",
+   "k": 0.85,
+   "lift": 1.1
+  },
+  "ruin_build": [
+   {
+    "kind": "column",
+    "x": 72.3,
+    "y": 10.0,
+    "z": 9.5,
+    "h": 1.5999999999999996,
+    "r": 0.2
+   },
+   {
+    "kind": "column",
+    "x": 74.2,
+    "y": 10.0,
+    "z": 9.5,
+    "h": 1.5999999999999996,
+    "r": 0.2
+   },
+   {
+    "kind": "column",
+    "x": 76.1,
+    "y": 10.0,
+    "z": 9.5,
+    "h": 1.5999999999999996,
+    "r": 0.2
+   },
+   {
+    "kind": "arch",
+    "cx": 73.25,
+    "spring": 11.6,
+    "z": 9.5,
+    "r": 0.7300000000000029,
+    "depth": 0.22
+   },
+   {
+    "kind": "arch",
+    "cx": 75.15,
+    "spring": 11.6,
+    "z": 9.5,
+    "r": 0.7299999999999958,
+    "depth": 0.22
+   },
+   {
+    "kind": "column",
+    "x": 78.0,
+    "y": 10.0,
+    "z": 9.5,
+    "h": 0.9,
+    "r": 0.2,
+    "broken": true
+   },
+   {
+    "kind": "rubble",
+    "x": 78.9,
+    "y": 10.0,
+    "z": 10.4,
+    "n": 5,
+    "spread": 0.5
+   },
+   {
+    "kind": "fallen",
+    "x": 75.0,
+    "y": 10.0,
+    "z": 11.3,
+    "rot": 0.25
+   },
+   {
+    "kind": "stele",
+    "x": 71.5,
+    "z": 21.5,
+    "s": 0.8,
+    "tilt": 0.0
+   },
+   {
+    "kind": "stele",
+    "x": 90.5,
+    "z": 9.5,
+    "s": 0.9,
+    "tilt": 0.06
+   },
+   {
+    "kind": "stele",
+    "x": 93.5,
+    "z": 23.5,
+    "s": 0.7,
+    "tilt": -0.1
+   },
+   {
+    "kind": "column",
+    "x": 72.5,
+    "z": 25.5,
+    "h": 1.4,
+    "r": 0.22,
+    "broken": true
+   },
+   {
+    "kind": "wall_low",
+    "x": 86.2,
+    "z": 26.6,
+    "len": 3.0,
+    "rot": 0.0
+   },
+   {
+    "kind": "fallen",
+    "x": 88.4,
+    "z": 13.6,
+    "rot": -0.3
+   },
+   {
+    "kind": "tree",
+    "x": 70.5,
+    "z": 13.5,
+    "s": 1.1,
+    "leaf": "leaves_red"
+   },
+   {
+    "kind": "tree",
+    "x": 95.5,
+    "z": 15.5,
+    "s": 1.0,
+    "leaf": "leaves_red"
+   },
+   {
+    "kind": "tree",
+    "x": 90.5,
+    "z": 27.5,
+    "s": 0.9,
+    "leaf": "leaves_green"
+   },
+   {
+    "kind": "wall_low",
+    "x": 19.2,
+    "z": 35.6,
+    "len": 3.0,
+    "rot": 0.0
+   },
+   {
+    "kind": "wall_low",
+    "x": 40.2,
+    "z": 55.4,
+    "len": 2.5,
+    "rot": 0.0
+   },
+   {
+    "kind": "fallen",
+    "x": 27.5,
+    "z": 50.5,
+    "rot": 0.4
+   },
+   {
+    "kind": "rubble",
+    "x": 43.5,
+    "z": 39.5,
+    "n": 4,
+    "spread": 0.4
+   },
+   {
+    "kind": "column",
+    "x": 22.5,
+    "z": 47.5,
+    "h": 1.6,
+    "r": 0.22,
+    "broken": true
+   },
+   {
+    "kind": "column",
+    "x": 44.5,
+    "z": 45.5,
+    "h": 1.1,
+    "r": 0.22,
+    "broken": true
+   },
+   {
+    "kind": "tower",
+    "x": 55.5,
+    "z": 96.5,
+    "h": 3.0
+   },
+   {
+    "kind": "stele",
+    "x": 55.5,
+    "z": 113.5,
+    "s": 0.8,
+    "tilt": 0.05
+   },
+   {
+    "kind": "stele",
+    "x": 59.5,
+    "z": 115.5,
+    "s": 0.7,
+    "tilt": -0.08
+   },
+   {
+    "kind": "tree",
+    "x": 57.5,
+    "z": 112.5,
+    "s": 1.1,
+    "leaf": "leaves_red"
+   },
+   {
+    "kind": "statue",
+    "x": 68.5,
+    "z": 85.5,
+    "s": 0.9
+   },
+   {
+    "kind": "statue",
+    "x": 75.5,
+    "z": 85.5,
+    "s": 0.9
+   }
+  ],
+  "ruin_block": [
+   [
+    22,
+    47
+   ],
+   [
+    44,
+    45
+   ],
+   [
+    54,
+    95
+   ],
+   [
+    54,
+    96
+   ],
+   [
+    54,
+    97
+   ],
+   [
+    55,
+    95
+   ],
+   [
+    55,
+    96
+   ],
+   [
+    55,
+    97
+   ],
+   [
+    55,
+    113
+   ],
+   [
+    56,
+    95
+   ],
+   [
+    56,
+    96
+   ],
+   [
+    56,
+    97
+   ],
+   [
+    57,
+    112
+   ],
+   [
+    59,
+    115
+   ],
+   [
+    68,
+    85
+   ],
+   [
+    70,
+    13
+   ],
+   [
+    71,
+    21
+   ],
+   [
+    72,
+    9
+   ],
+   [
+    72,
+    25
+   ],
+   [
+    74,
+    9
+   ],
+   [
+    75,
+    85
+   ],
+   [
+    76,
+    9
+   ],
+   [
+    78,
+    9
+   ],
+   [
+    90,
+    9
+   ],
+   [
+    90,
+    27
+   ],
+   [
+    93,
+    23
+   ],
+   [
+    95,
+    15
+   ]
+  ],
+  "ruin_prop_gain": 0.72
  },
  "zones": [
   {
@@ -8451,6 +8779,249 @@
    "cell": [
     67,
     110
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    22,
+    47
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    44,
+    45
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    54,
+    95
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    54,
+    96
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    54,
+    97
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    55,
+    95
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    55,
+    96
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    55,
+    97
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    55,
+    113
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    56,
+    95
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    56,
+    96
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    56,
+    97
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    57,
+    112
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    59,
+    115
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    68,
+    85
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    70,
+    13
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    71,
+    21
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    9
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    72,
+    25
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    9
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    75,
+    85
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    76,
+    9
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    78,
+    9
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    9
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    90,
+    27
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    93,
+    23
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    95,
+    15
    ],
    "flags": [
     "impassable"

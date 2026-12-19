@@ -1,7 +1,6 @@
 {
   "maps": {
     "amber_fields": "3597fadc65e45b17f483c9ae3227bade",
-    "ashbrook_vale": "b799bf20822923e4088ec95ef2a3269d",
     "ember_road": "be8abcd222bfcde0c44486d820882ad0",
     "forest_ford": "6aac6d55461fdb84756c48f84d748496",
     "hill_path": "1a8f76f9ea01cca3debfcefd28ee8f45",

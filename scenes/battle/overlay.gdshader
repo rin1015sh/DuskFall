@@ -121,6 +121,7 @@ void fragment() {
 		}
 	}
 	int best = -1;
+	int second = -1;
 	float bw = -1e9;
 	float sw = -1e9;
 	for (int i = 0; i < 9; i++) {
@@ -131,10 +132,12 @@ void fragment() {
 		float v = wt[i] + (vnoise(ps * 0.8 + o) - 0.5) * blob_noise + (vnoise(ps * 6.0 + o) - 0.5) * blob_jag;
 		if (v > bw) {
 			sw = bw;
+			second = best;
 			bw = v;
 			best = i;
 		} else if (v > sw) {
 			sw = v;
+			second = i;
 		}
 	}
 	if (best < 0 || sv[best].b == 0) {
@@ -202,6 +205,8 @@ void fragment() {
 	}
 	float margin = bw - sw;
 	float R = reflect[s.b - 1];
+	// 물 색 맵: 물·깊은 물이 맞닿은 곳은 물가가 아니다(강 가운데 밝은 테 줄이 생겼다 — 2026-12-19 유적 화풍 4단계)
+	if (water_k > 0.0 && R > 0.0 && second >= 0 && sv[second].b != 0 && reflect[sv[second].b - 1] > 0.0) margin = max(margin, rim * 6.0);
 	bool ice = lk > 2.5 && lk < 3.5;
 	// 빛 지도: 빛 단계·기본 빛·드리운 그림자·광원 빛
 	vec3 linf = vec3(1.0, 0.0, 1.0);

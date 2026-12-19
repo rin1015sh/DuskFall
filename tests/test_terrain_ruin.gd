@@ -118,3 +118,18 @@ func _has_desc(n: Node, nm: String) -> bool:
 		if _has_desc(ch, nm):
 			return true
 	return false
+
+
+## 4단계 옮긴 맵(tools/style_lab/ruin/dress_maps.py): 유적 지형·물 색, 소품이 막는 칸(art.ruin_block)은 모두 규칙에서도 막힘.
+func test_dressed_map_blocks() -> void:
+	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/ashbrook_vale.json"))
+	var art: Dictionary = m["art"]
+	assert_eq(String(art["terrain"]), "ruin")
+	assert_true(art.has("water"), "물 색")
+	assert_true((art["ruin_build"] as Array).size() > 0, "건축 소품")
+	var imp := {}
+	for fl: Dictionary in m["flags"]:
+		if "impassable" in fl["flags"]:
+			imp[Vector2i(int(fl["cell"][0]), int(fl["cell"][1]))] = true
+	for c: Array in art["ruin_block"]:
+		assert_true(imp.has(Vector2i(int(c[0]), int(c[1]))), "소품 칸 %s 막힘" % [c])

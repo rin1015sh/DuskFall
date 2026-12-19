@@ -18,7 +18,8 @@ const OUT_DROP := 4.0
 const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand"]
 const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_thicket": "grass", "ground_hardpan": "grass_dry",
 	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "flag",
-	"floor_old": "flag", "room_wood": "flag", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand"}
+	"floor_old": "flag", "room_wood": "flag", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
+	"street_gravel": "rock_top", "ground_forest": "moss", "ground_redsoil": "dirt", "floor_stained": "flag", "floor_cracked": "flag"}
 const BUILT := ["flag", "cobble"]
 const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
@@ -32,6 +33,13 @@ var _cliff_rows: Array = []
 var _floor_over: Dictionary = {}
 var _out_h := -OUT_DROP
 var _key_memo := {}
+var _rigid_memo := {}  # 칸 → 흔들지 않음(쌓은 돌·계단)
+var _pr := Rect2i()  # 덩어리 미리 계산 사각형(덩어리 + 2칸) — 높이·재질 번호·표시(1 안, 2 계단, 4 흔들지 않음)
+var _pfh := PackedFloat32Array()
+var _pkey := PackedInt32Array()
+var _pflag := PackedByteArray()
+var _key_ids := {}
+var _disp_memo := {}  # 1/S 격자점 → 흔들기 어긋남(덩어리 하나 짓는 동안 — 이웃 칸이 같은 점을 또 계산하던 것, 2026-12-19 큰 맵 4단계)
 var _under := {}  # 칸 → [그림 높이, 재질 키]
 
 
@@ -73,8 +81,9 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = shader
 	var base := key.trim_suffix("_blend")
-	m.set_shader_parameter("tex", load(TEX_DIR + base + ".png"))
-	m.set_shader_parameter("tex_units", 1.0 if base in ["block_top", "ivy", "void", "bark"] else 2.0)
+	var tex: Texture2D = load(TEX_DIR + base + ".png")
+	m.set_shader_parameter("tex", tex)
+	m.set_shader_parameter("tex_units", maxf(1.0, tex.get_width() / 32.0))  # 32도트 = 1칸(바닥 256 = 8칸, 2026-12-19)
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS else 0)
 	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "block_top", "carved"])
@@ -148,25 +157,119 @@ func _skip(c: Vector2i) -> bool:
 
 
 # ── 흔들기 ─────────────────────────────────────────
+func _rigid_cell(c: Vector2i) -> bool:
+	if _rigid_memo.has(c):
+		return _rigid_memo[c]
+	var v: bool = grid.in_bounds(c) and (cliff_kind(c) == "m" or _stairs.has(c))
+	_rigid_memo[c] = v
+	return v
+
+
+func _prep(rect: Rect2i) -> void:
+	_pr = rect
+	var n := rect.size.x * rect.size.y
+	_pfh.resize(n)
+	_pkey.resize(n)
+	_pflag.resize(n)
+	var i := 0
+	for cy in range(rect.position.y, rect.end.y):
+		for cx in range(rect.position.x, rect.end.x):
+			var c := Vector2i(cx, cy)
+			var f := 0
+			if grid.in_bounds(c):
+				f = 1
+				if _stairs.has(c):
+					f |= 2
+				if _rigid_cell(c):
+					f |= 4
+				var k := top_key(c)
+				if not _key_ids.has(k):
+					_key_ids[k] = _key_ids.size()
+				_pkey[i] = _key_ids[k]
+				_pfh[i] = floor_h(c)
+			_pflag[i] = f
+			i += 1
+
+
+func _pi(cx: int, cz: int) -> int:
+	if cx < _pr.position.x or cz < _pr.position.y or cx >= _pr.end.x or cz >= _pr.end.y:
+		return -1
+	return (cz - _pr.position.y) * _pr.size.x + (cx - _pr.position.x)
+
+
 func _rigid(p: Vector3) -> bool:
-	var xs := [floori(p.x)]
-	var zs := [floori(p.z)]
+	var x0 := floori(p.x)
+	var x1 := x0
+	var z0 := floori(p.z)
+	var z1 := z0
 	if absf(p.x - roundf(p.x)) < 0.01:
-		xs = [roundi(p.x) - 1, roundi(p.x)]
+		x1 = roundi(p.x)
+		x0 = x1 - 1
 	if absf(p.z - roundf(p.z)) < 0.01:
-		zs = [roundi(p.z) - 1, roundi(p.z)]
-	for cz: int in zs:
-		for cx: int in xs:
-			var c := Vector2i(cx, cz)
-			if grid.in_bounds(c) and (cliff_kind(c) == "m" or _stairs.has(c)):
+		z1 = roundi(p.z)
+		z0 = z1 - 1
+	for cz in range(z0, z1 + 1):
+		for cx in range(x0, x1 + 1):
+			var i := _pi(cx, cz)
+			if (_pflag[i] & 4 != 0) if i >= 0 else _rigid_cell(Vector2i(cx, cz)):
 				return true
 	return false
 
 
+## 점을 둘러싼 칸(1·2·4개)이 높이·재질이 모두 같으면 흔들지 않는다 — 평평한 한 재질 안의 흔들기는 안 보인다(세계 좌표 그림).
+## 덕분에 넓은 평지 칸은 네모 하나로 그린다(_uniform9 — 큰 맵 짓기 시간, 2026-12-19)
+func _same_around(p: Vector3) -> bool:
+	var x0 := floori(p.x)
+	var x1 := x0
+	var z0 := floori(p.z)
+	var z1 := z0
+	if absf(p.x - roundf(p.x)) < 0.01:
+		x1 = roundi(p.x)
+		x0 = x1 - 1
+	if absf(p.z - roundf(p.z)) < 0.01:
+		z1 = roundi(p.z)
+		z0 = z1 - 1
+	var i0 := _pi(x0, z0)
+	var i1 := _pi(x1, z1)
+	if i0 >= 0 and i1 >= 0:
+		if _pflag[i0] & 3 != 1:
+			return false
+		for cz in range(z0, z1 + 1):
+			for cx in range(x0, x1 + 1):
+				var i := _pi(cx, cz)
+				if _pflag[i] & 3 != 1 or _pfh[i] != _pfh[i0] or _pkey[i] != _pkey[i0]:
+					return false
+		return true
+	var c0 := Vector2i(x0, z0)
+	if not grid.in_bounds(c0) or _stairs.has(c0):
+		return false
+	var h := floor_h(c0)
+	var k := top_key(c0)
+	for cz in range(z0, z1 + 1):
+		for cx in range(x0, x1 + 1):
+			var c := Vector2i(cx, cz)
+			if not grid.in_bounds(c) or _stairs.has(c) or floor_h(c) != h or top_key(c) != k:
+				return false
+	return true
+
+
+func _uniform9(c: Vector2i) -> bool:
+	return _same_around(Vector3(c.x + 1.0, 0, c.y + 1.0)) and _same_around(Vector3(c.x, 0, c.y))
+
+
 func disp(p: Vector3) -> Vector3:
-	if _rigid(p):
-		return p
-	return p + _round_corner(p) + Vector3(_nx.get_noise_2d(p.x, p.z), 0, _nz.get_noise_2d(p.x, p.z)) * AMP
+	var fx := p.x * S
+	var fz := p.z * S
+	var on := absf(fx - roundf(fx)) < 0.003 and absf(fz - roundf(fz)) < 0.003
+	var k := Vector2i(roundi(fx), roundi(fz))
+	if on and _disp_memo.has(k):
+		return p + (_disp_memo[k] as Vector3)
+	var o := Vector3.ZERO
+	if not _rigid(p) and not _same_around(p):
+		o = _round_corner(p) + Vector3(_nx.get_noise_2d(p.x, p.z), 0, _nz.get_noise_2d(p.x, p.z)) * AMP
+	if on:
+		_disp_memo[k] = o
+	return p + o
 
 
 ## 격자 꼭짓점 둘레 네 칸 중 가장 높은 칸이 하나면(볼록) 그 칸 안쪽으로, 셋이면(오목) 낮은 칸 쪽으로 당겨 모서리를 깎는다
@@ -200,6 +303,9 @@ func _round_corner(p: Vector3) -> Vector3:
 ## 덩어리 rect의 그물: {재질 키: ArrayMesh}
 func build_chunk(rect: Rect2i) -> Dictionary:
 	_tools = {}
+	_disp_memo = {}
+	_rigid_memo = {}
+	_prep(rect.grow(2))
 	for cy in range(rect.position.y, rect.end.y):
 		for cx in range(rect.position.x, rect.end.x):
 			var c := Vector2i(cx, cy)
@@ -214,6 +320,16 @@ func build_chunk(rect: Rect2i) -> Dictionary:
 
 
 # ── 윗면 ───────────────────────────────────────────
+func _has_higher(c: Vector2i) -> bool:
+	var hc := floor_h(c)
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var n := c + Vector2i(dx, dz)
+			if grid.in_bounds(n) and top_h(n) > hc:
+				return true
+	return false
+
+
 func _ao(c: Vector2i, px: float, pz: float) -> float:
 	var hc := floor_h(c)
 	var dark := 0.0
@@ -244,6 +360,10 @@ func _top(c: Vector2i) -> void:
 			if grid.in_bounds(n) and is_equal_approx(floor_h(n), hc) and top_key(n) != key and top_key(n) != "sand" and not _stairs.has(n):
 				fade[i] = true
 				any = true
+	if not any and _uniform9(c):
+		var w := Color.WHITE
+		_quad(key, Vector3(c.x, hc, c.y), Vector3(c.x + 1, hc, c.y), Vector3(c.x + 1, hc, c.y + 1), Vector3(c.x, hc, c.y + 1), Vector3.UP, [w, w, w, w])
+		return
 	if any:
 		_top_quads(c, hc - 0.005, "grass", [false, false, false, false])
 	_top_quads(c, hc, key + ("_blend" if any else ""), fade)
@@ -251,6 +371,7 @@ func _top(c: Vector2i) -> void:
 
 func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:
 	var pts := []
+	var shaded := _has_higher(c)
 	for j in S + 1:
 		var row := []
 		for i in S + 1:
@@ -258,7 +379,7 @@ func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:
 			var a := 1.0
 			if (fade[0] and i == 0) or (fade[1] and i == S) or (fade[2] and j == 0) or (fade[3] and j == S):
 				a = 0.0
-			var ao := _ao(c, c.x + float(i) / S, c.y + float(j) / S)
+			var ao := _ao(c, c.x + float(i) / S, c.y + float(j) / S) if shaded else 1.0
 			row.append([p, Color(ao, ao, ao, a)])
 		pts.append(row)
 	for j in S:

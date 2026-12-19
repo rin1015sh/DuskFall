@@ -6,11 +6,12 @@ var _tools := {}
 
 
 func _st(key: String) -> SurfaceTool:
-	if not _tools.has(key):
-		var t := SurfaceTool.new()
+	var t: SurfaceTool = _tools.get(key)
+	if t == null:
+		t = SurfaceTool.new()
 		t.begin(Mesh.PRIMITIVE_TRIANGLES)
 		_tools[key] = t
-	return _tools[key]
+	return t
 
 
 func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
@@ -24,11 +25,16 @@ func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Co
 		var tc := cb; cb = cc; cc = tc
 		var tu := ub; ub = uc; uc = tu
 	var s := _st(key)
-	for p: Array in [[a, ca, ua], [c, cc, uc], [b, cb, ub]]:
-		s.set_normal(n)
-		s.set_color(p[1])
-		s.set_uv(p[2])
-		s.add_vertex(p[0])
+	s.set_normal(n)  # 법선은 세 점 같음 — 한 번만(큰 맵 짓기 시간, 2026-12-19)
+	s.set_color(ca)
+	s.set_uv(ua)
+	s.add_vertex(a)
+	s.set_color(cc)
+	s.set_uv(uc)
+	s.add_vertex(c)
+	s.set_color(cb)
+	s.set_uv(ub)
+	s.add_vertex(b)
 
 
 func _quad(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Array) -> void:

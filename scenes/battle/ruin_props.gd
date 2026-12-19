@@ -38,11 +38,17 @@ func build(parent: Node3D) -> void:
 		else:
 			push_warning("유적 소품 종류 없음: " + k)
 	var meshes := commit_all()
+	var pg := float(mv.art().get("ruin_prop_gain", 1.0))  # 키트 소품과 섞인 맵에서 밝은 돌을 어둡게(4단계)
 	for k: String in meshes:
 		var mi := MeshInstance3D.new()
 		mi.name = "ruin_" + k
 		mi.mesh = meshes[k]
-		mi.material_override = mv._mats.get("rt_" + k)
+		var mat: ShaderMaterial = mv._mats.get("rt_" + k)
+		if pg != 1.0 and mat != null and not k.begins_with("leaves") and k != "fern":
+			mat = mat.duplicate()
+			mat.set_shader_parameter("gain", float(mat.get_shader_parameter("gain")) * pg)
+			mv._mats["rt_p_" + k] = mat  # 어둠(map_light._dark_mats)·비침(update_occlusion)이 같이 찾게
+		mi.material_override = mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		parent.add_child(mi)
 	for f: Array in _falls:
