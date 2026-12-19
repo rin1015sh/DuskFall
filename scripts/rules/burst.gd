@@ -11,7 +11,7 @@ static func explode(grid: Node, at: Vector2i, burst: Dictionary) -> Array:
 	var out: Array = []
 	var cells := Area.circle(grid, at, int(burst.get("radius", 1)))
 	var roll: Dictionary = Dice.roll(str(burst.get("damage", "2d6")), "조각 폭발")
-	Dice.log_text("조각이 터졌다 — %s %d" % [str(burst.get("damage_type", "radiant")), int(roll["total"])])
+	Dice.log_text("%s — %s %d" % [str(burst.get("note", "터졌다")), str(burst.get("damage_type", "radiant")), int(roll["total"])])
 	for c: Node in grid.creatures().duplicate():
 		if c.dead or not cells.has(grid.cell_of(c)):
 			continue

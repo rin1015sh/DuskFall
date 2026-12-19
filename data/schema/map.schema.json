@@ -241,14 +241,38 @@
           "burst": {
             "type": "object",
             "$comment": "깨지면 터짐(scripts/rules/burst.gd, 2026-12-18): 반지름 안 생물 내성(성공 절반) 피해",
-            "required": ["damage", "damage_type"],
+            "required": [
+              "damage",
+              "damage_type"
+            ],
             "additionalProperties": false,
             "properties": {
-              "damage": {"type": "string"},
-              "damage_type": {"type": "string"},
-              "radius": {"type": "integer", "minimum": 0},
-              "save": {"enum": ["str", "dex", "con", "int", "wis", "cha"]},
-              "dc": {"type": "integer"}
+              "damage": {
+                "type": "string"
+              },
+              "damage_type": {
+                "type": "string"
+              },
+              "radius": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "save": {
+                "enum": [
+                  "str",
+                  "dex",
+                  "con",
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "dc": {
+                "type": "integer"
+              },
+              "note": {
+                "type": "string"
+              }
             }
           },
           "contents": {
@@ -311,24 +335,81 @@
             "type": "object",
             "additionalProperties": false,
             "$comment": "레버(scripts/rules/levers.gd — BG3식): 옆 칸에서 행동 없이 당김, 원거리 불가. links = 문 여닫기·함정 장전/해제·세계 플래그",
-            "required": ["links"],
+            "required": [
+              "links"
+            ],
             "properties": {
-              "on": {"type": "boolean"},
-              "art_off": {"type": "string"},
-              "art_on": {"type": "string"},
+              "on": {
+                "type": "boolean"
+              },
+              "art_off": {
+                "type": "string"
+              },
+              "art_on": {
+                "type": "string"
+              },
               "links": {
                 "type": "array",
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "door": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
-                    "trap": {"type": "string"},
-                    "flag": {"type": "string"},
-                    "light": {"type": "string"},
-                    "count": {"type": "string"},
-                    "need": {"type": "integer", "minimum": 1},
-                    "do": {"enum": ["toggle", "open", "close", "arm", "disarm", "on", "off"]}
+                    "door": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "trap": {
+                      "type": "string"
+                    },
+                    "flag": {
+                      "type": "string"
+                    },
+                    "light": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "string"
+                    },
+                    "need": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "do": {
+                      "enum": [
+                        "toggle",
+                        "open",
+                        "close",
+                        "arm",
+                        "disarm",
+                        "on",
+                        "off"
+                      ]
+                    },
+                    "surface": {
+                      "type": "string"
+                    },
+                    "cell": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "radius": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "roll": {
+                      "type": "string"
+                    },
+                    "collapse": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -339,14 +420,138 @@
             "additionalProperties": false,
             "$comment": "문(scripts/rules/doors.gd — BG3식): 닫히면 시야 막힘, 잠긴 문만 이동 막힘, 잠기지 않은 닫힌 문은 들어서면 열림. 잠금은 lock",
             "properties": {
-              "open": {"type": "boolean"},
-              "art_closed": {"type": "string"},
-              "art_open": {"type": "string"},
-              "art_locked": {"type": "string"}
+              "open": {
+                "type": "boolean"
+              },
+              "art_closed": {
+                "type": "string"
+              },
+              "art_open": {
+                "type": "string"
+              },
+              "art_locked": {
+                "type": "string"
+              }
             }
           },
           "art_open": {
             "type": "string"
+          },
+          "on_break": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "door": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "trap": {
+                  "type": "string"
+                },
+                "flag": {
+                  "type": "string"
+                },
+                "light": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "string"
+                },
+                "need": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "do": {
+                  "enum": [
+                    "toggle",
+                    "open",
+                    "close",
+                    "arm",
+                    "disarm",
+                    "on",
+                    "off"
+                  ]
+                },
+                "surface": {
+                  "type": "string"
+                },
+                "cell": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "radius": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "roll": {
+                  "type": "string"
+                },
+                "collapse": {
+                  "type": "string"
+                }
+              }
+            },
+            "$comment": "부서지면 켜는 장치 연결(contraptions.gd, 2026-12-19) — 쐐기 → 바위 굴리기, 받침 → 무너짐, 수조 → 쏟기"
+          },
+          "roll": {
+            "type": "object",
+            "$comment": "굴러가는 바위(contraptions.gd, 2026-12-19): 연결 {roll: 이 물체 id}로 dir 쪽으로 굴러간다",
+            "required": [
+              "dir"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dir": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "damage": {
+                "type": "string"
+              },
+              "damage_type": {
+                "type": "string"
+              },
+              "save": {
+                "enum": [
+                  "str",
+                  "dex",
+                  "con",
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "dc": {
+                "type": "integer"
+              }
+            }
+          },
+          "art_rolled": {
+            "type": "string"
+          },
+          "art_up": {
+            "type": "number",
+            "$comment": "그림을 이만큼(키트 도트) 위에 — 매단 짐·샹들리에(2026-12-19)"
           }
         }
       }
@@ -422,17 +627,52 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "at_hp": {"type": "number", "minimum": 0, "maximum": 1},
-              "set": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
-              "clear": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
-              "line": {"type": "object", "required": ["ko", "en"], "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}},
-              "with_faction": {"type": "boolean"}
+              "at_hp": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "set": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "clear": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "line": {
+                "type": "object",
+                "required": [
+                  "ko",
+                  "en"
+                ],
+                "properties": {
+                  "ko": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                }
+              },
+              "with_faction": {
+                "type": "boolean"
+              }
             }
           },
           "when": {
             "$comment": "이 조건이 맞을 때만 맵에 있다(대화 requires 문법 — x·!x·a|b·<이름>_in_party). 맵 진입·플래그 변화 때 다시 맞춘다(story_spawns.gd)",
             "type": "array",
-            "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}
+            "items": {
+              "type": "string",
+              "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"
+            }
           },
           "story_id": {
             "$comment": "이야기 인물 id — 죽으면 세계 플래그 dead_<id>가 켜진다(exploration.record_story_deaths)",
@@ -442,7 +682,10 @@
           "death_flags": {
             "$comment": "죽을 때 함께 켤 세계 플래그(예: 닻을 죽이면 seventh_anchor_cut)",
             "type": "array",
-            "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
           },
           "light": {
             "type": "object",
@@ -462,9 +705,19 @@
           "name": {
             "description": "화면에 보이는 이름(몬스터 이름 대신 — 과부 이다·장원 경비 등, 2026-12-18)",
             "type": "object",
-            "required": ["ko", "en"],
+            "required": [
+              "ko",
+              "en"
+            ],
             "additionalProperties": false,
-            "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}
+            "properties": {
+              "ko": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            }
           },
           "companion": {
             "type": "object",
@@ -588,6 +841,27 @@
                     "on",
                     "off"
                   ]
+                },
+                "surface": {
+                  "type": "string"
+                },
+                "cell": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "radius": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "roll": {
+                  "type": "string"
+                },
+                "collapse": {
+                  "type": "string"
                 }
               }
             }
@@ -760,7 +1034,9 @@
           "requires": {
             "description": "이 조건(대화 requires 문법)이 맞을 때만 보인다·할 수 있다(2026-12-18 — 레오닉과 함께일 때 서랍)",
             "type": "array",
-            "items": {"type": "string"}
+            "items": {
+              "type": "string"
+            }
           },
           "dc": {
             "type": "integer"
@@ -920,22 +1196,58 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["flag", "effects"],
+        "required": [
+          "flag",
+          "effects"
+        ],
         "additionalProperties": false,
         "properties": {
-          "flag": {"type": "string"},
+          "flag": {
+            "type": "string"
+          },
           "effects": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["type"],
+              "required": [
+                "type"
+              ],
               "additionalProperties": false,
               "properties": {
-                "type": {"enum": ["mark", "unlock"]},
-                "object": {"type": "string"},
-                "spawn": {"type": "string"},
-                "cell": {"type": "array", "items": {"type": "integer"}},
-                "text": {"type": "object", "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}, "required": ["ko", "en"], "additionalProperties": false}
+                "type": {
+                  "enum": [
+                    "mark",
+                    "unlock"
+                  ]
+                },
+                "object": {
+                  "type": "string"
+                },
+                "spawn": {
+                  "type": "string"
+                },
+                "cell": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "text": {
+                  "type": "object",
+                  "properties": {
+                    "ko": {
+                      "type": "string"
+                    },
+                    "en": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ko",
+                    "en"
+                  ],
+                  "additionalProperties": false
+                }
               }
             }
           }
@@ -947,14 +1259,44 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["zone", "faction"],
+        "required": [
+          "zone",
+          "faction"
+        ],
         "additionalProperties": false,
         "properties": {
-          "zone": {"type": "string"},
-          "faction": {"type": "string"},
-          "allow": {"type": "array", "items": {"type": "string"}},
-          "grace": {"type": "integer", "minimum": 0},
-          "warn": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
+          "zone": {
+            "type": "string"
+          },
+          "faction": {
+            "type": "string"
+          },
+          "allow": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "grace": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "warn": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ko": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -995,12 +1337,40 @@
       "description": "큰 지도 길잡이 지점(BG3 — 가까이 가면 찾고, 지도 창에서 빠른 이동). 도착 spawn 'wp:<id>'",
       "items": {
         "type": "object",
-        "required": ["id", "cell", "name"],
+        "required": [
+          "id",
+          "cell",
+          "name"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": {"type": "string"},
-          "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
-          "name": {"type": "object", "required": ["ko", "en"], "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
+          "id": {
+            "type": "string"
+          },
+          "cell": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "name": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -1338,6 +1708,13 @@
             "type": "integer",
             "minimum": 1
           },
+          "avoid_floors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "$comment": "scatter: 이 바닥 그림 칸은 비운다(길 — 2026-12-19)"
+          },
           "block": {
             "type": "boolean"
           },
@@ -1363,6 +1740,52 @@
             "enum": [
               "wood"
             ]
+          }
+        }
+      }
+    },
+    "collapses": {
+      "type": "array",
+      "$comment": "무너지는 바닥(contraptions.gd, 2026-12-19): 연결 {collapse: id} 또는 무게 max_kg 초과로 칸 높이가 drop만큼 내려가고 위 생물은 낙하",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cells",
+          "drop"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 1
+          },
+          "drop": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_kg": {
+            "type": "number"
+          },
+          "surface": {
+            "type": "string"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "note_ko": {
+            "type": "string"
           }
         }
       }

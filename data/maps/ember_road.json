@@ -992,6 +992,448 @@
     ]
    ],
    "light": "dim"
+  },
+  {
+   "type": "scatter",
+   "note_ko": "마차 터 재·그을음",
+   "props": [
+    [
+     "scorch",
+     3,
+     "a"
+    ],
+    [
+     "scorch_mark",
+     3,
+     "b"
+    ],
+    [
+     "drift",
+     3,
+     "ash"
+    ],
+    [
+     "ash_pile",
+     2,
+     "ash"
+    ],
+    [
+     "debris_wood",
+     2,
+     "splinters"
+    ],
+    [
+     "burnt_furniture",
+     1,
+     "table"
+    ],
+    [
+     "bones",
+     1,
+     "scatter_a"
+    ],
+    [
+     "broken_weapon",
+     1,
+     "pile"
+    ]
+   ],
+   "density": 0.12,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     58,
+     20
+    ],
+    [
+     68,
+     15
+    ],
+    [
+     78,
+     18
+    ],
+    [
+     78,
+     32
+    ],
+    [
+     62,
+     32
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "마차 터 탄 나무",
+   "props": [
+    [
+     "tree_burning",
+     2,
+     "charred"
+    ],
+    [
+     "stump",
+     2,
+     "burnt"
+    ],
+    [
+     "log",
+     1,
+     "burnt"
+    ]
+   ],
+   "density": 0.03,
+   "min_gap": 3,
+   "block": true,
+   "points": [
+    [
+     58,
+     14
+    ],
+    [
+     70,
+     10
+    ],
+    [
+     79,
+     12
+    ],
+    [
+     79,
+     34
+    ],
+    [
+     60,
+     34
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "늑대 굴 뼈·털",
+   "props": [
+    [
+     "bones",
+     3,
+     "scatter_a"
+    ],
+    [
+     "bones",
+     2,
+     "scatter_b"
+    ],
+    [
+     "bones",
+     2,
+     "crossed"
+    ],
+    [
+     "drag_marks",
+     2,
+     "a"
+    ],
+    [
+     "straw_scatter",
+     2,
+     "a"
+    ],
+    [
+     "skull",
+     1,
+     "single"
+    ],
+    [
+     "pelt_rug",
+     1,
+     "wolf"
+    ]
+   ],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     4,
+     20
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     14,
+     42
+    ],
+    [
+     4,
+     38
+    ]
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 숲 바닥",
+   "props": [
+    [
+     "fallen_leaves",
+     4,
+     "autumn"
+    ],
+    [
+     "mushroom",
+     2,
+     "cluster_a"
+    ],
+    [
+     "moss_patch",
+     2,
+     "a"
+    ],
+    [
+     "weeds",
+     2,
+     "fern"
+    ],
+    [
+     "roots",
+     1,
+     "a"
+    ],
+    [
+     "toadstool",
+     1,
+     "red_a"
+    ]
+   ],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     44,
+     20
+    ],
+    [
+     36,
+     28
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     24,
+     50
+    ],
+    [
+     0,
+     54
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 언덕 쓰러진 나무·바위",
+   "props": [
+    [
+     "log",
+     2,
+     "mossy"
+    ],
+    [
+     "boulder_mossy",
+     2,
+     "a"
+    ],
+    [
+     "stump",
+     1,
+     "mossy"
+    ]
+   ],
+   "density": 0.012,
+   "min_gap": 4,
+   "block": true,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     44,
+     20
+    ],
+    [
+     36,
+     28
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     24,
+     50
+    ],
+    [
+     0,
+     54
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들 마른 풀·들꽃",
+   "props": [
+    [
+     "grass_tall",
+     4,
+     "dry"
+    ],
+    [
+     "weeds",
+     3,
+     "tuft_dry"
+    ],
+    [
+     "flowers",
+     2,
+     "yellow"
+    ],
+    [
+     "flowers",
+     1,
+     "violet"
+    ],
+    [
+     "gravel",
+     2,
+     "sparse"
+    ],
+    [
+     "fallen_leaves",
+     2,
+     "scatter"
+    ],
+    [
+     "rock",
+     1,
+     "small_a"
+    ]
+   ],
+   "density": 0.06,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "능선 바위",
+   "props": [
+    [
+     "rock",
+     2,
+     "medium_a"
+    ],
+    [
+     "boulder_mossy",
+     1,
+     "b"
+    ],
+    [
+     "bush",
+     2,
+     "dry"
+    ]
+   ],
+   "density": 0.03,
+   "min_gap": 3,
+   "block": true,
+   "points": [
+    [
+     28,
+     66
+    ],
+    [
+     38,
+     56
+    ],
+    [
+     48,
+     50
+    ],
+    [
+     54,
+     46
+    ],
+    [
+     62,
+     54
+    ],
+    [
+     52,
+     66
+    ],
+    [
+     38,
+     72
+    ],
+    [
+     28,
+     72
+    ]
+   ],
+   "avoid_floors": [
+    "floor_dirt",
+    "floor_cobble",
+    "ground_hardpan"
+   ]
   }
  ],
  "spawns": [
@@ -1601,6 +2043,694 @@
      22,
      62
     ]
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     4,
+     77
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     8,
+     73
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     10,
+     71
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     12,
+     69
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     15,
+     67
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     17,
+     65
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     19,
+     63
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     21,
+     61
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     23,
+     59
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     25,
+     57
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     27,
+     54
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     33,
+     48
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     35,
+     45
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     37,
+     43
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     39,
+     41
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     41,
+     38
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     43,
+     36
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     45,
+     34
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     47,
+     32
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     49,
+     30
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     51,
+     28
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     54,
+     26
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     56,
+     24
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     58,
+     22
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     60,
+     20
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     63,
+     18
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     65,
+     16
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     68,
+     14
+    ],
+    "v": "dirt"
+   },
+   {
+    "id": "footprints",
+    "at": [
+     70,
+     13
+    ],
+    "v": "dust"
+   },
+   {
+    "id": "road_patch",
+    "at": [
+     73,
+     11
+    ],
+    "v": "sunken"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     8,
+     77
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "abandoned_things",
+    "at": [
+     14,
+     71
+    ],
+    "v": "bundle"
+   },
+   {
+    "id": "crows",
+    "at": [
+     21,
+     65
+    ],
+    "v": "few"
+   },
+   {
+    "id": "abandoned_things",
+    "at": [
+     27,
+     58
+    ],
+    "v": "boot"
+   },
+   {
+    "id": "signpost",
+    "at": [
+     33,
+     52
+    ],
+    "v": "leaning"
+   },
+   {
+    "id": "abandoned_things",
+    "at": [
+     39,
+     45
+    ],
+    "v": "satchel"
+   },
+   {
+    "id": "crows",
+    "at": [
+     45,
+     38
+    ],
+    "v": "flock"
+   },
+   {
+    "id": "bollard",
+    "at": [
+     51,
+     32
+    ],
+    "v": "stone"
+   },
+   {
+    "id": "abandoned_things",
+    "at": [
+     58,
+     26
+    ],
+    "v": "bundle"
+   },
+   {
+    "id": "crows",
+    "at": [
+     64,
+     20
+    ],
+    "v": "few"
+   },
+   {
+    "id": "abandoned_things",
+    "at": [
+     72,
+     15
+    ],
+    "v": "boot"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     3,
+     75
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "fallen_leaves",
+    "at": [
+     11,
+     67
+    ],
+    "v": "scatter"
+   },
+   {
+    "id": "grass_tall",
+    "at": [
+     19,
+     60
+    ],
+    "v": "dry"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     26,
+     52
+    ],
+    "v": "dead_bush"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     33,
+     44
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "fallen_leaves",
+    "at": [
+     41,
+     35
+    ],
+    "v": "scatter"
+   },
+   {
+    "id": "grass_tall",
+    "at": [
+     48,
+     27
+    ],
+    "v": "dry"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     57,
+     20
+    ],
+    "v": "dead_bush"
+   },
+   {
+    "id": "weeds",
+    "at": [
+     65,
+     13
+    ],
+    "v": "tuft_dry"
+   },
+   {
+    "id": "handcart",
+    "at": [
+     19,
+     73
+    ],
+    "v": "tipped"
+   },
+   {
+    "id": "sack",
+    "at": [
+     20,
+     74
+    ],
+    "v": "slumped"
+   },
+   {
+    "id": "basket",
+    "at": [
+     18,
+     74
+    ],
+    "v": "toppled"
+   },
+   {
+    "id": "abandoned_things",
+    "at": [
+     21,
+     72
+    ],
+    "v": "bucket"
+   },
+   {
+    "id": "cart",
+    "at": [
+     51,
+     31
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "debris_wood",
+    "at": [
+     52,
+     31
+    ],
+    "v": "planks"
+   },
+   {
+    "id": "crate",
+    "at": [
+     50,
+     32
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "abandoned_things",
+    "at": [
+     51,
+     33
+    ],
+    "v": "coins"
+   },
+   {
+    "id": "firepit",
+    "at": [
+     24,
+     60
+    ],
+    "v": "cold"
+   },
+   {
+    "id": "bedroll",
+    "at": [
+     25,
+     61
+    ],
+    "v": "used"
+   },
+   {
+    "id": "cooking_pot",
+    "at": [
+     23,
+     61
+    ],
+    "v": "cold"
+   },
+   {
+    "id": "firewood",
+    "at": [
+     26,
+     60
+    ],
+    "v": "pile"
+   },
+   {
+    "id": "candles",
+    "at": [
+     21,
+     67
+    ],
+    "v": "lit"
+   },
+   {
+    "id": "offerings",
+    "at": [
+     19,
+     67
+    ],
+    "v": "flowers"
+   },
+   {
+    "id": "flowers",
+    "at": [
+     20,
+     68
+    ],
+    "v": "white"
+   },
+   {
+    "id": "shrine_statuette",
+    "at": [
+     20,
+     66
+    ],
+    "v": "single"
+   },
+   {
+    "id": "bedroll",
+    "at": [
+     37,
+     36
+    ],
+    "v": "rolled"
+   },
+   {
+    "id": "rope_coil",
+    "at": [
+     35,
+     37
+    ],
+    "v": "single"
+   },
+   {
+    "id": "broken_weapon",
+    "at": [
+     38,
+     35
+    ],
+    "v": "arrows"
+   },
+   {
+    "id": "rope_coil",
+    "at": [
+     50,
+     43
+    ],
+    "v": "stack"
+   },
+   {
+    "id": "broken_weapon",
+    "at": [
+     51,
+     44
+    ],
+    "v": "arrows"
+   },
+   {
+    "id": "backpack",
+    "at": [
+     49,
+     44
+    ],
+    "v": "standing"
+   },
+   {
+    "id": "broken_weapon",
+    "at": [
+     41,
+     39
+    ],
+    "v": "arrows"
+   },
+   {
+    "id": "broken_weapon",
+    "at": [
+     43,
+     41
+    ],
+    "v": "arrows"
+   },
+   {
+    "id": "broken_weapon",
+    "at": [
+     40,
+     44
+    ],
+    "v": "arrows"
+   },
+   {
+    "id": "broken_weapon",
+    "at": [
+     38,
+     43
+    ],
+    "v": "arrows"
+   },
+   {
+    "id": "planted_sword",
+    "at": [
+     42,
+     37
+    ],
+    "v": "a"
+   },
+   {
+    "id": "scorch_mark",
+    "at": [
+     39,
+     39
+    ],
+    "v": "streak"
+   },
+   {
+    "id": "cart",
+    "at": [
+     64,
+     19
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "cart",
+    "at": [
+     74,
+     21
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "cart",
+    "at": [
+     61,
+     28
+    ],
+    "v": "broken"
+   },
+   {
+    "id": "watchtower",
+    "at": [
+     57,
+     26
+    ],
+    "v": "ruined"
+   },
+   {
+    "id": "smoke",
+    "at": [
+     70,
+     20
+    ],
+    "v": "wisp"
+   },
+   {
+    "id": "smoke",
+    "at": [
+     66,
+     27
+    ],
+    "v": "wisp"
+   },
+   {
+    "id": "nest",
+    "at": [
+     8,
+     24
+    ],
+    "v": "base"
+   },
+   {
+    "id": "giant_bone",
+    "at": [
+     20,
+     34
+    ],
+    "v": "rib_single"
    }
   ]
  },
@@ -1808,6 +2938,175 @@
    "loot": {
     "honeyed_ham": 2
    }
+  },
+  {
+   "id": "nw_boulder",
+   "cell": [
+    27,
+    39
+   ],
+   "material": "stone",
+   "hp": 60,
+   "ac": 17,
+   "weight_kg": 900,
+   "art": "boulder_mossy.a",
+   "roll": {
+    "dir": [
+     1,
+     0
+    ],
+    "max": 14,
+    "damage": "4d6",
+    "damage_type": "bludgeoning",
+    "save": "dex",
+    "dc": 14
+   }
+  },
+  {
+   "id": "nw_wedge",
+   "cell": [
+    27,
+    40
+   ],
+   "material": "wood",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "wood_post.braced",
+   "on_break": [
+    {
+     "roll": "nw_boulder"
+    }
+   ]
+  },
+  {
+   "id": "se_boulder",
+   "cell": [
+    53,
+    44
+   ],
+   "material": "stone",
+   "hp": 60,
+   "ac": 17,
+   "weight_kg": 900,
+   "art": "boulder_mossy.a",
+   "roll": {
+    "dir": [
+     -1,
+     0
+    ],
+    "max": 14,
+    "damage": "4d6",
+    "damage_type": "bludgeoning",
+    "save": "dex",
+    "dc": 14
+   }
+  },
+  {
+   "id": "se_wedge",
+   "cell": [
+    53,
+    45
+   ],
+   "material": "wood",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": false,
+   "art": "wood_post.braced",
+   "on_break": [
+    {
+     "roll": "se_boulder"
+    }
+   ]
+  },
+  {
+   "id": "ambush_keg",
+   "cell": [
+    44,
+    36
+   ],
+   "material": "wood",
+   "hp": 3,
+   "ac": 13,
+   "weight_kg": 30,
+   "art": "powder_keg.intact",
+   "burst": {
+    "damage": "3d6",
+    "damage_type": "fire",
+    "radius": 2,
+    "save": "dex",
+    "dc": 13,
+    "note": "화약통이 터졌다"
+   },
+   "contents": {
+    "surface": "fire",
+    "radius": 1
+   }
+  },
+  {
+   "id": "wayside_water",
+   "cell": [
+    22,
+    62
+   ],
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "barrel.water",
+   "contents": {
+    "surface": "water",
+    "radius": 1
+   }
+  },
+  {
+   "id": "wreck_water",
+   "cell": [
+    63,
+    26
+   ],
+   "material": "wood",
+   "hp": 4,
+   "ac": 15,
+   "weight_kg": 60,
+   "art": "rain_barrel.full",
+   "contents": {
+    "surface": "water",
+    "radius": 1
+   }
+  },
+  {
+   "id": "ledge_lookout_kit",
+   "cell": [
+    36,
+    35
+   ],
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.closed",
+   "art_open": "chest.open",
+   "loot": {
+    "arrow_of_fire": 3,
+    "gold": 18
+   }
+  },
+  {
+   "id": "wreck_spill",
+   "cell": [
+    72,
+    28
+   ],
+   "material": "cloth",
+   "hp": 4,
+   "ac": 10,
+   "blocks_movement": false,
+   "art": "sack.open",
+   "loot": {
+    "white_bread": 2,
+    "dried_sausage_links": 1
+   }
   }
  ],
  "light_sources": [
@@ -1830,7 +3129,98 @@
    "dim": 1
   }
  ],
- "traps": [],
+ "traps": [
+  {
+   "id": "road_trip_a",
+   "cell": [
+    29,
+    52
+   ],
+   "dc_find": 13,
+   "dc_disarm": 12,
+   "save": {
+    "ability": "dex",
+    "dc": 12
+   },
+   "art": "tripwire.set",
+   "art_spent": "tripwire.tripped",
+   "effects": [
+    {
+     "type": "apply_condition",
+     "id": "prone",
+     "turns": 1
+    }
+   ]
+  },
+  {
+   "id": "road_trip_b",
+   "cell": [
+    31,
+    50
+   ],
+   "dc_find": 14,
+   "dc_disarm": 12,
+   "save": {
+    "ability": "dex",
+    "dc": 12
+   },
+   "art": "tripwire.set",
+   "art_spent": "tripwire.tripped",
+   "effects": [
+    {
+     "type": "apply_condition",
+     "id": "prone",
+     "turns": 1
+    }
+   ]
+  },
+  {
+   "id": "den_trap_a",
+   "cell": [
+    13,
+    44
+   ],
+   "dc_find": 14,
+   "dc_disarm": 13,
+   "save": {
+    "ability": "dex",
+    "dc": 13
+   },
+   "half_on_save": true,
+   "art": "spike_trap.half",
+   "art_spent": "spike_trap.bloody",
+   "effects": [
+    {
+     "type": "damage",
+     "dice": "2d6",
+     "damage_type": "piercing"
+    }
+   ]
+  },
+  {
+   "id": "den_trap_b",
+   "cell": [
+    14,
+    40
+   ],
+   "dc_find": 15,
+   "dc_disarm": 13,
+   "save": {
+    "ability": "dex",
+    "dc": 13
+   },
+   "half_on_save": true,
+   "art": "spike_trap.half",
+   "art_spent": "spike_trap.bloody",
+   "effects": [
+    {
+     "type": "damage",
+     "dice": "2d6",
+     "damage_type": "piercing"
+    }
+   ]
+  }
+ ],
  "examines": [
   {
    "id": "wreck_chest",
@@ -1942,6 +3332,147 @@
     "text": {
      "ko": "수레 자국 위로 발자국이 어지럽다.",
      "en": "Footprints crowd the old cart ruts."
+    }
+   }
+  },
+  {
+   "id": "nw_boulder_look",
+   "cell": [
+    26,
+    38
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {
+    "ko": "괴어 둔 바위",
+    "en": "A Propped Boulder"
+   },
+   "success": {
+    "text": {
+     "ko": "쐐기 하나로 버티는 바위다. 쐐기를 부수면 동쪽 바위 턱으로 굴러간다 — 그 아래 길까지.",
+     "en": "A boulder held by a single wedge. Break the wedge and it rolls east across the ledge — down to the road."
+    }
+   }
+  },
+  {
+   "id": "se_boulder_look",
+   "cell": [
+    54,
+    46
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {
+    "ko": "괴어 둔 바위",
+    "en": "A Propped Boulder"
+   },
+   "success": {
+    "text": {
+     "ko": "누가 괴어 두었다. 쐐기를 치우면 서쪽 바위 턱 위를 쓸고 지나간다.",
+     "en": "Someone propped this. Remove the wedge and it sweeps west across the ledge."
+    }
+   }
+  },
+  {
+   "id": "hill_cache",
+   "cell": [
+    24,
+    33
+   ],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 15,
+   "name": {
+    "ko": "돌무더기 밑",
+    "en": "Under the Cairn"
+   },
+   "success": {
+    "text": {
+     "ko": "돌 밑에 기름 먹인 천 꾸러미 — 누군가 피난길에 숨겨 두고 돌아오지 못했다.",
+     "en": "An oiled bundle under the stones — someone hid it on the way out and never came back."
+    },
+    "items": [
+     "alchemists_fire",
+     "alchemists_fire",
+     "potion_of_healing"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "그냥 돌무더기다.",
+     "en": "Just a pile of stones."
+    }
+   }
+  },
+  {
+   "id": "dead_courier",
+   "cell": [
+    56,
+    36
+   ],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 12,
+   "name": {
+    "ko": "엎어진 전령",
+    "en": "A Fallen Courier"
+   },
+   "success": {
+    "text": {
+     "ko": "재에 반쯤 묻힌 전령. 가방의 편지는 타 버렸지만 허리띠 주머니가 남았다.",
+     "en": "A courier half-buried in ash. The letters burned, but the belt pouch survived."
+    },
+    "items": [
+     "potion_of_healing",
+     "spell_scroll_bless"
+    ]
+   },
+   "fail": {
+    "text": {
+     "ko": "가까이 가기 싫은 냄새가 난다.",
+     "en": "The smell keeps you back."
+    }
+   }
+  },
+  {
+   "id": "roadside_shrine",
+   "cell": [
+    19,
+    66
+   ],
+   "ability": "wis",
+   "skill": "religion",
+   "dc": 10,
+   "name": {
+    "ko": "길가 사당",
+    "en": "Wayside Shrine"
+   },
+   "success": {
+    "text": {
+     "ko": "해 질 녘의 작은 사당. 누군가 오늘도 초를 갈아 놓았다 — 길 위에 아직 사람이 있다.",
+     "en": "A small shrine to dusk. Someone changed the candle today — there are still people on this road."
+    }
+   }
+  },
+  {
+   "id": "den_bones",
+   "cell": [
+    19,
+    30
+   ],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 12,
+   "name": {
+    "ko": "갉힌 뼈",
+    "en": "Gnawed Bones"
+   },
+   "success": {
+    "text": {
+     "ko": "사람 뼈가 아니다 — 소와 사슴. 늑대가 사람을 피해 왔다는 뜻이다. 굴 안쪽에 새끼가 있다.",
+     "en": "Not human — cattle and deer. The wolves have been avoiding people. There are pups deeper in."
     }
    }
   }
@@ -2104,6 +3635,79 @@
    "flags": [
     "impassable"
    ]
+  },
+  {
+   "cell": [
+    19,
+    73
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    51,
+    31
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    20,
+    66
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    64,
+    19
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    74,
+    21
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    61,
+    28
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    57,
+    26
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    20,
+    34
+   ],
+   "flags": [
+    "impassable"
+   ]
   }
- ]
+ ],
+ "collapses": []
 }

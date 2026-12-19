@@ -25,7 +25,7 @@ extends RefCounted
 ##   stamp   {preset, at, rot, flip, base}              지형 프리셋(map_stamps.gd)
 ##   flags   {points, flags, remove}                     다각형 안에 플래그(remove면 지움)
 ##   light   {points, light: bright|dim|dark}            다각형 안 기본 빛
-##   scatter {points(없으면 온 맵), props: [[id, 무게, 변형?]...], density, min_gap, block}
+##   scatter {points(없으면 온 맵), props: [[id, 무게, 변형?]...], density, min_gap, block, avoid_floors(이 바닥 칸은 비움)}
 ##           칸마다 확률 density로 소품(같은 seed면 같은 자리). 벽·표면·길·오르기·생물·물체·이동 칸은 비운다. block이면 통행 막힘.
 ##
 ## 칸 표: {"w", "h", "height": PackedInt32Array, "material": PackedStringArray, "floor": PackedStringArray("" = 재질 기본 그림),
@@ -476,11 +476,14 @@ static func _layer_scatter(t: Dictionary, layer: Dictionary, li: int, map: Dicti
 	var density := float(layer.get("density", 0.1))
 	var gap := int(layer.get("min_gap", 1))
 	var block := bool(layer.get("block", false))
+	var avoid: Array = layer.get("avoid_floors", [])  # 길 바닥 등은 비운다(2026-12-19 — 장식이 길을 막지 않게)
 	var placed: Array[Vector2i] = []
 	var keys: Array = cells.keys()
 	keys.sort()
 	for i: int in keys:
 		if busy.has(i) or has_flag(t, i, "wall") or has_flag(t, i, "climb") or has_flag(t, i, "impassable") or (t["surface"] as Dictionary).has(i):
+			continue
+		if not avoid.is_empty() and String(t["floor"][i]) in avoid:
 			continue
 		var c := Vector2i(i % w, i / w)
 		if rand(c.x * 7 + 1, c.y * 13 + li, int(t["seed"]) + 101) >= density:

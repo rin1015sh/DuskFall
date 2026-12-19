@@ -52,6 +52,7 @@ static func update(world: Dictionary) -> Array[String]:
 		var msg := ("압력판이 눌렸다" if now else "압력판이 올라왔다") + ("" if notes.is_empty() else " — " + ", ".join(notes))
 		Dice.log_text(msg)
 		out.append(msg)
+	out.append_array(load("res://scripts/rules/contraptions.gd").update(world))  # 무게로 무너지는 바닥(2026-12-19)
 	return out
 
 

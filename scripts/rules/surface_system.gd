@@ -14,6 +14,7 @@ const MAX_CELLS := 64
 const DEFAULT_DC := 12
 
 var grid: Node
+var world_ref: Dictionary = {}  # 세계(WorldBuilder가 넣음) — 물체 on_break 연결이 쓴다(contraptions.gd)
 ## 미룬 사건(다음 end_round에 깊이 1로 다시 처리).
 var deferred: Array[Dictionary] = []
 ## 반응 기록(로그·미리보기 확인용): {"cell", "reaction", "depth"}
@@ -270,7 +271,9 @@ func break_object(c: Vector2i, depth: int = 1, queue: Variant = null, cause: Str
 	_changed += 1
 	history.append({"cell": c, "reaction": "break:" + str(obj.get("id", "")), "depth": depth})
 	if obj.has("burst"):
-		preload("res://scripts/rules/burst.gd").explode(grid, c, obj["burst"])  # 해 조각 등 — 깨지면 터진다
+		preload("res://scripts/rules/burst.gd").explode(grid, c, obj["burst"])  # 해 조각·화약통·매단 짐 — 깨지면 터진다
+	if obj.has("on_break") and not world_ref.is_empty():
+		load("res://scripts/rules/devices.gd").apply_links(world_ref, obj["on_break"], true, "break:" + str(obj.get("id", c)))  # 쐐기 → 바위, 받침 → 무너짐
 	var contents: Dictionary = obj.get("contents", {})
 	if contents.is_empty():
 		return

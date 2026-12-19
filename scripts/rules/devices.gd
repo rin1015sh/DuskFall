@@ -6,6 +6,7 @@ extends RefCounted
 ##     {"flag": "<이름>", "do": "toggle"|"on"|"off"} — 세계 플래그(world["flags"] — 대화·퀘스트 조건이 읽는다)
 ##     {"count": "<세는 id>", "need": N, "flag": "<이름>"} — 같은 id를 단 장치가 켜진 수를 센다(world["counters"] — 맵 상태로 저장).
 ##       N개가 함께 켜지면 flag를 켠다(한 번 켜지면 남는다 — 거울 넷·가로등 일곱, 2026-12-16 M9). 장치 하나는 한 번만 센다(껐다 켜도).
+##     {"surface"|"roll"|"collapse": …} — 쏟기·굴러가는 바위·무너지는 바닥(contraptions.gd, 켜질 때만)
 ##     "do" 생략 = toggle: 장치 상태를 따른다(켜짐 = 열림·해제·true).
 ##   perceive: 숨은 장치(dc_find) 자동 지각 — 함정 발견과 같은 규칙(룰북 5단계: 3칸 안, 캐릭터마다 1회, 지혜(지각) 숨은 굴림).
 
@@ -28,6 +29,8 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 	var mode := str(link.get("do", "toggle"))
 	if link.has("count"):
 		return _count(world, link, on, src)
+	if link.has("surface") or link.has("roll") or link.has("collapse"):
+		return load("res://scripts/rules/contraptions.gd").apply_link(world, link, on)  # 쏟기·굴러가는 바위·무너짐(2026-12-19)
 	if link.has("door"):
 		var grid: Node = world["grid"]
 		var dc := Vector2i(int(link["door"][0]), int(link["door"][1]))

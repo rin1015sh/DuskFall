@@ -21,6 +21,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	var surfaces: Node = SurfaceSystemScript.new()
 	surfaces.setup(grid)
 	var world := {"grid": grid, "surfaces": surfaces}
+	surfaces.world_ref = world  # 물체 on_break 연결(contraptions.gd)
 	var loaded := MapLoader.load_into(grid, surfaces, MapLoader.load_map(map_id))
 	var rq: Node = ReactionQueueScript.new().setup(world)
 	var tm: Node = TurnManagerScript.new().setup(world)
@@ -120,6 +121,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	load("res://scripts/rules/secrets.gd").apply_found(world)  # 맵에 찾은 것으로 적힌 숨은 통로는 처음부터 드러남
 	world["examines"] = loaded["examines"]
 	world["private_zones"] = RulesDB.get_entry("map", map_id).get("private_zones", []).duplicate(true)  # 무단 침입(trespass.gd)
+	world["collapses"] = RulesDB.get_entry("map", map_id).get("collapses", []).duplicate(true)  # 무너지는 바닥(contraptions.gd)
 	world["zone_rewards"] = loaded.get("zone_rewards", {})
 	world["area_level"] = int(loaded.get("area_level", 1))
 	world["discoveries"] = loaded.get("discoveries", [])

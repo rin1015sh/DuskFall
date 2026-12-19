@@ -111,3 +111,13 @@
 - 칸 플래그 `shadow`(맵 flags 층): 규칙 빛 단계는 그대로. 빛에 묶인 생물(light_bound)은 Shadow.frozen_at — 밝음이고 (그림자 칸이 아니거나 광원 밝음 반경 안)이면 턴 시작에 굳음(TurnManager.begin_turn).
   화면: light_field.dark_of가 그림자 칸 기본 어둠을 SHADOW_DARK(0.3)로 — 광원이 비추면 다시 밝게.
 - 물체 `burst {damage, damage_type, radius, save, dc}`: SurfaceSystem.break_object → Burst.explode(원형 마스크 안 생물 내성 성공 절반). 해 조각(amber_fields 구덩이).
+
+## 맵 장치 2 — 쏟기·굴러가는 바위·무너지는 바닥·부서지면 연결(2026-12-19 — scripts/rules/contraptions.gd)
+
+- 장치 연결(devices.apply_link)에 셋: `{"surface", "cell", "radius"}` 쏟기(SurfaceSystem.place_surface — 반응 연쇄 그대로), `{"roll": 물체 id}`, `{"collapse": 무너짐 id}`. 켜질 때만.
+- 물체 `on_break: [연결…]` — SurfaceSystem.break_object가 world_ref(WorldBuilder가 넣음)로 Devices.apply_links를 부른다(쐐기 → 바위, 받침 → 무너짐).
+- 굴러가는 바위: 물체 `roll {dir, max, damage, damage_type, save, dc}` — 한 칸씩, 벽·통행 불가·오르막·맵 끝에서 멈춤, 내리막은 계속. 막는 물체는 tile_damage로 치고 멈춤(통이면 깨짐).
+  지나는 생물 내성: 실패 = 전부 + 넘어짐, 성공 = 절반. 거대 생물에 부딪히면 멈춤. 멈춘 칸에 `roll`을 뗀 채 다시 놓는다.
+- 무너지는 바닥: 맵 `collapses [{id, cells, drop, max_kg?, surface?}]` → world["collapses"](저장 WORLD_KEYS). max_kg는 Plates.update가 잴 때마다(생물 weight_kg + 물체 무게 합),
+  무너지면 칸 높이 −drop(0 아래 없음)·칸마다 실제로 내려간 만큼 낙하(Physics.fall)·surface. 불러오면 Contraptions.restore가 높이를 다시 내림.
+- burst `note`: 터질 때 기록 글(화약통·매단 짐). 물체 `art_up`: 그림을 키트 도트만큼 위에(map_surfaces — 매단 짐·샹들리에).

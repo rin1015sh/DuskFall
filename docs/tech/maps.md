@@ -12,3 +12,5 @@
   키트 다리 조각(meta walkable)을 쓰면 물 판 위에 그린다. 자연 지형 맵의 빛 층 드리운 그림자는 벽만(땅은 terrain_natural이 부드럽게 굽는다).
   3단계 시범 지역 ashbrook_vale(160×140, 전투 5곳 — 생성 스크립트 없이 JSON이 원본, 대화 bandit_toll, sim_battle av_* 조우).
 
+
+- scatter `avoid_floors`(2026-12-19): 이 바닥 그림 칸은 비운다 — 장식이 길(floor_dirt·floor_cobble·ground_hardpan)을 막지 않게. 마을·캠프처럼 바닥 자체가 흙길 그림인 곳은 빈 목록.
