@@ -181,12 +181,19 @@ void fragment() {
 					if (dd < d1) { d2 = d1; d1 = dd; } else if (dd < d2) { d2 = dd; }
 				}
 			}
-			if (d2 - d1 < 0.07) col.rgb = mix(col.rgb, vec3(0.92, 0.97, 1.0), 0.55);
-			if (mg0 < rim * 0.9) col.rgb = mix(col.rgb, vec3(0.95, 0.98, 1.0), 0.6);
+			// 물과 헷갈리지 않게(2026-12-19 사용자 — '물 웅덩이인지 얼음인지 모르겠다'): 밝고 불투명한 옅은 청백 몸통,
+			// 흰 서리 얼룩, 흰 금, 두꺼운 흰 서리 테. 물결·깊이 어둡게·젖은 테는 없다(아래 반사 단계에서 건너뜀)
+			vec3 base = mix(col.rgb, vec3(0.70, 0.82, 0.90), 0.6);
+			if (n1 > 0.62) base = mix(base, vec3(0.88, 0.94, 0.98), 0.5);  // 서리 얼룩
+			else if (n2 < 0.3) base *= 0.88;  // 맑은 얼음(조금 속이 비침)
+			if (d2 - d1 < 0.07) base = mix(base, vec3(0.97, 0.99, 1.0), 0.75);
+			if (mg0 < rim * 1.6) base = mix(base, vec3(0.94, 0.97, 1.0), 0.8);
+			col = vec4(base, 0.95);
 		}
 	}
 	float margin = bw - sw;
 	float R = reflect[s.b - 1];
+	bool ice = lk > 2.5 && lk < 3.5;
 	// 빛 지도: 빛 단계·기본 빛·드리운 그림자·광원 빛
 	vec3 linf = vec3(1.0, 0.0, 1.0);
 	float shade = 1.0;
@@ -204,14 +211,14 @@ void fragment() {
 	}
 	if (R > 0.0 && margin >= rim * 0.5) {
 		// 1) 물속: 깊을수록(물가에서 멀수록) 어둡고 진하게
-		float deep = smoothstep(rim * 1.4, rim * 6.0, margin);
+		float deep = ice ? 0.0 : smoothstep(rim * 1.4, rim * 6.0, margin);  // 얼음은 깊이 어둡게 없음
 		col.rgb *= mix(0.9, 0.62, deep);
 		col.a = mix(col.a, 0.97, deep * 0.6);
 		// 2) 반사: 화면 줄(도트) 단위로 가로 흔들림(물결 줄무늬). 반짝임 점은 넣지 않는다(2026-11-28 사용자 결정)
 		float row = floor(ps.y * SIN_P * max(dot_px, 32.0));
 		float tq = floor(TIME * 6.0) / 6.0;
 		float wob = sin(row * 0.83 + tq * 2.6) * sin(row * 0.29 - tq * 1.3);
-		float off = round(wob * 1.6) / max(dot_px, 32.0);
+		float off = ice ? 0.0 : round(wob * 1.6) / max(dot_px, 32.0);  // 얼음은 물결 없음
 		vec3 sky = mix(sky_night, sky_day, clamp(linf.b, 0.0, 1.0));
 		if (sky_leafy > 0.0) {
 			// 멀리 비친 숲: 잎 덩어리 얼룩(물결 흔들림을 같이 받아 줄무늬로 끊긴다), 기본 빛 따라 어둡게
@@ -234,12 +241,14 @@ void fragment() {
 		}
 		refl = mix(refl, sky, 0.22 * (1.0 - bright));  // 물 위 옅은 하늘 빛(비친 그림이 검게 뚫리지 않게)
 		float bank = smoothstep(rim * 0.5, rim * 3.0, margin);  // 물가 둑 그늘
-		float rk = mix(R * mix(0.45, 1.0, bank), 0.85, bright);
+		float rk = mix(R * mix(0.45, 1.0, bank), 0.85, bright) * (ice ? 0.35 : 1.0);  // 얼음은 옅은 윤기만
 		col.rgb = mix(col.rgb, refl * mix(vec3(0.8, 0.9, 0.95), vec3(1.0), bright), rk);
 		// 빛 웅덩이 안: 화면 빛 층이 위에 퍼진 빛을 더하므로 물은 미리 어둡게(물은 퍼지는 빛을 덜 받는다 — 불빛 반사는 그대로)
 		col.rgb *= 1.0 - 0.5 * clamp(max(max(glow.r, glow.g), glow.b), 0.0, 1.0) * (1.0 - bright);
 	}
-	if (margin < rim * 0.5) {
+	if (ice) {
+		// 얼음 테는 위 서리 테로 끝
+	} else if (margin < rim * 0.5) {
 		col.rgb = mix(col.rgb, vec3(0.78, 0.88, 0.86), 0.5);  // 5) 물가 젖은 테
 		col.a = max(col.a, 0.95);
 	} else if (margin < rim * 1.4) {
