@@ -131,7 +131,8 @@
 | 스타일 실험실(화풍 견본 4기법) | tools/style_lab(make_textures.py 도트 재질 → tex/, 디오라마 style_lab.tscn) → docs/art/samples/style_lab | `python3 tools/style_lab/make_textures.py`(반실사는 `make_textures_hi.py` → tex_hi) 후 `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/style_lab/style_lab.tscn -- --tech=hd2d\|cel\|paint\|hybrid\|real_hd2d\|real_ortho\|real_paint\|real_night\|real_pixel --time=dusk\|night --cam=11,9 [--zoom=0.55] --out=<png>` | 화풍 기법 비교·고친 뒤 다시 볼 때 |
 | 유적 실험실(참고 그림 느낌 도트 6기법) | tools/style_lab/ruin(make_ruin_textures.py → ruin/tex, 팔레트 extract_palette.py → ruin/pal, ruin_lab.tscn) → docs/art/samples/ruin_lab | `python3 tools/style_lab/ruin/make_ruin_textures.py` 후 `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2000x1120 res://tools/style_lab/ruin/ruin_lab.tscn -- --tech=ruin_pixel\|lagoon\|canyon\|sanctum\|iso\|game --out=<png>` | 화풍 다시 볼 때 |
 | 유적 지형 재질(게임) | tools/style_lab/ruin/make_ruin_textures.py → assets/ruin_tex(21장, 가져오기 무손실 compress/mode=0) | `python3 tools/style_lab/ruin/make_ruin_textures.py --out assets/ruin_tex` 뒤 `godot --headless --path . --import` | 유적 지형(terrain_ruin) 재질 손볼 때 |
-| 유적 시범 맵 | tools/style_lab/ruin/ruin_map.gd → data/maps/sunken_ruin.json | `python3 tools/style_lab/ruin/gen_game_map.py` (손으로 고치지 않는다) | 실험실 맵·계단·절벽 종류를 바꿀 때 |
+| 유적 시범 맵 | tools/style_lab/ruin/ruin_map.gd → data/maps/sunken_ruin.json(소품 목록 art.ruin_build·다리·막힘·빛 포함) | `python3 tools/style_lab/ruin/gen_game_map.py` (손으로 고치지 않는다) | 실험실 맵·계단·절벽 종류·소품 배치를 바꿀 때 |
+| 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
 | 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
 
 키트에 새 에셋 더하기·다시 굽기: [docs/from_dungeon_and_stone/DUNGEON_KIT.md](../from_dungeon_and_stone/DUNGEON_KIT.md) 4절.
@@ -142,6 +143,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-19 | 유적 화풍 게임 적용 3단계(3D 건축 소품): 맵 art.ruin_build 목록으로 실험실 소품을 게임에(scenes/battle/ruin_props.gd — 아치 회랑·벽감·석상·띠 장식·아치 돌다리·두 단 폭포·섬 제단·선돌·탑·쓰러진 기둥·낮은 벽·나무·덤불·고사리). 다리는 갑판 높이를 칸에(캐릭터가 판 위), 잎·폭포는 밝힘(gain 1.25·1.35), 붉은 잎은 진홍 → 녹슨 적갈(게임 팔레트에서 진홍으로 튐) | 사용자 'ㄱㄱ'(3단계). 견본 6의 건축이 지형만으로는 안 나옴 |
 | 2026-12-19 | 유적 화풍 게임 적용 2단계(새 지형 그물): 맵 `art.terrain: "ruin"` = 실험실 지형을 게임으로(scenes/battle/terrain_ruin.gd) — 규칙 높이는 그대로, 윗면 3×3 흔들기·모서리 깎기, 절벽 = 쪼개진 바위 기둥(n)·쌓은 돌(m), 계단 그림, 재질 assets/ruin_tex(빛 없는 셰이더 ruin_terrain — 해 음영은 면 방향 단계, 뒷면이 보이는 면은 법선 뒤집어 음영). 땅이 드리우는 칸 그늘은 끔(칸 모양 계단 — 자연 지형과 같이 벽만). 물 색 맵 art.water(맑은 청록, 낮은 물은 깊이 어둠 되돌림). 시범 맵 sunken_ruin | 사용자 'ㄱㄱ'(2단계). 실험실 견본 6의 지형을 게임 규칙 칸 그대로 그림만 바꿈 |
 | 2026-12-19 | 유적 화풍 게임 적용 1단계(화면 마감): 해질녘 보정 끔, 유적 팔레트 끌어당김 0.42(딱 맞추기는 끔 — 파란 옷·풀색이 죽음), 깊이 어둠 세게(빛 층 elev — 블록 맵은 칸 높이로 계산), 1도트 외곽선 다시 켬(12-14 결정 뒤집음), 해 북서 → 서남서(SUN (-0.6, 0.72, 0.3) — 지형 그늘·벽·소품 그림자 함께), 인형 테두리 빛 0.75 → 0.3·중립 색·전체 밝기 0.76 | 사용자 'ㄱㄱ'(4단계 계획·추천 셋 승인). 견본 6 색과 외곽선으로 물체가 읽힘, 캐릭터가 장면보다 떠 보였음 |
 | 2026-12-19 | 화풍 방향 = 유적 실험실 견본 6(docs/art/samples/ruin_lab/6_game.png): 게임 카메라(직교 51.3°) 그대로, 실제 3D 지형(쪼개진 세로 바위 기둥·다듬은 돌), 덩이 깨끗한 도트 재질(1칸 32도트, 홀로 선 1도트 없음), 참고 그림에서 뽑은 팔레트(폐허 + 청록), 낮은 곳일수록 어둡게(깊이 어둠), 1도트 깊이 윤곽. 캐릭터는 장면 빛에 묻히게(자체 밝기 0.12·빛 0.48·깊이 어둠 같이) | 사용자: 지금 게임이 양산형 RPG 같다 — 첨부 그림(도트 폐허·청록 물 유적·깊은 협곡·가라앉은 성소) 느낌의 견본 6가지 중 6 채택, 캐릭터가 너무 밝다(빛을 방향 없이 다 받고 자체 밝기 0.35 + 깊이 어둠 없음) |

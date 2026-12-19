@@ -178,7 +178,7 @@ func _update_cell_textures(cells: Dictionary) -> void:
 
 func _cell_tex_pixel(c: Vector2i) -> void:
 	var wall: bool = mv.grid.has_flag(c, "wall")
-	mv._info_img.set_pixel(c.x, c.y, Color8(clampi(mv.grid.height(c), 0, 255), 0 if wall else 1, 0))
+	mv._info_img.set_pixel(c.x, c.y, Color8(clampi(roundi(mv.vis_height(c)), 0, 255), 0 if wall else 1, 0))
 	if wall:
 		mv._cells_img.set_pixel(c.x, c.y, Color(0, 0, 0, 0))
 		return

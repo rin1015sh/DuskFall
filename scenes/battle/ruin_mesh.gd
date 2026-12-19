@@ -1,0 +1,121 @@
+extends RefCounted
+## 유적 그물 모으기(terrain_ruin·ruin_props가 같이 씀 — 2026-12-19, tools/style_lab/lab_mesh.gd에서 옮김):
+## 재질 키마다 SurfaceTool 하나. 법선은 바깥 방향 힌트로 맞춘다(감김 순서에 기대지 않음 — 재질은 cull_disabled, 셰이더가 뒷면이면 법선을 뒤집는다).
+
+var _tools := {}
+
+
+func _st(key: String) -> SurfaceTool:
+	if not _tools.has(key):
+		var t := SurfaceTool.new()
+		t.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_tools[key] = t
+	return _tools[key]
+
+
+func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
+	var n := (b - a).cross(c - a)
+	if n.length_squared() < 1e-12:
+		return
+	n = n.normalized()
+	if n.dot(hint) < 0.0:
+		n = -n
+		var t := b; b = c; c = t
+		var tc := cb; cb = cc; cc = tc
+		var tu := ub; ub = uc; uc = tu
+	var s := _st(key)
+	for p: Array in [[a, ca, ua], [c, cc, uc], [b, cb, ub]]:
+		s.set_normal(n)
+		s.set_color(p[1])
+		s.set_uv(p[2])
+		s.add_vertex(p[0])
+
+
+func _quad(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Array) -> void:
+	_tri(key, a, b, c, hint, col[0], col[1], col[2])
+	_tri(key, a, c, d, hint, col[0], col[2], col[3])
+
+
+func _quad1(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Color) -> void:
+	_quad(key, a, b, c, d, hint, [col, col, col, col])
+
+
+## 상자(가운데·반 크기·회전). 윗면만 top_key 재질.
+func _box(key: String, c: Vector3, e: Vector3, b: Basis, col: Color, top_k: String) -> void:
+	var ax := [b.x * e.x, b.y * e.y, b.z * e.z]
+	for i in 3:
+		for sgn: float in [-1.0, 1.0]:
+			var n: Vector3 = ax[i] * sgn
+			var u: Vector3
+			var v: Vector3
+			if i == 1:
+				u = ax[0]; v = ax[2]
+			elif i == 0:
+				u = ax[2]; v = ax[1]
+			else:
+				u = ax[0]; v = ax[1]
+			var o: Vector3 = c + n
+			var k := top_k if i == 1 and sgn > 0.0 else key
+			var shade := col.darkened(0.4) if i == 1 and sgn < 0.0 else col
+			_quad1(k, o - u + v, o + u + v, o + u - v, o - u - v, n.normalized(), shade)
+
+
+## 카메라를 보는 판(담쟁이) — 그림 UV 0~1
+func _card(key: String, c: Vector3, right: Vector3, up: Vector3, face: Vector3) -> void:
+	var a := c - right + up
+	var b := c + right + up
+	var d := c + right - up
+	var e := c - right - up
+	var w := Color.WHITE
+	_tri(key, a, b, d, face, w, w, w, Vector2(0, 0), Vector2(1, 0), Vector2(1, 1))
+	_tri(key, a, d, e, face, w, w, w, Vector2(0, 0), Vector2(1, 1), Vector2(0, 1))
+
+
+## 모은 그물을 재질 키별 ArrayMesh로 내고 비운다
+func commit_all() -> Dictionary:
+	var out := {}
+	for k: String in _tools:
+		out[k] = (_tools[k] as SurfaceTool).commit()
+	_tools = {}
+	return out
+
+
+## 기둥(통): 아래 가운데·반지름·높이·면 수·위 좁힘
+func _cyl(key: String, base: Vector3, r: float, hgt: float, sides := 8, taper := 1.0, col := Color.WHITE, cap := true) -> void:
+	for i in sides:
+		var a0 := TAU * i / sides
+		var a1 := TAU * (i + 1) / sides
+		var p0 := Vector3(cos(a0), 0, sin(a0))
+		var p1 := Vector3(cos(a1), 0, sin(a1))
+		var n := (p0 + p1).normalized()
+		var bot := col.darkened(0.25)
+		_quad(key, base + p0 * r, base + p1 * r, base + p1 * r * taper + Vector3.UP * hgt, base + p0 * r * taper + Vector3.UP * hgt, n, [bot, bot, col, col])
+		if cap:
+			var top := base + Vector3.UP * hgt
+			_tri(key, top, top + p0 * r * taper, top + p1 * r * taper, Vector3.UP, col, col, col)
+
+
+## 울퉁불퉁한 덩어리(석상 머리·어깨): 구를 잡음으로 부풀림, 평평한 면 법선
+func _blob(key: String, c: Vector3, r: Vector3, seed_v: int, rough := 0.22, rings := 5, segs := 8, col := Color.WHITE) -> void:
+	var nz := FastNoiseLite.new()
+	nz.seed = seed_v
+	nz.frequency = 1.6
+	var pts := []
+	for i in rings + 1:
+		var th := PI * i / rings
+		var row := []
+		for j in segs:
+			var ph := TAU * j / segs + (0.5 if i % 2 == 1 else 0.0) * TAU / segs
+			var d := Vector3(sin(th) * cos(ph), cos(th), sin(th) * sin(ph))
+			var k := 1.0 + rough * nz.get_noise_3dv(d * 1.3)
+			row.append(c + Vector3(d.x * r.x, d.y * r.y, d.z * r.z) * k)
+		pts.append(row)
+	for i in rings:
+		for j in segs:
+			var a: Vector3 = pts[i][j]
+			var b: Vector3 = pts[i][(j + 1) % segs]
+			var c2: Vector3 = pts[i + 1][(j + 1) % segs]
+			var d2: Vector3 = pts[i + 1][j]
+			var lo := col.darkened(0.3 * float(i + 1) / rings)
+			var hi := col.darkened(0.3 * float(i) / rings)
+			_quad(key, a, b, c2, d2, (a + b + c2 + d2) * 0.25 - c, [hi, hi, lo, lo])

@@ -17,7 +17,8 @@ uniform float fill_k = 0.12;     // 카메라 쪽(남) 면 채움 빛
 uniform float wrap = 0.3;
 uniform int bands = 3;
 uniform float shade_min = 0.6;
-uniform float top_gain = 1.08;   // 해 받는 윗면(바닥)을 조금 밝게 — 견본 6의 밝은 판석
+uniform float top_gain = 1.08;
+uniform float gain = 1.0;        // 재질 밝기(잎 판 — 견본의 밝은 녹슨 잎)   // 해 받는 윗면(바닥)을 조금 밝게 — 견본 6의 밝은 판석
 uniform bool cutaway = false;
 uniform vec4 actors[24];
 uniform int actor_count = 0;
@@ -71,7 +72,7 @@ void fragment() {
 		s = floor(s * float(bands) * 2.0 + 0.5) / (float(bands) * 2.0);
 	}
 	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
-	vec3 col = c.rgb * COLOR.rgb * s;
+	vec3 col = c.rgb * COLOR.rgb * s * gain;
 	if (dark_on) {
 		vec2 q = wpos.xz + (an.y < 0.6 ? n.xz * 0.5 : vec2(0.0));
 		col *= texture(dark_tex, q / dark_size).r;

@@ -79,3 +79,42 @@ func test_sunken_ruin_map_data() -> void:
 			climbs[Vector2i(int(fl["cell"][0]), int(fl["cell"][1]))] = true
 	for s: Array in m["art"]["ruin_stairs"]:
 		assert_true(climbs.has(Vector2i(int(s[0]), int(s[1]))), "계단 %s는 오르기 지점" % [s])
+
+
+## 유적 소품(art.ruin_build — scenes/battle/ruin_props.gd, 3단계): 다리는 갑판 높이를 칸에 남기고, 소품은 재질 키별 그물로 쌓인다.
+func test_ruin_props_build() -> void:
+	var g := make_grid(["........", "........", "........", "........"], "grass")
+	for x in 8:
+		g.set_height(Vector2i(x, 0), 3)
+	for x in [0, 7]:
+		g.set_height(Vector2i(x, 2), 2)
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	var build := [
+		{"kind": "column", "x": 2.5, "z": 1.5, "h": 2.0},
+		{"kind": "tree", "x": 5.5, "z": 1.5},
+		{"kind": "bridge", "z": 2.5, "x0": 0.6, "x1": 7.4, "deck": 2, "piers": [3.0, 5.0], "water": [[3, 2]]},
+		{"kind": "falls", "x0": 3.0, "x1": 4.0, "top": 3.0, "bot": 0.0, "z": 1.0},
+	]
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "ruin_build": build}})
+	var names := []
+	for ch: Node in view.get_children():
+		names.append(String(ch.name))
+	for ch: Node in sorted.get_children():
+		names.append(String(ch.name))
+	assert_true(names.has("ruin_masonry") or _has_desc(root, "ruin_masonry"), "다리·기둥 돌 그물")
+	assert_true(_has_desc(root, "ruin_bark"), "나무 줄기 그물")
+	assert_eq(float(view._bridge_h.get(Vector2i(7, 2), -1.0)), 2.0, "땅이 갑판 높이인 다리 끝 칸")
+	assert_eq(String(view._bridge_vis.get(Vector2i(3, 2), "")), "water", "물 위 다리 칸")
+
+
+func _has_desc(n: Node, nm: String) -> bool:
+	if String(n.name) == nm:
+		return true
+	for ch: Node in n.get_children():
+		if _has_desc(ch, nm):
+			return true
+	return false

@@ -27,6 +27,7 @@ const FLOOR_SHADER := preload("res://scenes/battle/floor.gdshader")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const RUIN_SHADER := preload("res://scenes/battle/ruin_terrain.gdshader")
+const RuinProps := preload("res://scenes/battle/ruin_props.gd")
 const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
 ## 흩뿌림 장식(도트 화면 — assets/pixel_decor, tools/make_decor.py): 키트 바닥 id → [칸당 개수, [[장식 id, 무게], ...]].
@@ -261,6 +262,8 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	sorted = stage
 	decor_b._build_props()
 	bridge_b._build_bridges()
+	if ruin_t != null:
+		RuinProps.new(self).build(self)  # 유적 건축(art.ruin_build — 다리 칸 판 높이도 여기서)
 	decor_b._batch_decor(real_sorted)
 	for n: Node in stage.get_children():
 		stage.remove_child(n)
@@ -602,10 +605,17 @@ func ground_at(p: Vector2) -> float:
 	return g
 
 
+## 그림 칸 높이(유적 지형의 높은 다리 칸은 다리 밑 땅 — art.ruin_under), 블록 지형은 규칙 높이
+func vis_height(c: Vector2i) -> float:
+	return ruin_t.top_h(c) if ruin_t != null else float(grid.height(c))
+
+
 ## 땅 높이(다리 판 무시 — 물 판·반사 높이)
 func _terrain_at(p: Vector2) -> float:
 	if natural != null:
 		return natural.ground_at(p)
+	if ruin_t != null:
+		return ruin_t.top_h(Vector2i(floori(p.x), floori(p.y)))
 	var c := Vector2i(floori(p.x), floori(p.y))
 	return V.cell_top(grid, c) if grid.in_bounds(c) else 0.0
 
@@ -774,7 +784,7 @@ func update_occlusion(actors: Array) -> void:
 		arr.append(Vector4(p.x, p.y, p.z, float(a[1])))
 	var count := arr.size()
 	arr.resize(24)
-	for key: String in ["wall_tops", "wall_faces", "floors", "ruin_tops", "rt_rock", "rt_masonry", "rt_block_top"]:
+	for key: String in ["wall_tops", "wall_faces", "floors", "ruin_tops", "rt_rock", "rt_masonry", "rt_block_top", "rt_carved"]:
 		if not _mats.has(key):
 			continue
 		var mat: ShaderMaterial = _mats[key]

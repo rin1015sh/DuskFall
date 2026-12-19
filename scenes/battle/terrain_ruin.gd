@@ -1,4 +1,4 @@
-extends RefCounted
+extends "res://scenes/battle/ruin_mesh.gd"
 ## 유적 지형(맵 `art.terrain: "ruin"`, 2026-12-19 — 유적 실험실 견본 6을 게임 그리기 계층으로, tools/style_lab/ruin/ruin_terrain.gd에서 옮김).
 ## 규칙 칸 높이는 그대로(윗면은 칸 높이에 평평), 그림만 격자가 아니게:
 ## - 윗면: 칸을 3×3으로 나눠 공유 잡음으로 가로 흔듦 + 볼록·오목 모서리 깎기 + 높은 이웃 밑 그늘(정점 색) + 다른 재질 이웃 쪽 가장자리를 풀 밑깔개와 덩이 모양으로 섞음.
@@ -20,6 +20,7 @@ const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_
 	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "flag",
 	"floor_old": "flag", "room_wood": "flag", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand"}
 const BUILT := ["flag", "cobble"]
+const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
 
 var mv
@@ -31,7 +32,7 @@ var _cliff_rows: Array = []
 var _floor_over: Dictionary = {}
 var _out_h := -OUT_DROP
 var _key_memo := {}
-var _tools := {}
+var _under := {}  # 칸 → [그림 높이, 재질 키]
 
 
 func _init(host) -> void:
@@ -46,6 +47,11 @@ func _init(host) -> void:
 		_stairs[Vector2i(int(s[0]), int(s[1]))] = LOW_DIR.get(String(s[2]), Vector2i(0, 1))
 	_cliff_rows = art.get("ruin_cliff", [])
 	_floor_over = art.get("ruin_floor", {})
+	# 높은 다리 칸(규칙 높이 = 다리 판): 그림은 다리 밑 땅 높이·재질(ruin_props가 다리를 그린다)
+	for k: String in art.get("ruin_under", {}):
+		var xy := k.split(",")
+		var u: Array = art["ruin_under"][k]
+		_under[Vector2i(int(xy[0]), int(xy[1]))] = [float(u[0]), String(u[1])]
 	var lo := 999
 	for c: Vector2i in grid.all_cells():
 		lo = mini(lo, grid.height(c))
@@ -58,7 +64,7 @@ static func mat_keys() -> Array[String]:
 	for k: String in TOP_KEYS:
 		out.append(k)
 		out.append(k + "_blend")
-	out.append_array(["rock", "masonry", "block_top", "ivy"])
+	out.append_array(["rock", "masonry", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern"])
 	return out
 
 
@@ -68,10 +74,11 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.shader = shader
 	var base := key.trim_suffix("_blend")
 	m.set_shader_parameter("tex", load(TEX_DIR + base + ".png"))
-	m.set_shader_parameter("tex_units", 1.0 if base in ["block_top", "ivy"] else 2.0)
+	m.set_shader_parameter("tex_units", 1.0 if base in ["block_top", "ivy", "void", "bark"] else 2.0)
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
-	m.set_shader_parameter("uv_mode", 1 if base == "ivy" else 0)
-	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "block_top"])
+	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS else 0)
+	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "block_top", "carved"])
+	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else 1.0)
 	return m
 
 
@@ -83,6 +90,8 @@ func is_stair(c: Vector2i) -> bool:
 func top_h(c: Vector2i) -> float:
 	if not grid.in_bounds(c):
 		return _out_h
+	if _under.has(c):
+		return _under[c][0]
 	if grid.has_flag(c, "wall"):
 		return mv.surround_b._vis_top(c)
 	return float(grid.height(c))
@@ -109,7 +118,9 @@ func top_key(c: Vector2i) -> String:
 	if _key_memo.has(c):
 		return _key_memo[c]
 	var k := "grass"
-	if not grid.in_bounds(c):
+	if _under.has(c):
+		k = _under[c][1]
+	elif not grid.in_bounds(c):
 		k = "grass"
 	elif grid.has_flag(c, "wall"):
 		k = "rock_top"
@@ -186,73 +197,6 @@ func _round_corner(p: Vector3) -> Vector3:
 	return Vector3.ZERO
 
 
-# ── 그물 모으기 ────────────────────────────────────
-func _st(key: String) -> SurfaceTool:
-	if not _tools.has(key):
-		var t := SurfaceTool.new()
-		t.begin(Mesh.PRIMITIVE_TRIANGLES)
-		_tools[key] = t
-	return _tools[key]
-
-
-func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
-	var n := (b - a).cross(c - a)
-	if n.length_squared() < 1e-12:
-		return
-	n = n.normalized()
-	if n.dot(hint) < 0.0:
-		n = -n
-		var t := b; b = c; c = t
-		var tc := cb; cb = cc; cc = tc
-		var tu := ub; ub = uc; uc = tu
-	var s := _st(key)
-	for p: Array in [[a, ca, ua], [c, cc, uc], [b, cb, ub]]:
-		s.set_normal(n)
-		s.set_color(p[1])
-		s.set_uv(p[2])
-		s.add_vertex(p[0])
-
-
-func _quad(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Array) -> void:
-	_tri(key, a, b, c, hint, col[0], col[1], col[2])
-	_tri(key, a, c, d, hint, col[0], col[2], col[3])
-
-
-func _quad1(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Color) -> void:
-	_quad(key, a, b, c, d, hint, [col, col, col, col])
-
-
-## 상자(가운데·반 크기·회전). 윗면만 top_key 재질.
-func _box(key: String, c: Vector3, e: Vector3, b: Basis, col: Color, top_k: String) -> void:
-	var ax := [b.x * e.x, b.y * e.y, b.z * e.z]
-	for i in 3:
-		for sgn: float in [-1.0, 1.0]:
-			var n: Vector3 = ax[i] * sgn
-			var u: Vector3
-			var v: Vector3
-			if i == 1:
-				u = ax[0]; v = ax[2]
-			elif i == 0:
-				u = ax[2]; v = ax[1]
-			else:
-				u = ax[0]; v = ax[1]
-			var o: Vector3 = c + n
-			var k := top_k if i == 1 and sgn > 0.0 else key
-			var shade := col.darkened(0.4) if i == 1 and sgn < 0.0 else col
-			_quad1(k, o - u + v, o + u + v, o + u - v, o - u - v, n.normalized(), shade)
-
-
-## 카메라를 보는 판(담쟁이) — 그림 UV 0~1
-func _card(key: String, c: Vector3, right: Vector3, up: Vector3, face: Vector3) -> void:
-	var a := c - right + up
-	var b := c + right + up
-	var d := c + right - up
-	var e := c - right - up
-	var w := Color.WHITE
-	_tri(key, a, b, d, face, w, w, w, Vector2(0, 0), Vector2(1, 0), Vector2(1, 1))
-	_tri(key, a, d, e, face, w, w, w, Vector2(0, 0), Vector2(1, 1), Vector2(0, 1))
-
-
 ## 덩어리 rect의 그물: {재질 키: ArrayMesh}
 func build_chunk(rect: Rect2i) -> Dictionary:
 	_tools = {}
@@ -266,11 +210,7 @@ func build_chunk(rect: Rect2i) -> Dictionary:
 			else:
 				_top(c)
 			_faces(c)
-	var out := {}
-	for k: String in _tools:
-		out[k] = (_tools[k] as SurfaceTool).commit()
-	_tools = {}
-	return out
+	return commit_all()
 
 
 # ── 윗면 ───────────────────────────────────────────

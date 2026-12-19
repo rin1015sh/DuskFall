@@ -6,6 +6,14 @@
 
 ## 2026-12-19
 
+### 유적 화풍 게임 적용 3단계 — 3D 건축 소품
+- 무엇: 사용자 'ㄱㄱ' → 맵 `art.ruin_build` 소품 목록(scenes/battle/ruin_props.gd, 그물 조각은 terrain_ruin에서 떼어 낸 ruin_mesh.gd): 아치 회랑·벽감·석상·띠 장식·화로, 두 단 폭포(ruin_falls.gdshader),
+  아치 돌다리(갑판 높이를 칸에 — 캐릭터가 판 위, 밑은 물), 섬 제단·선돌·디딤돌, 탑·쓰러진 기둥·낮은 벽, 나무·덤불·고사리. 그림 높이가 규칙과 다른 칸은 art.ruin_under(물 판·정보 텍스처는 vis_height).
+  sunken_ruin에 소품·막힘(기둥·석상·나무 impassable)·화로와 제단 불(light_sources)을 gen_game_map.py로 더함.
+- 확인: 처음 폭포·잎이 어두움 → 재질 gain 1.25·폭포 bright 1.35, 붉은 잎이 진홍으로 튐 → 녹슨 적갈 ramp. 확대 1에서 고블린이 다리 판 위에 섬.
+  테스트 1103 통과(test_ruin_props_build — 다리 칸 갑판 높이·물 칸·그물), 데이터 검증 통과.
+- 남은 것: 4단계 기존 맵 옮기기·재설계(사용자 확인 뒤). 소품이 드리우는 그림자 없음(지형 그늘 끈 것과 같이), 칸 그늘 대신 지형을 따르는 그림자.
+
 ### 유적 화풍 게임 적용 2단계 — 새 지형 그물(유적 지형)
 - 무엇: 사용자 'ㄱㄱ' → 맵 `art.terrain: "ruin"` 새 지형(scenes/battle/terrain_ruin.gd·ruin_terrain.gdshader): 실험실 지형(윗면 흔들기·모서리 깎기, 쪼개진 바위 기둥·쌓은 돌, 계단, 담쟁이)을 게임 칸 데이터로.
   재질 assets/ruin_tex(make_ruin_textures.py --out), 시범 맵 data/maps/sunken_ruin.json(gen_game_map.py — 실험실 협곡 맵, 계단 10곳 = 오르기 지점), 맵 물 색 art.water(overlay — 맑은 청록).

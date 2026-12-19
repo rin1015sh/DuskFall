@@ -233,7 +233,7 @@ func _build_water_chunk_inner(ch: Vector2i) -> void:
 			if not mv._water_n.has(c) or mv.grid.has_flag(c, "wall"):
 				continue
 			if mv.natural == null:
-				water.quad(mv.chunk_b._flat_quad(c.x, c.y, float(mv.grid.height(c)) + V.LIFT), Rect2(0, 0, 1, 1), fsize, mv.light_b._corner_cols(c, Color.WHITE))
+				water.quad(mv.chunk_b._flat_quad(c.x, c.y, mv.vis_height(c) + V.LIFT), Rect2(0, 0, 1, 1), fsize, mv.light_b._corner_cols(c, Color.WHITE))
 				continue
 			# 자연 지형: 4×4 조각으로 언덕 면을 따라 깐다
 			const N := 4

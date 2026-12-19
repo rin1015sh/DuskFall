@@ -1,0 +1,389 @@
+extends "res://scenes/battle/ruin_mesh.gd"
+## 유적 건축 소품(맵 `art.ruin_build`, 2026-12-19 — 유적 실험실 ruin_props.gd를 게임으로, 3단계):
+## 실제 3D 덩어리(쌓은 돌·새긴 돌·나무 잎 판)로 아치 회랑·높은 돌다리·폭포·제단·비석·탑·무너진 벽·나무를 세운다.
+## 조각 목록은 데이터(생성기 tools/style_lab/ruin/gen_game_map.py), 좌표는 세계 유닛(1칸 = 1), y가 없으면 그 자리 그림 땅 높이.
+## 규칙(막힘·빛·다리 칸 높이)은 맵 데이터 flags·light_sources·legend가 정한다 — 여기는 그림만.
+## 높은 다리(bridge)는 칸 판 높이(mv._bridge_h)와 다리 밑 물(mv._bridge_vis)을 채운다 — 캐릭터는 판 위에 선다.
+## 조각 종류: column arch recess statue rubble frieze bridge altar stepping stele tower fallen wall_low tree bush fern falls flora.
+
+const CAM_FACE := Vector3(0, 0.78, 0.62)  # 게임 카메라(남쪽 위 51.3°)를 보는 방향
+const CAM_UP := Vector3(0, 0.62, -0.78)
+const FALLS_SHADER := preload("res://scenes/battle/ruin_falls.gdshader")
+
+var mv
+var rnd := RandomNumberGenerator.new()
+var _falls: Array = []  # 폭포 판 [x0, x1, top, bot, z, out]
+
+
+func _init(host) -> void:
+	mv = host
+	rnd.seed = 2027
+
+
+## 그림 땅 높이(칸)
+func gy(x: float, z: float) -> float:
+	return mv.ruin_t.top_h(Vector2i(floori(x), floori(z)))
+
+
+func _y(p: Dictionary, x: float, z: float) -> float:
+	return float(p["y"]) if p.has("y") else gy(x, z)
+
+
+## 조각을 모두 쌓아 parent 아래 재질 키별 그물로 둔다
+func build(parent: Node3D) -> void:
+	for p: Dictionary in mv.art().get("ruin_build", []):
+		var k := String(p.get("kind", ""))
+		if has_method("_p_" + k):
+			call("_p_" + k, p)
+		else:
+			push_warning("유적 소품 종류 없음: " + k)
+	var meshes := commit_all()
+	for k: String in meshes:
+		var mi := MeshInstance3D.new()
+		mi.name = "ruin_" + k
+		mi.mesh = meshes[k]
+		mi.material_override = mv._mats.get("rt_" + k)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		parent.add_child(mi)
+	for f: Array in _falls:
+		parent.add_child(_fall_sheet(f[0], f[1], f[2], f[3], f[4], f[5]))
+
+
+# ── 기본 조각 ──────────────────────────────────────
+func _column(x: float, y: float, z: float, hgt: float, r := 0.2, broken := false) -> void:
+	_box("masonry", Vector3(x, y + 0.12, z), Vector3(r + 0.1, 0.12, r + 0.1), Basis(), Color.WHITE, "block_top")
+	var sh := hgt - 0.24 - (0.0 if broken else 0.16)
+	_cyl("carved", Vector3(x, y + 0.24, z), r, sh, 8, 0.92, Color.WHITE, broken)
+	if not broken:
+		_box("masonry", Vector3(x, y + hgt - 0.08, z), Vector3(r + 0.09, 0.08, r + 0.09), Basis(), Color.WHITE, "block_top")
+
+
+func _arch(cx: float, spring: float, z: float, r: float, depth: float, key := "masonry", segs := 9) -> void:
+	for k in segs:
+		var a0 := PI * float(k) / segs
+		var a1 := PI * float(k + 1) / segs
+		var am := (a0 + a1) * 0.5
+		var rad := Vector3(cos(am), sin(am), 0)
+		var tn := Vector3(-sin(am), cos(am), 0)
+		var c := Vector3(cx, spring, z) + rad * (r + 0.16)
+		var half_t := (r + 0.16) * (a1 - a0) * 0.5 - 0.015
+		_box(key, c, Vector3(half_t, 0.16, depth), Basis(tn, rad, Vector3(0, 0, 1)), Color.WHITE if k != segs / 2 else Color.WHITE.lightened(0.08), key)
+
+
+func _recess(x0: float, x1: float, y0: float, spring: float, z: float) -> void:
+	var cx := (x0 + x1) * 0.5
+	var r := (x1 - x0) * 0.5
+	var n := Vector3(0, 0, 1)
+	_quad1("void", Vector3(x0, y0, z), Vector3(x1, y0, z), Vector3(x1, spring, z), Vector3(x0, spring, z), n, Color.WHITE)
+	for k in 10:
+		var a0 := PI * float(k) / 10
+		var a1 := PI * float(k + 1) / 10
+		_tri("void", Vector3(cx, spring, z), Vector3(cx + cos(a0) * r, spring + sin(a0) * r, z), Vector3(cx + cos(a1) * r, spring + sin(a1) * r, z), n, Color.WHITE, Color.WHITE, Color.WHITE)
+
+
+func _statue(x: float, y: float, z: float, s := 1.0) -> void:
+	_box("masonry", Vector3(x, y + 0.18 * s, z), Vector3(0.32, 0.18, 0.28) * s, Basis(), Color.WHITE, "block_top")
+	_cyl("carved", Vector3(x, y + 0.36 * s, z), 0.26 * s, 1.1 * s, 7, 0.55, Color.WHITE)
+	_blob("carved", Vector3(x, y + 1.55 * s, z), Vector3(0.17, 0.2, 0.17) * s, 77 + int(x * 10), 0.1, 4, 7)
+	_blob("carved", Vector3(x, y + 1.3 * s, z), Vector3(0.24, 0.16, 0.2) * s, 78 + int(x * 10), 0.12, 4, 7)
+
+
+func _rubble(c: Vector3, n: int, spread: float) -> void:
+	for i in n:
+		var p := c + Vector3(rnd.randf_range(-spread, spread), 0, rnd.randf_range(-spread, spread))
+		var s := rnd.randf_range(0.1, 0.22)
+		_box("masonry", p + Vector3(0, s * 0.7, 0), Vector3(s * 1.3, s * 0.7, s), Basis(Vector3.UP, rnd.randf() * TAU), Color.WHITE.darkened(rnd.randf() * 0.15), "block_top")
+
+
+## 카메라를 보는 잎 판(빛 계산 법선은 둥근 덩어리 쪽)
+func _leaf_card(key: String, c: Vector3, sz: float, nrm: Vector3, col: Color) -> void:
+	var right := Vector3.RIGHT * sz
+	var up := CAM_UP * sz
+	var a := c - right + up
+	var b := c + right + up
+	var d := c + right - up
+	var e := c - right - up
+	var s := _st(key)
+	for q: Array in [[a, Vector2(0, 0)], [d, Vector2(1, 1)], [b, Vector2(1, 0)], [a, Vector2(0, 0)], [e, Vector2(0, 1)], [d, Vector2(1, 1)]]:
+		s.set_normal(nrm)
+		s.set_color(col)
+		s.set_uv(q[1])
+		s.add_vertex(q[0])
+
+
+func _canopy(key: String, c: Vector3, r: Vector3, n: int, tuft: float, seed_v: int) -> void:
+	var rr := RandomNumberGenerator.new()
+	rr.seed = seed_v
+	for i in n:
+		var yv := 1.0 - 2.0 * (i + 0.5) / n
+		var rad := sqrt(1.0 - yv * yv)
+		var th := i * 2.39996 + rr.randf_range(-0.3, 0.3)
+		var d := Vector3(cos(th) * rad, yv, sin(th) * rad)
+		var k := rr.randf_range(0.7, 1.0)
+		var p := c + Vector3(d.x * r.x, d.y * r.y, d.z * r.z) * k
+		_leaf_card(key, p, tuft * rr.randf_range(0.85, 1.15), (d + Vector3(0, 0.3, 0)).normalized(), Color.WHITE.darkened(0.2 * (1.0 - k)))
+
+
+# ── 조각 종류(데이터 kind) ──────────────────────────
+func _p_column(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	_column(x, _y(p, x, z), z, float(p.get("h", 2.0)), float(p.get("r", 0.2)), bool(p.get("broken", false)))
+
+
+func _p_arch(p: Dictionary) -> void:
+	_arch(float(p["cx"]), float(p["spring"]), float(p["z"]), float(p["r"]), float(p.get("depth", 0.24)), "masonry", int(p.get("segs", 9)))
+
+
+func _p_recess(p: Dictionary) -> void:
+	_recess(float(p["x0"]), float(p["x1"]), float(p["y0"]), float(p["spring"]), float(p["z"]))
+
+
+func _p_statue(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	_statue(x, _y(p, x, z), z, float(p.get("s", 1.0)))
+
+
+func _p_rubble(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	_rubble(Vector3(x, _y(p, x, z), z), int(p.get("n", 4)), float(p.get("spread", 0.4)))
+
+
+## 띠돌·처마(회랑 위)
+func _p_frieze(p: Dictionary) -> void:
+	var x0 := float(p["x0"])
+	var x1 := float(p["x1"])
+	var y := float(p["y"])
+	var z := float(p["z"])
+	var x := x0
+	while x < x1 - 0.01:
+		_box("carved", Vector3(x + 0.5, y, z - 0.05), Vector3(0.49, 0.26, 0.3), Basis(), Color.WHITE, "block_top")
+		x += 1.0
+	_box("masonry", Vector3((x0 + x1) * 0.5, y + 0.36, z - 0.08), Vector3((x1 - x0) * 0.5 + 0.1, 0.1, 0.42), Basis(), Color.WHITE, "block_top")
+
+
+## 높은 아치 돌다리(동서): 교각·아치 몸통·판돌·난간, 다리 칸 판 높이·밑 물
+func _p_bridge(p: Dictionary) -> void:
+	var zc := float(p["z"])
+	var hw := float(p.get("hw", 0.62))
+	var deck := float(p["deck"])
+	var xa := float(p["x0"])
+	var xb := float(p["x1"])
+	var piers: Array = p.get("piers", [])
+	var bas := Basis()
+	for px: float in piers:
+		_box("masonry", Vector3(px, deck * 0.5 - 0.2, zc), Vector3(0.42, deck * 0.5 - 0.2, hw + 0.08), bas, Color.WHITE.darkened(0.1), "block_top")
+		_box("masonry", Vector3(px, 0.6, zc + hw + 0.2), Vector3(0.3, 0.6, 0.3), Basis(Vector3.UP, PI * 0.25), Color.WHITE.darkened(0.2), "block_top")
+	var stops: Array = [xa] + piers + [xb]
+	for i in stops.size() - 1:
+		var s0: float = float(stops[i]) + (0.42 if i > 0 else 0.0)
+		var s1: float = float(stops[i + 1]) - (0.42 if i < stops.size() - 2 else 0.0)
+		var cx := (s0 + s1) * 0.5
+		var r := (s1 - s0) * 0.5
+		var spring := deck - 0.42 - r * 0.85
+		var end_span := i == 0 or i == stops.size() - 2
+		var x := s0
+		while x < s1 - 0.01:
+			var w := minf(0.25, s1 - x)
+			var xm := x + w * 0.5
+			var u := clampf((xm - cx) / r, -1.0, 1.0)
+			var ya := spring + sqrt(1.0 - u * u) * r * 0.85
+			if end_span and gy(xm, zc) > 0.5:
+				ya = minf(ya, gy(xm, zc))
+			var hh := (deck - 0.12 - ya) * 0.5
+			if hh > 0.02:
+				_box("masonry", Vector3(xm, ya + hh, zc), Vector3(w * 0.5 - 0.005, hh, hw), bas, Color.WHITE.darkened(0.05), "block_top")
+			x += w
+		if not end_span:
+			_arch(cx, spring, zc + hw - 0.05, r - 0.02, 0.08, "masonry", 9)
+			_arch(cx, spring, zc - hw + 0.05, r - 0.02, 0.08, "masonry", 9)
+	var x := xa
+	while x < xb:
+		var w := rnd.randf_range(0.42, 0.62)
+		_box("masonry", Vector3(x + w * 0.5, deck - 0.06, zc), Vector3(w * 0.5 - 0.01, 0.06, hw + 0.05), bas, Color.WHITE, "flag")
+		for side: float in [-1.0, 1.0]:
+			if rnd.randf() < 0.78:
+				_box("masonry", Vector3(x + w * 0.5, deck + 0.14, zc + side * (hw - 0.02)), Vector3(w * 0.5 - 0.02, 0.14, 0.09), bas, Color.WHITE, "block_top")
+		x += w
+	for px: float in p.get("ivy", []):
+		for k in 4:
+			var c := Vector3(px + rnd.randf_range(-0.4, 0.4), deck - 0.4 - k * 0.38, zc + hw + 0.1)
+			_card("ivy", c, Vector3.RIGHT * 0.3, Vector3.UP * 0.3, Vector3(0, 0, 1))
+	# 다리 칸: 캐릭터는 판 위, 밑은 원래 그림(물이면 물)
+	var row := floori(zc)
+	for cx2 in range(ceili(xa), floori(xb) + 1):
+		var c := Vector2i(cx2, row)
+		if mv.grid.in_bounds(c) and float(mv.grid.height(c)) >= deck - 0.01:
+			mv._bridge_h[c] = deck
+	for w: Array in p.get("water", []):
+		mv._bridge_vis[Vector2i(int(w[0]), int(w[1]))] = "water"
+
+
+## 섬 제단: 둥근 단 둘·가운데 돌, 선돌 고리(앞쪽은 쓰러진 돌 — 가리지 않게), 석상 둘
+func _p_altar(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var c := Vector3(x, _y(p, x, z), z)
+	_cyl("masonry", c, 1.6, 0.16, 16, 1.0, Color.WHITE)
+	_cyl("flag", c + Vector3(0, 0.16, 0), 1.25, 0.14, 16, 1.0, Color.WHITE)
+	_cyl("carved", c + Vector3(0, 0.3, 0), 0.55, 0.22, 10, 0.95, Color.WHITE)
+	for i in 9:
+		var a := TAU * i / 9 + 0.2
+		var q := c + Vector3(cos(a) * 2.05, 0, sin(a) * 1.85)
+		if sin(a) > 0.55:
+			_box("carved", q + Vector3(0, 0.14, 0), Vector3(0.5, 0.14, 0.16), Basis(Vector3.UP, a + PI * 0.5), Color.WHITE.darkened(0.1), "block_top")
+			continue
+		var hgt := rnd.randf_range(0.9, 1.6)
+		var b := Basis(Vector3.UP, a + PI * 0.5).rotated(Vector3(cos(a + PI * 0.5), 0, sin(a + PI * 0.5)), rnd.randf_range(-0.12, 0.12))
+		_box("carved", q + Vector3(0, hgt * 0.5, 0), Vector3(0.22, hgt * 0.5, 0.14), b, Color.WHITE, "block_top")
+
+
+func _p_stepping(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	_cyl("flag", Vector3(x, _y(p, x, z), z), 0.42, 0.06, 7, 1.0)
+
+
+func _p_stele(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var s := float(p.get("s", 1.0))
+	var y := _y(p, x, z)
+	var b := Basis(Vector3(0, 0, 1), float(p.get("tilt", 0.0)))
+	_box("masonry", Vector3(x, y + 0.14, z), Vector3(0.55 * s, 0.14, 0.32 * s), Basis(), Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + 0.34, z), Vector3(0.42 * s, 0.08, 0.26 * s), Basis(), Color.WHITE, "block_top")
+	_box("carved", Vector3(x, y + 0.42 + 0.9 * s, z), Vector3(0.34 * s, 0.9 * s, 0.13 * s), b, Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + 0.42 + 1.85 * s, z), Vector3(0.4 * s, 0.08, 0.18 * s), b, Color.WHITE, "block_top")
+
+
+## 감시탑 폐허: 받침·모서리 기둥 높이 다르게(무너진 윗단)·남쪽 창
+func _p_tower(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var hgt := float(p.get("h", 3.0))
+	var y := _y(p, x, z)
+	_box("masonry", Vector3(x, y + 0.2, z), Vector3(1.25, 0.2, 1.05), Basis(), Color.WHITE, "block_top")
+	for q: Array in [[-1, -1, 1.0], [1, -1, 0.75], [1, 1, 0.55], [-1, 1, 0.9]]:
+		var hq: float = hgt * float(q[2])
+		_box("masonry", Vector3(x + float(q[0]) * 0.62, y + 0.4 + hq * 0.5, z + float(q[1]) * 0.5), Vector3(0.5, hq * 0.5, 0.42), Basis(), Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + 0.4 + hgt * 0.27, z), Vector3(1.05, hgt * 0.27, 0.9), Basis(), Color.WHITE, "block_top")
+	_recess(x - 0.2, x + 0.2, y + 1.1, y + 1.6, z + 0.93)
+	_rubble(Vector3(x + 1.4, y, z + 1.1), 5, 0.5)
+
+
+func _p_fallen(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	_box("carved", Vector3(x, _y(p, x, z) + 0.2, z), Vector3(0.55, 0.2, 0.2), Basis(Vector3.UP, float(p.get("rot", 0.0))), Color.WHITE, "carved")
+
+
+func _p_wall_low(p: Dictionary) -> void:
+	var x0 := float(p["x"])
+	var z0 := float(p["z"])
+	var ln := float(p.get("len", 2.0))
+	var y := _y(p, x0, z0)
+	for i in int(ln / 0.5):
+		var hh := rnd.randf_range(0.25, 0.75) if rnd.randf() > 0.2 else 0.15
+		_box("masonry", Vector3(x0 + i * 0.5 + 0.25, y + hh * 0.5, z0), Vector3(0.24, hh * 0.5, 0.2), Basis(Vector3.UP, float(p.get("rot", 0.0))), Color.WHITE, "block_top")
+	_rubble(Vector3(x0 + ln * 0.5, y, z0 + 0.5), 4, ln * 0.4)
+
+
+func _p_tree(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var s := float(p.get("s", 1.0))
+	var leaf := String(p.get("leaf", "leaves_green"))
+	var y := _y(p, x, z)
+	_cyl("bark", Vector3(x, y - 0.1, z), 0.14 * s, 1.6 * s, 6, 0.6)
+	var c := Vector3(x, y + 1.9 * s, z)
+	_canopy(leaf, c, Vector3(1.0, 0.8, 1.0) * s, 18, 0.55 * s, int(x * 31 + z * 7))
+	_canopy(leaf, c + Vector3(0.1, 0.5, 0.05) * s, Vector3(0.6, 0.45, 0.6) * s, 8, 0.48 * s, int(x * 17 + z * 3))
+
+
+func _bush(x: float, z: float, s: float, leaf: String) -> void:
+	_canopy(leaf, Vector3(x, gy(x, z) + 0.28 * s, z), Vector3(0.45, 0.28, 0.4) * s, 6, 0.36 * s, int(x * 13 + z * 29))
+
+
+func _fern(x: float, z: float, s := 1.0) -> void:
+	var c := Vector3(x, gy(x, z) + 0.3 * s, z)
+	var right := Vector3.RIGHT * 0.42 * s
+	var up := Vector3.UP * 0.32 * s + CAM_UP * 0.05
+	var st := _st("fern")
+	var n := Vector3(0, 1, 0.3).normalized()
+	for q: Array in [[c - right + up, Vector2(0, 0)], [c + right - up, Vector2(1, 1)], [c + right + up, Vector2(1, 0)],
+			[c - right + up, Vector2(0, 0)], [c - right - up, Vector2(0, 1)], [c + right - up, Vector2(1, 1)]]:
+		st.set_normal(n)
+		st.set_color(Color.WHITE)
+		st.set_uv(q[1])
+		st.add_vertex(q[0])
+
+
+func _p_bush(p: Dictionary) -> void:
+	_bush(float(p["x"]), float(p["z"]), float(p.get("s", 1.0)), String(p.get("leaf", "leaves_dark")))
+
+
+func _p_fern(p: Dictionary) -> void:
+	_fern(float(p["x"]), float(p["z"]), float(p.get("s", 1.0)))
+
+
+## 풀 칸에 고사리·덤불 흩뿌림(높이 > low, 물·계단·skip 사각형 밖) — 막힘 없는 장식
+func _p_flora(p: Dictionary) -> void:
+	var r2 := RandomNumberGenerator.new()
+	r2.seed = int(p.get("seed", 99))
+	var fern_k := float(p.get("fern", 0.12))
+	var bush_k := float(p.get("bush", 0.08))
+	var low := float(p.get("low", 1.0))
+	var skips: Array = p.get("skip", [])
+	for c: Vector2i in mv.grid.all_cells():
+		var roll := r2.randf()
+		var px := c.x + r2.randf_range(0.2, 0.8)
+		var pz := c.y + r2.randf_range(0.2, 0.8)
+		var s := r2.randf_range(0.8, 1.2)
+		var dark := r2.randf() < 0.6
+		if mv.grid.surface_id(c) != "" or mv.ruin_t.is_stair(c) or mv.ruin_t.top_h(c) <= low or mv.grid.has_flag(c, "wall"):
+			continue
+		if not mv.ruin_t.top_key(c) in ["grass", "grass_dry", "moss", "rock_top"] or mv._bridge_h.has(c):
+			continue
+		var skip := false
+		for r: Array in skips:
+			if c.x >= int(r[0]) and c.y >= int(r[1]) and c.x <= int(r[2]) and c.y <= int(r[3]):
+				skip = true
+		if skip:
+			continue
+		if roll < fern_k:
+			_fern(px, pz, s)
+		elif roll < fern_k + bush_k:
+			_bush(px, pz, s, "leaves_dark" if dark else "leaves_red")
+
+
+func _p_falls(p: Dictionary) -> void:
+	_falls.append([float(p["x0"]), float(p["x1"]), float(p["top"]), float(p["bot"]), float(p["z"]), float(p.get("out", 0.4))])
+
+
+## 폭포 판: 세로 결이 흘러내리고 아래로 갈수록 흰 거품(ruin_falls.gdshader)
+func _fall_sheet(x0: float, x1: float, top: float, bot: float, z: float, out: float) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows := 10
+	for i in rows:
+		var t0 := float(i) / rows
+		var t1 := float(i + 1) / rows
+		var q := [Vector3(x0, lerpf(top, bot, t0), z + out * pow(t0, 0.6)), Vector3(x1, lerpf(top, bot, t0), z + out * pow(t0, 0.6)),
+			Vector3(x1 + 0.1 * t1, lerpf(top, bot, t1), z + out * pow(t1, 0.6)), Vector3(x0 - 0.1 * t1, lerpf(top, bot, t1), z + out * pow(t1, 0.6))]
+		var u := [Vector2(0, t0), Vector2(1, t0), Vector2(1, t1), Vector2(0, t1)]
+		for k: int in [0, 1, 2, 0, 2, 3]:
+			st.set_normal(Vector3(0, 0.3, 1).normalized())
+			st.set_uv(u[k])
+			st.add_vertex(q[k])
+	var mi := MeshInstance3D.new()
+	mi.name = "ruin_falls"
+	mi.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = FALLS_SHADER
+	m.set_shader_parameter("tex", load("res://assets/ruin_tex/falls.png"))
+	m.set_shader_parameter("time_off", x0 * 0.37)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi

@@ -21,6 +21,10 @@
   재질 = 키트 바닥 id → 유적 재질(FLOOR_KEYS, `art.ruin_floor`가 덮어씀), 그림 assets/ruin_tex(make_ruin_textures.py --out). 덩어리마다 재질 키별 그물 "rt_<키>"(map_chunks._build_ruin_chunk), 재질 셰이더 ruin_terrain.gdshader:
   빛 없음, 세계 좌표 삼면 투영(1유닛 = 32도트), 해 음영 = 면 법선·SUN(sun_k 0.45·wrap 0.3·3단·최저 0.6·남쪽 채움 0.12·윗면 top_gain 1.08), 뒷면이 보이면 법선 뒤집기(모서리 깎기로 꺾인 기둥이 검은 판으로 보이던 것), 어둠 dark_tex·층 자르기·거울 버림·캐릭터 비침은 terrain.gdshader와 같다.
   땅이 드리우는 칸 그늘은 끔(map_light — 칸 높이로 재면 칸 모양 계단, 자연 지형처럼 벽만). 물 색 맵 `art.water` {col, deep, k, lift}(overlay water_col·water_deep·water_k — 반사 뒤 물 색으로 덮고, 빛 판 깊이 어둠을 낮은 물만큼 lift로 되돌림). 시범 맵 sunken_ruin(tools/style_lab/ruin/gen_game_map.py가 만든다). tests/test_terrain_ruin.gd.
+  유적 소품(3단계, 2026-12-19 — scenes/battle/ruin_props.gd, 그물 조각 공용 scenes/battle/ruin_mesh.gd): 맵 `art.ruin_build` [{kind, …}] 목록을 map_view가 다리 짓기 뒤 쌓는다 — 재질 키별 그물 "ruin_<키>"(재질은 지형과 같은 rt_<키>).
+  종류 column·arch·recess·statue·rubble·frieze·bridge·altar·stepping·stele·tower·fallen·wall_low·tree·bush·fern·flora·falls(_p_<kind>, y가 없으면 그림 땅 높이 top_h). 잎·고사리는 카메라 보는 판(CAM_UP), 재질 셰이더 uniform gain 1.25(어두운 잎 밝힘), 판 재질(CARD_KEYS — uv_mode 1).
+  다리는 갑판 높이를 칸에 남김(땅이 갑판 이상인 칸 → mv._bridge_h, `water` 목록 칸 → _bridge_vis "water" — 캐릭터는 판 위, 밑은 물). 폭포는 MeshInstance 판(ruin_falls.gdshader — 6프레임 흐름, assets/ruin_tex/falls.png).
+  그림 높이와 규칙 높이가 다른 칸은 `art.ruin_under` {"x,y": [높이, 재질 키]}(다리 밑 물 등 — top_h·top_key), 물 판 높이·정보 텍스처 높이는 map_view.vis_height(c). 규칙 쪽 막힘(기둥·석상·나무 impassable)과 빛(light_sources)은 맵 데이터가 따로 가진다.
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
   도트 화면(scenes/battle/pixel_view.gd): 1칸 = 32도트(그림 1도트 = 세계 1/32유닛 = 화면 2 × 확대 px). 확대는 단계로 끊는다(ZOOM_STEPS 0.5·1·1.5·2 — 그림 1도트 = 화면 정수 칸, 굵고 얇은 도트가 섞이지 않게).
   3D 세계를 그림 도트 절반 크기 화소의 SubViewport에 그려(몬스터만 촘촘한 도트용) 가장 가까운 점으로 확대, 도트 카메라는 그림 도트 격자에 맞추고 끝수만큼 그림을 밀어 떨림 없음,
