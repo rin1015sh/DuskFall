@@ -332,6 +332,19 @@ func set_dyn_lights(lights: Array) -> void:
 
 ## 빛 지도를 넣는다(map_view.lighting — {glow, info, shadow, origin, size}). 빈 사전이면 끈다.
 ## mv(map_view)를 주면 광원 위치도 넣어 면 방향(노멀)으로 비춘다(2026-12-12 — LightField.lamps).
+## 층 구역 밖 가리기(floor_links.gd): 칸 구역 r 밖을 검게. 빈 구역이면 끔.
+var _view_box := Vector4(0, 0, -1, -1)
+
+
+func set_view_box(r: Rect2i) -> void:
+	var b := Vector4(r.position.x, r.position.y, r.end.x, r.end.y) if r.size.x > 0 else Vector4(0, 0, -1, -1)
+	if b == _view_box:
+		return
+	_view_box = b
+	for m in _light_mats:
+		m.set_shader_parameter("view_box", b)
+
+
 func set_lighting(d: Dictionary, mv: Node = null) -> void:
 	if mv != null:
 		_lamps = LightField.lamps(mv.grid, mv.ground_at, mv._light_color)

@@ -6,6 +6,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const SURROUND_W := 16
+const FloorLinksS := preload("res://scripts/rules/floor_links.gd")
 const SURROUND_BAND := 2.6
 const SURROUND_BIOMES := {
 	"forest": {"floor": "", "patch": "floor_dirt",
@@ -76,6 +77,19 @@ func _build_surround() -> void:
 				mv._veil[c] = true
 		if not mv._veil.is_empty():
 			mv._play = Rect2(Vector2.ONE, Vector2(mv.grid.size) - Vector2(2, 2))
+	# 층이 있는 맵(floor_links.gd): 바깥 본 지역(world_rect) 밖은 층 구역만 빼고 둘레 그림이 덮는다
+	# (떼어 둔 층은 본 지역에서 카메라가 닿지 않을 만큼 멀리 — MAP_PIPELINE 5절)
+	var wr: Array = mv.map.get("world_rect", [])
+	if wr.size() == 4:
+		var wrr := Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3]))
+		var frs: Array[Rect2i] = []
+		for f: Dictionary in mv.map.get("floors", []):
+			frs.append(FloorLinksS.rect_of(f))
+		for c: Vector2i in mv.grid.all_cells():
+			if wrr.has_point(c) or frs.any(func(r: Rect2i) -> bool: return r.has_point(c)):
+				continue
+			mv._veil[c] = true
+		mv._play = Rect2(Vector2(wrr.position) + Vector2.ONE, Vector2(wrr.size) - Vector2(2, 2))
 	# 칸 데이터: 맵 칸은 맵 바닥 그대로(경계에서 이어 섞이게), 둘레 칸은 둘레 바닥 + 얼룩
 	var org := Vector2i(-w, -w)
 	var tw: int = mv.grid.size.x + 2 * w

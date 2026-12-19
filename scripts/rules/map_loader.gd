@@ -4,6 +4,7 @@ extends RefCounted
 
 const LIGHT := {"bright": 2, "dim": 1, "dark": 0}
 const MapShapes := preload("res://scripts/rules/map_shapes.gd")
+const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 
 
 ## 결과: {"spawns": {spawn id: Vector2i}, "spawn_info": {spawn id: {"facing", "dialogue", "team"}},
@@ -58,6 +59,9 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 		var obj := o.duplicate(true)
 		obj.erase("cell")
 		grid.place_object(_cell(o["cell"]), obj)
+	for l: Dictionary in map.get("links", []):
+		for pair: Array in FloorLinks.link_objects(l):  # 층 사이 계단·사다리·동굴 입구(floor_links.gd)
+			grid.place_object(pair[0], pair[1])
 	preload("res://scripts/rules/doors.gd").sync_all(grid)  # 문: 그림·이동·시야 막힘을 상태에 맞춤
 	preload("res://scripts/rules/levers.gd").sync_all(grid)  # 레버: 그림을 상태에 맞춤
 	var spawns := {}

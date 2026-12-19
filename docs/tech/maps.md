@@ -18,3 +18,8 @@
   flat 터 닦기(올리고 내림, 침식 안 받음 — 마을·밭·건물 터)·valley 골짜기(시작 → 끝 높이로 내려감)·basin 분지), 요소 좌표는 warp칸만큼 잡음으로 흔듦 → 열 침식(erode passes·talus) → 반올림해 0~16.
   paint {ground·steep(아래로 2단계↑ 꺼지는 칸)·scree(2단계↑ 높은 이웃이 있는 발치)·high{above}·low{below}}로 경사·높이별 재질, climb 오르기 지점. 길(path grade)·강(river)은 이 층 뒤에 두면 깎고 메운다.
   시험 tests/test_map_terrain.gd.
+- 다층 칸(2026-12-19 맵 전면 개편 C — scripts/rules/floor_links.gd, 결정 기록 rules/changes/3_combat.md·MAP_PIPELINE 5절): 맵 최상위 `world_rect` [x, y, w, h](바깥 본 지역),
+  `floors` [{id, rect, kind cave|cellar|interior|upper, name, dark}](같은 격자 안 떼어 둔 칸 구역 — 벽·바위로 둘러 시야·거리·길찾기가 저절로 끊김), `links` [{a, b, kind stairs|ladder|cave|hatch, levels, cost, name, art_a, art_b}].
+  MapLoader가 연결 양 끝에 막지 않는 물체 `stair` {to, kind, cost, name, end}를 놓는다(기본 그림 floor_links.DEFAULT_ART — a = 위·바깥: stairs_down·ladder.hatch·manhole.open, b = 아래·안: stairs_up·ladder.wall, 동굴 입구 바깥 끝은 그림 없음).
+  world_builder가 world["floors"]·world["world_rect"]를 담고, 맵 점검(map_check.flood)은 연결을 건너 닿는 칸을 넓힌다(연결 끝이 막혔거나 못 닿으면 경고). 도형 층 scatter는 연결 끝 칸을 비운다.
+  쓰기: 탐험 _action_at kind "stair" → 옆 칸까지 걸어가 FloorLinks.use(묶인 파티원 함께), 턴제는 옆이면 미리보기 '… (이동 N칸)'. 시험 tests/test_floor_links.gd.

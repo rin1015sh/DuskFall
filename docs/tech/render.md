@@ -86,3 +86,8 @@
   바위 음영은 rock_post 단계로 끊고(흐린 얼룩 대신 면), 남쪽(카메라 쪽)을 보는 면은 채움 빛 FILL_K(해를 등져 늘 검던 절벽 면), 바위 면에는 드리운 그림자·오목 그늘을 덜 겹친다. 층리 금 strata_k.
   절벽 마루에 선 소품은 그늘 판이 허공에 떠 바위 면에 얼룩이 되므로 드리운 그림자·발밑 그림자를 뺀다(map_decor._over_drop). 절벽 장식은 가파른 면 한가운데에 놓지 않는다.
   ④ 가림 걷어 내기(cut_r 1.6, cut_h 0.6): 파티 편 캐릭터보다 남쪽·발보다 0.6 넘게 높은 지형은 캐릭터 몸 둘레 화면 원에서 지운다(가장자리 4×4 베이어 디더). 화면에서 발보다 아래(캐릭터 앞 땅)는 지우지 않는다 — 그 뒤는 땅속이라 빈 구멍. 남은 가림은 실루엣(xray).
+
+- 층 화면(2026-12-19 다층 칸 — floor_links.gd): 고른 캐릭터(캡처는 --cam 자리)가 층 안이면 카메라를 그 층 rect 안으로 묶고(battle_scene._apply_camera, 밖이면 world_rect),
+  층 rect 밖은 그리지 않는다 — 전역 셰이더 값 `view_box`(project.godot [shader_globals], scenes/battle/view_clip.gdshaderinc)를 floor·terrain·overlay·prop·glow_prop·cast_shadow 셰이더가 읽어 조각을 버리고,
+  남는 것(인형·효과)은 pixel_light의 view_box가 검게. 층 rect 남쪽 끝의 벽·바위(막힘)뿐인 줄은 잘라 낸다(battle_scene._cut_south — 남쪽 벽을 걷어 낸 단면).
+  본 지역 밖(world_rect 밖, 층 rect 빼고)은 둘레 그림이 덮는다(map_surround — _veil·_play = world_rect). 연결을 쓰면 인형은 걷지 않고 그 자리로(actor_view.snap), 카메라도 바로 건너감.

@@ -1836,6 +1836,143 @@
           }
         }
       }
+    },
+    "world_rect": {
+      "$comment": "바깥 본 지역 칸 구역 [x, y, w, h] — 층(floors)을 격자 오른쪽·아래에 떼어 둘 때 카메라·둘레가 머무는 곳(floor_links.gd)",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "floors": {
+      "$comment": "층 구역(동굴·지하실·건물 안·위층 — floor_links.gd). 같은 격자 안 떼어 둔 칸 구역, 벽으로 두른다.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rect",
+          "kind",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "rect": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "kind": {
+            "enum": [
+              "cave",
+              "cellar",
+              "interior",
+              "upper"
+            ]
+          },
+          "name": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          },
+          "dark": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "links": {
+      "$comment": "층 사이 연결(계단·사다리·동굴 입구·뚜껑문 — floor_links.gd). 양 끝 칸에 막지 않는 물체가 놓인다.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "b": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "kind": {
+            "enum": [
+              "stairs",
+              "ladder",
+              "cave",
+              "hatch"
+            ]
+          },
+          "levels": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "name": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          },
+          "art_a": {
+            "type": "string"
+          },
+          "art_b": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "anyOf": [

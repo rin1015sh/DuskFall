@@ -31,6 +31,7 @@ const WebIO := preload("res://scenes/ui/web_io.gd")
 const TICK_SEC := 6.0
 ## 따라가는 카메라는 발보다 화면 40px(1단계) 위를 본다
 const FOLLOW_UP := Vector3(0, 1, 0)
+const FloorLinksV := preload("res://scripts/rules/floor_links.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
 const Travel := preload("res://scripts/rules/travel.gd")
 const Actions := preload("res://scripts/rules/actions.gd")
@@ -496,7 +497,7 @@ func _pick_tall() -> Dictionary:
 	var tall := {}
 	for c: Vector2i in g.objects:
 		var o: Dictionary = g.objects[c]
-		if o.has("loot") or o.has("lock") or o.has("door") or o.has("contents") or o.get("blocks_movement", true):
+		if o.has("loot") or o.has("lock") or o.has("door") or o.has("contents") or o.has("stair") or o.get("blocks_movement", true):
 			tall[c] = 0.7
 	for cr: Node in g.creatures():
 		if views.has(cr) and not views[cr].visible:
@@ -514,13 +515,61 @@ var _last_point := Vector2.ZERO
 func _apply_camera() -> void:
 	# 카메라가 보는 점은 맵 안으로(맵 밖 둘레 지형 너머의 빈 곳이 보이지 않게)
 	if world.has("grid") and world["grid"] != null:
-		var gs: Vector2i = world["grid"].size
-		cam_target.x = clampf(cam_target.x, 0.0, float(gs.x))
-		cam_target.z = clampf(cam_target.z, 0.0, float(gs.y))
+		# 층이 있는 맵(floor_links.gd): 고른 캐릭터가 선 층(또는 바깥 본 지역) 안으로
+		var vr := Rect2i(Vector2i.ZERO, world["grid"].size)
+		var inside := false
+		var vc := Vector2i(-1, -1)
+		if selected != null and (world.has("floors") and not world["floors"].is_empty() or not world.get("world_rect", []).is_empty()):
+			# 캡처(--cam)는 카메라 자리의 층을 본다
+			vc = Vector2i(floori(cam_target.x), floori(cam_target.z)) if args.has("cam") else world["grid"].cell_of(selected)
+			vr = FloorLinksV.view_rect(world, vc)
+			inside = true  # 층 안이면 층 구역 밖을 도트 빛 층이 검게 가린다
+		var in_floor: bool = inside and not FloorLinksV.floor_of(world, vc).is_empty()
+		_set_view_box(_cut_south(vr) if in_floor else Rect2i())  # 본 지역 밖은 둘레 그림이 덮는다(map_surround)
+		cam_target.x = clampf(cam_target.x, float(vr.position.x), float(vr.end.x))
+		cam_target.z = clampf(cam_target.z, float(vr.position.y), float(vr.end.y))
 	camera.transform = V.camera_transform(cam_target + (vfx.shake_offset() if vfx != null else Vector3.ZERO))
 	# 도트 화면은 확대를 단계로 끊는다(그림 1도트 = 화면 정수 칸 — pixel_view.ZOOM_STEPS)
 	var z := PixelView.snap_zoom(cam_zoom) if pixel != null and pixel.scale_px > 0 else cam_zoom
 	camera.size = V.ortho_size(get_viewport().get_visible_rect().size.y, z)
+
+
+## 층 안(동굴·지하실·건물 안)이면 그 칸 구역 밖을 그리지 않는다: 지형·벽·소품 셰이더는 전역 값 view_box로 자르고
+## (view_clip.gdshaderinc), 남는 것(인형·효과)은 도트 빛 층이 검게 가린다. 빈 구역 = 끔.
+var _view_box := Rect2i(0, 0, -1, -1)
+
+
+## 층 구역 남쪽 끝의 벽·바위(막힘)뿐인 줄은 그리지 않는다(남쪽 벽을 걷어 낸 단면 — 방 맨 아래 줄을 가리지 않게)
+var _cut_cache := {}
+
+
+func _cut_south(r: Rect2i) -> Rect2i:
+	if _cut_cache.has(r):
+		return _cut_cache[r]
+	var g: Node = world["grid"]
+	var out := r
+	while out.size.y > 1:
+		var y := out.end.y - 1
+		var all_wall := true
+		for x in range(out.position.x, out.end.x):
+			if not g.has_flag(Vector2i(x, y), "wall") and not g.has_flag(Vector2i(x, y), "impassable"):
+				all_wall = false
+				break
+		if not all_wall:
+			break
+		out.size.y -= 1
+	_cut_cache[r] = out
+	return out
+
+
+func _set_view_box(r: Rect2i) -> void:
+	if r == _view_box:
+		return
+	_view_box = r
+	var b := Vector4(r.position.x, r.position.y, r.end.x, r.end.y) if r.size.x > 0 else Vector4(0, 0, -1, -1)
+	RenderingServer.global_shader_parameter_set("view_box", b)
+	if pixel != null:
+		pixel.set_view_box(r)
 
 
 func _on_zoom(factor: float, _at: Vector2) -> void:

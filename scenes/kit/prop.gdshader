@@ -4,11 +4,15 @@ shader_type spatial;
 // 판 색(빛 단계 어둠) = 정점 색(Sprite3D modulate).
 // (바람 흔들림은 2026-12-01 걷어 냈다 — 다시 만들 때까지 판은 움직이지 않는다)
 render_mode unshaded, cull_disabled, depth_prepass_alpha, blend_mix;
+#include "res://scenes/battle/view_clip.gdshaderinc"
 
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform vec2 sheet_px = vec2(1.0);
 
 void fragment() {
+	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
+		discard;
+	}
 	vec4 c = texture(texture_albedo, UV);
 	ALBEDO = c.rgb * COLOR.rgb;
 	ALPHA = c.a * COLOR.a;

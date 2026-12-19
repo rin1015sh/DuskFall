@@ -14,6 +14,7 @@
 // 그 위에 화면 빛과 그림자 층(pixel_light)이 한 번 더 씌워진다.
 shader_type spatial;
 render_mode unshaded, cull_disabled, blend_mix, depth_draw_never;
+#include "res://scenes/battle/view_clip.gdshaderinc"
 
 uniform sampler2D tex : source_color, filter_nearest;
 // 칸마다 RGBA8: r,g = 표면 그림 묶음의 첫 조각, b = 팔레트 번호 + 1(0 = 표면 없음)
@@ -86,6 +87,9 @@ float blob_k(vec2 d) {
 }
 
 void fragment() {
+	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
+		discard;
+	}
 	vec2 p = wpos.xz;
 	ivec2 c0 = clamp(ivec2(floor(p)), ivec2(0), map_size - 1);
 	const float SIN_P = 0.7806247498;

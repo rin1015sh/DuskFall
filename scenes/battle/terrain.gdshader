@@ -3,6 +3,7 @@
 // cutaway: 캐릭터 앞(남쪽)을 가리는 벽·절벽은 그 캐릭터가 보이게 체크무늬로 반쯤 지운다(옛 2D 반투명 대신).
 shader_type spatial;
 render_mode unshaded, cull_disabled;
+#include "res://scenes/battle/view_clip.gdshaderinc"
 
 uniform sampler2D tex : source_color, filter_nearest;
 uniform bool cutaway = false;
@@ -19,6 +20,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
+		discard;
+	}
 	// 거울 카메라(물 반사 — 아래에서 올려다봄, 카메라 뒤쪽 축 y < 0): 위를 보는 면(바닥·윗면)은 아래서 보이지 않으니 버린다
 	if (INV_VIEW_MATRIX[2].y < 0.0 && abs(normalize(cross(dFdx(wpos), dFdy(wpos))).y) > 0.6) {
 		discard;

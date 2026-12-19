@@ -103,7 +103,7 @@ func _draw() -> void:
 		# BG3: Alt를 누르는 동안 상호작용할 수 있는 물체(전리품·자물쇠·문·살펴볼 것) 강조
 		for oc: Vector2i in g.objects.keys():
 			var obj: Dictionary = g.objects[oc]
-			if not obj.get("loot", {}).is_empty() or obj.has("lock") or obj.has("door") or obj.has("contents"):
+			if not obj.get("loot", {}).is_empty() or obj.has("lock") or obj.has("door") or obj.has("contents") or obj.has("stair"):
 				_cell(g, oc, Color(1, 0.85, 0.3, 0.18), Color(1, 0.85, 0.3, 1.0))
 		for e: Dictionary in scene.world.get("examines", []):
 			if Interact.examine_open(scene.world, e):

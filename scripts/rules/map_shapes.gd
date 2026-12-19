@@ -472,6 +472,9 @@ static func _layer_scatter(t: Dictionary, layer: Dictionary, li: int, map: Dicti
 		for o: Variant in map.get(key, []):
 			if o is Dictionary and (o as Dictionary).has("cell"):
 				busy[int(o["cell"][1]) * w + int(o["cell"][0])] = true
+	for l: Variant in map.get("links", []):
+		for k: String in ["a", "b"]:
+			busy[int(l[k][1]) * w + int(l[k][0])] = true  # 층 연결 끝(floor_links.gd)
 	for pr: Dictionary in t["props"]:
 		busy[int(pr["at"][1]) * w + int(pr["at"][0])] = true
 	var rows: Array = layer.get("props", [])

@@ -32,6 +32,8 @@ uniform float patch_scale = 18.0;  // 덩어리 크기(칸)
 uniform float glow_gain = 0.42;
 // 높이 색(자연 지형, 2026-12-19): (가장 낮은 바닥, 가장 높은 바닥, 세기) — 낮은 곳일수록 서늘하고 어둡게(골짜기 그늘·안개). 곱하기 판이라 어둡게만.
 uniform vec3 elev = vec3(0.0);
+// 층 구역(floor_links.gd — 동굴·지하실 안): 이 칸 구역(x0, y0, x1, y1) 밖은 검게 가린다. z < x면 끔.
+uniform vec4 view_box = vec4(0.0, 0.0, -1.0, -1.0);
 // 효과 광원(pixel_view.set_dyn_lights): xy = 세계 x·z, z = 반지름(칸), w = 세기 / 색
 uniform vec4 dyn_pos[8];
 uniform vec4 dyn_col[8];
@@ -238,6 +240,11 @@ void fragment() {
 				float away = clamp(1.4 - dadd, 0.15, 1.0);  // 광원을 바로 보는 면은 이미 밝다 — 등진 면 위주로
 				outc += gb * bounce_tint * bounce_k * side * away * (1.0 - 0.75 * inf.b);
 			}
+		}
+		if (view_box.z > view_box.x) {
+			vec2 o2 = max(view_box.xy - p, p - view_box.zw);
+			float out_k = smoothstep(0.0, 0.75, max(o2.x, o2.y));
+			outc *= 1.0 - out_k * (mode == 0 ? 0.96 : 1.0);
 		}
 	}
 	if (mode == 0) {

@@ -19,6 +19,9 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 	for tr: Dictionary in map.get("transitions", []):
 		if tr.has("cell"):
 			targets.append(["transition " + String(tr.get("to", tr.get("map", ""))), Vector2i(int(tr["cell"][0]), int(tr["cell"][1]))])
+	for l: Dictionary in map.get("links", []):
+		for k: String in ["a", "b"]:
+			targets.append(["link %s %s" % [str(l.get("kind", "")), k], Vector2i(int(l[k][0]), int(l[k][1]))])  # 층 연결 끝(floor_links.gd)
 	for wp: Dictionary in map.get("waypoints", []):
 		targets.append(["waypoint " + String(wp["id"]), Vector2i(int(wp["cell"][0]), int(wp["cell"][1]))])
 	var zone_cells := {}
@@ -27,11 +30,12 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 			if not zone_cells.has(z):
 				zone_cells[z] = []
 			zone_cells[z].append(c)
-	var reached := flood(grid, starts, 1)
-	var big := flood(grid, starts, 2)
+	var links: Dictionary = load("res://scripts/rules/floor_links.gd").link_map(map)
+	var reached := flood(grid, starts, 1, links)
+	var big := flood(grid, starts, 2, links)  # 큰 생물은 연결을 못 쓰지만, 층 안 구역의 길 폭을 재려고 건넌 것으로 친다
 	var out := {"reached": reached, "unreached": [], "isolated": 0, "big_blocked": []}
 	for t: Array in targets:
-		if not reached.has(t[1]) and (not grid.blocks_movement(t[1]) or str(t[0]).begins_with("waypoint")):  # 길잡이 지점은 서 있을 칸이어야
+		if not reached.has(t[1]) and (not grid.blocks_movement(t[1]) or str(t[0]).begins_with("waypoint") or str(t[0]).begins_with("link")):  # 길잡이 지점·층 연결 끝은 서 있을 칸이어야
 			out["unreached"].append(t)
 	for z: String in zone_cells:
 		var any := false
@@ -54,8 +58,8 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 	return out
 
 
-## 칸 넓히기: sz×sz 생물(왼위 칸 기준)이 걸어서·뛰어내려 닿는 칸
-static func flood(grid: Node, starts: Array[Vector2i], sz: int) -> Dictionary:
+## 칸 넓히기: sz×sz 생물(왼위 칸 기준)이 걸어서·뛰어내려 닿는 칸. links(칸 → 반대쪽 끝)를 주면 층 연결도 건넌다.
+static func flood(grid: Node, starts: Array[Vector2i], sz: int, links: Dictionary = {}) -> Dictionary:
 	var seen := {}
 	var queue: Array[Vector2i] = []
 	for s in starts:
@@ -72,6 +76,9 @@ static func flood(grid: Node, starts: Array[Vector2i], sz: int) -> Dictionary:
 				continue
 			seen[nxt] = true
 			queue.append(nxt)
+		if links.has(cur) and not seen.has(links[cur]):
+			seen[links[cur]] = true
+			queue.append(links[cur])
 	if sz > 1:
 		# 2×2: 왼위 칸이 닿으면 덮는 칸 모두 닿는 것으로
 		for c: Vector2i in seen.keys():

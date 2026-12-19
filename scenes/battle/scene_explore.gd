@@ -4,6 +4,7 @@ extends RefCounted
 
 const Doors := preload("res://scripts/rules/doors.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
+const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
@@ -110,6 +111,8 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 		return {"kind": "door", "obj": obj}  # 문 여닫기(옆 칸까지 걸어가서 — 행동 없음, BG3)
 	if Levers.is_lever(obj):
 		return {"kind": "lever", "obj": obj}  # 레버 당기기(옆 칸에서만 — 원거리로는 못 당김)
+	if FloorLinks.is_stair(obj):
+		return {"kind": "stair", "obj": obj}  # 층 사이 계단·사다리·동굴 입구(옆 칸이나 그 칸에서 — floor_links.gd)
 	if obj.get("lock", {}).get("locked", false):
 		return {"kind": "lock", "obj": obj}
 	if not obj.get("loot", {}).is_empty():
@@ -182,6 +185,8 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			lines.append(UiText.t("door_close") if Doors.is_open(a["obj"]) else UiText.t("door_open"))
 		"lever":
 			lines.append(UiText.t("lever_pull"))
+		"stair":
+			lines.append(stair_text(a["obj"], false))
 		"loot":
 			lines.append(UiText.t("loot"))
 			if a["obj"].get("owner", "") != "":
@@ -314,7 +319,7 @@ func _explore_execute(cell: Vector2i) -> void:
 					s._notify({"ok": false, "reason": "도둑 도구가 없다"})
 				else:
 					s.dialog_ui._visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
-		"door", "lever":
+		"door", "lever", "stair":
 			if _approach(cell):
 				use_device(cell)
 		"loot":
@@ -356,6 +361,9 @@ func _explore_execute(cell: Vector2i) -> void:
 
 ## 장치 쓰기(문 여닫기·레버 당기기 — 탐험·턴제 공용, 옆 칸에서, 행동 없음). 실패하면 이유 알림.
 func use_device(cell: Vector2i) -> void:
+	if FloorLinks.is_stair(s.world["grid"].object_at(cell)):
+		_use_stair(cell)
+		return
 	var lever := Levers.is_lever(s.world["grid"].object_at(cell))
 	var r := Levers.pull(s.world, cell, s.selected) if lever else Doors.toggle(s.world["grid"], cell, s.selected)
 	if r.get("ok", false):
@@ -367,3 +375,36 @@ func use_device(cell: Vector2i) -> void:
 		s._notify(r)
 	s.map_view.refresh()
 	s._refresh()
+
+
+## 계단·사다리 미리보기 글(전투면 이동력 비용을 붙인다)
+func stair_text(obj: Dictionary, fight: bool) -> String:
+	var st: Dictionary = obj.get("stair", {})
+	var nm: Dictionary = st.get("name", {})
+	var label := UiText.name_of(nm) if not nm.is_empty() else UiText.t("stair_" + str(st.get("kind", "stairs")))
+	return UiText.t("stair_use") % [label, int(st.get("cost", 1))] if fight else label
+
+
+## 층 연결 쓰기: 자유 탐험이면 묶인 파티원이 함께 건너가고, 전투면 고른 캐릭터만 이동력을 써서(floor_links.gd).
+func _use_stair(cell: Vector2i) -> void:
+	var fight: bool = s.world["turns"].in_combat
+	var followers: Array = []
+	if not fight and s.explore != null:
+		for p: Node in s.party:
+			if p != s.selected and s.explore.linked.get(p, false) and s.explore.linked.get(s.selected, false):
+				followers.append(p)
+		for p: Node in [s.selected] + followers:
+			s.explore.stop_walk(p)
+	var r: Dictionary = FloorLinks.use(s.world, cell, s.selected, followers)
+	if not r.get("ok", false):
+		s._notify(r)
+		return
+	Sfx.play("door_open")
+	for p: Node in r.get("moved", []):
+		if s.views.has(p):
+			s.views[p].snap()
+	if s.selected != null and s.views.has(s.selected):
+		s.cam_target = s.views[s.selected].position + s.FOLLOW_UP  # 층이 바뀌면 카메라가 바로 건너간다
+	s.map_view.refresh()
+	s._refresh()
+	s._check_combat()

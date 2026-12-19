@@ -3,11 +3,15 @@ shader_type spatial;
 // 어둡고 살짝 차갑게 눌러 둘레 그림(반실사 어두운 판타지 색)과 어울리게 한다. 깊이를 쓰지 않아 화면 외곽선이 붙지 않는다.
 // 판 색(빛 단계 어둠) = 정점 색(Sprite3D modulate). 움직이는 판(AnimatedSprite3D)도 조각들이 한 시트라 UV 그대로 맞다.
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
+#include "res://scenes/battle/view_clip.gdshaderinc"
 
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform float body_dark = 0.72;
 
 void fragment() {
+	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
+		discard;
+	}
 	vec4 c = texture(texture_albedo, UV);
 	float mx = max(max(c.r, c.g), c.b);
 	float sat = mx - min(min(c.r, c.g), c.b);
