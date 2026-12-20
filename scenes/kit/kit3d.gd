@@ -22,6 +22,10 @@ const GLOWING := {"street_lamp": true, "flame": true, "candle_flame": true, "tor
 	"firepit": true, "magic_lamp": true, "glow_rune": true, "glow_crack": true, "fireplace": true, "torch_bin": true,
 	"crystal": true, "rock_crystal": true, "flame_nozzle": true, "flame_jet": true, "wall_flame": true}
 static var _mats: Dictionary = {}
+## 칸에 맞추지 않는 바닥 무늬(세로를 펴서 도트 1:1로 — make)
+const FREE_DECALS := ["straw_scatter", "fallen_leaves", "papers", "food_scraps", "flotsam", "moss_patch", "puddle", "ground_crack", "gravel",
+	"crater", "blood_splat", "blood_pool", "blood_trail", "footprints", "rot_stain", "scratches", "drag_marks", "dust", "water_stain", "black_slime",
+	"scorch", "bottle_shards", "mud_stain", "handprints", "spill_stain", "wax_drips", "window_shards", "floor_debris", "scorch_mark", "cart_ruts", "road_patch"]
 
 ## opts: flip(false) · up(벽을 따라 올릴 칸 — 옛 make와 같다) · flat(층과 상관없이 눕힘) · playing(true) · scale(1.0)
 ## (풀·잎·덤불 바람 흔들림은 2026-12-01 걷어 냈다 — 다시 만들 예정)
@@ -113,7 +117,9 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 	var k := float(opts.get("scale", 1.0))
 	if flat:
 		holder.rotation.x = -PI / 2.0
-		holder.scale = Vector3(k, k, k)
+		# 칸에 맞춰 놓지 않는 바닥 무늬(발자국·그을음·낙엽 등)는 세로를 1/sin P배 — 그림 1도트 = 화면 1도트(눌러 그리면 32줄이 25줄로 줄이 빠졌다, 2026-12-20).
+		# 깔개·가죽처럼 가구·칸에 맞춘 판은 그대로(칸보다 길어지면 안 된다)
+		holder.scale = Vector3(k, k / V.SIN_P if FREE_DECALS.has(id) else k, k)
 	else:
 		holder.scale = Vector3(k, k * V.UPRIGHT, k)
 	return holder

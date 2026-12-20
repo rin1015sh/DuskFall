@@ -624,7 +624,7 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float, o: Vector2i) -> void:
 	var rnd := RandomNumberGenerator.new()
 	rnd.seed = hash(Vector3i(c.x, c.y, o.x * 5 + o.y))
-	_quad1("masonry", Vector3(c0.x, y0, c0.z), Vector3(c1.x, y0, c1.z), Vector3(c1.x, y1, c1.z), Vector3(c0.x, y1, c0.z), n, Color(0.3, 0.3, 0.32))
+	_quad1("masonry", Vector3(c0.x, y0, c0.z), Vector3(c1.x, y0, c1.z), Vector3(c1.x, y1, c1.z), Vector3(c0.x, y1, c0.z), n, Color(0.56, 0.57, 0.58))  # 뒤판 = 줄눈: 돌보다 한 단계만 어둡게(2026-12-20 — 0.3은 검은 실선)
 	var along := (c1 - c0).normalized()
 	var bas := Basis(along, Vector3.UP, n)
 	var y := y1
@@ -642,7 +642,7 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 				var ctr := c0.lerp(c1, (t0 + t1) * 0.5) + n * (pro * 0.5 + 0.04)
 				ctr.y = (y + yb) * 0.5
 				var shade := _shade(ctr.y, y0, y1).darkened(rnd.randf_range(0.0, 0.12))
-				_box("masonry", ctr, Vector3((t1 - t0) * 0.5 - 0.02, (y - yb) * 0.5 - 0.02, 0.05 + pro * 0.5), bas, shade, "block_top")
+				_box("masonry", ctr, Vector3((t1 - t0) * 0.5 - 0.008, (y - yb) * 0.5 - 0.008, 0.05 + pro * 0.5), bas, shade, "block_top")
 			t += wdt
 		y = yb
 		row += 1
@@ -655,7 +655,7 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 			if rnd.randf() > 0.12:
 				var ctr := c0.lerp(c1, (t + t1) * 0.5) - n * 0.1
 				ctr.y = y1 + 0.06
-				_box("masonry", ctr, Vector3((t1 - t) * 0.5 - 0.02, 0.07, 0.2), bas, Color.WHITE, "block_top")
+				_box("masonry", ctr, Vector3((t1 - t) * 0.5 - 0.008, 0.07, 0.2), bas, Color.WHITE, "block_top")
 			t = t1
 	if y1 - y0 >= 1.5 and rnd.randf() < 0.12:
 		var hp := c0.lerp(c1, rnd.randf_range(0.2, 0.8)) + n * 0.15

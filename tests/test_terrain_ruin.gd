@@ -230,3 +230,21 @@ func test_ruin_rock_tops_grouped() -> void:
 			if is_equal_approx(rt.rock_h(Vector2i(x, y)), rt.rock_h(Vector2i(x + 1, y))):
 				same += 1
 	assert_true(same * 2 > all, "가로 이웃 절반 넘게 같은 높이(%d/%d)" % [same, all])
+
+
+## 칸에 맞추지 않는 눕힌 바닥 무늬는 세로 1/sin P(그림 1도트 = 화면 1도트), 깔개(가구·칸에 맞춘 판)는 그대로(2026-12-20).
+func test_free_decals_stretched() -> void:
+	var K3 := preload("res://scenes/kit/kit3d.gd")
+	var kit: RefCounted = preload("res://scenes/kit/dungeon_kit.gd").open()
+	var a: Node3D = own(K3.make(kit, "footprints", ""))
+	var b: Node3D = own(K3.make(kit, "carpet", ""))
+	assert_near(a.scale.y, 1.0 / 0.7806247498, 0.001, "발자국 펴짐")
+	assert_near(b.scale.y, 1.0, 0.001, "깔개 그대로")
+
+
+## 다리·쌓은 돌 틈(2026-12-20): 홍예 채움·바닥 판석은 틈 없이, 쌓은 돌 뒤판(줄눈)은 검정이 아니다.
+func test_ruin_no_hairline_gaps() -> void:
+	var src := FileAccess.get_file_as_string("res://scenes/battle/ruin_props.gd")
+	assert_true(src.contains("Vector3(w * 0.5, hh, hw)") and src.contains("Vector3(w * 0.5, 0.06, hw + 0.05)"), "다리 조각 틈 없음")
+	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
+	assert_false(tr.contains("Color(0.3, 0.3, 0.32)"), "검은 줄눈 뒤판 없음")

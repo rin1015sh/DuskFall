@@ -72,7 +72,7 @@ func _arch(cx: float, spring: float, z: float, r: float, depth: float, key := "m
 		var rad := Vector3(cos(am), sin(am), 0)
 		var tn := Vector3(-sin(am), cos(am), 0)
 		var c := Vector3(cx, spring, z) + rad * (r + 0.16)
-		var half_t := (r + 0.16) * (a1 - a0) * 0.5 - 0.015
+		var half_t := (r + 0.16) * (a1 - a0) * 0.5 - 0.006
 		_box(key, c, Vector3(half_t, 0.16, depth), Basis(tn, rad, Vector3(0, 0, 1)), Color.WHITE if k != segs / 2 else Color.WHITE.lightened(0.08), key)
 
 
@@ -171,6 +171,8 @@ func _p_frieze(p: Dictionary) -> void:
 
 
 ## 높은 아치 돌다리(동서): 교각·아치 몸통·판돌·난간, 다리 칸 판 높이·밑 물
+## 조각 사이 틈(2026-12-20): 홍예 채움 조각·바닥 판석은 틈 없이 붙인다 — 틈으로 물·배경이 비쳐 곧은 실선이 됐다(이음매는 재질 그림이 맡는다).
+## 난간 돌·홍예 돌은 아주 작은 틈(1도트 안)만.
 func _p_bridge(p: Dictionary) -> void:
 	var zc := float(p["z"])
 	var hw := float(p.get("hw", 0.62))
@@ -200,7 +202,7 @@ func _p_bridge(p: Dictionary) -> void:
 				ya = minf(ya, gy(xm, zc))
 			var hh := (deck - 0.12 - ya) * 0.5
 			if hh > 0.02:
-				_box("masonry", Vector3(xm, ya + hh, zc), Vector3(w * 0.5 - 0.005, hh, hw), bas, Color.WHITE.darkened(0.05), "block_top")
+				_box("masonry", Vector3(xm, ya + hh, zc), Vector3(w * 0.5, hh, hw), bas, Color.WHITE.darkened(0.05), "block_top")
 			x += w
 		if not end_span:
 			_arch(cx, spring, zc + hw - 0.05, r - 0.02, 0.08, "masonry", 9)
@@ -208,10 +210,10 @@ func _p_bridge(p: Dictionary) -> void:
 	var x := xa
 	while x < xb:
 		var w := rnd.randf_range(0.42, 0.62)
-		_box("masonry", Vector3(x + w * 0.5, deck - 0.06, zc), Vector3(w * 0.5 - 0.01, 0.06, hw + 0.05), bas, Color.WHITE, "flag")
+		_box("masonry", Vector3(x + w * 0.5, deck - 0.06, zc), Vector3(w * 0.5, 0.06, hw + 0.05), bas, Color.WHITE, "flag")
 		for side: float in [-1.0, 1.0]:
 			if rnd.randf() < 0.78:
-				_box("masonry", Vector3(x + w * 0.5, deck + 0.14, zc + side * (hw - 0.02)), Vector3(w * 0.5 - 0.02, 0.14, 0.09), bas, Color.WHITE, "block_top")
+				_box("masonry", Vector3(x + w * 0.5, deck + 0.14, zc + side * (hw - 0.02)), Vector3(w * 0.5 - 0.008, 0.14, 0.09), bas, Color.WHITE, "block_top")
 		x += w
 	for px: float in p.get("ivy", []):
 		for k in 4:
