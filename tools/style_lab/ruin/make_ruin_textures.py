@@ -407,16 +407,25 @@ def sand(size=64):
 KIT_FLOORS = os.path.join(ROOT, "..", "..", "..", "assets", "pixel_kit", "floors.webp")
 
 
+KIT_MIX = {"grass": 0.35, "grass_dry": 0.55}  # 키트 풀 비율(마른 풀은 노랑 얼룩이 튀어 더 많이)
+
+
 def kit_grass():
-    """게임 풀 = 원래 쓰던 키트 바닥 그림(도트 변환본 floors.webp, 2026-12-19).
-    키트 칸 그림은 256도트 = 4칸에 2×2 도트라 반으로 줄이면 32도트/칸. 두 갈래(a·b)를 a b / b a로 붙여 256 = 8칸."""
+    """게임 풀 = 새로 그린 풀 다발(grass·grass_dry)에 원래 쓰던 키트 바닥 그림을 KIT_MIX만큼, 8색으로 다시 모음(2026-12-20).
+    키트(도트 변환본 floors.webp ground_grass a·b·dry)는 256도트 = 4칸에 2×2 도트라 반으로 줄이면 32도트/칸 — a b / b a로 붙여 256 = 8칸.
+    풀 다발만이면 자글자글, 키트만이면 유적 돌과 따로 논다(사용자 2026-12-19·20)."""
     im = Image.open(KIT_FLOORS).convert("RGB")
     fr = lambda x, y: im.crop((x, y, x + 256, y + 256)).resize((128, 128), Image.NEAREST)
     for name, a, b in [("grass", (1280, 768), (1536, 768)), ("grass_dry", (1792, 768), (1792, 768))]:
         fa, fb = fr(*a), fr(*b)
         t = Image.new("RGB", (256, 256))
         t.paste(fa, (0, 0)); t.paste(fb, (128, 0)); t.paste(fb, (0, 128)); t.paste(fa, (128, 128))
-        t.convert("RGBA").save(os.path.join(OUT, name + ".png"))
+        path = os.path.join(OUT, name + ".png")
+        u = np.asarray(Image.open(path).convert("RGB"), np.float32)
+        w = KIT_MIX[name]
+        m = u * (1 - w) + np.asarray(t, np.float32) * w
+        q = Image.fromarray(m.astype(np.uint8)).quantize(8, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        q.convert("RGBA").save(path)
 
 
 def flat(name, c):
