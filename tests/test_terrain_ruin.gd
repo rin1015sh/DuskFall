@@ -168,3 +168,33 @@ func test_dressed_map_blocks() -> void:
 			imp[Vector2i(int(fl["cell"][0]), int(fl["cell"][1]))] = true
 	for c: Array in art["ruin_block"]:
 		assert_true(imp.has(Vector2i(int(c[0]), int(c[1]))), "소품 칸 %s 막힘" % [c])
+
+
+## 계단꼴(대각) 절벽 곁 평지 칸은 네모 하나(_uniform9)로 그리지 않는다 — 네 꼭짓점 중 이웃이 깎는 꼭짓점이 있으면
+## 안 깎인 네모와 틈이 나 배경이 비쳤다(2026-12-20 절벽 마루 검은 화살촉).
+func test_ruin_uniform_quad_checks_all_corners() -> void:
+	var g := make_grid(["......", "......", "......", "......", "......", "......"], "grass")
+	for y in 6:
+		for x in range(y, 6):
+			g.set_height(Vector2i(x, y), 2)  # 오른쪽 위가 높은 계단꼴
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false}})
+	var rt: RefCounted = view.ruin_t
+	rt._prep(Rect2i(0, 0, 6, 6).grow(2))
+	var c := Vector2i(3, 2)  # 높은 칸: (c.x, c.y+1) 꼭짓점 둘레에 낮은 칸 (2,2)가 있다
+	assert_false(rt._same_around(Vector3(c.x, 0, c.y + 1.0)), "아래 왼 꼭짓점은 깎인다")
+	assert_false(rt._uniform9(c), "깎이는 꼭짓점이 있으면 네모 하나로 그리지 않는다")
+	assert_true(rt._uniform9(Vector2i(5, 0)) or not rt._same_around(Vector3(6, 0, 0)), "가장자리 칸은 경계 처리 그대로")
+
+
+## 환경 재질 생성기(tools/art/make_env_textures.py) 결과: 바닥·벽 재질은 256도트(8칸) 이음매 없는 판.
+func test_env_textures_size() -> void:
+	for k: String in ["flag", "cobble", "grass", "grass_dry", "moss", "dirt", "rock_top", "rock", "masonry"]:
+		var tex: Texture2D = load(TerrainRuin.TEX_DIR + k + ".png")
+		assert_true(tex != null, k)
+		assert_eq(tex.get_width(), 256, k)
+		assert_eq(tex.get_height(), 256, k)

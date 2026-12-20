@@ -22,6 +22,10 @@ const SCATTER := {
 const SCATTER_EDGE := 1.2
 const DECOR_KIT := "res://assets/pixel_decor/kit.json"
 const RUIN_SCATTER := 0.4  # 유적 지형 맵 흩뿌림 배율
+## 바닥 디테일 소품(맵 도형 층 scatter의 안 막는 것 중): 유적 맵 넓은 바닥 가운데서는 RUIN_OPEN_K만 남긴다
+const GROUND_DETAIL := ["grass_tall", "flowers", "weeds", "gravel", "footprints", "straw_scatter", "fallen_leaves", "moss_patch",
+	"drag_marks", "drift", "scorch", "scorch_mark", "ash_pile", "mushroom", "toadstool", "roots", "rope_crossing", "rubble", "bones", "cattail", "reed_thorn"]
+const RUIN_OPEN_K := 0.2  # 유적 맵 디테일 위계(2026-12-20 그래픽 재정립 D): 걷는 넓은 바닥 가운데는 흩뿌림 1/5 — 벽·절벽·높이 차·다른 바닥 곁에 모은다
 
 var mv: MapView3D
 
@@ -54,8 +58,12 @@ func _batch_decor(into: Node3D = null) -> void:
 ## 한 번만: 소품(맵 데이터 art.props)
 func _build_props() -> void:
 	mv._prof("")
+	var ruin := String(mv.art().get("terrain", "")) == "ruin"
 	for p: Dictionary in mv.art().get("props", []) + MapStamps.props(mv.map) + (mv._table.get("props", []) as Array):
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
+		if ruin and bool(p.get("scatter", false)) and String(p["id"]) in GROUND_DETAIL and mv.grid.in_bounds(cell) \
+				and mv._rand(cell, Vector2i(5, 5), 131) >= RUIN_OPEN_K and not _near_feature(cell, mv._floor_id(cell)):
+			continue  # 디테일 위계: 걷는 넓은 바닥 가운데 바닥 디테일은 솎는다
 		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0))})
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		mv.sorted.add_child(node)
@@ -223,6 +231,7 @@ func _decor(dk: RefCounted, id: String, v: String, flip: bool, pos: Vector3, tin
 ## 절벽 위 가장자리·아래 발치에 풀·바위를 흩는다(칸·방향으로 정한 난수 — 매번 같은 배치).
 ## 오르기 지점·물체·맵 이동 칸은 비운다.
 func _build_cliff_decor() -> void:
+	var ruin := String(mv.art().get("terrain", "")) == "ruin"
 	var busy := {}
 	for o: Variant in mv.map.get("objects", []) + mv.map.get("transitions", []) + mv.map.get("spawns", []):
 		if o is Dictionary and (o as Dictionary).has("cell"):
@@ -279,6 +288,21 @@ func _build_climb_art() -> void:
 			node.scale = Vector3(1.0, V.UPRIGHT * k, 1.0)
 
 
+## 칸 둘레 2칸 안에 벽·높이 차, 1칸 안에 막힘·다른 바닥이 있나(디테일을 모을 자리 — 걷는 넓은 바닥 가운데가 아님)
+func _near_feature(c: Vector2i, fid: String) -> bool:
+	var h: int = mv.grid.height(c)
+	for dy in range(-2, 3):
+		for dx in range(-2, 3):
+			var n := c + Vector2i(dx, dy)
+			if not mv.grid.in_bounds(n):
+				return true
+			if mv.grid.has_flag(n, "wall") or mv.grid.height(n) != h:
+				return true
+			if maxi(absi(dx), absi(dy)) <= 1 and (mv.grid.has_flag(n, "impassable") or mv._floor_id(n) != fid):
+				return true  # 다른 바닥·막힘은 바로 곁(1칸)만 — 길가 2칸 띠까지 넣으면 들판 대부분이 '곁'이 된다
+	return false
+
+
 ## 흩뿌림: 칸마다 정한 난수(매번 같은 배치)로 칸 안 아무 데나. 벽·물체·맵 이동·오르기 칸·가파른 곳·소품 칸은 비운다.
 func _build_scatter() -> void:
 	var dk: RefCounted = DungeonKit.open(DECOR_KIT)
@@ -290,6 +314,7 @@ func _build_scatter() -> void:
 		table.merge(over, true)
 	# 유적 지형 맵은 재질에 풀 무리가 그려져 있어 흩뿌림을 줄인다(같은 잔풀 판이 되풀이돼 자글거림 — 2026-12-20)
 	var mul := float(mv.art().get("scatter_density", RUIN_SCATTER if String(mv.art().get("terrain", "")) == "ruin" else 1.0))
+	var ruin := String(mv.art().get("terrain", "")) == "ruin"
 	var busy := {}
 	for o: Variant in mv.map.get("objects", []) + mv.map.get("transitions", []) + mv.map.get("spawns", []):
 		if o is Dictionary and (o as Dictionary).has("cell"):
@@ -310,6 +335,8 @@ func _build_scatter() -> void:
 			if mv.grid.in_bounds(nb) and not mv.grid.has_flag(nb, "wall") and mv._floor_id(nb) != fid and mv.grid.height(nb) == mv.grid.height(c):
 				edge += Vector2(d)
 		var want := float(row[0]) * mul
+		if ruin and not _near_feature(c, fid):
+			want *= RUIN_OPEN_K
 		var grassy := fid.contains("grass") or fid.contains("meadow") or fid.contains("thicket")
 		if grassy and edge != Vector2.ZERO:
 			want += SCATTER_EDGE * mul

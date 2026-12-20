@@ -178,6 +178,24 @@ func test_scatter_rules() -> void:
 	assert_true(cells.size() > 20, "숲이 생긴다(%d)" % cells.size())
 
 
+## 막지 않는 scatter 소품은 그림 표시 scatter = true(유적 맵 디테일 위계가 넓은 바닥에서 솎는다 — 2026-12-20), 막는 소품엔 없다.
+func test_scatter_marks_ground_detail() -> void:
+	var layers := [
+		{"type": "scatter", "props": [["grass_tall", 1, "a"]], "density": 0.9, "min_gap": 1, "block": false},
+		{"type": "scatter", "props": [["tree_pine", 1, "a"]], "density": 0.5, "min_gap": 3, "block": true}]
+	var t: Dictionary = MapShapes._bake(_shape_map(layers), {})
+	var soft := 0
+	var hard := 0
+	for p: Dictionary in t["props"]:
+		if String(p["id"]) == "grass_tall":
+			assert_true(bool(p.get("scatter", false)), "잔풀 = 표시")
+			soft += 1
+		else:
+			assert_false(p.has("scatter"), "막는 나무 = 표시 없음")
+			hard += 1
+	assert_true(soft > 0 and hard > 0, "둘 다 놓임 %d %d" % [soft, hard])
+
+
 ## 시범 맵 forest_ford: 격자로 읽히고, 시작 자리에서 모든 생물·구역에 걸어서 닿는다(고원은 오르기 지점으로).
 func test_forest_ford_reachable() -> void:
 	var map: Dictionary = _db().get_entry("map", "forest_ford")

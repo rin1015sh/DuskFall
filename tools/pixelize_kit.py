@@ -34,6 +34,7 @@ TREE_LIFT = {"tree_pine": 1.3}
 LEAF_C = {"tree_broadleaf": "broad", "tree_thorn": "broad", "tree_giant": "broad", "bush": "broad", "tree_pine": "needle"}
 LEAF_C_SKIP = ("dead", "bare")  # 잎이 없는 변형(여러 장 움직이는 변형도 건너뜀 — frame_modes)
 LEAF_C_LIFT = {"tree_pine": 1.25}
+LEAF_Q = [0.12, 0.36, 0.64, 0.88]  # 잎 큰 명암 분위(5단 — 2026-12-20 잎 덩이)
 rng = np.random.default_rng(7)
 
 
@@ -307,6 +308,45 @@ def _blur(a, r):
     return a
 
 
+def _paint_clumps(out_lv, mass_lv, leaf, near_leaf, kind, r2, cx, rx, NR):
+    # 잎 덩이(2026-12-20 그래픽 재정립 D): 3~5도트 작은 잎을 3도트마다 찍던 것(수관 전체가 같은 굵기의 자글거림 — 위계 없음)을
+    # 둥근 잎 덩이(반지름 3~6도트, 가장자리 물결)로 — 덩이마다 위·왼쪽 초승달 밝은 면 +1, 아래·오른쪽 테 그늘 −1, 몸은 큰 명암 단.
+    # 뒤(위)부터 그려 앞(아래) 덩이가 덮는다 — 덩이 사이 틈은 큰 명암보다 두 단 어두운 바탕(깊이).
+    # 바늘잎(침엽수)은 납작한 층(가로로 긴 덩이, 아래로 처짐)으로.
+    H2, W2 = leaf.shape
+    ys, xs = np.nonzero(leaf)
+    r = float(np.clip(rx / 4.2, 3.0, 6.0))
+    needle = kind == "needle"
+    ex, ey = (1.5, 0.6) if needle else (1.0, 0.85)
+    step_x, step_y = r * ex * 1.25, r * ey * 1.35
+    cand = []
+    for gy in np.arange(ys.min() - r * 0.3, ys.max() + 1, step_y):
+        row_off = (r2.random() * 0.5 + (0.5 if int(gy / step_y) % 2 else 0.0)) * step_x
+        for gx in np.arange(-row_off, W2, step_x):
+            y = int(round(gy + r2.uniform(-0.3, 0.3) * step_y))
+            x = int(round(gx + r2.uniform(-0.3, 0.3) * step_x))
+            if 0 <= y < H2 and 0 <= x < W2 and leaf[y, x]:
+                cand.append((y, x, r * r2.uniform(0.8, 1.15), r2.uniform(0, 6.283), int(r2.integers(4, 7))))
+    cand.sort(key=lambda c: c[0])  # 아래 덩이가 앞
+    yy, xx = np.mgrid[0:H2, 0:W2]
+    for (y, x, rr, ph, k) in cand:
+        dx = (xx - x) / (rr * ex)
+        dy = (yy - y) / (rr * ey)
+        if needle:
+            dy = dy - 0.25 * dx * dx  # 가지 끝이 처진 층
+        ang = np.arctan2(dy, dx)
+        d = np.hypot(dx, dy) / (1.0 + 0.14 * np.sin(k * ang + ph))
+        m = (d < 1.0) & near_leaf
+        if not m.any():
+            continue
+        base = int(np.clip(mass_lv[y, x], 0, NR - 2))
+        lit = (-0.62 * dx - 0.78 * dy) / np.maximum(d, 1e-3)
+        lv = np.full(out_lv.shape, base)
+        lv = np.where((lit > 0.45) & (d > 0.42), base + 1, lv)
+        lv = np.where((lit < -0.35) & (d > 0.62), base - 1, lv)
+        out_lv[m] = np.clip(lv[m], 0, NR - 1)
+
+
 def leaf_c(img, kind, cls, lift, seed):
     # img: 원본 조각 float RGBA(0~1). 돌려줌: (잎 칸 bool, 잎 색 rgb) 모두 반 크기.
     h, w, _ = img.shape
@@ -339,20 +379,22 @@ def leaf_c(img, kind, cls, lift, seed):
     vmax = np.where(lm, lum, -np.inf).max((1, 3))
     leaf_l = np.where(vmax - vmin > 0.086, vmin * 0.6 + vmean * 0.4, vmean)
     leaf_l = np.where(leaf, leaf_l, 0.0)
-    # 잎 색 계단(7단): 잎 밝기 분위마다 원본 잎 색 평균 → 어두운 쪽 차갑게·밝은 쪽 따뜻하게
+    # 잎 색 계단(NR단 — 2026-12-20 그래픽 재정립: 7 → 5단, 잎 덩이마다 밝은 면·몸·그늘 셋이면 된다):
+    # 잎 밝기 분위마다 원본 잎 색 평균 → 어두운 쪽 차갑게·밝은 쪽 따뜻하게
     col = np.where(lm[..., None], rgb, 0).sum((1, 3)) / np.maximum(lm.sum((1, 3)), 1)[..., None]
-    qs = np.quantile(leaf_l[leaf], [0.08, 0.22, 0.42, 0.62, 0.8, 0.94])
+    NR = len(LEAF_Q) + 1
+    qs = np.quantile(leaf_l[leaf], LEAF_Q)
     lvl_all = np.searchsorted(qs, leaf_l)
     lab = oklab(np.clip(col[leaf], 0, 1))
     li = lvl_all[leaf]
-    ramp = np.zeros((7, 3))
-    for k in range(7):
+    ramp = np.zeros((NR, 3))
+    for k in range(NR):
         m = li == k
         ramp[k] = np.median(lab[m], 0) if m.any() else (ramp[k - 1] if k else lab.mean(0))
     ramp[:, 0] = np.maximum.accumulate(ramp[:, 0])  # 밝기는 단마다 오르게
     ramp[:, 0] = np.minimum(ramp[:, 0] * lift + (0.03 if lift > 1 else 0.0), 0.92)
-    for k in range(7):
-        t = (k - 3) / 3.0
+    for k in range(NR):
+        t = (k - (NR - 1) / 2) / ((NR - 1) / 2)
         chroma = np.clip(np.hypot(ramp[k, 1], ramp[k, 2]) / 0.04, 0, 1)  # 눈·회색은 색을 틀지 않는다
         ramp[k, 1] += 0.003 * t * chroma
         ramp[k, 2] += 0.009 * t * chroma
@@ -360,7 +402,6 @@ def leaf_c(img, kind, cls, lift, seed):
     L = ramp[:, 0]
     ramp[:, 0] = L.mean() + (L - L.mean()) * 1.08
     ramp_rgb = np.clip(from_oklab(ramp), 0, 1)
-    NR = 7
     # 큰 명암 = 원본 밝기를 흐리게 + 북서쪽 빛 공 음영
     blur = _blur(np.where(leaf, leaf_l, np.where(leaf, 0, leaf_l[leaf].mean())), 3)
     ys, xs = np.mgrid[0:H2, 0:W2]
@@ -373,30 +414,8 @@ def leaf_c(img, kind, cls, lift, seed):
     out_lv = np.where(leaf, np.maximum(0, mass_lv - 2), -1)
     top_y, bot_y = ys[leaf].min(), ys[leaf].max()
     r2 = np.random.default_rng(seed)
-    shapes = LEAVES_NEEDLE if kind == "needle" else LEAVES_BROAD
-    step = 3
-    cand = []
-    for gy in range(top_y - 2, bot_y + 2, step):
-        for gx in range(0, W2, step):
-            y = gy + int(r2.integers(0, step)) + (1 if (gx // step) % 2 else 0)
-            x = gx + int(r2.integers(0, step))
-            if 0 <= y < H2 and 0 <= x < W2 and leaf[y, x]:
-                fl = (x < cx) if kind == "needle" else bool(r2.random() < 0.5)
-                cand.append((y, x, int(r2.integers(0, len(shapes))), fl, int(r2.integers(1, 256))))
-    cand.sort(key=lambda c: c[0])  # 아래 잎이 앞
     near_leaf = leaf | np.roll(leaf, -1, 0) | np.roll(leaf, 1, 1)
-    for (y, x, sh, fl, _ph) in cand:
-        lv = mass_lv[y, x]
-        for py, row in enumerate(shapes[sh]):
-            rr = row[::-1] if fl else row
-            for px, ch in enumerate(rr):
-                if ch == "0":
-                    continue
-                yy, xx = y + py - 1, x + px - 1
-                if not (1 <= yy < H2 - 1 and 1 <= xx < W2 - 1) or not near_leaf[yy, xx]:
-                    continue
-                c = lv + (1 if ch == "2" else -1 if ch == "3" else 0)
-                out_lv[yy, xx] = int(np.clip(c, 0, NR - 1))
+    _paint_clumps(out_lv, mass_lv, leaf, near_leaf, kind, r2, cx, rx, NR)
     # 바깥 오른쪽·아래 테는 한 단 어둡게(제 색 외곽선)
     m = out_lv >= 0
     edge = m & (~np.roll(m, -1, 1) | ~np.roll(m, -1, 0))

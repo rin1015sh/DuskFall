@@ -544,6 +544,8 @@ static func _layer_scatter(t: Dictionary, layer: Dictionary, li: int, map: Dicti
 		var pr2 := {"id": String(row[0]), "at": [c.x, c.y], "flip": rand(c.x, c.y, int(t["seed"]) + 211) < 0.5}
 		if row.size() > 2:
 			pr2["v"] = String(row[2])
+		if not block:
+			pr2["scatter"] = true  # 안 막는 흩뿌림(그림만 — 화면이 디테일 위계로 솎을 수 있다, map_decor GROUND_DETAIL)
 		t["props"].append(pr2)
 		placed.append(c)
 		if block:

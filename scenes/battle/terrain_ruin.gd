@@ -309,8 +309,11 @@ func _same_around(p: Vector3) -> bool:
 	return true
 
 
+## 네 꼭짓점 모두 봐야 한다(2026-12-20): 두 대각 꼭짓점만 보면 계단꼴 절벽 곁 칸의 다른 두 꼭짓점이 이웃 칸에서는 깎여(_round_corner)
+## 안 깎인 네모와 사이에 가는 세모 틈이 나 배경(검정)이 비쳤다 — 절벽 마루·발치의 검은 화살촉
 func _uniform9(c: Vector2i) -> bool:
-	return _same_around(Vector3(c.x + 1.0, 0, c.y + 1.0)) and _same_around(Vector3(c.x, 0, c.y))
+	return _same_around(Vector3(c.x + 1.0, 0, c.y + 1.0)) and _same_around(Vector3(c.x, 0, c.y)) \
+		and _same_around(Vector3(c.x + 1.0, 0, c.y)) and _same_around(Vector3(c.x, 0, c.y + 1.0))
 
 
 func disp(p: Vector3) -> Vector3:

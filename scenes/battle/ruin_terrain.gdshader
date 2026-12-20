@@ -49,7 +49,7 @@ float vnoise(vec2 p) {
 }
 
 // 넓은 얼룩(2026-12-20): 8칸마다 되풀이되는 재질 무늬가 안 보이게 세계 좌표 큰 얼룩으로 밝기·색을 조금씩 — 도트 4개 덩이로 끊는다
-uniform float macro_k = 0.09;
+uniform float macro_k = 0.0;  // 2026-12-20 그래픽 재정립 C: 끔 — 넓은 얼룩은 재질의 큰 색 덩이가 맡는다(셰이더 얼룩과 겹쳐 6겹 명암)
 vec3 macro_tint(vec3 w) {
 	vec2 p = floor(vec2(w.x, dot(w, SCR_V)) * 8.0) / 8.0;  // 화면 도트 4개 덩이
 	float a = vnoise(p / 9.0) * 0.65 + vnoise(p / 23.0 + 17.0) * 0.35;

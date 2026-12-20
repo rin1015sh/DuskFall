@@ -1,0 +1,409 @@
+"""환경 재질 다시 그리기(2026-12-20 그래픽 재정립 B) — 바닥·벽 재질을 '덩이 먼저, 디테일은 드물게' 규칙으로.
+
+python3 tools/art/make_env_textures.py [--out assets/ruin_tex] [--sheet <미리보기.png>]
+
+그리는 공간: 화면 도트(유적 재질은 카메라 보는 방향 투영 — ruin_terrain.gdshader SCR_V). 바닥은 1칸 = 32 × 25도트라
+둥근 돌은 세로로 눌러(0.78) 그리고, 벽 면은 1유닛 = 20줄이라 돌 단 높이 10줄 = 반 유닛.
+
+규칙(docs/art/ART_DIRECTION.md 2절 '환경 재질 규칙'):
+- 넓은 면은 큰 색 덩이(3~6칸) 2~3단계 — 가까운 단계끼리만. 홀로 선 1도트·잔 점무늬 없음(덩이 다듬기 majority).
+- 돌은 크기 고르게(로이드 완화), 명도는 2가지(바탕 70%·밝은 돌 30%), 틈은 바탕보다 한 단계만 어둡게 1도트 + 아래쪽 1도트(돌 두께).
+  손상(금)·이끼는 일부 돌에만(8%·6%).
+- 풀은 날 3~5개 군집으로 칸마다 0.5개쯤, 꽃은 아주 드물게. 흙 자갈도 드물게.
+- 쌓은 돌 벽: 단(줄)이 먼저 읽히게 — 돌마다 윗줄 1도트 밝게, 줄눈 한 단계 어둡게, 넓은 얼룩(풍화)은 여러 돌에 걸쳐 한 단계.
+나뭇잎 판·담쟁이·나무껍질·새긴 돌은 tools/style_lab/ruin/make_ruin_textures.py 그대로.
+"""
+import os
+import sys
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "assets", "ruin_tex")
+if "--out" in sys.argv:
+    OUT = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
+N = 256  # 8칸 폭(바닥은 세로 10.25칸)
+FLOOR_SY = 1.0 / 0.780625  # 바닥: 화면 세로 1도트 = 세계 1/24.98 — 둥근 돌을 화면에서 눌러 그림
+
+
+def hx(c):
+    c = c.lstrip("#")
+    return np.array([int(c[i:i + 2], 16) for i in (0, 2, 4)], np.uint8)
+
+
+def pal(*cs):
+    return np.stack([hx(c) for c in cs])
+
+
+# 재질 팔레트(번호 = 쓰임). 단계 차이를 작게 — 넓은 면이 조용하도록
+P = {
+    "flag": pal("#535b53", "#77806f", "#848b7a", "#5c6f36", "#4b5d2e", "#6a6f63"),     # 틈·바탕·밝은 돌·이끼·이끼 그늘·금 둘레
+    "cobble": pal("#4b4741", "#6d695f", "#7a766a", "#56663a", "#46552f", "#625e55"),
+    "rock_top": pal("#3a3e40", "#55595a", "#616462", "#4f6630", "#40552a", "#4b4f50"),
+    "grass": pal("#3b4b26", "#4a5a2b", "#53642f", "#5b6c33", "#6d7d3a", "#86944a", "#b8a65a", "#a77a6a"),  # 그늘·어두운 덩이·바탕·밝은 덩이·날·끝·꽃1·꽃2
+    "grass_dry": pal("#6b5f31", "#857840", "#918346", "#9d8e4c", "#ad9d56", "#c2b06a", "#5f6e33", "#535f2d"),  # … 초록 덩이·초록 그늘
+    "moss": pal("#2f4426", "#3e5329", "#465e2e", "#4d6631", "#5c7737", "#6f8a40", "#a49a58", "#000000"),
+    "dirt": pal("#46392c", "#564736", "#5e4e3a", "#665540", "#8a7a5e", "#77664c", "#4e4032"),  # 그늘·어두운·바탕·밝은·자갈 위·자갈·자갈 그늘
+    "rock": pal("#2b2e31", "#3c4043", "#4a4e50", "#55585a", "#666866", "#43474a"),  # 틈·그늘·바탕·밝은·턱 빛·풍화
+    "masonry": pal("#4a5249", "#737b6c", "#7c8474", "#8c9484", "#5a6e35", "#4a5b2d", "#6a7263"),  # 줄눈·바탕·밝은 돌·윗줄 빛·이끼·이끼 그늘·풍화
+}
+
+
+# ── 바탕 도구 ─────────────────────────────────────
+
+def fbm(cells, seed, octaves=2, n=N):
+    """감기는 값 잡음 0~1(cells = 그림 폭에 든 잡음 칸 수 — 작을수록 덩이가 크다)."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((n, n), np.float32)
+    amp, tot, c = 1.0, 0.0, cells
+    for _ in range(octaves):
+        g = rng.random((c, c)).astype(np.float32)
+        t = np.arange(n) * c / n
+        i0 = np.floor(t).astype(int)
+        f = t - i0
+        f = f * f * (3 - 2 * f)
+        i1 = (i0 + 1) % c
+        a = g[i0][:, i0] * (1 - f)[None, :] + g[i0][:, i1] * f[None, :]
+        b = g[i1][:, i0] * (1 - f)[None, :] + g[i1][:, i1] * f[None, :]
+        out += amp * (a * (1 - f)[:, None] + b * f[:, None])
+        tot += amp
+        amp *= 0.5
+        c *= 2
+    out /= tot
+    return (out - out.min()) / max(out.max() - out.min(), 1e-6)
+
+
+def majority(lv, r=1, passes=2):
+    """덩이 다듬기: (2r+1)² 이웃 최빈값으로 — 들쭉날쭉한 경계와 홀로 선 도트를 없앤다."""
+    for _ in range(passes):
+        vals = np.unique(lv)
+        cnt = np.zeros((len(vals),) + lv.shape, np.int16)
+        for dy in range(-r, r + 1):
+            for dx in range(-r, r + 1):
+                sh = np.roll(np.roll(lv, dy, 0), dx, 1)
+                for k, v in enumerate(vals):
+                    cnt[k] += sh == v
+        lv = vals[np.argmax(cnt, 0)]
+    return lv
+
+
+def warp(n, seed, amp=5.0, cells=24):
+    """경계 거칠게: 잔 잡음만큼 자리를 비틀어 읽는다 — 매끈한 곡선(벡터 그림 느낌) 대신 도트 계단 경계."""
+    wx = (fbm(cells, seed + 101, 1) - 0.5) * 2 * amp
+    wy = (fbm(cells, seed + 102, 1) - 0.5) * 2 * amp
+    yy, xx = np.mgrid[0:N, 0:N]
+    return n[(yy + wy.astype(int)) % N, (xx + wx.astype(int)) % N]
+
+
+def blobs(seed, cells, cuts, r=2, passes=3, rough=5.0):
+    """큰 색 덩이: 잡음을 cuts 문턱으로 끊어 0,1,2… 단계, 경계 거칠게, 덩이 다듬기(r=1 — 작은 계단은 남김)."""
+    n = warp(fbm(cells, seed), seed, rough) if rough > 0 else fbm(cells, seed)
+    if rough > 0:
+        r, passes = 1, 2
+    lv = np.zeros((N, N), int)
+    for c in cuts:
+        lv += n > c
+    return majority(lv, r, passes)
+
+
+def stones(n, seed, sy=1.0, sx=1.0, relax=3):
+    """고른 크기 돌(감기는 보로노이 + 로이드 완화): (돌 번호, 경계까지 거리)."""
+    rng = np.random.default_rng(seed)
+    g = int(round(np.sqrt(n)))
+    pts = np.array([((i + 0.5 + (rng.random() - 0.5) * 0.8) / g, (j + 0.5 + (rng.random() - 0.5) * 0.8) / g)
+                    for j in range(g) for i in range(g)], np.float32)
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / N
+    for it in range(relax + 1):
+        b1 = np.full((N, N), 9.0, np.float32)
+        b2 = np.full((N, N), 9.0, np.float32)
+        idx = np.zeros((N, N), int)
+        for k, (px, py) in enumerate(pts):
+            for ox in (-1, 0, 1):
+                for oy in (-1, 0, 1):
+                    d = np.sqrt(((xx - px - ox) * sx) ** 2 + ((yy - py - oy) * sy) ** 2)
+                    m = d < b1
+                    b2 = np.where(m, b1, np.minimum(b2, d))
+                    idx = np.where(m, k, idx)
+                    b1 = np.where(m, d, b1)
+        if it == relax:
+            break
+        for k in range(len(pts)):  # 감기는 무게중심(원 평균)
+            m = idx == k
+            if m.any():
+                for ax, src in ((0, xx), (1, yy)):
+                    a = src[m] * 2 * np.pi
+                    pts[k, ax] = (np.arctan2(np.sin(a).mean(), np.cos(a).mean()) / (2 * np.pi)) % 1.0
+    return idx, (b2 - b1) * N / max(sx, sy)
+
+
+def paint(lv, p):
+    return p[np.clip(lv, 0, len(p) - 1)]
+
+
+def save(name, rgb, sheet):
+    Image.fromarray(rgb.astype(np.uint8), "RGB").convert("RGBA").save(os.path.join(OUT, name + ".png"))
+    sheet.append((name, rgb))
+
+
+def joints(idx, edge, lv, joint):
+    """틈 1도트 + 돌 아래쪽 1도트(두께 그늘) — 같은 한 색."""
+    gap = edge < 1.0
+    below = (np.roll(idx, -1, 0) != idx) | (np.roll(idx, -2, 0) != idx) & (edge < 2.2)
+    return np.where(gap | below, joint, lv)
+
+
+def accents(idx, lv, edge, seed, moss_p, crack_p, moss=(3, 4), crack=0):
+    """일부 돌에만 이끼(돌 한쪽 덩이)·금(짧은 꺾은선)."""
+    rng = np.random.default_rng(seed)
+    k = idx.max() + 1
+    mo = rng.random(k) < moss_p
+    cr = (rng.random(k) < crack_p) & ~mo
+    mn = fbm(16, seed + 1)
+    on = mo[idx] & (mn > 0.45) & (edge > 1.5)
+    lv = np.where(on, np.where(mn > 0.7, moss[0], moss[1]), lv)
+    for s in np.nonzero(cr)[0]:
+        ys, xs = np.nonzero(idx == s)
+        if len(ys) < 40:
+            continue
+        cy, cx = int(ys.mean()), int(xs.mean())
+        x, y = cx - 4, cy
+        for _ in range(9):
+            if edge[y % N, x % N] > 2.0:
+                lv[y % N, x % N] = crack
+            x += 1
+            y += int(rng.integers(-1, 2)) if rng.random() < 0.5 else 0
+    return lv
+
+
+def ticks(lv, seed, density, step, ok, zone_cut=0.45):
+    """풀·흙 결: 2도트 세로 자국(그 자리 덩이보다 step 단계 — 덩이 색 표 안에서)을 넓은 잡음 마스크 안에만 드문드문.
+    자국끼리 붙지 않게(이웃 2도트 비움) — 점무늬가 아니라 '결'로 읽히게 위아래 짝."""
+    rng = np.random.default_rng(seed)
+    zone = fbm(4, seed + 7) > zone_cut
+    cnt = int(N * N * density)
+    for _ in range(cnt):
+        x, y = int(rng.integers(0, N)), int(rng.integers(0, N))
+        if not (zone[y, x] and ok[y, x] and ok[(y - 1) % N, x]):
+            continue
+        v = lv[y, x] + step
+        if v < 0:
+            continue
+        lv[y, x] = v
+        lv[(y - 1) % N, x] = v
+    return lv
+
+
+def clumps(lv, seed, count, blade, tip, shadow, ok, hmin=2, hmax=4):
+    """풀 군집: 날 3~5개(1도트 폭·2~4줄, 가운데가 높게) + 밑동 그늘 줄. ok = 놓아도 되는 곳."""
+    rng = np.random.default_rng(seed)
+    placed = []
+    tries = 0
+    while len(placed) < count and tries < count * 20:
+        tries += 1
+        x, y = int(rng.integers(0, N)), int(rng.integers(0, N))
+        if not ok[y, x] or any(min(abs(x - a), N - abs(x - a)) < 10 and min(abs(y - b), N - abs(y - b)) < 8 for a, b in placed):
+            continue
+        placed.append((x, y))
+        nb = int(rng.integers(3, 6))
+        xs = sorted(rng.choice(np.arange(-3, 4), nb, replace=False))
+        for i, ox in enumerate(xs):
+            h = hmax - abs(ox) // 2 - int(rng.integers(0, 2))
+            h = max(hmin, min(hmax, h))
+            lean = int(np.sign(ox)) if abs(ox) >= 2 and rng.random() < 0.6 else 0
+            for t in range(h):
+                xx = (x + ox + (lean if t >= h - 1 else 0)) % N
+                lv[(y - t) % N, xx] = tip if (t == h - 1 and h == hmax and i % 2 == 0) else blade
+        for ox in range(xs[0] - 1, xs[-1] + 2):
+            lv[(y + 1) % N, (x + ox) % N] = shadow
+    return lv
+
+
+def mounds(lv, seed, count, ok, up=1, rim=-1):
+    """풀 둔덕(원래 키트 풀 그림의 결 — 사용자 결정 2026-12-19 '원래 쓰던 것과 같은 느낌'): 가로로 긴 둥근 덩이(8~16 × 4~7도트)를
+    둘레보다 한 단계 밝게, 밑 가장자리 1도트는 한 단계 어둡게(덩이 아래 그늘) — 중간 크기 결이 넓은 풀밭을 비어 보이지 않게.
+    한 단계씩만이라 자글거리지 않는다. 겹치지 않게 간격을 둔다."""
+    rng = np.random.default_rng(seed)
+    out = lv.copy()
+    placed = []
+    tries = 0
+    while len(placed) < count and tries < count * 30:
+        tries += 1
+        x, y = int(rng.integers(0, N)), int(rng.integers(0, N))
+        w, h = int(rng.integers(8, 17)), int(rng.integers(4, 8))
+        if not ok[y, x] or any(min(abs(x - a), N - abs(x - a)) < (w + aw) // 2 + 3 and min(abs(y - b), N - abs(y - b)) < (h + ah) // 2 + 3
+                               for a, b, aw, ah in placed):
+            continue
+        placed.append((x, y, w, h))
+        base = int(lv[y, x])
+        ph = rng.uniform(0, 6.283)
+        for oy in range(-h // 2 - 1, h // 2 + 2):
+            for ox in range(-w // 2 - 1, w // 2 + 2):
+                a = np.arctan2(oy, ox)
+                rr = 1.0 + 0.16 * np.sin(3 * a + ph)
+                d = (ox / (w / 2)) ** 2 + (oy / (h / 2)) ** 2
+                if d > rr * rr:
+                    continue
+                yy, xx = (y + oy) % N, (x + ox) % N
+                below = ((ox / (w / 2)) ** 2 + ((oy + 1) / (h / 2)) ** 2) > rr * rr
+                above = ((ox / (w / 2)) ** 2 + ((oy - 1) / (h / 2)) ** 2) > rr * rr
+                out[yy, xx] = base + (rim if (below and oy > 0) else (up + 1 if (above and oy < 0 and abs(ox) < w // 3) else up))
+    return out
+
+
+# ── 재질 ─────────────────────────────────────
+
+def stone_floor(name, n, seed, alt_p, moss_p, crack_p, sheet):
+    p = P[name]
+    idx, edge = stones(n, seed, sy=FLOOR_SY)
+    rng = np.random.default_rng(seed + 5)
+    lv = np.where((rng.random(idx.max() + 1) < alt_p)[idx], 2, 1)
+    # 넓은 풍화 얼룩 — 여러 돌에 걸쳐 바탕 돌만 한 단계 어둡게(돌 하나하나가 따로 튀지 않게 돌 단위로)
+    wear = fbm(3, seed + 9)
+    per_stone = np.array([wear[idx == s].mean() if (idx == s).any() else 0 for s in range(idx.max() + 1)])
+    lv = np.where((per_stone[idx] < 0.22) & (lv == 1), 5, lv)
+    lv = accents(idx, lv, edge, seed + 7, moss_p, crack_p, moss=(3, 4), crack=0)
+    top = (np.roll(idx, 1, 0) != idx) & (edge >= 1.0)  # 돌 윗 가장자리(틈 바로 밑 줄) — 돌 모양이 틈 대신 빛으로 읽히게
+    lv = np.where(top & (lv == 1), 2, lv)
+    lv = np.where(top & (lv == 2) & (np.roll(lv, 1, 0) != 2), 2, lv)
+    lv = joints(idx, edge, lv, 0)
+    save(name, paint(lv, p), sheet)
+
+
+def grass(name, seed, sheet, clump_n=56, flowers=5, mound_n=72):
+    p = P[name]
+    lv = blobs(seed, 4, (0.33, 0.68)) + 1  # 1 어두운·2 바탕·3 밝은 덩이(2~3칸)
+    if name == "grass_dry":
+        green = blobs(seed + 3, 4, (0.7,)) > 0
+        lv = np.where(green, 6, lv)
+    lv = mounds(lv, seed + 8, mound_n, (lv >= 1) & (lv <= 2))  # 1·2 위에 → 밝은 몸 2·3, 밑 그늘 0·1
+    base_ok = (lv >= 1) & (lv <= 3)
+    lv = ticks(lv, seed + 5, 0.03, 1, base_ok & (lv <= 2))   # 밝은 결(어두운·바탕 덩이 위)
+    lv = ticks(lv, seed + 6, 0.02, -1, base_ok & (lv >= 2))  # 어두운 결(바탕·밝은 덩이 위)
+    lv = clumps(lv, seed + 1, clump_n, 4, 5, 0, ok=(lv >= 2) & (lv != 6), hmax=4)
+    if name == "grass_dry":
+        lv = clumps(lv, seed + 2, clump_n // 3, 6, 6, 7, ok=lv == 6, hmax=3)
+    rng = np.random.default_rng(seed + 4)
+    for _ in range(flowers):
+        x, y = int(rng.integers(0, N)), int(rng.integers(0, N))
+        if name == "grass" and lv[y, x] in (1, 2, 3):
+            lv[y, x] = 6 + int(rng.integers(0, 2))
+            lv[(y + 1) % N, x] = 4
+    save(name, paint(lv, p), sheet)
+
+
+def moss(sheet):
+    p = P["moss"]
+    lv = blobs(51, 4, (0.35, 0.7)) + 1
+    lv = ticks(lv, 55, 0.025, 1, (lv >= 1) & (lv <= 2))
+    lv = clumps(lv, 52, 30, 4, 5, 0, ok=lv >= 2, hmax=3)
+    save("moss", paint(lv, p), sheet)
+
+
+def dirt(sheet):
+    p = P["dirt"]
+    lv = blobs(61, 3, (0.32, 0.7)) + 1
+    damp = blobs(65, 9, (0.82,), rough=3.0) > 0  # 중간 크기 어두운 얼룩(밟힌·젖은 곳)
+    lv = np.where(damp & (lv >= 2), lv - 1, lv)
+    lv = ticks(lv, 66, 0.015, 1, (lv >= 1) & (lv <= 2), zone_cut=0.5)
+    rng = np.random.default_rng(62)
+    placed = 0
+    while placed < 16:  # 자갈: 칸 다섯에 하나 꼴, 4~6 × 3 — 윗줄 밝게·몸·아래 그늘 줄
+        x, y = int(rng.integers(0, N)), int(rng.integers(0, N))
+        w = int(rng.integers(4, 7))
+        placed += 1
+        for ox in range(1, w - 1):
+            lv[y % N, (x + ox) % N] = 4
+        for ox in range(w):
+            lv[(y + 1) % N, (x + ox) % N] = 5
+        for ox in range(1, w):
+            lv[(y + 2) % N, (x + ox) % N] = 6
+    save("dirt", paint(lv, p), sheet)
+
+
+def rock_top(sheet):
+    p = P["rock_top"]
+    idx, edge = stones(10, 81, sy=FLOOR_SY)
+    rng = np.random.default_rng(82)
+    lv = np.where((rng.random(idx.max() + 1) < 0.35)[idx], 2, 1)
+    m = blobs(83, 3, (0.66,), r=2) > 0  # 이끼는 넓은 덩이 몇 개
+    lv = np.where(m & (edge > 1.5), np.where(fbm(12, 84) > 0.55, 3, 4), lv)
+    lv = joints(idx, edge, lv, 0)
+    save("rock_top", paint(lv, p), sheet)
+
+
+def rock(sheet):
+    """절벽 면(세운 면 — 1유닛 20줄): 세로로 긴 쪼갠 판, 판 윗줄 턱 빛, 아래 그늘, 틈 한 단계 어둡게."""
+    p = P["rock"]
+    idx, edge = stones(14, 71, sx=2.4, sy=0.8)
+    rng = np.random.default_rng(72)
+    lv = np.where((rng.random(idx.max() + 1) < 0.35)[idx], 3, 2)
+    up = (np.roll(idx, 1, 0) != idx) | (np.roll(idx, 2, 0) != idx)
+    lv = np.where(up & (edge > 0.8), 4, lv)
+    down = (np.roll(idx, -1, 0) != idx) | (np.roll(idx, -2, 0) != idx) | (np.roll(idx, -3, 0) != idx)
+    lv = np.where(down & ~up, 1, lv)
+    st = blobs(73, 2, (0.7,), r=2) > 0  # 넓은 풍화
+    lv = np.where(st & (lv == 3), 5, lv)
+    lv = np.where(edge < 1.0, 0, lv)
+    save("rock", paint(lv, p), sheet)
+
+
+def masonry(sheet):
+    """쌓은 돌(세운 면 — 1유닛 20줄): 단 높이 10줄, 돌 너비 18~30, 단마다 엇갈림. 돌마다 윗줄 빛, 줄눈 아래·오른쪽 1도트."""
+    p = P["masonry"]
+    rng = np.random.default_rng(91)
+    lv = np.zeros((N, N), int)
+    sid = np.zeros((N, N), int)
+    rh, sn = 13, 0
+    for r in range(N // rh + 1):
+        x = -int(rng.integers(0, 14))
+        while x < N:
+            w = int(rng.integers(26, 41))
+            v = 2 if rng.random() < 0.25 else 1
+            for t in range(rh):
+                y = r * rh + t
+                if y >= N:
+                    break
+                for s in range(w):
+                    xi = (x + s) % N
+                    c = v
+                    if t == 0 and 0 < s < w - 2:
+                        c = 3 if v == 2 else 2  # 윗줄 빛: 밝은 돌은 한 단계 더, 바탕 돌은 밝은 돌 색
+                    if t == rh - 1 or s == w - 1:
+                        c = 0
+                    lv[y, xi] = c
+                    sid[y, xi] = sn
+            sn += 1
+            x += w
+    wear = fbm(3, 92)
+    per = np.array([wear[sid == s].mean() if (sid == s).any() else 1 for s in range(sn)])
+    lv = np.where((per[sid] < 0.25) & (lv == 1), 6, lv)
+    mo = rng.random(sn) < 0.1  # 이끼: 돌 열에 하나 — 돌 아래쪽 덩이
+    mn = fbm(16, 93)
+    yy = np.mgrid[0:N, 0:N][0] % rh
+    lv = np.where(mo[sid] & (yy >= 4) & (lv != 0) & (mn > 0.4), np.where(mn > 0.65, 4, 5), lv)
+    save("masonry", paint(lv, p), sheet)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    sheet = []
+    stone_floor("flag", 49, 11, 0.3, 0.06, 0.06, sheet)      # 판석: 1칸 남짓
+    stone_floor("cobble", 196, 21, 0.3, 0.05, 0.0, sheet)    # 박석: 반 칸
+    grass("grass", 31, sheet)
+    grass("grass_dry", 41, sheet, clump_n=44, flowers=0)
+    moss(sheet)
+    dirt(sheet)
+    rock_top(sheet)
+    rock(sheet)
+    masonry(sheet)
+    if "--sheet" in sys.argv:
+        path = sys.argv[sys.argv.index("--sheet") + 1]
+        im = Image.new("RGB", (5 * 520, 2 * 540), (20, 20, 20))
+        for i, (n, rgb) in enumerate(sheet):
+            im.paste(Image.fromarray(rgb.astype(np.uint8)).resize((512, 512), Image.NEAREST), ((i % 5) * 520, (i // 5) * 540))
+        im.save(path)
+    print("환경 재질 %d → %s" % (len(sheet), OUT))
+
+
+if __name__ == "__main__":
+    main()

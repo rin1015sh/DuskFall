@@ -8,6 +8,7 @@ const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const SURROUND_W := 16
 const FloorLinksS := preload("res://scripts/rules/floor_links.gd")
 const SURROUND_BAND := 2.6
+const SURROUND_FLAT := 0.6  # 둘레 너머 나무·바위 명암 폭 줄이기(Kit3D.flatten — 2026-12-20 그래픽 재정립 D 배경 위계)
 const SURROUND_BIOMES := {
 	"forest": {"floor": "", "patch": "floor_dirt",
 		"wall": [["tree_broadleaf", 5, ["a", "b", "c"]], ["tree_pine", 3, ["a", "b"]], ["tree_giant", 0.8, ["a", "b"]], ["boulder_mossy", 1.5, ["a", "b"]]],
@@ -178,6 +179,7 @@ func _build_surround() -> void:
 					var node: Node3D = Kit3D.make(mv.kit, id, v, {"flip": mv._rand(c, Vector2i(6, 6), 83) < 0.5})
 					node.position = Vector3(pt.x, _edge_height(pt), pt.y)
 					Kit3D.tint(node, tint)
+					Kit3D.flatten(node, SURROUND_FLAT)
 					mv.sorted.add_child(node)
 					if not id.begins_with("rock") and not id.begins_with("rubble"):
 						mv._tall_props.append(node)

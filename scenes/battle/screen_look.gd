@@ -17,7 +17,7 @@ const LOOKS := {
 		"pull_palette": RUIN_PALETTE,
 		"light": {"shade": Vector3(0.5, 0.58, 0.62), "shade_ao": Vector3(0.5, 0.56, 0.6), "bounce_tint": Vector3(0.72, 0.74, 0.64),
 			"warm": Vector3(1.0, 0.98, 0.94), "dusk": Vector3(0.9, 0.94, 0.98), "vignette": 0.32,
-			"elev_col": Vector3(0.5, 0.42, 0.38), "elev_pow": 0.8},
+			"elev_col": Vector3(0.32, 0.28, 0.26), "elev_pow": 0.8},  # 2026-12-20 그래픽 재정립 C: 낮은 곳 어둠 줄임(0.5·0.42·0.38 — 숲 바닥이 넓은 검은 판으로 뭉개짐)
 		"line": {"line_dark": 0.36, "crease_dark": 0.66, "line_tint": Vector3(0.96, 1.0, 1.03), "bg_mix": 0.25},
 	},
 	"dusk": {

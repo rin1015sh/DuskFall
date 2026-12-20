@@ -10,6 +10,10 @@ render_mode unshaded, cull_disabled, depth_prepass_alpha, blend_mix;
 
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform vec2 sheet_px = vec2(1.0);
+// 배경 판(맵 둘레 너머 나무·바위 — 2026-12-20 그래픽 재정립 D): 명암 폭을 줄여 엷은 안개 색 쪽으로(디테일 위계 맨 아래 — 노는 칸보다 눈에 안 띄게).
+// 0 = 그대로(맵 안 소품). Kit3D.flatten이 둘레 판에만 다른 재질로 넣는다.
+uniform float flat_k = 0.0;
+uniform vec3 haze = vec3(0.2, 0.24, 0.25);
 
 void vertex() {
 	// BATCH_EXPAND
@@ -21,6 +25,7 @@ void fragment() {
 		discard;
 	}
 	vec4 c = texture(texture_albedo, UV);
-	ALBEDO = kit_tone_of(c.rgb) * COLOR.rgb;
+	vec3 a = kit_tone_of(c.rgb);
+	ALBEDO = mix(a, haze + (a - haze) * 0.45, flat_k) * COLOR.rgb;
 	ALPHA = c.a * COLOR.a;
 }
