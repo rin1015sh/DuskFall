@@ -738,7 +738,9 @@ func _pose_key(name: String, t: float) -> String:
 					n += 1
 		q = "s%d" % n
 	else:
-		q = str(tt)
+		# fps 없는 동작(2026-12-20 최적화): 프레임마다 자세가 달라 화면 안 인형 창을 매 프레임 다시 그렸다(인형마다 그리기 40~70번) —
+		# 서 있기(숨쉬기 1.3도트)는 8박자, 나머지는 15박자로 끊는다(도트 그림이라 그 사이 움직임은 1도트 안)
+		q = "f%d" % int(floorf(tt * (8.0 if nm.begins_with("idle") else 15.0)))
 	return "%s|%s|%s|%.4f|%d" % [nm, q, str(t >= length), _yaw(name, t), facing]
 
 

@@ -309,34 +309,41 @@ func test_ruin_form_shading() -> void:
 	assert_true(tr.contains("var tread_key :=") and tr.contains("_quad1(side_key, _yv(f + sn * w, lo), _yv(b + sn * w, lo)"), "계단 단 구간 옆면")
 
 
-## 절벽 바위 덩이 밭(2026-12-20 다시 — 면 조각 대각선·판 사이 세로 실선 대신 세계 위치 둔덕): 표 범위가 달라도 같은 자리는 같은 값(옆 칸과 이음 없음),
-## 값은 0~0.16, 자리마다 달라 골과 둔덕이 생긴다
-func test_ruin_rock_boulders_continuous() -> void:
-	var ta := TerrainRuin.boulder_table(5, 3.0, 4.0, 0.0, 2.0)
-	var tb := TerrainRuin.boulder_table(5, 3.7, 4.7, 0.5, 3.0)
-	var lo := 1.0
-	var hi := 0.0
-	for k in 12:
-		var s := 3.72 + k * 0.023
-		var y := 0.6 + k * 0.11
-		var a := TerrainRuin.boulder_at(ta, s, y)
-		assert_true(absf(a - TerrainRuin.boulder_at(tb, s, y)) < 1e-5, "같은 자리 같은 둔덕")
-		assert_true(a >= 0.0 and a <= 0.161)
-	for k in 40:
-		var v := TerrainRuin.boulder_at(ta, 3.0 + k * 0.025, 1.0)
-		lo = minf(lo, v)
-		hi = maxf(hi, v)
-	assert_true(hi - lo > 0.04, "골과 둔덕")
+## 절벽 바위 덩이(2026-12-20 최적화 — 그물 격자 22만 삼각형 대신 셰이더): 면은 평평한 사각형 하나씩, UV.x = 면 번호,
+## 덩이 둔덕·그늘은 ruin_terrain.gdshader의 rock_relief가 화소마다 셈. 바위 재질만 relief 켬
+func test_ruin_rock_relief_in_shader() -> void:
+	var sh := FileAccess.get_file_as_string("res://scenes/battle/ruin_terrain.gdshader")
+	assert_true(sh.contains("uniform bool relief") and sh.contains("vec3 rock_relief("), "셰이더 둔덕")
+	assert_true(sh.contains("relief_ao"), "골 그늘")
+	var shader: Shader = load("res://scenes/battle/ruin_terrain.gdshader")
+	assert_true(bool(TerrainRuin.make_mat("rock", shader).get_shader_parameter("relief")), "바위 relief 켬")
+	assert_false(bool(TerrainRuin.make_mat("block_top", shader).get_shader_parameter("relief")), "다른 재질 끔")
+	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
+	assert_true(tr.contains('_quad_uv("rock"'), "평평한 면 사각형")
+	assert_false(tr.contains("boulder_table"), "옛 격자 둔덕 없음")
 
 
-func test_ruin_breaks_dense_at_edges() -> void:
-	var b := TerrainRuin._breaks(0.0, 1.0, 0.0, 1.0, 0.2, 0.25)
-	assert_eq(float(b[0]), 0.0)
-	assert_eq(float(b[-1]), 1.0)
-	for i in b.size() - 1:
-		assert_true(float(b[i + 1]) > float(b[i]))
-	assert_true(float(b[1]) <= 0.07, "어깨 쪽 촘촘")
-	assert_eq(TerrainRuin._breaks(0.5, 0.5005, 0.0, 1.0, 0.2, 0.25).size(), 2)
+## 절벽 삼각형 수: 높이 3 둘레 맵 바위 그물이 칸당 수십 개를 넘지 않는다(격자 시절 칸당 수백)
+func test_ruin_rock_triangle_budget() -> void:
+	var g := make_grid(_ruin_rows(), "grass")
+	for x in 6:
+		g.set_height(Vector2i(x, 0), 3)
+		g.set_height(Vector2i(x, 1), 3)
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false}})
+	var d: Dictionary = view._chunks.get(Vector2i(0, 0), {})
+	var mesh: Mesh = (d["rt_rock"] as MeshInstance3D).mesh
+	var tris := 0
+	for si in mesh.get_surface_count():
+		var arr: Array = mesh.surface_get_arrays(si)
+		var idx = arr[Mesh.ARRAY_INDEX]
+		tris += (idx.size() if idx != null else (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+	assert_true(tris > 0, "바위 그물 있음")
+	assert_true(tris < 6 * 60, "바위 삼각형 %d" % tris)
 
 
 ## 다리 실선(2026-12-20): 홍예 고리는 벽과 거의 한 면(바깥 윗면 흰 호 없음), 물거품은 끊기고 옅게, 끝 칸 채움은 물 위만, 그늘 막 앞 끝 옅어짐

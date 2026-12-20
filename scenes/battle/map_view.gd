@@ -291,7 +291,7 @@ func _make_mat(sheet: String, shader: Shader, cutaway: bool, key: String = "") -
 
 
 static var wall_style := "mix"  # 벽 세우는 방식(wall_styles.gd — --wall_style: mix·a·tall)
-const CHUNK_MATS := {"floor": "floors", "top": "wall_tops", "face": "wall_faces", "rim": "rim", "ruin": "ruin_tops", "water": "floors_overlay", "rt_shade": "shade_veil", "rt_rock_g": "rt_rock"}
+const CHUNK_MATS := {"floor": "floors", "top": "wall_tops", "face": "wall_faces", "rim": "rim", "ruin": "ruin_tops", "water": "floors_overlay", "rt_shade": "shade_veil"}
 
 
 ## 덩어리 ch의 그물 칸(종류 kind) — 없으면 만든다. 재질은 맵 전체가 같은 것을 나눠 쓴다.

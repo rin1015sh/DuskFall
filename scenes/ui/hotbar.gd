@@ -178,6 +178,36 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 	_draw_resources(c, explore)
 	# 버튼(무기·탭·행동 칸)은 보이는 내용이 바뀔 때만 다시 만든다(걸음마다 다시 만들면 렉 — 2026-11-29).
 	# 설명 글(툴팁)은 마우스를 올릴 때 그때 상태로 만든다(TipButton).
+	# 빠른 열쇠(2026-12-20 최적화): 행동 목록·가능 여부(Actions.list_for·unavailable — 큰 맵 3ms)는 고른 생물·칸·전투 상태가 그대로면 다시 안 잰다.
+	# 놓친 값이 있어도 4번에 한 번은 끝까지 잰다
+	var qk := _quick_key(world, c, explore)
+	if _built and qk == _qk and _qk_skip < 4:
+		_qk_skip += 1
+	else:
+		_qk = qk
+		_qk_skip = 0
+		_full_refresh(world, c, explore)
+	var eg: Control = end_button.get_node("Glyph")
+	eg.kind = "camp" if explore else "hourglass"
+	eg.queue_redraw()
+	end_button.tooltip_text = UiText.t("camp") if explore else UiText.t("end_turn")
+
+
+var _qk := 0
+var _qk_skip := 0
+
+
+func _quick_key(world: Dictionary, c: Node, explore: bool) -> int:
+	var g: Object = world.get("grid")
+	var tm: Object = world.get("turns")
+	return hash([c.get_instance_id(), explore, tab, page, page_size(), selected_key, UiText.lang, _explore_buttons,
+		c.hp, c.temp_hp, c.resources, c.conditions, c.concentration, c.turn, c.inventory, c.equipment, c.active_set, c.weapon_sets,
+		c.prepared, c.spells, c.cooldowns, c.options, c.features, c.sneaking, c.altitude, c.level,
+		g.cell_of(c) if g != null else Vector2i.ZERO, g.get("_place_rev") if g != null else 0, g.get("_terrain_rev") if g != null else 0,
+		tm.get("in_combat") if tm != null else false, tm.get("round_number") if tm != null else 0])
+
+
+func _full_refresh(world: Dictionary, c: Node, explore: bool) -> void:
 	var lists: Dictionary = Actions.list_for(world, c, explore)
 	var sig := _signature(world, c, explore, lists)
 	if sig != _sig or not _built:
@@ -186,10 +216,6 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 		_draw_weapons(c)
 		_draw_tabs(world, c, explore, lists)
 		_draw_sections(world, c, explore, lists)
-	var eg: Control = end_button.get_node("Glyph")
-	eg.kind = "camp" if explore else "hourglass"
-	eg.queue_redraw()
-	end_button.tooltip_text = UiText.t("camp") if explore else UiText.t("end_turn")
 
 
 var _sig := ""

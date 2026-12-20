@@ -18,6 +18,7 @@ uniform float wrap = 0.3;
 uniform int bands = 3;
 uniform float shade_min = 0.5;
 uniform float top_gain = 1.08;
+uniform bool relief = false;      // 바위 면 둔덕(2026-12-20 최적화 — 그물 대신 화소마다): UV.x = 평면 번호
 uniform float gain = 1.0;        // 재질 밝기(잎 판 — 견본의 밝은 녹슨 잎)   // 해 받는 윗면(바닥)을 조금 밝게 — 견본 6의 밝은 판석
 uniform bool cutaway = false;
 uniform vec4 actors[24];
@@ -57,6 +58,45 @@ vec3 macro_tint(vec3 w) {
 	return vec3(1.0) + macro_k * ((a - 0.5) * 2.0 * vec3(1.0) + (b - 0.5) * vec3(0.5, 0.2, -0.6));
 }
 
+// 바위 덩이 밭(2026-12-20): 평면 위(따라 s, 높이 y) 0.62 × 0.5 격자마다 덩이 하나 — 가운데·반지름·높이를 해시로, 둔덕 h(1 − r⁴)의 최댓값.
+// 돌려주는 값 (내밂, ∂/∂s, ∂/∂y). 두 덩이가 만나는 곳이 골(금), 덩이 없는 곳은 0(얕은 틈). sin 해시는 큰 좌표에서 정밀도가 깨져 fract 해시
+float hq(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+vec3 rock_relief(float pid, float s, float y) {
+	const float W = 0.62;
+	const float H = 0.5;
+	vec2 cc = floor(vec2(s / W, y / H));
+	vec2 po = vec2(pid * 7.13, pid * 3.71);
+	float best = 0.0;
+	vec2 g = vec2(0.0);
+	for (int di = -1; di <= 1; di++) {
+		for (int dj = -1; dj <= 1; dj++) {
+			vec2 cell = cc + vec2(float(di), float(dj));
+			vec2 k = cell + po;
+			float h0 = hq(k);
+			float h1 = hq(k + vec2(17.1, 3.7));
+			float h2v = hq(k + vec2(5.3, 29.9));
+			float h3 = hq(k + vec2(41.7, 11.3));
+			vec2 ctr = (cell + 0.2 + 0.6 * vec2(h0, h1)) * vec2(W, H);
+			vec2 inv = vec2(1.0 / (W * (0.5 + 0.45 * h2v)), 1.0 / (H * (0.55 + 0.5 * fract(h2v * 5.3))));
+			vec2 d = (vec2(s, y) - ctr) * inv;
+			float r2 = dot(d, d);
+			if (r2 < 1.0) {
+				float hh = 0.05 + 0.11 * h3;
+				float v = hh * (1.0 - r2 * r2);
+				if (v > best) {
+					best = v;
+					g = hh * (-2.0 * r2) * 2.0 * d * inv;
+				}
+			}
+		}
+	}
+	return vec3(best, g);
+}
+
 void fragment() {
 	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
 		discard;
@@ -87,6 +127,13 @@ void fragment() {
 		float lo = sin(big.x * 2.1 + sin(big.y * 1.7) * 1.5) * 0.5 + 0.5;
 		if (COLOR.a < mix(nse, lo, 0.5) * 0.9 + 0.05) discard;
 	}
+	float relief_ao = 1.0;
+	if (relief && uv_mode == 0 && an.y < 0.55) {
+		vec3 tg = an.x > an.z ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+		vec3 r = rock_relief(UV.x, dot(wpos, tg), wpos.y);
+		n = normalize(n - tg * r.y - vec3(0.0, 1.0, 0.0) * r.z);
+		relief_ao = 0.7 + 0.3 * clamp(r.x / 0.14, 0.0, 1.0);  // 골·틈 어둡게
+	}
 	vec3 l = normalize(sun);
 	float ndl = (dot(n, l) + wrap) / (1.0 + wrap);
 	float flat_l = (l.y + wrap) / (1.0 + wrap);
@@ -95,7 +142,7 @@ void fragment() {
 		s = floor(s * float(bands) * 2.0 + 0.5) / (float(bands) * 2.0);
 	}
 	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
-	vec3 col = c.rgb * COLOR.rgb * s * gain;
+	vec3 col = c.rgb * COLOR.rgb * s * gain * relief_ao;
 	if (uv_mode == 0) {
 		col *= macro_tint(wpos);
 	}

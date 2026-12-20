@@ -162,3 +162,36 @@ func test_batch_virtual_matches_nodes() -> void:
 		assert_eq(str(ga["items"]), str(gb["items"]), "판 같음")
 		assert_eq(str(ga["aabb"]), str(gb["aabb"]), "범위 같음")
 		assert_eq(str(ga["tb"]["frames"]), str(gb["tb"]["frames"]), "조각 표 같음")
+
+
+## 렉 줄이기 4차(2026-12-20): fps 없는 매끈한 동작도 박자(서 있기 8·나머지 15)로 끊어 인형 창을 매 프레임 다시 그리지 않는다
+func test_doll_pose_key_smooth_anims_quantized() -> void:
+	var Doll := preload("res://scenes/battle/doll_rig.gd")
+	var d: Node = Doll.new()
+	own(d)
+	d.tpl = {}
+	var smooth := ""
+	for nm: String in d.anims():
+		var a: Dictionary = d.anims()[nm]
+		if float(a.get("fps", 0.0)) <= 0.0 and str(a.get("interp", "")) != "step" and float(a.get("length", 1.0)) > 0.3 and not nm.begins_with("idle"):
+			smooth = nm
+			break
+	if smooth == "":
+		return
+	var k0: String = d._pose_key(smooth, 0.001)
+	assert_eq(d._pose_key(smooth, 0.03), k0, "1/15초 안은 같은 키")
+	assert_true(d._pose_key(smooth, 0.14) != k0, "박자 넘으면 바뀜")
+
+
+## 렉 줄이기 4차: 겉모습 키(ActorView.look_key)는 장비가 바뀔 때만 달라진다 — 같으면 Cutout.look을 다시 부르지 않는다
+func test_actor_look_key_follows_equipment() -> void:
+	var ActorView := preload("res://scenes/battle/actor_view.gd")
+	var c := make_creature()
+	var k0: int = ActorView.look_key(c)
+	assert_eq(ActorView.look_key(c), k0, "같은 겉모습 같은 키")
+	c.hp = maxi(1, c.hp - 1)
+	assert_eq(ActorView.look_key(c), k0, "체력은 겉모습 아님")
+	var eq: Dictionary = c.equipment.duplicate()
+	eq["main_hand"] = "longsword" if str(eq.get("main_hand", "")) != "longsword" else "dagger"
+	c.equipment = eq
+	assert_true(ActorView.look_key(c) != k0, "장비 바뀌면 키 바뀜")

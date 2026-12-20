@@ -25,3 +25,12 @@
   잔풀 등 장식은 노드 없이 묶음 재료로(map_decor._decor → Kit3D.batch_proto), 자연 지형 계산 기억(terrain_natural cache — 열쇠 = 높이·벽, 파일에 스크립트 해시. 찾는 순서 메모리 → res://data/terrain_cache 미리 구운 것(tools/bake_terrain.gd, 2026-12-13 — 내보내기 include_filter) → user://terrain_cache, 시험은 user:// 파일만 끔),
   둘레 지형 종류는 만들 때 한 번(_biome_memo), 물 판 어둠도 셰이더 그림, 화면 밖 인형은 안 그림(doll_rig.on_screen).
 
+  4차(2026-12-20 — 사용자 '렉 걸릴 일 없이'): 측정은 `--create=0`을 꼭 붙인다(없으면 캐릭터 생성 화면을 잰다). 소프트웨어 렌더러라 GPU 밀리초는 못 믿음 — CPU·스크립트 시간·그리기 호출·삼각형 수로 본다.
+  ① 절벽 바위 둔덕은 그물이 아니라 셰이더(ruin_terrain.gdshader rock_relief — 면은 평평한 사각형 하나씩(terrain_ruin._rock → ruin_mesh._quad_uv, UV.x = 면 번호), 0.62 × 0.5 격자 덩이 둔덕·기울기를 화소마다 셈, 재질 uniform relief는 rock만):
+  sunken_ruin 삼각형 33만(거울 포함 약 60만) → 10.3만, ashbrook 짓기 시간 20.4 → 17.9초(기준 17.5). 삼각형 셈 도구 `tools/mesh_census.gd -- --map=<id> --create=0 [--mc_top=N]`(재질 키별).
+  ② 인형 겉모습 기억: ActorView.look_key(장비·무기 묶음·종족·클래스·외형·방패 해시)가 같으면 Cutout.look·apply_look을 부르지 않음(전 걸음마다 생물 50 × 3밀리초).
+  ③ 같은 상태 sync 건너뛰기: ActorView._sync_key(칸·방향·체력·상태·선택·고도·빛·겉모습)가 같고 움직임·깜박임·쓰러짐·들썩임이 없으면 최대 8번 건너뜀. 자유 탐험 목표 위치 기억(_free_target), 멈춘 인형은 판 자리·땅 표시 기울이기 안 함(_free_idle).
+  ④ 단축 막대 빠른 키(hotbar._quick_key — 체력·자원·상태·소지품·장비·칸·배치 판·라운드)가 같으면 Actions.list_for(행동 가능 검사)를 4번까지 건너뜀.
+  ⑤ fps 없는 동작의 인형 자세 키를 박자로(doll_rig._pose_key — 서 있기 8·나머지 15박자, 전에는 프레임마다 달라 화면 안 인형 창을 매 프레임 다시 그림).
+  vartan_march(생물 50) 걸음 부분별: views.sync 5.8 → 0.24밀리초, 단축 막대 3.3 → 0.87, _refresh 합 10.5 → 2.8, actor_view._process(50개) 1.6 → 0.2.
+  맵 3개 _process 평균 0.9~1.9밀리초. 남은 큰 덩이: 자유 탐험 6초 틱(explore.tick → 모든 생물 begin_turn 3.5~4.4밀리초 — 규칙 코드), 칸을 옮긴 걸음의 단축 막대 전체 검사 3.3밀리초, UI 2D 그리기 약 1,000번(단축 막대 칸 영역 469 — 칸마다 틀·아이콘·글자 그림이 번갈아 묶음이 끊김).

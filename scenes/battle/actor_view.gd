@@ -196,6 +196,7 @@ func _setup_cutout(c: Node) -> void:
 		_rig.dot = _hk / PIXEL_DOT_PX
 	_cut_vp.add_child(_rig)
 	_rig.apply_look(lk)
+	_look_k = look_key(c)
 	_cut_vp.size = _rig.canvas_px()
 	sprite.texture = _cut_vp.get_texture()
 	_cutout = true
@@ -408,8 +409,28 @@ func _foot(cell: Vector2i) -> Vector3:
 	return p
 
 
+## 걸음마다 _refresh가 모든 생물 그림을 sync한다(큰 맵 생물 50 — 2026-12-20 최적화): 보이는 것을 정하는 값이 같고 움직이지 않으면 건너뜀.
+## 8번에 한 번은 그래도 끝까지(놓친 값이 있어도 곧 맞춰진다)
+var _sync_sig := 0
+var _sync_skip := 0
+
+
+func _sync_key(cell: Vector2i) -> int:
+	return hash([cell, creature.facing, creature.hp, creature.dead, creature.is_down(), creature.conditions, current, selected,
+		creature.altitude, grid.light_at(cell) if grid.in_bounds(cell) else 0, look_key(creature) if _cutout else 0])
+
+
 func sync() -> void:
 	var cell: Vector2i = grid.cell_of(creature)
+	var sk := _sync_key(cell)
+	if sk == _sync_sig and _sync_skip < 8 and cell == _cell and _path.is_empty() and not is_moving() and _flash <= 0.0 \
+			and (_dead_t < 0.0 or _dead_t > DEAD_WAIT + DEAD_FADE) and _hold_left <= 0.0 and _hop_t < 0.0:
+		_sync_skip += 1
+		return
+	_sync_sig = sk
+	_sync_skip = 0
+	_ft_p2 = Vector2(INF, INF)  # 땅이 바뀌었을 수도 — 자유 탐험 자리 높이를 다시 잼
+	_free_idle = false
 	if cell != _cell and _free_target() != null:
 		# 자유 탐험: 칸만 기억하고 그림은 _process가 연속 위치를 따른다(한 번에 2칸 넘게면 점프 동작)
 		var dj := cell - _cell
@@ -476,11 +497,25 @@ func sync() -> void:
 	_ring.visible = (current or selected) and (not creature.dead or held)
 	_ring_mat.albedo_color = Color(1, 0.85, 0.2) if current else Color(0.4, 0.8, 1.0)
 	if _cutout:
-		_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))  # 장비가 바뀌면 부위를 갈아 끼운다
+		# 장비가 바뀌면 부위를 갈아 끼운다 — 모습 사전(look)은 걸음마다 만들면 큰 맵(생물 50)에서 3ms라 입력 열쇠가 바뀔 때만(2026-12-20 최적화)
+		var lk := look_key(creature)
+		if lk != _look_k:
+			_look_k = lk
+			_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))
 	_place_sprite()
 	_apply_color()
 	_tilt_ground_marks()
 	hud.queue_redraw()
+
+
+## 모습 입력 열쇠(cutout.look이 읽는 것 — 장비·무기 묶음·종족·클래스·외형·방패·몬스터 인형 묶음). 같으면 모습도 같다
+var _look_k := -1
+
+
+static func look_key(c: Node) -> int:
+	if c.has_meta("monster"):
+		return hash(["m", c.get_meta("monster"), c.get_meta("doll_set", "melee"), (c.get_meta("art", {}) as Dictionary).size()])
+	return hash([c.equipment, c.active_set, c.weapon_sets, c.species_id, c.class_id, preload("res://scripts/rules/cutout.gd").appearance_of(c), c.get_meta("shield", false)])
 
 
 ## 불러오기 등으로 칸이 순간 바뀌었을 때 걷지 않고 바로 놓는다.
@@ -638,13 +673,22 @@ func _free_target() -> Variant:
 	if fp == null:
 		return null
 	var p2: Vector2 = fp
+	if p2 == _ft_p2:
+		return _ft_t  # 같은 자리: 땅 높이(ground_at)를 프레임마다 다시 재지 않음(2026-12-20 최적화)
 	var t := Vector3(p2.x, 0.0, p2.y + 0.18)
 	if ground.is_valid():
 		t.y = ground.call(Vector2(t.x, t.z))
 	else:
 		var c := Vector2i(floori(p2.x), floori(p2.y))
 		t.y = float(grid.height(c)) if grid.in_bounds(c) else 0.0
+	_ft_p2 = p2
+	_ft_t = t
 	return t
+
+
+var _ft_p2 := Vector2(INF, INF)
+var _ft_t := Vector3.ZERO
+var _free_idle := false  # 자유 탐험에서 서 있음(그림 자리·땅 표시를 이미 맞춤 — 프레임마다 다시 안 함)
 
 
 ## 화면(카메라)에 보이는가 — 넉넉한 테두리(그림 키·드리운 그림자가 걸쳐도). 안 보이게 숨긴 캐릭터는 false.
@@ -680,6 +724,7 @@ func _process(delta: float) -> void:
 	if ft != null:
 		var tgt: Vector3 = ft
 		var mv := Vector2(tgt.x - position.x, tgt.z - position.z)
+		var still := mv.length() <= 0.002 and _hop_t < 0.0
 		if mv.length() > 0.002:
 			_free_move_t = 0.12  # 잠깐 멈칫해도 걷기 동작이 끊기지 않게
 			# 방향 8개: 지금 방향에서 30° 넘게 벗어날 때만 바꾼다(부채꼴 경계에서 떨지 않게)
@@ -700,8 +745,11 @@ func _process(delta: float) -> void:
 			_walk_t += delta
 		_path.clear()
 		_free = true
-		_place_sprite()
-		_tilt_ground_marks()
+		var idle := still and _free_move_t <= 0.0
+		if not (idle and _free_idle):
+			_place_sprite()
+			_tilt_ground_marks()
+		_free_idle = idle
 	elif _free:
 		# 자유 탐험이 끝났다(전투 시작): 칸 가운데로 미끄러져 들어간다
 		_free = false

@@ -80,3 +80,25 @@ func test_page_size_follows_screen_width() -> void:
 	assert_true(Hotbar.page_size_for(300.0) >= 4, "아주 좁아도 4칸")
 	var groups := [["spells", range(20)]]
 	assert_true(Hotbar.page_count(groups, narrow) >= Hotbar.page_count(groups, wide), "좁으면 페이지가 같거나 많다")
+
+
+## 렉 줄이기 4차(2026-12-20): 빠른 키(_quick_key)가 같으면 행동 목록 검사(Actions.list_for)를 건너뛴다 —
+## 체력·자원·칸·장비가 바뀌면 키가 바뀌어야 한다(안 바뀌면 단추가 옛 상태로 남는다)
+func test_quick_key_tracks_state() -> void:
+	var w := make_world(["....", "...."])
+	var c := make_creature()
+	w["grid"].place(c, Vector2i(1, 1))
+	var hb: Control = own(Hotbar.new())
+	var k0: int = hb._quick_key(w, c, true)
+	assert_eq(hb._quick_key(w, c, true), k0, "그대로면 같은 키")
+	assert_true(hb._quick_key(w, c, false) != k0, "탐험 ↔ 전투")
+	c.hp -= 1
+	var k1: int = hb._quick_key(w, c, true)
+	assert_true(k1 != k0, "체력")
+	w["grid"].move_creature(c, Vector2i(2, 1))
+	var k2: int = hb._quick_key(w, c, true)
+	assert_true(k2 != k1, "칸")
+	var res: Dictionary = c.resources.duplicate()
+	res["test_res"] = 1
+	c.resources = res
+	assert_true(hb._quick_key(w, c, true) != k2, "자원")

@@ -99,6 +99,7 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS else 0)
 	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "ashlar", "block_top", "carved"])
 	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else 1.0)
+	m.set_shader_parameter("relief", base == "rock")  # 바위 면 둔덕 음영(셰이더 — UV.x 평면 번호)
 	return m
 
 
@@ -564,59 +565,22 @@ func _edge_pts(c0: Vector3, c1: Vector3, y: float) -> Array:
 func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float, o: Vector2i) -> void:
 	var rnd := RandomNumberGenerator.new()
 	rnd.seed = hash(Vector3i(c.x, c.y, o.x * 3 + o.y))
-	var along := (c1 - c0).normalized()
 	var tk := top_key(c)
-	# 뒤 판(틈 그늘) — 윗면 가장자리 꺾은선을 따라 아래로
 	var ep := _edge_pts(c0, c1, y1)
-	var dk := Color(0.62, 0.62, 0.64)  # 판 틈 뒤판: 0.5는 틈이 검은 실선(2026-12-20)
+	var p0: Vector3 = ep[0]
+	var p1: Vector3 = ep[S]
+	# 바위 면(2026-12-20 — 최적화): 평평한 면 한 장(윗면 가장자리 꺾은선을 따라)에 셰이더가 바위 덩이 밭 둔덕을 화소마다 계산해 음영(ruin_terrain relief).
+	# 전에는 덩이 밭을 그물로 세워(면마다 8 × 높이/0.125 격자) sunken_ruin 삼각형 23만(물 거울에 한 번 더)이었다 — 모양은 같고 삼각형은 면마다 2×S.
+	# UV.x = 평면 번호(같은 평면이면 옆 칸도 같은 덩이 밭 — 이음 없음)
+	var plane := roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
+	var pid := Vector2(float(posmod(plane, 9973)), 0.0)
+	var cb := _shade(y0, y0, y1)
+	var ct := _shade(y1, y0, y1)
 	for i in S:
 		var a: Vector3 = ep[i]
 		var b: Vector3 = ep[i + 1]
-		_quad1("rock", Vector3(a.x, y0, a.z) - n * 0.02, Vector3(b.x, y0, b.z) - n * 0.02, b - n * 0.02, a - n * 0.02, n, dk)
-	var p0: Vector3 = ep[0]
-	var p1: Vector3 = ep[S]
-	# 판 나누기(2026-12-20): 세계 위치 수열(course_blocks) — 칸마다 0에서 새로 자르면 칸 경계마다 틈(세로 검은 실선)이 생겼다.
-	# 판 하나의 내밂·턱·마디는 판 잡음으로 정해 칸 경계에서 잘린 두 조각이 같은 판으로 이어진다.
-	var plane := roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
-	var s0 := c0.dot(along)
-	# 바위 면(2026-12-20 다시 — 평평한 판 + 판 사이 틈·모따기는 상자 더미와 세로 선, 판 × 단 격자는 고른 베개 더미로 읽혔다):
-	# 면 위 세계 좌표(따라 s, 높이 y)에 흩은 바위 덩이(크기·높이 제각각 둥근 둔덕)의 가장 높은 값 = 내밂.
-	# 두 덩이가 만나는 곳은 저절로 비뚤비뚤한 골(금), 덩이 없는 곳은 얕은 틈. 매끈한 법선 → 셰이더 해 음영이 덩이 위·왼을 밝게, 골·밑동을 어둡게.
-	# 같은 평면이면 옆 칸도 같은 덩이 밭(이음 없음), 꺾이는 모서리·윗면 가장자리에서는 얕은 깊이 e로 모인다.
-	var dir := Vector2i(roundi(along.x), roundi(along.z))
-	var cont0 := _face_cont(c, o, -dir, y1)
-	var cont1 := _face_cont(c, o, dir, y1)
-	var e := 0.02
-	var nu := 8
-	var nv := maxi(2, ceili((y1 - y0) / 0.125))
-	var tb := boulder_table(plane, s0, s0 + 1.0, y0, y1)
-	var qs := []
-	for i in nu + 1:
-		qs.append(_along(ep, float(i) / nu))
-	var pts := []
-	var cols := []
-	for j in nv + 1:
-		var y := lerpf(y1, y0, float(j) / nv)
-		var row := []
-		var crow := []
-		var ft := _round01((y1 - y) / 0.09)
-		for i in nu + 1:
-			var u := float(i) / nu
-			var fe := 1.0
-			if not cont0:
-				fe = minf(fe, _round01(u / 0.16))
-			if not cont1:
-				fe = minf(fe, _round01((1.0 - u) / 0.16))
-			var bd := boulder_at(tb, s0 + u, y) * ft * fe
-			var q: Vector3 = qs[i]
-			row.append(Vector3(q.x, y, q.z) + n * (e + bd))
-			crow.append(_shade(y, y0, y1) * (0.7 + 0.3 * clampf(bd / 0.14, 0.0, 1.0)))
-		pts.append(row)
-		cols.append(crow)
-	_grid_sm("rock_g", pts, cols, n)
-	# 윗면 가장자리와 면 위 끝 사이(깊이 e) 메움 — 위를 봄
-	if not tk in ["grass", "grass_dry", "moss"]:  # 풀 윗면은 풀 턱이 덮음(같은 높이 두 겹 = 깜박이는 밝은 실선)
-		_quad1(tk, p0, p1, p1 + n * e, p0 + n * e, Vector3.UP, Color.WHITE.darkened(0.1))
+		_quad_uv("rock", Vector3(a.x, y0, a.z), Vector3(b.x, y0, b.z), b, a, n, [cb, cb, ct, ct], pid)
+	var along := (c1 - c0).normalized()
 	# 풀 턱(2026-12-20 다시 — 고른 0.12 띠가 돌벽 위에 덮어씌운 판처럼 보였다): 가장자리를 6토막으로, 꼭짓점마다 세계 위치 잡음으로
 	# 내밂 0.06~0.14·늘어짐 0.06~0.24(옆 칸과 같은 자리 = 같은 값 — 이음 없음), 턱 밑 바위에 그늘 띠(내민 풀이 드리움)
 	if tk in ["grass", "grass_dry", "moss"]:
@@ -638,8 +602,8 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 			_quad1(tk, a, b, lb, la, Vector3.UP, Color.WHITE)
 			_quad(tk, la, lb, db, da, n, [Color.WHITE, Color.WHITE, dc, dc])
 			# 그늘 띠: 늘어진 풀 끝 밑 바위면에 어두운 줄(아래로 사라짐) — 바위 판보다 살짝 앞
-			var sa := a + n * 0.17 - Vector3(0, float(lp[k][2]), 0)
-			var sb := b + n * 0.17 - Vector3(0, float(lp[k + 1][2]), 0)
+			var sa := a + n * 0.03 - Vector3(0, float(lp[k][2]), 0)
+			var sb := b + n * 0.03 - Vector3(0, float(lp[k + 1][2]), 0)
 			_quad("shade", sa, sb, sb - Vector3(0, 0.22, 0), sa - Vector3(0, 0.22, 0), n, [Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.42), sh, sh])
 	# 담쟁이(높은 벽 몇 곳)
 	if y1 - y0 >= 2.0 and rnd.randf() < 0.14:
@@ -650,98 +614,6 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 			var pc := Vector3(hp.x, y1 - 0.25 - k, hp.z) + along * rnd.randf_range(-0.12, 0.12)
 			_card("ivy", pc, along * 0.42, Vector3.UP * 0.36, n)
 			k += 0.42
-
-
-## 바위 덩이 밭(평면마다): 격자(따라 0.62 × 높이 0.5)마다 덩이 하나 — 가운데 흔들림·반지름·높이를 세계 위치 해시로(칸이 달라도 같은 덩이).
-## 값 = 이웃 덩이 둔덕(1 − r⁴ 모양 — 가장자리 기울기 또렷, 꼭대기 넓게) 중 가장 높은 것. 면마다 둘레 격자 표를 한 번 만들어 쓴다(짓기 시간)
-const BOULD_W := 0.62
-const BOULD_H := 0.5
-
-
-static func boulder_table(plane: int, s_lo: float, s_hi: float, y_lo: float, y_hi: float) -> Dictionary:
-	var ci0 := floori(s_lo / BOULD_W) - 1
-	var ci1 := floori(s_hi / BOULD_W) + 1
-	var cj0 := floori(y_lo / BOULD_H) - 1
-	var cj1 := floori(y_hi / BOULD_H) + 1
-	var nj := cj1 - cj0 + 1
-	var t := PackedFloat32Array()
-	t.resize((ci1 - ci0 + 1) * nj * 5)
-	var w := 0
-	for ci in range(ci0, ci1 + 1):
-		for cj in range(cj0, cj1 + 1):
-			var h0 := _h01(plane, ci * 7 + 3, cj * 13 + 1)
-			var h1 := _h01(plane + 11, ci * 7 + 5, cj * 13 + 2)
-			var h2 := _h01(plane + 23, ci * 7 + 1, cj * 13 + 7)
-			var h3 := _h01(plane + 37, ci * 7 + 9, cj * 13 + 4)
-			t[w] = (ci + 0.2 + 0.6 * h0) * BOULD_W
-			t[w + 1] = (cj + 0.2 + 0.6 * h1) * BOULD_H
-			t[w + 2] = 1.0 / (BOULD_W * (0.5 + 0.45 * h2))
-			t[w + 3] = 1.0 / (BOULD_H * (0.55 + 0.5 * fmod(h2 * 5.3, 1.0)))
-			t[w + 4] = 0.05 + 0.11 * h3
-			w += 5
-	return {"t": t, "ci0": ci0, "cj0": cj0, "nj": nj, "ni": ci1 - ci0 + 1}
-
-
-static func boulder_at(tb: Dictionary, s: float, y: float) -> float:
-	var t: PackedFloat32Array = tb["t"]
-	var nj: int = tb["nj"]
-	var ni: int = tb["ni"]
-	var ci := floori(s / BOULD_W) - int(tb["ci0"])
-	var cj := floori(y / BOULD_H) - int(tb["cj0"])
-	var best := 0.0
-	for di in range(maxi(ci - 1, 0), mini(ci + 2, ni)):
-		for dj in range(maxi(cj - 1, 0), mini(cj + 2, nj)):
-			var w := (di * nj + dj) * 5
-			var dx := (s - t[w]) * t[w + 2]
-			var dy := (y - t[w + 1]) * t[w + 3]
-			var r2 := dx * dx + dy * dy
-			if r2 < 1.0:
-				best = maxf(best, t[w + 4] * (1.0 - r2 * r2))
-	return best
-
-
-## 볼록 면 둥근 어깨: 가장자리 0 → 안쪽 1(기울기는 가장자리에서 가장 큼 — 골이 또렷)
-static func _round01(x: float) -> float:
-	var t := clampf(x, 0.0, 1.0)
-	return 1.0 - (1.0 - t) * (1.0 - t)
-
-
-## 면 나눔 점: [a, b] 안에서 둥근 어깨(가장자리 E0·E1에서 r 안) 쪽은 촘촘히, 가운데는 step 간격. r_hi = 위 끝 어깨(없으면 r)
-static func _breaks(a: float, b: float, e0: float, e1: float, r: float, step: float, r_hi := -1.0) -> Array:
-	var rh := r if r_hi < 0.0 else r_hi
-	var out := [a, b]
-	for f: float in [0.3, 0.65, 1.0]:
-		out.append(e0 + r * f)
-		out.append(e1 - rh * f)
-	var k := a + step
-	while k < b - step * 0.5:
-		out.append(k)
-		k += step
-	var res := []
-	if b - a < 0.002:
-		return [a, b]
-	out.sort()
-	for x: float in out:
-		if x < a - 1e-4 or x > b + 1e-4:
-			continue
-		if res.is_empty() or x - float(res[-1]) > 0.012:
-			res.append(clampf(x, a, b))
-	if res.size() < 2:
-		return [a, b]
-	res[-1] = b
-	return res
-
-
-## 같은 방향 절벽 면이 옆 칸(c + d)으로 이어지나 — 안 이어지면(꺾인 모서리) 판 끝을 둥글게 닫는다
-func _face_cont(c: Vector2i, o: Vector2i, d: Vector2i, top: float) -> bool:  # top = 이 칸 면 위 끝
-	var c2 := c + d
-	if not grid.in_bounds(c2) or _stairs.has(c2) or cliff_kind(c2) != cliff_kind(c):
-		return false
-	var n2 := c2 + o
-	var nh := top_h(n2)
-	if _stairs.has(n2):
-		nh = minf(nh, floor_h(n2))
-	return nh < minf(top, top_h(c2)) - 0.01  # 높이가 달라도 같은 평면에 면이 있으면 이어짐(같은 덩이 밭 — 둥글게 닫으면 칸 경계에 세로 골)
 
 
 ## 쌓은 돌 벽 한 칸 면(2026-12-20 다시 — 칸마다 돌을 새로 놓아 칸 경계마다 모든 단에 세로 이음이 생겨 벽을 가르는 긴 실선이 되었다):
