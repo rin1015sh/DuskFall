@@ -77,6 +77,26 @@ def bare():
     return [], []
 
 
+def fallen():
+    """무너진 초소(2026-12-20 벽 재설계 시범): 벽은 바위 덩이(art.ruin_walls rock), 초소는 동쪽 고원(높이 3) 위 —
+    사다리 꼭대기 양옆 문기둥, 북동 모서리 무너진 망루, 남쪽 가장자리 무너진 난간, 고원 발치 쓰러진 기둥·돌무더기.
+    도적이 옛 초소 망루 뒤에 상자를 숨겼다(43, 2)."""
+    b, block = [], []
+    for z in (4.5, 6.5):  # 사다리(38, 5) 꼭대기(39, 5) 양옆
+        b.append({"kind": "column", "x": 39.5, "z": z, "h": 1.5, "r": 0.22, "broken": z > 5})
+        block.append((39.5, z))
+    b.append({"kind": "tower", "x": 42.5, "z": 4.5, "h": 2.4})
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            block.append((42.5 + dx, 4.5 + dz))
+    b += [{"kind": "wall_low", "x": 39.6, "z": 7.7, "len": 1.4, "rot": 0.0},
+          {"kind": "wall_low", "x": 42.4, "z": 7.7, "len": 1.2, "rot": 0.0},
+          {"kind": "fallen", "x": 36.4, "z": 7.4, "rot": 0.5},
+          {"kind": "rubble", "x": 37.5, "z": 3.5, "n": 5, "spread": 0.5},
+          {"kind": "rubble", "x": 44.0, "z": 8.6, "n": 4, "spread": 0.4}]
+    return b, block
+
+
 class Snap:
     """대충 준 자리에서 가장 가까운 빈 평지 칸으로(나선 r칸 안): 칸이 바닥 숫자이고 둘레(막는 크기 + 1칸)가 같은 높이 바닥·길이며,
     맵 데이터가 쓰는 칸·다른 막는 소품과 붙지 않는 곳. 길(=)에는 놓지 않는다(둘레로는 괜찮다)."""
@@ -188,7 +208,7 @@ def ember(sn):
         sn.put("tree", x, z, s=s_, leaf=leaf)
 
 
-DRESS = {"ashbrook_vale": ashbrook, "fallen_watch": bare, "ember_road": ember, "vartan_march": vartan, "amber_fields": amber,
+DRESS = {"ashbrook_vale": ashbrook, "fallen_watch": fallen, "ember_road": ember, "vartan_march": vartan, "amber_fields": amber,
          "house_of_evening": evening, "camp": bare, "hill_path": bare,
          "sandbox": bare, "test_arena": bare, "forest_ford": bare, "terrain_presets_demo": bare}  # 시험 맵 넷은 지형만(2026-12-20)
 PROP_GAIN = 0.72  # 키트 소품(어두운 돌)과 섞일 때 유적 돌 밝기 — 옮기는 맵은 모두 키트 소품이 있다
@@ -226,7 +246,7 @@ def main():
     used_cells({k: v for k, v in m.items() if k not in ("art",)}, used)
     used |= {tuple(int(t) for t in p["at"]) for p in m["art"].get("props", []) if "at" in p}
     fn = DRESS[mid]
-    if fn in (ashbrook, bare):
+    if fn in (ashbrook, bare, fallen):
         build, block = fn()
     else:
         # 막는 칸 둘레는 새로 단 막힘이 아니면(old) 칸 글자에서 막힘(x)으로 보이므로 그 칸은 바닥으로 되돌려 본다

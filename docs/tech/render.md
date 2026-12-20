@@ -32,6 +32,7 @@
   값은 screen_look 묶음 `kit_tone`(ruin (1.0, 0.6, 1.05) — 어두운 쪽만 들어 올림, dusk 없음 = 그대로)을 pixel_view가 넣는다. 묶음 그리기(_batch_info)는 재질 meta stand_kind로 같은 판 셰이더에 묶는다. 빛 내는 물건(glow_prop)도 같은 색 맞춤.
   선 빼기(2026-12-20): ruin 화면은 외곽선 끔. 눕힌 판(바닥 그림·드리운 그림자)은 판 셰이더 vertex에서 보는 방향으로 0.45 밀어(flat_push.gdshaderinc — 직교라 화면 자리 그대로) 흔든 유적 땅에 묻히지 않는다. 묶음 셰이더는 `// BATCH_EXPAND` 자리에 조각 표 펼침을 넣는다.
   반복 줄이기: 유적 지형 맵 흩뿌림 배율 기본 0.4(map_decor RUIN_SCATTER — art.scatter_density가 덮어씀), 지형 셰이더 macro_tint(macro_k 0.09 — 세계 좌표 넓은 얼룩, uv_mode 0만).
+  바위 벽(2026-12-20): art.ruin_walls "rock"이면 벽 칸 높이 = 둘레 바닥 + 1.5 + 0.8·min(d−1,3) + 칸 흔들기 0~0.7(d = 열린 칸까지 4방 BFS 거리, 8방 이웃으로 씨앗), 맨 아래 줄은 낮게. 윗면 d≥2 이끼(moss)·아니면 rock_top, 절벽 종류 n(흔들림 받음). terrain_ruin.rock_h — map_surround._vis_top도 같이 씀.
   물 색 맵은 물·깊은 물이 맞닿은 곳을 물가로 치지 않는다(overlay — 둘째로 센 표면도 물이면 margin을 넓힘; 강 가운데 밝은 테 줄).
   짓기 시간: 1/S 격자점 흔들기 기억(덩어리마다)·칸 미리 계산(_prep — 높이·재질 번호·표시 배열)·둘레 칸이 높이·재질 같으면 흔들지 않음(평지 3×3 칸 = 네모 하나 _uniform9)·더 높은 이웃 없으면 _ao 건너뜀 — ashbrook 244×140 지형 18.8 → 9.2초(헤드리스), 화면 만들기 14.1초 = 자연 지형 미리 굽기와 같음.
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.

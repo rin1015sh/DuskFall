@@ -69,6 +69,24 @@ func test_ruin_cliff_kind() -> void:
 	assert_true("flag" in TerrainRuin.BUILT)
 
 
+## 바위 벽(art.ruin_walls rock): 벽 칸은 쌓은 돌이 아닌 바위 덩어리 — 안쪽일수록 높고 이끼 윗면.
+func test_ruin_rock_walls() -> void:
+	var g := make_grid(["######", "######", "######", "......", "......"], "grass")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "ruin_walls": "rock"}})
+	var rt: RefCounted = view.ruin_t
+	assert_true(rt.rock_walls)
+	assert_eq(rt.cliff_kind(Vector2i(2, 2)), "n")
+	assert_eq(rt.top_key(Vector2i(2, 2)), "rock_top")
+	assert_eq(rt.top_key(Vector2i(2, 0)), "moss")
+	assert_true(rt.rock_h(Vector2i(2, 0)) > rt.rock_h(Vector2i(2, 2)) - 0.71)
+	assert_true(rt.rock_h(Vector2i(2, 2)) >= 1.5)
+
+
 ## 시범 맵 sunken_ruin은 유적 지형이고 계단 칸은 오르기 지점이다(높이 2 차이를 걸어서 오르내림).
 func test_sunken_ruin_map_data() -> void:
 	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/sunken_ruin.json"))

@@ -41,6 +41,11 @@ var _pflag := PackedByteArray()
 var _key_ids := {}
 var _disp_memo := {}  # 1/S 격자점 → 흔들기 어긋남(덩어리 하나 짓는 동안 — 이웃 칸이 같은 점을 또 계산하던 것, 2026-12-19 큰 맵 4단계)
 var _under := {}  # 칸 → [그림 높이, 재질 키]
+## 벽을 바위 덩이로(맵 art.ruin_walls = "rock" — 2026-12-20 사용자: 1칸 벽은 인위적): 벽 칸이 쌓은 돌 상자 대신 쪼개진 바위 언덕.
+## 열린 땅에서 멀수록 높고(덩이 가운데가 솟음) 칸마다 조금씩 다르다. 맨 아래 줄(화면 앞)은 낮게 — 안을 가리지 않게.
+var rock_walls := false
+var _rock_d := {}  # 벽 칸 → 열린 칸까지 거리(1 = 맞닿음)
+var _rock_memo := {}
 
 
 func _init(host) -> void:
@@ -55,6 +60,9 @@ func _init(host) -> void:
 		_stairs[Vector2i(int(s[0]), int(s[1]))] = LOW_DIR.get(String(s[2]), Vector2i(0, 1))
 	_cliff_rows = art.get("ruin_cliff", [])
 	_floor_over = art.get("ruin_floor", {})
+	rock_walls = String(art.get("ruin_walls", "")) == "rock"
+	if rock_walls:
+		_rock_dist()
 	# 높은 다리 칸(규칙 높이 = 다리 판): 그림은 다리 밑 땅 높이·재질(ruin_props가 다리를 그린다)
 	for k: String in art.get("ruin_under", {}):
 		var xy := k.split(",")
@@ -123,6 +131,42 @@ func ground_at(p: Vector2) -> float:
 	return lerpf(top_h(c), floor_h(c), clampf(f, 0.0, 1.0))
 
 
+func _rock_dist() -> void:
+	var q: Array[Vector2i] = []
+	for c: Vector2i in grid.all_cells():
+		if not grid.has_flag(c, "wall"):
+			continue
+		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+			var n := c + d
+			if grid.in_bounds(n) and not grid.has_flag(n, "wall"):
+				_rock_d[c] = 1
+				q.append(c)
+				break
+	var i := 0
+	while i < q.size():
+		var c := q[i]
+		i += 1
+		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var n := c + d
+			if grid.in_bounds(n) and grid.has_flag(n, "wall") and not _rock_d.has(n):
+				_rock_d[n] = int(_rock_d[c]) + 1
+				q.append(n)
+
+
+## 바위 벽 칸 그림 높이(art.ruin_walls rock): 둘레 바닥 + 1.5 + 안쪽으로 0.8씩(3칸까지) + 칸마다 0~0.7
+func rock_h(c: Vector2i) -> float:
+	if _rock_memo.has(c):
+		return _rock_memo[c]
+	var base := V.wall_base(grid, c)
+	var d := int(_rock_d.get(c, 4))
+	var jit := fposmod(sin(float(c.x) * 12.9898 + float(c.y) * 78.233) * 43758.5453, 1.0)
+	var h := base + 1.5 + 0.8 * float(mini(d - 1, 3)) + jit * 0.7
+	if c.y == grid.size.y - 1:
+		h = base + 0.6 + jit * 0.3  # 맨 아래 줄 — 화면 앞이라 낮게
+	_rock_memo[c] = h
+	return h
+
+
 func top_key(c: Vector2i) -> String:
 	if _key_memo.has(c):
 		return _key_memo[c]
@@ -132,7 +176,7 @@ func top_key(c: Vector2i) -> String:
 	elif not grid.in_bounds(c):
 		k = "grass"
 	elif grid.has_flag(c, "wall"):
-		k = "rock_top"
+		k = "moss" if rock_walls and int(_rock_d.get(c, 4)) >= 2 else "rock_top"
 	else:
 		var fid: String = mv._floor_id(c)
 		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
@@ -144,7 +188,7 @@ func top_key(c: Vector2i) -> String:
 
 func cliff_kind(c: Vector2i) -> String:
 	if _stairs.has(c) or (grid.in_bounds(c) and grid.has_flag(c, "wall")):
-		return "m"
+		return "n" if rock_walls and not _stairs.has(c) else "m"
 	if c.y >= 0 and c.y < _cliff_rows.size():
 		var row := String(_cliff_rows[c.y])
 		if c.x >= 0 and c.x < row.length():
