@@ -34,19 +34,22 @@ func test_baked_terrain_covers_natural_maps() -> void:
 		assert_true(FileAccess.file_exists("%s/%s.bin" % [DIR, key]), "%s 굽기 파일" % id)
 
 
-func test_baked_file_is_read_without_compute() -> void:
+func test_cached_terrain_is_read_without_compute() -> void:
 	var b := WorldBuilder.build("forest_ford")
 	for n: Node in b["nodes"]:
 		own(n)
+	# 2026-12-20: 이야기·시험 맵이 모두 유적 지형이라 미리 구운 파일이 없다 — 첫 계산이 기억에 넣은 것을 두 번째가 꺼내는지로 본다
 	TN._mem.clear()
 	TN._mem_order.clear()
 	var was: bool = TN.cache_on
 	TN.cache_on = true
+	var first: RefCounted = TN.new(b["world"]["grid"])
 	var nat: RefCounted = TN.new(b["world"]["grid"])
 	TN.cache_on = false
 	var fresh: RefCounted = TN.new(b["world"]["grid"])
 	TN.cache_on = was
-	assert_true(nat.from_cache, "미리 구운 파일에서 읽는다")
+	assert_false(first.from_cache, "첫 번째는 계산")
+	assert_true(nat.from_cache, "두 번째는 기억에서 읽는다")
 	assert_false(fresh.from_cache)
 	for k: String in ["_h", "_pos", "_nrm", "_steep", "_ao", "_shadow", "_vals", "_calm", "_sun_max"]:
 		assert_eq(hash(nat.get(k)), hash(fresh.get(k)), "구운 것 = 새로 계산한 것: " + k)

@@ -299,5 +299,9 @@
         ]
       }
     ]
+  },
+  "art": {
+    "terrain": "ruin",
+    "water": {"col": "#4fb3a6", "deep": "#0c4a52", "k": 0.85, "lift": 1.1}
   }
 }

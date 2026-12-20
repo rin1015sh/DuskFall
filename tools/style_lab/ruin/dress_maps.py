@@ -189,7 +189,8 @@ def ember(sn):
 
 
 DRESS = {"ashbrook_vale": ashbrook, "fallen_watch": bare, "ember_road": ember, "vartan_march": vartan, "amber_fields": amber,
-         "house_of_evening": evening, "camp": bare, "hill_path": bare}
+         "house_of_evening": evening, "camp": bare, "hill_path": bare,
+         "sandbox": bare, "test_arena": bare, "forest_ford": bare, "terrain_presets_demo": bare}  # 시험 맵 넷은 지형만(2026-12-20)
 PROP_GAIN = 0.72  # 키트 소품(어두운 돌)과 섞일 때 유적 돌 밝기 — 옮기는 맵은 모두 키트 소품이 있다
 
 

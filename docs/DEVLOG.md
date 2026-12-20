@@ -6,6 +6,11 @@
 
 ## 2026-12-20
 
+### 시험 맵 넷도 유적 지형
+- 무엇: 사용자 '남은 맵도 전부 지형 변화' → sandbox·test_arena·forest_ford·terrain_presets_demo에 art.terrain ruin·청록 물(dress_maps.py bare — 맵 파일은 art 몇 줄만 손댐).
+  자연 지형 미리 굽기(data/terrain_cache)는 맵이 없어 비움(bake_terrain.gd 다시 돌림), test_terrain_cache의 '파일에서 읽기'는 기억 캐시로 확인하게 바꿈.
+- 확인: game_stage4_test_maps.png, 테스트 1105 통과, 검증 경고 3(전부터 있던 바르탄).
+
 ### 키트 소품 색 맞춤(kit_tone)
 - 무엇: 사용자 '소품 색 ㄱㄱ' → 서 있는 키트 판이 표준 재질 대신 판 셰이더(prop.gdshader — Kit3D._add_stand, 외곽선 없는 판은 깊이 안 쓰는 짝)를 쓰고,
   셰이더가 전역 값 kit_tone(scenes/kit/kit_tone.gdshaderinc — 밝기·감마·채도)으로 색을 맞춤. 화면 마감 ruin = (1.0, 0.6, 1.05), dusk = 그대로. 묶어 그리는 잔풀·나무도 같은 셰이더라 같이.

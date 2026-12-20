@@ -1,7 +1,4 @@
 {
-  "maps": {
-    "forest_ford": "6aac6d55461fdb84756c48f84d748496",
-    "terrain_presets_demo": "7271baa77c8c8b5c7dc555b9f7000e34"
-  },
+  "maps": {},
   "src_md5": "acdbfc47f6c8c581fcff6c454223eb04"
 }
