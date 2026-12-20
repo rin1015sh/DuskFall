@@ -83,7 +83,7 @@ static func mat_keys() -> Array[String]:
 	for k: String in TOP_KEYS:
 		out.append(k)
 		out.append(k + "_blend")
-	out.append_array(["rock", "masonry", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern"])
+	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern"])
 	return out
 
 
@@ -97,7 +97,7 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter("tex_units", maxf(1.0, tex.get_width() / 32.0))  # 32도트 = 1칸(바닥 256 = 8칸, 2026-12-19)
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS else 0)
-	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "block_top", "carved"])
+	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "ashlar", "block_top", "carved"])
 	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else 1.0)
 	return m
 
@@ -546,41 +546,39 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	var ledge_key := "moss" if rnd.randf() < 0.6 else "rock_top"
 	# 뒤 판(틈 그늘) — 윗면 가장자리 꺾은선을 따라 아래로
 	var ep := _edge_pts(c0, c1, y1)
-	var dk := Color(0.5, 0.5, 0.52)
+	var dk := Color(0.62, 0.62, 0.64)  # 판 틈 뒤판: 0.5는 틈이 검은 실선(2026-12-20)
 	for i in S:
 		var a: Vector3 = ep[i]
 		var b: Vector3 = ep[i + 1]
 		_quad1("rock", Vector3(a.x, y0, a.z) - n * 0.02, Vector3(b.x, y0, b.z) - n * 0.02, b - n * 0.02, a - n * 0.02, n, dk)
 	var p0: Vector3 = ep[0]
 	var p1: Vector3 = ep[S]
-	var cuts := [0.0]
-	var t := 0.0
-	while true:
-		t += rnd.randf_range(0.3, 0.55)
-		if t > 0.85:
-			break
-		cuts.append(t)
-	cuts.append(1.0)
-	for ci in cuts.size() - 1:
-		var t0: float = cuts[ci] + 0.015
-		var t1: float = cuts[ci + 1] - 0.015
+	# 판 나누기(2026-12-20): 세계 위치 수열(course_blocks) — 칸마다 0에서 새로 자르면 칸 경계마다 틈(세로 검은 실선)이 생겼다.
+	# 판 하나의 내밂·턱·마디는 판 잡음으로 정해 칸 경계에서 잘린 두 조각이 같은 판으로 이어진다.
+	var plane := roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
+	var s0 := c0.dot(along)
+	for blk: Array in course_blocks(-3, plane, s0, s0 + 1.0, 0.42, 0.12):
+		var t0: float = blk[0] - s0
+		var t1: float = blk[1] - s0
+		var prng := RandomNumberGenerator.new()
+		prng.seed = int(float(blk[2]) * 1000000.0) + plane
 		var a := _along(ep, t0)
 		var b := _along(ep, t1)
-		var pro := rnd.randf_range(0.02, 0.17)
+		var pro := prng.randf_range(0.02, 0.17)
 		var drop := 0.0
-		if y1 - y0 > 1.5 and rnd.randf() < 0.45:
-			drop = rnd.randf_range(0.25, minf(0.9, (y1 - y0) * 0.3))
+		if y1 - y0 > 1.5 and prng.randf() < 0.45:
+			drop = prng.randf_range(0.25, minf(0.9, (y1 - y0) * 0.3))
 		var ytop := y1 - drop
 		var ys := [ytop]
 		var y := ytop
 		while y - y0 > 1.3:
-			y -= rnd.randf_range(0.7, 1.4)
+			y -= prng.randf_range(0.7, 1.4)
 			ys.append(y)
 		ys.append(y0)
 		for si in ys.size() - 1:
 			var yt: float = ys[si]
 			var yb: float = ys[si + 1]
-			var pr := maxf(0.01, pro + rnd.randf_range(-0.05, 0.05) if si > 0 else pro)
+			var pr := maxf(0.01, pro + prng.randf_range(-0.05, 0.05) if si > 0 else pro)
 			var bev := minf(0.09, (yt - yb) * 0.2)
 			var fa := a + n * pr
 			var fb := b + n * pr
@@ -590,7 +588,9 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 			var ba := a + n * maxf(0.0, pr - bev)
 			var bb := b + n * maxf(0.0, pr - bev)
 			_quad1("rock", Vector3(fa.x, yt - bev, fa.z), Vector3(fb.x, yt - bev, fb.z), Vector3(bb.x, yt, bb.z), Vector3(ba.x, yt, ba.z), (n + Vector3.UP).normalized(), ct.lightened(0.15))
-			for side: Array in [[a, fa, -along], [b, fb, along]]:
+			for side: Array in [[a, fa, -along, t0 > 0.001], [b, fb, along, t1 < 0.999]]:
+				if not side[3]:
+					continue  # 칸 경계에서 자른 쪽: 옆 칸 조각이 같은 판으로 이어진다
 				if (side[2] as Vector3).z < -0.5:
 					continue  # 북쪽을 보는 옆면은 카메라(남쪽)에서 안 보여야 한다 — 그리면 뒷면이 어두운 판으로 비친다
 				var q0: Vector3 = side[0]
@@ -621,42 +621,43 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 			k += 0.42
 
 
+## 쌓은 돌 벽 한 칸 면(2026-12-20 다시 — 칸마다 돌을 새로 놓아 칸 경계마다 모든 단에 세로 이음이 생겨 벽을 가르는 긴 실선이 되었다):
+## 단은 세계 높이 0.5 격자, 돌 경계는 세계 위치 수열(단마다 엇갈림) — 한 돌이 칸 경계를 넘으면 두 조각이 틈 없이 이어진다.
+## 틈 = 진짜 돌 경계만, 가로 1도트(1/32)·세로 1줄(1/20). 돌 겉은 줄눈 없는 ashlar(겉 그림 줄눈이 상자 틈과 어긋나 두 겹 선이었다).
 func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float, o: Vector2i) -> void:
 	var rnd := RandomNumberGenerator.new()
 	rnd.seed = hash(Vector3i(c.x, c.y, o.x * 5 + o.y))
 	_quad1("masonry", Vector3(c0.x, y0, c0.z), Vector3(c1.x, y0, c1.z), Vector3(c1.x, y1, c1.z), Vector3(c0.x, y1, c0.z), n, Color(0.56, 0.57, 0.58))  # 뒤판 = 줄눈: 돌보다 한 단계만 어둡게(2026-12-20 — 0.3은 검은 실선)
 	var along := (c1 - c0).normalized()
 	var bas := Basis(along, Vector3.UP, n)
-	var y := y1
-	var row := 0
-	while y > y0 + 0.01:
-		var rh := 0.5 if row % 3 != 2 else 0.34
-		var yb := maxf(y0, y - rh)
-		var t := 0.0 if row % 2 == 0 else -rnd.randf_range(0.2, 0.45)
-		while t < 1.0:
-			var wdt := rnd.randf_range(0.55, 1.05)
-			var t0 := maxf(0.0, t)
-			var t1 := minf(1.0, t + wdt)
-			if t1 - t0 > 0.1 and rnd.randf() > 0.04:
-				var pro := rnd.randf_range(0.0, 0.04)
-				var ctr := c0.lerp(c1, (t0 + t1) * 0.5) + n * (pro * 0.5 + 0.04)
-				ctr.y = (y + yb) * 0.5
-				var shade := _shade(ctr.y, y0, y1).darkened(rnd.randf_range(0.0, 0.12))
-				_box("masonry", ctr, Vector3((t1 - t0) * 0.5 - 0.008, (y - yb) * 0.5 - 0.008, 0.05 + pro * 0.5), bas, shade, "block_top")
-			t += wdt
-		y = yb
-		row += 1
-	# 갓돌
+	var plane := roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
+	var s0 := c0.dot(along)
+	for course: Array in wall_courses(y0, y1):
+		var yb: float = course[0]
+		var yt: float = course[1]
+		var r: int = course[2]
+		var gb := 0.025 if yb > y0 + 0.01 else 0.0
+		var gt := 0.025 if yt < y1 - 0.01 else 0.0
+		for blk: Array in course_blocks(r, plane, s0, s0 + 1.0, 0.8, 0.125):
+			var t0: float = blk[0] - s0
+			var t1: float = blk[1] - s0
+			var h: float = blk[2]
+			if h < 0.04:
+				continue  # 빠진 돌
+			var pro := fmod(h * 7.31, 1.0) * 0.04
+			var ctr := c0.lerp(c1, (t0 + t1) * 0.5) + n * (pro * 0.5 + 0.04)
+			ctr.y = (yb + gb + yt - gt) * 0.5
+			var shade := _shade((yb + yt) * 0.5, y0, y1).darkened(fmod(h * 3.17, 1.0) * 0.12)
+			_box("ashlar", ctr, Vector3((t1 - t0) * 0.5, (yt - gt - yb - gb) * 0.5, 0.05 + pro * 0.5), bas, shade, "block_top")
+	# 갓돌(같은 방식 — 세계 위치 수열, 칸 경계에서 끊기지 않음)
 	if not _stairs.has(c) and y1 - y0 >= 0.9 and grid.in_bounds(c) and not grid.has_flag(c, "wall"):
-		var t := 0.0
-		while t < 1.0:
-			var wdt := rnd.randf_range(0.45, 0.75)
-			var t1 := minf(1.0, t + wdt)
-			if rnd.randf() > 0.12:
-				var ctr := c0.lerp(c1, (t + t1) * 0.5) - n * 0.1
-				ctr.y = y1 + 0.06
-				_box("masonry", ctr, Vector3((t1 - t) * 0.5 - 0.008, 0.07, 0.2), bas, Color.WHITE, "block_top")
-			t = t1
+		for blk: Array in course_blocks(-7, plane, s0, s0 + 1.0, 0.6, 0.12):
+			var h: float = blk[2]
+			if h < 0.12:
+				continue
+			var ctr := c0.lerp(c1, (blk[0] + blk[1]) * 0.5 - s0) - n * 0.1
+			ctr.y = y1 + 0.06
+			_box("masonry", ctr, Vector3((blk[1] - blk[0]) * 0.5, 0.07, 0.2), bas, Color.WHITE, "block_top")
 	if y1 - y0 >= 1.5 and rnd.randf() < 0.12:
 		var hp := c0.lerp(c1, rnd.randf_range(0.2, 0.8)) + n * 0.15
 		var k := 0.0
@@ -664,6 +665,46 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 		while k < ln:
 			_card("ivy", Vector3(hp.x, y1 - 0.2 - k, hp.z), along * 0.3, Vector3.UP * 0.3, n)
 			k += 0.4
+
+
+## 벽 단(세계 높이 0.5 격자): [[아래, 위, 단 번호], ...] — 0.2 미만 토막은 옆 단에 붙인다
+static func wall_courses(y0: float, y1: float) -> Array:
+	var out: Array = []
+	var y := y0
+	while y < y1 - 0.001:
+		var r := floori(y * 2.0 + 0.001)
+		var top := minf(y1, float(r + 1) * 0.5)
+		if y1 - top < 0.2:
+			top = y1
+		if top - y < 0.2 and not out.is_empty():
+			out[-1][1] = top
+		else:
+			out.append([y, top, r])
+		y = top
+	return out
+
+
+## 한 단의 돌 경계(세계 위치 수열 — 같은 단·같은 면이면 어느 칸에서 재도 같다): [a, b] 안 조각 [[시작, 끝, 돌 잡음 0~1], ...].
+## 진짜 돌 경계는 가로 1도트(1/32) 틈, 칸 경계에서 자른 쪽은 틈 없음.
+static func course_blocks(r: int, plane: int, a: float, b: float, w: float, jit: float) -> Array:
+	var off := _h01(r, plane, 0) * w
+	var out: Array = []
+	var k := floori((a - off) / w) - 1
+	while true:
+		var e0 := off + float(k) * w + (_h01(r, plane, k + 1000) - 0.5) * 2.0 * jit
+		var e1 := off + float(k + 1) * w + (_h01(r, plane, k + 1001) - 0.5) * 2.0 * jit
+		if e0 >= b:
+			break
+		var p0 := maxf(a, e0 + (0.016 if e0 >= a else 0.0))
+		var p1 := minf(b, e1 - (0.016 if e1 <= b else 0.0))
+		if p1 - p0 > 0.003:
+			out.append([p0, p1, _h01(r, plane, k)])
+		k += 1
+	return out
+
+
+static func _h01(a: int, b: int, c: int) -> float:
+	return float(hash(Vector3i(a, b, c)) % 100003) / 100003.0
 
 
 func _stair(c: Vector2i) -> void:
@@ -681,4 +722,11 @@ func _stair(c: Vector2i) -> void:
 		var far := -0.5
 		var mid := ctr + low_dir * ((near + far) * 0.5)
 		mid.y = (ytop + lo) * 0.5
-		_box("masonry", mid, Vector3(0.48, (ytop - lo) * 0.5, (near - far) * 0.5), bas, Color.WHITE.darkened(0.08 * (steps - k) / steps), "block_top")
+		# 2026-12-20: 옆 계단 칸과 틈 없이(0.48은 칸 사이 세로 실선), 겉은 줄눈 없는 돌·디딤판은 판석(block_top 1칸 반복 밝은 테가 줄무늬로 떠 보였다)
+		_box("ashlar", mid, Vector3(0.5, (ytop - lo) * 0.5, (near - far) * 0.5), bas, Color.WHITE.darkened(0.28 + 0.1 * (steps - k) / steps), "flag")
+		# 디딤판은 챌판보다 밝게(빛 받는 면) — 한 색이면 계단이 한 덩이로 뭉갰다
+		var tn := ctr + low_dir * near
+		var tf := ctr + low_dir * far
+		var tc := Color.WHITE.darkened(0.04 * (steps - k) / steps)
+		_quad1("flag", Vector3(tn.x, ytop + 0.003, tn.z) - side * 0.5, Vector3(tn.x, ytop + 0.003, tn.z) + side * 0.5,
+			Vector3(tf.x, ytop + 0.003, tf.z) + side * 0.5, Vector3(tf.x, ytop + 0.003, tf.z) - side * 0.5, Vector3.UP, tc)

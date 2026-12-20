@@ -399,19 +399,33 @@ def rock_top(sheet):
 
 
 def rock(sheet):
-    """절벽 면(세운 면 — 1유닛 20줄): 세로로 긴 쪼갠 판, 판 윗줄 턱 빛, 아래 그늘, 틈 한 단계 어둡게."""
+    """절벽 면(세운 면 — 1유닛 20줄): 세로로 긴 쪼갠 판, 판 윗줄 턱 빛, 판 안 낮은 대비 얼룩(아래 그늘 줄은 틈과 붙어 2도트 선이라 뺌).
+    틈(2026-12-20 매끄럽게): 한 단계만 어둡게(1), 진한 틈(0)은 짧은 토막만, 일부는 끊김 — 옛 판 둘레 고른 검은 선이 절벽에 굵은 사선으로 보였다."""
     p = P["rock"]
     idx, edge = stones(14, 71, sx=2.4, sy=0.8)
     rng = np.random.default_rng(72)
     lv = np.where((rng.random(idx.max() + 1) < 0.35)[idx], 3, 2)
+    mot = warp(fbm(20, 74), 75, 2.0)
+    lv = np.where((mot > 0.7) & (lv == 2), 3, lv)
+    lv = np.where((mot < 0.25) & (lv == 3), 2, lv)
     up = (np.roll(idx, 1, 0) != idx) | (np.roll(idx, 2, 0) != idx)
     lv = np.where(up & (edge > 0.8), 4, lv)
-    down = (np.roll(idx, -1, 0) != idx) | (np.roll(idx, -2, 0) != idx) | (np.roll(idx, -3, 0) != idx)
-    lv = np.where(down & ~up, 1, lv)
     st = blobs(73, 2, (0.7,), r=2) > 0  # 넓은 풍화
     lv = np.where(st & (lv == 3), 5, lv)
-    lv = np.where(edge < 1.0, 0, lv)
+    jf = fbm(12, 76)
+    crack = np.where(jf > 0.7, 0, np.where(jf < 0.3, 2, 1))  # 진한 토막·끊김·한 단계
+    lv = np.where(edge < 1.0, crack, lv)
     save("rock", paint(lv, p), sheet)
+
+
+def ashlar(sheet):
+    """다듬은 돌 겉(줄눈 없음 — 2026-12-20): 쌓은 돌 벽 그물(terrain_ruin._masonry)은 돌을 상자로 쌓아 틈이 줄눈이 된다.
+    겉 그림에 줄눈이 또 있으면 상자 틈과 어긋난 두 겹 선이 되었다 — 겉은 얼룩·닳음·홈만(점 이끼도 잔무늬라 뺌)."""
+    p = P["masonry"]
+    idx, _ = stones(20, 95, sx=0.7, sy=1.4)  # 넓은 닳음 덩이
+    no = np.zeros((N, N), bool)
+    lv = stone_surface(idx, 96, 0.0, 0.2, no, no, no, no, no)
+    save("ashlar", paint(lv, p), sheet)
 
 
 def masonry(sheet):
@@ -458,6 +472,7 @@ def main():
     rock_top(sheet)
     rock(sheet)
     masonry(sheet)
+    ashlar(sheet)
     if "--sheet" in sys.argv:
         path = sys.argv[sys.argv.index("--sheet") + 1]
         im = Image.new("RGB", (5 * 520, 2 * 540), (20, 20, 20))

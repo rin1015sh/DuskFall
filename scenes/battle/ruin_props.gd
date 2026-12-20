@@ -43,6 +43,13 @@ func build(parent: Node3D) -> void:
 		var mi := MeshInstance3D.new()
 		mi.name = "ruin_" + k
 		mi.mesh = meshes[k]
+		if k == "foam":
+			var fm: StandardMaterial3D = (mv._mats["rim"] as StandardMaterial3D).duplicate()  # 꼭짓점 색·투명(물가 테)
+			fm.render_priority = 20  # 물 표면(반투명) 뒤에 그려 덮이지 않게
+			mi.material_override = fm
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			parent.add_child(mi)
+			continue
 		var mat: ShaderMaterial = mv._mats.get("rt_" + k)
 		if pg != 1.0 and mat != null and not k.begins_with("leaves") and k != "fern":
 			mat = mat.duplicate()
@@ -184,6 +191,7 @@ func _p_bridge(p: Dictionary) -> void:
 	for px: float in piers:
 		_box("masonry", Vector3(px, deck * 0.5 - 0.2, zc), Vector3(0.42, deck * 0.5 - 0.2, hw + 0.08), bas, Color.WHITE.darkened(0.1), "block_top")
 		_box("masonry", Vector3(px, 0.6, zc + hw + 0.2), Vector3(0.3, 0.6, 0.3), Basis(Vector3.UP, PI * 0.25), Color.WHITE.darkened(0.2), "block_top")
+	_pier_foam(p, piers, zc, hw)
 	var stops: Array = [xa] + piers + [xb]
 	for i in stops.size() - 1:
 		var s0: float = float(stops[i]) + (0.42 if i > 0 else 0.0)
@@ -192,21 +200,10 @@ func _p_bridge(p: Dictionary) -> void:
 		var r := (s1 - s0) * 0.5
 		var spring := deck - 0.42 - r * 0.85
 		var end_span := i == 0 or i == stops.size() - 2
-		var x := s0
-		while x < s1 - 0.01:
-			var w := minf(0.25, s1 - x)
-			var xm := x + w * 0.5
-			var u := clampf((xm - cx) / r, -1.0, 1.0)
-			var ya := spring + sqrt(1.0 - u * u) * r * 0.85
-			if end_span and gy(xm, zc) > 0.5:
-				ya = minf(ya, gy(xm, zc))
-			var hh := (deck - 0.12 - ya) * 0.5
-			if hh > 0.02:
-				_box("masonry", Vector3(xm, ya + hh, zc), Vector3(w * 0.5, hh, hw), bas, Color.WHITE.darkened(0.05), "block_top")
-			x += w
+		_span_fill(s0, s1, cx, r, spring, deck, zc, hw, end_span)
 		if not end_span:
-			_arch(cx, spring, zc + hw - 0.05, r - 0.02, 0.08, "masonry", 9)
-			_arch(cx, spring, zc - hw + 0.05, r - 0.02, 0.08, "masonry", 9)
+			_arch_ring(cx, spring, zc + hw, r, 1.0)
+			_arch_ring(cx, spring, zc - hw, r, -1.0)
 	var x := xa
 	while x < xb:
 		var w := rnd.randf_range(0.42, 0.62)
@@ -410,3 +407,100 @@ func _fall_sheet(x0: float, x1: float, top: float, bot: float, z: float, out: fl
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
+
+
+## 홍예 채움(2026-12-20 — 0.25 폭 상자 계단은 아래가 홍예 고리(원)와 다른 타원이라 고리 밑으로 계단 모양이 비어져 나왔다):
+## 앞·뒤 면을 홍예 곡선(가로 r·세로 0.85r 타원) 그대로 잘게 따라 한 판으로. 끝 칸은 땅 높이에서 자른다.
+func _span_fill(s0: float, s1: float, cx: float, r: float, spring: float, deck: float, zc: float, hw: float, end_span: bool) -> void:
+	var steps := maxi(8, ceili((s1 - s0) * 16.0))
+	var col := Color.WHITE.darkened(0.05)
+	var top := deck - 0.12
+	for k in steps:
+		var xa := lerpf(s0, s1, float(k) / steps)
+		var xb := lerpf(s0, s1, float(k + 1) / steps)
+		var ya := _arch_y(xa, cx, r, spring)
+		var yb := _arch_y(xb, cx, r, spring)
+		if end_span:
+			if gy(xa, zc) > 0.5:
+				ya = minf(ya, gy(xa, zc))
+			if gy(xb, zc) > 0.5:
+				yb = minf(yb, gy(xb, zc))
+		if top - maxf(ya, yb) < 0.01:
+			continue
+		for side: float in [1.0, -1.0]:
+			var z := zc + side * hw
+			_quad1("masonry", Vector3(xa, ya, z), Vector3(xb, yb, z), Vector3(xb, top, z), Vector3(xa, top, z), Vector3(0, 0, side), col)
+		# 밑면(홍예 안쪽 — 그늘)
+		_quad1("masonry", Vector3(xa, ya, zc - hw), Vector3(xb, yb, zc - hw), Vector3(xb, yb, zc + hw), Vector3(xa, ya, zc + hw), Vector3(0, -1, 0), col.darkened(0.4))
+
+
+func _arch_y(x: float, cx: float, r: float, spring: float) -> float:
+	var u := clampf((x - cx) / r, -1.0, 1.0)
+	return spring + sqrt(1.0 - u * u) * r * 0.85
+
+
+## 홍예 고리(채움 곡선과 같은 타원 — 고리 안쪽 = 홍예 끝): 앞으로 0.03 내민 띠, 틈 없이 홍예돌을 명암으로만 나눔, 바깥 윗면 1도트 빛 테.
+func _arch_ring(cx: float, spring: float, z: float, r: float, side: float) -> void:
+	var segs := 13
+	var zf := z + side * 0.03
+	var zb := z - side * 0.06
+	for k in segs:
+		var a0 := PI * float(k) / segs
+		var a1 := PI * float(k + 1) / segs
+		var p0 := Vector3(cx + cos(a0) * r, spring + sin(a0) * r * 0.85, 0)
+		var p1 := Vector3(cx + cos(a1) * r, spring + sin(a1) * r * 0.85, 0)
+		var q0 := Vector3(cx + cos(a0) * (r + 0.3), spring + sin(a0) * (r + 0.3) * 0.85, 0)
+		var q1 := Vector3(cx + cos(a1) * (r + 0.3), spring + sin(a1) * (r + 0.3) * 0.85, 0)
+		var col := Color.WHITE.lightened(0.08) if k == segs / 2 else (Color.WHITE if k % 2 == 0 else Color.WHITE.darkened(0.08))
+		var f := func(v: Vector3, zz: float) -> Vector3: return Vector3(v.x, v.y, zz)
+		_quad1("masonry", f.call(p0, zf), f.call(p1, zf), f.call(q1, zf), f.call(q0, zf), Vector3(0, 0, side), col)
+		var om := Vector3(cos((a0 + a1) * 0.5), sin((a0 + a1) * 0.5), 0)
+		_quad1("masonry", f.call(q0, zf), f.call(q1, zf), f.call(q1, zb), f.call(q0, zb), om, col.lightened(0.12))
+		_quad1("masonry", f.call(p0, zf), f.call(p1, zf), f.call(p1, zb), f.call(p0, zb), -om, col.darkened(0.3))
+
+
+## 다리 기둥 물가 테(2026-12-20): 물 표면 테는 물 칸 경계에서만 생겨 물속에 선 기둥에는 테가 없었다 — 기둥·물가름돌 둘레에 들쭉날쭉한 밝은 물거품 띠.
+func _pier_foam(p: Dictionary, piers: Array, zc: float, hw: float) -> void:
+	var wl: Array = p.get("water", [])
+	if wl.is_empty():
+		return
+	var wy := 99.0  # 다리 칸 높이는 갑판 — 물 높이는 위·아래 줄 물 칸에서
+	for w: Array in wl:
+		for dz in [-2, -1, 1, 2]:
+			var c := Vector2i(int(w[0]), int(w[1]) + dz)
+			if mv.grid.in_bounds(c):
+				wy = minf(wy, float(mv.grid.height(c)))
+	wy += 0.06
+	for px: float in piers:
+		var rect := [Vector2(px - 0.42, zc - hw - 0.08), Vector2(px + 0.42, zc - hw - 0.08), Vector2(px + 0.42, zc + hw + 0.08), Vector2(px - 0.42, zc + hw + 0.08)]
+		_foam_ring(rect, wy, hash(int(px * 10.0)))
+		var d := 0.3 * sqrt(2.0)
+		var cz := zc + hw + 0.2
+		_foam_ring([Vector2(px, cz - d), Vector2(px + d, cz), Vector2(px, cz + d), Vector2(px - d, cz)], wy + 0.002, hash(int(px * 10.0) + 7))
+
+
+func _foam_ring(poly: Array, y: float, seed_v: int) -> void:
+	var fr := RandomNumberGenerator.new()
+	fr.seed = seed_v
+	var pts: Array = []
+	for i in poly.size():
+		var a: Vector2 = poly[i]
+		var b: Vector2 = poly[(i + 1) % poly.size()]
+		var n := maxi(2, ceili(a.distance_to(b) * 10.0))
+		for k in n:
+			pts.append(a.lerp(b, float(k) / n))
+	var ctr := Vector2.ZERO
+	for q: Vector2 in pts:
+		ctr += q
+	ctr /= pts.size()
+	var wid: Array = []
+	for i in pts.size():
+		wid.append(fr.randf_range(0.04, 0.11))
+	var inner := Color(0.78, 0.88, 0.86, 0.95)
+	var outer := Color(0.62, 0.76, 0.76, 0.0)
+	for i in pts.size():
+		var a: Vector2 = pts[i]
+		var b: Vector2 = pts[(i + 1) % pts.size()]
+		var oa := a + (a - ctr).normalized() * float(wid[i])
+		var ob := b + (b - ctr).normalized() * float(wid[(i + 1) % pts.size()])
+		_quad("foam", Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(ob.x, y, ob.y), Vector3(oa.x, y, oa.y), Vector3.UP, [inner, inner, outer, outer])

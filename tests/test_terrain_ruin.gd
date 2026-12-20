@@ -50,7 +50,7 @@ func test_ruin_ground_and_stairs() -> void:
 	assert_true(hi > mid and mid > lo, "계단은 서쪽(오르는 쪽)이 높다")
 	assert_near(mid, 2.0, 0.01, "가운데 = 반 높이")
 	var d: Dictionary = view._chunks.get(Vector2i(0, 0), {})
-	assert_true(d.has("rt_masonry") and d.has("rt_block_top"), "계단 돌")
+	assert_true(d.has("rt_ashlar") and d.has("rt_flag"), "계단 돌(겉 ashlar·디딤판 판석 — 2026-12-20)")
 
 
 ## 절벽 종류: art.ruin_cliff 글자가 정하고, 없으면 박석·판석 윗면 = 쌓은 돌, 나머지 = 바위.
@@ -193,7 +193,7 @@ func test_ruin_uniform_quad_checks_all_corners() -> void:
 
 ## 환경 재질 생성기(tools/art/make_env_textures.py) 결과: 바닥·벽 재질은 256도트(8칸) 이음매 없는 판.
 func test_env_textures_size() -> void:
-	for k: String in ["flag", "cobble", "grass", "grass_dry", "moss", "dirt", "rock_top", "rock", "masonry"]:
+	for k: String in ["flag", "cobble", "grass", "grass_dry", "moss", "dirt", "rock_top", "rock", "masonry", "ashlar"]:
 		var tex: Texture2D = load(TerrainRuin.TEX_DIR + k + ".png")
 		assert_true(tex != null, k)
 		assert_eq(tex.get_width(), 256, k)
@@ -245,7 +245,43 @@ func test_free_decals_stretched() -> void:
 ## 다리·쌓은 돌 틈(2026-12-20): 홍예 채움·바닥 판석은 틈 없이, 쌓은 돌 뒤판(줄눈)은 검정이 아니다.
 func test_ruin_no_hairline_gaps() -> void:
 	var src := FileAccess.get_file_as_string("res://scenes/battle/ruin_props.gd")
-	assert_true(src.contains("Vector3(w * 0.5, hh, hw)") and src.contains("Vector3(w * 0.5, 0.06, hw + 0.05)"), "다리 조각 틈 없음")
+	assert_true(src.contains("Vector3(w * 0.5, 0.06, hw + 0.05)"), "다리 판 틈 없음(홍예 채움은 test_ruin_bridge_arch_smooth)")
 	assert_true(src.contains("Vector3(w * 0.5, 0.14, 0.09)"), "난간 조각 틈 없음(2026-12-20 — 틈으로 세로 실선)")
 	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
 	assert_false(tr.contains("Color(0.3, 0.3, 0.32)"), "검은 줄눈 뒤판 없음")
+
+
+## 쌓은 돌·바위 판(2026-12-20): 돌 경계는 세계 위치 수열 — 칸 경계에서 잘린 두 조각은 틈 없이 같은 돌, 진짜 경계만 1도트 틈
+func test_ruin_wall_blocks_continuous() -> void:
+	var a: Array = TerrainRuin.course_blocks(3, 17, 5.0, 6.0, 0.8, 0.125)
+	var b: Array = TerrainRuin.course_blocks(3, 17, 6.0, 7.0, 0.8, 0.125)
+	var last: Array = a[-1]
+	var first: Array = b[0]
+	if is_equal_approx(float(last[1]), 6.0):
+		assert_true(is_equal_approx(float(first[0]), 6.0), "칸 경계에서 이어짐")
+		assert_true(is_equal_approx(float(last[2]), float(first[2])), "같은 돌")
+	else:
+		assert_true(float(first[0]) - float(last[1]) > 0.02 and float(first[0]) - float(last[1]) < 0.04, "진짜 경계 틈 1도트")
+	for i in a.size() - 1:
+		var gap := float(a[i + 1][0]) - float(a[i][1])
+		assert_true(gap > 0.02 and gap < 0.04, "돌 사이 틈 1도트")
+	assert_true(not a.is_empty() and float(a[0][0]) >= 5.0 and float(a[-1][1]) <= 6.0, "칸 안")
+
+
+func test_ruin_wall_courses_on_grid() -> void:
+	var cs: Array = TerrainRuin.wall_courses(0.0, 2.0)
+	assert_eq(cs.size(), 4)
+	assert_true(is_equal_approx(float(cs[1][0]), 0.5))
+	var cs2: Array = TerrainRuin.wall_courses(0.1, 1.5)
+	assert_true(float(cs2[0][1]) - float(cs2[0][0]) >= 0.2, "얇은 토막 없음")
+	assert_true(is_equal_approx(float(cs2[-1][1]), 1.5))
+
+
+## 다리(2026-12-20): 홍예 채움은 곡선을 따라 한 판(상자 계단 없음), 기둥 물가 테
+func test_ruin_bridge_arch_smooth() -> void:
+	var src := FileAccess.get_file_as_string("res://scenes/battle/ruin_props.gd")
+	assert_true(src.contains("_span_fill(s0, s1, cx, r, spring, deck, zc, hw, end_span)"), "홍예 채움 곡선")
+	assert_true(src.contains("_arch_ring(cx, spring, zc + hw, r, 1.0)"), "같은 타원 고리")
+	assert_true(src.contains("_pier_foam(p, piers, zc, hw)"), "기둥 물가 테")
+	assert_false(src.contains("var w := minf(0.25, s1 - x)"), "0.25 상자 계단 없음")
+
