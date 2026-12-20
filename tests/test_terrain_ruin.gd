@@ -280,7 +280,7 @@ func test_ruin_wall_courses_on_grid() -> void:
 ## 다리(2026-12-20): 홍예 채움은 곡선을 따라 한 판(상자 계단 없음), 기둥 물가 테
 func test_ruin_bridge_arch_smooth() -> void:
 	var src := FileAccess.get_file_as_string("res://scenes/battle/ruin_props.gd")
-	assert_true(src.contains("_span_fill(s0, s1, cx, r, spring, deck, zc, hw, end_span)"), "홍예 채움 곡선")
+	assert_true(src.contains("_span_fill(s0, s1, cx, r, spring, deck, zc, hw, end_span, wset)"), "홍예 채움 곡선(끝 칸은 물 위만)")
 	assert_true(src.contains("_arch_ring(cx, spring, zc + hw, r, 1.0)"), "같은 타원 고리")
 	assert_true(src.contains("_pier_foam(p, piers, zc, hw)"), "기둥 물가 테")
 	assert_false(src.contains("var w := minf(0.25, s1 - x)"), "0.25 상자 계단 없음")
@@ -307,3 +307,51 @@ func test_ruin_form_shading() -> void:
 	assert_true(pr.contains("_contact(p)") and pr.contains("const CONTACT"), "소품 땅 그늘")
 	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
 	assert_true(tr.contains("var tread_key :=") and tr.contains("_quad1(side_key, _yv(f + sn * w, lo), _yv(b + sn * w, lo)"), "계단 단 구간 옆면")
+
+
+## 절벽 바위 덩이 밭(2026-12-20 다시 — 면 조각 대각선·판 사이 세로 실선 대신 세계 위치 둔덕): 표 범위가 달라도 같은 자리는 같은 값(옆 칸과 이음 없음),
+## 값은 0~0.16, 자리마다 달라 골과 둔덕이 생긴다
+func test_ruin_rock_boulders_continuous() -> void:
+	var ta := TerrainRuin.boulder_table(5, 3.0, 4.0, 0.0, 2.0)
+	var tb := TerrainRuin.boulder_table(5, 3.7, 4.7, 0.5, 3.0)
+	var lo := 1.0
+	var hi := 0.0
+	for k in 12:
+		var s := 3.72 + k * 0.023
+		var y := 0.6 + k * 0.11
+		var a := TerrainRuin.boulder_at(ta, s, y)
+		assert_true(absf(a - TerrainRuin.boulder_at(tb, s, y)) < 1e-5, "같은 자리 같은 둔덕")
+		assert_true(a >= 0.0 and a <= 0.161)
+	for k in 40:
+		var v := TerrainRuin.boulder_at(ta, 3.0 + k * 0.025, 1.0)
+		lo = minf(lo, v)
+		hi = maxf(hi, v)
+	assert_true(hi - lo > 0.04, "골과 둔덕")
+
+
+func test_ruin_breaks_dense_at_edges() -> void:
+	var b := TerrainRuin._breaks(0.0, 1.0, 0.0, 1.0, 0.2, 0.25)
+	assert_eq(float(b[0]), 0.0)
+	assert_eq(float(b[-1]), 1.0)
+	for i in b.size() - 1:
+		assert_true(float(b[i + 1]) > float(b[i]))
+	assert_true(float(b[1]) <= 0.07, "어깨 쪽 촘촘")
+	assert_eq(TerrainRuin._breaks(0.5, 0.5005, 0.0, 1.0, 0.2, 0.25).size(), 2)
+
+
+## 다리 실선(2026-12-20): 홍예 고리는 벽과 거의 한 면(바깥 윗면 흰 호 없음), 물거품은 끊기고 옅게, 끝 칸 채움은 물 위만, 그늘 막 앞 끝 옅어짐
+func test_ruin_bridge_no_lines() -> void:
+	var src := FileAccess.get_file_as_string("res://scenes/battle/ruin_props.gd")
+	assert_true(src.contains("var zf := z + side * 0.004"), "고리 거의 한 면")
+	assert_false(src.contains("om, col.lightened(0.12)"), "바깥 윗면 밝은 테 없음")
+	assert_true(src.contains("wset.has(floori((xa + xb) * 0.5))"), "끝 칸 채움 물 위만")
+	assert_true(src.contains("z_front + 0.35"), "그늘 막 앞 끝")
+	assert_false(src.contains("Color(0.78, 0.88, 0.86, 0.95)"), "진한 흰 거품 띠 없음")
+
+
+## 동서 계단(옆모습): 디딤판 한 색·안쪽 그늘 띠 없음(세로 줄), 옆면 단 모서리 빛
+func test_ruin_side_stair() -> void:
+	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
+	assert_true(tr.contains("var side_view := o.x != 0"))
+	assert_true(tr.contains("if k < steps - 1 and not side_view:"))
+	assert_true(tr.contains("sc.lightened(0.25)"), "옆모습 단 모서리")

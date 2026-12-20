@@ -194,6 +194,9 @@ func _p_bridge(p: Dictionary) -> void:
 		_box("masonry", Vector3(px, 0.6, zc + hw + 0.2), Vector3(0.3, 0.6, 0.3), Basis(Vector3.UP, PI * 0.25), Color.WHITE.darkened(0.2), "block_top")
 	_pier_foam(p, piers, zc, hw)
 	var stops: Array = [xa] + piers + [xb]
+	var wset := {}  # 다리 밑 물 칸 — 끝 칸 채움은 물 위만(땅 칸은 땅 쌓은 돌이 이미 벽 — 겹치면 두 벽돌 무늬가 어긋나 겹쳐 보였다)
+	for w: Array in p.get("water", []):
+		wset[int(w[0])] = true
 	for i in stops.size() - 1:
 		var s0: float = float(stops[i]) + (0.42 if i > 0 else 0.0)
 		var s1: float = float(stops[i + 1]) - (0.42 if i < stops.size() - 2 else 0.0)
@@ -201,7 +204,7 @@ func _p_bridge(p: Dictionary) -> void:
 		var r := (s1 - s0) * 0.5
 		var spring := deck - 0.42 - r * 0.85
 		var end_span := i == 0 or i == stops.size() - 2
-		_span_fill(s0, s1, cx, r, spring, deck, zc, hw, end_span)
+		_span_fill(s0, s1, cx, r, spring, deck, zc, hw, end_span, wset)
 		if not end_span:
 			_arch_ring(cx, spring, zc + hw, r, 1.0)
 			_arch_ring(cx, spring, zc - hw, r, -1.0)
@@ -433,7 +436,7 @@ func _fall_sheet(x0: float, x1: float, top: float, bot: float, z: float, out: fl
 
 ## 홍예 채움(2026-12-20 — 0.25 폭 상자 계단은 아래가 홍예 고리(원)와 다른 타원이라 고리 밑으로 계단 모양이 비어져 나왔다):
 ## 앞·뒤 면을 홍예 곡선(가로 r·세로 0.85r 타원) 그대로 잘게 따라 한 판으로. 끝 칸은 땅 높이에서 자른다.
-func _span_fill(s0: float, s1: float, cx: float, r: float, spring: float, deck: float, zc: float, hw: float, end_span: bool) -> void:
+func _span_fill(s0: float, s1: float, cx: float, r: float, spring: float, deck: float, zc: float, hw: float, end_span: bool, wset := {}) -> void:
 	var steps := maxi(8, ceili((s1 - s0) * 16.0))
 	var col := Color.WHITE.darkened(0.05)
 	var top := deck - 0.12
@@ -442,6 +445,8 @@ func _span_fill(s0: float, s1: float, cx: float, r: float, spring: float, deck: 
 		var xb := lerpf(s0, s1, float(k + 1) / steps)
 		var ya := _arch_y(xa, cx, r, spring)
 		var yb := _arch_y(xb, cx, r, spring)
+		if end_span and not wset.is_empty() and not wset.has(floori((xa + xb) * 0.5)):
+			continue
 		if end_span:
 			if gy(xa, zc) > 0.5:
 				ya = minf(ya, gy(xa, zc))
@@ -464,7 +469,7 @@ func _arch_y(x: float, cx: float, r: float, spring: float) -> float:
 ## 홍예 고리(채움 곡선과 같은 타원 — 고리 안쪽 = 홍예 끝): 앞으로 0.03 내민 띠, 틈 없이 홍예돌을 명암으로만 나눔, 바깥 윗면 1도트 빛 테.
 func _arch_ring(cx: float, spring: float, z: float, r: float, side: float) -> void:
 	var segs := 13
-	var zf := z + side * 0.03
+	var zf := z + side * 0.004  # 2026-12-20: 0.03 내밀면 바깥 윗면이 홍예 위 흰 호(실선) — 벽과 거의 한 면, 명암으로만 홍예돌
 	var zb := z - side * 0.06
 	for k in segs:
 		var a0 := PI * float(k) / segs
@@ -473,11 +478,10 @@ func _arch_ring(cx: float, spring: float, z: float, r: float, side: float) -> vo
 		var p1 := Vector3(cx + cos(a1) * r, spring + sin(a1) * r * 0.85, 0)
 		var q0 := Vector3(cx + cos(a0) * (r + 0.3), spring + sin(a0) * (r + 0.3) * 0.85, 0)
 		var q1 := Vector3(cx + cos(a1) * (r + 0.3), spring + sin(a1) * (r + 0.3) * 0.85, 0)
-		var col := Color.WHITE.lightened(0.08) if k == segs / 2 else (Color.WHITE if k % 2 == 0 else Color.WHITE.darkened(0.08))
+		var col := Color.WHITE.lightened(0.06) if k == segs / 2 else (Color.WHITE.darkened(0.02) if k % 2 == 0 else Color.WHITE.darkened(0.12))  # 홍예돌 하나씩 명암(틈 선 없이)
 		var f := func(v: Vector3, zz: float) -> Vector3: return Vector3(v.x, v.y, zz)
 		_quad1("masonry", f.call(p0, zf), f.call(p1, zf), f.call(q1, zf), f.call(q0, zf), Vector3(0, 0, side), col)
-		var om := Vector3(cos((a0 + a1) * 0.5), sin((a0 + a1) * 0.5), 0)
-		_quad1("masonry", f.call(q0, zf), f.call(q1, zf), f.call(q1, zb), f.call(q0, zb), om, col.lightened(0.12))
+		var om := Vector3(cos((a0 + a1) * 0.5), sin((a0 + a1) * 0.5), 0)  # 안쪽(홍예 밑면) 방향의 반대
 		_quad1("masonry", f.call(p0, zf), f.call(p1, zf), f.call(p1, zb), f.call(p0, zb), -om, col.darkened(0.3))
 
 
@@ -509,17 +513,31 @@ func _foam_ring(poly: Array, y: float, seed_v: int) -> void:
 	for q: Vector2 in pts:
 		ctr += q
 	ctr /= pts.size()
+	# 2026-12-20 다시: 고른 흰 띠가 기둥 둘레에 그은 흰 실선(남북 변은 세로 선)으로 보였다 → 둘레를 따라 매끈하게 변하는 너비·끊김(거품 덩이),
+	# 옅게(가장 진한 곳 0.5), 남북으로 뻗은 변(화면 세로)은 더 가늘고 옅게
+	var ph := fr.randf() * TAU
 	var wid: Array = []
+	var alp: Array = []
 	for i in pts.size():
-		wid.append(fr.randf_range(0.04, 0.11))
-	var inner := Color(0.78, 0.88, 0.86, 0.95)
-	var outer := Color(0.62, 0.76, 0.76, 0.0)
-	for i in pts.size():
+		var t := float(i) / pts.size() * TAU
+		var nz := 0.5 + 0.3 * sin(t * 3.0 + ph) + 0.2 * sin(t * 7.0 + ph * 2.3)
 		var a: Vector2 = pts[i]
 		var b: Vector2 = pts[(i + 1) % pts.size()]
+		var vert := absf((b - a).normalized().y) > 0.8  # 남북으로 뻗은 변
+		wid.append((0.03 + 0.09 * nz) * (0.5 if vert else 1.0))
+		alp.append(clampf((nz - 0.3) * 1.4, 0.0, 1.0) * (0.25 if vert else 0.5))
+	for i in pts.size():
+		var j := (i + 1) % pts.size()
+		var a: Vector2 = pts[i]
+		var b: Vector2 = pts[j]
 		var oa := a + (a - ctr).normalized() * float(wid[i])
-		var ob := b + (b - ctr).normalized() * float(wid[(i + 1) % pts.size()])
-		_quad("foam", Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(ob.x, y, ob.y), Vector3(oa.x, y, oa.y), Vector3.UP, [inner, inner, outer, outer])
+		var ob := b + (b - ctr).normalized() * float(wid[j])
+		var ia := Color(0.72, 0.82, 0.82, float(alp[i]))
+		var ib := Color(0.72, 0.82, 0.82, float(alp[j]))
+		var oc := Color(0.62, 0.74, 0.76, 0.0)
+		if float(alp[i]) + float(alp[j]) < 0.01:
+			continue
+		_quad("foam", Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(ob.x, y, ob.y), Vector3(oa.x, y, oa.y), Vector3.UP, [ia, ib, oc, oc])
 
 
 ## 다리 밑 그늘(2026-12-20 원근감): 갑판 밑 물은 어둡고 북쪽으로 옅어진다 — 홍예 사이로 보이는 물이 다리 밑으로 읽힌다(전: 다리 앞뒤 물이 같은 밝기라 다리가 물에 붙은 판)
@@ -535,6 +553,9 @@ func _bridge_shade(p: Dictionary, xa: float, xb: float, zc: float, hw: float) ->
 	var z_far := zc - hw - 1.8
 	_quad("veil", Vector3(xa, wy, z_back), Vector3(xb, wy, z_back), Vector3(xb, wy, z_front), Vector3(xa, wy, z_front), Vector3.UP, [dark, dark, dark, dark])
 	_quad("veil", Vector3(xa, wy, z_far), Vector3(xb, wy, z_far), Vector3(xb, wy, z_back), Vector3(xa, wy, z_back), Vector3.UP, [none, none, dark, dark])
+	# 앞 끝: 다리 앞면 밑 물에 곧은 경계선이 생기지 않게 남쪽으로 0.35 옅어지는 띠(밑동 그늘)
+	var half := Color(0.02, 0.04, 0.08, 0.3)
+	_quad("veil", Vector3(xa, wy, z_front), Vector3(xb, wy, z_front), Vector3(xb, wy, z_front + 0.35), Vector3(xa, wy, z_front + 0.35), Vector3.UP, [half, half, none, none])
 
 
 ## 다리 칸 둘레 물 높이(다리 칸 높이는 갑판 — 위·아래 줄 물 칸에서). 없으면 99

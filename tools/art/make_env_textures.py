@@ -44,7 +44,7 @@ P = {
     "grass_dry": pal("#6b5f31", "#857840", "#918346", "#9d8e4c", "#ad9d56", "#c2b06a", "#7f8440", "#737839"),  # … 초록 덩이·초록 그늘
     "moss": pal("#2f4426", "#3e5329", "#465e2e", "#4d6631", "#5c7737", "#6f8a40", "#a49a58", "#000000"),
     "dirt": pal("#46392c", "#564736", "#5e4e3a", "#665540", "#8a7a5e", "#77664c", "#4e4032"),  # 그늘·어두운·바탕·밝은·자갈 위·자갈·자갈 그늘
-    "rock": pal("#2f3033", "#414245", "#525357", "#636468", "#7a7b7b", "#66754a", "#505d39", "#4a4c50"),  # 틈·그늘 면·바탕 면·밝은 면·빛 면·이끼·이끼 그늘·빗물 얼룩
+    "rock": pal("#3c3d40", "#4b4c4f", "#55575a", "#5e6063", "#686a6b", "#75777a", "#67724c", "#535c3e", "#56585a"),  # 실금·깊은 요철·어두운 얼룩·바탕·밝은 얼룩·빛 요철·지의류·지의류 그늘·빗물 얼룩(큰 명암은 그물 음영)
     "masonry": pal("#4d554b", "#5e665a", "#646c5f", "#6c7466", "#747c6d", "#7f8777", "#8b9382", "#62703f", "#55613a"),  # 줄눈·메운 줄눈·돌 계단 5·이끼·이끼 그늘
 }
 
@@ -402,56 +402,52 @@ def rock_top(sheet):
 
 
 def rock(sheet):
-    """절벽 면(세운 면 — 1유닛 20줄, 2026-12-20 다시: 판 둘레 선만 있어 회색 줄 그은 판자처럼 보였다).
-    큰 바위 덩이(크기 고르지 않게) 안을 작은 면으로 쪼개 면마다 기울기를 주고 왼쪽 위 해로 밝기 4단계 — 쪼갠 바위의 면 맛.
-    덩이 왼·위 테 1도트 빛, 덩이 사이 틈 1도트(아래 덩이 윗면이 받는 빛과 붙어 깊이), 세로로 흘러내린 빗물 얼룩, 틈 위쪽 이끼."""
+    """절벽 면 겉(세운 면 — 1유닛 20줄). 2026-12-20 다시: 큰 면 조각(보로노이)을 색만 바꿔 칠해 대각선 줄로 땅 나눈 그림이었다.
+    바위 모양(어깨·골·단)은 그물(terrain_ruin._rock 볼록 판 + 매끈한 법선 → 셰이더 해 음영)이 맡고, 겉은 돌 결만:
+    높이 잡음을 왼쪽 위 해로 비춘 잔 요철(돋을새김 — 곧은 선 없음), 짧은 실금 몇(세로 위주 비틀린 걸음, 왼쪽 1도트 빛),
+    넓은 얼룩 2단계, 세로 빗물 얼룩, 지의류 점 덩이. 대비 낮게 — 큰 명암은 그물 음영."""
     p = P["rock"]
     rng = np.random.default_rng(72)
-    big, bedge = stones(24, 71, sx=0.72, sy=1.35, relax=2)
-    fac, fedge = stones(110, 77, sx=1.1, sy=1.0, relax=1)
-    nb, nf = big.max() + 1, fac.max() + 1
-    # 덩이 = 볼록한 바위: 덩이 가운데(감기는 평균)에서 떨어진 쪽이 면 방향 — 왼쪽 위가 밝고 오른쪽 아래가 그늘.
-    # 작은 면(덩이 × 쪼갠 면)마다 평균 밝기로 끊어 쪼갠 면 맛, 면마다 조금 흔듦.
-    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
-    ang_x, ang_y = xx / N * 2 * np.pi, yy / N * 2 * np.pi
-    cx = np.zeros(nb); cy = np.zeros(nb); sz = np.zeros(nb)
-    for k in range(nb):
-        m = big == k
-        if m.any():
-            cx[k] = (np.arctan2(np.sin(ang_x[m]).mean(), np.cos(ang_x[m]).mean()) / (2 * np.pi) * N) % N
-            cy[k] = (np.arctan2(np.sin(ang_y[m]).mean(), np.cos(ang_y[m]).mean()) / (2 * np.pi) * N) % N
-            sz[k] = np.sqrt(m.sum()) * 0.5
-    dx = (xx - cx[big] + N / 2) % N - N / 2
-    dy = (yy - cy[big] + N / 2) % N - N / 2
-    rx, ry = dx / sz[big], dy / sz[big]
-    lit_px = (-0.6 * rx - 0.75 * ry) * 0.9 + 0.25  # 왼쪽 위(−x, −y) 밝음 + 앞면 바탕
-    key = big * 1000 + fac
-    uk, inv = np.unique(key, return_inverse=True)
-    inv = inv.reshape(N, N)
-    mean = np.bincount(inv.ravel(), lit_px.ravel()) / np.bincount(inv.ravel())
-    jit = rng.uniform(-0.12, 0.12, len(uk))
-    boff = rng.uniform(-0.1, 0.1, nb)  # 덩이마다 밝기 조금
-    b = mean[inv] + jit[inv] + boff[big]
-    lv = np.select([b < -0.2, b < 0.15, b < 0.5], [1, 2, 3], 4)
-    # 덩이 테: 왼·위 1도트 빛, 오른·아래 1도트 그늘, 덩이 사이 틈
-    up = np.roll(big, 1, 0) != big
-    lf = np.roll(big, 1, 1) != big
-    dn = np.roll(big, -1, 0) != big
-    rt = np.roll(big, -1, 1) != big
-    crev = bedge < 1.0
-    lv = np.where((up | lf) & ~crev, np.minimum(lv + 1, 4), lv)
-    lv = np.where((dn | rt) & ~crev & ~(up | lf), np.maximum(lv - 1, 1), lv)
-    # 빗물 얼룩: 세로로 늘인 잡음(4배) — 한 단계 어둡게, 밝은 면에서만
-    yi, xi = np.mgrid[0:N, 0:N]
-    st = fbm(10, 78)[(yi // 4) % N, xi]
-    lv = np.where((st > 0.66) & (lv >= 2) & (lv <= 3), 7, lv)
-    jf = fbm(12, 76)
-    lv = np.where(crev, np.where(jf < 0.25, 1, 0), lv)  # 틈: 대개 1도트 진한, 일부는 그늘색으로 흐려 끊김
-    # 이끼: 틈 바로 위 덩이 윗면(빛 받는 턱)에 덩이로
-    mo = fbm(14, 79)
-    moss_ok = np.roll(crev, -1, 0) | np.roll(crev, -2, 0) | np.roll(crev, -3, 0) | np.roll(crev, -4, 0)
-    moss_ok = moss_ok & ~crev & (mo > 0.66)
-    lv = np.where(moss_ok, np.where(mo > 0.8, 5, 6), lv)
+    # 넓은 얼룩(바탕 3 · 어두운 2 · 밝은 4)
+    lv = np.full((N, N), 3, int)
+    mot = warp(fbm(5, 71, 2), 70, 4.0)
+    lv = np.where(mot < 0.3, 2, np.where(mot > 0.74, 4, 3))
+    lv = majority(lv, 1, 2)
+    # 잔 요철: 둥근 홈(어두운 덩이 + 위·왼 테 빛 — 해가 홈 안 아래쪽 벽을 비춤)과 돋은 혹(밝은 덩이 + 아래·오른 그늘 테).
+    # 덩이는 비튼 잡음 문턱(4~6도트) — 돋을새김 한 줄씩은 대각 빗금이 되었다
+    h = warp(fbm(36, 73, 2), 74, 3.0)
+    pit = majority((h < 0.2).astype(int), 1, 1) > 0
+    bump = majority((h > 0.84).astype(int), 1, 1) > 0
+    sh = lambda m, dy, dx: np.roll(np.roll(m, dy, 0), dx, 1)
+    lv = np.where(pit, np.maximum(lv - 1, 1), lv)
+    lv = np.where(~pit & (sh(pit, -1, 0) | sh(pit, 0, -1)), np.minimum(lv + 1, 5), lv)  # 홈 위·왼 바깥 테
+    lv = np.where(pit & ~sh(pit, -1, 0), 1, lv)  # 홈 바닥 아래 끝(그늘 깊음) — 윗벽 그늘
+    lv = np.where(bump, np.minimum(lv + 1, 5), lv)
+    lv = np.where(~bump & ~pit & (sh(bump, 1, 0) | sh(bump, 0, 1)), np.maximum(lv - 1, 1), lv)  # 혹 아래·오른 그늘
+    # 실금: 세로 위주 걸음 6~18도트, 오른쪽 아래로 그늘(0), 왼쪽 1도트 빛(5)
+    for _ in range(34):
+        x, y = int(rng.integers(N)), int(rng.integers(N))
+        ln = int(rng.integers(6, 19))
+        horiz = rng.random() < 0.3
+        for _k in range(ln):
+            lv[y % N, x % N] = 0
+            if lv[y % N, (x - 1) % N] not in (0,):
+                lv[y % N, (x - 1) % N] = 5 if not horiz else lv[y % N, (x - 1) % N]
+            if horiz:
+                x += 1
+                if rng.random() < 0.3:
+                    y += int(rng.choice([-1, 1]))
+                if lv[(y - 1) % N, x % N] != 0:
+                    lv[(y - 1) % N, x % N] = 5
+            else:
+                y += 1
+                if rng.random() < 0.35:
+                    x += int(rng.choice([-1, 1]))
+    # 지의류: 작은 덩이 드물게(밝은 이끼 + 그늘 한 도트 아래)
+    li = warp(fbm(18, 79, 2), 75, 2.0)
+    lich = majority((li > 0.86).astype(int), 1, 1) > 0
+    lv = np.where(lich, 6, lv)
+    lv = np.where(~lich & np.roll(lich, 1, 0), 7, lv)
     save("rock", paint(lv, p), sheet)
 
 
@@ -471,8 +467,8 @@ def block_top(sheet):
     p = P["masonry"]
     idx, _ = stones(16, 99, sx=1.0, sy=1.0)
     no = np.zeros((N, N), bool)
-    lv = stone_surface(idx, 100, 0.0, 0.18, no, no, no, no, no, clean=True) + 1  # 바탕 5(앞면보다 한 단계 밝게)
-    save("block_top", paint(np.clip(lv, 3, 6), p), sheet)
+    lv = stone_surface(idx, 100, 0.0, 0.18, no, no, no, no, no, clean=True)  # 앞면과 같은 단계(2026-12-20: 한 단계 밝으면 해 받는 윗면 음영과 겹쳐 앞면의 1.45배 — 갓돌·상자 윗면이 흰 띠로 떴다)
+    save("block_top", paint(np.clip(lv, 2, 5), p), sheet)
 
 
 def masonry(sheet):
