@@ -3,6 +3,7 @@ extends CanvasLayer
 ## 걷어 낼 때 가운데에 지역 이름(명조체 금빛) + '불러오는 중'을 잠깐 띄운다. 규칙은 모른다.
 
 const S := preload("res://scenes/ui/ui_style.gd")
+const UiText := preload("res://scenes/ui/ui_text.gd")
 
 const COVER := 0.28
 const REVEAL := 0.6
@@ -55,6 +56,8 @@ func cover(sub := "") -> void:
 ## 바로 검게(게임 시작 — 첫 화면이 그려지기 전)
 func cover_now() -> void:
 	visible = true
+	_name.text = ""
+	_sub.text = UiText.t("loading")  # 첫 프레임(셰이더 준비)이 길다 — reveal이 지역 이름으로 바꾼다
 	_black.modulate.a = 1.0
 	_black.mouse_filter = Control.MOUSE_FILTER_STOP
 
@@ -77,3 +80,25 @@ func reveal(area_name: String, sub := "") -> void:
 
 func is_busy() -> bool:
 	return visible and _black.mouse_filter == Control.MOUSE_FILTER_STOP
+
+
+## 맵을 짓기 전에 바로 덮는 검은 '불러오는 중' 막(메인 메뉴·캐릭터 생성 → 게임 — 2026-12-20 '완료 누르니 렉').
+## 맵 짓기(1초 남짓)·첫 프레임(셰이더 준비)이 화면을 멈춘 채로 보이지 않게, 그려질 때까지 두 프레임 기다린다.
+## 장면의 페이드(cover_now)가 덮은 뒤 부른 쪽이 queue_free 한다.
+static func loading_layer(parent: Node) -> CanvasLayer:
+	var layer := CanvasLayer.new()
+	layer.layer = 101
+	var black := ColorRect.new()
+	black.color = Color(0.03, 0.025, 0.03)
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(black)
+	var sub := Label.new()
+	sub.text = UiText.t("loading")
+	sub.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 13)
+	sub.add_theme_color_override("font_color", S.TEXT_DIM)
+	black.add_child(sub)
+	parent.add_child(layer)
+	return layer

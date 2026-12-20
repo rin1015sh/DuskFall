@@ -169,6 +169,7 @@ func _ready() -> void:
 	Dice.set_seed(int(args.get("seed", "7")))
 	WebIO.request_persist()  # 웹: 브라우저가 저장소를 함부로 지우지 않게(사파리 ITP)
 	var map_id: String = args.get("map", "")
+	var picked := false
 	var snap: Dictionary = SaveGame.read(str(args["load"])) if args.has("load") else {}  # --load=<칸>: 저장으로 시작(시험·캡처)
 	if map_id == "" and snap.is_empty():
 		# 메인 메뉴(이어하기·새 게임 → 난이도·불러오기·설정·제작진) — 캡처·헤드리스면 건너뜀(--title이면 메뉴를 찍는다)
@@ -181,6 +182,7 @@ func _ready() -> void:
 			ts.cap = args
 			layer.add_child(ts)
 			var pick: Dictionary = await ts.chosen
+			picked = true
 			layer.queue_free()
 			map_id = str(pick.get("map", ""))
 			snap = pick.get("snap", {})
@@ -197,6 +199,11 @@ func _ready() -> void:
 		leader = await _create_character()
 	elif args.has("create_demo"):
 		leader = load("res://scenes/ui/character_creation.gd").demo_spec()  # 캡처: 예시 캐릭터를 리더로
+	var loading: CanvasLayer = null  # 메뉴·생성 화면이 멈춘 채로 보이지 않게 맵을 짓기 전에 덮는다(scene_hud의 페이드가 이어받음)
+	if (picked or not leader.is_empty()) and not args.has("shot"):
+		loading = preload("res://scenes/ui/screen_fade.gd").loading_layer(self)
+		for i in 2:
+			await get_tree().process_frame
 	var b := SaveGame.rebuild(snap) if not snap.is_empty() else Roster.build(map_id, int(args.get("level", "1")), str(args.get("monster", "goblin_warrior")), leader)  # --monster=<id>: test_arena 고블린 자리
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -241,6 +248,8 @@ func _ready() -> void:
 			var ask_all: bool = args.get("ask", "1") == "all" and r != "opportunity_attack"  # --ask=all: 기능 반응도 묻기(시험용)
 			c.reaction_settings[r] = "ask" if (lv > 0 and args.get("ask", "1") != "0") or ask_all else "auto"
 	hud._build_ui()
+	if loading != null:
+		loading.queue_free()
 	EventBus.on_item_gained.connect(_on_item_gained)  # 화면 알림(메서드라 장면이 사라지면 저절로 끊긴다)
 	EventBus.on_xp_gained.connect(_on_xp_gained)
 	EventBus.on_bark.connect(_on_bark)
