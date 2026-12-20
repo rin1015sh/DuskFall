@@ -13,7 +13,7 @@ const SaveWindow := preload("res://scenes/ui/save_window.gd")
 const TitleArt := preload("res://scenes/ui/title_art.gd")
 const Panels := preload("res://scenes/ui/menu_panels.gd")
 const START_MAP := "fallen_watch"  # 새 게임 = 프롤로그 무너진 초소(이야기 1막 첫 맵)
-const DESCEND_SEC := 2.8
+const DESCEND_SEC := 3.4  # 그림 600도트(폭포를 따라 내려감)
 
 var difficulty := "normal"
 var state := "intro"  # intro → moving → menu
@@ -21,6 +21,7 @@ var art: Control
 var logo: TextureRect
 var hint: Label
 var menu_box: VBoxContainer
+var shade: TextureRect  # 메뉴 뒤 왼쪽 어둠(단추 글이 읽히게 — 그림 왼쪽 폐허를 눌러 줌)
 var panel_host: Control
 var _save_win: Control
 var _hint_tw: Tween
@@ -34,6 +35,23 @@ func _ready() -> void:
 	theme = S.theme()
 	art = TitleArt.new()
 	add_child(art)
+	shade = TextureRect.new()
+	var g := Gradient.new()
+	g.set_color(0, Color(0.03, 0.02, 0.03, 0.72))
+	g.add_point(0.55, Color(0.03, 0.02, 0.03, 0.35))
+	g.set_color(g.get_point_count() - 1, Color(0.03, 0.02, 0.03, 0.0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 256
+	gt.height = 4
+	shade.texture = gt
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.anchor_bottom = 1.0
+	shade.anchor_right = 0.46
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.modulate.a = 0.0
+	add_child(shade)
 	logo = TextureRect.new()
 	logo.texture = load("res://assets/title/logo.png")
 	logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -48,9 +66,29 @@ func _ready() -> void:
 	hint.add_theme_font_size_override("font_size", 22)
 	hint.add_theme_color_override("font_color", Color(1.0, 0.97, 0.88))
 	hint.add_theme_color_override("font_outline_color", Color(0.12, 0.09, 0.06))
-	hint.add_theme_constant_override("outline_size", 6)
+	hint.add_theme_constant_override("outline_size", 8)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hint)
+	var band := TextureRect.new()  # 글 뒤 옅은 어둠 띠(밝은 도시 위에서도 읽히게) — 글과 함께 깜박임
+	var bg := Gradient.new()
+	bg.set_color(0, Color(0.05, 0.03, 0.02, 0.6))
+	bg.set_color(1, Color(0.05, 0.03, 0.02, 0.0))
+	var bt := GradientTexture2D.new()
+	bt.gradient = bg
+	bt.fill = GradientTexture2D.FILL_RADIAL
+	bt.fill_from = Vector2(0.5, 0.5)
+	bt.fill_to = Vector2(1.0, 0.5)
+	band.texture = bt
+	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	band.stretch_mode = TextureRect.STRETCH_SCALE
+	band.show_behind_parent = true
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.anchor_left = 0.3
+	band.anchor_right = 0.7
+	band.offset_top = -14
+	band.anchor_bottom = 1.0
+	band.offset_bottom = 14
+	hint.add_child(band)
 	menu_box = VBoxContainer.new()
 	menu_box.add_theme_constant_override("separation", 10)
 	menu_box.modulate.a = 0.0
@@ -93,6 +131,7 @@ func skip_to_menu() -> void:
 	hint.visible = false
 	_build_menu()
 	menu_box.modulate.a = 1.0
+	shade.modulate.a = 1.0
 	_layout()
 	match str(cap.get("title_panel", "")):  # 캡처: --title_panel=new|options|credits|dev
 		"new": _open_panel(Panels.new_game(self))
@@ -106,13 +145,13 @@ func _layout() -> void:
 	var lw := clampf(vs.x * 0.3, 300.0, 520.0)
 	var lh := lw * 92.0 / 250.0
 	if state == "intro" or state == "moving" and logo.modulate.a < 0.99:
-		logo.size = Vector2(lw * 1.15, lh * 1.15)
-		logo.position = Vector2((vs.x - logo.size.x) / 2.0, vs.y * 0.05)
+		logo.size = Vector2(lw * 0.92, lh * 0.92)  # 나무 끝과 해시계탑 고리 사이 하늘
+		logo.position = Vector2(vs.x * 0.49 - logo.size.x / 2.0, vs.y * 0.035)
 	else:
 		logo.size = Vector2(lw, lh)
 		logo.position = Vector2(vs.x * 0.07 - lw * 0.08, vs.y * 0.07)
 	hint.size = Vector2(vs.x, 40)
-	hint.position = Vector2(0, vs.y * 0.86)
+	hint.position = Vector2(0, vs.y * 0.88)
 	menu_box.position = Vector2(vs.x * 0.07, logo.position.y + lh + vs.y * 0.05) if state == "menu" else Vector2(vs.x * 0.07, vs.y * 0.42)
 	menu_box.size = Vector2(minf(340.0, vs.x * 0.4), 0)
 
@@ -150,6 +189,7 @@ func _descend() -> void:
 	_layout()
 	var tw2 := create_tween()
 	tw2.tween_property(logo, "modulate:a", 1.0, 0.6)
+	tw2.parallel().tween_property(shade, "modulate:a", 1.0, 0.8)
 	tw2.parallel().tween_property(menu_box, "modulate:a", 1.0, 0.6).set_delay(0.2)
 
 

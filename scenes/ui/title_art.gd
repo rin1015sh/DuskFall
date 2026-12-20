@@ -1,28 +1,23 @@
 extends Control
-## 메인 메뉴 그림(2026-12-20): assets/title 층(tools/art/make_title_art.py가 구움)을 640×360 도트 화면(SubViewport)에 쌓고
-## 화면을 덮도록 늘려 보인다(가장 가까운 점 — 도트 그대로). pan 0 = 위(칼레단·해시계탑), 1 = 아래(닻의 방).
-## 층마다 시차(먼 것은 덜 움직임) — 위 그림이 내려가며 땅 단면 아래 동굴이 올라오는 BG3식 전환.
-## 움직임: 구름 흐름·배·새 떼·깃발·해 빛살·바다 반짝임·잎/풀 흔들림·떨어지는 잎·등불 깜박임 / 횃불·닻 빛 맥박·불티·안개.
+## 메인 메뉴 그림(2026-12-20 사용자 일러스트): assets/title/key_art.png(640×960 도트 — tools/art/make_title_pixel.py가 굽는다)를
+## 640×360 도트 화면(SubViewport)으로 보고, 화면을 덮도록 늘린다(가장 가까운 점 — 도트 그대로).
+## pan 0 = 위(칼레단·해시계탑·반 해), 1 = 아래(닻의 방) — 들의 개울이 폭포가 되어 동굴로 떨어지는 한 장 풍경을 따라 내려간다.
+## 움직임: 그림 위 셰이더(anim_mask.png — R 폭포 물줄기·G 잎/풀/깃발 흔들림·B 바다·웅덩이 반짝임) +
+## 해 빛살·해/등불/횃불/닻 빛 맥박, 새 떼, 떨어지는 잎, 물보라, 닻의 불티, 먼지, 안개.
 
 const DIR := "res://assets/title/"
 const VW := 640
 const VH := 360
-const DROP := 440.0  # 아래 화면까지 내려가는 도트
 
 var pan := 0.0
 var t := 0.0
+var drop := 600.0  # 아래 화면까지 내려가는 도트(layout.json drop)
 var vp: SubViewport
 var view: TextureRect
-var root: Node2D
+var world: Node2D
 var layout: Dictionary = {}
-var _layers: Array = []  # [노드, 기준 y, 시차, 기준 x]
-var _clouds: Array = []  # [노드 둘, 시차, 속도, 기준 y]
 var _birds: Array = []
-var _ships: Array = []
-var _anim: Array = []  # [Sprite2D, 프레임 수, fps, 위상]
-var _glow: Sprite2D
-var _lantern: Sprite2D
-var _rays: ColorRect
+var _pulse: Array = []  # [Sprite2D, 기본 알파, 빠르기, 깜박임(횃불)]
 
 
 func _ready() -> void:
@@ -42,107 +37,56 @@ func _ready() -> void:
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(view)
-	root = Node2D.new()
-	vp.add_child(root)
-	var txt := FileAccess.get_file_as_string(DIR + "layout.json")
-	var parsed: Variant = JSON.parse_string(txt)
+	world = Node2D.new()
+	vp.add_child(world)
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIR + "layout.json"))
 	if parsed is Dictionary:
 		layout = parsed
+	drop = float(layout.get("drop", drop))
 	_build()
 	_place()
 
 
-func _tex(name: String) -> Texture2D:
-	return load(DIR + name + ".png")
-
-
-func _sprite(name: String, y: float, factor: float, x: float = 0.0) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = _tex(name)
-	s.centered = false
-	root.add_child(s)
-	_layers.append([s, y, factor, x])
-	return s
+func _pt(key: String) -> Vector2:
+	var a: Array = layout.get(key, [0, 0])
+	return Vector2(float(a[0]), float(a[1]))
 
 
 func _build() -> void:
-	_sprite("sky", 0, 0.25)
-	_rays = ColorRect.new()
-	_rays.size = Vector2(VW, 260)
-	_rays.material = _shader_mat(RAYS_SHADER)
-	_rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(_rays)
-	_layers.append([_rays, 0, 0.25, 0])
-	_cloud_band("clouds_far", 0, 0.3, 2.5)
-	_sprite("mountains", 0, 0.35)
-	_sprite("sea", 0, 0.45)
-	var glint := _sprite("sea_glint", 0, 0.45)
-	glint.material = _shader_mat(GLINT_SHADER)
-	for sh: Array in layout.get("ships", []):
-		var s := Sprite2D.new()
-		s.texture = _tex("ships")
-		s.hframes = 2
-		s.frame = 0 if float(sh[2]) > 0 else 1
-		root.add_child(s)
-		_ships.append([s, float(sh[0]), float(sh[1]), float(sh[2])])
-	_sprite("city", 0, 0.45)
-	for f: Array in layout.get("flags", []):
-		var sc := float(f[2])
-		var fs := Sprite2D.new()
-		fs.texture = _tex("flag")
-		fs.hframes = 4
-		fs.centered = false
-		fs.offset = Vector2(0, -12)
-		fs.scale = Vector2.ONE * (1.0 if sc >= 1.0 else 0.5)
-		root.add_child(fs)
-		_layers.append([fs, float(f[1]) + 1, 0.45 if sc < 0.8 else 0.7, float(f[0])])
-		_anim.append([fs, 4, 7.0, randf() * 4.0])
-	_cloud_band("clouds_near", -20, 0.38, 5.0)
+	var base := Sprite2D.new()
+	base.texture = load(DIR + "key_art.png")
+	base.centered = false
+	var mat := _shader_mat(BASE_SHADER)
+	mat.set_shader_parameter("mask", load(DIR + "anim_mask.png"))
+	mat.set_shader_parameter("size", base.texture.get_size())
+	base.material = mat
+	world.add_child(base)
+	var sun := _pt("sun")
+	var rays := ColorRect.new()
+	rays.size = Vector2(VW, sun.y + 4.0)
+	rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rays.material = _shader_mat(RAYS_SHADER)
+	rays.material.set_shader_parameter("sun", sun)
+	world.add_child(rays)
+	_glow(sun, 46.0, Color(1.0, 0.86, 0.55, 0.32), 0.5, false)
+	_glow(_pt("lantern"), 12.0, Color(1.0, 0.8, 0.4, 0.6), 2.3, true)
+	for tp: Array in layout.get("torches", []):
+		_glow(Vector2(float(tp[0]), float(tp[1]) - 4.0), 24.0, Color(1.0, 0.6, 0.25, 0.5), 3.1, true)
+	_glow(_pt("anchor"), float(layout.get("anchor_r", 74)) * 0.9, Color(1.0, 0.7, 0.3, 0.36), 1.2, false)
 	for i in 7:
 		var b := Sprite2D.new()
-		b.texture = _tex("bird")
+		b.texture = load(DIR + "bird.png")
 		b.hframes = 4
-		root.add_child(b)
-		_birds.append([b, i])
-		_anim.append([b, 4, 6.0 + randf() * 2.0, randf() * 4.0])
-	_sprite("mid", 0, 0.7)
-	_sprite("cave", DROP, 1.0)
-	_glow = _sprite("glow", DROP, 1.0)
-	_glow.material = _add_mat()
-	for tp: Array in layout.get("torches", []):
-		var fl := Sprite2D.new()
-		fl.texture = _tex("flame")
-		fl.hframes = 8
-		fl.centered = false
-		fl.offset = Vector2(-6, -19)
-		root.add_child(fl)
-		_layers.append([fl, float(tp[1]), 1.0, float(tp[0])])
-		_anim.append([fl, 8, 11.0, randf() * 8.0])
-		var halo := _halo(26.0, Color(1.0, 0.62, 0.25, 0.5))
-		_layers.append([halo, float(tp[1]) - 8, 1.0, float(tp[0])])
+		world.add_child(b)
+		_birds.append([b, i, randf() * 4.0])
+	_falling_leaves()
+	_spray()
 	_embers()
 	_fog()
-	_sprite("fore", 0, 1.0)
-	if layout.has("lantern"):
-		_lantern = _halo(16.0, Color(1.0, 0.8, 0.4, 0.55))
-		_layers.append([_lantern, float(layout["lantern"][1]), 1.0, float(layout["lantern"][0])])
-	var sway := _sprite("sway", 0, 1.0)
-	sway.material = _shader_mat(SWAY_SHADER)
-	_falling_leaves()
-	_sprite("cave_fore", DROP, 1.15)
 
 
-func _cloud_band(name: String, y: float, factor: float, speed: float) -> void:
-	var a := Sprite2D.new()
-	var b := Sprite2D.new()
-	for s: Sprite2D in [a, b]:
-		s.texture = _tex(name)
-		s.centered = false
-		root.add_child(s)
-	_clouds.append([a, b, factor, speed, y, randf() * 1280.0])
-
-
-func _halo(radius: float, col: Color) -> Sprite2D:
+## 더해 그리는 빛(맥박·깜박임)
+func _glow(pos: Vector2, radius: float, col: Color, speed: float, flicker: bool) -> void:
 	var g := Gradient.new()
 	g.set_color(0, col)
 	g.set_color(1, Color(col.r, col.g, col.b, 0.0))
@@ -155,15 +99,12 @@ func _halo(radius: float, col: Color) -> Sprite2D:
 	gt.height = int(radius * 2)
 	var s := Sprite2D.new()
 	s.texture = gt
-	s.material = _add_mat()
-	root.add_child(s)
-	return s
-
-
-func _add_mat() -> CanvasItemMaterial:
+	s.position = pos
 	var m := CanvasItemMaterial.new()
 	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	return m
+	s.material = m
+	world.add_child(s)
+	_pulse.append([s, speed, flicker, randf() * TAU])
 
 
 func _shader_mat(code: String) -> ShaderMaterial:
@@ -180,150 +121,163 @@ func _dot_tex(px: int) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 
-func _particles(pos: Vector2, factor: float) -> CPUParticles2D:
+func _particles(pos: Vector2, extents: Vector2, amount: int, life: float) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.texture = _dot_tex(1)
-	root.add_child(p)
-	_layers.append([p, pos.y, factor, pos.x])
+	p.position = pos
+	p.amount = amount
+	p.lifetime = life
+	p.preprocess = life
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = extents
+	world.add_child(p)
 	return p
 
 
-## 닻에서 오르는 불티 + 왼쪽 먼지
+func _ramp(a: Color, mid: Color, b: Color) -> Gradient:
+	var g := Gradient.new()
+	g.set_color(0, a)
+	g.add_point(0.25, mid)
+	g.set_color(g.get_point_count() - 1, b)
+	return g
+
+
+## 나무에서 떨어지는 잎(금빛·초록)
+func _falling_leaves() -> void:
+	var box: Array = layout.get("leaves", [[25, 12], [230, 160]])
+	var a := Vector2(float(box[0][0]), float(box[0][1]))
+	var b := Vector2(float(box[1][0]), float(box[1][1]))
+	var p := _particles((a + b) / 2.0, (b - a) / 2.0, 9, 10.0)
+	p.texture = _dot_tex(2)
+	p.gravity = Vector2(7, 8)
+	p.initial_velocity_min = 2.0
+	p.initial_velocity_max = 6.0
+	var cr := Gradient.new()
+	cr.set_color(0, Color(0.92, 0.74, 0.32))
+	cr.set_color(1, Color(0.6, 0.62, 0.28))
+	p.color_initial_ramp = cr
+
+
+## 폭포가 동굴로 떨어지는 곳의 물보라 + 빛줄기 속 먼지
+func _spray() -> void:
+	var foot := _pt("fall_foot")
+	var p := _particles(foot, Vector2(40, 6), 40, 3.5)
+	p.direction = Vector2(0, -1)
+	p.spread = 70.0
+	p.gravity = Vector2(4, 6)
+	p.initial_velocity_min = 6.0
+	p.initial_velocity_max = 16.0
+	p.color_ramp = _ramp(Color(1, 0.96, 0.88, 0.0), Color(1, 0.94, 0.82, 0.55), Color(1, 0.9, 0.75, 0.0))
+	var d := _particles(foot + Vector2(-10, -70), Vector2(60, 70), 22, 8.0)
+	d.gravity = Vector2(1.5, 0.6)
+	d.initial_velocity_min = 0.5
+	d.initial_velocity_max = 2.0
+	d.color = Color(1.0, 0.86, 0.6, 0.4)
+
+
+## 닻과 횃불에서 오르는 불티
 func _embers() -> void:
-	var e := _particles(Vector2(430, DROP + 210), 1.0)
-	e.amount = 46
-	e.lifetime = 6.0
-	e.preprocess = 6.0
-	e.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	e.emission_rect_extents = Vector2(170, 60)
+	var anc := _pt("anchor")
+	var e := _particles(anc + Vector2(0, 40), Vector2(120, 50), 44, 6.0)
 	e.direction = Vector2(0, -1)
 	e.spread = 25.0
 	e.gravity = Vector2(3, -6)
 	e.initial_velocity_min = 4.0
 	e.initial_velocity_max = 12.0
-	var g := Gradient.new()
-	g.set_color(0, Color(1.0, 0.85, 0.45, 0.0))
-	g.add_point(0.2, Color(1.0, 0.7, 0.3, 1.0))
-	g.set_color(g.get_point_count() - 1, Color(0.8, 0.3, 0.1, 0.0))
-	e.color_ramp = g
-	var d := _particles(Vector2(150, DROP + 180), 1.0)
-	d.amount = 18
-	d.lifetime = 9.0
-	d.preprocess = 9.0
-	d.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	d.emission_rect_extents = Vector2(150, 120)
-	d.gravity = Vector2(2, 0.5)
-	d.initial_velocity_min = 0.5
-	d.initial_velocity_max = 2.0
-	d.color = Color(0.75, 0.6, 0.5, 0.35)
-
-
-## 나무에서 떨어지는 잎(금빛·초록)
-func _falling_leaves() -> void:
-	var p := _particles(Vector2(110, 60), 1.0)
-	p.amount = 10
-	p.lifetime = 9.0
-	p.preprocess = 9.0
-	p.texture = _dot_tex(2)
-	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	p.emission_rect_extents = Vector2(110, 40)
-	p.gravity = Vector2(6, 9)
-	p.initial_velocity_min = 2.0
-	p.initial_velocity_max = 6.0
-	p.angular_velocity_min = -90.0
-	p.angular_velocity_max = 90.0
-	var cr := Gradient.new()
-	cr.set_color(0, Color(0.85, 0.7, 0.3))
-	cr.set_color(1, Color(0.55, 0.62, 0.26))
-	p.color_initial_ramp = cr
+	e.color_ramp = _ramp(Color(1.0, 0.85, 0.45, 0.0), Color(1.0, 0.7, 0.3, 1.0), Color(0.8, 0.3, 0.1, 0.0))
+	for tp: Array in layout.get("torches", []):
+		var f := _particles(Vector2(float(tp[0]), float(tp[1]) - 6.0), Vector2(3, 2), 6, 2.2)
+		f.direction = Vector2(0, -1)
+		f.spread = 18.0
+		f.gravity = Vector2(0, -10)
+		f.initial_velocity_min = 6.0
+		f.initial_velocity_max = 14.0
+		f.color_ramp = _ramp(Color(1.0, 0.9, 0.5, 0.0), Color(1.0, 0.75, 0.3, 1.0), Color(0.9, 0.35, 0.1, 0.0))
 
 
 func _fog() -> void:
+	var band: Array = layout.get("fog", [794, 900])
 	var f := ColorRect.new()
-	f.size = Vector2(VW, 110)
+	f.position = Vector2(0, float(band[0]))
+	f.size = Vector2(VW, float(band[1]) - float(band[0]))
 	f.material = _shader_mat(FOG_SHADER)
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(f)
-	_layers.append([f, DROP + 250, 1.0, 0])
+	world.add_child(f)
 
 
 func _process(delta: float) -> void:
 	t += delta
-	for a: Array in _anim:
-		var s: Sprite2D = a[0]
-		s.frame = int(t * float(a[2]) + float(a[3])) % int(a[1])
-	if _glow:
-		_glow.modulate.a = 0.8 + 0.2 * sin(t * 1.3) + 0.05 * sin(t * 4.1)
-	if _lantern:
-		_lantern.modulate.a = 0.75 + 0.2 * sin(t * 7.0) * sin(t * 2.3)
+	for p: Array in _pulse:
+		var s: Sprite2D = p[0]
+		var k := float(p[1])
+		if p[2]:
+			s.modulate.a = 0.78 + 0.22 * sin(t * k * 2.3 + p[3]) * sin(t * k + p[3] * 0.7)
+		else:
+			s.modulate.a = 0.85 + 0.15 * sin(t * k + p[3])
 	_place()
 
 
-## 층 자리(시차) — 도트 단위로 반올림
+## 내려가기(도트 단위로 반올림) + 새 떼
 func _place() -> void:
-	var py := pan * DROP
-	for l: Array in _layers:
-		var n: Node2D = l[0] if l[0] is Node2D else null
-		var y := float(l[1]) - py * float(l[2])
-		if l[0] is Control:
-			(l[0] as Control).position = Vector2(float(l[3]), roundf(y))
-		elif n:
-			n.position = Vector2(float(l[3]), roundf(y))
-	for c: Array in _clouds:
-		var x := fposmod(-t * float(c[3]) - float(c[5]), 1280.0)
-		var y := float(c[4]) - py * float(c[2])
-		(c[0] as Sprite2D).position = Vector2(roundf(x - 1280.0), roundf(y))
-		(c[1] as Sprite2D).position = Vector2(roundf(x), roundf(y))
-	for s: Array in _ships:
-		var x := float(s[1]) + sin(t * 0.05 + float(s[1])) * 14.0 * signf(float(s[3]))
-		var bob := 1.0 if fmod(t + float(s[1]), 3.0) < 1.5 else 0.0
-		(s[0] as Sprite2D).position = Vector2(roundf(x), roundf(float(s[2]) - py * 0.45 + bob - 5.0))
-	# 새 떼: 왼쪽 → 오른쪽 45초 한 바퀴, 물결치듯
-	var cyc := fposmod(t / 45.0, 1.0)
+	world.position = Vector2(0, -roundf(pan * drop))
+	# 새 떼: 왼쪽 → 오른쪽 50초 한 바퀴, 물결치듯
+	var cyc := fposmod(t / 50.0, 1.0)
+	var y0 := float(layout.get("birds_y", 94))
 	for b: Array in _birds:
 		var i: int = b[1]
+		var s: Sprite2D = b[0]
+		s.frame = int(t * 6.5 + float(b[2])) % 4
 		var bx := -40.0 + cyc * (VW + 80.0) - float(i % 3) * 9.0 - float(i) * 4.0
-		var by := 95.0 + sin(t * 0.5 + float(i)) * 4.0 + float(i % 4) * 5.0 + sin(cyc * 6.0) * 12.0
-		(b[0] as Sprite2D).position = Vector2(roundf(bx), roundf(by - py * 0.3))
+		var by := y0 + sin(t * 0.5 + float(i)) * 4.0 + float(i % 4) * 5.0 + sin(cyc * 6.0) * 12.0
+		s.position = Vector2(roundf(bx), roundf(by))
 
+
+## 그림 셰이더: 마스크 G = 가로 1~2도트 흔들림(잎·풀·깃발), R = 폭포 물줄기 밝은 띠가 아래로 흐름, B = 밝은 물 반짝임.
+## 밝기 변화는 몇 단계로 끊어 도트 느낌을 지킨다.
+const BASE_SHADER := """
+shader_type canvas_item;
+uniform sampler2D mask : filter_nearest;
+uniform vec2 size = vec2(640.0, 960.0);
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+void fragment() {
+	vec2 uv = UV;
+	vec3 m = texture(mask, UV).rgb;
+	vec2 p = floor(UV * size);
+	if (m.g > 0.01) {
+		float s = sin(TIME * 1.4 + p.y * 0.09 + p.x * 0.03) * 0.7 + sin(TIME * 0.55 + p.x * 0.02 + p.y * 0.01) * 0.6;
+		uv.x += floor(s * m.g * 1.3 + 0.5) / size.x;
+	}
+	vec4 c = texture(TEXTURE, uv);
+	if (m.r > 0.01) {
+		float f = n(vec2(p.x * 0.42, p.y * 0.11 - TIME * 4.5)) * 0.6 + n(vec2(p.x * 0.9 + 13.0, p.y * 0.3 - TIME * 8.0)) * 0.4;
+		c.rgb += (step(0.62, f) * 0.13 - step(f, 0.33) * 0.07) * m.r;
+	}
+	if (m.b > 0.01) {
+		float lum = dot(c.rgb, vec3(0.3, 0.55, 0.15));
+		float f = n(vec2(p.x * 0.3 + TIME * 0.7, p.y * 1.5 + TIME * 0.2));
+		c.rgb *= 1.0 + (step(0.66, f) * 0.22 - step(f, 0.3) * 0.1) * m.b * smoothstep(0.45, 0.8, lum);
+	}
+	COLOR = c;
+}
+"""
 
 const RAYS_SHADER := """
 shader_type canvas_item;
 render_mode blend_add;
+uniform vec2 sun = vec2(320.0, 199.0);
 void fragment() {
-	vec2 p = floor(UV * vec2(640.0, 260.0));
-	vec2 sun = vec2(522.0, 203.0);
+	vec2 p = floor(UV * vec2(640.0, sun.y + 4.0));
 	vec2 d = p - sun;
 	float ang = atan(d.y, d.x);
 	float r = length(d);
-	float band = pow(max(0.0, cos(ang * 9.0 + TIME * 0.05) * 0.5 + 0.5), 6.0) + pow(max(0.0, cos(ang * 5.0 - TIME * 0.03 + 1.3) * 0.5 + 0.5), 8.0) * 0.6;
-	float fall = clamp(1.0 - r / 330.0, 0.0, 1.0);
-	float a = band * fall * fall * 0.16 * step(d.y, 0.0);
+	float band = pow(max(0.0, cos(ang * 11.0 + TIME * 0.05) * 0.5 + 0.5), 6.0) + pow(max(0.0, cos(ang * 6.0 - TIME * 0.03 + 1.3) * 0.5 + 0.5), 8.0) * 0.6;
+	float fall = clamp(1.0 - r / 300.0, 0.0, 1.0);
+	float a = band * fall * fall * 0.12 * step(d.y, 0.0);
 	float dither = fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 	a = floor(a * 24.0 + dither) / 24.0;
 	COLOR = vec4(1.0, 0.9, 0.65, a);
-}
-"""
-
-const GLINT_SHADER := """
-shader_type canvas_item;
-float h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
-void fragment() {
-	vec4 c = texture(TEXTURE, UV);
-	vec2 p = floor(UV * vec2(640.0, 400.0));
-	float k = h(p + floor(TIME * 2.5 + h(p) * 5.0));
-	COLOR = vec4(c.rgb, c.a * step(0.45, k));
-}
-"""
-
-const SWAY_SHADER := """
-shader_type canvas_item;
-void fragment() {
-	vec2 size = vec2(640.0, 800.0);
-	vec2 p = UV * size;
-	float s = sin(TIME * 1.5 + p.y * 0.08 + p.x * 0.02) * 0.6 + sin(TIME * 0.6 + p.x * 0.015) * 0.7;
-	vec2 uv = UV + vec2(floor(s + 0.5) / size.x, 0.0);
-	COLOR = texture(TEXTURE, uv);
 }
 """
 
@@ -335,9 +289,9 @@ float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 *
 void fragment() {
 	vec2 p = floor(UV * vec2(640.0, 110.0));
 	float v = n(p / vec2(38.0, 9.0) + vec2(TIME * 0.06, 0.0)) * 0.6 + n(p / vec2(15.0, 5.0) - vec2(TIME * 0.11, 0.0)) * 0.4;
-	float a = clamp(v * UV.y * 1.5 - 0.25, 0.0, 1.0) * 0.55;
-	float dither = h(p);
-	a = floor(a * 6.0 + dither) / 6.0;
-	COLOR = vec4(0.32, 0.22, 0.24, a);
+	float side = clamp(1.25 - UV.x * 1.6, 0.0, 1.0);
+	float a = clamp(v * sin(UV.y * 3.14159) * 1.6 - 0.3, 0.0, 1.0) * 0.5 * side;
+	a = floor(a * 6.0 + h(p)) / 6.0;
+	COLOR = vec4(0.42, 0.34, 0.44, a);
 }
 """

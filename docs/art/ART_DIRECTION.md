@@ -142,7 +142,7 @@
 | 환경 재질(바닥·벽 9종 — 판석·박석·풀·마른 풀·이끼·흙·바위 윗면·바위·쌓은 돌) | tools/art/make_env_textures.py → assets/ruin_tex(256도트, 나머지 재질은 make_ruin_textures.py 그대로) | `python3 tools/art/make_env_textures.py [--out <폴더>] [--sheet <미리보기 png>]` 뒤 `godot --headless --path . --import` | 바닥·벽 재질 손볼 때(make_ruin_textures.py를 다시 돌렸다면 그 뒤에 이것도) |
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
 | 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
-| 메인 메뉴 일러스트(위 칼레단·해시계탑 / 아래 닻의 방, 층 19장·움직임 그림·layout.json) | tools/art/make_title_art.py(+ title_lib.py 도움 함수) → assets/title | `python3 tools/art/make_title_art.py` 뒤 `godot --headless --path . --import`(안 하면 옛 그림이 보인다), 확인 `-- --title [--title_menu] --shot=<png>` | 메뉴 그림·층·횃불 자리 손볼 때 |
+| 메인 메뉴 일러스트(사용자 일러스트 → 도트) | tools/art/src/title_key_art.png(2:3 원본) → tools/art/make_title_pixel.py → assets/title(key_art 640×960·anim_mask 움직임 마스크·logo·bird·layout.json) | `python3 tools/art/make_title_pixel.py [--sheet <마스크 미리보기 png>]` 뒤 `godot --headless --path . --import`(안 하면 옛 그림이 보인다), 확인 `-- --title [--title_menu \| --title_pan=0.5] --shot=<png>` | 원본 일러스트를 바꿀 때(마스크 다각형 WATERFALL·TREE·MEADOW·BANNERS·SEA·POOL과 layout 자리는 원본 1024×1536 좌표 — 그림이 바뀌면 다시 맞춤) |
 
 키트에 새 에셋 더하기·다시 굽기: [docs/from_dungeon_and_stone/DUNGEON_KIT.md](../from_dungeon_and_stone/DUNGEON_KIT.md) 4절.
 화면 확인: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --map=<id> --wind=0 --cam=x,y --zoom=0.75 --shot=<png> --frames=30`
@@ -229,6 +229,7 @@
 | 2026-12-20 | 입체·원근·이음: 벽·바위 돌 경계 세계 위치(칸 세로 실선 없앰)·줄눈 없는 다듬은 돌·볼록 바위 덩이 절벽·앞면 해 그늘 0.75·계단 디딤판/챌판/옆면 다시 만듦·홍예 한 판 곡선과 고리·기둥 물살 테·다리 밑 그늘·소품 접지 그늘·윗면 대각 사라짐 | 사용자: 절벽이 회색 줄, 세로 실선·더러운 벽돌 선, 원근감·입체감 없음(다리 밑 담쟁이·계단), 타일 겹침 — 전후 docs/art/samples/ruin_lab/game_form_joins.png |
 | 2026-12-20 | 절벽 = 세계 위치 바위 덩이 밭 둔덕 그물(매끈한 법선 — 골이 금, 선 긋지 않음) + 돌 결 재질(홈·혹·실금·지의류), 다리 홍예 고리 내밂 없앰(흰 호)·물거품 끊김·옅게(흰 테)·그늘 막 앞 끝 옅어짐·끝 칸 채움은 물 위만(두 벽돌 겹침), 갓돌·상자 윗면 한 단계 어둡게, 동서 계단 디딤판 한 색 | 사용자: 절벽은 대각선 긋고 색만 바꾼 땅따먹기, 다리 곳곳 실선, 사물·타일 겹침 — 전후 docs/art/samples/ruin_lab/game_cliff_relief.png |
 | 2026-12-20 | 메인 메뉴 = BG3식 두 화면 한 장 그림: 위는 밝은 낮(칼레단 시가지·해시계탑·지평선 반 해·등잔 든 석상·나무), 땅 단면(흙 켜·뿌리·호박빛 종유석)으로 이어져 아래는 닻의 방(사슬에 매인 닻 고리 속 반 해·굳은 사람들·깃발·횃불). 640×800 논리 도트, 층마다 시차, 정지 화면 없이 움직임. 메뉴는 왼쪽(그림의 어두운 쪽), 로고 "DuskFall / 황혼낙하" | 사용자: 첨부 참고처럼 밝고 평화로운 위 화면을 누르면 자연스럽게 내려가며 이어진 아래 그림과 메뉴, 상징 건물로 웅장하고 세밀한 픽셀 아트, 애니메이션. 그림 주제는 사용자 선택(칼레단·해시계탑) — 참고 게임의 이름·로고·해골 문은 쓰지 않음 |
+| 2026-12-20 | 메인 메뉴 그림을 사용자 일러스트(다른 AI로 만든 상용급 그림 — 위 칼레단·해시계탑·반 해, 들의 개울이 폭포가 되어 동굴로, 아래 닻의 방)로 바꿈: 640×960 도트 변환(띠별 팔레트 116색·약한 Bayer 디더·밝기 차 작은 잡점만 지움 — 가는 선은 남김), 시차 층 대신 한 장 + 마스크 셰이더 움직임. 코드로 그린 옛 그림(make_title_art.py)은 지움 | 사용자: 땅 단면으로 억지로 잇지 말고 동굴·폭포로 자연스럽게, 멀리서 한 장 풍경화처럼. 한 장 그림은 층을 가르면 하늘·잎 경계가 미끄러져 보여 시차를 빼고, 흔들림은 결(표준 편차)로 하늘과 잎을 갈라 잎만. 가운데값 거르기는 해시계 바늘·고리를 지워 버림 |
 
 ## 5. 할 일 (아트)
 

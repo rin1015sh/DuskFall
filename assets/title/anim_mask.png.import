@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dl1b4h4e8yjri"
-path="res://.godot/imported/fore.png-4b7622b38c2eaeea50e7c291f37ead0b.ctex"
+uid="uid://d3tdxs5ur6d8l"
+path="res://.godot/imported/anim_mask.png-58fc2d1d56ade3c36bde8494c47e5685.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/title/fore.png"
-dest_files=["res://.godot/imported/fore.png-4b7622b38c2eaeea50e7c291f37ead0b.ctex"]
+source_file="res://assets/title/anim_mask.png"
+dest_files=["res://.godot/imported/anim_mask.png-58fc2d1d56ade3c36bde8494c47e5685.ctex"]
 
 [params]
 
