@@ -22,7 +22,8 @@ extends RefCounted
 ##            deep_width, deep_surface(기본 deep_water), deep_flags(기본 ["impassable"]), height(물높이 하나 — 띠 전체를 그 높이로)}
 ##           곡선 띠에 물 표면, 높이는 깎기만(물은 언덕을 오르지 않는다), 둑 재질. deep_width면 가운데 깊은 물길(기본 통행 막힘 —
 ##           다리·여울 길(path)이 건너는 자리만 지나간다)
-##   wall    {points, thick, breaks, material}          꺾인 선을 따라 벽(breaks = 무너진 틈 비율 — 다른 길이 된다)
+##   wall    {points, thick, breaks, material, out}     꺾인 선을 따라 벽(breaks = 무너진 틈 비율 — 다른 길이 된다,
+##            out 1·−1 = 진행 오른쪽·왼쪽에 한 줄 더(두께 2, 닫힌 고리는 1 = 바깥), 틈은 두 줄에 같이)
 ##   stamp   {preset, at, rot, flip, base}              지형 프리셋(map_stamps.gd)
 ##   flags   {points, flags, remove}                     다각형 안에 플래그(remove면 지움)
 ##   light   {points, light: bright|dim|dark}            다각형 안 기본 빛
@@ -415,17 +416,47 @@ static func _layer_wall(t: Dictionary, layer: Dictionary, li: int) -> void:
 	var thick := maxf(1.0, float(layer.get("thick", 1)))
 	var breaks := float(layer.get("breaks", 0.0))
 	var w := int(t["w"])
+	# 두께 덧칸(layer.out = 1·−1): 진행 방향 오른쪽(1)·왼쪽(−1)으로 한 줄 더 — 닫힌 고리는 1이면 바깥(돌기 방향을 보고 정함).
+	# 같은 칸 차례에 붙여 틈이 두 줄에 같이 난다.
+	var out_side := int(layer.get("out", 0))
+	if out_side != 0 and pts.size() > 2 and pts[0].distance_to(pts[-1]) < 0.01:
+		var area := 0.0
+		for k in range(pts.size() - 1):
+			area += pts[k].x * pts[k + 1].y - pts[k + 1].x * pts[k].y
+		out_side *= -1 if area > 0.0 else 1  # 화면 좌표(y 아래)에서 area > 0 = 시계 방향 → 바깥은 왼쪽
 	# 선분을 0.25칸 간격으로 따라가며 칸을 모은다(차례대로)
 	var line: Array[int] = []
+	var extra := {}  # line 차례 → 덧칸들
 	for k in range(pts.size() - 1):
 		var a := pts[k]
 		var b := pts[k + 1]
+		var nrm := Vector2i.ZERO
+		if out_side != 0:
+			var dv := (b - a).normalized()
+			var nv := Vector2(-dv.y, dv.x) * float(out_side)
+			nrm = Vector2i(roundi(nv.x), roundi(nv.y))
 		var steps := maxi(1, ceili(a.distance_to(b) * 4.0))
 		for s in steps + 1:
 			var p := a.lerp(b, float(s) / steps)
 			var c := Vector2i(floori(p.x), floori(p.y))
 			if inside(t, c) and (line.is_empty() or line[-1] != idx(t, c)):
 				line.append(idx(t, c))
+			if nrm != Vector2i.ZERO and not line.is_empty() and line[-1] == idx(t, c):
+				var lst: Array = extra.get(line.size() - 1, [])
+				if not lst.has(c + nrm):
+					for o: Vector2i in lst.duplicate():
+						if (o - c).x * nrm.x + (o - c).y * nrm.y == 0:
+							lst.append(o + nrm)  # 꺾인 자리 바깥 모서리
+					lst.append(c + nrm)
+				extra[line.size() - 1] = lst
+	if extra.has(0) and line.size() > 1 and line[0] == line[-1]:  # 닫힌 고리의 시작 = 끝 모서리
+		var c0 := Vector2i(line[0] % w, line[0] / w)
+		var last: Array = extra.get(line.size() - 1, [])
+		for o: Vector2i in extra[0]:
+			for o2: Vector2i in last.duplicate():
+				if (o - c0).x * (o2 - c0).x + (o - c0).y * (o2 - c0).y == 0:
+					last.append(o + o2 - c0)
+		extra[line.size() - 1] = last
 	# 무너진 틈: 칸마다 정한 난수로 1~2칸
 	var gap := 0
 	var r := (thick - 1.0) * 0.5
@@ -436,6 +467,11 @@ static func _layer_wall(t: Dictionary, layer: Dictionary, li: int) -> void:
 			gap -= 1
 			continue
 		var c := Vector2i(line[k] % w, line[k] / w)
+		for e: Vector2i in extra.get(k, []):
+			if inside(t, e):
+				set_flag(t, idx(t, e), "wall")
+				if layer.has("material"):
+					t["material"][idx(t, e)] = String(layer["material"])
 		var ri := ceili(r)
 		for dy in range(-ri, ri + 1):
 			for dx in range(-ri, ri + 1):

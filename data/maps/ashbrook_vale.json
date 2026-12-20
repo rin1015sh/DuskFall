@@ -1388,6 +1388,7 @@
   {
    "type": "wall",
    "note_ko": "농가 돌담(틈)",
+   "out": 1,
    "points": [
     [
      16,
@@ -3795,6 +3796,11 @@
  ],
  "source": "original",
  "art": {
+  "ruin_walls": "rock",
+  "ruin_walls_built": [
+   "stone",
+   "wood"
+  ],
   "terrain": "ruin",
   "cliff_rock": "cliff_warm",
   "climb_art": "ladder",
@@ -6819,7 +6825,12 @@
     "v": "base"
    }
   ],
-  "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
+  "water": {
+   "col": "#4f8a7c",
+   "deep": "#1d4246",
+   "k": 0.8,
+   "lift": 0.7
+  },
   "ruin_build": [
    {
     "kind": "column",
@@ -7029,6 +7040,69 @@
     "x": 75.5,
     "z": 85.5,
     "s": 0.9
+   },
+   {
+    "kind": "tower",
+    "x": 47.0,
+    "z": 94.0,
+    "y": 3.0,
+    "h": 3.4
+   },
+   {
+    "kind": "rubble",
+    "x": 26.05,
+    "z": 93.32,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 47.64,
+    "z": 104.59,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 47.52,
+    "z": 111.51,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 47.44,
+    "z": 113.77,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 47.69,
+    "z": 115.88,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 44.53,
+    "z": 119.75,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 35.4,
+    "z": 119.78,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 26.23,
+    "z": 119.43,
+    "n": 4,
+    "spread": 0.45
    }
   ],
   "ruin_block": [

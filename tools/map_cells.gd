@@ -20,6 +20,8 @@ func _run() -> void:
 	root.add_child(grid)
 	root.add_child(surf)
 	load("res://scripts/rules/map_loader.gd").load_into(grid, surf, map)
+	for c: Array in map.get("art", {}).get("ruin_block", []):  # 유적 소품이 단 막힘은 빼고 찍는다(다시 놓을 때 바닥으로 보이게)
+		grid.set_flag(Vector2i(int(c[0]), int(c[1])), "impassable", false)
 	var r: PackedStringArray = String(a.get("rect", "0,0,20,20")).split(",")
 	if a.has("out"):
 		r = PackedStringArray(["0", "0", str(grid.size.x - 1), str(grid.size.y - 1)])

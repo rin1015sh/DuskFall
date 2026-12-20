@@ -87,6 +87,23 @@ func test_ruin_rock_walls() -> void:
 	assert_true(rt.rock_h(Vector2i(2, 2)) >= 1.5)
 
 
+## ruin_walls_built 재질의 벽(건물·담)은 바위가 아닌 쌓은 돌로 남는다.
+func test_ruin_rock_walls_keep_built() -> void:
+	var g := make_grid(["######", "#....#", "######", "......"], "grass")
+	for x in 6:
+		g.set_material(Vector2i(x, 2), "stone")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "ruin_walls": "rock", "ruin_walls_built": ["stone"]}})
+	var rt: RefCounted = view.ruin_t
+	assert_true(rt.is_rock(Vector2i(2, 0)))
+	assert_false(rt.is_rock(Vector2i(2, 2)))
+	assert_eq(rt.cliff_kind(Vector2i(2, 2)), "m")
+
+
 ## 시범 맵 sunken_ruin은 유적 지형이고 계단 칸은 오르기 지점이다(높이 2 차이를 걸어서 오르내림).
 func test_sunken_ruin_map_data() -> void:
 	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/sunken_ruin.json"))

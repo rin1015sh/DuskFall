@@ -44,6 +44,7 @@ var _under := {}  # 칸 → [그림 높이, 재질 키]
 ## 벽을 바위 덩이로(맵 art.ruin_walls = "rock" — 2026-12-20 사용자: 1칸 벽은 인위적): 벽 칸이 쌓은 돌 상자 대신 쪼개진 바위 언덕.
 ## 열린 땅에서 멀수록 높고(덩이 가운데가 솟음) 칸마다 조금씩 다르다. 맨 아래 줄(화면 앞)은 낮게 — 안을 가리지 않게.
 var rock_walls := false
+var _built := {}  # art.ruin_walls_built — 이 재질의 벽은 바위가 아닌 쌓은 돌(건물·담)
 var _rock_d := {}  # 벽 칸 → 열린 칸까지 거리(1 = 맞닿음)
 var _rock_memo := {}
 
@@ -62,6 +63,8 @@ func _init(host) -> void:
 	_floor_over = art.get("ruin_floor", {})
 	rock_walls = String(art.get("ruin_walls", "")) == "rock"
 	if rock_walls:
+		for m in art.get("ruin_walls_built", []):
+			_built[String(m)] = true
 		_rock_dist()
 	# 높은 다리 칸(규칙 높이 = 다리 판): 그림은 다리 밑 땅 높이·재질(ruin_props가 다리를 그린다)
 	for k: String in art.get("ruin_under", {}):
@@ -134,11 +137,11 @@ func ground_at(p: Vector2) -> float:
 func _rock_dist() -> void:
 	var q: Array[Vector2i] = []
 	for c: Vector2i in grid.all_cells():
-		if not grid.has_flag(c, "wall"):
+		if not _rock_cell(c):
 			continue
 		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
 			var n := c + d
-			if grid.in_bounds(n) and not grid.has_flag(n, "wall"):
+			if grid.in_bounds(n) and not _rock_cell(n):
 				_rock_d[c] = 1
 				q.append(c)
 				break
@@ -148,9 +151,18 @@ func _rock_dist() -> void:
 		i += 1
 		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 			var n := c + d
-			if grid.in_bounds(n) and grid.has_flag(n, "wall") and not _rock_d.has(n):
+			if grid.in_bounds(n) and _rock_cell(n) and not _rock_d.has(n):
 				_rock_d[n] = int(_rock_d[c]) + 1
 				q.append(n)
+
+
+func _rock_cell(c: Vector2i) -> bool:
+	return grid.has_flag(c, "wall") and not _built.has(grid.material(c))
+
+
+## 바위로 그리는 벽 칸인가(art.ruin_walls rock, ruin_walls_built 재질은 빼고)
+func is_rock(c: Vector2i) -> bool:
+	return rock_walls and _rock_d.has(c)
 
 
 ## 바위 벽 칸 그림 높이(art.ruin_walls rock): 둘레 바닥 + 1.5 + 안쪽으로 0.8씩(3칸까지) + 칸마다 0~0.7
@@ -176,7 +188,7 @@ func top_key(c: Vector2i) -> String:
 	elif not grid.in_bounds(c):
 		k = "grass"
 	elif grid.has_flag(c, "wall"):
-		k = "moss" if rock_walls and int(_rock_d.get(c, 4)) >= 2 else "rock_top"
+		k = "moss" if is_rock(c) and int(_rock_d[c]) >= 2 else "rock_top"
 	else:
 		var fid: String = mv._floor_id(c)
 		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
@@ -188,7 +200,7 @@ func top_key(c: Vector2i) -> String:
 
 func cliff_kind(c: Vector2i) -> String:
 	if _stairs.has(c) or (grid.in_bounds(c) and grid.has_flag(c, "wall")):
-		return "n" if rock_walls and not _stairs.has(c) else "m"
+		return "n" if not _stairs.has(c) and is_rock(c) else "m"
 	if c.y >= 0 and c.y < _cliff_rows.size():
 		var row := String(_cliff_rows[c.y])
 		if c.x >= 0 and c.x < row.length():

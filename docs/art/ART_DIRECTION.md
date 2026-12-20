@@ -132,7 +132,7 @@
 | 유적 실험실(참고 그림 느낌 도트 6기법) | tools/style_lab/ruin(make_ruin_textures.py → ruin/tex, 팔레트 extract_palette.py → ruin/pal, ruin_lab.tscn) → docs/art/samples/ruin_lab | `python3 tools/style_lab/ruin/make_ruin_textures.py` 후 `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2000x1120 res://tools/style_lab/ruin/ruin_lab.tscn -- --tech=ruin_pixel\|lagoon\|canyon\|sanctum\|iso\|game --out=<png>` | 화풍 다시 볼 때 |
 | 유적 지형 재질(게임) | tools/style_lab/ruin/make_ruin_textures.py → assets/ruin_tex(21장 — 풀·마른 풀은 풀 다발에 키트 바닥 그림을 섞음(kit_grass·KIT_MIX), 가져오기 무손실 compress/mode=0) | `python3 tools/style_lab/ruin/make_ruin_textures.py --out assets/ruin_tex` 뒤 `godot --headless --path . --import` | 유적 지형(terrain_ruin) 재질 손볼 때 |
 | 유적 시범 맵 | tools/style_lab/ruin/ruin_map.gd → data/maps/sunken_ruin.json(소품 목록 art.ruin_build·다리·막힘·빛 포함) | `python3 tools/style_lab/ruin/gen_game_map.py` (손으로 고치지 않는다) | 실험실 맵·계단·절벽 종류·소품 배치를 바꿀 때 |
-| 유적 맵 옮기기(4단계) | tools/map_cells.gd(칸 글자표) → tools/style_lab/ruin/dress_maps.py → data/maps/<id>.json(art.terrain ruin·water·ruin_build·ruin_block·ruin_prop_gain) | `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` | 기존 맵을 유적 화풍으로 옮길 때·소품 자리 바꿀 때 |
+| 유적 맵 옮기기(4단계) | tools/map_cells.gd(칸 글자표) → tools/style_lab/ruin/dress_maps.py → data/maps/<id>.json(art.terrain ruin·water·ruin_build·ruin_block·ruin_prop_gain) | `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` | 기존 맵을 유적 화풍으로 옮길 때·소품 자리 바꿀 때. 두꺼운 담 덧붙이는 ENCLOSE(맵별 enclose 인자) |
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
 | 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
 
@@ -145,6 +145,7 @@
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
 | 2026-12-20 | 화면 정리 1~3단계: **선 빼기** — 화면 외곽선 끔, 유적 재질 틈·테는 검정 대신 한 단계 어둡게, 바닥 그림이 땅에 잘리던 줄 고침(눕힌 판 카메라 쪽 밀기). **반복·자글거림** — 유적 지형 맵 흩뿌림 0.4배, 재질 둥근 풀 무리 반, 바위 윗면 이끼 줄임, 세계 좌표 넓은 얼룩(ruin_terrain macro_tint), 자갈 따뜻한 회색. **물** — 형광 청록 → 녹회 청록(#4f8a7c·깊은 곳 #1d4246, lift 0.7) | 사용자: 바닥 검은 선이 더럽다·사물 테두리가 붕 뜬다·반복 무늬와 자글거림(환공포증)·형광 물 → 선 빼는 쪽 |
+| 2026-12-20 | 벽 재설계 전 맵: 자연 벽(테두리·바위)은 바위 덩이, 건물 벽은 그대로, 들에 홀로 선 담은 두께 2 + 목적 덧붙이(장원·수도원 = 모서리 탑·버팀벽, 버려진 곳 = 무너진 탑·부서진 버팀벽·틈 돌무더기, 농가 = 돌무더기만) | 사용자 'ㄱㄱ 나머지 맵도 그렇게' — 시범 확인 |
 | 2026-12-20 | 벽 재설계 시범(fallen_watch): 자연 벽은 art.ruin_walls "rock" — 1칸 쌓은 돌 벽 대신 안쪽일수록 높은 바위 덩어리(이끼 윗면), 가장자리 들쭉날쭉. 지은 것은 목적이 보이게 무리로(감시초소 = 문기둥·탑·흉벽·무너진 돌) | 사용자: 1칸 벽은 인위적, 지은 의도·개연성이 보여야 |
 | 2026-12-20 | 시험 맵 넷(sandbox·test_arena·forest_ford·terrain_presets_demo)도 유적 지형 — 자연 지형(natural)을 쓰는 맵이 없어짐(엔진 코드·굽기 도구는 남김) | 사용자: 남은 맵도 전부 지형 변화 |
 | 2026-12-20 | 키트 소품 색 맞춤: 서 있는 키트 판(천막·통·울타리·나무·잔풀)에 화면 마감 kit_tone(밝기 1.0·감마 0.6·채도 1.05 — 어두운 쪽만 들어 올림). 밝기 곱을 올리면 나무가 연두로 뜸 | 사용자 '소품 색 ㄱㄱ'. 키트 그림 자체가 반실사 어두운 색(통은 거의 검정)이라 유적 바닥 옆에서 검은 덩이 |

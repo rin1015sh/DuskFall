@@ -354,7 +354,7 @@ func wall_style() -> String:
 
 ## 폐허 벽 높이(그림만 — 규칙은 벽 칸 그대로). 방 남쪽 낮은 벽·벽 아닌 칸은 원래 높이.
 func _vis_top(c: Vector2i) -> float:
-	if mv.ruin_t != null and mv.ruin_t.rock_walls and mv.grid.in_bounds(c) and mv.grid.has_flag(c, "wall"):
+	if mv.ruin_t != null and mv.ruin_t.is_rock(c):
 		return mv.ruin_t.rock_h(c)  # 바위 덩이 벽(art.ruin_walls rock)
 	if not mv._ruin or not mv.grid.in_bounds(c) or not mv.grid.has_flag(c, "wall") or V.is_low_wall(mv.grid, c):
 		return V.cell_top(mv.grid, c)

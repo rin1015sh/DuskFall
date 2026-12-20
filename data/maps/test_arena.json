@@ -248,6 +248,7 @@
   ],
   "source": "original",
   "art": {
+    "ruin_walls": "rock",
     "terrain": "ruin",
     "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
     "wall": "stone",

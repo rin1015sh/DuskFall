@@ -1773,6 +1773,8 @@
  ],
  "source": "original",
  "art": {
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",

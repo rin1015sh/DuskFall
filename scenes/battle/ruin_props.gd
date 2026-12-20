@@ -269,14 +269,29 @@ func _p_tower(p: Dictionary) -> void:
 	var x := float(p["x"])
 	var z := float(p["z"])
 	var hgt := float(p.get("h", 3.0))
+	var k := float(p.get("s", 1.0))  # 가로 크기(담 모서리 탑은 담 두께보다 넓게)
 	var y := _y(p, x, z)
-	_box("masonry", Vector3(x, y + 0.2, z), Vector3(1.25, 0.2, 1.05), Basis(), Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + 0.2, z), Vector3(1.25 * k, 0.2, 1.05 * k), Basis(), Color.WHITE, "block_top")
 	for q: Array in [[-1, -1, 1.0], [1, -1, 0.75], [1, 1, 0.55], [-1, 1, 0.9]]:
 		var hq: float = hgt * float(q[2])
-		_box("masonry", Vector3(x + float(q[0]) * 0.62, y + 0.4 + hq * 0.5, z + float(q[1]) * 0.5), Vector3(0.5, hq * 0.5, 0.42), Basis(), Color.WHITE, "block_top")
-	_box("masonry", Vector3(x, y + 0.4 + hgt * 0.27, z), Vector3(1.05, hgt * 0.27, 0.9), Basis(), Color.WHITE, "block_top")
-	_recess(x - 0.2, x + 0.2, y + 1.1, y + 1.6, z + 0.93)
-	_rubble(Vector3(x + 1.4, y, z + 1.1), 5, 0.5)
+		_box("masonry", Vector3(x + float(q[0]) * 0.62 * k, y + 0.4 + hq * 0.5, z + float(q[1]) * 0.5 * k), Vector3(0.5 * k, hq * 0.5, 0.42 * k), Basis(), Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + 0.4 + hgt * 0.27, z), Vector3(1.05 * k, hgt * 0.27, 0.9 * k), Basis(), Color.WHITE, "block_top")
+	_recess(x - 0.2, x + 0.2, y + 1.1, y + 1.6, z + 0.93 * k)
+	_rubble(Vector3(x + 1.4 * k, y, z + 1.1 * k), 5, 0.5)
+
+
+func _p_pier(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var hgt := float(p.get("h", 2.6)) * (rnd.randf_range(0.45, 0.7) if bool(p.get("broken", false)) else 1.0)
+	var y := _y(p, x, z)
+	var b := Basis(Vector3.UP, float(p.get("rot", 0.0)))
+	_box("masonry", Vector3(x, y + 0.15, z), Vector3(0.5, 0.15, 0.46), b, Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + 0.3 + hgt * 0.5, z), Vector3(0.42, hgt * 0.5, 0.4), b, Color.WHITE, "block_top")
+	if not bool(p.get("broken", false)):
+		_box("masonry", Vector3(x, y + 0.3 + hgt + 0.08, z), Vector3(0.48, 0.08, 0.46), b, Color.WHITE, "block_top")
+	else:
+		_rubble(Vector3(x, y, z + 0.6), 3, 0.4)
 
 
 func _p_fallen(p: Dictionary) -> void:

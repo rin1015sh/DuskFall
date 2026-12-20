@@ -153,6 +153,64 @@ class Snap:
                     self.block.append(c)
 
 
+def enclose(sn, x0, y0, x1, y1, tower_h=4.4, towers="all", pier_every=7, rubble=True, broken=0.0):
+    """두꺼운 담(맵 wall 층 out 1 — 바깥 한 줄 더)에 목적이 보이는 덧붙이: 모서리 탑(담 모서리 2×2 위), 바깥 면 버팀벽(pier — 담에 붙은 칸,
+    막힘), 무너진 틈에 돌무더기(안 막음). 좌표는 wall 층 points의 사각(안쪽 줄). broken = 버팀벽이 부서진 비율. towers: "all"·"none"·모서리 목록."""
+    import random
+    rnd = random.Random(x0 * 131 + y0)
+    X0, Y0, X1, Y1 = x0 - 1, y0 - 1, x1 + 1, y1 + 1  # 바깥 줄
+
+    def hgt(cx, cy):
+        for d in range(1, 5):
+            for dy in range(-d, d + 1):
+                for dx in range(-d, d + 1):
+                    c = sn.ch(cx + dx, cy + dy)
+                    if c.isdigit() or c in "abcdefg":
+                        return float(int(c)) if c.isdigit() else float(10 + "abcdefg".index(c))
+        return 0.0
+    corners = {"nw": (X0, Y0), "ne": (X1, Y0), "sw": (X0, Y1), "se": (X1, Y1)}
+    for name, (cx, cy) in corners.items():
+        if towers != "all" and name not in towers:
+            continue
+        ox = 1 if cx == X0 else -1
+        oy = 1 if cy == Y0 else -1
+        cells = [(cx, cy), (cx + ox, cy), (cx, cy + oy), (cx + ox, cy + oy)]
+        if all(sn.ch(*c) == "#" for c in cells):
+            sn.b.append({"kind": "tower", "x": cx + 0.5 + ox * 0.5, "z": cy + 0.5 + oy * 0.5, "y": hgt(cx - ox, cy - oy), "h": tower_h, "s": 1.3})
+    faces = [  # (바깥 칸 줄, 담 칸 방향, 회전)
+        ([(x, Y0 - 1) for x in range(X0 + 3, X1 - 2, max(pier_every, 1))], (0, 1), 0.0),
+        ([(x, Y1 + 1) for x in range(X0 + 3, X1 - 2, max(pier_every, 1))], (0, -1), 0.0),
+        ([(X0 - 1, y) for y in range(Y0 + 3, Y1 - 2, max(pier_every, 1))], (1, 0), 1.5708),
+        ([(X1 + 1, y) for y in range(Y0 + 3, Y1 - 2, max(pier_every, 1))], (-1, 0), 1.5708)]
+    if pier_every > 0:
+        for cells, (wx, wy), rot in faces:
+            for cx, cy in cells:
+                c = sn.ch(cx, cy)
+                if not (c.isdigit() or c in "abcdefg") or sn.ch(cx + wx, cy + wy) != "#" or (cx, cy) in sn.used or (cx, cy) in sn.taken:
+                    continue
+                if sn.ch(cx - wx, cy - wy) != c or sn.ch(cx - 2 * wx, cy - 2 * wy) != c:
+                    continue  # 좁은 턱(한두 칸 밖이 낭떠러지)에는 세우지 않는다 — 길을 끊는다
+                if any(sn.ch(cx + dx, cy + dy) in "=@" for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                    continue  # 길·생물 자리 옆은 비움
+                sn.b.append({"kind": "pier", "x": cx + 0.5 + wx * 0.2, "z": cy + 0.5 + wy * 0.2, "h": 2.6, "rot": rot,
+                             "broken": rnd.random() < broken})
+                sn.taken.add((cx, cy))
+                sn.block.append((cx, cy))
+    if rubble:  # 바깥 줄을 돌며 틈(벽 아닌 바닥)마다 하나
+        ring = [(x, Y0) for x in range(X0, X1 + 1)] + [(X1, y) for y in range(Y0, Y1 + 1)] + \
+               [(x, Y1) for x in range(X1, X0 - 1, -1)] + [(X0, y) for y in range(Y1, Y0 - 1, -1)]
+        run = []
+        for c in ring + [None]:
+            if c is not None and sn.ch(*c) != "#" and sn.ch(*c) not in "=@o":
+                run.append(c)
+                continue
+            if run:
+                mx = sum(p[0] for p in run) / len(run) + 0.5
+                my = sum(p[1] for p in run) / len(run) + 0.5
+                sn.b.append({"kind": "rubble", "x": round(mx + rnd.uniform(-0.3, 0.3), 2), "z": round(my + rnd.uniform(-0.2, 0.3), 2), "n": 4, "spread": 0.45})
+                run = []
+
+
 def vartan(sn):
     # 장원 정문(67~68, 46) 밖 석상 둘, 서쪽 들 무너진 망루(북서는 숲이라 들 가운데), 길가 부서진 기둥·비석, 붉은·초록 나무, 동쪽 능선 비석
     sn.put("statue", 64.5, 48.5, s=1.3)
@@ -211,6 +269,15 @@ def ember(sn):
 DRESS = {"ashbrook_vale": ashbrook, "fallen_watch": fallen, "ember_road": ember, "vartan_march": vartan, "amber_fields": amber,
          "house_of_evening": evening, "camp": bare, "hill_path": bare,
          "sandbox": bare, "test_arena": bare, "forest_ford": bare, "terrain_presets_demo": bare}  # 시험 맵 넷은 지형만(2026-12-20)
+# 두꺼운 담(wall 층 out 1)에 덧붙이 — enclose() 인자(2026-12-20 벽 재설계: 담은 두껍게, 왜 지었는지 보이게)
+ENCLOSE = {
+    "vartan_march": [dict(x0=50, y0=16, x1=86, y1=46, pier_every=7),  # 장원 돌담: 모서리 탑·버팀벽
+                     dict(x0=130, y0=39, x1=146, y1=57, tower_h=3.0, towers=["ne", "sw"], pier_every=6, broken=0.7)],  # 버려진 초소
+    "amber_fields": [dict(x0=10, y0=34, x1=32, y1=52, tower_h=3.6, towers=["nw", "ne"], pier_every=6, broken=0.3)],  # 출장 수도원
+    "house_of_evening": [dict(x0=38, y0=58, x1=124, y1=118, pier_every=8)],  # 수도원 흰 담
+    "ashbrook_vale": [dict(x0=16, y0=94, x1=46, y1=118, towers="none", pier_every=0)],  # 농가 돌담: 틈마다 돌무더기만
+    "forest_ford": [dict(x0=8, y0=7, x1=21, y1=18, tower_h=3.0, towers=["nw"], pier_every=5, broken=1.0)],  # 무너진 옛 담
+}
 PROP_GAIN = 0.72  # 키트 소품(어두운 돌)과 섞일 때 유적 돌 밝기 — 옮기는 맵은 모두 키트 소품이 있다
 
 
@@ -248,16 +315,25 @@ def main():
     fn = DRESS[mid]
     if fn in (ashbrook, bare, fallen):
         build, block = fn()
+        if mid in ENCLOSE:
+            sn = Snap(rows, used)
+            for kw in ENCLOSE[mid]:
+                enclose(sn, **kw)
+            build, block = build + sn.b, block + sn.block
     else:
         # 막는 칸 둘레는 새로 단 막힘이 아니면(old) 칸 글자에서 막힘(x)으로 보이므로 그 칸은 바닥으로 되돌려 본다
         rows = [list(r) for r in rows]
         for x, y in old:
+            if rows[y][x] != "x":
+                continue  # 이미 바닥으로 찍힌 칸(막힘을 뺀 칸 글자표)
             near = [rows[y + dy][x + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)
                     if 0 <= y + dy < len(rows) and 0 <= x + dx < len(rows[y + dy]) and rows[y + dy][x + dx] in "0123456789abcdefg"]
             if near:
                 rows[y][x] = max(set(near), key=near.count)
         sn = Snap(["".join(r) for r in rows], used)
         fn(sn)
+        for kw in ENCLOSE.get(mid, []):
+            enclose(sn, **kw)
         if sn.miss:
             print("빈 자리 없음: " + ", ".join(sn.miss))
         build, block = sn.b, sn.block

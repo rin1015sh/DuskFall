@@ -459,6 +459,7 @@
   {
    "type": "wall",
    "note_ko": "출장 수도원 담(무너진 틈)",
+   "out": 1,
    "points": [
     [
      10,
@@ -3384,6 +3385,11 @@
  ],
  "source": "original",
  "art": {
+  "ruin_walls": "rock",
+  "ruin_walls_built": [
+   "stone",
+   "wood"
+  ],
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",
@@ -6864,7 +6870,12 @@
     "v": "red_large"
    }
   ],
-  "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
+  "water": {
+   "col": "#4f8a7c",
+   "deep": "#1d4246",
+   "k": 0.8,
+   "lift": 0.7
+  },
   "ruin_build": [
    {
     "kind": "stele",
@@ -6910,14 +6921,14 @@
    },
    {
     "kind": "statue",
-    "x": 18.5,
-    "z": 54.5,
+    "x": 17.5,
+    "z": 55.5,
     "s": 1.2
    },
    {
     "kind": "statue",
-    "x": 25.5,
-    "z": 54.5,
+    "x": 24.5,
+    "z": 55.5,
     "s": 1.2
    },
    {
@@ -6997,6 +7008,131 @@
     "z": 86.5,
     "s": 1.05,
     "leaf": "leaves_red"
+   },
+   {
+    "kind": "tower",
+    "x": 10.0,
+    "z": 34.0,
+    "y": 2.0,
+    "h": 3.6,
+    "s": 1.3
+   },
+   {
+    "kind": "tower",
+    "x": 33.0,
+    "z": 34.0,
+    "y": 2.0,
+    "h": 3.6,
+    "s": 1.3
+   },
+   {
+    "kind": "pier",
+    "x": 12.5,
+    "z": 32.7,
+    "h": 2.6,
+    "rot": 0.0,
+    "broken": false
+   },
+   {
+    "kind": "pier",
+    "x": 18.5,
+    "z": 32.7,
+    "h": 2.6,
+    "rot": 0.0,
+    "broken": false
+   },
+   {
+    "kind": "pier",
+    "x": 24.5,
+    "z": 32.7,
+    "h": 2.6,
+    "rot": 0.0,
+    "broken": true
+   },
+   {
+    "kind": "pier",
+    "x": 12.5,
+    "z": 54.3,
+    "h": 2.6,
+    "rot": 0.0,
+    "broken": false
+   },
+   {
+    "kind": "pier",
+    "x": 24.5,
+    "z": 54.3,
+    "h": 2.6,
+    "rot": 0.0,
+    "broken": true
+   },
+   {
+    "kind": "pier",
+    "x": 30.5,
+    "z": 54.3,
+    "h": 2.6,
+    "rot": 0.0,
+    "broken": true
+   },
+   {
+    "kind": "pier",
+    "x": 8.7,
+    "z": 36.5,
+    "h": 2.6,
+    "rot": 1.5708,
+    "broken": false
+   },
+   {
+    "kind": "pier",
+    "x": 8.7,
+    "z": 48.5,
+    "h": 2.6,
+    "rot": 1.5708,
+    "broken": false
+   },
+   {
+    "kind": "pier",
+    "x": 34.3,
+    "z": 36.5,
+    "h": 2.6,
+    "rot": 1.5708,
+    "broken": true
+   },
+   {
+    "kind": "pier",
+    "x": 34.3,
+    "z": 42.5,
+    "h": 2.6,
+    "rot": 1.5708,
+    "broken": false
+   },
+   {
+    "kind": "pier",
+    "x": 34.3,
+    "z": 48.5,
+    "h": 2.6,
+    "rot": 1.5708,
+    "broken": false
+   },
+   {
+    "kind": "rubble",
+    "x": 16.14,
+    "z": 33.76,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 33.67,
+    "z": 50.43,
+    "n": 4,
+    "spread": 0.45
+   },
+   {
+    "kind": "rubble",
+    "x": 9.28,
+    "z": 39.87,
+    "n": 4,
+    "spread": 0.45
    }
   ],
   "ruin_block": [
@@ -7005,12 +7141,56 @@
     68
    ],
    [
-    18,
+    8,
+    36
+   ],
+   [
+    8,
+    48
+   ],
+   [
+    12,
+    32
+   ],
+   [
+    12,
     54
    ],
    [
-    25,
+    17,
+    55
+   ],
+   [
+    18,
+    32
+   ],
+   [
+    24,
+    32
+   ],
+   [
+    24,
     54
+   ],
+   [
+    24,
+    55
+   ],
+   [
+    30,
+    54
+   ],
+   [
+    34,
+    36
+   ],
+   [
+    34,
+    42
+   ],
+   [
+    34,
+    48
    ],
    [
     40,
@@ -9339,7 +9519,34 @@
   },
   {
    "cell": [
-    18,
+    8,
+    36
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    8,
+    48
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    12,
+    32
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    12,
     54
    ],
    "flags": [
@@ -9348,8 +9555,80 @@
   },
   {
    "cell": [
-    25,
+    17,
+    55
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    18,
+    32
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    24,
+    32
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    24,
     54
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    24,
+    55
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    30,
+    54
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    34,
+    36
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    34,
+    42
+   ],
+   "flags": [
+    "impassable"
+   ]
+  },
+  {
+   "cell": [
+    34,
+    48
    ],
    "flags": [
     "impassable"

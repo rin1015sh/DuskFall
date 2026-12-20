@@ -141,6 +141,20 @@ func test_wall_breaks() -> void:
 	assert_true(nb < 36 and nb > 10, "무너진 틈(%d칸 남음)" % nb)
 
 
+## wall out: 닫힌 고리는 바깥으로 한 줄 더(안쪽은 그대로), 바깥 모서리도 채움, 틈은 두 줄에 같이.
+func test_wall_out_thick() -> void:
+	for pts: Array in [[[5, 5], [20, 5], [20, 15], [5, 15], [5, 5]], [[5, 5], [5, 15], [20, 15], [20, 5], [5, 5]]]:
+		var t: Dictionary = MapShapes._bake(_shape_map([{"type": "wall", "points": pts, "out": 1}]), {})
+		var wl := func(x: int, y: int) -> bool: return MapShapes.has_flag(t, MapShapes.idx(t, Vector2i(x, y)), "wall")
+		assert_true(wl.call(10, 5) and wl.call(10, 4), "위 담 두 줄(바깥 = 위)")
+		assert_false(wl.call(10, 6), "안쪽은 그대로")
+		assert_true(wl.call(21, 10) and wl.call(10, 16) and wl.call(4, 10), "오른쪽·아래·왼쪽도 바깥")
+		assert_true(wl.call(4, 4) and wl.call(21, 16), "바깥 모서리")
+	var b: Dictionary = MapShapes._bake(_shape_map([{"type": "wall", "points": [[2, 5], [37, 5]], "breaks": 0.4, "out": 1}]), {})
+	for x in range(2, 38):
+		assert_eq(MapShapes.has_flag(b, MapShapes.idx(b, Vector2i(x, 5)), "wall"), MapShapes.has_flag(b, MapShapes.idx(b, Vector2i(x, 6)), "wall"), "틈이 두 줄에 같이(x %d)" % x)
+
+
 ## scatter: 벽·물·길에는 놓지 않고, min_gap 간격, block이면 막힘. 뒤의 길이 앞 소품을 치운다.
 func test_scatter_rules() -> void:
 	var layers := [

@@ -1695,6 +1695,11 @@
             "minimum": 0,
             "maximum": 1
           },
+          "out": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 1
+          },
           "preset": {
             "type": "string"
           },

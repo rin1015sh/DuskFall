@@ -22,5 +22,6 @@
 - 다층 칸(2026-12-19 맵 전면 개편 C — scripts/rules/floor_links.gd, 결정 기록 rules/changes/3_combat.md·MAP_PIPELINE 5절): 맵 최상위 `world_rect` [x, y, w, h](바깥 본 지역),
   `floors` [{id, rect, kind cave|cellar|interior|upper, name, dark}](같은 격자 안 떼어 둔 칸 구역 — 벽·바위로 둘러 시야·거리·길찾기가 저절로 끊김), `links` [{a, b, kind stairs|ladder|cave|hatch, levels, cost, name, art_a, art_b}].
   MapLoader가 연결 양 끝에 막지 않는 물체 `stair` {to, kind, cost, name, end}를 놓는다(기본 그림 floor_links.DEFAULT_ART — a = 위·바깥: stairs_down·ladder.hatch·manhole.open, b = 아래·안: stairs_up·ladder.wall, 동굴 입구 바깥 끝은 그림 없음).
+  wall 층 out(2026-12-20): 1·−1이면 진행 오른쪽·왼쪽에 한 줄 더(두께 2 — 닫힌 고리는 1 = 바깥, 돌기 방향으로 정함). 덧칸은 같은 칸 차례에 붙어 무너진 틈이 두 줄에 같이 나고, 꺾인 자리 바깥 모서리도 채운다. 문 자리(flags remove)는 바깥 줄 칸도 따로 지워야 한다.
   world_builder가 world["floors"]·world["world_rect"]를 담고, 맵 점검(map_check.flood)은 연결을 건너 닿는 칸을 넓힌다(연결 끝이 막혔거나 못 닿으면 경고). 도형 층 scatter는 연결 끝 칸을 비운다.
   쓰기: 탐험 _action_at kind "stair" → 옆 칸까지 걸어가 FloorLinks.use(묶인 파티원 함께), 턴제는 옆이면 미리보기 '… (이동 N칸)'. 시험 tests/test_floor_links.gd.
