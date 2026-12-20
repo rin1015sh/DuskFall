@@ -32,6 +32,10 @@
   값은 screen_look 묶음 `kit_tone`(ruin (1.0, 0.6, 1.05) — 어두운 쪽만 들어 올림, dusk 없음 = 그대로)을 pixel_view가 넣는다. 묶음 그리기(_batch_info)는 재질 meta stand_kind로 같은 판 셰이더에 묶는다. 빛 내는 물건(glow_prop)도 같은 색 맞춤.
   선 빼기(2026-12-20): ruin 화면은 외곽선 끔. 눕힌 판(바닥 그림·드리운 그림자)은 판 셰이더 vertex에서 보는 방향으로 0.45 밀어(flat_push.gdshaderinc — 직교라 화면 자리 그대로) 흔든 유적 땅에 묻히지 않는다. 묶음 셰이더는 `// BATCH_EXPAND` 자리에 조각 표 펼침을 넣는다.
   반복 줄이기: 유적 지형 맵 흩뿌림 배율 기본 0.4(map_decor RUIN_SCATTER — art.scatter_density가 덮어씀), 지형 셰이더 macro_tint(macro_k 0.09 — 세계 좌표 넓은 얼룩, uv_mode 0만).
+  도트 격자 투영(2026-12-20 그래픽 재정립 A): 유적 재질은 세계 xz·xy 대신 (x, SCR_V·세계) — SCR_V = 화면 아래 단위 벡터 (0, −cos P, sin P) = (0, −0.625, 0.780625).
+  바닥은 1유닛에 24.98줄, 벽은 20줄 = 재질 1도트가 화면 1도트(카메라가 도트 격자에 맞춰 움직임). 전엔 바닥 32도트가 25줄·벽 32도트가 20줄로 줄어 줄이 빠지고 겹쳤다(같은 1도트가 1~3화소).
+  edge_blend·macro_tint 덩이도 화면 도트로. 빛 판(pixel_light)은 dot_blk(= 버퍼 화소/그림 도트, pixel_view.sync)마다 도트 첫 화소 깊이로 잼(사물 가장자리처럼 깊이가 크게 다르면 제 화소) —
+  몬스터 촘촘한 도트 때문에 버퍼가 도트의 절반이라 빛·그림자가 도트보다 잘게 얼룩지던 것. 눕힌 키트 판(바닥 그림)은 아직 32 → 25줄(D단계).
   바위 벽(2026-12-20): art.ruin_walls "rock"이면 벽 칸 높이 = 둘레 바닥 + 1.5 + 0.8·min(d−1,3) + 칸 흔들기 0~0.7(d = 열린 칸까지 4방 BFS 거리, 8방 이웃으로 씨앗), 맨 아래 줄은 낮게. 윗면 d≥2 이끼(moss)·아니면 rock_top, 절벽 종류 n(흔들림 받음). terrain_ruin.rock_h — map_surround._vis_top도 같이 씀.
   art.ruin_walls_built(재질 목록): 그 재질 벽은 바위 대신 쌓은 돌(terrain_ruin.is_rock — 거리 BFS도 바위 칸끼리만). 유적 소품 pier(버팀벽 {x,z,h,rot,broken}), tower s(가로 크기).
   물 색 맵은 물·깊은 물이 맞닿은 곳을 물가로 치지 않는다(overlay — 둘째로 센 표면도 물이면 margin을 넓힘; 강 가운데 밝은 테 줄).

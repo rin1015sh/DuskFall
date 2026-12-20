@@ -26,6 +26,8 @@ uniform bool dark_on = false;
 uniform sampler2D dark_tex : filter_linear, repeat_disable;
 uniform vec2 dark_size = vec2(1.0);
 
+// 화면 세로(아래 +) 방향의 세계 벡터: 높이 1 = 위로 cos(PITCH) 0.625, 남쪽 1 = 아래로 sin(PITCH) 0.780625(view3d.PITCH = acos 0.625)
+const vec3 SCR_V = vec3(0.0, -0.625, 0.780625);
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -49,7 +51,7 @@ float vnoise(vec2 p) {
 // 넓은 얼룩(2026-12-20): 8칸마다 되풀이되는 재질 무늬가 안 보이게 세계 좌표 큰 얼룩으로 밝기·색을 조금씩 — 도트 4개 덩이로 끊는다
 uniform float macro_k = 0.09;
 vec3 macro_tint(vec3 w) {
-	vec2 p = floor(w.xz * 8.0) / 8.0;
+	vec2 p = floor(vec2(w.x, dot(w, SCR_V)) * 8.0) / 8.0;  // 화면 도트 4개 덩이
 	float a = vnoise(p / 9.0) * 0.65 + vnoise(p / 23.0 + 17.0) * 0.35;
 	float b = vnoise(p / 13.0 + 41.0);
 	return vec3(1.0) + macro_k * ((a - 0.5) * 2.0 * vec3(1.0) + (b - 0.5) * vec3(0.5, 0.2, -0.6));
@@ -68,14 +70,17 @@ void fragment() {
 	}
 	vec3 an = abs(n);
 	vec2 uv;
+	// 도트 격자 투영(2026-12-20 그래픽 재정립 A): 재질을 카메라 보는 방향으로 비춘다 — 가로 = 세계 x, 세로 = 화면 세로(SCR_V · 세계).
+	// 바닥(25줄/유닛)·벽(20줄/유닛) 모두 재질 1도트 = 화면 1도트(카메라는 도트 격자에 맞춰 움직인다). 전: 위 = xz, 옆 = xy 투영이라
+	// 바닥 32도트가 25줄, 벽 32도트가 20줄로 줄며 줄이 빠지고 겹쳐(같은 1도트가 1~3화소) 무늬가 들쭉날쭉했다.
+	float sv = dot(wpos, SCR_V);
 	if (uv_mode == 1) uv = UV;
-	else if (an.y > 0.55) uv = wpos.xz / tex_units;
-	else if (an.x > an.z) uv = vec2(wpos.z, -wpos.y) / tex_units;
-	else uv = vec2(wpos.x, -wpos.y) / tex_units;
+	else if (an.x > an.z && an.y < 0.55) uv = vec2(wpos.z, sv) / tex_units;  // 동서를 보는 면(거의 옆으로 보임)
+	else uv = vec2(wpos.x, sv) / tex_units;
 	vec4 c = texture(tex, uv);
 	if (c.a < 0.5) discard;
 	if (edge_blend) {
-		vec2 q = floor(wpos.xz * 32.0 / 3.0);
+		vec2 q = floor(vec2(wpos.x, dot(wpos, SCR_V)) * 32.0 / 3.0);  // 화면 도트 3개 덩이
 		float nse = h2(q);
 		vec2 big = wpos.xz * 1.3;
 		float lo = sin(big.x * 2.1 + sin(big.y * 1.7) * 1.5) * 0.5 + 0.5;

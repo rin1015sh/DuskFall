@@ -48,6 +48,7 @@ uniform float normal_k = 1.0;  // 면 방향 빛 세기(0 = 끔, 비교 --normal
 // 빛 2단계(2026-12-12): 맞닿은 그림자(ao_k — 벽 밑·발밑·소품 밑 접지 어둠), 반사광(bounce_k — 빛 받은 바닥이 옆 벽·인형을 비춤)
 uniform float ao_k = 0.55;
 uniform float bounce_k = 0.32;
+uniform int dot_blk = 1;  // 그림 1도트 = 버퍼 몇 화소(pixel_view.sync)
 uniform float px_unit = 64.0;  // 깊이 그림 화소 / 세계 1유닛(pixel_view.sync)
 uniform vec3 shade_ao = vec3(0.55, 0.53, 0.72);  // 맞닿은 그림자 색(푸른 보라 — 검정 아님)
 uniform vec3 bounce_tint = vec3(0.86, 0.72, 0.52);  // 반사광 색 = 빛 × 흙·풀 바닥 색(dusk_palette earth 쪽)
@@ -156,10 +157,21 @@ vec3 glow_soft(vec2 p) {
 }
 
 void fragment() {
-	float d = texture(depth_tex, SCREEN_UV).r;
+	// 그림 도트 격자로 끊기(2026-12-20 그래픽 재정립 A): 버퍼는 몬스터 촘촘한 도트 때문에 그림 1도트 = dot_blk화소 —
+	// 빛·그림자·맞닿은 그림자·깊이 어둠을 화소마다 재면 도트보다 잘게 얼룩진다. 도트의 첫 화소 깊이로 재고, 그 도트 안에서
+	// 깊이가 크게 다른 화소(사물 가장자리)만 제 깊이로.
+	vec2 suv = SCREEN_UV;
+	if (dot_blk > 1) {
+		vec2 vs = vec2(textureSize(depth_tex, 0));
+		vec2 uvc = (floor(FRAGCOORD.xy / float(dot_blk)) * float(dot_blk) + 0.5) / vs;
+		if (abs(texture(depth_tex, uvc).r - texture(depth_tex, SCREEN_UV).r) < 0.0005) {
+			suv = uvc;
+		}
+	}
+	float d = texture(depth_tex, suv).r;
 	vec3 outc = mode == 0 ? vec3(1.0) : vec3(0.0);
 	if (on && d < 0.99999) {
-		vec3 ndc = vec3(SCREEN_UV, d) * 2.0 - 1.0;
+		vec3 ndc = vec3(suv, d) * 2.0 - 1.0;
 		vec4 v = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
 		v /= v.w;
 		vec3 w = (INV_VIEW_MATRIX * v).xyz;
@@ -172,7 +184,7 @@ void fragment() {
 		vec3 dirs = vec3(0.0);  // x·y = 무게 곱한 합, z = 무게 합
 		vec3 nrm = vec3(0.0, 1.0, 0.0);
 		if ((lamp_n > 0 && normal_k > 0.0) || ao_k > 0.0 || bounce_k > 0.0) {
-			nrm = normal_at(SCREEN_UV, d, w, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
+			nrm = normal_at(suv, d, w, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
 		}
 		if (lamp_n > 0 && normal_k > 0.0) {
 			for (int k = 0; k < 16; k++) {
@@ -200,7 +212,7 @@ void fragment() {
 				// 바닥(위를 보는 면)에만 — 세운 그림(천막·인형 판)이 제 몸을 가리지 않게
 				// (세운 그림은 카메라를 보고 서 있어 노멀 y ≈ 0.78 — 바닥은 0.9 넘는 면만)
 				float flo = smoothstep(0.88, 0.96, nrm.y);
-				float ao = flo > 0.0 ? contact_ao(SCREEN_UV, w, nrm, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX) * flo : 0.0;
+				float ao = flo > 0.0 ? contact_ao(suv, w, nrm, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX) * flo : 0.0;
 				outc *= mix(vec3(1.0), shade_ao, ao * ao_k);
 			}
 			if (elev.z > 0.0) {
@@ -250,7 +262,7 @@ void fragment() {
 		}
 	}
 	if (mode == 0) {
-		float r = distance(SCREEN_UV, vec2(0.5));
+		float r = distance(suv, vec2(0.5));
 		outc *= 1.0 - vignette * smoothstep(0.42, 0.78, r);
 	}
 	ALBEDO = outc;

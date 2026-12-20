@@ -435,3 +435,14 @@ func test_surround_biomes_more() -> void:
 		for key: String in ["wall", "low", "far"]:
 			for row: Array in MapView.SURROUND_BIOMES[b][key]:
 				assert_true(kit.has(String(row[0])), "%s %s %s" % [b, key, row[0]])
+
+
+## 도트 격자(2026-12-20 그래픽 재정립 A): 유적 재질은 화면 세로 방향 투영(SCR_V = 화면 아래 단위 벡터 — 바닥·벽 모두 재질 1도트 = 화면 1도트),
+## 빛 판은 그림 도트(dot_blk 화소) 단위로 잰다.
+func test_dot_grid_projection() -> void:
+	var p := 0.8956648938  # view3d.PITCH
+	assert_true(absf(cos(p) - 0.625) < 1e-6 and absf(sin(p) - 0.780625) < 1e-6, "SCR_V 성분 = cos·sin PITCH")
+	var rt: String = (load("res://scenes/battle/ruin_terrain.gdshader") as Shader).code
+	assert_true(rt.contains("SCR_V = vec3(0.0, -0.625, 0.780625)") and rt.contains("dot(wpos, SCR_V)"), "재질 화면 세로 투영")
+	var lt: String = (load("res://scenes/battle/pixel_light.gdshader") as Shader).code
+	assert_true(lt.contains("uniform int dot_blk"), "빛 판 도트 단위")

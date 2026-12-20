@@ -478,7 +478,8 @@ func sync() -> void:
 	cam.transform = sn["xform"]
 	cam.size = lo.y * step / blk
 	for m in _light_mats:
-		m.set_shader_parameter("px_unit", float(lo.y * ss) / cam.size)  # 깊이 그림 화소 / 세계 1유닛(맞닿은 그림자 반지름)
+		m.set_shader_parameter("px_unit", float(lo.y * ss) / cam.size)
+		m.set_shader_parameter("dot_blk", blk * ss)  # 깊이 그림 화소 / 세계 1유닛(맞닿은 그림자 반지름)
 	cam.near = source.near
 	cam.far = source.far
 	var full := Vector2(lo) * bpx
