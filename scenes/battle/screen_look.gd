@@ -12,6 +12,7 @@ const LOOKS := {
 	"ruin": {
 		"outline": true,
 		"grade": 0.0,
+		"kit_tone": Vector4(1.0, 0.6, 1.05, 0.0),  # 키트 판 색 맞춤(밝기·감마·채도 — kit_tone.gdshaderinc, 2026-12-20)
 		"post": {"pull_k": 0.42, "snap_k": 0.0, "contrast": 1.08, "saturation": 1.08, "bloom_k": 0.3},
 		"pull_palette": RUIN_PALETTE,
 		"light": {"shade": Vector3(0.5, 0.58, 0.62), "shade_ao": Vector3(0.5, 0.56, 0.6), "bounce_tint": Vector3(0.72, 0.74, 0.64),

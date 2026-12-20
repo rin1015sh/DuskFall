@@ -57,6 +57,11 @@ pointing/emulate_touch_from_mouse=false
 
 [shader_globals]
 
+kit_tone={
+"type": "vec4",
+"value": Vector4(1, 1, 1, 0)
+}
+
 view_box={
 "type": "vec4",
 "value": Vector4(0, 0, -1, -1)

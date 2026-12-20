@@ -116,6 +116,7 @@ func setup(main_camera: Camera3D) -> void:
 	ScreenLook.apply_post(_post, lk)
 	ScreenLook.apply_light(_light_mats, lk)
 	ScreenLook.apply_line(_line, lk)
+	RenderingServer.global_shader_parameter_set("kit_tone", lk.get("kit_tone", Vector4(1, 1, 1, 0)))  # 키트 판 색 맞춤(kit_tone.gdshaderinc)
 	if float(lk["grade"]) >= 0.0 and grade_override < 0.0:
 		grade_override = float(lk["grade"])
 	layer.add_child(rect)
@@ -513,3 +514,4 @@ func _sync_tail(blk: int) -> void:
 	if _line != null:
 		_line.set_shader_parameter("ss", float(ss * blk))  # 외곽선 두께 = 그림 1도트
 		_line.set_shader_parameter("depth_range", cam.far - cam.near)
+

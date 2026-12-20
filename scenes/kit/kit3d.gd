@@ -96,6 +96,8 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED  # 반투명 패스 — 깊이를 쓰지 않아 화면 외곽선이 붙지 않는다(잘라 내기는 깊이를 쓴다)
 	if GLOWING.has(id) and not flat:
 		_add_glow(sprite)
+	elif not flat:
+		_add_stand(sprite, no_line)
 	# 가운데 정렬한 판을 옮겨 원점(발) 픽셀이 노드 위치에 오게 한다
 	var cx := (o.x - w * 0.5) if flip else (w * 0.5 - o.x)
 	sprite.position = Vector3(cx, o.y - h * 0.5 + float(opts.get("up", 0.0)) * kit.px, 0.0) * ps
@@ -201,6 +203,37 @@ static func _add_glow(sp: SpriteBase3D) -> void:
 	sp.material_override = _mats[key]
 
 
+## 서 있는 판 재질(prop.gdshader — 키트 판 색 맞춤 kit_tone이 든 판 셰이더, 2026-12-20): 표준 재질로는 화면 마감 묶음에 따라 판 색을 맞출 수 없었다.
+## 잘라 내기 판(외곽선 붙음)은 불투명 부분 깊이(depth_prepass_alpha), 외곽선 없는 판은 깊이 안 씀.
+static var _never_shader: Shader
+
+
+static func _add_stand(sp: SpriteBase3D, no_line: bool) -> void:
+	var tex: Texture2D = null
+	if sp is Sprite3D:
+		tex = (sp as Sprite3D).texture
+	elif sp is AnimatedSprite3D:
+		var sf := (sp as AnimatedSprite3D).sprite_frames
+		if sf != null and sf.get_frame_count(&"default") > 0:
+			tex = sf.get_frame_texture(&"default", 0)
+	if tex is AtlasTexture:
+		tex = (tex as AtlasTexture).atlas
+	if tex == null:
+		return
+	var kind := "never" if no_line else "prepass"
+	var key := "stand:%d:%s" % [tex.get_rid().get_id(), kind]
+	if not _mats.has(key):
+		if _never_shader == null:
+			_never_shader = Shader.new()
+			_never_shader.code = PROP_SHADER.code.replace("depth_prepass_alpha", "depth_draw_never")
+		var m := ShaderMaterial.new()
+		m.shader = _never_shader if no_line else PROP_SHADER
+		m.set_shader_parameter("texture_albedo", tex)
+		m.set_meta("stand_kind", kind)
+		_mats[key] = m
+	sp.material_override = _mats[key]
+
+
 ## 빛 단계 어둠·색 입히기(그림 판에) — 맵 소품 투명도(meta "alpha", 2026-12-19)는 지킨다
 static func tint(holder: Node3D, col: Color) -> void:
 	var s: Variant = holder.get_meta("sprite", null)
@@ -260,6 +293,8 @@ static func _batch_info(s: Sprite3D) -> Dictionary:
 		if m.shader == CAST_SHADER:
 			out["kind"] = "cast"
 			out["strength"] = float(m.get_shader_parameter("strength"))
+		elif m.has_meta("stand_kind"):
+			out["kind"] = String(m.get_meta("stand_kind"))  # 서 있는 판 재질(_add_stand) — 묶음 셰이더도 같은 판 셰이더
 		else:
 			return {}
 	elif s.alpha_cut == SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS:

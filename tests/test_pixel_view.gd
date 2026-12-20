@@ -119,10 +119,27 @@ func test_no_wind_sway() -> void:
 		for id: String in ["bush", "tree_broadleaf", "tree_pine"]:
 			var n: Node3D = Kit3D.make(kit, id, "a")
 			var sp: Variant = n.get_meta("sprite", null)
-			assert_true(sp is Sprite3D and (sp as Sprite3D).material_override == null, "%s 흔들림 없음(%s)" % [id, dir])
+			# 서 있는 판 재질은 판 셰이더(prop.gdshader — 키트 색 맞춤, 2026-12-20)뿐: 흔들림 없음
+			var mo: Variant = (sp as Sprite3D).material_override if sp is Sprite3D else null
+			assert_true(sp is Sprite3D and (mo == null or ((mo as ShaderMaterial).shader == Kit3D.PROP_SHADER and not (mo as ShaderMaterial).shader.code.contains("TIME"))), "%s 흔들림 없음(%s)" % [id, dir])
 			n.free()
 	DK.art_dir = old_dir
 	assert_false(ResourceLoader.exists("res://scenes/kit/sway.gdshader"), "흔들림 셰이더 없음")
+
+
+## 키트 판 색 맞춤(2026-12-20): 서 있는 판은 판 셰이더(kit_tone 포함), 화면 마감 ruin은 어두운 쪽을 들어 올림, dusk는 그대로
+func test_kit_tone() -> void:
+	var Kit3D := preload("res://scenes/kit/kit3d.gd")
+	var DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
+	var n: Node3D = Kit3D.make(DungeonKit.open(), "tent", "canvas")
+	var mo := (n.get_meta("sprite") as Sprite3D).material_override as ShaderMaterial
+	assert_true(mo != null and mo.shader == Kit3D.PROP_SHADER, "천막 = 판 셰이더")
+	assert_true(Kit3D.PROP_SHADER.code.contains("kit_tone_of"), "판 셰이더에 색 맞춤")
+	n.free()
+	var SL := preload("res://scenes/battle/screen_look.gd")
+	var t: Vector4 = SL.get_look("ruin")["kit_tone"]
+	assert_true(t.y < 1.0 and t.x >= 1.0, "ruin: 어두운 쪽 들어 올림")
+	assert_false(SL.get_look("dusk").has("kit_tone"), "dusk: 그대로")
 
 
 ## 폐허 벽: 높이 배율은 0.3~1(무너진 홈 포함), 칸마다 같은 값(매번 같은 모양), 윗면 그림이 있다.

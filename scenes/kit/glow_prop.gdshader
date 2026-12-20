@@ -4,6 +4,7 @@ shader_type spatial;
 // 판 색(빛 단계 어둠) = 정점 색(Sprite3D modulate). 움직이는 판(AnimatedSprite3D)도 조각들이 한 시트라 UV 그대로 맞다.
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
 #include "res://scenes/battle/view_clip.gdshaderinc"
+#include "res://scenes/kit/kit_tone.gdshaderinc"
 
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform float body_dark = 0.72;
@@ -19,6 +20,6 @@ void fragment() {
 	if (!flame && c.a > 0.5) {
 		c.rgb *= body_dark * vec3(0.94, 0.97, 1.06);
 	}
-	ALBEDO = c.rgb * COLOR.rgb;
+	ALBEDO = kit_tone_of(c.rgb) * COLOR.rgb;
 	ALPHA = c.a * COLOR.a;
 }
