@@ -80,8 +80,9 @@ void fragment() {
 	vec4 c = texture(tex, uv);
 	if (c.a < 0.5) discard;
 	if (edge_blend) {
-		vec2 q = floor(vec2(wpos.x, dot(wpos, SCR_V)) * 32.0 / 3.0);  // 화면 도트 3개 덩이
-		float nse = h2(q);
+		// 경계 모양(2026-12-20): 화면 도트 3개 네모 덩이(h2)는 계단처럼 각져 보였다 → 1도트 격자 위 값 잡음 두 겹(5·2도트) + 아주 조금 1도트 거칠기
+		vec2 q = floor(vec2(wpos.x, dot(wpos, SCR_V)) * 32.0);
+		float nse = vnoise(q / 5.0) * 0.62 + vnoise(q / 2.0 + 31.0) * 0.26 + h2(q) * 0.12;
 		vec2 big = wpos.xz * 1.3;
 		float lo = sin(big.x * 2.1 + sin(big.y * 1.7) * 1.5) * 0.5 + 0.5;
 		if (COLOR.a < mix(nse, lo, 0.5) * 0.9 + 0.05) discard;

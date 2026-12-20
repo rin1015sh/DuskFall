@@ -57,6 +57,10 @@ pointing/emulate_touch_from_mouse=false
 
 [shader_globals]
 
+dot_px={
+"type": "float",
+"value": 1.0
+}
 kit_tone={
 "type": "vec4",
 "value": Vector4(1, 1, 1, 0)

@@ -13,7 +13,7 @@ void fragment() {
 	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
 		discard;
 	}
-	vec4 c = texture(texture_albedo, UV);
+	vec4 c = texture(texture_albedo, dot_uv(UV, FRAGCOORD.xy));
 	float mx = max(max(c.r, c.g), c.b);
 	float sat = mx - min(min(c.r, c.g), c.b);
 	bool flame = (sat > 0.32 && mx > 0.55 && c.r >= c.b) || mx > 0.8;  // 불꽃 가운데 흰빛도 불꽃

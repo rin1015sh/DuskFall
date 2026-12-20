@@ -8,3 +8,16 @@ vec3 kit_tone_of(vec3 c) {
 	float l = dot(t, vec3(0.299, 0.587, 0.114));
 	return clamp(mix(vec3(l), t, kit_tone.z), 0.0, 1.0);
 }
+
+// 도트 맞춤 표본(2026-12-20 그래픽 재정립): 화면 도트(dot_px 화소 묶음 — pixel_view가 넣는 전역 값) 가운데에서 한 번만 그림을 읽는다.
+// 눕힌 판(바닥 그림)은 그림 32줄이 화면 25도트에 들어가 같은 그림 도트가 반 도트·한 도트로 섞여 대각선이 들쭉날쭉했다 —
+// 이제 화면 도트 하나 = 그림 색 하나(줄이 빠지는 것은 남지만 반 도트는 없다). 서 있는 판도 같은 규칙(이미 맞으면 그대로).
+global uniform float dot_px;
+
+vec2 dot_uv(vec2 uv, vec2 fc) {
+	if (dot_px <= 1.0) {
+		return uv;
+	}
+	vec2 d = (floor(fc / dot_px) + 0.5) * dot_px - fc;
+	return uv + dFdx(uv) * d.x + dFdy(uv) * d.y;
+}

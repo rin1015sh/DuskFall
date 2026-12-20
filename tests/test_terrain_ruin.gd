@@ -198,3 +198,35 @@ func test_env_textures_size() -> void:
 		assert_true(tex != null, k)
 		assert_eq(tex.get_width(), 256, k)
 		assert_eq(tex.get_height(), 256, k)
+
+
+## 재질 경계(2026-12-20): 위 겹만 사라지고 밑깔개는 맞닿은 이웃 재질 — 흙·판석 경계에 초록 풀 띠가 끼지 않는다.
+func test_ruin_blend_underlay_is_neighbour() -> void:
+	assert_eq(TerrainRuin.under_key({"dirt": 2, "grass": 1}), "dirt")
+	assert_eq(TerrainRuin.under_key({"dirt": 1, "grass": 1}), "grass", "같으면 풀")
+	assert_eq(TerrainRuin.under_key({}), "grass")
+	assert_true(TerrainRuin._rank("flag") > TerrainRuin._rank("dirt") and TerrainRuin._rank("dirt") > TerrainRuin._rank("grass"))
+
+
+## 바위 벽 윗면 높이: 이웃 칸끼리 대개 같은 단(칸마다 따로 흔들던 모자이크 아님).
+func test_ruin_rock_tops_grouped() -> void:
+	var rows: Array = []
+	for y in 12:
+		rows.append("############")
+	rows.append("............")
+	var g := make_grid(rows, "grass")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "ruin_walls": "rock"}})
+	var rt: RefCounted = view.ruin_t
+	var same := 0
+	var all := 0
+	for y in range(0, 8):
+		for x in 11:
+			all += 1
+			if is_equal_approx(rt.rock_h(Vector2i(x, y)), rt.rock_h(Vector2i(x + 1, y))):
+				same += 1
+	assert_true(same * 2 > all, "가로 이웃 절반 넘게 같은 높이(%d/%d)" % [same, all])

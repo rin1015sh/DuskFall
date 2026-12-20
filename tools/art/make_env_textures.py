@@ -37,11 +37,11 @@ def pal(*cs):
 
 # 재질 팔레트(번호 = 쓰임). 단계 차이를 작게 — 넓은 면이 조용하도록
 P = {
-    "flag": pal("#535b53", "#77806f", "#848b7a", "#5c6f36", "#4b5d2e", "#6a6f63"),     # 틈·바탕·밝은 돌·이끼·이끼 그늘·금 둘레
-    "cobble": pal("#4b4741", "#6d695f", "#7a766a", "#56663a", "#46552f", "#625e55"),
+    "flag": pal("#535b53", "#77806f", "#848b7a", "#68724a", "#5b6440", "#6a6f63"),     # 틈·바탕·밝은 돌·이끼·이끼 그늘·금 둘레
+    "cobble": pal("#4b4741", "#6d695f", "#7a766a", "#636a45", "#565c3c", "#625e55"),
     "rock_top": pal("#3a3e40", "#55595a", "#616462", "#4f6630", "#40552a", "#4b4f50"),
     "grass": pal("#3b4b26", "#4a5a2b", "#53642f", "#5b6c33", "#6d7d3a", "#86944a", "#b8a65a", "#a77a6a"),  # 그늘·어두운 덩이·바탕·밝은 덩이·날·끝·꽃1·꽃2
-    "grass_dry": pal("#6b5f31", "#857840", "#918346", "#9d8e4c", "#ad9d56", "#c2b06a", "#5f6e33", "#535f2d"),  # … 초록 덩이·초록 그늘
+    "grass_dry": pal("#6b5f31", "#857840", "#918346", "#9d8e4c", "#ad9d56", "#c2b06a", "#7f8440", "#737839"),  # … 초록 덩이·초록 그늘
     "moss": pal("#2f4426", "#3e5329", "#465e2e", "#4d6631", "#5c7737", "#6f8a40", "#a49a58", "#000000"),
     "dirt": pal("#46392c", "#564736", "#5e4e3a", "#665540", "#8a7a5e", "#77664c", "#4e4032"),  # 그늘·어두운·바탕·밝은·자갈 위·자갈·자갈 그늘
     "rock": pal("#2b2e31", "#3c4043", "#4a4e50", "#55585a", "#666866", "#43474a"),  # 틈·그늘·바탕·밝은·턱 빛·풍화
@@ -140,7 +140,52 @@ def paint(lv, p):
     return p[np.clip(lv, 0, len(p) - 1)]
 
 
+# 바닥 재질 색 맞춤(2026-12-20 사용자: 잔디와 몇몇 바닥의 명도·채도 차이가 인위적) — 재질마다 그림 전체 평균을
+# 한 흙빛 계단 위 목표(Oklab 밝기 L·채도 C·색상 h)로 옮기고, 안쪽 명암 폭은 k배(덩이 구조는 그대로).
+# 이웃하는 바닥끼리 밝기 차 0.05 안, 채도는 풀 쪽만 조금 높게 — 자연의 땅은 재질이 바뀌어도 밝기보다 색상이 먼저 바뀐다.
+TARGET = {
+    "grass": (0.48, 0.066, 120, 1.0), "grass_dry": (0.525, 0.064, 104, 0.8), "moss": (0.46, 0.06, 125, 1.0),
+    "dirt": (0.455, 0.042, 78, 0.7), "flag": (0.55, 0.026, 118, 0.9), "cobble": (0.52, 0.022, 95, 0.95),
+}
+
+
+def _lin(c):
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def _srgb(l):
+    l = np.clip(l, 0, 1)
+    return np.where(l <= 0.0031308, l * 12.92, 1.055 * l ** (1 / 2.4) - 0.055)
+
+
+_M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]])
+_M2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099], [0.0259040371, 0.7827717662, -0.8086757660]])
+
+
+def to_lab(rgb):
+    return np.cbrt(_lin(rgb / 255.0) @ _M1.T) @ _M2.T
+
+
+def from_lab(lab):
+    return _srgb((lab @ np.linalg.inv(_M2).T) ** 3 @ np.linalg.inv(_M1).T) * 255.0
+
+
+def harmonize(name, rgb):
+    if name not in TARGET:
+        return rgb
+    tl, tc, th, k = TARGET[name]
+    lab = to_lab(rgb.reshape(-1, 3).astype(np.float64))
+    m = lab.mean(0)
+    lab[:, 0] = tl + (lab[:, 0] - m[0]) * k
+    tgt_ab = np.array([np.cos(np.radians(th)), np.sin(np.radians(th))]) * tc
+    cm = np.hypot(m[1], m[2])
+    sc = tc / max(cm, 1e-4)
+    lab[:, 1:] = (lab[:, 1:] - m[1:]) * min(sc, 1.2) * 0.85 + tgt_ab  # 안쪽 색 차이는 조금 줄여서
+    return np.clip(np.round(from_lab(lab)), 0, 255).reshape(rgb.shape)
+
+
 def save(name, rgb, sheet):
+    rgb = harmonize(name, rgb)
     Image.fromarray(rgb.astype(np.uint8), "RGB").convert("RGBA").save(os.path.join(OUT, name + ".png"))
     sheet.append((name, rgb))
 
@@ -302,8 +347,8 @@ def moss(sheet):
 def dirt(sheet):
     p = P["dirt"]
     lv = blobs(61, 3, (0.32, 0.7)) + 1
-    damp = blobs(65, 9, (0.82,), rough=3.0) > 0  # 중간 크기 어두운 얼룩(밟힌·젖은 곳)
-    lv = np.where(damp & (lv >= 2), lv - 1, lv)
+    damp = blobs(65, 14, (0.86,), rough=3.0) > 0  # 작은 어두운 얼룩(밟힌·젖은 곳) — 크면 칸 경계에서 곧게 잘린 어두운 판으로 보였다(2026-12-20)
+    lv = np.where(damp & (lv == 3), 2, lv)  # 밝은 덩이만 한 단계(바탕보다 어두워지지 않게)
     lv = ticks(lv, 66, 0.015, 1, (lv >= 1) & (lv <= 2), zone_cut=0.5)
     rng = np.random.default_rng(62)
     placed = 0

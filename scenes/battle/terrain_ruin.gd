@@ -171,12 +171,24 @@ func rock_h(c: Vector2i) -> float:
 		return _rock_memo[c]
 	var base := V.wall_base(grid, c)
 	var d := int(_rock_d.get(c, 4))
-	var jit := fposmod(sin(float(c.x) * 12.9898 + float(c.y) * 78.233) * 43758.5453, 1.0)
+	# 칸마다 따로 흔들면(옛 해시) 바위 윗면이 칸 크기 조각 모자이크로 자글거렸다(2026-12-20) — 3칸 크기 부드러운 잡음을
+	# 0.35 단으로 끊어 이웃 칸끼리 같은 높이(2~4칸 턱)로 묶는다
+	var jit := floorf(_smooth3(c) * 2.0 + 0.5) / 2.0
 	var h := base + 1.5 + 0.8 * float(mini(d - 1, 3)) + jit * 0.7
 	if c.y == grid.size.y - 1:
 		h = base + 0.6 + jit * 0.3  # 맨 아래 줄 — 화면 앞이라 낮게
 	_rock_memo[c] = h
 	return h
+
+
+## 칸 좌표 값 잡음(3칸 크기, 0~1 — 매번 같음)
+func _smooth3(c: Vector2i) -> float:
+	var p := Vector2(c) / 3.0
+	var i := p.floor()
+	var f := p - i
+	f = f * f * (Vector2(3, 3) - 2.0 * f)
+	var h := func(q: Vector2) -> float: return fposmod(sin(q.x * 12.9898 + q.y * 78.233) * 43758.5453, 1.0)
+	return lerpf(lerpf(h.call(i), h.call(i + Vector2(1, 0)), f.x), lerpf(h.call(i + Vector2(0, 1)), h.call(i + Vector2(1, 1)), f.x), f.y)
 
 
 func top_key(c: Vector2i) -> String:
@@ -412,20 +424,47 @@ func _top(c: Vector2i) -> void:
 	var hc := top_h(c)
 	var fade := [false, false, false, false]  # -x +x -z +z
 	var any := false
+	var under := {}  # 밑깔개 후보(사라지는 변 너머 재질 → 변 수)
 	if key != "grass" and key != "sand":
 		var os := [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 		for i in 4:
 			var n: Vector2i = c + (os[i] as Vector2i)
-			if grid.in_bounds(n) and is_equal_approx(floor_h(n), hc) and top_key(n) != key and top_key(n) != "sand" and not _stairs.has(n):
+			if grid.in_bounds(n) and is_equal_approx(floor_h(n), hc) and _rank(top_key(n)) < _rank(key) and not _stairs.has(n):
 				fade[i] = true
 				any = true
+				under[top_key(n)] = int(under.get(top_key(n), 0)) + 1
 	if not any and _uniform9(c):
 		var w := Color.WHITE
 		_quad(key, Vector3(c.x, hc, c.y), Vector3(c.x + 1, hc, c.y), Vector3(c.x + 1, hc, c.y + 1), Vector3(c.x, hc, c.y + 1), Vector3.UP, [w, w, w, w])
 		return
 	if any:
-		_top_quads(c, hc - 0.005, "grass", [false, false, false, false])
-	_top_quads(c, hc, key + ("_blend" if any else ""), fade)
+		# 밑깔개는 제 높이, 사라지는 겹을 살짝 올린다(2026-12-20): 밑깔개를 내리면(−0.005) 안 사라지는 이웃과 화면에서 1화소 틈이 나 배경이 비쳤다
+		_top_quads(c, hc, under_key(under), [false, false, false, false])
+	_top_quads(c, hc + (0.004 if any else 0.0), key + ("_blend" if any else ""), fade)
+
+
+## 재질 겹 순서: 위 겹(큰 수)만 맞닿은 변에서 덩이 모양으로 사라지고 아래 겹이 밑에서 이어진다 — 둘 다 사라지면
+## 서로 밑깔개가 칸 경계에서 곧은 줄로 맞물렸다(2026-12-20)
+const LAYER_RANK := {"grass": 0, "sand": 0, "grass_dry": 1, "moss": 2, "dirt": 3, "rock_top": 4, "cobble": 5, "flag": 6}
+
+
+static func _rank(k: String) -> int:
+	return int(LAYER_RANK.get(k, 3))
+
+
+## 사라지는 가장자리 밑에 깔 재질 = 맞닿은 이웃 재질 중 가장 많은 것(2026-12-20 — 늘 풀이던 때는 흙·마른 풀·판석 경계에
+## 세 번째 색(초록 풀) 띠가 끼어 인위적이었다). 같으면 풀 쪽(경계가 풀로 녹아드는 편이 자연스럽다), 그다음 이름 순(늘 같은 결과).
+static func under_key(under: Dictionary) -> String:
+	var best := "grass"
+	var bn := 0
+	var keys := under.keys()
+	keys.sort()
+	for k: String in keys:
+		var n := int(under[k])
+		if n > bn or (n == bn and k == "grass"):
+			best = k
+			bn = n
+	return best
 
 
 func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:

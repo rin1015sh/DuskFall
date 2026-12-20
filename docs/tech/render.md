@@ -15,7 +15,7 @@
   절벽 위·아래 풀·바위 자동 장식(`art.cliff_decor`), 오르기 지점 절벽 면에 사다리(`art.climb_art`). 비탈은 이어진 칸 높이를 넓게 평균해 곧고 완만하게 그리고,
   캐릭터·소품·하이라이트는 그려진 바닥(map_view.ground_at)에 선다. 규칙 높이는 칸 정수 그대로. 그림자는 서남서 높은 햇빛 하나로(드리운 그림자·면 음영 — terrain_natural.SUN (-0.6, 0.72, 0.3), 2026-12-19 북서에서 바꿈. 지형 그늘·벽 그림자(map_light)·소품 드리운 그림자(kit3d.set_cast_transform)·장식 모두 이 상수를 읽음 — 바꾸면 tools/bake_terrain.gd로 다시 굽기, 소스가 바뀌면 옛 .bin을 먼저 지움).
   유적 지형(맵 `art.terrain: "ruin"`, 2026-12-19 — scenes/battle/terrain_ruin.gd, 유적 실험실 견본 6): 규칙 높이는 블록 지형 그대로(ground_at = 칸 높이, 계단만 비탈), 그림은
-  윗면 칸을 3×3으로 나눠 공유 잡음으로 가로 흔들고(AMP 0.18) 꼭짓점 둘레 가장 높은 칸이 하나·셋이면 모서리를 0.3 깎음, 높은 이웃 밑 그늘(정점 색), 다른 재질 이웃 쪽 가장자리는 풀 밑깔개 위에 덩이 모양으로 잘라 섞음(edge_blend).
+  윗면 칸을 3×3으로 나눠 공유 잡음으로 가로 흔들고(AMP 0.18) 꼭짓점 둘레 가장 높은 칸이 하나·셋이면 모서리를 0.3 깎음, 높은 이웃 밑 그늘(정점 색), 다른 재질 이웃 쪽 가장자리는 덩이 모양으로 잘라 섞음(edge_blend — 2026-12-20: 겹 순서 LAYER_RANK가 높은 재질만 사라지고 낮은 이웃은 그대로, 밑깔개 = 맞닿은 이웃 재질(under_key — 늘 풀이던 때는 흙·판석 경계에 초록 띠), 밑깔개는 제 높이·사라지는 겹 +0.004, 잘라 내는 모양 = 1도트 격자 값 잡음 5·2도트(옛 3도트 네모 덩이는 계단처럼 각짐)).
   절벽 종류 `art.ruin_cliff`(줄마다 n·m) — 없으면 박석·판석 윗면이면 쌓은 돌(m), 나머지 쪼개진 바위 기둥(n — 윗면 가장자리 꺾은선을 따라 판 2~3개, 앞뒤 들쭉·깎은 윗 모서리·중간 턱 이끼·풀 턱·담쟁이).
   계단 `art.ruin_stairs` [[x, y, "<"|">"|"^"|"v"(오르는 쪽)]] — 칸 높이 = 높은 쪽, 낮은 이웃까지 돌계단(규칙은 flags climb). 벽 칸은 쌓은 돌 기둥, 맵 밖은 OUT_DROP 4 낮은 낭떠러지, 북쪽 보는 면은 안 그림.
   재질 = 키트 바닥 id → 유적 재질(FLOOR_KEYS, `art.ruin_floor`가 덮어씀), 그림 assets/ruin_tex(make_ruin_textures.py --out). 덩어리마다 재질 키별 그물 "rt_<키>"(map_chunks._build_ruin_chunk), 재질 셰이더 ruin_terrain.gdshader:
@@ -28,6 +28,7 @@
   기존 맵 옮기기(4단계, 2026-12-19): tools/style_lab/ruin/dress_maps.py가 맵 JSON에 art.terrain ruin·art.water·art.ruin_build·막는 칸(art.ruin_block + flags impassable)을 쓴다 — 자리 점검은 tools/map_cells.gd 칸 글자(벽·막힘·물·오르기·물체·소품·생물 자리·맵 데이터가 쓰는 칸이면 멈춤). 잿개울 밖 맵은 대충 준 자리에서 가장 가까운 빈 평지 칸으로 붙인다(Snap — 둘레 1칸이 같은 높이, 길(=) 위는 안 됨, 다시 돌려도 같은 자리).
   옮긴 맵(2026-12-19): ashbrook_vale·fallen_watch·ember_road·vartan_march·amber_fields·house_of_evening·camp·hill_path. 자연 지형으로 남은 것은 시험 맵 forest_ford·terrain_presets_demo(자연 지형 테스트·굽기 테스트가 씀).
   키트 소품(어두운 돌)과 섞인 맵은 `art.ruin_prop_gain`(ashbrook 0.72)으로 소품 재질만 복제해 어둡게(mv._mats "rt_p_<키>" — 어둠·비침이 같이 찾음). 바닥 재질 그림은 256도트 = 8칸(재질 tex_units = 그림 폭/32 — 2칸마다 되풀이가 넓은 맵에서 칸 격자로 읽혔다), 바닥·벽 재질 9종(flag·cobble·grass·grass_dry·moss·dirt·rock_top·rock·masonry)은 tools/art/make_env_textures.py가 화면 도트 공간에서 그린다(2026-12-20 그래픽 재정립 B — 규칙 ART_DIRECTION 2절 11: 넓은 덩이 2~3단계·돌 명도 둘·틈 한 단계·풀 둔덕과 날 군집). 나머지 재질(잎·담쟁이·껍질·새긴 돌 등)은 make_ruin_textures.py.
+  도트 맞춤 표본(2026-12-20): 키트 판 셰이더(prop·glow_prop)는 화면 도트(전역 dot_px = pixel_view가 넣는 버퍼 화소/도트) 가운데에서 한 번만 그림을 읽는다(kit_tone.gdshaderinc dot_uv — UV 미분으로 옮김). 눕힌 판(바닥 그림 32줄 → 25도트)의 반 도트가 없어짐(깔개 세로 홀수 띠 24 → 0%).
   키트 소품 색 맞춤(2026-12-20): 서 있는 키트 판은 표준 재질 대신 판 셰이더(Kit3D._add_stand — prop.gdshader, 외곽선 없는 판은 depth_draw_never 짝)를 쓰고, 셰이더가 전역 값 `kit_tone`(scenes/kit/kit_tone.gdshaderinc — 밝기·감마·채도, project.godot [shader_globals])으로 색을 맞춘다.
   값은 screen_look 묶음 `kit_tone`(ruin (1.0, 0.6, 1.05) — 어두운 쪽만 들어 올림, dusk 없음 = 그대로)을 pixel_view가 넣는다. 묶음 그리기(_batch_info)는 재질 meta stand_kind로 같은 판 셰이더에 묶는다. 빛 내는 물건(glow_prop)도 같은 색 맞춤.
   선 빼기(2026-12-20): ruin 화면은 외곽선 끔. 눕힌 판(바닥 그림·드리운 그림자)은 판 셰이더 vertex에서 보는 방향으로 0.45 밀어(flat_push.gdshaderinc — 직교라 화면 자리 그대로) 흔든 유적 땅에 묻히지 않는다. 묶음 셰이더는 `// BATCH_EXPAND` 자리에 조각 표 펼침을 넣는다.
@@ -38,6 +39,7 @@
   edge_blend·macro_tint 덩이도 화면 도트로. 빛 판(pixel_light)은 dot_blk(= 버퍼 화소/그림 도트, pixel_view.sync)마다 도트 첫 화소 깊이로 잼(사물 가장자리처럼 깊이가 크게 다르면 제 화소) —
   몬스터 촘촘한 도트 때문에 버퍼가 도트의 절반이라 빛·그림자가 도트보다 잘게 얼룩지던 것. 눕힌 키트 판(바닥 그림)은 아직 32 → 25줄(남은 일).
   바위 벽(2026-12-20): art.ruin_walls "rock"이면 벽 칸 높이 = 둘레 바닥 + 1.5 + 0.8·min(d−1,3) + 칸 흔들기 0~0.7(d = 열린 칸까지 4방 BFS 거리, 8방 이웃으로 씨앗), 맨 아래 줄은 낮게. 윗면 d≥2 이끼(moss)·아니면 rock_top, 절벽 종류 n(흔들림 받음). terrain_ruin.rock_h — map_surround._vis_top도 같이 씀.
+    칸 흔들기는 3칸 크기 값 잡음(_smooth3)을 0.35 단으로 끊음 — 이웃 칸끼리 같은 턱(옛 칸마다 해시는 윗면이 칸 조각 모자이크).
   art.ruin_walls_built(재질 목록): 그 재질 벽은 바위 대신 쌓은 돌(terrain_ruin.is_rock — 거리 BFS도 바위 칸끼리만). 유적 소품 pier(버팀벽 {x,z,h,rot,broken}), tower s(가로 크기).
   물 색 맵은 물·깊은 물이 맞닿은 곳을 물가로 치지 않는다(overlay — 둘째로 센 표면도 물이면 margin을 넓힘; 강 가운데 밝은 테 줄).
   짓기 시간: 1/S 격자점 흔들기 기억(덩어리마다)·칸 미리 계산(_prep — 높이·재질 번호·표시 배열)·둘레 칸이 높이·재질 같으면 흔들지 않음(평지 3×3 칸 = 네모 하나 _uniform9 — 네 꼭짓점 모두 흔들지 않을 때만: 두 대각 꼭짓점만 보면 계단꼴 절벽 곁에서 틈이 나 배경이 비쳤다, 2026-12-20)·더 높은 이웃 없으면 _ao 건너뜀 — ashbrook 244×140 지형 18.8 → 9.2초(헤드리스), 화면 만들기 14.1초 = 자연 지형 미리 굽기와 같음.

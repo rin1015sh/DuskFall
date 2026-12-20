@@ -24,7 +24,7 @@ void fragment() {
 	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
 		discard;
 	}
-	vec4 c = texture(texture_albedo, UV);
+	vec4 c = texture(texture_albedo, dot_uv(UV, FRAGCOORD.xy));
 	vec3 a = kit_tone_of(c.rgb);
 	ALBEDO = mix(a, haze + (a - haze) * 0.45, flat_k) * COLOR.rgb;
 	ALPHA = c.a * COLOR.a;
