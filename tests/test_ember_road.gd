@@ -18,8 +18,7 @@ func test_maps_link_both_ways() -> void:
 	var spawn_ids := func(m: Dictionary) -> Array: return m["spawns"].map(func(s: Dictionary) -> String: return str(s["id"]))
 	for tr: Dictionary in er["transitions"].filter(func(t: Dictionary) -> bool: return t["to"] == "ashbrook_vale"):
 		assert_true(str(tr["spawn"]) in spawn_ids.call(ab), "잿개울에 들어오는 자리")
-	for tr: Dictionary in ab["transitions"]:
-		assert_eq(tr["to"], "ember_road")
+	for tr: Dictionary in ab["transitions"].filter(func(t: Dictionary) -> bool: return t["to"] == "ember_road"):  # 남쪽은 무너진 감시탑으로(2026-12-20)
 		assert_true(str(tr["spawn"]) in spawn_ids.call(er), "언덕길에 들어오는 자리")
 
 

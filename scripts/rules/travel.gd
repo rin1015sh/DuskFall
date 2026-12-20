@@ -25,6 +25,16 @@ static func leave(world: Dictionary) -> Dictionary:
 	return carry
 
 
+## 갈 맵 정하기(2026-12-20 맵 연속 연결): spawn "return"(캠프 떠나기)은 적어 둔 맵(return_to)으로 —
+## 캠프 데이터의 to는 적힌 곳이 없을 때의 기본값.
+static func target(to: String, spawn: String, world: Dictionary) -> String:
+	if spawn == "return":
+		var m := str(world.get("return_to", {}).get("map", ""))
+		if m != "" and RulesDB.has_entry("map", m):
+			return m
+	return to
+
+
 ## 들어가기: 파티(노드 그대로)를 새 맵의 spawn 칸 근처에 놓는다. spawn이 "return"이면 떠날 때 자리(return_to).
 ## 결과: WorldBuilder.build 결과({world, party, foes, nodes})
 static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String) -> Dictionary:

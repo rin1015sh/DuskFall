@@ -6,6 +6,7 @@ extends Node3D
 ## 실행 인자(-- 뒤): --difficulty=normal|hard, --combat(탐험 없이 바로 전투), --autoplay(파티도 AI, 바로 전투), --seed=<n>, --lang=en, --fast(지연 없음),
 ##   --sneak(탐험: 은신 켜고 시작), --dialogue=<생물 이름>(탐험: 그 생물과 대화를 열고 시작), --goto=x,y(탐험: 리더 이동),
 ##   --shot=<png 경로> --frames=<n>(n프레임 뒤 캡처하고 끝), --steps=<n>(캡처 전 n턴 진행), --cam=x,y --zoom=<배율>(카메라 고정),
+##   --title(캡처로 메인 메뉴 찍기 — --title_menu 아래 화면·--title_pan=<0~1>·--title_descend_at=<프레임>, main_menu.gd),
 ##   --select=<생물 이름> --mode=<move|attack|shove|jump|spell:<id>> --preview=x,y 또는 생물 이름(캡처할 미리보기)
 
 const Roster := preload("res://scenes/battle/test_roster.gd")
@@ -27,7 +28,8 @@ const RespecFlow := preload("res://scenes/ui/respec_flow.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Rest := preload("res://scripts/rules/rest.gd")
 const SaveGame := preload("res://scripts/rules/save_game.gd")
-const TitleScreen := preload("res://scenes/ui/title_screen.gd")
+const MainMenu := preload("res://scenes/ui/main_menu.gd")
+const GameSettings := preload("res://scenes/ui/game_settings.gd")
 const WebIO := preload("res://scenes/ui/web_io.gd")
 const TICK_SEC := 6.0
 const TICK_STEP := 8  # 나눠 도는 틱: 프레임마다 생물 수
@@ -161,19 +163,22 @@ var debug_panel: Control  # 디버그 패널(scenes/ui/debug_panel.gd — F1·DB
 func _ready() -> void:
 	_parse_args()
 	get_viewport().size_changed.connect(_on_viewport_resized)
-	UiText.lang = args.get("lang", "ko")
+	GameSettings.apply()  # 저장된 설정(언어·소리·화면) — --lang 인자가 앞선다
+	if args.has("lang"):
+		UiText.lang = str(args["lang"])
 	Dice.set_seed(int(args.get("seed", "7")))
 	WebIO.request_persist()  # 웹: 브라우저가 저장소를 함부로 지우지 않게(사파리 ITP)
 	var map_id: String = args.get("map", "")
 	var snap: Dictionary = SaveGame.read(str(args["load"])) if args.has("load") else {}  # --load=<칸>: 저장으로 시작(시험·캡처)
 	if map_id == "" and snap.is_empty():
-		# 시작 화면(이어하기·불러오기·새 게임 맵 고르기) — 캡처·헤드리스면 건너뜀
-		if DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat"):
+		# 메인 메뉴(이어하기·새 게임 → 난이도·불러오기·설정·제작진) — 캡처·헤드리스면 건너뜀(--title이면 메뉴를 찍는다)
+		if args.has("title") or DisplayServer.get_name() != "headless" and not args.has("shot") and not args.has("autoplay") and not args.has("combat"):
 			var layer := CanvasLayer.new()
 			layer.layer = 100
 			add_child(layer)
-			var ts: Control = TitleScreen.new()
+			var ts: Control = MainMenu.new()
 			ts.difficulty = str(args.get("difficulty", "normal"))
+			ts.cap = args
 			layer.add_child(ts)
 			var pick: Dictionary = await ts.chosen
 			layer.queue_free()
@@ -372,6 +377,7 @@ func _create_character() -> Dictionary:
 
 func _travel(to: String, spawn: String) -> void:
 	world.erase("pending_travel")
+	to = Travel.target(to, spawn, world)  # 캠프 떠나기 → 들어오기 전 맵
 	if flow._use_fade():
 		await fade.cover(UiText.t("loading"))
 	dialog_ui._close_dialogue()

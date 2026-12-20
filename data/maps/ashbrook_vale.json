@@ -3339,6 +3339,13 @@
    ]
   },
   {
+   "id": "fallen_watch_entry",
+   "cell": [
+    79,
+    136
+   ]
+  },
+  {
    "id": "fighter",
    "cell": [
     79,
@@ -3712,6 +3719,42 @@
    "name": {
     "ko": "언덕길로",
     "en": "To the Hill Road"
+   }
+  },
+  {
+   "cell": [
+    78,
+    138
+   ],
+   "to": "fallen_watch",
+   "spawn": "ashbrook_entry",
+   "name": {
+    "ko": "무너진 감시탑으로",
+    "en": "To the Fallen Watch"
+   }
+  },
+  {
+   "cell": [
+    79,
+    138
+   ],
+   "to": "fallen_watch",
+   "spawn": "ashbrook_entry",
+   "name": {
+    "ko": "무너진 감시탑으로",
+    "en": "To the Fallen Watch"
+   }
+  },
+  {
+   "cell": [
+    80,
+    138
+   ],
+   "to": "fallen_watch",
+   "spawn": "ashbrook_entry",
+   "name": {
+    "ko": "무너진 감시탑으로",
+    "en": "To the Fallen Watch"
    }
   }
  ],

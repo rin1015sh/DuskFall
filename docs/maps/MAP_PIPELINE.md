@@ -88,6 +88,7 @@
 | 2026-12-19 | **유적 화풍 4단계 — 잿개울 골짜기 옮기기**: art.terrain natural → ruin(높이 1단계 차도 낮은 바위 턱 — 계단식 언덕), 물 색 청록, 건축 소품(dress_maps.py): 감시탑 고원 옛 성소 열주(기둥 셋·아치 둘)·비석·붉은 나무, 고블린 분지 무너진 담·부서진 기둥, 농가 동쪽 언덕 무너진 망루, 남동 언덕 비석, 다리 남쪽 길 석상 둘. 막는 칸 27(그림과 규칙 맞춤). 남동 바위 봉우리 선돌은 숲 지붕에 가려 뺌. 자연 지형 굽기(.bin 11.7MB)는 지움 | 사용자 'ㄱㄱ'(4단계 — 잿개울부터). 전후 docs/art/samples/ruin_lab/game_stage4_ashbrook.png |
 
 | 2026-12-19 | **유적 화풍 4단계 — 나머지 이야기 맵 7장**: fallen_watch·camp(칸 지도)·hill_path·ember_road·vartan_march·amber_fields·house_of_evening 모두 유적 지형·청록 물. 건축 소품은 큰 맵 넷에만 조금(dress_maps.py Snap — 대충 준 자리 → 가까운 빈 평지 칸): 바르탄 장원 정문 석상·서쪽 들 망루·길가 기둥·비석·나무, 호박 평원 해 구덩이 둘레 선돌 고리·수도원 앞 석상, 저녁의 집 정문 석상·순례자 들 비석, 언덕길 비석·망루. 작은 맵(망루 던전·캠프·언덕 오솔길)은 지형만. 자연 지형 굽기 5장 지움 | 사용자 'ㄱㄱ'(나머지 맵). 전후 docs/art/samples/ruin_lab/game_stage4_maps.png. 데이터 검증 경고는 전부터 있던 바르탄 셋뿐 |
+| 2026-12-20 | **이야기 맵 한 줄로 잇기**: 새 게임 = fallen_watch에서 시작(메인 메뉴), fallen_watch 동쪽 끝(44, 25~27) → ashbrook_vale 남쪽 길목(fallen_watch_entry 79,136)·골짜기 남쪽 끝(78~80, 138) → 감시탑. 이어 ember_road → vartan_march → (border_threshold 대화) → amber_fields → house_of_evening. 캠프 떠나기(spawn return)는 데이터의 to가 아니라 들어오기 전 맵(Travel.target — return_to). 맵 골라 들어가기는 설정 > 개발용으로만 | 사용자: 맵 하나하나 고르는 간이 방식 말고 계획대로 맵 전부를 이어서 진행. tests/test_story_chain.gd가 순서·돌아가는 길·도착 자리를 잡는다 |
 
 ## 6. 맵 목록
 

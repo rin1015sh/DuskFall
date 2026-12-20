@@ -47,7 +47,7 @@
   write = snapshot + meta(header: 시각·맵·리더·레벨) → `.tmp`에 쓰고 rename(쓰다 끊겨도 옛 저장이 남음). parse는 world·creatures 키와 판 1·2만 받는다.
   snapshot(world, full)은 세계 키(WORLD_KEYS — Travel.CARRY 전부 + map_states·shop_stock·return_to·at_camp), 맵 밖 동료(cell null), 표면·구름, 광원(맵 광원 켬/끔·들고 다니는 횃불 — 주문 빛은 주문을 다시 걸 때)까지.
   맵 이동의 map_states는 snapshot(world, false)(겹쳐 쌓이지 않게). rebuild(snap)은 저장된 spec으로 파티·동료를 만들고 WorldBuilder.build(map, skip)로 맵을 세운 뒤 restore — 다른 맵에서도 불러온다.
-  화면: 저장 창 scenes/ui/save_window.gd(탐험 메뉴 '저장'·'불러오기' — 칸마다 저장·불러오기·파일로 내보내기·지우기, 파일에서 가져오기), 시작 화면 scenes/ui/title_screen.gd(이어하기·불러오기·새 게임).
+  화면: 저장 창 scenes/ui/save_window.gd(탐험 메뉴 '저장'·'불러오기' — 칸마다 저장·불러오기·파일로 내보내기·지우기, 파일에서 가져오기), 메인 메뉴 scenes/ui/main_menu.gd(이어하기·새 게임·불러오기 — docs/tech/ui.md).
   F5 빠른 저장·F8 빠른 불러오기, 맵 이동·승리 뒤 auto. 불러오기는 scene_flow._load_snap → _teardown_world(맵 이동과 같은 정리 — 빛 지도 판 번호도 되돌림) → rebuild → _setup_world.
   전투 중 저장 불가(save_no_combat), 패배 화면 '마지막 저장으로' = SaveGame.latest(). 캡처·시험 인자: `--load=<칸>`(시작하자마자), `--load_now=<칸> --load_wait=<초>`(맵을 연 뒤). tests/test_save_web.gd.
 - 상점(2026-12-11): scenes/ui/shop_window.gd(battle_scene에서 떼어 냄). 값은 Shop.entry(무기·갑옷·아이템 표 모두) — 무기·갑옷이 1gp로 팔리던 것 고침. 상인 금화(shop data gold — Shop.merchant_gold, 긴 휴식 Shop.restock). 되사기(판 물건 목록에 남음). 거래 배율은 BG3 공식(2026-12-13 — Shop.price_mod: 설득·난이도·태도 world.shop_attitude, 창 머리에 '가격 ×P'). 마법 물품 진열(2026-12-13 — Shop._refresh_magic: shops.json magic, 파티 레벨 → 열린 등급, world.shop_magic·shop_roll, 긴 휴식 restock이 shop_roll을 올려 다시 고름).

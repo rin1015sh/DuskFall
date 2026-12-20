@@ -1,0 +1,44 @@
+extends RefCounted
+## 게임 설정(2026-12-20 메인 메뉴): 언어·전체 소리 크기·전체 화면을 user://settings.cfg에 남긴다(웹은 브라우저 저장소).
+## 실행 인자(--lang 등)가 있으면 인자가 앞선다 — battle_scene._ready가 apply()를 먼저 부르고 인자를 덮어쓴다.
+
+const UiText := preload("res://scenes/ui/ui_text.gd")
+const PATH := "user://settings.cfg"
+
+static var lang := "ko"
+static var volume := 0.8  # 0~1(전체 버스)
+static var fullscreen := false
+static var _loaded := false
+
+
+static func load_settings() -> void:
+	if _loaded:
+		return
+	_loaded = true
+	var cf := ConfigFile.new()
+	if cf.load(PATH) != OK:
+		return
+	lang = str(cf.get_value("game", "lang", lang))
+	volume = clampf(float(cf.get_value("game", "volume", volume)), 0.0, 1.0)
+	fullscreen = bool(cf.get_value("game", "fullscreen", fullscreen))
+
+
+static func save_settings() -> void:
+	var cf := ConfigFile.new()
+	cf.set_value("game", "lang", lang)
+	cf.set_value("game", "volume", volume)
+	cf.set_value("game", "fullscreen", fullscreen)
+	cf.save(PATH)
+
+
+## 지금 값을 게임에 적용(언어·소리·화면)
+static func apply() -> void:
+	load_settings()
+	UiText.lang = lang
+	var master := AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_volume_db(master, linear_to_db(maxf(volume, 0.0001)))
+	AudioServer.set_bus_mute(master, volume <= 0.001)
+	if not OS.has_feature("web") and DisplayServer.get_name() != "headless":
+		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+		if DisplayServer.window_get_mode() != want and not (want == DisplayServer.WINDOW_MODE_WINDOWED and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MAXIMIZED):
+			DisplayServer.window_set_mode(want)

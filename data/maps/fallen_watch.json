@@ -1001,6 +1001,13 @@
   ],
   "spawns": [
     {
+      "id": "ashbrook_entry",
+      "cell": [
+        42,
+        26
+      ]
+    },
+    {
       "id": "fighter",
       "cell": [
         6,
@@ -2165,6 +2172,44 @@
       "drop": 1,
       "note_ko": "절벽 동쪽 속 빈 흙",
       "max_kg": 120
+    }
+  ],
+  "transitions": [
+    {
+      "cell": [
+        44,
+        25
+      ],
+      "to": "ashbrook_vale",
+      "spawn": "fallen_watch_entry",
+      "name": {
+        "ko": "잿개울 골짜기로",
+        "en": "To Ashbrook Vale"
+      }
+    },
+    {
+      "cell": [
+        44,
+        26
+      ],
+      "to": "ashbrook_vale",
+      "spawn": "fallen_watch_entry",
+      "name": {
+        "ko": "잿개울 골짜기로",
+        "en": "To Ashbrook Vale"
+      }
+    },
+    {
+      "cell": [
+        44,
+        27
+      ],
+      "to": "ashbrook_vale",
+      "spawn": "fallen_watch_entry",
+      "name": {
+        "ko": "잿개울 골짜기로",
+        "en": "To Ashbrook Vale"
+      }
     }
   ]
 }

@@ -1,0 +1,214 @@
+extends Control
+## 메인 메뉴(2026-12-20 — 옛 title_screen.gd 대신): BG3식 두 화면.
+## 처음: 밝은 위 화면(칼레단·해시계탑) + 로고 + '아무 곳이나 누르세요' → 누르면 그림이 아래 닻의 방으로 내려가고 왼쪽에 메뉴.
+## 메뉴: 이어하기(가장 최근 저장)·새 게임(난이도 → 캐릭터 생성은 battle_scene)·불러오기·설정·제작진·나가기(웹은 없음).
+## 고르면 chosen({"map": id, "difficulty": d} 또는 {"snap": 저장})을 낸다. 맵 골라 들어가기는 설정 > 개발.
+
+signal chosen(result: Dictionary)
+
+const S := preload("res://scenes/ui/ui_style.gd")
+const UiText := preload("res://scenes/ui/ui_text.gd")
+const SaveGame := preload("res://scripts/rules/save_game.gd")
+const SaveWindow := preload("res://scenes/ui/save_window.gd")
+const TitleArt := preload("res://scenes/ui/title_art.gd")
+const Panels := preload("res://scenes/ui/menu_panels.gd")
+const START_MAP := "fallen_watch"  # 새 게임 = 프롤로그 무너진 초소(이야기 1막 첫 맵)
+const DESCEND_SEC := 2.8
+
+var difficulty := "normal"
+var state := "intro"  # intro → moving → menu
+var art: Control
+var logo: TextureRect
+var hint: Label
+var menu_box: VBoxContainer
+var panel_host: Control
+var _save_win: Control
+var _hint_tw: Tween
+var cap: Dictionary = {}  # 캡처 인자(battle_scene args): --title --title_menu --title_pan=<0~1> --title_descend_at=<프레임> --title_panel=<new|options|credits|dev> --shot --frames
+var _frames := 0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	theme = S.theme()
+	art = TitleArt.new()
+	add_child(art)
+	logo = TextureRect.new()
+	logo.texture = load("res://assets/title/logo.png")
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(logo)
+	hint = Label.new()
+	hint.text = UiText.t("menu_press")
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_font_override("font", S.title_font())
+	hint.add_theme_font_size_override("font_size", 22)
+	hint.add_theme_color_override("font_color", Color(1.0, 0.97, 0.88))
+	hint.add_theme_color_override("font_outline_color", Color(0.12, 0.09, 0.06))
+	hint.add_theme_constant_override("outline_size", 6)
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hint)
+	menu_box = VBoxContainer.new()
+	menu_box.add_theme_constant_override("separation", 10)
+	menu_box.modulate.a = 0.0
+	add_child(menu_box)
+	panel_host = Control.new()
+	panel_host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel_host)
+	_save_win = SaveWindow.new()
+	add_child(_save_win)
+	_save_win.load_from.connect(func(slot: String) -> void: _pick_snap(SaveGame.read(slot)))
+	_save_win.load_snap.connect(_pick_snap)
+	get_viewport().size_changed.connect(_layout)
+	_layout()
+	_hint_tw = create_tween().set_loops()
+	_hint_tw.tween_property(hint, "modulate:a", 0.35, 1.1).set_trans(Tween.TRANS_SINE)
+	_hint_tw.tween_property(hint, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+	if cap.has("title_menu"):
+		skip_to_menu.call_deferred()
+	elif cap.has("title_pan"):
+		art.pan = clampf(float(cap["title_pan"]), 0.0, 1.0)
+
+
+## 캡처: --title_descend_at 프레임에 누른 것처럼, --frames 프레임에 찍고 끝
+func _process(_dt: float) -> void:
+	if not cap.has("shot"):
+		return
+	_frames += 1
+	if cap.has("title_descend_at") and _frames == int(cap["title_descend_at"]) and state == "intro":
+		_descend()
+	if _frames == int(cap.get("frames", "30")):
+		get_viewport().get_texture().get_image().save_png(str(cap["shot"]))
+		get_tree().quit()
+
+
+## 캡처·시험: 바로 아래 화면 메뉴로
+func skip_to_menu() -> void:
+	state = "menu"
+	art.pan = 1.0
+	hint.visible = false
+	_build_menu()
+	menu_box.modulate.a = 1.0
+	_layout()
+	match str(cap.get("title_panel", "")):  # 캡처: --title_panel=new|options|credits|dev
+		"new": _open_panel(Panels.new_game(self))
+		"options": _open_panel(Panels.options(self))
+		"credits": _open_panel(Panels.credits(self))
+		"dev": _open_panel(Panels.dev_maps(self))
+
+
+func _layout() -> void:
+	var vs := get_viewport_rect().size
+	var lw := clampf(vs.x * 0.3, 300.0, 520.0)
+	var lh := lw * 92.0 / 250.0
+	if state == "intro" or state == "moving" and logo.modulate.a < 0.99:
+		logo.size = Vector2(lw * 1.15, lh * 1.15)
+		logo.position = Vector2((vs.x - logo.size.x) / 2.0, vs.y * 0.05)
+	else:
+		logo.size = Vector2(lw, lh)
+		logo.position = Vector2(vs.x * 0.07 - lw * 0.08, vs.y * 0.07)
+	hint.size = Vector2(vs.x, 40)
+	hint.position = Vector2(0, vs.y * 0.86)
+	menu_box.position = Vector2(vs.x * 0.07, logo.position.y + lh + vs.y * 0.05) if state == "menu" else Vector2(vs.x * 0.07, vs.y * 0.42)
+	menu_box.size = Vector2(minf(340.0, vs.x * 0.4), 0)
+
+
+func _gui_input(ev: InputEvent) -> void:
+	if state != "intro":
+		return
+	if (ev is InputEventMouseButton and ev.pressed) or (ev is InputEventScreenTouch and ev.pressed):
+		accept_event()
+		_descend()
+
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if state == "intro" and ev is InputEventKey and ev.pressed and not ev.echo:
+		_descend()
+	elif state == "menu" and ev.is_action_pressed("ui_cancel") and panel_host.get_child_count() > 0:
+		_close_panel()
+		get_viewport().set_input_as_handled()
+
+
+## 위 화면 → 아래 화면(그림이 내려가며 닻의 방이 올라옴) → 메뉴
+func _descend() -> void:
+	state = "moving"
+	Sfx.play("ui_confirm")
+	if _hint_tw:
+		_hint_tw.kill()
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(hint, "modulate:a", 0.0, 0.3)
+	tw.tween_property(logo, "modulate:a", 0.0, 0.5)
+	tw.tween_property(art, "pan", 1.0, DESCEND_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+	state = "menu"
+	hint.visible = false
+	_build_menu()
+	_layout()
+	var tw2 := create_tween()
+	tw2.tween_property(logo, "modulate:a", 1.0, 0.6)
+	tw2.parallel().tween_property(menu_box, "modulate:a", 1.0, 0.6).set_delay(0.2)
+
+
+func _build_menu() -> void:
+	for c in menu_box.get_children():
+		c.queue_free()
+	var latest := SaveGame.latest()
+	var cont := _menu_button("menu_continue", func() -> void: _pick_snap(SaveGame.read(latest)), latest == "")
+	if latest != "":
+		cont.tooltip_text = SaveWindow.describe(SaveGame.list_slots()[latest])
+		cont.grab_focus.call_deferred()
+	_menu_button("menu_new", func() -> void: _open_panel(Panels.new_game(self)))
+	_menu_button("menu_load", func() -> void: _save_win.open(false), SaveGame.list_slots().is_empty())
+	_menu_button("menu_options", func() -> void: _open_panel(Panels.options(self)))
+	_menu_button("menu_credits", func() -> void: _open_panel(Panels.credits(self)))
+	if not OS.has_feature("web"):
+		_menu_button("menu_quit", func() -> void: get_tree().quit())
+
+
+func _menu_button(key: String, cb: Callable, disabled: bool = false) -> Button:
+	var b := Button.new()
+	b.text = UiText.t(key)
+	b.custom_minimum_size = Vector2(300, 48)
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.disabled = disabled
+	b.add_theme_font_override("font", S.title_font())
+	b.add_theme_font_size_override("font_size", 21)
+	Panels.style_button(b)
+	b.pressed.connect(cb)
+	menu_box.add_child(b)
+	return b
+
+
+func _open_panel(p: Control) -> void:
+	_close_panel()
+	panel_host.add_child(p)
+	p.modulate.a = 0.0
+	create_tween().tween_property(p, "modulate:a", 1.0, 0.2)
+
+
+func _close_panel() -> void:
+	for c in panel_host.get_children():
+		c.queue_free()
+
+
+## 패널이 부른다: 새 게임 시작
+func start_new(map_id: String = START_MAP) -> void:
+	chosen.emit({"map": map_id, "difficulty": difficulty, "new_game": true})
+
+
+## 언어를 바꾼 뒤 글자 다시
+func refresh_texts() -> void:
+	hint.text = UiText.t("menu_press")
+	if state == "menu":
+		_build_menu()
+
+
+func _pick_snap(snap: Dictionary) -> void:
+	if snap.is_empty():
+		_save_win.message(UiText.t("save_bad_file"))
+		return
+	chosen.emit({"snap": snap})
