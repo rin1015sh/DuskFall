@@ -106,6 +106,10 @@
 8. **그늘은 검정·회색이 아니라 푸른 보라, 빛은 호박빛.** 같은 색을 검정·흰색만 섞어 어둡게·밝게 하지 않는다(1.4 색 틀기).
 9. **가운데는 트이고 가장자리가 감싼다.** 놀이 공간을 키 큰 소품으로 채우지 않는다(1.6).
 10. **디테일은 빛 쪽과 윤곽에.** 넓은 면에 고른 잔점은 수세미가 된다(2026-11-30 나무 잎 교훈).
+11. **환경 재질 규칙(2026-12-20 그래픽 재정립).** 디테일 위계: 주요 사물 > 중간 사물 > 바닥·지형 > 배경. 바닥은 넓은 덩이(2~3칸) 2~3단계, 가까운 단계끼리만 — 홀로 선 1도트·잔 점무늬 없음.
+    돌은 크기 고르게, 명도 둘(바탕·밝은 돌 30%), 틈은 한 단계만 어둡게 1도트(+ 아래 1도트 두께), 금·이끼는 일부 돌에만. 풀은 둔덕(한 단계)과 날 군집, 꽃·자갈은 드물게.
+    재질은 화면 도트 공간에서 그린다(바닥 1칸 = 32 × 25도트, 벽 1유닛 = 20줄 — 셰이더 SCR_V 투영). 흩뿌림은 벽·높이 차·다른 바닥 곁에 모으고 걷는 넓은 바닥 가운데는 비운다.
+    잎은 둥근 잎 덩이(밝은 면·몸·그늘). 맵 밖 배경은 명암 폭을 줄인다. 밝기 곱(셰이더 얼룩)을 겹쳐 재질 무늬를 숨기지 않는다 — 재질을 고친다.
 
 ## 3. 굽는 법 (그림을 다시 만드는 명령)
 
@@ -133,6 +137,7 @@
 | 유적 지형 재질(게임) | tools/style_lab/ruin/make_ruin_textures.py → assets/ruin_tex(21장 — 풀·마른 풀은 풀 다발에 키트 바닥 그림을 섞음(kit_grass·KIT_MIX), 가져오기 무손실 compress/mode=0) | `python3 tools/style_lab/ruin/make_ruin_textures.py --out assets/ruin_tex` 뒤 `godot --headless --path . --import` | 유적 지형(terrain_ruin) 재질 손볼 때 |
 | 유적 시범 맵 | tools/style_lab/ruin/ruin_map.gd → data/maps/sunken_ruin.json(소품 목록 art.ruin_build·다리·막힘·빛 포함) | `python3 tools/style_lab/ruin/gen_game_map.py` (손으로 고치지 않는다) | 실험실 맵·계단·절벽 종류·소품 배치를 바꿀 때 |
 | 유적 맵 옮기기(4단계) | tools/map_cells.gd(칸 글자표) → tools/style_lab/ruin/dress_maps.py → data/maps/<id>.json(art.terrain ruin·water·ruin_build·ruin_block·ruin_prop_gain) | `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` | 기존 맵을 유적 화풍으로 옮길 때·소품 자리 바꿀 때. 두꺼운 담 덧붙이는 ENCLOSE(맵별 enclose 인자) |
+| 환경 재질(바닥·벽 9종 — 판석·박석·풀·마른 풀·이끼·흙·바위 윗면·바위·쌓은 돌) | tools/art/make_env_textures.py → assets/ruin_tex(256도트, 나머지 재질은 make_ruin_textures.py 그대로) | `python3 tools/art/make_env_textures.py [--out <폴더>] [--sheet <미리보기 png>]` 뒤 `godot --headless --path . --import` | 바닥·벽 재질 손볼 때(make_ruin_textures.py를 다시 돌렸다면 그 뒤에 이것도) |
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
 | 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
 
@@ -214,6 +219,7 @@
 | 2026-12-19 | 얼음 표면은 물과 다른 모양: 밝고 불투명한 청백 + 흰 서리 얼룩·흰 금·두꺼운 서리 테, 물결·깊이 어둡게·젖은 테 없음, 반사는 옅은 윤기(물의 35%) | 사용자: 물 웅덩이인지 얼어붙은 물(결정)인지 모르겠음 — 얼음이 물 반사 단계를 그대로 받아 어두운 물에 금만 그어진 모양이었다 |
 | 2026-12-19 | 쉼터의 오래된 줄 = 맵 소품 alpha(반투명 판, 묶지 않음 — 0.75 미만은 드리운 그림자·발밑 얼룩 없음), 줄 1 0.45 → 줄 6 1.0. 지하 홀은 어둠이 아니라 흐림 + 촛불 | 스토리보드 '안쪽으로 갈수록 오래된 줄 — 반투명'(사용자: 소품 투명도 키). 0.3은 흐린 빛에서 아예 안 보였고, 어둠 단계는 홀이 새까맣게 보였다 |
 | 2026-12-18 | 서 있기 = 가슴만 1.3도트 오르내리는 숨쉬기(관절 회전 없음, 어깨 1~2°), 인형 눈은 생성 화면의 눈 모양을 따름(1도트 눈꺼풀·눈썹·속눈썹), 클래스 기본 복장은 색이 아니라 모양으로 구분(전사 겉옷판·허리띠, 바바리안 맨몸·털 망토, 마법사 로브·뾰족 모자, 로그 두건·목도리 등 12종 — 장비 칸이 비었을 때만) | 사용자: idle이 흔들림이 아니라 일그러짐으로 보임(작은 회전마다 도트가 다시 찍혀 윤곽이 깨짐), 눈이 초상에만 바뀜, 클래스 복장이 색만 다름 |
+| 2026-12-20 | 그래픽 재정립(사용자 지시서 — 텍스처 노이즈·픽셀 스타일): 재질은 화면 도트 공간 투영(SCR_V)·새로 그린 바닥·벽 9종(tools/art/make_env_textures.py, 2절 11)·셰이더 넓은 얼룩 끔·낮은 곳 어둠 0.32·유적 맵 넓은 바닥 흩뿌림 1/5·잎 덩이(7단 잔잎 → 5단 덩이)·맵 밖 배경 명암 폭 줄임(flat 0.6). 풀은 12-19 결정(원래 키트 풀 느낌)을 따라 둔덕·군집·얼룩 세 가지 결을 낮은 대비로 남김 | 원인이 필터가 아니라 투영(줄 빠짐)·재질 잔무늬·밝기 곱 6겹·고른 흩뿌림·키트/재질 화풍 차이였다. 흐리게 하거나 채도만 만지지 않고 원인마다 고침. 잡음 수치 6곳 평균 −35%, 세로 홀수 띠 56 → 6% |
 
 ## 5. 할 일 (아트)
 

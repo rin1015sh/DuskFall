@@ -27,19 +27,20 @@
   그림 높이와 규칙 높이가 다른 칸은 `art.ruin_under` {"x,y": [높이, 재질 키]}(다리 밑 물 등 — top_h·top_key), 물 판 높이·정보 텍스처 높이는 map_view.vis_height(c). 규칙 쪽 막힘(기둥·석상·나무 impassable)과 빛(light_sources)은 맵 데이터가 따로 가진다.
   기존 맵 옮기기(4단계, 2026-12-19): tools/style_lab/ruin/dress_maps.py가 맵 JSON에 art.terrain ruin·art.water·art.ruin_build·막는 칸(art.ruin_block + flags impassable)을 쓴다 — 자리 점검은 tools/map_cells.gd 칸 글자(벽·막힘·물·오르기·물체·소품·생물 자리·맵 데이터가 쓰는 칸이면 멈춤). 잿개울 밖 맵은 대충 준 자리에서 가장 가까운 빈 평지 칸으로 붙인다(Snap — 둘레 1칸이 같은 높이, 길(=) 위는 안 됨, 다시 돌려도 같은 자리).
   옮긴 맵(2026-12-19): ashbrook_vale·fallen_watch·ember_road·vartan_march·amber_fields·house_of_evening·camp·hill_path. 자연 지형으로 남은 것은 시험 맵 forest_ford·terrain_presets_demo(자연 지형 테스트·굽기 테스트가 씀).
-  키트 소품(어두운 돌)과 섞인 맵은 `art.ruin_prop_gain`(ashbrook 0.72)으로 소품 재질만 복제해 어둡게(mv._mats "rt_p_<키>" — 어둠·비침이 같이 찾음). 바닥 재질 그림은 256도트 = 8칸(재질 tex_units = 그림 폭/32 — 2칸마다 되풀이가 넓은 맵에서 칸 격자로 읽혔다), 큰 얼룩(macro) 한 단계. 풀·마른 풀(grass·grass_dry)은 풀 다발에 원래 키트 바닥 그림(pixel_kit floors.webp ground_grass)을 섞어 8색으로 다시 모음(make_ruin_textures.py kit_grass·KIT_MIX 풀 0.35·마른 풀 0.55 — 2026-12-20).
+  키트 소품(어두운 돌)과 섞인 맵은 `art.ruin_prop_gain`(ashbrook 0.72)으로 소품 재질만 복제해 어둡게(mv._mats "rt_p_<키>" — 어둠·비침이 같이 찾음). 바닥 재질 그림은 256도트 = 8칸(재질 tex_units = 그림 폭/32 — 2칸마다 되풀이가 넓은 맵에서 칸 격자로 읽혔다), 바닥·벽 재질 9종(flag·cobble·grass·grass_dry·moss·dirt·rock_top·rock·masonry)은 tools/art/make_env_textures.py가 화면 도트 공간에서 그린다(2026-12-20 그래픽 재정립 B — 규칙 ART_DIRECTION 2절 11: 넓은 덩이 2~3단계·돌 명도 둘·틈 한 단계·풀 둔덕과 날 군집). 나머지 재질(잎·담쟁이·껍질·새긴 돌 등)은 make_ruin_textures.py.
   키트 소품 색 맞춤(2026-12-20): 서 있는 키트 판은 표준 재질 대신 판 셰이더(Kit3D._add_stand — prop.gdshader, 외곽선 없는 판은 depth_draw_never 짝)를 쓰고, 셰이더가 전역 값 `kit_tone`(scenes/kit/kit_tone.gdshaderinc — 밝기·감마·채도, project.godot [shader_globals])으로 색을 맞춘다.
   값은 screen_look 묶음 `kit_tone`(ruin (1.0, 0.6, 1.05) — 어두운 쪽만 들어 올림, dusk 없음 = 그대로)을 pixel_view가 넣는다. 묶음 그리기(_batch_info)는 재질 meta stand_kind로 같은 판 셰이더에 묶는다. 빛 내는 물건(glow_prop)도 같은 색 맞춤.
   선 빼기(2026-12-20): ruin 화면은 외곽선 끔. 눕힌 판(바닥 그림·드리운 그림자)은 판 셰이더 vertex에서 보는 방향으로 0.45 밀어(flat_push.gdshaderinc — 직교라 화면 자리 그대로) 흔든 유적 땅에 묻히지 않는다. 묶음 셰이더는 `// BATCH_EXPAND` 자리에 조각 표 펼침을 넣는다.
-  반복 줄이기: 유적 지형 맵 흩뿌림 배율 기본 0.4(map_decor RUIN_SCATTER — art.scatter_density가 덮어씀), 지형 셰이더 macro_tint(macro_k 0.09 — 세계 좌표 넓은 얼룩, uv_mode 0만).
+  반복 줄이기: 유적 지형 맵 흩뿌림 배율 기본 0.4(map_decor RUIN_SCATTER — art.scatter_density가 덮어씀), 지형 셰이더 macro_tint는 끔(macro_k 0 — 2026-12-20 그래픽 재정립 C: 재질 큰 덩이가 맡는다, 밝기 곱 겹 줄이기).
+  디테일 위계(D): 유적 맵 넓은 걷는 바닥 가운데는 흩뿌림·도형 층 잔풀(map_shapes가 막지 않는 scatter 소품에 "scatter": true, GROUND_DETAIL 목록)을 RUIN_OPEN_K 0.2배 — 벽·높이 차 2칸·막힘·다른 바닥 1칸 안(map_decor._near_feature)은 그대로. 맵 밖 둘레 나무·바위는 Kit3D.flatten(prop.gdshader flat_k 0.6 — 안개 색 haze 쪽으로 명암 폭 줄임, map_surround SURROUND_FLAT).
   도트 격자 투영(2026-12-20 그래픽 재정립 A): 유적 재질은 세계 xz·xy 대신 (x, SCR_V·세계) — SCR_V = 화면 아래 단위 벡터 (0, −cos P, sin P) = (0, −0.625, 0.780625).
   바닥은 1유닛에 24.98줄, 벽은 20줄 = 재질 1도트가 화면 1도트(카메라가 도트 격자에 맞춰 움직임). 전엔 바닥 32도트가 25줄·벽 32도트가 20줄로 줄어 줄이 빠지고 겹쳤다(같은 1도트가 1~3화소).
   edge_blend·macro_tint 덩이도 화면 도트로. 빛 판(pixel_light)은 dot_blk(= 버퍼 화소/그림 도트, pixel_view.sync)마다 도트 첫 화소 깊이로 잼(사물 가장자리처럼 깊이가 크게 다르면 제 화소) —
-  몬스터 촘촘한 도트 때문에 버퍼가 도트의 절반이라 빛·그림자가 도트보다 잘게 얼룩지던 것. 눕힌 키트 판(바닥 그림)은 아직 32 → 25줄(D단계).
+  몬스터 촘촘한 도트 때문에 버퍼가 도트의 절반이라 빛·그림자가 도트보다 잘게 얼룩지던 것. 눕힌 키트 판(바닥 그림)은 아직 32 → 25줄(남은 일).
   바위 벽(2026-12-20): art.ruin_walls "rock"이면 벽 칸 높이 = 둘레 바닥 + 1.5 + 0.8·min(d−1,3) + 칸 흔들기 0~0.7(d = 열린 칸까지 4방 BFS 거리, 8방 이웃으로 씨앗), 맨 아래 줄은 낮게. 윗면 d≥2 이끼(moss)·아니면 rock_top, 절벽 종류 n(흔들림 받음). terrain_ruin.rock_h — map_surround._vis_top도 같이 씀.
   art.ruin_walls_built(재질 목록): 그 재질 벽은 바위 대신 쌓은 돌(terrain_ruin.is_rock — 거리 BFS도 바위 칸끼리만). 유적 소품 pier(버팀벽 {x,z,h,rot,broken}), tower s(가로 크기).
   물 색 맵은 물·깊은 물이 맞닿은 곳을 물가로 치지 않는다(overlay — 둘째로 센 표면도 물이면 margin을 넓힘; 강 가운데 밝은 테 줄).
-  짓기 시간: 1/S 격자점 흔들기 기억(덩어리마다)·칸 미리 계산(_prep — 높이·재질 번호·표시 배열)·둘레 칸이 높이·재질 같으면 흔들지 않음(평지 3×3 칸 = 네모 하나 _uniform9)·더 높은 이웃 없으면 _ao 건너뜀 — ashbrook 244×140 지형 18.8 → 9.2초(헤드리스), 화면 만들기 14.1초 = 자연 지형 미리 굽기와 같음.
+  짓기 시간: 1/S 격자점 흔들기 기억(덩어리마다)·칸 미리 계산(_prep — 높이·재질 번호·표시 배열)·둘레 칸이 높이·재질 같으면 흔들지 않음(평지 3×3 칸 = 네모 하나 _uniform9 — 네 꼭짓점 모두 흔들지 않을 때만: 두 대각 꼭짓점만 보면 계단꼴 절벽 곁에서 틈이 나 배경이 비쳤다, 2026-12-20)·더 높은 이웃 없으면 _ao 건너뜀 — ashbrook 244×140 지형 18.8 → 9.2초(헤드리스), 화면 만들기 14.1초 = 자연 지형 미리 굽기와 같음.
   지형 프리셋 도장: 맵 `stamps`(`data/content/terrain_presets.json`, scripts/rules/map_stamps.gd — 높이·재질·오르기 지점·빛·바닥·소품을 한꺼번에, 돌리기·뒤집기·base). 모음 맵 terrain_presets_demo, 시범 맵 hill_path.
   도트 화면(scenes/battle/pixel_view.gd): 1칸 = 32도트(그림 1도트 = 세계 1/32유닛 = 화면 2 × 확대 px). 확대는 단계로 끊는다(ZOOM_STEPS 0.5·1·1.5·2 — 그림 1도트 = 화면 정수 칸, 굵고 얇은 도트가 섞이지 않게).
   3D 세계를 그림 도트 절반 크기 화소의 SubViewport에 그려(몬스터만 촘촘한 도트용) 가장 가까운 점으로 확대, 도트 카메라는 그림 도트 격자에 맞추고 끝수만큼 그림을 밀어 떨림 없음,
@@ -91,8 +92,8 @@
   칸 어둠(지형 셰이더 dark_tex·소품·인형 색) = scenes/battle/light_field.gd dark_of: 맵 기본 빛 어둠에서 시야선 닿는 광원 거리로 매끄럽게(밝음 반지름 끝 ≈ 0.36, 어스름 끝 → 기본), 규칙 빛 단계 테두리(밝음 ≤ 0.36·어스름 0.3~0.72·어둠 ≥ 0.7). 그림자 칸(shadow 플래그 — 2막 저녁 그림자)은 기본 어둠 0.3(SHADOW_DARK), 꺼진 광원(off)은 건너뜀. 빛 단계 캐시도 여기(map_view는 위임, 그림 어둠만 바뀐 칸 = _dark_changed).
   바람 흔들림 없음(2026-12-01 — 잎·풀·덤불 흔들림을 셰이더·잎 바람 정보째 걷어 냄, 처음부터 다시 만들 예정. 서 있는 판은 움직이지 않고 기본 판 재질 prop.gdshader로 묶인다).
   구운 잎(나무·덤불, 2026-11-30 — 잎 샘플 C, 옛 셰이더 잎 덩어리는 수세미처럼 보여 걷어 냄): 도트 변환(tools/pixelize_kit.py leaf_c, LEAF_C)이
-  원본 그림의 큰 명암(흐린 밝기 + 북서쪽 공 음영)은 그대로 두고 수관 안을 작은 잎(3~5도트, 밝은 테·그늘 테 2톤, 3도트 간격, 아래 잎이 앞, 소나무는 바늘잎이 바깥·아래로)으로
-  다시 찍는다 — 잎마다 무작위 명암 흔들기 없음. 잎 색 = 조각마다 원본 잎 색 7단 계단(어두운 쪽 차갑게·밝은 쪽 따뜻하게, 채도 낮은 눈은 틀지 않음), 열매·꽃은 그대로.
+  원본 그림의 큰 명암(흐린 밝기 + 북서쪽 공 음영)은 그대로 두고 수관 안을 둥근 잎 덩이(반지름 3~6도트·가장자리 물결, 위·왼쪽 초승달 +1·아래·오른쪽 테 −1, 아래 덩이가 앞, 덩이 사이 틈은 두 단 어둡게, 소나무는 처진 납작 층 — _paint_clumps, 2026-12-20 그래픽 재정립 D: 옛 3~5도트 작은 잎 3도트 간격은 수관 전체가 같은 굵기로 자글거렸다)로
+  다시 찍는다 — 잎마다 무작위 명암 흔들기 없음. 잎 색 = 조각마다 원본 잎 색 5단 계단(LEAF_Q)(어두운 쪽 차갑게·밝은 쪽 따뜻하게, 채도 낮은 눈은 틀지 않음), 열매·꽃은 그대로.
 
   그림체 방향(2026-11-26): 첨부 참고 화풍처럼 격자가 드러나지 않게 어우러진 깔끔한 도트. 새 그림 추가 허용.
   게임 전체 디렉션(2026-11-30, docs/art/ART_DIRECTION.md 1절 — 새 그림·맵은 먼저 본다): **해질녘 변경** — 늦은 오후~해질녘 빛, 빛은 호박빛·그늘은 푸른 보라(검정 아님),
