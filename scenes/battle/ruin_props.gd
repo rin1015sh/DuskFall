@@ -35,17 +35,18 @@ func build(parent: Node3D) -> void:
 		var k := String(p.get("kind", ""))
 		if has_method("_p_" + k):
 			call("_p_" + k, p)
+			_contact(p)
 		else:
 			push_warning("유적 소품 종류 없음: " + k)
 	var meshes := commit_all()
-	var pg := float(mv.art().get("ruin_prop_gain", 1.0))  # 키트 소품과 섞인 맵에서 밝은 돌을 어둡게(4단계)
+	var pg := float(mv.art().get("ruin_prop_gain", 0.88))  # 키트 소품과 섞인 맵에서 밝은 돌을 어둡게(4단계). 기본 0.88(2026-12-20): 지형 돌(그늘 0.7~1)보다 밝아 떠 보였다
 	for k: String in meshes:
 		var mi := MeshInstance3D.new()
 		mi.name = "ruin_" + k
 		mi.mesh = meshes[k]
-		if k == "foam":
-			var fm: StandardMaterial3D = (mv._mats["rim"] as StandardMaterial3D).duplicate()  # 꼭짓점 색·투명(물가 테)
-			fm.render_priority = 20  # 물 표면(반투명) 뒤에 그려 덮이지 않게
+		if k == "foam" or k == "veil":
+			var fm: StandardMaterial3D = (mv._mats["rim"] as StandardMaterial3D).duplicate()  # 꼭짓점 색·투명(물가 테·다리 밑 그늘)
+			fm.render_priority = 20 if k == "foam" else 19  # 물 표면(반투명) 뒤에 그려 덮이지 않게
 			mi.material_override = fm
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			parent.add_child(mi)
@@ -212,10 +213,29 @@ func _p_bridge(p: Dictionary) -> void:
 			if rnd.randf() < 0.78:
 				_box("masonry", Vector3(x + w * 0.5, deck + 0.14, zc + side * (hw - 0.02)), Vector3(w * 0.5, 0.14, 0.09), bas, Color.WHITE, "block_top")
 		x += w
+	# 담쟁이(2026-12-20): 홍예 꼭대기(열린 곳) 앞에 매달면 다리 밑에 붙은 판처럼 떠 보였다 — 가장 가까운 기둥 옆 벽(홍예 채움)에 붙여
+	# 홍예 곡선 위에서 끝내고, 벽에 드리운 그늘 판(어둡게·오른쪽 아래로 비킴)을 뒤에 깐다
 	for px: float in p.get("ivy", []):
-		for k in 4:
-			var c := Vector3(px + rnd.randf_range(-0.4, 0.4), deck - 0.4 - k * 0.38, zc + hw + 0.1)
+		var near_p: float = piers[0] if not piers.is_empty() else px
+		for q: float in piers:
+			if absf(q - px) < absf(near_p - px):
+				near_p = q
+		var vx := near_p + signf(px - near_p + 0.001) * 0.62
+		var span_r := 99.0
+		var span_c := vx
+		for i in stops.size() - 1:
+			var a0: float = float(stops[i]) + (0.42 if i > 0 else 0.0)
+			var a1: float = float(stops[i + 1]) - (0.42 if i < stops.size() - 2 else 0.0)
+			if vx > a0 and vx < a1:
+				span_c = (a0 + a1) * 0.5
+				span_r = (a1 - a0) * 0.5
+		for k in 5:
+			var c := Vector3(vx + rnd.randf_range(-0.12, 0.12), deck - 0.35 - k * 0.34, zc + hw + 0.06)
+			if span_r < 90.0 and c.y - 0.3 < _arch_y(c.x, span_c, span_r, deck - 0.42 - span_r * 0.85) + 0.32:
+				break
+			_card("ivy", c + Vector3(0.05, -0.06, -0.03), Vector3.RIGHT * 0.3, Vector3.UP * 0.3, Vector3(0, 0, 1), Color(0.22, 0.24, 0.3))
 			_card("ivy", c, Vector3.RIGHT * 0.3, Vector3.UP * 0.3, Vector3(0, 0, 1))
+	_bridge_shade(p, xa, xb, zc, hw)
 	# 다리 칸: 캐릭터는 판 위, 밑은 원래 그림(물이면 물)
 	var row := floori(zc)
 	for cx2 in range(ceili(xa), floori(xb) + 1):
@@ -304,9 +324,11 @@ func _p_wall_low(p: Dictionary) -> void:
 	var z0 := float(p["z"])
 	var ln := float(p.get("len", 2.0))
 	var y := _y(p, x0, z0)
+	# 2026-12-20: 조각 사이 0.02 틈(세로 실선) 없이 맞붙이고, 높이는 이웃끼리 크게 튀지 않게(무너진 담 윤곽)
+	var hh := rnd.randf_range(0.35, 0.7)
 	for i in int(ln / 0.5):
-		var hh := rnd.randf_range(0.25, 0.75) if rnd.randf() > 0.2 else 0.15
-		_box("masonry", Vector3(x0 + i * 0.5 + 0.25, y + hh * 0.5, z0), Vector3(0.24, hh * 0.5, 0.2), Basis(Vector3.UP, float(p.get("rot", 0.0))), Color.WHITE, "block_top")
+		hh = clampf(hh + rnd.randf_range(-0.22, 0.22), 0.15, 0.78)
+		_box("ashlar", Vector3(x0 + i * 0.5 + 0.25, y + hh * 0.5, z0), Vector3(0.25, hh * 0.5, 0.2), Basis(Vector3.UP, float(p.get("rot", 0.0))), Color.WHITE.darkened(0.06 * (i % 2)), "block_top")
 	_rubble(Vector3(x0 + ln * 0.5, y, z0 + 0.5), 4, ln * 0.4)
 
 
@@ -461,15 +483,9 @@ func _arch_ring(cx: float, spring: float, z: float, r: float, side: float) -> vo
 
 ## 다리 기둥 물가 테(2026-12-20): 물 표면 테는 물 칸 경계에서만 생겨 물속에 선 기둥에는 테가 없었다 — 기둥·물가름돌 둘레에 들쭉날쭉한 밝은 물거품 띠.
 func _pier_foam(p: Dictionary, piers: Array, zc: float, hw: float) -> void:
-	var wl: Array = p.get("water", [])
-	if wl.is_empty():
+	if p.get("water", []).is_empty():
 		return
-	var wy := 99.0  # 다리 칸 높이는 갑판 — 물 높이는 위·아래 줄 물 칸에서
-	for w: Array in wl:
-		for dz in [-2, -1, 1, 2]:
-			var c := Vector2i(int(w[0]), int(w[1]) + dz)
-			if mv.grid.in_bounds(c):
-				wy = minf(wy, float(mv.grid.height(c)))
+	var wy := _water_y(p)
 	wy += 0.06
 	for px: float in piers:
 		var rect := [Vector2(px - 0.42, zc - hw - 0.08), Vector2(px + 0.42, zc - hw - 0.08), Vector2(px + 0.42, zc + hw + 0.08), Vector2(px - 0.42, zc + hw + 0.08)]
@@ -504,3 +520,64 @@ func _foam_ring(poly: Array, y: float, seed_v: int) -> void:
 		var oa := a + (a - ctr).normalized() * float(wid[i])
 		var ob := b + (b - ctr).normalized() * float(wid[(i + 1) % pts.size()])
 		_quad("foam", Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(ob.x, y, ob.y), Vector3(oa.x, y, oa.y), Vector3.UP, [inner, inner, outer, outer])
+
+
+## 다리 밑 그늘(2026-12-20 원근감): 갑판 밑 물은 어둡고 북쪽으로 옅어진다 — 홍예 사이로 보이는 물이 다리 밑으로 읽힌다(전: 다리 앞뒤 물이 같은 밝기라 다리가 물에 붙은 판)
+func _bridge_shade(p: Dictionary, xa: float, xb: float, zc: float, hw: float) -> void:
+	var wy := _water_y(p)
+	if wy > 90.0:
+		return
+	wy += 0.07
+	var dark := Color(0.02, 0.04, 0.08, 0.55)
+	var none := Color(0.02, 0.04, 0.08, 0.0)
+	var z_front := zc + hw + 0.05
+	var z_back := zc - hw
+	var z_far := zc - hw - 1.8
+	_quad("veil", Vector3(xa, wy, z_back), Vector3(xb, wy, z_back), Vector3(xb, wy, z_front), Vector3(xa, wy, z_front), Vector3.UP, [dark, dark, dark, dark])
+	_quad("veil", Vector3(xa, wy, z_far), Vector3(xb, wy, z_far), Vector3(xb, wy, z_back), Vector3(xa, wy, z_back), Vector3.UP, [none, none, dark, dark])
+
+
+## 다리 칸 둘레 물 높이(다리 칸 높이는 갑판 — 위·아래 줄 물 칸에서). 없으면 99
+func _water_y(p: Dictionary) -> float:
+	var wy := 99.0
+	for w: Array in p.get("water", []):
+		for dz in [-2, -1, 1, 2]:
+			var c := Vector2i(int(w[0]), int(w[1]) + dz)
+			if mv.grid.in_bounds(c):
+				wy = minf(wy, float(mv.grid.height(c)))
+	return wy
+
+
+## 땅 닿는 그늘(2026-12-20 입체감): 소품 발밑에 부드러운 어두운 판 — 없으면 돌·기둥이 땅 위에 붙여 놓은 그림처럼 떠 보였다.
+const CONTACT := {"column": [0.42, 0.42], "stele": [0.75, 0.45], "tower": [1.7, 1.4], "fallen": [0.75, 0.38], "statue": [0.5, 0.42],
+	"altar": [1.9, 1.9], "rubble": [0.6, 0.6], "stepping": [0.5, 0.5], "tree": [0.7, 0.55], "wall_low": [0.0, 0.42]}
+
+
+func _contact(p: Dictionary) -> void:
+	var k := String(p.get("kind", ""))
+	if not CONTACT.has(k) or not p.has("x") or not p.has("z"):
+		return
+	var s := float(p.get("s", 1.0))
+	var rx := float(CONTACT[k][0]) * s
+	var rz := float(CONTACT[k][1]) * s
+	var x := float(p["x"])
+	var z := float(p["z"])
+	if k == "wall_low":
+		rx = float(p.get("len", 2.0)) * 0.5 + 0.25
+		x += float(p.get("len", 2.0)) * 0.5
+	if k == "rubble":
+		rx += float(p.get("spread", 0.4))
+		rz += float(p.get("spread", 0.4))
+	var y := _y(p, x, z) + 0.02
+	var rot := float(p.get("rot", 0.0))
+	var bas := Basis(Vector3.UP, rot)
+	var cen := Color(0.03, 0.04, 0.08, 0.42)
+	var rim := Color(0.03, 0.04, 0.08, 0.0)
+	var c := Vector3(x, y, z + 0.08)
+	var segs := 14
+	for i in segs:
+		var a0 := TAU * float(i) / segs
+		var a1 := TAU * float(i + 1) / segs
+		var p0 := c + bas * Vector3(cos(a0) * rx, 0, sin(a0) * rz)
+		var p1 := c + bas * Vector3(cos(a1) * rx, 0, sin(a1) * rz)
+		_tri("veil", c, p0, p1, Vector3.UP, cen, rim, rim)

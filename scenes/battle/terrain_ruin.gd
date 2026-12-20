@@ -102,6 +102,16 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	return m
 
 
+## 드리운 그늘 띠 재질(꼭짓점 색·알파 — 검정을 투명하게 얹는다)
+static func make_veil() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
+
+
 func is_stair(c: Vector2i) -> bool:
 	return _stairs.has(c)
 
@@ -422,12 +432,12 @@ func _ao(c: Vector2i, px: float, pz: float) -> float:
 func _top(c: Vector2i) -> void:
 	var key := top_key(c)
 	var hc := top_h(c)
-	var fade := [false, false, false, false]  # -x +x -z +z
+	var fade := [false, false, false, false, false, false, false, false]  # -x +x -z +z, 모서리 (-,-) (+,-) (-,+) (+,+)
 	var any := false
 	var under := {}  # 밑깔개 후보(사라지는 변 너머 재질 → 변 수)
 	if key != "grass" and key != "sand":
-		var os := [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
-		for i in 4:
+		var os := [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]
+		for i in 8:
 			var n: Vector2i = c + (os[i] as Vector2i)
 			if grid.in_bounds(n) and is_equal_approx(floor_h(n), hc) and _rank(top_key(n)) < _rank(key) and not _stairs.has(n):
 				fade[i] = true
@@ -439,7 +449,7 @@ func _top(c: Vector2i) -> void:
 		return
 	if any:
 		# 밑깔개는 제 높이, 사라지는 겹을 살짝 올린다(2026-12-20): 밑깔개를 내리면(−0.005) 안 사라지는 이웃과 화면에서 1화소 틈이 나 배경이 비쳤다
-		_top_quads(c, hc, under_key(under), [false, false, false, false])
+		_top_quads(c, hc, under_key(under), [false, false, false, false, false, false, false, false])
 	_top_quads(c, hc + (0.004 if any else 0.0), key + ("_blend" if any else ""), fade)
 
 
@@ -474,9 +484,7 @@ func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:
 		var row := []
 		for i in S + 1:
 			var p := disp(Vector3(c.x + float(i) / S, hc, c.y + float(j) / S))
-			var a := 1.0
-			if (fade[0] and i == 0) or (fade[1] and i == S) or (fade[2] and j == 0) or (fade[3] and j == S):
-				a = 0.0
+			var a := fade_alpha(fade, i, j)
 			var ao := _ao(c, c.x + float(i) / S, c.y + float(j) / S) if shaded else 1.0
 			row.append([p, Color(ao, ao, ao, a)])
 		pts.append(row)
@@ -487,6 +495,21 @@ func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:
 			var cc: Array = pts[j + 1][i + 1]
 			var d: Array = pts[j + 1][i]
 			_quad(key, a[0], b[0], cc[0], d[0], Vector3.UP, [a[1], b[1], cc[1], d[1]])
+
+
+## 사라지는 겹 꼭짓점 알파(2026-12-20 — 변에서 0, 한 칸의 1/3에서 1이던 때는 경계가 칸 변을 따라 곧게 보였다):
+## 사라지는 변·모서리에서 꼭짓점 걸음 수 d → 0 · 0.5 · 1(칸의 2/3에 걸쳐) — 셰이더 잡음 문턱이 그 안에서 굽이친다
+static func fade_alpha(fade: Array, i: int, j: int) -> float:
+	var d := 99
+	if fade[0]: d = mini(d, i)
+	if fade[1]: d = mini(d, S - i)
+	if fade[2]: d = mini(d, j)
+	if fade[3]: d = mini(d, S - j)
+	if fade[4]: d = mini(d, maxi(i, j))
+	if fade[5]: d = mini(d, maxi(S - i, j))
+	if fade[6]: d = mini(d, maxi(i, S - j))
+	if fade[7]: d = mini(d, maxi(S - i, S - j))
+	return [0.0, 0.5, 1.0][mini(d, 2)]
 
 
 # ── 옆면 ───────────────────────────────────────────
@@ -557,7 +580,7 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	# 판 하나의 내밂·턱·마디는 판 잡음으로 정해 칸 경계에서 잘린 두 조각이 같은 판으로 이어진다.
 	var plane := roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
 	var s0 := c0.dot(along)
-	for blk: Array in course_blocks(-3, plane, s0, s0 + 1.0, 0.42, 0.12):
+	for blk: Array in course_blocks(-3, plane, s0, s0 + 1.0, 0.7, 0.18):
 		var t0: float = blk[0] - s0
 		var t1: float = blk[1] - s0
 		var prng := RandomNumberGenerator.new()
@@ -584,11 +607,22 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 			var fb := b + n * pr
 			var ct := _shade(yt, y0, y1)
 			var cb := _shade(yb, y0, y1)
-			_quad("rock", Vector3(fa.x, yb, fa.z), Vector3(fb.x, yb, fb.z), Vector3(fb.x, yt - bev, fb.z), Vector3(fa.x, yt - bev, fa.z), n, [cb, cb, ct, ct])
+			# 판 세로 모서리 깎기(2026-12-20 입체감): 진짜 판 경계 쪽만 — 왼쪽 깎인 면은 해(서쪽)를 받아 밝고 오른쪽은 그늘, 판이 둥근 바위 기둥으로 읽힌다
+			var ab := (b - a).normalized()
+			var ch := minf(minf(0.1, (t1 - t0) * 0.22), pr)
+			var fa2 := fa + ab * ch if t0 > 0.001 else fa
+			var fb2 := fb - ab * ch if t1 < 0.999 else fb
+			_quad("rock", Vector3(fa2.x, yb, fa2.z), Vector3(fb2.x, yb, fb2.z), Vector3(fb2.x, yt - bev, fb2.z), Vector3(fa2.x, yt - bev, fa2.z), n, [cb, cb, ct, ct])
+			for cs: Array in [[t0 > 0.001, a + n * (pr - ch), fa2, (n - ab).normalized()], [t1 < 0.999, b + n * (pr - ch), fb2, (n + ab).normalized()]]:
+				if not cs[0]:
+					continue
+				var e0: Vector3 = cs[1]
+				var e1: Vector3 = cs[2]
+				_quad("rock", Vector3(e0.x, yb, e0.z), Vector3(e1.x, yb, e1.z), Vector3(e1.x, yt - bev, e1.z), Vector3(e0.x, yt - bev, e0.z), cs[3], [cb, cb, ct, ct])
 			var ba := a + n * maxf(0.0, pr - bev)
 			var bb := b + n * maxf(0.0, pr - bev)
-			_quad1("rock", Vector3(fa.x, yt - bev, fa.z), Vector3(fb.x, yt - bev, fb.z), Vector3(bb.x, yt, bb.z), Vector3(ba.x, yt, ba.z), (n + Vector3.UP).normalized(), ct.lightened(0.15))
-			for side: Array in [[a, fa, -along, t0 > 0.001], [b, fb, along, t1 < 0.999]]:
+			_quad1("rock", Vector3(fa2.x, yt - bev, fa2.z), Vector3(fb2.x, yt - bev, fb2.z), Vector3(bb.x, yt, bb.z), Vector3(ba.x, yt, ba.z), (n + Vector3.UP).normalized(), ct.lightened(0.15))
+			for side: Array in [[a, a + n * (pr - ch), -along, t0 > 0.001], [b, b + n * (pr - ch), along, t1 < 0.999]]:
 				if not side[3]:
 					continue  # 칸 경계에서 자른 쪽: 옆 칸 조각이 같은 판으로 이어진다
 				if (side[2] as Vector3).z < -0.5:
@@ -599,17 +633,30 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 				_quad("rock", Vector3(q0.x, yb, q0.z), Vector3(q1.x, yb, q1.z), Vector3(q1.x, yt - bev, q1.z), Vector3(q0.x, yt - bev, q0.z), side[2], [sc, sc, ct.darkened(0.15), ct.darkened(0.15)])
 			if si == 0 and drop > 0.0:
 				_quad1(ledge_key, Vector3(a.x, yt, a.z) - n * 0.04, Vector3(b.x, yt, b.z) - n * 0.04, Vector3(bb.x, yt, bb.z), Vector3(ba.x, yt, ba.z), Vector3.UP, Color.WHITE)
-	# 풀 턱: 윗면이 풀이면 테두리를 살짝 내밀어 덮음
+	# 풀 턱(2026-12-20 다시 — 고른 0.12 띠가 돌벽 위에 덮어씌운 판처럼 보였다): 가장자리를 6토막으로, 꼭짓점마다 세계 위치 잡음으로
+	# 내밂 0.06~0.14·늘어짐 0.06~0.24(옆 칸과 같은 자리 = 같은 값 — 이음 없음), 턱 밑 바위에 그늘 띠(내민 풀이 드리움)
 	if tk in ["grass", "grass_dry", "moss"]:
-		var lip := 0.12
-		var dc := Color.WHITE.darkened(0.3)
-		for i in S:
-			var a: Vector3 = ep[i]
-			var b: Vector3 = ep[i + 1]
-			var la := a + n * 0.1
-			var lb := b + n * 0.1
+		var K := 6
+		var lp: Array = []
+		for k in K + 1:
+			var q := _along(ep, float(k) / K)
+			var h := _h01(roundi(q.x * 64.0), roundi(q.z * 64.0), 77)
+			lp.append([q, 0.06 + 0.08 * h, 0.06 + 0.18 * fmod(h * 7.13, 1.0)])
+		var dc := Color.WHITE.darkened(0.35)
+		var sh := Color(0.0, 0.0, 0.0, 0.0)
+		for k in K:
+			var a: Vector3 = lp[k][0]
+			var b: Vector3 = lp[k + 1][0]
+			var la := a + n * float(lp[k][1])
+			var lb := b + n * float(lp[k + 1][1])
+			var da := la - Vector3(0, float(lp[k][2]), 0)
+			var db := lb - Vector3(0, float(lp[k + 1][2]), 0)
 			_quad1(tk, a, b, lb, la, Vector3.UP, Color.WHITE)
-			_quad(tk, la, lb, lb - Vector3(0, lip, 0), la - Vector3(0, lip, 0), n, [Color.WHITE, Color.WHITE, dc, dc])
+			_quad(tk, la, lb, db, da, n, [Color.WHITE, Color.WHITE, dc, dc])
+			# 그늘 띠: 늘어진 풀 끝 밑 바위면에 어두운 줄(아래로 사라짐) — 바위 판보다 살짝 앞
+			var sa := a + n * 0.17 - Vector3(0, float(lp[k][2]), 0)
+			var sb := b + n * 0.17 - Vector3(0, float(lp[k + 1][2]), 0)
+			_quad("shade", sa, sb, sb - Vector3(0, 0.22, 0), sa - Vector3(0, 0.22, 0), n, [Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.42), sh, sh])
 	# 담쟁이(높은 벽 몇 곳)
 	if y1 - y0 >= 2.0 and rnd.randf() < 0.14:
 		var hp := p0.lerp(p1, rnd.randf_range(0.2, 0.8)) + n * 0.2
@@ -707,26 +754,47 @@ static func _h01(a: int, b: int, c: int) -> float:
 	return float(hash(Vector3i(a, b, c)) % 100003) / 100003.0
 
 
+## 계단(2026-12-20 다시 — 단마다 칸 뒤끝까지 상자를 겹쳐 옆면이 같은 평면에서 다른 색으로 겹쳐 깜빡이고, 디딤판·챌판 명암이 같아
+## 텍스처를 덮어씌운 덩어리로 보였다): 단 높이 0.5(10줄), 디딤판(판석, 빛) + 앞 모서리 1도트 빛 테, 챌판(그늘), 옆면은 제 단 구간만
+## 이웃 절벽과 같은 돌(쌓은 돌 칸 = ashlar, 바위 칸 = rock)로 — 절벽에 깎아 낸 계단으로 읽힌다
 func _stair(c: Vector2i) -> void:
 	var o: Vector2i = _stairs[c]
 	var lo := floor_h(c)
 	var hi := top_h(c)
-	var steps := maxi(1, roundi((hi - lo) * 3.0))
+	var steps := maxi(1, roundi((hi - lo) * 2.0))
 	var low_dir := Vector3(o.x, 0, o.y)
 	var side := Vector3(-low_dir.z, 0, low_dir.x)
 	var ctr := Vector3(c.x + 0.5, 0, c.y + 0.5)
-	var bas := Basis(side, Vector3.UP, low_dir)
+	var side_key := "ashlar" if cliff_kind(c) == "m" else "rock"
+	var tread_key := "block_top" if cliff_kind(c) == "m" else "rock_top"  # 바위에 깎은 계단은 바위 윗면, 쌓은 돌 계단은 다듬은 돌(판석은 밝아 떠 보였다)
+	var w := 0.5
 	for k in steps:
+		var y_prev := lo + (hi - lo) * float(k) / steps
 		var ytop := lo + (hi - lo) * float(k + 1) / steps
-		var near := 0.5 - float(k) / steps
-		var far := -0.5
-		var mid := ctr + low_dir * ((near + far) * 0.5)
-		mid.y = (ytop + lo) * 0.5
-		# 2026-12-20: 옆 계단 칸과 틈 없이(0.48은 칸 사이 세로 실선), 겉은 줄눈 없는 돌·디딤판은 판석(block_top 1칸 반복 밝은 테가 줄무늬로 떠 보였다)
-		_box("ashlar", mid, Vector3(0.5, (ytop - lo) * 0.5, (near - far) * 0.5), bas, Color.WHITE.darkened(0.28 + 0.1 * (steps - k) / steps), "flag")
-		# 디딤판은 챌판보다 밝게(빛 받는 면) — 한 색이면 계단이 한 덩이로 뭉갰다
-		var tn := ctr + low_dir * near
-		var tf := ctr + low_dir * far
-		var tc := Color.WHITE.darkened(0.04 * (steps - k) / steps)
-		_quad1("flag", Vector3(tn.x, ytop + 0.003, tn.z) - side * 0.5, Vector3(tn.x, ytop + 0.003, tn.z) + side * 0.5,
-			Vector3(tf.x, ytop + 0.003, tf.z) + side * 0.5, Vector3(tf.x, ytop + 0.003, tf.z) - side * 0.5, Vector3.UP, tc)
+		var d0 := 0.5 - float(k) / steps         # 이 단 앞(낮은 쪽)
+		var d1 := 0.5 - float(k + 1) / steps     # 이 단 뒤(다음 단 앞)
+		var f := ctr + low_dir * d0
+		var b := ctr + low_dir * d1
+		var shade := 0.72 + 0.12 * float(k + 1) / steps  # 디딤판: 둘레 바위 윗면보다 살짝 어둡게(0.6은 챌판과 함께 검은 줄무늬로 읽혔다)
+		var tc := Color.WHITE * shade
+		tc.a = 1.0
+		var nose := 0.045
+		var fn := ctr + low_dir * (d0 - nose)
+		# 디딤판(앞 모서리 빛 테 + 나머지)
+		_quad1(tread_key, _yv(f - side * w, ytop), _yv(f + side * w, ytop), _yv(fn + side * w, ytop), _yv(fn - side * w, ytop), Vector3.UP, tc.lightened(0.22))
+		# 디딤판 안쪽 끝: 다음 챌판 밑 그늘 띠(맨 위 단은 없음) — 단과 단이 만나는 안쪽 모서리를 깊게
+		var bk := ctr + low_dir * (d1 + 0.07) if k < steps - 1 else b
+		_quad1(tread_key, _yv(fn - side * w, ytop), _yv(fn + side * w, ytop), _yv(bk + side * w, ytop), _yv(bk - side * w, ytop), Vector3.UP, tc)
+		if k < steps - 1:
+			_quad1(tread_key, _yv(bk - side * w, ytop), _yv(bk + side * w, ytop), _yv(b + side * w, ytop), _yv(b - side * w, ytop), Vector3.UP, tc.darkened(0.3))
+		# 챌판(낮은 쪽을 봄 — 셰이더가 해 방향으로 이미 어둡게 하므로 조금만 더: 0.42는 거의 검정이었다)
+		_quad1(side_key, _yv(f - side * w, y_prev), _yv(f + side * w, y_prev), _yv(f + side * w, ytop), _yv(f - side * w, ytop), low_dir, Color.WHITE.darkened(0.16))
+		# 옆면 두 쪽: 제 단 구간[d1, d0]만, 바닥부터 이 단 높이까지
+		var sc := _shade(ytop, lo, hi).darkened(0.12)
+		for sg: float in [-1.0, 1.0]:
+			var sn := side * sg
+			_quad1(side_key, _yv(f + sn * w, lo), _yv(b + sn * w, lo), _yv(b + sn * w, ytop), _yv(f + sn * w, ytop), sn, sc)
+
+
+static func _yv(p: Vector3, y: float) -> Vector3:
+	return Vector3(p.x, y, p.z)

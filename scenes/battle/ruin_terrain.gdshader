@@ -12,11 +12,11 @@ uniform float tex_units = 2.0;
 uniform int uv_mode = 0;          // 0 = 세계 좌표 삼면 투영, 1 = 그물 UV(담쟁이 판)
 uniform bool edge_blend = false;
 uniform vec3 sun = vec3(-0.6, 0.72, 0.3);
-uniform float sun_k = 0.45;      // 면 방향 음영 세기(평지 = 1)
-uniform float fill_k = 0.12;     // 카메라 쪽(남) 면 채움 빛
+uniform float sun_k = 0.78;      // 면 방향 음영 세기(평지 = 1). 2026-12-20 입체감: 0.45 + 채움 0.12면 남쪽 면이 윗면의 0.97 — 벽·상자 앞면이 바닥과 같은 밝기라 납작했다 → 앞면 ≈ 0.75
+uniform float fill_k = 0.0;      // 카메라 쪽(남) 면 채움 빛(끔 — 앞면이 윗면만큼 밝아졌다)
 uniform float wrap = 0.3;
 uniform int bands = 3;
-uniform float shade_min = 0.6;
+uniform float shade_min = 0.5;
 uniform float top_gain = 1.08;
 uniform float gain = 1.0;        // 재질 밝기(잎 판 — 견본의 밝은 녹슨 잎)   // 해 받는 윗면(바닥)을 조금 밝게 — 견본 6의 밝은 판석
 uniform bool cutaway = false;

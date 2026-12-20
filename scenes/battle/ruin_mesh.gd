@@ -67,12 +67,11 @@ func _box(key: String, c: Vector3, e: Vector3, b: Basis, col: Color, top_k: Stri
 
 
 ## 카메라를 보는 판(담쟁이) — 그림 UV 0~1
-func _card(key: String, c: Vector3, right: Vector3, up: Vector3, face: Vector3) -> void:
+func _card(key: String, c: Vector3, right: Vector3, up: Vector3, face: Vector3, w := Color.WHITE) -> void:
 	var a := c - right + up
 	var b := c + right + up
 	var d := c + right - up
 	var e := c - right - up
-	var w := Color.WHITE
 	_tri(key, a, b, d, face, w, w, w, Vector2(0, 0), Vector2(1, 0), Vector2(1, 1))
 	_tri(key, a, d, e, face, w, w, w, Vector2(0, 0), Vector2(1, 1), Vector2(0, 1))
 

@@ -44,7 +44,7 @@ P = {
     "grass_dry": pal("#6b5f31", "#857840", "#918346", "#9d8e4c", "#ad9d56", "#c2b06a", "#7f8440", "#737839"),  # … 초록 덩이·초록 그늘
     "moss": pal("#2f4426", "#3e5329", "#465e2e", "#4d6631", "#5c7737", "#6f8a40", "#a49a58", "#000000"),
     "dirt": pal("#46392c", "#564736", "#5e4e3a", "#665540", "#8a7a5e", "#77664c", "#4e4032"),  # 그늘·어두운·바탕·밝은·자갈 위·자갈·자갈 그늘
-    "rock": pal("#2b2e31", "#3c4043", "#4a4e50", "#55585a", "#666866", "#43474a"),  # 틈·그늘·바탕·밝은·턱 빛·풍화
+    "rock": pal("#2f3033", "#414245", "#525357", "#636468", "#7a7b7b", "#66754a", "#505d39", "#4a4c50"),  # 틈·그늘 면·바탕 면·밝은 면·빛 면·이끼·이끼 그늘·빗물 얼룩
     "masonry": pal("#4d554b", "#5e665a", "#646c5f", "#6c7466", "#747c6d", "#7f8777", "#8b9382", "#62703f", "#55613a"),  # 줄눈·메운 줄눈·돌 계단 5·이끼·이끼 그늘
 }
 
@@ -297,7 +297,7 @@ def mounds(lv, seed, count, ok, up=1, rim=-1):
 
 # ── 재질 ─────────────────────────────────────
 
-def stone_surface(sid, seed, alt_p, wear_cut, edge_top, edge_left, edge_bot, edge_right, joint):
+def stone_surface(sid, seed, alt_p, wear_cut, edge_top, edge_left, edge_bot, edge_right, joint, clean=False):
     """돌 겉(2026-12-20 퀄리티 업 — 돌을 한 색 판으로 칠하면 너무 단순했다): 계단 번호 2~6(그늘2·바탕 4·빛 6), 줄눈 0·메운 줄눈 1.
     돌마다 바탕/밝은 돌, 위·왼 테 1도트 빛, 아래·오른 테 그늘(아래는 2도트 — 돌 두께), 돌 안 낮은 대비 얼룩(10도트 덩이)·드문 홈,
     여러 돌에 걸친 풍화, 모서리 이 빠짐. 줄눈은 1도트, 일부는 흙·이끼로 메워 끊긴다(굵은 고른 선 없음). 모두 한 단계씩."""
@@ -307,15 +307,18 @@ def stone_surface(sid, seed, alt_p, wear_cut, edge_top, edge_left, edge_bot, edg
     wear = fbm(3, seed + 9)
     per = np.array([wear[sid == s].mean() if (sid == s).any() else 1 for s in range(k)])
     v = np.where(per[sid] < wear_cut, v - 1, v)
-    mot = warp(fbm(26, seed + 11), seed + 12, 2.0)
-    v = v + (mot > 0.68).astype(int) - (mot < 0.27).astype(int)
-    pits = (fbm(64, seed + 13, 1) > 0.86) & (rng.random(sid.shape) < 0.35)
-    v = np.where(pits, v - 1, v)
+    # clean(다듬은 돌 — 쌓은 돌·ashlar, 2026-12-20 사용자: 벽돌이 지저분): 얼룩은 넓고 드물게, 홈 없음 — 돌 한 장은 거의 한 색 + 테
+    mot = warp(fbm(12 if clean else 26, seed + 11), seed + 12, 2.0)
+    hi_c, lo_c = (0.8, 0.12) if clean else (0.68, 0.27)
+    v = v + (mot > hi_c).astype(int) - (mot < lo_c).astype(int)
+    if not clean:
+        pits = (fbm(64, seed + 13, 1) > 0.86) & (rng.random(sid.shape) < 0.35)
+        v = np.where(pits, v - 1, v)
     v = np.where(edge_top | edge_left, np.maximum(v, 0) + 1, v)
     v = np.where(edge_bot | edge_right, np.minimum(v, 0) - 1, v)
     lv = np.clip(4 + v, 2, 6)
     jf = fbm(10, seed + 14)
-    lv = np.where(joint, np.where(jf > 0.62, 1, 0), lv)
+    lv = np.where(joint, np.where(jf > (0.82 if clean else 0.62), 1, 0), lv)
     return lv
 
 
@@ -399,22 +402,56 @@ def rock_top(sheet):
 
 
 def rock(sheet):
-    """절벽 면(세운 면 — 1유닛 20줄): 세로로 긴 쪼갠 판, 판 윗줄 턱 빛, 판 안 낮은 대비 얼룩(아래 그늘 줄은 틈과 붙어 2도트 선이라 뺌).
-    틈(2026-12-20 매끄럽게): 한 단계만 어둡게(1), 진한 틈(0)은 짧은 토막만, 일부는 끊김 — 옛 판 둘레 고른 검은 선이 절벽에 굵은 사선으로 보였다."""
+    """절벽 면(세운 면 — 1유닛 20줄, 2026-12-20 다시: 판 둘레 선만 있어 회색 줄 그은 판자처럼 보였다).
+    큰 바위 덩이(크기 고르지 않게) 안을 작은 면으로 쪼개 면마다 기울기를 주고 왼쪽 위 해로 밝기 4단계 — 쪼갠 바위의 면 맛.
+    덩이 왼·위 테 1도트 빛, 덩이 사이 틈 1도트(아래 덩이 윗면이 받는 빛과 붙어 깊이), 세로로 흘러내린 빗물 얼룩, 틈 위쪽 이끼."""
     p = P["rock"]
-    idx, edge = stones(14, 71, sx=2.4, sy=0.8)
     rng = np.random.default_rng(72)
-    lv = np.where((rng.random(idx.max() + 1) < 0.35)[idx], 3, 2)
-    mot = warp(fbm(20, 74), 75, 2.0)
-    lv = np.where((mot > 0.7) & (lv == 2), 3, lv)
-    lv = np.where((mot < 0.25) & (lv == 3), 2, lv)
-    up = (np.roll(idx, 1, 0) != idx) | (np.roll(idx, 2, 0) != idx)
-    lv = np.where(up & (edge > 0.8), 4, lv)
-    st = blobs(73, 2, (0.7,), r=2) > 0  # 넓은 풍화
-    lv = np.where(st & (lv == 3), 5, lv)
+    big, bedge = stones(24, 71, sx=0.72, sy=1.35, relax=2)
+    fac, fedge = stones(110, 77, sx=1.1, sy=1.0, relax=1)
+    nb, nf = big.max() + 1, fac.max() + 1
+    # 덩이 = 볼록한 바위: 덩이 가운데(감기는 평균)에서 떨어진 쪽이 면 방향 — 왼쪽 위가 밝고 오른쪽 아래가 그늘.
+    # 작은 면(덩이 × 쪼갠 면)마다 평균 밝기로 끊어 쪼갠 면 맛, 면마다 조금 흔듦.
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+    ang_x, ang_y = xx / N * 2 * np.pi, yy / N * 2 * np.pi
+    cx = np.zeros(nb); cy = np.zeros(nb); sz = np.zeros(nb)
+    for k in range(nb):
+        m = big == k
+        if m.any():
+            cx[k] = (np.arctan2(np.sin(ang_x[m]).mean(), np.cos(ang_x[m]).mean()) / (2 * np.pi) * N) % N
+            cy[k] = (np.arctan2(np.sin(ang_y[m]).mean(), np.cos(ang_y[m]).mean()) / (2 * np.pi) * N) % N
+            sz[k] = np.sqrt(m.sum()) * 0.5
+    dx = (xx - cx[big] + N / 2) % N - N / 2
+    dy = (yy - cy[big] + N / 2) % N - N / 2
+    rx, ry = dx / sz[big], dy / sz[big]
+    lit_px = (-0.6 * rx - 0.75 * ry) * 0.9 + 0.25  # 왼쪽 위(−x, −y) 밝음 + 앞면 바탕
+    key = big * 1000 + fac
+    uk, inv = np.unique(key, return_inverse=True)
+    inv = inv.reshape(N, N)
+    mean = np.bincount(inv.ravel(), lit_px.ravel()) / np.bincount(inv.ravel())
+    jit = rng.uniform(-0.12, 0.12, len(uk))
+    boff = rng.uniform(-0.1, 0.1, nb)  # 덩이마다 밝기 조금
+    b = mean[inv] + jit[inv] + boff[big]
+    lv = np.select([b < -0.2, b < 0.15, b < 0.5], [1, 2, 3], 4)
+    # 덩이 테: 왼·위 1도트 빛, 오른·아래 1도트 그늘, 덩이 사이 틈
+    up = np.roll(big, 1, 0) != big
+    lf = np.roll(big, 1, 1) != big
+    dn = np.roll(big, -1, 0) != big
+    rt = np.roll(big, -1, 1) != big
+    crev = bedge < 1.0
+    lv = np.where((up | lf) & ~crev, np.minimum(lv + 1, 4), lv)
+    lv = np.where((dn | rt) & ~crev & ~(up | lf), np.maximum(lv - 1, 1), lv)
+    # 빗물 얼룩: 세로로 늘인 잡음(4배) — 한 단계 어둡게, 밝은 면에서만
+    yi, xi = np.mgrid[0:N, 0:N]
+    st = fbm(10, 78)[(yi // 4) % N, xi]
+    lv = np.where((st > 0.66) & (lv >= 2) & (lv <= 3), 7, lv)
     jf = fbm(12, 76)
-    crack = np.where(jf > 0.7, 0, np.where(jf < 0.3, 2, 1))  # 진한 토막·끊김·한 단계
-    lv = np.where(edge < 1.0, crack, lv)
+    lv = np.where(crev, np.where(jf < 0.25, 1, 0), lv)  # 틈: 대개 1도트 진한, 일부는 그늘색으로 흐려 끊김
+    # 이끼: 틈 바로 위 덩이 윗면(빛 받는 턱)에 덩이로
+    mo = fbm(14, 79)
+    moss_ok = np.roll(crev, -1, 0) | np.roll(crev, -2, 0) | np.roll(crev, -3, 0) | np.roll(crev, -4, 0)
+    moss_ok = moss_ok & ~crev & (mo > 0.66)
+    lv = np.where(moss_ok, np.where(mo > 0.8, 5, 6), lv)
     save("rock", paint(lv, p), sheet)
 
 
@@ -424,8 +461,18 @@ def ashlar(sheet):
     p = P["masonry"]
     idx, _ = stones(20, 95, sx=0.7, sy=1.4)  # 넓은 닳음 덩이
     no = np.zeros((N, N), bool)
-    lv = stone_surface(idx, 96, 0.0, 0.2, no, no, no, no, no)
+    lv = stone_surface(idx, 96, 0.0, 0.2, no, no, no, no, no, clean=True)
     save("ashlar", paint(lv, p), sheet)
+
+
+def block_top(sheet):
+    """다듬은 돌 윗면(2026-12-20 — 옛 32도트 그림은 둘레 밝은 테가 세계 좌표로 1유닛마다 되풀이돼 갓돌·상자 윗면마다 돌 경계와 상관없는 밝은 줄이 생겼다):
+    테 없이 밝은 바탕 + 넓은 낮은 대비 얼룩만 — 모서리는 그물(윗면·앞면 밝기 차)이 맡는다."""
+    p = P["masonry"]
+    idx, _ = stones(16, 99, sx=1.0, sy=1.0)
+    no = np.zeros((N, N), bool)
+    lv = stone_surface(idx, 100, 0.0, 0.18, no, no, no, no, no, clean=True) + 1  # 바탕 5(앞면보다 한 단계 밝게)
+    save("block_top", paint(np.clip(lv, 3, 6), p), sheet)
 
 
 def masonry(sheet):
@@ -450,13 +497,14 @@ def masonry(sheet):
     lf = (np.roll(sid, 1, 1) != sid) & inner
     dn = ((yy % rh) == rh - 2) & inner
     rt = (np.roll(sid, -2, 1) != sid) & inner
-    lv = stone_surface(sid, 92, 0.25, 0.25, up, lf, dn, rt, joint)
+    lv = stone_surface(sid, 92, 0.3, 0.2, up, lf, dn, rt, joint, clean=True)
     # 모서리 이 빠짐(돌 귀퉁이 1도트)
-    corner = (up | dn) & (lf | rt) & (rng.random((N, N)) < 0.5)
+    corner = (up | dn) & (lf | rt) & (rng.random((N, N)) < 0.2)
     lv = np.where(corner, 1, lv)
     mo = rng.random(sn) < 0.1  # 이끼: 돌 열에 하나 — 돌 아래쪽 덩이
-    mn = fbm(16, 93)
-    lv = np.where(mo[sid] & ((yy % rh) >= 5) & inner & (mn > 0.4), np.where(mn > 0.65, 7, 8), lv)
+    mn = warp(fbm(30, 93), 94, 2.0)  # 덩이 모양(돌 한 장을 네모로 채우지 않게 — 돌 아래쪽에서 위로 들쭉날쭉)
+    dep = (yy % rh) + (mn * 6).astype(int)
+    lv = np.where(mo[sid] & (dep >= 12) & inner, np.where(mn > 0.6, 7, 8), lv)
     save("masonry", paint(lv, p), sheet)
 
 
@@ -473,9 +521,10 @@ def main():
     rock(sheet)
     masonry(sheet)
     ashlar(sheet)
+    block_top(sheet)
     if "--sheet" in sys.argv:
         path = sys.argv[sys.argv.index("--sheet") + 1]
-        im = Image.new("RGB", (5 * 520, 2 * 540), (20, 20, 20))
+        im = Image.new("RGB", (5 * 520, 3 * 540), (20, 20, 20))
         for i, (n, rgb) in enumerate(sheet):
             im.paste(Image.fromarray(rgb.astype(np.uint8)).resize((512, 512), Image.NEAREST), ((i % 5) * 520, (i // 5) * 540))
         im.save(path)

@@ -245,6 +245,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 		ruin_t = TerrainRuin.new(self)
 		for k: String in TerrainRuin.mat_keys():
 			_mats["rt_" + k] = TerrainRuin.make_mat(k, RUIN_SHADER)
+		_mats["shade_veil"] = TerrainRuin.make_veil()  # 드리운 그늘 띠(풀 턱 밑 등 — rt_ 이름이 아니라 어둠 재질 목록에 안 들어감)
 	var rim_mat := StandardMaterial3D.new()
 	rim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	rim_mat.vertex_color_use_as_albedo = true
@@ -290,7 +291,7 @@ func _make_mat(sheet: String, shader: Shader, cutaway: bool, key: String = "") -
 
 
 static var wall_style := "mix"  # 벽 세우는 방식(wall_styles.gd — --wall_style: mix·a·tall)
-const CHUNK_MATS := {"floor": "floors", "top": "wall_tops", "face": "wall_faces", "rim": "rim", "ruin": "ruin_tops", "water": "floors_overlay"}
+const CHUNK_MATS := {"floor": "floors", "top": "wall_tops", "face": "wall_faces", "rim": "rim", "ruin": "ruin_tops", "water": "floors_overlay", "rt_shade": "shade_veil"}
 
 
 ## 덩어리 ch의 그물 칸(종류 kind) — 없으면 만든다. 재질은 맵 전체가 같은 것을 나눠 쓴다.

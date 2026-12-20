@@ -50,7 +50,7 @@ func test_ruin_ground_and_stairs() -> void:
 	assert_true(hi > mid and mid > lo, "계단은 서쪽(오르는 쪽)이 높다")
 	assert_near(mid, 2.0, 0.01, "가운데 = 반 높이")
 	var d: Dictionary = view._chunks.get(Vector2i(0, 0), {})
-	assert_true(d.has("rt_ashlar") and d.has("rt_flag"), "계단 돌(겉 ashlar·디딤판 판석 — 2026-12-20)")
+	assert_true(d.has("rt_rock_top") or d.has("rt_block_top"), "계단 디딤판(바위 윗면 또는 다듬은 돌 — 2026-12-20)")
 
 
 ## 절벽 종류: art.ruin_cliff 글자가 정하고, 없으면 박석·판석 윗면 = 쌓은 돌, 나머지 = 바위.
@@ -285,3 +285,25 @@ func test_ruin_bridge_arch_smooth() -> void:
 	assert_true(src.contains("_pier_foam(p, piers, zc, hw)"), "기둥 물가 테")
 	assert_false(src.contains("var w := minf(0.25, s1 - x)"), "0.25 상자 계단 없음")
 
+
+
+## 재질 경계 알파(2026-12-20): 사라지는 변 0 → 0.5 → 1(칸의 2/3), 모서리 이웃만 낮아도 그 모서리가 사라진다
+func test_ruin_fade_alpha_ramp() -> void:
+	var f := [true, false, false, false, false, false, false, false]
+	assert_eq(TerrainRuin.fade_alpha(f, 0, 1), 0.0)
+	assert_eq(TerrainRuin.fade_alpha(f, 1, 1), 0.5)
+	assert_eq(TerrainRuin.fade_alpha(f, 2, 1), 1.0)
+	var corner := [false, false, false, false, true, false, false, false]
+	assert_eq(TerrainRuin.fade_alpha(corner, 0, 0), 0.0)
+	assert_eq(TerrainRuin.fade_alpha(corner, 1, 1), 0.5)
+	assert_eq(TerrainRuin.fade_alpha(corner, 3, 0), 1.0)
+
+
+## 입체감(2026-12-20): 남쪽 면이 윗면보다 확실히 어둡다(채움 빛 끔), 소품은 땅 닿는 그늘, 계단은 단 구간마다 옆면
+func test_ruin_form_shading() -> void:
+	var sh := FileAccess.get_file_as_string("res://scenes/battle/ruin_terrain.gdshader")
+	assert_true(sh.contains("uniform float sun_k = 0.78;") and sh.contains("uniform float fill_k = 0.0;"), "앞면 ≈ 윗면 0.75")
+	var pr := FileAccess.get_file_as_string("res://scenes/battle/ruin_props.gd")
+	assert_true(pr.contains("_contact(p)") and pr.contains("const CONTACT"), "소품 땅 그늘")
+	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
+	assert_true(tr.contains("var tread_key :=") and tr.contains("_quad1(side_key, _yv(f + sn * w, lo), _yv(b + sn * w, lo)"), "계단 단 구간 옆면")
