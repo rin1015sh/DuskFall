@@ -246,5 +246,6 @@ func test_free_decals_stretched() -> void:
 func test_ruin_no_hairline_gaps() -> void:
 	var src := FileAccess.get_file_as_string("res://scenes/battle/ruin_props.gd")
 	assert_true(src.contains("Vector3(w * 0.5, hh, hw)") and src.contains("Vector3(w * 0.5, 0.06, hw + 0.05)"), "다리 조각 틈 없음")
+	assert_true(src.contains("Vector3(w * 0.5, 0.14, 0.09)"), "난간 조각 틈 없음(2026-12-20 — 틈으로 세로 실선)")
 	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
 	assert_false(tr.contains("Color(0.3, 0.3, 0.32)"), "검은 줄눈 뒤판 없음")

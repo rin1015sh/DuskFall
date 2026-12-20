@@ -37,15 +37,15 @@ def pal(*cs):
 
 # 재질 팔레트(번호 = 쓰임). 단계 차이를 작게 — 넓은 면이 조용하도록
 P = {
-    "flag": pal("#535b53", "#77806f", "#848b7a", "#68724a", "#5b6440", "#6a6f63"),     # 틈·바탕·밝은 돌·이끼·이끼 그늘·금 둘레
-    "cobble": pal("#4b4741", "#6d695f", "#7a766a", "#636a45", "#565c3c", "#625e55"),
+    "flag": pal("#4c544c", "#5d665a", "#646d61", "#6e776a", "#78816f", "#838b79", "#8e9583", "#68724a", "#5b6440"),  # 틈·메운 틈·돌 계단 5(그늘2·바탕·밝은 돌·빛)·이끼·이끼 그늘
+    "cobble": pal("#4a463f", "#59554d", "#5f5b53", "#666259", "#6e6a60", "#79756a", "#847f73", "#636a45", "#565c3c"),
     "rock_top": pal("#3a3e40", "#55595a", "#616462", "#4f6630", "#40552a", "#4b4f50"),
     "grass": pal("#3b4b26", "#4a5a2b", "#53642f", "#5b6c33", "#6d7d3a", "#86944a", "#b8a65a", "#a77a6a"),  # 그늘·어두운 덩이·바탕·밝은 덩이·날·끝·꽃1·꽃2
     "grass_dry": pal("#6b5f31", "#857840", "#918346", "#9d8e4c", "#ad9d56", "#c2b06a", "#7f8440", "#737839"),  # … 초록 덩이·초록 그늘
     "moss": pal("#2f4426", "#3e5329", "#465e2e", "#4d6631", "#5c7737", "#6f8a40", "#a49a58", "#000000"),
     "dirt": pal("#46392c", "#564736", "#5e4e3a", "#665540", "#8a7a5e", "#77664c", "#4e4032"),  # 그늘·어두운·바탕·밝은·자갈 위·자갈·자갈 그늘
     "rock": pal("#2b2e31", "#3c4043", "#4a4e50", "#55585a", "#666866", "#43474a"),  # 틈·그늘·바탕·밝은·턱 빛·풍화
-    "masonry": pal("#4a5249", "#737b6c", "#7c8474", "#8c9484", "#5a6e35", "#4a5b2d", "#6a7263"),  # 줄눈·바탕·밝은 돌·윗줄 빛·이끼·이끼 그늘·풍화
+    "masonry": pal("#4d554b", "#5e665a", "#646c5f", "#6c7466", "#747c6d", "#7f8777", "#8b9382", "#62703f", "#55613a"),  # 줄눈·메운 줄눈·돌 계단 5·이끼·이끼 그늘
 }
 
 
@@ -297,20 +297,42 @@ def mounds(lv, seed, count, ok, up=1, rim=-1):
 
 # ── 재질 ─────────────────────────────────────
 
+def stone_surface(sid, seed, alt_p, wear_cut, edge_top, edge_left, edge_bot, edge_right, joint):
+    """돌 겉(2026-12-20 퀄리티 업 — 돌을 한 색 판으로 칠하면 너무 단순했다): 계단 번호 2~6(그늘2·바탕 4·빛 6), 줄눈 0·메운 줄눈 1.
+    돌마다 바탕/밝은 돌, 위·왼 테 1도트 빛, 아래·오른 테 그늘(아래는 2도트 — 돌 두께), 돌 안 낮은 대비 얼룩(10도트 덩이)·드문 홈,
+    여러 돌에 걸친 풍화, 모서리 이 빠짐. 줄눈은 1도트, 일부는 흙·이끼로 메워 끊긴다(굵은 고른 선 없음). 모두 한 단계씩."""
+    rng = np.random.default_rng(seed)
+    k = sid.max() + 1
+    v = np.where((rng.random(k) < alt_p)[sid], 1, 0)
+    wear = fbm(3, seed + 9)
+    per = np.array([wear[sid == s].mean() if (sid == s).any() else 1 for s in range(k)])
+    v = np.where(per[sid] < wear_cut, v - 1, v)
+    mot = warp(fbm(26, seed + 11), seed + 12, 2.0)
+    v = v + (mot > 0.68).astype(int) - (mot < 0.27).astype(int)
+    pits = (fbm(64, seed + 13, 1) > 0.86) & (rng.random(sid.shape) < 0.35)
+    v = np.where(pits, v - 1, v)
+    v = np.where(edge_top | edge_left, np.maximum(v, 0) + 1, v)
+    v = np.where(edge_bot | edge_right, np.minimum(v, 0) - 1, v)
+    lv = np.clip(4 + v, 2, 6)
+    jf = fbm(10, seed + 14)
+    lv = np.where(joint, np.where(jf > 0.62, 1, 0), lv)
+    return lv
+
+
 def stone_floor(name, n, seed, alt_p, moss_p, crack_p, sheet):
     p = P[name]
     idx, edge = stones(n, seed, sy=FLOOR_SY)
-    rng = np.random.default_rng(seed + 5)
-    lv = np.where((rng.random(idx.max() + 1) < alt_p)[idx], 2, 1)
-    # 넓은 풍화 얼룩 — 여러 돌에 걸쳐 바탕 돌만 한 단계 어둡게(돌 하나하나가 따로 튀지 않게 돌 단위로)
-    wear = fbm(3, seed + 9)
-    per_stone = np.array([wear[idx == s].mean() if (idx == s).any() else 0 for s in range(idx.max() + 1)])
-    lv = np.where((per_stone[idx] < 0.22) & (lv == 1), 5, lv)
-    lv = accents(idx, lv, edge, seed + 7, moss_p, crack_p, moss=(3, 4), crack=0)
-    top = (np.roll(idx, 1, 0) != idx) & (edge >= 1.0)  # 돌 윗 가장자리(틈 바로 밑 줄) — 돌 모양이 틈 대신 빛으로 읽히게
-    lv = np.where(top & (lv == 1), 2, lv)
-    lv = np.where(top & (lv == 2) & (np.roll(lv, 1, 0) != 2), 2, lv)
-    lv = joints(idx, edge, lv, 0)
+    joint = edge < 1.0
+    up = np.roll(idx, 1, 0) != idx
+    lf = np.roll(idx, 1, 1) != idx
+    dn = (np.roll(idx, -1, 0) != idx) | (np.roll(idx, -2, 0) != idx)
+    rt = np.roll(idx, -1, 1) != idx
+    inner = ~joint
+    lv = stone_surface(idx, seed + 5, alt_p, 0.22, up & inner, lf & inner, dn & inner, rt & inner, joint)
+    # 모서리 이 빠짐: 세 돌이 만나는 곳 둘레 1~2도트를 메운 줄눈 색으로
+    nb = sum((np.roll(np.roll(idx, dy, 0), dx, 1) != idx).astype(int) for dy in (-2, 0, 2) for dx in (-2, 0, 2))
+    lv = np.where((nb >= 5) & inner & (fbm(40, seed + 15, 1) > 0.45), 1, lv)
+    lv = accents(idx, lv, edge, seed + 7, moss_p, crack_p, moss=(7, 8), crack=0)
     save(name, paint(lv, p), sheet)
 
 
@@ -393,46 +415,41 @@ def rock(sheet):
 
 
 def masonry(sheet):
-    """쌓은 돌(세운 면 — 1유닛 20줄): 단 높이 10줄, 돌 너비 18~30, 단마다 엇갈림. 돌마다 윗줄 빛, 줄눈 아래·오른쪽 1도트."""
+    """쌓은 돌(세운 면 — 1유닛 20줄): 단 높이 13줄, 돌 너비 26~40, 단마다 엇갈림. 돌 겉은 stone_surface(돌마다 빛·그늘 테·얼룩·홈·풍화), 줄눈 1도트(일부 메움)."""
     p = P["masonry"]
     rng = np.random.default_rng(91)
-    lv = np.zeros((N, N), int)
     sid = np.zeros((N, N), int)
     rh, sn = 13, 0
     for r in range(N // rh + 1):
         x = -int(rng.integers(0, 14))
         while x < N:
             w = int(rng.integers(26, 41))
-            v = 2 if rng.random() < 0.25 else 1
-            for t in range(rh):
-                y = r * rh + t
-                if y >= N:
-                    break
-                for s in range(w):
-                    xi = (x + s) % N
-                    c = v
-                    if t == 0 and 0 < s < w - 2:
-                        c = 3 if v == 2 else 2  # 윗줄 빛: 밝은 돌은 한 단계 더, 바탕 돌은 밝은 돌 색
-                    if t == rh - 1 or s == w - 1:
-                        c = 0
-                    lv[y, xi] = c
-                    sid[y, xi] = sn
+            y0, y1 = r * rh, min(N, r * rh + rh)
+            for s_ in range(w):
+                sid[y0:y1, (x + s_) % N] = sn
             sn += 1
             x += w
-    wear = fbm(3, 92)
-    per = np.array([wear[sid == s].mean() if (sid == s).any() else 1 for s in range(sn)])
-    lv = np.where((per[sid] < 0.25) & (lv == 1), 6, lv)
+    yy = np.mgrid[0:N, 0:N][0]
+    joint = ((yy % rh) == rh - 1) | (np.roll(sid, -1, 1) != sid)
+    inner = ~joint
+    up = (np.roll(sid, 1, 0) != sid) & inner
+    lf = (np.roll(sid, 1, 1) != sid) & inner
+    dn = ((yy % rh) == rh - 2) & inner
+    rt = (np.roll(sid, -2, 1) != sid) & inner
+    lv = stone_surface(sid, 92, 0.25, 0.25, up, lf, dn, rt, joint)
+    # 모서리 이 빠짐(돌 귀퉁이 1도트)
+    corner = (up | dn) & (lf | rt) & (rng.random((N, N)) < 0.5)
+    lv = np.where(corner, 1, lv)
     mo = rng.random(sn) < 0.1  # 이끼: 돌 열에 하나 — 돌 아래쪽 덩이
     mn = fbm(16, 93)
-    yy = np.mgrid[0:N, 0:N][0] % rh
-    lv = np.where(mo[sid] & (yy >= 4) & (lv != 0) & (mn > 0.4), np.where(mn > 0.65, 4, 5), lv)
+    lv = np.where(mo[sid] & ((yy % rh) >= 5) & inner & (mn > 0.4), np.where(mn > 0.65, 7, 8), lv)
     save("masonry", paint(lv, p), sheet)
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     sheet = []
-    stone_floor("flag", 49, 11, 0.3, 0.06, 0.06, sheet)      # 판석: 1칸 남짓
+    stone_floor("flag", 72, 13, 0.3, 0.06, 0.06, sheet)      # 판석: 1칸 안팎(49는 다리 판에서 큰 X자 선), 씨앗 13 = 네 돌 X 이음 가장 적음
     stone_floor("cobble", 196, 21, 0.3, 0.05, 0.0, sheet)    # 박석: 반 칸
     grass("grass", 31, sheet)
     grass("grass_dry", 41, sheet, clump_n=44, flowers=0)

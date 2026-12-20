@@ -213,7 +213,7 @@ func _p_bridge(p: Dictionary) -> void:
 		_box("masonry", Vector3(x + w * 0.5, deck - 0.06, zc), Vector3(w * 0.5, 0.06, hw + 0.05), bas, Color.WHITE, "flag")
 		for side: float in [-1.0, 1.0]:
 			if rnd.randf() < 0.78:
-				_box("masonry", Vector3(x + w * 0.5, deck + 0.14, zc + side * (hw - 0.02)), Vector3(w * 0.5 - 0.008, 0.14, 0.09), bas, Color.WHITE, "block_top")
+				_box("masonry", Vector3(x + w * 0.5, deck + 0.14, zc + side * (hw - 0.02)), Vector3(w * 0.5, 0.14, 0.09), bas, Color.WHITE, "block_top")
 		x += w
 	for px: float in p.get("ivy", []):
 		for k in 4:
