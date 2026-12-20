@@ -1,6 +1,6 @@
 extends Control
 ## 메인 메뉴(2026-12-20 — 옛 title_screen.gd 대신): BG3식 두 화면.
-## 처음: 밝은 위 화면(칼레단·해시계탑) + 로고 + '아무 곳이나 누르세요' → 누르면 그림이 아래 닻의 방으로 내려가고 왼쪽에 메뉴.
+## 처음: 밝은 위 화면(칼레단·해시계탑) + '아무 곳이나 누르세요'(로고 없음) → 누르면 그림이 아래 닻의 방으로 내려가고 왼쪽 위 로고와 메뉴.
 ## 메뉴: 이어하기(가장 최근 저장)·새 게임(난이도 → 캐릭터 생성은 battle_scene)·불러오기·설정·제작진·나가기(웹은 없음).
 ## 고르면 chosen({"map": id, "difficulty": d} 또는 {"snap": 저장})을 낸다. 맵 골라 들어가기는 설정 > 개발.
 
@@ -58,6 +58,7 @@ func _ready() -> void:
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
 	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	logo.modulate.a = 0.0  # 로고는 아래 메뉴 화면에서만(사용자 2026-12-20) — 위 화면은 그림과 안내 글만
 	add_child(logo)
 	hint = Label.new()
 	hint.text = UiText.t("menu_press")
@@ -132,6 +133,7 @@ func skip_to_menu() -> void:
 	_build_menu()
 	menu_box.modulate.a = 1.0
 	shade.modulate.a = 1.0
+	logo.modulate.a = 1.0
 	_layout()
 	match str(cap.get("title_panel", "")):  # 캡처: --title_panel=new|options|credits|dev
 		"new": _open_panel(Panels.new_game(self))
@@ -144,12 +146,8 @@ func _layout() -> void:
 	var vs := get_viewport_rect().size
 	var lw := clampf(vs.x * 0.3, 300.0, 520.0)
 	var lh := lw * 92.0 / 250.0
-	if state == "intro" or state == "moving" and logo.modulate.a < 0.99:
-		logo.size = Vector2(lw * 0.92, lh * 0.92)  # 나무 끝과 해시계탑 고리 사이 하늘
-		logo.position = Vector2(vs.x * 0.49 - logo.size.x / 2.0, vs.y * 0.035)
-	else:
-		logo.size = Vector2(lw, lh)
-		logo.position = Vector2(vs.x * 0.07 - lw * 0.08, vs.y * 0.07)
+	logo.size = Vector2(lw, lh)
+	logo.position = Vector2(vs.x * 0.07 - lw * 0.08, vs.y * 0.07)
 	hint.size = Vector2(vs.x, 40)
 	hint.position = Vector2(0, vs.y * 0.88)
 	menu_box.position = Vector2(vs.x * 0.07, logo.position.y + lh + vs.y * 0.05) if state == "menu" else Vector2(vs.x * 0.07, vs.y * 0.42)
@@ -180,7 +178,6 @@ func _descend() -> void:
 		_hint_tw.kill()
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(hint, "modulate:a", 0.0, 0.3)
-	tw.tween_property(logo, "modulate:a", 0.0, 0.5)
 	tw.tween_property(art, "pan", 1.0, DESCEND_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
 	state = "menu"
