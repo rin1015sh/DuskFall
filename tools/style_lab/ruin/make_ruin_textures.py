@@ -43,6 +43,8 @@ RED = ramp("#341a14", "#5a2a1c", "#844024", "#a85e30", "#c8844a")  # 녹슨 붉�
 LEAF = ramp("#1c2c1a", "#2c4424", "#40602e", "#5a7c38", "#7a9a48")
 BARK = ramp("#1e1a18", "#332c26", "#4a4036", "#625646")
 SAND = ramp("#2a3a38", "#3e524c", "#566c62", "#72887a")
+if SOFT:
+    COBBLE = ramp("#3a3836", "#55524c", "#716d64", "#8f8a7e", "#aca596")  # 게임: 따뜻한 회색(푸른 자갈이 바둑판처럼 튀었다 — 2026-12-20)
 
 
 def noise(size, cells, seed, octaves=3, wrap=True):
@@ -167,6 +169,8 @@ def cobble(size=64):
 def tufts(size, pal, base, seed, count, rmin=3, rmax=6, dense=0.0):
     """풀 무리: 큰 잡음 바탕 2단계 + 둥근 무리(위 밝게·아래 그늘) — 잎 끝 1도트는 쓰지 않는다."""
     rng = np.random.default_rng(seed)
+    if SOFT:
+        count //= 2  # 게임: 둥근 무리 반 — 작은 점무늬가 촘촘하면 환공포증처럼 보였다(2026-12-20)
     n = noise(size, 4 * (size // 64), seed)
     lv = np.where(n > 0.55, base + 1, base).astype(int)
     lv = np.where(n < 0.35, base - 1, lv)
@@ -254,7 +258,7 @@ def rock_top(size=64):
     rgb = paint(clean(np.clip(lv, 0, 5)), ROCK)
     m = tufts(size, MOSS, 2, 82, 10 * k * k)
     n = noise(size, 4 * k, 83)
-    rgb = np.where((n > 0.5)[..., None], paint(m, MOSS), rgb)
+    rgb = np.where((n > (0.6 if SOFT else 0.5))[..., None], paint(m, MOSS), rgb)
     save("rock_top", rgb)
 
 

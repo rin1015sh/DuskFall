@@ -38,6 +38,23 @@ float h2(vec2 q) {
 	return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
+// 값 잡음(매끄러움) — 넓은 얼룩용
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+// 넓은 얼룩(2026-12-20): 8칸마다 되풀이되는 재질 무늬가 안 보이게 세계 좌표 큰 얼룩으로 밝기·색을 조금씩 — 도트 4개 덩이로 끊는다
+uniform float macro_k = 0.09;
+vec3 macro_tint(vec3 w) {
+	vec2 p = floor(w.xz * 8.0) / 8.0;
+	float a = vnoise(p / 9.0) * 0.65 + vnoise(p / 23.0 + 17.0) * 0.35;
+	float b = vnoise(p / 13.0 + 41.0);
+	return vec3(1.0) + macro_k * ((a - 0.5) * 2.0 * vec3(1.0) + (b - 0.5) * vec3(0.5, 0.2, -0.6));
+}
+
 void fragment() {
 	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
 		discard;
@@ -73,6 +90,9 @@ void fragment() {
 	}
 	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
 	vec3 col = c.rgb * COLOR.rgb * s * gain;
+	if (uv_mode == 0) {
+		col *= macro_tint(wpos);
+	}
 	if (dark_on) {
 		vec2 q = wpos.xz + (an.y < 0.6 ? n.xz * 0.5 : vec2(0.0));
 		col *= texture(dark_tex, q / dark_size).r;

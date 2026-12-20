@@ -38,6 +38,7 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 2000x1120 res
 맵 다시 만들기: `python3 tools/style_lab/ruin/gen_ruin_map.py <출력.txt>`로 높이·재질·절벽 글자를 뽑아 ruin_map.gd에 붙인다(회랑 뒤 절벽 2줄 x10~21은 손으로 m).
 - game_stage1.png·game_stage1_zoom.png: 게임 적용 1단계 전후(왼쪽 옛 해질녘, 오른쪽 유적 모습 — hill_path·forest_ford·fallen_watch, 확대 2)
 - game_stage2.png·game_stage2_zoom.png: 게임 적용 2단계 — 왼쪽 실험실 견본 6, 오른쪽 게임 시범 맵 sunken_ruin(유적 지형, 소품·건축은 3단계)
+- game_clean_123.png: 화면 정리 1~3단계(선 빼기·반복 줄이기·물 색) 전(왼쪽)·후(오른쪽) — 위부터 불씨 길·호박 평원·잿개울 골짜기·무너진 망루
 - game_maps_story.png: 이야기 맵 8장 가운데(2026-12-20 — 풀 섞기·키트 색 맞춤 뒤)
 - game_maps_test.png: 시범·시험 맵 다섯 가운데(같은 날)
 - game_stage4_test_maps.png: 시험 맵 넷 전(왼쪽)·후(오른쪽) — 위부터 sandbox·test_arena·forest_ford·terrain_presets_demo

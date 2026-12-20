@@ -6,6 +6,14 @@
 
 ## 2026-12-20
 
+### 화면 정리 1~3단계 — 선 빼기·반복 줄이기·물 색
+- 무엇: 사용자 "바닥 검은 선이 더럽다, 사물 테두리가 붕 뜬다, 반복 무늬·자글거림(환공포증), 형광 물" → 계획 확인('ㄱㄱ 선 빼는 쪽으로').
+  1 선: 화면 외곽선 끔(screen_look ruin), 바닥 그림·드리운 그림자가 흔든 유적 땅에 가로줄로 잘리던 것 — 눕힌 판을 카메라 쪽으로 0.45 밀기(scenes/kit/flat_push.gdshaderinc, 직교라 화면 자리 그대로), 눕힌 키트 판도 판 셰이더(바닥 위 우선). 유적 재질 틈·테는 한 단계 어둡게(make_ruin_textures.py SOFT).
+  2 반복: 유적 지형 맵 흩뿌림 0.4배(map_decor RUIN_SCATTER), 재질 둥근 풀 무리 반·바위 윗면 이끼 줄임, 지형 셰이더 넓은 얼룩(macro_tint — 9·23칸 값 잡음, 도트 4개 덩이), 자갈 따뜻한 회색.
+  3 물: 모든 맵 art.water #4fb3a6 → #4f8a7c(깊은 곳 #1d4246, lift 0.7) — 한 번 더 어둡게(#3c6a62) 해 보니 검게 꺼져 가운데로.
+- 확인: game_clean_123.png, 테스트 1106 통과(test_lines_off_and_flat_push), 검증 경고 3(전부터).
+- 남은 것: 4단계 벽(키트 벽 그림의 검은 줄눈도 그때), 맵에 손으로 놓은 소품 되풀이(마른 풀 다발·발자국 줄)는 맵 재설계 때 솎기.
+
 ### 시험 맵 넷도 유적 지형
 - 무엇: 사용자 '남은 맵도 전부 지형 변화' → sandbox·test_arena·forest_ford·terrain_presets_demo에 art.terrain ruin·청록 물(dress_maps.py bare — 맵 파일은 art 몇 줄만 손댐).
   자연 지형 미리 굽기(data/terrain_cache)는 맵이 없어 비움(bake_terrain.gd 다시 돌림), test_terrain_cache의 '파일에서 읽기'는 기억 캐시로 확인하게 바꿈.

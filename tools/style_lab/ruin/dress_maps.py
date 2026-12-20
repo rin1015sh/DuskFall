@@ -14,7 +14,7 @@ import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-WATER = {"col": "#4fb3a6", "deep": "#0c4a52", "k": 0.85, "lift": 1.1}
+WATER = {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7}  # 깊은 녹회 청록(2026-12-20 — 형광 청록이 튀었다)
 
 
 def ashbrook():

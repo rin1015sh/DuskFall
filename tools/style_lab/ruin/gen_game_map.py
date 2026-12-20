@@ -151,7 +151,7 @@ data = {
         "wall": "cave",
         "floors": floors,
         "ruin_floor": {"ground_mud": "sand"},
-        "water": {"col": "#4fb3a6", "deep": "#0c4a52", "k": 0.85, "lift": 1.1},
+        "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
         "ruin_cliff": CLIFF,
         "ruin_stairs": [[x, y, d] for x, y, d in STAIRS],
         "ruin_under": under,

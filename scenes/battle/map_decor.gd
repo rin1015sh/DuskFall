@@ -21,6 +21,7 @@ const SCATTER := {
 }
 const SCATTER_EDGE := 1.2
 const DECOR_KIT := "res://assets/pixel_decor/kit.json"
+const RUIN_SCATTER := 0.4  # 유적 지형 맵 흩뿌림 배율
 
 var mv: MapView3D
 
@@ -287,7 +288,8 @@ func _build_scatter() -> void:
 	var over: Variant = mv.art().get("scatter", true)
 	if over is Dictionary:
 		table.merge(over, true)
-	var mul := float(mv.art().get("scatter_density", 1.0))
+	# 유적 지형 맵은 재질에 풀 무리가 그려져 있어 흩뿌림을 줄인다(같은 잔풀 판이 되풀이돼 자글거림 — 2026-12-20)
+	var mul := float(mv.art().get("scatter_density", RUIN_SCATTER if String(mv.art().get("terrain", "")) == "ruin" else 1.0))
 	var busy := {}
 	for o: Variant in mv.map.get("objects", []) + mv.map.get("transitions", []) + mv.map.get("spawns", []):
 		if o is Dictionary and (o as Dictionary).has("cell"):
