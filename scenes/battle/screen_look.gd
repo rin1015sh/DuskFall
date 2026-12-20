@@ -10,7 +10,7 @@ const SNAP_MAX := 96
 
 const LOOKS := {
 	"ruin": {
-		"outline": true,
+		"outline": false,  # 2026-12-20 사용자: 선 빼기(외곽선이 사물을 붕 띄움 — 명암·발밑 그림자로 구분)
 		"grade": 0.0,
 		"kit_tone": Vector4(1.0, 0.6, 1.05, 0.0),  # 키트 판 색 맞춤(밝기·감마·채도 — kit_tone.gdshaderinc, 2026-12-20)
 		"post": {"pull_k": 0.42, "snap_k": 0.0, "contrast": 1.08, "saturation": 1.08, "bloom_k": 0.3},

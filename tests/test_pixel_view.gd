@@ -142,6 +142,20 @@ func test_kit_tone() -> void:
 	assert_false(SL.get_look("dusk").has("kit_tone"), "dusk: 그대로")
 
 
+## 선 빼기(2026-12-20): ruin 화면 외곽선 끔, 눕힌 키트 판(바닥 그림)은 판 셰이더(바닥 위 우선)로 카메라 쪽으로 밀려 땅에 잘리지 않는다
+func test_lines_off_and_flat_push() -> void:
+	var SL := preload("res://scenes/battle/screen_look.gd")
+	assert_false(bool(SL.get_look("ruin")["outline"]), "ruin 외곽선 끔")
+	var Kit3D := preload("res://scenes/kit/kit3d.gd")
+	var DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
+	var n: Node3D = Kit3D.make(DungeonKit.open(), "road_patch", "dirt")
+	var mo := (n.get_meta("sprite") as SpriteBase3D).material_override as ShaderMaterial
+	assert_true(mo != null and mo.render_priority == 1, "바닥 그림 = 판 셰이더, 바닥 위")
+	assert_true(mo.shader.code.contains("depth_draw_never"), "바닥 그림은 깊이 안 씀")
+	assert_true(Kit3D.PROP_SHADER.code.contains("flat_pushed") and Kit3D.CAST_SHADER.code.contains("flat_pushed"), "눕힌 판 밀기")
+	n.free()
+
+
 ## 폐허 벽: 높이 배율은 0.3~1(무너진 홈 포함), 칸마다 같은 값(매번 같은 모양), 윗면 그림이 있다.
 func test_ruin_wall_heights() -> void:
 	# 2026-12-14: 갓돌 벽은 한 높이(칸마다 다르면 이어진 벽에 단차), 낮은 벽은 동서로 이어진 줄일 때만(세로 벽 끝 칸은 제 높이)

@@ -16,6 +16,8 @@ if "--out" in sys.argv:
     os.makedirs(OUT, exist_ok=True)
 # 게임 바닥 재질은 4배 크게(256도트 = 8칸 — 넓은 맵에서 2칸마다 되풀이 무늬가 칸 격자로 읽혔다, 2026-12-19). 실험실은 64 그대로.
 BIG = 256 if "--out" in sys.argv else 64
+# 게임 재질은 틈·테를 가장 어두운 색(검은 선) 대신 한 단계 어둡게(2026-12-20 사용자: 선 빼기 — 바닥 검은 선이 더러워 보임). 실험실은 그대로.
+SOFT = "--out" in sys.argv
 K = BIG // 64
 
 
@@ -131,7 +133,7 @@ def shade_cells(idx, edge, size, pal, base, seed, light_bias=1, gap_lv=0, gap_w=
         right = np.roll(idx, -1, 1) != idx
         lv = np.where(up | left, lv + light_bias, lv)
         lv = np.where((down | right) & ~(up | left), lv - 1, lv)
-    lv = np.where(edge < gap_w, gap_lv, lv)
+    lv = np.where(edge < gap_w, np.maximum(base - 1, 1) if SOFT else gap_lv, lv)
     return lv
 
 
@@ -158,7 +160,7 @@ def cobble(size=64):
     gap = edge < 1.3
     gn = noise(size, 8, 22)
     g = paint(np.clip((gn * 3.5).astype(int), 0, 3), GRASS)
-    rgb = np.where(gap[..., None], np.where((gn > 0.4)[..., None], g, paint(np.zeros_like(lv), COBBLE)), rgb)
+    rgb = np.where(gap[..., None], np.where((gn > 0.4)[..., None], g, paint(np.full_like(lv, 1 if SOFT else 0), COBBLE)), rgb)
     save("cobble", rgb)
 
 
@@ -220,7 +222,7 @@ def dirt(size=64):
     rng = np.random.default_rng(63)
     peb = rng.random(idx.max() + 1) < 0.25
     lv = np.where(peb[idx] & (edge > 2.5), 4, lv)
-    lv = np.where(peb[idx] & (edge > 1.5) & (edge <= 2.5), 0, lv)
+    lv = np.where(peb[idx] & (edge > 1.5) & (edge <= 2.5), 1 if SOFT else 0, lv)
     save("dirt", paint(clean(np.clip(lv, 0, 4)), DIRT))
 
 
@@ -241,7 +243,7 @@ def rock(size=64):
     lv = np.where((right | down) & ~up & ~left, lv - 1, lv)
     n = noise(size, 4, 73)
     lv = np.where(n > 0.66, lv - 1, lv)
-    lv = np.where(edge < 1.2, 0, lv)
+    lv = np.where(edge < 1.2, np.maximum(lv - 2, 1) if SOFT else 0, lv)
     save("rock", paint(clean(np.clip(lv, 0, 5)), ROCK))
 
 
@@ -278,7 +280,7 @@ def masonry(size=64):
                     if t == rh - 2 or s == w - 2:
                         c = v - 1
                     if t == rh - 1 or s == w - 1:
-                        c = 0
+                        c = max(v - 2, 1) if SOFT else 0
                     lv[yy, xi] = c
             x += w
     n = noise(size, 4, 92)
@@ -312,7 +314,7 @@ def carved(size=64):
             d = np.hypot(xx - cx, yy - cy)
             lv = np.where((d > 4) & (d < 6), 2, lv)
             lv = np.where((d > 5.5) & (d < 6.8), 4, lv)
-    lv = np.where(yy % 32 == 0, 1, lv)
+    lv = np.where(yy % 32 == 0, 2 if SOFT else 1, lv)
     lv = np.where(yy % 32 == 1, 4, lv)
     n = noise(size, 4, 111)
     lv = np.where((n > 0.6) & (lv > 1), lv - 1, lv)

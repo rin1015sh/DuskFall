@@ -96,8 +96,8 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED  # 반투명 패스 — 깊이를 쓰지 않아 화면 외곽선이 붙지 않는다(잘라 내기는 깊이를 쓴다)
 	if GLOWING.has(id) and not flat:
 		_add_glow(sprite)
-	elif not flat:
-		_add_stand(sprite, no_line)
+	else:
+		_add_stand(sprite, no_line or flat, 1 if flat else 0)
 	# 가운데 정렬한 판을 옮겨 원점(발) 픽셀이 노드 위치에 오게 한다
 	var cx := (o.x - w * 0.5) if flip else (w * 0.5 - o.x)
 	sprite.position = Vector3(cx, o.y - h * 0.5 + float(opts.get("up", 0.0)) * kit.px, 0.0) * ps
@@ -208,7 +208,7 @@ static func _add_glow(sp: SpriteBase3D) -> void:
 static var _never_shader: Shader
 
 
-static func _add_stand(sp: SpriteBase3D, no_line: bool) -> void:
+static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0) -> void:
 	var tex: Texture2D = null
 	if sp is Sprite3D:
 		tex = (sp as Sprite3D).texture
@@ -221,7 +221,7 @@ static func _add_stand(sp: SpriteBase3D, no_line: bool) -> void:
 	if tex == null:
 		return
 	var kind := "never" if no_line else "prepass"
-	var key := "stand:%d:%s" % [tex.get_rid().get_id(), kind]
+	var key := "stand:%d:%s:%d" % [tex.get_rid().get_id(), kind, prio]
 	if not _mats.has(key):
 		if _never_shader == null:
 			_never_shader = Shader.new()
@@ -230,6 +230,7 @@ static func _add_stand(sp: SpriteBase3D, no_line: bool) -> void:
 		m.shader = _never_shader if no_line else PROP_SHADER
 		m.set_shader_parameter("texture_albedo", tex)
 		m.set_meta("stand_kind", kind)
+		m.render_priority = prio  # 눕힌 판(바닥 그림)은 바닥 위(1)
 		_mats[key] = m
 	sp.material_override = _mats[key]
 
@@ -269,13 +270,13 @@ static func _batch_shader(kind: String) -> Shader:
 	var code: String
 	if kind == "cast":
 		code = CAST_SHADER.code.replace("uniform float strength = 0.3;", "uniform float strength = 0.3;\nuniform vec2 sheet_px = vec2(1.0);\n" + tbl)
-		code = code.replace("void fragment() {", "void vertex() {" + expand + "\n}\n\nvoid fragment() {")
+		code = code.replace("\t// BATCH_EXPAND", expand)
 	else:
 		code = PROP_SHADER.code
 		if kind == "never":
 			code = code.replace("depth_prepass_alpha", "depth_draw_never")
 		code = code.replace("uniform vec2 sheet_px = vec2(1.0);", "uniform vec2 sheet_px = vec2(1.0);\n" + tbl)
-		code = code.replace("void fragment() {", "void vertex() {" + expand + "\n}\n\nvoid fragment() {")
+		code = code.replace("\t// BATCH_EXPAND", expand)
 	var sh := Shader.new()
 	sh.code = code
 	_batch_shaders[kind] = sh
