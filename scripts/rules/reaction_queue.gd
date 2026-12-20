@@ -178,7 +178,7 @@ func _on_before_attack_roll(res: Dictionary) -> void:
 	var grid: Node = world["grid"]
 	var attacker: Node = res["attacker"]
 	var target: Node = res["target"]
-	if not grid.creatures().has(attacker) or not grid.creatures().has(target):
+	if not grid.has_creature(attacker) or not grid.has_creature(target):
 		return
 	# 방호의 불길(빛 영역, trigger attack_before_disadvantage): 나(include_self) 또는 ally_range_tiles 안 아군을 노린 보이는 적의 공격에 반응 + 자원으로 불리
 	for o: Node in _by_initiative(grid):
@@ -289,7 +289,7 @@ func after_attack(res: Dictionary) -> void:
 	var grid: Node = world["grid"]
 	var attacker: Node = res.get("attacker")
 	var target: Node = res.get("target")
-	if attacker == null or target == null or not grid.creatures().has(attacker) or attacker.dead:
+	if attacker == null or target == null or not grid.has_creature(attacker) or attacker.dead:
 		return
 	_storm_retaliate(res, grid)
 	_halo_of_spores(res, grid)
@@ -367,7 +367,7 @@ func miss_bonus(res: Dictionary) -> void:
 		return
 	var grid: Node = world["grid"]
 	var attacker: Node = res["attacker"]
-	if not grid.creatures().has(attacker):
+	if not grid.has_creature(attacker):
 		return
 	for o: Node in _by_initiative(grid):
 		if o.dead or o.is_hostile_to(attacker) or not o.can_react():
@@ -524,7 +524,7 @@ func _enemy_hit_reactions(res: Dictionary) -> void:
 		return
 	var grid: Node = world["grid"]
 	var attacker: Node = res["attacker"]
-	if not grid.creatures().has(attacker):
+	if not grid.has_creature(attacker):
 		return
 	for o: Node in _by_initiative(grid):
 		if o.dead or not o.is_hostile_to(attacker) or not o.can_react():
@@ -576,7 +576,7 @@ func _on_spell_cast(ctx: Dictionary) -> void:
 		return  # 방해 주문은 다시 방해하지 않는다
 	var grid: Node = world["grid"]
 	# 마법사 슬레이어(trigger enemy_casts_adjacent): 곁(1칸)의 적이 주문을 시전하면 반응으로 그 시전자에게 무기 공격
-	if grid.creatures().has(caster) and not EventBus.realtime:
+	if grid.has_creature(caster) and not EventBus.realtime:
 		var Combat: Variant = load("res://scripts/rules/combat.gd")
 		for o: Node in _by_initiative(grid):
 			if o == caster or o.dead or not o.is_hostile_to(caster) or not o.can_react() or grid.distance_between(o, caster) > 1:
@@ -642,7 +642,7 @@ func _on_damage_taken(info: Dictionary) -> void:
 			or not attacker.is_hostile_to(t) or int(info.get("amount", 0)) <= 0:
 		return
 	var grid: Node = world["grid"]
-	if not grid.creatures().has(attacker) or not grid.creatures().has(t) or not grid.can_see(t, attacker):
+	if not grid.has_creature(attacker) or not grid.has_creature(t) or not grid.can_see(t, attacker):
 		return
 	# 보복(능력 태그 retaliation — 광전사 10레벨): 1칸 안 생물에게 피해를 받으면 반응으로 근접 공격 1회
 	if t.has_cap("retaliation") and grid.distance_between(t, attacker) <= 1 and t.known_reactions.has("retaliation"):

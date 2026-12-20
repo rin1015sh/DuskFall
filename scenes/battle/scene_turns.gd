@@ -140,7 +140,7 @@ func _toggle_turn_mode() -> void:
 		if s.explore != null:
 			s.explore.stop_all()
 			s.explore.pos.clear()  # 턴제는 칸 가운데에서
-		var members: Array = s.party.filter(func(p: Node) -> bool: return not p.dead and s.world["grid"].creatures().has(p))
+		var members: Array = s.party.filter(func(p: Node) -> bool: return not p.dead and s.world["grid"].has_creature(p))
 		if members.is_empty():
 			return
 		s.exploring = false

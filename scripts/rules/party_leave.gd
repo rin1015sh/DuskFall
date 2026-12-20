@@ -37,7 +37,7 @@ static func leave(world: Dictionary, c: Node, stay: bool = false) -> bool:
 		if ex.leader == c:
 			ex.leader = party[0] if not party.is_empty() else null
 	if not stay:
-		if world["grid"].creatures().has(c):
+		if world["grid"].has_creature(c):
 			world["grid"].remove(c)
 		if not world.has("departed"):
 			world["departed"] = []

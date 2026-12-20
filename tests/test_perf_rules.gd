@@ -72,3 +72,97 @@ func test_layer_cells_match_scan() -> void:
 			assert_eq(g.layer_cells(), want, "%d번째 바꿈 뒤" % i)
 			return
 	assert_true(true)
+
+
+## 렉 줄이기 5차(2026-12-20): 탐험 6초 틱을 프레임마다 n마리씩 나눠 돌려도(tick_start·tick_step) 한 번에 돈 tick()과 결과가 같다
+func _tick_world() -> Array:
+	var w := make_world(["......", "......"])
+	var cs: Array = []
+	for i in 5:
+		var c := make_creature({"team": "party" if i == 0 else "enemy"})
+		w["grid"].place(c, Vector2i(i, i % 2))
+		c.apply_condition("blinded" if i % 2 == 0 else "poisoned", 3)
+		c.cooldowns["x"] = 2
+		cs.append(c)
+	return [w, cs]
+
+
+func _tick_state(cs: Array) -> Array:
+	var out: Array = []
+	for c: Node in cs:
+		out.append([c.conditions.duplicate(true), c.cooldowns.duplicate(), c.turn.get("movement", -1)])
+	return out
+
+
+func test_split_tick_matches_tick() -> void:
+	var a := _tick_world()
+	a[0]["turns"].tick()
+	var b := _tick_world()
+	var tm: Node = b[0]["turns"]
+	assert_true(tm.tick_start())
+	assert_true(tm.tick_pending())
+	assert_false(tm.tick_step(2), "5마리 중 2마리 — 아직")
+	assert_false(tm.tick_step(2))
+	assert_true(tm.tick_step(2), "끝")
+	assert_false(tm.tick_pending())
+	assert_eq(_tick_state(b[1]), _tick_state(a[1]), "같은 결과")
+
+
+## 나눠 도는 중 전투가 시작되면 남은 생물은 버리고, 한 번에 부른 tick()은 남은 것부터 끝낸다
+func test_split_tick_combat_and_flush() -> void:
+	var b := _tick_world()
+	var tm: Node = b[0]["turns"]
+	tm.tick_start()
+	tm.tick_step(1)
+	tm.tick()  # 남은 4마리를 먼저 끝내고 새 틱 한 번
+	assert_false(tm.tick_pending())
+	var a := _tick_world()
+	a[0]["turns"].tick()
+	a[0]["turns"].tick()
+	assert_eq(_tick_state(b[1]), _tick_state(a[1]), "틱 두 번과 같음")
+	tm.tick_start()
+	tm.tick_step(1)
+	tm.in_combat = true
+	assert_true(tm.tick_step(1), "전투 — 끊고 끝")
+	assert_false(tm.tick_pending())
+
+
+## 렉 줄이기 5차: RulesDB.entries·ids 기억 — 정렬 순서 그대로, 항목을 넣고 빼면 새로 만들고, 돌려준 배열을 고쳐도 기억은 그대로
+func test_rules_db_list_cache() -> void:
+	var ids: Array = RulesDB.ids("action")
+	var sorted := ids.duplicate()
+	sorted.sort()
+	assert_eq(ids, sorted, "정렬")
+	var es: Array = RulesDB.entries("action")
+	assert_eq(es.size(), ids.size())
+	for i in ids.size():
+		assert_eq(str(es[i]["id"]), str(ids[i]))
+	es.clear()  # 복사본
+	assert_eq(RulesDB.entries("action").size(), ids.size(), "돌려준 배열을 고쳐도 기억은 그대로")
+	RulesDB._entries["action"]["zz_test_action"] = {"id": "zz_test_action"}
+	assert_true("zz_test_action" in RulesDB.ids("action"), "넣으면 새로")
+	RulesDB._entries["action"].erase("zz_test_action")
+	assert_false("zz_test_action" in RulesDB.ids("action"), "빼면 새로")
+	assert_true(is_same(RulesDB.entries_ro("action"), RulesDB.entries_ro("action")), "같은 목록이면 같은 배열(파생 기억 열쇠)")
+
+
+## Actions.defs·def_of 기억이 데이터와 같다
+func test_actions_defs_cache() -> void:
+	var Actions := load("res://scripts/rules/actions.gd")
+	var d: Dictionary = Actions.defs()
+	assert_eq(d.size(), RulesDB.ids("action").size())
+	for id: String in RulesDB.ids("action"):
+		assert_true(is_same(d[id], RulesDB.get_entry("action", id)))
+	var f: Dictionary = Actions.def_of("feature:second_wind")
+	assert_true(str(f.get("name", {}).get("ko", "")) != "second_wind", "기능 이름 찾음")
+
+
+func test_grid_has_creature() -> void:
+	var w := make_world(["..."])
+	var c := make_creature()
+	assert_false(w["grid"].has_creature(c))
+	w["grid"].place(c, Vector2i(1, 0))
+	assert_true(w["grid"].has_creature(c))
+	assert_false(w["grid"].has_creature("not a creature"), "문자열 source도 됨")
+	w["grid"].remove(c)
+	assert_false(w["grid"].has_creature(c))

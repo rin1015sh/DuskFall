@@ -30,7 +30,7 @@ func _process(d: float) -> void:
 	var sig: Array = [center_creature.get_instance_id() if center_creature != null else 0, party.size()]
 	if grid != null:
 		sig.append_array([grid._place_rev, grid._terrain_rev])
-		if center_creature != null and grid.creatures().has(center_creature):
+		if center_creature != null and grid.has_creature(center_creature):
 			sig.append(grid.cell_of(center_creature))
 		var dead := 0
 		for o: Node in grid.creatures():
@@ -51,7 +51,7 @@ func _draw() -> void:
 	var r := minf(size.x, size.y) / 2.0 - 8
 	draw_circle(c, r + 6, Color(0, 0, 0, 0.55))
 	draw_circle(c, r, Color(0.08, 0.07, 0.06))
-	if grid == null or center_creature == null or not grid.creatures().has(center_creature):
+	if grid == null or center_creature == null or not grid.has_creature(center_creature):
 		_ring(c, r)
 		return
 	var cc: Vector2i = grid.cell_of(center_creature)

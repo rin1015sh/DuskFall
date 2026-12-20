@@ -42,7 +42,7 @@ static func update(world: Dictionary) -> bool:
 	var seen: Dictionary = world["_reveal"]["cells"]
 	var changed := false
 	for c: Variant in world.get("party", []):
-		if not (c is Node) or not is_instance_valid(c) or not grid.creatures().has(c):
+		if not (c is Node) or not is_instance_valid(c) or not grid.has_creature(c):
 			continue
 		var at: Vector2i = grid.cell_of(c)
 		if seen.get(c.get_instance_id(), Vector2i(-1, -1)) == at:
@@ -137,7 +137,7 @@ static func blocked_reason(world: Dictionary) -> String:
 		if o.dead or o.team == "party" or o.is_incapacitated():
 			continue
 		for p: Node in party:
-			if p.dead or not o.is_hostile_to(p) or not grid.creatures().has(p):
+			if p.dead or not o.is_hostile_to(p) or not grid.has_creature(p):
 				continue
 			if o.awareness.has(p) or (grid.distance(grid.cell_of(o), grid.cell_of(p)) <= NEAR and grid.can_see(o, p)):
 				return "enemy_near"  # 적이 알아챘거나(수상·수색·경계) 가까이서 보고 있다
@@ -150,7 +150,7 @@ static func teleport(world: Dictionary, cell: Vector2i) -> void:
 	var grid: Node = world["grid"]
 	var placed: Array = []
 	for c: Node in world.get("party", []):
-		if c.dead or not grid.creatures().has(c):
+		if c.dead or not grid.has_creature(c):
 			continue
 		grid.remove(c)
 	for c: Node in world.get("party", []):

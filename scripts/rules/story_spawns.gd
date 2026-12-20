@@ -45,7 +45,7 @@ static func sync(world: Dictionary) -> int:
 		if not is_instance_valid(c) or c.team == "party" or c in world.get("party", []) or c in world.get("roster", []) \
 				or is_gone(world, str(world.get("map_id", "")), sid):
 			continue
-		var on: bool = grid.creatures().has(c)
+		var on: bool = grid.has_creature(c)
 		var want := wanted(world, e["when"])
 		if want and not on:
 			var cell := _free_near(grid, e["cell"])

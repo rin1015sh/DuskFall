@@ -644,7 +644,7 @@ func open_menu(src: ItemSlot) -> void:
 		_add_menu(UiText.t("send_camp"), func() -> Dictionary: return {"ok": Interact.send_to_stash(world, c, src.item, _stack_n(c, src.item))})
 		if many:
 			_add_menu(UiText.t("send_camp_all") % all, func() -> Dictionary: return {"ok": Interact.send_to_stash(world, c, src.item, all)})
-		if world.has("grid") and world["grid"].creatures().has(c):
+		if world.has("grid") and world["grid"].has_creature(c):
 			_add_menu(UiText.t("drop_item"), func() -> Dictionary: return {"ok": Interact.drop_on_ground(world, c, src.item, _stack_n(c, src.item))})
 			if many:
 				_add_menu(UiText.t("drop_all") % all, func() -> Dictionary: return {"ok": Interact.drop_on_ground(world, c, src.item, all)})

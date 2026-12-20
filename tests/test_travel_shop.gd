@@ -30,7 +30,7 @@ func test_travel_to_camp_and_back_keeps_state() -> void:
 	assert_eq(camp["world"]["map_id"], "camp")
 	assert_eq(int(party[0].inventory["gold"]), 123, "캐릭터가 소지품을 들고 간다")
 	assert_eq(int(camp["world"]["stash"]["honeyed_ham"]), 7, "캠프 보관함도 따라온다")
-	assert_true(camp["world"]["grid"].creatures().has(party[0]))
+	assert_true(camp["world"]["grid"].has_creature(party[0]))
 	assert_eq(camp["foes"].size(), 1, "캠프지기")
 	var back_carry := Travel.leave(camp["world"])
 	for c: Node in party:

@@ -39,7 +39,7 @@ func test_leave_hands_over_and_goes() -> void:
 	assert_true(PartyLeave.leave(w, t))
 	assert_false(t in w["party"])
 	assert_eq(t.team, "neutral")
-	assert_false(w["grid"].creatures().has(t), "맵을 떠난다")
+	assert_false(w["grid"].has_creature(t), "맵을 떠난다")
 	assert_true(t in w["departed"])
 	assert_eq(int(w["stash"].get("potion_of_healing", 0)), 2, "짐은 캠프 보관함으로")
 	assert_true(int(w["stash"].get(armor, 0)) >= 1, "장비도 보관함으로")
@@ -52,7 +52,7 @@ func test_stay_keeps_gear_and_place() -> void:
 	var t: Node = w["party"][1]
 	var armor := str(t.equipment.get("armor", ""))
 	assert_true(PartyLeave.leave(w, t, true))
-	assert_true(w["grid"].creatures().has(t), "남는다")
+	assert_true(w["grid"].has_creature(t), "남는다")
 	assert_eq(str(t.equipment.get("armor", "")), armor, "입은 채로")
 	assert_false(w.has("departed"))
 

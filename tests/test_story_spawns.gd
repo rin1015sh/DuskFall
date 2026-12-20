@@ -21,10 +21,10 @@ func _named(w: Dictionary, id: String) -> Node:
 func test_camp_sayra_only_after_truce_and_saved() -> void:
 	var w := _build("camp")
 	var sayra := _named(w, "sayra")
-	assert_false(w["grid"].creatures().has(sayra), "조건 전에는 캠프에 없다")
+	assert_false(w["grid"].has_creature(sayra), "조건 전에는 캠프에 없다")
 	var w2 := _build("camp", {"act1_refugees_saved": true, "ashcloak_truce": true})
 	var s2 := _named(w2, "sayra")
-	assert_true(w2["grid"].creatures().has(s2), "선 루트 + 휴전이면 있다")
+	assert_true(w2["grid"].has_creature(s2), "선 루트 + 휴전이면 있다")
 	assert_eq(str(s2.get_meta("dialogue", "")), "recruit_sayra")
 
 
@@ -32,15 +32,15 @@ func test_flag_change_places_and_removes_live() -> void:
 	var w := _build("ashbrook_vale")
 	var g: Node = w["grid"]
 	var gob := _named(w, "farm_settler_a")
-	assert_false(g.creatures().has(gob))
+	assert_false(g.has_creature(gob))
 	w["flags"] = {"goblins_resettled": true}
 	Quests.apply_flags(w)
-	assert_true(g.creatures().has(gob), "플래그가 켜지면 나타난다")
+	assert_true(g.has_creature(gob), "플래그가 켜지면 나타난다")
 	assert_eq(gob.team, "neutral")
 	assert_eq(g.cell_of(gob), Vector2i(22, 112))
 	w["flags"].erase("goblins_resettled")
 	Quests.apply_flags(w)
-	assert_false(g.creatures().has(gob), "조건이 깨지면 사라진다")
+	assert_false(g.has_creature(gob), "조건이 깨지면 사라진다")
 
 
 func test_recruited_and_combat_untouched() -> void:
@@ -50,13 +50,13 @@ func test_recruited_and_combat_untouched() -> void:
 	sayra.team = "party"
 	w["flags"] = {}
 	Quests.apply_flags(w)
-	assert_true(g.creatures().has(sayra), "영입한 동료는 조건이 깨져도 남는다")
+	assert_true(g.has_creature(sayra), "영입한 동료는 조건이 깨져도 남는다")
 	var w2 := _build("ashbrook_vale")
 	var gob := _named(w2, "farm_settler_b")
 	w2["turns"].in_combat = true
 	w2["flags"] = {"goblins_resettled": true}
 	assert_eq(StorySpawns.sync(w2), 0, "전투 중에는 바꾸지 않는다")
-	assert_false(w2["grid"].creatures().has(gob))
+	assert_false(w2["grid"].has_creature(gob))
 
 
 func test_loader_passes_when() -> void:

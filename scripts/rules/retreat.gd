@@ -29,7 +29,7 @@ static func on_damage(world: Dictionary, info: Dictionary) -> void:
 
 
 static func _ours(world: Dictionary, c: Node) -> bool:
-	return world.get("grid") != null and world["grid"].creatures().has(c) and not c.get_meta("retreated", false)
+	return world.get("grid") != null and world["grid"].has_creature(c) and not c.get_meta("retreated", false)
 
 
 ## 물러나게 한다(대화·시험에서도 부를 수 있다).

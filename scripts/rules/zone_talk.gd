@@ -30,7 +30,7 @@ static func on_party_enter(world: Dictionary, c: Node, _cell: Vector2i) -> void:
 	var grid: Node = world["grid"]
 	var now := {}
 	for p: Node in world.get("party", []):
-		if is_instance_valid(p) and not p.dead and grid.creatures().has(p):
+		if is_instance_valid(p) and not p.dead and grid.has_creature(p):
 			for z: String in grid.zones(grid.cell_of(p)):
 				now[z] = true
 	var first := not world.has("zone_talk_inside")

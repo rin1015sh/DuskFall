@@ -51,7 +51,7 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 		s.move_child(s.highlights, -1)
 	s.map_view.build(s.world["grid"], s.sorted, MapLoader.load_map(map_id))
 	for c: Node in s.party + s.foes + s.world.get("roster", []):
-		if s.world["grid"].creatures().has(c) and not s.views.has(c):
+		if s.world["grid"].has_creature(c) and not s.views.has(c):
 			var v: Node3D = ActorView.new()
 			v.ground = s.map_view.ground_at
 			v.free_pos = s._free_pos
@@ -85,7 +85,7 @@ func _area_name(map_id: String) -> String:
 func _teardown_world(keep: Array) -> void:
 	var grid: Node = s.world["grid"]
 	for c: Node in keep:
-		if grid.creatures().has(c):
+		if grid.has_creature(c):
 			grid.remove(c)
 	for v in s.views.values():
 		v.queue_free()

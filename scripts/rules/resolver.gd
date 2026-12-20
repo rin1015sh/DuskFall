@@ -301,7 +301,7 @@ static func _attack_setup(attacker: Node, target: Node, atk: Dictionary, ctx: Di
 	# 근접 위협(BG3 Threatened): 원거리 공격 굴림은 모두 — 무기·주문·스크립트 주문을 한곳에서(이미 넣었으면 그대로)
 	if str(atk.get("kind", "")) == "ranged" and not "근접 위협" in res["disadvantage"] and not ctx.get("ignore_threat", false):
 		var rq: Node = EventBus.reaction_queue
-		if rq != null and is_instance_valid(rq) and rq.world.has("grid") and rq.world["grid"].creatures().has(attacker) \
+		if rq != null and is_instance_valid(rq) and rq.world.has("grid") and rq.world["grid"].has_creature(attacker) \
 				and load("res://scripts/rules/combat.gd").is_threatened(rq.world, attacker):
 			res["disadvantage"].append("근접 위협")
 	EventBus.on_before_attack_roll.emit(res)
@@ -462,7 +462,7 @@ static func _adjacent(a: Node, b: Node) -> bool:
 	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid"):
 		return false
 	var grid: Node = rq.world["grid"]
-	return grid.creatures().has(a) and grid.creatures().has(b) and grid.distance_between(a, b) <= 1
+	return grid.has_creature(a) and grid.has_creature(b) and grid.distance_between(a, b) <= 1
 
 
 ## 행운(능력 태그 lucky, 설정 켬): 행운 점수 1을 쓴다. 쓸 수 있으면 true.
@@ -593,7 +593,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 	if tsrc is Node and tsrc != target and tsrc.has_cap("thunderbolt_strike") and (int(out["by_type"].get("lightning", 0)) > 0 or int(out["by_type"].get("thunder", 0)) > 0) \
 			and ["tiny", "small", "medium", "large"].has(str(target.size)):
 		var rq1: Node = EventBus.reaction_queue
-		if rq1 != null and is_instance_valid(rq1) and rq1.world.has("grid") and rq1.world["grid"].creatures().has(target) and rq1.world["grid"].creatures().has(tsrc):
+		if rq1 != null and is_instance_valid(rq1) and rq1.world.has("grid") and rq1.world["grid"].has_creature(target) and rq1.world["grid"].has_creature(tsrc):
 			load("res://scripts/rules/combat.gd")._push_up_to(rq1.world, tsrc, target, 2)  # 벼락 일격(폭풍 영역): 2칸(3m) 밀기
 	target.set_meta("last_damage_types", out["by_type"].keys())
 	for t: String in out["by_type"].keys():

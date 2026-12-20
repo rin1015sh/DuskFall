@@ -61,10 +61,11 @@ static func turn_start(world: Dictionary, c: Node) -> void:
 		c.turn["action"] = 0  # 마음의 평온(몽크 7레벨, BG3): 자동으로 풀고 행동을 쓴다
 		Dice.log_text("%s 마음의 평온: 매혹·공포 해제" % c.label())
 	var grid: Node = world["grid"]
-	if not grid.creatures().has(c):
+	if not grid.has_creature(c):
 		return
 	for o: Node in grid.creatures():
-		if o.has_cap("aspect_elk") and not o.dead and not o.is_hostile_to(c) and grid.distance_between(o, c) <= 12:
+		# has_cap("aspect_elk")와 같은 검사를 풀어 씀(렉 줄이기 5차 — 턴 시작마다 생물 수² 번 스크립트 함수 호출)
+		if (o.caps.has("aspect_elk") or o.features.has("aspect_elk") or o.feature_data.has("aspect_elk")) and not o.dead and not o.is_hostile_to(c) and grid.distance_between(o, c) <= 12:
 			c.turn["movement"] = int(c.turn.get("movement", 0)) + 1  # 엘크: 12칸 안 아군(나 포함) 이동 +1칸
 			break
 	if c.has_cap("aspect_crocodile"):

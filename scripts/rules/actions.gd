@@ -32,11 +32,19 @@ const ActionsWeapon := preload("res://scripts/rules/actions_weapon.gd")
 const COST_NAME := {"action_": "action", "bonus_action": "bonus", "action": "action", "free": "free", "reaction": "reaction"}
 
 
+static var _defs_src: Array = []
+static var _defs: Dictionary = {}
+
+
+## 행동 데이터 id → 항목(렉 줄이기 5차: RulesDB 목록이 같으면 만든 표를 다시 씀 — def_of·list_for가 행동마다 새로 만들었다). 읽기만.
 static func defs() -> Dictionary:
-	var out := {}
-	for a: Dictionary in RulesDB.entries("action"):
-		out[a["id"]] = a
-	return out
+	var src: Array = RulesDB.entries_ro("action")
+	if not is_same(src, _defs_src):
+		_defs_src = src
+		_defs = {}
+		for a: Dictionary in src:
+			_defs[a["id"]] = a
+	return _defs
 
 
 static func def_of(key: String) -> Dictionary:
@@ -46,10 +54,7 @@ static func def_of(key: String) -> Dictionary:
 			"cost": Spellcasting._cost(sp) if not sp.is_empty() else "action", "target": "cell", "tab": "spells", "spell": sp}
 	if key.begins_with("feature:"):
 		var fid := key.trim_prefix("feature:")
-		var f: Dictionary = {}
-		for cls_f: Dictionary in all_features():
-			if cls_f["id"] == fid:
-				f = cls_f
+		var f: Dictionary = _feature_index().get(fid, {})
 		return {"id": key, "name": f.get("name", {"ko": fid, "en": fid}), "desc": f.get("desc", f.get("summary", {"ko": f.get("notes_ko", ""), "en": ""})),
 			"cost": COST_NAME.get(str(f.get("kind", "free")), "free"), "target": str(f.get("target", "self")), "tab": "class",
 			"icon": "res://assets/" + str(f.get("icon", "statuses/buff.webp")), "explore": bool(f.get("explore", false)),
@@ -83,6 +88,21 @@ static func def_of(key: String) -> Dictionary:
 	return base
 
 
+static var _fi_src: Array = []
+static var _fi: Dictionary = {}
+
+
+## 기능 id → 기능 데이터(같은 id가 여럿이면 all_features 순서의 마지막 — 옛 def_of 찾기와 같음). 클래스·종족 목록이 같으면 다시 씀.
+static func _feature_index() -> Dictionary:
+	var src := [RulesDB.entries_ro("class"), RulesDB.entries_ro("species")]
+	if _fi_src.size() != 2 or not is_same(src[0], _fi_src[0]) or not is_same(src[1], _fi_src[1]):
+		_fi_src = src
+		_fi = {}
+		for f: Dictionary in all_features():
+			_fi[f["id"]] = f
+	return _fi
+
+
 ## 모든 클래스·하위 클래스·종족 기능(아이콘·이름 조회)
 static func all_features() -> Array:
 	var out: Array = []
@@ -98,8 +118,9 @@ static func all_features() -> Array:
 ## 탭별 행동 키 목록: {"common": [...], "class": [...], "items": [...], "spells": [...]}
 static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dictionary:
 	var out := {"common": [], "class": [], "items": [], "spells": []}
-	for id: String in defs():
-		var d: Dictionary = defs()[id]
+	var ds := defs()
+	for id: String in ds:
+		var d: Dictionary = ds[id]
 		if d["tab"] == "items":
 			continue
 		if str(d.get("requires", "")) != "" and not c.has_cap(str(d["requires"])):

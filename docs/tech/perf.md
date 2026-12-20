@@ -34,3 +34,10 @@
   ⑤ fps 없는 동작의 인형 자세 키를 박자로(doll_rig._pose_key — 서 있기 8·나머지 15박자, 전에는 프레임마다 달라 화면 안 인형 창을 매 프레임 다시 그림).
   vartan_march(생물 50) 걸음 부분별: views.sync 5.8 → 0.24밀리초, 단축 막대 3.3 → 0.87, _refresh 합 10.5 → 2.8, actor_view._process(50개) 1.6 → 0.2.
   맵 3개 _process 평균 0.9~1.9밀리초. 남은 큰 덩이: 자유 탐험 6초 틱(explore.tick → 모든 생물 begin_turn 3.5~4.4밀리초 — 규칙 코드), 칸을 옮긴 걸음의 단축 막대 전체 검사 3.3밀리초, UI 2D 그리기 약 1,000번(단축 막대 칸 영역 469 — 칸마다 틀·아이콘·글자 그림이 번갈아 묶음이 끊김).
+  5차(2026-12-20 — 사용자 '남은 것도 이어서'): ① 탐험 6초 틱을 나눠 돎(TurnManager.tick_start·tick_step·tick_pending, Exploration.tick_begin·tick_finish — battle_scene이 프레임마다 생물 TICK_STEP 8마리,
+  tick()은 그대로 한 번에·결과 같음(시험), 나눠 도는 중 전투가 시작되면 남은 것 버림, 한 번에 부르는 tick()은 남은 것부터 끝냄). 생물 50의 begin_turn 3.5밀리초가 한 프레임에 몰리던 것 → 프레임마다 약 0.6밀리초.
+  ② RulesDB.entries·ids 기억(정렬한 목록을 종류마다 — 전에는 부를 때마다 정렬·복사. reload·표 바꿔 끼우기·항목 수 변화면 새로, 돌려주는 배열은 복사본, 읽기만 하는 길은 entries_ro),
+  Actions.defs 기억·list_for가 행동마다 defs()를 새로 만들던 것·def_of 기능 찾기 표(_feature_index): list_for 1.29 → 0.15밀리초, 단축 막대 서명 1.6 → 0.55, 걸음 뒤 단축 막대 3.6 → 1.0, 걸음 뒤 _refresh 4.8 → 2.1.
+  ③ GridWorld.has_creature(74곳 — creatures().has()가 부를 때마다 배열을 만들고 처음부터 찾음), 턴 시작 생물 수² 고리 덜기(extra_modifiers 빈 것 건너뜀, 엘크 검사 풀어 씀).
+  ④ UI 그리기 호출: 장식 틀(ornate_box)을 틀 하나 = 삼각형 목록 하나로(batch_begin·batch_flush — 선은 맞댄 띠 + 1px 흐림), 칸·막대 틀은 사각형만, 비용 점은 그림 한 장(hotbar CostDot.dot_tex).
+  UI 2D 그리기 1,002 → 284, 화면 전체 그리기 호출 sunken 1,420 → 700·ashbrook 1,193 → 620·vartan 1,088 → 510(같은 그림 — 전후 캡처 비교). 남은 것: 단축 막대 칸마다 아이콘·글자 그림이 번갈아(칸 영역 120), 인형 창 하나 약 70(자세 바뀔 때만).

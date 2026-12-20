@@ -19,7 +19,7 @@ static func source_lit(grid: Node, c: Vector2i) -> bool:
 	for src: Dictionary in grid.light_sources + grid.lit_surfaces.values():
 		if src.get("off", false):
 			continue
-		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) and grid.creatures().has(src["creature"]) else src["cell"]
+		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) and grid.has_creature(src["creature"]) else src["cell"]
 		var d: Vector2i = c - sc
 		var b := int(src.get("bright", 0))
 		if b > 0 and d.x * d.x + d.y * d.y <= b * b + b and grid.has_line_of_sight(sc, c, true):

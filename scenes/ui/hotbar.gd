@@ -629,12 +629,28 @@ class Glyph extends Control:
 			draw_string(ThemeDB.fallback_font, Vector2(size.x - 11, 11), str(level), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, S.GOLD)
 
 
+## 비용 점: 미리 그린 점 그림 한 장(렉 줄이기 5차 — 원 다각형 둘이 그리기 호출 둘이었다). 흰 점에 색을 곱하고 검은 테는 그림에 있음.
 class CostDot extends Control:
 	var color := Color.GRAY
+	static var _tex: Texture2D
+
+	static func dot_tex() -> Texture2D:
+		if _tex == null:
+			var n := 32  # 8px 칸의 4배로 그려 매끈하게
+			var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+			var c := Vector2(n, n) * 0.5
+			for y in n:
+				for x in n:
+					var d := Vector2(x + 0.5, y + 0.5).distance_to(c) / 4.0  # 8px 칸 단위 거리
+					var a_out := clampf(3.5 - d + 0.5, 0.0, 1.0) * 0.7
+					var a_in := clampf(2.6 - d + 0.5, 0.0, 1.0)
+					var col := Color(0, 0, 0, a_out).blend(Color(1, 1, 1, a_in))
+					img.set_pixel(x, y, col)
+			_tex = ImageTexture.create_from_image(img)
+		return _tex
 
 	func _draw() -> void:
-		draw_circle(size / 2, 3.5, Color(0, 0, 0, 0.7))
-		draw_circle(size / 2, 2.6, color)
+		draw_texture_rect(dot_tex(), Rect2((size - Vector2(8, 8)) * 0.5, Vector2(8, 8)), false, color)
 
 
 ## 주문 슬롯(BG3, 2026-12-13 사용자): 레벨마다 로마 숫자 + 회색 네모 칸 하나, 그 안에 슬롯 수만큼 작은 파란 네모(두 줄).

@@ -30,6 +30,7 @@ const SaveGame := preload("res://scripts/rules/save_game.gd")
 const TitleScreen := preload("res://scenes/ui/title_screen.gd")
 const WebIO := preload("res://scenes/ui/web_io.gd")
 const TICK_SEC := 6.0
+const TICK_STEP := 8  # 나눠 도는 틱: 프레임마다 생물 수
 ## 따라가는 카메라는 발보다 화면 40px(1단계) 위를 본다
 const FOLLOW_UP := Vector3(0, 1, 0)
 const FloorLinksV := preload("res://scripts/rules/floor_links.gd")
@@ -668,9 +669,12 @@ func _process(delta: float) -> void:
 			_refresh()  # 다 걸었다 — 단축 막대·상태 줄을 새 자리로
 	if exploring and dlg == null and not args.has("shot"):
 		_tick_acc += delta
-		if _tick_acc >= TICK_SEC:
+		# 6초 틱은 생물 TICK_STEP마리씩 여러 프레임에 나눠(렉 줄이기 5차 — 생물 50이면 한 프레임 3.5밀리초가 몰렸다)
+		if _tick_acc >= TICK_SEC and not world["turns"].tick_pending():
 			_tick_acc = 0.0
-			explore.tick()
+			explore.tick_begin()
+		if world["turns"].tick_pending() and world["turns"].tick_step(TICK_STEP):
+			explore.tick_finish()
 			_refresh()
 			_check_combat()
 	explore_ui._wasd_walk()
@@ -961,7 +965,7 @@ func _refresh() -> void:
 	preload("res://scenes/battle/map_traps.gd").sync_plates(map_view, world.get("plates", []))  # 압력판 그림(숨은 판 제외)
 	var on_grid: Array = world["grid"].creatures()
 	for cr: Node in views.keys():
-		if not on_grid.has(cr):  # 맵에서 빠진 생물(챙긴 시체·일으킨 시체·사라진 소환체)
+		if not world["grid"].has_creature(cr):  # 맵에서 빠진 생물(챙긴 시체·일으킨 시체·사라진 소환체)
 			views[cr].queue_free()
 			views.erase(cr)
 	for v in views.values():

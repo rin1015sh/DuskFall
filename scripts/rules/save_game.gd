@@ -103,8 +103,8 @@ static func _snapshot_spells(world: Dictionary) -> Array:
 		if inst["world"] != world or not recastable(inst["spell"]) or not is_instance_valid(inst["caster"]):
 			continue
 		var c: Node = inst["caster"]
-		var aim: Vector2i = inst.get("entity", {}).get("cell", grid.cell_of(c) if grid.creatures().has(c) else Vector2i.ZERO)
-		if not inst["targets"].is_empty() and is_instance_valid(inst["targets"][0]) and grid.creatures().has(inst["targets"][0]):
+		var aim: Vector2i = inst.get("entity", {}).get("cell", grid.cell_of(c) if grid.has_creature(c) else Vector2i.ZERO)
+		if not inst["targets"].is_empty() and is_instance_valid(inst["targets"][0]) and grid.has_creature(inst["targets"][0]):
 			aim = grid.cell_of(inst["targets"][0])
 		out.append({"spell": inst["spell"], "caster": str(c.name), "aim": [aim.x, aim.y], "slot": int(inst.get("slot", 0)),
 			"conc": int(c.concentration.get("turns_left", -1)) if c.concentration.get("instance") == inst["id"] else -2})
@@ -142,7 +142,7 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 		for k: String in CREATURE_KEYS:
 			if e.has(k):
 				c.set(k, _typed(c.get(k), e[k]))
-		if e.get("cell") is Array and grid.creatures().has(c):
+		if e.get("cell") is Array and grid.has_creature(c):
 			grid.move_creature(c, Vector2i(int(e["cell"][0]), int(e["cell"][1])))
 		c.facing = Vector2i(int(e["facing"][0]), int(e["facing"][1]))
 		for id: String in e.get("resources", {}):

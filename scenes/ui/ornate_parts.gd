@@ -34,8 +34,10 @@ class SectionTitle extends Control:
 		if L < 16:
 			return
 		var col := Color(S.GOLD_SOFT, 0.85)
+		Ornate.batch_begin()  # 덩굴 선들을 그리기 호출 한 번에(렉 줄이기 5차)
 		Ornate.vine(get_canvas_item(), Vector2(cx - tw * 0.5 - 10, cy), -1.0, L, col, 1.1, 3.4)
 		Ornate.vine(get_canvas_item(), Vector2(cx + tw * 0.5 + 10, cy), 1.0, L, col, 1.1, 3.4)
+		Ornate.batch_flush(get_canvas_item())
 
 
 ## 둥근 메달 탭(BG3 위 가운데 세 메달): 어두운 원판 + 금 고리 두 겹 + 그림(menu_dock Glyph). 켜진 것은 밝은 고리·따뜻한 안쪽 빛.
@@ -107,6 +109,7 @@ class HeaderWings extends Control:
 			var t2 := float(i) / n
 			pts.append(Vector2(c.x + lerpf(-half, half, t2), c.y + 3.0 + pow(cos(t2 * PI - PI * 0.5), 2.0) * 8.0))
 		draw_colored_polygon(pts, Color(0.05, 0.04, 0.032, 0.97))
+		Ornate.batch_begin()  # 금선·덩굴을 그리기 호출 한 번에(렉 줄이기 5차)
 		Ornate.gold(ci, top, col, 1.3)
 		var bot := pts.slice(n + 1)
 		Ornate.gold(ci, bot, Color(col, 0.6), 1.0)
@@ -115,6 +118,7 @@ class HeaderWings extends Control:
 			var x0 := c.x + d * 92.0
 			Ornate.vine(ci, Vector2(x0, c.y - 15), d, reach * 0.9, col, 1.4, 5.5)
 			Ornate.knot(ci, Vector2(c.x + d * (half - 4.0), c.y), Color(col, 0.9), 3.2)
+		Ornate.batch_flush(ci)
 
 
 ## 능력치 줄(BG3 배치): abil → [이름, 값, 내성 숙련, 주문 능력, 값 색].

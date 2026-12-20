@@ -58,7 +58,7 @@ static func _sources(grid: Node) -> Array:
 
 static func src_cell(grid: Node, src: Dictionary) -> Vector2i:
 	var cr: Variant = src.get("creature")
-	if cr != null and is_instance_valid(cr) and grid.creatures().has(cr):
+	if cr != null and is_instance_valid(cr) and grid.has_creature(cr):
 		return grid.cell_of(cr)
 	return src.get("cell", Vector2i(-999, -999))
 
@@ -103,7 +103,7 @@ static func source_snapshot(grid: Node) -> Dictionary:
 	for src: Dictionary in grid.light_sources:
 		if src.get("off", false):
 			continue
-		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) and grid.creatures().has(src["creature"]) else src.get("cell", Vector2i(-999, -999))
+		var sc: Vector2i = grid.cell_of(src["creature"]) if src.get("creature") != null and is_instance_valid(src["creature"]) and grid.has_creature(src["creature"]) else src.get("cell", Vector2i(-999, -999))
 		var key := "%d,%d,%d,%d" % [sc.x, sc.y, int(src.get("bright", 0)), int(src.get("dim", 0))]
 		out[key] = int(out.get(key, 0)) + 1
 	return out

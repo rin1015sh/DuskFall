@@ -28,7 +28,7 @@ static func _countercharm(creature: Node, res: Dictionary, opts: Dictionary) -> 
 	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid"):
 		return
 	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(creature):
+	if not grid.has_creature(creature):
 		return
 	for b: Node in grid.creatures():
 		if b.dead or not b.caps.has("countercharm") or not b.can_react() or (b != creature and b.is_hostile_to(creature)):
@@ -70,7 +70,7 @@ static func _dark_ones_blessing(target: Node, opts: Dictionary) -> void:
 	var rq: Node = EventBus.reaction_queue
 	if rq != null and is_instance_valid(rq) and rq.world.has("grid"):
 		var grid: Node = rq.world["grid"]
-		if grid.creatures().has(target):
+		if grid.has_creature(target):
 			for o: Node in grid.creatures():
 				if o != target and not o.dead and o.has_cap("dark_ones_blessing") and not o in cands and grid.distance_between(o, target) <= 2:
 					cands.append(o)
@@ -119,7 +119,7 @@ static func _diviners(a: Node, b: Variant) -> Array:
 	var grid: Node = rq.world["grid"]
 	return grid.creatures().filter(func(o: Node) -> bool:
 		return not o.dead and o.has_cap("portent") and o.resource("portent_dice") > 0 and not (o.get_meta("portent_values", []) as Array).is_empty() \
-			and ((grid.creatures().has(a) and grid.distance_between(o, a) <= 12) or (b is Node and grid.creatures().has(b) and grid.distance_between(o, b) <= 12)))
+			and ((grid.has_creature(a) and grid.distance_between(o, a) <= 12) or (b is Node and grid.has_creature(b) and grid.distance_between(o, b) <= 12)))
 
 
 static func _use_portent(o: Node, v: int, what: String) -> void:
@@ -203,7 +203,7 @@ static func _arcane_ward(target: Node, total: int, out: Dictionary) -> int:
 	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid") or EventBus.realtime:
 		return total
 	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(target):
+	if not grid.has_creature(target):
 		return total
 	for o: Node in grid.creatures():
 		if o == target or o.dead or o.is_hostile_to(target) or not o.can_react() or o.resource("arcane_ward") <= 0 or grid.distance_between(o, target) > 6:
@@ -230,7 +230,7 @@ static func _dampen_elements(target: Node, raw: Dictionary, opts: Dictionary) ->
 	if kinds.is_empty() or rq == null or not is_instance_valid(rq) or not rq.world.has("grid") or EventBus.realtime:
 		return
 	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(target):
+	if not grid.has_creature(target):
 		return
 	for o: Node in grid.creatures():
 		if o.dead or o.is_hostile_to(target) or not o.can_react() or grid.distance_between(o, target) > 6:
@@ -310,7 +310,7 @@ static func _wolf_stealth(creature: Node) -> int:
 	if rq == null or not is_instance_valid(rq) or not rq.world.has("grid"):
 		return 0
 	var grid: Node = rq.world["grid"]
-	if not grid.creatures().has(creature):
+	if not grid.has_creature(creature):
 		return 0
 	var best := 0
 	for o: Node in grid.creatures():

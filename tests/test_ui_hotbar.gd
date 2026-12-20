@@ -102,3 +102,33 @@ func test_quick_key_tracks_state() -> void:
 	res["test_res"] = 1
 	c.resources = res
 	assert_true(hb._quick_key(w, c, true) != k2, "자원")
+
+
+## 렉 줄이기 5차: 장식 틀(ornate_box)은 도형을 삼각형 목록 하나로 모아 그린다 — 선 하나 = 점 4개씩(흐림·몸통·몸통·흐림), 칸 틀은 사각형만
+func test_ornate_batches_into_one_list() -> void:
+	var Ornate := preload("res://scenes/ui/ornate_box.gd")
+	Ornate.batch_begin()
+	var ci := RID()
+	Ornate._add_polyline(ci, PackedVector2Array([Vector2(0, 0), Vector2(10, 0), Vector2(10, 10)]), PackedColorArray([Color.WHITE]), 2.0)
+	assert_eq(Ornate._bp.size(), 12, "점 3개 × 4")
+	assert_eq(Ornate._bi.size(), 2 * 3 * 6, "선분 2 × 띠 3 × 삼각형 2")
+	assert_true(absf(Ornate._bp[1].y - (-1.0)) < 1e-4 or absf(Ornate._bp[1].y - 1.0) < 1e-4, "몸통 반 너비")
+	assert_eq(Ornate._bc[0].a, 0.0, "바깥 가장자리 흐림")
+	Ornate._add_rect(ci, Rect2(0, 0, 4, 4), Color.RED)
+	assert_eq(Ornate._bp.size(), 16)
+	Ornate._bi.clear()  # RID 없이 그리지 않게
+	Ornate.batch_flush(ci)
+	assert_false(Ornate._batching)
+	var src := FileAccess.get_file_as_string("res://scenes/ui/ornate_box.gd")
+	var a := src.find("func _draw_slot")
+	var slot := src.substr(a, src.find("\nfunc ", a + 10) - a)
+	assert_false(slot.contains("_fill(") or slot.contains("_line("), "칸 틀은 사각형만")
+
+
+func test_cost_dot_texture_shared() -> void:
+	var t1: Texture2D = Hotbar.CostDot.dot_tex()
+	assert_true(is_same(t1, Hotbar.CostDot.dot_tex()), "점 그림 한 장을 함께 씀")
+	var img := t1.get_image()
+	var c := img.get_pixel(16, 16)
+	assert_true(c.r > 0.9 and c.a > 0.9, "가운데 흰 점(색은 곱함)")
+	assert_true(img.get_pixel(0, 0).a < 0.01, "모서리 투명")

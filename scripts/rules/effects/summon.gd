@@ -64,7 +64,7 @@ static func _creature(ctx: Dictionary, monster: String, flying: bool, at: Vector
 	if not w.has("on_long_rest"):
 		w["on_long_rest"] = []
 	w["on_long_rest"].append(func() -> void:
-		if is_instance_valid(m) and g.creatures().has(m):
+		if is_instance_valid(m) and g.has_creature(m):
 			g.remove(m)
 			m.dead = true)  # 소환은 긴 휴식까지
 	Dice.log_text("%s가 %s를 불러냈다" % [caster.label(), m.label()])
@@ -139,7 +139,7 @@ static func _flaming_sphere(ctx: Dictionary) -> Dictionary:
 	var inst: Dictionary = ctx["instance"]
 	var dc := U.dc(ctx)
 	inst["auras"].append({"on_turn_end": func(w: Dictionary, who: Node) -> void:
-		if who.dead or g.distance(g.cell_of(who), e["cell"]) > 1 or not g.creatures().has(who):
+		if who.dead or g.distance(g.cell_of(who), e["cell"]) > 1 or not g.has_creature(who):
 			return
 		sphere_burn(w, who, inst, dc)})
 	return {"ok": true}

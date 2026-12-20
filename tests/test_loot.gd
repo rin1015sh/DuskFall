@@ -39,7 +39,7 @@ func test_pick_up_corpse() -> void:
 	var before := Interact.carried_kg(a)
 	var r := Interact.pick_up_corpse(w, a, foe)
 	assert_true(r.get("ok", false), str(r))
-	assert_true(not g.creatures().has(foe), "맵에서 빠진다")
+	assert_true(not g.has_creature(foe), "맵에서 빠진다")
 	assert_eq(int(a.inventory.get("gold", 0)), 3, "시체 소지품도 같이")
 	assert_true(absf(Interact.carried_kg(a) - before - 70.0) < 0.01, "무게 70kg(보통 체구)")
 	var ally: Node = make_creature({"team": "party"})

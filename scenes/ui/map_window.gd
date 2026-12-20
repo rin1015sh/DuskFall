@@ -291,7 +291,7 @@ class MapCanvas:
 			draw_string_outline(font, p + Vector2(-70, -14), nm, HORIZONTAL_ALIGNMENT_CENTER, 140, 13, 4, Color(0, 0, 0, 0.8))
 			draw_string(font, p + Vector2(-70, -14), nm, HORIZONTAL_ALIGNMENT_CENTER, 140, 13, S.GOLD)
 		for c: Node in world.get("party", []):
-			if c.dead or not grid.creatures().has(c):
+			if c.dead or not grid.has_creature(c):
 				continue
 			var p := to_screen(Vector2(grid.cell_of(c)))
 			draw_circle(p, maxf(zoom * 0.6, 4.0), Color(0, 0, 0, 0.75))

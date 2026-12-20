@@ -272,7 +272,7 @@ func _sel() -> Node:
 
 func _target() -> Node:
 	var i := target_opt.selected
-	if i >= 0 and i < _targets.size() and is_instance_valid(_targets[i]) and s.world["grid"].creatures().has(_targets[i]):
+	if i >= 0 and i < _targets.size() and is_instance_valid(_targets[i]) and s.world["grid"].has_creature(_targets[i]):
 		return _targets[i]
 	return _sel()
 
@@ -289,7 +289,7 @@ func refresh() -> void:
 	_targets.clear()
 	target_opt.clear()
 	for c: Node in s.party + s.foes:
-		if is_instance_valid(c) and s.world["grid"].creatures().has(c):
+		if is_instance_valid(c) and s.world["grid"].has_creature(c):
 			_targets.append(c)
 			target_opt.add_item("%s%s  HP %d/%d" % ["" if c.team == "party" else "[%s] " % c.team, c.label(), c.hp, c.hp_max])
 	var want: Node = keep
@@ -514,7 +514,7 @@ func spawn(id: String, team: String) -> Node:
 
 func remove(c: Node) -> void:
 	var grid: Node = s.world["grid"]
-	if grid.creatures().has(c):
+	if grid.has_creature(c):
 		grid.remove(c)
 	if s.views.has(c):
 		s.views[c].queue_free()

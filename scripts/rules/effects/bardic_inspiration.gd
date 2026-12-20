@@ -15,7 +15,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	if not (t is Node) or t == c or t.dead or t.is_hostile_to(c):
 		return {"ok": false, "reason": "다른 아군을 골라야 한다"}
 	var w: Dictionary = ctx.get("world", {})
-	if w.has("grid") and w["grid"].creatures().has(c) and w["grid"].distance_between(c, t) > RANGE:
+	if w.has("grid") and w["grid"].has_creature(c) and w["grid"].distance_between(c, t) > RANGE:
 		return {"ok": false, "reason": "12칸 안"}
 	if t.has_condition("bardic_inspiration"):
 		return {"ok": false, "reason": "이미 영감을 받았다"}

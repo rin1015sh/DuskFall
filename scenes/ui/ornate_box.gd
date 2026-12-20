@@ -46,23 +46,134 @@ func _cut() -> float:
 
 
 func _draw(ci: RID, rect: Rect2) -> void:
+	batch_begin()
+	_draw_kind(ci, rect)
+	batch_flush(ci)
+
+
+func _draw_kind(ci: RID, rect: Rect2) -> void:
 	match kind:
 		"slot":
 			_draw_slot(ci, rect)
 		"pill":
 			_draw_pill(ci, rect)
 		"bar":
-			_fill(ci, rect, 0.0, bg_color.darkened(0.3), bg_color)
+			_vgrad_rects(ci, rect, bg_color.darkened(0.3), bg_color)
 			if border_width > 0:
-				_line(ci, rect.grow(-0.5), 0.0, border_color, float(border_width))
+				_frame_rects(ci, rect.grow(-0.5), border_color, float(border_width))
 		"sep":
 			sep(ci, rect.get_center().y, rect.position.x, rect.end.x, border_color)
 		"fill":  # 막대 채움: 색 하나, 아래로 조금 어둡게 + 위 1px 같은 색 밝게
-			_fill(ci, rect, 0.0, bg_color, bg_color.darkened(0.3))
+			_vgrad_rects(ci, rect, bg_color, bg_color.darkened(0.3))
 			if rect.size.y > 3:
-				RenderingServer.canvas_item_add_rect(ci, Rect2(rect.position, Vector2(rect.size.x, 1)), Color(bg_color.lightened(0.25), 0.8))
+				_add_rect(ci, Rect2(rect.position, Vector2(rect.size.x, 1)), Color(bg_color.lightened(0.25), 0.8))
 		_:
 			_draw_window(ci, rect)
+
+
+# ---------- 한 번에 그리기(렉 줄이기 5차 — 2026-12-20) ----------
+# 틀 하나를 그리는 다각형·매끈한 선·사각형을 삼각형 목록 하나로 모아 그리기 호출 한 번에(전에는 도형마다 한 번 — 둥근 단추 하나 7~30번).
+# 선은 꺾이는 곳을 맞댄(miter) 띠 + 양쪽 1px 흐려지는 가장자리(canvas_item_add_polyline 매끈한 선과 같은 모양).
+# _draw가 batch_begin·batch_flush로 감싼다. 밖에서 정적 함수(gold·vine·knot)를 부를 때도 감쌀 수 있다(안 감싸면 예전처럼 바로 그림).
+const FEATHER := 1.0
+static var _batching := false
+static var _bp := PackedVector2Array()
+static var _bc := PackedColorArray()
+static var _bi := PackedInt32Array()
+
+
+static func batch_begin() -> void:
+	_batching = true
+	_bp = PackedVector2Array()
+	_bc = PackedColorArray()
+	_bi = PackedInt32Array()
+
+
+static func batch_flush(ci: RID) -> void:
+	_batching = false
+	if not _bi.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(ci, _bi, _bp, _bc)
+	_bp = PackedVector2Array()
+	_bc = PackedColorArray()
+	_bi = PackedInt32Array()
+
+
+static func _add_rect(ci: RID, r: Rect2, col: Color) -> void:
+	if not _batching:
+		RenderingServer.canvas_item_add_rect(ci, r, col)
+		return
+	if r.size.x <= 0.0 or r.size.y <= 0.0:
+		return
+	_add_poly(ci, PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), PackedColorArray([col]))
+
+
+## 볼록 다각형(부채꼴로 삼각형)
+static func _add_poly(ci: RID, pts: PackedVector2Array, cols: PackedColorArray) -> void:
+	if not _batching:
+		RenderingServer.canvas_item_add_polygon(ci, pts, cols)
+		return
+	var base := _bp.size()
+	var one := cols.size() != pts.size()
+	for i in pts.size():
+		_bp.append(pts[i])
+		_bc.append(cols[0] if one else cols[i])
+	for i in range(1, pts.size() - 1):
+		_bi.append(base)
+		_bi.append(base + i)
+		_bi.append(base + i + 1)
+
+
+static func _perp(d: Vector2) -> Vector2:
+	return Vector2(-d.y, d.x)
+
+
+## 매끈한 선(처음 점 = 끝 점이면 닫힌 선 — 꺾임 맞댐)
+static func _add_polyline(ci: RID, pts: PackedVector2Array, cols: PackedColorArray, w: float) -> void:
+	if not _batching:
+		RenderingServer.canvas_item_add_polyline(ci, pts, cols, w, true)
+		return
+	var n := pts.size()
+	if n < 2:
+		return
+	var closed := n > 2 and pts[0].distance_squared_to(pts[n - 1]) < 1e-6
+	var m := n - 1 if closed else n  # 닫힌 선은 끝 점(= 처음 점) 빼고
+	var dirs: Array[Vector2] = []  # 점 i → i+1 방향
+	for i in m:
+		var j := (i + 1) % m if closed else mini(i + 1, n - 1)
+		var d := pts[j] - pts[i]
+		if d.length_squared() < 1e-8:
+			d = dirs[-1] if not dirs.is_empty() else Vector2.RIGHT
+		dirs.append(d.normalized())
+	var hw := w * 0.5
+	var base := _bp.size()
+	var one := cols.size() != n
+	for i in m:
+		var nm: Vector2
+		var d_in: Vector2 = dirs[(i - 1 + m) % m] if (closed or i > 0) else dirs[0]
+		var d_out: Vector2 = dirs[i] if (closed or i < m - 1) else dirs[maxi(i - 1, 0)]
+		var n0 := _perp(d_in)
+		var n1 := _perp(d_out)
+		nm = (n0 + n1)
+		if nm.length_squared() < 1e-6:
+			nm = n1
+		nm = nm.normalized()
+		nm /= maxf(nm.dot(n1), 0.3)
+		var c: Color = cols[0] if one else cols[i]
+		var cz := Color(c, 0.0)
+		_bp.append(pts[i] + nm * (hw + FEATHER))
+		_bc.append(cz)
+		_bp.append(pts[i] + nm * hw)
+		_bc.append(c)
+		_bp.append(pts[i] - nm * hw)
+		_bc.append(c)
+		_bp.append(pts[i] - nm * (hw + FEATHER))
+		_bc.append(cz)
+	var segs := m if closed else m - 1
+	for i in segs:
+		var a := base + i * 4
+		var b := base + ((i + 1) % m) * 4
+		for k in 3:  # 바깥 흐림 · 몸통 · 안 흐림
+			_bi.append_array(PackedInt32Array([a + k, b + k, b + k + 1, a + k, b + k + 1, a + k + 1]))
 
 
 # ---------- 도형 ----------
@@ -84,17 +195,45 @@ static func _fill(ci: RID, rect: Rect2, c: float, top: Color, bottom: Color) -> 
 	var cols := PackedColorArray()
 	for p in pts:
 		cols.append(top.lerp(bottom, clampf((p.y - rect.position.y) / maxf(rect.size.y, 1.0), 0.0, 1.0)))
-	RenderingServer.canvas_item_add_polygon(ci, pts, cols)
+	_add_poly(ci, pts, cols)
+
+
+## 렉 줄이기 5차(2026-12-20): 모서리를 깎지 않는 틀(slot·bar·fill)은 사각형만으로 그린다 — 다각형·매끈한 선은 그리기 호출이 하나씩 따로라
+## 단축 막대 칸마다 4~6번이었다(사각형은 한 번에 묶임). 세로 그라데이션은 1px 줄마다 사각형(UI 배율에서 같은 그림).
+static func _vgrad_rects(ci: RID, rect: Rect2, top: Color, bottom: Color) -> void:
+	var h := maxi(1, int(ceilf(rect.size.y)))
+	if top == bottom or h <= 1:
+		_add_rect(ci, rect, top)
+		return
+	var y := rect.position.y
+	for i in h:
+		var y1 := minf(rect.position.y + float(i + 1), rect.end.y)
+		var t := (float(i) + 0.5) / float(h)
+		_add_rect(ci, Rect2(rect.position.x, y, rect.size.x, y1 - y), top.lerp(bottom, t))
+		y = y1
+
+
+## 사각 테(polyline을 rect 둘레에 너비 w로 그린 것과 같은 자리): 바깥 rect.grow(w/2) − 안 rect.grow(−w/2)
+static func _frame_rects(ci: RID, rect: Rect2, col: Color, w: float) -> void:
+	var o := rect.grow(w * 0.5)
+	var i := rect.grow(-w * 0.5)
+	if i.size.x <= 0.0 or i.size.y <= 0.0:
+		_add_rect(ci, o, col)
+		return
+	_add_rect(ci, Rect2(o.position.x, o.position.y, o.size.x, i.position.y - o.position.y), col)
+	_add_rect(ci, Rect2(o.position.x, i.end.y, o.size.x, o.end.y - i.end.y), col)
+	_add_rect(ci, Rect2(o.position.x, i.position.y, i.position.x - o.position.x, i.size.y), col)
+	_add_rect(ci, Rect2(i.end.x, i.position.y, o.end.x - i.end.x, i.size.y), col)
 
 
 static func _line(ci: RID, rect: Rect2, c: float, col: Color, w: float) -> void:
 	var pts := _poly(rect, c)
 	pts.append(pts[0])
-	RenderingServer.canvas_item_add_polyline(ci, pts, PackedColorArray([col]), w, true)
+	_add_polyline(ci, pts, PackedColorArray([col]), w)
 
 
 static func _diamond(ci: RID, c: Vector2, s: float, col: Color) -> void:
-	RenderingServer.canvas_item_add_polygon(ci, PackedVector2Array([c + Vector2(0, -s), c + Vector2(s, 0), c + Vector2(0, s), c + Vector2(-s, 0)]),
+	_add_poly(ci, PackedVector2Array([c + Vector2(0, -s), c + Vector2(s, 0), c + Vector2(0, s), c + Vector2(-s, 0)]),
 		PackedColorArray([col]))
 
 
@@ -112,8 +251,8 @@ static func spiral(c: Vector2, r: float, a0: float, turns: float, end_k := 0.3, 
 static func gold(ci: RID, pts: PackedVector2Array, col: Color, w: float) -> void:
 	if pts.size() < 2:
 		return
-	RenderingServer.canvas_item_add_polyline(ci, pts, PackedColorArray([Color(0, 0, 0, 0.7 * col.a)]), w + 1.6, true)
-	RenderingServer.canvas_item_add_polyline(ci, pts, PackedColorArray([col]), w, true)
+	_add_polyline(ci, pts, PackedColorArray([Color(0, 0, 0, 0.7 * col.a)]), w + 1.6)
+	_add_polyline(ci, pts, PackedColorArray([col]), w)
 
 
 ## 로컬 점(왼쪽 위 기준)을 모서리 방향(sx, sy)으로 뒤집어 놓는다.
@@ -163,8 +302,8 @@ static func sep(ci: RID, y: float, x0: float, x1: float, bc: Color) -> void:
 	for d: float in [-1.0, 1.0]:
 		var a := Vector2(cx + d * gap, y)
 		var b := Vector2(x0 if d < 0 else x1, y)
-		RenderingServer.canvas_item_add_polyline(ci, PackedVector2Array([a, a.lerp(b, 0.6), b]),
-			PackedColorArray([col, Color(col, 0.45), Color(col, 0.0)]), 1.0, true)
+		_add_polyline(ci, PackedVector2Array([a, a.lerp(b, 0.6), b]),
+			PackedColorArray([col, Color(col, 0.45), Color(col, 0.0)]), 1.0)
 	if x1 - x0 > 120:
 		knot(ci, Vector2(cx, y), col, 4.0)
 
@@ -232,18 +371,18 @@ func _draw_window(ci: RID, rect: Rect2) -> void:
 func _draw_slot(ci: RID, rect: Rect2) -> void:
 	_shadow(ci, rect)
 	var bc := border_color
-	# 정사각 칸: 바탕 + 안쪽 그늘(위·왼쪽 어두운 띠) — 밝히지 않는다
-	RenderingServer.canvas_item_add_rect(ci, rect, bg_color)
+	# 정사각 칸: 바탕 + 안쪽 그늘(위·왼쪽 어두운 띠) — 밝히지 않는다. 사각형만(_vgrad_rects·_frame_rects — 그리기 호출 묶임)
+	_add_rect(ci, rect, bg_color)
 	var sh := minf(5.0, rect.size.y * 0.2)
-	_fill(ci, Rect2(rect.position, Vector2(rect.size.x, sh)), 0.0, Color(0, 0, 0, 0.45), Color(0, 0, 0, 0.0))
+	_vgrad_rects(ci, Rect2(rect.position, Vector2(rect.size.x, sh)), Color(0, 0, 0, 0.45), Color(0, 0, 0, 0.0))
 	# 등급 색 칸(테가 청동이 아니면): 아래쪽에 그 색이 은은히 고인다
 	if bc.s > 0.35 and glow <= 0.0:
 		var hgt := rect.size.y * 0.45
-		_fill(ci, Rect2(rect.position + Vector2(0, rect.size.y - hgt), Vector2(rect.size.x, hgt)), 0.0, Color(bc, 0.0), Color(bc, 0.16))
-	_line(ci, rect.grow(-0.5), 0.0, Color(0, 0, 0, 0.8), 1.0)
-	_line(ci, rect.grow(-1.0 - float(border_width) * 0.5 + 0.5), 0.0, bc, float(border_width))
+		_vgrad_rects(ci, Rect2(rect.position + Vector2(0, rect.size.y - hgt), Vector2(rect.size.x, hgt)), Color(bc, 0.0), Color(bc, 0.16))
+	_frame_rects(ci, rect.grow(-0.5), Color(0, 0, 0, 0.8), 1.0)
+	_frame_rects(ci, rect.grow(-1.0 - float(border_width) * 0.5 + 0.5), bc, float(border_width))
 	if glow > 0.0:
-		_line(ci, rect.grow(1.0), 0.0, Color(bc, 0.35 * glow), 2.0)
+		_frame_rects(ci, rect.grow(1.0), Color(bc, 0.35 * glow), 2.0)
 
 
 func _draw_pill(ci: RID, rect: Rect2) -> void:

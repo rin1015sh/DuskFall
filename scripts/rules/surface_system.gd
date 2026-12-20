@@ -405,7 +405,7 @@ func preview_tile_damage(cells: Array, damage_type: String) -> Array[Dictionary]
 
 ## 칸에 들어갈 때(강제 이동 포함). grid.move_creature가 on_enter_tile을 보내면 자동으로 불린다.
 func _on_enter_tile(creature: Object, cell: Vector2i) -> void:
-	if grid == null or not grid.creatures().has(creature):
+	if grid == null or not grid.has_creature(creature):
 		return
 	creature_entered(creature, cell)
 

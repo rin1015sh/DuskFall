@@ -142,6 +142,8 @@ func _sort_order() -> void:
 func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> void:
 	zone = zone_id
 	in_combat = true
+	_tick_queue.clear()  # 나눠 돌던 탐험 틱은 버림(전투가 턴을 새로 시작)
+	_tick_live = false
 	EventBus.realtime = false
 	mode = "combat"
 	round_number = 1
@@ -171,6 +173,8 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 func start_manual(party: Array) -> void:
 	zone = ""
 	in_combat = true
+	_tick_queue.clear()  # 나눠 돌던 탐험 틱은 버림(전투가 턴을 새로 시작)
+	_tick_live = false
 	mode = "manual"
 	EventBus.realtime = false  # 턴제이므로 반응이 발동한다(2026-12-05 — 전에는 실시간 표시가 남아 반응이 모두 막혔다)
 	round_number = 1
@@ -255,7 +259,7 @@ func _in_zone(c: Node) -> bool:
 
 ## 구역 밖 파티원이 구역에 들어오면 다음 라운드에 합류. 참가한 적이 구역을 벗어나면 이탈.
 func _on_enter_tile(c: Object, _cell: Vector2i) -> void:
-	if mode != "combat" or not world["grid"].creatures().has(c):
+	if mode != "combat" or not world["grid"].has_creature(c):
 		return
 	if c in order:
 		# 이탈은 도주하는 적만(메타 fleeing). 쫓아 나가는 적은 구역 밖에서도 참가자다(9단계 악용 5).
@@ -319,6 +323,8 @@ func begin_turn(c: Node) -> void:
 		c.remove_meta("not_acted_yet")
 	c.refresh_reaction()
 	for other: Node in world["grid"].creatures():
+		if other.extra_modifiers.is_empty():
+			continue  # 렉 줄이기 5차: 생물 수² 번 배열 복사를 건너뜀
 		for m in other.extra_modifiers.duplicate():
 			if m.get("until_turn_start_of") == c:
 				other.extra_modifiers.erase(m)
@@ -424,15 +430,52 @@ func _end_round() -> void:
 
 ## 탐험 중 6초 틱: 모든 생물에게 턴 시작·끝 처리, 표면 라운드 끝(3단계 라운드 시간).
 func tick() -> void:
+	if tick_start():
+		tick_step(1 << 30)
+
+
+## 나눠 도는 틱(렉 줄이기 5차 — 2026-12-20): 화면은 tick_start 뒤 프레임마다 tick_step(n)으로 생물 n마리씩(생물 50이면 한 번에 3.5밀리초가 한 프레임에 몰렸다).
+## 규칙 결과는 tick()과 같다 — 순서·처리 그대로, 사이에 전투가 시작되면 남은 생물은 건너뛴다(전투가 턴을 새로 시작).
+var _tick_queue: Array = []
+var _tick_live := false
+
+
+func tick_start() -> bool:
+	if _tick_live:
+		tick_step(1 << 30)  # 나눠 돌던 틱이 남았으면 먼저 끝낸다(쉬기·기다리기가 한 번에 틱을 부를 때)
 	if in_combat:
-		return
+		return false
 	EventBus.on_round_start.emit()
-	for c: Node in world["grid"].creatures():
-		if c.dead:
+	_tick_queue = world["grid"].creatures()
+	_tick_queue.reverse()  # 뒤에서 꺼내므로 원래 순서대로
+	_tick_live = true
+	return true
+
+
+func tick_pending() -> bool:
+	return _tick_live
+
+
+## n마리 처리. 틱이 끝나면(또는 전투로 끊기면) true
+func tick_step(n: int) -> bool:
+	if not _tick_live:
+		return true
+	if in_combat:
+		_tick_queue.clear()
+		_tick_live = false
+		return true
+	while n > 0 and not _tick_queue.is_empty():
+		var c: Node = _tick_queue.pop_back()
+		if not is_instance_valid(c) or c.dead:
 			continue
 		begin_turn(c)
 		EventBus.on_turn_end.emit(c)
 		c.tick_conditions()
+		n -= 1
+	if not _tick_queue.is_empty():
+		return false
+	_tick_live = false
 	if world.get("surfaces") != null:
 		world["surfaces"].end_round()
 	EventBus.on_round_end.emit()
+	return true

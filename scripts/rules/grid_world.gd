@@ -410,6 +410,11 @@ func creatures() -> Array:
 	return _placement.keys()
 
 
+## 맵에 놓인 생물인가(렉 줄이기 5차 — creatures().has()는 부를 때마다 배열을 새로 만들고 처음부터 찾았다)
+func has_creature(creature: Variant) -> bool:
+	return _placement.has(creature)
+
+
 ## 생물이 차지한 칸(큰 생물 2×2는 4칸).
 func occupied_cells(creature: Node) -> Array[Vector2i]:
 	return footprint(cell_of(creature), size_of(creature))

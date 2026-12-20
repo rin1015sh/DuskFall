@@ -35,7 +35,7 @@ func test_zero_hp_retreats_instead_of_dying() -> void:
 	assert_false(foe.dead, "죽지 않는다")
 	assert_eq(foe.hp, 1)
 	assert_eq(foe.team, "neutral")
-	assert_false(w["grid"].creatures().has(foe), "맵을 떠난다")
+	assert_false(w["grid"].has_creature(foe), "맵을 떠난다")
 	assert_true(w["flags"].has("ashcloak_fled"))
 	assert_false(w["flags"].has("ashcloak_slain"), "미리 켠 결과 플래그를 바꾼다(H11)")
 	assert_eq(said, ["…그만."])
@@ -50,11 +50,11 @@ func test_hp_fraction_and_faction() -> void:
 	w["grid"].place(knight, Vector2i(4, 0))
 	foe.set_meta("retreat", {"at_hp": 0.5, "with_faction": true})
 	Resolver.apply_damage(foe, [{"amount": 6, "damage_type": "slashing"}])
-	assert_true(w["grid"].creatures().has(foe), "절반 위에서는 싸운다")
+	assert_true(w["grid"].has_creature(foe), "절반 위에서는 싸운다")
 	Resolver.apply_damage(foe, [{"amount": 5, "damage_type": "slashing"}])
-	assert_false(w["grid"].creatures().has(foe), "절반 아래로 — 물러난다")
+	assert_false(w["grid"].has_creature(foe), "절반 아래로 — 물러난다")
 	assert_eq(foe.hp, 9)
-	assert_false(w["grid"].creatures().has(knight), "같은 세력도 함께")
+	assert_false(w["grid"].has_creature(knight), "같은 세력도 함께")
 	assert_false(knight.dead)
 
 

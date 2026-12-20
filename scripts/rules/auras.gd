@@ -27,7 +27,7 @@ static func range_of(owner: Node) -> int:
 ## c에게 닿는 오라 주인들.
 static func owners_for(c: Node) -> Array:
 	var grid := _grid()
-	if grid == null or not grid.creatures().has(c):
+	if grid == null or not grid.has_creature(c):
 		return []
 	var out: Array = []
 	for o: Node in grid.creatures():
@@ -67,7 +67,7 @@ static func spell_resistance(c: Node) -> bool:
 ## 증오의 오라(aura melee_bonus_types — 맹세파기자 7레벨, BG3): 주인과 범위 안 그 종류(악마·언데드 — 적 포함) 생물의 근접 무기 피해 + 주인 매력 수정치.
 static func melee_bonus(attacker: Node) -> int:
 	var grid := _grid()
-	if grid == null or not grid.creatures().has(attacker):
+	if grid == null or not grid.has_creature(attacker):
 		return 0
 	var best := 0
 	for o: Node in grid.creatures():

@@ -19,6 +19,7 @@
   단추·모든 창(2026-12-18): [T 살펴보기] 단추는 화면 위가 아니라 가장 최근에 보인 설명 글(TermText)을 감싼 카드(PanelContainer) 오른쪽 위에 작게 붙는다(term_inspect.gd — 카드가 화면 밖이면 안쪽, 앵커가 없으면 위 가운데). 툴팁이 떠 있을 때 T = 그 툴팁을 풀이 카드로 고정(TermInspect.open_text — 첫 줄 제목, 나머지 TermText), 켜진 상태에서 툴팁 있는 칸(위로 4단계 부모까지)을 누르면 고정 — 글이 Label·툴팁뿐인 창에서도 T가 된다.
   색·틀은 scenes/ui/ui_style.gd 하나로(어두운 갈색 바탕, 청동·금 테두리, 둥근 모서리, 채도 낮춘 색, 제목 명조체). 새 화면도 이 스타일을 쓴다.
   틀 그림은 scenes/ui/ornate_box.gd(StyleBox — kind window·tooltip·slot·pill·bar·fill·sep: 둥근 모서리 없이 살짝 깎은 모서리·칸은 정사각, 어두운 바탕 하나(흰 그라데이션 없음), 가는 금선 + 바깥 어두운 선, 금선 덩굴 — 모서리 덩굴·위아래 매듭). panel()·slot()·pill()·bar_*()·테마 구분선·스크롤바·글 입력칸이 모두 이것을 돌려준다 — StyleBoxFlat을 새로 만들지 말고 이 함수들을 쓴다(덮어쓸 때는 duplicate()).
+  그리기는 틀 하나 = 삼각형 목록 하나(batch_begin·batch_flush — 다각형·매끈한 선은 그리기 호출이 하나씩이라 둥근 단추 하나 7~30번이었다, 2026-12-20 렉 줄이기 5차). 새 도형도 _add_rect·_add_poly·_add_polyline으로 그리고, 밖에서 gold·vine·knot을 부를 때도 batch_begin·batch_flush로 감싼다. 칸·막대 틀은 사각형만(_vgrad_rects·_frame_rects).
   장식 부품 scenes/ui/ornate_parts.gd: 덩굴 제목(S.section — 창 안 소제목), 메달 탭 + 덩굴 받침(캐릭터 창 위 가운데 소지품·캐릭터·주문서), 능력치 배지(ability_row — 내성 숙련 육각·주문 능력 별).
   캐릭터 창: 왼쪽 열 scenes/ui/sheet_left.gd(종족 → 클래스 인장 → 하위 직업 → N레벨 클래스 → 능력치 → 상태·저항·주목할 만한 특성 목록), 소지품 칸에 금화도(묶음 통째로 옮김), 무게 막대 = LoadBar(운반량·무거움·매우 무거움 눈금), 가운데 전신 = scenes/ui/doll_stage.gd(탐험 화면 도트 인형 doll_rig, 장비 그대로 — 파티 보기 열도).
   BG3식 정리(2026-12-06): 메뉴는 오른쪽 아래 세로 아이콘 칸(scenes/ui/menu_dock.gd — 캐릭터 I·주문 K·일지 J·지도 M), 미니맵 아래 둥근 아이콘(HP H·턴제 B·강조 G), 탐험 중 상태 글 없음(레벨·경험치·골드·영감은 캐릭터 창).

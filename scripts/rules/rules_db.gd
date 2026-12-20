@@ -21,6 +21,7 @@ func reload(data_dir: String = DATA_DIR) -> bool:
 	var ok := loader.load_dir(data_dir)
 	load_errors = loader.errors
 	_entries.clear()
+	_list_cache.clear()
 	for kind: String in loader.entries.keys():
 		_entries[kind] = {}
 		for id: String in loader.entries[kind].keys():
@@ -61,13 +62,36 @@ func has_entry(kind: String, id: String) -> bool:
 	return _entries.get(kind, {}).has(id)
 
 
-## 한 종류의 ID 목록(정렬).
-## 한 종류의 항목 전부(불러온 순서).
+## 한 종류의 항목 전부(ID 정렬 순).
+## 렉 줄이기 5차(2026-12-20): 정렬한 목록을 종류마다 기억한다(전에는 부를 때마다 정렬·복사 — 단축 막대·턴 시작이 수백 번 불렀다).
+## 다시 읽기(reload)·종류 표 바꿔 끼우기·항목 수 변화(테스트가 _entries에 직접 넣고 빼기)면 새로 만든다. 돌려주는 배열은 복사본.
 func entries(kind: String) -> Array:
-	return ids(kind).map(func(id: String) -> Dictionary: return get_entry(kind, id))
+	return _cached(kind)[1].duplicate()
 
 
+## 한 종류의 ID 목록(정렬).
 func ids(kind: String) -> Array:
-	var out: Array = _entries.get(kind, {}).keys()
-	out.sort()
-	return out
+	return _cached(kind)[0].duplicate()
+
+
+## entries와 같지만 기억한 배열 그대로(복사 없음 — 읽기만 하는 뜨거운 길용, 고치면 안 된다). 같은 배열이면 내용도 그대로라 파생 기억의 열쇠로 쓴다.
+func entries_ro(kind: String) -> Array:
+	return _cached(kind)[1]
+
+
+var _list_cache: Dictionary = {}  # kind → [ids, entries, 표, 항목 수]
+
+
+func _cached(kind: String) -> Array:
+	var src: Dictionary = _entries.get(kind, {})
+	var hit: Array = _list_cache.get(kind, [])
+	if not hit.is_empty() and is_same(hit[2], src) and int(hit[3]) == src.size():
+		return hit
+	var keys: Array = src.keys()
+	keys.sort()
+	var es: Array = []
+	for id: String in keys:
+		es.append(src[id])
+	hit = [keys, es, src, src.size()]
+	_list_cache[kind] = hit
+	return hit

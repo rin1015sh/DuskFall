@@ -186,7 +186,7 @@ func _follow(lead: Node, trail: Array[Vector2i]) -> void:
 	var grid: Node = world["grid"]
 	var i := 1
 	for o: Node in party:
-		if o == lead or not linked.get(o, false) or o.dead or o.is_down() or not grid.creatures().has(o):
+		if o == lead or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o):
 			continue
 		var want: Vector2i = trail[mini(i, trail.size() - 1)]
 		i += 1
@@ -222,7 +222,7 @@ func regroup() -> void:
 					near.append(n)
 	var taken := {}
 	for o: Node in party:
-		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.creatures().has(o):
+		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o):
 			continue
 		if grid.distance(grid.cell_of(o), lc) <= 2:
 			continue
@@ -249,7 +249,7 @@ func regroup() -> void:
 
 
 func _on_enter_tile(c: Object, cell: Vector2i) -> void:
-	if world.is_empty() or not world["grid"].creatures().has(c):
+	if world.is_empty() or not world["grid"].has_creature(c):
 		return
 	# 함정 발동: 설치한 편(owner_team)이 있으면 그 반대편이 밟을 때(Glyph of Warding), 맵 함정은 전투 중 누가 밟아도(밀려 들어간 적 포함 — 감사 P2).
 	# 탐험 중 파티는 Interact.on_party_enter(지각·발동), 탐험 중 적·중립은 자기 맵 함정을 안다(순찰이 밟지 않음)
@@ -382,7 +382,7 @@ func _on_round_end() -> void:
 		return
 	var anchor: Node = fighting[0]
 	for o: Node in party:
-		if o in tm.order or o.dead or o.is_down() or not linked.get(o, false) or not grid.creatures().has(o) or manual.has(o):
+		if o in tm.order or o.dead or o.is_down() or not linked.get(o, false) or not grid.has_creature(o) or manual.has(o):
 			continue
 		var best := {}
 		for dy in [-1, 0, 1]:
@@ -416,10 +416,29 @@ func _on_round_end() -> void:
 
 ## 6초 틱: 지속시간·표면(TurnManager.tick), 원뿔 안에 머무는 은신 재판정, 의심·수색하는 적의 감지 행동.
 func tick() -> void:
+	if tick_begin():
+		if world.get("turns") != null:
+			world["turns"].tick_step(1 << 30)
+		_tick_rest()
+
+
+## 나눠 도는 틱(렉 줄이기 5차): tick_begin → 프레임마다 turns.tick_step(n) → 끝나면 tick_finish(감지·수색). tick()은 한 번에.
+func tick_begin() -> bool:
+	if in_combat() or world.has("pending_dialogue"):
+		return false
+	if world.get("turns") != null:
+		world["turns"].tick_start()
+	return true
+
+
+## 나눠 도는 사이 전투·대화가 시작됐으면 감지·수색은 건너뜀
+func tick_finish() -> void:
 	if in_combat() or world.has("pending_dialogue"):
 		return
-	if world.get("turns") != null:
-		world["turns"].tick()
+	_tick_rest()
+
+
+func _tick_rest() -> void:
 	record_story_deaths()
 	check_zone_rewards()
 	_decay_awareness()
@@ -749,7 +768,7 @@ func advance(delta: float) -> void:
 func _step_walk(c: Node, delta: float) -> void:
 	var grid: Node = world["grid"]
 	var w: Dictionary = walks[c]
-	if c.dead or c.is_down() or not grid.creatures().has(c):
+	if c.dead or c.is_down() or not grid.has_creature(c):
 		walks.erase(c)
 		return
 	if grid.cell_of(c) != w["at"]:
@@ -849,7 +868,7 @@ func push_dir(c: Node, dir: Vector2i) -> bool:
 # ---------- 대형(묶인 파티원) ----------
 
 func _update_trail() -> void:
-	if leader == null or not world["grid"].creatures().has(leader):
+	if leader == null or not world["grid"].has_creature(leader):
 		return
 	if _trail_of != leader:
 		_trail_of = leader
@@ -881,7 +900,7 @@ func _update_followers() -> void:
 	var grid: Node = world["grid"]
 	var k := 0
 	for o: Node in party:
-		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.creatures().has(o):
+		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o):
 			continue
 		k += 1
 		var target := _trail_back(FOLLOW_GAP * k)
