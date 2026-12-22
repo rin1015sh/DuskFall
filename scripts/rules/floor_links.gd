@@ -9,7 +9,9 @@ extends RefCounted
 ##   끝 칸에 서거나 옆 칸에서 쓰면 반대쪽 끝(사람이 있으면 가까운 빈칸)으로 옮겨 간다 — 문·레버처럼 행동은 쓰지 않는다.
 ## 이동 비용(3단계 '오르기 지점' 규칙을 그대로 넓힘): 계단·입구·뚜껑문 1칸, 사다리 1칸 + 오르는 높이 단계(levels)마다 1칸.
 ##   전투 중엔 이동력에서 빼고, 떠나는 칸에서 기회 공격 창이 열린다(이탈하면 없음). 자유 탐험은 비용 없음.
-## 길찾기는 연결을 지나지 않는다(층마다 길을 찾고, 층을 바꾸는 건 연결을 쓸 때만) — AI는 층을 건너 쫓지 않는다.
+## 길찾기는 연결을 지나지 않는다(층마다 길을 찾고, 층을 바꾸는 건 연결을 쓸 때만). AI도 연결을 써서 쫓아온다(chase, 2026-12-22 —
+##   사용자 결정: 플레이어와 같은 이동 비용. 전에는 위층으로 피하면 아무도 못 쫓아왔다).
+## 건물 위층(house_plans.gd): 층에 "over" {house, storey, dx, dy}가 있으면 본 지역의 그 집 바로 위 — 화면이 제자리에 겹쳐 그린다.
 
 const ADJACENT := 1
 ## 끝마다 기본 그림(키트 id.변형 — a = 위·바깥 쪽, b = 아래·안쪽). 동굴 입구는 지형(절벽 구멍)이 그림이라 바깥 끝은 비운다.
@@ -31,7 +33,9 @@ static func link_objects(link: Dictionary) -> Array:
 	var out: Array = []
 	for pair: Array in [[a, b, "a"], [b, a, "b"]]:
 		var st := {"to": [pair[1].x, pair[1].y], "kind": kind, "cost": cost, "end": pair[2]}
-		if not nm.is_empty():
+		if pair[2] == "b" and link.has("name_b"):
+			st["name"] = (link["name_b"] as Dictionary).duplicate()  # 끝마다 다른 이름(위층으로 · 아래층으로)
+		elif not nm.is_empty():
 			st["name"] = nm.duplicate()
 		var obj := {"id": "stair_" + kind, "stair": st, "blocks_movement": false}
 		var art: Variant = link.get("art_" + pair[2], (DEFAULT_ART.get(kind, ["", ""]) as Array)[0 if pair[2] == "a" else 1])
@@ -135,6 +139,72 @@ static func use(world: Dictionary, cell: Vector2i, by: Node, followers: Array = 
 	var who := str(by.display_name.get("ko", "")) if str(by.display_name.get("ko", "")) != "" else str(by.name)
 	Dice.log_text("%s: %s" % [who, str(nm.get("ko", "다른 층으로 옮겨 갔다"))])
 	return {"ok": true, "to": dest, "moved": moved, "cost": cost if fight else 0}
+
+
+## AI: 다른 층의 target을 쫓는다 — 닿을 수 있는 연결 가운데 target 곁까지 이어지는 첫 연결로 걸어가고, 이동력이 남으면 건넌다.
+## reach = c가 걸어서 닿는 칸(grid.reachable_from). 돌려줌: 움직였으면 true.
+static func chase(world: Dictionary, c: Node, target: Node, reach: Dictionary, walk: Callable) -> bool:
+	var grid: Node = world["grid"]
+	if grid.size_of(c) > 1 or not world.get("floors", []) is Array or (world.get("floors", []) as Array).is_empty():
+		return false
+	var goal: Vector2i = grid.cell_of(target)
+	if _beside(grid, reach, goal):
+		return false  # 같은 층(곁이 꽉 찼을 뿐)
+	var end := _route(grid, reach, goal)
+	if end.x < 0:
+		return false
+	var moved := false
+	if grid.distance(grid.cell_of(c), end) > ADJACENT:
+		moved = walk.call(end)
+	if c.dead or c.is_down() or grid.distance(grid.cell_of(c), end) > ADJACENT:
+		return moved
+	return use(world, end, c).get("ok", false) or moved
+
+
+## 첫 연결 칸 찾기: 연결을 하나씩 건너며 닿는 칸을 넓혀 goal 곁(1칸)이 나오면 처음 쓴 연결의 칸, 없으면 (−1, −1)
+static func _route(grid: Node, reach: Dictionary, goal: Vector2i) -> Vector2i:
+	var ends: Array[Vector2i] = []
+	for cell: Vector2i in grid.objects:
+		if is_stair(grid.objects[cell]):
+			ends.append(cell)
+	ends.sort()  # 늘 같은 순서
+	var queue: Array = [[reach, Vector2i(-1, -1)]]
+	var used := {}
+	while not queue.is_empty():
+		var cur: Array = queue.pop_front()
+		for e: Vector2i in ends:
+			if used.has(e) or not _beside(grid, cur[0], e):
+				continue
+			used[e] = true
+			var st: Dictionary = grid.objects[e]["stair"]
+			var to := Vector2i(int(st["to"][0]), int(st["to"][1]))
+			used[to] = true
+			var first: Vector2i = e if (cur[1] as Vector2i).x < 0 else cur[1]
+			var region := _flood(grid, to)
+			if _beside(grid, region, goal):
+				return first
+			queue.append([region, first])
+	return Vector2i(-1, -1)
+
+
+static func _beside(grid: Node, cells: Dictionary, e: Vector2i) -> bool:
+	if cells.has(e):
+		return true
+	return grid.DIRS_8.any(func(d: Vector2i) -> bool: return cells.has(e + d))
+
+
+static func _flood(grid: Node, at: Vector2i) -> Dictionary:
+	var seen := {at: true}
+	var queue: Array[Vector2i] = [at]
+	var head := 0
+	while head < queue.size():
+		var c: Vector2i = queue[head]
+		head += 1
+		for d: Vector2i in grid.DIRS_8:
+			if not seen.has(c + d) and grid.can_step(c, c + d):
+				seen[c + d] = true
+				queue.append(c + d)
+	return seen
 
 
 ## at에서 걸어서 닿는 가장 가까운 빈칸(같은 층 — can_step으로 넓힌다). at 자신이 비었으면 at.

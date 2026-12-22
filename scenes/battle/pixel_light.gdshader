@@ -36,6 +36,10 @@ uniform vec3 elev_col = vec3(0.34, 0.28, 0.14);  // 낮은 곳 어둠 빼는 양
 uniform float elev_pow = 0.5;
 // 층 구역(floor_links.gd — 동굴·지하실 안): 이 칸 구역(x0, y0, x1, y1) 밖은 검게 가린다. z < x면 끔.
 uniform vec4 view_box = vec4(0.0, 0.0, -1.0, -1.0);
+// 건물 위층(house_plans.gd): 층 구역 밖에 검정 대신 본 지역 그림(배경 카메라)을 깐다 — 더하기 판이 넣는다
+uniform sampler2D back_tex : source_color, filter_nearest;
+uniform bool back_on = false;
+uniform float back_k = 0.72;  // 배경은 조금 어둡게(지금 층이 도드라지게)
 // 효과 광원(pixel_view.set_dyn_lights): xy = 세계 x·z, z = 반지름(칸), w = 세기 / 색
 uniform vec4 dyn_pos[8];
 uniform vec4 dyn_col[8];
@@ -280,11 +284,19 @@ void fragment() {
 				outc += gb * bounce_tint * bounce_k * side * away * (1.0 - 0.75 * inf.b);
 			}
 		}
-		if (view_box.z > view_box.x) {
+		if (view_box.z > view_box.x && back_on) {
+			vec2 o3 = max(view_box.xy - w.xz, w.xz - view_box.zw);
+			if (max(o3.x, o3.y) > 0.01) {
+				outc = mode == 0 ? vec3(0.0) : texture(back_tex, SCREEN_UV).rgb * back_k;
+			}
+		} else if (view_box.z > view_box.x) {
 			vec2 o2 = max(view_box.xy - p, p - view_box.zw);
 			float out_k = smoothstep(0.0, 0.75, max(o2.x, o2.y));
 			outc *= 1.0 - out_k * (mode == 0 ? 0.96 : 1.0);
 		}
+	}
+	if (back_on && d >= 0.99999) {
+		outc = mode == 0 ? vec3(0.0) : texture(back_tex, SCREEN_UV).rgb * back_k;
 	}
 	if (mode == 0) {
 		float r = distance(suv, vec2(0.5));

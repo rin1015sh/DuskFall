@@ -25,3 +25,7 @@
   wall 층 out(2026-12-20): 1·−1이면 진행 오른쪽·왼쪽에 한 줄 더(두께 2 — 닫힌 고리는 1 = 바깥, 돌기 방향으로 정함). 덧칸은 같은 칸 차례에 붙어 무너진 틈이 두 줄에 같이 나고, 꺾인 자리 바깥 모서리도 채운다. 문 자리(flags remove)는 바깥 줄 칸도 따로 지워야 한다.
   world_builder가 world["floors"]·world["world_rect"]를 담고, 맵 점검(map_check.flood)은 연결을 건너 닿는 칸을 넓힌다(연결 끝이 막혔거나 못 닿으면 경고). 도형 층 scatter는 연결 끝 칸을 비운다.
   쓰기: 탐험 _action_at kind "stair" → 옆 칸까지 걸어가 FloorLinks.use(묶인 파티원 함께), 턴제는 옆이면 미리보기 '… (이동 N칸)'. 시험 tests/test_floor_links.gd.
+- 건물 도면(2026-12-22 — scripts/rules/house_plans.gd 머리말): 맵 `houses` [{id, at 왼위 벽 칸, base 바닥 높이, style, material, roof, storeys:[층], cellar}]. 층 = {rows, level 다음 층까지 높이, wall_h 그림 벽 높이, name, heights, props [[id, 변형, x, y, "flip"?, "walk"?]], objects·examines·light_sources·spawns(도면 안 칸)}.
+  글자: `#` 벽 · `.` 바닥 · `d` 방문 · `1` 복층으로 오르는 디딤 · `2` 복층(+2) · `U` 위층 계단 ↔ 다음 층의 `N`. 계단이 복층에 있으면 `"heights": {"U": 2}`. 모든 층은 같은 크기.
+  집 터에 있던 art.props·칸 flags는 도면이 대신하고(원본 데이터는 남아 있음) 물체·인물·조사는 그대로 둔다 — 벽·가구와 겹치지 않는지 확인. 가구는 칸막이 바로 북쪽 칸에 두면 가려진다.
+  점검: tests/test_house_plans.gd가 도면 있는 모든 맵의 방 도달·줄 길이를 자동으로 본다.

@@ -26,6 +26,8 @@ func reload(data_dir: String = DATA_DIR) -> bool:
 		_entries[kind] = {}
 		for id: String in loader.entries[kind].keys():
 			_entries[kind][id] = loader.entries[kind][id]["entry"]
+	for id: String in _entries.get("map", {}):
+		_entries["map"][id] = preload("res://scripts/rules/house_plans.gd").expand(_entries["map"][id])  # 건물 도면 → 층·계단·겉모습
 	_add_corpse_items()
 	for e in load_errors:
 		push_error("RulesDB: " + e)

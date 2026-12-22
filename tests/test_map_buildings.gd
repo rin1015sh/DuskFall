@@ -91,7 +91,7 @@ func test_map_data() -> void:
 						doors += 1 if rim else 0
 			for c: Vector2i in [Vector2i(int(r[0]), int(r[1])), Vector2i(int(r[2]), int(r[3]))]:
 				assert_true(g.has_flag(c, "wall"), "%s 귀퉁이 벽 %s" % [id, c])
-			assert_true(room > 0 and doors > 0, "%s %s 방·문" % [id, d["note_ko"]])
+			assert_true(room > 0 and (doors > 0 or int(d.get("storey", 0)) != 0), "%s %s 방·문" % [id, d["note_ko"]])  # 위층·지하는 계단으로만
 
 
 func _grid_of(id: String) -> Node:

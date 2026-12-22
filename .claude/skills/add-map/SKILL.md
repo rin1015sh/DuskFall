@@ -26,6 +26,7 @@ description: 새 맵(구역)을 설계하고 만든다. 지형·높이·빛·표
   - 숲은 scatter block(min_gap 2 = 1칸 틈 — 2×2 생물이 못 지나감). 큰 생물이 다닐 곳은 min_gap 3 이상이나 길로 연다. 숲 속 전투 자리는 수관이 바닥을 다 가리지 않게 빈터를 둔다.
   - 본보기: `ashbrook_vale`(160×140 지역 — 강·다리·통나무·숨은 여울, 고원·움푹 땅·거미 숲, 전투 5곳), `forest_ford`(작은 시범).
 - 글자 지도(옛 꼴, 작은 실내 맵에 여전히 편함): `rows` + `legend`(글자 → material·height·surface·flags), `art.floors`(글자 → 키트 바닥). 도형 층과 같이 쓰면 글자 지도가 맨 아래층.
+- 들어가는 건물은 도면 `houses`로(층마다 글자 평면도 → 벽·방·복층·계단·위층·지붕, docs/tech/maps.md "건물 도면"). 벽 region과 links를 손으로 맞추지 않는다.
 - 규칙 데이터(둘 다 같음): `light`·`light_rects`·`light_sources`, `flags`·`flag_rects`(difficult·impassable·climb·no_camp), `zones`(전투 구역 — rect 또는 points 다각형)·`zone_rewards`(구역 정리 = BG3 퀘스트 단계 종류 `step`)·`area_level`(BG3 구역 레벨 — 처치·퀘스트 경험치)·`discoveries`(장소 발견 경험치 — 구역·크기 small/medium/big·이름), `objects`(물체·상자·자물쇠), `traps`, `examines`, `spawns`(파티·몬스터·동료·대화), `transitions`.
 - 그림: `art` — terrain(natural = 자연 지형)·wall·wall_top·cliff·cliff_rock·climb_art, 소품 `props`(키트 물건 at/id/v — 층 scatter가 만든 소품과 함께). 키트 목록은 `docs/from_dungeon_and_stone/DUNGEON_KIT.md`.
 - 언덕·절벽 지형: `art.terrain: "natural"`이면 높이 차 1단계 = 부드러운 비탈, 2단계 이상 = 바위 절벽(`art.cliff_rock`, 자동 장식 `art.cliff_decor`, 사다리 `art.climb_art`).

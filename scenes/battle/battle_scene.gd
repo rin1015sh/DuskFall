@@ -499,6 +499,8 @@ func _pick(screen: Vector2) -> Vector2i:
 		cell = V.pick_drawn(world["grid"], ro, rd, map_view.ground_at, _pick_tall(), _pick_top())
 	else:
 		cell = V.pick(world["grid"], ro, rd, _pick_tall())
+	if map_view != null and map_view.bld_b != null:
+		cell = map_view.bld_b.stair_at(cell)  # 벽에 기대 그려진 계단 → 계단 칸
 	# 찍은 점(칸 안 실수 좌표 — 자유 탐험에서 그 자리에 선다): 그 칸 바닥 높이 평면과 광선이 만나는 곳
 	var h := float(world["grid"].height(cell)) if world["grid"].in_bounds(cell) else 0.0
 	if map_view != null and world["grid"].in_bounds(cell):
@@ -560,7 +562,12 @@ func _apply_camera() -> void:
 			vr = FloorLinksV.view_rect(world, vc)
 			inside = true  # 층 안이면 층 구역 밖을 도트 빛 층이 검게 가린다
 		var in_floor: bool = inside and not FloorLinksV.floor_of(world, vc).is_empty()
-		_set_view_box(_cut_south(vr) if in_floor else Rect2i())  # 본 지역 밖은 둘레 그림이 덮는다(map_surround)
+		var over: Dictionary = FloorLinksV.floor_of(world, vc).get("over", {}) if in_floor else {}  # 건물 위층(house_plans.gd): 제자리에 겹쳐 그린다
+		_set_view_box(Rect2(vr).grow(-0.18) if not over.is_empty() else Rect2(_cut_south(vr)) if in_floor else Rect2())  # 본 지역 밖은 둘레 그림이 덮는다(map_surround)
+		if pixel != null:
+			pixel.set_backdrop(Vector2i(int(over.get("dx", 0)), int(over.get("dy", 0))))
+		if map_view != null and map_view.bld_b != null:
+			map_view.bld_b.view = over
 		cam_target.x = clampf(cam_target.x, float(vr.position.x), float(vr.end.x))
 		cam_target.z = clampf(cam_target.z, float(vr.position.y), float(vr.end.y))
 	camera.transform = V.camera_transform(cam_target + (vfx.shake_offset() if vfx != null else Vector3.ZERO))
@@ -571,7 +578,7 @@ func _apply_camera() -> void:
 
 ## 층 안(동굴·지하실·건물 안)이면 그 칸 구역 밖을 그리지 않는다: 지형·벽·소품 셰이더는 전역 값 view_box로 자르고
 ## (view_clip.gdshaderinc), 남는 것(인형·효과)은 도트 빛 층이 검게 가린다. 빈 구역 = 끔.
-var _view_box := Rect2i(0, 0, -1, -1)
+var _view_box := Rect2(0, 0, -1, -1)
 
 
 ## 층 구역 남쪽 끝의 벽·바위(막힘)뿐인 줄은 그리지 않는다(남쪽 벽을 걷어 낸 단면 — 방 맨 아래 줄을 가리지 않게)
@@ -597,7 +604,7 @@ func _cut_south(r: Rect2i) -> Rect2i:
 	return out
 
 
-func _set_view_box(r: Rect2i) -> void:
+func _set_view_box(r: Rect2) -> void:
 	if r == _view_box:
 		return
 	_view_box = r

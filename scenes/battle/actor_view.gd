@@ -447,7 +447,10 @@ func sync() -> void:
 		if _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) >= 2 and maxi(absi(d.x), absi(d.y)) <= 6 and _rig != null and _rig.anim in ["idle", "walk"]:
 			play_motion("jump")
 		_face(d)
-		if hop_next and _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) >= 2:
+		if _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) > 20:  # 층을 건넜다(계단으로 쫓아온 적 — floor_links.gd): 빈 곳을 미끄러지지 않고 바로
+			_path.clear()
+			position = _foot(cell)
+		elif hop_next and _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) >= 2:
 			# 전투 도약: 칸을 미끄러지지 않고 호를 그리며 날아간다
 			_path.clear()
 			_hop_from = position

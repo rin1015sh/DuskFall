@@ -10,7 +10,7 @@ uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform float body_dark = 0.72;
 
 void fragment() {
-	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
+	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}
 	vec4 c = texture(texture_albedo, dot_uv(UV, FRAGCOORD.xy));

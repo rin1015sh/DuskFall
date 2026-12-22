@@ -386,6 +386,12 @@ func stair_text(obj: Dictionary, fight: bool) -> String:
 
 
 ## 층 연결 쓰기: 자유 탐험이면 묶인 파티원이 함께 건너가고, 전투면 고른 캐릭터만 이동력을 써서(floor_links.gd).
+## 건물 위층 구역이 그 집 자리에서 떨어진 칸 수(본 지역·동굴·지하 = 0)
+func _over_shift(cell: Vector2i) -> Vector2i:
+	var over: Dictionary = FloorLinks.floor_of(s.world, cell).get("over", {})
+	return Vector2i(int(over.get("dx", 0)), int(over.get("dy", 0)))
+
+
 func _use_stair(cell: Vector2i) -> void:
 	var fight: bool = s.world["turns"].in_combat
 	var followers: Array = []
@@ -395,6 +401,8 @@ func _use_stair(cell: Vector2i) -> void:
 				followers.append(p)
 		for p: Node in [s.selected] + followers:
 			s.explore.stop_walk(p)
+	var g: Node = s.world["grid"]
+	var was := _over_shift(g.cell_of(s.selected))
 	var r: Dictionary = FloorLinks.use(s.world, cell, s.selected, followers)
 	if not r.get("ok", false):
 		s._notify(r)
@@ -404,7 +412,11 @@ func _use_stair(cell: Vector2i) -> void:
 		if s.views.has(p):
 			s.views[p].snap()
 	if s.selected != null and s.views.has(s.selected):
-		s.cam_target = s.views[s.selected].position + s.FOLLOW_UP  # 층이 바뀌면 카메라가 바로 건너간다
+		var now := _over_shift(g.cell_of(s.selected))
+		if now != was:  # 건물 위층: 화면은 제자리 — 카메라만 층 구역만큼 옮기고 천천히 따라간다
+			s.cam_target += Vector3(now.x - was.x, 0, now.y - was.y)
+		else:
+			s.cam_target = s.views[s.selected].position + s.FOLLOW_UP  # 다른 층(동굴·지하)은 카메라가 바로 건너간다
 	s.map_view.refresh()
 	s._refresh()
 	s._check_combat()

@@ -92,7 +92,7 @@ float blob_k(vec2 d) {
 }
 
 void fragment() {
-	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
+	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}
 	vec2 p = wpos.xz;

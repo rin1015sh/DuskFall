@@ -3,6 +3,7 @@
 // 값은 battle_scene._apply_camera가 RenderingServer 전역 셰이더 값으로 넣는다(project.godot [shader_globals]).
 global uniform vec4 view_box;
 
-bool view_clipped(vec3 w) {
-	return view_box.z > view_box.x && (w.x < view_box.x || w.z < view_box.y || w.x > view_box.z || w.z > view_box.w);
+// layers = CAMERA_VISIBLE_LAYERS: 배경 카메라(pixel_view BACK_LAYER — 위층 밑에 깔리는 본 지역 그림)는 자르지 않는다.
+bool view_clipped(vec3 w, uint layers) {
+	return (layers & 32768u) == 0u && view_box.z > view_box.x && (w.x < view_box.x || w.z < view_box.y || w.x > view_box.z || w.z > view_box.w);
 }

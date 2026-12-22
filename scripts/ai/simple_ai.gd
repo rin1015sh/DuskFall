@@ -10,6 +10,7 @@ const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
 
 const Tactics := preload("res://scripts/ai/tactics.gd")
+const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 
 static func take_turn(world: Dictionary, c: Node) -> void:
 	if c.dead or c.is_down() or c.has_flag("cannot_act"):
@@ -135,13 +136,9 @@ static func _use_when(world: Dictionary, c: Node, when: String, target: Node) ->
 
 static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 	var grid: Node = world["grid"]
-	var best := Vector2i(-1, -1)
-	var best_cost := 1 << 30
-	var budget := int(c.turn.get("movement", 0))
-	if budget <= 0:
+	if int(c.turn.get("movement", 0)) <= 0:
 		return false
 	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != c and not o.is_hostile_to(c))
-	var danger := _danger_map(grid, c)
 	var reach: Dictionary = grid.reachable_from(c, allies)  # 닿지 않는 칸은 후보에서 뺀다(결과는 같다)
 	# 한 번의 다익스트라로 모든 후보 칸의 길(후보마다 find_path를 돌리면 큰 맵·많은 적에서 턴이 수십 ms — 렉 줄이기 2026-12-07).
 	# 닿는 후보가 다 정해지면 멈춘다.
@@ -153,15 +150,31 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 					and absi(grid.height(n) + int(c.altitude) - grid.elevation(target)) <= 1:  # 근접은 높이 1단계까지(감사 D-18)
 				goals[n] = true
 	if goals.is_empty():
+		# 다른 층에 있으면 계단으로 쫓아간다(floor_links.gd chase — 2026-12-22 사용자 결정)
+		return FloorLinks.chase(world, c, target, reach, func(end: Vector2i) -> bool:
+			var near := {}
+			for d: Vector2i in grid.DIRS_8 + [Vector2i.ZERO]:
+				if reach.has(end + d) and not grid.blocks_movement(end + d) and grid.creature_at(end + d) == null:
+					near[end + d] = true
+			return _walk(world, c, near, allies))
+	return _walk(world, c, goals, allies)
+
+
+## 목표 칸들 가운데 가장 싸게 닿는 칸으로 이동력만큼 걷는다. 움직였으면 true.
+static func _walk(world: Dictionary, c: Node, goals: Dictionary, allies: Array) -> bool:
+	var grid: Node = world["grid"]
+	var budget := int(c.turn.get("movement", 0))
+	if goals.is_empty() or budget <= 0:
 		return false
+	var best := Vector2i(-1, -1)
+	var best_cost := 1 << 30
+	var danger := _danger_map(grid, c)
 	var pc: Dictionary = grid.path_costs(c, allies, danger, -1, goals)
 	var costs: Dictionary = pc["g"]
-	for cell in grid.occupied_cells(target):
-		for d in grid.DIRS_8:
-			var n: Vector2i = cell + d
-			if goals.has(n) and costs.has(n) and int(costs[n]) < best_cost:
-				best_cost = int(costs[n])
-				best = n
+	for n: Vector2i in goals:  # 넣은 차례 그대로(같은 비용이면 먼저 넣은 칸)
+		if costs.has(n) and int(costs[n]) < best_cost:
+			best_cost = int(costs[n])
+			best = n
 	if best.x < 0:
 		return false
 	# 이동력이 모자라면 경로를 따라 갈 수 있는 데까지

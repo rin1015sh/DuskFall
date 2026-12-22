@@ -1,0 +1,208 @@
+extends "res://tests/test_case.gd"
+## 건물 도면(scripts/rules/house_plans.gd, 2026-12-22 — 복층·다층·여러 방): 층마다 글자 평면도 → 위층 구역·계단 연결·칸, 본 지역은 그대로.
+## AI가 계단으로 쫓아온다(floor_links.gd chase — 결정 기록 3_combat.md 2026-12-22).
+
+const HousePlans := preload("res://scripts/rules/house_plans.gd")
+const FloorLinks := preload("res://scripts/rules/floor_links.gd")
+const MapShapes := preload("res://scripts/rules/map_shapes.gd")
+const MapCheck := preload("res://scripts/rules/map_check.gd")
+const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
+const MapView := preload("res://scenes/battle/map_view.gd")
+const AI := preload("res://scripts/ai/simple_ai.gd")
+
+const ROWS := ["....###....", "....###....", "....###....", "....###...."]  # 왼쪽 1층 | 벽 | 오른쪽 위층
+const A := Vector2i(1, 1)
+const B := Vector2i(9, 2)
+
+
+func _map() -> Dictionary:
+	return {"id": "plan_test", "size": [16, 16], "base": {"material": "grass", "height": 1}, "layers": [],
+		"objects": [{"cell": [5, 5], "id": "box", "art": "crate.intact"}],
+		"art": {"terrain": "ruin", "surround": false, "props": [{"id": "barrel", "v": "intact", "at": [4, 4]}, {"id": "barrel", "v": "intact", "at": [14, 14]}]},
+		"houses": [{"id": "h", "at": [3, 3], "base": 1, "style": "cottage", "roof": {"type": "ew", "key": "slate"}, "storeys": [
+			{"level": 3, "heights": {"U": 2}, "rows": ["######", "#22U.#", "#1...#", "#....#", "##.###"], "props": [["bed", "made", 4, 3]]},
+			{"level": 2, "name": {"ko": "위", "en": "Up"}, "rows": ["######", "#..N.#", "##d###", "#....#", "######"], "objects": [{"cell": [1, 3], "id": "coffer", "art": "chest.closed"}]}]}]}
+
+
+func test_expand() -> void:
+	var src := _map()
+	var before := hash(src)
+	var m := HousePlans.expand(src)
+	assert_eq(hash(src), before, "원본 데이터는 그대로")
+	assert_eq((m["floors"] as Array).size(), 1, "위층 구역 하나")
+	var r: Array = m["floors"][0]["rect"]
+	assert_true(int(r[0]) - 16 >= HousePlans.GAP, "본 지역에서 멀리(사거리 상한 12칸보다)")
+	assert_eq(m["world_rect"], [0, 0, 16, 16], "본 지역")
+	assert_eq(m["links"][0]["a"], [6, 4], "아래 계단")
+	assert_eq(m["links"][0]["b"], [int(r[0]) + 3, int(r[1]) + 1], "위 계단")
+	var coffer: Dictionary = (m["objects"] as Array).filter(func(o: Dictionary) -> bool: return o["id"] == "coffer")[0]
+	assert_eq(coffer["cell"], [int(r[0]) + 1, int(r[1]) + 3], "위층 물체는 위층 구역에")
+	var at: Array = (m["art"]["props"] as Array).map(func(p: Dictionary) -> Array: return p["at"])
+	assert_false(at.has([4, 4]), "터에 있던 소품은 도면이 대신")
+	assert_true(at.has([14, 14]), "집 밖 소품은 그대로")
+	assert_true(HousePlans.expand(m) == m, "두 번 펴지 않는다")
+
+
+func test_cells() -> void:
+	var m := HousePlans.expand(_map())
+	var t := MapShapes.bake(m)
+	var w: int = t["w"]
+	var h_at := func(x: int, y: int) -> int: return t["height"][y * w + x]
+	assert_eq(h_at.call(4, 4), 3, "복층 = 바닥 + 2")
+	assert_eq(h_at.call(4, 5), 2, "오르는 디딤 = 바닥 + 1")
+	assert_eq(h_at.call(6, 4), 3, "계단 칸은 복층 높이(heights)")
+	assert_eq(h_at.call(7, 6), 1, "1층 바닥")
+	var r: Array = m["floors"][0]["rect"]
+	assert_eq(h_at.call(int(r[0]) + 1, int(r[1]) + 1), 4, "2층 바닥 = 바닥 + 층 높이")
+	assert_true((t["flags"][3 * w + 3] as Dictionary).has("wall"), "벽")
+	assert_true((t["flags"][6 * w + 7] as Dictionary).has("impassable"), "가구는 막는다")
+	assert_true((t["flags"][8 * w + 30] as Dictionary).has("blocks_sight"), "사이 빈 곳은 시야도 막는다")
+
+
+## 도면을 붙여도 집 밖의 본 지역 칸은 하나도 달라지지 않는다(흩뿌리기 난수까지)
+func test_mainland_untouched() -> void:
+	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/amber_fields.json"))
+	var plain := raw.duplicate()
+	plain.erase("houses")
+	var a := MapShapes.bake(plain)
+	var b := MapShapes.bake(HousePlans.expand(raw))
+	var rects: Array = (raw["houses"] as Array).map(func(h: Dictionary) -> Rect2i: return HousePlans.rect_of(h))
+	var bad := 0
+	for y in int(a["h"]):
+		for x in int(a["w"]):
+			if rects.any(func(r: Rect2i) -> bool: return r.has_point(Vector2i(x, y))):
+				continue
+			var i: int = y * int(a["w"]) + x
+			var j: int = y * int(b["w"]) + x
+			if a["height"][i] != b["height"][j] or a["material"][i] != b["material"][j] or a["flags"].get(i, {}) != b["flags"].get(j, {}) \
+					or a["surface"].get(i) != b["surface"].get(j) or a["light"].get(i) != b["light"].get(j):
+				bad += 1
+	assert_eq(bad, 0, "본 지역이 달라진 칸")
+
+
+## 실제 맵: 모든 층의 방 칸에 걸어서(계단 포함) 닿는다. 도면 줄 길이도 같다.
+func test_all_rooms_reachable() -> void:
+	for id: String in RulesDB.ids("map"):
+		var m: Dictionary = RulesDB.get_entry("map", id)
+		if not m.has("houses"):
+			continue
+		var g: Node = _grid(id)
+		var link := {}
+		for l: Dictionary in m["links"]:
+			link[Vector2i(l["a"][0], l["a"][1])] = Vector2i(l["b"][0], l["b"][1])
+			link[Vector2i(l["b"][0], l["b"][1])] = Vector2i(l["a"][0], l["a"][1])
+		for h: Dictionary in m["houses"]:
+			var size := HousePlans.size_of(h)
+			var start := Vector2i(-1, -1)
+			var cells := {}
+			for lv: Dictionary in HousePlans.levels(h):
+				var rows: Array = lv["storey"]["rows"]
+				assert_eq(rows.size(), size.y, "%s %s층 줄 수" % [h["id"], lv["k"]])
+				for y in rows.size():
+					assert_eq(String(rows[y]).length(), size.x, "%s %s층 %d줄 길이" % [h["id"], lv["k"], y])
+					for x in size.x:
+						var c: Vector2i = lv["at"] + Vector2i(x, y)
+						if not g.has_flag(c, "wall") and not g.has_flag(c, "impassable"):
+							cells[c] = true
+							if start.x < 0 and int(lv["k"]) == 0:
+								start = c
+			var seen := {start: true}
+			var queue: Array[Vector2i] = [start]
+			while not queue.is_empty():
+				var c: Vector2i = queue.pop_back()
+				var next: Array = g.DIRS_8.map(func(d: Vector2i) -> Vector2i: return c + d).filter(func(n: Vector2i) -> bool: return cells.has(n) and g.can_step(c, n))
+				if link.has(c):
+					next.append(link[c])
+				for n: Vector2i in next:
+					if not seen.has(n):
+						seen[n] = true
+						queue.append(n)
+			for c: Vector2i in cells:
+				assert_true(seen.has(c), "%s %s 칸에 못 간다" % [h["id"], c])
+
+
+func _grid(id: String) -> Node:
+	var b := WorldBuilder.build(id, {})
+	for n: Node in b.get("nodes", []):
+		own(n)
+	return own(b["world"]["grid"])
+
+
+func _chase_world() -> Dictionary:
+	var w := make_world(ROWS)
+	for pair: Array in FloorLinks.link_objects({"a": [A.x, A.y], "b": [B.x, B.y], "kind": "stairs", "name": HousePlans.UP, "name_b": HousePlans.DOWN}):
+		w["grid"].place_object(pair[0], pair[1])
+	w["floors"] = [{"id": "up", "rect": [7, 0, 4, 4], "kind": "upper", "name": {"ko": "위", "en": "Up"}}]
+	w["world_rect"] = [0, 0, 4, 4]
+	w["turns"].in_combat = true
+	return w
+
+
+## 적은 계단으로 쫓아온다: 계단까지 걷고, 이동력이 남으면 건넌다(플레이어와 같은 비용)
+func test_ai_chases_over_stairs() -> void:
+	var w := _chase_world()
+	var g: Node = w["grid"]
+	assert_eq(g.object_at(A)["stair"]["name"], HousePlans.UP, "아래 끝 이름")
+	assert_eq(g.object_at(B)["stair"]["name"], HousePlans.DOWN, "위 끝 이름")
+	var e := make_creature({"team": "enemy"})
+	var p := make_creature({"team": "party"})
+	g.place(e, Vector2i(3, 3))
+	g.place(p, Vector2i(7, 0))
+	e.reset_turn()
+	e.turn["movement"] = 1
+	assert_true(AI._approach(w, e, p), "계단 쪽으로 걷는다")
+	assert_eq(g.cell_of(e), Vector2i(2, 2), "계단 옆까지")
+	assert_false(AI._approach(w, e, p), "이동력이 없으면 못 건넌다")
+	e.turn["movement"] = 3
+	assert_true(AI._approach(w, e, p), "건넌다")
+	assert_true(g.cell_of(e).x >= 7, "위층에 왔다")
+	assert_eq(int(e.turn["movement"]), 2, "계단 비용 1칸")
+	assert_true(AI._approach(w, e, p), "같은 층에서는 걸어서")
+	assert_true(g.distance_between(e, p) <= 1, "곁에 붙었다")
+
+
+func test_big_creature_stays() -> void:
+	var w := _chase_world()
+	var g: Node = w["grid"]
+	var e := make_creature({"team": "enemy"})
+	var p := make_creature({"team": "party"})
+	g.place(e, Vector2i(2, 2), 2)
+	g.place(p, Vector2i(7, 0))
+	e.reset_turn()
+	assert_false(AI._approach(w, e, p), "큰 생물은 계단을 못 쓴다")
+	assert_eq(g.cell_of(e), Vector2i(2, 2), "제자리")
+
+
+## 2층에 오르면 지붕과 2층 앞벽만 걷히고 1층 앞벽은 선 채로 있다
+func test_roof_by_storey() -> void:
+	var m := HousePlans.expand(_map())
+	var t := MapShapes.bake(m)
+	var rows: Array = []
+	for y in int(t["h"]):
+		var s := ""
+		for x in int(t["w"]):
+			var i: int = y * int(t["w"]) + x
+			s += "#" if (t["flags"].get(i, {}) as Dictionary).has("wall") else str(t["height"][i])
+		rows.append(s)
+	var g := make_grid(rows, "wood")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, m)
+	var b: RefCounted = view.bld_b
+	var home: Dictionary = b.list[b.houses["h"]]
+	assert_near(home["eave_y"], 1.0 + 3.0 + 2.2, 0.01, "지붕은 두 층 위")
+	assert_true(b.steps.has(Vector2i(4, 5)), "복층으로 오르는 디딤")
+	assert_near(b.step_y(Vector2(4.5, 5.0), Vector2i(4, 5)), 3.0, 0.01, "디딤 위쪽 끝 = 복층 높이")
+	var none := Vector2i(-1, -1)
+	b.update(1.0, [Vector2i(14, 14)], none)
+	assert_true(home["nodes"]["roof"].visible and home["nodes"]["up1"].visible and home["nodes"]["front"].visible, "밖: 다 닫힘")
+	b.view = {"house": "h", "storey": 1}
+	b.update(1.0, [Vector2i(14, 14)], none)
+	assert_true(home["nodes"]["front"].visible, "2층: 1층 앞벽은 선다")
+	assert_false(home["nodes"]["up1"].visible or home["nodes"]["roof"].visible, "2층: 지붕·2층 앞벽은 걷힌다")
+	b.view = {}
+	b.update(1.0, [Vector2i(5, 6)], none)
+	assert_false(home["nodes"]["front"].visible or home["nodes"]["up1"].visible or home["nodes"]["roof"].visible, "1층: 다 걷힌다")

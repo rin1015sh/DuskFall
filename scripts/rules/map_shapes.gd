@@ -36,6 +36,7 @@ extends RefCounted
 
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
 const MapTerrain := preload("res://scripts/rules/map_terrain.gd")
+const HousePlans := preload("res://scripts/rules/house_plans.gd")
 const LIGHT := {"bright": 2, "dim": 1, "dark": 0}
 const DEFAULT_MATERIAL := "stone"
 
@@ -65,6 +66,11 @@ static func size_of(map: Dictionary) -> Vector2i:
 
 
 static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
+	if map.has("houses_open"):  # 건물 도면(house_plans.gd): 본 지역을 원래 크기로 구운 뒤(자리·난수 그대로) 넓혀서 도면을 덮는다
+		var sub := _inner_map(map)
+		var tb := HousePlans.widen(_bake(sub, presets), int(map["size"][0]))
+		HousePlans.apply_cells(tb, map)
+		return tb
 	var sz := size_of(map)
 	var n := sz.x * sz.y
 	var t := {"w": sz.x, "h": sz.y, "height": PackedInt32Array(), "material": PackedStringArray(), "floor": PackedStringArray(),
@@ -101,6 +107,19 @@ static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
 				_layer_scatter(t, layer, li, map)
 	_apply_stamps(t, map, presets, false)
 	return t
+
+
+## 펴기 전 크기의 맵(위층 구역에 든 물체·연결은 뺀다)
+static func _inner_map(map: Dictionary) -> Dictionary:
+	var sub := map.duplicate()
+	var sz: Array = map["houses_open"]
+	sub["size"] = sz
+	sub.erase("houses_open")
+	sub.erase("houses")
+	for key: String in ["spawns", "objects", "transitions", "waypoints"]:
+		sub[key] = (map.get(key, []) as Array).filter(func(o: Variant) -> bool: return not (o is Dictionary and (o as Dictionary).has("cell")) or int(o["cell"][0]) < int(sz[0]))
+	sub["links"] = (map.get("links", []) as Array).filter(func(l: Dictionary) -> bool: return int(l["a"][0]) < int(sz[0]) and int(l["b"][0]) < int(sz[0]))
+	return sub
 
 
 # ---------- 칸 표 다루기 ----------

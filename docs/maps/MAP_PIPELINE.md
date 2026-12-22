@@ -100,6 +100,7 @@
 | 2026-12-19 | **유적 화풍 4단계 — 나머지 이야기 맵 7장**: fallen_watch·camp(칸 지도)·hill_path·ember_road·vartan_march·amber_fields·house_of_evening 모두 유적 지형·청록 물. 건축 소품은 큰 맵 넷에만 조금(dress_maps.py Snap — 대충 준 자리 → 가까운 빈 평지 칸): 바르탄 장원 정문 석상·서쪽 들 망루·길가 기둥·비석·나무, 호박 평원 해 구덩이 둘레 선돌 고리·수도원 앞 석상, 저녁의 집 정문 석상·순례자 들 비석, 언덕길 비석·망루. 작은 맵(망루 던전·캠프·언덕 오솔길)은 지형만. 자연 지형 굽기 5장 지움 | 사용자 'ㄱㄱ'(나머지 맵). 전후 docs/art/samples/ruin_lab/game_stage4_maps.png. 데이터 검증 경고는 전부터 있던 바르탄 셋뿐 |
 | 2026-12-20 | **이야기 맵 한 줄로 잇기**: 새 게임 = fallen_watch에서 시작(메인 메뉴), fallen_watch 동쪽 끝(44, 25~27) → ashbrook_vale 남쪽 길목(fallen_watch_entry 79,136)·골짜기 남쪽 끝(78~80, 138) → 감시탑. 이어 ember_road → vartan_march → (border_threshold 대화) → amber_fields → house_of_evening. 캠프 떠나기(spawn return)는 데이터의 to가 아니라 들어오기 전 맵(Travel.target — return_to). 맵 골라 들어가기는 설정 > 개발용으로만 | 사용자: 맵 하나하나 고르는 간이 방식 말고 계획대로 맵 전부를 이어서 진행. tests/test_story_chain.gd가 순서·돌아가는 길·도착 자리를 잡는다 |
 | 2026-12-22 | **amber_fields 동쪽 왕도**: 성벽은 남쪽을 보게 가로로 두고 길을 언덕에서 북쪽으로 꺾는다. 이미 만든 맵에 지형을 더할 때 새 층은 맨 뒤에 붙인다 | 고정 카메라라 세로 담은 문이 안 보인다. 층 차례가 흩뿌림·흔들기 난수라 중간에 끼우면 온 맵이 바뀐다 |
+| 2026-12-22 | **건물 도면**: 여러 층·여러 방 건물은 맵 `houses`에 층마다 글자 평면도로 쓴다(house_plans.gd가 RulesDB 로드 때 floors·links·art.buildings로 폄). 위층 구역은 본 지역 오른쪽 44칸 밖, 서로 13칸 띄움. 본 지역은 원래 크기로 먼저 구워 칸·난수가 그대로다 | 사용자: 복층·다층·여러 방. 벽 region·연결·소품을 손으로 맞추면 층끼리 어긋난다 |
 
 ## 6. 맵 목록
 

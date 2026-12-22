@@ -124,7 +124,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 			nodes.append(m)
 		var obj: Dictionary = mv.grid.object_at(c)
 		mv._obj_sig.erase(c)
-		if not obj.is_empty() and not (obj.has("stair") and str(obj.get("art", "")) == ""):  # 그림 없는 층 연결(동굴 입구 — 지형이 그림)
+		if not obj.is_empty() and not ((obj.has("stair") or obj.has("door")) and obj.has("art") and str(obj["art"]) == "" or obj.has("stair") and not obj.has("art")):  # 그림 없는 층 연결(동굴 입구·집 계단)·열린 집 문(건물 층이 문틀을 그린다)
 			var ref := MapView3D._obj_art(obj)
 			mv._obj_sig[c] = ref
 			var fit: Dictionary = mv.surround_b.door_fit(c, obj, h)

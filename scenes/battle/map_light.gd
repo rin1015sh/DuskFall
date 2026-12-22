@@ -96,7 +96,7 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 		else:
 			tops[mv._ci(c)] = mv.surround_b._vis_top(c) if wall else float(mv.grid.height(c))
 	for c: Vector2i in mv.grid.all_cells():
-		if mv.grid.has_flag(c, "wall") or (mv.bld_b != null and mv.bld_b.roofed(c)):
+		if mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.roofed(c)):
 			continue  # 지붕 있는 방 안은 해 그림자 없음(걷었을 때 벽 그늘이 방을 덮지 않게)
 		var h := float(mv.grid.height(c))
 		# 해 쪽 6칸 안에 더 높은 칸이 없으면 건너뛴다(낮은 해 — 그림자가 길다)

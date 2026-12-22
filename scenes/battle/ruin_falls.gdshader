@@ -14,7 +14,7 @@ void vertex() {
 }
 
 void fragment() {
-	if (view_clipped(wpos)) {
+	if (view_clipped(wpos, CAMERA_VISIBLE_LAYERS)) {
 		discard;
 	}
 	float t = floor(TIME * 6.0) / 6.0;

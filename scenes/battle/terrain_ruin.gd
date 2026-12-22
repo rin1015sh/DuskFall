@@ -132,6 +132,8 @@ func floor_h(c: Vector2i) -> float:
 ## 바닥 높이(캐릭터·소품이 서는 곳): 계단은 비탈, 나머지는 칸 윗면
 func ground_at(p: Vector2) -> float:
 	var c := Vector2i(floori(p.x), floori(p.y))
+	if mv.bld_b != null and mv.bld_b.steps.has(c):
+		return mv.bld_b.step_y(p, c)
 	if not _stairs.has(c):
 		return top_h(c) if grid.in_bounds(c) else 0.0
 	var o: Vector2i = _stairs[c]
@@ -268,6 +270,10 @@ func build_chunk(rect: Rect2i) -> Dictionary:
 			var c := Vector2i(cx, cy)
 			if _skip(c) or mv.bld_b != null and mv.bld_b.owns(c):
 				continue  # 건물 벽은 map_buildings가 그린다
+			if mv.bld_b != null and mv.bld_b.house_room(c):  # 도면 집: 바닥만(복층 앞면·디딤은 building_floors)
+				if not mv.bld_b.steps.has(c):
+					_top(c)
+				continue
 			if _stairs.has(c):
 				_stair(c)
 			else:

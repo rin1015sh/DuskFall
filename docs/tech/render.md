@@ -138,6 +138,9 @@
 
 - 건물(map_buildings.gd·building_styles.gd·building_roofs.gd): 맵 `art.buildings` [{rect, style, …}]를 지붕·창·문틀·굴뚝으로. 양식 6가지는 building_styles.
   파티가 안에 들면 그 지붕을 걷고, 닫혀 있을 때는 벽보다 큰 실내 소품을 감춘다. 지붕은 방 안 어둠이 아니라 바깥 빛을 받는다(pixel_light on_roof). 캡처 `--roofs=open|closed`.
+- 여러 층 건물(building_floors.gd, 2026-12-22 — 도면 `houses`): 층마다 앞벽 묶음(front, up1…)과 roof를 따로 걷는다(1층 = 전부, 2층 = 지붕·위층만 — map_buildings.view). 복층 앞면·난간·디딤·계단·마루 두께도 여기. 안쪽 칸막이는 PART_H(1.35)에서 자른다.
+  위층 화면: pixel_view.set_backdrop — 배경 카메라(bvp, 층 1<<15)가 층 구역 − 집 자리만큼 옮겨 본 지역을 그리고, 빛 판이 층 구역(view_box) 밖에 back_k(0.72)로 깐다. 위층에 있을 때만 그린다. view_clip은 배경 카메라에서 자르지 않는다.
+  계단 그림이 기댄 벽을 눌러도 계단 칸이 잡힌다(stair_at). 둘레 숲·해 그림자는 본 지역(world_rect)만 본다.
 - 들(map_meadow.gd): 바닥 장식(scatter)의 풀·꽃·자갈을 clump·bloom·stones로 바꿔 무리(GROUPS)마다 심는다. 끄기 맵 `art.meadow: false`.
   넓은 풀·흙·바위 바닥의 큰 얼룩은 terrain_ruin._varied(좁은 길은 그대로), 끄기 `art.ground_vary: false`.
 - 바위 봉우리(ruin_crags.gd): 바위로 그리는 벽(art.ruin_walls "rock") 칸 안에만 spire·slab·tor. 맵 `art.crags`(false 또는 밀도 배율). 32칸 덩어리로 나눠 화면 밖은 안 그림.

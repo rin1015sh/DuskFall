@@ -32,7 +32,7 @@ func _init(host, building: Dictionary) -> void:
 
 func build() -> void:
 	var rc: Rect2i = b["rect"]
-	var y: float = m._base(Vector2i(rc.position.x, rc.end.y - 1)) + float(st["h"])
+	var y := float(b["eave_y"])
 	var x0: float = rc.position.x + 0.5 - m.HT
 	var x1: float = rc.end.x - 0.5 + m.HT
 	var z0: float = rc.position.y + 0.5 - m.HT

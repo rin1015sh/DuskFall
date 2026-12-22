@@ -15,8 +15,10 @@ const OUTLINE_LAYER := 1 << 19  # 외곽선 판의 그림 층(도트 카메라�
 const REFL_LAYER := 1 << 18  # 거울 카메라만 보는 그림 층(거울 카메라의 빛 판, 물가 소품의 반사 짝)
 const WATER_LAYER := 1 << 17  # 물 표면 그물(거울 카메라는 보지 않는다 — map_view)
 const MAIN_ONLY_LAYER := 1 << 16  # 도트 카메라만 보는 그림(물가 소품 원본 — 거울 카메라는 발을 바닥에 내린 짝을 본다)
-const MAIN_MASK := 0xFFFFF & ~REFL_LAYER
-const REFL_MASK := 0xFFFFF & ~OUTLINE_LAYER & ~WATER_LAYER & ~MAIN_ONLY_LAYER
+const BACK_LAYER := 1 << 15  # 배경 카메라의 빛 판(그 카메라만 — view_clip.gdshaderinc도 이 비트로 배경 카메라를 알아본다)
+const MAIN_MASK := 0xFFFFF & ~REFL_LAYER & ~BACK_LAYER
+const BACK_MASK := 0xFFFFF & ~REFL_LAYER & ~OUTLINE_LAYER
+const REFL_MASK := 0xFFFFF & ~OUTLINE_LAYER & ~WATER_LAYER & ~MAIN_ONLY_LAYER & ~BACK_LAYER
 const V_T := 64.0  # 확대 1에서 세계 1유닛 = 64px(view3d.T)
 const ART_DOT := 1.0 / 32.0  # 그림 1도트 = 세계 1/32유닛(키트 64px 그림의 2×2화소)
 const DOTS_PX := 2.0  # 확대 1에서 그림 1도트 = 캔버스 2px
@@ -56,6 +58,11 @@ var reflection := true
 var rvp: SubViewport
 var rcam: Camera3D
 var _refl_on := false
+## 건물 위층(house_plans.gd): 위층 밑·둘레에 깔 본 지역 그림(배경 카메라 = 도트 카메라를 층 구역 → 집 자리로 옮긴 것). 위층에 있을 때만 그린다.
+var bvp: SubViewport
+var bcam: Camera3D
+var _back := Vector2i.ZERO  # 층 구역 − 집 자리(칸). 0이면 끔
+var _back_mats: Array[ShaderMaterial] = []
 var _refl_h := 0.0
 var _water_mats: Array[ShaderMaterial] = []
 
@@ -95,6 +102,8 @@ func setup(main_camera: Camera3D) -> void:
 		_add_lighting()
 	if reflection:
 		_add_reflection()
+	if lighting:
+		_add_backdrop()
 	cam.cull_mask = MAIN_MASK
 	layer = CanvasLayer.new()
 	layer.layer = -1  # 세계 그림은 맨 뒤(HP 막대 0층, UI 위층)
@@ -115,6 +124,7 @@ func setup(main_camera: Camera3D) -> void:
 	var lk := ScreenLook.get_look(look)
 	ScreenLook.apply_post(_post, lk)
 	ScreenLook.apply_light(_light_mats, lk)
+	ScreenLook.apply_light(_back_mats, lk)
 	ScreenLook.apply_line(_line, lk)
 	RenderingServer.global_shader_parameter_set("kit_tone", lk.get("kit_tone", Vector4(1, 1, 1, 0)))  # 키트 판 색 맞춤(kit_tone.gdshaderinc)
 	if float(lk["grade"]) >= 0.0 and grade_override < 0.0:
@@ -222,6 +232,46 @@ func _add_reflection() -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.position = Vector3(0, 0, -2.1 - i * 0.01)
 		rcam.add_child(mi)
+
+
+## 배경 카메라: 도트 화면(vp)의 자식 — 자식 화면이 먼저 그려져 같은 프레임 그림을 쓴다
+func _add_backdrop() -> void:
+	bvp = SubViewport.new()
+	bvp.world_3d = vp.world_3d
+	bvp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	bvp.msaa_3d = Viewport.MSAA_DISABLED
+	bvp.size = Vector2i(4, 4)
+	vp.add_child(bvp)
+	bcam = Camera3D.new()
+	bcam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	bcam.cull_mask = BACK_MASK
+	bvp.add_child(bcam)
+	bcam.make_current()
+	for i in 2:
+		var mi := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(2, 2)
+		mi.mesh = q
+		var m := _light_mats[i].duplicate() as ShaderMaterial
+		mi.material_override = m
+		mi.layers = BACK_LAYER
+		mi.extra_cull_margin = 16384.0
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.position = Vector3(0, 0, -2.1 - i * 0.01)
+		bcam.add_child(mi)
+		_back_mats.append(m)
+
+
+## 위층 화면: off = 층 구역 − 집 자리(칸). ZERO면 끔
+func set_backdrop(off: Vector2i) -> void:
+	if off == _back or bvp == null:
+		return
+	_back = off
+	var on := off != Vector2i.ZERO
+	bvp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
+	for m in _light_mats:
+		m.set_shader_parameter("back_on", on)
+		m.set_shader_parameter("back_tex", bvp.get_texture() if on else null)
 
 
 ## 물 반사 켜기: on(반사 표면 있음)·거울 높이 h·물 셰이더 재질들(map_view의 floors_overlay)
@@ -335,9 +385,10 @@ func set_dyn_lights(lights: Array) -> void:
 	var n := pos.size()
 	pos.resize(8)
 	col.resize(8)
-	_light_mats[1].set_shader_parameter("dyn_pos", pos)
-	_light_mats[1].set_shader_parameter("dyn_col", col)
-	_light_mats[1].set_shader_parameter("dyn_n", n)
+	for m: ShaderMaterial in [_light_mats[1]] + _back_mats.slice(1):
+		m.set_shader_parameter("dyn_pos", pos)
+		m.set_shader_parameter("dyn_col", col)
+		m.set_shader_parameter("dyn_n", n)
 
 
 ## 빛 지도를 넣는다(map_view.lighting — {glow, info, shadow, origin, size}). 빈 사전이면 끈다.
@@ -346,7 +397,7 @@ func set_dyn_lights(lights: Array) -> void:
 var _view_box := Vector4(0, 0, -1, -1)
 
 
-func set_view_box(r: Rect2i) -> void:
+func set_view_box(r: Rect2) -> void:
 	var b := Vector4(r.position.x, r.position.y, r.end.x, r.end.y) if r.size.x > 0 else Vector4(0, 0, -1, -1)
 	if b == _view_box:
 		return
@@ -360,7 +411,7 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 		_lamps = LightField.lamps(mv.grid, mv.ground_at, mv._light_color)
 		_lamp_t = 0
 		_pick_lamps()
-	for m in _light_mats:
+	for m in _light_mats + _back_mats:
 		m.set_shader_parameter("on", not d.is_empty())
 		if not d.is_empty():
 			m.set_shader_parameter("glow_tex", d["glow"])
@@ -386,7 +437,7 @@ func _setup_light2() -> void:
 	var ua := OS.get_cmdline_user_args()
 	var off := "--light2=0" in ua
 	# 하나씩 끄기(비교): --ao=0 --bounce=0 --bloom=0 --pull=0
-	for m in _light_mats:
+	for m in _light_mats + _back_mats:
 		for k: String in ["ao", "bounce"]:
 			if off or ("--%s=0" % k) in ua:
 				m.set_shader_parameter(k + "_k", 0.0)
@@ -448,7 +499,7 @@ func _pick_lamps() -> void:
 	var n := pos.size()
 	pos.resize(LAMP_MAX)
 	col.resize(LAMP_MAX)
-	for m in _light_mats:
+	for m in _light_mats + _back_mats:
 		m.set_shader_parameter("lamp_pos", pos)
 		m.set_shader_parameter("lamp_col", col)
 		m.set_shader_parameter("lamp_n", n)
@@ -481,12 +532,21 @@ func sync() -> void:
 	var ib: int = sn["ib"]
 	cam.transform = sn["xform"]
 	cam.size = lo.y * step / blk
-	for m in _light_mats:
+	for m in _light_mats + _back_mats:
 		m.set_shader_parameter("px_unit", float(lo.y * ss) / cam.size)
 		m.set_shader_parameter("dot_blk", blk * ss)  # 깊이 그림 화소 / 세계 1유닛(맞닿은 그림자 반지름)
 	RenderingServer.global_shader_parameter_set("dot_px", float(blk * ss))  # 키트 판 도트 맞춤 표본(kit_tone.gdshaderinc dot_uv)
 	cam.near = source.near
 	cam.far = source.far
+	if _back != Vector2i.ZERO:
+		if bvp.size != vp.size:
+			bvp.size = vp.size
+		var bx := source.transform
+		bx.origin -= Vector3(_back.x, 0, _back.y)
+		bcam.transform = snap(bx, step)["xform"]
+		bcam.size = cam.size
+		bcam.near = cam.near
+		bcam.far = cam.far
 	var full := Vector2(lo) * bpx
 	rect.size = full
 	rect.position = screen / 2.0 - full / 2.0 + Vector2(da, -db) / u
@@ -497,7 +557,7 @@ func sync() -> void:
 	if _refl_on:
 		# 거울 그림은 그림 도트 해상도(버퍼의 1/blk) — 물결로 흔들리니 충분하다
 		var rs := Vector2i(maxi(lo.x / blk, 1), maxi(lo.y / blk, 1))
-		var base := mirror_xform(cam.transform, _refl_h)
+		var base := mirror_xform(cam.transform if _back == Vector2i.ZERO else bcam.transform, _refl_h)
 		var fit := _refl_fit(base, rs, cam.size)
 		rvp.render_target_update_mode = SubViewport.UPDATE_DISABLED if fit.is_empty() else SubViewport.UPDATE_ALWAYS
 		if fit.is_empty():

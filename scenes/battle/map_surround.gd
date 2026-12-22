@@ -134,6 +134,8 @@ func _build_surround() -> void:
 		for x in range(-w, mv.grid.size.x + w):
 			if mv.grid.in_bounds(Vector2i(x, y)) and not mv._veil.has(Vector2i(x, y)):
 				continue
+			if wr.size() == 4 and not Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])).grow(w).has_point(Vector2i(x, y)):
+				continue  # 떼어 둔 층 구역 사이의 빈 곳(본 지역 둘레 너머 — 카메라가 닿지 않는다)
 			var ps := []
 			var cs := []
 			for o: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
@@ -194,6 +196,12 @@ func _build_surround() -> void:
 				mv.decor_b._decor(dk, "tuft", tv2, mv._rand(c, Vector2i(11, j), 107) < 0.5, Vector3(q.x, _edge_height(q), q.y), tint)
 
 
+## 바깥 본 지역 칸인가(world_rect — 없으면 맵 전체). 떼어 둔 층·그 사이 빈 곳은 둘레 풍경을 고를 때 세지 않는다.
+func _main(c: Vector2i) -> bool:
+	var wr: Array = mv.map.get("world_rect", [])
+	return wr.size() != 4 or Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])).has_point(c)
+
+
 func _surround_biome() -> String:
 	if mv._biome_memo == "":
 		mv._biome_memo = _surround_biome_count()
@@ -206,7 +214,7 @@ func _surround_biome_count() -> String:
 	var street := 0
 	var inner := 0
 	for c: Vector2i in mv.grid.all_cells():
-		if mv.grid.has_flag(c, "wall"):
+		if mv.grid.has_flag(c, "wall") or not _main(c):
 			continue
 		open += 1
 		var f := mv._floor_id(c)
@@ -234,7 +242,7 @@ func _surround_biome_count() -> String:
 func _most_common_floor(keys: Array, fallback: String) -> String:
 	var count := {}
 	for c: Vector2i in mv.grid.all_cells():
-		if mv.grid.has_flag(c, "wall"):
+		if mv.grid.has_flag(c, "wall") or not _main(c):
 			continue
 		var f := mv._floor_id(c)
 		for k: String in keys:

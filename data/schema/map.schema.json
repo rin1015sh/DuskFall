@@ -15,6 +15,183 @@
         "map_v2"
       ]
     },
+    "houses": {
+      "$comment": "건물 도면(scripts/rules/house_plans.gd 머리말): 층마다 글자 평면도 → 벽·방·복층·계단·위층 구역·겉모습.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "storeys"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "note_ko": {
+            "type": "string"
+          },
+          "at": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer"
+            }
+          },
+          "base": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "style": {
+            "type": "string"
+          },
+          "material": {
+            "enum": [
+              "wood",
+              "stone"
+            ]
+          },
+          "floor": {
+            "type": "string"
+          },
+          "lit": {
+            "type": "boolean"
+          },
+          "roof": {
+            "type": "object"
+          },
+          "storeys": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "rows"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rows": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                "wall_h": {
+                  "type": "number",
+                  "minimum": 0.5
+                },
+                "heights": {
+                  "type": "object"
+                },
+                "name": {
+                  "type": "object",
+                  "required": [
+                    "ko",
+                    "en"
+                  ]
+                },
+                "floor": {
+                  "type": "string"
+                },
+                "lit": {
+                  "type": "boolean"
+                },
+                "props": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 4
+                  }
+                },
+                "objects": {
+                  "type": "array"
+                },
+                "examines": {
+                  "type": "array"
+                },
+                "light_sources": {
+                  "type": "array"
+                },
+                "spawns": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "cellar": {
+            "type": "object",
+            "required": [
+              "rows"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
+              },
+              "wall_h": {
+                "type": "number",
+                "minimum": 0.5
+              },
+              "heights": {
+                "type": "object"
+              },
+              "name": {
+                "type": "object",
+                "required": [
+                  "ko",
+                  "en"
+                ]
+              },
+              "floor": {
+                "type": "string"
+              },
+              "lit": {
+                "type": "boolean"
+              },
+              "props": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 4
+                }
+              },
+              "objects": {
+                "type": "array"
+              },
+              "examines": {
+                "type": "array"
+              },
+              "light_sources": {
+                "type": "array"
+              },
+              "spawns": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      }
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$"

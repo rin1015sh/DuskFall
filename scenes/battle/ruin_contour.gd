@@ -65,6 +65,8 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 				var j := i + (1 if e == 0 else gw)
 				var stair := stiff[i] == 1 or stiff[j] == 1
 				var step := absf(fh[i] - fh[j]) > 0.01
+				if t.mv.bld_b != null and t.mv.bld_b.house_room(Vector2i(x, y)) and t.mv.bld_b.house_room(Vector2i(x + (1 if e == 0 else 0), y + (0 if e == 0 else 1))):
+					continue  # 도면 집 안(복층 가장자리)은 곧다
 				if not step and key[i] == key[j] and not stair:
 					continue
 				var hold := stair or (step and stiff[i if fh[i] > fh[j] else j] == 2)
