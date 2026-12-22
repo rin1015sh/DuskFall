@@ -117,3 +117,39 @@ func test_hover_cell() -> void:
 	assert_eq(b.hover_cell(Vector3(3.5, y, 3.5) - dir * 20.0, dir), Vector2i(3, 3), "방 안")
 	assert_eq(b.hover_cell(Vector3(9.5, y, 7.5) - dir * 20.0, dir), Vector2i(-1, -1), "집 밖")
 	assert_eq(b.hover_cell(Vector3(3.5, y, 3.5), Vector3.RIGHT), Vector2i(-1, -1), "눕힌 광선")
+
+
+## 지붕 있는 집은 바닥이 한 단 높은 방의 벽도 처마 높이까지만(지붕을 뚫고 나오지 않게)
+func test_walls_under_eave() -> void:
+	var g := make_grid(ROWS, "grass")
+	for x in range(1, 8):
+		g.set_height(Vector2i(x, 1), 1)
+		g.set_height(Vector2i(x, 2), 1)
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "buildings": [{"rect": [1, 1, 7, 5], "style": "cottage", "roof": {"type": "ew", "key": "slate"}}]}})
+	var b: RefCounted = view.bld_b
+	assert_true(b.wall_top(Vector2i(3, 1)) <= float(b.list[0]["eave_y"]) + 0.001, "높은 방의 벽도 처마 밑")
+
+
+## 지붕 재질은 화면 도트와 1:1(가로 32도트/칸, 세로 = 화면 세로 도트) — 처진 지붕에서도 늘어나지 않는다
+func test_roof_uv_matches_screen() -> void:
+	var b: RefCounted = _view()[1].bld_b
+	var n := 0
+	for mi: Node in (b.list[0]["nodes"]["roof"] as Node3D).get_children():
+		if mi.name != "slate":
+			continue
+		var arr: Array = (mi as MeshInstance3D).mesh.surface_get_arrays(0)
+		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var u: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+		for i in range(0, v.size() - 2, 3):
+			for k: int in [1, 2]:
+				var d := v[i + k] - v[i]
+				var w := (u[i + k] - u[i]) * 256.0
+				n += 1
+				assert_near(absf(w.x), absf(d.x) * 32.0, 0.05, "가로 도트")
+				assert_near(absf(w.y), absf(d.z * 25.0 - d.y * 20.0), 0.05, "세로 도트")
+	assert_true(n > 100, "지붕 조각을 셌다")

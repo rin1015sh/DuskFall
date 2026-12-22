@@ -92,3 +92,25 @@ func test_crags_on_rock_only() -> void:
 			n += 1
 			assert_true(gv[0].has_flag(c, "wall"), "벽 칸 %s" % c)
 	assert_true(n > 0, "설 자리")
+
+
+## 동·서로 낮아지는 절벽은 아래가 벌어져 옆면이 보인다(곧으면 위에서 안 보여 땅 그림이 어긋난 것처럼 읽힌다 — 2026-12-22)
+func test_side_cliff_visible() -> void:
+	var g := make_grid(["........", "........", "........", "........"], "grass")
+	for y in 4:
+		for x in 4:
+			g.set_height(Vector2i(x, y), 2)
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false}})
+	var arr: Array = (view._chunks[Vector2i.ZERO]["rt_rock"] as MeshInstance3D).mesh.surface_get_arrays(0)
+	var lo := -INF
+	var hi := -INF
+	for v: Vector3 in arr[Mesh.ARRAY_VERTEX]:
+		if v.z > 1.0 and v.z < 3.0 and v.x > 2.0 and v.x < 6.0:
+			if v.y < 0.01: lo = maxf(lo, v.x)
+			if v.y > 1.99: hi = maxf(hi, v.x)
+	assert_true(lo - hi > 0.2, "아래가 0.2칸 넘게 벌어짐 (%.2f)" % (lo - hi))

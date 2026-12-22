@@ -40,6 +40,7 @@ func _init(host) -> void:
 		var i := list.size()
 		list.append(b)
 		var rc: Rect2i = b["rect"]
+		b["eave_y"] = V.wall_base(grid, Vector2i(rc.position.x, rc.end.y - 1)) + float(b["style"]["h"]) if d.has("roof") else INF
 		for y in range(rc.position.y, rc.end.y):
 			for x in range(rc.position.x, rc.end.x):
 				var c := Vector2i(x, y)
@@ -47,7 +48,7 @@ func _init(host) -> void:
 					continue
 				if grid.has_flag(c, "wall"):
 					owner[c] = i
-					_wall_vis[c] = V.wall_base(grid, c) + float(b["style"]["h"])
+					_wall_vis[c] = _top_of(b, V.wall_base(grid, c))
 				else:
 					room[c] = i
 		var hi := 0.0
@@ -65,7 +66,12 @@ func owns(c: Vector2i) -> bool:
 
 ## 그림 벽 높이(드리운 그림자·문 맞춤·이웃 음영이 같은 값을 본다)
 func wall_top(c: Vector2i) -> float:
-	return V.wall_base(grid, c) + float(list[owner[c]]["style"]["h"])
+	return _top_of(list[owner[c]], V.wall_base(grid, c))
+
+
+## 바닥 높이 y0에 선 벽의 윗높이. 지붕 있는 집은 처마 높이까지만 — 바닥이 한 단 높은 방의 벽이 지붕을 뚫고 나왔다(2026-12-22)
+func _top_of(b: Dictionary, y0: float) -> float:
+	return minf(y0 + float(b["style"]["h"]), maxf(float(b["eave_y"]), y0 + 0.6))
 
 
 ## 안쪽 바닥 재질("" = 맵 바닥 그대로)
@@ -173,23 +179,22 @@ func _own(i: int, c: Vector2i) -> bool:
 ## 벽 윗면(지붕을 걷으면 보이는 자른 면): 가운데 + 이웃 쪽 팔
 func _cap(i: int, b: Dictionary, c: Vector2i) -> void:
 	var st: Dictionary = b["style"]
-	var h := float(st["h"])
-	var y := _base(c) + h
+	var y := _top_of(b, _base(c))
 	var front: bool = c.y == int(b["front_y"])
 	var rects: Array[Rect2] = [Rect2(c.x + 0.5 - HT, c.y + 0.5 - HT, HT * 2.0, HT * 2.0)]
 	if _own(i, c + Vector2i.LEFT): rects.append(Rect2(c.x, c.y + 0.5 - HT, 0.5 - HT, HT * 2.0))
 	if _own(i, c + Vector2i.RIGHT): rects.append(Rect2(c.x + 0.5 + HT, c.y + 0.5 - HT, 0.5 - HT, HT * 2.0))
 	if _own(i, c + Vector2i.UP): rects.append(Rect2(c.x + 0.5 - HT, c.y, HT * 2.0, 0.5 - HT))
 	if _own(i, c + Vector2i.DOWN): rects.append(Rect2(c.x + 0.5 - HT, c.y + 0.5 + HT, HT * 2.0, 0.5 - HT))
+	var arm := [_own(i, c + Vector2i.LEFT), _own(i, c + Vector2i.RIGHT), _own(i, c + Vector2i.UP), _own(i, c + Vector2i.DOWN)]
 	for r: Rect2 in rects:
-		if front:
-			_grp = "front"
-			_top(String(st["cap"]), r, y, CAP_K)
-			_grp = "cut"
-			_top(String(st["cap"]), r, _base(c) + CUT_H, CAP_K)
-			_grp = "base"
-		else:
-			_top(String(st["cap"]), r, y, CAP_K)
+		# 갓돌 테가 도는 변: 가운데는 팔이 없는 쪽, 팔은 긴 두 변
+		var open := arm.map(func(v: bool) -> bool: return not v) if r == rects[0] else ([true, true, false, false] if r.size.x > r.size.y * 0.99 and r.position.x > c.x + 0.01 and r.end.x < c.x + 0.99 else [false, false, true, true])
+		for g: Array in ([["front", y], ["cut", _base(c) + CUT_H]] if front else [["base", y]]):
+			_grp = g[0]
+			_top(String(st["cap"]), r, g[1], CAP_K)
+			_coping(String(st["cap"]), r, g[1], open, 0.07)
+		_grp = "base"
 
 
 func _top(key: String, r: Rect2, y: float, col: Color) -> void:
@@ -229,7 +234,7 @@ func _row(i: int, b: Dictionary, y: int) -> void:
 
 func _face(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bool, row: int) -> void:
 	var st: Dictionary = b["style"]
-	var y1 := y0 + float(st["h"])
+	var y1 := _top_of(b, y0)
 	if outer:
 		_grp = "front"
 		Style.outer_wall(self, b, x0, x1, y0, y1, z)
@@ -244,7 +249,7 @@ func _face(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bool
 
 func _lintel(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bool) -> void:
 	var st: Dictionary = b["style"]
-	var y1 := y0 + float(st["h"])
+	var y1 := _top_of(b, y0)
 	_grp = "front" if outer else "base"
 	wall(String(st["wall" if outer else "inner"]), x0, x1, y1 - 0.42, y1, z, Color(0.92, 0.92, 0.92))
 	panel(String(st["trim"]), x0 - 0.12, x1 + 0.12, y1 - 0.5, y1 - 0.32, z, 0.07)
@@ -374,7 +379,7 @@ func _set_open(b: Dictionary, open: bool, delta: float) -> void:
 		for x in range(rc.position.x, rc.end.x):  # 고르기 광선도 보이는 높이로
 			var c := Vector2i(x, rc.end.y - 1)
 			if owner.has(c):
-				_wall_vis[c] = _base(c) + (CUT_H if open else float(b["style"]["h"]))
+				_wall_vis[c] = _base(c) + (CUT_H if open else _top_of(b, _base(c)) - _base(c))
 	var goal := 0.0 if open else 1.0
 	var f := float(b["fade"])
 	if f == goal:

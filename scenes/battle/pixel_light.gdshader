@@ -219,7 +219,7 @@ void fragment() {
 			float lv = lv_s;
 			vec3 tint = lv > 0.5 ? mix(dusk, warm, (lv - 0.5) * 2.0) : mix(night, dusk, lv * 2.0);
 			float sg = on_roof ? 1.0 : texture(shadow_tex, uv).r;
-			float sh = smoothstep(0.15, 0.85, sg);  // 그림자 가장자리 부드럽게(전: 두 단계 — 2026-12-12)
+			float sh = smoothstep(0.36, 0.64, sg);  // 그림자 가장자리(2026-12-22: 0.15~0.85는 반 칸 넘게 번져 흐려 보였다)
 			outc = tint * mix(shade, vec3(1.0), sh);
 			// 광원을 등진 면은 어둡게 — 광원 빛이 닿는 곳만(기본 빛이 밝은 맵에선 약하게)
 			vec3 gs0 = on_roof ? vec3(0.0) : glow_soft(p);
@@ -236,7 +236,7 @@ void fragment() {
 				float e = clamp((w.y - elev.x) / max(elev.y - elev.x, 1.0), 0.0, 1.0);
 				outc *= mix(vec3(1.0) - elev.z * elev_col, vec3(1.0), pow(e, elev_pow));
 			}
-			if (patch_k > 0.0) {
+			if (patch_k > 0.0 && !on_roof) {  // 지붕은 그늘 얼룩 없이(2026-12-22 — 넓은 지붕이 흐린 얼룩으로 뭉개졌다)
 				vec3 gl = texture(glow_tex, uv).rgb;
 				float pk = patch_of(p) * patch_k * (1.0 - clamp(max(max(gl.r, gl.g), gl.b) * 2.5, 0.0, 1.0));  // 광원 빛 안은 그늘 얼룩을 걷는다
 				outc *= mix(vec3(1.0), vec3(0.68, 0.75, 0.9), pk);  // 그늘 얼룩: 어둡고 서늘하게(드리운 그림자보다 옅게)

@@ -7,6 +7,7 @@
 #   4) 시트마다 k-평균(Oklab) 팔레트로 색 줄이기
 #   5) 외톨이 점(같은 색 이웃이 없는 점) 지우기 — 가장 많은 이웃 색으로
 #   5b) 소품(이어 까는 시트 아님): 그림에 구운 검은 테두리를 걷어 안쪽 색으로 메움(recolor_outline — 윤곽선은 화면 외곽선 하나만, 2026-12-14)
+#   (2026-12-22) 서 있는 소품은 1)·2)·4)·5b) 대신 crisp_pixel.py — 흐리지 않고 화소를 골라 줄이고 그림마다 제 팔레트
 #   6) 2배 가장 가까운 점 확대로 원래 크기(게임 코드의 좌표·크기 그대로, 2×2 화소 = 1도트)
 # 바닥·벽처럼 이어 까는 시트는 조각 가장자리를 둘러 감아(wrap) 처리해 이음매가 생기지 않게 한다.
 # 사용: python3 tools/pixelize_kit.py [시트 이름 ...]   (없으면 전부)   필요: numpy, Pillow
@@ -14,12 +15,14 @@ import json, os, sys
 import numpy as np
 from PIL import Image
 
+import crisp_pixel
 import leaf_paint
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "assets", "dungeon_kit")
 DST = os.path.join(ROOT, "assets", "pixel_kit")
 WRAP = {"floors", "wall_faces", "wall_tops", "cliff_drops"}
+SOFT_SHEETS = {"fx", "fringes", "icon", "item"}  # 번지는 효과·바닥 이음·화면 아이콘은 옛 방식 그대로
 COLORS = {"floors": 48, "wall_faces": 32, "wall_tops": 24}  # 그 밖 40
 SHADOW_A = 0.45
 SHADOW_RGB = np.array([0.04, 0.035, 0.06])
@@ -279,6 +282,21 @@ def frame_modes(kit, sheet):
     return out
 
 
+def crisp_groups(kit, sheet, skip):
+    # 또렷한 축소(crisp_pixel)로 구울 조각: 에셋마다 한 묶음(팔레트를 같이 써 움직이는 장마다 색이 튀지 않게). 풀잎·잎 나무(skip)는 제 방식대로
+    out, seen = [], set()
+    if sheet in WRAP or sheet in SOFT_SHEETS:
+        return out
+    for id, a in sorted(kit["assets"].items()):
+        if a.get("sheet") != sheet:
+            continue
+        g = sorted({tuple(int(x) for x in f[:4]) for v in a.get("variants", {}).values() for f in v.get("frames", [])} - seen - set(skip))
+        seen |= set(g)
+        if g:
+            out.append((id, g))
+    return out
+
+
 def leaf_frames(kit, sheet):
     # 조각 네모 → (잎 모양 broad·needle, 잎 판단 green·any·snow, 밝기 들기) — 잎을 다시 찍을 나무·덤불 조각
     out = {}
@@ -405,6 +423,15 @@ def convert(kit, name):
     C = kmeans(grade(oklab(samples)), COLORS.get(name, 40))
     pal = np.clip(from_oklab(C), 0, 1)
     out = np.zeros_like(S)
+    crisp = {}
+    for gi, (id, frames) in enumerate(crisp_groups(kit, name, list(modes) + list(leafs))):
+        cut = {f: crisp_pixel.shrink(sys.modules[__name__], S[f[1]:f[1] + f[3], f[0]:f[0] + f[2]], SHADOW_A) for f in frames if f[2] >= 4 and f[3] >= 4}
+        labs = [grade(l[s]) for l, s, _ in cut.values() if s.any()]
+        if not labs:
+            continue
+        C2 = crisp_pixel.palette(sys.modules[__name__], labs, len(id) * 131 + sum(map(ord, id)))
+        for f, (l, s, al) in cut.items():
+            crisp[f] = np.concatenate([np.where(s[..., None], crisp_pixel.finish(sys.modules[__name__], grade(l), s, C2), SHADOW_RGB), al[..., None]], -1)
     for (x, y, w, h), f in small:
         alpha = f[..., 3]
         lab = grade(oklab(f[..., :3].reshape(-1, 3)))
@@ -415,6 +442,8 @@ def convert(kit, name):
         if not wrap:
             rgb = np.where((alpha > 0.99)[..., None], recolor_outline(rgb, alpha > 0.99), SHADOW_RGB)
         rgba = np.concatenate([rgb, alpha[..., None]], -1)
+        if (x, y, w, h) in crisp:
+            rgba = crisp[(x, y, w, h)]
         lc = leaf_c(S[y:y + h, x:x + w], *leafs[(x, y, w, h)], seed=w * 7919 + h) if (x, y, w, h) in leafs else None
         if lc is not None:
             lm, lrgb = lc

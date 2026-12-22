@@ -76,6 +76,49 @@ func _card(key: String, c: Vector3, right: Vector3, up: Vector3, face: Vector3, 
 	_tri(key, a, d, e, face, w, w, w, Vector2(0, 0), Vector2(1, 1), Vector2(0, 1))
 
 
+## 윗면 갓돌 테(2026-12-22 — 납작해 보이던 벽 윗면): 열린 변마다 솟은 테(빛) + 안쪽 그늘 줄. open = [서, 동, 북, 남]
+func _coping(key: String, r: Rect2, y: float, open: Array, w := 0.11) -> void:
+	var a := r.position
+	var e := r.end
+	var yy := y + 0.004
+	var lit := [1.16, 0.9, 1.12, 1.2]
+	for i in 4:
+		if not open[i]:
+			continue
+		var o: Rect2
+		var n: Rect2
+		match i:
+			0:
+				o = Rect2(a.x, a.y, w, r.size.y)
+				n = Rect2(a.x + w, a.y, 0.063, r.size.y)
+			1:
+				o = Rect2(e.x - w, a.y, w, r.size.y)
+				n = Rect2(e.x - w - 0.032, a.y, 0.032, r.size.y)
+			2:
+				o = Rect2(a.x, a.y, r.size.x, w)
+				n = Rect2(a.x, a.y + w, r.size.x, 0.08)
+			_:
+				o = Rect2(a.x, e.y - w, r.size.x, w)
+				n = Rect2(a.x, e.y - w - 0.04, r.size.x, 0.04)
+		_flat(key, n, yy, 0.6 if i in [0, 2] else 0.74)
+		_flat(key, o, yy + 0.002 + 0.0005 * i, lit[i])
+
+
+func _flat(key: String, r: Rect2, y: float, k: float) -> void:
+	_quad1(key, Vector3(r.position.x, y, r.position.y), Vector3(r.end.x, y, r.position.y), Vector3(r.end.x, y, r.end.y), Vector3(r.position.x, y, r.end.y), Vector3.UP, Color(k, k, k))
+
+
+## 늘어진 담쟁이 한 장(1칸 폭, 길이 ln): 그림 1도트 = 화면 1도트(가로 32·세로 20도트/유닛), 줄기 끝이 늘 보이게 아래를 맞춘다
+func _ivy(hp: Vector3, along: Vector3, n: Vector3, y1: float, ln: float, rnd: RandomNumberGenerator) -> void:
+	var u := 0.0 if rnd.randf() < 0.5 else 0.5
+	var v := 1.0 - minf(1.0, ln * 20.0 / 64.0)
+	var a := Vector3(hp.x, y1 + 0.02, hp.z) - along * 0.5
+	var b := a + along
+	var dn := Vector3(0, -(1.0 - v) * 3.2, 0)
+	_tri("ivy", a, b, b + dn, n, Color.WHITE, Color.WHITE, Color.WHITE, Vector2(u, v), Vector2(u + 0.5, v), Vector2(u + 0.5, 1))
+	_tri("ivy", a, b + dn, a + dn, n, Color.WHITE, Color.WHITE, Color.WHITE, Vector2(u, v), Vector2(u + 0.5, 1), Vector2(u, 1))
+
+
 ## 모은 그물을 재질 키별 ArrayMesh로 내고 비운다
 func commit_all() -> Dictionary:
 	var out := {}

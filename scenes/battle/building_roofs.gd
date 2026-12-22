@@ -14,6 +14,7 @@ var pitch := 0.6
 var eave := 0.45
 var sag := 0.0
 var seed_v := 0
+var _bx := [0.0, 0.0, 0.0, 0.0, 0.0]  # 지붕 x0·x1·z0·z1·벽 위 높이
 
 
 func _init(host, building: Dictionary) -> void:
@@ -36,6 +37,7 @@ func build() -> void:
 	var x1: float = rc.end.x - 0.5 + m.HT
 	var z0: float = rc.position.y + 0.5 - m.HT
 	var z1: float = rc.end.y - 0.5 + m.HT
+	_bx = [x0, x1, z0, z1, y]
 	if String(r.get("type", "ew")) == "ns":
 		_ns(x0, x1, z0, z1, y, true)
 	else:
@@ -67,10 +69,9 @@ func _hole(x: float, z: float) -> bool:
 	return false
 
 
-## 처짐 + 손으로 이은 듯한 들쭉(꼭짓점 자리로 정해진 값)
-func _wob(t: float, a: float, s: float) -> float:
-	var jit := {"thatch": 0.07, "shingle": 0.045}.get(key, 0.012) as float
-	return -sag * sin(PI * clampf(t, 0.0, 1.0)) + (m.h01(roundi(a * 4.0), roundi(s * 4.0), seed_v) - 0.5) * 2.0 * jit
+## 처짐(꼭짓점마다 흔드는 들쭉은 뺌 2026-12-22 — 기와 줄이 늘어나 뭉개졌다. 손맛은 재질 그림이 낸다)
+func _wob(t: float, _a := 0.0, _s := 0.0) -> float:
+	return -sag * sin(PI * clampf(t, 0.0, 1.0))
 
 
 ## 이끼·그을음 얼룩(넓은 덩이, 꼭짓점 색)
@@ -81,38 +82,66 @@ func _tone(x: float, z: float) -> Color:
 	return Color(0.94, 0.94, 0.95) if n < 0.3 else Color.WHITE
 
 
+const SCR := Vector3(0.0, -20.0, 25.0)  # 세계 → 화면 세로 도트
+const TIER := 1.5   # 지붕 한 단(칸) — 단마다 두께 턱과 그늘
+
 ## 한쪽 물매: 용마루 선(along 방향)에서 처마까지. along_x = 용마루가 동서.
 ## o = 용마루 시작점(세계), len = 용마루 길이, run = 물매 수평 길이, sgn = 남(+)·북(-) 또는 동(+)·서(-)
+## 2026-12-22 다시(사용자: 뭉개진 픽셀·입체감 없는 지붕): 재질 1도트 = 화면 1도트가 되게 UV를 **화면 세로 도트**로 주고(처진 만큼 늘어나지 않는다),
+## 물매를 1.5칸 단으로 나눠 단 끝마다 덮개 두께(앞면)·빛 모서리·아래 그늘. 네 방향 물매는 밝기가 다르다(해 북서).
 func _slope(along_x: bool, o: Vector3, ln: float, run: float, sgn: float) -> void:
 	var na := maxi(2, ceili(ln / GRID))
-	var nd := maxi(2, ceili(run / GRID))
-	var rows := 25.0 + 20.0 * pitch if sgn > 0.0 else maxf(6.0, 25.0 - 20.0 * pitch)
-	if not along_x:
-		rows = 32.0
-	var au := 32.0 if along_x else 25.0
+	var tiers := maxi(1, roundi(run / TIER))
+	var per := maxi(1, ceili(run / tiers / GRID))
+	var nd := tiers * per
+	var lip := 0.17 if key == "thatch" else 0.11
 	var hint := Vector3(0, 1, 0.6 * sgn) if along_x else Vector3(0.6 * sgn, 1, 0)
-	var pt := func(i: int, j: int) -> Vector3:
+	var face := (0.9 if sgn > 0.0 else 1.2) if along_x else (0.74 if sgn > 0.0 else 1.1)
+	# up = 단 안에서 처마 쪽으로 갈수록 조금씩 들려 단 끝이 다음 단 위에 lip만큼 뜬다
+	var at := func(i: int, d: float, up: float) -> Vector3:
 		var a := ln * i / na
-		var d := run * j / nd
-		var y := o.y - d * pitch + _wob(float(i) / na, (o.x + a) if along_x else (o.z + a), (o.z + d * sgn) if along_x else (o.x + d * sgn))
+		var y := o.y - d * pitch + _wob(float(i) / na) + up
 		return Vector3(o.x + a, y, o.z + d * sgn) if along_x else Vector3(o.x + d * sgn, y, o.z + a)
-	for i in na:
-		for j in nd:
-			var p0: Vector3 = pt.call(i, j)
-			var p1: Vector3 = pt.call(i + 1, j)
-			var p2: Vector3 = pt.call(i + 1, j + 1)
-			var p3: Vector3 = pt.call(i, j + 1)
-			if _hole((p0.x + p2.x) * 0.5, (p0.z + p2.z) * 0.5):
-				continue
-			var a0 := ln * i / na * au + seed_v
-			var a1 := ln * (i + 1) / na * au + seed_v
-			var d0 := run * j / nd * rows
-			var d1 := run * (j + 1) / nd * rows
-			# 용마루에서 처마로 갈수록 조금 어둡게 — 큰 면이 한 색 판이 되지 않게
-			var k0 := 1.04 - 0.14 * float(j) / nd
-			var k1 := 1.04 - 0.14 * float(j + 1) / nd
-			m.quad_uv(key, [p0, p1, p2, p3], [Vector2(a0, d0), Vector2(a1, d0), Vector2(a1, d1), Vector2(a0, d1)], hint,
-				[_tone(p0.x, p0.z) * k0, _tone(p1.x, p1.z) * k0, _tone(p2.x, p2.z) * k1, _tone(p3.x, p3.z) * k1])
+	var pt := func(i: int, j: int) -> Vector3: return at.call(i, run * j / nd, 0.0)
+	var slip := [0.0]  # 단마다 무늬를 옆으로 어긋나게 — 넓은 지붕에서 얼룩이 8칸마다 줄지어 되풀이되지 않게
+	var uv := func(p: Vector3, d: float) -> Vector2:
+		var row := p.dot(SCR)
+		return Vector2(p.x * 32.0 + slip[0], row * sgn) if along_x else Vector2(row - 20.0 * pitch * d + slip[0], d * 32.0)
+	var strip := func(i: int, da: float, ua: float, db: float, ub: float, c0: Color, c1: Color) -> void:
+		var p: Array = [at.call(i, da, ua), at.call(i + 1, da, ua), at.call(i + 1, db, ub), at.call(i, db, ub)]
+		m.quad_uv(key, p, [uv.call(p[0], da), uv.call(p[1], da), uv.call(p[2], db), uv.call(p[3], db)], hint, [c0, c0, c1, c1])
+	for t in tiers:
+		var d0 := run * t / tiers
+		var d1 := run * (t + 1) / tiers
+		slip[0] = float(t * 93 + seed_v % 64)
+		var tone := face * lerpf(1.14, 0.82, float(t) / maxf(1.0, tiers - 1))
+		for i in na:
+			for j in per:
+				var a := lerpf(d0, d1, float(j) / per)
+				var e := lerpf(d0, d1, float(j + 1) / per)
+				var q: Vector3 = at.call(i, (a + e) * 0.5, 0.0)
+				var mid := Vector2(q.x + (GRID * 0.5 if along_x else 0.0), q.z + (0.0 if along_x else GRID * 0.5))
+				if _hole(mid.x, mid.y):
+					continue
+				var c := _tone(snappedf(mid.x, 3.0), snappedf(mid.y, 3.0)) * tone
+				var ua := lip * float(j) / per
+				var ub := lip * float(j + 1) / per
+				if j == per - 1:  # 단 끝 2도트 빛 모서리
+					var cut := e - 0.07
+					strip.call(i, a, ua, cut, ub, c, c)
+					strip.call(i, cut, ub, e, ub, c * (1.2 if sgn > 0.0 or not along_x else 1.08), c * (1.2 if sgn > 0.0 or not along_x else 1.08))
+				else:
+					strip.call(i, a, ua, e, ub, c, c)
+				if j == 0 and t > 0:  # 윗단이 드리운 그늘
+					var sp: Array = [at.call(i, a, ua + 0.012), at.call(i + 1, a, ua + 0.012), at.call(i + 1, a + 0.16, ua + 0.03), at.call(i, a + 0.16, ua + 0.03)]
+					var sk := Color(0, 0, 0, 0.42 if sgn > 0.0 else 0.2)
+					m._quad("shade", sp[0], sp[1], sp[2], sp[3], hint, [sk, sk, sk, sk])
+				if j == per - 1 and t < tiers - 1 and along_x and sgn > 0.0:  # 단 두께(남쪽 앞면)
+					var f0: Vector3 = at.call(i, e, ub)
+					var f1: Vector3 = at.call(i + 1, e, ub)
+					var dn := Vector3(0, lip, 0)
+					var fc := c * 0.55
+					m.quad_uv(key, [f0, f1, f1 - dn, f0 - dn], [uv.call(f0, e), uv.call(f1, e), uv.call(f1 - dn, e), uv.call(f0 - dn, e)], Vector3(0, 0, 1), [fc, fc, fc, fc])
 	if not (r.get("holes", []) as Array).is_empty():
 		for i in range(0, na + 1, 2):  # 구멍으로 보이는 서까래
 			var p: Vector3 = pt.call(i, 0)
@@ -122,23 +151,27 @@ func _slope(along_x: bool, o: Vector3, ln: float, run: float, sgn: float) -> voi
 			m._quad1("timber", p - w + dn, p + w + dn, q + w + dn, q - w + dn, hint, Color(0.8, 0.8, 0.8))
 	if along_x and sgn > 0.0:
 		# 남쪽 처마 끝 두께(초가는 두툼한 짚 단면, 나머지는 처마 널) + 밑 그늘
-		var th := 0.26 if key == "thatch" else 0.13
+		var th := (0.34 if key == "thatch" else 0.24) + lip
 		for i in na:
-			var p: Vector3 = pt.call(i, nd)
-			var q: Vector3 = pt.call(i + 1, nd)
+			var p: Vector3 = at.call(i, run, lip)
+			var q: Vector3 = at.call(i + 1, run, lip)
 			var c := Color(0.66, 0.66, 0.66) if key == "thatch" else Color(0.86, 0.86, 0.86)
 			if key == "thatch":
 				m.quad_uv(key, [p, q, q - Vector3(0, th, 0), p - Vector3(0, th, 0)], [Vector2(p.x * 32.0, 8), Vector2(q.x * 32.0, 8), Vector2(q.x * 32.0, 14), Vector2(p.x * 32.0, 14)], Vector3(0, 0, 1), [c, c, c * 0.8, c * 0.8])
 			else:
-				m._quad1("timber", p, q, q - Vector3(0, th, 0), p - Vector3(0, th, 0), Vector3(0, 0, 1), c)
+				var dl := Vector3(0, lip, 0)
+				var ec := c * 0.62
+				m.quad_uv(key, [p, q, q - dl, p - dl], [uv.call(p, run), uv.call(q, run), uv.call(q - dl, run), uv.call(p - dl, run)], Vector3(0, 0, 1), [ec, ec, ec, ec])
+				m._quad1("timber", p - dl, q - dl, q - Vector3(0, th - 0.06, 0), p - Vector3(0, th - 0.06, 0), Vector3(0, 0, 1), c * 1.12)
+				m._quad1("timber", p - Vector3(0, th - 0.06, 0), q - Vector3(0, th - 0.06, 0), q - Vector3(0, th, 0), p - Vector3(0, th, 0), Vector3(0, 0, 1), c * 0.5)
 
 
 ## 처마 밑 벽에 드리운 그늘 띠
 func _eave_shade(x0: float, x1: float, y: float, z: float) -> void:
-	var a := Color(0, 0, 0, 0.5)
-	var o := Color(0, 0, 0, 0)
+	var a := Color(0, 0, 0, 0.62)
+	var o := Color(0, 0, 0, 0.0)
 	m._grp = "front"
-	m._quad("shade", Vector3(x0, y, z + 0.13), Vector3(x1, y, z + 0.13), Vector3(x1, y - 0.75, z + 0.13), Vector3(x0, y - 0.75, z + 0.13), Vector3(0, 0, 1), [a, a, o, o])
+	m._quad("shade", Vector3(x0, y, z + 0.13), Vector3(x1, y, z + 0.13), Vector3(x1, y - 0.95, z + 0.13), Vector3(x0, y - 0.95, z + 0.13), Vector3(0, 0, 1), [a, a, o, o])
 	m._grp = "roof"
 
 
@@ -162,31 +195,52 @@ func _rake(x: float, zr: float, yr: float, run: float) -> void:
 	var tk := "timber" if st["trim"] == "timber" else "block_top"
 	var w := 0.07 if tk == "timber" else 0.13
 	var up := 0.05 if tk == "timber" else 0.2
+	var west := x < (float((b["rect"] as Rect2i).position.x) + float((b["rect"] as Rect2i).end.x)) * 0.5
 	for s: float in [1.0, -1.0]:
-		var a := Vector3(x, yr + up, zr)
-		var e := Vector3(x, yr - run * pitch + up, zr + run * s)
+		var a := Vector3(x, yr + up + 0.08, zr)
+		var e := Vector3(x, yr - run * pitch + up + 0.08, zr + run * s)
 		var ww := Vector3(w, 0, 0)
-		m._quad1(tk, a - ww, a + ww, e + ww, e - ww, Vector3(0, 1, 0.3 * s), Color.WHITE)
+		var n := maxi(1, roundi(run / 0.8))
+		for k in n:
+			var p := a.lerp(e, float(k) / n)
+			var q := a.lerp(e, (k + 0.93) / n)
+			var q2 := a.lerp(e, float(k + 1) / n)
+			var g := 0.96 + 0.1 * float(k % 2)
+			var c := Color(g, g, g)
+			var hl := Vector3(w * 0.7, 0, 0)  # 서쪽 모서리 빛, 동쪽 모서리 그늘
+			m._quad1(tk, p - ww, p - hl, q - hl, q - ww, Vector3(0, 1, 0.3 * s), c * 1.2)
+			m._quad1(tk, p - hl, p + hl, q + hl, q - hl, Vector3(0, 1, 0.3 * s), c)
+			m._quad1(tk, p + hl, p + ww, q + ww, q + hl, Vector3(0, 1, 0.3 * s), c * 0.72)
+			m._quad1(tk, q - ww, q + ww, q2 + ww, q2 - ww, Vector3(0, 1, 0.3 * s), c * 0.62)
 		if s > 0.0:
-			m._quad1(tk, e - ww, e + ww, e + ww - Vector3(0, up + 0.12, 0), e - ww - Vector3(0, up + 0.12, 0), Vector3(0, 0, 1), Color(0.85, 0.85, 0.85))
+			m._quad1(tk, e - ww, e + ww, e + ww - Vector3(0, up + 0.2, 0), e - ww - Vector3(0, up + 0.2, 0), Vector3(0, 0, 1), Color(0.85, 0.85, 0.85))
+		if west:  # 솟은 갓돌이 지붕 안쪽(동쪽)에 드리운 그늘
+			var lift := Vector3(0, 0.13 - up - 0.08, 0)
+			var sh := Color(0, 0, 0, 0.4)
+			var wd := Vector3(0.2, 0, 0)
+			m._quad("shade", a + ww + lift, a + ww + wd + lift, e + ww + wd + lift, e + ww + lift, Vector3(0, 1, 0.3 * s), [sh, sh, sh, sh])
 
 
 func _ridge(along_x: bool, o: Vector3, ln: float) -> void:
 	var n := maxi(2, ceili(ln / GRID))
-	var hw := 0.2 if key == "thatch" else 0.11
+	var hw := 0.24 if key == "thatch" else 0.15
 	var k := "timber" if key in ["shingle", "thatch"] else ("block_top" if key == "slate" else "brick")
 	for i in n:
 		var a := ln * i / n
 		var a1 := ln * (i + 1) / n
-		var y0 := o.y + 0.07 + _wob(float(i) / n, (o.x + a) if along_x else (o.z + a), o.z if along_x else o.x)
-		var y1 := o.y + 0.07 + _wob(float(i + 1) / n, (o.x + a1) if along_x else (o.z + a1), o.z if along_x else o.x)
+		var y0 := o.y + 0.12 + _wob(float(i) / n, (o.x + a) if along_x else (o.z + a), o.z if along_x else o.x)
+		var y1 := o.y + 0.12 + _wob(float(i + 1) / n, (o.x + a1) if along_x else (o.z + a1), o.z if along_x else o.x)
 		if _hole(o.x + a if along_x else o.x, o.z if along_x else o.z + a):
 			continue
 		if along_x:
 			var p := Vector3(o.x + a, y0, o.z)
 			var q := Vector3(o.x + a1, y1, o.z)
 			var d := Vector3(0, -hw * pitch, hw)
-			m._quad1(k, p, q, q + d, p + d, Vector3(0, 1, 0.5), Color(1.06, 1.06, 1.06))
+			var g := 1.04 + 0.12 * float(i % 2)
+			m._quad1(k, p, q, q + d, p + d, Vector3(0, 1, 0.5), Color(g, g, g))
+			var sa := Color(0, 0, 0, 0.45)
+			var sd := Vector3(0, -(hw + 0.24) * pitch - 0.06, hw + 0.24)
+			m._quad("shade", p + d - Vector3(0, 0.06, 0), q + d - Vector3(0, 0.06, 0), q + sd, p + sd, Vector3(0, 1, 0.5), [sa, sa, sa, sa])
 			m._quad1(k, p + d, q + d, q + d - Vector3(0, 0.07, 0), p + d - Vector3(0, 0.07, 0), Vector3(0, 0, 1), Color(0.6, 0.6, 0.6))
 			m._quad1(k, p, q, q - Vector3(0, hw * pitch, hw), p - Vector3(0, hw * pitch, hw), Vector3(0, 1, -0.5), Color.WHITE)
 		else:
@@ -194,7 +248,8 @@ func _ridge(along_x: bool, o: Vector3, ln: float) -> void:
 			var q := Vector3(o.x, y1, o.z + a1)
 			for s: float in [-1.0, 1.0]:
 				var d := Vector3(hw * s, -hw * pitch, 0)
-				m._quad1(k, p, q, q + d, p + d, Vector3(0.5 * s, 1, 0), Color(1.06, 1.06, 1.06))
+				var g := (1.12 if s < 0.0 else 0.8) + 0.08 * float(i % 2)
+				m._quad1(k, p, q, q + d, p + d, Vector3(0.5 * s, 1, 0), Color(g, g, g))
 
 
 ## 용마루가 남북인 지붕: 앞(남쪽)에 삼각 박공이 보인다
@@ -271,6 +326,7 @@ func _dormer(x: float, y: float, z1: float) -> void:
 	pitch = 0.8
 	var s := sag
 	sag = 0.0
+
 	var e := eave
 	eave = 0.2
 	var run := (h + hw * 0.8) / maxf(0.2, p) + 0.2
@@ -289,8 +345,16 @@ func _chimney(x: float, z: float, y: float) -> void:
 	m.panel("block_top", x - hw - 0.08, x + hw + 0.08, top - 0.02, top + 0.13, z + hw, 0.08, CAP)
 	m._top("block_top", Rect2(x - hw - 0.08, z - hw - 0.08, hw * 2 + 0.16, hw * 2 + 0.16), top + 0.13, CAP)
 	m._top("void", Rect2(x - 0.17, z - 0.17, 0.34, 0.34), top + 0.14, Color.WHITE)
+	_drop(x - hw, x + hw, z + hw, 1.1)
 	if bool(b["data"].get("lit", false)):
 		m.smokes.append(Vector3(x, top + 0.2, z))
+
+
+## 지붕 위에 선 것이 물매에 드리운 그림자(해 북서 → 동남쪽으로 눕는다): x0~x1 밑변(z), 길이 ln
+func _drop(x0: float, x1: float, z: float, ln: float) -> void:
+	var sh := Color(0.02, 0.0, 0.06, 0.42)
+	var y := func(x: float, zz: float) -> Vector3: return Vector3(x, height_at(x, zz, _bx[0], _bx[1], _bx[2], _bx[3], _bx[4]) + 0.2, zz)
+	m._quad("shade", y.call(x1, z - 0.5), y.call(x1 + ln, z - 0.05), y.call(x1 + ln, z + 0.45), y.call(x0, z + 0.02), Vector3(0, 1, 0.5), [sh, sh, sh, sh])
 
 
 ## 종탑: 네모 몸통 + 아치 틈 + 뾰족 지붕 [x, z, 반폭, 높이]

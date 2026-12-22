@@ -308,6 +308,9 @@ func _ao(c: Vector2i, px: float, pz: float) -> float:
 func _top(c: Vector2i) -> void:
 	var key := top_key(c)
 	var hc := top_h(c)
+	if grid.in_bounds(c) and grid.has_flag(c, "wall") and not is_rock(c) and not _under.has(c):
+		_wall_top(c, hc)
+		return
 	var fade := [false, false, false, false, false, false, false, false]  # -x +x -z +z, 모서리 (-,-) (+,-) (-,+) (+,+)
 	var any := false
 	var under := {}  # 밑깔개 후보(사라지는 변 너머 재질 → 변 수)
@@ -325,8 +328,36 @@ func _top(c: Vector2i) -> void:
 		return
 	if any:
 		# 밑깔개는 제 높이, 사라지는 겹을 살짝 올린다(2026-12-20): 밑깔개를 내리면(−0.005) 안 사라지는 이웃과 화면에서 1화소 틈이 나 배경이 비쳤다
-		_top_quads(c, hc, under_key(under), [false, false, false, false, false, false, false, false])
-	_top_quads(c, hc + (0.004 if any else 0.0), key + ("_blend" if any else ""), fade)
+		_top_quads(c, hc, under_key(under), fade, 0.0, true)
+	_top_quads(c, hc, key + ("_blend" if any else ""), fade, 0.004 if any else 0.0)
+
+
+## 쌓은 돌 벽 윗면(2026-12-22 — 자연 암반 무늬가 평평하게 깔려 두께가 안 보였다): 다듬은 판돌 + 낮아지는 변마다 갓돌 테 + 가로지르는 이음.
+## 넓은 벽 위(사방이 벽)는 걷는 길처럼 판석. 더 높은 벽이 붙은 변은 그 밑 그늘.
+func _wall_top(c: Vector2i, hc: float) -> void:
+	var nb := []
+	for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		nb.append(top_h(c + d) - hc)
+	var open := nb.map(func(v: float) -> bool: return v < -0.01)
+	var r := Rect2(c.x, c.y, 1, 1)
+	_flat("block_top" if open.has(true) else "paver", r, hc, 0.93)
+	# 판돌 이음: 벽이 뻗은 방향을 가로질러(세계 자리 — 칸마다 같은 데 끊기지 않게)
+	var ew: bool = open[2] or open[3]
+	if open.has(true):
+		var t := 0.2 + 0.6 * _h01(c.x if ew else c.y, 5 if ew else 6, 31)
+		_flat("block_top", Rect2(c.x + t, c.y, 0.032, 1.0) if ew else Rect2(c.x, c.y + t, 1.0, 0.04), hc + 0.002, 0.66)
+	_coping("block_top", r, hc, open)
+	# 안쪽 모서리(대각선만 낮음)의 테 이음
+	for d: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+		if not open[0 if d.x < 0 else 1] and not open[2 if d.y < 0 else 3] and top_h(c + d) < hc - 0.01:
+			_flat("block_top", Rect2(c.x + (0.0 if d.x < 0 else 0.89), c.y + (0.0 if d.y < 0 else 0.89), 0.11, 0.11), hc + 0.006, 1.1)
+	var z := Color(0, 0, 0, 0)
+	var k := Color(0, 0, 0, 0.42)
+	var y := hc + 0.01
+	if nb[2] > 0.01:
+		_quad("shade", Vector3(c.x, y, c.y), Vector3(c.x + 1, y, c.y), Vector3(c.x + 1, y, c.y + 0.3), Vector3(c.x, y, c.y + 0.3), Vector3.UP, [k, k, z, z])
+	if nb[0] > 0.01:
+		_quad("shade", Vector3(c.x, y, c.y), Vector3(c.x + 0.3, y, c.y), Vector3(c.x + 0.3, y, c.y + 1), Vector3(c.x, y, c.y + 1), Vector3.UP, [k, z, z, k])
 
 
 ## 재질 겹 순서: 위 겹(큰 수)만 맞닿은 변에서 덩이 모양으로 사라지고 아래 겹이 밑에서 이어진다 — 둘 다 사라지면
@@ -353,7 +384,9 @@ static func under_key(under: Dictionary) -> String:
 	return best
 
 
-func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:
+## lift = 밑깔개 위로 띄우는 높이, below = 밑깔개. 1/3칸 조각마다: 네 꼭짓점이 다 불투명하면 밑깔개도 띄우기도 없다 —
+## 전에는 칸 전체를 띄워 이웃 칸과의 0.08도트 틈으로 밑깔개가 가로 실금으로 비쳤다(2026-12-22)
+func _top_quads(c: Vector2i, hc: float, key: String, fade: Array, lift := 0.0, below := false) -> void:
 	var pts := []
 	var shaded := _has_higher(c)
 	for j in S + 1:
@@ -370,7 +403,14 @@ func _top_quads(c: Vector2i, hc: float, key: String, fade: Array) -> void:
 			var b: Array = pts[j][i + 1]
 			var cc: Array = pts[j + 1][i + 1]
 			var d: Array = pts[j + 1][i]
-			_quad(key, a[0], b[0], cc[0], d[0], Vector3.UP, [a[1], b[1], cc[1], d[1]])
+			var solid: bool = minf(minf(a[1].a, b[1].a), minf(cc[1].a, d[1].a)) > 0.999
+			if below and solid:
+				continue
+			var up := Vector3(0, 0.0 if solid else lift, 0)
+			var col := [a[1], b[1], cc[1], d[1]]
+			if below:
+				col = col.map(func(q: Color) -> Color: return Color(q.r, q.g, q.b))
+			_quad(key, a[0] + up, b[0] + up, cc[0] + up, d[0] + up, Vector3.UP, col)
 
 
 ## 사라지는 겹 꼭짓점 알파(2026-12-20 — 변에서 0, 한 칸의 1/3에서 1이던 때는 경계가 칸 변을 따라 곧게 보였다):
@@ -407,20 +447,39 @@ func _faces(c: Vector2i) -> void:
 			nh = minf(nh, floor_h(n))
 		if nh >= top - 0.01:
 			continue
-		if o == Vector2i(0, -1) and grid.in_bounds(n):
-			continue  # 북쪽을 보는 면은 카메라에서 안 보인다
 		var c0 := Vector3(c.x + (e[1] as Vector2).x, 0, c.y + (e[1] as Vector2).y)
 		var c1 := Vector3(c.x + (e[2] as Vector2).x, 0, c.y + (e[2] as Vector2).y)
-		if cliff_kind(c) == "m":
+		var built := cliff_kind(c) == "m"
+		if not built and not _stairs.has(c):
+			_rim(c, c0, c1, e[3], top)
+		if o == Vector2i(0, -1) and grid.in_bounds(n):
+			continue  # 북쪽을 보는 면은 카메라에서 안 보인다
+		if built:
 			_masonry(c, c0, c1, e[3], nh, top, o)
 		else:
 			_rock(c, c0, c1, e[3], nh, top, o)
 
 
+## 절벽 윗 모서리 빛 테(2026-12-22 — 동·서·북으로 낮아지는 변은 옆면이 안 보여 땅 그림이 어긋난 것처럼 보였다): 가장자리 안쪽 2도트를 밝게
+func _rim(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, top: float) -> void:
+	var key := top_key(c)
+	var ep := _edge_pts(c0, c1, top + 0.006)
+	var en := _edge_normals(c0, c1, n)
+	if n.x > 0.5 or (n.z > 0.5 and key in ["grass", "grass_dry", "moss"]):
+		return  # 동쪽 변은 그늘 쪽, 앞쪽 풀 턱은 제 테가 있다
+	var k := 1.16
+	for i in S:
+		var a: Vector3 = ep[i]
+		var b: Vector3 = ep[i + 1]
+		_quad1(key, a, b, b - (en[i + 1] as Vector3).normalized() * 0.075, a - (en[i] as Vector3).normalized() * 0.075, Vector3.UP, Color(k, k, k))
+
+
 ## 절벽 면 한 토막(아래 y0 ~ 꺾은선 a·b) — 법선을 꼭짓점마다 주어 굽은 면이 토막마다 세로 띠로 끊기지 않게
 func _wall_quad(key: String, a: Vector3, b: Vector3, y0: float, na: Vector3, nb: Vector3, cb: Color, ct: Color, uv: Vector2) -> void:
-	var a0 := Vector3(a.x, y0, a.z)
-	var b0 := Vector3(b.x, y0, b.z)
+	# 옆(동·서)을 보는 면은 아래를 바깥으로 벌린다 — 곧은 면은 위에서 안 보여 단차가 그림 어긋남으로 읽혔다(2026-12-22). 앞면은 그대로
+	var out := clampf((a.y - y0) * 0.24, 0.0, 0.3)
+	var a0 := Vector3(a.x, y0, a.z) + na.normalized() * out * absf(na.normalized().x)
+	var b0 := Vector3(b.x, y0, b.z) + nb.normalized() * out * absf(nb.normalized().x)
 	var st := _st(key)
 	st.set_uv(uv)
 	var order := [a0, b0, b, a0, b, a]
@@ -481,6 +540,13 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 		var a: Vector3 = ep[i]
 		var b: Vector3 = ep[i + 1]
 		_wall_quad("rock", a, b, y0, en[i], en[i + 1], cb, ct, pid)
+	if absf(n.x) > 0.5:  # 벌린 옆면의 두 끝막이 — 옆 칸 높이가 다르면 틈으로 배경이 비쳤다
+		for i: int in [0, S]:
+			var t: Vector3 = ep[i]
+			var nn := (en[i] as Vector3).normalized()
+			var foot := Vector3(t.x, y0, t.z)
+			var o2 := clampf((y1 - y0) * 0.24, 0.0, 0.3)
+			_tri("rock", t, foot, foot + Vector3(n.x * maxf(o2 * absf(nn.x), o2 * 0.7), 0, 0), Vector3(0, 0, 1), ct, cb, cb, pid, pid, pid)
 	var along := (c1 - c0).normalized()
 	# 풀 턱(2026-12-20 다시 — 고른 0.12 띠가 돌벽 위에 덮어씌운 판처럼 보였다): 가장자리를 6토막으로, 꼭짓점마다 세계 위치 잡음으로
 	# 내밂 0.06~0.14·늘어짐 0.06~0.24(옆 칸과 같은 자리 = 같은 값 — 이음 없음), 턱 밑 바위에 그늘 띠(내민 풀이 드리움)
@@ -511,12 +577,7 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	# 담쟁이(높은 벽 몇 곳)
 	if y1 - y0 >= 2.0 and rnd.randf() < 0.14:
 		var hp := p0.lerp(p1, rnd.randf_range(0.2, 0.8)) + n * 0.2
-		var ln := rnd.randf_range(1.0, minf(3.0, y1 - y0))
-		var k := 0.0
-		while k < ln:
-			var pc := Vector3(hp.x, y1 - 0.25 - k, hp.z) + along * rnd.randf_range(-0.12, 0.12)
-			_card("ivy", pc, along * 0.42, Vector3.UP * 0.36, n)
-			k += 0.42
+		_ivy(hp, along, n, y1, rnd.randf_range(1.0, minf(3.0, y1 - y0)), rnd)
 
 
 ## 쌓은 돌 벽 한 칸 면(2026-12-20 다시 — 칸마다 돌을 새로 놓아 칸 경계마다 모든 단에 세로 이음이 생겨 벽을 가르는 긴 실선이 되었다):
@@ -558,11 +619,7 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 			_box("masonry", ctr, Vector3((blk[1] - blk[0]) * 0.5, 0.07, 0.2), bas, Color.WHITE, "block_top")
 	if y1 - y0 >= 1.5 and rnd.randf() < 0.12:
 		var hp := c0.lerp(c1, rnd.randf_range(0.2, 0.8)) + n * 0.15
-		var k := 0.0
-		var ln := rnd.randf_range(0.8, minf(2.5, y1 - y0))
-		while k < ln:
-			_card("ivy", Vector3(hp.x, y1 - 0.2 - k, hp.z), along * 0.3, Vector3.UP * 0.3, n)
-			k += 0.4
+		_ivy(hp, along, n, y1, rnd.randf_range(0.8, minf(2.5, y1 - y0)), rnd)
 
 
 ## 벽 단(세계 높이 0.5 격자): [[아래, 위, 단 번호], ...] — 0.2 미만 토막은 옆 단에 붙인다

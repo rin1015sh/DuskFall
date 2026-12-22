@@ -207,12 +207,10 @@ func _p_bridge(p: Dictionary) -> void:
 			if vx > a0 and vx < a1:
 				span_c = (a0 + a1) * 0.5
 				span_r = (a1 - a0) * 0.5
-		for k in 5:
-			var c := Vector3(vx + rnd.randf_range(-0.12, 0.12), deck - 0.35 - k * 0.34, zc + hw + 0.06)
-			if span_r < 90.0 and c.y - 0.3 < _arch_y(c.x, span_c, span_r, deck - 0.42 - span_r * 0.85) + 0.32:
-				break
-			_card("ivy", c + Vector3(0.05, -0.06, -0.03), Vector3.RIGHT * 0.3, Vector3.UP * 0.3, Vector3(0, 0, 1), Color(0.22, 0.24, 0.3))
-			_card("ivy", c, Vector3.RIGHT * 0.3, Vector3.UP * 0.3, Vector3(0, 0, 1))
+		var ln := 0.6
+		while ln < 1.8 and (span_r > 90.0 or deck - 0.2 - ln - 0.3 > _arch_y(vx, span_c, span_r, deck - 0.42 - span_r * 0.85) + 0.32):
+			ln += 0.3
+		_ivy(Vector3(vx, 0, zc + hw + 0.06), Vector3.RIGHT, Vector3(0, 0, 1), deck - 0.2, ln, rnd)
 	_bridge_shade(p, xa, xb, zc, hw)
 	# 다리 칸: 캐릭터는 판 위, 밑은 원래 그림(물이면 물)
 	var row := floori(zc)

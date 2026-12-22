@@ -147,3 +147,9 @@
 - 이야기 흔적(map_stories.gd): 맵 `art.stories` [{scene, at, when}] — SCENES 묶음, when은 대화 requires와 같은 깃발 식(1초마다 확인).
   전투 흔적(핏자국·그을음·부러진 무기)은 한 칸 두 겹·모두 60개까지, 그 맵을 떠나면 사라진다(저장 안 함).
 - 시험: tests/test_map_buildings.gd·test_map_stories.gd.
+- 지붕 물매(building_roofs._slope): 재질 UV = 화면 세로 도트(SCR) — 처져도 1:1이라 기와 줄이 늘어나지 않는다. 물매는 TIER 1.5칸 단, 단 끝 lip 두께·그늘. 굴뚝 그림자 _drop.
+  지붕 있는 집의 벽은 처마 높이(eave_y)까지만(_top_of).
+- 윗면 테: ruin_mesh._coping(낮아지는 변마다 빛 테 + 안쪽 그늘 줄) — 쌓은 벽(terrain_ruin._wall_top)과 건물 자른 면이 같이 쓴다. 절벽 윗 모서리는 _rim.
+- 동서 절벽(_wall_quad): 아래를 높이 × 0.24(0.3칸까지) 벌린다. 곧으면 옆면이 안 보여 땅이 어긋난 것처럼 보인다.
+- 섞이는 바닥(_top_quads): 밑깔개·띄우기는 사라지는 1/3칸 조각에만 — 칸 전체를 띄우면 이웃과의 틈으로 가로 실금이 비친다.
+- 지붕에는 그늘 얼룩(pixel_light patch)을 얹지 않고, 드리운 그림자 가장자리는 0.36~0.64로 좁다.

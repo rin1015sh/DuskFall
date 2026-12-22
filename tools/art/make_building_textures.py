@@ -103,10 +103,11 @@ def courses(p, seed, rh, wlo, whi, ragged, alt=0.3, lo_edge=1):
                 w = N - x
             tone = 3 + (1 if rng.random() < alt else 0) - (1 if rng.random() < alt * 0.4 else 0)
             drop = int(rng.integers(0, ragged + 1))
+            worn = wear[(y0 + rh // 2) % N, (x + off + w // 2) % N]  # 얼룩은 조각 하나가 통째로 — 조각을 가르는 얼룩은 흐려 보였다
             for j in range(w):
                 xk = (x + j + off) % N
                 for k in range(rh):
-                    v = tone + wear[(y0 + k) % N, xk]
+                    v = tone + worn
                     if k == 1:
                         v += 1
                     if k >= rh - lo_edge - drop:
