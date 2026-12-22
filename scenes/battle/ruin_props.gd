@@ -4,7 +4,8 @@ extends "res://scenes/battle/ruin_mesh.gd"
 ## 조각 목록은 데이터(생성기 tools/style_lab/ruin/gen_game_map.py), 좌표는 세계 유닛(1칸 = 1), y가 없으면 그 자리 그림 땅 높이.
 ## 규칙(막힘·빛·다리 칸 높이)은 맵 데이터 flags·light_sources·legend가 정한다 — 여기는 그림만.
 ## 높은 다리(bridge)는 칸 판 높이(mv._bridge_h)와 다리 밑 물(mv._bridge_vis)을 채운다 — 캐릭터는 판 위에 선다.
-## 조각 종류: column arch recess statue rubble frieze bridge altar stepping stele tower fallen wall_low tree bush fern falls flora.
+## 조각 종류: column arch recess statue rubble frieze bridge altar stepping stele tower fallen wall_low tree bush fern falls flora
+## turret(성한 네모 탑) merlons(성가퀴 줄) gatehouse(성문 문루 — 닫힌 문, 성벽 앞면 z에 맞춘다).
 
 const CAM_FACE := Vector3(0, 0.78, 0.62)  # 게임 카메라(남쪽 위 51.3°)를 보는 방향
 const CAM_UP := Vector3(0, 0.62, -0.78)
@@ -300,6 +301,95 @@ func _p_tower(p: Dictionary) -> void:
 	_box("masonry", Vector3(x, y + 0.4 + hgt * 0.27, z), Vector3(1.05 * k, hgt * 0.27, 0.9 * k), Basis(), Color.WHITE, "block_top")
 	_recess(x - 0.2, x + 0.2, y + 1.1, y + 1.6, z + 0.93 * k)
 	_rubble(Vector3(x + 1.4 * k, y, z + 1.1 * k), 5, 0.5)
+
+
+## 성가퀴: (x0, z0) → (x1, z1) 줄을 따라 이빨 돌. y = 담 윗면
+func _merlons(x0: float, z0: float, x1: float, z1: float, y: float) -> void:
+	var a := Vector3(x0, y, z0)
+	var b := Vector3(x1, y, z1)
+	var ln := a.distance_to(b)
+	var n := maxi(1, roundi((ln - 0.42) / 0.84))
+	var along_x := absf(x1 - x0) >= absf(z1 - z0)
+	for i in n + 1:
+		var c := a.lerp(b, (0.21 + (ln - 0.42) * float(i) / n) / ln)
+		_box("masonry", c + Vector3(0, 0.22, 0), Vector3(0.21, 0.22, 0.13) if along_x else Vector3(0.13, 0.22, 0.21), Basis(), Color.WHITE, "block_top")
+
+
+## 탑·문루 윗면 바닥(판석, 성가퀴보다 어둡게)
+func _deck(x0: float, x1: float, z0: float, z1: float, y: float) -> void:
+	_quad1("flag", Vector3(x0, y, z0), Vector3(x1, y, z0), Vector3(x1, y, z1), Vector3(x0, y, z1), Vector3.UP, Color.WHITE.darkened(0.35))
+
+
+func _p_merlons(p: Dictionary) -> void:
+	_merlons(float(p["x0"]), float(p["z0"]), float(p["x1"]), float(p["z1"]), float(p["y"]))
+
+
+## 성한 네모 탑: 밑단 + 몸통 + 내민 띠 + 성가퀴 + 앞면 살받이 틈. w·d = 반 너비
+func _p_turret(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var hgt := float(p.get("h", 4.4))
+	var w := float(p.get("w", 0.8))
+	var d := float(p.get("d", 1.1))
+	var y := _y(p, x, z)
+	_box("masonry", Vector3(x, y + 0.15, z), Vector3(w + 0.1, 0.15, d + 0.1), Basis(), Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + hgt * 0.5, z), Vector3(w, hgt * 0.5, d), Basis(), Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + hgt + 0.1, z), Vector3(w + 0.12, 0.1, d + 0.12), Basis(), Color.WHITE, "block_top")
+	_deck(x - w, x + w, z - d, z + d, y + hgt + 0.21)
+	var t := y + hgt + 0.2
+	var ew := w + 0.12
+	var ed := d + 0.12
+	_merlons(x - ew, z + ed - 0.13, x + ew, z + ed - 0.13, t)
+	_merlons(x - ew, z - ed + 0.13, x + ew, z - ed + 0.13, t)
+	if ed > 0.7:
+		_merlons(x - ew + 0.13, z - ed + 0.5, x - ew + 0.13, z + ed - 0.5, t)
+		_merlons(x + ew - 0.13, z - ed + 0.5, x + ew - 0.13, z + ed - 0.5, t)
+	_quad1("void", Vector3(x - 0.07, y + hgt * 0.5, z + d + 0.01), Vector3(x + 0.07, y + hgt * 0.5, z + d + 0.01),
+		Vector3(x + 0.07, y + hgt * 0.5 + 0.7, z + d + 0.01), Vector3(x - 0.07, y + hgt * 0.5 + 0.7, z + d + 0.01), Vector3(0, 0, 1), Color.WHITE)
+
+
+## 성문 문루(남쪽을 봄): 양쪽 탑 사이 아치 문. z = 성벽 앞면 — 몸통은 0.6, 탑은 0.9 앞으로 나온다(문짝은 성벽 면보다 앞 — 뒤면 담에 묻힌다)
+func _p_gatehouse(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var y := _y(p, x, z)
+	var hgt := float(p.get("h", 3.9))
+	var r := 1.05  # 문 반 너비
+	var spring := y + 1.75
+	var hw := 1.6
+	var zf := z + 0.6
+	var zb := z - 2.0
+	var zm := (zf + zb) * 0.5
+	var hd := (zf - zb) * 0.5
+	for s: float in [-1.0, 1.0]:
+		_p_turret({"x": x + s * (hw + 0.65), "y": y, "z": z - 0.55, "h": hgt + 0.7, "w": 0.72, "d": 1.45})
+		_box("masonry", Vector3(x + s * (r + hw) * 0.5, y + hgt * 0.5, zm), Vector3((hw - r) * 0.5, hgt * 0.5, hd), Basis(), Color.WHITE, "block_top")
+	# 아치 위 벽: 세로 조각을 아치 곡선까지만 내린다
+	var n := 14
+	for i in n:
+		var x0 := -r + 2.0 * r * i / n
+		var x1 := -r + 2.0 * r * (i + 1) / n
+		var xm := (x0 + x1) * 0.5
+		var lo := spring + sqrt(maxf(0.0, r * r - xm * xm))
+		_box("masonry", Vector3(x + xm, (lo + y + hgt) * 0.5, zm), Vector3((x1 - x0) * 0.5, (y + hgt - lo) * 0.5, hd), Basis(), Color.WHITE, "block_top")
+	_arch(x, spring, zf - 0.02, r, 0.12, "carved", 11)
+	_box("masonry", Vector3(x, y + hgt + 0.08, zm), Vector3(hw, 0.08, hd + 0.08), Basis(), Color.WHITE, "block_top")
+	_deck(x - hw, x + hw, zb, zf - 0.1, y + hgt + 0.17)
+	_merlons(x - hw, zf - 0.08, x + hw, zf - 0.08, y + hgt + 0.16)
+	# 문짝: 안으로 0.4 들어간 나무 널 두 짝(아치 모양) + 쇠띠
+	var zd := zf - 0.4
+	_recess(x - r, x + r, y, spring, zd - 0.12)
+	for i in 8:
+		var a := -r + 2.0 * r * i / 8
+		var b := -r + 2.0 * r * (i + 1) / 8
+		var m := (a + b) * 0.5
+		var top := spring + sqrt(maxf(0.0, r * r - m * m)) - 0.02
+		var gap := 0.02 if i == 3 or i == 4 else 0.004
+		_box("block_top", Vector3(x + m, (y + top) * 0.5, zd), Vector3((b - a) * 0.5 - gap, (top - y) * 0.5, 0.06), Basis(), Color(0.72, 0.47, 0.3).darkened(0.16 * (i % 2)), "block_top")
+	for h: float in [0.4, 1.5]:
+		for s: float in [-1.0, 1.0]:
+			_box("iron", Vector3(x + s * r * 0.52, y + h, zd + 0.08), Vector3(r * 0.44, 0.05, 0.03), Basis(), Color.WHITE, "iron")
+	_box("masonry", Vector3(x, y + 0.05, zf + 0.1), Vector3(r + 0.15, 0.05, 0.2), Basis(), Color.WHITE, "block_top")
 
 
 func _p_pier(p: Dictionary) -> void:

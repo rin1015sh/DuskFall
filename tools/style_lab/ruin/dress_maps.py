@@ -246,9 +246,16 @@ def amber(sn):
     for x, z, h in [(127.5, 61.5, 1.7), (131.5, 61.5, 1.1)]:
         sn.put("column", x, z, h=h, r=0.22, broken=True)
     sn.put("stele", 156.5, 74.5, s=0.9, tilt=0.05)
-    sn.b += [{"kind": "tower", "x": 145.5, "z": 56.0, "h": 3.4, "s": 1.0}, {"kind": "tower", "x": 155.0, "z": 55.0, "h": 4.2, "s": 1.1},
-             {"kind": "tower", "x": 150.5, "z": 51.0, "h": 6.0, "s": 1.5}, {"kind": "statue", "x": 150.5, "z": 57.0, "s": 1.5},
-             {"kind": "tree", "x": 147.5, "z": 52.0, "s": 1.1, "leaf": "leaves_red"}, {"kind": "tree", "x": 153.8, "z": 58.2, "s": 0.9, "leaf": "leaves_red"}]
+    # 칼레단 성벽(담 앞면 z 62·윗면 y 10.8 — view3d.WALL_H 2.8): 문루·성한 탑·성가퀴는 담과 같은 3D 돌(키트 성문 그림은 보는 각도가 달라 뺐다)
+    sn.b += [{"kind": "gatehouse", "x": 150.5, "z": 62.0, "y": 8.0}]
+    sn.block += [(x, 62) for x in range(147, 154)]
+    for x, z in [(142.0, 61.0), (142.0, 47.0), (157.8, 61.0)]:
+        sn.b.append({"kind": "turret", "x": x, "z": z, "y": 8.0, "h": 4.2, "w": 1.15, "d": 1.15})
+    for x0, z0, x1, z1 in [(143.3, 61.87, 147.4, 61.87), (153.6, 61.87, 156.5, 61.87), (141.13, 48.4, 141.13, 59.7)]:
+        sn.b.append({"kind": "merlons", "x0": x0, "z0": z0, "x1": x1, "z1": z1, "y": 10.8})
+    sn.b += [{"kind": "turret", "x": 146.0, "z": 54.0, "y": 8.0, "h": 3.6, "w": 1.2, "d": 1.0}, {"kind": "turret", "x": 155.0, "z": 53.5, "y": 8.0, "h": 4.4, "w": 1.0, "d": 1.0},
+             {"kind": "turret", "x": 150.5, "z": 51.0, "y": 8.0, "h": 6.0, "w": 1.5, "d": 1.2}, {"kind": "statue", "x": 150.5, "z": 57.0, "s": 1.5},
+             {"kind": "tree", "x": 147.5, "z": 57.5, "s": 0.9, "leaf": "leaves_red"}, {"kind": "tree", "x": 153.8, "z": 57.5, "s": 0.9, "leaf": "leaves_red"}]
 
 
 def evening(sn):
@@ -283,12 +290,13 @@ ENCLOSE = {
     "vartan_march": [dict(x0=50, y0=16, x1=86, y1=46, pier_every=7),  # 장원 돌담: 모서리 탑·버팀벽
                      dict(x0=130, y0=39, x1=146, y1=57, tower_h=3.0, towers=["ne", "sw"], pier_every=6, broken=0.7)],  # 버려진 초소
     "amber_fields": [dict(x0=10, y0=34, x1=32, y1=52, tower_h=3.6, towers=["nw", "ne"], pier_every=6, broken=0.3),  # 출장 수도원
-                     dict(x0=142, y0=47, x1=158, y1=60, tower_h=4.6, towers=["nw", "sw"], pier_every=5)],  # 칼레단 성벽
+                     dict(x0=142, y0=47, x1=158, y1=60, towers="none", pier_every=5)],  # 칼레단 성벽(탑은 amber()의 turret)
     "house_of_evening": [dict(x0=38, y0=58, x1=124, y1=118, pier_every=8)],  # 수도원 흰 담
     "ashbrook_vale": [dict(x0=16, y0=94, x1=46, y1=118, towers="none", pier_every=0)],  # 농가 돌담: 틈마다 돌무더기만
     "forest_ford": [dict(x0=8, y0=7, x1=21, y1=18, tower_h=3.0, towers=["nw"], pier_every=5, broken=1.0)],  # 무너진 옛 담
 }
 PROP_GAIN = 0.72  # 키트 소품(어두운 돌)과 섞일 때 유적 돌 밝기 — 옮기는 맵은 모두 키트 소품이 있다
+GAIN_OVER = {"amber_fields": 0.92}  # 칼레단 문루·탑이 맞붙은 성벽(지형 돌, 밝기 1)과 같은 돌로 보이게
 
 
 def used_cells(o, out):
@@ -365,7 +373,7 @@ def main():
     m["art"]["ruin_build"] = build
     m["art"]["ruin_block"] = [list(c) for c in cells]
     if build:
-        m["art"]["ruin_prop_gain"] = PROP_GAIN
+        m["art"]["ruin_prop_gain"] = GAIN_OVER.get(mid, PROP_GAIN)
     open(path, "w", encoding="utf-8").write(json.dumps(m, indent=indent, ensure_ascii=False) + "\n")
     print("%s: 소품 %d · 막는 칸 %d" % (mid, len(build), len(cells)))
 

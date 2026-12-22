@@ -418,8 +418,11 @@ func _is_outer(c: Vector2i) -> bool:
 ## mul: 밀도 배율, wild: 밑동 풀(폐허는 켬, 실내·동굴은 끔)
 func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 	var dk: RefCounted = DungeonKit.open(DECOR_KIT) if wild else RefCounted.new()
+	var clean: Array[Rect2i] = []  # 맵 art.clean_walls [[x0, y0, x1, y1]...] — 성한 벽이라 잔해·덩굴을 붙이지 않는 칸
+	for r: Array in mv.art().get("clean_walls", []):
+		clean.append(Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]) + 1, int(r[3]) - int(r[1]) + 1))
 	for c: Vector2i in mv.grid.all_cells():
-		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c):
+		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c) or clean.any(func(r: Rect2i) -> bool: return r.has_point(c)):
 			continue
 		var south := c + Vector2i.DOWN
 		var open_south: bool = mv.grid.in_bounds(south) and not mv.grid.has_flag(south, "wall")
