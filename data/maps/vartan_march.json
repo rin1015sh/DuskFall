@@ -2985,6 +2985,17 @@
   "buildings": [
    {"note_ko": "바르탄 장원 본채", "rect": [56, 21, 80, 37], "style": "manor", "lit": true, "roof": {"type": "ew", "key": "slate", "rise": 0.55, "cross": [[60.5, 5.0], [76.5, 5.0]], "dormers": [66.0, 71.0], "chimneys": [[58.5, 26.0], [78.5, 26.0], [68.5, 28.5]]}}
   ],
+  "stories": [
+   {"scene": "tithe_taken", "at": [106, 92]},
+   {"scene": "family_fled", "at": [58, 102]},
+   {"scene": "wayside_grave", "at": [46, 118]},
+   {"scene": "last_stand", "at": [134, 60]},
+   {"scene": "quiet_prayer", "at": [78, 104]},
+   {"scene": "tithe_taken", "at": [72, 31], "when": ["act1_odric_blackmailed"]},
+   {"scene": "night_watch", "at": [22, 72]},
+   {"scene": "arrow_volley", "at": [126, 92], "flip": true}
+  ],
+  "air": {"motes": [["dust", 2], ["leaf", 1.4]], "density": 0.8, "haze": 0.07, "mist_col": [0.78, 0.7, 0.52]},
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",

@@ -183,13 +183,13 @@ void fragment() {
 			col = vec4(base, mg0 < rim * 0.9 ? 0.75 : 0.9);
 		} else {
 			// 얼음: 키트 그림 위 갈라진 금 + 흰 서리 테
-			vec2 g = floor(ps * 2.5);
+			vec2 g = floor(ps * 1.15);
 			float d1 = 9.0;
 			float d2 = 9.0;
 			for (int j = -1; j <= 1; j++) {
 				for (int i = -1; i <= 1; i++) {
 					vec2 c = g + vec2(float(i), float(j));
-					float dd = distance(ps * 2.5, c + vec2(hash(c), hash(c + 7.1)));
+					float dd = distance(ps * 1.15, c + vec2(hash(c), hash(c + 7.1)));
 					if (dd < d1) { d2 = d1; d1 = dd; } else if (dd < d2) { d2 = dd; }
 				}
 			}
@@ -198,7 +198,7 @@ void fragment() {
 			vec3 base = mix(col.rgb, vec3(0.70, 0.82, 0.90), 0.6);
 			if (n1 > 0.62) base = mix(base, vec3(0.88, 0.94, 0.98), 0.5);  // 서리 얼룩
 			else if (n2 < 0.3) base *= 0.88;  // 맑은 얼음(조금 속이 비침)
-			if (d2 - d1 < 0.07) base = mix(base, vec3(0.97, 0.99, 1.0), 0.75);
+			if (d2 - d1 < 0.035 && n1 > 0.36) base = mix(base, vec3(0.95, 0.98, 1.0), 0.5);  // 금은 크고 드물게·군데군데 끊겨(2026-12-22 — 촘촘한 흰 그물이 바닥보다 눈에 띄었다)
 			if (mg0 < rim * 1.6) base = mix(base, vec3(0.94, 0.97, 1.0), 0.8);
 			col = vec4(base, 0.95);
 		}

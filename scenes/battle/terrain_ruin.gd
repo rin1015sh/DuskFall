@@ -11,6 +11,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Contour := preload("res://scenes/battle/ruin_contour.gd")
+const Meadow := preload("res://scenes/battle/map_meadow.gd")
 const TEX_DIR := "res://assets/ruin_tex/"
 const S := 3
 const OUT_DROP := 4.0
@@ -212,8 +213,24 @@ func top_key(c: Vector2i) -> String:
 		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
 		if k == "":
 			k = "grass" if fid.contains("grass") or fid.contains("meadow") else ("dirt" if fid.contains("dirt") or fid.contains("mud") else "flag")
+		k = _varied(c, k)
 	_key_memo[c] = k
 	return k
+
+
+## 넓은 바닥의 얼룩(그림만): 풀밭에 마른 풀·이끼, 넓은 흙마당에 마른 풀이, 넓은 바위 바닥에 이끼가 큰 덩이로 섞인다. 좁은 길은 그대로(길이 읽히게). 맵 art.ground_vary = false로 끔.
+func _varied(c: Vector2i, k: String) -> String:
+	if not (k == "grass" or k == "dirt" or k == "rock_top") or not bool(mv.art().get("ground_vary", true)):
+		return k
+	var n: float = Meadow.noise(Vector2(c), 8.0, 3.0) * 0.7 + Meadow.noise(Vector2(c), 3.0, 17.0) * 0.3
+	if k == "grass":
+		return "grass_dry" if n > 0.66 else ("moss" if n < 0.27 else k)
+	if n < (0.62 if k == "dirt" else 0.54):
+		return k
+	for d: Vector2i in [Vector2i(3, 0), Vector2i(-3, 0), Vector2i(0, 3), Vector2i(0, -3), Vector2i(2, 2), Vector2i(-2, 2), Vector2i(2, -2), Vector2i(-2, -2)]:
+		if not grid.in_bounds(c + d) or mv._floor_id(c + d) != mv._floor_id(c):
+			return k
+	return "grass_dry" if k == "dirt" else "moss"
 
 
 func cliff_kind(c: Vector2i) -> String:

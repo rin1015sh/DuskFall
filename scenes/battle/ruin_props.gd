@@ -35,6 +35,8 @@ func _y(p: Dictionary, x: float, z: float) -> float:
 func build(parent: Node3D) -> void:
 	for p: Dictionary in mv.art().get("ruin_build", []):
 		var k := String(p.get("kind", ""))
+		if k == "waterwheel":
+			continue  # ruin_crags가 세운다
 		if has_method("_p_" + k):
 			call("_p_" + k, p)
 			_contact(p)

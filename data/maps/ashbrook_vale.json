@@ -3844,6 +3844,18 @@
    "stone",
    "wood"
   ],
+  "stories": [
+   {"scene": "family_fled", "at": [40, 100]},
+   {"scene": "scavenged", "at": [50, 60]},
+   {"scene": "last_stand", "at": [78, 60]},
+   {"scene": "night_watch", "at": [97, 34], "flip": true},
+   {"scene": "dragged_off", "at": [132, 58]},
+   {"scene": "wayside_grave", "at": [97, 68]},
+   {"scene": "tithe_taken", "at": [64, 86]},
+   {"scene": "settled_in", "at": [19, 116], "when": ["goblins_resettled"]},
+   {"scene": "burnt_out", "at": [34, 96]}
+  ],
+  "air": {"motes": [["leaf", 1], ["pollen", 2], ["dust", 1]], "density": 0.9, "mist": [1.2, 1.4, 0.22, 0.05], "haze": 0.06},
   "terrain": "ruin",
   "cliff_rock": "cliff_warm",
   "climb_art": "ladder",

@@ -269,7 +269,7 @@ void fragment() {
 				float f = vnoise(q) * 0.62 + vnoise(q * 2.3 + vec2(5.1, 8.7) - TIME * mist.w * 0.8) * 0.38;
 				float low = 1.0 - smoothstep(mist.x, mist.x + max(mist.y, 0.1), w.y);
 				float a = smoothstep(0.38, 0.8, f) * low * mist.z;
-				outc += mist_col * floor(a * 12.0 + 0.5) / 12.0 * (0.35 + 0.65 * lv_s);
+				outc += mist_col * a * (0.35 + 0.65 * lv_s);
 			}
 			outc += mist_col * haze * smoothstep(0.38, 0.0, suv.y) * (0.25 + 0.75 * lv_s);
 			// 반사광: 세운 면(벽·인형·소품)은 앞쪽 0.7칸 바닥이 받은 광원 빛을 바닥 색으로 조금 되받는다

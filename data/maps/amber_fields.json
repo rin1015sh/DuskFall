@@ -3898,6 +3898,19 @@
    {"note_ko": "고요골 집 — 너와, 앞 박공", "rect": [88, 116, 96, 122], "style": "cottage", "lit": true, "roof": {"type": "ew", "key": "shingle", "rise": 0.68, "cross": [[94.0, 3.4]], "chimneys": [[95.4, 118.6]], "holes": [[90.3, 120.6, 0.9]]}},
    {"note_ko": "고요골 집 — 초가 낮은 집", "rect": [76, 118, 83, 124], "style": "cottage", "roof": {"type": "ew", "key": "thatch", "rise": 0.6, "chimneys": [[82.4, 120.6]]}}
   ],
+  "stories": [
+   {"scene": "stopped_dusk", "at": [24, 71]},
+   {"scene": "stopped_dusk", "at": [83, 71], "flip": true},
+   {"scene": "settled_in", "at": [23, 106], "when": ["act1_refugees_saved"]},
+   {"scene": "family_fled", "at": [23, 106], "when": ["!act1_refugees_saved"]},
+   {"scene": "last_stand", "at": [96, 64]},
+   {"scene": "burnt_out", "at": [90, 33]},
+   {"scene": "dragged_off", "at": [126, 94]},
+   {"scene": "wayside_grave", "at": [58, 112]},
+   {"scene": "arrow_volley", "at": [45, 16]},
+   {"scene": "stopped_dusk", "at": [112, 76]}
+  ],
+  "air": {"motes": [["amber", 3], ["dust", 1]], "density": 1.1, "haze": 0.1, "mist_col": [0.9, 0.68, 0.38], "mist": [0.8, 1.0, 0.12, 0.004]},
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",
@@ -7433,418 +7446,62 @@
    "lift": 0.7
   },
   "ruin_build": [
-   {
-    "kind": "stele",
-    "x": 90.5,
-    "z": 40.5,
-    "s": 1.0,
-    "tilt": 0.06
-   },
-   {
-    "kind": "stele",
-    "x": 95.5,
-    "z": 60.5,
-    "s": 0.85,
-    "tilt": 0.06
-   },
-   {
-    "kind": "stele",
-    "x": 128.5,
-    "z": 31.5,
-    "s": 0.9,
-    "tilt": 0.06
-   },
-   {
-    "kind": "stele",
-    "x": 132.5,
-    "z": 51.5,
-    "s": 1.0,
-    "tilt": 0.06
-   },
-   {
-    "kind": "stele",
-    "x": 109.5,
-    "z": 65.5,
-    "s": 0.8,
-    "tilt": 0.06
-   },
-   {
-    "kind": "stele",
-    "x": 108.5,
-    "z": 24.5,
-    "s": 0.9,
-    "tilt": 0.06
-   },
-   {
-    "kind": "statue",
-    "x": 17.5,
-    "z": 55.5,
-    "s": 1.2
-   },
-   {
-    "kind": "statue",
-    "x": 24.5,
-    "z": 55.5,
-    "s": 1.2
-   },
-   {
-    "kind": "column",
-    "x": 51.5,
-    "z": 81.5,
-    "h": 1.5,
-    "r": 0.22,
-    "broken": true
-   },
-   {
-    "kind": "column",
-    "x": 70.5,
-    "z": 55.5,
-    "h": 1.1,
-    "r": 0.22,
-    "broken": true
-   },
-   {
-    "kind": "column",
-    "x": 140.5,
-    "z": 70.5,
-    "h": 1.3,
-    "r": 0.22,
-    "broken": true
-   },
-   {
-    "kind": "wall_low",
-    "x": 56.5,
-    "z": 84.5,
-    "len": 3.0
-   },
-   {
-    "kind": "fallen",
-    "x": 73.5,
-    "z": 57.5,
-    "rot": -0.3
-   },
-   {
-    "kind": "tree",
-    "x": 61.5,
-    "z": 61.5,
-    "s": 1.1,
-    "leaf": "leaves_red"
-   },
-   {
-    "kind": "tree",
-    "x": 40.5,
-    "z": 82.5,
-    "s": 1.0,
-    "leaf": "leaves_green"
-   },
-   {
-    "kind": "tree",
-    "x": 139.5,
-    "z": 15.5,
-    "s": 1.1,
-    "leaf": "leaves_red"
-   },
-   {
-    "kind": "tree",
-    "x": 148.5,
-    "z": 88.5,
-    "s": 1.0,
-    "leaf": "leaves_red"
-   },
-   {
-    "kind": "tree",
-    "x": 7.5,
-    "z": 68.5,
-    "s": 1.0,
-    "leaf": "leaves_green"
-   },
-   {
-    "kind": "tree",
-    "x": 120.5,
-    "z": 86.5,
-    "s": 1.05,
-    "leaf": "leaves_red"
-   },
-   {
-    "kind": "wall_low",
-    "x": 128.5,
-    "z": 61.5,
-    "len": 4.0
-   },
-   {
-    "kind": "fallen",
-    "x": 131.5,
-    "z": 64.5,
-    "rot": 0.4
-   },
-   {
-    "kind": "column",
-    "x": 125.5,
-    "z": 60.5,
-    "h": 1.7,
-    "r": 0.22,
-    "broken": true
-   },
-   {
-    "kind": "column",
-    "x": 131.5,
-    "z": 61.5,
-    "h": 1.1,
-    "r": 0.22,
-    "broken": true
-   },
-   {
-    "kind": "stele",
-    "x": 156.5,
-    "z": 74.5,
-    "s": 0.9,
-    "tilt": 0.05
-   },
-   {
-    "kind": "gatehouse",
-    "x": 150.5,
-    "z": 62.0,
-    "y": 8.0
-   },
-   {
-    "kind": "turret",
-    "x": 142.0,
-    "z": 61.0,
-    "y": 8.0,
-    "h": 4.2,
-    "w": 1.15,
-    "d": 1.15
-   },
-   {
-    "kind": "turret",
-    "x": 142.0,
-    "z": 47.0,
-    "y": 8.0,
-    "h": 4.2,
-    "w": 1.15,
-    "d": 1.15
-   },
-   {
-    "kind": "turret",
-    "x": 157.8,
-    "z": 61.0,
-    "y": 8.0,
-    "h": 4.2,
-    "w": 1.15,
-    "d": 1.15
-   },
-   {
-    "kind": "merlons",
-    "x0": 143.3,
-    "z0": 61.87,
-    "x1": 147.4,
-    "z1": 61.87,
-    "y": 10.8
-   },
-   {
-    "kind": "merlons",
-    "x0": 153.6,
-    "z0": 61.87,
-    "x1": 156.5,
-    "z1": 61.87,
-    "y": 10.8
-   },
-   {
-    "kind": "merlons",
-    "x0": 141.13,
-    "z0": 48.4,
-    "x1": 141.13,
-    "z1": 59.7,
-    "y": 10.8
-   },
-   {
-    "kind": "turret",
-    "x": 146.0,
-    "z": 54.0,
-    "y": 8.0,
-    "h": 3.6,
-    "w": 1.2,
-    "d": 1.0
-   },
-   {
-    "kind": "turret",
-    "x": 155.0,
-    "z": 53.5,
-    "y": 8.0,
-    "h": 4.4,
-    "w": 1.0,
-    "d": 1.0
-   },
-   {
-    "kind": "turret",
-    "x": 150.5,
-    "z": 51.0,
-    "y": 8.0,
-    "h": 6.0,
-    "w": 1.5,
-    "d": 1.2
-   },
-   {
-    "kind": "statue",
-    "x": 150.5,
-    "z": 57.0,
-    "s": 1.5
-   },
-   {
-    "kind": "tree",
-    "x": 147.5,
-    "z": 57.5,
-    "s": 0.9,
-    "leaf": "leaves_red"
-   },
-   {
-    "kind": "tree",
-    "x": 153.8,
-    "z": 57.5,
-    "s": 0.9,
-    "leaf": "leaves_red"
-   },
-   {
-    "kind": "tower",
-    "x": 10.0,
-    "z": 34.0,
-    "y": 2.0,
-    "h": 3.6,
-    "s": 1.3
-   },
-   {
-    "kind": "tower",
-    "x": 33.0,
-    "z": 34.0,
-    "y": 2.0,
-    "h": 3.6,
-    "s": 1.3
-   },
-   {
-    "kind": "pier",
-    "x": 12.5,
-    "z": 32.7,
-    "h": 2.6,
-    "rot": 0.0,
-    "broken": false
-   },
-   {
-    "kind": "pier",
-    "x": 18.5,
-    "z": 32.7,
-    "h": 2.6,
-    "rot": 0.0,
-    "broken": false
-   },
-   {
-    "kind": "pier",
-    "x": 24.5,
-    "z": 32.7,
-    "h": 2.6,
-    "rot": 0.0,
-    "broken": true
-   },
-   {
-    "kind": "pier",
-    "x": 12.5,
-    "z": 54.3,
-    "h": 2.6,
-    "rot": 0.0,
-    "broken": false
-   },
-   {
-    "kind": "pier",
-    "x": 24.5,
-    "z": 54.3,
-    "h": 2.6,
-    "rot": 0.0,
-    "broken": true
-   },
-   {
-    "kind": "pier",
-    "x": 30.5,
-    "z": 54.3,
-    "h": 2.6,
-    "rot": 0.0,
-    "broken": true
-   },
-   {
-    "kind": "pier",
-    "x": 8.7,
-    "z": 36.5,
-    "h": 2.6,
-    "rot": 1.5708,
-    "broken": false
-   },
-   {
-    "kind": "pier",
-    "x": 8.7,
-    "z": 48.5,
-    "h": 2.6,
-    "rot": 1.5708,
-    "broken": false
-   },
-   {
-    "kind": "pier",
-    "x": 34.3,
-    "z": 36.5,
-    "h": 2.6,
-    "rot": 1.5708,
-    "broken": true
-   },
-   {
-    "kind": "pier",
-    "x": 34.3,
-    "z": 42.5,
-    "h": 2.6,
-    "rot": 1.5708,
-    "broken": false
-   },
-   {
-    "kind": "pier",
-    "x": 34.3,
-    "z": 48.5,
-    "h": 2.6,
-    "rot": 1.5708,
-    "broken": false
-   },
-   {
-    "kind": "rubble",
-    "x": 16.14,
-    "z": 33.76,
-    "n": 4,
-    "spread": 0.45
-   },
-   {
-    "kind": "rubble",
-    "x": 33.67,
-    "z": 50.43,
-    "n": 4,
-    "spread": 0.45
-   },
-   {
-    "kind": "rubble",
-    "x": 9.28,
-    "z": 39.87,
-    "n": 4,
-    "spread": 0.45
-   },
-   {
-    "kind": "tower",
-    "x": 159.0,
-    "z": 47.0,
-    "y": 2.0,
-    "h": 4.4,
-    "s": 1.3
-   },
-   {
-    "kind": "pier",
-    "x": 144.5,
-    "z": 62.3,
-    "h": 2.6,
-    "rot": 0.0,
-    "broken": false
-   }
+   {"kind": "stele", "x": 90.5, "z": 40.5, "s": 1.0, "tilt": 0.06},
+   {"kind": "stele", "x": 95.5, "z": 60.5, "s": 0.85, "tilt": 0.06},
+   {"kind": "stele", "x": 128.5, "z": 31.5, "s": 0.9, "tilt": 0.06},
+   {"kind": "stele", "x": 132.5, "z": 51.5, "s": 1.0, "tilt": 0.06},
+   {"kind": "stele", "x": 109.5, "z": 65.5, "s": 0.8, "tilt": 0.06},
+   {"kind": "stele", "x": 108.5, "z": 24.5, "s": 0.9, "tilt": 0.06},
+   {"kind": "statue", "x": 17.5, "z": 55.5, "s": 1.2},
+   {"kind": "statue", "x": 24.5, "z": 55.5, "s": 1.2},
+   {"kind": "column", "x": 51.5, "z": 81.5, "h": 1.5, "r": 0.22, "broken": true},
+   {"kind": "column", "x": 70.5, "z": 55.5, "h": 1.1, "r": 0.22, "broken": true},
+   {"kind": "column", "x": 140.5, "z": 70.5, "h": 1.3, "r": 0.22, "broken": true},
+   {"kind": "wall_low", "x": 56.5, "z": 84.5, "len": 3.0},
+   {"kind": "fallen", "x": 73.5, "z": 57.5, "rot": -0.3},
+   {"kind": "tree", "x": 61.5, "z": 61.5, "s": 1.1, "leaf": "leaves_red"},
+   {"kind": "tree", "x": 40.5, "z": 82.5, "s": 1.0, "leaf": "leaves_green"},
+   {"kind": "tree", "x": 139.5, "z": 15.5, "s": 1.1, "leaf": "leaves_red"},
+   {"kind": "tree", "x": 148.5, "z": 88.5, "s": 1.0, "leaf": "leaves_red"},
+   {"kind": "tree", "x": 7.5, "z": 68.5, "s": 1.0, "leaf": "leaves_green"},
+   {"kind": "tree", "x": 120.5, "z": 86.5, "s": 1.05, "leaf": "leaves_red"},
+   {"kind": "wall_low", "x": 128.5, "z": 61.5, "len": 4.0},
+   {"kind": "fallen", "x": 131.5, "z": 64.5, "rot": 0.4},
+   {"kind": "column", "x": 125.5, "z": 60.5, "h": 1.7, "r": 0.22, "broken": true},
+   {"kind": "column", "x": 131.5, "z": 61.5, "h": 1.1, "r": 0.22, "broken": true},
+   {"kind": "stele", "x": 156.5, "z": 74.5, "s": 0.9, "tilt": 0.05},
+   {"kind": "gatehouse", "x": 150.5, "z": 62.0, "y": 8.0},
+   {"kind": "turret", "x": 142.0, "z": 61.0, "y": 8.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 142.0, "z": 47.0, "y": 8.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 157.8, "z": 61.0, "y": 8.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "merlons", "x0": 143.3, "z0": 61.87, "x1": 147.4, "z1": 61.87, "y": 10.8},
+   {"kind": "merlons", "x0": 153.6, "z0": 61.87, "x1": 156.5, "z1": 61.87, "y": 10.8},
+   {"kind": "merlons", "x0": 141.13, "z0": 48.4, "x1": 141.13, "z1": 59.7, "y": 10.8},
+   {"kind": "turret", "x": 146.0, "z": 54.0, "y": 8.0, "h": 3.6, "w": 1.2, "d": 1.0},
+   {"kind": "turret", "x": 155.0, "z": 53.5, "y": 8.0, "h": 4.4, "w": 1.0, "d": 1.0},
+   {"kind": "turret", "x": 150.5, "z": 51.0, "y": 8.0, "h": 6.0, "w": 1.5, "d": 1.2},
+   {"kind": "statue", "x": 150.5, "z": 57.0, "s": 1.5},
+   {"kind": "tree", "x": 147.5, "z": 57.5, "s": 0.9, "leaf": "leaves_red"},
+   {"kind": "tree", "x": 153.8, "z": 57.5, "s": 0.9, "leaf": "leaves_red"},
+   {"kind": "tower", "x": 10.0, "z": 34.0, "y": 2.0, "h": 3.6, "s": 1.3},
+   {"kind": "tower", "x": 33.0, "z": 34.0, "y": 2.0, "h": 3.6, "s": 1.3},
+   {"kind": "pier", "x": 12.5, "z": 32.7, "h": 2.6, "rot": 0.0, "broken": false},
+   {"kind": "pier", "x": 18.5, "z": 32.7, "h": 2.6, "rot": 0.0, "broken": false},
+   {"kind": "pier", "x": 24.5, "z": 32.7, "h": 2.6, "rot": 0.0, "broken": true},
+   {"kind": "pier", "x": 12.5, "z": 54.3, "h": 2.6, "rot": 0.0, "broken": false},
+   {"kind": "pier", "x": 24.5, "z": 54.3, "h": 2.6, "rot": 0.0, "broken": true},
+   {"kind": "pier", "x": 30.5, "z": 54.3, "h": 2.6, "rot": 0.0, "broken": true},
+   {"kind": "pier", "x": 8.7, "z": 36.5, "h": 2.6, "rot": 1.5708, "broken": false},
+   {"kind": "pier", "x": 8.7, "z": 48.5, "h": 2.6, "rot": 1.5708, "broken": false},
+   {"kind": "pier", "x": 34.3, "z": 36.5, "h": 2.6, "rot": 1.5708, "broken": true},
+   {"kind": "pier", "x": 34.3, "z": 42.5, "h": 2.6, "rot": 1.5708, "broken": false},
+   {"kind": "pier", "x": 34.3, "z": 48.5, "h": 2.6, "rot": 1.5708, "broken": false},
+   {"kind": "rubble", "x": 16.14, "z": 33.76, "n": 4, "spread": 0.45},
+   {"kind": "rubble", "x": 33.67, "z": 50.43, "n": 4, "spread": 0.45},
+   {"kind": "rubble", "x": 9.28, "z": 39.87, "n": 4, "spread": 0.45},
+   {"kind": "tower", "x": 159.0, "z": 47.0, "y": 2.0, "h": 4.4, "s": 1.3},
+   {"kind": "pier", "x": 144.5, "z": 62.3, "h": 2.6, "rot": 0.0, "broken": false},
+   {"kind": "waterwheel", "x": 30.6, "z": 113.12, "r": 1.2}
   ],
   "ruin_block": [
    [

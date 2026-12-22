@@ -1,0 +1,116 @@
+extends RefCounted
+## 들풀 군락(2026-12-22 그래픽 전면 개선 — 유적 지형 맵): 같은 짚단·자갈 판을 고르게 흩던 자리를 종류가 다른 풀 무리로.
+## 원칙: 고르게 뿌리지 않는다 — 넓은 자리 잡음으로 '무리'를 만들고 무리마다 자라는 종류가 정해진다(사이의 걷는 바닥은 비운다).
+## 그림은 assets/pixel_decor/meadow.png(tools/art/make_meadow.py), 놓기는 map_decor._decor(묶어 그리기).
+
+const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
+const GROUPS := {
+	"wet": [["clump", "arch_a", 4], ["clump", "fan_a", 2], ["clump", "seed_a", 1], ["bloom", "spike_violet", 1]],
+	"rich": [["clump", "fan_a", 4], ["clump", "tall_a", 2], ["clump", "low_a", 2], ["bloom", "umbel_white", 1.4], ["bloom", "daisy_white", 1]],
+	"sage": [["clump", "fan_b", 3], ["clump", "low_b", 3], ["clump", "arch_b", 2], ["bloom", "spike_rose", 1.4]],
+	"gold": [["clump", "seed_a", 3], ["clump", "fan_a", 2], ["bloom", "umbel_gold", 1.4], ["bloom", "daisy_gold", 1.2]],
+	"shade": [["clump", "fern_a", 4], ["clump", "fern_b", 3], ["clump", "dock_a", 2], ["clump", "low_a", 1]],
+	"dry": [["clump", "tall_dry", 2], ["clump", "arch_dry", 3], ["clump", "seed_b", 2], ["clump", "low_dry", 3]],
+	"weed": [["clump", "low_dry", 3], ["clump", "low_b", 2], ["clump", "dock_b", 1]],
+}
+## 솎아 놓던 바닥 디테일 가운데 새 그림으로 바꾸는 것(맵 도형 층 scatter만 — 손으로 놓은 소품은 그대로)
+const SWAP := {"grass_tall": "", "weeds": "", "flowers": ""}
+## 유적 재질 위에서 겉도는 옛 바닥 판(회색 자갈 원반·흙 조각): 손으로 놓은 것도 묻힌 돌 무리로, 흙 조각은 셋에 하나만
+const STONY := {"gravel": 1.0, "road_patch": 0.34}
+const EDGE := 0.6  # 무리 문턱(높을수록 드묾)
+
+var mv
+var dk: RefCounted
+
+
+func _init(host) -> void:
+	mv = host
+	dk = DungeonKit.open("res://assets/pixel_decor/kit.json")
+
+
+## 넓은 값 잡음(크기 s칸)
+static func noise(p: Vector2, s: float, salt: float) -> float:
+	var q := p / s + Vector2(salt, salt * 1.7)
+	var i := q.floor()
+	var f := q - i
+	f = f * f * (Vector2(3, 3) - 2.0 * f)
+	var h := func(v: Vector2) -> float: return fposmod(sin(v.x * 12.9898 + v.y * 78.233) * 43758.5453, 1.0)
+	return lerpf(lerpf(h.call(i), h.call(i + Vector2(1, 0)), f.x), lerpf(h.call(i + Vector2(0, 1)), h.call(i + Vector2(1, 1)), f.x), f.y)
+
+
+## 이 칸에 자라는 무리 종류
+func group(c: Vector2i) -> String:
+	var key: String = mv.ruin_t.top_key(c)
+	if key == "moss" or _shaded(c):
+		return "shade"
+	if key == "grass_dry":
+		return "dry"
+	if key != "grass":
+		return "weed"
+	for d: Vector2i in [Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, 2), Vector2i(0, -2)]:
+		if mv.grid.in_bounds(c + d) and mv.grid.surface_id(c + d).contains("water"):
+			return "wet"
+	return ["rich", "sage", "gold"][clampi(int(noise(Vector2(c), 13.0, 5.0) * 3.0), 0, 2)]
+
+
+func _shaded(c: Vector2i) -> bool:
+	for d: Vector2i in [Vector2i(0, -1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1)]:
+		for n: Node3D in mv._props_at.get(c + d, []):
+			if String(n.get_meta("kit_id", "")).begins_with("tree"):
+				return true
+	return false
+
+
+func _pick(c: Vector2i, i: int) -> Array:
+	var rows: Array = GROUPS[group(c)]
+	var tot := 0.0
+	for r: Array in rows:
+		tot += float(r[2])
+	# 무리 안에서도 가까운 것끼리 같은 종류가 이어지게: 자리 잡음 + 조금의 난수
+	var t := fposmod(noise(Vector2(c), 3.5, 21.0) * 1.6 + mv._rand(c, Vector2i(i, 41), 71) * 0.35, 1.0) * tot
+	for r: Array in rows:
+		t -= float(r[2])
+		if t <= 0.0:
+			return r
+	return rows[0]
+
+
+## 맵 도형 층이 흩은 소품을 새 그림으로(노드 없이 묶음 재료로) — 바꿨으면 참
+func swap(p: Dictionary, c: Vector2i) -> bool:
+	if not mv.grid.in_bounds(c):
+		return false
+	var id := String(p["id"])
+	if not STONY.has(id) and not (bool(p.get("scatter", false)) and SWAP.has(id)):
+		return false
+	var at := Vector2(c) + Vector2(0.5 + float(p.get("dx", 0.0)), 0.5 + float(p.get("dy", 0.0)))
+	if STONY.has(id):
+		if mv._rand(c, Vector2i(3, 2), 75) < float(STONY[id]):
+			_put("stones", ["a", "b", "c", "d"][int(mv._rand(c, Vector2i(3, 1), 73) * 4.0) % 4], c, at)
+	else:
+		var r := _pick(c, 0)
+		_put(r[0], r[1], c, at)
+	return true
+
+
+## 풀 무리 심기
+func build(busy: Dictionary) -> void:
+	if mv.natural != null or dk.data.is_empty():
+		return
+	for c: Vector2i in mv.grid.all_cells():
+		if busy.has(c) or mv.grid.has_flag(c, "wall") or mv.grid.has_flag(c, "climb") or not mv.grid.object_at(c).is_empty() or mv.grid.surface_id(c).contains("water"):
+			continue
+		var key: String = mv.ruin_t.top_key(c)
+		if not key in ["grass", "grass_dry", "moss"]:
+			continue
+		var f := noise(Vector2(c), 6.5, 11.0) * 0.72 + noise(Vector2(c), 2.6, 31.0) * 0.28
+		var want := maxf(0.0, f - EDGE) * 7.0
+		if want <= 0.0:
+			continue
+		var n := int(want) + (1 if mv._rand(c, Vector2i(0, 43), 79) < want - floorf(want) else 0)
+		for i in mini(n, 3):
+			var r := _pick(c, i + 1)
+			_put(r[0], r[1], c, Vector2(c) + Vector2(mv._rand(c, Vector2i(i, 44), 83), mv._rand(c, Vector2i(i, 45), 89)) * 0.9 + Vector2(0.05, 0.05))
+
+
+func _put(id: String, v: String, c: Vector2i, at: Vector2) -> void:
+	mv.decor_b._decor(dk, id, v, mv._rand(c, Vector2i(int(at.x * 32.0), 46), 97) < 0.5, Vector3(at.x, float(mv.grid.height(c)), at.y), mv._tint(c), true, true)

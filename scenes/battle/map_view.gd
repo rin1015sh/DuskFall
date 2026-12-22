@@ -28,6 +28,7 @@ const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const RUIN_SHADER := preload("res://scenes/battle/ruin_terrain.gdshader")
 const RuinProps := preload("res://scenes/battle/ruin_props.gd")
+const RuinCrags := preload("res://scenes/battle/ruin_crags.gd")
 const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
 ## 흩뿌림 장식(도트 화면 — assets/pixel_decor, tools/make_decor.py): 키트 바닥 id → [칸당 개수, [[장식 id, 무게], ...]].
@@ -272,6 +273,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	if ruin_t != null:
 		if bld_b != null:
 			bld_b.build(self)
+		RuinCrags.new(self).build(self)  # 바위 봉우리·물레
 		RuinProps.new(self).build(self)  # 유적 건축(art.ruin_build — 다리 칸 판 높이도 여기서)
 	decor_b._batch_decor(real_sorted)
 	for n: Node in stage.get_children():
@@ -407,7 +409,9 @@ func _floor_ab(id: String) -> Vector4i:
 const LIGHT_RES := 4
 const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
 const LIGHT_COLORS := [["fire", Color(1.0, 0.6, 0.26)], ["torch", Color(1.0, 0.62, 0.28)], ["brazier", Color(1.0, 0.58, 0.24)],
-	["ember", Color(1.0, 0.5, 0.22)], ["camp", Color(1.0, 0.62, 0.3)], ["glow", Color(0.55, 0.78, 1.0)], ["moon", Color(0.7, 0.8, 1.0)],
+	["ember", Color(1.0, 0.5, 0.22)], ["camp", Color(1.0, 0.62, 0.3)], ["den_glow", Color(0.55, 0.95, 0.68)], ["glow", Color(0.55, 0.78, 1.0)], ["moon", Color(0.7, 0.8, 1.0)],
+	["flame", Color(1.0, 0.6, 0.3)], ["evening_lamp", Color(1.0, 0.95, 0.8)], ["last_lamp", Color(1.0, 0.9, 0.62)],  # 이야기의 등불은 불꽃보다 희고 맑다
+	["lamp", Color(1.0, 0.84, 0.56)], ["lantern", Color(1.0, 0.76, 0.44)], ["candle", Color(1.0, 0.74, 0.42)],
 	["light", Color(1.0, 0.92, 0.7)], ["carried", Color(1.0, 0.82, 0.5)]]
 var lighting: Dictionary = {}
 

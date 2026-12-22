@@ -239,6 +239,7 @@ def main():
         if not os.path.exists(imp):
             with open(imp, "w") as f:
                 f.write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=false\n')
+    print("이어서 tools/art/make_meadow.py도 돌린다(clump·bloom·stones가 kit.json에 다시 들어간다)")
     print("decor:", len(tiles), "그림", big.shape[1], "x", big.shape[0])
 
 

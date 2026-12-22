@@ -13,9 +13,9 @@ const CAST_SHADER := preload("res://scenes/kit/cast_shadow.gdshader")
 static var cast_strength := 0.0
 const CAST_LEN := 1.1  # 해질녘 낮은 해(2026-11-30 — 0.7에서 늘림)
 const CAST_LEN_TREE := 0.8  # 나무는 수관 그늘이 있어 조금 짧게
-const CAST_SKIP := {"tuft": true, "flowers": true, "pebble": true, "leaf": true}
+const CAST_SKIP := {"clump": true, "bloom": true, "stones": true, "tuft": true, "flowers": true, "pebble": true, "leaf": true}
 ## 깊이 외곽선을 붙이지 않을 잔장식(깊이를 쓰지 않는 판 — 작은 풀·꽃·돌이 검은 가시처럼 보이지 않게)
-const NO_OUTLINE := {"tuft": true, "flowers": true, "pebble": true}
+const NO_OUTLINE := {"clump": true, "bloom": true, "stones": true, "tuft": true, "flowers": true, "pebble": true}
 ## 빛을 내는 물건(불·초·등·빛 룬·수정): 외곽선을 두르지 않는다 — 빛은 어두운 테 없이 번져 보여야 한다
 const GLOWING := {"street_lamp": true, "flame": true, "candle_flame": true, "torch_flame": true, "torch_wall": true,
 	"torch_stand": true, "candlestick": true, "candles": true, "lantern": true, "lantern_hanging": true, "brazier": true,
@@ -30,7 +30,7 @@ const FREE_DECALS := ["straw_scatter", "fallen_leaves", "papers", "food_scraps",
 ## opts: flip(false) · up(벽을 따라 올릴 칸 — 옛 make와 같다) · flat(층과 상관없이 눕힘) · playing(true) · scale(1.0)
 ## 약한 바람(2026-12-22): 꼭대기가 밀리는 도트 수 — 여기 적힌 것만 움직인다(prop.gdshader wind_dots). 끄기 --wind=0
 const SWAY := {"tuft": 1.0, "flowers": 1.0, "grass_tall": 2.0, "cattail": 2.0, "bush": 1.0, "fringe_grass": 1.0,
-	"tree_broadleaf": 1.0, "tree_russet": 1.0, "tree_pine": 1.0, "street_tree": 1.0, "clothesline": 1.0}
+	"tree_broadleaf": 1.0, "tree_russet": 1.0, "tree_pine": 1.0, "street_tree": 1.0, "clothesline": 1.0, "clump": 1.0, "bloom": 1.0}
 static var wind := true
 
 

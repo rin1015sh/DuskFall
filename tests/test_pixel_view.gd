@@ -65,11 +65,11 @@ func test_decor_kit() -> void:
 	var MapView := preload("res://scenes/battle/map_view.gd")
 	var dk: RefCounted = DungeonKit.open(MapView.DECOR_KIT)
 	assert_false(dk.data.is_empty(), "장식 키트")
-	var size: Array = dk.data["sheets"]["decor"]["size"]
 	for fid: String in MapView.SCATTER:
 		for e: Array in MapView.SCATTER[fid][1]:
 			assert_true(dk.has(String(e[0])), "%s의 장식 %s" % [fid, e[0]])
 	for id: String in dk.data["assets"]:
+		var size: Array = dk.data["sheets"][dk.data["assets"][id]["sheet"]]["size"]
 		for vn: String in dk.variants(id):
 			for f: Array in dk._frames(id, vn):
 				assert_true(f[0] + f[2] <= size[0] and f[1] + f[3] <= size[1], "%s.%s 조각이 시트 안" % [id, vn])

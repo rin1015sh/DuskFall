@@ -3104,6 +3104,15 @@
    {"note_ko": "원장 회관", "rect": [103, 59, 123, 87], "style": "abbey", "lit": true, "roof": {"type": "ns", "key": "slate", "rise": 0.55, "chimneys": [[106.0, 70.0], [120.0, 78.0]]}},
    {"note_ko": "숙소·부엌", "rect": [103, 91, 123, 117], "style": "abbey", "roof": {"type": "ns", "key": "tile", "rise": 0.5, "chimneys": [[107.0, 98.0], [119.0, 108.0]], "holes": [[116.0, 103.0, 1.6]]}}
   ],
+  "stories": [
+   {"scene": "quiet_prayer", "at": [70, 64]},
+   {"scene": "quiet_prayer", "at": [72, 40]},
+   {"scene": "wayside_grave", "at": [48, 96]},
+   {"scene": "family_fled", "at": [92, 128]},
+   {"scene": "night_watch", "at": [110, 108]},
+   {"scene": "quiet_prayer", "at": [84, 35], "when": ["evening_lamp_broken"]}
+  ],
+  "air": {"motes": [["dust", 2], ["firefly", 0.6]], "density": 0.7, "mist": [1.3, 1.0, 0.18, 0.03], "mist_col": [0.6, 0.68, 0.82], "haze": 0.06},
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",

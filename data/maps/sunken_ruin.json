@@ -679,6 +679,7 @@
  ],
  "source": "original",
  "art": {
+  "air": {"motes": [["firefly", 1], ["pollen", 2], ["leaf", 0.6]], "density": 0.9, "mist": [0.4, 2.6, 0.3, 0.05], "haze": 0.06},
   "terrain": "ruin",
   "surround": false,
   "wall": "cave",

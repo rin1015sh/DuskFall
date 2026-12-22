@@ -7,6 +7,7 @@ const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const RuinProps := preload("res://scenes/battle/ruin_props.gd")
+const MapMeadow := preload("res://scenes/battle/map_meadow.gd")
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
 const CLIFF_TOP_DECOR := [["grass_tall", "a", 0.22], ["grass_tall", "c", 0.14], ["bush", "a", 0.06], ["rock", "small_a", 0.08]]
 const CLIFF_FOOT_DECOR := [["rock", "medium_a", 0.12], ["rock", "small_b", 0.12], ["boulder_mossy", "a", 0.04], ["grass_tall", "b", 0.1]]
@@ -60,6 +61,7 @@ func _batch_decor(into: Node3D = null) -> void:
 func _build_props() -> void:
 	mv._prof("")
 	var ruin := String(mv.art().get("terrain", "")) == "ruin"
+	var meadow: RefCounted = MapMeadow.new(mv) if ruin and bool(mv.art().get("meadow", true)) and MapView3D.art_dots > 0.0 else null
 	for p: Dictionary in mv.art().get("props", []) + MapStamps.props(mv.map) + (mv._table.get("props", []) as Array) + (RuinProps.kit_trees(mv.art().get("ruin_build", [])) if ruin else []):
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
 		if ruin and bool(p.get("scatter", false)) and String(p["id"]) in GROUND_DETAIL and mv.grid.in_bounds(cell) \
@@ -67,6 +69,8 @@ func _build_props() -> void:
 			continue  # 디테일 위계: 걷는 넓은 바닥 가운데 바닥 디테일은 솎는다
 		if mv.bld_b != null and String(p["id"]) in GROUND_DETAIL + ["road_patch"] and mv.bld_b.floor_key(cell) != "":
 			continue  # 마루 깐 방 안에는 잔풀·자갈이 없다
+		if meadow != null and meadow.swap(p, cell):
+			continue
 		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0))})
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		mv.sorted.add_child(node)
@@ -86,6 +90,8 @@ func _build_props() -> void:
 	mv._prof("props")
 	if MapView3D.art_dots > 0.0 and not (mv.art().get("scatter", true) is bool and not bool(mv.art().get("scatter", true))):
 		_build_scatter()
+		if meadow != null:
+			meadow.build(_busy())
 	mv._prof("scatter")
 	if MapView3D.art_dots > 0.0:
 		mv.surround_b._build_surround()
@@ -306,6 +312,17 @@ func _near_feature(c: Vector2i, fid: String) -> bool:
 	return false
 
 
+## 장식을 놓지 않는 칸(물체·맵 이동·등장 자리·소품)
+func _busy() -> Dictionary:
+	var busy := {}
+	for o: Variant in mv.map.get("objects", []) + mv.map.get("transitions", []) + mv.map.get("spawns", []):
+		if o is Dictionary and (o as Dictionary).has("cell"):
+			busy[Vector2i(int(o["cell"][0]), int(o["cell"][1]))] = true
+	for n: Node3D in mv._prop_cells:
+		busy[mv._prop_cells[n]] = true
+	return busy
+
+
 ## 흩뿌림: 칸마다 정한 난수(매번 같은 배치)로 칸 안 아무 데나. 벽·물체·맵 이동·오르기 칸·가파른 곳·소품 칸은 비운다.
 func _build_scatter() -> void:
 	var dk: RefCounted = DungeonKit.open(DECOR_KIT)
@@ -318,12 +335,7 @@ func _build_scatter() -> void:
 	# 유적 지형 맵은 재질에 풀 무리가 그려져 있어 흩뿌림을 줄인다(같은 잔풀 판이 되풀이돼 자글거림 — 2026-12-20)
 	var mul := float(mv.art().get("scatter_density", RUIN_SCATTER if String(mv.art().get("terrain", "")) == "ruin" else 1.0))
 	var ruin := String(mv.art().get("terrain", "")) == "ruin"
-	var busy := {}
-	for o: Variant in mv.map.get("objects", []) + mv.map.get("transitions", []) + mv.map.get("spawns", []):
-		if o is Dictionary and (o as Dictionary).has("cell"):
-			busy[Vector2i(int(o["cell"][0]), int(o["cell"][1]))] = true
-	for n: Node3D in mv._prop_cells:
-		busy[mv._prop_cells[n]] = true
+	var busy := _busy()
 	for c: Vector2i in mv.grid.all_cells():
 		if busy.has(c) or mv.grid.has_flag(c, "wall") or mv.grid.has_flag(c, "climb") or mv.grid.object_at(c).size() > 0:
 			continue

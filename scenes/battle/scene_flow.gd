@@ -2,6 +2,7 @@ extends RefCounted
 ## 세계 올리기·내리기·캠프·전투 시작 연출·AI 턴·휴식·저장·불러오기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const MapStories := preload("res://scenes/battle/map_stories.gd")
 const Roster := preload("res://scenes/battle/test_roster.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const MapLoader := preload("res://scripts/rules/map_loader.gd")
@@ -50,6 +51,9 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	if s.highlights != null and s.highlights.get_parent() == s:
 		s.move_child(s.highlights, -1)
 	s.map_view.build(s.world["grid"], s.sorted, MapLoader.load_map(map_id))
+	var stories: Node = MapStories.new()  # 이야기 흔적·전투 흔적(그림만)
+	s.map_view.add_child(stories)
+	stories.setup(s.map_view, s.world)
 	for c: Node in s.party + s.foes + s.world.get("roster", []):
 		if s.world["grid"].has_creature(c) and not s.views.has(c):
 			var v: Node3D = ActorView.new()

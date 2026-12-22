@@ -1775,6 +1775,7 @@
  "art": {
   "ruin_walls": "rock",
   "ruin_walls_built": ["stone", "wood"],
+  "air": {"motes": [["ash", 3], ["leaf", 1]], "density": 0.9, "haze": 0.06, "mist_col": [0.7, 0.62, 0.54]},
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",
