@@ -157,6 +157,8 @@ func _build_surround() -> void:
 			var c := Vector2i(x, y)
 			if mv.grid.in_bounds(c) and not mv._veil.has(c):
 				continue
+			if wr.size() == 4 and not Rect2i(int(wr[0]), int(wr[1]), int(wr[2]), int(wr[3])).grow(w).has_point(c):
+				continue  # 떼어 둔 층 구역 옆에는 심지 않는다(나무가 위층 방을 덮는다)
 			var pt := Vector2(c) + Vector2(mv._rand(c, Vector2i(1, 1), 61), mv._rand(c, Vector2i(2, 2), 67)) * 0.8 + Vector2(0.1, 0.1)
 			var d := MapView3D._out_dist(pt, mv._play)
 			var south := pt.y > mv._play.end.y - 0.2 and absf(pt.x - mv._play.get_center().x) < mv._play.size.x * 0.5 + d

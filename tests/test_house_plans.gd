@@ -221,3 +221,31 @@ func test_followers_wait_on_other_floor() -> void:
 	assert_true(ex._apart(p, q), "다른 층")
 	g.move_creature(p, Vector2i(0, 0))
 	assert_false(ex._apart(p, q), "같은 층")
+
+
+## 둘레 나무·바위는 본 지역 둘레에만 — 떼어 둔 위층 구역 옆에 심으면 방을 덮는다
+func test_no_surround_near_upper_floor() -> void:
+	var m := HousePlans.expand(_map())
+	m["art"]["surround"] = true
+	var t := MapShapes.bake(m)
+	var rows: Array = []
+	for y in int(t["h"]):
+		rows.append("1".repeat(int(t["w"])))
+	var g := make_grid(rows, "grass")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, m)
+	view.surround_b._build_surround()  # 헤드리스는 도트 화면이 꺼져 있어 직접 짓는다
+	var r := FloorLinks.rect_of(m["floors"][0])
+	var near := 0
+	var home := 0
+	for n: Node in sorted.get_children():
+		if n is Node3D and String(n.get_meta("kit_id", "")) != "":
+			var c := Vector2i(floori((n as Node3D).position.x), floori((n as Node3D).position.z))
+			near += 1 if r.grow(8).has_point(c) and not r.has_point(c) else 0
+			home += 1 if not Rect2i(0, 0, 16, 16).has_point(c) and Rect2i(0, 0, 16, 16).grow(16).has_point(c) else 0
+	assert_true(home > 0, "본 지역 둘레에는 심는다")
+	assert_eq(near, 0, "위층 구역 옆 둘레 소품")

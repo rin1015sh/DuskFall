@@ -249,6 +249,7 @@ func _foot(c: Vector2i) -> void:
 				k = mv.ruin_t.top_key(n)
 				yard = not room.has(n)
 				if yard and air:
+					k = ""
 					continue  # 위층 구역 밖은 허공
 				h = float(list[room[n]]["data"]["base"]) if steps.has(n) else mv.ruin_t.floor_h(n)
 				break
