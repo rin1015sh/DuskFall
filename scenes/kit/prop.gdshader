@@ -2,7 +2,8 @@ shader_type spatial;
 // 서 있는 그림 판 기본 재질 — 작은 장식 묶어 그리기(Kit3D.batch)가 이 코드에 조각 표를 붙여 쓴다.
 // 깊이: 불투명 부분은 미리 깊이를 써서(외곽선·가림이 원래 판과 같다), 반투명 그림자 부분은 섞어 그린다.
 // 판 색(빛 단계 어둠) = 정점 색(Sprite3D modulate).
-// (바람 흔들림은 2026-12-01 걷어 냈다 — 다시 만들 때까지 판은 움직이지 않는다)
+// 약한 바람(2026-12-22 다시 — 옛 방식은 잎마다 밀려 자글거렸다): 포기 하나가 발을 축으로 통째로 한두 도트 기운다. 돌풍이 지날 때만, 초당 8박자.
+// 세기 sway = 꼭대기가 밀리는 도트 수(0 = 안 움직임 — 돌·가구·통). 묶음은 인스턴스 값(INSTANCE_CUSTOM.z), 낱개는 재질 값.
 render_mode unshaded, cull_disabled, depth_prepass_alpha, blend_mix;
 #include "res://scenes/battle/view_clip.gdshaderinc"
 #include "res://scenes/kit/flat_push.gdshaderinc"
@@ -14,9 +15,21 @@ uniform vec2 sheet_px = vec2(1.0);
 // 0 = 그대로(맵 안 소품). Kit3D.flatten이 둘레 판에만 다른 재질로 넣는다.
 uniform float flat_k = 0.0;
 uniform vec3 haze = vec3(0.2, 0.24, 0.25);
+uniform float sway = 0.0;
+
+float wind_dots(vec2 w, float amp) {
+	float t = floor(TIME * 8.0) / 8.0;
+	float gust = smoothstep(0.1, 0.9, sin(t * 0.55 - w.x * 0.16 - w.y * 0.07) * 0.5 + 0.5);  // 북서에서 지나가는 넓은 돌풍
+	float beat = 0.55 + 0.45 * sin(t * 2.6 + w.x * 1.7 + w.y * 2.3);
+	return floor(amp * gust * beat + 0.5);
+}
 
 void vertex() {
+	float sw = sway;
 	// BATCH_EXPAND
+	if (sw > 0.0 && VERTEX.y > 0.0) {
+		VERTEX.x += wind_dots(MODEL_MATRIX[3].xz, sw) / 32.0;
+	}
 	POSITION = flat_pushed(VERTEX, NORMAL, MODEL_MATRIX, MODELVIEW_MATRIX, PROJECTION_MATRIX);
 }
 

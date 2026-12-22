@@ -39,7 +39,7 @@ def pal(*cs):
 P = {
     "flag": pal("#4c544c", "#5d665a", "#646d61", "#6e776a", "#78816f", "#838b79", "#8e9583", "#68724a", "#5b6440"),  # 틈·메운 틈·돌 계단 5(그늘2·바탕·밝은 돌·빛)·이끼·이끼 그늘
     "cobble": pal("#4a463f", "#59554d", "#5f5b53", "#666259", "#6e6a60", "#79756a", "#847f73", "#636a45", "#565c3c"),
-    "rock_top": pal("#3a3e40", "#55595a", "#616462", "#4f6630", "#40552a", "#4b4f50"),
+    "rock_top": pal("#43464a", "#54575a", "#5b5e60", "#626566", "#707371", "#58623f", "#4e5838"),
     "grass": pal("#3b4b26", "#4a5a2b", "#53642f", "#5b6c33", "#6d7d3a", "#86944a", "#b8a65a", "#a77a6a"),  # 그늘·어두운 덩이·바탕·밝은 덩이·날·끝·꽃1·꽃2
     "grass_dry": pal("#6b5f31", "#857840", "#918346", "#9d8e4c", "#ad9d56", "#c2b06a", "#7f8440", "#737839"),  # … 초록 덩이·초록 그늘
     "moss": pal("#2f4426", "#3e5329", "#465e2e", "#4d6631", "#5c7737", "#6f8a40", "#a49a58", "#000000"),
@@ -391,13 +391,19 @@ def dirt(sheet):
 
 
 def rock_top(sheet):
+    """바위 윗면(2026-12-22 다시 — 3칸짜리 큰 판 + 검은 금은 벽 윗면마다 회색 판으로 보였다): 낮은 턱이 겹친 바위 —
+    잡음 등고선으로 끊은 넓은 단, 단마다 위 테 1도트 빛·아래 테 1도트 그늘, 드문 금과 흙 앉은 이끼 덩이."""
     p = P["rock_top"]
-    idx, edge = stones(10, 81, sy=FLOOR_SY)
-    rng = np.random.default_rng(82)
-    lv = np.where((rng.random(idx.max() + 1) < 0.35)[idx], 2, 1)
-    m = blobs(83, 3, (0.66,), r=2) > 0  # 이끼는 넓은 덩이 몇 개
-    lv = np.where(m & (edge > 1.5), np.where(fbm(12, 84) > 0.55, 3, 4), lv)
-    lv = joints(idx, edge, lv, 0)
+    n = warp(fbm(6, 81), 82, 4.0)
+    step = majority(np.floor(n * 5).astype(int), 1, 2)
+    tone = np.array([1, 2, 1, 3, 2])[np.clip(step, 0, 4)]
+    hi = step > np.roll(step, 1, 0)      # 단의 위쪽 가장자리(해 쪽) 빛
+    lo = step > np.roll(step, -1, 0)     # 단의 아래쪽 가장자리 그늘
+    lv = np.where(hi, 3, np.where(lo, 0, tone))
+    idx, edge = stones(26, 83, sy=FLOOR_SY, sx=0.8)
+    lv = np.where((edge < 1.0) & (fbm(9, 84) > 0.62), 0, lv)  # 금은 일부만
+    m = blobs(85, 5, (0.8,), r=2) > 0
+    lv = np.where(m, np.where(fbm(14, 86) > 0.55, 5, 6), lv)
     save("rock_top", paint(lv, p), sheet)
 
 

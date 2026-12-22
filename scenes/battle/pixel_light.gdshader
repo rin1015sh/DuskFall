@@ -44,6 +44,11 @@ uniform int dyn_n = 0;
 uniform vec4 lamp_pos[16];
 uniform vec4 lamp_col[16];
 uniform int lamp_n = 0;
+// 공기(2026-12-22 그래픽 전면 개선 B): 낮은 안개(mist = 안개 윗높이, 두께, 세기, 흐름 속도)와 먼 쪽(화면 위) 옅은 김(haze)
+uniform vec4 mist = vec4(0.0);
+uniform vec3 mist_col = vec3(0.62, 0.72, 0.76);
+uniform float haze = 0.0;
+uniform float roof_lv = 1.0;  // 바깥 빛 단계(맵 기본 — 지붕 면이 쓴다)
 uniform float normal_k = 1.0;  // 면 방향 빛 세기(0 = 끔, 비교 --normal_light=0)
 // 빛 2단계(2026-12-12): 맞닿은 그림자(ao_k — 벽 밑·발밑·소품 밑 접지 어둠), 반사광(bounce_k — 빛 받은 바닥이 옆 벽·인형을 비춤)
 uniform float ao_k = 0.55;
@@ -68,6 +73,11 @@ float vnoise(vec2 q) {
 	vec2 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(hash2(i), hash2(i + vec2(1, 0)), f.x), mix(hash2(i + vec2(0, 1)), hash2(i + vec2(1, 1)), f.x), f.y);
+}
+
+// 칸 네모로 찍힌 빛 단계·그늘 구역의 가장자리를 흩뜨린다(반 칸 안쪽 — 어느 칸이 어두운지는 그대로 읽힌다)
+vec2 ragged(vec2 p) {
+	return p + (vec2(vnoise(p * 0.8 + 3.7), vnoise(p * 0.8 + 51.3)) - 0.5) * 0.9 + (vec2(vnoise(p * 2.9 + 9.1), vnoise(p * 2.9 + 77.7)) - 0.5) * 0.35;
 }
 
 // 그늘 얼룩: 0 = 햇빛, 0.5 = 옅은 그늘, 1 = 그늘 (큰 덩어리 + 가장자리를 흔드는 작은 잡음)
@@ -177,10 +187,17 @@ void fragment() {
 		vec3 w = (INV_VIEW_MATRIX * v).xyz;
 		vec2 p = (floor(w.xz * dot_px) + 0.5) / dot_px;
 		vec2 uv = (p - l_origin) / l_size;
-		vec3 inf = texture(info_tex, uv).rgb;
+		vec3 inf = texture(info_tex, (ragged(p) - l_origin) / l_size).rgb;
 		// 빛 단계 색 틀기도 칸 경계가 안 보이게 반 칸 둘레 평균
 		float lv_s = (inf.r * 2.0 + texture(info_tex, (p + vec2(0.5, 0.0) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.5, 0.0) - l_origin) / l_size).r
 			+ texture(info_tex, (p + vec2(0.0, 0.5) - l_origin) / l_size).r + texture(info_tex, (p - vec2(0.0, 0.5) - l_origin) / l_size).r) / 6.0;
+		// 지붕(건물 층): 방 안의 빛 단계·등불이 아니라 바깥 빛을 받는다 — info.g = 지붕 덮인 칸의 벽 높이/32
+		float roof_y = texture(info_tex, uv).g * 32.0;
+		bool on_roof = roof_y > 0.05 && w.y > roof_y + 0.08;
+		if (on_roof) {
+			lv_s = roof_lv;
+			inf.b = roof_lv;
+		}
 		vec3 dirs = vec3(0.0);  // x·y = 무게 곱한 합, z = 무게 합
 		vec3 nrm = vec3(0.0, 1.0, 0.0);
 		if ((lamp_n > 0 && normal_k > 0.0) || ao_k > 0.0 || bounce_k > 0.0) {
@@ -201,11 +218,11 @@ void fragment() {
 		if (mode == 0) {
 			float lv = lv_s;
 			vec3 tint = lv > 0.5 ? mix(dusk, warm, (lv - 0.5) * 2.0) : mix(night, dusk, lv * 2.0);
-			float sg = texture(shadow_tex, uv).r;
+			float sg = on_roof ? 1.0 : texture(shadow_tex, uv).r;
 			float sh = smoothstep(0.15, 0.85, sg);  // 그림자 가장자리 부드럽게(전: 두 단계 — 2026-12-12)
 			outc = tint * mix(shade, vec3(1.0), sh);
 			// 광원을 등진 면은 어둡게 — 광원 빛이 닿는 곳만(기본 빛이 밝은 맵에선 약하게)
-			vec3 gs0 = glow_soft(p);
+			vec3 gs0 = on_roof ? vec3(0.0) : glow_soft(p);
 			float gi0 = max(max(gs0.r, gs0.g), gs0.b);
 			outc *= mix(1.0, dmul, dk * smoothstep(0.02, 0.25, gi0) * (1.0 - 0.7 * inf.b));
 			if (ao_k > 0.0) {
@@ -238,7 +255,7 @@ void fragment() {
 					outc += dyn_col[k].rgb * band * 0.4 * (1.0 - 0.8 * inf.b);  // 밝은 맵에선 은은하게(빛 웅덩이와 같다)
 				}
 			}
-			vec3 g = glow_soft(p);
+			vec3 g = on_roof ? vec3(0.0) : glow_soft(p);
 			float i = max(max(g.r, g.g), g.b);
 			if (i > 0.005) {
 				float fl = 1.0 + 0.08 * sin(TIME * 7.3 + p.x * 2.1) * sin(TIME * 4.1 + p.y * 1.7);  // 일렁임
@@ -247,6 +264,14 @@ void fragment() {
 				// 맵 기본 빛(광원 뺀)이 밝은 곳에서는 약하게, 어두운 곳일수록 빛 웅덩이가 산다
 				outc += g / i * e * dir * glow_gain * (1.0 - 0.75 * inf.b);
 			}
+			if (mist.z > 0.0) {
+				vec2 q = p / 7.0 + vec2(TIME * mist.w, TIME * mist.w * 0.35);
+				float f = vnoise(q) * 0.62 + vnoise(q * 2.3 + vec2(5.1, 8.7) - TIME * mist.w * 0.8) * 0.38;
+				float low = 1.0 - smoothstep(mist.x, mist.x + max(mist.y, 0.1), w.y);
+				float a = smoothstep(0.38, 0.8, f) * low * mist.z;
+				outc += mist_col * floor(a * 12.0 + 0.5) / 12.0 * (0.35 + 0.65 * lv_s);
+			}
+			outc += mist_col * haze * smoothstep(0.38, 0.0, suv.y) * (0.25 + 0.75 * lv_s);
 			// 반사광: 세운 면(벽·인형·소품)은 앞쪽 0.7칸 바닥이 받은 광원 빛을 바닥 색으로 조금 되받는다
 			float side = 1.0 - smoothstep(0.88, 0.96, nrm.y);  // 바닥이 아닌 면(벽·세운 그림)
 			if (bounce_k > 0.0 && side > 0.25) {

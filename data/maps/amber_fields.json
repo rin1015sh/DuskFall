@@ -3888,6 +3888,16 @@
    "stone",
    "wood"
   ],
+  "buildings": [
+   {"note_ko": "물방앗간(새 피난처)", "rect": [28, 104, 36, 112], "style": "mill", "roof": {"type": "ns", "key": "shingle", "rise": 0.72, "holes": [[34.6, 106.2, 1.1]], "chimneys": [[30.2, 107.0]]}},
+   {"note_ko": "출장 수도원 예배당", "rect": [14, 37, 24, 44], "style": "chapel", "roof": {"type": "ew", "key": "slate", "rise": 0.85, "cross": [[19.5, 3.6]], "turret": [22.6, 40.6, 0.6, 1.7]}},
+   {"note_ko": "고요골 집 — 초가, 앞 박공", "rect": [63, 104, 70, 110], "style": "cottage", "lit": true, "roof": {"type": "ew", "key": "thatch", "rise": 0.72, "chimneys": [[69.4, 106.0]], "dormers": [68.4]}},
+   {"note_ko": "고요골 집 — 긴 박공 너와", "rect": [74, 103, 81, 109], "style": "cottage", "roof": {"type": "ns", "key": "shingle", "rise": 0.78, "chimneys": [[80.4, 105.0]]}},
+   {"note_ko": "고요골 집 — 붉은 기와, 지붕창", "rect": [88, 104, 95, 110], "style": "cottage", "lit": true, "roof": {"type": "ew", "key": "tile", "rise": 0.6, "chimneys": [[94.4, 106.4]], "dormers": [89.8, 93.6]}},
+   {"note_ko": "고요골 집 — 초가 박공", "rect": [63, 116, 70, 122], "style": "cottage", "roof": {"type": "ns", "key": "thatch", "rise": 0.75, "chimneys": [[69.0, 118.0]]}},
+   {"note_ko": "고요골 집 — 너와, 앞 박공", "rect": [88, 116, 96, 122], "style": "cottage", "lit": true, "roof": {"type": "ew", "key": "shingle", "rise": 0.68, "cross": [[94.0, 3.4]], "chimneys": [[95.4, 118.6]], "holes": [[90.3, 120.6, 0.9]]}},
+   {"note_ko": "고요골 집 — 초가 낮은 집", "rect": [76, 118, 83, 124], "style": "cottage", "roof": {"type": "ew", "key": "thatch", "rise": 0.6, "chimneys": [[82.4, 120.6]]}}
+  ],
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",

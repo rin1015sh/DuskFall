@@ -11,6 +11,8 @@ uniform vec3 pal_lab[128];
 uniform float dither = 0.06;  // 밝기 흔들림 폭(Oklab L)
 uniform ivec2 origin_px = ivec2(0);
 // 줄여 그리면 가는 먹선이 평균에 묻혀 흐려 보이므로 대비·채도를 조금 올린다
+uniform float exposure = 1.0;  // 노출(2026-12-22 — 밝은 맵도 가운데 밝기가 60/255라 형태가 묻혔다). 밝은 쪽은 어깨로 눌러 불·창이 안 날아간다
+uniform float split_k = 0.0;   // 명암 색 나누기: 어두운 쪽 서늘·밝은 쪽 따뜻(세기)
 uniform float contrast = 1.1;
 uniform float saturation = 1.12;
 // 해질녘 보정(2026-11-30, ART_DIRECTION 1.3·1.4 — 맵 art.time, map_view._grade_strength): 채도를 낮추고
@@ -84,7 +86,16 @@ void fragment() {
 		}
 		c += acc / wsum * bloom_k;
 	}
+	if (exposure != 1.0) {
+		vec3 e = c * exposure;
+		c = mix(e, 1.0 - exp(-e * 1.15), smoothstep(0.45, 1.0, max(max(e.r, e.g), e.b)));
+	}
 	float y = dot(c, vec3(0.299, 0.587, 0.114));
+	if (split_k > 0.0) {
+		vec3 cool = vec3(0.9, 1.0, 1.12);
+		vec3 warmc = vec3(1.09, 1.01, 0.86);
+		c *= mix(vec3(1.0), mix(cool, warmc, smoothstep(0.14, 0.5, y)), split_k);
+	}
 	c = mix(vec3(y), c, saturation);
 	c = (c - 0.45) * contrast + 0.45;
 	if (grade > 0.0) {

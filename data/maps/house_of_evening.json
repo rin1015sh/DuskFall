@@ -3099,6 +3099,11 @@
    "stone",
    "wood"
   ],
+  "buildings": [
+   {"note_ko": "저녁의 집 예배당", "rect": [65, 59, 97, 76], "style": "abbey", "lit": true, "roof": {"type": "ew", "key": "slate", "rise": 0.6, "cross": [[81.5, 7.0]], "turret": [81.5, 67.0, 1.0, 2.6]}},
+   {"note_ko": "원장 회관", "rect": [103, 59, 123, 87], "style": "abbey", "lit": true, "roof": {"type": "ns", "key": "slate", "rise": 0.55, "chimneys": [[106.0, 70.0], [120.0, 78.0]]}},
+   {"note_ko": "숙소·부엌", "rect": [103, 91, 123, 117], "style": "abbey", "roof": {"type": "ns", "key": "tile", "rise": 0.5, "chimneys": [[107.0, 98.0], [119.0, 108.0]], "holes": [[116.0, 103.0, 1.6]]}}
+  ],
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",

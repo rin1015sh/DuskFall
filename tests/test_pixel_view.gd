@@ -107,24 +107,33 @@ func test_surround_fade() -> void:
 						assert_true(kit.variants(String(row[0])).has(v), "%s.%s" % [row[0], v])
 
 
-## 바람 흔들림은 걷어 냈다(2026-12-01): 나무·덤불·풀 판에 흔들림 재질이 붙지 않는다(도트 그림이어도).
-func test_no_wind_sway() -> void:
+## 약한 바람(2026-12-22 — 2026-12-01에 걷어 낸 '잎마다 밀기' 대신): 적힌 식생·천만, 꼭대기가 많아야 2도트. 돌·가구·건축은 움직이지 않는다.
+func test_soft_wind() -> void:
 	var Kit3D := preload("res://scenes/kit/kit3d.gd")
 	var DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
-	var DK: Variant = DungeonKit
-	var old_dir: String = DK.art_dir
-	for dir: String in ["", "res://assets/pixel_kit"]:
-		DK.art_dir = dir
-		var kit: RefCounted = DungeonKit.open()
-		for id: String in ["bush", "tree_broadleaf", "tree_pine"]:
-			var n: Node3D = Kit3D.make(kit, id, "a")
-			var sp: Variant = n.get_meta("sprite", null)
-			# 서 있는 판 재질은 판 셰이더(prop.gdshader — 키트 색 맞춤, 2026-12-20)뿐: 흔들림 없음
-			var mo: Variant = (sp as Sprite3D).material_override if sp is Sprite3D else null
-			assert_true(sp is Sprite3D and (mo == null or ((mo as ShaderMaterial).shader == Kit3D.PROP_SHADER and not (mo as ShaderMaterial).shader.code.contains("TIME"))), "%s 흔들림 없음(%s)" % [id, dir])
-			n.free()
-	DK.art_dir = old_dir
-	assert_false(ResourceLoader.exists("res://scenes/kit/sway.gdshader"), "흔들림 셰이더 없음")
+	var kit: RefCounted = DungeonKit.open()
+	for id: String in Kit3D.SWAY:
+		assert_true(float(Kit3D.SWAY[id]) > 0.0 and float(Kit3D.SWAY[id]) <= 2.0, "%s 1~2도트" % id)
+	for row: Array in [["bush", 1.0], ["tree_pine", 1.0], ["boulder_mossy", 0.0], ["pillar", 0.0], ["barrel", 0.0]]:
+		var n: Node3D = Kit3D.make(kit, row[0])
+		var sp: Sprite3D = n.get_meta("sprite")
+		var m := sp.material_override as ShaderMaterial
+		assert_near(float(m.get_shader_parameter("sway")), row[1], 0.001, "%s 흔들림 세기" % row[0])
+		n.free()
+	# 묶음도 같은 세기를 인스턴스마다 나른다
+	var h: Node3D = Kit3D.make(kit, "bush", "a")
+	var plan := Kit3D.batch_plan([h], 16)
+	var found := 0.0
+	for g: Dictionary in plan["groups"]:
+		for it: Array in g["items"]:
+			found = maxf(found, float(it[5]))
+	assert_near(found, 1.0, 0.001, "묶음 흔들림")
+	h.free()
+	Kit3D.wind = false
+	h = Kit3D.make(kit, "bush", "a")
+	assert_near(float(((h.get_meta("sprite") as Sprite3D).material_override as ShaderMaterial).get_shader_parameter("sway")), 0.0, 0.001, "바람 끔")
+	Kit3D.wind = true
+	h.free()
 
 
 ## 키트 판 색 맞춤(2026-12-20): 서 있는 판은 판 셰이더(kit_tone 포함), 화면 마감 ruin은 어두운 쪽을 들어 올림, dusk는 그대로

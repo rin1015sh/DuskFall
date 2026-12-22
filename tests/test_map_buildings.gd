@@ -1,0 +1,109 @@
+extends "res://tests/test_case.gd"
+## 건물 층(맵 art.buildings, scenes/battle/map_buildings.gd — 2026-12-22): 그림만 집으로, 규칙 칸은 그대로. 지붕은 다가가면 걷힌다.
+
+const MapView := preload("res://scenes/battle/map_view.gd")
+const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
+const Style := preload("res://scenes/battle/building_styles.gd")
+const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
+const MapAir := preload("res://scenes/battle/map_air.gd")
+
+const MAPS := ["amber_fields", "vartan_march", "house_of_evening", "ashbrook_vale", "fallen_watch", "sunken_ruin", "ember_road", "camp"]
+const ROWS := ["..........", ".#######..", ".#.....#..", ".#.....#..", ".#.....#..", ".###.###..", "..........", ".........."]
+
+
+func _view(style := "cottage") -> Array:
+	var g := make_grid(ROWS, "grass")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "buildings": [
+		{"rect": [1, 1, 7, 5], "style": style, "lit": true, "roof": {"type": "ew", "key": "slate", "rise": 0.6, "chimneys": [[5.0, 3.0]]}}]}})
+	return [g, view]
+
+
+## 규칙은 안 바뀐다: 벽 칸은 그대로 막히고 방 안·문은 걸을 수 있다. 맡은 벽은 돌 상자로 또 그리지 않는다.
+func test_rules_untouched() -> void:
+	var plain := make_grid(ROWS, "grass")
+	var gv := _view()
+	var g: Node = gv[0]
+	for c: Vector2i in plain.all_cells():
+		assert_eq(g.has_flag(c, "wall"), plain.has_flag(c, "wall"), "벽 %s" % c)
+		assert_eq(g.height(c), plain.height(c), "높이 %s" % c)
+	var b: RefCounted = gv[1].bld_b
+	assert_true(b.owns(Vector2i(1, 1)) and not b.owns(Vector2i(4, 5)), "벽 칸만 맡는다(문은 아님)")
+	assert_true(b.roofed(Vector2i(3, 3)) and not b.roofed(Vector2i(0, 0)), "지붕 덮인 방")
+	assert_eq(b.floor_key(Vector2i(3, 3)), "floorboard", "마루")
+	assert_eq(b.smokes.size(), 1, "불 땐 집 굴뚝 연기 자리")
+	for ch: Vector2i in gv[1]._chunks:
+		assert_false((gv[1]._chunks[ch] as Dictionary).has("rt_masonry"), "돌 상자 벽 없음")
+
+
+## 파티가 들어가거나 마우스를 올리면 지붕·앞벽이 걷히고, 떠나면 닫힌다. 고르기 광선용 벽 높이도 따라간다.
+func test_roof_opens() -> void:
+	var gv := _view()
+	var b: RefCounted = gv[1].bld_b
+	var out := Vector2i(-1, -1)
+	b.update(1.0, [Vector2i(9, 7)], out)
+	assert_near(b.list[0]["fade"], 1.0, 0.001, "닫힘")
+	var closed: float = gv[0].get_meta("wall_vis")[Vector2i(2, 5)]
+	b.update(1.0, [Vector2i(3, 3)], out)
+	assert_near(b.list[0]["fade"], 0.0, 0.001, "안에 들어가면 걷힘")
+	assert_true(gv[0].get_meta("wall_vis")[Vector2i(2, 5)] < closed, "앞벽 낮아짐")
+	b.update(2.0, [Vector2i(9, 7)], out)
+	b.update(1.0, [Vector2i(9, 7)], out)
+	assert_near(b.list[0]["fade"], 1.0, 0.001, "나가면 다시 닫힘")
+	b.update(1.0, [], Vector2i(4, 3))
+	assert_near(b.list[0]["fade"], 0.0, 0.001, "마우스를 올려도 걷힘")
+
+
+## 모든 양식이 그려지고, 양식이 쓰는 재질 그림이 다 있다.
+func test_styles_and_textures() -> void:
+	var keys := TerrainRuin.mat_keys()
+	for id: String in Style.STYLES:
+		var st: Dictionary = Style.STYLES[id]
+		for k: String in ["wall", "inner", "trim", "cap", "plinth", "gable", "floor"]:
+			if String(st.get(k, "")) != "":
+				assert_true(keys.has(String(st[k])), "%s.%s 재질 %s" % [id, k, st[k]])
+		var gv := _view(id)
+		assert_true(gv[1].bld_b.list[0]["mats"].size() > 0, "%s 그림" % id)
+
+
+## 맵 데이터: 건물 네모는 맵 안, 네 귀퉁이가 벽, 안에 걸을 수 있는 칸, 바깥으로 난 문이 있다.
+func test_map_data() -> void:
+	for id: String in ["amber_fields", "vartan_march", "house_of_evening"]:
+		var g := _grid_of(id)
+		var art: Dictionary = RulesDB.get_entry("map", id).get("art", {})
+		assert_true((art.get("buildings", []) as Array).size() > 0, id)
+		for d: Dictionary in art["buildings"]:
+			var r: Array = d["rect"]
+			var doors := 0
+			var room := 0
+			assert_true(Style.STYLES.has(d["style"]), "%s 양식" % id)
+			for y in range(int(r[1]), int(r[3]) + 1):
+				for x in range(int(r[0]), int(r[2]) + 1):
+					var c := Vector2i(x, y)
+					assert_true(g.in_bounds(c), "%s %s 맵 안" % [id, c])
+					var rim: bool = x == int(r[0]) or x == int(r[2]) or y == int(r[1]) or y == int(r[3])
+					if not g.has_flag(c, "wall"):
+						room += 1
+						doors += 1 if rim else 0
+			for c: Vector2i in [Vector2i(int(r[0]), int(r[1])), Vector2i(int(r[2]), int(r[3]))]:
+				assert_true(g.has_flag(c, "wall"), "%s 귀퉁이 벽 %s" % [id, c])
+			assert_true(room > 0 and doors > 0, "%s %s 방·문" % [id, d["note_ko"]])
+
+
+func _grid_of(id: String) -> Node:
+	var b := WorldBuilder.build(id, {})
+	for n: Node in b.get("nodes", []):
+		own(n)
+	return own(b["world"]["grid"])
+
+
+## 공기: 종류는 모두 아는 것, 끌 수 있다.
+func test_air_config() -> void:
+	for id: String in MAPS:
+		for m: Array in MapAir.config(RulesDB.get_entry("map", id)).get("motes", []):
+			assert_true(MapAir.KINDS.has(m[0]), "%s 티끌 %s" % [id, m[0]])
+	assert_true(MapAir.config({"art": {"air": false}}).is_empty(), "끔")

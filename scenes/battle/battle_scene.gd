@@ -14,6 +14,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const MapView := preload("res://scenes/battle/map_view.gd")
 const ScreenLook := preload("res://scenes/battle/screen_look.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
+const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const PIXEL_KIT_DIR := "res://assets/pixel_kit"
 const ActorView := preload("res://scenes/battle/actor_view.gd")
 const InputRouter := preload("res://scenes/battle/input_router.gd")
@@ -464,11 +465,27 @@ func _setup_pixel() -> void:
 	pixel.setup(camera)
 	# 도트 화면이면 키트 그림도 도트 변환본(assets/pixel_kit — tools/pixelize_kit.py), --pixel_art=0이면 원본 그대로
 	DungeonKit.art_dir = PIXEL_KIT_DIR if pixel.scale_px > 0 and args.get("pixel_art", "1") != "0" else ""
+	Kit3D.wind = str(args.get("wind", "1")) != "0"  # --wind=0: 바람 끔(비교·캡처용)
 	MapView.art_dots = 32.0 if DungeonKit.art_dir != "" else 0.0
 	# 캐릭터 도트 그림(컷아웃 뼈대를 도트 해상도로, 3단 음영): 도트 화면 기본, --pixel_chars=0이면 매끈한 그림
 	preload("res://scenes/battle/cutout_rig.gd").pixel = pixel.scale_px > 0 and args.get("pixel_chars", "1") != "0"
 	# 간이 3D 인형(위에서 본 입체 캐릭터, doll_rig.gd): 도트 캐릭터 기본, --doll=0이면 옛 컷아웃 평면 그림
 	preload("res://scenes/battle/doll_rig.gd").enabled = args.get("doll", "1") != "0"
+
+
+## 지붕 걷기(map_buildings): 파티 편, 전투 중이면 싸우는 이 모두의 칸 + 마우스 칸
+var _roof_hover := Vector2i(-1, -1)
+func _update_roofs(delta: float) -> void:
+	var who: Array = []
+	var fight: bool = world["turns"].in_combat
+	for c: Node in views.keys():
+		if not c.dead and (c.team == "party" or fight and views[c].visible):
+			who.append(world["grid"].cell_of(c))
+	map_view.bld_b.forced = str(args.get("roofs", ""))  # 캡처용 --roofs=open·closed
+	var m := get_viewport().get_mouse_position()
+	if _frames % 6 == 0 and not args.has("shot"):  # 칸 고르기 광선은 가끔만
+		_roof_hover = V.pick(world["grid"], camera.project_ray_origin(m), camera.project_ray_normal(m))
+	map_view.bld_b.update(delta, who, _roof_hover)
 
 
 ## 화면 점 → 칸(카메라 광선이 처음 닿는 칸 기둥)
@@ -711,6 +728,10 @@ func _process(delta: float) -> void:
 		if not c.dead and c.team == "party":
 			occ.append(views[c].occlusion_info())
 	map_view.update_occlusion(occ)
+	if map_view.bld_b != null:
+		_update_roofs(delta)
+	if map_view.air_b != null:
+		map_view.air_b.update(delta, cam_target)
 	_frames += 1
 	if args.has("hover") and _frames == int(args.get("frames", "30")) - 3:
 		# 캡처용: --hover=x,y 칸에 마우스를 올린 것처럼 미리보기(대상 막대·확률), --mode=act:attack 등

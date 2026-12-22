@@ -20,6 +20,8 @@ uniform float shade_min = 0.5;
 uniform float top_gain = 1.08;
 uniform bool relief = false;      // 바위 면 둔덕(2026-12-20 최적화 — 그물 대신 화소마다): UV.x = 평면 번호
 uniform float gain = 1.0;        // 재질 밝기(잎 판 — 견본의 밝은 녹슨 잎)   // 해 받는 윗면(바닥)을 조금 밝게 — 견본 6의 밝은 판석
+uniform float glow = 0.0;       // 제 빛(불 켜진 창) — 어둠을 덜 탄다
+uniform float fade = 1.0;        // 걷히는 지붕(map_buildings): 1 = 다 보임, 0 = 없음 — 4×4 점무늬로 사라진다
 uniform bool cutaway = false;
 uniform vec4 actors[24];
 uniform int actor_count = 0;
@@ -101,6 +103,11 @@ void fragment() {
 	if (view_clipped((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) {
 		discard;
 	}
+	if (fade < 0.999) {
+		ivec2 q4 = ivec2(mod(floor(FRAGCOORD.xy), 4.0));
+		int m4[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+		if ((float(m4[q4.y * 4 + q4.x]) + 0.5) / 16.0 > fade) discard;
+	}
 	vec3 n = normalize(wnrm);
 	if (!FRONT_FACING) {
 		n = -n;  // 뒷면이 보이는 면(모서리 깎기로 꺾인 바위 기둥 등) — 보이는 쪽 법선으로 음영(안 그러면 등진 면이라 검은 판)
@@ -148,7 +155,11 @@ void fragment() {
 	}
 	if (dark_on) {
 		vec2 q = wpos.xz + (an.y < 0.6 ? n.xz * 0.5 : vec2(0.0));
-		col *= texture(dark_tex, q / dark_size).r;
+		if (an.y >= 0.6) {
+			// 그늘 구역의 네모 가장자리를 흩뜨린다(pixel_light ragged와 같은 자리값)
+			q += (vec2(vnoise(q * 0.8 + 3.7), vnoise(q * 0.8 + 51.3)) - 0.5) * 0.9 + (vec2(vnoise(q * 2.9 + 9.1), vnoise(q * 2.9 + 77.7)) - 0.5) * 0.35;
+		}
+		col *= mix(texture(dark_tex, q / dark_size).r, 1.0, glow);
 	}
 	ALBEDO = col;
 	if (cutaway && an.y < 0.6) {

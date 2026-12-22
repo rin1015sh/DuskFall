@@ -13,7 +13,7 @@ const LOOKS := {
 		"outline": false,  # 2026-12-20 사용자: 선 빼기(외곽선이 사물을 붕 띄움 — 명암·발밑 그림자로 구분)
 		"grade": 0.0,
 		"kit_tone": Vector4(1.0, 0.6, 1.05, 0.0),  # 키트 판 색 맞춤(밝기·감마·채도 — kit_tone.gdshaderinc, 2026-12-20)
-		"post": {"pull_k": 0.42, "snap_k": 0.0, "contrast": 1.04, "saturation": 1.0, "bloom_k": 0.3},
+		"post": {"pull_k": 0.42, "snap_k": 0.0, "contrast": 1.08, "saturation": 1.04, "exposure": 1.3, "split_k": 0.6, "bloom_k": 0.3},
 		"pull_palette": RUIN_PALETTE,
 		"light": {"shade": Vector3(0.5, 0.58, 0.62), "shade_ao": Vector3(0.5, 0.56, 0.6), "bounce_tint": Vector3(0.72, 0.74, 0.64),
 			"warm": Vector3(1.0, 0.98, 0.94), "dusk": Vector3(0.9, 0.94, 0.98), "vignette": 0.32,

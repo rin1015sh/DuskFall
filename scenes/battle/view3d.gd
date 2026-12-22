@@ -79,6 +79,8 @@ static func wall_base(grid: Node, c: Vector2i) -> float:
 ## 칸 윗면 높이(유닛). 벽은 보이는 꼭대기(서는 바닥 + 벽 높이).
 static func cell_top(grid: Node, c: Vector2i) -> float:
 	if grid.has_flag(c, "wall"):
+		if grid.has_meta("wall_vis") and (grid.get_meta("wall_vis") as Dictionary).has(c):
+			return grid.get_meta("wall_vis")[c]  # 건물 층이 그리는 벽(map_buildings — 지붕을 걷으면 앞벽이 낮다)
 		return wall_base(grid, c) + (LOW_WALL_H if is_low_wall(grid, c) else WALL_H)
 	return float(grid.height(c))
 

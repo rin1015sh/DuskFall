@@ -14,12 +14,14 @@ const Contour := preload("res://scenes/battle/ruin_contour.gd")
 const TEX_DIR := "res://assets/ruin_tex/"
 const S := 3
 const OUT_DROP := 4.0
-const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand"]
+const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand", "floorboard", "paver", "mosaic", "furrow", "gravel_road"]
+const BUILD_KEYS: Array[String] = ["plaster", "plaster_in", "planks", "timber", "brick", "sandstone", "whitestone", "thatch", "shingle", "slate", "tile", "glass", "glass_lit"]  # 건물 층(map_buildings — tools/art/make_building_textures.py)
+const ROOF_KEYS: Array[String] = ["thatch", "shingle", "slate", "tile"]  # 그물 UV로 까는 지붕
 const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_thicket": "grass", "ground_hardpan": "grass_dry",
-	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "flag",
-	"floor_old": "flag", "room_wood": "flag", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
-	"street_gravel": "rock_top", "ground_forest": "moss", "ground_redsoil": "dirt", "floor_stained": "flag", "floor_cracked": "flag"}
-const BUILT := ["flag", "cobble"]
+	"floor_dirt": "dirt", "ground_mud": "dirt", "ground_ash": "dirt", "floor_cobble": "cobble", "floor_flag": "flag", "floor_brick": "paver",
+	"floor_old": "flag", "room_wood": "floorboard", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
+	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "floor_stained": "flag", "floor_cracked": "flag"}
+const BUILT := ["flag", "cobble", "paver", "mosaic", "floorboard"]
 const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
 
@@ -70,7 +72,8 @@ static func mat_keys() -> Array[String]:
 	for k: String in TOP_KEYS:
 		out.append(k)
 		out.append(k + "_blend")
-	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern"])
+	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern", "iron"])
+	out.append_array(BUILD_KEYS)
 	return out
 
 
@@ -83,7 +86,10 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter("tex", tex)
 	m.set_shader_parameter("tex_units", maxf(1.0, tex.get_width() / 32.0))  # 32도트 = 1칸(바닥 256 = 8칸, 2026-12-19)
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
-	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS else 0)
+	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS or base in ROOF_KEYS else 0)
+	if base == "glass_lit":
+		m.set_shader_parameter("sun_k", 0.0)
+		m.set_shader_parameter("glow", 0.75)
 	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "ashlar", "block_top", "carved"])
 	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else (1.2 if base == "rock" else 1.0))  # 바위 면(2026-12-22): 1.0은 절벽이 검은 띠로 뭉쳤다
 	m.set_shader_parameter("relief", base == "rock")  # 바위 면 둔덕 음영(셰이더 — UV.x 평면 번호)
@@ -197,6 +203,8 @@ func top_key(c: Vector2i) -> String:
 		k = _under[c][1]
 	elif not grid.in_bounds(c):
 		k = "grass"
+	elif mv.bld_b != null and mv.bld_b.floor_key(c) != "":
+		k = mv.bld_b.floor_key(c)
 	elif grid.has_flag(c, "wall"):
 		k = "moss" if is_rock(c) and int(_rock_d[c]) >= 2 else "rock_top"
 	else:
@@ -241,8 +249,8 @@ func build_chunk(rect: Rect2i) -> Dictionary:
 	for cy in range(rect.position.y, rect.end.y):
 		for cx in range(rect.position.x, rect.end.x):
 			var c := Vector2i(cx, cy)
-			if _skip(c):
-				continue
+			if _skip(c) or mv.bld_b != null and mv.bld_b.owns(c):
+				continue  # 건물 벽은 map_buildings가 그린다
 			if _stairs.has(c):
 				_stair(c)
 			else:
@@ -306,7 +314,7 @@ func _top(c: Vector2i) -> void:
 
 ## 재질 겹 순서: 위 겹(큰 수)만 맞닿은 변에서 덩이 모양으로 사라지고 아래 겹이 밑에서 이어진다 — 둘 다 사라지면
 ## 서로 밑깔개가 칸 경계에서 곧은 줄로 맞물렸다(2026-12-20)
-const LAYER_RANK := {"grass": 0, "sand": 0, "grass_dry": 1, "moss": 2, "dirt": 3, "rock_top": 4, "cobble": 5, "flag": 6}
+const LAYER_RANK := {"grass": 0, "sand": 0, "grass_dry": 1, "moss": 2, "furrow": 2, "dirt": 3, "gravel_road": 3, "rock_top": 4, "cobble": 5, "flag": 6, "paver": 6, "mosaic": 7, "floorboard": -1}  # 마루는 밖 흙이 문지방을 넘어 들어온다
 
 
 static func _rank(k: String) -> int:

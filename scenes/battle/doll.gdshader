@@ -15,9 +15,9 @@ uniform float pat_step = 1.6;
 uniform vec3 light_dir = vec3(-0.55, 0.75, 0.35);
 // 테두리 빛(2026-11-29 — 캐릭터가 바닥에서 읽히게): 화면 왼쪽 위 쪽 윤곽 가장자리에 따뜻한 빛 한 단(해 색). 0이면 끔.
 // 2026-12-19 유적 화풍: 캐릭터가 장면보다 떠 보여(사용자 '너무 밝다') 테두리 빛을 약하고 중립 색으로, 전체 밝기 bright로 누른다.
-uniform float rim = 0.3;
+uniform float rim = 0.42;
 uniform vec3 rim_col : source_color = vec3(0.92, 0.94, 0.9);
-uniform float bright = 0.76;
+uniform float bright = 0.84;
 
 varying vec3 wn;
 varying vec3 lp;

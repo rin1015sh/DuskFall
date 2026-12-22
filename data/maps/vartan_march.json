@@ -2982,6 +2982,9 @@
    "stone",
    "wood"
   ],
+  "buildings": [
+   {"note_ko": "바르탄 장원 본채", "rect": [56, 21, 80, 37], "style": "manor", "lit": true, "roof": {"type": "ew", "key": "slate", "rise": 0.55, "cross": [[60.5, 5.0], [76.5, 5.0]], "dormers": [66.0, 71.0], "chimneys": [[58.5, 26.0], [78.5, 26.0], [68.5, 28.5]]}}
+  ],
   "terrain": "ruin",
   "cliff_rock": "cave",
   "climb_art": "ladder",

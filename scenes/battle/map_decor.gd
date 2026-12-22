@@ -65,6 +65,8 @@ func _build_props() -> void:
 		if ruin and bool(p.get("scatter", false)) and String(p["id"]) in GROUND_DETAIL and mv.grid.in_bounds(cell) \
 				and mv._rand(cell, Vector2i(5, 5), 131) >= RUIN_OPEN_K and not _near_feature(cell, mv._floor_id(cell)):
 			continue  # 디테일 위계: 걷는 넓은 바닥 가운데 바닥 디테일은 솎는다
+		if mv.bld_b != null and String(p["id"]) in GROUND_DETAIL + ["road_patch"] and mv.bld_b.floor_key(cell) != "":
+			continue  # 마루 깐 방 안에는 잔풀·자갈이 없다
 		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0))})
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		mv.sorted.add_child(node)

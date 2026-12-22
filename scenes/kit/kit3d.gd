@@ -28,7 +28,12 @@ const FREE_DECALS := ["straw_scatter", "fallen_leaves", "papers", "food_scraps",
 	"scorch", "bottle_shards", "mud_stain", "handprints", "spill_stain", "wax_drips", "window_shards", "floor_debris", "scorch_mark", "cart_ruts", "road_patch"]
 
 ## opts: flip(false) · up(벽을 따라 올릴 칸 — 옛 make와 같다) · flat(층과 상관없이 눕힘) · playing(true) · scale(1.0)
-## (풀·잎·덤불 바람 흔들림은 2026-12-01 걷어 냈다 — 다시 만들 예정)
+## 약한 바람(2026-12-22): 꼭대기가 밀리는 도트 수 — 여기 적힌 것만 움직인다(prop.gdshader wind_dots). 끄기 --wind=0
+const SWAY := {"tuft": 1.0, "flowers": 1.0, "grass_tall": 2.0, "cattail": 2.0, "bush": 1.0, "fringe_grass": 1.0,
+	"tree_broadleaf": 1.0, "tree_russet": 1.0, "tree_pine": 1.0, "street_tree": 1.0, "clothesline": 1.0}
+static var wind := true
+
+
 static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictionary = {}) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = id
@@ -101,7 +106,10 @@ static func make(kit: RefCounted, id: String, variant: String = "", opts: Dictio
 	if GLOWING.has(id) and not flat:
 		_add_glow(sprite)
 	else:
-		_add_stand(sprite, no_line or flat, 1 if flat else 0)
+		var sw := float(SWAY.get(id, 0.0)) if wind and not flat else 0.0
+		if sw > 0.0:
+			sprite.set_meta("sway", sw)
+		_add_stand(sprite, no_line or flat, 1 if flat else 0, sw)
 	# 가운데 정렬한 판을 옮겨 원점(발) 픽셀이 노드 위치에 오게 한다
 	var cx := (o.x - w * 0.5) if flip else (w * 0.5 - o.x)
 	sprite.position = Vector3(cx, o.y - h * 0.5 + float(opts.get("up", 0.0)) * kit.px, 0.0) * ps
@@ -214,7 +222,7 @@ static func _add_glow(sp: SpriteBase3D) -> void:
 static var _never_shader: Shader
 
 
-static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0) -> void:
+static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0, sway: float = 0.0) -> void:
 	var tex: Texture2D = null
 	if sp is Sprite3D:
 		tex = (sp as Sprite3D).texture
@@ -227,7 +235,7 @@ static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0) -> void:
 	if tex == null:
 		return
 	var kind := "never" if no_line else "prepass"
-	var key := "stand:%d:%s:%d" % [tex.get_rid().get_id(), kind, prio]
+	var key := "stand:%d:%s:%d:%.1f" % [tex.get_rid().get_id(), kind, prio, sway]
 	if not _mats.has(key):
 		if _never_shader == null:
 			_never_shader = Shader.new()
@@ -235,6 +243,7 @@ static func _add_stand(sp: SpriteBase3D, no_line: bool, prio: int = 0) -> void:
 		var m := ShaderMaterial.new()
 		m.shader = _never_shader if no_line else PROP_SHADER
 		m.set_shader_parameter("texture_albedo", tex)
+		m.set_shader_parameter("sway", sway)
 		m.set_meta("stand_kind", kind)
 		m.render_priority = prio  # 눕힌 판(바닥 그림)은 바닥 위(1)
 		_mats[key] = m
@@ -286,14 +295,17 @@ static func _batch_shader(kind: String) -> Shader:
 	int fi = int(INSTANCE_CUSTOM.x + 0.5);
 	vec4 fr_b = frames[fi];
 	float fl_b = INSTANCE_CUSTOM.y;
+	SWAY_LINE
 	VERTEX.xy *= fr_b.zw * pixel_size;
 	UV = (fr_b.xy + vec2(fl_b > 0.5 ? 1.0 - UV.x : UV.x, UV.y) * fr_b.zw) / sheet_px;"""
 	var tbl := "uniform vec4 frames[%d];\nuniform float pixel_size = 0.03125;\n" % BATCH_TABLE
 	var code: String
 	if kind == "cast":
+		expand = expand.replace("SWAY_LINE", "")
 		code = CAST_SHADER.code.replace("uniform float strength = 0.3;", "uniform float strength = 0.3;\nuniform vec2 sheet_px = vec2(1.0);\n" + tbl)
 		code = code.replace("\t// BATCH_EXPAND", expand)
 	else:
+		expand = expand.replace("SWAY_LINE", "sw = INSTANCE_CUSTOM.z;")
 		code = PROP_SHADER.code
 		if kind == "never":
 			code = code.replace("depth_prepass_alpha", "depth_draw_never")
@@ -351,7 +363,7 @@ static func batch(holders: Array, parent: Node3D, chunk: int = 8, split_layers: 
 			var it: Array = items[i]
 			mm.set_instance_transform(i, it[1])
 			mm.set_instance_color(i, it[4])
-			mm.set_instance_custom_data(i, Color(float(it[2]), float(it[3]), 0.0, 0.0))
+			mm.set_instance_custom_data(i, Color(float(it[2]), float(it[3]), float(it[5]), 0.0))
 		var mi := MultiMeshInstance3D.new()
 		mi.name = "DecorBatch"
 		mi.multimesh = mm
@@ -374,7 +386,7 @@ static func batch_parts(h: Node3D) -> Array:
 			return []
 		var s := ch as Sprite3D
 		parts.append({"name": String(s.name), "info": info, "tex": s.texture, "local": s.transform, "flip": s.flip_h, "mod": s.modulate,
-			"lift": s.get_meta("foot_lift", Vector3.ZERO), "ps": s.pixel_size,
+			"lift": s.get_meta("foot_lift", Vector3.ZERO), "sway": float(s.get_meta("sway", 0.0)), "ps": s.pixel_size,
 			"prio": (s.material_override as ShaderMaterial).render_priority if s.material_override != null else s.render_priority})
 	return parts
 
@@ -385,7 +397,7 @@ static var _protos := {}
 
 
 static func batch_proto(kit: RefCounted, id: String, variant: String, flip: bool) -> Dictionary:
-	var key := "%d|%s|%s|%s|%.4f" % [kit.get_instance_id(), id, variant, flip, cast_strength]
+	var key := "%d|%s|%s|%s|%.4f|%s" % [kit.get_instance_id(), id, variant, flip, cast_strength, wind]
 	if _protos.has(key):
 		return _protos[key]
 	var h := make(kit, id, variant, {"flip": flip})
@@ -467,7 +479,7 @@ static func _plan_add(st: Dictionary, hxf: Transform3D, parts: Array, tint: Vari
 			if not groups.has(gkey):
 				groups[gkey] = {"tb": tb, "items": [], "aabb": AABB(xf.origin, Vector3.ZERO), "layers": cp[0]}
 			var g: Dictionary = groups[gkey]
-			g["items"].append([xf.origin.y * sin_p + xf.origin.z * cos_p, xf, int(tb["keys"][fkey]), 1.0 if pr["flip"] else 0.0, col])
+			g["items"].append([xf.origin.y * sin_p + xf.origin.z * cos_p, xf, int(tb["keys"][fkey]), 1.0 if pr["flip"] else 0.0, col, float(pr.get("sway", 0.0))])
 			var ab: AABB = g["aabb"]
 			for cx: float in [-1.0, 1.0]:
 				for cy: float in [-1.0, 1.0]:

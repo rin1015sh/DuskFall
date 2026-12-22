@@ -97,12 +97,16 @@ const MapSurround := preload("res://scenes/battle/map_surround.gd")
 const MapLight := preload("res://scenes/battle/map_light.gd")
 const MapSurfaces := preload("res://scenes/battle/map_surfaces.gd")
 const MapChunks := preload("res://scenes/battle/map_chunks.gd")
+const MapBuildings := preload("res://scenes/battle/map_buildings.gd")
+const MapAir := preload("res://scenes/battle/map_air.gd")
 const MapBridges := preload("res://scenes/battle/map_bridges.gd")
 var decor_b := MapDecor.new(self)  # 소품·그림자 얼룩·절벽 장식·사다리·흩뿌림 장식 쌓기와 장식 묶기.
 var surround_b := MapSurround.new(self)  # 맵 둘레(바깥 자연)·숲 지붕·폐허 장식.
 var light_b := MapLight.new(self)  # 빛 번짐·그림자 굽기·어둠 텍스처·칸 모서리 어둠.
 var surf_b := MapSurfaces.new(self)  # 표면·구름 그리기, 물 판 덩어리, 물 반사.
 var chunk_b := MapChunks.new(self)  # 지형 덩어리 그물(바닥·벽·절벽·턱 띠)과 칸 데이터 텍스처.
+var air_b: RefCounted  # 공기(티끌·불씨·연기 — build 끝에서)
+var bld_b: RefCounted  # 건물 층(art.buildings — 유적 지형 맵만, build에서 만든다)
 var bridge_b := MapBridges.new(self)  # 길 곡선을 따라 이어진 다리 판자 그물.
 ## 물을 나눈 표면 그림 층 소식: 반사 표면이 있는지·거울 높이(가장 많은 반사 칸의 바닥 높이) — battle_scene이 pixel_view로 넘긴다
 var reflect_on := false
@@ -245,6 +249,8 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 		ruin_t = TerrainRuin.new(self)
 		for k: String in TerrainRuin.mat_keys():
 			_mats["rt_" + k] = TerrainRuin.make_mat(k, RUIN_SHADER)
+		if not (art().get("buildings", []) as Array).is_empty():
+			bld_b = MapBuildings.new(self)
 		_mats["shade_veil"] = TerrainRuin.make_veil()  # 드리운 그늘 띠(풀 턱 밑 등 — rt_ 이름이 아니라 어둠 재질 목록에 안 들어감)
 	var rim_mat := StandardMaterial3D.new()
 	rim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -264,6 +270,8 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	decor_b._build_props()
 	bridge_b._build_bridges()
 	if ruin_t != null:
+		if bld_b != null:
+			bld_b.build(self)
 		RuinProps.new(self).build(self)  # 유적 건축(art.ruin_build — 다리 칸 판 높이도 여기서)
 	decor_b._batch_decor(real_sorted)
 	for n: Node in stage.get_children():
@@ -272,6 +280,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 	sorted = real_sorted
 	stage.free()
 	refresh()
+	air_b = MapAir.new(self)
 
 
 ## 움직이지 않는 장식(잔풀·꽃·돌멩이·둘레 나무·바위·벽 이끼 등 — 맵 소품이 아닌 것)을 덩어리마다 한 번에 그리게 묶는다(Kit3D.batch — 렉 줄이기, 그림은 같다).
@@ -516,6 +525,8 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 		_shadow_tex = ImageTexture.create_from_image(light_b._build_shadows(org, iw, ih))
 	lighting = {"glow": _l_glow_tex, "info": _l_info_tex, "shadow": _shadow_tex, "origin": org, "size": Vector2(cells)}
 	lighting["patch"] = _patch_strength()
+	lighting.merge(MapAir.light_params(map))
+	lighting["roof_lv"] = base
 	lighting["grade"] = _grade_strength()
 	lighting["elev"] = _elev if _elev.z > 0.0 else light_b.elev_from_grid()  # 블록 지형도 낮은 곳 어둡게(유적 화풍)
 	lighting_version += 1
@@ -536,7 +547,7 @@ var _shadow_tex: Texture2D
 
 func _info_cell(c: Vector2i, org: Vector2) -> void:
 	var o := (c - Vector2i(org)) * LIGHT_RES
-	_l_info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), Color(float(_light_lv[_ci(c)]) * 0.5, 0, float(grid.base_light(c)) * 0.5))
+	_l_info.fill_rect(Rect2i(o, Vector2i(LIGHT_RES, LIGHT_RES)), Color(float(_light_lv[_ci(c)]) * 0.5, bld_b.roof_y(c) / 32.0 if bld_b != null else 0.0, float(grid.base_light(c)) * 0.5))
 
 
 ## 수관 그늘: 나무(키트 id tree_*)마다 수관 크기 둥근 그늘을 칸당 CANOPY_RES 화소 그림에 모아 바닥 셰이더(맵·둘레)에 준다.

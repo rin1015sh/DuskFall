@@ -370,6 +370,10 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 			m.set_shader_parameter("l_size", d["size"])
 			m.set_shader_parameter("patch_k", float(d.get("patch", 0.0)))
 			m.set_shader_parameter("elev", d.get("elev", Vector3.ZERO))
+			m.set_shader_parameter("mist", d.get("mist", Vector4.ZERO))
+			m.set_shader_parameter("mist_col", d.get("mist_col", Vector3(0.62, 0.72, 0.76)))
+			m.set_shader_parameter("roof_lv", float(d.get("roof_lv", 1.0)))
+			m.set_shader_parameter("haze", float(d.get("haze", 0.0)))
 	if not d.is_empty() and _post != null:
 		_post.set_shader_parameter("grade", grade_override if grade_override >= 0.0 else float(d.get("grade", 0.0)))
 
