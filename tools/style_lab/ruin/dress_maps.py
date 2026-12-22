@@ -240,6 +240,15 @@ def amber(sn):
     for x, z, s_, leaf in [(60.5, 62.5, 1.1, "leaves_red"), (40.5, 82.5, 1.0, "leaves_green"), (140.5, 16.5, 1.1, "leaves_red"),
                            (150.5, 90.5, 1.0, "leaves_red"), (8.5, 70.5, 1.0, "leaves_green"), (120.5, 86.5, 1.05, "leaves_red")]:
         sn.put("tree", x, z, s=s_, leaf=leaf)
+    # 2차 동쪽 왕도(2026-12-22): 페란 부부의 무너진 쉼터, 언덕 비석, 성벽 안(못 들어감 — 막는 칸 더 필요 없음) 탑·나무
+    sn.put("wall_low", 127.5, 60.5, block=False, len=4.0)
+    sn.put("fallen", 131.5, 64.5, block=False, rot=0.4)
+    for x, z, h in [(127.5, 61.5, 1.7), (131.5, 61.5, 1.1)]:
+        sn.put("column", x, z, h=h, r=0.22, broken=True)
+    sn.put("stele", 156.5, 74.5, s=0.9, tilt=0.05)
+    sn.b += [{"kind": "tower", "x": 145.5, "z": 56.0, "h": 3.4, "s": 1.0}, {"kind": "tower", "x": 155.0, "z": 55.0, "h": 4.2, "s": 1.1},
+             {"kind": "tower", "x": 150.5, "z": 51.0, "h": 6.0, "s": 1.5}, {"kind": "statue", "x": 150.5, "z": 57.0, "s": 1.5},
+             {"kind": "tree", "x": 147.5, "z": 52.0, "s": 1.1, "leaf": "leaves_red"}, {"kind": "tree", "x": 153.8, "z": 58.2, "s": 0.9, "leaf": "leaves_red"}]
 
 
 def evening(sn):
@@ -273,7 +282,8 @@ DRESS = {"ashbrook_vale": ashbrook, "fallen_watch": fallen, "ember_road": ember,
 ENCLOSE = {
     "vartan_march": [dict(x0=50, y0=16, x1=86, y1=46, pier_every=7),  # 장원 돌담: 모서리 탑·버팀벽
                      dict(x0=130, y0=39, x1=146, y1=57, tower_h=3.0, towers=["ne", "sw"], pier_every=6, broken=0.7)],  # 버려진 초소
-    "amber_fields": [dict(x0=10, y0=34, x1=32, y1=52, tower_h=3.6, towers=["nw", "ne"], pier_every=6, broken=0.3)],  # 출장 수도원
+    "amber_fields": [dict(x0=10, y0=34, x1=32, y1=52, tower_h=3.6, towers=["nw", "ne"], pier_every=6, broken=0.3),  # 출장 수도원
+                     dict(x0=142, y0=47, x1=158, y1=60, tower_h=4.6, towers=["nw", "sw"], pier_every=5)],  # 칼레단 성벽
     "house_of_evening": [dict(x0=38, y0=58, x1=124, y1=118, pier_every=8)],  # 수도원 흰 담
     "ashbrook_vale": [dict(x0=16, y0=94, x1=46, y1=118, towers="none", pier_every=0)],  # 농가 돌담: 틈마다 돌무더기만
     "forest_ford": [dict(x0=8, y0=7, x1=21, y1=18, tower_h=3.0, towers=["nw"], pier_every=5, broken=1.0)],  # 무너진 옛 담

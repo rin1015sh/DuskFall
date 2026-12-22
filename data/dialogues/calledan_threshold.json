@@ -1,7 +1,7 @@
 {
   "schema": "dialogue_v1",
   "id": "calledan_threshold",
-  "note_ko": "[2-20] 칼레단 성문 — 3막 문턱. 되돌릴 수 없음 경고.",
+  "note_ko": "[2-20] 칼레단 성문 — 3막 문턱. 되돌릴 수 없음 경고. 2026-12-22: calledan 맵이 생길 때까지 넘기 선택지는 calledan_open 플래그로 잠금(켜는 곳 없음 — 맵을 만들 때 이 조건을 빼고 travel 효과를 단다).",
   "on_enter": {
     "map": "amber_fields",
     "zone": "calledan_gate",
@@ -31,9 +31,21 @@
             "en": "Enter."
           },
           "requires": [
-            "knows_wick"
+            "knows_wick",
+            "calledan_open"
           ],
           "goto": "cross"
+        },
+        {
+          "text": {
+            "ko": "문을 밀어 본다.",
+            "en": "Push the gate."
+          },
+          "requires": [
+            "knows_wick",
+            "!calledan_open"
+          ],
+          "goto": "shut"
         },
         {
           "text": {
@@ -56,6 +68,14 @@
           "flag": "act3_started"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "shut",
+      "text": {
+        "ko": "(두 짝 문은 꿈쩍도 하지 않는다. 틈으로 호박빛만 새어 나온다. 아직은 열리지 않는다. 저녁 들판에 남은 일을 마저 할 시간이 있다.)",
+        "en": "(The great doors don't budge. Only amber light seeps through the crack. They won't open yet. There is still time for what remains in the evening fields.)"
+      },
       "end": true
     },
     {

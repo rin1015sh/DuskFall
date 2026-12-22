@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 
 const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
 const Shadow := preload("res://scripts/rules/shadow.gd")
+const Dialogue := preload("res://scripts/rules/dialogue.gd")
 
 
 func _built(flags: Dictionary = {}) -> Dictionary:
@@ -64,3 +65,31 @@ func test_crater_wraiths_stand_in_shadow_and_shards_burst() -> void:
 	assert_false(Shadow.frozen_at(g, g.cell_of(a)), "들판 망령도 그림자 칸")
 	var shard: Dictionary = g.object_at(Vector2i(104, 44))
 	assert_eq(shard.get("burst", {}).get("damage_type", ""), "radiant", "해 조각은 깨지면 광휘 폭발")
+
+
+## 2차 동쪽 왕도(2026-12-22): 등불 길 → 성문은 걸어서 닿고 언덕(점등인)을 지난다. 윗길·도랑길은 정면과 다른 높이.
+func test_royal_road_climbs_through_hill_to_gate() -> void:
+	var w := _built()
+	var g: Node = w["grid"]
+	var hero := _by_id(w, "fighter")
+	var walk := func(a: Vector2i, b: Vector2i) -> Array:
+		g.move_creature(hero, a)
+		return g.find_path(hero, b).get("path", [])
+	var path: Array = walk.call(Vector2i(108, 75), Vector2i(150, 64))
+	assert_false(path.is_empty(), "성문 앞까지 걸어서 닿는다")
+	assert_true(path.any(func(c: Vector2i) -> bool: return "hill" in g.zones(c)), "언덕 구역을 지난다")
+	assert_true("calledan_gate" in g.zones(Vector2i(150, 64)))
+	assert_false(walk.call(Vector2i(122, 77), Vector2i(135, 70)).is_empty(), "윗길")
+	assert_false(walk.call(Vector2i(122, 77), Vector2i(148, 85)).is_empty(), "도랑길")
+	assert_true(g.height(Vector2i(135, 70)) - g.height(Vector2i(135, 77)) >= 2, "윗길은 고지")
+	assert_true(g.height(Vector2i(135, 77)) - g.height(Vector2i(135, 84)) >= 2, "도랑은 저지")
+
+
+func test_calledan_gate_stays_shut_until_map_exists() -> void:
+	var world := {"flags": {"knows_wick": true}, "dialogue_tags": {}, "party": []}
+	var d: Dictionary = RulesDB.get_entry("dialogue", "calledan_threshold")
+	var open: Array = []
+	for o: Dictionary in d["nodes"][0]["options"]:
+		if Dialogue.requires_met(world, o.get("requires", [])):
+			open.append(str(o["goto"]))
+	assert_eq(open, ["shut", "wait"], "3막 맵이 없는 동안 넘기 선택지는 잠긴다")

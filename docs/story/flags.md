@@ -160,6 +160,7 @@
 | `bargain_for_iren` | 플래그 | 거래 대상: 이렌(병) | `garden_vesperon` | `camp_iren_act2` 선택지 |
 | `knows_seven_bells` | 플래그 | 진실 11: 일곱 번의 종 | `lamplighter_bells` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_bells` |
 | `knows_wick` | 플래그 | 진실 11: 주인공 낙인 = 해의 심지 | `lamplighter_bells` | `calledan_threshold` 선택지<br>`vesperon_last` 선택지<br>퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_bells` |
+| `calledan_open` | 플래그 | 칼레단 성문 잠금(2026-12-22) — calledan 맵을 만들 때 조건을 뺀다 | (켜는 곳 없음) | `calledan_threshold` 선택지 |
 | **`act3_started`** | 플래그 | 3막 시작(막 전환) | `calledan_threshold` | 퀘스트 `mq_gnomon`<br>퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_anchors`<br>퀘스트 `mq_seven_bells`<br>퀘스트 `sq_dawn_shard`<br>3막 전체 |
 | `per_in_camp` | 플래그 | 티스의 아버지 페르가 캠프에 | `per_arrives` | `camp_tis_act2` 선택지<br>[3-05] 페르의 침상 |
 | `met_rowena` | 플래그 | 티스가 로웨나를 만남 | `tis_rowena` | `camp_tis_act2` 선택지 |
