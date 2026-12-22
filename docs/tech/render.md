@@ -100,7 +100,7 @@
   반사광(바닥 아닌 면이 앞 0.7칸 바닥의 광원 빛을 흙빛 bounce_tint로, 광원을 바로 보는 면은 덜 — bounce_k 0.32), 은은한 번짐(pixel_post bloom — 도트 해상도 세 고리 24점, 밝기 0.86↑만),
   해질녘 팔레트 당김(pixel_post pull — dusk_palette.json 계단 색(강조 뺌)의 Oklab 거리 가중 평균 쪽으로 28%, 밝기는 지킴·불·효과는 그대로 — 딱 맞추지 않아 띠 없음). 끄기 `--light2=0`, 하나씩 `--ao=0 --bounce=0 --bloom=0 --pull=0`.
   칸 어둠(지형 셰이더 dark_tex·소품·인형 색) = scenes/battle/light_field.gd dark_of: 맵 기본 빛 어둠에서 시야선 닿는 광원 거리로 매끄럽게(밝음 반지름 끝 ≈ 0.36, 어스름 끝 → 기본), 규칙 빛 단계 테두리(밝음 ≤ 0.36·어스름 0.3~0.72·어둠 ≥ 0.7). 그림자 칸(shadow 플래그 — 2막 저녁 그림자)은 기본 어둠 0.3(SHADOW_DARK), 꺼진 광원(off)은 건너뜀. 빛 단계 캐시도 여기(map_view는 위임, 그림 어둠만 바뀐 칸 = _dark_changed).
-  바람 흔들림 없음(2026-12-01 — 잎·풀·덤불 흔들림을 셰이더·잎 바람 정보째 걷어 냄, 처음부터 다시 만들 예정. 서 있는 판은 움직이지 않고 기본 판 재질 prop.gdshader로 묶인다).
+  바람(2026-12-22 약하게 되살림): prop.gdshader wind_dots + Kit3D.SWAY(그림 이름 → 세기, INSTANCE_CUSTOM z) — 판 윗부분만 도트 단위로. 끄기 `--wind=0`.
   구운 잎(나무·덤불, 2026-11-30 — 잎 샘플 C, 옛 셰이더 잎 덩어리는 수세미처럼 보여 걷어 냄): 도트 변환(tools/pixelize_kit.py leaf_c, LEAF_C)이
   수관 덩어리를 원본 밝기에서 그대로 읽어(가까운 흐림 + 먼 흐림 차 = 덩이 사이 골) 명암 5면으로 나누고, 면 경계·윤곽만 잎 모양으로, 면 안은 드문 잎 자국만(tools/leaf_paint.py, 2026-12-22 — 둥근 덩이를 새로 얹던 _paint_clumps는 원본 덩어리를 지워 뺌). 잎 색 = 원본 밝은 잎 색조의 5단 계단(leaf_paint.ramp)(어두운 쪽 차갑게·밝은 쪽 따뜻하게, 채도 낮은 눈은 틀지 않음), 열매·꽃은 그대로.
 
@@ -131,3 +131,19 @@
   층 rect 밖은 그리지 않는다 — 전역 셰이더 값 `view_box`(project.godot [shader_globals], scenes/battle/view_clip.gdshaderinc)를 floor·terrain·overlay·prop·glow_prop·cast_shadow 셰이더가 읽어 조각을 버리고,
   남는 것(인형·효과)은 pixel_light의 view_box가 검게. 층 rect 남쪽 끝의 벽·바위(막힘)뿐인 줄은 잘라 낸다(battle_scene._cut_south — 남쪽 벽을 걷어 낸 단면).
   본 지역 밖(world_rect 밖, 층 rect 빼고)은 둘레 그림이 덮는다(map_surround — _veil·_play = world_rect). 연결을 쓰면 인형은 걷지 않고 그 자리로(actor_view.snap), 카메라도 바로 건너감.
+
+## 건물·들·공기 (2026-12-22 그래픽 전면 개선)
+
+모두 그림만 — 규칙 칸은 바꾸지 않는다.
+
+- 건물(map_buildings.gd·building_styles.gd·building_roofs.gd): 맵 `art.buildings` [{rect, style, …}]를 지붕·창·문틀·굴뚝으로. 양식 6가지는 building_styles.
+  파티가 안에 들면 그 지붕을 걷고, 닫혀 있을 때는 벽보다 큰 실내 소품을 감춘다. 지붕은 방 안 어둠이 아니라 바깥 빛을 받는다(pixel_light on_roof). 캡처 `--roofs=open|closed`.
+- 들(map_meadow.gd): 바닥 장식(scatter)의 풀·꽃·자갈을 clump·bloom·stones로 바꿔 무리(GROUPS)마다 심는다. 끄기 맵 `art.meadow: false`.
+  넓은 풀·흙·바위 바닥의 큰 얼룩은 terrain_ruin._varied(좁은 길은 그대로), 끄기 `art.ground_vary: false`.
+- 바위 봉우리(ruin_crags.gd): 바위로 그리는 벽(art.ruin_walls "rock") 칸 안에만 spire·slab·tor. 맵 `art.crags`(false 또는 밀도 배율). 32칸 덩어리로 나눠 화면 밖은 안 그림.
+  같은 파일이 `ruin_build`의 waterwheel(멈춘 물레)도 만든다.
+- 공기(map_air.gd): 맵 `art.air` — 안개 색·짙기, 티끌(dust·pollen·leaf·ash·amber·firefly), 불씨, 굴뚝 연기. 안개는 매끄럽게(단계로 끊으면 물 위에 경계선이 생긴다).
+- 광원 색: map_view.LIGHT_COLORS(소품 이름 → 색).
+- 이야기 흔적(map_stories.gd): 맵 `art.stories` [{scene, at, when}] — SCENES 묶음, when은 대화 requires와 같은 깃발 식(1초마다 확인).
+  전투 흔적(핏자국·그을음·부러진 무기)은 한 칸 두 겹·모두 60개까지, 그 맵을 떠나면 사라진다(저장 안 함).
+- 시험: tests/test_map_buildings.gd·test_map_stories.gd.

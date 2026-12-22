@@ -107,3 +107,13 @@ func test_air_config() -> void:
 		for m: Array in MapAir.config(RulesDB.get_entry("map", id)).get("motes", []):
 			assert_true(MapAir.KINDS.has(m[0]), "%s 티끌 %s" % [id, m[0]])
 	assert_true(MapAir.config({"art": {"air": false}}).is_empty(), "끔")
+
+
+## 마우스 광선 → 건물 칸: 바닥에 닿는 점이 집 안이면 그 칸, 아니면 (-1, -1)
+func test_hover_cell() -> void:
+	var b: RefCounted = _view()[1].bld_b
+	var y: float = b._base(Vector2i(4, 3))
+	var dir := Vector3(0, -0.78, -0.62)
+	assert_eq(b.hover_cell(Vector3(3.5, y, 3.5) - dir * 20.0, dir), Vector2i(3, 3), "방 안")
+	assert_eq(b.hover_cell(Vector3(9.5, y, 7.5) - dir * 20.0, dir), Vector2i(-1, -1), "집 밖")
+	assert_eq(b.hover_cell(Vector3(3.5, y, 3.5), Vector3.RIGHT), Vector2i(-1, -1), "눕힌 광선")

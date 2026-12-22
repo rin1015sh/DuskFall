@@ -33,6 +33,16 @@
 - 같은 seed면 같은 맵. 굽기는 해시로 기억(같은 맵 데이터는 한 번만).
 - 큰 맵은 생성 스크립트를 쓸 수 있지만 **저장소에 들어가는 JSON이 원본**이다(ashbrook_vale은 스크립트 없이 JSON을 고친다).
 
+### 맵에 집·공기·이야기 넣기 (2026-12-22, `art` 아래 — 그림만, 규칙 칸은 그대로)
+
+| 키 | 모양 | 뜻 |
+| --- | --- | --- |
+| `buildings` | `[{"rect": [x0,y0,x1,y1], "style": "mill", "roof": {"type": "ew", "key": "slate", "rise": 0.85, "chimneys": [[x,y]]}, "lit": true}]` | 벽 칸까지 넣은 네모. 양식은 scenes/battle/building_styles.gd, roof가 없으면 지붕 없는 폐가 |
+| `air` | `{"motes": [["dust",2]], "density": 1, "haze": 0.1, "mist_col": [..], "mist": [..]}` | 티끌·안개(map_air.gd) |
+| `stories` | `[{"scene": "family_fled", "at": [x,y], "flip": true, "when": ["!saved"]}]` | 사건 하나 = 묶음 하나(map_stories.gd SCENES). 걷는 땅에 둔다(tests/test_map_stories.gd) |
+| `meadow`·`ground_vary` | `false` | 들풀 무리·넓은 바닥 얼룩 끄기 |
+| `crags` | `false` 또는 숫자 | 바위 봉우리 끄기·밀도 배율 |
+
 ## 3. 점검 (만들 때마다)
 
 | 무엇 | 명령 |

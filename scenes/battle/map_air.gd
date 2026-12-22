@@ -31,6 +31,8 @@ var _fires: Array = []   # 불 자리
 var _fire_ver := -1
 var _chim: Array = []    # 굴뚝 자리
 var _t := 0.0
+var _tick := -1
+var _at := Vector3.INF
 static var enabled := true
 
 
@@ -126,6 +128,10 @@ func update(delta: float, focus: Vector3) -> void:
 		_mm.visible_instance_count = 0
 		return
 	_t += delta
+	if int(_t * 12.0) == _tick and focus.distance_squared_to(_at) < 0.0625:
+		return  # 티끌은 초당 12번만 움직인다 — 그 사이 프레임은 그대로
+	_tick = int(_t * 12.0)
+	_at = focus
 	if _fire_ver != mv.lighting_version:
 		_fire_ver = mv.lighting_version
 		_find_fires()

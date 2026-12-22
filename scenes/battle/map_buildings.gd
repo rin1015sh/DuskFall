@@ -308,6 +308,19 @@ static func h01(a: int, b: int, c: int) -> float:
 	return float(hash(Vector3i(a, b, c)) % 100003) / 100003.0
 
 
+## 광선이 어느 건물 바닥에 닿나 → 그 칸(없으면 -1,-1). 맵 전체 칸을 훑는 V.pick은 큰 맵에서 한 번에 50ms라 쓰지 않는다
+func hover_cell(origin: Vector3, dir: Vector3) -> Vector2i:
+	if absf(dir.y) < 0.001:
+		return Vector2i(-1, -1)
+	for b in list:
+		var rc: Rect2i = b["rect"]
+		var p := origin + dir * ((_base(rc.get_center()) - origin.y) / dir.y)
+		var c := Vector2i(floori(p.x), floori(p.z))
+		if rc.has_point(c):
+			return c
+	return Vector2i(-1, -1)
+
+
 # ── 지붕 걷기 ───────────────────────────────────────
 ## cells = 지붕을 걷게 하는 사람들 칸, hover = 마우스 칸(없으면 (-1, -1))
 func update(delta: float, cells: Array, hover: Vector2i) -> void:

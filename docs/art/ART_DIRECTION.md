@@ -141,6 +141,9 @@
 | 유적 시범 맵 | tools/style_lab/ruin/ruin_map.gd → data/maps/sunken_ruin.json(소품 목록 art.ruin_build·다리·막힘·빛 포함) | `python3 tools/style_lab/ruin/gen_game_map.py` (손으로 고치지 않는다) | 실험실 맵·계단·절벽 종류·소품 배치를 바꿀 때 |
 | 유적 맵 옮기기(4단계) | tools/map_cells.gd(칸 글자표) → tools/style_lab/ruin/dress_maps.py → data/maps/<id>.json(art.terrain ruin·water·ruin_build·ruin_block·ruin_prop_gain) | `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` | 기존 맵을 유적 화풍으로 옮길 때·소품 자리 바꿀 때. 두꺼운 담 덧붙이는 ENCLOSE(맵별 enclose 인자) |
 | 환경 재질(바닥·벽 9종 — 판석·박석·풀·마른 풀·이끼·흙·바위 윗면·바위·쌓은 돌) | tools/art/make_env_textures.py → assets/ruin_tex(256도트, 나머지 재질은 make_ruin_textures.py 그대로) | `python3 tools/art/make_env_textures.py [--out <폴더>] [--sheet <미리보기 png>]` 뒤 `godot --headless --path . --import` | 바닥·벽 재질 손볼 때(make_ruin_textures.py를 다시 돌렸다면 그 뒤에 이것도) |
+| 건물 재질 18종(지붕 널·초가·기와·슬레이트·회벽·벽돌·나무 등, 2026-12-22) | tools/art/make_building_textures.py → assets/ruin_tex | `python3 tools/art/make_building_textures.py [--sheet <png>]` 뒤 import | 새 건물 양식·재질 |
+| 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
+| 그래픽 일관성 검사(2026-12-22) | tools/art/check_art.py — 재질 자글거림·외톨이 점·색 수·이음, 장식 2×2 도트 격자, 캡처 밝기 폭 | `python3 tools/art/check_art.py [--shots <폴더> --dot 2]` | 재질·장식을 새로 그린 뒤 |
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
 | 인장 문장 시트 | scenes/ui/crest_icon.gd 문장 전부 → png(클래스 인장·하위 클래스 인장) | `xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/crest_sheet.tscn -- <png>` | 문장 추가·손볼 때 |
 | 메인 메뉴 일러스트(사용자 일러스트 → 도트) | tools/art/src/title_key_art.png(2:3 원본) → tools/art/make_title_pixel.py → assets/title(key_art 640×960·anim_mask 움직임 마스크·logo·bird·layout.json) | `python3 tools/art/make_title_pixel.py [--sheet <마스크 미리보기 png>]` 뒤 `godot --headless --path . --import`(안 하면 옛 그림이 보인다), 확인 `-- --title [--title_menu \| --title_pan=0.5] --shot=<png>` | 원본 일러스트를 바꿀 때(마스크 다각형 WATERFALL·TREE·MEADOW·BANNERS·SEA·POOL과 layout 자리는 원본 1024×1536 좌표 — 그림이 바뀌면 다시 맞춤) |
@@ -233,6 +236,10 @@
 | 2026-12-20 | 메인 메뉴 = BG3식 두 화면 한 장 그림: 위는 밝은 낮(칼레단 시가지·해시계탑·지평선 반 해·등잔 든 석상·나무), 땅 단면(흙 켜·뿌리·호박빛 종유석)으로 이어져 아래는 닻의 방(사슬에 매인 닻 고리 속 반 해·굳은 사람들·깃발·횃불). 640×800 논리 도트, 층마다 시차, 정지 화면 없이 움직임. 메뉴는 왼쪽(그림의 어두운 쪽), 로고 "DuskFall / 황혼낙하" | 사용자: 첨부 참고처럼 밝고 평화로운 위 화면을 누르면 자연스럽게 내려가며 이어진 아래 그림과 메뉴, 상징 건물로 웅장하고 세밀한 픽셀 아트, 애니메이션. 그림 주제는 사용자 선택(칼레단·해시계탑) — 참고 게임의 이름·로고·해골 문은 쓰지 않음 |
 | 2026-12-20 | 메인 메뉴 그림을 사용자 일러스트(다른 AI로 만든 상용급 그림 — 위 칼레단·해시계탑·반 해, 들의 개울이 폭포가 되어 동굴로, 아래 닻의 방)로 바꿈: 640×960 도트 변환(띠별 팔레트 116색·약한 Bayer 디더·밝기 차 작은 잡점만 지움 — 가는 선은 남김), 시차 층 대신 한 장 + 마스크 셰이더 움직임. 코드로 그린 옛 그림(make_title_art.py)은 지움 | 사용자: 땅 단면으로 억지로 잇지 말고 동굴·폭포로 자연스럽게, 멀리서 한 장 풍경화처럼. 한 장 그림은 층을 가르면 하늘·잎 경계가 미끄러져 보여 시차를 빼고, 흔들림은 결(표준 편차)로 하늘과 잎을 갈라 잎만. 가운데값 거르기는 해시계 바늘·고리를 지워 버림 |
 | 2026-12-22 | **3D 담에 붙는 건물(성문·탑)은 3D 덩어리로** — 정면으로 그린 키트 판은 담과 맞붙이지 않는다 | 사용자: 성문과 성벽의 각도가 뒤틀려 보임(윗면·원근이 서로 다름) |
+| 2026-12-22 | **건물은 구조로 다르게**: 지붕 틀·재질·창·굴뚝·벽감을 양식(building_styles)으로 묶고, 파티가 들어간 건물은 지붕을 걷는다. 장식 수를 늘리는 것으로 대신하지 않는다 | 사용자 지시서(그래픽 전면 개선) — 지붕 없는 네모 벽이라 건물이 모두 같아 보임 |
+| 2026-12-22 | **들은 무리로 심는다**: 풀 종류를 자리마다 뽑지 않고 큰 덩이(잡음)마다 한 무리. 넓은 바닥 얼룩도 몇 칸짜리 큰 덩이만(잔점 금지) | 고르게 흩뿌린 풀이 무늬처럼 반복돼 보임 |
+| 2026-12-22 | 바람은 약하게 되살림: 나무·풀 판 윗부분만 1~2도트. 돌·건물·소품은 움직이지 않는다. 끄기 `--wind=0` | 2026-12-01에 걷어 낸 것을 사용자 지시서(D 환경 애니메이션)로 다시 — 세기는 사용자 확인 기다림 |
+| 2026-12-22 | 이야기 흔적은 **묶음**으로만(장면 하나 = 사건 하나), 허리 아래 낮은 그림만 — 막힌 칸처럼 보이면 안 된다 | 낱개 소품을 흩뿌리면 사건이 읽히지 않고 길을 헷갈리게 함 |
 
 ## 5. 할 일 (아트)
 

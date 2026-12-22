@@ -474,7 +474,6 @@ func _setup_pixel() -> void:
 
 
 ## 지붕 걷기(map_buildings): 파티 편, 전투 중이면 싸우는 이 모두의 칸 + 마우스 칸
-var _roof_hover := Vector2i(-1, -1)
 func _update_roofs(delta: float) -> void:
 	var who: Array = []
 	var fight: bool = world["turns"].in_combat
@@ -483,9 +482,10 @@ func _update_roofs(delta: float) -> void:
 			who.append(world["grid"].cell_of(c))
 	map_view.bld_b.forced = str(args.get("roofs", ""))  # 캡처용 --roofs=open·closed
 	var m := get_viewport().get_mouse_position()
-	if _frames % 6 == 0 and not args.has("shot"):  # 칸 고르기 광선은 가끔만
-		_roof_hover = V.pick(world["grid"], camera.project_ray_origin(m), camera.project_ray_normal(m))
-	map_view.bld_b.update(delta, who, _roof_hover)
+	var hover := Vector2i(-1, -1)
+	if not args.has("shot"):
+		hover = map_view.bld_b.hover_cell(camera.project_ray_origin(m), camera.project_ray_normal(m))
+	map_view.bld_b.update(delta, who, hover)
 
 
 ## 화면 점 → 칸(카메라 광선이 처음 닿는 칸 기둥)
