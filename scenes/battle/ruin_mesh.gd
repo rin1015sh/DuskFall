@@ -37,12 +37,6 @@ func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Co
 	s.add_vertex(b)
 
 
-## 네 점 모두 같은 UV(재질이 UV를 값 칸으로 씀 — 바위 면 UV.x = 평면 번호, ruin_terrain relief)
-func _quad_uv(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Array, uv: Vector2) -> void:
-	_tri(key, a, b, c, hint, col[0], col[1], col[2], uv, uv, uv)
-	_tri(key, a, c, d, hint, col[0], col[2], col[3], uv, uv, uv)
-
-
 func _quad(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Array) -> void:
 	_tri(key, a, b, c, hint, col[0], col[1], col[2])
 	_tri(key, a, c, d, hint, col[0], col[2], col[3])

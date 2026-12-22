@@ -2697,6 +2697,58 @@
    "wobble": 0.0,
    "material": "stone",
    "floor": "floor_cobble"
+  },
+  {
+   "type": "region",
+   "note_ko": "왕도 계단 아래 줄 맞춤(2026-12-22 — 80줄이 한 칸 앞에 있어 계단이 어긋남)",
+   "points": [
+    [
+     140,
+     79.5
+    ],
+    [
+     142,
+     79.5
+    ],
+    [
+     142,
+     81
+    ],
+    [
+     140,
+     81
+    ]
+   ],
+   "height": 2,
+   "wobble": 0.0,
+   "material": "stone",
+   "floor": "floor_cobble"
+  },
+  {
+   "type": "region",
+   "note_ko": "왕도 계단 아래 줄 맞춤 — 단",
+   "points": [
+    [
+     142,
+     80
+    ],
+    [
+     143,
+     80
+    ],
+    [
+     143,
+     81
+    ],
+    [
+     142,
+     81
+    ]
+   ],
+   "height": 3,
+   "wobble": 0.0,
+   "material": "stone",
+   "floor": "floor_cobble"
   }
  ],
  "spawns": [
@@ -8075,7 +8127,7 @@
     ">"
    ],
    [
-    141,
+    143,
     80,
     ">"
    ],

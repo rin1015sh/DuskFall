@@ -1,7 +1,7 @@
 extends "res://scenes/battle/ruin_mesh.gd"
 ## 유적 지형(맵 `art.terrain: "ruin"`, 2026-12-19 — 유적 실험실 견본 6을 게임 그리기 계층으로, tools/style_lab/ruin/ruin_terrain.gd에서 옮김).
 ## 규칙 칸 높이는 그대로(윗면은 칸 높이에 평평), 그림만 격자가 아니게:
-## - 윗면: 칸을 3×3으로 나눠 공유 잡음으로 가로 흔듦 + 볼록·오목 모서리 깎기 + 높은 이웃 밑 그늘(정점 색) + 다른 재질 이웃 쪽 가장자리를 풀 밑깔개와 덩이 모양으로 섞음.
+## - 윗면: 칸을 3×3으로 나누고 경계점만 움직임(ruin_contour — 칸 계단을 한 줄로 편 경계선) + 높은 이웃 밑 그늘(정점 색) + 다른 재질 이웃 쪽 가장자리를 풀 밑깔개와 덩이 모양으로 섞음.
 ## - 절벽(높이 차가 있는 칸 경계): 바위(n) = 쪼개진 세로 바위 기둥(판 2~3개, 앞뒤 들쭉·깎은 윗 모서리·중간 턱 이끼), 쌓은 돌(m) = 크게 다듬은 돌 + 갓돌.
 ##   종류는 맵 `art.ruin_cliff`(줄마다 n·m 글자) → 없으면 윗면 재질이 박석·판석이면 쌓은 돌.
 ## - 계단: 맵 `art.ruin_stairs` [[x, y, "<"|">"|"^"|"v"(오르는 쪽)], ...] — 칸 높이 = 높은 쪽, 그림은 낮은 이웃까지 돌계단(규칙은 오르기 지점 flags climb).
@@ -10,10 +10,9 @@ extends "res://scenes/battle/ruin_mesh.gd"
 ## 덩어리마다 재질 키별 그물을 만들어 map_chunks가 "rt_<키>" 그물 칸에 넣는다(재질 셰이더 ruin_terrain.gdshader).
 
 const V := preload("res://scenes/battle/view3d.gd")
+const Contour := preload("res://scenes/battle/ruin_contour.gd")
 const TEX_DIR := "res://assets/ruin_tex/"
 const S := 3
-const AMP := 0.18
-const CORNER := 0.3
 const OUT_DROP := 4.0
 const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand"]
 const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_thicket": "grass", "ground_hardpan": "grass_dry",
@@ -26,20 +25,12 @@ const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0)
 
 var mv
 var grid: Node
-var _nx := FastNoiseLite.new()
-var _nz := FastNoiseLite.new()
+var contour: RefCounted  # 경계선(ruin_contour) — 첫 덩어리를 지을 때 한 번
 var _stairs := {}  # 칸 → 낮은 쪽 방향
 var _cliff_rows: Array = []
 var _floor_over: Dictionary = {}
 var _out_h := -OUT_DROP
 var _key_memo := {}
-var _rigid_memo := {}  # 칸 → 흔들지 않음(쌓은 돌·계단)
-var _pr := Rect2i()  # 덩어리 미리 계산 사각형(덩어리 + 2칸) — 높이·재질 번호·표시(1 안, 2 계단, 4 흔들지 않음)
-var _pfh := PackedFloat32Array()
-var _pkey := PackedInt32Array()
-var _pflag := PackedByteArray()
-var _key_ids := {}
-var _disp_memo := {}  # 1/S 격자점 → 흔들기 어긋남(덩어리 하나 짓는 동안 — 이웃 칸이 같은 점을 또 계산하던 것, 2026-12-19 큰 맵 4단계)
 var _under := {}  # 칸 → [그림 높이, 재질 키]
 ## 벽을 바위 덩이로(맵 art.ruin_walls = "rock" — 2026-12-20 사용자: 1칸 벽은 인위적): 벽 칸이 쌓은 돌 상자 대신 쪼개진 바위 언덕.
 ## 열린 땅에서 멀수록 높고(덩이 가운데가 솟음) 칸마다 조금씩 다르다. 맨 아래 줄(화면 앞)은 낮게 — 안을 가리지 않게.
@@ -52,10 +43,6 @@ var _rock_memo := {}
 func _init(host) -> void:
 	mv = host
 	grid = mv.grid
-	_nx.seed = 7
-	_nz.seed = 19
-	_nx.frequency = 0.9
-	_nz.frequency = 0.9
 	var art: Dictionary = mv.art()
 	for s: Array in art.get("ruin_stairs", []):
 		_stairs[Vector2i(int(s[0]), int(s[1]))] = LOW_DIR.get(String(s[2]), Vector2i(0, 1))
@@ -98,7 +85,7 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS else 0)
 	m.set_shader_parameter("cutaway", base in ["rock", "masonry", "ashlar", "block_top", "carved"])
-	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else 1.0)
+	m.set_shader_parameter("gain", 1.25 if base.begins_with("leaves") or base == "fern" else (1.2 if base == "rock" else 1.0))  # 바위 면(2026-12-22): 1.0은 절벽이 검은 띠로 뭉쳤다
 	m.set_shader_parameter("relief", base == "rock")  # 바위 면 둔덕 음영(셰이더 — UV.x 평면 번호)
 	return m
 
@@ -235,159 +222,22 @@ func _skip(c: Vector2i) -> bool:
 	return grid.in_bounds(c) and mv._veil.has(c)
 
 
-# ── 흔들기 ─────────────────────────────────────────
-func _rigid_cell(c: Vector2i) -> bool:
-	if _rigid_memo.has(c):
-		return _rigid_memo[c]
-	var v: bool = grid.in_bounds(c) and (cliff_kind(c) == "m" or _stairs.has(c))
-	_rigid_memo[c] = v
-	return v
+# ── 경계선 ─────────────────────────────────────────
+func _ensure_contour() -> void:
+	if contour == null:
+		contour = Contour.new(self, grid, S)
 
 
-func _prep(rect: Rect2i) -> void:
-	_pr = rect
-	var n := rect.size.x * rect.size.y
-	_pfh.resize(n)
-	_pkey.resize(n)
-	_pflag.resize(n)
-	var i := 0
-	for cy in range(rect.position.y, rect.end.y):
-		for cx in range(rect.position.x, rect.end.x):
-			var c := Vector2i(cx, cy)
-			var f := 0
-			if grid.in_bounds(c):
-				f = 1
-				if _stairs.has(c):
-					f |= 2
-				if _rigid_cell(c):
-					f |= 4
-				var k := top_key(c)
-				if not _key_ids.has(k):
-					_key_ids[k] = _key_ids.size()
-				_pkey[i] = _key_ids[k]
-				_pfh[i] = floor_h(c)
-			_pflag[i] = f
-			i += 1
-
-
-func _pi(cx: int, cz: int) -> int:
-	if cx < _pr.position.x or cz < _pr.position.y or cx >= _pr.end.x or cz >= _pr.end.y:
-		return -1
-	return (cz - _pr.position.y) * _pr.size.x + (cx - _pr.position.x)
-
-
-func _rigid(p: Vector3) -> bool:
-	var x0 := floori(p.x)
-	var x1 := x0
-	var z0 := floori(p.z)
-	var z1 := z0
-	if absf(p.x - roundf(p.x)) < 0.01:
-		x1 = roundi(p.x)
-		x0 = x1 - 1
-	if absf(p.z - roundf(p.z)) < 0.01:
-		z1 = roundi(p.z)
-		z0 = z1 - 1
-	for cz in range(z0, z1 + 1):
-		for cx in range(x0, x1 + 1):
-			var i := _pi(cx, cz)
-			if (_pflag[i] & 4 != 0) if i >= 0 else _rigid_cell(Vector2i(cx, cz)):
-				return true
-	return false
-
-
-## 점을 둘러싼 칸(1·2·4개)이 높이·재질이 모두 같으면 흔들지 않는다 — 평평한 한 재질 안의 흔들기는 안 보인다(세계 좌표 그림).
-## 덕분에 넓은 평지 칸은 네모 하나로 그린다(_uniform9 — 큰 맵 짓기 시간, 2026-12-19)
-func _same_around(p: Vector3) -> bool:
-	var x0 := floori(p.x)
-	var x1 := x0
-	var z0 := floori(p.z)
-	var z1 := z0
-	if absf(p.x - roundf(p.x)) < 0.01:
-		x1 = roundi(p.x)
-		x0 = x1 - 1
-	if absf(p.z - roundf(p.z)) < 0.01:
-		z1 = roundi(p.z)
-		z0 = z1 - 1
-	var i0 := _pi(x0, z0)
-	var i1 := _pi(x1, z1)
-	if i0 >= 0 and i1 >= 0:
-		if _pflag[i0] & 3 != 1:
-			return false
-		for cz in range(z0, z1 + 1):
-			for cx in range(x0, x1 + 1):
-				var i := _pi(cx, cz)
-				if _pflag[i] & 3 != 1 or _pfh[i] != _pfh[i0] or _pkey[i] != _pkey[i0]:
-					return false
-		return true
-	var c0 := Vector2i(x0, z0)
-	if not grid.in_bounds(c0) or _stairs.has(c0):
-		return false
-	var h := floor_h(c0)
-	var k := top_key(c0)
-	for cz in range(z0, z1 + 1):
-		for cx in range(x0, x1 + 1):
-			var c := Vector2i(cx, cz)
-			if not grid.in_bounds(c) or _stairs.has(c) or floor_h(c) != h or top_key(c) != k:
-				return false
-	return true
-
-
-## 네 꼭짓점 모두 봐야 한다(2026-12-20): 두 대각 꼭짓점만 보면 계단꼴 절벽 곁 칸의 다른 두 꼭짓점이 이웃 칸에서는 깎여(_round_corner)
-## 안 깎인 네모와 사이에 가는 세모 틈이 나 배경(검정)이 비쳤다 — 절벽 마루·발치의 검은 화살촉
-func _uniform9(c: Vector2i) -> bool:
-	return _same_around(Vector3(c.x + 1.0, 0, c.y + 1.0)) and _same_around(Vector3(c.x, 0, c.y)) \
-		and _same_around(Vector3(c.x + 1.0, 0, c.y)) and _same_around(Vector3(c.x, 0, c.y + 1.0))
-
-
+## 격자점(1/S) p를 경계선 자리로 옮긴다 — 자리만의 함수라 윗면·절벽 면·이웃 덩어리가 늘 같은 점을 쓴다(틈 없음)
 func disp(p: Vector3) -> Vector3:
-	var fx := p.x * S
-	var fz := p.z * S
-	var on := absf(fx - roundf(fx)) < 0.003 and absf(fz - roundf(fz)) < 0.003
-	var k := Vector2i(roundi(fx), roundi(fz))
-	if on and _disp_memo.has(k):
-		return p + (_disp_memo[k] as Vector3)
-	var o := Vector3.ZERO
-	if not _rigid(p) and not _same_around(p):
-		o = _round_corner(p) + Vector3(_nx.get_noise_2d(p.x, p.z), 0, _nz.get_noise_2d(p.x, p.z)) * AMP
-	if on:
-		_disp_memo[k] = o
-	return p + o
-
-
-## 격자 꼭짓점 둘레 네 칸 중 가장 높은 칸이 하나면(볼록) 그 칸 안쪽으로, 셋이면(오목) 낮은 칸 쪽으로 당겨 모서리를 깎는다
-func _round_corner(p: Vector3) -> Vector3:
-	if absf(p.x - roundf(p.x)) > 0.01 or absf(p.z - roundf(p.z)) > 0.01:
-		return Vector3.ZERO
-	var gx := roundi(p.x)
-	var gz := roundi(p.z)
-	var cells := [Vector2i(gx - 1, gz - 1), Vector2i(gx, gz - 1), Vector2i(gx - 1, gz), Vector2i(gx, gz)]
-	var hs := []
-	var top := -INF
-	for c: Vector2i in cells:
-		var hh := floor_h(c)
-		hs.append(hh)
-		top = maxf(top, hh)
-	var hi := []
-	var lo := []
-	for i in 4:
-		if is_equal_approx(float(hs[i]), top):
-			hi.append(i)
-		else:
-			lo.append(i)
-	var dirs := [Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(-1, 0, 1), Vector3(1, 0, 1)]
-	if hi.size() == 1:
-		return dirs[hi[0]] * CORNER
-	if hi.size() == 3:
-		return dirs[lo[0]] * CORNER
-	return Vector3.ZERO
+	var o: Vector2 = contour.at(roundi(p.x * S), roundi(p.z * S))
+	return p + Vector3(o.x, 0.0, o.y)
 
 
 ## 덩어리 rect의 그물: {재질 키: ArrayMesh}
 func build_chunk(rect: Rect2i) -> Dictionary:
 	_tools = {}
-	_disp_memo = {}
-	_rigid_memo = {}
-	_prep(rect.grow(2))
+	_ensure_contour()
 	for cy in range(rect.position.y, rect.end.y):
 		for cx in range(rect.position.x, rect.end.x):
 			var c := Vector2i(cx, cy)
@@ -444,7 +294,7 @@ func _top(c: Vector2i) -> void:
 				fade[i] = true
 				any = true
 				under[top_key(n)] = int(under.get(top_key(n), 0)) + 1
-	if not any and _uniform9(c):
+	if not any and contour.is_flat(c):
 		var w := Color.WHITE
 		_quad(key, Vector3(c.x, hc, c.y), Vector3(c.x + 1, hc, c.y), Vector3(c.x + 1, hc, c.y + 1), Vector3(c.x, hc, c.y + 1), Vector3.UP, [w, w, w, w])
 		return
@@ -542,6 +392,21 @@ func _faces(c: Vector2i) -> void:
 			_rock(c, c0, c1, e[3], nh, top, o)
 
 
+## 절벽 면 한 토막(아래 y0 ~ 꺾은선 a·b) — 법선을 꼭짓점마다 주어 굽은 면이 토막마다 세로 띠로 끊기지 않게
+func _wall_quad(key: String, a: Vector3, b: Vector3, y0: float, na: Vector3, nb: Vector3, cb: Color, ct: Color, uv: Vector2) -> void:
+	var a0 := Vector3(a.x, y0, a.z)
+	var b0 := Vector3(b.x, y0, b.z)
+	var st := _st(key)
+	st.set_uv(uv)
+	var order := [a0, b0, b, a0, b, a]
+	if (b0 - a0).cross(b - a0).dot(na + nb) > 0.0:
+		order = [a0, b, b0, a0, a, b]  # 앞면 = 시계 방향(ruin_mesh._tri와 같게)
+	for v: Vector3 in order:
+		st.set_normal(na if v == a0 or v == a else nb)
+		st.set_color(cb if v.y == y0 else ct)
+		st.add_vertex(v)
+
+
 func _shade(y: float, y0: float, y1: float) -> Color:
 	var f := clampf((y - y0) / maxf(1.5, y1 - y0), 0.0, 1.0)
 	return Color.WHITE.darkened(0.3 * (1.0 - f))
@@ -554,11 +419,21 @@ func _along(ep: Array, t: float) -> Vector3:
 	return (ep[i] as Vector3).lerp(ep[i + 1], f - i)
 
 
-## 윗면 가장자리 꺾은선(윗면 3×3 점과 같은 흔들림 — 틈 없음)
+## 윗면 가장자리 꺾은선(윗면 3×3 점과 같은 경계선 — 틈 없음)
 func _edge_pts(c0: Vector3, c1: Vector3, y: float) -> Array:
 	var out := []
 	for i in S + 1:
 		out.append(disp(c0.lerp(c1, float(i) / S) + Vector3(0, y, 0)))
+	return out
+
+
+## 꺾은선 점마다 바깥 법선(편 경계선 — 이웃 칸과 같은 값이라 비스듬한 절벽이 칸마다 명암이 튀지 않는다)
+func _edge_normals(c0: Vector3, c1: Vector3, n: Vector3) -> Array:
+	var out := []
+	for i in S + 1:
+		var p := c0.lerp(c1, float(i) / S)
+		var v: Vector2 = contour.normal(roundi(p.x * S), roundi(p.z * S))
+		out.append(Vector3(v.x, 0, v.y) if v != Vector2.ZERO and v.dot(Vector2(n.x, n.z)) > 0.1 else n)
 	return out
 
 
@@ -572,14 +447,15 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 	# 바위 면(2026-12-20 — 최적화): 평평한 면 한 장(윗면 가장자리 꺾은선을 따라)에 셰이더가 바위 덩이 밭 둔덕을 화소마다 계산해 음영(ruin_terrain relief).
 	# 전에는 덩이 밭을 그물로 세워(면마다 8 × 높이/0.125 격자) sunken_ruin 삼각형 23만(물 거울에 한 번 더)이었다 — 모양은 같고 삼각형은 면마다 2×S.
 	# UV.x = 평면 번호(같은 평면이면 옆 칸도 같은 덩이 밭 — 이음 없음)
-	var plane := roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
-	var pid := Vector2(float(posmod(plane, 9973)), 0.0)
+	# (2026-12-22: 평면 번호 = 단 높이 — 비스듬한 절벽은 칸마다 평면이 달라 바위 덩이가 칸 폭으로 끊겼다)
+	var pid := Vector2(float(posmod(roundi(y1 * 4.0) * 7 + 3, 997)), 0.0)
+	var en := _edge_normals(c0, c1, n)
 	var cb := _shade(y0, y0, y1)
 	var ct := _shade(y1, y0, y1)
 	for i in S:
 		var a: Vector3 = ep[i]
 		var b: Vector3 = ep[i + 1]
-		_quad_uv("rock", Vector3(a.x, y0, a.z), Vector3(b.x, y0, b.z), b, a, n, [cb, cb, ct, ct], pid)
+		_wall_quad("rock", a, b, y0, en[i], en[i + 1], cb, ct, pid)
 	var along := (c1 - c0).normalized()
 	# 풀 턱(2026-12-20 다시 — 고른 0.12 띠가 돌벽 위에 덮어씌운 판처럼 보였다): 가장자리를 6토막으로, 꼭짓점마다 세계 위치 잡음으로
 	# 내밂 0.06~0.14·늘어짐 0.06~0.24(옆 칸과 같은 자리 = 같은 값 — 이음 없음), 턱 밑 바위에 그늘 띠(내민 풀이 드리움)
@@ -589,22 +465,24 @@ func _rock(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: flo
 		for k in K + 1:
 			var q := _along(ep, float(k) / K)
 			var h := _h01(roundi(q.x * 64.0), roundi(q.z * 64.0), 77)
-			lp.append([q, 0.06 + 0.08 * h, 0.06 + 0.18 * fmod(h * 7.13, 1.0)])
+			lp.append([q, 0.07 + 0.05 * h, 0.06 + 0.15 * fmod(h * 7.13, 1.0), _along(en, float(k) / K).normalized()])
 		var dc := Color.WHITE.darkened(0.35)
 		var sh := Color(0.0, 0.0, 0.0, 0.0)
 		for k in K:
 			var a: Vector3 = lp[k][0]
 			var b: Vector3 = lp[k + 1][0]
-			var la := a + n * float(lp[k][1])
-			var lb := b + n * float(lp[k + 1][1])
+			var na: Vector3 = lp[k][3]
+			var nb: Vector3 = lp[k + 1][3]
+			var la := a + na * float(lp[k][1])
+			var lb := b + nb * float(lp[k + 1][1])
 			var da := la - Vector3(0, float(lp[k][2]), 0)
 			var db := lb - Vector3(0, float(lp[k + 1][2]), 0)
 			_quad1(tk, a, b, lb, la, Vector3.UP, Color.WHITE)
-			_quad(tk, la, lb, db, da, n, [Color.WHITE, Color.WHITE, dc, dc])
+			_quad(tk, la, lb, db, da, na + nb, [Color.WHITE, Color.WHITE, dc, dc])
 			# 그늘 띠: 늘어진 풀 끝 밑 바위면에 어두운 줄(아래로 사라짐) — 바위 판보다 살짝 앞
-			var sa := a + n * 0.03 - Vector3(0, float(lp[k][2]), 0)
-			var sb := b + n * 0.03 - Vector3(0, float(lp[k + 1][2]), 0)
-			_quad("shade", sa, sb, sb - Vector3(0, 0.22, 0), sa - Vector3(0, 0.22, 0), n, [Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.42), sh, sh])
+			var sa := a + na * 0.03 - Vector3(0, float(lp[k][2]), 0)
+			var sb := b + nb * 0.03 - Vector3(0, float(lp[k + 1][2]), 0)
+			_quad("shade", sa, sb, sb - Vector3(0, 0.22, 0), sa - Vector3(0, 0.22, 0), na + nb, [Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.42), sh, sh])
 	# 담쟁이(높은 벽 몇 곳)
 	if y1 - y0 >= 2.0 and rnd.randf() < 0.14:
 		var hp := p0.lerp(p1, rnd.randf_range(0.2, 0.8)) + n * 0.2

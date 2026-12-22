@@ -6,6 +6,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
+const RuinProps := preload("res://scenes/battle/ruin_props.gd")
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
 const CLIFF_TOP_DECOR := [["grass_tall", "a", 0.22], ["grass_tall", "c", 0.14], ["bush", "a", 0.06], ["rock", "small_a", 0.08]]
 const CLIFF_FOOT_DECOR := [["rock", "medium_a", 0.12], ["rock", "small_b", 0.12], ["boulder_mossy", "a", 0.04], ["grass_tall", "b", 0.1]]
@@ -59,7 +60,7 @@ func _batch_decor(into: Node3D = null) -> void:
 func _build_props() -> void:
 	mv._prof("")
 	var ruin := String(mv.art().get("terrain", "")) == "ruin"
-	for p: Dictionary in mv.art().get("props", []) + MapStamps.props(mv.map) + (mv._table.get("props", []) as Array):
+	for p: Dictionary in mv.art().get("props", []) + MapStamps.props(mv.map) + (mv._table.get("props", []) as Array) + (RuinProps.kit_trees(mv.art().get("ruin_build", [])) if ruin else []):
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
 		if ruin and bool(p.get("scatter", false)) and String(p["id"]) in GROUND_DETAIL and mv.grid.in_bounds(cell) \
 				and mv._rand(cell, Vector2i(5, 5), 131) >= RUIN_OPEN_K and not _near_feature(cell, mv._floor_id(cell)):

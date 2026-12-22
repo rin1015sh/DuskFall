@@ -124,6 +124,7 @@
 | 몬스터 도트 | assets/monsters(원화) → assets/pixel_actors | `python3 tools/pixelize_actors.py` | 몬스터 그림 추가·교체 |
 | 효과 시트 | tools/pixelfx(MIT) → assets/pixel_fx | `python3 tools/bake_pixelfx.py [이름...]` (목록·색 계단 tools/pixelfx_bake.json) | 효과 추가·색 바꿈 |
 | 화면 팔레트(기본 꺼짐) | 캡처 + assets → assets/pixel/palette.png | `python3 tools/pixel_palette.py <프로젝트> 72 <png>` | 팔레트를 켤 때 |
+| 붉게 물든 활엽수(tree_russet) | 기존 활엽수 원본 → assets/dungeon_kit/flora_red.webp | `python3 tools/art/make_russet_trees.py && python3 tools/pixelize_kit.py flora_red` | 활엽수 원본을 고칠 때 |
 | 나무 잎 샘플 3종(기존 키트 나무, 기법 비교 — 게임에 아직 안 씀) | assets/dungeon_kit/flora.webp → docs/art/samples/tree_leaf_still.png·tree_leaf_anim.gif | `python3 tools/tree_leaf_samples.py docs/art/samples` | 나무 잎 기법 고를 때 |
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
@@ -152,6 +153,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-22 | 테두리·나무 다시: 절벽·길·풀 경계는 맵 전체에서 한 줄로 이어 편 곡선(칸마다 모서리 깎기·짧은 잡음 버림), 바위 면은 1.2배 밝게. 나무는 처음 그린 키트 활엽수의 수관 덩어리를 밑그림으로 다시(면은 쉬고 경계만 잎 모양), 3D 잎 판 뭉치 나무는 같은 원본에서 물들인 붉은 활엽수로 | 사용자: 그림체·울퉁불퉁하게 각진 테두리·나무 다시, 나무는 기존에 그린 것 참고 |
 | 2026-12-20 | 화면 정리 1~3단계: **선 빼기** — 화면 외곽선 끔, 유적 재질 틈·테는 검정 대신 한 단계 어둡게, 바닥 그림이 땅에 잘리던 줄 고침(눕힌 판 카메라 쪽 밀기). **반복·자글거림** — 유적 지형 맵 흩뿌림 0.4배, 재질 둥근 풀 무리 반, 바위 윗면 이끼 줄임, 세계 좌표 넓은 얼룩(ruin_terrain macro_tint), 자갈 따뜻한 회색. **물** — 형광 청록 → 녹회 청록(#4f8a7c·깊은 곳 #1d4246, lift 0.7) | 사용자: 바닥 검은 선이 더럽다·사물 테두리가 붕 뜬다·반복 무늬와 자글거림(환공포증)·형광 물 → 선 빼는 쪽 |
 | 2026-12-20 | 벽 재설계 전 맵: 자연 벽(테두리·바위)은 바위 덩이, 건물 벽은 그대로, 들에 홀로 선 담은 두께 2 + 목적 덧붙이(장원·수도원 = 모서리 탑·버팀벽, 버려진 곳 = 무너진 탑·부서진 버팀벽·틈 돌무더기, 농가 = 돌무더기만) | 사용자 'ㄱㄱ 나머지 맵도 그렇게' — 시범 확인 |
 | 2026-12-20 | 벽 재설계 시범(fallen_watch): 자연 벽은 art.ruin_walls "rock" — 1칸 쌓은 돌 벽 대신 안쪽일수록 높은 바위 덩어리(이끼 윗면), 가장자리 들쭉날쭉. 지은 것은 목적이 보이게 무리로(감시초소 = 문기둥·탑·흉벽·무너진 돌) | 사용자: 1칸 벽은 인위적, 지은 의도·개연성이 보여야 |

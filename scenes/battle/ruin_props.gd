@@ -7,6 +7,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 ## 조각 종류: column arch recess statue rubble frieze bridge altar stepping stele tower fallen wall_low tree bush fern falls flora
 ## turret(성한 네모 탑) merlons(성가퀴 줄) gatehouse(성문 문루 — 닫힌 문, 성벽 앞면 z에 맞춘다).
 
+const V := preload("res://scenes/battle/view3d.gd")
 const CAM_FACE := Vector3(0, 0.78, 0.62)  # 게임 카메라(남쪽 위 51.3°)를 보는 방향
 const CAM_UP := Vector3(0, 0.62, -0.78)
 const FALLS_SHADER := preload("res://scenes/battle/ruin_falls.gdshader")
@@ -108,35 +109,6 @@ func _rubble(c: Vector3, n: int, spread: float) -> void:
 		var p := c + Vector3(rnd.randf_range(-spread, spread), 0, rnd.randf_range(-spread, spread))
 		var s := rnd.randf_range(0.1, 0.22)
 		_box("masonry", p + Vector3(0, s * 0.7, 0), Vector3(s * 1.3, s * 0.7, s), Basis(Vector3.UP, rnd.randf() * TAU), Color.WHITE.darkened(rnd.randf() * 0.15), "block_top")
-
-
-## 카메라를 보는 잎 판(빛 계산 법선은 둥근 덩어리 쪽)
-func _leaf_card(key: String, c: Vector3, sz: float, nrm: Vector3, col: Color) -> void:
-	var right := Vector3.RIGHT * sz
-	var up := CAM_UP * sz
-	var a := c - right + up
-	var b := c + right + up
-	var d := c + right - up
-	var e := c - right - up
-	var s := _st(key)
-	for q: Array in [[a, Vector2(0, 0)], [d, Vector2(1, 1)], [b, Vector2(1, 0)], [a, Vector2(0, 0)], [e, Vector2(0, 1)], [d, Vector2(1, 1)]]:
-		s.set_normal(nrm)
-		s.set_color(col)
-		s.set_uv(q[1])
-		s.add_vertex(q[0])
-
-
-func _canopy(key: String, c: Vector3, r: Vector3, n: int, tuft: float, seed_v: int) -> void:
-	var rr := RandomNumberGenerator.new()
-	rr.seed = seed_v
-	for i in n:
-		var yv := 1.0 - 2.0 * (i + 0.5) / n
-		var rad := sqrt(1.0 - yv * yv)
-		var th := i * 2.39996 + rr.randf_range(-0.3, 0.3)
-		var d := Vector3(cos(th) * rad, yv, sin(th) * rad)
-		var k := rr.randf_range(0.7, 1.0)
-		var p := c + Vector3(d.x * r.x, d.y * r.y, d.z * r.z) * k
-		_leaf_card(key, p, tuft * rr.randf_range(0.85, 1.15), (d + Vector3(0, 0.3, 0)).normalized(), Color.WHITE.darkened(0.2 * (1.0 - k)))
 
 
 # ── 조각 종류(데이터 kind) ──────────────────────────
@@ -425,20 +397,34 @@ func _p_wall_low(p: Dictionary) -> void:
 	_rubble(Vector3(x0 + ln * 0.5, y, z0 + 0.5), 4, ln * 0.4)
 
 
-func _p_tree(p: Dictionary) -> void:
-	var x := float(p["x"])
-	var z := float(p["z"])
-	var s := float(p.get("s", 1.0))
-	var leaf := String(p.get("leaf", "leaves_green"))
-	var y := _y(p, x, z)
-	_cyl("bark", Vector3(x, y - 0.1, z), 0.14 * s, 1.6 * s, 6, 0.6)
-	var c := Vector3(x, y + 1.9 * s, z)
-	_canopy(leaf, c, Vector3(1.0, 0.8, 1.0) * s, 18, 0.55 * s, int(x * 31 + z * 7))
-	_canopy(leaf, c + Vector3(0.1, 0.5, 0.05) * s, Vector3(0.6, 0.45, 0.6) * s, 8, 0.48 * s, int(x * 17 + z * 3))
+## 나무는 여기서 그물로 짓지 않는다(2026-12-22 — 잎 판 뭉치가 키트 나무 옆에서 따로 놀았다): map_decor가 kit_trees를 맵 소품과 함께 세운다
+func _p_tree(_p: Dictionary) -> void:
+	pass
 
 
-func _bush(x: float, z: float, s: float, leaf: String) -> void:
-	_canopy(leaf, Vector3(x, gy(x, z) + 0.28 * s, z), Vector3(0.45, 0.28, 0.4) * s, 6, 0.36 * s, int(x * 13 + z * 29))
+## art.ruin_build의 tree·bush 조각 → 키트 소품 목록(맵 소품 형식). 붉은 잎 = tree_russet(기존 활엽수 원본에서 물들인 그림), 초록 = tree_broadleaf.
+static func kit_trees(builds: Array) -> Array:
+	var out: Array = []
+	for p: Dictionary in builds:
+		var k := String(p.get("kind", ""))
+		if k != "tree" and k != "bush":
+			continue
+		var x := float(p["x"])
+		var z := float(p["z"])
+		var cell := Vector2i(floori(x), floori(z))
+		var r := absi(hash(Vector2i(roundi(x * 10.0), roundi(z * 10.0))))
+		var red := String(p.get("leaf", "leaves_green")) == "leaves_red"
+		var d := {"at": [cell.x, cell.y], "flip": r % 2 == 1, "dx": (x - cell.x - 0.5) * V.T, "dy": (z - cell.y - 0.8) * V.T}
+		if k == "tree":
+			d["id"] = "tree_russet" if red else "tree_broadleaf"
+			d["v"] = ["a", "b", "c"][(r / 2) % 3]
+			d["scale"] = 0.85 * float(p.get("s", 1.0))
+		else:
+			d["id"] = "bush"
+			d["v"] = "dry" if red else "a"
+			d["scale"] = 0.8 * float(p.get("s", 1.0))
+		out.append(d)
+	return out
 
 
 func _fern(x: float, z: float, s := 1.0) -> void:
@@ -455,8 +441,8 @@ func _fern(x: float, z: float, s := 1.0) -> void:
 		st.add_vertex(q[0])
 
 
-func _p_bush(p: Dictionary) -> void:
-	_bush(float(p["x"]), float(p["z"]), float(p.get("s", 1.0)), String(p.get("leaf", "leaves_dark")))
+func _p_bush(_p: Dictionary) -> void:
+	pass  # kit_trees
 
 
 func _p_fern(p: Dictionary) -> void:
@@ -490,7 +476,7 @@ func _p_flora(p: Dictionary) -> void:
 		if roll < fern_k:
 			_fern(px, pz, s)
 		elif roll < fern_k + bush_k:
-			_bush(px, pz, s, "leaves_dark" if dark else "leaves_red")
+			mv.decor_b._add_prop("bush", "a" if dark else "dry", Vector3(px, gy(px, pz), pz), c, {"scale": 0.7 * s, "flip": int(px * 10.0) % 2 == 1})
 
 
 func _p_falls(p: Dictionary) -> void:
@@ -661,7 +647,7 @@ func _water_y(p: Dictionary) -> float:
 
 ## 땅 닿는 그늘(2026-12-20 입체감): 소품 발밑에 부드러운 어두운 판 — 없으면 돌·기둥이 땅 위에 붙여 놓은 그림처럼 떠 보였다.
 const CONTACT := {"column": [0.42, 0.42], "stele": [0.75, 0.45], "tower": [1.7, 1.4], "fallen": [0.75, 0.38], "statue": [0.5, 0.42],
-	"altar": [1.9, 1.9], "rubble": [0.6, 0.6], "stepping": [0.5, 0.5], "tree": [0.7, 0.55], "wall_low": [0.0, 0.42]}
+	"altar": [1.9, 1.9], "rubble": [0.6, 0.6], "stepping": [0.5, 0.5], "wall_low": [0.0, 0.42]}
 
 
 func _contact(p: Dictionary) -> void:

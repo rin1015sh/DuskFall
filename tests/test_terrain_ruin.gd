@@ -141,7 +141,7 @@ func test_ruin_props_build() -> void:
 	for ch: Node in sorted.get_children():
 		names.append(String(ch.name))
 	assert_true(names.has("ruin_masonry") or _has_desc(root, "ruin_masonry"), "다리·기둥 돌 그물")
-	assert_true(_has_desc(root, "ruin_bark"), "나무 줄기 그물")
+	assert_false(_has_desc(root, "ruin_bark"), "나무는 그물이 아니라 키트 그림(kit_trees)")
 	assert_eq(float(view._bridge_h.get(Vector2i(7, 2), -1.0)), 2.0, "땅이 갑판 높이인 다리 끝 칸")
 	assert_eq(String(view._bridge_vis.get(Vector2i(3, 2), "")), "water", "물 위 다리 칸")
 
@@ -170,25 +170,69 @@ func test_dressed_map_blocks() -> void:
 		assert_true(imp.has(Vector2i(int(c[0]), int(c[1]))), "소품 칸 %s 막힘" % [c])
 
 
-## 계단꼴(대각) 절벽 곁 평지 칸은 네모 하나(_uniform9)로 그리지 않는다 — 네 꼭짓점 중 이웃이 깎는 꼭짓점이 있으면
-## 안 깎인 네모와 틈이 나 배경이 비쳤다(2026-12-20 절벽 마루 검은 화살촉).
-func test_ruin_uniform_quad_checks_all_corners() -> void:
-	var g := make_grid(["......", "......", "......", "......", "......", "......"], "grass")
-	for y in 6:
-		for x in range(y, 6):
-			g.set_height(Vector2i(x, y), 2)  # 오른쪽 위가 높은 계단꼴
+func _stair_view(gap_key := "") -> RefCounted:
+	var g := make_grid(["........", "........", "........", "........", "........", "........", "........", "........"], "grass")
+	for y in 8:
+		for x in range(y, 8):
+			if gap_key != "":
+				g.set_material(Vector2i(x, y), gap_key)
+			else:
+				g.set_height(Vector2i(x, y), 2)  # 오른쪽 위가 높은 계단꼴
 	var root: Node3D = own(Node3D.new())
 	var view: Node3D = MapView.new()
 	root.add_child(view)
 	var sorted := Node3D.new()
 	root.add_child(sorted)
 	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false}})
-	var rt: RefCounted = view.ruin_t
-	rt._prep(Rect2i(0, 0, 6, 6).grow(2))
-	var c := Vector2i(3, 2)  # 높은 칸: (c.x, c.y+1) 꼭짓점 둘레에 낮은 칸 (2,2)가 있다
-	assert_false(rt._same_around(Vector3(c.x, 0, c.y + 1.0)), "아래 왼 꼭짓점은 깎인다")
-	assert_false(rt._uniform9(c), "깎이는 꼭짓점이 있으면 네모 하나로 그리지 않는다")
-	assert_true(rt._uniform9(Vector2i(5, 0)) or not rt._same_around(Vector3(6, 0, 0)), "가장자리 칸은 경계 처리 그대로")
+	return view.ruin_t
+
+
+## 계단꼴(대각) 절벽 곁 평지 칸은 네모 하나로 그리지 않는다 — 네 꼭짓점 중 움직이는 점이 있으면
+## 안 움직인 네모와 틈이 나 배경이 비쳤다(2026-12-20 절벽 마루 검은 화살촉).
+func test_ruin_uniform_quad_checks_all_corners() -> void:
+	var ct: RefCounted = _stair_view().contour
+	assert_false(ct.is_flat(Vector2i(4, 3)), "움직이는 꼭짓점이 있으면 네모 하나로 그리지 않는다")
+	assert_true(ct.is_flat(Vector2i(7, 0)), "경계에서 먼 칸은 네모 하나")
+
+
+## 경계선(2026-12-22): 계단꼴 절벽·재질 경계가 한 줄로 펴진다 — 계단 꼭짓점들이 대각선에서 0.12칸 안(안 펴면 ±0.35), 칸 가운데는 안 넘는다
+func test_ruin_contour_straightens_steps() -> void:
+	for key: String in ["", "dirt"]:
+		var ct: RefCounted = _stair_view(key).contour
+		for i in range(3, 6):
+			for c: Vector2i in [Vector2i(i, i), Vector2i(i, i + 1)]:  # 오목·볼록 꼭짓점
+				var p: Vector2 = Vector2(c) + ct.at(c.x * 3, c.y * 3)
+				assert_true(absf(p.y - p.x - 0.5) / sqrt(2.0) < 0.16, "%s 꼭짓점 %s → %s" % [key, c, p])
+		for i in ct._d.size():
+			assert_true(ct._d[i].length() <= 0.421, "칸 가운데를 넘지 않는다")
+
+
+## 쌓은 돌 절벽과 계단은 곧다(상자·디딤판이 경계점과 어긋나면 틈) — 평평한 포석 길 가장자리는 펴진다
+func test_ruin_contour_keeps_masonry() -> void:
+	var g := make_grid(["......", "......", "......", "......", "......", "......"], "grass")
+	for y in 3:
+		for x in range(y + 1, 6):
+			g.set_height(Vector2i(x, y), 2)
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "ruin_cliff": ["mmmmmm", "mmmmmm", "mmmmmm", "mmmmmm", "mmmmmm", "mmmmmm"]}})
+	assert_eq(view.ruin_t.contour.at(6, 3), Vector2.ZERO, "쌓은 돌 꼭짓점 그대로")
+
+
+## 유적 건축 목록의 나무·덤불은 키트 그림으로 선다(2026-12-22 — 잎 판 뭉치 대신), 붉은 잎은 tree_russet
+func test_ruin_trees_are_kit_props() -> void:
+	var RP := preload("res://scenes/battle/ruin_props.gd")
+	var kit: RefCounted = preload("res://scenes/kit/dungeon_kit.gd").open()
+	var ps: Array = RP.kit_trees([{"kind": "tree", "x": 5.5, "z": 1.5, "leaf": "leaves_red"}, {"kind": "tree", "x": 2.5, "z": 1.5}, {"kind": "column", "x": 1, "z": 1}])
+	assert_eq(ps.size(), 2)
+	assert_eq(String(ps[0]["id"]), "tree_russet")
+	assert_eq(String(ps[1]["id"]), "tree_broadleaf")
+	for p: Dictionary in ps:
+		assert_true(kit.has(p["id"]) and String(p["v"]) in kit.variants(p["id"]), "키트에 있는 그림")
+	assert_eq(ps[0]["at"], [5, 1])
 
 
 ## 환경 재질 생성기(tools/art/make_env_textures.py) 결과: 바닥·벽 재질은 256도트(8칸) 이음매 없는 판.
@@ -319,7 +363,7 @@ func test_ruin_rock_relief_in_shader() -> void:
 	assert_true(bool(TerrainRuin.make_mat("rock", shader).get_shader_parameter("relief")), "바위 relief 켬")
 	assert_false(bool(TerrainRuin.make_mat("block_top", shader).get_shader_parameter("relief")), "다른 재질 끔")
 	var tr := FileAccess.get_file_as_string("res://scenes/battle/terrain_ruin.gd")
-	assert_true(tr.contains('_quad_uv("rock"'), "평평한 면 사각형")
+	assert_true(tr.contains("_wall_quad(\"rock\""), "평평한 면 사각형(법선은 경계선을 따라 꼭짓점마다 — 2026-12-22)")
 	assert_false(tr.contains("boulder_table"), "옛 격자 둔덕 없음")
 
 

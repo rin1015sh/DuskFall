@@ -15,14 +15,14 @@
   절벽 위·아래 풀·바위 자동 장식(`art.cliff_decor`), 오르기 지점 절벽 면에 사다리(`art.climb_art`). 비탈은 이어진 칸 높이를 넓게 평균해 곧고 완만하게 그리고,
   캐릭터·소품·하이라이트는 그려진 바닥(map_view.ground_at)에 선다. 규칙 높이는 칸 정수 그대로. 그림자는 서남서 높은 햇빛 하나로(드리운 그림자·면 음영 — terrain_natural.SUN (-0.6, 0.72, 0.3), 2026-12-19 북서에서 바꿈. 지형 그늘·벽 그림자(map_light)·소품 드리운 그림자(kit3d.set_cast_transform)·장식 모두 이 상수를 읽음 — 바꾸면 tools/bake_terrain.gd로 다시 굽기, 소스가 바뀌면 옛 .bin을 먼저 지움).
   유적 지형(맵 `art.terrain: "ruin"`, 2026-12-19 — scenes/battle/terrain_ruin.gd, 유적 실험실 견본 6): 규칙 높이는 블록 지형 그대로(ground_at = 칸 높이, 계단만 비탈), 그림은
-  윗면 칸을 3×3으로 나눠 공유 잡음으로 가로 흔들고(AMP 0.18) 꼭짓점 둘레 가장 높은 칸이 하나·셋이면 모서리를 0.3 깎음, 높은 이웃 밑 그늘(정점 색), 다른 재질 이웃 쪽 가장자리는 덩이 모양으로 잘라 섞음(edge_blend — 2026-12-20: 겹 순서 LAYER_RANK가 높은 재질만 사라지고 낮은 이웃은 그대로, 밑깔개 = 맞닿은 이웃 재질(under_key — 늘 풀이던 때는 흙·판석 경계에 초록 띠), 밑깔개는 제 높이·사라지는 겹 +0.004, 잘라 내는 모양 = 1도트 격자 값 잡음 5·2도트(옛 3도트 네모 덩이는 계단처럼 각짐)).
+  윗면 칸을 3×3으로 나누고 경계점은 경계선(scenes/battle/ruin_contour.gd, 2026-12-22)이 옮긴다: 높이·재질이 갈리는 칸 변의 점을 맵 전체에서 이어 10번 펴고(PASSES) 넓게 줄어든 만큼 7번 거른 값으로 되돌림(BACK) + 2~3칸 물결 0.09, 최대 0.42칸. 쌓은 돌 절벽·계단·맵 가장자리는 고정. 한 번 재고 굳힘(amber 0.4초), 안쪽 점은 칸 둘레에서 이어 받아 틈·겹침 없음. 바위 면 법선도 선을 따라 고르게(꼭짓점마다), 높은 이웃 밑 그늘(정점 색), 다른 재질 이웃 쪽 가장자리는 덩이 모양으로 잘라 섞음(edge_blend — 2026-12-20: 겹 순서 LAYER_RANK가 높은 재질만 사라지고 낮은 이웃은 그대로, 밑깔개 = 맞닿은 이웃 재질(under_key — 늘 풀이던 때는 흙·판석 경계에 초록 띠), 밑깔개는 제 높이·사라지는 겹 +0.004, 잘라 내는 모양 = 1도트 격자 값 잡음 5·2도트(옛 3도트 네모 덩이는 계단처럼 각짐)).
   절벽 종류 `art.ruin_cliff`(줄마다 n·m) — 없으면 박석·판석 윗면이면 쌓은 돌(m), 나머지 쪼개진 바위 기둥(n — 윗면 가장자리 꺾은선을 따라 판 2~3개, 앞뒤 들쭉·깎은 윗 모서리·중간 턱 이끼·풀 턱·담쟁이).
   계단 `art.ruin_stairs` [[x, y, "<"|">"|"^"|"v"(오르는 쪽)]] — 칸 높이 = 높은 쪽, 낮은 이웃까지 돌계단(규칙은 flags climb). 벽 칸은 쌓은 돌 기둥, 맵 밖은 OUT_DROP 4 낮은 낭떠러지, 북쪽 보는 면은 안 그림.
   재질 = 키트 바닥 id → 유적 재질(FLOOR_KEYS, `art.ruin_floor`가 덮어씀), 그림 assets/ruin_tex(make_ruin_textures.py --out). 덩어리마다 재질 키별 그물 "rt_<키>"(map_chunks._build_ruin_chunk), 재질 셰이더 ruin_terrain.gdshader:
   빛 없음, 세계 좌표 삼면 투영(1유닛 = 32도트), 해 음영 = 면 법선·SUN(sun_k 0.45·wrap 0.3·3단·최저 0.6·남쪽 채움 0.12·윗면 top_gain 1.08), 뒷면이 보이면 법선 뒤집기(모서리 깎기로 꺾인 기둥이 검은 판으로 보이던 것), 어둠 dark_tex·층 자르기·거울 버림·캐릭터 비침은 terrain.gdshader와 같다.
   땅이 드리우는 칸 그늘은 끔(map_light — 칸 높이로 재면 칸 모양 계단, 자연 지형처럼 벽만). 물 색 맵 `art.water` {col, deep, k, lift}(overlay water_col·water_deep·water_k — 반사 뒤 물 색으로 덮고, 빛 판 깊이 어둠을 낮은 물만큼 lift로 되돌림). 시범 맵 sunken_ruin(tools/style_lab/ruin/gen_game_map.py가 만든다). tests/test_terrain_ruin.gd.
   유적 소품(3단계, 2026-12-19 — scenes/battle/ruin_props.gd, 그물 조각 공용 scenes/battle/ruin_mesh.gd): 맵 `art.ruin_build` [{kind, …}] 목록을 map_view가 다리 짓기 뒤 쌓는다 — 재질 키별 그물 "ruin_<키>"(재질은 지형과 같은 rt_<키>). 성벽 조각(2026-12-22): turret·merlons·gatehouse(z = 성벽 앞면, 막는 칸은 앞 한 줄) — 세운 그림 판(키트 city_gate)은 3D 담과 각도가 달라 붙이지 않는다. `art.clean_walls` [[x0, y0, x1, y1]] 칸의 벽에는 자동 잔해·덩굴 없음.
-  종류 column·arch·recess·statue·rubble·frieze·bridge·altar·stepping·stele·tower·fallen·wall_low·tree·bush·fern·flora·falls(_p_<kind>, y가 없으면 그림 땅 높이 top_h). 잎·고사리는 카메라 보는 판(CAM_UP), 재질 셰이더 uniform gain 1.25(어두운 잎 밝힘), 판 재질(CARD_KEYS — uv_mode 1).
+  종류 column·arch·recess·statue·rubble·frieze·bridge·altar·stepping·stele·tower·fallen·wall_low·tree·bush·fern·flora·falls(_p_<kind>, y가 없으면 그림 땅 높이 top_h). 나무·덤불(tree·bush)은 그물이 아니라 키트 그림으로(kit_trees → map_decor, 붉은 잎 = tree_russet, 2026-12-22), 고사리는 카메라 보는 판(CAM_UP), 재질 셰이더 uniform gain 1.25(어두운 잎 밝힘), 판 재질(CARD_KEYS — uv_mode 1).
   다리는 갑판 높이를 칸에 남김(땅이 갑판 이상인 칸 → mv._bridge_h, `water` 목록 칸 → _bridge_vis "water" — 캐릭터는 판 위, 밑은 물). 폭포는 MeshInstance 판(ruin_falls.gdshader — 6프레임 흐름, assets/ruin_tex/falls.png).
   그림 높이와 규칙 높이가 다른 칸은 `art.ruin_under` {"x,y": [높이, 재질 키]}(다리 밑 물 등 — top_h·top_key), 물 판 높이·정보 텍스처 높이는 map_view.vis_height(c). 규칙 쪽 막힘(기둥·석상·나무 impassable)과 빛(light_sources)은 맵 데이터가 따로 가진다.
   기존 맵 옮기기(4단계, 2026-12-19): tools/style_lab/ruin/dress_maps.py가 맵 JSON에 art.terrain ruin·art.water·art.ruin_build·막는 칸(art.ruin_block + flags impassable)을 쓴다 — 자리 점검은 tools/map_cells.gd 칸 글자(벽·막힘·물·오르기·물체·소품·생물 자리·맵 데이터가 쓰는 칸이면 멈춤). 잿개울 밖 맵은 대충 준 자리에서 가장 가까운 빈 평지 칸으로 붙인다(Snap — 둘레 1칸이 같은 높이, 길(=) 위는 안 됨, 다시 돌려도 같은 자리).
@@ -31,7 +31,7 @@
   실선 걷기(2026-12-20): 다리 홍예 채움·바닥 판석은 틈 없이(ruin_props _p_bridge — 틈으로 물·배경이 곧은 실선), 난간은 틈 없이(틈으로 세로 실선), 홍예 돌·쌓은 돌 틈 1도트 안, 쌓은 돌 뒤판(줄눈) 0.56(옛 0.3 = 검은 실선 — terrain_ruin._masonry). 칸에 맞추지 않는 눕힌 바닥 무늬(Kit3D.FREE_DECALS)는 세로 1/sin P(줄 빠짐 없음), 깔개·가죽·장치 판은 그대로. ruin 마감 대비 1.04·채도 1.0(옛 1.08·1.08 — 재질이 명암을 맡음, 전체 채도 올림은 재질 사이 채도 차를 키웠다).
   입체·원근·이음(2026-12-20): 쌓은 돌·바위 판은 세계 위치로 나눈 돌 경계(terrain_ruin.wall_courses — 0.5 세계 격자 줄, course_blocks — 칸 경계가 아니라 세계 위치 해시로 끊고 진짜 끊는 곳에만 0.016 틈 → 칸마다 세로 실선 없음), 벽돌은 줄눈 없는 다듬은 돌 재질 ashlar, 바위 판은 끊는 끝에만 세로 모따기. 바위 재질 rock = 해 방향 볼록 바위 덩이(덩이·면 조각별 빛 4단계, 덩이 위·왼 밝은 테, 비 얼룩 세로 줄, 틈 아래 이끼).
   ruin_terrain 셰이더 sun_k 0.78·fill_k 0·shade_min 0.5(옛 0.45·0.12·0.6 — 앞면이 윗면의 0.97로 평평했다 → 0.75). 윗면 경계 사라짐은 네 변 + 대각 네 모서리 fade(TerrainRuin.fade_alpha — 꼭짓점 거리 0·0.5·1, 옛 1/3칸 계단). 풀 끝 늘어짐은 세계 위치 해시 6점 + 밑 그늘 막(rt_shade — map_view CHUNK_MATS shade_veil, 셰이더 아닌 재질이라 rt_ 이름 피함).
-  절벽 바위 면 다시(2026-12-20 2차 — 판 상자 + 면 조각 재질이 '대각선 긋고 색만 바꾼 땅따먹기', 같은 날 렉 줄이기 4차에서 그물 → 셰이더): terrain_ruin._rock은 면을 평평한 사각형(ruin_mesh._quad_uv)으로만, UV.x = 평면 번호(면 위치·방향 해시).
+  절벽 바위 면 다시(2026-12-20 2차 — 판 상자 + 면 조각 재질이 '대각선 긋고 색만 바꾼 땅따먹기', 같은 날 렉 줄이기 4차에서 그물 → 셰이더): terrain_ruin._rock은 면을 평평한 사각형(_wall_quad)으로만, UV.x = 단 높이 번호(2026-12-22 — 전엔 면 위치 해시라 비스듬한 절벽에서 칸 폭으로 끊김).
   바위 덩이 밭은 ruin_terrain.gdshader rock_relief가 화소마다(uniform relief — make_mat이 rock만 켬): 평면마다 0.62 × 0.5 격자에 덩이 하나(fract 해시 hq로 가운데·반지름·높이), 이웃 덩이 둔덕 h(1 − r⁴)의 최댓값과 기울기 → 법선을 기울여 해 음영 3단이 덩이 모양을 따르고,
   두 덩이가 만나는 골은 relief_ao 0.7 + 0.3 × 높이로 어둡게(금). 세계 위치로 세므로 같은 평면 옆 칸과 이음 없음. 재질 rock은 돌 결만(둥근 홈·혹·짧은 실금·지의류 — 큰 명암은 셰이더).
   그물 덩이(옛 boulder_table·_grid_sm)는 삼각형 22만·짓기 +3초라 뺐다(perf.md 4차).
@@ -102,8 +102,7 @@
   칸 어둠(지형 셰이더 dark_tex·소품·인형 색) = scenes/battle/light_field.gd dark_of: 맵 기본 빛 어둠에서 시야선 닿는 광원 거리로 매끄럽게(밝음 반지름 끝 ≈ 0.36, 어스름 끝 → 기본), 규칙 빛 단계 테두리(밝음 ≤ 0.36·어스름 0.3~0.72·어둠 ≥ 0.7). 그림자 칸(shadow 플래그 — 2막 저녁 그림자)은 기본 어둠 0.3(SHADOW_DARK), 꺼진 광원(off)은 건너뜀. 빛 단계 캐시도 여기(map_view는 위임, 그림 어둠만 바뀐 칸 = _dark_changed).
   바람 흔들림 없음(2026-12-01 — 잎·풀·덤불 흔들림을 셰이더·잎 바람 정보째 걷어 냄, 처음부터 다시 만들 예정. 서 있는 판은 움직이지 않고 기본 판 재질 prop.gdshader로 묶인다).
   구운 잎(나무·덤불, 2026-11-30 — 잎 샘플 C, 옛 셰이더 잎 덩어리는 수세미처럼 보여 걷어 냄): 도트 변환(tools/pixelize_kit.py leaf_c, LEAF_C)이
-  원본 그림의 큰 명암(흐린 밝기 + 북서쪽 공 음영)은 그대로 두고 수관 안을 둥근 잎 덩이(반지름 3~6도트·가장자리 물결, 위·왼쪽 초승달 +1·아래·오른쪽 테 −1, 아래 덩이가 앞, 덩이 사이 틈은 두 단 어둡게, 소나무는 처진 납작 층 — _paint_clumps, 2026-12-20 그래픽 재정립 D: 옛 3~5도트 작은 잎 3도트 간격은 수관 전체가 같은 굵기로 자글거렸다)로
-  다시 찍는다 — 잎마다 무작위 명암 흔들기 없음. 잎 색 = 조각마다 원본 잎 색 5단 계단(LEAF_Q)(어두운 쪽 차갑게·밝은 쪽 따뜻하게, 채도 낮은 눈은 틀지 않음), 열매·꽃은 그대로.
+  수관 덩어리를 원본 밝기에서 그대로 읽어(가까운 흐림 + 먼 흐림 차 = 덩이 사이 골) 명암 5면으로 나누고, 면 경계·윤곽만 잎 모양으로, 면 안은 드문 잎 자국만(tools/leaf_paint.py, 2026-12-22 — 둥근 덩이를 새로 얹던 _paint_clumps는 원본 덩어리를 지워 뺌). 잎 색 = 원본 밝은 잎 색조의 5단 계단(leaf_paint.ramp)(어두운 쪽 차갑게·밝은 쪽 따뜻하게, 채도 낮은 눈은 틀지 않음), 열매·꽃은 그대로.
 
   그림체 방향(2026-11-26): 첨부 참고 화풍처럼 격자가 드러나지 않게 어우러진 깔끔한 도트. 새 그림 추가 허용.
   게임 전체 디렉션(2026-11-30, docs/art/ART_DIRECTION.md 1절 — 새 그림·맵은 먼저 본다): **해질녘 변경** — 늦은 오후~해질녘 빛, 빛은 호박빛·그늘은 푸른 보라(검정 아님),

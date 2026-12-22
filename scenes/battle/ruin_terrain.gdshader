@@ -115,7 +115,7 @@ void fragment() {
 	// 바닥 32도트가 25줄, 벽 32도트가 20줄로 줄며 줄이 빠지고 겹쳐(같은 1도트가 1~3화소) 무늬가 들쭉날쭉했다.
 	float sv = dot(wpos, SCR_V);
 	if (uv_mode == 1) uv = UV;
-	else if (an.x > an.z && an.y < 0.55) uv = vec2(wpos.z, sv) / tex_units;  // 동서를 보는 면(거의 옆으로 보임)
+	else if (an.x > an.z * 2.2 && an.y < 0.55) uv = vec2(wpos.z, sv) / tex_units;  // 동서를 보는 면(거의 옆으로 보임)
 	else uv = vec2(wpos.x, sv) / tex_units;
 	vec4 c = texture(tex, uv);
 	if (c.a < 0.5) discard;
@@ -129,7 +129,7 @@ void fragment() {
 	}
 	float relief_ao = 1.0;
 	if (relief && uv_mode == 0 && an.y < 0.55) {
-		vec3 tg = an.x > an.z ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+		vec3 tg = an.x > an.z * 2.2 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
 		vec3 r = rock_relief(UV.x, dot(wpos, tg), wpos.y);
 		n = normalize(n - tg * r.y - vec3(0.0, 1.0, 0.0) * r.z);
 		relief_ao = 0.7 + 0.3 * clamp(r.x / 0.14, 0.0, 1.0);  // 골·틈 어둡게
