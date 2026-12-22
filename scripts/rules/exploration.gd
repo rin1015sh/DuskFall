@@ -4,6 +4,7 @@ extends Node
 ## world["explore"] = 이 노드. 실시간에서는 반응이 발동하지 않는다(적대 행동은 전투를 시작한다).
 
 const MapReveal := preload("res://scripts/rules/map_reveal.gd")
+const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -186,7 +187,7 @@ func _follow(lead: Node, trail: Array[Vector2i]) -> void:
 	var grid: Node = world["grid"]
 	var i := 1
 	for o: Node in party:
-		if o == lead or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o):
+		if o == lead or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o) or _apart(o, lead):
 			continue
 		var want: Vector2i = trail[mini(i, trail.size() - 1)]
 		i += 1
@@ -222,7 +223,7 @@ func regroup() -> void:
 					near.append(n)
 	var taken := {}
 	for o: Node in party:
-		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o):
+		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o) or _apart(o, leader):
 			continue
 		if grid.distance(grid.cell_of(o), lc) <= 2:
 			continue
@@ -894,13 +895,22 @@ func _trail_back(dist: float) -> Vector2:
 	return p
 
 
+## 다른 층에 있나(전투 중 혼자 계단을 오른 뒤 등) — 걸어서는 못 가니 따라가기를 쉰다.
+## (안 거르면 프레임마다 맵 전체를 뒤져 큰 맵에서 몇 초씩 멈췄다. 묶인 파티원은 다음에 계단을 쓸 때 같이 건넌다.)
+func _apart(a: Node, b: Node) -> bool:
+	if (world.get("floors", []) as Array).is_empty():
+		return false
+	var grid: Node = world["grid"]
+	return FloorLinks.floor_of(world, grid.cell_of(a)) != FloorLinks.floor_of(world, grid.cell_of(b))
+
+
 func _update_followers() -> void:
 	if leader == null or (not walks.has(leader) and _trail.size() < 2):
 		return
 	var grid: Node = world["grid"]
 	var k := 0
 	for o: Node in party:
-		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o):
+		if o == leader or not linked.get(o, false) or o.dead or o.is_down() or not grid.has_creature(o) or _apart(o, leader):
 			continue
 		k += 1
 		var target := _trail_back(FOLLOW_GAP * k)

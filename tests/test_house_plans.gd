@@ -206,3 +206,18 @@ func test_roof_by_storey() -> void:
 	b.view = {}
 	b.update(1.0, [Vector2i(5, 6)], none)
 	assert_false(home["nodes"]["front"].visible or home["nodes"]["up1"].visible or home["nodes"]["roof"].visible, "1층: 다 걷힌다")
+
+
+## 전투 뒤 파티가 층으로 갈리면 따라가기를 쉰다(프레임마다 갈 수 없는 길을 찾아 화면이 멈췄다). 계단을 쓰면 같이 건넌다.
+func test_followers_wait_on_other_floor() -> void:
+	var w := _chase_world()
+	w["turns"].in_combat = false
+	var g: Node = w["grid"]
+	var p := make_creature({"team": "party"})
+	var q := make_creature({"team": "party"})
+	g.place(p, Vector2i(7, 0))
+	g.place(q, Vector2i(3, 3))
+	var ex: Node = own(preload("res://scripts/rules/exploration.gd").new().setup(w, [p, q]))
+	assert_true(ex._apart(p, q), "다른 층")
+	g.move_creature(p, Vector2i(0, 0))
+	assert_false(ex._apart(p, q), "같은 층")
