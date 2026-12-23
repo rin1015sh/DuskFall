@@ -84,7 +84,13 @@
       "cloak": "cloak_of_protection",
       "cloak_color": "#3a1218",
       "weapon": "longsword",
-      "ranged": "light_crossbow"
+      "ranged": "light_crossbow",
+      "hair_style": "hair_swept",
+      "beard": "beard_goatee",
+      "eye_style": "eye_narrow",
+      "outfit_parts": ["high_collar", "chain"],
+      "accent": "#4a141c",
+      "accent2": "#d0a040"
     }
   },
   "source": "original",

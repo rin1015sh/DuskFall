@@ -104,7 +104,8 @@ static func material_color(mat_id: String) -> String:
 static func look(c: Node) -> Dictionary:
 	if c.has_meta("monster"):
 		return monster_look(c)
-	var sp := species_look(str(c.species_id))
+	var app := appearance_of(c)
+	var sp := species_look(str(app.get("species", c.species_id)))
 	var eq: Dictionary = c.equipment
 	var set_name: String = str(c.active_set) if str(c.active_set) != "" else "melee"
 	var main := str(eq.get(set_name + "_main", ""))
@@ -135,7 +136,7 @@ static func look(c: Node) -> Dictionary:
 		"set": set_name,
 	}
 	apply_outfit(out, str(c.class_id))  # 클래스 기본 복장(2026-12-18)
-	Appearance.apply_to_look(out, appearance_of(c))  # 생성 화면에서 고른 외형(머리 모양·색·눈·수염·체형)
+	Appearance.apply_to_look(out, app)  # 생성 화면에서 고른 외형(머리 모양·색·눈·수염·체형)
 	out["key"] = JSON.stringify(out)
 	return out
 
@@ -161,14 +162,14 @@ static func apply_outfit(out: Dictionary, class_id: String) -> void:
 			(out["outfit"]["parts"] as Array).append("belt")
 
 
-## 생물의 외형(spec.appearance — 저장·불러오기는 spec 메타째). 없으면 {}(종족 기본 모습).
+## 생물의 외형(spec.appearance — 저장·불러오기는 spec 메타째). 없으면 이름 있는 동료의 외형(people), 그것도 없으면 {}(종족 기본 모습).
 static func appearance_of(c: Node) -> Dictionary:
 	if c.has_meta("appearance"):
 		return c.get_meta("appearance")
 	var spec: Variant = c.get_meta("spec", {})
 	if spec is Dictionary and (spec as Dictionary).get("appearance") is Dictionary:
 		return spec["appearance"]
-	return {}
+	return Appearance.person(str(c.name))
 
 
 ## 생성 화면 미리보기용 모습(생물 없이 — 종족·외형·클래스 옷)
@@ -191,7 +192,7 @@ static func look_for(species_id: String, app: Dictionary, class_id: String = "",
 ## 몬스터 인형 모습(데이터 art.doll — 장비 칸이 없어 데이터가 정한다): template·skin·hair·extras·tunic·armor·helmet(색)·cloak·
 ## weapon(근접)·ranged(원거리 — 원거리 공격 때 바꿔 든다, 메타 doll_set)·offhand, 그대로 넘기는 body_mul·eye_color·eye_doll·horn_color·bare(옷 없음).
 const MONSTER_PASS := ["body_mul", "eye_color", "eye_doll", "horn_color", "bare", "body", "shape", "skin2", "skin_kind", "front_legs",
-	"wing_color", "wing_span", "hunch", "arms_forward", "snout_len", "tail_k"]
+	"wing_color", "wing_span", "hunch", "arms_forward", "snout_len", "tail_k", "face_marks"]
 
 
 ## 짐승·괴물 인형(beast_rig.gd)으로 그릴 모습인가: body가 아래 다섯 중 하나일 때만(모르는 값은 사람형 — 2026-12-23 버그: 생성한 캐릭터의
@@ -201,6 +202,14 @@ const BEAST_BODIES := ["quad", "spider", "bird", "vortex", "worm"]
 
 static func is_beast(lk: Dictionary) -> bool:
 	return str(lk.get("body", "")) in BEAST_BODIES
+
+
+const HUMAN_KINDS := ["humanoid", ""]  # 저절로 다른 얼굴을 받는 무리(사람 — 몬스터 데이터 creature_type, 구경거리 사람은 "")
+
+
+static func m_type(c: Node) -> String:
+	var m: Variant = c.get_meta("monster", {})
+	return str((m as Dictionary).get("creature_type", "")) if m is Dictionary else ""
 
 
 static func monster_look(c: Node) -> Dictionary:
@@ -225,6 +234,17 @@ static func monster_look(c: Node) -> Dictionary:
 	}
 	if d.has("cloak_color") and not out["cloak_look"].is_empty():
 		out["cloak_look"]["color"] = str(d["cloak_color"])
+	if d.has("head") and helm == "":  # 모자·두건·관(장비가 아닌 차림)
+		out["head_look"] = (d["head"] as Dictionary).duplicate(true)
+	if not is_beast(d) and Color(str(out["hair"])).a > 0.01:
+		var app := {} if d.has("hair_style") or not HUMAN_KINDS.has(str(m_type(c))) else Appearance.varied(str(c.name) + str(out["tunic"]) + str(out["skin"]))
+		if "beard" in out["extras"]:
+			app.erase("beard")
+			app["body"] = "body_m"
+		app.merge(d, true)
+		Appearance.apply_to_look(out, app)
+	elif d.has("outfit_parts"):
+		Appearance.apply_to_look(out, {"outfit_parts": d["outfit_parts"], "accent": d.get("accent", "#c9a24a")})
 	for k: String in MONSTER_PASS:
 		if d.has(k):
 			out[k] = d[k]

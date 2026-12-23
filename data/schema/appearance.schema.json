@@ -123,6 +123,16 @@
           "id"
         ]
       }
+    },
+    "people": {
+      "$comment": "이름 있는 인물의 외형(스폰 id = person_<id>) — 그림만, 종족·수치는 그대로",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
     }
   }
 }

@@ -122,7 +122,10 @@
       "cloak": "cloak_of_protection",
       "cloak_color": "#8a4a26",
       "weapon": "quarterstaff",
-      "eye_color": "#e0a040"
+      "eye_color": "#e0a040",
+      "outfit_parts": ["stole"],
+      "accent": "#8a4a26",
+      "accent2": "#e0a040"
     }
   },
   "ai": {

@@ -98,7 +98,15 @@
       "cloak": "cloak_of_protection",
       "cloak_color": "#5a5450",
       "weapon": "greatsword",
-      "ranged": "heavy_crossbow"
+      "ranged": "heavy_crossbow",
+      "hair_style": "hair_swept",
+      "beard": "beard_long",
+      "eye_style": "eye_fierce",
+      "face_marks": [{"x": 0.45, "y": 0.25, "rows": ["R", "R", "R"], "color": "#8a4038"}],
+      "outfit_parts": ["great_pauldrons", "tabard"],
+      "accent": "#6a6460",
+      "accent2": "#8a8c92",
+      "body_type": "body_m"
     }
   },
   "source": "original",

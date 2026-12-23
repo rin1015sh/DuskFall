@@ -87,7 +87,12 @@
       "cloak": "cloak_of_protection",
       "cloak_color": "#4a2a26",
       "weapon": "scimitar",
-      "ranged": "light_crossbow"
+      "ranged": "light_crossbow",
+      "hair_style": "hair_messy",
+      "eye_style": "eye_fierce",
+      "face_marks": [{"x": -0.5, "y": 0.0, "rows": ["R", "R"], "color": "#8a4038"}],
+      "outfit_parts": ["muffler"],
+      "accent": "#8a2e22"
     }
   },
   "source": "SRD 5.2.1",

@@ -100,7 +100,15 @@
       "cloak": "cloak_of_protection",
       "cloak_color": "#8a8480",
       "weapon": "shortsword",
-      "ranged": "longbow"
+      "ranged": "longbow",
+      "extras": ["ears_pointed"],
+      "hair_style": "hair_braid",
+      "eye_style": "eye_sharp",
+      "beard": "beard_none",
+      "body_type": "body_f",
+      "outfit_parts": ["glove_left", "quiver"],
+      "accent": "#2e241c",
+      "face_marks": [{"x": 0.5, "y": -0.1, "rows": ["R"], "color": "#8a4038"}]
     }
   },
   "source": "original",

@@ -131,6 +131,21 @@ static func normalized(app: Dictionary, species_id: String, lineage_id: String =
 static func apply_to_look(lk: Dictionary, app: Dictionary) -> void:
 	if app.is_empty():
 		return
+	for k: String in ["face_marks", "tunic"]:  # 이름 있는 인물의 흉터·칠, 옷 색
+		if app.has(k):
+			lk[k] = app[k]
+	if app.has("outfit_parts"):  # 이름 있는 인물의 전용 덧옷(클래스 덧옷에 더한다 — "-이름"은 뺀다)
+		var o: Dictionary = (lk.get("outfit", {}) as Dictionary).duplicate(true)
+		var ps: Array = Array(o.get("parts", []))
+		for p: String in app["outfit_parts"]:
+			if p.begins_with("-"):
+				ps.erase(p.substr(1))
+			elif not p in ps:
+				ps.append(p)
+		o["parts"] = ps
+		o["accent"] = str(app.get("accent", o.get("accent", "#c9a24a")))
+		o["accent2"] = str(app.get("accent2", o["accent"]))
+		lk["outfit"] = o
 	for k: String in ["skin", "eye_color", "horn_color", "hair_style", "eye_style", "beard"]:  # 체형(body)은 body_mul로만 — 모습의 body는 몬스터 몸 종류(네발·거미…)다
 		if app.has(k):
 			lk[k] = str(app[k])
@@ -150,6 +165,32 @@ static func apply_to_look(lk: Dictionary, app: Dictionary) -> void:
 		var ex: Array = Array(lk.get("extras", [])).duplicate()
 		ex.erase("beard")  # 종족 기본 수염 대신 고른 수염
 		lk["extras"] = ex
-	var bt := entry(str(app.get("body", "")))
+	var bt := entry(str(app.get("body_type", app.get("body", ""))))
 	if not bt.is_empty():
 		lk["body_mul"] = bt.get("doll_mul", {})
+
+
+## 이름 있는 인물의 외형(appearance.json people — 스폰 id로 찾는다, torvan_waiting처럼 장면용 id는 앞 이름). 그림만 — 종족·수치는 바꾸지 않는다.
+## species = 그 인물의 이야기 속 종족 모습(귀·엄니·피부 틀)
+static func person(spawn_id: String) -> Dictionary:
+	var e := entry("person_" + spawn_id)
+	return e if not e.is_empty() else entry("person_" + spawn_id.get_slice("_", 0))
+
+
+## 사람 모습 몬스터가 여럿일 때 서로 다르게: 머리 모양·눈·수염·체형을 이름으로 정한다(같은 이름은 늘 같은 얼굴 — 저장할 것이 없다)
+const VARY_HAIR := {"body_m": ["hair_short", "hair_messy", "hair_swept", "hair_shaved", "hair_topknot", "hair_curly", "hair_ponytail"],
+	"body_f": ["hair_bob", "hair_long", "hair_braid", "hair_bun", "hair_ponytail", "hair_wavy", "hair_twin_braids"]}
+const VARY_BEARD := ["beard_none", "beard_none", "beard_stubble", "beard_short", "beard_mustache", "beard_goatee", "beard_full", "beard_chops"]
+const VARY_EYES := ["eye_round", "eye_almond", "eye_narrow", "eye_sleepy", "eye_sharp"]
+
+
+static func varied(seed_text: String) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(seed_text)
+	rng.randi()
+	var body := "body_f" if rng.randf() < 0.42 else "body_m"
+	var hs: Array = VARY_HAIR[body]
+	var out := {"body": body, "hair_style": hs[rng.randi() % hs.size()], "eye_style": VARY_EYES[rng.randi() % VARY_EYES.size()], "beard": "beard_none"}
+	if body == "body_m":
+		out["beard"] = VARY_BEARD[rng.randi() % VARY_BEARD.size()]
+	return out

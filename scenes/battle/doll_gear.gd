@@ -11,7 +11,8 @@ const Armor := preload("res://scenes/battle/doll_armor.gd")
 const Outfit := preload("res://scenes/battle/doll_outfit.gd")
 enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }  # doll_rig.K와 같은 순서
 const PATTERN := {"chain": 1, "scale": 2, "studs": 3, "quilt": 5, "bands": 6}
-const UNDER := Color("#4a3a2c")  # 갑옷 밑 바지·속옷
+const UNDER := Color("#454048")  # 갑옷 밑 바지·속옷(가죽·신의 갈색과 갈리게 회색 천 — 옷 색이 조금 섞인다)
+const Cloth := preload("res://scenes/battle/doll_cloth.gd")
 ## 머리카락을 덮는 머리 장비
 const COVERS_HAIR := ["helmet", "greathelm", "hood", "hat", "cavalier"]  # 모자도 정수리 머리카락을 덮는다(뒤로 늘어진 머리만)
 const SIDES := {"r": -1.0, "l": 1.0}
@@ -71,7 +72,7 @@ static func build(r: Node3D) -> void:
 		var ak: int = r._kind_of(armor, K.CLOTH)
 		var m: Material = r._mat(col, pat, ak)
 		var m_plain: Material = r._mat(col.darkened(0.08), 0, ak)
-		var m_under: Material = r._mat(UNDER, 0, K.CLOTH)
+		var m_under: Material = r._mat(UNDER.lerp(Color(str(look.get("tunic", "#454048"))).darkened(0.45), 0.3), 0, K.CLOTH)
 		var form: Dictionary = armor.get("form", {})
 		if "torso" in cover and Armor.torso(r, armor, dm, m, col, ak):
 			pass  # 계열 몸통(doll_armor.gd)
@@ -93,9 +94,14 @@ static func build(r: Node3D) -> void:
 		r._ball(j["hips"], waist + t * 0.6, m_under, Vector3(0, -0.5, 0), Vector3(1.0, 0.72, (depth + t) / (waist + t)))
 		for sd: String in ["r", "l"]:
 			r._shell("hip_" + sd, lr + t * 0.5, thigh, m_under)
-			r._shell("knee_" + sd, lr * 0.85 + t * 0.5, shin * 0.85, m_under)
+			r._shell("knee_" + sd, lr * 0.85 + t * 0.5, shin * 0.97, m_under)
 			if "upper_arm" in cover:
-				r._shell("shoulder_" + sd, ar + t, arm * (0.3 if armor.get("clothes", false) else 0.5), m)
+				# 가죽 갑옷: 소매는 옷 색 천(클래스 색이 팔에서 보이게 — 온몸이 갈색 한 덩어리가 되지 않게), 어깨만 가죽 덮개
+				var sleeve: bool = ak == K.LEATHER and not armor.get("clothes", false) and look.has("tunic")
+				r._shell("shoulder_" + sd, ar + t, arm * (0.3 if armor.get("clothes", false) else 0.5), r._mat(Color(str(look["tunic"])).darkened(0.06), 0, K.CLOTH) if sleeve else m)
+				if sleeve:
+					r._shell("elbow_" + sd, ar * 0.88 + t * 0.8, arm * 0.26, r._mat(Color(str(look["tunic"])).darkened(0.14), 0, K.CLOTH))
+					r._ball(j["shoulder_" + sd], ar + t + 0.7, m, Vector3(0, -0.4, 0), Vector3(1.0, 0.85, 1.05))
 			if "forearm" in cover:
 				r._shell("elbow_" + sd, ar * 0.88 + t, arm * 0.42, m_plain)
 			if "thigh" in cover:
@@ -105,12 +111,23 @@ static func build(r: Node3D) -> void:
 			if "pauldron" in cover and not form.has("pauldron") and int(Armor.STYLE.get(str(form.get("base", "")), {}).get("pauld", 0)) == 0:
 				r._ball(j["shoulder_" + sd], ar * 1.7, r._mat(col.lightened(0.06), 0, ak), Vector3(0, 0.2, 0), Vector3(1.1, 0.8, 1.1))
 		if "skirt" in cover:
-			var skm := CylinderMesh.new()  # 허리에서 넓적다리 중간까지 퍼지는 자락
+			var skm := CylinderMesh.new()  # 허리에서 넓적다리 중간까지 퍼지는 자락(다리를 따라 부푼다 — doll_cloth)
 			skm.top_radius = waist + t
 			skm.bottom_radius = waist + t + 2.2
-			skm.height = thigh * 0.55
-			skm.radial_segments = 14
-			r._mesh(j["hips"], skm, m, Vector3(0, -skm.height * 0.5, 0), Vector3.ZERO, Vector3(1, 1, (depth + t) / (waist + t)))
+			skm.height = thigh * (0.72 if armor.get("clothes", false) else 0.55)
+			skm.radial_segments = 16
+			var szs := (depth + t) / (waist + t)
+			var skirt_pat := pat if pat != 0 else (7 if ak == K.CLOTH else 0)
+			r._mesh(j["hips"], skm, Cloth.mat(r, col, skirt_pat, ak, skm.height, skm.bottom_radius * szs, szs), Vector3(0, -skm.height * 0.5, 0), Vector3.ZERO, Vector3(1, 1, szs))
+			if armor.get("clothes", false):  # 자락 끝 짙은 단
+				var hm0 := CylinderMesh.new()
+				hm0.top_radius = skm.bottom_radius - 0.1
+				hm0.bottom_radius = skm.bottom_radius + 0.15
+				hm0.height = 1.2
+				hm0.radial_segments = 16
+				r._mesh(j["hips"], hm0, Cloth.mat(r, col.darkened(0.32), 0, ak, skm.height, skm.bottom_radius * szs, szs, 0.0, true), Vector3(0, -skm.height + 0.3, 0), Vector3.ZERO, Vector3(1, 1, szs))
+		if armor.get("clothes", false) and "torso" in cover:
+			_clothes_detail(r, dm, col, "forearm" in cover)
 		Armor.limbs(r, armor, dm, col, ak, look)
 		_armor_form(r, form, col, ak, dm, look)
 	Outfit.build(r, dm)  # 클래스 기본 복장 덧옷(doll_outfit.gd — 겉옷 판·끈·가리개·잎·화살통…)
@@ -125,6 +142,24 @@ static func build(r: Node3D) -> void:
 		Weapon.build(r, w, j["hand_l"] if str(w.get("shape", "")) == "bow" else j["hand_r"], str(w.get("shape", "")) == "bow")
 	if not o.is_empty():
 		Weapon.build(r, o, j["hand_l"], true)
+
+
+## 갑옷 없는 옷의 바느질(2026-12-23): 세운 깃·앞트임 속옷·여밈 끈·소매 끝단 — 색만 다른 통옷으로 보이지 않게
+static func _clothes_detail(r: Node3D, dm: Dictionary, col: Color, long_sleeve: bool) -> void:
+	var chest: Node3D = r.j["chest"]
+	var sh: float = dm["sh"]
+	var torso: float = dm["torso"]
+	var depth: float = dm["depth"]
+	var ar: float = dm["ar"]
+	var arm: float = dm["arm"]
+	var dark: Material = r._mat(col.darkened(0.3), 0, K.CLOTH)
+	Armor.ring(r, chest, sh * 0.56, sh * 0.7, 1.8, dark, Vector3(0, torso + 0.7, 0.2), Vector3(8, 0, 0), Vector3(1, 1, 0.95), 12)
+	if not long_sleeve:
+		r._box(chest, Vector3(3.8, torso * 0.12, 0.5), r._mat(col.lerp(Color("#cfc2a6"), 0.5), 0, K.CLOTH), Vector3(0, torso * 0.97, depth + 0.55), Vector3(-14, 0, 0))
+	r._box(chest, Vector3(1.0, torso * 0.6, 0.5), dark, Vector3(0.5, torso * 0.6, depth + 0.85))  # 여밈선(도트 가운데에 맞춤)
+	for sd: String in ["r", "l"]:
+		if not long_sleeve:
+			Armor.ring(r, r.j["shoulder_" + sd], ar + 1.0, ar + 1.1, 1.4, dark, Vector3(0, -arm * 0.3 - ar * 0.75, 0), Vector3.ZERO, Vector3.ONE, 10)
 
 
 # ---------- 갑옷 형태 ----------
@@ -177,12 +212,8 @@ static func _armor_form(r: Node3D, form: Dictionary, col: Color, ak: int, dm: Di
 	# 등
 	match str(form.get("back", "")):
 		"cape":  # 갑옷 색 짧은 망토
-			var cm := CylinderMesh.new()
-			cm.top_radius = sh * 0.95
-			cm.bottom_radius = sh * 1.4
-			cm.height = torso + dm["leg"] * 0.62
-			cm.radial_segments = 12
-			r._mesh(chest, cm, r._mat(accent.darkened(0.55), 0, K.CLOTH), Vector3(0, torso - cm.height * 0.5, -depth - 0.7), Vector3(-7, 0, 0), Vector3(1, 1, 0.3))
+			if (look.get("cloak_look", {}) as Dictionary).is_empty():
+				Cloth.cloak(r, chest, Vector3(0, torso, -depth + 0.2), sh * 0.95, sh * 1.4, torso + dm["leg"] * 0.62, r._mat(accent.darkened(0.55), 7, K.CLOTH))
 		"spines":  # 등뼈 따라 뒤로 솟은 가시
 			for k in 4:
 				var y := torso * (0.3 + k * 0.22)
@@ -290,7 +321,7 @@ static func _head(r: Node3D, dm: Dictionary) -> void:
 			brim.bottom_radius = hr * 1.55
 			brim.height = 0.9
 			brim.radial_segments = 16
-			r._mesh(head, brim, hm3, hc + Vector3(0, hr * 0.55, -hr * 0.05), Vector3(-10, 0, 0))
+			r._mesh(head, brim, hm3, hc + Vector3(0, hr * 0.66, -hr * 0.05), Vector3(-10, 0, 0))
 			r._cone(head, hr * 0.95, hr * 1.5, hm3, hc + Vector3(0, hr * 1.3, -hr * 0.1))
 			_spike3(r, head, hc + Vector3(0, hr * 1.95, -hr * 0.15), Vector3(0.3, 0.5, -1), hr * 0.42, hr * 1.1, hm3)
 			r._box(head, Vector3(hr * 1.75, hr * 0.28, hr * 1.75), r._mat(accent.darkened(0.4), 0, K.CLOTH), hc + Vector3(0, hr * 0.72, -hr * 0.05), Vector3(-10, 0, 0))
@@ -383,19 +414,16 @@ static func _cloak(r: Node3D, dm: Dictionary) -> void:
 	var form: Dictionary = cl.get("form", {})
 	var ccol := Color(str(cl.get("color", "#3e2f4a")))
 	var cut := str(form.get("cut", ""))
-	var cm := CylinderMesh.new()
-	cm.top_radius = sh * 0.95
-	cm.bottom_radius = sh * (1.6 if cut == "long" else 1.35)
-	cm.height = torso + float(dm["leg"]) * (0.85 if cut == "long" else 0.5)
-	cm.radial_segments = 12
-	var cmi: MeshInstance3D = r._mesh(chest, cm, r._mat(ccol, 0, K.CLOTH), Vector3(0, torso - cm.height * 0.5, -depth - 0.6), Vector3(-7, 0, 0), Vector3(1, 1, 0.3))
-	cmi.name = "cloak"
+	var ch := torso + float(dm["leg"]) * (0.85 if cut == "long" else 0.5)
+	Cloth.cloak(r, chest, Vector3(0, torso, -depth + 0.3), sh * 0.95, sh * (1.6 if cut == "long" else 1.35), ch, r._mat(ccol, 7, K.CLOTH))
+	var hem: Node3D = r.j["cloak2"]
+	Armor.ring(r, hem, sh * (1.6 if cut == "long" else 1.35), sh * (1.62 if cut == "long" else 1.37), 1.1, r._mat(ccol.darkened(0.3), 0, K.CLOTH), Vector3(0, -ch * 0.5 + 0.5, 0), Vector3.ZERO, Vector3(1, 1, 0.31), 16)
 	r._box(chest, Vector3(sh * 2.0, 1.2, depth * 2.0 + 1.0), r._mat(ccol.darkened(0.12), 0, K.CLOTH), Vector3(0, torso - 0.4, 0))  # 어깨 덮개 깃
 	if cut == "tattered":  # 해진 자락: 길이가 다른 조각이 늘어짐
 		for k in 5:
 			var x := lerpf(-1.0, 1.0, float(k) / 4.0) * sh * 1.2
 			var ln := 3.0 + float((k * 7) % 5) * 1.2
-			r._box(chest, Vector3(sh * 0.42, ln, 0.6), r._mat(ccol.darkened(0.08), 0, K.CLOTH), Vector3(x, torso - cm.height - ln * 0.5 + 1.0, -depth - 0.6 - cm.height * 0.12))
+			r._box(hem, Vector3(sh * 0.42, ln, 0.6), r._mat(ccol.darkened(0.08), 0, K.CLOTH), Vector3(x, -ch * 0.5 - ln * 0.5 + 1.0, 0))
 	match str(form.get("mantle", "")):
 		"mantle":
 			var mm := CylinderMesh.new()
@@ -474,7 +502,8 @@ static func _feet(r: Node3D, dm: Dictionary) -> void:
 	var ft: Dictionary = look.get("feet_look", {})
 	if ft.is_empty() and not look.get("boots", false):
 		for sd: String in ["r", "l"]:  # 기본 신(장화 아이템이 없을 때): 발만 덮는 가죽 신
-			r._box(j["foot_" + sd], Vector3(lr * 1.6 + 0.6, lr * 0.9 + 0.5, lr * 2.6 + 0.6), r._mat(Color("#2e241c"), 0, K.LEATHER), Vector3(0, -lr * 0.45, lr * 0.6))
+			r.foot_shape(j["foot_" + sd], SIDES[sd], lr, 0.45, r._mat(Color("#4a3626"), 0, K.LEATHER), r._mat(Color("#231a14"), 0, K.LEATHER))
+			Armor.ring(r, j["foot_" + sd], lr * 0.85 + 0.8, lr * 0.85 + 0.6, 1.6, r._mat(Color("#5a4330"), 0, K.LEATHER), Vector3(0, 0.9, 0), Vector3.ZERO, Vector3.ONE, 10)
 		return
 	var fsh := str(ft.get("shape", "boots"))
 	var bcol := Color(str(ft.get("color", "#3a2a1e" if fsh != "greaves" else Cutout.material_color("mat_steel"))))
@@ -487,7 +516,7 @@ static func _feet(r: Node3D, dm: Dictionary) -> void:
 		if fsh != "shoes":  # 무릎 덮개가 있으면 무릎까지 올라오는 긴 장화(덮개가 떠 보이지 않게)
 			var tall: bool = fsh == "greaves" or form.has("knee")
 			r._shell("knee_" + sd, lr * 0.85 + 0.8, shin * (0.8 if tall else 0.45), r._mat(bcol, 0, bk), shin * (0.12 if tall else 0.5))
-		r._box(foot, Vector3(lr * 1.6 + 1.0, lr * 0.9 + 0.8, lr * 2.6 + 1.0), r._mat(bcol.darkened(0.1), 0, bk), Vector3(0, -lr * 0.45, lr * 0.6))
+		r.foot_shape(foot, s, lr, 0.65, r._mat(bcol.darkened(0.06), 0, bk), r._mat(bcol.darkened(0.55), 0, K.LEATHER))
 		if form.has("knee") and fsh != "shoes":  # 무릎 덮개 + 앞 가시(신은 발목까지라 덮개가 떠 보여 뺀다)
 			r._ball(j["knee_" + sd], lr * 1.25 * fs, r._mat(Color("#a8acb4"), 0, K.METAL), Vector3(0, 0, lr * 0.5), Vector3(1, 0.9, 0.8))
 			_spike3(r, j["knee_" + sd], Vector3(0, 0, lr * 1.3), Vector3(0, 0.3, 1), 0.6, 1.8 * fs, r._mat(Color("#a8acb4"), 0, K.METAL))

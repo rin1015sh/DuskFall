@@ -82,7 +82,10 @@
       "tunic": "#6a2a24",
       "armor": "chain_shirt",
       "weapon": "spear",
-      "ranged": "light_crossbow"
+      "ranged": "light_crossbow",
+      "head": {"shape": "helmet", "color": "#6a6460"},
+      "outfit_parts": ["tabard"],
+      "accent": "#c9a24a"
     }
   },
   "source": "original",

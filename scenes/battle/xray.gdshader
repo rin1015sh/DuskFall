@@ -7,9 +7,11 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_inverted, blen
 uniform sampler2D texture_albedo : source_color, filter_nearest;
 uniform vec4 tint : source_color = vec4(0.55, 0.85, 0.9, 0.55);
 
+uniform float foot_v = 1.0;  // 발이 땅에 닿는 높이(UV) — 그 아래는 비추지 않는다
+
 void fragment() {
 	float a = texture(texture_albedo, UV).a;
-	if (a < 0.5) {
+	if (a < 0.5 || UV.y > foot_v) {
 		discard;
 	}
 	// 가장자리 1도트를 진하게 — 덩어리가 아니라 윤곽이 읽히게

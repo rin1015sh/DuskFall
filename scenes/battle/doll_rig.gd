@@ -11,8 +11,14 @@ extends Node3D
 
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const SHADER := preload("res://scenes/battle/doll.gdshader")
-const LINE_SHADER := preload("res://scenes/battle/doll_line.gdshader")
-const INNER_LINE := false
+const SHADER_CLASSIC := preload("res://scenes/battle/doll_classic.gdshader")  # 2026-12-23 전의 4단 음영 — classic_tone(--doll_tone=classic)으로 되돌려 견줌
+const CONTACT_SHADER := preload("res://scenes/battle/doll_contact.gdshader")
+const Head := preload("res://scenes/battle/doll_head.gd")
+const Face := preload("res://scenes/battle/doll_face.gd")
+const Cloth := preload("res://scenes/battle/doll_cloth.gd")
+## 고개를 살짝 든다(도) — 위에서 내려다보는 카메라에 얼굴이 옷깃에 묻히지 않게(2026-12-23)
+const HEAD_UP := 13.0
+static var classic_tone := "--doll_tone=classic" in OS.get_cmdline_user_args()
 const FILL_SHADER := preload("res://scenes/battle/doll_fill.gdshader")
 ## 인형 카메라가 내려다보는 각(도). 맵 카메라(51.3°)보다 조금 눕혀 얼굴·몸이 읽히게.
 const PITCH := 40.0
@@ -35,6 +41,8 @@ var root: Node3D  # 돌리는 몸(방향)
 var j := {}  # 관절 이름 → Node3D
 var cam: Camera3D
 var _mats := {}
+var cloth: Array = []  # 다리를 따르는 자락 재질(doll_cloth.gd)
+var face: Array = []  # 얼굴 도트(doll_face.gd)
 var _rest := {}  # 관절 이름 → 쉬는 각(라디안 Vector3 — 짐승 인형 동작·날개)
 
 
@@ -62,6 +70,8 @@ func apply_look(lk: Dictionary) -> void:
 
 ## 방향: facing 0 아래(카메라 쪽)·1 왼·2 오른·3 위·4 왼아래·5 오른아래·6 왼위·7 오른위(facing8.gd) → 인형을 돌린다(반전 없음)
 func set_facing(f: int) -> void:
+	if f != facing and smooth and root != null:  # 한 번에 튀지 않고 돌아선다(_process가 줄임)
+		_turn = wrapf(_turn + deg_to_rad(Facing8.yaw(facing) - Facing8.yaw(f)), -PI, PI)
 	facing = f
 	if root != null:
 		root.rotation.y = _yaw(anim, anim_t)
@@ -74,11 +84,60 @@ const _Dots := preload("res://scenes/battle/doll_dots.gd")
 
 
 ## 몸 방향(라디안): 바라보는 쪽. 쓰러질 때만 화면 가로로 눕게(앞·뒷모습에서 뒤로 넘어지면 세로로 짧게 눌려 보인다) 넘어지며 돌고, 일어나며 되돈다.
+## 동작 전환(2026-12-23): 앞 동작의 관절 각에서 새 동작으로 BLEND_SEC 동안 섞고, 방향은 TURN_RATE로 22.5°씩 돌아선다.
+## 맵 위 캐릭터(actor_view)만 켠다 — 초상·인형 창·검사는 그 자세 그대로다.
+var smooth := false
+const BLEND_SEC := 0.12
+const TURN_RATE := 16.0  # 라디안/초
+const GAITS := ["idle", "walk", "run", "sneak"]  # 두손 무기를 세워 드는 동작
+const CALM := ["idle", "walk", "run", "sneak", "stop", "weary", "stunned", "frightened"]  # 한손 무기를 늘어뜨리는 동작
+var rate := 1.0  # 걷기·달리기 재생 속도(보폭 맞춤 — actor_motion.gait)
+var rest_anim := "idle"  # 한 번 동작이 끝나면 돌아갈 자세(상태 — 넘어짐·기절·공포…)
+var frozen := false  # 굳음(마비·석화·얼음): 자세를 멈춘다
+var fall_side := 0  # 쓰러지는 쪽(1 오른쪽을 보고 · -1 왼쪽 · 0 바라보던 쪽대로)
+var _turn := 0.0
+var _from := {}  # 섞기 앞 자세: 관절 → 회전
+var _from_hips := Vector3.ZERO
+var _blend_t := BLEND_SEC
+
+
+func turn_off() -> float:
+	return snappedf(_turn, PI / 8.0)
+
+
+func _blend_u() -> float:
+	return 1.0 if _from.is_empty() else clampf(floorf(_blend_t * 24.0 + 1.0) / 24.0 / BLEND_SEC, 0.0, 1.0)
+
+
+func _snap_pose() -> void:
+	_from.clear()
+	_blend_t = 0.0
+	for id: String in j:
+		_from[id] = (j[id] as Node3D).basis.get_rotation_quaternion()
+	if j.has("hips"):
+		_from_hips = j["hips"].position
+
+
+## 새 자세를 다 정한 뒤 앞 자세와 섞는다
+func _apply_blend() -> void:
+	var u := _blend_u()
+	if u >= 1.0:
+		return
+	u = u * u * (3.0 - 2.0 * u)
+	for id: String in _from:
+		if j.has(id):
+			var n: Node3D = j[id]
+			var sc := n.scale
+			n.basis = Basis((_from[id] as Quaternion).slerp(n.basis.get_rotation_quaternion(), u)).scaled_local(sc)
+	if j.has("hips"):
+		j["hips"].position = _from_hips.lerp(j["hips"].position, u)
+
+
 func _yaw(name: String, t: float) -> float:
-	var base := deg_to_rad(Facing8.yaw(facing))
-	var target := deg_to_rad(Facing8.fall_yaw(facing))
+	var base := deg_to_rad(Facing8.yaw(facing)) + turn_off()
+	var target := deg_to_rad(Facing8.fall_yaw(facing) if fall_side == 0 else 90.0 * fall_side)
 	base += _Bow.aim_turn(self, name, t, base)  # 활 쏘기: 앞·뒤로 쏠 때 몸을 3/4으로 틂(당기는 팔이 몸에 묻히지 않게)
-	if name == "down":
+	if name == "prone" or name.begins_with("down"):
 		return lerp_angle(base, target, clampf(t / 0.3, 0.0, 1.0))
 	if name == "rise":  # 누운 방향에서 일어나며 바라보던 쪽으로
 		return lerp_angle(target, base, clampf(t / 0.42, 0.0, 1.0))
@@ -99,8 +158,11 @@ func play(name: String) -> void:
 		name = "attack_slash"
 	if name == anim and bool(anims().get(name, {}).get("loop", true) or anims().get(name, {}).get("hold", false)):
 		return
+	if smooth and root != null and on_screen:
+		_snap_pose()
 	anim = name
 	anim_t = 0.0
+	rate = 1.0
 
 
 func canvas_px() -> Vector2i:
@@ -123,10 +185,17 @@ func height_px() -> float:
 func _process(delta: float) -> void:
 	if root == null:
 		return
-	anim_t += delta
+	if frozen:
+		return
+	anim_t += delta * rate
+	_turn = move_toward(_turn, 0.0, delta * TURN_RATE)
+	if not _from.is_empty():
+		_blend_t += delta
+		if _blend_t >= BLEND_SEC:
+			_from.clear()
 	var a: Dictionary = anims().get(anim, {})
 	if not bool(a.get("loop", true)) and not bool(a.get("hold", false)) and anim_t > float(a.get("length", 1.0)):
-		play("idle")
+		play(rest_anim if has_anim(rest_anim) else "idle")
 	pose(anim, anim_t)
 
 
@@ -136,6 +205,7 @@ func _build() -> void:
 	for ch in get_children():
 		ch.queue_free()
 	j.clear()
+	cloth.clear()
 	_pose_sig = ""
 	var k := _k()
 	# 카메라: 남쪽 위 PITCH°에서 내려다보는 직교, 창 1화소 = 세계 1단위. 발(원점)이 창 아래 foot_px 자리에 오게.
@@ -152,21 +222,22 @@ func _build() -> void:
 	var back := Vector3(0, sin(p), cos(p))
 	cam.transform = Transform3D(Basis(Vector3.RIGHT, -p), up * (float(vp.y) * 0.5 - foot_px()) + back * 150.0)
 	add_child(cam)
-	# 안쪽 선 판(겹친 부위 가장자리 — doll_line.gdshader). 2026-12-14 사용자 결정으로 외곽선 전부 걷음 — INNER_LINE이 거짓이면 두지 않는다
 	var q := QuadMesh.new()
 	q.size = Vector2(2, 2)
-	if INNER_LINE:
+	# 닿은 그늘 판(머리 → 가슴, 팔 → 옆구리 — doll_contact.gdshader)
+	if not classic_tone:
 		var mi := MeshInstance3D.new()
 		mi.mesh = q
 		var lm := ShaderMaterial.new()
-		lm.shader = LINE_SHADER
+		lm.shader = CONTACT_SHADER
 		lm.set_shader_parameter("depth_range", cam.far - cam.near)
+		lm.set_shader_parameter("px", maxi(1, roundi(k * 0.8)))
 		lm.render_priority = 100
 		mi.material_override = lm
 		mi.extra_cull_margin = 16384.0
 		mi.position = Vector3(0, 0, -2)
 		cam.add_child(mi)
-	# 구멍 메우기 판(팔·몸 사이 1도트 틈 — doll_fill.gdshader, 안쪽 선 다음)
+	# 구멍 메우기 판(팔·몸 사이 1도트 틈 — doll_fill.gdshader, 닿은 그늘 다음)
 	var fi := MeshInstance3D.new()
 	fi.mesh = q
 	var fm := ShaderMaterial.new()
@@ -199,7 +270,7 @@ func _mat(c: Color, pattern: int = 0, kind: int = K.SKIN) -> ShaderMaterial:
 	var key := "%s:%d:%d" % [c.to_html(), pattern, kind]
 	if not _mats.has(key):
 		var m := ShaderMaterial.new()
-		m.shader = SHADER
+		m.shader = SHADER_CLASSIC if classic_tone else SHADER
 		m.set_shader_parameter("col", c)
 		m.set_shader_parameter("pattern", pattern)
 		m.set_shader_parameter("kind", kind)
@@ -308,7 +379,8 @@ func _build_body() -> void:
 	var neck := _joint("neck", chest, Vector3(0, torso, 0))
 	_ball(neck, ar * 0.95, m_skin, Vector3(0, 0.8, 0))
 	var head := _joint("head", neck, Vector3(0, _d("neck", 2), 0))
-	_build_head(head, hr, hair, m_skin, m_hair, m_dark)
+	head.set_meta("rest", Vector3(-deg_to_rad(HEAD_UP), 0, 0))
+	Head.build(self, head, hr, hair, m_skin, m_hair, m_dark)
 	# 팔: 어깨 → 팔꿈치 → 손 (오른손 = 캐릭터 오른쪽 = -x, 앞 = +z)
 	for side: String in ["r", "l"]:
 		var sx := -1.0 if side == "r" else 1.0
@@ -317,14 +389,17 @@ func _build_body() -> void:
 		var elbow := _joint("elbow_" + side, shoulder, Vector3(0, -arm * 0.5, 0))
 		_limb(elbow, ar * 0.88, arm * 0.45, m_skin)
 		var hand := _joint("hand_" + side, elbow, Vector3(0, -arm * 0.48, 0))
-		_ball(hand, ar * 1.05, m_skin, Vector3(0, -0.6, 0.2))
+		# 손: 손바닥 + 굽은 손가락 + 엄지(몸 안쪽)
+		_box(hand, Vector3(ar * 1.45, ar * 1.35, ar * 1.25), m_skin, Vector3(0, -0.4, 0.2))
+		_box(hand, Vector3(ar * 1.3, ar * 0.9, ar * 1.1), m_skin2, Vector3(0, -0.4 - ar * 1.0, 0.5), Vector3(-24, 0, 0))
+		_box(hand, Vector3(ar * 0.5, ar * 0.9, ar * 0.55), m_skin, Vector3(-sx * ar * 0.85, -0.3, 0.6), Vector3(0, 0, -sx * 18.0))
 		# 다리: 엉덩이 → 무릎 → 발
 		var hip := _joint("hip_" + side, hips, Vector3(sx * waist * 0.5, -0.5, 0))
 		_limb(hip, lr, thigh, m_skin)
 		var knee := _joint("knee_" + side, hip, Vector3(0, -thigh, 0))
 		_limb(knee, lr * 0.85, shin, m_skin)
 		var foot := _joint("foot_" + side, knee, Vector3(0, -shin, 0))
-		_box(foot, Vector3(lr * 1.6, lr * 0.9, lr * 2.6), m_skin, Vector3(0, -lr * 0.45, lr * 0.6))
+		foot_shape(foot, sx, lr, 0.0, m_skin, null)
 	if "tail" in lk.get("extras", []):
 		var tail := _joint("tail", hips, Vector3(0, 0, -depth * 0.8))
 		tail.rotation_degrees = Vector3(55, 0, 0)
@@ -332,107 +407,6 @@ func _build_body() -> void:
 	if "wings" in lk.get("extras", []):  # 악마 날개(등)
 		_build_wings(j["chest"], Vector3(0, torso * 0.8, -depth * 0.7), float(lk.get("wing_span", 22.0)), Color(str(lk.get("wing_color", skin.darkened(0.25).to_html()))), sh * 0.6)
 	_build_gear()
-
-
-func _build_head(head: Node3D, hr: float, hair: Color, m_skin: Material, m_hair: Material, m_dark: Material) -> void:
-	var extras: Array = look.get("extras", [])
-	var c := Vector3(0, hr, 0)
-	# 머리(2026-12-12 — 구슬 같지 않게 깎음): 8각 머리통 + 아래로 좁아지는 6각 턱(앞 모서리 = 턱 끝) + 작은 코 — 면이 음영 단으로 갈려 광대·턱선이 선다
-	var sk := SphereMesh.new()
-	sk.radius = hr
-	sk.height = hr * 2.0
-	sk.radial_segments = 8
-	sk.rings = 4
-	_mesh(head, sk, m_skin, c + Vector3(0, hr * 0.04, -hr * 0.04), Vector3.ZERO, Vector3(0.93, 0.95, 0.95))
-	var jm := CylinderMesh.new()
-	jm.top_radius = hr * 0.82
-	jm.bottom_radius = hr * 0.28
-	jm.height = hr * 0.9
-	jm.radial_segments = 6
-	jm.rings = 1
-	_mesh(head, jm, m_skin, c + Vector3(0, -hr * 0.6, hr * 0.08), Vector3.ZERO, Vector3(0.95, 1, 0.92))
-	_cone(head, hr * 0.16, hr * 0.3, m_skin, c + Vector3(0, -hr * 0.1, hr * 0.92), Vector3(90, 0, 0))
-	# 눈: 앞쪽 두 점(창 1화소) — 외형 눈 색이 있으면 그 색의 짙은 쪽(도트 1화소에서 검정과 구별되게)
-	var m_eye := m_dark
-	if look.has("eye_color"):
-		m_eye = _mat(Color(str(look["eye_color"])).darkened(0.25), 4)
-	_build_eyes(head, hr, c, m_eye, hair)
-	if look.has("hair_parts"):
-		if hair.a > 0.01:
-			_build_hair(head, hr, c, hair, m_hair, _head_covers())
-	elif hair.a > 0.01 and not _head_covers():
-		# 머리카락: 정수리·뒤통수를 덮는 반구(앞은 이마까지) + 뒷머리
-		var hm := SphereMesh.new()
-		hm.radius = hr * 1.07
-		hm.height = hr * 1.07
-		hm.is_hemisphere = true
-		hm.radial_segments = 9
-		hm.rings = 3
-		_mesh(head, hm, m_hair, c + Vector3(0, hr * 0.24, -hr * 0.06), Vector3(-32, 0, 0))  # 이마·눈이 보이게 앞을 들어 올림
-		_ball(head, hr * 0.9, m_hair, c + Vector3(0, -hr * 0.1, -hr * 0.3), Vector3(1.05, 0.9, 0.85))
-	if "ears_pointed" in extras:
-		for sx: float in [-1.0, 1.0]:
-			_cone(head, hr * 0.28, hr * 0.9, m_skin, c + Vector3(sx * hr * 1.05, hr * 0.1, -hr * 0.1), Vector3(0, 0, -sx * 70.0))
-	if "horns" in extras:
-		var hc := _mat(Color(str(look.get("horn_color", "#3a2e2a"))), 0, K.WOOD)
-		for sx: float in [-1.0, 1.0]:
-			_cone(head, hr * 0.3, hr * 1.1, hc, c + Vector3(sx * hr * 0.55, hr * 1.25, hr * 0.05), Vector3(-25, 0, -sx * 28.0))
-	if "beard" in extras:
-		_ball(head, hr * 0.7, m_hair, c + Vector3(0, -hr * 0.62, hr * 0.48), Vector3(1.0, 1.0, 0.6))
-	if look.has("beard_parts") and hair.a > 0.01:
-		_build_beard(head, hr, c, hair, Color(str(look.get("skin", "#c99a7a"))))
-	if "tusks" in extras:
-		var tc := _mat(Color("#ece2cc"))
-		for sx: float in [-0.4, 0.4]:
-			_cone(head, 0.6, 1.5, tc, c + Vector3(hr * sx, -hr * 0.4, hr * 0.85))
-	if "beak" in extras:  # 아울베어 부리
-		_cone(head, hr * 0.45, hr * 1.1, _mat(Color(str(look.get("horn_color", "#c8a860"))), 0, K.WOOD), c + Vector3(0, -hr * 0.15, hr * 1.2), Vector3(110, 0, 0))
-	if "horns_big" in extras:  # 큰 뿔(악마): 옆으로 뻗었다 위로
-		var hb := _mat(Color(str(look.get("horn_color", "#3a2e2a"))), 0, K.WOOD)
-		for sx: float in [-1.0, 1.0]:
-			_cone(head, hr * 0.38, hr * 1.9, hb, c + Vector3(sx * hr * 0.9, hr * 0.9, -hr * 0.1), Vector3(-15, 0, -sx * 50.0))
-	if "ears_big" in extras:  # 큰 귀(고블린): 옆으로 길게
-		for sx: float in [-1.0, 1.0]:
-			_cone(head, hr * 0.32, hr * 1.5, m_skin, c + Vector3(sx * hr * 1.25, hr * 0.15, -hr * 0.1), Vector3(0, 0, -sx * 95.0))
-	if "snout" in extras:
-		var sl := float(look.get("snout_len", 1.0))  # 놀·코볼트는 길게
-		_box(head, Vector3(hr * 0.9, hr * 0.6, hr * 0.9 * sl), m_skin, c + Vector3(0, -hr * 0.25, hr * (0.55 + 0.45 * sl)))
-		_box(head, Vector3(hr * 0.4, hr * 0.3, hr * 0.3), m_dark, c + Vector3(0, -hr * 0.05, hr * (0.55 + 0.9 * sl)))
-
-
-## 눈(외형 eye_style → appearance.json eye_styles doll → 모습 eye_doll): 눈동자 상자 iris [가로, 세로] 도트, white = 바깥쪽 흰자 1도트(기본 켬, false = 끔),
-## lash = 위 속눈썹, lid = 내려온 눈꺼풀(졸린 눈), tilt = 바깥 끝 올림(도), brow = 눈썹 기울기(도, 안쪽이 내려감 — 0이면 눈썹 없음), y = 높이 보정(도트),
-## glint = 눈동자 위 반짝임 1도트. 2026-12-18 사용자 '인게임에서도 눈이 바뀌게': 속눈썹·눈꺼풀·눈썹을 1도트 굵기로(0.6이면 화면에서 사라졌다).
-func _build_eyes(head: Node3D, hr: float, c: Vector3, m_eye: Material, hair: Color) -> void:
-	var dv: Dictionary = look.get("eye_doll", {})
-	var iris: Array = dv.get("iris", [1.0, 1.4])
-	var ey := hr * 0.14 + float(dv.get("y", 0.0))
-	var skin := Color(str(look.get("skin", "#c99a7a")))
-	var m_white := _mat(Color("#fbf8f0"), 4)
-	var m_lash := _mat(skin.darkened(0.7), 4)
-	var m_lid := _mat(skin.darkened(0.18), 0, K.SKIN)
-	var m_brow := _mat((hair if hair.a > 0.01 else skin).darkened(0.35), 4)
-	for sx: float in [-1.0, 1.0]:
-		var ex := sx * hr * 0.36
-		var ez := sqrt(maxf(0.0, 1.0 - pow(ey / hr, 2) - pow(ex / hr, 2))) * hr * 0.95  # 머리 겉면
-		var tilt := sx * float(dv.get("tilt", 0.0))
-		var p := c + Vector3(ex, ey, ez - 0.1)
-		var w := float(iris[0])
-		var h := float(iris[1])
-		_box(head, Vector3(w, h, 1.0), m_eye, p, Vector3(0, 0, tilt))
-		if bool(dv.get("white", true)):  # 흰자 1도트(바깥쪽) — 모든 눈 모양 기본
-			var wx := ex + sx * (w * 0.5 + 0.4)
-			var wz := sqrt(maxf(0.0, 1.0 - pow(ey / hr, 2) - pow(wx / hr, 2))) * hr * 0.95  # 머리 겉면(옆모습에서 튀어나오지 않게)
-			_box(head, Vector3(0.8, 0.8, 0.8), m_white, c + Vector3(wx, ey - minf(h, 1.2) * 0.2, wz - 0.25), Vector3(0, 0, tilt))
-		if bool(dv.get("glint", false)):  # 반짝임: 눈동자 위 바깥 1도트
-			_box(head, Vector3(0.7, 0.7, 0.6), m_white, p + Vector3(sx * w * 0.2, h * 0.25, 0.3))
-		if bool(dv.get("lash", false)):  # 바깥 끝 위로 삐친 속눈썹 1도트
-			_box(head, Vector3(1.0, 1.0, 1.0), m_lash, p + Vector3(sx * (w * 0.5 + 0.6), h * 0.5 + 0.4, 0.05))
-		if bool(dv.get("lid", false)):  # 눈동자 위를 덮는 눈꺼풀(1도트)
-			_box(head, Vector3(w + 0.8, 1.0, 1.05), m_lid, p + Vector3(0, h * 0.5 + 0.55, 0.08))  # 눈동자 바로 위(덮지 않게)
-		var bw := float(dv.get("brow", 0.0))
-		if bw != 0.0:
-			_box(head, Vector3(w + 1.2, 1.0, 1.0), m_brow, p + Vector3(sx * 0.2, h * 0.5 + 1.3, 0.0), Vector3(0, 0, sx * bw))
 
 
 ## 박쥐 날개 둘(사람 인형 악마도 씀): 관절 wing_r·wing_l — 뼈(앞 가장자리) + 뒤로 늘어진 막(두 장, 끝이 좁게)
@@ -467,206 +441,6 @@ func _capsule(r: float, len: float) -> CapsuleMesh:
 
 
 
-# ---------- 외형: 머리 모양·수염(appearance.json parts — 길이 단위 = 머리 반지름 hr) ----------
-## 머리 기준 좌표: c = 머리 가운데, +z 앞, +y 위, 캐릭터 오른쪽 = -x. 투구를 쓰면 정수리 부품은 숨기고 뒤로 늘어진 부품만 남긴다.
-
-const HAIR_UNDER_HELMET := ["back", "long", "side_locks", "drape", "tail", "braid"]
-
-
-func _build_hair(head: Node3D, hr: float, c: Vector3, hair: Color, m: Material, helmet: bool) -> void:
-	var m_tie := _mat(hair.darkened(0.45), 0, K.LEATHER)
-	for part: Dictionary in look.get("hair_parts", []):
-		var kind := str(part.get("part", ""))
-		if helmet and not kind in HAIR_UNDER_HELMET:
-			continue
-		if helmet and kind in ["tail", "braid"] and str(part.get("at", "back")) == "top":
-			continue
-		var ln := float(part.get("len", 1.0))
-		match kind:
-			"crown":
-				var hm := SphereMesh.new()
-				var thin := bool(part.get("thin", false))
-				hm.radius = hr * (1.015 if thin else 1.07)
-				hm.height = hm.radius
-				hm.is_hemisphere = true
-				hm.radial_segments = 9  # 깎은 면(2026-12-12 — 구슬 같지 않게)
-				hm.rings = 3
-				var fr := float(part.get("fringe", 0.3))
-				# 앞머리 선(fringe): 0 = 이마가 훤히, 0.3 = 보통, 0.45 = 눈썹 위까지 — 눈은 늘 보이게 반구 앞을 들어 올린다
-				_mesh(head, hm, _mat(hair.lerp(Color(str(look.get("skin", "#c99a7a"))), 0.55), 0, K.HAIR) if thin else m,
-					c + Vector3(0, hr * (0.12 if thin else 0.24), -hr * 0.06), Vector3(-32.0 - (0.3 - fr) * 60.0, 0, 0))
-				var pt := str(part.get("parting", ""))
-				if pt != "" and not thin:
-					# 가르마: 정수리에서 이마로 내려오는 어두운 홈(앞에서 보이는 머리 결)
-					var px := 0.0 if pt == "center" else hr * 0.32
-					var m_pt := _mat(hair.darkened(0.4), 0, K.HAIR)
-					for i in 3:
-						var a := deg_to_rad(10.0 + i * 16.0)
-						_box(head, Vector3(0.7, 0.6, hr * 0.32), m_pt, c + Vector3(px, cos(a) * hr * 1.08 + hr * 0.2, sin(a) * hr * 1.08 - hr * 0.06), Vector3(-rad_to_deg(a), 0, 0))
-			"back":
-				_ball(head, hr * 0.9, m, c + Vector3(0, -hr * (0.1 + (ln - 0.9) * 0.35), -hr * 0.3), Vector3(1.05, ln, 0.85))
-			"long":
-				var half := ln * 0.5
-				_ball(head, hr, m, c + Vector3(0, -hr * (half - 0.25), -hr * 0.5), Vector3(0.98, half, 0.55))
-				if bool(part.get("wavy", false)):
-					for i in 3:
-						for sx: float in [-1.0, 1.0]:
-							_ball(head, hr * 0.32, m, c + Vector3(sx * hr * 0.82, -hr * (0.6 + i * ln * 0.28), -hr * 0.35))
-			"side_locks":
-				for sx: float in [-1.0, 1.0]:
-					_ball(head, hr, m, c + Vector3(sx * hr * 0.84, -hr * (ln * 0.5 - 0.2), -hr * 0.12), Vector3(0.28, ln * 0.5, 0.36))
-			"bangs":
-				# 앞머리 모양: straight 일자, side 한쪽으로 쓸어 넘김, part 가운데 갈라 양옆, short 짧은 일자
-				match str(part.get("style", "straight")):
-					"side":
-						_ball(head, hr, m, c + Vector3(-hr * 0.2, hr * 0.74, hr * 0.56), Vector3(0.72, 0.22, 0.3))
-						_ball(head, hr * 0.5, m, c + Vector3(-hr * 0.7, hr * 0.5, hr * 0.6), Vector3(0.6, 0.8, 0.5))
-					"part":
-						for sx: float in [-1.0, 1.0]:
-							_ball(head, hr, m, c + Vector3(sx * hr * 0.5, hr * 0.66, hr * 0.6), Vector3(0.42, 0.28, 0.3))
-					"short":
-						_ball(head, hr, m, c + Vector3(0, hr * 0.74, hr * 0.56), Vector3(0.86, 0.18, 0.36))
-					_:
-						_ball(head, hr, m, c + Vector3(0, hr * 0.74, hr * 0.56), Vector3(0.86, 0.22, 0.32))
-			"drape":
-				# 얼굴 옆에서 어깨 앞으로 늘어진 머리 다발(앞모습에서 긴 머리가 보이게)
-				var wv := bool(part.get("wavy", false))
-				for sx: float in [-1.0, 1.0]:
-					var p0 := c + Vector3(sx * hr * 0.86, hr * 0.15, hr * 0.15)
-					var n := maxi(3, int(ceil(ln / 0.3)))
-					for i in n:
-						var t := float(i) / float(n - 1)
-						var w := hr * 0.12 * sin(t * PI * 3.0) if wv else 0.0
-						var pos := p0 + Vector3(sx * (hr * 0.12 * t + w), -hr * ln * t, hr * 0.35 * t)
-						_ball(head, hr * (0.34 - t * 0.1) * (1.15 if wv else 1.0), m, pos, Vector3(0.9, 1.2, 0.8))
-			"tuft":
-				_ball(head, hr, m, c + Vector3(0, hr * 0.82, -hr * 0.3), Vector3(0.86, 0.42, 0.95))
-			"tail", "braid":
-				var braid := kind == "braid"
-				var at := str(part.get("at", "back"))
-				var starts: Array = []
-				var sw := float(part.get("swing", 0.0))  # 옆으로 흘러 앞에서도 끝이 보이게
-				match at:
-					"top": starts = [[Vector3(0, hr * 1.05, -hr * 0.45), Vector3(sw, 0.2, -1.0)]]
-					"sides": starts = [[Vector3(hr * 0.95, hr * 0.35, -hr * 0.25), Vector3(0.35, -1.0, -0.2)], [Vector3(-hr * 0.95, hr * 0.35, -hr * 0.25), Vector3(-0.35, -1.0, -0.2)]]
-					"shoulder": starts = [[Vector3(hr * 0.8, hr * 0.0, -hr * 0.3), Vector3(0.45, -0.6, 0.9)]]  # 한쪽 어깨 앞으로
-					"front_sides": starts = [[Vector3(hr * 0.88, hr * 0.05, -hr * 0.1), Vector3(0.2, -0.7, 0.75)], [Vector3(-hr * 0.88, hr * 0.05, -hr * 0.1), Vector3(-0.2, -0.7, 0.75)]]
-					_: starts = [[Vector3(0, hr * 0.15, -hr * 0.95), Vector3(sw, -0.85, -0.5)]]
-				var fwd := at in ["shoulder", "front_sides"]
-				for st: Array in starts:
-					var p: Vector3 = c + (st[0] as Vector3)
-					var dir: Vector3 = (st[1] as Vector3).normalized()
-					_ball(head, hr * 0.24, m_tie, p)  # 묶은 끈
-					var n := maxi(2, int(ceil(ln / (0.34 if braid else 0.42))))
-					for i in n:
-						var t := float(i) / float(n)
-						dir = dir.lerp(Vector3(dir.x * 0.4 + sw * 0.6, -1.0, 0.35 if fwd else -0.1), 0.5 if not fwd else 0.3).normalized()  # 늘어지며 아래로
-						p += dir * hr * (0.34 if braid else 0.42)
-						var r := hr * (0.27 if braid else 0.4) * (1.0 - t * 0.35)
-						var off := Vector3(hr * 0.1 * (1.0 if i % 2 == 0 else -1.0), 0, 0) if braid else Vector3.ZERO
-						_ball(head, r, m, p + off, Vector3(1.0, 1.15, 0.9))
-					if braid:
-						_ball(head, hr * 0.17, m_tie, p + dir * hr * 0.3)
-			"bun":
-				var r2 := hr * float(part.get("r", 0.5))
-				match str(part.get("at", "back")):
-					"top": _ball(head, r2, m, c + Vector3(0, hr * 1.15, -hr * 0.15))
-					"sides":
-						for sx: float in [-1.0, 1.0]:
-							_ball(head, r2, m, c + Vector3(sx * hr * 0.78, hr * 0.85, -hr * 0.2))
-					"back_high":
-						_ball(head, r2, m, c + Vector3(0, hr * 0.95, -hr * 0.78))  # 정수리 너머로 보이는 높은 쪽머리
-						_ball(head, r2 * 0.5, m_tie, c + Vector3(0, hr * 0.62, -hr * 0.62))
-					_: _ball(head, r2, m, c + Vector3(0, hr * 0.4, -hr * 1.0))
-			"spikes":
-				var n2 := int(part.get("n", 7))
-				for i in n2:
-					var a := TAU * float(i) / float(n2) + 0.3
-					var pos := Vector3(cos(a) * hr * 0.55, hr * 0.85, sin(a) * hr * 0.55 - hr * 0.1)
-					var tilt := Vector3(rad_to_deg(sin(a)) * 0.6, 0, -rad_to_deg(cos(a)) * 0.6)
-					_cone(head, hr * 0.28, hr * ln, m, c + pos, tilt)
-				for i in int(part.get("front", 0)):
-					# 이마 위로 삐친 앞머리 뾰족 다발(앞모습)
-					var fx := lerpf(-0.55, 0.55, float(i) / float(maxi(int(part["front"]) - 1, 1)))
-					_cone(head, hr * 0.26, hr * ln * 0.9, m, c + Vector3(fx * hr, hr * 0.62, hr * 0.62), Vector3(70.0, 0, -fx * 50.0))
-			"ridge":
-				var n3 := int(part.get("n", 6))
-				for i in n3:
-					# 머리 둘레 위 점: 각 a2를 정수리에서 앞(+)·뒤(-)로 잰다(이마 50° → 뒤통수 -110°)
-					var a2 := deg_to_rad(lerpf(50.0, -110.0, float(i) / float(maxi(n3 - 1, 1))))
-					var nrm := Vector3(0, cos(a2), sin(a2))
-					_cone(head, hr * 0.34, hr * ln * (1.0 - absf(a2 + 0.5) * 0.25), m, c + nrm * hr * (0.95 + ln * 0.3), Vector3(rad_to_deg(a2), 0, 0))
-			"curls":
-				var n4 := int(part.get("n", 8))
-				var rr := hr * float(part.get("r", 0.45))
-				var ring := hr * float(part.get("ring", 1.0))
-				for i in n4:
-					var a3 := TAU * float(i) / float(n4)
-					var y := hr * (0.35 if i % 2 == 0 else 0.7)
-					var rad := ring * (0.95 if i % 2 == 0 else 0.7)
-					_ball(head, rr, m, c + Vector3(cos(a3) * rad, y, sin(a3) * rad - hr * 0.1))
-				_ball(head, rr * 1.2, m, c + Vector3(0, hr * 1.0, -hr * 0.1))
-			"puff":
-				var rp := hr * float(part.get("r", 1.5))
-				_ball(head, rp, m, c + Vector3(0, hr * 0.35, -hr * 0.25), Vector3(1.0, 0.85, 0.95))
-				for i in 6:
-					var a4 := TAU * float(i) / 6.0
-					_ball(head, rp * 0.4, m, c + Vector3(cos(a4) * rp * 0.8, hr * 0.5 + (i % 2) * hr * 0.4, sin(a4) * rp * 0.75 - hr * 0.25))
-
-
-func _build_beard(head: Node3D, hr: float, c: Vector3, hair: Color, skin: Color) -> void:
-	var m := _mat(hair, 0, K.HAIR)
-	for part: Dictionary in look.get("beard_parts", []):
-		var ln := float(part.get("len", 1.0))
-		match str(part.get("part", "")):
-			"jaw":
-				if bool(part.get("thin", false)):
-					_ball(head, hr, _mat(hair.lerp(skin, 0.45), 0, K.SKIN), c + Vector3(0, -hr * 0.42, hr * 0.36), Vector3(0.97, 0.52, 0.66))
-				else:
-					_ball(head, hr, m, c + Vector3(0, -hr * 0.45, hr * 0.42), Vector3(0.93, 0.56, 0.62))
-			"chin":
-				_ball(head, hr, m, c + Vector3(0, -hr * (0.72 + ln * 0.3), hr * 0.6), Vector3(0.55, 0.28 + ln * 0.42, 0.42))
-			"chin_braid":
-				var xs: Array = [0.0] if int(part.get("n", 1)) < 2 else [-0.28, 0.28]
-				for bx: float in xs:
-					var p := c + Vector3(hr * bx, -hr * 1.2, hr * 0.7)
-					var n := maxi(2, int(ceil(ln / 0.32)))
-					for i in n:
-						p += Vector3(hr * bx * 0.1, -hr * 0.3, hr * 0.03)
-						_ball(head, hr * 0.2 * (1.0 - float(i) / float(n) * 0.3), m, p + Vector3(hr * 0.06 * (1.0 if i % 2 == 0 else -1.0), 0, 0))
-					_ball(head, hr * 0.15, _mat(Color("#8a6a3a"), 0, K.METAL), p + Vector3(0, -hr * 0.22, 0))  # 수염 고리
-			"fork":
-				# 두 갈래 턱수염
-				for sx: float in [-1.0, 1.0]:
-					_ball(head, hr, m, c + Vector3(sx * hr * 0.24, -hr * (0.8 + ln * 0.35), hr * 0.62), Vector3(0.26, 0.24 + ln * 0.4, 0.3))
-			"mustache":
-				# 콧수염: thin 가는·thick 두툼·handlebar 끝이 말려 올라감·walrus 입을 덮고 처짐
-				var st := str(part.get("style", "thick"))
-				var my := -hr * 0.24
-				var mz := sqrt(maxf(0.0, 1.0 - 0.06)) * hr * 0.95 + 0.2
-				match st:
-					"thin": _box(head, Vector3(hr * 0.5, 0.6, 0.9), m, c + Vector3(0, my, mz))
-					"walrus": _ball(head, hr, m, c + Vector3(0, my - hr * 0.08, mz - hr * 0.1), Vector3(0.42, 0.2, 0.22))
-					_: _box(head, Vector3(hr * 0.62, 1.0, 1.0), m, c + Vector3(0, my, mz))
-				if st == "handlebar":
-					for sx: float in [-1.0, 1.0]:
-						_box(head, Vector3(1.0, 1.4, 0.9), m, c + Vector3(sx * hr * 0.4, my + 0.8, mz - 0.4), Vector3(0, 0, sx * 30.0))
-			"soul_patch":
-				_box(head, Vector3(1.0, 1.4, 1.0), m, c + Vector3(0, -hr * 0.58, hr * 0.84))
-			"chin_strap":
-				# 귀밑에서 턱 끝까지 가는 띠
-				for i in 9:
-					var a := deg_to_rad(lerpf(-75.0, 75.0, float(i) / 8.0))
-					_box(head, Vector3(1.1, 1.1, 1.0), m, c + Vector3(sin(a) * hr * 0.86, -hr * (0.15 + cos(a) * 0.62), cos(a) * hr * 0.62 + hr * 0.08))
-			"sideburns":
-				for sx: float in [-1.0, 1.0]:
-					_box(head, Vector3(1.2, hr * 0.42 * ln, 1.2), m, c + Vector3(sx * hr * 0.9, -hr * 0.1 * ln, hr * 0.22))
-			"chops":
-				# 구레나룻이 볼까지 넓게(턱 끝은 맨살)
-				for sx: float in [-1.0, 1.0]:
-					_ball(head, hr, m, c + Vector3(sx * hr * 0.62, -hr * 0.36, hr * 0.52), Vector3(0.36, 0.42, 0.34))
-
-
 # ---------- 장비(착용 아이템) ----------
 # 갑옷·머리·망토·손·발은 doll_gear.gd, 무기는 doll_weapon.gd·형태 부품 doll_parts.gd(2026-12-12 떼어 냄 — 파일 크기 상한)
 
@@ -695,6 +469,18 @@ func _shell(joint: String, r: float, len: float, m: Material, from := 0.0) -> vo
 	cm.radial_segments = 10
 	cm.rings = 3
 	_mesh(j[joint], cm, m, Vector3(0, -from - len * 0.5, 0))
+
+
+## 발·신 모양: 뒤꿈치 + 앞으로 좁아지는 발등 + (신이면) 짙은 밑창. 발끝은 바깥으로 조금 벌어진다. grow = 두께
+func foot_shape(foot: Node3D, sx: float, lr: float, grow: float, m: Material, sole: Material) -> void:
+	var g := Node3D.new()
+	g.rotation_degrees.y = sx * 14.0
+	foot.add_child(g)
+	var w := lr * 0.72 + grow
+	_ball(g, w, m, Vector3(0, -lr * 0.3, lr * 0.05), Vector3(0.95, 0.85, 1.0))
+	_ball(g, w, m, Vector3(0, -lr * 0.48, lr * 0.95), Vector3(0.95, 0.62, 1.45))
+	if sole != null:
+		_box(g, Vector3(w * 1.7, 0.8, w * 3.1), sole, Vector3(0, -lr * 0.85, lr * 0.55))
 
 
 func _build_gear() -> void:
@@ -742,7 +528,7 @@ func _pose_key(name: String, t: float) -> String:
 		# fps 없는 동작(2026-12-20 최적화): 프레임마다 자세가 달라 화면 안 인형 창을 매 프레임 다시 그렸다(인형마다 그리기 40~70번) —
 		# 15박자로 끊는다(도트 그림이라 그 사이 움직임은 1도트 안). 서 있기는 interp step이라 위에서 끝난다
 		q = "f%d" % int(floorf(tt * 15.0))
-	return "%s|%s|%s|%.4f|%d" % [nm, q, str(t >= length), _yaw(name, t), facing]
+	return "%s|%s|%s|%.4f|%d|%.2f" % [nm, q, str(t >= length), _yaw(name, t), facing, _blend_u()]
 
 
 ## 화면 밖·안 보이는 캐릭터는 자세를 바꾸지 않고 창도 다시 그리지 않는다(렉 줄이기 3차 — actor_view가 매 프레임 정함).
@@ -783,24 +569,26 @@ func pose(name: String, t: float) -> void:
 	for id: String in keys:
 		var v := _sample3(keys[id], tt, step)
 		if id == "hips_pos":
-			j["hips"].position += v
+			j["hips"].position += v * (_d("leg", 24) / 24.0)  # 다리 길이에 맞춘 낮춤(작은 체형이 땅에 묻히지 않게)
 		elif id.ends_with("_dot"):
 			continue  # 각도를 다 정한 뒤 맨 끝에(아래)
 		elif id == "spin":
 			continue
 		elif j.has(id):
 			j[id].rotation = Vector3(deg_to_rad(v.x), deg_to_rad(v.y), deg_to_rad(v.z))
+			if id == "head":
+				j[id].rotation.x -= deg_to_rad(HEAD_UP)
 	if carry:  # 장대: 오른손으로 몸 옆에 곧게 짚고(지팡이처럼), 왼팔은 보통 서 있기·걷기 그대로
 		j["shoulder_r"].rotation = Vector3(deg_to_rad(-8.0), 0, deg_to_rad(-10.0))
 		j["elbow_r"].rotation = Vector3(deg_to_rad(-40.0), 0, 0)
 		_hold_2h(POLE_CARRY_TILT)
-	elif two and name in ["idle", "walk"]:
+	elif two and name in GAITS:
 		_hold_2h(IDLE_2H_TILT)
-	elif name in ["idle", "walk"]:  # 한손 근접 무기: 날을 아래·앞으로 늘어뜨림(옆모습에서 수평으로 뻗지 않게 — doll_weapon.hang)
+	elif name in CALM:  # 한손 근접 무기: 날을 아래·앞으로 늘어뜨림(옆모습에서 수평으로 뻗지 않게 — doll_weapon.hang)
 		_Weapon.hang(self, "r")
 		_Weapon.hang(self, "l")
 	# 두손 무기: 왼손이 무기 자루(grip2)를 쥐게 왼팔을 맞춘다(서 있기·걷기·근접 공격)
-	if two and not carry and (name in ["idle", "walk"] or name.begins_with("attack_") or name.begins_with("wa_")) and name != "attack_ranged":
+	if two and not carry and (name in GAITS or name.begins_with("attack_") or name.begins_with("wa_")) and not name in ["attack_ranged", "attack_crossbow", "attack_sling"]:
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
 	_posture(name)
 	if not _Bow.draw(self, keys, tt, step):  # 활 시위 당기기(동작 키 draw — 오른손 IK·시위 꺾임·화살)
@@ -809,15 +597,18 @@ func pose(name: String, t: float) -> void:
 		if id.ends_with("_dot"):
 			var px := _sample3(keys[id], tt, true)
 			_Dots.shift(self, id.trim_suffix("_dot"), Vector2(px.x, px.y))
+	_apply_blend()
+	Cloth.apply(self, name, tt, length)
+	Face.place(self, name)
 
 
 ## 몬스터 자세(2026-12-05 — 사람과 다르게 보이게): hunch = 상체를 숙이고 고개는 들어 앞을 봄(트롤·구울·좀비), arms_forward = 서 있기·걷기에서 두 팔을 앞으로(좀비)
 func _posture(name: String) -> void:
 	var hunch := float(look.get("hunch", 0.0))
-	if hunch != 0.0 and name != "down" and name != "rise":
+	if hunch != 0.0 and not name.begins_with("down") and not name in ["rise", "prone"]:
 		j["chest"].rotation.x += deg_to_rad(hunch)
 		j["neck"].rotation.x -= deg_to_rad(hunch * 0.7)
-	if look.get("arms_forward", false) and name in ["idle", "walk"]:
+	if look.get("arms_forward", false) and name in GAITS:
 		for sd: String in ["r", "l"]:
 			j["shoulder_" + sd].rotation.x = deg_to_rad(-75.0 - hunch)
 			j["elbow_" + sd].rotation.x = deg_to_rad(-10.0)
@@ -832,7 +623,7 @@ const POLE_CARRY_TILT := Vector2(0.0, 0.08)  # 장대(지팡이·창·미늘창)
 
 ## 장대 무기를 서 있기·걷기에서 한 손으로 짚는가(공격은 두 손 그대로)
 func _pole_carry(name: String) -> bool:
-	return name in ["idle", "walk"] and j.has("weapon_r") and j["weapon_r"].has_meta("pole") and j["weapon_r"].has_meta("grip2")
+	return name in GAITS and j.has("weapon_r") and j["weapon_r"].has_meta("pole") and j["weapon_r"].has_meta("grip2")
 
 
 ## 오른손 무기를 세운다(칼끝 = 무기 +y) — 원하는 방향을 몸 좌표로 정한 뒤 손 관절 아래 무기 각을 거꾸로 셈
@@ -842,6 +633,10 @@ func _hold_2h(tilt: Vector2) -> void:
 	xr = Vector3(xr.x, 0, xr.z).normalized()
 	# 몸 좌표: +z 앞, -x 캐릭터 오른쪽(무기 쪽). 각 기울기를 화면 가로에 투영한 만큼만
 	var k := tilt.x * Vector3(-1, 0, 0).dot(xr) + tilt.y * Vector3(0, 0, 1).dot(xr)
+	var w0: Node3D = j["weapon_r"]
+	if tilt == IDLE_2H_TILT and absf(k) < 0.5:
+		var kk := 0.95 if w0.get_meta("shape", "") == "axe" else 0.5
+		k = -kk if k <= 0.0 else kk  # 대각선에서 무기가 곧추서 얼굴을 가리지 않게 바깥으로 눕힌다
 	var y := (Vector3.UP + xr * k + Vector3(0, 0, 0.05)).normalized()
 	var w: Node3D = j["weapon_r"]
 	var side := Vector3(0, 0, -1) if w.get_meta("shape", "") == "axe" else Vector3.RIGHT  # 도끼는 머리(-x)를 앞으로(옆으로 펼치면 앞모습에서 얼굴을 가림)

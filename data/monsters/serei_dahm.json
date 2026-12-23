@@ -146,7 +146,14 @@
       "armor": "chain_shirt",
       "cloak": "cloak_of_protection",
       "cloak_color": "#d8cfbc",
-      "weapon": "mace"
+      "weapon": "mace",
+      "hair_style": "hair_bun",
+      "eye_style": "eye_sleepy",
+      "beard": "beard_none",
+      "body_type": "body_f",
+      "outfit_parts": ["shawl", "stole"],
+      "accent": "#c8a868",
+      "accent2": "#d0a040"
     }
   },
   "ai": {

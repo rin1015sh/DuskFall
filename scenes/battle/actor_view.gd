@@ -127,6 +127,13 @@ class Hud extends Node2D:
 		draw_line(at + Vector2(0, -4), at + Vector2(0, 4), Color(0.75, 0.62, 0.38, 0.8), 1.0)
 
 
+const Motion := preload("res://scenes/battle/actor_motion.gd")
+var _move_speed := 0.0  # 지금 움직이는 빠르기(칸/초 — 걷기·달리기 고르기)
+var _last_attack := ""
+var _last_attack_ms := -100000
+var _last_hit := {}  # 마지막으로 맞은 피해(on_damage_taken) — 쓰러지는 모양
+
+
 func setup(c: Node, g: Node) -> void:
 	creature = c
 	grid = g
@@ -196,6 +203,9 @@ func _setup_cutout(c: Node) -> void:
 		_rig.dot = _hk / PIXEL_DOT_PX
 	_cut_vp.add_child(_rig)
 	_rig.apply_look(lk)
+	if "smooth" in _rig:
+		_rig.smooth = true
+	_rig.anim_t = float(absi(hash(str(c.name))) % 32) * 0.1  # 여럿이 한 박자로 숨 쉬지 않게
 	_look_k = look_key(c)
 	_cut_vp.size = _rig.canvas_px()
 	sprite.texture = _cut_vp.get_texture()
@@ -222,6 +232,7 @@ func _on_attack_anim(res: Dictionary) -> void:
 		return
 	var atk: Dictionary = res.get("attack", {})
 	if res.get("attacker") == creature:
+		_flush_look()
 		if atk.has("spell") and not atk.get("weapon", false):
 			return
 		if creature.has_meta("monster") and _cutout:
@@ -239,20 +250,12 @@ func _on_attack_anim(res: Dictionary) -> void:
 		if skill != "":
 			_rig.play(skill)
 			return
-		if str(atk.get("kind", "melee")) == "ranged":
-			_rig.play("attack_ranged")
-			return
-		# 동작은 무기 종류가 정한다(cutout_looks motion — 장검 베기·레이피어 찌르기·도끼 내려찍기…), 없으면 피해 종류로
-		var motion := str(_rig.look.get("weapon", {}).get("motion", "")) if _rig.get("look") is Dictionary else ""
-		if motion == "":
-			motion = preload("res://scenes/battle/vfx.gd").melee_style(atk, creature).replace("claw", "slash")
-		var style := "attack_" + motion
-		_rig.play(style if _has_anim(style) else "attack_melee")
-	elif res.get("target") == creature and not res.get("hit", false) and _has_anim("dodge") and _rig.anim in ["idle", "walk"]:
+		_rig.play(Motion.attack_name(self, atk))  # 무기 모양·종류마다 다른 동작(actor_motion.gd)
+	elif res.get("target") == creature and not res.get("hit", false) and _has_anim("dodge") and Motion.is_calm(_rig):
 		var V2 := preload("res://scenes/battle/vfx.gd")
 		var at: float = V2.SHOT_RELEASE if str(atk.get("kind", "melee")) == "ranged" else V2.SWING_HIT
 		get_tree().create_timer(maxf(at - 0.1, 0.0)).timeout.connect(func() -> void:
-			if _rig != null and _rig.anim in ["idle", "walk"]:
+			if Motion.is_calm(_rig):
 				_rig.play("dodge"))
 
 
@@ -273,7 +276,7 @@ func _skill_anim(atk: Dictionary, res: Dictionary) -> String:
 
 ## 무기 액션을 썼다(공격 굴림 없는 자세·지휘·도발 등도) — 같은 이름 동작을 이미 막 시작했으면 다시 틀지 않는다
 func _on_weapon_action(ctx: Dictionary) -> void:
-	if _rig == null or ctx.get("creature") != creature or _rig.anim == "down":
+	if _rig == null or ctx.get("creature") != creature or Motion.lying(_rig):
 		return
 	var key := str(ctx.get("key", ""))
 	if _has_anim(key) and not (_rig.anim.begins_with("wa_") and _rig.anim_t < 0.05):  # 공격 신호가 이미 알맞은 동작을 틀었으면 그대로
@@ -296,7 +299,7 @@ func _has_anim(name: String) -> bool:
 
 ## 판정 신호가 없는 행동(밀치기 등)의 동작을 화면 쪽에서 한 번 재생한다
 func play_motion(name: String) -> void:
-	if _has_anim(name) and _rig.anim != "down":
+	if _has_anim(name) and not Motion.lying(_rig):
 		_rig.play(name)
 
 
@@ -317,26 +320,26 @@ func has_rig() -> bool:
 	return _rig != null
 
 
-## 시전: 한 대상·한 방향으로 쏘는 주문(탄·맞히기·원뿔·선)은 한 손을 뻗고(cast_point), 범위·회복·강화는 두 팔을 펼친다(cast)
+## 시전: 주문 갈래마다 몸짓이 다르다(actor_motion.cast_name — 겨눔·펼침·들어 올림·내리침·움켜쥠·감쌈)
 func _on_cast_anim(ctx: Dictionary) -> void:
 	if _rig == null or ctx.get("caster") != creature:
 		return
-	var sp := RulesDB.get_entry("spell", str(ctx.get("spell", "")))
-	var kind := str(preload("res://scenes/battle/vfx.gd").spell_look(sp).get("kind", "")) if not sp.is_empty() else ""
-	_rig.play("cast_point" if kind in ["bolt", "hit", "cone", "line"] and _has_anim("cast_point") else "cast")
+	_rig.play(Motion.cast_name(self, RulesDB.get_entry("spell", str(ctx.get("spell", "")))))
 
 
 func _on_hit_anim(info: Dictionary) -> void:
 	if _rig != null and info.get("target") == creature and int(info.get("amount", 0)) > 0:
+		_last_hit = info  # 쓰러지는 모양도 마지막으로 맞은 것이 정한다
 		_hit_anim_later.call_deferred()  # 같은 신호를 받는 vfx가 hold를 먼저 정하게 한 박자 뒤에
 
 
 ## 맞는 순간(탄이 닿을 때 — vfx가 hold로 알려 준다)에 움찔
 func _hit_anim_later() -> void:
 	var wait := _hold_left
+	var how := Motion.hit_name(self, _last_hit)
 	var play_hit := func() -> void:
-		if _rig != null and _rig.anim in ["idle", "walk"]:
-			_rig.play("hit")
+		if Motion.is_calm(_rig):
+			_rig.play(how)
 	if wait > 0.0:
 		get_tree().create_timer(wait).timeout.connect(play_hit)
 	else:
@@ -438,13 +441,13 @@ func sync() -> void:
 			# 도약(또는 밀려남): 순간이동하지 않고 지금 자리에서 착지 자리까지 호를 그리며 날아간다(2026-12-01)
 			_hop_from = position
 			_hop_t = 0.0
-			if maxi(absi(dj.x), absi(dj.y)) <= 6 and _rig != null and _rig.anim in ["idle", "walk"]:
+			if maxi(absi(dj.x), absi(dj.y)) <= 6 and Motion.is_calm(_rig):
 				play_motion("jump")
 		_cell = cell
 	if cell != _cell:
 		var d := cell - _cell
 		# 한 번에 두 칸 넘게 옮겼으면 점프(걷기는 한 칸씩) — 인형은 도약 동작
-		if _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) >= 2 and maxi(absi(d.x), absi(d.y)) <= 6 and _rig != null and _rig.anim in ["idle", "walk"]:
+		if _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) >= 2 and maxi(absi(d.x), absi(d.y)) <= 6 and Motion.is_calm(_rig):
 			play_motion("jump")
 		_face(d)
 		if _cell.x >= 0 and maxi(absi(d.x), absi(d.y)) > 20:  # 층을 건넜다(계단으로 쫓아온 적 — floor_links.gd): 빈 곳을 미끄러지지 않고 바로
@@ -484,16 +487,28 @@ func sync() -> void:
 	else:
 		_dead_t = -1.0
 		_state_col = preload("res://scenes/battle/vfx_status.gd").body_tint(creature)  # 얼음·돌·껍질·흐림(2026-12-13)
-	var lying: bool = creature.is_down() or creature.dead
+	var pose_name := Motion.state_pose(creature) if _rig != null else ""
+	var lying: bool = creature.is_down() or creature.dead or Motion.is_asleep(creature) or (pose_name == "prone" and not _has_anim("prone"))
 	if held:
-		lying = _rig.anim == "down" if _rig != null and _rig.has_method("has_anim") and _rig.has_anim("down") else _pivot.rotation.z > 0.1
+		lying = Motion.lying(_rig) if _rig != null and _rig.has_method("has_anim") and _rig.has_anim("down") else _pivot.rotation.z > 0.1
 	if _rig != null and _rig.has_method("has_anim") and _rig.has_anim("down"):
 		# 인형은 쓰러지는 동작으로 눕는다(판을 돌리지 않는다)
 		_pivot.rotation.z = 0.0
-		if lying and _rig.anim != "down":
-			_rig.play("down")
-		elif not lying and _rig.anim == "down":
+		_rig.frozen = not lying and not held and Motion.is_frozen(creature)
+		if lying and not Motion.lying(_rig):
+			var dn := Motion.down_name(self, _last_hit if creature.is_down() or creature.dead else {})
+			_rig.fall_side = Motion.fall_side(self, _last_hit, dn)
+			_rig.play(dn)
+		elif not lying and Motion.lying(_rig):
 			_rig.play("rise")
+		if not held:  # 상태 자세(넘어짐·기절·공포·지침 — 한 번 동작이 끝나면 이 자세로 돌아간다)
+			var rest := pose_name if pose_name != "" and _has_anim(pose_name) else "idle"
+			if rest != _rig.rest_anim:
+				var was: String = _rig.rest_anim
+				_rig.rest_anim = rest
+				if _rig.anim == was or (rest == "prone" and Motion.is_calm(_rig)):
+					_rig.fall_side = 0 if rest != "prone" else _rig.fall_side
+					_rig.play("rise" if was == "prone" else rest)
 	else:
 		_pivot.rotation.z = deg_to_rad(80) if lying else 0.0
 	_shadow.visible = not creature.dead or held
@@ -504,11 +519,33 @@ func sync() -> void:
 		var lk := look_key(creature)
 		if lk != _look_k:
 			_look_k = lk
-			_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))
+			_change_look()
 	_place_sprite()
 	_apply_color()
 	_tilt_ground_marks()
 	hud.queue_redraw()
+
+
+## 장비가 바뀌었다: 무기를 바꿔 들면 손을 허리로 가져갔다가 뽑는 동작 중간에 그림이 바뀐다(싸우는 중 공격이 바로 이어지면 _flush_look이 먼저 바꾼다)
+var _look_wait := false
+
+
+func _change_look() -> void:
+	var lk := preload("res://scripts/rules/cutout.gd").look(creature)
+	var swap: bool = _on_screen() and _rig.anim == "idle" and _has_anim("equip") and lk.get("weapon", {}) != _rig.look.get("weapon", {})
+	if not swap or creature.has_meta("monster"):
+		_look_wait = false
+		_rig.apply_look(lk)
+		return
+	_look_wait = true
+	_rig.play("equip")
+	get_tree().create_timer(Motion.EQUIP_SWAP).timeout.connect(_flush_look)
+
+
+func _flush_look() -> void:
+	if _look_wait and _rig != null and creature != null:
+		_look_wait = false
+		_rig.apply_look(preload("res://scripts/rules/cutout.gd").look(creature))
 
 
 ## 모습 입력 열쇠(cutout.look이 읽는 것 — 장비·무기 묶음·종족·클래스·외형·방패·몬스터 인형 묶음). 같으면 모습도 같다
@@ -563,12 +600,13 @@ func _place_sprite() -> void:
 	_body.position.y = float(int(creature.altitude))
 	if _cutout:
 		_rig.set_facing(facing)
-		if _rig.anim in ["down", "rise", "jump"]:
+		if Motion.lying(_rig) or _rig.anim in ["rise", "jump"]:
 			pass
 		elif is_moving():
-			_rig.play("walk")
-		elif _rig.anim == "walk":
-			_rig.play("idle")
+			_rig.play(Motion.gait_name(self))
+		elif _rig.anim in Motion.GAITS:
+			_move_speed = 0.0
+			_rig.play("stop" if _rig.anim == "run" and _has_anim("stop") else "idle")
 	elif _sheet:
 		var col: int = WALK_CYCLE[int(_walk_t * WALK_FPS) % WALK_CYCLE.size()] if is_moving() else 2
 		sprite.region_rect = Rect2(Vector2(FRAME.x * col, FRAME.y * preload("res://scenes/battle/facing8.gd").to4(facing)), Vector2(FRAME))
@@ -584,6 +622,14 @@ const XRAY_TINT := Color(0.55, 0.85, 0.9, 0.5)
 const XRAY_TINT_SEL := Color(0.95, 0.85, 0.45, 0.6)  # 고른 캐릭터는 금빛
 static var xray_enabled := true
 var xray_selected := false
+
+
+## 바로 앞에 다른 캐릭터가 서 있어서 가린 것이면 실루엣을 비추지 않는다(앞사람 머리 위에 겹쳐 유령처럼 보인다)
+func _behind_actor() -> bool:
+	for d: Vector2i in [Vector2i(0, 1), Vector2i(0, 2), Vector2i(-1, 1), Vector2i(1, 1)]:
+		if grid.in_bounds(_cell + d) and grid.creature_at(_cell + d) != null:
+			return true
+	return false
 
 
 func _update_xray() -> void:
@@ -615,7 +661,8 @@ func _update_xray() -> void:
 	_xray.region_enabled = sprite.region_enabled
 	_xray.region_rect = sprite.region_rect
 	_xray.flip_h = sprite.flip_h
-	_xray.visible = not creature.get("dead") and sprite.visible
+	_xray.visible = not creature.get("dead") and sprite.visible and not _behind_actor()
+	mat.set_shader_parameter("foot_v", 1.0 - ((_rig.foot_px() + 1.0) / float(_cut_vp.size.y) if _cutout else 0.0))  # 땅에 닿은 발끝은 가려진 것이 아니다
 	mat.set_shader_parameter("tint", XRAY_TINT_SEL if xray_selected else XRAY_TINT)
 
 
@@ -723,6 +770,7 @@ func _process(delta: float) -> void:
 		if _hold_left <= 0.0:
 			_hold_left = 0.0
 			sync()  # 탄·효과가 닿았다 — 미뤄 둔 쓰러짐·죽음 표시
+	var was := position
 	var ft: Variant = _free_target()
 	if ft != null:
 		var tgt: Vector3 = ft
@@ -784,6 +832,8 @@ func _process(delta: float) -> void:
 			_pop_step()
 		_place_sprite()
 		_tilt_ground_marks()
+	if is_moving() and _hop_t < 0.0:
+		Motion.gait(self, Vector2(position.x - was.x, position.z - was.z).length(), delta)  # 간 거리에 발을 맞춘다
 	if _flash > 0.0:
 		_flash -= delta
 		_apply_color()

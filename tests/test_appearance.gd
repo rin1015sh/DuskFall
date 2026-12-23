@@ -156,14 +156,11 @@ func test_doll_eye_styles() -> void:
 		var lk := Cutout.look_for("human", app, "fighter")
 		assert_eq(lk["eye_doll"], e["doll"], "모습에 인형 눈")
 		d.apply_look(lk)
-		var head: Node3D = d.j.get("head")
-		var sig := []
 		var hr := float(d.dims.get("head_r", 6))
-		for ch: Node in head.get_children():
-			if ch is MeshInstance3D and (ch as MeshInstance3D).mesh is BoxMesh and (ch as Node3D).position.z > hr * 0.7:
-				sig.append("%s@%s" % [(ch as MeshInstance3D).mesh.size, (ch as Node3D).position.snapped(Vector3.ONE * 0.01)])
-				if e["id"] == "eye_round":
-					assert_true((ch as Node3D).position.y > hr, "눈이 머리 가운데(hr)보다 위")
+		var eyes: Array = d.face.filter(func(f: Dictionary) -> bool: return f["kind"] == "eye")
+		assert_eq(eyes.size(), 2, "%s: 눈 두 개" % e["id"])
+		assert_true((eyes[0]["at"] as Vector3).y > hr, "눈이 머리 가운데(hr)보다 위")
+		var sig := (eyes[0]["sets"]["open"][0] as Array).map(func(q: Array) -> Array: return [q[1], q[2], (q[0].material_override as ShaderMaterial).get_shader_parameter("col")])
 		sigs[str(sig)] = true
 	assert_eq(sigs.size(), Appearance.list("eye_").size(), "눈 모양마다 인형 눈이 다르다")
 
@@ -195,3 +192,42 @@ func test_created_character_is_never_a_beast() -> void:
 	for id: String in RulesDB.ids("monster"):
 		var b := str((RulesDB.get_entry("monster", id).get("art", {}).get("doll", {}) as Dictionary).get("body", ""))
 		assert_true(b in ["", "humanoid"] or b in Cutout.BEAST_BODIES, "%s: 아는 몸 종류(%s)" % [id, b])
+
+
+## 이름 있는 동료는 저마다 정해진 얼굴·차림이고(스폰 id), 같은 사람 몬스터 여럿은 서로 다르게 생겼다(이름이 같으면 늘 같다)
+func test_named_people_and_varied_crowds() -> void:
+	var seen := {}
+	for sid: String in ["torvan", "tis", "isern", "bruna", "leonic", "iren", "sayra", "orso"]:
+		var p := Appearance.person(sid)
+		assert_true(p.has("hair_style") and p.has("species"), "%s: 정해진 외형" % sid)
+		var lk := Cutout.look_for(str(p["species"]), p, "fighter")
+		for k: String in p.get("outfit_parts", []):
+			if not k.begins_with("-"):
+				assert_true(k in lk["outfit"]["parts"], "%s: 전용 부품 %s" % [sid, k])
+		var d: Node3D = own(Doll.new())
+		d.apply_look(lk)
+		seen[lk["key"]] = true
+	assert_eq(seen.size(), 8, "여덟 명이 다 다르다")
+	assert_eq(Appearance.person("torvan_waiting").get("id"), "person_torvan", "장면용 id는 앞 이름")
+	assert_true(Appearance.person("fighter").is_empty(), "이름 없는 생물은 종족 기본")
+	var faces := {}
+	for k in 12:
+		var v := Appearance.varied("commoner_%d" % k)
+		assert_eq(v, Appearance.varied("commoner_%d" % k), "같은 이름 = 같은 얼굴")
+		faces[str(v)] = true
+	assert_true(faces.size() >= 9, "마을 사람 열둘이 거의 다 다르다: %d" % faces.size())
+
+
+## 치마·로브는 다리를 따라 벌어지고(발이 뚫고 나오지 않게), 서 있을 때는 제 모양이다
+func test_cloth_follows_the_legs() -> void:
+	var d: Node3D = own(Doll.new())
+	d.apply_look(Cutout.look_for("elf", Appearance.defaults("elf"), "wizard"))
+	assert_true(d.cloth.size() >= 2, "로브 자락과 끝단이 다리를 따른다")
+	var front := func(an: String, u: float) -> float:
+		d.pose(an, float(d.anims()[an]["length"]) * u)
+		return float((d.cloth[0][0] as ShaderMaterial).get_shader_parameter("cloth_front"))
+	var still: float = front.call("idle", 0.0)
+	var most := 0.0
+	for i in 8:
+		most = maxf(most, front.call("walk", i / 8.0))
+	assert_true(most > still + 1.5, "걸으면 자락이 앞으로 벌어진다: %.2f → %.2f" % [still, most])

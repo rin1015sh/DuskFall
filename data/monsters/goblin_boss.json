@@ -104,7 +104,8 @@
       "helmet": "#6a6a70",
       "weapon": "scimitar",
       "ranged": "shortbow",
-      "offhand": "shield"
+      "offhand": "shield",
+      "outfit_parts": ["fur_mantle"]
     }
   },
   "source": "SRD 5.2.1",

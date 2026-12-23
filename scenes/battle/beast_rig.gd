@@ -389,7 +389,7 @@ func _pose_key(name: String, t: float) -> String:
 	var length := float(a["length"])
 	var tt := fmod(t, length) if a["loop"] else minf(t, length)
 	var b := _Dots.beat(tt / length) if nm == "idle" and body_kind != "vortex" else int(floorf(tt * BEAST_FPS + 0.0001))
-	return "%s|%d|%d" % [nm, b, facing]
+	return "%s|%d|%d|%.2f" % [nm, b, facing, turn_off()]
 
 
 func pose(name: String, t: float) -> void:
@@ -412,7 +412,7 @@ func pose(name: String, t: float) -> void:
 	for n: String in j:
 		(j[n] as Node3D).rotation = _rest.get(n, Vector3.ZERO)
 	_Dots.reset(self)
-	root.rotation = Vector3(0, deg_to_rad(Facing8.yaw(facing)), 0)
+	root.rotation = Vector3(0, deg_to_rad(Facing8.yaw(facing)) + turn_off(), 0)
 	var body: Node3D = j["body"]
 	body.position = Vector3(0, body.position.y, 0)
 	var base_y := _base_y()

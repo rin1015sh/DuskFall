@@ -782,6 +782,11 @@
       },
       "cell": 0,
       "doll": {
+        "dots": [
+          "BB",
+          "LL",
+          "IW"
+        ],
         "iris": [
           1.4,
           1.4
@@ -797,6 +802,11 @@
       },
       "cell": 1,
       "doll": {
+        "dots": [
+          "BB",
+          "LLL",
+          "DIW"
+        ],
         "iris": [
           2.0,
           0.8
@@ -813,6 +823,11 @@
       },
       "cell": 2,
       "doll": {
+        "dots": [
+          "BBB",
+          ".",
+          "DIL"
+        ],
         "iris": [
           2.7,
           0.7
@@ -828,6 +843,12 @@
       },
       "cell": 3,
       "doll": {
+        "dots": [
+          "BB",
+          "SS",
+          "LL",
+          "IW"
+        ],
         "iris": [
           1.9,
           1.0
@@ -844,6 +865,11 @@
       },
       "cell": 4,
       "doll": {
+        "dots": [
+          ".BB",
+          "BL",
+          "DIW"
+        ],
         "iris": [
           1.8,
           0.9
@@ -861,6 +887,12 @@
       },
       "cell": 5,
       "doll": {
+        "dots": [
+          "BB.",
+          "LLL",
+          "DGW",
+          "IIW"
+        ],
         "iris": [
           1.8,
           2.6
@@ -877,6 +909,11 @@
       },
       "cell": 6,
       "doll": {
+        "dots": [
+          ".BB",
+          "LLL",
+          "IW"
+        ],
         "iris": [
           1.3,
           1.7
@@ -893,6 +930,11 @@
       },
       "cell": 7,
       "doll": {
+        "dots": [
+          ".BB",
+          "BB",
+          "IW"
+        ],
         "iris": [
           1.3,
           1.1
@@ -1408,6 +1450,173 @@
       "eye_color": "#d8b040",
       "beard": "beard_none",
       "no_hair": true
+    }
+  ],
+  "people": [
+    {
+      "id": "person_torvan",
+      "note_ko": "토르방 하르크 — 인간 37(쉰처럼 산다), 덥수룩한 수염, 낡은 군인 붉은 겉옷",
+      "species": "human",
+      "body": "body_m",
+      "skin": "#c08e6c",
+      "hair_color": "#3a2c22",
+      "hair_style": "hair_messy",
+      "eye_color": "#5a4a3a",
+      "eye_style": "eye_sleepy",
+      "beard": "beard_full",
+      "tunic": "#6a2a24",
+      "face_marks": [
+        {
+          "x": -0.55,
+          "y": -0.02,
+          "rows": [
+            "R",
+            "R"
+          ],
+          "color": "#8a4038"
+        }
+      ],
+      "outfit_parts": [
+        "bedroll"
+      ],
+      "accent": "#7a6a4a"
+    },
+    {
+      "id": "person_tis",
+      "note_ko": "티스 마르로우 — 하플링 24, 옷차림이 화려한 사기꾼",
+      "species": "halfling",
+      "body": "body_f",
+      "skin": "#e6bc98",
+      "hair_color": "#8a3e1e",
+      "hair_style": "hair_bob",
+      "eye_color": "#4a8a3a",
+      "eye_style": "eye_sharp",
+      "beard": "beard_none",
+      "tunic": "#5a2f4a",
+      "outfit_parts": [
+        "-scarf",
+        "muffler",
+        "satchel"
+      ],
+      "accent": "#b8862e"
+    },
+    {
+      "id": "person_isern",
+      "note_ko": "이세른 몰라스 — 엘프 146 현자(여), 단정한 은발",
+      "species": "elf",
+      "body": "body_f",
+      "skin": "#e8d2be",
+      "hair_color": "#c8ccd8",
+      "hair_style": "hair_long",
+      "eye_color": "#5a7ab0",
+      "eye_style": "eye_narrow",
+      "beard": "beard_none",
+      "tunic": "#2c3f78",
+      "outfit_parts": [
+        "stole",
+        "satchel"
+      ],
+      "accent": "#8a7a5a",
+      "accent2": "#d0b870"
+    },
+    {
+      "id": "person_bruna",
+      "note_ko": "브루나 오스케 — 인간 34 장례 사제(남), 짧게 친 머리, 허리의 종",
+      "species": "human",
+      "body": "body_m",
+      "skin": "#a8775a",
+      "hair_color": "#2e2420",
+      "hair_style": "hair_shaved",
+      "eye_color": "#5a3a22",
+      "eye_style": "eye_sleepy",
+      "beard": "beard_short",
+      "tunic": "#8a7f6c",
+      "outfit_parts": [
+        "bell"
+      ],
+      "accent": "#c9a24a"
+    },
+    {
+      "id": "person_leonic",
+      "note_ko": "레오닉 바르탄 — 티플링 23 귀족(여), 모자를 벗지 않는다, 바르탄 붉은색",
+      "species": "tiefling",
+      "body": "body_f",
+      "skin": "#c86a5a",
+      "hair_color": "#2a1c2a",
+      "hair_style": "hair_wavy",
+      "eye_color": "#e0b040",
+      "eye_style": "eye_almond",
+      "beard": "beard_none",
+      "tunic": "#5a1a22",
+      "outfit_parts": [
+        "high_collar",
+        "chain"
+      ],
+      "accent": "#4a141c",
+      "accent2": "#d0a040"
+    },
+    {
+      "id": "person_iren",
+      "note_ko": "이렌 콜 — 아스트란(남), 창백하고 흠 없는 기사",
+      "species": "astran",
+      "body": "body_m",
+      "skin": "#b8c8d8",
+      "hair_color": "#e6ecf2",
+      "hair_style": "hair_swept",
+      "eye_color": "#e0b060",
+      "eye_style": "eye_almond",
+      "beard": "beard_none",
+      "tunic": "#e4dccb",
+      "outfit_parts": [
+        "half_cape"
+      ],
+      "accent": "#c8bfae",
+      "accent2": "#d0a040"
+    },
+    {
+      "id": "person_sayra",
+      "note_ko": "사이라 벨 — 하프엘프 29 재망토 부관(여), 왼손 장갑, 재색 망토",
+      "species": "half_elf",
+      "body": "body_f",
+      "skin": "#d8b090",
+      "hair_color": "#7a3a22",
+      "hair_style": "hair_braid",
+      "eye_color": "#7a8a5a",
+      "eye_style": "eye_sharp",
+      "beard": "beard_none",
+      "tunic": "#4a4644",
+      "face_marks": [
+        {
+          "x": 0.5,
+          "y": -0.1,
+          "rows": [
+            "R"
+          ],
+          "color": "#8a4038"
+        }
+      ],
+      "outfit_parts": [
+        "glove_left"
+      ],
+      "accent": "#2e241c"
+    },
+    {
+      "id": "person_orso",
+      "note_ko": "오르소 케인 — 하프오크 33 도굴꾼 가수(남), 등에 멘 류트, 회녹색 피부",
+      "species": "half_orc",
+      "body": "body_m",
+      "skin": "#8f9a80",
+      "hair_color": "#241e1c",
+      "hair_style": "hair_topknot",
+      "eye_color": "#c88a2a",
+      "eye_style": "eye_almond",
+      "beard": "beard_goatee",
+      "tunic": "#5a3a6a",
+      "outfit_parts": [
+        "lute",
+        "-emblem_sun"
+      ],
+      "accent": "#a8743a"
     }
   ]
 }

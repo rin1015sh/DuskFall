@@ -121,7 +121,14 @@
       "tunic": "#2e2c44",
       "armor": "obsidian_threaded_robe",
       "weapon": "quarterstaff",
-      "eye_color": "#e0a040"
+      "eye_color": "#e0a040",
+      "extras": ["ears_pointed"],
+      "hair_style": "hair_long",
+      "eye_style": "eye_narrow",
+      "beard": "beard_none",
+      "outfit_parts": ["high_collar", "stole"],
+      "accent": "#4a3a5e",
+      "accent2": "#d0a040"
     }
   },
   "ai": {

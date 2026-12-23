@@ -63,7 +63,8 @@
       "skin": "#b89078",
       "hair": "#2a2226",
       "tunic": "#4a2a3a",
-      "weapon": "sickle"
+      "weapon": "sickle",
+      "head": {"shape": "hood", "color": "#3a2030"}
     }
   },
   "source": "SRD 5.2.1",

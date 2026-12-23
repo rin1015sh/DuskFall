@@ -7,6 +7,8 @@ extends RefCounted
 ## 좌표: 오른쪽 = -x, 앞 = +z. chest 관절 = 허리 높이(위로 torso). 표현 계층(규칙은 모른다).
 
 enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }  # doll_rig.K와 같은 순서
+const Cloth := preload("res://scenes/battle/doll_cloth.gd")
+const Extra := preload("res://scenes/battle/doll_extra.gd")
 const Armor := preload("res://scenes/battle/doll_armor.gd")
 
 
@@ -44,6 +46,8 @@ static func build(r: Node3D, dm: Dictionary) -> void:
 				_sash(r, dm, accent, t)
 			"belt":
 				_belt(r, dm, t)
+			_:
+				Extra.add(r, dm, p, Color(str(o.get("accent", "#c9a24a"))), Color(str(o.get("accent2", o.get("accent", "#c9a24a")))), t)
 
 
 ## 겉옷 판: 가슴 앞뒤로 늘어져 허리 아래까지(갑옷 위에 입는 문장 겉옷) — 가장자리 장식 색 테
@@ -60,8 +64,8 @@ static func _tabard(r: Node3D, dm: Dictionary, col: Color, accent: Color, t: flo
 	for s: float in [1.0, -1.0]:  # 앞(+z)·뒤
 		var z := s * (depth + t + 0.35)
 		r._box(j["chest"], Vector3(w, torso * 0.92, 0.5), cm, Vector3(0, torso * 0.5, z), Vector3(s * -4.0, 0, 0))
-		r._box(j["hips"], Vector3(waist * 1.05, thigh * 0.9, 0.5), cm, Vector3(0, -thigh * 0.4, s * (depth + 0.9)), Vector3(s * -6.0, 0, 0))
-		r._box(j["hips"], Vector3(waist * 1.05 + 0.3, 0.9, 0.55), trim, Vector3(0, -thigh * 0.85, s * (depth + 1.0)), Vector3(s * -6.0, 0, 0))
+		r._box(j["hips"], Vector3(waist * 1.05, thigh * 0.9, 0.5), Cloth.mat(r, col, 0, K.CLOTH, thigh * 0.9, depth + 1.0, 1.0, s), Vector3(0, -thigh * 0.4, s * (depth + 0.9)), Vector3(s * -6.0, 0, 0))
+		r._box(j["hips"], Vector3(waist * 1.05 + 0.3, 0.9, 0.55), Cloth.mat(r, accent.darkened(0.15), 0, K.CLOTH, thigh * 0.9, depth + 1.0, 1.0, s, true), Vector3(0, -thigh * 0.85, s * (depth + 1.0)), Vector3(s * -6.0, 0, 0))
 		for x: float in [-1.0, 1.0]:  # 옆 테
 			r._box(j["chest"], Vector3(0.7, torso * 0.92, 0.55), trim, Vector3(x * (w * 0.5 - 0.1), torso * 0.5, z + s * 0.05), Vector3(s * -4.0, 0, 0))
 

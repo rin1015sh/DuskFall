@@ -9,6 +9,7 @@ extends RefCounted
 ## 좌표: 오른쪽 = -x, 앞 = +z. chest 관절 = 허리 높이(위로 torso), 어깨 관절 = 팔 시작.
 
 enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }  # doll_rig.K와 같은 순서
+const Cloth := preload("res://scenes/battle/doll_cloth.gd")
 const SIDES := {"r": -1.0, "l": 1.0}
 const GAMBESON := Color("#4e4034")  # 판 밑 누빔 옷
 const LEATHER := Color("#4a3222")
@@ -221,18 +222,18 @@ static func robe(r: Node3D, dm: Dictionary, col: Color, form: Dictionary, look: 
 	var t := 0.7
 	var rk := int(form.get("rank", 1))
 	var cm: Material = r._mat(col, 0, K.CLOTH)
-	var dark: Material = r._mat(col.darkened(0.35), 0, K.CLOTH)
 	var trim: Material = _trim(r, form)
 	var hem: Material = trim if trim != null else r._mat(col.darkened(0.5), 0, K.CLOTH)
 	var h := thigh + shin * (0.45 + rk * 0.08)
 	var top := waist + t
 	var bot := waist + t + 2.6 + rk * 0.5
 	var zs := (depth + t) / (waist + t)
-	ring(r, j["hips"], top, bot, h, cm, Vector3(0, -h * 0.5, 0), Vector3.ZERO, Vector3(1, 1, zs), 10)
-	ring(r, j["hips"], bot + 0.05, bot + 0.2, 1.1, hem, Vector3(0, -h + 0.5, 0), Vector3.ZERO, Vector3(1, 1, zs), 10)
+	ring(r, j["hips"], top, bot, h, Cloth.mat(r, col, 7, K.CLOTH, h, bot * zs, zs), Vector3(0, -h * 0.5, 0), Vector3.ZERO, Vector3(1, 1, zs), 18)
+	var hem_c := Color(str(form.get("trim", ""))) if str(form.get("trim", "")) != "" else col.darkened(0.5)
+	ring(r, j["hips"], bot + 0.05, bot + 0.2, 1.1, Cloth.mat(r, hem_c, 0, K.METAL if trim != null else K.CLOTH, h, bot * zs, zs, 0.0, true), Vector3(0, -h + 0.5, 0), Vector3.ZERO, Vector3(1, 1, zs), 18)
 	# 앞 자락(짙은 천, 아래로 넓어짐) — 자락 면 기울기만큼 눕힌다
 	var slope := rad_to_deg(atan((bot - top) * zs / h))
-	r._box(j["hips"], Vector3(waist * 0.75, h * 0.98, 0.5), dark, Vector3(0, -h * 0.5, (top + bot) * 0.5 * zs + 0.25), Vector3(-slope, 0, 0))
+	r._box(j["hips"], Vector3(waist * 0.75, h * 0.98, 0.5), Cloth.mat(r, col.darkened(0.35), 0, K.CLOTH, h, bot * zs, 1.0, 1.0), Vector3(0, -h * 0.5, (top + bot) * 0.5 * zs + 0.25), Vector3(-slope, 0, 0))
 	# 허리 천: 매듭에서 늘어진 두 끈
 	var sash: Material = r._mat(Color(str(look.get("tunic", "#6a3a3a"))).darkened(0.1), 0, K.CLOTH)
 	for s: float in [-1.0, 1.0]:

@@ -132,7 +132,10 @@
       ],
       "tunic": "#b0a07a",
       "armor": "chain_shirt",
-      "weapon": "mace"
+      "weapon": "mace",
+      "outfit_parts": ["stole"],
+      "accent": "#d8c890",
+      "accent2": "#8a5a2a"
     }
   },
   "ai": {

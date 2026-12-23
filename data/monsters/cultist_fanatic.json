@@ -107,7 +107,11 @@
       "armor": "leather_armor",
       "cloak": "cloak_of_protection",
       "cloak_color": "#2e1c32",
-      "weapon": "conjured_gloom_blade"
+      "weapon": "conjured_gloom_blade",
+      "head": {"shape": "hood", "color": "#2a1830"},
+      "outfit_parts": ["shawl"],
+      "accent": "#2e1c32",
+      "accent2": "#8a4ab0"
     }
   },
   "ai": {
