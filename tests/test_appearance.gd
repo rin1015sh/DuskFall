@@ -166,3 +166,32 @@ func test_doll_eye_styles() -> void:
 					assert_true((ch as Node3D).position.y > hr, "눈이 머리 가운데(hr)보다 위")
 		sigs[str(sig)] = true
 	assert_eq(sigs.size(), Appearance.list("eye_").size(), "눈 모양마다 인형 눈이 다르다")
+
+
+## 생성 화면에서 만든 캐릭터는 어떤 직업·종족·체형이든 사람 인형으로 선다(2026-12-23 버그: 체형 body_m을 짐승 몸 종류로 읽어 네발 인형이 됨)
+func test_created_character_is_never_a_beast() -> void:
+	const ActorView := preload("res://scenes/battle/actor_view.gd")
+	const Rig := preload("res://scenes/battle/cutout_rig.gd")
+	var was: bool = Rig.pixel
+	Rig.pixel = true
+	for cid: String in RulesDB.ids("class"):
+		for body: String in ["body_m", "body_f"]:
+			var spec := Builder.default_spec(cid)
+			spec["appearance"] = Appearance.defaults(str(spec["species"]), "", body)
+			var c: Node = own(Builder.build(spec)["creature"])
+			assert_false(Cutout.is_beast(Cutout.look(c)), "%s %s: 사람형" % [cid, body])
+	for sp: String in RulesDB.ids("species"):
+		assert_false(Cutout.is_beast(Cutout.look_for(sp, Appearance.defaults(sp), "fighter")), "%s: 사람형" % sp)
+	var spec2 := Builder.default_spec("fighter")
+	spec2["appearance"] = Appearance.defaults("human")
+	var pc: Node = own(Builder.build(spec2)["creature"])
+	var g := make_grid(["...", "...", "..."], "earth")
+	g.place(pc, Vector2i(1, 1), 1)
+	var v: Node3D = own(ActorView.new())
+	tree.root.add_child(v)
+	v.setup(pc, g)
+	assert_eq(str(v._rig.get_script().resource_path), "res://scenes/battle/doll_rig.gd", "게임 화면도 사람 인형")
+	Rig.pixel = was
+	for id: String in RulesDB.ids("monster"):
+		var b := str((RulesDB.get_entry("monster", id).get("art", {}).get("doll", {}) as Dictionary).get("body", ""))
+		assert_true(b in ["", "humanoid"] or b in Cutout.BEAST_BODIES, "%s: 아는 몸 종류(%s)" % [id, b])

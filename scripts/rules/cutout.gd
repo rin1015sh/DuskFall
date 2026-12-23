@@ -194,9 +194,13 @@ const MONSTER_PASS := ["body_mul", "eye_color", "eye_doll", "horn_color", "bare"
 	"wing_color", "wing_span", "hunch", "arms_forward", "snout_len", "tail_k"]
 
 
-## 짐승·괴물 인형(beast_rig.gd)으로 그릴 모습인가: body가 quad·spider·bird·vortex·worm(사람형은 없음 또는 "humanoid")
+## 짐승·괴물 인형(beast_rig.gd)으로 그릴 모습인가: body가 아래 다섯 중 하나일 때만(모르는 값은 사람형 — 2026-12-23 버그: 생성한 캐릭터의
+## 체형 body_m·body_f를 짐승으로 봤다)
+const BEAST_BODIES := ["quad", "spider", "bird", "vortex", "worm"]
+
+
 static func is_beast(lk: Dictionary) -> bool:
-	return str(lk.get("body", "humanoid")) != "humanoid"
+	return str(lk.get("body", "")) in BEAST_BODIES
 
 
 static func monster_look(c: Node) -> Dictionary:

@@ -131,7 +131,7 @@ static func normalized(app: Dictionary, species_id: String, lineage_id: String =
 static func apply_to_look(lk: Dictionary, app: Dictionary) -> void:
 	if app.is_empty():
 		return
-	for k: String in ["skin", "eye_color", "horn_color", "body", "hair_style", "eye_style", "beard"]:
+	for k: String in ["skin", "eye_color", "horn_color", "hair_style", "eye_style", "beard"]:  # 체형(body)은 body_mul로만 — 모습의 body는 몬스터 몸 종류(네발·거미…)다
 		if app.has(k):
 			lk[k] = str(app[k])
 	if app.has("hair_color"):
