@@ -26,6 +26,7 @@
   world_builder가 world["floors"]·world["world_rect"]를 담고, 맵 점검(map_check.flood)은 연결을 건너 닿는 칸을 넓힌다(연결 끝이 막혔거나 못 닿으면 경고). 도형 층 scatter는 연결 끝 칸을 비운다.
   쓰기: 탐험 _action_at kind "stair" → 옆 칸까지 걸어가 FloorLinks.use(묶인 파티원 함께), 턴제는 옆이면 미리보기 '… (이동 N칸)'. 시험 tests/test_floor_links.gd.
 - 건물 도면(2026-12-22 — scripts/rules/house_plans.gd 머리말): 맵 `houses` [{id, at 왼위 벽 칸, base 바닥 높이, style, material, roof, storeys:[층], cellar}]. 층 = {rows, level 다음 층까지 높이, wall_h 그림 벽 높이(1층 4·위층 3.4 안팎, 3.2보다 낮으면 책장·벽난로가 벽 위로 나온다 — 여러 층 집은 level도 같이), name, heights, props [[id, 변형, x, y, "flip"?, "walk"?]], objects·examines·light_sources·spawns(도면 안 칸)}.
+- 도면 집의 `zone`(2026-12-23): 위층·지하 구역 전체를 그 구역에 넣는다(1층은 맵 `zones`가 맡음) — 무단 침입 집이면 꼭 적는다. 한 단짜리 단(제단)은 `heights`로 +1, 옆으로 난 복층은 난간이 저절로 붙는다.
 - 도면의 숨은 방(2026-12-23): 층에 `secrets`(칸은 rows에서 `#`)와 `hidden: [{"by": 문 칸, "rect": [x, y, 너비, 높이]}]` — 찾기 전에는 벽 높이 판으로 덮고 소품을 감춘다. 북쪽이 벽인 칸의 그림·선반·옷걸이(WALL_HUNG)는 벽면에 걸린다.
   글자: `#` 벽 · `.` 바닥 · `d` 방문 · `1` 복층으로 오르는 디딤 · `2` 복층(+2) · `U` 위층 계단 ↔ 다음 층의 `N`. 계단이 복층에 있으면 `"heights": {"U": 2}`. 모든 층은 같은 크기.
   집 터에 있던 art.props·칸 flags는 도면이 대신하고(원본 데이터는 남아 있음) 물체·인물·조사는 그대로 둔다 — 벽·가구와 겹치지 않는지 확인. 가구는 칸막이 바로 북쪽 칸에 두면 가려진다.

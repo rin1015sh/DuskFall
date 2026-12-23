@@ -129,6 +129,8 @@ func _top_of(b: Dictionary, y0: float) -> float:
 
 ## 안쪽 바닥 재질("" = 맵 바닥 그대로)
 func floor_key(c: Vector2i) -> String:
+	if house_room(c) and not steps.has(c) and grid.height(c) >= int(list[room[c]]["data"]["base"]) + 2:
+		return "floorboard"  # 복층 마루는 늘 널(돌바닥 예배당에서도 높은 곳이 갈린다)
 	return String(list[room[c]]["data"].get("floor", list[room[c]]["style"].get("floor", ""))) if room.has(c) else ""
 
 
@@ -316,6 +318,8 @@ func _foot(c: Vector2i) -> void:
 					continue  # 위층 구역 밖은 허공
 				h = float(list[room[n]]["data"]["base"]) if steps.has(n) else mv.ruin_t.floor_h(n)
 				break
+		if k == "" and not air:
+			k = "cobble"  # 바깥 담·바위와 맞붙은 집: 벽이 얇아져 드러난 틈
 		if k == "":
 			continue
 		var x0 := c.x + (0.0 if d.x < 0 else 0.5)

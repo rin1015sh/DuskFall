@@ -34,6 +34,10 @@
           "note_ko": {
             "type": "string"
           },
+          "zone": {
+            "$comment": "위층·지하도 이 구역에 넣는다(본 지역 1층은 zones가 맡음)",
+            "type": "string"
+          },
           "at": {
             "type": "array",
             "minItems": 2,

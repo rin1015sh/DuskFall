@@ -142,6 +142,25 @@ static func rail(m, b: Dictionary, x0: float, x1: float, y: float, z: float) -> 
 		m.panel(k, x - 0.03, x + 0.03, y, y + RAIL_H - 0.08, z, 0.04, Color.WHITE, false)
 
 
+## 복층의 동서 가장자리: 카메라에는 옆면이 안 보이므로 난간 윗대·기둥과 아래 바닥에 진 그늘로 높이를 알린다
+static func _side_rails(m, b: Dictionary, i: int, c: Vector2i, h: int) -> void:
+	var k: String = _keys(b)[1]
+	for d: int in [-1, 1]:
+		var n := c + Vector2i(d, 0)
+		if m.room.get(n, -1) != i or m.grid.height(n) >= h:
+			continue
+		var x := float(c.x) if d < 0 else c.x + 1.0
+		for z: float in [c.y + 0.34, c.y + 0.98]:
+			m.panel(k, x - 0.05, x + 0.05, h, h + RAIL_H, z, 0.04, Color(1.1, 1.06, 1.02), false)
+		m._flat(k, Rect2(x - 0.07, c.y, 0.14, 1.0), h + RAIL_H, 1.35)
+		m._flat(k, Rect2(x - 0.09 if d > 0 else x, c.y, 0.09, 1.0), h + 0.012, 0.7)
+		var y: float = float(m.grid.height(n)) + 0.02
+		var a := Color(0, 0, 0, 0.5)
+		var o := Color(0, 0, 0, 0.0)
+		var xe := x + d * 0.8
+		m._quad("shade", Vector3(x, y, c.y), Vector3(xe, y, c.y), Vector3(xe, y, c.y + 1.0), Vector3(x, y, c.y + 1.0), Vector3.UP, [a, o, o, a])
+
+
 ## 복층: 남쪽으로 낮아지는 방 칸 변마다 앞면 — 어두운 안쪽(마루 밑) + 기둥 + 마루 들보 + 난간. 오르는 칸(1단계)은 디딤으로.
 static func lofts(m, b: Dictionary, i: int) -> void:
 	var rc: Rect2i = b["rect"]
@@ -158,6 +177,8 @@ static func lofts(m, b: Dictionary, i: int) -> void:
 				_flight(m, b, Rect2(c.x + 0.06, c.y, 0.88, 1.0) if d.x == 0 else Rect2(c.x, c.y + 0.06, 1.0, 0.88), float(base), float(m.grid.height(c + d)), d)
 				continue
 			var s := c + Vector2i.DOWN
+			if h >= base + 2:
+				_side_rails(m, b, i, c, h)
 			if h <= base or m.room.get(s, -1) != i or m.grid.height(s) >= h:
 				continue
 			var y0 := float(base)
@@ -165,6 +186,10 @@ static func lofts(m, b: Dictionary, i: int) -> void:
 			var z := c.y + 1.0
 			var xa: float = c.x - (0.5 - m.HT if m._own(i, c + Vector2i.LEFT) else 0.0)  # 바깥벽은 얇다 — 벽까지 이어 막는다
 			var xb: float = c.x + 1.0 + (0.5 - m.HT if m._own(i, c + Vector2i.RIGHT) else 0.0)
+			if h - base == 1 and not m.steps.has(s):  # 한 단짜리 단(제단): 난간·마루 밑 없이 돌단
+				m.wall("ashlar", xa, xb, y0, y1, z, Color(0.95, 0.95, 0.93), 0.8)
+				m.panel("block_top", xa, xb, y1 - 0.16, y1 + 0.01, z, 0.07, Color(1.05, 1.05, 1.03))
+				continue
 			var dark := Color(0.42, 0.4, 0.42)
 			for q: Array in ([[xa, float(c.x)], [c.x + 1.0, xb]] if m.steps.has(s) else [[xa, xb]]):
 				if q[1] - q[0] < 0.01:

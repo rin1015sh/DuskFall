@@ -283,3 +283,27 @@ func test_hidden_room_opens() -> void:
 	view.refresh()
 	assert_false(view.bld_b.owns(door), "찾은 뒤: 벽 그림이 걷힌다")
 	assert_true(barrel.visible, "소품이 보인다")
+
+
+## 저녁의 집(2026-12-23): 위층·지하도 1층과 같은 무단 침입 구역, 이야기 인물·상자·무너지는 마루 자리는 그대로 디딜 수 있다
+func test_evening_houses() -> void:
+	var b := WorldBuilder.build("house_of_evening")
+	for n: Node in b["nodes"]:
+		own(n)
+	var g: Node = b["world"]["grid"]
+	var m := HousePlans.expand(RulesDB.get_entry("map", "house_of_evening"))
+	var want := {"evening_chapel_cellar": "chapel", "evening_hall_f2": "abbess_hall", "evening_dormitory_f2": "dormitory"}
+	var seen := 0
+	for f: Dictionary in m["floors"]:
+		if want.has(f["id"]):
+			seen += 1
+			var r: Array = f["rect"]
+			for c: Vector2i in [Vector2i(int(r[0]) + 4, int(r[1]) + 4), Vector2i(int(r[0]) + int(r[2]) - 3, int(r[1]) + int(r[3]) - 3)]:
+				assert_true(g.zones(c).has(want[f["id"]]), "%s %s 구역" % [f["id"], c])
+	assert_eq(seen, 3, "지하 묘실·회관 2층·숙소 2층")
+	for c: Vector2i in [Vector2i(113, 66), Vector2i(112, 98), Vector2i(71, 70), Vector2i(91, 70), Vector2i(114, 64), Vector2i(115, 113)]:
+		assert_false(g.has_flag(c, "wall") or g.has_flag(c, "impassable"), "%s 막힘" % c)
+	for c: Array in m["collapses"][0]["cells"]:
+		var v := Vector2i(int(c[0]), int(c[1]))
+		assert_false(g.has_flag(v, "wall"), "썩은 마루 %s" % v)
+	assert_eq(g.height(Vector2i(81, 64)), 4, "제단 단(높이 4)")

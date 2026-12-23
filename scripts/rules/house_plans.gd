@@ -4,7 +4,7 @@ extends RefCounted
 ## 규칙은 새로 만들지 않는다: 위층·지하는 floor_links.gd의 떼어 둔 층 구역 + 계단 연결, 복층은 같은 방 안의 높은 칸(높이 규칙 그대로).
 ##
 ## houses: [{"id", "at": [x, y](왼위 벽 칸), "base": 바닥 높이, "style": 건물 양식, "material": 벽 재질(wood·stone), "floor": 바닥 그림 재질 키(없으면 양식),
-##           "roof": {...}(map_buildings와 같음), "lit", "storeys": [1층, 2층...], "cellar": 지하 한 층, "note_ko"}]
+##           "roof": {...}(map_buildings와 같음), "lit", "zone": 위층·지하도 이 구역(무단 침입 등), "storeys": [1층, 2층...], "cellar": 지하 한 층, "note_ko"}]
 ## 층: {"rows": [...], "level": 이 층 높이 단계(다음 층까지, 기본 3), "wall_h": 그림 벽 높이, "name": {ko, en}(2층부터), "heights": {"U": 2}(글자 자리의 높이),
 ##      "props": [[id, 변형, x, y, "flip"?, "walk"?]](도면 안 칸, walk·깔개가 아니면 막음), "objects"·"examines"·"light_sources"·"spawns"·"secrets"(숨은 문 — rows에서는 # 벽 칸): 맵과 같은 꼴(cell은 도면 안 칸)}
 ##      "hidden": [{"by": [x, y] 숨은 문 칸, "rect": [x, y, 너비, 높이]}] — 그 문을 찾을 때까지 방을 지붕처럼 덮어 그린다(화면만)}
@@ -14,7 +14,7 @@ extends RefCounted
 const GAP := 44
 const ROW_GAP := 13
 const LEVEL := 3
-const WALL_HUNG := ["painting", "wall_shelf", "coat_pegs", "kitchen_hangings", "tapestry", "wall_tablet"]
+const WALL_HUNG := ["painting", "wall_shelf", "coat_pegs", "kitchen_hangings", "tapestry", "wall_tablet", "rose_window"]
 const HANG_UP := 0.3  # 칸
 const HANG_DY := -50.0  # 도트(칸 64) — 벽면 바로 앞
 const LOCAL_LISTS := ["objects", "examines", "light_sources", "spawns", "secrets"]
@@ -129,6 +129,10 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 			else:
 				fl["over"] = {"house": h["id"], "storey": k, "dx": at.x - rc.position.x, "dy": at.y - rc.position.y}
 			(m["floors"] as Array).append(fl)
+			if h.has("zone"):  # 위층·지하도 1층과 같은 구역(무단 침입·구역 이름)
+				if not m.has("zones"):
+					m["zones"] = []
+				(m["zones"] as Array).append({"id": h["zone"], "rect": [at.x, at.y, rc.size.x, rc.size.y]})
 		var steps: Array = []
 		for ch: String in ["U", "N"]:
 			for c: Vector2i in cells_of(s, ch):
@@ -179,7 +183,7 @@ static func rise(s: Dictionary, ch: String) -> int:
 
 
 ## 밟고 지나가는 소품(깔개·벽에 걸린 것)
-const WALK_PROPS := ["carpet", "wall_shelf", "painting", "kitchen_hangings", "lantern_hanging", "hanging_pot", "books", "wall_tablet", "stool", "chair", "straw_scatter"]
+const WALK_PROPS := ["carpet", "wall_shelf", "painting", "kitchen_hangings", "lantern_hanging", "hanging_pot", "books", "wall_tablet", "tapestry", "coat_pegs", "rose_window", "stool", "chair", "straw_scatter"]
 
 
 ## 칸 표(map_shapes)에 도면을 덮는다: 본 지역 밖은 막힌 빈 곳, 집 칸은 높이·재질·바닥·벽. 터에 흩뿌린 소품·표면·플래그는 치운다.
