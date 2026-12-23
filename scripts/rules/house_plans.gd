@@ -6,14 +6,18 @@ extends RefCounted
 ## houses: [{"id", "at": [x, y](왼위 벽 칸), "base": 바닥 높이, "style": 건물 양식, "material": 벽 재질(wood·stone), "floor": 바닥 그림 재질 키(없으면 양식),
 ##           "roof": {...}(map_buildings와 같음), "lit", "storeys": [1층, 2층...], "cellar": 지하 한 층, "note_ko"}]
 ## 층: {"rows": [...], "level": 이 층 높이 단계(다음 층까지, 기본 3), "wall_h": 그림 벽 높이, "name": {ko, en}(2층부터), "heights": {"U": 2}(글자 자리의 높이),
-##      "props": [[id, 변형, x, y, "flip"?, "walk"?]](도면 안 칸, walk·깔개가 아니면 막음), "objects"·"examines"·"light_sources"·"spawns": 맵과 같은 꼴(cell은 도면 안 칸)}
+##      "props": [[id, 변형, x, y, "flip"?, "walk"?]](도면 안 칸, walk·깔개가 아니면 막음), "objects"·"examines"·"light_sources"·"spawns"·"secrets"(숨은 문 — rows에서는 # 벽 칸): 맵과 같은 꼴(cell은 도면 안 칸)}
+##      "hidden": [{"by": [x, y] 숨은 문 칸, "rect": [x, y, 너비, 높이]}] — 그 문을 찾을 때까지 방을 지붕처럼 덮어 그린다(화면만)}
 ## 글자: # 벽 · . 바닥 · d 방문 자리 · 0~9 바닥보다 그만큼 높은 칸(복층 — 1은 오르는 계단) · U 위층 계단 · N 아래층 계단(위층의 U와 짝, 차례대로)
 ## 모든 층은 같은 크기 네모. 위층 구역은 본 지역 오른쪽 GAP칸 밖에 ROW_GAP칸씩 띄워 놓는다(거리로 재는 효과가 층을 넘지 않게 — 사거리 상한 12칸).
 
 const GAP := 44
 const ROW_GAP := 13
 const LEVEL := 3
-const LOCAL_LISTS := ["objects", "examines", "light_sources", "spawns"]
+const WALL_HUNG := ["painting", "wall_shelf", "coat_pegs", "kitchen_hangings", "tapestry", "wall_tablet"]
+const HANG_UP := 0.3  # 칸
+const HANG_DY := -50.0  # 도트(칸 64) — 벽면 바로 앞
+const LOCAL_LISTS := ["objects", "examines", "light_sources", "spawns", "secrets"]
 const UP := {"ko": "위층으로 올라가기", "en": "Go upstairs"}
 const DOWN := {"ko": "아래층으로 내려가기", "en": "Go downstairs"}
 const TO_CELLAR := {"ko": "지하로 내려가기", "en": "Go down to the cellar"}
@@ -130,9 +134,16 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 			for c: Vector2i in cells_of(s, ch):
 				steps.append([at.x + c.x, at.y + c.y, ch])
 		b["stairs"] = steps
+		if s.has("hidden"):
+			b["hidden"] = (s["hidden"] as Array).map(func(q: Dictionary) -> Dictionary:
+				return {"by": [at.x + int(q["by"][0]), at.y + int(q["by"][1])], "rect": [at.x + int(q["rect"][0]), at.y + int(q["rect"][1]), int(q["rect"][2]), int(q["rect"][3])]})
 		(art["buildings"] as Array).append(b)
 		for p: Array in s.get("props", []):
-			(art["props"] as Array).append({"id": p[0], "v": p[1], "at": [at.x + int(p[2]), at.y + int(p[3])], "flip": "flip" in p.slice(4)})
+			var q := {"id": p[0], "v": p[1], "at": [at.x + int(p[2]), at.y + int(p[3])], "flip": "flip" in p.slice(4)}
+			if p[0] in WALL_HUNG and int(p[3]) > 0 and String(s["rows"][int(p[3]) - 1])[int(p[2])] == "#":  # 북쪽 벽면에 건다
+				q["up"] = HANG_UP if p[0] != "kitchen_hangings" else 0.0
+				q["dy"] = HANG_DY
+			(art["props"] as Array).append(q)
 		for key: String in LOCAL_LISTS:
 			for o: Dictionary in s.get(key, []):
 				var q: Dictionary = o.duplicate(true)

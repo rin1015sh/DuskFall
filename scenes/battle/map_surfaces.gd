@@ -130,7 +130,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 			mv._obj_sig[c] = ref
 			var fit: Dictionary = mv.surround_b.door_fit(c, obj, h)
 			if obj.has("art_up"):
-				fit["up"] = float(obj["art_up"])  # 매단 짐·샹들리에: 공중에 그린다(키트 도트 — 2026-12-19)
+				fit["up"] = float(obj["art_up"]) / mv.kit.px  # 매단 짐·샹들리에: 공중에 그린다(키트 도트 — 2026-12-19)
 			var on: Node3D = Kit3D.make(mv.kit, ref.get_slice(".", 0), ref.get_slice(".", 1), fit)
 			on.position = V.pos(c, h) + Vector3(0, 0, 0.3)
 			on.position.y = mv.ground_at(Vector2(on.position.x, on.position.z))

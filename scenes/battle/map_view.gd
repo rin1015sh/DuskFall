@@ -677,6 +677,8 @@ func refresh() -> void:
 		_height_rev += 1
 		if natural != null:
 			natural = TerrainNatural.new(grid)  # 높이가 바뀌었다(빛만 바뀌면 그물을 다시 만들지 않는다)
+	if los_changed and bld_b != null:
+		bld_b.walls_opened(ch)
 	var chunks: Dictionary = _all_chunks() if full or (height_changed and natural != null) else _chunks_of(dirty, 1)
 	for k: Vector2i in chunks:
 		chunk_b._build_chunk(k)

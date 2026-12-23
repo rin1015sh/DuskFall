@@ -157,6 +157,31 @@ func build(parent: Node3D) -> void:
 		_build_one(i, parent)
 
 
+## 벽이 걷힌 칸(숨은 문을 찾았다 — secrets.gd): 그 집을 다시 쌓는다. 걷힌 정도(fades)는 그대로 잇는다
+func walls_opened(cells: Dictionary) -> void:
+	var hit := {}
+	for c: Vector2i in cells:
+		if owner.has(c) and not grid.has_flag(c, "wall"):
+			hit[owner[c]] = true
+			room[c] = owner[c]
+			owner.erase(c)
+			_wall_vis.erase(c)
+	for i: int in hit:
+		var b := list[i]
+		var old: Node = (b["nodes"]["base"] as Node).get_parent()
+		var parent := old.get_parent()
+		old.free()
+		b["nodes"] = {}
+		b["mats"] = []
+		b.erase("by")
+		_build_one(i, parent)
+		(b["nodes"]["cut"] as Node3D).visible = b["open"]
+		for g: String in b.get("fades", {}):
+			(b["nodes"][g] as Node3D).visible = float(b["fades"][g]) > 0.0
+			for m: ShaderMaterial in b.get("by", {}).get(g, []):
+				m.set_shader_parameter("fade", b["fades"][g])
+
+
 ## 복층으로 오르는 디딤 칸 찾기: 한쪽 이웃이 1단계 높고 반대쪽이 1단계 낮은 방 칸
 func _find_steps() -> void:
 	for c: Vector2i in room:
@@ -188,6 +213,7 @@ func _build_one(i: int, parent: Node3D) -> void:
 			Floors.facade(self, b)
 		elif int(b["data"]["storey"]) > 0:
 			Floors.slab(self, b)
+		Floors.hidden_rooms(self, b)
 	if b["data"].has("roof"):
 		_grp = "roof"
 		Roofs.new(self, b).build()
@@ -285,7 +311,10 @@ func _cap(i: int, b: Dictionary, c: Vector2i) -> void:
 	for r: Rect2 in rects:
 		# 갓돌 테가 도는 변: 가운데는 팔이 없는 쪽, 팔은 긴 두 변
 		var open := arm.map(func(v: bool) -> bool: return not v) if r == rects[0] else ([true, true, false, false] if r.size.x > r.size.y * 0.99 and r.position.x > c.x + 0.01 and r.end.x < c.x + 0.99 else [false, false, true, true])
-		for g: Array in ([["front", y], ["cut", _base(c) + CUT_H]] if front else [["base", y]]):
+		var yr := y
+		if not front and _own(i, c + Vector2i.DOWN) and r.position.y > c.y + 0.6:
+			yr = minf(y, _wall_y(b, c + Vector2i.DOWN))  # 낮은 칸막이로 이어지는 팔은 칸막이 높이로
+		for g: Array in ([["front", y], ["cut", _base(c) + CUT_H]] if front else [["base", yr]]):
 			_grp = g[0]
 			_top(String(st["cap"]), r, g[1], CAP_K)
 			_coping(String(st["cap"]), r, g[1], open, 0.07)
@@ -316,6 +345,10 @@ func _row(i: int, b: Dictionary, y: int) -> void:
 		var a := x0
 		for xx in range(x, e + 2):
 			var stem := xx <= e and _own(i, Vector2i(xx, y + 1))
+			if stem and not outer and _indoor(b):  # 낮은 칸막이가 높은 뒷벽에 닿는 자리: 칸막이 위로 남는 벽면
+				var y_lo := _wall_y(b, Vector2i(xx, y + 1))
+				if _wall_y(b, Vector2i(xx, y)) - y_lo > 0.05:
+					wall(String((b["style"] as Dictionary)["inner"]), xx + 0.5 - HT, xx + 0.5 + HT, y_lo, _wall_y(b, Vector2i(xx, y)), y + 0.5 + HT, Color(0.94, 0.94, 0.94), 0.9)
 			if stem or xx == e + 1:
 				var z_end := x1 if xx == e + 1 else xx + 0.5 - HT
 				if z_end - a > 0.05:
@@ -448,8 +481,9 @@ func update(delta: float, cells: Array, hover: Vector2i) -> void:
 			continue
 		var rc: Rect2i = b["rect"]
 		var want := false
+		var back := ceili((float(b["eave_y"]) - _base(rc.position)) * 0.8) if (b["data"].get("outer", []) as Array).size() > 1 else 0  # 높은 집 뒤에 가려지는 줄 수
 		for c: Vector2i in cells:
-			if rc.grow(1).has_point(c):
+			if rc.grow(1).has_point(c) or c.y < rc.position.y and Rect2i(rc.position - Vector2i(0, back), Vector2i(rc.size.x, back)).has_point(c):
 				want = true
 				break
 		if rc.has_point(hover):

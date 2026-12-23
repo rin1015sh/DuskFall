@@ -394,6 +394,9 @@ func door_fit(c: Vector2i, obj: Dictionary, floor_h: float) -> Dictionary:
 	if top < 0.0:
 		return {}
 	var ref := MapView3D._obj_art(obj)
+	if mv.bld_b != null and mv.bld_b.owns(c + Vector2i.LEFT):  # 집 문: 문틈 폭(벽 반 두께만큼 넓다)에 맞춘다
+		var fr: Array = mv.kit.info(ref.get_slice(".", 0))["variants"].get(ref.get_slice(".", 1), {}).get("frames", [])
+		return {} if fr.is_empty() else {"scale": 1.45 * mv.kit.px / float(fr[0][2])}
 	var o: Vector2 = mv.kit.origin(ref.get_slice(".", 0), mv.kit._variant_name(ref.get_slice(".", 0), ref.get_slice(".", 1)))
 	var want := (top - floor_h) * V.STEP_PX  # 그림 px(세로 1px = 1/40유닛 — 세운 판 UPRIGHT)
 	if o.y <= 0.0 or want <= 0.0:

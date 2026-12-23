@@ -125,6 +125,12 @@
                 },
                 "spawns": {
                   "type": "array"
+                },
+                "secrets": {
+                  "type": "array"
+                },
+                "hidden": {
+                  "type": "array"
                 }
               }
             }
@@ -185,6 +191,12 @@
                 "type": "array"
               },
               "spawns": {
+                "type": "array"
+              },
+              "secrets": {
+                "type": "array"
+              },
+              "hidden": {
                 "type": "array"
               }
             }

@@ -87,6 +87,11 @@ func test_all_rooms_reachable() -> void:
 		if not m.has("houses"):
 			continue
 		var g: Node = _grid(id)
+		for s: Dictionary in m.get("secrets", []):
+			g.set_flag(Vector2i(int(s["cell"][0]), int(s["cell"][1])), "wall", false)  # 숨은 문은 찾았다고 치고
+		for o: Dictionary in m["objects"]:
+			if o.has("door"):
+				g.remove_object(Vector2i(int(o["cell"][0]), int(o["cell"][1])))  # 문은 열었다고 치고
 		var link := {}
 		for l: Dictionary in m["links"]:
 			link[Vector2i(l["a"][0], l["a"][1])] = Vector2i(l["b"][0], l["b"][1])
@@ -249,3 +254,32 @@ func test_no_surround_near_upper_floor() -> void:
 			home += 1 if not Rect2i(0, 0, 16, 16).has_point(c) and Rect2i(0, 0, 16, 16).grow(16).has_point(c) else 0
 	assert_true(home > 0, "본 지역 둘레에는 심는다")
 	assert_eq(near, 0, "위층 구역 옆 둘레 소품")
+
+
+## 숨은 방(secrets + hidden): 문을 찾기 전엔 벽이고 방이 덮여 소품도 안 보이고, 찾으면 그 집만 다시 쌓여 드러난다
+func test_hidden_room_opens() -> void:
+	var src := _map()
+	var up: Dictionary = src["houses"][0]["storeys"][1]
+	up["rows"] = ["######", "#..N.#", "######", "#....#", "######"]
+	up["props"] = [["barrel", "intact", 1, 3]]
+	up["secrets"] = [{"id": "nook", "cell": [2, 2], "dc_find": 15}]
+	up["hidden"] = [{"by": [2, 2], "rect": [1, 3, 4, 1]}]
+	var m := HousePlans.expand(src)
+	var r: Array = m["floors"][0]["rect"]
+	var door := Vector2i(int(r[0]) + 2, int(r[1]) + 2)
+	assert_eq(m["secrets"][0]["cell"], [door.x, door.y], "숨은 문은 위층 구역에")
+	var g: Node = own(load("res://scripts/rules/grid_world.gd").new())
+	load("res://scripts/rules/map_loader.gd").load_into(g, null, m)
+	load("res://scripts/rules/secrets.gd").hide_all(g, m["secrets"])
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, m)
+	var barrel: Node3D = view._props_at[Vector2i(int(r[0]) + 1, int(r[1]) + 3)][0]
+	assert_true(view.bld_b.owns(door) and not barrel.visible, "찾기 전: 벽, 소품 감춤")
+	load("res://scripts/rules/secrets.gd").reveal({"grid": g, "secrets": m["secrets"]}, m["secrets"][0])
+	view.refresh()
+	assert_false(view.bld_b.owns(door), "찾은 뒤: 벽 그림이 걷힌다")
+	assert_true(barrel.visible, "소품이 보인다")

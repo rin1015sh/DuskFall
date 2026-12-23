@@ -73,7 +73,7 @@ static func outer_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 				continue
 		var r: float = m.h01(roundi(cx * 8.0), roundi(z * 8.0), 5)
 		if String(st["win"]) != "" and (r < 0.72 or n <= 2):
-			window(m, String(st["win"]), cx, y0 + maxf(ph + 0.12, float(st["h"]) * 0.36), y1 - 0.3, z, bool(b["data"].get("lit", false)) and r < 0.5, r)
+			window(m, String(st["win"]), cx, y0 + maxf(ph + 0.12, minf(float(st["h"]), (y1 - y0) * 1.3) * 0.36), y1 - 0.3, z, bool(b["data"].get("lit", false)) and r < 0.5, r)
 		elif bool(st.get("frame", false)):
 			var a := x0 + step * k + 0.08
 			var e := x0 + step * (k + 1) - 0.08

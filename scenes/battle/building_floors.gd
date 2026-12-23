@@ -41,6 +41,28 @@ static func slab(m, b: Dictionary) -> void:
 	m.panel(b["style"]["trim"], rc.position.x + 0.5 - m.HT, rc.end.x - 0.5 + m.HT, y - 0.22, y, rc.end.y - 0.5 + m.HT, 0.05, Color(0.85, 0.85, 0.85), false)
 
 
+## 아직 못 찾은 숨은 방: 벽 높이의 판으로 덮고 안의 소품을 감춘다. 숨은 문을 찾으면(그 칸 벽이 걷힘 — walls_opened) 다시 쌓으며 벗는다
+static func hidden_rooms(m, b: Dictionary) -> void:
+	for q: Dictionary in b["data"].get("hidden", []):
+		var shut: bool = m.grid.has_flag(Vector2i(int(q["by"][0]), int(q["by"][1])), "wall")
+		var r := Rect2i(int(q["rect"][0]), int(q["rect"][1]), int(q["rect"][2]), int(q["rect"][3]))
+		for c: Vector2i in m.mv._props_at:
+			if r.has_point(c):
+				for n: Node3D in m.mv._props_at[c]:
+					if is_instance_valid(n):
+						n.visible = not shut
+		if not shut:
+			continue
+		var y := float(b["data"]["base"]) + float(b["wall_h"])
+		var z0 := r.position.y - 0.5 + float(m.HT)
+		var z1 := r.end.y + 0.5 + float(m.HT)
+		var x0 := r.position.x - 0.5 + float(m.HT)
+		var x1 := r.end.x + 0.5 - float(m.HT)
+		m._grp = "base"
+		m._top("planks", Rect2(x0, z0, x1 - x0, z1 - z0), y, Color(0.42, 0.42, 0.45))
+		m.wall(String(b["style"]["inner"]), x0, x1, float(b["data"]["base"]) + float(m.PART_H), y, z1, Color(0.85, 0.85, 0.85))
+
+
 static func _keys(b: Dictionary) -> Array:
 	return ["planks", "timber"] if b["style"]["trim"] == "timber" else ["paver", "block_top"]
 
