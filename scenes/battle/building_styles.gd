@@ -153,7 +153,8 @@ static func inner_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 	var st: Dictionary = b["style"]
 	var trim: String = st["trim"]
 	var w := x1 - x0
-	m.wall(st["inner"], x0, x1, y0, y1, z, Color(0.94, 0.94, 0.94), 0.72)
+	var cellar := int(b["data"].get("storey", 0)) < 0  # 지하: 돌벽, 창 없음
+	m.wall("masonry" if cellar else st["inner"], x0, x1, y0, y1, z, Color(0.94, 0.94, 0.94), 0.72)
 	if bool(st.get("wainscot", false)):
 		m.panel("planks", x0, x1, y0, y0 + 0.72, z, 0.03, Color(0.85, 0.85, 0.85), false)
 		m.panel("timber", x0, x1, y0 + 0.72, y0 + 0.8, z, 0.06)
@@ -166,7 +167,7 @@ static func inner_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 		var x := clampf(x0 + step * k, x0 + 0.08, x1 - 0.08)
 		if w > 1.0 and st["trim"] == "timber":
 			m.panel(trim, x - 0.07, x + 0.07, y0, y1 - 0.16, z, 0.045, Color(0.92, 0.92, 0.92), false)
-	if row == (b["rect"] as Rect2i).position.y and String(st["win"]) != "" and String(st["win"]) != "shutter":
+	if not cellar and row == (b["rect"] as Rect2i).position.y and String(st["win"]) != "" and String(st["win"]) != "shutter":
 		for k in n:
 			if step > 1.2 and (k % 2 == 1 or n == 1):
 				window(m, "casement" if st["win"] == "casement" else String(st["win"]), x0 + step * (k + 0.5), y0 + 0.95, y1 - 0.3, z, false, 0.1)

@@ -3,6 +3,8 @@
 > 그림을 바꾸기 전에 '원칙'을, 그림을 다시 만들 때 '굽는 법'을 본다. 새 결정은 '결정 기록' 표에 날짜와 함께 더한다.
 > 기술 세부(셰이더·층 번호·수치)는 docs/tech/(render·fx·doll·ui.md)가 정본이다. 이 문서는 왜·무엇을·어떻게 다시 만드는지.
 
+> **2026-12-23부터 새 그림의 기준은 [INK_STYLE.md](INK_STYLE.md)(먹선 화풍)이다.** 아래와 다르면 그 문서가 앞선다. 아래는 아직 바꾸지 않은 맵(ruin 마감)과 공통 원칙.
+
 ## 1. 디렉션 — 해질녘 변경 (2026-11-30 결정) → 유적 화풍으로 바뀜 (2026-12-19)
 
 > **2026-12-19 바뀜**: 색·빛은 유적 실험실 견본 6([samples/ruin_lab/6_game.png](samples/ruin_lab/6_game.png))이 기준이다 —
@@ -143,6 +145,7 @@
 | 환경 재질(바닥·벽 9종 — 판석·박석·풀·마른 풀·이끼·흙·바위 윗면·바위·쌓은 돌) | tools/art/make_env_textures.py → assets/ruin_tex(256도트, 나머지 재질은 make_ruin_textures.py 그대로) | `python3 tools/art/make_env_textures.py [--out <폴더>] [--sheet <미리보기 png>]` 뒤 `godot --headless --path . --import` | 바닥·벽 재질 손볼 때(make_ruin_textures.py를 다시 돌렸다면 그 뒤에 이것도) |
 | 건물 재질 18종(지붕 널·초가·기와·슬레이트·회벽·벽돌·나무 등, 2026-12-22) | tools/art/make_building_textures.py → assets/ruin_tex | `python3 tools/art/make_building_textures.py [--sheet <png>]` 뒤 import | 새 건물 양식·재질 |
 | 벽 담쟁이(2026-12-22) | tools/art/make_ivy.py → assets/ruin_tex/ivy.png | `python3 tools/art/make_ivy.py` 뒤 import | 담쟁이 모양 |
+| **먹선 화풍 전부 한 번에**(2026-12-23) | tools/art/build_ink.py(아래 넷을 차례대로) | `python3 tools/art/build_ink.py` 뒤 import · `--check` 저장소 그림과 도트까지 같은지 | 기준서 INK_STYLE.md |
 | 먹선 화풍 재질 26장(2026-12-23) | tools/art/make_ink_textures.py → assets/ink_tex | `python3 tools/art/make_ink_textures.py [--only grass,dirt] [--sheet 견본.png]` 뒤 import | 먹선 맵의 땅·벽·지붕 |
 | 먹선 화풍 나무·덤불(2026-12-23) | tools/art/make_ink_flora.py → assets/ink_kit(flora·flora_red — 키트 칸 크기·발 자리 그대로) | `python3 tools/art/make_ink_flora.py [--sheet 견본.png]` 뒤 import | 먹선 맵의 나무 |
 | 먹선 화풍 땅 식물·바위(2026-12-23) | tools/art/make_ink_ground.py → assets/ink_kit(flora에 이어 그림·nature·ink_meadow.png·meadow_kit.json) | `python3 tools/art/make_ink_ground.py [--sheet 견본.png]` 뒤 import(make_ink_flora.py를 돌리면 이것도 다시) | 들풀·꽃·갈대·죽은 나무·바위 |

@@ -102,7 +102,7 @@ func test_all_rooms_reachable() -> void:
 					assert_eq(String(rows[y]).length(), size.x, "%s %s층 %d줄 길이" % [h["id"], lv["k"], y])
 					for x in size.x:
 						var c: Vector2i = lv["at"] + Vector2i(x, y)
-						if not g.has_flag(c, "wall") and not g.has_flag(c, "impassable"):
+						if not g.has_flag(c, "wall") and not g.has_flag(c, "impassable") and (link.has(c) or g.object_at(c).is_empty()):  # 물통 등 물체가 선 칸은 빼고(계단은 넣는다)
 							cells[c] = true
 							if start.x < 0 and int(lv["k"]) == 0:
 								start = c

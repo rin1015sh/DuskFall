@@ -3992,6 +3992,327 @@
      ]
     }
    ]
+  },
+  {
+   "id": "stillvale_loft_a",
+   "note_ko": "고요골 집 — 초가, 다락 복층 침상 + 식료 방",
+   "at": [62, 103],
+   "base": 2,
+   "style": "cottage",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ew", "key": "thatch", "rise": 0.72, "chimneys": [[69.4, 106.0]], "dormers": [68.4]},
+   "storeys": [
+    {
+     "level": 4,
+     "wall_h": 3.2,
+     "rows": [
+      "#########",
+      "#2221...#",
+      "#222....#",
+      "#.......#",
+      "####....#",
+      "#..d....#",
+      "#..#....#",
+      "####.####"
+     ],
+     "props": [
+      ["bed", "made", 1, 1],
+      ["nightstand", "candle", 2, 1],
+      ["basket", "empty", 3, 1, "walk"],
+      ["fireplace", "dying", 6, 1],
+      ["firewood", "pile", 7, 1],
+      ["dresser", "closed", 7, 2],
+      ["carpet", "worn", 5, 3],
+      ["bench", "base", 1, 3],
+      ["table", "set", 6, 5],
+      ["chair", "w", 7, 5],
+      ["stool", "base", 6, 6],
+      ["sack", "full", 1, 5],
+      ["storage_jar", "group", 1, 6],
+      ["basket", "food", 2, 6]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stillvale_tile",
+   "note_ko": "고요골 집 — 붉은 기와 2층(부엌·거실 / 큰 침실·작은방)",
+   "at": [87, 104],
+   "base": 2,
+   "style": "cottage",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ew", "key": "tile", "rise": 0.6, "chimneys": [[94.4, 106.4]], "dormers": [89.8, 93.6]},
+   "storeys": [
+    {
+     "level": 2,
+     "wall_h": 2.0,
+     "rows": [
+      "##########",
+      "#...#...U#",
+      "#...d....#",
+      "#####....#",
+      "#........#",
+      "#........#",
+      "####.#####"
+     ],
+     "props": [
+      ["dish_hutch", "full", 1, 1],
+      ["kitchen_table", "messy", 2, 1],
+      ["storage_jar", "crock", 3, 1],
+      ["fireplace", "dying", 5, 1],
+      ["carpet", "worn", 6, 3],
+      ["table", "set", 2, 4],
+      ["chair", "e", 1, 4],
+      ["stool", "base", 3, 5],
+      ["armchair", "w", 8, 4],
+      ["dresser", "closed", 8, 5],
+      ["basket", "food", 3, 4]
+     ]
+    },
+    {
+     "level": 2,
+     "wall_h": 1.9,
+     "name": {"ko": "붉은 기와집 2층", "en": "Tiled House, Upper Floor"},
+     "rows": [
+      "##########",
+      "#...#...N#",
+      "#...d....#",
+      "#...###d##",
+      "#...#....#",
+      "#...#....#",
+      "##########"
+     ],
+     "props": [
+      ["bed", "made", 1, 1],
+      ["nightstand", "candle", 2, 1],
+      ["carpet", "blue", 2, 3],
+      ["washstand", "jug", 3, 4],
+      ["dresser", "closed", 1, 5],
+      ["potted_plant", "fern", 5, 1],
+      ["bookshelf", "half", 6, 1],
+      ["bed", "messy", 8, 4],
+      ["nightstand", "plain", 6, 4],
+      ["books", "scattered", 5, 5],
+      ["basket", "empty", 8, 5]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stillvale_gable",
+   "note_ko": "고요골 집 — 초가 박공, 다락 복층 + 광",
+   "at": [62, 116],
+   "base": 2,
+   "style": "cottage",
+   "material": "wood",
+   "roof": {"type": "ns", "key": "thatch", "rise": 0.75, "chimneys": [[69.0, 118.0]]},
+   "storeys": [
+    {
+     "level": 4,
+     "wall_h": 3.2,
+     "rows": [
+      "####.#####",
+      "#....1222#",
+      "#.....222#",
+      "####.....#",
+      "#..d.....#",
+      "#..#.....#",
+      "##########"
+     ],
+     "props": [
+      ["bed", "messy", 8, 1],
+      ["nightstand", "candle", 7, 1],
+      ["sack", "slumped", 8, 2],
+      ["fireplace", "dying", 1, 1],
+      ["bench", "base", 2, 1],
+      ["carpet", "worn", 5, 4],
+      ["table", "set", 6, 5],
+      ["chair", "e", 5, 5],
+      ["stool", "base", 7, 5],
+      ["dresser", "closed", 8, 4],
+      ["barrel", "intact", 1, 4],
+      ["sack", "pile", 1, 5],
+      ["basket", "food", 2, 5]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stillvale_rotten",
+   "note_ko": "고요골 집 — 너와, 침실 + 거실(썩은 마루 collapses stillvale_floor는 그대로)",
+   "at": [87, 116],
+   "base": 2,
+   "style": "cottage",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.68, "cross": [[94.0, 3.4]], "chimneys": [[95.4, 118.6]], "holes": [[90.3, 120.6, 0.9]]},
+   "storeys": [
+    {
+     "level": 3,
+     "wall_h": 2.6,
+     "rows": [
+      "#####.####",
+      "#..#.....#",
+      "#..d.....#",
+      "####.....#",
+      "#........#",
+      "#........#",
+      "##########"
+     ],
+     "props": [
+      ["bed", "made", 1, 1],
+      ["nightstand", "candle", 2, 1],
+      ["fireplace", "dying", 8, 1],
+      ["storage_jar", "crock", 8, 3],
+      ["table", "set", 2, 4],
+      ["chair", "e", 1, 4],
+      ["stool", "base", 3, 5],
+      ["dresser", "closed", 8, 5],
+      ["basket", "food", 5, 5]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stillvale_low",
+   "note_ko": "고요골 집 — 낮은 초가, 침실 + 지하 저장고",
+   "at": [76, 118],
+   "base": 2,
+   "style": "cottage",
+   "material": "wood",
+   "roof": {"type": "ew", "key": "thatch", "rise": 0.6, "chimneys": [[82.4, 120.6]]},
+   "storeys": [
+    {
+     "level": 3,
+     "wall_h": 2.4,
+     "rows": [
+      "###.####",
+      "#...#..#",
+      "#...d..#",
+      "#...#..#",
+      "#...####",
+      "#......#",
+      "#.....N#",
+      "########"
+     ],
+     "props": [
+      ["fireplace", "dying", 1, 1],
+      ["firewood", "pile", 2, 1],
+      ["carpet", "worn", 2, 3],
+      ["bed", "messy", 6, 1],
+      ["nightstand", "candle", 5, 1],
+      ["table", "set", 2, 5],
+      ["chair", "e", 1, 5],
+      ["stool", "base", 3, 6],
+      ["dresser", "closed", 5, 5],
+      ["basket", "food", 1, 6]
+     ]
+    }
+   ],
+   "cellar": {
+    "floor": "paver",
+    "light_sources": [{"id": "stillvale_low_lantern", "cell": [3, 2], "bright": 1, "dim": 4}],
+    "level": 2,
+    "wall_h": 2.0,
+    "name": {"ko": "저장고", "en": "Root Cellar"},
+    "rows": [
+     "########",
+     "#......#",
+     "#......#",
+     "###d####",
+     "#......#",
+     "#......#",
+     "#.....U#",
+     "########"
+    ],
+    "props": [
+     ["barrel", "stack", 1, 1],
+     ["keg_rack", "full", 2, 1],
+     ["sack", "pile", 4, 1],
+     ["crate", "stack", 6, 1],
+     ["storage_jar", "group", 6, 2],
+     ["sack", "full", 1, 4],
+     ["produce_crate", "roots", 2, 4],
+     ["storage_jar", "crock", 5, 4],
+      ["lantern", "lit", 3, 2, "walk"],
+     ["crate", "intact", 1, 6],
+     ["rope_coil", "single", 3, 5, "walk"]
+    ]
+   }
+  },
+  {
+   "id": "house_chapter",
+   "note_ko": "출장 수도원 예배당 — 기둥 줄 예배실·제의실, 위는 종탑 다락과 수사 방",
+   "at": [13, 37],
+   "base": 2,
+   "style": "chapel",
+   "material": "stone",
+   "roof": {"type": "ew", "key": "slate", "rise": 0.85, "cross": [[19.5, 3.6]], "turret": [22.6, 40.6, 0.6, 1.7]},
+   "storeys": [
+    {
+     "level": 3,
+     "wall_h": 3.0,
+     "rows": [
+      "#############",
+      "#...#...#..U#",
+      "#.......#...#",
+      "#...#...#...#",
+      "#.......d...#",
+      "#...#...#...#",
+      "#.......#...#",
+      "######.######"
+     ],
+     "props": [
+      ["censer", "smoking", 1, 1],
+      ["votive_rack", "lit", 2, 1],
+      ["shrine_statue", "lamp", 1, 3],
+      ["prayer_books", "row", 1, 5],
+      ["lectern", "open", 2, 5],
+      ["shrine_altar", "dressed", 6, 1],
+      ["offerings", "candles", 6, 2, "walk"],
+      ["carpet", "red", 6, 4],
+      ["prayer_kneeler", "cushion", 5, 3],
+      ["pew", "short", 5, 5],
+      ["pew", "short", 7, 5],
+      ["dresser", "closed", 9, 1],
+      ["chalice_stand", "set", 10, 1],
+      ["reliquary", "closed", 11, 3],
+      ["bench", "base", 11, 5],
+      ["storage_jar", "group", 9, 6]
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 1.8,
+     "name": {"ko": "종탑 다락", "en": "Bell Loft"},
+     "rows": [
+      "#############",
+      "#.....#....N#",
+      "#.....d.....#",
+      "#.....#.....#",
+      "#.....###d###",
+      "#.....#.....#",
+      "#.....#.....#",
+      "#############"
+     ],
+     "props": [
+      ["temple_bell", "frame", 3, 3],
+      ["crate", "stack", 1, 1],
+      ["sack", "pile", 2, 1],
+      ["rope_coil", "single", 4, 4, "walk"],
+      ["crate", "intact", 1, 5],
+      ["bookshelf", "full", 8, 1],
+      ["prayer_books", "stack", 7, 1],
+      ["carpet", "worn", 9, 5],
+      ["bed", "made", 7, 5],
+      ["nightstand", "candle", 8, 5],
+      ["desk", "cluttered", 11, 5],
+      ["chair", "n", 11, 6]
+     ]
+    }
+   ]
   }
  ],
  "art": {
@@ -4001,163 +4322,7 @@
    "stone",
    "wood"
   ],
-  "buildings": [
-   {
-    "note_ko": "출장 수도원 예배당",
-    "rect": [
-     14,
-     37,
-     24,
-     44
-    ],
-    "style": "chapel",
-    "roof": {
-     "type": "ew",
-     "key": "slate",
-     "rise": 0.85,
-     "cross": [
-      [
-       19.5,
-       3.6
-      ]
-     ],
-     "turret": [
-      22.6,
-      40.6,
-      0.6,
-      1.7
-     ]
-    }
-   },
-   {
-    "note_ko": "고요골 집 — 초가, 앞 박공",
-    "rect": [
-     63,
-     104,
-     70,
-     110
-    ],
-    "style": "cottage",
-    "lit": true,
-    "roof": {
-     "type": "ew",
-     "key": "thatch",
-     "rise": 0.72,
-     "chimneys": [
-      [
-       69.4,
-       106.0
-      ]
-     ],
-     "dormers": [
-      68.4
-     ]
-    }
-   },
-   {
-    "note_ko": "고요골 집 — 붉은 기와, 지붕창",
-    "rect": [
-     88,
-     104,
-     95,
-     110
-    ],
-    "style": "cottage",
-    "lit": true,
-    "roof": {
-     "type": "ew",
-     "key": "tile",
-     "rise": 0.6,
-     "chimneys": [
-      [
-       94.4,
-       106.4
-      ]
-     ],
-     "dormers": [
-      89.8,
-      93.6
-     ]
-    }
-   },
-   {
-    "note_ko": "고요골 집 — 초가 박공",
-    "rect": [
-     63,
-     116,
-     70,
-     122
-    ],
-    "style": "cottage",
-    "roof": {
-     "type": "ns",
-     "key": "thatch",
-     "rise": 0.75,
-     "chimneys": [
-      [
-       69.0,
-       118.0
-      ]
-     ]
-    }
-   },
-   {
-    "note_ko": "고요골 집 — 너와, 앞 박공",
-    "rect": [
-     88,
-     116,
-     96,
-     122
-    ],
-    "style": "cottage",
-    "lit": true,
-    "roof": {
-     "type": "ew",
-     "key": "shingle",
-     "rise": 0.68,
-     "cross": [
-      [
-       94.0,
-       3.4
-      ]
-     ],
-     "chimneys": [
-      [
-       95.4,
-       118.6
-      ]
-     ],
-     "holes": [
-      [
-       90.3,
-       120.6,
-       0.9
-      ]
-     ]
-    }
-   },
-   {
-    "note_ko": "고요골 집 — 초가 낮은 집",
-    "rect": [
-     76,
-     118,
-     83,
-     124
-    ],
-    "style": "cottage",
-    "roof": {
-     "type": "ew",
-     "key": "thatch",
-     "rise": 0.6,
-     "chimneys": [
-      [
-       82.4,
-       120.6
-      ]
-     ]
-    }
-   }
-  ],
+  "buildings": [],
   "stories": [
    {"scene": "stopped_dusk", "at": [24, 71]},
    {"scene": "stopped_dusk", "at": [83, 71], "flip": true},
