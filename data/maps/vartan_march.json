@@ -2000,6 +2000,7 @@
    "dialogue": "recruit_bruna",
    "companion": {
     "class": "cleric",
+    "build": {"species": "human", "species_skill": "perception"},
     "name": {
      "ko": "브루나 오스케",
      "en": "Bruna Oske"
@@ -2289,6 +2290,7 @@
    "dialogue": "recruit_orso",
    "companion": {
     "class": "bard",
+    "build": {"species": "half_orc"},
     "name": {
      "ko": "오르소 케인",
      "en": "Orso Kane"
@@ -2407,6 +2409,7 @@
    "dialogue": "iren_tithe",
    "companion": {
     "class": "paladin",
+    "build": {"species": "astran", "astral_knowledge": "cha"},
     "name": {
      "ko": "이렌 콜",
      "en": "Sir Iren Kol"

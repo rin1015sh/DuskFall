@@ -39,11 +39,6 @@ func _ready() -> void:
 	_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var sm := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = CC.OUTLINE_SHADER
-	sm.shader = sh
-	_rect.material = sm
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_rect)
 	move_child(_rect, 1 if platform else 0)

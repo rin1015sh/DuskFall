@@ -194,11 +194,6 @@ func _build_frame() -> void:
 	_doll_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_doll_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_doll_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var sm := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = CC.OUTLINE_SHADER
-	sm.shader = sh
-	_doll_rect.material = sm
 	_doll_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(_doll_rect)
 	stage.resized.connect(func() -> void: _place_doll(stage))

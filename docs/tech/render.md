@@ -172,4 +172,6 @@
 - 건물 덧붙이 building_dress.gd: 처마 무늬·장작·담쟁이, 반쯤 연 두 짝 문. 재질 폴더가 바뀐 맵만(on()). 규칙 칸은 그대로.
 - 들풀: map_meadow가 `kit_dir`의 meadow_kit.json(ink_meadow.png)을 쓴다. 풀 칸이 풀 아닌 바닥과 맞닿은 변에 낮은 풀 술(_fringe), 땅 경계는 ruin_terrain `tuft_edge`(세로 풀잎 모양 자르기 + 안쪽 그늘).
 - 물가: overlay `ink_bank` — 진흙 둑·끊긴 거품·비치는 얕은 바닥·짧은 물결 획. 얼음은 그대로.
-- 인형(doll_rig·doll.gdshader)은 마감이 건드리지 않는다(사용자 결정). 화면 외곽선은 깊이로 그리므로 인물 둘레에도 선이 생긴다.
+- 인형(doll_rig·doll.gdshader)은 마감이 건드리지 않는다(사용자 결정).
+- 캐릭터 가리기(2026-12-23, actor_mask.gd·actor_mask.gdshaderinc): 보이는 캐릭터 판 자리(x·z·반너비·발 높이, 최대 32)를 매 프레임 화면 셰이더에 넘긴다. 깊이로 되짚은 자리가 그 판 위면 캐릭터 도트 —
+  외곽선은 건너뛰고, 더하는 빛 판은 `actor_glow` 0.38배(바닥·벽·소품은 그대로). 빛 세기를 바꾸려면 pixel_light.gdshader의 `actor_glow`만.

@@ -11,6 +11,8 @@ shader_type spatial;
 // 세계 위치는 그림 도트(1/32유닛)에 맞춰 찾아 빛 경계가 도트 계단으로 끊긴다. 규칙(빛 단계·시야)은 바꾸지 않는다 — 그림만.
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blend_mul, fog_disabled, shadows_disabled;
 
+#include "res://scenes/battle/actor_mask.gdshaderinc"
+
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler2D glow_tex : filter_linear;
 uniform sampler2D info_tex : filter_linear;
@@ -60,6 +62,7 @@ uniform float bounce_k = 0.32;
 uniform int dot_blk = 1;  // 그림 1도트 = 버퍼 몇 화소(pixel_view.sync)
 uniform float px_unit = 64.0;  // 깊이 그림 화소 / 세계 1유닛(pixel_view.sync)
 uniform vec3 shade_ao = vec3(0.55, 0.53, 0.72);  // 맞닿은 그림자 색(푸른 보라 — 검정 아님)
+uniform float actor_glow = 0.38;  // 캐릭터가 받는 더하는 빛(등불·주문 번쩍) — 1이면 바닥과 같아 제 색이 날아간다(2026-12-23)
 uniform vec3 bounce_tint = vec3(0.86, 0.72, 0.52);  // 반사광 색 = 빛 × 흙·풀 바닥 색(dusk_palette earth 쪽)
 
 void vertex() {
@@ -246,6 +249,7 @@ void fragment() {
 				outc *= mix(vec3(1.0), vec3(0.68, 0.75, 0.9), pk);  // 그늘 얼룩: 어둡고 서늘하게(드리운 그림자보다 옅게)
 			}
 		} else {
+			bool actor = on_actor(w);
 			// 효과 광원: 둘레를 3단계로 끊어 더한다(빛 웅덩이와 같은 도트 경계)
 			for (int k = 0; k < 8; k++) {
 				if (k >= dyn_n) {
@@ -282,6 +286,9 @@ void fragment() {
 				vec3 gb = glow_soft(p + normalize(nrm.xz + vec2(0.0001)) * 0.7);
 				float away = clamp(1.4 - dadd, 0.15, 1.0);  // 광원을 바로 보는 면은 이미 밝다 — 등진 면 위주로
 				outc += gb * bounce_tint * bounce_k * side * away * (1.0 - 0.75 * inf.b);
+			}
+			if (actor) {
+				outc = mix(outc, vec3(dot(outc, vec3(0.3, 0.55, 0.15))), 0.35) * actor_glow;
 			}
 		}
 		if (view_box.z > view_box.x && back_on) {

@@ -3677,6 +3677,7 @@
    "dialogue": "recruit_bruna",
    "companion": {
     "class": "cleric",
+    "build": {"species": "human", "species_skill": "perception"},
     "name": {
      "ko": "브루나 오스케",
      "en": "Bruna Oske"

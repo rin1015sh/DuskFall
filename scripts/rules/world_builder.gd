@@ -55,8 +55,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 		if mid != "":
 			c = MonsterFactory.spawn(mid)
 		elif info.has("companion"):
-			var spec := Builder.default_spec(info["companion"]["class"], level)
-			spec["name"] = info["companion"]["name"]
+			var spec := companion_spec(info["companion"], level)
 			c = Builder.build(spec)["creature"]
 			c.team = "neutral"
 		elif sid == leader_sid:
@@ -157,3 +156,16 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 
 static func Progression_xp(level: int) -> int:
 	return load("res://scripts/rules/levels.gd").xp_for(level)
+
+
+## 동료 명세: 클래스 추천 빌드 + 이 사람만 다른 것(companion.build — 이야기 속 종족·혈통, 2026-12-23).
+## 종족을 바꾸면 추천 빌드의 혈통·종족 선택은 버린다(다른 종족의 것이라 규칙에 맞지 않는다).
+static func companion_spec(comp: Dictionary, level: int) -> Dictionary:
+	var spec := Builder.default_spec(comp["class"], level)
+	var own: Dictionary = comp.get("build", {})
+	if own.has("species"):
+		spec.erase("lineage")
+		spec.erase("species_skill")
+	spec.merge(own.duplicate(true), true)
+	spec["name"] = comp["name"]
+	return spec

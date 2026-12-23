@@ -10,6 +10,8 @@ shader_type spatial;
 // 깊이는 거꾸로 Z(가까울수록 큼) — near_at()은 가까울수록 큰 유닛 값.
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blend_mul, fog_disabled, shadows_disabled;
 
+#include "res://scenes/battle/actor_mask.gdshaderinc"
+
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
 uniform float ss = 2.0;  // 그림 1도트 = 버퍼 화소 수
@@ -69,7 +71,16 @@ void fragment() {
 	vec3 here = col_at(c, lim);
 	vec3 own = col_at(p, lim);
 	vec3 mul = vec3(1.0);
-	if (best - n0 > depth_threshold) {
+	bool edge = best - n0 > depth_threshold;
+	if (edge && actor_n > 0) {
+		// 캐릭터 둘레에는 선을 긋지 않는다(2026-12-23 사용자) — 앞선 이웃 도트의 세계 자리가 캐릭터 판 위면 건너뜀
+		vec2 suv = (vec2(best_c) + 0.5) / vec2(VIEWPORT_SIZE);
+		vec4 v = INV_PROJECTION_MATRIX * vec4(vec3(suv, texelFetch(depth_tex, clamp(best_c, ivec2(0), lim), 0).r) * 2.0 - 1.0, 1.0);
+		if (on_actor((INV_VIEW_MATRIX * (v / v.w)).xyz)) {
+			edge = false;
+		}
+	}
+	if (edge) {
 		mul = line_color(here, col_at(best_c, lim), line_dark) / max(own, vec3(0.02));
 	} else if (crease_on) {
 		// 볼록 모서리: 이 도트에서 화면 위로 두 도트는 수평면(1도트마다 crease_top씩 멀어짐), 아래로 1~2도트 구간은 세운 면(crease_face씩).

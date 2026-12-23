@@ -39,21 +39,6 @@ const FACING_ORDER: Array = preload("res://scenes/battle/facing8.gd").ORDER  # 8
 const TRAINING := {"simple": ["단순 무기", "Simple weapons"], "martial": ["군용 무기", "Martial weapons"], "light": ["경갑", "Light"],
 	"medium": ["평갑", "Medium"], "heavy": ["중갑", "Heavy"], "shield": ["방패", "Shields"]}
 
-const OUTLINE_SHADER := """
-shader_type canvas_item;
-// 화면 외곽선(pixel_outline)과 같은 sel-out: 윤곽 안쪽 1도트를 제 색의 어두운 쪽으로
-void fragment() {
-	vec4 c = texture(TEXTURE, UV);
-	if (c.a > 0.5) {
-		vec2 p = TEXTURE_PIXEL_SIZE;
-		float e = texture(TEXTURE, UV + vec2(p.x, 0.0)).a * texture(TEXTURE, UV - vec2(p.x, 0.0)).a
-			* texture(TEXTURE, UV + vec2(0.0, p.y)).a * texture(TEXTURE, UV - vec2(0.0, p.y)).a;
-		if (e < 0.5) { c.rgb = mix(c.rgb * 0.55, vec3(0.10, 0.08, 0.14), 0.2); }
-	}
-	COLOR = c;
-}
-"""
-
 var model := Model.new("fighter")
 var step := "origin"
 var app_tab := "body"
@@ -238,11 +223,6 @@ func _build_frame() -> void:
 	_doll_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_doll_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_doll_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var sm := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = OUTLINE_SHADER
-	sm.shader = sh
-	_doll_rect.material = sm
 	_doll_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(_doll_rect)
 	stage.resized.connect(func() -> void: _place_doll(stage))

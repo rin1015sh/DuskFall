@@ -725,6 +725,7 @@ func _process(delta: float) -> void:
 	_apply_camera()
 	if pixel != null:
 		pixel.sync()
+		pixel.set_actors(views, cam_target)
 		if map_view != null and map_view.lighting_version != _light_ver:
 			_light_ver = map_view.lighting_version
 			pixel.set_lighting(map_view.lighting, map_view)
