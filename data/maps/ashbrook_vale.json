@@ -3839,6 +3839,8 @@
  ],
  "source": "original",
  "art": {
+    "look": "ink",
+    "caves": [[206, 4, 34, 42]],
   "ruin_walls": "rock",
   "ruin_walls_built": [
    "stone",
@@ -3863,6 +3865,20 @@
   "wall_top": "cave",
   "cliff": "cave",
   "props": [
+   {"id": "goods_shelf", "v": "sparse", "at": [212, 54]},
+   {"id": "wine_rack", "v": "half", "at": [215, 54]},
+   {"id": "keg_rack", "v": "empty", "at": [218, 54]},
+   {"id": "sack", "v": "pile", "at": [222, 54]},
+   {"id": "barrel", "v": "stack", "at": [208, 56]},
+   {"id": "crate", "v": "broken", "at": [208, 60]},
+   {"id": "basket", "v": "toppled", "at": [210, 64]},
+   {"id": "sack", "v": "slumped", "at": [225, 60]},
+   {"id": "storage_jar", "v": "jar", "at": [225, 62]},
+   {"id": "firewood", "v": "pile", "at": [213, 64]},
+   {"id": "bones", "v": "scatter_b", "at": [222, 63]},
+   {"id": "mushroom", "v": "cluster_a", "at": [214, 61]},
+   {"id": "mushroom", "v": "pale", "at": [215, 61]},
+   {"id": "candlestick", "v": "lit", "at": [220, 58]},
    {
     "id": "burnt_house",
     "v": "ruin",
@@ -6881,8 +6897,8 @@
    }
   ],
   "water": {
-   "col": "#4f8a7c",
-   "deep": "#1d4246",
+   "col": "#5f8069",
+   "deep": "#2a4540",
    "k": 0.8,
    "lift": 0.7
   },

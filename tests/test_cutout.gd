@@ -379,6 +379,37 @@ func test_idle_moves_parts_by_whole_dots_only() -> void:
 				assert_true(d.j[id].position.is_equal_approx(d.j[id].get_meta("rest_pos")), "다른 동작에서는 %s 제자리" % id)
 
 
+## 걷기(2026-12-23): 팔다리만 돌고 머리·몸통은 돌지 않은 채 정수 도트로만 오르내린다
+func test_walk_keeps_head_and_chest_dots() -> void:
+	for w: String in ["longsword", "greatsword"]:
+		var lk := Cutout.look(_pc("fighter")).duplicate(true)
+		lk["weapon"] = Cutout.item_look(w)
+		lk["key"] = "walk_" + w
+		var d: Node3D = preload("res://scenes/battle/doll_rig.gd").new()
+		tree.root.add_child(d)
+		own(d)
+		d.apply_look(lk)
+		var cb: Basis = d.cam.transform.basis
+		for f: int in [0, 5, 2]:
+			d.set_facing(f)
+			d.pose("walk", 0.0)
+			var rest := {}
+			for id: String in ["chest", "head", "hip_r"]:
+				rest[id] = d._rel(d.j[id])
+			var bob := false
+			var legs := false
+			for i in 16:
+				d.pose("walk", 0.05 * i)
+				for id: String in ["chest", "head"]:
+					var now: Transform3D = d._rel(d.j[id])
+					var o: Vector3 = now.origin - rest[id].origin
+					var px := Vector2(o.dot(cb.x), o.dot(cb.y))
+					assert_true(now.basis.is_equal_approx(rest[id].basis) and px.distance_to(px.round()) < 0.01, "%s 방향 %d %s: 돌지 않고 정수 도트" % [w, f, id])
+					bob = bob or px.round() != Vector2.ZERO
+				legs = legs or not d._rel(d.j["hip_r"]).basis.is_equal_approx(rest["hip_r"].basis)
+			assert_true(bob and legs, "%s 방향 %d: 걸음에 맞춰 오르내리고 다리는 움직인다" % [w, f])
+
+
 ## 클래스 기본 복장(2026-12-18): 클래스 데이터 outfit이 빈 장비 칸을 채우고(마법사 로브·모자), 장비를 입으면 장비가 이긴다
 func test_class_outfit_fills_empty_slots() -> void:
 	var wz := _pc("wizard")

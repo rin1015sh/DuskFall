@@ -46,7 +46,7 @@
   ],
   "source": "original",
   "flags": [{"cell": [6, 9], "flags": ["impassable"]}, {"cell": [6, 14], "flags": ["impassable"]}, {"cell": [10, 5], "flags": ["impassable"]}, {"cell": [10, 20], "flags": ["impassable"]}, {"cell": [15, 5], "flags": ["impassable"]}, {"cell": [23, 9], "flags": ["impassable"]}, {"cell": [23, 14], "flags": ["impassable"]}],
-  "art": {"terrain": "ruin", "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7}, "cliff_rock": "cave", "climb_art": "ladder", "wall": "cave", "wall_top": "cave", "cliff": "cave", "ruin_walls": "rock", "ruin_walls_built": ["stone", "wood"], "ruin_prop_gain": 0.72,
+  "art": {"look": "ink", "terrain": "ruin", "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7}, "cliff_rock": "cave", "climb_art": "ladder", "wall": "cave", "wall_top": "cave", "cliff": "cave", "ruin_walls": "rock", "ruin_walls_built": ["stone", "wood"], "ruin_prop_gain": 0.72,
     "ruin_build": [
       {"kind": "tower", "x": 8.0, "z": 7.0, "y": 0.0, "h": 3.0, "s": 1.3},
       {"kind": "pier", "x": 10.5, "z": 5.7, "h": 2.6, "rot": 0.0, "broken": true},

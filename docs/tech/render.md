@@ -162,7 +162,8 @@
 - 섞이는 바닥(_top_quads): 밑깔개·띄우기는 사라지는 1/3칸 조각에만 — 칸 전체를 띄우면 이웃과의 틈으로 가로 실금이 비친다.
 - 지붕에는 그늘 얼룩(pixel_light patch)을 얹지 않고, 드리운 그림자 가장자리는 0.36~0.64로 좁다.
 
-## 먹선 화풍 (2026-12-23 시범 — 맵 `art.look: "ink"`)
+## 먹선 화풍 (2026-12-23 — 맵 `art.look: "ink"`, 지금은 모든 맵. 새 맵도 꼭 넣는다 — tests/test_web_floor.gd가 검사)
+- 바닥 거미줄(web_floor.gd): 표면 `web` 칸 전체를 그물 하나(MapView 자식 `web_floor`)로 덮고 무늬는 세계 자리로 이어진다. 이웃이 빈 변은 정점 알파로 성기게. 거미줄 칸이 바뀔 때만 다시 짠다(map_surfaces → sync).
 
 - 마감 묶음 screen_look.gd LOOKS "ink". 맵을 옮길 때 scene_flow._setup_world → pixel_view.set_look(id)가 갈아 끼운다(다른 마감이 바꾼 셰이더 값은 되돌린 뒤). 그림을 만들기 전에 정할 값은 apply_static.
   명령줄 `--look=ruin`이면 맵의 look을 안 따른다(전후 비교 캡처).

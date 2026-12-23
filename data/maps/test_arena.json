@@ -248,9 +248,11 @@
   ],
   "source": "original",
   "art": {
+    "look": "ink",
+    "caves": [[0, 0, 16, 12]],
     "ruin_walls": "rock",
     "terrain": "ruin",
-    "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
+    "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
     "wall": "stone",
     "wall_top": "a",
     "cliff": "cave",

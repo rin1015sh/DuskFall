@@ -409,7 +409,7 @@ func _floor_ab(id: String) -> Vector4i:
 const LIGHT_RES := 4
 const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
 const LIGHT_COLORS := [["fire", Color(1.0, 0.6, 0.26)], ["torch", Color(1.0, 0.62, 0.28)], ["brazier", Color(1.0, 0.58, 0.24)],
-	["ember", Color(1.0, 0.5, 0.22)], ["camp", Color(1.0, 0.62, 0.3)], ["den_glow", Color(0.55, 0.95, 0.68)], ["glow", Color(0.55, 0.78, 1.0)], ["moon", Color(0.7, 0.8, 1.0)],
+	["ember", Color(1.0, 0.5, 0.22)], ["camp", Color(1.0, 0.62, 0.3)], ["den_glow", Color(0.3, 0.46, 0.37)], ["glow", Color(0.55, 0.78, 1.0)], ["moon", Color(0.7, 0.8, 1.0)],
 	["flame", Color(1.0, 0.6, 0.3)], ["evening_lamp", Color(1.0, 0.95, 0.8)], ["last_lamp", Color(1.0, 0.9, 0.62)],  # 이야기의 등불은 불꽃보다 희고 맑다
 	["lamp", Color(1.0, 0.84, 0.56)], ["lantern", Color(1.0, 0.76, 0.44)], ["candle", Color(1.0, 0.74, 0.42)],
 	["light", Color(1.0, 0.92, 0.7)], ["carried", Color(1.0, 0.82, 0.5)]]

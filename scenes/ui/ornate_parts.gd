@@ -1,12 +1,12 @@
 extends RefCounted
-## 장식 부품(2026-12-08 — BG3 캐릭터 창 분석): 덩굴 달린 제목, 위 가운데 메달 탭과 덩굴 날개, 능력치 육각 배지.
-## 선·덩굴은 ornate_box의 금선 함수(gold·vine·knot·spiral)를 같이 쓴다 — 창 틀과 같은 손.
+## 장식 부품(2026-12-08 — BG3 캐릭터 창 분석): 쇠 막대 달린 제목, 위 가운데 메달 탭과 받침, 능력치 육각 배지.
+## 선·못은 ornate_box의 함수(gold·bar_arm·knot·stud)를 같이 쓴다 — 창 틀과 같은 손.
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const Ornate := preload("res://scenes/ui/ornate_box.gd")
 
 
-## 가운데 글 + 양옆 덩굴(BG3 '〰 Conditions 〰').
+## 가운데 글 + 양옆 쇠 막대.
 class SectionTitle extends Control:
 	var text := ""
 	var font_size := 16
@@ -34,9 +34,9 @@ class SectionTitle extends Control:
 		if L < 16:
 			return
 		var col := Color(S.GOLD_SOFT, 0.85)
-		Ornate.batch_begin()  # 덩굴 선들을 그리기 호출 한 번에(렉 줄이기 5차)
-		Ornate.vine(get_canvas_item(), Vector2(cx - tw * 0.5 - 10, cy), -1.0, L, col, 1.1, 3.4)
-		Ornate.vine(get_canvas_item(), Vector2(cx + tw * 0.5 + 10, cy), 1.0, L, col, 1.1, 3.4)
+		Ornate.batch_begin()  # 막대 선들을 그리기 호출 한 번에(렉 줄이기 5차)
+		Ornate.bar_arm(get_canvas_item(), Vector2(cx - tw * 0.5 - 10, cy), -1.0, L, col, 1.1, 3.4)
+		Ornate.bar_arm(get_canvas_item(), Vector2(cx + tw * 0.5 + 10, cy), 1.0, L, col, 1.1, 3.4)
 		Ornate.batch_flush(get_canvas_item())
 
 
@@ -84,7 +84,7 @@ class MedalTab extends Button:
 			draw_circle(p, 1.4, ring)
 
 
-## 메달 탭 줄 뒤 덩굴 날개(BG3 위 가운데 장식): 가운데서 양쪽으로 뻗는 금 덩굴 두 줄기.
+## 메달 탭 줄 뒤 받침(위 가운데 장식): 가운데서 양쪽으로 뻗는 쇠 막대 둘.
 class HeaderWings extends Control:
 	var reach := 120.0
 
@@ -109,14 +109,14 @@ class HeaderWings extends Control:
 			var t2 := float(i) / n
 			pts.append(Vector2(c.x + lerpf(-half, half, t2), c.y + 3.0 + pow(cos(t2 * PI - PI * 0.5), 2.0) * 8.0))
 		draw_colored_polygon(pts, Color(0.05, 0.04, 0.032, 0.97))
-		Ornate.batch_begin()  # 금선·덩굴을 그리기 호출 한 번에(렉 줄이기 5차)
+		Ornate.batch_begin()  # 선·막대를 그리기 호출 한 번에(렉 줄이기 5차)
 		Ornate.gold(ci, top, col, 1.3)
 		var bot := pts.slice(n + 1)
 		Ornate.gold(ci, bot, Color(col, 0.6), 1.0)
-		# 받침 위로 말려 오르는 덩굴(양쪽)
+		# 받침 위 쇠 막대(양쪽)
 		for d: float in [-1.0, 1.0]:
 			var x0 := c.x + d * 92.0
-			Ornate.vine(ci, Vector2(x0, c.y - 15), d, reach * 0.9, col, 1.4, 5.5)
+			Ornate.bar_arm(ci, Vector2(x0, c.y - 15), d, reach * 0.9, col, 1.4, 5.5)
 			Ornate.knot(ci, Vector2(c.x + d * (half - 4.0), c.y), Color(col, 0.9), 3.2)
 		Ornate.batch_flush(ci)
 

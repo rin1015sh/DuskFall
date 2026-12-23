@@ -5,6 +5,7 @@ extends RefCounted
 const V := preload("res://scenes/battle/view3d.gd")
 const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
+const WebFloor := preload("res://scenes/battle/web_floor.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const SURFACE_ART := {
 	"water": ["tile", "ground_water"], "deep_water": ["tile", "ground_water"], "ice": ["tile", "ground_ice"],
@@ -104,7 +105,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 				mv._refl_hs[oh] = int(mv._refl_hs.get(oh, 0)) - 1
 				mv._refl_cells.erase(c)
 		# 그 밖의 표면(불꽃 등 — 키트 물건)
-		if sid != "" and SURFACE_ART.has(sid) and SURFACE_ART[sid][0] != "tile":
+		if sid != "" and SURFACE_ART.has(sid) and SURFACE_ART[sid][0] != "tile" and not (sid == "web" and WebFloor.on()):
 			var a: Array = SURFACE_ART[sid]
 			var node: Node3D = Kit3D.make(mv.kit, a[1], a[2])
 			node.position = V.pos(c, h) + Vector3(0, 0.004 if node.rotation.x != 0.0 else 0.0, 0.25)
@@ -154,6 +155,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		mv.bridge_b._compact_palette()
 		water_dirty.merge(mv._water_n)
 	mv._prof("surf_cells")
+	WebFloor.sync(mv, cells)
 	# 판 그물: 판 칸이 달라진 덩어리만(어둠은 셰이더가 _dark_tex로 — 빛만 바뀌면 다시 쌓지 않는다)
 	for k: Vector2i in (mv._all_chunks() if full else mv._chunks_of(water_dirty, 1)):
 		_build_water_chunk(k)

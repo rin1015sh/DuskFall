@@ -679,6 +679,7 @@
  ],
  "source": "original",
  "art": {
+    "look": "ink",
   "air": {"motes": [["firefly", 1], ["pollen", 2], ["leaf", 0.6]], "density": 0.9, "mist": [0.4, 2.6, 0.3, 0.05], "haze": 0.06},
   "terrain": "ruin",
   "surround": false,
@@ -710,7 +711,7 @@
   "ruin_floor": {
    "ground_mud": "sand"
   },
-  "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_cliff": [
    "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
    "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",

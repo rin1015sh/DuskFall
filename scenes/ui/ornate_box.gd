@@ -1,14 +1,14 @@
 extends StyleBox
-## 장식 틀(2026-12-08 — BG3 캐릭터 창 분석으로 다시). ui_style의 panel·slot·pill·bar가 이걸 돌려준다.
-## 원칙: 모서리는 둥글리지 않고 살짝 깎는다(칸은 정사각), 바탕은 어두운 색 하나(밝히는 그라데이션·흰 빛 띠 없음 —
-## 아래로 조금 더 어두워질 뿐), 테두리는 가는 금선 + 바깥 어두운 선(명암), 장식은 금선 덩굴(소용돌이 문양).
+## 장식 틀(2026-12-08 처음, 2026-12-23 먹선 화풍으로 다시). ui_style의 panel·slot·pill·bar가 이걸 돌려준다.
+## 원칙(맵 그림과 같은 손): 짙은 갈색 1도트 먹선으로 두르고, 그 안을 나무·쇠의 밝음·가운데·어둠 3단으로 칠한다. 빛은 늘 왼쪽 위.
+## 매끈한 곡선·번지는 빛 없이 사각형 도트로만 — 그리기도 싸다(사각형은 한 번에 묶임).
 ## StyleBoxFlat과 같은 이름의 값(bg_color·border_color·shadow_*·set_border_width_all·set_corner_radius_all)을 받아
-## 부르는 쪽 코드는 그대로 둔다. corner_radius는 깎는 크기로만 쓴다(최대 4px). 모양(kind):
-##   window  창: 가는 금 테 + 안쪽 흐린 겹선 + 네 모서리 덩굴 + 위아래 가운데 덩굴 매듭
-##   tooltip 작은 카드: 가는 테 + 작은 모서리 덩굴
-##   slot    아이콘 칸: 정사각, 안쪽 그늘, 가는 테(등급 색이면 그 색), 고르면 금 테 + 바깥 은은한 빛
-##   pill    단추·탭: 깎은 모서리 사각, 가는 테, 켜진 것은 금 테 + 안쪽 금선
-##   bar     막대 바탕: 파인 홈   fill 막대 채움   sep 나눔선(가운데 덩굴 매듭)
+## 부르는 쪽 코드는 그대로 둔다. 모양(kind):
+##   window  창: 나무 띠 + 네 모서리 쇠판(못) + 넓으면 위아래 가운데 쇠 못판
+##   tooltip 작은 카드: 먹선 + 가는 쇠 테 + 작은 모서리 쇠판
+##   slot    아이콘 칸: 정사각, 안쪽 그늘, 가는 테(등급 색이면 그 색), 고르면 밝은 테 + 바깥 띠
+##   pill    단추·탭: 먹선 + 쇠 테, 켜진 것은 양옆 못 + 안쪽 테
+##   bar     막대 바탕: 파인 홈   fill 막대 채움   sep 나눔선(새긴 홈 + 가운데 못판)
 
 @export var kind := "window"
 @export var bg_color := Color(0.075, 0.062, 0.052, 0.94):
@@ -27,8 +27,8 @@ extends StyleBox
 @export var glow := 0.0  # 0~1 고른 칸·켜진 단추
 @export var ornament := true  # window: 덩굴 문양
 
-const GOLD_LINE := Color(0.80, 0.64, 0.38)
-const DARK_LINE := Color(0.015, 0.012, 0.01, 0.95)
+const INK := Color(0.055, 0.036, 0.026, 0.97)  # 짙은 갈색 먹선(그림 외곽선과 같은 결)
+const WOOD := Color(0.33, 0.235, 0.15)  # 창 둘레 나무 띠 가운데 색
 
 
 func set_border_width_all(w: int) -> void:
@@ -39,10 +39,6 @@ func set_border_width_all(w: int) -> void:
 func set_corner_radius_all(r: int) -> void:
 	corner_radius = r
 	emit_changed()
-
-
-func _cut() -> float:
-	return clampf(float(corner_radius) * 0.3, 0.0, 4.0)
 
 
 func _draw(ci: RID, rect: Rect2) -> void:
@@ -226,99 +222,118 @@ static func _frame_rects(ci: RID, rect: Rect2, col: Color, w: float) -> void:
 	_add_rect(ci, Rect2(i.end.x, i.position.y, o.end.x - i.end.x, i.size.y), col)
 
 
-static func _line(ci: RID, rect: Rect2, c: float, col: Color, w: float) -> void:
-	var pts := _poly(rect, c)
-	pts.append(pts[0])
-	_add_polyline(ci, pts, PackedColorArray([col]), w)
-
-
-static func _diamond(ci: RID, c: Vector2, s: float, col: Color) -> void:
-	_add_poly(ci, PackedVector2Array([c + Vector2(0, -s), c + Vector2(s, 0), c + Vector2(0, s), c + Vector2(-s, 0)]),
-		PackedColorArray([col]))
-
-
-## 소용돌이 점: 중심 c, 반지름 r에서 시작각 a0, 회전 turns(부호 = 방향), 끝 반지름 r*end_k.
-static func spiral(c: Vector2, r: float, a0: float, turns: float, end_k := 0.3, n := 22) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for i in n + 1:
-		var t := float(i) / n
-		var a := a0 + TAU * turns * t
-		pts.append(c + Vector2(cos(a), sin(a)) * r * lerpf(1.0, end_k, t))
-	return pts
-
-
-## 선 하나를 금선으로(밑에 어두운 그림자 선을 깔아 명암).
+## 선 하나를 쇠붙이 선으로(밑에 짙은 갈색 먹선을 깔아 윤곽).
 static func gold(ci: RID, pts: PackedVector2Array, col: Color, w: float) -> void:
 	if pts.size() < 2:
 		return
-	_add_polyline(ci, pts, PackedColorArray([Color(0, 0, 0, 0.7 * col.a)]), w + 1.6)
+	_add_polyline(ci, pts, PackedColorArray([Color(INK, INK.a * col.a)]), w + 2.0)
 	_add_polyline(ci, pts, PackedColorArray([col]), w)
 
 
-## 로컬 점(왼쪽 위 기준)을 모서리 방향(sx, sy)으로 뒤집어 놓는다.
-static func _xf(pts: PackedVector2Array, o: Vector2, sx: float, sy: float) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for p in pts:
-		out.append(o + Vector2(p.x * sx, p.y * sy))
-	return out
+## 못 머리: 먹선 네모 + 쇠 바탕 + 왼쪽 위 밝은 도트. s = 반지름쯤(정수로 맞춤)
+static func stud(ci: RID, c: Vector2, s: float, col: Color) -> void:
+	var n := maxf(1.0, roundf(s))
+	c = c.round()
+	_add_rect(ci, Rect2(c - Vector2(n + 1, n), Vector2(n * 2 + 2, n * 2)), INK)
+	_add_rect(ci, Rect2(c - Vector2(n, n + 1), Vector2(n * 2, n * 2 + 2)), INK)
+	_add_rect(ci, Rect2(c - Vector2(n, n), Vector2(n * 2, n * 2)), col.darkened(0.35))
+	_add_rect(ci, Rect2(c - Vector2(n, n), Vector2(n * 2 - 1, n * 2 - 1)), col)
+	_add_rect(ci, Rect2(c - Vector2(n, n), Vector2(maxf(1.0, n - 1), maxf(1.0, n - 1))), col.lightened(0.35))
 
 
-## 모서리 덩굴(BG3 탭·창 모서리): 모서리에서 두 변을 따라 뻗다가 안쪽으로 말리는 소용돌이 둘 + 모서리 잎.
-## o = 모서리 점, sx·sy = 안쪽 방향(+1/-1), s = 크기(소용돌이 반지름).
-static func corner_curl(ci: RID, o: Vector2, sx: float, sy: float, s: float, col: Color, w := 1.2) -> void:
-	var arm := s * 2.2
-	var h := PackedVector2Array([Vector2(0, 0), Vector2(arm, 0)])
-	h.append_array(spiral(Vector2(arm, s), s, -PI / 2, 1.15, 0.25))
-	var v := PackedVector2Array()
-	for p in h:
-		v.append(Vector2(p.y, p.x))
-	gold(ci, _xf(h, o, sx, sy), col, w)
-	gold(ci, _xf(v, o, sx, sy), col, w)
-	_diamond(ci, o + Vector2(sx, sy) * s * 0.75, s * 0.42, DARK_LINE)
-	_diamond(ci, o + Vector2(sx, sy) * s * 0.75, s * 0.3, col)
+## 부호가 있는 크기의 사각형(모서리 방향으로 뒤집어 놓을 때)
+static func _rect_at(o: Vector2, sx: float, sy: float, x: float, y: float, w: float, h: float) -> Rect2:
+	var a := o + Vector2(x * sx, y * sy)
+	var b := o + Vector2((x + w) * sx, (y + h) * sy)
+	return Rect2(Vector2(minf(a.x, b.x), minf(a.y, b.y)), (b - a).abs())
 
 
-## 가로 덩굴 가지(제목 양옆·매듭): from에서 dir(+1/-1) 쪽으로 len, 물결 한 번 + 끝 소용돌이.
-static func vine(ci: RID, from: Vector2, dir: float, length: float, col: Color, w := 1.2, s := 4.0) -> void:
-	var pts := PackedVector2Array()
-	var n := 16
-	var body := length - s * 2.0
-	for i in n + 1:
-		var t := float(i) / n
-		pts.append(from + Vector2(dir * body * t, sin(t * TAU) * s * 0.45))
-	var end := pts[pts.size() - 1]
-	pts.append_array(spiral(end + Vector2(0, -s), s, PI / 2, -1.1 * dir, 0.25).slice(1))
-	gold(ci, pts, col, w)
-	# 가지 가운데 작은 잎(흐린 짧은 소용돌이)
-	var mid := from + Vector2(dir * body * 0.5, 0)
-	gold(ci, spiral(mid + Vector2(0, s * 0.9), s * 0.55, -PI / 2, 0.8 * dir, 0.3, 10), Color(col, col.a * 0.7), w * 0.8)
+## 모서리 쇠 장식: 두 변을 감싸는 ㄱ자 쇠판 + 못. o = 모서리 점, sx·sy = 안쪽 방향(+1/-1), s = 크기(팔 길이 = s × 3.4, 너비 = s).
+static func corner_plate(ci: RID, o: Vector2, sx: float, sy: float, s: float, col: Color) -> void:
+	var th := maxf(3.0, roundf(s))
+	var arm := roundf(s * 3.4)
+	var lit := col.lightened(0.22)
+	var dim := col.darkened(0.42)
+	for r: Array in [[-1, -1, arm + 2, th + 2], [-1, -1, th + 2, arm + 2]]:
+		_add_rect(ci, _rect_at(o, sx, sy, r[0], r[1], r[2], r[3]), INK)
+	_add_rect(ci, _rect_at(o, sx, sy, 0, 0, arm, th), col)
+	_add_rect(ci, _rect_at(o, sx, sy, 0, 0, th, arm), col)
+	# 빛은 늘 왼쪽 위: 위·왼쪽 변은 밝게, 아래·오른쪽 변은 어둡게
+	_add_rect(ci, _rect_at(o, sx, sy, 0, 0 if sy > 0 else th - 1, arm, 1), lit)
+	_add_rect(ci, _rect_at(o, sx, sy, 0, th - 1 if sy > 0 else 0, arm, 1), dim)
+	_add_rect(ci, _rect_at(o, sx, sy, 0 if sx > 0 else th - 1, 0, 1, arm), lit)
+	_add_rect(ci, _rect_at(o, sx, sy, th - 1 if sx > 0 else 0, 0, 1, arm), dim)
+	_add_rect(ci, _rect_at(o, sx, sy, 0, 0, th, th), col)
+	if th >= 4.0:
+		stud(ci, o + Vector2(sx, sy) * th * 0.5, 1.0, lit)
 
 
-## 나눔선: 양쪽으로 흐려지는 가는 선 + 가운데 덩굴 매듭(마름모 + 양쪽 소용돌이).
+## 가로 쇠 막대(제목 양옆): from에서 dir(+1/-1) 쪽으로 length, 끝은 못 머리, 가운데 작은 못.
+static func bar_arm(ci: RID, from: Vector2, dir: float, length: float, col: Color, _w := 1.2, s := 4.0) -> void:
+	from = from.round()
+	_add_rect(ci, _rect_at(from, dir, 1, 0, -1, length - s, 3), INK)
+	_add_rect(ci, _rect_at(from, dir, 1, 1, 0, length - s - 1, 1), col)
+	stud(ci, from + Vector2(dir * (length - s), 0), s * 0.6, col)
+	stud(ci, from + Vector2(dir * 2.0, 0), 1.0, Color(col.darkened(0.15), col.a))
+
+
+## 나눔선: 새겨진 홈(먹선 + 밑에 흐린 밝은 선), 양끝은 옅어진다 + 가운데 쇠 못판.
 static func sep(ci: RID, y: float, x0: float, x1: float, bc: Color) -> void:
-	var cx := (x0 + x1) * 0.5
-	var col := Color(bc.lightened(0.15), 0.85)
-	var gap := 22.0 if x1 - x0 > 120 else 4.0
-	for d: float in [-1.0, 1.0]:
-		var a := Vector2(cx + d * gap, y)
-		var b := Vector2(x0 if d < 0 else x1, y)
-		_add_polyline(ci, PackedVector2Array([a, a.lerp(b, 0.6), b]),
-			PackedColorArray([col, Color(col, 0.45), Color(col, 0.0)]), 1.0)
-	if x1 - x0 > 120:
-		knot(ci, Vector2(cx, y), col, 4.0)
+	y = roundf(y)
+	var w := x1 - x0
+	for e: Array in [[0.0, 1.0, 0.35], [0.08, 0.84, 0.45], [0.2, 0.6, 0.6]]:
+		_add_rect(ci, Rect2(x0 + w * e[0], y - 1, w * e[1], 1), Color(INK, e[2]))
+		_add_rect(ci, Rect2(x0 + w * e[0], y, w * e[1], 1), Color(bc, float(e[2]) * 0.55))
+	if w > 120:
+		knot(ci, Vector2((x0 + x1) * 0.5, y), bc.lightened(0.1), 4.0)
 
 
-## 덩굴 매듭: 가운데 마름모 + 양쪽으로 말린 소용돌이(창 위아래 가운데·나눔선).
+## 가운데 쇠 못판(창 위아래 가운데·나눔선): 납작한 판 + 못 셋.
 static func knot(ci: RID, c: Vector2, col: Color, s := 4.0) -> void:
+	c = c.round()
+	var hw := roundf(s * 2.6)
+	var hh := maxf(2.0, roundf(s * 0.6))
+	_add_rect(ci, Rect2(c - Vector2(hw + 1, hh), Vector2(hw * 2 + 2, hh * 2)), INK)
+	_add_rect(ci, Rect2(c - Vector2(hw, hh + 1), Vector2(hw * 2, hh * 2 + 2)), INK)
+	_add_rect(ci, Rect2(c - Vector2(hw, hh), Vector2(hw * 2, hh * 2)), col.darkened(0.25))
+	_add_rect(ci, Rect2(c - Vector2(hw, hh), Vector2(hw * 2, 1)), col.lightened(0.15))
+	_add_rect(ci, Rect2(c + Vector2(-hw, hh - 1), Vector2(hw * 2, 1)), col.darkened(0.55))
 	for d: float in [-1.0, 1.0]:
-		var pts := PackedVector2Array([c + Vector2(d * s * 0.8, 0), c + Vector2(d * s * 2.2, 0)])
-		pts.append_array(spiral(c + Vector2(d * s * 2.2, -s * 0.9), s * 0.9, PI / 2, -1.0 * d, 0.3, 14).slice(1))
-		gold(ci, pts, col, 1.1)
-		var lo := PackedVector2Array([c + Vector2(d * s * 2.2, 0), c + Vector2(d * s * 3.6, 0)])
-		lo.append_array(spiral(c + Vector2(d * s * 3.6, s * 0.7), s * 0.7, -PI / 2, 1.0 * d, 0.3, 12).slice(1))
-		gold(ci, lo, Color(col, col.a * 0.8), 1.0)
-	_diamond(ci, c, s * 1.05, DARK_LINE)
-	_diamond(ci, c, s * 0.75, col)
+		_add_rect(ci, Rect2(c + Vector2(d * (hw - 2.0) - 1.0, -1), Vector2(2, 2)), INK)
+	stud(ci, c, s * 0.75, col)
+
+
+## 나무 띠 하나(창 둘레): 먹선 사이에 밝은 결 → 몸 → 어두운 결. w = 띠 너비
+static func _wood_frame(ci: RID, rect: Rect2, w: float, tone: Color) -> void:
+	var o := rect.grow(-1.0)
+	_frame_rects(ci, rect.grow(-0.5), INK, 1.0)
+	_frame_rects(ci, o.grow(-w * 0.5), tone, w)
+	var lit := tone.lightened(0.2)
+	var dim := tone.darkened(0.38)
+	_add_rect(ci, Rect2(o.position, Vector2(o.size.x, 1)), lit)
+	_add_rect(ci, Rect2(o.position, Vector2(1, o.size.y)), lit)
+	_add_rect(ci, Rect2(o.position.x, o.end.y - 1, o.size.x, 1), dim)
+	_add_rect(ci, Rect2(o.end.x - 1, o.position.y, 1, o.size.y), dim)
+	_add_rect(ci, Rect2(o.position.x + w - 1, o.position.y + w - 1, o.size.x - w * 2 + 2, 1), dim)
+	_add_rect(ci, Rect2(o.position.x + w - 1, o.position.y + w - 1, 1, o.size.y - w * 2 + 2), dim)
+	# 나뭇결: 자리로 정해지는 짧은 어두운 도막(같은 창은 늘 같은 결)
+	var step := 23.0
+	for side in 4:
+		var horiz := side < 2
+		var ln := o.size.x if horiz else o.size.y
+		var i := 0
+		while i * step < ln - 20.0:
+			var h := posmod(hash([side, i]), 97)
+			var at := i * step + float(h % 11)
+			var l := minf(5.0 + float(h % 13), ln - at - 4.0)
+			var k := 1.0 + float(h % maxi(1, int(w) - 2))
+			var c := dim if h % 3 else Color(lit, 0.55)
+			if horiz:
+				_add_rect(ci, Rect2(o.position.x + at, (o.position.y if side == 0 else o.end.y - w) + k, l, 1), Color(c, c.a * 0.75))
+			else:
+				_add_rect(ci, Rect2((o.position.x if side == 2 else o.end.x - w) + k, o.position.y + at, 1, l), Color(c, c.a * 0.75))
+			i += 1
+	_frame_rects(ci, o.grow(-w - 0.5), INK, 1.0)
 
 
 func _shadow(ci: RID, rect: Rect2) -> void:
@@ -334,38 +349,42 @@ func _shadow(ci: RID, rect: Rect2) -> void:
 # ---------- 모양별 ----------
 
 func _draw_window(ci: RID, rect: Rect2) -> void:
-	var c := _cut()
 	_shadow(ci, rect)
-	_fill(ci, rect, c, bg_color, Color(bg_color.darkened(0.22), bg_color.a))  # 어두운 색 하나(아래로 조금 더 어둡게)
+	_add_rect(ci, rect, bg_color)
+	var sink := minf(26.0, rect.size.y * 0.25)  # 아래로 갈수록 조금 더 어둡게(두 단)
+	_add_rect(ci, Rect2(rect.position.x, rect.end.y - sink, rect.size.x, sink), Color(0, 0, 0, 0.12 * bg_color.a))
+	_add_rect(ci, Rect2(rect.position.x, rect.end.y - sink * 0.5, rect.size.x, sink * 0.5), Color(0, 0, 0, 0.12 * bg_color.a))
 	if border_width <= 0:
 		return
-	var heavy := kind == "window" and border_width >= 2
+	var heavy := kind == "window" and border_width >= 2 and minf(rect.size.x, rect.size.y) > 40.0
 	var bc := border_color
-	_line(ci, rect.grow(0.5), c, DARK_LINE, 2.0)
-	_line(ci, rect.grow(-0.5), c, Color(bc, bc.a), 1.3 if heavy else 1.0)
-	if heavy:  # 안쪽 흐린 겹선
-		_line(ci, rect.grow(-4.5), maxf(c - 1.0, 0.0), Color(bc, 0.28), 1.0)
+	var iron := Color(bc.lerp(Color(0.56, 0.53, 0.46), 0.35), bc.a)
+	if heavy:
+		_wood_frame(ci, rect, 4.0, WOOD.lerp(bc, 0.18))
+	else:
+		_frame_rects(ci, rect.grow(-0.5), INK, 1.0)
+		_frame_rects(ci, rect.grow(-1.5), bc, 1.0)
+		_add_rect(ci, Rect2(rect.position + Vector2.ONE, Vector2(rect.size.x - 2.0, 1)), bc.lightened(0.18))
+		_frame_rects(ci, rect.grow(-2.5), Color(INK, 0.7), 1.0)
 	if glow > 0.0:
-		_line(ci, rect.grow(1.5), c, Color(bc, 0.3 * glow), 2.5)
+		_frame_rects(ci, rect.grow(1.0), Color(bc, 0.35 * glow), 2.0)
 	if not ornament:
 		return
-	var col := Color(bc.lightened(0.18), 0.95)
-	if heavy and rect.size.x > 140 and rect.size.y > 90:
-		var s := clampf(minf(rect.size.x, rect.size.y) * 0.03, 4.0, 6.5)
-		for k in 4:
-			var sx := 1.0 if k in [0, 3] else -1.0
-			var sy := 1.0 if k in [0, 1] else -1.0
-			var o := Vector2(rect.position.x if sx > 0 else rect.end.x, rect.position.y if sy > 0 else rect.end.y) + Vector2(sx, sy) * 4.5
-			corner_curl(ci, o, sx, sy, s, col)
+	if heavy and rect.size.x > 90 and rect.size.y > 60:
+		var s := clampf(roundf(minf(rect.size.x, rect.size.y) * 0.025), 4.0, 6.0)
+		_corners(ci, rect, s, iron)
 		if rect.size.x > 300:
-			for y: float in [rect.position.y, rect.end.y]:
-				knot(ci, Vector2(rect.get_center().x, y), col, 4.5)
+			for y: float in [rect.position.y + 3.0, rect.end.y - 3.0]:
+				knot(ci, Vector2(rect.get_center().x, y), iron, 4.0)
 	elif rect.size.x > 70 and rect.size.y > 34:
-		for k in 4:
-			var sx := 1.0 if k in [0, 3] else -1.0
-			var sy := 1.0 if k in [0, 1] else -1.0
-			var o := Vector2(rect.position.x if sx > 0 else rect.end.x, rect.position.y if sy > 0 else rect.end.y) + Vector2(sx, sy) * 3.0
-			corner_curl(ci, o, sx, sy, 2.6, Color(col, 0.8), 1.0)
+		_corners(ci, rect, 3.0, iron)
+
+
+## 네 모서리 쇠 장식
+static func _corners(ci: RID, rect: Rect2, s: float, col: Color) -> void:
+	for sx: float in [1.0, -1.0]:
+		for sy: float in [1.0, -1.0]:
+			corner_plate(ci, Vector2(rect.position.x if sx > 0 else rect.end.x, rect.position.y if sy > 0 else rect.end.y), sx, sy, s, col)
 
 
 func _draw_slot(ci: RID, rect: Rect2) -> void:
@@ -386,18 +405,22 @@ func _draw_slot(ci: RID, rect: Rect2) -> void:
 
 
 func _draw_pill(ci: RID, rect: Rect2) -> void:
-	var c := minf(_cut(), 3.0)
 	_shadow(ci, rect)
-	_fill(ci, rect, c, bg_color, bg_color.darkened(0.25))
 	var bc := border_color
-	_line(ci, rect.grow(0.5), c, Color(0, 0, 0, 0.7), 1.5)
-	_line(ci, rect.grow(-0.5), c, bc, float(border_width))
+	_add_rect(ci, rect.grow(-1.0), bg_color)
+	_add_rect(ci, Rect2(rect.position.x + 1, rect.position.y + rect.size.y * 0.55, rect.size.x - 2, rect.size.y * 0.45 - 1), Color(0, 0, 0, 0.16 * bg_color.a))
+	# 먹선(모서리 한 도트는 비워 둥글게) → 쇠 테 → 안쪽 위 밝은 결
+	for r: Rect2 in [Rect2(rect.position + Vector2(1, 0), Vector2(rect.size.x - 2, 1)), Rect2(rect.position.x + 1, rect.end.y - 1, rect.size.x - 2, 1),
+			Rect2(rect.position + Vector2(0, 1), Vector2(1, rect.size.y - 2)), Rect2(rect.end.x - 1, rect.position.y + 1, 1, rect.size.y - 2)]:
+		_add_rect(ci, r, INK)
+	if border_width > 0:
+		_frame_rects(ci, rect.grow(-1.0 - float(border_width) * 0.5), bc, float(border_width))
+		_add_rect(ci, Rect2(rect.position + Vector2(2, 1), Vector2(rect.size.x - 4, 1)), Color(bc.lightened(0.22), bc.a))
 	if glow > 0.0 and rect.size.x > 24 and rect.size.y > 14:
-		_line(ci, rect.grow(-3.0), maxf(c - 1.0, 0.0), Color(bc, 0.35 * glow), 1.0)
+		_frame_rects(ci, rect.grow(-2.0 - float(border_width)), Color(bc, 0.35 * glow), 1.0)
 		var y := rect.get_center().y
-		for x: float in [rect.position.x, rect.end.x]:
-			_diamond(ci, Vector2(x, y), 3.2, DARK_LINE)
-			_diamond(ci, Vector2(x, y), 2.2, bc.lightened(0.2))
+		for x: float in [rect.position.x + 1.0, rect.end.x - 1.0]:
+			stud(ci, Vector2(x, y), 2.0, bc.lightened(0.1))
 
 
 ## 막대 채움(HP 등).

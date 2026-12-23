@@ -13,7 +13,7 @@ from PIL import Image
 from make_ink_flora import OUT, ROOT, SRC, pal
 
 SHEETS = ["furniture", "interior", "inn", "light", "shrine", "structure", "special", "shop", "smithy", "city_life", "city_public",
-          "city", "city_build", "bank", "trap", "wall"]
+          "city", "city_build", "bank", "trap", "wall", "trace", "terrain"]
 # 화면이 키트 색을 한 번 더 데우므로(kit_tone) 나무는 재질 색표보다 채도를 낮춰 둔다
 WOOD = np.array(pal("#1a130c", "#332619", "#4c3a26", "#665036", "#806747", "#99805a", "#b09972"), float) / 255.0
 STONE = np.array(pal("#24241f", "#38382f", "#504f44", "#69675a", "#838071", "#9d9988", "#b7b29f"), float) / 255.0

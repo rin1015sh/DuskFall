@@ -154,6 +154,7 @@
 | 먹선 화풍 소품 시트 16장(2026-12-23) | tools/art/make_ink_props.py → assets/ink_kit/<시트>.webp | `python3 tools/art/make_ink_props.py` 뒤 import | 옛 시트를 재질별 색표로 다시 칠함(윤곽·발 자리 그대로) |
 | 소품 몸통 상자(2026-12-23) | tools/art/make_solid_rects.py → assets/dungeon_kit/solid_rects.json | `python3 tools/art/make_solid_rects.py` | 겹침 정리(prop_order.gd)용 — 키트 그림이 바뀌면 |
 | 먹선 화풍 동굴 소품(2026-12-23) | tools/art/make_ink_cave.py → assets/ink_kit/nature.webp | `python3 tools/art/make_ink_cave.py`(make_ink_ground.py 뒤) 뒤 import | 석순·종유석·버섯·뿌리 |
+| 먹선 화풍 흔적·눈·불탄 집(2026-12-23) | tools/art/make_ink_trace.py → assets/ink_kit(trace·flora·structure에 이어 그림)·assets/ink_tex/web.png | `python3 tools/art/build_ink.py` 뒤 import(혼자 돌리면 차례가 어긋나 앞 그림이 지워질 수 있다) | 견본표 `--sheet <png>` |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
 | 그래픽 일관성 검사(2026-12-22) | tools/art/check_art.py — 재질 자글거림·외톨이 점·색 수·이음, 장식 2×2 도트 격자, 캡처 밝기 폭 | `python3 tools/art/check_art.py [--shots <폴더> --dot 2]` | 재질·장식을 새로 그린 뒤 |
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
@@ -256,6 +257,7 @@
 | 2026-12-22 | 바람은 약하게 되살림: 나무·풀 판 윗부분만 1~2도트. 돌·건물·소품은 움직이지 않는다. 끄기 `--wind=0` | 2026-12-01에 걷어 낸 것을 사용자 지시서(D 환경 애니메이션)로 다시 — 세기는 사용자 확인 기다림 |
 | 2026-12-22 | 이야기 흔적은 **묶음**으로만(장면 하나 = 사건 하나), 허리 아래 낮은 그림만 — 막힌 칸처럼 보이면 안 된다 | 낱개 소품을 흩뿌리면 사건이 읽히지 않고 길을 헷갈리게 함 |
 | 2026-12-22 | **위층은 그 집 자리에서 본다**: 지붕·위층 앞벽만 걷고 1층 앞벽과 마을은 어둡게 남긴다. 바깥에서도 층수가 보이게 창 줄·층 띠·내민 들보. 칸막이 벽은 낮게 잘라 북쪽 방을 가리지 않는다 | 사용자 결정(제자리 겹쳐 보기) — 검은 화면으로 넘어가면 건물이 아니라 다른 방처럼 보인다 |
+| 2026-12-23 | 먹선 화풍을 모든 맵과 UI 틀에 적용. UI 틀 = 나무 띠 + 모서리 쇠판(금 덩굴 대신), 바닥 거미줄은 칸마다가 아니라 이어진 한 판 | 사용자 지시(남은 것 전부 바꾸기) |
 
 ## 5. 할 일 (아트)
 

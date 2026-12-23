@@ -185,9 +185,10 @@
   ],
   "source": "original",
   "art": {
+    "look": "ink",
     "ruin_walls": "rock",
     "terrain": "ruin",
-    "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
+    "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
     "cliff_rock": "cave",
     "wall": "cave",
     "wall_top": "cave",

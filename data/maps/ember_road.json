@@ -1773,6 +1773,7 @@
  ],
  "source": "original",
  "art": {
+    "look": "ink",
   "ruin_walls": "rock",
   "ruin_walls_built": ["stone", "wood"],
   "air": {"motes": [["ash", 3], ["leaf", 1]], "density": 0.9, "haze": 0.06, "mist_col": [0.7, 0.62, 0.54]},
@@ -2736,7 +2737,7 @@
     "v": "rib_single"
    }
   ],
-  "water": {"col": "#4f8a7c", "deep": "#1d4246", "k": 0.8, "lift": 0.7},
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_build": [
    {
     "kind": "stele",
