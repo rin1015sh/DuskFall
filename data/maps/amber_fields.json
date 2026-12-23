@@ -4202,6 +4202,13 @@
     40,
     5
    ]
+  },
+  {
+   "id": "gate_entry",
+   "cell": [
+    154,
+    132
+   ]
   }
  ],
  "waypoints": [
@@ -4388,6 +4395,42 @@
    "name": {
     "ko": "옛 천문관으로",
     "en": "To the Old Observatory"
+   }
+  },
+  {
+   "cell": [
+    157,
+    134
+   ],
+   "to": "seventh_gate",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "일곱째 관문으로",
+    "en": "To the Seventh Gate"
+   }
+  },
+  {
+   "cell": [
+    157,
+    135
+   ],
+   "to": "seventh_gate",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "일곱째 관문으로",
+    "en": "To the Seventh Gate"
+   }
+  },
+  {
+   "cell": [
+    157,
+    136
+   ],
+   "to": "seventh_gate",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "일곱째 관문으로",
+    "en": "To the Seventh Gate"
    }
   }
  ],

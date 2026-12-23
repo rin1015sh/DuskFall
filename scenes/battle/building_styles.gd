@@ -1,7 +1,7 @@
 extends RefCounted
 ## 건물 양식(map_buildings.gd): 재질 묶음과 벽 꾸미기. 지역·쓰임마다 실루엣과 짜임이 다르다(색만 바꾸지 않는다).
 ##   cottage 회벽 + 드러난 들보(고요골)   mill 널벽 + 돌 기단(방앗간)   manor 다듬은 돌 + 버팀벽·층 띠(바르탄 장원)
-##   chapel 돌 + 뾰족 아치 창·버팀벽(예배당)   abbey 흰 돌 + 줄지은 아치 창(저녁의 집)   shed 널벽 헛간
+##   chapel 돌 + 뾰족 아치 창·버팀벽(예배당)   abbey 흰 돌 + 줄지은 아치 창(저녁의 집)   keep 성탑 — 두꺼운 돌·드문 좁은 창(관문 탑)   shed 널벽 헛간
 ## h 벽 높이, wall/inner 바깥·안쪽 벽, trim 들보·띠, cap 자른 면, plinth 기단, frame 드러난 뼈대, win 창 종류, step 칸 사이 간격
 
 const STYLES := {
@@ -9,6 +9,7 @@ const STYLES := {
 	"mill": {"h": 3.0, "wall": "planks", "inner": "planks", "trim": "timber", "cap": "timber", "plinth": "masonry", "plinth_h": 0.8, "frame": false, "win": "shutter", "step": 2.6, "floor": "floorboard", "gable": "planks", "posts": true, "porch": true},
 	"shed": {"h": 2.2, "wall": "planks", "inner": "planks", "trim": "timber", "cap": "timber", "frame": false, "win": "", "step": 2.0, "floor": "", "gable": "planks", "posts": true},
 	"manor": {"h": 4.0, "wall": "masonry", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "mullion", "step": 3.0, "floor": "floorboard", "gable": "masonry", "buttress": 6.0, "band": true, "quoin": true, "wainscot": true},
+	"keep": {"h": 4.0, "wall": "masonry", "inner": "masonry", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "plinth_h": 0.7, "win": "lancet", "step": 3.8, "floor": "paver", "gable": "masonry", "buttress": 5.6, "band": true, "quoin": true},
 	"chapel": {"h": 4.0, "wall": "sandstone", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "masonry", "win": "lancet", "step": 2.3, "floor": "paver", "gable": "sandstone", "buttress": 3.4, "quoin": true},
 	"abbey": {"h": 5.4, "wall": "whitestone", "inner": "whitestone", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "lancet", "step": 2.6, "floor": "", "gable": "whitestone", "buttress": 5.2, "band": true, "quoin": true, "wainscot": true},
 }

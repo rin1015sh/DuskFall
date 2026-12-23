@@ -118,6 +118,17 @@
   "objects": [],
   "spawns": [
     {
+      "id": "rine",
+      "cell": [7, 6],
+      "monster": "commoner",
+      "team": "neutral",
+      "facing": [0, 1],
+      "name": {"ko": "리네", "en": "Rine"},
+      "dialogue": "rine_camp",
+      "look": {"skin": "#e0b088", "hair": "#8a5a30", "tunic": "#b8564a", "weapon": "", "scale": 0.66},
+      "when": ["torvan_daughter_woken", "!torvan_left"]
+    },
+    {
       "id": "camp_keeper",
       "cell": [
         8,

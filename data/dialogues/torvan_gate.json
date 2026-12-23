@@ -78,7 +78,8 @@
             "en": "[Persuasion] To be with Rine, we have to stop the hand that catches the sun. Climb with us."
           },
           "requires": [
-            "torvan_daughter_left"
+            "torvan_daughter_left",
+            "!torvan_daughter_woken"
           ],
           "check": {
             "ability": "cha",

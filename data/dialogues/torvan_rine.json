@@ -1,16 +1,34 @@
 {
   "schema": "dialogue_v1",
   "id": "torvan_rine",
-  "note_ko": "[C-토르방-2] 일곱째 관문 광장. 굳은 리네. 새벽 조각으로 깨우기(torvan_daughter_woken) / 끝까지 기다리기(torvan_daughter_left). 닻을 끊었으면 마을 전체가 깨어남.",
-  "on_enter": {
-    "map": "seventh_gate",
-    "zone": "square",
-    "npc": "torvan",
-    "requires": [
-      "torvan_in_party",
-      "act2_started"
-    ]
-  },
+  "note_ko": "[C-토르방-2] 일곱째 관문 광장. 굳은 리네. 새벽 조각으로 깨우기(조각은 사라진다 — torvan_daughter_woken) / 끝까지 기다리기(torvan_daughter_left). 닻을 끊었으면 마을 전체가 깨어나 greet_cut에서 시작([2-13] 4) — 기다리기로 했던 뒤에도 한 번 더 열린다.",
+  "on_enter": [
+    {
+      "map": "seventh_gate",
+      "zone": "square",
+      "npc": "torvan",
+      "requires": [
+        "torvan_in_party",
+        "act2_started",
+        "!torvan_daughter_woken",
+        "!torvan_daughter_left"
+      ],
+      "priority": 5,
+      "once": false
+    },
+    {
+      "map": "seventh_gate",
+      "zone": "square",
+      "npc": "torvan",
+      "requires": [
+        "torvan_in_party",
+        "seventh_anchor_cut",
+        "!torvan_daughter_woken"
+      ],
+      "priority": 6,
+      "once": false
+    }
+  ],
   "speaker": {
     "ko": "토르방 하르크",
     "en": "Torvan Hark"
@@ -44,7 +62,7 @@
           "requires": [
             "has_dawn_shard"
           ],
-          "goto": "woken"
+          "goto": "shard"
         },
         {
           "text": {
@@ -59,6 +77,44 @@
             "en": "[Insight] Torvan, this is yours to decide."
           },
           "goto": "torvan_decides"
+        }
+      ]
+    },
+    {
+      "id": "greet_cut",
+      "text": {
+        "ko": "(광장이 숨을 쉰다. 누군가 울고, 누군가 주저앉는다. 관문 앞의 아이가 15년 전에 내딛던 걸음을 마저 내딛다 휘청인다. 토르방은 이미 뛰고 있다.)",
+        "en": "(The square is breathing. Someone weeps; someone sinks to the ground. At the gate a child finishes the step she began fifteen years ago, and stumbles. Torvan is already running.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "woken"
+        }
+      ]
+    },
+    {
+      "id": "shard",
+      "text": {
+        "ko": "(새벽 조각이 손안에서 부서진다. 빛이 물처럼 흘러 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번진다. 손바닥에는 재만 남는다.)",
+        "en": "(The dawn shard crumbles in your hand. Its light runs like water from the child's outstretched fingertips to her arm, and from her arm to her cheek. Only ash is left on your palm.)"
+      },
+      "effects": [
+        {
+          "type": "take_item",
+          "item": "dawn_shard"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "woken"
         }
       ]
     },
@@ -156,6 +212,14 @@
         }
       ],
       "end": true
+    }
+  ],
+  "starts": [
+    {
+      "requires": [
+        "seventh_anchor_cut"
+      ],
+      "node": "greet_cut"
     }
   ]
 }

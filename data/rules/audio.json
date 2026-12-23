@@ -29,6 +29,7 @@
     "body_fall": {"files": ["sfx/body_fall"]},
     "combat_start": {"files": ["sfx/fear_appear"], "db": -2.0},
     "boss_start": {"files": ["sfx/dread_rise", "sfx/bell_low"], "sequence": true},
+    "far_bell": {"files": ["sfx/church_bell"], "db": -8.0},
     "victory": {"files": ["sfx/confirm_big"]},
     "defeat": {"files": ["sfx/dark_sting"]},
     "level_up": {"files": ["sfx/skill_get"]},

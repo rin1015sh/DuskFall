@@ -17,7 +17,7 @@
 | monster | 77 |
 | capability | 213 |
 | terrain_preset | 11 |
-| map | 14 |
+| map | 15 |
 
 ## 클래스 기능
 

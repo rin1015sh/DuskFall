@@ -56,6 +56,9 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	var stories: Node = MapStories.new()  # 이야기 흔적·전투 흔적(그림만)
 	s.map_view.add_child(stories)
 	stories.setup(s.map_view, s.world)
+	var figures: Node3D = preload("res://scenes/battle/map_figures.gd").new()  # 굳은 사람·빛줄기·깃발로 바뀌는 하늘
+	s.map_view.add_child(figures)
+	figures.setup(s.map_view, s.world, s.pixel)
 	for c: Node in s.party + s.foes + s.world.get("roster", []):
 		if s.world["grid"].has_creature(c) and not s.views.has(c):
 			var v: Node3D = ActorView.new()

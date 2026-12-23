@@ -129,3 +129,7 @@
   효과 칸에 적이 아닌 생물(자신·아군·중립)이 하나라도 있으면 고르지 않는다. 적 수 기준: 바위·무너짐 1명↑, 나머지 2명↑. 사거리(effective_range)·시야 안의 것만, 적 많은 것 → 가까운 것.
   파티 AI는 원거리 묶음 Combat.attack_object, 몬스터는 가장 긴 원거리·both 행동으로 `CombatMonster.monster_attack_object`(행동 하나, d20 + bonus ≥ 물체 AC, 20 명중·1 빗나감, 첫 피해 주사위 → tile_damage).
   리허설(반응 묻기)은 격자 변수를 찍고 시그널을 끄므로 미리 돌린 사격·연출은 되돌려진다.
+
+## 이야기 물건 쓰기(2026-12-23)
+
+- 대화 효과 `take_item {item, count}`(dialogue.gd): 파티 소지품 → 모자라면 보관함(stash). 선택지는 플래그(`has_…`)로 열고, 조각을 쓴 노드에서 빼낸다. 시험 tests/test_seventh_gate.gd.

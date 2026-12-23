@@ -28,6 +28,9 @@
 - 건물 도면(2026-12-22 — scripts/rules/house_plans.gd 머리말): 맵 `houses` [{id, at 왼위 벽 칸, base 바닥 높이, style, material, roof, storeys:[층], cellar}]. 층 = {rows, level 다음 층까지 높이, wall_h 그림 벽 높이(1층 4·위층 3.4 안팎, 3.2보다 낮으면 책장·벽난로가 벽 위로 나온다 — 여러 층 집은 level도 같이), name, heights, props [[id, 변형, x, y, "flip"?, "walk"?]], objects·examines·light_sources·spawns(도면 안 칸)}.
 - 도면 집의 `zone`(2026-12-23): 위층·지하 구역 전체를 그 구역에 넣는다(1층은 맵 `zones`가 맡음) — 무단 침입 집이면 꼭 적는다. 한 단짜리 단(제단)은 `heights`로 +1, 옆으로 난 복층은 난간이 저절로 붙는다.
 - 도면 층의 `zones: [{id, rect}]`(2026-12-23): 방 하나를 구역으로(전투·진입 대화). 글자 `B` = 책장(막고 시야도 끊음 — 그림은 props bookshelf_tall). 레버 연결에 `storey: k`를 주면 cell이 그 층 도면 안 칸. 지붕 `dome: [x, z, 반지름, 몸통 높이]`(building_dome.gd). 본보기 old_observatory.
+- 멈춘 사람 `figures`(2026-12-23 — scripts/rules/figures.gd 칸 막기, scenes/battle/map_figures.gd 그림): 맵 또는 도면 층에 [{id, cell, look(art.doll 꼴), facing, size, pose [동작, 시각], amber(기본 참 — 모습의 색을 호박빛으로 당김), beam(하늘로 가는 빛줄기, look 없이도 됨), solid, when}]. 플래그가 바뀌면 Quests.apply_flags가 칸을, 화면이 그림을 다시 맞춘다. 인형은 한 번만 그린다(UPDATE_ONCE).
+- 도면 층 `flags: [{rect, flags}]`(방 안 그림자 칸 등), 지붕 `type: "flat"`(성가퀴 옥상), 겉모양 `keep`(성탑), ruin_build gatehouse `"open": true`(열린 문). 스폰 `look`: 몬스터 인형 겉모습만 덮기(`scale` = 아이 키).
+- 맵 `art.moods [{when, exposure, sfx}]`: 조건이 맞으면 화면 밝기를 천천히 바꾸고 소리 한 번(닻을 끊은 뒤 하늘). 본보기 seventh_gate.
 - 도면의 숨은 방(2026-12-23): 층에 `secrets`(칸은 rows에서 `#`)와 `hidden: [{"by": 문 칸, "rect": [x, y, 너비, 높이]}]` — 찾기 전에는 벽 높이 판으로 덮고 소품을 감춘다. 북쪽이 벽인 칸의 그림·선반·옷걸이(WALL_HUNG)는 벽면에 걸린다.
   글자: `#` 벽 · `.` 바닥 · `d` 방문 · `1` 복층으로 오르는 디딤 · `2` 복층(+2) · `U` 위층 계단 ↔ 다음 층의 `N`. 계단이 복층에 있으면 `"heights": {"U": 2}`. 모든 층은 같은 크기.
   집 터에 있던 art.props·칸 flags는 도면이 대신하고(원본 데이터는 남아 있음) 물체·인물·조사는 그대로 둔다 — 벽·가구와 겹치지 않는지 확인. 가구는 칸막이 바로 북쪽 칸에 두면 가려진다.

@@ -40,7 +40,8 @@
             "en": "Her hand must still be reaching."
           },
           "requires": [
-            "torvan_daughter_left"
+            "torvan_daughter_left",
+            "!torvan_daughter_woken"
           ],
           "goto": "left"
         },

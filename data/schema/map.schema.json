@@ -138,6 +138,13 @@
                 },
                 "zones": {
                   "type": "array"
+                },
+                "figures": {
+                  "type": "array"
+                },
+                "flags": {
+                  "$comment": "칸 플래그 네모(도면 안 칸): [{rect: [x, y, 너비, 높이], flags: [\"shadow\"]}] — 2026-12-23",
+                  "type": "array"
                 }
               }
             }
@@ -916,6 +923,10 @@
               "type": "string",
               "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"
             }
+          },
+          "look": {
+            "$comment": "몬스터 인형 겉모습만 덮는다(art.doll 키 — 수치는 그대로, 2026-12-23)",
+            "type": "object"
           },
           "story_id": {
             "$comment": "이야기 인물 id — 죽으면 세계 플래그 dead_<id>가 켜진다(exploration.record_story_deaths)",
@@ -2036,6 +2047,27 @@
               "wood"
             ]
           }
+        }
+      }
+    },
+    "figures": {
+      "$comment": "굳은 사람(규칙 = 막힌 칸, 그림 = 멈춘 인형 — scripts/rules/figures.gd·scenes/battle/map_figures.gd, 2026-12-23). when이 맞을 때만 있다. 때리거나 대상으로 삼을 수 없다",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "cell"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+          "look": {"$comment": "인형 겉모습(monster art.doll과 같은 키)", "type": "object"},
+          "facing": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}},
+          "size": {"$comment": "키 배율(아이 0.72)", "type": "number", "minimum": 0.3, "maximum": 2},
+          "pose": {"$comment": "[동작 이름, 초] — 그 순간에서 멈춘다", "type": "array", "minItems": 2, "maxItems": 2},
+          "amber": {"$comment": "호박빛으로 굳음(기본 true)", "type": "boolean"},
+          "beam": {"$comment": "하늘의 해까지 이어진 빛줄기(닻)", "type": "boolean"},
+          "solid": {"$comment": "칸을 막는다(기본 true)", "type": "boolean"},
+          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|!?[a-z][a-z0-9_]*)*$"}}
         }
       }
     },

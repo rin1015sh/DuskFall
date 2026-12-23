@@ -91,6 +91,12 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.set_meta("retreat", info["retreat"])  # 죽지 않고 물러남(retreat.gd)
 		if info.has("name"):
 			c.display_name = info["name"].duplicate()  # 화면 이름(몬스터 이름 대신 — 2026-12-18)
+		if info.has("look") and c.has_meta("art"):  # 몬스터 인형 겉모습만 덮는다(수치 그대로 — 마을 사람마다 다른 옷, 2026-12-23)
+			var art: Dictionary = (c.get_meta("art") as Dictionary).duplicate(true)
+			var doll: Dictionary = art.get("doll", {})
+			doll.merge(info["look"], true)
+			art["doll"] = doll
+			c.set_meta("art", art)
 		if info.get("ambush", false):
 			c.sneaking = true  # 매복: 숨어서 기다린다(먼저 발견하면 알아채지 못한 파티원 기습 — Stealth.ambush_surprised)
 		if info.has("when"):
@@ -129,6 +135,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	world["discoveries"] = loaded.get("discoveries", [])
 	world["map_id"] = map_id
 	world["flag_effects"] = RulesDB.get_entry("map", map_id).get("flag_effects", []).duplicate(true)  # 세계 플래그 → 맵(quests.gd)
+	load("res://scripts/rules/figures.gd").sync({"grid": grid, "map_id": map_id, "flags": story.get("flags", {}), "dialogue_tags": story.get("dialogue_tags", {}), "party": party})  # 굳은 사람 칸
 	# 시작 소지품(BG3식 캐릭터마다): 금화는 나눠 갖고, 도구·식량은 앞 캐릭터, 치유 물약은 앞 두 명에게 1개씩
 	world["stash"] = {}
 	for i in party.size():

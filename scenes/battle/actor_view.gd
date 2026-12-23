@@ -181,7 +181,7 @@ func _setup_cutout(c: Node) -> void:
 	add_child(_cut_vp)
 	var Rig := preload("res://scenes/battle/cutout_rig.gd")
 	var Doll := preload("res://scenes/battle/doll_rig.gd")
-	_hk = CUT_K * float(SIZE_K.get(c.size, 1.0))
+	_hk = CUT_K * float(SIZE_K.get(c.size, 1.0)) * float((c.get_meta("art", {}) as Dictionary).get("doll", {}).get("scale", 1.0))  # scale = 아이(스폰 look, 그림만)
 	if Rig.pixel and Doll.enabled:
 		# 간이 3D 인형: 자기 세계의 3D를 도트 해상도 창에 찍는다(위에서 본 입체·4방향)
 		_rig = (preload("res://scenes/battle/beast_rig.gd") if Cutout.is_beast(lk) else Doll).new()  # 짐승·괴물 몸(2026-12-05)

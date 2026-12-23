@@ -1,7 +1,7 @@
 {
   "schema": "dialogue_v1",
   "id": "sayra_gate",
-  "note_ko": "[C-사이라-2] 일곱째 관문 광장. 굳은 리네 앞 — 15년 전 그 아이의 손을 놓은 것이 사이라. 토르방에게 고백할지.",
+  "note_ko": "[C-사이라-2] 일곱째 관문 광장. 굳은 리네 앞 — 15년 전 그 아이의 손을 놓은 것이 사이라. 토르방에게 고백할지. 리네가 이미 깨어났으면 greet_empty(아이가 서 있던 자리)에서 시작.",
   "speaker": {
     "ko": "사이라 벨",
     "en": "Sayra Bell"
@@ -21,6 +21,22 @@
           "text": {
             "ko": "아는 아이요?",
             "en": "You know her?"
+          },
+          "goto": "know"
+        }
+      ]
+    },
+    {
+      "id": "greet_empty",
+      "text": {
+        "ko": "(관문 광장. 사이라가 아이가 서 있던 자리에서 멈춘다. 먼지 위에 작은 발자국 둘이 문 쪽으로 나 있다. 활이 손에서 미끄러진다.) …여기였어. 리네가 여기 서 있었어. 15년 동안 손을 뻗고.",
+        "en": "(The gate square. Sayra stops where the child had stood. Two small footprints in the dust point toward the gate. The bow slips from her hand.) ...It was here. Rine stood right here. Fifteen years, with her hand out."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "아는 아이요?",
+            "en": "You knew her?"
           },
           "goto": "know"
         }
@@ -157,6 +173,23 @@
         }
       ],
       "end": true
+    }
+  ],
+  "on_enter": {
+    "map": "seventh_gate",
+    "zone": "rine_spot",
+    "npc": "sayra",
+    "requires": [
+      "sayra_in_party",
+      "!sayra_let_go_revealed"
+    ]
+  },
+  "starts": [
+    {
+      "requires": [
+        "torvan_daughter_woken|seventh_anchor_cut"
+      ],
+      "node": "greet_empty"
     }
   ]
 }

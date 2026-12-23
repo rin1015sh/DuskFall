@@ -320,7 +320,7 @@ func _p_turret(p: Dictionary) -> void:
 		Vector3(x + 0.07, y + hgt * 0.5 + 0.7, z + d + 0.01), Vector3(x - 0.07, y + hgt * 0.5 + 0.7, z + d + 0.01), Vector3(0, 0, 1), Color.WHITE)
 
 
-## 성문 문루(남쪽을 봄): 양쪽 탑 사이 아치 문. z = 성벽 앞면 — 몸통은 0.6, 탑은 0.9 앞으로 나온다(문짝은 성벽 면보다 앞 — 뒤면 담에 묻힌다)
+## 성문 문루(남쪽을 봄): 양쪽 탑 사이 아치 문("open": 열린 문). z = 성벽 앞면 — 몸통은 0.6, 탑은 0.9 앞으로 나온다(문짝은 성벽 면보다 앞 — 뒤면 담에 묻힌다)
 func _p_gatehouse(p: Dictionary) -> void:
 	var x := float(p["x"])
 	var z := float(p["z"])
@@ -350,6 +350,11 @@ func _p_gatehouse(p: Dictionary) -> void:
 	_merlons(x - hw, zf - 0.08, x + hw, zf - 0.08, y + hgt + 0.16)
 	# 문짝: 안으로 0.4 들어간 나무 널 두 짝(아치 모양) + 쇠띠
 	var zd := zf - 0.4
+	if bool(p.get("open", false)):  # 열린 성문(일곱째 관문): 문짝은 양옆 벽에 붙어 있고 길이 뚫려 있다
+		for s: float in [-1.0, 1.0]:
+			_box("block_top", Vector3(x + s * (r - 0.06), (y + spring) * 0.5, zm), Vector3(0.06, (spring - y) * 0.5, hd - 0.3), Basis(), Color(0.72, 0.47, 0.3), "block_top")
+		_box("masonry", Vector3(x, y + 0.02, zf + 0.1), Vector3(r + 0.15, 0.02, 0.2), Basis(), Color.WHITE, "block_top")
+		return
 	_recess(x - r, x + r, y, spring, zd - 0.12)
 	for i in 8:
 		var a := -r + 2.0 * r * i / 8

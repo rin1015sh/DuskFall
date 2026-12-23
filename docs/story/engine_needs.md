@@ -90,7 +90,7 @@
 | `amber_fields` | 큰 | 2 | 02_act2 1절 — **1차 만듦 2026-12-18**(지형 전부·서/중/남/북 장면. 2차: 동쪽 왕도 — 꺼진 가로등·왕도 매복·점등인 언덕·칼레단 성문·페란, 출구 이동 칸, 새벽 조각 아이템) **2차 지형·구역 12-22**(가로등·매복·페란은 다음 단계) |
 | `house_of_evening` | 큰 | 2 | 02_act2 2절 |
 | `old_observatory` | 중간(3층) | 2 | 02_act2 5절 — **만듦 2026-12-23**(80×80, 호박 평원 협곡 길과 이어짐) |
-| `seventh_gate` | 중간 | 2 | 02_act2 6절 |
+| `seventh_gate` | 중간 | 2 | 02_act2 6절 — **만듦 2026-12-23**(80×80, 호박 평원 남동 길과 이어짐) |
 | `olune_sanctum` | 중간 | 2 | 02_act2 7절 |
 | `amber_garden` | 작은 | 2 | 02_act2 8절 |
 | `greyear_warren` | 중간 | 2(선택) | 02_act2 10절 |
@@ -171,7 +171,7 @@
 | 긴 휴식 대화(꿈 3개·[1-19]·[2-10]·[3-05]) | **구현**: 대화 데이터 `on_long_rest` {requires, priority}. 순서는 tests/test_story_state.gd가 지킨다 |
 | requires 문법 | **구현**: `!x`(없어야), `a|b`(둘 중 하나), `<이름>_in_party`(그 이름의 동료가 파티에 살아 있음 — 스폰 id가 이름) |
 | 사망 플래그 | **구현**(H13) |
-| 새벽 조각 아이템 | **구현**(12-23): `dawn_shard`(구덩이 조사·마로크 휴전). 쓸 때 사라지는 `take_item`은 seventh_gate 맵 때 |
+| 새벽 조각 아이템 | **구현**(12-23): `dawn_shard`(구덩이 조사·마로크 휴전). 쓸 때 사라지는 대화 효과 `take_item {item, count}`도 **구현**(12-23 — 파티 소지품, 없으면 보관함) |
 | 동료에게 말 걸기(H2) | **구현**(12-15): 대화 데이터 `companion_talk {who, requires, priority}`, 캠프에서만, 대기 동료는 대화 안에서 교대 |
 | 구역 진입 대화(H6) | **구현**(12-16): 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}`. 아래 '구역 진입 지정표'의 구역 id로 맵을 만든다 |
 | 플래그 스폰(H5) | **구현**(12-16): 맵 스폰 `when` — 맵 진입·플래그 변화 때 놓고 치움. 캠프 사이라·농가 고블린 넣음 |
@@ -188,7 +188,10 @@
 | --- | --- | --- | --- | --- |
 | `ashcloak_ambush` [1-12] | `ember_road` / `ambush` | `sayra` | — | 예 |
 | `border_threshold` [1-20] | `vartan_march` / `border` | — | `!act2_started`, B1-1 갈래 하나 | 아니오(기다리기) |
-| `torvan_rine` [C-토르방-2] | `seventh_gate` / `square` | `torvan` | `torvan_in_party`, `act2_started` | 예 |
+| `torvan_rine` [C-토르방-2] | `seventh_gate` / `square` | `torvan` | `torvan_in_party`, `act2_started`, 아직 안 깨움·안 기다림 — 닻을 끊었으면 한 번 더(`greet_cut`) | 갈래마다 |
+| `torvan_faces` [2-11] | `seventh_gate` / `village_lane` | `torvan` | `torvan_in_party`, `!seventh_anchor_cut` | 예 |
+| `sayra_gate` [C-사이라-2] | `seventh_gate` / `rine_spot` | `sayra` | `sayra_in_party`, `!sayra_let_go_revealed` | 예 |
+| `sky_sinks` [2-13] | `seventh_gate` / `tower_foot` | — | `seventh_anchor_cut` | 예 |
 | `lamplighter_bells` [2-19] | `amber_fields` / `hill` | — | — | 예 |
 | `calledan_threshold` [2-20] | `amber_fields` / `calledan_gate` | — | `!act3_started` | 아니오 |
 | `calledan_factions` [3-03] | `calledan` / `square` | — | — | 예 |

@@ -273,6 +273,7 @@
           "enum": [
             "set_flag",
             "give_item",
+            "take_item",
             "gold",
             "inspiration_goal",
             "hostile",

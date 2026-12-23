@@ -186,6 +186,11 @@ func _apply(effects: Array) -> void:
 				load("res://scripts/rules/quests.gd").apply_flags(world)  # 맵 flag_effects(표시·자물쇠 — B17)
 			"give_item":
 				Interact.gain(world, e["item"], int(e.get("count", 1)), speaker)
+			"take_item":
+				# 쓰면 없어지는 물건(새벽 조각, 2026-12-23): 말하는 이부터 파티·보관함 순서로 찾아 뺀다
+				for _i in int(e.get("count", 1)):
+					if not Interact.take(world, e["item"], 1) and Interact.stash_count(world, e["item"]) > 0:
+						Interact.stash_add(world, e["item"], -1)
 			"gold":
 				Interact.gain(world, "gold", maxi(int(e["add"]), -Interact.count(world, "gold", speaker)), speaker)
 			"inspiration_goal":

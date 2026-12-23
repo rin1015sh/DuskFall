@@ -6,9 +6,10 @@ extends RefCounted
 ## houses: [{"id", "at": [x, y](왼위 벽 칸), "base": 바닥 높이, "style": 건물 양식, "material": 벽 재질(wood·stone), "floor": 바닥 그림 재질 키(없으면 양식),
 ##           "roof": {...}(map_buildings와 같음), "lit", "zone": 위층·지하도 이 구역(무단 침입 등), "storeys": [1층, 2층...], "cellar": 지하 한 층, "note_ko"}]
 ## 층: {"rows": [...], "level": 이 층 높이 단계(다음 층까지, 기본 3), "wall_h": 그림 벽 높이, "name": {ko, en}(2층부터), "heights": {"U": 2}(글자 자리의 높이),
-##      "props": [[id, 변형, x, y, "flip"?, "walk"?]](도면 안 칸, walk·깔개가 아니면 막음), "objects"·"examines"·"light_sources"·"spawns"·"secrets"(숨은 문 — rows에서는 # 벽 칸): 맵과 같은 꼴(cell은 도면 안 칸)}
+##      "props": [[id, 변형, x, y, "flip"?, "walk"?]](도면 안 칸, walk·깔개가 아니면 막음), "objects"·"examines"·"light_sources"·"spawns"·"figures"(굳은 사람)·"secrets"(숨은 문 — rows에서는 # 벽 칸): 맵과 같은 꼴(cell은 도면 안 칸)}
 ##      "hidden": [{"by": [x, y] 숨은 문 칸, "rect": [x, y, 너비, 높이]}] — 그 문을 찾을 때까지 방을 지붕처럼 덮어 그린다(화면만)}
 ##      "zones": [{"id", "rect": [x, y, 너비, 높이]}] — 도면 안 네모를 구역으로(방 하나가 전투 구역·진입 대화 구역 — 층마다 다르게, 2026-12-23)
+##      "flags": [{"rect": [x, y, 너비, 높이], "flags": ["shadow"]}] — 칸 플래그(그늘진 계단 — 관문 탑)
 ##      장치 연결 {"surface", "cell", "storey": k} — cell이 이 집 k층(0 = 1층, −1 = 지하) 도면 안 칸(천문관 렌즈 → 아래층 계산실)}
 ## 글자: B 책장(막고 시야도 끊는다 — 그림은 props) · # 벽 · . 바닥 · d 방문 자리 · 0~9 바닥보다 그만큼 높은 칸(복층 — 1은 오르는 계단) · U 위층 계단 · N 아래층 계단(위층의 U와 짝, 차례대로)
 ## 모든 층은 같은 크기 네모. 위층 구역은 본 지역 오른쪽 GAP칸 밖에 ROW_GAP칸씩 띄워 놓는다(거리로 재는 효과가 층을 넘지 않게 — 사거리 상한 12칸).
@@ -19,7 +20,7 @@ const LEVEL := 3
 const WALL_HUNG := ["painting", "wall_shelf", "coat_pegs", "kitchen_hangings", "tapestry", "wall_tablet", "rose_window"]
 const HANG_UP := 0.3  # 칸
 const HANG_DY := -50.0  # 도트(칸 64) — 벽면 바로 앞
-const LOCAL_LISTS := ["objects", "examines", "light_sources", "spawns", "secrets"]
+const LOCAL_LISTS := ["objects", "examines", "light_sources", "spawns", "secrets", "figures"]
 const UP := {"ko": "위층으로 올라가기", "en": "Go upstairs"}
 const DOWN := {"ko": "아래층으로 내려가기", "en": "Go downstairs"}
 const TO_CELLAR := {"ko": "지하로 내려가기", "en": "Go down to the cellar"}
@@ -227,6 +228,13 @@ static func apply_cells(t: Dictionary, map: Dictionary) -> void:
 					elif row[x] == "B":
 						MS.set_flag(t, i, "impassable")
 						MS.set_flag(t, i, "blocks_sight")
+			for fr: Dictionary in s.get("flags", []):
+				for y in int(fr["rect"][3]):
+					for x in int(fr["rect"][2]):
+						var c := Vector2i(int(fr["rect"][0]) + x, int(fr["rect"][1]) + y)
+						if String(rows[c.y])[c.x] != "#":
+							for f: String in fr["flags"]:
+								MS.set_flag(t, MS.idx(t, at + c), f)
 			for p: Array in s.get("props", []):
 				if not String(p[0]) in WALK_PROPS and not "walk" in p.slice(4):
 					MS.set_flag(t, MS.idx(t, at + Vector2i(int(p[2]), int(p[3]))), "impassable")

@@ -1,0 +1,84 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sky_sinks",
+  "note_ko": "[2-13] 닻을 끊고 탑을 내려올 때: 하늘이 내려앉고 종이 한 번, 마을이 깨어난다. 자연 해넘이의 대가를 작게 먼저 보여 준다(knows_sunset_cost는 켜지 않는다).",
+  "speaker": {
+    "ko": "관문 마을 사람",
+    "en": "Gate Villager"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "on_enter": {
+    "map": "seventh_gate",
+    "zone": "tower_foot",
+    "requires": [
+      "seventh_anchor_cut"
+    ],
+    "priority": 8
+  },
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(하늘이 손가락 한 마디 내려앉았다. 멀리 해시계탑에서 종이 한 번 운다. 탑 밖에서 사람들이 숨을 몰아쉬고, 넘어지고, 15년 늦은 하루를 이어 간다. 바구니를 든 여자가 문가에 서 있다.) …방금까지 저녁이었는데. 아직 저녁이네요.",
+        "en": "(The sky has sunk by a finger's breadth. Far off, a bell tolls once from the Gnomon. Outside, people gasp, and stumble, and go on with a day fifteen years late. A woman with a basket stands by the door.) ...It was evening just now. It's still evening."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "저 사람들은 왜 누워 있어요?",
+            "en": "Why are those people lying down?"
+          },
+          "goto": "cost"
+        },
+        {
+          "text": {
+            "ko": "괜찮아요?",
+            "en": "Are you all right?"
+          },
+          "goto": "cost"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "text": {
+        "ko": "15년 치가 한꺼번에 왔나 봐요. 깨자마자 졸리다고 하더니 눕고는… 안 일어나요. (사람들을 센다. 다시 센다.) 버틴 사람이 반쯤. 나는 왜 버텼는지 모르겠어요.",
+        "en": "I think all fifteen years came at once. They woke, said they were sleepy, lay down, and... they don't get up. (She counts them. Counts again.) About half of us held. I don't know why I did."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "해가 내려간 건 우리가 닻을 끊어서예요.",
+            "en": "The sun sank because we cut the anchor."
+          },
+          "goto": "truth"
+        },
+        {
+          "text": {
+            "ko": "(아무 말도 하지 않는다)",
+            "en": "(Say nothing)"
+          },
+          "goto": "quiet"
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "text": {
+        "ko": "(여자가 오래 탑 꼭대기를 본다.) …카스 도련님이 저기 있었어요? 해 질 때마다 손을 흔들어 주던 분인데. (바구니를 내려놓는다.) 그럼 이제 좀 쉬시겠네.",
+        "en": "(She looks up at the tower for a long time.) ...Young Kas was up there? He used to wave to us at every sundown. (She sets down her basket.) Then he can rest a little now."
+      },
+      "end": true
+    },
+    {
+      "id": "quiet",
+      "text": {
+        "ko": "(여자가 고개를 끄덕인다. 누운 사람 하나에게 제 겉옷을 덮어 준다.) 문이 열려 있네요. 늘 열려 있었나요?",
+        "en": "(She nods, and lays her coat over one of the sleepers.) The gate's open. Was it always open?"
+      },
+      "end": true
+    }
+  ]
+}

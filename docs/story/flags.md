@@ -145,9 +145,9 @@
 | `knows_seven_anchors` | 플래그 | 진실 8(반): 일곱 닻 | `marok_camp` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_anchors` |
 | `marok_asked_cut` | 플래그 | 마로크가 아들 카스를 끊어 달라 청함 | `marok_camp` | 퀘스트 `mq_ashcloak`<br>퀘스트 `mq_seven_anchors` |
 | `torvan_met_marok` | 플래그 | 토르방과 마로크 대면 | `marok_camp` | `camp_torvan_act2` 선택지 |
-| `has_dawn_shard` | 플래그·태그 | 새벽 조각 소지(마로크=플래그, 구덩이 조사=태그) | `marok_camp`<br>amber_fields 조사 `fallen_sunshard`(지혜·지각 DC 14, 아이템 dawn_shard) | `torvan_rine` 선택지<br>퀘스트 `sq_dawn_shard` |
+| `has_dawn_shard` | 플래그·태그(아이템은 리네에게 쓰면 사라짐) | 새벽 조각 소지(마로크=플래그, 구덩이 조사=태그) | `marok_camp`<br>amber_fields 조사 `fallen_sunshard`(지혜·지각 DC 14, 아이템 dawn_shard) | `torvan_rine` 선택지<br>퀘스트 `sq_dawn_shard` |
 | `knows_cut_hastens` | 플래그 | 진실 10·반전 2: 끊으면 해넘이가 빨라짐 | `seventh_anchor` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_anchors` |
-| **`seventh_anchor_cut`** | 플래그 | B2-2: 카스를 끊음 — 시한 단축, 관문 마을 깨어남 | `seventh_anchor` | `torvan_rine` 선택지<br>퀘스트 `mq_seven_anchors`<br>[3-01] 종 순서, [3-S01] 닫힘, 03_act3 7.2 |
+| **`seventh_anchor_cut`** | 플래그 | B2-2: 카스를 끊음 — 시한 단축, 관문 마을 깨어남 | `seventh_anchor` | `torvan_rine`·`sayra_gate` 시작 갈래, `sky_sinks`, `marok_camp` 선택지, 맵 seventh_gate 스폰·figures·하늘 밝기<br>퀘스트 `mq_seven_anchors`<br>[3-01] 종 순서, [3-S01] 닫힘, 03_act3 7.2 |
 | `seventh_anchor_kept` | 플래그 | B2-2: 닻 유지 | `seventh_anchor` | 퀘스트 `mq_seven_anchors`<br>퀘스트 `sq_first_anchor`<br>03_act3 7.2 |
 | `vesperon_met` | 플래그 | 베스페론 첫 대면 | `garden_vesperon` | `camp_isern_act2` 선택지<br>퀘스트 `mq_dream_garden` |
 | `vesperon_sincere` | 태그 | 베스페론이 거짓말을 안 함 | `garden_vesperon(auto)` | `garden_vesperon` 선택지 |
@@ -173,7 +173,7 @@
 | **`olune_released`** | 플래그 | B2-3(브루나 없음): 올루네를 보냄 | `olune_last` | 결말 슬라이드(03_act3 8절) |
 | **`olune_given_to_king`** | 플래그 | B2-3(브루나 없음): 자리를 왕에게 | `olune_last` | 결말 슬라이드(03_act3 8절) |
 | `iren_in_party` | 태그·엔진 | 이렌이 파티에 있음 | 엔진 자동 | `camp_last_night` 선택지<br>`garden_vesperon` 선택지<br>`spare_anchor` 선택지 |
-| **`torvan_daughter_woken`** | 플래그 | [C-토르방-2] 리네를 깨움 | `torvan_rine` | `camp_torvan_act2` 선택지<br>`vesperon_last` 선택지<br>퀘스트 `cq_torvan`<br>퀘스트 `sq_dawn_shard` |
+| **`torvan_daughter_woken`** | 플래그 | [C-토르방-2] 리네를 깨움(뒤에 닻을 끊어 깨어나도) | `torvan_rine`, `torvan_rine_alone`(떠난 토르방) | `camp_torvan_act2` 선택지<br>`vesperon_last` 선택지<br>퀘스트 `cq_torvan`<br>퀘스트 `sq_dawn_shard` |
 | **`torvan_daughter_left`** | 플래그 | [C-토르방-2] 끝까지 기다림 | `torvan_rine` | `camp_torvan_act2` 선택지<br>`torvan_gate` 선택지<br>퀘스트 `cq_torvan` |
 | `tis_mother_tricked` | 플래그 | [C-티스-2] 엄마를 속여 데려옴 | `tis_rowena` | `camp_tis_act2` 선택지<br>`tis_last_night` 선택지<br>퀘스트 `cq_tis`<br>camp_tis_act2 |
 | **`tis_mother_let_go`** | 플래그 | [C-티스-2] 엄마를 놓아줌 | `tis_rowena` | 퀘스트 `cq_tis`<br>결말 '엄마의 저녁으로' |

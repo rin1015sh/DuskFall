@@ -41,6 +41,9 @@ func build() -> void:
 	var z0: float = rc.position.y + 0.5 - m.HT
 	var z1: float = rc.end.y - 0.5 + m.HT
 	_bx = [x0, x1, z0, z1, y]
+	if String(r.get("type", "ew")) == "flat":  # 성탑 옥상: 내민 돌림띠 + 판석 + 성가퀴(관문 탑, 2026-12-23)
+		_flat_top(x0, x1, z0, z1, y)
+		return
 	if String(r.get("type", "ew")) == "ns":
 		_ns(x0, x1, z0, z1, y, true)
 	else:
@@ -60,8 +63,31 @@ func build() -> void:
 	Dress.ivy(m, b, y, eave)
 
 
+func _flat_top(x0: float, x1: float, z0: float, z1: float, y: float) -> void:
+	var o := 0.2
+	var cx := (x0 + x1) * 0.5
+	var hw := (x1 - x0) * 0.5 + o
+	m._box("block_top", Vector3(cx, y + 0.1, z1 + o * 0.5), Vector3(hw, 0.1, o * 0.5 + 0.02), Basis(), Color.WHITE, "block_top")
+	var n := maxi(2, roundi((x1 - x0) / 0.7))
+	for i in n:  # 돌림띠를 받치는 까치발 돌
+		m._box("block_top", Vector3(lerpf(x0, x1, (i + 0.5) / n), y - 0.1, z1 + 0.09), Vector3(0.1, 0.1, 0.1), Basis(), Color(0.86, 0.86, 0.86), "block_top")
+	m._quad1("paver", Vector3(cx - hw, y + 0.2, z0 - o), Vector3(cx + hw, y + 0.2, z0 - o), Vector3(cx + hw, y + 0.2, z1 + o), Vector3(cx - hw, y + 0.2, z1 + o), Vector3.UP, Color(0.7, 0.7, 0.7))
+	var tooth := func(x: float, z: float, ex: float, ez: float) -> void:
+		m._box("masonry", Vector3(x, y + 0.5, z), Vector3(ex, 0.3, ez), Basis(), Color.WHITE, "block_top")
+	for z: float in [z0 - o + 0.13, z1 + o - 0.13]:
+		var k := maxi(2, roundi(hw * 2.0 / 0.9))
+		for i in k + 1:
+			tooth.call(lerpf(cx - hw + 0.22, cx + hw - 0.22, float(i) / k), z, 0.22, 0.13)
+	var kz := maxi(2, roundi((z1 - z0) / 0.9))
+	for i in range(1, kz):
+		for x: float in [cx - hw + 0.13, cx + hw - 0.13]:
+			tooth.call(x, lerpf(z0, z1, float(i) / kz), 0.13, 0.22)
+
+
 ## 지붕 면 높이(굴뚝·종탑이 앉는 자리)
 func height_at(x: float, z: float, x0: float, x1: float, z0: float, z1: float, y: float) -> float:
+	if String(r.get("type", "ew")) == "flat":
+		return y + 0.2
 	if String(r.get("type", "ew")) == "ns":
 		return y + maxf(0.0, (x1 - x0) * 0.5 - absf(x - (x0 + x1) * 0.5)) * pitch
 	return y + maxf(0.0, (z1 - z0) * 0.5 - absf(z - (z0 + z1) * 0.5)) * pitch
