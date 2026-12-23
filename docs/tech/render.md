@@ -138,7 +138,8 @@
 
 - 건물(map_buildings.gd·building_styles.gd·building_roofs.gd): 맵 `art.buildings` [{rect, style, …}]를 지붕·창·문틀·굴뚝으로. 양식 6가지는 building_styles.
   파티가 안에 들면 그 지붕을 걷고, 닫혀 있을 때는 벽보다 큰 실내 소품을 감춘다. 지붕은 방 안 어둠이 아니라 바깥 빛을 받는다(pixel_light on_roof). 캡처 `--roofs=open|closed`.
-- 여러 층 건물(building_floors.gd, 2026-12-22 — 도면 `houses`): 층마다 앞벽 묶음(front, up1…)과 roof를 따로 걷는다(1층 = 전부, 2층 = 지붕·위층만 — map_buildings.view). 복층 앞면·난간·디딤·계단·마루 두께도 여기. 안쪽 칸막이는 PART_H(1.35)에서 자른다.
+- 여러 층 건물(building_floors.gd, 2026-12-22 — 도면 `houses`): 층마다 앞벽 묶음(front, up1…)과 roof를 따로 걷는다(1층 = 전부, 2층 = 지붕·위층만 — map_buildings.view). 복층 앞면·난간·디딤·계단·마루 두께도 여기. 
+- 안쪽 벽(building_walls.gd, 2026-12-23): 칸막이·뒷벽·옆벽은 모두 같은 높이(min(wall_h, IN_H 4.0))로 서서 윗면이 이어지고 문 위는 인방(문 구멍 2.7)이 건넌다. 사람이나 마우스가 있는 방·그 방의 문을 가리는 벽 칸만 토막(CUT_H)으로 낮춘다 — 방이 바뀔 때 `inner` 묶음만 다시 쌓음(_update_low). 벽보다 높은 가구는 fit_scale이 벽 밑으로 줄인다. 캡처 `--room=x,y` = 그 칸에 누가 있는 것처럼.
   벽이 걷힌 칸(숨은 문)이 있으면 그 집만 다시 쌓는다(walls_opened — map_view.refresh). 여러 층 집은 뒤쪽(가려지는 줄)에 파티가 있어도 지붕을 걷는다.
   위층 화면: pixel_view.set_backdrop — 배경 카메라(bvp, 층 1<<15)가 층 구역 − 집 자리만큼 옮겨 본 지역을 그리고, 빛 판이 층 구역(view_box) 밖에 back_k(0.72)로 깐다. 위층에 있을 때만 그린다. view_clip은 배경 카메라에서 자르지 않는다.
   계단 그림이 기댄 벽을 눌러도 계단 칸이 잡힌다(stair_at). 둘레 숲·해 그림자는 본 지역(world_rect)만 본다.

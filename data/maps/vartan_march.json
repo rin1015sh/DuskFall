@@ -10229,11 +10229,11 @@
    "style": "manor",
    "material": "stone",
    "lit": true,
-   "roof": {"type": "ew", "key": "slate", "rise": 0.55, "cross": [[60.5, 5.0], [76.5, 5.0]], "dormers": [66.0, 71.0], "chimneys": [[70.5, 23.0], [64.5, 30.0], [78.5, 26.0]]},
+   "roof": {"type": "ew", "key": "slate", "rise": 0.42, "cross": [[60.5, 5.0], [76.5, 5.0]], "dormers": [66.0, 71.0], "chimneys": [[70.5, 23.0], [64.5, 30.0], [78.5, 26.0]]},
    "storeys": [
     {
-     "level": 3,
-     "wall_h": 3.0,
+     "level": 4,
+     "wall_h": 4.0,
      "rows": [
       "#########################",
       "#........#U.N#..........#",
@@ -10303,7 +10303,7 @@
     },
     {
      "level": 2,
-     "wall_h": 1.9,
+     "wall_h": 3.6,
      "name": {"ko": "장원 2층", "en": "Manor, Upper Floor"},
      "rows": [
       "#########################",
@@ -10382,7 +10382,7 @@
    ],
    "cellar": {
     "level": 3,
-    "wall_h": 2.4,
+    "wall_h": 3.6,
     "floor": "paver",
     "name": {"ko": "장원 지하", "en": "Manor Cellars"},
     "light_sources": [{"id": "manor_cellar_stair", "cell": [11, 4], "bright": 1, "dim": 4}, {"id": "manor_cellar_wine", "cell": [4, 3], "bright": 1, "dim": 4}, {"id": "manor_cellar_food", "cell": [18, 3], "bright": 1, "dim": 4}, {"id": "manor_cellar_hall", "cell": [12, 7], "bright": 1, "dim": 4}, {"id": "manor_cellar_arms", "cell": [4, 12], "bright": 1, "dim": 4}, {"id": "manor_cellar_wash", "cell": [13, 12], "bright": 1, "dim": 4}, {"id": "manor_cellar_coal", "cell": [20, 12], "bright": 1, "dim": 4}],

@@ -40,6 +40,30 @@ func test_rules_untouched() -> void:
 		assert_false((gv[1]._chunks[ch] as Dictionary).has("rt_masonry"), "돌 상자 벽 없음")
 
 
+## 안쪽 벽은 모두 같은 높이로 이어지고, 사람이 있는 방을 가리는 칸만 낮아진다(2026-12-23)
+func test_inner_walls() -> void:
+	var g := make_grid(["..........", ".#######..", ".#.....#..", ".#.....#..", ".###.###..", ".#.....#..", ".#.....#..", ".#.....#..", ".#.....#..", ".#.....#..", ".###.###..", "..........", ".........."], "grass")
+	var root: Node3D = own(Node3D.new())
+	var view: Node3D = MapView.new()
+	root.add_child(view)
+	var sorted := Node3D.new()
+	root.add_child(sorted)
+	view.build(g, sorted, {"art": {"terrain": "ruin", "surround": false, "buildings": [
+		{"rect": [1, 1, 7, 10], "style": "cottage", "roof": {"type": "ew", "key": "slate", "rise": 0.6}}]}})
+	var b: RefCounted = view.bld_b
+	var d: Dictionary = b.list[0]
+	var out := Vector2i(-1, -1)
+	b.update(1.0, [Vector2i(9, 12)], out)
+	assert_false((d["nodes"]["inner"] as Node3D).visible, "지붕이 닫히면 안쪽 벽은 안 그린다")
+	b.update(1.0, [Vector2i(3, 8)], out)
+	assert_true((d["nodes"]["inner"] as Node3D).visible, "걷히면 보인다")
+	assert_near(b._wall_y(d, Vector2i(2, 4)), b._wall_y(d, Vector2i(2, 1)), 0.001, "칸막이 = 뒷벽 높이")
+	assert_true(b._wall_y(d, Vector2i(2, 4)) - g.height(Vector2i(2, 4)) > 3.0, "책장보다 높다")
+	b.update(1.0, [Vector2i(3, 2)], out)
+	assert_true(b._wall_y(d, Vector2i(3, 4)) < 1.0, "북쪽 방에 들어가면 가리는 칸막이가 낮아진다")
+	assert_true(b._wall_y(d, Vector2i(3, 1)) > 3.0, "뒷벽은 그대로")
+
+
 ## 파티가 들어가거나 마우스를 올리면 지붕·앞벽이 걷히고, 떠나면 닫힌다. 고르기 광선용 벽 높이도 따라간다.
 func test_roof_opens() -> void:
 	var gv := _view()

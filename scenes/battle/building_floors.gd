@@ -53,14 +53,13 @@ static func hidden_rooms(m, b: Dictionary) -> void:
 						n.visible = not shut
 		if not shut:
 			continue
-		var y := float(b["data"]["base"]) + float(b["wall_h"])
+		var y := float(b["data"]["base"]) + float(m.in_h(b))
 		var z0 := r.position.y - 0.5 + float(m.HT)
-		var z1 := r.end.y + 0.5 + float(m.HT)
+		var z1 := r.end.y + 0.5 - float(m.HT)
 		var x0 := r.position.x - 0.5 + float(m.HT)
 		var x1 := r.end.x + 0.5 - float(m.HT)
 		m._grp = "base"
 		m._top("planks", Rect2(x0, z0, x1 - x0, z1 - z0), y, Color(0.42, 0.42, 0.45))
-		m.wall(String(b["style"]["inner"]), x0, x1, float(b["data"]["base"]) + float(m.PART_H), y, z1, Color(0.85, 0.85, 0.85))
 
 
 static func _keys(b: Dictionary) -> Array:

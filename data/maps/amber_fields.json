@@ -3894,8 +3894,8 @@
    "roof": {"type": "ns", "key": "shingle", "rise": 0.62, "chimneys": [[74.6, 103.0]]},
    "storeys": [
     {
-     "level": 2,
-     "wall_h": 2.0,
+     "level": 4,
+     "wall_h": 4.0,
      "rows": [
       "##########",
       "#....U#..#",
@@ -3915,7 +3915,7 @@
     },
     {
      "level": 2,
-     "wall_h": 1.9,
+     "wall_h": 3.4,
      "name": {"ko": "고요골 집 2층", "en": "Stillvale House, Upper Floor"},
      "rows": [
       "##########",
@@ -3970,7 +3970,7 @@
     },
     {
      "level": 2,
-     "wall_h": 1.9,
+     "wall_h": 3.4,
      "name": {"ko": "물방앗간 2층", "en": "The Mill, Upper Floor"},
      "rows": [
       "#########",
@@ -4005,7 +4005,7 @@
    "storeys": [
     {
      "level": 4,
-     "wall_h": 3.2,
+     "wall_h": 4.4,
      "rows": [
       "#########",
       "#2221...#",
@@ -4043,11 +4043,11 @@
    "style": "cottage",
    "material": "wood",
    "lit": true,
-   "roof": {"type": "ew", "key": "tile", "rise": 0.6, "chimneys": [[94.4, 106.4]], "dormers": [89.8, 93.6]},
+   "roof": {"type": "ew", "key": "tile", "rise": 0.52, "chimneys": [[94.4, 106.4]], "dormers": [89.8, 93.6]},
    "storeys": [
     {
-     "level": 2,
-     "wall_h": 2.0,
+     "level": 4,
+     "wall_h": 4.0,
      "rows": [
       "##########",
       "#...#...U#",
@@ -4073,7 +4073,7 @@
     },
     {
      "level": 2,
-     "wall_h": 1.9,
+     "wall_h": 3.4,
      "name": {"ko": "붉은 기와집 2층", "en": "Tiled House, Upper Floor"},
      "rows": [
       "##########",
@@ -4111,7 +4111,7 @@
    "storeys": [
     {
      "level": 4,
-     "wall_h": 3.2,
+     "wall_h": 4.4,
      "rows": [
       "####.#####",
       "#....1222#",
@@ -4151,7 +4151,7 @@
    "storeys": [
     {
      "level": 3,
-     "wall_h": 2.6,
+     "wall_h": 3.8,
      "rows": [
       "#####.####",
       "#..#.....#",
@@ -4186,7 +4186,7 @@
    "storeys": [
     {
      "level": 3,
-     "wall_h": 2.4,
+     "wall_h": 3.8,
      "rows": [
       "###.####",
       "#...#..#",
@@ -4215,7 +4215,7 @@
     "floor": "paver",
     "light_sources": [{"id": "stillvale_low_lantern", "cell": [3, 2], "bright": 1, "dim": 4}],
     "level": 2,
-    "wall_h": 2.0,
+    "wall_h": 3.2,
     "name": {"ko": "저장고", "en": "Root Cellar"},
     "rows": [
      "########",
@@ -4249,11 +4249,11 @@
    "base": 2,
    "style": "chapel",
    "material": "stone",
-   "roof": {"type": "ew", "key": "slate", "rise": 0.85, "cross": [[19.5, 3.6]], "turret": [22.6, 40.6, 0.6, 1.7]},
+   "roof": {"type": "ew", "key": "slate", "rise": 0.6, "cross": [[19.5, 3.6]], "turret": [22.6, 40.6, 0.6, 1.7]},
    "storeys": [
     {
-     "level": 3,
-     "wall_h": 3.0,
+     "level": 4,
+     "wall_h": 4.0,
      "rows": [
       "#############",
       "#...#...#..U#",
@@ -4285,7 +4285,7 @@
     },
     {
      "level": 3,
-     "wall_h": 1.8,
+     "wall_h": 3.2,
      "name": {"ko": "종탑 다락", "en": "Bell Loft"},
      "rows": [
       "#############",

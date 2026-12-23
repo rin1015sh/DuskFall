@@ -71,7 +71,7 @@ func _build_props() -> void:
 			continue  # 마루 깐 방 안에는 잔풀·자갈이 없다
 		if meadow != null and meadow.swap(p, cell):
 			continue
-		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0))})
+		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0)) * (mv.bld_b.fit_scale(String(p["id"]), String(p.get("v", "")), cell) if mv.bld_b != null else 1.0)})
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		mv.sorted.add_child(node)
 		_lay_on_ground(node)

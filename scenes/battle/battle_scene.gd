@@ -480,6 +480,8 @@ func _update_roofs(delta: float) -> void:
 	for c: Node in views.keys():
 		if not c.dead and (c.team == "party" or fight and views[c].visible):
 			who.append(world["grid"].cell_of(c))
+	if args.has("room"):  # 캡처용 --room=x,y: 그 칸에 누가 있는 것처럼(지붕 걷기·가리는 벽 낮추기)
+		who.append(Vector2i(int(str(args["room"]).get_slice(",", 0)), int(str(args["room"]).get_slice(",", 1))))
 	map_view.bld_b.forced = str(args.get("roofs", ""))  # 캡처용 --roofs=open·closed
 	var m := get_viewport().get_mouse_position()
 	var hover := Vector2i(-1, -1)

@@ -5,12 +5,12 @@ extends RefCounted
 ## h 벽 높이, wall/inner 바깥·안쪽 벽, trim 들보·띠, cap 자른 면, plinth 기단, frame 드러난 뼈대, win 창 종류, step 칸 사이 간격
 
 const STYLES := {
-	"cottage": {"h": 2.6, "wall": "plaster", "inner": "plaster_in", "trim": "timber", "cap": "timber", "plinth": "masonry", "frame": true, "win": "casement", "step": 1.75, "floor": "floorboard", "gable": "plaster", "porch": true},
+	"cottage": {"h": 3.4, "wall": "plaster", "inner": "plaster_in", "trim": "timber", "cap": "timber", "plinth": "masonry", "frame": true, "win": "casement", "step": 1.75, "floor": "floorboard", "gable": "plaster", "porch": true},
 	"mill": {"h": 3.0, "wall": "planks", "inner": "planks", "trim": "timber", "cap": "timber", "plinth": "masonry", "plinth_h": 0.8, "frame": false, "win": "shutter", "step": 2.6, "floor": "floorboard", "gable": "planks", "posts": true, "porch": true},
 	"shed": {"h": 2.2, "wall": "planks", "inner": "planks", "trim": "timber", "cap": "timber", "frame": false, "win": "", "step": 2.0, "floor": "", "gable": "planks", "posts": true},
-	"manor": {"h": 3.4, "wall": "masonry", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "mullion", "step": 3.0, "floor": "floorboard", "gable": "masonry", "buttress": 6.0, "band": true, "quoin": true, "wainscot": true},
-	"chapel": {"h": 3.0, "wall": "sandstone", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "masonry", "win": "lancet", "step": 2.3, "floor": "paver", "gable": "sandstone", "buttress": 3.4, "quoin": true},
-	"abbey": {"h": 3.6, "wall": "whitestone", "inner": "whitestone", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "lancet", "step": 2.6, "floor": "", "gable": "whitestone", "buttress": 5.2, "band": true, "quoin": true, "wainscot": true},
+	"manor": {"h": 4.0, "wall": "masonry", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "mullion", "step": 3.0, "floor": "floorboard", "gable": "masonry", "buttress": 6.0, "band": true, "quoin": true, "wainscot": true},
+	"chapel": {"h": 4.0, "wall": "sandstone", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "masonry", "win": "lancet", "step": 2.3, "floor": "paver", "gable": "sandstone", "buttress": 3.4, "quoin": true},
+	"abbey": {"h": 5.4, "wall": "whitestone", "inner": "whitestone", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "lancet", "step": 2.6, "floor": "", "gable": "whitestone", "buttress": 5.2, "band": true, "quoin": true, "wainscot": true},
 }
 const Dress := preload("res://scenes/battle/building_dress.gd")
 const SHUTTERS := [Color(0.62, 0.72, 0.62), Color(0.78, 0.62, 0.5), Color(0.6, 0.68, 0.8), Color(0.85, 0.8, 0.62)]
