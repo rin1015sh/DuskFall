@@ -87,7 +87,7 @@ func test_portrait_styles_differ() -> void:
 	for h: Dictionary in Appearance.list("hair_"):
 		var app := Appearance.defaults("elf", "", "body_f")
 		app["hair_style"] = str(h["id"])
-		var img := Portrait.paint(Cutout.look_for("elf", app, "wizard"), 0)
+		var img := Portrait.paint(Cutout.look_for("elf", app), 0)  # 모자 없는 모습(모자는 정수리 머리를 덮는다)
 		seen[img.get_data().hex_encode().md5_text()] = true
 	assert_eq(seen.size(), Appearance.list("hair_").size(), "머리 모양마다 초상이 다르다")
 	var seen_b := {}

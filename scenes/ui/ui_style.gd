@@ -244,11 +244,12 @@ static func theme() -> Theme:
 
 ## 걷기 시트 앞모습에서 얼굴·상반신을 잘라 초상으로 쓴다(전용 초상 그림이 없어서).
 static func portrait_tex(c: Node, region: Rect2 = Rect2(144 + 14, 6, 44, 44)) -> Texture2D:
-	# 인형으로 그리는 몬스터(art.doll)도 초상은 원래 그림(얼굴이 또렷하다)
-	var doll_ok: bool = load("res://scripts/rules/cutout.gd").enabled_for(c) and not c.has_meta("monster")
+	# 인형으로 그리는 몬스터(art.doll)도 같은 화가가 그린다(2026-12-23). 옛 그림: --portrait=classic
+	var classic := "--portrait=classic" in OS.get_cmdline_user_args()
+	var doll_ok: bool = load("res://scripts/rules/cutout.gd").enabled_for(c) and not (classic and c.has_meta("monster"))
 	if doll_ok and region.size.y < 100 and load("res://scenes/battle/cutout_rig.gd").pixel:
-		# 도트 화면 얼굴 초상: 코드로 그린 도트 흉상(scenes/ui/pixel_portrait.gd — 이목구비·머리카락·클래스 색 바탕)
-		return load("res://scenes/ui/pixel_portrait.gd").texture_for(c)
+		# 도트 화면 얼굴 초상: 코드로 그린 도트 흉상(scenes/ui/pixel_portrait.gd — 필드 인형과 같은 모습 데이터)
+		return load("res://scenes/ui/pixel_portrait%s.gd" % ("_classic" if classic else "")).texture_for(c)
 	if doll_ok:
 		# 컷아웃(룰북 1단계): 숨은 앞모습 그림에서 얼굴(작은 영역) 또는 전신(큰 영역)을 잘라 쓴다
 		var tex: Texture2D = load("res://scenes/battle/cutout_portraits.gd").texture_for(c)
@@ -270,6 +271,18 @@ static func portrait_tex(c: Node, region: Rect2 = Rect2(144 + 14, 6, 44, 44)) ->
 	if art.has("image") and ResourceLoader.exists(art["image"]):
 		return load(art["image"])
 	return null
+
+
+## 작은 칸(턴 순서·이니셔티브·탭)에 넣는 얼굴 그림. 도트 초상이 아니면 portrait_tex 그대로.
+static func face_tex(c: Node) -> Texture2D:
+	var t := portrait_tex(c)
+	var P: GDScript = load("res://scenes/ui/pixel_portrait.gd")
+	return P.face_for(c) if t is ImageTexture and t.get_width() == P.W * P.UP else t
+
+
+## 초상 그림 칸의 필터(4배 도트 + 밉맵 → 어떤 크기에서도 도트가 고르다)
+static func crisp(t: CanvasItem) -> void:
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 ## 장식 틀: 둥근 바탕 + 바깥 청동선 + 안쪽 가는 금선 + 위·아래 가운데 마름모 장식.

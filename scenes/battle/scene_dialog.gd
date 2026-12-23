@@ -48,7 +48,7 @@ func _show_dialogue() -> void:
 	s.dlg_portrait.texture = S.portrait_tex(who) if who != null and is_instance_valid(who) else null
 	s.dlg_portrait.get_parent().visible = s.dlg_portrait.texture != null
 	var me: Node = s.dlg.speaker
-	s.dlg_me.texture = S.portrait_tex(me) if me != null and is_instance_valid(me) else null
+	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null
 	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
 	s.dlg_text.clear()
 	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])

@@ -171,6 +171,7 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 	if not explore and tab == "explore":
 		tab = "all"
 	portrait.texture = S.portrait_tex(c)
+	S.crisp(portrait)
 	portrait.hp_text = "%d/%d" % [c.hp, c.hp_max]
 	portrait.hp_ratio = clampf(float(c.hp) / maxf(c.hp_max, 1), 0.0, 1.0)
 	portrait.tooltip_text = "%s · %d%s" % [c.label(), c.level, UiText.t("lv")]

@@ -39,7 +39,7 @@
   몬스터 그림은 도트 변환본 assets/pixel_actors(tools/pixelize_actors.py — 같은 이름의 큰 원화 assets/monsters(에셋팩 반실사)에서, 키 84 × 크기 배율 화소로 축소(몬스터만 지형 도트보다 2배 촘촘 — 2026-11-27 결정; 2배 → 쿠와하라 → 평균), 대비 키우기(평균 밝기 유지), 명암 테(왼쪽 위 밝게·오른쪽 아래 어둡게), 그림별 팔레트, 테두리는 굽지 않음(화면 외곽선이 1도트로) — 그림 1화소 = 지형 도트 절반).
 - 캐릭터 생성·외형(2026-12-04): 생성 화면 scenes/ui/character_creation.gd(BG3 배치 — 진행 목록·아이콘 격자·가운데 실제 인형·오른쪽 요약, 상태 creation_model.gd), 게임 시작 때 맵 고르기 뒤 → WorldBuilder leader_spec(같은 클래스 자리, 파티 맨 앞, `--create=0` 끔).
   외형 data/rules/appearance.json(체형 body_m·body_f = 종족마다 성별 하나, 피부 팔레트, 머리 모양 parts, 머리·눈 색, 눈 모양 cell = assets/ui/creation/eyes.png, 수염) → spec.appearance → Cutout.look 덮어쓰기
-  (scripts/rules/appearance.gd) → 인형 doll_rig._build_hair·_build_beard(3D 부품), 초상 pixel_portrait._hair_parts(같은 부품 2D). 확인 tools/appearance_sheet.gd·doll_sheet `--hairs=`. tests/test_appearance.gd.
+  (scripts/rules/appearance.gd) → 인형 doll_rig._build_hair·_build_beard(3D 부품), 초상 portrait/phair.gd(같은 부품 2D). 확인 tools/appearance_sheet.gd·doll_sheet `--hairs=`. tests/test_appearance.gd.
 - 체형 틀: 보통(인간·엘프·드로우·하프엘프·하프오크·티플링·아스트란), 작은(하플링·노움), 드워프는 작은 체형 변형. 드래곤본은 보통 체형 임시(전용 틀은 나중), 골리앗은 없다.
 - 장비는 `sprite_parts`로 부위를 바꿔 끼우고, 재질·등급은 색 바꾸기 셰이더로 표현한다.
 - 장비 형태(2026-12-12): 장비 코드는 doll_rig에서 떼어 냄 — 갑옷·머리·망토·손·발 scenes/battle/doll_gear.gd, 무기 doll_weapon.gd, 부품 그리기 doll_parts.gd.
@@ -78,3 +78,12 @@
 - 공격·시전은 시작할 때 목표를 본다(기회 공격·반격 포함). `hold`가 끝나면 sync를 한 번 건너뛴다 — 같은 상태로 기록돼 쓰러짐이 늦던 것.
 - 탐험 몸짓: `scene_explore._reach` — 문·레버·계단·자물쇠·살펴보기 = interact, 전리품·시체·함정 = pickup.
 - 테스트 `tests/test_actor_motion.gd`.
+
+## 초상(scenes/ui/pixel_portrait.gd, 2026-12-23)
+
+- 원본은 필드 인형과 같은 `Cutout.look(c)` 하나. 외형·장비가 바뀌면 `key`가 바뀌어 초상도 다시 그려진다(따로 맞출 데이터 없음).
+- 파일: `portrait/pcanvas.gd`(64×64 도화지 — 타원체 묶음 `surface` → 법선 → 7단 `ramp`, 가닥 `lock`), `pface.gd`(골격 `shape_of` — 체형 틀·종족 부위·성별로만 갈림, 눈 `EYES`, 입 `MOUTHS`, 표정 `MOODS`, 돌·쇠·나무 결), `phair.gd`(머리·수염), `pgear.gd`(옷·갑옷·망토·머리 장비), `pbeast.gd`(주둥이·부리·거미·벌레·정령·해골).
+- 표정: 부르는 쪽이 `texture_for(c, "angry")`처럼 줄 수 있고, 비우면 `mood_of`(HP 절반 지침 · 4분의 1 고통 · 0 눈 감음 · 공포 상태) → 모습 데이터 `mood` → 씨앗.
+- 화면용 그림은 4배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 작은 칸은 `UiStyle.face_tex`(얼굴만). 자를 때는 `region(tex, 도트 자리)`.
+- 그리기는 약 25ms라 작업 스레드에서 하고 다 되면 같은 텍스처에 채운다(헤드리스는 그 자리에서).
+- 옛 그림: `pixel_portrait_classic.gd`(실행 옵션 `--portrait=classic`).

@@ -67,7 +67,8 @@ func _card(c: Node) -> Control:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(v)
 	var tr := TextureRect.new()
-	tr.texture = S.portrait_tex(c)
+	tr.texture = S.face_tex(c)
+	S.crisp(tr)
 	tr.custom_minimum_size = Vector2(46, 50)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

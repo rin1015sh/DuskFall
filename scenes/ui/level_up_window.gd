@@ -893,7 +893,7 @@ func _build_right() -> void:
 	_right_box.add_child(top)
 	var por := TextureRect.new()
 	por.texture = S.portrait_tex(c)
-	por.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	S.crisp(por)
 	por.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	por.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	por.custom_minimum_size = Vector2(80, 80)

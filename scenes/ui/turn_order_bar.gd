@@ -39,7 +39,7 @@ static func sig(tm: Node, tex_sig: Callable) -> String:
 	for c: Node in tm.order:
 		if c.dead:
 			continue
-		parts.append([c.get_instance_id(), c in cur, c.team, c.hp, c.hp_max, c.temp_hp if c.get("temp_hp") != null else 0, c.initiative, c.label(), tex_sig.call(S.portrait_tex(c))])
+		parts.append([c.get_instance_id(), c in cur, c.team, c.hp, c.hp_max, c.temp_hp if c.get("temp_hp") != null else 0, c.initiative, c.label(), tex_sig.call(S.face_tex(c))])
 	for c: Node in tm.pending():
 		if is_instance_valid(c) and not c.dead:
 			parts.append(["wait", c.get_instance_id(), c.hp, c.label()])
@@ -58,7 +58,8 @@ static func portrait(c: Node, current: bool) -> Control:
 	v.add_theme_constant_override("separation", 0)
 	p.add_child(v)
 	var tr := TextureRect.new()
-	tr.texture = S.portrait_tex(c)
+	tr.texture = S.face_tex(c)
+	S.crisp(tr)
 	var k := 1.18 if current else 1.0
 	tr.custom_minimum_size = Vector2(42, 46) * k
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

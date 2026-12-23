@@ -184,7 +184,8 @@ func _build_tabs() -> void:
 		t.custom_minimum_size = Vector2(44, 44)
 		t.add_theme_stylebox_override("panel", S.slot(S.GOLD if p == creature else S.BRONZE_DARK, p == creature))
 		var tr := TextureRect.new()
-		tr.texture = S.portrait_tex(p)
+		tr.texture = S.face_tex(p)
+		S.crisp(tr)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE

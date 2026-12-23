@@ -59,7 +59,6 @@ var _next_btn: Button
 var _prev_btn: Button
 var _look: Dictionary = {}
 var _info: Dictionary = {}
-var _icon_cache := {}
 
 
 static func T(ko: String, en: String) -> String:
@@ -479,7 +478,7 @@ func _card(icon: Control, text: String, selected: bool, on_press: Callable, w :=
 func _tex_icon(tex: Texture2D) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = tex
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	S.crisp(t)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	return t
@@ -499,19 +498,18 @@ func _glyph_icon(key: String) -> Control:
 	return ic
 
 
-## 도트 초상 그림(모습 → 40×40) — 같은 모습은 캐시
+## 도트 초상 그림(모습 → 64×64도트, 캐시·뒤에서 그리기는 pixel_portrait.texture)
 func _portrait(lk: Dictionary) -> Texture2D:
-	var key := str(lk.get("key", JSON.stringify(lk)))
-	if not _icon_cache.has(key):
-		_icon_cache[key] = ImageTexture.create_from_image(Portrait.paint(lk, 0))
-	return _icon_cache[key]
+	return Portrait.texture(lk, 0, "")
 
 
 ## 지금 외형에서 key 하나만 바꾼 초상
 func _portrait_with(species: String, changes: Dictionary) -> Texture2D:
 	var app: Dictionary = model.appearance().duplicate()
 	app.merge(changes, true)
-	var lk := Cutout.look_for(species, Appearance.normalized(app, species, str(model.spec.get("lineage", ""))), str(model.spec["class"]))
+	# 머리·눈·수염을 고를 때는 직업 모자·두건을 벗긴다(골라도 안 보이면 안 되니)
+	var bare_head := changes.has("hair_style") or changes.has("eye_style") or changes.has("beard")
+	var lk := Cutout.look_for(species, Appearance.normalized(app, species, str(model.spec.get("lineage", ""))), "" if bare_head else str(model.spec["class"]))
 	return _portrait(lk)
 
 
@@ -925,9 +923,7 @@ func _page_appearance() -> void:
 			var g := _grid(4)
 			for e: Dictionary in Appearance.list("eye_"):
 				var eid := str(e["id"])
-				var at := AtlasTexture.new()
-				at.atlas = _portrait_with(sid, {"eye_style": eid})
-				at.region = Rect2(10, 11, 20, 12)  # 눈 둘레만 크게
+				var at := Portrait.region(_portrait_with(sid, {"eye_style": eid}), Rect2(12, 20, 32, 19))  # 눈 둘레만 크게
 				g.add_child(_card(_tex_icon(at), UiText.name_of(e["name"]), eid == str(app["eye_style"]), pick.bind("eye_style", eid)))
 		"eye_color":
 			var ecs := Appearance.list("ec_")
@@ -937,9 +933,7 @@ func _page_appearance() -> void:
 			var g := _grid(4)
 			for e: Dictionary in Appearance.list("beard_"):
 				var bdid := str(e["id"])
-				var at2 := AtlasTexture.new()
-				at2.atlas = _portrait_with(sid, {"beard": bdid})
-				at2.region = Rect2(6, 8, 28, 28)
+				var at2 := Portrait.region(_portrait_with(sid, {"beard": bdid}), Rect2(7, 18, 42, 42))
 				g.add_child(_card(_tex_icon(at2), UiText.name_of(e["name"]), bdid == str(app["beard"]), pick.bind("beard", bdid)))
 		"horn_color":
 			_swatches(Appearance.entry("horn_colors").get("colors", []), str(app["horn_color"]), pick.bind("horn_color"))

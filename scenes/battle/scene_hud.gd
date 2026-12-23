@@ -311,7 +311,7 @@ func _build_ui() -> void:
 	s.dlg_portrait.custom_minimum_size = Vector2(104, 104)
 	s.dlg_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	s.dlg_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	s.dlg_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	S.crisp(s.dlg_portrait)
 	pf.add_child(s.dlg_portrait)
 	var dv := VBoxContainer.new()
 	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -328,7 +328,7 @@ func _build_ui() -> void:
 	s.dlg_me.custom_minimum_size = Vector2(32, 32)
 	s.dlg_me.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	s.dlg_me.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	s.dlg_me.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	S.crisp(s.dlg_me)
 	sp_row.add_child(s.dlg_me)
 	s.dlg_me_name = Label.new()
 	s.dlg_me_name.add_theme_color_override("font_color", S.TEXT_DIM)
@@ -436,6 +436,7 @@ func _party_card(c: Node) -> Control:
 	b.add_theme_stylebox_override("pressed", hv)
 	var tr := TextureRect.new()
 	tr.texture = S.portrait_tex(c, Rect2(144 + 10, 2, 52, 60))
+	S.crisp(tr)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
