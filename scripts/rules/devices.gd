@@ -7,28 +7,33 @@ extends RefCounted
 ##     {"count": "<세는 id>", "need": N, "flag": "<이름>"} — 같은 id를 단 장치가 켜진 수를 센다(world["counters"] — 맵 상태로 저장).
 ##       N개가 함께 켜지면 flag를 켠다(한 번 켜지면 남는다 — 거울 넷·가로등 일곱, 2026-12-16 M9). 장치 하나는 한 번만 센다(껐다 켜도).
 ##     {"surface"|"roll"|"collapse": …} — 쏟기·굴러가는 바위·무너지는 바닥(contraptions.gd, 켜질 때만)
+##     {"vanish": "<몬스터 id>"} — 켜질 때, 장치에서 가장 가까운 그 종류의 적 하나가 사라진다(가로등 → 늘어진 그림자, 2026-12-23).
+##       물리친 것으로 친다(경험치 — retreat.gd와 같은 길). 장치마다 하나라 그 적보다 장치가 적으면 남은 적은 싸운다.
 ##     "do" 생략 = toggle: 장치 상태를 따른다(켜짐 = 열림·해제·true).
 ##   perceive: 숨은 장치(dc_find) 자동 지각 — 함정 발견과 같은 규칙(룰북 5단계: 3칸 안, 캐릭터마다 1회, 지혜(지각) 숨은 굴림).
 
 const Doors := preload("res://scripts/rules/doors.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const PERCEIVE_TILES := 3
+const VANISH_TILES := 24  # 사라지게 할 적을 찾는 거리(같은 맵 먼 곳의 무리는 건드리지 않는다)
 
 
 ## src: 장치 이름(세기 연결이 장치마다 한 번만 세도록 — "lever:x,y"·"plate:id")
-static func apply_links(world: Dictionary, links: Array, on: bool, src: String = "") -> Array[String]:
+static func apply_links(world: Dictionary, links: Array, on: bool, src: String = "", at: Vector2i = Vector2i(-1, -1)) -> Array[String]:
 	var notes: Array[String] = []
 	for link: Dictionary in links:
-		var n := apply_link(world, link, on, src)
+		var n := apply_link(world, link, on, src, at)
 		if n != "":
 			notes.append(n)
 	return notes
 
 
-static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: String = "") -> String:
+static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: String = "", at: Vector2i = Vector2i(-1, -1)) -> String:
 	var mode := str(link.get("do", "toggle"))
 	if link.has("count"):
 		return _count(world, link, on, src)
+	if link.has("vanish"):
+		return _vanish(world, str(link["vanish"]), at) if on else ""
 	if link.has("surface") or link.has("roll") or link.has("collapse"):
 		return load("res://scripts/rules/contraptions.gd").apply_link(world, link, on)  # 쏟기·굴러가는 바위·무너짐(2026-12-19)
 	if link.has("door"):
@@ -74,6 +79,24 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 		else:
 			world["flags"].erase(f)
 	return ""
+
+
+static func _vanish(world: Dictionary, monster: String, at: Vector2i) -> String:
+	var grid: Node = world["grid"]
+	var best: Node = null
+	var best_d := VANISH_TILES + 1
+	for c: Node in grid.creatures():
+		if c.dead or c.team != "enemy" or str((c.get_meta("monster", {}) as Dictionary).get("id", "")) != monster:
+			continue
+		var d: int = grid.distance(grid.cell_of(c), at)
+		if d < best_d:
+			best = c
+			best_d = d
+	if best == null:
+		return ""
+	var note := "%s — 빛에 사라졌다" % best.label()
+	load("res://scripts/rules/retreat.gd").retreat(world, best)
+	return note
 
 
 static func _count(world: Dictionary, link: Dictionary, on: bool, src: String) -> String:

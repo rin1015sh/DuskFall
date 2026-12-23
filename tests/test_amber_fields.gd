@@ -93,3 +93,19 @@ func test_calledan_gate_stays_shut_until_map_exists() -> void:
 		if Dialogue.requires_met(world, o.get("requires", [])):
 			open.append(str(o["goto"]))
 	assert_eq(open, ["shut", "wait"], "3막 맵이 없는 동안 넘기 선택지는 잠긴다")
+
+
+## 2차 4단계(2026-12-23): 페란은 오르소가 있든 없든 말을 걸 수 있고, 새벽 조각은 물건으로도 남는다(팔 수 없음).
+func test_feran_waits_and_dawn_shard_is_an_item() -> void:
+	var w := _built()
+	var f := _by_id(w, "feran")
+	assert_true(f != null and "feran" in w["grid"].zones(w["grid"].cell_of(f)), "페란은 제 구역에")
+	assert_eq(str(f.get_meta("dialogue", "")), "orso_toll")
+	assert_false(load("res://scripts/rules/shop.gd").sellable("dawn_shard"), "값이 없어 팔 수 없다")
+	var hero := _by_id(w, "fighter")
+	w["party"] = [hero]
+	for ex: Dictionary in w["examines"]:
+		if ex["id"] == "fallen_sunshard":
+			load("res://scripts/rules/interact.gd").examine(w, hero, ex, {"result": {"success": true}})
+	assert_eq(load("res://scripts/rules/interact.gd").count(w, "dawn_shard"), 1)
+	assert_true(w["dialogue_tags"].has("has_dawn_shard"), "리네 앞 선택지도 열린다")

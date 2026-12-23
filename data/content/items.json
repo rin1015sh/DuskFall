@@ -19593,6 +19593,21 @@
       "notes_ko": "육척봉. 소마법 화염살(마음대로). [생략] 1/20 확률로 화염구 폭발.",
       "source": "original",
       "icon": "oak_staff"
+    },
+    {
+      "id": "dawn_shard",
+      "name": {
+        "ko": "새벽 조각",
+        "en": "Dawn Shard"
+      },
+      "category": "misc",
+      "rarity": "rare",
+      "weight_kg": 0.1,
+      "price_gp": 0,
+      "material": "glass",
+      "notes_ko": "황혼낙하 2막 이야기 물건. 셋째 닻이 끊어질 때 떨어진 해의 조각. 멈춘 사람 하나의 시간을 다시 흐르게 한다. 한 번만 — 쓰임은 대화 선택지로만(값 0이라 팔 수 없다).",
+      "source": "original",
+      "icon": "dawn_shard"
     }
   ]
 }

@@ -295,6 +295,8 @@ static func paint(e: Dictionary) -> Image:
 		tool(im, id)
 	elif cat == "gear":
 		gear(im, id)
+	elif id == "dawn_shard":
+		sun_shard(im)
 	else:
 		Food.sack(im, Color("#7a6248"))
 	outline(im)
@@ -527,6 +529,15 @@ static func gear(im: Image, id: String) -> void:
 		px(im, 15, 21, INK)
 		px(im, 17, 21, INK)
 		line(im, Vector2(14, 24), Vector2(18, 24), Color("#6a5e4a"))
+
+
+## 새벽 조각: 호박빛 해 조각 — 세로로 쪼개진 수정 한 덩이와 곁 조각
+static func sun_shard(im: Image) -> void:
+	poly(im, PackedVector2Array([Vector2(17, 3), Vector2(23, 13), Vector2(20, 28), Vector2(16, 26)]), Color("#b06a28"), Vector3(0.6, 0.2, 0.7))
+	poly(im, PackedVector2Array([Vector2(17, 3), Vector2(16, 26), Vector2(12, 28), Vector2(9, 14)]), Color("#e0a040"), Vector3(-0.5, -0.4, 0.8), true, true)
+	poly(im, PackedVector2Array([Vector2(8, 18), Vector2(11, 28), Vector2(6, 28), Vector2(5, 23)]), Color("#c88434"), Vector3(-0.3, -0.3, 0.9))
+	line(im, Vector2(15, 9), Vector2(13, 20), Color("#f8e0a0"))
+	glint(im, 14, 9, true)
 
 
 ## 화살: 대각선 자루 + 촉(원소 색) + 깃

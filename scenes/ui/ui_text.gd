@@ -102,6 +102,8 @@ const TEXT := {
 	"door_open": {"ko": "문 열기", "en": "Open door"},
 	"door_close": {"ko": "문 닫기", "en": "Close door"},
 	"lever_pull": {"ko": "레버 당기기", "en": "Pull lever"},
+	"lever_check": {"ko": "%s DC %d · 성공 %d%%", "en": "%s DC %d · %d%%"},
+	"lever_check_fight": {"ko": "%s DC %d · 성공 %d%% (행동 1회)", "en": "%s DC %d · %d%% (1 action)"},
 	"stair_use": {"ko": "%s (이동 %d칸)", "en": "%s (%d move)"},
 	"stair_stairs": {"ko": "계단으로 가기", "en": "Take the stairs"},
 	"stair_ladder": {"ko": "사다리 타기", "en": "Climb the ladder"},

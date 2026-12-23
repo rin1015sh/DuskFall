@@ -81,6 +81,7 @@
 - 디버그 패널 함정·장치 탭: '레버 놓기 → 레버 칸 → 연결할 문·함정 칸'(빈 칸 = 세계 플래그 debug_lever_N).
 - 연결 적용은 scripts/rules/devices.gd apply_links(레버·압력판 공용 — 문 연결은 숨은 통로면 먼저 드러냄).
 - 광원 연결(2026-12-18): `{"light": "<광원 id>"}` — 켜짐이면 맵 광원을 켜고 꺼짐이면 끔(src["off"]). 꺼진 광원은 GridWorld.light_at·화면 빛(light_field·map_view)이 건너뛴다. 맵 light_sources `"off": true`면 처음부터 꺼짐.
+- 판정 장치(2026-12-23): 레버 `check`·`once`·`verb` — 화면은 Levers.needs_check면 굴림 창을 띄우고 Levers.attempt(world, cell, by, {result}). 전투 중 행동 1회. 연결 `{"vanish": "<몬스터 id>"}`는 켜질 때 가장 가까운 그 적 하나를 Retreat.retreat로 보낸다(amber_fields 가로등).
 - 세기 연결(2026-12-16): `{"count", "need", "flag"}` — world.counters[id] = {장치 이름: true}(레버 "lever:x,y"·압력판 "plate:id"), 켜지면 넣고 꺼지면 뺌, need개면 flag를 켜고 Quests.apply_flags. 플래그는 남는다. counters는 맵 상태로 저장.
 
 ## 압력판·숨은 통로(2026-12-14 — scripts/rules/plates.gd·secrets.gd·devices.gd)

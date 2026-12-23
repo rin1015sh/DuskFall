@@ -3728,6 +3728,75 @@
     -1,
     0
    ]
+  },
+  {
+   "id": "lamp_shade_0",
+   "cell": [
+    108,
+    72
+   ],
+   "monster": "long_shadow",
+   "faction": "lamp_shades",
+   "ambush": true
+  },
+  {
+   "id": "lamp_shade_1",
+   "cell": [
+    115,
+    75
+   ],
+   "monster": "long_shadow",
+   "faction": "lamp_shades",
+   "ambush": true
+  },
+  {
+   "id": "lamp_shade_2",
+   "cell": [
+    110,
+    75
+   ],
+   "monster": "long_shadow",
+   "faction": "lamp_shades",
+   "ambush": true
+  },
+  {
+   "id": "lamp_shade_3",
+   "cell": [
+    114,
+    77
+   ],
+   "monster": "long_shadow",
+   "faction": "lamp_shades",
+   "ambush": true
+  },
+  {
+   "id": "lamp_shade_4",
+   "cell": [
+    118,
+    77
+   ],
+   "monster": "long_shadow",
+   "faction": "lamp_shades",
+   "ambush": true
+  },
+  {
+   "id": "feran",
+   "cell": [
+    129,
+    63
+   ],
+   "monster": "commoner",
+   "team": "neutral",
+   "name": {
+    "ko": "페란",
+    "en": "Peran"
+   },
+   "dialogue": "orso_toll",
+   "faction": "amber_folk",
+   "facing": [
+    1,
+    -1
+   ]
   }
  ],
  "waypoints": [
@@ -7576,11 +7645,11 @@
     "v": "red_large"
    },
    {
-    "id": "street_lamp",
-    "v": "unlit",
+    "id": "statue_robed",
+    "v": "weeping",
     "at": [
-     106,
-     70
+     130,
+     62
     ]
    },
    {
@@ -7593,66 +7662,10 @@
    },
    {
     "id": "street_lamp",
-    "v": "unlit",
-    "at": [
-     116,
-     73
-    ]
-   },
-   {
-    "id": "street_lamp",
-    "v": "unlit",
-    "at": [
-     108,
-     77
-    ]
-   },
-   {
-    "id": "street_lamp",
-    "v": "unlit",
-    "at": [
-     113,
-     79
-    ]
-   },
-   {
-    "id": "street_lamp",
-    "v": "unlit",
-    "at": [
-     118,
-     80
-    ]
-   },
-   {
-    "id": "street_lamp",
-    "v": "unlit",
-    "at": [
-     129,
-     74
-    ]
-   },
-   {
-    "id": "street_lamp",
-    "v": "unlit",
-    "at": [
-     139,
-     75
-    ]
-   },
-   {
-    "id": "street_lamp",
     "v": "bent",
     "at": [
      130,
      81
-    ]
-   },
-   {
-    "id": "street_lamp",
-    "v": "unlit",
-    "at": [
-     140,
-     82
     ]
    },
    {
@@ -9108,6 +9121,277 @@
     "surface": "oil",
     "radius": 1
    }
+  },
+  {
+   "id": "dead_lamp_0",
+   "cell": [
+    106,
+    70
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "dead_lamp_0"
+     },
+     {
+      "vanish": "long_shadow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dead_lamp_1",
+   "cell": [
+    116,
+    73
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "dead_lamp_1"
+     },
+     {
+      "vanish": "long_shadow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dead_lamp_2",
+   "cell": [
+    108,
+    77
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "dead_lamp_2"
+     },
+     {
+      "vanish": "long_shadow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dead_lamp_3",
+   "cell": [
+    113,
+    79
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "dead_lamp_3"
+     },
+     {
+      "vanish": "long_shadow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dead_lamp_4",
+   "cell": [
+    118,
+    80
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "dead_lamp_4"
+     },
+     {
+      "vanish": "long_shadow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "royal_lamp_0",
+   "cell": [
+    129,
+    74
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "royal_lamp_0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "royal_lamp_1",
+   "cell": [
+    139,
+    75
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "royal_lamp_1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "royal_lamp_2",
+   "cell": [
+    140,
+    82
+   ],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {
+     "ko": "가로등 켜기",
+     "en": "Light the lamp"
+    },
+    "check": {
+     "ability": "dex",
+     "skill": "sleight_of_hand",
+     "dc": 12
+    },
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {
+      "light": "royal_lamp_2"
+     }
+    ]
+   }
   }
  ],
  "light_sources": [
@@ -9164,6 +9448,86 @@
    ],
    "bright": 3,
    "dim": 3
+  },
+  {
+   "id": "dead_lamp_0",
+   "cell": [
+    106,
+    70
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
+  },
+  {
+   "id": "dead_lamp_1",
+   "cell": [
+    116,
+    73
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
+  },
+  {
+   "id": "dead_lamp_2",
+   "cell": [
+    108,
+    77
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
+  },
+  {
+   "id": "dead_lamp_3",
+   "cell": [
+    113,
+    79
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
+  },
+  {
+   "id": "dead_lamp_4",
+   "cell": [
+    118,
+    80
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
+  },
+  {
+   "id": "royal_lamp_0",
+   "cell": [
+    129,
+    74
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
+  },
+  {
+   "id": "royal_lamp_1",
+   "cell": [
+    139,
+    75
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
+  },
+  {
+   "id": "royal_lamp_2",
+   "cell": [
+    140,
+    82
+   ],
+   "bright": 3,
+   "dim": 3,
+   "off": true
   }
  ],
  "traps": [],
@@ -9344,6 +9708,9 @@
     },
     "unlock": [
      "has_dawn_shard"
+    ],
+    "items": [
+     "dawn_shard"
     ]
    },
    "fail": {
@@ -9570,6 +9937,84 @@
      "rowena_letter_seen"
     ]
    }
+  },
+  {
+   "id": "feran_wife",
+   "cell": [
+    130,
+    63
+   ],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {
+    "ko": "굳은 여인",
+    "en": "The Frozen Woman"
+   },
+   "success": {
+    "text": {
+     "ko": "맨손가락에 반지 자국만 희게 남았다. 누군가 그 손을 아주 오래 감싸 쥐고 있었다. 손만 따뜻하다.",
+     "en": "A pale band marks the bare finger where a ring once sat. Someone has held this hand for a very long time. Only the hand is warm."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "맨손가락에 반지 자국만 희게 남았다. 누군가 그 손을 아주 오래 감싸 쥐고 있었다. 손만 따뜻하다.",
+     "en": "A pale band marks the bare finger where a ring once sat. Someone has held this hand for a very long time. Only the hand is warm."
+    }
+   }
+  },
+  {
+   "id": "bent_lamp",
+   "cell": [
+    111,
+    72
+   ],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {
+    "ko": "휘어진 가로등",
+    "en": "The Bent Lamp"
+   },
+   "success": {
+    "text": {
+     "ko": "기둥에 점등인이 새긴 줄이 하루에 하나씩. 마지막 줄은 반만 그어져 있다. 그날은 불을 켤 필요가 없었다.",
+     "en": "The lamplighter cut one notch in the post for each day. The last is only half cut. That day, no one needed the lamps."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "기둥에 점등인이 새긴 줄이 하루에 하나씩. 마지막 줄은 반만 그어져 있다. 그날은 불을 켤 필요가 없었다.",
+     "en": "The lamplighter cut one notch in the post for each day. The last is only half cut. That day, no one needed the lamps."
+    }
+   }
+  },
+  {
+   "id": "festival_cart",
+   "cell": [
+    133,
+    78
+   ],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {
+    "ko": "꽃수레",
+    "en": "The Flower Cart"
+   },
+   "success": {
+    "text": {
+     "ko": "해넘이제에 뿌릴 꽃. 15년째 시들지 않는다. 수레꾼은 해가 지면 던지려고 한 줌을 쥐고 있다.",
+     "en": "Flowers for the Great Sunset. Unwilted for fifteen years. The carter holds a handful, ready to throw when the sun goes down."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "해넘이제에 뿌릴 꽃. 15년째 시들지 않는다. 수레꾼은 해가 지면 던지려고 한 줌을 쥐고 있다.",
+     "en": "Flowers for the Great Sunset. Unwilted for fifteen years. The carter holds a handful, ready to throw when the sun goes down."
+    }
+   }
   }
  ],
  "discoveries": [
@@ -9669,6 +10114,10 @@
   },
   {
    "zone": "field_wraiths_b",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "lamps",
    "step": "combat_close_major"
   }
  ],

@@ -109,7 +109,7 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	var obj: Dictionary = g.object_at(cell)
 	if Doors.is_door(obj) and not Doors.is_locked(obj):
 		return {"kind": "door", "obj": obj}  # 문 여닫기(옆 칸까지 걸어가서 — 행동 없음, BG3)
-	if Levers.is_lever(obj):
+	if Levers.is_lever(obj) and not Levers.is_spent(obj):
 		return {"kind": "lever", "obj": obj}  # 레버 당기기(옆 칸에서만 — 원거리로는 못 당김)
 	if FloorLinks.is_stair(obj):
 		return {"kind": "stair", "obj": obj}  # 층 사이 계단·사다리·동굴 입구(옆 칸이나 그 칸에서 — floor_links.gd)
@@ -184,7 +184,7 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 		"door":
 			lines.append(UiText.t("door_close") if Doors.is_open(a["obj"]) else UiText.t("door_open"))
 		"lever":
-			lines.append(UiText.t("lever_pull"))
+			lines.append(lever_text(a["obj"]))
 		"stair":
 			lines.append(stair_text(a["obj"], false))
 		"loot":
@@ -364,9 +364,39 @@ func use_device(cell: Vector2i) -> void:
 	if FloorLinks.is_stair(s.world["grid"].object_at(cell)):
 		_use_stair(cell)
 		return
-	var lever := Levers.is_lever(s.world["grid"].object_at(cell))
-	var r := Levers.pull(s.world, cell, s.selected) if lever else Doors.toggle(s.world["grid"], cell, s.selected)
-	if r.get("ok", false):
+	var obj: Dictionary = s.world["grid"].object_at(cell)
+	var lever := Levers.is_lever(obj)
+	if lever and Levers.needs_check(obj):
+		var who: Node = s.selected
+		var why := Levers.why_not(s.world, cell, who)
+		if why != "":
+			s._notify({"ok": false, "reason": why})
+			return
+		var ck: Dictionary = obj["lever"]["check"]
+		s.dialog_ui._visible_roll(who, str(ck["ability"]), str(ck["skill"]), int(ck["dc"]), lever_name(obj), func(res: Dictionary) -> void:
+			_device_done(true, Levers.attempt(s.world, cell, who, {"result": res})))
+		return
+	_device_done(lever, Levers.pull(s.world, cell, s.selected) if lever else Doors.toggle(s.world["grid"], cell, s.selected))
+
+
+func lever_name(obj: Dictionary) -> String:
+	return UiText.name_of(obj["lever"]["verb"]) if obj["lever"].has("verb") else UiText.t("lever_pull")
+
+
+## 장치 미리보기 글 — 판정 장치면 DC·성공률(전투 중이면 행동 1회)까지
+func lever_text(obj: Dictionary) -> String:
+	if not Levers.needs_check(obj):
+		return lever_name(obj)
+	var ck: Dictionary = obj["lever"]["check"]
+	var pv := Interact.preview_check(s.selected, str(ck["ability"]), str(ck["skill"]), int(ck["dc"]))
+	return UiText.t("lever_check_fight" if s.world["turns"].in_combat else "lever_check") % [lever_name(obj), int(ck["dc"]), roundi(pv["chance"] * 100)]
+
+
+func _device_done(lever: bool, r: Dictionary) -> void:
+	if r.get("ok", false) and not r.get("success", true):
+		if s.notify != null:
+			s.notify.push("lever_fail", UiText.t("failure"))
+	elif r.get("ok", false):
 		Sfx.play("unlock" if lever else "door_open")
 		if lever and s.notify != null:
 			for n: String in r.get("notes", []):
@@ -375,6 +405,7 @@ func use_device(cell: Vector2i) -> void:
 		s._notify(r)
 	s.map_view.refresh()
 	s._refresh()
+	s._check_combat()
 
 
 ## 계단·사다리 미리보기 글(전투면 이동력 비용을 붙인다)

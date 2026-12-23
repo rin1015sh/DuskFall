@@ -535,6 +535,47 @@
               "on": {
                 "type": "boolean"
               },
+              "once": {
+                "type": "boolean"
+              },
+              "check": {
+                "type": "object",
+                "additionalProperties": false,
+                "$comment": "판정 장치(levers.gd attempt): 성공해야 켜진다. 전투 중에는 시도마다 행동 1회, 실패해도 다시 가능",
+                "required": [
+                  "ability",
+                  "skill",
+                  "dc"
+                ],
+                "properties": {
+                  "ability": {
+                    "type": "string"
+                  },
+                  "skill": {
+                    "type": "string"
+                  },
+                  "dc": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "verb": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "ko",
+                  "en"
+                ],
+                "properties": {
+                  "ko": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                }
+              },
               "art_off": {
                 "type": "string"
               },
@@ -562,6 +603,9 @@
                       "type": "string"
                     },
                     "light": {
+                      "type": "string"
+                    },
+                    "vanish": {
                       "type": "string"
                     },
                     "count": {

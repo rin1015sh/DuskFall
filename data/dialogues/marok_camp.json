@@ -339,6 +339,10 @@
           "flag": "has_dawn_shard"
         },
         {
+          "type": "give_item",
+          "item": "dawn_shard"
+        },
+        {
           "type": "set_flag",
           "flag": "ashcloak_allied"
         }
