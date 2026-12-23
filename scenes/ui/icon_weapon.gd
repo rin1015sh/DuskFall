@@ -521,9 +521,14 @@ static func club(im: Image, look: Dictionary, f: Dictionary) -> void:
 	var big := float(look.get("width", 1.0)) > 1.1
 	var c := _wood(look)
 	var rr := 4.2 if big else 3.3
+	var body := {}
 	for i in 10:  # 굵어지는 몸통(구간마다 통)
 		var s0 := 6.0 + i * 2.6
-		P.rod(im, W(s0, 0), W(s0 + 3.0, 0), lerpf(1.3, rr, i / 9.0), c)
+		if P.look != "":
+			body.merge(P.rod_cells(W(s0, 0), W(s0 + 3.0, 0), lerpf(1.3, rr, i / 9.0)))  # 한 덩어리로(마디 그늘 없이)
+		else:
+			P.rod(im, W(s0, 0), W(s0 + 3.0, 0), lerpf(1.3, rr, i / 9.0), c)
+	P._fill(im, body, c)
 	P.ellipse(im, W(_len - 2.5, 0).x, W(_len - 2.5, 0).y, rr, rr, c, 1.0)
 	grip(im, 1.5, 7.0, 1.2)
 	var head := str(f.get("head", ""))

@@ -72,6 +72,8 @@
 - 길잡이 지점을 찾으면 화면 알림(EventBus.on_waypoint_found).
 - 아이템 아이콘(2026-12-12): `ui_style.item_icon` → `pixel_icon` = 32×32 도트 아틀라스(assets/icons/items.png + items.json — tools/icon_bake.tscn이 굽는다) 칸의 AtlasTexture.
   아틀라스에 없는 아이템은 실행 중 icon_paint.paint_id로 그리고(새 아이템), 시체(icon_path)·그래도 없는 것은 옛 그림(assets/items, icon_focus 잘라내기). 프로젝트 기본 필터가 nearest라 칸 크기로 늘려도 도트가 선다.
+  명암(2026-12-23): scenes/ui/icon_tone.gd — doll.gdshader와 같은 7단, 쇠(채도 낮은 색)는 하늘·지평선 띠, 테두리는 오른쪽·아래에만 제 색 그늘(`icon_paint.look` "soft"). 이어 붙인 막대(활대·곤봉)는 rod_cells를 모아 _fill 한 번에(마디 그늘 방지).
+  아이템 그림에는 ui_style.icon_material(채도 낮추기)을 씌우지 않는다. 단축 막대 무기 칸도 item_icon.
   그리기(2026-12-12 2차 — 모두 2D): scenes/ui/icon_paint.gd = 엔진(5단 색 계단 ramp — 그늘 차가운 보라·밝은 쪽 따뜻한 흰, 법선 도형 ellipse·rect·rod·poly, 모서리 깎은 판 bevel, 날 능선 ridge, 반짝임 glint, 바깥 외곽선 outline)
   + 갈래 나누기 paint_id(slot_of: weapon·shield → icon_weapon.gd(근접·방패)·icon_ranged.gd(활·석궁 셋·무릿매·채찍·다트·바람총·머스킷·권총), armor·head·hands·feet·cloak → icon_wear.gd, 그 밖 종류 틀 — 물약·두루마리·던지는 것·반지·목걸이, 음식 icon_food.gd).
   구도: 무기·화살 = 한 대각선(축 좌표 s·t — icon_weapon.axis·W, 짧은 무기는 축 0.8배 가운데), 그 밖 = 가운데 26칸·바닥 y≈29. 갑옷 = 가슴·어깨 반신(바탕 갑옷 12종 무늬 LOOK 표 + form 부품), 투구 = 앞모습, 신 = 옆모습 한 켤레, 망토 = 걸린 앞모습.

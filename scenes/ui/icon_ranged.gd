@@ -43,10 +43,15 @@ static func bow(im: Image, look: Dictionary, f: Dictionary) -> void:
 		if not lng or f.get("tips", "") == "recurve":
 			t += 2.2 * pow(absf(fr - 0.5) * 2.0, 6.0)
 		pts.append(Wp.W(0.8 + fr * (Wp._len - 1.6), t))
+	var limb := {}
 	for i in 14:
 		var fr := (i + 0.5) / 14.0
 		var r := lerpf(1.35, 0.75, absf(fr - 0.5) * 2.0)
-		P.rod(im, pts[i], pts[i + 1], r, c)
+		if P.look != "":
+			limb.merge(P.rod_cells(pts[i], pts[i + 1], r))  # 한 덩어리로 칠한다(마디마다 그늘지지 않게)
+		else:
+			P.rod(im, pts[i], pts[i + 1], r, c)
+	P._fill(im, limb, c)
 	P.line(im, pts[0], pts[14], Color("#d8d0bc", 0.95))  # 시위
 	var gc: Vector2 = pts[7]
 	P.rod(im, pts[6], pts[8], 1.6, Wp.GRIP)  # 손잡이

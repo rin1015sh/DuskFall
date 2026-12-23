@@ -21,8 +21,8 @@ const WARM := Color("#fff2d6")
 const FACE := Vector3(0, 0, 1)
 const Tone := preload("res://scenes/ui/icon_tone.gd")
 
-## 명암 방식: "" = 지금(검은 테두리), "clean"·"soft" = 새 캐릭터 명암 시안(icon_tone.gd — tools/icon_bake.gd --look=)
-static var look := ""
+## 명암 방식(2026-12-23 사용자: "soft" 채택): "soft" = 새 캐릭터 명암 + 그늘 쪽에만 옅은 제 색 선, "clean" = 선 없음, "" = 옛 방식(검은 테두리)
+static var look := "soft"
 
 
 static func blank() -> Image:
@@ -69,6 +69,8 @@ static func _fill(im: Image, cells: Dictionary, c: Color, spec := false, edge :=
 		if edge:
 			for o: Vector2i in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
 				if not cells.has(p + o):
+					if look != "" and not cells.has(p - o):
+						break  # 한 줄짜리 가는 선은 둘레가 아니다(활대·지팡이가 점선처럼 끊기지 않게)
 					col = Tone.edge(col, o, c) if look != "" else (r[0] if (o.x > 0 or o.y > 0) else r[1])
 					break
 		_put(im, p.x, p.y, Color(col, c.a))

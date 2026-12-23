@@ -37,7 +37,7 @@ static func all_ids() -> Array:
 
 
 func _run() -> void:
-	Paint.look = _arg("look", "")
+	Paint.look = _arg("look", Paint.look)
 	var ids: Array = all_ids()
 	var only := _arg("only", "")
 	if only != "":

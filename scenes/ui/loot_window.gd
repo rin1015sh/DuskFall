@@ -149,7 +149,6 @@ func _slot(item: String, count: int) -> Control:
 	tr.texture = S.item_icon(item)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tr.material = S.icon_material()
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
 	tr.offset_left = 4

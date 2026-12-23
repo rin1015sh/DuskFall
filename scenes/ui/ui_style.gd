@@ -341,6 +341,7 @@ class CirclePortrait extends Control:
 
 
 ## 아이콘을 차분하게(채도를 낮추고 따뜻한 색을 조금 섞음). dim = 쓸 수 없을 때 더 어둡게.
+## 행동·상태 그림 전용 — 아이템 도트 아이콘에는 쓰지 않는다(색이 죽는다, 2026-12-23).
 static func icon_material(dim: bool = false) -> ShaderMaterial:
 	var sh := Shader.new()
 	sh.code = """shader_type canvas_item;

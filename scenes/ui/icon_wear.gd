@@ -499,7 +499,7 @@ static func hands(im: Image, look: Dictionary) -> void:
 				P.ridge(im, PackedVector2Array([Vector2(11 + i * 4, 14), Vector2(13.5 + i * 4, 14), Vector2(12.2 + i * 4, 9.5)]), Vector2(12 + i * 4, 14), Vector2(12 + i * 4, 9.5), Color("#a8acb4"))
 		"claws":
 			for i in 4:
-				P.line(im, Vector2(11 + i * 3, 6 - [0, 2, 1, -1][i]), Vector2(12 + i * 3, 1 - [0, 2, 1, -1][i]), Color("#2a2228"))
+				P.line(im, Vector2(11 + i * 3, 6 - [0, 2, 1, -1][i]), Vector2(12 + i * 3, 1 - [0, 2, 1, -1][i]), Color("#77707a") if P.look != "" else Color("#2a2228"))
 	if int(form.get("rank", 0)) >= 3:
 		P.ellipse(im, 16, 18, 2, 2, _acc(look), 1.0, true)
 		P.glint(im, 15, 17)

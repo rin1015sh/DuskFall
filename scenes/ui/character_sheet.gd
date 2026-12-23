@@ -534,7 +534,6 @@ func _icon(item: String) -> TextureRect:
 	tr.texture = S.item_icon(item)  # BG3식 정사각형 클로즈업(칼은 손잡이, 갑옷은 목·어깨)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tr.material = S.icon_material()
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return tr
 
