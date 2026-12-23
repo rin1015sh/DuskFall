@@ -110,7 +110,24 @@
       "eye_doll": {
         "white": false
       },
-      "weapon": "spear"
+      "weapon": "spear",
+      "hunch": 10,
+      "anatomy": {
+        "skull": "insect",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "scales",
+          "spines"
+        ],
+        "stance": {
+          "crouch": 24,
+          "splay": 10,
+          "arms": 14,
+          "neck": 14
+        },
+        "tail": "spike"
+      }
     }
   },
   "source": "SRD 5.2.1",

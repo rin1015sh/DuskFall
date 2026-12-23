@@ -116,7 +116,14 @@
       "armor": "chain_mail",
       "helmet": "#4a4c52",
       "weapon": "longsword",
-      "ranged": "longbow"
+      "ranged": "longbow",
+      "anatomy": {
+        "skull": "gaunt",
+        "stance": {
+          "splay": 4,
+          "neck": 6
+        }
+      }
     }
   },
   "source": "SRD 5.2.1",

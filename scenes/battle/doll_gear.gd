@@ -500,6 +500,8 @@ static func _feet(r: Node3D, dm: Dictionary) -> void:
 	var lr: float = dm["lr"]
 	var shin: float = dm["shin"]
 	var ft: Dictionary = look.get("feet_look", {})
+	if (look.get("anatomy", {}) as Dictionary).has("feet"):
+		return  # 짐승 발·발굽(monster_body.feet) — 신을 신기지 않는다
 	if ft.is_empty() and not look.get("boots", false):
 		for sd: String in ["r", "l"]:  # 기본 신(장화 아이템이 없을 때): 발만 덮는 가죽 신
 			r.foot_shape(j["foot_" + sd], SIDES[sd], lr, 0.45, r._mat(Color("#4a3626"), 0, K.LEATHER), r._mat(Color("#231a14"), 0, K.LEATHER))

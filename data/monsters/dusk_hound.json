@@ -78,7 +78,15 @@
         "tail_tilt": -120
       },
       "skin_kind": "fur",
-      "eye_color": "#e05030"
+      "eye_color": "#e05030",
+      "anatomy": {
+        "skull": "canine",
+        "feet": "claw",
+        "tail": "whip",
+        "body": [
+          "bristle"
+        ]
+      }
     }
   },
   "source": "original",

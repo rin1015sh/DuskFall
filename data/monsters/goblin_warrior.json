@@ -103,7 +103,19 @@
       "armor": "leather_armor",
       "weapon": "scimitar",
       "ranged": "shortbow",
-      "offhand": "shield"
+      "offhand": "shield",
+      "hunch": 8,
+      "anatomy": {
+        "skull": "goblin",
+        "feet": "bare",
+        "stance": {
+          "crouch": 18,
+          "splay": 8,
+          "arms": 8,
+          "neck": 12
+        },
+        "weight": "light"
+      }
     }
   },
   "source": "SRD 5.2.1",

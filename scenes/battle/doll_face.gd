@@ -102,13 +102,14 @@ static func place(r: Node3D, anim: String) -> void:
 	var ci := ct.affine_inverse()
 	var vp: Vector2i = r.canvas_px()
 	var half := Vector2(vp) * 0.5
-	var u := maxi(1, roundi(r._k()))  # 큰 생물은 얼굴 도트도 크게
+	var unit := maxi(1, roundi(r._k()))  # 큰 생물은 얼굴 도트도 크게(몬스터 얼굴은 1도트 그대로 더 촘촘히 그린다 — e.u)
 	var b := ci.basis * t.basis.orthonormalized()
 	var upv: Vector3 = b * Vector3.UP
 	var up := Vector2(0, signf(upv.y)) if absf(upv.y) >= absf(upv.x) else Vector2(signf(upv.x), 0)
 	var profile := absf((b * Vector3(0, 0, 1)).x) > 0.9
 	var closed := anim.begins_with("down") or anim.begins_with("hit") or anim in ["rise", "stunned"]
 	for e: Dictionary in r.face:
+		var u := int(e.get("u", unit))
 		var use: String = "closed" if closed and e["sets"].has("closed") else "open"
 		for s: String in e["sets"]:
 			if s != use:

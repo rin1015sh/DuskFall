@@ -68,6 +68,15 @@
       "body_mul": {
         "arm": 1.2,
         "waist": 0.85
+      },
+      "anatomy": {
+        "skull": "shade",
+        "hands": "claw",
+        "feet": "none",
+        "body": [
+          "wraith"
+        ],
+        "weight": "float"
       }
     }
   },

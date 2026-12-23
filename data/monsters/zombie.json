@@ -64,7 +64,19 @@
         "white": false
       },
       "hunch": 15,
-      "arms_forward": true
+      "arms_forward": true,
+      "anatomy": {
+        "skull": "corpse",
+        "feet": "bare",
+        "body": [
+          "wounds"
+        ],
+        "stance": {
+          "crouch": 8,
+          "splay": 5,
+          "neck": 10
+        }
+      }
     }
   },
   "source": "SRD 5.2.1",

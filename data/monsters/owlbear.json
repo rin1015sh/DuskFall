@@ -81,6 +81,22 @@
           1.6,
           1.6
         ]
+      },
+      "anatomy": {
+        "skull": "owl",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "feathers",
+          "mane"
+        ],
+        "stance": {
+          "crouch": 16,
+          "splay": 10,
+          "arms": 16,
+          "neck": 8
+        },
+        "weight": "heavy"
       }
     }
   },

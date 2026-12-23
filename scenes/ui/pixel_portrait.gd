@@ -11,6 +11,7 @@ const Face := preload("res://scenes/ui/portrait/pface.gd")
 const Hair := preload("res://scenes/ui/portrait/phair.gd")
 const Gear := preload("res://scenes/ui/portrait/pgear.gd")
 const Beast := preload("res://scenes/ui/portrait/pbeast.gd")
+const Monster := preload("res://scenes/ui/portrait/pmonster.gd")  # 사람 얼굴이 아닌 몬스터(필드 인형과 같은 anatomy.skull)
 const W := C.N
 const H := C.N
 const REST := ["calm", "smile", "stern", "proud", "wary", "calm"]
@@ -129,6 +130,18 @@ static func paint(lk: Dictionary, seed: int, mood := "") -> Image:
 	if "ribs" in extras:
 		Beast.skull(cv, lk)
 		Gear.head(cv, lk, f)
+		_finish(cv, C._hex(lk.get("tunic"), "#6b5a48"))
+		return cv.image()
+	var mk := Monster.skull(lk)
+	if mk != "":
+		Monster.pose(cv, mk)
+		Gear.cloak(cv, lk, true)
+		Gear.neck(cv, lk, f, skin)
+		Gear.body(cv, lk, skin)
+		Gear.cloak(cv, lk, false)
+		Monster.head(cv, lk, mk)
+		if hs != "":
+			Gear.head(cv, lk, f)
 		_finish(cv, C._hex(lk.get("tunic"), "#6b5a48"))
 		return cv.image()
 	var muzzle := "snout" in extras or "beak" in extras

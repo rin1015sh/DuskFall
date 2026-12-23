@@ -234,6 +234,8 @@ func _on_attack_anim(res: Dictionary) -> void:
 	var atk: Dictionary = res.get("attack", {})
 	if res.get("attacker") == creature:
 		_flush_look()
+		if "force" in _rig:
+			_rig.force = 1.5 if res.get("crit", false) else 1.0
 		if res.get("target") is Node and grid.has_creature(res["target"]):
 			face_toward(grid.cell_of(res["target"]))  # 기회 공격·반격도 목표를 보고 휘두른다
 		if atk.has("spell") and not atk.get("weapon", false):

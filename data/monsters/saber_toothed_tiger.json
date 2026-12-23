@@ -74,7 +74,14 @@
         "tail_tilt": -100
       },
       "skin_kind": "fur",
-      "eye_color": "#d8b030"
+      "eye_color": "#d8b030",
+      "anatomy": {
+        "skull": "feline",
+        "feet": "claw",
+        "body": [
+          "ruff"
+        ]
+      }
     }
   },
   "source": "SRD 5.2.1",

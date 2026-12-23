@@ -89,7 +89,23 @@
       "weapon": "spear",
       "ranged": "longbow",
       "snout_len": 1.8,
-      "hunch": 8
+      "hunch": 14,
+      "anatomy": {
+        "skull": "hyena",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "mane"
+        ],
+        "stance": {
+          "crouch": 18,
+          "splay": 5,
+          "arms": 6,
+          "neck": 16
+        },
+        "weight": "light"
+      },
+      "skin_kind": "fur"
     }
   },
   "source": "SRD 5.2.1",

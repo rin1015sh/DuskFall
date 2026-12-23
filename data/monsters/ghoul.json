@@ -109,7 +109,22 @@
       "eye_doll": {
         "white": false
       },
-      "hunch": 22
+      "hunch": 22,
+      "anatomy": {
+        "skull": "gaunt",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "wounds"
+        ],
+        "stance": {
+          "crouch": 30,
+          "splay": 10,
+          "arms": 14,
+          "neck": 24
+        },
+        "weight": "light"
+      }
     }
   },
   "source": "SRD 5.2.1",

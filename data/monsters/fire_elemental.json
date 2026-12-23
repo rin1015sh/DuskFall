@@ -66,7 +66,10 @@
       "skin": "#d8642a",
       "skin2": "#f0b040",
       "hair": "#f0b040",
-      "eye_color": "#fff0b0"
+      "eye_color": "#fff0b0",
+      "anatomy": {
+        "skull": "flame"
+      }
     }
   },
   "source": "SRD 5.2.1",

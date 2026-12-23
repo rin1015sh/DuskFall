@@ -94,7 +94,23 @@
       "armor": "hide_armor",
       "weapon": "greatclub",
       "ranged": "javelin",
-      "hunch": 8
+      "hunch": 10,
+      "anatomy": {
+        "skull": "brute",
+        "feet": "bare",
+        "hands": "fist",
+        "body": [
+          "belly",
+          "loin"
+        ],
+        "stance": {
+          "crouch": 10,
+          "splay": 12,
+          "arms": 14,
+          "neck": 10
+        },
+        "weight": "heavy"
+      }
     }
   },
   "source": "SRD 5.2.1",

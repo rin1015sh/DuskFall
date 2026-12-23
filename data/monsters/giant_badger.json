@@ -73,7 +73,15 @@
         "neck": 3,
         "neck_tilt": 20
       },
-      "skin_kind": "fur"
+      "skin_kind": "fur",
+      "anatomy": {
+        "skull": "badger",
+        "feet": "claw",
+        "tail": "brush",
+        "body": [
+          "shag"
+        ]
+      }
     }
   },
   "ai": {

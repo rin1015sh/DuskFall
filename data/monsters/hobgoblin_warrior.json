@@ -92,7 +92,14 @@
       "helmet": "#5a5a60",
       "weapon": "longsword",
       "ranged": "longbow",
-      "offhand": "shield"
+      "offhand": "shield",
+      "anatomy": {
+        "skull": "orc",
+        "stance": {
+          "splay": 6,
+          "arms": 4
+        }
+      }
     }
   },
   "source": "SRD 5.2.1",

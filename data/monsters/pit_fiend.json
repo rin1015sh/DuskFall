@@ -159,7 +159,28 @@
       "eye_doll": {
         "white": false
       },
-      "weapon": "mace"
+      "weapon": "mace",
+      "hunch": 4,
+      "anatomy": {
+        "skull": "devil",
+        "horns": "ram",
+        "feet": "hoof",
+        "hands": "claw",
+        "body": [
+          "muscle",
+          "scales",
+          "spines",
+          "loin"
+        ],
+        "stance": {
+          "crouch": 12,
+          "splay": 10,
+          "arms": 10,
+          "neck": 8
+        },
+        "tail": "spade",
+        "weight": "heavy"
+      }
     }
   },
   "source": "SRD 5.2.1",

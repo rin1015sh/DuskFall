@@ -71,7 +71,20 @@
       },
       "eye_color": "#d8b030",
       "tunic": "#5a4a32",
-      "weapon": "dagger"
+      "weapon": "dagger",
+      "hunch": 10,
+      "anatomy": {
+        "skull": "goblin",
+        "feet": "bare",
+        "hands": "claw",
+        "stance": {
+          "crouch": 20,
+          "splay": 8,
+          "arms": 10,
+          "neck": 14
+        },
+        "weight": "light"
+      }
     }
   },
   "source": "SRD 5.2.1",

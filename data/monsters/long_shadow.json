@@ -108,7 +108,20 @@
       "eye_doll": {
         "white": false
       },
-      "hunch": 18
+      "hunch": 18,
+      "anatomy": {
+        "skull": "shade",
+        "hands": "claw",
+        "feet": "none",
+        "body": [
+          "wraith"
+        ],
+        "stance": {
+          "arms": 8,
+          "neck": 12
+        },
+        "weight": "float"
+      }
     }
   },
   "source": "original",

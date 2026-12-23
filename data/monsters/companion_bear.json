@@ -78,7 +78,14 @@
         "neck": 4,
         "neck_tilt": 30
       },
-      "skin_kind": "fur"
+      "skin_kind": "fur",
+      "anatomy": {
+        "skull": "bear",
+        "feet": "claw",
+        "body": [
+          "shag"
+        ]
+      }
     }
   }
 }

@@ -84,7 +84,16 @@
         "tail_tilt": -120
       },
       "skin_kind": "fur",
-      "eye_color": "#e05020"
+      "eye_color": "#e05020",
+      "anatomy": {
+        "skull": "canine",
+        "feet": "claw",
+        "tail": "brush",
+        "body": [
+          "ruff",
+          "bristle"
+        ]
+      }
     }
   },
   "source": "SRD 5.2.1",

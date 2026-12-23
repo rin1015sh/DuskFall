@@ -131,6 +131,14 @@
         "head_r": 0.85,
         "shoulder": 1.15,
         "leg": 1.08
+      },
+      "anatomy": {
+        "skull": "giant",
+        "stance": {
+          "splay": 6,
+          "arms": 6
+        },
+        "weight": "heavy"
       }
     }
   },

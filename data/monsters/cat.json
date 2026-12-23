@@ -73,7 +73,10 @@
         "tail_tilt": -60,
         "neck": 4
       },
-      "skin_kind": "fur"
+      "skin_kind": "fur",
+      "anatomy": {
+        "skull": "feline"
+      }
     }
   },
   "ai": {

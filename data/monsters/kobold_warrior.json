@@ -72,7 +72,24 @@
       "eye_color": "#e8c040",
       "tunic": "#5a4a3a",
       "weapon": "dagger",
-      "snout_len": 1.7
+      "snout_len": 1.7,
+      "hunch": 14,
+      "anatomy": {
+        "skull": "drake",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "spines"
+        ],
+        "stance": {
+          "crouch": 24,
+          "splay": 6,
+          "arms": 8,
+          "neck": 16
+        },
+        "tail": "spike",
+        "weight": "light"
+      }
     }
   },
   "source": "SRD 5.2.1",

@@ -98,7 +98,23 @@
       "tunic": "#4a3a28",
       "armor": "hide_armor",
       "weapon": "light_hammer",
-      "hunch": 6
+      "hunch": 12,
+      "anatomy": {
+        "skull": "shaggy",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "fur"
+        ],
+        "stance": {
+          "crouch": 14,
+          "splay": 8,
+          "arms": 12,
+          "neck": 12
+        },
+        "weight": "heavy"
+      },
+      "skin_kind": "fur"
     }
   },
   "source": "SRD 5.2.1",

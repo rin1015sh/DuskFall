@@ -78,7 +78,12 @@
       },
       "skin_kind": "fur",
       "eye_color": "#8ad0ff",
-      "horn_color": "#2a2a30"
+      "horn_color": "#2a2a30",
+      "anatomy": {
+        "skull": "equine",
+        "feet": "hoof",
+        "tail": "mane"
+      }
     }
   },
   "source": "SRD 5.2.1",

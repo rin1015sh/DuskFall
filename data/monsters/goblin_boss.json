@@ -105,7 +105,21 @@
       "weapon": "scimitar",
       "ranged": "shortbow",
       "offhand": "shield",
-      "outfit_parts": ["fur_mantle"]
+      "outfit_parts": [
+        "fur_mantle"
+      ],
+      "hunch": 4,
+      "anatomy": {
+        "skull": "goblin",
+        "feet": "bare",
+        "stance": {
+          "crouch": 10,
+          "splay": 10,
+          "arms": 12,
+          "neck": 8
+        },
+        "weight": "light"
+      }
     }
   },
   "source": "SRD 5.2.1",

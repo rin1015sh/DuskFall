@@ -115,7 +115,15 @@
       },
       "horn_color": "#d8d4c0",
       "eye_color": "#ffe060",
-      "skin_kind": "leather"
+      "skin_kind": "leather",
+      "anatomy": {
+        "skull": "dragon",
+        "feet": "claw",
+        "tail": "spade",
+        "body": [
+          "scutes"
+        ]
+      }
     }
   },
   "source": "SRD 5.2.1",

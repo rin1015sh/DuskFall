@@ -113,6 +113,14 @@
         "waist": 1.15,
         "arm_r": 1.2,
         "leg_r": 1.15
+      },
+      "anatomy": {
+        "skull": "giant",
+        "stance": {
+          "splay": 8,
+          "arms": 8
+        },
+        "weight": "heavy"
       }
     }
   },

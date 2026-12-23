@@ -100,6 +100,19 @@
           1.6,
           1.0
         ]
+      },
+      "anatomy": {
+        "skull": "block",
+        "feet": "block",
+        "hands": "fist",
+        "body": [
+          "blocks"
+        ],
+        "stance": {
+          "splay": 8,
+          "arms": 10
+        },
+        "weight": "rigid"
       }
     }
   },

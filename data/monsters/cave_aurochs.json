@@ -84,7 +84,16 @@
         "neck_tilt": 25
       },
       "skin_kind": "fur",
-      "horn_color": "#d8cbb0"
+      "horn_color": "#d8cbb0",
+      "anatomy": {
+        "skull": "bovine",
+        "feet": "hoof",
+        "tail": "tuft",
+        "body": [
+          "ruff",
+          "shag"
+        ]
+      }
     }
   },
   "ai": {

@@ -71,7 +71,26 @@
       },
       "tunic": "#3a3428",
       "eye_color": "#e0c040",
-      "hunch": 18
+      "hunch": 24,
+      "bare": true,
+      "horn_color": "#8a8a62",
+      "anatomy": {
+        "skull": "troll",
+        "feet": "claw",
+        "hands": "claw",
+        "body": [
+          "muscle",
+          "spines",
+          "loin"
+        ],
+        "stance": {
+          "crouch": 22,
+          "splay": 8,
+          "arms": 12,
+          "neck": 22
+        },
+        "weight": "heavy"
+      }
     }
   },
   "source": "SRD 5.2.1",

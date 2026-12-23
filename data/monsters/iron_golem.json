@@ -131,6 +131,19 @@
           1.6,
           1.0
         ]
+      },
+      "anatomy": {
+        "skull": "helm",
+        "feet": "block",
+        "hands": "fist",
+        "body": [
+          "plates"
+        ],
+        "stance": {
+          "splay": 8,
+          "arms": 10
+        },
+        "weight": "rigid"
       }
     }
   },

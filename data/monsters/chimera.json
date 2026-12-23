@@ -157,7 +157,15 @@
       "skin_kind": "fur",
       "eye_color": "#e04020",
       "wing_color": "#6a4a32",
-      "horn_color": "#d8cbb0"
+      "horn_color": "#d8cbb0",
+      "anatomy": {
+        "skull": "lion",
+        "feet": "claw",
+        "tail": "tuft",
+        "body": [
+          "shag"
+        ]
+      }
     }
   },
   "source": "SRD 5.2.1",

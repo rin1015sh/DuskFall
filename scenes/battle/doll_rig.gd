@@ -16,6 +16,7 @@ const CONTACT_SHADER := preload("res://scenes/battle/doll_contact.gdshader")
 const Head := preload("res://scenes/battle/doll_head.gd")
 const Face := preload("res://scenes/battle/doll_face.gd")
 const Cloth := preload("res://scenes/battle/doll_cloth.gd")
+const Monster := preload("res://scenes/battle/monster_body.gd")  # 종족별 몸·머리·자세(데이터 art.doll.anatomy)
 ## 고개를 살짝 든다(도) — 위에서 내려다보는 카메라에 얼굴이 옷깃에 묻히지 않게(2026-12-23)
 const HEAD_UP := 13.0
 static var classic_tone := "--doll_tone=classic" in OS.get_cmdline_user_args()
@@ -94,6 +95,7 @@ const BLEND_SEC := 0.12
 const TURN_RATE := 16.0  # 라디안/초
 const GAITS := ["idle", "walk", "run", "sneak"]  # 두손 무기를 세워 드는 동작
 const CALM := ["idle", "walk", "run", "sneak", "stop", "weary", "stunned", "frightened"]  # 한손 무기를 늘어뜨리는 동작
+var force := 1.0  # 공격에 실린 힘(치명타 1.5 — 몬스터 몸짓이 커진다: monster_body.heft·beast_moves)
 var rate := 1.0  # 걷기·달리기 재생 속도(보폭 맞춤 — actor_motion.gait)
 var rest_anim := "idle"  # 한 번 동작이 끝나면 돌아갈 자세(상태 — 넘어짐·기절·공포…)
 var frozen := false  # 굳음(마비·석화·얼음): 자세를 멈춘다
@@ -370,9 +372,10 @@ func _build_body() -> void:
 	tm.height = torso
 	tm.radial_segments = 14
 	tm.rings = 2
-	_mesh(chest, tm, m_skin2, Vector3(0, torso * 0.5, 0), Vector3.ZERO, Vector3(1, 1, depth / sh))
-	_ball(chest, sh, m_skin2, Vector3(0, torso - 0.6, 0), Vector3(1, 0.42, depth / sh))  # 어깨 윗면(위에서 보이는 둥근 어깨)
-	if "ribs" in lk.get("extras", []):
+	if not Monster.hollow(self):
+		_mesh(chest, tm, m_skin2, Vector3(0, torso * 0.5, 0), Vector3.ZERO, Vector3(1, 1, depth / sh))
+		_ball(chest, sh, m_skin2, Vector3(0, torso - 0.6, 0), Vector3(1, 0.42, depth / sh))  # 어깨 윗면(위에서 보이는 둥근 어깨)
+	if "ribs" in lk.get("extras", []) and not Monster.hollow(self):
 		# 갈비뼈(해골): 가슴 앞에 짙은 가로 줄 셋 — 줄 사이 뼈 색이 갈비처럼 읽힌다
 		var m_gap := _mat(skin.darkened(0.55), 4)
 		for i in 3:
@@ -383,7 +386,11 @@ func _build_body() -> void:
 	_ball(neck, ar * 0.95, m_skin, Vector3(0, 0.8, 0))
 	var head := _joint("head", neck, Vector3(0, _d("neck", 2), 0))
 	head.set_meta("rest", Vector3(-deg_to_rad(HEAD_UP), 0, 0))
-	Head.build(self, head, hr, hair, m_skin, m_hair, m_dark)
+	var skull := str(Monster.anatomy(self).get("skull", ""))
+	if skull != "":
+		Monster.Head.build(self, head, hr, skull, skin, hair, sk)
+	else:
+		Head.build(self, head, hr, hair, m_skin, m_hair, m_dark)
 	# 팔: 어깨 → 팔꿈치 → 손 (오른손 = 캐릭터 오른쪽 = -x, 앞 = +z)
 	for side: String in ["r", "l"]:
 		var sx := -1.0 if side == "r" else 1.0
@@ -396,20 +403,28 @@ func _build_body() -> void:
 		_box(hand, Vector3(ar * 1.45, ar * 1.35, ar * 1.25), m_skin, Vector3(0, -0.4, 0.2))
 		_box(hand, Vector3(ar * 1.3, ar * 0.9, ar * 1.1), m_skin2, Vector3(0, -0.4 - ar * 1.0, 0.5), Vector3(-24, 0, 0))
 		_box(hand, Vector3(ar * 0.5, ar * 0.9, ar * 0.55), m_skin, Vector3(-sx * ar * 0.85, -0.3, 0.6), Vector3(0, 0, -sx * 18.0))
+		Monster.hands(self, hand, sx, ar, m_skin)
 		# 다리: 엉덩이 → 무릎 → 발
 		var hip := _joint("hip_" + side, hips, Vector3(sx * waist * 0.5, -0.5, 0))
 		_limb(hip, lr, thigh, m_skin)
 		var knee := _joint("knee_" + side, hip, Vector3(0, -thigh, 0))
 		_limb(knee, lr * 0.85, shin, m_skin)
 		var foot := _joint("foot_" + side, knee, Vector3(0, -shin, 0))
-		foot_shape(foot, sx, lr, 0.0, m_skin, null)
+		if Monster.own_feet(self):
+			Monster.feet(self, foot, sx, lr, m_skin, skin)
+		else:
+			foot_shape(foot, sx, lr, 0.0, m_skin, null)
 	if "tail" in lk.get("extras", []):
 		var tail := _joint("tail", hips, Vector3(0, 0, -depth * 0.8))
 		tail.rotation_degrees = Vector3(55, 0, 0)
-		_limb(tail, 1.0 * float(lk.get("tail_k", 1.0)), 11.0 * float(lk.get("tail_k", 1.0)), _mat(skin.darkened(0.15)))
+		if Monster.anatomy(self).has("tail"):
+			Monster.tail(self, tail, m_skin2)
+		else:
+			_limb(tail, 1.0 * float(lk.get("tail_k", 1.0)), 11.0 * float(lk.get("tail_k", 1.0)), _mat(skin.darkened(0.15)))
 	if "wings" in lk.get("extras", []):  # 악마 날개(등)
 		_build_wings(j["chest"], Vector3(0, torso * 0.8, -depth * 0.7), float(lk.get("wing_span", 22.0)), Color(str(lk.get("wing_color", skin.darkened(0.25).to_html()))), sh * 0.6)
 	_build_gear()
+	Monster.build(self)
 
 
 ## 박쥐 날개 둘(사람 인형 악마도 씀): 관절 wing_r·wing_l — 뼈(앞 가장자리) + 뒤로 늘어진 막(두 장, 끝이 좁게)
@@ -427,11 +442,7 @@ func _build_wings(parent: Node3D, at: Vector3, span: float, col: Color, base_r: 
 		_rest[nm] = rest
 		w.set_meta("rest", rest)
 		w.rotation = rest
-		_mesh(w, _capsule(0.7, span), m_bone, Vector3(sx * span * 0.5, 0, 0), Vector3(0, 0, 90))
-		var chord := span * 0.55
-		# 막: 뼈 아래로 늘어진 판(뼈와 같은 세로 면 — 앞·옆 어디서나 면이 보이게), 끝으로 갈수록 좁게
-		_box(w, Vector3(span * 0.55, chord, 0.5), m_web, Vector3(sx * span * 0.3, -chord * 0.5, 0), Vector3(0, 0, sx * -8.0))
-		_box(w, Vector3(span * 0.45, chord * 0.65, 0.5), m_web, Vector3(sx * span * 0.75, -chord * 0.32, 0), Vector3(0, 0, sx * -14.0))
+		Monster.wing(self, w, sx, span, col)  # 손가락뼈 사이로 파인 막(2026-12-24 — 옛 판자 두 장 대신)
 
 
 func _capsule(r: float, len: float) -> CapsuleMesh:
@@ -595,6 +606,8 @@ func pose(name: String, t: float) -> void:
 	if two and not carry and (name in GAITS or name.begins_with("attack_") or name.begins_with("wa_")) and not name in ["attack_ranged", "attack_crossbow", "attack_sling"]:
 		_ik_arm("l", _rel(j["weapon_r"]) * Vector3(j["weapon_r"].get_meta("grip2")))
 	_posture(name)
+	Monster.stance(self, name)
+	Monster.heft(self, name, tt, length)
 	if not _Bow.draw(self, keys, tt, step):  # 활 시위 당기기(동작 키 draw — 오른손 IK·시위 꺾임·화살)
 		_Weapon.bow_face(self, name)  # 그 밖엔 휜 면이 화면 쪽으로(앞·뒷모습에서 선 하나로 보이지 않게)
 	for id: String in keys:  # 부위 옮기기(서 있기 숨쉬기): 화면 정수 도트만 — 부위 안 도트가 바뀌지 않는다(doll_dots.gd)

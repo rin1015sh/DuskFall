@@ -94,7 +94,15 @@
       },
       "horn_color": "#a84a32",
       "eye_color": "#e0b020",
-      "skin_kind": "leather"
+      "skin_kind": "leather",
+      "anatomy": {
+        "skull": "saurian",
+        "feet": "claw",
+        "tail": "spike",
+        "body": [
+          "crest"
+        ]
+      }
     }
   },
   "ai": {

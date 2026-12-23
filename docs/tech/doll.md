@@ -87,3 +87,15 @@
 - 화면용 그림은 4배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 작은 칸은 `UiStyle.face_tex`(얼굴만). 자를 때는 `region(tex, 도트 자리)`.
 - 그리기는 약 25ms라 작업 스레드에서 하고 다 되면 같은 텍스처에 채운다(헤드리스는 그 자리에서).
 - 옛 그림: `pixel_portrait_classic.gd`(실행 옵션 `--portrait=classic`).
+
+## 몬스터 신체 구조 — art.doll.anatomy (2026-12-24)
+- 사람형은 monster_body.gd(몸·발·손·자세·무게)·monster_head.gd(머리), 짐승은 beast_body.gd(몸·머리)·beast_moves.gd(동작), 초상은 portrait/pmonster.gd. 값이 없으면 사람 몸 그대로.
+- 코드에 몬스터 이름을 적지 않는다. 새 몬스터는 데이터에서 고른다:
+  - `skull` 사람형: goblin·orc·shaggy·hyena·drake·brute·troll·giant·skull·corpse·gaunt·owl·devil(+`horns` up·ram·wide)·insect·helm·block·rock·shade
+  - `skull` 짐승: canine·feline·lion·bear·badger·boar·bovine·equine·dragon·saurian, 소용돌이 몸은 flame·wave
+  - `feet`: bare·claw·hoof·bone·block·none(짐승 기본 paw) — 이 키가 있으면 기본 가죽 신을 신기지 않는다(장화 아이템도 무시). `hands`: claw·fist·bone. `tail`: spike·spade(사람형), brush·tuft·mane·whip·spike·spade(짐승)
+  - `body`: muscle·belly·spines·mane·fur·feathers·bones·plates·blocks·rocks·wraith·wounds·scales·loin / 짐승 ruff·shag·bristle·scutes·crest
+  - `stance`: {crouch 무릎, splay 다리 벌림, arms 팔 벌림, neck 목 내밈}(도). `weight`: light·heavy·rigid·float — 걸음 흔들림·젖힘·버팀·밀림(monster_body.heft)
+- 맞는 순간은 어떤 몸짓이든 0.26초(Vfx.SWING_HIT = beast_moves.HIT_AT). 치명타는 `rig.force` 1.5 → 몸짓이 커지고 짐승은 다른 공격(ALT)으로.
+- 큰 생물 눈·입은 도트를 키우지 않고 더 촘촘한 무늬로(doll_face 도트의 `u` = 1) — 픽셀 밀도를 맞춘다.
+- 확인: `tools/doll_sheet.tscn -- --monsters=a,b --anim=…`, `portrait_sheet.gd -- --rows=monster --ids=a,b`, 전후 비교 docs/art/samples/visual_overhaul/monsters_before_after.png. 테스트 test_monster_anatomy.gd(이름이 틀린 두개골·부위를 잡는다).

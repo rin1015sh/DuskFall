@@ -125,7 +125,27 @@
       "eye_doll": {
         "white": false
       },
-      "weapon": "trident"
+      "weapon": "trident",
+      "hunch": 6,
+      "anatomy": {
+        "skull": "devil",
+        "horns": "up",
+        "feet": "hoof",
+        "hands": "claw",
+        "body": [
+          "muscle",
+          "spines",
+          "loin"
+        ],
+        "stance": {
+          "crouch": 16,
+          "splay": 8,
+          "arms": 8,
+          "neck": 8
+        },
+        "tail": "spade",
+        "weight": "heavy"
+      }
     }
   },
   "source": "SRD 5.2.1",

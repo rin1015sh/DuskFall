@@ -94,7 +94,24 @@
         "leg": 1.05
       },
       "weapon": "greatclub",
-      "skin_kind": "stone"
+      "skin_kind": "stone",
+      "bare": true,
+      "hunch": 6,
+      "anatomy": {
+        "skull": "giant",
+        "feet": "bare",
+        "hands": "fist",
+        "body": [
+          "muscle",
+          "loin"
+        ],
+        "stance": {
+          "splay": 8,
+          "arms": 10,
+          "neck": 6
+        },
+        "weight": "heavy"
+      }
     }
   },
   "source": "SRD 5.2.1",

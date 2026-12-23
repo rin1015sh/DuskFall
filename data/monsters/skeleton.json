@@ -98,7 +98,21 @@
         "white": false
       },
       "weapon": "shortsword",
-      "ranged": "shortbow"
+      "ranged": "shortbow",
+      "anatomy": {
+        "skull": "skull",
+        "feet": "bone",
+        "hands": "bone",
+        "body": [
+          "bones"
+        ],
+        "stance": {
+          "crouch": 6,
+          "splay": 4,
+          "arms": 6,
+          "neck": 6
+        }
+      }
     }
   },
   "source": "SRD 5.2.1",

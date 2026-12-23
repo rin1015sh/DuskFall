@@ -80,7 +80,10 @@
         "tail_tilt": -100
       },
       "skin_kind": "fur",
-      "eye_color": "#c8c040"
+      "eye_color": "#c8c040",
+      "anatomy": {
+        "skull": "feline"
+      }
     }
   },
   "ai": {
