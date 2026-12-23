@@ -45,6 +45,14 @@ func test_dialogue_starts_pick_first_matching_node() -> void:
 	assert_eq(Dialogue.start_node({}, {"start": "x"}), "x", "starts 없으면 start")
 
 
+## 정문(2026-12-23 사용자 결정): 문 양옆은 담 — 잠긴 문을 돌아 들어갈 수 없다
+func test_main_gate_has_no_gap() -> void:
+	var w := _build()
+	for x: int in [79, 80, 81, 83, 84]:
+		assert_true(w["grid"].has_flag(Vector2i(x, 118), "wall"), "정문 옆 (%d, 118)" % x)
+	assert_eq(Quests.object_cell(w, "main_gate"), Vector2i(82, 118), "문은 가운데")
+
+
 func test_abbess_starts_in_office_then_below() -> void:
 	var w := _build()
 	assert_true(_alive(w, "serei"), "원장실의 세레이")

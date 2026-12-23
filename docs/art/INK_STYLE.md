@@ -38,6 +38,7 @@
 1. **맵에 켜기**: 맵 `art`에 `"look": "ink"`. 새 맵은 처음부터 넣는다. 물이 있으면 `"water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7}`.
 2. **재질 더하기**: `tools/art/make_ink_textures.py`에 함수 하나 + 목록 한 줄 → `assets/ink_tex/<키>.png`(256×256, 화면 1도트 = 1도트). 같은 이름이 없으면 옛 재질이 나온다.
 3. **소품 바꾸기**: 키트 시트의 같은 칸·같은 발 자리에 그린다(`make_ink_flora.py` JOBS·`make_ink_ground.py` KIT에 한 줄) — 배치·막힘이 그대로 유지된다. 1도트 = 2×2화소.
+   가구·살림·조명·천막·거리 소품은 `make_ink_props.py`가 옛 시트를 재질별 색표로 다시 칠한다(시트 이름을 SHEETS에). 화면이 키트 색을 한 번 더 데우므로 나무 색은 색표보다 채도를 낮춘다.
 4. **들풀 더하기**: `make_ink_ground.py` meadow() + `map_meadow.gd` GROUPS.
 5. **건물 덧붙이**: `make_ink_dress.py` 그림 + `building_dress.gd` ATLAS 자리.
 6. **모두 다시 굽기**: `python3 tools/art/build_ink.py` → `godot --headless --path . --import`. 난수 씨앗이 고정이라 늘 같은 그림이 나온다. 하나만 고쳤어도 이것으로 굽는다(서로 섞어 쓰는 무늬가 있다).
@@ -51,7 +52,7 @@
 
 ## 6. 아직 옛 그림
 
-눈 덮인 나무·덤불, 보라 불꽃 나무, 종유석·뿌리·버섯(동굴 단계), 얼음, 일부 소품(키트 시트 furniture·city 등은 색만 맞춤), 화면 아래 UI 틀.
+눈 덮인 나무·덤불, 보라 불꽃 나무, 종유석·뿌리·버섯(동굴 단계), 얼음, 흔적·바닥 그림(trace), 화면 아래 UI 틀.
 
 ## 벽 높이 기준(2026-12-23 사용자 지시 — 층고를 높게)
 

@@ -19,7 +19,8 @@ func test_textures() -> void:
 
 func test_sheets_keep_place() -> void:
 	var dir := String(ScreenLook.LOOKS["ink"]["kit_dir"])
-	for s: String in ["flora", "flora_red", "nature"]:
+	for s: String in ["flora", "flora_red", "nature", "furniture", "interior", "inn", "light", "shrine", "structure", "special", "shop", "smithy",
+			"city_life", "city_public", "city", "city_build", "bank", "trap", "wall"]:
 		var a: Texture2D = load(dir.path_join(s + ".webp"))
 		var b: Texture2D = load("res://assets/pixel_kit/%s.webp" % s)
 		assert_eq(a.get_size(), b.get_size(), s + " 시트는 원본과 같은 칸 배치")
