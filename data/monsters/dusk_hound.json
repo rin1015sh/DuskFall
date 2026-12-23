@@ -1,0 +1,115 @@
+{
+  "schema": "monster_v1",
+  "id": "dusk_hound",
+  "name": {
+    "ko": "황혼 사냥개",
+    "en": "Dusk Hound"
+  },
+  "size": "medium",
+  "creature_type": "fiend",
+  "cr": 3,
+  "xp": 700,
+  "level": 5,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 15,
+  "hp": 58,
+  "speed_tiles": 10,
+  "abilities": {
+    "str": 17,
+    "dex": 12,
+    "con": 14,
+    "int": 6,
+    "wis": 13,
+    "cha": 6
+  },
+  "saves": {
+    "str": 3,
+    "dex": 1,
+    "con": 2,
+    "int": -2,
+    "wis": 1,
+    "cha": -2
+  },
+  "actions": [
+    {
+      "id": "bite",
+      "name": {
+        "ko": "물기",
+        "en": "Bite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+3",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "1d6",
+          "damage_type": "necrotic"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 120,
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/blood_blade_wolf.webp",
+    "doll": {
+      "body": "quad",
+      "skin": "#26242a",
+      "skin2": "#3a3640",
+      "hair": "#141218",
+      "extras": [
+        "ears_pointed",
+        "mane",
+        "fangs"
+      ],
+      "shape": {
+        "len": 20,
+        "girth": 5,
+        "leg": 12,
+        "head_r": 4.3,
+        "snout": 4.5,
+        "tail": 11,
+        "tail_tilt": -120
+      },
+      "skin_kind": "fur",
+      "eye_color": "#e05030"
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "skills": {
+    "perception": 5
+  },
+  "traits": [
+    {
+      "id": "pack_tactics",
+      "name": {
+        "ko": "무리 전술",
+        "en": "Pack Tactics"
+      }
+    }
+  ],
+  "ai": {
+    "style": "melee",
+    "role": "assassin"
+  },
+  "notes_ko": "자체 몬스터(황혼낙하 2막 — 해시계탑 종소리에 몰려오는 사냥개). 바탕 SRD 지옥 사냥개(CR 3 — HP 58·AC 15·물기 2회·숨결), 불 대신 사령.",
+  "resistances": [],
+  "immunities": [
+    "necrotic"
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "bite"
+    ]
+  }
+}

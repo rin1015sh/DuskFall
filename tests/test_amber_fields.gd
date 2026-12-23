@@ -109,3 +109,19 @@ func test_feran_waits_and_dawn_shard_is_an_item() -> void:
 			load("res://scripts/rules/interact.gd").examine(w, hero, ex, {"result": {"success": true}})
 	assert_eq(load("res://scripts/rules/interact.gd").count(w, "dawn_shard"), 1)
 	assert_true(w["dialogue_tags"].has("has_dawn_shard"), "리네 앞 선택지도 열린다")
+
+
+## 왕도 매복 [2-18]: 앞선 선택에 따라 한 무리만 선다. 한 무리를 물리친 뒤 이야기가 바뀌어도 둘째 매복은 없다.
+func test_royal_road_ambush_follows_choices() -> void:
+	var groups := func(flags: Dictionary) -> Array:
+		var out := {}
+		for n: String in _names(_built(flags)):
+			if n.begins_with("rr_"):
+				out[n.get_slice("_", 1)] = int(out.get(n.get_slice("_", 1), 0)) + 1
+		return [out.keys(), out.values()]
+	assert_eq(groups.call({}), [["hound"], [3]])
+	assert_eq(groups.call({"house_kept_freed": true, "ashcloak_slain": true}), [["house"], [5]], "저녁의 집이 먼저")
+	assert_eq(groups.call({"ashcloak_slain": true}), [["ashcloak"], [6]])
+	assert_eq(groups.call({"ashcloak_slain": true, "seen_ashcloak_hunt": true}), [["hound"], [3]], "협곡에서 이미 만났으면 사냥개")
+	assert_eq(groups.call({"ashcloak_slain": true, "marok_forgave": true}), [["hound"], [3]], "용서받았으면 사냥개")
+	assert_eq(groups.call({"rr_hounds_done": true, "house_kept_freed": true}), [[], []], "둘째 매복은 없다")

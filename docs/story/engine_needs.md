@@ -106,7 +106,7 @@
 | 사이라 벨 | 2 | bandit_captain | 1 — `sayra_bell` 만듦(12-18) |
 | 늘어진 그림자 | 1/2~2 | ghoul + 은신, 빛에 약함 | 1~3 — 1/2판 `long_shadow` 만듦(12-18, 능력 태그 light_sensitivity) |
 | 호박 망령 | 2~4 | zombie / wight — 그림자 구역에서만 움직임 | 1~3 — 1막판 `amber_wraith` 만듦(12-18, CR 2, 능력 태그 light_bound). 함께: `commoner`(SRD 평민)·`vartan_guard`·`odric_vartan` |
-| 황혼 물든 마법사 / 궁정 마법사 | 3~5 / 6~7 | priest·cultist_fanatic — 같은 주문 반복 AI | 2~3 |
+| 황혼 물든 마법사 / 궁정 마법사 | 3~5 / 6~7 | priest·cultist_fanatic — 같은 주문 반복 AI | 2~3 — CR 3판 `dusk_mage` 만듦(12-23), 함께 `dusk_hound`(황혼 사냥개 CR 3) |
 | 부원장 오스렐 | 6 | 위저드 | 2 |
 | 세레이 담 | 5 | priest | 2 |
 | 재망토 단장 마로크 | 7 | bandit_captain + 팔라딘 주문 | 2 — `marok_els` 만듦(12-18, SRD 기사 바탕 공격 2회(시뮬로 3 → 2)·광휘·HP 110, 주문 없음) |

@@ -3797,6 +3797,404 @@
     1,
     -1
    ]
+  },
+  {
+   "id": "rr_house_0",
+   "cell": [
+    133,
+    76
+   ],
+   "monster": "dusk_mage",
+   "faction": "house_revenge",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "house_kept_freed",
+    "!rr_ashcloak_done",
+    "!rr_hounds_done"
+   ],
+   "story_id": "rr_house_0",
+   "death_flags": [
+    "rr_house_done"
+   ]
+  },
+  {
+   "id": "rr_house_1",
+   "cell": [
+    135,
+    80
+   ],
+   "monster": "dusk_mage",
+   "faction": "house_revenge",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "house_kept_freed",
+    "!rr_ashcloak_done",
+    "!rr_hounds_done"
+   ]
+  },
+  {
+   "id": "rr_house_2",
+   "cell": [
+    137,
+    75
+   ],
+   "monster": "dusk_mage",
+   "faction": "house_revenge",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "house_kept_freed",
+    "!rr_ashcloak_done",
+    "!rr_hounds_done"
+   ]
+  },
+  {
+   "id": "rr_house_3",
+   "cell": [
+    139,
+    78
+   ],
+   "monster": "priest",
+   "faction": "house_revenge",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "house_kept_freed",
+    "!rr_ashcloak_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "저녁의 집 수사",
+    "en": "Brother of the House"
+   }
+  },
+  {
+   "id": "rr_house_4",
+   "cell": [
+    130,
+    80
+   ],
+   "monster": "priest_acolyte",
+   "faction": "house_revenge",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "house_kept_freed",
+    "!rr_ashcloak_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "저녁의 집 수사",
+    "en": "Brother of the House"
+   }
+  },
+  {
+   "id": "rr_ashcloak_0",
+   "cell": [
+    133,
+    76
+   ],
+   "monster": "ashcloak_veteran",
+   "faction": "ashcloak_hunt",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "ashcloak_slain",
+    "!seen_ashcloak_hunt",
+    "!marok_forgave",
+    "!rr_house_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "재망토 복수조",
+    "en": "Ashcloak Avenger"
+   },
+   "story_id": "rr_ashcloak_0",
+   "death_flags": [
+    "rr_ashcloak_done"
+   ]
+  },
+  {
+   "id": "rr_ashcloak_1",
+   "cell": [
+    135,
+    80
+   ],
+   "monster": "ashcloak_veteran",
+   "faction": "ashcloak_hunt",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "ashcloak_slain",
+    "!seen_ashcloak_hunt",
+    "!marok_forgave",
+    "!rr_house_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "재망토 복수조",
+    "en": "Ashcloak Avenger"
+   }
+  },
+  {
+   "id": "rr_ashcloak_2",
+   "cell": [
+    137,
+    75
+   ],
+   "monster": "ashcloak_veteran",
+   "faction": "ashcloak_hunt",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "ashcloak_slain",
+    "!seen_ashcloak_hunt",
+    "!marok_forgave",
+    "!rr_house_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "재망토 복수조",
+    "en": "Ashcloak Avenger"
+   }
+  },
+  {
+   "id": "rr_ashcloak_3",
+   "cell": [
+    139,
+    78
+   ],
+   "monster": "ashcloak_veteran",
+   "faction": "ashcloak_hunt",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "ashcloak_slain",
+    "!seen_ashcloak_hunt",
+    "!marok_forgave",
+    "!rr_house_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "재망토 복수조",
+    "en": "Ashcloak Avenger"
+   }
+  },
+  {
+   "id": "rr_ashcloak_4",
+   "cell": [
+    130,
+    80
+   ],
+   "monster": "ashcloak_veteran",
+   "faction": "ashcloak_hunt",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "ashcloak_slain",
+    "!seen_ashcloak_hunt",
+    "!marok_forgave",
+    "!rr_house_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "재망토 복수조",
+    "en": "Ashcloak Avenger"
+   }
+  },
+  {
+   "id": "rr_ashcloak_5",
+   "cell": [
+    134,
+    70
+   ],
+   "monster": "ashcloak_veteran",
+   "faction": "ashcloak_hunt",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "ashcloak_slain",
+    "!seen_ashcloak_hunt",
+    "!marok_forgave",
+    "!rr_house_done",
+    "!rr_hounds_done"
+   ],
+   "name": {
+    "ko": "재망토 복수조",
+    "en": "Ashcloak Avenger"
+   }
+  },
+  {
+   "id": "rr_hound_0",
+   "cell": [
+    133,
+    76
+   ],
+   "monster": "dusk_hound",
+   "faction": "dusk_pack",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "!rr_house_done",
+    "!rr_ashcloak_done",
+    "!ashcloak_slain"
+   ],
+   "story_id": "rr_hound_0",
+   "death_flags": [
+    "rr_hounds_done"
+   ]
+  },
+  {
+   "id": "rr_hound_1",
+   "cell": [
+    135,
+    80
+   ],
+   "monster": "dusk_hound",
+   "faction": "dusk_pack",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "!rr_house_done",
+    "!rr_ashcloak_done",
+    "!ashcloak_slain"
+   ]
+  },
+  {
+   "id": "rr_hound_2",
+   "cell": [
+    137,
+    75
+   ],
+   "monster": "dusk_hound",
+   "faction": "dusk_pack",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "!rr_house_done",
+    "!rr_ashcloak_done",
+    "!ashcloak_slain"
+   ]
+  },
+  {
+   "id": "rr_hound_late_0",
+   "cell": [
+    133,
+    76
+   ],
+   "monster": "dusk_hound",
+   "faction": "dusk_pack",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "!rr_house_done",
+    "!rr_ashcloak_done",
+    "ashcloak_slain",
+    "seen_ashcloak_hunt|marok_forgave"
+   ],
+   "story_id": "rr_hound_late_0",
+   "death_flags": [
+    "rr_hounds_done"
+   ]
+  },
+  {
+   "id": "rr_hound_late_1",
+   "cell": [
+    135,
+    80
+   ],
+   "monster": "dusk_hound",
+   "faction": "dusk_pack",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "!rr_house_done",
+    "!rr_ashcloak_done",
+    "ashcloak_slain",
+    "seen_ashcloak_hunt|marok_forgave"
+   ]
+  },
+  {
+   "id": "rr_hound_late_2",
+   "cell": [
+    137,
+    75
+   ],
+   "monster": "dusk_hound",
+   "faction": "dusk_pack",
+   "facing": [
+    -1,
+    0
+   ],
+   "ambush": true,
+   "when": [
+    "!house_kept_freed",
+    "!rr_house_done",
+    "!rr_ashcloak_done",
+    "ashcloak_slain",
+    "seen_ashcloak_hunt|marok_forgave"
+   ]
   }
  ],
  "waypoints": [
@@ -10118,6 +10516,10 @@
   },
   {
    "zone": "lamps",
+   "step": "combat_close_major"
+  },
+  {
+   "zone": "royal_road",
    "step": "combat_close_major"
   }
  ],
