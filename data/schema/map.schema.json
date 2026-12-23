@@ -983,10 +983,7 @@
             "properties": {
               "build": {
                 "type": "object",
-                "description": "추천 빌드에서 이 사람만 다른 것(이야기 속 종족 — 룰북 6단계). 클래스 기본값 위에 덮는다",
-                "required": [
-                  "species"
-                ],
+                "description": "추천 빌드에서 이 사람만 다른 것(이야기 속 종족·출신 — 룰북 6단계). 클래스 기본값 위에 덮는다",
                 "additionalProperties": false,
                 "properties": {
                   "species": {
@@ -997,6 +994,15 @@
                   },
                   "species_skill": {
                     "type": "string"
+                  },
+                  "background": {
+                    "type": "string"
+                  },
+                  "skills": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   },
                   "astral_knowledge": {
                     "type": "string"

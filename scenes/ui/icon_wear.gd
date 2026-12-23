@@ -200,6 +200,9 @@ static func _chain(im: Image, cells: Dictionary, c: Color, rings := false) -> vo
 				P.px(im, p.x, p.y, r[4])
 			elif p.y % 3 == 1 and p.x % 3 == 1:
 				P.px(im, p.x, p.y, r[0])
+		elif P.look != "":  # 새 명암: 고리 줄 — 바탕 명암 위에 두 줄마다 반 고리씩 어긋난 그늘(바둑판 없음)
+			if p.y % 3 == 0:
+				P.px(im, p.x, p.y, P.Tone.mul(im.get_pixelv(p), 0.62 if (p.x + int(p.y / 3) * 2) % 4 < 2 else 0.84))
 		elif k == 0:
 			var lit := P.light_of(cells[p]) > 0.4
 			P.px(im, p.x, p.y, r[3] if lit else r[2])

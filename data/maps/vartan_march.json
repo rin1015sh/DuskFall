@@ -1873,6 +1873,7 @@
    "dialogue": "recruit_leonic",
    "companion": {
     "class": "warlock",
+    "build": {"background": "noble"},
     "name": {
      "ko": "레오닉 바르탄",
      "en": "Leonic Vartan"
@@ -1915,6 +1916,7 @@
    "dialogue": "recruit_tis_camp",
    "companion": {
     "class": "rogue",
+    "build": {"background": "charlatan", "skills": ["acrobatics", "perception", "investigation", "stealth"]},
     "name": {
      "ko": "티스 마르로우",
      "en": "Tis Marlowe"
@@ -2409,7 +2411,7 @@
    "dialogue": "iren_tithe",
    "companion": {
     "class": "paladin",
-    "build": {"species": "astran", "astral_knowledge": "cha"},
+    "build": {"species": "astran", "astral_knowledge": "cha", "background": "outlander", "skills": ["insight", "religion"]},
     "name": {
      "ko": "이렌 콜",
      "en": "Sir Iren Kol"

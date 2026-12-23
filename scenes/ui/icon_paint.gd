@@ -19,6 +19,10 @@ const INK := Color("#160f14")
 const SHADE := Color("#241a34")
 const WARM := Color("#fff2d6")
 const FACE := Vector3(0, 0, 1)
+const Tone := preload("res://scenes/ui/icon_tone.gd")
+
+## 명암 방식: "" = 지금(검은 테두리), "clean"·"soft" = 새 캐릭터 명암 시안(icon_tone.gd — tools/icon_bake.gd --look=)
+static var look := ""
 
 
 static func blank() -> Image:
@@ -29,6 +33,8 @@ static func blank() -> Image:
 
 ## 색 계단(어두움 → 밝음): 그늘은 차가운 보라 쪽, 밝은 쪽은 따뜻한 흰 쪽
 static func ramp(c: Color) -> Array:
+	if look != "":
+		return Tone.ramp(c)
 	return [c.darkened(0.62).lerp(SHADE, 0.38), c.darkened(0.34).lerp(SHADE, 0.16), c,
 		c.lightened(0.28).lerp(WARM, 0.12), c.lightened(0.62).lerp(WARM, 0.4)]
 
@@ -39,6 +45,8 @@ static func light_of(n: Vector3) -> float:
 
 ## 법선 → 계단 칸. 평면(0,0,1) = 바탕 색, 빛을 마주 보면 밝게, 등지면 그늘
 static func tone(n: Vector3, c: Color, spec := false) -> Color:
+	if look != "":
+		return Tone.tone(n, c, spec)
 	var d := light_of(n)
 	var r := ramp(c)
 	var i := 0 if d < -0.15 else (1 if d < 0.3 else (2 if d < 0.66 else (3 if d < 0.9 or not spec else 4)))
@@ -61,7 +69,7 @@ static func _fill(im: Image, cells: Dictionary, c: Color, spec := false, edge :=
 		if edge:
 			for o: Vector2i in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
 				if not cells.has(p + o):
-					col = r[0] if (o.x > 0 or o.y > 0) else r[1]
+					col = Tone.edge(col, o, c) if look != "" else (r[0] if (o.x > 0 or o.y > 0) else r[1])
 					break
 		_put(im, p.x, p.y, Color(col, c.a))
 
@@ -219,6 +227,9 @@ static func hole(im: Image, cx: float, cy: float, rx: float, ry: float) -> void:
 
 ## 바깥 외곽선: 빈 칸 중 옆에 그림이 있으면 그 그림 색의 아주 짙은 단(선택 외곽선 — 검정 한 색보다 부드럽게)
 static func outline(im: Image) -> void:
+	if look != "":
+		Tone.outline(im, look)
+		return
 	var src := im.duplicate() as Image
 	for y in N:
 		for x in N:
@@ -255,15 +266,15 @@ static func slot_of(id: String) -> String:
 static func paint_id(id: String) -> Image:
 	var slot := slot_of(id)
 	if slot != "":
-		var look := Cutout.item_look(id)
-		if not look.is_empty():
+		var lk := Cutout.item_look(id)
+		if not lk.is_empty():
 			var im := blank()
 			if slot == "weapon":
-				Weapon.weapon(im, look)
+				Weapon.weapon(im, lk)
 			elif slot == "shield":
-				Weapon.shield(im, look)
+				Weapon.shield(im, lk)
 			else:
-				Wear.paint(im, look, slot)
+				Wear.paint(im, lk, slot)
 			outline(im)
 			return im
 	return paint(Eq.entry(id))
@@ -412,6 +423,9 @@ static func vessel(im: Image, body: Dictionary, level: int, liq: Color) -> void:
 		var col: Color
 		if rim:
 			col = gr[3] if d > 0.55 else (gr[2] if d > 0.1 else gr[1])
+		elif look != "" and p.y > level:  # 새 명암: 빛이 액체를 지나 오른쪽 아래에 둥글게 모인다
+			var g := Vector2(n.x - 0.3, n.y - 0.42).length()
+			col = lr[3] if g < 0.3 else (lr[2] if g < 0.68 else (lr[2].lerp(lr[1], 0.55) if g < 1.0 else lr[1]))
 		elif p.y > level:
 			col = lr[3] if d > 0.72 else (lr[2] if d > 0.3 else lr[1])
 			if n.x > 0.4 and n.y > 0.15:

@@ -6,6 +6,12 @@
 
 ## 2026-12-23
 
+### 동료 출신 배경을 이야기에 맞춤 · 아이템 아이콘 시안
+- 무엇: 티스·레오닉·이렌·사이라의 배경과 클래스 기술. 아이콘은 새 캐릭터 명암(icon_tone.gd)으로 그리는 시안 2가지 — 게임 아이콘(assets/icons)은 아직 그대로.
+- 왜: 사용자 결정('ㄱㄱ'). 결정 기록 rules/changes/6_character.md.
+- 확인: test_companion_species 3. 시안 docs/art/samples/icon_lab/compare.png(`icon_bake.tscn -- --look=clean|soft --only=… --preview=…`).
+- 남은 것: 시안 고르면 아틀라스 전체 다시 굽기(933종 훑어보기 포함).
+
 ### 동료 종족을 이야기에 맞춤 · 캐릭터 외곽선 빼기 · 캐릭터가 받는 빛 줄이기
 - 무엇: 브루나·오르소·이렌·사이라의 규칙 종족(맵 companion.build). 캐릭터·몬스터 둘레 검은 선 뺌(창 속 인형도), 등불·주문 빛을 캐릭터에만 0.38배.
 - 왜: 사용자 결정·지적. 결정 기록 rules/changes/6_character.md, ART_DIRECTION 4절.

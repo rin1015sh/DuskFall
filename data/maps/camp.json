@@ -156,7 +156,7 @@
       "dialogue": "recruit_sayra",
       "companion": {
         "class": "ranger",
-        "build": {"species": "half_elf", "lineage": "half_elf_wood"},
+        "build": {"species": "half_elf", "lineage": "half_elf_wood", "background": "urchin", "skills": ["perception", "survival", "athletics"]},
         "name": {
           "ko": "사이라 벨",
           "en": "Sayra Bell"

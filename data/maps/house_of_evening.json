@@ -2791,7 +2791,7 @@
    "dialogue": "iren_shelter_guard",
    "companion": {
     "class": "paladin",
-    "build": {"species": "astran", "astral_knowledge": "cha"},
+    "build": {"species": "astran", "astral_knowledge": "cha", "background": "outlander", "skills": ["insight", "religion"]},
     "name": {
      "ko": "이렌 콜",
      "en": "Sir Iren Kol"
@@ -2827,7 +2827,7 @@
    "dialogue": "iren_hospice",
    "companion": {
     "class": "paladin",
-    "build": {"species": "astran", "astral_knowledge": "cha"},
+    "build": {"species": "astran", "astral_knowledge": "cha", "background": "outlander", "skills": ["insight", "religion"]},
     "name": {
      "ko": "이렌 콜",
      "en": "Sir Iren Kol"

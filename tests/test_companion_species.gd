@@ -55,3 +55,26 @@ func test_species_traits_apply() -> void:
 	assert_true(iren.skill_bonuses.has("intimidation"), "이렌 — 별계의 지식(매력)")
 	var sayra: Node = own(Builder.build(WB.companion_spec(comps["sayra"], 5))["creature"])
 	assert_true(sayra.has_cap("immune_magic_sleep"), "사이라 — 요정 혈통")
+
+
+## 출신 배경도 이야기대로(2026-12-23). 기술이 겹쳐 버려지지 않는다: 배경 2 + 클래스 기술이 모두 다른 기술
+const BACKGROUND := {"torvan": "soldier", "tis": "charlatan", "isern": "sage", "bruna": "acolyte", "leonic": "noble",
+	"iren": "outlander", "sayra": "urchin", "orso": "criminal"}
+
+
+func test_background_matches_story() -> void:
+	var seen := {}
+	for e: Array in _companions():
+		var id := str(e[1]).get_slice("_", 0)
+		if not BACKGROUND.has(id):
+			continue
+		var spec := WB.companion_spec(e[2], 5)
+		assert_eq(str(spec["background"]), BACKGROUND[id], "%s %s" % [e[0], e[1]])
+		if (e[2].get("build", {}) as Dictionary).has("skills"):
+			for sk: String in RulesDB.get_entry("background", spec["background"])["skills"]:
+				assert_false(sk in spec["skills"], "%s %s 겹침" % [id, sk])
+		var c: Node = own(Builder.build(spec)["creature"])
+		for sk: String in spec.get("expertise", []):
+			assert_true(c.skill_bonuses.has(sk), "%s 전문화 %s는 숙련 위에" % [id, sk])
+		seen[id] = true
+	assert_eq(seen.size(), 8, "동료 여덟 모두")

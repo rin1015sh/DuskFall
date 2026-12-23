@@ -3657,6 +3657,7 @@
    "dialogue": "recruit_tis",
    "companion": {
     "class": "rogue",
+    "build": {"background": "charlatan", "skills": ["acrobatics", "perception", "investigation", "stealth"]},
     "name": {
      "ko": "티스 마르로우",
      "en": "Tis Marlowe"
