@@ -21,6 +21,7 @@ const LOOKS := {
 		"cast_tint": Vector3(0.09, 0.085, 0.05),
 		"cast_k": 0.8,
 		"cast_len": 0.62,
+		"dark_ease": 0.62,
 		"kit_tone": Vector4(1.04, 0.74, 1.3, 0.55),
 		"post": {"pull_k": 0.0, "snap_k": 0.0, "contrast": 1.06, "saturation": 0.82, "exposure": 1.3, "split_k": 0.15, "bloom_k": 0.25},
 		"light": {"shade": Vector3(0.7, 0.72, 0.62), "shade_ao": Vector3(0.5, 0.48, 0.42), "bounce_tint": Vector3(0.78, 0.7, 0.55),
@@ -61,6 +62,7 @@ static func apply_static(look: Dictionary) -> void:
 	var k3 := preload("res://scenes/kit/kit3d.gd")
 	k3.cast_tint = look.get("cast_tint", k3.CAST_TINT)
 	k3.cast_k = float(look.get("cast_k", 1.0))
+	preload("res://scenes/battle/light_field.gd").dark_ease = float(look.get("dark_ease", 0.0))
 	k3.cast_len_k = float(look.get("cast_len", 1.0))
 
 

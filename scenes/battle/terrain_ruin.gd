@@ -12,6 +12,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 const V := preload("res://scenes/battle/view3d.gd")
 const Contour := preload("res://scenes/battle/ruin_contour.gd")
 const Meadow := preload("res://scenes/battle/map_meadow.gd")
+const Cave := preload("res://scenes/battle/map_cave.gd")  # 동굴 구역(맵 art.caves)
 const TEX_DIR := "res://assets/ruin_tex/"
 static var tex_dir := ""  # 화면 마감이 정한 재질 폴더(screen_look tex_dir — 없는 그림은 TEX_DIR)
 const S := 3
@@ -71,7 +72,7 @@ func _init(host) -> void:
 ## 재질 키 목록(맵이 만들 재질) — 윗면·섞임판·절벽·계단·담쟁이
 static func mat_keys() -> Array[String]:
 	var out: Array[String] = []
-	for k: String in TOP_KEYS:
+	for k: String in TOP_KEYS + (["cave"] if tex_dir != "" else []):
 		out.append(k)
 		out.append(k + "_blend")
 	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern", "iron"])
@@ -213,6 +214,8 @@ func top_key(c: Vector2i) -> String:
 		k = "grass"
 	elif mv.bld_b != null and mv.bld_b.floor_key(c) != "":
 		k = mv.bld_b.floor_key(c)
+	elif grid.has_flag(c, "wall") and Cave.at(mv, c):
+		k = "rock_top"  # 굴 안 바위 기둥 위에는 이끼·풀이 없다
 	elif grid.has_flag(c, "wall"):
 		k = "moss" if is_rock(c) and int(_rock_d[c]) >= 2 else "rock_top"
 	else:
@@ -220,7 +223,7 @@ func top_key(c: Vector2i) -> String:
 		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
 		if k == "":
 			k = "grass" if fid.contains("grass") or fid.contains("meadow") else ("dirt" if fid.contains("dirt") or fid.contains("mud") else "flag")
-		k = _varied(c, k)
+		k = "cave" if Cave.at(mv, c) and not k in BUILT else _varied(c, k)
 	_key_memo[c] = k
 	return k
 
@@ -373,7 +376,7 @@ func _wall_top(c: Vector2i, hc: float) -> void:
 
 ## 재질 겹 순서: 위 겹(큰 수)만 맞닿은 변에서 덩이 모양으로 사라지고 아래 겹이 밑에서 이어진다 — 둘 다 사라지면
 ## 서로 밑깔개가 칸 경계에서 곧은 줄로 맞물렸다(2026-12-20)
-const LAYER_RANK := {"grass": 0, "sand": 0, "grass_dry": 1, "moss": 2, "furrow": 2, "dirt": 3, "gravel_road": 3, "rock_top": 4, "cobble": 5, "flag": 6, "paver": 6, "mosaic": 7, "floorboard": -1}  # 마루는 밖 흙이 문지방을 넘어 들어온다
+const LAYER_RANK := {"grass": 0, "sand": 0, "grass_dry": 1, "moss": 2, "furrow": 2, "dirt": 3, "gravel_road": 3, "rock_top": 4, "cave": 1, "cobble": 5, "flag": 6, "paver": 6, "mosaic": 7, "floorboard": -1}  # 마루는 밖 흙이 문지방을 넘어 들어온다
 
 
 static func _rank(k: String) -> int:

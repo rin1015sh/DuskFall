@@ -223,6 +223,14 @@ static func _stub(m, n: Node3D, down: bool) -> void:
 		st.visible = down
 
 
+## 바위를 괸 버팀목(부수면 on_break roll로 이웃 바위가 구른다): 바위보다 한 칸 뒤라 온 크기로 그리면 바위에 꽂힌 표지판처럼 보인다 — 짧게, 바위 옆으로
+const WEDGE_K := 0.6
+const WEDGE_X := -0.4
+
+static func wedge(obj: Dictionary) -> bool:
+	return (obj.get("on_break", []) as Array).any(func(e: Variant) -> bool: return e is Dictionary and (e as Dictionary).has("roll"))
+
+
 # ── 매단 물건 ───────────────────────────────────────
 ## 줄(위로 ROPE만큼, 끝은 어둠으로 사라짐)과 바닥 그늘. n의 발 = 매단 자리 바로 밑 바닥.
 const ROPE := 2.2

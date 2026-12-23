@@ -16,6 +16,10 @@ const HELD_H := 1.25
 const FIXED_H := 0.8
 
 
+## 어둠 덜기(화면 마감 screen_look dark_ease, 0 = 그대로): 어두운 칸을 덜 검게 그린다 — 규칙 빛 단계는 그대로, 굴 안 모양이 눈에 들어오게
+static var dark_ease := 0.0
+
+
 ## 칸 c의 그림 어둠(0 = 밝음 ~ 0.82 = 어둠). lv = 규칙 빛 단계(구름이 빛을 막으면 어둠 그대로).
 static func dark_of(grid: Node, c: Vector2i, lv: int) -> float:
 	var base: float = V.DARK_ALPHA[clampi(grid.base_light(c), 0, 2)]
@@ -40,7 +44,7 @@ static func dark_of(grid: Node, c: Vector2i, lv: int) -> float:
 			best = clampf(best, 0.3, maxf(0.72, base * 0.9))
 		_:
 			best = maxf(best, 0.7)
-	return best
+	return best - maxf(0.0, best - 0.4) * dark_ease
 
 
 ## 광원 빛 세기 0~1: 밝음 반지름 안은 거의 다 밝고, 그 밖은 끝까지 부드럽게 사라진다(끊긴 띠 없음).

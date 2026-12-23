@@ -1300,6 +1300,8 @@
   ],
   "source": "original",
   "art": {
+    "look": "ink",
+    "caves": [[13, 1, 18, 12]],
     "ruin_walls": "rock",
     "wall": "stone",
     "wall_top": "a",
@@ -2038,8 +2040,8 @@
     "air": {"motes": [["dust", 2], ["leaf", 1]], "density": 0.6, "haze": 0.04},
     "terrain": "ruin",
     "water": {
-      "col": "#4f8a7c",
-      "deep": "#1d4246",
+      "col": "#5f8069",
+      "deep": "#2a4540",
       "k": 0.8,
       "lift": 0.7
     },

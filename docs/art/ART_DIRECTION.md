@@ -153,6 +153,7 @@
 | 먹선 화풍 실내 벽 장식(2026-12-23) | tools/art/make_ink_walls.py → assets/ink_tex/wallart.png·paper.png | `python3 tools/art/make_ink_walls.py` 뒤 import(자리는 building_inner.gd ART와 같게) | 태피스트리·그림·선반·촛대·벽지 |
 | 먹선 화풍 소품 시트 16장(2026-12-23) | tools/art/make_ink_props.py → assets/ink_kit/<시트>.webp | `python3 tools/art/make_ink_props.py` 뒤 import | 옛 시트를 재질별 색표로 다시 칠함(윤곽·발 자리 그대로) |
 | 소품 몸통 상자(2026-12-23) | tools/art/make_solid_rects.py → assets/dungeon_kit/solid_rects.json | `python3 tools/art/make_solid_rects.py` | 겹침 정리(prop_order.gd)용 — 키트 그림이 바뀌면 |
+| 먹선 화풍 동굴 소품(2026-12-23) | tools/art/make_ink_cave.py → assets/ink_kit/nature.webp | `python3 tools/art/make_ink_cave.py`(make_ink_ground.py 뒤) 뒤 import | 석순·종유석·버섯·뿌리 |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
 | 그래픽 일관성 검사(2026-12-22) | tools/art/check_art.py — 재질 자글거림·외톨이 점·색 수·이음, 장식 2×2 도트 격자, 캡처 밝기 폭 | `python3 tools/art/check_art.py [--shots <폴더> --dot 2]` | 재질·장식을 새로 그린 뒤 |
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |

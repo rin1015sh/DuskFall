@@ -287,10 +287,34 @@ def paver():
     return E.paint(slab(s, e, 142), STONE)
 
 
+CAVE = pal("#1c1f1e", "#2b2f2d", "#3b403c", "#4a504a", "#575d55", "#666c62", "#7a8074", "#8f9486")
+
+
 def rock_top():
     s, e = stones(30, 83, sy=E.FLOOR_SY, sx=0.8)
     lv = slab(s, e + 1.0, 84, joint_w=1.2)
     return grow(E.paint(lv, STONE), 86, 0.62, GREEN)
+
+
+def cave():
+    """동굴 바닥: 넓고 평평한 젖은 암반(드문 금) + 흙모래가 고인 자리 + 잔돌. 풀 없음 — 걷는 바닥이라 벽 바위보다 고르다."""
+    s, e = stones(30, 301, sy=E.FLOOR_SY, sx=0.8)
+    rng = np.random.default_rng(302)
+    base = rng.choice([3, 3, 4, 4, 3], int(s.max()) + 1)[s]
+    m = warp(fbm(22, 303), 304, 5.0)
+    lv = base + (m > 0.68).astype(int) - (m < 0.32).astype(int) - (m < 0.2).astype(int)
+    crack = (e < 1.0) & (fbm(9, 305) > 0.4)
+    lv = np.where(np.roll(crack, 1, 0) & ~crack, lv + 1, lv)
+    lv = np.where(crack, 1, lv)
+    rgb = E.paint(np.clip(lv, 0, 7), CAVE)
+    silt = blobs(306, 6, (0.62,), rough=8.0) > 0
+    rgb = np.where(silt[..., None], E.paint(dirt_map(307, 0.5, 10), pal("#2a2620", "#39342b", "#474136", "#554e41", "#60594a", "#6d6554", "#554e41", "#2a2620")), rgb)
+    pts, rng = points(308, 9, 8)
+    for x, y in pts:  # 잔돌
+        if rng.random() < (0.3 if silt[y, x] else 0.06):
+            for ox, oy, c in ((0, 0, 6), (1, 0, 5), (0, 1, 3), (1, 1, 2), (0, 2, 0), (1, 2, 0)):
+                rgb[(y + oy) % N, (x + ox) % N] = CAVE[c]
+    return rgb
 
 
 def rock():
@@ -482,7 +506,7 @@ def thatch():
     return E.paint(lv, pal("#30231a", "#543f29", "#6e5538", "#866a48", "#9b7f59", "#ae936b", "#c0a77e", "#d0ba93"))
 
 
-ALL = ["grass", "grass_dry", "moss", "dirt", "gravel_road", "furrow", "flag", "cobble", "paver", "rock_top", "rock", "masonry", "ashlar",
+ALL = ["grass", "grass_dry", "moss", "dirt", "gravel_road", "furrow", "flag", "cobble", "paver", "rock_top", "cave", "rock", "masonry", "ashlar",
        "block_top", "sandstone", "whitestone", "brick", "planks", "timber", "floorboard", "plaster", "plaster_in", "shingle", "tile", "slate", "thatch"]
 
 

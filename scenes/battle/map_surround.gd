@@ -2,6 +2,7 @@ extends RefCounted
 ## 맵 둘레(바깥 자연)·숲 지붕·폐허 장식.
 ## map_view.gd에서 떼어 냄(2026-12-12) — 상태는 mv(MapView3D)에 있다.
 
+const Cave := preload("res://scenes/battle/map_cave.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
@@ -437,7 +438,7 @@ func _build_ruin_decor(mul: float = 1.0, wild: bool = true) -> void:
 	for r: Array in mv.art().get("clean_walls", []):
 		clean.append(Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]) + 1, int(r[3]) - int(r[1]) + 1))
 	for c: Vector2i in mv.grid.all_cells():
-		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.owns(c)) or clean.any(func(r: Rect2i) -> bool: return r.has_point(c)):
+		if not mv.grid.has_flag(c, "wall") or mv._veil.has(c) or (mv.bld_b != null and mv.bld_b.owns(c)) or clean.any(func(r: Rect2i) -> bool: return r.has_point(c)) or Cave.at(mv, c + Vector2i.DOWN):
 			continue
 		var south := c + Vector2i.DOWN
 		var open_south: bool = mv.grid.in_bounds(south) and not mv.grid.has_flag(south, "wall")

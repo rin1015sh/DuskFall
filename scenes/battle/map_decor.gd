@@ -8,6 +8,7 @@ const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const RuinProps := preload("res://scenes/battle/ruin_props.gd")
+const MapCave := preload("res://scenes/battle/map_cave.gd")
 const MapMeadow := preload("res://scenes/battle/map_meadow.gd")
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
 const CLIFF_TOP_DECOR := [["grass_tall", "a", 0.22], ["grass_tall", "c", 0.14], ["bush", "a", 0.06], ["rock", "small_a", 0.08]]
@@ -102,6 +103,7 @@ func _build_props() -> void:
 		_build_scatter()
 		if meadow != null:
 			meadow.build(_busy())
+			MapCave.build(mv, _busy())
 	mv._prof("scatter")
 	if MapView3D.art_dots > 0.0:
 		mv.surround_b._build_surround()
@@ -353,8 +355,8 @@ func _build_scatter() -> void:
 	var ruin := String(mv.art().get("terrain", "")) == "ruin"
 	var busy := _busy()
 	for c: Vector2i in mv.grid.all_cells():
-		if busy.has(c) or mv.grid.has_flag(c, "wall") or mv.grid.has_flag(c, "climb") or mv.grid.object_at(c).size() > 0:
-			continue
+		if busy.has(c) or mv.grid.has_flag(c, "wall") or mv.grid.has_flag(c, "climb") or mv.grid.object_at(c).size() > 0 or MapCave.at(mv, c):
+			continue  # 굴 안은 map_cave가 채운다
 		var fid := mv._floor_id(c)
 		var row: Variant = table.get(fid, null)
 		if not (row is Array) or (row as Array).size() < 2:
