@@ -386,13 +386,16 @@ def plaster_p(p, seed, bare):
     if bare:
         hole = blobs(seed + 5, 7, (0.8,), rough=6.0) > 0
         s, e = rows(seed + 6, 8, 11, 18, 1)
-        rgb = np.where(hole[..., None], E.paint(slab(s, e, seed + 7), STONE), rgb)
-        rim = hole & ~np.roll(hole, 1, 0)
-        rgb[rim] = p[0]
+        rgb = np.where(hole[..., None], E.paint(slab(s, e, seed + 7), DAUB), rgb)
+        # 벗겨진 자국은 벽 안으로 패인 자리: 위·왼 테는 그늘 두 줄, 아래 테는 빛 받은 회벽 단면(전에는 청회색 돌이라 벽에 물건이 붙은 것 같았다)
+        for k in (2, 1):
+            rgb[hole & ~np.roll(hole, k, 0)] = DAUB[1 if k == 2 else 0]
+        rgb[hole & ~np.roll(hole, 1, 1)] = DAUB[0]
         rgb[~hole & np.roll(hole, 1, 0)] = p[6]
     return rgb
 
 
+DAUB = pal("#4a3a28", "#5c4a34", "#756146", "#806b4e", "#8a7555", "#947e5d", "#9e8866")  # 회벽 밑 흙벽
 PLAS = pal("#4e4433", "#7d6f53", "#988a68", "#aa9b77", "#b8a985", "#c5b794", "#d2c6a5")
 
 

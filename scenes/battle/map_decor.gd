@@ -3,6 +3,7 @@ extends RefCounted
 ## map_view.gd에서 떼어 냄(2026-12-12) — 상태는 mv(MapView3D)에 있다.
 
 const V := preload("res://scenes/battle/view3d.gd")
+const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
@@ -62,7 +63,10 @@ func _build_props() -> void:
 	mv._prof("")
 	var ruin := String(mv.art().get("terrain", "")) == "ruin"
 	var meadow: RefCounted = MapMeadow.new(mv) if ruin and bool(mv.art().get("meadow", true)) and MapView3D.art_dots > 0.0 else null
-	for p: Dictionary in mv.art().get("props", []) + MapStamps.props(mv.map) + (mv._table.get("props", []) as Array) + (RuinProps.kit_trees(mv.art().get("ruin_build", [])) if ruin else []):
+	var all: Array = mv.art().get("props", []) + MapStamps.props(mv.map) + (mv._table.get("props", []) as Array) + (RuinProps.kit_trees(mv.art().get("ruin_build", [])) if ruin else [])
+	var moved := PropOrder.plan(mv, all) if MapView3D.art_dots > 0.0 else {}
+	for i in all.size():
+		var p: Dictionary = all[i]
 		var cell := Vector2i(int(p["at"][0]), int(p["at"][1]))
 		if ruin and bool(p.get("scatter", false)) and String(p["id"]) in GROUND_DETAIL and mv.grid.in_bounds(cell) \
 				and mv._rand(cell, Vector2i(5, 5), 131) >= RUIN_OPEN_K and not _near_feature(cell, mv._floor_id(cell)):
@@ -72,7 +76,11 @@ func _build_props() -> void:
 		if meadow != null and meadow.swap(p, cell):
 			continue
 		var node: Node3D = Kit3D.make(mv.kit, p["id"], p.get("v", ""), {"flip": p.get("flip", false), "up": p.get("up", 0.0), "scale": float(p.get("scale", 1.0)) * (mv.bld_b.fit_scale(String(p["id"]), String(p.get("v", "")), cell) if mv.bld_b != null else 1.0)})
-		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
+		var mv_by: Vector3 = moved.get(i, Vector3.ZERO)
+		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)) + mv_by.x, float(p.get("dy", 0.0)) + mv_by.y)
+		node.position.y += mv_by.z
+		if mv_by.z != 0.0 and node.has_node("CastShadow"):
+			node.get_node("CastShadow").free()  # 상 위 물건 그림자가 허공에 뜨지 않게
 		mv.sorted.add_child(node)
 		_lay_on_ground(node)
 		if float(p.get("dy", 0.0)) < -30.0:
@@ -148,16 +156,8 @@ func _over_drop(n: Node3D) -> bool:
 	return false
 
 
-## 서 있는 소품 발밑 그림자(자연 지형): 그림 폭에 맞춘 부드러운 타원, 키가 클수록 햇빛 반대쪽으로 밀린다.
-func _blob_shadow(n: Node3D) -> void:
-	var sp: Variant = n.get_meta("sprite", null)
-	if not (sp is SpriteBase3D):
-		return
-	var size := Vector2(64, 64)
-	if sp is Sprite3D and (sp as Sprite3D).texture != null:
-		size = (sp as Sprite3D).texture.get_size()
-	elif sp is AnimatedSprite3D and (sp as AnimatedSprite3D).sprite_frames != null:
-		size = (sp as AnimatedSprite3D).sprite_frames.get_frame_texture(&"default", 0).get_size()
+## 부드러운 타원 그늘 그림(한 번만 만든다)
+func blob_tex() -> Texture2D:
 	if MapView3D._blob_tex == null:
 		var gr := Gradient.new()
 		gr.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
@@ -170,6 +170,20 @@ func _blob_shadow(n: Node3D) -> void:
 		gt.width = 64
 		gt.height = 64
 		MapView3D._blob_tex = gt
+	return MapView3D._blob_tex
+
+
+## 서 있는 소품 발밑 그림자(자연 지형): 그림 폭에 맞춘 부드러운 타원, 키가 클수록 햇빛 반대쪽으로 밀린다.
+func _blob_shadow(n: Node3D) -> void:
+	var sp: Variant = n.get_meta("sprite", null)
+	if not (sp is SpriteBase3D):
+		return
+	var size := Vector2(64, 64)
+	if sp is Sprite3D and (sp as Sprite3D).texture != null:
+		size = (sp as Sprite3D).texture.get_size()
+	elif sp is AnimatedSprite3D and (sp as AnimatedSprite3D).sprite_frames != null:
+		size = (sp as AnimatedSprite3D).sprite_frames.get_frame_texture(&"default", 0).get_size()
+	blob_tex()
 	var k: float = n.scale.x
 	var rad := clampf(size.x / V.T * 0.42 * k, 0.18, 1.3)
 	var tall := size.y / V.STEP_PX * k  # 그림 키(높이 단계)

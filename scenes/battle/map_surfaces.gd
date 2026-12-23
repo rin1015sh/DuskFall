@@ -3,6 +3,7 @@ extends RefCounted
 ## map_view.gd에서 떼어 냄(2026-12-12) — 상태는 mv(MapView3D)에 있다.
 
 const V := preload("res://scenes/battle/view3d.gd")
+const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const SURFACE_ART := {
@@ -138,6 +139,12 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 			on.set_meta("map_object", true)  # 굴러가는 바위 연출이 도착 전까지 가린다(vfx_contraptions)
 			mv.sorted.add_child(on)
 			nodes.append(on)
+			PropOrder.version += 1
+			if obj.has("door"):
+				on.set_meta("door_obj", true)
+			if obj.has("art_up"):
+				nodes.append(PropOrder.hang(mv, on, float(fit["up"])))
+				mv.sorted.add_child(nodes[-1])
 		if not nodes.is_empty():
 			mv._surf_nodes[c] = nodes
 	if pal_full:

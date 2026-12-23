@@ -14,6 +14,7 @@ const Roofs := preload("res://scenes/battle/building_roofs.gd")
 const Floors := preload("res://scenes/battle/building_floors.gd")
 const Inner := preload("res://scenes/battle/building_inner.gd")
 const Walls := preload("res://scenes/battle/building_walls.gd")
+const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const HT := 0.27        # 벽 반 두께(칸) — 규칙은 한 칸 전부 막힘
 const CUT_H := 0.1      # 사라진 벽이 바닥에 남기는 자취(여기 벽이 있다)
 const FADE_SEC := 0.22
@@ -193,7 +194,7 @@ func walls_opened(cells: Dictionary) -> void:
 		b["nodes"] = {}
 		b["mats"] = []
 		b.erase("by")
-		for k: String in ["low", "zones", "ghosts", "front_down", "busy"]:  # 방이 이어졌다 — 가리는 벽을 다시 고른다
+		for k: String in ["low", "zones", "ghosts", "front_down", "busy", "order_sig"]:  # 방이 이어졌다 — 가리는 벽을 다시 고른다
 			b.erase(k)
 		_build_one(i, parent)
 		for c: Vector2i in owner:
@@ -507,6 +508,7 @@ func update(delta: float, cells: Array, hover: Vector2i) -> void:
 			_set_open(b, true, 0.0)
 			if _indoor(b):
 				Walls.update(self, b, list.find(b), delta, cells, hover)
+				PropOrder.sync(self, b, list.find(b))
 			continue
 		var up := int(view.get("storey", 0)) if String(view.get("house", "")) == String(b["data"].get("house", "?")) else 0
 		if up > 0:  # 위층에 있다: 아래층 앞벽은 세우고 지붕과 위층 벽만 걷는다(위층 그림이 그 자리에 겹쳐진다)
@@ -535,6 +537,7 @@ func update(delta: float, cells: Array, hover: Vector2i) -> void:
 		if want:
 			Walls.update(self, b, list.find(b), delta, cells, hover)
 		_set_open(b, want, delta)
+		PropOrder.sync(self, b, list.find(b))
 		(b["nodes"]["inner"] as Node3D).visible = _inner_seen(b)
 
 

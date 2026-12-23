@@ -34,7 +34,10 @@ static func busy(m, b: Dictionary) -> Dictionary:
 		var id := String(p["id"])
 		var o: Vector2 = m.mv.kit.origin(id, m.mv.kit._variant_name(id, String(p.get("v", ""))))
 		if float(p.get("dy", 0.0)) < -30.0 or String(m.mv.kit.info(id).get("layer", "")) == "stand" and o.y / V.STEP_PX > TALL:
-			out[c] = true
+			# 걸린 소품·키 큰 가구가 차지하는 폭만큼(옷걸이가 벽 장식 천을 덮었다)
+			var wb: Rect2 = m.PropOrder.body(m.mv.kit, id, String(p.get("v", "")), bool(p.get("flip", false)))
+			for x in range(floori(c.x + 0.5 + wb.position.x / V.T - 0.2), floori(c.x + 0.5 + wb.end.x / V.T + 0.2) + 1):
+				out[Vector2i(x, c.y)] = true
 	for y in range(rc.position.y, rc.end.y):
 		for x in range(rc.position.x, rc.end.x):
 			if not (m.grid.object_at(Vector2i(x, y)) as Dictionary).is_empty():
