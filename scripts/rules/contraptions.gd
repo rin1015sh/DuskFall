@@ -43,6 +43,9 @@ static func spill(world: Dictionary, id: String, at: Vector2i, radius: int) -> S
 		return ""
 	var cells: Array = Area.circle(world["grid"], at, radius)
 	surfaces.place_surface(cells, id)
+	if id == "fire":
+		Dice.log_text("불이 붙었다(%d칸)" % cells.size())
+		return "불이 붙었다"
 	Dice.log_text("%s이(가) 쏟아졌다(%d칸)" % [id, cells.size()])
 	return "쏟아졌다"
 

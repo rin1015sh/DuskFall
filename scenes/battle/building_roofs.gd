@@ -5,6 +5,7 @@ extends RefCounted
 const V := preload("res://scenes/battle/view3d.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const Dress := preload("res://scenes/battle/building_dress.gd")
+const Dome := preload("res://scenes/battle/building_dome.gd")
 const GRID := 0.5   # 물매 그물 간격(칸) — 처짐·구멍이 이 단위
 
 var m      # map_buildings
@@ -54,6 +55,8 @@ func build() -> void:
 		_chimney(float(c[0]), float(c[1]), height_at(float(c[0]), float(c[1]), x0, x1, z0, z1, y))
 	if r.has("turret"):
 		_turret(r["turret"], height_at(float(r["turret"][0]), float(r["turret"][1]), x0, x1, z0, z1, y))
+	if r.has("dome"):
+		Dome.build(m, st, r["dome"], y)
 	Dress.ivy(m, b, y, eave)
 
 

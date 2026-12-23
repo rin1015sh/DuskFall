@@ -22,7 +22,7 @@
   스폰 `story_id`(+`death_flags`) → 죽으면 flags `dead_<id>`(exploration.record_story_deaths — 탐험 틱마다, 파티 제외). 퀘스트 조건 `not`, `flag`는 대화 태그도 인정. 지정표 docs/story/engine_needs.md.
   동료에게 말 걸기(2026-12-15): 캠프(at_camp)에서 영입 동료를 누르면 CompanionTalk.talk_id — 대화 데이터 `companion_talk {who(스폰 id), requires, priority}` 중 맞는 것 priority 최대.
   화면은 scene_explore._explore_action의 "talk"(dialogue 키), 대기 동료면 Dialogue.options()가 첫 노드에 교대 선택지(SWAP_INDEX → Progression.swap, scene_dialog가 고른 사람 바꿈). 시험 `--recruit=id,id --camp --talk_mate=<id> [--talk_at=프레임]`.
-  구역 진입 대화(2026-12-16): 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}` → ZoneTalk.on_party_enter(exploration._on_enter_tile, 파티원 걸음마다).
+  구역 진입 대화(2026-12-16): 대화 데이터 `on_enter {map, zone, requires, priority, npc, once}`(목록도 됨 — 12-23) → ZoneTalk.on_party_enter(exploration._on_enter_tile, 파티원 걸음마다).
   대화 조건부 시작 노드(2026-12-19): 대화 데이터 `starts [{requires, node}]` → Dialogue.start_node(맞는 첫 항목, 없으면 start) — 장소·단계마다 다른 데서 시작(원장실/쉼터의 세레이).
   파티가 없던 구역에 누가 들어서면(world.zone_talk_inside — 저장 안 함, 맵 첫 걸음은 기준만) 맞는 것 priority 최대를 pending_dialogue로. once면 flags `seen_<id>`. 맵별 후보는 정적 캐시.
   플래그 스폰(2026-12-16): 맵 스폰 `when`(requires 문법) → StorySpawns. WorldBuilder.build(opts.story = StorySpawns.story_of(flags, tags, party) — travel.enter·SaveGame.rebuild)가 맞지 않으면 놓지 않고,

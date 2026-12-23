@@ -7,6 +7,10 @@
     "en": "Isern Molas"
   },
   "attitude": "friendly",
+  "on_enter": [
+    {"map": "old_observatory", "zone": "calc_office", "npc": "isern", "requires": ["isern_pressed", "isern_in_party", "!isern_memory_restored", "!isern_letter_burned"], "priority": 3},
+    {"map": "old_observatory", "zone": "observatory_top", "npc": "isern", "requires": ["isern_in_party", "!isern_memory_restored", "!isern_letter_burned"], "priority": 3}
+  ],
   "start": "greet",
   "source": "original",
   "nodes": [

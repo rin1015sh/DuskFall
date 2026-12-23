@@ -31,6 +31,7 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 				zone_cells[z] = []
 			zone_cells[z].append(c)
 	var links: Dictionary = load("res://scripts/rules/floor_links.gd").link_map(map)
+	var shut := _open_story_doors(grid, map)
 	var reached := flood(grid, starts, 1, links)
 	var big := flood(grid, starts, 2, links)  # 큰 생물은 연결을 못 쓰지만, 층 안 구역의 길 폭을 재려고 건넌 것으로 친다
 	var out := {"reached": reached, "unreached": [], "isolated": 0, "big_blocked": []}
@@ -50,12 +51,41 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 			if big.has(c):
 				any_big = true
 				break
-		if not any_big:
+		if not any_big and not _in_house(map, zone_cells[z][0]):
 			out["big_blocked"].append(["zone " + z, zone_cells[z][0]])
 	for c: Vector2i in grid.all_cells():
 		if not grid.blocks_movement(c) and not reached.has(c):
 			out["isolated"] += 1
+	for c: Vector2i in shut:
+		grid.place_object(c, shut[c])
 	return out
+
+
+## 이야기로 풀리는 잠긴 문(flag_effects unlock)은 잰 동안만 열어 둔다 — 그 문이 건물의 하나뿐인 입구여도 안쪽 방·층을 점검한다(옛 천문관 2026-12-23).
+## 돌려주는 값 = 되돌릴 물체 {칸: 물체}.
+static func _open_story_doors(grid: Node, map: Dictionary) -> Dictionary:
+	var ids := {}
+	for fe: Dictionary in map.get("flag_effects", []):
+		for e: Dictionary in fe.get("effects", []):
+			if str(e.get("type", "")) == "unlock":
+				ids[str(e.get("object", ""))] = true
+	var out := {}
+	for c: Vector2i in grid.objects.keys():
+		var obj: Dictionary = grid.objects[c]
+		if ids.has(str(obj.get("id", ""))) and bool(obj.get("lock", {}).get("locked", false)):
+			out[c] = obj
+			var o2 := obj.duplicate(true)
+			o2["blocks_movement"] = false
+			grid.place_object(c, o2)
+	return out
+
+
+## 건물 도면 안의 방인가 — 방문이 한 칸이라 2×2 길은 재지 않는다
+static func _in_house(map: Dictionary, c: Vector2i) -> bool:
+	for b: Dictionary in map.get("art", {}).get("buildings", []):
+		if b.has("house") and c.x >= int(b["rect"][0]) and c.x <= int(b["rect"][2]) and c.y >= int(b["rect"][1]) and c.y <= int(b["rect"][3]):
+			return true
+	return false
 
 
 ## 칸 넓히기: sz×sz 생물(왼위 칸 기준)이 걸어서·뛰어내려 닿는 칸. links(칸 → 반대쪽 끝)를 주면 층 연결도 건넌다.

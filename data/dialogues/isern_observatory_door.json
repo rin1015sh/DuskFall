@@ -1,0 +1,37 @@
+{
+  "schema": "dialogue_v1",
+  "id": "isern_observatory_door",
+  "note_ko": "[2-09] 천문관 정문. 이세른이 동행하면 그녀의 인장으로 문이 열린다(observatory_sealed_open → 맵 flag_effects unlock).",
+  "speaker": {
+    "ko": "이세른 몰라스",
+    "en": "Isern Molas"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "on_enter": {
+    "map": "old_observatory",
+    "zone": "observatory_door",
+    "npc": "isern",
+    "requires": [
+      "isern_in_party",
+      "!act1_odric_blackmailed"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(이세른이 사슬에 손을 얹는다. 자물쇠 안에서 무언가 돌아가고, 사슬이 저절로 풀려 내린다.) …나는 이 문을 본 적이 없어요. 그런데 문이 나를 알아보네요.",
+        "en": "(Isern lays a hand on the chain. Something turns inside the lock, and the chain slides loose on its own.) ...I've never seen this door. But it seems to know me."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "observatory_sealed_open"
+        }
+      ],
+      "end": true
+    }
+  ]
+}

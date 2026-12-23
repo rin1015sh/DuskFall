@@ -8,7 +8,9 @@ extends RefCounted
 ## 층: {"rows": [...], "level": 이 층 높이 단계(다음 층까지, 기본 3), "wall_h": 그림 벽 높이, "name": {ko, en}(2층부터), "heights": {"U": 2}(글자 자리의 높이),
 ##      "props": [[id, 변형, x, y, "flip"?, "walk"?]](도면 안 칸, walk·깔개가 아니면 막음), "objects"·"examines"·"light_sources"·"spawns"·"secrets"(숨은 문 — rows에서는 # 벽 칸): 맵과 같은 꼴(cell은 도면 안 칸)}
 ##      "hidden": [{"by": [x, y] 숨은 문 칸, "rect": [x, y, 너비, 높이]}] — 그 문을 찾을 때까지 방을 지붕처럼 덮어 그린다(화면만)}
-## 글자: # 벽 · . 바닥 · d 방문 자리 · 0~9 바닥보다 그만큼 높은 칸(복층 — 1은 오르는 계단) · U 위층 계단 · N 아래층 계단(위층의 U와 짝, 차례대로)
+##      "zones": [{"id", "rect": [x, y, 너비, 높이]}] — 도면 안 네모를 구역으로(방 하나가 전투 구역·진입 대화 구역 — 층마다 다르게, 2026-12-23)
+##      장치 연결 {"surface", "cell", "storey": k} — cell이 이 집 k층(0 = 1층, −1 = 지하) 도면 안 칸(천문관 렌즈 → 아래층 계산실)}
+## 글자: B 책장(막고 시야도 끊는다 — 그림은 props) · # 벽 · . 바닥 · d 방문 자리 · 0~9 바닥보다 그만큼 높은 칸(복층 — 1은 오르는 계단) · U 위층 계단 · N 아래층 계단(위층의 U와 짝, 차례대로)
 ## 모든 층은 같은 크기 네모. 위층 구역은 본 지역 오른쪽 GAP칸 밖에 ROW_GAP칸씩 띄워 놓는다(거리로 재는 효과가 층을 넘지 않게 — 사거리 상한 12칸).
 
 const GAP := 44
@@ -138,6 +140,10 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 			for c: Vector2i in cells_of(s, ch):
 				steps.append([at.x + c.x, at.y + c.y, ch])
 		b["stairs"] = steps
+		for z: Dictionary in s.get("zones", []):
+			if not m.has("zones"):
+				m["zones"] = []
+			(m["zones"] as Array).append({"id": z["id"], "rect": [at.x + int(z["rect"][0]), at.y + int(z["rect"][1]), int(z["rect"][2]), int(z["rect"][3])]})
 		if s.has("hidden"):
 			b["hidden"] = (s["hidden"] as Array).map(func(q: Dictionary) -> Dictionary:
 				return {"by": [at.x + int(q["by"][0]), at.y + int(q["by"][1])], "rect": [at.x + int(q["rect"][0]), at.y + int(q["rect"][1]), int(q["rect"][2]), int(q["rect"][3])]})
@@ -152,6 +158,12 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 			for o: Dictionary in s.get(key, []):
 				var q: Dictionary = o.duplicate(true)
 				q["cell"] = [at.x + int(o["cell"][0]), at.y + int(o["cell"][1])]
+				for link: Dictionary in q.get("lever", {}).get("links", []):
+					if link.has("storey"):  # 다른 층의 도면 안 칸 → 맵 칸
+						for to: Dictionary in lvs:
+							if int(to["k"]) == int(link["storey"]):
+								link["cell"] = [int(to["at"].x) + int(link["cell"][0]), int(to["at"].y) + int(link["cell"][1])]
+						link.erase("storey")
 				(m[key] as Array).append(q)
 	# 계단 연결: 아래층 U ↔ 위층 N(차례대로), 지하 U ↔ 1층 N
 	for k in range(-1 if h.has("cellar") else 0, top_n - 1):
@@ -212,6 +224,9 @@ static func apply_cells(t: Dictionary, map: Dictionary) -> void:
 						t["light"][i] = 0
 					if wall:
 						MS.set_flag(t, i, "wall")
+					elif row[x] == "B":
+						MS.set_flag(t, i, "impassable")
+						MS.set_flag(t, i, "blocks_sight")
 			for p: Array in s.get("props", []):
 				if not String(p[0]) in WALK_PROPS and not "walk" in p.slice(4):
 					MS.set_flag(t, MS.idx(t, at + Vector2i(int(p[2]), int(p[3]))), "impassable")

@@ -135,6 +135,9 @@
                 },
                 "hidden": {
                   "type": "array"
+                },
+                "zones": {
+                  "type": "array"
                 }
               }
             }
@@ -201,6 +204,9 @@
                 "type": "array"
               },
               "hidden": {
+                "type": "array"
+              },
+              "zones": {
                 "type": "array"
               }
             }

@@ -179,6 +179,8 @@
 | **`tis_mother_let_go`** | 플래그 | [C-티스-2] 엄마를 놓아줌 | `tis_rowena` | 퀘스트 `cq_tis`<br>결말 '엄마의 저녁으로' |
 | `tis_mother_exposed` | 플래그 | [C-티스-2] 고요골 폭로 | `tis_rowena` | 퀘스트 `cq_tis`<br>[3-S02] 고요골 소식 |
 | **`isern_memory_restored`** | 플래그 | [C-이세른-2] 봉인을 깸 — 3막 계산 뒤집기 가능 | `isern_letter` | `calledan_factions` 선택지<br>`camp_isern_act2` 선택지<br>`isern_maren` 선택지<br>퀘스트 `cq_isern`<br>퀘스트 `mq_seven_anchors` |
+| `observatory_sealed_open` | 플래그 | 이세른의 인장으로 천문관 문이 열림 | `isern_observatory_door` | 맵 old_observatory unlock |
+| `osrel_withdrew` | 플래그 | 오스렐이 설득되어 물러남 | `osrel` | (3막 `calledan_factions` osrel은 `!dead_osrel`로) |
 | `isern_letter_burned` | 플래그 | [C-이세른-2] 편지를 태움 — 3막 DC 22 | `isern_letter` | `camp_isern_act2` 선택지<br>`isern_maren` 선택지<br>퀘스트 `cq_isern` |
 | **`bruna_goddess_released`** | 플래그 | [C-브루나-2] 올루네를 보냄 | `olune_last` | `camp_bruna_act2` 선택지<br>퀘스트 `cq_bruna` |
 | **`bruna_mantle_taken`** | 플래그 | [C-브루나-2] 올루네의 빛 — E5 조건 | `olune_last` | `camp_bruna_act2` 선택지<br>`last_bell` 선택지<br>퀘스트 `cq_bruna` |

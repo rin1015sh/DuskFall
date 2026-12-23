@@ -1,0 +1,707 @@
+{
+ "schema": "map_v2",
+ "id": "old_observatory",
+ "name": {"ko": "옛 천문관", "en": "The Old Observatory"},
+ "note_ko": "황혼낙하 2막 5절(80×80) — 호박 평원 협곡 길 끝. 숲길을 올라 앞마당, 문은 자물쇠 DC 20·오드릭의 열쇠·이세른의 인장. 1층 서고(ob_stacks)·2층 계산실(ob_calc, 오스렐)·꼭대기 관측대(렌즈). 층을 잇는 계단은 한 줄. 건물은 houses 도면.",
+ "area_level": 7,
+ "size": [80, 80],
+ "seed": 2209,
+ "light": "bright",
+ "layers": [
+  {"type": "fill", "material": "grass", "floor": "ground_grass", "height": 1},
+  {
+   "type": "region",
+   "note_ko": "언덕 아랫단(높이 3)",
+   "points": [[8, 6], [72, 6], [77, 26], [72, 50], [58, 60], [36, 62], [16, 56], [7, 38]],
+   "height": 3,
+   "wobble": 2.0,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "cliff",
+   "climb": [[12, 50], [70, 52]]
+  },
+  {
+   "type": "region",
+   "note_ko": "천문관 언덕마루(높이 6, 둘레 절벽 — 길만 비탈)",
+   "points": [[18, 5], [64, 5], [67, 22], [64, 38], [54, 44], [30, 44], [17, 36]],
+   "height": 6,
+   "wobble": 1.2,
+   "material": "grass",
+   "floor": "ground_meadow",
+   "edge": "cliff",
+   "climb": [[17, 30], [65, 30]]
+  },
+  {
+   "type": "region",
+   "note_ko": "북쪽 바위 등성이(높이 9)",
+   "points": [[14, 0], [70, 0], [68, 8], [56, 11], [44, 9], [32, 11], [20, 9]],
+   "height": 9,
+   "wobble": 1.0,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "서쪽 해 돌 터(높이 7 — 옛 관측 돌 일곱)",
+   "points": [[19, 14], [27, 14], [28, 25], [20, 26]],
+   "height": 7,
+   "wobble": 0.8,
+   "material": "grass",
+   "floor": "ground_meadow",
+   "edge": "slope",
+   "run": 2
+  },
+  {
+   "type": "river",
+   "note_ko": "동쪽 골짜기 물(언덕 밑을 돌아 남쪽으로)",
+   "points": [[79, 30], [74, 46], [66, 58], [60, 68], [58, 79]],
+   "width": [2, 4],
+   "material": "earth",
+   "floor": "ground_mud",
+   "bank": "earth",
+   "bank_floor": "ground_mud",
+   "bank_width": 1
+  },
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [79, 0], [79, 79], [0, 79], [0, 0]]},
+  {
+   "type": "scatter",
+   "note_ko": "남서 숲",
+   "points": [[0, 54], [18, 58], [32, 64], [34, 79], [0, 79]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_broadleaf", 2, "autumn"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.32,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남동 숲",
+   "points": [[46, 64], [79, 54], [79, 79], [46, 79]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_broadleaf", 2, "autumn"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.3,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "언덕 옆 숲",
+   "points": [[8, 8], [17, 8], [16, 36], [28, 46], [34, 60], [16, 55], [7, 38]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_broadleaf", 2, "autumn"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.26,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "언덕 동쪽 숲",
+   "points": [[68, 8], [76, 26], [71, 48], [58, 58], [52, 48], [66, 38]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_broadleaf", 2, "autumn"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.24,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "언덕마루 마른 나무",
+   "points": [[54, 12], [63, 12], [63, 36], [54, 40]],
+   "props": [["tree_broadleaf", 3, "bare"], ["tree_pine", 1, "a"], ["boulder_mossy", 1, "a"]],
+   "density": 0.12,
+   "min_gap": 4,
+   "block": true
+  },
+  {
+   "type": "path",
+   "note_ko": "숲길: 협곡(남) → 언덕 → 앞마당",
+   "points": [[40, 79], [39, 71], [34, 67], [31, 63], [31, 55], [29, 51], [34, 48], [43, 49], [46, 46], [46, 40], [41, 37], [40, 34]],
+   "width": 3,
+   "material": "earth",
+   "floor": "floor_dirt"
+  },
+  {"type": "path", "note_ko": "해 돌 터로 가는 샛길", "points": [[36, 37], [28, 35], [23, 29], [23, 20]], "width": 2, "material": "earth", "floor": "ground_hardpan"},
+  {"type": "region", "note_ko": "앞마당 돌바닥", "points": [[33, 30], [48, 30], [48, 38], [33, 38]], "height": 6, "wobble": 0.7, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "flags", "note_ko": "북쪽 등성이는 오르지 못한다", "points": [[0, 0], [80, 0], [80, 11], [0, 11]], "flags": ["impassable"]},
+  {
+   "type": "scatter",
+   "note_ko": "숲 바닥",
+   "props": [["fallen_leaves", 4, "autumn"], ["mushroom", 2, "cluster_a"], ["moss_patch", 2, "a"], ["weeds", 3, "fern"], ["roots", 1, "a"]],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_dirt", "floor_cobble", "ground_hardpan"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "풀·들꽃·돌",
+   "props": [["grass_tall", 4, "dry"], ["weeds", 3, "tuft_dry"], ["flowers", 2, "yellow"], ["gravel", 2, "sparse"], ["rock", 1, "small_a"]],
+   "density": 0.06,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_dirt", "floor_cobble", "ground_hardpan"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "쓰러진 나무·바위",
+   "props": [["log", 2, "mossy"], ["boulder_mossy", 2, "a"], ["stump", 1, "mossy"]],
+   "density": 0.012,
+   "min_gap": 4,
+   "block": true,
+   "avoid_floors": ["floor_dirt", "floor_cobble", "ground_hardpan"]
+  }
+ ],
+ "houses": [
+  {
+   "id": "observatory",
+   "note_ko": "옛 천문관 — 1층 서고(복층 회랑·필사실·등유 창고), 2층 계산실(층계참·창고·부원장실), 꼭대기 관측대. 층을 잇는 계단은 한 줄",
+   "at": [30, 15],
+   "base": 6,
+   "style": "manor",
+   "material": "stone",
+   "lit": true,
+   "roof": {"type": "ew", "key": "slate", "rise": 0.3, "dome": [40.5, 22.5, 5.2, 1.2]},
+   "storeys": [
+    {
+     "level": 4,
+     "wall_h": 4.0,
+     "floor": "floorboard",
+     "heights": {"U": 2},
+     "rows": [
+      "#####################",
+      "#222222222222222222U#",
+      "#2222222222222222222#",
+      "#11...............11#",
+      "#...................#",
+      "#..BBBB..BBB..BBBB..#",
+      "#...................#",
+      "#..BBBB..BBB..BBBB..#",
+      "#...................#",
+      "#...................#",
+      "####d####...####d####",
+      "#.......#...#.......#",
+      "#.......d...d.......#",
+      "#.......#...#.......#",
+      "##########.##########"
+     ],
+     "zones": [{"id": "stacks", "rect": [1, 1, 19, 13]}],
+     "props": [
+      ["bookshelf_tall", "full", 3, 5],
+      ["bookshelf_tall", "full_b", 4, 5],
+      ["bookshelf_tall", "half", 5, 5],
+      ["bookshelf_tall", "full", 6, 5],
+      ["bookshelf_tall", "ladder", 9, 5],
+      ["bookshelf_tall", "full_b", 10, 5],
+      ["bookshelf_tall", "full", 11, 5],
+      ["bookshelf_tall", "half", 14, 5],
+      ["bookshelf_tall", "empty", 15, 5],
+      ["bookshelf_tall", "full", 16, 5],
+      ["bookshelf_tall", "full", 17, 5],
+      ["bookshelf_tall", "full_b", 3, 7],
+      ["bookshelf_tall", "half", 4, 7],
+      ["bookshelf_tall", "full", 5, 7],
+      ["bookshelf_tall", "ladder", 6, 7],
+      ["bookshelf_tall", "full_b", 9, 7],
+      ["bookshelf_tall", "full", 10, 7],
+      ["bookshelf_tall", "half", 11, 7],
+      ["bookshelf_tall", "empty", 14, 7],
+      ["bookshelf_tall", "full", 15, 7],
+      ["bookshelf_tall", "full", 16, 7],
+      ["bookshelf_tall", "full_b", 17, 7],
+      ["bookshelf", "full", 3, 1],
+      ["bookshelf", "full", 5, 1],
+      ["bookshelf", "half", 7, 1],
+      ["bookshelf", "full", 12, 1],
+      ["bookshelf", "full", 14, 1],
+      ["carpet", "worn", 10, 2],
+      ["books", "tall", 9, 1],
+      ["scrolls", "case", 16, 1, "walk"],
+      ["lectern", "open", 10, 3],
+      ["books", "scattered", 8, 6, "walk"],
+      ["papers", "a", 13, 8, "walk"],
+      ["papers", "b", 2, 6, "walk"],
+      ["books", "open", 12, 4, "walk"],
+      ["magic_circle", "c_chalk", 10, 9],
+      ["candelabra", "lit", 1, 9],
+      ["candelabra", "lit", 19, 9],
+      ["collapsed_shelf", "books", 16, 9],
+      ["desk", "cluttered", 2, 12],
+      ["chair", "n", 2, 13],
+      ["desk", "intact", 5, 12],
+      ["chair", "n", 5, 13],
+      ["scrolls", "pile", 7, 13],
+      ["wall_shelf", "books", 2, 11],
+      ["wall_shelf", "books", 6, 11],
+      ["candles", "stubs", 3, 11, "walk"],
+      ["papers", "stack", 1, 11, "walk"],
+      ["goods_shelf", "hardware", 13, 11],
+      ["goods_shelf", "sparse", 18, 11],
+      ["lantern", "unlit", 15, 11, "walk"],
+      ["crate", "stack", 19, 13],
+      ["workbench", "tools", 14, 13],
+      ["lantern", "lit", 10, 11, "walk"],
+      ["coat_pegs", "cloaks", 9, 11]
+     ],
+     "light_sources": [
+      {"id": "stacks_lamp_w", "cell": [1, 9], "bright": 2, "dim": 3},
+      {"id": "stacks_lamp_e", "cell": [19, 9], "bright": 2, "dim": 3},
+      {"id": "stacks_door_lamp", "cell": [10, 11], "bright": 1, "dim": 4},
+      {"id": "stacks_script", "cell": [3, 11], "bright": 1, "dim": 4}
+     ],
+     "objects": [
+      {"cell": [13, 5], "id": "stacks_oil_a", "material": "wood", "hp": 4, "ac": 15, "weight_kg": 60, "art": "barrel.intact", "contents": {"surface": "oil", "radius": 1}},
+      {"cell": [17, 13], "id": "stacks_oil_b", "material": "wood", "hp": 4, "ac": 15, "weight_kg": 60, "art": "barrel.intact", "contents": {"surface": "oil", "radius": 1}},
+      {
+       "cell": [7, 11],
+       "id": "stacks_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"gold": 120, "spell_scroll_magic_missile": 1}
+      },
+      {"cell": [19, 11], "id": "stacks_larder", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"hard_cheese_wheel": 2, "white_bread": 3, "oil_flask": 1}}
+     ],
+     "examines": [
+      {
+       "id": "anchor_roster",
+       "cell": [10, 3],
+       "ability": "int",
+       "skill": "history",
+       "dc": 13,
+       "name": {"ko": "일곱 닻 명부", "en": "Roster of the Seven Anchors"},
+       "requires": ["!isern_in_party"],
+       "success": {
+        "text": {
+         "ko": "「왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.」",
+         "en": "\"The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.\""
+        },
+        "unlock": ["knows_seven_anchors"]
+       },
+       "fail": {"text": {"ko": "왕의 인장이 찍힌 명부. 별자리 이름과 사람 이름이 뒤섞여 있어 무엇의 명단인지 읽어 낼 수 없다.", "en": "A roster under the royal seal. Star names and people's names run together; you can't tell what it is a list of."}}
+      },
+      {
+       "id": "anchor_roster_isern",
+       "cell": [10, 3],
+       "ability": "int",
+       "skill": "history",
+       "dc": 5,
+       "name": {"ko": "일곱 닻 명부", "en": "Roster of the Seven Anchors"},
+       "requires": ["isern_in_party"],
+       "success": {
+        "text": {
+         "ko": "「왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.」",
+         "en": "\"The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.\""
+        },
+        "unlock": ["knows_seven_anchors"]
+       },
+       "fail": {
+        "text": {
+         "ko": "「왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.」",
+         "en": "\"The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.\""
+        },
+        "unlock": ["knows_seven_anchors"]
+       }
+      }
+     ],
+     "spawns": [
+      {"id": "stacks_mage_0", "cell": [8, 4], "monster": "dusk_mage", "faction": "ob_stacks", "facing": [0, -1]},
+      {"id": "stacks_mage_1", "cell": [17, 6], "monster": "dusk_mage", "faction": "ob_stacks", "facing": [-1, 0], "patrol": [[17, 6], [2, 6]]},
+      {"id": "stacks_mage_2", "cell": [5, 2], "monster": "dusk_mage", "faction": "ob_stacks", "facing": [0, -1]}
+     ]
+    },
+    {
+     "level": 4,
+     "wall_h": 3.8,
+     "floor": "floorboard",
+     "name": {"ko": "계산실", "en": "Calculation Room"},
+     "rows": [
+      "#####################",
+      "#.............#.U..N#",
+      "#...................#",
+      "#...................#",
+      "#...................#",
+      "#.............###d###",
+      "#.............#.....#",
+      "#...................#",
+      "#...................#",
+      "#.............#.....#",
+      "####d############d###",
+      "#...................#",
+      "#...................#",
+      "#...................#",
+      "#####################"
+     ],
+     "zones": [{"id": "calc_room", "rect": [1, 1, 13, 9]}, {"id": "calc_landing", "rect": [15, 1, 5, 9]}, {"id": "calc_office", "rect": [1, 11, 19, 3]}],
+     "props": [
+      ["wall_tablet", "a", 2, 1],
+      ["wall_tablet", "b", 4, 1],
+      ["wall_tablet", "c", 6, 1],
+      ["wall_tablet", "a", 8, 1],
+      ["wall_tablet", "b", 10, 1],
+      ["wall_tablet", "c", 12, 1],
+      ["magic_circle", "b_chalk", 7, 5],
+      ["magic_circle", "c_chalk", 3, 8],
+      ["round_table", "candle", 9, 6],
+      ["desk", "cluttered", 2, 5],
+      ["chair", "toppled", 3, 6, "walk"],
+      ["desk", "cluttered", 7, 8],
+      ["papers", "a", 5, 4, "walk"],
+      ["papers", "b", 6, 3, "walk"],
+      ["papers", "a", 10, 7, "walk"],
+      ["papers", "stack", 4, 7, "walk"],
+      ["books", "scattered", 12, 8, "walk"],
+      ["books", "tall", 13, 1],
+      ["lectern", "open", 1, 2],
+      ["bookshelf", "broken", 1, 9],
+      ["bookshelf", "half", 13, 9],
+      ["ancient_machine", "dormant", 11, 8],
+      ["candelabra", "lit", 1, 7],
+      ["candelabra", "lit", 13, 6],
+      ["bench", "base", 15, 3],
+      ["candelabra", "lit", 18, 1],
+      ["crate", "stack", 15, 6],
+      ["bookshelf", "empty", 19, 6],
+      ["scrolls", "case", 16, 6],
+      ["storage_jar", "group", 15, 9],
+      ["bed", "messy", 18, 9],
+      ["lantern", "lit", 16, 8, "walk"],
+      ["desk", "intact", 9, 12],
+      ["armchair", "s", 9, 11],
+      ["bookshelf_tall", "full", 6, 11],
+      ["bookshelf_tall", "half", 12, 11],
+      ["display_cabinet", "curios", 14, 11],
+      ["trinket", "hourglass", 8, 12],
+      ["painting", "empty_frame", 10, 11],
+      ["carpet", "blue", 9, 13],
+      ["armchair", "w", 16, 13],
+      ["candelabra", "lit", 19, 13],
+      ["bookshelf", "full", 1, 13],
+      ["books", "stack", 2, 13],
+      ["scrolls", "open", 11, 13, "walk"],
+      ["potted_plant", "tree", 1, 11]
+     ],
+     "light_sources": [
+      {"id": "calc_lamp_w", "cell": [1, 7], "bright": 2, "dim": 4},
+      {"id": "calc_lamp_e", "cell": [13, 6], "bright": 2, "dim": 4},
+      {"id": "calc_landing_lamp", "cell": [18, 1], "bright": 1, "dim": 4},
+      {"id": "calc_store_lamp", "cell": [16, 8], "bright": 1, "dim": 4},
+      {"id": "calc_office_lamp", "cell": [19, 13], "bright": 2, "dim": 4},
+      {"id": "calc_sunbeam", "cell": [10, 3], "bright": 4, "dim": 3, "off": true}
+     ],
+     "objects": [
+      {
+       "cell": [19, 11],
+       "id": "calc_office_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 20, "key": "", "locked": true},
+       "loot": {"gold": 220, "potion_of_greater_healing": 2}
+      }
+     ],
+     "examines": [
+      {
+       "id": "osrel_calc",
+       "cell": [4, 1],
+       "ability": "int",
+       "skill": "arcana",
+       "dc": 13,
+       "name": {"ko": "오스렐의 계산", "en": "Osrel's Calculation"},
+       "requires": ["!isern_memory_restored"],
+       "success": {
+        "text": {
+         "ko": "「자연 해넘이 시 멈춘 자의 예후. 15년 치 끝이 한 번에 도달. / 1년째 계산: 생존 0.52. 2년째: 0.51. … 15년째: 0.50. / 틀렸다. 틀렸어야 한다. 다시 한다. / (같은 식이 벽 전체에 수백 번. 답은 언제나 절반.) / 여백: 천천히 지게 할 손이 있다면 — 그 손은 이미 죽어 가고 있다.」",
+         "en": "\"Prognosis for the stopped upon a natural sunset. Fifteen years of endings arriving at once. / Year 1: survival 0.52. Year 2: 0.51. ... Year 15: 0.50. / Wrong. It must be wrong. Again. / (The same equation, hundreds of times across the wall. Always half.) / Margin: If there were a hand to set it slowly — that hand is already dying.\""
+        },
+        "unlock": ["knows_sunset_cost"]
+       },
+       "fail": {"text": {"ko": "같은 식이 벽 전체에 수백 번 적혀 있다. 어디서 시작해 어디서 끝나는지조차 알 수 없다.", "en": "The same equation fills the wall, hundreds of times over. You can't even tell where it begins or ends."}}
+      },
+      {
+       "id": "osrel_calc_isern",
+       "cell": [4, 1],
+       "ability": "int",
+       "skill": "arcana",
+       "dc": 5,
+       "name": {"ko": "오스렐의 계산", "en": "Osrel's Calculation"},
+       "requires": ["isern_memory_restored"],
+       "success": {
+        "text": {
+         "ko": "「자연 해넘이 시 멈춘 자의 예후. 15년 치 끝이 한 번에 도달. / 1년째 계산: 생존 0.52. 2년째: 0.51. … 15년째: 0.50. / 틀렸다. 틀렸어야 한다. 다시 한다. / (같은 식이 벽 전체에 수백 번. 답은 언제나 절반.) / 여백: 천천히 지게 할 손이 있다면 — 그 손은 이미 죽어 가고 있다.」",
+         "en": "\"Prognosis for the stopped upon a natural sunset. Fifteen years of endings arriving at once. / Year 1: survival 0.52. Year 2: 0.51. ... Year 15: 0.50. / Wrong. It must be wrong. Again. / (The same equation, hundreds of times across the wall. Always half.) / Margin: If there were a hand to set it slowly — that hand is already dying.\""
+        },
+        "unlock": ["knows_sunset_cost"]
+       },
+       "fail": {
+        "text": {
+         "ko": "「자연 해넘이 시 멈춘 자의 예후. 15년 치 끝이 한 번에 도달. / 1년째 계산: 생존 0.52. 2년째: 0.51. … 15년째: 0.50. / 틀렸다. 틀렸어야 한다. 다시 한다. / (같은 식이 벽 전체에 수백 번. 답은 언제나 절반.) / 여백: 천천히 지게 할 손이 있다면 — 그 손은 이미 죽어 가고 있다.」",
+         "en": "\"Prognosis for the stopped upon a natural sunset. Fifteen years of endings arriving at once. / Year 1: survival 0.52. Year 2: 0.51. ... Year 15: 0.50. / Wrong. It must be wrong. Again. / (The same equation, hundreds of times across the wall. Always half.) / Margin: If there were a hand to set it slowly — that hand is already dying.\""
+        },
+        "unlock": ["knows_sunset_cost"]
+       }
+      }
+     ],
+     "spawns": [
+      {"id": "osrel", "cell": [10, 3], "monster": "osrel", "faction": "ob_calc", "story_id": "osrel", "facing": [0, -1]},
+      {"id": "calc_mage_0", "cell": [8, 3], "monster": "dusk_mage", "faction": "ob_calc", "facing": [0, -1]},
+      {"id": "calc_mage_1", "cell": [12, 2], "monster": "dusk_mage", "faction": "ob_calc", "facing": [0, -1]},
+      {"id": "calc_mage_2", "cell": [11, 6], "monster": "dusk_mage", "faction": "ob_calc", "facing": [-1, 0]}
+     ]
+    },
+    {
+     "level": 4,
+     "wall_h": 3.6,
+     "floor": "paver",
+     "heights": {"a": 1},
+     "name": {"ko": "관측대", "en": "Observation Deck"},
+     "rows": [
+      "#####################",
+      "#...............N...#",
+      "#...................#",
+      "#...................#",
+      "#.....aaaaaaaaa.....#",
+      "#.....aaaaaaaaa.....#",
+      "#.....aaaaaaaaa.....#",
+      "#.....aaaaaaaaa.....#",
+      "#.....aaaaaaaaa.....#",
+      "#...................#",
+      "#...................#",
+      "#...................#",
+      "#...................#",
+      "#...................#",
+      "#####################"
+     ],
+     "zones": [{"id": "observatory_top", "rect": [1, 1, 19, 13]}],
+     "props": [
+      ["magic_circle", "a_blue", 10, 6],
+      ["rune_stone", "dormant", 6, 4],
+      ["rune_stone", "dormant_b", 14, 4],
+      ["rune_stone", "dormant_c", 6, 8],
+      ["rune_stone", "dormant", 14, 8],
+      ["desk", "cluttered", 3, 3],
+      ["chair", "n", 3, 4],
+      ["bookshelf", "half", 2, 1],
+      ["bookshelf", "full", 5, 1],
+      ["ancient_machine", "dormant", 11, 1],
+      ["wall_tablet", "c", 8, 1],
+      ["wall_tablet", "a", 13, 1],
+      ["scrolls", "pile", 5, 3],
+      ["papers", "b", 4, 5, "walk"],
+      ["books", "stack", 2, 6],
+      ["display_cabinet", "empty", 19, 4],
+      ["workbench", "tools", 18, 7],
+      ["crate", "broken", 17, 12],
+      ["carpet", "round", 3, 10],
+      ["armchair", "e", 2, 10],
+      ["trinket", "hourglass", 5, 10],
+      ["candelabra", "unlit", 1, 13],
+      ["candelabra", "unlit", 19, 13],
+      ["statue", "intact", 1, 8],
+      ["statue", "headless", 19, 10],
+      ["rubble", "small", 15, 11, "walk"],
+      ["bench", "base", 10, 12]
+     ],
+     "light_sources": [],
+     "objects": [
+      {
+       "id": "sun_lens",
+       "cell": [10, 7],
+       "material": "glass",
+       "hp": 30,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "great_mirror.dormant",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 14},
+        "verb": {"ko": "렌즈 맞추기", "en": "Align the lens"},
+        "art_off": "great_mirror.dormant",
+        "art_on": "great_mirror.active",
+        "links": [{"light": "calc_sunbeam"}, {"surface": "fire", "cell": [10, 3], "radius": 2, "storey": 1}]
+       }
+      }
+     ],
+     "examines": [
+      {
+       "id": "observatory_sun",
+       "cell": [10, 12],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 5,
+       "name": {"ko": "멈춘 해", "en": "The Stopped Sun"},
+       "success": {
+        "text": {
+         "ko": "난간 너머, 렌즈가 향한 곳에 해가 걸려 있다. 15년 동안 한 치도 움직이지 않은 해. 렌즈 받침에는 아래층 계산실로 빛을 떨어뜨리는 거울 통로가 나 있다.",
+         "en": "Beyond the rail, where the lens points, hangs the sun. It hasn't moved a hair in fifteen years. Beneath the lens a mirrored shaft drops its light into the calculation room below."
+        }
+       },
+       "fail": {
+        "text": {
+         "ko": "난간 너머, 렌즈가 향한 곳에 해가 걸려 있다. 15년 동안 한 치도 움직이지 않은 해. 렌즈 받침에는 아래층 계산실로 빛을 떨어뜨리는 거울 통로가 나 있다.",
+         "en": "Beyond the rail, where the lens points, hangs the sun. It hasn't moved a hair in fifteen years. Beneath the lens a mirrored shaft drops its light into the calculation room below."
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "zones": [
+  {"id": "observatory_path", "points": [[20, 46], [49, 46], [49, 78], [20, 78]]},
+  {"id": "forecourt", "points": [[33, 31], [54, 31], [54, 40], [33, 40]]},
+  {"id": "observatory_door", "points": [[38, 30], [43, 30], [43, 32], [38, 32]]},
+  {"id": "sun_stones", "points": [[19, 14], [28, 14], [28, 26], [19, 26]]}
+ ],
+ "spawns": [{"id": "fighter", "cell": [39, 75]}, {"id": "rogue", "cell": [40, 75]}, {"id": "cleric", "cell": [39, 76]}, {"id": "wizard", "cell": [40, 76]}, {"id": "amber_entry", "cell": [39, 75]}],
+ "waypoints": [
+  {"id": "observatory_road", "cell": [40, 72], "name": {"ko": "협곡 숲길", "en": "Gorge Trail"}},
+  {"id": "observatory_forecourt", "cell": [40, 35], "name": {"ko": "천문관 앞마당", "en": "Observatory Forecourt"}}
+ ],
+ "transitions": [
+  {"cell": [39, 78], "to": "amber_fields", "spawn": "observatory_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [40, 78], "to": "amber_fields", "spawn": "observatory_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [41, 78], "to": "amber_fields", "spawn": "observatory_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
+ ],
+ "objects": [
+  {
+   "cell": [40, 29],
+   "id": "observatory_door",
+   "material": "wood",
+   "hp": 40,
+   "ac": 15,
+   "lock": {"dc": 20, "key": "", "locked": true},
+   "door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_chained"}
+  },
+  {"cell": [53, 37], "id": "student_pack", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 35, "potion_of_healing": 2, "honeyed_ham": 1}}
+ ],
+ "flag_effects": [
+  {
+   "flag": "act1_odric_blackmailed",
+   "effects": [{"type": "unlock", "object": "observatory_door"}, {"type": "mark", "object": "observatory_door", "text": {"ko": "오드릭의 서고 열쇠가 맞는다", "en": "Odric's archive key fits"}}]
+  },
+  {"flag": "observatory_sealed_open", "effects": [{"type": "unlock", "object": "observatory_door"}]}
+ ],
+ "examines": [
+  {
+   "id": "sun_stones",
+   "cell": [23, 19],
+   "ability": "int",
+   "skill": "history",
+   "dc": 12,
+   "name": {"ko": "해 돌", "en": "The Sun Stones"},
+   "success": {
+    "text": {
+     "ko": "돌 일곱이 둥글게 섰다. 돌마다 해가 지나는 자리가 새겨져 있고, 일곱 자리 모두 같은 날 같은 시각으로 맞춰져 있다. 한 해의 해넘이. 큰 해넘이제 날이다.",
+     "en": "Seven stones stand in a ring. Each is carved with a point on the sun's path, and all seven are set to the same hour of the same day: one sunset, the day of the Great Sunset Festival."
+    }
+   },
+   "fail": {"text": {"ko": "돌 일곱이 둥글게 섰다. 해가 지나는 길을 재던 돌 같지만, 눈금이 닳아 읽을 수 없다.", "en": "Seven stones stand in a ring. They seem to have measured the sun's path, but the marks are too worn to read."}}
+  },
+  {
+   "id": "student_camp",
+   "cell": [51, 37],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 10,
+   "name": {"ko": "버려진 천막", "en": "The Abandoned Tent"},
+   "success": {
+    "text": {
+     "ko": "천문원 학생의 것. 공책 마지막 장: 「부원장님이 문을 잠갔다. 안에서 다들 같은 식을 쓰고 있다. 나는 셈이 느려서 살았다.」",
+     "en": "A student's tent. The last page of the notebook reads: \"The Vice-Director locked the door. Inside, everyone is writing the same equation. I was slow at sums. That's what saved me.\""
+    }
+   },
+   "fail": {"text": {"ko": "천문원 학생이 쓰던 천막. 급히 떠난 흔적뿐이다.", "en": "A student of the observatory slept here. All that's left are signs of a hurried exit."}}
+  }
+ ],
+ "light_sources": [],
+ "flags": [
+  {"cell": [36, 31], "flags": ["impassable"]},
+  {"cell": [44, 31], "flags": ["impassable"]},
+  {"cell": [35, 35], "flags": ["impassable"]},
+  {"cell": [34, 35], "flags": ["impassable"]},
+  {"cell": [45, 35], "flags": ["impassable"]},
+  {"cell": [46, 35], "flags": ["impassable"]},
+  {"cell": [37, 37], "flags": ["impassable"]},
+  {"cell": [43, 37], "flags": ["impassable"]},
+  {"cell": [47, 33], "flags": ["impassable"]},
+  {"cell": [42, 74], "flags": ["impassable"]},
+  {"cell": [37, 54], "flags": ["impassable"]},
+  {"cell": [38, 54], "flags": ["impassable"]},
+  {"cell": [36, 54], "flags": ["impassable"]},
+  {"cell": [39, 55], "flags": ["impassable"]},
+  {"cell": [50, 34], "flags": ["impassable"]},
+  {"cell": [49, 34], "flags": ["impassable"]},
+  {"cell": [51, 34], "flags": ["impassable"]},
+  {"cell": [52, 35], "flags": ["impassable"]},
+  {"cell": [20, 17], "flags": ["impassable"]},
+  {"cell": [22, 15], "flags": ["impassable"]},
+  {"cell": [25, 16], "flags": ["impassable"]},
+  {"cell": [26, 19], "flags": ["impassable"]},
+  {"cell": [25, 22], "flags": ["impassable"]},
+  {"cell": [22, 23], "flags": ["impassable"]},
+  {"cell": [20, 21], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "forecourt", "size": "medium", "name": {"ko": "옛 천문관", "en": "The Old Observatory"}},
+  {"zone": "sun_stones", "size": "small", "name": {"ko": "해 돌", "en": "The Sun Stones"}},
+  {"zone": "observatory_top", "size": "medium", "name": {"ko": "관측대", "en": "The Observation Deck"}}
+ ],
+ "zone_rewards": [{"zone": "stacks", "step": "combat_close_major"}, {"zone": "calc_room", "step": "combat_close_major"}],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "air": {"motes": [["amber", 2], ["leaf", 1]], "density": 0.9, "haze": 0.08, "mist_col": [0.9, 0.68, 0.38], "mist": [0.8, 1.0, 0.1, 0.004]},
+  "stories": [{"scene": "wayside_grave", "at": [37, 59]}],
+  "ruin_build": [
+   {"kind": "column", "x": 34.5, "z": 38.5, "h": 1.5, "r": 0.24, "broken": true},
+   {"kind": "column", "x": 46.5, "z": 39.5, "h": 1.0, "r": 0.24, "broken": true},
+   {"kind": "stele", "x": 34.5, "z": 70.5, "s": 0.9, "tilt": 0.06},
+   {"kind": "stele", "x": 20.5, "z": 52.5, "s": 0.8, "tilt": 0.06},
+   {"kind": "tree", "x": 56.5, "z": 30.5, "s": 1.1, "leaf": "leaves_red"},
+   {"kind": "tree", "x": 28.5, "z": 40.5, "s": 1.0, "leaf": "leaves_red"}
+  ],
+  "ruin_block": [[34, 38], [46, 39], [34, 70], [20, 52], [56, 30], [28, 40]],
+  "ruin_prop_gain": 0.72,
+  "props": [
+   {"id": "statue_robed", "v": "intact", "at": [36, 31]},
+   {"id": "statue_robed", "v": "weeping", "at": [44, 31]},
+   {"id": "bench", "v": "base", "at": [35, 35]},
+   {"id": "bench", "v": "broken", "at": [45, 35]},
+   {"id": "street_lamp", "v": "unlit", "at": [37, 37]},
+   {"id": "street_lamp", "v": "unlit", "at": [43, 37]},
+   {"id": "stone_tablet", "v": "mossy", "at": [47, 33]},
+   {"id": "signpost", "v": "one", "at": [42, 74]},
+   {"id": "cart", "v": "broken", "at": [37, 54]},
+   {"id": "crate", "v": "broken", "at": [39, 55]},
+   {"id": "tent", "v": "collapsed", "at": [50, 34]},
+   {"id": "crate", "v": "open", "at": [52, 35]},
+   {"id": "books", "v": "scattered", "at": [49, 36]},
+   {"id": "papers", "v": "a", "at": [46, 38]},
+   {"id": "bedroll", "v": "used", "at": [51, 37]},
+   {"id": "rune_stone", "v": "dormant", "at": [20, 17]},
+   {"id": "rune_stone", "v": "dormant_b", "at": [22, 15]},
+   {"id": "rune_stone", "v": "dormant_c", "at": [25, 16]},
+   {"id": "rune_stone", "v": "dormant", "at": [26, 19]},
+   {"id": "rune_stone", "v": "dormant_b", "at": [25, 22]},
+   {"id": "rune_stone", "v": "dormant_c", "at": [22, 23]},
+   {"id": "rune_stone", "v": "dormant", "at": [20, 21]},
+   {"id": "magic_circle", "v": "a_chalk", "at": [23, 19]}
+  ]
+ },
+ "source": "original"
+}

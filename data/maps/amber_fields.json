@@ -4195,6 +4195,13 @@
     "ashcloak_slain",
     "seen_ashcloak_hunt|marok_forgave"
    ]
+  },
+  {
+   "id": "observatory_entry",
+   "cell": [
+    40,
+    5
+   ]
   }
  ],
  "waypoints": [
@@ -4345,6 +4352,42 @@
    "name": {
     "ko": "저녁의 집 본원으로",
     "en": "To the House of Evening"
+   }
+  },
+  {
+   "cell": [
+    39,
+    1
+   ],
+   "to": "old_observatory",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "옛 천문관으로",
+    "en": "To the Old Observatory"
+   }
+  },
+  {
+   "cell": [
+    40,
+    1
+   ],
+   "to": "old_observatory",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "옛 천문관으로",
+    "en": "To the Old Observatory"
+   }
+  },
+  {
+   "cell": [
+    41,
+    1
+   ],
+   "to": "old_observatory",
+   "spawn": "amber_entry",
+   "name": {
+    "ko": "옛 천문관으로",
+    "en": "To the Old Observatory"
    }
   }
  ],
