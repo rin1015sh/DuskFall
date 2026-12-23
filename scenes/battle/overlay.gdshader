@@ -48,6 +48,7 @@ uniform float sky_leafy = 0.0;
 uniform vec3 water_col = vec3(0.28, 0.66, 0.62);
 uniform vec3 water_deep = vec3(0.03, 0.22, 0.26);
 uniform float water_k = 0.0;
+uniform bool ink_bank = false;  // 먹선 화풍 물가(2026-12-23): 매끈한 밝은 테 대신 젖은 진흙 둑 + 끊긴 거품 줄 + 비치는 얕은 바닥 + 짧은 물결 획
 uniform vec3 water_elev = vec3(0.0, 1.0, 0.0);  // 깊이 어둠 되돌림: 낮은 높이·높은 높이·세기
 uniform vec3 leafy_dark = vec3(0.07, 0.15, 0.13);
 uniform vec3 leafy_light = vec3(0.27, 0.42, 0.28);
@@ -274,6 +275,22 @@ void fragment() {
 	}
 	if (ice) {
 		// 얼음 테는 위 서리 테로 끝
+	} else if (ink_bank && R > 0.0) {
+		vec2 q = floor(vec2(ps.x, ps.y * SIN_P) * 32.0);
+		float m = margin / rim + (vnoise(q / 3.0) - 0.5) * 1.3;
+		if (m < 0.9) {
+			col = vec4(vec3(0.23, 0.18, 0.115) * (0.75 + 0.5 * vnoise(q / 1.7 + 9.0)), 1.0);
+		} else if (m < 1.5) {
+			col.rgb = mix(col.rgb * 0.62, vec3(0.6, 0.64, 0.5), step(0.52, vnoise(q * vec2(0.22, 0.8) + 3.0)) * 0.75);
+		} else if (m < 3.6) {
+			col.rgb = mix(col.rgb, vec3(0.36, 0.35, 0.22) * (0.8 + 0.4 * vnoise(q / 2.3)), 0.4 * (3.6 - m) / 2.1);
+		}
+		if (m > 2.0) {  // 짧은 가로 획: 줄마다 자리가 다르고 천천히 흐른다
+			float r0 = fract(sin(q.y * 12.9898) * 43758.5453);
+			float sx = q.x + r0 * 97.0 + floor(TIME * (1.0 + r0 * 2.0));
+			float hk = fract(sin(dot(vec2(floor(sx / 11.0), q.y), vec2(12.9898, 78.233))) * 43758.5453);
+			if (hk > 0.93 && fract(sx / 11.0) < 0.3 + hk * 0.5) col.rgb *= hk > 0.965 ? 1.32 : 0.76;
+		}
 	} else if (margin < rim * 0.5) {
 		col.rgb = mix(col.rgb, vec3(0.78, 0.88, 0.86), 0.5);  // 5) 물가 젖은 테
 		col.a = max(col.a, 0.95);

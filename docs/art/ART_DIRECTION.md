@@ -145,6 +145,7 @@
 | 벽 담쟁이(2026-12-22) | tools/art/make_ivy.py → assets/ruin_tex/ivy.png | `python3 tools/art/make_ivy.py` 뒤 import | 담쟁이 모양 |
 | 먹선 화풍 재질 26장(2026-12-23) | tools/art/make_ink_textures.py → assets/ink_tex | `python3 tools/art/make_ink_textures.py [--only grass,dirt] [--sheet 견본.png]` 뒤 import | 먹선 맵의 땅·벽·지붕 |
 | 먹선 화풍 나무·덤불(2026-12-23) | tools/art/make_ink_flora.py → assets/ink_kit(flora·flora_red — 키트 칸 크기·발 자리 그대로) | `python3 tools/art/make_ink_flora.py [--sheet 견본.png]` 뒤 import | 먹선 맵의 나무 |
+| 먹선 화풍 땅 식물·바위(2026-12-23) | tools/art/make_ink_ground.py → assets/ink_kit(flora에 이어 그림·nature·ink_meadow.png·meadow_kit.json) | `python3 tools/art/make_ink_ground.py [--sheet 견본.png]` 뒤 import(make_ink_flora.py를 돌리면 이것도 다시) | 들풀·꽃·갈대·죽은 나무·바위 |
 | 먹선 화풍 건물 덧붙이(2026-12-23) | tools/art/make_ink_dress.py → assets/ink_tex/dress.png | `python3 tools/art/make_ink_dress.py` 뒤 import(자리는 building_dress.gd ATLAS와 같게) | 담쟁이·장작·처마 무늬 |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
 | 그래픽 일관성 검사(2026-12-22) | tools/art/check_art.py — 재질 자글거림·외톨이 점·색 수·이음, 장식 2×2 도트 격자, 캡처 밝기 폭 | `python3 tools/art/check_art.py [--shots <폴더> --dot 2]` | 재질·장식을 새로 그린 뒤 |

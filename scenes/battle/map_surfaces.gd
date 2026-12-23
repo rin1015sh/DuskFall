@@ -4,6 +4,7 @@ extends RefCounted
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
+const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const SURFACE_ART := {
 	"water": ["tile", "ground_water"], "deep_water": ["tile", "ground_water"], "ice": ["tile", "ground_ice"],
 	"mud": ["tile", "ground_mud"], "electrified_water": ["tile", "ground_water"], "blood": ["tile", "ground_mud"],
@@ -158,6 +159,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 	var om: ShaderMaterial = mv._mats["floors_overlay"]
 	om.set_shader_parameter("surf", mv._surf_tex)
 	om.set_shader_parameter("tints", tints)
+	om.set_shader_parameter("ink_bank", TerrainRuin.tex_dir != "")
 	var wa: Dictionary = mv.art().get("water", {})
 	if not wa.is_empty():  # 맵 물 색(유적 화풍 — overlay water_col·water_deep·water_k)
 		om.set_shader_parameter("water_col", Color(String(wa.get("col", "#47a89e"))))

@@ -91,6 +91,7 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter("tex", tex)
 	m.set_shader_parameter("tex_units", maxf(1.0, tex.get_width() / 32.0))  # 32도트 = 1칸(바닥 256 = 8칸, 2026-12-19)
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
+	m.set_shader_parameter("tuft_edge", tex_dir != "" and base in ["dirt", "gravel_road", "sand", "ash"])
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS or base in ROOF_KEYS else 0)
 	if base == "glass_lit":
 		m.set_shader_parameter("sun_k", 0.0)

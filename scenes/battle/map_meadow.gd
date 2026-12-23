@@ -21,11 +21,13 @@ const EDGE := 0.6  # 무리 문턱(높을수록 드묾)
 
 var mv
 var dk: RefCounted
+var ink := false  # 먹선 화풍(화면 마감 kit_dir) — 새 풀 그림, 무리를 더 촘촘히, 땅 경계에 풀 술
 
 
 func _init(host) -> void:
 	mv = host
-	dk = DungeonKit.open("res://assets/pixel_decor/kit.json")
+	ink = DungeonKit.look_dir != ""
+	dk = DungeonKit.open(DungeonKit.look_dir.path_join("meadow_kit.json") if ink else "res://assets/pixel_decor/kit.json")
 
 
 ## 넓은 값 잡음(크기 s칸)
@@ -103,7 +105,9 @@ func build(busy: Dictionary) -> void:
 		if not key in ["grass", "grass_dry", "moss"]:
 			continue
 		var f := noise(Vector2(c), 6.5, 11.0) * 0.72 + noise(Vector2(c), 2.6, 31.0) * 0.28
-		var want := maxf(0.0, f - EDGE) * 7.0
+		if ink:
+			_fringe(c, key)
+		var want := maxf(0.0, f - (EDGE - 0.08 if ink else EDGE)) * 7.0
 		if want <= 0.0:
 			continue
 		var n := int(want) + (1 if mv._rand(c, Vector2i(0, 43), 79) < want - floorf(want) else 0)
@@ -114,3 +118,23 @@ func build(busy: Dictionary) -> void:
 
 func _put(id: String, v: String, c: Vector2i, at: Vector2) -> void:
 	mv.decor_b._decor(dk, id, v, mv._rand(c, Vector2i(int(at.x * 32.0), 46), 97) < 0.5, Vector3(at.x, float(mv.grid.height(c)), at.y), mv._tint(c), true, true)
+
+
+## 땅 경계 풀 술(먹선): 풀 칸이 풀 아닌 바닥과 맞닿은 변마다 낮은 풀을 걸친다 — 흙이 풀 밑으로 들어가 보이게. 풀밭 안에도 드문드문.
+func _fringe(c: Vector2i, key: String) -> void:
+	var col := "d" if key == "grass_dry" else "g" if key == "grass" else "s"
+	var h: int = mv.grid.height(c)
+	for i in 4:
+		var d: Vector2i = [Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 0), Vector2i(-1, 0)][i]
+		var n := c + d
+		if not mv.grid.in_bounds(n) or mv.grid.has_flag(n, "wall") or mv.grid.height(n) != h or mv.grid.surface_id(n).contains("water"):
+			continue
+		if mv.ruin_t.top_key(n) in ["grass", "grass_dry", "moss"] or mv._rand(c, d, 151) > 0.62:
+			continue
+		var at: Vector2 = Vector2(c) + Vector2(0.5, 0.5) + Vector2(d) * 0.46 + Vector2(-d.y, d.x) * (mv._rand(c, d, 157) - 0.5) * 0.7
+		_put("clump", "edge_%s%d" % [col, int(mv._rand(c, d, 163) * 3.0) % 3], c, at)
+	var r: float = mv._rand(c, Vector2i(7, 7), 167)
+	if r < 0.14:
+		_put("clump", "edge_%s%d" % [col, int(r * 100.0) % 3], c, Vector2(c) + Vector2(0.5, 0.5))
+	elif r > 0.985:
+		_put("clump", "twig_a" if r > 0.993 else "twig_b", c, Vector2(c) + Vector2(0.5, 0.5))

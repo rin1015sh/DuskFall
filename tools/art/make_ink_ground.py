@@ -1,0 +1,480 @@
+"""먹선 화풍 땅 식물·바위(2026-12-23 전면 개편 2단계). make_ink_flora.py 다음에 돌린다(같은 flora 시트에 이어 그림).
+
+1) 키트 시트의 옛 그림을 같은 칸·같은 발 자리에: 가시나무·큰 나무·탄 나무·키 큰 풀·들꽃·부들·갈대·그루터기·통나무(flora), 바위·이끼 바위·잡초(nature)
+2) 들풀 무리·경계 풀 술·잔가지·자갈 새 시트: assets/ink_kit/ink_meadow.png + meadow_kit.json (scenes/battle/map_meadow.gd)
+
+python3 tools/art/make_ink_ground.py [--sheet 견본.png]
+"""
+import json
+import os
+import sys
+import numpy as np
+from PIL import Image
+from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, SRC, bare, broadleaf, pal
+
+GREEN = pal("#1d2816", "#2a391d", "#3b4f27", "#526a31", "#6d843d", "#8b9f4e", "#a9b765")
+SAGE = pal("#222a1e", "#313d2a", "#455439", "#5d6d49", "#78885a", "#95a26f", "#b2ba89")
+STRAW = pal("#30261a", "#4a3a24", "#6a5531", "#8b7340", "#a88f54", "#c4ad6e", "#dcc98e")
+REED = pal("#2a2517", "#433a22", "#615531", "#807243", "#9d8e57", "#b9aa70", "#d0c38c")
+WOOD = pal("#3a2618", "#6b4a2e", "#94704a", "#b8946a", "#d2b288")
+CHAR = pal("#0e0c0d", "#181516", "#231f20", "#302b2b", "#3f3838", "#514847", "#665b58")
+STONE = pal("#24241f", "#38382f", "#504f44", "#69675a", "#838071", "#9d9988", "#b7b29f")
+MOSS = pal("#2a3519", "#3d4c22", "#4a5a27", "#55662c", "#627233", "#708039", "#7e8c42", "#8b984b")
+
+
+def blade(p, x, y, a, ln, bend, col, wid=1.6, lv0=0.6):
+    """밑동에서 휘며 뻗는 잎 한 장: 밑은 어둡고 끝은 밝다."""
+    n = max(3, int(ln * 1.5))
+    for i in range(n):
+        t = i / (n - 1)
+        b = a + bend * t * t
+        x += np.sin(b) * ln / n
+        y -= np.cos(b) * ln / n
+        k = int(np.clip(lv0 + t * 4.6, 0, 6))
+        p.dot(round(x), round(y), col[k])
+        if wid * (1 - t) > 0.55:
+            p.dot(round(x) + 1, round(y), col[max(0, k - 1)])
+    return x, y
+
+
+def tuft(p, cx, y, h, n, col, spread=0.75, foot=3.0, droop=0.5):
+    """풀 다발: 뒤에 어두운 잎, 앞에 밝은 잎 — 왼쪽이 밝다."""
+    r = p.r
+    for x in range(int(-foot), int(foot) + 1):
+        p.dot(cx + x, y, col[0])
+    for front in (0, 1):
+        for i in r.permutation(n):
+            t = (i + 0.5) / n * 2 - 1
+            blade(p, cx + t * foot, y + front, t * spread + r.normal(0, 0.1), h * (1 - 0.3 * abs(t)) * r.uniform(0.72, 1.05) * (0.85 if front else 1.0),
+                  t * droop + r.normal(0, 0.15), col, 1.7 if front else 1.0, (1.1 if front else -0.6) - t * 0.5)
+
+
+def leafy(p, cx, y, h, n, col, wide=2.6):
+    """넓은 잎 들풀(소리쟁이·질경이): 가운데 잎맥이 밝은 타원 잎."""
+    r = p.r
+    for i in sorted(range(n), key=lambda k: -abs(k - n / 2)):
+        t = (i + 0.5) / n * 2 - 1
+        a, ln = t * 1.05 + r.normal(0, 0.08), h * (1 - 0.22 * abs(t)) * r.uniform(0.85, 1.08)
+        for j in range(int(ln * 1.4)):
+            f = j / (ln * 1.4)
+            w = wide * np.sin(np.pi * min(1, f * 0.92 + 0.08)) ** 0.8
+            x0, y0 = cx + np.sin(a) * j / 1.4, y - np.cos(a) * j / 1.4 + f * f * abs(t) * 4
+            for d in np.arange(-w, w + 0.5, 0.7):
+                lv = 2 + f * 2.2 + (0.8 if d < 0 else -0.6) + (1 if abs(d) < 0.4 else 0) - (1.4 if abs(d) > w - 0.7 else 0)
+                p.dot(round(x0 + d * np.cos(a)), round(y0 + d * np.sin(a)), col[int(np.clip(lv, 0, 6))])
+
+
+def bloom(p, x, y, c, big=False):
+    lo, mid, hi = c
+    for ox, oy, k in ((0, 0, hi), (-1, 0, mid), (1, 0, mid), (0, -1, mid), (0, 1, lo)) + (((-1, -1, mid), (1, -1, mid), (1, 1, lo), (-1, 1, lo)) if big else ()):
+        p.dot(x + ox, y + oy, k)
+
+
+WHITE = pal("#a39c84", "#ded8c0", "#d8a838")
+YELL = pal("#99702a", "#d8ac44", "#f0d47c")
+VIOL = pal("#514578", "#8272ac", "#b5a6d6")
+ROSE = pal("#7c3a44", "#b8606a", "#dc9a96")
+RED = pal("#6e2119", "#b23c28", "#dd7148")
+
+
+def flowers(w, h, fx, fy, seed, cols, green=GREEN):
+    p = Pic(w, h, seed)
+    r = p.r
+    pts = sorted(((r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(9)), key=lambda q: q[1])
+    for i, (u, v) in enumerate(pts):
+        x, y = fx + u * (w * 0.5 - 9) * 0.8, fy + v * 3
+        tuft(p, x, y, 6, 4, green, 0.8, 1.5)
+        for _ in range(2):
+            x1, y1 = blade(p, x, y, r.normal(0, 0.25), max(4, min(13, y - 3)) * r.uniform(0.65, 1.0), r.normal(0, 0.2), green, 0.6)
+            bloom(p, round(x1), round(y1), cols[i % len(cols)], r.random() < 0.6)
+    return p
+
+
+def grass(w, h, fx, fy, seed, col, n=3, seeds=False):
+    p = Pic(w, h, seed)
+    r = p.r
+    p.shade(fx, fy, w * 0.33, 3, 80)
+    for i in range(n):
+        u = (i + 0.5) / n * 2 - 1
+        x, y = fx + u * w * 0.24 + r.normal(0, 1), fy + r.uniform(-2, 2)
+        hh = (fy - 3) * r.uniform(0.72, 0.95)
+        if seeds:
+            for _ in range(3):
+                x1, y1 = blade(p, x, y, r.normal(0, 0.28), hh, r.normal(0, 0.25), STRAW, 0.5, 1.5)
+                for j in range(4):
+                    p.dot(x1 + j % 2, y1 + j, STRAW[6 - j // 2])
+        tuft(p, x, y, hh * (0.72 if seeds else 0.92), 10, col, 0.62, 3.6)
+    return p
+
+
+def reeds(w, h, fx, fy, seed, n, heads=False, lie=False):
+    """갈대: 곧은 줄기 다발 + 휘는 긴 잎, heads = 부들 이삭."""
+    p = Pic(w, h, seed)
+    r = p.r
+    half = min(fx, w - fx) - 5
+    p.shade(fx, fy, half, 4, 80)
+    for i in range(n):
+        x, y = fx + r.uniform(-1, 1) * half * 0.8, fy + r.uniform(-3, 3)
+        ln = (fy - 4) * r.uniform(0.62, 0.97)
+        a = r.normal(0, 0.07) if not lie else r.choice((-1.3, 1.25)) + r.normal(0, 0.15)
+        ln = ln if not lie else half * 0.9
+        x1, y1 = blade(p, x, y, a, ln, r.normal(0, 0.12), REED if r.random() < 0.7 else GREEN, 1.8, 0.8)
+        for _ in range(2):
+            f = r.uniform(0.15, 0.6)
+            blade(p, x + (x1 - x) * f, y + (y1 - y) * f, r.choice((-1, 1)) * r.uniform(0.3, 0.7), ln * 0.36, r.choice((-1, 1)) * 0.6, GREEN if heads else REED, 1.0, 1.4)
+        if heads and i % 3 != 2:
+            for j in range(9):
+                for d in (0, 1, 2):
+                    p.dot(x1 - 1 + d, y1 + j, BARK[(5, 4, 2)[d]] if 0 < j < 8 else BARK[2])
+        elif not lie:
+            for j in range(6):
+                p.dot(x1 + (j % 2) * np.sign(a), y1 + j, REED[6 - j // 3])
+    for i in range(4):
+        tuft(p, fx + (i - 1.5) * half * 0.45, fy + 2, 8, 5, GREEN, 0.8, 2)
+    return p
+
+
+def stump(w, h, fx, fy, seed, bark=BARK, moss=False, axe=False):
+    p = Pic(w, h, seed)
+    r = p.r
+    p.shade(fx + 3, fy + 2, 17, 6, 80)
+    p.roots(fx, fy + 1, 13, bark)
+    rx, ry, top = 9.5, 4.8, fy - 11
+    for x in np.arange(-rx, rx + 0.6, 0.5):  # 옆면: 세로 껍질
+        u = x / rx
+        e = ry * np.sqrt(max(0, 1 - u * u))
+        for y in np.arange(top, fy + e, 0.5):
+            lv = 3.2 - u * 2.0 + 1.1 * np.sin(x * 2.2 + np.sin(y * 0.4)) - (1 if y > fy + e - 2 else 0)
+            p.dot(round(fx + x + u * max(0, y - fy + 4) * 0.3), round(y), bark[int(np.clip(lv, 0, 6))])
+    cut = WOOD if bark is not CHAR else CHAR[1:6]
+    for y in np.arange(-ry, ry + 0.5, 0.5):  # 벤 자리: 나이테
+        for x in np.arange(-rx, rx + 0.5, 0.5):
+            d = np.hypot(x / rx, y / ry)
+            if d <= 1:
+                k = 1 if d > 0.86 else (3 if int(d * 7 + 0.4) % 2 else 4) - (1 if x > 3 else 0)
+                p.dot(round(fx + x), round(top + y), cut[k])
+    if moss:
+        for _ in range(46):
+            a = r.uniform(0, 6.283)
+            p.leaf(fx + np.cos(a) * rx * r.uniform(0.6, 1), top + 2 + abs(np.sin(a)) * r.uniform(0, 12), int(r.integers(2, 6)), LEAF["green"])
+    if axe:
+        p.limb(fx + 1, top - 1, -0.95, 17, 2, 2, BARK, 0.0)
+        for y in range(5):
+            for x in range(6):
+                p.dot(fx - 3 + x, top - 4 + y, STONE[5 if y < 2 else 3 if x > 1 else 6])
+    return p
+
+
+def log(w, h, fx, fy, seed, bark=BARK, moss=False, hollow=False):
+    p = Pic(w, h, seed)
+    r = p.r
+    x0, x1, rad = 6, w - 14, 7.5
+    cy = fy - 6
+    p.shade((x0 + x1) / 2 + 3, fy + 2, (x1 - x0) * 0.52, 5, 90)
+    for x in range(int(x0), int(x1)):
+        wob = np.sin(x * 0.09 + seed) * 1.2
+        for y in np.arange(-rad, rad + 0.5, 0.5):
+            v = y / rad
+            lv = 4.4 - (v + 1) * 1.9 + 1.0 * np.sin(y * 1.9 + np.sin(x * 0.12) * 1.5) - (1 if (x * 7 + int(y)) % 23 == 0 else 0)
+            p.dot(x, round(cy + y + wob), bark[int(np.clip(lv, 0, 6))])
+    p.limb(x0 + (x1 - x0) * 0.62, cy - 5, -1.1, 9, 3, 1.6, bark, 0.02)
+    cut = WOOD if bark is not CHAR else CHAR[1:6]
+    wob = np.sin(x1 * 0.09 + seed) * 1.2
+    for y in np.arange(-rad, rad + 0.5, 0.5):
+        for x in np.arange(-4.2, 4.7, 0.5):
+            d = np.hypot(x / 4.2, y / rad)
+            if d <= 1:
+                c = cut[1 if d > 0.84 else 3 if int(d * 6) % 2 else 4]
+                if hollow and d < 0.72:
+                    c = BARK[0]
+                p.dot(round(x1 + x), round(cy + y + wob), c)
+    if moss:
+        for _ in range(130):
+            x = x0 + 3 + r.beta(1.6, 2.2) * (x1 - x0 - 8)
+            p.leaf(x, cy - rad + abs(r.normal(0, 3.2)) + np.sin(x * 0.09 + seed) * 1.2, int(r.integers(2, 6)), LEAF["green"])
+    return p
+
+
+def stone(p, cx, by, rx, rz, seed, moss=0.0, tone=0.0, planes=11):
+    """깎인 바위: 둥근 덩이의 겉면을 면 몇 장으로 끊어(가장 가까운 면 방향) 면마다 한 밝기, 모서리는 밝은 날·어두운 금."""
+    r = np.random.default_rng(seed)
+    d = r.normal(0, 1, (planes, 3))
+    d[:, 2] = abs(d[:, 2]) + 0.35
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    light = np.array([-0.55, -0.62, 0.56])
+    cy = by - rz * 0.92
+    n0 = r.uniform(0, 6, 3)
+    H, W = p.h, p.w
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    ang = np.arctan2(yy - cy, xx - cx)
+    wob = 1 + 0.07 * np.sin(ang * 3 + n0[0]) + 0.05 * np.sin(ang * 5 + n0[1])
+    u, v = (xx - cx) / rx / wob, (yy - cy) / rz / wob
+    v = np.where(v > 0, v * 1.12, v)  # 밑은 땅에 묻혀 평평
+    q = u * u + v * v
+    z = np.sqrt(np.clip(1 - q, 0, 1))
+    N = np.dstack([u, v, z])
+    sc = N @ d.T
+    o = np.sort(sc, axis=2)
+    fid = sc.argmax(2)
+    lum = (d @ light)[fid]
+    lv = 1.75 + lum * 3.1 - v * 1.1 + tone
+    g = np.random.default_rng(seed + 1).random((H, W))
+    lv = lv + (g > 0.93) * 0.8 - (g < 0.06) * 0.9
+    edge = (o[..., -1] - o[..., -2]) < 0.035 * 14 / max(rx, 8)
+    lv = np.where(edge, lv + np.where(v < -0.1, 1.1, -1.3), lv)
+    inside = (q < 1) & (yy <= by)
+    lv = np.where(q > 0.86, np.where((u + v) < -0.4, lv + 0.6, lv - 0.9), lv)
+    for y, x in zip(*np.nonzero(inside)):
+        p.dot(x, y, STONE[int(np.clip(round(lv[y, x]), 0, 6))])
+    if moss > 0:
+        for _ in range(int(rx * rz * moss)):
+            a, k = r.uniform(-1, 1), abs(r.normal(0, 0.5))
+            x, y = cx + a * rx * 0.85, cy - rz * np.sqrt(max(0, 1 - a * a * 0.8)) + 2 + k * rz * 0.55
+            if 0 <= int(y) < H and 0 <= int(x) < W and inside[int(y), int(x)]:
+                p.leaf(x, y, int(np.clip(4.4 - k * 2 - a + r.normal(0, 0.6), 0, 6)), MOSS)
+
+
+def rock(w, h, fx, fy, seed, parts, moss=0.0, grassy=True):
+    """바위 무리: parts = [(dx, 반지름, 높이), ...] 뒤에서 앞으로."""
+    p = Pic(w, h, seed)
+    rmax = min(fx, w - fx) - 3
+    by = fy + 3
+    for i, (dx, rr, rz) in enumerate(parts):
+        stone(p, fx + dx * rmax, by - (len(parts) - 1 - i) * 1.5, rr * rmax, min(rz * rmax, (by - 3) / 1.95), seed * 7 + i, moss, 0.0, 7 + int(rr * 8))
+    p.shade(fx + 2, by, rmax * 0.95, 4 + rmax * 0.08, 90)
+    if grassy:
+        for i in range(3 if rmax > 14 else 2):
+            tuft(p, fx + p.r.uniform(-1, 1) * rmax * 0.8, by + 1, 5 + rmax * 0.1, 5, GREEN, 0.7, 1.5)
+    return p
+
+
+def weeds(w, h, fx, fy, seed, kind):
+    p = Pic(w, h, seed)
+    r = p.r
+    if kind == "fern":
+        for i in range(8):
+            t = (i + 0.5) / 8 * 2 - 1
+            a, x, y = t * 0.8, float(fx), float(fy)
+            for j in range(int(fy * 1.5)):
+                f = j / (fy * 1.5)
+                b = a + t * 1.0 * f * f
+                x += np.sin(b) * 0.72
+                y -= np.cos(b) * 0.72
+                ww = 3.4 * np.sin(np.pi * min(1, f * 0.85 + 0.12))
+                p.dot(round(x), round(y), GREEN[min(5, 2 + int(f * 3))])
+                if j % 2 == 0:
+                    for d in range(1, int(ww) + 1):
+                        p.dot(round(x - np.cos(b) * d), round(y - np.sin(b) * d), GREEN[min(6, 3 + int(f * 3))])
+                        p.dot(round(x + np.cos(b) * d), round(y + np.sin(b) * d), GREEN[max(0, 1 + int(f * 3))])
+    elif kind == "dead":
+        for s in (-0.8, -0.35, 0.05, 0.45, 0.9):
+            p.limb(fx, fy, -np.pi / 2 + s, fy * 0.55, 2.4, 1.2, BARK_GREY, 0.05, 1)
+    elif kind == "bramble":
+        for i in range(7):
+            s = (i - 3) / 3
+            p.limb(fx + s * 9, fy + 1, -np.pi / 2 + s * 0.9, fy * 0.8, 2, 1.1, BARK, 0.1)
+        for _ in range(34):
+            p.leaf(fx + r.normal(0, w * 0.17), fy - abs(r.normal(0, fy * 0.35)), int(r.integers(2, 6)), LEAF["deep"])
+    elif kind == "sprouts":
+        for i in range(5):
+            leafy(p, fx + (i - 2) * w * 0.15, fy + (i % 2) * 3, 6, 4, GREEN, 1.5)
+    else:
+        tuft(p, fx, fy, fy * 0.85, 12, STRAW if kind == "dry" else GREEN, 0.8, 3.5)
+    return p
+
+
+def giant(w, h, fx, fy, seed, hollow=False, lean=0.0):
+    p = broadleaf(w, h, fx, fy, seed, "deep", 0.46, 17.0, lean)
+    if hollow:
+        for y in np.arange(-9, 9.5, 0.5):
+            for x in np.arange(-5, 5.5, 0.5):
+                d = (x / 5) ** 2 + (y / 9) ** 2
+                if d <= 1:
+                    p.dot(fx + x, fy - 8 + y, BARK[0] if d < 0.72 else BARK[1 if x > 0 else 4])
+    return p
+
+
+def thorn(w, h, fx, fy, seed, leaf=None, vines=False, bark=BARK_GREY, tw=7.0):
+    p = bare(w, h, fx, fy, seed, bark, tw)
+    r = p.r
+    ys, xs = np.nonzero((p.a > 200) & (np.arange(h)[:, None] < fy * 0.62))
+    if leaf and len(ys):
+        bl = [(xs[i], ys[i], 9, 6.5) for i in r.integers(0, len(ys), 11)]
+        p.leaves(bl, LEAF[leaf], 0.5)
+    if vines and len(ys):
+        for i in r.integers(0, len(ys), 12):
+            for t in range(int(r.integers(8, 26))):
+                p.leaf(xs[i] + np.sin(t * 0.4), ys[i] + t, int(np.clip(5 - t * 0.15 + r.normal(0, 0.7), 1, 6)), LEAF["pine"])
+    return p
+
+
+R1, R2, R3 = [(0, 0.8, 0.7)], [(0.35, 0.5, 0.42), (-0.15, 0.68, 0.72)], [(0.1, 0.66, 0.85), (0.62, 0.34, 0.3), (-0.6, 0.38, 0.32)]
+SLAB = [(0.0, 0.92, 0.42), (0.55, 0.4, 0.24)]
+KIT = {
+    "flora": [
+        ("tree_giant", "a", lambda *z: giant(*z, 61)), ("tree_giant", "b", lambda *z: giant(*z, 62)), ("tree_giant", "hollow", lambda *z: giant(*z, 61, True)),
+        ("tree_thorn", "a", lambda *z: thorn(*z, 63)), ("tree_thorn", "b", lambda *z: thorn(*z, 64)), ("tree_thorn", "c", lambda *z: thorn(*z, 65)),
+        ("tree_thorn", "vined", lambda *z: thorn(*z, 63, None, True)), ("tree_thorn", "vined_b", lambda *z: thorn(*z, 64, None, True)),
+        ("tree_thorn", "leafy", lambda *z: thorn(*z, 66, "pine")), ("tree_burning", "charred", lambda *z: thorn(*z, 67, None, False, CHAR, 8.0)),
+        ("grass_tall", "a", lambda *z: grass(*z, 71, GREEN)), ("grass_tall", "b", lambda *z: grass(*z, 72, GREEN, 3, True)), ("grass_tall", "c", lambda *z: grass(*z, 73, SAGE)),
+        ("grass_tall", "dry", lambda *z: grass(*z, 74, STRAW)), ("grass_tall", "wide", lambda *z: grass(*z, 75, GREEN, 5, True)),
+        ("flowers", "white", lambda *z: flowers(*z, 81, [WHITE])), ("flowers", "violet", lambda *z: flowers(*z, 82, [VIOL])), ("flowers", "yellow", lambda *z: flowers(*z, 83, [YELL])),
+        ("flowers", "red", lambda *z: flowers(*z, 84, [RED])), ("flowers", "mixed_a", lambda *z: flowers(*z, 85, [WHITE, VIOL, YELL])), ("flowers", "mixed_b", lambda *z: flowers(*z, 86, [ROSE, WHITE, YELL])),
+        ("cattail", "a", lambda *z: reeds(*z, 91, 9, True)), ("cattail", "b", lambda *z: reeds(*z, 92, 8, True)), ("cattail", "c", lambda *z: reeds(*z, 93, 7, True)),
+        ("reed_thorn", "a", lambda *z: reeds(*z, 94, 22)), ("reed_thorn", "b", lambda *z: reeds(*z, 95, 20)), ("reed_thorn", "c", lambda *z: reeds(*z, 96, 21)),
+        ("reed_thorn", "dense", lambda *z: reeds(*z, 97, 38)), ("reed_thorn", "sparse", lambda *z: reeds(*z, 98, 11)), ("reed_thorn", "trampled", lambda *z: reeds(*z, 99, 18, False, True)),
+        ("stump", "a", lambda *z: stump(*z, 101)), ("stump", "axe", lambda *z: stump(*z, 102, axe=True)), ("stump", "mossy", lambda *z: stump(*z, 103, moss=True)), ("stump", "burnt", lambda *z: stump(*z, 104, CHAR)),
+        ("log", "a", lambda *z: log(*z, 105)), ("log", "mossy", lambda *z: log(*z, 106, moss=True)), ("log", "hollow", lambda *z: log(*z, 107, moss=True, hollow=True)), ("log", "burnt", lambda *z: log(*z, 108, CHAR)),
+    ],
+    "nature": [
+        ("rock", "small_a", lambda *z: rock(*z, 111, R1)), ("rock", "small_b", lambda *z: rock(*z, 112, R1)), ("rock", "medium_a", lambda *z: rock(*z, 113, R2)), ("rock", "medium_b", lambda *z: rock(*z, 114, R2)),
+        ("rock", "large_a", lambda *z: rock(*z, 115, R3)), ("rock", "large_b", lambda *z: rock(*z, 116, R3)), ("rock", "slab_a", lambda *z: rock(*z, 117, SLAB)), ("rock", "slab_b", lambda *z: rock(*z, 118, SLAB)),
+        ("rock", "mossy", lambda *z: rock(*z, 119, R3, 0.5)), ("boulder_mossy", "a", lambda *z: rock(*z, 120, [(0.0, 0.7, 1.0), (0.6, 0.38, 0.42), (-0.58, 0.42, 0.4)], 0.5)),
+        ("boulder_mossy", "b", lambda *z: rock(*z, 121, [(0.05, 0.72, 0.95), (-0.6, 0.38, 0.36), (0.55, 0.42, 0.46)], 0.5)),
+        ("weeds", "tuft_a", lambda *z: weeds(*z, 131, "tuft")), ("weeds", "tuft_b", lambda *z: weeds(*z, 132, "tuft")), ("weeds", "tuft_dry", lambda *z: weeds(*z, 133, "dry")),
+        ("weeds", "fern", lambda *z: weeds(*z, 134, "fern")), ("weeds", "dead_bush", lambda *z: weeds(*z, 135, "dead")), ("weeds", "bramble", lambda *z: weeds(*z, 136, "bramble")), ("weeds", "sprouts", lambda *z: weeds(*z, 137, "sprouts")),
+    ],
+}
+
+
+# ── 들풀 무리 시트 ─────────────────────────────
+def m_tuft(col, h, n, s, spread=0.7, droop=0.5):
+    p = Pic(h * 3, h + 8, s)
+    tuft(p, h * 1.5, h + 4, h, n, col, spread, 3.6, droop)
+    return p, h * 1.5, h + 4
+
+
+def m_seed(col, h, s):
+    p = grass(30, h + 6, 15, h + 3, s, col, 1, True)
+    p.a[(p.a > 0) & (p.a < 255)] = 0
+    return p, 15, h + 3
+
+
+def m_leafy(col, h, n, s, wide=2.4):
+    p = Pic(h * 3, h + 8, s)
+    leafy(p, h * 1.5, h + 3, h, n, col, wide)
+    return p, h * 1.5, h + 3
+
+
+def m_fern(h, s):
+    p = weeds(h * 3, h + 6, h * 1.5, h + 2, s, "fern")
+    return p, h * 1.5, h + 2
+
+
+def m_flower(cols, h, n, s, low=False, green=SAGE):
+    p = Pic(34, h + 10, s)
+    r = p.r
+    tuft(p, 17, h + 5, 5 if low else h * 0.55, 9, green, 0.9, 6 if low else 4)
+    for i in range(n):
+        u = (i + 0.5) / n * 2 - 1
+        x, y = blade(p, 17 + u * (8 if low else 4), h + 4, u * 0.3, (4 if low else h) * r.uniform(0.75, 1.0), u * 0.15, green, 0.6)
+        if low:
+            bloom(p, round(x), round(y), cols, True)
+        elif cols is VIOL or cols is ROSE:  # 이삭꽃
+            for j in range(6):
+                for d in (-1, 0, 1):
+                    if 0 < j < 5 or d == 0:
+                        p.dot(round(x) + d, round(y) + j, cols[2 if d < 0 or j == 0 else 1 if d == 0 else 0])
+        else:  # 우산꽃
+            for d in range(-3, 4):
+                p.dot(round(x) + d, round(y) + (abs(d) > 1), cols[1])
+                if abs(d) < 3:
+                    p.dot(round(x) + d, round(y) - 1 + (abs(d) > 1), WHITE[1] if cols is WHITE else cols[2])
+                if d % 2:
+                    p.dot(round(x) + d, round(y) + 1 + (abs(d) > 1), cols[0])
+    return p, 17, h + 5
+
+
+def m_edge(col, w, h, s):
+    """땅 경계 풀 술: 낮고 넓게 — 아래로 늘어진 잎이 흙을 덮는다."""
+    p = Pic(w + 10, h + 9, s)
+    for i in range(max(2, w // 6)):
+        tuft(p, 5 + (i + 0.5) * w / max(2, w // 6) + p.r.normal(0, 1), h + 3 + p.r.uniform(-1.5, 1.5), h * p.r.uniform(0.7, 1.05), 6, col, 0.95, 2.4, 0.8)
+    return p, (w + 10) / 2, h + 3
+
+
+def m_stones(s, parts):
+    p = Pic(44, 22, s)
+    for i, (x, rr) in enumerate(parts):
+        stone(p, 22 + x, 15 + i, rr, rr * 0.66, s * 9 + i, 0.25 if i % 2 else 0.0, 0.0, 8)
+    tuft(p, 22 + parts[0][0] - parts[0][1], 16, 5, 5, GREEN, 0.8, 1.4)
+    return p, 22, 15
+
+
+def m_twig(s):
+    p = Pic(26, 14, s)
+    p.limb(4, 9, -0.12, 15, 1.8, 1.0, BARK_GREY, 0.06, 1)
+    return p, 13, 9
+
+
+def meadow():
+    a = {"clump": {}, "bloom": {}, "stones": {}}
+    c, b, s = a["clump"], a["bloom"], a["stones"]
+    c["fan_a"], c["fan_b"] = m_tuft(GREEN, 13, 13, 1), m_tuft(SAGE, 11, 11, 2)
+    c["arch_a"], c["arch_b"], c["arch_dry"] = m_tuft(GREEN, 14, 13, 3, 0.8, 1.2), m_tuft(SAGE, 12, 11, 4, 0.8, 1.2), m_tuft(STRAW, 12, 12, 5, 0.8, 1.2)
+    c["seed_a"], c["seed_b"] = m_seed(GREEN, 21, 6), m_seed(STRAW, 19, 7)
+    c["tall_a"], c["tall_dry"] = m_tuft(GREEN, 18, 15, 8, 0.5), m_tuft(STRAW, 17, 14, 9, 0.5)
+    c["fern_a"], c["fern_b"] = m_fern(14, 10), m_fern(11, 11)
+    c["dock_a"], c["dock_b"] = m_leafy(GREEN, 12, 8, 12), m_leafy(SAGE, 9, 6, 13, 2.0)
+    c["low_a"], c["low_b"], c["low_dry"] = m_edge(GREEN, 12, 7, 14), m_edge(SAGE, 12, 6, 15), m_edge(STRAW, 12, 6, 16)
+    for k, col in (("g", GREEN), ("s", SAGE), ("d", STRAW)):
+        for i, (w, h) in enumerate(((20, 6), (14, 7), (26, 6))):
+            c["edge_%s%d" % (k, i)] = m_edge(col, w, h, 20 + i * 5 + ord(k))
+    c["twig_a"], c["twig_b"] = m_twig(41), m_twig(42)
+    b["spike_violet"], b["spike_rose"] = m_flower(VIOL, 18, 5, 51), m_flower(ROSE, 16, 4, 52)
+    b["umbel_white"], b["umbel_gold"] = m_flower(WHITE, 17, 5, 53), m_flower(YELL, 15, 5, 54)
+    b["daisy_white"], b["daisy_gold"] = m_flower(WHITE, 8, 6, 55, True, GREEN), m_flower(YELL, 8, 5, 56, True, GREEN)
+    s["a"], s["b"] = m_stones(61, [(3, 8), (-9, 4), (11, 3)]), m_stones(62, [(-4, 6), (6, 5)])
+    s["c"], s["d"] = m_stones(63, [(-6, 7), (6, 8), (-14, 3), (0, 3)]), m_stones(64, [(0, 5), (7, 3)])
+    W, x, y, rowh = 512, 2, 2, 0
+    sheet = np.zeros((512, W, 4), np.uint8)
+    kit = {"px_per_tile": 64, "depth_k": 0.72, "assets": {}}
+    for aid, vs in a.items():
+        out = {}
+        for v, (p, fx, fy) in vs.items():
+            im = np.dstack([p.c, p.a])
+            ys, xs = np.nonzero(p.a)
+            y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            im = np.repeat(np.repeat(im[y0:y1, x0:x1], 2, 0), 2, 1)
+            h, w = im.shape[:2]
+            if x + w + 2 > W:
+                x, y, rowh = 2, y + rowh + 2, 0
+            sheet[y:y + h, x:x + w] = im
+            out[v] = {"frames": [[x, y, w, h, float(2 * (fx - x0)), float(2 * (fy - y0))]]}
+            x, rowh = x + w + 2, max(rowh, h)
+        kit["assets"][aid] = {"sheet": "meadow", "layer": "stand", "cat": "decor", "tags": ["decor", "pixel"], "variants": out}
+    hh = y + rowh + 2
+    im = Image.fromarray(sheet[:hh], "RGBA")
+    im.save(os.path.join(OUT, "ink_meadow.png"))
+    kit["sheets"] = {"meadow": {"path": "res://assets/ink_kit/ink_meadow.png", "size": [W, hh]}}
+    json.dump(kit, open(os.path.join(OUT, "meadow_kit.json"), "w"), ensure_ascii=False, indent=1)
+    return im
+
+
+def main():
+    kit = json.load(open(os.path.join(ROOT, "assets", "dungeon_kit", "kit.json"), encoding="utf-8"))["assets"]
+    shown = []
+    for sheet, jobs in KIT.items():
+        dst = os.path.join(OUT, sheet + ".webp")
+        im = Image.open(dst if sheet == "flora" else os.path.join(SRC, sheet + ".webp")).convert("RGBA")
+        for aid, v, fn in jobs:
+            x, y, w, h, ox, oy = kit[aid]["variants"][v]["frames"][0]
+            pic = fn(w // 2, h // 2, ox / 2, oy / 2).image().resize((w // 2 * 2, h // 2 * 2), Image.NEAREST)
+            im.paste((0, 0, 0, 0), (x, y, x + w, y + h))
+            im.paste(pic, (x, y))
+        im.save(dst, lossless=True, quality=100, method=4)
+        shown.append(im)
+    shown.append(meadow())
+    if "--sheet" in sys.argv:
+        shown[2] = shown[2].resize((shown[2].width * 2, shown[2].height * 2), Image.NEAREST)
+        bg = Image.new("RGBA", (max(i.width for i in shown), sum(i.height for i in shown)), (88, 98, 58, 255))
+        y = 0
+        for i in shown:
+            bg.alpha_composite(i, (0, y))
+            y += i.height
+        bg.convert("RGB").save(sys.argv[sys.argv.index("--sheet") + 1])
+    print("먹선 땅 식물·바위 →", OUT)
+
+
+if __name__ == "__main__":
+    main()

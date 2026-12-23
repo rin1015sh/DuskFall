@@ -11,6 +11,7 @@ uniform sampler2D tex : source_color, filter_nearest, repeat_enable;
 uniform float tex_units = 2.0;
 uniform int uv_mode = 0;          // 0 = 세계 좌표 삼면 투영, 1 = 그물 UV(담쟁이 판)
 uniform bool edge_blend = false;
+uniform bool tuft_edge = false;  // 먹선 화풍: 경계를 세로 풀잎 모양으로 자르고 바로 안쪽에 풀 그늘 1~3도트
 uniform vec3 sun = vec3(-0.6, 0.72, 0.3);
 uniform float sun_k = 0.78;      // 면 방향 음영 세기(평지 = 1). 2026-12-20 입체감: 0.45 + 채움 0.12면 남쪽 면이 윗면의 0.97 — 벽·상자 앞면이 바닥과 같은 밝기라 납작했다 → 앞면 ≈ 0.75
 uniform float fill_k = 0.0;      // 카메라 쪽(남) 면 채움 빛(끔 — 앞면이 윗면만큼 밝아졌다)
@@ -126,13 +127,20 @@ void fragment() {
 	else uv = vec2(wpos.x, sv) / tex_units;
 	vec4 c = texture(tex, uv);
 	if (c.a < 0.5) discard;
+	float rim_shade = 1.0;
 	if (edge_blend) {
 		// 경계 모양(2026-12-20): 화면 도트 3개 네모 덩이(h2)는 계단처럼 각져 보였다 → 1도트 격자 위 값 잡음 두 겹(5·2도트) + 아주 조금 1도트 거칠기
 		vec2 q = floor(vec2(wpos.x, dot(wpos, SCR_V)) * 32.0);
 		float nse = vnoise(q / 5.0) * 0.62 + vnoise(q / 2.0 + 31.0) * 0.26 + h2(q) * 0.12;
 		vec2 big = wpos.xz * 1.3;
 		float lo = sin(big.x * 2.1 + sin(big.y * 1.7) * 1.5) * 0.5 + 0.5;
-		if (COLOR.a < mix(nse, lo, 0.5) * 0.9 + 0.05) discard;
+		float cut = mix(nse, lo, 0.5) * 0.9 + 0.05;
+		if (tuft_edge) {
+			// 도트 기둥마다 잎 높이가 다르다: 세로로 긴 잡음(가로 1도트 · 세로 6도트)
+			cut = mix(cut, h2(vec2(q.x, floor(q.y / 6.0 + h2(vec2(q.x, 3.0))))) * 0.8 + 0.1, 0.42);
+			rim_shade = COLOR.a < cut + 0.13 ? 0.62 : (COLOR.a < cut + 0.22 ? 0.82 : 1.0);
+		}
+		if (COLOR.a < cut) discard;
 	}
 	float relief_ao = 1.0;
 	if (relief && uv_mode == 0 && an.y < 0.55) {
@@ -149,7 +157,7 @@ void fragment() {
 		s = floor(s * float(bands) * 2.0 + 0.5) / (float(bands) * 2.0);
 	}
 	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
-	vec3 col = c.rgb * COLOR.rgb * s * gain * relief_ao;
+	vec3 col = c.rgb * COLOR.rgb * s * gain * relief_ao * rim_shade;
 	if (uv_mode == 0) {
 		col *= macro_tint(wpos);
 	}
