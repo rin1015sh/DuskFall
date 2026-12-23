@@ -12,9 +12,10 @@ const Style := preload("res://scenes/battle/building_styles.gd")
 const Dress := preload("res://scenes/battle/building_dress.gd")  # 담쟁이·장작·처마 무늬(먹선 화풍)
 const Roofs := preload("res://scenes/battle/building_roofs.gd")
 const Floors := preload("res://scenes/battle/building_floors.gd")
+const Inner := preload("res://scenes/battle/building_inner.gd")
 const Walls := preload("res://scenes/battle/building_walls.gd")
 const HT := 0.27        # 벽 반 두께(칸) — 규칙은 한 칸 전부 막힘
-const CUT_H := 0.42     # 걷었을 때 앞벽 높이
+const CUT_H := 0.1      # 사라진 벽이 바닥에 남기는 자취(여기 벽이 있다)
 const FADE_SEC := 0.22
 const HOLD_SEC := 0.5   # 마우스가 벗어난 뒤 이만큼 있다가 닫는다(깜빡임 방지)
 const CAP_K := Color(0.6, 0.57, 0.55)  # 자른 면은 어둡게 — 마루와 갈리게
@@ -22,8 +23,6 @@ const DOOR_H := 2.9     # 문 구멍은 이보다 높지 않게(높은 방앗간
 const DOOR_LO := Color(0.24, 0.22, 0.2)
 const DOOR_HI := Color(0.07, 0.07, 0.08)
 const GROUPS := ["base", "inner", "front", "cut", "up1", "up2", "up3", "roof"]
-const IN_H := 4.0       # 안쪽 벽(칸막이·뒷벽·옆벽)이 서는 높이 — 가리는 벽만 낮춘다(building_walls)
-const LOW_SEC := 0.12   # 방이 바뀌고 이만큼 뒤에 벽을 고쳐 쌓는다(마우스가 스치는 것은 무시)
 
 var mv
 var grid: Node
@@ -45,7 +44,7 @@ func _init(host) -> void:
 	for d: Dictionary in mv.art().get("buildings", []):
 		var r: Array = d["rect"]
 		var b := {"data": d, "rect": Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]) + 1, int(r[3]) - int(r[1]) + 1),
-			"style": Style.get_style(String(d.get("style", "cottage"))), "fade": 1.0, "hold": 0.0, "open": false, "nodes": {}, "mats": []}
+			"style": Style.get_style(String(d.get("style", "cottage"))), "style_ref": Style, "fade": 1.0, "hold": 0.0, "open": false, "nodes": {}, "mats": []}
 		var i := list.size()
 		list.append(b)
 		var rc: Rect2i = b["rect"]
@@ -95,9 +94,9 @@ func _rim(b: Dictionary, c: Vector2i) -> bool:
 	return c.x == rc.position.x or c.y == rc.position.y or c.x == rc.end.x - 1 or c.y == rc.end.y - 1
 
 
-## 안쪽 벽이 서는 높이
+## 안쪽 벽이 서는 높이(앞벽과 같다)
 func in_h(b: Dictionary) -> float:
-	return minf(float(b["wall_h"]), IN_H)
+	return float(b["wall_h"])
 
 
 ## 벽 칸의 그림 윗높이(지붕을 걷었을 때 — 누가 있는 방을 가리는 칸은 낮게)
@@ -192,14 +191,14 @@ func walls_opened(cells: Dictionary) -> void:
 		b["nodes"] = {}
 		b["mats"] = []
 		b.erase("by")
-		for k: String in ["low", "zones"]:  # 방이 이어졌다 — 가리는 벽을 다시 고른다
+		for k: String in ["low", "zones", "ghosts", "front_down", "busy"]:  # 방이 이어졌다 — 가리는 벽을 다시 고른다
 			b.erase(k)
 		_build_one(i, parent)
 		for c: Vector2i in owner:
 			if owner[c] == i and c.y < (b["rect"] as Rect2i).end.y - 1:
 				_wall_vis[c] = _wall_y(b, c)
 		(b["nodes"]["inner"] as Node3D).visible = _inner_seen(b)
-		(b["nodes"]["cut"] as Node3D).visible = b["open"]
+		(b["nodes"]["cut"] as Node3D).visible = bool(b["open"]) and bool(b.get("front_low", true))
 		for g: String in b.get("fades", {}):
 			(b["nodes"][g] as Node3D).visible = float(b["fades"][g]) > 0.0
 			for m: ShaderMaterial in b.get("by", {}).get(g, []):
@@ -292,37 +291,6 @@ func _inner_seen(b: Dictionary) -> bool:
 	return not b["data"].has("roof") or bool(b["open"]) or (b["data"]["roof"] as Dictionary).has("holes") or not b.has("up") and float(b.get("fades", {}).get("roof", 1.0)) < 1.0
 
 
-## 누가 있는 방이 바뀌었으면 가리는 벽을 낮추고 안쪽 벽만 다시 쌓는다
-func _update_low(b: Dictionary, i: int, delta: float, cells: Array) -> void:
-	var zones := Walls.zones_of(self, b, cells)
-	if zones.is_empty() or zones == b.get("zones", []):
-		b["low_wait"] = 0.0
-		return
-	b["low_wait"] = float(b.get("low_wait", 0.0)) + delta
-	if float(b["low_wait"]) < LOW_SEC and b.has("zones") and forced == "":
-		return
-	b["zones"] = zones
-	b["low_wait"] = 0.0
-	var low := Walls.low_cells(self, b, i, zones)
-	if low == b.get("low", {}):
-		return
-	b["low"] = low
-	for c: Vector2i in owner:
-		if owner[c] == i and c.y < (b["rect"] as Rect2i).end.y - 1:
-			_wall_vis[c] = _wall_y(b, c)
-	var node: Node3D = b["nodes"]["inner"]
-	for n: Node in node.get_children():
-		n.free()
-	Walls.build(self, b, i)
-	var meshes := commit_all()
-	for k: String in meshes:
-		var mi := MeshInstance3D.new()
-		mi.mesh = meshes[k]
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.material_override = mv._mats["shade_veil" if k.get_slice("|", 1) == "shade" else "rt_" + k.get_slice("|", 1)]
-		node.add_child(mi)
-
-
 func _base(c: Vector2i) -> float:
 	var i: int = owner.get(c, room.get(c, -1))
 	if i >= 0 and list[i]["data"].has("house"):
@@ -381,8 +349,9 @@ func _cap(i: int, b: Dictionary, c: Vector2i) -> void:
 		var open := arm.map(func(v: bool) -> bool: return not v) if r == rects[0] else ([true, true, false, false] if r.size.x > r.size.y * 0.99 and r.position.x > c.x + 0.01 and r.end.x < c.x + 0.99 else [false, false, true, true])
 		for g: Array in ([["front", y], ["cut", _base(c) + CUT_H]] if front else [["base", y]]):
 			_grp = g[0]
-			_top(String(st["cap"]), r, g[1], CAP_K)
-			_coping(String(st["cap"]), r, g[1], open, 0.07)
+			_top(String(st["cap"]), r, g[1], CAP_K if g[0] != "cut" else Color(0.34, 0.31, 0.29))
+			if g[0] != "cut":
+				_coping(String(st["cap"]), r, g[1], open, 0.07)
 		_grp = "base"
 
 
@@ -435,7 +404,7 @@ func _face(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bool
 			panel(String(st["plinth"]), x0, x1, y0, y0 + minf(CUT_H, 0.32), z, 0.06)
 		_grp = "base"
 	else:
-		Style.inner_wall(self, b, x0, x1, y0, y1, z, row)
+		Inner.wall(self, b, x0, x1, y0, y1, z, row)
 
 
 func _lintel(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bool) -> void:
@@ -533,7 +502,7 @@ func update(delta: float, cells: Array, hover: Vector2i) -> void:
 		if not b["data"].has("roof"):
 			_set_open(b, true, 0.0)
 			if _indoor(b):
-				_update_low(b, list.find(b), delta, cells + [hover])
+				Walls.update(self, b, list.find(b), delta, cells, hover)
 			continue
 		var up := int(view.get("storey", 0)) if String(view.get("house", "")) == String(b["data"].get("house", "?")) else 0
 		if up > 0:  # 위층에 있다: 아래층 앞벽은 세우고 지붕과 위층 벽만 걷는다(위층 그림이 그 자리에 겹쳐진다)
@@ -560,7 +529,7 @@ func update(delta: float, cells: Array, hover: Vector2i) -> void:
 			b["hold"] = maxf(0.0, float(b["hold"]) - delta)
 			want = float(b["hold"]) > 0.0
 		if want:
-			_update_low(b, list.find(b), delta, cells + [hover])
+			Walls.update(self, b, list.find(b), delta, cells, hover)
 		_set_open(b, want, delta)
 		(b["nodes"]["inner"] as Node3D).visible = _inner_seen(b)
 
@@ -587,20 +556,22 @@ func _set_open(b: Dictionary, open: bool, delta: float, up := 0) -> void:
 		for n: Node3D in _tall_inside(b):
 			if is_instance_valid(n):
 				n.visible = open
-	if open != bool(b["open"]):
-		b["open"] = open
-		(b["nodes"]["cut"] as Node3D).visible = open
+	b["open"] = open
+	var down := open and bool(b.get("front_low", true))  # 앞벽도 누가 있는 방을 가릴 때만 사라진다
+	if down != bool(b.get("front_down", false)):
+		b["front_down"] = down
+		(b["nodes"]["cut"] as Node3D).visible = down
 		var rc: Rect2i = b["rect"]
 		for x in range(rc.position.x, rc.end.x):  # 고르기 광선도 보이는 높이로
 			var c := Vector2i(x, rc.end.y - 1)
 			if owner.has(c):
-				_wall_vis[c] = _base(c) + (CUT_H if open else wall_top(c) - _base(c))
+				_wall_vis[c] = _base(c) + (CUT_H if down else wall_top(c) - _base(c))
 	if not b.has("fades"):
 		b["fades"] = {}
 	for g: String in GROUPS:
 		if g in ["base", "inner", "cut"] or not b["nodes"].has(g):
 			continue
-		var goal := 0.0 if open else 1.0
+		var goal := 0.0 if (down if g == "front" else open) else 1.0
 		if up > 0 and (g == "roof" or g.begins_with("up") and int(g.substr(2)) >= up):
 			goal = 0.0
 		var f := float(b["fades"].get(g, 1.0))

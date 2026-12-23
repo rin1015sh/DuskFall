@@ -176,9 +176,7 @@ func _slope(along_x: bool, o: Vector3, ln: float, run: float, sgn: float) -> voi
 func _eave_shade(x0: float, x1: float, y: float, z: float) -> void:
 	var a := Color(0, 0, 0, 0.62)
 	var o := Color(0, 0, 0, 0.0)
-	m._grp = "front"
 	m._quad("shade", Vector3(x0, y, z + 0.13), Vector3(x1, y, z + 0.13), Vector3(x1, y - 0.95, z + 0.13), Vector3(x0, y - 0.95, z + 0.13), Vector3(0, 0, 1), [a, a, o, o])
-	m._grp = "roof"
 
 
 func _ew(x0: float, x1: float, z0: float, z1: float, y: float) -> void:

@@ -11,7 +11,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-STEPS = ["make_ink_textures.py", "make_ink_flora.py", "make_ink_ground.py", "make_ink_dress.py"]  # flora → ground 차례(같은 시트에 이어 그림)
+STEPS = ["make_ink_textures.py", "make_ink_flora.py", "make_ink_ground.py", "make_ink_dress.py", "make_ink_walls.py"]  # flora → ground 차례(같은 시트에 이어 그림)
 DIRS = [os.path.join(ROOT, "assets", d) for d in ("ink_tex", "ink_kit")]
 
 

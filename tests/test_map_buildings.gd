@@ -60,7 +60,19 @@ func test_inner_walls() -> void:
 	assert_near(b._wall_y(d, Vector2i(2, 4)), b._wall_y(d, Vector2i(2, 1)), 0.001, "칸막이 = 뒷벽 높이")
 	assert_true(b._wall_y(d, Vector2i(2, 4)) - g.height(Vector2i(2, 4)) > 3.0, "책장보다 높다")
 	b.update(1.0, [Vector2i(3, 2)], out)
-	assert_true(b._wall_y(d, Vector2i(3, 4)) < 1.0, "북쪽 방에 들어가면 가리는 칸막이가 낮아진다")
+	assert_true(b._wall_y(d, Vector2i(3, 4)) - g.height(Vector2i(3, 4)) < 0.2, "북쪽 방에 들어가면 가리는 칸막이가 사라진다")
+	for x in range(2, 7):
+		if g.has_flag(Vector2i(x, 4), "wall"):
+			assert_true(d["low"].has(Vector2i(x, 4)), "가리는 벽은 한 면이 통째로 %d" % x)
+	assert_false(d["low"].has(Vector2i(1, 2)), "안 가리는 옆벽은 그대로")
+	assert_false(d["front_down"], "북쪽 방에서는 앞벽이 가리지 않으니 선다")
+	assert_eq((d["ghosts"] as Array).size(), 1, "사라지는 벽이 비치는 중")
+	b.update(1.0, [Vector2i(3, 2)], out)
+	assert_eq((d["ghosts"] as Array).size(), 0, "다 사라지면 비치는 그물을 치운다")
+	b.update(1.0, [Vector2i(3, 8)], out)
+	assert_near(b._wall_y(d, Vector2i(3, 4)), b._wall_y(d, Vector2i(2, 1)), 0.001, "나가면 다시 선다")
+	assert_true(d["front_down"], "남쪽 방에서는 앞벽이 사라진다")
+	b.update(1.0, [Vector2i(3, 2)], out)
 	assert_true(b._wall_y(d, Vector2i(3, 1)) > 3.0, "뒷벽은 그대로")
 
 

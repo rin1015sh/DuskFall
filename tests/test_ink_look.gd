@@ -4,6 +4,7 @@ extends "res://tests/test_case.gd"
 const ScreenLook := preload("res://scenes/battle/screen_look.gd")
 const MapMeadow := preload("res://scenes/battle/map_meadow.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
+const Inner := preload("res://scenes/battle/building_inner.gd")
 const Dress := preload("res://scenes/battle/building_dress.gd")
 
 
@@ -41,6 +42,18 @@ func test_dress_atlas() -> void:
 	for k: String in Dress.ATLAS:
 		var r := Rect2i(Dress.ATLAS[k])
 		assert_true(img.get_region(r).get_used_rect().size.x > r.size.x / 2, "덧붙이 그림 " + k)
+
+
+func test_wall_art() -> void:
+	var img := (load("res://assets/ink_tex/wallart.png") as Texture2D).get_image()
+	if img.is_compressed():
+		img.decompress()
+	for k: String in Inner.ART:
+		assert_true(img.get_region(Rect2i(Inner.ART[k])).get_used_rect().size.x > Rect2i(Inner.ART[k]).size.x / 2, "벽 장식 " + k)
+	for st: String in Inner.HANGS:
+		for k: String in Inner.HANGS[st]:
+			assert_true(k == "" or Inner.ART.has(k), "%s 벽걸이 %s" % [st, k])
+	assert_true(ResourceLoader.exists("res://assets/ink_tex/paper.png"), "벽지")
 
 
 ## 캐릭터는 마감이 건드리지 않는다(사용자 결정)

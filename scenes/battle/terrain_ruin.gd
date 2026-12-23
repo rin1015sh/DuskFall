@@ -24,7 +24,7 @@ const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_
 	"floor_old": "flag", "room_wood": "floorboard", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
 	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "floor_stained": "flag", "floor_cracked": "flag"}
 const BUILT := ["flag", "cobble", "paver", "mosaic", "floorboard"]
-const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern", "dress"]  # 그림 UV 판(잎·담쟁이)
+const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern", "dress", "wallart"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
 
 var mv
@@ -77,7 +77,7 @@ static func mat_keys() -> Array[String]:
 	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern", "iron"])
 	out.append_array(BUILD_KEYS)
 	if tex_dir != "":
-		out.append("dress")  # 건물 덧붙이(building_dress — 먹선 화풍만)
+		out.append_array(["dress", "wallart", "paper"])  # 건물 덧붙이·실내 벽 장식(building_dress·building_inner — 먹선 화풍만)
 	return out
 
 

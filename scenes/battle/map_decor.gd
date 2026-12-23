@@ -75,6 +75,8 @@ func _build_props() -> void:
 		node.position = mv._prop_pos(cell, float(p.get("dx", 0.0)), float(p.get("dy", 0.0)))
 		mv.sorted.add_child(node)
 		_lay_on_ground(node)
+		if float(p.get("dy", 0.0)) < -30.0:
+			node.set_meta("hung", true)  # 벽걸이 — 벽이 사라지면 같이(building_walls)
 		if p.has("alpha"):
 			_make_translucent(node, float(p["alpha"]))
 		if bool(mv.kit.info(p["id"]).get("meta", {}).get("walkable", false)):

@@ -36,6 +36,8 @@ static func outer_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 		m.panel(trim, x0, x1, y1 - 0.17, y1, z, 0.05)
 		Dress.lace(m, x0, x1, y1, z)
 		m.panel(trim, x0, x1, y0 + ph, y0 + ph + 0.12, z, 0.045, Color.WHITE, false)
+		if y1 - y0 > 3.0:  # 높은 벽: 허리 도리 하나 더
+			m.panel(trim, x0, x1, y0 + (y1 - y0) * 0.33, y0 + (y1 - y0) * 0.33 + 0.12, z, 0.045)
 		for k in n + 1:
 			var x := clampf(x0 + step * k, x0 + 0.08, x1 - 0.08)
 			m.panel(trim, x - 0.075, x + 0.075, y0 + ph, y1 - 0.17, z, 0.045, Color.WHITE, false)
@@ -47,6 +49,11 @@ static func outer_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 		m.panel(trim, x0 - 0.05, x1 + 0.05, y1 - 0.16, y1, z, 0.1)
 		if bool(st.get("band", false)) and w > 2.0:
 			m.panel(trim, x0, x1, y0 + 0.98, y0 + 1.07, z, 0.05, Color(0.95, 0.95, 0.95))
+		if w > 1.0:  # 처마 밑 이빨 돌
+			var tn := maxi(1, roundi(w / 0.42))
+			for k in tn:
+				var tx := x0 + w * (k + 0.5) / tn
+				m.panel(trim, tx - 0.07, tx + 0.07, y1 - 0.3, y1 - 0.15, z, 0.08, Color(0.98, 0.98, 0.98))
 	if bool(st.get("quoin", false)):
 		for sd: float in [-1.0, 1.0]:  # 모서리 돌: 긴 것·짧은 것 번갈아
 			var y := y0 + ph
@@ -73,7 +80,8 @@ static func outer_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 				continue
 		var r: float = m.h01(roundi(cx * 8.0), roundi(z * 8.0), 5)
 		if String(st["win"]) != "" and (r < 0.72 or n <= 2):
-			window(m, String(st["win"]), cx, y0 + maxf(ph + 0.12, minf(float(st["h"]), (y1 - y0) * 1.3) * 0.36), y1 - 0.3, z, bool(b["data"].get("lit", false)) and r < 0.5, r)
+			var hh := y1 - y0
+			window(m, String(st["win"]), cx, y0 + maxf(ph + 0.12, hh * 0.3), y1 - maxf(0.3, hh * (0.24 if hh > 3.0 else 0.14)), z, bool(b["data"].get("lit", false)) and r < 0.5, r)
 		elif bool(st.get("frame", false)):
 			var a := x0 + step * k + 0.08
 			var e := x0 + step * (k + 1) - 0.08
@@ -99,7 +107,7 @@ static func window(m, kind: String, cx: float, y0: float, y1: float, z: float, l
 	match kind:
 		"casement", "shutter":
 			var hw := 0.27
-			var h := minf(0.78, y1 - y0)
+			var h := clampf((y1 - y0) * 0.62, minf(0.78, y1 - y0), 1.15)
 			var yb := y1 - h - 0.08
 			var yt := yb + h
 			var sc: Color = SHUTTERS[int(r * 397.0) % SHUTTERS.size()]
@@ -118,7 +126,7 @@ static func window(m, kind: String, cx: float, y0: float, y1: float, z: float, l
 			m.panel("timber", cx - hw - 0.12, cx + hw + 0.12, yb - 0.09, yb, z, 0.11)
 		"mullion":
 			var hw2 := 0.52
-			var h2 := minf(1.15, y1 - y0)
+			var h2 := minf(1.75, y1 - y0)
 			var ya := y1 - h2 - 0.05
 			m.wall(glass, cx - hw2, cx + hw2, ya, ya + h2, z + 0.012, Color.WHITE, 0.75)
 			m.panel("block_top", cx - hw2 - 0.1, cx + hw2 + 0.1, ya + h2, ya + h2 + 0.13, z, 0.07)
@@ -127,8 +135,8 @@ static func window(m, kind: String, cx: float, y0: float, y1: float, z: float, l
 				m.panel("block_top", xx, xx + 0.09, ya, ya + h2, z, 0.045, Color.WHITE, false)
 			m.panel("block_top", cx - hw2, cx + hw2, ya + h2 * 0.6, ya + h2 * 0.6 + 0.06, z, 0.03, Color.WHITE, false)
 		"lancet":
-			var hw3 := 0.26
-			var h3 := minf(1.45, y1 - y0)
+			var hw3 := 0.26 + 0.05 * clampf(y1 - y0 - 1.4, 0.0, 1.5)
+			var h3 := minf(2.5, y1 - y0)
 			var yl := y1 - h3
 			var sp := yl + h3 * 0.66
 			_pointed(m, "block_top", cx, yl - 0.03, sp, hw3 + 0.11, y1 + 0.12, z + 0.02, Color(1.03, 1.03, 1.0))
@@ -146,28 +154,3 @@ static func _pointed(m, key: String, cx: float, y0: float, sp: float, hw: float,
 		var p := Vector2(hw * cos(t * PI * 0.5), sp + (tip - sp) * pow(t, 0.8))
 		m._quad1(key, Vector3(cx - prev.x, prev.y, z), Vector3(cx + prev.x, prev.y, z), Vector3(cx + p.x, p.y, z), Vector3(cx - p.x, p.y, z), Vector3(0, 0, 1), col)
 		prev = p
-
-
-## 안벽 한 토막(북쪽 벽·칸막이의 앞면): 안벽 재질 + 굽도리(널 또는 징두리) + 도리 + 기둥, 북쪽 바깥벽이면 빛 드는 창
-static func inner_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: float, z: float, row: int) -> void:
-	var st: Dictionary = b["style"]
-	var trim: String = st["trim"]
-	var w := x1 - x0
-	var cellar := int(b["data"].get("storey", 0)) < 0  # 지하: 돌벽, 창 없음
-	m.wall("masonry" if cellar else st["inner"], x0, x1, y0, y1, z, Color(0.94, 0.94, 0.94), 0.72)
-	if bool(st.get("wainscot", false)):
-		m.panel("planks", x0, x1, y0, y0 + 0.72, z, 0.03, Color(0.85, 0.85, 0.85), false)
-		m.panel("timber", x0, x1, y0 + 0.72, y0 + 0.8, z, 0.06)
-	else:
-		m.panel("timber", x0, x1, y0, y0 + 0.14, z, 0.04, Color(0.9, 0.9, 0.9), false)
-	m.panel(trim, x0, x1, y1 - 0.16, y1, z, 0.06)
-	var n := maxi(1, roundi(w / float(st["step"])))
-	var step := w / n
-	for k in range(0, n + 1):
-		var x := clampf(x0 + step * k, x0 + 0.08, x1 - 0.08)
-		if w > 1.0 and st["trim"] == "timber":
-			m.panel(trim, x - 0.07, x + 0.07, y0, y1 - 0.16, z, 0.045, Color(0.92, 0.92, 0.92), false)
-	if not cellar and row == (b["rect"] as Rect2i).position.y and String(st["win"]) != "" and String(st["win"]) != "shutter":
-		for k in n:
-			if step > 1.2 and (k % 2 == 1 or n == 1):
-				window(m, "casement" if st["win"] == "casement" else String(st["win"]), x0 + step * (k + 0.5), y0 + 0.95, y1 - 0.3, z, false, 0.1)
