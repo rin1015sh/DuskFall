@@ -114,7 +114,7 @@ static func on_action(fx: Node, ctx: Dictionary) -> void:
 			fx._text_delay = maxf(fx._text_delay, cd)
 		"bolt":
 			if scene.views.has(t):
-				var fly: float = fx._bolt("bolt_" + ("acid" if fam == "poison" else fam), fx._pos(m), fx._pos(t), cd)
+				var fly: float = fx._bolt("bolt_" + fam, fx._pos(m), fx._pos(t), cd)
 				fx._play("hit_" + fam, fx._foot(t), {"delay": cd + fly, "light": fam, "power": 0.6})
 				fx._text_delay = maxf(fx._text_delay, cd + fly)
 

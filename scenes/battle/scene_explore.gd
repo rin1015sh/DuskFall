@@ -240,6 +240,17 @@ func _nearest_open(cell: Vector2i) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
+## 옆에 닿았으면 손을 뻗는 몸짓(열기·당기기 interact, 바닥에서 줍기·함정 pickup) — 규칙 시간은 쓰지 않는다
+func _reach(cell: Vector2i, motion := "interact") -> bool:
+	if not _approach(cell):
+		return false
+	var v: Node = s.views.get(s.selected)
+	if v != null and v.has_method("play_motion") and not v.is_moving():
+		v.face_toward(cell)
+		v.play_motion(motion)
+	return true
+
+
 func _approach(cell: Vector2i) -> bool:
 	var g: Node = s.world["grid"]
 	if g.distance(g.cell_of(s.selected), cell) <= 1:
@@ -299,7 +310,7 @@ func _explore_execute(cell: Vector2i) -> void:
 				s.explore.leader = other
 				s.selected = other
 		"lock":
-			if _approach(cell):
+			if _reach(cell):
 				var lk: Dictionary = a["obj"]["lock"]
 				var c0: Node = s.selected
 				var open_with := func(res: Dictionary) -> void:
@@ -320,16 +331,16 @@ func _explore_execute(cell: Vector2i) -> void:
 				else:
 					s.dialog_ui._visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
 		"door", "lever", "stair":
-			if _approach(cell):
+			if _reach(cell):
 				use_device(cell)
 		"loot":
-			if _approach(cell):
+			if _reach(cell, "pickup"):
 				s.dialog_ui._open_loot(cell, null)  # BG3식 전리품 창(칸을 누르면 가져감)
 		"corpse":
-			if _approach(cell):
+			if _reach(cell, "pickup"):
 				s.dialog_ui._open_loot(cell, a["creature"])
 		"disarm":
-			if _approach(cell):
+			if _reach(cell, "pickup"):
 				var trap: Dictionary = a["trap"]
 				var c1: Node = s.selected
 				if Interact.count(s.world, "trap_disarm_kit", s.selected) <= 0:
@@ -342,7 +353,7 @@ func _explore_execute(cell: Vector2i) -> void:
 						s.map_view.refresh()
 						s._refresh())
 		"examine":
-			if _approach(cell):
+			if _reach(cell):
 				var ex: Dictionary = a["examine"]
 				var c2: Node = s.selected
 				s.dialog_ui._visible_roll(c2, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]),

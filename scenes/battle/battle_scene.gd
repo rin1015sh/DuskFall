@@ -238,6 +238,7 @@ func _ready() -> void:
 	if args.has("shot"):
 		vfx.fixed_dt = 1.0 / 30.0
 	add_child(vfx)
+	map_view.get_node("map_stories").set("fx", vfx)
 	# 반응 기본(2026-12-05, BG3식): 슬롯을 쓰는 반응 주문(방패·주문 방해·지옥의 질책 등)은 매번 묻기, 나머지는 자동.
 	# --ask=0이면 모두 자동, --ask=all이면 기회 공격 말고 모두 묻기(묻기 팝업은 적 턴을 리허설로 미리 돌려 찾는다 — _ai_turn).
 	for c: Node in party:
@@ -760,8 +761,8 @@ func _process(delta: float) -> void:
 		# 캡처용: --action=<행동 키> 단축 막대에서 고른 것처럼(설명 카드), --touch면 터치로
 		touch_ui = args.has("touch")
 		act_ui._on_action(args["action"])
-	if args.has("do_from") and _frames == int(args.get("do_at", "20")) - 20:
-		capture._capture_place()  # 먼저 옮겨 두고(화면이 미끄러져 들어가는 시간) 행동은 do_at에
+	if args.has("do_from") and _frames == int(args.get("do_at", "20")) - int(args.get("do_lead", "20")):
+		capture._capture_place()  # 먼저 옮겨 두고(화면이 미끄러져 들어가는 시간 --do_lead 프레임, 기본 20) 행동은 do_at에
 	if args.has("do") and _frames == int(args.get("do_at", "20")):
 		capture._capture_do()
 	if args.has("talk_mate") and _frames == int(args.get("talk_at", "40")):

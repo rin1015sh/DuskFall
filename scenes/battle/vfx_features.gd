@@ -63,7 +63,7 @@ static func effect_name(theme: String, fam: String) -> String:
 	var n := str(THEMES[theme]["fx"])
 	if n in ["hit", "bolt"]:
 		var k := fam if fam in VFX.FLOOR_STYLE else "arcane"
-		return n + "_" + ("acid" if k == "poison" and n == "bolt" else k)
+		return n + "_" + k
 	return n
 
 

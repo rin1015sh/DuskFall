@@ -26,6 +26,7 @@ const FX_LIGHT := {"fire": Color(1.0, 0.55, 0.2), "cold": Color(0.5, 0.75, 1.0),
 ## 상태 이상 → 고리 효과(머리 위 head = true / 발밑) — 표는 vfx_status.gd(2026-12-13 넓힘)
 const Status := preload("res://scenes/battle/vfx_status.gd")
 const Spells := preload("res://scenes/battle/vfx_spells.gd")
+const Cast := preload("res://scenes/battle/vfx_cast.gd")  # 시전 준비·탄 꼬리·맞은 자리·무거운 타격(2026-12-23)
 const Contraptions := preload("res://scenes/battle/vfx_contraptions.gd")  # 굴러가는 바위·무너지는 바닥(2026-12-19)
 const STATUS_FX := Status.FX
 ## 바닥 효과(fx_floor.gdshader — 바닥에 눕힌 판, 카메라 각도·실제 범위 크기): 꼬리 → [셰이더 style, 길이(초), 색 계단 5단(어두움 → 밝음, 게임 그림 색에서)]
@@ -181,6 +182,11 @@ func _hold(t: Variant, sec: float) -> void:
 		scene.views[t].hold(sec)
 
 
+## 이 생물의 피격 그림까지 남은 초(전투 흔적 map_stories가 맞는 때에 맞춘다)
+func hold_left(t: Variant) -> float:
+	return float(scene.views[t].get("_hold_left")) if scene.views.has(t) else 0.0
+
+
 ## delay초 뒤에 부른다(효과 시계로)
 func _later(delay: float, f: Callable) -> void:
 	if delay <= 0.0:
@@ -257,6 +263,7 @@ func _bolt(name: String, a: Vector3, b: Vector3, delay: float = 0.0) -> float:
 	if not e.is_empty():
 		e["from"] = a
 		e["to"] = b
+		Cast.trail(self, e, name.trim_prefix("bolt_"))
 	return dur
 
 
@@ -348,6 +355,7 @@ func _on_attack(res: Dictionary) -> void:
 			fly = float(_pending_bolt["fly"])
 			if hit:
 				_play("hit_" + str(_pending_bolt["fam"]), _foot(t), {"delay": fly, "light": _pending_bolt["fam"], "power": 0.8})
+				Cast.mark(self, _foot(t), str(_pending_bolt["fam"]), fly)
 			_pending_bolt = {}
 	elif atk.get("thrown", false) or atk.has("object_art"):
 		fly = Items.thrown_attack(self, a, t, atk, Items.THROW_RELEASE if rig else MONSTER_HIT, hit)  # 던진 무기·물체: 돌며 나는 그림
@@ -363,6 +371,8 @@ func _on_attack(res: Dictionary) -> void:
 	else:
 		var name := melee_style(atk, a)
 		_play(name, _foot(t), {"flip": _faces_left(a, t), "tint": Color(1, 1, 1, 1.0 if hit else 0.45), "delay": fly})
+		if hit and rig:
+			Cast.weight(self, a, _foot(t), fly)
 	if hit:
 		# 맞는 순간: 대상이 뒤로 밀렸다 돌아오고, 치명타는 짧게 멈칫(히트스톱) + 화면 흔들림
 		scene.views[t].nudge(_foot(t) - _foot(a), 0.12 if not res.get("crit", false) else 0.2, 0.05, 0.2, fly)
@@ -456,7 +466,8 @@ func _on_spell(ctx: Dictionary) -> void:
 	var rig: bool = scene.views.has(caster) and scene.views[caster].has_method("has_rig") and scene.views[caster].has_rig()
 	var cd := CAST_RELEASE if rig else 0.1  # 손을 든 순간에 나간다
 	_later(cd, func() -> void: Sfx.play("cast"))
-	if str(d["kind"]) in ["shield", "buff", "hex", "charm"]:
+	Cast.windup(self, caster, sp, d, cd)
+	if str(d["kind"]) in ["shield", "buff", "hex", "charm"] and int(sp.get("level", 0)) <= 0:  # 1레벨부터는 마법진이 맡는다
 		Spells.cast_glow(self, caster, sp, cd)
 	if str(d["kind"]) != "bolt":
 		_later(cd, func() -> void: _spell_fx(ctx, sp, d, from, to, foot))
@@ -465,7 +476,8 @@ func _on_spell(ctx: Dictionary) -> void:
 		if not _pending_area.is_empty():
 			_pending_area["cd"] = cd
 		return
-	var fly := _bolt("bolt_" + ("acid" if fam == "poison" else fam), from, to, cd)
+	var fly := _bolt("bolt_" + fam, from, to, cd)
+	Cast.from_hand(_sp.back(), scene.views.get(caster))
 	_pending_bolt = {"caster": caster, "fam": fam, "fly": cd + fly}
 
 
@@ -567,6 +579,7 @@ func _spell_fx(ctx: Dictionary, sp: Dictionary, d: Dictionary, _from: Vector3, t
 				_play("hit_" + fam, foot, {"light": fam, "power": 0.9})
 		"hit":
 			_play("hit_" + fam, foot, {"light": fam, "power": 0.8})
+			Cast.mark(self, foot, fam, 0.0)
 		"heal_area":
 			area_burst("heal", _foot(caster) if shape == "emanation" and scene.views.has(caster) else V.top(g, aim) if aim is Vector2i else foot, r + 0.5)
 		"heal":
@@ -689,7 +702,10 @@ func _on_down(info: Dictionary) -> void:
 		if is_boss(c):
 			_later(_delay_for(c) + 0.2, func() -> void: area_burst("radiant", _foot(c), 2.5))
 	if scene.views.has(c) and str(c.get("species_id")) == "":
-		_play("death", _foot(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
+		if scene.views[c].has_method("has_rig") and scene.views[c].has_rig():
+			_later(0.42 + _delay_for(c), func() -> void: Cast.dust(self, _foot(c), 12))  # 인형은 쓰러지는 몸짓이 보이게 땅에 닿을 때 흙먼지만(2026-12-23)
+		else:
+			_play("death", _foot(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
 
 
 ## 불 표면 칸마다 불꽃(도트 효과 ground_fire 고리 — tools/pixelfx/src/fx/fire/ground-flames.js, 이 게임용으로 만든 효과 — 칸마다 자리·박자 다르게). 맵이 바뀔 때 부른다.
@@ -778,6 +794,8 @@ func _step_sprites(delta: float) -> void:
 			spr.frame = mini(f, spr.hframes * spr.vframes - 1)
 		if e.has("from"):
 			node.position = (e["from"] as Vector3).lerp(e["to"], clampf(t / maxf(float(e["life"]), 0.01), 0.0, 1.0))
+		if e.has("tick"):
+			(e["tick"] as Callable).call(e, t)
 		if e.has("follow"):
 			var c: Variant = e["follow"]
 			if not is_instance_valid(c) or not scene.views.has(c) or c.get("dead"):

@@ -80,6 +80,9 @@ func set_facing(f: int) -> void:
 const Facing8 := preload("res://scenes/battle/facing8.gd")
 const _Weapon := preload("res://scenes/battle/doll_weapon.gd")
 const _Bow := preload("res://scenes/battle/doll_bow.gd")
+const _Trail := preload("res://scenes/battle/doll_trail.gd")
+var trail_pts: Array = []  # 날 끝이 지나간 자리(doll_trail.gd)
+var trail_quads: Array = []
 const _Dots := preload("res://scenes/battle/doll_dots.gd")
 
 
@@ -598,6 +601,7 @@ func pose(name: String, t: float) -> void:
 			var px := _sample3(keys[id], tt, true)
 			_Dots.shift(self, id.trim_suffix("_dot"), Vector2(px.x, px.y))
 	_apply_blend()
+	_Trail.apply(self, name, t)
 	Cloth.apply(self, name, tt, length)
 	Face.place(self, name)
 

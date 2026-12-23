@@ -91,6 +91,17 @@ func _place(id: String, v: String, p: Vector2, flip: bool) -> Node3D:
 
 
 # ── 전투 흔적 ──────────────────────────────────────
+var fx: Node  # vfx.gd(battle_scene이 넣음 — 칼·화살이 닿는 때를 안다)
+
+
+## 흔적은 그림이 닿을 때 남긴다(판정은 바로 끝난다 — 맞기 전에 피가 먼저 보이던 것, 2026-12-23)
+func _when_hit(t: Node, extra: float, f: Callable) -> void:
+	if fx == null or not is_instance_valid(fx):
+		f.call()
+		return
+	(func() -> void: fx._later(fx.hold_left(t) + extra, f)).call_deferred()
+
+
 func _trace(id: String, v: String, c: Vector2i, spread: float) -> void:
 	if view == null or not view.grid.in_bounds(c) or int(_fresh.get(c, 0)) >= 2:
 		return  # 한 칸에 두 겹까지(붉은 판으로 덮이지 않게)
@@ -116,9 +127,9 @@ func _on_damage(info: Dictionary) -> void:
 	var kinds: Dictionary = info.get("result", {}).get("by_type", {})
 	var c: Vector2i = world["grid"].cell_of(t)
 	if kinds.has("fire"):
-		_trace("scorch", ["a", "b"][randi() % 2], c, 0.4)
+		_when_hit(t, 0.0, func() -> void: _trace("scorch", ["a", "b"][randi() % 2], c, 0.4))
 	elif (kinds.has("slashing") or kinds.has("piercing") or kinds.has("bludgeoning")) and not str(t.creature_type) in NO_BLOOD:
-		_trace("blood_splat", "c" if amount >= 10 else "drops", c, 0.8)
+		_when_hit(t, 0.0, func() -> void: _trace("blood_splat", "c" if amount >= 10 else "drops", c, 0.8))
 
 
 func _on_down(info: Dictionary) -> void:
@@ -128,6 +139,6 @@ func _on_down(info: Dictionary) -> void:
 	var cell: Vector2i = world["grid"].cell_of(c)
 	match str(c.creature_type):
 		"undead":
-			_trace("dust", "", cell, 0.2)
+			_when_hit(c, 0.4, func() -> void: _trace("dust", "", cell, 0.2))
 		"humanoid", "giant":
-			_trace("broken_weapon", ["sword", "shield", "axe", "spear"][randi() % 4], cell, 0.9)
+			_when_hit(c, 0.4, func() -> void: _trace("broken_weapon", ["sword", "shield", "axe", "spear"][randi() % 4], cell, 0.9))

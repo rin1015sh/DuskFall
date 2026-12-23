@@ -176,18 +176,18 @@
   "frames": 12,
   "loop": true,
   "pivot": [
-   108,
-   30
-  ],
-  "size": [
-   144,
-   60
-  ],
-  "span": [
-   -25,
+   50,
    20
   ],
-  "src": "projectiles/plasma-shot"
+  "size": [
+   72,
+   40
+  ],
+  "span": [
+   -19,
+   6
+  ],
+  "src": "duskfall/bolt"
  },
  "bolt_arcane": {
   "columns": 3,
@@ -195,18 +195,18 @@
   "frames": 12,
   "loop": true,
   "pivot": [
-   108,
-   30
-  ],
-  "size": [
-   144,
-   60
-  ],
-  "span": [
-   -25,
+   50,
    20
   ],
-  "src": "projectiles/plasma-shot"
+  "size": [
+   72,
+   40
+  ],
+  "span": [
+   -10,
+   9
+  ],
+  "src": "duskfall/bolt"
  },
  "bolt_cold": {
   "columns": 3,
@@ -271,18 +271,37 @@
   "frames": 12,
   "loop": true,
   "pivot": [
-   108,
-   30
-  ],
-  "size": [
-   144,
-   60
-  ],
-  "span": [
-   -25,
+   50,
    20
   ],
-  "src": "projectiles/plasma-shot"
+  "size": [
+   72,
+   40
+  ],
+  "span": [
+   -8,
+   7
+  ],
+  "src": "duskfall/bolt"
+ },
+ "bolt_poison": {
+  "columns": 3,
+  "fps": 15,
+  "frames": 12,
+  "loop": true,
+  "pivot": [
+   50,
+   20
+  ],
+  "size": [
+   72,
+   40
+  ],
+  "span": [
+   -9,
+   9
+  ],
+  "src": "duskfall/bolt"
  },
  "bolt_radiant": {
   "columns": 3,
@@ -290,18 +309,18 @@
   "frames": 12,
   "loop": true,
   "pivot": [
-   108,
-   30
-  ],
-  "size": [
-   144,
-   60
-  ],
-  "span": [
-   -25,
+   50,
    20
   ],
-  "src": "projectiles/plasma-shot"
+  "size": [
+   72,
+   40
+  ],
+  "span": [
+   -10,
+   9
+  ],
+  "src": "duskfall/bolt"
  },
  "bolt_thunder": {
   "columns": 2,

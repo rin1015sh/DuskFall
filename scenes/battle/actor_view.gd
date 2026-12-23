@@ -128,6 +128,7 @@ class Hud extends Node2D:
 
 
 const Motion := preload("res://scenes/battle/actor_motion.gd")
+var _trail: MeshInstance3D  # 무기 궤적(doll_trail.gd)
 var _move_speed := 0.0  # 지금 움직이는 빠르기(칸/초 — 걷기·달리기 고르기)
 var _last_attack := ""
 var _last_attack_ms := -100000
@@ -233,6 +234,8 @@ func _on_attack_anim(res: Dictionary) -> void:
 	var atk: Dictionary = res.get("attack", {})
 	if res.get("attacker") == creature:
 		_flush_look()
+		if res.get("target") is Node and grid.has_creature(res["target"]):
+			face_toward(grid.cell_of(res["target"]))  # 기회 공격·반격도 목표를 보고 휘두른다
 		if atk.has("spell") and not atk.get("weapon", false):
 			return
 		if creature.has_meta("monster") and _cutout:
@@ -324,6 +327,9 @@ func has_rig() -> bool:
 func _on_cast_anim(ctx: Dictionary) -> void:
 	if _rig == null or ctx.get("caster") != creature:
 		return
+	var aim: Variant = ctx.get("aim")
+	if aim is Vector2i:
+		face_toward(aim)
 	_rig.play(Motion.cast_name(self, RulesDB.get_entry("spell", str(ctx.get("spell", "")))))
 
 
@@ -769,6 +775,7 @@ func _process(delta: float) -> void:
 		_hold_left -= delta
 		if _hold_left <= 0.0:
 			_hold_left = 0.0
+			_sync_skip = 8  # 기다리는 동안 이미 같은 값으로 기록돼 건너뛰던 것(쓰러짐이 늦게 보임, 2026-12-23)
 			sync()  # 탄·효과가 닿았다 — 미뤄 둔 쓰러짐·죽음 표시
 	var was := position
 	var ft: Variant = _free_target()
@@ -832,6 +839,7 @@ func _process(delta: float) -> void:
 			_pop_step()
 		_place_sprite()
 		_tilt_ground_marks()
+	preload("res://scenes/battle/doll_trail.gd").show(self)
 	if is_moving() and _hop_t < 0.0:
 		Motion.gait(self, Vector2(position.x - was.x, position.z - was.z).length(), delta)  # 간 거리에 발을 맞춘다
 	if _flash > 0.0:

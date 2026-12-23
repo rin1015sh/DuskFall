@@ -346,7 +346,7 @@ func test_pixel_fx_catalog() -> void:
 		var want := ""
 		match String(d["kind"]):
 			"bolt":
-				want = "bolt_" + ("acid" if fam == "poison" else fam)
+				want = "bolt_" + fam
 				assert_true(PFX.has("hit_" + fam), "%s 맞는 자리 hit_%s" % [sp["id"], fam])
 			"area":
 				want = "area_" + fam if PFX.has("area_" + fam) else "hit_" + fam
