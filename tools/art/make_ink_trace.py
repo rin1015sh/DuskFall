@@ -9,6 +9,7 @@ import os
 import sys
 import numpy as np
 from PIL import Image
+import ink_tree as T
 from make_ink_flora import BARK, LEAF, OUT, Pic, ROOT, bare, bush, fir, pal
 from make_ink_cave import GLOW_V
 
@@ -389,26 +390,8 @@ def burnt_house(old, seed, door_open):
 # ---------- 눈·검은 불꽃 ----------
 
 def snowed(p, k, seed):
-    """잎 덩이의 윗면(빛 받는 도트)에 눈을 얹는다: 밝은 도트 무리 → 눈 계단, 아랫면은 잎이 그대로 보인다."""
-    r = np.random.default_rng(seed)
-    s = p.a > 200
-    l = p.c.astype(float).sum(-1)
-    up = np.zeros_like(l)
-    n = np.zeros_like(l)
-    for dy in range(-2, 3):
-        for dx in range(-2, 3):
-            up += np.roll(np.roll(l * s, dy, 0), dx, 1)
-            n += np.roll(np.roll(s, dy, 0), dx, 1)
-    f = up / np.maximum(n, 1)
-    red = p.c[..., 0].astype(int) > p.c[..., 1].astype(int) + 6  # 줄기는 빼고
-    m = s & ~red
-    cut = np.quantile(f[m], 1 - k)
-    hi = np.quantile(f[m], 0.98)
-    sil = s & ~np.roll(s, 1, 0)
-    for y, x in zip(*np.nonzero(m)):
-        if f[y, x] > cut + r.normal(0, 6) or sil[y, x]:
-            q = 3.2 + (f[y, x] - cut) / max(hi - cut, 1) * 3 + (0.8 if sil[y, x] else 0) + r.normal(0, 0.35) - (x / p.w - 0.5) * 1.6
-            p.c[y, x] = SNOW[int(np.clip(round(q), 0, 6))]
+    """잎 다발·가지의 윗면마다 눈을 얹는다(ink_tree.snow_cap)."""
+    T.snow_cap(p, SNOW, k, seed)
     return p
 
 

@@ -10,6 +10,7 @@ import os
 import sys
 import numpy as np
 from PIL import Image
+import ink_tree as T
 from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, SRC, bare, broadleaf, pal
 
 GREEN = pal("#1d2816", "#2a391d", "#3b4f27", "#526a31", "#6d843d", "#8b9f4e", "#a9b765")
@@ -154,9 +155,8 @@ def stump(w, h, fx, fy, seed, bark=BARK, moss=False, axe=False):
                 k = 1 if d > 0.86 else (3 if int(d * 7 + 0.4) % 2 else 4) - (1 if x > 3 else 0)
                 p.dot(round(fx + x), round(top + y), cut[k])
     if moss:
-        for _ in range(46):
-            a = r.uniform(0, 6.283)
-            p.leaf(fx + np.cos(a) * rx * r.uniform(0.6, 1), top + 2 + abs(np.sin(a)) * r.uniform(0, 12), int(r.integers(2, 6)), LEAF["green"])
+        side = (p.a > 200) & (np.hypot((np.arange(w) - fx) / rx, (np.arange(h)[:, None] - top) / ry) > 0.72)
+        T.moss_cap(p, LEAF["green"], 0.42, seed, side)
     if axe:
         p.limb(fx + 1, top - 1, -0.95, 17, 2, 2, BARK, 0.0)
         for y in range(5):
@@ -189,9 +189,7 @@ def log(w, h, fx, fy, seed, bark=BARK, moss=False, hollow=False):
                     c = BARK[0]
                 p.dot(round(x1 + x), round(cy + y + wob), c)
     if moss:
-        for _ in range(130):
-            x = x0 + 3 + r.beta(1.6, 2.2) * (x1 - x0 - 8)
-            p.leaf(x, cy - rad + abs(r.normal(0, 3.2)) + np.sin(x * 0.09 + seed) * 1.2, int(r.integers(2, 6)), LEAF["green"])
+        T.moss_cap(p, LEAF["green"], 0.42, seed, (p.a > 200) & (np.arange(w)[None, :] < x1 - 5), 4)
     return p
 
 
@@ -227,11 +225,7 @@ def stone(p, cx, by, rx, rz, seed, moss=0.0, tone=0.0, planes=11):
     for y, x in zip(*np.nonzero(inside)):
         p.dot(x, y, STONE[int(np.clip(round(lv[y, x]), 0, 6))])
     if moss > 0:
-        for _ in range(int(rx * rz * moss)):
-            a, k = r.uniform(-1, 1), abs(r.normal(0, 0.5))
-            x, y = cx + a * rx * 0.85, cy - rz * np.sqrt(max(0, 1 - a * a * 0.8)) + 2 + k * rz * 0.55
-            if 0 <= int(y) < H and 0 <= int(x) < W and inside[int(y), int(x)]:
-                p.leaf(x, y, int(np.clip(4.4 - k * 2 - a + r.normal(0, 0.6), 0, 6)), MOSS)
+        T.moss_cap(p, MOSS, moss * 0.8, seed, inside & (p.a > 200), rz * 0.12)
 
 
 def rock(w, h, fx, fy, seed, parts, moss=0.0, grassy=True):
@@ -283,8 +277,8 @@ def weeds(w, h, fx, fy, seed, kind):
     return p
 
 
-def giant(w, h, fx, fy, seed, hollow=False, lean=0.0):
-    p = broadleaf(w, h, fx, fy, seed, "deep", 0.46, 17.0, lean)
+def giant(w, h, fx, fy, seed, hollow=False, lean=0.0, kind="oak"):
+    p = broadleaf(w, h, fx, fy, seed, "deep", 0.46, 17.0, lean, None, kind, BARK, True, 6.2)
     if hollow:
         for y in np.arange(-9, 9.5, 0.5):
             for x in np.arange(-5, 5.5, 0.5):
@@ -298,13 +292,16 @@ def thorn(w, h, fx, fy, seed, leaf=None, vines=False, bark=BARK_GREY, tw=7.0):
     p = bare(w, h, fx, fy, seed, bark, tw)
     r = p.r
     ys, xs = np.nonzero((p.a > 200) & (np.arange(h)[:, None] < fy * 0.62))
-    if leaf and len(ys):
-        bl = [(xs[i], ys[i], 9, 6.5) for i in r.integers(0, len(ys), 11)]
-        p.leaves(bl, LEAF[leaf], 0.5)
+    if leaf and len(ys):  # 가지 끝마다 솔잎 뭉치
+        tips = [(xs[i], ys[i]) for i in np.argsort(ys + 14 * np.sin(xs * 0.7))[:: max(1, len(ys) // 40)]]
+        got = []
+        for x, y in tips:
+            if all(np.hypot(x - a, (y - b) * 1.4) > 13 for a, b in got) and 12 < x < w - 12 and y > 8:
+                got.append((x, y))
+        T.foliage(p, [(x, y, i % 3, 12, 6.5) for i, (x, y) in enumerate(got[:9])], LEAF[leaf], 4.0, True)
     if vines and len(ys):
-        for i in r.integers(0, len(ys), 12):
-            for t in range(int(r.integers(8, 26))):
-                p.leaf(xs[i] + np.sin(t * 0.4), ys[i] + t, int(np.clip(5 - t * 0.15 + r.normal(0, 0.7), 1, 6)), LEAF["pine"])
+        for i in r.integers(0, len(ys), 11):
+            T.vine(p, xs[i], int(ys[i]), int(ys[i]) + int(r.integers(12, 30)), LEAF["pine"], BARK, 1.0, 1.5)
     return p
 
 
@@ -312,7 +309,7 @@ R1, R2, R3 = [(0, 0.8, 0.7)], [(0.35, 0.5, 0.42), (-0.15, 0.68, 0.72)], [(0.1, 0
 SLAB = [(0.0, 0.92, 0.42), (0.55, 0.4, 0.24)]
 KIT = {
     "flora": [
-        ("tree_giant", "a", lambda *z: giant(*z, 61)), ("tree_giant", "b", lambda *z: giant(*z, 62)), ("tree_giant", "hollow", lambda *z: giant(*z, 61, True)),
+        ("tree_giant", "a", lambda *z: giant(*z, 61)), ("tree_giant", "b", lambda *z: giant(*z, 62, kind="umbrella")), ("tree_giant", "hollow", lambda *z: giant(*z, 68, True, kind="round")),
         ("tree_thorn", "a", lambda *z: thorn(*z, 63)), ("tree_thorn", "b", lambda *z: thorn(*z, 64)), ("tree_thorn", "c", lambda *z: thorn(*z, 65)),
         ("tree_thorn", "vined", lambda *z: thorn(*z, 63, None, True)), ("tree_thorn", "vined_b", lambda *z: thorn(*z, 64, None, True)),
         ("tree_thorn", "leafy", lambda *z: thorn(*z, 66, "pine")), ("tree_burning", "charred", lambda *z: thorn(*z, 67, None, False, CHAR, 8.0)),

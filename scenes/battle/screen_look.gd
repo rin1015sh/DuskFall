@@ -27,7 +27,7 @@ const LOOKS := {
 		"light": {"shade": Vector3(0.7, 0.72, 0.62), "shade_ao": Vector3(0.5, 0.48, 0.42), "bounce_tint": Vector3(0.78, 0.7, 0.55),
 			"warm": Vector3(1.0, 0.99, 0.95), "dusk": Vector3(0.96, 0.95, 0.92), "night": Vector3(0.62, 0.78, 0.82), "vignette": 0.2,
 			"elev_col": Vector3(0.2, 0.18, 0.16), "elev_pow": 0.8, "ao_k": 0.75},
-		"line": {"line_dark": 0.36, "crease_dark": 0.72, "line_tint": Vector3(1.12, 0.96, 0.86), "bg_mix": 0.1},
+		"line": {"line_dark": 0.62, "crease_dark": 0.8, "line_tint": Vector3(1.06, 0.98, 0.92), "bg_mix": 0.3},  # 2026-12-24 비주얼 개편: 검은 테 → 맞닿은 색을 조금 눌러 겹침만 보이게(0.36이었음)
 	},
 	"ruin": {
 		"outline": false,  # 2026-12-20 사용자: 선 빼기(외곽선이 사물을 붕 띄움 — 명암·발밑 그림자로 구분)

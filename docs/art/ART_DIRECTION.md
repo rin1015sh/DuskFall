@@ -157,6 +157,7 @@
 | 먹선 화풍 소품 시트 16장(2026-12-23) | tools/art/make_ink_props.py → assets/ink_kit/<시트>.webp | `python3 tools/art/make_ink_props.py` 뒤 import | 옛 시트를 재질별 색표로 다시 칠함(윤곽·발 자리 그대로) |
 | 소품 몸통 상자(2026-12-23) | tools/art/make_solid_rects.py → assets/dungeon_kit/solid_rects.json | `python3 tools/art/make_solid_rects.py` | 겹침 정리(prop_order.gd)용 — 키트 그림이 바뀌면 |
 | 먹선 화풍 동굴 소품(2026-12-23) | tools/art/make_ink_cave.py → assets/ink_kit/nature.webp | `python3 tools/art/make_ink_cave.py`(make_ink_ground.py 뒤) 뒤 import | 석순·종유석·버섯·뿌리 |
+| 먹선 화풍 덩굴·이끼·벽 뿌리(2026-12-24) | tools/art/make_ink_wild.py(그리개 ink_tree.py) → assets/ink_kit(nature·flora 같은 칸) | `python3 tools/art/make_ink_wild.py`(make_ink_cave.py 뒤) 뒤 import | 덩굴·담쟁이·이끼 방석·벽 이끼·벽 뿌리·선반 버섯·흔들리는/빛나는 가시나무 |
 | 먹선 화풍 흔적·눈·불탄 집(2026-12-23) | tools/art/make_ink_trace.py → assets/ink_kit(trace·flora·structure에 이어 그림)·assets/ink_tex/web.png | `python3 tools/art/build_ink.py` 뒤 import(혼자 돌리면 차례가 어긋나 앞 그림이 지워질 수 있다) | 견본표 `--sheet <png>` |
 | 캐릭터 시안 비교판(2026-12-23, 게임에 안 씀) | tools/char_lab/ → docs/art/samples/char_lab/ | [README](samples/char_lab/README.md) '다시 만들기' | 시안 11가지 — 사용자가 고르기 전에는 게임 인형을 바꾸지 않는다 |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
@@ -266,6 +267,7 @@
 | 2026-12-22 | **위층은 그 집 자리에서 본다**: 지붕·위층 앞벽만 걷고 1층 앞벽과 마을은 어둡게 남긴다. 바깥에서도 층수가 보이게 창 줄·층 띠·내민 들보. 칸막이 벽은 낮게 잘라 북쪽 방을 가리지 않는다 | 사용자 결정(제자리 겹쳐 보기) — 검은 화면으로 넘어가면 건물이 아니라 다른 방처럼 보인다 |
 | 2026-12-23 | 먹선 화풍을 모든 맵과 UI 틀에 적용. UI 틀 = 나무 띠 + 모서리 쇠판(금 덩굴 대신), 바닥 거미줄은 칸마다가 아니라 이어진 한 판 | 사용자 지시(남은 것 전부 바꾸기) |
 | 2026-12-23 | 초상 전면 개편: 얼굴을 입체(두개골·광대·코·턱)로 쌓아 명암을 얻고 머리카락은 가닥 다발, 표정 13가지. 필드 인형과 같은 모습 데이터(모자·두건·투구·흉터·망토·갑옷 무늬 포함)를 읽음. 몬스터 77종도 같은 화가(반실사 원화는 `--portrait=classic`에서만) | 사용자 지시서: 초상이 단순하고 필드와 다른 사람처럼 보임, 그림체 혼재 |
+| 2026-12-24 | 나무·식생 전면 개편: 큰 덩이 → 잎다발 → 잎 끝으로 쌓기(ink_tree.py), 종류마다 수형을 다르게, 외곽선은 맞닿은 색을 0.62배로 누르기만 | 잎을 무작위로 뿌려 수관이 한 덩어리로 뭉개졌고, 외곽선 셰이더가 투명 단계 그림을 검정으로 읽어 나무마다 새까만 테가 둘렸다(전후 docs/art/samples/visual_overhaul/) |
 
 ## 5. 할 일 (아트)
 

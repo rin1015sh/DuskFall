@@ -48,6 +48,15 @@ vec3 line_color(vec3 here, vec3 there, float dark) {
 	return base * (target / max(lum(base), 0.002)) * line_tint;
 }
 
+// 곱할 값. 나무·소품처럼 투명 단계에 그려지는 판은 화면 색(screen_tex)에 아직 없어 검정으로 읽힌다 —
+// 그대로 쓰면 늘 새까만 테가 된다(2026-12-24에 찾음). 못 읽은 자리는 그 자리 색을 line_dark만큼 누르기만 한다.
+vec3 line_mul(vec3 here, vec3 there, vec3 own, float dark) {
+	if (lum(here) < 0.012 || lum(there) < 0.012) {
+		return line_tint * dark;
+	}
+	return max(line_color(here, there, dark) / max(own, vec3(0.02)), line_tint * dark * 0.6);
+}
+
 bool about(float v, float want) {
 	return abs(v - want) < want * crease_tol;
 }
@@ -81,7 +90,7 @@ void fragment() {
 		}
 	}
 	if (edge) {
-		mul = line_color(here, col_at(best_c, lim), line_dark) / max(own, vec3(0.02));
+		mul = line_mul(here, col_at(best_c, lim), own, line_dark);
 	} else if (crease_on) {
 		// 볼록 모서리: 이 도트에서 화면 위로 두 도트는 수평면(1도트마다 crease_top씩 멀어짐), 아래로 1~2도트 구간은 세운 면(crease_face씩).
 		// 모서리가 도트 가운데를 지나도 한 도트에만 찍히게: 위쪽 구간(이 도트 → 위 1도트)은 순수 수평이어야 한다(모서리를 품은 다음 도트는 탈락).
@@ -92,7 +101,7 @@ void fragment() {
 			float d1 = near_at(c - up, lim);
 			float d2 = near_at(c - up * 2, lim);
 			if (about(n0 - u1, crease_top) && about(u1 - u2, crease_top) && about(d1 - d2, crease_face) && n0 > d1) {
-				mul = line_color(here, col_at(c - up, lim), crease_dark) / max(own, vec3(0.02));
+				mul = line_mul(here, col_at(c - up, lim), own, crease_dark);
 			}
 		}
 	}

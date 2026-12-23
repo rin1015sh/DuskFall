@@ -10,6 +10,7 @@ import os
 import sys
 import numpy as np
 from PIL import Image
+import ink_tree as T
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, "assets", "pixel_kit")
@@ -139,155 +140,76 @@ class Pic:
         return Image.fromarray(np.dstack([self.c, self.a]), "RGBA")
 
 
-def crown(r, cx, cy, rx, ry, n, size):
-    """수관: 둘레에 고른 뭉치 + 가운데 뭉치(실루엣이 둥근 덩이 여럿으로 울퉁불퉁)."""
-    out = [(cx, cy, rx * 0.62, ry * 0.62)]
-    for i in range(n):
-        a = 6.283 * (i + r.uniform(-0.25, 0.25)) / n
-        s = size * r.uniform(0.8, 1.2)
-        out.append((cx + np.cos(a) * (rx - s * 0.8), cy + np.sin(a) * (ry - s * 0.7), s, s * 0.82))
-    for i in range(n // 2):
-        s = size * r.uniform(0.7, 1.0)
-        out.append((cx + r.uniform(-0.5, 0.5) * rx, cy + r.uniform(-0.5, 0.5) * ry, s, s * 0.8))
-    return out
-
-
-def broadleaf(w, h, fx, fy, seed, leaf="green", trunk=0.3, tw=8.0, lean=0.0, fruit=None):
+def broadleaf(w, h, fx, fy, seed, leaf="green", trunk=0.3, tw=8.0, lean=0.0, fruit=None, kind="round", bark=BARK, moss=False, size=6.2, density=1.0):
     p = Pic(w, h, seed)
     r = p.r
-    top = fy * (1 - trunk)
-    cx = w * 0.47 + lean * 6
-    p.roots(fx, fy, tw * 1.2, BARK)
-    ends = []
-    ty = top - 4
-    a = np.arctan2(ty - fy, cx - fx)
-    x1, y1 = p.limb(fx, fy + 1, a, np.hypot(ty - fy, cx - fx) * 0.98, tw * 1.25, tw * 0.8, BARK, 0.035)
-    for s in (-0.95, -0.4, 0.25, 0.85):
-        p.limb(x1, y1 + 3, -np.pi / 2 + s, top * 0.42, tw * 0.55, 1.5, BARK, 0.05, 1, ends)
-    rx, ry = min(cx, w - cx) - 3, top * 0.5 + 1
-    bl = crown(r, cx, ry + 3, rx, ry, 9, min(rx, ry) * 0.42)
-    # 뒤쪽 어두운 잎 → 큰 가지가 틈으로 비치게 → 앞 뭉치
-    snap_c, snap_a = p.c.copy(), p.a.copy()
-    p.leaves(bl, LEAF[leaf], 0.42)
-    gap = (snap_a > 200)
-    gy, gx = np.nonzero(gap & (p.a > 0))
-    for y, x in zip(gy, gx):  # 가지가 군데군데 드러남
-        if y > top * 0.72 and np.sin(x * 0.45) + np.sin(y * 0.4 + 1) > 0.55:
-            p.c[y, x] = (snap_c[y, x] * 0.7).astype(np.uint8)
-    if fruit is not None:
-        for _ in range(26):
-            a, d = r.uniform(0, 6.283), np.sqrt(r.random()) * 0.85
-            x, y = cx + np.cos(a) * d * rx, ry + 3 + np.sin(a) * d * ry
-            for ox, oy, c in ((0, 0, 1), (1, 0, 0), (0, 1, 0), (1, 1, 0), (-1, 0, 0), (0, -1, 1)):
-                p.dot(x + ox, y + oy, fruit[c])
-    p.shade(fx + 3, fy + 1, tw * 2.0, tw * 0.75)
+    p.shade(fx + 3, fy + 1, tw * 2.4, tw * 0.8)
+    cx, cy, rx, ry = T.broad_tree(p, fx, fy, LEAF[leaf], bark, trunk, tw, lean, kind, LEAF["green"] if moss else None, size, density)
+    if fruit is not None:  # 열매는 빛 받는 다발 밑에 두셋씩
+        for _ in range(11):
+            a, d = r.uniform(0, 6.283), np.sqrt(r.random()) * 0.8
+            x, y = cx + np.cos(a) * d * rx, cy + np.sin(a) * d * ry
+            for k in range(int(r.integers(1, 4))):
+                fx2, fy2 = round(x + k * 4 - 3), round(y + (k % 2) * 3)
+                for ox, oy, c in ((0, 0, 1), (1, 0, 0), (0, 1, 0), (1, 1, 0)):
+                    p.dot(fx2 + ox, fy2 + oy, fruit[c])
+                p.dot(fx2, fy2 + 2, LEAF[leaf][0])
+                p.dot(fx2 + 1, fy2 + 2, LEAF[leaf][0])
+    if leaf in ("autumn", "red"):
+        T.litter(p, fx, fy + 2, tw * 3.2, LEAF[leaf], 22)
     return p
 
 
 def bare(w, h, fx, fy, seed, bark=BARK, tw=8.0):
     p = Pic(w, h, seed)
-    p.roots(fx, fy, tw * 1.3, bark)
-    x1, y1 = p.limb(fx, fy + 1, -np.pi / 2 + 0.08, fy * 0.36, tw * 1.2, tw * 0.75, bark, 0.06)
-    for s in (-0.75, -0.1, 0.65):
-        p.limb(x1, y1 + 2, -np.pi / 2 + s, fy * 0.33, tw * 0.7, 1.8, bark, 0.07, 3)
     p.shade(fx + 3, fy + 1, tw * 2.0, tw * 0.7)
+    T.bare_tree(p, fx, fy, bark, tw)
     return p
 
 
 def fir(w, h, fx, fy, seed, leaf="fir", half=None):
-    """전나무: 처진 가지 층을 위에서 아래로 — 층마다 바늘잎 술, 끝은 밝게, 층 밑은 깊은 그늘."""
     p = Pic(w, h, seed)
-    r = p.r
-    lp = LEAF[leaf]
-    p.roots(fx, fy, 8, BARK)
-    p.limb(fx, fy + 1, -np.pi / 2, fy * 0.5, 7, 3, BARK, 0.0)
     half = half or min(fx, w - fx) - 4
-    n = max(6, int(fy / 13))
-    skew = r.uniform(0.8, 1.12, (n, 2))
-    base = fy * 0.93
-    for i in range(n):
-        f = (i + 1) / n
-        y0 = 4 + (base - 14) * (f ** 0.92) * 0.95
-        ww = half * (f ** 0.85)
-        thick = 8 + 9 * f
-        # 층 밑 그늘
-        wl, wr = ww * skew[i, 0], ww * skew[i, 1]
-        for x in np.arange(-wl, wr + 1, 1.0):
-            u = x / max(wl if x < 0 else wr, 1)
-            edge = y0 + np.sin(u * 9 + i * 2.1) * 2.5 + abs(u) ** 1.3 * thick * 0.75 + r.normal(0, 1.2)
-            top = y0 - thick * (1 - abs(u)) * 1.1
-            for y in np.arange(top, edge, 1.0):
-                g = (y - top) / max(edge - top, 1)
-                lv = 1.4 + 2.0 * g - u * 1.1 + r.normal(0, 0.5)
-                p.dot(fx + x, y, lp[int(np.clip(round(lv), 0, 5))])
-        for _ in range(int(ww * 2.6)):  # 바늘잎 술: 바깥 아래로 뻗은 짧은 획
-            u = r.uniform(-1, 1)
-            x = fx + u * (wl if u < 0 else wr)
-            y = y0 + np.sin(u * 9 + i * 2.1) * 2.5 + abs(u) ** 1.3 * thick * 0.75 - r.uniform(0, thick * 0.8)
-            ln = int(r.integers(3, 6))
-            lv = 3.4 - u * 1.6 + r.normal(0, 0.8)
-            sx = np.sign(u) if abs(u) > 0.15 else 0
-            for t in range(ln):
-                p.dot(x + sx * t * 0.7, y + t * 0.8, lp[int(np.clip(round(lv + (1.3 if t == ln - 1 else 0)), 0, 7))])
     p.shade(fx + 4, fy + 1, half * 0.55, 6)
+    T.spruce(p, fx, fy, half, LEAF[leaf], BARK)
     return p
 
 
 def scots(w, h, fx, fy, seed):
-    """소나무: 붉은 긴 줄기 + 납작한 잎 구름 여럿."""
     p = Pic(w, h, seed)
-    r = p.r
-    p.roots(fx, fy, 9, BARK)
-    p.limb(fx, fy + 1, -np.pi / 2 + 0.02, fy * 0.86, 10, 4, BARK, 0.012)
-    cl = []
-    for i, (dx, dy, s) in enumerate([(-0.52, 0.42, 0.8), (0.5, 0.36, 0.85), (-0.42, 0.25, 0.95), (0.42, 0.2, 0.9), (0.0, 0.1, 1.0), (-0.05, 0.3, 0.8), (0.25, 0.48, 0.55)]):
-        half = min(fx, w - fx) - 4
-        x, y = fx + dx * half, fy * dy + 8
-        a = np.arctan2(y - (y + 14), x - fx)
-        p.limb(fx, y + 16, a, abs(x - fx) + 2, 3.2, 1.2, BARK, 0.03, 1)
-        for k in range(3):
-            cl.append((x + (k - 1) * 15 * s + r.normal(0, 2), y + abs(k - 1) * 4, 16 * s, 8.5 * s))
-    p.leaves(cl, LEAF["pine"], 0.62)
     p.shade(fx + 4, fy + 1, 18, 6)
+    T.pine_clouds(p, fx, fy, LEAF["pine"], BARK, min(fx, w - fx) - 16)
     return p
 
 
-def bush(w, h, fx, fy, seed, leaf="green", bloom=None, wide=1.0):
+def bush(w, h, fx, fy, seed, leaf="green", bloom=None, wide=1.0, kind="round", size=4.0, sparse=0.0):
     p = Pic(w, h, seed)
-    r = p.r
-    rx = min(fx, w - fx, 25 * wide) - 1
+    rx = min(fx, w - fx, 25 * wide) - 2
     bot = min(h - 3, fy + 8)
-    ry = min(bot * 0.5, 20)
-    for i in range(7):  # 밑동 잔가지
-        p.limb(fx + (i - 3) * 2, bot, -np.pi / 2 + (i - 3) * 0.3, ry * 0.9, 2, 1, BARK, 0.08)
-    cy = bot - ry - 2
-    bl = crown(r, fx, cy, rx, ry, 6, ry * 0.55)
-    p.leaves(bl, LEAF[leaf], 0.5)
-    if bloom is not None:
-        for _ in range(18):
-            a, d = r.uniform(0, 6.283), np.sqrt(r.random()) * 0.85
-            x, y = fx + np.cos(a) * d * rx, cy + np.sin(a) * d * ry
-            for ox, oy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1)):
-                p.dot(x + ox, y + oy, bloom[1 if ox == oy == 0 else 0])
+    ry = min(bot * 0.5, 20) - 1
     p.shade(fx + 2, bot, rx * 0.95, 5)
+    T.shrub(p, fx, bot, rx, ry, LEAF[leaf], BARK, kind, size, bloom, sparse)
+    if leaf in ("autumn", "red"):
+        T.litter(p, fx, bot + 1, rx, LEAF[leaf], 14)
     return p
 
 
 FRUIT = pal("#a82a1c", "#d8583c")
-BLOOM = pal("#d9cfa8", "#c98f3a")
+BLOOM = pal("#c9bd94", "#f0e8c8", "#c98f3a")
+BARK_PALE = pal("#2a2622", "#4a443c", "#7a7266", "#a39a8a", "#c0b8a6", "#d6cfbd", "#e8e2d2")  # 자작나무
 JOBS = {
     "flora": [
-        ("tree_broadleaf", "a", lambda *z: broadleaf(*z, 3, trunk=0.3)), ("tree_broadleaf", "b", lambda *z: broadleaf(*z, 5, "deep", 0.36, 7.5)),
-        ("tree_broadleaf", "c", lambda *z: broadleaf(*z, 8, "green", 0.32, 9.5)), ("tree_broadleaf", "young", lambda *z: broadleaf(*z, 9, "green", 0.28, 5.5)),
-        ("tree_broadleaf", "autumn", lambda *z: broadleaf(*z, 3, "autumn", 0.3)), ("tree_broadleaf", "fruit", lambda *z: broadleaf(*z, 12, "green", 0.3, fruit=FRUIT)),
+        ("tree_broadleaf", "a", lambda *z: broadleaf(*z, 3, trunk=0.32, kind="round")), ("tree_broadleaf", "b", lambda *z: broadleaf(*z, 5, "deep", 0.34, 6.5, kind="tall", bark=BARK_PALE)),
+        ("tree_broadleaf", "c", lambda *z: broadleaf(*z, 8, "green", 0.32, 11, kind="oak", moss=True)), ("tree_broadleaf", "young", lambda *z: broadleaf(*z, 9, "green", 0.36, 5.0, kind="umbrella", size=5.0)),
+        ("tree_broadleaf", "autumn", lambda *z: broadleaf(*z, 4, "autumn", 0.32, kind="oak")), ("tree_broadleaf", "fruit", lambda *z: broadleaf(*z, 12, "olive", 0.34, 8.5, fruit=FRUIT, kind="umbrella")),
         ("tree_broadleaf", "bare", lambda *z: bare(*z, 21)),
-        ("tree_pine", "a", lambda *z: scots(*z, 14)), ("tree_pine", "b", lambda *z: fir(*z, 15, half=52)), ("tree_pine", "young", lambda *z: fir(*z, 16, half=36)),
-        ("tree_pine", "dead", lambda *z: bare(*z, 24, BARK_GREY, 5.0)),
-        ("bush", "a", lambda *z: bush(*z, 31)), ("bush", "b", lambda *z: bush(*z, 32, "deep")), ("bush", "wide", lambda *z: bush(*z, 33, "green", None, 1.3)),
-        ("bush", "flowering", lambda *z: bush(*z, 34, "green", BLOOM)), ("bush", "dry", lambda *z: bush(*z, 35, "autumn")),
+        ("tree_pine", "a", lambda *z: scots(*z, 14)), ("tree_pine", "b", lambda *z: fir(*z, 15, half=55)), ("tree_pine", "young", lambda *z: fir(*z, 16, half=36)),
+        ("tree_pine", "dead", lambda *z: bare(*z, 24, BARK_GREY, 5.5)),
+        ("bush", "a", lambda *z: bush(*z, 31)), ("bush", "b", lambda *z: bush(*z, 32, "deep", kind="upright")), ("bush", "wide", lambda *z: bush(*z, 33, "green", None, 1.3, "low")),
+        ("bush", "flowering", lambda *z: bush(*z, 34, "olive", BLOOM, 1.0, "round")), ("bush", "dry", lambda *z: bush(*z, 35, "autumn", kind="upright", size=3.4, sparse=0.35)),
     ],
-    "flora_red": [("tree_russet", "a", lambda *z: broadleaf(*z, 3, "red", 0.3)), ("tree_russet", "b", lambda *z: broadleaf(*z, 5, "red", 0.36, 7.5)),
-        ("tree_russet", "c", lambda *z: broadleaf(*z, 8, "red", 0.32, 9.5)), ("tree_russet", "young", lambda *z: broadleaf(*z, 9, "red", 0.28, 5.5))],
+    "flora_red": [("tree_russet", "a", lambda *z: broadleaf(*z, 3, "red", 0.32, kind="round")), ("tree_russet", "b", lambda *z: broadleaf(*z, 5, "red", 0.34, 6.5, kind="tall")),
+        ("tree_russet", "c", lambda *z: broadleaf(*z, 8, "red", 0.32, 11, kind="oak")), ("tree_russet", "young", lambda *z: broadleaf(*z, 9, "red", 0.36, 5.0, kind="umbrella", size=5.0))],
 }
 
 
