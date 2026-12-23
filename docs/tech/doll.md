@@ -23,7 +23,7 @@
   두손 공격은 동작 이름 + _2h(attack_slash_2h = 두 손으로 오른 어깨 위 → 대각선 내려벰, attack_blunt_2h = 머리 위에서 내려찍기, attack_thrust_2h = 장대를 허리 높이로 겨눠 당겼다가 크게 내딛으며 찌름 — 창끝이 늘 앞). 둔기 머리: mace = 쇠뭉치 + 날개 네 장(크게), hammer = 가로 쇠 머리 + 뾰족한 뒤(전쟁망치·대형망치·가벼운 망치), club = 끝이 굵은 나무(곤봉·대곤봉).
   베기는 대각선(오른쪽 위 뒤로 치켜듦 → 왼쪽 아래 앞으로 — 옆모습에서도 칼이 몸 앞을 지나감).
   동작은 키(체형 틀 doll_anims — 보통 체형에만, 다른 체형은 그것을 씀; 관절 → [[초, [x, y, z 회전 도]]], hips_pos = 엉덩이 이동, fps 박자로 끊어 도트 장면처럼, interp step, hold = 끝 자세 유지):
-  서 있기(6박 숨쉬기 — 200·200·400ms, 끝 박자에 고개를 살짝 돌림), 걷기(오른발 앞 → 내려앉음 → 지나감 → 올라섬, 좌우 바꿔 반복, 팔은 다리와 엇갈림),
+  서 있기(부위를 1도트씩만 옮기는 숨쉬기 — 아래 '숨쉬기 서 있기'), 걷기(오른발 앞 → 내려앉음 → 지나감 → 올라섬, 좌우 바꿔 반복, 팔은 다리와 엇갈림),
   근접 셋(무기 종류 motion으로 고름, 없으면 피해 종류 vfx.melee_style — 모두 준비 → 맞는 순간 vfx SWING_HIT 0.26에 내딛음 → 따라감 → 복귀): 베기 attack_slash(오른쪽 위 뒤로 치켜듦 → 몸을 틀며 왼쪽 아래 앞으로 비스듬히 내려벰),
   찌르기 attack_thrust(주먹을 허리로 당김 → 크게 내딛으며 곧게 뻗음), 둔기 attack_blunt(두 팔을 머리 위 뒤로 → 웅크리며 내려찍기, 무겁게 오래 멈춤), attack_melee = attack_slash 옛 이름. 활(몸을 비틀고 왼팔 겨눔 → 시위 당김 → 놓는 순간 SHOT_RELEASE 0.5 손이 뒤로 튐), 시전 둘(손을 가슴에 모아 웅크림 → CAST_RELEASE 0.3에 — 범위·회복·강화 cast는 두 팔을 위로 펼치며 발끝으로 솟음, 탄·맞히기·원뿔·선 cast_point는 한 손을 대상 쪽으로 뻗으며 내딛음),
   맞음(뒤로 젖혀 밀림·팔 벌어짐), 피하기 dodge(빗나간 대상이 맞는 순간 옆으로 몸을 빼며 팔을 들어 막음), 점프 jump(웅크림 → 팔을 휘두르며 솟아 다리를 접음 → 웅크려 착지 — 한 번에 2~6칸 옮기면),
@@ -60,7 +60,7 @@
   장갑 모양(손바닥·굽은 손가락·엄지·건틀릿 손등 판)과 무릎 덮개 장화 = 무릎까지(덮개가 떠 보이지 않게)는 입은 인형에 그대로.
 
 ## 숨쉬기 서 있기·눈·클래스 복장(2026-12-18)
-- idle·idle_2h(body_templates.json): 관절을 돌리지 않고 `chest_pos`(가슴 관절 위치 키 — doll_rig.pose가 `<관절>_pos` 키를 rest_pos 메타 기준으로 옮김)를 3.2초 고리로 1.3도트 들었다 내리고 어깨만 1~2° 따라 흔든다. 무릎·엉덩이·머리 회전 키 없음 — 작은 회전은 도트를 다시 찍으며 몸이 일그러져 보였다. test_cutout test_idle_breath_moves_chest_without_bending.
+- 서 있기(2026-12-23 다시): **관절을 돌리지도, 소수 도트로 옮기지도 않는다** — 인형은 3D를 1화소 = 1도트로 찍으므로 조금만 돌리거나 어중간하게 옮겨도 음영·윤곽이 새로 찍혀 몸이 지글거린다. idle·idle_2h(body_templates.json, interp step)의 `<관절>_dot` 키([가로, 세로, 0] 화면 도트, 부모 기준)로 윗몸(chest) → 머리(head) → 두 팔(shoulder_r·l — 무기도 함께) 차례로 1도트씩 오르내린다. doll_dots.shift가 카메라 화면과 나란히(깊이 그대로) 옮긴다. 두 팔은 늘 같은 박자(두손 무기 왼손 IK). 짐승은 doll_dots.beast_idle(몸·머리·날개·꼬리 끝·마디 — 8박자, 발은 땅에), 소용돌이(vortex)만 도는 기둥 그대로. 검사: test_cutout test_idle_moves_parts_by_whole_dots_only.
 - 눈(doll_rig._build_eyes): appearance.json eye_styles[].doll {iris [w,h], white, lid, lash, brow, tilt, glint} — 캐릭터 생성에서 고른 눈 모양이 인형에도 나온다. 눈꺼풀·눈썹·속눈썹은 1도트.
 - 클래스 기본 복장: 클래스 데이터 `outfit {tunic, accent, robe, bare_chest, skirt_color, head, cloak, hands, feet, parts}`(class.schema.json) → Cutout.apply_outfit이 비어 있는 장비 칸만 채운다(장비를 입으면 장비가 이김; robe = 갑옷 없을 때 천 로브, bare_chest = 맨몸 + 치마·허리띠). 덧옷 부품은 scenes/battle/doll_outfit.gd(tabard·emblem_sun·strap·straps_x·scarf·leaves·quiver·pouches·fur_mantle·sash·belt), 머리 모양 cavalier(깃 모자)는 doll_gear.
 

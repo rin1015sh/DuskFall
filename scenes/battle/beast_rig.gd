@@ -388,7 +388,8 @@ func _pose_key(name: String, t: float) -> String:
 	var a: Dictionary = ANIM_META[nm]
 	var length := float(a["length"])
 	var tt := fmod(t, length) if a["loop"] else minf(t, length)
-	return "%s|%d|%d" % [nm, int(floorf(tt * BEAST_FPS + 0.0001)), facing]
+	var b := _Dots.beat(tt / length) if nm == "idle" and body_kind != "vortex" else int(floorf(tt * BEAST_FPS + 0.0001))
+	return "%s|%d|%d" % [nm, b, facing]
 
 
 func pose(name: String, t: float) -> void:
@@ -405,10 +406,12 @@ func pose(name: String, t: float) -> void:
 	var a: Dictionary = ANIM_META[nm]
 	var length := float(a["length"])
 	var tt := fmod(t, length) if a["loop"] else minf(t, length)
+	var u0 := tt / length  # 박자로 끊기 전(서 있기 부위 박자용)
 	tt = floorf(tt * BEAST_FPS + 0.0001) / BEAST_FPS
 	var u := clampf(tt / length, 0.0, 1.0)
 	for n: String in j:
 		(j[n] as Node3D).rotation = _rest.get(n, Vector3.ZERO)
+	_Dots.reset(self)
 	root.rotation = Vector3(0, deg_to_rad(Facing8.yaw(facing)), 0)
 	var body: Node3D = j["body"]
 	body.position = Vector3(0, body.position.y, 0)
@@ -420,11 +423,7 @@ func pose(name: String, t: float) -> void:
 	var roll := 0.0
 	match nm:
 		"idle":
-			var s := sin(u * TAU)
-			off.y = s * 0.35
-			head_x = s * 3.0
-			_sway(u * TAU, 6.0)
-			_flap(u * TAU, 6.0)
+			pass  # 돌리지 않고 부위를 화면 도트 단위로만 옮긴다(맨 아래 _Dots.beast_idle — 도트가 지글거리지 않게)
 		"walk":
 			var ph := u * TAU
 			off.y = absf(sin(ph * 2.0)) * 0.5
@@ -498,6 +497,8 @@ func pose(name: String, t: float) -> void:
 		body.rotation = _rest.get("body", Vector3.ZERO) + Vector3(deg_to_rad(rx), 0, deg_to_rad(roll))
 		if j.has("head"):
 			j["head"].rotation = _rest.get("head", Vector3.ZERO) + Vector3(deg_to_rad(head_x), 0, 0)
+	if nm == "idle" and body_kind != "vortex":  # 소용돌이 정령은 몸 자체가 도는 기둥이라 그대로 돈다
+		_Dots.beast_idle(self, u0)
 
 
 func _base_y() -> float:
@@ -602,7 +603,7 @@ func _vortex_pose(u: float, nm: String, rx: float) -> void:
 
 func _worm_pose(u: float, nm: String, head_x: float) -> void:
 	var ph := u * TAU * (2.0 if nm == "walk" else 1.0)
-	var amp := 14.0 if nm == "walk" else 5.0
+	var amp := 14.0 if nm == "walk" else (0.0 if nm == "idle" else 5.0)
 	for i in int(_d("seg", 8)):
 		_rot("seg_%d" % i, 0, sin(ph - float(i) * 0.9) * amp, 0)
 	_rot("head", head_x * 1.2, sin(ph) * amp * 0.6, 0)

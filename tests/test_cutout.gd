@@ -161,7 +161,7 @@ func test_doll_anims_keys_hold_and_fallback() -> void:
 	for a: String in ["idle", "walk", "attack_slash", "attack_thrust", "attack_blunt", "attack_ranged", "cast", "cast_point", "hit", "dodge", "jump", "shove", "rise", "down"]:
 		assert_true(d.has_anim(a), "동작 %s" % a)
 		for id: String in d.anims()[a]["keys"]:
-			assert_true(id in ["hips_pos", "spin", "draw"] or d.j.has(id) or (id.ends_with("_pos") and d.j.has(id.trim_suffix("_pos"))), "%s: 없는 관절 %s" % [a, id])  # draw = 활 시위(doll_bow), <관절>_pos = 자리 이동
+			assert_true(id in ["hips_pos", "spin", "draw"] or d.j.has(id) or (id.ends_with("_dot") and d.j.has(id.trim_suffix("_dot"))), "%s: 없는 관절 %s" % [a, id])  # draw = 활 시위(doll_bow), <관절>_dot = 화면 도트 옮기기(doll_dots)
 	# 근접: 0.14초 준비 자세에서 팔을 머리 위 뒤로, 맞는 순간(vfx SWING_HIT 0.26)엔 앞으로 내려침
 	d.pose("attack_blunt", 0.16)
 	assert_true(d.j["hand_r"].global_position.y > d.j["head"].global_position.y, "준비: 손을 머리 위로")
@@ -331,21 +331,52 @@ func test_item_looks_override_type_but_keep_motion() -> void:
 		assert_false(preload("res://scripts/rules/equipment.gd").entry(item_id).is_empty(), "아이템 외형 %s의 아이템이 있다" % item_id)
 
 
-## 서 있기 숨쉬기(2026-12-18 — '몸이 일그러져 보임'): 무릎·고개를 꺾지 않고 윗몸 자리만 옮기며, 동작이 끝나면 제자리로 돌아온다
-func test_idle_breath_moves_chest_without_bending() -> void:
-	const Doll := preload("res://scenes/battle/doll_rig.gd")
-	var d: Node3D = Doll.new()
-	tree.root.add_child(d)
-	own(d)
-	d.apply_look(Cutout.look(_pc("fighter")))
-	var keys: Dictionary = d.anims()["idle"]["keys"]
-	for id: String in ["knee_r", "knee_l", "hip_r", "hip_l", "head", "hips_pos"]:
-		assert_false(keys.has(id), "idle에 %s 키가 없어야 한다(도트가 일그러짐)" % id)
-	var rest: Vector3 = d.j["chest"].position
-	d.pose("idle", 1.2)
-	assert_true(d.j["chest"].position.y > rest.y + 0.5, "숨을 들이쉬면 윗몸이 오른다")
-	d.pose("walk", 0.1)
-	assert_true(d.j["chest"].position.is_equal_approx(rest), "다른 동작에서는 제자리")
+## 서 있기(2026-12-23 — '몸의 도트가 계속 바뀐다'): 어느 관절도 돌지 않고, 화면에서 정수 도트만 옮긴다(부위 안 도트가 그대로).
+## 사람 인형(한손·두손·장대·활)과 짐승 인형(소용돌이 정령만 예외 — 몸이 도는 기둥), 앞·대각·옆모습
+func test_idle_moves_parts_by_whole_dots_only() -> void:
+	var looks: Array = []
+	for w: String in ["longsword", "greatsword", "quarterstaff", "longbow"]:
+		var lk := Cutout.look(_pc("fighter")).duplicate(true)
+		lk["weapon"] = Cutout.item_look(w)
+		lk["key"] = "idle_" + w
+		looks.append(lk)
+	for body: String in ["quad", "spider", "bird", "worm"]:
+		looks.append({"body": body, "key": "idle_" + body})
+	for lk: Dictionary in looks:
+		var beast := Cutout.is_beast(lk)
+		var d: Node3D = (preload("res://scenes/battle/beast_rig.gd") if beast else preload("res://scenes/battle/doll_rig.gd")).new()
+		tree.root.add_child(d)
+		own(d)
+		d.apply_look(lk)
+		for f: int in [0, 5, 2]:
+			d.set_facing(f)
+			d.pose("idle", 0.0)
+			var rest := {}
+			for id: String in d.j:
+				rest[id] = d._rel(d.j[id])
+			var cb: Basis = d.cam.transform.basis
+			var moved := {}
+			var bad := ""
+			for i in 33:
+				d.pose("idle", 0.1 * i)
+				for id: String in d.j:
+					var now: Transform3D = d._rel(d.j[id])
+					var o: Vector3 = now.origin - rest[id].origin
+					var px := Vector2(o.dot(cb.x), o.dot(cb.y))
+					if not now.basis.is_equal_approx(rest[id].basis) or px.distance_to(px.round()) > 0.01 or absf(o.dot(cb.z)) > 0.01:
+						bad = "%s %.1f초" % [id, 0.1 * i]
+					if px.round() != Vector2.ZERO:
+						moved[id] = true
+			assert_eq(bad, "", "%s 방향 %d: 돌거나 소수 도트로 움직인 관절 없음" % [lk["key"], f])
+			assert_true(not moved.is_empty(), "%s 방향 %d: 그래도 숨은 쉰다" % [lk["key"], f])
+			for id: String in d.j:
+				if id.begins_with("foot_") or id.begins_with("knee_") or id.begins_with("kn_"):
+					assert_false(moved.has(id), "%s: 발·다리(%s)는 땅에 그대로" % [lk["key"], id])
+		d.pose("idle", 1.0)
+		d.pose("walk", 0.0)
+		for id: String in d.j:
+			if d.j[id].has_meta("rest_pos") and id != "body":
+				assert_true(d.j[id].position.is_equal_approx(d.j[id].get_meta("rest_pos")), "다른 동작에서는 %s 제자리" % id)
 
 
 ## 클래스 기본 복장(2026-12-18): 클래스 데이터 outfit이 빈 장비 칸을 채우고(마법사 로브·모자), 장비를 입으면 장비가 이긴다

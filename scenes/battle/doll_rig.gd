@@ -70,6 +70,7 @@ func set_facing(f: int) -> void:
 const Facing8 := preload("res://scenes/battle/facing8.gd")
 const _Weapon := preload("res://scenes/battle/doll_weapon.gd")
 const _Bow := preload("res://scenes/battle/doll_bow.gd")
+const _Dots := preload("res://scenes/battle/doll_dots.gd")
 
 
 ## 몸 방향(라디안): 바라보는 쪽. 쓰러질 때만 화면 가로로 눕게(앞·뒷모습에서 뒤로 넘어지면 세로로 짧게 눌려 보인다) 넘어지며 돌고, 일어나며 되돈다.
@@ -739,8 +740,8 @@ func _pose_key(name: String, t: float) -> String:
 		q = "s%d" % n
 	else:
 		# fps 없는 동작(2026-12-20 최적화): 프레임마다 자세가 달라 화면 안 인형 창을 매 프레임 다시 그렸다(인형마다 그리기 40~70번) —
-		# 서 있기(숨쉬기 1.3도트)는 8박자, 나머지는 15박자로 끊는다(도트 그림이라 그 사이 움직임은 1도트 안)
-		q = "f%d" % int(floorf(tt * (8.0 if nm.begins_with("idle") else 15.0)))
+		# 15박자로 끊는다(도트 그림이라 그 사이 움직임은 1도트 안). 서 있기는 interp step이라 위에서 끝난다
+		q = "f%d" % int(floorf(tt * 15.0))
 	return "%s|%s|%s|%.4f|%d" % [nm, q, str(t >= length), _yaw(name, t), facing]
 
 
@@ -765,9 +766,7 @@ func pose(name: String, t: float) -> void:
 		elif n.name != "tail":
 			n.rotation = Vector3.ZERO
 	j["hips"].position = Vector3(0, _d("leg", 24), 0)
-	for n: Node3D in j.values():
-		if n.has_meta("rest_pos"):
-			n.position = n.get_meta("rest_pos")  # <관절>_pos 키로 옮긴 관절을 제자리로(2026-12-18 숨쉬기)
+	_Dots.reset(self)  # <관절>_dot 키로 옮긴 관절을 제자리로
 	root.rotation.y = _yaw(name, t)
 	var two: bool = j.has("weapon_r") and j["weapon_r"].has_meta("grip2")
 	var carry := _pole_carry(name)
@@ -785,11 +784,8 @@ func pose(name: String, t: float) -> void:
 		var v := _sample3(keys[id], tt, step)
 		if id == "hips_pos":
 			j["hips"].position += v
-		elif id.ends_with("_pos") and j.has(id.trim_suffix("_pos")):  # 관절 자리 이동(도트 단위 — 돌리지 않아 도트 모양이 그대로)
-			var jn: Node3D = j[id.trim_suffix("_pos")]
-			if not jn.has_meta("rest_pos"):
-				jn.set_meta("rest_pos", jn.position)
-			jn.position = Vector3(jn.get_meta("rest_pos")) + v
+		elif id.ends_with("_dot"):
+			continue  # 각도를 다 정한 뒤 맨 끝에(아래)
 		elif id == "spin":
 			continue
 		elif j.has(id):
@@ -809,6 +805,10 @@ func pose(name: String, t: float) -> void:
 	_posture(name)
 	if not _Bow.draw(self, keys, tt, step):  # 활 시위 당기기(동작 키 draw — 오른손 IK·시위 꺾임·화살)
 		_Weapon.bow_face(self, name)  # 그 밖엔 휜 면이 화면 쪽으로(앞·뒷모습에서 선 하나로 보이지 않게)
+	for id: String in keys:  # 부위 옮기기(서 있기 숨쉬기): 화면 정수 도트만 — 부위 안 도트가 바뀌지 않는다(doll_dots.gd)
+		if id.ends_with("_dot"):
+			var px := _sample3(keys[id], tt, true)
+			_Dots.shift(self, id.trim_suffix("_dot"), Vector2(px.x, px.y))
 
 
 ## 몬스터 자세(2026-12-05 — 사람과 다르게 보이게): hunch = 상체를 숙이고 고개는 들어 앞을 봄(트롤·구울·좀비), arms_forward = 서 있기·걷기에서 두 팔을 앞으로(좀비)
