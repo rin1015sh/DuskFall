@@ -32,6 +32,8 @@ func _capture_do() -> void:
 	var xy: PackedStringArray = spec[1].split(",")
 	_capture_actor()
 	s.selected.reset_turn()
+	if s.args.has("do_bow"):  # 시험: --do_bow=<무기 id> 원거리 세트에 쥐여 줌(시작 장비에 활이 없는 캐릭터로 act:ranged_attack 볼 때)
+		s.selected.weapon_sets["ranged"] = {"main": str(s.args["do_bow"])}
 	for id: String in str(s.args.get("give", "")).split(",", false):  # --give는 처음 고른 캐릭터에게 — 행동하는 캐릭터(--do_by)에게도 하나
 		if int(s.selected.inventory.get(id, 0)) <= 0:
 			preload("res://scripts/rules/interact.gd").give(s.world, id, 1, s.selected)
@@ -69,12 +71,27 @@ func _capture_actor() -> void:
 		s.selected = s.party[0]
 
 
+## 시험: --state=상태,상태 [--do_at=프레임] 규칙 상태를 실제로 건다(파티 순서대로 하나씩 — 상태 자세 확인용, 2026-12-23).
+func _capture_state() -> void:
+	var ids := str(s.args["state"]).split(",", false)
+	for i in mini(ids.size(), s.party.size()):
+		s.party[i].apply_condition(ids[i], 10)
+	s._refresh()
+
+
 func _capture_place() -> void:
 	_capture_actor()
 	var fp: PackedStringArray = str(s.args["do_from"]).split(",")
 	s.world["grid"].move_creature(s.selected, Vector2i(int(fp[0]), int(fp[1])))
 	if s.views.has(s.selected):
 		s.views[s.selected].sync()
+	if s.args.has("do_foe"):  # 시험: --do_foe=<이름>@x,y 맞을 쪽도 옮긴다(몬스터 행동 볼 때)
+		var fe: PackedStringArray = str(s.args["do_foe"]).split("@")
+		var fc: PackedStringArray = fe[1].split(",")
+		for o: Node in s.party + s.foes:
+			if o.name == fe[0]:
+				s.world["grid"].move_creature(o, Vector2i(int(fc[0]), int(fc[1])))
+				s.views[o].sync()
 
 
 func _save_sheet(path: String) -> void:

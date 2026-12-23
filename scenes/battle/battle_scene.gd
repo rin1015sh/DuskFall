@@ -757,6 +757,8 @@ func _process(delta: float) -> void:
 		var ids := str(args["cond"]).split(",")
 		for i in mini(ids.size(), who.size()):
 			vfx._on_cond_on(who[i], ids[i])
+	if args.has("state") and _frames == int(args.get("do_at", "20")):
+		capture._capture_state()
 	if args.has("action") and _frames == int(args.get("frames", "30")) - 5:
 		# 캡처용: --action=<행동 키> 단축 막대에서 고른 것처럼(설명 카드), --touch면 터치로
 		touch_ui = args.has("touch")

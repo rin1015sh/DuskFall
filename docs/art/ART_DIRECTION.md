@@ -130,6 +130,9 @@
 | 나무 잎 샘플 3종(기존 키트 나무, 기법 비교 — 게임에 아직 안 씀) | assets/dungeon_kit/flora.webp → docs/art/samples/tree_leaf_still.png·tree_leaf_anim.gif | `python3 tools/tree_leaf_samples.py docs/art/samples` | 나무 잎 기법 고를 때 |
 | 해질녘 팔레트 견본 | assets/pixel/dusk_palette.json → docs/art/palette_dusk.png | `python3 tools/palette_sheet.py` | 팔레트를 고칠 때 |
 | 아이콘 시트 | 코드 → docs/screens/icon_sheet.png | `godot --path . -s res://tools/icon_sheet.gd` | 아이콘 확인 |
+| 캐릭터 전후 시트 | 인형 → png | `xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/char_sheet.tscn -- --preset=classes --out=<png>` (preset: classes·species·faces·people·beasts·cast·motion) | 캐릭터 그림·동작을 바꾼 뒤 |
+| 사람형 기본 동작 | `tools/base_motions.py` → data/rules/body_templates.json | `python3 tools/base_motions.py` | 달리기·공격·시전·피격·쓰러짐·상태 자세를 고칠 때(json을 손으로 고치지 않는다) |
+| 원소별 탄 | `tools/pixelfx/src/fx/duskfall/bolt.js` → assets/pixel_fx/bolt_* | `python3 tools/bake_pixelfx.py bolt_arcane bolt_radiant bolt_necrotic bolt_acid bolt_poison` 뒤 `godot --headless --path . --import` | 탄 모양·색을 바꿀 때 |
 | 인형 확인 시트 | doll_rig → png | `xvfb-run godot --path . --rendering-driver opengl3 res://tools/doll_sheet.tscn -- --out=<png> --anim=idle,walk` (외형: `--hairs=hair_long,hair_braid --body=body_f --hair_color=#d8c27a --beard=`, 줄마다 눈 `--eyes=`·수염 `--beards=`) | 인형 동작·장비·머리 모양 손볼 때 |
 | 인형 동작 도트 점검 | doll_sheet 시트(`--scale=1 --frames=8 --dirs=0,2,3,1`) → 외톨이 점·1도트 구멍·창 가장자리 잘림 목록 | `python3 tools/doll_check.py <png> idle,walk [--diag]` (8방향 시트 `--dirs=0,5,2,7,3,6,1,4`면 `--dirs8`) | 동작 키·무기 모양·인형 창 크기 손본 뒤 |
 | 자연 절벽 바위 | tools/make_cliff_rock.py → assets/pixel_decor/cliff_rock.png | `python3 tools/make_cliff_rock.py` | 맵 art.cliff_rock cliff_* 그림 손볼 때 |
@@ -170,6 +173,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-23 | **캐릭터 = 시안 05(명암 단계 확장)를 기준으로 전면 개편**: 음영 7단, 또렷한 얼굴·장화·자락, 같은 인물·색·비율은 유지. 동작은 무기·피해 종류·세기마다 다르게, 효과는 원소마다 모양이 다르게(색만 바꾼 같은 구체 금지). 큰 효과로 동작을 가리지 않는다(쓰러짐 연기 뺌). 둔기에는 날 궤적을 붙이지 않는다. 앞서 "캐릭터는 건드리지 않는다"는 맵 마감(먹선 화풍)에 대한 결정으로 계속 유효 — 맵 마감이 인형 색을 바꾸지 않는다. 전후 [char_overhaul](samples/char_overhaul/README.md) | 사용자 지시서(캐릭터 스프라이트·모션·이펙트 전면 개편, 5번 시안을 최종 기준) |
 | 2026-12-23 | **먹선 화풍 시범**(사용자 참고 화면 12장 — 화풍만 참고, 그림은 모두 새로): 사물마다 짙은 갈색 1도트 외곽선, 널·돌·잎을 한 장씩 굵게, 땅은 풀 다발·진흙 자국으로 빈틈없이, 처마 장식·담쟁이·장작. 맵 `art.look: "ink"`만(지금 amber_fields). **캐릭터는 건드리지 않는다**(사용자 — 체형·색·재질 그대로). | 참고 화면과 우리 화면의 차이는 색보다 그리는 방식이었다(칸 안 결 0.010 대 0.028). 2026-12-20의 선 빼기는 다른 맵(ruin)에 그대로 유효 |
 | 2026-12-22 | 테두리·나무 다시: 절벽·길·풀 경계는 맵 전체에서 한 줄로 이어 편 곡선(칸마다 모서리 깎기·짧은 잡음 버림), 바위 면은 1.2배 밝게. 나무는 처음 그린 키트 활엽수의 수관 덩어리를 밑그림으로 다시(면은 쉬고 경계만 잎 모양), 3D 잎 판 뭉치 나무는 같은 원본에서 물들인 붉은 활엽수로 | 사용자: 그림체·울퉁불퉁하게 각진 테두리·나무 다시, 나무는 기존에 그린 것 참고 |
 | 2026-12-20 | 화면 정리 1~3단계: **선 빼기** — 화면 외곽선 끔, 유적 재질 틈·테는 검정 대신 한 단계 어둡게, 바닥 그림이 땅에 잘리던 줄 고침(눕힌 판 카메라 쪽 밀기). **반복·자글거림** — 유적 지형 맵 흩뿌림 0.4배, 재질 둥근 풀 무리 반, 바위 윗면 이끼 줄임, 세계 좌표 넓은 얼룩(ruin_terrain macro_tint), 자갈 따뜻한 회색. **물** — 형광 청록 → 녹회 청록(#4f8a7c·깊은 곳 #1d4246, lift 0.7) | 사용자: 바닥 검은 선이 더럽다·사물 테두리가 붕 뜬다·반복 무늬와 자글거림(환공포증)·형광 물 → 선 빼는 쪽 |

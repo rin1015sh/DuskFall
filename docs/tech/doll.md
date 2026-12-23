@@ -66,3 +66,15 @@
 - 눈(doll_rig._build_eyes): appearance.json eye_styles[].doll {iris [w,h], white, lid, lash, brow, tilt, glint} — 캐릭터 생성에서 고른 눈 모양이 인형에도 나온다. 눈꺼풀·눈썹·속눈썹은 1도트.
 - 클래스 기본 복장: 클래스 데이터 `outfit {tunic, accent, robe, bare_chest, skirt_color, head, cloak, hands, feet, parts}`(class.schema.json) → Cutout.apply_outfit이 비어 있는 장비 칸만 채운다(장비를 입으면 장비가 이김; robe = 갑옷 없을 때 천 로브, bare_chest = 맨몸 + 치마·허리띠). 덧옷 부품은 scenes/battle/doll_outfit.gd(tabard·emblem_sun·strap·straps_x·scarf·leaves·quiver·pouches·fur_mantle·sash·belt), 머리 모양 cavalier(깃 모자)는 doll_gear.
 
+
+## 전면 개편 — 시안 05 (2026-12-23)
+- 그림: doll.gdshader 7단 음영(옛 음영은 doll_classic), doll_contact(발밑). 얼굴 doll_face.gd · 머리 doll_head.gd · 자락 doll_cloth.gd · 덧장식 doll_extra.gd. 이름 있는 인물·사람형 몬스터 모습은 데이터.
+- 동작 고르기 = `actor_motion.gd`(그림만 고른다, 규칙 판단 없음): 걸음(walk·run·sneak — 재생 속도 = 간 거리 / 보폭 `STRIDE`), 멈춤, 상태 자세 `STATE_POSE`(넘어짐·기절·공포·중독),
+  공격(무기 모양 `BY_SHAPE`, 칼은 베기 ↔ 되베기 번갈아), 시전 5종, 피격(HP 1/4 넘으면 강하게·치명타·뒤에서·`HIT_BY_TYPE`), 쓰러짐 4종(앞·뒤·무릎·날아감).
+- 새 동작 34개와 두손 변형은 `tools/base_motions.py`가 body_templates.json에 쓴다.
+- 섞기·돌기: `doll_rig.smooth`가 true인 맵 캐릭터만 동작 사이 0.12초를 섞고 부드럽게 돈다. 초상·시트·테스트는 바로 그 자세.
+- 자세는 15박자로 끊기고, 박자 경계를 타격 순간(`Vfx.SWING_HIT` 0.26초) 바로 앞으로 당겨 두었다(`_pose_key`의 0.15). 30fps에서 숫자와 한 프레임까지 어긋날 수 있다.
+- 날 궤적 `doll_trail.gd`: 근접 날붙이만(`NO_TRAIL` = 활·석궁·투석·둔기·지팡이). 점은 인형 창에서 재고 띠는 캐릭터 판 위 겹으로 그린다(창 안에 그리면 검은 윤곽선이 둘러진다).
+- 공격·시전은 시작할 때 목표를 본다(기회 공격·반격 포함). `hold`가 끝나면 sync를 한 번 건너뛴다 — 같은 상태로 기록돼 쓰러짐이 늦던 것.
+- 탐험 몸짓: `scene_explore._reach` — 문·레버·계단·자물쇠·살펴보기 = interact, 전리품·시체·함정 = pickup.
+- 테스트 `tests/test_actor_motion.gd`.

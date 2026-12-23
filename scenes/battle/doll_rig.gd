@@ -530,7 +530,8 @@ func _pose_key(name: String, t: float) -> String:
 	else:
 		# fps 없는 동작(2026-12-20 최적화): 프레임마다 자세가 달라 화면 안 인형 창을 매 프레임 다시 그렸다(인형마다 그리기 40~70번) —
 		# 15박자로 끊는다(도트 그림이라 그 사이 움직임은 1도트 안). 서 있기는 interp step이라 위에서 끝난다
-		q = "f%d" % int(floorf(tt * 15.0))
+		# 0.15: 넷째 박자 경계(0.267초)를 타격 순간(Vfx.SWING_HIT 0.26초) 바로 앞으로 당겨 맞는 그 프레임에 무기가 닿아 있다
+		q = "f%d" % int(floorf(tt * 15.0 + 0.15))
 	return "%s|%s|%s|%.4f|%d|%.2f" % [nm, q, str(t >= length), _yaw(name, t), facing, _blend_u()]
 
 

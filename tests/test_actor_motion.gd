@@ -129,6 +129,15 @@ func test_weapon_trail_only_while_swinging() -> void:
 	r.pose("idle", 0.0)
 	assert_eq(r.trail_quads.size(), 0, "서 있으면 없음")
 	r.free()
-	var b := _rig({"shape": "bow", "length": 40})
-	assert_true(not Trail.wants(b, "attack_ranged"), "활은 궤적 없음")
-	b.free()
+	for shape: String in ["bow", "club", "mace"]:
+		var b := _rig({"shape": shape, "length": 40})
+		assert_true(not Trail.wants(b, "attack_chop"), shape + "은 날 궤적 없음")
+		b.free()
+
+
+## 규칙 판정을 바꾸지 않는다: 타격 순간(SWING_HIT)에는 휘두른 자세 박자가 이미 넘어가 있다
+func test_pose_step_lands_with_the_hit() -> void:
+	var r := _rig({"shape": "sword", "motion": "slash", "length": 40})
+	var before: String = r._pose_key("attack_slash", Vfx.SWING_HIT - 0.02)
+	assert_true(r._pose_key("attack_slash", Vfx.SWING_HIT) != before, "맞는 프레임에 자세가 넘어간다")
+	r.free()

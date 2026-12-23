@@ -8,7 +8,8 @@ const TO := 0.42
 const KEEP := 0.13  # 띠가 남는 초
 const MIN_STEP := 7.0  # 한 박자에 날 끝이 이만큼(도트) 넘게 움직여야 띠가 생긴다
 const SUB := 6
-const NO_TRAIL := ["bow", "crossbow", "sling", "gun", "shield"]
+## 둔기는 날이 없어 띠를 붙이면 쇠 조각이 떠 있는 것처럼 보인다 — 무게는 흙먼지·충격 불꽃(vfx_cast.weight)이 맡는다
+const NO_TRAIL := ["bow", "crossbow", "sling", "gun", "shield", "club", "hammer", "mace", "staff"]
 const STEEL := Color("#dfe6f0")
 
 
