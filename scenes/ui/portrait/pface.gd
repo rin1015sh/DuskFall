@@ -45,7 +45,7 @@ const MOUTHS := {
 	"open": {"y": [0, 0, 0, 0], "gape": 3},
 }
 ## 종족 얼굴 틀(종족 부위 extras·체형 틀로 고른다 — 종족 이름을 코드에 적지 않는다)
-const BASE := {"jaw_w": 9.2, "jaw_y": 9.8, "chin": 4.8, "chin_y": 14.8, "cheek": 6.2, "nose": 1.0, "brow": 1.0, "head_w": 12.6, "neck": 6.4, "eye_y": 1.0}
+const BASE := {"jaw_w": 9.2, "jaw_y": 9.8, "chin": 4.8, "chin_y": 14.8, "cheek": 5.2, "nose": 1.0, "brow": 1.0, "head_w": 12.6, "neck": 6.4, "eye_y": 1.0}
 
 
 static func shape_of(lk: Dictionary) -> Dictionary:
@@ -89,8 +89,8 @@ static func head_balls(f: Dictionary, lk: Dictionary) -> Array:
 		[Vector3(0, 3.0, 2.0), Vector3(hw - 1.2, 13.0, 11.6)],  # 얼굴
 		[Vector3(0, f["jaw_y"], 2.0), Vector3(f["jaw_w"], 6.8, 9.0)],  # 턱뼈
 		[Vector3(0, f["chin_y"], 7.0), Vector3(f["chin"], 3.4, 4.4)],  # 턱 끝
-		[Vector3(-f["cheek"], 4.6, 7.2), Vector3(4.4, 3.8, 3.9)],  # 광대
-		[Vector3(f["cheek"], 4.6, 7.2), Vector3(4.4, 3.8, 3.9)],
+		[Vector3(-f["cheek"], 5.0, 5.8), Vector3(4.2, 5.2, 4.6)],  # 볼: 얼굴 겉면에 거의 묻혀 턱까지 완만하게 잇는다(앞으로 내밀면 광대뼈가 혹처럼 튀어나온다)
+		[Vector3(f["cheek"], 5.0, 5.8), Vector3(4.2, 5.2, 4.6)],
 		[Vector3(0, -3.6, 9.2), Vector3(8.6, 1.6 + 0.8 * f["brow"], 3.0 + 0.9 * f["brow"])],  # 눈썹뼈
 	]
 	out.append([Vector3(0, 9.6, 9.0), Vector3(4.8, 3.6, 3.6)])  # 입 언저리
