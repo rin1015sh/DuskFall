@@ -12,7 +12,6 @@ extends Node3D
 const Roster := preload("res://scenes/battle/test_roster.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const MapView := preload("res://scenes/battle/map_view.gd")
-const ScreenLook := preload("res://scenes/battle/screen_look.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const PIXEL_KIT_DIR := "res://assets/pixel_kit"
@@ -454,7 +453,8 @@ func _setup_pixel() -> void:
 	pixel.ss = maxi(1, int(args.get("pixel_ss", str(pixel.ss))))
 	pixel.palette = args.get("pixel_palette", "0") != "0"
 	pixel.look = str(args.get("look", "ruin"))  # 화면 마감(screen_look.gd — ruin 기본, dusk 옛 해질녘)
-	pixel.outline = args.get("pixel_outline", "1" if ScreenLook.get_look(pixel.look)["outline"] else "0") != "0"
+	pixel.outline = args.get("pixel_outline", "1") != "0"
+	pixel.outline_fixed = args.has("pixel_outline")
 	pixel.lighting = args.get("pixel_light", "1") != "0"  # 화면에 씌우는 빛과 그림자(--pixel_light=0이면 끔)
 	if args.has("grade"):
 		pixel.grade_override = float(args["grade"])  # 해질녘 보정 세기(--grade=0이면 끔 — 비교용)

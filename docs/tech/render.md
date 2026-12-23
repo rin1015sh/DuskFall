@@ -156,3 +156,12 @@
 - 동서 절벽(_wall_quad): 아래를 높이 × 0.24(0.3칸까지) 벌린다. 곧으면 옆면이 안 보여 땅이 어긋난 것처럼 보인다.
 - 섞이는 바닥(_top_quads): 밑깔개·띄우기는 사라지는 1/3칸 조각에만 — 칸 전체를 띄우면 이웃과의 틈으로 가로 실금이 비친다.
 - 지붕에는 그늘 얼룩(pixel_light patch)을 얹지 않고, 드리운 그림자 가장자리는 0.36~0.64로 좁다.
+
+## 먹선 화풍 (2026-12-23 시범 — 맵 `art.look: "ink"`)
+
+- 마감 묶음 screen_look.gd LOOKS "ink". 맵을 옮길 때 scene_flow._setup_world → pixel_view.set_look(id)가 갈아 끼운다(다른 마감이 바꾼 셰이더 값은 되돌린 뒤). 그림을 만들기 전에 정할 값은 apply_static.
+  명령줄 `--look=ruin`이면 맵의 look을 안 따른다(전후 비교 캡처).
+- `tex_dir`(assets/ink_tex — 없는 재질은 ruin_tex), `kit_dir`(assets/ink_kit — DungeonKit._sheet가 먼저 찾음, 없는 시트는 pixel_kit), `sun_k`(해 높이 배율 — 벽 그림자 길이), `patch_mul`(그늘 얼룩), `air_k`(뿌연 공기), `cast_*`(소품 그림자 색·진하기·길이), `kit_tone`.
+- 남북 용마루 지붕은 먹선일 때 조각이 세로로 서고 단이 박공 선을 따른다(building_roofs._slope).
+- 건물 덧붙이 building_dress.gd: 처마 무늬·장작·담쟁이, 반쯤 연 두 짝 문. 재질 폴더가 바뀐 맵만(on()). 규칙 칸은 그대로.
+- 인형(doll_rig·doll.gdshader)은 마감이 건드리지 않는다(사용자 결정). 화면 외곽선은 깊이로 그리므로 인물 둘레에도 선이 생긴다.

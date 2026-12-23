@@ -75,6 +75,8 @@ var _post: ShaderMaterial
 ## 해질녘 보정 세기 강제(--grade, 음수 = 맵 art.time을 따름)
 var grade_override := -1.0
 var _line: ShaderMaterial
+var line_view: MeshInstance3D  # 외곽선 판(마감이 켜고 끈다)
+var outline_fixed := false  # --pixel_outline으로 정해 둠
 var _lo := Vector2i.ZERO
 
 
@@ -96,8 +98,7 @@ func setup(main_camera: Camera3D) -> void:
 	cam.far = source.far
 	vp.add_child(cam)
 	cam.make_current()
-	if outline:
-		_add_outline()
+	_add_outline()
 	if lighting:
 		_add_lighting()
 	if reflection:
@@ -121,7 +122,22 @@ func setup(main_camera: Camera3D) -> void:
 	if palette:
 		_load_palette()
 	_setup_light2()
-	var lk := ScreenLook.get_look(look)
+	set_look(look)
+	layer.add_child(rect)
+	main_vp.disable_3d = true  # 본 화면은 3D를 다시 그리지 않는다(도트 화면이 대신)
+	sync()
+
+
+## 화면 마감 바꾸기(맵마다 — art.look, scene_flow._setup_world): 다른 마감에만 있던 값은 셰이더 기본값으로 되돌린다
+func set_look(id: String) -> void:
+	look = id
+	var lk := ScreenLook.get_look(id)
+	for part: Array in [["post", [_post]], ["light", _light_mats + _back_mats], ["line", [_line]]]:
+		for other: Dictionary in ScreenLook.LOOKS.values():
+			for k: String in other[part[0]]:
+				for m: ShaderMaterial in part[1]:
+					m.set_shader_parameter(k, null)
+	ScreenLook.apply_static(lk)
 	ScreenLook.apply_post(_post, lk)
 	ScreenLook.apply_light(_light_mats, lk)
 	ScreenLook.apply_light(_back_mats, lk)
@@ -129,9 +145,7 @@ func setup(main_camera: Camera3D) -> void:
 	RenderingServer.global_shader_parameter_set("kit_tone", lk.get("kit_tone", Vector4(1, 1, 1, 0)))  # 키트 판 색 맞춤(kit_tone.gdshaderinc)
 	if float(lk["grade"]) >= 0.0 and grade_override < 0.0:
 		grade_override = float(lk["grade"])
-	layer.add_child(rect)
-	main_vp.disable_3d = true  # 본 화면은 3D를 다시 그리지 않는다(도트 화면이 대신)
-	sync()
+	line_view.visible = outline if outline_fixed else bool(lk["outline"])
 
 
 ## 카메라 자세를 1도트(step 유닛) 격자에 맞춘다: 카메라 오른쪽·위 축 성분만 반올림(앞뒤 깊이는 그대로).
@@ -203,6 +217,7 @@ func _add_outline() -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.position = Vector3(0, 0, -2)
 	cam.add_child(mi)
+	line_view = mi
 
 
 ## 거울 카메라: 물 높이에 대고 도트 카메라를 뒤집은 자리(아래)에서 위로 올려다본다(회전만 — 그림은 위아래가 뒤집혀 담기고
@@ -419,12 +434,12 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 			m.set_shader_parameter("shadow_tex", d["shadow"])
 			m.set_shader_parameter("l_origin", d["origin"])
 			m.set_shader_parameter("l_size", d["size"])
-			m.set_shader_parameter("patch_k", float(d.get("patch", 0.0)))
+			m.set_shader_parameter("patch_k", float(d.get("patch", 0.0)) * float(ScreenLook.get_look(look).get("patch_mul", 1.0)))
 			m.set_shader_parameter("elev", d.get("elev", Vector3.ZERO))
 			m.set_shader_parameter("mist", d.get("mist", Vector4.ZERO))
 			m.set_shader_parameter("mist_col", d.get("mist_col", Vector3(0.62, 0.72, 0.76)))
 			m.set_shader_parameter("roof_lv", float(d.get("roof_lv", 1.0)))
-			m.set_shader_parameter("haze", float(d.get("haze", 0.0)))
+			m.set_shader_parameter("haze", float(d.get("haze", 0.0)) * float(ScreenLook.get_look(look).get("air_k", 1.0)))
 	if not d.is_empty() and _post != null:
 		_post.set_shader_parameter("grade", grade_override if grade_override >= 0.0 else float(d.get("grade", 0.0)))
 

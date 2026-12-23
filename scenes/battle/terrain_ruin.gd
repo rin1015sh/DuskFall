@@ -13,6 +13,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const Contour := preload("res://scenes/battle/ruin_contour.gd")
 const Meadow := preload("res://scenes/battle/map_meadow.gd")
 const TEX_DIR := "res://assets/ruin_tex/"
+static var tex_dir := ""  # 화면 마감이 정한 재질 폴더(screen_look tex_dir — 없는 그림은 TEX_DIR)
 const S := 3
 const OUT_DROP := 4.0
 const TOP_KEYS: Array[String] = ["grass", "grass_dry", "dirt", "cobble", "flag", "moss", "rock_top", "sand", "floorboard", "paver", "mosaic", "furrow", "gravel_road"]
@@ -23,7 +24,7 @@ const FLOOR_KEYS := {"ground_grass": "grass", "ground_meadow": "grass", "ground_
 	"floor_old": "flag", "room_wood": "floorboard", "ground_rock": "rock_top", "floor_wet": "moss", "ground_sand": "sand",
 	"street_gravel": "gravel_road", "ground_forest": "moss", "ground_redsoil": "dirt", "floor_stained": "flag", "floor_cracked": "flag"}
 const BUILT := ["flag", "cobble", "paver", "mosaic", "floorboard"]
-const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern"]  # 그림 UV 판(잎·담쟁이)
+const CARD_KEYS := ["ivy", "leaves_red", "leaves_green", "leaves_dark", "fern", "dress"]  # 그림 UV 판(잎·담쟁이)
 const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0), ">": Vector2i(-1, 0)}
 
 var mv
@@ -75,6 +76,8 @@ static func mat_keys() -> Array[String]:
 		out.append(k + "_blend")
 	out.append_array(["rock", "masonry", "ashlar", "block_top", "ivy", "carved", "void", "bark", "leaves_red", "leaves_green", "leaves_dark", "fern", "iron"])
 	out.append_array(BUILD_KEYS)
+	if tex_dir != "":
+		out.append("dress")  # 건물 덧붙이(building_dress — 먹선 화풍만)
 	return out
 
 
@@ -83,7 +86,8 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = shader
 	var base := key.trim_suffix("_blend")
-	var tex: Texture2D = load(TEX_DIR + base + ".png")
+	var path := tex_dir + base + ".png"
+	var tex: Texture2D = load(path if tex_dir != "" and ResourceLoader.exists(path) else TEX_DIR + base + ".png")
 	m.set_shader_parameter("tex", tex)
 	m.set_shader_parameter("tex_units", maxf(1.0, tex.get_width() / 32.0))  # 32도트 = 1칸(바닥 256 = 8칸, 2026-12-19)
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))

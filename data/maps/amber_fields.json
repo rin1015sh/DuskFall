@@ -3995,6 +3995,7 @@
   }
  ],
  "art": {
+  "look": "ink",
   "ruin_walls": "rock",
   "ruin_walls_built": [
    "stone",

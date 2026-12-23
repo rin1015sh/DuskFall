@@ -9,6 +9,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Style := preload("res://scenes/battle/building_styles.gd")
+const Dress := preload("res://scenes/battle/building_dress.gd")  # 담쟁이·장작·처마 무늬(먹선 화풍)
 const Roofs := preload("res://scenes/battle/building_roofs.gd")
 const Floors := preload("res://scenes/battle/building_floors.gd")
 const HT := 0.27        # 벽 반 두께(칸) — 규칙은 한 칸 전부 막힘
@@ -334,6 +335,8 @@ func _face(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bool
 	if outer:
 		_grp = "front"
 		Style.outer_wall(self, b, x0, x1, y0, y1, z)
+		if bool(st.get("porch", false)):
+			Dress.logs(self, x0, x1, y0, z, row)
 		_grp = "cut"
 		wall(String(st["wall"]), x0, x1, y0, y0 + CUT_H, z)
 		if st.has("plinth") and int(b["data"].get("storey", 0)) <= 0:
@@ -366,6 +369,12 @@ func _doorway(st: Dictionary, x0: float, x1: float, y0: float, y1: float, z: flo
 	_quad(String(st["inner"]), Vector3(x0, y0, z - 0.1), Vector3(x1, y0, z - 0.1), Vector3(x1, y1, z - 0.1), Vector3(x0, y1, z - 0.1), Vector3(0, 0, 1), [DOOR_LO, DOOR_LO, DOOR_HI, DOOR_HI])
 	var trim := String(st["trim"])
 	var w := x1 - x0
+	if Dress.on() and w <= 1.6:  # 반쯤 연 두 짝 문: 새까만 구멍 대신 문짝 사이로 어둠이 보인다
+		var lf := w * 0.31
+		for s: Array in [[x0 + 0.06, x0 + lf], [x1 - lf, x1 - 0.06]]:
+			wall("planks", s[0], s[1], y0, y1, z - 0.03, Color(0.8, 0.76, 0.72), 0.7)
+			for yy: float in [y0 + 0.4, y1 - 0.5]:
+				panel("iron", s[0], s[1], yy, yy + 0.09, z - 0.03, 0.02, Color.WHITE, false)
 	if w > 1.6:  # 넓은 틈: 벽널로 좁혀 문 하나 폭(1.2칸)만 어둡게 — 칸은 그대로 지나간다
 		var leaf := (w - 1.2) * 0.5
 		for s: Array in [[x0, x0 + leaf], [x1 - leaf, x1]]:

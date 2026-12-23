@@ -11,6 +11,10 @@ const GLOW_SHADER := preload("res://scenes/kit/glow_prop.gdshader")
 const CAST_SHADER := preload("res://scenes/kit/cast_shadow.gdshader")
 ## 드리운 그림자(도트 화면, 맵 빛이 밝음·어스름일 때 — map_view가 정한다): 세기(0 = 끔). 해는 TerrainNatural.SUN 쪽 → 그림자는 반대쪽으로 길이 CAST_LEN × 그림 키.
 static var cast_strength := 0.0
+const CAST_TINT := Vector3(0.11, 0.1, 0.19)
+static var cast_tint := CAST_TINT  # 화면 마감이 바꾸는 값 셋(screen_look.apply_static): 색·세기 배율·길이 배율
+static var cast_k := 1.0
+static var cast_len_k := 1.0
 const CAST_LEN := 1.1  # 해질녘 낮은 해(2026-11-30 — 0.7에서 늘림)
 const CAST_LEN_TREE := 0.8  # 나무는 수관 그늘이 있어 조금 짧게
 const CAST_SKIP := {"clump": true, "bloom": true, "stones": true, "tuft": true, "flowers": true, "pebble": true, "leaf": true}
@@ -171,17 +175,18 @@ static func make_cast_shadow(src: Sprite3D, foot: Vector2, size: Vector2, ps: fl
 	var tex: Texture2D = src.texture
 	if tex is AtlasTexture:
 		tex = (tex as AtlasTexture).atlas
-	var st := cast_strength if strength < 0.0 else strength
-	var key := "cast:%d:%.2f" % [tex.get_rid().get_id(), st]
+	var st := (cast_strength if strength < 0.0 else strength) * cast_k
+	var key := "cast:%d:%.2f:%s" % [tex.get_rid().get_id(), st, cast_tint]
 	if not _mats.has(key):
 		var m := ShaderMaterial.new()
 		m.shader = CAST_SHADER
 		m.set_shader_parameter("texture_albedo", tex)
 		m.set_shader_parameter("strength", st)
+		m.set_shader_parameter("tint", cast_tint)
 		m.render_priority = 2  # 바닥(반투명 패스)·바닥 무늬(1) 위에
 		_mats[key] = m
 	sh.material_override = _mats[key]
-	sh.set_meta("cast_len", length)
+	sh.set_meta("cast_len", length * cast_len_k)
 	set_cast_transform(sh, foot, size, ps, flip)
 	return sh
 
@@ -457,6 +462,7 @@ static func _plan_add(st: Dictionary, hxf: Transform3D, parts: Array, tint: Vari
 			mat.set_shader_parameter("pixel_size", pr["ps"])
 			if info["kind"] == "cast":
 				mat.set_shader_parameter("strength", info["strength"])
+				mat.set_shader_parameter("tint", cast_tint)
 			tables[tkey] = {"mat": mat, "keys": {}, "frames": []}
 		var tb: Dictionary = tables[tkey]
 		var r := tex.region

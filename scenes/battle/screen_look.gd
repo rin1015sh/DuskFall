@@ -9,6 +9,25 @@ const RUIN_PALETTE := "res://assets/pixel/ruin_palette.json"
 const SNAP_MAX := 96
 
 const LOOKS := {
+	# 먹선 화풍(2026-12-22 전면 개편 시범 — 맵 art.look "ink"): 짙은 갈색 1도트 윤곽선, 촘촘한 재질(assets/ink_tex), 짧고 옅은 갈녹색 그림자, 팔레트 당김·넓은 얼룩 없음
+	"ink": {
+		"outline": true,
+		"grade": 0.0,
+		"tex_dir": "res://assets/ink_tex/",
+		"kit_dir": "res://assets/ink_kit",
+		"patch_mul": 0.25,
+		"air_k": 0.35,
+		"sun_k": 1.7,
+		"cast_tint": Vector3(0.09, 0.085, 0.05),
+		"cast_k": 0.8,
+		"cast_len": 0.62,
+		"kit_tone": Vector4(1.04, 0.74, 1.3, 0.55),
+		"post": {"pull_k": 0.0, "snap_k": 0.0, "contrast": 1.06, "saturation": 0.82, "exposure": 1.3, "split_k": 0.15, "bloom_k": 0.25},
+		"light": {"shade": Vector3(0.7, 0.72, 0.62), "shade_ao": Vector3(0.5, 0.48, 0.42), "bounce_tint": Vector3(0.78, 0.7, 0.55),
+			"warm": Vector3(1.0, 0.99, 0.95), "dusk": Vector3(0.96, 0.95, 0.92), "night": Vector3(0.62, 0.78, 0.82), "vignette": 0.2,
+			"elev_col": Vector3(0.2, 0.18, 0.16), "elev_pow": 0.8, "ao_k": 0.75},
+		"line": {"line_dark": 0.36, "crease_dark": 0.72, "line_tint": Vector3(1.12, 0.96, 0.86), "bg_mix": 0.1},
+	},
 	"ruin": {
 		"outline": false,  # 2026-12-20 사용자: 선 빼기(외곽선이 사물을 붕 띄움 — 명암·발밑 그림자로 구분)
 		"grade": 0.0,
@@ -32,6 +51,17 @@ const LOOKS := {
 
 static func get_look(name: String) -> Dictionary:
 	return LOOKS.get(name, LOOKS["ruin"])
+
+
+## 그림을 만들기 전에 정해 두는 값(재질 폴더·드리운 그림자 색) — pixel_view.setup 전에 battle_scene이 부른다
+static func apply_static(look: Dictionary) -> void:
+	preload("res://scenes/battle/terrain_ruin.gd").tex_dir = String(look.get("tex_dir", ""))
+	preload("res://scenes/kit/dungeon_kit.gd").look_dir = String(look.get("kit_dir", ""))
+	preload("res://scenes/battle/map_light.gd").sun_k = float(look.get("sun_k", 1.0))
+	var k3 := preload("res://scenes/kit/kit3d.gd")
+	k3.cast_tint = look.get("cast_tint", k3.CAST_TINT)
+	k3.cast_k = float(look.get("cast_k", 1.0))
+	k3.cast_len_k = float(look.get("cast_len", 1.0))
 
 
 static func apply_post(post: ShaderMaterial, look: Dictionary) -> void:

@@ -3,6 +3,7 @@ extends RefCounted
 ## map_view.gd에서 떼어 냄(2026-12-12) — 상태는 mv(MapView3D)에 있다.
 
 const LIGHT_RES := 4
+static var sun_k := 1.0  # 화면 마감의 해 높이 배율(screen_look — 클수록 벽 그림자가 짧다)
 const SUN_TAN := 0.72  # 해질녘 낮은 해(2026-11-30 — 0.9에서 낮춤, 그림자가 더 길게)
 const LightField := preload("res://scenes/battle/light_field.gd")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")  # 해 방향(SUN)
@@ -120,8 +121,8 @@ func _build_shadows(org: Vector2, iw: int, ih: int) -> Image:
 					var qy2 := floori(q.y)
 					if qx2 >= 0 and qy2 >= 0 and qx2 < gw and qy2 < gh and tops[qy2 * gw + qx2] != -INF:
 						var top := tops[qy2 * gw + qx2]
-						if top - h > s2 * SUN_TAN:
-							sh = 0.0 if top - h > s2 * SUN_TAN + 0.35 else 0.5
+						if top - h > s2 * SUN_TAN * sun_k:
+							sh = 0.0 if top - h > s2 * SUN_TAN * sun_k + 0.35 else 0.5
 							break
 					s2 += 0.25
 				if sh < 1.0:

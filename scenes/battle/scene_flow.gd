@@ -50,6 +50,8 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	s.add_child(s.sorted)
 	if s.highlights != null and s.highlights.get_parent() == s:
 		s.move_child(s.highlights, -1)
+	if s.pixel != null and not s.args.has("look"):
+		s.pixel.set_look(str(RulesDB.get_entry("map", map_id).get("art", {}).get("look", "ruin")))  # 화면 마감(screen_look.gd)
 	s.map_view.build(s.world["grid"], s.sorted, MapLoader.load_map(map_id))
 	var stories: Node = MapStories.new()  # 이야기 흔적·전투 흔적(그림만)
 	s.map_view.add_child(stories)

@@ -12,6 +12,7 @@ const STYLES := {
 	"chapel": {"h": 3.0, "wall": "sandstone", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "masonry", "win": "lancet", "step": 2.3, "floor": "paver", "gable": "sandstone", "buttress": 3.4, "quoin": true},
 	"abbey": {"h": 3.6, "wall": "whitestone", "inner": "whitestone", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "lancet", "step": 2.6, "floor": "", "gable": "whitestone", "buttress": 5.2, "band": true, "quoin": true, "wainscot": true},
 }
+const Dress := preload("res://scenes/battle/building_dress.gd")
 const SHUTTERS := [Color(0.62, 0.72, 0.62), Color(0.78, 0.62, 0.5), Color(0.6, 0.68, 0.8), Color(0.85, 0.8, 0.62)]
 
 
@@ -33,6 +34,7 @@ static func outer_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 	if bool(st.get("frame", false)):
 		# 드러난 들보: 도리·중방·기둥·가새
 		m.panel(trim, x0, x1, y1 - 0.17, y1, z, 0.05)
+		Dress.lace(m, x0, x1, y1, z)
 		m.panel(trim, x0, x1, y0 + ph, y0 + ph + 0.12, z, 0.045, Color.WHITE, false)
 		for k in n + 1:
 			var x := clampf(x0 + step * k, x0 + 0.08, x1 - 0.08)

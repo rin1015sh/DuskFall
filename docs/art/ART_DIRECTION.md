@@ -99,7 +99,7 @@
    - 그림이 막는 곳과 규칙이 막는 곳은 맞춘다(나무·집·바위 칸은 impassable) — 모양은 둥글게, 막힘은 칸으로.
 2. **도트 굵기는 하나.** 그림 1도트 = 세계 1/32유닛, 확대는 정수 단계. 몬스터만 2배 촘촘(2026-11-27 결정).
 3. **빛은 북서쪽 해 하나.** 면 음영·드리운 그림자·잎 음영이 모두 같은 방향(뒤집은 판도 되돌려 계산).
-4. **외곽선 없음(2026-12-14 — 4절).** 화면 외곽선·인형 안쪽 선 모두 끔, 그림에도 테두리를 굽지 않는다. 형태는 명암·구조로 읽히게 한다(벽: 바깥 벽은 화면 위로 솟고 안쪽 벽은 갓돌 — 4절).
+4. **외곽선 없음(2026-12-14 — 4절). 먹선 화풍 맵(`art.look: "ink"`)만 켠다(2026-12-23).** 화면 외곽선·인형 안쪽 선 모두 끔, 그림에도 테두리를 굽지 않는다. 형태는 명암·구조로 읽히게 한다(벽: 바깥 벽은 화면 위로 솟고 안쪽 벽은 갓돌 — 4절).
 5. **색은 바닥과 어울리게.** 새 장식은 바닥 색에서 뽑는다(make_decor). 채도·밝기를 눌러 맵 색에 맞춘다(인형 셰이더).
 6. **캐릭터가 바닥에서 읽혀야 한다.** 테두리 빛(왼쪽 위)·덜 누른 채도·접지 그림자·클래스 색 허리띠(2026-11-29). 아직 부족하면 더.
 7. **소품은 이야기 단위로 무리 짓는다.** 낱개를 흩뿌리지 않는다(불탄 농가 = 집 + 우물 + 건초 + 부서진 수레 + 식은 재).
@@ -143,6 +143,9 @@
 | 환경 재질(바닥·벽 9종 — 판석·박석·풀·마른 풀·이끼·흙·바위 윗면·바위·쌓은 돌) | tools/art/make_env_textures.py → assets/ruin_tex(256도트, 나머지 재질은 make_ruin_textures.py 그대로) | `python3 tools/art/make_env_textures.py [--out <폴더>] [--sheet <미리보기 png>]` 뒤 `godot --headless --path . --import` | 바닥·벽 재질 손볼 때(make_ruin_textures.py를 다시 돌렸다면 그 뒤에 이것도) |
 | 건물 재질 18종(지붕 널·초가·기와·슬레이트·회벽·벽돌·나무 등, 2026-12-22) | tools/art/make_building_textures.py → assets/ruin_tex | `python3 tools/art/make_building_textures.py [--sheet <png>]` 뒤 import | 새 건물 양식·재질 |
 | 벽 담쟁이(2026-12-22) | tools/art/make_ivy.py → assets/ruin_tex/ivy.png | `python3 tools/art/make_ivy.py` 뒤 import | 담쟁이 모양 |
+| 먹선 화풍 재질 26장(2026-12-23) | tools/art/make_ink_textures.py → assets/ink_tex | `python3 tools/art/make_ink_textures.py [--only grass,dirt] [--sheet 견본.png]` 뒤 import | 먹선 맵의 땅·벽·지붕 |
+| 먹선 화풍 나무·덤불(2026-12-23) | tools/art/make_ink_flora.py → assets/ink_kit(flora·flora_red — 키트 칸 크기·발 자리 그대로) | `python3 tools/art/make_ink_flora.py [--sheet 견본.png]` 뒤 import | 먹선 맵의 나무 |
+| 먹선 화풍 건물 덧붙이(2026-12-23) | tools/art/make_ink_dress.py → assets/ink_tex/dress.png | `python3 tools/art/make_ink_dress.py` 뒤 import(자리는 building_dress.gd ATLAS와 같게) | 담쟁이·장작·처마 무늬 |
 | 들풀·들꽃·묻힌 돌(2026-12-22) | tools/art/make_meadow.py → assets/pixel_decor/meadow.png + kit.json(clump·bloom·stones) | `python3 tools/art/make_meadow.py` 뒤 import(make_decor.py를 다시 돌리면 이것도 다시) | 들 식생 바꿀 때 |
 | 그래픽 일관성 검사(2026-12-22) | tools/art/check_art.py — 재질 자글거림·외톨이 점·색 수·이음, 장식 2×2 도트 격자, 캡처 밝기 폭 | `python3 tools/art/check_art.py [--shots <폴더> --dot 2]` | 재질·장식을 새로 그린 뒤 |
 | 유적 폭포 그림 | tools/style_lab/tex/falls.png → assets/ruin_tex/falls.png(복사, 가져오기 mode 0) | `cp` 뒤 `godot --headless --path . --import` | 폭포 그림 바꿀 때 |
@@ -157,6 +160,7 @@
 
 | 날짜 | 결정 | 이유 |
 | --- | --- | --- |
+| 2026-12-23 | **먹선 화풍 시범**(사용자 참고 화면 12장 — 화풍만 참고, 그림은 모두 새로): 사물마다 짙은 갈색 1도트 외곽선, 널·돌·잎을 한 장씩 굵게, 땅은 풀 다발·진흙 자국으로 빈틈없이, 처마 장식·담쟁이·장작. 맵 `art.look: "ink"`만(지금 amber_fields). **캐릭터는 건드리지 않는다**(사용자 — 체형·색·재질 그대로). | 참고 화면과 우리 화면의 차이는 색보다 그리는 방식이었다(칸 안 결 0.010 대 0.028). 2026-12-20의 선 빼기는 다른 맵(ruin)에 그대로 유효 |
 | 2026-12-22 | 테두리·나무 다시: 절벽·길·풀 경계는 맵 전체에서 한 줄로 이어 편 곡선(칸마다 모서리 깎기·짧은 잡음 버림), 바위 면은 1.2배 밝게. 나무는 처음 그린 키트 활엽수의 수관 덩어리를 밑그림으로 다시(면은 쉬고 경계만 잎 모양), 3D 잎 판 뭉치 나무는 같은 원본에서 물들인 붉은 활엽수로 | 사용자: 그림체·울퉁불퉁하게 각진 테두리·나무 다시, 나무는 기존에 그린 것 참고 |
 | 2026-12-20 | 화면 정리 1~3단계: **선 빼기** — 화면 외곽선 끔, 유적 재질 틈·테는 검정 대신 한 단계 어둡게, 바닥 그림이 땅에 잘리던 줄 고침(눕힌 판 카메라 쪽 밀기). **반복·자글거림** — 유적 지형 맵 흩뿌림 0.4배, 재질 둥근 풀 무리 반, 바위 윗면 이끼 줄임, 세계 좌표 넓은 얼룩(ruin_terrain macro_tint), 자갈 따뜻한 회색. **물** — 형광 청록 → 녹회 청록(#4f8a7c·깊은 곳 #1d4246, lift 0.7) | 사용자: 바닥 검은 선이 더럽다·사물 테두리가 붕 뜬다·반복 무늬와 자글거림(환공포증)·형광 물 → 선 빼는 쪽 |
 | 2026-12-20 | 벽 재설계 전 맵: 자연 벽(테두리·바위)은 바위 덩이, 건물 벽은 그대로, 들에 홀로 선 담은 두께 2 + 목적 덧붙이(장원·수도원 = 모서리 탑·버팀벽, 버려진 곳 = 무너진 탑·부서진 버팀벽·틈 돌무더기, 농가 = 돌무더기만) | 사용자 'ㄱㄱ 나머지 맵도 그렇게' — 시범 확인 |

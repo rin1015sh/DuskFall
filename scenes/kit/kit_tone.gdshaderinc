@@ -6,7 +6,12 @@ global uniform vec4 kit_tone;
 vec3 kit_tone_of(vec3 c) {
 	vec3 t = pow(max(c, vec3(0.0)), vec3(kit_tone.y)) * kit_tone.x;
 	float l = dot(t, vec3(0.299, 0.587, 0.114));
-	return clamp(mix(vec3(l), t, kit_tone.z), 0.0, 1.0);
+	t = mix(vec3(l), t, kit_tone.z);
+	// 네 번째 값(먹선 화풍): 회색으로 죽은 나무·천을 따뜻한 갈색 쪽으로 — 이미 색이 뚜렷한 화소(풀·불·깃발)는 그대로
+	float ch = max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b);
+	float grey = 1.0 - smoothstep(0.03, 0.16, ch);
+	t *= mix(vec3(1.0), vec3(1.2, 0.99, 0.78), kit_tone.w * (0.35 + 0.65 * grey));
+	return clamp(t, 0.0, 1.0);
 }
 
 // 도트 맞춤 표본(2026-12-20 그래픽 재정립): 화면 도트(dot_px 화소 묶음 — pixel_view가 넣는 전역 값) 가운데에서 한 번만 그림을 읽는다.

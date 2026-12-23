@@ -3,6 +3,8 @@ extends RefCounted
 ## 재질은 그물 UV(가로 = 용마루 방향, 세로 = 물매 방향)를 화면 도트로 주어 겹이 물매를 따라 눕는다: 남쪽 물매 1칸 = 25 + 20 × 물매 줄.
 
 const V := preload("res://scenes/battle/view3d.gd")
+const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
+const Dress := preload("res://scenes/battle/building_dress.gd")
 const GRID := 0.5   # 물매 그물 간격(칸) — 처짐·구멍이 이 단위
 
 var m      # map_buildings
@@ -52,6 +54,7 @@ func build() -> void:
 		_chimney(float(c[0]), float(c[1]), height_at(float(c[0]), float(c[1]), x0, x1, z0, z1, y))
 	if r.has("turret"):
 		_turret(r["turret"], height_at(float(r["turret"][0]), float(r["turret"][1]), x0, x1, z0, z1, y))
+	Dress.ivy(m, b, y, eave)
 
 
 ## 지붕 면 높이(굴뚝·종탑이 앉는 자리)
@@ -103,9 +106,12 @@ func _slope(along_x: bool, o: Vector3, ln: float, run: float, sgn: float) -> voi
 		var y := o.y - d * pitch + _wob(float(i) / na) + up
 		return Vector3(o.x + a, y, o.z + d * sgn) if along_x else Vector3(o.x + d * sgn, y, o.z + a)
 	var pt := func(i: int, j: int) -> Vector3: return at.call(i, run * j / nd, 0.0)
+	var inked := TerrainRuin.tex_dir != ""
 	var slip := [0.0]  # 단마다 무늬를 옆으로 어긋나게 — 넓은 지붕에서 얼룩이 8칸마다 줄지어 되풀이되지 않게
 	var uv := func(p: Vector3, d: float) -> Vector2:
 		var row := p.dot(SCR)
+		if inked and not along_x:  # 먹선 화풍: 남북 지붕도 조각이 세로로 서고 단이 박공 선을 따라 눕는다
+			return Vector2(d * 32.0 * sgn + slip[0], row - 20.0 * pitch * d)
 		return Vector2(p.x * 32.0 + slip[0], row * sgn) if along_x else Vector2(row - 20.0 * pitch * d + slip[0], d * 32.0)
 	var strip := func(i: int, da: float, ua: float, db: float, ub: float, c0: Color, c1: Color) -> void:
 		var p: Array = [at.call(i, da, ua), at.call(i + 1, da, ua), at.call(i + 1, db, ub), at.call(i, db, ub)]

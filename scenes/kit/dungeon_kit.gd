@@ -20,6 +20,7 @@ const NORTH := 3  ## 세트 방의 북쪽 벽 두께(칸) — tools/dungeon_kit/
 ## 도트 그림 폴더(tools/pixelize_kit.py가 만든 같은 크기 시트). 비어 있지 않고 그 폴더에 같은 이름 그림이 있으면 그것을 쓴다.
 ## 도트 화면(scenes/battle/pixel_view.gd)이 켜질 때 정한다.
 static var art_dir := ""
+static var look_dir := ""  # 화면 마감이 덮어쓰는 시트 폴더(screen_look kit_dir) — 없는 시트는 art_dir
 
 var data: Dictionary = {}
 var px: int = 64
@@ -390,6 +391,8 @@ func _sheet(sheet: String) -> Texture2D:
 		var path := String(s.get("path", ""))
 		if art_dir != "" and path != "":
 			var alt := art_dir.path_join(path.get_file())
+			if look_dir != "" and ResourceLoader.exists(look_dir.path_join(path.get_file())):
+				alt = look_dir.path_join(path.get_file())
 			if ResourceLoader.exists(alt):
 				path = alt
 		_sheets[sheet] = load(path) as Texture2D if not s.is_empty() else null
