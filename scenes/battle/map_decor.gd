@@ -10,6 +10,7 @@ const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const RuinProps := preload("res://scenes/battle/ruin_props.gd")
 const MapCave := preload("res://scenes/battle/map_cave.gd")
 const MapMeadow := preload("res://scenes/battle/map_meadow.gd")
+const PlantGround := preload("res://scenes/battle/plant_ground.gd")
 const MapStamps := preload("res://scripts/rules/map_stamps.gd")
 const CLIFF_TOP_DECOR := [["grass_tall", "a", 0.22], ["grass_tall", "c", 0.14], ["bush", "a", 0.06], ["rock", "small_a", 0.08]]
 const CLIFF_FOOT_DECOR := [["rock", "medium_a", 0.12], ["rock", "small_b", 0.12], ["boulder_mossy", "a", 0.04], ["grass_tall", "b", 0.1]]
@@ -109,6 +110,7 @@ func _build_props() -> void:
 		mv.surround_b._build_surround()
 		mv._prof("surround")
 		mv.surround_b._build_canopy()
+		PlantGround.build(mv, meadow)
 		mv._prof("canopy")
 		mv._ruin = mv.natural == null and bool(mv.art().get("ruin", mv.art().get("surround", null) != false)) and String(mv.art().get("wall", "cave")) == "stone"
 		if mv._ruin:

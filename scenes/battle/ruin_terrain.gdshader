@@ -39,6 +39,12 @@ uniform float fade = 1.0;        // 걷히는 지붕(map_buildings): 1 = 다 보
 uniform bool cutaway = false;
 uniform vec4 actors[24];
 uniform int actor_count = 0;
+// 수관 그늘(map_surround._build_canopy): R 세기, G 나무가 선 땅 높이 × 8
+uniform bool canopy_on = false;
+uniform sampler2D canopy : filter_linear, repeat_disable;
+uniform vec2 canopy_origin = vec2(0.0);
+uniform vec2 canopy_size = vec2(1.0);
+uniform float canopy_dark = 0.28;
 uniform bool dark_on = false;
 uniform sampler2D dark_tex : filter_linear, repeat_disable;
 uniform vec2 dark_size = vec2(1.0);
@@ -201,6 +207,16 @@ void fragment() {
 	vec3 col = c.rgb * COLOR.rgb * s * gain * relief_ao * rim_shade;
 	if (uv_mode == 0) {
 		col *= macro_tint(wpos);
+	}
+	if (canopy_on && an.y > 0.6) {
+		vec2 dp = floor(vec2(wpos.x, sv) * 32.0);
+		vec2 cp = wpos.xz + (vec2(vnoise(dp / 11.0), vnoise(dp / 11.0 + 47.0)) - 0.5) * 0.7;  // 둘레를 잎 덩이처럼 흔든다
+		vec2 sh = texture(canopy, (cp - canopy_origin) / canopy_size).rg;
+		if (sh.r > 0.02 && wpos.y < sh.g * 255.0 / 8.0 / max(sh.r, 0.5) + 0.9) {
+			float leaf = vnoise(dp / 6.0 + TIME * 0.25) * 0.6 + vnoise(dp / 2.5 + 9.1) * 0.4;
+			float k = smoothstep(0.12, 0.6, sh.r) * (1.0 - 0.7 * smoothstep(0.6, 0.72, leaf));  // 잎 사이 빛 점
+			col *= mix(vec3(1.0), vec3(0.92, 1.0, 1.02) * (1.0 - canopy_dark), k);
+		}
 	}
 	if (dark_on) {
 		vec2 q = wpos.xz + (an.y < 0.6 ? n.xz * 0.5 : vec2(0.0));

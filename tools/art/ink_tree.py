@@ -254,7 +254,7 @@ def broad_tree(p, fx, fy, leaf, bark, trunk, tw, lean=0.0, kind="round", moss=No
     back, front = crown_shape(r, kind, cx, cy, rx, ry)
     foliage(p, back, leaf, size, dark=1.5)
     roots(p, fx, fy, tw * 1.25, bark, moss)
-    tube(p, body, tw * 1.2, tw * 0.86, bark, flare=0.5, moss=moss, shade_to=(top * 0.86, top * 1.16))
+    tube(p, body, tw * 1.2, tw * 0.86, bark, flare=0.5, moss=moss, shade_to=(top * 0.9, top + (fy - top) * 0.8))  # 줄기 대부분이 수관 그늘 안
     if tw > 6:
         k = body[int(len(body) * 0.45)]
         knot(p, k[0] + tw * 0.12, k[1], bark)

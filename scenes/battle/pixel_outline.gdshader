@@ -25,6 +25,12 @@ uniform float line_dark = 0.5;      // 선 밝기 = 둘 중 어두운 쪽 × 이
 uniform float crease_dark = 0.68;
 uniform float bg_mix = 0.4;         // 선 색에 섞는 저쪽 색 비율
 uniform vec3 line_tint = vec3(0.93, 0.92, 1.07);
+// 식물(나무·덤불) 둘레는 옅은 선(2026-12-24 사용자: 나무가 잔디와 어우러지지 않음) — 식물 판 자리 그림(plant_ground.gd)을 세계 x·z로 읽는다
+uniform bool plant_on = false;
+uniform sampler2D plant_tex : filter_nearest, repeat_disable;
+uniform vec2 plant_origin = vec2(0.0);
+uniform vec2 plant_size = vec2(1.0);
+uniform float plant_k = 0.74;       // 선 자리 밝기(1 = 선 없음)
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
@@ -81,15 +87,20 @@ void fragment() {
 	vec3 own = col_at(p, lim);
 	vec3 mul = vec3(1.0);
 	bool edge = best - n0 > depth_threshold;
-	if (edge && actor_n > 0) {
+	bool plant = false;
+	if (edge && (actor_n > 0 || plant_on)) {
 		// 캐릭터 둘레에는 선을 긋지 않는다(2026-12-23 사용자) — 앞선 이웃 도트의 세계 자리가 캐릭터 판 위면 건너뜀
 		vec2 suv = (vec2(best_c) + 0.5) / vec2(VIEWPORT_SIZE);
 		vec4 v = INV_PROJECTION_MATRIX * vec4(vec3(suv, texelFetch(depth_tex, clamp(best_c, ivec2(0), lim), 0).r) * 2.0 - 1.0, 1.0);
-		if (on_actor((INV_VIEW_MATRIX * (v / v.w)).xyz)) {
+		vec3 bw = (INV_VIEW_MATRIX * (v / v.w)).xyz;
+		if (on_actor(bw)) {
 			edge = false;
 		}
+		plant = plant_on && texture(plant_tex, (bw.xz - plant_origin) / plant_size).r > 0.5;
 	}
-	if (edge) {
+	if (edge && plant) {
+		mul = vec3(plant_k);
+	} else if (edge) {
 		mul = line_mul(here, col_at(best_c, lim), own, line_dark);
 	} else if (crease_on) {
 		// 볼록 모서리: 이 도트에서 화면 위로 두 도트는 수평면(1도트마다 crease_top씩 멀어짐), 아래로 1~2도트 구간은 세운 면(crease_face씩).

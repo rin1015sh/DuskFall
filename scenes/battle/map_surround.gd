@@ -275,9 +275,11 @@ func _build_canopy() -> void:
 	var w := SURROUND_W
 	var org := Vector2(-w, -w)
 	var cells := Vector2i(mv.grid.size.x + 2 * w, mv.grid.size.y + 2 * w)
-	var img := Image.create(cells.x * CANOPY_RES, cells.y * CANOPY_RES, false, Image.FORMAT_R8)
+	var img := Image.create(cells.x * CANOPY_RES, cells.y * CANOPY_RES, false, Image.FORMAT_RG8)  # R = 그늘, G = 나무가 선 땅 높이 × 8(높은 벽·지붕에는 안 지게)
 	var acc := PackedFloat32Array()
 	acc.resize(img.get_width() * img.get_height())
+	var hs := PackedByteArray()
+	hs.resize(acc.size())
 	for n in trees:
 		var sp: Variant = n.get_meta("sprite", null)
 		var wpx := 160.0
@@ -293,14 +295,19 @@ func _build_canopy() -> void:
 				var d := pt.distance_to(cen) / r
 				if d < 1.0:
 					var i := py * img.get_width() + px
-					acc[i] = maxf(acc[i], 1.0 - smoothstep(0.55, 1.0, d))
+					acc[i] = maxf(acc[i], 1.0 - smoothstep(0.45, 1.0, d))
+					hs[i] = clampi(roundi(n.position.y * 8.0), 0, 255)
 	for py in img.get_height():
 		for px in img.get_width():
 			var v := acc[py * img.get_width() + px]
 			if v > 0.0:
-				img.set_pixel(px, py, Color(v, 0, 0))
+				img.set_pixel(px, py, Color(v, hs[py * img.get_width() + px] / 255.0, 0))
 	var tex := ImageTexture.create_from_image(img)
-	for m: Variant in [mv._mats.get("floors"), mv._surround_mat, mv._mats.get("floors_overlay")]:
+	var mats: Array = [mv._mats.get("floors"), mv._surround_mat, mv._mats.get("floors_overlay")]
+	for k: String in mv._mats:
+		if k.begins_with("rt_"):
+			mats.append(mv._mats[k])  # 유적 지형 윗면(2026-12-24 — 그 전에는 나무 밑에 그늘이 없었다)
+	for m: Variant in mats:
 		if m is ShaderMaterial:
 			(m as ShaderMaterial).set_shader_parameter("canopy_on", true)
 			(m as ShaderMaterial).set_shader_parameter("canopy", tex)

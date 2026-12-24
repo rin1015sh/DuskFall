@@ -440,6 +440,13 @@ func set_lighting(d: Dictionary, mv: Node = null) -> void:
 			m.set_shader_parameter("mist_col", d.get("mist_col", Vector3(0.62, 0.72, 0.76)))
 			m.set_shader_parameter("roof_lv", float(d.get("roof_lv", 1.0)))
 			m.set_shader_parameter("haze", float(d.get("haze", 0.0)) * float(ScreenLook.get_look(look).get("air_k", 1.0)))
+	if _line != null:
+		var pm: Dictionary = d.get("plants", {})
+		_line.set_shader_parameter("plant_on", not pm.is_empty())
+		if not pm.is_empty():
+			_line.set_shader_parameter("plant_tex", pm["tex"])
+			_line.set_shader_parameter("plant_origin", pm["origin"])
+			_line.set_shader_parameter("plant_size", pm["size"])
 	if not d.is_empty() and _post != null:
 		_post.set_shader_parameter("grade", grade_override if grade_override >= 0.0 else float(d.get("grade", 0.0)))
 

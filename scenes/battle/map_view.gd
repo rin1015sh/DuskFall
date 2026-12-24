@@ -386,6 +386,7 @@ func ground_normal(p: Vector2) -> Vector3:
 ## 노드 없이 묶음 재료만 모은다(_vdecor → _batch_decor가 노드로 만든 것과 같은 묶음으로). 아니면 예전처럼 노드를 만든다.
 ## decal_lift = 눕힌 판이면 V.LIFT만큼 올림, lay = 비탈에 눕힘(_lay_on_ground).
 var _vdecor: Array = []
+var plant_mask := {}  # 식물 판 자리 그림(plant_ground.gd — 외곽선을 옅게)
 
 
 ## 둘레 지형: 풀 바닥이 40% 넘으면 숲, 아니면 바위 땅
@@ -532,6 +533,7 @@ func _build_lighting(lit: Dictionary = {}, los_changed := true) -> void:
 	lighting.merge(MapAir.light_params(map))
 	lighting["roof_lv"] = base
 	lighting["grade"] = _grade_strength()
+	lighting["plants"] = plant_mask
 	lighting["elev"] = _elev if _elev.z > 0.0 else light_b.elev_from_grid()  # 블록 지형도 낮은 곳 어둡게(유적 화풍)
 	lighting_version += 1
 	# 물 그림 층(그림자·빛 반짝임)도 같은 빛 지도를 본다

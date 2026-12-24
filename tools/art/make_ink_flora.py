@@ -24,18 +24,21 @@ def pal(*cs):
 
 
 LEAF = {
-    "green": pal("#1a2416", "#26341d", "#354625", "#46592c", "#5b7036", "#748741", "#90a052", "#adb867"),
-    "deep": pal("#17231c", "#213224", "#2d422c", "#3b5434", "#4d683d", "#637d47", "#7e9354", "#98a964"),
+    "green": pal("#141d13", "#1f2a1a", "#2d3d22", "#3d512b", "#4f6636", "#647941", "#7a8d4c", "#929d5a"),  # 잔디와 같은 색상 쪽(2026-12-24 — 옛 색은 더 노랗고 밝아 떠 보였다)
+    "deep": pal("#141e18", "#1e2c20", "#2a3b29", "#384b32", "#485d3b", "#5c7046", "#738454", "#8c9866"),
     "olive": pal("#1e2215", "#2d311b", "#3f4222", "#54562a", "#6b6c33", "#85833f", "#9e9a4e", "#b5af62"),
     "red": pal("#2a1410", "#431d14", "#60291a", "#7f3920", "#9b4c28", "#b66434", "#cb8046", "#dc9c5e"),
     "autumn": pal("#2a1a10", "#432a16", "#61401d", "#805826", "#9c7030", "#b6893d", "#cba350", "#dcba68"),
     # 상록수: 화면 보정이 어두운 쪽을 띄우므로 그늘을 더 깊게. 채도도 올리므로 청록·연두로 튀지 않게 눌러 둔 색
-    "fir": pal("#0b1310", "#121f19", "#1a2d21", "#253e2a", "#345232", "#49673b", "#647e46", "#839657"),
+    "fir": pal("#0c140f", "#141f17", "#1d2d1f", "#293d27", "#395030", "#4d643a", "#647a46", "#808f54"),
     "scots": pal("#11140d", "#1b2013", "#2a301b", "#3c4122", "#51532a", "#686634", "#827b42", "#9d9356"),
     "pine": pal("#1c1f14", "#2a2d1a", "#3a3c21", "#4b4c29", "#5f5e32", "#76723d", "#8d874a", "#a49b5a"),
 }
 BARK = pal("#21130e", "#362018", "#4d3023", "#65402d", "#7e533a", "#956848", "#ab7f5b")
 BARK_GREY = pal("#1c1714", "#322a24", "#493e35", "#625547", "#7b6c59", "#93836c", "#a99a81")
+# 나무 줄기(2026-12-24): 들보 색(BARK)은 화면 보정에서 주황으로 떠서 잔디와 겉돌았다 — 덜 붉고 어둡게. 소나무만 조금 붉게
+TRUNK = pal("#1a1410", "#2a2019", "#3b2e24", "#4e3e30", "#624f3e", "#78634d", "#917a60")
+TRUNK_PINE = pal("#1d1410", "#2f2019", "#443026", "#5a4133", "#705342", "#876752", "#9d7d66")
 # 잎 도장: (dx, dy, 단계 차) — 끝이 뾰족한 작은 잎
 LEAVES = [
     [(0, 0, 0), (1, 0, 0), (2, -1, 1), (0, 1, -1), (1, 1, -1)],
@@ -144,7 +147,7 @@ class Pic:
         return Image.fromarray(np.dstack([self.c, self.a]), "RGBA")
 
 
-def broadleaf(w, h, fx, fy, seed, leaf="green", trunk=0.3, tw=8.0, lean=0.0, fruit=None, kind="round", bark=BARK, moss=False, size=6.2, density=1.0):
+def broadleaf(w, h, fx, fy, seed, leaf="green", trunk=0.3, tw=8.0, lean=0.0, fruit=None, kind="round", bark=TRUNK, moss=False, size=6.2, density=1.0):
     p = Pic(w, h, seed)
     r = p.r
     p.shade(fx + 3, fy + 1, tw * 2.4, tw * 0.8)
@@ -164,7 +167,7 @@ def broadleaf(w, h, fx, fy, seed, leaf="green", trunk=0.3, tw=8.0, lean=0.0, fru
     return p
 
 
-def bare(w, h, fx, fy, seed, bark=BARK, tw=8.0):
+def bare(w, h, fx, fy, seed, bark=TRUNK, tw=8.0):
     p = Pic(w, h, seed)
     p.shade(fx + 3, fy + 1, tw * 2.0, tw * 0.7)
     T.bare_tree(p, fx, fy, bark, tw)
@@ -175,14 +178,14 @@ def fir(w, h, fx, fy, seed, leaf="fir", half=None):
     p = Pic(w, h, seed)
     half = half or min(fx, w - fx) - 4
     p.shade(fx + 4, fy + 1, half * 0.55, 6)
-    E.fir(p, fx, fy, half, LEAF[leaf], BARK, T)
+    E.fir(p, fx, fy, half, LEAF[leaf], TRUNK, T)
     return p
 
 
 def scots(w, h, fx, fy, seed):
     p = Pic(w, h, seed)
     p.shade(fx + 4, fy + 1, 18, 6)
-    E.scots(p, fx, fy, LEAF["scots"], BARK, min(fx, w - fx) - 16, T)
+    E.scots(p, fx, fy, LEAF["scots"], TRUNK_PINE, min(fx, w - fx) - 16, T)
     return p
 
 
@@ -192,7 +195,7 @@ def bush(w, h, fx, fy, seed, leaf="green", bloom=None, wide=1.0, kind="round", s
     bot = min(h - 3, fy + 8)
     ry = min(bot * 0.5, 20) - 1
     p.shade(fx + 2, bot, rx * 0.95, 5)
-    T.shrub(p, fx, bot, rx, ry, LEAF[leaf], BARK, kind, size, bloom, sparse)
+    T.shrub(p, fx, bot, rx, ry, LEAF[leaf], TRUNK, kind, size, bloom, sparse)
     if leaf in ("autumn", "red"):
         T.litter(p, fx, bot + 1, rx, LEAF[leaf], 14)
     return p

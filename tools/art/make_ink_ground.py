@@ -11,7 +11,7 @@ import sys
 import numpy as np
 from PIL import Image
 import ink_tree as T
-from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, SRC, bare, broadleaf, pal
+from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, SRC, TRUNK, bare, broadleaf, pal
 
 GREEN = pal("#1d2816", "#2a391d", "#3b4f27", "#526a31", "#6d843d", "#8b9f4e", "#a9b765")
 SAGE = pal("#222a1e", "#313d2a", "#455439", "#5d6d49", "#78885a", "#95a26f", "#b2ba89")
@@ -278,7 +278,7 @@ def weeds(w, h, fx, fy, seed, kind):
 
 
 def giant(w, h, fx, fy, seed, hollow=False, lean=0.0, kind="oak"):
-    p = broadleaf(w, h, fx, fy, seed, "deep", 0.46, 17.0, lean, None, kind, BARK, True, 6.2)
+    p = broadleaf(w, h, fx, fy, seed, "deep", 0.46, 17.0, lean, None, kind, TRUNK, True, 6.2)
     if hollow:
         for y in np.arange(-9, 9.5, 0.5):
             for x in np.arange(-5, 5.5, 0.5):
