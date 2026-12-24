@@ -1,0 +1,12 @@
+{
+ "schema": "cutscene_v1",
+ "id": "olune_water_e",
+ "map": "olune_sanctum",
+ "on": {"flags": true},
+ "requires": ["os_bell_e"],
+ "steps": [
+  {"cam": [48, 51], "zoom": 1.0, "sec": 0.6, "sfx": "far_bell", "shake": 0.12},
+  {"cam": [58, 65], "zoom": 0.5, "sec": 3.4, "text": {"ko": "동쪽 정원의 물이 빠진다. 바닥에 계단이 하나 입을 벌리고 있다.", "en": "The east garden drains. In its floor a stair stands open."}}
+ ],
+ "source": "original"
+}

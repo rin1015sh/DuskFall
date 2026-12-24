@@ -9,6 +9,7 @@ const ZoneTalk := preload("res://scripts/rules/zone_talk.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
 const MapCheck := preload("res://scripts/rules/map_check.gd")
+const Devices := preload("res://scripts/rules/devices.gd")
 const MAP := "olune_sanctum"
 const BELL := Vector2i(31, 45)
 const ENDINGS := ["bruna_goddess_released", "bruna_mantle_taken", "bruna_voice_embraced", "olune_released", "olune_given_to_king"]
@@ -152,3 +153,32 @@ func test_road_from_the_amber_fields() -> void:
 		own(n)
 	for x in [153, 154, 155]:
 		assert_false(b["world"]["grid"].blocks_movement(Vector2i(x, 2)), "이동 칸이 트여 있다")
+
+
+## 물에 잠긴 곳(floods.gd): 종을 세우기 전에는 못 지나고, 종마다 제 정원의 물만 빠진다. 저장은 깃발만으로 되살아난다
+func test_bells_drain_water() -> void:
+	var w := _built()
+	var grid: Node = w["grid"]
+	var west := Vector2i(24, 66)
+	var east := Vector2i(58, 66)
+	for c: Vector2i in [west, east]:
+		assert_eq(grid.surface_id(c), "deep_water")
+		assert_true(grid.blocks_movement(c), "잠긴 칸은 못 지나간다")
+	assert_false(grid.blocks_movement(Vector2i(40, 65)), "가운데 둑길은 마른 땅")
+	Devices.apply_link(w, {"flag": "os_bell_e", "do": "on"}, true)
+	assert_eq(grid.surface_id(east), "", "동쪽 종 → 동쪽 정원")
+	assert_false(grid.blocks_movement(east), "드러난 계단")
+	assert_true(grid.blocks_movement(west), "서쪽은 그대로")
+	var again: Node = _built({"os_bell_w": true})["grid"]
+	assert_false(again.blocks_movement(west), "깃발만으로 되살아난다")
+	assert_true(again.blocks_movement(east))
+
+
+## 종 셋은 저마다 물 하나씩 — 레버가 깃발을 세운다
+func test_each_bell_has_a_flood() -> void:
+	var m: Dictionary = RulesDB.get_entry("map", MAP)
+	var dry: Array = m["floods"].map(func(f: Dictionary) -> String: return f["dry"][0])
+	for o: Dictionary in m["objects"]:
+		if str(o["id"]).begins_with("court_bell_"):
+			assert_true(o["lever"]["links"].any(func(k: Dictionary) -> bool: return k.get("flag", "") in dry), str(o["id"]))
+	assert_eq(dry.size(), 3)

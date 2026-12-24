@@ -38,6 +38,8 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 		if grid.in_bounds(c) and grid.has_flag(c, "wall"):
 			grid.set_flag(c, "wall", false)
 			hid.append(c)
+	const Floods := preload("res://scripts/rules/floods.gd")
+	Floods.open_all(grid, true)  # 물에 잠긴 길은 물이 빠진 셈
 	var reached := flood(grid, starts, 1, links)
 	var big := flood(grid, starts, 2, links)  # 큰 생물은 연결을 못 쓰지만, 층 안 구역의 길 폭을 재려고 건넌 것으로 친다
 	var out := {"reached": reached, "unreached": [], "isolated": 0, "big_blocked": []}
@@ -62,6 +64,7 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 	for c: Vector2i in grid.all_cells():
 		if not grid.blocks_movement(c) and not reached.has(c):
 			out["isolated"] += 1
+	Floods.open_all(grid, false)
 	for c: Vector2i in shut:
 		grid.place_object(c, shut[c])
 	for c: Vector2i in hid:

@@ -136,6 +136,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	world["map_id"] = map_id
 	world["flag_effects"] = RulesDB.get_entry("map", map_id).get("flag_effects", []).duplicate(true)  # 세계 플래그 → 맵(quests.gd)
 	load("res://scripts/rules/figures.gd").sync({"grid": grid, "map_id": map_id, "flags": story.get("flags", {}), "dialogue_tags": story.get("dialogue_tags", {}), "party": party})  # 굳은 사람 칸
+	load("res://scripts/rules/floods.gd").update(world.merged({"flags": story.get("flags", {})}))  # 물에 잠긴 곳
 	# 시작 소지품(BG3식 캐릭터마다): 금화는 나눠 갖고, 도구·식량은 앞 캐릭터, 치유 물약은 앞 두 명에게 1개씩
 	world["stash"] = {}
 	for i in party.size():

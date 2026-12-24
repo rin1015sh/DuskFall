@@ -10,6 +10,7 @@ extends RefCounted
 static func apply_flags(world: Dictionary) -> int:
 	load("res://scripts/rules/figures.gd").sync(world)  # 굳은 사람이 서 있는 칸 — 먼저: 사라진 모습의 칸을 비워야 깨어난 이가 바로 그 자리에 선다
 	load("res://scripts/rules/story_spawns.gd").sync(world)  # 플래그로 나타나고 사라지는 인물(스폰 when)
+	load("res://scripts/rules/floods.gd").update(world)  # 물에 잠긴 곳(깃발이 서면 물이 빠진다)
 	var flags: Dictionary = world.get("flags", {})
 	if not world.has("markers"):
 		world["markers"] = {}

@@ -2,7 +2,7 @@ extends Node3D
 ## 살아 있는 배경(그림만 — 2026-12-24 스테이지 개별화): 맵 `movers` [{"id"?, "kind", "cell": [x, y](실수 가능), "y": 바닥에서 높이, "when"?, ...종류별 값}]. 집 도면의 층에도 쓴다(도면 안 칸).
 ##   pendulum 진자 {len, r, amp(도), sec} · gear 톱니 {r, teeth, rpm, face, col} · chain 오르내리는 사슬 {len, speed, sz} · bell 종 {r, h, amp} · orrery 하늘 모형 {r, rpm}
 ##   lantern 떠 있는 등 {n, w, h, sz, col, still} · banner 천 {w, len, col, wind} · wheel 물레 {r, rpm} · shaft 빛기둥 {top, lean, w0, w1, col[4]} · isle 떠 있는 땅 {r, col, bob}
-##   scaffold 비계 {w, d, tiers} · halo 후광 {r, col[4]} · numbers 떠도는 숫자 {n, w, h} · custom 그물 함수 이름(mover_meshes)
+##   scaffold 비계 {w, d, tiers} · halo 후광 {r, col[4]} · numbers 떠도는 숫자 {n, w, h} · custom {file, fn} 그물 파일의 함수 하나(goddess_mesh 등 큰 볼거리)
 ## "facade": 집 id = 그 집 바깥벽에 걸린 것(안을 볼 때 감춘다)
 ## 규칙은 모른다. 카메라 둘레 것만 초당 12번 움직인다. 컷신이 tell(id, 값)로 속도·모습을 바꾼다("speed" 0 = 멈춤, "show", "amount").
 
@@ -76,7 +76,7 @@ func _sync() -> void:
 
 
 func _place(e: Dictionary) -> void:
-	var want: bool = e["show"] and Dialogue.requires_met(world, e["d"].get("when", []))
+	var want: bool = e["show"] and (bool(e.get("forced", false)) or Dialogue.requires_met(world, e["d"].get("when", [])))
 	if want and e["root"] == null:
 		_build(e)
 		_animate(e)
@@ -95,6 +95,7 @@ func tell(id: String, v: Dictionary) -> void:
 			e["speed"] = float(v["speed"])
 		if v.has("show"):
 			e["show"] = bool(v["show"])
+			e["forced"] = bool(v["show"])  # 컷신이 꺼내 보이면 깃발이 서기 전에도 보인다
 			_place(e)
 		if e["root"] == null:
 			continue
@@ -148,6 +149,11 @@ func _build(e: Dictionary) -> void:
 	e["root"] = root
 	e["parts"] = []
 	e["glow"] = []
+	if str(d["kind"]) == "custom":  # 큰 볼거리 그물 파일(goddess_mesh.gd 등)의 함수 하나
+		var big: Meshes = load("res://scenes/battle/%s.gd" % str(d["file"])).new()
+		big.call(str(d["fn"]), d)
+		e["parts"].append(_node(big, e, root))
+		return
 	var m := Meshes.new()
 	var parts: Array = e["parts"]
 	match str(d["kind"]):

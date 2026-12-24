@@ -85,6 +85,7 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 			world["flags"][f] = true
 		else:
 			world["flags"].erase(f)
+		load("res://scripts/rules/floods.gd").update(world)
 	return ""
 
 

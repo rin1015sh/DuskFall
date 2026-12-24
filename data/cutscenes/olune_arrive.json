@@ -1,0 +1,14 @@
+{
+ "schema": "cutscene_v1",
+ "id": "olune_arrive",
+ "map": "olune_sanctum",
+ "on": {"arrive": true},
+ "steps": [
+  {"cam": [40, 74], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.6, "sfx": "far_bell"},
+  {"fade": 0, "fade_sec": 1.4, "cam": [27, 66], "zoom": 0.5, "sec": 4.2, "text": {"ko": "무덤이 물에 잠겨 있다. 띄워 보낸 장례 등이 아무 데도 가지 못하고 돈다.", "en": "The graves lie underwater. Funeral lanterns, set adrift long ago, circle with nowhere to go."}},
+  {"cam": [52, 62], "zoom": 0.5, "sec": 3.4},
+  {"cam": [40, 42], "zoom": 0.5, "sec": 4.0, "title": {"ko": "올루네 사원", "en": "The Temple of Olune"}, "sub": {"ko": "하루를 닫는 종이 열다섯 해째 울리지 않는다", "en": "For fifteen years no bell has closed the day"}},
+  {"cam": [40, 72], "zoom": 1.0, "sec": 2.2}
+ ],
+ "source": "original"
+}

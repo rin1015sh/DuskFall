@@ -22,6 +22,8 @@ static func on_event(fx: Node, ctx: Dictionary) -> void:
 			fx.shake(0.18)
 			for c: Vector2i in (ctx["cells"] as Array).filter(func(q: Vector2i) -> bool: return (q.x + q.y * 2) % 5 == 0):
 				fx._play("hit_thunder", _ground(scene.map_view, c), {"scale": 0.45, "delay": 0.07 * ((c.x * 3 + c.y) % 7)})
+		"drain":
+			_drain(scene.map_view, ctx["cells"])
 		"hole":
 			fx.shake(0.3)
 			if scene.map_view.art().has("void"):
@@ -93,6 +95,32 @@ static func _show_real(mv: Node3D, cell: Vector2i, on: bool) -> void:
 	for nd: Variant in mv._surf_nodes.get(cell, []):
 		if nd is Node3D and is_instance_valid(nd) and (nd as Node3D).has_meta("map_object"):
 			(nd as Node3D).visible = on
+
+
+## 물이 빠진다: 지금 물 높이의 판이 천천히 가라앉으며 옅어진다(물 표면은 이미 걷혔다)
+static func _drain(mv: Node3D, cells: Array) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for c: Vector2i in cells:
+		var h := float(mv.grid.height(c)) + 0.7
+		for v: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
+			st.set_normal(Vector3.UP)
+			st.add_vertex(Vector3(c.x + v.x, h, c.y + v.y))
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var w: Dictionary = mv.art().get("water", {})
+	var col := Color.html(str(w.get("col", "#5f8069")))
+	m.albedo_color = Color(col, 0.85)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mv.add_child(mi)
+	var tw := mi.create_tween()
+	tw.tween_property(mi, "position:y", -0.62, 3.2).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(m, "albedo_color:a", 0.0, 0.9).set_delay(2.4)
+	tw.tween_callback(mi.queue_free)
 
 
 ## 떠 있는 땅 귀퉁이가 떨어진다: 칸마다 바위 덩이 하나가 기울며 아래로

@@ -1,0 +1,12 @@
+{
+ "schema": "cutscene_v1",
+ "id": "olune_water_w",
+ "map": "olune_sanctum",
+ "on": {"flags": true},
+ "requires": ["os_bell_w"],
+ "steps": [
+  {"cam": [31, 45], "zoom": 1.0, "sec": 0.6, "sfx": "far_bell", "shake": 0.12},
+  {"cam": [21, 63], "zoom": 0.5, "sec": 3.4, "text": {"ko": "종소리가 물 위를 건너간다. 서쪽 정원의 물이 땅속으로 내려간다. 묘당으로 가는 길이 드러났다.", "en": "The bell carries over the water. In the west garden it sinks into the earth, and the way to the tomb lies bare."}}
+ ],
+ "source": "original"
+}
