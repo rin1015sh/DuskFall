@@ -49,6 +49,7 @@
 | --- | --- |
 | 위에서 본 미리보기(몇 초) | `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png> --px=6` (초안 `--file=<json>`) |
 | 걸어서 닿는지·2×2 길 | 데이터 검증 `godot --headless --path . -s res://tools/validate_data.gd` (경고) — scripts/rules/map_check.gd |
+| 길이 몇 개인지(외길 찾기 — 2026-12-24) | `godot --headless --path . -s res://tools/map_routes.gd -- --map=<id>` 시작 → 구역마다 서로 떨어진 길 수와 길이. 숨은 문·레버로 여는 길은 세지 않는다 |
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등). 높이·벽·막힘·물체·소품 글자표: `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --rect=x0,y0,x1,y1`(`--out=<txt>` 맵 전체) |
 | 유적 화풍 옮기기(4단계) | `map_cells.gd --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` — 유적 지형·물 색·건축 소품·막는 칸(자리 어긋나면 멈춤, 다시 돌려도 같은 결과) |
 | 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` 장치를 하나라도 쓰면 '장치' 줄(터진 수·바위·무너짐에 맞은 파티/적 — 2026-12-19) |
