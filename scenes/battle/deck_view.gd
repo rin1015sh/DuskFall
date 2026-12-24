@@ -1,6 +1,6 @@
 extends Node3D
 ## 벽 없는 위층(집 층 "open" — house_plans가 맵 art.decks로 편다, 2026-12-24)을 그린다: 규칙 칸은 그대로, 지형 그물은 이 칸들을 비운다(terrain_ruin).
-##   planks 비계 발판(칸 글자 '.') — 널·난간·받침 기둥. 무너진 칸(collapses done)은 뚫린다.
+##   planks 비계 발판("tone": 밝기, "legs": 받침 기둥 길이 상한, 칸 글자 '.') — 널·난간·받침 기둥. 무너진 칸(collapses done)은 뚫린다.
 ##   dial 옥상 해시계판 {"at": [x, z], "r": 안판 반지름, "R": 바깥 반지름, "arena": id, "collapse": id, "keep": [번호…](안 무너지는 조각)} — 안판·바깥 고리 16조각·바늘·도는 그림자.
 ## 보스 싸움터(scripts/rules/arena.gd): 그림자는 라운드마다 돌고, 예고되면 고리에 금이 가 떨리다가 on_contraption "hole"에 한 조각씩 떨어진다.
 
@@ -107,7 +107,7 @@ func _piece(e: Dictionary, kind: String) -> void:
 func _planks(e: Dictionary) -> void:
 	var d: Dictionary = e["d"]
 	_boards(e, Vector2i(int(d["rect"][0]), int(d["rect"][1])), 1.7)
-	_boards(e, Vector2i(int(d["home"][0]), int(d["home"][1])), float(d["base"]) - float(d["home"][2]))  # 마당에서 올려다본 모습
+	_boards(e, Vector2i(int(d["home"][0]), int(d["home"][1])), minf(float(d["base"]) - float(d["home"][2]), float(d.get("legs", 99.0))))  # 마당에서 올려다본 모습
 
 
 ## 썩은 널(무게로 무너지는 칸)은 색이 다르다
@@ -137,7 +137,7 @@ func _boards(e: Dictionary, at: Vector2i, legs: float) -> void:
 			var p := Vector3(at.x + x, y, at.y + r)
 			var bad := rot.has(c)
 			for j in 4:
-				var k := (0.86 + 0.09 * float((x * 5 + r * 3 + j * 7) % 4)) * (0.62 if bad else 1.0)
+				var k := (0.86 + 0.09 * float((x * 5 + r * 3 + j * 7) % 4)) * (0.62 if bad else 1.0) * float(d.get("tone", 1.0))
 				var gap := 0.05 * float((x + j) % 3) if bad else 0.0
 				m.box(p + Vector3(0.5, -0.05 - gap, (j + 0.5) / 4.0), Vector3(0.5 + 0.03 * ((j + x) % 2) - gap, 0.05, 0.115 - gap * 0.4), Meshes.WOOD * k)
 			m.box(p + Vector3(0.5, -0.17, 0.5), Vector3(0.06, 0.07, 0.5), Meshes.WOOD_D)

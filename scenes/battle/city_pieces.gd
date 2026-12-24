@@ -1,0 +1,142 @@
+extends "res://scenes/battle/set_pieces.gd"
+## 도시의 큰 볼거리(칼레단 — 2026-12-24 스테이지 개별화). 맵 `art.ruin_build`에 kind로 쓴다. 그림만, 막힘은 맵 데이터가 정한다.
+##   float 축제 수레 {x, z(가운데)} — 여덟 칸 × 세 칸, 바퀴 넷·두 단·금빛 해 · garland 거리를 가로지르는 깃발 줄 {x0, z0, x1, z1, y, "sag"}
+##   balustrade 돌난간 {x0, x1, z, "y"} · arches 다리 남쪽 면의 홍예 {x0, x1, z(면), top, bot} · hours 바닥에 새긴 해시계 눈금 {x, z, r, n}
+
+const CLOTH := [Color(0.95, 0.4, 0.32), Color(1.1, 0.8, 0.36), Color(0.42, 0.62, 0.86), Color(1.05, 0.98, 0.86), Color(0.5, 0.74, 0.5)]
+const GILT := Color(1.2, 0.82, 0.32)
+
+
+## 원판(남쪽을 봄, 살짝 뒤로 누움)
+func _disc(key: String, o: Vector3, r: float, col: Color, up: Vector3, n := 24) -> void:
+	var nrm := Vector3.RIGHT.cross(up).normalized()
+	for i in n:
+		var a := TAU * i / n
+		var b := TAU * (i + 1) / n
+		_tri(key, o, o + (Vector3.RIGHT * cos(a) + up * sin(a)) * r, o + (Vector3.RIGHT * cos(b) + up * sin(b)) * r, nrm, col, col, col, Vector2(0.5, 0.5), Vector2(0.5 + cos(a) * 0.5, 0.5 + sin(a) * 0.5), Vector2(0.5 + cos(b) * 0.5, 0.5 + sin(b) * 0.5))
+
+
+func _p_float(p: Dictionary) -> void:
+	var o := Vector3(float(p["x"]), _y(p, float(p["x"]), float(p["z"])), float(p["z"]))
+	var up := Vector3(0, 0.95, -0.3).normalized()
+	for s: float in [-2.7, 2.7]:  # 바퀴: 앞쪽 둘(뒤는 가린다)
+		var c := o + Vector3(s, 0.85, 1.42)
+		_disc("planks", c, 0.92, Color.WHITE * 0.62, Vector3.UP)
+		_disc("planks", c + Vector3(0, 0, 0.03), 0.74, Color(0.16, 0.13, 0.12), Vector3.UP)
+		for i in 8:
+			var a := TAU * i / 8.0
+			_box("planks", c + Vector3(cos(a) * 0.4, sin(a) * 0.4, 0.06), Vector3(0.42, 0.06, 0.03), Basis(Vector3(0, 0, 1), a), Color.WHITE * 0.95, "planks")
+		_disc("plaster", c + Vector3(0, 0, 0.12), 0.2, GILT, Vector3.UP, 12)
+	# 바닥 널과 치마 천(물결 주름)
+	_box("planks", o + Vector3(0, 1.32, 0), Vector3(3.9, 0.12, 1.32), Basis(), Color.WHITE, "planks")
+	for i in 26:
+		var x := -3.9 + 7.8 * i / 26.0
+		var c: Color = CLOTH[0] if (i / 2) % 2 == 0 else CLOTH[3]
+		var dip := 0.62 + 0.14 * sin(PI * float(i % 13) / 12.0)
+		_quad1("plaster", o + Vector3(x, 1.3, 1.36), o + Vector3(x + 0.3, 1.3, 1.36), o + Vector3(x + 0.3, 1.3 - dip, 1.4), o + Vector3(x, 1.3 - dip, 1.4), Vector3(0, 0, 1), c * (0.86 if i % 2 else 1.0))
+	_box("plaster", o + Vector3(0, 1.42, 1.34), Vector3(3.95, 0.07, 0.06), Basis(), GILT, "plaster")
+	# 두 단
+	_box("plaster", o + Vector3(0, 1.85, -0.15), Vector3(2.9, 0.42, 1.0), Basis(), CLOTH[2], "planks")
+	_box("plaster", o + Vector3(0, 2.28, -0.13), Vector3(2.96, 0.06, 1.03), Basis(), GILT, "plaster")
+	_box("plaster", o + Vector3(0, 2.7, -0.3), Vector3(1.8, 0.4, 0.7), Basis(), CLOTH[3], "planks")
+	_box("plaster", o + Vector3(0, 3.12, -0.28), Vector3(1.86, 0.06, 0.73), Basis(), GILT, "plaster")
+	for i in 9:  # 단 앞의 둥근 장식
+		_disc("plaster", o + Vector3(-2.5 + 5.0 * i / 8.0, 1.86, 0.87), 0.17, GILT if i % 2 == 0 else CLOTH[0], Vector3.UP, 10)
+	# 지평선에 걸린 해
+	var sun := o + Vector3(0, 4.7, -0.3)
+	for i in 24:
+		var a := TAU * i / 24.0
+		var d := Vector3.RIGHT * cos(a) + up * sin(a)
+		var t := Vector3.RIGHT * -sin(a) + up * cos(a)
+		var ln := 2.35 if i % 2 == 0 else 1.95
+		_tri("plaster", sun + d * 1.35 + t * 0.2, sun + d * 1.35 - t * 0.2, sun + d * ln, Vector3(0, 0.3, 1), GILT * 0.85, GILT * 0.85, GILT * 1.1)
+	_disc("plaster", sun + Vector3(0, 0, 0.05), 1.45, GILT * 0.72, up)
+	_disc("plaster", sun + Vector3(0, 0, 0.1), 1.25, GILT * 1.05, up)
+	for s: float in [-1.0, 1.0]:  # 감은 눈
+		for i in 6:
+			var a := PI * i / 6.0
+			var b := PI * (i + 1) / 6.0
+			var e := sun + Vector3(0.45 * s, 0, 0.16) + up * 0.18
+			_quad1("planks", e + Vector3(cos(a) * 0.26, 0, 0) - up * sin(a) * 0.16, e + Vector3(cos(b) * 0.26, 0, 0) - up * sin(b) * 0.16, e + Vector3(cos(b) * 0.2, 0, 0) - up * sin(b) * 0.09, e + Vector3(cos(a) * 0.2, 0, 0) - up * sin(a) * 0.09, Vector3(0, 0, 1), Color(0.3, 0.2, 0.12))
+	_box("planks", sun - up * 0.5 + Vector3(0, 0, 0.17), Vector3(0.26, 0.035, 0.02), Basis(), Color(0.3, 0.2, 0.12), "planks")
+	for i in 14:  # 해 아래의 지평선(종이 물결)
+		var x := -1.7 + 3.4 * i / 13.0
+		_box("plaster", o + Vector3(x, 3.42 + 0.1 * (i % 2), 0.05 + 0.03 * (i % 3)), Vector3(0.2, 0.3, 0.04), Basis(Vector3(0, 0, 1), 0.2 * (1 if i % 2 else -1)), CLOTH[2] * (0.8 + 0.14 * (i % 3)), "plaster")
+	for s: float in [-1.0, 1.0]:  # 네 귀퉁이 장대와 깃발 줄
+		_cyl("planks", o + Vector3(3.6 * s, 1.4, 0.95), 0.07, 3.0, 6, 0.8)
+		_box("plaster", o + Vector3(3.6 * s, 4.45, 0.95), Vector3(0.12, 0.12, 0.12), Basis(Vector3(0, 0, 1), PI / 4.0), GILT, "plaster")
+		_garland(o + Vector3(3.6 * s, 4.3, 0.95), o + Vector3(1.3 * s, 5.2, 0.0), 0.5, 7)
+
+
+func _garland(a: Vector3, b: Vector3, sag: float, n: int) -> void:
+	var pt := func(t: float) -> Vector3: return a.lerp(b, t) - Vector3(0, sag * 4.0 * t * (1.0 - t), 0)
+	var ax := (b - a).normalized()
+	for i in n:
+		var p0: Vector3 = pt.call(float(i) / n)
+		var p1: Vector3 = pt.call(float(i + 1) / n)
+		_quad1("planks", p0, p1, p1 - Vector3(0, 0.05, 0), p0 - Vector3(0, 0.05, 0), Vector3(0, 0.3, 1), Color.WHITE * 0.5)
+		var m := p0.lerp(p1, 0.5)
+		var w := minf(0.3, p0.distance_to(p1) * 0.42)
+		var c: Color = CLOTH[i % CLOTH.size()]
+		_tri("plaster", m - ax * w - Vector3(0, 0.04, 0), m + ax * w - Vector3(0, 0.04, 0), m + Vector3(0.05, -0.62, 0.08), Vector3(0, 0.3, 1), c, c, c * 0.82)
+
+
+func _p_garland(p: Dictionary) -> void:
+	var a := Vector3(float(p["x0"]), float(p["y"]), float(p["z0"]))
+	var b := Vector3(float(p["x1"]), float(p.get("y1", p["y"])), float(p["z1"]))
+	_garland(a, b, float(p.get("sag", 1.0)), maxi(4, roundi(a.distance_to(b) / 0.95)))
+
+
+func _p_balustrade(p: Dictionary) -> void:
+	var x0 := float(p["x0"])
+	var x1 := float(p["x1"])
+	var z := float(p["z"])
+	var y := float(p.get("y", 2.0))
+	_box("carved", Vector3((x0 + x1) * 0.5, y + 0.62, z), Vector3((x1 - x0) * 0.5, 0.07, 0.13), Basis(), Color.WHITE, "block_top")
+	_box("carved", Vector3((x0 + x1) * 0.5, y + 0.06, z), Vector3((x1 - x0) * 0.5, 0.06, 0.12), Basis(), Color.WHITE * 0.85, "block_top")
+	var n := maxi(2, roundi((x1 - x0) / 0.38))
+	for i in n:
+		_cyl("carved", Vector3(lerpf(x0, x1, (i + 0.5) / n), y + 0.1, z), 0.07, 0.48, 6, 0.8)
+	for x: float in [x0, x1]:
+		_box("carved", Vector3(x, y + 0.42, z), Vector3(0.2, 0.42, 0.2), Basis(), Color.WHITE, "block_top")
+		_box("carved", Vector3(x, y + 0.92, z), Vector3(0.13, 0.1, 0.13), Basis(Vector3.UP, PI / 4.0), Color.WHITE * 1.05, "block_top")
+
+
+## 다리 남쪽 면: 어두운 홍예 구멍 + 돌 고리
+func _p_arches(p: Dictionary) -> void:
+	var cx := (float(p["x0"]) + float(p["x1"])) * 0.5
+	var r := (float(p["x1"]) - float(p["x0"])) * 0.5 - 0.15
+	var z := float(p["z"]) + 0.05
+	var bot := float(p.get("bot", 0.0))
+	var hgt := float(p["top"]) - 0.32 - bot
+	var n := 16
+	for i in n:
+		var a := PI * i / n
+		var b := PI * (i + 1) / n
+		var f := func(t: float, k: float) -> Vector3: return Vector3(cx + cos(t) * r * k, bot + sin(t) * hgt * (k + (k - 1.0) * 0.6), z)
+		_tri("void", Vector3(cx, bot, z), f.call(a, 1.0), f.call(b, 1.0), Vector3(0, 0, 1), Color.WHITE, Color.WHITE, Color.WHITE)
+		_quad1("carved", f.call(a, 1.0) + Vector3(0, 0, 0.04), f.call(b, 1.0) + Vector3(0, 0, 0.04), f.call(b, 1.13) + Vector3(0, 0, 0.04), f.call(a, 1.13) + Vector3(0, 0, 0.04), Vector3(0, 0, 1), Color.WHITE * (0.95 if i % 2 else 1.08))
+
+
+## 해시계 광장: 탑 발치에서 부챗살로 뻗은 시각 눈금과 둥근 테
+func _p_hours(p: Dictionary) -> void:
+	var o := Vector3(float(p["x"]), float(p["y"]) + 0.045, float(p["z"]))
+	var r := float(p["r"])
+	var n := int(p.get("n", 12))
+	var dk := Color(0.42, 0.42, 0.46)
+	for i in range(n + 1):
+		var a := PI * i / n
+		var d := Vector3(cos(a), 0, sin(a))
+		var t := Vector3(-d.z, 0, d.x)
+		var w := 0.16 if i % 3 == 0 else 0.08
+		_quad1("carved", o + d * 4.0 - t * w, o + d * 4.0 + t * w, o + d * r + t * w, o + d * r - t * w, Vector3.UP, dk)
+		if i % 3 == 0:
+			_quad1("carved", o + d * (r - 1.2) - t * 0.55, o + d * (r - 1.2) + t * 0.55, o + d * (r + 0.5) , o + d * (r + 0.5), Vector3.UP, GILT * 0.8)
+	for q: Array in [[r * 0.5, 0.1], [r - 1.6, 0.14], [r, 0.22]]:
+		var m := 72
+		for i in m:
+			var a := PI * i / m
+			var b := PI * (i + 1) / m
+			var d0 := Vector3(cos(a), 0, sin(a))
+			var d1 := Vector3(cos(b), 0, sin(b))
+			_quad1("carved", o + d0 * (float(q[0]) - float(q[1])), o + d1 * (float(q[0]) - float(q[1])), o + d1 * (float(q[0]) + float(q[1])), o + d0 * (float(q[0]) + float(q[1])), Vector3.UP, dk)

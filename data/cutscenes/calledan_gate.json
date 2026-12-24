@@ -1,0 +1,14 @@
+{
+ "schema": "cutscene_v1",
+ "id": "calledan_gate",
+ "map": "calledan",
+ "on": {"zone": "gate_square"},
+ "requires": ["!gate_open", "!lamplighter_remembers"],
+ "steps": [
+  {"cam": [116, 68], "zoom": 1.0, "sec": 0.8, "light": {"exposure": 0.72, "tint": [0.82, 0.92, 1.16]}, "text": {"ko": "광장 바닥이 통째로 해시계다. 바늘은 탑이고, 그림자는 움직이지 않는다.", "en": "The whole square is a sundial. The tower is its needle, and the shadow does not move."}},
+  {"cam": [133, 76], "zoom": 0.5, "sec": 3.4},
+  {"cam": [133, 65], "zoom": 1.0, "sec": 2.4, "sfx": "amb_dread", "text": {"ko": "등지기 하나가 꺼진 등 앞에 서 있다. 그의 등에만 불이 있다.", "en": "A lamplighter stands before the dead lamps. His is the only one burning."}},
+  {"cam": [133, 54], "zoom": 0.5, "sec": 2.6, "title": {"ko": "해시계 광장", "en": "The Gnomon Square"}, "sub": {"ko": "꺼진 등 일곱", "en": "Seven Dead Lamps"}}
+ ],
+ "source": "original"
+}

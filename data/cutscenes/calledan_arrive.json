@@ -1,0 +1,15 @@
+{
+ "schema": "cutscene_v1",
+ "id": "calledan_arrive",
+ "map": "calledan",
+ "on": {"arrive": true},
+ "steps": [
+  {"cam": [30, 130], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.5},
+  {"fade": 0, "fade_sec": 1.2, "cam": [30, 129], "sec": 1.6, "sfx": "door_open", "shake": 0.18, "text": {"ko": "성문이 등 뒤에서 닫힌다. 문을 닫은 사람은 없다.", "en": "The gate closes behind you. No one closed it."}},
+  {"cam": [30, 104], "zoom": 0.5, "sec": 3.6, "text": {"ko": "종이 등이 줄에서 떨어지다 말고 하늘에 걸려 있다.", "en": "Paper lanterns hang in the sky, stopped partway through their fall."}},
+  {"cam": [31, 64], "zoom": 0.5, "sec": 4.4, "title": {"ko": "칼레단", "en": "Calledan"}, "sub": {"ko": "축제의 날, 열다섯 해째", "en": "Festival Day, the Fifteenth Year"}},
+  {"cam": [31, 58], "zoom": 1.0, "sec": 1.4, "wait": 2.4},
+  {"cam": "party", "zoom": 1.0, "sec": 1.6}
+ ],
+ "source": "original"
+}

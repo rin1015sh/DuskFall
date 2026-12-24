@@ -78,12 +78,12 @@ static func _open_story_doors(grid: Node, map: Dictionary) -> Dictionary:
 	var ids := {}
 	for fe: Dictionary in map.get("flag_effects", []):
 		for e: Dictionary in fe.get("effects", []):
-			if str(e.get("type", "")) == "unlock":
-				ids[str(e.get("object", ""))] = true
+			if str(e.get("type", "")) in ["unlock", "break"]:  # break = 이야기로 치워지는 돌더미(칼레단 서쪽 망루)
+				ids[str(e.get("object", ""))] = str(e["type"])
 	var out := {}
 	for c: Vector2i in grid.objects.keys():
 		var obj: Dictionary = grid.objects[c]
-		if ids.has(str(obj.get("id", ""))) and bool(obj.get("lock", {}).get("locked", false)):
+		if ids.has(str(obj.get("id", ""))) and (ids[str(obj["id"])] == "break" or bool(obj.get("lock", {}).get("locked", false))):
 			out[c] = obj
 			var o2 := obj.duplicate(true)
 			o2["blocks_movement"] = false

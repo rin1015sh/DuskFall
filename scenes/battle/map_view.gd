@@ -28,7 +28,7 @@ const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const RUIN_SHADER := preload("res://scenes/battle/ruin_terrain.gdshader")
 const VoidSky := preload("res://scenes/battle/void_sky.gd")
-const SetPieces := preload("res://scenes/battle/set_pieces.gd")
+const SetPieces := preload("res://scenes/battle/city_pieces.gd")
 const RuinCrags := preload("res://scenes/battle/ruin_crags.gd")
 const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
