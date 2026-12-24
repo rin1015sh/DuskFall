@@ -184,6 +184,13 @@
 - 티끌 종류 `petal`(map_air), 유적 조각 `seat`(돌 의자)·`pergola`(덩굴 시렁, ruin_props). 문 기둥처럼 벽 칸에 걸치는 조각은 `y`를 적는다 — 안 적으면 벽 윗면에 선다.
 - 석상으로 쓰는 인형: `look.carved: true` = 밑옷·기본 신까지 돌 빛(doll_gear). 다른 인형에는 영향 없음.
 
+## 꼭대기 하늘·들어갈 수 없는 집·에필로그 (2026-12-24)
+
+- 하늘 판(sky_stage.gd): `art.sky [{rect: 층 구역, at: 집 왼위 칸, h: 바닥 높이, sun, sun_r, horizon}]`. 위층 화면 둘레를 채우는 배경 카메라(pixel_view.set_backdrop)만 보는 판이라 그 층에 섰을 때만 보인다. 빛 판 뒤에 그려 어두워지지 않는다.
+- 들어갈 수 없는 집: `art.buildings`의 `closed: true` — 지붕이 열리지 않고 안을 짓지 않는다(도시를 채우는 집).
+- 집은 8층까지(map_buildings GROUPS up1~up7).
+- 에필로그 그림: 하늘 epilogue_sky.gdshader(해 높이·밤·재·표식) + 앞 풍경 epilogue_land.gd(윤곽 15종, 코드로 그림). 새 풍경은 `_이름()` 함수와 스키마 `land` 목록에 더한다.
+
 ## 먹선 화풍 (2026-12-23 — 맵 `art.look: "ink"`, 지금은 모든 맵. 새 맵도 꼭 넣는다 — tests/test_web_floor.gd가 검사)
 - 바닥 거미줄(web_floor.gd): 표면 `web` 칸 전체를 그물 하나(MapView 자식 `web_floor`)로 덮고 무늬는 세계 자리로 이어진다. 이웃이 빈 변은 정점 알파로 성기게. 거미줄 칸이 바뀔 때만 다시 짠다(map_surfaces → sync).
 

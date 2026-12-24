@@ -62,6 +62,8 @@ const TEXT := {
 	"fled": {"ko": "빠져나왔다", "en": "You got away"},
 	"victory": {"ko": "승리", "en": "Victory"},
 	"defeat": {"ko": "패배 — 게임 오버", "en": "Defeat — Game Over"},
+	"epilogue_next": {"ko": "계속", "en": "Continue"},
+	"epilogue_end": {"ko": "끝 — 처음 화면으로", "en": "The End — Main Menu"},
 	"defeat_title": {"ko": "패배", "en": "Defeat"},
 	"defeat_sub": {"ko": "일행이 모두 쓰러졌다.", "en": "Your whole party has fallen."},
 	"defeat_load": {"ko": "마지막 저장 불러오기", "en": "Load Last Save"},

@@ -2,6 +2,15 @@
   "schema": "dialogue_v1",
   "id": "sayra_last",
   "note_ko": "[C-사이라-3] 해시계탑 꼭대기 — sayra_took_oath + act3_claimed_seat일 때 사이라가 활을 겨눔(엔진: 조건부 대화 시작). 내려놓기(sayra_lowered_bow) / 싸움(sayra_fought_last).",
+  "on_flags": {
+    "map": "gnomon",
+    "requires": [
+      "act3_claimed_seat",
+      "sayra_took_oath",
+      "sayra_in_party"
+    ],
+    "priority": 20
+  },
   "speaker": {
     "ko": "사이라 벨",
     "en": "Sayra Bell"
@@ -81,7 +90,12 @@
           "flag": "sayra_fought_last"
         },
         {
-          "type": "hostile"
+          "type": "leave_party",
+          "who": "sayra"
+        },
+        {
+          "type": "hostile",
+          "faction": "top_sayra"
         }
       ],
       "end": true

@@ -2,6 +2,15 @@
   "schema": "dialogue_v1",
   "id": "bruna_bell",
   "note_ko": "[C-브루나-3] 해시계탑 꼭대기, 마지막 종 직전. 브루나가 종을 칠지(bruna_rang_bell / bruna_silenced_bell).",
+  "on_flags": {
+    "map": "gnomon",
+    "requires": [
+      "act3_vesperon_fell|act3_vesperon_yielded|act3_sided_with_vesperon|act3_claimed_seat",
+      "bruna_in_party"
+    ],
+    "priority": 30,
+    "npc": "bruna"
+  },
   "speaker": {
     "ko": "브루나 오스케",
     "en": "Bruna Oske"

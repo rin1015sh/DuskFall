@@ -1,0 +1,71 @@
+{
+ "schema": "dialogue_v1",
+ "id": "calledan_odric",
+ "note_ko": "[3-06] 정문 광장의 오드릭 바르탄 — 점등인과 이야기하기 전·뒤.",
+ "speaker": {
+  "ko": "오드릭 바르탄",
+  "en": "Odric Vartan"
+ },
+ "attitude": "indifferent",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "땅이 매일 한 마지기씩 사라진다. 이천 명이 그 위에 산다. 열을 주면 이천이 산다. 나는 15년 동안 그 셈을 했다. 틀렸다고 말하려거든 다른 셈을 가져와라.",
+    "en": "The land shrinks by a field a day. Two thousand live on it. Give ten, and two thousand live. I've done that sum for fifteen years. If you mean to tell me it's wrong, bring me another."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "레오닉이 다른 셈을 가져왔어요.",
+      "en": "Leonic brought you another."
+     },
+     "requires": [
+      "leonic_opened_land"
+     ],
+     "goto": "opened"
+    },
+    {
+     "text": {
+      "ko": "그 열 명에게도 물어봤어요?",
+      "en": "Did you ask the ten?"
+     },
+     "goto": "ten"
+    },
+    {
+     "text": {
+      "ko": "(물러난다)",
+      "en": "(Step away)"
+     },
+     "goto": "bye"
+    }
+   ]
+  },
+  {
+   "id": "opened",
+   "text": {
+    "ko": "(빈 사슬을 내려다본다) 그래. 이천 열 명을 다 세더군. 나는 한 번도 그렇게 세어 본 적이 없다.",
+    "en": "(He looks down at the empty chain.) Yes. She counted all two thousand and ten. I never once counted that way."
+   },
+   "end": true
+  },
+  {
+   "id": "ten",
+   "text": {
+    "ko": "(한참 말이 없다) 셋째 줄 여자는 이름이 하나다. 딸이 둘. 묻지 않았다. 물으면 못 데려올 테니까.",
+    "en": "(A long silence.) The woman in the third row is called Hana. Two daughters. I didn't ask. If I had, I couldn't have brought her."
+   },
+   "end": true
+  },
+  {
+   "id": "bye",
+   "text": {
+    "ko": "문이 열리면 비켜 서라. 셈은 내가 치른다.",
+    "en": "When the gate opens, stand aside. I'll settle the account."
+   },
+   "end": true
+  }
+ ]
+}

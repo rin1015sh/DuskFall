@@ -1,0 +1,22 @@
+{
+ "schema": "dialogue_v1",
+ "id": "calledan_ally_knight",
+ "note_ko": "act3_with_ashcloak — 정문 광장에 선 재망토 기사.",
+ "speaker": {
+  "ko": "재망토 기사",
+  "en": "Ashcloak Knight"
+ },
+ "attitude": "indifferent",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "등불은 우리가 붙잡는다. 너희는 문만 봐라. …카스가 이 자리에 섰어도 그렇게 말했을 거다.",
+    "en": "We'll hold the lamp. You mind the door. ...Kas would have said the same, standing here."
+   },
+   "end": true
+  }
+ ]
+}

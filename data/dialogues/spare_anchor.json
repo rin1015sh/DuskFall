@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "spare_anchor",
   "note_ko": "[3-08] 해시계탑 5층 '닻의 방' — 넷째~일곱째 닻이 무너지는 중. 베스페론의 목소리: 예비 닻 하나면 시간을 번다(B3-2).",
+  "on_enter": {
+    "map": "gnomon",
+    "zone": "anchor_chamber",
+    "requires": [
+      "!anchors_given",
+      "!anchors_left"
+    ]
+  },
   "speaker": {
     "ko": "베스페론의 목소리",
     "en": "Vesperon's Voice"

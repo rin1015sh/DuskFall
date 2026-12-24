@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "last_bell",
   "note_ko": "[3-13] 마지막 종 — 결말 판정(B3-4). 고른 선택지 하나가 결말 플래그 하나를 켠다.",
+  "on_flags": {
+    "map": "gnomon",
+    "requires": [
+      "act3_vesperon_fell|act3_vesperon_yielded|act3_sided_with_vesperon|act3_claimed_seat"
+    ],
+    "priority": 10
+  },
   "speaker": {
     "ko": "마지막 종",
     "en": "The Last Bell"

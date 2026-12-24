@@ -1,7 +1,7 @@
 {
   "schema": "dialogue_v1",
   "id": "calledan_factions",
-  "note_ko": "[3-03] 칼레단 축제 광장 — 재망토·저녁의 집·황혼 물든 천문원이 해시계탑을 두고 맞섬. B3-1: 누구와 손잡나.",
+  "note_ko": "[3-03] 칼레단 축제 광장 — 재망토·저녁의 집·황혼 물든 천문원이 해시계탑을 두고 맞섬. B3-1: 누구와 손잡나. 2026-12-24: 혼자면 은신 15·운동 14로 빠져나가거나(square_passed) 길이 막힘(square_blocked → ca_square, 구역 밖으로 나가면 끝). 카스 한마디는 일곱째 닻을 끊었을 때만.",
   "on_enter": {
     "map": "calledan",
     "zone": "square"
@@ -28,9 +28,22 @@
           },
           "requires": [
             "ashcloak_allied",
-            "!dead_marok"
+            "!dead_marok",
+            "!seventh_anchor_cut"
           ],
           "goto": "ashcloak"
+        },
+        {
+          "text": {
+            "ko": "(마로크에게) 약속대로 왔어요.",
+            "en": "(To Marok) We came, as promised."
+          },
+          "requires": [
+            "ashcloak_allied",
+            "!dead_marok",
+            "seventh_anchor_cut"
+          ],
+          "goto": "ashcloak_cut"
         },
         {
           "text": {
@@ -82,6 +95,7 @@
             "en": "[Insight] The mages repeat the same words. Find Osrel."
           },
           "requires": [
+            "isern_in_party",
             "isern_memory_restored",
             "!dead_osrel"
           ],
@@ -99,8 +113,22 @@
     {
       "id": "ashcloak",
       "text": {
-        "ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라. (`seventh_anchor_cut`이면 낮게) …카스 일은 고맙다. 아직 말 못 했지.",
-        "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up. (If Kas was cut, quietly) ...Thank you, for Kas. I never said it."
+        "ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라.",
+        "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "act3_with_ashcloak"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "ashcloak_cut",
+      "text": {
+        "ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라. (낮게) …카스 일은 고맙다. 아직 말 못 했지.",
+        "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up. (Quietly.) ...Thank you, for Kas. I never said it."
       },
       "effects": [
         {
@@ -187,13 +215,89 @@
     {
       "id": "alone",
       "text": {
-        "ko": "(세 무리가 다시 서로를 겨눈다. 당신들은 그 사이로 빠져나간다. 정문은 닫혀 있다 — 점등인이 지킨다. 아니면 하수로.)",
-        "en": "(The three groups turn back on each other. You slip between them. The gate is shut — the Lamplighter guards it. Or there are the sewers.)"
+        "ko": "(세 무리가 다시 서로를 겨눈다. 정문은 점등인이 지킨다. 아니면 남쪽 물 관리청 아래 하수로. 어느 쪽이든 먼저 이 광장을 벗어나야 한다. 길을 막으려는 이들이 벌써 이쪽으로 걸어온다.)",
+        "en": "(The three sides level their weapons at each other again. The Lamplighter guards the main gate. Or there are the sewers, under the Water Office to the south. Either way, you must first leave this square, and some of them are already walking over to block your path.)"
       },
       "effects": [
         {
           "type": "set_flag",
           "flag": "act3_alone"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "[은신] 세 무리가 서로 노려보는 틈으로 빠져나간다.",
+            "en": "[Stealth] Slip away while they glare at one another."
+          },
+          "check": {
+            "ability": "dex",
+            "skill": "stealth",
+            "dc": 15
+          },
+          "success": "slipped",
+          "fail": "blocked"
+        },
+        {
+          "text": {
+            "ko": "[운동] 이름의 발코니로 기어올라 지붕 쪽으로 넘어간다.",
+            "en": "[Athletics] Climb the Balcony of Names and cross by the roofs."
+          },
+          "check": {
+            "ability": "str",
+            "skill": "athletics",
+            "dc": 14
+          },
+          "success": "climbed",
+          "fail": "blocked"
+        },
+        {
+          "text": {
+            "ko": "(막아서는 이들에게 똑바로 걸어간다)",
+            "en": "(Walk straight at those in the way)"
+          },
+          "goto": "blocked"
+        }
+      ]
+    },
+    {
+      "id": "slipped",
+      "text": {
+        "ko": "(누구도 먼저 눈을 떼지 않는다. 당신들이 지나간 것은 나중에야 알 것이다.)",
+        "en": "(No one dares look away first. They will only notice later that you have gone.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "square_passed"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "climbed",
+      "text": {
+        "ko": "(왕이 140년 동안 짚었던 난간을 짚고 올라선다. 아래에서 세 무리가 당신들이 서 있던 자리를 두고 다툰다.)",
+        "en": "(You haul yourself up by the rail the King gripped for a hundred and forty years. Below, the three sides quarrel over the place where you stood.)"
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "square_passed"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "blocked",
+      "text": {
+        "ko": "(그들이 길을 막는다.) 해시계탑에 손대게 둘 수 없다.",
+        "en": "(They bar the way.) We can't let you touch the Gnomon."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "square_blocked"
         }
       ],
       "end": true

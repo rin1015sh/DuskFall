@@ -88,6 +88,8 @@ static func cond_met(world: Dictionary, cond: Dictionary) -> bool:
 			if not cond_met(world, c2):
 				return false
 		return true  # 모두(농가와 거미 숲을 다 정리 등)
+	if cond.has("any"):
+		return (cond["any"] as Array).any(func(c2: Dictionary) -> bool: return cond_met(world, c2))  # 하나라도(에필로그 — 2026-12-24)
 	if cond.has("not"):
 		return not cond_met(world, cond["not"])  # 2026-12-15: 사망·미선택 조건
 	if cond.has("flag"):

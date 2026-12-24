@@ -2,6 +2,13 @@
   "schema": "dialogue_v1",
   "id": "orso_mother",
   "note_ko": "[C-오르소-3] 칼레단 축제 거리. 굳은 어머니 — 흰 꽃을 던지려는 손, 다른 손에 쪽지. 반지를 가져가기(orso_took_ring) / 노래를 불러 주기(orso_sang_for_mother).",
+  "on_enter": {
+    "map": "calledan",
+    "zone": "orso_mother_spot",
+    "requires": [
+      "orso_in_party"
+    ]
+  },
   "speaker": {
     "ko": "오르소 케인",
     "en": "Orso Kane"

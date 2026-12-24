@@ -6,6 +6,7 @@ extends RefCounted
 ## 자리는 카메라 둘레 창 안에서 시간의 함수로 정해진다(노드 하나, MultiMesh 하나).
 
 const V := preload("res://scenes/battle/view3d.gd")
+const SkyStage := preload("res://scenes/battle/sky_stage.gd")
 const DOT := 1.0 / 32.0
 const WIN := Vector2(26.0, 20.0)  # 티끌이 도는 창(칸) — 카메라를 따라 바둑판처럼 이어진다
 const COUNT := 72
@@ -35,10 +36,12 @@ var _t := 0.0
 var _tick := -1
 var _at := Vector3.INF
 static var enabled := true
+var sky: RefCounted  # 높은 꼭대기 뒤 하늘(art.sky)
 
 
 func _init(host) -> void:
 	mv = host
+	sky = SkyStage.new(mv)
 	cfg = config(mv.map)
 	var pool: Array = cfg.get("motes", [])
 	var tot := 0.0
@@ -125,6 +128,7 @@ func _find_fires() -> void:
 
 ## focus = 카메라가 보는 땅 자리
 func update(delta: float, focus: Vector3) -> void:
+	sky.update(focus)
 	if not enabled or cfg.is_empty():
 		_mm.visible_instance_count = 0
 		return

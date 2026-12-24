@@ -1,0 +1,22 @@
+{
+ "schema": "dialogue_v1",
+ "id": "calledan_calm_mage",
+ "note_ko": "observatory_calmed — 같은 주문을 멈춘 천문원 마법사.",
+ "speaker": {
+  "ko": "황혼 물든 마법사",
+  "en": "Dusk-Stained Mage"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "…조용하군. 15년 만이오. 내 머릿속이. (빈 손을 내려다본다) 서고는 열려 있소. 이름의 책은 1층 독서대에 있소. 왕께서 마지막으로 놓고 가신 자리 그대로.",
+    "en": "...Quiet. For the first time in fifteen years. Inside my head. (He looks at his empty hands.) The archive is open. The Book of Names is on the stand, ground floor. Just where the King left it."
+   },
+   "end": true
+  }
+ ]
+}

@@ -229,16 +229,11 @@ func _apply(effects: Array) -> void:
 				# "faction": 상대가 아닌 무리(브루나와 부르는 노래에 눕는 사제들)
 				var fac := str(e.get("faction", npc.faction if npc != null else ""))
 				if npc != null or fac != "":
-					var xp := 0
-					for o: Node in world["grid"].creatures():
-						if (o == npc and not e.has("faction")) or (fac != "" and o.faction == fac):
-							if o.team == "enemy" and not o.get_meta("xp_given", false):
-								o.set_meta("xp_given", true)
-								xp += Progression.defeat_xp(world, o)
-							o.team = "neutral"
-							o.awareness.clear()
-					if xp > 0:
-						Progression.award(world, xp, "평화 해결")
+					pacify(world, fac, null if e.has("faction") else npc)
+			"weaken":
+				# 말로 힘을 깎는다(레오닉이 등불을 끈다 — 점등인 HP 절반, 2026-12-24)
+				if npc != null and not npc.dead:
+					npc.hp = maxi(1, mini(npc.hp, int(npc.hp_max * float(e.get("hp", 0.5)))))
 			"recruit":
 				if npc != null:
 					Progression.recruit(world, npc)
@@ -260,6 +255,20 @@ func _apply(effects: Array) -> void:
 				Progression.award(world, int(e["add"]), "대화")
 			"end":
 				finished = true
+
+
+## 세력 하나(와 상대)가 중립이 된다. 처치 경험치는 한 번(xp_given). 대화·장치(devices.gd)가 같이 쓴다.
+static func pacify(w: Dictionary, fac: String, who: Node = null) -> void:
+	var xp := 0
+	for o: Node in w["grid"].creatures():
+		if o == who or (fac != "" and o.faction == fac):
+			if o.team == "enemy" and not o.get_meta("xp_given", false):
+				o.set_meta("xp_given", true)
+				xp += Progression.defeat_xp(w, o)
+			o.team = "neutral"
+			o.awareness.clear()
+	if xp > 0:
+		Progression.award(w, xp, "평화 해결")
 
 
 func _has_all(tags: Array) -> bool:

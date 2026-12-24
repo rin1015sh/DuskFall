@@ -1,7 +1,7 @@
 {
   "schema": "dialogue_v1",
   "id": "calledan_threshold",
-  "note_ko": "[2-20] 칼레단 성문 — 3막 문턱. 되돌릴 수 없음 경고. 2026-12-22: calledan 맵이 생길 때까지 넘기 선택지는 calledan_open 플래그로 잠금(켜는 곳 없음 — 맵을 만들 때 이 조건을 빼고 travel 효과를 단다).",
+  "note_ko": "[2-20] 칼레단 성문 — 3막 문턱. 되돌릴 수 없음 경고. 2026-12-24: calledan 맵이 생겨 잠금(calledan_open)을 풀고 넘으면 travel. 점등인에게서 심지(knows_wick)를 듣기 전에는 닫혀 있다.",
   "on_enter": {
     "map": "amber_fields",
     "zone": "calledan_gate",
@@ -31,8 +31,7 @@
             "en": "Enter."
           },
           "requires": [
-            "knows_wick",
-            "calledan_open"
+            "knows_wick"
           ],
           "goto": "cross"
         },
@@ -42,8 +41,7 @@
             "en": "Push the gate."
           },
           "requires": [
-            "knows_wick",
-            "!calledan_open"
+            "!knows_wick"
           ],
           "goto": "shut"
         },
@@ -66,6 +64,11 @@
         {
           "type": "set_flag",
           "flag": "act3_started"
+        },
+        {
+          "type": "travel",
+          "to": "calledan",
+          "spawn": "calledan_entry"
         }
       ],
       "end": true

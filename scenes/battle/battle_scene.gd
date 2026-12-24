@@ -49,6 +49,8 @@ const SceneAim := preload("res://scenes/battle/scene_aim.gd")
 const SceneExplore := preload("res://scenes/battle/scene_explore.gd")
 const SceneDialog := preload("res://scenes/battle/scene_dialog.gd")
 const SceneHud := preload("res://scenes/battle/scene_hud.gd")
+const StoryNext := preload("res://scripts/rules/story_next.gd")
+const EpilogueScreen := preload("res://scenes/ui/epilogue_screen.gd")
 const SceneFlow := preload("res://scenes/battle/scene_flow.gd")
 var capture := SceneCapture.new(self)  # 캡처·연출 점검용 실행 인자(--cam·--do·--actor·--place·--shots).
 var aim_ui := SceneAim.new(self)  # 대상 미리보기 → 확정(BG3 대상 막대·확률 칩·미리보기 계산).
@@ -136,6 +138,7 @@ var _tick_acc := 0.0
 var follow := true
 ## 로그: 전투 중에는 보이고, 탐험 중에는 L 키로 켤 때만(BG3처럼 화면을 비움)
 var fade: CanvasLayer  # 화면 전환 페이드 + 지역 이름(scenes/ui/screen_fade.gd)
+var epilogue_win: CanvasLayer  # 에필로그 화면(결말 깃발이 서고 대화가 끝나면 — 캡처 --epilogue=<장 번호>)
 var defeat_win: Control  # 패배 화면(scenes/ui/defeat_screen.gd)
 var save_win: Control  # 저장·불러오기 창(scenes/ui/save_window.gd)
 var notify: Control  # 화면 알림(획득·경험치·레벨 업·일지·실패 이유 — scenes/ui/notify_feed.gd)
@@ -428,6 +431,13 @@ func _check_combat() -> void:
 			dialog_ui._open_shop(pu["shop"])
 		elif pu.has("respec") and is_instance_valid(pu["respec"]):
 			RespecFlow.open(self, world, pu["respec"], _refresh)
+	if epilogue_win != null:
+		return
+	if exploring and dlg == null and EpilogueScreen.Epilogue.due(world):
+		epilogue_win = EpilogueScreen.open(self, world, int(args.get("epilogue", "0")))
+		return
+	if exploring and dlg == null:
+		StoryNext.check(world)  # 이어지는 장면(on_flags — 해시계탑 꼭대기)
 	if exploring and world.has("pending_dialogue") and dlg == null and not world["turns"].in_combat:
 		var pd: Dictionary = world["pending_dialogue"]
 		world.erase("pending_dialogue")

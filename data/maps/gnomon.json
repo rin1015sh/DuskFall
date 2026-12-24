@@ -1,0 +1,1041 @@
+{
+ "schema": "map_v2",
+ "id": "gnomon",
+ "name": {"ko": "해시계탑", "en": "The Gnomon"},
+ "note_ko": "황혼낙하 3막 3~4절(10~12레벨) — 칼레단 정문 또는 하수로(지하)에서 들어온다. 앞뜰 → 1층 홀(망령 4 — 덧문 넷) → 2층 회랑(궁정 마법사 3 + 시종 골렘 — 왕명 패) → 3층 왕의 방 → 4층 예배당(브루나 갈래) → 5층 닻의 방 → 6층 계산의 방 → 마지막 계단(gnomon_threshold) → 꼭대기(베스페론 — 거울 넷). 왕과의 일이 끝나면 on_flags로 이렌 → 브루나 → 사이라 → 마지막 종이 이어지고, 결말 플래그가 서면 에필로그 화면. 전체 no_camp.",
+ "area_level": 11,
+ "size": [56, 50],
+ "seed": 3152,
+ "light": "dim",
+ "layers": [
+  {"type": "fill", "material": "stone", "floor": "floor_flag", "height": 2},
+  {"type": "region", "note_ko": "바깥", "points": [[0, 0], [56, 0], [56, 11], [0, 11]], "height": 2, "wobble": 0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "wall", "note_ko": "앞뜰 담", "points": [[26, 42], [14, 42], [14, 12], [40, 12], [40, 42], [28, 42]], "thick": 1, "material": "stone"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [55, 0], [55, 49], [0, 49], [0, 0]]},
+  {"type": "region", "note_ko": "앞뜰 벽돌길", "points": [[24, 30], [30, 30], [31, 42], [23, 42]], "height": 2, "wobble": 0.4, "material": "stone", "floor": "floor_brick", "edge": "none"},
+  {"type": "region", "note_ko": "앞뜰 잔디(서)", "points": [[16, 33], [21, 33], [21, 40], [16, 40]], "height": 2, "wobble": 0.6, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "앞뜰 잔디(동)", "points": [[34, 33], [39, 33], [39, 40], [34, 40]], "height": 2, "wobble": 0.6, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "flags", "note_ko": "탑 밖", "points": [[0, 0], [14, 0], [14, 50], [0, 50]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "탑 밖", "points": [[41, 0], [56, 0], [56, 50], [41, 50]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "탑 밖", "points": [[0, 0], [56, 0], [56, 12], [0, 12]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "탑 밖", "points": [[0, 43], [56, 43], [56, 50], [0, 50]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "탑에서는 긴 휴식을 못 한다", "points": [[0, 0], [56, 0], [56, 50], [0, 50]], "flags": ["no_camp"]}
+ ],
+ "houses": [
+  {
+   "id": "gnomon_tower",
+   "note_ko": "해시계탑 — 지하(하수로 출구) · 1층 홀(gn_floor1) · 2층 회랑(gn_floor2, 왕명 패) · 3층 왕의 방 · 4층 예배당(gn_floor4 — 브루나 갈래) · 5층 닻의 방 · 6층 계산의 방 · 꼭대기(top_vesperon)",
+   "at": [16, 13],
+   "base": 2,
+   "style": "keep",
+   "material": "stone",
+   "lit": true,
+   "roof": {"type": "flat", "key": "slate", "dome": [27.5, 20.5, 6.0, 9.0]},
+   "storeys": [
+    {
+     "level": 3,
+     "wall_h": 4.6,
+     "floor": "paver",
+     "name": {"ko": "해시계탑 1층 — 정문 홀", "en": "The Gnomon — The Great Hall"},
+     "rows": [
+      "#######################",
+      "#N...#...........#...U#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "###d##...........##d###",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "###########.###########"
+     ],
+     "zones": [{"id": "hall", "rect": [1, 7, 21, 7]}, {"id": "hall", "rect": [6, 1, 11, 6]}],
+     "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}, {"rect": [6, 1, 11, 7], "flags": ["shadow"]}, {"rect": [1, 7, 4, 5], "flags": ["shadow"]}, {"rect": [18, 7, 4, 5], "flags": ["shadow"]}],
+     "props": [
+      ["temple_column", "banner", 7, 8],
+      ["temple_column", "banner", 15, 8],
+      ["temple_column", "fluted", 7, 12],
+      ["temple_column", "fluted", 15, 12],
+      ["temple_column", "fluted", 7, 4],
+      ["temple_column", "fluted", 15, 4],
+      ["carpet", "red", 11, 14, "walk"],
+      ["carpet", "red", 11, 11, "walk"],
+      ["carpet", "red", 11, 8, "walk"],
+      ["statue_robed", "intact", 11, 2],
+      ["candelabra", "unlit", 9, 2],
+      ["candelabra", "unlit", 13, 2],
+      ["tapestry", "bands", 8, 1, "walk"],
+      ["tapestry", "bands", 14, 1, "walk"],
+      ["armor_stand", "armor", 2, 8],
+      ["armor_stand", "fallen", 20, 8],
+      ["armor_stand", "armor", 2, 14],
+      ["armor_stand", "armor", 20, 14],
+      ["bench", "base", 1, 4],
+      ["weapon_rack", "half", 4, 1],
+      ["crate", "intact", 20, 4],
+      ["barrel", "intact", 18, 1]
+     ],
+     "light_sources": [
+      {"id": "hall_door", "cell": [11, 14], "bright": 4, "dim": 3},
+      {"id": "hall_win_a", "cell": [8, 4], "bright": 4, "dim": 3, "off": true},
+      {"id": "hall_win_b", "cell": [14, 4], "bright": 4, "dim": 3, "off": true},
+      {"id": "hall_win_c", "cell": [3, 9], "bright": 3, "dim": 2, "off": true},
+      {"id": "hall_win_d", "cell": [20, 9], "bright": 3, "dim": 2, "off": true},
+      {"id": "hall_stair", "cell": [20, 3], "bright": 2, "dim": 2},
+      {"id": "hall_guard", "cell": [3, 3], "bright": 2, "dim": 2}
+     ],
+     "objects": [
+      {
+       "id": "hall_shutter_a",
+       "cell": [6, 1],
+       "material": "metal",
+       "hp": 15,
+       "ac": 15,
+       "blocks_movement": false,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+        "verb": {"ko": "창 덧문 열기", "en": "Open the window shutter"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"light": "hall_win_a"}]
+       }
+      },
+      {
+       "id": "hall_shutter_b",
+       "cell": [16, 1],
+       "material": "metal",
+       "hp": 15,
+       "ac": 15,
+       "blocks_movement": false,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+        "verb": {"ko": "창 덧문 열기", "en": "Open the window shutter"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"light": "hall_win_b"}]
+       }
+      },
+      {
+       "id": "hall_shutter_c",
+       "cell": [1, 9],
+       "material": "metal",
+       "hp": 15,
+       "ac": 15,
+       "blocks_movement": false,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+        "verb": {"ko": "창 덧문 열기", "en": "Open the window shutter"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"light": "hall_win_c"}]
+       }
+      },
+      {
+       "id": "hall_shutter_d",
+       "cell": [21, 9],
+       "material": "metal",
+       "hp": 15,
+       "ac": 15,
+       "blocks_movement": false,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+        "verb": {"ko": "창 덧문 열기", "en": "Open the window shutter"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"light": "hall_win_d"}]
+       }
+      },
+      {
+       "cell": [20, 5],
+       "id": "guard_crate",
+       "material": "wood",
+       "hp": 8,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "crate.intact",
+       "loot": {"potion_of_superior_healing": 2, "gold": 70, "arrow_of_many_targets": 3}
+      }
+     ],
+     "examines": [
+      {
+       "id": "hall_king",
+       "cell": [11, 3],
+       "ability": "int",
+       "skill": "history",
+       "dc": 10,
+       "name": {"ko": "왕의 상", "en": "The King's Statue"},
+       "success": {
+        "text": {
+         "ko": "책을 든 왕의 상. 받침에 해마다 새긴 금이 140개. 마지막 금 옆에 누가 손톱으로 썼다. 「이제 그만 새겨도 되겠지.」",
+         "en": "The King, holding a book. A hundred and forty notches in the base, one for each year. Beside the last, someone has scratched with a fingernail: \"We can stop carving now, surely.\""
+        }
+       },
+       "fail": {"text": {"ko": "책을 든 왕의 상. 받침에 금이 촘촘히 새겨져 있다.", "en": "The King, holding a book. The base is notched all over."}}
+      },
+      {
+       "id": "hall_roster",
+       "cell": [3, 5],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 8,
+       "name": {"ko": "경비 근무표", "en": "The Guard Roster"},
+       "success": {
+        "text": {"ko": "마지막 해넘이제 날의 근무표. 저녁 교대 칸에 이름 넷이 있다. 그 넷은 아직 교대하지 못했다.", "en": "The roster for the day of the last Great Sunset. Four names for the evening shift. Those four have never been relieved."}
+       },
+       "fail": {
+        "text": {"ko": "마지막 해넘이제 날의 근무표. 저녁 교대 칸에 이름 넷이 있다. 그 넷은 아직 교대하지 못했다.", "en": "The roster for the day of the last Great Sunset. Four names for the evening shift. Those four have never been relieved."}
+       }
+      }
+     ],
+     "spawns": [
+      {"id": "hall_wraith_0", "cell": [8, 6], "monster": "amber_wraith", "faction": "gn_hall", "facing": [0, 1]},
+      {"id": "hall_wraith_1", "cell": [14, 6], "monster": "amber_wraith", "faction": "gn_hall", "facing": [0, 1]},
+      {"id": "hall_wraith_2", "cell": [3, 10], "monster": "amber_wraith", "faction": "gn_hall", "facing": [0, 1]},
+      {"id": "hall_wraith_3", "cell": [19, 10], "monster": "amber_wraith", "faction": "gn_hall", "facing": [0, 1]}
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 4.0,
+     "floor": "paver",
+     "name": {"ko": "2층 — 왕궁 회랑", "en": "Second Floor — The Court Gallery"},
+     "rows": [
+      "#######################",
+      "#U...#...........#...N#",
+      "#....#...........#....#",
+      "#....d...........d....#",
+      "#....#...........#....#",
+      "######...........######",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#######################"
+     ],
+     "zones": [{"id": "gallery", "rect": [1, 6, 21, 10]}, {"id": "gallery", "rect": [6, 1, 11, 5]}],
+     "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}],
+     "props": [
+      ["carpet", "blue", 11, 3, "walk"],
+      ["carpet", "blue", 11, 13, "walk"],
+      ["temple_column", "clustered", 7, 8],
+      ["temple_column", "clustered", 15, 8],
+      ["temple_column", "clustered", 7, 12],
+      ["temple_column", "clustered", 15, 12],
+      ["painting", "portrait", 8, 1, "walk"],
+      ["painting", "landscape", 14, 1, "walk"],
+      ["display_cabinet", "curios", 2, 7],
+      ["display_cabinet", "curios", 20, 7],
+      ["bookshelf", "full", 2, 14],
+      ["armchair", "w", 20, 14],
+      ["candelabra", "lit", 9, 1],
+      ["candelabra", "lit", 13, 1],
+      ["bench", "base", 18, 4],
+      ["desk", "intact", 3, 3]
+     ],
+     "light_sources": [
+      {"id": "gal_a", "cell": [9, 2], "bright": 3, "dim": 3},
+      {"id": "gal_b", "cell": [13, 2], "bright": 3, "dim": 3},
+      {"id": "gal_c", "cell": [11, 11], "bright": 4, "dim": 3},
+      {"id": "gal_d", "cell": [3, 12], "bright": 3, "dim": 2},
+      {"id": "gal_e", "cell": [19, 12], "bright": 3, "dim": 2},
+      {"id": "gal_vest", "cell": [19, 3], "bright": 2, "dim": 2},
+      {"id": "gal_up", "cell": [3, 2], "bright": 2, "dim": 2}
+     ],
+     "figures": [
+      {"id": "chamberlain", "cell": [19, 3], "look": {"skin": "#c8a888", "hair": "#d8d4c8", "tunic": "#3a2a3a", "armor": "sunwarmed_robe"}, "facing": [-1, 0], "pose": ["idle", 0.0]},
+      {"id": "courtier_0", "cell": [2, 10], "look": {"skin": "#b88860", "hair": "#a07040", "tunic": "#d8d0c0", "armor": "sunwarmed_robe"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+      {"id": "courtier_1", "cell": [4, 14], "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#a84038", "armor": "sunwarmed_robe"}, "facing": [1, -1], "pose": ["cast_point", 0.3]},
+      {"id": "courtier_2", "cell": [20, 10], "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#d8d0c0", "armor": "sunwarmed_robe"}, "facing": [-1, 0], "pose": ["idle", 0.0]},
+      {"id": "courtier_3", "cell": [18, 14], "look": {"skin": "#c8a080", "hair": "#a07040", "tunic": "#a84038", "armor": "sunwarmed_robe"}, "facing": [-1, -1], "pose": ["idle", 0.0]},
+      {"id": "courtier_4", "cell": [7, 2], "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#8a5a3a", "armor": "sunwarmed_robe"}, "facing": [0, 1], "pose": ["idle", 0.0]},
+      {"id": "courtier_5", "cell": [15, 2], "look": {"skin": "#e0b898", "hair": "#4a3020", "tunic": "#c88a3a", "armor": "sunwarmed_robe"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
+      {
+       "id": "golem_rest",
+       "cell": [11, 8],
+       "look": {"skin": "#5a5c62", "hair": "#00000000", "skin_kind": "metal", "bare": true, "body_mul": {"shoulder": 1.3, "waist": 1.25, "depth": 1.3, "arm_r": 1.5, "leg_r": 1.4, "head_r": 0.8}},
+       "facing": [0, 1],
+       "pose": ["idle", 0.0],
+       "amber": false,
+       "size": 1.7,
+       "when": ["kings_order"]
+      }
+     ],
+     "objects": [{"cell": [3, 4], "id": "gal_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 90, "potion_of_superior_healing": 1}}],
+     "examines": [
+      {
+       "id": "chamberlain_ex",
+       "cell": [18, 3],
+       "ability": "wis",
+       "skill": "perception",
+       "dc": 8,
+       "name": {"ko": "굳은 시종장", "en": "The Frozen Chamberlain"},
+       "success": {
+        "text": {
+         "ko": "시종장이 계단 앞에 굳어 있다. 한 손에 쇠 패를 들었다. 「왕명」. 회랑의 쇠 골렘에게 보이면 길을 비키라는 표다. 손가락을 하나씩 펴서 패를 꺼냈다. 멀리서 쇳소리가 한 번 나고, 멎었다.",
+         "en": "The chamberlain stands frozen before the stair, an iron tablet in his hand: \"By Order of the King.\" Shown to the iron golem in the gallery, it means stand aside. You open his fingers one by one and take it. Somewhere ahead, metal groans once, and is still."
+        },
+        "unlock": ["kings_order"]
+       },
+       "fail": {"text": {"ko": "시종장이 손에 쇠 패를 꽉 쥐고 있다. 손가락이 펴지지 않는다.", "en": "The chamberlain grips an iron tablet. His fingers will not open."}}
+      },
+      {
+       "id": "gallery_painting",
+       "cell": [8, 2],
+       "ability": "int",
+       "skill": "history",
+       "dc": 10,
+       "name": {"ko": "왕실의 초상", "en": "The Royal Portrait"},
+       "success": {
+        "text": {
+         "ko": "왕과 왕비, 아이 셋, 손자. 왕만 빼고 모두 얼굴에 흰 꽃이 한 송이씩 붙어 있다. 꽃마다 날짜가 있다.",
+         "en": "The King and Queen, three children, a grandson. On every face but the King's, a white flower has been pinned. Each flower bears a date."
+        }
+       },
+       "fail": {
+        "text": {
+         "ko": "왕과 왕비, 아이 셋, 손자. 왕만 빼고 모두 얼굴에 흰 꽃이 한 송이씩 붙어 있다. 꽃마다 날짜가 있다.",
+         "en": "The King and Queen, three children, a grandson. On every face but the King's, a white flower has been pinned. Each flower bears a date."
+        }
+       }
+      }
+     ],
+     "spawns": [
+      {"id": "court_mage_0", "cell": [8, 10], "monster": "court_mage", "faction": "gn_gallery", "facing": [1, -1]},
+      {"id": "court_mage_1", "cell": [14, 10], "monster": "court_mage", "faction": "gn_gallery", "facing": [1, -1]},
+      {"id": "court_mage_2", "cell": [11, 4], "monster": "court_mage", "faction": "gn_gallery", "facing": [1, 0]},
+      {"id": "king_golem", "cell": [11, 8], "monster": "king_golem", "faction": "gn_gallery", "facing": [1, 0], "when": ["!kings_order"]}
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 3.8,
+     "floor": "floorboard",
+     "name": {"ko": "3층 — 왕의 방", "en": "Third Floor — The King's Rooms"},
+     "rows": [
+      "#######################",
+      "#........#.....#......#",
+      "#........#.....#......#",
+      "#........#.....#......#",
+      "#........#.....#......#",
+      "#........d.....#......#",
+      "#........#.....#......#",
+      "#........#.....#......#",
+      "#........#.....#......#",
+      "####d#####.....###d####",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#N...................U#",
+      "#.....................#",
+      "#######################"
+     ],
+     "zones": [{"id": "kings_rooms", "rect": [1, 1, 21, 15]}],
+     "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}],
+     "props": [
+      ["bed", "made", 3, 2],
+      ["nightstand", "candle", 5, 2],
+      ["carpet", "red", 4, 5, "walk"],
+      ["dresser", "closed", 7, 1],
+      ["armchair", "w", 7, 7],
+      ["bookshelf_tall", "full", 11, 1],
+      ["bookshelf_tall", "full_b", 12, 1],
+      ["bookshelf_tall", "half", 13, 1],
+      ["desk", "cluttered", 12, 5],
+      ["chair", "n", 12, 6],
+      ["bed", "bare", 17, 2],
+      ["bed", "bare", 20, 2],
+      ["chest", "closed", 18, 4],
+      ["carpet", "worn", 18, 6, "walk"],
+      ["carpet", "blue", 11, 12, "walk"],
+      ["candelabra", "lit", 10, 11],
+      ["candelabra", "lit", 14, 11],
+      ["tapestry", "worn", 3, 10, "walk"],
+      ["tapestry", "foliage", 18, 10, "walk"]
+     ],
+     "light_sources": [
+      {"id": "kr_a", "cell": [5, 3], "bright": 3, "dim": 2},
+      {"id": "kr_b", "cell": [12, 4], "bright": 3, "dim": 2},
+      {"id": "kr_c", "cell": [10, 11], "bright": 3, "dim": 3},
+      {"id": "kr_d", "cell": [14, 11], "bright": 3, "dim": 3},
+      {"id": "kr_e", "cell": [18, 5], "bright": 1, "dim": 3},
+      {"id": "kr_f", "cell": [3, 13], "bright": 2, "dim": 2},
+      {"id": "kr_g", "cell": [20, 13], "bright": 2, "dim": 2}
+     ],
+     "objects": [
+      {
+       "cell": [8, 3],
+       "id": "king_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 20, "key": "", "locked": true},
+       "loot": {"gold": 260, "potion_of_supreme_healing": 1, "elixir_of_heroism": 1, "spell_scroll_greater_restoration": 1}
+      }
+     ],
+     "examines": [
+      {
+       "id": "king_bed",
+       "cell": [4, 4],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "왕의 침대", "en": "The King's Bed"},
+       "success": {
+        "text": {
+         "ko": "이불에 접힌 자국이 그대로다. 15년 동안 아무도 눕지 않았다. 베개 옆에 여자 옷 한 벌이 개켜져 있다. 이건 매일 새로 개킨 자국이 있다.",
+         "en": "The blanket still holds its fold. No one has lain here in fifteen years. A woman's dress lies folded beside the pillow. That has been refolded every day."
+        }
+       },
+       "fail": {"text": {"ko": "이불에 접힌 자국이 그대로다. 아무도 눕지 않은 침대다.", "en": "The blanket still holds its fold. No one sleeps here."}}
+      },
+      {
+       "id": "king_desk",
+       "cell": [13, 6],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 12,
+       "name": {"ko": "왕의 책상", "en": "The King's Desk"},
+       "success": {
+        "text": {"ko": "편지 초안이 백 장 넘게 쌓여 있다. 모두 같은 첫 줄이다. 「백성들에게. 미안하다.」 그다음 줄은 없다.", "en": "More than a hundred drafts of a letter. Each has the same first line: \"To my people. I am sorry.\" None has a second."}
+       },
+       "fail": {"text": {"ko": "쓰다 만 편지가 쌓여 있다. 첫 줄 뒤가 모두 비었다.", "en": "A stack of unfinished letters. Everything after the first line is blank."}}
+      },
+      {
+       "id": "children_room",
+       "cell": [18, 5],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 8,
+       "name": {"ko": "아이들의 방", "en": "The Children's Room"},
+       "success": {"text": {"ko": "작은 침대 두 개. 벽에 키를 잰 금이 있다. 셋 다 같은 높이에서 멈췄다.", "en": "Two small beds. Heights are marked on the wall. All three stop at the same line."}},
+       "fail": {"text": {"ko": "작은 침대 두 개. 벽에 키를 잰 금이 있다. 셋 다 같은 높이에서 멈췄다.", "en": "Two small beds. Heights are marked on the wall. All three stop at the same line."}}
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 4.6,
+     "floor": "paver",
+     "name": {"ko": "4층 — 종 없는 예배당", "en": "Fourth Floor — The Chapel Without a Bell"},
+     "rows": [
+      "#######################",
+      "#U...#...........#...N#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "###d##...........##d###",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#######################"
+     ],
+     "zones": [{"id": "chapel", "rect": [1, 6, 21, 10]}, {"id": "chapel", "rect": [6, 1, 11, 5]}],
+     "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}],
+     "props": [
+      ["shrine_altar", "plain", 11, 3],
+      ["temple_bell", "frame", 13, 2],
+      ["rose_window", "glowing", 11, 1, "walk"],
+      ["pew", "facing_n", 8, 9],
+      ["pew", "facing_n", 14, 9],
+      ["pew", "facing_n", 8, 12],
+      ["pew", "facing_n", 14, 12],
+      ["carpet", "blue", 11, 7, "walk"],
+      ["carpet", "blue", 11, 11, "walk"],
+      ["temple_column", "fluted", 4, 8],
+      ["temple_column", "fluted", 18, 8],
+      ["temple_column", "fluted", 4, 13],
+      ["temple_column", "fluted", 18, 13],
+      ["candelabra", "unlit", 8, 3],
+      ["candelabra", "lit", 14, 4],
+      ["statue_robed", "weeping", 7, 2]
+     ],
+     "light_sources": [
+      {"id": "ch_rose", "cell": [11, 3], "bright": 5, "dim": 4},
+      {"id": "ch_a", "cell": [4, 11], "bright": 3, "dim": 3},
+      {"id": "ch_b", "cell": [18, 11], "bright": 3, "dim": 3},
+      {"id": "ch_st", "cell": [19, 3], "bright": 2, "dim": 2},
+      {"id": "ch_up", "cell": [3, 3], "bright": 2, "dim": 2}
+     ],
+     "objects": [{"cell": [2, 14], "id": "chapel_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_superior_healing": 2, "holy_water": 2}}],
+     "examines": [
+      {
+       "id": "no_bell",
+       "cell": [13, 4],
+       "ability": "int",
+       "skill": "religion",
+       "dc": 8,
+       "name": {"ko": "종이 걸려 있던 자리", "en": "Where the Bell Hung"},
+       "success": {
+        "text": {
+         "ko": "틀만 남았다. 놋쇠 판에 글이 있다. 「여기에 종을 걸지 말 것 — 왕명.」 판 뒷면에 작은 글씨로 누가 새겼다. 「그래도 매일 줄을 당겨 봅니다.」",
+         "en": "Only the frame remains. A brass plate reads: \"No bell shall be hung here, by Order of the King.\" On the back, someone has scratched small: \"I still pull the rope every day.\""
+        }
+       },
+       "fail": {"text": {"ko": "틀만 남았다. 놋쇠 판에 글이 있다. 「여기에 종을 걸지 말 것 — 왕명.」", "en": "Only the frame remains. A brass plate reads: \"No bell shall be hung here, by Order of the King.\""}}
+      }
+     ],
+     "spawns": [
+      {
+       "id": "high_priest_bruna",
+       "cell": [11, 6],
+       "monster": "high_priest_bruna",
+       "faction": "gn_chapel",
+       "facing": [0, 1],
+       "team": "neutral",
+       "dialogue": "bruna_high_priest",
+       "story_id": "bruna_foe",
+       "when": ["bruna_voice_embraced"]
+      },
+      {
+       "id": "chapel_brother_0",
+       "cell": [8, 6],
+       "monster": "priest",
+       "faction": "gn_chapel",
+       "facing": [0, 1],
+       "team": "neutral",
+       "name": {"ko": "저녁의 수사", "en": "Brother of Evening"},
+       "when": ["bruna_voice_embraced"]
+      },
+      {
+       "id": "chapel_brother_1",
+       "cell": [14, 6],
+       "monster": "priest",
+       "faction": "gn_chapel",
+       "facing": [0, 1],
+       "team": "neutral",
+       "name": {"ko": "저녁의 수사", "en": "Brother of Evening"},
+       "when": ["bruna_voice_embraced"]
+      },
+      {
+       "id": "chapel_brother_2",
+       "cell": [11, 9],
+       "monster": "priest",
+       "faction": "gn_chapel",
+       "facing": [0, 1],
+       "team": "neutral",
+       "name": {"ko": "저녁의 수사", "en": "Brother of Evening"},
+       "when": ["bruna_voice_embraced"]
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 4.0,
+     "floor": "paver",
+     "name": {"ko": "5층 — 닻의 방", "en": "Fifth Floor — The Chamber of Anchors"},
+     "rows": [
+      "#######################",
+      "#N...#...........#...U#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "###d##...........##d###",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#######################"
+     ],
+     "zones": [{"id": "anchor_chamber", "rect": [4, 6, 15, 10]}],
+     "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}],
+     "props": [
+      ["magic_circle", "a_blue", 11, 11, "walk"],
+      ["glow_rune", "a_blue", 11, 8, "walk"],
+      ["glow_rune", "b_blue", 11, 14, "walk"],
+      ["pillar_white", "glowing", 4, 8],
+      ["pillar_white", "glowing", 18, 8],
+      ["pillar_white", "cracked", 4, 14],
+      ["pillar_white", "broken", 18, 14],
+      ["rubble", "small", 17, 13, "walk"]
+     ],
+     "light_sources": [
+      {"id": "an_0", "cell": [7, 9], "bright": 3, "dim": 2},
+      {"id": "an_1", "cell": [15, 9], "bright": 3, "dim": 2},
+      {"id": "an_2", "cell": [7, 14], "bright": 3, "dim": 2},
+      {"id": "an_3", "cell": [15, 14], "bright": 3, "dim": 2},
+      {"id": "an_mid", "cell": [11, 11], "bright": 3, "dim": 3},
+      {"id": "an_dn", "cell": [3, 3], "bright": 2, "dim": 2},
+      {"id": "an_up", "cell": [19, 3], "bright": 2, "dim": 2}
+     ],
+     "figures": [
+      {"id": "anchor_man_0", "cell": [7, 9], "look": {"skin": "#d8a860", "hair": "#6a4a2a", "tunic": "#7a2f28", "armor": "sunwarmed_robe"}, "facing": [0, 1], "pose": ["idle", 0.0]},
+      {"id": "anchor_beam_0", "cell": [7, 9], "beam": true, "solid": false},
+      {"id": "anchor_man_1", "cell": [15, 9], "look": {"skin": "#e0b070", "hair": "#c8b898", "tunic": "#3a4a6a", "armor": "sunwarmed_robe", "body_type": "body_f"}, "facing": [0, 1], "pose": ["idle", 0.0]},
+      {"id": "anchor_beam_1", "cell": [15, 9], "beam": true, "solid": false},
+      {"id": "anchor_man_2", "cell": [7, 14], "look": {"skin": "#d8a860", "hair": "#3a2a1e", "tunic": "#5a7a4a", "armor": "sunwarmed_robe"}, "facing": [0, 1], "pose": ["idle", 0.0]},
+      {"id": "anchor_beam_2", "cell": [7, 14], "beam": true, "solid": false},
+      {"id": "anchor_man_3", "cell": [15, 14], "look": {"skin": "#e0b070", "hair": "#d8d4c8", "tunic": "#7a4a6a", "armor": "sunwarmed_robe"}, "facing": [0, 1], "pose": ["idle", 0.0]},
+      {"id": "anchor_beam_3", "cell": [15, 14], "beam": true, "solid": false},
+      {"id": "spare_beam", "cell": [11, 11], "beam": true, "solid": false, "when": ["anchors_given"]}
+     ],
+     "examines": [
+      {
+       "id": "anchor_names",
+       "cell": [11, 13],
+       "ability": "int",
+       "skill": "history",
+       "dc": 12,
+       "name": {"ko": "바닥의 이름들", "en": "The Names in the Floor"},
+       "success": {
+        "text": {
+         "ko": "원 둘레에 일곱 이름. 첫째 테반 루크. 일곱째 카스 엘스. 가운데 넷은 왕의 신하들이다. 이름마다 옆에 같은 글씨로 적혀 있다. 「자원함.」 하나에만 다르게 적혀 있다. 「내가 부탁함.」",
+         "en": "Seven names around the circle. The first, Teven Luk. The seventh, Kas Els. The four between were the King's own court. Beside each, in the same hand: \"Volunteered.\" Beside one alone: \"I asked.\""
+        }
+       },
+       "fail": {"text": {"ko": "원 둘레에 일곱 이름이 새겨져 있다. 닳아서 다 읽히지는 않는다.", "en": "Seven names are cut around the circle, too worn to read them all."}}
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 4.0,
+     "floor": "paver",
+     "name": {"ko": "6층 — 계산의 방", "en": "Sixth Floor — The Calculation Room"},
+     "rows": [
+      "#######################",
+      "#U...#...........#...N#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "#....#...........#....#",
+      "###d##...........##d###",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#######################"
+     ],
+     "zones": [{"id": "calc_chamber", "rect": [6, 6, 15, 10]}, {"id": "last_stair", "rect": [1, 1, 4, 4]}],
+     "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}],
+     "props": [
+      ["wall_rune", "off", 7, 1, "walk"],
+      ["wall_rune", "off_b", 9, 1, "walk"],
+      ["wall_rune", "blue", 11, 1, "walk"],
+      ["wall_rune", "off", 13, 1, "walk"],
+      ["wall_rune", "off_b", 15, 1, "walk"],
+      ["info_board", "wood", 8, 3],
+      ["info_board", "wood", 14, 3],
+      ["desk", "cluttered", 11, 5],
+      ["chair", "n", 11, 6],
+      ["scrolls", "open", 9, 7, "walk"],
+      ["papers", "a", 13, 8, "walk"],
+      ["papers", "b", 7, 10, "walk"],
+      ["papers", "a", 16, 12, "walk"],
+      ["bookshelf_tall", "full", 2, 7],
+      ["bookshelf_tall", "half", 3, 7],
+      ["lectern", "open", 18, 9],
+      ["great_mirror", "dormant", 20, 13],
+      ["rune_ring", "off", 11, 12, "walk"],
+      ["candelabra", "lit", 6, 6],
+      ["candelabra", "lit", 16, 6]
+     ],
+     "light_sources": [
+      {"id": "ca_a", "cell": [6, 6], "bright": 3, "dim": 3},
+      {"id": "ca_b", "cell": [16, 6], "bright": 3, "dim": 3},
+      {"id": "ca_c", "cell": [11, 12], "bright": 3, "dim": 3},
+      {"id": "ca_dn", "cell": [19, 3], "bright": 2, "dim": 2},
+      {"id": "ca_up", "cell": [3, 2], "bright": 4, "dim": 2}
+     ],
+     "examines": [
+      {
+       "id": "calc_wall",
+       "cell": [12, 2],
+       "ability": "int",
+       "skill": "arcana",
+       "dc": 14,
+       "name": {"ko": "벽의 계산식", "en": "The Calculation on the Wall"},
+       "success": {
+        "text": {
+         "ko": "일곱 점을 잇는 식. 답이 맞다. 한 군데도 틀리지 않았다. 맨 아래 작은 글씨. 「검산 — 마렌. 맞음. 근데 이거 사람 숫자야?」 대답은 없다.",
+         "en": "The figures that join the seven points. The answer is right. There is not one error. At the bottom, small: \"Checked by Maren. Correct. But are these numbers people?\" There is no reply."
+        }
+       },
+       "fail": {"text": {"ko": "벽 가득 계산식이다. 일곱 점을 잇는 것 같다.", "en": "A wall of figures. They seem to join seven points."}}
+      }
+     ],
+     "spawns": [
+      {
+       "id": "maren",
+       "cell": [11, 9],
+       "monster": "commoner",
+       "team": "neutral",
+       "name": {"ko": "마렌", "en": "Maren"},
+       "dialogue": "isern_maren",
+       "story_id": "maren",
+       "facing": [0, 1],
+       "when": ["!maren_freed"],
+       "look": {"skin": "#c89878", "hair": "#5a3a24", "tunic": "#3a6a6a", "hair_style": "hair_long", "weapon": ""}
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 1.0,
+     "floor": "paver",
+     "name": {"ko": "꼭대기 — 해시계 바늘 끝", "en": "The Top — The Needle's End"},
+     "rows": [
+      "#######################",
+      "#N....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#######################"
+     ],
+     "zones": [{"id": "gnomon_top", "rect": [1, 4, 21, 12]}],
+     "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}],
+     "props": [
+      ["plaza_monument", "sundial", 11, 8],
+      ["magic_circle", "c_chalk", 11, 11, "walk"],
+      ["pillar_white", "glowing", 2, 15],
+      ["pillar_white", "glowing", 20, 15],
+      ["rubble", "scatter", 3, 12, "walk"],
+      ["statue_robed", "weeping", 21, 2],
+      ["rune_ring", "gold", 11, 5, "walk"],
+      ["glow_rune", "a_blue", 7, 9, "walk"],
+      ["glow_rune", "b_blue", 15, 9, "walk"],
+      ["pillar_white", "broken", 2, 9],
+      ["pillar_white", "cracked", 20, 9],
+      ["pillar_white", "glowing", 7, 2],
+      ["pillar_white", "glowing", 15, 2],
+      ["rubble", "small", 19, 2, "walk"]
+     ],
+     "light_sources": [
+      {"id": "top_a", "cell": [4, 5], "bright": 4, "dim": 3},
+      {"id": "top_b", "cell": [18, 5], "bright": 4, "dim": 3},
+      {"id": "top_c", "cell": [4, 13], "bright": 4, "dim": 3},
+      {"id": "top_d", "cell": [18, 13], "bright": 4, "dim": 3},
+      {"id": "top_sun", "cell": [11, 2], "bright": 8, "dim": 6},
+      {"id": "top_stair", "cell": [2, 2], "bright": 2, "dim": 3}
+     ],
+     "objects": [
+      {
+       "id": "mirror_a",
+       "cell": [4, 5],
+       "material": "glass",
+       "hp": 40,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "great_mirror.active",
+       "lever": {
+        "on": false,
+        "once": true,
+        "requires": ["vesperon_fight"],
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 15},
+        "verb": {"ko": "거울 돌리기", "en": "Turn the mirror"},
+        "art_off": "great_mirror.active",
+        "art_on": "great_mirror.dormant",
+        "links": [
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"light": "top_a", "do": "off"},
+         {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+        ]
+       }
+      },
+      {
+       "id": "mirror_b",
+       "cell": [18, 5],
+       "material": "glass",
+       "hp": 40,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "great_mirror.active",
+       "lever": {
+        "on": false,
+        "once": true,
+        "requires": ["vesperon_fight"],
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 15},
+        "verb": {"ko": "거울 돌리기", "en": "Turn the mirror"},
+        "art_off": "great_mirror.active",
+        "art_on": "great_mirror.dormant",
+        "links": [
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"light": "top_b", "do": "off"},
+         {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+        ]
+       }
+      },
+      {
+       "id": "mirror_c",
+       "cell": [4, 13],
+       "material": "glass",
+       "hp": 40,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "great_mirror.active",
+       "lever": {
+        "on": false,
+        "once": true,
+        "requires": ["vesperon_fight"],
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 15},
+        "verb": {"ko": "거울 돌리기", "en": "Turn the mirror"},
+        "art_off": "great_mirror.active",
+        "art_on": "great_mirror.dormant",
+        "links": [
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"light": "top_c", "do": "off"},
+         {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+        ]
+       }
+      },
+      {
+       "id": "mirror_d",
+       "cell": [18, 13],
+       "material": "glass",
+       "hp": 40,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "great_mirror.active",
+       "lever": {
+        "on": false,
+        "once": true,
+        "requires": ["vesperon_fight"],
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 15},
+        "verb": {"ko": "거울 돌리기", "en": "Turn the mirror"},
+        "art_off": "great_mirror.active",
+        "art_on": "great_mirror.dormant",
+        "links": [
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"light": "top_d", "do": "off"},
+         {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+        ]
+       }
+      }
+     ],
+     "examines": [
+      {
+       "id": "top_sun_ex",
+       "cell": [11, 2],
+       "ability": "wis",
+       "skill": "perception",
+       "dc": 5,
+       "name": {"ko": "해", "en": "The Sun"},
+       "success": {
+        "text": {
+         "ko": "손을 뻗으면 닿을 것 같다. 뜨겁지 않다. 가까이서 보니 해의 가장자리가 떨리고 있다. 15년 동안 잡혀 있던 것이 떨고 있다.",
+         "en": "It looks close enough to touch. It is not hot. Up close, its edge is trembling. Something held for fifteen years is shaking."
+        }
+       },
+       "fail": {
+        "text": {
+         "ko": "손을 뻗으면 닿을 것 같다. 뜨겁지 않다. 가까이서 보니 해의 가장자리가 떨리고 있다. 15년 동안 잡혀 있던 것이 떨고 있다.",
+         "en": "It looks close enough to touch. It is not hot. Up close, its edge is trembling. Something held for fifteen years is shaking."
+        }
+       }
+      }
+     ],
+     "spawns": [
+      {
+       "id": "vesperon",
+       "cell": [11, 5],
+       "monster": "vesperon",
+       "faction": "gn_top",
+       "facing": [0, 1],
+       "team": "neutral",
+       "dialogue": "vesperon_last",
+       "story_id": "vesperon",
+       "light": {"bright": 2, "dim": 3}
+      },
+      {"id": "iren_foe", "cell": [14, 6], "monster": "iren_foe", "faction": "top_iren", "facing": [-1, 1], "story_id": "iren", "when": ["iren_fought_last"]},
+      {"id": "sayra_foe", "cell": [17, 4], "monster": "sayra_foe", "faction": "top_sayra", "facing": [-1, 1], "story_id": "sayra", "when": ["sayra_fought_last"]}
+     ]
+    }
+   ],
+   "cellar": {
+    "level": 3,
+    "wall_h": 3.0,
+    "floor": "paver",
+    "name": {"ko": "해시계탑 지하", "en": "Beneath the Gnomon"},
+    "rows": [
+     "#######################",
+     "#U......#.............#",
+     "#.......#.............#",
+     "#.......#.............#",
+     "#.......#.............#",
+     "#.......#.............#",
+     "#.......d.....###d#####",
+     "#.......#.............#",
+     "#.......#.............#",
+     "#.......#.............#",
+     "#.......#.............#",
+     "#.....................#",
+     "#.....................#",
+     "#.....................#",
+     "#.....................#",
+     "#.....................#",
+     "#######################"
+    ],
+    "zones": [{"id": "gnomon_cellar", "rect": [1, 1, 21, 15]}],
+    "flags": [{"rect": [0, 0, 23, 17], "flags": ["no_camp"]}],
+    "props": [
+     ["barrel", "stack", 2, 4],
+     ["crate", "stack", 3, 8],
+     ["wine_rack", "full", 10, 1],
+     ["barrel", "intact", 11, 1],
+     ["mushroom", "cluster_a", 19, 13, "walk"],
+     ["toadstool", "glow_a", 20, 10, "walk"],
+     ["drain_grate", "grate", 18, 12, "walk"],
+     ["candelabra", "unlit", 12, 4],
+     ["rubble", "small", 10, 12, "walk"],
+     ["sack", "pile", 6, 3],
+     ["bedroll", "used", 16, 2],
+     ["bedroll", "used", 19, 2]
+    ],
+    "light_sources": [
+     {"id": "ce_a", "cell": [3, 2], "bright": 2, "dim": 3},
+     {"id": "ce_b", "cell": [20, 12], "bright": 2, "dim": 3},
+     {"id": "ce_c", "cell": [11, 8], "bright": 1, "dim": 4},
+     {"id": "ce_d", "cell": [17, 3], "bright": 1, "dim": 3}
+    ],
+    "objects": [
+     {"cell": [20, 4], "id": "cellar_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_greater_healing": 2, "gold": 48, "supply_pack": 1}}
+    ],
+    "examines": [
+     {
+      "id": "cellar_beds",
+      "cell": [18, 3],
+      "ability": "wis",
+      "skill": "insight",
+      "dc": 8,
+      "name": {"ko": "누가 자던 자리", "en": "Where Someone Slept"},
+      "success": {
+       "text": {
+        "ko": "담요 두 장. 벽에 날을 센 금이 있다. 서른까지 세다가, 그 뒤로는 금 대신 해를 그렸다. 똑같은 해를 줄줄이.",
+        "en": "Two blankets. Someone kept count of the days on the wall. At thirty the marks stop, and after that they drew suns instead. The same sun, over and over."
+       }
+      },
+      "fail": {
+       "text": {
+        "ko": "담요 두 장. 벽에 날을 센 금이 있다. 서른까지 세다가, 그 뒤로는 금 대신 해를 그렸다. 똑같은 해를 줄줄이.",
+        "en": "Two blankets. Someone kept count of the days on the wall. At thirty the marks stop, and after that they drew suns instead. The same sun, over and over."
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "zones": [{"id": "gnomon_yard", "points": [[15, 31], [40, 31], [40, 42], [15, 42]]}],
+ "spawns": [
+  {"id": "fighter", "cell": [27, 39]},
+  {"id": "rogue", "cell": [28, 39]},
+  {"id": "cleric", "cell": [27, 40]},
+  {"id": "wizard", "cell": [28, 40]},
+  {"id": "gnomon_entry", "cell": [27, 39]},
+  {"id": "sewer_entry", "cell": [228, 13]}
+ ],
+ "transitions": [
+  {"cell": [27, 42], "to": "calledan", "spawn": "gnomon_back_entry", "name": {"ko": "해시계탑 정문 광장으로", "en": "Back to the Gate Plaza"}},
+  {"cell": [229, 13], "to": "calledan", "spawn": "sewer_back_entry", "name": {"ko": "하수로로", "en": "Back to the Sewers"}}
+ ],
+ "waypoints": [{"id": "gnomon_yard", "cell": [29, 37], "name": {"ko": "해시계탑 앞뜰", "en": "The Gnomon Yard"}}],
+ "discoveries": [
+  {"zone": "gnomon_yard", "size": "small", "name": {"ko": "해시계탑 앞뜰", "en": "The Gnomon Yard"}},
+  {"zone": "kings_rooms", "size": "medium", "name": {"ko": "왕의 방", "en": "The King's Rooms"}},
+  {"zone": "anchor_chamber", "size": "medium", "name": {"ko": "닻의 방", "en": "The Chamber of Anchors"}},
+  {"zone": "calc_chamber", "size": "medium", "name": {"ko": "계산의 방", "en": "The Calculation Room"}}
+ ],
+ "zone_rewards": [{"zone": "hall", "step": "combat_close_major"}, {"zone": "gallery", "step": "combat_close_major"}],
+ "light_sources": [{"id": "yard_lamp_a", "cell": [23, 38], "bright": 4, "dim": 4}, {"id": "yard_lamp_b", "cell": [31, 38], "bright": 4, "dim": 4}],
+ "flags": [
+  {"cell": [22, 33], "flags": ["impassable"]},
+  {"cell": [32, 33], "flags": ["impassable"]},
+  {"cell": [18, 37], "flags": ["impassable"]},
+  {"cell": [37, 37], "flags": ["impassable"]},
+  {"cell": [18, 41], "flags": ["impassable"]},
+  {"cell": [19, 41], "flags": ["impassable"]},
+  {"cell": [35, 41], "flags": ["impassable"]},
+  {"cell": [36, 41], "flags": ["impassable"]},
+  {"cell": [23, 39], "flags": ["impassable"]},
+  {"cell": [31, 39], "flags": ["impassable"]},
+  {"cell": [24, 31], "flags": ["impassable"]},
+  {"cell": [30, 31], "flags": ["impassable"]}
+ ],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "air": {"motes": [["amber", 4], ["petal", 2]], "density": 1.2, "haze": 0.12, "mist_col": [1.0, 0.66, 0.3], "mist": [0.8, 1.0, 0.14, 0.0]},
+  "sky": [{"rect": [172, 31, 23, 17], "at": [16, 13], "h": 20, "sun": [0, 9.5], "sun_r": 5.0, "horizon": 7.4}],
+  "props": [
+   {"id": "statue", "v": "intact", "at": [22, 33]},
+   {"id": "statue", "v": "intact", "at": [32, 33]},
+   {"id": "tree_broadleaf", "v": "autumn", "at": [18, 37]},
+   {"id": "tree_broadleaf", "v": "autumn", "at": [37, 37]},
+   {"id": "bench", "v": "base", "at": [18, 41]},
+   {"id": "bench", "v": "base", "at": [35, 41]},
+   {"id": "street_lamp", "v": "lit", "at": [23, 39]},
+   {"id": "street_lamp", "v": "lit", "at": [31, 39]},
+   {"id": "planter", "v": "flowers", "at": [24, 31]},
+   {"id": "planter", "v": "flowers", "at": [30, 31]}
+  ]
+ },
+ "source": "original"
+}

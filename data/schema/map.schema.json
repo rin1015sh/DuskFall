@@ -156,6 +156,10 @@
             ],
             "additionalProperties": false,
             "properties": {
+              "flags": {
+                "$comment": "칸 플래그 네모(도면 안 칸): [{rect: [x, y, 너비, 높이], flags: [\"shadow\"]}] — 2026-12-23",
+                "type": "array"
+              },
               "rows": {
                 "type": "array",
                 "minItems": 3,
@@ -551,6 +555,7 @@
               "once": {
                 "type": "boolean"
               },
+              "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}},
               "check": {
                 "type": "object",
                 "additionalProperties": false,
@@ -616,6 +621,20 @@
                       "type": "string"
                     },
                     "light": {
+                      "type": "string"
+                    },
+                    "dim": {
+                      "$comment": "켜질 때 그 스폰 적의 action 마지막 피해 줄 주사위를 하나 뺀다(devices.gd, 2026-12-24)",
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "pacify": {
+                      "$comment": "켜질 때 if 플래그가 서 있으면 이 세력이 싸움을 멈춘다(devices.gd, 2026-12-24)",
+                      "type": "string"
+                    },
+                    "if": {
                       "type": "string"
                     },
                     "vanish": {
@@ -1586,6 +1605,20 @@
               }
             }
           }
+        }
+      }
+    },
+    "allies": {
+      "$comment": "함께 싸우는 이웃(allies.gd, 2026-12-24): zone에서 전투가 시작될 때 구역 안의 중립 faction이 파티 편으로 낀다(AI 조종). 끝나면 다시 중립",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["zone", "faction"],
+        "additionalProperties": false,
+        "properties": {
+          "zone": {"type": "string"},
+          "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}}
         }
       }
     },

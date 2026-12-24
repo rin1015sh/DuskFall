@@ -1,0 +1,72 @@
+{
+ "schema": "dialogue_v1",
+ "id": "calledan_arrival",
+ "note_ko": "[3-01] 칼레단 첫 장면 — 세 번째 종, 멈춘 축제.",
+ "on_enter": {
+  "map": "calledan",
+  "zone": "arrival_talk"
+ },
+ "after": [
+  {
+   "who": "orso",
+   "text": {
+    "ko": "…우리 엄마가 저 거리 어딘가에 있어. 흰 꽃을 들고.",
+    "en": "...My mother's somewhere on that street. Holding a white flower."
+   }
+  },
+  {
+   "who": "bruna",
+   "text": {
+    "ko": "장례에 웃음소리가 났던 나라예요. 난 그게 좋았어요.",
+    "en": "This was a country where funerals had laughter in them. I loved that."
+   }
+  },
+  {
+   "who": "isern",
+   "text": {
+    "ko": "저 그림자 각도는 내가 계산한 거야. 한 눈금도 안 틀렸네.",
+    "en": "I calculated the angle of that shadow. Not one mark off."
+   }
+  },
+  {
+   "who": "torvan",
+   "text": {
+    "ko": "문이 닫혔군. 이번엔 우리가 안쪽이다.",
+    "en": "The gate's shut. This time we're on the inside."
+   }
+  }
+ ],
+ "speaker": {
+  "ko": "칼레단 성문 마당",
+  "en": "Calledan Gate Yard"
+ },
+ "attitude": "indifferent",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(종이 운다. 도시 전체가 그 소리를 듣고도 움직이지 않는다. 꽃을 던지던 손, 웃던 입, 공중에 뜬 꽃잎. 15년 전 오늘, 이 나라는 죽은 이들을 보내는 축제를 하고 있었다. 지붕 너머로 해시계탑이 서 있다. 바늘 끝이 해에 닿을 듯하다.)",
+    "en": "(A bell tolls. The whole city hears it, and nothing moves. Hands mid-throw, mouths mid-laugh, petals hanging in the air. Fifteen years ago today, this country was feasting its dead goodbye. Beyond the rooftops stands the Gnomon, its needle almost touching the sun.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(거리 서쪽 그늘에서 무언가 움직였다)",
+      "en": "(Something moved in the shade on the west side of the street)"
+     },
+     "goto": "shade"
+    }
+   ]
+  },
+  {
+   "id": "shade",
+   "text": {
+    "ko": "(해시계탑 그림자가 덮은 쪽 인파만 고개가 돌아가 있다. 이쪽을 보고 있다. 밝은 쪽 사람들은 아직 웃고 있다. 왼쪽에 불 켜진 여관이 있다.)",
+    "en": "(Only where the Gnomon's shadow falls have the heads in the crowd turned. They are looking at you. On the bright side, people are still smiling. To the left, an inn has its lights on.)"
+   },
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "dialogue_v1",
+ "id": "calledan_inn_merchant",
+ "note_ko": "칼레단 여관 거점 — 할다도 오렐도 없을 때(문이 닫히기 전에 들어온 상인). 상점 shop_calledan.",
+ "speaker": {
+  "ko": "늦게 온 상인",
+  "en": "The Late Merchant"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "축제에 물건을 대러 왔는데 15년 늦었지 뭡니까. 문이 열린 틈에 들어왔더니 손님은 다 굳어 있고. 움직이는 손님은 당신들이 처음입니다.",
+    "en": "I was bringing goods for the feast and I'm fifteen years late. Slipped in when the gate stood open, and every customer's stiff as a post. You're the first who moves."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "물건 좀 볼게요.",
+      "en": "Let me see your goods."
+     },
+     "goto": "shop"
+    },
+    {
+     "text": {
+      "ko": "고요골 소식은 없어요?",
+      "en": "Any word from Stillvale?"
+     },
+     "requires": [
+      "tis_mother_exposed"
+     ],
+     "goto": "still"
+    },
+    {
+     "text": {
+      "ko": "바르탄 영지는요?",
+      "en": "What of the Vartan estate?"
+     },
+     "requires": [
+      "leonic_pact_broken"
+     ],
+     "goto": "vartan"
+    },
+    {
+     "text": {
+      "ko": "농가 고블린들은 잘 있어요?",
+      "en": "How are the farm goblins?"
+     },
+     "requires": [
+      "goblins_resettled"
+     ],
+     "goto": "gob"
+    },
+    {
+     "text": {
+      "ko": "또 올게요.",
+      "en": "I'll be back."
+     },
+     "goto": "bye"
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "text": {
+    "ko": "떨이는 아닙니다. 하지만 내일이 온다는 보장도 없으니, 잘 해 드리지요.",
+    "en": "It's no clearance sale. But there's no promise of tomorrow, so I'll be fair."
+   },
+   "effects": [
+    {
+     "type": "open_shop",
+     "shop": "shop_calledan"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "still",
+   "text": {
+    "ko": "고요골이 불탔대요. 재망토가 그랬다고도 하고, 저녁의 집이 스스로 불을 냈다고도 하고. 살아 나온 사람은 몇 없대요.",
+    "en": "Stillvale burned, they say. Some say the Ashcloaks did it, some say the House set it themselves. Only a few got out."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "vartan",
+   "text": {
+    "ko": "바르탄 영지가 반쯤 먹혔대요. 영주가 사람들 데리고 경계 안으로 들어왔다는데, 왕한테 뭘 바치러 간 거래요.",
+    "en": "Half the Vartan estate is swallowed. The lord's come inside the border with some people, to make an offering to the King, they say."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "gob",
+   "text": {
+    "ko": "농가 고블린들이 버섯을 보냈어요. '할매가 그랬다, 먹고 이겨라'래요.",
+    "en": "The farm goblins sent mushrooms. 'Gran says eat and win,' they said."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "bye",
+   "text": {
+    "ko": "이기십시오. 외상값 받으러 가야 하니까.",
+    "en": "Win, would you? I've debts to collect."
+   },
+   "end": true
+  }
+ ]
+}

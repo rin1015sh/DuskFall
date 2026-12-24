@@ -1,0 +1,93 @@
+{
+  "schema": "monster_v1",
+  "id": "iren_foe",
+  "name": {
+    "ko": "이렌 콜",
+    "en": "Sir Iren Kol"
+  },
+  "notes_ko": "자체 인물(황혼낙하 3막 — 꼭대기에서 돌아선 이렌, iren_fought_last). 팔라딘 11레벨 상당.",
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 8,
+  "xp": 3900,
+  "level": 11,
+  "xp_category": "boss",
+  "proficiency_bonus": 4,
+  "ac": 18,
+  "hp": 120,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 10,
+    "con": 16,
+    "int": 10,
+    "wis": 12,
+    "cha": 18
+  },
+  "saves": {
+    "str": 4,
+    "dex": 0,
+    "con": 3,
+    "int": 0,
+    "wis": 5,
+    "cha": 8
+  },
+  "skills": {
+    "insight": 5,
+    "religion": 4
+  },
+  "actions": [
+    {
+      "id": "greatsword",
+      "name": {
+        "ko": "대검 — 성스러운 강타",
+        "en": "Greatsword, Divine Smite"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 8,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+4",
+          "damage_type": "slashing"
+        },
+        {
+          "dice": "2d8",
+          "damage_type": "radiant"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 75,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_archer.webp",
+    "doll": {
+      "skin": "#d8c0b8",
+      "hair": "#d8d4e0",
+      "tunic": "#3a4a6a",
+      "armor": "plate_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#6a7a9a",
+      "weapon": "greatsword",
+      "eye_style": "eye_sharp",
+      "eye_color": "#c0d0ff",
+      "beard": "beard_none"
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "skirmisher"
+  },
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "greatsword"
+    ]
+  },
+  "condition_immunities": [
+    "frightened"
+  ]
+}

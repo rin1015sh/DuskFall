@@ -1,0 +1,62 @@
+{
+  "$comment": "에필로그 화면(2026-12-24, docs/story/03_act3.md 7절): 묶음 차례대로, 묶음 안에서 위부터 처음 맞는 한 장(pick all = 맞는 것 전부, max까지).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "source", "stages"],
+  "$defs": {
+    "cond": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flag": {"type": "string"},
+        "tag": {"type": "string"},
+        "all": {"type": "array", "items": {"$ref": "#/$defs/cond"}, "minItems": 1},
+        "any": {"type": "array", "items": {"$ref": "#/$defs/cond"}, "minItems": 1},
+        "not": {"$ref": "#/$defs/cond"}
+      }
+    }
+  },
+  "properties": {
+    "schema": {"const": "epilogue_v1"},
+    "id": {"type": "string"},
+    "source": {"enum": ["original"]},
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "slides"],
+        "properties": {
+          "id": {"type": "string"},
+          "who": {"type": "string", "$comment": "초상으로 띄울 사람(동료 스폰 id, player = 주인공)"},
+          "when": {"$ref": "#/$defs/cond"},
+          "pick": {"enum": ["first", "all"]},
+          "max": {"type": "integer", "minimum": 1},
+          "slides": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "text", "land"],
+              "properties": {
+                "id": {"type": "string"},
+                "when": {"$ref": "#/$defs/cond"},
+                "text": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["ko", "en"],
+                  "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}
+                },
+                "land": {"enum": ["city", "balcony", "ash", "street", "garden", "road", "gate", "graves", "rows", "village", "mill", "brewery", "estate", "hills", "sea"], "$comment": "앞에 서는 풍경(scenes/ui/epilogue_land.gd)"},
+                "sky": {"enum": ["sink", "fall", "linger", "still"], "$comment": "해의 움직임(세계 장면만): 지다·떨어지다·천천히 지다·멈추다"},
+                "mark": {"enum": ["none", "half", "full", "line"], "$comment": "손등의 표식(마지막 장면만)"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

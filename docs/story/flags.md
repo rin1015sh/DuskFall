@@ -164,7 +164,6 @@
 | `bark_garden_vesperon_<동료>` | 엔진 | 대화 뒤 한마디를 이미 함 | 엔진 자동(after_talk) | 대화 `after` |
 | `knows_seven_bells` | 플래그 | 진실 11: 일곱 번의 종 | `lamplighter_bells` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_bells` |
 | `knows_wick` | 플래그 | 진실 11: 주인공 낙인 = 해의 심지 | `lamplighter_bells` | `calledan_threshold` 선택지<br>`vesperon_last` 선택지<br>퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_bells` |
-| `calledan_open` | 플래그 | 칼레단 성문 잠금(2026-12-22) — calledan 맵을 만들 때 조건을 뺀다 | (켜는 곳 없음) | `calledan_threshold` 선택지 |
 | **`act3_started`** | 플래그 | 3막 시작(막 전환) | `calledan_threshold` | 퀘스트 `mq_gnomon`<br>퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_anchors`<br>퀘스트 `mq_seven_bells`<br>퀘스트 `sq_dawn_shard`<br>3막 전체 |
 | `per_in_camp` | 플래그 | 티스의 아버지 페르가 캠프에 | `per_arrives` | `camp_tis_act2` 선택지<br>[3-05] 페르의 침상 |
 | `met_rowena` | 플래그 | 티스가 로웨나를 만남 | `tis_rowena` | `camp_tis_act2` 선택지 |
@@ -294,3 +293,18 @@
 | `orso_paid_off` | 플래그 | [C-오르소-2] 금화로 갚음 | `orso_toll` | `camp_orso_act2` 선택지<br>퀘스트 `cq_orso` |
 | **`orso_took_ring`** | 플래그 | [C-오르소-3] 어머니의 반지를 가져감 | `orso_mother` | `camp_orso_act3` 선택지<br>퀘스트 `cq_orso`<br>결말 슬라이드 |
 | **`orso_sang_for_mother`** | 플래그 | [C-오르소-3] 어머니 앞에서 노래함 | `orso_mother` | `camp_orso_act3` 선택지<br>퀘스트 `cq_orso`<br>결말 슬라이드 |
+
+## 3막 맵을 만들며 더한 플래그 (2026-12-24)
+
+| 이름 | 뜻 | 켜는 곳 | 읽는 곳 |
+| --- | --- | --- | --- |
+| `square_passed` | 광장을 혼자 지나감 | `calledan_factions` slipped·climbed, 구역 벗어나기 | 광장 무리 스폰 |
+| `square_blocked` | 광장에서 막힘 | `calledan_factions` blocked | 막는 무리 스폰 |
+| `gate_open` | 해시계탑 문이 열림 | `gnomon_gate`, 가로등 일곱, 점등인 처치 | 이동 칸 |
+| `sewer_way_found` | 하수로 길을 앎 | 물 관리청 도면·여관 이야기 | 하수로 입구 |
+| `lamplighter_remembers` | 점등인이 이름을 떠올림 | 가로등 일곱 | 퀘스트·대화 |
+| `kings_order` | 왕명 패를 가짐 | 시종장 조사 | 골렘 스폰 |
+| `gnomon_climbed` | 마지막 계단을 오름 | `gnomon_threshold` up | 다시 묻지 않기 |
+| `vesperon_fight` | 왕과 싸움이 시작됨 | `vesperon_last` fight | 거울 레버 |
+
+`calledan_open`은 없앴다 — 성문은 `knows_wick`으로 열린다.

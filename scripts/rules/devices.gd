@@ -9,6 +9,9 @@ extends RefCounted
 ##     {"surface"|"roll"|"collapse": …} — 쏟기·굴러가는 바위·무너지는 바닥(contraptions.gd, 켜질 때만)
 ##     {"vanish": "<몬스터 id>"} — 켜질 때, 장치에서 가장 가까운 그 종류의 적 하나가 사라진다(가로등 → 늘어진 그림자, 2026-12-23).
 ##       "note" {ko, en} = 알림 글(없으면 "빛에 사라졌다" — 종소리에 눕는 사제들). 물리친 것으로 친다(경험치 — retreat.gd와 같은 길). 장치마다 하나라 그 적보다 장치가 적으면 남은 적은 싸운다.
+##     {"pacify": "<세력>", "if": "<플래그>"} — 켜질 때 그 플래그가 서 있으면 그 세력이 싸움을 멈춘다(중립·경험치 — 대화 pacify와 같음). 앞의 count가 켠 플래그를 본다
+##       (등 일곱 → 점등인, 2026-12-24). "note"가 알림 글.
+##     {"dim": "<스폰 id>", "action": "<행동 id>"} — 켜질 때 그 적의 행동 피해 가운데 마지막 줄의 주사위가 하나 준다(해시계 거울 → 해의 칼, 2026-12-24).
 ##     "do" 생략 = toggle: 장치 상태를 따른다(켜짐 = 열림·해제·true).
 ##   perceive: 숨은 장치(dc_find) 자동 지각 — 함정 발견과 같은 규칙(룰북 5단계: 3칸 안, 캐릭터마다 1회, 지혜(지각) 숨은 굴림).
 
@@ -32,6 +35,10 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 	var mode := str(link.get("do", "toggle"))
 	if link.has("count"):
 		return _count(world, link, on, src)
+	if link.has("pacify"):
+		return _pacify(world, link) if on else ""
+	if link.has("dim"):
+		return _dim(world, link) if on else ""
 	if link.has("vanish"):
 		return _vanish(world, str(link["vanish"]), at, str(link.get("note", {}).get("ko", "빛에 사라졌다"))) if on else ""
 	if link.has("surface") or link.has("roll") or link.has("collapse"):
@@ -97,6 +104,38 @@ static func _vanish(world: Dictionary, monster: String, at: Vector2i, how: Strin
 	var note := "%s — %s" % [best.label(), how]
 	load("res://scripts/rules/retreat.gd").retreat(world, best)
 	return note
+
+
+## 적 하나의 행동을 약하게: 마지막 피해 줄의 주사위 하나를 뺀다. 0개가 되면 그 줄이 사라진다. 데이터 원본은 건드리지 않는다(복사해서 바꿈).
+static func _dim(world: Dictionary, link: Dictionary) -> String:
+	for c: Node in world["grid"].creatures():
+		if str(c.name) != str(link["dim"]) or c.dead or not c.has_meta("monster"):
+			continue
+		var m: Dictionary = (c.get_meta("monster") as Dictionary).duplicate(true)
+		for a: Dictionary in m.get("actions", []):
+			var dmg: Array = a.get("damage", [])
+			if str(a["id"]) != str(link["action"]) or dmg.size() < 2:
+				continue
+			var part: Dictionary = dmg[-1]
+			var bits := str(part["dice"]).split("d")
+			var n := int(bits[0]) - 1
+			if n <= 0:
+				dmg.pop_back()
+			else:
+				part["dice"] = "%dd%s" % [n, bits[1]]
+			c.set_meta("monster", m)
+			return str(link.get("note", {}).get("ko", "빛이 약해졌다"))
+	return ""
+
+
+static func _pacify(world: Dictionary, link: Dictionary) -> String:
+	if link.has("if") and not world.get("flags", {}).has(str(link["if"])):
+		return ""
+	load("res://scripts/rules/dialogue.gd").pacify(world, str(link["pacify"]))
+	var tm: Variant = world.get("turns")
+	if tm != null and tm.in_combat:
+		tm.check_end()
+	return str(link.get("note", {}).get("ko", "싸움을 멈췄다"))
 
 
 static func _count(world: Dictionary, link: Dictionary, on: bool, src: String) -> String:

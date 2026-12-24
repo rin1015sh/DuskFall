@@ -31,7 +31,7 @@
 | H12 | **퀘스트 조건 `flag`가 대화 태그도 읽기**(대화 `requires`처럼) — 한 줄 수정으로 조사(태그)와 대화(플래그)가 같은 이름을 쓸 때의 이중 단계가 필요 없어짐 | `knows_seven_anchors`, `knows_dusk_handprint` | 지금처럼 tag 단계를 따로 둔다 |
 | H13 | **(구현 패치 있음)** 이야기 인물 사망 플래그 — 스폰의 `story_id`가 죽으면 `dead_<id>`, `death_flags`도 함께. 대화 `requires`의 `!x`(부정), 퀘스트 조건 `not`, 퀘스트 `flag` 조건이 대화 태그도 읽기(H12 해결) | 아래 'story_id 지정표' | — |
 | H10 | **루트 전용 동료 스폰·조건부 대화**(사이라 [1-19] 캠프 등장 — 플래그 스폰 H5, 꼭대기 `sayra_last` — 플래그 조건 대화 시작 H6, 오르소 [2-S02] `orso_given_to_house` 이탈 H4, [2-S07]·[3-01] 동행 시 구역/조사 대화) | `recruit_sayra`, `sayra_last`, `orso_toll`, `orso_mother`, `debt_collector` | 캠프 오브젝트·NPC 클릭 |
-| H8 | **에필로그 슬라이드 데이터·화면**(`epilogue_v1`: 조건부 슬라이드 목록, 위에서부터 첫 매치, 조건 형식 = 퀘스트 조건 재사용) | `03_act3.md` 7절 슬라이드 — 동료 슬라이드는 세계 상태 플래그(`world_sun_set`/`world_endless`)와 조합 | 마지막 종 각 노드 글에 세계 슬라이드 한 장만 |
+| H8 | **(구현됨 2026-12-24 — data/content/epilogue.json·scenes/ui/epilogue_screen.gd)** **에필로그 슬라이드 데이터·화면**(`epilogue_v1`: 조건부 슬라이드 목록, 위에서부터 첫 매치, 조건 형식 = 퀘스트 조건 재사용) | `03_act3.md` 7절 슬라이드 — 동료 슬라이드는 세계 상태 플래그(`world_sun_set`/`world_endless`)와 조합 | 마지막 종 각 노드 글에 세계 슬라이드 한 장만 |
 
 ---
 

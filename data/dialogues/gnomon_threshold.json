@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "gnomon_threshold",
   "note_ko": "[3-10] 해시계탑 계단참 — 마지막 오르기 전 경고 + 등을 돌릴 기회(E6).",
+  "on_enter": {
+    "map": "gnomon",
+    "zone": "last_stair",
+    "once": false,
+    "requires": [
+      "!gnomon_climbed"
+    ]
+  },
   "speaker": {
     "ko": "해시계탑 계단",
     "en": "The Gnomon Stair"
@@ -39,7 +47,13 @@
         "ko": "(계단이 끝난다. 바람이 세다.)",
         "en": "(The stairs end. The wind is strong.)"
       },
-      "end": true
+      "end": true,
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "gnomon_climbed"
+        }
+      ]
     },
     {
       "id": "away",

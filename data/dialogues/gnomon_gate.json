@@ -88,6 +88,13 @@
         },
         {
           "text": {
+            "ko": "(꺼진 등을 본다 — 서른에서 서른여섯까지)",
+            "en": "(Look at the dark lamps, numbered thirty to thirty-six)"
+          },
+          "goto": "lamps"
+        },
+        {
+          "text": {
             "ko": "비켜라.",
             "en": "Stand aside."
           },
@@ -98,8 +105,8 @@
     {
       "id": "leonic",
       "text": {
-        "ko": "(오드릭) 레오닉. 네가 계약을 깼다지. 영지가 삼켜지고 있다. 이천 명이. (레오닉이 모자를 쥔다 — 또는 이미 쓰고 있지 않다.)",
-        "en": "(Odric) Leonic. They say you broke the pact. The estate is being swallowed. Two thousand people. (Leonic grips her hat — or she's no longer wearing one.)"
+        "ko": "(오드릭) 레오닉. 네가 계약을 깼다지. 영지가 삼켜지고 있다. 이천 명이. (레오닉이 모자를 쥔다.)",
+        "en": "(Odric) Leonic. They say you broke the pact. The estate is being swallowed. Two thousand people. (Leonic grips her hat.)"
       },
       "options": [
         {
@@ -194,6 +201,10 @@
       "effects": [
         {
           "type": "set_flag",
+          "flag": "gate_open"
+        },
+        {
+          "type": "set_flag",
           "flag": "leonic_kept_tithe"
         },
         {
@@ -212,6 +223,10 @@
         {
           "type": "set_flag",
           "flag": "leonic_lamp_out"
+        },
+        {
+          "type": "weaken",
+          "hp": 0.5
         }
       ],
       "options": [
@@ -232,6 +247,10 @@
       },
       "effects": [
         {
+          "type": "set_flag",
+          "flag": "gate_open"
+        },
+        {
           "type": "pacify"
         }
       ],
@@ -244,6 +263,10 @@
         "en": "(The lamp wavers in the Lamplighter's hand.) ...Every dusk. Yes. I did. The palace had thirty-seven lamps. On the day of the last sunset I'd lit thirty-six — (He sets the lamp down.) I never lit the last one. The sun didn't set. (He steps aside.)"
       },
       "effects": [
+        {
+          "type": "set_flag",
+          "flag": "gate_open"
+        },
         {
           "type": "set_flag",
           "flag": "lamplighter_yielded"
@@ -261,8 +284,8 @@
     {
       "id": "tunnel",
       "text": {
-        "ko": "(그루샥이 그려 준 지도대로 하수로를 따라간다. 버섯이 길을 비춘다. 해시계탑 지하로 나온다.)",
-        "en": "(You follow the map Grushak drew, through the sewers. Mushrooms light the way. You emerge beneath the Gnomon.)"
+        "ko": "(그루샥이 그려 준 지도를 편다. 광장 남쪽 물 관리청, 그 지하에서 탑 아래까지 굵은 선이 이어진다. 버섯 그림 옆에 '이쪽, 먹지 마'라고 적혀 있다.)",
+        "en": "(You unfold the map Grushak drew. South of the square, beneath the Water Office, a thick line runs all the way under the tower. Beside a drawing of a mushroom: 'This way. Don't eat.')"
       },
       "end": true
     },
@@ -286,6 +309,31 @@
         "en": "(The Lamplighter lowers his lantern a little.) Go. The gate isn't going anywhere. The bell will hold its breath one more night. ...Make the last night a long one. Everyone regrets not doing so."
       },
       "end": true
+    },
+    {
+      "id": "lamps",
+      "text": {
+        "ko": "(점등인의 눈이 당신을 따라 꺼진 등으로 간다. 잠깐, 사람의 눈이다.) …건드리지 마라. 순서가 있다. 해가 지면, 서른부터. 해가 지면.",
+        "en": "(The Lamplighter's gaze follows yours to the dark lamps. For a moment, his eyes are a man's.) ...Don't touch them. There is an order. When the sun sets, from thirty. When the sun sets."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "greet"
+        }
+      ]
     }
-  ]
+  ],
+  "on_enter": {
+    "map": "calledan",
+    "zone": "lamp_front",
+    "npc": "lamplighter",
+    "once": false,
+    "requires": [
+      "!gate_open"
+    ]
+  }
 }

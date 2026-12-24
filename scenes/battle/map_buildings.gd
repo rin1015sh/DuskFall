@@ -4,6 +4,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 ## 데이터: {"rect": [x0, y0, x1, y1](벽 칸까지, 끝 포함), "style": STYLES 키, "roof": {...} 또는 없음(지붕 없는 폐가), "floor": 재질 키, "lit": 창에 불}
 ##   roof: {"type": "ew"(용마루 동서)|"ns"(용마루 남북 — 앞에 박공)|"flat"(성가퀴 옥상), "key": 지붕 재질, "rise": 물매(칸당 높이), "eave": 처마,
 ##          "sag": 처짐, "holes": [[x, z, 반지름]...], "cross": [[x, 폭]...] 앞 박공, "dormers": [x...], "chimneys": [[x, z]...], "turret": [x, z, 폭, 높이], "dome": [x, z, 반지름, 몸통 높이], "belfry": [창 수, 창 높이]}
+##   "closed": true = 들어갈 수 없는 집(지붕을 걷지 않는다). 여러 층 겉모습은 도면 집과 같은 "house"·"storey": 0·"base"·"outer": [[바닥, 벽 높이]...]
 ## 지붕 걷기: 파티(전투 중이면 싸우는 이 모두)가 안에 있거나 마우스가 올라가면 지붕과 앞벽 위쪽이 점무늬로 걷힌다(update).
 ## 카메라는 남쪽 위에서만 보므로 남쪽 면·윗면만 만든다(동서·북쪽 면은 화면에 안 나온다).
 
@@ -23,7 +24,7 @@ const CAP_K := Color(0.6, 0.57, 0.55)  # 자른 면은 어둡게 — 마루와 �
 const DOOR_H := 2.9     # 문 구멍은 이보다 높지 않게(높은 방앗간 1층)
 const DOOR_LO := Color(0.24, 0.22, 0.2)
 const DOOR_HI := Color(0.07, 0.07, 0.08)
-const GROUPS := ["base", "inner", "front", "cut", "up1", "up2", "up3", "roof"]
+const GROUPS := ["base", "inner", "front", "cut", "up1", "up2", "up3", "up4", "up5", "up6", "up7", "roof"]
 
 var mv
 var grid: Node
@@ -532,6 +533,8 @@ func update(delta: float, cells: Array, hover: Vector2i) -> void:
 			want = true
 		if forced != "":
 			want = forced == "open"
+		if bool(b["data"].get("closed", false)):
+			want = false  # 들어갈 수 없는 집은 걷지 않는다(칼레단 — 뒤의 인물은 윤곽으로 보인다)
 		if want:
 			b["hold"] = HOLD_SEC
 		else:

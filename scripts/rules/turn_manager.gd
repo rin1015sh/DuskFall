@@ -151,6 +151,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	order.clear()
 	_pending.clear()
 	var grid: Node = world["grid"]
+	load("res://scripts/rules/allies.gd").join(world, zone_id)  # 이 구역에서 함께 싸우는 이웃(맵 allies)
 	for c: Node in grid.creatures():
 		# 파티(파티원·소환체 등 파티 편)는 구역 밖이어도 처음부터 전원 참가(changes.md 2026-11-30 — 한 명만 먼저 들어가 맞던 문제).
 		# 적·중립은 전투 구역 방식 그대로.
@@ -216,6 +217,7 @@ func end_combat(outcome: String = "victory") -> void:
 			Resolver.heal(c, 1, "combat_end")
 		c.remove_condition("surprised")
 	if world.has("grid"):
+		load("res://scripts/rules/allies.gd").leave(world)
 		load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 이야기 인물 사망·전투 결과 플래그(H9)
 	if outcome == "victory" and world.has("xp"):
 		load("res://scripts/rules/progression.gd").award_defeated(world, order)

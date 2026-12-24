@@ -14,7 +14,8 @@
         "goal": {"type": "string"},
         "map": {"type": "string"},
         "all": {"type": "array", "items": {"$ref": "#/$defs/cond"}, "minItems": 1},
-        "not": {"$ref": "#/$defs/cond"}
+          "any": {"type": "array", "items": {"$ref": "#/$defs/cond"}, "minItems": 1},
+          "not": {"$ref": "#/$defs/cond"}
       }
     },
     "text": {

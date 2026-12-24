@@ -1,0 +1,139 @@
+{
+  "schema": "monster_v1",
+  "id": "sayra_foe",
+  "name": {
+    "ko": "사이라 벨",
+    "en": "Sayra Bell"
+  },
+  "notes_ko": "자체 인물(황혼낙하 3막 — 꼭대기에서 활을 겨눈 사이라, sayra_fought_last). 레인저 11레벨 상당. 1막 매복의 sayra_bell과 같은 사람.",
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 8,
+  "xp": 3900,
+  "level": 11,
+  "xp_category": "boss",
+  "proficiency_bonus": 4,
+  "ac": 17,
+  "hp": 105,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 12,
+    "dex": 20,
+    "con": 14,
+    "int": 12,
+    "wis": 16,
+    "cha": 13
+  },
+  "saves": {
+    "str": 5,
+    "dex": 9,
+    "con": 2,
+    "int": 1,
+    "wis": 3,
+    "cha": 1
+  },
+  "skills": {
+    "perception": 7,
+    "stealth": 9,
+    "athletics": 5
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "actions": [
+    {
+      "id": "shortsword",
+      "name": {
+        "ko": "소검",
+        "en": "Shortsword"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 9,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+5",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "1d8",
+          "damage_type": "piercing"
+        }
+      ]
+    },
+    {
+      "id": "longbow",
+      "name": {
+        "ko": "장궁",
+        "en": "Longbow"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 9,
+      "range_tiles": [
+        12,
+        12
+      ],
+      "damage": [
+        {
+          "dice": "1d8+5",
+          "damage_type": "piercing"
+        },
+        {
+          "dice": "1d8",
+          "damage_type": "piercing"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 3,
+    "actions": [
+      "longbow",
+      "shortsword"
+    ]
+  },
+  "weight_kg": 65,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_archer.webp",
+    "doll": {
+      "skin": "#d8b090",
+      "hair": "#7a3a22",
+      "tunic": "#3a3836",
+      "armor": "studded_leather_armor",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#8a8480",
+      "weapon": "shortsword",
+      "ranged": "longbow",
+      "extras": [
+        "ears_pointed"
+      ],
+      "hair_style": "hair_braid",
+      "eye_style": "eye_sharp",
+      "beard": "beard_none",
+      "body_type": "body_f",
+      "outfit_parts": [
+        "glove_left",
+        "quiver"
+      ],
+      "accent": "#2e241c",
+      "face_marks": [
+        {
+          "x": 0.5,
+          "y": -0.1,
+          "rows": [
+            "R"
+          ],
+          "color": "#8a4038"
+        }
+      ]
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "skirmisher"
+  }
+}

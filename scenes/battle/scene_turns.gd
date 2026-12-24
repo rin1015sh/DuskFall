@@ -24,13 +24,13 @@ func _advance() -> void:
 		if group.is_empty():
 			break
 		# 쓰러진 파티원(사망 내성은 턴 시작에 이미 굴림)은 할 수 있는 것이 없다 — 플레이어가 턴 끝을 누르지 않아도 넘긴다(2026-12-05)
-		var downed: Array = group.filter(func(m: Node) -> bool: return m.team == "party" and not m.has_meta("summoner") and m.is_down())
+		var downed: Array = group.filter(func(m: Node) -> bool: return m.team == "party" and not m.has_meta("summoner") and not m.has_meta("ally") and m.is_down())
 		if not downed.is_empty():
 			for m: Node in downed:
 				tm.end_turn(m)
 			continue
 		var c: Node = group[0]
-		var ai: bool = c.team != "party" or c.has_meta("summoner") or s.args.has("autoplay") or steps_left > 0
+		var ai: bool = c.team != "party" or c.has_meta("summoner") or c.has_meta("ally") or s.args.has("autoplay") or steps_left > 0
 		if not ai:
 			if not group.has(s.selected):
 				s.selected = group[0]

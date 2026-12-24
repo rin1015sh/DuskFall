@@ -2,6 +2,16 @@
   "schema": "dialogue_v1",
   "id": "isern_maren",
   "note_ko": "[C-이세른-3] 해시계탑 중층 '계산의 방'. 마렌과 베스페론의 목소리. 뒤집기(isern_reversed_calc)·후계(isern_took_heir)·도망(isern_fled_with_maren).",
+  "on_enter": {
+    "map": "gnomon",
+    "zone": "calc_chamber",
+    "npc": "maren",
+    "requires": [
+      "!isern_reversed_calc",
+      "!isern_took_heir",
+      "!isern_fled_with_maren"
+    ]
+  },
   "speaker": {
     "ko": "마렌",
     "en": "Maren"
@@ -42,6 +52,16 @@
             "isern_left"
           ],
           "goto": "isern"
+        },
+        {
+          "text": {
+            "ko": "이세른은 여기 없어요.",
+            "en": "Isern isn't here."
+          },
+          "requires": [
+            "!isern_in_party|isern_left"
+          ],
+          "goto": "alone"
         }
       ]
     },
@@ -192,6 +212,14 @@
           "who": "isern"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "alone",
+      "text": {
+        "ko": "(마렌이 문 쪽을 오래 본다.) …그 사람이 올 줄 알았는데. (류트를 등에 멘다.) 괜찮아요. 늦는 건 늘 그 사람 몫이었으니까. 나는 내려갈게요. 노래 하나 남겨 두고.",
+        "en": "(Maren watches the door for a long time.) ...I thought she'd come. (He slings the lute over his back.) It's all right. Being late was always her part. I'll go down. I'll leave a song behind."
+      },
       "end": true
     }
   ]

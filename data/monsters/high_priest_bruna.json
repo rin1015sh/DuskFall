@@ -1,0 +1,165 @@
+{
+  "schema": "monster_v1",
+  "id": "high_priest_bruna",
+  "name": {
+    "ko": "저녁의 대사제 브루나",
+    "en": "Bruna, High Priest of Evening"
+  },
+  "notes_ko": "자체 인물(황혼낙하 3막 — 저녁의 목소리를 받아들인 브루나, bruna_voice_embraced 갈래). 클레릭 10레벨 상당, 세레이 담을 윗급으로.",
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 10,
+  "xp": 5900,
+  "level": 12,
+  "xp_category": "boss",
+  "proficiency_bonus": 4,
+  "ac": 17,
+  "hp": 135,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 14,
+    "dex": 10,
+    "con": 15,
+    "int": 11,
+    "wis": 20,
+    "cha": 16
+  },
+  "saves": {
+    "str": 2,
+    "dex": 0,
+    "con": 6,
+    "int": 0,
+    "wis": 9,
+    "cha": 3
+  },
+  "skills": {
+    "insight": 9,
+    "religion": 4,
+    "perception": 9
+  },
+  "actions": [
+    {
+      "id": "muffled_bell",
+      "name": {
+        "ko": "소리 없는 종",
+        "en": "The Muffled Bell"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 8,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d8+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "3d8",
+          "damage_type": "radiant"
+        }
+      ]
+    },
+    {
+      "id": "evening_flame",
+      "name": {
+        "ko": "저녁의 불꽃",
+        "en": "Evening Flame"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 9,
+      "range_tiles": [
+        12,
+        12
+      ],
+      "damage": [
+        {
+          "dice": "4d8",
+          "damage_type": "radiant"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "muffled_bell",
+      "evening_flame"
+    ]
+  },
+  "spellcasting": {
+    "ability": "wis",
+    "dc": 17,
+    "attack": 9,
+    "at_will": [
+      "light",
+      "thaumaturgy"
+    ],
+    "uses": [
+      {
+        "id": "spirit_guardians",
+        "per_day": 1,
+        "spells": [
+          "spirit_guardians"
+        ]
+      },
+      {
+        "id": "evening_lullaby",
+        "per_day": 2,
+        "spells": [
+          "hold_person"
+        ],
+        "name": {
+          "ko": "저녁의 자장가",
+          "en": "Evening Lullaby"
+        }
+      },
+      {
+        "id": "divine_aid",
+        "per_day": 3,
+        "spells": [
+          "mass_healing_word",
+          "healing_word"
+        ],
+        "cost": "bonus_action",
+        "name": {
+          "ko": "신성한 도움",
+          "en": "Divine Aid"
+        }
+      }
+    ]
+  },
+  "senses": {
+    "passive_perception": 17
+  },
+  "weight_kg": 60,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/dried_pilgrim.webp",
+    "doll": {
+      "skin": "#d8b090",
+      "hair": "#8a5a34",
+      "tunic": "#eee8dc",
+      "armor": "chain_shirt",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#d8a04a",
+      "weapon": "mace",
+      "hair_style": "hair_braid",
+      "eye_style": "eye_sleepy",
+      "eye_color": "#ffc860",
+      "beard": "beard_none",
+      "body_type": "body_f",
+      "outfit_parts": [
+        "shawl",
+        "stole"
+      ],
+      "accent": "#c8a868",
+      "accent2": "#d0a040"
+    }
+  },
+  "ai": {
+    "role": "support"
+  },
+  "source": "original"
+}

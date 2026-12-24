@@ -1,0 +1,145 @@
+{
+  "schema": "monster_v1",
+  "id": "court_mage",
+  "name": {
+    "ko": "궁정 마법사",
+    "en": "Court Mage"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 6,
+  "xp": 2300,
+  "level": 9,
+  "xp_category": "combatant",
+  "proficiency_bonus": 3,
+  "ac": 14,
+  "hp": 78,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 9,
+    "dex": 14,
+    "con": 13,
+    "int": 18,
+    "wis": 13,
+    "cha": 11
+  },
+  "saves": {
+    "str": -1,
+    "dex": 2,
+    "con": 1,
+    "int": 7,
+    "wis": 4,
+    "cha": 0
+  },
+  "skills": {
+    "arcana": 7,
+    "history": 7
+  },
+  "actions": [
+    {
+      "id": "dusk_lance",
+      "name": {
+        "ko": "황혼 창",
+        "en": "Dusk Lance"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 7,
+      "range_tiles": [
+        12,
+        12
+      ],
+      "damage": [
+        {
+          "dice": "3d8",
+          "damage_type": "necrotic"
+        }
+      ]
+    },
+    {
+      "id": "cold_touch",
+      "name": {
+        "ko": "식은 손",
+        "en": "Cooling Touch"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 7,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "3d8",
+          "damage_type": "necrotic"
+        }
+      ]
+    }
+  ],
+  "spellcasting": {
+    "ability": "int",
+    "dc": 15,
+    "attack": 7,
+    "at_will": [
+      "light"
+    ],
+    "uses": [
+      {
+        "id": "fireball",
+        "per_day": 1,
+        "spells": [
+          "fireball"
+        ]
+      },
+      {
+        "id": "slow",
+        "per_day": 1,
+        "spells": [
+          "slow"
+        ]
+      },
+      {
+        "id": "misty_step",
+        "per_day": 2,
+        "spells": [
+          "misty_step"
+        ],
+        "cost": "bonus_action"
+      }
+    ]
+  },
+  "senses": {
+    "passive_perception": 12
+  },
+  "weight_kg": 65,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/grave_keeper.webp",
+    "doll": {
+      "skin": "#b89878",
+      "hair": "#c8c0b0",
+      "tunic": "#5a2432",
+      "armor": "sunwarmed_robe",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#c08a3a",
+      "weapon": "quarterstaff",
+      "eye_color": "#e0a040",
+      "outfit_parts": [
+        "stole"
+      ],
+      "accent": "#c08a3a",
+      "accent2": "#e0a040"
+    }
+  },
+  "ai": {
+    "role": "caster"
+  },
+  "source": "original",
+  "notes_ko": "자체 몬스터(황혼낙하 3막 — 해시계탑 회랑을 지키는 왕궁 마법사). 황혼 물든 마법사의 윗급, SRD 마법사(CR 6) 체급.",
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "dusk_lance",
+      "cold_touch"
+    ]
+  }
+}

@@ -2,6 +2,14 @@
   "schema": "dialogue_v1",
   "id": "bruna_high_priest",
   "note_ko": "[C-브루나-3 변형] bruna_voice_embraced — 해시계탑 4층의 저녁의 대사제 브루나(적).",
+  "on_enter": {
+    "map": "gnomon",
+    "zone": "chapel",
+    "npc": "high_priest_bruna",
+    "requires": [
+      "bruna_voice_embraced"
+    ]
+  },
   "speaker": {
     "ko": "저녁의 대사제 브루나",
     "en": "Bruna, High Priest of Evening"

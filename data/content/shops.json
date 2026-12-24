@@ -226,6 +226,7 @@
           ]
         }
       }
-    }
+    },
+    {"id": "shop_calledan", "name": {"ko": "느린 해 여관 물건", "en": "The Slow Sun Stores"}, "source": "original", "gold": 1600, "stock": [{"item": "potion_of_greater_healing", "count": 4}, {"item": "potion_of_superior_healing", "count": 3}, {"item": "supply_pack", "count": 2}, {"item": "honeyed_ham", "count": 4}, {"item": "white_bread", "count": 6}, {"item": "oil_flask", "count": 4}, {"item": "spell_scroll_revivify", "count": 2}, {"item": "spell_scroll_daylight", "count": 2}, {"item": "spell_scroll_greater_restoration", "count": 1}, {"item": "elixir_of_heroism", "count": 1}, {"item": "arrow_of_undead_slaying", "count": 4}, {"item": "thieves_tools", "count": 2}], "magic": {"count": 10, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"], "9": ["uncommon", "rare", "very_rare"]}}}
   ]
 }

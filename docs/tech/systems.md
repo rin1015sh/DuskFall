@@ -143,3 +143,12 @@
 - 대화 효과 `hostile {faction}`: 대화 상대가 생물이 아닐 때(`speaker_figure`) 그 세력을 적으로 돌리고 전투를 연다.
 - 대화 `after [{who, requires, text}]`(scripts/rules/after_talk.gd): 대화가 닫힌 뒤 파티에 있는 동료의 한마디. 한 번씩만(`bark_<대화>_<이름>`).
 - 이동 칸 `when`(exploration.gd). 시험 tests/test_amber_garden.gd.
+
+## 3막 장치 (2026-12-24 — 칼레단·해시계탑)
+
+- 같은 편(scripts/rules/allies.gd): 맵 `allies [{zone, faction, when}]`. 그 구역 전투가 열릴 때 팀을 `party`로, 끝나면 `neutral`로.
+- 레버 연결(devices.gd): `{pacify: <세력>}`·`{dim: <스폰 id>, action}`·`{if: <조건>}`(맞을 때만 이 연결), 레버 `requires`.
+- 이어지는 장면(story_next.gd): 대화 `on_flags`. 화면이 쉬는 틈(battle_scene)마다 `check`. 꼭대기 차례 = 이렌 40 → 브루나 30 → 사이라 20 → 마지막 종 10.
+- 에필로그(epilogue.gd 고르기 · scenes/ui/epilogue_screen.gd 화면): 데이터 data/content/epilogue.json. 글을 고치면 각본 03_act3.md 7절도 같이. 캡처 `--flags=world_sun_set,… --epilogue=<장 번호>`.
+- 전투 구역은 칸의 첫 번째 구역을 쓴다 — 겹치는 대화 구역은 맵 `zones` 목록 뒤에. 도착 스폰 id는 `_entry`로 끝나야 파티로 만들어지지 않는다.
+- 시험 tests/test_calledan.gd·test_gnomon.gd·test_epilogue.gd.

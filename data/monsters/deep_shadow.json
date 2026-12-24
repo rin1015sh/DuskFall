@@ -1,0 +1,138 @@
+{
+  "schema": "monster_v1",
+  "id": "deep_shadow",
+  "name": {
+    "ko": "깊은 그림자",
+    "en": "Deep Shadow"
+  },
+  "notes_ko": "자체 몬스터(황혼낙하 3막 — 15년 동안 빛이 안 든 자리에서 짙어진 그림자). 늘어진 그림자를 CR 4로 키움(HP 60·AC 14·두 번 공격 +6 2d6+4 사령) — 9~10레벨 무리(사용자 확인 2026-12-24). 어둠에 숨기·빛 민감은 그대로.",
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 4,
+  "xp": 1100,
+  "level": 6,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 60,
+  "speed_tiles": 7,
+  "abilities": {
+    "str": 10,
+    "dex": 18,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 8
+  },
+  "saves": {
+    "str": 0,
+    "dex": 4,
+    "con": 2,
+    "int": -1,
+    "wis": 1,
+    "cha": -1
+  },
+  "skills": {
+    "stealth": 8
+  },
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "resistances": [
+    "necrotic",
+    "cold"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned",
+    "frightened"
+  ],
+  "actions": [
+    {
+      "id": "grasp",
+      "name": {
+        "ko": "차가운 손",
+        "en": "Cold Grasp"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 6,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d6+4",
+          "damage_type": "necrotic"
+        }
+      ]
+    }
+  ],
+  "bonus_actions": [
+    {
+      "id": "melt_into_shade",
+      "name": {
+        "ko": "그늘에 녹기",
+        "en": "Melt into Shade"
+      },
+      "kind": "bonus_action",
+      "options": [
+        "hide"
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "light_sensitivity",
+      "name": {
+        "ko": "빛 민감",
+        "en": "Light Sensitivity"
+      }
+    }
+  ],
+  "weight_kg": 20,
+  "weight_note_ko": "그림자라 가볍다(밀치기·던지기 한계용 추정).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/ghoul.webp",
+    "doll": {
+      "skin": "#1a1822",
+      "hair": "#00000000",
+      "tunic": "#0f0e14",
+      "body_mul": {
+        "arm": 1.4,
+        "leg": 1.2,
+        "waist": 0.95,
+        "chest": 1.15
+      },
+      "eye_color": "#ff9a30",
+      "eye_doll": {
+        "white": false
+      },
+      "hunch": 18,
+      "anatomy": {
+        "skull": "shade",
+        "hands": "claw",
+        "feet": "none",
+        "body": [
+          "wraith"
+        ],
+        "stance": {
+          "arms": 8,
+          "neck": 12
+        },
+        "weight": "float"
+      }
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "melee"
+  },
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "grasp"
+    ]
+  }
+}

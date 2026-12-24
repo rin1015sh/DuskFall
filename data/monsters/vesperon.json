@@ -1,0 +1,200 @@
+{
+  "schema": "monster_v1",
+  "id": "vesperon",
+  "name": {
+    "ko": "베스페론",
+    "en": "Vesperon"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 12,
+  "xp": 8400,
+  "level": 12,
+  "xp_category": "boss",
+  "proficiency_bonus": 4,
+  "ac": 17,
+  "hp": 210,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 12,
+    "dex": 14,
+    "con": 16,
+    "int": 20,
+    "wis": 17,
+    "cha": 20
+  },
+  "saves": {
+    "str": 1,
+    "dex": 2,
+    "con": 3,
+    "int": 9,
+    "wis": 7,
+    "cha": 5
+  },
+  "actions": [
+    {
+      "id": "sun_blade",
+      "name": {
+        "ko": "해의 칼",
+        "en": "Sun Blade"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 9,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "2d8+5",
+          "damage_type": "radiant"
+        },
+        {
+          "dice": "4d6",
+          "damage_type": "fire"
+        }
+      ]
+    },
+    {
+      "id": "sun_ray",
+      "name": {
+        "ko": "해의 살",
+        "en": "Sun Ray"
+      },
+      "type": "attack",
+      "kind": "ranged",
+      "bonus": 9,
+      "range_tiles": [
+        12,
+        12
+      ],
+      "damage": [
+        {
+          "dice": "4d8",
+          "damage_type": "radiant"
+        }
+      ]
+    },
+    {
+      "id": "call_name",
+      "name": {
+        "ko": "이름 부르기",
+        "en": "Call the Name"
+      },
+      "type": "save",
+      "ability": "wis",
+      "dc": 17,
+      "range_tiles": 12,
+      "targets": 1,
+      "recharge": "5-6",
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "4d8",
+          "damage_type": "psychic"
+        },
+        {
+          "type": "apply_condition",
+          "id": "stunned",
+          "turns": 1
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "4d8",
+          "damage_type": "psychic",
+          "scale": 0.5
+        }
+      ]
+    }
+  ],
+  "weight_kg": 85,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/grave_keeper.webp",
+    "doll": {
+      "skin": "#d8b59a",
+      "hair": "#e8e4da",
+      "hair_style": "hair_long",
+      "beard": "beard_full",
+      "body_type": "body_m",
+      "eye_style": "eye_sleepy",
+      "eye_color": "#c88a3a",
+      "tunic": "#7a4636",
+      "outfit_parts": [
+        "stole",
+        "shawl"
+      ],
+      "accent": "#c89a4a",
+      "accent2": "#8a5a2a",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#5a3040",
+      "head": {
+        "shape": "circlet",
+        "color": "#d8b050"
+      },
+      "mood": "calm"
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "resistances": [
+    "radiant",
+    "necrotic"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "frightened"
+  ],
+  "skills": {
+    "arcana": 9,
+    "history": 9,
+    "insight": 7,
+    "persuasion": 9
+  },
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "sun_blade",
+      "sun_ray"
+    ]
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "자체 인물(황혼낙하 — 영원한 황혼을 붙든 왕). 3막 마지막 싸움 top_vesperon. 해의 칼(거울을 돌릴 때마다 불 주사위 하나씩 준다)·이름 부르기(한 사람을 한 턴 굳힘)·저녁을 붙들기(감속).",
+  "spellcasting": {
+    "ability": "int",
+    "dc": 17,
+    "attack": 9,
+    "at_will": [
+      "light"
+    ],
+    "uses": [
+      {
+        "id": "time_stop",
+        "per_day": 1,
+        "spells": [
+          "slow"
+        ],
+        "name": {
+          "ko": "저녁을 붙들기",
+          "en": "Holding the Evening"
+        }
+      },
+      {
+        "id": "misty_step",
+        "per_day": 3,
+        "spells": [
+          "misty_step"
+        ],
+        "cost": "bonus_action"
+      }
+    ]
+  }
+}

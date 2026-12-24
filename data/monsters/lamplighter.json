@@ -1,0 +1,147 @@
+{
+  "schema": "monster_v1",
+  "id": "lamplighter",
+  "name": {
+    "ko": "점등인 카일렌 모르",
+    "en": "Kailen Mor, the Lamplighter"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 9,
+  "xp": 5000,
+  "level": 12,
+  "xp_category": "boss",
+  "proficiency_bonus": 4,
+  "ac": 16,
+  "hp": 150,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 18,
+    "int": 14,
+    "wis": 16,
+    "cha": 16
+  },
+  "saves": {
+    "str": 8,
+    "dex": 1,
+    "con": 8,
+    "int": 2,
+    "wis": 7,
+    "cha": 3
+  },
+  "actions": [
+    {
+      "id": "lamp_pole",
+      "name": {
+        "ko": "등대 휘두르기",
+        "en": "Lamp Pole"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 8,
+      "reach_tiles": 2,
+      "damage": [
+        {
+          "dice": "2d8+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "2d6",
+          "damage_type": "radiant"
+        }
+      ]
+    },
+    {
+      "id": "flare_up",
+      "name": {
+        "ko": "등불 터뜨리기",
+        "en": "Flare"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 16,
+      "range_tiles": 3,
+      "recharge": "5-6",
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 3
+      },
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "8d6",
+          "damage_type": "radiant"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "8d6",
+          "damage_type": "radiant",
+          "scale": 0.5
+        }
+      ]
+    }
+  ],
+  "weight_kg": 85,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/grave_keeper.webp",
+    "doll": {
+      "skin": "#8a7460",
+      "hair": "#c8bca8",
+      "hair_style": "hair_long",
+      "eye_color": "#ffc860",
+      "eye_doll": {
+        "white": false
+      },
+      "tunic": "#2c2832",
+      "armor": "sunwarmed_robe",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#3a3038",
+      "weapon": "quarterstaff",
+      "outfit_parts": [
+        "stole"
+      ],
+      "accent": "#c8903a",
+      "accent2": "#ffc860",
+      "anatomy": {
+        "skull": "gaunt",
+        "stance": {
+          "neck": 6
+        }
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "resistances": [
+    "radiant",
+    "necrotic"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "skills": {
+    "perception": 7
+  },
+  "traits": [],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "lamp_pole"
+    ]
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "자체 몬스터(황혼낙하 3막 — 궁의 등 서른일곱 개를 켜던 점등관). 바탕 종 지기(CR 5)를 HP 150·AC 16·두 번 공격 +8·사거리 2칸·등불 터뜨리기(반지름 3칸 8d6 광휘, 재충전 5-6)로 키움 — 9~10레벨 4인 보스(사용자 확인 2026-12-24). 각본의 '사람을 등불로 굳히기'는 뺌."
+}

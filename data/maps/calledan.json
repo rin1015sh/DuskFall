@@ -1,0 +1,2779 @@
+{
+ "schema": "map_v2",
+ "id": "calledan",
+ "name": {"ko": "왕도 칼레단", "en": "Calledan, the Royal City"},
+ "note_ko": "황혼낙하 3막 1~2절(160×140, 9~10레벨) — 남서 성문 → 여관 '느린 해'(거점) → 축제 거리(ca_festival 호박 망령 6 — 횃불 넷) → 축제 광장(세 무리 calledan_factions, 혼자면 square_blocked) → 북 천문원·왕립 서고(ca_observatory, 이름의 책) / 서 망루 4층(ca_west_tower, 첫째 닻 — 일곱째를 끊었으면 돌에 막힘) / 남 물 관리청 지하 하수로(ca_sewer → 해시계탑 지하) / 동 정문 광장(점등인, 꺼진 등 일곱). 닫힌 집은 art.buildings closed. 생성 도구로 한 번 만들고 그 뒤로는 이 파일이 원본.",
+ "area_level": 10,
+ "size": [160, 140],
+ "seed": 3151,
+ "light": "bright",
+ "layers": [
+  {"type": "fill", "material": "stone", "floor": "floor_cobble", "height": 2},
+  {"type": "region", "note_ko": "성 밖 남쪽 들", "points": [[0, 133], [160, 133], [160, 140], [0, 140]], "height": 2, "wobble": 0, "material": "grass", "floor": "ground_meadow", "edge": "none"},
+  {"type": "region", "note_ko": "성 밖 서쪽", "points": [[0, 0], [4, 0], [4, 140], [0, 140]], "height": 2, "wobble": 0, "material": "grass", "floor": "ground_meadow", "edge": "none"},
+  {"type": "region", "note_ko": "성 밖 동쪽", "points": [[156, 0], [160, 0], [160, 140], [156, 140]], "height": 2, "wobble": 0, "material": "grass", "floor": "ground_meadow", "edge": "none"},
+  {"type": "region", "note_ko": "성 밖 북서 언덕", "points": [[0, 0], [57, 0], [57, 33], [0, 33]], "height": 2, "wobble": 0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "성 밖 북쪽", "points": [[0, 0], [160, 0], [160, 6], [0, 6]], "height": 2, "wobble": 0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [159, 0], [159, 139], [0, 139], [0, 0]]},
+  {
+   "type": "scatter",
+   "note_ko": "북서 언덕 숲",
+   "points": [[2, 2], [55, 2], [55, 31], [2, 31]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"]],
+   "density": 0.2,
+   "min_gap": 4,
+   "block": true
+  },
+  {"type": "path", "note_ko": "성문 앞 길(지나온 길)", "points": [[30.5, 139], [30.5, 133]], "width": 4, "material": "stone", "floor": "floor_cobble"},
+  {"type": "wall", "note_ko": "남쪽 성벽(서)", "out": 1, "points": [[5, 131], [29, 131]], "thick": 1, "material": "stone"},
+  {"type": "wall", "note_ko": "남쪽 성벽(동)", "out": 1, "points": [[31, 131], [154, 131]], "thick": 1, "material": "stone"},
+  {"type": "wall", "note_ko": "서쪽·북쪽·동쪽 성벽", "points": [[5, 131], [5, 34], [58, 34], [58, 7], [154, 7], [154, 131]], "thick": 1, "material": "stone"},
+  {"type": "flags", "note_ko": "성 밖(지나갈 수 없다)", "points": [[0, 133], [160, 133], [160, 140], [0, 140]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "성 밖", "points": [[0, 0], [5, 0], [5, 140], [0, 140]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "성 밖", "points": [[155, 0], [160, 0], [160, 140], [155, 140]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "성 밖", "points": [[0, 0], [58, 0], [58, 34], [0, 34]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "성 밖", "points": [[0, 0], [160, 0], [160, 7], [0, 7]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "닫힌 성문 칸", "points": [[30, 131], [31, 131], [31, 134], [30, 134]], "flags": ["impassable"]},
+  {
+   "type": "region",
+   "note_ko": "성문 앞 마당",
+   "points": [[19, 112], [37, 112], [38, 118], [37, 129], [24, 130], [20, 126]],
+   "height": 2,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "floor_flag",
+   "edge": "none"
+  },
+  {"type": "path", "note_ko": "축제 거리", "points": [[30.5, 131], [30.5, 112], [31, 95], [30.5, 78], [31, 62], [31, 56]], "width": 6, "material": "stone", "floor": "floor_flag"},
+  {"type": "path", "note_ko": "왕의 길", "points": [[8, 55.5], [30, 55.5], [60, 56], [76, 58]], "width": 5, "material": "stone", "floor": "floor_flag"},
+  {
+   "type": "region",
+   "note_ko": "축제 광장",
+   "points": [[60, 48], [92, 48], [95, 52], [95, 78], [91, 82], [61, 82], [57, 78], [57, 52]],
+   "height": 2,
+   "wobble": 0.4,
+   "material": "stone",
+   "floor": "floor_brick",
+   "edge": "none"
+  },
+  {
+   "type": "region",
+   "note_ko": "광장 가운데 둥근 돌바닥",
+   "points": [[70, 58], [75.5, 56], [81, 58], [84, 64.5], [81, 71], [75.5, 73], [70, 71], [67, 64.5]],
+   "height": 2,
+   "wobble": 0,
+   "material": "stone",
+   "floor": "floor_flag",
+   "edge": "none"
+  },
+  {"type": "path", "note_ko": "광장 → 정문 광장", "points": [[92, 66], [104, 67], [114, 68]], "width": 6, "material": "stone", "floor": "floor_flag"},
+  {"type": "path", "note_ko": "광장 → 천문원", "points": [[93, 54], [97, 48], [98, 38], [104, 33], [112, 32]], "width": 4, "material": "stone", "floor": "floor_flag"},
+  {
+   "type": "region",
+   "note_ko": "천문원 마당",
+   "points": [[100, 24], [123, 24], [126, 27], [126, 39], [123, 41], [102, 41], [100, 39]],
+   "height": 2,
+   "wobble": 0.4,
+   "material": "stone",
+   "floor": "floor_flag",
+   "edge": "none"
+  },
+  {"type": "region", "note_ko": "천문원 잔디(서)", "points": [[101, 34], [108, 34], [108, 41], [102, 41]], "height": 2, "wobble": 0.7, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "천문원 잔디(동)", "points": [[117, 34], [124, 34], [124, 41], [117, 41]], "height": 2, "wobble": 0.7, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {
+   "type": "path",
+   "note_ko": "광장 → 물 관리청 → 왕비의 뜰",
+   "points": [[59.5, 80], [59.5, 92], [60, 104], [78, 104.5], [98, 104.5], [112, 106], [124, 110]],
+   "width": 4,
+   "material": "stone",
+   "floor": "floor_flag"
+  },
+  {"type": "path", "note_ko": "성문 마당 → 남쪽 거리", "points": [[36, 114.5], [48, 114], [54, 108], [60, 105]], "width": 4, "material": "stone", "floor": "floor_cobble"},
+  {
+   "type": "region",
+   "note_ko": "왕비의 뜰",
+   "points": [[101, 108], [148, 108], [150, 112], [150, 125], [146, 127], [104, 127], [100, 122]],
+   "height": 2,
+   "wobble": 0.8,
+   "material": "grass",
+   "floor": "ground_grass",
+   "edge": "none"
+  },
+  {"type": "path", "note_ko": "뜰 길", "points": [[124, 107], [125, 114], [125.5, 119], [125.5, 124]], "width": 3, "material": "stone", "floor": "floor_flag"},
+  {"type": "path", "note_ko": "뜰 가로 길", "points": [[105, 118], [125, 118.5], [146, 118]], "width": 2, "material": "stone", "floor": "floor_flag"},
+  {
+   "type": "region",
+   "note_ko": "이름의 발코니 단",
+   "points": [[66, 46], [85, 46], [85, 49], [66, 49]],
+   "height": 4,
+   "wobble": 0,
+   "material": "stone",
+   "floor": "floor_brick",
+   "edge": "cliff",
+   "climb": [[67, 48], [83, 48]]
+  },
+  {"type": "region", "note_ko": "정문 광장(한 단 높다)", "points": [[113, 48], [154, 48], [154, 94], [113, 94]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_brick", "edge": "none"},
+  {"type": "path", "note_ko": "정문 광장 오르는 계단", "points": [[105, 68], [111, 68], [116, 68]], "width": 7, "material": "stone", "floor": "floor_flag"},
+  {"type": "path", "note_ko": "정문 광장 가운데 길", "points": [[115, 68], [126, 67], [133.5, 65], [133.5, 58]], "width": 4, "material": "stone", "floor": "floor_flag"},
+  {"type": "region", "note_ko": "성문 옆 옷감집 터", "points": [[38, 100], [50, 100], [50, 110], [38, 110]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "성문 옆 옷감집", "points": [[44, 109], [49, 109], [49, 100], [38, 100], [38, 109], [42, 109]], "material": "stone"},
+  {"type": "flags", "note_ko": "성문 옆 옷감집 안(닫힘)", "points": [[39, 101], [49, 101], [49, 109], [39, 109]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "성문 남서 집 터", "points": [[8, 119], [19, 119], [19, 128], [8, 128]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "성문 남서 집", "points": [[14, 127], [18, 127], [18, 119], [8, 119], [8, 127], [12, 127]], "material": "stone"},
+  {"type": "flags", "note_ko": "성문 남서 집 안(닫힘)", "points": [[9, 120], [18, 120], [18, 127], [9, 127]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "성문 남동 집 터", "points": [[40, 118], [53, 118], [53, 128], [40, 128]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "성문 남동 집", "points": [[47, 127], [52, 127], [52, 118], [40, 118], [40, 127], [45, 127]], "material": "stone"},
+  {"type": "flags", "note_ko": "성문 남동 집 안(닫힘)", "points": [[41, 119], [52, 119], [52, 127], [41, 127]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "축제 거리 서 1 터", "points": [[9, 64], [22, 64], [22, 75], [9, 75]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "축제 거리 서 1", "points": [[16, 74], [21, 74], [21, 64], [9, 64], [9, 74], [14, 74]], "material": "stone"},
+  {"type": "flags", "note_ko": "축제 거리 서 1 안(닫힘)", "points": [[10, 65], [21, 65], [21, 74], [10, 74]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "축제 거리 서 2 터", "points": [[9, 79], [22, 79], [22, 89], [9, 89]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "축제 거리 서 2", "points": [[16, 88], [21, 88], [21, 79], [9, 79], [9, 88], [14, 88]], "material": "stone"},
+  {"type": "flags", "note_ko": "축제 거리 서 2 안(닫힘)", "points": [[10, 80], [21, 80], [21, 88], [10, 88]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "축제 거리 서 3 터", "points": [[9, 93], [22, 93], [22, 101], [9, 101]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "축제 거리 서 3", "points": [[16, 100], [21, 100], [21, 93], [9, 93], [9, 100], [14, 100]], "material": "stone"},
+  {"type": "flags", "note_ko": "축제 거리 서 3 안(닫힘)", "points": [[10, 94], [21, 94], [21, 100], [10, 100]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "축제 거리 동 1 터", "points": [[40, 64], [51, 64], [51, 74], [40, 74]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "축제 거리 동 1", "points": [[46, 73], [50, 73], [50, 64], [40, 64], [40, 73], [44, 73]], "material": "stone"},
+  {"type": "flags", "note_ko": "축제 거리 동 1 안(닫힘)", "points": [[41, 65], [50, 65], [50, 73], [41, 73]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "축제 거리 동 2 터", "points": [[40, 78], [51, 78], [51, 87], [40, 87]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "축제 거리 동 2", "points": [[46, 86], [50, 86], [50, 78], [40, 78], [40, 86], [44, 86]], "material": "stone"},
+  {"type": "flags", "note_ko": "축제 거리 동 2 안(닫힘)", "points": [[41, 79], [50, 79], [50, 86], [41, 86]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "축제 거리 동 3 터", "points": [[40, 90], [51, 90], [51, 97], [40, 97]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "축제 거리 동 3", "points": [[46, 96], [50, 96], [50, 90], [40, 90], [40, 96], [44, 96]], "material": "stone"},
+  {"type": "flags", "note_ko": "축제 거리 동 3 안(닫힘)", "points": [[41, 91], [50, 91], [50, 96], [41, 96]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "왕의 길 북 1 터", "points": [[27, 38], [40, 38], [40, 49], [27, 49]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "왕의 길 북 1", "points": [[34, 48], [39, 48], [39, 38], [27, 38], [27, 48], [32, 48]], "material": "stone"},
+  {"type": "flags", "note_ko": "왕의 길 북 1 안(닫힘)", "points": [[28, 39], [39, 39], [39, 48], [28, 48]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "왕의 길 북 2 터", "points": [[43, 38], [56, 38], [56, 49], [43, 49]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "왕의 길 북 2", "points": [[50, 48], [55, 48], [55, 38], [43, 38], [43, 48], [48, 48]], "material": "stone"},
+  {"type": "flags", "note_ko": "왕의 길 북 2 안(닫힘)", "points": [[44, 39], [55, 39], [55, 48], [44, 48]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "옛 왕궁 앞채(이름의 발코니) 터", "points": [[61, 32], [90, 32], [90, 46], [61, 46]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "옛 왕궁 앞채(이름의 발코니)", "points": [[76, 45], [89, 45], [89, 32], [61, 32], [61, 45], [74, 45]], "material": "stone"},
+  {"type": "flags", "note_ko": "옛 왕궁 앞채(이름의 발코니) 안(닫힘)", "points": [[62, 33], [89, 33], [89, 45], [62, 45]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "북쪽 관청 1 터", "points": [[62, 12], [75, 12], [75, 25], [62, 25]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "북쪽 관청 1", "points": [[69, 24], [74, 24], [74, 12], [62, 12], [62, 24], [67, 24]], "material": "stone"},
+  {"type": "flags", "note_ko": "북쪽 관청 1 안(닫힘)", "points": [[63, 13], [74, 13], [74, 24], [63, 24]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "북쪽 관청 2 터", "points": [[79, 12], [93, 12], [93, 26], [79, 26]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "북쪽 관청 2", "points": [[86, 25], [92, 25], [92, 12], [79, 12], [79, 25], [84, 25]], "material": "stone"},
+  {"type": "flags", "note_ko": "북쪽 관청 2 안(닫힘)", "points": [[80, 13], [92, 13], [92, 25], [80, 25]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "천문원 탑 터", "points": [[126, 10], [138, 10], [138, 22], [126, 22]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "천문원 탑", "points": [[132, 21], [137, 21], [137, 10], [126, 10], [126, 21], [130, 21]], "material": "stone"},
+  {"type": "flags", "note_ko": "천문원 탑 안(닫힘)", "points": [[127, 11], [137, 11], [137, 21], [127, 21]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "북동 관청 터", "points": [[142, 11], [152, 11], [152, 23], [142, 23]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "북동 관청", "points": [[147, 22], [151, 22], [151, 11], [142, 11], [142, 22], [145, 22]], "material": "stone"},
+  {"type": "flags", "note_ko": "북동 관청 안(닫힘)", "points": [[143, 12], [151, 12], [151, 22], [143, 22]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "왕의 길 모퉁이 터", "points": [[99, 49], [110, 49], [110, 61], [99, 61]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "왕의 길 모퉁이", "points": [[105, 60], [109, 60], [109, 49], [99, 49], [99, 60], [103, 60]], "material": "stone"},
+  {"type": "flags", "note_ko": "왕의 길 모퉁이 안(닫힘)", "points": [[100, 50], [109, 50], [109, 60], [100, 60]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "광장 동남 집 터", "points": [[99, 76], [110, 76], [110, 89], [99, 89]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "광장 동남 집", "points": [[105, 88], [109, 88], [109, 76], [99, 76], [99, 88], [103, 88]], "material": "stone"},
+  {"type": "flags", "note_ko": "광장 동남 집 안(닫힘)", "points": [[100, 77], [109, 77], [109, 88], [100, 88]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "해시계탑 터", "points": [[120, 43], [148, 43], [148, 57], [120, 57]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "해시계탑", "points": [[134, 56], [147, 56], [147, 43], [120, 43], [120, 56], [132, 56]], "material": "stone"},
+  {"type": "flags", "note_ko": "해시계탑 안(닫힘)", "points": [[121, 44], [147, 44], [147, 56], [121, 56]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "남쪽 거리 집 1 터", "points": [[57, 110], [70, 110], [70, 122], [57, 122]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "남쪽 거리 집 1", "points": [[64, 121], [69, 121], [69, 110], [57, 110], [57, 121], [62, 121]], "material": "stone"},
+  {"type": "flags", "note_ko": "남쪽 거리 집 1 안(닫힘)", "points": [[58, 111], [69, 111], [69, 121], [58, 121]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "남쪽 거리 집 2 터", "points": [[74, 110], [89, 110], [89, 122], [74, 122]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "남쪽 거리 집 2", "points": [[82, 121], [88, 121], [88, 110], [74, 110], [74, 121], [80, 121]], "material": "stone"},
+  {"type": "flags", "note_ko": "남쪽 거리 집 2 안(닫힘)", "points": [[75, 111], [88, 111], [88, 121], [75, 121]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "뜰 옆 집 1 터", "points": [[112, 96], [123, 96], [123, 104], [112, 104]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "뜰 옆 집 1", "points": [[118, 103], [122, 103], [122, 96], [112, 96], [112, 103], [116, 103]], "material": "stone"},
+  {"type": "flags", "note_ko": "뜰 옆 집 1 안(닫힘)", "points": [[113, 97], [122, 97], [122, 103], [113, 103]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "뜰 옆 집 2 터", "points": [[128, 96], [141, 96], [141, 104], [128, 104]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "뜰 옆 집 2", "points": [[135, 103], [140, 103], [140, 96], [128, 96], [128, 103], [133, 103]], "material": "stone"},
+  {"type": "flags", "note_ko": "뜰 옆 집 2 안(닫힘)", "points": [[129, 97], [140, 97], [140, 103], [129, 103]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "뜰 옆 집 3 터", "points": [[144, 96], [153, 96], [153, 104], [144, 104]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "뜰 옆 집 3", "points": [[149, 103], [152, 103], [152, 96], [144, 96], [144, 103], [147, 103]], "material": "stone"},
+  {"type": "flags", "note_ko": "뜰 옆 집 3 안(닫힘)", "points": [[145, 97], [152, 97], [152, 103], [145, 103]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "해시계탑 그림자 — 축제 거리 서쪽(망령이 움직이는 곳)", "points": [[22, 61], [31, 61], [31, 102], [22, 102]], "flags": ["shadow"]},
+  {"type": "flags", "note_ko": "집 그늘 — 동쪽 뒷골목 입구", "points": [[40, 74], [52, 74], [52, 78], [40, 78]], "flags": ["shadow"]},
+  {"type": "flags", "note_ko": "정문 광장 가장자리 그늘", "points": [[113, 58], [122, 58], [122, 93], [113, 93]], "flags": ["shadow"]},
+  {"type": "flags", "note_ko": "정문 광장 가장자리 그늘", "points": [[146, 58], [153, 58], [153, 93], [146, 93]], "flags": ["shadow"]},
+  {"type": "flags", "note_ko": "정문 광장 남쪽 그늘", "points": [[122, 84], [146, 84], [146, 93], [122, 93]], "flags": ["shadow"]},
+  {
+   "type": "scatter",
+   "note_ko": "뜰의 풀·꽃",
+   "points": [[101, 108], [150, 108], [150, 127], [101, 127]],
+   "props": [["flowers", 4, "white"], ["grass_tall", 3, "a"], ["flowers", 1, "violet"], ["fallen_leaves", 2, "autumn"]],
+   "density": 0.12,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_flag"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "뜰 나무",
+   "points": [[103, 110], [148, 110], [148, 126], [103, 126]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 1, "b"], ["bush", 2, "flowering"]],
+   "density": 0.045,
+   "min_gap": 4,
+   "block": true,
+   "avoid_floors": ["floor_flag"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "거리의 꽃잎·종이",
+   "points": [[22, 60], [97, 60], [97, 131], [22, 131]],
+   "props": [["flowers", 3, "white"], ["fallen_leaves", 2, "scatter"], ["papers", 1, "a"]],
+   "density": 0.018,
+   "min_gap": 2,
+   "block": false,
+   "avoid_floors": []
+  }
+ ],
+ "houses": [
+  {
+   "id": "slow_sun_inn",
+   "note_ko": "여관 '느린 해' — 거점. 1층 술청·부엌·창고, 2층 객실",
+   "at": [9, 104],
+   "base": 2,
+   "style": "cottage",
+   "material": "wood",
+   "lit": true,
+   "roof": {"type": "ew", "key": "tile", "rise": 0.6, "chimneys": [[11.4, 107.4], [21.0, 107.6]], "dormers": [13.4, 18.6]},
+   "storeys": [
+    {
+     "level": 4,
+     "wall_h": 4.0,
+     "name": {"ko": "여관 '느린 해'", "en": "The Slow Sun"},
+     "rows": [
+      "###############",
+      "#U...#....#...#",
+      "#....#....#...#",
+      "#....d....d...#",
+      "#....#....#...#",
+      "####d######d###",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#######.#######"
+     ],
+     "zones": [{"id": "inn_common", "rect": [1, 6, 13, 4]}],
+     "props": [
+      ["inn_bar", "taps", 2, 6],
+      ["inn_bar", "mugs", 3, 6],
+      ["inn_keg", "tapped", 1, 6],
+      ["stool", "base", 2, 7, "walk"],
+      ["stool", "base", 3, 7, "walk"],
+      ["tavern_table", "meal", 6, 8],
+      ["chair", "e", 5, 8],
+      ["chair", "w", 7, 8],
+      ["tavern_table", "candle", 11, 8],
+      ["chair", "e", 10, 8],
+      ["chair", "w", 12, 8],
+      ["fireplace", "lit", 7, 6],
+      ["pennant_row", "bright", 9, 6, "walk"],
+      ["carpet", "red", 8, 9, "walk"],
+      ["bunting", "festive", 12, 6, "walk"],
+      ["barrel", "stack", 11, 1],
+      ["goods_shelf", "provisions", 12, 1],
+      ["crate", "stack", 13, 1],
+      ["sack", "pile", 13, 3],
+      ["keg_rack", "full", 11, 4],
+      ["fireplace", "dying", 7, 1],
+      ["kitchen_table", "messy", 7, 3],
+      ["dish_hutch", "full", 9, 1],
+      ["water_bucket", "full", 6, 1],
+      ["coat_pegs", "hats", 3, 1, "walk"],
+      ["dresser", "closed", 4, 1],
+      ["bench", "base", 1, 4]
+     ],
+     "light_sources": [{"id": "inn_hearth", "cell": [7, 7], "bright": 4, "dim": 3}, {"id": "inn_lamp", "cell": [11, 9], "bright": 3, "dim": 3}, {"id": "inn_kitchen", "cell": [7, 2], "bright": 2, "dim": 3}],
+     "objects": [{"cell": [13, 4], "id": "inn_stores", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"honeyed_ham": 3, "white_bread": 4, "supply_pack": 1}}],
+     "examines": [
+      {
+       "id": "inn_ledger",
+       "cell": [4, 6],
+       "ability": "int",
+       "skill": "history",
+       "dc": 8,
+       "name": {"ko": "숙박부", "en": "The Guest Book"},
+       "success": {
+        "text": {
+         "ko": "마지막 장. 큰 해넘이제 전날 방이 모두 찼다. 손님마다 적어 낸 이름 옆에 '내일 부를 이름' 칸이 있다. 어머니, 남편, 막내, 이름 모를 병사. 마지막 줄은 주인의 글씨다. 「올해는 나도 하나 적는다.」 그 뒤는 비어 있다.",
+         "en": "The last page. Every room taken on the eve of the Great Sunset rite. Beside each guest's name is a column: 'Name to call tomorrow.' Mother. Husband. My youngest. A soldier whose name I never knew. The last line is the innkeeper's hand: \"This year I have one of my own.\" The rest is blank."
+        }
+       },
+       "fail": {
+        "text": {
+         "ko": "마지막 장. 큰 해넘이제 전날 방이 모두 찼다. 손님마다 적어 낸 이름 옆에 '내일 부를 이름' 칸이 있다. 어머니, 남편, 막내, 이름 모를 병사. 마지막 줄은 주인의 글씨다. 「올해는 나도 하나 적는다.」 그 뒤는 비어 있다.",
+         "en": "The last page. Every room taken on the eve of the Great Sunset rite. Beside each guest's name is a column: 'Name to call tomorrow.' Mother. Husband. My youngest. A soldier whose name I never knew. The last line is the innkeeper's hand: \"This year I have one of my own.\" The rest is blank."
+        }
+       }
+      }
+     ],
+     "spawns": [
+      {
+       "id": "inn_halda",
+       "cell": [4, 8],
+       "monster": "commoner",
+       "team": "neutral",
+       "name": {"ko": "할다", "en": "Halda"},
+       "dialogue": "calledan_inn_halda",
+       "faction": "calledan_folk",
+       "facing": [1, 0],
+       "when": ["act1_refugees_saved"]
+      },
+      {
+       "id": "inn_orel",
+       "cell": [4, 8],
+       "monster": "priest_acolyte",
+       "team": "neutral",
+       "name": {"ko": "오렐 수사", "en": "Brother Orel"},
+       "dialogue": "calledan_inn_orel",
+       "faction": "calledan_folk",
+       "story_id": "orel",
+       "facing": [1, 0],
+       "when": ["!act1_refugees_saved", "!dead_orel"]
+      },
+      {
+       "id": "inn_keeper_other",
+       "cell": [4, 8],
+       "monster": "commoner",
+       "team": "neutral",
+       "name": {"ko": "늦게 온 상인", "en": "The Late Merchant"},
+       "dialogue": "calledan_inn_merchant",
+       "faction": "calledan_folk",
+       "facing": [1, 0],
+       "when": ["!act1_refugees_saved", "dead_orel"]
+      },
+      {
+       "id": "inn_elder",
+       "cell": [10, 9],
+       "monster": "commoner",
+       "team": "neutral",
+       "name": {"ko": "쉼터에서 깨어난 노인", "en": "The Old Man from the Hospice"},
+       "dialogue": "calledan_awakened",
+       "faction": "calledan_folk",
+       "facing": [0, 1],
+       "when": ["house_kept_freed"],
+       "look": {"skin": "#d0a888", "hair": "#d8d4c8", "tunic": "#7a7468", "weapon": ""}
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 3.2,
+     "name": {"ko": "여관 2층", "en": "The Slow Sun, Upper Floor"},
+     "rows": [
+      "###############",
+      "#N...#....#...#",
+      "#....#....#...#",
+      "#....d....#...#",
+      "#....##d###...#",
+      "#....d........#",
+      "#....#...###d##",
+      "######...#....#",
+      "#........#....#",
+      "#........d....#",
+      "###############"
+     ],
+     "props": [
+      ["bed", "made", 7, 1],
+      ["nightstand", "candle", 8, 1],
+      ["carpet", "blue", 7, 2, "walk"],
+      ["bed", "made", 11, 1],
+      ["nightstand", "plain", 12, 1],
+      ["dresser", "closed", 13, 3],
+      ["bed", "messy", 11, 8],
+      ["desk", "cluttered", 13, 7],
+      ["painting", "landscape", 2, 1, "walk"],
+      ["bench", "base", 1, 6],
+      ["bed", "made", 1, 9],
+      ["nightstand", "plain", 1, 8],
+      ["candelabra", "lit", 3, 8],
+      ["carpet", "worn", 2, 8, "walk"],
+      ["bookshelf", "half", 7, 9]
+     ],
+     "light_sources": [{"id": "inn_up_lamp", "cell": [7, 5], "bright": 3, "dim": 3}, {"id": "inn_up_lamp_b", "cell": [3, 8], "bright": 2, "dim": 3}],
+     "examines": [
+      {
+       "id": "inn_window",
+       "cell": [10, 5],
+       "ability": "wis",
+       "skill": "perception",
+       "dc": 5,
+       "name": {"ko": "창밖의 해시계탑", "en": "The Gnomon from the Window"},
+       "success": {
+        "text": {
+         "ko": "창으로 도시 한가운데 해시계탑이 보인다. 바늘 끝이 해를 가리킨다. 탑 그림자가 집집을 넘어 동쪽 끝까지 뻗어 있다. 15년째 같은 지붕 위에.",
+         "en": "Through the window, the Gnomon stands at the heart of the city, its needle pointing at the sun. Its shadow runs over the rooftops all the way east. For fifteen years, over the same rooftops."
+        }
+       },
+       "fail": {
+        "text": {
+         "ko": "창으로 도시 한가운데 해시계탑이 보인다. 바늘 끝이 해를 가리킨다. 탑 그림자가 집집을 넘어 동쪽 끝까지 뻗어 있다. 15년째 같은 지붕 위에.",
+         "en": "Through the window, the Gnomon stands at the heart of the city, its needle pointing at the sun. Its shadow runs over the rooftops all the way east. For fifteen years, over the same rooftops."
+        }
+       }
+      }
+     ],
+     "objects": [
+      {
+       "cell": [13, 9],
+       "id": "inn_guest_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"gold": 120, "potion_of_superior_healing": 1, "elixir_of_vigilance": 1}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "west_tower",
+   "note_ko": "서쪽 망루 — 1층 경비실, 2층 그늘진 계단(ca_west_tower — 덧문 셋), 3층 테반의 방, 꼭대기 첫째 닻 테반",
+   "at": [10, 38],
+   "base": 2,
+   "style": "keep",
+   "material": "stone",
+   "lit": false,
+   "roof": {"type": "flat", "key": "slate"},
+   "storeys": [
+    {
+     "level": 4,
+     "wall_h": 4.0,
+     "floor": "paver",
+     "name": {"ko": "서쪽 망루", "en": "West Watchtower"},
+     "rows": ["#############", "#....#.....U#", "#....#......#", "#....d......#", "#....#......#", "##d###......#", "#...........#", "#...........#", "#...........#", "#...........#", "######.######"],
+     "zones": [{"id": "tower_foot", "rect": [1, 1, 11, 9]}],
+     "props": [
+      ["weapon_rack", "half", 1, 1],
+      ["bunk_bed", "messy", 1, 3],
+      ["crate", "stack", 4, 1],
+      ["table", "toppled", 8, 8],
+      ["stool", "toppled", 7, 7, "walk"],
+      ["weapon_rack", "full", 7, 1],
+      ["barrel", "intact", 1, 9],
+      ["rubble", "small", 10, 8, "walk"],
+      ["papers", "a", 5, 7, "walk"],
+      ["armor_stand", "empty", 9, 1]
+     ],
+     "light_sources": [{"id": "west_foot_lamp", "cell": [10, 6], "bright": 2, "dim": 4}],
+     "objects": [{"cell": [1, 6], "id": "west_stores", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"oil_flask": 3, "gold": 26, "potion_of_greater_healing": 1}}],
+     "examines": [
+      {
+       "id": "west_watch_log",
+       "cell": [3, 1],
+       "ability": "int",
+       "skill": "history",
+       "dc": 10,
+       "name": {"ko": "망루 일지", "en": "The Watch Log"},
+       "success": {
+        "text": {
+         "ko": "「해 진 뒤 등불 셋. 해 뜨기 전 등불 하나.」 같은 글씨가 몇 해나 이어진다. 마지막 줄만 다르다. 「궁정 마법사 테반 님이 올라가심. 내려오지 않으심. 등불을 켤 시각이 오지 않음.」",
+         "en": "\"Three lamps after sunset. One before dawn.\" The same hand, year after year. Only the last line differs: \"Court mage Teven went up. Has not come down. The hour for lighting the lamps has not come.\""
+        }
+       },
+       "fail": {"text": {"ko": "망루 일지. 해마다 같은 글씨로 등불 켠 시각만 적혀 있다.", "en": "A watch log. Year after year, the same hand, noting only when the lamps were lit."}}
+      }
+     ]
+    },
+    {
+     "level": 4,
+     "wall_h": 3.8,
+     "floor": "paver",
+     "name": {"ko": "그늘진 계단", "en": "The Shadowed Stair"},
+     "rows": ["#############", "#..........N#", "#...........#", "#...........#", "#..##...##..#", "#..##...##..#", "#...........#", "#...........#", "#...........#", "#U..........#", "#############"],
+     "zones": [{"id": "west_tower", "rect": [1, 1, 11, 9]}],
+     "flags": [{"rect": [1, 1, 11, 9], "flags": ["shadow"]}],
+     "props": [
+      ["crate", "broken", 2, 2, "walk"],
+      ["rubble", "small", 6, 8, "walk"],
+      ["collapsed_shelf", "books", 10, 8],
+      ["storage_jar", "group", 1, 1],
+      ["cobweb", "corner_r", 11, 3, "walk"],
+      ["papers", "b", 6, 3, "walk"]
+     ],
+     "light_sources": [
+      {"id": "west_stair_lamp", "cell": [11, 3], "bright": 1, "dim": 2},
+      {"id": "west_light_a", "cell": [3, 2], "bright": 3, "dim": 2, "off": true},
+      {"id": "west_light_b", "cell": [7, 2], "bright": 3, "dim": 2, "off": true},
+      {"id": "west_light_c", "cell": [3, 7], "bright": 3, "dim": 2, "off": true}
+     ],
+     "objects": [
+      {
+       "id": "west_shutter_a",
+       "cell": [9, 2],
+       "material": "metal",
+       "hp": 15,
+       "ac": 15,
+       "blocks_movement": false,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+        "verb": {"ko": "덧문 열기", "en": "Open the shutter"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"light": "west_light_b"}]
+       }
+      },
+      {
+       "id": "west_shutter_b",
+       "cell": [5, 6],
+       "material": "metal",
+       "hp": 15,
+       "ac": 15,
+       "blocks_movement": false,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+        "verb": {"ko": "덧문 열기", "en": "Open the shutter"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"light": "west_light_a"}]
+       }
+      },
+      {
+       "id": "west_shutter_c",
+       "cell": [7, 9],
+       "material": "metal",
+       "hp": 15,
+       "ac": 15,
+       "blocks_movement": false,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "once": true,
+        "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+        "verb": {"ko": "덧문 열기", "en": "Open the shutter"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"light": "west_light_c"}]
+       }
+      }
+     ],
+     "spawns": [
+      {"id": "west_shade_0", "cell": [6, 5], "monster": "deep_shadow", "faction": "ca_west_tower", "facing": [1, 0]},
+      {"id": "west_shade_1", "cell": [2, 3], "monster": "deep_shadow", "faction": "ca_west_tower", "facing": [1, 0]},
+      {"id": "west_shade_2", "cell": [2, 7], "monster": "deep_shadow", "faction": "ca_west_tower", "facing": [1, 0]},
+      {"id": "west_shade_3", "cell": [6, 7], "monster": "deep_shadow", "faction": "ca_west_tower", "facing": [1, 0]},
+      {"id": "west_shade_4", "cell": [9, 8], "monster": "deep_shadow", "faction": "ca_west_tower", "facing": [1, -1]}
+     ]
+    },
+    {
+     "level": 4,
+     "wall_h": 3.6,
+     "floor": "floorboard",
+     "name": {"ko": "테반의 방", "en": "Teven's Room"},
+     "rows": ["#############", "#......#...U#", "#......#....#", "#......#....#", "#......d....#", "####d###....#", "#...........#", "#...........#", "#...........#", "#N..........#", "#############"],
+     "props": [
+      ["bed", "made", 1, 1],
+      ["nightstand", "candle", 2, 1],
+      ["desk", "cluttered", 4, 1],
+      ["chair", "n", 4, 2],
+      ["bookshelf", "full", 6, 1],
+      ["carpet", "blue", 3, 3, "walk"],
+      ["scrolls", "pile", 1, 4],
+      ["bookshelf", "half", 9, 1],
+      ["rune_stone", "blue", 6, 8],
+      ["ancient_machine", "dormant", 9, 8],
+      ["scrolls", "open", 3, 7, "walk"],
+      ["armchair", "e", 2, 8]
+     ],
+     "light_sources": [{"id": "west_room_lamp", "cell": [9, 6], "bright": 2, "dim": 4}, {"id": "west_room_candle", "cell": [3, 3], "bright": 2, "dim": 2}],
+     "objects": [
+      {
+       "cell": [1, 7],
+       "id": "teven_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"gold": 210, "spell_scroll_greater_invisibility": 1, "spell_scroll_cone_of_cold": 1, "potion_of_superior_healing": 1}
+      }
+     ],
+     "examines": [
+      {
+       "id": "teven_letter",
+       "cell": [4, 3],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "보내지 않은 편지", "en": "An Unsent Letter"},
+       "success": {
+        "text": {
+         "ko": "「폐하. 기일에 술을 가져다드린다는 핑계로 찾아뵙겠습니다. 우실 거면 제 앞에서 우십시오. 다른 데서 우시면 신하들이 겁을 먹습니다.」 접힌 자국이 닳도록 여러 번 폈다 접었다.",
+         "en": "\"Majesty. On her day I'll come by with wine, for an excuse. If you mean to weep, do it in front of me. Do it elsewhere and you'll frighten the courtiers.\" The creases are worn from being opened and folded again."
+        }
+       },
+       "fail": {"text": {"ko": "왕에게 쓴 편지. 부치지 않았다. 여러 번 폈다 접은 자국이 있다.", "en": "A letter to the King, never sent. It has been opened and folded many times."}}
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 3.2,
+     "floor": "paver",
+     "name": {"ko": "망루 꼭대기", "en": "The Tower Top"},
+     "rows": ["#############", "#..........N#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#...........#", "#############"],
+     "zones": [{"id": "first_anchor_top", "rect": [1, 1, 11, 9]}],
+     "props": [
+      ["magic_circle", "a_blue", 5, 5, "walk"],
+      ["rune_stone", "dormant", 2, 3],
+      ["rune_stone", "dormant_b", 8, 3],
+      ["rune_stone", "dormant_c", 2, 8],
+      ["rune_stone", "dormant", 9, 8],
+      ["bottles", "wine", 4, 7, "walk"],
+      ["stool", "base", 7, 7, "walk"]
+     ],
+     "light_sources": [{"id": "first_anchor_glow", "cell": [5, 5], "bright": 4, "dim": 4}],
+     "figures": [
+      {"id": "teven_beam", "cell": [5, 5], "beam": true, "solid": false, "when": ["!first_anchor_cut", "!seventh_anchor_cut"]},
+      {
+       "id": "teven_rest",
+       "cell": [5, 5],
+       "look": {"skin": "#c89878", "hair": "#e0dcd0", "tunic": "#3e4a72", "armor": "sunwarmed_robe", "hair_style": "hair_long", "cloak": "cloak_of_protection", "cloak_color": "#4a5a8a", "weapon": "quarterstaff"},
+       "facing": [1, 0],
+       "pose": ["down", 9.0],
+       "amber": false,
+       "when": ["first_anchor_cut"]
+      }
+     ],
+     "spawns": [
+      {
+       "id": "teven",
+       "cell": [5, 5],
+       "monster": "commoner",
+       "team": "neutral",
+       "facing": [0, 1],
+       "name": {"ko": "테반 루크", "en": "Teven Luk"},
+       "dialogue": "first_anchor",
+       "story_id": "teven",
+       "look": {"skin": "#c89878", "hair": "#e0dcd0", "tunic": "#3e4a72", "armor": "sunwarmed_robe", "hair_style": "hair_long", "cloak": "cloak_of_protection", "cloak_color": "#4a5a8a", "weapon": "quarterstaff"},
+       "when": ["!first_anchor_cut", "!seventh_anchor_cut"]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "royal_archive",
+   "note_ko": "왕립 서고 — 1층 열람실(이름의 책), 2층 서가·사서실",
+   "at": [104, 12],
+   "base": 2,
+   "style": "abbey",
+   "material": "stone",
+   "lit": true,
+   "roof": {"type": "ew", "key": "slate", "rise": 0.5, "cross": [[112.5, 4.4]]},
+   "storeys": [
+    {
+     "level": 5,
+     "wall_h": 5.0,
+     "floor": "paver",
+     "name": {"ko": "왕립 서고", "en": "The Royal Archive"},
+     "rows": [
+      "#################",
+      "#...#.......#...#",
+      "#...#.......#...#",
+      "#...d.......d...#",
+      "#...#.......#...#",
+      "#####.......#####",
+      "#...............#",
+      "#...............#",
+      "#...............#",
+      "#U..............#",
+      "#...............#",
+      "########.########"
+     ],
+     "zones": [{"id": "archive_hall", "rect": [1, 6, 15, 5]}],
+     "props": [
+      ["bookshelf_tall", "full", 5, 1],
+      ["bookshelf_tall", "full_b", 6, 1],
+      ["bookshelf_tall", "ladder", 10, 1],
+      ["bookshelf_tall", "full", 11, 1],
+      ["carpet", "blue", 8, 7, "walk"],
+      ["carpet", "blue", 8, 9, "walk"],
+      ["candelabra", "lit", 7, 3],
+      ["candelabra", "lit", 9, 3],
+      ["long_table", "set", 3, 7],
+      ["stool", "base", 3, 8, "walk"],
+      ["stool", "base", 4, 8, "walk"],
+      ["long_table", "empty", 11, 7],
+      ["stool", "base", 11, 8, "walk"],
+      ["stool", "base", 12, 8, "walk"],
+      ["statue_robed", "intact", 15, 6],
+      ["statue_robed", "intact", 1, 6],
+      ["bookshelf_tall", "half", 1, 1],
+      ["scrolls", "pile", 2, 1],
+      ["desk", "cluttered", 2, 4],
+      ["bookshelf_tall", "full_b", 13, 1],
+      ["bookshelf_tall", "full", 14, 1],
+      ["scrolls", "case", 15, 4],
+      ["books", "tall", 13, 4],
+      ["stained_glass", "pair", 8, 1, "walk"],
+      ["scrolls", "open", 6, 7, "walk"],
+      ["papers", "stack", 12, 10, "walk"],
+      ["books", "scattered", 5, 10, "walk"]
+     ],
+     "light_sources": [
+      {"id": "archive_lamp_a", "cell": [7, 4], "bright": 4, "dim": 3},
+      {"id": "archive_lamp_b", "cell": [3, 9], "bright": 3, "dim": 3},
+      {"id": "archive_lamp_c", "cell": [12, 9], "bright": 3, "dim": 3},
+      {"id": "archive_nook", "cell": [2, 2], "bright": 2, "dim": 2},
+      {"id": "archive_nook_b", "cell": [14, 2], "bright": 2, "dim": 2}
+     ],
+     "objects": [
+      {"cell": [8, 2], "id": "book_of_names_stand", "material": "wood", "hp": 30, "ac": 15, "blocks_movement": true, "art": "lectern.open"},
+      {
+       "cell": [2, 2],
+       "id": "archive_strongbox",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 20, "key": "", "locked": true},
+       "loot": {"gold": 240, "spell_scroll_banishment": 1, "spell_scroll_fireball": 2, "scholars_band": 1}
+      }
+     ],
+     "examines": [
+      {
+       "id": "book_of_names",
+       "cell": [8, 3],
+       "ability": "int",
+       "skill": "history",
+       "dc": 12,
+       "name": {"ko": "이름의 책", "en": "The Book of Names"},
+       "success": {
+        "text": {
+         "ko": "왕이 140년 동안 큰 해넘이제에 읽은 이름들. 마지막 장. 「…올해의 이름.」 그 아래는 비어 있고, 여백에 왕의 글씨가 있다. 「올해는 아무도 쓰지 않는다. 내년에도. 그다음 해에도. 이 책은 여기서 끝난다. 끝나는 것은 이 책뿐이다.」 앞쪽을 넘기니 한 쪽 전체에 한 줄만 큰 글씨로 적혀 있다. 「리세아」. 그 아래 작게 「세금」.",
+         "en": "The names the King read aloud at the Great Sunset rite for a hundred and forty years. The last page: \"...This year's names.\" Below it, blank, and in the margin the King's hand: \"No one is written this year. Nor next year. Nor the year after. This book ends here. The only thing that ends is this book.\" Turning back, you find a page with a single line in large letters: \"Lisea.\" Beneath it, small: \"taxes.\""
+        },
+        "unlock": ["read_book_of_names"]
+       },
+       "fail": {
+        "text": {
+         "ko": "왕이 140년 동안 큰 해넘이제에 읽은 이름들. 마지막 장은 비어 있고, 여백에 왕의 글씨가 있다. 「올해는 아무도 쓰지 않는다. 이 책은 여기서 끝난다.」",
+         "en": "The names the King read at the Great Sunset rite for a hundred and forty years. The last page is blank. In the margin, the King's hand: \"No one is written this year. This book ends here.\""
+        }
+       }
+      },
+      {
+       "id": "archive_isern_formula",
+       "cell": [13, 3],
+       "ability": "int",
+       "skill": "arcana",
+       "dc": 14,
+       "name": {"ko": "검산 기록", "en": "The Checked Sums"},
+       "success": {
+        "text": {
+         "ko": "궁정 마법사들이 이세른의 계산을 검산한 종이. 일곱 번 모두 '맞음'. 마지막 검산자의 서명 옆에 작은 글씨. 「맞는다. 그게 문제다. —오스렐」",
+         "en": "The court mages' check of Isern's calculation. Seven times over: 'Correct.' Beside the last signature, in small letters: \"It is correct. That is the trouble. —Osrel\""
+        }
+       },
+       "fail": {"text": {"ko": "누군가의 계산을 여러 사람이 검산한 종이. 모두 '맞음'이라 적혀 있다.", "en": "Someone's calculation, checked by many hands. Every one of them wrote 'Correct.'"}}
+      }
+     ]
+    },
+    {
+     "level": 3,
+     "wall_h": 3.6,
+     "floor": "floorboard",
+     "name": {"ko": "서고 2층 서가", "en": "Archive Stacks"},
+     "rows": [
+      "#################",
+      "#...............#",
+      "#...............#",
+      "#....BBB.BBB....#",
+      "#...............#",
+      "#....BBB.BBB....#",
+      "#...............#",
+      "#.......####d####",
+      "#.......#.......#",
+      "#N......d.......#",
+      "#.......#.......#",
+      "#################"
+     ],
+     "props": [
+      ["bookshelf_tall", "full", 1, 1],
+      ["bookshelf_tall", "full_b", 2, 1],
+      ["bookshelf_tall", "half", 3, 1],
+      ["bookshelf_tall", "ladder", 12, 1],
+      ["bookshelf_tall", "full", 13, 1],
+      ["bookshelf_tall", "full_b", 15, 1],
+      ["bookshelf_tall", "half", 5, 3],
+      ["bookshelf_tall", "full", 6, 3],
+      ["bookshelf_tall", "full_b", 7, 3],
+      ["bookshelf_tall", "full", 9, 3],
+      ["bookshelf_tall", "full_b", 10, 3],
+      ["bookshelf_tall", "half", 11, 3],
+      ["bookshelf_tall", "full_b", 5, 5],
+      ["bookshelf_tall", "half", 6, 5],
+      ["bookshelf_tall", "full", 7, 5],
+      ["bookshelf_tall", "half", 9, 5],
+      ["bookshelf_tall", "full", 10, 5],
+      ["bookshelf_tall", "full_b", 11, 5],
+      ["desk", "intact", 10, 8],
+      ["chair", "n", 10, 9],
+      ["armchair", "w", 13, 10],
+      ["carpet", "green", 12, 9, "walk"],
+      ["display_cabinet", "curios", 15, 8],
+      ["ledger", "stack", 9, 10],
+      ["books", "tall", 2, 4, "walk"],
+      ["scrolls", "pile", 14, 4],
+      ["candelabra", "lit", 8, 2]
+     ],
+     "light_sources": [{"id": "stacks_lamp", "cell": [8, 1], "bright": 3, "dim": 3}, {"id": "stacks_lamp_b", "cell": [3, 7], "bright": 3, "dim": 3}, {"id": "librarian_lamp", "cell": [12, 8], "bright": 3, "dim": 2}],
+     "objects": [
+      {
+       "cell": [15, 10],
+       "id": "librarian_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"gold": 130, "spell_scroll_greater_restoration": 1, "spell_scroll_dimension_door": 1}
+      }
+     ],
+     "examines": [
+      {
+       "id": "librarian_note",
+       "cell": [11, 8],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "사서의 쪽지", "en": "The Librarian's Note"},
+       "success": {
+        "text": {
+         "ko": "「책은 왕께서 직접 가져다 두고 가셨다. 울지 않으셨다. 이제 울지 않으실 거라고, 웃으며 말씀하셨다. 나는 그게 더 무서웠다.」",
+         "en": "\"The King brought the book back himself. He did not weep. He told me, smiling, that he would not weep again. That frightened me more.\""
+        }
+       },
+       "fail": {
+        "text": {
+         "ko": "「책은 왕께서 직접 가져다 두고 가셨다. 울지 않으셨다. 이제 울지 않으실 거라고, 웃으며 말씀하셨다. 나는 그게 더 무서웠다.」",
+         "en": "\"The King brought the book back himself. He did not weep. He told me, smiling, that he would not weep again. That frightened me more.\""
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "water_office",
+   "note_ko": "물 관리청 — 1층 사무실, 지하 = 칼레단 하수로(ca_sewer 거미 4 + 깊은 그림자 3 → 해시계탑 지하)",
+   "at": [64, 88],
+   "base": 2,
+   "style": "manor",
+   "material": "stone",
+   "lit": false,
+   "roof": {"type": "ew", "key": "slate", "rise": 0.42, "cross": [[78.5, 4.2]], "chimneys": [[67.0, 92.0], [88.6, 92.0]]},
+   "storeys": [
+    {
+     "level": 4,
+     "wall_h": 4.0,
+     "floor": "paver",
+     "name": {"ko": "물 관리청", "en": "The Water Office"},
+     "rows": [
+      "############################",
+      "#......#...........#.......#",
+      "#......#...........#.......#",
+      "#......d...........d.......#",
+      "#......#...........#.......#",
+      "########...........#########",
+      "#..........................#",
+      "#..........................#",
+      "#..........................#",
+      "#..........................#",
+      "#..........................#",
+      "#..........................#",
+      "#N.........................#",
+      "##############.#############"
+     ],
+     "zones": [{"id": "water_office", "rect": [1, 1, 26, 12]}],
+     "props": [
+      ["desk", "cluttered", 2, 1],
+      ["bookshelf", "full", 4, 1],
+      ["bookshelf", "half", 5, 1],
+      ["chair", "n", 2, 2],
+      ["cabinet", "closed", 1, 4],
+      ["valve_wheel", "rusted", 10, 1, "walk"],
+      ["valve_wheel", "idle", 12, 1, "walk"],
+      ["valve_wheel", "rusted", 14, 1, "walk"],
+      ["shop_counter", "closed", 11, 6],
+      ["shop_counter", "tidy", 15, 6],
+      ["bench", "base", 4, 9],
+      ["bench", "base", 20, 9],
+      ["barrel", "water", 26, 6],
+      ["barrel", "water", 25, 6],
+      ["bed", "made", 21, 1],
+      ["dresser", "closed", 23, 1],
+      ["weapon_rack", "half", 26, 1],
+      ["painting", "landscape", 22, 6, "walk"],
+      ["tapestry", "bands", 5, 6, "walk"],
+      ["ledger", "open", 24, 9],
+      ["papers", "a", 13, 8, "walk"],
+      ["papers", "b", 16, 10, "walk"],
+      ["queue_posts", "rope", 12, 8],
+      ["queue_posts", "down", 16, 8, "walk"],
+      ["crate", "stack", 26, 11],
+      ["carpet", "worn", 13, 11, "walk"]
+     ],
+     "light_sources": [{"id": "water_lamp_a", "cell": [6, 8], "bright": 3, "dim": 3}, {"id": "water_lamp_b", "cell": [20, 8], "bright": 3, "dim": 3}, {"id": "water_lamp_c", "cell": [13, 3], "bright": 3, "dim": 3}],
+     "objects": [{"cell": [26, 12], "id": "water_stores", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"oil_flask": 4, "gold": 31, "antidote": 2}}],
+     "examines": [
+      {
+       "id": "water_plan",
+       "cell": [13, 4],
+       "ability": "wis",
+       "skill": "survival",
+       "dc": 15,
+       "name": {"ko": "하수로 도면", "en": "The Sewer Plan"},
+       "success": {
+        "text": {
+         "ko": "벽 한 면이 도시 물길 도면이다. 먼지를 털고 물이 흐르는 쪽을 더듬어 보니, 가장 굵은 선 하나가 해시계탑 아래로 곧장 들어간다. 정문을 지나지 않고 탑 지하로 가는 길이다. 어디서 꺾어야 하는지 외웠다.",
+         "en": "One whole wall is a plan of the city's waterways. You brush off the dust and trace the flow: the thickest line of all runs straight beneath the Gnomon. A way into the tower's cellars that never passes the front gate. You memorize the turns."
+        },
+        "unlock": ["sewer_way_found"]
+       },
+       "fail": {"text": {"ko": "벽 한 면이 도시 물길 도면이다. 선이 너무 많다. 어느 길이 어디로 가는지 알아보기 어렵다.", "en": "One whole wall is a plan of the city's waterways. Too many lines. Hard to tell which leads where."}}
+      }
+     ]
+    }
+   ],
+   "cellar": {
+    "level": 3,
+    "wall_h": 3.0,
+    "floor": "paver",
+    "name": {"ko": "칼레단 하수로", "en": "The Calledan Sewers"},
+    "rows": [
+     "############################",
+     "#U....#.......#............#",
+     "#.....#.......#............#",
+     "#.............#.....###....#",
+     "#.....#.......#.....###....#",
+     "###.###.......#............#",
+     "#.....#...............######",
+     "#.....#.......#............#",
+     "#.............#............#",
+     "#.....#...######....###....#",
+     "#.....#...#....#....###....#",
+     "#######...#....#...........#",
+     "#..............d...........#",
+     "############################"
+    ],
+    "zones": [{"id": "sewer", "rect": [1, 1, 26, 12]}],
+    "props": [
+     ["wall_sewer", "mossy", 3, 1, "walk"],
+     ["sewer_outlet", "grate", 9, 1],
+     ["mushroom", "big", 2, 4],
+     ["mushroom", "cluster_a", 5, 2, "walk"],
+     ["toadstool", "glow_a", 12, 2],
+     ["toadstool", "glow_b", 7, 7],
+     ["mushroom", "cluster_c", 13, 8, "walk"],
+     ["toadstool", "glow_violet", 18, 2],
+     ["web_cocoon", "standing", 24, 1],
+     ["web_cocoon", "cluster", 26, 8],
+     ["web_cocoon", "standing", 16, 8],
+     ["cobweb", "corner_l", 15, 1, "walk"],
+     ["cobweb", "corner_r", 26, 1, "walk"],
+     ["cobweb", "floor", 19, 8, "walk"],
+     ["drain_grate", "grate", 10, 4, "walk"],
+     ["drain_grate", "clogged", 4, 8, "walk"],
+     ["barrel", "broken", 1, 10],
+     ["crate", "broken", 5, 10],
+     ["toadstool", "glow_a", 20, 11],
+     ["toadstool", "glow_b", 25, 3],
+     ["skeleton", "sitting", 12, 10],
+     ["mushroom", "cluster_b", 8, 10, "walk"],
+     ["rubble", "small", 3, 6, "walk"],
+     ["toadstool", "glow_a", 3, 12, "walk"],
+     ["drain_grate", "grate", 18, 6, "walk"]
+    ],
+    "light_sources": [
+     {"id": "glow_sewer_a", "cell": [12, 2], "bright": 1, "dim": 3},
+     {"id": "glow_sewer_b", "cell": [7, 7], "bright": 1, "dim": 3},
+     {"id": "glow_sewer_c", "cell": [18, 2], "bright": 1, "dim": 3},
+     {"id": "glow_sewer_d", "cell": [20, 11], "bright": 1, "dim": 3},
+     {"id": "glow_sewer_e", "cell": [25, 3], "bright": 1, "dim": 3},
+     {"id": "glow_sewer_f", "cell": [3, 12], "bright": 1, "dim": 3},
+     {"id": "glow_sewer_exit", "cell": [25, 12], "bright": 2, "dim": 2},
+     {"id": "glow_sewer_g", "cell": [2, 4], "bright": 1, "dim": 2}
+    ],
+    "objects": [
+     {
+      "cell": [11, 10],
+      "id": "sewer_pack",
+      "material": "wood",
+      "hp": 8,
+      "ac": 15,
+      "blocks_movement": true,
+      "art": "crate.intact",
+      "loot": {"potion_of_superior_healing": 1, "gold": 64, "spell_scroll_daylight": 1}
+     }
+    ],
+    "examines": [
+     {
+      "id": "sewer_marks",
+      "cell": [4, 3],
+      "ability": "wis",
+      "skill": "survival",
+      "dc": 12,
+      "name": {"ko": "벽의 발톱 자국", "en": "Claw Marks on the Wall"},
+      "success": {"text": {"ko": "벽에 낮게 그은 발톱 자국. 고블린 길 표시다. 화살 하나와 버섯 하나. 「이쪽, 먹지 마.」", "en": "Low claw marks on the wall. Goblin way-signs. One arrow, one mushroom. \"This way. Don't eat.\""}},
+      "fail": {"text": {"ko": "벽에 낮게 그은 발톱 자국. 고블린 길 표시다. 화살 하나와 버섯 하나. 「이쪽, 먹지 마.」", "en": "Low claw marks on the wall. Goblin way-signs. One arrow, one mushroom. \"This way. Don't eat.\""}}
+     }
+    ],
+    "spawns": [
+     {"id": "sewer_spider_0", "cell": [18, 4], "monster": "giant_spider", "faction": "ca_sewer", "facing": [-1, 0]},
+     {"id": "sewer_spider_1", "cell": [24, 5], "monster": "giant_spider", "faction": "ca_sewer", "facing": [-1, 0]},
+     {"id": "sewer_spider_2", "cell": [17, 7], "monster": "giant_spider", "faction": "ca_sewer", "facing": [-1, 0]},
+     {"id": "sewer_spider_3", "cell": [24, 8], "monster": "giant_spider", "faction": "ca_sewer", "facing": [-1, 0]},
+     {"id": "sewer_shade_0", "cell": [19, 10], "monster": "deep_shadow", "faction": "ca_sewer", "facing": [-1, 0]},
+     {"id": "sewer_shade_1", "cell": [25, 10], "monster": "deep_shadow", "faction": "ca_sewer", "facing": [-1, 0]},
+     {"id": "sewer_shade_2", "cell": [22, 7], "monster": "deep_shadow", "faction": "ca_sewer", "facing": [-1, 0]}
+    ]
+   }
+  }
+ ],
+ "zones": [
+  {"id": "gate_yard", "points": [[19, 112], [39, 112], [39, 130], [19, 130]]},
+  {"id": "festival_street", "points": [[22, 61], [39, 61], [39, 103], [22, 103]]},
+  {"id": "orso_mother_spot", "points": [[32, 67], [37, 67], [37, 73], [32, 73]]},
+  {"id": "square", "points": [[58, 49], [95, 49], [95, 82], [58, 82]]},
+  {"id": "observatory_quarter", "points": [[100, 24], [127, 24], [127, 42], [100, 42]]},
+  {"id": "arrival_talk", "points": [[24, 116], [38, 116], [38, 123], [24, 123]]},
+  {"id": "gate_square", "points": [[113, 57], [153, 57], [153, 93], [113, 93]]},
+  {"id": "queen_garden", "points": [[101, 108], [150, 108], [150, 127], [101, 127]]},
+  {"id": "west_gate_tower_yard", "points": [[8, 49], [25, 49], [25, 61], [8, 61]]},
+  {"id": "lamp_front", "points": [[122, 58], [147, 58], [147, 81], [122, 81]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [30, 124]},
+  {"id": "rogue", "cell": [31, 124]},
+  {"id": "cleric", "cell": [30, 125]},
+  {"id": "wizard", "cell": [31, 125]},
+  {"id": "calledan_entry", "cell": [30, 125]},
+  {"id": "gnomon_back_entry", "cell": [133, 59]},
+  {"id": "sewer_back_entry", "cell": [228, 134]},
+  {"id": "fest_wraith_0", "cell": [25, 65], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
+  {"id": "fest_wraith_1", "cell": [28, 70], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
+  {"id": "fest_wraith_2", "cell": [24, 76], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
+  {"id": "fest_wraith_3", "cell": [28, 83], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
+  {"id": "fest_wraith_4", "cell": [25, 89], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
+  {"id": "fest_wraith_5", "cell": [28, 95], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
+  {
+   "id": "marok_square",
+   "cell": [63, 70],
+   "monster": "marok_els",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["ashcloak_allied", "!dead_marok", "!act3_with_ashcloak", "!square_blocked"],
+   "story_id": "marok"
+  },
+  {
+   "id": "square_knight_0",
+   "cell": [62, 68],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["!act3_with_ashcloak", "!square_blocked"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "square_knight_1",
+   "cell": [62, 72],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["!act3_with_ashcloak", "!square_blocked"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "square_knight_2",
+   "cell": [64, 73],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["!act3_with_ashcloak", "!square_blocked"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "serei_square",
+   "cell": [88, 68],
+   "monster": "serei_dahm",
+   "team": "neutral",
+   "faction": "house_square",
+   "facing": [-1, 0],
+   "when": ["house_protected|house_seized", "!dead_serei", "!act3_with_house", "!square_blocked"],
+   "story_id": "serei"
+  },
+  {
+   "id": "square_brother_0",
+   "cell": [89, 66],
+   "monster": "priest",
+   "team": "neutral",
+   "faction": "house_square",
+   "facing": [-1, 0],
+   "when": ["!act3_with_house", "!square_blocked"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
+  {
+   "id": "square_brother_1",
+   "cell": [89, 70],
+   "monster": "priest",
+   "team": "neutral",
+   "faction": "house_square",
+   "facing": [-1, 0],
+   "when": ["!act3_with_house", "!square_blocked"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
+  {"id": "osrel_square", "cell": [76, 75], "monster": "osrel", "team": "neutral", "faction": "mage_square", "facing": [0, -1], "when": ["!dead_osrel", "!square_blocked"], "story_id": "osrel"},
+  {
+   "id": "square_mage_0",
+   "cell": [72, 77],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_square",
+   "facing": [1, -1],
+   "when": ["!square_blocked"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "square_mage_1",
+   "cell": [80, 76],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_square",
+   "facing": [-1, -1],
+   "when": ["!square_blocked"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "block_knight_0",
+   "cell": [68, 66],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_knight_1",
+   "cell": [82, 66],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_knight_2",
+   "cell": [70, 72],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_knight_3",
+   "cell": [80, 72],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_serei",
+   "cell": [75, 70],
+   "monster": "serei_dahm",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed", "!dead_serei"],
+   "story_id": "serei"
+  },
+  {
+   "id": "block_priest_0",
+   "cell": [70, 69],
+   "monster": "priest",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
+  {
+   "id": "block_priest_1",
+   "cell": [81, 69],
+   "monster": "priest",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
+  {
+   "id": "block_mage_0",
+   "cell": [69, 68],
+   "monster": "dusk_mage",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "block_mage_1",
+   "cell": [82, 68],
+   "monster": "dusk_mage",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "block_mage_2",
+   "cell": [75, 73],
+   "monster": "dusk_mage",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {"id": "obs_mage_0", "cell": [105, 28], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
+  {"id": "obs_mage_1", "cell": [118, 28], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
+  {"id": "obs_mage_2", "cell": [111, 33], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
+  {"id": "obs_mage_3", "cell": [105, 37], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
+  {"id": "obs_mage_4", "cell": [120, 37], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
+  {
+   "id": "calm_mage_0",
+   "cell": [107, 30],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_calm",
+   "facing": [1, 0],
+   "when": ["observatory_calmed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"},
+   "dialogue": "calledan_calm_mage"
+  },
+  {
+   "id": "calm_mage_1",
+   "cell": [117, 31],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_calm",
+   "facing": [-1, 0],
+   "when": ["observatory_calmed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"},
+   "dialogue": "calledan_calm_mage"
+  },
+  {
+   "id": "calm_mage_2",
+   "cell": [110, 38],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_calm",
+   "facing": [1, 1],
+   "when": ["observatory_calmed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"},
+   "dialogue": "calledan_calm_mage"
+  },
+  {
+   "id": "lamplighter",
+   "cell": [133, 64],
+   "monster": "lamplighter",
+   "team": "neutral",
+   "faction": "gate_lamp",
+   "facing": [-1, 0],
+   "dialogue": "gnomon_gate",
+   "story_id": "lamplighter",
+   "death_flags": ["gate_open"],
+   "light": {"bright": 2, "dim": 3}
+  },
+  {"id": "gate_shade_0", "cell": [125, 69], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
+  {"id": "gate_shade_1", "cell": [127, 74], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
+  {"id": "gate_shade_2", "cell": [138, 74], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
+  {"id": "gate_shade_3", "cell": [141, 69], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
+  {"id": "odric", "cell": [139, 63], "monster": "odric_vartan", "team": "neutral", "faction": "vartan_gate", "facing": [-1, 0], "when": ["!dead_odric"], "dialogue": "calledan_odric"},
+  {
+   "id": "gate_brother_0",
+   "cell": [138, 60],
+   "monster": "priest",
+   "team": "neutral",
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"},
+   "faction": "house_gate",
+   "facing": [-1, 1],
+   "when": ["!act3_with_house"]
+  },
+  {
+   "id": "gate_brother_1",
+   "cell": [140, 60],
+   "monster": "priest",
+   "team": "neutral",
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"},
+   "faction": "house_gate",
+   "facing": [-1, 1],
+   "when": ["!act3_with_house"]
+  },
+  {
+   "id": "gate_knight_0",
+   "cell": [122, 64],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "gate_knight_1",
+   "cell": [122, 68],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "gate_knight_2",
+   "cell": [121, 66],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "gate_knight_3",
+   "cell": [120, 69],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "procession_0",
+   "cell": [26, 122],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "calledan_folk",
+   "facing": [0, -1],
+   "when": ["house_kept_freed"],
+   "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"},
+   "dialogue": "calledan_awakened",
+   "look": {"skin": "#d8b090", "hair": "#8a8074", "tunic": "#8a8478", "weapon": ""}
+  },
+  {
+   "id": "procession_1",
+   "cell": [27, 124],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "calledan_folk",
+   "facing": [0, -1],
+   "when": ["house_kept_freed"],
+   "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"},
+   "dialogue": "calledan_awakened",
+   "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#8a8478", "weapon": ""}
+  },
+  {
+   "id": "procession_2",
+   "cell": [25, 120],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "calledan_folk",
+   "facing": [0, -1],
+   "when": ["house_kept_freed"],
+   "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"},
+   "dialogue": "calledan_awakened",
+   "look": {"skin": "#b88860", "hair": "#c8c0b0", "tunic": "#8a8478", "weapon": ""}
+  }
+ ],
+ "figures": [
+  {"id": "feast_0", "cell": [33, 64], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "feast_1", "cell": [35, 67], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [0, -1], "pose": ["walk", 0.12]},
+  {"id": "feast_2", "cell": [32, 70], "look": {"skin": "#d0a888", "hair": "#4a3020", "tunic": "#c88a3a"}, "facing": [1, 0], "pose": ["walk", 0.5]},
+  {"id": "feast_3", "cell": [34, 72], "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#c88a3a"}, "facing": [0, 1], "pose": ["walk", 0.5]},
+  {"id": "feast_4", "cell": [33, 76], "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#5a7a4a"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
+  {"id": "feast_5", "cell": [35, 79], "look": {"skin": "#e0b898", "hair": "#4a3020", "tunic": "#5a7a4a"}, "facing": [0, -1], "pose": ["walk", 0.12]},
+  {"id": "feast_6", "cell": [32, 81], "look": {"skin": "#b88860", "hair": "#c8c0b0", "tunic": "#8a5a3a"}, "facing": [1, -1], "pose": ["walk", 0.12]},
+  {"id": "feast_7", "cell": [34, 84], "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#b8564a"}, "facing": [1, -1], "pose": ["cast_point", 0.3]},
+  {"id": "feast_8", "cell": [33, 88], "look": {"skin": "#d0a888", "hair": "#5a3a24", "tunic": "#c88a3a"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
+  {"id": "feast_9", "cell": [35, 91], "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#2e6a6a"}, "facing": [0, 1], "pose": ["walk", 0.5]},
+  {"id": "feast_10", "cell": [32, 94], "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#6a5a9a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+  {"id": "feast_11", "cell": [34, 97], "look": {"skin": "#c09070", "hair": "#6a3a1e", "tunic": "#3e5a7a"}, "facing": [1, -1], "pose": ["cast_point", 0.3]},
+  {"id": "feast_12", "cell": [29, 72], "look": {"skin": "#c09070", "hair": "#3a2a1e", "tunic": "#d8d0c0"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+  {"id": "feast_13", "cell": [28, 80], "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#b8564a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+  {"id": "feast_14", "cell": [29, 89], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#2e6a6a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]},
+  {"id": "feast_15", "cell": [26, 68], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#d8d0c0"}, "facing": [-1, 0], "pose": ["walk", 0.12]},
+  {"id": "feast_16", "cell": [25, 84], "look": {"skin": "#8a6040", "hair": "#3a2a1e", "tunic": "#c88a3a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "feast_17", "cell": [28, 97], "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#a84038"}, "facing": [-1, 0], "pose": ["walk", 0.12]},
+  {"id": "flower_girl", "cell": [31, 103], "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#d8d0c0"}, "facing": [0, 1], "pose": ["cast_point", 0.3], "size": 0.92},
+  {"id": "drunk_man", "cell": [36, 87], "look": {"skin": "#c09070", "hair": "#4a3020", "tunic": "#7a4a6a"}, "facing": [-1, 0], "pose": ["cast_point", 0.3]},
+  {"id": "father", "cell": [35, 74], "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#3e5a7a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+  {"id": "child_up", "cell": [36, 74], "look": {"skin": "#d8b090", "hair": "#4a3020", "tunic": "#c88a3a"}, "facing": [1, 0], "pose": ["cast_point", 0.3], "size": 0.62},
+  {"id": "old_woman", "cell": [32, 86], "look": {"skin": "#d0a888", "hair": "#d8d4c8", "tunic": "#6a5a4a"}, "facing": [1, -1], "pose": ["idle", 0.0], "size": 0.9},
+  {"id": "orso_mother_fig", "cell": [34, 69], "look": {"skin": "#7a8a60", "hair": "#c8c0b0", "tunic": "#8a3a40"}, "facing": [0, -1], "pose": ["cast_point", 0.3], "size": 1.02},
+  {"id": "gate_folk_0", "cell": [27, 119], "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "gate_folk_1", "cell": [34, 116], "look": {"skin": "#a87850", "hair": "#4a3020", "tunic": "#2e6a6a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "gate_folk_2", "cell": [35, 121], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#6a5a9a"}, "facing": [-1, 0], "pose": ["idle", 0.0]},
+  {"id": "gate_folk_3", "cell": [25, 124], "look": {"skin": "#c8a080", "hair": "#3a2a1e", "tunic": "#a84038"}, "facing": [1, 0], "pose": ["walk", 0.5]},
+  {"id": "gate_folk_4", "cell": [23, 117], "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#3e5a7a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+  {"id": "gate_folk_5", "cell": [35, 125], "look": {"skin": "#d0a888", "hair": "#a07040", "tunic": "#8a5a3a"}, "facing": [-1, -1], "pose": ["walk", 0.12]},
+  {"id": "gate_folk_6", "cell": [28, 115], "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#3e5a7a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "gate_guard_w", "cell": [27, 127], "look": {"skin": "#c09070", "hair": "#3a2a1e", "tunic": "#3a4a6a", "armor": "chain_shirt", "weapon": "spear"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "gate_guard_e", "cell": [34, 127], "look": {"skin": "#b88860", "hair": "#2a2018", "tunic": "#3a4a6a", "armor": "chain_shirt", "weapon": "spear"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_0", "cell": [66, 54], "look": {"skin": "#8a6040", "hair": "#a07040", "tunic": "#b8564a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_1", "cell": [70, 53], "look": {"skin": "#c09070", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_2", "cell": [73, 55], "look": {"skin": "#c09070", "hair": "#a07040", "tunic": "#d8d0c0"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_3", "cell": [79, 53], "look": {"skin": "#e0b898", "hair": "#6a3a1e", "tunic": "#3e5a7a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_4", "cell": [83, 54], "look": {"skin": "#c8a080", "hair": "#8a8074", "tunic": "#3e5a7a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_5", "cell": [86, 57], "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#a84038"}, "facing": [-1, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_6", "cell": [62, 58], "look": {"skin": "#8a6040", "hair": "#8a8074", "tunic": "#7a4a6a"}, "facing": [1, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_7", "cell": [61, 66], "look": {"skin": "#c09070", "hair": "#4a3020", "tunic": "#3e5a7a"}, "facing": [1, 0], "pose": ["walk", 0.5]},
+  {"id": "square_folk_8", "cell": [64, 76], "look": {"skin": "#e0b898", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_9", "cell": [70, 79], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#b8564a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_10", "cell": [82, 79], "look": {"skin": "#d8b090", "hair": "#3a2a1e", "tunic": "#b8564a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_11", "cell": [90, 73], "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#8a5a3a"}, "facing": [-1, 0], "pose": ["walk", 0.12]},
+  {"id": "square_folk_12", "cell": [63, 57], "look": {"skin": "#e0b898", "hair": "#2e241c", "tunic": "#2e6a6a"}, "facing": [0, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_13", "cell": [89, 57], "look": {"skin": "#e0b898", "hair": "#4a3020", "tunic": "#5a7a4a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_14", "cell": [73, 58], "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#2e6a6a"}, "facing": [1, 1], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_15", "cell": [78, 59], "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#d8d0c0"}, "facing": [-1, 1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_16", "cell": [72, 69], "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#a84038"}, "facing": [1, -1], "pose": ["idle", 0.0]},
+  {"id": "square_folk_17", "cell": [65, 81], "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#d8d0c0"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_18", "cell": [80, 79], "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#5a7a4a"}, "facing": [-1, 0], "pose": ["cast_point", 0.3]},
+  {"id": "square_folk_19", "cell": [76, 79], "look": {"skin": "#e0b898", "hair": "#8a8074", "tunic": "#7a4a6a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+  {"id": "square_folk_20", "cell": [91, 58], "look": {"skin": "#a87850", "hair": "#5a3a24", "tunic": "#2e6a6a"}, "facing": [-1, 0], "pose": ["idle", 0.0]},
+  {"id": "square_folk_21", "cell": [88, 79], "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#2e6a6a"}, "facing": [-1, -1], "pose": ["cast_point", 0.3]},
+  {"id": "herald", "cell": [75, 47], "look": {"skin": "#c8a080", "hair": "#8a8074", "tunic": "#8a2f34", "armor": "sunwarmed_robe"}, "facing": [0, 1], "pose": ["cast_point", 0.3]},
+  {"id": "mourner_0", "cell": [115, 109], "look": {"skin": "#8a6040", "hair": "#3a2a1e", "tunic": "#2e6a6a"}, "facing": [1, 1], "pose": ["idle", 0.0]},
+  {"id": "mourner_1", "cell": [131, 113], "look": {"skin": "#c09070", "hair": "#2e241c", "tunic": "#3e5a7a"}, "facing": [-1, 1], "pose": ["idle", 0.0]},
+  {"id": "mourner_2", "cell": [121, 121], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#7a4a6a"}, "facing": [1, 0], "pose": ["idle", 0.0]},
+  {"id": "mourner_3", "cell": [129, 121], "look": {"skin": "#8a6040", "hair": "#8a8074", "tunic": "#b8564a"}, "facing": [-1, 0], "pose": ["idle", 0.0]},
+  {
+   "id": "vartan_bound_0",
+   "cell": [142, 62],
+   "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#4a4a44"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  },
+  {
+   "id": "vartan_bound_1",
+   "cell": [143, 63],
+   "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a44"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  },
+  {
+   "id": "vartan_bound_2",
+   "cell": [144, 62],
+   "look": {"skin": "#d8b090", "hair": "#c8c0b0", "tunic": "#4a4a44"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  },
+  {
+   "id": "vartan_bound_3",
+   "cell": [145, 63],
+   "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#4a4a44"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  },
+  {
+   "id": "vartan_bound_4",
+   "cell": [142, 64],
+   "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#6a5a48"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  },
+  {
+   "id": "vartan_bound_5",
+   "cell": [144, 64],
+   "look": {"skin": "#d0a888", "hair": "#5a3a24", "tunic": "#4a4a44"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  },
+  {
+   "id": "vartan_bound_6",
+   "cell": [143, 65],
+   "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#5a4a3a"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  },
+  {
+   "id": "vartan_bound_7",
+   "cell": [145, 65],
+   "look": {"skin": "#e0b898", "hair": "#6a3a1e", "tunic": "#5a4a3a"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "amber": false,
+   "when": ["!leonic_opened_land", "!lamplighter_remembers"]
+  }
+ ],
+ "allies": [{"zone": "gate_square", "faction": "ashcloak_ally", "when": ["act3_with_ashcloak"]}],
+ "escapes": [{"zone": "square", "faction": "square_foes", "set": ["square_passed"]}],
+ "flag_effects": [
+  {"flag": "seventh_anchor_kept", "effects": [{"type": "break", "object": "tower_rubble"}]},
+  {"flag": "sewer_way_found", "effects": [{"type": "mark", "cell": [229, 134], "text": {"ko": "해시계탑 지하", "en": "Beneath the Gnomon"}}]}
+ ],
+ "waypoints": [
+  {"id": "calledan_gate", "cell": [31, 124], "name": {"ko": "칼레단 성문", "en": "Calledan Gate"}},
+  {"id": "calledan_square", "cell": [78, 60], "name": {"ko": "축제 광장", "en": "The Festival Square"}},
+  {"id": "calledan_gnomon", "cell": [116, 69], "name": {"ko": "해시계탑 정문", "en": "The Gnomon Gate"}},
+  {"id": "calledan_archive", "cell": [112, 26], "name": {"ko": "천문원", "en": "The Observatory Quarter"}}
+ ],
+ "transitions": [
+  {"cell": [133, 57], "to": "gnomon", "spawn": "gnomon_entry", "when": ["gate_open"], "name": {"ko": "해시계탑으로", "en": "Into the Gnomon"}},
+  {"cell": [230, 133], "to": "gnomon", "spawn": "sewer_entry", "when": ["greyear_tunnel_map|sewer_way_found"], "name": {"ko": "해시계탑 지하로", "en": "Beneath the Gnomon"}},
+  {"cell": [230, 134], "to": "gnomon", "spawn": "sewer_entry", "when": ["greyear_tunnel_map|sewer_way_found"], "name": {"ko": "해시계탑 지하로", "en": "Beneath the Gnomon"}}
+ ],
+ "objects": [
+  {
+   "id": "fest_torch_a",
+   "cell": [30, 66],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_a"}]
+   }
+  },
+  {
+   "id": "fest_torch_b",
+   "cell": [27, 75],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_b"}]
+   }
+  },
+  {
+   "id": "fest_torch_c",
+   "cell": [30, 84],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_c"}]
+   }
+  },
+  {
+   "id": "fest_torch_d",
+   "cell": [27, 93],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_d"}]
+   }
+  },
+  {
+   "id": "gate_lamp_a",
+   "cell": [118, 63],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_a"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_b",
+   "cell": [117, 74],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_b"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_c",
+   "cell": [119, 85],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_c"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_d",
+   "cell": [128, 88],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_d"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_e",
+   "cell": [139, 88],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_e"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_f",
+   "cell": [148, 82],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_f"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_g",
+   "cell": [148, 66],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_g"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"}
+    ]
+   }
+  },
+  {
+   "id": "obs_board_a",
+   "cell": [106, 29],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_b",
+   "cell": [119, 29],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_c",
+   "cell": [112, 36],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_d",
+   "cell": [107, 39],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_e",
+   "cell": [118, 39],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {"cell": [21, 122], "id": "gate_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 4, "red_apple": 5, "gold": 14}},
+  {"cell": [53, 82], "id": "alley_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_greater_healing": 1, "oil_flask": 2, "gold": 38}},
+  {
+   "cell": [53, 70],
+   "id": "alley_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 165, "arrow_of_many_targets": 4, "potion_of_superior_healing": 1}
+  },
+  {
+   "cell": [104, 125],
+   "id": "garden_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 150, "spell_scroll_revivify": 1, "elixir_of_heroism": 1}
+  },
+  {"cell": [151, 90], "id": "gate_plaza_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_superior_healing": 2, "gold": 80}},
+  {"cell": [16, 49], "id": "tower_rubble", "material": "stone", "hp": 120, "ac": 17, "blocks_movement": true, "art": "rubble.large"}
+ ],
+ "examines": [
+  {
+   "id": "flower_girl_ex",
+   "cell": [30, 104],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "꽃 파는 소녀", "en": "The Flower Girl"},
+   "success": {
+    "text": {
+     "ko": "열일곱쯤 된 소녀. 바구니에 흰 꽃이 가득하다. 올루네의 꽃이다. 장례 축제에선 죽은 이의 이름을 부르며 이 꽃을 던진다.",
+     "en": "A girl of about seventeen, her basket full of white flowers. Olune's flowers. At the funeral feast you throw them while calling the names of the dead."
+    }
+   },
+   "fail": {"text": {"ko": "바구니에 흰 꽃이 가득한 소녀. 꽃 한 송이가 손끝에서 떠나지 못했다.", "en": "A girl with a basket of white flowers. One of them has not quite left her fingers."}}
+  },
+  {
+   "id": "drunk_ex",
+   "cell": [35, 88],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "잔을 든 남자", "en": "The Man with the Cup"},
+   "success": {
+    "text": {
+     "ko": "잔을 들어 올렸다. 술이 넘치다 멈췄다. 입은 누군가의 이름을 외치는 모양이다. 웃는 얼굴인데 눈가가 젖어 있다.",
+     "en": "His cup is raised, the wine stopped mid-spill. His mouth is shaped around someone's name. He is laughing, and his eyes are wet."
+    }
+   },
+   "fail": {"text": {"ko": "잔을 들어 올린 채 굳은 남자. 술이 넘치다 멈췄다.", "en": "A man frozen with his cup raised, the wine stopped mid-spill."}}
+  },
+  {
+   "id": "father_ex",
+   "cell": [36, 75],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "아이를 데려온 아버지", "en": "The Father and Child"},
+   "success": {
+    "text": {
+     "ko": "아이가 동쪽을 가리킨다. 손끝을 따라가면 해시계탑 아래 발코니다. 왕이 이름을 읽던 자리. 아버지는 아이가 아니라 그 발코니를 보고 있다.",
+     "en": "The child points east. Follow the finger and you find the balcony below the Gnomon, where the King read the names. The father is watching the balcony, not the child."
+    }
+   },
+   "fail": {"text": {"ko": "아이가 동쪽의 해시계탑을 가리키고 있다.", "en": "The child is pointing east, at the Gnomon."}}
+  },
+  {
+   "id": "old_woman_ex",
+   "cell": [31, 87],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "늙은 여인", "en": "The Old Woman"},
+   "success": {"text": {"ko": "손에 쪽지를 쥐고 있다. 「올해는 내 이름도 읽히겠지. 그 양반 목소리로 듣고 싶었는데.」", "en": "A note in her hand: \"This year my name will be read too. I'd have liked to hear it in his voice.\""}},
+   "fail": {"text": {"ko": "손에 쪽지를 꼭 쥔 늙은 여인. 글씨가 손가락에 가려 있다.", "en": "An old woman clutching a note, the writing hidden by her fingers."}}
+  },
+  {
+   "id": "orso_mother_ex",
+   "cell": [35, 70],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "흰 꽃을 든 하프오크 여인", "en": "The Half-Orc Woman with a White Flower"},
+   "requires": ["!orso_in_party"],
+   "success": {
+    "text": {
+     "ko": "늙은 하프오크 여인이 흰 꽃을 던지려 한다. 다른 손에 쪽지가 있다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」",
+     "en": "An old half-orc woman about to throw a white flower. In her other hand, a note: \"Orso. When the names are read this year, I'll come by the tavern.\""
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "늙은 하프오크 여인이 흰 꽃을 던지려 한다. 다른 손에 쪽지가 있다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」",
+     "en": "An old half-orc woman about to throw a white flower. In her other hand, a note: \"Orso. When the names are read this year, I'll come by the tavern.\""
+    }
+   }
+  },
+  {
+   "id": "shut_gate",
+   "cell": [30, 130],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "닫힌 성문", "en": "The Closed Gate"},
+   "success": {"text": {"ko": "등 뒤에서 성문이 닫혔다. 바깥 들판의 바람 소리가 끊겼다. 문틈의 빛은 움직이지 않는다.", "en": "The gate has closed behind you. The wind of the fields is gone. The light in the gap does not move."}},
+   "fail": {"text": {"ko": "등 뒤에서 성문이 닫혔다. 바깥 들판의 바람 소리가 끊겼다. 문틈의 빛은 움직이지 않는다.", "en": "The gate has closed behind you. The wind of the fields is gone. The light in the gap does not move."}}
+  },
+  {
+   "id": "feast_board",
+   "cell": [34, 113],
+   "ability": "int",
+   "skill": "history",
+   "dc": 8,
+   "name": {"ko": "축제 알림판", "en": "The Feast Notices"},
+   "success": {
+    "text": {
+     "ko": "「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새 글씨다. 「올해는 종이 울리지 않을 수 있음.」",
+     "en": "\"The Great Sunset. The names begin at the seventh evening bell. One flower to each. The Crown pays for the wine. Do not mock those who weep.\" The bottom line is in a fresher hand: \"This year the bell may not ring.\""
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새 글씨다. 「올해는 종이 울리지 않을 수 있음.」",
+     "en": "\"The Great Sunset. The names begin at the seventh evening bell. One flower to each. The Crown pays for the wine. Do not mock those who weep.\" The bottom line is in a fresher hand: \"This year the bell may not ring.\""
+    }
+   }
+  },
+  {
+   "id": "fountain_ex",
+   "cell": [77, 67],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 8,
+   "name": {"ko": "멈춘 분수", "en": "The Stopped Fountain"},
+   "success": {
+    "text": {
+     "ko": "물줄기가 공중에 멈춰 있다. 물방울 하나하나에 해가 들어 있다. 바닥에는 던져 넣은 동전 대신 접은 종이가 가득하다. 모두 이름이다.",
+     "en": "The jets hang in the air, a small sun in every drop. The basin is full, not of coins but of folded papers. Every one is a name."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "물줄기가 공중에 멈춰 있다. 물방울 하나하나에 해가 들어 있다. 바닥에는 던져 넣은 동전 대신 접은 종이가 가득하다. 모두 이름이다.",
+     "en": "The jets hang in the air, a small sun in every drop. The basin is full, not of coins but of folded papers. Every one is a name."
+    }
+   }
+  },
+  {
+   "id": "balcony_ex",
+   "cell": [76, 49],
+   "ability": "int",
+   "skill": "history",
+   "dc": 10,
+   "name": {"ko": "이름의 발코니", "en": "The Balcony of Names"},
+   "success": {
+    "text": {
+     "ko": "왕이 140년 동안 이름을 읽던 자리. 난간 가운데가 손 모양으로 닳아 있다. 오른손 자리가 더 깊다. 왼손에는 늘 책을 들었다.",
+     "en": "Where the King read the names for a hundred and forty years. The middle of the rail is worn to the shape of hands. The right is deeper. The left always held the book."
+    }
+   },
+   "fail": {"text": {"ko": "왕이 이름을 읽던 발코니. 난간 가운데가 닳아 있다.", "en": "The balcony where the King read the names. The middle of the rail is worn smooth."}}
+  },
+  {
+   "id": "sun_dial_ex",
+   "cell": [126, 67],
+   "ability": "int",
+   "skill": "arcana",
+   "dc": 12,
+   "name": {"ko": "해시계탑 그림자", "en": "The Shadow of the Gnomon"},
+   "success": {
+    "text": {
+     "ko": "바닥의 눈금은 열두 개. 탑 그림자는 마지막 눈금의 바로 앞에서 멈춰 있다. 돌바닥이 그 자리만 검게 식었다. 15년 동안 한 번도 해를 못 본 돌이다.",
+     "en": "Twelve marks are set in the paving. The tower's shadow stops just short of the last. The stone there is black and cold: it has not seen the sun in fifteen years."
+    }
+   },
+   "fail": {"text": {"ko": "바닥에 시각 눈금이 있다. 그림자가 마지막 눈금 바로 앞에서 멈춰 있다.", "en": "Hour-marks set in the paving. The shadow stops just short of the last."}}
+  },
+  {
+   "id": "queen_stone",
+   "cell": [125, 122],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "왕비의 뜰", "en": "The Queen's Garden"},
+   "success": {
+    "text": {
+     "ko": "흰 꽃밭 한가운데 낮은 비석. 「리세아」. 아래에 해마다 하나씩 그은 금이 있다. 세어 보면 백서른아홉 개. 마지막 금 옆에 긋다 만 자국이 있다.",
+     "en": "A low stone amid white flowers: \"Lisea.\" Beneath it, one notch for each year. A hundred and thirty-nine of them. Beside the last, one begun and never finished."
+    }
+   },
+   "fail": {"text": {"ko": "흰 꽃밭 한가운데 낮은 비석. 「리세아」라는 이름뿐이다.", "en": "A low stone amid white flowers. It bears only a name: \"Lisea.\""}}
+  },
+  {
+   "id": "tower_shut",
+   "cell": [16, 50],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "무너진 망루", "en": "The Fallen Watchtower"},
+   "requires": ["seventh_anchor_cut"],
+   "success": {
+    "text": {"ko": "망루 꼭대기에 빛이 없다. 첫째 닻이 이미 무너졌다. 안쪽 계단이 내려앉아 문이 돌에 막혔다.", "en": "No light at the top of the tower. The first anchor has already failed. The stair within has fallen, and stone blocks the door."}
+   },
+   "fail": {
+    "text": {"ko": "망루 꼭대기에 빛이 없다. 첫째 닻이 이미 무너졌다. 안쪽 계단이 내려앉아 문이 돌에 막혔다.", "en": "No light at the top of the tower. The first anchor has already failed. The stair within has fallen, and stone blocks the door."}
+   }
+  },
+  {
+   "id": "great_lamp_ex",
+   "cell": [136, 63],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 12,
+   "name": {"ko": "가장 큰 등", "en": "The Greatest Lamp"},
+   "success": {
+    "text": {
+     "ko": "받침에 숫자가 새겨져 있다. 「서른일곱」. 광장의 다른 등에도 번호가 있다. 서른에서 서른여섯. 심지는 새것인데 한 번도 불이 붙은 적이 없다. 이 등만 켜져 있고, 나머지는 켤 사람을 기다린다.",
+     "en": "A number is cut into the base: \"Thirty-seven.\" The other lamps in the plaza are numbered too, thirty to thirty-six. Their wicks are new and have never been lit. Only this one burns. The rest are waiting for someone to light them."
+    }
+   },
+   "fail": {"text": {"ko": "받침에 「서른일곱」이라 새겨진 등. 광장의 다른 등은 모두 꺼져 있다.", "en": "A lamp with \"Thirty-seven\" cut into its base. Every other lamp in the plaza is dark."}}
+  }
+ ],
+ "light_sources": [
+  {"id": "fest_torch_a", "cell": [30, 66], "bright": 4, "dim": 3, "off": true},
+  {"id": "fest_torch_b", "cell": [27, 75], "bright": 4, "dim": 3, "off": true},
+  {"id": "fest_torch_c", "cell": [30, 84], "bright": 4, "dim": 3, "off": true},
+  {"id": "fest_torch_d", "cell": [27, 93], "bright": 4, "dim": 3, "off": true},
+  {"id": "gate_lamp_a", "cell": [118, 63], "bright": 5, "dim": 3, "off": true},
+  {"id": "gate_lamp_b", "cell": [117, 74], "bright": 5, "dim": 3, "off": true},
+  {"id": "gate_lamp_c", "cell": [119, 85], "bright": 5, "dim": 3, "off": true},
+  {"id": "gate_lamp_d", "cell": [128, 88], "bright": 5, "dim": 3, "off": true},
+  {"id": "gate_lamp_e", "cell": [139, 88], "bright": 5, "dim": 3, "off": true},
+  {"id": "gate_lamp_f", "cell": [148, 82], "bright": 5, "dim": 3, "off": true},
+  {"id": "gate_lamp_g", "cell": [148, 66], "bright": 5, "dim": 3, "off": true},
+  {"id": "great_lamp", "cell": [135, 62], "bright": 5, "dim": 5},
+  {"id": "gate_brazier_w", "cell": [24, 127], "bright": 3, "dim": 3},
+  {"id": "gate_brazier_e", "cell": [36, 127], "bright": 3, "dim": 3},
+  {"id": "queen_candles", "cell": [125, 121], "bright": 2, "dim": 3}
+ ],
+ "flags": [
+  {"cell": [62, 55], "flags": ["impassable"]},
+  {"cell": [63, 55], "flags": ["impassable"]},
+  {"cell": [88, 55], "flags": ["impassable"]},
+  {"cell": [89, 55], "flags": ["impassable"]},
+  {"cell": [64, 79], "flags": ["impassable"]},
+  {"cell": [65, 79], "flags": ["impassable"]},
+  {"cell": [86, 77], "flags": ["impassable"]},
+  {"cell": [87, 77], "flags": ["impassable"]},
+  {"cell": [74, 80], "flags": ["impassable"]},
+  {"cell": [78, 80], "flags": ["impassable"]},
+  {"cell": [59, 53], "flags": ["impassable"]},
+  {"cell": [93, 53], "flags": ["impassable"]},
+  {"cell": [59, 79], "flags": ["impassable"]},
+  {"cell": [93, 78], "flags": ["impassable"]},
+  {"cell": [74, 63], "flags": ["impassable"]},
+  {"cell": [75, 63], "flags": ["impassable"]},
+  {"cell": [76, 63], "flags": ["impassable"]},
+  {"cell": [74, 64], "flags": ["impassable"]},
+  {"cell": [75, 64], "flags": ["impassable"]},
+  {"cell": [76, 64], "flags": ["impassable"]},
+  {"cell": [74, 65], "flags": ["impassable"]},
+  {"cell": [75, 65], "flags": ["impassable"]},
+  {"cell": [76, 65], "flags": ["impassable"]},
+  {"cell": [22, 113], "flags": ["impassable"]},
+  {"cell": [23, 113], "flags": ["impassable"]},
+  {"cell": [36, 118], "flags": ["impassable"]},
+  {"cell": [37, 118], "flags": ["impassable"]},
+  {"cell": [24, 103], "flags": ["impassable"]},
+  {"cell": [25, 103], "flags": ["impassable"]},
+  {"cell": [35, 100], "flags": ["impassable"]},
+  {"cell": [36, 100], "flags": ["impassable"]},
+  {"cell": [23, 72], "flags": ["impassable"]},
+  {"cell": [24, 72], "flags": ["impassable"]},
+  {"cell": [34, 112], "flags": ["impassable"]},
+  {"cell": [22, 126], "flags": ["impassable"]},
+  {"cell": [23, 126], "flags": ["impassable"]},
+  {"cell": [37, 123], "flags": ["impassable"]},
+  {"cell": [38, 123], "flags": ["impassable"]},
+  {"cell": [24, 127], "flags": ["impassable"]},
+  {"cell": [36, 127], "flags": ["impassable"]},
+  {"cell": [22, 119], "flags": ["impassable"]},
+  {"cell": [38, 113], "flags": ["impassable"]},
+  {"cell": [24, 62], "flags": ["impassable"]},
+  {"cell": [36, 62], "flags": ["impassable"]},
+  {"cell": [37, 82], "flags": ["impassable"]},
+  {"cell": [37, 94], "flags": ["impassable"]},
+  {"cell": [37, 70], "flags": ["impassable"]},
+  {"cell": [23, 79], "flags": ["impassable"]},
+  {"cell": [37, 90], "flags": ["impassable"]},
+  {"cell": [60, 50], "flags": ["impassable"]},
+  {"cell": [92, 50], "flags": ["impassable"]},
+  {"cell": [60, 80], "flags": ["impassable"]},
+  {"cell": [91, 80], "flags": ["impassable"]},
+  {"cell": [68, 61], "flags": ["impassable"]},
+  {"cell": [69, 61], "flags": ["impassable"]},
+  {"cell": [82, 61], "flags": ["impassable"]},
+  {"cell": [83, 61], "flags": ["impassable"]},
+  {"cell": [68, 69], "flags": ["impassable"]},
+  {"cell": [69, 69], "flags": ["impassable"]},
+  {"cell": [82, 71], "flags": ["impassable"]},
+  {"cell": [83, 71], "flags": ["impassable"]},
+  {"cell": [66, 57], "flags": ["impassable"]},
+  {"cell": [85, 60], "flags": ["impassable"]},
+  {"cell": [66, 74], "flags": ["impassable"]},
+  {"cell": [86, 75], "flags": ["impassable"]},
+  {"cell": [59, 60], "flags": ["impassable"]},
+  {"cell": [60, 60], "flags": ["impassable"]},
+  {"cell": [92, 62], "flags": ["impassable"]},
+  {"cell": [93, 62], "flags": ["impassable"]},
+  {"cell": [59, 74], "flags": ["impassable"]},
+  {"cell": [60, 74], "flags": ["impassable"]},
+  {"cell": [72, 49], "flags": ["impassable"]},
+  {"cell": [79, 49], "flags": ["impassable"]},
+  {"cell": [70, 47], "flags": ["impassable"]},
+  {"cell": [80, 47], "flags": ["impassable"]},
+  {"cell": [68, 46], "flags": ["impassable"]},
+  {"cell": [82, 46], "flags": ["impassable"]},
+  {"cell": [103, 26], "flags": ["impassable"]},
+  {"cell": [122, 26], "flags": ["impassable"]},
+  {"cell": [112, 38], "flags": ["impassable"]},
+  {"cell": [109, 27], "flags": ["impassable"]},
+  {"cell": [110, 27], "flags": ["impassable"]},
+  {"cell": [115, 27], "flags": ["impassable"]},
+  {"cell": [116, 27], "flags": ["impassable"]},
+  {"cell": [102, 40], "flags": ["impassable"]},
+  {"cell": [124, 40], "flags": ["impassable"]},
+  {"cell": [110, 41], "flags": ["impassable"]},
+  {"cell": [114, 41], "flags": ["impassable"]},
+  {"cell": [135, 62], "flags": ["impassable"]},
+  {"cell": [126, 60], "flags": ["impassable"]},
+  {"cell": [141, 60], "flags": ["impassable"]},
+  {"cell": [124, 78], "flags": ["impassable"]},
+  {"cell": [143, 78], "flags": ["impassable"]},
+  {"cell": [131, 75], "flags": ["impassable"]},
+  {"cell": [132, 75], "flags": ["impassable"]},
+  {"cell": [137, 75], "flags": ["impassable"]},
+  {"cell": [138, 75], "flags": ["impassable"]},
+  {"cell": [130, 60], "flags": ["impassable"]},
+  {"cell": [137, 60], "flags": ["impassable"]},
+  {"cell": [125, 120], "flags": ["impassable"]},
+  {"cell": [121, 117], "flags": ["impassable"]},
+  {"cell": [122, 117], "flags": ["impassable"]},
+  {"cell": [129, 117], "flags": ["impassable"]},
+  {"cell": [130, 117], "flags": ["impassable"]},
+  {"cell": [56, 125], "flags": ["impassable"]},
+  {"cell": [48, 112], "flags": ["impassable"]},
+  {"cell": [49, 112], "flags": ["impassable"]},
+  {"cell": [55, 66], "flags": ["impassable"]},
+  {"cell": [55, 72], "flags": ["impassable"]},
+  {"cell": [53, 90], "flags": ["impassable"]},
+  {"cell": [54, 97], "flags": ["impassable"]},
+  {"cell": [55, 97], "flags": ["impassable"]},
+  {"cell": [54, 60], "flags": ["impassable"]},
+  {"cell": [96, 72], "flags": ["impassable"]},
+  {"cell": [96, 60], "flags": ["impassable"]},
+  {"cell": [26, 51], "flags": ["impassable"]},
+  {"cell": [41, 51], "flags": ["impassable"]},
+  {"cell": [41, 60], "flags": ["impassable"]},
+  {"cell": [56, 95], "flags": ["impassable"]},
+  {"cell": [96, 108], "flags": ["impassable"]},
+  {"cell": [8, 50], "flags": ["impassable"]},
+  {"cell": [8, 60], "flags": ["impassable"]},
+  {"cell": [43, 109], "flags": ["impassable"]},
+  {"cell": [13, 127], "flags": ["impassable"]},
+  {"cell": [46, 127], "flags": ["impassable"]},
+  {"cell": [15, 74], "flags": ["impassable"]},
+  {"cell": [15, 88], "flags": ["impassable"]},
+  {"cell": [15, 100], "flags": ["impassable"]},
+  {"cell": [45, 73], "flags": ["impassable"]},
+  {"cell": [45, 86], "flags": ["impassable"]},
+  {"cell": [45, 96], "flags": ["impassable"]},
+  {"cell": [33, 48], "flags": ["impassable"]},
+  {"cell": [49, 48], "flags": ["impassable"]},
+  {"cell": [75, 45], "flags": ["impassable"]},
+  {"cell": [68, 24], "flags": ["impassable"]},
+  {"cell": [85, 25], "flags": ["impassable"]},
+  {"cell": [131, 21], "flags": ["impassable"]},
+  {"cell": [146, 22], "flags": ["impassable"]},
+  {"cell": [104, 60], "flags": ["impassable"]},
+  {"cell": [104, 88], "flags": ["impassable"]},
+  {"cell": [133, 56], "flags": ["impassable"]},
+  {"cell": [63, 121], "flags": ["impassable"]},
+  {"cell": [81, 121], "flags": ["impassable"]},
+  {"cell": [117, 103], "flags": ["impassable"]},
+  {"cell": [134, 103], "flags": ["impassable"]},
+  {"cell": [148, 103], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "gate_yard", "size": "medium", "name": {"ko": "칼레단 성문 마당", "en": "Calledan Gate Yard"}},
+  {"zone": "festival_street", "size": "medium", "name": {"ko": "축제 거리", "en": "The Festival Street"}},
+  {"zone": "square", "size": "medium", "name": {"ko": "축제 광장", "en": "The Festival Square"}},
+  {"zone": "observatory_quarter", "size": "medium", "name": {"ko": "천문원 구역", "en": "The Observatory Quarter"}},
+  {"zone": "gate_square", "size": "medium", "name": {"ko": "해시계탑 정문 광장", "en": "The Gnomon Gate Plaza"}},
+  {"zone": "queen_garden", "size": "small", "name": {"ko": "왕비의 뜰", "en": "The Queen's Garden"}},
+  {"zone": "sewer", "size": "medium", "name": {"ko": "칼레단 하수로", "en": "The Calledan Sewers"}},
+  {"zone": "first_anchor_top", "size": "small", "name": {"ko": "서쪽 망루 꼭대기", "en": "The Top of the West Watchtower"}}
+ ],
+ "zone_rewards": [
+  {"zone": "festival_street", "step": "combat_close_major"},
+  {"zone": "observatory_quarter", "step": "combat_close_major"},
+  {"zone": "west_tower", "step": "combat_close_major"},
+  {"zone": "sewer", "step": "combat_close_major"},
+  {"zone": "gate_square", "step": "combat_close_major"}
+ ],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [
+   {
+    "note_ko": "성문 옆 옷감집",
+    "rect": [38, 100, 49, 109],
+    "style": "manor",
+    "house": "closed_1",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3], [9, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "tile", "rise": 0.55, "chimneys": [[40.0, 103.0]], "dormers": [42.4, 46.2]}
+   },
+   {
+    "note_ko": "성문 남서 집",
+    "rect": [8, 119, 18, 127],
+    "style": "cottage",
+    "house": "closed_2",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 2.4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.62, "chimneys": [[10.4, 122.0]]}
+   },
+   {
+    "note_ko": "성문 남동 집",
+    "rect": [40, 118, 52, 127],
+    "style": "cottage",
+    "house": "closed_3",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3], [9, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.6, "chimneys": [[50.4, 121.0]], "dormers": [43.0, 47.4]}
+   },
+   {
+    "note_ko": "축제 거리 서 1",
+    "rect": [9, 64, 21, 74],
+    "style": "manor",
+    "house": "closed_4",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4], [10, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.5, "chimneys": [[11.4, 67.6], [19.6, 67.6]], "dormers": [13.6, 17.4]}
+   },
+   {
+    "note_ko": "축제 거리 서 2",
+    "rect": [9, 79, 21, 88],
+    "style": "cottage",
+    "house": "closed_5",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3], [9, 2.4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "tile", "rise": 0.6, "chimneys": [[11.0, 82.0]], "cross": [[16.5, 4.0]]}
+   },
+   {
+    "note_ko": "축제 거리 서 3",
+    "rect": [9, 93, 21, 100],
+    "style": "cottage",
+    "house": "closed_6",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.6, "dormers": [13.0, 17.6]}
+   },
+   {
+    "note_ko": "축제 거리 동 1",
+    "rect": [40, 64, 50, 73],
+    "style": "cottage",
+    "house": "closed_7",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3], [9, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ns", "key": "tile", "rise": 0.62, "chimneys": [[48.8, 67.0]]}
+   },
+   {
+    "note_ko": "축제 거리 동 2",
+    "rect": [40, 78, 50, 86],
+    "style": "manor",
+    "house": "closed_8",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.5, "chimneys": [[42.0, 81.0]]}
+   },
+   {
+    "note_ko": "축제 거리 동 3",
+    "rect": [40, 90, 50, 96],
+    "style": "cottage",
+    "house": "closed_9",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 2.4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.6, "chimneys": [[48.4, 92.6]]}
+   },
+   {
+    "note_ko": "왕의 길 북 1",
+    "rect": [27, 38, 39, 48],
+    "style": "manor",
+    "house": "closed_10",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4], [10, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.5, "chimneys": [[29.4, 41.6]], "dormers": [32.0, 36.0]}
+   },
+   {
+    "note_ko": "왕의 길 북 2",
+    "rect": [43, 38, 55, 48],
+    "style": "manor",
+    "house": "closed_11",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3], [9, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "tile", "rise": 0.5, "cross": [[49.5, 4.0]], "chimneys": [[45.0, 42.0]]}
+   },
+   {
+    "note_ko": "옛 왕궁 앞채(이름의 발코니)",
+    "rect": [61, 32, 89, 45],
+    "style": "abbey",
+    "house": "closed_12",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 5], [7, 5], [12, 2.4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.46, "cross": [[75.5, 6.0]], "turret": [64.4, 37.0, 0.9, 2.6]}
+   },
+   {
+    "note_ko": "북쪽 관청 1",
+    "rect": [62, 12, 74, 24],
+    "style": "manor",
+    "house": "closed_13",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.5, "chimneys": [[64.4, 16.0]]}
+   },
+   {
+    "note_ko": "북쪽 관청 2",
+    "rect": [79, 12, 92, 25],
+    "style": "manor",
+    "house": "closed_14",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4], [10, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.5, "dormers": [83.0, 88.0]}
+   },
+   {
+    "note_ko": "천문원 탑",
+    "rect": [126, 10, 137, 21],
+    "style": "manor",
+    "house": "closed_15",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.3, "dome": [132.0, 15.5, 4.4, 1.4]}
+   },
+   {
+    "note_ko": "북동 관청",
+    "rect": [142, 11, 151, 22],
+    "style": "abbey",
+    "house": "closed_16",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 5], [7, 3]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ns", "key": "slate", "rise": 0.6}
+   },
+   {
+    "note_ko": "왕의 길 모퉁이",
+    "rect": [99, 49, 109, 60],
+    "style": "manor",
+    "house": "closed_17",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4], [10, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "tile", "rise": 0.52, "chimneys": [[101.4, 53.0]], "cross": [[104.5, 4.0]]}
+   },
+   {
+    "note_ko": "광장 동남 집",
+    "rect": [99, 76, 109, 88],
+    "style": "manor",
+    "house": "closed_18",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4], [10, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.52, "dormers": [102.4, 106.4], "chimneys": [[107.4, 80.0]]}
+   },
+   {
+    "note_ko": "해시계탑",
+    "rect": [120, 43, 147, 56],
+    "style": "keep",
+    "house": "closed_19",
+    "storey": 0,
+    "base": 4,
+    "outer": [[4, 4], [8, 4], [12, 3]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "flat", "key": "slate", "dome": [134.0, 49.8, 6.0, 9.0]}
+   },
+   {
+    "note_ko": "남쪽 거리 집 1",
+    "rect": [57, 110, 69, 121],
+    "style": "cottage",
+    "house": "closed_20",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3], [9, 2.2]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "tile", "rise": 0.6, "chimneys": [[59.4, 114.0]], "dormers": [62.4, 66.2]}
+   },
+   {
+    "note_ko": "남쪽 거리 집 2",
+    "rect": [74, 110, 88, 121],
+    "style": "manor",
+    "house": "closed_21",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.5, "chimneys": [[76.4, 114.0], [86.4, 114.0]]}
+   },
+   {
+    "note_ko": "뜰 옆 집 1",
+    "rect": [112, 96, 122, 103],
+    "style": "cottage",
+    "house": "closed_22",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 2.4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.6, "chimneys": [[114.4, 99.0]]}
+   },
+   {
+    "note_ko": "뜰 옆 집 2",
+    "rect": [128, 96, 140, 103],
+    "style": "manor",
+    "house": "closed_23",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 3]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "tile", "rise": 0.52, "chimneys": [[138.4, 99.0]]}
+   },
+   {
+    "note_ko": "뜰 옆 집 3",
+    "rect": [144, 96, 152, 103],
+    "style": "cottage",
+    "house": "closed_24",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 2.4]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.6}
+   }
+  ],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "air": {"motes": [["petal", 3], ["amber", 3]], "density": 1.1, "haze": 0.1, "mist_col": [0.95, 0.68, 0.34], "mist": [0.8, 1.0, 0.12, 0.0]},
+  "moods": [{"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"}],
+  "clean_walls": [[4, 129, 155, 134], [4, 33, 59, 36], [57, 6, 155, 9], [4, 33, 7, 133], [153, 6, 156, 133], [60, 44, 90, 50], [112, 42, 154, 60]],
+  "stories": [
+   {"scene": "stopped_dusk", "at": [47, 56]},
+   {"scene": "still_petals", "at": [31, 90]},
+   {"scene": "still_petals", "at": [31, 72]},
+   {"scene": "still_petals", "at": [76, 57]},
+   {"scene": "still_petals", "at": [30, 115]},
+   {"scene": "quiet_prayer", "at": [123, 123]},
+   {"scene": "settled_in", "at": [13, 57]}
+  ],
+  "ruin_build": [
+   {"kind": "gatehouse", "x": 30.5, "z": 133.0, "y": 2.0},
+   {"kind": "turret", "x": 6.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 20.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 46.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 62.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 78.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 94.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 110.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 126.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 142.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "turret", "x": 153.0, "z": 132.0, "y": 2.0, "h": 4.2, "w": 1.15, "d": 1.15},
+   {"kind": "merlons", "x0": 7.2, "z0": 132.87, "x1": 18.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 21.2, "z0": 132.87, "x1": 27.4, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 33.6, "z0": 132.87, "x1": 44.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 47.2, "z0": 132.87, "x1": 60.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 63.2, "z0": 132.87, "x1": 76.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 79.2, "z0": 132.87, "x1": 92.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 95.2, "z0": 132.87, "x1": 108.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 111.2, "z0": 132.87, "x1": 124.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 127.2, "z0": 132.87, "x1": 140.8, "z1": 132.87, "y": 4.8},
+   {"kind": "merlons", "x0": 143.2, "z0": 132.87, "x1": 151.8, "z1": 132.87, "y": 4.8},
+   {"kind": "stele", "x": 36.5, "z": 111.5, "s": 1.0},
+   {"kind": "column", "x": 65.5, "z": 49.6, "h": 4.2, "r": 0.24},
+   {"kind": "column", "x": 85.5, "z": 49.6, "h": 4.2, "r": 0.24}
+  ],
+  "ruin_block": [[36, 111]],
+  "ruin_prop_gain": 0.85,
+  "ruin_stairs": [
+   [111, 65, ">"],
+   [111, 66, ">"],
+   [111, 67, ">"],
+   [111, 68, ">"],
+   [111, 69, ">"],
+   [111, 70, ">"],
+   [111, 71, ">"],
+   [112, 65, ">"],
+   [112, 66, ">"],
+   [112, 67, ">"],
+   [112, 68, ">"],
+   [112, 69, ">"],
+   [112, 70, ">"],
+   [112, 71, ">"]
+  ],
+  "props": [
+   {"id": "long_table", "v": "set", "at": [62, 55]},
+   {"id": "long_table", "v": "set", "at": [88, 55]},
+   {"id": "long_table", "v": "set", "at": [64, 79]},
+   {"id": "long_table", "v": "set", "at": [86, 77]},
+   {"id": "tavern_table", "v": "meal", "at": [74, 80]},
+   {"id": "tavern_table", "v": "after", "at": [78, 80]},
+   {"id": "brazier", "v": "lit", "at": [59, 53]},
+   {"id": "brazier", "v": "lit", "at": [93, 53]},
+   {"id": "brazier", "v": "lit", "at": [59, 79]},
+   {"id": "brazier", "v": "lit", "at": [93, 78]},
+   {"id": "fountain", "v": "running", "at": [75, 64]},
+   {"id": "market_stall", "v": "bread", "at": [22, 113]},
+   {"id": "market_stall", "v": "cloth", "at": [36, 118]},
+   {"id": "market_stall", "v": "pottery", "at": [24, 103]},
+   {"id": "market_stall", "v": "produce", "at": [35, 100]},
+   {"id": "market_stall", "v": "produce", "at": [23, 72]},
+   {"id": "notice_board", "v": "notices", "at": [34, 112]},
+   {"id": "bench", "v": "base", "at": [22, 126]},
+   {"id": "bench", "v": "base", "at": [37, 123]},
+   {"id": "brazier", "v": "lit", "at": [24, 127]},
+   {"id": "brazier", "v": "lit", "at": [36, 127]},
+   {"id": "street_tree", "v": "guard", "at": [22, 119]},
+   {"id": "street_tree", "v": "guard", "at": [38, 113]},
+   {"id": "street_tree", "v": "guard", "at": [24, 62]},
+   {"id": "street_tree", "v": "guard", "at": [36, 62]},
+   {"id": "street_tree", "v": "guard", "at": [37, 82]},
+   {"id": "street_tree", "v": "guard", "at": [37, 94]},
+   {"id": "planter", "v": "flowers", "at": [37, 70]},
+   {"id": "planter", "v": "flowers", "at": [23, 79]},
+   {"id": "planter", "v": "shrub", "at": [37, 90]},
+   {"id": "flag_pole", "v": "stripes", "at": [60, 50]},
+   {"id": "flag_pole", "v": "stripes", "at": [92, 50]},
+   {"id": "flag_pole", "v": "quartered", "at": [60, 80]},
+   {"id": "flag_pole", "v": "quartered", "at": [91, 80]},
+   {"id": "bench", "v": "base", "at": [68, 61]},
+   {"id": "bench", "v": "base", "at": [82, 61]},
+   {"id": "bench", "v": "base", "at": [68, 69]},
+   {"id": "bench", "v": "base", "at": [82, 71]},
+   {"id": "street_tree", "v": "ring", "at": [66, 57]},
+   {"id": "street_tree", "v": "ring", "at": [85, 60]},
+   {"id": "street_tree", "v": "ring", "at": [66, 74]},
+   {"id": "street_tree", "v": "ring", "at": [86, 75]},
+   {"id": "market_stall", "v": "bread", "at": [59, 60]},
+   {"id": "market_stall", "v": "cloth", "at": [92, 62]},
+   {"id": "market_stall", "v": "empty", "at": [59, 74]},
+   {"id": "planter", "v": "flowers", "at": [72, 49]},
+   {"id": "planter", "v": "flowers", "at": [79, 49]},
+   {"id": "statue_robed", "v": "intact", "at": [70, 47]},
+   {"id": "statue_robed", "v": "intact", "at": [80, 47]},
+   {"id": "banner_hanging", "v": "chevron", "at": [68, 46]},
+   {"id": "banner_hanging", "v": "chevron", "at": [82, 46]},
+   {"id": "statue", "v": "intact", "at": [103, 26]},
+   {"id": "statue", "v": "intact", "at": [122, 26]},
+   {"id": "plaza_monument", "v": "sundial", "at": [112, 38]},
+   {"id": "bench", "v": "base", "at": [109, 27]},
+   {"id": "bench", "v": "base", "at": [115, 27]},
+   {"id": "tree_broadleaf", "v": "autumn", "at": [102, 40]},
+   {"id": "tree_broadleaf", "v": "b", "at": [124, 40]},
+   {"id": "hedge", "v": "straight", "at": [110, 41]},
+   {"id": "hedge", "v": "straight", "at": [114, 41]},
+   {"id": "street_lamp", "v": "lit", "at": [135, 62]},
+   {"id": "statue_robed", "v": "intact", "at": [126, 60]},
+   {"id": "statue_robed", "v": "intact", "at": [141, 60]},
+   {"id": "plaza_monument", "v": "obelisk", "at": [124, 78]},
+   {"id": "plaza_monument", "v": "obelisk", "at": [143, 78]},
+   {"id": "bench", "v": "base", "at": [131, 75]},
+   {"id": "bench", "v": "base", "at": [137, 75]},
+   {"id": "planter", "v": "shrub", "at": [130, 60]},
+   {"id": "planter", "v": "shrub", "at": [137, 60]},
+   {"id": "monument", "v": "offered", "at": [125, 120]},
+   {"id": "bench", "v": "base", "at": [121, 117]},
+   {"id": "bench", "v": "base", "at": [129, 117]},
+   {"id": "well", "v": "roofed", "at": [56, 125]},
+   {"id": "cart", "v": "barrels", "at": [48, 112]},
+   {"id": "barrel", "v": "stack", "at": [55, 66]},
+   {"id": "crate", "v": "stack", "at": [55, 72]},
+   {"id": "barrel", "v": "intact", "at": [53, 90]},
+   {"id": "cart", "v": "hay", "at": [54, 97]},
+   {"id": "crate", "v": "intact", "at": [54, 60]},
+   {"id": "street_tree", "v": "guard", "at": [96, 72]},
+   {"id": "street_tree", "v": "guard", "at": [96, 60]},
+   {"id": "street_tree", "v": "guard", "at": [26, 51]},
+   {"id": "street_tree", "v": "guard", "at": [41, 51]},
+   {"id": "street_tree", "v": "guard", "at": [41, 60]},
+   {"id": "street_tree", "v": "guard", "at": [56, 95]},
+   {"id": "street_tree", "v": "guard", "at": [96, 108]},
+   {"id": "flag_pole", "v": "tattered", "at": [8, 50]},
+   {"id": "barrel", "v": "intact", "at": [8, 60]},
+   {"id": "offerings", "v": "flowers", "at": [76, 50]},
+   {"id": "offerings", "v": "flowers", "at": [124, 121]},
+   {"id": "offerings", "v": "candles", "at": [126, 121]},
+   {"id": "abandoned_things", "v": "satchel", "at": [33, 99]},
+   {"id": "bottles", "v": "fallen", "at": [35, 86]},
+   {"id": "bottles", "v": "group", "at": [60, 59]},
+   {"id": "basket", "v": "toppled", "at": [24, 73]},
+   {"id": "abandoned_things", "v": "coins", "at": [25, 104]},
+   {"id": "item_document", "v": "letter", "at": [31, 87]},
+   {"id": "footprints", "v": "dust", "at": [31, 108]},
+   {"id": "footprints", "v": "dust", "at": [31, 106]},
+   {"id": "chair", "v": "toppled", "at": [26, 73]},
+   {"id": "scrolls", "v": "open", "at": [108, 30]},
+   {"id": "papers", "v": "a", "at": [113, 34]},
+   {"id": "papers", "v": "b", "at": [109, 37]},
+   {"id": "abandoned_things", "v": "bundle", "at": [146, 64]}
+  ]
+ },
+ "source": "original"
+}

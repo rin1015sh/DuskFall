@@ -85,14 +85,19 @@ func test_royal_road_climbs_through_hill_to_gate() -> void:
 	assert_true(g.height(Vector2i(135, 77)) - g.height(Vector2i(135, 84)) >= 2, "도랑은 저지")
 
 
-func test_calledan_gate_stays_shut_until_map_exists() -> void:
-	var world := {"flags": {"knows_wick": true}, "dialogue_tags": {}, "party": []}
+func test_calledan_gate_opens_only_when_the_wick_is_known() -> void:
+	for f: Array in [[{}, ["shut", "wait"]], [{"knows_wick": true}, ["cross", "wait"]]]:
+		_check_gate(f[0], f[1])
+
+
+func _check_gate(flags: Dictionary, want: Array) -> void:
+	var world := {"flags": flags, "dialogue_tags": {}, "party": []}
 	var d: Dictionary = RulesDB.get_entry("dialogue", "calledan_threshold")
 	var open: Array = []
 	for o: Dictionary in d["nodes"][0]["options"]:
 		if Dialogue.requires_met(world, o.get("requires", [])):
 			open.append(str(o["goto"]))
-	assert_eq(open, ["shut", "wait"], "3막 맵이 없는 동안 넘기 선택지는 잠긴다")
+	assert_eq(open, want)
 
 
 ## 2차 4단계(2026-12-23): 페란은 오르소가 있든 없든 말을 걸 수 있고, 새벽 조각은 물건으로도 남는다(팔 수 없음).

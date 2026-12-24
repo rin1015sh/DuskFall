@@ -2,6 +2,19 @@
   "schema": "dialogue_v1",
   "id": "vesperon_last",
   "note_ko": "[3-11] 해시계탑 꼭대기 — 베스페론과 말로 겨루기(진실 12·반전 3). B3-3: 내려놓음(yielded)·전투(fell)·편듦(sided)·자리 요구(claimed).",
+  "on_enter": {
+    "map": "gnomon",
+    "zone": "gnomon_top",
+    "npc": "vesperon",
+    "once": false,
+    "requires": [
+      "!vesperon_fight",
+      "!act3_vesperon_fell",
+      "!act3_vesperon_yielded",
+      "!act3_sided_with_vesperon",
+      "!act3_claimed_seat"
+    ]
+  },
   "speaker": {
     "ko": "베스페론",
     "en": "Vesperon"
@@ -311,6 +324,10 @@
         "en": "(He sighs.) That's all right. The door is always — no. This time it's shut. (The sunlight stretches from his hand like a blade.)"
       },
       "effects": [
+        {
+          "type": "set_flag",
+          "flag": "vesperon_fight"
+        },
         {
           "type": "result_flags",
           "flags": [
