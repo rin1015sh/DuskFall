@@ -10,6 +10,8 @@ const MIN_STEP := 7.0  # 한 박자에 날 끝이 이만큼(도트) 넘게 움�
 const SUB := 6
 ## 둔기는 날이 없어 띠를 붙이면 쇠 조각이 떠 있는 것처럼 보인다 — 무게는 흙먼지·충격 불꽃(vfx_cast.weight)이 맡는다
 const NO_TRAIL := ["bow", "crossbow", "sling", "gun", "shield", "club", "hammer", "mace", "staff"]
+const Plane3 := preload("res://scenes/battle/actor_plane.gd")
+const FRONT := 0.02  # 캐릭터 판보다 이만큼(유닛) 앞
 const STEEL := Color("#dfe6f0")
 
 
@@ -72,7 +74,7 @@ static func _build(r: Node3D, t: float) -> void:
 			r.trail_quads.append([pts, col if age < 0.35 else col.darkened(0.25)])
 
 
-## 캐릭터 판 위에 겹쳐 그린다(actor_view가 매 프레임)
+## 캐릭터 판 바로 앞에 겹쳐 그린다(actor_view가 매 프레임). 판과 같은 평면이라(actor_plane) 앞에 선 사람·벽이 가리고, 떠 있으면 같이 뜬다
 static func show(v: Node3D) -> void:
 	var r: Variant = v._rig
 	if r == null or not r.get("trail_quads") is Array:
@@ -91,17 +93,14 @@ static func show(v: Node3D) -> void:
 		m.vertex_color_use_as_albedo = true
 		m.vertex_color_is_srgb = true
 		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-		m.no_depth_test = true
 		m.render_priority = 127  # 윤곽선(126) 뒤에
 		mi.material_override = m
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		v.add_child(mi)
+		v._pivot.add_child(mi)
 		v._trail = mi
-	var cam: Camera3D = v.get_viewport().get_camera_3d()
-	if cam == null:
-		return
-	var cb := cam.global_transform.basis
 	var k := float(v.sprite.pixel_size)
+	var at := Plane3.pull(v, FRONT)
+	var low := Plane3.laid(v._plane_n)
 	var im: ImmediateMesh = mi.mesh
 	im.clear_surfaces()
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -109,7 +108,7 @@ static func show(v: Node3D) -> void:
 		im.surface_set_color(q[1])
 		for i: int in [0, 1, 2, 0, 2, 3]:
 			var p: Vector2 = q[0][i]
-			im.surface_add_vertex((cb.x * p.x + cb.y * p.y) * k)
+			im.surface_add_vertex(at + (Vector3(p.x, 0, 0) + (Vector3(0, p.y, 0) if p.y > 0.0 else low.y * p.y)) * k)
 	im.surface_end()
 	mi.visible = true
 

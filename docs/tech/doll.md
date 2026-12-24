@@ -107,3 +107,4 @@
 - 맞는 순간은 어떤 몸짓이든 0.26초(Vfx.SWING_HIT = beast_moves.HIT_AT). 치명타는 `rig.force` 1.5 → 몸짓이 커지고 짐승은 다른 공격(ALT)으로.
 - 큰 생물 눈·입은 도트를 키우지 않고 더 촘촘한 무늬로(doll_face 도트의 `u` = 1) — 픽셀 밀도를 맞춘다.
 - 확인: `tools/doll_sheet.tscn -- --monsters=a,b --anim=…`, `portrait_sheet.gd -- --rows=monster --ids=a,b`, 전후 비교 docs/art/samples/visual_overhaul/monsters_before_after.png. 테스트 test_monster_anatomy.gd(이름이 틀린 두개골·부위를 잡는다).
+- 판의 앞뒤(발 금 아래·누운 몸·같은 줄·비치는 몸)는 actor_plane.gd — docs/tech/render.md 「캐릭터 판의 앞뒤」. 엎드리면(prone) 망토 아랫마디(`cloak2`)를 상체 젖힌 만큼 되돌린다(doll_cloth — 윗옷 자락이 망토를 뚫지 않게).

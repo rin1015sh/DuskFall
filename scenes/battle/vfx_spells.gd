@@ -75,7 +75,7 @@ static func cast_glow(fx: Node, caster: Node, sp: Dictionary, cd: float) -> void
 	if not fx.scene.views.has(caster):
 		return
 	var lk := look(sp)
-	fx._play(str(lk["glow"]), fx._foot(caster), {"delay": maxf(cd - 0.15, 0.0), "max_life": 0.9, "tint": lk["glow_tint"], "light": lk["light"], "power": 0.35})
+	fx._play(str(lk["glow"]), fx._body(caster), {"delay": maxf(cd - 0.15, 0.0), "max_life": 0.9, "tint": lk["glow_tint"], "light": lk["light"], "power": 0.35})
 
 
 ## 효과 — vfx._spell_fx에서 손을 든 순간(cd)에 불린다. from = 시전 신호 때 시전자 몸 가운데, foot = 조준 대상 발(없으면 조준 칸 바닥)

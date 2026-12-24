@@ -103,19 +103,19 @@ static func on_action(fx: Node, ctx: Dictionary) -> void:
 			_pend(fx, center, rad, f2, cd)
 		"swing":
 			if scene.views.has(t):
-				fx._play("claw", fx._foot(t), {"flip": fx._faces_left(m, t), "delay": cd})
-				fx._play("hit_" + fam, fx._foot(t), {"delay": cd + 0.05, "light": fam, "power": 0.8})
+				fx._play("claw", fx._body(t), {"flip": fx._faces_left(m, t), "delay": cd})
+				fx._play("hit_" + fam, fx._body(t), {"delay": cd + 0.05, "light": fam, "power": 0.8})
 				scene.views[t].nudge(fx._foot(t) - fx._foot(m), 0.12, 0.05, 0.2, cd)
 			fx._text_delay = maxf(fx._text_delay, cd)
 		"drain":
 			if scene.views.has(t):
-				fx._play("hit_" + fam, fx._foot(t), {"delay": cd, "light": fam, "power": 0.8})
+				fx._play("hit_" + fam, fx._body(t), {"delay": cd, "light": fam, "power": 0.8})
 				fx._bolt("bolt_" + fam, fx._pos(t), fx._pos(m), cd + 0.15)  # 생명이 몬스터 쪽으로 빨려 감
 			fx._text_delay = maxf(fx._text_delay, cd)
 		"bolt":
 			if scene.views.has(t):
 				var fly: float = fx._bolt("bolt_" + fam, fx._pos(m), fx._pos(t), cd)
-				fx._play("hit_" + fam, fx._foot(t), {"delay": cd + fly, "light": fam, "power": 0.6})
+				fx._play("hit_" + fam, fx._body(t), {"delay": cd + fly, "light": fam, "power": 0.6})
 				fx._text_delay = maxf(fx._text_delay, cd + fly)
 
 

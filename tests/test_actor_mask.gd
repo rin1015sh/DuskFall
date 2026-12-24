@@ -12,7 +12,7 @@ func test_shader_and_script_agree_on_size() -> void:
 
 
 func test_empty_views_turn_mask_off() -> void:
-	assert_eq(Mask.boxes({}, Vector3.ZERO).size(), 0)
+	assert_eq(Mask.boxes({}, Vector3.ZERO)[0].size(), 0)
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://scenes/battle/pixel_outline.gdshader")
 	Mask.apply([m, null], {}, Vector3.ZERO)

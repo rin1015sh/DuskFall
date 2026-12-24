@@ -293,7 +293,7 @@ static func on_use(fx: Node, ctx: Dictionary) -> void:
 			var who: Node = tgt if tgt is Node and scene.views.has(tgt) else c
 			fx._later(at, func() -> void: Sfx.play("drink"))
 			if not is_heal(item):  # 회복은 vfx._on_heal이 같은 박자에(_text_delay)
-				fx._play("buff", fx._foot(who), {"delay": at, "tint": Color(col, 0.9), "light": "heal", "power": 0.4})
+				fx._play("buff", fx._body(who), {"delay": at, "tint": Color(col, 0.9), "light": "heal", "power": 0.4})
 			fx._text_delay = maxf(fx._text_delay, at if rig else 0.15)
 			fx._hold(who, at if rig else 0.15)
 		"coat":

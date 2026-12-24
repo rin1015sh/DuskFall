@@ -40,6 +40,10 @@ var hud: Node2D
 var _body: Node3D
 var _pivot: Node3D
 var _shadow: Sprite3D
+var _low: Sprite3D  # 발 금 아래(땅에 눕힌 판 — actor_plane.gd)
+var _stance := 0  # 판을 놓은 자세(actor_plane.stance)
+var _ground_n := Vector3.UP  # 발밑 땅 법선
+var _plane_n := Vector3.UP  # 눕힌 판에 쓴 법선(actor_plane.tame)
 var _xray: Sprite3D  # 가려졌을 때 실루엣(파티 편만 — xray.gdshader)
 var _cast: Sprite3D  # 드리운 그림자(해 반대쪽으로 늘인 실루엣 — Kit3D.make_cast_shadow)
 var _ring: MeshInstance3D
@@ -129,6 +133,7 @@ class Hud extends Node2D:
 
 
 const Motion := preload("res://scenes/battle/actor_motion.gd")
+const Plane3 := preload("res://scenes/battle/actor_plane.gd")
 var _trail: MeshInstance3D  # 무기 궤적(doll_trail.gd)
 var _move_speed := 0.0  # 지금 움직이는 빠르기(칸/초 — 걷기·달리기 고르기)
 var _last_attack := ""
@@ -603,8 +608,8 @@ func _place_sprite() -> void:
 		return
 	var size: Vector2 = Vector2(FRAME) if _sheet else (Vector2(_cut_vp.size) if _cutout else sprite.texture.get_size())
 	var foot_px: float = _rig.foot_px() if _cutout else 4.0  # 컷아웃·인형은 원점(발)이 그림 아래에서 foot_px 위
-	# 판 가운데 정렬 → 발(그림 아래 가운데에서 foot_px 위)이 _pivot에 오게
-	sprite.position = (Vector3(0, size.y * 0.5 - foot_px, 0) + preload("res://scenes/kit/kit3d.gd").footprint_shift(4.0)) * _k / V.T
+	_stance = Plane3.stance(_rig)
+	Plane3.place(self, size, foot_px)  # 발(그림 아래 가운데에서 foot_px 위)이 _pivot에 오게
 	# 비행·부양: 고도만큼 그림을 띄운다(그림자는 바닥에 남는다)
 	_body.position.y = float(int(creature.altitude))
 	if _cutout:
@@ -631,14 +636,6 @@ const XRAY_TINT := Color(0.55, 0.85, 0.9, 0.5)
 const XRAY_TINT_SEL := Color(0.95, 0.85, 0.45, 0.6)  # 고른 캐릭터는 금빛
 static var xray_enabled := true
 var xray_selected := false
-
-
-## 바로 앞에 다른 캐릭터가 서 있어서 가린 것이면 실루엣을 비추지 않는다(앞사람 머리 위에 겹쳐 유령처럼 보인다)
-func _behind_actor() -> bool:
-	for d: Vector2i in [Vector2i(0, 1), Vector2i(0, 2), Vector2i(-1, 1), Vector2i(1, 1)]:
-		if grid.in_bounds(_cell + d) and grid.creature_at(_cell + d) != null:
-			return true
-	return false
 
 
 func _update_xray() -> void:
@@ -670,7 +667,7 @@ func _update_xray() -> void:
 	_xray.region_enabled = sprite.region_enabled
 	_xray.region_rect = sprite.region_rect
 	_xray.flip_h = sprite.flip_h
-	_xray.visible = not creature.get("dead") and sprite.visible and not _behind_actor()
+	_xray.visible = not creature.get("dead") and sprite.visible
 	mat.set_shader_parameter("foot_v", 1.0 - ((_rig.foot_px() + 1.0) / float(_cut_vp.size.y) if _cutout else 0.0))  # 땅에 닿은 발끝은 가려진 것이 아니다
 	mat.set_shader_parameter("tint", XRAY_TINT_SEL if xray_selected else XRAY_TINT)
 
@@ -683,7 +680,7 @@ func _update_cast(size: Vector2, foot_px: float) -> void:
 		_cast = K3.make_cast_shadow(sprite, Vector2(size.x * 0.5, size.y - foot_px), size, _k / V.T, sprite.flip_h)
 		add_child(_cast)
 	_cast.texture = sprite.texture
-	_cast.region_enabled = sprite.region_enabled
+	_cast.region_enabled = _sheet  # 컷아웃·인형 판은 발 금에서 나눠 그린다(actor_plane) — 그림자는 통째로
 	_cast.region_rect = sprite.region_rect
 	_cast.flip_h = sprite.flip_h
 	_cast.visible = not creature.get("dead")
@@ -698,8 +695,7 @@ func _apply_color() -> void:
 		col = Color(3.5, 3.5, 3.5, col.a)  # 흰 번쩍(곱하기라 밝은 쪽으로 넘쳐 거의 흰 실루엣)
 	elif _flash > 0.04:
 		col = Color(col.r * 1.2, col.g * 0.4, col.b * 0.4, col.a)
-	sprite.modulate = col
-	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if col.a < 0.99 else SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+	Plane3.tint(self, col)
 
 
 ## 죽음 색(검토 P2-11): 쓰러진 뒤 0.6초는 제 색, 다음 0.6초에 해질녘 그늘색(푸른 보라, 반투명)으로 가라앉음.
@@ -842,6 +838,8 @@ func _process(delta: float) -> void:
 			_pop_step()
 		_place_sprite()
 		_tilt_ground_marks()
+	if _cutout and Plane3.stance(_rig) != _stance:
+		_place_sprite()  # 쓰러지다 땅에 닿음·일어남·공격 — 판 앞뒤가 바뀐다
 	preload("res://scenes/battle/doll_trail.gd").show(self)
 	if is_moving() and _hop_t < 0.0:
 		Motion.gait(self, Vector2(position.x - was.x, position.z - was.z).length(), delta)  # 간 거리에 발을 맞춘다
@@ -868,6 +866,7 @@ func _tilt_ground_marks() -> void:
 	var n := Vector3(-dx, 1.0, -dz).normalized()
 	if n.y < 0.6:
 		n = Vector3(n.x, 0.6, n.z).normalized()
+	_ground_n = n
 	var tilt := Basis(Quaternion(Vector3.UP, n))
 	_shadow.basis = tilt * Basis(Vector3.RIGHT, -PI / 2.0) * Basis.from_scale(Vector3(1, SHADOW_Z, 1))
 	_ring.basis = tilt

@@ -144,13 +144,14 @@ static func cast_name(v: Node3D, sp: Dictionary) -> String:
 ## 주문을 쥔 손의 세계 자리(그림 판 위): 인형 손을 창 화소로 비춰 발에서 잰다. 인형이 아니면 몸 가운데
 static func hand_at(v: Node3D, sd := "r") -> Vector3:
 	var rig: Variant = v.get("_rig")
+	var foot := v.global_position + Vector3(0, float(int(v.creature.altitude)), 0)
 	if rig == null or not rig.has_method("canvas_px") or rig.get("j") == null or not rig.j.has("hand_" + sd) or rig.get("cam") == null:
-		return v.global_position + Vector3(0, 0.9, 0)
+		return foot + Vector3(0, 0.9, 0)
 	var p: Vector3 = rig._rel(rig.cam).affine_inverse() * rig._rel(rig.j["hand_" + sd]).origin
 	var up: float = p.y + float(rig.canvas_px().y) * 0.5 - rig.foot_px()
 	var cam: Camera3D = v.get_viewport().get_camera_3d()
 	var b := cam.global_transform.basis if cam != null else Basis.IDENTITY
-	return v.global_position + (b.x * p.x + b.y * up) * float(v.sprite.pixel_size)
+	return foot + (b.x * p.x + b.y * up) * float(v.sprite.pixel_size)
 
 
 # ---------- 피격·쓰러짐 ----------

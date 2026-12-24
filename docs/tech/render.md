@@ -204,6 +204,15 @@
 - 인형(doll_rig·doll.gdshader)은 마감이 건드리지 않는다(사용자 결정).
 - 캐릭터 가리기(2026-12-23, actor_mask.gd·actor_mask.gdshaderinc): 보이는 캐릭터 판 자리(x·z·반너비·발 높이, 최대 32)를 매 프레임 화면 셰이더에 넘긴다. 깊이로 되짚은 자리가 그 판 위면 캐릭터 도트 —
   외곽선은 건너뛰고, 더하는 빛 판은 `actor_glow` 0.38배(바닥·벽·소품은 그대로). 빛 세기를 바꾸려면 pixel_light.gdshader의 `actor_glow`만.
+- **캐릭터 판의 앞뒤(2026-12-24, scenes/battle/actor_plane.gd)** — 겹침·순서는 여기서만 정한다:
+  - 그림 한 장을 발 금에서 나눠 'ㄴ' 모양으로: 위 = 세운 판(`sprite`), 아래 = 땅에 나란한 판(`_low`, 시선을 따라 옮겨 화면 그림은 그대로). 남쪽으로 내디딘 발·큰 짐승 앞발·누운 몸이 바닥에 묻히지 않는다.
+    땅 법선은 `tame`으로 완만하게 자른다(턱을 넘는 순간 판이 몇 칸으로 늘어남). 물 반사 거울은 세운 판만 본다.
+  - 카메라 쪽 당김 `pull`: 선 몸 4도트 · 누운 몸 3도트(밟고 선 사람이 앞) · 치는 중 +0.1유닛 · 같은 줄 얼룩 막는 순번 벌림 `TIE`. 자세가 바뀌면(`stance`) 판을 다시 놓는다.
+  - 비치는 몸(투명·주검)은 깊이를 안 써서 render_priority 3 — 물 판·바닥 무늬(1)·그림자·고리(2)보다 뒤에 그린다.
+  - actor_mask는 두 판(`actor_box`·`actor_low`)을 `RenderingServer.frame_pre_draw`에서 잰다 — _process에서 재면 걷는 캐릭터는 한 프레임 전 자리라 어긋난다.
+  - 실루엣(xray)은 도트마다 가린 것의 자리를 되짚어 다른 캐릭터면 비추지 않는다.
+  - `project.godot`의 `driver/depth_prepass/disable_for_vendors=""`: 엔진 기본은 PowerVR·Mali·Adreno·Apple에서 깊이 먼저 그리기를 끈다 — 그러면 핏자국·고리·바닥 무늬가 캐릭터 위로 올라온다. 지우지 말 것.
+    다시 보기: `disable_for_vendors="llvmpipe"`로 두고 xvfb 캡처.
 
 ## 스테이지 개별화 그림 (2026-12-24)
 

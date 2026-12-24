@@ -74,6 +74,8 @@ static func apply(r: Node3D, name: String, tt: float, length: float) -> void:
 			var bump := 1.0 if name in ["walk", "run"] else sin(clampf(tt / maxf(length, 0.01), 0.0, 1.0) * PI)
 			r.j["cloak"].rotation.x = deg_to_rad(amp * 0.6 * bump + REST)
 			r.j["cloak2"].rotation.x = deg_to_rad(amp * 0.7 * bump + (sin(ph * 2.0 - 1.0) * amp * 0.25 if name in ["walk", "run"] else 0.0))
+	elif r.j.has("cloak") and name == "prone":  # 상체를 뒤로 젖힌 만큼 아랫마디를 되돌려 엉덩이를 따라 덮는다(윗옷 자락이 망토를 뚫고 나왔다)
+		r.j["cloak2"].rotation.x = -r.j["chest"].rotation.x
 	if r.j.has("hair_tail"):
 		if name == "idle":
 			Dots.shift(r, "hair_tail", Vector2([0, 0, 0, 1, 1, 0, 0, 0][beat], 0))

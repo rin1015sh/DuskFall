@@ -129,9 +129,9 @@ static func on_use(fx: Node, ctx: Dictionary) -> void:
 			var moved := Vector2(from.x - fx._foot(c).x, from.z - fx._foot(c).z).length() > MOVE_TILES
 			if moved:  # 순간 이동: 떠난 자리·닿은 자리
 				fx._play("hit_arcane", from, {"light": "arcane", "power": 0.5})
-				fx._play("hit_arcane", fx._foot(c), {"delay": 0.08, "light": "arcane", "power": 0.6})
+				fx._play("hit_arcane", fx._body(c), {"delay": 0.08, "light": "arcane", "power": 0.6})
 			else:
-				fx._play(name, fx._foot(c), opts)
+				fx._play(name, fx._body(c), opts)
 			return
 		"bolt":
 			if tc != null and tc != c:
@@ -157,7 +157,7 @@ static func on_use(fx: Node, ctx: Dictionary) -> void:
 			Sfx.play(Sfx.damage_key({"arcane": "force", "holy": "radiant", "heal": "radiant"}.get(f2, f2)), {"db": -2.0})
 			fx.area_burst(f2, o2, rad))
 	elif tc != null and tc != c and scene.views.has(tc) and theme in ["heal", "buff", "song", "guard", "weapon"]:
-		fx._play("motes_" + _floor_fam(fam) if PFX.has("motes_" + _floor_fam(fam)) else "buff", fx._foot(c), {"delay": 0.0, "max_life": cd + 0.2})
+		fx._play("motes_" + _floor_fam(fam) if PFX.has("motes_" + _floor_fam(fam)) else "buff", fx._body(c), {"delay": 0.0, "max_life": cd + 0.2})
 	if t.has("shake"):
 		fx._later(cd, func() -> void: fx.shake(float(t["shake"])))
 	if tc != null:

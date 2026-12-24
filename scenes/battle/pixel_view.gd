@@ -535,13 +535,26 @@ func _pick_lamps() -> void:
 		m.set_shader_parameter("lamp_n", n)
 
 
-## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).
+var _actors := {}  # 생물 → actor_view(actor_mask.gd)
+var _actors_at := Vector3.ZERO
+
+
 ## 캐릭터 자리(외곽선·빛 판이 캐릭터를 따로 다룬다 — actor_mask.gd). sync 뒤에 부른다.
+## 실제 셈은 그리기 직전에 — 캐릭터는 이 뒤에 움직여서, 여기서 재면 걷는 동안 한 프레임 전 자리라 '캐릭터가 아닌 것'이 된다
+## (2026-12-24: 걷는 캐릭터에만 외곽선이 생기고 앞사람 몸에 뒷사람 실루엣이 비쳤다)
 func set_actors(views: Dictionary, center: Vector3) -> void:
-	if vp != null and source != null:
-		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats.slice(1) + [_line], views, center)
+	_actors = views
+	_actors_at = center
+	if not RenderingServer.frame_pre_draw.is_connected(_mask_actors):
+		RenderingServer.frame_pre_draw.connect(_mask_actors)
 
 
+func _mask_actors() -> void:
+	if vp != null and source != null and is_inside_tree():
+		preload("res://scenes/battle/actor_mask.gd").apply(_light_mats.slice(1) + [_line], _actors, _actors_at)
+
+
+## 원래 카메라를 따라 도트 카메라를 맞춘다(매 프레임).
 func sync() -> void:
 	if vp == null or source == null:
 		return

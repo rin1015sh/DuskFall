@@ -111,7 +111,7 @@ func _exit_tree() -> void:
 ## 생물 몸 가운데(발에서 화면 50px 위 = 1.25단계)
 func _pos(c: Variant) -> Vector3:
 	if c is Node and scene.views.has(c):
-		return scene.views[c].global_position + Vector3(0, 50.0 / V.STEP_PX, 0)
+		return _body(c) + Vector3(0, 50.0 / V.STEP_PX, 0)
 	return Vector3.ZERO
 
 
@@ -119,6 +119,13 @@ func _pos(c: Variant) -> Vector3:
 func _foot(c: Variant) -> Vector3:
 	if c is Node and scene.views.has(c):
 		return scene.views[c].global_position
+	return Vector3.ZERO
+
+
+## 떠 있는 생물까지 센 발 자리 — 몸에 붙는 효과(베기·맞음·치유)는 여기, 땅에 깔리는 효과는 _foot(2026-12-24: 나는 생물을 치면 효과가 땅에서 터졌다)
+func _body(c: Variant) -> Vector3:
+	if c is Node and scene.views.has(c):
+		return _foot(c) + Vector3(0, float(int(c.get("altitude") if c.get("altitude") != null else 0)), 0)
 	return Vector3.ZERO
 
 
@@ -354,23 +361,23 @@ func _on_attack(res: Dictionary) -> void:
 		if _pending_bolt.get("caster") == a:
 			fly = float(_pending_bolt["fly"])
 			if hit:
-				_play("hit_" + str(_pending_bolt["fam"]), _foot(t), {"delay": fly, "light": _pending_bolt["fam"], "power": 0.8})
+				_play("hit_" + str(_pending_bolt["fam"]), _body(t), {"delay": fly, "light": _pending_bolt["fam"], "power": 0.8})
 				Cast.mark(self, _foot(t), str(_pending_bolt["fam"]), fly)
 			_pending_bolt = {}
 	elif atk.get("thrown", false) or atk.has("object_art"):
 		fly = Items.thrown_attack(self, a, t, atk, Items.THROW_RELEASE if rig else MONSTER_HIT, hit)  # 던진 무기·물체: 돌며 나는 그림
 		if hit:
-			_play("blunt" if atk.has("object_art") else "hit", _foot(t), {"delay": fly, "light": "holy", "power": 0.4})
+			_play("blunt" if atk.has("object_art") else "hit", _body(t), {"delay": fly, "light": "holy", "power": 0.4})
 	elif str(atk.get("kind", "melee")) == "ranged":
 		if rig:
 			Sfx.play("bow_draw")
 		_later(fly, func() -> void: Sfx.play("arrow_shot"))  # 놓는 순간
 		fly += _arrow(_pos(a), _pos(t), fly, hit)
 		if hit:
-			_play("hit", _foot(t), {"delay": fly, "light": "holy", "power": 0.5})
+			_play("hit", _body(t), {"delay": fly, "light": "holy", "power": 0.5})
 	else:
 		var name := melee_style(atk, a)
-		_play(name, _foot(t), {"flip": _faces_left(a, t), "tint": Color(1, 1, 1, 1.0 if hit else 0.45), "delay": fly})
+		_play(name, _body(t), {"flip": _faces_left(a, t), "tint": Color(1, 1, 1, 1.0 if hit else 0.45), "delay": fly})
 		if hit and rig:
 			Cast.weight(self, a, _foot(t), fly)
 	if hit:
@@ -379,7 +386,7 @@ func _on_attack(res: Dictionary) -> void:
 		if res.get("crit", false):
 			_later(fly, func() -> void: hitstop(0.09); shake(0.06))
 	if res.get("crit", false):
-		_play("crit", _foot(t), {"light": "holy", "power": 1.0, "delay": fly})
+		_play("crit", _body(t), {"light": "holy", "power": 1.0, "delay": fly})
 	_text_delay = fly  # 이어지는 피해 숫자도 탄이 닿을 때
 	_hold(t, fly)  # 대상의 피격·쓰러짐 그림도 탄이 닿을 때(판정은 이미 끝났다)
 	if not hit:
@@ -427,7 +434,7 @@ func _text_fx(t: Variant, text: String, delay: float, life: float, col: Color, b
 		if f["type"] == "text" and f.get("who") == t and f.get("mid", false) == mid and float(f["t"]) < float(f["life"]) * 0.6:
 			n += 1
 	var dx: float = 0.0 if n == 0 else 6.0 * (1.0 if n % 2 == 1 else -1.0)
-	var at := _foot(t) + Vector3(0, TEXT_MID_UP, 0) if mid else _pos(t)
+	var at := _body(t) + Vector3(0, TEXT_MID_UP, 0) if mid else _pos(t)
 	_fx.append({"type": "text", "at": at, "mid": mid, "text": text, "t": -delay - 0.08 * mini(n, 4), "life": life, "col": col, "big": big, "who": t,
 		"dx": dx, "dy": -TEXT_LINE * mini(n, 4), "strike": strike})
 
@@ -444,7 +451,7 @@ static func text_pop(t: float) -> float:
 func _on_heal(info: Dictionary) -> void:
 	if scene.views.has(info.get("target")) and int(info.get("amount", 0)) > 0:
 		var d := _delay_for(info["target"])  # 물약을 마시는·병이 떨어지는·주문이 나가는 순간에
-		_play("heal", _foot(info["target"]), {"light": "heal", "power": 0.5, "delay": d})
+		_play("heal", _body(info["target"]), {"light": "heal", "power": 0.5, "delay": d})
 		_text_fx(info["target"], "+%d" % int(info["amount"]), d, 1.0, Color(0.5, 0.95, 0.5))
 
 
@@ -671,7 +678,7 @@ func _on_cond_on(c: Object, id: String) -> void:
 	var st: Dictionary = _status.get(c, {})
 	if st.has(id):
 		return
-	var e := _play(pair[0], _foot(c), {"max_life": 1e9, "light": "fire" if id == "burning" else "", "power": 0.35, "radius": 1.2, "delay": _delay_for(c)})  # 탄·병이 닿을 때
+	var e := _play(pair[0], _body(c), {"max_life": 1e9, "light": "fire" if id == "burning" else "", "power": 0.35, "radius": 1.2, "delay": _delay_for(c)})  # 탄·병이 닿을 때
 	if e.is_empty():
 		return
 	e["follow"] = c
@@ -705,7 +712,7 @@ func _on_down(info: Dictionary) -> void:
 		if scene.views[c].has_method("has_rig") and scene.views[c].has_rig():
 			_later(0.42 + _delay_for(c), func() -> void: Cast.dust(self, _foot(c), 12))  # 인형은 쓰러지는 몸짓이 보이게 땅에 닿을 때 흙먼지만(2026-12-23)
 		else:
-			_play("death", _foot(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
+			_play("death", _body(c), {"delay": 0.15 + _delay_for(c)})  # 탄·효과가 닿은 뒤에
 
 
 ## 불 표면 칸마다 불꽃(도트 효과 ground_fire 고리 — tools/pixelfx/src/fx/fire/ground-flames.js, 이 게임용으로 만든 효과 — 칸마다 자리·박자 다르게). 맵이 바뀔 때 부른다.
@@ -846,7 +853,7 @@ func _step_arrow(e: Dictionary, t: float) -> void:
 ## 상태 고리 효과 자리: 발밑 효과는 발, 머리 위 효과는 그림이 있는 가장 아래 줄(index.json span)이 그 생물의 머리 꼭대기에 살짝 걸치게
 ## (2026-12-05 — 전에는 효과 그림이 이미 머리 높이로 그려져 있는데 1.55단계를 더 올려 붕 떠 보였다). 큰·작은 생물도 그림 키를 따른다.
 func _status_pos(c: Node, e: Dictionary) -> Vector3:
-	var foot := _foot(c) + Vector3(0, float(int(c.get("altitude") if c.get("altitude") != null else 0)), 0)
+	var foot := _body(c)
 	if not e.get("head", false):
 		return foot
 	var v: Node = scene.views[c]
