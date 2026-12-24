@@ -204,3 +204,14 @@
 - 인형(doll_rig·doll.gdshader)은 마감이 건드리지 않는다(사용자 결정).
 - 캐릭터 가리기(2026-12-23, actor_mask.gd·actor_mask.gdshaderinc): 보이는 캐릭터 판 자리(x·z·반너비·발 높이, 최대 32)를 매 프레임 화면 셰이더에 넘긴다. 깊이로 되짚은 자리가 그 판 위면 캐릭터 도트 —
   외곽선은 건너뛰고, 더하는 빛 판은 `actor_glow` 0.38배(바닥·벽·소품은 그대로). 빛 세기를 바꾸려면 pixel_light.gdshader의 `actor_glow`만.
+
+## 스테이지 개별화 그림 (2026-12-24)
+
+- **살아 있는 배경** `scenes/battle/map_movers.gd` — 맵 `movers`(종류·값은 파일 머리말). 그물은 `mover_meshes.gd`, 셰이더는 mover(꼭짓점 색 그대로)·mover_glow(더하는 빛).
+  카메라 둘레 것만 초당 12번 움직인다. `when` 조건, `facade` 집 바깥벽에 걸린 것, `streak` 빛 결 세기, `turn_when`·`slide` 조건에 따라 도는·미는 것. 컷신은 `tell(id, 값)`.
+- **맵마다 하나뿐인 큰 볼거리**: mover `custom` {file, fn} → `mover_meshes.gd`를 상속한 그물 파일의 함수. 색은 화면에서 한 단 밝게 나오니 어둡게 적는다.
+  goddess_mesh(올루네 여신) · observatory_mesh(천문관 돔) · gate_mesh(관문 쇠사슬·매달린 집) · march_mesh(온실·빛의 벽) · field_mesh(밀 파도·뒤집힌 배·떨어진 해·새 떼) · ember_mesh(숯나무·벼랑 마차·재 더미) · vale_mesh(다리 위 통행소·갈비뼈 집·뼈 줄).
+- **큰 조각** set_pieces.gd·city_pieces.gd(ruin_build 종류 — 도시·벼랑의 `hanger` 매달린 집 등), deck_view·deck_pieces(발판: tone·legs, `roof_of` 집 지붕 위 발판은 그 집이 열리면 비킨다), 우물 뚫린 바닥 `well` span·gaps.
+- **하늘·물안개** void_sky(절벽 끝 아래 하늘), 폭포·안개.
+- **땅 빛깔**(맵 art): `limewash` {재질: [r, g, b, 덮는 정도]} 재질 물들이기, `meadow_look` "wheat"(금빛 이삭)·"ash"(탄 땅 — 풀이 드물다), `surface_tint` {표면: [r, g, b]} 표면 빛깔(얼음 규칙을 쓰는 녹은 유리 흙), `surround` {biome, wall·low·far·floor}로 둘레 나무까지 바꾼다.
+- **구역 빛 대본** `art.moods` [{zone | rect | when, exposure, tint, shadow}] — 서 있는 자리의 빛으로 천천히 옮겨 간다. 티끌 종류 `ember`(떠오르는 불씨).

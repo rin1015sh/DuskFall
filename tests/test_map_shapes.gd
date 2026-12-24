@@ -277,7 +277,7 @@ func test_ashbrook_vale_region() -> void:
 				any = true
 				break
 		assert_true(any, "층 %s에 닿는다" % f["id"])
-	assert_eq(map["links"].size(), 2, "거미 굴 입구·지하실 뚜껑문")
+	assert_eq(map["links"].size(), 3, "거미 굴 입구·지하실 뚜껑문·탑 밑 뚜껑(2026-12-24)")
 	assert_true(g.has_flag(Vector2i(82, 9), "climb") or g.has_flag(Vector2i(82, 8), "climb"), "고원 뒤 오르기 지점")
 
 

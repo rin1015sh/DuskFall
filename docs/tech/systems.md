@@ -152,3 +152,8 @@
 - 에필로그(epilogue.gd 고르기 · scenes/ui/epilogue_screen.gd 화면): 데이터 data/content/epilogue.json. 글을 고치면 각본 03_act3.md 7절도 같이. 캡처 `--flags=world_sun_set,… --epilogue=<장 번호>`.
 - 전투 구역은 칸의 첫 번째 구역을 쓴다 — 겹치는 대화 구역은 맵 `zones` 목록 뒤에. 도착 스폰 id는 `_entry`로 끝나야 파티로 만들어지지 않는다.
 - 시험 tests/test_calledan.gd·test_gnomon.gd·test_epilogue.gd.
+
+## 스테이지 개별화 장치 (2026-12-24)
+
+- 꼭대기 싸움의 변화 arena.gd(도는 바늘 그림자·무너지는 고리 — 규칙 결정 rules/changes 4단계), 장치 contraptions.gd.
+- 맵 `floods`(물 높이 바꾸기)는 `mask`·`surface: "none"`(표면 없음 — 밑이 트인 틈)을 받는다. `flag_effects`에 연결(link) 켜고 끄기.

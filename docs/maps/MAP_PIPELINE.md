@@ -49,6 +49,8 @@
 | --- | --- |
 | 위에서 본 미리보기(몇 초) | `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png> --px=6` (초안 `--file=<json>`) |
 | 걸어서 닿는지·2×2 길 | 데이터 검증 `godot --headless --path . -s res://tools/validate_data.gd` (경고) — scripts/rules/map_check.gd |
+| 맵별 개편 도구(2026-12-24 — 다시 돌려도 같다) | `python3 tools/maps/<파일>.py` — isles(호박 정원)·olune_flood·calledan_city·evening_cliff·observatory_dome·seventh_wall·vartan_palace·amber_waves·ember_ridge·vale_first_dusk. 공용 base.py, 좌표 옮기기 mapshift.py |
+| 컷신·무너짐 캡처 | `--cutscene=<id> --cut_step=<n>`, 무너진 뒤 모습 `--collapse=<id>` |
 | 길이 몇 개인지(외길 찾기 — 2026-12-24) | `godot --headless --path . -s res://tools/map_routes.gd -- --map=<id>` 시작 → 구역마다 서로 떨어진 길 수와 길이. 숨은 문·레버로 여는 길은 세지 않는다 |
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등). 높이·벽·막힘·물체·소품 글자표: `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --rect=x0,y0,x1,y1`(`--out=<txt>` 맵 전체) |
 | 유적 화풍 옮기기(4단계) | `map_cells.gd --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` — 유적 지형·물 색·건축 소품·막는 칸(자리 어긋나면 멈춤, 다시 돌려도 같은 결과) |
@@ -106,6 +108,7 @@
 | 2026-12-23 | **옛 천문관**: 층을 잇는 계단이 한 줄인 건물은 위층 전투 방을 계단참과 3칸 넘게 튼다(문 한 칸이면 승률 35% → 넓게 트고 적을 참 쪽에 모아 92%) | 좁은 문에 파티가 몰려 광역 주문을 맞는다 |
 | 2026-12-24 | **칼레단·해시계탑**: 도시는 들어가는 집 넷만 도면으로, 나머지는 `closed` 집으로 채운다. 탑은 층마다 하나의 장면(싸움·조사·대화를 번갈아) | 160×140에 모든 집 안을 만들면 무겁고 비어 보인다. 층마다 싸우면 야영 없이 버틸 수 없다 |
 | 2026-12-24 | **호박 정원**: 가운데로 불러들이고 여섯이 에워싸는 싸움은 적 한 기를 약하게(같은 수치라도 복도 앞에서 맞으면 승률 100%, 둘러싸이면 56%). 시뮬은 실제로 싸움이 시작되는 자리에서 잰다 | 앞서 다른 맵에서 잰 수치가 맞지 않았다 |
+| 2026-12-24 | **스테이지 개별화 열두 맵**: 맵마다 ① 하나뿐인 큰 볼거리 ② 풍경이 다른 길 2개 이상과 지름길·숨은 공간 ③ 도착 장면 ④ 구역 빛. 이야기·대화·적 수치·플래그는 그대로 두고 자리만 바꿨다. 기획·완료 기준 [STAGE_IDENTITY.md](STAGE_IDENTITY.md). 이야기 때문에 길이 하나인 곳은 그 문서 8절에 적었다. |
 | 2026-12-23 | **일곱째 관문**: 멈춘 사람은 생물이 아니라 `figures`로 세운다. 남쪽 성벽의 문은 gatehouse `open`, 담 윗면 성가퀴는 문루·탑 자리를 비워 끊는다. 옥상이 무대인 탑은 지붕 `flat`, 겉은 `keep`(좁은 창) | 구경거리를 생물로 두면 대상·턴·범위 주문에 걸린다. 저택 창 줄은 탑이 아니라 아파트로 보였다 |
 
 ## 6. 맵 목록

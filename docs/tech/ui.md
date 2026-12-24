@@ -80,3 +80,10 @@
   구도: 무기·화살 = 한 대각선(축 좌표 s·t — icon_weapon.axis·W, 짧은 무기는 축 0.8배 가운데), 그 밖 = 가운데 26칸·바닥 y≈29. 갑옷 = 가슴·어깨 반신(바탕 갑옷 12종 무늬 LOOK 표 + form 부품), 투구 = 앞모습, 신 = 옆모습 한 켤레, 망토 = 걸린 앞모습.
   물약 = 병 몸통 법선(공·통·원뿔) + 두꺼운 유리 둘레·빈 속·액체·수면·반사광·흰 반달 빛(icon_paint.flask·vessel — 기름·산·독 병도).
 - 은신 중 적 시야 원뿔(highlights.gd _explore_marks)은 본체가 보이는 적만 — scenes/battle/cone_view.gd(파티가 볼 수 있고 화면 안, 묶음이 바뀌면 다시 그림). 그림만 숨기고 발견 판정은 그대로.
+
+## 컷신 (2026-12-24 — 스테이지 개별화)
+
+- 데이터 `data/cutscenes/<id>.json`(cutscene_v1), 규칙 쪽 scripts/rules/cutscenes.gd(언제·한 번만 — 플래그 `cut_<id>`), 화면 scenes/battle/scene_cutscene.gd(줄 하나의 키는 머리말).
+- `on`: arrive(맵 첫 도착)·zone(구역 첫 진입)·flags·combat. 클릭·터치·Space = 다음 줄, Esc·단추 = 건너뛰기(끝 상태는 똑같이 남는다). 화면이 없거나 빠른 실행이면 결과만 남긴다.
+- `hush: true`는 온 소리를 죽인다(끝나면 되살림 — 호박 평원 도착). `mover: {id: {show·speed·drop·slide·amount}}`로 배경을 움직인다.
+- 캡처: `--cutscene=<id> [--cut_step=<n>] --create=0`.
