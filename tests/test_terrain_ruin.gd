@@ -249,7 +249,6 @@ func test_ruin_blend_underlay_is_neighbour() -> void:
 	assert_eq(TerrainRuin.under_key({"dirt": 2, "grass": 1}), "dirt")
 	assert_eq(TerrainRuin.under_key({"dirt": 1, "grass": 1}), "grass", "같으면 풀")
 	assert_eq(TerrainRuin.under_key({}), "grass")
-	assert_true(TerrainRuin._rank("flag") > TerrainRuin._rank("dirt") and TerrainRuin._rank("dirt") > TerrainRuin._rank("grass"))
 
 
 ## 바위 벽 윗면 높이: 이웃 칸끼리 대개 같은 단(칸마다 따로 흔들던 모자이크 아님).
@@ -329,18 +328,6 @@ func test_ruin_bridge_arch_smooth() -> void:
 	assert_true(src.contains("_pier_foam(p, piers, zc, hw)"), "기둥 물가 테")
 	assert_false(src.contains("var w := minf(0.25, s1 - x)"), "0.25 상자 계단 없음")
 
-
-
-## 재질 경계 알파(2026-12-20): 사라지는 변 0 → 0.5 → 1(칸의 2/3), 모서리 이웃만 낮아도 그 모서리가 사라진다
-func test_ruin_fade_alpha_ramp() -> void:
-	var f := [true, false, false, false, false, false, false, false]
-	assert_eq(TerrainRuin.fade_alpha(f, 0, 1), 0.0)
-	assert_eq(TerrainRuin.fade_alpha(f, 1, 1), 0.5)
-	assert_eq(TerrainRuin.fade_alpha(f, 2, 1), 1.0)
-	var corner := [false, false, false, false, true, false, false, false]
-	assert_eq(TerrainRuin.fade_alpha(corner, 0, 0), 0.0)
-	assert_eq(TerrainRuin.fade_alpha(corner, 1, 1), 0.5)
-	assert_eq(TerrainRuin.fade_alpha(corner, 3, 0), 1.0)
 
 
 ## 입체감(2026-12-20): 남쪽 면이 윗면보다 확실히 어둡다(채움 빛 끔), 소품은 땅 닿는 그늘, 계단은 단 구간마다 옆면

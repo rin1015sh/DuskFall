@@ -41,7 +41,7 @@ static func logs(m, x0: float, x1: float, y0: float, z: float, seed_v: int) -> v
 	var w := clampf(roundf((x1 - x0) * 0.45 * 32.0), 40.0, 96.0)
 	var r: Rect2 = ATLAS["logs"]
 	var left: bool = m.h01(seed_v, roundi(x1), 33) < 0.5
-	_card(m, Rect2(r.position, Vector2(w, 32)), x0 + 0.1 if left else x1 - 0.1 - w / 32.0, y0 + 1.6, z + 0.24)
+	_card(m, Rect2(r.position, Vector2(w, 32)), x0 + 0.1 if left else x1 - 0.1 - w / 32.0, y0 + 1.6, z + 0.32)
 
 
 ## 처마 끝에서 늘어진 담쟁이(지붕 묶음 — 다가가면 지붕과 함께 걷힌다)

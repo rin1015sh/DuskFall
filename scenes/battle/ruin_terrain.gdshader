@@ -1,7 +1,8 @@
 // 유적 지형(맵 art.terrain = "ruin", terrain_ruin.gd — 2026-12-19, 유적 실험실 견본 6을 게임으로):
 // 도트 재질(assets/ruin_tex — 1유닛 = 32도트)을 세계 좌표 삼면 투영으로, 빛 없음(unshaded) — 해 음영은 여기서 직접(면 법선 · 해 방향, 단계로 끊음),
 // 드리운 그림자·빛 웅덩이·깊이 어둠은 도트 화면 빛 판(pixel_light)이 소품·인형과 함께 얹는다.
-// edge_blend: 정점 알파 0인 가장자리를 3도트 덩이 잡음으로 잘라 아래 풀과 섞음(재질 경계가 칸 모양으로 안 보이게).
+// edge_blend: 정점 알파 = 재질 경계까지의 거리(terrain_blend.gd enc). 흙·바위는 잡음 문턱으로 성기게, 돌바닥(stone_cut)은 돌 하나씩 통째로 남기거나 뺀다.
+// meadow_on: 풀·마른 풀·이끼를 한 재질로 그리고 풀잎마다 어느 풀인지 고른다(맵 전체 meadow 그림, 두세 칸에 걸쳐 섞임).
 // 어둠(dark_tex)·층 자르기(view_clip)·거울 카메라 버림·벽 앞 캐릭터 비침(cutaway)은 terrain.gdshader와 같다.
 shader_type spatial;
 render_mode unshaded, cull_disabled;
@@ -12,6 +13,18 @@ uniform float tex_units = 2.0;
 uniform int uv_mode = 0;          // 0 = 세계 좌표 삼면 투영, 1 = 그물 UV(담쟁이 판)
 uniform bool edge_blend = false;
 uniform bool tuft_edge = false;  // 먹선 화풍: 경계를 세로 풀잎 모양으로 자르고 바로 안쪽에 풀 그늘 1~3도트
+uniform bool stone_cut = false;
+uniform sampler2D stone_tex : filter_nearest, repeat_enable;  // R 돌 난수 · GB 돌 가운데까지(도트 + 128) · A 이음까지 거리
+uniform vec2 stone_keep = vec2(0.02, 0.3);  // 돌 가운데가 경계에서 이만큼(칸, 돌마다 다름) 들어와야 남는다
+uniform sampler2D mask : filter_linear, repeat_disable;       // 돌바닥 거리 그림(맵 전체)
+uniform vec3 mask_ch = vec3(1.0, 0.0, 0.0);
+uniform vec2 map_size = vec2(1.0);
+uniform bool meadow_on = false;
+uniform sampler2D meadow : filter_linear, repeat_disable;     // R 마른 풀 · G 이끼 · B 풀 무리인가
+uniform sampler2D tex_dry : source_color, filter_nearest, repeat_enable;
+uniform sampler2D tex_moss : source_color, filter_nearest, repeat_enable;
+uniform vec3 to_dry = vec3(1.0);   // 풀 평균색 → 마른 풀 평균색
+uniform vec3 to_moss = vec3(1.0);
 uniform vec3 sun = vec3(-0.6, 0.72, 0.3);
 uniform float sun_k = 0.78;      // 면 방향 음영 세기(평지 = 1). 2026-12-20 입체감: 0.45 + 채움 0.12면 남쪽 면이 윗면의 0.97 — 벽·상자 앞면이 바닥과 같은 밝기라 납작했다 → 앞면 ≈ 0.75
 uniform float fill_k = 0.0;      // 카메라 쪽(남) 면 채움 빛(끔 — 앞면이 윗면만큼 밝아졌다)
@@ -127,20 +140,48 @@ void fragment() {
 	else uv = vec2(wpos.x, sv) / tex_units;
 	vec4 c = texture(tex, uv);
 	if (c.a < 0.5) discard;
+	if (meadow_on && an.y > 0.5) {
+		vec2 q = floor(vec2(wpos.x, sv) * 32.0);
+		vec3 md = texture(meadow, wpos.xz / map_size).rgb;
+		md.rg /= max(md.b, 0.05);
+		if (md.r + md.g > 0.02 && md.r < 0.98 && md.g < 0.98) {
+			// 풀잎 자리값: 넓은 물결 + 다발(6도트) + 세로 잎(가로 1 · 세로 4도트)
+			float blade = h2(vec2(q.x, floor(q.y / 4.0 + h2(vec2(q.x, 3.0)))));
+			float nz = vnoise(wpos.xz * 1.7 + 5.0) * 0.4 + vnoise(q / 6.0) * 0.32 + blade * 0.28;
+			float cut = 0.5 + (nz - 0.5) * 1.5;
+			vec3 tint = vec3(1.0);
+			if (md.r > cut) { c = texture(tex_dry, uv); tint = mix(vec3(1.0), 1.0 / to_dry, (1.0 - md.r) * 0.55); }
+			else if (md.g > cut) { c = texture(tex_moss, uv); tint = mix(vec3(1.0), 1.0 / to_moss, (1.0 - md.g) * 0.55); }
+			else { tint = mix(vec3(1.0), to_dry, md.r * 0.55) * mix(vec3(1.0), to_moss, md.g * 0.55); }
+			c.rgb *= tint;
+		} else if (md.r > 0.5) c = texture(tex_dry, uv);
+		else if (md.g > 0.5) c = texture(tex_moss, uv);
+	}
 	float rim_shade = 1.0;
 	if (edge_blend) {
 		// 경계 모양(2026-12-20): 화면 도트 3개 네모 덩이(h2)는 계단처럼 각져 보였다 → 1도트 격자 위 값 잡음 두 겹(5·2도트) + 아주 조금 1도트 거칠기
 		vec2 q = floor(vec2(wpos.x, dot(wpos, SCR_V)) * 32.0);
 		float nse = vnoise(q / 5.0) * 0.62 + vnoise(q / 2.0 + 31.0) * 0.26 + h2(q) * 0.12;
-		vec2 big = wpos.xz * 1.3;
-		float lo = sin(big.x * 2.1 + sin(big.y * 1.7) * 1.5) * 0.5 + 0.5;
-		float cut = mix(nse, lo, 0.5) * 0.9 + 0.05;
-		if (tuft_edge) {
-			// 도트 기둥마다 잎 높이가 다르다: 세로로 긴 잡음(가로 1도트 · 세로 6도트)
-			cut = mix(cut, h2(vec2(q.x, floor(q.y / 6.0 + h2(vec2(q.x, 3.0))))) * 0.8 + 0.1, 0.42);
-			rim_shade = COLOR.a < cut + 0.13 ? 0.62 : (COLOR.a < cut + 0.22 ? 0.82 : 1.0);
+		float dist = COLOR.a * 1.3333 - 0.3333;  // 경계에서 안쪽으로(칸)
+		float lo = vnoise(wpos.xz * 1.4 + 11.0);
+		float blade = h2(vec2(q.x, floor(q.y / 5.0 + h2(vec2(q.x, 3.0)))));
+		if (stone_cut) {
+			vec4 st = texture(stone_tex, uv);
+			vec2 off = (floor(st.gb * 255.0 + 0.5) - 128.0) / 32.0;
+			vec2 mid = (floor(vec2(wpos.x, sv) * 32.0) + 0.5) / 32.0 + off;  // 돌 가운데(도트 격자 — 한 돌은 모두 같은 점을 읽는다)
+			float dc = dot(texture(mask, vec2(mid.x, (mid.y + 0.625 * wpos.y) / 0.780625) / map_size).rgb, mask_ch) * 1.3333 - 0.3333;
+			if (dc < mix(stone_keep.x, stone_keep.y, st.r)) discard;
+			// 가장자리 돌 틈에는 풀이 올라온다
+			if (st.a < 0.3 && dist < 0.12 + 0.75 * (nse * 0.6 + blade * 0.4)) discard;
+			rim_shade = 1.0 - 0.1 * (1.0 - smoothstep(0.1, 0.6, dc)) * st.r;
+		} else if (tuft_edge) {
+			// 도트 기둥마다 잎 높이가 다르다: 세로로 긴 잡음. 넓은 물결이 경계선을, 다발과 잎이 성긴 자리를 만든다
+			float cut = -0.24 + 0.8 * (lo * 0.4 + nse * 0.34 + blade * 0.26);
+			if (dist < cut) discard;
+			rim_shade = dist < cut + 0.05 ? 0.8 : (dist < cut + 0.1 ? 0.9 : 1.0);
+		} else if (dist < -0.2 + 0.75 * (lo * 0.45 + nse * 0.55)) {
+			discard;
 		}
-		if (COLOR.a < cut) discard;
 	}
 	float relief_ao = 1.0;
 	if (relief && uv_mode == 0 && an.y < 0.55) {

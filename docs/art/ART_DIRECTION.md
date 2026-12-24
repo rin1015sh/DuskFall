@@ -149,7 +149,7 @@
 | 건물 재질 18종(지붕 널·초가·기와·슬레이트·회벽·벽돌·나무 등, 2026-12-22) | tools/art/make_building_textures.py → assets/ruin_tex | `python3 tools/art/make_building_textures.py [--sheet <png>]` 뒤 import | 새 건물 양식·재질 |
 | 벽 담쟁이(2026-12-22) | tools/art/make_ivy.py → assets/ruin_tex/ivy.png | `python3 tools/art/make_ivy.py` 뒤 import | 담쟁이 모양 |
 | **먹선 화풍 전부 한 번에**(2026-12-23) | tools/art/build_ink.py(아래 넷을 차례대로) | `python3 tools/art/build_ink.py` 뒤 import · `--check` 저장소 그림과 도트까지 같은지 | 기준서 INK_STYLE.md |
-| 먹선 화풍 재질 26장(2026-12-23) | tools/art/make_ink_textures.py → assets/ink_tex | `python3 tools/art/make_ink_textures.py [--only grass,dirt] [--sheet 견본.png]` 뒤 import | 먹선 맵의 땅·벽·지붕 |
+| 먹선 화풍 재질 26장(2026-12-23) | tools/art/make_ink_textures.py → assets/ink_tex | `python3 tools/art/make_ink_textures.py [--only grass,dirt] [--sheet 견본.png]` 뒤 import | 먹선 맵의 땅·벽·지붕. 돌바닥 셋은 돌 번호 그림(`*_id.png`)도 함께 굽는다(`--only` 없이) |
 | 먹선 화풍 나무·덤불(2026-12-23) | tools/art/make_ink_flora.py → assets/ink_kit(flora·flora_red — 키트 칸 크기·발 자리 그대로) | `python3 tools/art/make_ink_flora.py [--sheet 견본.png]` 뒤 import | 먹선 맵의 나무 |
 | 먹선 화풍 땅 식물·바위(2026-12-23) | tools/art/make_ink_ground.py → assets/ink_kit(flora에 이어 그림·nature·ink_meadow.png·meadow_kit.json) | `python3 tools/art/make_ink_ground.py [--sheet 견본.png]` 뒤 import(make_ink_flora.py를 돌리면 이것도 다시) | 들풀·꽃·갈대·죽은 나무·바위 |
 | 먹선 화풍 건물 덧붙이(2026-12-23) | tools/art/make_ink_dress.py → assets/ink_tex/dress.png | `python3 tools/art/make_ink_dress.py` 뒤 import(자리는 building_dress.gd ATLAS와 같게) | 담쟁이·장작·처마 무늬 |
@@ -274,6 +274,7 @@
 | 2026-12-24 | 초상은 먹선 도트(144×168): 살은 거의 한 색·그늘은 턱선과 목 가장자리 빗금만, 묘사는 눈·코끝·입·머리 다발에, 재질마다 다른 명암. 수염은 귀 밑에서 끝난다. 부품을 겹쳐 색을 입혀 꾸미기와 장비를 그대로 따른다([게임 초상](samples/portrait_ink/game_people.png)) | 사용자 참고 그림·지시서. 입체로 쌓은 얼굴은 음영이 세밀해 불쾌한 골짜기였다 |
 | 2026-12-24 | 초상 남녀 얼굴형을 따로(남 각진 턱, 여 갸름한 턱), 입은 작고 얇게·윤곽에서 떨어뜨리고 턱 끝을 앞으로 | 사용자 지적: 남녀가 같은 얼굴, 입이 너무 튀어나옴 |
 | 2026-12-24 | 초상은 굵은 도트(96×112)·또렷한 색 덩어리로: 빗금 없음, 그늘은 보라·빛은 노랑으로 색이 돎, 손으로 찍은 눈·코·입, 검은 윤곽 + 푸른 가장자리 빛. 144×168 먹선 초상을 대신한다([게임 초상](samples/portrait_pixel/game_people.png)) | 사용자 참고 그림 4장(화풍만 참고) |
+| 2026-12-24 | 벽은 벽면·기둥과 띠·버팀벽 세 겹으로 깊이를 내고, 바닥 경계는 돌은 통째로·풀은 풀잎마다 섞는다([전후](samples/relief_edges/), building_relief.gd·wall_relief.gd·terrain_blend.gd). 맵 둘레 바닥도 맵 안과 같은 재질 | 사용자 지적: 벽면이 너무 평면, 잔디–돌 등 타일 경계선이 눈에 띔 |
 
 ## 5. 할 일 (아트)
 

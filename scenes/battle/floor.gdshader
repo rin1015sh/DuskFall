@@ -55,6 +55,11 @@ uniform vec3 rock_mid = vec3(0.42, 0.38, 0.34);
 uniform float rock_post = 0.0;
 uniform float rock_flat = 0.8;
 uniform float rock_amp = 0.6;
+// 먹선 맵 둘레(map_surround): 맵 안과 같은 재질 두 장(바탕·얼룩)을 같은 화면 투영으로 — 맵 끝에서 풀 결이 바뀌지 않게. 얼룩 가장자리는 풀잎 잡음으로 성기게(그늘 띠 없음)
+uniform bool ink_on = false;
+uniform sampler2D ink_a : source_color, filter_nearest, repeat_enable;
+uniform sampler2D ink_b : source_color, filter_nearest, repeat_enable;
+uniform ivec4 ink_patch = ivec4(-1);
 uniform vec4 actors[24];
 uniform int actor_count = 0;
 // 칸 어둠 그림(terrain.gdshader와 같다 — 정점 색에 어둠을 굽지 않는다, 둘레 바닥은 끔)
@@ -215,8 +220,23 @@ void fragment() {
 		}
 	}
 	ivec2 cb = c0 + ivec2(best % 3 - 1, best / 3 - 1);
-	vec3 col = floor_color(cb, p);
-	if (second >= 0 && second != best && tl[second] != tl[best] && bw - sw < rim) {
+	vec3 col;
+	if (ink_on) {
+		float pw = 0.0;
+		float all = 0.001;
+		for (int i = 0; i < 9; i++) {
+			all += wt[i];
+			pw += tl[i] == ink_patch ? wt[i] : 0.0;
+		}
+		float sv = p.y * SIN_P - wpos.y * 0.625;
+		vec2 q = floor(vec2(p.x, sv) * 32.0);
+		float nz = vnoise(p * 1.4 + 11.0) * 0.4 + vnoise(q / 5.0) * 0.34 + hash(vec2(q.x, floor(q.y / 5.0 + hash(vec2(q.x, 3.0))))) * 0.26;
+		vec2 iuv = vec2(p.x, sv) / 8.0;
+		col = pw / all > 0.2 + nz * 0.8 ? texture(ink_b, iuv).rgb : texture(ink_a, iuv).rgb;
+	} else {
+		col = floor_color(cb, p);
+	}
+	if (!ink_on && second >= 0 && second != best && tl[second] != tl[best] && bw - sw < rim) {
 		vec3 other = floor_color(c0 + ivec2(second % 3 - 1, second / 3 - 1), p);
 		// 어두운 쪽 바닥의 경계 띠에 그늘
 		if (dot(col, vec3(0.299, 0.587, 0.114)) < dot(other, vec3(0.299, 0.587, 0.114))) {

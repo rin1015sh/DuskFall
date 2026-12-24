@@ -2,6 +2,7 @@ extends RefCounted
 ## 맵 둘레(바깥 자연)·숲 지붕·폐허 장식.
 ## map_view.gd에서 떼어 냄(2026-12-12) — 상태는 mv(MapView3D)에 있다.
 
+const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const Cave := preload("res://scenes/battle/map_cave.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const DungeonKit := preload("res://scenes/kit/dungeon_kit.gd")
@@ -128,6 +129,7 @@ func _build_surround() -> void:
 	mat.set_shader_parameter("rock_on", false)
 	mat.set_shader_parameter("dark_on", false)  # 둘레는 맵 칸 어둠 그림 밖
 	mat.set_shader_parameter("dot_px", MapView3D.art_dots)
+	_ink_floor(mat, floor_id, patch_id if patch_id != "" else floor_id, patch_ab)
 	mv._surround_mat = mat
 	var mb := MeshBuilder.new()
 	var fsize := mv._sheet_size("floors")
@@ -489,3 +491,17 @@ func _patch(p: Vector2) -> float:
 	var d := mv._rand(i + Vector2i(1, 1), Vector2i(7, 7), 101)
 	var n := lerpf(lerpf(a, b, f.x), lerpf(c, d, f.x), f.y)
 	return lerpf(0.15, 2.0, smoothstep(0.25, 0.75, n))
+
+
+## 먹선 맵: 둘레 바닥도 맵 안과 같은 재질로(floor.gdshader ink_on)
+func _ink_floor(mat: ShaderMaterial, floor_id: String, patch_id: String, patch_ab: Vector4i) -> void:
+	if mv.ruin_t == null or TerrainRuin.tex_dir == "":
+		return
+	var a: String = TerrainRuin.tex_dir + String(TerrainRuin.FLOOR_KEYS.get(floor_id, "grass")) + ".png"
+	var b: String = TerrainRuin.tex_dir + String(TerrainRuin.FLOOR_KEYS.get(patch_id, "dirt")) + ".png"
+	if not ResourceLoader.exists(a) or not ResourceLoader.exists(b):
+		return
+	mat.set_shader_parameter("ink_a", load(a))
+	mat.set_shader_parameter("ink_b", load(b))
+	mat.set_shader_parameter("ink_patch", patch_ab)
+	mat.set_shader_parameter("ink_on", true)

@@ -418,7 +418,10 @@ func _lintel(b: Dictionary, x0: float, x1: float, z: float, y0: float, outer: bo
 	_grp = "front" if outer else "base"
 	var yo := minf(y1 - 0.5, y0 + DOOR_H)  # 문 구멍 윗높이
 	wall(String(st["wall" if outer else "inner"]), x0, x1, yo + 0.08, y1, z, Color(0.92, 0.92, 0.92))
-	panel(String(st["trim"]), x0 - 0.12, x1 + 0.12, yo, yo + 0.18, z, 0.07)
+	if outer:
+		Style.Relief.band(self, String(st["trim"]), String(st["wall"]), x0 - 0.16, x1 + 0.16, yo, yo + 0.2, z, 0.17)
+	else:
+		panel(String(st["trim"]), x0 - 0.12, x1 + 0.12, yo, yo + 0.18, z, 0.07)
 	_top(String(st["cap"]), Rect2(x0, z - HT * 2.0, x1 - x0, HT * 2.0), y1, CAP_K)
 	if outer:
 		_doorway(st, x0, x1, y0, yo, z)
@@ -448,7 +451,7 @@ func _doorway(st: Dictionary, x0: float, x1: float, y0: float, y1: float, z: flo
 			for yy: float in [y0 + 0.3, y1 - 0.35]:
 				panel("iron", s[0] + 0.05, s[1] - 0.05, yy, yy + 0.07, z - 0.02, 0.02, Color.WHITE, false)
 	for px: float in [x0, x1 - 0.12]:
-		panel(trim, px, px + 0.12, y0, y1, z, 0.05, Color.WHITE, false)
+		Style.Relief.post(self, trim, String(st["inner"]), px + 0.06, 0.06, y0, y1, z, 0.13, Color(1.05, 1.05, 1.03), x1 - 0.12)
 
 
 # ── 조각(양식·지붕이 같이 씀) ──────────────────────

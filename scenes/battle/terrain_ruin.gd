@@ -12,6 +12,8 @@ extends "res://scenes/battle/ruin_mesh.gd"
 const V := preload("res://scenes/battle/view3d.gd")
 const Contour := preload("res://scenes/battle/ruin_contour.gd")
 const Meadow := preload("res://scenes/battle/map_meadow.gd")
+const Blend := preload("res://scenes/battle/terrain_blend.gd")  # 재질이 바뀌는 자리
+const WallRelief := preload("res://scenes/battle/wall_relief.gd")  # 돌담 버팀 기둥·갓
 const Cave := preload("res://scenes/battle/map_cave.gd")  # 동굴 구역(맵 art.caves)
 const TEX_DIR := "res://assets/ruin_tex/"
 static var tex_dir := ""  # 화면 마감이 정한 재질 폴더(screen_look tex_dir — 없는 그림은 TEX_DIR)
@@ -31,6 +33,8 @@ const LOW_DIR := {"^": Vector2i(0, 1), "v": Vector2i(0, -1), "<": Vector2i(1, 0)
 var mv
 var grid: Node
 var contour: RefCounted  # 경계선(ruin_contour) — 첫 덩어리를 지을 때 한 번
+var blend: RefCounted
+var relief: RefCounted
 var _stairs := {}  # 칸 → 낮은 쪽 방향
 var _cliff_rows: Array = []
 var _floor_over: Dictionary = {}
@@ -48,6 +52,8 @@ var _rock_memo := {}
 func _init(host) -> void:
 	mv = host
 	grid = mv.grid
+	blend = Blend.new(self)
+	relief = WallRelief.new(self)
 	var art: Dictionary = mv.art()
 	for s: Array in art.get("ruin_stairs", []):
 		_stairs[Vector2i(int(s[0]), int(s[1]))] = LOW_DIR.get(String(s[2]), Vector2i(0, 1))
@@ -92,7 +98,11 @@ static func make_mat(key: String, shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter("tex", tex)
 	m.set_shader_parameter("tex_units", maxf(1.0, tex.get_width() / 32.0))  # 32도트 = 1칸(바닥 256 = 8칸, 2026-12-19)
 	m.set_shader_parameter("edge_blend", key.ends_with("_blend"))
-	m.set_shader_parameter("tuft_edge", tex_dir != "" and base in ["dirt", "gravel_road", "sand", "ash"])
+	m.set_shader_parameter("tuft_edge", tex_dir != "" and base in ["dirt", "gravel_road", "sand", "ash", "furrow"])
+	if key.ends_with("_blend") and Blend.STONES.has(base) and tex_dir != "":
+		m.set_shader_parameter("stone_cut", true)
+		m.set_shader_parameter("stone_tex", load(tex_dir + base + "_id.png"))
+		m.set_shader_parameter("stone_keep", Vector2(0.02, 0.3) if base == "cobble" else Vector2(0.06, 0.24))
 	m.set_shader_parameter("uv_mode", 1 if base in CARD_KEYS or base in ROOF_KEYS else 0)
 	if base == "glass_lit":
 		m.set_shader_parameter("sun_k", 0.0)
@@ -218,6 +228,8 @@ func top_key(c: Vector2i) -> String:
 		k = "rock_top"  # 굴 안 바위 기둥 위에는 이끼·풀이 없다
 	elif grid.has_flag(c, "wall"):
 		k = "moss" if is_rock(c) and int(_rock_d[c]) >= 2 else "rock_top"
+		if is_rock(c) and c.y == grid.size.y - 1 and mv.art().get("surround", true):
+			k = "grass"  # 화면 앞 맨 끝 줄(낮게 눌린 벽): 바위 띠가 일자로 보였다 — 둘레 풀밭과 잇는다
 	else:
 		var fid: String = mv._floor_id(c)
 		k = String(_floor_over.get(fid, FLOOR_KEYS.get(fid, "")))
@@ -273,6 +285,7 @@ func disp(p: Vector3) -> Vector3:
 func build_chunk(rect: Rect2i) -> Dictionary:
 	_tools = {}
 	_ensure_contour()
+	blend.setup_meadow(mv._mats)
 	for cy in range(rect.position.y, rect.end.y):
 		for cx in range(rect.position.x, rect.end.x):
 			var c := Vector2i(cx, cy)
@@ -325,25 +338,20 @@ func _top(c: Vector2i) -> void:
 	if grid.in_bounds(c) and grid.has_flag(c, "wall") and not is_rock(c) and not _under.has(c):
 		_wall_top(c, hc)
 		return
-	var fade := [false, false, false, false, false, false, false, false]  # -x +x -z +z, 모서리 (-,-) (+,-) (-,+) (+,+)
-	var any := false
-	var under := {}  # 밑깔개 후보(사라지는 변 너머 재질 → 변 수)
-	if key != "grass" and key != "sand":
-		var os := [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]
-		for i in 8:
-			var n: Vector2i = c + (os[i] as Vector2i)
-			if grid.in_bounds(n) and is_equal_approx(floor_h(n), hc) and _rank(top_key(n)) < _rank(key) and not _stairs.has(n):
-				fade[i] = true
-				any = true
-				under[top_key(n)] = int(under.get(top_key(n), 0)) + 1
-	if not any and contour.is_flat(c):
+	var mk := Blend.mat_key(key)
+	var e: Dictionary = blend.edges(c, key, hc)
+	if e["own"].is_empty() and e["over"].is_empty() and contour.is_flat(c):
 		var w := Color.WHITE
-		_quad(key, Vector3(c.x, hc, c.y), Vector3(c.x + 1, hc, c.y), Vector3(c.x + 1, hc, c.y + 1), Vector3(c.x, hc, c.y + 1), Vector3.UP, [w, w, w, w])
+		_quad(mk, Vector3(c.x, hc, c.y), Vector3(c.x + 1, hc, c.y), Vector3(c.x + 1, hc, c.y + 1), Vector3(c.x, hc, c.y + 1), Vector3.UP, [w, w, w, w])
 		return
-	if any:
-		# 밑깔개는 제 높이, 사라지는 겹을 살짝 올린다(2026-12-20): 밑깔개를 내리면(−0.005) 안 사라지는 이웃과 화면에서 1화소 틈이 나 배경이 비쳤다
-		_top_quads(c, hc, under_key(under), fade, 0.0, true)
-	_top_quads(c, hc, key + ("_blend" if any else ""), fade, 0.004 if any else 0.0)
+	var pts := _top_pts(c, hc)
+	if e["own"].is_empty():
+		_top_quads(mk, pts)
+	else:
+		_top_quads(Blend.mat_key(under_key(e["under"])), pts, e["own"], 1)
+		_top_quads(mk, pts, e["own"], 2)
+	for k: String in e["over"]:
+		_top_quads(k, pts, e["over"][k], 3)
 
 
 ## 쌓은 돌 벽 윗면(2026-12-22 — 자연 암반 무늬가 평평하게 깔려 두께가 안 보였다): 다듬은 판돌 + 낮아지는 변마다 갓돌 테 + 가로지르는 이음.
@@ -374,15 +382,6 @@ func _wall_top(c: Vector2i, hc: float) -> void:
 		_quad("shade", Vector3(c.x, y, c.y), Vector3(c.x + 0.3, y, c.y), Vector3(c.x + 0.3, y, c.y + 1), Vector3(c.x, y, c.y + 1), Vector3.UP, [k, z, z, k])
 
 
-## 재질 겹 순서: 위 겹(큰 수)만 맞닿은 변에서 덩이 모양으로 사라지고 아래 겹이 밑에서 이어진다 — 둘 다 사라지면
-## 서로 밑깔개가 칸 경계에서 곧은 줄로 맞물렸다(2026-12-20)
-const LAYER_RANK := {"grass": 0, "sand": 0, "grass_dry": 1, "moss": 2, "furrow": 2, "dirt": 3, "gravel_road": 3, "rock_top": 4, "cave": 1, "cobble": 5, "flag": 6, "paver": 6, "mosaic": 7, "floorboard": -1}  # 마루는 밖 흙이 문지방을 넘어 들어온다
-
-
-static func _rank(k: String) -> int:
-	return int(LAYER_RANK.get(k, 3))
-
-
 ## 사라지는 가장자리 밑에 깔 재질 = 맞닿은 이웃 재질 중 가장 많은 것(2026-12-20 — 늘 풀이던 때는 흙·마른 풀·판석 경계에
 ## 세 번째 색(초록 풀) 띠가 끼어 인위적이었다). 같으면 풀 쪽(경계가 풀로 녹아드는 편이 자연스럽다), 그다음 이름 순(늘 같은 결과).
 static func under_key(under: Dictionary) -> String:
@@ -398,48 +397,50 @@ static func under_key(under: Dictionary) -> String:
 	return best
 
 
-## lift = 밑깔개 위로 띄우는 높이, below = 밑깔개. 1/3칸 조각마다: 네 꼭짓점이 다 불투명하면 밑깔개도 띄우기도 없다 —
-## 전에는 칸 전체를 띄워 이웃 칸과의 0.08도트 틈으로 밑깔개가 가로 실금으로 비쳤다(2026-12-22)
-func _top_quads(c: Vector2i, hc: float, key: String, fade: Array, lift := 0.0, below := false) -> void:
+## 윗면 격자점 [자리, 그늘 색](S + 1줄)
+func _top_pts(c: Vector2i, hc: float) -> Array:
 	var pts := []
 	var shaded := _has_higher(c)
 	for j in S + 1:
 		var row := []
 		for i in S + 1:
-			var p := disp(Vector3(c.x + float(i) / S, hc, c.y + float(j) / S))
-			var a := fade_alpha(fade, i, j)
 			var ao := _ao(c, c.x + float(i) / S, c.y + float(j) / S) if shaded else 1.0
-			row.append([p, Color(ao, ao, ao, a)])
+			row.append([disp(Vector3(c.x + float(i) / S, hc, c.y + float(j) / S)), Color(ao, ao, ao)])
 		pts.append(row)
+	return pts
+
+
+## 윗면을 1/3칸 조각으로. part 0 = 그대로, 1 = 제 재질이 사라지는 자리의 밑깔개, 2 = 제 재질, 3 = 이웃의 높은 재질이 넘쳐 들어온 띠(near = 경계 이웃 표).
+## 경계에서 2/3칸 안쪽 조각은 늘 불투명하다 — 밑깔개도 띄우기도 없다. 띄우기는 꼭짓점마다(안쪽 끝은 0) — 통째로 띄우면 이웃과의 틈으로 가로 실금이 비친다(2026-12-22)
+func _top_quads(key: String, pts: Array, near: Array = [], part := 0) -> void:
+	var up := 0.002 + 0.0006 * Blend.rank(key)
 	for j in S:
 		for i in S:
-			var a: Array = pts[j][i]
-			var b: Array = pts[j][i + 1]
-			var cc: Array = pts[j + 1][i + 1]
-			var d: Array = pts[j + 1][i]
-			var solid: bool = minf(minf(a[1].a, b[1].a), minf(cc[1].a, d[1].a)) > 0.999
-			if below and solid:
+			var q := [pts[j][i], pts[j][i + 1], pts[j + 1][i + 1], pts[j + 1][i]]
+			var col := q.map(func(v: Array) -> Color: return v[1])
+			if part == 0:
+				_quad(key, q[0][0], q[1][0], q[2][0], q[3][0], Vector3.UP, col)
 				continue
-			var up := Vector3(0, 0.0 if solid else lift, 0)
-			var col := [a[1], b[1], cc[1], d[1]]
-			if below:
-				col = col.map(func(q: Color) -> Color: return Color(q.r, q.g, q.b))
-			_quad(key, a[0] + up, b[0] + up, cc[0] + up, d[0] + up, Vector3.UP, col)
-
-
-## 사라지는 겹 꼭짓점 알파(2026-12-20 — 변에서 0, 한 칸의 1/3에서 1이던 때는 경계가 칸 변을 따라 곧게 보였다):
-## 사라지는 변·모서리에서 꼭짓점 걸음 수 d → 0 · 0.5 · 1(칸의 2/3에 걸쳐) — 셰이더 잡음 문턱이 그 안에서 굽이친다
-static func fade_alpha(fade: Array, i: int, j: int) -> float:
-	var d := 99
-	if fade[0]: d = mini(d, i)
-	if fade[1]: d = mini(d, S - i)
-	if fade[2]: d = mini(d, j)
-	if fade[3]: d = mini(d, S - j)
-	if fade[4]: d = mini(d, maxi(i, j))
-	if fade[5]: d = mini(d, maxi(S - i, j))
-	if fade[6]: d = mini(d, maxi(i, S - j))
-	if fade[7]: d = mini(d, maxi(S - i, S - j))
-	return [0.0, 0.5, 1.0][mini(d, 2)]
+			var d := [Blend.steps(near, i, j, S), Blend.steps(near, i + 1, j, S), Blend.steps(near, i + 1, j + 1, S), Blend.steps(near, i, j + 1, S)]
+			var solid: bool = d.min() >= S - 1
+			if part == 1:
+				if not solid:
+					_quad(key, q[0][0], q[1][0], q[2][0], q[3][0], Vector3.UP, col)
+				continue
+			if part == 3 and d.min() > (1 if Blend.STONES.has(key) else 0):
+				continue  # 돌은 통째로 넘치므로 한 조각 더
+			if part == 2 and solid:
+				_quad(key, q[0][0], q[1][0], q[2][0], q[3][0], Vector3.UP, col)
+				continue
+			var p := []
+			var a := []
+			for v in 4:
+				var dist := float(d[v]) / S if part == 2 else -float(d[v]) / S
+				a.append(Blend.enc(dist))
+				p.append((q[v][0] as Vector3) + Vector3(0, up if d[v] < S - 1 else 0.0, 0))
+				col[v] = Color(col[v].r, col[v].g, col[v].b, a[v])
+			blend.stamp(key, p, a)
+			_quad(key + "_blend", p[0], p[1], p[2], p[3], Vector3.UP, col)
 
 
 # ── 옆면 ───────────────────────────────────────────
@@ -467,6 +468,8 @@ func _faces(c: Vector2i) -> void:
 		if not built and not _stairs.has(c):
 			_rim(c, c0, c1, e[3], top)
 		if o == Vector2i(0, -1) and grid.in_bounds(n):
+			if built and not grid.has_flag(n, "wall"):
+				_curb(c, c0, c1, e[3], nh, top)
 			continue  # 북쪽을 보는 면은 카메라에서 안 보인다
 		if built:
 			_masonry(c, c0, c1, e[3], nh, top, o)
@@ -603,7 +606,7 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 	_quad1("masonry", Vector3(c0.x, y0, c0.z), Vector3(c1.x, y0, c1.z), Vector3(c1.x, y1, c1.z), Vector3(c0.x, y1, c0.z), n, Color(0.56, 0.57, 0.58))  # 뒤판 = 줄눈: 돌보다 한 단계만 어둡게(2026-12-20 — 0.3은 검은 실선)
 	var along := (c1 - c0).normalized()
 	var bas := Basis(along, Vector3.UP, n)
-	var plane := roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
+	var plane := _plane(c0, n)
 	var s0 := c0.dot(along)
 	for course: Array in wall_courses(y0, y1):
 		var yb: float = course[0]
@@ -622,18 +625,30 @@ func _masonry(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: 
 			ctr.y = (yb + gb + yt - gt) * 0.5
 			var shade := _shade((yb + yt) * 0.5, y0, y1).darkened(fmod(h * 3.17, 1.0) * 0.12)
 			_box("ashlar", ctr, Vector3((t1 - t0) * 0.5, (yt - gt - yb - gb) * 0.5, 0.05 + pro * 0.5), bas, shade, "block_top")
-	# 갓돌(같은 방식 — 세계 위치 수열, 칸 경계에서 끊기지 않음)
-	if not _stairs.has(c) and y1 - y0 >= 0.9 and grid.in_bounds(c) and not grid.has_flag(c, "wall"):
-		for blk: Array in course_blocks(-7, plane, s0, s0 + 1.0, 0.6, 0.12):
-			var h: float = blk[2]
-			if h < 0.12:
-				continue
-			var ctr := c0.lerp(c1, (blk[0] + blk[1]) * 0.5 - s0) - n * 0.1
-			ctr.y = y1 + 0.06
-			_box("masonry", ctr, Vector3((blk[1] - blk[0]) * 0.5, 0.07, 0.2), bas, Color.WHITE, "block_top")
+	_curb(c, c0, c1, n, y0, y1)
+	if o == Vector2i.DOWN:
+		relief.face(c, y0, y1)
 	if y1 - y0 >= 1.5 and rnd.randf() < 0.12:
 		var hp := c0.lerp(c1, rnd.randf_range(0.2, 0.8)) + n * 0.15
 		_ivy(hp, along, n, y1, rnd.randf_range(0.8, minf(2.5, y1 - y0)), rnd)
+
+
+## 돌바닥 턱의 갓돌(세계 위치 수열 — 칸 경계에서 끊기지 않음). 북쪽 변도 두른다: 면은 안 보여도 돌바닥이 일자로 잘려 보였다(2026-12-24)
+func _curb(c: Vector2i, c0: Vector3, c1: Vector3, n: Vector3, y0: float, y1: float) -> void:
+	if _stairs.has(c) or y1 - y0 < 0.9 or not grid.in_bounds(c) or grid.has_flag(c, "wall"):
+		return
+	var along := (c1 - c0).normalized()
+	var s0 := c0.dot(along)
+	for blk: Array in course_blocks(-7, _plane(c0, n), s0, s0 + 1.0, 0.6, 0.12):
+		if float(blk[2]) < 0.12:
+			continue
+		var ctr := c0.lerp(c1, (blk[0] + blk[1]) * 0.5 - s0) - n * 0.1
+		ctr.y = y1 + 0.06
+		_box("masonry", ctr, Vector3((blk[1] - blk[0]) * 0.5, 0.07, 0.2), Basis(along, Vector3.UP, n), Color.WHITE, "block_top")
+
+
+static func _plane(c0: Vector3, n: Vector3) -> int:
+	return roundi(c0.dot(n) * 4.0) * 16 + roundi(n.x + 1.0) + roundi(n.z + 1.0) * 3
 
 
 ## 벽 단(세계 높이 0.5 격자): [[아래, 위, 단 번호], ...] — 0.2 미만 토막은 옆 단에 붙인다

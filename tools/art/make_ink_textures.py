@@ -506,6 +506,26 @@ def thatch():
     return E.paint(lv, pal("#30231a", "#543f29", "#6e5538", "#866a48", "#9b7f59", "#ae936b", "#c0a77e", "#d0ba93"))
 
 
+def stone_ids():
+    """돌바닥 가장자리 자르기용 그림(terrain_blend.gd): R = 돌마다 난수, G·B = 이 도트에서 돌 가운데까지 도트(+128), A = 이음까지 거리 × 40."""
+    src = {"cobble": lambda: stones(256, 21, sy=E.FLOOR_SY), "flag": lambda: stones(72, 13, sy=E.FLOOR_SY), "paver": lambda: rows(141, 20, 24, 26, 0)}
+    for name, fn in src.items():
+        s, e = fn()
+        s = np.unique(s, return_inverse=True)[1].reshape(N, N)
+        k = s.max() + 1
+        cnt = np.bincount(s.ravel(), minlength=k)
+
+        def mid(v):  # 이어 붙는 그림이라 원 위 평균
+            t = v.ravel() * 2 * np.pi / N
+            a = np.bincount(s.ravel(), np.sin(t), k) / cnt
+            b = np.bincount(s.ravel(), np.cos(t), k) / cnt
+            return np.mod(np.arctan2(a, b) * N / (2 * np.pi), N)[s]
+        off = [np.mod(mid(v) - v + N / 2, N) - N / 2 for v in (xx, yy)]
+        rnd = np.random.default_rng(907).permutation(k)[s] / max(k - 1, 1)
+        im = np.stack([rnd * 255, off[0] + 128, off[1] + 128, 40 + np.clip(e, 0, 5) * 40], -1)
+        Image.fromarray(np.clip(np.round(im), 0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, name + "_id.png"))
+
+
 ALL = ["grass", "grass_dry", "moss", "dirt", "gravel_road", "furrow", "flag", "cobble", "paver", "rock_top", "cave", "rock", "masonry", "ashlar",
        "block_top", "sandstone", "whitestone", "brick", "planks", "timber", "floorboard", "plaster", "plaster_in", "shingle", "tile", "slate", "thatch"]
 
@@ -518,6 +538,8 @@ def main():
         rgb = np.asarray(globals()[n](), dtype=np.uint8)
         Image.fromarray(rgb, "RGB").convert("RGBA").save(os.path.join(OUT, n + ".png"))
         done.append(rgb)
+    if "--only" not in sys.argv:
+        stone_ids()
     if "--sheet" in sys.argv:
         im = Image.new("RGB", (6 * 330, ((len(done) + 5) // 6) * 330), (20, 20, 20))
         for i, rgb in enumerate(done):

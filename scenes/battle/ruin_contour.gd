@@ -6,6 +6,7 @@ extends RefCounted
 ## 쌓은 돌 절벽·계단·맵 가장자리에 닿은 점은 움직이지 않는다(상자·디딤판이 곧다).
 ## 그림 전용 — 처음 지을 때 한 번 재고 굳힌다(칸이 바뀌어도 점 자리는 그대로라 덩어리 사이 틈이 없다).
 
+const Blend := preload("res://scenes/battle/terrain_blend.gd")
 const PASSES := 10     # 펴기
 const BACK := 7        # 넓은 줄어듦 되돌리기(작을수록 둔덕 크기를 더 지키고 계단이 더 남는다)
 const NORMAL_PASSES := 4
@@ -42,7 +43,7 @@ func _init(t: RefCounted, grid: Node, sub: int) -> void:
 			var c := Vector2i(x, y)
 			var i := y * gw + x
 			fh[i] = t.floor_h(c)
-			var k: String = t.top_key(c)
+			var k: String = Blend.mat_key(t.top_key(c))  # 풀끼리는 경계선이 없다
 			if not ids.has(k):
 				ids[k] = ids.size()
 			key[i] = ids[k]
