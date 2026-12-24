@@ -59,7 +59,7 @@ static func apply_to(world: Dictionary, c: Node) -> void:
 		c.hp_max = full
 	data = data.duplicate(true)
 	data["difficulty"] = str(d["id"])
-	var hit := int(d["foe_hit"]) + int(elite.get("hit", 0))
+	var hit := maxi(int(d["foe_hit"]), int(elite.get("hit", 0)))  # 난이도와 정예의 명중은 겹쳐 더하지 않는다(큰 쪽 하나)
 	if elite.has("dmg"):
 		for a: Dictionary in data.get("actions", []):
 			for k: String in ["damage", "fail", "success", "extra_if_advantage"]:
