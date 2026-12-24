@@ -1,6 +1,7 @@
 """먹선 화풍 나무·덤불(2026-12-22 그래픽 전면 개편) — 잎을 한 장씩 찍어 뭉치를 만들고, 줄기는 굽이치는 가지로.
 
-python3 tools/art/make_ink_flora.py [--sheet <미리보기.png>]
+python3 tools/art/make_ink_flora.py [--sheet <미리보기.png>] [--only tree_pine]
+--only: 지금 게임 시트(assets/ink_kit)에서 그 에셋 칸만 바꾼다 — 나머지 칸은 한 도트도 안 바뀐다.
 
 키트 시트(assets/pixel_kit/flora.webp·flora_red.webp)를 바탕으로 아래 JOBS의 칸만 새 그림으로 바꿔 assets/ink_kit/에 둔다.
 칸 크기·발 자리(kit.json)는 그대로라 배치·그림자·충돌은 안 바뀐다. 그림 1도트 = 시트 2화소. 윤곽선은 화면(pixel_outline)이 긋는다.
@@ -11,6 +12,7 @@ import sys
 import numpy as np
 from PIL import Image
 import ink_tree as T
+import ink_evergreen as E
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, "assets", "pixel_kit")
@@ -27,7 +29,9 @@ LEAF = {
     "olive": pal("#1e2215", "#2d311b", "#3f4222", "#54562a", "#6b6c33", "#85833f", "#9e9a4e", "#b5af62"),
     "red": pal("#2a1410", "#431d14", "#60291a", "#7f3920", "#9b4c28", "#b66434", "#cb8046", "#dc9c5e"),
     "autumn": pal("#2a1a10", "#432a16", "#61401d", "#805826", "#9c7030", "#b6893d", "#cba350", "#dcba68"),
-    "fir": pal("#101c18", "#172a21", "#20392a", "#2b4a33", "#3a5e3d", "#4e7449", "#688a58", "#84a069"),
+    # 상록수: 화면 보정이 어두운 쪽을 띄우므로 그늘을 더 깊게. 채도도 올리므로 청록·연두로 튀지 않게 눌러 둔 색
+    "fir": pal("#0b1310", "#121f19", "#1a2d21", "#253e2a", "#345232", "#49673b", "#647e46", "#839657"),
+    "scots": pal("#11140d", "#1b2013", "#2a301b", "#3c4122", "#51532a", "#686634", "#827b42", "#9d9356"),
     "pine": pal("#1c1f14", "#2a2d1a", "#3a3c21", "#4b4c29", "#5f5e32", "#76723d", "#8d874a", "#a49b5a"),
 }
 BARK = pal("#21130e", "#362018", "#4d3023", "#65402d", "#7e533a", "#956848", "#ab7f5b")
@@ -171,14 +175,14 @@ def fir(w, h, fx, fy, seed, leaf="fir", half=None):
     p = Pic(w, h, seed)
     half = half or min(fx, w - fx) - 4
     p.shade(fx + 4, fy + 1, half * 0.55, 6)
-    T.spruce(p, fx, fy, half, LEAF[leaf], BARK)
+    E.fir(p, fx, fy, half, LEAF[leaf], BARK, T)
     return p
 
 
 def scots(w, h, fx, fy, seed):
     p = Pic(w, h, seed)
     p.shade(fx + 4, fy + 1, 18, 6)
-    T.pine_clouds(p, fx, fy, LEAF["pine"], BARK, min(fx, w - fx) - 16)
+    E.scots(p, fx, fy, LEAF["scots"], BARK, min(fx, w - fx) - 16, T)
     return p
 
 
@@ -216,8 +220,12 @@ JOBS = {
 def main():
     os.makedirs(OUT, exist_ok=True)
     kit = json.load(open(os.path.join(ROOT, "assets", "dungeon_kit", "kit.json"), encoding="utf-8"))["assets"]
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
     for sheet, jobs in JOBS.items():
-        im = Image.open(os.path.join(SRC, sheet + ".webp")).convert("RGBA")
+        jobs = [j for j in jobs if only is None or j[0] in only]
+        if not jobs:
+            continue
+        im = Image.open(os.path.join(SRC if only is None else OUT, sheet + ".webp")).convert("RGBA")
         for aid, v, fn in jobs:
             x, y, w, h, ox, oy = kit[aid]["variants"][v]["frames"][0]
             pic = fn(w // 2, h // 2, ox / 2, oy / 2).image().resize((w // 2 * 2, h // 2 * 2), Image.NEAREST)
