@@ -302,7 +302,7 @@
   {"id": "cave_gob_b", "cell": [16, 8], "monster": "goblin_warrior", "facing": [-1, 0], "faction": "cave_goblins"},
   {"id": "cave_gob_c", "cell": [17, 7], "monster": "goblin_warrior", "facing": [-1, 0], "faction": "cave_goblins"},
   {"id": "cave_gob_d", "cell": [21, 9], "monster": "goblin_warrior", "facing": [-1, -1], "faction": "cave_goblins"},
-  {"id": "camp_boss", "cell": [14, 22], "monster": "goblin_boss", "facing": [0, -1], "faction": "clearing_goblins", "dialogue": "goblin_toll"},
+  {"id": "camp_boss", "cell": [14, 22], "monster": "goblin_boss", "facing": [0, -1], "faction": "clearing_goblins", "dialogue": "goblin_toll", "story_id": "grushak"},
   {"id": "camp_gob_a", "cell": [12, 20], "monster": "goblin_warrior", "facing": [-1, 0], "faction": "clearing_goblins"},
   {"id": "camp_gob_b", "cell": [16, 24], "monster": "goblin_warrior", "facing": [1, 0], "faction": "clearing_goblins"},
   {"id": "camp_gob_c", "cell": [10, 24], "monster": "goblin_warrior", "facing": [0, 1], "faction": "clearing_goblins"},

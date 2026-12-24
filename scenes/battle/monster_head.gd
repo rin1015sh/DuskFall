@@ -3,7 +3,7 @@ extends RefCounted
 ## 몬스터 데이터 art.doll.anatomy.skull 값으로 고른다(종족 이름을 코드에서 검사하지 않는다 — 여러 몬스터가 같은 두개골을 쓴다):
 ##   goblin 넓적한 머리·매부리코·접힌 큰 귀 · orc 각진 턱·엄니 · shaggy 털북숭이 큰 코 · hyena 하이에나 주둥이·둥근 귀·갈기 · drake 작은 용 주둥이·뒤로 뻗은 뿔
 ##   brute 작고 납작한 이마·큰 아래턱 · troll 긴 매부리코·늘어진 귀·이끼 머리 · giant 굵은 눈썹뼈·주먹코 · skull 해골 · corpse 썩은 얼굴·늘어진 턱 · gaunt 움푹한 볼·찢어진 입
-##   owl 둥근 얼굴판·부리·귀깃 · devil 뿔 관·송곳니·긴 턱 · insect 곤충 턱·이마 볏 · helm 쇠 가면 · block 돌 머리 · rock 바위 덩이 · shade 두건 속 빛나는 눈
+##   owl 둥근 얼굴판·부리·귀깃 · devil 뿔 관·송곳니·긴 턱 · insect 곤충 턱·이마 볏 · helm 쇠 가면 · block 돌 머리 · rock 바위 덩이 · mushroom 버섯 갓(hair 색 갓·점) · shade 두건 속 빛나는 눈
 ## 좌표: c = 머리 가운데(0, hr, 0), +z 앞, +y 위, 캐릭터 오른쪽 = -x. 길이는 머리 반지름 hr 배수.
 
 const Face := preload("res://scenes/battle/doll_face.gd")
@@ -347,6 +347,15 @@ static func build(r: Node3D, head: Node3D, hr: float, kind: String, skin: Color,
 				_box(r, head, hr, m if float(q[6]) > 0 else dk, Vector3(q[0], q[1], q[2]), Vector3(q[3], q[4], q[5]) * 1.7, Vector3(float(q[6]) * 0.4, q[6], float(q[6]) * 0.6))
 			_box(r, head, hr, lt, Vector3(0, 0.36, 0.6), Vector3(1.3, 0.26, 0.4), Vector3(8, 0, 4))
 			_eyes(r, h, hr, ["HE", "EE"], 0.3, 0.02, 0.96, co)
+		"mushroom":  # 버섯 머리: 두꺼운 갓(hair 색)·갓 밑 주름·자루 얼굴·점무늬
+			_e(r, head, hr, lt, 0, -0.2, 0.0, 0.62, 0.86, 0.6)
+			_e(r, head, hr, inn, 0, 0.42, 0.0, 1.5, 0.26, 1.4)  # 갓 밑 주름
+			_e(r, head, hr, hm, 0, 0.72, -0.04, 1.72, 0.66, 1.6, Vector3(-5, 0, 4))
+			_e(r, head, hr, hm, 0.1, 1.12, -0.1, 1.0, 0.5, 0.96)
+			for q: Array in [[0.7, 0.98, 0.86, 0.26], [-0.62, 1.12, 0.8, 0.32], [0.1, 1.34, 0.62, 0.3], [-1.15, 0.86, 0.5, 0.24], [1.2, 0.9, 0.1, 0.28], [-0.2, 1.5, -0.4, 0.34]]:
+				_e(r, head, hr, bone, q[0], q[1], q[2], q[3], q[3] * 0.5, q[3])  # 점
+			_eyes(r, h, hr, ["HE", "EE"], 0.24, -0.12, 0.72, co)
+			_mouth(r, h, hr, ["LLL"], -0.56, 0.7, co)
 		"shade":
 			var cl := Color(str(lk.get("tunic", "#2a2630")))
 			var ho: Material = r._mat(cl.lightened(0.06), 0, K.CLOTH)

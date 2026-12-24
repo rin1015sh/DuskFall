@@ -265,20 +265,6 @@
       "source": "original"
     },
     {
-      "id": "sq_greyear_warren",
-      "name": {"ko": "회색귀의 옛 굴", "en": "The Old Greyear Warren"},
-      "desc": {"ko": "니브 할매가 말한 해 지는 쪽의 버섯굴. 경계 안에 있다.", "en": "The mushroom warren Gran Niv spoke of, toward the sunset. It lies inside the border."},
-      "start": [{"map": "greyear_warren"}],
-      "steps": [
-        {"id": "resettled", "when": {"flag": "goblins_resettled"}, "text": {"ko": "정착한 회색귀들이 알려 준 지름길로 옛 굴에 들어갔다.", "en": "Entered the old warren by the shortcut the resettled Greyears told us about."}},
-        {"id": "frozen", "when": {"flag": "found_greyears_frozen"}, "text": {"ko": "니브 할매의 무리는 저녁의 집 쉼터에 굳어 있었다.", "en": "Gran Niv's band stood frozen in the House's sanctuary."}},
-        {"id": "cleared", "when": {"zone_cleared": "warren"}, "text": {"ko": "옛 굴이 조용해졌다.", "en": "The old warren is quiet."}, "completes": true},
-        {"id": "end_resettled", "when": {"all": [{"map": "greyear_warren"}, {"flag": "goblins_resettled"}]}, "text": {"ko": "그루샥이 굳은 동생에게 할매의 말을 전했다.", "en": "Grushak passed Gran's words to her frozen brother."}, "completes": true},
-        {"id": "end_sold", "when": {"all": [{"map": "greyear_warren"}, {"flag": "goblins_sold"}]}, "text": {"ko": "굴은 비어 있었다. 벽에 니브의 손톱 글씨: '돌아온다. 다정하게 저주하러.'", "en": "The warren was empty. On the wall, Niv's claw-marks: 'We'll be back. To curse you, kindly.'"}, "completes": true}
-      ],
-      "source": "original"
-    },
-    {
       "id": "sq_deferred_tithe",
       "name": {"ko": "미뤄진 헌납", "en": "The Deferred Tithe"},
       "desc": {"ko": "오드릭을 협박해 미룬 헌납 — 저녁의 집이 장부를 들고 받으러 왔다.", "en": "The tithe we made Odric defer — the House has come with its ledger to collect."},

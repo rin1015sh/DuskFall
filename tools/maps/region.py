@@ -92,7 +92,8 @@ class Region:
         for h in s.houses: check(h)
         bad = [p for p in s.sol + s.flat if p["id"] not in kit or p["v"] not in kit[p["id"]]["variants"]]
         assert not bad, bad
-        d = s.d; d["layers"] = s.pre + s.town.layers + s.layers + s.cave_layers
+        d = s.d; band = lambda l: "층 구역 띠" in l.get("note_ko", "")  # 띠는 벽으로 덮으므로 굴이 여럿이면 모두 먼저(앞 굴이 메워지지 않게)
+        d["layers"] = s.pre + s.town.layers + s.layers + [l for l in s.cave_layers if band(l)] + [l for l in s.cave_layers if not band(l)]
         if s.houses: d["houses"] = s.houses
         blk = {(p["at"][0] + i, p["at"][1]) for p in s.sol for i in range(WIDE.get(p["id"], 1))} | {tuple(c) for c in s.rblk}
         keep = {tuple(o["cell"]) for k in ("spawns", "transitions", "objects", "figures") for o in d[k]} | {tuple(l[e]) for l in d["links"] for e in "ab"}
