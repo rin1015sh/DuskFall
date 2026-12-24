@@ -92,8 +92,8 @@
 - 얼굴형: face.py `contour`에 남·여 윤곽이 따로 있고(남 = 각진 턱 모서리·넓고 긴 턱, 여 = 갸름하고 짧은 턱) 종족은 `BUILDS`가 거기에 더한다. 입은 바깥 윤곽에서 3도트 넘게 띄우고 턱 끝을 앞에 둔다 — 붙거나 턱이 물러나면 입이 튀어나와 보인다(검사 있음). 수염은 턱 너비 셋(_0 보통 · _1 넓은 · _2 갸름한).
 - 수염은 턱 모서리(좌표 y 88)에서 시작한다 — 귀까지 올리지 않는다(검사 있음). 볼에는 광대 그늘을 넣지 않는다.
 - 표정: 부르는 쪽이 `texture_for(c, "angry")`처럼 줄 수 있고, 비우면 `mood_of`(HP 절반 지침 · 4분의 1 고통 · 0 눈 감음 · 공포 상태) → 모습 데이터 `mood` → 씨앗. 표는 `MOODS`(눈 상태·눈썹·입). 짐승·괴물 머리는 표정이 하나다.
-- 화면용 그림은 3배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 작은 칸은 `UiStyle.face_tex`(얼굴만), 원형 칸은 위쪽 정사각. 자를 때는 `region(tex, 도트 자리)`.
-- 한 장에 약 10ms, 작업 스레드에서 하고 다 되면 같은 텍스처에 채운다(헤드리스는 그 자리에서).
+- 화면용 그림은 3배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 게임 화면의 칸은 `UiStyle.framed_tex(c, 보여 줄 도트, HP 글자만큼 올림)`·`face_tex`로 얼굴을 가운데에 둔다(얼굴 자리 = ink.gd `face_center`, 괴물은 `HEAD_AT` 표 — 새 머리 그림을 더하면 한 줄). 자를 때는 `region(tex, 도트 자리)`.
+- 한 장에 약 10ms, 작업 스레드에서(스레드 없는 웹은 한 프레임에 한 장) 하고 다 되면 같은 텍스처에 채운다(헤드리스는 그 자리에서).
 - 확인: tools/portrait_sheet.gd(`--rows=people,class,species,hair,eyes,beard,mood,monster --ids=all`). 옛 그림: `pixel_portrait_classic.gd`(실행 옵션 `--portrait=classic`).
 
 ## 몬스터 신체 구조 — art.doll.anatomy (2026-12-24)

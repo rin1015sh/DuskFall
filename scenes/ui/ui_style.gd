@@ -275,9 +275,14 @@ static func portrait_tex(c: Node, region: Rect2 = Rect2(144 + 14, 6, 44, 44)) ->
 
 ## 작은 칸(턴 순서·이니셔티브·탭)에 넣는 얼굴 그림. 도트 초상이 아니면 portrait_tex 그대로.
 static func face_tex(c: Node) -> Texture2D:
+	return framed_tex(c, Vector2(68, 74), 3.0)
+
+
+## 얼굴이 가운데에 오게 자른 초상(size = 보여 줄 도트, low = 아래 HP 글자에 가리는 만큼 — pixel_portrait.framed)
+static func framed_tex(c: Node, size: Vector2, low := 0.0) -> Texture2D:
 	var t := portrait_tex(c)
 	var P: GDScript = load("res://scenes/ui/pixel_portrait.gd")
-	return P.face_for(c) if t is ImageTexture and t.get_width() == P.W * P.UP else t
+	return P.framed(c, size, low) if t is ImageTexture and t.get_width() == P.W * P.UP else t
 
 
 ## 초상 그림 칸의 필터(4배 도트 + 밉맵 → 어떤 크기에서도 도트가 고르다)

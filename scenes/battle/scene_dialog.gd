@@ -45,7 +45,7 @@ func _show_dialogue() -> void:
 	s.dlg_panel.visible = true
 	s.hotbar.visible = false
 	var who: Node = s.dlg.npc
-	s.dlg_portrait.texture = S.portrait_tex(who) if who != null and is_instance_valid(who) else null
+	s.dlg_portrait.texture = S.framed_tex(who, Vector2(86, 86), 4.0) if who != null and is_instance_valid(who) else null
 	s.dlg_portrait.get_parent().visible = s.dlg_portrait.texture != null
 	var me: Node = s.dlg.speaker
 	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null

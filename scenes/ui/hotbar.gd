@@ -170,7 +170,7 @@ func show_for(world: Dictionary, c: Node, explore: bool, explore_buttons: Array 
 	visible = true
 	if not explore and tab == "explore":
 		tab = "all"
-	portrait.texture = S.portrait_tex(c)
+	portrait.texture = S.framed_tex(c, Vector2(80, 80), 6.0)
 	S.crisp(portrait)
 	portrait.hp_text = "%d/%d" % [c.hp, c.hp_max]
 	portrait.hp_ratio = clampf(float(c.hp) / maxf(c.hp_max, 1), 0.0, 1.0)

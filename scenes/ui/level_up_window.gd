@@ -892,7 +892,7 @@ func _build_right() -> void:
 	top.add_theme_constant_override("separation", 10)
 	_right_box.add_child(top)
 	var por := TextureRect.new()
-	por.texture = S.portrait_tex(c)
+	por.texture = S.framed_tex(c, Vector2(84, 84))
 	S.crisp(por)
 	por.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	por.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

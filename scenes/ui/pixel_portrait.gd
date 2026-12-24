@@ -27,11 +27,11 @@ const MOODS := {
 const REST := ["calm", "smile", "stern", "proud", "wary", "calm"]
 const FOE := ["stern", "angry", "wary", "proud"]  # 적의 평소 표정
 const UP := 3  # 화면용 확대: 3배로 키우고 밉맵을 달아 어떤 크기로 줄여도 도트가 고르다(필터 LINEAR_WITH_MIPMAPS)
-const FACE := Rect2(12, 8, 72, 79)  # 작은 칸(턴 순서·탭)용 얼굴 자리(도트)
 const CACHE_MAX := 96
 static var _cache := {}  # 열쇠 → ImageTexture(다 그리면 그 자리에서 채워진다)
 static var _faces := {}
 static var _jobs := {}  # 열쇠 → 작업 번호
+static var _waiting: Array[Callable] = []  # 스레드 없는 웹: 한 프레임에 한 장씩(한꺼번에 그리면 화면이 멈춰 단추가 안 눌린 것처럼 보인다)
 static var threaded := true  # 끄면 그 자리에서 그린다(시트·검사)
 
 
@@ -43,12 +43,22 @@ static func texture_for(c: Node, mood := "") -> Texture2D:
 	return texture(lk, _style_seed(c), md)
 
 
-## 얼굴만 자른 그림(작은 칸)
-static func face_for(c: Node) -> Texture2D:
+## 얼굴이 칸 가운데에 오게 자른 그림. size = 보여 줄 도트 너비·높이(칸 비율에 맞춘다), low = 칸 아래를 가리는 HP 글자만큼 얼굴을 위로(도트)
+static func framed(c: Node, size: Vector2, low := 0.0) -> Texture2D:
 	var t := texture_for(c)
-	if not _faces.has(t):
-		_faces[t] = region(t, FACE)
-	return _faces[t]
+	var key := [t, size, low]
+	if not _faces.has(key):
+		_faces[key] = region(t, frame_rect(Cutout.look(c), _style_seed(c), size, low))
+	return _faces[key]
+
+
+static func frame_rect(lk: Dictionary, seed: int, size: Vector2, low := 0.0) -> Rect2:
+	var mid := Ink.face_center(lk, seed) + Vector2(0, low)
+	if Ink.head_shape(lk) == "hat":  # 뾰족 모자는 조금 넓게(모자가 납작하게 잘리지 않게)
+		size *= minf(1.2, minf(W / size.x, H / size.y))
+		mid.y -= 6.0
+	size = size.round()
+	return Rect2((mid - size * 0.5).clamp(Vector2.ZERO, Vector2(W, H) - size).round(), size)
 
 
 ## 도트 자리(96×112 기준)로 자른 그림
@@ -77,10 +87,23 @@ static func texture(lk: Dictionary, seed: int, mood := "") -> ImageTexture:
 	var tex := ImageTexture.create_from_image(blank)
 	_cache[key] = tex
 	var copy := lk.duplicate(true)
+	if not OS.has_feature("threads"):
+		_waiting.append(func() -> void: tex.set_image(screen_image(paint(copy, seed, mood))))
+		var tree := Engine.get_main_loop() as SceneTree
+		if not tree.process_frame.is_connected(_paint_next):
+			tree.process_frame.connect(_paint_next)
+		return tex
 	_jobs[key] = WorkerThreadPool.add_task(func() -> void:
 		var im := screen_image(paint(copy, seed, mood))
 		_ready_image.call_deferred(key, tex, im))
 	return tex
+
+
+static func _paint_next() -> void:
+	if not _waiting.is_empty():
+		(_waiting.pop_front() as Callable).call()
+	if _waiting.is_empty():
+		(Engine.get_main_loop() as SceneTree).process_frame.disconnect(_paint_next)
 
 
 static func _ready_image(key: String, tex: ImageTexture, im: Image) -> void:

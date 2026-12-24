@@ -148,6 +148,8 @@ func _tip_of(ctl: Control, at: Vector2) -> String:
 	var hops := 0
 	while n is Control and hops < 4:
 		var cc := n as Control
+		if cc.has_meta("pick_only"):
+			return ""  # 이름뿐인 고르기 단추(외형 카드·색 단추): 살펴보기 중에도 그대로 눌린다
 		var t := cc.get_tooltip(cc.get_global_transform_with_canvas().affine_inverse() * at)
 		if t.strip_edges() != "":
 			return t.strip_edges()

@@ -449,6 +449,8 @@ func _card(icon: Control, text: String, selected: bool, on_press: Callable, w :=
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(w, w + 22.0)
 	b.tooltip_text = tip if tip != "" else text
+	if tip == "":
+		b.set_meta("pick_only", true)
 	b.add_theme_stylebox_override("normal", S.slot(S.BRONZE_DARK, selected))
 	b.add_theme_stylebox_override("hover", S.slot(S.BRONZE, selected))
 	b.add_theme_stylebox_override("pressed", S.slot(S.GOLD, true))
@@ -557,13 +559,14 @@ func _swatches(colors: Array, current: String, on_pick: Callable, names: Array =
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(38, 38)
 		b.tooltip_text = names[i] if i < names.size() else col
+		b.set_meta("pick_only", true)
 		var on := Color(col).is_equal_approx(Color(current))
 		for st: String in ["normal", "hover", "pressed"]:
 			var sb := S.slot(S.BRONZE_DARK if st == "normal" else S.BRONZE, on)
 			sb.bg_color = Color(col)
 			sb.set_corner_radius_all(19)
 			b.add_theme_stylebox_override(st, sb)
-		b.pressed.connect(on_pick.bind(col))
+		b.pressed.connect(func() -> void: on_pick.call(col))
 		g.add_child(b)
 
 
@@ -909,7 +912,7 @@ func _page_appearance() -> void:
 			var lc: Dictionary = Appearance.entry("lineage_colors").get("map", {})
 			if lc.has(str(model.spec.get("lineage", ""))) and not str(lc[model.spec["lineage"]]) in cols:
 				cols.push_front(str(lc[model.spec["lineage"]]))
-			_swatches(cols, str(app["skin"]), pick.bind("skin"))
+			_swatches(cols, str(app["skin"]), func(v: String) -> void: pick.call("skin", v))
 		"hair_style":
 			var g := _grid(4)
 			for e: Dictionary in Appearance.list("hair_"):
@@ -917,7 +920,7 @@ func _page_appearance() -> void:
 				g.add_child(_card(_tex_icon(_portrait_with(sid, {"hair_style": hid})), UiText.name_of(e["name"]), hid == str(app["hair_style"]), pick.bind("hair_style", hid)))
 		"hair_color":
 			var hcs := Appearance.list("hc_")
-			_swatches(hcs.map(func(e: Dictionary) -> String: return str(e["color"])), str(app["hair_color"]), pick.bind("hair_color"),
+			_swatches(hcs.map(func(e: Dictionary) -> String: return str(e["color"])), str(app["hair_color"]), func(v: String) -> void: pick.call("hair_color", v),
 				hcs.map(func(e: Dictionary) -> String: return UiText.name_of(e["name"])))
 		"eye_style":
 			var g := _grid(4)
@@ -927,7 +930,7 @@ func _page_appearance() -> void:
 				g.add_child(_card(_tex_icon(at), UiText.name_of(e["name"]), eid == str(app["eye_style"]), pick.bind("eye_style", eid)))
 		"eye_color":
 			var ecs := Appearance.list("ec_")
-			_swatches(ecs.map(func(e: Dictionary) -> String: return str(e["color"])), str(app["eye_color"]), pick.bind("eye_color"),
+			_swatches(ecs.map(func(e: Dictionary) -> String: return str(e["color"])), str(app["eye_color"]), func(v: String) -> void: pick.call("eye_color", v),
 				ecs.map(func(e: Dictionary) -> String: return UiText.name_of(e["name"])))
 		"beard":
 			var g := _grid(4)
@@ -936,7 +939,7 @@ func _page_appearance() -> void:
 				var at2 := Portrait.region(_portrait_with(sid, {"beard": bdid}), Rect2(18, 43, 60, 60))
 				g.add_child(_card(_tex_icon(at2), UiText.name_of(e["name"]), bdid == str(app["beard"]), pick.bind("beard", bdid)))
 		"horn_color":
-			_swatches(Appearance.entry("horn_colors").get("colors", []), str(app["horn_color"]), pick.bind("horn_color"))
+			_swatches(Appearance.entry("horn_colors").get("colors", []), str(app["horn_color"]), func(v: String) -> void: pick.call("horn_color", v))
 
 
 func _page_name() -> void:

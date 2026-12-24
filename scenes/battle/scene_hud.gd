@@ -435,7 +435,7 @@ func _party_card(c: Node) -> Control:
 	b.add_theme_stylebox_override("hover", hv)
 	b.add_theme_stylebox_override("pressed", hv)
 	var tr := TextureRect.new()
-	tr.texture = S.portrait_tex(c, Rect2(144 + 10, 2, 52, 60))
+	tr.texture = S.framed_tex(c, Vector2(66, 80), 7.0)
 	S.crisp(tr)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

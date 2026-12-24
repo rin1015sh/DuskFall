@@ -259,6 +259,50 @@ static func hair_id(lk: Dictionary, seed: int) -> String:
 	return ["hair_short", "hair_messy", "hair_ponytail", "hair_swept"][seed % (4 if not "beard" in lk.get("extras", []) else 2)]
 
 
+## 사람 얼굴을 몇 도트 내려 그리나: 모자·투구·뿔·솟은 머리만큼
+static func head_y(lk: Dictionary, seed: int) -> int:
+	var b := build_of(lk)
+	var hs := head_shape(lk)
+	var crest := str(((lk.get("head_look", {}) as Dictionary).get("form", {}) as Dictionary).get("crest", "")) if lk.get("head_look") is Dictionary else ""
+	var ex: Array = lk.get("extras", [])
+	var y := 3 if b[0] == "s" else (1 if b[0] == "d" else 0)
+	if hs == "hat":
+		return 11
+	if hs in ["helmet", "greathelm"]:
+		return maxi(y, 9 if crest != "" else 3)
+	if crest != "" or "horns" in ex or "horns_big" in ex:
+		return maxi(y, 4)
+	return maxi(y, int(TALL.get(hair_id(lk, seed), 0))) if hs == "" else y
+
+
+## 짐승·괴물 머리 그림의 가운데(도트). 없으면 FACE_AT
+const FACE_AT := Vector2(50, 48)
+const HEAD_AT := {"dragon": Vector2(42, 42), "saurian": Vector2(42, 44), "canine": Vector2(44, 48), "bear": Vector2(42, 46), "badger": Vector2(42, 46), "boar": Vector2(40, 46), "bovine": Vector2(42, 48),
+	"equine": Vector2(42, 48), "feline": Vector2(48, 48), "saber": Vector2(48, 48), "lion": Vector2(48, 48), "spider": Vector2(50, 54), "worm": Vector2(38, 42), "raven": Vector2(40, 42), "owlbird": Vector2(48, 44),
+	"flame": Vector2(48, 50), "wave": Vector2(48, 46), "shade": Vector2(50, 50), "drake": Vector2(42, 48), "hyena": Vector2(42, 46), "owl": Vector2(48, 46), "skull": Vector2(48, 50), "helm": Vector2(50, 46), "insect": Vector2(48, 46)}
+
+
+## 얼굴 한가운데(눈과 코 사이)의 도트 자리 — 게임 화면의 초상 칸은 여기를 가운데로 자른다(pixel_portrait.framed)
+static func face_center(lk: Dictionary, seed: int) -> Vector2:
+	var n := creature_of(lk)
+	if n != "":
+		return HEAD_AT.get(n, FACE_AT)
+	return FACE_AT + Vector2(0, head_y(lk, seed) + HEAD_DROP)
+
+
+## 사람 얼굴이 아닌 그림의 이름(m_<이름>), 사람이면 ""
+static func creature_of(lk: Dictionary) -> String:
+	var ex: Array = lk.get("extras", [])
+	var sk := str((lk.get("anatomy", {}) as Dictionary).get("skull", ""))
+	var quad := str(QUADS.get(sk, {"spider": "spider", "worm": "worm", "bird": "owlbird" if "big_eyes" in ex else "raven", "quad": "canine", "vortex": "flame"}.get(str(lk.get("body", "")), "")))
+	if quad != "":
+		return "saber" if quad == "feline" and "fangs" in ex else quad
+	var head := str(HEADS.get(sk, ""))
+	if head == "":
+		head = "skull" if "ribs" in ex else ("drake" if "snout" in ex else ("owl" if "beak" in ex else ("dummy" if str(lk.get("skin_kind", "")) == "wood" else "")))
+	return head
+
+
 ## 모습 → 96×112 그림. m = 표정(pixel_portrait.MOODS 한 줄)
 static func paint(lk: Dictionary, seed: int, m: Dictionary) -> Image:
 	var cv: RefCounted = new()
@@ -270,16 +314,11 @@ static func paint(lk: Dictionary, seed: int, m: Dictionary) -> Image:
 			kind = "metal"
 		"fur", "leather", "stone", "wood":
 			kind = "hide"
-	var quad := str(QUADS.get(sk, {"spider": "spider", "worm": "worm", "bird": "owlbird" if "big_eyes" in ex else "raven", "quad": "canine", "vortex": "flame"}.get(str(lk.get("body", "")), "")))
-	if quad == "feline" and "fangs" in ex:
-		quad = "saber"
-	if quad != "":
+	var head := creature_of(lk)
+	if head in QUADS.values() or head in ["spider", "worm", "raven", "owlbird", "saber"]:
 		cv.dy = 1
-		cv.lay("m_" + quad)
+		cv.lay("m_" + head)
 		return cv.image(lk, "hide")
-	var head := str(HEADS.get(sk, ""))
-	if head == "":
-		head = "skull" if "ribs" in ex else ("drake" if "snout" in ex else ("owl" if "beak" in ex else ("dummy" if str(lk.get("skin_kind", "")) == "wood" else "")))
 	if head != "":
 		kind = "skin" if head == "skull" else ("metal" if kind == "metal" else "hide")
 		var sz := "_s" if str(lk.get("template", "")) == "small" or female(lk) else "_m"
@@ -300,7 +339,6 @@ func person(lk: Dictionary, seed: int, m: Dictionary, sk: String) -> void:
 	var sz := _size(lk, b)
 	var fem := female(lk)
 	var hs := head_shape(lk)
-	var crest := str(((lk.get("head_look", {}) as Dictionary).get("form", {}) as Dictionary).get("crest", "")) if lk.get("head_look") is Dictionary else ""
 	var hair := hair_id(lk, seed)
 	var beard := str(lk.get("beard", "beard_full" if "beard" in ex else "beard_none"))
 	var chin := int(_chin.get(b, 0))
@@ -311,16 +349,7 @@ func person(lk: Dictionary, seed: int, m: Dictionary, sk: String) -> void:
 	var horn := ""
 	if "horns" in ex or "horns_big" in ex:
 		horn = "horn_" + str((lk.get("anatomy", {}) as Dictionary).get("horns", "small" if not "horns_big" in ex else "wide"))
-	# 위에 솟은 것이 있으면 그만큼 내려 그린다
-	dy = 3 if b[0] == "s" else (1 if b[0] == "d" else 0)
-	if hs == "hat":
-		dy = 11
-	elif hs in ["helmet", "greathelm"]:
-		dy = maxi(dy, 9 if crest != "" else 3)
-	elif crest != "" or horn != "":
-		dy = maxi(dy, 4)
-	elif hs == "":
-		dy = maxi(dy, int(TALL.get(hair, 0)))
+	dy = head_y(lk, seed)
 	var by := dy  # 몸 자리
 	dy += HEAD_DROP
 	var big := "ears_big" in ex
