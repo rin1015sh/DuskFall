@@ -1,7 +1,7 @@
 extends RefCounted
 ## 공기(2026-12-22 그래픽 전면 개선 B·D): 떠다니는 티끌·낙엽·불씨·굴뚝 연기, 맵마다 다른 낮은 안개.
 ## 맵 `art.air`: {"motes": [[종류, 무게]...], "density": 1.0, "mist": [윗높이, 두께, 세기, 흐름], "mist_col": [r, g, b], "haze": 0~}
-##   종류: dust(햇빛 먼지) pollen(꽃가루) leaf(낙엽) ash(재 — 천천히 내림) amber(호박빛 티끌 — 멈춘 땅, 거의 안 움직임) firefly(반딧불)
+##   종류: dust(햇빛 먼지) pollen(꽃가루) leaf(낙엽) ash(재 — 천천히 내림) amber(호박빛 티끌 — 멈춘 땅, 거의 안 움직임) firefly(반딧불) petal(공중에 멈춘 꽃잎 — 호박 정원)
 ## 없으면 맵 빛·바닥으로 기본값(바깥 밝음 = 먼지 조금, 어둠 = 재 조금). 규칙과 무관한 그림 — 눈길을 뺏지 않게 화면에 60개쯤, 1~2도트, 옅게.
 ## 자리는 카메라 둘레 창 안에서 시간의 함수로 정해진다(노드 하나, MultiMesh 하나).
 
@@ -19,6 +19,7 @@ const KINDS := {
 	"leaf": {"col": Color(0.72, 0.42, 0.2, 0.9), "size": 2, "drift": Vector3(0.55, -0.32, 0.22), "wob": 0.7},
 	"ash": {"col": Color(0.62, 0.62, 0.64, 0.5), "size": 1, "drift": Vector3(0.1, -0.16, 0.06), "wob": 0.4},
 	"amber": {"col": Color(1.0, 0.74, 0.36, 0.5), "size": 1, "drift": Vector3(0.0, 0.0, 0.0), "wob": 0.06},
+	"petal": {"col": Color(0.93, 0.78, 0.68, 0.95), "size": 2, "drift": Vector3(0.0, 0.0, 0.0), "wob": 0.0},
 	"firefly": {"col": Color(0.8, 1.0, 0.45, 0.9), "size": 1, "drift": Vector3(0.0, 0.0, 0.0), "wob": 1.6},
 }
 
@@ -157,7 +158,9 @@ func update(delta: float, focus: Vector3) -> void:
 		var col: Color = d["col"]
 		# 수명 깜빡임: 천천히 나타났다 사라진다. 어두운 칸에서는 옅게(반딧불·호박 티끌은 제 빛)
 		var life := sin(fposmod(t * (0.05 + 0.05 * a) + e, 1.0) * PI)
-		if k[0] == "firefly":
+		if k[0] == "petal":
+			life = 1.0
+		elif k[0] == "firefly":
 			life = pow(maxf(0.0, sin(t * (0.9 + a) + e * 20.0)), 3.0)
 		elif k[0] != "amber":
 			life *= 0.25 + 0.75 * (1.0 - mv._dk(c))

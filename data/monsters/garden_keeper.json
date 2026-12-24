@@ -1,0 +1,102 @@
+{
+  "schema": "monster_v1",
+  "id": "garden_keeper",
+  "name": {
+    "ko": "정원 수호자",
+    "en": "Garden Keeper"
+  },
+  "size": "medium",
+  "creature_type": "construct",
+  "cr": 4,
+  "xp": 1100,
+  "level": 8,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 14,
+  "hp": 50,
+  "speed_tiles": 5,
+  "abilities": {
+    "str": 18,
+    "dex": 9,
+    "con": 16,
+    "int": 3,
+    "wis": 11,
+    "cha": 1
+  },
+  "saves": {
+    "str": 4,
+    "dex": -1,
+    "con": 3,
+    "int": -4,
+    "wis": 0,
+    "cha": -5
+  },
+  "actions": [
+    {
+      "id": "stone_hand",
+      "name": {
+        "ko": "돌손 강타",
+        "en": "Stone Hand"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 5,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d6+4",
+          "damage_type": "bludgeoning"
+        }
+      ]
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "stone_hand"
+    ]
+  },
+  "immunities": [
+    "poison",
+    "psychic"
+  ],
+  "condition_immunities": [
+    "charmed",
+    "frightened",
+    "paralyzed",
+    "petrified",
+    "poisoned"
+  ],
+  "senses": {
+    "darkvision_tiles": 24
+  },
+  "weight_kg": 320,
+  "weight_note_ko": "사람 크기 돌 석상으로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "ai": {
+    "style": "melee"
+  },
+  "art": {
+    "image": "res://assets/actors/monsters/nameless_statue.webp",
+    "doll": {
+      "skin": "#918b78",
+      "skin_kind": "stone",
+      "carved": true,
+      "hair": "#807a69",
+      "hair_style": "hair_short",
+      "eye_color": "#ffb84a",
+      "eye_doll": {
+        "white": false
+      },
+      "tunic": "#89836f",
+      "outfit_parts": [
+        "stole"
+      ],
+      "accent": "#9c9682",
+      "accent2": "#6f6a5a",
+      "mood": "calm"
+    }
+  },
+  "notes_ko": "자체 몬스터(황혼낙하 — 호박 정원의 석상, 2026-12-24). 바탕 SRD 돌 골렘을 사람 크기 CR 4로 낮춤(역장 화살·마법 저항·밀치기 면역 없음). 여섯이 둥글게 에워싸므로 한 기는 약하게(처음 승인 수치 HP 60·AC 15·+6·1d8+4는 의자 앞에서 둘러싸이면 승률 56%). 정원 구역을 떠나지 않는다(맵 escapes).",
+  "source": "original"
+}

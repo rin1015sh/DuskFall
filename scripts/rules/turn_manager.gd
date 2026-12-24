@@ -5,6 +5,7 @@ extends Node
 ## 턴은 바깥(화면·AI·테스트)이 end_turn으로 끝낸다.
 
 const Retreat := preload("res://scripts/rules/retreat.gd")
+const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 ## 이니셔티브 주사위(BG3: d4 + 민첩 — 룰북 3단계)
@@ -261,6 +262,8 @@ func _in_zone(c: Node) -> bool:
 func _on_enter_tile(c: Object, _cell: Vector2i) -> void:
 	if mode != "combat" or not world["grid"].has_creature(c):
 		return
+	if c.team == "party" and ZoneEscape.check(world):
+		return
 	if c in order:
 		# 이탈은 도주하는 적만(메타 fleeing). 쫓아 나가는 적은 구역 밖에서도 참가자다(9단계 악용 5).
 		if c.team == "enemy" and c.get_meta("fleeing", false) and not _in_zone(c):
@@ -394,7 +397,7 @@ func end_turn(c: Node) -> void:
 	_done[c] = true
 	if not in_combat:
 		return
-	if mode == "combat" and check_end():
+	if mode == "combat" and (check_end() or ZoneEscape.check(world)):
 		return
 	if current_group().is_empty():
 		group_index += 1

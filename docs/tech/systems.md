@@ -134,3 +134,12 @@
 
 - 대화 효과 `take_item {item, count}`(dialogue.gd): 파티 소지품 → 모자라면 보관함(stash). 선택지는 플래그(`has_…`)로 열고, 조각을 쓴 노드에서 빼낸다. 시험 tests/test_seventh_gate.gd.
 - 대화 효과 `pacify {faction}`(2026-12-24): 세력을 적으면 대화 상대가 아닌 그 무리를 중립으로 눕힌다(처치 경험치). 레버 연결 `vanish`의 `note {ko, en}` = 알림 글. 대화 `speaker_figure: "<figures id>"` = 생물이 아닌 사람이 말할 때 카메라·초상을 그 모습으로(scene_dialog `_speaker_figure`). 시험 tests/test_olune_sanctum.gd.
+
+## 빠져나가면 끝나는 전투·대화 뒤 한마디(2026-12-24 — 호박 정원)
+
+- 빠져나가기(scripts/rules/zone_escape.gd): 맵 `escapes [{zone, faction, set, clear}]`. 파티가 걸을 때마다·턴 끝마다 `check` — 살아 있는 파티(쓰러진 이 포함) 모두 구역 밖이면 `end_combat("fled")`, `set`·`clear` 플래그, `Quests.apply_flags`. AI는 `leash`(그 세력은 구역 안 칸에서만 멈춤)·`out_of_leash`(구역 밖 상대는 맨 뒤로)로 구역을 지킨다. 화면은 scene_turns의 `fled` 갈래(배너 → 바로 탐험).
+- 깨어나는 석상: 석상은 `figures`, 싸우는 몸은 같은 칸의 조건부 스폰. 둘의 `when`을 `garden_awake`로 갈라 둔다. `apply_flags`는 figures를 먼저 맞춘다(칸이 비어야 스폰이 그 자리에 선다).
+- 조건 문법의 `!`는 항목 전체에 걸린다: `!a|b` = 둘 다 없음.
+- 대화 효과 `hostile {faction}`: 대화 상대가 생물이 아닐 때(`speaker_figure`) 그 세력을 적으로 돌리고 전투를 연다.
+- 대화 `after [{who, requires, text}]`(scripts/rules/after_talk.gd): 대화가 닫힌 뒤 파티에 있는 동료의 한마디. 한 번씩만(`bark_<대화>_<이름>`).
+- 이동 칸 `when`(exploration.gd). 시험 tests/test_amber_garden.gd.

@@ -49,6 +49,20 @@
     "speaker": {
       "$ref": "#/$defs/text"
     },
+    "after": {
+      "$comment": "대화 창이 닫힌 뒤 동료의 한마디(after_talk.gd, 2026-12-24): who = 동료 이름, 파티에 살아 있고 requires가 맞을 때 한 번",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["who", "text"],
+        "properties": {
+          "who": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "requires": {"type": "array", "items": {"type": "string"}},
+          "text": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
     "speaker_figure": {
       "$comment": "말하는 이가 생물이 아니라 맵 figures의 모습일 때(누워 있는 올루네) — 대화창 초상과 카메라가 그 figure를 쓴다.",
       "type": "string",
@@ -314,7 +328,7 @@
           "type": "string"
         },
         "faction": {
-          "$comment": "pacify: 이 세력을 눕힌다(없으면 대화 상대와 그 세력)",
+          "$comment": "pacify: 이 세력을 눕힌다(없으면 대화 상대와 그 세력) · hostile: 상대 없는 장면에서 이 세력이 적이 되어 전투가 열린다",
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },

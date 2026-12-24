@@ -6,6 +6,7 @@ const V := preload("res://scenes/battle/view3d.gd")
 const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const WebFloor := preload("res://scenes/battle/web_floor.gd")
+const StillPetals := preload("res://scenes/battle/still_petals.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const SURFACE_ART := {
 	"water": ["tile", "ground_water"], "deep_water": ["tile", "ground_water"], "ice": ["tile", "ground_ice"],
@@ -156,6 +157,7 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		water_dirty.merge(mv._water_n)
 	mv._prof("surf_cells")
 	WebFloor.sync(mv, cells)
+	StillPetals.sync(mv, cells)
 	# 판 그물: 판 칸이 달라진 덩어리만(어둠은 셰이더가 _dark_tex로 — 빛만 바뀌면 다시 쌓지 않는다)
 	for k: Vector2i in (mv._all_chunks() if full else mv._chunks_of(water_dirty, 1)):
 		_build_water_chunk(k)
@@ -177,6 +179,9 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		om.set_shader_parameter("water_col", Color(String(wa.get("col", "#47a89e"))))
 		om.set_shader_parameter("water_deep", Color(String(wa.get("deep", "#083842"))))
 		om.set_shader_parameter("water_k", float(wa.get("k", 0.8)))
+		om.set_shader_parameter("water_still", 0.0 if wa.has("still") else 1.0)  # 물결째 굳은 연못(still = 물결 가운데 [x, y] — 호박 정원)
+		if wa.has("still"):
+			om.set_shader_parameter("still_at", Vector2(float(wa["still"][0]), float(wa["still"][1])))
 		var ev: Vector3 = mv.light_b.elev_from_grid()
 		om.set_shader_parameter("water_elev", Vector3(ev.x, ev.y, float(wa.get("lift", 0.8))))
 	var refl_a := PackedFloat32Array()

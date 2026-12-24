@@ -48,6 +48,8 @@ uniform float sky_leafy = 0.0;
 uniform vec3 water_col = vec3(0.28, 0.66, 0.62);
 uniform vec3 water_deep = vec3(0.03, 0.22, 0.26);
 uniform float water_k = 0.0;
+uniform vec2 still_at = vec2(0.0);  // 굳은 물결의 가운데(칸)
+uniform float water_still = 1.0;  // 0 = 물결째 굳은 물(맵 art.water still — 호박 정원): 흐름이 멎고 둥근 물결이 새겨진 채 선다
 uniform bool ink_bank = false;  // 먹선 화풍 물가(2026-12-23): 매끈한 밝은 테 대신 젖은 진흙 둑 + 끊긴 거품 줄 + 비치는 얕은 바닥 + 짧은 물결 획
 uniform vec3 water_elev = vec3(0.0, 1.0, 0.0);  // 깊이 어둠 되돌림: 낮은 높이·높은 높이·세기
 uniform vec3 leafy_dark = vec3(0.07, 0.15, 0.13);
@@ -239,7 +241,7 @@ void fragment() {
 		}
 		// 2) 반사: 화면 줄(도트) 단위로 가로 흔들림(물결 줄무늬). 반짝임 점은 넣지 않는다(2026-11-28 사용자 결정)
 		float row = floor(ps.y * SIN_P * max(dot_px, 32.0));
-		float tq = floor(TIME * 6.0) / 6.0;
+		float tq = floor(TIME * water_still * 6.0) / 6.0;
 		float wob = sin(row * 0.83 + tq * 2.6) * sin(row * 0.29 - tq * 1.3);
 		float off = ice ? 0.0 : round(wob * 1.6) / max(dot_px, 32.0);  // 얼음은 물결 없음
 		vec3 sky = mix(sky_night, sky_day, clamp(linf.b, 0.0, 1.0));
@@ -287,9 +289,14 @@ void fragment() {
 		}
 		if (m > 2.0) {  // 짧은 가로 획: 줄마다 자리가 다르고 천천히 흐른다
 			float r0 = fract(sin(q.y * 12.9898) * 43758.5453);
-			float sx = q.x + r0 * 97.0 + floor(TIME * (1.0 + r0 * 2.0));
+			float sx = q.x + r0 * 97.0 + floor(TIME * water_still * (1.0 + r0 * 2.0));
 			float hk = fract(sin(dot(vec2(floor(sx / 11.0), q.y), vec2(12.9898, 78.233))) * 43758.5453);
 			if (hk > 0.93 && fract(sx / 11.0) < 0.3 + hk * 0.5) col.rgb *= hk > 0.965 ? 1.32 : 0.76;
+			if (water_still < 0.5) {  // 굳은 둥근 물결: 돌이 떨어진 자리에서 퍼진 밝은 마루 + 바로 안쪽 그늘
+				float rg = fract(distance(ps, still_at) * 1.5 + (vnoise(q / 9.0) - 0.5) * 0.35);
+				if (rg < 0.10) col.rgb = mix(col.rgb, vec3(0.80, 0.66, 0.42), 0.55);
+				else if (rg < 0.22) col.rgb *= 0.72;
+			}
 		}
 	} else if (margin < rim * 0.5) {
 		col.rgb = mix(col.rgb, vec3(0.78, 0.88, 0.86), 0.5);  // 5) 물가 젖은 테

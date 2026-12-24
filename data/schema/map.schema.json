@@ -1589,6 +1589,21 @@
         }
       }
     },
+    "escapes": {
+      "$comment": "전투에서 빠져나가기(zone_escape.gd, 2026-12-24): zone의 전투에서 faction은 구역을 떠나지 않고, 살아 있는 파티가 모두 구역 밖에 서면 전투가 끝난다(경험치 없음). set·clear = 그때 켜고 끄는 세계 플래그",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["zone", "faction"],
+        "additionalProperties": false,
+        "properties": {
+          "zone": {"type": "string"},
+          "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "set": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+          "clear": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}
+        }
+      }
+    },
     "zone_rewards": {
       "type": "array",
       "items": {
@@ -1686,6 +1701,14 @@
           },
           "to": {
             "type": "string"
+          },
+          "when": {
+            "$comment": "이 조건이 맞을 때만 넘어간다(대화 requires 문법, 2026-12-24 — 꿈 뒤에만 열리는 정원 길)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"
+            }
           },
           "spawn": {
             "type": "string"

@@ -59,6 +59,7 @@ const TEXT := {
 	"sort_weight": {"ko": "무게", "en": "Weight"},
 	"sort_type": {"ko": "유형", "en": "Type"},
 	"toggle_highlight": {"ko": "물체 강조 (G)", "en": "Highlight (G)"},
+	"fled": {"ko": "빠져나왔다", "en": "You got away"},
 	"victory": {"ko": "승리", "en": "Victory"},
 	"defeat": {"ko": "패배 — 게임 오버", "en": "Defeat — Game Over"},
 	"defeat_title": {"ko": "패배", "en": "Defeat"},

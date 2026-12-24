@@ -10,6 +10,7 @@ const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 
 
 const Tactics := preload("res://scripts/ai/tactics.gd")
+const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 
 static func take_turn(world: Dictionary, c: Node) -> void:
@@ -149,6 +150,13 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 			if grid.in_bounds(n) and not grid.blocks_movement(n) and grid.creature_at(n) == null and reach.has(n) \
 					and absi(grid.height(n) + int(c.altitude) - grid.elevation(target)) <= 1:  # 근접은 높이 1단계까지(감사 D-18)
 				goals[n] = true
+	var leash := ZoneEscape.leash(world, c)
+	if leash != "":  # 구역 밖으로 쫓아 나가지 않는다(정원 수호자 — zone_escape.gd)
+		for n: Vector2i in goals.keys():
+			if not leash in grid.zones(n):
+				goals.erase(n)
+		if goals.is_empty():
+			return false
 	if goals.is_empty():
 		# 다른 층에 있으면 계단으로 쫓아간다(floor_links.gd chase — 2026-12-22 사용자 결정)
 		return FloorLinks.chase(world, c, target, reach, func(end: Vector2i) -> bool:
@@ -182,6 +190,7 @@ static func _walk(world: Dictionary, c: Node, goals: Dictionary, allies: Array) 
 	var stop: Vector2i = grid.cell_of(c)
 	var spent := 0
 	var cur: Vector2i = stop
+	var leash := ZoneEscape.leash(world, c)
 	var sz: int = grid.size_of(c)
 	for n: Vector2i in path["path"]:
 		# 걸음 비용은 Combat.move와 똑같이 — 큰 생물은 덮는 칸 중 가장 비싼 칸(거미줄 등 어려운 지형), 능력 태그(어려운 지형 무시)도
@@ -192,7 +201,7 @@ static func _walk(world: Dictionary, c: Node, goals: Dictionary, allies: Array) 
 		if spent > budget:
 			break
 		cur = n
-		if grid.creature_at(n) == null and not danger.has(n):
+		if grid.creature_at(n) == null and not danger.has(n) and (leash == "" or leash in grid.zones(n)):
 			stop = n  # 위험한 표면 위에서는 멈추지 않는다
 	if stop == grid.cell_of(c):
 		return false
@@ -238,7 +247,7 @@ static func _nearest_foe(world: Dictionary, c: Node) -> Node:
 	for o: Node in grid.creatures():
 		if o.dead or o.is_down() or not c.is_hostile_to(o):
 			continue
-		var d: int = grid.distance_between(c, o)
+		var d: int = grid.distance_between(c, o) + int(ZoneEscape.out_of_leash(world, c, o))
 		if d < best_d:
 			best_d = d
 			best = o

@@ -445,6 +445,19 @@
       },
       "source": "original",
       "notes_ko": "BG3 미끄러운 기름(주문 Grease): 험지, 민첩 내성 실패 → 넘어짐, 불이 붙는다."
+    },
+    {
+      "id": "slow_time",
+      "layer": "ground",
+      "name": {
+        "ko": "느린 시간",
+        "en": "Slow Time"
+      },
+      "duration_turns": -1,
+      "map_permanent": true,
+      "difficult": true,
+      "source": "original",
+      "notes_ko": "호박 정원(2026-12-24): 꽃잎이 공중에 멈춘 자리. 어려운 지형(1칸에 이동 2) — 편을 가리지 않는다. 피해·내성 없음. 다른 표면이 덮으면 그것이 끝난 뒤 돌아온다."
     }
   ]
 }

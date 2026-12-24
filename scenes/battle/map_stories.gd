@@ -8,6 +8,7 @@ extends Node
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
+const StillPetals := preload("res://scenes/battle/still_petals.gd")
 const MAX_TRACES := 60
 const NO_BLOOD := ["undead", "construct", "elemental"]
 ## [그림, 변형, 동쪽(칸), 남쪽(칸)]
@@ -23,6 +24,7 @@ const SCENES := {
 	"dragged_off": [["blood_pool", "dried_b", 0.0, 0.0], ["blood_trail", "curved", 0.9, 0.3], ["drag_marks", "curved", 1.7, 0.5], ["bones", "scatter_a", -0.6, 0.4]],
 	"scavenged": [["bones", "ribcage", 0.0, 0.0], ["skull", "side", 0.6, 0.3], ["broken_armor", "pieces", -0.7, 0.3], ["backpack", "opened", -0.2, -0.6]],
 	"stopped_dusk": [["abandoned_things", "satchel", 0.0, 0.0], ["footprints", "dust", -0.9, 0.1], ["footprints", "dust", -1.8, 0.0], ["dust", "", 0.5, 0.3]],
+	"still_petals": [],
 	"settled_in": [["bedroll", "rolled", -0.7, -0.1], ["cooking_pot", "stew", 0.4, 0.1], ["item_cloth", "folded", -0.1, 0.5], ["sack", "full", 1.0, -0.3]],
 }
 
@@ -72,6 +74,8 @@ func _build(d: Dictionary) -> Array:
 	var out := []
 	var at := Vector2(float(d["at"][0]) + 0.5, float(d["at"][1]) + 0.5)
 	var flip := bool(d.get("flip", false))
+	if d["scene"] == "still_petals":  # 멈춘 꽃잎(그림만 — 규칙이 있는 자리는 표면 slow_time)
+		return StillPetals.decor(view, Vector2i(int(d["at"][0]), int(d["at"][1])))
 	for it: Array in SCENES[d["scene"]]:
 		var n := _place(it[0], it[1], at + Vector2(-float(it[2]) if flip else float(it[2]), float(it[3])), flip)
 		if n != null:

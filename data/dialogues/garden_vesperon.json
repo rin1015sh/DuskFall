@@ -1,13 +1,32 @@
 {
   "schema": "dialogue_v1",
   "id": "garden_vesperon",
-  "note_ko": "[2-15] 호박 정원 — 베스페론 첫 직접 대면(진실 9). B2-4 끝까지 듣기·거부·동료 소원 거래.",
+  "note_ko": "[2-15] 호박 정원 — 베스페론 첫 직접 대면(진실 9). B2-4 끝까지 듣기·거부·동료 소원 거래. 첫인사 뒤의 물음은 모두 ask로 돌아온다(거래한 뒤에도 끝까지 들을 수 있다).",
+  "on_enter": {
+    "map": "amber_garden",
+    "zone": "chair",
+    "requires": [
+      "!vesperon_heard_out",
+      "!vesperon_defied"
+    ],
+    "priority": 5,
+    "once": false
+  },
   "speaker": {
     "ko": "베스페론",
     "en": "Vesperon"
   },
+  "speaker_figure": "vesperon",
   "attitude": "friendly",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "vesperon_met"
+      ],
+      "node": "ask"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -55,7 +74,9 @@
             "en": "[Torvan] Can you give Rine back?"
           },
           "requires": [
-            "torvan_in_party"
+            "torvan_in_party",
+            "!bargain_for_torvan",
+            "!torvan_daughter_woken"
           ],
           "goto": "b_torvan"
         },
@@ -65,7 +86,8 @@
             "en": "[Isern] Can you free Maren?"
           },
           "requires": [
-            "isern_in_party"
+            "isern_in_party",
+            "!bargain_for_isern"
           ],
           "goto": "b_isern"
         },
@@ -75,7 +97,8 @@
             "en": "[Iren] Can you cure Iren?"
           },
           "requires": [
-            "iren_in_party"
+            "iren_in_party",
+            "!bargain_for_iren"
           ],
           "goto": "b_iren"
         },
@@ -99,6 +122,95 @@
       ]
     },
     {
+      "id": "ask",
+      "text": {
+        "ko": "(그가 돌 의자 등받이에 손을 얹고 기다린다. 꽃잎은 여전히 떨어지지 않는다.) 더 물어라. 여기서는 아무도 재촉하지 않는다.",
+        "en": "(He waits with one hand on the back of the stone chair. The petals still do not fall.) Ask more. No one is hurried here."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "왜 해를 멈췄어요?",
+            "en": "Why did you stop the sun?"
+          },
+          "goto": "why1"
+        },
+        {
+          "text": {
+            "ko": "내 손의 이 점은 뭐요?",
+            "en": "What is this dot on my hand?"
+          },
+          "goto": "wick"
+        },
+        {
+          "text": {
+            "ko": "[토르방] 리네를 돌려줄 수 있어요?",
+            "en": "[Torvan] Can you give Rine back?"
+          },
+          "requires": [
+            "torvan_in_party",
+            "!bargain_for_torvan",
+            "!torvan_daughter_woken"
+          ],
+          "goto": "b_torvan"
+        },
+        {
+          "text": {
+            "ko": "[이세른] 마렌을 놓아줄 수 있어요?",
+            "en": "[Isern] Can you free Maren?"
+          },
+          "requires": [
+            "isern_in_party",
+            "!bargain_for_isern"
+          ],
+          "goto": "b_isern"
+        },
+        {
+          "text": {
+            "ko": "[이렌] 이렌의 병을 고칠 수 있어요?",
+            "en": "[Iren] Can you cure Iren?"
+          },
+          "requires": [
+            "iren_in_party",
+            "!bargain_for_iren"
+          ],
+          "goto": "b_iren"
+        },
+        {
+          "text": {
+            "ko": "[통찰] 말하지 않는 게 있군.",
+            "en": "[Insight] There's something you're not saying."
+          },
+          "requires": [
+            "vesperon_sincere"
+          ],
+          "goto": "hidden"
+        },
+        {
+          "text": {
+            "ko": "당신을 막겠어요.",
+            "en": "I'll stop you."
+          },
+          "goto": "defied"
+        },
+        {
+          "text": {
+            "ko": "오늘은 이만 가겠어요.",
+            "en": "I'll go now."
+          },
+          "goto": "leave_be"
+        }
+      ]
+    },
+    {
+      "id": "leave_be",
+      "text": {
+        "ko": "그래라. 이 저녁은 어디 가지 않는다. 네가 돌아올 때까지도.",
+        "en": "As you like. This evening isn't going anywhere. It will still be here when you come back."
+      },
+      "end": true
+    },
+    {
       "id": "hidden",
       "text": {
         "ko": "(그가 웃는다.) 늙은이는 늘 조금 남겨 둔다고 했지. 남겨 둔 건 — 해를 잡는 손이 내 손이 아니어도 좋다는 말의 뜻이다. 그날 알게 될 거다.",
@@ -110,7 +222,7 @@
             "ko": "(다른 걸 묻는다)",
             "en": "(Ask something else)"
           },
-          "goto": "greet"
+          "goto": "ask"
         }
       ]
     },
@@ -261,7 +373,7 @@
             "ko": "…",
             "en": "..."
           },
-          "goto": "greet"
+          "goto": "ask"
         }
       ]
     },
@@ -281,7 +393,22 @@
           "flag": "bargain_for_torvan"
         }
       ],
-      "end": true
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "ask"
+        },
+        {
+          "text": {
+            "ko": "왜 해를 멈췄어요?",
+            "en": "Why did you stop the sun?"
+          },
+          "goto": "why1"
+        }
+      ]
     },
     {
       "id": "b_isern",
@@ -299,7 +426,22 @@
           "flag": "bargain_for_isern"
         }
       ],
-      "end": true
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "ask"
+        },
+        {
+          "text": {
+            "ko": "왜 해를 멈췄어요?",
+            "en": "Why did you stop the sun?"
+          },
+          "goto": "why1"
+        }
+      ]
     },
     {
       "id": "b_iren",
@@ -317,7 +459,22 @@
           "flag": "bargain_for_iren"
         }
       ],
-      "end": true
+      "options": [
+        {
+          "text": {
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
+          },
+          "goto": "ask"
+        },
+        {
+          "text": {
+            "ko": "왜 해를 멈췄어요?",
+            "en": "Why did you stop the sun?"
+          },
+          "goto": "why1"
+        }
+      ]
     },
     {
       "id": "defied",
@@ -332,13 +489,80 @@
         },
         {
           "type": "set_flag",
+          "flag": "garden_awake"
+        },
+        {
+          "type": "set_flag",
           "flag": "knows_vesperon_goal"
         },
         {
-          "type": "hostile"
+          "type": "hostile",
+          "faction": "garden_keepers"
         }
       ],
       "end": true
+    }
+  ],
+  "after": [
+    {
+      "who": "torvan",
+      "requires": [
+        "bargain_for_torvan"
+      ],
+      "text": {
+        "ko": "…대답 안 했다. 대답 안 한 거다.",
+        "en": "...I didn't answer. I didn't."
+      }
+    },
+    {
+      "who": "isern",
+      "requires": [
+        "knows_vesperon_goal"
+      ],
+      "text": {
+        "ko": "그의 논리엔 오차가 없소. 그게 문제요. 전제가 틀렸는데 계산이 정확하면, 틀린 답이 아주 정확하게 나오지.",
+        "en": "His logic has no error. That's the problem. Get the premise wrong and calculate perfectly, and you get the wrong answer, perfectly."
+      }
+    },
+    {
+      "who": "bruna",
+      "requires": [
+        "knows_vesperon_goal"
+      ],
+      "text": {
+        "ko": "세금이라니. 장례 사제한테 그 말 하면 안 되는데. …근데 나도 그렇게 생각한 적 있어.",
+        "en": "A tax. You don't say that to a funeral priest. ...But I've thought it too."
+      }
+    },
+    {
+      "who": "tis",
+      "requires": [
+        "vesperon_met"
+      ],
+      "text": {
+        "ko": "저 할아버지, 거짓말 하나도 안 했어. 그래서 더 소름 끼쳐.",
+        "en": "That old man didn't lie once. That's what gives me the creeps."
+      }
+    },
+    {
+      "who": "leonic",
+      "requires": [
+        "vesperon_met"
+      ],
+      "text": {
+        "ko": "예의 바른 분이시군요. 아버지보다.",
+        "en": "A courteous man. More than Father."
+      }
+    },
+    {
+      "who": "iren",
+      "requires": [
+        "bargain_for_iren"
+      ],
+      "text": {
+        "ko": "(무릎을 꿇은 채 일어나지 않는다.)",
+        "en": "(Stays kneeling, and does not get up.)"
+      }
     }
   ]
 }

@@ -198,6 +198,15 @@ func _apply(effects: Array) -> void:
 			"hostile":
 				outcome = "hostile"
 				finished = true
+				if npc == null and e.has("faction"):
+					# 상대 없는 장면(그림으로만 선 인물)에서 여는 전투: 그 세력이 적이 된다(정원 수호자, 2026-12-24)
+					var first: Node = null
+					for o: Node in world["grid"].creatures():
+						if o.faction == str(e["faction"]) and not o.dead:
+							o.team = "enemy"
+							first = o if first == null else first
+					if first != null and world.get("explore") != null:
+						world["explore"].hostile_action(speaker, first)
 				if npc != null:
 					# 소유자와 같은 세력이 모두 적대로 넘어간다
 					for o: Node in world["grid"].creatures():

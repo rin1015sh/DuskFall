@@ -8,8 +8,8 @@ extends RefCounted
 
 ## 맵 flag_effects를 켜진 플래그만큼 적용한다. 새로 적용한 효과 수.
 static func apply_flags(world: Dictionary) -> int:
+	load("res://scripts/rules/figures.gd").sync(world)  # 굳은 사람이 서 있는 칸 — 먼저: 사라진 모습의 칸을 비워야 깨어난 이가 바로 그 자리에 선다
 	load("res://scripts/rules/story_spawns.gd").sync(world)  # 플래그로 나타나고 사라지는 인물(스폰 when)
-	load("res://scripts/rules/figures.gd").sync(world)  # 굳은 사람이 서 있는 칸
 	var flags: Dictionary = world.get("flags", {})
 	if not world.has("markers"):
 		world["markers"] = {}

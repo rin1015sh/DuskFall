@@ -5,6 +5,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 ## 규칙(막힘·빛·다리 칸 높이)은 맵 데이터 flags·light_sources·legend가 정한다 — 여기는 그림만.
 ## 높은 다리(bridge)는 칸 판 높이(mv._bridge_h)와 다리 밑 물(mv._bridge_vis)을 채운다 — 캐릭터는 판 위에 선다.
 ## 조각 종류: column arch recess statue rubble frieze bridge altar stepping stele tower fallen wall_low tree bush fern falls flora
+## pergola(덩굴 시렁) seat(돌 의자)
 ## turret(성한 네모 탑) merlons(성가퀴 줄) gatehouse(성문 문루 — 닫힌 문, 성벽 앞면 z에 맞춘다).
 
 const V := preload("res://scenes/battle/view3d.gd")
@@ -239,6 +240,48 @@ func _p_altar(p: Dictionary) -> void:
 		var hgt := rnd.randf_range(0.9, 1.6)
 		var b := Basis(Vector3.UP, a + PI * 0.5).rotated(Vector3(cos(a + PI * 0.5), 0, sin(a + PI * 0.5)), rnd.randf_range(-0.12, 0.12))
 		_box("carved", q + Vector3(0, hgt * 0.5, 0), Vector3(0.22, hgt * 0.5, 0.14), b, Color.WHITE, "block_top")
+
+
+## 돌 의자(남쪽을 봄 — 호박 정원): 받침·앉는 돌·높은 등받이·팔걸이
+func _p_seat(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var y := _y(p, x, z)
+	_box("masonry", Vector3(x, y + 0.07, z + 0.02), Vector3(0.56, 0.07, 0.46), Basis(), Color.WHITE, "block_top")
+	_box("carved", Vector3(x, y + 0.31, z + 0.04), Vector3(0.42, 0.17, 0.34), Basis(), Color.WHITE, "block_top")
+	_box("carved", Vector3(x, y + 0.88, z - 0.3), Vector3(0.42, 0.74, 0.1), Basis(), Color.WHITE, "block_top")
+	_box("masonry", Vector3(x, y + 1.68, z - 0.3), Vector3(0.48, 0.07, 0.14), Basis(), Color.WHITE, "block_top")
+	_box("carved", Vector3(x, y + 1.8, z - 0.3), Vector3(0.2, 0.09, 0.1), Basis(), Color.WHITE, "block_top")
+	for s: float in [-1.0, 1.0]:
+		_box("masonry", Vector3(x + s * 0.44, y + 0.42, z + 0.04), Vector3(0.09, 0.28, 0.36), Basis(), Color.WHITE, "block_top")
+
+
+## 덩굴 시렁(2026-12-24 호박 정원): 나무 기둥 두 줄 + 들보 + 가로대, 앞 들보에 늘어진 덩굴. 가로대 사이가 넓어 밑에 선 사람이 보인다.
+func _p_pergola(p: Dictionary) -> void:
+	var x0 := float(p["x0"])
+	var x1 := float(p["x1"])
+	var z0 := float(p["z0"])
+	var z1 := float(p["z1"])
+	var hgt := float(p.get("h", 2.4))
+	var n := int(p.get("n", 5))
+	var y := _y(p, x0, z0)
+	var wood := Color(0.62, 0.44, 0.31)
+	for i in n:
+		var x := lerpf(x0, x1, float(i) / (n - 1))
+		for z: float in [z0, z1]:
+			_box("masonry", Vector3(x, y + 0.1, z), Vector3(0.2, 0.1, 0.18), Basis(), Color.WHITE, "block_top")
+			_box("block_top", Vector3(x, y + hgt * 0.5, z), Vector3(0.1, hgt * 0.5, 0.1), Basis(), wood, "block_top")
+	for z: float in [z0, z1]:
+		_box("block_top", Vector3((x0 + x1) * 0.5, y + hgt, z), Vector3((x1 - x0) * 0.5 + 0.35, 0.09, 0.09), Basis(), wood.lightened(0.06), "block_top")
+	var m := (n - 1) * 2
+	for i in m + 1:
+		var x := lerpf(x0, x1, float(i) / m)
+		_box("block_top", Vector3(x, y + hgt + 0.13, (z0 + z1) * 0.5), Vector3(0.06, 0.05, (z1 - z0) * 0.5 + 0.3), Basis(), wood.lightened(0.1), "block_top")
+	for i in roundi((x1 - x0) * 2.0):  # 뒤 들보는 빽빽하게, 앞은 기둥 둘레만(밑에 선 사람을 가리지 않게)
+		_ivy(Vector3(x0 + i * 0.5 + 0.25, 0, z0 + 0.12 + 0.02 * (i % 3)), Vector3.RIGHT, Vector3(0, 0, 1), y + hgt + 0.2, rnd.randf_range(1.3, 2.6), rnd)
+	for i in n:
+		for k in 2:
+			_ivy(Vector3(lerpf(x0, x1, float(i) / (n - 1)) + (k - 0.5) * 0.5, 0, z1 + 0.13 + 0.02 * k), Vector3.RIGHT, Vector3(0, 0, 1), y + hgt + 0.2, rnd.randf_range(1.2, 2.2), rnd)
 
 
 func _p_stepping(p: Dictionary) -> void:
@@ -652,7 +695,7 @@ func _water_y(p: Dictionary) -> float:
 
 ## 땅 닿는 그늘(2026-12-20 입체감): 소품 발밑에 부드러운 어두운 판 — 없으면 돌·기둥이 땅 위에 붙여 놓은 그림처럼 떠 보였다.
 const CONTACT := {"column": [0.42, 0.42], "stele": [0.75, 0.45], "tower": [1.7, 1.4], "fallen": [0.75, 0.38], "statue": [0.5, 0.42],
-	"altar": [1.9, 1.9], "rubble": [0.6, 0.6], "stepping": [0.5, 0.5], "wall_low": [0.0, 0.42]}
+	"altar": [1.9, 1.9], "seat": [0.75, 0.55], "rubble": [0.6, 0.6], "stepping": [0.5, 0.5], "wall_low": [0.0, 0.42]}
 
 
 func _contact(p: Dictionary) -> void:

@@ -72,7 +72,7 @@ static func build(r: Node3D) -> void:
 		var ak: int = r._kind_of(armor, K.CLOTH)
 		var m: Material = r._mat(col, pat, ak)
 		var m_plain: Material = r._mat(col.darkened(0.08), 0, ak)
-		var m_under: Material = r._mat(UNDER.lerp(Color(str(look.get("tunic", "#454048"))).darkened(0.45), 0.3), 0, K.CLOTH)
+		var m_under: Material = r._mat(UNDER.lerp(Color(str(look.get("tunic", "#454048"))).darkened(0.45), 0.3) if not look.get("carved", false) else col.darkened(0.12), 0, K.CLOTH)  # carved = 통째로 깎은 석상(옷·신도 돌 빛)
 		var form: Dictionary = armor.get("form", {})
 		if "torso" in cover and Armor.torso(r, armor, dm, m, col, ak):
 			pass  # 계열 몸통(doll_armor.gd)
@@ -503,9 +503,11 @@ static func _feet(r: Node3D, dm: Dictionary) -> void:
 	if (look.get("anatomy", {}) as Dictionary).has("feet"):
 		return  # 짐승 발·발굽(monster_body.feet) — 신을 신기지 않는다
 	if ft.is_empty() and not look.get("boots", false):
+		var stone: bool = look.get("carved", false)
+		var sc := Color(str(look.get("tunic", "#89836f"))).darkened(0.15)
 		for sd: String in ["r", "l"]:  # 기본 신(장화 아이템이 없을 때): 발만 덮는 가죽 신
-			r.foot_shape(j["foot_" + sd], SIDES[sd], lr, 0.45, r._mat(Color("#4a3626"), 0, K.LEATHER), r._mat(Color("#231a14"), 0, K.LEATHER))
-			Armor.ring(r, j["foot_" + sd], lr * 0.85 + 0.8, lr * 0.85 + 0.6, 1.6, r._mat(Color("#5a4330"), 0, K.LEATHER), Vector3(0, 0.9, 0), Vector3.ZERO, Vector3.ONE, 10)
+			r.foot_shape(j["foot_" + sd], SIDES[sd], lr, 0.45, r._mat(sc if stone else Color("#4a3626"), 0, K.LEATHER), r._mat(sc.darkened(0.4) if stone else Color("#231a14"), 0, K.LEATHER))
+			Armor.ring(r, j["foot_" + sd], lr * 0.85 + 0.8, lr * 0.85 + 0.6, 1.6, r._mat(sc.lightened(0.05) if stone else Color("#5a4330"), 0, K.LEATHER), Vector3(0, 0.9, 0), Vector3.ZERO, Vector3.ONE, 10)
 		return
 	var fsh := str(ft.get("shape", "boots"))
 	var bcol := Color(str(ft.get("color", "#3a2a1e" if fsh != "greaves" else Cutout.material_color("mat_steel"))))

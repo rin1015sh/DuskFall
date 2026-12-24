@@ -11,7 +11,7 @@ const MAT_COLORS := {"stone": Color("#8a8a84"), "earth": Color("#8c6c45"), "gras
 	"wood": Color("#9a7448"), "metal": Color("#7a8088"), "cloth": Color("#9a6a7a"), "glass": Color("#9ac0c8"), "burnt_ground": Color("#3c3430")}
 const SURF_COLORS := {"water": Color("#3a6ea8"), "deep_water": Color("#24508a"), "electrified_water": Color("#5aa0e0"), "ice": Color("#b8dcf0"),
 	"mud": Color("#5a4630"), "oil": Color("#1e1a16"), "blood": Color("#6a1a1e"), "acid": Color("#7aa040"), "poison": Color("#5a7a40"),
-	"grease": Color("#4a4030"), "fire": Color("#e07020"), "web": Color("#d0d0d0"), "thorns": Color("#3a5a20")}
+	"grease": Color("#4a4030"), "fire": Color("#e07020"), "web": Color("#d0d0d0"), "thorns": Color("#3a5a20"), "slow_time": Color("#d8b070")}
 
 
 func _initialize() -> void:

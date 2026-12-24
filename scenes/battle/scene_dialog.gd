@@ -9,6 +9,7 @@ const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
+const AfterTalk := preload("res://scripts/rules/after_talk.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
@@ -299,6 +300,8 @@ func _draw_roll() -> void:
 
 
 func _close_dialogue() -> void:
+	if s.dlg != null:
+		_after_barks(s.dlg.data)
 	s.dlg = null
 	if not s._cam_before.is_empty() and s.camera != null:
 		var tw := s.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
@@ -308,3 +311,14 @@ func _close_dialogue() -> void:
 	if s.dlg_panel != null:
 		s.dlg_panel.visible = false
 		s._refresh()
+
+
+## 대화가 끝난 뒤 곁의 동료가 한마디씩(대화 데이터 after — after_talk.gd). 겹치지 않게 사이를 띄운다.
+func _after_barks(data: Dictionary) -> void:
+	var i := 0
+	for b: Dictionary in AfterTalk.lines(s.world, data):
+		var who: Node = b["who"]
+		s.get_tree().create_timer(0.8 + 3.2 * i).timeout.connect(func() -> void:
+			if is_instance_valid(who):
+				EventBus.on_bark.emit(who, b["text"]))
+		i += 1

@@ -86,7 +86,13 @@ func _advance() -> void:
 			s.args["steps"] = str(steps_left)
 	s.busy = false
 	s._refresh()
-	if not tm.in_combat:
+	if not tm.in_combat and tm.result == "fled":
+		# 빠져나왔다(zone_escape.gd): 승리도 패배도 아니다 — 바로 탐험으로
+		s._flash_banner(UiText.t("fled"), 2.2)
+		s.flow._autosave()
+		if not s.args.has("autoplay"):
+			_back_to_explore()
+	elif not tm.in_combat:
 		s.banner.add_theme_color_override("font_color", S.GOLD)
 		s.banner.text = UiText.t("victory") if tm.result == "victory" else UiText.t("defeat")
 		s.banner.visible = tm.result == "victory" or s.args.has("autoplay")
@@ -112,12 +118,16 @@ func _advance() -> void:
 		Sfx.play("victory" if tm.result == "victory" else "defeat", {"delay": 0.5})  # 마지막 쓰러짐 소리 뒤에
 		if tm.result == "victory" and not s.args.has("autoplay"):
 			# 이기면 탐험으로 돌아간다(경험치·구역 보상)
-			s.exploring = true
-			s.explore.check_zone_rewards()
-			s.selected = s.party.filter(func(p: Node) -> bool: return not p.dead)[0]
-			s.explore.leader = s.selected
-			s.mode = "move"
-			s._refresh()
+			_back_to_explore()
+
+
+func _back_to_explore() -> void:
+	s.exploring = true
+	s.explore.check_zone_rewards()
+	s.selected = s.party.filter(func(p: Node) -> bool: return not p.dead)[0]
+	s.explore.leader = s.selected
+	s.mode = "move"
+	s._refresh()
 
 
 ## 모든 생물 HP 보기(H·화면 버튼 — 켜고 끄기).

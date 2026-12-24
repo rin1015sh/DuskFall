@@ -177,6 +177,13 @@
 - 수관 그늘(map_surround._build_canopy): 유적 지형 재질(rt_*)에도 넣는다. 그림 R = 세기, G = 나무가 선 땅 높이 × 8(그보다 0.9 넘게 높은 벽 윗면에는 지지 않음).
 - 돌담(wall_relief.gd): 높이 1.4 이상 남쪽 면에 갓과 다섯 칸마다 버팀 기둥. 소품·`ruin_build` 조각 옆은 비운다.
 
+## 멈춘 정원 (2026-12-24 — 호박 정원)
+
+- 멈춘 꽃잎(still_petals.gd): 표면 `slow_time` 칸에 옅은 호박빛 + 공중에 멎은 꽃잎 + 땅 그림자. 움직이지 않으므로 그물 하나로 굽는다. 그림만 필요하면 이야기 흔적 `still_petals`(`art.stories`, `when` 가능).
+- 굳은 물결: `art.water.still: [x, y]` = 물결 가운데. overlay `water_still`이 흐름을 멈추고 둥근 물결을 그린다.
+- 티끌 종류 `petal`(map_air), 유적 조각 `seat`(돌 의자)·`pergola`(덩굴 시렁, ruin_props). 문 기둥처럼 벽 칸에 걸치는 조각은 `y`를 적는다 — 안 적으면 벽 윗면에 선다.
+- 석상으로 쓰는 인형: `look.carved: true` = 밑옷·기본 신까지 돌 빛(doll_gear). 다른 인형에는 영향 없음.
+
 ## 먹선 화풍 (2026-12-23 — 맵 `art.look: "ink"`, 지금은 모든 맵. 새 맵도 꼭 넣는다 — tests/test_web_floor.gd가 검사)
 - 바닥 거미줄(web_floor.gd): 표면 `web` 칸 전체를 그물 하나(MapView 자식 `web_floor`)로 덮고 무늬는 세계 자리로 이어진다. 이웃이 빈 변은 정점 알파로 성기게. 거미줄 칸이 바뀔 때만 다시 짠다(map_surfaces → sync).
 

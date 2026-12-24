@@ -265,7 +265,7 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 		return
 	if c == leader:
 		for tr: Dictionary in world.get("transitions", []):
-			if Vector2i(int(tr["cell"][0]), int(tr["cell"][1])) == cell:
+			if Vector2i(int(tr["cell"][0]), int(tr["cell"][1])) == cell and load("res://scripts/rules/dialogue.gd").requires_met(world, tr.get("when", [])):
 				world["pending_travel"] = {"to": tr["to"], "spawn": tr["spawn"]}  # 화면이 맵을 바꾼다
 	if c in party:
 		Interact.on_party_enter(world, c)

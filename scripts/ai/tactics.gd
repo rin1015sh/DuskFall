@@ -11,6 +11,7 @@ const Physics := preload("res://scripts/rules/physics.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const MF := preload("res://scripts/rules/monster_factory.gd")
+const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const Hazards := preload("res://scripts/ai/hazards.gd")
 
 
@@ -27,7 +28,7 @@ static func pick_target(world: Dictionary, c: Node) -> Node:
 			continue
 		if load("res://scripts/rules/resolver.gd").can_attack(c, o) != "":
 			continue  # 매혹한 상대 등 공격할 수 없는 대상은 고르지 않는다
-		var s: float = role_score(world, c, o, role, smart)
+		var s: float = role_score(world, c, o, role, smart) + ZoneEscape.out_of_leash(world, c, o)
 		if not grid.can_see(c, o):
 			s += 3.0
 		if not pins.is_empty() and grid.distance_between(c, o) > Combat.reach_of(c):

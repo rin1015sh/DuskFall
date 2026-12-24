@@ -159,6 +159,9 @@
 | `bargain_for_torvan` | 플래그 | 거래 대상: 토르방(리네) | `garden_vesperon` | `torvan_gate` 선택지 |
 | `bargain_for_isern` | 플래그 | 거래 대상: 이세른(마렌) | `garden_vesperon` | `isern_maren` 선택지 |
 | `bargain_for_iren` | 플래그 | 거래 대상: 이렌(병) | `garden_vesperon` | `camp_iren_act2` 선택지 |
+| `garden_awake` | 플래그 | 정원 석상이 깨어 있음(빠져나가면 꺼진다) | `garden_vesperon` | 맵 amber_garden 스폰·figures |
+| `dead_keeper_<이름>` | 엔진 | 쓰러뜨린 정원 수호자(lisea·first·second·third·grandson·teacher) | 엔진 자동(`story_id`) | 맵 amber_garden 스폰·figures |
+| `bark_garden_vesperon_<동료>` | 엔진 | 대화 뒤 한마디를 이미 함 | 엔진 자동(after_talk) | 대화 `after` |
 | `knows_seven_bells` | 플래그 | 진실 11: 일곱 번의 종 | `lamplighter_bells` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_bells` |
 | `knows_wick` | 플래그 | 진실 11: 주인공 낙인 = 해의 심지 | `lamplighter_bells` | `calledan_threshold` 선택지<br>`vesperon_last` 선택지<br>퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_bells` |
 | `calledan_open` | 플래그 | 칼레단 성문 잠금(2026-12-22) — calledan 맵을 만들 때 조건을 뺀다 | (켜는 곳 없음) | `calledan_threshold` 선택지 |
