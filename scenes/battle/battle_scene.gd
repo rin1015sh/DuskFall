@@ -411,6 +411,7 @@ func _travel(to: String, spawn: String) -> void:
 	selected = party[0]
 	world["at_camp"] = RulesDB.get_entry("map", to).get("camp", false)  # BG3: 캠프에 와도 쉬지 않는다 — 캠프에서 긴 휴식 단추로(2026-12-11)
 	_refresh()
+	preload("res://scripts/rules/pacing.gd").announce(world)
 	flow._autosave()  # BG3: 지역을 옮기면·긴 휴식하면 자동 저장
 	if flow._use_fade():
 		fade.reveal(flow._area_name(to))

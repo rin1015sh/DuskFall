@@ -6,6 +6,7 @@ extends SceneTree
 ##   --gear: 레벨에 맞는 마법 물품을 끼운다(5~: 무기·갑옷·방패 +1, 11~: 보호의 망토, 13~: 무기 +2, 15~: 갑옷·방패 +2 — SRD 등급 기준 1차 가정).
 ## 파티·적 모두 단순 AI(scripts/ai/simple_ai.gd). 조우 난이도는 SRD 5.2.1 XP Budget per Character.
 
+## level = 통주행(tools/sim_story.gd — 다 돌아본 파티)에서 그 싸움에 실제로 들어선 레벨(2026-12-24 — 전에는 문서의 짐작이라 1~4 높았다)
 const ENCOUNTERS := {
 	"example_1": {"note": "룰북 9단계 예시 전투 1(1레벨, 고블린 전사 4)", "level": 1, "map": "test_arena",
 		"foes": [["goblin_warrior", "goblin_a"], ["goblin_warrior", "goblin_b"], ["goblin_warrior", "goblin_c"], ["goblin_warrior", "goblin_d"]]},
@@ -28,16 +29,16 @@ const ENCOUNTERS := {
 		"foes": [["adult_blue_dragon", "goblin_a"], ["iron_golem", "goblin_c"]]},
 	"tier3_l20": {"note": "3구간 시험(20레벨, 구덩이 악마 + 발로르)", "level": 20, "map": "test_arena",
 		"foes": [["pit_fiend", "goblin_a"], ["balor", "goblin_c"]]},
-	"av_farm": {"note": "잿개울 골짜기 ① 불탄 농가(1레벨, 늑대 2)", "level": 1, "map": "ashbrook_vale", "zone": "farm",
+	"av_farm": {"note": "잿개울 골짜기 ① 불탄 농가(1레벨, 늑대 2)", "level": 2, "map": "ashbrook_vale", "zone": "farm",
 		"party_at": [[50, 104], [51, 105], [50, 106], [52, 103]],
 		"foes": [["wolf", "farm_wolf_a"], ["wolf", "farm_wolf_c"]]},
-	"av_toll": {"note": "잿개울 골짜기 ② 다리 통행소(1레벨, 산적 3 — 대화 실패)", "level": 1, "map": "ashbrook_vale", "zone": "toll",
+	"av_toll": {"note": "잿개울 골짜기 ② 다리 통행소(1레벨, 산적 3 — 대화 실패)", "level": 2, "map": "ashbrook_vale", "zone": "toll",
 		"party_at": [[70, 88], [71, 89], [72, 88], [73, 89]],
 		"foes": [["bandit", "toll_boss"], ["bandit", "toll_bandit_a"], ["bandit", "toll_bandit_b"]]},
 	"av_hollow": {"note": "잿개울 골짜기 ③ 고블린 움푹 땅(2레벨, 고블린 두목 + 전사 + 능선 망꾼)", "level": 2, "map": "ashbrook_vale", "zone": "hollow",
 		"party_at": [[33, 62], [34, 63], [32, 63], [35, 62]],
 		"foes": [["goblin_boss", "hollow_boss"], ["goblin_warrior", "hollow_goblin_a"], ["goblin_warrior", "hollow_lookout"]]},
-	"av_tower": {"note": "잿개울 골짜기 ④ 감시탑 고원(3레벨, 산적 두목 + 산적)", "level": 3, "map": "ashbrook_vale", "zone": "tower",
+	"av_tower": {"note": "잿개울 골짜기 ④ 감시탑 고원(3레벨, 산적 두목 + 산적)", "level": 2, "map": "ashbrook_vale", "zone": "tower",
 		"party_at": [[64, 50], [65, 51], [63, 51], [66, 50]],
 		"foes": [["bandit_captain", "tower_captain"], ["bandit", "tower_bandit_a"]]},
 	"av_grove": {"note": "잿개울 골짜기 ⑤ 거미 숲(2레벨, 큰 거미 2)", "level": 2, "map": "ashbrook_vale", "zone": "grove",
@@ -56,24 +57,24 @@ const ENCOUNTERS := {
 	"vm_manor": {"note": "바르탄 영지 ① 장원 들킴(4레벨, 영지 경비 4 — 정문 안 마당)", "level": 4, "map": "vartan_march", "zone": "manor",
 		"party_at": [[67, 43], [68, 43], [66, 44], [69, 44]],
 		"foes": [["vartan_guard", "manor_guard_0"], ["vartan_guard", "manor_guard_1"], ["vartan_guard", "manor_guard_2"], ["vartan_guard", "manor_guard_5"]]},
-	"vm_tithe": {"note": "바르탄 영지 ② 헌납의 밤 정면(5레벨, 오드릭 + 경비 5 + 이렌(재망토 기사로 대신) + 수사 2)", "level": 5, "map": "vartan_march", "zone": "tithe_gate",
+	"vm_tithe": {"note": "바르탄 영지 ② 헌납의 밤 정면(4레벨, 오드릭 + 경비 4 + 이렌(재망토 기사로 대신) + 수사 1)", "level": 4, "map": "vartan_march", "zone": "tithe_gate",
 		"party_at": [[99, 93], [99, 95], [98, 94], [98, 96]],
 		"foes": [["odric_vartan", "odric"], ["vartan_guard", "tithe_guard_0"], ["vartan_guard", "tithe_guard_1"], ["vartan_guard", "tithe_guard_2"],
-			["vartan_guard", "tithe_guard_3"], ["vartan_guard", "tithe_guard_4"], ["ashcloak_knight", "iren"], ["priest_acolyte", "tithe_monk_0"], ["priest_acolyte", "tithe_monk_1"]]},
-	"vm_tithe_iren_gone": {"note": "바르탄 영지 ② 헌납의 밤 — 이렌 따로 설득(iren_withdrew) 뒤(5레벨, 오드릭 + 경비 5)", "level": 5, "map": "vartan_march", "zone": "tithe_gate",
+			["vartan_guard", "tithe_guard_3"], ["ashcloak_knight", "iren"], ["priest_acolyte", "tithe_monk_0"]]},
+	"vm_tithe_iren_gone": {"note": "바르탄 영지 ② 헌납의 밤 — 이렌 따로 설득(iren_withdrew) 뒤(4레벨, 오드릭 + 경비 4)", "level": 4, "map": "vartan_march", "zone": "tithe_gate",
 		"party_at": [[99, 93], [99, 95], [98, 94], [98, 96]],
 		"foes": [["odric_vartan", "odric"], ["vartan_guard", "tithe_guard_0"], ["vartan_guard", "tithe_guard_1"], ["vartan_guard", "tithe_guard_2"],
-			["vartan_guard", "tithe_guard_3"], ["vartan_guard", "tithe_guard_4"]]},
-	"vm_border_watch": {"note": "바르탄 영지 ③ 버려진 초소(5레벨, 호박 망령 3 — 등잔 꺼짐)", "level": 5, "map": "vartan_march", "zone": "border_watch",
+			["vartan_guard", "tithe_guard_3"]]},
+	"vm_border_watch": {"note": "바르탄 영지 ③ 버려진 초소(5레벨, 호박 망령 3 — 등잔 꺼짐)", "level": 4, "map": "vartan_march", "zone": "border_watch",
 		"party_at": [[137, 59], [138, 59], [136, 60], [139, 60]],
 		"foes": [["amber_wraith", "amber_wraith_0"], ["amber_wraith", "amber_wraith_1"], ["amber_wraith", "amber_wraith_2"]]},
-	"af_crater": {"note": "호박 평원 ① 떨어진 해 구덩이(6레벨, 호박 망령 4 — 그림자 칸, 조각 깨기 없이)", "level": 6, "map": "amber_fields", "zone": "crater",
+	"af_crater": {"note": "호박 평원 ① 떨어진 해 구덩이(6레벨, 호박 망령 4 — 그림자 칸, 조각 깨기 없이)", "level": 5, "map": "amber_fields", "zone": "crater",
 		"party_at": [[92, 56], [93, 57], [91, 57], [92, 58]],
 		"foes": [["amber_wraith", "crater_wraith_0"], ["amber_wraith", "crater_wraith_1"], ["amber_wraith", "crater_wraith_2"], ["amber_wraith", "crater_wraith_3"]]},
 	"af_wraiths_b": {"note": "호박 평원 ② 남동 들 그림자(6레벨, 호박 망령 4 + 와이번)", "level": 6, "map": "amber_fields", "zone": "field_wraiths_b",
 		"party_at": [[118, 100], [119, 101], [117, 101], [118, 102]],
 		"foes": [["amber_wraith", "field_wraith_b_0"], ["amber_wraith", "field_wraith_b_1"], ["amber_wraith", "field_wraith_b_2"], ["amber_wraith", "field_wraith_b_3"], ["wyvern", "field_wyvern"]]},
-	"af_ashcloak_camp": {"note": "호박 평원 ③ 재망토 야영지 적대(7레벨, 마로크 + 고참 기사 4 — 정면)", "level": 7, "map": "amber_fields", "zone": "ashcloak_camp",
+	"af_ashcloak_camp": {"note": "호박 평원 ③ 재망토 야영지 적대(7레벨, 마로크 + 고참 기사 4 — 정면)", "level": 6, "map": "amber_fields", "zone": "ashcloak_camp",
 		"party_at": [[80, 30], [81, 31], [79, 31], [80, 32]],
 		"foes": [["marok_els", "marok"], ["ashcloak_veteran", "ashcloak_camp_0"], ["ashcloak_veteran", "ashcloak_camp_1"], ["ashcloak_veteran", "ashcloak_camp_2"], ["ashcloak_veteran", "ashcloak_camp_3"]]},
 	"af_ashcloak_hunt": {"note": "호박 평원 ④ 협곡 복수조(6레벨, 고참 기사 5)", "level": 6, "map": "amber_fields", "zone": "ashcloak_hunt",
@@ -82,16 +83,16 @@ const ENCOUNTERS := {
 	"af_debt": {"note": "호박 평원 ⑤ 빚 매복(6레벨, 페넬(사제) + 수사 2 + 경비 2)", "level": 6, "map": "amber_fields", "zone": "debt_ambush",
 		"party_at": [[38, 91], [38, 93], [37, 92], [37, 94]],
 		"foes": [["priest", "fenel"], ["priest_acolyte", "debt_0"], ["priest_acolyte", "debt_1"], ["vartan_guard", "debt_2"], ["vartan_guard", "debt_3"]]},
-	"af_lamps": {"note": "호박 평원 ⑥ 꺼진 등불 길(7레벨, 늘어진 그림자 5 — 가로등 켜지 않고 정면)", "level": 7, "map": "amber_fields", "zone": "lamps",
+	"af_lamps": {"note": "호박 평원 ⑥ 꺼진 등불 길(7레벨, 늘어진 그림자 5 — 가로등 켜지 않고 정면)", "level": 6, "map": "amber_fields", "zone": "lamps",
 		"party_at": [[102, 73], [102, 74], [101, 73], [101, 74]],
 		"foes": [["long_shadow", "lamp_shade_0"], ["long_shadow", "lamp_shade_1"], ["long_shadow", "lamp_shade_2"], ["long_shadow", "lamp_shade_3"], ["long_shadow", "lamp_shade_4"]]},
-	"af_royal_house": {"note": "호박 평원 ⑦ 왕도 매복 — 저녁의 집 복수(8레벨, 황혼 물든 마법사 3 + 사제 1 + 수사 1)", "level": 8, "map": "amber_fields", "zone": "royal_road",
+	"af_royal_house": {"note": "호박 평원 ⑦ 왕도 매복 — 저녁의 집 복수(8레벨, 황혼 물든 마법사 3 + 사제 1 + 수사 1)", "level": 6, "map": "amber_fields", "zone": "royal_road",
 		"party_at": [[121, 76], [121, 77], [120, 76], [120, 77]],
 		"foes": [["dusk_mage", "rr_house_0"], ["dusk_mage", "rr_house_1"], ["dusk_mage", "rr_house_2"], ["priest", "rr_house_3"], ["priest_acolyte", "rr_house_4"]]},
-	"af_royal_ashcloak": {"note": "호박 평원 ⑧ 왕도 매복 — 재망토 복수조(8레벨, 재망토 기사 6)", "level": 8, "map": "amber_fields", "zone": "royal_road",
+	"af_royal_ashcloak": {"note": "호박 평원 ⑧ 왕도 매복 — 재망토 복수조(8레벨, 재망토 기사 6)", "level": 6, "map": "amber_fields", "zone": "royal_road",
 		"party_at": [[121, 76], [121, 77], [120, 76], [120, 77]],
 		"foes": [["ashcloak_veteran", "rr_ashcloak_0"], ["ashcloak_veteran", "rr_ashcloak_1"], ["ashcloak_veteran", "rr_ashcloak_2"], ["ashcloak_veteran", "rr_ashcloak_3"], ["ashcloak_veteran", "rr_ashcloak_4"], ["ashcloak_veteran", "rr_ashcloak_5"]]},
-	"af_royal_hounds": {"note": "호박 평원 ⑨ 왕도 매복 — 황혼 사냥개 3(8레벨)", "level": 8, "map": "amber_fields", "zone": "royal_road",
+	"af_royal_hounds": {"note": "호박 평원 ⑨ 왕도 매복 — 황혼 사냥개 3(8레벨)", "level": 6, "map": "amber_fields", "zone": "royal_road",
 		"party_at": [[121, 76], [121, 77], [120, 76], [120, 77]],
 		"foes": [["dusk_hound", "rr_hound_0"], ["dusk_hound", "rr_hound_1"], ["dusk_hound", "rr_hound_2"]]},
 	"ob_stacks": {"note": "옛 천문관 ① 서고(7레벨, 황혼 물든 마법사 3)", "level": 7, "map": "old_observatory", "zone": "stacks",
@@ -228,6 +229,7 @@ func _process(_d: float) -> bool:
 		for eid: String in root.get_node("RulesDB").ids("encounter"):
 			root.get_node("RulesDB").get_entry("encounter", eid)["elite"] = elite_for(p)
 	_line = args.has("line")
+	_under = int(args.get("under", "0"))  # --under=<n>: 곁길을 건너뛴 파티(조우 레벨보다 n 낮게)
 	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
 	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else ENCOUNTERS.keys()
 	var cap: int = int(JSON.parse_string(FileAccess.get_file_as_string("res://data/rules/progression.json"))["level_cap"])
@@ -271,13 +273,15 @@ static func elite_for(p: float) -> Dictionary:
 
 
 var _log := false
+var _under := 0
 ## --player: 파티를 사람처럼 두는 모형(tools/player_model.gd)이 둔다 · --line: 조우마다 한 줄(tools/sim_curve.sh가 표로 모음)
 var _player := false
 var _line := false
 
 
 func report(id: String, runs: int, swap: String = "") -> void:
-	var enc: Dictionary = ENCOUNTERS[id]
+	var enc: Dictionary = ENCOUNTERS[id].duplicate()
+	enc["level"] = maxi(1, int(enc["level"]) - _under)
 	var Dice: Node = root.get_node("Dice")
 	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0, "hz": 0, "hz_party": 0, "hz_foes": 0}
 	var xp := 0

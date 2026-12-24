@@ -1,0 +1,18 @@
+{
+  "schema": "pacing_v1",
+  "note_ko": "성장 곡선(2026-12-24, scripts/rules/pacing.gd). level = 이야기 문서가 정한 들어설 때 레벨(다 돌아본 파티), floor = 이야기만 따라온 파티도 이 맵에 처음 들어설 때 채워 주는 최소 레벨, xp_rate = 이 맵에서 받는 모든 경험치의 배율. 재는 도구 tools/sim_story.gd.",
+  "maps": [
+    {"id": "fallen_watch", "level": 1, "floor": 1, "xp_rate": 1.2, "source": "original"},
+    {"id": "ashbrook_vale", "level": 2, "floor": 2, "xp_rate": 1.3, "source": "original"},
+    {"id": "ember_road", "level": 3, "floor": 3, "xp_rate": 4.2, "source": "original"},
+    {"id": "vartan_march", "level": 4, "floor": 4, "xp_rate": 4.8, "source": "original"},
+    {"id": "amber_fields", "level": 5, "floor": 5, "xp_rate": 1.8, "source": "original"},
+    {"id": "house_of_evening", "level": 6, "floor": 5, "xp_rate": 4.5, "source": "original"},
+    {"id": "old_observatory", "level": 7, "floor": 6, "xp_rate": 3.5, "source": "original"},
+    {"id": "seventh_gate", "level": 7, "floor": 6, "xp_rate": 2.5, "source": "original"},
+    {"id": "olune_sanctum", "level": 8, "floor": 7, "xp_rate": 2.0, "source": "original"},
+    {"id": "amber_garden", "level": 8, "floor": 7, "xp_rate": 4.0, "source": "original"},
+    {"id": "calledan", "level": 9, "floor": 8, "xp_rate": 2.0, "source": "original"},
+    {"id": "gnomon", "level": 10, "floor": 9, "xp_rate": 5.0, "source": "original"}
+  ]
+}

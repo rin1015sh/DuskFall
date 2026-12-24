@@ -1,0 +1,25 @@
+{
+  "$comment": "성장 곡선 스키마(scripts/rules/pacing.gd).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "maps"],
+  "properties": {
+    "schema": {"const": "pacing_v1"},
+    "note_ko": {"type": "string"},
+    "maps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level", "floor", "xp_rate", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "level": {"type": "integer", "minimum": 1, "maximum": 12},
+          "floor": {"type": "integer", "minimum": 1, "maximum": 12},
+          "xp_rate": {"type": "number", "minimum": 0.1},
+          "source": {"type": "string"}
+        }
+      }
+    }
+  }
+}

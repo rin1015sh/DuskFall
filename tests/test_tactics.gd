@@ -80,17 +80,17 @@ func test_ranged_takes_high_ground_and_drinks() -> void:
 
 
 func test_searching_enemy_walks_to_last_position() -> void:
-	var w := make_world([".........."])
+	var w := make_world([".".repeat(40)])
 	var p := make_creature({"team": "party"})
 	var o := _foe()
 	w["grid"].place(p, Vector2i(0, 0))
-	w["grid"].place(o, Vector2i(9, 0))
+	w["grid"].place(o, Vector2i(30, 0))  # 파티가 보이지 않는 거리(보이면 구역 밖이라도 전투가 열린다 — 2026-12-24)
 	var ex: Node = own(ExplorationScript.new().setup(w, [p]))
-	o.awareness[p] = {"state": "searching", "last": Vector2i(2, 0)}
+	o.awareness[p] = {"state": "searching", "last": Vector2i(20, 0)}
 	o.facing = Vector2i(1, 0)
 	p.sneaking = true
 	ex.tick()
-	assert_eq(w["grid"].cell_of(o), Vector2i(6, 0), "마지막 위치 쪽으로 3칸")
+	assert_eq(w["grid"].cell_of(o), Vector2i(27, 0), "마지막 위치 쪽으로 3칸")
 
 
 func test_enemies_never_shove() -> void:

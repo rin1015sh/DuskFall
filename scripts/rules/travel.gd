@@ -78,6 +78,7 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 		c.awareness.clear()
 		grid.place(c, cell, 1)
 	w["party"] = party
+	preload("res://scripts/rules/pacing.gd").arrive(w)  # 곁길을 건너뛴 파티의 최소 레벨
 	SpellRestore.unpack(w, party, packed)
 	b["party"] = party
 	b["foes"] = b["foes"]

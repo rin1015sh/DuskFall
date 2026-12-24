@@ -24,8 +24,7 @@
     },
     {"id": "av_tower", "map": "ashbrook_vale", "zone": "tower", "source": "original",
       "waves": [
-        {"caller": "tower_captain", "foes": [{"cell": [72, 38], "monster": "bandit"}, {"cell": [74, 38], "monster": "bandit"}], "min": "normal", "round": 2, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "Bandits burst out of the tower", "ko": "탑 안에서 산적들이 뛰어나온다"}},
-        {"caller": "tower_captain", "foes": [{"cell": [78, 38], "monster": "bandit"}, {"cell": [76, 38], "monster": "bandit"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "The patrol returns", "ko": "순찰 나갔던 산적들이 돌아온다"}}
+        {"caller": "tower_captain", "foes": [{"cell": [72, 38], "monster": "bandit"}], "min": "normal", "round": 2, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "Bandits burst out of the tower", "ko": "탑 안에서 산적들이 뛰어나온다"}}
       ],
       "spoils": [{"item": "longsword_plus_1", "on": "tower_captain"}]
     },
@@ -60,20 +59,16 @@
       ],
       "spoils": [{"item": "sentinel_shield", "on": "manor_guard_5"}]
     },
-    {"id": "vm_tithe", "map": "vartan_march", "zone": "tithe_gate", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original",
-      "waves": [
-        {"caller": "tithe_guard_0", "foes": [{"cell": [110, 83], "monster": "vartan_guard"}, {"cell": [107, 82], "monster": "vartan_guard"}], "min": "normal", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Two guards come out through the gate", "ko": "성문 안에서 경비 둘이 나온다"}},
-        {"caller": "tithe_guard_0", "foes": [{"cell": [105, 82], "monster": "vartan_guard"}, {"cell": [103, 82], "monster": "vartan_guard"}], "min": "hard", "round": 4, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Guards descend from the wall", "ko": "성벽 위의 경비가 내려온다"}}
-      ],
+    {"id": "vm_tithe", "map": "vartan_march", "zone": "tithe_gate", "source": "original",
       "spoils": [{"item": "gauntlets_of_creeping_shade", "on": "tithe_guard_0"}]
     },
-    {"id": "vm_border_watch", "map": "vartan_march", "zone": "border_watch", "elite": {"hp": 1.5, "dmg": 1.95, "hit": 2}, "source": "original",
+    {"id": "vm_border_watch", "map": "vartan_march", "zone": "border_watch", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original",
       "waves": [
         {"foes": [{"cell": [145, 48], "monster": "amber_wraith"}, {"cell": [148, 48], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths walk in from outside the post", "ko": "초소 밖에서 망령이 걸어 들어온다"}},
         {"foes": [{"cell": [128, 48], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Another wraith approaches", "ko": "망령이 또 하나 걸어온다"}}
       ]
     },
-    {"id": "af_crater", "map": "amber_fields", "zone": "crater", "elite": {"hp": 1.5, "dmg": 1.95, "hit": 2}, "source": "original",
+    {"id": "af_crater", "map": "amber_fields", "zone": "crater", "elite": {"hp": 1.35, "dmg": 1.7, "hit": 1}, "source": "original",
       "waves": [
         {"foes": [{"cell": [100, 45], "monster": "amber_wraith"}, {"cell": [104, 52], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths come down the crater slope", "ko": "구덩이 비탈로 망령이 내려온다"}},
         {"foes": [{"cell": [104, 54], "monster": "amber_wraith"}, {"cell": [98, 45], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "More wraiths descend", "ko": "망령이 더 내려온다"}}
@@ -84,10 +79,7 @@
         {"foes": [{"cell": [128, 113], "monster": "amber_wraith"}, {"cell": [121, 113], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths step out of the frozen wheat", "ko": "굳은 밀 사이에서 망령이 걸어 나온다"}}
       ]
     },
-    {"id": "af_ashcloak_camp", "map": "amber_fields", "zone": "ashcloak_camp", "elite": {"hp": 1.1, "dmg": 1.2, "hit": 0}, "source": "original",
-      "waves": [
-        {"caller": "ashcloak_camp_0", "foes": [{"cell": [72, 19], "monster": "ashcloak_veteran"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "A sentry returns to camp", "ko": "초병이 야영지로 돌아온다"}}
-      ],
+    {"id": "af_ashcloak_camp", "map": "amber_fields", "zone": "ashcloak_camp", "source": "original",
       "spoils": [{"item": "ashrider_longbow", "on": "ashcloak_camp_0"}]
     },
     {"id": "af_ashcloak_hunt", "map": "amber_fields", "zone": "ashcloak_hunt", "elite": {"hp": 1.05, "dmg": 1.1, "hit": 0}, "source": "original",
@@ -103,17 +95,16 @@
       ],
       "spoils": [{"item": "amulet_of_mending_words", "on": "fenel"}]
     },
-    {"id": "af_lamps", "map": "amber_fields", "zone": "lamps", "elite": {"hp": 1.65, "dmg": 2.3, "hit": 3}, "source": "original",
+    {"id": "af_lamps", "map": "amber_fields", "zone": "lamps", "elite": {"hp": 1.5, "dmg": 1.95, "hit": 2}, "source": "original",
       "waves": [
         {"foes": [{"cell": [113, 83], "monster": "long_shadow"}, {"cell": [113, 70], "monster": "long_shadow"}, {"cell": [113, 68], "monster": "long_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "A shadow falls from every dead lamp", "ko": "꺼진 등불마다 그림자가 하나씩 떨어진다"}},
         {"foes": [{"cell": [113, 81], "monster": "deep_shadow"}], "min": "hard", "round": 3, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "The shadows thicken into one", "ko": "그림자들이 하나로 짙어진다"}}
       ]
     },
-    {"id": "af_royal_road", "map": "amber_fields", "zone": "royal_road", "elite": {"hp": 1.25, "dmg": 1.55, "hit": 1}, "source": "original",
+    {"id": "af_royal_road", "map": "amber_fields", "zone": "royal_road", "source": "original",
       "waves": [
         {"caller": "rr_house_0", "foes": [{"cell": [132, 69], "monster": "dusk_mage"}, {"cell": [132, 86], "monster": "priest_acolyte"}], "min": "normal", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "More from the House of Evening crest the hill", "ko": "저녁의 집 사람들이 언덕을 넘어온다"}},
-        {"foes": [{"cell": [132, 71], "monster": "dusk_hound"}], "min": "normal", "present": "rr_hound_0", "round": 3, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "Another hound picks up the scent", "ko": "사냥개가 한 마리 더 냄새를 찾아온다"}},
-        {"caller": "rr_ashcloak_0", "foes": [{"cell": [132, 84], "monster": "ashcloak_veteran"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "An Ashcloak knight closes in behind", "ko": "재망토 기사가 뒤를 막는다"}}
+        {"foes": [{"cell": [132, 71], "monster": "dusk_hound"}], "min": "normal", "present": "rr_hound_0", "round": 3, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "Another hound picks up the scent", "ko": "사냥개가 한 마리 더 냄새를 찾아온다"}}
       ],
       "spoils": [{"item": "robe_of_keen_focus", "on": "rr_house_0"}, {"item": "sidestep_shoes", "on": "rr_ashcloak_0"}]
     },

@@ -433,16 +433,6 @@
    "when": ["!iren_withdrew", "!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"]
   },
   {
-   "id": "tithe_monk_1",
-   "cell": [113, 97],
-   "monster": "priest_acolyte",
-   "team": "neutral",
-   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"},
-   "faction": "vartan",
-   "facing": [-1, 0],
-   "when": ["!iren_withdrew", "!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"]
-  },
-  {
    "id": "tithe_guard_0",
    "cell": [105, 90],
    "monster": "vartan_guard",
@@ -472,15 +462,6 @@
   {
    "id": "tithe_guard_3",
    "cell": [111, 100],
-   "monster": "vartan_guard",
-   "team": "neutral",
-   "faction": "vartan",
-   "facing": [-1, 0],
-   "when": ["!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"]
-  },
-  {
-   "id": "tithe_guard_4",
-   "cell": [116, 94],
    "monster": "vartan_guard",
    "team": "neutral",
    "faction": "vartan",
