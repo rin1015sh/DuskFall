@@ -1,0 +1,7 @@
+{
+ "schema": "shop_v1",
+ "note_ko": "종골 말뚝마을 가게",
+ "shops": [
+  {"id": "shop_stilts", "name": {"ko": "레나의 베틀 가게", "en": "Renna's Loom"}, "source": "original", "stock": [{"item": "potion_of_healing", "count": 3}, {"item": "white_bread", "count": 4}, {"item": "supply_pack", "count": 1}, {"item": "bell_dust", "count": 2}, {"item": "thieves_tools", "count": 1}, {"item": "holy_water", "count": 1}, {"item": "oil_flask", "count": 2}], "gold": 260, "magic": {"count": 3, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"]}}}
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "dialogue_v1",
+ "id": "db_pim",
+ "note_ko": "뱃사공 아이(열두 살). 2막 하루장터·3막에 다시 나온다. 숨은 길 둘을 알려 준다.",
+ "speaker": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "열두어 살쯤 된 아이가 부두에 매달려 물속을 들여다본다. 「들려요? 한 번씩 칠 때 간격이 똑같아요. 사람이 치는 거예요.」", "en": "A child of about twelve hangs over the pier, staring into the water. \"Hear that? The gaps between are always the same. A person's ringing it.\""}, "options": [{"text": {"ko": "「누가 친다고 생각해?」", "en": "\"Who do you think it is?\""}, "goto": "who"}, {"text": {"ko": "「아래로 내려가는 길이 있니?」", "en": "\"Is there a way down?\""}, "goto": "way"}, {"text": {"ko": "「인양꾼들은 어떤 사람들이야?」", "en": "\"What are the salvagers like?\""}, "goto": "lasko"}, {"text": {"ko": "「조심해.」", "en": "\"Be careful.\""}, "goto": "bye"}]},
+  {"id": "who", "text": {"ko": "「하겐 할아버지요. 나는 못 봤는데 다들 그래요. 추를 떼러 내려갔다고. 떼러 간 사람이 왜 치겠어요? 못 떼서 그러는 거예요. 아직도 하고 있는 거예요.」", "en": "\"Old Hagen. I never met him, but everyone says he went down to pull the clapper out. So why would he be ringing it? Because he never got it out. He's still trying.\""}, "options": [{"text": {"ko": "「그럴지도 모르겠구나.」", "en": "\"You may be right.\""}, "goto": "greet2", "effects": [{"type": "set_flag", "flag": "db_bell_heard"}]}]},
+  {"id": "way", "text": {"ko": "「비밀인데요. 북서쪽 벼랑 위에 옛날 채석장이 있어요. 거기 돌 고리에 내가 밧줄을 매 놨어요. 종루까지 가요. 꼭대기에서 치면 아래서 대답해요. …대답만 하는 건 아니지만.」", "en": "\"It's a secret. There's an old quarry on the cliff to the northwest. I tied a rope to the stone ring up there, and it goes all the way to the belfry. If you ring from the top, they answer from below. ...They don't only answer, though.\""}, "options": [{"text": {"ko": "「부두에서 공방으로 가는 밧줄은?」", "en": "\"And the rope from the pier to the foundry?\""}, "goto": "greet2", "effects": [{"type": "set_flag", "flag": "db_pim_rope"}]}, {"text": {"ko": "「위험한 짓이야.」", "en": "\"That's dangerous.\""}, "goto": "greet2", "effects": [{"type": "set_flag", "flag": "db_pim_rope"}]}]},
+  {"id": "lasko", "text": {"ko": "「라스코는 나쁜 사람 아니에요. 화난 사람이에요. 아버지가 도둑이라고 여기서 쫓겨났거든요. 수문 손잡이 가져간 것도 그래서예요. 물 빠지면 다 볼 거 아니냐고. 근데 막상 겁나서 못 돌려요. 궤짝에 넣어 놨어요. 그물 밑에.」", "en": "\"Lasko isn't bad, just angry. They threw his father out of here for a thief. That's why he took the crank. He says once the water's gone everyone will see. But he's too scared to turn it himself. It's in his locker. Under the nets.\""}, "options": [{"text": {"ko": "「고맙다. 큰 도움이 됐어.」", "en": "\"Thanks. That helps a lot.\""}, "goto": "greet2", "effects": [{"type": "set_flag", "flag": "db_salvage_known"}]}]},
+  {"id": "greet2", "text": {"ko": "핌은 발끝으로 물을 톡 찬다. 파문이 종소리 난 데로 간다.", "en": "Pim flicks the water with a toe. The ripple travels toward the place where the bell sounded."}, "options": [{"text": {"ko": "「누가 친다고 생각해?」", "en": "\"Who do you think is ringing it?\""}, "requires": ["!db_bell_heard"], "goto": "who"}, {"text": {"ko": "「아래로 내려가는 길이 있니?」", "en": "\"Is there a way down?\""}, "goto": "way"}, {"text": {"ko": "「인양꾼들은 어떤 사람들이야?」", "en": "\"What are the salvagers like?\""}, "goto": "lasko"}, {"text": {"ko": "「또 올게.」", "en": "\"I'll be back.\""}, "goto": "bye"}]},
+  {"id": "bye", "text": {"ko": "「물 빠지면 나도 부르세요. 노는 내가 잘 저어요.」", "en": "\"Call me when the water's gone. I'm good with an oar.\""}, "end": true}
+ ],
+ "source": "original"
+}

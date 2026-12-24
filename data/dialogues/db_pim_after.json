@@ -1,0 +1,13 @@
+{
+ "schema": "dialogue_v1",
+ "id": "db_pim_after",
+ "note_ko": "핌은 2막 하루장터로 간다(db_pim_leaves).",
+ "speaker": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
+ "attitude": "friendly",
+ "start": "a",
+ "nodes": [
+  {"id": "a", "text": {"ko": "「나 떠나요. 물이 없으니까 뱃사공도 없잖아요. 동쪽에 시간을 파는 장이 있대요. 거긴 심부름꾼이 필요하대요.」 핌이 노를 내민다. 「이건 마을에 두고 갈 거예요. 돌아올 거니까.」", "en": "\"I'm leaving. No water, no ferrier. They say there's a market to the east that sells time. They need runners.\" Pim holds up the oar. \"I'm leaving this here. Because I'm coming back.\""}, "options": [{"text": {"ko": "「길 조심해.」", "en": "\"Mind the road.\""}, "goto": "b"}, {"text": {"ko": "「거긴 위험한 곳이야.」", "en": "\"That's a dangerous place.\""}, "goto": "b"}]},
+  {"id": "b", "text": {"ko": "「쉰둘까지 셀 줄 알잖아요. 웬만한 건 다 셀 수 있어요.」", "en": "\"I can count to fifty-two. I can count most things.\""}, "options": [{"text": {"ko": "손을 흔든다.", "en": "Wave."}, "effects": [{"type": "set_flag", "flag": "db_pim_leaves"}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

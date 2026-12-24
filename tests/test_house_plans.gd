@@ -96,6 +96,7 @@ func test_all_rooms_reachable() -> void:
 			if str(f.get("surface", "")) == "none":  # 장치로 잇는 다리 틈은 이었다고 치고
 				for c: Array in f["cells"]:
 					g.set_flag(Vector2i(int(c[0]), int(c[1])), "impassable", false)
+		preload("res://scripts/rules/floods.gd").open_all(g, true)  # 물이 빠져야 들어가는 집(종골)
 		var link := {}
 		for l: Dictionary in m["links"]:
 			link[Vector2i(l["a"][0], l["a"][1])] = Vector2i(l["b"][0], l["b"][1])

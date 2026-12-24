@@ -1,0 +1,15 @@
+{
+ "schema": "dialogue_v1",
+ "id": "db_arrive",
+ "note_ko": "말뚝마을에 들어서면 한 번 — 의뢰 없이도 퀘스트가 시작된다(발견).",
+ "speaker": {"ko": "종골 말뚝마을", "en": "Bellhollow"},
+ "attitude": "indifferent",
+ "start": "start",
+ "on_enter": {"map": "drowned_bells", "zone": "stilts", "requires": ["!db_hagen_done"]},
+ "after": [{"who": "bruna", "text": {"ko": "「저건 하루 닫는 종이에요. 물속에서도 치는구나.」", "en": "\"That's the bell that closes the day. It rings even down there.\""}}, {"who": "torvan", "text": {"ko": "「쉰둘이라. 세는 사람이 있으면, 묻은 사람도 있는 법이지.」", "en": "\"Fifty-two. Where someone's counting, someone did the burying.\""}}],
+ "nodes": [
+  {"id": "start", "text": {"ko": "물 위에 말뚝을 박고 지은 마을이다. 사람들은 문을 닫고 등불을 켰다. 해는 기운 채 그대로인데, 다들 밤인 것처럼 군다.", "en": "A village on stilts above the water. The doors are shut and the lamps are lit. The sun hangs low where it always hangs, yet everyone behaves as if it were night."}, "options": [{"text": {"ko": "귀를 기울인다.", "en": "Listen."}, "goto": "bell"}]},
+  {"id": "bell", "text": {"ko": "물 밑에서 종이 울린다. 한 번. 물결이 부두 쪽으로 밀려온다. 빨래를 걷던 사람이 손을 멈추고 수를 센다. 「쉰둘.」 그러고는 다시 빨래를 걷는다.", "en": "A bell rings beneath the water. Once. The ripples roll in toward the pier. A villager taking down the washing stops and counts under their breath. \"Fifty-two.\" Then they go back to the washing."}, "options": [{"text": {"ko": "물 밑을 살펴보기로 한다.", "en": "Decide to look into what lies below."}, "effects": [{"type": "set_flag", "flag": "db_bell_heard"}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

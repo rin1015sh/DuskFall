@@ -6,6 +6,7 @@ extends RefCounted
 ##     {"flag": "<이름>", "do": "toggle"|"on"|"off"} — 세계 플래그(world["flags"] — 대화·퀘스트 조건이 읽는다)
 ##     {"count": "<세는 id>", "need": N, "flag": "<이름>"} — 같은 id를 단 장치가 켜진 수를 센다(world["counters"] — 맵 상태로 저장).
 ##       N개가 함께 켜지면 flag를 켠다(한 번 켜지면 남는다 — 거울 넷·가로등 일곱, 2026-12-16 M9). 장치 하나는 한 번만 센다(껐다 켜도).
+##     {"sequence": id, "step": k, "of": n, "flag", "wrong": [연결…]} — 차례대로 눌러야 켜지는 깃발(sequences.gd, 2026-12-24)
 ##     {"surface"|"roll"|"collapse": …} — 쏟기·굴러가는 바위·무너지는 바닥(contraptions.gd, 켜질 때만)
 ##     {"vanish": "<몬스터 id>"} — 켜질 때, 장치에서 가장 가까운 그 종류의 적 하나가 사라진다(가로등 → 늘어진 그림자, 2026-12-23).
 ##       "note" {ko, en} = 알림 글(없으면 "빛에 사라졌다" — 종소리에 눕는 사제들). 물리친 것으로 친다(경험치 — retreat.gd와 같은 길). 장치마다 하나라 그 적보다 장치가 적으면 남은 적은 싸운다.
@@ -33,6 +34,8 @@ static func apply_links(world: Dictionary, links: Array, on: bool, src: String =
 
 static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: String = "", at: Vector2i = Vector2i(-1, -1)) -> String:
 	var mode := str(link.get("do", "toggle"))
+	if link.has("sequence"):
+		return load("res://scripts/rules/sequences.gd").press(world, link, src, at)  # 차례 맞추기(2026-12-24)
 	if link.has("count"):
 		return _count(world, link, on, src)
 	if link.has("pacify"):
@@ -81,11 +84,13 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 			world["flags"] = {}
 		var f := str(link["flag"])
 		var set_on: bool = on if mode == "toggle" else mode != "off"
+		if set_on == world["flags"].has(f):
+			return ""
 		if set_on:
 			world["flags"][f] = true
 		else:
 			world["flags"].erase(f)
-		load("res://scripts/rules/floods.gd").update(world)
+		load("res://scripts/rules/quests.gd").apply_flags(world)  # 물·인물·자물쇠가 바로 따라온다(대화 깃발과 같게 — 2026-12-24)
 	return ""
 
 

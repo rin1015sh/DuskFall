@@ -13,6 +13,7 @@
     {"id": "olune_sanctum", "level": 8, "floor": 7, "xp_rate": 2.0, "source": "original"},
     {"id": "amber_garden", "level": 8, "floor": 7, "xp_rate": 4.0, "source": "original"},
     {"id": "calledan", "level": 9, "floor": 8, "xp_rate": 2.0, "source": "original"},
-    {"id": "gnomon", "level": 10, "floor": 9, "xp_rate": 5.0, "source": "original"}
+    {"id": "gnomon", "level": 10, "floor": 9, "xp_rate": 5.0, "source": "original"},
+    {"id": "drowned_bells", "level": 3, "floor": 3, "xp_rate": 1.0, "source": "original"}
   ]
 }

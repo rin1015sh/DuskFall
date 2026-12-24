@@ -175,3 +175,11 @@
 - AI 몰아치기·쓰러진 상대 노리기: `scripts/ai/tactics.gd` focus_bonus·finish_target — 값은 난이도 표.
 - 성장 곡선: `data/rules/pacing.json`(맵마다 경험치 배율·최소 레벨)을 `scripts/rules/pacing.gd`가 읽는다. 배율은 Progression.award 한 곳에서만 곱하고(디버그 제외), 최소 레벨은 Travel.enter가 처음 들어설 때 채운다.
 - 사격 자리: 걸어서 닿지 않는 상대에게는 `scripts/ai/shoot_spot.gd`가 쏠 수 있는 칸을 고른다.
+
+## 월드 확장 장치·도구 (2026-12-24 — docs/content_expansion/DESIGN.md)
+- 버티기 `scripts/rules/hold_out.gd`: 맵 `holds` [{zone, rounds, faction?, when?, set, sign, text}]. TurnManager가 전투 시작·라운드 시작·끝에 부른다.
+- 차례 맞추기 `scripts/rules/sequences.gd`: 장치 연결 `{"sequence", "step", "of", "flag", "wrong"}`. 어디까지 눌렀는지는 world["counters"]에 저장.
+- `devices.gd`의 깃발 연결은 깃발이 바뀔 때만 `Quests.apply_flags`를 부른다(물 → 인물 → 자물쇠 차례. 잠긴 칸에는 인물이 설 수 없어 물이 먼저).
+- 지역 데이터는 `data/content/regions/<지역>_<items|quests|encounters|shops>.json`. 손으로 고치지 않고 `tools/maps/<지역>.py`(맵)·`<지역>_story.py`(콘텐츠)로 다시 굽는다. 글틀은 `content.py`, 맵 틀은 `region.py`.
+- 시험 틀 `tests/region_case.gd`(대화를 실제 선택지로 걷기·저장 왕복), 공통 점검 `tests/test_region_content.gd`(닿는 자리·켜는 곳 없는 깃발·얻는 곳 없는 물건·끝이 둘 이상인 퀘스트). 새 지역은 `REGIONS`에 이름만 더한다.
+- 시뮬 조우는 `tools/sim_regions.json`(`flags` = 켜 둘 깃발).

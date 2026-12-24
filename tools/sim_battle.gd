@@ -177,6 +177,8 @@ const ENCOUNTERS := {
 		"foes": [["goblin_warrior", "hill_archer_a"], ["goblin_warrior", "hill_archer_b"], ["goblin_warrior", "mound_goblin"],
 			["goblin_boss", "cave_guard"], ["goblin_warrior", "path_goblin"]]},
 }
+
+var _encs: Dictionary = ENCOUNTERS.merged(JSON.parse_string(FileAccess.get_file_as_string("res://tools/sim_regions.json"))["encounters"])  # + 월드 확장 지역
 ## SRD XP Budget per Character(낮음·보통·높음)
 const BUDGET := {1: [50, 75, 100], 2: [100, 150, 200], 3: [150, 225, 400], 4: [250, 375, 500], 5: [500, 750, 1100],
 	6: [600, 1000, 1400], 7: [750, 1300, 1700], 8: [1000, 1700, 2100], 9: [1300, 2000, 2600], 10: [1600, 2300, 3100],
@@ -231,12 +233,12 @@ func _process(_d: float) -> bool:
 	_line = args.has("line")
 	_under = int(args.get("under", "0"))  # --under=<n>: 곁길을 건너뛴 파티(조우 레벨보다 n 낮게)
 	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
-	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else ENCOUNTERS.keys()
+	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else _encs.keys()
 	var cap: int = int(JSON.parse_string(FileAccess.get_file_as_string("res://data/rules/progression.json"))["level_cap"])
 	for id: String in ids:
-		if int(ENCOUNTERS[id]["level"]) > cap:
+		if int(_encs[id]["level"]) > cap:
 			# 레벨 상한(progression.json level_cap)을 넘는 조우는 캐릭터를 만들 수 없다 — 상한을 올리면 다시 돈다
-			print("== %s: 레벨 %d > 상한 %d — 건너뜀" % [id, int(ENCOUNTERS[id]["level"]), cap])
+			print("== %s: 레벨 %d > 상한 %d — 건너뜀" % [id, int(_encs[id]["level"]), cap])
 			continue
 		if args.has("classes"):
 			class_table(id, int(args.get("runs", "100")))
@@ -248,7 +250,7 @@ func _process(_d: float) -> bool:
 
 ## 모든 클래스를 하나씩 바꿔 넣어 비교한다.
 func class_table(id: String, runs: int) -> void:
-	var enc: Dictionary = ENCOUNTERS[id]
+	var enc: Dictionary = _encs[id]
 	print("== %s: %s — 클래스 비교(%d회씩)" % [id, enc["note"], runs])
 	print("   | 클래스 | 바꾼 자리 | 승률 | 라운드 | 파티 쓰러짐 | 사망 | 그 캐릭터 피해/전투 | 그 캐릭터 쓰러짐 |")
 	for cid: String in root.get_node("RulesDB").ids("class"):
@@ -280,7 +282,7 @@ var _line := false
 
 
 func report(id: String, runs: int, swap: String = "") -> void:
-	var enc: Dictionary = ENCOUNTERS[id].duplicate()
+	var enc: Dictionary = _encs[id].duplicate()
 	enc["level"] = maxi(1, int(enc["level"]) - _under)
 	var Dice: Node = root.get_node("Dice")
 	var stats := {"wins": 0, "rounds": 0, "downs": 0, "deaths": 0, "slots": 0, "potions": 0, "hz": 0, "hz_party": 0, "hz_foes": 0}
@@ -363,6 +365,11 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		spawns[str(f.name)] = grid.cell_of(f)
 		grid.remove(f)
 		f.free()
+	if enc.has("flags"):  # 깃발이 서야 열리는 싸움터(물 빠진 마을 — 월드 확장 지역)
+		w["flags"] = {}
+		for f2: String in enc["flags"]:
+			w["flags"][f2] = true
+		load("res://scripts/rules/floods.gd").update(w)
 	var swapped: Node = null
 	var slot_class := ""
 	if swap != "":

@@ -222,6 +222,7 @@ func test_every_enemy_stands_in_a_combat_zone() -> void:
 		# 정원 석상은 잠든 동안 같은 칸의 그림(figures)이 길을 막는다 — 깨어난 뒤로 본다
 		var w := _built(str(m["id"]), {"garden_awake": true} if m["id"] == "amber_garden" else {})
 		var g: Node = w["grid"]
+		preload("res://scripts/rules/floods.gd").open_all(g, true)  # 물이 빠진 뒤에 나타나는 적(종골)
 		var at := {}
 		for c: Node in g.creatures():
 			at[c] = g.cell_of(c)

@@ -668,7 +668,7 @@
                     },
                     "count": {
                       "type": "string"
-                    },
+                    }, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
                     "need": {
                       "type": "integer",
                       "minimum": 1
@@ -757,7 +757,7 @@
                 },
                 "count": {
                   "type": "string"
-                },
+                }, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
                 "need": {
                   "type": "integer",
                   "minimum": 1
@@ -1154,7 +1154,7 @@
                 },
                 "count": {
                   "type": "string"
-                },
+                }, "sequence": {"$comment": "차례 맞추기(sequences.gd, 2026-12-24)", "type": "string"}, "step": {"type": "integer", "minimum": 1}, "of": {"type": "integer", "minimum": 2}, "wrong": {"type": "array", "items": {"type": "object"}},
                 "need": {
                   "type": "integer",
                   "minimum": 1
@@ -1644,6 +1644,24 @@
           "zone": {"type": "string"},
           "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
           "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}}
+        }
+      }
+    },
+    "holds": {
+      "$comment": "버티기(hold_out.gd, 2026-12-24): zone의 전투에서 rounds 라운드를 다 지내면 남은 적(faction)이 물러나고 이긴다. set = 이겼을 때 켜는 깃발",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["zone", "rounds", "sign", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "zone": {"type": "string"},
+          "rounds": {"type": "integer", "minimum": 2, "maximum": 10},
+          "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}},
+          "set": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+          "sign": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}},
+          "text": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
         }
       }
     },
@@ -2172,7 +2190,7 @@
       "$comment": "물에 잠긴 곳 — 깃발이 서면 물이 빠져 길이 드러난다(scripts/rules/floods.gd, 2026-12-24)",
       "type": "array",
       "items": {"type": "object", "required": ["id", "dry"], "additionalProperties": false, "properties": {
-        "id": {"type": "string"}, "note_ko": {"type": "string"}, "dry": {"type": "array", "items": {"type": "string"}}, "cells": {"type": "array"}, "points": {"type": "array"}, "surface": {"type": "string"}}}
+        "id": {"type": "string"}, "note_ko": {"type": "string"}, "dry": {"type": "array", "items": {"type": "string"}}, "max_height": {"type": "integer"},"cells": {"type": "array"}, "points": {"type": "array"}, "surface": {"type": "string"}}}
     },
     "arenas": {
       "$comment": "보스 싸움터 장치 — 도는 그림자·무너지는 고리(scripts/rules/arena.gd, 2026-12-24)",

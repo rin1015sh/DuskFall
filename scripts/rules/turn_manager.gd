@@ -9,6 +9,7 @@ const Legendary := preload("res://scripts/rules/legendary.gd")
 const Encounters := preload("res://scripts/rules/encounters.gd")
 const Retreat := preload("res://scripts/rules/retreat.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
+const HoldOut := preload("res://scripts/rules/hold_out.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 ## 이니셔티브 주사위(BG3: d4 + 민첩 — 룰북 3단계)
@@ -169,6 +170,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 			c.apply_condition("surprised", -1, "combat_start")
 	_sort_order()
 	Encounters.combat_start(world)  # 난이도 수치·증원 예고
+	HoldOut.combat_start(world)  # 버티기 알림
 	EventBus.on_combat_start.emit()
 	Arena.round_start(world)
 	EventBus.on_round_start.emit()
@@ -222,6 +224,7 @@ func end_combat(outcome: String = "victory") -> void:
 			Resolver.heal(c, 1, "combat_end")
 		c.remove_condition("surprised")
 	if world.has("grid"):
+		HoldOut.finish(world, outcome)
 		load("res://scripts/rules/allies.gd").leave(world)
 		load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 이야기 인물 사망·전투 결과 플래그(H9)
 	if outcome == "victory" and world.has("xp"):
@@ -424,6 +427,10 @@ func _end_round() -> void:
 	if world.get("surfaces") != null:
 		world["surfaces"].end_round()
 	round_number += 1
+	if mode == "combat" and HoldOut.round_start(world):
+		check_end()
+		if mode != "combat":  # 마지막 적이 물러나며 이미 끝났을 수 있다(retreat → leave)
+			return  # 다 버텼다(hold_out.gd)
 	if mode == "combat":
 		_pending.append_array(Encounters.round_start(world))  # 때가 된 증원은 이 라운드부터
 	for c: Node in _pending:

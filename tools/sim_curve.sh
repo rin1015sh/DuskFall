@@ -5,7 +5,7 @@
 cd "$(dirname "$0")/.." || exit 1
 runs=${1:-6}; diff=${2:-normal}; pat=${3:-.}; gear=--gear; [ "$4" = "--no-gear" ] && gear=
 tmp=$(mktemp -d)
-ids=$(grep -oP '^\t"\K[a-z0-9_]+(?=": \{"note")' tools/sim_battle.gd | grep -vE '^(tier|cult|example|hill)' | grep -E "$pat")
+ids=$( (grep -oP '^\t"\K[a-z0-9_]+(?=": \{"note")' tools/sim_battle.gd; grep -oP '^ "\K[a-z0-9_]+(?=": \{)' tools/sim_regions.json) | grep -vE '^(tier|cult|example|hill)' | grep -E "$pat")
 job() { m=$5; [ "$m" = naive ] && f= || f=--player; godot --headless --path . -s res://tools/sim_battle.gd -- --encounter="$1" --runs="$2" --difficulty="$3" --line $4 $f 2>&1 | grep -E '^LINE|SCRIPT ERROR' > "$6/$1.$m"; }
 export -f job
 for i in $ids; do for m in naive player; do echo "$i $m"; done; done \
