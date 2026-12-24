@@ -55,6 +55,8 @@
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등). 높이·벽·막힘·물체·소품 글자표: `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --rect=x0,y0,x1,y1`(`--out=<txt>` 맵 전체) |
 | 유적 화풍 옮기기(4단계) | `map_cells.gd --out=<txt>` 뒤 `python3 tools/style_lab/ruin/dress_maps.py <id> <txt>` — 유적 지형·물 색·건축 소품·막는 칸(자리 어긋나면 멈춤, 다시 돌려도 같은 결과) |
 | 전투 밸런스 | tools/sim_battle.gd 조우에 `party_at`(전투 앞 자리) → `-- --encounter=<id> --runs=20` 장치를 하나라도 쓰면 '장치' 줄(터진 수·바위·무너짐에 맞은 파티/적 — 2026-12-19) |
+| 난이도 곡선(사람처럼 두는 파티 — 2026-12-24) | `tools/sim_curve.sh [판 수] [난이도] [조우 정규식]`, 정예 배율 고르기 `tools/sim_tune.sh <조우 정규식>` — [DIFFICULTY.md](../DIFFICULTY.md) |
+| 이야기 통주행(막힘·레벨·자원 — 2026-12-24) | `godot --headless --path . -s res://tools/sim_story.gd -- --route=talk\|fight\|min… [--log]` 한 길 2~5분. 경험치·맵 연결·대화를 바꾸면 다시 |
 | 로딩·갱신 시간 | `godot --headless --path . -s res://tools/perf_map.gd -- --base=<맵 id>` (자연 지형 계산 기억은 기본 끔 — `--terrain_cache=1`이면 두 번째 실행부터 기억에서) |
 | 프레임 시간·그리기 호출·노드 수 | `xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tools/frame_profile.gd -- --map=<id>` (`--pf_parts=1` 걸음 부분별, `--pf_ui=1` UI 조각별, `--pf_live=1` 시간에 따라 걷기 — 파티 따라오기·순찰 포함) |
 | 자연 지형 미리 굽기(첫 로딩 — 2026-12-13) | `godot --headless --path . -s res://tools/bake_terrain.gd [-- --map=<id>]` → data/terrain_cache(맵 높이·벽이나 terrain_natural.gd를 바꾸면 다시 — 낡으면 test_terrain_cache 실패) |

@@ -173,3 +173,5 @@
   증원은 `EventBus.on_wave`(sign 예고 / text 등장)로 화면에 알린다. 한 번 온 것은 `world.waves_done`에 남고 저장된다.
 - 우두머리 전설적 행동: 몬스터 데이터 `legendary {count, actions}`, `scripts/rules/legendary.gd`가 TurnManager.end_turn에서 부른다.
 - AI 몰아치기·쓰러진 상대 노리기: `scripts/ai/tactics.gd` focus_bonus·finish_target — 값은 난이도 표.
+- 성장 곡선: `data/rules/pacing.json`(맵마다 경험치 배율·최소 레벨)을 `scripts/rules/pacing.gd`가 읽는다. 배율은 Progression.award 한 곳에서만 곱하고(디버그 제외), 최소 레벨은 Travel.enter가 처음 들어설 때 채운다.
+- 사격 자리: 걸어서 닿지 않는 상대에게는 `scripts/ai/shoot_spot.gd`가 쏠 수 있는 칸을 고른다.
