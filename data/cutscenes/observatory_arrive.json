@@ -1,0 +1,14 @@
+{
+ "schema": "cutscene_v1",
+ "id": "observatory_arrive",
+ "map": "old_observatory",
+ "on": {"arrive": true},
+ "steps": [
+  {"cam": [39, 72], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.4},
+  {"fade": 0, "fade_sec": 1.2, "cam": [34, 62], "sec": 3.0, "text": {"ko": "숲이 조용하다. 나뭇잎들이 떨어지다 말고 허공에 떠 있다.", "en": "The forest is quiet. Leaves hang in the air, stopped partway down."}},
+  {"cam": [40, 40], "zoom": 0.5, "sec": 3.4, "text": {"ko": "나무 사이로 푸른 구리 돔이 솟는다. 틈은 닫혀 있다. 열다섯 해 동안 아무도 하늘을 보지 않았다.", "en": "A green copper dome rises through the trees. Its seam is shut. For fifteen years no one has looked at the sky."}},
+  {"cam": [40, 20], "zoom": 0.5, "sec": 3.4, "title": {"ko": "옛 천문관", "en": "The Old Observatory"}, "sub": {"ko": "답은 언제나 절반", "en": "The Answer Is Always Half"}},
+  {"cam": "party", "zoom": 1.0, "sec": 1.6}
+ ],
+ "source": "original"
+}

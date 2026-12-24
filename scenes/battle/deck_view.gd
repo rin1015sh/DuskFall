@@ -1,6 +1,6 @@
 extends Node3D
 ## 벽 없는 위층(집 층 "open" — house_plans가 맵 art.decks로 편다, 2026-12-24)을 그린다: 규칙 칸은 그대로, 지형 그물은 이 칸들을 비운다(terrain_ruin).
-##   planks 비계 발판("tone": 밝기, "legs": 받침 기둥 길이 상한, 칸 글자 '.') — 널·난간·받침 기둥. 무너진 칸(collapses done)은 뚫린다.
+##   planks 비계 발판("tone": 밝기, "legs": 받침 기둥 길이 상한, "roof_of": [집 id…] 그 집 지붕 위에 놓임, 칸 글자 '.') — 널·난간·받침 기둥. 무너진 칸(collapses done)은 뚫린다.
 ##   dial 옥상 해시계판 {"at": [x, z], "r": 안판 반지름, "R": 바깥 반지름, "arena": id, "collapse": id, "keep": [번호…](안 무너지는 조각)} — 안판·바깥 고리 16조각·바늘·도는 그림자.
 ## 보스 싸움터(scripts/rules/arena.gd): 그림자는 라운드마다 돌고, 예고되면 고리에 금이 가 떨리다가 on_contraption "hole"에 한 조각씩 떨어진다.
 
@@ -288,11 +288,18 @@ func _process(delta: float) -> void:
 			var n: Node3D = e["shade"]
 			n.rotation.y = lerp_angle(n.rotation.y, _shade_yaw(e), 1.0 - exp(-delta * 2.2))
 		var d: Dictionary = e["d"]
+		if d.has("roof_of") and (e["nodes"] as Array).size() > 1 and view.bld_b != null:  # 밑의 집 지붕을 걷으면 그 위 발판도 비켜 준다
+			(e["nodes"][1] as Node3D).visible = not (d["roof_of"] as Array).any(_open)
 		if not (e["segs"] as Array).is_empty() and world.get("arena", {}).has(d.get("arena", "")) and not e.get("falling", false):
 			for s in SEGS:
 				var g: Variant = e["segs"][s]
 				if g != null and not s in _keep(d):
 					(g as Node3D).position.y = -0.05 - 0.05 * (s % 3) + 0.03 * sin(floorf(_t * 12.0) * 2.1 + s * 1.7)
+
+
+func _open(house: String) -> bool:
+	var bb: Variant = view.bld_b
+	return bb.houses.has(house) and (bool(bb.list[bb.houses[house]]["open"]) or str((bb.view as Dictionary).get("house", "")) == house)
 
 
 func _on_hole(ctx: Dictionary) -> void:

@@ -1,0 +1,15 @@
+{
+ "schema": "cutscene_v1",
+ "id": "observatory_dome",
+ "map": "old_observatory",
+ "on": {"flags": true},
+ "requires": ["ob_dome_open"],
+ "steps": [
+  {"cam": [40, 16], "zoom": 0.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.3, "mover": {"dome_w": {"show": true}, "dome_e": {"show": true}, "dome_open_w": {"show": false}, "dome_open_e": {"show": false}, "dome_beam": {"show": false}}},
+  {"cam": [40, 16], "zoom": 0.5, "fade": 0, "fade_sec": 0.8, "wait": 1.0, "text": {"ko": "렌즈가 제자리에 맞물린다. 탑 전체가 떤다.", "en": "The lens locks into place. The whole tower shudders."}},
+  {"cam": [40, 15], "zoom": 0.5, "sec": 3.0, "mover": {"dome_w": {"slide": -2.6, "sec": 3.0}, "dome_e": {"slide": 2.6, "sec": 3.0}}, "shake": 0.35, "sfx": "door_open", "wait": 3.0, "light": {"exposure": 0.82, "tint": [0.9, 0.92, 1.15]}, "light_sec": 2.0},
+  {"cam": [40, 14], "zoom": 0.5, "sec": 1.0, "mover": {"dome_beam": {"show": true}, "dome_w": {"show": false}, "dome_e": {"show": false}, "dome_open_w": {"show": true}, "dome_open_e": {"show": true}}, "sfx": "arcane", "light": {"exposure": 1.08, "tint": [1.14, 1.0, 0.82]}, "light_sec": 1.0, "wait": 2.4, "text": {"ko": "열다섯 해 만에 돔이 갈라진다. 빛이 렌즈를 지나 아래층으로 떨어진다.", "en": "For the first time in fifteen years, the dome parts. Light falls through the lens to the floor below."}},
+  {"cam": "party", "zoom": 1.0, "sec": 1.6}
+ ],
+ "source": "original"
+}

@@ -59,7 +59,7 @@ rows=[''.join(r) for r in g]
 at_r=lambda x,y:[x-RX,y-RY]
 roof={"id":"roof_walk","note_ko":"지붕 길 — 여관 다락 창(위층) → 서쪽 지붕들 → 멈춘 행렬 위 널다리 → 동쪽 지붕 → 운하를 건너 광장 남쪽으로 내려온다","at":[RX,RY],"base":2,"style":"shed","material":"wood","open":True,
 "storeys":[{"level":9,"wall_h":2.0,"rows":[" "*Rw]*Rh,"props":[]},
-{"level":3,"wall_h":2.0,"name":T("지붕 길","The Rooftop Way"),"rows":rows,"deck":{"kind":"planks","tone":0.62,"legs":0.8},"flags":[{"rect":[0,0,Rw,Rh],"flags":["no_camp"]}],"zones":[{"id":"rooftops","rect":[0,0,Rw,Rh]}],
+{"level":3,"wall_h":2.0,"name":T("지붕 길","The Rooftop Way"),"rows":rows,"deck":{"kind":"planks","tone":0.62,"legs":0.8,"roof_of":["slow_sun_inn"]},"flags":[{"rect":[0,0,Rw,Rh],"flags":["no_camp"]}],"zones":[{"id":"rooftops","rect":[0,0,Rw,Rh]}],
  "props":[["crate","intact",*at_r(12,67)],["street_tree","trimmed",*at_r(18,68)],["barrel","water",*at_r(13,84)],["clothesline","sheets",*at_r(44,67)],["bedroll","used",*at_r(48,68),"walk"]],
  "objects":[chest("roof_chest",at_r(42,70),20,{"gold":220,"potion_of_superior_healing":1,"spell_scroll_misty_step":1})],
  "movers":[{"kind":"lantern","cell":at_r(30,82),"y":1.4,"n":6,"w":22,"h":1.2,"sz":0.7,"still":True},{"kind":"lantern","cell":at_r(30,86),"y":-0.6,"n":6,"w":22,"h":1.4,"sz":0.7,"still":True}],

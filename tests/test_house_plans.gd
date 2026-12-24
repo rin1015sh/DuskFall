@@ -92,6 +92,10 @@ func test_all_rooms_reachable() -> void:
 		for o: Dictionary in m["objects"]:
 			if o.has("door"):
 				g.remove_object(Vector2i(int(o["cell"][0]), int(o["cell"][1])))  # 문은 열었다고 치고
+		for f: Dictionary in m.get("floods", []):
+			if str(f.get("surface", "")) == "none":  # 장치로 잇는 다리 틈은 이었다고 치고
+				for c: Array in f["cells"]:
+					g.set_flag(Vector2i(int(c[0]), int(c[1])), "impassable", false)
 		var link := {}
 		for l: Dictionary in m["links"]:
 			link[Vector2i(l["a"][0], l["a"][1])] = Vector2i(l["b"][0], l["b"][1])

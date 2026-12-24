@@ -145,3 +145,33 @@ func test_two_way_road_with_amber_fields() -> void:
 	assert_eq(links.call(there, "amber_fields").size(), 3)
 	assert_eq(links.call(back, "old_observatory").size(), 3)
 	assert_eq((back["spawns"] as Array).filter(func(s: Dictionary) -> bool: return s["id"] == "observatory_entry").size(), 1)
+
+
+## 고리 길: 손잡이를 돌리기 전엔 틈이고, 돌리면 이어진다(floods surface none)
+func test_ring_walk_bridges() -> void:
+	var w := _built()
+	var g: Node = w["grid"]
+	var st: Dictionary = g.get_meta("floods")
+	var a: Vector2i = st["ring_a"]["cells"][0]
+	var b: Vector2i = st["ring_b"]["cells"][0]
+	assert_true(g.blocks_movement(a) and g.blocks_movement(b), "처음엔 틈")
+	assert_true(g.surface(a) == null, "물은 없다")
+	w["flags"]["ob_ring_a"] = true
+	Quests.apply_flags(w)
+	assert_false(g.blocks_movement(a), "바깥 고리가 이어졌다")
+	assert_true(g.blocks_movement(b))
+	w["flags"]["ob_ring_b"] = true
+	Quests.apply_flags(w)
+	assert_false(g.blocks_movement(b))
+
+
+func test_lens_opens_the_dome() -> void:
+	var w := _built()
+	w["surfaces"].world_ref = w
+	for c: Vector2i in w["grid"].objects:
+		if str(w["grid"].objects[c].get("id", "")) == "sun_lens":
+			w["grid"].move_creature(w["party"][0], c + Vector2i(0, 1))
+			Levers.attempt(w, c, w["party"][0], {"result": {"success": true}})
+			break
+	assert_true(w["flags"].has("ob_dome_open"))
+	assert_eq(str(load("res://scripts/rules/cutscenes.gd").due(w.merged({"map_id": "old_observatory"}, true)).get("id", "")), "observatory_arrive", "도착 장면이 먼저")

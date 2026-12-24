@@ -90,7 +90,7 @@ func _init(host) -> void:
 				var w: Dictionary = d["well"]
 				for y in range(rc.position.y, rc.end.y):
 					for x in range(rc.position.x, rc.end.x):
-						if room.get(Vector2i(x, y), -1) == i and grid.has_flag(Vector2i(x, y), "impassable") and (Vector2(x, y) + Vector2(0.5, 0.5)).distance_to(Vector2(rc.position) + Vector2(float(w["at"][0]), float(w["at"][1]))) < float(w["r"]) + 0.6:
+						if room.get(Vector2i(x, y), -1) == i and (bool(w.get("span", false)) or grid.has_flag(Vector2i(x, y), "impassable")) and (Vector2(x, y) + Vector2(0.5, 0.5)).distance_to(Vector2(rc.position) + Vector2(float(w["at"][0]), float(w["at"][1]))) < float(w["r"]) + 0.6:
 							pit[Vector2i(x, y)] = true
 							wells[Vector2i(x, y)] = true
 			b["pit"] = pit

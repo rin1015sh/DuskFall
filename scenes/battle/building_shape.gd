@@ -4,7 +4,7 @@ extends RefCounted
 ##   규칙은 그대로 칸(벽 칸·바닥 칸·집 밖 빈칸 " ")이고 벽 그림만 꼴의 둘레를 따라 선다. 칸과 꼴은 tools/plan_shape.py가 같이 만든다.
 ## 휘기(warp): 양식 함수(building_styles·relief·inner)는 곧은 벽을 그리는 그대로 두고, 점마다 (벽을 따라 간 거리 x, 높이 y, 벽에서 나온 깊이 z) → 둘레 자리로 옮긴다.
 ## 지붕 데이터 "shape_roof": 없으면 roof.type "flat"(옥상 + 성가퀴) · "cone"(뾰족 지붕 — rise 물매, eave 처마, key 재질) · "none".
-## "well": {"at": [x, z], "r": 반지름, "depth": 깊이, "glow": [r, g, b]} — 가운데가 뚫린 층(칸 글자 O — 막지만 너머가 보인다).
+## "well": {"at": [x, z], "r": 반지름, "depth": 깊이, "glow": [r, g, b]} — 가운데가 뚫린 층(칸 글자 O — 막지만 너머가 보인다). "span": true = 걸을 수 있는 칸도 바닥을 그리지 않는다(고리 길 등 그림이 따로 있다).
 
 const FRONT := 0.05   # 바깥 법선이 이만큼 남쪽이면 앞벽
 const SPLIT := 0.5    # 휜 벽을 나누는 폭(칸)
@@ -443,7 +443,9 @@ static func _well(m, b: Dictionary, y: float) -> void:
 			var lo := glow * 0.55
 			lo.a = 1.0
 			m._quad(String(b["style"]["wall"]), at.call(a0, r, y - dp), at.call(a1, r, y - dp), at.call(a1, r, y), at.call(a0, r, y), hint, [lo, lo, hi, hi])
-		# 돌테 + 난간
+		# 돌테 + 난간("gaps": [[도, 반 폭]…] 다리 놓이는 자리는 비운다. 0 = 북쪽, 시계 방향)
+		if (w.get("gaps", []) as Array).any(func(q: Array) -> bool: return absf(angle_difference(deg_to_rad(float(q[0])), (a0 + a1) * 0.5)) < deg_to_rad(float(q[1]))):
+			continue
 		for q: Array in [[r - 0.02, r + 0.22, y + 0.02, 1.15], [r + 0.04, r + 0.16, y + 0.52, 1.3]]:
 			m._quad1("block_top", at.call(a0, q[0], q[2]), at.call(a1, q[0], q[2]), at.call(a1, q[1], q[2]), at.call(a0, q[1], q[2]), Vector3.UP, Color(q[3], q[3], q[3]))
 		m._quad1("block_top", at.call(a0, r + 0.16, y + 0.42), at.call(a1, r + 0.16, y + 0.42), at.call(a1, r + 0.16, y + 0.52), at.call(a0, r + 0.16, y + 0.52), Vector3(sin(a0), 0, -cos(a0)), Color(0.8, 0.8, 0.8))

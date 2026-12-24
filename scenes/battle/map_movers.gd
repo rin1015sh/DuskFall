@@ -73,6 +73,8 @@ func _sync() -> void:
 	_sig = sig
 	for e: Dictionary in _list:
 		_place(e)
+		if e["d"].has("turn_when"):
+			_turn(e)
 
 
 func _place(e: Dictionary) -> void:
@@ -86,7 +88,21 @@ func _place(e: Dictionary) -> void:
 		e["parts"] = []
 
 
-## 컷신·장치: 값 바꾸기 {"speed", "show", "amount"(빛 세기), "drop": 떨어뜨릴 높이, "sec"}
+## 깃발에 따라 돌아가 있는 것(천문관 고리 길): "turn_when": {"when": [조건], "from": 도, "to": 도, "sec"} — 처음엔 그 자리, 바뀌면 천천히 돈다
+func _turn(e: Dictionary) -> void:
+	if e["root"] == null:
+		return
+	var w: Dictionary = e["d"]["turn_when"]
+	var on: bool = Dialogue.requires_met(world, w["when"])
+	var a := deg_to_rad(float(w["to"] if on else w.get("from", 0.0)))
+	if e.has("turned") and e["turned"] != on:
+		create_tween().tween_property(e["root"], "rotation:y", a, float(w.get("sec", 2.6))).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	elif not e.has("turned"):
+		(e["root"] as Node3D).rotation.y = a
+	e["turned"] = on
+
+
+## 컷신·장치: 값 바꾸기 {"slide": 옆으로 밀 칸, "speed", "show", "amount"(빛 세기), "drop": 떨어뜨릴 높이, "sec"}
 func tell(id: String, v: Dictionary) -> void:
 	for e: Dictionary in _list:
 		if str(e["d"].get("id", "")) != id:
@@ -102,6 +118,8 @@ func tell(id: String, v: Dictionary) -> void:
 		if v.has("amount"):
 			for m: ShaderMaterial in e.get("glow", []):
 				create_tween().tween_method(func(x: float) -> void: m.set_shader_parameter("amount", x), float(m.get_shader_parameter("amount") if m.get_shader_parameter("amount") != null else 1.0), float(v["amount"]), float(v.get("sec", 1.0)))
+		if v.has("slide"):
+			create_tween().tween_property(e["root"], "position:x", (e["root"] as Node3D).position.x + float(v["slide"]), float(v.get("sec", 2.0))).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		if v.has("drop"):
 			create_tween().tween_property(e["root"], "position:y", (e["root"] as Node3D).position.y - float(v["drop"]), float(v.get("sec", 1.0))).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 

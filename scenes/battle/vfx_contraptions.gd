@@ -22,6 +22,9 @@ static func on_event(fx: Node, ctx: Dictionary) -> void:
 			fx.shake(0.18)
 			for c: Vector2i in (ctx["cells"] as Array).filter(func(q: Vector2i) -> bool: return (q.x + q.y * 2) % 5 == 0):
 				fx._play("hit_thunder", _ground(scene.map_view, c), {"scale": 0.45, "delay": 0.07 * ((c.x * 3 + c.y) % 7)})
+		"bridge":  # 고리 길이 돌아와 맞물린다
+			fx.shake(0.22)
+			Sfx.play("door_open")
 		"drain":
 			_drain(scene.map_view, ctx["cells"])
 		"hole":

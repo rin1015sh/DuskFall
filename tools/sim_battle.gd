@@ -98,7 +98,7 @@ const ENCOUNTERS := {
 		"party_at": [[40, 25], [39, 25], [41, 25], [40, 26]],
 		"foes": [["dusk_mage", "stacks_mage_0"], ["dusk_mage", "stacks_mage_1"], ["dusk_mage", "stacks_mage_2"]]},
 	"ob_calc": {"note": "옛 천문관 ② 계산실(7레벨, 부원장 오스렐 + 황혼 물든 마법사 3)", "level": 7, "map": "old_observatory", "zone": "calc_room",
-		"party_at": [[139, 5], [139, 6], [140, 5], [140, 4]],
+		"party_at": [[140, 10], [140, 11], [141, 10], [141, 11]],
 		"foes": [["osrel", "osrel"], ["dusk_mage", "calc_mage_0"], ["dusk_mage", "calc_mage_1"], ["dusk_mage", "calc_mage_2"]]},
 	"sg_square": {"note": "일곱째 관문 ① 광장(7레벨, 호박 망령 5 — 등잔 켜지 않고 큰길에서)", "level": 7, "map": "seventh_gate", "zone": "square",
 		"party_at": [[40, 50], [41, 50], [40, 49], [41, 49]],

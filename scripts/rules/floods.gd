@@ -1,6 +1,6 @@
 extends RefCounted
 ## 물에 잠긴 곳(2026-12-24 스테이지 개별화 — 올루네 사원): 깃발이 설 때까지 깊은 물이 길을 막고, 서면 물이 빠져 바닥이 드러난다.
-## 맵 "floods": [{"id", "dry": [대화 조건 문법], "cells": [[x, y]…] 또는 "points": 여러모꼴, "surface"?: "deep_water"(기본)}]
+## 맵 "floods": [{"id", "dry": [대화 조건 문법], "cells": [[x, y]…] 또는 "points": 여러모꼴, "surface"?: "deep_water"(기본) | "none"(물 없는 틈 — 고리 길이 돌아와 이어진다)}]
 ##   잠김 = 원래 지나갈 수 있던 칸에 못 지나감 + 물 표면. 빠짐 = 둘 다 걷는다. 규칙 수치는 없다(깊은 물 표면·못 지나감은 있던 것).
 ## 언제: 맵을 지을 때(world_builder)·깃발이 바뀔 때(quests.apply_flags — 대화·장치·불러오기). 물이 빠지면 EventBus.on_contraption {"kind": "drain"}.
 ## 상태는 저장하지 않는다 — 깃발에서 다시 정해진다. 그리드 meta "floods" {id: {"cells": 잠긴 칸들, "open": 원래 지나갈 수 있던 칸들, "dry"}}
@@ -41,7 +41,9 @@ static func update(world: Dictionary) -> void:
 			continue
 		st["dry"] = dry
 		for c: Vector2i in st["cells"]:
-			if dry:
+			if str(f.get("surface", "")) == "none":
+				pass
+			elif dry:
 				grid.set_surface(c, null)
 			else:
 				grid.set_surface(c, {"id": str(f.get("surface", "deep_water")), "turns": -1})
@@ -54,8 +56,9 @@ static func update(world: Dictionary) -> void:
 				wet[c] = true
 		grid.set_meta("flooded", wet)
 		if dry and not first:
-			Dice.log_text("물이 빠진다")
-			EventBus.on_contraption.emit({"kind": "drain", "id": id, "cells": st["cells"]})
+			var gap := str(f.get("surface", "")) == "none"
+			Dice.log_text("길이 이어진다" if gap else "물이 빠진다")
+			EventBus.on_contraption.emit({"kind": "bridge" if gap else "drain", "id": id, "cells": st["cells"]})
 
 
 

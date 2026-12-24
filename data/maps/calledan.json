@@ -1366,7 +1366,7 @@
       "    ....                                            ",
       "                                                    "
      ],
-     "deck": {"kind": "planks", "tone": 0.62, "legs": 0.8},
+     "deck": {"kind": "planks", "tone": 0.62, "legs": 0.8, "roof_of": ["slow_sun_inn"]},
      "flags": [{"rect": [0, 0, 52, 42], "flags": ["no_camp"]}],
      "zones": [{"id": "rooftops", "rect": [0, 0, 52, 42]}],
      "props": [["crate", "intact", 3, 5], ["street_tree", "trimmed", 9, 6], ["barrel", "water", 4, 22], ["clothesline", "sheets", 35, 5], ["bedroll", "used", 39, 6, "walk"]],

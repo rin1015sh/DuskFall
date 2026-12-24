@@ -1,6 +1,7 @@
 extends "res://scenes/battle/set_pieces.gd"
 ## 도시의 큰 볼거리(칼레단 — 2026-12-24 스테이지 개별화). 맵 `art.ruin_build`에 kind로 쓴다. 그림만, 막힘은 맵 데이터가 정한다.
 ##   float 축제 수레 {x, z(가운데)} — 여덟 칸 × 세 칸, 바퀴 넷·두 단·금빛 해 · garland 거리를 가로지르는 깃발 줄 {x0, z0, x1, z1, y, "sag"}
+##   constellation 바닥 별자리 {x, z, rx, rz, seed} · hanger 성벽에 매달린 집 {x, z, y, w, h, d, key, lit}
 ##   ring_arcade 둥근 흰 회랑 {x, z, y, r, n, "h"} · cots 침상 줄 {cells, y} · balustrade {x, z0, z1, y, "y1"} = 남북 난간
 ##   balustrade 돌난간 {x0, x1, z, "y"} · arches 다리 남쪽 면의 홍예 {x0, x1, z(면), top, bot} · hours 바닥에 새긴 해시계 눈금 {x, z, r, n}
 
@@ -204,3 +205,78 @@ func _p_cots(p: Dictionary) -> void:
 		_box("plaster", o + Vector3(0, 0.38, 0.06), Vector3(0.34, 0.07, 0.54), Basis(), Color(1.0, 0.98, 0.94) * k, "plaster")
 		_box("plaster", o + Vector3(0, 0.46, 0.16), Vector3(0.35, 0.03, 0.42), Basis(), Color(0.74, 0.8, 0.9) * k, "plaster")
 		_box("plaster", o + Vector3(0, 0.49, -0.42), Vector3(0.24, 0.07, 0.13), Basis(), Color(1.12, 1.1, 1.04) * k, "plaster")
+
+
+## 바닥에 놋쇠로 새긴 별자리 {x, z, rx, rz, seed}
+func _p_constellation(p: Dictionary) -> void:
+	var o := Vector3(float(p["x"]), _y(p, float(p["x"]), float(p["z"])) + 0.05, float(p["z"]))
+	var rx := float(p["rx"])
+	var rz := float(p["rz"])
+	for i in 72:
+		for q: Array in [[1.0, 0.03], [0.93, 0.012]]:
+			var a := TAU * i / 72.0
+			var b := TAU * (i + 1) / 72.0
+			var d0 := Vector3(cos(a) * rx, 0, sin(a) * rz)
+			var d1 := Vector3(cos(b) * rx, 0, sin(b) * rz)
+			_quad1("plaster", o + d0 * (float(q[0]) - float(q[1])), o + d1 * (float(q[0]) - float(q[1])), o + d1 * float(q[0]), o + d0 * float(q[0]), Vector3.UP, GILT * 0.62)
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = int(p.get("seed", 1))
+	var last := Vector3.INF
+	for i in 26:
+		var a := i * 2.4
+		var k := sqrt((i + 0.5) / 26.0) * 0.86
+		var c := o + Vector3(cos(a) * rx * k + rnd.randf_range(-0.5, 0.5), 0.01, sin(a) * rz * k + rnd.randf_range(-0.3, 0.3))
+		var s := rnd.randf_range(0.12, 0.3)
+		for j in 4:
+			var u := Vector3(cos(j * PI * 0.5), 0, sin(j * PI * 0.5))
+			var v := Vector3(cos((j + 0.5) * PI * 0.5), 0, sin((j + 0.5) * PI * 0.5)) * 0.3
+			var w := Vector3(cos((j - 0.5) * PI * 0.5), 0, sin((j - 0.5) * PI * 0.5)) * 0.3
+			_quad1("plaster", c, c + w * s, c + u * s, c + v * s, Vector3.UP, GILT * 0.95)
+		if i % 6 != 0 and last.is_finite() and c.distance_to(last) < 5.5:
+			var t := (c - last).cross(Vector3.UP).normalized() * 0.025
+			_quad1("plaster", last - t, last + t, c + t, c - t, Vector3.UP, GILT * 0.45)
+		last = c
+
+
+## 성벽 면에 매달린 집 {x, z(벽면), y(바닥), w, "h", "d", "roof": 지붕 재질 색, "key", "lit"} — 버팀목 위에 얹힌 회벽 방, 남쪽 박공
+func _p_hanger(p: Dictionary) -> void:
+	var x := float(p["x"])
+	var z := float(p["z"])
+	var y := float(p["y"])
+	var w := float(p["w"]) * 0.5
+	var h := float(p.get("h", 1.9))
+	var d := float(p.get("d", 1.5))
+	var wood := Color(0.62, 0.52, 0.44)
+	var wall: Color = [Color(0.95, 0.88, 0.74), Color(0.86, 0.74, 0.62), Color(0.78, 0.82, 0.78)][absi(roundi(x)) % 3]
+	var rk := String(p.get("key", "shingle"))
+	_box("planks", Vector3(x, y - 0.08, z + d * 0.5), Vector3(w + 0.12, 0.09, d * 0.5 + 0.1), Basis(), wood, "planks")
+	_box("plaster", Vector3(x, y + h * 0.5, z + d * 0.5), Vector3(w, h * 0.5, d * 0.5), Basis(), wall, "plaster")
+	var f := z + d + 0.02
+	var n := maxi(1, roundi(w * 2.0 / 1.3))
+	for i in n + 1:  # 뼈대
+		_box("planks", Vector3(lerpf(x - w, x + w, float(i) / n), y + h * 0.5, f), Vector3(0.07, h * 0.5, 0.05), Basis(), wood * 0.8, "planks")
+	for k: float in [0.04, 0.5, 0.97]:
+		_box("planks", Vector3(x, y + h * k, f), Vector3(w, 0.06, 0.05), Basis(), wood * 0.8, "planks")
+	for i in n:  # 창
+		var c := Vector3(lerpf(x - w, x + w, (i + 0.5) / n), y + h * 0.73, f + 0.02)
+		_box("planks", c, Vector3(0.27, 0.27, 0.03), Basis(), wood * 0.7, "planks")
+		_box("plaster", c + Vector3(0, 0, 0.03), Vector3(0.2, 0.2, 0.01), Basis(), Color(1.0, 0.74, 0.34) if bool(p.get("lit", false)) and i % 2 == 0 else Color(0.2, 0.25, 0.33), "plaster")
+	for i in n + 1:  # 버팀목
+		var bx := lerpf(x - w + 0.1, x + w - 0.1, float(i) / n)
+		var a := Vector3(bx, y - 0.16, z + d)
+		var b := Vector3(bx, y - 1.5, z + 0.06)
+		var m := (a + b) * 0.5
+		_box("planks", m, Vector3(0.08, 0.08, a.distance_to(b) * 0.5), Basis.looking_at((b - a).normalized(), Vector3.UP), wood * 0.72, "planks")
+	# 지붕: 남쪽 박공 — 두 비탈과 앞 세모
+	var rise := w * 0.85
+	var e := 0.28
+	var top0 := Vector3(x, y + h + rise, z - 0.1)
+	var top1 := Vector3(x, y + h + rise, f + e)
+	for s: float in [-1.0, 1.0]:
+		var lo0 := Vector3(x + s * (w + e), y + h - e * 0.8, z - 0.1)
+		var lo1 := Vector3(x + s * (w + e), y + h - e * 0.8, f + e)
+		var c := Color.WHITE * (1.0 if s < 0.0 else 0.72)
+		_quad1(rk, lo0, lo1, top1, top0, Vector3(s * 0.7, 0.7, 0), c)
+		_quad1("planks", lo1, top1, top1 - Vector3(0, 0.2, 0), lo1 - Vector3(0, 0.2, 0), Vector3(0, 0, 1), wood)
+	_tri("plaster", Vector3(x - w, y + h, f), Vector3(x + w, y + h, f), Vector3(x, y + h + rise, f), Vector3(0, 0, 1), wall, wall, wall * 0.9)
+	_box("planks", Vector3(x, y + h + rise * 0.4, f + 0.03), Vector3(0.06, rise * 0.4, 0.03), Basis(), wood * 0.8, "planks")
