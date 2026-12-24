@@ -38,7 +38,7 @@
           "sub": {"$ref": "#/$defs/text"},
           "light": {"$ref": "#/$defs/light"},
           "light_sec": {"type": "number"},
-          "sfx": {"type": "string"},
+          "sfx": {"type": "string"}, "hush": {"type": "boolean"},
           "shake": {"type": "number", "minimum": 0, "maximum": 0.8},
           "fx": {"type": "string"},
           "at": {},

@@ -204,6 +204,7 @@ void fragment() {
 			if (d2 - d1 < 0.035 && n1 > 0.36) base = mix(base, vec3(0.95, 0.98, 1.0), 0.5);  // 금은 크고 드물게·군데군데 끊겨(2026-12-22 — 촘촘한 흰 그물이 바닥보다 눈에 띄었다)
 			if (mg0 < rim * 1.6) base = mix(base, vec3(0.94, 0.97, 1.0), 0.8);
 			col = vec4(base, 0.95);
+			col.rgb *= lc.rgb;  // 맵 표면 빛깔(art.surface_tint)
 		}
 	}
 	float margin = bw - sw;

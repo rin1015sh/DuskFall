@@ -81,3 +81,18 @@ func test_watch_lamp_lever_freezes_wraiths() -> void:
 	var r: Dictionary = Levers.pull(w, Vector2i(134, 50), hero)
 	assert_true(r.get("ok", false), "초소 등잔 지렛대")
 	assert_eq(grid.light_at(grid.cell_of(wraith)), grid.Light.BRIGHT, "등잔을 켜면 망령 자리가 밝다")
+
+
+## 스테이지 개별화(2026-12-24): 광산 갱도 → 포도주 방, 온실 난로 굴 → 장원 지하, 유물 보관실 바닥 뚜껑문은 위에서만 빗장을 연다.
+func test_manor_has_back_ways() -> void:
+	var w := _built()
+	var m: Dictionary = RulesDB.get_entry("map", "vartan_march")
+	assert_true(m["links"].size() >= 3, "맵 연결 셋(집 층계는 따로 더해진다)")
+	var r: Dictionary = preload("res://scripts/rules/map_check.gd").run(w["grid"], m)["reached"]
+	for l: Dictionary in m["links"]:
+		for k: String in ["a", "b"]:
+			var c := Vector2i(int(l[k][0]), int(l[k][1]))
+			assert_true(r.has(c) or r.has(c + Vector2i(0, 1)) or r.has(c + Vector2i(1, 0)), "이어진 자리에 닿는다 %s" % c)
+	var manor: Dictionary = m["houses"].filter(func(h: Dictionary) -> bool: return h["id"] == "vartan_manor")[0]
+	assert_eq(manor["links"][0]["bar"]["flag"], "vm_vault_hatch")
+	assert_eq(manor["links"][0]["bar"]["end"], "a")

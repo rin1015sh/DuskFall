@@ -290,6 +290,8 @@ func top_key(c: Vector2i) -> String:
 func _varied(c: Vector2i, k: String) -> String:
 	if not (k == "grass" or k == "dirt" or k == "rock_top") or not bool(mv.art().get("ground_vary", true)):
 		return k
+	if k == "dirt" and mv._floor_id(c) == "ground_ash":
+		return k  # 재·녹은 흙에는 풀 얼룩이 없다
 	var n: float = Meadow.noise(Vector2(c), 8.0, 3.0) * 0.7 + Meadow.noise(Vector2(c), 3.0, 17.0) * 0.3
 	if k == "grass":
 		return "grass_dry" if n > 0.66 else ("moss" if n < 0.27 else k)

@@ -60,7 +60,7 @@ static func _foot(mv: Node3D, meadow: RefCounted, n: Node3D) -> void:
 	var key: String = mv.ruin_t.top_key(c) if inside else ("grass" if mv.surround_b._surround_biome() == "forest" else "")
 	if not key in ["grass", "grass_dry", "moss"]:
 		return
-	var col := "d" if key == "grass_dry" else "g" if key == "grass" else "s"
+	var col := "d" if key == "grass_dry" or meadow.wheat else "g" if key == "grass" else "s"
 	var sp: Sprite3D = n.get_meta("sprite")
 	var tint: Color = sp.modulate
 	for i in FOOT.size():

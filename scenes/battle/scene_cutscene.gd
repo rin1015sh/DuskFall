@@ -3,7 +3,7 @@ extends RefCounted
 ## steps 한 줄의 열쇠(여럿을 같이 적으면 같이 시작): 기다리는 시간은 "wait"(없으면 cam·text의 sec 중 긴 것).
 ##   "cam": [x, y] | "party" | 생물·굳은 사람 이름, "zoom", "sec", "lift": 위로 더 올려다볼 칸 · "cut": true(바로 자르기)
 ##   "text": {ko, en}, "who": {ko, en}(말하는 이) · "title": {ko, en}, "sub": {ko, en}
-##   "light": {exposure, tint, shadow, sat}, "light_sec" · "sfx" · "shake": 세기 · "fx": 효과 이름, "at": [x, y]
+##   "light": {exposure, tint, shadow, sat}, "light_sec" · "sfx" · "hush": 온 소리 죽임(끝나면 되살림) · "shake": 세기 · "fx": 효과 이름, "at": [x, y]
 ##   "anim": {이름: 동작 키} · "face": {이름: [x, y]} · "place": {이름: [x, y]} · "mover": {id: {값}} · "fade": 0(보임)~1(검정)
 ## 누르면(클릭·터치·Space) 다음 줄로, 건너뛰기 단추·Esc는 끝까지. 끝나면 카메라·빛을 돌려놓고 finish로 결과를 남긴다.
 ## 캡처: --cutscene=<id> [--cut_step=<n>] 그 장면을 n번째 줄부터 튼다.
@@ -71,6 +71,7 @@ func play(d: Dictionary) -> void:
 	while i < steps.size() and not _skip and is_instance_valid(s) and s.is_inside_tree():
 		await _step(steps[i])
 		i += 1
+	Sfx.hush(false)
 	if not is_instance_valid(s) or not s.is_inside_tree():
 		return
 	Cutscenes.finish(s.world, d)
@@ -135,6 +136,8 @@ func _step(st: Dictionary) -> void:
 		if c != null and s.views[c].has_rig():
 			s.views[c].play_motion(str(st["anim"][id]))
 	_movers(st)
+	if st.has("hush"):
+		Sfx.hush(bool(st["hush"]))
 	if st.has("sfx"):
 		Sfx.play(str(st["sfx"]))
 	if st.has("shake"):

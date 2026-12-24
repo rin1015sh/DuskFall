@@ -130,3 +130,20 @@ func test_royal_road_ambush_follows_choices() -> void:
 	assert_eq(groups.call({"ashcloak_slain": true, "seen_ashcloak_hunt": true}), [["hound"], [3]], "협곡에서 이미 만났으면 사냥개")
 	assert_eq(groups.call({"ashcloak_slain": true, "marok_forgave": true}), [["hound"], [3]], "용서받았으면 사냥개")
 	assert_eq(groups.call({"rr_hounds_done": true, "house_kept_freed": true}), [[], []], "둘째 매복은 없다")
+
+
+## 스테이지 개별화(2026-12-24): 밀 파도 마루는 높이 4 능선이고 남쪽으로는 못 내려간다. 굳은 강 밑은 방앗간·고요골 저장고·해 구덩이를 잇는다.
+func test_wheat_waves_and_road_under_river() -> void:
+	var w := _built()
+	var g: Node = w["grid"]
+	assert_eq(g.height(Vector2i(56, 51)), 4, "서쪽 큰 파도 마루")
+	assert_eq(g.height(Vector2i(56, 53)), 2, "파도 앞은 두 단 아래")
+	var m: Dictionary = RulesDB.get_entry("map", "amber_fields")
+	var ends := {}
+	for l: Dictionary in m["links"]:
+		for k: String in ["a", "b"]:
+			ends[Vector2i(int(l[k][0]), int(l[k][1]))] = true
+	assert_true(ends.has(Vector2i(21, 104)) and ends.has(Vector2i(124, 47)), "강둑 구멍과 구덩이 틈")
+	var r: Dictionary = preload("res://scripts/rules/map_check.gd").run(g, m)["reached"]
+	for c: Vector2i in [Vector2i(210, 8), Vector2i(232, 23), Vector2i(56, 51), Vector2i(80, 6)]:
+		assert_true(r.has(c) or r.has(c + Vector2i(0, 1)), "닿는다 %s" % c)

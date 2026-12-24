@@ -194,6 +194,9 @@ func _refresh_surfaces(ch: Dictionary, lit: Dictionary, full: bool) -> void:
 		var lk: Array = SURFACE_LOOK.get(mv._palette[i], [0, Color.WHITE, 0]) if i < mv._palette.size() and MapView3D.art_dots > 0.0 else [0, Color.WHITE, 0]
 		looks.append(float(lk[0]))
 		var lc: Color = lk[1]
+		if i < mv._palette.size() and mv.art().get("surface_tint", {}).has(mv._palette[i]):  # 맵 표면 빛깔(얼음 규칙을 쓰는 녹은 유리 흙): {표면: [r, g, b]}
+			var st: Array = mv.art()["surface_tint"][mv._palette[i]]
+			lc = Color(st[0], st[1], st[2])
 		lcols.append(Vector4(lc.r, lc.g, lc.b, float(lk[2])))
 	om.set_shader_parameter("look", looks)
 	om.set_shader_parameter("look_col", lcols)

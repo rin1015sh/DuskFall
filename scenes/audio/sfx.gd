@@ -181,3 +181,9 @@ func set_ambience(key: String) -> void:
 	_amb.stream = st
 	_amb.volume_db = float(s.get("db", 0.0))
 	_amb.play()
+
+
+## 온 소리를 죽였다가 되살린다(컷신 "hush" — 호박 평원으로 넘어오는 순간). UI 소리는 그대로.
+func hush(on: bool) -> void:
+	for k: String in ["sfx", "steps", "ambience"]:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index(BUS_NAMES[k]), on)
