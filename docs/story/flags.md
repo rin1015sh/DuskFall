@@ -48,7 +48,7 @@
 | `knows_dusk_handprint` | 플래그 | 진실 2: 낙인 = 저녁 손자국 | `recruit_bruna` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_healer`<br>퀘스트 `shrine_graves` |
 | `heard_house_rumor` | 플래그 | 저녁의 집 소문 | `recruit_bruna` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_house_of_evening` |
 | `bruna_fight_together` | 플래그 | 사당 전투를 함께 하기로(또는 노래 실패) — 숨은 시체 등장 | `recruit_bruna` | `recruit_bruna` 선택지<br>퀘스트 `shrine_graves`<br>ashbrook_vale 사당 구역 적 등장(engine_needs: 플래그로 스폰) |
-| `bruna_song_sung` | 플래그 | 노래로 무덤을 눕힘 — 전투 없음 | `recruit_bruna` | 퀘스트 `shrine_graves`<br>companions.md [C-브루나-1] 분기(목소리 유혹 DC −2) |
+| `bruna_song_sung` | 플래그 | 노래로 무덤을 눕힘 — 전투 없음 | `recruit_bruna` | 퀘스트 `shrine_graves`<br>`cloister_song` 판정 DC 12<br>companions.md [C-브루나-1] 분기(목소리 유혹 DC −2) |
 | `bruna_recruited` | 플래그 | 브루나 영입 | `recruit_bruna` | 퀘스트 `cq_bruna`<br>companions.md [C-브루나-1] 시작 조건 |
 | `hollow_hungry` | 태그 | 움푹 땅 무리 대부분이 새끼·늙은이 | `greyear_hollow(auto)` | `greyear_hollow` 선택지 |
 | `greyear_origin_known` | 태그 | 회색귀 부족의 출신을 앎 | `greyear_hollow(auto)` | `greyear_hollow` 선택지 |
@@ -133,7 +133,7 @@
 | **`mark_spread_2`** | 플래그 | 낙인 2단계(저녁 걸음) — E3 조건 사다리 | `dream_garden_3` | 퀘스트 `mq_dream_garden` |
 | **`mark_refused_2`** | 플래그 | 낙인 2막 거부 — '놓아 주기' 2/3 | `dream_garden_3` | `vesperon_last` 선택지<br>퀘스트 `mq_dream_garden` |
 | `serei_believes` | 태그 | 세레이가 진심으로 믿음 | `abbess_serei(auto)` | `abbess_serei` 선택지 |
-| `serei_met_bruna` | 플래그 | 세레이와 브루나가 같은 목소리를 들었음을 확인 | `abbess_serei` | `camp_bruna_act2` 선택지 |
+| `serei_met_bruna` | 플래그 | 세레이와 브루나가 같은 목소리를 들었음을 확인 | `abbess_serei` | `camp_bruna_act2` 선택지<br>맵 olune_sanctum 스폰(세레이) |
 | `house_truth_seen` | 플래그 | 진실 7·반전 1: 치료 = 수집 | `abbess_serei` | `garden_vesperon` 선택지<br>퀘스트 `mq_halfsun`<br>퀘스트 `mq_house_of_evening` |
 | `shelter_fading` | 태그 | 쉼터 앞줄이 닳고 있음을 간파 | `abbess_serei(auto)` | `abbess_serei` 선택지 |
 | `found_greyears_frozen` | 플래그 | 팔린 회색귀가 쉼터에 굳어 있음(B1-2 결과) | `abbess_serei` | 퀘스트 `mq_house_of_evening`<br>퀘스트 `sq_greyear_warren` |
@@ -148,6 +148,7 @@
 | `has_dawn_shard` | 플래그·태그(아이템은 리네에게 쓰면 사라짐) | 새벽 조각 소지(마로크=플래그, 구덩이 조사=태그) | `marok_camp`<br>amber_fields 조사 `fallen_sunshard`(지혜·지각 DC 14, 아이템 dawn_shard) | `torvan_rine` 선택지<br>퀘스트 `sq_dawn_shard` |
 | `knows_cut_hastens` | 플래그 | 진실 10·반전 2: 끊으면 해넘이가 빨라짐 | `seventh_anchor` | 퀘스트 `mq_halfsun`<br>퀘스트 `mq_seven_anchors` |
 | **`seventh_anchor_cut`** | 플래그 | B2-2: 카스를 끊음 — 시한 단축, 관문 마을 깨어남 | `seventh_anchor` | `torvan_rine`·`sayra_gate` 시작 갈래, `sky_sinks`, `marok_camp` 선택지, 맵 seventh_gate 스폰·figures·하늘 밝기<br>퀘스트 `mq_seven_anchors`<br>[3-01] 종 순서, [3-S01] 닫힘, 03_act3 7.2 |
+| `os_priests_rest` | 플래그 | 회랑 사제들을 장례 노래로 눕힘 — 전투 없음 | `cloister_song` | 맵 olune_sanctum 스폰·figures |
 | `seventh_anchor_kept` | 플래그 | B2-2: 닻 유지 | `seventh_anchor` | 퀘스트 `mq_seven_anchors`<br>퀘스트 `sq_first_anchor`<br>03_act3 7.2 |
 | `vesperon_met` | 플래그 | 베스페론 첫 대면 | `garden_vesperon` | `camp_isern_act2` 선택지<br>퀘스트 `mq_dream_garden` |
 | `vesperon_sincere` | 태그 | 베스페론이 거짓말을 안 함 | `garden_vesperon(auto)` | `garden_vesperon` 선택지 |

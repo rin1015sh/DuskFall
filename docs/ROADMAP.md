@@ -50,9 +50,9 @@
 
 **최우선(2026-12-22 사용자 승인): 이야기를 끝까지 잇기** — 2막 뒷부분 → 3막·엔딩 먼저, 기존 맵 입체 개편 E는 그 뒤로.
    amber_fields 2차(동쪽 왕도): ~~1 지형·성벽·구역~~(12-22) → ~~2 가로등 켜기 장치~~(12-23) → ~~3 새 적~~ → ~~4 페란·조사·`새벽 조각`·왕도 매복~~(12-23) → ~~5 테스트·시뮬~~ **끝(12-23)**.
-   old_observatory(옛 천문관) **끝(12-23)** · seventh_gate(일곱째 관문) **끝(12-23)** — 다음 = olune_sanctum 설계 확인.
+   old_observatory(옛 천문관) **끝(12-23)** · seventh_gate(일곱째 관문) **끝(12-23)** · olune_sanctum(올루네 사원) **끝(12-24)** — 다음 = amber_garden 설계 확인.
    결정(12-22): 가로등 = 손재주 DC 12, 전투 중 행동 1회, 켤 때마다 늘어진 그림자 하나 소멸, 실패하면 행동만 쓰고 다시 가능 · 늘어진 그림자는 그림자 칸에서 빛 약점 없음(가로등 빛이 닿으면 다시 불리) · 칼레단 성문은 calledan 맵이 생길 때까지 잠금(`calledan_open`).
-   그 뒤 새 맵: ~~old_observatory~~ → ~~seventh_gate~~ → olune_sanctum → amber_garden(선택 greyear_warren) → 3막 calledan·gnomon·에필로그 화면.
+   그 뒤 새 맵: ~~old_observatory~~ → ~~seventh_gate~~ → ~~olune_sanctum~~ → amber_garden(선택 greyear_warren) → 3막 calledan·gnomon·에필로그 화면.
 
 **지금(2026-12-19 사용자 요청): 화풍·지형 전면 재검토 — 스타일 실험실 견본 4가지 중 고르기 기다림.**
    사용자: 지형이 '볼록 담요', 그림체가 안 어우러짐(들쭉날쭉한 테두리·잔점·물체 구분 안 됨), 맵이 '큰 네모에 때려박기', 절벽이 '줄무늬 과자'.

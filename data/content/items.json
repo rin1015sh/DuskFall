@@ -19608,6 +19608,44 @@
       "notes_ko": "황혼낙하 2막 이야기 물건. 셋째 닻이 끊어질 때 떨어진 해의 조각. 멈춘 사람 하나의 시간을 다시 흐르게 한다. 한 번만 — 쓰임은 대화 선택지로만(값 0이라 팔 수 없다).",
       "source": "original",
       "icon": "dawn_shard"
+    },
+    {
+      "id": "olunes_little_bell",
+      "name": {
+        "ko": "올루네의 작은 종",
+        "en": "Olune's Little Bell"
+      },
+      "category": "magic",
+      "rarity": "rare",
+      "weight_kg": 0.1,
+      "price_gp": 160,
+      "material": "metal",
+      "slot": "amulet",
+      "equip": {
+        "modifiers": [
+          {
+            "type": "modify",
+            "stat": "saving_throw_flat",
+            "ability": "wis",
+            "add": 1
+          }
+        ],
+        "spells": [
+          {
+            "id": "sanctuary",
+            "recharge": "long",
+            "uses": 1
+          },
+          {
+            "id": "prayer_of_healing",
+            "recharge": "long",
+            "uses": 1
+          }
+        ]
+      },
+      "notes_ko": "지혜 내성 +1. 성역(1레벨)·치유의 기도(2레벨)를 긴 휴식마다 1회씩. 값은 같은 희귀도 목걸이(치유의 말 목걸이 160gp) 기준. 올루네 사원 종탑의 보상.",
+      "source": "original",
+      "icon": "amber_amulet"
     }
   ]
 }

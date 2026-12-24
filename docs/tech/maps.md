@@ -31,6 +31,7 @@
 - 멈춘 사람 `figures`(2026-12-23 — scripts/rules/figures.gd 칸 막기, scenes/battle/map_figures.gd 그림): 맵 또는 도면 층에 [{id, cell, look(art.doll 꼴), facing, size, pose [동작, 시각], amber(기본 참 — 모습의 색을 호박빛으로 당김), beam(하늘로 가는 빛줄기, look 없이도 됨), solid, when}]. 플래그가 바뀌면 Quests.apply_flags가 칸을, 화면이 그림을 다시 맞춘다. 인형은 한 번만 그린다(UPDATE_ONCE).
 - 도면 층 `flags: [{rect, flags}]`(방 안 그림자 칸 등), 지붕 `type: "flat"`(성가퀴 옥상), 겉모양 `keep`(성탑), ruin_build gatehouse `"open": true`(열린 문). 스폰 `look`: 몬스터 인형 겉모습만 덮기(`scale` = 아이 키).
 - 맵 `art.moods [{when, exposure, sfx}]`: 조건이 맞으면 화면 밝기를 천천히 바꾸고 소리 한 번(닻을 끊은 뒤 하늘). 본보기 seventh_gate.
+- 지붕 `belfry: [창 수, 창 높이]`(2026-12-24, building_belfry.gd): 꼭대기 층 앞벽에 아치 틈과 기운 종. 연결 `name_b` = b 끝에서 보일 이름. 다리·복도 앞면의 아치는 ruin_build recess·arch를 벽면보다 0.16칸 앞에(z = 벽 줄 + 0.16 — 더 붙이면 돌 면에 파묻혀 검은 조각만 보인다). 맵 가장자리로 나가는 길은 벽 대신 flags impassable로 막아야 트여 보인다. 본보기 olune_sanctum.
 - 도면의 숨은 방(2026-12-23): 층에 `secrets`(칸은 rows에서 `#`)와 `hidden: [{"by": 문 칸, "rect": [x, y, 너비, 높이]}]` — 찾기 전에는 벽 높이 판으로 덮고 소품을 감춘다. 북쪽이 벽인 칸의 그림·선반·옷걸이(WALL_HUNG)는 벽면에 걸린다.
   글자: `#` 벽 · `.` 바닥 · `d` 방문 · `1` 복층으로 오르는 디딤 · `2` 복층(+2) · `U` 위층 계단 ↔ 다음 층의 `N`. 계단이 복층에 있으면 `"heights": {"U": 2}`. 모든 층은 같은 크기.
   집 터에 있던 art.props·칸 flags는 도면이 대신하고(원본 데이터는 남아 있음) 물체·인물·조사는 그대로 둔다 — 벽·가구와 겹치지 않는지 확인. 가구는 칸막이 바로 북쪽 칸에 두면 가려진다.

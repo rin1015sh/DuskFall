@@ -133,3 +133,4 @@
 ## 이야기 물건 쓰기(2026-12-23)
 
 - 대화 효과 `take_item {item, count}`(dialogue.gd): 파티 소지품 → 모자라면 보관함(stash). 선택지는 플래그(`has_…`)로 열고, 조각을 쓴 노드에서 빼낸다. 시험 tests/test_seventh_gate.gd.
+- 대화 효과 `pacify {faction}`(2026-12-24): 세력을 적으면 대화 상대가 아닌 그 무리를 중립으로 눕힌다(처치 경험치). 레버 연결 `vanish`의 `note {ko, en}` = 알림 글. 대화 `speaker_figure: "<figures id>"` = 생물이 아닌 사람이 말할 때 카메라·초상을 그 모습으로(scene_dialog `_speaker_figure`). 시험 tests/test_olune_sanctum.gd.

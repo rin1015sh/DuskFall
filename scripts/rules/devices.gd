@@ -8,7 +8,7 @@ extends RefCounted
 ##       N개가 함께 켜지면 flag를 켠다(한 번 켜지면 남는다 — 거울 넷·가로등 일곱, 2026-12-16 M9). 장치 하나는 한 번만 센다(껐다 켜도).
 ##     {"surface"|"roll"|"collapse": …} — 쏟기·굴러가는 바위·무너지는 바닥(contraptions.gd, 켜질 때만)
 ##     {"vanish": "<몬스터 id>"} — 켜질 때, 장치에서 가장 가까운 그 종류의 적 하나가 사라진다(가로등 → 늘어진 그림자, 2026-12-23).
-##       물리친 것으로 친다(경험치 — retreat.gd와 같은 길). 장치마다 하나라 그 적보다 장치가 적으면 남은 적은 싸운다.
+##       "note" {ko, en} = 알림 글(없으면 "빛에 사라졌다" — 종소리에 눕는 사제들). 물리친 것으로 친다(경험치 — retreat.gd와 같은 길). 장치마다 하나라 그 적보다 장치가 적으면 남은 적은 싸운다.
 ##     "do" 생략 = toggle: 장치 상태를 따른다(켜짐 = 열림·해제·true).
 ##   perceive: 숨은 장치(dc_find) 자동 지각 — 함정 발견과 같은 규칙(룰북 5단계: 3칸 안, 캐릭터마다 1회, 지혜(지각) 숨은 굴림).
 
@@ -33,7 +33,7 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 	if link.has("count"):
 		return _count(world, link, on, src)
 	if link.has("vanish"):
-		return _vanish(world, str(link["vanish"]), at) if on else ""
+		return _vanish(world, str(link["vanish"]), at, str(link.get("note", {}).get("ko", "빛에 사라졌다"))) if on else ""
 	if link.has("surface") or link.has("roll") or link.has("collapse"):
 		return load("res://scripts/rules/contraptions.gd").apply_link(world, link, on)  # 쏟기·굴러가는 바위·무너짐(2026-12-19)
 	if link.has("door"):
@@ -81,7 +81,7 @@ static func apply_link(world: Dictionary, link: Dictionary, on: bool, src: Strin
 	return ""
 
 
-static func _vanish(world: Dictionary, monster: String, at: Vector2i) -> String:
+static func _vanish(world: Dictionary, monster: String, at: Vector2i, how: String) -> String:
 	var grid: Node = world["grid"]
 	var best: Node = null
 	var best_d := VANISH_TILES + 1
@@ -94,7 +94,7 @@ static func _vanish(world: Dictionary, monster: String, at: Vector2i) -> String:
 			best_d = d
 	if best == null:
 		return ""
-	var note := "%s — 빛에 사라졌다" % best.label()
+	var note := "%s — %s" % [best.label(), how]
 	load("res://scripts/rules/retreat.gd").retreat(world, best)
 	return note
 

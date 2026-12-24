@@ -2,10 +2,24 @@
   "schema": "dialogue_v1",
   "id": "olune_last",
   "note_ko": "[C-브루나-2]·[2-14] 올루네 사원 지성소. 죽지 못하는 여신(진실 9의 반쪽 — 목소리의 정체). B2-3: 보내 드림·빛을 받음·목소리 수락 / 브루나 없으면 주인공이.",
+  "on_enter": {
+    "map": "olune_sanctum",
+    "zone": "sanctum_heart",
+    "requires": [
+      "!bruna_goddess_released",
+      "!bruna_mantle_taken",
+      "!bruna_voice_embraced",
+      "!olune_released",
+      "!olune_given_to_king"
+    ],
+    "priority": 9,
+    "once": false
+  },
   "speaker": {
     "ko": "올루네",
     "en": "Olune"
   },
+  "speaker_figure": "olune",
   "attitude": "friendly",
   "start": "greet",
   "source": "original",
@@ -121,6 +135,7 @@
             "en": "Accept the voice's offer, Bruna."
           },
           "requires": [
+            "bruna_in_party",
             "bruna_voice_answered"
           ],
           "goto": "embraced"

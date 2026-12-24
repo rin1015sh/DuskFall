@@ -192,7 +192,7 @@ static func look_for(species_id: String, app: Dictionary, class_id: String = "",
 ## 몬스터 인형 모습(데이터 art.doll — 장비 칸이 없어 데이터가 정한다): template·skin·hair·extras·tunic·armor·helmet(색)·cloak·
 ## weapon(근접)·ranged(원거리 — 원거리 공격 때 바꿔 든다, 메타 doll_set)·offhand, 그대로 넘기는 body_mul·eye_color·eye_doll·horn_color·bare(옷 없음).
 const MONSTER_PASS := ["body_mul", "eye_color", "eye_doll", "horn_color", "bare", "body", "shape", "skin2", "skin_kind", "front_legs",
-	"wing_color", "wing_span", "hunch", "arms_forward", "snout_len", "tail_k", "face_marks", "anatomy", "loin_color"]
+	"wing_color", "wing_span", "hunch", "arms_forward", "snout_len", "tail_k", "face_marks", "anatomy", "loin_color", "mood"]
 
 
 ## 짐승·괴물 인형(beast_rig.gd)으로 그릴 모습인가: body가 아래 다섯 중 하나일 때만(모르는 값은 사람형 — 2026-12-23 버그: 생성한 캐릭터의

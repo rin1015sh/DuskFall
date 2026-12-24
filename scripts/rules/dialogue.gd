@@ -217,10 +217,12 @@ func _apply(effects: Array) -> void:
 			"pacify":
 				# 평화 해결: 상대 세력 전원이 중립이 된다(구역 보상은 적이 남지 않으면 받는다).
 				# BG3: 말로 피한 전투도 그 적들의 처치 경험치를 준다(나중에 죽여도 다시 주지 않는다 — xp_given)
-				if npc != null:
+				# "faction": 상대가 아닌 무리(브루나와 부르는 노래에 눕는 사제들)
+				var fac := str(e.get("faction", npc.faction if npc != null else ""))
+				if npc != null or fac != "":
 					var xp := 0
 					for o: Node in world["grid"].creatures():
-						if o == npc or (npc.faction != "" and o.faction == npc.faction):
+						if (o == npc and not e.has("faction")) or (fac != "" and o.faction == fac):
 							if o.team == "enemy" and not o.get_meta("xp_given", false):
 								o.set_meta("xp_given", true)
 								xp += Progression.defeat_xp(world, o)

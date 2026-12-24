@@ -1,0 +1,177 @@
+{
+  "schema": "monster_v1",
+  "id": "bell_keeper",
+  "name": {
+    "ko": "종 지기",
+    "en": "Bell Keeper"
+  },
+  "size": "medium",
+  "creature_type": "undead",
+  "cr": 5,
+  "xp": 1800,
+  "level": 8,
+  "xp_category": "miniboss",
+  "proficiency_bonus": 3,
+  "ac": 15,
+  "hp": 112,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 18,
+    "dex": 14,
+    "con": 17,
+    "int": 10,
+    "wis": 13,
+    "cha": 15
+  },
+  "saves": {
+    "str": 4,
+    "dex": 2,
+    "con": 6,
+    "int": 0,
+    "wis": 4,
+    "cha": 2
+  },
+  "actions": [
+    {
+      "id": "clapper_swing",
+      "name": {
+        "ko": "종추 휘두르기",
+        "en": "Clapper Swing"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 7,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "2d8+4",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "dice": "1d8",
+          "damage_type": "necrotic"
+        }
+      ]
+    },
+    {
+      "id": "life_drain",
+      "name": {
+        "ko": "생명 흡수",
+        "en": "Life Drain"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 14,
+      "range_tiles": 1,
+      "targets": 1,
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "2d8+4",
+          "damage_type": "necrotic",
+          "reduce_hp_max": true
+        }
+      ],
+      "replaces_attack": true
+    },
+    {
+      "id": "tilted_toll",
+      "name": {
+        "ko": "기울어진 종소리",
+        "en": "Tilted Toll"
+      },
+      "type": "save",
+      "ability": "con",
+      "dc": 14,
+      "range_tiles": 3,
+      "recharge": "5-6",
+      "area": {
+        "shape": "sphere",
+        "radius_tiles": 3
+      },
+      "fail": [
+        {
+          "type": "damage",
+          "dice": "6d8",
+          "damage_type": "thunder"
+        }
+      ],
+      "success": [
+        {
+          "type": "damage",
+          "dice": "6d8",
+          "damage_type": "thunder",
+          "scale": 0.5
+        }
+      ]
+    }
+  ],
+  "weight_kg": 95,
+  "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/bone_knight.webp",
+    "doll": {
+      "skin": "#6e6a5c",
+      "hair": "#b8b0a0",
+      "hair_style": "hair_long",
+      "eye_color": "#ffb040",
+      "eye_doll": {
+        "white": false
+      },
+      "tunic": "#4a3a2c",
+      "armor": "chain_mail",
+      "weapon": "maul",
+      "cloak": "cloak_of_protection",
+      "cloak_color": "#6b5732",
+      "outfit_parts": [
+        "stole"
+      ],
+      "accent": "#c8a868",
+      "accent2": "#d0a040",
+      "anatomy": {
+        "skull": "gaunt",
+        "stance": {
+          "splay": 4,
+          "neck": 6
+        }
+      }
+    }
+  },
+  "source": "original",
+  "senses": {
+    "darkvision_tiles": 12
+  },
+  "resistances": [
+    "necrotic"
+  ],
+  "immunities": [
+    "poison"
+  ],
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "skills": {
+    "perception": 4
+  },
+  "traits": [
+    {
+      "id": "sunlight_sensitivity",
+      "name": {
+        "ko": "햇빛 민감",
+        "en": "Sunlight Sensitivity"
+      }
+    }
+  ],
+  "multiattack": {
+    "count": 2,
+    "actions": [
+      "clapper_swing",
+      "life_drain"
+    ]
+  },
+  "ai": {
+    "style": "melee"
+  },
+  "notes_ko": "자체 몬스터(황혼낙하 — 올루네 사원 종탑). 종 일곱 가운데 하나를 쳐서 깨운 존재. 바탕 SRD 와이트(CR 3)를 힘 18·HP 112로 키우고 종추(큰망치)와 재충전 종소리(천둥 6d8)를 더함 — 7~8레벨 4인 선택 전투용(사용자 확인 2026-12-24). 햇빛 민감은 와이트 그대로."
+}

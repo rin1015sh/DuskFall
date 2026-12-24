@@ -24,6 +24,7 @@
   T 키·화면 위 [살펴보기] 단추(오토로드 TermInspect — 설명 글이 보일 때만 뜸)로 모드를 켜면 링크를 눌러 풀이 카드, 카드 속 말도 눌러 겹쳐 연다(최대 4겹), 카드 밖 = 닫기, T·Esc = 끄기.
   글이 아닌 것(상태 칩·주문서 칸)은 TermText.attach(칸, 키). 풀이: data/rules/glossary.json(손으로 쓴 ko·en — 상태 90·표면 24·용어 49), 없으면 Glossary.auto_condition(효과 데이터), 주문은 행동 설명(레벨·사거리·주사위).
   쓰는 곳: 아이템 카드·행동 설명 카드(battle_scene info_body)·레벨 업·캐릭터 생성 글·살펴보기 창 줄·캐릭터 창 상태 칩·주문서 칸. 수동 턴제는 B로 옮김(사용자 결정).
+  글보다 고르기가 먼저인 단추(생성 화면 외형 카드·색)는 메타 `pick_only`를 달아 살펴보기(T) 중에도 눌린다(2026-12-24).
   단추·모든 창(2026-12-18): [T 살펴보기] 단추는 화면 위가 아니라 가장 최근에 보인 설명 글(TermText)을 감싼 카드(PanelContainer) 오른쪽 위에 작게 붙는다(term_inspect.gd — 카드가 화면 밖이면 안쪽, 앵커가 없으면 위 가운데). 툴팁이 떠 있을 때 T = 그 툴팁을 풀이 카드로 고정(TermInspect.open_text — 첫 줄 제목, 나머지 TermText), 켜진 상태에서 툴팁 있는 칸(위로 4단계 부모까지)을 누르면 고정 — 글이 Label·툴팁뿐인 창에서도 T가 된다.
   색·틀은 scenes/ui/ui_style.gd 하나로(어두운 갈색 바탕, 청동·금 테두리, 둥근 모서리, 채도 낮춘 색, 제목 명조체). 새 화면도 이 스타일을 쓴다.
   틀 그림은 scenes/ui/ornate_box.gd(StyleBox — kind window·tooltip·slot·pill·bar·fill·sep). **2026-12-23부터 먹선 화풍**(docs/art/INK_STYLE.md UI 틀): 먹선 + 나무 띠 + 모서리 쇠판(corner_plate)·못(stud)·가운데 못판(knot)·제목 옆 쇠 막대(bar_arm). 사각형만 그려 틀 하나 = 그리기 한 번. 부르는 쪽은 그대로. panel()·slot()·pill()·bar_*()·테마 구분선·스크롤바·글 입력칸이 모두 이것을 돌려준다 — StyleBoxFlat을 새로 만들지 말고 이 함수들을 쓴다(덮어쓸 때는 duplicate()).

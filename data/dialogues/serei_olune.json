@@ -1,0 +1,138 @@
+{
+  "schema": "dialogue_v1",
+  "id": "serei_olune",
+  "note_ko": "[2-14] 지성소 문 앞의 세레이 담(serei_met_bruna·!dead_serei) — 브루나의 거울. 들어가지 못한다. 여신이 끝난 뒤에는 한마디가 달라진다.",
+  "speaker": {
+    "ko": "원장 세레이 담",
+    "en": "Abbess Serei Dahm"
+  },
+  "attitude": "friendly",
+  "start": "greet",
+  "source": "original",
+  "starts": [
+    {
+      "requires": [
+        "bruna_mantle_taken"
+      ],
+      "node": "after_mantle"
+    },
+    {
+      "requires": [
+        "bruna_goddess_released|olune_released"
+      ],
+      "node": "after_rest"
+    },
+    {
+      "requires": [
+        "bruna_voice_embraced|olune_given_to_king"
+      ],
+      "node": "after_given"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "(원장이 지성소 문 앞에 서 있다. 손은 문고리 위에 있는데 밀지 않는다.) 잠깐 들렀어요. 금방 본원으로 돌아가야 해요. …스무 해를 닦은 종인데, 저렇게 기울어 있는 걸 보니 손이 근질거리네요.",
+        "en": "(The abbess stands at the sanctum door, a hand on the latch. She doesn't push.) I only stopped by. I'm needed back at the House. ...Twenty years I polished those bells. Seeing them tilted like that makes my hands itch."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "[브루나] 원장님도 그 목소리를 들었죠.",
+            "en": "[Bruna] You heard that voice too."
+          },
+          "goto": "bruna",
+          "requires": [
+            "bruna_in_party"
+          ]
+        },
+        {
+          "text": {
+            "ko": "왜 안 들어가요?",
+            "en": "Why don't you go in?"
+          },
+          "goto": "door"
+        },
+        {
+          "text": {
+            "ko": "먼저 들어갈게요.",
+            "en": "We'll go in first."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "bruna",
+      "text": {
+        "ko": "나도 들었어, 브루나. 그 목소리. 다정했지? 우리 여신은 15년 동안 한마디도 안 했는데. (웃는다. 눈은 문에서 떨어지지 않는다)",
+        "en": "I heard it too, Bruna. That voice. It was kind, wasn't it? Our goddess hasn't said a word in fifteen years. (She smiles. Her eyes don't leave the door.)"
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "왜 안 들어가요?",
+            "en": "Why don't you go in?"
+          },
+          "goto": "door"
+        },
+        {
+          "text": {
+            "ko": "…",
+            "en": "..."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "text": {
+        "ko": "대답할까 봐요. (한참 뒤에) 안 할까 봐 무서웠던 시절은 지났어요. 지금은 대답할까 봐 무서워요. 그럼 내가 그 사람들을 왜 세워 뒀는지 말해야 하잖아요.",
+        "en": "In case she answers. (A long pause.) I used to be afraid she wouldn't. Now I'm afraid she will. Then I'd have to tell her why I've kept all those people standing."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "먼저 들어갈게요.",
+            "en": "We'll go in first."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "그래요. …안부 전해 주세요. 종 닦던 세레이라고 하면 아실 거예요.",
+        "en": "Yes. ...Give her my regards. Tell her it's Serei, who polished the bells. She'll know."
+      },
+      "end": true
+    },
+    {
+      "id": "after_rest",
+      "text": {
+        "ko": "(손이 문고리에서 떨어져 있다.) 방금 울렸죠. 한 번. 스무 해를 닦았는데 처음 듣는 소리 같네요. …가 봐야겠어요. 우리 사람들이 깨어 있을 때 보고 싶어졌어요.",
+        "en": "(Her hand has left the latch.) It rang just now, didn't it? Once. Twenty years I polished it, and it sounded like the first time. ...I should go. I find I want to see my people awake."
+      },
+      "end": true
+    },
+    {
+      "id": "after_mantle",
+      "text": {
+        "ko": "(브루나의 손등을 오래 본다.) 따뜻하네요, 형제님. 대답해 주는 쪽이 됐군요. …그 자리, 나는 못 앉았을 거예요. 나라면 아무도 못 보냈을 테니까.",
+        "en": "(She looks at the back of Bruna's hand for a long time.) It's warm, brother. You've become the one who answers. ...I couldn't have sat there. I'd never have let a single one of them go."
+      },
+      "end": true
+    },
+    {
+      "id": "after_given",
+      "text": {
+        "ko": "(눈을 감고 귀를 기울인다.) 들리세요? 이제 어디서나 들려요. 크고, 다정하고. (손이 떨린다) …그런데 왜 종소리가 듣고 싶을까요.",
+        "en": "(She closes her eyes, listening.) Do you hear it? It's everywhere now. Loud, and kind. (Her hands shake.) ...So why do I want to hear a bell?"
+      },
+      "end": true
+    }
+  ]
+}

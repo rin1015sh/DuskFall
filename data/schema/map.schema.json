@@ -621,6 +621,12 @@
                     "vanish": {
                       "type": "string"
                     },
+                    "note": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["ko", "en"],
+                      "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}
+                    },
                     "count": {
                       "type": "string"
                     },
@@ -2272,6 +2278,12 @@
                 "type": "string"
               }
             }
+          },
+          "name_b": {
+            "$comment": "b 끝에서 보일 이름(아래에서 위로 등 — 없으면 name)",
+            "type": "object",
+            "required": ["ko", "en"],
+            "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}
           },
           "art_a": {
             "type": "string"

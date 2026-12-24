@@ -91,7 +91,7 @@
 | `house_of_evening` | 큰 | 2 | 02_act2 2절 |
 | `old_observatory` | 중간(3층) | 2 | 02_act2 5절 — **만듦 2026-12-23**(80×80, 호박 평원 협곡 길과 이어짐) |
 | `seventh_gate` | 중간 | 2 | 02_act2 6절 — **만듦 2026-12-23**(80×80, 호박 평원 남동 길과 이어짐) |
-| `olune_sanctum` | 중간 | 2 | 02_act2 7절 |
+| `olune_sanctum` | 중간 | 2 | 02_act2 7절 — **만듦 2026-12-24**(80×80, 호박 평원 북동 길과 이어짐) |
 | `amber_garden` | 작은 | 2 | 02_act2 8절 |
 | `greyear_warren` | 중간 | 2(선택) | 02_act2 10절 |
 | `calledan` | 큰 | 3 | 03_act3 1절 |
@@ -117,7 +117,7 @@
 | 베스페론 | 12 | 위저드 왕(해의 칼·시간 멈춤·이름 부르기) | 3 |
 
 ### 6.3 새 아이템·상점
-- `wooden_horse` 깎다 만 나무 말(1막), `dawn_shard` 새벽 조각(2막, 1회), 올루네의 작은 종(2막 선택 보상 — 브루나 장비), 회색귀 지도(태그 `greyear_tunnel_map`로 대신 가능).
+- `wooden_horse` 깎다 만 나무 말(1막), `dawn_shard` 새벽 조각(2막, 1회), `olunes_little_bell` 올루네의 작은 종(2막 선택 보상 — 브루나 장비, 만듦 12-24), 회색귀 지도(태그 `greyear_tunnel_map`로 대신 가능).
 - 상점 `shop_mill`(선 루트 피난처), `shop_house`(악 루트 은신처 — 마비·수면 소모품).
 - 캠프지기 이름 → **우르사**(하프오크, 기존 캠프지기 NPC 이름만 교체).
 
@@ -192,6 +192,8 @@
 | `torvan_faces` [2-11] | `seventh_gate` / `village_lane` | `torvan` | `torvan_in_party`, `!seventh_anchor_cut` | 예 |
 | `sayra_gate` [C-사이라-2] | `seventh_gate` / `rine_spot` | `sayra` | `sayra_in_party`, `!sayra_let_go_revealed` | 예 |
 | `sky_sinks` [2-13] | `seventh_gate` / `tower_foot` | — | `seventh_anchor_cut` | 예 |
+| `cloister_song` [2-14] | `olune_sanctum` / `cloister_gate` | `bruna` | `bruna_in_party`, `!os_priests_rest` | 예 |
+| `olune_last` [2-14] | `olune_sanctum` / `sanctum_heart` | —(figure `olune`) | 여신 결과 플래그 다섯이 모두 없음 | 아니오 |
 | `lamplighter_bells` [2-19] | `amber_fields` / `hill` | — | — | 예 |
 | `calledan_threshold` [2-20] | `amber_fields` / `calledan_gate` | — | `!act3_started` | 아니오 |
 | `calledan_factions` [3-03] | `calledan` / `square` | — | — | 예 |

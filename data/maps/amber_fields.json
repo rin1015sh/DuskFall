@@ -2749,9 +2749,12 @@
    "wobble": 0.0,
    "material": "stone",
    "floor": "floor_cobble"
-  }
+  },
+  {"type": "path", "note_ko": "북동 길 끝 → 올루네 사원 이동 칸(2026-12-24)", "points": [[154.5, 9], [154.5, 0.5]], "width": 3, "wobble": 0.0, "material": "earth", "floor": "ground_hardpan"},
+  {"type": "flags", "note_ko": "북쪽 테두리(길이 지운 자리 — 벽 대신 트인 길로 보인다)", "points": [[152, 0], [158, 0], [158, 1], [152, 1]], "flags": ["impassable"]}
  ],
  "spawns": [
+  {"id": "temple_entry", "cell": [154, 4]},
   {
    "id": "fighter",
    "cell": [
@@ -4313,6 +4316,9 @@
   }
  ],
  "transitions": [
+  {"cell": [153, 2], "to": "olune_sanctum", "spawn": "amber_entry", "name": {"ko": "올루네 사원으로", "en": "To the Temple of Olune"}},
+  {"cell": [154, 2], "to": "olune_sanctum", "spawn": "amber_entry", "name": {"ko": "올루네 사원으로", "en": "To the Temple of Olune"}},
+  {"cell": [155, 2], "to": "olune_sanctum", "spawn": "amber_entry", "name": {"ko": "올루네 사원으로", "en": "To the Temple of Olune"}},
   {
    "cell": [
     2,

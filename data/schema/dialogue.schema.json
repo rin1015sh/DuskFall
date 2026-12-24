@@ -49,6 +49,11 @@
     "speaker": {
       "$ref": "#/$defs/text"
     },
+    "speaker_figure": {
+      "$comment": "말하는 이가 생물이 아니라 맵 figures의 모습일 때(누워 있는 올루네) — 대화창 초상과 카메라가 그 figure를 쓴다.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
     "attitude": {
       "enum": [
         "friendly",
@@ -307,6 +312,11 @@
         },
         "shop": {
           "type": "string"
+        },
+        "faction": {
+          "$comment": "pacify: 이 세력을 눕힌다(없으면 대화 상대와 그 세력)",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
         },
         "who": {
           "$comment": "leave_party: 떠나는 동료의 스폰 id(없으면 대화 상대)",

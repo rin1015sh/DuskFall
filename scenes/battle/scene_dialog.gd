@@ -9,6 +9,7 @@ const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
+const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
@@ -25,11 +26,13 @@ func _open_dialogue(id: String, npc: Node) -> void:
 	if s.dlg == null:
 		return
 	# 대화 카메라(BG3 참고): 두 사람 사이로 다가가 확대, 닫으면 되돌린다
-	if npc != null and s.views.has(npc) and s.views.has(s.selected):
+	var fig := _speaker_figure()
+	if s.views.has(s.selected) and (npc != null and s.views.has(npc) or not fig.is_empty()):
 		s._cam_before = {"pos": s.cam_target, "zoom": s.cam_zoom, "follow": s.follow}
 		s.follow = false
 		# 두 사람 가운데에서 화면 70px 아래를 본다(대화창 자리만큼 인물이 위로)
-		var mid: Vector3 = (s.views[npc].position + s.views[s.selected].position) / 2.0 - Vector3(0, 70.0 / V.STEP_PX, 0)
+		var other: Vector3 = s.views[npc].position if fig.is_empty() else _figure_at(fig)
+		var mid: Vector3 = (other + s.views[s.selected].position) / 2.0 - Vector3(0, 70.0 / V.STEP_PX, 0)
 		var tw := s.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(s, "cam_target", mid, 0.45)
 		tw.tween_property(s, "cam_zoom", 1.35, 0.45)
@@ -41,11 +44,34 @@ func _open_dialogue(id: String, npc: Node) -> void:
 	_show_dialogue()
 
 
+## 말하는 이가 맵의 굳은·누운 모습(figures)이면 그 항목(대화 speaker_figure — 올루네)
+func _speaker_figure() -> Dictionary:
+	var id := str(s.dlg.data.get("speaker_figure", "")) if s.dlg != null else ""
+	if id != "":
+		for f: Dictionary in Figures.list(s.world):
+			if str(f["id"]) == id:
+				return f
+	return {}
+
+
+func _figure_at(f: Dictionary) -> Vector3:
+	var p := Vector2(int(f["cell"][0]) + 0.5, int(f["cell"][1]) + 0.5)
+	return Vector3(p.x, s.map_view.ground_at(p), p.y)
+
+
 func _show_dialogue() -> void:
 	s.dlg_panel.visible = true
 	s.hotbar.visible = false
 	var who: Node = s.dlg.npc
-	s.dlg_portrait.texture = S.framed_tex(who, Vector2(86, 86), 4.0) if who != null and is_instance_valid(who) else null
+	var fig := _speaker_figure()
+	if fig.has("look"):
+		var doll := Node.new()  # 겉모습 계산용(생물 아님 — map_figures와 같음)
+		doll.set_meta("monster", "figure")
+		doll.set_meta("art", {"doll": fig["look"]})
+		s.dlg_portrait.texture = S.framed_tex(doll, Vector2(86, 86), 4.0)
+		doll.free()
+	else:
+		s.dlg_portrait.texture = S.framed_tex(who, Vector2(86, 86), 4.0) if who != null and is_instance_valid(who) else null
 	s.dlg_portrait.get_parent().visible = s.dlg_portrait.texture != null
 	var me: Node = s.dlg.speaker
 	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null

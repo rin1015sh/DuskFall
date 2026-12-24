@@ -60,6 +60,8 @@ func build() -> void:
 		_turret(r["turret"], height_at(float(r["turret"][0]), float(r["turret"][1]), x0, x1, z0, z1, y))
 	if r.has("dome"):
 		Dome.build(m, st, r["dome"], y)
+	if r.has("belfry"):
+		load("res://scenes/battle/building_belfry.gd").build(m, r["belfry"], x0, x1, z1, y)
 	Dress.ivy(m, b, y, eave)
 
 
