@@ -227,8 +227,10 @@ void fragment() {
 			vec3 tint = lv > 0.5 ? mix(dusk, warm, (lv - 0.5) * 2.0) : mix(night, dusk, lv * 2.0);
 			// 상자 벽의 그늘은 북·동 변이 자로 그은 듯 곧아 타일 경계로 읽혔다(2026-12-24) — 그 변만 물결로 흔든다.
 			// 가로는 동쪽으로만 비켜 읽는다(서쪽은 그늘을 드리운 벽 칸 — 밝은 틈이 샌다)
-			vec2 sw = vec2(vnoise(p * vec2(0.9, 1.1) + 21.0) * 0.55 + vnoise(p * 4.3 + 5.0) * 0.16,
-				(vnoise(p * vec2(1.1, 0.8) + 63.0) - 0.5) * 0.9 + (vnoise(p * 4.7 + 31.0) - 0.5) * 0.24);
+			// 서 있는 그림(나무)은 z가 한 줄이라 그늘 변이 세로 직선이 됐다 — 물결에 높이도 넣는다
+			vec2 pw = p + vec2(0.0, floor(w.y * dot_px) / dot_px);
+			vec2 sw = vec2(vnoise(pw * vec2(0.9, 1.1) + 21.0) * 0.55 + vnoise(pw * 4.3 + 5.0) * 0.3,
+				(vnoise(pw * vec2(1.1, 0.8) + 63.0) - 0.5) * 0.9 + (vnoise(pw * 4.7 + 31.0) - 0.5) * 0.24);
 			float sg = on_roof ? 1.0 : max(texture(shadow_tex, uv).r, texture(shadow_tex, (p + sw - l_origin) / l_size).r);  // 줄어들기만(벽 윗면에 번지지 않게)
 			float sh = smoothstep(0.36, 0.64, sg);  // 그림자 가장자리(2026-12-22: 0.15~0.85는 반 칸 넘게 번져 흐려 보였다)
 			outc = tint * mix(shade, vec3(1.0), sh);

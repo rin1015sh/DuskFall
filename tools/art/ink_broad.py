@@ -1,0 +1,65 @@
+"""활엽수 수관 그리개(2026-12-24 — 사용자: 잎 자체가 잔디와 안 맞음). 입체 계산은 ink_evergreen.volume을 같이 쓴다.
+
+옛 잎(ink_tree.foliage)은 동글동글한 알갱이를 사방으로 찍어 브로콜리처럼 보였다(잔디·상록수는 한 방향으로 흐르는 결).
+덩이 → 잎다발을 높이판에 놓고, 잎은 다발 가운데에서 바깥·아래로 흐르는 결로 끊는다. 한 결 = 한 색.
+"""
+import numpy as np
+import ink_evergreen as E
+
+# (dx, dy, 크기): 위(뒤) → 아래(앞). 아래 덩이의 밝은 머리가 위 덩이의 어두운 밑을 가린다
+PLANS = {
+    "round": [(0.06, -0.66, 0.42), (-0.42, -0.46, 0.44), (0.5, -0.36, 0.42), (0.04, -0.2, 0.5), (-0.62, 0.04, 0.42), (0.66, 0.14, 0.38), (-0.22, 0.24, 0.46), (0.34, 0.36, 0.44), (-0.56, 0.5, 0.34), (0.02, 0.64, 0.36), (0.56, 0.6, 0.3)],
+    "oak": [(-0.12, -0.68, 0.38), (0.36, -0.52, 0.4), (-0.5, -0.34, 0.42), (0.1, -0.2, 0.44), (0.68, -0.08, 0.38), (-0.74, 0.2, 0.34), (-0.24, 0.2, 0.42), (0.36, 0.3, 0.42), (-0.52, 0.56, 0.34), (0.74, 0.44, 0.29), (0.12, 0.68, 0.32)],
+    "tall": [(0.1, -0.84, 0.46), (-0.32, -0.58, 0.48), (0.42, -0.42, 0.48), (-0.1, -0.24, 0.56), (0.46, 0.04, 0.46), (-0.46, 0.1, 0.48), (0.14, 0.32, 0.56), (-0.4, 0.52, 0.44), (0.5, 0.56, 0.4), (0.04, 0.78, 0.42)],
+    "umbrella": [(-0.06, -0.56, 0.44), (0.46, -0.36, 0.42), (-0.52, -0.26, 0.44), (0.1, -0.06, 0.46), (-0.72, 0.24, 0.32), (0.72, 0.18, 0.34), (-0.3, 0.32, 0.4), (0.36, 0.42, 0.38), (0.02, 0.6, 0.3)],
+}
+# 결: (다발 크기 도트, 다발 수 배율, 잎 길이, 잎 폭, 잎 간격, 덩이 면 세기, 다발 면 세기)
+STYLES = {
+    "blade": dict(tuft=4.2, many=1.25, needle=3.8, wide=0, sp=1.9, mass=0.62, own=0.34),   # 풀잎 결
+    "leaf": dict(tuft=5.6, many=0.85, needle=4.0, wide=1, sp=3.1, mass=0.66, own=0.36),    # 뾰족한 넓은 잎
+    "bush": dict(tuft=4.4, many=0.95, needle=3.2, wide=1, sp=2.7, mass=0.6, own=0.38),    # 덤불·덩굴: 잎이 작다
+}
+
+STYLE = "leaf"  # 게임에 쓰는 결
+
+
+def plan(r, kind, cx, cy, rx, ry):
+    m = min(rx, ry)
+    out = []
+    for dx, dy, s in PLANS.get(kind, PLANS["round"]):
+        dx, dy, s = dx + r.uniform(-0.05, 0.05), dy + r.uniform(-0.05, 0.05), s * r.uniform(0.94, 1.08)
+        z = np.sqrt(max(0.05, 1 - dx * dx - dy * dy)) * m * 0.72 + dy * m * 0.55
+        a, b = s * (rx * 0.6 + m * 0.4), s * (ry * 0.35 + m * 0.65) * 0.9
+        out.append((float(np.clip(cx + dx * rx, cx - rx + a, cx + rx - a)), float(np.clip(cy + dy * ry, cy - ry + b, cy + ry - b)), z, a, b))
+    return out
+
+
+def crown(p, masses, pal, body, style="leaf", base=2.45, holes=0.0):
+    r, st = p.r, STYLES[style]
+    cx, cy, rx, ry = body
+    balls = [(cx + rx * 0.04, cy + ry * 0.05, -10.0, rx * 0.74, ry * 0.76, np.pi / 2, np.array([0.3, 0.5, 0.4]), -2.0)]  # 속: 깊은 그늘
+    for mx, my, mz, a, b in masses:
+        n = max(8, int(a * b * 3.2 / st["tuft"] ** 2 * st["many"]))
+        for k in range(n):
+            t, d = k * 2.39996 + mx, np.sqrt((k + 0.5) / n) * 0.92
+            ux, uy = np.cos(t) * d, np.sin(t) * d
+            dome = np.sqrt(1 - d * d)
+            x, y = mx + ux * a * 0.9 + r.uniform(-0.8, 0.8), my + uy * b * 0.9 + r.uniform(-0.8, 0.8)
+            gx, gy = (x - cx) / rx, (y - cy) / ry
+            nn = np.array([ux * st["mass"] + gx * 0.62, uy * st["mass"] + gy * 0.66 - 0.05, dome * 0.55 + 0.2])
+            nn = nn / np.linalg.norm(nn)
+            if holes and r.random() < holes:
+                continue
+            s = st["tuft"] * r.uniform(0.85, 1.18)
+            ang = np.arctan2(uy * 0.8 + 0.55, ux * 1.05 + r.uniform(-0.15, 0.15))
+            balls.append((x, y, mz + dome * min(a, b) * 0.85, s, s * 0.82, ang, nn, -2.4 * np.clip(uy - 0.1, 0, 1) - 0.9 * np.clip(ux - 0.3, 0, 1) + (0.55 if uy < -0.3 and ux < 0.4 else 0.0)))
+    E.volume(p, balls, pal, base=base, needle=st["needle"], sp=st["sp"], wide=st["wide"], own=st["own"])
+
+
+def clump(p, masses, pal, style="leaf", base=2.6, holes=0.0):
+    """덤불·덩굴 잎 뭉치(둘레를 덩이들에서 잡는다)."""
+    x0, x1 = min(m[0] - m[3] for m in masses), max(m[0] + m[3] for m in masses)
+    y0, y1 = min(m[1] - m[4] for m in masses), max(m[1] + m[4] for m in masses)
+    # 잎 끝이 덩이 밖으로 3도트쯤 나온다 → 그림 칸에 잘리지 않게 덩이를 그만큼 안으로
+    masses = [(float(np.clip(x, a, p.w - a)), max(y, b + 1.0), z, max(a - 2.5, 2.0), max(b - 2.5, 2.0)) for x, y, z, a, b in masses]
+    crown(p, masses, pal, ((x0 + x1) / 2, (y0 + y1) / 2, max((x1 - x0) / 2, 1), max((y1 - y0) / 2, 1)), style, base, holes)

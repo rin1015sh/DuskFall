@@ -277,6 +277,7 @@
 | 2026-12-24 | 벽은 벽면·기둥과 띠·버팀벽 세 겹으로 깊이를 내고, 바닥 경계는 돌은 통째로·풀은 풀잎마다 섞는다([전후](samples/relief_edges/), building_relief.gd·wall_relief.gd·terrain_blend.gd). 맵 둘레 바닥도 맵 안과 같은 재질 | 사용자 지적: 벽면이 너무 평면, 잔디–돌 등 타일 경계선이 눈에 띔 |
 | 2026-12-24 | 상록수는 입체 계산으로: 소나무 = 도톰한 솔 방석, 전나무 = 둘레 있는 원뿔(층마다 그늘)([전후](samples/relief_edges/evergreen_before_after.png), tools/art/ink_evergreen.py). 활엽수·덤불은 그대로 | 사용자 지적: 상록수가 평면으로 보임, 나머지는 괜찮음 |
 | 2026-12-24 | 나무는 땅에 앉힌다: 식물 둘레 선은 옅게, 바닥에 수관 그늘, 밑동 앞 풀 포기, 잎·줄기 색은 잔디 색상 쪽으로([전후](samples/relief_edges/tree_ground_before_after.png), plant_ground.gd) | 사용자 지적: 나무가 잔디와 어우러지지 않음 — 까만 테·끊긴 뿌리·혼자 밝은 잎·주황 줄기·없는 그늘이 원인 |
+| 2026-12-24 | 활엽수·덤불 잎도 한 방향으로 흐르는 결로 그린다([전후](samples/relief_edges/leaf_before_after.png), ink_broad.py) | 사용자 지적: 잎 자체가 안 맞는 느낌 — 활엽수만 동그란 알갱이라 잔디·상록수와 그림체가 달랐다 |
 
 ## 5. 할 일 (아트)
 

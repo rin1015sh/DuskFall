@@ -6,6 +6,7 @@
 - 줄기: 굽은 관을 따라 껍질 골(길이 방향)·옹이·이끼, 수관 밑은 그늘, 뿌리는 땅으로 갈라진다.
 """
 import numpy as np
+import ink_broad as B
 
 LIGHT = np.array([-0.56, -0.62, 0.55])
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
@@ -251,8 +252,7 @@ def broad_tree(p, fx, fy, leaf, bark, trunk, tw, lean=0.0, kind="round", moss=No
     q0, q1, q2 = np.array([fx, fy + 1.0]), np.array([fx + (cx - fx) * 0.12 + r.normal(0, tw * 0.25), fy * 0.55 + top * 0.45]), np.array([cx * 0.75 + fx * 0.25, top - 6.0])
     body = np.array([(1 - t) ** 2 * q0 + 2 * t * (1 - t) * q1 + t * t * q2 for t in np.linspace(0, 1, 19)])  # 곧게 솟아 수관 쪽으로 굽는다
     hx, hy = body[-1]
-    back, front = crown_shape(r, kind, cx, cy, rx, ry)
-    foliage(p, back, leaf, size, dark=1.5)
+    front = B.plan(r, kind, cx, cy, rx, ry)
     roots(p, fx, fy, tw * 1.25, bark, moss)
     tube(p, body, tw * 1.2, tw * 0.86, bark, flare=0.5, moss=moss, shade_to=(top * 0.9, top + (fy - top) * 0.8))  # 줄기 대부분이 수관 그늘 안
     if tw > 6:
@@ -267,7 +267,7 @@ def broad_tree(p, fx, fy, leaf, bark, trunk, tw, lean=0.0, kind="round", moss=No
         for s in (-0.6, 0.55):
             b = q[int(len(q) * r.uniform(0.45, 0.7))]
             tube(p, curve(r, b[0], b[1], a + s, ln * 0.42, 0.3), tw * 0.24, 1.0, bark, 0.9, ridge=0)
-    foliage(p, front, leaf, size, under=(cy + ry * 0.2, cy + ry), holes=1 - density)
+    B.crown(p, front, leaf, (cx, cy, rx, ry), B.STYLE, holes=1 - density)
     return cx, cy, rx, ry
 
 
@@ -307,11 +307,10 @@ def shrub(p, fx, bot, rx, ry, leaf, bark, kind="round", size=4.0, bloom=None, sp
         ms = [(fx - rx * 0.34, cy - ry * 0.02, 2, rx * 0.5, ry * 0.7), (fx + rx * 0.36, cy + ry * 0.1, 1, rx * 0.48, ry * 0.66), (fx + rx * 0.02, cy - ry * 0.36, 0, rx * 0.5, ry * 0.62), (fx, cy + ry * 0.4, 8, rx * 0.56, ry * 0.5)]
     else:
         ms = ring(r, fx, cy, rx, ry, 6, ry * 0.58, a0=np.pi * 0.95, a1=np.pi * 2.05) + [(fx - rx * 0.28, cy + ry * 0.36, 8, ry * 0.62, ry * 0.5), (fx + rx * 0.36, cy + ry * 0.42, 7, ry * 0.6, ry * 0.48)]
-    foliage(p, [(fx, cy + 1, -8, rx * 0.8, ry * 0.8)], leaf, size, dark=2.0, holes=sparse)
     for i in range(7):
-        a = -np.pi / 2 + (i - 3) * 0.27
-        tube(p, curve(r, fx + (i - 3) * 2.2, bot, a, ry * 1.25, 0.2, 8), 2.4, 1.0, bark, 0.4 if i > 3 else 0.0, ridge=0)
-    foliage(p, ms, leaf, size, under=(cy + ry * 0.3, cy + ry), holes=sparse)
+        a = -np.pi / 2 + (i - 3) * 0.2
+        tube(p, curve(r, fx + (i - 3) * 2.2, bot, a, ry * 1.0, 0.12, 8), 2.4, 1.0, bark, 0.4 if i > 3 else 0.0, ridge=0)
+    B.clump(p, sorted(ms, key=lambda m: m[2]), leaf, "bush", holes=sparse)
     if bloom is not None:
         got = 0
         for _ in range(400):

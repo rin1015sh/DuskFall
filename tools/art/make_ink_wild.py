@@ -7,6 +7,7 @@ import json
 import os
 import numpy as np
 from PIL import Image
+import ink_broad as B
 import ink_tree as T
 from make_ink_cave import CAP, GLOW_V
 from make_ink_flora import BARK, BARK_GREY, LEAF, OUT, Pic, ROOT, bare
@@ -23,7 +24,7 @@ def hang(w, h, ox, oy, seed, n, dead=False, lo=0.45):
         x = 4 + (i + 0.5) / n * (w - 8) + r.uniform(-1.5, 1.5)
         T.vine(p, x, 0, h * lo + h * (0.97 - lo) * ((i * 0.618 + 0.35) % 1), DRY if dead else IVY, BARK_GREY if dead else BARK, 0.4 if dead else 1.0, 2.6, not dead and w > 20)
     if not dead:
-        T.foliage(p, [(4 + (i + 0.5) / n * (w - 8), 1, r.uniform(0, 2), min(w / n * 0.75 + 2, 3 + (i + 0.5) / n * (w - 8), w - 5 - (i + 0.5) / n * (w - 8)), 5 + 3 * ((i * 0.618) % 1)) for i in range(n)], IVY, 3.2, base=5.0)  # 매달린 자리의 잎 뭉치
+        B.clump(p, [(4 + (i + 0.5) / n * (w - 8), 1, r.uniform(0, 2), min(w / n * 0.75 + 2, 3 + (i + 0.5) / n * (w - 8), w - 5 - (i + 0.5) / n * (w - 8)), 5 + 3 * ((i * 0.618) % 1)) for i in range(n)], IVY, "bush", 3.4)  # 매달린 자리의 잎 뭉치
     return p
 
 
@@ -43,7 +44,7 @@ def ivy(w, h, ox, oy, seed):
             if r.random() < 1.1 - t * 0.35:
                 for s in (-1, 1):
                     T.sprig(p, round(q[j][0] + s * r.uniform(1.5, 3.5)), round(q[j][1] + r.uniform(-1, 1)), 3.2 - s * 0.8 + t, IVY, 2 if t < 0.75 else 1)
-    T.foliage(p, [(w * 0.32, h * 0.86, 2, w * 0.2, h * 0.1), (w * 0.68, h * 0.89, 3, w * 0.18, h * 0.08), (w * 0.5, h * 0.68, 0, w * 0.17, h * 0.1), (w * 0.36, h * 0.5, 0, w * 0.13, h * 0.06)], IVY, 3.4)
+    B.clump(p, [(w * 0.32, h * 0.86, 2, w * 0.2, h * 0.1), (w * 0.68, h * 0.89, 3, w * 0.18, h * 0.08), (w * 0.5, h * 0.68, 0, w * 0.17, h * 0.1), (w * 0.36, h * 0.5, 0, w * 0.13, h * 0.06)], IVY, "bush")
     return p
 
 

@@ -20,7 +20,7 @@ def _blur(a, k):
     return a
 
 
-def volume(p, balls, pal, base=3.1, gain=1.0, needle=4.0, sp=2.0, floor=0.0):
+def volume(p, balls, pal, base=3.1, gain=1.0, needle=4.0, sp=2.0, floor=0.0, wide=0, own=0.42):
     """balls = [(x, y, z, rx, ry, 솔잎 방향, 전체 면 노멀(3), 단 더하기)]. 높이판 → 빛·그늘 → 솔잎."""
     r, h, w = p.r, p.h, p.w
     yy, xx = np.mgrid[0:h, 0:w] + 0.5
@@ -45,7 +45,7 @@ def volume(p, balls, pal, base=3.1, gain=1.0, needle=4.0, sp=2.0, floor=0.0):
     solid = z > -900
     if not solid.any():
         return
-    lit = (n0 @ LIGHT) * 0.62 + (n1 @ LIGHT) * 0.42
+    lit = (n0 @ LIGHT) * 0.62 + (n1 @ LIGHT) * own
     flat = np.hypot(LIGHT[0], LIGHT[1])
     ux, uy, rise = LIGHT[0] / flat, LIGHT[1] / flat, 0.55
     cast = np.zeros((h, w))
@@ -78,7 +78,16 @@ def volume(p, balls, pal, base=3.1, gain=1.0, needle=4.0, sp=2.0, floor=0.0):
         for k in range(n):
             f = k / max(n - 1, 1)
             c = t + (0.6 if f > 0.6 and t > 3.4 else 0.0)
-            p.dot(round(x + np.cos(a) * ln * f), round(y + np.sin(a) * ln * f), pal[int(np.clip(round(c), int(floor), 7))])
+            qx, qy = x + np.cos(a) * ln * f, y + np.sin(a) * ln * f
+            col = pal[int(np.clip(round(c), int(floor), 7))]
+            p.dot(round(qx), round(qy), col)
+            if wide:  # 넓은 잎(활엽수 — ink_broad.py): 가운데가 두 도트, 밑변에 한 단 어두운 선 → 잎 한 장이 보인다
+                up = -1 if np.cos(a) > 0 else 1  # 위쪽 옆
+                sx, sy = -np.sin(a) * up, np.cos(a) * up
+                if 0.1 < f < 0.8:
+                    p.dot(round(qx + sx), round(qy + sy), col)
+                if f > 0.15 and t > 2.0:
+                    p.dot(round(qx - sx), round(qy - sy), pal[int(np.clip(round(c - 1.3), 0, 7))])
 
 
 def fir(p, fx, fy, half, leaf, bark, T):
