@@ -9,7 +9,7 @@ def body(fn):
     return g
 def field(p,m): return p.step.astype(float)
 def collar(p,r=T,seed=200,w=8.5):
-    for i,(q,k) in enumerate([([(108,114),(105,129),(90,141),(70,142),(55,131)],w),([(112,120),(105,136),(88,149),(68,149),(48,136)],w+.5)]): collar_fold(p,q,k,r,seed+i)
+    for i,(q,k) in enumerate([([(106,121),(104,131),(90,141),(70,142),(55,131)],w),([(112,126),(105,138),(88,149),(68,149),(48,136)],w+.5)]): collar_fold(p,q,k,r,seed+i)
 def tunic(p): cloth(p,BUST,T,FOLD,shades=SIDE,lights=LIT); collar(p)
 def base(p,r,folds=()): return cloth(p,BUST,r,folds,shades=SIDE+[([(60,136),(84,148),(112,130),(110,140),(84,158),(58,146)],.8)],lights=LIT)
 U=lambda: 72+(PX-72)/KX[0]; V=lambda: PY-OFF[1]
@@ -17,37 +17,37 @@ def tex(p,m,r,d):
     """무늬: 단을 더하고 뺀다"""
     q=m&(p.slot==r.slot)&(p.step>0); p.step[q]=np.clip(np.floor(p.step[q].astype(float)+np.broadcast_to(d,(H,W))[q]+.5),0,5).astype(np.uint8)
 def chain(p):
-    m=base(p,M); a=(XX+(YY//2)%2*2)%4; tex(p,m,M,np.select([(YY%2==1),a==0,a==1],[-1.0,1.2,.2],-1.6)); outline(p,m,M[0]); collar(p)
+    m=base(p,M); a=(XX+(YY//2)%2*2)%4; tex(p,m,M,np.select([(YY%2==0)&(a<2),(YY%2==1)&(a==0)],[.8,-.4],-1.4)); outline(p,m,M[0]); collar(p)
 def scale(p):
-    m=base(p,M); w=8; row=np.floor((V()+((U()-72)/40)**2*-4)/6); u=(U()+(row%2)*w/2)%w-w/2; v=(V()+((U()-72)/40)**2*-4)%6; e=u*u/16+(v/6)**2
-    tex(p,m,M,np.select([e>1.02,(v>4.2),(v<2)&(np.abs(u+1)<1.2)],[-2.2,-1,1.4],.1)); outline(p,m,M[0]); collar(p)
+    m=base(p,M); w=13; h=9.; row=np.floor((V()+((U()-72)/40)**2*-4)/h); u=(U()+(row%2)*w/2)%w-w/2; v=(V()+((U()-72)/40)**2*-4)%h; e=u*u/42+(v/h)**2
+    tex(p,m,M,np.select([e>1.02,(v>6),(v<3.4)&(np.abs(u+1.5)<2.2)],[-3,-1,1.3],0)); outline(p,m,M[0]); collar(p)
 def bands(p):
-    m=base(p,M); v=(V()+np.abs(U()-72)*.16)%9; tex(p,m,M,np.select([v<1,v<2.2,v>7.4],[-3,1.5,-1],0)); outline(p,m,M[0])
+    m=base(p,M); v=(V()+np.abs(U()-72)*.16)%12; tex(p,m,M,np.select([v<1.6,v<3.4,v>9.6],[-3,1.4,-1],0)); outline(p,m,M[0])
     for x in (44,100):
         for y in range(150,176,9): rivet(p,x,y-2,TR)
     collar(p)
 def studs(p):
     m=base(p,M,FOLD[:4]); 
-    for j,y in enumerate(range(148,176,8)):
-        for x in range(14+(j%2)*6,142,12):
-            X=int(np.clip(72+(x-72)*KX[0],0,143)); 
-            if m[min(H-1,y-7),X]: rivet(p,x,y,TR)
+    for j,y in enumerate(range(148,176,11)):
+        for x in range(14+(j%2)*8,142,16):
+            X=int(np.clip((72+(x-72)*KX[0])*SC,0,W-1)); 
+            if m[min(H-1,int((y-7)*SC)),X]: rivet(p,x,y,TR)
     seam(p,m); collar(p)
 def seam(p,m):
     p.put(thin([(78,146),(77,160),(78,176)])&m,M[0]); p.put(thin([(79.4,146),(78.4,160),(79.4,176)])&m,M[4])
 def leather(p):
     m=base(p,M,[FOLD[0],FOLD[3]]); seam(p,m)
     for q in ([(56,134),(46,150),(48,175)],[(110,134),(114,152),(108,175)]):
-        p.put(thin(q)&m,M[1]); p.put(thin([(x+2,y) for x,y in q])&m&((YY%4)<2),M[5])
+        p.put(thin(q)&m,M[1]); p.put(thin([(x+2,y) for x,y in q])&m&((YY%3)<2),M[5])
     for y in (150,160,170): band(p,[(70,y),(78,y+1),(87,y)],4.4,S); rivet(p,77,y-1,TR)
     collar(p)
 def quilt(p):
-    m=base(p,M); a=(U()+V())%13; b=(U()-V())%13; tex(p,m,M,np.select([(a<1.2)|(b<1.2),(a<2.6)|(b>11.6)],[-1.8,1],0)); outline(p,m,M[0]); collar(p)
+    m=base(p,M); a=(U()+V())%18; b=(U()-V())%18; tex(p,m,M,np.select([(a<2)|(b<2),(a<4.2)&(b>9)],[-1.8,1],0)); outline(p,m,M[0]); collar(p)
 def hide(p):
     m=base(p,M); rnd=random.Random(5)
     for i in range(46):
         x=rnd.uniform(12,138); y=rnd.uniform(150,174); 
-        if m[int(min(167,y-7)),int(np.clip(72+(x-72)*KX[0],0,143))]: lock(p,[(x,y-7),(x+rnd.uniform(-2,2),y),(x+rnd.uniform(-3,3),y+7)],5,M,900+i,.35,t0=.7)
+        if m[int(min(H-1,(y-7)*SC)),int(np.clip((72+(x-72)*KX[0])*SC,0,W-1))]: lock(p,[(x,y-7),(x+rnd.uniform(-2,2),y),(x+rnd.uniform(-3,3),y+9)],9,M,900+i,.35,t0=.7,hl=float(rnd.random()<.45),bias=.5-1.1*(x/143))
     m&=p.a; outline(p,m,M[0])
     for y in (150,160,170): p.put(thin([(72,y),(83,y+4)]),S[0]); p.put(thin([(83,y),(72,y+4)]),S[4])
     fur(p)
@@ -84,12 +84,12 @@ def skinmat(kind):
         B=[(66,118),(58,128),(40,135),(18,143),(6,155),(1,175),(143,175),(143,150),(130,137),(112,126),(104,108),(88,110)]
         m=shape(B)>=.5; f=np.full((H,W),3.0)-1.0*(blur(shape([(94,106),(92,140),(110,176),(146,176),(146,130)]),2)>.5+.25*stripes(1,0,2)); p.tone(m,f,SK); rnd=random.Random(7)
         if kind=='fur':
-            for i in range(230):
+            for i in range(130):
                 x=rnd.uniform(4,140); y=122+rnd.uniform(0,54)
-                X,Y=int(np.clip(72+(x-72)*KX[0],0,143)),int(np.clip(y-7,0,167))
-                if m[Y,X]: lock(p,[(x,y-6),(x+(x-74)*.05,y+1),(x+(x-74)*.1+rnd.uniform(-2,2),y+9)],6.5,SK,1000+i,.35,t0=.75)
+                X,Y=int(np.clip((72+(x-72)*KX[0])*SC,0,W-1)),int(np.clip((y-7)*SC,0,H-1))
+                if m[Y,X]: lock(p,[(x,y-6),(x+(x-74)*.05,y+1),(x+(x-74)*.1+rnd.uniform(-2,2),y+11)],11,SK,1000+i,.35,t0=.75,hl=float(rnd.random()<.45),bias=.5-1.2*(x/143))
         elif kind=='scale':
-            v=V()%6; row=np.floor(V()/6); u=(U()+(row%2)*4)%8-4; e=u*u/16+(v/6)**2; tex(p,m,SK,np.select([e>1.02,(v<2)&(np.abs(u+1)<1.2)],[-1.2,1],0)); outline(p,m,SK[0])
+            v=V()%9; row=np.floor(V()/9); u=(U()+(row%2)*6)%12-6; e=u*u/36+(v/9)**2; tex(p,m,SK,np.select([e>1.02,(v<3.4)&(np.abs(u+1.5)<2)],[-1.2,1],0)); outline(p,m,SK[0])
         elif kind=='metal':
             u=(U()-72)/70; f=3-1.4*np.clip(u,0,1)+1.4*(np.abs(u+.5)<.05)-.8*(np.abs(u-.1)<.05); p.tone(m,np.where((u>.75)&(u<.82),6,np.clip(f,1,5)),SK); outline(p,m,SK[0])
             for q in ([(20,146),(26,160),(24,175)],[(126,142),(122,158),(126,175)],[(74,140),(74,175)]): p.put(thin(q),SK[0]); [rivet(p,q[0][0]+4,y,SK) for y in (152,164)]
@@ -107,17 +107,17 @@ def p_spiked(p,x,y,s,k):
 def p_winged(p,x,y,s,k):
     for i in range(4): lock(p,[(x-s*6,y+8-i*2),(x+s*(12-i*3),y-6-i*5),(x+s*(26-i*8),y-14-i*9+(4 if i==3 else 0))],10*k,TR,70+i,.4,t0=.7,t1=.1)
     pauldron(p,x,y,s,M,k,TR,2)
-def fur(p,r=FU,n=17):
+def fur(p,r=FU,n=12):
     rnd=random.Random(3)
     for row in range(2):
         for i in range(n):
             t=i/(n-1); c=[(52,132),(58,146),(76,154),(94,150),(108,136),(112,120)]; q=crv(c,False,30)-np.array(OFF); q=[(72+(x-72)/KX[0],y) for x,y in q]; k=min(len(q)-1,int(t*(len(q)-1))); x,y=q[k]; o=(1-row)*6
-            lock(p,[(x,y-6+o),(x+(x-80)*.1,y+1+o),(x+(x-80)*.22+rnd.uniform(-2,2),y+9+o)],8.5,r,80+i+row*30,.35,t0=.7)
+            lock(p,[(x,y-6+o),(x+(x-80)*.1,y+1+o),(x+(x-80)*.22+rnd.uniform(-2,2),y+9+o)],11,r,80+i+row*30,.35,t0=.7)
 def mantle(p):
     rnd=random.Random(4)
     for row in range(3):
-        for i in range(19):
-            t=i/18; x=6+t*134; y=(146-row*7)-26*math.sin(min(1,max(0,t))*3.14)**.6*.35+(6 if t<.12 else 0); lock(p,[(x,y-7),(x+(x-74)*.05,y+3),(x+(x-74)*.1+rnd.uniform(-3,3),y+14)],11,FU,100+i+row*40,.35,t0=.75)
+        for i in range(13):
+            t=i/12; x=6+t*134; y=(146-row*7)-26*math.sin(min(1,max(0,t))*3.14)**.6*.35+(6 if t<.12 else 0); lock(p,[(x,y-7),(x+(x-74)*.05,y+3),(x+(x-74)*.1+rnd.uniform(-3,3),y+14)],15,FU,100+i+row*40,.35,t0=.75,hl=1.,bias=.4-.9*t)
 def high(p,r=T,e=G):
     for i,(a,b) in enumerate([([(60,140),(47,126),(44,104)],[(66,140),(56,126),(55,112)]),([(90,150),(112,132),(121,100)],[(84,146),(100,126),(107,104)])]):
         m=shape(a+b[::-1])>=.5; f=np.full((H,W),3.4 if i==0 else 2.4); p.tone(m,f-1*(blur(shape([(x+3,y) for x,y in b]+[(x+8,y+8) for x,y in b][::-1]),1)>.5),r); outline(p,m,r[0])
@@ -229,7 +229,7 @@ def hat(low):
 def rimline(p,q,w,r):
     m=stroke_cov(q,w)>=.5; u=(PX-78)/36; f=3+1.6*(np.abs(u+.45)<.2)-1.2*np.clip(u*1.4,0,1)+1.*(np.abs(u-.1)<.05); p.tone(m,np.where((u>.78),6,np.clip(f,1,5)),r); p.put(m&~np.roll(m,-1,0),r[1]); outline(p,m,r[0]); return m
 BR=[(43.5,47),(50,43),(62,40.5),(78,40.5),(92,44.5),(102,52),(112,58)]
-def circlet(): p=Pic(); rimline(p,BR,4.4,HT); dome(p,(61,40.5),4.6,5.2,HA,True,0,0); p.put((XX==59)&(YY==38),(FIX,1)); return p
+def circlet(): p=Pic(); rimline(p,BR,4.4,HT); dome(p,(61,40.5),4.6,5.2,HA,True,0,0); p.put((XX==39)&(YY==25),(FIX,1)); return p
 def crownc():
     p=Pic()
     for i,(x,y) in enumerate([(46,44),(53,41),(61,39),(71,39),(82,40),(92,44),(101,50)]): h=17 if i%2==0 else 12; m=shape([(x-4.6,y+2),(x-1.8,y-h*.55),(x,y-h),(x+1.8,y-h*.55),(x+4.6,y+2)])>=.5; p.tone(m,np.full((H,W),4. if x<70 else 2.4),HT); outline(p,m,HT[0]); 
@@ -252,10 +252,10 @@ def helm(great=False,visor=False):
     if great:
         for q in ([(44,68),(50,66),(57,67.5),(57,71),(50,71),(44,72)],[(65,67.5),(76,66),(90,67),(97,70),(90,72.4),(76,71.4),(65,71)]): z=shape(q)>=.5; p.put(z,(FIX,0)); outline(p,z,HT[0]); p.put(np.roll(z,2,0)&~z&m,HA[4]); p.put(np.roll(z,-2,0)&~z&m,HA[2])
         n=stroke_cov([(60.6,56),(60.6,84),(61.5,120)],4.4)>=.5; p.put(n&m,HA[3]); p.put(n&m&~np.roll(n,1,1),HA[5]); p.put(n&m&~np.roll(n,-1,1),HT[0])
-        for x in range(70,96,5):
-            for y in range(84,106,5): p.put((XX>=x)&(XX<x+2)&(YY>=y+(x-70)//9*-1)&(YY<y+3+(x-70)//9*-1)&m,(FIX,0))
-        for x in (46,51): 
-            for y in (84,90,96): p.put((XX==x)&(YY>=y)&(YY<y+3),(FIX,0))
+        for x in range(48,64,4):
+            for y in range(57,71,4): p.put((XX==x)&(YY>=y)&(YY<y+2)&m,(FIX,0))
+        for x in (32,35): 
+            for y in (57,61,65): p.put((XX==x)&(YY>=y)&(YY<y+2),(FIX,0))
     else:
         rimline(p,[(41.5,56),(47,47.5),(62,43.6),(80,44.6),(93,52),(99,66)],4.8,HA); p.put(thin([(99,68),(108,60),(117,58)]),HT[0]); p.put(thin([(100,69),(108,61.4),(116,59.6)]),HT[4])
         for x,y in ((52,34),(76,30),(96,38),(108,70),(106,88)): rivet(p,x,y,HT)

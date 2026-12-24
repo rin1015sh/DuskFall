@@ -32,14 +32,13 @@ def dome(p,c,rx,ry,r,metal=True,rot=0.,rim=2.2,clip=None):
         q=(d>(1-rim/min(rx,ry))**2)&m; p.tone(q,np.clip(2.2+2.6*L,1,5),r); e=(np.abs(np.sqrt(d)-(1-rim/min(rx,ry)))*min(rx,ry)<.55)&m; p.put(e,r[0])
     outline(p,m,r[0]); return m,r
 def rivet(p,x,y,r):
-    y=int(y+OFF[1]); x=int(72+(x-72)*KX[0])
-    for dx in (0,1):
-        for dy in (0,1): p.put((XX==x+dx)&(YY==y+dy),r[4 if dx+dy==0 else 2])
-    p.put((XX==x+1)&(YY==y+2),r[0]); p.put((XX==x+2)&(YY==y+1),r[0])
+    """징: 빛 한 점 + 몸 + 아래 먹"""
+    y=int((y+OFF[1])*SC); x=int((72+(x-72)*KX[0])*SC)
+    p.put((XX==x)&(YY==y),r[5]); p.put((XX==x+1)&(YY==y),r[3]); p.put((XX>=x)&(XX<=x+1)&(YY==y+1),r[1])
 def band(p,pts,w,r,stitch=True):
     m=stroke_cov(pts,w)>=.5; i=stroke_cov(pts,w-2.4)>=.5
     hi=stroke_cov([(x-w*.22,y-w*.22) for x,y in pts],w*.28)>=.5
-    f=np.full((H,W),3.0); p.tone(m,f,r); p.put(m&~i,r[1]); p.put(hi&i,r[4]); lo=stroke_cov([(x+w*.27,y+w*.27) for x,y in pts],w*.3)>=.5; p.put(lo&i&(stripes(1,0,2)>0),r[2]); outline(p,m,r[0])
+    f=np.full((H,W),3.0); p.tone(m,f,r); p.put(m&~i,r[1]); p.put(hi&i,r[4]); lo=stroke_cov([(x+w*.27,y+w*.27) for x,y in pts],w*.3)>=.5; p.put(lo&i,r[2]); outline(p,m,r[0])
     return m
 def brooch(p,x,y,R,r,gem=None):
     m,_=dome(p,(x,y),R,R,r,True,0,1.8)

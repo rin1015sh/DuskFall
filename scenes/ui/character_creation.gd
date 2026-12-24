@@ -498,7 +498,7 @@ func _glyph_icon(key: String) -> Control:
 	return ic
 
 
-## 도트 초상 그림(모습 → 144×168도트, 캐시·뒤에서 그리기는 pixel_portrait.texture)
+## 도트 초상 그림(모습 → 96×112도트, 캐시·뒤에서 그리기는 pixel_portrait.texture)
 func _portrait(lk: Dictionary) -> Texture2D:
 	return Portrait.texture(lk, 0, "")
 
@@ -923,7 +923,7 @@ func _page_appearance() -> void:
 			var g := _grid(4)
 			for e: Dictionary in Appearance.list("eye_"):
 				var eid := str(e["id"])
-				var at := Portrait.region(_portrait_with(sid, {"eye_style": eid}), Rect2(38, 50, 58, 34))  # 눈 둘레만 크게
+				var at := Portrait.region(_portrait_with(sid, {"eye_style": eid}), Rect2(25, 33, 40, 24))  # 눈 둘레만 크게
 				g.add_child(_card(_tex_icon(at), UiText.name_of(e["name"]), eid == str(app["eye_style"]), pick.bind("eye_style", eid)))
 		"eye_color":
 			var ecs := Appearance.list("ec_")
@@ -933,7 +933,7 @@ func _page_appearance() -> void:
 			var g := _grid(4)
 			for e: Dictionary in Appearance.list("beard_"):
 				var bdid := str(e["id"])
-				var at2 := Portrait.region(_portrait_with(sid, {"beard": bdid}), Rect2(28, 66, 88, 88))
+				var at2 := Portrait.region(_portrait_with(sid, {"beard": bdid}), Rect2(18, 43, 60, 60))
 				g.add_child(_card(_tex_icon(at2), UiText.name_of(e["name"]), bdid == str(app["beard"]), pick.bind("beard", bdid)))
 		"horn_color":
 			_swatches(Appearance.entry("horn_colors").get("colors", []), str(app["horn_color"]), pick.bind("horn_color"))

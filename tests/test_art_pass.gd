@@ -22,13 +22,13 @@ func _diff(a: Image, b: Image, r: Rect2i) -> int:
 func test_portrait_is_deterministic_and_opaque() -> void:
 	var a: Image = P.paint(_look(), 3)
 	var b: Image = P.paint(_look(), 3)
-	assert_eq(a.get_size(), Vector2i(144, 168))
+	assert_eq(a.get_size(), Vector2i(96, 112))
 	assert_eq(a.get_data(), b.get_data(), "같은 모습·씨앗이면 같은 그림")
 	assert_true(a.get_pixel(0, 0).a > 0.99, "바탕까지 칠한다(옷 색 빛)")
 	# 눈 흰자(밝고 채도 낮은 점)가 눈 높이에 있다
 	var white := 0
-	for y in range(62, 78):
-		for x in range(42, 92):
+	for y in range(44, 56):
+		for x in range(28, 62):
 			var c := a.get_pixel(x, y)
 			if c.get_luminance() > 0.68 and c.s < 0.2:
 				white += 1
@@ -37,10 +37,10 @@ func test_portrait_is_deterministic_and_opaque() -> void:
 
 func test_portrait_extras_show() -> void:
 	var plain: Image = P.paint(_look(), 0)
-	assert_true(_diff(P.paint(_look({"extras": ["beard"]}), 0), plain, Rect2i(44, 86, 56, 30)) > 600, "수염이 턱을 덮는다")
-	assert_true(_diff(P.paint(_look({"extras": ["ears_pointed"]}), 0), plain, Rect2i(100, 40, 30, 46)) > 200, "뾰족 귀")
+	assert_true(_diff(P.paint(_look({"extras": ["beard"]}), 0), plain, Rect2i(29, 61, 38, 20)) > 270, "수염이 턱을 덮는다")
+	assert_true(_diff(P.paint(_look({"extras": ["ears_pointed"]}), 0), plain, Rect2i(66, 30, 20, 31)) > 90, "뾰족 귀")
 	var helm: Image = P.paint(_look({"helmet": true}), 0)
-	var c := helm.get_pixel(84, 28)
+	var c := helm.get_pixel(56, 25)
 	assert_true(absf(c.r - c.b) < 0.14, "투구는 쇠 색(머리카락 대신) %s" % c)
 
 
@@ -54,7 +54,7 @@ func test_portrait_follows_every_customization() -> void:
 		{"eye_style": "eye_fierce"}, {"eye_color": "#40a0ff"}, {"skin": "#6a4a3a"}, {"hair": "#d8642a"}, {"mood": "angry"}, {"mood": "smile"},
 		{"body_mul": {"hip": 1.1}}, {"template": "dwarf"}, {"template": "small"}, {"armor": {"id": "x", "material": "steel", "cover": ["torso"]}},
 		{"outfit": {"parts": ["tabard"], "accent": "#c9a24a"}}, {"extras": ["tusks"]}, {"extras": ["horns"]}, {"extras": ["snout"]}]:
-		assert_true(_diff(P.paint(_look(e), 0), base, Rect2i(0, 0, 144, 168)) > 5, "초상에 나타나야 함: %s" % [e])
+		assert_true(_diff(P.paint(_look(e), 0), base, Rect2i(0, 0, 96, 112)) > 5, "초상에 나타나야 함: %s" % [e])
 
 
 ## 표정: 다치면 지친·아픈 얼굴, 쓰러지면 눈을 감는다. 모든 몬스터가 같은 화가로 그려진다
@@ -77,7 +77,7 @@ func test_portrait_moods_and_monsters() -> void:
 		n.set_meta("monster", m)
 		n.set_meta("art", m["art"])
 		var im: Image = P.paint(P.Cutout.monster_look(n), 1)
-		assert_true(_diff(im, blank, Rect2i(36, 40, 72, 84)) > 5000, "몬스터 초상 %s" % m["id"])
+		assert_true(_diff(im, blank, Rect2i(24, 27, 48, 56)) > 2200, "몬스터 초상 %s" % m["id"])
 
 
 ## 먹선 초상(2026-12-24): 데이터에 있는 모든 머리·수염·눈 이름에 구운 부품이 있고, 수염은 귀까지 올라가지 않는다
@@ -100,7 +100,7 @@ func test_portrait_parts_cover_the_data() -> void:
 	for id: String in ["beard_full", "beard_braided", "beard_long", "beard_forked", "beard_sage"]:
 		var a: Image = P.paint(_look({"beard": id, "hair_style": "hair_none"}), 0, "calm")
 		var b: Image = P.paint(_look({"beard": "beard_none", "hair_style": "hair_none"}), 0, "calm")
-		assert_eq(_diff(a, b, Rect2i(80, 60, 34, 20)), 0, "%s 귀 둘레" % id)
+		assert_eq(_diff(a, b, Rect2i(53, 40, 23, 14)), 0, "%s 귀 둘레" % id)
 
 
 ## 남녀는 얼굴 윤곽이 다르고(턱 쪽), 입은 바깥 윤곽에서 떨어져 있다(붙으면 튀어나와 보인다)
@@ -111,16 +111,16 @@ func test_portrait_face_shapes() -> void:
 			var q: RefCounted = P.Ink.new()
 			q.lay("head_" + b + x)
 			var chin := int(P.Ink._chin.get(b + x, 0))
-			var y := 104 + chin
+			var y := 69 + chin
 			var row: Array = range(P.W).filter(func(i: int) -> bool: return q.buf[y * P.W + i] > 0)
 			at[x] = row.size()
-			var my := 96 + roundi(chin * 0.4)
+			var my := 64 + roundi(chin * 0.4)
 			var face: Array = range(P.W).filter(func(i: int) -> bool: return q.buf[my * P.W + i] > 0)
 			var r: RefCounted = P.Ink.new()
 			r.lay("mouth_calm_" + ("f" if x == "f" else ("b" if b == "o" else "m")), roundi(chin * 0.4))
 			var lips: Array = range(P.W).filter(func(i: int) -> bool: return r.buf[my * P.W + i] > 0)
-			assert_true(int(lips[0]) - int(face[0]) >= (2 if b == "o" else 4), "%s%s 입이 윤곽에서 떨어져 있다 %d %d" % [b, x, lips[0], face[0]])
-		assert_true(int(at["m"]) >= int(at["f"]) + 4, "%s 남자 턱이 더 넓다 %d %d" % [b, at["m"], at["f"]])
+			assert_true(int(lips[0]) - int(face[0]) >= (1 if b == "o" else 3), "%s%s 입이 윤곽에서 떨어져 있다 %d %d" % [b, x, lips[0], face[0]])
+		assert_true(int(at["m"]) >= int(at["f"]) + 3, "%s 남자 턱이 더 넓다 %d %d" % [b, at["m"], at["f"]])
 
 
 ## 해질녘 보정(ART_DIRECTION 1.3): 맵 art.time — 기본 dusk 1, day 0, 숫자는 그 세기. 후처리 셰이더에 보정이 있다.

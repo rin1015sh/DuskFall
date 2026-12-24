@@ -4,7 +4,7 @@ import os,json,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))
 from ink import *; import ink,face as F,hair as Ha,dress as D,beasts as B
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../assets/portrait/"); os.makedirs(OUT,exist_ok=True)
 L={}  # 이름 → (그림, 위로 올릴 도트)
-def add(n,p,up=0): L[n]=(p,up)
+def add(n,p,up=0): L[n]=(p,round(up*SC))
 for k,b in F.BUILDS.items(): add('neck_'+k,F.neck(b)); add('head_'+k,F.head(b))
 add('skull',F.skull()); add('ear_far',F.ear_far()); add('glow',F.glow_eyes()); add('tusks',F.tusks())
 for k in ('round','point','big'): add('ear_'+k,F.ear(k))
@@ -30,13 +30,15 @@ items=[]
 for n,(p,up) in L.items():
     v=np.where(p.a,p.slot.astype(int)*7+p.step+1,0).astype(np.uint8)
     if not v.any(): continue
+    if not n.startswith('m_'):  # 이웃 없는 외톨이 점은 지운다(그림이 바깥에 뜬 점)
+        q=np.pad(v>0,1).astype(int); k=sum(np.roll(np.roll(q,a,0),b,1) for a in (-1,0,1) for b in (-1,0,1))[1:-1,1:-1]; v[k<=1]=0
     y=np.nonzero(v.any(1))[0]; x=np.nonzero(v.any(0))[0]; c=v[y[0]:y[-1]+1,x[0]:x[-1]+1]; items.append((n,c,int(x[0]),int(y[0])-up))
-items.sort(key=lambda t:(-t[1].shape[0],t[0])); AW=1536; x=y=h=0; pos={}
+items.sort(key=lambda t:(-t[1].shape[0],t[0])); AW=1024; x=y=h=0; pos={}
 for n,c,ox,oy in items:
     if x+c.shape[1]>AW: x=0; y+=h; h=0
     pos[n]=[x,y,c.shape[1],c.shape[0],ox,oy]; h=max(h,c.shape[0]); x+=c.shape[1]
 im=np.zeros((y+h,AW),np.uint8)
 for n,c,_,_ in items: a=pos[n]; im[a[1]:a[1]+a[3],a[0]:a[0]+a[2]]=c
 Image.fromarray(im,'L').save(OUT+'parts.png',optimize=True)
-json.dump({'size':[W,H],'slots':SLOTS,'chin':{k:b['l'] for k,b in F.BUILDS.items()},'parts':dict(sorted(pos.items()))},open(OUT+'parts.json','w'),separators=(',',':'))
+json.dump({'size':[W,H],'slots':SLOTS,'chin':{k:round(b['l']*SC) for k,b in F.BUILDS.items()},'parts':dict(sorted(pos.items()))},open(OUT+'parts.json','w'),separators=(',',':'))
 print(len(items),'부품',im.shape,os.path.getsize(OUT+'parts.png')//1024,'KB')

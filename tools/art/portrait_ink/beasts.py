@@ -5,6 +5,7 @@ from hair import horn
 S,Hr,B,Hn,E,A=[Ramp(i) for i in (SKIN,HAIR,BELLY,HORN,EYE,ACC)]
 INK=(FIX,0)
 def rl(m,dx,dy):
+    dx,dy=[int(math.copysign(max(1,round(abs(v)*SC)),v)) if v else 0 for v in (dx,dy)]
     q=np.roll(np.roll(m,dy,0),dx,1)
     if dy<0: q[dy:]=q[dy-1]  # 아래로 이어진다(그림 끝이 그늘로 물들지 않게)
     return q
@@ -20,14 +21,15 @@ def ln(p,pts,r=S,w=0):
     else: p.put(thin(pts),r[0] if isinstance(r,Ramp) else r)
 def fur(p,area,flow,n,r=S,w=6.5,L=15,seed=1,clip=None,**k):
     """area 안에 털 다발을 흩는다: flow(x,y) → 결 방향"""
-    m=shape(area)>=.5; rnd=random.Random(seed); ys,xs=np.nonzero(m); pts=[]
+    w=w*1.45; L=L*1.15; m=shape(area)>=.5; rnd=random.Random(seed); ys,xs=np.nonzero(m); pts=[]
     for _ in range(n*12):
-        i=rnd.randrange(len(xs)); q=(xs[i],ys[i])
+        i=rnd.randrange(len(xs)); q=(xs[i]/SC,ys[i]/SC)
         if all((q[0]-a)**2+(q[1]-b)**2>(w*.72)**2 for a,b in pts): pts.append(q)
         if len(pts)>=n: break
+    X0=xs.min()/SC; XR=max(1,(xs.max()-xs.min())/SC)  # 빛 받는 왼쪽은 밝고 오른쪽은 어두운 큰 덩어리
     pts.sort(key=lambda q:q[0]*flow(*q)[0]+q[1]*flow(*q)[1],reverse=True)
     for i,(x,y) in enumerate(pts):
-        dx,dy=flow(x,y); l=np.hypot(dx,dy)+1e-6; dx,dy=dx/l*L,dy/l*L; j=rnd.uniform(-.18,.18); lock(p,[(x-dx*.4,y-dy*.4),(x+dx*.15-dy*j*.5,y+dy*.15+dx*j*.5),(x+dx*.75-dy*j,y+dy*.75+dx*j)],w,r,seed*50+i,k.get('ring',.32),t0=.75,t1=.05)
+        dx,dy=flow(x,y); l=np.hypot(dx,dy)+1e-6; dx,dy=dx/l*L,dy/l*L; j=rnd.uniform(-.18,.18); lock(p,[(x-dx*.4,y-dy*.4),(x+dx*.15-dy*j*.5,y+dy*.15+dx*j*.5),(x+dx*.75-dy*j,y+dy*.75+dx*j)],w,r,seed*50+i,k.get('ring',.32),t0=.75,t1=.05,hl=1.+float(rnd.random()<.2) if (x-X0)/XR<.45 else float(rnd.random()<.35),bias=.55-1.35*(x-X0)/XR)
 def eye(p,x,y,s=1.,slit=False,ang=1.,glow=False):
     """짐승 눈: 앞쪽이 낮은 사나운 눈매"""
     q=[(x-5.2*s,y+1.6*ang),(x-1.5*s,y-2.4*s+.6*ang),(x+3*s,y-2.8*s-.4*ang),(x+5.6*s,y-.8*ang),(x+2.4*s,y+2.6*s),(x-2*s,y+2.7*s)]; m=shape(q)>=.5; g=np.zeros_like(m)
@@ -36,7 +38,7 @@ def eye(p,x,y,s=1.,slit=False,ang=1.,glow=False):
     p.put(g,INK); p.put(m,(EYE,1)); p.put(m&(PY>y),(EYE,2)); 
     if glow: p.put(m,(EYE,2)); p.put(m&(np.abs(PY-y)<1.2*s),(EYE,3))
     else:
-        d=(((PX-x)/((1.0 if slit else 1.9)*s))**2+((PY-y)/((3.2 if slit else 2.2)*s))**2<=1)&m; p.put(d,INK); hx,hy=int(x-2*s),int(y-1.6*s); p.put((np.abs(XX-hx)<=.5+(s>1)*.6)&(np.abs(YY-hy)<=.6)&g,(FIX,1))
+        d=(((PX-x)/((1.0 if slit else 1.9)*s))**2+((PY-y)/((3.2 if slit else 2.2)*s))**2<=1)&m; p.put(d,INK); hx,hy=int((x-1.6*s)*SC),int((y-1.4*s)*SC); p.put((XX==hx)&(YY==hy)&g,(FIX,1))
     ln(p,[(x-7*s,y+.6*ang),(x-1*s,y-4.2*s),(x+5*s,y-4.4*s-.6*ang),(x+8*s,y-2*s-ang)],INK,2.2*s)
 def tooth(p,x,y,h,w=3.4,d=1,lean=0.):
     m=shape([(x-w/2,y),(x-w*.3+lean*.5,y+d*h*.55),(x+lean,y+d*h),(x+w*.4+lean*.4,y+d*h*.5),(x+w/2,y)])>=.5; p.put(m,(FIX,5)); p.put(m&(PX>x+.4+lean*.4),(FIX,6)); outline(p,m,INK); 
@@ -183,7 +185,7 @@ def insect(p,ch=False):
     for q in ([(66,30),(52,14),(32,10),(18,20)],[(84,28),(92,10),(112,2),(132,8)]): ln(p,q,S,3.4); ln(p,[(x-.6,y-.6) for x,y in q],S[4])
     mass(p,[(40,58),(48,38),(68,26),(92,28),(110,46),(112,70),(98,92),(80,106),(62,110),(50,98),(42,80)],S,3.1,10,6); mass(p,[(56,30),(66,18),(80,16),(94,24),(88,34),(72,36)],S,3.4)
     for x,y,a,b,t in ((86,60,13,17,.5),(47,62,8,14,-.3)):
-        X=(PX-x)*math.cos(t)+(PY-y)*math.sin(t); Y=-(PX-x)*math.sin(t)+(PY-y)*math.cos(t); d=(X/a)**2+(Y/b)**2; p.put(d<1.18,INK); p.put(d<1,(EYE,0)); p.put((d<1)&((XX+YY//2)%3>0)&(YY%3>0),(EYE,1)); p.put((d<1)&(X<0)&(Y<0)&((XX+YY//2)%3>0)&(YY%3>0),(EYE,2)); p.put(((X+a*.4)/3)**2+((Y+b*.4)/4)**2<1,(EYE,3))
+        X=(PX-x)*math.cos(t)+(PY-y)*math.sin(t); Y=-(PX-x)*math.sin(t)+(PY-y)*math.cos(t); d=(X/a)**2+(Y/b)**2; p.put(d<1.18,INK); p.put(d<1,(EYE,0)); p.put((d<1)&((XX+YY//2)%3>0),(EYE,1)); p.put((d<1)&(X<0)&(Y<0)&((XX+YY//2)%3>0),(EYE,2)); p.put(((X+a*.4)/3)**2+((Y+b*.4)/4)**2<1,(EYE,3))
     ln(p,[(62,40),(62,60),(60,84)],S[1]); ln(p,[(60.6,40),(60.4,60),(58.6,84)],S[5]); horn(p,[(72,98),(82,112),(72,126),(56,126)],10,190,4); horn(p,[(52,96),(38,106),(38,120),(50,126)],9,191,4); mass(p,[(54,92),(62,88),(72,92),(70,104),(60,106)],S,2.6,4,3)
 def skull(p,ch=False):
     mass(p,[(74,98),(72,124),(70,146),(92,146),(94,120),(96,94)],S,2.2); 
@@ -200,7 +202,7 @@ def helm(p,ch=False):
     mass(p,[(62,104),(60,130),(110,130),(106,98)],S,2); m=mass(p,[(42,52),(46,30),(62,16),(88,14),(108,26),(116,48),(116,82),(108,104),(82,116),(58,112),(44,96)],S,3,12,6); u=(PX-78)/38; q=m&(np.abs(u+.38)<.05); p.put(q,S[5]); q=m&(u>.74)&(u<.84)&(PY>30)&(PY<98); p.put(q,S[6])
     for q in ([(42,58),(60,54),(84,54),(116,60)],[(64,54),(62,84),(62,114)],[(44,92),(62,98),(84,98),(112,90)]): ln(p,q,S,2.4); ln(p,[(x,y+2) for x,y in q],S[4])
     for q in ([(46,66),(58,64),(58,74),(47,75)],[(67,64),(92,65),(98,69),(92,76),(67,75)]): m=shape(q)>=.5; p.put(rl(m,1,1)|rl(m,-1,-1)|m,INK); p.put(m,(EYE,2)); p.put(m&(np.abs(PY-69.6)<1.6),(EYE,3))
-    for x in range(70,98,6): p.put((np.abs(PX-x)<1.4)&(np.abs(PY-88+(x-84)*.1)<5),INK)
+    for x in range(70,98,6): p.put((np.abs(PX-x)<1.6)&(np.abs(PY-88+(x-84)*.1)<5),INK)
     for x,y in ((50,50),(74,46),(98,50),(108,66),(108,86),(50,102),(92,106),(72,108)): rivet(p,x,y,S)
 def block(p,ch=False):
     mass(p,[(58,104),(56,132),(112,132),(108,96)],S,2); plates(p,[[(40,50),(48,24),(70,14),(98,16),(114,32),(118,60),(114,94),(98,112),(70,118),(50,110),(42,84)]]); plates(p,[[(42,50),(56,44),(84,44),(114,50),(114,60),(86,58),(58,58),(42,62)],[(56,60),(66,60),(68,86),(62,92),(50,90)],[(52,98),(66,96),(88,98),(86,108),(66,110),(54,106)]],S,3.6)

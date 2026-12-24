@@ -1,11 +1,11 @@
 extends RefCounted
-## 먹선 초상 그리개(2026-12-24): 구운 부품(assets/portrait/parts.png — 화소 = 색 자리 × 7 + 명암 단 + 1)을 겹치고 고른 색을 입힌다.
+## 굵은 도트 초상 그리개(2026-12-24): 구운 부품(assets/portrait/parts.png — 화소 = 색 자리 × 7 + 명암 단 + 1)을 겹치고 고른 색을 입힌다.
 ## 부품 이름 = 게임 데이터 이름(hair_*·beard_*·eye_*·armor.pattern·form.pauldron·outfit.parts·head_look.shape·anatomy.skull).
 ## 부품 그림은 tools/art/portrait_ink/*.py에서 고치고 bake.py로 다시 굽는다. 색 계산은 여기 ramp 하나.
 
 const Cutout := preload("res://scripts/rules/cutout.gd")
-const W := 144
-const H := 168
+const W := 96
+const H := 112
 const FIX := 0
 const SKIN := 1
 const MARK := 16
@@ -18,7 +18,7 @@ const HEADS := {"hyena": "hyena", "drake": "drake", "owl": "owl", "insect": "ins
 const QUADS := {"canine": "canine", "feline": "feline", "lion": "lion", "bear": "bear", "badger": "badger", "boar": "boar", "bovine": "bovine", "equine": "equine", "dragon": "dragon", "saurian": "saurian", "flame": "flame", "wave": "wave", "shade": "shade"}
 const HATS := ["hat", "cavalier"]
 const LOW_EARS := ["", "circlet", "headband", "mask", "hat", "cavalier"]  # 뾰족 귀가 밖으로 나오는 머리 장비
-const TALL := {"hair_mohawk": 8, "hair_high_tail": 6, "hair_topknot": 7, "hair_afro": 6, "hair_messy": 5, "hair_twin_buns": 3}  # 위로 솟은 머리: 얼굴을 그만큼 내린다
+const TALL := {"hair_mohawk": 5, "hair_high_tail": 4, "hair_topknot": 5, "hair_afro": 4, "hair_messy": 3, "hair_twin_buns": 2}  # 위로 솟은 머리: 얼굴을 그만큼 내린다
 const BACK_PARTS := ["quiver", "lute", "bedroll"]  # 등에 멘 것: 목 뒤
 const BODY_PARTS := ["tabard", "stole", "strap", "satchel", "straps_x", "sash", "chain", "emblem_sun", "half_cape", "shawl", "muffler", "high_collar", "fur_mantle", "leaves", "great_pauldrons"]  # 그리는 차례
 const PARTS_DIR := "res://assets/portrait/"
@@ -30,6 +30,7 @@ static var _chin := {}
 
 var buf := PackedByteArray()  # 0 = 빈 곳, 아니면 색 자리 × 7 + 단 + 1
 var dy := 0
+const HEAD_DROP := 4  # 머리를 몸보다 이만큼 내려 목을 짧게
 
 
 ## 부품 그림 읽기(처음 한 번 — 작업 스레드를 띄우기 전에 부른다)
@@ -84,28 +85,27 @@ func cast(n: String, ox: int, oy: int) -> void:
 	for y in range(maxi(0, -y0), mini(h, H - y0)):
 		var s := (int(r[1]) + y) * _aw + int(r[0])
 		var d := (y0 + y) * W + x0
-		var last := s + _aw if y + 1 < h else -1
 		for x in range(0, mini(w, W - x0)):
 			if _px[s + x] == 0:
 				continue
 			var v := buf[d + x]
-			if v > SKIN * 7 + 2 and v <= SKIN * 7 + 7 and (x % 2 == 0 or (last >= 0 and _px[last + x] != 0)):
+			if v > SKIN * 7 + 2 and v <= SKIN * 7 + 7:
 				buf[d + x] = v - 1 if v < SKIN * 7 + 7 else SKIN * 7 + 3
 
 
 ## 흉터·칠(face_marks: x −1 캐릭터 오른쪽 볼 ~ 1, y −1 아래 ~ 1 위): 비스듬한 줄, 살 위에만
 func mark(mk: Dictionary) -> void:
 	var x := float(mk.get("x", 0.5))
-	var cx := 62.0 + x * (38.0 if x > 0.0 else 26.0)
-	var cy := 74.0 - float(mk.get("y", 0.0)) * 24.0 + dy
-	var n := (mk.get("rows", ["R"]) as Array).size() * 6 + 5
+	var cx := 41.0 + x * (25.0 if x > 0.0 else 17.0)
+	var cy := 53.0 - float(mk.get("y", 0.0)) * 16.0 + dy
+	var n := (mk.get("rows", ["R"]) as Array).size() * 4 + 5
 	for i in n:
 		var px := int(cx + (i - n * 0.5) * 0.34)
 		var py := int(cy + i - n * 0.5)
-		for k in 3:
+		for k in 2:
 			var j := py * W + px + k
 			if j >= 0 and j < buf.size() and buf[j] >= SKIN * 7 + 2 and buf[j] <= SKIN * 7 + 7:
-				buf[j] = MARK * 7 + 1 + (0 if k == 0 else (1 if k == 1 else 2)) if i > 0 and i < n - 1 or k == 1 else buf[j]
+				buf[j] = MARK * 7 + 1 + k if i > 0 and i < n - 1 or k == 1 else buf[j]
 
 
 # ---------- 색 ----------
@@ -119,28 +119,46 @@ static func _m(c: Color, k: float) -> Color:
 	return Color(c.r * k, c.g * k, c.b * k)
 
 
-## 재질마다 다른 일곱 단: 0 먹 · 1 깊은 그늘 · 2 그늘 · 3 제 색 · 4 빛 · 5 센 빛 · 6 찬 되비침
+## 채도 올리기(레퍼런스처럼 또렷한 색)
+static func _vivid(c: Color, k: float) -> Color:
+	var g := c.get_luminance()
+	return Color(g + (c.r - g) * k, g + (c.g - g) * k, g + (c.b - g) * k).clamp()
+
+
+## 색을 어둡게 하면서 tint 쪽으로 돌린다(그늘은 붉은 보라·푸른 보라)
+static func _sh(c: Color, k: float, tint: Color, t: float) -> Color:
+	return _m(c, k).lerp(_m(tint, k), t)
+
+
+## 재질마다 다른 일곱 단: 0 윤곽 · 1 깊은 그늘 · 2 그늘 · 3 제 색 · 4 빛 · 5 센 빛 · 6 찬 가장자리 빛.
+## 그늘로 갈수록 보라 쪽, 빛으로 갈수록 노란 쪽으로 색이 돈다(단마다 밝기 차이가 또렷하게).
 static func ramp(c: Color, kind: String) -> Array:
+	if kind != "skin":
+		c = _vivid(c, 1.22)
 	match kind:
 		"skin":
-			var rust := Color(0.55, 0.2, 0.13).lerp(c, 0.25)
-			return [_m(c, 0.14).lerp(Color(0.10, 0.05, 0.07), 0.6), _m(c, 0.5).lerp(_m(rust, 0.75), 0.5), _m(c, 0.78).lerp(_m(rust, 1.15), 0.34), c,
-				_m(c, 1.05).lerp(Color(1, 0.87, 0.62), 0.3), _m(c, 1.1).lerp(Color(1, 0.96, 0.88), 0.5), _m(c, 0.85).lerp(Color(0.5, 0.6, 0.72), 0.42)]
+			c = _vivid(c, 1.14)
+			var plum := Color(0.82, 0.16, 0.36)
+			if c.r < maxf(c.g, c.b):  # 초록·푸른·잿빛 살은 제 색 옆의 찬 그늘
+				plum = _vivid(c, 1.5).lerp(Color(0.12, 0.2, 0.5), 0.45)
+			return [_sh(c, 0.2, plum, 0.45).lerp(Color(0.07, 0.03, 0.08), 0.45), _sh(c, 0.5, plum, 0.42), _sh(c, 0.76, plum, 0.26), _sh(c, 0.98, Color(1, 0.5, 0.35), 0.08),
+				_m(c, 1.12).lerp(Color(1, 0.84, 0.6), 0.32), _m(c, 1.16).lerp(Color(1, 0.95, 0.84), 0.62), _m(c, 0.8).lerp(Color(0.5, 0.62, 0.9), 0.5)]
 		"hair":
-			c = _m(c, minf(1.0, 0.72 / maxf(c.get_luminance(), 0.05)))  # 흰머리도 가닥 명암이 남게
-			return [_m(c, 0.12).lerp(Color(0.05, 0.04, 0.07), 0.5), _m(c, 0.38).lerp(Color(0.16, 0.08, 0.1), 0.25), _m(c, 0.68), c,
-				_m(c, 1.25).lerp(Color(1, 0.86, 0.6), 0.2), _m(c, 1.45).lerp(Color(1, 0.95, 0.8), 0.42), _m(c, 0.7).lerp(Color(0.4, 0.5, 0.7), 0.4)]
+			c = _m(c, minf(1.0, 0.74 / maxf(c.get_luminance(), 0.05)))  # 흰머리도 다발 명암이 남게
+			c = c.lerp(Color(0.3, 0.26, 0.36), clampf(0.5 - c.get_luminance() * 3.0, 0.0, 0.5))  # 검은 머리는 띠가 보이게 조금 든다
+			return [_m(c, 0.18).lerp(Color(0.06, 0.03, 0.09), 0.55), _sh(c, 0.42, Color(0.5, 0.2, 0.5), 0.35), _sh(c, 0.7, Color(0.6, 0.3, 0.5), 0.16), c,
+				_m(c, 1.35).lerp(Color(1, 0.82, 0.55), 0.24), _m(c, 1.55).lerp(Color(1, 0.94, 0.8), 0.48), _m(c, 0.75).lerp(Color(0.45, 0.58, 0.9), 0.5)]
 		"metal":
-			return [_m(c, 0.12).lerp(Color(0.04, 0.05, 0.08), 0.5), _m(c, 0.3).lerp(Color(0.1, 0.12, 0.2), 0.3), _m(c, 0.58), _m(c, 0.9),
-				_m(c, 1.15).lerp(Color(0.75, 0.86, 1), 0.3), c.lerp(Color.WHITE, 0.8), _m(c, 0.7).lerp(Color(0.35, 0.55, 0.85), 0.55)]
+			return [_m(c, 0.14).lerp(Color(0.05, 0.04, 0.1), 0.5), _sh(c, 0.36, Color(0.25, 0.22, 0.5), 0.45), _sh(c, 0.62, Color(0.45, 0.42, 0.7), 0.25), _m(c, 0.92),
+				_m(c, 1.2).lerp(Color(0.9, 0.95, 1), 0.3), c.lerp(Color(1, 0.99, 0.94), 0.86), _m(c, 0.7).lerp(Color(0.4, 0.6, 0.95), 0.6)]
 		"leather":
-			return [_m(c, 0.12).lerp(Color(0.06, 0.03, 0.03), 0.5), _m(c, 0.42).lerp(Color(0.2, 0.06, 0.05), 0.25), _m(c, 0.68), c,
-				_m(c, 1.25).lerp(Color(1, 0.75, 0.45), 0.2), _m(c, 1.4).lerp(Color(1, 0.9, 0.7), 0.45), _m(c, 0.7).lerp(Color(0.4, 0.5, 0.7), 0.35)]
-		"hide":  # 짐승 가죽·돌: 붉은 기 없는 그늘
-			return [_m(c, 0.12).lerp(Color(0.05, 0.04, 0.05), 0.5), _m(c, 0.42).lerp(Color(0.1, 0.07, 0.1), 0.2), _m(c, 0.7), c,
-				_m(c, 1.2).lerp(Color(1, 0.92, 0.75), 0.14), _m(c, 1.35).lerp(Color(1, 0.96, 0.86), 0.34), _m(c, 0.72).lerp(Color(0.4, 0.5, 0.7), 0.35)]
-	return [_m(c, 0.12).lerp(Color(0.04, 0.04, 0.08), 0.5), _m(c, 0.42).lerp(Color(0.1, 0.08, 0.18), 0.22), _m(c, 0.7), c,
-		_m(c, 1.18).lerp(Color(1, 0.95, 0.8), 0.12), _m(c, 1.32).lerp(Color(1, 0.97, 0.88), 0.32), _m(c, 0.75).lerp(Color(0.4, 0.55, 0.78), 0.4)]
+			return [_m(c, 0.16).lerp(Color(0.07, 0.03, 0.06), 0.5), _sh(c, 0.45, Color(0.5, 0.14, 0.26), 0.35), _sh(c, 0.72, Color(0.6, 0.24, 0.24), 0.18), c,
+				_m(c, 1.3).lerp(Color(1, 0.72, 0.4), 0.24), _m(c, 1.45).lerp(Color(1, 0.88, 0.66), 0.48), _m(c, 0.75).lerp(Color(0.45, 0.55, 0.85), 0.45)]
+		"hide":  # 짐승 가죽·돌: 붉은 기 적은 그늘
+			return [_m(c, 0.16).lerp(Color(0.05, 0.04, 0.09), 0.5), _sh(c, 0.44, Color(0.3, 0.22, 0.5), 0.35), _sh(c, 0.72, Color(0.5, 0.4, 0.6), 0.16), c,
+				_m(c, 1.24).lerp(Color(1, 0.9, 0.66), 0.2), _m(c, 1.4).lerp(Color(1, 0.96, 0.84), 0.42), _m(c, 0.76).lerp(Color(0.45, 0.58, 0.9), 0.48)]
+	return [_m(c, 0.16).lerp(Color(0.05, 0.03, 0.1), 0.5), _sh(c, 0.44, Color(0.3, 0.16, 0.55), 0.35), _sh(c, 0.72, Color(0.5, 0.3, 0.6), 0.16), c,
+		_m(c, 1.25).lerp(Color(1, 0.9, 0.65), 0.18), _m(c, 1.42).lerp(Color(1, 0.96, 0.84), 0.4), _m(c, 0.78).lerp(Color(0.45, 0.62, 0.95), 0.5)]
 
 
 static func look_color(l: Dictionary, def: Color) -> Color:
@@ -241,7 +259,7 @@ static func hair_id(lk: Dictionary, seed: int) -> String:
 	return ["hair_short", "hair_messy", "hair_ponytail", "hair_swept"][seed % (4 if not "beard" in lk.get("extras", []) else 2)]
 
 
-## 모습 → 144×168 그림. m = 표정(pixel_portrait.MOODS 한 줄)
+## 모습 → 96×112 그림. m = 표정(pixel_portrait.MOODS 한 줄)
 static func paint(lk: Dictionary, seed: int, m: Dictionary) -> Image:
 	var cv: RefCounted = new()
 	var ex: Array = lk.get("extras", [])
@@ -256,7 +274,7 @@ static func paint(lk: Dictionary, seed: int, m: Dictionary) -> Image:
 	if quad == "feline" and "fangs" in ex:
 		quad = "saber"
 	if quad != "":
-		cv.dy = 2
+		cv.dy = 1
 		cv.lay("m_" + quad)
 		return cv.image(lk, "hide")
 	var head := str(HEADS.get(sk, ""))
@@ -265,7 +283,7 @@ static func paint(lk: Dictionary, seed: int, m: Dictionary) -> Image:
 	if head != "":
 		kind = "skin" if head == "skull" else ("metal" if kind == "metal" else "hide")
 		var sz := "_s" if str(lk.get("template", "")) == "small" or female(lk) else "_m"
-		cv.dy = 4 if head in ["insect", "owl", "drake"] else 0
+		cv.dy = 3 if head in ["insect", "owl", "drake"] else 0
 		cv.body(lk, sz, true)
 		cv.lay("m_" + head)
 		cv.head_gear(lk)
@@ -294,15 +312,17 @@ func person(lk: Dictionary, seed: int, m: Dictionary, sk: String) -> void:
 	if "horns" in ex or "horns_big" in ex:
 		horn = "horn_" + str((lk.get("anatomy", {}) as Dictionary).get("horns", "small" if not "horns_big" in ex else "wide"))
 	# 위에 솟은 것이 있으면 그만큼 내려 그린다
-	dy = 5 if b[0] == "s" else (2 if b[0] == "d" else 0)
+	dy = 3 if b[0] == "s" else (1 if b[0] == "d" else 0)
 	if hs == "hat":
-		dy = 16
+		dy = 11
 	elif hs in ["helmet", "greathelm"]:
-		dy = maxi(dy, 14 if crest != "" else 4)
+		dy = maxi(dy, 9 if crest != "" else 3)
 	elif crest != "" or horn != "":
-		dy = maxi(dy, 6)
+		dy = maxi(dy, 4)
 	elif hs == "":
 		dy = maxi(dy, int(TALL.get(hair, 0)))
+	var by := dy  # 몸 자리
+	dy += HEAD_DROP
 	var big := "ears_big" in ex
 	var point := "ears_pointed" in ex or sk in ["devil", "gaunt"]
 	if horn != "":
@@ -310,18 +330,20 @@ func person(lk: Dictionary, seed: int, m: Dictionary, sk: String) -> void:
 	if big:
 		lay("ear_far")
 	if hood:
-		lay("cloak_back" + sz if not (lk.get("cloak_look", {}) as Dictionary).is_empty() else "")
+		lay("cloak_back" + sz if not (lk.get("cloak_look", {}) as Dictionary).is_empty() else "", -HEAD_DROP)
 		lay("hood_back")
 	else:
 		if not (lk.get("cloak_look", {}) as Dictionary).is_empty():
-			lay("cloak_back" + sz)
+			lay("cloak_back" + sz, -HEAD_DROP)
 		if not great:
 			lay(hair + "_back")
+	dy = by
 	for p: String in BACK_PARTS:
 		if p in (lk.get("outfit", {}) as Dictionary).get("parts", []):
 			lay(p + sz)
 	lay("neck_" + b)
 	body(lk, sz, false)
+	dy += HEAD_DROP
 	if not great:
 		lay("skull")
 		if not (point or big):
@@ -340,7 +362,7 @@ func person(lk: Dictionary, seed: int, m: Dictionary, sk: String) -> void:
 			lay("tusks", my)
 		lay(beard + "_up_" + wide, my)
 		var front := "hood_fringe" if hood and hair not in ["hair_none", "hair_shaved"] else (hair + "_front" if not hood else "")
-		cast(front, 2, 4)
+		cast(front, 1, 2)
 		lay(front)
 	head_gear(lk)
 	if point and hs in LOW_EARS:
@@ -418,7 +440,7 @@ func head_gear(lk: Dictionary) -> void:
 	var form: Dictionary = (lk.get("head_look", {}) as Dictionary).get("form", {}) if lk.get("head_look") is Dictionary else {}
 	var crest := str(form.get("crest", ""))
 	if hs == "hood":
-		cast("hood_fringe", 2, 4)
+		cast("hood_fringe", 1, 3)
 	if hs == "crown" or hs == "circlet" and crest == "crown":
 		lay("circlet")
 		lay("crown_ring")
@@ -440,16 +462,39 @@ func head_gear(lk: Dictionary) -> void:
 
 # ---------- 바탕·마무리 ----------
 
+## 바깥 둘레: 검은 윤곽 한 줄 + 그늘 쪽(오른쪽) 안쪽에 찬 가장자리 빛
+func _rim() -> void:
+	for y in range(1, H):
+		var row := y * W
+		for x in range(1, W - 1):
+			var i := row + x
+			var v := buf[i]
+			if v == 0 or v <= 7:
+				continue
+			if buf[i + 1] == 0 and buf[i - 1] == 0 and buf[i - W] == 0 and (y == H - 1 or buf[i + W] == 0):
+				buf[i] = 0  # 모자에 가리고 남은 외톨이 점
+				continue
+			var base := v - (v - 1) % 7
+			if buf[i + 1] == 0 or buf[i - 1] == 0 or buf[i - W] == 0:
+				buf[i] = base
+		for x in range(W - 3, 40, -1):
+			var i := row + x
+			var v := buf[i]
+			if v > 7 and buf[i + 1] != 0 and buf[i + 2] == 0 and (v - 1) % 7 > 0:
+				buf[i] = v - (v - 1) % 7 + 6
+
+
 func image(lk: Dictionary, skin_kind: String) -> Image:
+	_rim()
 	var pal := _palette(lk, skin_kind)
 	# 윤곽이 어두운 인물(검은 머리·두건)은 바탕을 밝혀 실루엣이 서게 한다
 	var lum := 0.0
 	var cnt := 0
-	for y in range(8, 116, 3):
-		for x in range(1, W - 1):
+	for y in range(5, 78, 2):
+		for x in range(3, W - 3):
 			var i := y * W + x
 			if buf[i] != 0 and (buf[i + 1] == 0 or buf[i - 1] == 0):
-				var j := i + 3 if buf[i - 1] == 0 else i - 3
+				var j := i + 2 if buf[i - 1] == 0 else i - 3
 				lum += Color.hex(_swap(pal[buf[clampi(j, 0, buf.size() - 1)]])).get_luminance()
 				cnt += 1
 	lum /= maxi(cnt, 1)
@@ -459,14 +504,14 @@ func image(lk: Dictionary, skin_kind: String) -> Image:
 	var out := PackedInt32Array()
 	out.resize(W * H)
 	for y in H:
-		var v := (y - 60) / 105.8
+		var v := (y - 40) / 70.5
 		for x in W:
 			var i := y * W + x
 			var k := buf[i]
 			if k != 0:
 				out[i] = pal[k]
 			else:
-				var u := (x - 54) / 92.0
+				var u := (x - 36) / 61.3
 				var d := u * u + v * v
 				out[i] = ring[0 if d < 0.176 else (1 if d < 0.436 else (2 if d < 0.81 else 3))]
 	return Image.create_from_data(W, H, false, Image.FORMAT_RGBA8, out.to_byte_array())

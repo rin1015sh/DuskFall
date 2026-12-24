@@ -79,17 +79,20 @@
 - 탐험 몸짓: `scene_explore._reach` — 문·레버·계단·자물쇠·살펴보기 = interact, 전리품·시체·함정 = pickup.
 - 테스트 `tests/test_actor_motion.gd`.
 
-## 초상 — 먹선 부품 겹치기(scenes/ui/pixel_portrait.gd, 2026-12-24)
+## 초상 — 굵은 도트 부품 겹치기(scenes/ui/pixel_portrait.gd, 2026-12-24)
 
 - 원본은 필드 인형과 같은 `Cutout.look(c)` 하나. 외형·장비가 바뀌면 `key`가 바뀌어 초상도 다시 그려진다(따로 맞출 데이터 없음).
-- 크기 144×168도트. 구운 부품 그림 한 장(assets/portrait/parts.png + parts.json 자리표)을 `portrait/ink.gd`가 겹치고 고른 색을 입힌다. 화소 값은 색이 아니라 **색 자리 × 7 + 명암 단 + 1**이라 피부·머리·눈·옷 색이 무엇이든 부품은 하나다. png는 `importer="image"`(Image로 읽음)여야 한다.
+- 화풍 규칙(다시 그릴 때 먼저): **굵은 도트·또렷한 덩어리**. ① 빗금·점묘·가는 선 없음 ② 재질마다 4~5단, 그늘은 보라 쪽·빛은 노란 쪽으로 색이 돈다(`ramp`) ③ 얼굴은 이마·볼·코끝·턱 끝의 밝은 면 + 옆면 그늘 덩어리 ④ 눈·코·입은 도트를 글자로 하나씩 찍는다(face.py `dots`) ⑤ 머리는 굵은 다발 몇 개 + 띠 모양 빛 하나 ⑥ 둘레는 검은 윤곽 한 줄, 오른쪽 안쪽에 푸른 가장자리 빛(ink.gd `_rim`) ⑦ 털은 왼쪽이 밝고 오른쪽이 어두운 큰 덩어리.
+- 크기 96×112도트. 그리개의 윤곽 좌표는 144×168로 적고 `SC`(2/3)로 줄여 찍는다. `dots`만 도트 좌표.
+- 머리는 몸보다 `HEAD_DROP`(4도트) 내려 목을 짧게 한다.
+- 구운 부품 그림 한 장(assets/portrait/parts.png + parts.json 자리표)을 `portrait/ink.gd`가 겹치고 고른 색을 입힌다. 화소 값은 색이 아니라 **색 자리 × 7 + 명암 단 + 1**이라 피부·머리·눈·옷 색이 무엇이든 부품은 하나다. png는 `importer="image"`(Image로 읽음)여야 한다.
 - 색 자리(ink.py `SLOTS` = ink.gd `_palette` 줄 차례)·재질마다 다른 7단은 ink.gd `ramp`(살·머리·쇠·가죽·천·짐승 가죽). 흰머리는 가닥이 보이게 조금 눌러 둔다.
 - 부품 이름 = 데이터 이름: `hair_*`(back·front·over) `beard_*`(_0·_1·_2 턱 너비, `_up` = 콧수염) `eye_*_<상태>` `brow_안_밖` `mouth_*`, 갑옷 `armor.pattern`, 어깨 `form.pauldron`, 겉치레 `outfit.parts`, 머리 장비 `head_look.shape`·`crest`, 짐승·괴물 `anatomy.skull`. 옷은 어깨 너비 셋(_s·_m·_l).
 - 그림 고치기: `tools/art/portrait_ink/`(ink 도화지·face 얼굴·hair 머리와 수염·dress 옷과 모자·wear 재질 도구·beasts 짐승과 괴물) → `bake.py` → `godot --import`. 새 머리 모양·수염·눈·무늬를 데이터에 더하면 여기에도 같은 이름으로 그린다(빠지면 tests/test_art_pass.gd가 잡는다).
-- 얼굴형: face.py `contour`에 남·여 윤곽이 따로 있고(남 = 각진 턱 모서리·넓고 긴 턱, 여 = 갸름하고 짧은 턱) 종족은 `BUILDS`가 거기에 더한다. 입은 바깥 윤곽에서 4도트 넘게 띄우고 턱 끝을 앞에 둔다 — 붙거나 턱이 물러나면 입이 튀어나와 보인다(검사 있음). 수염은 턱 너비 셋(_0 보통 · _1 넓은 · _2 갸름한).
-- 수염은 턱 모서리(y 88)에서 시작한다 — 귀까지 올리지 않는다(검사 있음). 볼에는 광대 그늘을 넣지 않는다.
+- 얼굴형: face.py `contour`에 남·여 윤곽이 따로 있고(남 = 각진 턱 모서리·넓고 긴 턱, 여 = 갸름하고 짧은 턱) 종족은 `BUILDS`가 거기에 더한다. 입은 바깥 윤곽에서 3도트 넘게 띄우고 턱 끝을 앞에 둔다 — 붙거나 턱이 물러나면 입이 튀어나와 보인다(검사 있음). 수염은 턱 너비 셋(_0 보통 · _1 넓은 · _2 갸름한).
+- 수염은 턱 모서리(좌표 y 88)에서 시작한다 — 귀까지 올리지 않는다(검사 있음). 볼에는 광대 그늘을 넣지 않는다.
 - 표정: 부르는 쪽이 `texture_for(c, "angry")`처럼 줄 수 있고, 비우면 `mood_of`(HP 절반 지침 · 4분의 1 고통 · 0 눈 감음 · 공포 상태) → 모습 데이터 `mood` → 씨앗. 표는 `MOODS`(눈 상태·눈썹·입). 짐승·괴물 머리는 표정이 하나다.
-- 화면용 그림은 2배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 작은 칸은 `UiStyle.face_tex`(얼굴만), 원형 칸은 위쪽 정사각. 자를 때는 `region(tex, 도트 자리)`.
+- 화면용 그림은 3배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 작은 칸은 `UiStyle.face_tex`(얼굴만), 원형 칸은 위쪽 정사각. 자를 때는 `region(tex, 도트 자리)`.
 - 한 장에 약 10ms, 작업 스레드에서 하고 다 되면 같은 텍스처에 채운다(헤드리스는 그 자리에서).
 - 확인: tools/portrait_sheet.gd(`--rows=people,class,species,hair,eyes,beard,mood,monster --ids=all`). 옛 그림: `pixel_portrait_classic.gd`(실행 옵션 `--portrait=classic`).
 

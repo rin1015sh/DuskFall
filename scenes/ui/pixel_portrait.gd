@@ -1,5 +1,5 @@
 extends RefCounted
-## 초상 창구: 모습(Cutout.look — 필드 인형과 같은 데이터) + 표정 → 144×168도트 먹선 초상. 그림은 portrait/ink.gd가 구운 부품을 겹쳐 그린다.
+## 초상 창구: 모습(Cutout.look — 필드 인형과 같은 데이터) + 표정 → 96×112도트 초상. 그림은 portrait/ink.gd가 구운 부품을 겹쳐 그린다.
 ## 외형·장비가 바뀌면 모습 열쇠(key)가 바뀌어 초상도 다시 그려진다. 여기서는 캐시·작업 스레드·표정 고르기만 한다.
 ## 표정(mood): 평소 표정은 모습 mood(인물·클래스 데이터) → 없으면 씨앗, 다침·상태는 mood_of(생물)이 정한다.
 ## 옛 40×40 그림은 pixel_portrait_classic.gd(실행 옵션 `--portrait=classic`이면 몬스터 원화까지 옛것 — ui_style.portrait_tex).
@@ -26,8 +26,8 @@ const MOODS := {
 }
 const REST := ["calm", "smile", "stern", "proud", "wary", "calm"]
 const FOE := ["stern", "angry", "wary", "proud"]  # 적의 평소 표정
-const UP := 2  # 화면용 확대: 2배로 키우고 밉맵을 달아 어떤 크기로 줄여도 도트가 고르다(필터 LINEAR_WITH_MIPMAPS)
-const FACE := Rect2(18, 12, 108, 118)  # 작은 칸(턴 순서·탭)용 얼굴 자리(도트)
+const UP := 3  # 화면용 확대: 3배로 키우고 밉맵을 달아 어떤 크기로 줄여도 도트가 고르다(필터 LINEAR_WITH_MIPMAPS)
+const FACE := Rect2(12, 8, 72, 79)  # 작은 칸(턴 순서·탭)용 얼굴 자리(도트)
 const CACHE_MAX := 96
 static var _cache := {}  # 열쇠 → ImageTexture(다 그리면 그 자리에서 채워진다)
 static var _faces := {}
@@ -51,7 +51,7 @@ static func face_for(c: Node) -> Texture2D:
 	return _faces[t]
 
 
-## 도트 자리(144×168 기준)로 자른 그림
+## 도트 자리(96×112 기준)로 자른 그림
 static func region(t: Texture2D, dots: Rect2) -> AtlasTexture:
 	var at := AtlasTexture.new()
 	at.atlas = t
