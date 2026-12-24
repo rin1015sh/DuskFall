@@ -3,7 +3,7 @@ extends RefCounted
 ## 데이터 "shape": {"type": "round", "r": 반지름, "at": [x, z]} | {"type": "poly", "points": [[x, z]...]} — 건물 왼위 칸에서 잰 바깥 벽면(칸 단위). round는 "rx"·"rz"로 타원도.
 ##   규칙은 그대로 칸(벽 칸·바닥 칸·집 밖 빈칸 " ")이고 벽 그림만 꼴의 둘레를 따라 선다. 칸과 꼴은 tools/plan_shape.py가 같이 만든다.
 ## 휘기(warp): 양식 함수(building_styles·relief·inner)는 곧은 벽을 그리는 그대로 두고, 점마다 (벽을 따라 간 거리 x, 높이 y, 벽에서 나온 깊이 z) → 둘레 자리로 옮긴다.
-## 지붕 데이터 "shape_roof": 없으면 roof.type "flat"(옥상 + 성가퀴) · "cone"(뾰족 지붕 — rise 물매, eave 처마, key 재질) · "none".
+## 지붕 데이터 "shape_roof": 없으면 roof.type "flat"(옥상 + 성가퀴) · "cone"(뾰족 지붕 — rise 물매, eave 처마, key 재질) · "deck"(배 갑판: 널 + 난간, "masts": [[x, z, 높이, 기울기]…]) · "none".
 ## "well": {"at": [x, z], "r": 반지름, "depth": 깊이, "glow": [r, g, b]} — 가운데가 뚫린 층(칸 글자 O — 막지만 너머가 보인다). "span": true = 걸을 수 있는 칸도 바닥을 그리지 않는다(고리 길 등 그림이 따로 있다).
 
 const FRONT := 0.05   # 바깥 법선이 이만큼 남쪽이면 앞벽
@@ -338,6 +338,8 @@ static func _roof(m, b: Dictionary) -> void:
 				b2["data"] = d2
 				var o: Vector2i = (b["rect"] as Rect2i).position
 				m.Roofs.new(m, b2).build_box(o.x + float(q[0]), o.x + float(q[2]), o.y + float(q[1]), o.y + float(q[3]), y)
+		"deck":
+			_deck(m, b, r, y)
 		_:
 			_flat(m, b, y)
 	if r.has("dome"):
@@ -370,6 +372,35 @@ static func _flat(m, b: Dictionary, y: float) -> void:
 			m._box("masonry", _v(p - Vector2(t.y, -t.x) * 0.13, y + 0.5), Vector3(0.24, 0.3, 0.13), Basis(Vector3(t.x, 0, t.y), Vector3.UP, Vector3(-t.y, 0, t.x)), Color.WHITE * (1.0 - 0.18 * t.y), "block_top")
 			next += 0.92
 		ln += seg
+
+
+## 배 갑판(별배, 2026-12-24): 널 바닥 + 둘레 나무 난간 + 부러진 돛대. masts = [[x, z, 높이, 동쪽으로 기운 정도]…](건물 왼위 칸에서)
+static func _deck(m, b: Dictionary, r: Dictionary, y: float) -> void:
+	var o: PackedVector2Array = b["outline"]
+	fan(m, "floorboard", o, y + 0.04, Color(0.82, 0.8, 0.84))
+	var ln := 0.0
+	var next := 0.4
+	for i in o.size():
+		var a := o[i]
+		var e := o[(i + 1) % o.size()]
+		var seg := a.distance_to(e)
+		if seg < 0.01:
+			continue
+		var t := (e - a) / seg
+		var bs := Basis(Vector3(t.x, 0, t.y), Vector3.UP, Vector3(-t.y, 0, t.x))
+		m._box("timber", _v(a.lerp(e, 0.5), y + 0.52), Vector3(seg * 0.5 + 0.04, 0.05, 0.09), bs, Color(1.05, 1.0, 0.95), "timber")
+		m._box("timber", _v(a.lerp(e, 0.5), y + 0.08), Vector3(seg * 0.5 + 0.04, 0.08, 0.13), bs, Color(0.8, 0.76, 0.74), "timber")
+		while next < ln + seg:
+			m._box("timber", _v(a.lerp(e, (next - ln) / seg), y + 0.28), Vector3(0.05, 0.24, 0.05), bs, Color(0.92, 0.88, 0.85), "timber")
+			next += 1.1
+		ln += seg
+	var p0: Vector2i = (b["rect"] as Rect2i).position
+	for q: Array in r.get("masts", []):
+		var h := float(q[2])
+		var up := Vector3(float(q[3]), 1.0, 0.0).normalized()
+		var foot := Vector3(p0.x + float(q[0]), y, p0.y + float(q[1]))
+		m._box("timber", foot + up * h * 0.5, Vector3(0.2, h * 0.5, 0.2), Basis(up.cross(Vector3.BACK).normalized(), up, Vector3.BACK), Color.WHITE, "timber")
+		m._box("iron", foot + up * h * 0.55, Vector3(0.24, 0.08, 0.24), Basis(up.cross(Vector3.BACK).normalized(), up, Vector3.BACK), Color.WHITE, "iron")
 
 
 ## 뾰족 지붕: 처마 → 꼭대기, 단마다 턱

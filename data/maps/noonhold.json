@@ -1,0 +1,1530 @@
+{
+ "schema": "map_v2",
+ "id": "noonhold",
+ "name": {"ko": "한낮 수도원", "en": "Noonhold"},
+ "note_ko": "월드 확장 R6(80×92) — 천 계단 들머리(높이 2) → 순례자 처마(5, 거점) → 무너진 아랫계단(5→11, 문지기) → 거울 뜰(11, 일곱 거울 차례) → 본당(12, 1층 회중석·2층 숙사·3층 정오의 방 = 보스 하룬, 지하 재 창고 = 옛 원장). 다른 길 둘: 서쪽 마른 폭포 협곡(2→5→8→11 밧줄, 재 떨어지는 구멍으로 지하에 바로) · 동쪽 벼랑길(5→9 미끼 터→14 와이번 둥지). 거울 빛이 비치는 뜰은 환해서 숨을 수 없다",
+ "area_level": 4,
+ "size": [152, 92],
+ "seed": 1207,
+ "light": "bright",
+ "zones": [
+  {"id": "noon_vault", "points": [[124, 2], [150, 2], [150, 20], [124, 20]]},
+  {"id": "pilgrim_eaves", "points": [[27, 62], [62, 64], [62, 79], [42, 81], [27, 79]]},
+  {"id": "broken_stairs", "points": [[33, 49], [44, 49], [44, 60], [33, 60]]},
+  {"id": "dry_gorge", "points": [[4, 46], [10, 40], [21, 42], [24, 50], [23, 62], [20, 78], [5, 78], [3, 64]]},
+  {"id": "mirror_court", "points": [[27, 28], [54, 28], [54, 49], [27, 49]]},
+  {"id": "bait_shelf", "points": [[59, 50], [79, 48], [79, 62], [70, 63], [60, 60]]},
+  {"id": "wyvern_nest", "points": [[57, 20], [78, 18], [79, 47], [59, 47]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [39, 87]},
+  {"id": "rogue", "cell": [40, 87]},
+  {"id": "cleric", "cell": [39, 88]},
+  {"id": "wizard", "cell": [40, 88]},
+  {"id": "ember_entry", "cell": [40, 88]},
+  {
+   "id": "hesta",
+   "cell": [45, 66],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "eaves",
+   "facing": [0, 1],
+   "dialogue": "nh_hesta",
+   "name": {"ko": "헤스타 하른", "en": "Hesta Harn"},
+   "look": {"skin": "#c09070", "hair": "#4a3020", "tunic": "#6a5a48", "hair_style": "hair_bun", "outfit_parts": ["scarf"], "accent": "#a8864a"},
+   "story_id": "hesta_harn",
+   "when": ["!nh_hesta_lie", "!dead_hesta_harn"]
+  },
+  {
+   "id": "gert",
+   "cell": [50, 69],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "eaves",
+   "facing": [0, 1],
+   "dialogue": "nh_gert",
+   "name": {"ko": "사냥꾼 게르트", "en": "Gert the Hunter"},
+   "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a34", "hair_style": "hair_short", "outfit_parts": ["glove_left"], "accent": "#5a3a26"},
+   "when": ["!nh_mirrors_bright"]
+  },
+  {
+   "id": "nona",
+   "cell": [33, 68],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "eaves",
+   "facing": [0, 1],
+   "dialogue": "nh_nona",
+   "name": {"ko": "처마지기 노나", "en": "Nona of the Eaves"},
+   "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#8a6a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c8a03a"},
+   "when": ["!nh_mirrors_bright"]
+  },
+  {
+   "id": "yol_eaves",
+   "cell": [46, 67],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "eaves",
+   "facing": [0, 1],
+   "dialogue": "nh_yol",
+   "name": {"ko": "욜 하른", "en": "Yol Harn"},
+   "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#5a6a7a", "hair_style": "hair_short"},
+   "when": ["nh_yol_free"]
+  },
+  {
+   "id": "yuni_eaves",
+   "cell": [35, 70],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "eaves",
+   "facing": [0, 1],
+   "dialogue": "nh_yuni",
+   "name": {"ko": "견습 수사 유니", "en": "Yuni the Novice"},
+   "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "when": ["nh_yuni_free"]
+  },
+  {
+   "id": "yuni_cell",
+   "cell": [180, 8],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "noon_kept",
+   "facing": [0, 1],
+   "dialogue": "nh_yuni",
+   "name": {"ko": "견습 수사 유니", "en": "Yuni the Novice"},
+   "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "when": ["!nh_yuni_free"]
+  },
+  {
+   "id": "yol_cell",
+   "cell": [182, 9],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "noon_kept",
+   "facing": [0, 1],
+   "dialogue": "nh_yol",
+   "name": {"ko": "욜 하른", "en": "Yol Harn"},
+   "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#5a6a7a", "hair_style": "hair_short"},
+   "when": ["!nh_yol_free", "!nh_yol_burned"]
+  },
+  {
+   "id": "edwin",
+   "cell": [182, 60],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "noon_kept",
+   "facing": [0, 1],
+   "dialogue": "nh_edwin",
+   "name": {"ko": "옛 원장 에드빈", "en": "Edwin, the Old Abbot"},
+   "look": {"skin": "#c8a080", "hair": "#d8d8d0", "hair_style": "hair_long", "beard": "beard_full", "tunic": "#8a8478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "story_id": "edwin_sorel",
+   "when": ["!nh_edwin_free", "!dead_edwin_sorel"]
+  },
+  {
+   "id": "edwin_noon",
+   "cell": [172, 37],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "noon_kept",
+   "facing": [0, 1],
+   "dialogue": "nh_edwin_noon",
+   "name": {"ko": "옛 원장 에드빈", "en": "Edwin, the Old Abbot"},
+   "look": {"skin": "#c8a080", "hair": "#d8d8d0", "hair_style": "hair_long", "beard": "beard_full", "tunic": "#8a8478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "story_id": "edwin_sorel",
+   "when": ["nh_edwin_free", "nh_harun_down", "!nh_mirrors_dark", "!nh_mirror_broken", "!dead_edwin_sorel"]
+  },
+  {
+   "id": "edwin_court",
+   "cell": [40, 30],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "noon_kept",
+   "facing": [0, 1],
+   "dialogue": "nh_edwin_after",
+   "name": {"ko": "원장 에드빈", "en": "Abbot Edwin"},
+   "look": {"skin": "#c8a080", "hair": "#d8d8d0", "hair_style": "hair_long", "beard": "beard_full", "tunic": "#8a8478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "story_id": "edwin_sorel",
+   "when": ["nh_mirrors_dark", "!dead_edwin_sorel"]
+  },
+  {
+   "id": "gav",
+   "cell": [38, 50],
+   "monster": "noon_warden",
+   "team": "neutral",
+   "faction": "noon_gate",
+   "facing": [0, 1],
+   "dialogue": "nh_gav",
+   "name": {"ko": "문지기 수사 가브", "en": "Brother Gav, Keeper of the Stair"},
+   "look": {"skin": "#a87850", "hair": "#2e241c", "hair_style": "hair_short", "tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a", "armor": "chain_shirt", "weapon": "spear"},
+   "when": ["!nh_mirrors_dark", "!nh_mirror_broken"],
+   "death_flags": ["nh_gate_open"]
+  },
+  {
+   "id": "gate_warden_0",
+   "cell": [35, 50],
+   "monster": "noon_warden",
+   "team": "neutral",
+   "faction": "noon_gate",
+   "facing": [0, 1],
+   "dialogue": "nh_monk",
+   "when": ["!nh_mirrors_dark", "!nh_mirror_broken"]
+  },
+  {
+   "id": "gate_warden_1",
+   "cell": [41, 50],
+   "monster": "noon_warden",
+   "team": "neutral",
+   "faction": "noon_gate",
+   "facing": [0, 1],
+   "dialogue": "nh_monk",
+   "when": ["!nh_mirrors_dark", "!nh_mirror_broken"]
+  },
+  {
+   "id": "gate_warden_2",
+   "cell": [36, 48],
+   "monster": "noon_warden",
+   "team": "neutral",
+   "faction": "noon_gate",
+   "facing": [0, 1],
+   "dialogue": "nh_monk",
+   "when": ["!nh_mirrors_dark", "!nh_mirror_broken"]
+  },
+  {
+   "id": "gate_warden_3",
+   "cell": [42, 47],
+   "monster": "noon_acolyte",
+   "team": "neutral",
+   "faction": "noon_gate",
+   "facing": [0, 1],
+   "dialogue": "nh_monk",
+   "when": ["!nh_mirrors_dark", "!nh_mirror_broken"]
+  },
+  {
+   "id": "nave_monk_0",
+   "cell": [35, 17],
+   "monster": "noon_acolyte",
+   "team": "neutral",
+   "faction": "noon_monks",
+   "facing": [0, -1],
+   "dialogue": "nh_monk",
+   "name": {"ko": "한낮의 수사", "en": "Brother of the Noon"},
+   "look": {"tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "when": ["!nh_mirror_broken"]
+  },
+  {
+   "id": "nave_monk_1",
+   "cell": [47, 19],
+   "monster": "noon_acolyte",
+   "team": "neutral",
+   "faction": "noon_monks",
+   "facing": [0, -1],
+   "dialogue": "nh_monk",
+   "name": {"ko": "한낮의 수사", "en": "Brother of the Noon"},
+   "look": {"tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "when": ["!nh_mirror_broken"]
+  },
+  {
+   "id": "dorm_monk",
+   "cell": [172, 7],
+   "monster": "noon_warden",
+   "team": "neutral",
+   "faction": "noon_monks",
+   "facing": [0, 1],
+   "dialogue": "nh_monk",
+   "name": {"ko": "숙사 지기 수사", "en": "Keeper of the Dormitory"},
+   "look": {"tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "when": ["!nh_mirror_broken", "!nh_monks_told"]
+  },
+  {
+   "id": "abbot_harun",
+   "cell": [174, 35],
+   "monster": "abbot_harun",
+   "team": "neutral",
+   "faction": "noon_abbot",
+   "facing": [0, 1],
+   "dialogue": "nh_harun",
+   "name": {"ko": "원장 하룬 벨", "en": "Harun Vell, the Abbot"},
+   "story_id": "harun_vell",
+   "when": ["!nh_harun_down", "!dead_harun_vell"],
+   "death_flags": ["nh_harun_down", "nh_harun_slain"]
+  },
+  {"id": "abbot_guard_0", "cell": [171, 32], "monster": "noon_warden", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
+  {"id": "abbot_guard_1", "cell": [177, 32], "monster": "noon_warden", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
+  {"id": "abbot_guard_2", "cell": [168, 37], "monster": "noon_acolyte", "team": "neutral", "faction": "noon_abbot", "facing": [0, 1], "when": ["!nh_harun_down", "!nh_monks_told"]},
+  {
+   "id": "dusk_monk_0",
+   "cell": [41, 43],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "noon_monks",
+   "facing": [0, 1],
+   "dialogue": "nh_monk",
+   "name": {"ko": "저녁을 보는 수사", "en": "Brother Watching the Dusk"},
+   "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "when": ["nh_mirrors_dark|nh_mirror_broken"]
+  },
+  {
+   "id": "dusk_monk_1",
+   "cell": [37, 41],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "noon_monks",
+   "facing": [0, 1],
+   "dialogue": "nh_monk",
+   "name": {"ko": "저녁을 보는 수사", "en": "Brother Watching the Dusk"},
+   "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
+   "when": ["nh_mirrors_dark|nh_mirror_broken"]
+  },
+  {"id": "gorge_ash_0", "cell": [10, 64], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
+  {"id": "gorge_ash_1", "cell": [14, 70], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
+  {"id": "gorge_ash_2", "cell": [8, 69], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
+  {"id": "gorge_ash_3", "cell": [17, 66], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
+  {"id": "cellar_ash_0", "cell": [172, 59], "monster": "ash_pilgrim", "faction": "nh_ash_cellar", "facing": [0, 1]},
+  {"id": "cellar_ash_1", "cell": [176, 65], "monster": "ash_pilgrim", "faction": "nh_ash_cellar", "facing": [0, 1]},
+  {"id": "cellar_ash_2", "cell": [181, 65], "monster": "ash_pilgrim", "faction": "nh_ash_cellar", "facing": [0, 1]},
+  {"id": "cellar_ash_3", "cell": [169, 67], "monster": "ash_pilgrim", "faction": "nh_ash_cellar", "facing": [0, 1]},
+  {
+   "id": "wyvern_mother",
+   "cell": [67, 31],
+   "monster": "noonhold_wyvern",
+   "faction": "nh_wyvern",
+   "facing": [0, 1],
+   "dialogue": "nh_wyvern",
+   "death_flags": ["nh_wyvern_slain"],
+   "when": ["!nh_bait_set", "!nh_wyvern_left"]
+  },
+  {"id": "wyvern_baited", "cell": [72, 50], "monster": "noonhold_wyvern", "faction": "nh_wyvern", "facing": [0, 1], "death_flags": ["nh_wyvern_slain"], "when": ["nh_bait_set", "!nh_wyvern_left"]}
+ ],
+ "waypoints": [
+  {"id": "noon_foot", "cell": [41, 86], "name": {"ko": "천 계단 들머리", "en": "Foot of the Thousand Steps"}},
+  {"id": "noon_eaves", "cell": [39, 72], "name": {"ko": "순례자 처마", "en": "The Pilgrims' Eaves"}},
+  {"id": "noon_court", "cell": [39, 46], "name": {"ko": "거울 뜰", "en": "The Court of Mirrors"}},
+  {"id": "noon_nest_path", "cell": [74, 67], "name": {"ko": "벼랑길", "en": "The Cliff Path"}}
+ ],
+ "transitions": [
+  {"cell": [39, 90], "to": "ember_road", "spawn": "noonhold_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}},
+  {"cell": [40, 90], "to": "ember_road", "spawn": "noonhold_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}},
+  {"cell": [41, 90], "to": "ember_road", "spawn": "noonhold_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}}
+ ],
+ "objects": [
+  {
+   "id": "mirror_rooster",
+   "cell": [31, 44],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "great_mirror.dormant",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "수탉 거울 돌리기", "en": "Turn the mirror of the rooster"},
+    "art_off": "great_mirror.dormant",
+    "art_on": "great_mirror.active",
+    "links": [
+     {
+      "sequence": "noon_mirrors",
+      "step": 1,
+      "of": 7,
+      "flag": "nh_mirrors_aligned",
+      "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}],
+      "note": {"ko": "일곱 빛이 바위틈 한 점에 모인다. 안쪽에서 빗장이 녹아 떨어진다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}
+     }
+    ],
+    "once": true
+   }
+  },
+  {
+   "id": "mirror_dew",
+   "cell": [49, 36],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "great_mirror.dormant",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "이슬 거울 돌리기", "en": "Turn the mirror of the dew"},
+    "art_off": "great_mirror.dormant",
+    "art_on": "great_mirror.active",
+    "links": [
+     {
+      "sequence": "noon_mirrors",
+      "step": 2,
+      "of": 7,
+      "flag": "nh_mirrors_aligned",
+      "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}],
+      "note": {"ko": "일곱 빛이 바위틈 한 점에 모인다. 안쪽에서 빗장이 녹아 떨어진다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}
+     }
+    ],
+    "once": true
+   }
+  },
+  {
+   "id": "mirror_plough",
+   "cell": [31, 36],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "great_mirror.dormant",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "쟁기 거울 돌리기", "en": "Turn the mirror of the plough"},
+    "art_off": "great_mirror.dormant",
+    "art_on": "great_mirror.active",
+    "links": [
+     {
+      "sequence": "noon_mirrors",
+      "step": 3,
+      "of": 7,
+      "flag": "nh_mirrors_aligned",
+      "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}],
+      "note": {"ko": "일곱 빛이 바위틈 한 점에 모인다. 안쪽에서 빗장이 녹아 떨어진다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}
+     }
+    ],
+    "once": true
+   }
+  },
+  {
+   "id": "mirror_well",
+   "cell": [49, 44],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "great_mirror.dormant",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "두레박 거울 돌리기", "en": "Turn the mirror of the well"},
+    "art_off": "great_mirror.dormant",
+    "art_on": "great_mirror.active",
+    "links": [
+     {
+      "sequence": "noon_mirrors",
+      "step": 4,
+      "of": 7,
+      "flag": "nh_mirrors_aligned",
+      "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}],
+      "note": {"ko": "일곱 빛이 바위틈 한 점에 모인다. 안쪽에서 빗장이 녹아 떨어진다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}
+     }
+    ],
+    "once": true
+   }
+  },
+  {
+   "id": "mirror_roof",
+   "cell": [35, 31],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "great_mirror.dormant",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "기와 거울 돌리기", "en": "Turn the mirror of the roof"},
+    "art_off": "great_mirror.dormant",
+    "art_on": "great_mirror.active",
+    "links": [
+     {
+      "sequence": "noon_mirrors",
+      "step": 5,
+      "of": 7,
+      "flag": "nh_mirrors_aligned",
+      "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}],
+      "note": {"ko": "일곱 빛이 바위틈 한 점에 모인다. 안쪽에서 빗장이 녹아 떨어진다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}
+     }
+    ],
+    "once": true
+   }
+  },
+  {
+   "id": "mirror_shade",
+   "cell": [45, 31],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "great_mirror.dormant",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "그림자 거울 돌리기", "en": "Turn the mirror of the shadow"},
+    "art_off": "great_mirror.dormant",
+    "art_on": "great_mirror.active",
+    "links": [
+     {
+      "sequence": "noon_mirrors",
+      "step": 6,
+      "of": 7,
+      "flag": "nh_mirrors_aligned",
+      "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}],
+      "note": {"ko": "일곱 빛이 바위틈 한 점에 모인다. 안쪽에서 빗장이 녹아 떨어진다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}
+     }
+    ],
+    "once": true
+   }
+  },
+  {
+   "id": "mirror_bell",
+   "cell": [40, 34],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "great_mirror.dormant",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "종 거울 돌리기", "en": "Turn the mirror of the bell"},
+    "art_off": "great_mirror.dormant",
+    "art_on": "great_mirror.active",
+    "links": [
+     {
+      "sequence": "noon_mirrors",
+      "step": 7,
+      "of": 7,
+      "flag": "nh_mirrors_aligned",
+      "wrong": [{"surface": "fire", "cell": [40, 39], "radius": 1}],
+      "note": {"ko": "일곱 빛이 바위틈 한 점에 모인다. 안쪽에서 빗장이 녹아 떨어진다", "en": "Seven beams meet at one point in the cleft. Inside, a bar melts and drops"}
+     }
+    ],
+    "once": true
+   }
+  },
+  {
+   "id": "noon_vault_door",
+   "cell": [137, 12],
+   "material": "metal",
+   "hp": 45,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "locked_door.iron_barred",
+   "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+   "lock": {"dc": 20, "key": "", "locked": true}
+  },
+  {
+   "cell": [142, 9],
+   "id": "noon_coffer",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "loot": {"noon_lens": 1, "gold": 70, "noon_salve": 2}
+  },
+  {
+   "id": "bait_stake",
+   "cell": [69, 55],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "wood_post.braced",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "말뚝에 염소를 매고 피를 뿌리기", "en": "Stake the goat and spill the blood"},
+    "art_off": "wood_post.braced",
+    "art_on": "wood_post.braced",
+    "links": [{"flag": "nh_bait_set", "do": "on", "note": {"ko": "벼랑 위에서 날개 접는 소리가 멎는다. 그림자가 온다", "en": "Above, the rustle of wings goes still. A shadow comes"}}],
+    "requires": ["nh_bait_known", "!nh_wyvern_slain", "!nh_wyvern_left"],
+    "once": true
+   }
+  },
+  {
+   "id": "bait_boulder_a",
+   "cell": [66, 46],
+   "material": "stone",
+   "hp": 60,
+   "ac": 17,
+   "weight_kg": 900,
+   "art": "boulder_mossy.a",
+   "roll": {"dir": [0, 1], "max": 14, "damage": "3d6", "damage_type": "bludgeoning", "save": "dex", "dc": 13}
+  },
+  {"id": "bait_wedge_a", "cell": [67, 46], "material": "wood", "hp": 6, "ac": 12, "blocks_movement": false, "art": "wood_post.braced", "on_break": [{"roll": "bait_boulder_a"}]},
+  {
+   "id": "bait_boulder_b",
+   "cell": [73, 46],
+   "material": "stone",
+   "hp": 60,
+   "ac": 17,
+   "weight_kg": 900,
+   "art": "boulder_mossy.a",
+   "roll": {"dir": [0, 1], "max": 14, "damage": "3d6", "damage_type": "bludgeoning", "save": "dex", "dc": 13}
+  },
+  {"id": "bait_wedge_b", "cell": [74, 46], "material": "wood", "hp": 6, "ac": 12, "blocks_movement": false, "art": "wood_post.braced", "on_break": [{"roll": "bait_boulder_b"}]},
+  {"cell": [7, 74], "id": "gorge_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "gold": 9, "oil_flask": 1}},
+  {
+   "cell": [9, 52],
+   "id": "ledge_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 38, "potion_of_healing": 1, "noon_salve": 1}
+  },
+  {"cell": [77, 51], "id": "shelf_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "gold": 13}},
+  {"cell": [59, 75], "id": "eaves_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 2, "gold": 8}}
+ ],
+ "examines": [
+  {
+   "id": "stair_shoes",
+   "cell": [42, 61],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 10,
+   "name": {"ko": "계단에 놓인 신발", "en": "Shoes on the Stair"},
+   "success": {
+    "text": {
+     "ko": "아이 신 한 켤레가 계단 끝에 놓여 있다. 앞코가 아래를 본다. 올라가는 사람이 벗었다면 반대로 놓였을 것이다. 누가 위에서 가지고 내려와, 돌아가라고 놓았다.",
+     "en": "A child's shoes stand at the edge of the stair with the toes pointing down. If someone had taken them off on the way up, they'd face the other way. Someone carried them down from above and set them here to say: go back."
+    },
+    "unlock": ["nh_shoes_stair"]
+   },
+   "fail": {"text": {"ko": "아이 신 한 켤레가 계단 끝에 놓여 있다. 앞코가 아래를 본다.", "en": "A child's shoes stand at the edge of the stair, toes pointing down."}, "unlock": ["nh_shoes_stair"]}
+  },
+  {
+   "id": "mirror_verse",
+   "cell": [40, 46],
+   "ability": "int",
+   "skill": "religion",
+   "dc": 10,
+   "name": {"ko": "뜰 어귀의 비문", "en": "The Verse at the Court Gate"},
+   "success": {
+    "text": {
+     "ko": "「먼저 우는 것은 볏이 붉다. 그 눈물이 풀잎에서 마르면 쇠가 흙을 연다. 목마른 이들이 줄을 서고, 고양이가 뜨거워서 내려온다. 발이 저를 밟으면, 쇠가 열두 번 운다.」 해 뜰 때부터 정오까지의 하루다. 거울 등마다 그림이 하나씩 새겨져 있다. 수탉, 이슬, 쟁기, 두레박, 기와, 그림자, 종.",
+     "en": "\"First cries the one with the red comb. When its tears have dried from the grass, iron opens the earth. The thirsty stand in line, and the cat comes down because it burns. When your feet stand upon yourself, iron cries twelve times.\" It is a day, from dawn to noon. A picture is carved on the back of each mirror: a rooster, dew, a plough, a well bucket, a roof tile, a shadow, a bell."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "「먼저 우는 것은 볏이 붉다. 그 눈물이 풀잎에서 마르면 쇠가 흙을 연다. 목마른 이들이 줄을 서고, 고양이가 뜨거워서 내려온다. 발이 저를 밟으면, 쇠가 열두 번 운다.」 거울 등마다 그림이 하나씩 새겨져 있다.",
+     "en": "\"First cries the one with the red comb. When its tears have dried from the grass, iron opens the earth. The thirsty stand in line, and the cat comes down because it burns. When your feet stand upon yourself, iron cries twelve times.\" A picture is carved on the back of each mirror."
+    }
+   }
+  },
+  {
+   "id": "gorge_ash",
+   "cell": [15, 68],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 11,
+   "name": {"ko": "협곡에 쌓인 재", "en": "Ash in the Gorge"},
+   "success": {
+    "text": {
+     "ko": "비 온 적 없는 협곡 바닥에 재가 무릎까지 쌓였다. 위쪽 바위 구멍에서 떨어진 것이다. 구멍은 사람 하나가 기어들 만하고, 밧줄 고리가 아직 박혀 있다. 재 속에서 허리띠 죔쇠가 나왔다.",
+     "en": "Ash lies knee-deep on a gorge floor that has seen no fire. It fell from a hole in the rock above, wide enough to crawl through, with a rope ring still set in the stone. There is a belt buckle in the ash."
+    },
+    "unlock": ["nh_ash_seen"]
+   },
+   "fail": {"text": {"ko": "협곡 바닥에 재가 무릎까지 쌓였다. 위쪽 바위 구멍에서 떨어진 것이다.", "en": "Ash lies knee-deep on the gorge floor. It fell from a hole in the rock above."}, "unlock": ["nh_ash_seen"]}
+  },
+  {
+   "id": "blood_steps",
+   "cell": [66, 69],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 11,
+   "name": {"ko": "피 묻은 벼랑길", "en": "Blood on the Cliff Path"},
+   "success": {
+    "text": {
+     "ko": "염소를 끌고 간 자국이다. 발톱 자국은 두 발뿐이고 사이가 여섯 걸음이다. 날개 달린 큰 것이 여기 내려앉았다가 위로 돌아갔다. 새끼가 있는 짐승은 먼 데서 사냥하지 않는다. 가까운 말뚝 하나면 내려올 것이다.",
+     "en": "A goat was dragged through here. There are claw prints from two feet only, six paces apart. Something large and winged set down and went back up. A beast with young doesn't hunt far. One stake close by would bring it down."
+    },
+    "unlock": ["nh_blood_seen"]
+   },
+   "fail": {"text": {"ko": "염소를 끌고 간 자국이다. 발톱 자국이 어른 팔뚝만 하다.", "en": "A goat was dragged through here. The claw prints are as long as a forearm."}, "unlock": ["nh_blood_seen"]}
+  },
+  {
+   "id": "broken_bow",
+   "cell": [74, 60],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {"ko": "부러진 활", "en": "A Broken Bow"},
+   "success": {
+    "text": {
+     "ko": "한 번에 꺾였다. 화살통에는 화살이 하나 남았는데, 촉에 파란 비늘이 박혀 있다. 비늘 밑은 무르다. 배 쪽을 맞힌 사람이 있다.",
+     "en": "It was snapped in one blow. A single arrow is left in the quiver, a blue scale stuck on its point. The flesh under the scale is soft. Someone hit it in the belly."
+    },
+    "unlock": ["nh_blood_seen"]
+   },
+   "fail": {"text": {"ko": "한 번에 꺾였다. 화살통에 화살이 하나 남았다.", "en": "It was snapped in one blow. One arrow is left in the quiver."}, "unlock": ["nh_blood_seen"]}
+  },
+  {
+   "id": "nest_scrape",
+   "cell": [68, 26],
+   "ability": "wis",
+   "skill": "animal_handling",
+   "dc": 11,
+   "name": {"ko": "빈 둥지", "en": "The Empty Nest"},
+   "success": {
+    "text": {
+     "ko": "알자리가 둘인데 알은 없다. 하나는 오래전에 깨졌고, 하나는 아직 눌린 자국이 남았다. 둘레에 맨발 자국이 있다. 수사들이 신는 샌들이다. 어미는 도둑맞은 알을 찾아 계단을 뒤진 것이다.",
+     "en": "There are hollows for two eggs and no eggs. One broke long ago. The other still holds the shape of what lay there. Around it are the prints of sandals, the kind the monks wear. The mother has been searching the stairs for what was stolen."
+    },
+    "unlock": ["nh_egg_stolen"]
+   },
+   "fail": {"text": {"ko": "알자리가 둘인데 알은 없다. 둘레에 샌들 자국이 있다.", "en": "There are hollows for two eggs and no eggs. Sandal prints ring the nest."}, "unlock": ["nh_egg_stolen"]}
+  },
+  {
+   "id": "dry_well",
+   "cell": [54, 68],
+   "ability": "int",
+   "skill": "nature",
+   "dc": 9,
+   "name": {"ko": "처마의 우물", "en": "The Well at the Eaves"},
+   "success": {
+    "text": {
+     "ko": "물이 줄었다. 돌벽에 남은 물때가 손 두 뼘 위다. 위쪽 거울이 바위를 데우면 샘이 마른다. 거울이 더 밝아지면 이 우물은 끝이다.",
+     "en": "The water is low. The stain on the stones is two hands above it. The mirrors heat the rock and the spring dries. If they burn any brighter, this well is finished."
+    }
+   },
+   "fail": {"text": {"ko": "물이 줄었다. 돌벽에 남은 물때가 손 두 뼘 위다.", "en": "The water is low. The stain on the stones is two hands above it."}}
+  }
+ ],
+ "light_sources": [
+  {"id": "eaves_fire", "cell": [44, 70], "bright": 3, "dim": 5},
+  {"id": "eaves_lamp_a", "cell": [43, 79], "bright": 2, "dim": 4},
+  {"id": "eaves_lamp_b", "cell": [34, 62], "bright": 2, "dim": 4},
+  {"id": "court_sun", "cell": [40, 38], "bright": 8, "dim": 6},
+  {"id": "chute_glow", "cell": [17, 46], "bright": 1, "dim": 3},
+  {"id": "vault_glow", "cell": [142, 11], "bright": 3, "dim": 5},
+  {"id": "vault_mouth", "cell": [129, 12], "bright": 1, "dim": 3}
+ ],
+ "flags": [
+  {"cell": [6, 66], "flags": ["impassable"]},
+  {"cell": [9, 55], "flags": ["impassable"]},
+  {"cell": [12, 44], "flags": ["impassable"]},
+  {"cell": [18, 74], "flags": ["impassable"]},
+  {"cell": [22, 46], "flags": ["impassable"]},
+  {"cell": [29, 30], "flags": ["impassable"]},
+  {"cell": [29, 46], "flags": ["impassable"]},
+  {"cell": [29, 53], "flags": ["impassable"]},
+  {"cell": [29, 71], "flags": ["impassable"]},
+  {"cell": [30, 40], "flags": ["impassable"]},
+  {"cell": [30, 75], "flags": ["impassable"]},
+  {"cell": [31, 40], "flags": ["impassable"]},
+  {"cell": [31, 57], "flags": ["impassable"]},
+  {"cell": [31, 66], "flags": ["impassable"]},
+  {"cell": [31, 75], "flags": ["impassable"]},
+  {"cell": [32, 61], "flags": ["impassable"]},
+  {"cell": [33, 52], "flags": ["impassable"]},
+  {"cell": [34, 46], "flags": ["impassable"]},
+  {"cell": [34, 62], "flags": ["impassable"]},
+  {"cell": [34, 66], "flags": ["impassable"]},
+  {"cell": [34, 84], "flags": ["impassable"]},
+  {"cell": [43, 46], "flags": ["impassable"]},
+  {"cell": [43, 58], "flags": ["impassable"]},
+  {"cell": [43, 63], "flags": ["impassable"]},
+  {"cell": [43, 79], "flags": ["impassable"]},
+  {"cell": [44, 56], "flags": ["impassable"]},
+  {"cell": [44, 70], "flags": ["impassable"]},
+  {"cell": [44, 85], "flags": ["impassable"]},
+  {"cell": [45, 82], "flags": ["impassable"]},
+  {"cell": [46, 53], "flags": ["impassable"]},
+  {"cell": [46, 72], "flags": ["impassable"]},
+  {"cell": [47, 72], "flags": ["impassable"]},
+  {"cell": [48, 29], "flags": ["impassable"]},
+  {"cell": [48, 40], "flags": ["impassable"]},
+  {"cell": [49, 40], "flags": ["impassable"]},
+  {"cell": [50, 57], "flags": ["impassable"]},
+  {"cell": [50, 77], "flags": ["impassable"]},
+  {"cell": [51, 46], "flags": ["impassable"]},
+  {"cell": [53, 36], "flags": ["impassable"]},
+  {"cell": [54, 53], "flags": ["impassable"]},
+  {"cell": [54, 67], "flags": ["impassable"]},
+  {"cell": [57, 72], "flags": ["impassable"]},
+  {"cell": [58, 72], "flags": ["impassable"]},
+  {"cell": [61, 32], "flags": ["impassable"]},
+  {"cell": [63, 40], "flags": ["impassable"]},
+  {"cell": [64, 57], "flags": ["impassable"]},
+  {"cell": [65, 57], "flags": ["impassable"]},
+  {"cell": [67, 25], "flags": ["impassable"]},
+  {"cell": [70, 41], "flags": ["impassable"]},
+  {"cell": [73, 38], "flags": ["impassable"]},
+  {"cell": [76, 36], "flags": ["impassable"]},
+  {"cell": [78, 60], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "noon_vault", "size": "small", "name": {"ko": "해가 세 든 방", "en": "The Room the Sun Rents"}},
+  {"zone": "pilgrim_eaves", "size": "small", "name": {"ko": "순례자 처마", "en": "The Pilgrims' Eaves"}},
+  {"zone": "broken_stairs", "size": "small", "name": {"ko": "무너진 아랫계단", "en": "The Broken Stair"}},
+  {"zone": "dry_gorge", "size": "medium", "name": {"ko": "마른 폭포 협곡", "en": "The Dry Falls"}},
+  {"zone": "mirror_court", "size": "medium", "name": {"ko": "거울 뜰", "en": "The Court of Mirrors"}},
+  {"zone": "bait_shelf", "size": "small", "name": {"ko": "미끼 터", "en": "The Bait Shelf"}},
+  {"zone": "wyvern_nest", "size": "small", "name": {"ko": "와이번 둥지", "en": "The Wyvern's Nest"}},
+  {"zone": "noon_nave", "size": "small", "name": {"ko": "한낮 본당", "en": "The Noon Nave"}},
+  {"zone": "noon_room", "size": "small", "name": {"ko": "정오의 방", "en": "The Noon Chamber"}},
+  {"zone": "ash_cellar", "size": "small", "name": {"ko": "재 창고", "en": "The Ash Cellar"}}
+ ],
+ "zone_rewards": [
+  {"zone": "noon_vault", "step": "combat_close_booster"},
+  {"zone": "broken_stairs", "step": "combat_close_booster"},
+  {"zone": "dry_gorge", "step": "combat_close_booster"},
+  {"zone": "wyvern_nest", "step": "combat_close_major"},
+  {"zone": "noon_room", "step": "combat_close_main"},
+  {"zone": "ash_cellar", "step": "combat_close_booster"}
+ ],
+ "links": [
+  {"a": [15, 62], "b": [11, 57], "kind": "rope", "name": {"ko": "순례 밧줄로 첫 턱에", "en": "Up the pilgrim rope to the first ledge"}, "name_b": {"ko": "협곡 바닥으로", "en": "Down to the gorge floor"}},
+  {"a": [13, 52], "b": [17, 50], "kind": "ladder", "name": {"ko": "삭은 사다리로 둘째 턱에", "en": "Up the rotting ladder to the second ledge"}, "name_b": {"ko": "첫 턱으로", "en": "Down to the first ledge"}},
+  {
+   "a": [20, 45],
+   "b": [28, 44],
+   "kind": "rope",
+   "name": {"ko": "두레박 줄로 거울 뜰에", "en": "Up the well rope to the Court of Mirrors"},
+   "name_b": {"ko": "두레박 줄로 협곡에", "en": "Down the well rope into the gorge"}
+  },
+  {
+   "a": [17, 45],
+   "b": [165, 70],
+   "kind": "rope",
+   "name": {"ko": "재 떨어지는 구멍으로 기어들기", "en": "Crawl up the ash chute"},
+   "name_b": {"ko": "재 구멍으로 협곡에", "en": "Down the ash chute to the gorge"},
+   "art_a": "wall_hole.a"
+  },
+  {
+   "a": [51, 29],
+   "b": [128, 12],
+   "kind": "cave",
+   "name": {"ko": "거울 뒤 바위틈으로", "en": "Through the cleft behind the mirrors"},
+   "name_b": {"ko": "거울 뜰로", "en": "Back to the Court of Mirrors"},
+   "art_a": "wall_hole.a",
+   "art_b": "stairs_up.worn"
+  },
+  {
+   "a": [57, 40],
+   "b": [53, 40],
+   "kind": "ladder",
+   "name": {"ko": "바윗등을 타고 거울 뜰로", "en": "Over the ridge into the Court of Mirrors"},
+   "name_b": {"ko": "바윗등을 타고 둥지로", "en": "Over the ridge to the nest"}
+  }
+ ],
+ "private_zones": [
+  {
+   "zone": "noon_dorm",
+   "faction": "noon_monks",
+   "allow": ["nh_admitted|nh_monks_told|nh_harun_down|nh_harun_kept"],
+   "warn": {"ko": "숙사입니다. 순례자는 아래층까지만 드십시오.", "en": "These are the brothers' quarters. Pilgrims stay below."}
+  }
+ ],
+ "flag_effects": [
+  {"flag": "nh_mirrors_aligned", "effects": [{"type": "unlock", "object": "noon_vault_door"}]},
+  {"flag": "nh_monks_told", "effects": [{"type": "unlock", "object": "penance_door"}, {"type": "unlock", "object": "edwin_door"}]},
+  {"flag": "nh_harun_down", "effects": [{"type": "unlock", "object": "penance_door"}, {"type": "unlock", "object": "edwin_door"}]},
+  {"flag": "nh_hesta_met", "effects": [{"type": "mark", "cell": [40, 22], "text": {"ko": "욜이 올라간 본당", "en": "The hall where Yol went"}}]},
+  {"flag": "nh_bait_known", "effects": [{"type": "mark", "object": "bait_stake", "text": {"ko": "게르트의 미끼 말뚝", "en": "Gert's bait stake"}}]}
+ ],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "air": {"motes": [["dust", 1.4], ["leaf", 0.4]], "density": 0.7, "haze": 0.1, "mist_col": [0.92, 0.84, 0.66], "mist": [1.0, 1.4, 0.18, 0.03]},
+  "moods": [
+   {"exposure": 1.0, "tint": [1.08, 1.0, 0.86], "shadow": [0.8, 0.78, 0.9]},
+   {"zone": "mirror_court", "when": ["!nh_mirrors_dark", "!nh_mirror_broken"], "exposure": 1.16, "tint": [1.16, 1.08, 0.86], "shadow": [0.9, 0.84, 0.8]},
+   {"zone": "mirror_court", "when": ["nh_mirrors_dark|nh_mirror_broken"], "exposure": 0.92, "tint": [1.1, 0.9, 0.78], "shadow": [0.72, 0.68, 0.9]},
+   {"zone": "dry_gorge", "exposure": 0.88, "tint": [0.94, 0.96, 1.02], "shadow": [0.66, 0.7, 0.86]},
+   {"zone": "wyvern_nest", "exposure": 1.04, "tint": [1.1, 0.98, 0.84], "shadow": [0.78, 0.76, 0.92]}
+  ],
+  "caves": [[124, 2, 26, 18]],
+  "props": [
+   {"id": "tent", "v": "hide", "at": [30, 75]},
+   {"id": "crate", "v": "stack", "at": [31, 66]},
+   {"id": "well", "v": "roofed", "at": [54, 67]},
+   {"id": "firepit", "v": "embers", "at": [44, 70]},
+   {"id": "bench", "v": "base", "at": [46, 72]},
+   {"id": "clothesline", "v": "laundry", "at": [29, 71]},
+   {"id": "shrine_statue", "v": "offerings", "at": [43, 63]},
+   {"id": "signpost", "v": "two", "at": [44, 85]},
+   {"id": "cart", "v": "broken", "at": [57, 72]},
+   {"id": "barrel", "v": "water", "at": [34, 66]},
+   {"id": "street_lamp", "v": "lit", "at": [43, 79]},
+   {"id": "street_lamp", "v": "lit", "at": [34, 62]},
+   {"id": "statue", "v": "mossy", "at": [34, 84]},
+   {"id": "statue", "v": "headless", "at": [45, 82]},
+   {"id": "pillar_white", "v": "broken", "at": [32, 61]},
+   {"id": "rock", "v": "large_b", "at": [44, 56]},
+   {"id": "temple_column", "v": "fluted", "at": [29, 46]},
+   {"id": "temple_column", "v": "fluted", "at": [51, 46]},
+   {"id": "temple_column", "v": "fluted", "at": [29, 30]},
+   {"id": "temple_column", "v": "fluted", "at": [48, 29]},
+   {"id": "rock", "v": "large_b", "at": [29, 53]},
+   {"id": "rock", "v": "large_b", "at": [31, 57]},
+   {"id": "rock", "v": "large_b", "at": [46, 53]},
+   {"id": "rock", "v": "large_b", "at": [50, 57]},
+   {"id": "rock", "v": "large_b", "at": [54, 53]},
+   {"id": "statue_robed", "v": "intact", "at": [34, 46]},
+   {"id": "statue_robed", "v": "intact", "at": [43, 46]},
+   {"id": "bench", "v": "base", "at": [30, 40]},
+   {"id": "bench", "v": "base", "at": [48, 40]},
+   {"id": "street_lamp", "v": "unlit", "at": [53, 36]},
+   {"id": "rock", "v": "large_b", "at": [63, 40]},
+   {"id": "nest", "v": "base", "at": [67, 25]},
+   {"id": "giant_bone", "v": "rib_arch", "at": [73, 38]},
+   {"id": "giant_bone", "v": "skull", "at": [61, 32]},
+   {"id": "giant_bone", "v": "vertebra", "at": [70, 41]},
+   {"id": "rock", "v": "large_b", "at": [76, 36]},
+   {"id": "cart", "v": "broken", "at": [64, 57]},
+   {"id": "rock", "v": "large_b", "at": [78, 60]},
+   {"id": "mine_support", "v": "collapsed", "at": [12, 44]},
+   {"id": "winch", "v": "idle", "at": [22, 46]},
+   {"id": "statue", "v": "broken", "at": [18, 74]},
+   {"id": "rock", "v": "large_b", "at": [6, 66]},
+   {"id": "mine_support", "v": "sagging", "at": [9, 55]},
+   {"id": "abandoned_things", "v": "boot", "at": [42, 61]},
+   {"id": "abandoned_things", "v": "boot", "at": [35, 60]},
+   {"id": "drag_marks", "v": "a", "at": [66, 69]},
+   {"id": "drag_marks", "v": "a", "at": [67, 66]},
+   {"id": "offerings", "v": "candles", "at": [42, 64]},
+   {"id": "offerings", "v": "flowers", "at": [44, 64]},
+   {"id": "blanket", "v": "folded", "at": [47, 66]},
+   {"id": "rubble", "v": "scatter", "at": [37, 56]},
+   {"id": "rubble", "v": "small", "at": [41, 53]},
+   {"id": "scorch_mark", "v": "a", "at": [40, 39]},
+   {"id": "ash_pile", "v": "ash", "at": [14, 67]},
+   {"id": "ash_pile", "v": "pyre", "at": [15, 67]},
+   {"id": "offerings", "v": "coins", "at": [140, 10]},
+   {"id": "candles", "v": "lit", "at": [144, 8]},
+   {"id": "candles", "v": "lit", "at": [139, 8]},
+   {"id": "glow_crack", "v": "red", "at": [142, 12]}
+  ],
+  "ruin_build": [
+   {"kind": "wall_low", "x": 28.0, "z": 33.0, "len": 4.0, "rot": 1.57},
+   {"kind": "wall_low", "x": 52.6, "z": 41.0, "len": 4.0, "rot": 1.57},
+   {"kind": "stele", "x": 38.0, "z": 45.6, "s": 0.9, "tilt": 0.03},
+   {"kind": "rubble", "x": 43.0, "z": 58.0, "n": 7, "spread": 0.9},
+   {"kind": "rubble", "x": 33.6, "z": 52.0, "n": 5, "spread": 0.7},
+   {"kind": "tree", "x": 50.5, "z": 77.5, "s": 1.1, "leaf": "leaves_red"}
+  ],
+  "ruin_block": [[43, 58], [33, 52], [50, 77]]
+ },
+ "world_rect": [0, 0, 80, 92],
+ "floors": [{"id": "noon_vault", "rect": [124, 2, 26, 18], "kind": "cave", "name": {"ko": "해가 세 든 방", "en": "The Room the Sun Rents"}, "dark": true}],
+ "layers": [
+  {"type": "fill", "material": "grass", "floor": "ground_meadow", "height": 2},
+  {
+   "type": "region",
+   "note_ko": "산 몸(거울 뜰 높이)",
+   "points": [[0, 0], [80, 0], [80, 50], [74, 60], [62, 64], [50, 60], [28, 60], [24, 64], [14, 66], [0, 70]],
+   "height": 11,
+   "wobble": 1.2,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "북쪽 봉우리",
+   "points": [[0, 0], [80, 0], [80, 14], [58, 16], [55, 7], [27, 7], [24, 16], [12, 30], [0, 40]],
+   "height": 17,
+   "wobble": 1.2,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "본당 단", "points": [[27, 8], [54, 8], [54, 27], [27, 27]], "height": 12, "wobble": 0, "material": "stone", "floor": "paver", "edge": "none"},
+  {
+   "type": "region",
+   "note_ko": "순례자 처마 단",
+   "points": [[27, 59], [52, 59], [64, 62], [72, 66], [72, 78], [58, 80], [42, 81], [28, 79], [26, 68]],
+   "height": 5,
+   "wobble": 0.8,
+   "material": "grass",
+   "floor": "ground_meadow",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "마른 폭포 협곡",
+   "points": [[4, 46], [10, 40], [21, 42], [24, 50], [23, 62], [20, 80], [5, 80], [3, 64]],
+   "height": 2,
+   "wobble": 0.8,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "협곡 첫 턱", "points": [[5, 50], [13, 49], [15, 57], [7, 60]], "height": 5, "wobble": 0.4, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "region", "note_ko": "협곡 둘째 턱", "points": [[14, 42], [21, 43], [23, 51], [16, 52]], "height": 8, "wobble": 0.4, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {
+   "type": "region",
+   "note_ko": "벼랑길 아랫턱",
+   "points": [[60, 60], [74, 56], [79, 60], [79, 76], [70, 78], [66, 68]],
+   "height": 5,
+   "wobble": 0.6,
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "미끼 터", "points": [[59, 50], [79, 48], [79, 62], [70, 63], [60, 60]], "height": 9, "wobble": 0.6, "material": "earth", "floor": "ground_hardpan", "edge": "cliff"},
+  {"type": "region", "note_ko": "와이번 둥지 단", "points": [[57, 20], [78, 18], [79, 46], [66, 48], [58, 42]], "height": 14, "wobble": 0.8, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "region", "note_ko": "둥지 바위 어깨", "points": [[70, 19], [78, 19], [78, 30], [71, 29]], "height": 17, "wobble": 0.6, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [79, 0], [79, 91], [0, 91], [0, 0]], "material": "stone"},
+  {"type": "path", "note_ko": "천 계단 길: 남쪽 들머리 → 처마", "points": [[40, 90], [40, 86], [39, 83.5]], "width": 4, "material": "stone", "floor": "floor_cobble", "grade": false},
+  {"type": "region", "note_ko": "처마 계단 3", "points": [[36, 82], [43, 82], [43, 83], [36, 83]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "처마 계단 4", "points": [[36, 81], [43, 81], [43, 82], [36, 82]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "처마 큰길", "points": [[36, 60], [42, 60], [42, 81], [36, 81]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "아랫계단 6", "points": [[34, 58], [43, 58], [43, 60], [34, 60]], "height": 6, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "아랫계단 7", "points": [[34, 56], [43, 56], [43, 58], [34, 58]], "height": 7, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "아랫계단 8", "points": [[34, 54], [43, 54], [43, 56], [34, 56]], "height": 8, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "아랫계단 9", "points": [[34, 52], [43, 52], [43, 54], [34, 54]], "height": 9, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "아랫계단 10", "points": [[34, 50], [43, 50], [43, 52], [34, 52]], "height": 10, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "거울 뜰", "points": [[27, 28], [54, 28], [54, 49], [27, 49]], "height": 11, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "뜰에서 계단참", "points": [[34, 49], [43, 49], [43, 50], [34, 50]], "height": 11, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "본당 앞 단", "points": [[36, 24], [44, 24], [44, 28], [36, 28]], "height": 12, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "path", "note_ko": "협곡 들머리", "points": [[36, 86], [26, 86.5], [16, 84], [13, 76], [12, 68], [13, 62]], "width": 2.4, "material": "earth", "floor": "ground_hardpan", "grade": false},
+  {"type": "path", "note_ko": "처마 → 벼랑길", "points": [[41, 72], [52, 71], [62, 70], [70, 68], [74, 64]], "width": 2.6, "material": "earth", "floor": "ground_hardpan", "grade": false},
+  {"type": "region", "note_ko": "벼랑길 오르막 6", "points": [[72, 65], [78, 65], [78, 66], [72, 66]], "height": 6, "wobble": 0, "material": "earth", "floor": "ground_hardpan", "edge": "none"},
+  {"type": "region", "note_ko": "벼랑길 오르막 7", "points": [[72, 64], [78, 64], [78, 65], [72, 65]], "height": 7, "wobble": 0, "material": "earth", "floor": "ground_hardpan", "edge": "none"},
+  {"type": "region", "note_ko": "벼랑길 오르막 8", "points": [[72, 63], [78, 63], [78, 64], [72, 64]], "height": 8, "wobble": 0, "material": "earth", "floor": "ground_hardpan", "edge": "none"},
+  {"type": "region", "note_ko": "벼랑길 오르막 꼭대기", "points": [[70, 58], [78, 58], [78, 63], [70, 63]], "height": 9, "wobble": 0, "material": "earth", "floor": "ground_hardpan", "edge": "none"},
+  {"type": "region", "note_ko": "둥지 오르막 10", "points": [[59, 51], [64, 51], [64, 52], [59, 52]], "height": 10, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "둥지 오르막 11", "points": [[59, 50], [64, 50], [64, 51], [59, 51]], "height": 11, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "둥지 오르막 12", "points": [[59, 49], [64, 49], [64, 50], [59, 50]], "height": 12, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "둥지 오르막 13", "points": [[59, 48], [64, 48], [64, 49], [59, 49]], "height": 13, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "둥지 오르막 꼭대기", "points": [[59, 44], [64, 44], [64, 48], [59, 48]], "height": 14, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "뜰과 둥지 사이 바위 끊음", "points": [[54, 20], [57, 20], [57, 47], [54, 47]], "height": 11, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "flags", "note_ko": "서쪽 산등성이는 못 간다", "points": [[0, 0], [27, 0], [27, 28], [24, 40], [10, 39], [3, 46], [2, 66], [0, 70]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "북쪽 봉우리는 못 간다", "points": [[0, 0], [80, 0], [80, 8], [0, 8]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "북동 봉우리", "points": [[54, 0], [80, 0], [80, 18], [54, 18]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "협곡 동쪽 산등성이", "points": [[25, 50], [33, 50], [33, 58], [26, 62], [24, 64]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "계단 동쪽 산등성이", "points": [[43, 50], [58, 50], [59, 60], [50, 59], [43, 59]], "flags": ["impassable"]},
+  {"type": "light", "note_ko": "거울 뜰 — 붙잡아 둔 정오", "points": [[27, 28], [54, 28], [54, 49], [27, 49]], "light": "bright"},
+  {"type": "light", "note_ko": "협곡 그늘", "points": [[4, 46], [10, 40], [21, 42], [24, 50], [23, 62], [20, 76], [5, 76], [3, 64]], "light": "dim"},
+  {
+   "type": "scatter",
+   "note_ko": "들머리 솔숲",
+   "points": [[2, 82], [34, 88], [34, 91], [2, 91]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.3,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들머리 동쪽 솔숲",
+   "points": [[46, 83], [78, 80], [78, 91], [46, 91]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.3,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "처마 가장자리 나무",
+   "points": [[45, 76.5], [58, 76.5], [58, 79], [45, 80]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.16,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "마른 풀",
+   "props": [["grass_tall", 4, "dry"], ["weeds", 3, "tuft_dry"], ["fallen_leaves", 2, "autumn"], ["gravel", 2, "sparse"]],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_dirt", "floor_cobble", "floor_flag", "floor_old", "floorboard"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "바위 부스러기",
+   "props": [["gravel", 4, "sparse"], ["rubble", 2, "scatter"], ["rock", 1, "small_a"]],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_cobble", "floor_flag", "paver"],
+   "points": [[2, 40], [24, 40], [24, 78], [2, 78]]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "협곡 바닥 재",
+   "props": [["ash_pile", 3, "ash"], ["bones", 1, "scatter_b"]],
+   "density": 0.09,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": [],
+   "points": [[5, 60], [18, 60], [18, 70], [5, 70]]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "둥지 뼈",
+   "props": [["bones", 3, "scatter_a"], ["bones", 2, "ribcage"], ["bones", 1, "pile"]],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": [],
+   "points": [[58, 20], [78, 18], [79, 46], [66, 48], [58, 42]]
+  },
+  {"type": "flags", "note_ko": "[noon_vault] 층 구역 띠(본 지역 밖)", "points": [[80, 0], [152, 0], [152, 92], [80, 92]], "flags": ["wall"]},
+  {"type": "flags", "note_ko": "[noon_vault] 굴 자리", "points": [[124, 2], [150, 2], [150, 20], [124, 20]], "flags": ["wall"], "remove": true},
+  {"type": "region", "note_ko": "[noon_vault] 굴 바위 덩이", "points": [[124, 2], [150, 2], [150, 20], [124, 20]], "height": 6, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock"},
+  {"type": "flags", "note_ko": "[noon_vault] 굴 바위", "points": [[124, 2], [150, 2], [150, 20], [124, 20]], "flags": ["impassable", "blocks_sight"]},
+  {"type": "region", "note_ko": "[noon_vault] 굴 방", "points": [[127, 11], [132, 10], [132, 15], [127, 14]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_cobble"},
+  {"type": "flags", "note_ko": "[noon_vault] 굴 방", "points": [[127, 11], [132, 10], [132, 15], [127, 14]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "region", "note_ko": "[noon_vault] 굴 방", "points": [[132, 11], [137, 11], [137, 13], [132, 13]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_cobble"},
+  {"type": "flags", "note_ko": "[noon_vault] 굴 방", "points": [[132, 11], [137, 11], [137, 13], [132, 13]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {
+   "type": "region",
+   "note_ko": "[noon_vault] 굴 방",
+   "points": [[136, 6], [145, 5], [147, 11], [145, 16], [136, 16]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "floor_cobble"
+  },
+  {"type": "flags", "note_ko": "[noon_vault] 굴 방", "points": [[136, 6], [145, 5], [147, 11], [145, 16], [136, 16]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "light", "note_ko": "[noon_vault] 굴 어둠", "points": [[124, 2], [150, 2], [150, 20], [124, 20]], "light": "dark"},
+  {"type": "region", "note_ko": "[noon_vault] 굴 단", "points": [[138, 7], [144, 7], [145, 11], [144, 14], [138, 14]], "height": 3, "wobble": 0, "material": "stone", "floor": "paver", "edge": "none"}
+ ],
+ "houses": [
+  {
+   "id": "hall",
+   "note_ko": "한낮 본당 — 1층 회중석, 2층 숙사(참회방 = 유니·욜, 순례 명부, 알 부화실), 3층 정오의 방(하룬, 거울 둘), 지하 재 창고(옛 원장, 재 된 순례자, 협곡으로 난 재 구멍)",
+   "at": [29, 9],
+   "base": 12,
+   "style": "keep",
+   "material": "stone",
+   "roof": {"type": "ew", "key": "tile", "rise": 0.6, "chimneys": [[48.5, 11.5]]},
+   "storeys": [
+    {
+     "rows": [
+      "#######################",
+      "#....#...........#....#",
+      "#....#...........#...U#",
+      "#....d...........d....#",
+      "#....#...........#....#",
+      "######...........######",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#N....................#",
+      "#.....................#",
+      "#.....................#",
+      "##########...##########"
+     ],
+     "level": 4,
+     "wall_h": 4.4,
+     "floor": "paver",
+     "name": {"ko": "한낮 본당", "en": "The Noon Nave"},
+     "props": [
+      ["shrine_altar", "dressed", 11, 2],
+      ["great_mirror", "active", 11, 1],
+      ["candles", "lit", 9, 2, "walk"],
+      ["candles", "lit", 13, 2, "walk"],
+      ["pew", "short", 4, 7],
+      ["pew", "short", 16, 7],
+      ["pew", "short", 4, 9],
+      ["pew", "short", 16, 9],
+      ["pew", "short", 4, 12],
+      ["pew", "short", 16, 12],
+      ["pillar_white", "intact", 7, 6],
+      ["pillar_white", "intact", 15, 6],
+      ["pillar_white", "intact", 7, 11],
+      ["pillar_white", "cracked", 15, 11],
+      ["bookshelf", "half", 1, 1],
+      ["scrolls", "pile", 3, 4, "walk"],
+      ["prayer_books", "stack", 2, 1],
+      ["washstand", "jug", 18, 1],
+      ["bedding", "stack", 20, 1],
+      ["offering_box", "chest", 9, 12],
+      ["banner_hanging", "border", 3, 6, "walk"],
+      ["banner_hanging", "border", 19, 6, "walk"]
+     ],
+     "zones": [{"id": "noon_nave", "rect": [1, 6, 21, 8]}, {"id": "noon_nave", "rect": [6, 1, 11, 5]}],
+     "light_sources": [{"id": "nave_sun", "cell": [11, 4], "bright": 5, "dim": 5}, {"id": "nave_w", "cell": [5, 9], "bright": 3, "dim": 4}, {"id": "nave_e", "cell": [17, 9], "bright": 3, "dim": 4}],
+     "examines": [
+      {
+       "id": "nave_sermon",
+       "cell": [9, 4],
+       "ability": "int",
+       "skill": "religion",
+       "dc": 11,
+       "name": {"ko": "강론대의 두루마리", "en": "The Sermon on the Lectern"},
+       "success": {
+        "text": {
+         "ko": "「해는 지지 않는다. 우리가 눈을 돌릴 뿐이다.」 새 원장의 글씨다. 그 밑에 긁어 지운 옛 강론이 비친다. 「일을 마쳤으면 그늘에 앉아라. 브란께서는 저녁밥 냄새를 좋아하신다.」",
+         "en": "\"The sun does not set. We only look away.\" That is the new abbot's hand. An older sermon shows through where it was scraped off. \"When the work is done, sit in the shade. Bran is fond of the smell of supper.\""
+        },
+        "unlock": ["nh_old_sermon"]
+       },
+       "fail": {"text": {"ko": "「해는 지지 않는다. 우리가 눈을 돌릴 뿐이다.」 옛 글을 긁어 내고 그 위에 썼다.", "en": "\"The sun does not set. We only look away.\" It's written over something that was scraped away."}}
+      }
+     ],
+     "objects": [{"cell": [20, 4], "id": "nave_pantry", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 3, "holy_water": 1, "gold": 14}}]
+    },
+    {
+     "rows": [
+      "#######################",
+      "#....#.......#.......N#",
+      "#....#.......#........#",
+      "#....d.......d........#",
+      "#....#.......#........#",
+      "######.......##########",
+      "#....#.......#........#",
+      "#....#.......#........#",
+      "#....d.......d........#",
+      "#....#.......#........#",
+      "######.......##########",
+      "#U...#.......#........#",
+      "#....#.......#........#",
+      "#....d.......d........#",
+      "#######################"
+     ],
+     "level": 4,
+     "wall_h": 3.6,
+     "floor": "floorboard",
+     "name": {"ko": "수사 숙사", "en": "The Dormitory"},
+     "props": [
+      ["bed", "made", 1, 6],
+      ["bed", "messy", 3, 6],
+      ["bed", "made", 1, 9],
+      ["table", "toppled", 9, 2],
+      ["bench", "base", 8, 12],
+      ["bookshelf", "empty", 7, 1],
+      ["washtub", "laundry", 11, 1],
+      ["coat_pegs", "hats", 9, 1, "walk"],
+      ["prayer_kneeler", "plain", 16, 6],
+      ["prayer_kneeler", "cushion", 19, 6],
+      ["candles", "unlit", 18, 9, "walk"],
+      ["bookshelf", "full", 15, 1],
+      ["lectern", "open", 17, 1],
+      ["bookshelf_tall", "half", 19, 1],
+      ["nest", "base", 19, 12],
+      ["brazier", "lit", 17, 11],
+      ["great_mirror", "active", 21, 11],
+      ["bedding", "pillows", 15, 12],
+      ["chair", "e", 14, 2]
+     ],
+     "zones": [{"id": "noon_dorm", "rect": [1, 1, 21, 13]}],
+     "light_sources": [
+      {"id": "dorm_hall", "cell": [9, 7], "bright": 2, "dim": 4},
+      {"id": "dorm_reg", "cell": [17, 2], "bright": 2, "dim": 3},
+      {"id": "dorm_egg", "cell": [18, 12], "bright": 3, "dim": 3},
+      {"id": "dorm_cell", "cell": [17, 8], "bright": 1, "dim": 2}
+     ],
+     "objects": [
+      {
+       "id": "penance_door",
+       "cell": [13, 8],
+       "material": "wood",
+       "hp": 22,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 15, "key": "", "locked": true}
+      },
+      {
+       "id": "egg_cradle",
+       "cell": [20, 12],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "nest.eggs",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "데운 모래에서 알을 꺼내기", "en": "Lift the egg from the heated sand"},
+        "art_off": "nest.eggs",
+        "art_on": "nest.base",
+        "links": [{"flag": "nh_has_egg", "do": "on", "note": {"ko": "알이 품 안에서 한 번 뒤척인다", "en": "The egg turns over once in your arms"}}],
+        "once": true
+       }
+      },
+      {"cell": [1, 4], "id": "dorm_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_healing": 1, "supply_pack": 1, "gold": 11}}
+     ],
+     "examines": [
+      {
+       "id": "pilgrim_register",
+       "cell": [18, 3],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 11,
+       "name": {"ko": "순례 명부", "en": "The Pilgrim Register"},
+       "success": {
+        "text": {
+         "ko": "해가 흔들린 밤부터 스물세 명. 이름마다 손등에 그린 반쪽 해, 그 옆에 작은 원이 있다. 원이 채워지면 「정오에 듦」. 스물둘이 채워졌다. 나간 날을 적는 칸은 자를 대고 그어 놓았는데, 한 칸도 쓰지 않았다. 마지막 이름은 욜 하른. 원이 비어 있다.",
+         "en": "Twenty-three names since the night the sun shook. Beside each is a half sun, drawn as it looks on the back of a hand, and next to that a small circle. When the circle is filled, the note reads \"Entered noon.\" Twenty-two are filled. There is a neatly ruled column for the day of leaving, and nothing in it. The last name is Yol Harn. The circle is empty."
+        },
+        "unlock": ["nh_register"]
+       },
+       "fail": {
+        "text": {
+         "ko": "해가 흔들린 밤부터 스물세 명. 스물둘 옆에 「정오에 듦」이라고 적혀 있다. 나간 날을 적는 칸은 모두 비었다.",
+         "en": "Twenty-three names since the night the sun shook. Twenty-two are marked \"Entered noon.\" The column for the day of leaving is blank all the way down."
+        },
+        "unlock": ["nh_register"]
+       }
+      },
+      {
+       "id": "shoe_shelf",
+       "cell": [7, 2],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 9,
+       "name": {"ko": "신발 선반", "en": "The Shoe Shelf"},
+       "success": {
+        "text": {
+         "ko": "순례자는 신을 벗고 본당에 든다. 선반에 신이 스물두 켤레다. 나갈 때 신으라고 가지런히 놓았다. 가장 앞의 것에는 거미줄이 없다. 누가 날마다 턴다.",
+         "en": "Pilgrims take off their shoes before they enter. Twenty-two pairs stand on the shelf, set neatly for the way out. There are no cobwebs even on the oldest. Someone dusts them every day."
+        },
+        "unlock": ["nh_shoes"]
+       },
+       "fail": {"text": {"ko": "신이 스물두 켤레 놓여 있다. 나갈 때 신으라고 앞코를 문 쪽으로 돌려놓았다.", "en": "Twenty-two pairs of shoes, toes turned toward the door for the way out."}, "unlock": ["nh_shoes"]}
+      }
+     ]
+    },
+    {
+     "rows": [
+      "#######################",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.....................#",
+      "#.N...................#",
+      "#.....................#",
+      "#.....................#",
+      "#######################"
+     ],
+     "level": 4,
+     "wall_h": 4.0,
+     "floor": "paver",
+     "name": {"ko": "정오의 방", "en": "The Noon Chamber"},
+     "props": [
+      ["altar", "ritual", 11, 4],
+      ["ash_pile", "pyre", 11, 6, "walk"],
+      ["scorch_mark", "a", 10, 7, "walk"],
+      ["scorch_mark", "b", 13, 6, "walk"],
+      ["ash_pile", "ash", 8, 8, "walk"],
+      ["pillar_white", "glowing", 6, 3],
+      ["pillar_white", "glowing", 16, 3],
+      ["pillar_white", "intact", 6, 11],
+      ["pillar_white", "cracked", 16, 11],
+      ["prayer_kneeler", "cushion", 9, 10],
+      ["prayer_kneeler", "plain", 13, 10],
+      ["candles", "lit", 2, 2, "walk"],
+      ["candles", "lit", 20, 2, "walk"],
+      ["abandoned_things", "bundle", 18, 12, "walk"]
+     ],
+     "zones": [{"id": "noon_room", "rect": [1, 1, 21, 13]}],
+     "flags": [{"rect": [0, 0, 23, 15], "flags": ["no_camp"]}],
+     "light_sources": [{"id": "noon_beam", "cell": [11, 5], "bright": 6, "dim": 5}, {"id": "noon_l", "cell": [4, 9], "bright": 3, "dim": 4}, {"id": "noon_r", "cell": [18, 9], "bright": 3, "dim": 4}],
+     "objects": [
+      {
+       "id": "noon_glass_a",
+       "cell": [2, 6],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "great_mirror.active",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "거울을 벽으로 돌리기 — 원장의 빛이 준다", "en": "Turn the mirror to the wall — the abbot's light dims"},
+        "art_off": "great_mirror.active",
+        "art_on": "great_mirror.dormant",
+        "links": [
+         {"dim": "abbot_harun", "action": "noon_mace", "note": {"ko": "철퇴의 빛이 사그라든다", "en": "The light on the mace sinks"}},
+         {"dim": "abbot_harun", "action": "noon_brand", "note": {"ko": "빛줄기가 가늘어진다", "en": "The beam grows thin"}}
+        ],
+        "once": true,
+        "check": {"ability": "str", "skill": "athletics", "dc": 11}
+       }
+      },
+      {
+       "id": "noon_glass_b",
+       "cell": [20, 6],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "great_mirror.active",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "거울을 벽으로 돌리기 — 원장의 빛이 준다", "en": "Turn the mirror to the wall — the abbot's light dims"},
+        "art_off": "great_mirror.active",
+        "art_on": "great_mirror.dormant",
+        "links": [
+         {"dim": "abbot_harun", "action": "noon_mace", "note": {"ko": "철퇴의 빛이 사그라든다", "en": "The light on the mace sinks"}},
+         {"dim": "abbot_harun", "action": "noon_brand", "note": {"ko": "빛줄기가 가늘어진다", "en": "The beam grows thin"}}
+        ],
+        "once": true,
+        "check": {"ability": "str", "skill": "athletics", "dc": 11}
+       }
+      },
+      {
+       "id": "noon_great_mirror",
+       "cell": [11, 2],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "great_mirror.active",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "큰 거울을 깨뜨리기", "en": "Break the great mirror"},
+        "art_off": "great_mirror.active",
+        "art_on": "great_mirror.broken",
+        "links": [{"flag": "nh_mirror_broken", "do": "on", "note": {"ko": "빛이 바닥에 쏟아졌다가 스민다", "en": "The light spills across the floor and soaks away"}}],
+        "requires": ["nh_harun_down", "dead_edwin_sorel", "!nh_mirrors_dark"],
+        "once": true
+       }
+      }
+     ],
+     "examines": [
+      {
+       "id": "noon_altar",
+       "cell": [11, 5],
+       "ability": "wis",
+       "skill": "medicine",
+       "dc": 12,
+       "name": {"ko": "정오의 단", "en": "The Noon Altar"},
+       "success": {
+        "text": {
+         "ko": "돌판에 손 모양이 스물두 번 겹쳐 탔다. 왼손만, 손등을 위로. 표식은 정말 사라졌다. 손과 함께. 태우는 빛이 표식에서 멈춘 자국은 하나도 없다.",
+         "en": "The outline of a hand is burned into the slab, twenty-two times over. Always the left, always palm down. The mark did vanish, and so did the hand beneath it. Nowhere on the stone is there any sign that the light stopped at the mark."
+        },
+        "unlock": ["nh_altar_hands"]
+       },
+       "fail": {"text": {"ko": "돌판에 손 모양이 여러 번 겹쳐 탔다. 재가 줄눈마다 끼었다.", "en": "The outline of a hand is burned into the slab, over and over. Ash has worked into every joint."}, "unlock": ["nh_altar_hands"]}
+      }
+     ]
+    }
+   ],
+   "cellar": {
+    "rows": [
+     "#######################",
+     "#U..............#.....#",
+     "#...............#.....#",
+     "#...............d.....#",
+     "#...............#.....#",
+     "#..####.....###########",
+     "#..####...............#",
+     "#..####...............#",
+     "#..####...............#",
+     "#.....................#",
+     "#.....................#",
+     "########......#########",
+     "#.............#.......#",
+     "#.............d.......#",
+     "#######################"
+    ],
+    "level": 4,
+    "wall_h": 3.4,
+    "floor": "paver",
+    "name": {"ko": "재 창고", "en": "The Ash Cellar"},
+    "props": [
+     ["ash_pile", "ash", 6, 2, "walk"],
+     ["ash_pile", "pyre", 9, 3, "walk"],
+     ["ash_pile", "ash", 12, 1, "walk"],
+     ["ash_pile", "ash", 14, 7, "walk"],
+     ["ash_pile", "pyre", 18, 9, "walk"],
+     ["storage_jar", "group", 3, 1],
+     ["storage_jar", "cracked", 13, 4],
+     ["sack", "pile", 20, 6],
+     ["cart", "broken", 9, 12],
+     ["barrel", "intact", 1, 9],
+     ["abandoned_things", "boot", 7, 3, "walk"],
+     ["abandoned_things", "satchel", 16, 8, "walk"],
+     ["rubble", "small", 3, 12, "walk"],
+     ["bones", "scatter_a", 11, 9, "walk"],
+     ["bed", "bare", 18, 1],
+     ["books", "stack", 20, 1],
+     ["candles", "stubs", 19, 4, "walk"],
+     ["crate", "broken", 16, 12],
+     ["mine_support", "sagging", 8, 10]
+    ],
+    "zones": [{"id": "ash_cellar", "rect": [1, 1, 15, 10]}, {"id": "ash_cellar", "rect": [14, 6, 8, 5]}, {"id": "ash_cellar", "rect": [1, 12, 13, 2]}],
+    "light_sources": [
+     {"id": "ash_chute_light", "cell": [2, 12], "bright": 2, "dim": 4},
+     {"id": "edwin_light", "cell": [19, 2], "bright": 1, "dim": 3},
+     {"id": "cellar_mirror_l", "cell": [11, 8], "bright": 5, "dim": 4, "off": true}
+    ],
+    "objects": [
+     {
+      "id": "edwin_door",
+      "cell": [16, 3],
+      "material": "metal",
+      "hp": 35,
+      "ac": 18,
+      "blocks_movement": true,
+      "art": "locked_door.iron_barred",
+      "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+      "lock": {"dc": 15, "key": "", "locked": true}
+     },
+     {
+      "id": "cellar_mirror",
+      "cell": [4, 9],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "great_mirror.dormant",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "거울을 돌려 재 속까지 빛을 들이기", "en": "Turn the mirror to throw light into the ash"},
+       "art_off": "great_mirror.dormant",
+       "art_on": "great_mirror.active",
+       "links": [{"light": "cellar_mirror_l"}, {"vanish": "ash_pilgrim", "note": {"ko": "재 하나가 빛 속에서 가라앉는다", "en": "one of the ash-figures settles in the light"}}],
+       "once": true,
+       "check": {"ability": "wis", "skill": "perception", "dc": 11}
+      }
+     },
+     {
+      "cell": [20, 13],
+      "id": "cellar_chest",
+      "material": "wood",
+      "hp": 12,
+      "ac": 15,
+      "blocks_movement": true,
+      "art": "chest.locked",
+      "art_open": "chest.open",
+      "lock": {"dc": 15, "key": "", "locked": true},
+      "loot": {"gold": 52, "potion_of_healing": 1, "ash_glass_beads": 1}
+     }
+    ],
+    "examines": [
+     {
+      "id": "ash_heap",
+      "cell": [8, 2],
+      "ability": "wis",
+      "skill": "medicine",
+      "dc": 11,
+      "name": {"ko": "재 더미", "en": "The Heap of Ash"},
+      "success": {
+       "text": {
+        "ko": "장작 재가 아니다. 단추가 있고, 죔쇠가 있고, 유리로 녹은 반지가 있다. 아이 신발의 징도 있다. 체로 쳐서 쇠붙이를 골라낸 사람이 있다. 골라낸 것을 버리지는 못하고 항아리에 담아 두었다.",
+        "en": "This isn't wood ash. There are buttons in it, and buckles, and a ring melted into glass. There are hobnails from a child's shoe. Someone sifted out the metal, couldn't bring themselves to throw it away, and put it in a jar."
+       },
+       "unlock": ["nh_ash_seen"]
+      },
+      "fail": {"text": {"ko": "장작 재가 아니다. 단추와 죔쇠가 섞여 있다.", "en": "This isn't wood ash. There are buttons in it, and buckles."}, "unlock": ["nh_ash_seen"]}
+     }
+    ]
+   }
+  }
+ ],
+ "source": "original"
+}

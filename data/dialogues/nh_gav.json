@@ -1,0 +1,21 @@
+{
+ "schema": "dialogue_v1",
+ "id": "nh_gav",
+ "note_ko": "정문의 문지기. 표식을 보이면 '환자'로 들어간다(nh_admitted). 협곡·벼랑으로 돌아가면 만나지 않는다.",
+ "speaker": {"ko": "문지기 수사 가브", "en": "Brother Gav, Keeper of the Stair"},
+ "attitude": "indifferent",
+ "start": "greet",
+ "starts": [{"requires": ["nh_gate_open"], "node": "again"}],
+ "on_enter": {"map": "noonhold", "zone": "broken_stairs", "npc": "gav", "requires": ["!nh_gate_open"]},
+ "nodes": [
+  {"id": "greet", "text": {"ko": "창을 든 수사가 계단 끝에 서 있다. 그림자가 없다. 뜰에서 쏟아지는 빛이 사방에서 비춘다. 「멈추시오. 표식 든 이만 오르오. 나머지는 처마에서 기다리시오.」", "en": "A monk with a spear stands at the head of the stair. He casts no shadow, because the light pouring from the court comes from every side. \"Halt. Only the marked may climb. The rest wait at the eaves.\""}, "options": [{"text": {"ko": "(손등을 보인다)", "en": "(Show the back of your hand)"}, "goto": "mark"}, {"text": {"ko": "「원장님께 볼일이 있습니다.」", "en": "\"I have business with the abbot.\""}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "pass", "fail": "stay"}, {"text": {"ko": "「계단에 신발을 놓은 사람을 압니까?」", "en": "\"Do you know who set out the shoes on the stair?\""}, "requires": ["nh_shoes_stair"], "goto": "shoes"}, {"text": {"ko": "(위협) 「비키시오.」", "en": "(Intimidation) \"Move.\""}, "check": {"ability": "cha", "skill": "intimidation", "dc": 14}, "success": "pass", "fail": "fight"}, {"text": {"ko": "칼을 뽑는다.", "en": "Draw your weapon."}, "goto": "fight"}, {"text": {"ko": "물러난다.", "en": "Step back."}, "effects": [{"type": "end"}]}]},
+  {"id": "mark", "text": {"ko": "가브의 얼굴이 풀린다. 손님을 맞는 얼굴이다. 「잘 오셨소. 원장님은 꼭대기에 계시오. 신은 벗고, 이름은 명부에. 금방이오. 다들 금방이었소.」", "en": "Gav's face eases into a welcome. \"You've come to the right place. The abbot is at the top. Leave your shoes and give your name for the register. It's quick. It has been quick for everyone.\""}, "options": [{"text": {"ko": "「모두 나았습니까?」", "en": "\"And they were all cured?\""}, "goto": "cured"}, {"text": {"ko": "안으로 든다.", "en": "Go in."}, "effects": [{"type": "set_flag", "flag": "nh_admitted"}, {"type": "set_flag", "flag": "nh_gate_open"}, {"type": "end"}]}]},
+  {"id": "cured", "text": {"ko": "「표식은 하나도 남지 않았소.」 가브는 그 말을 외운 대로 한다. 눈은 계단 아래를 보고 있다.", "en": "\"Not one mark was left.\" Gav says it as he learned it, but his eyes are on the stair below."}, "options": [{"text": {"ko": "안으로 든다.", "en": "Go in."}, "effects": [{"type": "set_flag", "flag": "nh_admitted"}, {"type": "set_flag", "flag": "nh_gate_open"}, {"type": "end"}]}]},
+  {"id": "shoes", "text": {"ko": "가브가 창을 고쳐 쥔다. 「견습 유니요. 참회방에 있소.」 잠깐 뒤에 덧붙인다. 「…나는 그 신을 치우지 않았소. 치우라고 했는데.」", "en": "Gav shifts his grip on the spear. \"The novice, Yuni. In the penance room now.\" After a moment: \"...I never took those shoes away. I was told to.\""}, "options": [{"text": {"ko": "「그러면 우리도 못 본 겁니다.」", "en": "\"Then you haven't seen us, either.\""}, "goto": "pass"}, {"text": {"ko": "물러난다.", "en": "Step back."}, "effects": [{"type": "end"}]}]},
+  {"id": "pass", "text": {"ko": "가브가 옆으로 한 걸음 비킨다. 「본당까지요. 숙사는 안 되오.」", "en": "Gav takes one step aside. \"As far as the nave. Not the dormitory.\""}, "options": [{"text": {"ko": "지나간다.", "en": "Go through."}, "effects": [{"type": "set_flag", "flag": "nh_gate_open"}, {"type": "xp", "add": 30}, {"type": "end"}]}]},
+  {"id": "stay", "text": {"ko": "「원장님은 부르신 적이 없소.」", "en": "\"The abbot sent for no one.\""}, "effects": [{"type": "end"}], "end": true},
+  {"id": "fight", "text": {"ko": "「한낮을 더럽히지 마시오!」 창끝에 빛이 고인다.", "en": "\"Do not foul the noon!\" Light gathers at the tip of the spear."}, "effects": [{"type": "hostile", "faction": "noon_gate"}, {"type": "end"}], "end": true},
+  {"id": "again", "text": {"ko": "가브는 계단 아래를 보고 있다. 창을 쥔 손에 샌들 끈 한 가닥이 감겨 있다.", "en": "Gav is watching the stair below. A strand of sandal strap is wound around the hand that holds the spear."}, "options": [{"text": {"ko": "지나간다.", "en": "Go through."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

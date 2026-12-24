@@ -3,6 +3,7 @@ extends RefCounted
 ##   증원: 싸움이 시작되면 예고(sign)하고, round가 시작될 때 cell 둘레에 나타나 그 라운드부터 싸운다. min 난이도부터.
 ##     caller(부르는 이)를 그 전에 쓰러뜨리거나, 그 전에 싸움을 끝내면 오지 않는다 — 빨리 끝내거나 누구를 먼저 칠지 고르는 재미.
 ##   전리품: 그 스폰의 소지품에 넣어 둔다(시체에서 가져간다). 난이도와 상관없이 같다.
+##   도움(links가 있는 차례, 2026-12-24 월드 확장): 앞에서 한 일이 돌아온다(종소리·별빛 닻줄). 적 대신 장치 연결을 켠다 — 난이도와 상관없이 온다. when 깃발이 있어야 예고도 한다.
 ## 상태는 world["waves_done"] {"<조우 id>:<차례>": true} — 저장한다(물러났다 다시 싸워도 또 오지 않는다).
 
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
@@ -27,7 +28,7 @@ static func stock(map_id: String, by_id: Dictionary) -> void:
 static func pending(world: Dictionary) -> Array:
 	var tm: Node = world.get("turns")
 	var d := Difficulty.of(world)
-	if tm == null or not tm.in_combat or tm.mode != "combat" or not bool(d["waves"]):
+	if tm == null or not tm.in_combat or tm.mode != "combat":
 		return []
 	var out: Array = []
 	for e: Dictionary in for_map(str(world.get("map_id", ""))):
@@ -37,7 +38,9 @@ static func pending(world: Dictionary) -> Array:
 		for i in ws.size():
 			var w: Dictionary = ws[i]
 			var key := "%s:%d" % [e["id"], i]
-			if world.get("waves_done", {}).has(key) or int(RulesDB.get_entry("difficulty", str(w["min"]))["rank"]) > int(d["rank"]):
+			if world.get("waves_done", {}).has(key):
+				continue
+			if not w.has("links") and (not bool(d["waves"]) or int(RulesDB.get_entry("difficulty", str(w["min"]))["rank"]) > int(d["rank"])):
 				continue
 			if not Dialogue.requires_met(world, w.get("when", [])):
 				continue
@@ -75,6 +78,10 @@ static func round_start(world: Dictionary) -> Array:
 		if not world.has("waves_done"):
 			world["waves_done"] = {}
 		world["waves_done"][p["key"]] = true
+		if w.has("links"):
+			_say(world, w, "text")
+			load("res://scripts/rules/devices.gd").apply_links(world, w["links"], true, str(p["key"]))
+			continue
 		var n := 0
 		for f: Dictionary in w["foes"]:
 			var c := _spawn(world, str(f["monster"]), Vector2i(int(f["cell"][0]), int(f["cell"][1])),

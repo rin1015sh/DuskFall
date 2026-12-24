@@ -62,7 +62,10 @@ func talk(w: Dictionary, id: String, npc_id: String, path: Array) -> RefCounted:
 
 
 func pull(w: Dictionary, id: String) -> Dictionary:
-	return Levers.pull(w, cell(w, id))
+	var c := cell(w, id)
+	if not load("res://scripts/rules/dialogue.gd").requires_met(w, w["grid"].object_at(c)["lever"].get("requires", [])):
+		return {"ok": false, "reason": "조건이 안 맞는다"}
+	return Levers.pull(w, c)
 
 
 func flag(w: Dictionary, f: String) -> bool:

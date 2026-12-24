@@ -1,0 +1,7 @@
+{
+ "schema": "shop_v1",
+ "note_ko": "별배 야영지 가게",
+ "shops": [
+  {"id": "madi_glass", "name": {"ko": "마디의 유리 자루", "en": "Madi's Sacks"}, "source": "original", "stock": [{"item": "potion_of_greater_healing", "count": 3}, {"item": "star_powder", "count": 4}, {"item": "supply_pack", "count": 2}, {"item": "oil_flask", "count": 3}, {"item": "thieves_tools", "count": 1}], "gold": 520, "magic": {"count": 4, "rarity_by_level": {"1": ["uncommon"], "7": ["uncommon", "rare"]}}}
+ ]
+}

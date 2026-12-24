@@ -1,0 +1,15 @@
+{
+ "schema": "dialogue_v1",
+ "id": "nh_yuni_mill",
+ "note_ko": "2막 물방앗간 — 유니를 풀어 주었을 때만(nh_yuni_free).",
+ "speaker": {"ko": "치유사 유니", "en": "Yuni the Healer"},
+ "attitude": "friendly",
+ "start": "greet",
+ "after": [{"who": "bruna", "text": {"ko": "「저 애, 손이 따뜻해요. 사제보다 나아요. 나보다도요.」", "en": "\"That child has warm hands. Better than a priest's. Better than mine.\""}}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "유니가 느려진 사람의 손을 주무르고 있다. 물 대야와 헝겊뿐이다. 거울은 없다. 「왔어요? 여기 사람들은 빛을 쐬면 오히려 더 느려져요. 그래서 그늘에서 해요. 손으로요.」", "en": "Yuni is rubbing the hands of someone who has gone slow. There's a basin and some cloth, and no mirror. \"You came! Light only makes people here slower. So I do it in the shade. By hand.\""}, "options": [{"text": {"ko": "「도움이 되니?」", "en": "\"Does it help?\""}, "goto": "help"}, {"text": {"ko": "「가진 연고가 있니?」", "en": "\"Do you have any of that salve?\""}, "requires": ["!nh_yuni_mill_gift"], "goto": "salve"}]},
+  {"id": "help", "text": {"ko": "「낫게는 못 해요. 덜 무섭게는 해요. 옆에 누가 있으면 느려지는 게 덜 무섭대요.」 유니가 이름을 하나 적는다. 이번 명부에는 나간 날을 적는 칸이 채워지고 있다.", "en": "\"I can't cure it. I can make it less frightening. They say it's less frightening to slow down with someone beside you.\" Yuni writes down a name. In this register, the column for the day of leaving is filling up."}, "options": [{"text": {"ko": "「가진 연고가 있니?」", "en": "\"Do you have any of that salve?\""}, "requires": ["!nh_yuni_mill_gift"], "goto": "salve"}, {"text": {"ko": "「잘하고 있다.」", "en": "\"You're doing well.\""}, "effects": [{"type": "end"}]}]},
+  {"id": "salve", "text": {"ko": "「많이 만들었어요. 덴 데 말고 다른 데도 들어요. 원장님 솜씨보다 내 게 나아요.」", "en": "\"I've made plenty. It works on more than burns. Mine's better than the abbot's.\""}, "options": [{"text": {"ko": "받는다.", "en": "Take it."}, "effects": [{"type": "set_flag", "flag": "nh_yuni_mill_gift"}, {"type": "give_item", "item": "noon_salve", "count": 3}, {"type": "give_item", "item": "potion_of_greater_healing"}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

@@ -1,0 +1,997 @@
+{
+ "schema": "map_v2",
+ "id": "starwreck",
+ "name": {"ko": "별배 무덤", "en": "The Starwreck"},
+ "note_ko": "월드 확장 R3(62×48 + 배 세 층·뱃머리·분화구 굴) — 남쪽 벼랑 야영지(8) → 돌계단 턱(5)·밧줄 → 파편밭(2, 전투) → 갈라진 선체로 별심장 방(1층, 우두머리) → 선실(2층, 되풀이의 단서) → 기운 갑판(3층, 되풀이하는 선원들). 떠 있는 파편 다리(8, 끊긴 곳은 뛰어넘기) → 갑판 뒤쪽. 부러진 뱃머리(서쪽), 살아남은 이들의 분화구 굴(북서). 차례 맞추기 sw_hour: 별판 → 종 → 돛 → 심장 덮개.",
+ "area_level": 8,
+ "size": [134, 48],
+ "seed": 2714,
+ "light": "bright",
+ "zones": [
+  {"id": "first_camp", "points": [[106, 2], [132, 2], [132, 20], [106, 20]]},
+  {"id": "wreck_camp", "points": [[24, 36], [45, 36], [45, 46], [24, 46]]},
+  {"id": "wreck_field", "points": [[4, 11], [22, 11], [22, 34], [4, 34]]},
+  {"id": "wreck_field_east", "points": [[22, 27], [50, 27], [50, 34], [22, 34]]},
+  {"id": "debris_bridge", "points": [[17, 21], [22, 21], [22, 35], [17, 35]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [30, 43]},
+  {"id": "rogue", "cell": [31, 43]},
+  {"id": "cleric", "cell": [30, 44]},
+  {"id": "wizard", "cell": [31, 44]},
+  {"id": "fields_entry", "cell": [30, 43]},
+  {
+   "id": "yug",
+   "cell": [35, 39],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "folk",
+   "facing": [0, -1],
+   "dialogue": "sw_yug",
+   "name": {"ko": "시계지기 유그", "en": "Yug the Timekeeper"},
+   "look": {
+    "skin": "#c89878",
+    "hair": "#c8c4bc",
+    "tunic": "#6a5a48",
+    "hair_style": "hair_short_curly",
+    "outfit_parts": ["scarf", "satchel", "belt"],
+    "accent": "#8a4a3a",
+    "accent2": "#4a3a2a",
+    "weapon": "quarterstaff",
+    "beard": "beard_full",
+    "body_type": "body_m"
+   },
+   "story_id": "yug",
+   "when": ["!dead_yug"]
+  },
+  {
+   "id": "madi",
+   "cell": [29, 38],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "folk",
+   "facing": [0, 1],
+   "dialogue": "sw_madi",
+   "name": {"ko": "유리 줍는 마디", "en": "Madi the Glass-Picker"},
+   "look": {
+    "skin": "#a87858",
+    "hair": "#3a2a24",
+    "tunic": "#4a5a6a",
+    "hair_style": "hair_ponytail",
+    "outfit_parts": ["apron", "rolled_sleeves", "satchel"],
+    "accent": "#7a6a4a",
+    "accent2": "#3a3a4a",
+    "weapon": "",
+    "body_type": "body_f"
+   },
+   "story_id": "madi",
+   "when": ["!dead_madi"]
+  },
+  {
+   "id": "ain",
+   "cell": [169, 33],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "folk",
+   "facing": [-1, 0],
+   "dialogue": "sw_ain",
+   "name": {"ko": "항해사 아인", "en": "Ain the Navigator"},
+   "look": {
+    "skin": "#9ab0a8",
+    "hair": "#e8e0f0",
+    "tunic": "#2e3a5e",
+    "hair_style": "hair_long",
+    "outfit_parts": ["cape_collar", "sash", "coat"],
+    "accent": "#8aa8d8",
+    "accent2": "#c8c0e0",
+    "weapon": "",
+    "armor": "sunwarmed_robe",
+    "body_type": "body_f"
+   },
+   "story_id": "ain",
+   "when": ["sw_loop_broken", "!sw_ain_ashore", "!dead_ain"]
+  },
+  {
+   "id": "ain_camp",
+   "cell": [37, 41],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "folk",
+   "facing": [-1, 0],
+   "dialogue": "sw_ain_camp",
+   "name": {"ko": "항해사 아인", "en": "Ain the Navigator"},
+   "look": {
+    "skin": "#9ab0a8",
+    "hair": "#e8e0f0",
+    "tunic": "#2e3a5e",
+    "hair_style": "hair_long",
+    "outfit_parts": ["cape_collar", "sash", "coat"],
+    "accent": "#8aa8d8",
+    "accent2": "#c8c0e0",
+    "weapon": "",
+    "armor": "sunwarmed_robe",
+    "body_type": "body_f"
+   },
+   "story_id": "ain",
+   "when": ["sw_ain_ashore", "!dead_ain"]
+  },
+  {"id": "mite_0", "cell": [13, 24], "monster": "star_mite", "faction": "sw_field", "facing": [1, 0]},
+  {"id": "mite_1", "cell": [17, 17], "monster": "star_mite", "faction": "sw_field", "facing": [1, 0]},
+  {"id": "mite_2", "cell": [13, 28], "monster": "star_mite", "faction": "sw_field", "facing": [1, 0]},
+  {"id": "mite_3", "cell": [26, 29], "monster": "star_mite", "faction": "sw_field", "facing": [1, 0]},
+  {"id": "mite_4", "cell": [44, 28], "monster": "star_mite", "faction": "sw_field", "facing": [1, 0]},
+  {"id": "sentry_a", "cell": [18, 19], "monster": "star_sentry", "faction": "sw_field", "facing": [0, 1]},
+  {"id": "sentry_b", "cell": [30, 30], "monster": "star_sentry", "faction": "sw_field", "facing": [0, 1]},
+  {"id": "echo_0", "cell": [158, 33], "monster": "echo_captain", "faction": "sw_crew", "facing": [-1, 0], "when": ["!sw_loop_broken"], "dialogue": "sw_captain"},
+  {"id": "echo_1", "cell": [154, 35], "monster": "echo_sailor", "faction": "sw_crew", "facing": [-1, 0], "when": ["!sw_loop_broken"]},
+  {"id": "echo_2", "cell": [156, 36], "monster": "echo_sailor", "faction": "sw_crew", "facing": [-1, 0], "when": ["!sw_loop_broken"]},
+  {"id": "echo_3", "cell": [163, 31], "monster": "echo_gunner", "faction": "sw_crew", "facing": [-1, 0], "when": ["!sw_loop_broken"]},
+  {"id": "echo_4", "cell": [165, 35], "monster": "echo_gunner", "faction": "sw_crew", "facing": [-1, 0], "when": ["!sw_loop_broken"]},
+  {"id": "heart_warden", "cell": [41, 18], "monster": "heart_warden", "faction": "sw_heart", "facing": [-1, 0], "dialogue": "sw_warden", "story_id": "heart_warden", "death_flags": ["sw_warden_down"]}
+ ],
+ "figures": [
+  {
+   "id": "ain_frozen",
+   "cell": [169, 33],
+   "look": {
+    "skin": "#9ab0a8",
+    "hair": "#e8e0f0",
+    "tunic": "#2e3a5e",
+    "hair_style": "hair_long",
+    "outfit_parts": ["cape_collar", "sash", "coat"],
+    "accent": "#8aa8d8",
+    "accent2": "#c8c0e0",
+    "weapon": "",
+    "armor": "sunwarmed_robe",
+    "body_type": "body_f"
+   },
+   "facing": [-1, 0],
+   "pose": ["cast_point", 0.5],
+   "when": ["!sw_loop_broken"]
+  },
+  {
+   "id": "pio",
+   "cell": [169, 10],
+   "look": {"skin": "#a8b8b0", "hair": "#c8a8d8", "tunic": "#3a4a6e", "hair_style": "hair_short_curly", "outfit_parts": ["sash"], "accent": "#8aa8d8"},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.3],
+   "size": 0.82,
+   "when": ["!sw_loop_broken"]
+  }
+ ],
+ "waypoints": [{"id": "wreck_camp", "cell": [33, 43], "name": {"ko": "벼랑 야영지", "en": "Clifftop Camp"}}, {"id": "wreck_breach", "cell": [35, 29], "name": {"ko": "갈라진 선체", "en": "The Broken Hull"}}],
+ "transitions": [
+  {"cell": [29, 46], "to": "amber_fields", "spawn": "starwreck_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [30, 46], "to": "amber_fields", "spawn": "starwreck_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [31, 46], "to": "amber_fields", "spawn": "starwreck_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
+ ],
+ "objects": [
+  {"cell": [40, 42], "id": "camp_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 2, "gold": 18}},
+  {"cell": [9, 17], "id": "field_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"star_powder": 1, "gold": 45}},
+  {
+   "id": "bridge_pack",
+   "cell": [17, 23],
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"star_cutter": 1, "gold": 60}
+  },
+  {
+   "cell": [125, 10],
+   "id": "camp_cache",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"kols_letter": 1, "star_powder": 2, "gold": 80}
+  }
+ ],
+ "examines": [
+  {
+   "id": "falling_light",
+   "cell": [33, 38],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 8,
+   "name": {"ko": "떨어지는 불빛", "en": "The Falling Light"},
+   "success": {
+    "text": {
+     "ko": "하늘에서 불빛 하나가 떨어진다. 배에 닿기 직전에 멈칫하고, 사라지고, 다시 맨 위에서 떨어진다. 같은 자리에서 같은 모양으로 쪼개진다. 소리는 한 박자 늦다.",
+     "en": "A light falls out of the sky. Just before it reaches the wreck it hesitates, vanishes, and begins again from the top. It breaks apart in the same place, in the same shape, every time. The sound comes a beat late."
+    },
+    "unlock": ["sw_fall_seen"]
+   },
+   "fail": {
+    "text": {
+     "ko": "하늘에서 불빛 하나가 떨어진다. 배에 닿기 직전에 멈칫하고, 사라지고, 다시 맨 위에서 떨어진다. 같은 자리에서 같은 모양으로 쪼개진다. 소리는 한 박자 늦다.",
+     "en": "A light falls out of the sky. Just before it reaches the wreck it hesitates, vanishes, and begins again from the top. It breaks apart in the same place, in the same shape, every time. The sound comes a beat late."
+    }
+   }
+  },
+  {
+   "id": "eleven_stones",
+   "cell": [120, 10],
+   "ability": "int",
+   "skill": "religion",
+   "dc": 10,
+   "name": {"ko": "돌무더기 여덟", "en": "Eight Cairns"},
+   "success": {
+    "text": {
+     "ko": "별계 글자로 적은 이름이 여덟. 아홉째 자리는 파다 말았다. 나무 표지에 이렇게 적혀 있다. 「피오는 못 찾음. 아인은 아직 배에 있음. 부르면 대답하지 않음.」 마지막 줄은 다른 손이다. 「북쪽 불빛으로 간다. 이렌 콜.」",
+     "en": "Eight names in astral script. A ninth grave was begun and left. The marker reads: \"Pio not found. Ain is still aboard. She does not answer when called.\" The last line is in another hand: \"Going north, toward the light. Iren Kol.\""
+    },
+    "unlock": ["sw_survivors"]
+   },
+   "fail": {"text": {"ko": "별계 글자로 적은 돌무더기 여덟. 맨 아래 한 줄은 공용어다. 「북쪽 불빛으로 간다. 이렌 콜.」", "en": "Eight cairns marked in astral script. The last line is in Common: \"Going north, toward the light. Iren Kol.\""}}
+  },
+  {
+   "id": "crash_scar",
+   "cell": [24, 28],
+   "ability": "int",
+   "skill": "nature",
+   "dc": 12,
+   "name": {"ko": "그을린 골", "en": "The Scorched Furrow"},
+   "success": {
+    "text": {
+     "ko": "배가 땅을 긁은 자국이 동쪽에서 왔다. 마지막 순간에 누가 키를 꺾었다. 그러지 않았으면 고요골에 떨어졌을 것이다.",
+     "en": "The furrow runs in from the east. At the last moment someone wrenched the helm over. If they hadn't, the ship would have come down on Stillvale."
+    },
+    "unlock": ["sw_ain_turned"]
+   },
+   "fail": {
+    "text": {
+     "ko": "배가 땅을 긁은 자국이 동쪽에서 왔다. 마지막 순간에 누가 키를 꺾었다. 그러지 않았으면 고요골에 떨어졌을 것이다.",
+     "en": "The furrow runs in from the east. At the last moment someone wrenched the helm over. If they hadn't, the ship would have come down on Stillvale."
+    }
+   }
+  }
+ ],
+ "light_sources": [
+  {"id": "camp_fire", "cell": [34, 40], "bright": 4, "dim": 6},
+  {"id": "star_glow", "cell": [10, 31], "bright": 2, "dim": 5},
+  {"id": "field_a", "cell": [14, 21], "bright": 1, "dim": 6},
+  {"id": "field_b", "cell": [36, 30], "bright": 2, "dim": 5},
+  {"id": "field_c", "cell": [51, 22], "bright": 1, "dim": 6},
+  {"id": "bridge_glow", "cell": [19, 28], "bright": 2, "dim": 4},
+  {"id": "cave_fire", "cell": [115, 11], "bright": 2, "dim": 5},
+  {"id": "cave_glow", "cell": [123, 8], "bright": 2, "dim": 5}
+ ],
+ "flags": [
+  {"cell": [7, 15], "flags": ["impassable"]},
+  {"cell": [8, 20], "flags": ["impassable"]},
+  {"cell": [10, 32], "flags": ["impassable"]},
+  {"cell": [11, 28], "flags": ["impassable"]},
+  {"cell": [15, 15], "flags": ["impassable"]},
+  {"cell": [16, 20], "flags": ["impassable"]},
+  {"cell": [16, 26], "flags": ["impassable"]},
+  {"cell": [20, 12], "flags": ["impassable"]},
+  {"cell": [22, 30], "flags": ["impassable"]},
+  {"cell": [25, 32], "flags": ["impassable"]},
+  {"cell": [26, 32], "flags": ["impassable"]},
+  {"cell": [26, 43], "flags": ["impassable"]},
+  {"cell": [27, 43], "flags": ["impassable"]},
+  {"cell": [28, 31], "flags": ["impassable"]},
+  {"cell": [31, 37], "flags": ["impassable"]},
+  {"cell": [32, 42], "flags": ["impassable"]},
+  {"cell": [34, 41], "flags": ["impassable"]},
+  {"cell": [36, 36], "flags": ["impassable"]},
+  {"cell": [37, 36], "flags": ["impassable"]},
+  {"cell": [38, 38], "flags": ["impassable"]},
+  {"cell": [39, 38], "flags": ["impassable"]},
+  {"cell": [42, 30], "flags": ["impassable"]},
+  {"cell": [42, 38], "flags": ["impassable"]},
+  {"cell": [45, 11], "flags": ["impassable"]},
+  {"cell": [46, 30], "flags": ["impassable"]},
+  {"cell": [53, 14], "flags": ["impassable"]},
+  {"cell": [54, 18], "flags": ["impassable"]},
+  {"cell": [54, 24], "flags": ["impassable"]},
+  {"cell": [56, 27], "flags": ["impassable"]},
+  {"cell": [112, 11], "flags": ["impassable"]},
+  {"cell": [113, 11], "flags": ["impassable"]},
+  {"cell": [114, 8], "flags": ["impassable"]},
+  {"cell": [115, 10], "flags": ["impassable"]},
+  {"cell": [118, 16], "flags": ["impassable"]},
+  {"cell": [122, 6], "flags": ["impassable"]},
+  {"cell": [126, 14], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "first_camp", "size": "small", "name": {"ko": "분화구 아래", "en": "Beneath the Crater"}},
+  {"zone": "wreck_camp", "size": "small", "name": {"ko": "벼랑 야영지", "en": "The Clifftop Camp"}},
+  {"zone": "wreck_field", "size": "medium", "name": {"ko": "파편밭", "en": "The Wreck Field"}},
+  {"zone": "heart_hold", "size": "medium", "name": {"ko": "별심장 방", "en": "The Starheart Hold"}},
+  {"zone": "ship_cabins", "size": "small", "name": {"ko": "기운 선실", "en": "The Tilted Cabins"}},
+  {"zone": "ship_deck", "size": "small", "name": {"ko": "기운 갑판", "en": "The Tilted Deck"}},
+  {"zone": "broken_prow", "size": "small", "name": {"ko": "부러진 뱃머리", "en": "The Broken Prow"}}
+ ],
+ "zone_rewards": [{"zone": "wreck_field", "step": "combat_close_booster"}, {"zone": "heart_hold", "step": "combat_close_main"}, {"zone": "ship_deck", "step": "combat_close_major"}],
+ "links": [
+  {"a": [40, 36], "b": [40, 31], "kind": "rope", "name": {"ko": "밧줄로 골짜기에 내려가기", "en": "Rope down into the ravine"}, "name_b": {"ko": "벼랑 위로 오르기", "en": "Climb to the clifftop"}},
+  {"a": [19, 21], "b": [146, 33], "kind": "rope", "name": {"ko": "부러진 갑판으로 건너가기", "en": "Cross to the broken deck"}, "name_b": {"ko": "떠 있는 파편으로 건너가기", "en": "Cross to the floating wreckage"}},
+  {"a": [12, 12], "b": [114, 14], "kind": "cave", "name": {"ko": "갈라진 바위틈으로", "en": "Into the split rock"}, "name_b": {"ko": "파편밭으로", "en": "Out to the wreck field"}, "art_a": "pit_trap.empty"}
+ ],
+ "movers": [
+  {"kind": "isle", "cell": [15, 29], "y": 6.0, "r": 0.8, "col": [0.2, 0.19, 0.2], "bob": 0.3},
+  {"kind": "isle", "cell": [23.5, 29.5], "y": 5.4, "r": 0.6, "col": [0.2, 0.19, 0.2], "bob": 0.25},
+  {"id": "star_line", "kind": "shaft", "cell": [46, 20], "top": 22.0, "w0": 0.5, "w1": 0.8, "col": [0.6, 0.8, 1.0, 0.5], "when": ["sw_line_lit"]},
+  {"kind": "lantern", "cell": [34, 38], "n": 3, "w": 4, "h": 1.5, "sz": 0.16, "col": [1.0, 0.8, 0.5]}
+ ],
+ "flag_effects": [{"flag": "sw_loop_broken", "effects": [{"type": "mark", "cell": [169, 33], "text": {"ko": "항해사 아인", "en": "Ain the Navigator"}}]}],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "air": {"motes": [["dust", 1], ["firefly", 1]], "density": 0.9, "haze": 0.12, "mist_col": [0.5, 0.54, 0.8], "mist": [0.9, 1.4, 0.22, 0.03]},
+  "moods": [
+   {"exposure": 0.94, "tint": [0.98, 0.94, 1.08], "shadow": [0.7, 0.68, 0.98]},
+   {"zone": "wreck_camp", "exposure": 1.02, "tint": [1.1, 0.98, 0.88], "shadow": [0.84, 0.76, 0.98]},
+   {"zone": "heart_hold", "exposure": 0.96, "tint": [0.86, 0.98, 1.16], "shadow": [0.5, 0.56, 0.96]},
+   {"zone": "ship_deck", "exposure": 0.98, "tint": [0.96, 0.94, 1.1], "shadow": [0.68, 0.66, 1.0]},
+   {"zone": "first_camp", "exposure": 0.92, "tint": [0.9, 0.94, 1.12], "shadow": [0.56, 0.58, 0.92]}
+  ],
+  "caves": [[106, 2, 26, 18]],
+  "props": [
+   {"id": "tent", "v": "canvas", "at": [38, 38]},
+   {"id": "firepit", "v": "lit", "at": [34, 41]},
+   {"id": "log", "v": "a", "at": [32, 42]},
+   {"id": "cart", "v": "hay", "at": [26, 43]},
+   {"id": "signpost", "v": "one", "at": [31, 37]},
+   {"id": "hay_bale", "v": "bale", "at": [42, 38]},
+   {"id": "wood_fence", "v": "rail", "at": [36, 36]},
+   {"id": "wood_fence", "v": "rail", "at": [37, 36]},
+   {"id": "meteorite", "v": "cold", "at": [11, 28]},
+   {"id": "meteorite", "v": "glowing", "at": [10, 32]},
+   {"id": "rock_crystal", "v": "large", "at": [8, 20]},
+   {"id": "rock_crystal", "v": "b", "at": [15, 15]},
+   {"id": "rock_basalt", "v": "scorched", "at": [16, 26]},
+   {"id": "rock_basalt", "v": "columns_low", "at": [46, 30]},
+   {"id": "gear_pile", "v": "a", "at": [7, 15]},
+   {"id": "gear_pile", "v": "b", "at": [28, 31]},
+   {"id": "drone_wreck", "v": "a", "at": [16, 20]},
+   {"id": "drone_wreck", "v": "b", "at": [42, 30]},
+   {"id": "rubble", "v": "large_b", "at": [22, 30]},
+   {"id": "boat", "v": "mast", "at": [25, 32]},
+   {"id": "rock", "v": "large_b", "at": [54, 18]},
+   {"id": "rock", "v": "slab_a", "at": [54, 24]},
+   {"id": "crystal", "v": "violet_large", "at": [53, 14]},
+   {"id": "rock_crystal", "v": "dim", "at": [56, 27]},
+   {"id": "collapsed_timber", "v": "rafters", "at": [20, 12]},
+   {"id": "rock", "v": "medium_a", "at": [45, 11]},
+   {"id": "firepit", "v": "cold", "at": [115, 10]},
+   {"id": "tent", "v": "collapsed", "at": [112, 11]},
+   {"id": "crate", "v": "open", "at": [114, 8]},
+   {"id": "rock_crystal", "v": "a", "at": [126, 14]},
+   {"id": "crystal", "v": "blue_large", "at": [122, 6]},
+   {"id": "stalagmite", "v": "tall", "at": [118, 16]},
+   {"id": "mound", "v": "a", "at": [120, 8]},
+   {"id": "mound", "v": "a", "at": [123, 8]},
+   {"id": "mound", "v": "a", "at": [118, 11]},
+   {"id": "mound", "v": "a", "at": [122, 12]},
+   {"id": "mound", "v": "a", "at": [117, 8]},
+   {"id": "mound", "v": "a", "at": [124, 12]},
+   {"id": "mound", "v": "a", "at": [115, 11]},
+   {"id": "mound", "v": "a", "at": [126, 10]},
+   {"id": "scorch", "v": "blast", "at": [12, 30]},
+   {"id": "crater", "v": "cold", "at": [11, 31]},
+   {"id": "rope_coil", "v": "single", "at": [39, 37]},
+   {"id": "blanket", "v": "draped", "at": [37, 40]},
+   {"id": "bedroll", "v": "used", "at": [40, 40]},
+   {"id": "mana_residue", "v": "blue", "at": [32, 28]},
+   {"id": "debris_wood", "v": "planks", "at": [33, 29]},
+   {"id": "bedroll", "v": "used", "at": [113, 13]},
+   {"id": "bedroll", "v": "out", "at": [115, 14]},
+   {"id": "abandoned_things", "v": "bundle", "at": [116, 8]},
+   {"id": "candles", "v": "stubs", "at": [119, 11]},
+   {"id": "rope_coil", "v": "spool", "at": [151, 30]},
+   {"id": "debris_wood", "v": "planks", "at": [148, 35]},
+   {"id": "rope_coil", "v": "stack", "at": [162, 37]}
+  ]
+ },
+ "world_rect": [0, 0, 62, 48],
+ "floors": [{"id": "first_camp", "rect": [106, 2, 26, 18], "kind": "cave", "name": {"ko": "분화구 아래", "en": "Beneath the Crater"}}],
+ "layers": [
+  {"type": "fill", "material": "stone", "floor": "ground_hardpan", "height": 2},
+  {
+   "type": "region",
+   "note_ko": "북쪽 벼랑",
+   "points": [[0, 0], [62, 0], [62, 11], [50, 9], [36, 11], [22, 9], [10, 11], [0, 10]],
+   "height": 11,
+   "wobble": 1.2,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "서쪽 벼랑", "points": [[0, 8], [4, 12], [3, 24], [4, 34], [0, 36]], "height": 11, "wobble": 1.0, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "region", "note_ko": "동쪽 벼랑", "points": [[62, 8], [57, 13], [58, 22], [56.5, 30], [62, 33]], "height": 11, "wobble": 1.0, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {
+   "type": "region",
+   "note_ko": "남쪽 벼랑 위",
+   "points": [[0, 36], [10, 34], [22, 35.5], [34, 34], [45, 35], [62, 31], [62, 48], [0, 48]],
+   "height": 8,
+   "wobble": 1.0,
+   "material": "stone",
+   "floor": "ground_meadow",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "파편밭 둔덕", "points": [[8, 14], [18, 13], [19, 18], [10, 19]], "height": 4, "wobble": 0.7, "material": "stone", "floor": "ground_rock", "edge": "slope", "run": 1},
+  {
+   "type": "region",
+   "note_ko": "떨어진 별 자리",
+   "points": [[6, 31.5], [14, 30.5], [17, 32], [12, 33.6], [6, 33.6]],
+   "height": 1,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "ground_ash",
+   "edge": "slope",
+   "run": 1
+  },
+  {"type": "region", "note_ko": "돌계단 아래 턱", "points": [[50, 26], [56, 26], [56, 30], [50, 30]], "height": 4, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "돌계단 위 턱", "points": [[50, 30], [56, 30], [56, 33], [50, 33]], "height": 6, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "돌계단 끝", "points": [[50, 33], [56, 33], [56, 36], [50, 36]], "height": 8, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "돌계단 a", "points": [[48, 27], [50, 27], [50, 29], [48, 29]], "height": 3, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "돌계단 b", "points": [[52, 29], [54, 29], [54, 30], [52, 30]], "height": 5, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "돌계단 c", "points": [[52, 32], [54, 32], [54, 34], [52, 34]], "height": 7, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "떠 있는 파편 1", "points": [[19, 31], [22, 31], [22, 35], [19, 35]], "height": 8, "wobble": 0, "material": "wood", "floor": "floorboard", "edge": "none"},
+  {"type": "region", "note_ko": "떠 있는 파편 2", "points": [[18, 27], [21, 27], [21, 31], [18, 31]], "height": 8, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "떠 있는 파편 3", "points": [[17, 21], [21, 21], [21, 25], [17, 25]], "height": 8, "wobble": 0, "material": "wood", "floor": "floorboard", "edge": "none"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [61, 0], [61, 47], [0, 47], [0, 0]], "material": "stone"},
+  {"type": "path", "note_ko": "벼랑길: 남쪽 → 야영지 → 돌계단", "points": [[30, 46], [31, 41], [40, 39], [49, 38], [52.5, 35]], "width": 2.2, "material": "earth", "floor": "ground_hardpan"},
+  {"type": "path", "note_ko": "벼랑길 → 파편 다리", "points": [[31, 41], [24, 38], [20.5, 35]], "width": 1.6, "material": "earth", "floor": "ground_hardpan"},
+  {"type": "region", "note_ko": "파편 다리 어귀", "points": [[17, 35], [26, 35], [26, 39], [17, 39]], "height": 8, "wobble": 0, "material": "stone", "floor": "ground_meadow", "edge": "none"},
+  {"type": "region", "note_ko": "떠 있는 파편 1 다시", "points": [[19, 31], [22, 31], [22, 35], [19, 35]], "height": 8, "wobble": 0, "material": "wood", "floor": "floorboard", "edge": "none"},
+  {"type": "flags", "note_ko": "북쪽 벼랑", "points": [[0, 0], [62, 0], [62, 9], [0, 9]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "서쪽 벼랑", "points": [[0, 9], [3, 9], [3, 35], [0, 35]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "동쪽 벼랑", "points": [[59, 9], [62, 9], [62, 32], [59, 32]], "flags": ["impassable"]},
+  {
+   "type": "scatter",
+   "note_ko": "벼랑 위 숲",
+   "points": [[3, 38], [18, 40], [18, 46], [3, 46]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.2,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "벼랑 위 동쪽",
+   "points": [[42, 42], [59, 40], [59, 46], [42, 46]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.2,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "파편",
+   "props": [["meteorite", 2, "shards"], ["debris_wood", 4, "splinters"], ["debris_wood", 3, "planks"], ["window_shards", 2, "few"], ["ground_crack", 2, "a"], ["scorch", 2, "b"]],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_dirt", "floor_cobble", "floor_flag", "floor_old", "floorboard"],
+   "points": [[4, 12], [56, 12], [56, 30], [44, 33], [4, 33]]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "벼랑 풀",
+   "props": [["grass_tall", 4, "dry"], ["flowers", 2, "violet"], ["weeds", 3, "tuft_dry"]],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["ground_hardpan", "ground_rock", "floorboard"],
+   "points": [[0, 36], [62, 34], [62, 47], [0, 47]]
+  },
+  {"type": "flags", "note_ko": "[first_camp] 층 구역 띠(본 지역 밖)", "points": [[62, 0], [134, 0], [134, 48], [62, 48]], "flags": ["wall"]},
+  {"type": "flags", "note_ko": "[first_camp] 굴 자리", "points": [[106, 2], [132, 2], [132, 20], [106, 20]], "flags": ["wall"], "remove": true},
+  {"type": "region", "note_ko": "[first_camp] 굴 바위 덩이", "points": [[106, 2], [132, 2], [132, 20], [106, 20]], "height": 7, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock"},
+  {"type": "flags", "note_ko": "[first_camp] 굴 바위", "points": [[106, 2], [132, 2], [132, 20], [106, 20]], "flags": ["impassable", "blocks_sight"]},
+  {
+   "type": "region",
+   "note_ko": "[first_camp] 굴 방",
+   "points": [[108, 11], [112, 6], [120, 5], [127, 7], [129, 13], [124, 17], [114, 17]],
+   "height": 3,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "ground_hardpan"
+  },
+  {"type": "flags", "note_ko": "[first_camp] 굴 방", "points": [[108, 11], [112, 6], [120, 5], [127, 7], [129, 13], [124, 17], [114, 17]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "region", "note_ko": "[first_camp] 굴 단", "points": [[117, 7], [126, 8], [127, 12], [119, 13]], "height": 4, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "none"}
+ ],
+ "houses": [
+  {
+   "id": "starship",
+   "note_ko": "별배 — 1층 별심장 방(부러진 옆구리로 들어감), 2층 선실, 3층 기운 갑판",
+   "at": [22, 14],
+   "base": 2,
+   "style": "shed",
+   "material": "wood",
+   "roof": {"type": "deck", "masts": [[8, 6.5, 4.2, -0.25], [17, 6.5, 2.6, 0.12]]},
+   "storeys": [
+    {
+     "rows": [
+      "#######################      ",
+      "#.....................###    ",
+      "#.U.....................###  ",
+      "#.........................## ",
+      "#..........................# ",
+      "#..........................##",
+      "#...........................#",
+      "#..........................##",
+      "#..........................# ",
+      "#.........................## ",
+      "#.......................###  ",
+      "#.....................###    ",
+      "############...########      "
+     ],
+     "level": 1,
+     "wall_h": 4.2,
+     "floor": "paver",
+     "name": {"ko": "별심장 방", "en": "The Starheart Hold"},
+     "props": [
+      ["mana_residue", "blue", 18, 6, "walk"],
+      ["mana_residue", "blue_b", 21, 8, "walk"],
+      ["magic_circle", "a_blue", 20, 6, "walk"],
+      ["glow_crack", "blue", 16, 4, "walk"],
+      ["glow_crack", "blue_b", 10, 8, "walk"],
+      ["gear_pile", "a", 4, 10],
+      ["gear_pile", "b", 8, 2],
+      ["ancient_machine", "dormant", 25, 6],
+      ["ancient_machine", "wrecked", 6, 6],
+      ["rock_crystal", "dim", 15, 2],
+      ["rock_crystal", "a", 22, 3],
+      ["crystal", "blue_large", 22, 9],
+      ["debris_wood", "planks", 11, 9, "walk"],
+      ["debris_wood", "splinters", 4, 5, "walk"],
+      ["rope_coil", "stack", 3, 8]
+     ],
+     "shape": {"type": "poly", "points": [[0.3, 0.23], [21.5, 0.23], [27.4, 3.6], [28.75, 6.5], [27.4, 9.4], [21.5, 12.77], [0.3, 12.77]]},
+     "zones": [{"id": "heart_hold", "rect": [1, 1, 27, 11]}],
+     "light_sources": [
+      {"id": "heart_glow", "cell": [20, 6], "bright": 4, "dim": 5},
+      {"id": "hold_a", "cell": [9, 5], "bright": 1, "dim": 5},
+      {"id": "hold_b", "cell": [3, 3], "bright": 1, "dim": 4},
+      {"id": "hold_c", "cell": [13, 10], "bright": 1, "dim": 4}
+     ],
+     "movers": [
+      {"id": "heart_beam", "kind": "shaft", "cell": [20, 6], "top": 8.0, "w0": 1.4, "w1": 2.4, "col": [0.5, 0.72, 1.0, 0.36], "when": ["!sw_heart_broken", "!sw_signal_off"]},
+      {"kind": "gear", "cell": [8, 3], "y": 2.4, "r": 1.6, "teeth": 14, "rpm": 0.4, "col": "copper"}
+     ],
+     "objects": [
+      {
+       "id": "starheart",
+       "cell": [21, 6],
+       "material": "glass",
+       "hp": 70,
+       "ac": 17,
+       "blocks_movement": true,
+       "art": "mana_orb.blue",
+       "loot": {"starheart_shard": 1},
+       "on_break": [{"flag": "sw_heart_broken", "do": "on", "note": {"ko": "별심장이 깨졌다. 배 전체가 긴 숨을 내쉰다", "en": "The starheart shatters. The whole ship lets out a long breath"}}, {"flag": "sw_loop_broken", "do": "on"}]
+      },
+      {
+       "id": "ward_pylon_a",
+       "cell": [14, 4],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "pillar_white.glowing",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "별빛 기둥 끄기", "en": "Shut down the light pylon"},
+        "art_off": "pillar_white.glowing",
+        "art_on": "pillar_white.cracked",
+        "links": [{"dim": "heart_warden", "action": "warden_slam", "note": {"ko": "파수의 주먹에서 빛이 빠진다", "en": "The light drains from the Warden's fists"}}, {"dim": "heart_warden", "action": "star_ray"}],
+        "once": true,
+        "check": {"ability": "int", "skill": "arcana", "dc": 14}
+       }
+      },
+      {
+       "id": "ward_pylon_b",
+       "cell": [14, 9],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "pillar_white.glowing",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "별빛 기둥 끄기", "en": "Shut down the light pylon"},
+        "art_off": "pillar_white.glowing",
+        "art_on": "pillar_white.cracked",
+        "links": [{"dim": "heart_warden", "action": "warden_slam", "note": {"ko": "파수의 주먹에서 빛이 빠진다", "en": "The light drains from the Warden's fists"}}, {"dim": "heart_warden", "action": "star_ray"}],
+        "once": true,
+        "check": {"ability": "int", "skill": "arcana", "dc": 14}
+       }
+      },
+      {
+       "cell": [25, 4],
+       "id": "hold_locker",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 20, "key": "", "locked": true},
+       "loot": {"star_powder": 3, "gold": 160}
+      }
+     ],
+     "examines": [
+      {
+       "id": "heart_look",
+       "cell": [19, 6],
+       "ability": "int",
+       "skill": "arcana",
+       "dc": 14,
+       "name": {"ko": "별심장", "en": "The Starheart"},
+       "success": {
+        "text": {
+         "ko": "살아 있는 별의 씨앗이다. 배를 밀던 힘이 스무 해째 갇힌 채, 마지막 한 시간을 되감는다. 멈추는 길은 셋. 그날 하지 못한 일을 차례대로 해 주거나, 식을 고쳐 고리를 끊거나, 깨뜨리는 것이다. 깨면 신호를 보낼 힘도 사라진다.",
+         "en": "The seed of a living star. Its strength once drove the ship. For twenty years it has had nowhere to go, and so it winds the last hour back again and again. There are three ways to stop it: do in order what the crew never managed to do, correct the equation and cut the loop, or shatter it. Shatter it, and nothing will be left to send a signal with."
+        },
+        "unlock": ["sw_heart_seen"]
+       },
+       "fail": {
+        "text": {
+         "ko": "푸른 구슬이 심장처럼 뛴다. 박자마다 배가 조금씩 흔들린다. 깨뜨릴 수는 있겠다. 무엇이 함께 깨질지는 모르겠다.",
+         "en": "A blue orb beats like a heart, and the ship shudders with every beat. It could be broken. What would break with it is harder to say."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "rows": [
+      "#######################      ",
+      "#........#.......#....###    ",
+      "#.N......#.......#....#.###  ",
+      "#........#.......#....#...## ",
+      "#........#.......#....#....# ",
+      "#........###d#######d##....##",
+      "#........d.......d....d.....#",
+      "#........###d#######d##....##",
+      "#........#.......#....#....# ",
+      "#........#.......#....#...## ",
+      "#........#.......#....#.###  ",
+      "#........#.......#....###    ",
+      "#######################      "
+     ],
+     "level": 4,
+     "wall_h": 3.4,
+     "floor": "floorboard",
+     "name": {"ko": "기운 선실", "en": "The Tilted Cabins"},
+     "props": [
+      ["bunk_bed", "messy", 10, 1],
+      ["bunk_bed", "made", 13, 1],
+      ["bunk_bed", "messy", 16, 1],
+      ["chest", "empty", 11, 4],
+      ["table", "toppled", 11, 10],
+      ["stool", "toppled", 13, 9, "walk"],
+      ["dishes", "dirty", 14, 10, "walk"],
+      ["cooking_pot", "cold", 16, 9],
+      ["storage_jar", "crock", 16, 11],
+      ["bookshelf", "half", 19, 1],
+      ["desk", "cluttered", 20, 2],
+      ["armchair", "worn", 20, 3],
+      ["dresser", "open", 18, 10],
+      ["armor_stand", "fallen", 20, 10],
+      ["blanket", "crumpled", 19, 9, "walk"],
+      ["candles", "stubs", 10, 6, "walk"],
+      ["item_map", "unrolled", 5, 8, "walk"],
+      ["scrolls", "open", 7, 4, "walk"],
+      ["great_mirror", "broken", 3, 10],
+      ["lectern", "open", 6, 2]
+     ],
+     "shape": {"type": "poly", "points": [[0.3, 0.23], [21.5, 0.23], [27.4, 3.6], [28.75, 6.5], [27.4, 9.4], [21.5, 12.77], [0.3, 12.77]]},
+     "zones": [{"id": "ship_cabins", "rect": [1, 1, 27, 11]}],
+     "light_sources": [
+      {"id": "table_glow", "cell": [5, 6], "bright": 3, "dim": 3},
+      {"id": "cab_hall", "cell": [13, 6], "bright": 1, "dim": 5},
+      {"id": "cab_bunk", "cell": [13, 3], "bright": 1, "dim": 4},
+      {"id": "cab_mess", "cell": [13, 9], "bright": 1, "dim": 4},
+      {"id": "cab_cap", "cell": [20, 3], "bright": 2, "dim": 3},
+      {"id": "cab_stern", "cell": [24, 6], "bright": 2, "dim": 4},
+      {"id": "cab_store", "cell": [20, 9], "bright": 1, "dim": 3}
+     ],
+     "movers": [{"id": "star_table", "kind": "orrery", "cell": [5, 6], "y": 1.7, "r": 1.7, "rpm": 3.0}],
+     "objects": [
+      {
+       "id": "hour_table",
+       "cell": [5, 6],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "pedestal.orb",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "별판을 내려온 하늘에 맞추기", "en": "Set the star table to the fallen sky"},
+        "art_off": "pedestal.orb",
+        "art_on": "pedestal.orb",
+        "links": [{"sequence": "sw_hour", "step": 1, "of": 4, "flag": "sw_loop_broken", "wrong": []}],
+        "requires": ["!sw_loop_broken"]
+       }
+      },
+      {
+       "id": "hour_heart",
+       "cell": [25, 6],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "valve_wheel.idle",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "심장 덮개 돌려 닫기", "en": "Turn the heart-cover shut"},
+        "art_off": "valve_wheel.idle",
+        "art_on": "valve_wheel.turned",
+        "links": [
+         {
+          "sequence": "sw_hour",
+          "step": 4,
+          "of": 4,
+          "flag": "sw_loop_broken",
+          "note": {"ko": "배가 처음으로 끝까지 떨어진다. 그리고 고요하다. 스무 해 만에 다음 순간이 온다", "en": "For the first time the ship falls all the way. Then there is quiet, and after twenty years the next moment comes"},
+          "wrong": []
+         }
+        ],
+        "requires": ["!sw_loop_broken"]
+       }
+      },
+      {
+       "id": "loop_cut",
+       "cell": [4, 4],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "stone_tablet.intact",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "고친 식을 별판에 새기기", "en": "Carve the corrected equation into the star table"},
+        "art_off": "stone_tablet.intact",
+        "art_on": "stone_tablet.glowing",
+        "links": [{"flag": "sw_loop_broken", "do": "on", "note": {"ko": "고리가 풀린다. 별판의 바늘이 스무 해 만에 앞으로 간다", "en": "The loop comes undone. After twenty years the needle on the star table moves forward"}}],
+        "requires": ["sw_loop_math", "!sw_loop_broken"],
+        "once": true
+       }
+      },
+      {
+       "cell": [18, 3],
+       "id": "captain_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"star_powder": 2, "gold": 95, "potion_of_superior_healing": 1}
+      }
+     ],
+     "examines": [
+      {
+       "id": "ship_log",
+       "cell": [20, 3],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 10,
+       "name": {"ko": "항해 일지", "en": "The Ship's Log"},
+       "success": {
+        "text": {
+         "ko": "마지막 쪽. 「하늘이 비틀렸다. 별판이 거짓말을 한다. 아인이 맞추겠다고 했으나 기다리지 못했다. 종도 없이 돛을 접었고, 갑판에서 셋이 날아갔다. 순서가 틀렸다. 모두 내 탓이다. 선장 오르마.」 같은 쪽이 스무 번쯤 겹쳐 적혀 있다.",
+         "en": "The last page. \"The sky has bent, and the star table lies. Ain asked for time to set it. I did not wait. We furled without ringing the bell and lost three from the deck. The order was wrong, and the fault is mine. Ormah, Captain.\" The same page has been written over itself some twenty times."
+        },
+        "unlock": ["sw_log_read"]
+       },
+       "fail": {
+        "text": {
+         "ko": "「별판을 맞출 때까지 기다리지 못했다. 종도 없이 돛을 접었고, 셋이 날아갔다. 순서가 틀렸다. 선장 오르마.」",
+         "en": "\"I did not wait for the star table to be set. We furled without ringing the bell, and three were lost. The order was wrong. Ormah, Captain.\""
+        }
+       }
+      },
+      {
+       "id": "crew_rules",
+       "cell": [11, 6],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 8,
+       "name": {"ko": "복도의 당직 수칙", "en": "The Watch Rules"},
+       "success": {
+        "text": {
+         "ko": "「하늘이 비틀리면: 하나, 별판부터. 어디로 떨어지는지 모르면 나머지는 소용없다. 둘, 종. 사람이 먼저 붙잡게. 셋, 돛. 넷, 심장은 맨 마지막에 덮는다.」 누가 밑에 적었다. 「외웠음. 진짜 외웠음. 피오.」",
+         "en": "\"If the sky bends: One, the star table. If you don't know where you're falling, nothing else helps. Two, the bell, so folk can grab hold. Three, the sail. Four, cover the heart, and always last.\" Someone has added beneath: \"Learned it. Really learned it. Pio.\""
+        },
+        "unlock": ["sw_order_known"]
+       },
+       "fail": {
+        "text": {
+         "ko": "「하나, 별판. 둘, 종. 셋, 돛. 넷, 심장은 맨 마지막에.」 밑에 낙서. 「외웠음. 피오.」",
+         "en": "\"One, the star table. Two, the bell. Three, the sail. Four, the heart, always last.\" Beneath it someone scrawled: \"Learned it. Pio.\""
+        }
+       }
+      },
+      {
+       "id": "star_math",
+       "cell": [7, 6],
+       "ability": "int",
+       "skill": "arcana",
+       "dc": 17,
+       "name": {"ko": "별판의 셈", "en": "The Star Table's Reckoning"},
+       "success": {
+        "text": {
+         "ko": "바늘이 한 시간을 가고 되돌아온다. 식 한 줄이 틀렸다. 해가 움직인다고 가정했다. 스무 해 전 이 하늘에서는 그 가정이 처음으로 깨졌다. 한 줄만 고치면 고리가 풀린다. 옆의 빈 석판에 새기면 된다.",
+         "en": "The needle runs one hour and springs back. One line of the equation is wrong. It assumes the sun moves. Twenty years ago, in this sky, that stopped being safe to assume. Correct that line and the loop will come undone. The blank tablet beside the table is where it belongs."
+        },
+        "unlock": ["sw_loop_math"]
+       },
+       "fail": {"text": {"ko": "바늘이 한 시간을 가고 되돌아온다. 식 어딘가가 틀렸다는 것까지는 알겠다.", "en": "The needle runs one hour and springs back. Something in the equation is wrong. That much is clear."}}
+      }
+     ]
+    },
+    {
+     "rows": [
+      "#######################      ",
+      "#.....................###    ",
+      "#.......................###  ",
+      "#.........................## ",
+      "#..........................# ",
+      "#..........................##",
+      "#...........................#",
+      "#..........................##",
+      "#..........................# ",
+      "#.........................## ",
+      "#.......................###  ",
+      "#.....................###    ",
+      "#######################      "
+     ],
+     "level": 4,
+     "wall_h": 1.0,
+     "floor": "floorboard",
+     "name": {"ko": "기운 갑판", "en": "The Tilted Deck"},
+     "props": [],
+     "shape": {"type": "poly", "points": [[0.3, 0.23], [21.5, 0.23], [27.4, 3.6], [28.75, 6.5], [27.4, 9.4], [21.5, 12.77], [0.3, 12.77]]},
+     "open": true,
+     "deck": {"kind": "planks", "tone": 0.9, "legs": 2.0},
+     "zones": [{"id": "ship_deck", "rect": [1, 1, 27, 11]}],
+     "flags": [{"rect": [0, 0, 29, 13], "flags": ["no_camp"]}],
+     "light_sources": [{"id": "deck_a", "cell": [6, 6], "bright": 3, "dim": 5}, {"id": "deck_b", "cell": [15, 6], "bright": 3, "dim": 5}, {"id": "deck_c", "cell": [24, 6], "bright": 3, "dim": 4}],
+     "objects": [
+      {
+       "id": "hour_bell",
+       "cell": [9, 3],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "temple_bell.rope",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "당직종 울리기", "en": "Ring the watch bell"},
+        "art_off": "temple_bell.rope",
+        "art_on": "temple_bell.rope",
+        "links": [{"sequence": "sw_hour", "step": 2, "of": 4, "flag": "sw_loop_broken", "wrong": []}],
+        "requires": ["!sw_loop_broken"]
+       }
+      },
+      {
+       "id": "hour_sail",
+       "cell": [15, 9],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "돛줄 감아 별돛 접기", "en": "Wind in the lines and furl the star-sail"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned",
+        "links": [{"sequence": "sw_hour", "step": 3, "of": 4, "flag": "sw_loop_broken", "wrong": []}],
+        "requires": ["!sw_loop_broken"]
+       }
+      }
+     ],
+     "examines": [
+      {
+       "id": "lost_three",
+       "cell": [13, 2],
+       "ability": "wis",
+       "skill": "perception",
+       "dc": 11,
+       "name": {"ko": "난간의 세 자리", "en": "Three Places at the Rail"},
+       "success": {
+        "text": {
+         "ko": "난간이 세 군데 바깥으로 휘었다. 손자국 셋. 한 시간마다 손자국이 생기고, 한 시간마다 하나씩 놓친다. 종이 먼저 울렸다면 붙잡았을 것이다.",
+         "en": "The rail is bent outward in three places, a handprint at each. Every hour the prints appear, and every hour, one after another, they let go. If the bell had rung first they would have held on."
+        }
+       },
+       "fail": {"text": {"ko": "난간이 세 군데 바깥으로 휘었다. 손자국이 하나씩 있다.", "en": "The rail is bent outward in three places, a handprint at each."}}
+      }
+     ]
+    }
+   ],
+   "shape": {"type": "poly", "points": [[0.3, 0.23], [21.5, 0.23], [27.4, 3.6], [28.75, 6.5], [27.4, 9.4], [21.5, 12.77], [0.3, 12.77]]},
+   "links": [{"a": [1, 7, 10], "b": [2, 7, 10], "kind": "ladder", "name": {"ko": "갑판으로 오르기", "en": "Climb to the deck"}, "name_b": {"ko": "선실로 내려가기", "en": "Climb down to the cabins"}}]
+  },
+  {
+   "id": "prow",
+   "note_ko": "부러진 뱃머리 — 안쪽 상자·배 이름",
+   "at": [5, 22],
+   "base": 2,
+   "style": "shed",
+   "material": "wood",
+   "roof": {"type": "deck"},
+   "storeys": [
+    {
+     "rows": ["     ######", "   ###....#", "  ##......#", " ##.......#", " #........#", " ##.......#", "  ##......#", "   ###....#", "     ##..##"],
+     "level": 1,
+     "wall_h": 3.4,
+     "floor": "floorboard",
+     "name": {"ko": "부러진 뱃머리", "en": "The Broken Prow"},
+     "props": [
+      ["statue", "broken", 2, 4],
+      ["debris_wood", "planks", 7, 5, "walk"],
+      ["crate", "broken", 8, 2, "walk"],
+      ["rope_coil", "single", 9, 6],
+      ["bedroll", "out", 6, 3, "walk"],
+      ["candles", "stubs", 5, 5, "walk"]
+     ],
+     "shape": {"type": "poly", "points": [[10.77, 0.4], [10.77, 8.6], [5.0, 8.6], [0.4, 4.5], [5.0, 0.4]]},
+     "zones": [{"id": "broken_prow", "rect": [1, 1, 9, 7]}],
+     "light_sources": [{"id": "prow_glim", "cell": [6, 4], "bright": 2, "dim": 4}],
+     "objects": [
+      {
+       "cell": [9, 1],
+       "id": "prow_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"star_powder": 2, "gold": 70, "potion_of_greater_healing": 2}
+      }
+     ],
+     "examines": [
+      {
+       "id": "figurehead",
+       "cell": [4, 4],
+       "ability": "int",
+       "skill": "history",
+       "dc": 11,
+       "name": {"ko": "뱃머리 조각", "en": "The Figurehead"},
+       "success": {
+        "text": {
+         "ko": "눈을 가린 사람이 두 팔을 벌린 모양이다. 밑판에 배 이름과 뜻이 있다. 「<대답하는 이>. 하늘이 부르면 간다.」 스무 해 전에 이 하늘이 불렀다. 배 한 척이 대답했다.",
+         "en": "A blindfolded figure with arms spread wide. The ship's name and motto are on the plate below. \"The Answerer. When the sky calls, we go.\" Twenty years ago this sky called, and one ship answered."
+        }
+       },
+       "fail": {"text": {"ko": "눈을 가린 사람이 두 팔을 벌리고 있다. 밑판에 배 이름이 있다. 「<대답하는 이>」.", "en": "A blindfolded figure with arms spread wide. The plate bears the ship's name: \"The Answerer.\""}}
+      }
+     ]
+    }
+   ],
+   "shape": {"type": "poly", "points": [[10.77, 0.4], [10.77, 8.6], [5.0, 8.6], [0.4, 4.5], [5.0, 0.4]]}
+  }
+ ],
+ "source": "original"
+}

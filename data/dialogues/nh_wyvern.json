@@ -1,0 +1,17 @@
+{
+ "schema": "dialogue_v1",
+ "id": "nh_wyvern",
+ "note_ko": "알을 돌려주면 떠난다(게르트에게 알 이야기를 했으면 판정 없이). 아니면 낭떠러지 위의 싸움.",
+ "speaker": {"ko": "벼랑의 푸른 어미", "en": "The Blue Mother of the Cliff"},
+ "attitude": "hostile",
+ "start": "greet",
+ "on_enter": {"map": "noonhold", "zone": "wyvern_nest", "npc": "wyvern_mother", "requires": ["!nh_wyvern_slain", "!nh_wyvern_left"]},
+ "after": [{"who": "orso", "text": {"ko": "「봤어? 대답했어. 껍데기 안에서.」", "en": "\"Did you hear it? It answered. From inside the shell.\""}, "requires": ["nh_wyvern_left"]}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "날개가 해를 가린다. 와이번이 빈 알자리를 감싸고 앉아 있다. 배에 부러진 화살대가 박혔다. 머리를 낮춘다. 아직 뛰어들지는 않는다.", "en": "Wings cover the sun. The wyvern is curled around an empty hollow in the nest, a broken arrow shaft in the belly. The head goes low. She has not lunged yet."}, "options": [{"text": {"ko": "(알을 꺼내 바닥에 내려놓고 물러선다)", "en": "(Set the egg on the ground and back away)"}, "requires": ["nh_has_egg"], "check": {"ability": "wis", "skill": "animal_handling", "dc": 11}, "success": "calm", "fail": "startle"}, {"text": {"ko": "(알을 앞으로 든 채 눈을 맞추지 않는다)", "en": "(Hold the egg out and keep your eyes down)"}, "requires": ["nh_has_egg", "nh_egg_known"], "goto": "calm"}, {"text": {"ko": "무기를 든다.", "en": "Raise your weapon."}, "goto": "fight"}]},
+  {"id": "startle", "text": {"ko": "알이 돌에 부딪쳐 소리를 낸다. 어미의 눈이 뒤집힌다. 알을 뒷발로 채어 등 뒤에 놓고, 당신에게 온다.", "en": "The egg clicks against stone. The mother's eyes go white. She hooks it behind her with one claw and comes for you."}, "effects": [{"type": "end"}], "end": true},
+  {"id": "calm", "text": {"ko": "와이번이 알 냄새를 맡는다. 오래 맡는다. 그러다 목 안쪽에서 낮은 소리를 낸다. 알 속에서 같은 소리가 대답한다. 어미는 알을 발에 쥐고, 벼랑 끝으로 걸어가, 뛴다. 둥지에는 빠진 앞니 하나가 남았다.", "en": "The wyvern smells the egg. She smells it for a long time. Then a low sound starts deep in her throat, and from inside the shell the same sound answers. She takes the egg in one claw, walks to the edge and jumps. A single shed fang is left in the nest."}, "options": [{"text": {"ko": "앞니를 집는다.", "en": "Pick up the fang."}, "effects": [{"type": "pacify", "faction": "nh_wyvern"}, {"type": "set_flag", "flag": "nh_wyvern_left"}, {"type": "give_item", "item": "wing_charm"}, {"type": "xp", "add": 110}, {"type": "end"}]}]},
+  {"id": "fight", "text": {"ko": "와이번이 날개를 편다. 자갈이 벼랑 아래로 굴러 떨어진다. 떨어지는 소리가 오래 들리지 않는다.", "en": "The wyvern spreads her wings. Pebbles skitter off the edge, and it is a long time before you hear them land."}, "effects": [{"type": "end"}], "end": true}
+ ],
+ "source": "original"
+}

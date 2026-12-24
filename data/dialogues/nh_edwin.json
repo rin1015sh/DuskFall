@@ -1,0 +1,15 @@
+{
+ "schema": "dialogue_v1",
+ "id": "nh_edwin",
+ "note_ko": "지하에 갇힌 옛 원장. 하룬의 사정과 거울 둘을 알려 준다.",
+ "speaker": {"ko": "옛 원장 에드빈", "en": "Edwin, the Old Abbot"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "늙은 수사가 촛토막 하나를 켜 놓고 벽에 비친 제 그림자를 보고 있다. 「이리 오게. 앉아. 여기가 이 집에서 그늘이 드는 마지막 방이야.」", "en": "An old monk has a candle stub burning and is looking at his own shadow on the wall. \"Come in. Sit. This is the last room in the house with any shade.\""}, "options": [{"text": {"ko": "「왜 갇히셨습니까?」", "en": "\"Why are you locked in here?\""}, "goto": "why"}, {"text": {"ko": "「하룬 원장은 어떤 사람입니까?」", "en": "\"What is Abbot Harun like?\""}, "goto": "harun"}]},
+  {"id": "why", "text": {"ko": "「해가 흔들린 밤에 거울에 담요를 덮었어. 그냥 추워 보여서. 하룬이 울더군. 브란을 죽이는 거라고.」 에드빈이 촛농을 떼어 낸다. 「브란은 농사꾼 신이야. 일 끝나면 밥 먹고 자라는 신이지. 하루가 안 끝나면 그 양반이 제일 힘들어.」", "en": "\"The night the sun shook, I put a blanket over the mirror. It just looked cold. Harun wept. He said I was killing Bran.\" Edwin picks at the wax. \"Bran's a farmer's god. Work, supper, bed. If the day never ends, he's the one who suffers most.\""}, "options": [{"text": {"ko": "「하룬 원장은 어떤 사람입니까?」", "en": "\"What is Abbot Harun like?\""}, "goto": "harun"}]},
+  {"id": "harun", "text": {"ko": "「황혼 때 애들을 잃었어. 밭에 있다가. 저녁 먹으러 들어오라고 부른 참이었지. 저녁이라는 말을 그 뒤로 안 써.」 한참 있다가 말한다. 「나쁜 사람이면 쉬웠을 텐데. 그 방 거울 둘을 벽으로 돌려 놓게. 빛이 줄면 말이 들릴지도 몰라.」", "en": "\"He lost his children at the dusk. They were out in the field, and he'd just called them in for supper. He's never said the word evening since.\" A long pause. \"It'd be easier if he were wicked. There are two mirrors in that room. Turn them to the wall. With less light, he might hear you.\""}, "options": [{"text": {"ko": "「나가시지요.」", "en": "\"Come out of here.\""}, "goto": "free"}, {"text": {"ko": "「조금 더 계십시오.」", "en": "\"Stay a little longer.\""}, "effects": [{"type": "end"}]}]},
+  {"id": "free", "text": {"ko": "「거울 앞에서 기다리지. 그 사람이 조용해지면.」 에드빈이 초를 불어 끄고, 남은 토막을 소매에 넣는다.", "en": "\"I'll wait by the mirror. Once he's quiet.\" Edwin blows out the candle and puts the stub in his sleeve."}, "options": [{"text": {"ko": "「정오의 방에서 뵙겠습니다.」", "en": "\"We'll see you in the Noon Chamber.\""}, "effects": [{"type": "set_flag", "flag": "nh_edwin_free"}, {"type": "set_flag", "flag": "nh_brand_truth"}, {"type": "xp", "add": 45}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

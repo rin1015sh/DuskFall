@@ -1,0 +1,7 @@
+{
+ "schema": "shop_v1",
+ "note_ko": "순례자 처마 가게",
+ "shops": [
+  {"id": "shop_eaves", "name": {"ko": "처마 밑 보따리", "en": "The Bundle Under the Eaves"}, "source": "original", "stock": [{"item": "potion_of_healing", "count": 3}, {"item": "noon_salve", "count": 1}, {"item": "white_bread", "count": 4}, {"item": "supply_pack", "count": 1}, {"item": "antidote", "count": 2}, {"item": "ash_glass_beads", "count": 1}, {"item": "oil_flask", "count": 2}], "gold": 280, "magic": {"count": 3, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"]}}}
+ ]
+}

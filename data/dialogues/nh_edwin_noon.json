@@ -1,0 +1,15 @@
+{
+ "schema": "dialogue_v1",
+ "id": "nh_edwin_noon",
+ "note_ko": "두 원장의 끝 — 거울을 덮거나(수도원에 저녁) 깨뜨린다(수도원이 빈다).",
+ "speaker": {"ko": "옛 원장 에드빈", "en": "Edwin, the Old Abbot"},
+ "attitude": "friendly",
+ "start": "greet",
+ "after": [{"who": "bruna", "text": {"ko": "「저 종, 음이 틀렸어요. …고치지 마요. 저게 맞아요.」", "en": "\"That bell's out of tune. ...Don't fix it. It's right the way it is.\""}, "requires": ["nh_mirrors_dark"]}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "에드빈이 큰 거울 앞에 서 있다. 팔에 담요를 걸쳤다. 「덮으면 저녁이 와. 이 집 애들은 겁을 낼 거야. 나도 좀 무섭고. 깨면 다시는 켤 수 없지. 켤 마음도 없어지고. 나는 늙어서 어느 쪽이 나은지 모르겠네.」", "en": "Edwin stands before the great mirror with a blanket over his arm. \"If I cover it, evening comes. The boys will be frightened. So am I, a little. If you break it, no one can ever light it again, or want to. I'm too old to know which is better.\""}, "options": [{"text": {"ko": "담요를 같이 덮는다. 수도원은 에드빈에게 맡긴다.", "en": "Help him with the blanket. Leave the monastery to Edwin."}, "goto": "cover"}, {"text": {"ko": "거울을 깨뜨린다. 다음 하룬이 켜지 못하게.", "en": "Break the mirror, so the next Harun can't light it."}, "goto": "smash"}, {"text": {"ko": "좀 더 생각한다.", "en": "Think it over."}, "effects": [{"type": "end"}]}]},
+  {"id": "cover", "text": {"ko": "담요가 거울을 덮는다. 창이 붉어진다. 아래층에서 누가 비명을 지르다 만다. 에드빈은 종 방망이를 찾아 들고, 녹슨 밥 종을 친다. 세 번. 그러고는 방망이를 당신에게 준다. 「나는 숟가락으로 쳐도 돼.」", "en": "The blanket goes over the mirror and the windows turn red. Someone downstairs starts to scream, then doesn't. Edwin finds the striker and rings the rusted supper bell three times. Then the striker is held out to you. \"I can use a spoon.\""}, "options": [{"text": {"ko": "받아 든다.", "en": "Take it."}, "effects": [{"type": "set_flag", "flag": "nh_mirrors_dark"}, {"type": "give_item", "item": "supper_mace"}, {"type": "xp", "add": 75}, {"type": "end"}]}]},
+  {"id": "smash", "text": {"ko": "유리가 아니라 물이 깨지는 소리가 난다. 빛이 바닥에 쏟아졌다가 스민다. 수사들이 하나씩 올라와 맨 벽을 본다. 그날로 짐을 싼다. 유니가 셌다던 이름만 돌판에 새겨 두고 간다. 에드빈은 맨 나중에 내려간다. 담요를 두르고.", "en": "It doesn't sound like glass. It sounds like water breaking. The light spills across the floor and soaks away. One by one the monks come up and look at the bare wall. They pack that same day, leaving nothing but the names carved into the slab. Edwin is the last one down, with the blanket around his shoulders."}, "options": [{"text": {"ko": "조각 하나를 집는다.", "en": "Pick up a shard."}, "effects": [{"type": "set_flag", "flag": "nh_mirror_broken"}, {"type": "give_item", "item": "shard_of_noon"}, {"type": "xp", "add": 75}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

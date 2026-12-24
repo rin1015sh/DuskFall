@@ -15,6 +15,8 @@
     {"id": "calledan", "level": 9, "floor": 8, "xp_rate": 2.0, "source": "original"},
     {"id": "gnomon", "level": 10, "floor": 9, "xp_rate": 5.0, "source": "original"},
     {"id": "drowned_bells", "level": 3, "floor": 3, "xp_rate": 1.0, "source": "original"},
-    {"id": "greyear_warren", "level": 7, "floor": 7, "xp_rate": 0.7, "source": "original"}
+    {"id": "greyear_warren", "level": 7, "floor": 7, "xp_rate": 0.7, "source": "original"},
+    {"id": "noonhold", "level": 4, "floor": 4, "xp_rate": 0.9, "source": "original"},
+    {"id": "starwreck", "level": 8, "floor": 7, "xp_rate": 0.8, "source": "original"}
   ]
 }

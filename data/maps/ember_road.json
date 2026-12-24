@@ -309,7 +309,8 @@
   {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[17, 19], [20, 19], [20, 21], [17, 21]], "flags": ["impassable"], "remove": true},
   {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[130, 17], [131, 17], [131, 19], [130, 19]], "flags": ["impassable"], "remove": true},
   {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[46, 12], [49, 12], [49, 14], [46, 14]], "flags": ["impassable"], "remove": true},
-  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[156, 14], [157, 14], [157, 16], [156, 16]], "flags": ["impassable"], "remove": true}
+  {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[156, 14], [157, 14], [157, 16], [156, 16]], "flags": ["impassable"], "remove": true},
+  {"type": "path", "note_ko": "[천 계단] 수도원 가는 옛 돌길", "points": [[61, 19], [58.5, 15], [57, 9], [57, 0.5]], "width": 2.2, "material": "stone", "floor": "floor_cobble"}
  ],
  "spawns": [
   {"id": "fighter", "cell": [5, 75]},
@@ -347,20 +348,25 @@
   {"id": "den_alpha", "cell": [12, 24], "monster": "dire_wolf", "facing": [0, 1], "faction": "den_wolves"},
   {"id": "den_wolf_a", "cell": [8, 29], "monster": "wolf", "faction": "den_wolves"},
   {"id": "den_wolf_b", "cell": [17, 27], "monster": "wolf", "faction": "den_wolves"},
-  {"id": "den_wolf_c", "cell": [11, 33], "monster": "wolf", "faction": "den_wolves"}
+  {"id": "den_wolf_c", "cell": [11, 33], "monster": "wolf", "faction": "den_wolves"},
+  {"id": "noonhold_entry", "cell": [57, 4]}
  ],
  "waypoints": [
   {"id": "hill_foot", "cell": [8, 72], "name": {"ko": "언덕길 들머리", "en": "Hill Road Foot"}},
   {"id": "pass_south", "cell": [26, 57], "name": {"ko": "협로 남쪽", "en": "Below the Pass"}},
   {"id": "wreck_lane", "cell": [56, 24], "name": {"ko": "불탄 마차 앞", "en": "By the Burned Wagons"}},
-  {"id": "march_gate", "cell": [72, 11], "name": {"ko": "바르탄 쪽 고갯마루", "en": "Crest toward Vartan"}}
+  {"id": "march_gate", "cell": [72, 11], "name": {"ko": "바르탄 쪽 고갯마루", "en": "Crest toward Vartan"}},
+  {"id": "thousand_steps", "cell": [57, 7], "name": {"ko": "천 계단 어귀", "en": "The Thousand Steps"}}
  ],
  "transitions": [
   {"cell": [2, 76], "to": "ashbrook_vale", "spawn": "ember_road_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}},
   {"cell": [3, 78], "to": "ashbrook_vale", "spawn": "ember_road_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}},
   {"cell": [78, 6], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
   {"cell": [78, 7], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
-  {"cell": [78, 8], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}}
+  {"cell": [78, 8], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
+  {"cell": [56, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
+  {"cell": [57, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
+  {"cell": [58, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}}
  ],
  "source": "original",
  "art": {
@@ -887,7 +893,8 @@
     }
    },
    "fail": {"text": {"ko": "밧줄 두 가닥이 마차를 붙들고 있다. 십오 년을 버텼다.", "en": "Two ropes hold the wagon. They have held it for fifteen years."}}
-  }
+  },
+  {"id": "noon_milestone", "cell": [59, 12], "ability": "int", "skill": "religion", "dc": 9, "name": {"ko": "해를 새긴 이정표", "en": "A Milestone Carved with a Sun"}, "success": {"text": {"ko": "「한낮 수도원 — 천 계단. 브란의 집에는 저녁이 없다.」 새로 판 글이 밑에 있다. 「손등에 표식 든 이는 올라오라. 정오가 태워 준다.」 그 밑에 숯으로 쓴 서툰 글씨. 「내려온 사람 못 봄.」", "en": "\"Noonhold. A thousand steps. In Bran's house there is no evening.\" Fresh letters are cut beneath: \"You who bear the mark on your hand, come up. Noon will burn it away.\" Under that, someone has scrawled in charcoal: \"Never seen one come down.\""}, "unlock": ["nh_heard_road"]}, "fail": {"text": {"ko": "「한낮 수도원 — 천 계단. 손등에 표식 든 이는 올라오라. 정오가 태워 준다.」", "en": "\"Noonhold. A thousand steps. You who bear the mark on your hand, come up. Noon will burn it away.\""}}}
  ],
  "discoveries": [
   {"zone": "ambush", "size": "medium", "name": {"ko": "바위 협로", "en": "The Rock Pass"}},

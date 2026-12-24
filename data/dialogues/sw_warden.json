@@ -1,0 +1,17 @@
+{
+ "schema": "dialogue_v1",
+ "id": "sw_warden",
+ "note_ko": "우두머리. 암호(아인)·속임수로 물러나거나 싸움. 기둥 둘 = 비전 14.",
+ "speaker": {"ko": "별심장 파수", "en": "Warden of the Starheart"},
+ "attitude": "hostile",
+ "start": "greet",
+ "starts": [{"requires": ["sw_warden_stood"], "node": "idle"}],
+ "on_enter": {"map": "starwreck", "zone": "heart_hold", "npc": "heart_warden", "requires": ["!sw_warden_stood", "!sw_warden_down"]},
+ "nodes": [
+  {"id": "greet", "text": {"ko": "쇠로 된 거인이 푸른 구슬 앞에 서 있다. 가슴에서 녹슨 목소리가 나온다. 「심장실. 승무원만. 암호.」", "en": "An iron giant stands before the blue orb. A rusted voice grinds out of its chest. \"Heart room. Crew only. Watchword.\""}, "options": [{"text": {"ko": "「하늘이 부르면, 우리가 간다.」", "en": "\"When the sky calls, we go.\""}, "requires": ["sw_watchword"], "goto": "stand"}, {"text": {"ko": "(기만) 「암호는 오늘 바뀌었다. 확인해 봐.」", "en": "(Deception) \"The watchword changed today. Check your orders.\""}, "check": {"ability": "cha", "skill": "deception", "dc": 18}, "success": "stand", "fail": "fight"}, {"text": {"ko": "물러난다.", "en": "Step back."}, "effects": [{"type": "end"}]}, {"text": {"ko": "「비켜라.」", "en": "\"Stand aside.\""}, "goto": "fight"}]},
+  {"id": "stand", "text": {"ko": "눈의 빛이 두 번 깜박인다. 「승무원 확인. 스무 해. 늦은 교대.」 거인이 무릎을 꿇고 팔을 내린다. 한쪽 팔이 어깨에서 떨어져 바닥에 꽂힌다. 스무 해를 버틴 이음매다. 날처럼 갈려 있다.", "en": "The light in its eyes blinks twice. \"Crew confirmed. Twenty years. Relief is late.\" The giant kneels and lowers its arms. One comes away at the shoulder and stands upright in the floor. Twenty years of strain have ground its edge as keen as a blade."}, "options": [{"text": {"ko": "별쇠를 뽑아 든다.", "en": "Pull the star-iron free."}, "effects": [{"type": "pacify", "faction": "sw_heart"}, {"type": "set_flag", "flag": "sw_warden_stood"}, {"type": "give_item", "item": "star_iron_blade"}, {"type": "xp", "add": 150}, {"type": "end"}]}]},
+  {"id": "idle", "text": {"ko": "거인은 무릎을 꿇은 채다. 남은 팔이 구슬을 가리듯 떠 있다. 「교대. 확인. 쉬어.」 자기에게 하는 말인 것 같다.", "en": "The giant is still kneeling, its remaining arm held before the orb as if to shade it. \"Relief. Confirmed. At ease.\" It seems to be talking to itself."}, "options": [{"text": {"ko": "지나간다.", "en": "Walk past."}, "effects": [{"type": "end"}]}]},
+  {"id": "fight", "text": {"ko": "「침입자. 심장을 지킨다. 심장을 지킨다. 심장을.」 기둥 둘이 밝아진다.", "en": "\"Intruder. Guard the heart. Guard the heart. Guard the.\" Two pillars blaze with light."}, "effects": [{"type": "hostile", "faction": "sw_heart"}, {"type": "end"}], "end": true}
+ ],
+ "source": "original"
+}

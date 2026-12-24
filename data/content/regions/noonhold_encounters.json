@@ -1,0 +1,11 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "한낮 수도원 조우 보탬",
+ "encounters": [
+  {"id": "nh_gorge", "map": "noonhold", "zone": "dry_gorge", "source": "original", "waves": [{"round": 3, "min": "hard", "sign": {"ko": "위쪽 구멍에서 재가 쏟아진다", "en": "Ash pours from the hole above"}, "text": {"ko": "쏟아진 재가 일어선다", "en": "The fallen ash gets to its feet"}, "foes": [{"monster": "ash_pilgrim", "cell": [12, 59]}]}]},
+  {"id": "nh_cellar", "map": "noonhold", "zone": "ash_cellar", "source": "original"},
+  {"id": "nh_nest", "map": "noonhold", "zone": "wyvern_nest", "source": "original"},
+  {"id": "nh_bait", "map": "noonhold", "zone": "bait_shelf", "source": "original"},
+  {"id": "nh_noon", "map": "noonhold", "zone": "noon_room", "source": "original"}
+ ]
+}

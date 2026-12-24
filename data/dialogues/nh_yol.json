@@ -1,0 +1,18 @@
+{
+ "schema": "dialogue_v1",
+ "id": "nh_yol",
+ "note_ko": "스스로 타러 온 사람. 헤스타의 샌들, 증거, 설득 가운데 하나로 마음을 돌린다. 하룬과 손잡으면 정오에 든다(nh_yol_burned).",
+ "speaker": {"ko": "욜 하른", "en": "Yol Harn"},
+ "attitude": "indifferent",
+ "start": "greet",
+ "starts": [{"requires": ["nh_yol_free"], "node": "home"}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "남자는 벽을 보고 앉아 있다. 손등이 헐었다. 「난 갇힌 게 아니오. 차례를 기다리는 거요. 내일 정오라오. 여긴 늘 정오지만.」", "en": "The man sits facing the wall. The back of his hand is raw. \"I'm not locked in. I'm waiting my turn. Tomorrow at noon, they said. Though it's always noon here.\""}, "options": [{"text": {"ko": "「헤스타가 샌들을 깁고 있습니다. 두 켤레요.」", "en": "\"Hesta is mending sandals. Two pairs.\""}, "requires": ["nh_hesta_met"], "goto": "hesta"}, {"text": {"ko": "「명부에 나간 사람이 없습니다. 재 속에 단추가 있었고요.」", "en": "\"No one in the register ever left. There were buttons in the ash.\""}, "requires": ["nh_register", "nh_ash_seen"], "goto": "proof"}, {"text": {"ko": "「거기서 나온 사람은 없습니다. 같이 내려가지요.」", "en": "\"No one has come out of there. Come down with us.\""}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "proof", "fail": "no"}, {"text": {"ko": "「원장은 이제 없습니다. 차례도 없고요.」", "en": "\"The abbot is gone. There are no more turns.\""}, "requires": ["nh_harun_down"], "goto": "proof"}, {"text": {"ko": "「그대 뜻대로 하시오.」", "en": "\"As you wish.\""}, "goto": "leave"}]},
+  {"id": "hesta", "text": {"ko": "욜이 처음으로 고개를 돌린다. 「…끈은 달았소?」 대답을 듣고 고개를 끄덕인다. 「그 사람은 끈을 맨 나중에 달아. 내가 온 다음에 길이를 재려고.」 그가 일어선다. 무릎이 한 번에 펴지지 않는다.", "en": "For the first time Yol turns his head. \"...Did she put the straps on?\" He nods at the answer. \"She always leaves them for last. So she can measure when I'm there.\" He gets up. It takes his knees two tries."}, "options": [{"text": {"ko": "「지하의 재 구멍으로 나가면 됩니다.」", "en": "\"There's an ash chute in the cellar. Go out that way.\""}, "effects": [{"type": "set_flag", "flag": "nh_yol_free"}, {"type": "set_flag", "flag": "nh_yol_met"}, {"type": "xp", "add": 60}, {"type": "end"}]}]},
+  {"id": "proof", "text": {"ko": "욜은 오래 제 손등을 본다. 「나 하나 타는 건 괜찮다고 생각했소. 이게 없어지기만 하면. 그런데 재를 그 사람이 받게 되겠군.」 그가 소매를 내린다. 「…내려가겠소.」", "en": "Yol looks at the back of his hand for a long time. \"I thought I didn't mind burning, as long as this was gone. But she'd be the one they'd hand the ash to.\" He pulls down his sleeve. \"...I'll go down.\""}, "options": [{"text": {"ko": "「지하의 재 구멍으로 나가면 됩니다.」", "en": "\"There's an ash chute in the cellar. Go out that way.\""}, "effects": [{"type": "set_flag", "flag": "nh_yol_free"}, {"type": "set_flag", "flag": "nh_yol_met"}, {"type": "xp", "add": 60}, {"type": "end"}]}]},
+  {"id": "no", "text": {"ko": "「나온 사람이 없는 건, 다 나아서 갔기 때문이오.」 그는 다시 벽을 본다.", "en": "\"No one comes out because they're cured, and gone.\" He goes back to the wall."}, "effects": [{"type": "set_flag", "flag": "nh_yol_met"}, {"type": "end"}], "end": true},
+  {"id": "leave", "text": {"ko": "「고맙소. 그 말을 해 준 사람은 처음이오.」 고맙다는 얼굴이 아니다.", "en": "\"Thank you. You're the first to say so.\" He doesn't look thankful."}, "effects": [{"type": "set_flag", "flag": "nh_yol_met"}, {"type": "end"}], "end": true},
+  {"id": "home", "text": {"ko": "「손은 그대로요.」 욜이 손등을 펴 보인다. 「이 사람이 이쪽 손을 잡고 자오. 바꿔 달라고 했더니 싫다는구려.」", "en": "\"The hand's the same.\" Yol holds it out. \"She sleeps holding this one. I asked her to take the other, and she said no.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}
