@@ -131,6 +131,10 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	world["collapses"] = RulesDB.get_entry("map", map_id).get("collapses", []).duplicate(true)  # 무너지는 바닥(contraptions.gd)
 	world["arenas"] = RulesDB.get_entry("map", map_id).get("arenas", []).duplicate(true)  # 보스 싸움터 장치(arena.gd)
 	world["zone_rewards"] = loaded.get("zone_rewards", {})
+	var by_id := {}
+	for c: Node in party + others + held_off:
+		by_id[str(c.name)] = c
+	load("res://scripts/rules/encounters.gd").stock(map_id, by_id)  # 전리품(encounters.json)
 	world["area_level"] = int(loaded.get("area_level", 1))
 	world["discoveries"] = loaded.get("discoveries", [])
 	world["map_id"] = map_id

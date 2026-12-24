@@ -4,7 +4,7 @@ extends RefCounted
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Settings := preload("res://scenes/ui/game_settings.gd")
-const DIFFS := ["normal", "hard"]
+const DIFFS := ["story", "normal", "hard"]
 
 
 static func style_button(b: Button) -> void:

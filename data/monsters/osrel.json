@@ -36,6 +36,19 @@
     "history": 6,
     "perception": 4
   },
+  "legendary": {"count": 1, "actions": ["arcane_burst", "arcane_burst_melee"]},
+  "traits": [
+    {
+      "id": "legendary_resistance",
+      "name": {
+        "ko": "전설적 저항",
+        "en": "Legendary Resistance"
+      },
+      "hook": "on_save_failed",
+      "script": "legendary_resistance",
+      "uses": 1
+    }
+  ],
   "actions": [
     {
       "id": "arcane_burst",

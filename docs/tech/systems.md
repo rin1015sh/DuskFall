@@ -164,3 +164,12 @@
 - 저장: `SpellRestore.snapshot/restore` — 다시 시전하지 않고 상태·수정치만 대상 모두에게 다시 건다(회복·피해·시전 훅 없음, 고른 갈래 유지). HP는 저장값. 맵 이동은 `pack/unpack`.
 - 주문이 지금 세계의 것인지는 `Spellcasting.in_world`(격자 노드)로 가른다 — 세계 사전을 `==`로 견주지 않는다.
 - 갈래: 주문 데이터 `variants{key, options}` → 시전자 `options["variant:<주문>"]` → 시전 opts. 화면은 `scenes/ui/spell_variant_row.gd`.
+
+## 난이도·조우 보탬(2026-12-24 — 계획과 측정 docs/DIFFICULTY.md)
+
+- `data/rules/difficulty.json` 세 단계를 `scripts/rules/difficulty.gd`가 읽는다. 적 몬스터 데이터의 **사본**(meta "monster")을 고치므로 살펴보기·명중 확률·AI가 같은 수를 본다.
+  사본에 "difficulty" 표시가 남아 두 번 걸리지 않는다. 저장한 적은 늘어난 최대 HP를 이미 갖고 있어 HP는 기본값일 때만 건다.
+- `data/content/encounters.json`(맵·전투 구역마다 하나): `waves` 증원, `elite` 정예 배율, `spoils` 전리품. 엔진은 `scripts/rules/encounters.gd`.
+  증원은 `EventBus.on_wave`(sign 예고 / text 등장)로 화면에 알린다. 한 번 온 것은 `world.waves_done`에 남고 저장된다.
+- 우두머리 전설적 행동: 몬스터 데이터 `legendary {count, actions}`, `scripts/rules/legendary.gd`가 TurnManager.end_turn에서 부른다.
+- AI 몰아치기·쓰러진 상대 노리기: `scripts/ai/tactics.gd` focus_bonus·finish_target — 값은 난이도 표.

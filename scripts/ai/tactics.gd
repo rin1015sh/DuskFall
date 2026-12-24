@@ -1,6 +1,6 @@
 extends RefCounted
 ## 전술 AI(구현 어려운 것 묶음 2): 단순 AI 앞에서 한 번 '좋은 수'를 찾아 쓴다. 규칙은 Combat·Physics·Spellcasting이 처리한다.
-##   1. 목표 고르기: 가깝고, HP 비율이 낮고, 집중 중인 시전자를 먼저(쓰러진 적은 노리지 않음 — 보통 난이도).
+##   1. 목표 고르기: 가깝고, HP 비율이 낮고, 집중 중인 시전자를 먼저(쓰러진 적은 어려움에서만 — finish_target).
 ##   2. 위험 지형 밀치기(파티 AI만 — 적은 밀치기를 쓰지 않음): 인접 적을 2단계 이상 낙하나 피해 표면으로 밀 수 있으면(성공 확률 35% 이상) 보너스 행동으로 민다.
 ##   3. 환경 해법(hazards.gd): 기름통·화약통·매단 짐(적 2명↑) · 쐐기(바위 길)·받침(무너짐 — 적 1명↑)을, 효과 칸에 적이 아닌 생물이 없으면 쏜다(몬스터도 원거리 행동으로).
 ##   4. 고지: 원거리 공격자는 이동력 안에서 2단계 이상 높고, 목표가 사거리·시야 안이며, 적과 붙지 않는 칸으로 먼저 간다.
@@ -12,6 +12,7 @@ const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const MF := preload("res://scripts/rules/monster_factory.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
+const Difficulty := preload("res://scripts/rules/difficulty.gd")
 const Hazards := preload("res://scripts/ai/hazards.gd")
 
 
@@ -23,12 +24,15 @@ static func pick_target(world: Dictionary, c: Node) -> Node:
 	var role := role_of(c, world)
 	var smart := intelligence_ok(c)
 	var pins := pinned_by(world, c)
+	var fin := finish_target(world, c)
+	if fin != null:
+		return fin
 	for o: Node in grid.creatures():
 		if o.dead or o.is_down() or not c.is_hostile_to(o) or o.has_flag("ethereal"):
 			continue
 		if load("res://scripts/rules/resolver.gd").can_attack(c, o) != "":
 			continue  # 매혹한 상대 등 공격할 수 없는 대상은 고르지 않는다
-		var s: float = role_score(world, c, o, role, smart) + ZoneEscape.out_of_leash(world, c, o)
+		var s: float = role_score(world, c, o, role, smart) - focus_bonus(world, c, o, smart) + ZoneEscape.out_of_leash(world, c, o)
 		if not grid.can_see(c, o):
 			s += 3.0
 		if not pins.is_empty() and grid.distance_between(c, o) > Combat.reach_of(c):
@@ -75,21 +79,50 @@ static func pinned_by(world: Dictionary, c: Node) -> Array:
 const ROLES := ["melee", "brute", "skirmisher", "assassin", "caster", "support", "defender"]
 
 
-## 역할: 데이터 ai.role. 옛 style(고블린 skirmisher)은 어려움 난이도에서만 역할로 읽는다(2026-12-05 사용자 결정 —
-## 보통에서 읽으면 1레벨 예시 전투 1이 승률 98 → 90%, 쓰러짐 4.1 → 7회). 난이도 = world.options.difficulty("normal"|"hard").
+## 역할: 데이터 ai.role. 옛 style(고블린 skirmisher)은 난이도의 roles가 켜졌을 때만 역할로 읽는다(2026-12-24 난이도 올리기 — 전에는 어려움만).
 static func role_of(c: Node, world: Dictionary = {}) -> String:
 	var m: Variant = c.get_meta("monster", null) if c.has_meta("monster") else null
 	if not (m is Dictionary):
 		return "melee"
 	var ai: Dictionary = (m as Dictionary).get("ai", {})
 	var r := str(ai.get("role", ""))
-	if r == "" and difficulty(world) == "hard":
+	if r == "" and bool(Difficulty.of(world)["roles"]):
 		r = str(ai.get("style", ""))
 	return r if r in ROLES else "melee"
 
 
-static func difficulty(world: Dictionary) -> String:
-	return str(world.get("options", {}).get("difficulty", "normal"))
+## 몰아치기(난이도 focus): 이번 라운드에 동료가 이미 때린 상대일수록 먼저(두 번까지). 지능이 낮은 짐승은 절반.
+static func focus_bonus(world: Dictionary, c: Node, o: Node, smart: bool) -> float:
+	if not c.has_meta("monster") or world.get("turns") == null:
+		return 0.0
+	var m: Dictionary = o.get_meta("focused", {})
+	if int(m.get("round", -1)) != int(world["turns"].round_number) or m.get("team", "") != c.team:
+		return 0.0
+	return float(Difficulty.of(world)["focus"]) * minf(float(m["n"]), 2.0) * (1.0 if smart else 0.5)
+
+
+## 몬스터가 이 상대를 때렸다(focus_bonus가 읽는다)
+static func mark_focus(world: Dictionary, c: Node, o: Node) -> void:
+	var r := int(world["turns"].round_number) if world.get("turns") != null else 0
+	var m: Dictionary = o.get_meta("focused", {})
+	var same: bool = int(m.get("round", -1)) == r and m.get("team", "") == c.team
+	o.set_meta("focused", {"round": r, "team": c.team, "n": (int(m["n"]) if same else 0) + 1})
+
+
+## 쓰러진 상대를 끝내려 드나(난이도 finish — BG3 Tactician): 닿는 곳에 쓰러진 이가 있고 닿는 곳에 선 적이 없을 때만.
+static func finish_target(world: Dictionary, c: Node) -> Node:
+	if not c.has_meta("monster") or c.team == "party" or not bool(Difficulty.of(world)["finish"]) or not intelligence_ok(c):
+		return null
+	var grid: Node = world["grid"]
+	var reach: int = MF.melee_reach(c)
+	var found: Node = null
+	for o: Node in grid.creatures():
+		if o.dead or not c.is_hostile_to(o) or grid.distance_between(c, o) > reach:
+			continue
+		if not o.is_down():
+			return null
+		found = o
+	return found
 
 
 static func intelligence_ok(c: Node) -> bool:

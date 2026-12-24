@@ -138,6 +138,11 @@
             "deferred"
           ]
         },
+        "desc": {
+          "$comment": "화면에 보일 설명(없으면 notes_ko를 다듬어 한국어로만 — note_text.gd)",
+          "type": "object",
+          "required": ["ko", "en"]
+        },
         "notes_ko": {
           "type": "string"
         },

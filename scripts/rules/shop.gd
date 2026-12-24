@@ -14,7 +14,6 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
 
 const BASE_MOD := 2.5
-const DIFFICULTY_MOD := {"normal": 0.0, "hard": -0.5}
 
 
 ## 아이템·무기·갑옷 데이터 어느 것이든(2026-12-11: 전에는 item 표만 봐서 무기·갑옷이 1gp였다)
@@ -131,7 +130,7 @@ static func price_mod(world: Dictionary, shop_id: String, c: Node = null) -> flo
 	if c != null:
 		p -= 0.1 * float(c.ability_mod("cha") + Resolver._skill_bonus(c, "persuasion"))
 		p -= 0.005 * clampf(float(world.get("shop_attitude", {}).get(shop_id, {}).get(String(c.name), 0)), 0.0, 100.0)
-	p -= float(DIFFICULTY_MOD.get(str(world.get("options", {}).get("difficulty", "normal")), 0.0))
+	p -= float(preload("res://scripts/rules/difficulty.gd").of(world)["shop"])
 	return maxf(1.0, p)
 
 

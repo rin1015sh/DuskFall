@@ -963,6 +963,7 @@
           "requires_cap": "disc_fangs_of_the_fire_snake",
           "icon": "statuses/blast_scorched.webp",
           "glyph": "burst",
+          "desc": {"ko": "기 1을 써서 3칸까지 닿는 비무장 공격을 하고 화염 1d10을 더한다. 이번 턴 근접 공격에 화염 1d4가 붙는다.", "en": "Spend 1 Ki: an unarmed strike that reaches 3 tiles and deals an extra 1d10 fire. Your melee attacks deal +1d4 fire this turn."},
           "notes_ko": "기 1: 비무장 공격(도달 3칸) + 1d10 화염, 이번 턴 근접 +1d4 화염.",
           "source": "original"
         },
@@ -1004,6 +1005,7 @@
           "requires_cap": "disc_fist_of_unbroken_air",
           "icon": "statuses/blast_scorched.webp",
           "glyph": "burst",
+          "desc": {"ko": "기 2를 써서 6칸 안의 상대를 친다. 근력 내성에 실패하면 타격 3d10을 입고 4칸 밀려나 넘어진다.", "en": "Spend 2 Ki: a creature within 6 tiles makes a Strength save. On a failure it takes 3d10 bludgeoning, is pushed 4 tiles and falls prone."},
           "notes_ko": "기 2: 6칸 근력 내성 3d10 + 4칸 밀기 + 넘어짐.",
           "source": "original"
         },
@@ -1105,6 +1107,7 @@
           "requires_cap": "disc_water_whip",
           "icon": "statuses/blast_scorched.webp",
           "glyph": "burst",
+          "desc": {"ko": "기 2를 써서 6칸 안의 상대를 친다. 민첩 내성에 실패하면 타격 3d10을 입고 끌려오거나 넘어진다.", "en": "Spend 2 Ki: a creature within 6 tiles makes a Dexterity save. On a failure it takes 3d10 bludgeoning and is pulled toward you or knocked prone."},
           "notes_ko": "기 2: 6칸 민첩 내성 3d10 + 끌어오기 또는 넘어뜨리기(설정).",
           "source": "original",
           "toggle": {

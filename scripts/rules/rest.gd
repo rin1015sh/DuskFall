@@ -11,7 +11,8 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
 
 const SHORT_RESTS := 2
-const LONG_REST_SUPPLIES := 40
+const LONG_REST_SUPPLIES := 40  # 보통 난이도 값 — 실제로는 난이도마다(Difficulty.supplies, 룰북 7단계 40·80)
+const Difficulty := preload("res://scripts/rules/difficulty.gd")
 const SHORT_REST_TURNS := 600  # 1시간 = 600턴: 100턴 이하 지속 효과가 모두 끝난다
 const REVIVE_GP := 200
 const RESPEC_GP := 100
@@ -159,9 +160,9 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 					break
 		if caller != null and grid.has_flag(grid.cell_of(caller), "no_camp"):
 			return {"ok": false, "reason": "여기서는 캠프를 칠 수 없다"}
-	var full: bool = supplies(world) >= LONG_REST_SUPPLIES and not opts.get("partial", false)
+	var full: bool = supplies(world) >= Difficulty.supplies(world) and not opts.get("partial", false)
 	if full:
-		_spend_supplies(world, LONG_REST_SUPPLIES)
+		_spend_supplies(world, Difficulty.supplies(world))
 	pass_time(world, -1)
 	var everyone: Array = party.duplicate()
 	everyone.append_array(opts.get("roster", world.get("roster", [])))  # 쉬는 동료도 긴 휴식은 받는다(7단계)

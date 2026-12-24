@@ -88,6 +88,8 @@ signal on_waypoint_found(map_id: String, waypoint_id: String)
 
 ## 맵 장치가 움직였다(contraptions.gd — 화면 연출만): {kind "roll", from, to, art, hit_cells} · {kind "collapse", cells, drop}
 signal on_contraption(ctx: Dictionary)
+## 증원(encounters.gd — 화면 알림): {kind "sign" 예고 | "text" 나타남, text {ko, en}, round}
+signal on_wave(ctx: Dictionary)
 
 
 ## 훅 이름 목록(데이터 검증에서 쓴다).

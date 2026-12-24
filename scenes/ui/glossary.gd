@@ -161,7 +161,7 @@ static func entry(key: String) -> Dictionary:
 				var i: Dictionary = load("res://scenes/ui/action_info.gd").describe({}, null, "spell:" + id, false)
 				desc = "\n".join([i["meta"], i["dice"]].filter(func(s: String) -> bool: return s != ""))
 			"surface":
-				desc = str(d.get("notes_ko", "")) if UiText.lang == "ko" else ""
+				desc = preload("res://scripts/rules/note_text.gd").clean(str(d.get("notes_ko", ""))) if UiText.lang == "ko" else ""
 	return {"title": UiText.name_of(_name_dict(key)), "kind": _t(KIND_NAMES.get(kind, ["", ""])[0], KIND_NAMES.get(kind, ["", ""])[1]), "desc": desc}
 
 

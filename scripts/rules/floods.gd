@@ -46,7 +46,7 @@ static func update(world: Dictionary) -> void:
 			elif dry:
 				grid.set_surface(c, null)
 			else:
-				grid.set_surface(c, {"id": str(f.get("surface", "deep_water")), "turns": -1})
+				grid.set_surface(c, {"id": str(f.get("surface", "deep_water")), "turns_left": -1, "source": null, "dc": 12})
 		var wet: Dictionary = grid.get_meta("flooded", {})
 		for c: Vector2i in st["open"]:
 			grid.set_flag(c, "impassable", not dry)

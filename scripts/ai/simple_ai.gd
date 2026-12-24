@@ -4,6 +4,7 @@ extends RefCounted
 ## 적 AI의 난이도·성격은 5단계 이후에 데이터로 옮긴다.
 
 const SpellRoles := preload("res://scripts/ai/spell_roles.gd")
+const ShootSpot := preload("res://scripts/ai/shoot_spot.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
@@ -159,12 +160,15 @@ static func _approach(world: Dictionary, c: Node, target: Node) -> bool:
 			return false
 	if goals.is_empty():
 		# 다른 층에 있으면 계단으로 쫓아간다(floor_links.gd chase — 2026-12-22 사용자 결정)
-		return FloorLinks.chase(world, c, target, reach, func(end: Vector2i) -> bool:
+		var chased: bool = FloorLinks.chase(world, c, target, reach, func(end: Vector2i) -> bool:
 			var near := {}
 			for d: Vector2i in grid.DIRS_8 + [Vector2i.ZERO]:
 				if reach.has(end + d) and not grid.blocks_movement(end + d) and grid.creature_at(end + d) == null:
 					near[end + d] = true
 			return _walk(world, c, near, allies))
+		if chased or (grid.distance_between(c, target) <= ShootSpot.reach_of(c) and grid.can_see(c, target)):
+			return chased
+		return _walk(world, c, ShootSpot.goals(world, c, target, reach), allies)  # 닿을 길이 없으면 쏠 자리로
 	return _walk(world, c, goals, allies)
 
 
@@ -312,6 +316,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		if best != "":
 			if not Combat.monster_action(world, m, best, foe, use).get("ok", false):
 				break
+			Tactics.mark_focus(world, m, foe)
 			var used: Array = m.turn.get("ai_multi_used", [])
 			used.append(best)
 			m.turn["ai_multi_used"] = used

@@ -1,0 +1,32 @@
+{
+  "$comment": "난이도 단계 스키마(scripts/rules/difficulty.gd).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "levels"],
+  "properties": {
+    "schema": {"const": "difficulty_v1"},
+    "note_ko": {"type": "string"},
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "rank", "foe_hp", "foe_hit", "waves", "roles", "focus", "finish", "legendary", "supplies", "shop", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "rank": {"type": "integer", "minimum": 0},
+          "foe_hp": {"type": "number", "minimum": 0.1},
+          "foe_hit": {"type": "integer"},
+          "waves": {"type": "boolean"},
+          "roles": {"type": "boolean"},
+          "focus": {"type": "number"},
+          "finish": {"type": "boolean"},
+          "legendary": {"type": "integer", "minimum": 0},
+          "supplies": {"type": "integer", "minimum": 0},
+          "shop": {"type": "number"},
+          "source": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -5,6 +5,8 @@ extends Node
 ## 턴은 바깥(화면·AI·테스트)이 end_turn으로 끝낸다.
 
 const Arena := preload("res://scripts/rules/arena.gd")
+const Legendary := preload("res://scripts/rules/legendary.gd")
+const Encounters := preload("res://scripts/rules/encounters.gd")
 const Retreat := preload("res://scripts/rules/retreat.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
@@ -166,6 +168,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 		if c in surprised and not c.has_cap("surprise_immune"):  # 경계(재주): 기습당하지 않는다
 			c.apply_condition("surprised", -1, "combat_start")
 	_sort_order()
+	Encounters.combat_start(world)  # 난이도 수치·증원 예고
 	EventBus.on_combat_start.emit()
 	Arena.round_start(world)
 	EventBus.on_round_start.emit()
@@ -404,6 +407,8 @@ func end_turn(c: Node) -> void:
 		return
 	if mode == "combat" and (check_end() or ZoneEscape.check(world)):
 		return
+	if mode == "combat" and not Legendary.after_turn(world, c).is_empty() and check_end():
+		return  # 우두머리의 전설적 행동(legendary.gd)
 	if current_group().is_empty():
 		group_index += 1
 		_begin_group()
@@ -417,6 +422,8 @@ func _end_round() -> void:
 	if world.get("surfaces") != null:
 		world["surfaces"].end_round()
 	round_number += 1
+	if mode == "combat":
+		_pending.append_array(Encounters.round_start(world))  # 때가 된 증원은 이 라운드부터
 	for c: Node in _pending:
 		if not c.dead:
 			roll_initiative(c)

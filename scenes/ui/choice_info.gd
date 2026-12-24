@@ -4,6 +4,7 @@ extends RefCounted
 ## 없으면 choice_grants의 caps → 그 cap을 요구하는 기능(requires_cap — 몽크 원소 수련 등) → capabilities.json 이름 순으로 찾는다.
 ## 설명 끝에는 choice_grants에서 만든 한 줄(항상 준비 주문·자유 시전·저항·숙련·암시야)을 붙인다. 표현 계층(규칙은 모른다).
 
+const NoteText := preload("res://scripts/rules/note_text.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Glossary := preload("res://scenes/ui/glossary.gd")
 
@@ -141,7 +142,7 @@ static func info(kind: String, fid: String, oid: String) -> Dictionary:
 				name = UiText.name_of(gf.get("name", {"ko": oid, "en": oid}))
 				glyph = str(gf.get("glyph", glyph))
 			if desc == "":
-				desc = UiText.name_of(gf.get("desc", gf.get("summary", {"ko": str(gf.get("notes_ko", "")), "en": str(gf.get("notes_ko", ""))})))
+				desc = UiText.name_of(gf.get("desc", gf.get("summary", {"ko": NoteText.clean(str(gf.get("notes_ko", ""))), "en": ""})))
 				if gf.has("spell"):
 					desc = _t("주문처럼 시전 — ", "Cast like the spell ") + _spell_name(str(gf["spell"])) + ". " + desc
 			break

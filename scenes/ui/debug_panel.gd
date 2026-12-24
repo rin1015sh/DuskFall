@@ -402,7 +402,7 @@ func _level_up() -> void:
 ## 완전 회복: 탐험 중이면 긴 휴식(보급품을 채워 둔다 — 휴식 규칙은 그대로), 전투 중이면 HP·턴 자원만.
 func _full_restore() -> void:
 	if not s.world["turns"].in_combat:
-		var need := Rest.LONG_REST_SUPPLIES - Rest.supplies(s.world)
+		var need := Rest.Difficulty.supplies(s.world) - Rest.supplies(s.world)
 		if need > 0:
 			if not s.world.has("party_resources"):
 				s.world["party_resources"] = {}

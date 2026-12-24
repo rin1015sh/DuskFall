@@ -31,6 +31,19 @@
     "wis": 7,
     "cha": 3
   },
+  "legendary": {"count": 2, "actions": ["lamp_pole"]},
+  "traits": [
+    {
+      "id": "legendary_resistance",
+      "name": {
+        "ko": "전설적 저항",
+        "en": "Legendary Resistance"
+      },
+      "hook": "on_save_failed",
+      "script": "legendary_resistance",
+      "uses": 1
+    }
+  ],
   "actions": [
     {
       "id": "lamp_pole",
@@ -133,7 +146,6 @@
   "skills": {
     "perception": 7
   },
-  "traits": [],
   "multiattack": {
     "count": 2,
     "actions": [

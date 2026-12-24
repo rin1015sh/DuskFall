@@ -259,6 +259,7 @@ func _ready() -> void:
 	EventBus.on_item_gained.connect(_on_item_gained)  # 화면 알림(메서드라 장면이 사라지면 저절로 끊긴다)
 	EventBus.on_xp_gained.connect(_on_xp_gained)
 	EventBus.on_bark.connect(_on_bark)
+	EventBus.on_wave.connect(_on_wave)
 	if args.has("boss"):  # 캡처: --boss=<생물 이름> 그 적을 보스로(보스 등장·막대 점검 — 검토 P2-10)
 		for f: Node in foes:
 			if f.name == args["boss"]:
@@ -947,6 +948,12 @@ func _flush_gained() -> void:
 func _on_bark(c: Object, text: Dictionary) -> void:
 	var who: String = c.label() if c != null and is_instance_valid(c) else ""
 	notify.push("bark:%s:%s" % [who, str(text.get("ko", ""))], "%s: %s" % [who, UiText.name_of(text)], 0, S.GOLD_SOFT)
+
+
+## 증원 예고·도착(encounters.gd) — 화면 가운데 큰 글
+func _on_wave(ctx: Dictionary) -> void:
+	notify.big("wave_" + str(ctx["kind"]) + str(ctx["round"]), UiText.name_of(ctx["text"]), 0, S.GOLD if ctx["kind"] == "sign" else Color(0.86, 0.42, 0.32), 5.0)  # 전투 시작 글이 지나간 뒤에도 읽을 수 있게
+	Sfx.play("ui_denied" if ctx["kind"] == "sign" else "page")
 
 
 func _on_xp_gained(amount: int, _why: String) -> void:

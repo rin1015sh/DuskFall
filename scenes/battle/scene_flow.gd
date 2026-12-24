@@ -35,6 +35,7 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	if not s.world.has("options"):
 		s.world["options"] = {}
 	s.world["options"]["difficulty"] = s.args.get("difficulty", s.world["options"].get("difficulty", "normal"))  # --difficulty=hard
+	preload("res://scripts/rules/difficulty.gd").apply(s.world)
 	s.party = b["party"]
 	s.foes = b["foes"]
 	for n: Node in [s.world["grid"], s.world["surfaces"], s.world["reactions"], s.world["turns"]]:

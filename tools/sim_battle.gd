@@ -222,6 +222,12 @@ func _process(_d: float) -> bool:
 		args[kv[0]] = kv[1] if kv.size() > 1 else "true"
 	_gear = args.has("gear")
 	_difficulty = str(args.get("difficulty", "normal"))
+	_player = args.has("player")
+	if args.has("elite"):  # --elite=<세기 p>: 조우의 정예 배율을 덮어써 재 본다(tools/sim_curve.sh --tune)
+		var p := float(args["elite"])
+		for eid: String in root.get_node("RulesDB").ids("encounter"):
+			root.get_node("RulesDB").get_entry("encounter", eid)["elite"] = elite_for(p)
+	_line = args.has("line")
 	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
 	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else ENCOUNTERS.keys()
 	var cap: int = int(JSON.parse_string(FileAccess.get_file_as_string("res://data/rules/progression.json"))["level_cap"])
@@ -259,7 +265,15 @@ func class_table(id: String, runs: int) -> void:
 			float(st["downs"]) / runs, float(st["deaths"]) / runs, float(st["dmg"]) / runs, float(st["self_downs"]) / runs])
 
 
+## 세기 p → 정예 배율(encounters.json elite를 정할 때 쓰는 자). HP는 조금만 — HP로 올리면 한 판이 16라운드까지 늘어진다(재 봄 2026-12-24).
+static func elite_for(p: float) -> Dictionary:
+	return {"hp": snappedf(1.0 + 0.3 * p, 0.05), "dmg": snappedf(1.0 + 0.6 * p, 0.05), "hit": roundi(1.2 * p)}
+
+
 var _log := false
+## --player: 파티를 사람처럼 두는 모형(tools/player_model.gd)이 둔다 · --line: 조우마다 한 줄(tools/sim_curve.sh가 표로 모음)
+var _player := false
+var _line := false
 
 
 func report(id: String, runs: int, swap: String = "") -> void:
@@ -276,6 +290,7 @@ func report(id: String, runs: int, swap: String = "") -> void:
 			for e: Dictionary in Dice.roll_log:  # --log: 첫 전투의 판정 기록(주문·내성 등 글 줄)
 				if e.has("text"):
 					print("     ", e["text"])
+		stats["hp_left"] = float(stats.get("hp_left", 0.0)) + float(r["hp_left"])
 		stats["wins"] += 1 if r["win"] else 0
 		stats["rounds"] += r["rounds"]
 		stats["downs"] += r["downs"]
@@ -284,6 +299,10 @@ func report(id: String, runs: int, swap: String = "") -> void:
 		stats["hz"] += r["hz"]
 		stats["hz_party"] += r["hz_party"]
 		stats["hz_foes"] += r["hz_foes"]
+	if _line:
+		print("LINE|%s|%d|%.0f|%.1f|%.2f|%.2f|%.0f|%.1f" % [id, enc["level"], 100.0 * stats["wins"] / runs, float(stats["rounds"]) / runs,
+			float(stats["downs"]) / runs, float(stats["deaths"]) / runs, 100.0 * float(stats["hp_left"]) / runs, float(stats["slots"]) / runs])
+		return
 	var b: Array = BUDGET[enc["level"]]
 	var diff := "낮음 미만"
 	if xp >= b[2] * 4:
@@ -310,6 +329,19 @@ func _map_spawn_cell(map_id: String, sid: String) -> Vector2i:
 		if str(sp["id"]) == sid:
 			return Vector2i(int(sp["cell"][0]), int(sp["cell"][1]))
 	return Vector2i.ZERO
+
+
+## 싸움터 둘레 24칸 밖을 막는다: 큰 지역 맵에서 길찾기가 온 맵을 훑느라 한 판에 4초씩 걸렸다. 싸움은 그 안에서 끝난다.
+func _fence(grid: Node, who: Array) -> void:
+	var box := Rect2i(grid.cell_of(who[0]), Vector2i.ONE)
+	for c: Node in who:
+		box = box.expand(grid.cell_of(c))
+	box = box.grow(24)
+	for x in range(box.position.x, box.end.x + 1):
+		for y in range(box.position.y, box.end.y + 1):
+			if (x == box.position.x or x == box.end.x or y == box.position.y or y == box.end.y) and grid.in_bounds(Vector2i(x, y)) \
+					and grid.creature_at(Vector2i(x, y)) == null:
+				grid.set_flag(Vector2i(x, y), "impassable")
 
 
 func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
@@ -347,6 +379,10 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 				w["party"] = b["party"]
 				swapped = nc
 				break
+	if _player:  # 사람은 물약을 들고 다닌다(맵마다 4~7병이 놓여 있다 — 한 사람에 하나)
+		for pc: Node in b["party"]:
+			var pot := "potion_of_healing" if int(enc["level"]) < 5 else "potion_of_greater_healing"
+			pc.inventory[pot] = int(pc.inventory.get(pot, 0)) + 1
 	if _gear:
 		for pc: Node in b["party"]:
 			gear_up(pc, int(enc["level"]))
@@ -365,12 +401,15 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	var foes: Array = []
 	for f: Array in enc["foes"]:
 		var m: Node = MF.spawn(f[0])
+		m.name = str(f[1]).replace(":", "_").replace(",", "_")  # 증원의 부르는 이(encounters.json caller)를 스폰 이름으로 찾는다
 		var cell: Vector2i = spawns.get(f[1], _map_spawn_cell(enc["map"], str(f[1])))  # 조건 스폰(when)은 맵 데이터 자리
 		if str(f[1]).begins_with("x:"):
 			var p: PackedStringArray = str(f[1]).trim_prefix("x:").split(",")
 			cell = Vector2i(int(p[0]), int(p[1]))
+		m.set_meta("home_zone", str(enc.get("zone", "arena")))
 		grid.place(m, cell, int(m.get_meta("cells", 1)))
 		foes.append(m)
+	_fence(grid, b["party"] + foes)
 	var slots_before := 0
 	for c: Node in b["party"]:
 		for k: String in c.resources.keys():
@@ -404,9 +443,15 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		var g: Array = tm.current_group()
 		if g.is_empty():
 			break
-		AI.take_turn(w, g[0])
+		if _player and g[0].team == "party":
+			load("res://tools/player_model.gd").take_turn(w, g[0])  # 오토로드가 뜬 뒤에 읽는다
+		else:
+			AI.take_turn(w, g[0])
 		if tm.in_combat:
 			tm.end_turn(g[0])
+	if tm.in_combat:  # 교착: 끝나지 않은 판은 누가 어디 서 있는지 남긴다
+		print("교착 %s: " % str(enc.get("zone", "")), tm.order.filter(func(c: Node) -> bool: return not c.dead).map(
+			func(c: Node) -> String: return "%s(%s)%s HP%d 이동%d %s" % [c.name, c.team, grid.cell_of(c), c.hp, c.speed(), c.conditions.map(func(x: Dictionary) -> String: return str(x["id"]))]))
 	root.get_node("EventBus").on_hp_zero.disconnect(on_zero)
 	root.get_node("EventBus").on_contraption.disconnect(on_hz)
 	var hz_after := 0
@@ -419,7 +464,10 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		for k: String in c.resources.keys():
 			if k.begins_with("spell_slot"):
 				slots_after += int(c.resources[k]["current"])
-	var out := {"win": tm.result == "victory", "rounds": tm.round_number, "downs": downs["n"],
+	var left := 0.0
+	for c: Node in b["party"]:
+		left += clampf(float(c.hp) / maxf(1.0, c.hp_max), 0.0, 1.0) / b["party"].size()
+	var out := {"hp_left": left, "win": tm.result == "victory", "rounds": tm.round_number, "downs": downs["n"],
 		"deaths": b["party"].filter(func(c: Node) -> bool: return c.dead).size(), "slots": slots_before - slots_after,
 		"swap_damage": dealt["n"], "swap_downs": dealt["downs"], "swap_slot": slot_class,
 		"hz": hz_before - hz_after, "hz_party": hz["party"], "hz_foes": hz["foes"]}
@@ -427,7 +475,7 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 	for id: Variant in Sp.instances.keys():
 		Sp.end_instance(id)
 	Sp.instances.clear()
-	for n: Node in [w["grid"], w["surfaces"], w["reactions"], w["turns"]] + b["party"] + foes:
+	for n: Node in [w["grid"], w["surfaces"], w["reactions"], w["turns"]] + b["party"] + foes + w.get("summons", []):
 		if is_instance_valid(n):
 			n.free()
 	return out

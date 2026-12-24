@@ -8,6 +8,7 @@ extends RefCounted
 ## 탐험 중(explore)에는 행동 비용이 없다(5단계 '탐험 중 주문·소모품'): 실행 전에 턴 자원을 채운다.
 ## 탐험 중 적대 행동은 먼저 처리하고 전투를 시작한다(숨은 채 하면 알아채지 못한 적은 기습 — 5단계).
 
+const NoteText := preload("res://scripts/rules/note_text.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
@@ -50,12 +51,12 @@ static func defs() -> Dictionary:
 static func def_of(key: String) -> Dictionary:
 	if key.begins_with("spell:"):
 		var sp := RulesDB.get_entry("spell", key.trim_prefix("spell:"))
-		return {"id": key, "name": sp.get("name", {}), "desc": {"ko": sp.get("notes_ko", ""), "en": ""},
+		return {"id": key, "name": sp.get("name", {}), "desc": {"ko": NoteText.clean(str(sp.get("notes_ko", ""))), "en": ""},
 			"cost": Spellcasting._cost(sp) if not sp.is_empty() else "action", "target": "cell", "tab": "spells", "spell": sp}
 	if key.begins_with("feature:"):
 		var fid := key.trim_prefix("feature:")
 		var f: Dictionary = _feature_index().get(fid, {})
-		return {"id": key, "name": f.get("name", {"ko": fid, "en": fid}), "desc": f.get("desc", f.get("summary", {"ko": f.get("notes_ko", ""), "en": ""})),
+		return {"id": key, "name": f.get("name", {"ko": fid, "en": fid}), "desc": f.get("desc", f.get("summary", {"ko": NoteText.clean(str(f.get("notes_ko", ""))), "en": ""})),
 			"cost": COST_NAME.get(str(f.get("kind", "free")), "free"), "target": str(f.get("target", "self")), "tab": "class",
 			"icon": "res://assets/" + str(f.get("icon", "statuses/buff.webp")), "explore": bool(f.get("explore", false)),
 			"resource": f.get("resource", ""), "requires_condition": f.get("requires_condition", []), "requires_cap": f.get("requires_cap", ""),
@@ -291,7 +292,7 @@ static func examine_info(t: Node) -> Dictionary:
 	var feats: Array = []
 	for fid: String in t.feature_data:
 		var fd: Dictionary = t.feature_data[fid]
-		feats.append({"id": fid, "name": fd.get("name", {"ko": fid, "en": fid}), "notes": str(fd.get("notes_ko", fd.get("description_ko", "")))})
+		feats.append({"id": fid, "name": fd.get("name", {"ko": fid, "en": fid}), "notes": NoteText.clean(str(fd.get("notes_ko", fd.get("description_ko", ""))))})
 	var attacks: Array = []
 	if t.has_meta("monster"):
 		for a: Dictionary in (t.get_meta("monster") as Dictionary).get("actions", []):

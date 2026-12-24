@@ -40,6 +40,19 @@
   "senses": {
     "darkvision_tiles": 12
   },
+  "legendary": {"count": 2, "actions": ["longbow", "shortsword"]},
+  "traits": [
+    {
+      "id": "legendary_resistance",
+      "name": {
+        "ko": "전설적 저항",
+        "en": "Legendary Resistance"
+      },
+      "hook": "on_save_failed",
+      "script": "legendary_resistance",
+      "uses": 1
+    }
+  ],
   "actions": [
     {
       "id": "shortsword",

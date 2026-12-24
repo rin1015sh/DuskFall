@@ -129,12 +129,12 @@ func push(key: String, text: String, n: int = 0, col: Color = S.TEXT, icon: Text
 
 
 ## 굵은 글(경험치·레벨 업). n > 0이면 "+n 글"이고 같은 열쇠는 더한다.
-func big(key: String, text: String, n: int = 0, col: Color = S.GOLD) -> void:
+func big(key: String, text: String, n: int = 0, col: Color = S.GOLD, secs: float = 2.2) -> void:
 	if _big.has(key) and is_instance_valid(_big[key]["label"]) and not _big[key].has("leaving"):
 		var r: Dictionary = _big[key]
 		r["n"] = int(r["n"]) + n
 		r["label"].text = _big_line(r["base"], int(r["n"]))
-		r["timer"] = 2.2
+		r["timer"] = secs
 		_pulse(r["label"])
 		return
 	var lb := S.title(_big_line(text, n), 30)
@@ -145,8 +145,9 @@ func big(key: String, text: String, n: int = 0, col: Color = S.GOLD) -> void:
 	lb.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
 	lb.add_theme_constant_override("shadow_offset_y", 3)
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 글(증원 예고)은 두 줄로
 	big_box.add_child(lb)
-	_big[key] = {"label": lb, "n": n, "base": text, "timer": 2.2}
+	_big[key] = {"label": lb, "n": n, "base": text, "timer": secs}
 	lb.pivot_offset = Vector2(360, 18)
 	lb.scale = Vector2(1.25, 1.25)
 	lb.modulate = Color(1.4, 1.4, 1.4, 0.0)
