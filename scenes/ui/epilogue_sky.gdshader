@@ -50,7 +50,7 @@ void fragment() {
 	// 별: 밤에만. 드문 큰 별은 십자로 반짝인다
 	float st = hash(q + 3.0);
 	float tw = 0.6 + 0.4 * sin(TIME * (0.6 + st * 2.0) + st * 80.0);
-	c += vec3(0.75, 0.8, 0.9) * step(0.9972, st) * tw * smoothstep(0.45, 1.0, night) * step(0.0, p.y);
+	c += vec3(0.75, 0.8, 0.9) * step(0.9952, st) * tw * smoothstep(0.45, 1.0, night) * step(0.0, p.y);
 	vec2 cell = floor(q / 44.0);
 	vec2 ctr = floor((cell + 0.2 + 0.6 * vec2(hash(cell), hash(cell + 9.0))) * 44.0);
 	vec2 dq = abs(q - ctr);

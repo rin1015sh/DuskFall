@@ -4,6 +4,7 @@ extends CanvasLayer
 ## 넘기기: 화면 아무 곳·[계속]·Space·Enter. 글이 다 나오기 전에 누르면 글을 마저 보인다. 끝나면 finished.
 
 signal finished
+signal covered  # 화면을 다 덮었다 — 뒤의 게임 화면은 그만 그려도 된다
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
@@ -43,6 +44,9 @@ static func open(host: Node, w: Dictionary, start := 0) -> CanvasLayer:
 	e.list = Epilogue.slides(w)
 	e.index = clampi(start, 0, maxi(0, e.list.size() - 1)) - 1
 	e.finished.connect(func() -> void: host.get_tree().reload_current_scene())
+	e.covered.connect(func() -> void:
+		if host.get("pixel") != null:
+			host.pixel.pause())
 	host.add_child(e)
 	return e
 
@@ -60,18 +64,32 @@ func _ready() -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			advance())
 	add_child(root)
+	# 하늘은 도트 크기 화면에 한 번 그려 키운다(큰 화면에서도 가볍게)
+	var vp := SubViewport.new()
+	vp.size = _dots
+	vp.disable_3d = true
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(vp)
 	var sky := ColorRect.new()
-	sky.set_anchors_preset(Control.PRESET_FULL_RECT)
-	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sky.size = Vector2(_dots)
 	mat = ShaderMaterial.new()
 	mat.shader = SKY
 	mat.set_shader_parameter("dots", Vector2(_dots))
 	mat.set_shader_parameter("horizon", Land.HORIZON)
 	sky.material = mat
-	root.add_child(sky)
+	vp.add_child(sky)
+	var view := TextureRect.new()
+	view.texture = vp.get_texture()
+	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.size = Vector2(_dots) * dot
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(view)
 	_build_panel(root)
 	root.modulate.a = 0.0
-	create_tween().tween_property(root, "modulate:a", 1.0, 1.2)
+	var fade := create_tween()
+	fade.tween_property(root, "modulate:a", 1.0, 1.2)
+	fade.tween_callback(covered.emit)
 	advance()
 
 

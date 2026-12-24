@@ -80,6 +80,14 @@ var outline_fixed := false  # --pixel_outline으로 정해 둠
 var _lo := Vector2i.ZERO
 
 
+## 다른 화면(에필로그)이 다 덮은 동안 세계를 그리지 않는다. 되돌리는 길은 없다 — 그 화면이 끝나면 장면을 새로 연다.
+func pause() -> void:
+	_refl_on = false
+	for v: SubViewport in [vp, bvp, rvp]:
+		if v != null:
+			v.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
 func setup(main_camera: Camera3D) -> void:
 	source = main_camera
 	if scale_px <= 0:
