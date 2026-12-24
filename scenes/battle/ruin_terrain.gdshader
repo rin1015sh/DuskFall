@@ -33,6 +33,7 @@ uniform int bands = 3;
 uniform float shade_min = 0.5;
 uniform float top_gain = 1.08;
 uniform bool relief = false;      // 바위 면 둔덕(2026-12-20 최적화 — 그물 대신 화소마다): UV.x = 평면 번호
+uniform vec4 limewash = vec4(0.0);  // 회칠한 담(맵 art.limewash {재질: [r, g, b, 덮는 정도]})
 uniform float gain = 1.0;        // 재질 밝기(잎 판 — 견본의 밝은 녹슨 잎)   // 해 받는 윗면(바닥)을 조금 밝게 — 견본 6의 밝은 판석
 uniform float glow = 0.0;       // 제 빛(불 켜진 창) — 어둠을 덜 탄다
 uniform float fade = 1.0;        // 걷히는 지붕(map_buildings): 1 = 다 보임, 0 = 없음 — 4×4 점무늬로 사라진다
@@ -204,6 +205,7 @@ void fragment() {
 		s = floor(s * float(bands) * 2.0 + 0.5) / (float(bands) * 2.0);
 	}
 	s = max(s, shade_min) * mix(1.0, top_gain, smoothstep(0.7, 0.95, n.y));
+	c.rgb = mix(c.rgb, limewash.rgb * (0.62 + 0.9 * dot(c.rgb, vec3(0.3, 0.59, 0.11))), limewash.a);
 	vec3 col = c.rgb * COLOR.rgb * s * gain * relief_ao * rim_shade;
 	if (uv_mode == 0) {
 		col *= macro_tint(wpos);

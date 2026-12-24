@@ -49,6 +49,8 @@ static func _apply(world: Dictionary, flag: String, e: Dictionary) -> bool:
 				return false
 			world["surfaces"].break_object(cell3)
 			return true
+		"link":  # 장치 연결 하나(devices.gd — 빛 끄기 등): {"type": "link", "link": {"light": id, "do": "off"}}
+			return load("res://scripts/rules/devices.gd").apply_link(world, e.get("link", {}), true, flag) != ""
 		"unlock":
 			var cell2: Variant = object_cell(world, str(e.get("object", "")))
 			if cell2 == null:

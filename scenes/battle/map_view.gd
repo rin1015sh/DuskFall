@@ -251,6 +251,9 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 		ruin_t = TerrainRuin.new(self)
 		for k: String in TerrainRuin.mat_keys():
 			_mats["rt_" + k] = TerrainRuin.make_mat(k, RUIN_SHADER)
+			if art().get("limewash", {}).has(k):
+				var lw: Array = art()["limewash"][k]
+				_mats["rt_" + k].set_shader_parameter("limewash", Vector4(lw[0], lw[1], lw[2], lw[3]))
 		if not (art().get("buildings", []) as Array).is_empty() or not (art().get("decks", []) as Array).is_empty():
 			bld_b = MapBuildings.new(self)
 		_mats["shade_veil"] = TerrainRuin.make_veil()  # 드리운 그늘 띠(풀 턱 밑 등 — rt_ 이름이 아니라 어둠 재질 목록에 안 들어감)

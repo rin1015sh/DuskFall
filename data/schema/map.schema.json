@@ -1519,7 +1519,7 @@
       }
     },
     "flag_effects": {
-      "$comment": "세계 플래그가 켜지면 하는 일(2026-12-05, B17 — scripts/rules/quests.gd): mark = 미니맵 표시(object/spawn/cell + text), unlock = 물체 자물쇠 풀기",
+      "$comment": "세계 플래그가 켜지면 하는 일(2026-12-05, B17 — scripts/rules/quests.gd): mark = 미니맵 표시(object/spawn/cell + text), unlock = 물체 자물쇠 풀기, link = 장치 연결 하나(빛 끄기 등)",
       "type": "array",
       "items": {
         "type": "object",
@@ -1545,8 +1545,12 @@
                   "enum": [
                     "mark",
                     "unlock",
-                    "break"
+                    "break",
+                    "link"
                   ]
+                },
+                "link": {
+                  "type": "object"
                 },
                 "object": {
                   "type": "string"

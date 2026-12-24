@@ -1,6 +1,7 @@
 extends "res://scenes/battle/set_pieces.gd"
 ## 도시의 큰 볼거리(칼레단 — 2026-12-24 스테이지 개별화). 맵 `art.ruin_build`에 kind로 쓴다. 그림만, 막힘은 맵 데이터가 정한다.
 ##   float 축제 수레 {x, z(가운데)} — 여덟 칸 × 세 칸, 바퀴 넷·두 단·금빛 해 · garland 거리를 가로지르는 깃발 줄 {x0, z0, x1, z1, y, "sag"}
+##   ring_arcade 둥근 흰 회랑 {x, z, y, r, n, "h"} · cots 침상 줄 {cells, y} · balustrade {x, z0, z1, y, "y1"} = 남북 난간
 ##   balustrade 돌난간 {x0, x1, z, "y"} · arches 다리 남쪽 면의 홍예 {x0, x1, z(면), top, bot} · hours 바닥에 새긴 해시계 눈금 {x, z, r, n}
 
 const CLOTH := [Color(0.95, 0.4, 0.32), Color(1.1, 0.8, 0.36), Color(0.42, 0.62, 0.86), Color(1.05, 0.98, 0.86), Color(0.5, 0.74, 0.5)]
@@ -88,6 +89,9 @@ func _p_garland(p: Dictionary) -> void:
 
 
 func _p_balustrade(p: Dictionary) -> void:
+	if p.has("z0"):  # 남북으로 놓인 난간(다리 양옆) {x, z0, z1, y, "y1"}
+		_rail_ns(float(p["x"]), float(p["z0"]), float(p["z1"]), float(p.get("y", 2.0)), float(p.get("y1", p.get("y", 2.0))))
+		return
 	var x0 := float(p["x0"])
 	var x1 := float(p["x1"])
 	var z := float(p["z"])
@@ -140,3 +144,63 @@ func _p_hours(p: Dictionary) -> void:
 			var d0 := Vector3(cos(a), 0, sin(a))
 			var d1 := Vector3(cos(b), 0, sin(b))
 			_quad1("carved", o + d0 * (float(q[0]) - float(q[1])), o + d1 * (float(q[0]) - float(q[1])), o + d1 * (float(q[0]) + float(q[1])), o + d0 * (float(q[0]) + float(q[1])), Vector3.UP, dk)
+
+
+func _rail_ns(x: float, z0: float, z1: float, y0: float, y1: float) -> void:
+	var n := maxi(2, roundi((z1 - z0) / 2.0))
+	for i in n:
+		var a := Vector3(x, lerpf(y0, y1, float(i) / n), lerpf(z0, z1, float(i) / n))
+		var b := Vector3(x, lerpf(y0, y1, float(i + 1) / n), lerpf(z0, z1, float(i + 1) / n))
+		var o := Vector3(0.13, 0, 0)
+		_quad1("plaster", a - o + Vector3(0, 0.7, 0), a + o + Vector3(0, 0.7, 0), b + o + Vector3(0, 0.7, 0), b - o + Vector3(0, 0.7, 0), Vector3.UP, WHITE_STONE)
+		for s: float in [-1.0, 1.0]:
+			_quad1("plaster", a + o * s + Vector3(0, 0.7, 0), b + o * s + Vector3(0, 0.7, 0), b + o * s + Vector3(0, 0.05, 0), a + o * s + Vector3(0, 0.05, 0), Vector3(s, 0.2, 0), WHITE_STONE * 0.74)
+	for i in n + 1:
+		var c := Vector3(x, lerpf(y0, y1, float(i) / n), lerpf(z0, z1, float(i) / n))
+		_box("plaster", c + Vector3(0, 0.45, 0), Vector3(0.2, 0.45, 0.2), Basis(), WHITE_STONE * 0.9, "plaster")
+		_box("plaster", c + Vector3(0, 0.96, 0), Vector3(0.25, 0.06, 0.25), Basis(), WHITE_STONE, "plaster")
+
+
+const WHITE_STONE := Color(1.18, 1.16, 1.1)
+
+
+## 둥근 회랑: 흰 기둥 고리와 홍예 {x, z, r, n, "h", "gaps": 비울 기둥 사이 번호}
+func _p_ring_arcade(p: Dictionary) -> void:
+	var o := Vector3(float(p["x"]), 0, float(p["z"]))
+	var r := float(p["r"])
+	var n := int(p["n"])
+	var h := float(p.get("h", 2.5))
+	var y := float(p["y"])
+	for i in n:
+		var a := TAU * (i + 0.5) / n
+		var b := TAU * (i + 1.5) / n
+		var c0 := o + Vector3(cos(a) * r, y, sin(a) * r)
+		var c1 := o + Vector3(cos(b) * r, y, sin(b) * r)
+		_box("plaster", c0 + Vector3(0, 0.12, 0), Vector3(0.3, 0.12, 0.3), Basis(), WHITE_STONE * 0.86, "plaster")
+		_cyl("plaster", c0 + Vector3(0, 0.24, 0), 0.17, h - 0.5, 10, 0.88, WHITE_STONE)
+		_box("plaster", c0 + Vector3(0, h - 0.2, 0), Vector3(0.28, 0.09, 0.28), Basis(), WHITE_STONE, "plaster")
+		var out := ((c0 + c1) * 0.5 - o - Vector3(0, y, 0)).normalized()
+		for s: float in [1.0, -1.0]:  # 홍예 면(안쪽·바깥쪽)
+			var off := out * 0.16 * s
+			var m := 8
+			for k in m:
+				var t0 := float(k) / m
+				var t1 := float(k + 1) / m
+				var q0 := c0.lerp(c1, t0) + off
+				var q1 := c0.lerp(c1, t1) + off
+				var up0 := h - 0.12 + 0.62 * sin(PI * t0)
+				var up1 := h - 0.12 + 0.62 * sin(PI * t1)
+				_quad1("plaster", q0 + Vector3(0, h + 0.86, 0), q1 + Vector3(0, h + 0.86, 0), q1 + Vector3(0, up1, 0), q0 + Vector3(0, up0, 0), out * s + Vector3(0, 0.25, 0), WHITE_STONE * (0.95 if s > 0.0 else 0.84))
+		var w := out * 0.3
+		_quad1("plaster", c0 - w + Vector3(0, h + 0.88, 0), c1 - w + Vector3(0, h + 0.88, 0), c1 + w + Vector3(0, h + 0.88, 0), c0 + w + Vector3(0, h + 0.88, 0), Vector3.UP, WHITE_STONE * 1.04)
+
+
+## 침상 줄: 돌 받침에 흰 홑이불과 베개 {"cells": [[x, y]…], "y"}
+func _p_cots(p: Dictionary) -> void:
+	for c: Array in p["cells"]:
+		var o := Vector3(float(c[0]) + 0.5, float(p["y"]), float(c[1]) + 0.5)
+		var k := 0.86 + 0.1 * float(absi(hash(Vector2i(int(c[0]), int(c[1])))) % 3)
+		_box("carved", o + Vector3(0, 0.16, 0), Vector3(0.36, 0.16, 0.62), Basis(), Color.WHITE * 0.7, "block_top")
+		_box("plaster", o + Vector3(0, 0.38, 0.06), Vector3(0.34, 0.07, 0.54), Basis(), Color(1.0, 0.98, 0.94) * k, "plaster")
+		_box("plaster", o + Vector3(0, 0.46, 0.16), Vector3(0.35, 0.03, 0.42), Basis(), Color(0.74, 0.8, 0.9) * k, "plaster")
+		_box("plaster", o + Vector3(0, 0.49, -0.42), Vector3(0.24, 0.07, 0.13), Basis(), Color(1.12, 1.1, 1.04) * k, "plaster")

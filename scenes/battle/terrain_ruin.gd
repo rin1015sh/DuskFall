@@ -45,6 +45,7 @@ var _under := {}  # 칸 → [그림 높이, 재질 키]
 ## 벽을 바위 덩이로(맵 art.ruin_walls = "rock" — 2026-12-20 사용자: 1칸 벽은 인위적): 벽 칸이 쌓은 돌 상자 대신 쪼개진 바위 언덕.
 ## 열린 땅에서 멀수록 높고(덩이 가운데가 솟음) 칸마다 조금씩 다르다. 맨 아래 줄(화면 앞)은 낮게 — 안을 가리지 않게.
 var rock_walls := false
+var _cliff := 0.0  # art.void cliff: 낭떠러지 깊이(0 = 떠 있는 땅)
 var _built := {}  # art.ruin_walls_built — 이 재질의 벽은 바위가 아닌 쌓은 돌(건물·담)
 var _rock_d := {}  # 벽 칸 → 열린 칸까지 거리(1 = 맞닿음)
 var _rock_memo := {}
@@ -64,6 +65,7 @@ func _init(host) -> void:
 	_floor_over = art.get("ruin_floor", {})
 	rock_walls = String(art.get("ruin_walls", "")) == "rock"
 	if rock_walls:
+		_cliff = float(art.get("void", {}).get("cliff", 0.0))
 		for m in art.get("ruin_walls_built", []):
 			_built[String(m)] = true
 		_rock_dist()
@@ -184,6 +186,8 @@ func _edge_dist() -> void:
 
 ## 떠 있는 땅의 밑 깊이(칸)
 func hang(c: Vector2i) -> float:
+	if _cliff > 0.0:  # 떠 있는 땅이 아니라 안개 속으로 떨어지는 낭떠러지(art.void cliff — 저녁의 집)
+		return top_h(c) + _cliff
 	var d := int(_void_d.get(c, 1))
 	return 0.75 + 0.62 * float(mini(d, 8)) * lerpf(0.7, 1.25, _smooth3(c)) + _h01(c.x, c.y, 5) * 0.7
 
@@ -519,7 +523,7 @@ func _faces(c: Vector2i) -> void:
 			_masonry(c, c0, c1, e[3], nh, top, o)
 		else:
 			_rock(c, c0, c1, e[3], nh, top, o)
-		if is_void(n) and o == Vector2i(0, 1):
+		if is_void(n) and o == Vector2i(0, 1) and _cliff <= 0.0:
 			_fangs(c, c0, c1, nh)
 
 
