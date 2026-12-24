@@ -1,0 +1,14 @@
+{
+ "schema": "cutscene_v1",
+ "id": "seventh_rine",
+ "map": "seventh_gate",
+ "on": {"zone": "rine_spot"},
+ "requires": ["!seventh_anchor_cut", "!torvan_daughter_woken"],
+ "steps": [
+  {"cam": [40, 53], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.3, "wait": 0.3},
+  {"fade": 0, "fade_sec": 1.0, "cam": [40, 57], "sec": 3.0, "text": {"ko": "모두 문을 향해 뛰고 있다. 열다섯 해째.", "en": "Everyone is running for the gate. They have been for fifteen years."}},
+  {"cam": [40, 59], "zoom": 2.0, "sec": 2.6, "light": {"exposure": 0.8, "tint": [1.2, 0.98, 0.72]}, "light_sec": 1.6, "wait": 1.2, "text": {"ko": "한 아이만 뒤를 돌아보고 있다. 손을 내민 채로.", "en": "One child is looking back, with a hand held out."}},
+  {"cam": "party", "zoom": 1.0, "sec": 1.6}
+ ],
+ "source": "original"
+}

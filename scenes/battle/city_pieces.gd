@@ -248,7 +248,7 @@ func _p_hanger(p: Dictionary) -> void:
 	var d := float(p.get("d", 1.5))
 	var wood := Color(0.62, 0.52, 0.44)
 	var wall: Color = [Color(0.95, 0.88, 0.74), Color(0.86, 0.74, 0.62), Color(0.78, 0.82, 0.78)][absi(roundi(x)) % 3]
-	var rk := String(p.get("key", "shingle"))
+	var rc: Color = {"shingle": Color(0.72, 0.5, 0.4), "tile": Color(0.98, 0.46, 0.36), "slate": Color(0.5, 0.62, 0.78), "thatch": Color(1.0, 0.86, 0.56)}[p.get("key", "shingle")]
 	_box("planks", Vector3(x, y - 0.08, z + d * 0.5), Vector3(w + 0.12, 0.09, d * 0.5 + 0.1), Basis(), wood, "planks")
 	_box("plaster", Vector3(x, y + h * 0.5, z + d * 0.5), Vector3(w, h * 0.5, d * 0.5), Basis(), wall, "plaster")
 	var f := z + d + 0.02
@@ -260,7 +260,8 @@ func _p_hanger(p: Dictionary) -> void:
 	for i in n:  # 창
 		var c := Vector3(lerpf(x - w, x + w, (i + 0.5) / n), y + h * 0.73, f + 0.02)
 		_box("planks", c, Vector3(0.27, 0.27, 0.03), Basis(), wood * 0.7, "planks")
-		_box("plaster", c + Vector3(0, 0, 0.03), Vector3(0.2, 0.2, 0.01), Basis(), Color(1.0, 0.74, 0.34) if bool(p.get("lit", false)) and i % 2 == 0 else Color(0.2, 0.25, 0.33), "plaster")
+		var gk := "glass_lit" if bool(p.get("lit", false)) and i % 2 == 0 else "glass"
+		_box(gk, c + Vector3(0, 0, 0.03), Vector3(0.2, 0.2, 0.01), Basis(), Color.WHITE, gk)
 	for i in n + 1:  # 버팀목
 		var bx := lerpf(x - w + 0.1, x + w - 0.1, float(i) / n)
 		var a := Vector3(bx, y - 0.16, z + d)
@@ -275,8 +276,15 @@ func _p_hanger(p: Dictionary) -> void:
 	for s: float in [-1.0, 1.0]:
 		var lo0 := Vector3(x + s * (w + e), y + h - e * 0.8, z - 0.1)
 		var lo1 := Vector3(x + s * (w + e), y + h - e * 0.8, f + e)
-		var c := Color.WHITE * (1.0 if s < 0.0 else 0.72)
-		_quad1(rk, lo0, lo1, top1, top0, Vector3(s * 0.7, 0.7, 0), c)
+		var tone := 1.15 if s < 0.0 else 0.95
+		for k in 5:  # 너와 줄: 줄마다 밝기가 조금씩 다르고 아래 끝이 들린다
+			var t0 := k / 5.0
+			var t1 := (k + 1) / 5.0
+			var up := Vector3(0, 0.05, 0)
+			var c := rc * tone * (0.86 + 0.07 * ((k * 3 + absi(roundi(x))) % 4))
+			c.a = 1.0
+			_quad1("planks", lo0.lerp(top0, t0) + up, lo1.lerp(top1, t0) + up, lo1.lerp(top1, t1), lo0.lerp(top0, t1), Vector3(s * 0.25, 0.95, 0.2), c)
+			_quad1("planks", lo0.lerp(top0, t0) - up, lo1.lerp(top1, t0) - up, lo1.lerp(top1, t0) + up, lo0.lerp(top0, t0) + up, Vector3(s, 0.1, 0), rc * tone * 0.4)
 		_quad1("planks", lo1, top1, top1 - Vector3(0, 0.2, 0), lo1 - Vector3(0, 0.2, 0), Vector3(0, 0, 1), wood)
 	_tri("plaster", Vector3(x - w, y + h, f), Vector3(x + w, y + h, f), Vector3(x, y + h + rise, f), Vector3(0, 0, 1), wall, wall, wall * 0.9)
 	_box("planks", Vector3(x, y + h + rise * 0.4, f + 0.03), Vector3(0.06, rise * 0.4, 0.03), Basis(), wood * 0.8, "planks")

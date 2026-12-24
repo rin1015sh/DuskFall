@@ -2,28 +2,29 @@
  "schema": "map_v2",
  "id": "seventh_gate",
  "name": {"ko": "일곱째 관문", "en": "The Seventh Gate"},
- "note_ko": "황혼낙하 2막 6절(80×80) — 호박 평원 남동 길 끝. 북쪽 들머리 → 마을 → 관문 광장(굳은 리네, sg_square 호박 망령 5 — 등잔 셋) → 관문 탑 4층(sg_tower_stair 늘어진 그림자 4 — 덧문 셋, 꼭대기 닻 카스). 굳은 사람은 figures(생물 아님). seventh_anchor_cut이면 마을이 깨어난다. 생성 스크립트 없이 JSON이 원본.",
+ "note_ko": "황혼낙하 2막 6절(80×80) — 호박 평원 남동 길 끝. 북쪽 들머리 → 위 마을(높이 8) → 큰 계단·매달린 집·벽 속 통로 → 관문 광장(높이 2 — 굳은 리네, sg_square 호박 망령 5, 등잔 셋) → 관문 탑 4층(sg_tower_stair 늘어진 그림자 4 — 덧문 셋, 꼭대기 닻 카스) 또는 쇠사슬 타고 권양기 방. 굳은 사람은 figures(생물 아님). seventh_anchor_cut이면 마을이 깨어난다. tools/maps/seventh_wall.py가 고친다.",
  "area_level": 7,
  "size": [80, 80],
  "seed": 2211,
  "light": "bright",
  "layers": [
   {"type": "fill", "material": "grass", "floor": "ground_meadow", "height": 2},
+  {"type": "region", "note_ko": "[성벽] 위 마을 단(높이 8)", "points": [[0, 0], [80, 0], [80, 38], [0, 38]], "height": 8, "wobble": 0, "edge": "none"},
   {
    "type": "region",
    "note_ko": "북서 언덕",
-   "points": [[0, 0], [30, 0], [27, 8], [16, 13], [13, 26], [6, 34], [0, 36]],
-   "height": 5,
+   "points": [[0, 0], [30, 0], [27, 8], [16, 13], [12, 22], [6, 28], [0, 30]],
+   "height": 11,
    "wobble": 1.8,
    "material": "grass",
    "floor": "ground_grass",
    "edge": "cliff"
   },
-  {"type": "region", "note_ko": "북동 언덕", "points": [[52, 0], [79, 0], [79, 30], [74, 26], [70, 14], [58, 9]], "height": 5, "wobble": 1.8, "material": "grass", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "북동 언덕", "points": [[52, 0], [79, 0], [79, 30], [74, 26], [70, 14], [58, 9]], "height": 11, "wobble": 1.8, "material": "grass", "floor": "ground_grass", "edge": "cliff"},
   {
    "type": "region",
    "note_ko": "마을 흙바닥",
-   "points": [[20, 18], [60, 18], [62, 40], [56, 45], [52, 62], [30, 63], [24, 56], [22, 40]],
+   "points": [[22, 38.4], [60, 38.4], [56, 45], [52, 62], [30, 63], [24, 56], [22, 40]],
    "height": 2,
    "wobble": 1.4,
    "material": "earth",
@@ -31,50 +32,23 @@
    "edge": "none"
   },
   {"type": "region", "note_ko": "관문 밖 — 경계의 빛이 닿은 땅", "points": [[0, 68], [80, 68], [80, 80], [0, 80]], "height": 2, "wobble": 0, "material": "earth", "floor": "ground_hardpan", "edge": "none"},
+  {
+   "type": "region",
+   "note_ko": "[성벽] 위 마을 흙바닥",
+   "points": [[20, 18], [60, 18], [72, 26], [73, 38], [18, 38], [18, 26]],
+   "height": 8,
+   "wobble": 1.4,
+   "material": "earth",
+   "floor": "ground_hardpan",
+   "edge": "none"
+  },
   {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [79, 0], [79, 79], [0, 79], [0, 0]]},
-  {
-   "type": "scatter",
-   "note_ko": "서쪽 숲",
-   "points": [[0, 34], [12, 30], [13, 44], [12, 64], [0, 64]],
-   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
-   "density": 0.26,
-   "min_gap": 3,
-   "block": true
-  },
-  {
-   "type": "scatter",
-   "note_ko": "동쪽 숲",
-   "points": [[70, 30], [79, 32], [79, 64], [69, 64]],
-   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
-   "density": 0.24,
-   "min_gap": 3,
-   "block": true
-  },
-  {
-   "type": "scatter",
-   "note_ko": "들머리 나무",
-   "points": [[26, 1], [36, 1], [35, 15], [18, 16]],
-   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
-   "density": 0.18,
-   "min_gap": 4,
-   "block": true
-  },
-  {
-   "type": "scatter",
-   "note_ko": "들머리 나무(동)",
-   "points": [[45, 1], [56, 1], [68, 14], [72, 24], [62, 26], [46, 17]],
-   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
-   "density": 0.18,
-   "min_gap": 4,
-   "block": true
-  },
-  {"type": "scatter", "note_ko": "탑 뒤 뜰", "points": [[55, 38], [68, 38], [68, 46], [55, 46]], "props": [["tree_broadleaf", 2, "autumn"], ["bush", 2, "a"]], "density": 0.12, "min_gap": 4, "block": true},
   {"type": "wall", "note_ko": "관문 성벽(서)", "out": 1, "points": [[1, 66], [39, 66]], "thick": 1, "material": "stone"},
   {"type": "wall", "note_ko": "관문 성벽(동)", "out": 1, "points": [[41, 66], [78, 66]], "thick": 1, "material": "stone"},
-  {"type": "path", "note_ko": "골목(서) — 빵집 → 하르크네·벨네", "points": [[39, 31], [30, 32], [25, 38], [24, 50], [23, 62], [30, 62]], "width": 2, "material": "earth", "floor": "floor_dirt"},
-  {"type": "path", "note_ko": "골목(동) — 야경꾼네 → 베 짜는 집", "points": [[41, 31], [52, 31], [60, 27], [66, 27]], "width": 2, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "골목(서) — 매달린 집 밑 → 하르크네·벨네", "points": [[27, 45], [24.5, 48], [24, 54], [23, 62], [30, 62]], "width": 2, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "골목(동) — 야경꾼네 → 베 짜는 집", "points": [[41, 29.5], [53, 29.5], [60, 28.2], [66, 27.4]], "width": 2, "material": "earth", "floor": "floor_dirt"},
   {"type": "path", "note_ko": "광장 → 관문 탑 문", "points": [[48, 57], [54, 60], [60.5, 60], [60.5, 58.5]], "width": 2, "material": "stone", "floor": "floor_cobble"},
-  {"type": "path", "note_ko": "큰길: 들머리 → 마을 → 관문", "points": [[40, 0], [40.5, 10], [39, 20], [41, 32], [40.5, 42], [40.5, 54], [40.5, 72]], "width": 3, "material": "stone", "floor": "floor_cobble"},
+  {"type": "path", "note_ko": "큰길: 큰 계단 밑 → 관문", "points": [[40.5, 40], [40.5, 54], [40.5, 72]], "width": 3, "material": "stone", "floor": "floor_cobble"},
   {
    "type": "region",
    "note_ko": "관문 광장 돌바닥",
@@ -85,6 +59,17 @@
    "floor": "floor_cobble",
    "edge": "none"
   },
+  {"type": "path", "note_ko": "[성벽] 들머리 큰길", "points": [[40, 0], [40.5, 10], [39, 20], [41, 28], [41, 33]], "width": 3, "material": "stone", "floor": "floor_cobble", "grade": false},
+  {"type": "path", "note_ko": "[성벽] 빵집 앞 골목", "points": [[40, 29.5], [33, 30], [29, 33], [28, 37]], "width": 2, "material": "earth", "floor": "ground_path", "grade": false},
+  {"type": "region", "note_ko": "[성벽] 성벽 윗길", "points": [[1, 35], [79, 35], [79, 38], [1, 38]], "height": 8, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 벽 밑 돌길", "points": [[16, 38], [54, 38], [54, 43], [16, 43]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 큰 계단 1단", "points": [[38, 31], [44, 31], [44, 33], [38, 33]], "height": 8, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 큰 계단 2단", "points": [[38, 33], [44, 33], [44, 35], [38, 35]], "height": 7, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 큰 계단 3단", "points": [[38, 35], [44, 35], [44, 37], [38, 37]], "height": 6, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 큰 계단 4단", "points": [[38, 37], [44, 37], [44, 39], [38, 39]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 큰 계단 5단", "points": [[38, 39], [44, 39], [44, 41], [38, 41]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 큰 계단 6단", "points": [[38, 41], [44, 41], [44, 43], [38, 43]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "[성벽] 큰 계단 밑", "points": [[38, 43], [44, 43], [44, 44], [38, 44]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
   {"type": "flags", "note_ko": "긴 저녁 그림자(shadow) — 광장 서쪽·동쪽, 골목. 큰길(37~43)은 빛", "points": [[29, 44], [37, 44], [37, 53], [29, 53]], "flags": ["shadow"]},
   {"type": "flags", "note_ko": "긴 저녁 그림자(shadow)", "points": [[45, 44], [53, 44], [53, 58], [45, 58]], "flags": ["shadow"]},
   {"type": "flags", "note_ko": "긴 저녁 그림자(shadow)", "points": [[29, 55], [36, 55], [36, 63], [29, 63]], "flags": ["shadow"]},
@@ -93,12 +78,62 @@
   {"type": "flags", "note_ko": "성벽 밖 양옆", "points": [[47, 68], [80, 68], [80, 72], [47, 72]], "flags": ["impassable"]},
   {
    "type": "scatter",
+   "note_ko": "서쪽 숲",
+   "points": [[0, 34], [12, 30], [13, 44], [12, 64], [0, 64]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.26,
+   "min_gap": 3,
+   "block": true,
+   "avoid_floors": ["floor_flag"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "동쪽 숲",
+   "points": [[70, 30], [79, 32], [79, 64], [69, 64]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.24,
+   "min_gap": 3,
+   "block": true,
+   "avoid_floors": ["floor_flag"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들머리 나무",
+   "points": [[26, 1], [36, 1], [35, 15], [18, 16]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.18,
+   "min_gap": 4,
+   "block": true,
+   "avoid_floors": ["floor_flag"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "들머리 나무(동)",
+   "points": [[45, 1], [56, 1], [68, 14], [72, 24], [62, 26], [46, 17]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_broadleaf", 2, "b"], ["tree_pine", 1, "a"], ["tree_broadleaf", 1, "bare"]],
+   "density": 0.18,
+   "min_gap": 4,
+   "block": true,
+   "avoid_floors": ["floor_flag"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "탑 뒤 뜰",
+   "points": [[57, 42], [68, 42], [68, 46], [57, 46]],
+   "props": [["tree_broadleaf", 2, "autumn"], ["bush", 2, "a"]],
+   "density": 0.12,
+   "min_gap": 4,
+   "block": true,
+   "avoid_floors": ["floor_flag"]
+  },
+  {
+   "type": "scatter",
    "note_ko": "풀·들꽃·낙엽",
    "props": [["grass_tall", 4, "dry"], ["weeds", 3, "tuft_dry"], ["flowers", 3, "yellow"], ["fallen_leaves", 3, "autumn"], ["gravel", 1, "sparse"]],
    "density": 0.07,
    "min_gap": 1,
    "block": false,
-   "avoid_floors": ["floor_dirt", "floor_cobble", "ground_hardpan"]
+   "avoid_floors": ["floor_cobble", "floor_dirt", "floor_flag", "ground_hardpan"]
   },
   {
    "type": "scatter",
@@ -107,7 +142,7 @@
    "density": 0.01,
    "min_gap": 4,
    "block": true,
-   "avoid_floors": ["floor_dirt", "floor_cobble", "ground_hardpan"]
+   "avoid_floors": ["floor_cobble", "floor_dirt", "floor_flag", "ground_hardpan"]
   }
  ],
  "houses": [
@@ -374,7 +409,7 @@
    "id": "bakery",
    "note_ko": "빵집 헨네 — 2층집",
    "at": [22, 20],
-   "base": 2,
+   "base": 8,
    "style": "cottage",
    "material": "wood",
    "lit": false,
@@ -429,7 +464,7 @@
    "id": "watch_house",
    "note_ko": "야경꾼네 — 붉은 기와 2층",
    "at": [48, 22],
-   "base": 2,
+   "base": 8,
    "style": "cottage",
    "material": "wood",
    "lit": false,
@@ -478,7 +513,7 @@
    "id": "weaver_house",
    "note_ko": "베 짜는 집 — 초가 박공, 다락",
    "at": [62, 29],
-   "base": 2,
+   "base": 8,
    "style": "cottage",
    "material": "wood",
    "roof": {"type": "ns", "key": "thatch", "rise": 0.75, "chimneys": [[69.0, 31.0]]},
@@ -608,6 +643,133 @@
          "en": "A child's bow hangs on the wall, with \"Sayra\" scratched clumsily into the grip. The quiver's hook is empty. Someone ran out in a hurry."
         }
        }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chain_house",
+   "note_ko": "사슬지기네 — 성벽 위 권양기 집. 지하가 벽 속 통로로 이어진다",
+   "at": [46, 31],
+   "base": 8,
+   "style": "cottage",
+   "material": "stone",
+   "lit": false,
+   "roof": {"type": "ew", "key": "slate", "rise": 0.5, "chimneys": [[56.4, 32.4]]},
+   "storeys": [
+    {
+     "level": 4,
+     "wall_h": 3.6,
+     "zones": [{"id": "chain_house", "rect": [1, 1, 10, 3]}],
+     "rows": ["############", "#N...#.....#", "#....d.....#", "#....#.....#", "########.###"],
+     "props": [["winch", "idle", 3, 1], ["storage_jar", "crock", 4, 1], ["bed", "messy", 6, 1], ["bookshelf", "half", 8, 1], ["fireplace", "dead", 10, 1], ["table", "round", 10, 3], ["papers", "a", 7, 3, "walk"]],
+     "light_sources": [{"id": "chain_house_lamp", "cell": [9, 2], "bright": 2, "dim": 3}],
+     "examines": [
+      {
+       "id": "chain_ledger",
+       "cell": [10, 3],
+       "ability": "int",
+       "skill": "history",
+       "dc": 10,
+       "name": {"ko": "사슬지기의 장부", "en": "The Chain-Keeper's Ledger"},
+       "success": {
+        "text": {
+         "ko": "추 두 개, 사슬 넷. 날마다 해 질 녘에 한 번씩 감았다고 적혀 있다. 마지막 줄은 열다섯 해 전 가을이다. \"탑 쪽 사슬이 저절로 당겨진다. 추를 더 달았다. 위에서 뭔가가 끌어올리는 것 같다.\"",
+         "en": "Two weights, four chains, wound once each day at sundown. The last line is from an autumn fifteen years ago. \"The tower chain is pulling itself tight. Hung more weight. It feels as if something up there is hauling.\""
+        }
+       },
+       "fail": {"text": {"ko": "추 두 개, 사슬 넷. 날마다 해 질 녘에 한 번씩 감았다고 적혀 있다.", "en": "Two weights, four chains, wound once each day at sundown."}}
+      }
+     ]
+    }
+   ],
+   "cellar": {
+    "level": 4,
+    "wall_h": 3.4,
+    "floor": "paver",
+    "name": {"ko": "벽 속 통로", "en": "The Passage in the Wall"},
+    "zones": [{"id": "wall_passage", "rect": [1, 1, 10, 3]}],
+    "rows": ["############", "#U...#.....#", "#....d.....#", "#....#.....#", "############"],
+    "props": [["sack", "pile", 3, 1], ["barrel", "intact", 4, 1], ["rubble", "small", 3, 3, "walk"], ["crate", "stack", 10, 1], ["ancient_machine", "dormant", 9, 1]],
+    "light_sources": [{"id": "wall_passage_lamp", "cell": [7, 1], "bright": 1, "dim": 4}],
+    "objects": [
+     {
+      "id": "chain_brake",
+      "cell": [7, 2],
+      "material": "metal",
+      "hp": 40,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "winch.idle",
+      "lever": {"on": false, "once": true, "verb": {"ko": "탑 쪽 사슬 풀기", "en": "Let out the tower chain"}, "art_off": "winch.idle", "art_on": "winch.turned", "links": [{"flag": "sg_chain_down", "do": "on"}]}
+     },
+     {
+      "cell": [10, 3],
+      "id": "wall_chest",
+      "material": "wood",
+      "hp": 12,
+      "ac": 15,
+      "blocks_movement": true,
+      "art": "chest.locked",
+      "art_open": "chest.open",
+      "lock": {"dc": 15, "key": "", "locked": true},
+      "loot": {"gold": 120, "potion_of_greater_healing": 1, "oil_flask": 1}
+     }
+    ],
+    "examines": [
+     {
+      "id": "wall_marks",
+      "cell": [2, 1],
+      "ability": "int",
+      "skill": "investigation",
+      "dc": 10,
+      "name": {"ko": "벽 속의 키 눈금", "en": "Marks Inside the Wall"},
+      "success": {
+       "text": {
+        "ko": "통로 벽에 숯으로 그은 금이 줄지어 있다. 아이들 이름이 여럿이다. 매달린 집에는 문설주가 없어서 여기에 그었나 보다.",
+        "en": "Charcoal lines run along the passage wall, with the names of many children. The hanging houses have no doorposts to mark, so they must have done it here."
+       }
+      },
+      "fail": {"text": {"ko": "통로 벽에 숯으로 그은 금이 줄지어 있다.", "en": "Charcoal lines run along the passage wall."}}
+     }
+    ]
+   }
+  },
+  {
+   "id": "nest_walk",
+   "note_ko": "매달린 집들의 널길 — 성벽 중간 높이 5. 위 마을과 벽 밑을 잇는다",
+   "at": [18, 39],
+   "base": 2,
+   "style": "cottage",
+   "material": "wood",
+   "open": true,
+   "storeys": [
+    {"level": 3, "wall_h": 2.0, "rows": ["                ", "                ", "                ", "                ", "                "], "props": []},
+    {
+     "level": 3,
+     "wall_h": 2.0,
+     "name": {"ko": "매달린 집들", "en": "The Hanging Houses"},
+     "rows": ["                ", "................", "................", "                ", "                "],
+     "deck": {"kind": "planks", "tone": 0.8, "legs": 3.0},
+     "zones": [{"id": "nest_walk", "rect": [0, 0, 16, 5]}],
+     "props": [["clothesline", "sheets", 6, 1, "walk"], ["bedroll", "used", 11, 1, "walk"]],
+     "objects": [{"cell": [14, 1], "id": "nest_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 22, "white_bread": 2, "potion_of_healing": 1}}],
+     "examines": [
+      {
+       "id": "nest_tables",
+       "cell": [9, 1],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 10,
+       "name": {"ko": "차려 둔 저녁", "en": "A Supper Laid Out"},
+       "success": {
+        "text": {
+         "ko": "집마다 문이 열려 있고 상이 차려져 있다. 수저가 하나씩 모자란다. 누가 아직 안 온 것이 아니라, 누가 먼저 뛰어나간 것이다.",
+         "en": "Every door stands open, every table is laid, and each is one spoon short. It isn't that someone hadn't come home yet. Someone had run out first."
+        }
+       },
+       "fail": {"text": {"ko": "집마다 문이 열려 있고 상이 차려져 있다.", "en": "Every door stands open, and every table is laid."}}
       }
      ]
     }
@@ -929,9 +1091,6 @@
   {"cell": [45, 49], "flags": ["impassable"]},
   {"cell": [46, 49], "flags": ["impassable"]},
   {"cell": [34, 36], "flags": ["impassable"]},
-  {"cell": [35, 36], "flags": ["impassable"]},
-  {"cell": [46, 34], "flags": ["impassable"]},
-  {"cell": [47, 34], "flags": ["impassable"]},
   {"cell": [44, 43], "flags": ["impassable"]},
   {"cell": [30, 54], "flags": ["impassable"]},
   {"cell": [34, 24], "flags": ["impassable"]},
@@ -940,12 +1099,40 @@
   {"cell": [44, 53], "flags": ["impassable"]},
   {"cell": [43, 9], "flags": ["impassable"]},
   {"cell": [50, 57], "flags": ["impassable"]},
-  {"cell": [36, 11], "flags": ["impassable"]}
+  {"cell": [36, 11], "flags": ["impassable"]},
+  {"cell": [24, 36], "flags": ["impassable"]},
+  {"cell": [24, 38], "flags": ["impassable"]},
+  {"cell": [26, 39], "flags": ["impassable"]},
+  {"cell": [32, 36], "flags": ["impassable"]},
+  {"cell": [33, 39], "flags": ["impassable"]},
+  {"cell": [34, 38], "flags": ["impassable"]},
+  {"cell": [34, 39], "flags": ["impassable"]},
+  {"cell": [34, 40], "flags": ["impassable"]},
+  {"cell": [35, 36], "flags": ["impassable"]},
+  {"cell": [35, 38], "flags": ["impassable"]},
+  {"cell": [35, 39], "flags": ["impassable"]},
+  {"cell": [35, 40], "flags": ["impassable"]},
+  {"cell": [36, 38], "flags": ["impassable"]},
+  {"cell": [36, 39], "flags": ["impassable"]},
+  {"cell": [36, 40], "flags": ["impassable"]},
+  {"cell": [44, 30], "flags": ["impassable"]},
+  {"cell": [45, 38], "flags": ["impassable"]},
+  {"cell": [45, 39], "flags": ["impassable"]},
+  {"cell": [45, 40], "flags": ["impassable"]},
+  {"cell": [46, 36], "flags": ["impassable"]},
+  {"cell": [46, 38], "flags": ["impassable"]},
+  {"cell": [46, 39], "flags": ["impassable"]},
+  {"cell": [46, 40], "flags": ["impassable"]},
+  {"cell": [47, 38], "flags": ["impassable"]},
+  {"cell": [47, 39], "flags": ["impassable"]},
+  {"cell": [47, 40], "flags": ["impassable"]}
  ],
  "discoveries": [
   {"zone": "square", "size": "medium", "name": {"ko": "일곱째 관문 광장", "en": "The Seventh Gate Square"}},
   {"zone": "anchor_top", "size": "medium", "name": {"ko": "관문 탑 꼭대기", "en": "The Top of the Gate Tower"}},
-  {"zone": "gate", "size": "small", "name": {"ko": "열린 관문", "en": "The Open Gate"}}
+  {"zone": "gate", "size": "small", "name": {"ko": "열린 관문", "en": "The Open Gate"}},
+  {"zone": "nest_walk", "size": "small", "name": {"ko": "매달린 집들", "en": "The Hanging Houses"}},
+  {"zone": "wall_passage", "size": "small", "name": {"ko": "벽 속 통로", "en": "The Passage in the Wall"}}
  ],
  "zone_rewards": [{"zone": "square", "step": "combat_close_major"}, {"zone": "tower_stair", "step": "combat_close_major"}],
  "art": {
@@ -961,7 +1148,10 @@
   "buildings": [],
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "air": {"motes": [["amber", 3], ["leaf", 1]], "density": 1.1, "haze": 0.1, "mist_col": [0.95, 0.68, 0.34], "mist": [0.8, 1.0, 0.12, 0.004]},
-  "moods": [{"when": ["seventh_anchor_cut"], "exposure": 0.78, "sfx": "far_bell"}],
+  "moods": [
+   {"when": ["seventh_anchor_cut"], "exposure": 0.78, "sfx": "far_bell"},
+   {"rect": [0, 38, 80, 30], "when": ["!seventh_anchor_cut"], "exposure": 0.96, "tint": [1.1, 0.98, 0.84], "shadow": [0.92, 0.84, 0.96]}
+  ],
   "clean_walls": [[0, 64, 79, 69]],
   "stories": [{"scene": "stopped_dusk", "at": [42, 38]}, {"scene": "family_fled", "at": [26, 42]}],
   "ruin_build": [
@@ -982,7 +1172,18 @@
    {"kind": "tree", "x": 58.5, "z": 36.5, "s": 1.1, "leaf": "leaves_red"},
    {"kind": "wall_low", "x": 24.5, "z": 43.5, "len": 3.0},
    {"kind": "column", "x": 34.5, "z": 69.5, "h": 1.3, "r": 0.22, "broken": true},
-   {"kind": "stele", "x": 46.5, "z": 70.5, "s": 0.9, "tilt": 0.06}
+   {"kind": "stele", "x": 46.5, "z": 70.5, "s": 0.9, "tilt": 0.06},
+   {"kind": "recess", "x0": 49.7, "x1": 51.3, "y0": 2.0, "spring": 3.5, "z": 38.18},
+   {"kind": "hanger", "x": 20.2, "z": 38.0, "y": 5.0, "w": 3.4, "key": "shingle", "lit": true},
+   {"kind": "hanger", "x": 24.2, "z": 38.0, "y": 5.0, "w": 3.0, "key": "tile"},
+   {"kind": "hanger", "x": 28.0, "z": 38.0, "y": 5.0, "w": 2.6, "key": "slate", "lit": true},
+   {"kind": "hanger", "x": 32.0, "z": 38.0, "y": 5.0, "w": 3.4, "key": "shingle"},
+   {"kind": "hanger", "x": 7.4, "z": 38.0, "y": 4.2, "w": 3.2, "key": "slate"},
+   {"kind": "hanger", "x": 12.2, "z": 38.0, "y": 5.4, "w": 3.6, "key": "tile", "lit": true},
+   {"kind": "hanger", "x": 15.4, "z": 38.0, "y": 3.4, "w": 2.4, "key": "shingle"},
+   {"kind": "hanger", "x": 53.0, "z": 38.0, "y": 5.5, "w": 3.2, "key": "tile", "lit": true},
+   {"kind": "hanger", "x": 69.6, "z": 38.0, "y": 4.6, "w": 3.6, "key": "slate", "lit": true},
+   {"kind": "hanger", "x": 74.4, "z": 38.0, "y": 5.4, "w": 3.0, "key": "shingle"}
   ],
   "ruin_block": [[34, 69], [46, 70], [28, 14], [58, 36]],
   "ruin_prop_gain": 0.85,
@@ -994,7 +1195,6 @@
    {"id": "bench", "v": "base", "at": [36, 45]},
    {"id": "bench", "v": "base", "at": [45, 49]},
    {"id": "cart", "v": "hay", "at": [34, 36]},
-   {"id": "cart", "v": "broken", "at": [46, 34]},
    {"id": "barrel", "v": "intact", "at": [44, 43]},
    {"id": "crate", "v": "stack", "at": [30, 54]},
    {"id": "flower_box", "v": "flowers", "at": [34, 24]},
@@ -1013,8 +1213,86 @@
    {"id": "bottles", "v": "fallen", "at": [46, 13]},
    {"id": "bottles", "v": "group", "at": [45, 14]},
    {"id": "papers", "v": "a", "at": [38, 46]},
-   {"id": "fallen_leaves", "v": "autumn", "at": [35, 51]}
+   {"id": "fallen_leaves", "v": "autumn", "at": [35, 51]},
+   {"id": "barrel", "v": "intact", "at": [33, 39], "note": "wall_town"},
+   {"id": "crate", "v": "stack", "at": [26, 39], "note": "wall_town"},
+   {"id": "sack", "v": "pile", "at": [24, 38], "note": "wall_town"},
+   {"id": "bench", "v": "base", "at": [32, 36], "note": "wall_town"},
+   {"id": "flower_box", "v": "dead", "at": [24, 36], "note": "wall_town"},
+   {"id": "cart", "v": "broken", "at": [44, 30], "note": "wall_town"}
+  ],
+  "ruin_stairs": [
+   [38, 32, "^"],
+   [39, 32, "^"],
+   [40, 32, "^"],
+   [41, 32, "^"],
+   [42, 32, "^"],
+   [43, 32, "^"],
+   [38, 34, "^"],
+   [39, 34, "^"],
+   [40, 34, "^"],
+   [41, 34, "^"],
+   [42, 34, "^"],
+   [43, 34, "^"],
+   [38, 36, "^"],
+   [39, 36, "^"],
+   [40, 36, "^"],
+   [41, 36, "^"],
+   [42, 36, "^"],
+   [43, 36, "^"],
+   [38, 38, "^"],
+   [39, 38, "^"],
+   [40, 38, "^"],
+   [41, 38, "^"],
+   [42, 38, "^"],
+   [43, 38, "^"],
+   [38, 40, "^"],
+   [39, 40, "^"],
+   [40, 40, "^"],
+   [41, 40, "^"],
+   [42, 40, "^"],
+   [43, 40, "^"],
+   [38, 42, "^"],
+   [39, 42, "^"],
+   [40, 42, "^"],
+   [41, 42, "^"],
+   [42, 42, "^"],
+   [43, 42, "^"]
   ]
  },
- "source": "original"
+ "source": "original",
+ "links": [
+  {"a": [30, 37], "b": [162, 62], "kind": "ladder", "name": {"ko": "매달린 집들로 내려가기", "en": "Climb down to the hanging houses"}, "name_b": {"ko": "성벽 위로 올라가기", "en": "Climb up to the wall top"}},
+  {"a": [150, 63], "b": [17, 41], "kind": "ladder", "name": {"ko": "벽 밑으로 내려가기", "en": "Climb down to the foot of the wall"}, "name_b": {"ko": "매달린 집들로 올라가기", "en": "Climb up to the hanging houses"}},
+  {"a": [50, 38], "b": [154, 46], "kind": "cave", "name": {"ko": "벽 속 통로로 들어가기", "en": "Into the passage in the wall"}, "name_b": {"ko": "벽 밑으로 나가기", "en": "Out to the foot of the wall"}},
+  {
+   "a": [60, 37],
+   "b": [125, 31],
+   "kind": "rope",
+   "name": {"ko": "쇠사슬 타고 탑으로 건너기", "en": "Cross to the tower along the chain"},
+   "name_b": {"ko": "쇠사슬 타고 성벽 위로 건너기", "en": "Cross to the wall top along the chain"},
+   "bar": {
+    "flag": "sg_chain_down",
+    "end": "a",
+    "text": {"ko": "탑으로 가는 쇠사슬이 팽팽하게 당겨져 손이 닿지 않는다. 어디선가 풀어 주어야 늘어진다.", "en": "The chain to the tower is drawn tight, far out of reach. It has to be let out from somewhere."}
+   }
+  }
+ ],
+ "movers": [
+  {"id": "post_w", "kind": "custom", "file": "gate_mesh", "fn": "post", "cell": [35.0, 36.9], "y": 0, "h": 5.0, "jib": 2.6},
+  {"id": "cradle_w", "kind": "custom", "file": "gate_mesh", "fn": "cradle", "cell": [35.0, 39.5], "y": 0, "r": 1.25},
+  {"id": "weight_w", "kind": "custom", "file": "gate_mesh", "fn": "weight", "cell": [35.0, 39.5], "y": 2.3, "r": 1.1, "h": 2.5, "when": ["!seventh_anchor_cut"]},
+  {"id": "weight_chain_w", "kind": "custom", "file": "gate_mesh", "fn": "span", "cell": [35.0, 39.5], "y": 10.9, "to": [0, -4.0, 0], "sag": 0, "sz": 0.95, "when": ["!seventh_anchor_cut"]},
+  {"id": "weight_down_w", "kind": "custom", "file": "gate_mesh", "fn": "weight", "cell": [35.0, 39.5], "y": 0.05, "r": 1.1, "h": 2.5, "when": ["seventh_anchor_cut"]},
+  {"id": "post_e", "kind": "custom", "file": "gate_mesh", "fn": "post", "cell": [46.0, 36.9], "y": 0, "h": 5.0, "jib": 2.6},
+  {"id": "cradle_e", "kind": "custom", "file": "gate_mesh", "fn": "cradle", "cell": [46.0, 39.5], "y": 0, "r": 1.25},
+  {"id": "weight_e", "kind": "custom", "file": "gate_mesh", "fn": "weight", "cell": [46.0, 39.5], "y": 2.3, "r": 1.1, "h": 2.5, "when": ["!seventh_anchor_cut"]},
+  {"id": "weight_chain_e", "kind": "custom", "file": "gate_mesh", "fn": "span", "cell": [46.0, 39.5], "y": 10.9, "to": [0, -4.0, 0], "sag": 0, "sz": 0.95, "when": ["!seventh_anchor_cut"]},
+  {"id": "weight_down_e", "kind": "custom", "file": "gate_mesh", "fn": "weight", "cell": [46.0, 39.5], "y": 0.05, "r": 1.1, "h": 2.5, "when": ["seventh_anchor_cut"]},
+  {"id": "chain_cross", "kind": "custom", "file": "gate_mesh", "fn": "span", "cell": [35.0, 36.9], "y": 4.9, "to": [11.0, 0, 0], "sag": 1.3, "sz": 1.1},
+  {"id": "chain_tower", "kind": "custom", "file": "gate_mesh", "fn": "span", "cell": [46.0, 36.9], "y": 4.9, "to": [9.0, 3.6, 11.5], "sag": 1.0, "sz": 1.1},
+  {"id": "chain_square", "kind": "custom", "file": "gate_mesh", "fn": "span", "cell": [35.0, 36.9], "y": 4.9, "to": [-6.5, -6.2, 29.6], "sag": 1.6, "sz": 1.2, "when": ["!seventh_anchor_cut"]},
+  {"id": "heap_a", "kind": "custom", "file": "gate_mesh", "fn": "heap", "cell": [32.5, 46.5], "y": 0, "n": 9, "seed": 3, "when": ["seventh_anchor_cut"]},
+  {"id": "heap_b", "kind": "custom", "file": "gate_mesh", "fn": "heap", "cell": [31.0, 56.5], "y": 0, "n": 10, "seed": 8, "when": ["seventh_anchor_cut"]}
+ ]
 }

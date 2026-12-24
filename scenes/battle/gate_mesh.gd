@@ -1,9 +1,9 @@
 extends "res://scenes/battle/mover_meshes.gd"
 ## 일곱째 관문의 큰 볼거리(2026-12-24 스테이지 개별화). map_movers "custom" {"file": "gate_mesh", "fn"}:
-##   span {to: [dx, dy, dz], sag, sz} 두 자리를 잇는 거대한 쇠사슬 · weight {r, h} 사슬에 매달린 추 · post {h} 사슬 매는 쇠기둥 · cradle {r} 추 받침 돌 · heap {n} 떨어져 쌓인 사슬
+##   span {to: [dx, dy, dz], sag, sz} 두 자리를 잇는 거대한 쇠사슬 · weight {r, h} 사슬에 매달린 추 · post {h, jib: 앞으로 내민 팔 길이} 사슬 매는 쇠기둥 · cradle {r} 추 받침 돌 · heap {n} 떨어져 쌓인 사슬
 
-const DARK := Color(0.07, 0.07, 0.085)
-const EDGE := Color(0.17, 0.165, 0.17)
+const DARK := Color(0.1, 0.1, 0.115)
+const EDGE := Color(0.22, 0.21, 0.21)
 const RUST := Color(0.2, 0.1, 0.05)
 const BRASS2 := Color(0.45, 0.28, 0.08)
 const STONE2 := Color(0.3, 0.29, 0.26)
@@ -67,6 +67,10 @@ func post(d: Dictionary) -> void:
 		bar(Vector3(s * 0.8, 0.7, 0.2), Vector3(0, h * 0.72, 0), 0.12, DARK * 1.4)
 	for y: float in [h * 0.35, h * 0.7, h * 0.97]:
 		box(Vector3(0, y, 0), Vector3(0.38, 0.1, 0.38), RUST)
+	var j := float(d.get("jib", 0.0))
+	if j > 0.0:
+		box(Vector3(0, h * 0.95, j * 0.5), Vector3(0.2, 0.18, j * 0.5 + 0.25), EDGE)
+		bar(Vector3(0, h * 0.62, 0.2), Vector3(0, h * 0.92, j * 0.85), 0.11, DARK * 1.4)
 
 
 func cradle(d: Dictionary) -> void:

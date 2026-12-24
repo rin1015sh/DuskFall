@@ -169,3 +169,23 @@ func test_rine_at_camp() -> void:
 		own(n)
 	assert_true(_by_id(b["world"], "rine") != null)
 	assert_eq(Dialogue.start_node({"flags": {"rine_knows_father": true}}, RulesDB.get_entry("dialogue", "rine_camp")), "greet_knows")
+
+
+## 위 마을(높이 8)에서 광장(높이 2)으로 가는 길 넷: 큰 계단·매달린 집·벽 속 통로·탑으로 가는 쇠사슬
+func test_wall_town_levels_and_chain() -> void:
+	var w := _built()
+	var g: Node = w["grid"]
+	assert_eq(g.height(Vector2i(40, 25)), 8)
+	assert_eq(g.height(Vector2i(40, 45)), 2)
+	for y in range(30, 45):
+		assert_true(absi(g.height(Vector2i(41, y)) - g.height(Vector2i(41, y + 1))) <= 1, "큰 계단은 걸어서 오르내린다 %d" % y)
+	var brake := Vector2i(-1, -1)
+	for c: Vector2i in g.objects:
+		if str(g.objects[c].get("id", "")) == "chain_brake":
+			brake = c
+	assert_true(brake.x >= 0)
+	assert_false(w["flags"].has("sg_chain_down"))
+	w["surfaces"].world_ref = w
+	g.move_creature(w["party"][0], brake + Vector2i(0, 1))
+	Levers.pull(w, brake, w["party"][0])
+	assert_true(w["flags"].has("sg_chain_down"), "사슬이 늘어지면 탑 권양기 방으로 건널 수 있다")

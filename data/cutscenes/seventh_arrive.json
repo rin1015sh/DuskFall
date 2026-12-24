@@ -1,0 +1,14 @@
+{
+ "schema": "cutscene_v1",
+ "id": "seventh_arrive",
+ "map": "seventh_gate",
+ "on": {"arrive": true},
+ "steps": [
+  {"cam": [40, 8], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.4},
+  {"fade": 0, "fade_sec": 1.2, "cam": [40, 22], "sec": 3.0, "text": {"ko": "아무 소리도 없다. 굴뚝 연기가 굴뚝 위에 그대로 서 있다.", "en": "There is no sound at all. The smoke stands still above the chimneys."}},
+  {"cam": [40, 42], "zoom": 0.5, "sec": 3.8, "text": {"ko": "길이 성벽 끝에서 끊기고, 벽 아래에 집들이 매달려 있다. 그 위로 쇠사슬이 마을을 가로지른다.", "en": "The road ends at the wall's edge, and houses hang from the face of it. Great chains cross the village overhead."}},
+  {"cam": [42, 54], "zoom": 0.5, "sec": 3.0, "title": {"ko": "일곱째 관문", "en": "The Seventh Gate"}, "sub": {"ko": "열려 있었던 문", "en": "The Gate That Was Open"}},
+  {"cam": "party", "zoom": 1.0, "sec": 1.6}
+ ],
+ "source": "original"
+}
