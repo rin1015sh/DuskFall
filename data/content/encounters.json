@@ -47,7 +47,7 @@
         {"foes": [{"cell": [69, 14], "monster": "long_shadow"}], "min": "hard", "round": 3, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "Shadows rise from the ash", "ko": "재 속에서 그림자가 일어선다"}}
       ]
     },
-    {"id": "er_den", "map": "ember_road", "zone": "wolf_den", "elite": {"hp": 1.3, "dmg": 1.6, "hit": 1}, "source": "original",
+    {"id": "er_den", "map": "ember_road", "zone": "wolf_den", "elite": {"hp": 1.25, "dmg": 1.5, "hit": 1}, "source": "original",
       "waves": [
         {"foes": [{"cell": [23, 30], "monster": "wolf"}, {"cell": [23, 32], "monster": "wolf"}], "min": "normal", "round": 2, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "The hunting wolves return to the den", "ko": "사냥 나갔던 늑대들이 굴로 돌아온다"}},
         {"foes": [{"cell": [21, 30], "monster": "dire_wolf"}], "min": "hard", "round": 3, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "The alpha's mate comes out of the den", "ko": "우두머리의 짝이 굴 안에서 나온다"}}
@@ -79,7 +79,7 @@
         {"foes": [{"cell": [104, 54], "monster": "amber_wraith"}, {"cell": [98, 45], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "More wraiths descend", "ko": "망령이 더 내려온다"}}
       ]
     },
-    {"id": "af_wraiths_b", "map": "amber_fields", "zone": "field_wraiths_b", "elite": {"hp": 1.2, "dmg": 1.35, "hit": 1}, "source": "original",
+    {"id": "af_wraiths_b", "map": "amber_fields", "zone": "field_wraiths_b", "elite": {"hp": 1.1, "dmg": 1.2, "hit": 0}, "source": "original",
       "waves": [
         {"foes": [{"cell": [128, 113], "monster": "amber_wraith"}, {"cell": [121, 113], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths step out of the frozen wheat", "ko": "굳은 밀 사이에서 망령이 걸어 나온다"}}
       ]
@@ -117,7 +117,7 @@
       ],
       "spoils": [{"item": "robe_of_keen_focus", "on": "rr_house_0"}, {"item": "sidestep_shoes", "on": "rr_ashcloak_0"}]
     },
-    {"id": "ob_stacks", "map": "old_observatory", "zone": "stacks", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original",
+    {"id": "ob_stacks", "map": "old_observatory", "zone": "stacks", "elite": {"hp": 1.15, "dmg": 1.3, "hit": 1}, "source": "original",
       "waves": [
         {"caller": "stacks_mage_0", "foes": [{"cell": [52, 22], "monster": "dusk_mage"}], "min": "normal", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "A mage appears from behind the shelves", "ko": "서가 뒤에서 마법사가 나타난다"}}
       ],
@@ -223,6 +223,6 @@
       "spoils": [{"item": "pendant_of_quiet_counsel", "on": "shelter_brother_0"}]
     },
     {"id": "ag_keepers", "map": "amber_garden", "zone": "garden", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original"},
-    {"id": "gn_top", "map": "gnomon", "zone": "gnomon_top", "elite": {"hp": 1.4, "dmg": 1.8, "hit": 2}, "source": "original"}
+    {"id": "gn_top", "map": "gnomon", "zone": "gnomon_top", "elite": {"hp": 1.35, "dmg": 1.7, "hit": 1}, "source": "original"}
   ]
 }

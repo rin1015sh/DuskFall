@@ -4,6 +4,6 @@
   "levels": [
     {"id": "story", "rank": 0, "foe_hp": 0.7, "foe_hit": 0, "waves": false, "roles": false, "focus": 0.0, "finish": false, "legendary": 0, "supplies": 40, "shop": 0.5, "source": "original"},
     {"id": "normal", "rank": 1, "foe_hp": 1.0, "foe_hit": 0, "waves": true, "roles": true, "focus": 1.5, "finish": false, "legendary": 1, "supplies": 40, "shop": 0.0, "source": "original"},
-    {"id": "hard", "rank": 2, "foe_hp": 1.2, "foe_hit": 2, "waves": true, "roles": true, "focus": 2.0, "finish": true, "legendary": 3, "supplies": 80, "shop": -0.5, "source": "original"}
+    {"id": "hard", "rank": 2, "foe_hp": 1.2, "foe_hit": 2, "waves": true, "roles": true, "focus": 2.0, "finish": true, "legendary": 2, "supplies": 80, "shop": -0.5, "source": "original"}
   ]
 }

@@ -51,7 +51,7 @@ func test_hard_scales_foes_once() -> void:
 	var base: Dictionary = RulesDB.get_entry("monster", "dire_wolf")
 	Difficulty.apply(b["world"])
 	Difficulty.apply(b["world"])
-	assert_eq(foe.hp_max, roundi(int(base["hp"]) * 1.3))
+	assert_eq(foe.hp_max, roundi(int(base["hp"]) * 1.2))
 	assert_eq(foe.hp, foe.hp_max)
 	assert_eq(int(foe.get_meta("monster")["actions"][0]["bonus"]), int(base["actions"][0]["bonus"]) + 2)
 	assert_eq(int(RulesDB.get_entry("monster", "dire_wolf")["actions"][0]["bonus"]), int(base["actions"][0]["bonus"]), "원본 데이터는 그대로")
@@ -222,7 +222,7 @@ func test_legendary_action_after_a_party_turn() -> void:
 		w["turns"].order = b["party"] + [boss]
 		pc.hp = 200
 		pc.hp_max = 200
-		var want: int = {"story": 0, "normal": 1, "hard": 3}[diff]
+		var want: int = {"story": 0, "normal": 1, "hard": 2}[diff]
 		assert_eq(Legendary.left(w, boss), want, diff)
 		var done := 0
 		for i in 5:
