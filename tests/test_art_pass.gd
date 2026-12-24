@@ -22,13 +22,13 @@ func _diff(a: Image, b: Image, r: Rect2i) -> int:
 func test_portrait_is_deterministic_and_opaque() -> void:
 	var a: Image = P.paint(_look(), 3)
 	var b: Image = P.paint(_look(), 3)
-	assert_eq(a.get_size(), Vector2i(64, 64))
+	assert_eq(a.get_size(), Vector2i(144, 168))
 	assert_eq(a.get_data(), b.get_data(), "같은 모습·씨앗이면 같은 그림")
 	assert_true(a.get_pixel(0, 0).a > 0.99, "바탕까지 칠한다(옷 색 빛)")
 	# 눈 흰자(밝고 채도 낮은 점)가 눈 높이에 있다
 	var white := 0
-	for y in range(24, 34):
-		for x in range(14, 44):
+	for y in range(62, 78):
+		for x in range(42, 92):
 			var c := a.get_pixel(x, y)
 			if c.get_luminance() > 0.68 and c.s < 0.2:
 				white += 1
@@ -37,10 +37,10 @@ func test_portrait_is_deterministic_and_opaque() -> void:
 
 func test_portrait_extras_show() -> void:
 	var plain: Image = P.paint(_look(), 0)
-	assert_true(_diff(P.paint(_look({"extras": ["beard"]}), 0), plain, Rect2i(12, 36, 32, 20)) > 60, "수염이 턱을 덮는다")
-	assert_true(_diff(P.paint(_look({"extras": ["ears_pointed"]}), 0), plain, Rect2i(42, 14, 18, 18)) > 15, "뾰족 귀")
+	assert_true(_diff(P.paint(_look({"extras": ["beard"]}), 0), plain, Rect2i(44, 86, 56, 30)) > 600, "수염이 턱을 덮는다")
+	assert_true(_diff(P.paint(_look({"extras": ["ears_pointed"]}), 0), plain, Rect2i(100, 40, 30, 46)) > 200, "뾰족 귀")
 	var helm: Image = P.paint(_look({"helmet": true}), 0)
-	var c := helm.get_pixel(24, 14)
+	var c := helm.get_pixel(84, 28)
 	assert_true(absf(c.r - c.b) < 0.14, "투구는 쇠 색(머리카락 대신) %s" % c)
 
 
@@ -54,7 +54,7 @@ func test_portrait_follows_every_customization() -> void:
 		{"eye_style": "eye_fierce"}, {"eye_color": "#40a0ff"}, {"skin": "#6a4a3a"}, {"hair": "#d8642a"}, {"mood": "angry"}, {"mood": "smile"},
 		{"body_mul": {"hip": 1.1}}, {"template": "dwarf"}, {"template": "small"}, {"armor": {"id": "x", "material": "steel", "cover": ["torso"]}},
 		{"outfit": {"parts": ["tabard"], "accent": "#c9a24a"}}, {"extras": ["tusks"]}, {"extras": ["horns"]}, {"extras": ["snout"]}]:
-		assert_true(_diff(P.paint(_look(e), 0), base, Rect2i(0, 0, 64, 64)) > 5, "초상에 나타나야 함: %s" % [e])
+		assert_true(_diff(P.paint(_look(e), 0), base, Rect2i(0, 0, 144, 168)) > 5, "초상에 나타나야 함: %s" % [e])
 
 
 ## 표정: 다치면 지친·아픈 얼굴, 쓰러지면 눈을 감는다. 모든 몬스터가 같은 화가로 그려진다
@@ -69,7 +69,7 @@ func test_portrait_moods_and_monsters() -> void:
 	assert_eq(P.mood_of(c), "pain")
 	c.hp = 0
 	assert_eq(P.mood_of(c), "closed")
-	var blank: Image = P.C.new().image()
+	var blank: Image = P.Ink.new().image({}, "skin")
 	for m: Dictionary in RulesDB.entries("monster"):
 		if not (m.get("art", {}) as Dictionary).has("doll"):
 			continue
@@ -77,7 +77,30 @@ func test_portrait_moods_and_monsters() -> void:
 		n.set_meta("monster", m)
 		n.set_meta("art", m["art"])
 		var im: Image = P.paint(P.Cutout.monster_look(n), 1)
-		assert_true(_diff(im, blank, Rect2i(16, 16, 32, 32)) > 1000, "몬스터 초상 %s" % m["id"])
+		assert_true(_diff(im, blank, Rect2i(36, 40, 72, 84)) > 5000, "몬스터 초상 %s" % m["id"])
+
+
+## 먹선 초상(2026-12-24): 데이터에 있는 모든 머리·수염·눈 이름에 구운 부품이 있고, 수염은 귀까지 올라가지 않는다
+func test_portrait_parts_cover_the_data() -> void:
+	var App := preload("res://scripts/rules/appearance.gd")
+	for e: Dictionary in App.list("eye_"):
+		for st: String in ["open", "half", "wide", "squint", "side", "shut", "wince"]:
+			assert_true(P.Ink.has_part("%s_%s" % [e["id"], st]), "눈 부품 %s %s" % [e["id"], st])
+	for e: Dictionary in App.list("hair_"):
+		if str(e["id"]) != "hair_none":
+			assert_true(P.Ink.has_part(str(e["id"]) + "_front"), "머리 부품 %s" % e["id"])
+	for e: Dictionary in App.list("beard_"):
+		if str(e["id"]) != "beard_none":
+			assert_true(P.Ink.has_part(str(e["id"]) + "_0") or P.Ink.has_part(str(e["id"]) + "_up_0"), "수염 부품 %s" % e["id"])
+	for m: String in P.MOODS:
+		var d: Dictionary = P.MOODS[m]
+		assert_true(P.Ink.has_part("brow_%d_%d_m0" % [int(d.get("brow_in", 0)), int(d.get("brow_out", 0))]), "눈썹 %s" % m)
+		assert_true(P.Ink.has_part("mouth_%s_f" % d.get("mouth", "calm")), "입 %s" % m)
+	# 귀 옆 볼(귓불 높이까지)은 수염이 있어도 맨살 그대로
+	for id: String in ["beard_full", "beard_braided", "beard_long", "beard_forked", "beard_sage"]:
+		var a: Image = P.paint(_look({"beard": id, "hair_style": "hair_none"}), 0, "calm")
+		var b: Image = P.paint(_look({"beard": "beard_none", "hair_style": "hair_none"}), 0, "calm")
+		assert_eq(_diff(a, b, Rect2i(80, 60, 34, 20)), 0, "%s 귀 둘레" % id)
 
 
 ## 해질녘 보정(ART_DIRECTION 1.3): 맵 art.time — 기본 dusk 1, day 0, 숫자는 그 세기. 후처리 셰이더에 보정이 있다.

@@ -1,12 +1,14 @@
-"""초상 도화지: 144x168도트. 덮인 비율로 자른 또렷한 덩어리 + 재질별 색 단 + 빗금 경계 + 먹선."""
+"""초상 도화지: 144x168도트. 화소마다 색이 아니라 (색 자리, 명암 단)을 적는다 — 게임(scenes/ui/portrait/ink.gd)이 고른 색을 입힌다.
+덮인 비율로 자른 또렷한 덩어리 + 빗금 경계 + 먹선. 색 자리·단 뜻은 SLOTS."""
 import numpy as np, math, random
 from PIL import Image, ImageDraw, ImageFilter
 W,H=144,168
 SS=6
 YY,XX=np.mgrid[0:H,0:W].astype(np.float32); PX=XX+.5; PY=YY+.5
 OFF=[0,0]
+KX=[1.0]  # 몸 너비 배수(가운데 72)
 def crv(p,closed=False,n=14):
-    p=np.array(p,float)+OFF
+    p=np.array(p,float)+OFF; p[:,0]=72+(p[:,0]-72)*KX[0]
     if len(p)==2: return np.linspace(p[0],p[1],n)
     q=np.vstack([p[-1],p,p[0],p[1]]) if closed else np.vstack([2*p[0]-p[1],p,2*p[-1]-p[-2]])
     out=[]; m=len(p) if closed else len(p)-1
@@ -48,39 +50,24 @@ def thin(p,n=40):
     for x,y in pts:
         if 0<=x<W and 0<=y<H: m[y,x]=True
     return m
-def mix(a,b,t): return np.array(a)*(1-t)+np.array(b)*t
-def hx(s): return np.array([int(s[i:i+2],16) for i in (1,3,5)],float)/255
-def lum(c): return .3*c[0]+.59*c[1]+.11*c[2]
-def ramp(col,kind):
-    """0 먹 1 깊은 그늘 2 그늘 3 제 색 4 빛 5 센 빛 6 찬 되비침"""
-    c=hx(col) if isinstance(col,str) else np.array(col)
-    if kind=='skin':
-        l=lum(c)
-        rust=mix((.55,.2,.13),c,.25)
-        return [mix(c*.14,(.10,.05,.07),.6),mix(c*.5,rust*.75,.5),mix(c*.78,rust*1.15,.34),c,mix(c*1.05,(1,.87,.62),.30),mix(c*1.1,(1,.96,.88),.5),mix(c*.85,(.5,.6,.72),.42)]
-    if kind=='hair':
-        return [mix(c*.12,(.05,.04,.07),.5),mix(c*.38,(.16,.08,.1),.25),c*.68,c,mix(c*1.25,(1,.86,.6),.2),mix(c*1.45,(1,.95,.8),.42),mix(c*.7,(.4,.5,.7),.4)]
-    if kind=='metal':
-        return [mix(c*.12,(.04,.05,.08),.5),mix(c*.3,(.1,.12,.2),.3),c*.58,c*.9,mix(c*1.15,(.75,.86,1),.3),mix(c,(1,1,1),.8),mix(c*.7,(.35,.55,.85),.55)]
-    if kind=='leather':
-        return [mix(c*.12,(.06,.03,.03),.5),mix(c*.42,(.2,.06,.05),.25),c*.68,c,mix(c*1.25,(1,.75,.45),.2),mix(c*1.4,(1,.9,.7),.45),mix(c*.7,(.4,.5,.7),.35)]
-    return [mix(c*.12,(.04,.04,.08),.5),mix(c*.42,(.1,.08,.18),.22),c*.7,c,mix(c*1.18,(1,.95,.8),.12),mix(c*1.32,(1,.97,.88),.32),mix(c*.75,(.4,.55,.78),.4)]
+SLOTS=['fix','skin','hair','brow','eye','lip','tunic','acc','acc2','armor','trim','strap','horn','hat','hatacc','cloak','mark','belly','fur','leaf','clear']
+FIX,SKIN,HAIR,BROW,EYE,LIP,TUNIC,ACC,ACC2,ARMOR,TRIM,STRAP,HORN,HAT,HATACC,CLOAK,MARK,BELLY,FUR,LEAF,CLEAR=range(21)
+# fix: 0 먹 1 흰빛 2 흰자 3 흰자 그늘 4 입안 5 이 6 이 그늘 | eye: 0 테 1 짙은 눈동자 2 밝은 눈동자 3 빛 | lip: 0 윗입술 1 아랫입술 2 빛 3 눈구석 분홍
+class Ramp:
+    def __init__(s,slot): s.slot=slot
+    def __getitem__(s,k): return (s.slot,k)
 class Pic:
-    def __init__(s): s.rgb=np.zeros((H,W,3)); s.a=np.zeros((H,W),bool)
+    def __init__(s): s.slot=np.zeros((H,W),np.uint8); s.step=np.zeros((H,W),np.uint8); s.a=np.zeros((H,W),bool)
     def put(s,m,c):
         m=m if m.dtype==bool else m>=.5
-        s.rgb[m]=np.clip(c,0,1); s.a|=m
+        s.slot[m]=c[0]; s.step[m]=c[1]; s.a|=m
     def tone(s,m,field,r):
         m=m if m.dtype==bool else m>=.5
-        k=np.clip(np.floor(field+.5),0,6).astype(int); R=np.clip(np.array(r),0,1)
-        s.rgb[m]=R[k][m]; s.a|=m
-    def shade(s,m,r_from,r_to_shift=-1):
-        """이미 칠한 살·천을 같은 색 단에서 한 단 옮김"""
-        m=m if m.dtype==bool else m>=.5
-        R=np.clip(np.array(r_from),0,1)
-        for y,x in zip(*np.nonzero(m)):
-            d=np.abs(R[:6]-s.rgb[y,x]).sum(1); k=int(d.argmin())
-            if d[k]<.02: s.rgb[y,x]=R[max(0,min(5,k+r_to_shift))]
+        k=np.clip(np.floor(np.broadcast_to(field,(H,W))+.5),0,6).astype(np.uint8)
+        s.slot[m]=r.slot; s.step[m]=k[m]; s.a|=m
+    def shade(s,m,slot=SKIN,n=1):
+        m=(m if m.dtype==bool else m>=.5)&s.a&(s.slot==slot)&(s.step>0)
+        s.step[m]=np.maximum(1,np.where(s.step[m]==6,3,s.step[m].astype(int))-n)
 def lock(pic,pts,w,r,seed=0,ring=.35,bias=0.,t0=.35,t1=.02,edge=(1,1),light=-1,streak=1.,k=None,rw=.12):
     """머리 다발: 길이 방향 가닥 줄 + 빛 띠 + 가장자리 먹선. light -1 = 진행 방향 왼쪽이 밝음"""
     c=crv(pts,False,16); n=len(c); T=np.linspace(0,1,n)
@@ -109,7 +96,7 @@ def fan(pic,A,B,n,w,r,seed=0,order=None,jit=1.2,ring=.35,rj=.05,**kw):
     """두 길잡이 가닥 사이를 다발 n개로 채운다"""
     N_=max(len(A),len(B),5)
     def rs(q):
-        c=crv(q,False,20); return c[np.linspace(0,len(c)-1,N_).round().astype(int)]
+        c=crv(q,False,20)-np.array(OFF); return c[np.linspace(0,len(c)-1,N_).round().astype(int)]
     A=rs(A);B=rs(B); rnd=random.Random(seed)
     ks=list(range(n)); 
     if order=='rev': ks=ks[::-1]

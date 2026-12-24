@@ -120,7 +120,7 @@
 | 무엇 | 원본 → 결과 | 명령 | 언제 다시 |
 | --- | --- | --- | --- |
 | 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT·나무 잎 다시 찍기 LEAF_C는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
-| 얼굴 초상(사람·몬스터 전부) | 모습(Cutout.look) → 64×64 흉상 | 코드(scenes/ui/pixel_portrait.gd + scenes/ui/portrait/, 스레드로 그림·캐시) — 따로 굽지 않음. 시트 `godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> --rows=people,class,species,hair,eyes,beard,mood,monster [--ids=]` | 얼굴·머리 모양·모자·몬스터 머리 손볼 때 |
+| 얼굴 초상(사람·몬스터 전부) | tools/art/portrait_ink/*.py → assets/portrait/parts.png·parts.json(부품 434개, 144×168도트 기준) | `python3 tools/art/portrait_ink/bake.py` 후 `godot --headless --path . --import`. 확인 `godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> --rows=people,class,species,hair,beard,mood,monster --ids=all` | 머리·수염·눈·갑옷 무늬·모자·몬스터 머리를 더하거나 고칠 때(docs/tech/doll.md 초상) |
 | 바닥 장식(풀·꽃·돌멩이·잎·폐허 윗돌) | 코드로 그림 → assets/pixel_decor | `python3 tools/make_decor.py` | 바닥 그림 색이 바뀌거나 장식 추가 |
 | 벽 갓돌(윗면 판석·앞 턱 띠, 돌·이끼, 솟은 벽 윗면 어둠) | 코드로 그림 → assets/pixel_decor/wall_cap.png | `python3 tools/make_wall_cap.py` 뒤 `godot --headless --path . --import` | 벽 윗면 색·판석 모양을 바꿀 때 |
 | 몬스터 도트 | assets/monsters(원화) → assets/pixel_actors | `python3 tools/pixelize_actors.py` | 몬스터 그림 추가·교체 |
@@ -270,6 +270,7 @@
 | 2026-12-24 | 나무·식생 전면 개편: 큰 덩이 → 잎다발 → 잎 끝으로 쌓기(ink_tree.py), 종류마다 수형을 다르게, 외곽선은 맞닿은 색을 0.62배로 누르기만 | 잎을 무작위로 뿌려 수관이 한 덩어리로 뭉개졌고, 외곽선 셰이더가 투명 단계 그림을 검정으로 읽어 나무마다 새까만 테가 둘렸다(전후 docs/art/samples/visual_overhaul/) |
 | 2026-12-24 | 몬스터 전면 개편: 종족마다 두개골·발·손·몸 부위·자세가 다르다(색만 바꾼 양산 금지 — 색만 다른 것은 용 색깔처럼 같은 종 안에서만). 얼굴은 눈·이빨 도트로 필드에서도 읽히게, 큰 생물도 도트 크기는 그대로. 초상은 같은 데이터. | 사용자 지시서 — 모두 같은 몸통·장화·공 머리라 종이 구분되지 않았음 |
 | 2026-12-24 | 초상 광대: 따로 튀어나온 덩이를 없애고 볼을 얼굴 겉면에 묻어 턱까지 완만하게([전후](samples/visual_overhaul/cheek_before_after.png), pface.head_balls). 광대뼈를 앞으로 내밀지 않는다. | 사용자 지적 — 너무 크고 세서 부자연스러움 |
+| 2026-12-24 | 초상은 먹선 도트(144×168): 살은 거의 한 색·그늘은 턱선과 목 가장자리 빗금만, 묘사는 눈·코끝·입·머리 다발에, 재질마다 다른 명암. 수염은 귀 밑에서 끝난다. 부품을 겹쳐 색을 입혀 꾸미기와 장비를 그대로 따른다([게임 초상](samples/portrait_ink/game_people.png)) | 사용자 참고 그림·지시서. 입체로 쌓은 얼굴은 음영이 세밀해 불쾌한 골짜기였다 |
 
 ## 5. 할 일 (아트)
 

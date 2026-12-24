@@ -1,0 +1,42 @@
+"""초상 부품 굽기: python3 tools/art/portrait_ink/bake.py → assets/portrait/parts.png(한 장에 모은 회색 그림) + parts.json(자리).
+화소 값 = 색 자리 × 7 + 명암 단 + 1(0 = 빈 곳). 색 자리 차례는 ink.SLOTS — 게임(scenes/ui/portrait/ink.gd)의 자리 번호와 같아야 한다."""
+import os,json,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from ink import *; import ink,face as F,hair as Ha,dress as D,beasts as B
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../assets/portrait/"); os.makedirs(OUT,exist_ok=True)
+L={}  # 이름 → (그림, 위로 올릴 도트)
+def add(n,p,up=0): L[n]=(p,up)
+for k,b in F.BUILDS.items(): add('neck_'+k,F.neck(b)); add('head_'+k,F.head(b))
+add('skull',F.skull()); add('ear_far',F.ear_far()); add('glow',F.glow_eyes()); add('tusks',F.tusks())
+for k in ('round','point','big'): add('ear_'+k,F.ear(k))
+for k in F.EYES:
+    for s in F.STATES: add(f'{k}_{s}',F.eyes(k,s))
+for i,(a,b) in enumerate(F.BROWS):
+    for x in 'mf':
+        for z in (0,1): add(f'brow_{a}_{b}_{x}{z}',F.brows(a,b,x=='f',z))
+for k in F.MOUTHS:
+    for x in 'mf': add(f'mouth_{k}_{x}',F.mouth(k,x=='f'))
+    add(f'mouth_{k}_b',F.mouth(k,False,3.))
+ink.OFF[1]=12
+for k,f in Ha.STYLES.items():
+    for n,p in f().items():
+        if n!='over': add(f'{k}_{n}',p,12)
+ink.OFF[1]=0
+for k,f in Ha.STYLES.items(): add(f'{k}_over',f()['over'])
+for k in Ha.BEARDS:
+    for i,w in enumerate((0,3)): p,q=Ha.beard(k,w); add(f'{k}_{i}',p); add(f'{k}_up_{i}',q)
+for k,p in D.layers().items(): add(k,p,16 if k=='hat' or k.startswith('crest_') else 0)
+for k,p in B.layers().items(): add(k,p)
+items=[]
+for n,(p,up) in L.items():
+    v=np.where(p.a,p.slot.astype(int)*7+p.step+1,0).astype(np.uint8)
+    if not v.any(): continue
+    y=np.nonzero(v.any(1))[0]; x=np.nonzero(v.any(0))[0]; c=v[y[0]:y[-1]+1,x[0]:x[-1]+1]; items.append((n,c,int(x[0]),int(y[0])-up))
+items.sort(key=lambda t:(-t[1].shape[0],t[0])); AW=1536; x=y=h=0; pos={}
+for n,c,ox,oy in items:
+    if x+c.shape[1]>AW: x=0; y+=h; h=0
+    pos[n]=[x,y,c.shape[1],c.shape[0],ox,oy]; h=max(h,c.shape[0]); x+=c.shape[1]
+im=np.zeros((y+h,AW),np.uint8)
+for n,c,_,_ in items: a=pos[n]; im[a[1]:a[1]+a[3],a[0]:a[0]+a[2]]=c
+Image.fromarray(im,'L').save(OUT+'parts.png',optimize=True)
+json.dump({'size':[W,H],'slots':SLOTS,'chin':{k:b['l'] for k,b in F.BUILDS.items()},'parts':dict(sorted(pos.items()))},open(OUT+'parts.json','w'),separators=(',',':'))
+print(len(items),'부품',im.shape,os.path.getsize(OUT+'parts.png')//1024,'KB')

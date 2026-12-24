@@ -39,7 +39,7 @@
   몬스터 그림은 도트 변환본 assets/pixel_actors(tools/pixelize_actors.py — 같은 이름의 큰 원화 assets/monsters(에셋팩 반실사)에서, 키 84 × 크기 배율 화소로 축소(몬스터만 지형 도트보다 2배 촘촘 — 2026-11-27 결정; 2배 → 쿠와하라 → 평균), 대비 키우기(평균 밝기 유지), 명암 테(왼쪽 위 밝게·오른쪽 아래 어둡게), 그림별 팔레트, 테두리는 굽지 않음(화면 외곽선이 1도트로) — 그림 1화소 = 지형 도트 절반).
 - 캐릭터 생성·외형(2026-12-04): 생성 화면 scenes/ui/character_creation.gd(BG3 배치 — 진행 목록·아이콘 격자·가운데 실제 인형·오른쪽 요약, 상태 creation_model.gd), 게임 시작 때 맵 고르기 뒤 → WorldBuilder leader_spec(같은 클래스 자리, 파티 맨 앞, `--create=0` 끔).
   외형 data/rules/appearance.json(체형 body_m·body_f = 종족마다 성별 하나, 피부 팔레트, 머리 모양 parts, 머리·눈 색, 눈 모양 cell = assets/ui/creation/eyes.png, 수염) → spec.appearance → Cutout.look 덮어쓰기
-  (scripts/rules/appearance.gd) → 인형 doll_rig._build_hair·_build_beard(3D 부품), 초상 portrait/phair.gd(같은 부품 2D). 확인 tools/appearance_sheet.gd·doll_sheet `--hairs=`. tests/test_appearance.gd.
+  (scripts/rules/appearance.gd) → 인형 doll_rig._build_hair·_build_beard(3D 부품), 초상 부품 tools/art/portrait_ink/hair.py(이름이 같은 2D 그림). 확인 tools/appearance_sheet.gd·doll_sheet `--hairs=`. tests/test_appearance.gd.
 - 체형 틀: 보통(인간·엘프·드로우·하프엘프·하프오크·티플링·아스트란), 작은(하플링·노움), 드워프는 작은 체형 변형. 드래곤본은 보통 체형 임시(전용 틀은 나중), 골리앗은 없다.
 - 장비는 `sprite_parts`로 부위를 바꿔 끼우고, 재질·등급은 색 바꾸기 셰이더로 표현한다.
 - 장비 형태(2026-12-12): 장비 코드는 doll_rig에서 떼어 냄 — 갑옷·머리·망토·손·발 scenes/battle/doll_gear.gd, 무기 doll_weapon.gd, 부품 그리기 doll_parts.gd.
@@ -79,17 +79,21 @@
 - 탐험 몸짓: `scene_explore._reach` — 문·레버·계단·자물쇠·살펴보기 = interact, 전리품·시체·함정 = pickup.
 - 테스트 `tests/test_actor_motion.gd`.
 
-## 초상(scenes/ui/pixel_portrait.gd, 2026-12-23)
+## 초상 — 먹선 부품 겹치기(scenes/ui/pixel_portrait.gd, 2026-12-24)
 
 - 원본은 필드 인형과 같은 `Cutout.look(c)` 하나. 외형·장비가 바뀌면 `key`가 바뀌어 초상도 다시 그려진다(따로 맞출 데이터 없음).
-- 파일: `portrait/pcanvas.gd`(64×64 도화지 — 타원체 묶음 `surface` → 법선 → 7단 `ramp`, 가닥 `lock`), `pface.gd`(골격 `shape_of` — 체형 틀·종족 부위·성별로만 갈림, 눈 `EYES`, 입 `MOUTHS`, 표정 `MOODS`, 돌·쇠·나무 결), `phair.gd`(머리·수염), `pgear.gd`(옷·갑옷·망토·머리 장비), `pbeast.gd`(주둥이·부리·거미·벌레·정령·해골).
-- 표정: 부르는 쪽이 `texture_for(c, "angry")`처럼 줄 수 있고, 비우면 `mood_of`(HP 절반 지침 · 4분의 1 고통 · 0 눈 감음 · 공포 상태) → 모습 데이터 `mood` → 씨앗.
-- 화면용 그림은 4배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 작은 칸은 `UiStyle.face_tex`(얼굴만). 자를 때는 `region(tex, 도트 자리)`.
-- 그리기는 약 25ms라 작업 스레드에서 하고 다 되면 같은 텍스처에 채운다(헤드리스는 그 자리에서).
-- 옛 그림: `pixel_portrait_classic.gd`(실행 옵션 `--portrait=classic`).
+- 크기 144×168도트. 구운 부품 그림 한 장(assets/portrait/parts.png + parts.json 자리표)을 `portrait/ink.gd`가 겹치고 고른 색을 입힌다. 화소 값은 색이 아니라 **색 자리 × 7 + 명암 단 + 1**이라 피부·머리·눈·옷 색이 무엇이든 부품은 하나다. png는 `importer="image"`(Image로 읽음)여야 한다.
+- 색 자리(ink.py `SLOTS` = ink.gd `_palette` 줄 차례)·재질마다 다른 7단은 ink.gd `ramp`(살·머리·쇠·가죽·천·짐승 가죽). 흰머리는 가닥이 보이게 조금 눌러 둔다.
+- 부품 이름 = 데이터 이름: `hair_*`(back·front·over) `beard_*`(_0 보통 _1 넓은 턱, `_up` = 콧수염) `eye_*_<상태>` `brow_안_밖` `mouth_*`, 갑옷 `armor.pattern`, 어깨 `form.pauldron`, 겉치레 `outfit.parts`, 머리 장비 `head_look.shape`·`crest`, 짐승·괴물 `anatomy.skull`. 옷은 어깨 너비 셋(_s·_m·_l).
+- 그림 고치기: `tools/art/portrait_ink/`(ink 도화지·face 얼굴·hair 머리와 수염·dress 옷과 모자·wear 재질 도구·beasts 짐승과 괴물) → `bake.py` → `godot --import`. 새 머리 모양·수염·눈·무늬를 데이터에 더하면 여기에도 같은 이름으로 그린다(빠지면 tests/test_art_pass.gd가 잡는다).
+- 수염은 턱 모서리(y 88)에서 시작한다 — 귀까지 올리지 않는다(검사 있음). 볼에는 광대 그늘을 넣지 않는다.
+- 표정: 부르는 쪽이 `texture_for(c, "angry")`처럼 줄 수 있고, 비우면 `mood_of`(HP 절반 지침 · 4분의 1 고통 · 0 눈 감음 · 공포 상태) → 모습 데이터 `mood` → 씨앗. 표는 `MOODS`(눈 상태·눈썹·입). 짐승·괴물 머리는 표정이 하나다.
+- 화면용 그림은 2배 확대 + 밉맵(`screen_image`), 칸의 필터는 `UiStyle.crisp`. 작은 칸은 `UiStyle.face_tex`(얼굴만), 원형 칸은 위쪽 정사각. 자를 때는 `region(tex, 도트 자리)`.
+- 한 장에 약 10ms, 작업 스레드에서 하고 다 되면 같은 텍스처에 채운다(헤드리스는 그 자리에서).
+- 확인: tools/portrait_sheet.gd(`--rows=people,class,species,hair,eyes,beard,mood,monster --ids=all`). 옛 그림: `pixel_portrait_classic.gd`(실행 옵션 `--portrait=classic`).
 
 ## 몬스터 신체 구조 — art.doll.anatomy (2026-12-24)
-- 사람형은 monster_body.gd(몸·발·손·자세·무게)·monster_head.gd(머리), 짐승은 beast_body.gd(몸·머리)·beast_moves.gd(동작), 초상은 portrait/pmonster.gd. 값이 없으면 사람 몸 그대로.
+- 사람형은 monster_body.gd(몸·발·손·자세·무게)·monster_head.gd(머리), 짐승은 beast_body.gd(몸·머리)·beast_moves.gd(동작), 초상은 portrait/ink.gd(HEADS·QUADS — 그림은 tools/art/portrait_ink/beasts.py). 값이 없으면 사람 몸 그대로.
 - 코드에 몬스터 이름을 적지 않는다. 새 몬스터는 데이터에서 고른다:
   - `skull` 사람형: goblin·orc·shaggy·hyena·drake·brute·troll·giant·skull·corpse·gaunt·owl·devil(+`horns` up·ram·wide)·insect·helm·block·rock·shade
   - `skull` 짐승: canine·feline·lion·bear·badger·boar·bovine·equine·dragon·saurian, 소용돌이 몸은 flame·wave

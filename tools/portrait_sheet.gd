@@ -1,6 +1,6 @@
 extends SceneTree
 ## 초상 확인 시트: 줄마다 한 갈래(인물·클래스·종족·머리 모양·눈·수염·표정·몬스터).
-##   godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> [--rows=people,class,species,hair,eyes,beard,mood,monster] [--scale=3] [--classic=1] [--cols=12] [--style=<pstyle.LIST 이름>] [--ids=a,b(몬스터)]
+##   godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> [--rows=people,class,species,hair,eyes,beard,mood,monster] [--scale=3] [--classic=1] [--cols=12] [--ids=a,b(몬스터)]
 
 var _done := false
 
@@ -20,8 +20,6 @@ func _process(_d: float) -> bool:
 	var Cut: GDScript = load("res://scripts/rules/cutout.gd")
 	var App: GDScript = load("res://scripts/rules/appearance.gd")
 	var db: Node = root.get_node("RulesDB")
-	var St: GDScript = load("res://scenes/ui/portrait/pstyle.gd")
-	St.cur = St.LIST[_arg("style", "")]
 	var cols := int(_arg("cols", "12"))
 	var rows: Array = []
 	for kind in _arg("rows", "people,class,species").split(","):
@@ -49,11 +47,14 @@ func _process(_d: float) -> bool:
 					a[key] = str(e["id"])
 					items.append([Cut.look_for(_arg("species", "human"), a, ""), 0])
 			"mood":
-				for m: String in P.Face.MOODS:
+				for m: String in P.MOODS:
 					var a: Dictionary = App.defaults("human", "", "body_f" if items.size() % 2 else "body_m")
 					items.append([Cut.look_for("human", a, ""), 0, m])
 			"monster":
-				for id in _arg("ids", "goblin_warrior,ogre").split(","):
+				var ids := _arg("ids", "goblin_warrior,ogre")
+				if ids == "all":  # 데이터의 몬스터 전부
+					ids = ",".join(PackedStringArray(db.entries("monster").map(func(e: Dictionary) -> String: return str(e["id"]))))
+				for id in ids.split(","):
 					var n := Node.new()
 					n.set_meta("monster", db.get_entry("monster", id))
 					n.set_meta("art", db.get_entry("monster", id).get("art", {}))

@@ -343,6 +343,9 @@ class CirclePortrait extends Control:
 			tex = at.atlas
 			var full := Vector2(tex.get_size())
 			uv_rect = Rect2(at.region.position / full, at.region.size / full)
+		var shown := uv_rect.size * Vector2(tex.get_size())
+		if shown.y > shown.x:  # 세로로 긴 초상은 얼굴이 있는 위쪽을 정사각으로 잘라 넣는다(눌리지 않게)
+			uv_rect.size.y *= shown.x / shown.y
 		var pts := PackedVector2Array()
 		var uvs := PackedVector2Array()
 		for i in 48:

@@ -90,14 +90,11 @@ func test_beast_attack_winds_up_then_lunges() -> void:
 
 
 func test_portrait_follows_the_same_skull() -> void:
-	const M := preload("res://scenes/ui/portrait/pmonster.gd")
 	var pics := {}
 	for id: String in ["gnoll_warrior", "bugbear_warrior", "troll", "ogre", "ghoul", "zombie", "iron_golem", "stone_golem", "earth_elemental", "amber_wraith", "horned_devil", "ice_devil", "stone_giant"]:
 		var lk := _look(RulesDB.get_entry("monster", id))
-		assert_true(M.skull(lk) != "", "%s: 몬스터 머리로 그린다" % id)
 		pics[Portrait.paint(lk, 1).get_data().hex_encode().md5_text()] = id
 	assert_eq(pics.size(), 13, "초상이 서로 다르다")
-	assert_eq(M.skull({"anatomy": {}}), "", "사람은 사람 얼굴 그대로")
 
 
 ## 눈이 옆에 달린 짐승을 비스듬히 보면 먼 쪽 눈은 숨는다(허공에 떠 보이던 것)
