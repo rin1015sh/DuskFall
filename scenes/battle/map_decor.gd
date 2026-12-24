@@ -112,7 +112,7 @@ func _build_props() -> void:
 		mv.surround_b._build_canopy()
 		PlantGround.build(mv, meadow)
 		mv._prof("canopy")
-		mv._ruin = mv.natural == null and bool(mv.art().get("ruin", mv.art().get("surround", null) != false)) and String(mv.art().get("wall", "cave")) == "stone"
+		mv._ruin = mv.natural == null and bool(mv.art().get("ruin", not (mv.art().get("surround") is bool and not mv.art()["surround"]))) and String(mv.art().get("wall", "cave")) == "stone"
 		if mv._ruin:
 			mv.surround_b._build_ruin_decor()
 		elif mv.natural == null and bool(mv.art().get("wall_decor", true)):

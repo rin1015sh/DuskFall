@@ -38,3 +38,20 @@ func test_isern_only_when_not_recruited() -> void:
 	assert_true("isern" in names.call(_built()), "감시탑에서 영입하지 않았으면 마차 터에 있다")
 	var story := {"flags": {"isern_recruited": true}, "dialogue_tags": {}, "party": [], "gone": {}}
 	assert_false("isern" in names.call(_built(story)), "영입했으면 없다")
+
+
+## 스테이지 개별화(2026-12-24): 협곡 바닥은 마차 터보다 네 단 낮고, 밧줄·바위 틈·늑대 굴 뒷굴로 이어진다.
+func test_gorge_and_burrow_ways() -> void:
+	var b := WorldBuilder.build("ember_road", {"story": {}})
+	for n: Node in b.get("nodes", []):
+		own(n)
+	var g: Node = own(b["world"]["grid"])
+	assert_eq(g.height(Vector2i(68, 45)), 0, "협곡 바닥")
+	assert_eq(g.height(Vector2i(68, 28)), 4, "마차 터")
+	var m: Dictionary = RulesDB.get_entry("map", "ember_road")
+	var r: Dictionary = preload("res://scripts/rules/map_check.gd").run(g, m)["reached"]
+	assert_eq(m["links"].size(), 4)
+	for l: Dictionary in m["links"]:
+		for k: String in ["a", "b"]:
+			var c := Vector2i(int(l[k][0]), int(l[k][1]))
+			assert_true([c, c + Vector2i(0, 1), c + Vector2i(1, 0), c + Vector2i(-1, 0)].any(func(q: Vector2i) -> bool: return r.has(q)), "이어진 자리에 닿는다 %s" % c)

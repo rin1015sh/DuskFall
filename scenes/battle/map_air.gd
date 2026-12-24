@@ -19,6 +19,7 @@ const KINDS := {
 	"pollen": {"col": Color(0.95, 0.95, 0.7, 0.4), "size": 1, "drift": Vector3(0.3, 0.02, 0.08), "wob": 0.8},
 	"leaf": {"col": Color(0.72, 0.42, 0.2, 0.9), "size": 2, "drift": Vector3(0.55, -0.32, 0.22), "wob": 0.7},
 	"ash": {"col": Color(0.62, 0.62, 0.64, 0.5), "size": 1, "drift": Vector3(0.1, -0.16, 0.06), "wob": 0.4},
+	"ember": {"col": Color(1.0, 0.5, 0.16, 0.95), "size": 1, "drift": Vector3(0.28, 0.34, 0.05), "wob": 0.6},
 	"amber": {"col": Color(1.0, 0.74, 0.36, 0.5), "size": 1, "drift": Vector3(0.0, 0.0, 0.0), "wob": 0.06},
 	"petal": {"col": Color(0.93, 0.78, 0.68, 0.95), "size": 2, "drift": Vector3(0.0, 0.0, 0.0), "wob": 0.0},
 	"firefly": {"col": Color(0.8, 1.0, 0.45, 0.9), "size": 1, "drift": Vector3(0.0, 0.0, 0.0), "wob": 1.6},

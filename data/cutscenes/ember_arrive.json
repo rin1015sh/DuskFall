@@ -1,0 +1,13 @@
+{
+ "schema": "cutscene_v1",
+ "id": "ember_arrive",
+ "map": "ember_road",
+ "on": {"arrive": true},
+ "steps": [
+  {"cam": [8, 74], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.4},
+  {"fade": 0, "fade_sec": 1.0, "cam": [26, 58], "zoom": 0.5, "sec": 4.0, "sfx": "fire", "text": {"ko": "산이 아직 타고 있다. 불꽃은 없다. 나무 속에서만 탄다.", "en": "The mountain is still burning. There are no flames. It burns inside the trees."}},
+  {"cam": [67, 37], "zoom": 0.5, "sec": 4.6, "title": {"ko": "언덕길", "en": "The Ember Road"}, "sub": {"ko": "피난 마차는 여기까지 왔다", "en": "This Is as Far as the Wagons Got"}},
+  {"cam": "party", "zoom": 1.0, "cut": true, "fade": 0}
+ ],
+ "source": "original"
+}
