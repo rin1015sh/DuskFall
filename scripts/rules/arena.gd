@@ -1,9 +1,9 @@
 extends RefCounted
 ## 보스 싸움터 장치(2026-12-24 사용자 승인 — 해시계탑 꼭대기, 결정 기록 docs/rules/changes/4_environment.md). 맵 `arenas`(집 층의 "arena"도 펴서 여기로 온다):
-##   {"id", "of": 주인 스폰 id,
+##   {"id", "of": 주인 스폰 id(또는 "faction": 무리),
 ##    "shade": {"at": [x, y] 바늘 칸, "len": 칸, "half": 반너비, "from": 도(0 = 북, 시계 방향), "step": 라운드마다 도는 도, "action": 막는 행동 id}
 ##      — 바늘 그림자가 라운드마다 돈다. 그 안에 선 생물은 주인의 그 행동(해의 살) 과녁이 되지 않는다.
-##    "break": {"collapse": 무너짐 id, "hp": 0.5, "count": {"id", "need"}, "flag": 깃발}}
+##    "break": {"collapse": 무너짐 id, "hp": 0.5, "count": {"id", "need"}, "now": 싸움이 시작되자마자, "round": 그 라운드부터, "flag": 깃발, "text": 기록 글}}
 ##      — 주인 HP가 그 비율 이하이거나 장치 셈이 차면 깃발이 서고(예고 — 컷신), 한 라운드를 다 지낸 뒤 라운드가 시작될 때 collapses의 그 바닥이 무너진다.
 ## 무너지는 바닥·낙하는 contraptions.gd 그대로. 상태는 world["arena"] {id: 예고한 라운드} — 저장한다.
 
@@ -16,13 +16,15 @@ static func active(world: Dictionary) -> Array:
 	if all.is_empty() or world.get("turns") == null or not world["turns"].in_combat:
 		return []
 	return all.filter(func(a: Dictionary) -> bool:
+		if a.has("faction"):  # 무리가 주인(호박 정원의 석상들)
+			return world["grid"].creatures().any(func(c: Node) -> bool: return c.faction == str(a["faction"]) and c.team == "enemy" and not c.dead)
 		var m := owner(world, a)
 		return m != null and m.team == "enemy" and not m.dead)
 
 
 static func owner(world: Dictionary, a: Dictionary) -> Node:
 	for c: Node in world["grid"].creatures():
-		if str(c.name) == str(a["of"]):
+		if str(c.name) == str(a.get("of", "")):
 			return c
 	return null
 
@@ -45,7 +47,7 @@ static func shaded(world: Dictionary, a: Dictionary, c: Vector2i) -> bool:
 ## 이 공격이 그림자에 막히나(combat.attack_context)
 static func blocks(world: Dictionary, attacker: Node, target: Node, action: String) -> bool:
 	for a: Dictionary in active(world):
-		if a.has("shade") and str(attacker.name) == str(a["of"]) and str(a["shade"]["action"]) == action and shaded(world, a, world["grid"].cell_of(target)):
+		if a.has("shade") and str(attacker.name) == str(a.get("of", "")) and str(a["shade"]["action"]) == action and shaded(world, a, world["grid"].cell_of(target)):
 			return true
 	return false
 
@@ -69,7 +71,7 @@ static func update(world: Dictionary) -> void:
 			continue
 		var b: Dictionary = a["break"]
 		var m := owner(world, a)
-		var hit: bool = m.hp <= m.hp_max * float(b.get("hp", 0.0))
+		var hit: bool = bool(b.get("now", false)) or b.has("round") and int(world["turns"].round_number) >= int(b["round"]) or m != null and m.hp <= m.hp_max * float(b.get("hp", 0.0))
 		if b.has("count"):
 			hit = hit or (world.get("counters", {}).get(str(b["count"]["id"]), {}) as Dictionary).size() >= int(b["count"]["need"])
 		if not hit:
@@ -81,7 +83,8 @@ static func update(world: Dictionary) -> void:
 			world["flags"] = {}
 		world["flags"][str(b["flag"])] = true
 		world["grid"].set_meta("warned", warned_cells(world))
-		Dice.log_text("바깥 바닥이 떨린다 — 한 라운드 뒤 무너진다")
+		EventBus.on_contraption.emit({"kind": "warn", "cells": Contraptions._cells(Contraptions._entry(world, str(b["collapse"])))})
+		Dice.log_text("%s — 한 라운드 뒤 무너진다" % str(b.get("text", {"ko": "바깥 바닥이 떨린다"})["ko"]))
 
 
 ## 라운드가 시작될 때(예고 뒤 한 라운드를 다 지냈으면 무너뜨린다)

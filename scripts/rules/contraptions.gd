@@ -224,6 +224,9 @@ static func _lower(grid: Node, e: Dictionary) -> void:
 	if e.has("below"):
 		for cell in _cells(e):
 			if grid.in_bounds(cell):
+				var holes: Dictionary = grid.get_meta("holes", {})  # 그림(terrain_ruin)이 이 칸 땅을 그리지 않는다
+				holes[cell] = true
+				grid.set_meta("holes", holes)
 				grid.set_flag(cell, "impassable")
 		return
 	var drop := int(e.get("drop", 1))

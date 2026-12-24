@@ -58,6 +58,9 @@ static func expand(map: Dictionary) -> Dictionary:
 	if (map.get("houses", []) as Array).is_empty() or map.has("houses_open"):
 		return map
 	var m := map.duplicate(true)
+	if not m.has("size"):  # 글자 지도
+		var rw: Array = m["rows"]
+		m["size"] = [String(rw[0]).length(), rw.size()]
 	var sz: Array = m["size"]
 	var w0 := int(sz[0])
 	var h0 := int(sz[1])

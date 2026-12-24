@@ -1908,10 +1908,13 @@
               "stamp",
               "flags",
               "light",
+              "mask",
               "scatter",
               "terrain"
             ]
           },
+          "rows": {"$comment": "mask 글자 그림", "type": "array", "items": {"type": "string"}},
+          "legend": {"type": "object"},
           "note_ko": {
             "type": "string"
           },
@@ -2163,7 +2166,7 @@
     "arenas": {
       "$comment": "보스 싸움터 장치 — 도는 그림자·무너지는 고리(scripts/rules/arena.gd, 2026-12-24)",
       "type": "array",
-      "items": {"type": "object", "required": ["id", "of"]}
+      "items": {"type": "object", "required": ["id"]}
     },
     "movers": {
       "$comment": "살아 있는 배경(그림만 — scenes/battle/map_movers.gd 머리말, 2026-12-24)",

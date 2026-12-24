@@ -34,13 +34,13 @@ func test_rows_maps_bake_like_old_loader() -> void:
 				for f: String in l.get("flags", []):
 					old.set_flag(c, f)
 				if l.has("surface"):
-					surf[y * old.size.x + x] = l["surface"]
+					surf[y * int(t["w"]) + x] = l["surface"]
 		MapStamps.apply(old, map)
 		var stamp_cells := MapStamps.cells(map)
 		var floors: Dictionary = map.get("art", {}).get("floors", {})
 		var bad := 0
 		for c: Vector2i in old.all_cells():
-			var i: int = c.y * old.size.x + c.x
+			var i: int = c.y * int(t["w"]) + c.x  # 집 도면이 있으면 표가 글자 지도보다 넓다
 			var fl: Array = []
 			for f: String in t["flags"].get(i, {}):
 				fl.append(f)

@@ -9,6 +9,7 @@ extends "res://scenes/battle/ruin_mesh.gd"
 ## 재질 = 키트 바닥 id → 유적 재질 키(FLOOR_KEYS, 맵 `art.ruin_floor`가 덮어씀), 그림 assets/ruin_tex(tools/style_lab/ruin/make_ruin_textures.py --out assets/ruin_tex).
 ## 덩어리마다 재질 키별 그물을 만들어 map_chunks가 "rt_<키>" 그물 칸에 넣는다(재질 셰이더 ruin_terrain.gdshader).
 
+const VoidSky := preload("res://scenes/battle/void_sky.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const Contour := preload("res://scenes/battle/ruin_contour.gd")
 const Meadow := preload("res://scenes/battle/map_meadow.gd")
@@ -47,6 +48,8 @@ var rock_walls := false
 var _built := {}  # art.ruin_walls_built — 이 재질의 벽은 바위가 아닌 쌓은 돌(건물·담)
 var _rock_d := {}  # 벽 칸 → 열린 칸까지 거리(1 = 맞닿음)
 var _rock_memo := {}
+var _void := {}  # 허공 칸(void_sky.gd)
+var _void_d := {}  # 땅 칸 → 가장 가까운 허공까지 가로 거리
 
 
 func _init(host) -> void:
@@ -69,6 +72,9 @@ func _init(host) -> void:
 		var xy := k.split(",")
 		var u: Array = art["ruin_under"][k]
 		_under[Vector2i(int(xy[0]), int(xy[1]))] = [float(u[0]), String(u[1])]
+	if art.has("void"):
+		_void = VoidSky.cells(mv._table)
+		_edge_dist()
 	var lo := 999
 	for c: Vector2i in grid.all_cells():
 		lo = mini(lo, grid.height(c))
@@ -155,6 +161,42 @@ func ground_at(p: Vector2) -> float:
 	var o: Vector2i = _stairs[c]
 	var f := Vector2(p.x - c.x - 0.5, p.y - c.y - 0.5).dot(Vector2(o)) + 0.5  # 0 = 높은 쪽 끝, 1 = 낮은 쪽 끝
 	return lerpf(top_h(c), floor_h(c), clampf(f, 0.0, 1.0))
+
+
+## 허공이거나 무너져 뚫린 칸
+func is_void(c: Vector2i) -> bool:
+	return _void.has(c) or grid.has_meta("holes") and (grid.get_meta("holes") as Dictionary).has(c)
+
+
+## 떠 있는 땅: 줄마다 허공까지 가로 거리(가운데가 깊게 늘어지게)
+func _edge_dist() -> void:
+	for y in grid.size.y:
+		var run := 0
+		for x in grid.size.x + 1:
+			var c := Vector2i(x, y)
+			if x < grid.size.x and not _void.has(c):
+				run += 1
+				continue
+			for i in run:
+				_void_d[Vector2i(x - run + i, y)] = mini(i, run - 1 - i) + 1
+			run = 0
+
+
+## 떠 있는 땅의 밑 깊이(칸)
+func hang(c: Vector2i) -> float:
+	var d := int(_void_d.get(c, 1))
+	return 0.75 + 0.62 * float(mini(d, 8)) * lerpf(0.7, 1.25, _smooth3(c)) + _h01(c.x, c.y, 5) * 0.7
+
+
+## 밑으로 뻗은 바위 이
+func _fangs(c: Vector2i, c0: Vector3, c1: Vector3, y: float) -> void:
+	var pid := Vector2(float(posmod(roundi(y * 4.0) * 7 + 3, 997)), 0.0)
+	var a := disp(c0 + Vector3(0, y, 0))
+	var b := disp(c1 + Vector3(0, y, 0))
+	var k := _h01(c.x, c.y, 31)
+	var tip := a.lerp(b, 0.3 + 0.4 * k) - Vector3(0, 0.35 + 0.9 * _h01(c.x, c.y, 32), 0)
+	var dk := Color.WHITE.darkened(0.3)
+	_tri("rock", a, b, tip, Vector3(0, 0, 1), dk, dk, Color.WHITE.darkened(0.55), pid, pid, pid)
 
 
 func _rock_dist() -> void:
@@ -266,7 +308,7 @@ func cliff_kind(c: Vector2i) -> String:
 
 
 func _skip(c: Vector2i) -> bool:
-	return grid.in_bounds(c) and (mv._veil.has(c) or mv.bld_b != null and mv.bld_b.void_cells.has(c))
+	return grid.in_bounds(c) and (is_void(c) or mv._veil.has(c) or mv.bld_b != null and mv.bld_b.void_cells.has(c))
 
 
 # ── 경계선 ─────────────────────────────────────────
@@ -460,11 +502,13 @@ func _faces(c: Vector2i) -> void:
 		var nh := top_h(n)
 		if _stairs.has(n):
 			nh = minf(nh, floor_h(n))
+		if is_void(n):  # 허공에 뜬 땅: 밑이 울퉁불퉁한 바위로 끝난다
+			nh = top - hang(c)
 		if nh >= top - 0.01:
 			continue
 		var c0 := Vector3(c.x + (e[1] as Vector2).x, 0, c.y + (e[1] as Vector2).y)
 		var c1 := Vector3(c.x + (e[2] as Vector2).x, 0, c.y + (e[2] as Vector2).y)
-		var built := cliff_kind(c) == "m"
+		var built := cliff_kind(c) == "m" and not is_void(n)
 		if not built and not _stairs.has(c):
 			_rim(c, c0, c1, e[3], top)
 		if o == Vector2i(0, -1) and grid.in_bounds(n):
@@ -475,6 +519,8 @@ func _faces(c: Vector2i) -> void:
 			_masonry(c, c0, c1, e[3], nh, top, o)
 		else:
 			_rock(c, c0, c1, e[3], nh, top, o)
+		if is_void(n) and o == Vector2i(0, 1):
+			_fangs(c, c0, c1, nh)
 
 
 ## 절벽 윗 모서리 빛 테(2026-12-22 — 동·서·북으로 낮아지는 변은 옆면이 안 보여 땅 그림이 어긋난 것처럼 보였다): 가장자리 안쪽 2도트를 밝게

@@ -1,0 +1,14 @@
+{
+ "schema": "cutscene_v1",
+ "id": "amber_arrive",
+ "map": "amber_garden",
+ "on": {"arrive": true},
+ "steps": [
+  {"cam": [20.5, 36], "zoom": 1.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.8, "text": {"ko": "발밑에서 흙길이 끝난다.", "en": "The dirt road ends beneath your feet."}},
+  {"fade": 0, "fade_sec": 1.2, "cam": [20.5, 37], "zoom": 1.0, "sec": 2.4, "sfx": "amb_dread"},
+  {"cam": [27, 33], "zoom": 0.5, "sec": 4.5, "text": {"ko": "땅이 없다. 정원이 저녁 하늘 한가운데 떠 있다.", "en": "There is no ground. The garden hangs in the middle of the evening sky."}},
+  {"cam": [46, 24], "zoom": 0.5, "sec": 4.5, "title": {"ko": "호박 정원", "en": "The Amber Garden"}, "sub": {"ko": "왕이 끝나지 않게 붙잡아 둔 순간들", "en": "The moments a king would not let end"}},
+  {"cam": [20.5, 34], "zoom": 1.0, "sec": 2.4}
+ ],
+ "source": "original"
+}

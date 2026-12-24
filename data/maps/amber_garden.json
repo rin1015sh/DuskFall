@@ -1,385 +1,44 @@
 {
  "schema": "map_v2",
  "id": "amber_garden",
- "name": {
-  "ko": "호박 정원",
-  "en": "The Amber Garden"
- },
+ "name": {"ko": "호박 정원", "en": "The Amber Garden"},
  "note_ko": "황혼낙하 2막 8절 [2-15](40×40) — 호박 평원 동쪽 끝, 셋째 꿈(dream3_seen) 뒤에만 열린다. 남쪽 정원 문 → 가운데 돌 의자의 베스페론(figures, garden_vesperon) → 북쪽 덩굴 시렁 단(높이 +2). 석상 여섯 = 왕이 이름을 부르는 죽은 이들(왕비·첫째·둘째·셋째·손자·스승). 끝까지 듣기·소원 거래는 싸움 없음, 거부하면 석상(garden_keeper)이 깨어난다: 정면 / 시렁 단 위 / 꽃잎이 멈춘 자리(표면 slow_time) / 정원 문·무너진 담으로 빠져나가기(escapes — 석상은 정원을 떠나지 않는다). JSON이 원본.",
  "area_level": 8,
- "size": [
-  40,
-  40
- ],
+ "size": [66, 50],
  "seed": 2715,
  "light": "bright",
  "layers": [
-  {
-   "type": "fill",
-   "material": "grass",
-   "floor": "ground_meadow",
-   "height": 1
-  },
-  {
-   "type": "scatter",
-   "note_ko": "정원 밖 숲(북)",
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     40,
-     0
-    ],
-    [
-     40,
-     3
-    ],
-    [
-     0,
-     3
-    ]
-   ],
-   "props": [
-    [
-     "tree_broadleaf",
-     3,
-     "autumn"
-    ],
-    [
-     "tree_pine",
-     3,
-     "a"
-    ],
-    [
-     "tree_broadleaf",
-     1,
-     "bare"
-    ]
-   ],
-   "density": 0.34,
-   "min_gap": 2,
-   "block": true
-  },
-  {
-   "type": "scatter",
-   "note_ko": "정원 밖 숲(동)",
-   "points": [
-    [
-     36,
-     2
-    ],
-    [
-     40,
-     2
-    ],
-    [
-     40,
-     40
-    ],
-    [
-     24,
-     40
-    ],
-    [
-     24,
-     36
-    ],
-    [
-     36,
-     35
-    ]
-   ],
-   "props": [
-    [
-     "tree_broadleaf",
-     3,
-     "autumn"
-    ],
-    [
-     "tree_pine",
-     3,
-     "a"
-    ],
-    [
-     "tree_broadleaf",
-     1,
-     "bare"
-    ]
-   ],
-   "density": 0.26,
-   "min_gap": 3,
-   "block": true
-  },
-  {
-   "type": "scatter",
-   "note_ko": "정원 밖 숲(서)",
-   "points": [
-    [
-     0,
-     2
-    ],
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     40
-    ],
-    [
-     0,
-     40
-    ]
-   ],
-   "props": [
-    [
-     "tree_broadleaf",
-     3,
-     "autumn"
-    ],
-    [
-     "tree_pine",
-     3,
-     "a"
-    ]
-   ],
-   "density": 0.34,
-   "min_gap": 3,
-   "block": true
-  },
-  {
-   "type": "region",
-   "note_ko": "정원 안 잔디",
-   "points": [
-    [
-     5,
-     4
-    ],
-    [
-     36,
-     4
-    ],
-    [
-     36,
-     34
-    ],
-    [
-     5,
-     34
-    ]
-   ],
-   "wobble": 0,
-   "material": "grass",
-   "floor": "ground_grass",
-   "edge": "none"
-  },
-  {
-   "type": "wall",
-   "note_ko": "정원 담 — 남쪽 문과 서쪽 무너진 자리만 트였다",
-   "points": [
-    [
-     5,
-     33
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     35,
-     4
-    ],
-    [
-     35,
-     33
-    ],
-    [
-     5,
-     33
-    ]
-   ],
-   "thick": 1,
-   "material": "stone"
-  },
+  {"type": "fill", "material": "grass", "floor": "ground_meadow", "height": 1},
+  {"type": "region", "note_ko": "정원 안 잔디", "points": [[5, 4], [36, 4], [36, 34], [5, 34]], "wobble": 0, "material": "grass", "floor": "ground_grass", "edge": "none"},
+  {"type": "wall", "note_ko": "정원 담 — 남쪽 문과 서쪽 무너진 자리만 트였다", "points": [[5, 33], [5, 4], [35, 4], [35, 33], [5, 33]], "thick": 1, "material": "stone"},
   {
    "type": "region",
    "note_ko": "덩굴 시렁 단(높이 3 — 정원 바닥보다 2단계 위)",
-   "points": [
-    [
-     11,
-     5
-    ],
-    [
-     30,
-     5
-    ],
-    [
-     30,
-     11
-    ],
-    [
-     11,
-     11
-    ]
-   ],
+   "points": [[11, 5], [30, 5], [30, 11], [11, 11]],
    "wobble": 0,
    "height": 3,
    "edge": "cliff",
    "material": "stone",
    "floor": "floor_cobble"
   },
-  {
-   "type": "region",
-   "note_ko": "시렁 단 서쪽 계단",
-   "points": [
-    [
-     13,
-     11
-    ],
-    [
-     15,
-     11
-    ],
-    [
-     15,
-     12
-    ],
-    [
-     13,
-     12
-    ]
-   ],
-   "wobble": 0,
-   "height": 2,
-   "edge": "cliff",
-   "material": "stone",
-   "floor": "floor_cobble"
-  },
-  {
-   "type": "region",
-   "note_ko": "시렁 단 동쪽 계단",
-   "points": [
-    [
-     26,
-     11
-    ],
-    [
-     28,
-     11
-    ],
-    [
-     28,
-     12
-    ],
-    [
-     26,
-     12
-    ]
-   ],
-   "wobble": 0,
-   "height": 2,
-   "edge": "cliff",
-   "material": "stone",
-   "floor": "floor_cobble"
-  },
+  {"type": "region", "note_ko": "시렁 단 서쪽 계단", "points": [[13, 11], [15, 11], [15, 12], [13, 12]], "wobble": 0, "height": 2, "edge": "cliff", "material": "stone", "floor": "floor_cobble"},
+  {"type": "region", "note_ko": "시렁 단 동쪽 계단", "points": [[26, 11], [28, 11], [28, 12], [26, 12]], "wobble": 0, "height": 2, "edge": "cliff", "material": "stone", "floor": "floor_cobble"},
   {
    "type": "path",
    "note_ko": "정원 문 → 돌 의자 → 시렁 단 앞",
-   "points": [
-    [
-     20.5,
-     40
-    ],
-    [
-     20.5,
-     30
-    ],
-    [
-     20.5,
-     22
-    ],
-    [
-     20.5,
-     13
-    ]
-   ],
+   "points": [[20.5, 40], [20.5, 30], [20.5, 22], [20.5, 13]],
    "width": 2.6,
    "grade": false,
    "wobble": 0,
    "material": "stone",
    "floor": "floor_cobble"
   },
-  {
-   "type": "path",
-   "note_ko": "돌 의자 → 서쪽 석상 길",
-   "points": [
-    [
-     20.5,
-     20.5
-    ],
-    [
-     13.5,
-     20.5
-    ]
-   ],
-   "width": 1.6,
-   "grade": false,
-   "material": "stone",
-   "floor": "floor_cobble"
-  },
-  {
-   "type": "path",
-   "note_ko": "돌 의자 → 동쪽 석상 길",
-   "points": [
-    [
-     20.5,
-     20.5
-    ],
-    [
-     27.5,
-     20.5
-    ]
-   ],
-   "width": 1.6,
-   "grade": false,
-   "material": "stone",
-   "floor": "floor_cobble"
-  },
+  {"type": "path", "note_ko": "돌 의자 → 서쪽 석상 길", "points": [[20.5, 20.5], [13.5, 20.5]], "width": 1.6, "grade": false, "material": "stone", "floor": "floor_cobble"},
+  {"type": "path", "note_ko": "돌 의자 → 동쪽 석상 길", "points": [[20.5, 20.5], [27.5, 20.5]], "width": 1.6, "grade": false, "material": "stone", "floor": "floor_cobble"},
   {
    "type": "path",
    "note_ko": "무너진 서쪽 담 — 담 밖으로 돌아 정원 문까지",
-   "points": [
-    [
-     19,
-     37
-    ],
-    [
-     10,
-     37
-    ],
-    [
-     3.2,
-     34
-    ],
-    [
-     2.8,
-     27
-    ],
-    [
-     3.5,
-     21.5
-    ],
-    [
-     8.5,
-     20.8
-    ],
-    [
-     13,
-     20.5
-    ]
-   ],
+   "points": [[19, 37], [10, 37], [3.2, 34], [2.8, 27], [3.5, 21.5], [8.5, 20.8], [13, 20.5]],
    "width": 2,
    "grade": false,
    "material": "earth",
@@ -388,40 +47,7 @@
   {
    "type": "region",
    "note_ko": "돌 의자 단(높이 2)",
-   "points": [
-    [
-     18.6,
-     17.4
-    ],
-    [
-     22.4,
-     17.4
-    ],
-    [
-     23.6,
-     18.6
-    ],
-    [
-     23.6,
-     21.4
-    ],
-    [
-     22.4,
-     22.6
-    ],
-    [
-     18.6,
-     22.6
-    ],
-    [
-     17.4,
-     21.4
-    ],
-    [
-     17.4,
-     18.6
-    ]
-   ],
+   "points": [[18.6, 17.4], [22.4, 17.4], [23.6, 18.6], [23.6, 21.4], [22.4, 22.6], [18.6, 22.6], [17.4, 21.4], [17.4, 18.6]],
    "wobble": 0,
    "height": 2,
    "edge": "none",
@@ -431,503 +57,155 @@
   {
    "type": "region",
    "note_ko": "물결째 굳은 연못",
-   "points": [
-    [
-     30.2,
-     27
-    ],
-    [
-     32.6,
-     26.9
-    ],
-    [
-     34,
-     28.2
-    ],
-    [
-     33.9,
-     30
-    ],
-    [
-     32.5,
-     31
-    ],
-    [
-     30.3,
-     30.9
-    ],
-    [
-     29.2,
-     29.7
-    ],
-    [
-     29.2,
-     28.2
-    ]
-   ],
+   "points": [[30.2, 27], [32.6, 26.9], [34, 28.2], [33.9, 30], [32.5, 31], [30.3, 30.9], [29.2, 29.7], [29.2, 28.2]],
    "wobble": 0,
    "surface": "water",
    "edge": "none"
   },
+  {"type": "flags", "note_ko": "굳은 연못은 못 건넌다", "points": [[30.2, 27], [32.6, 26.9], [34, 28.2], [33.9, 30], [32.5, 31], [30.3, 30.9], [29.2, 29.7], [29.2, 28.2]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "꽃잎이 멈춘 자리(느린 시간) — 서쪽 계단 앞", "points": [[12, 12.2], [17, 12.2], [17.4, 15], [14, 16.2], [11.6, 14.6]], "wobble": 0.5, "surface": "slow_time", "edge": "none"},
+  {"type": "region", "note_ko": "꽃잎이 멈춘 자리 — 동쪽 계단 앞", "points": [[24, 12.2], [29.2, 12.2], [29.6, 14.6], [27, 16.2], [23.6, 15]], "wobble": 0.5, "surface": "slow_time", "edge": "none"},
+  {"type": "region", "note_ko": "꽃잎이 멈춘 자리 — 남서", "points": [[13.6, 23.4], [17.6, 23], [18.6, 25.6], [16.2, 27.8], [13.2, 26.4]], "wobble": 0.5, "surface": "slow_time", "edge": "none"},
+  {"type": "region", "note_ko": "꽃잎이 멈춘 자리 — 남동", "points": [[23.2, 23], [26.8, 22.8], [27, 25.6], [24.4, 27.4], [22.6, 25.8]], "wobble": 0.5, "surface": "slow_time", "edge": "none"},
+  {"type": "flags", "note_ko": "쉴 곳이 아니다", "points": [[5, 4], [36, 4], [36, 34], [5, 34]], "flags": ["no_camp"]},
+  {"type": "flags", "note_ko": "남쪽 테두리(이동 칸 너머)·동쪽·북쪽 숲", "points": [[0, 39], [40, 39], [40, 40], [0, 40]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "북쪽 숲", "points": [[0, 0], [40, 0], [40, 4], [0, 4]], "flags": ["impassable"]},
   {
-   "type": "flags",
-   "note_ko": "굳은 연못은 못 건넌다",
-   "points": [
-    [
-     30.2,
-     27
-    ],
-    [
-     32.6,
-     26.9
-    ],
-    [
-     34,
-     28.2
-    ],
-    [
-     33.9,
-     30
-    ],
-    [
-     32.5,
-     31
-    ],
-    [
-     30.3,
-     30.9
-    ],
-    [
-     29.2,
-     29.7
-    ],
-    [
-     29.2,
-     28.2
-    ]
+   "type": "mask",
+   "note_ko": "[섬] 허공과 떠 있는 조각",
+   "rows": [
+    "                                                                  ",
+    "                                                                  ",
+    "        gg                gggggggg                                ",
+    "   ggggggggggggggggggg  gggggggggggg                              ",
+    "   gggggggggggggggggggggggggggggggggg iii                         ",
+    "   gggggggggggggggggggggggggggggggggg iii                         ",
+    "   gggggggggggggggggggggggggggggggggg  i                          ",
+    "  gggggggggggggggggggggggggggggggggggg       tt        iii        ",
+    "  gggggggggggggggggggggggggggggggggggg   ttttttttt     iii        ",
+    "  gggggggggggggggggggggggggggggggggggg tttttttttttt               ",
+    "  gggggggggggggggggggggggggggggggggggg ttttttttttttt              ",
+    "   ggggggggggggggggggggggggggggggggggg tttttttttttttt       iiii  ",
+    "  gggggggggggggggggggggggggggggggggggg ttttttttttttttt      iiii  ",
+    "  ggggggggggggggggggggggggggggggggggg  ttttttttttttttt        ii  ",
+    "  gggggggggggggggggggggggggggggggggggcctttttttttttttt             ",
+    "  gggggggggggggggggggggggggggggggggggccctttttttttttt              ",
+    "  gggggggggggggggggggggggggggggggggggcc  ttttttttttcc             ",
+    "  gggggggggggggggggggggggggggggggggggg    ttttttttcccc            ",
+    "  gggggggggggggggggggggggggggggggggggg             cckkk  k       ",
+    " ggggggggggggggggggggggggggggggggggggg              kkkkkkkkk     ",
+    " ggggggggggggggggggggggggggggggggggggg             kkkkkkkkkk     ",
+    " ggggggggggggggggggggggggggggggggggggg             kkkkkkkkkkk    ",
+    " gggggggggggggggggggggggggggggggggggggi             kkkkkkkkkk    ",
+    " ggggggggggggggggggggggggggggggggggggg         ii   kkkkkkkkkk    ",
+    " gggggggggggggggggggggggggggggggggggggffff     ii  kkkkkkkkkkk    ",
+    "  ggggggggggggggggggggggggggggggggggg fffff         kkkkkkkkkk    ",
+    "  ggggggggggggggggggggggggggggggggggg ffffff         kkkkkkkkk    ",
+    "  ggggggggggggggggggggggggggggggggggg ffffff          ccc kkk     ",
+    "  gggggggggggggggggggggggggggggggggggg fffff     h   ccc          ",
+    "  gggggggggggggggggggggggggggggggggggg  ffccc  hhhhhhccc          ",
+    "  ggggggggggggggggggggggggggggggggggg     cchhhhhhhhhcc     i     ",
+    " gggggggggggggggggggggggggggggggggggg      hhhhhhhhhhhc     iii   ",
+    " gggggggggggggggggggggggggggggggggggg      hhhhhhhhhhhh     iii   ",
+    " gggggggggggggggggggggggggggggggggggg      hhhhhhhhhhhhh          ",
+    " ggggggggggggggggggggggggggggggggggg       hhhhhhhhhhhhhh         ",
+    " gggggggggggggggggggggggggg   ggggg        hhhhhhhhhhhhhh         ",
+    "   gggggggggggggggggggggg                  hhhhhhhhhhhhh          ",
+    "    gggggccggggggggggggggcccccc         cccchhhhhhhhhhh           ",
+    "     ggggccggggggggggggggcccccccccccccccccccchhhhhhhh             ",
+    "        gcc     ggggggggg    ccccccccccccc    hhhhhhh   bbb  bb   ",
+    "        ccc                                    hhhhh    bbbbbbbbb ",
+    "        ccc                                     hhh     bbbbbbbbb ",
+    "     ff cccf                 i                          bbbbbbbbb ",
+    "     fffffff               iiii                         bbbbbbbbb ",
+    "      fffffff              iiiii      iiii             bbbbbbbbbb ",
+    " ii   ffffffff  ii         iiii       iiii             bbbbbbbbb  ",
+    "      fffffff   iii          i        iiii              bbbbbbb   ",
+    "       fffff   iiii                                               ",
+    "                                                                  ",
+    "                                                                  "
    ],
-   "flags": [
-    "impassable"
-   ]
+   "legend": {
+    " ": {"material": "stone", "floor": "void", "height": 0, "flags": ["impassable"]},
+    "c": {"material": "stone", "floor": "floor_cobble", "height": 1, "clear": true},
+    "t": {"material": "stone", "floor": "floor_flag", "height": 1},
+    "k": {"material": "grass", "floor": "ground_grass", "height": 1},
+    "h": {"material": "stone", "floor": "floor_cobble", "height": 1},
+    "f": {"material": "grass", "floor": "ground_grass", "height": 1},
+    "b": {"material": "stone", "floor": "floor_flag", "height": 1},
+    "i": {"material": "grass", "floor": "ground_grass", "height": 1, "flags": ["impassable"]}
+   }
+  },
+  {"type": "mask", "note_ko": "[섬] 동쪽 담이 트인 자리 — 식탁 방으로", "at": [35, 15], "rows": ["o", "o"], "legend": {"o": {"material": "stone", "floor": "floor_cobble", "height": 1, "clear": true}}},
+  {"type": "region", "note_ko": "[섬] 왕좌 단", "points": [[47, 31], [53, 31], [53, 34], [47, 34]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_flag"},
+  {
+   "type": "mask",
+   "note_ko": "[섬] 금 간 테라스 — 정원이 깨어나면 떨어진다",
+   "at": [5, 24],
+   "rows": [".qqq.", ".qqqq", ".qqqq", ".qqqq", ".qqqq", ".qqqq", ".qqq."],
+   "legend": {"q": {"material": "stone", "floor": "floor_flag"}}
   },
   {
-   "type": "region",
-   "note_ko": "꽃잎이 멈춘 자리(느린 시간) — 서쪽 계단 앞",
-   "points": [
-    [
-     12,
-     12.2
-    ],
-    [
-     17,
-     12.2
-    ],
-    [
-     17.4,
-     15
-    ],
-    [
-     14,
-     16.2
-    ],
-    [
-     11.6,
-     14.6
-    ]
-   ],
-   "wobble": 0.5,
-   "surface": "slow_time",
-   "edge": "none"
+   "type": "mask",
+   "note_ko": "[섬] 금 간 테라스 — 정원이 깨어나면 떨어진다",
+   "at": [30, 20],
+   "rows": [".qqqq.", "qqqqq.", "qqqqq.", "qqqqq.", "qqqqq.", ".qqqq."],
+   "legend": {"q": {"material": "stone", "floor": "floor_flag"}}
   },
-  {
-   "type": "region",
-   "note_ko": "꽃잎이 멈춘 자리 — 동쪽 계단 앞",
-   "points": [
-    [
-     24,
-     12.2
-    ],
-    [
-     29.2,
-     12.2
-    ],
-    [
-     29.6,
-     14.6
-    ],
-    [
-     27,
-     16.2
-    ],
-    [
-     23.6,
-     15
-    ]
-   ],
-   "wobble": 0.5,
-   "surface": "slow_time",
-   "edge": "none"
-  },
-  {
-   "type": "region",
-   "note_ko": "꽃잎이 멈춘 자리 — 남서",
-   "points": [
-    [
-     13.6,
-     23.4
-    ],
-    [
-     17.6,
-     23
-    ],
-    [
-     18.6,
-     25.6
-    ],
-    [
-     16.2,
-     27.8
-    ],
-    [
-     13.2,
-     26.4
-    ]
-   ],
-   "wobble": 0.5,
-   "surface": "slow_time",
-   "edge": "none"
-  },
-  {
-   "type": "region",
-   "note_ko": "꽃잎이 멈춘 자리 — 남동",
-   "points": [
-    [
-     23.2,
-     23
-    ],
-    [
-     26.8,
-     22.8
-    ],
-    [
-     27,
-     25.6
-    ],
-    [
-     24.4,
-     27.4
-    ],
-    [
-     22.6,
-     25.8
-    ]
-   ],
-   "wobble": 0.5,
-   "surface": "slow_time",
-   "edge": "none"
-  },
-  {
-   "type": "flags",
-   "note_ko": "쉴 곳이 아니다",
-   "points": [
-    [
-     5,
-     4
-    ],
-    [
-     36,
-     4
-    ],
-    [
-     36,
-     34
-    ],
-    [
-     5,
-     34
-    ]
-   ],
-   "flags": [
-    "no_camp"
-   ]
-  },
-  {
-   "type": "flags",
-   "note_ko": "남쪽 테두리(이동 칸 너머)·동쪽·북쪽 숲",
-   "points": [
-    [
-     0,
-     39
-    ],
-    [
-     40,
-     39
-    ],
-    [
-     40,
-     40
-    ],
-    [
-     0,
-     40
-    ]
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "type": "flags",
-   "note_ko": "북쪽 숲",
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     40,
-     0
-    ],
-    [
-     40,
-     4
-    ],
-    [
-     0,
-     4
-    ]
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "type": "flags",
-   "note_ko": "동쪽 숲",
-   "points": [
-    [
-     36,
-     4
-    ],
-    [
-     40,
-     4
-    ],
-    [
-     40,
-     40
-    ],
-    [
-     36,
-     40
-    ]
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
+  {"type": "flags", "note_ko": "[섬] 기억 속에서는 쉬지 못한다", "points": [[36, 0], [66, 0], [66, 50], [36, 50]], "flags": ["no_camp"]},
   {
    "type": "scatter",
    "note_ko": "정원 꽃",
-   "points": [
-    [
-     6,
-     12
-    ],
-    [
-     35,
-     12
-    ],
-    [
-     35,
-     33
-    ],
-    [
-     6,
-     33
-    ]
-   ],
-   "props": [
-    [
-     "flowers",
-     5,
-     "white"
-    ],
-    [
-     "flowers",
-     3,
-     "violet"
-    ],
-    [
-     "flowers",
-     3,
-     "mixed_a"
-    ],
-    [
-     "flowers",
-     2,
-     "red"
-    ],
-    [
-     "grass_tall",
-     2,
-     "dry"
-    ]
-   ],
+   "points": [[6, 12], [35, 12], [35, 33], [6, 33]],
+   "props": [["flowers", 5, "white"], ["flowers", 3, "violet"], ["flowers", 3, "mixed_a"], ["flowers", 2, "red"], ["grass_tall", 2, "dry"]],
    "density": 0.2,
    "min_gap": 1,
    "block": false,
-   "avoid_floors": [
-    "floor_dirt",
-    "floor_cobble"
-   ]
+   "avoid_floors": ["floor_dirt", "floor_cobble", "floor_flag", "void"]
   },
   {
    "type": "scatter",
-   "note_ko": "담 밖 풀·낙엽",
-   "props": [
-    [
-     "grass_tall",
-     4,
-     "dry"
-    ],
-    [
-     "weeds",
-     3,
-     "tuft_dry"
-    ],
-    [
-     "fallen_leaves",
-     3,
-     "autumn"
-    ]
-   ],
-   "density": 0.07,
+   "note_ko": "[섬] 담 밖 풀·낙엽",
+   "points": [[0, 0], [40, 0], [40, 50], [0, 50]],
+   "props": [["grass_tall", 4, "dry"], ["weeds", 3, "tuft_dry"], ["fallen_leaves", 3, "autumn"], ["flowers", 2, "white"]],
+   "density": 0.12,
    "min_gap": 1,
    "block": false,
-   "avoid_floors": [
-    "floor_dirt",
-    "floor_cobble"
-   ]
+   "avoid_floors": ["floor_dirt", "floor_cobble", "floor_flag", "void"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "[섬] 요람 섬 들꽃",
+   "points": [[50, 17], [64, 17], [64, 30], [50, 30]],
+   "props": [["flowers", 5, "mixed_a"], ["flowers", 4, "yellow"], ["grass_tall", 1, "dry"]],
+   "density": 0.3,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_cobble", "void"]
   }
  ],
  "zones": [
-  {
-   "id": "garden",
-   "points": [
-    [
-     6,
-     5
-    ],
-    [
-     35,
-     5
-    ],
-    [
-     35,
-     33
-    ],
-    [
-     6,
-     33
-    ]
-   ]
-  },
-  {
-   "id": "chair",
-   "points": [
-    [
-     17,
-     17
-    ],
-    [
-     24,
-     17
-    ],
-    [
-     24,
-     24
-    ],
-    [
-     17,
-     24
-    ]
-   ]
-  },
-  {
-   "id": "arbor",
-   "points": [
-    [
-     11,
-     5
-    ],
-    [
-     30,
-     5
-    ],
-    [
-     30,
-     11
-    ],
-    [
-     11,
-     11
-    ]
-   ]
-  }
+  {"id": "garden", "points": [[6, 5], [35, 5], [35, 33], [6, 33]]},
+  {"id": "chair", "points": [[17, 17], [24, 17], [24, 24], [17, 24]]},
+  {"id": "arbor", "points": [[11, 5], [30, 5], [30, 11], [11, 11]]},
+  {"id": "memory_table", "points": [[39, 7], [54, 7], [54, 19], [39, 19]]},
+  {"id": "memory_cradle", "points": [[51, 17], [64, 17], [64, 30], [51, 30]]},
+  {"id": "memory_throne", "points": [[42, 29], [58, 29], [58, 42], [42, 42]]},
+  {"id": "memory_last", "points": [[55, 38], [66, 38], [66, 49], [55, 49]]}
  ],
  "spawns": [
-  {
-   "id": "fighter",
-   "cell": [
-    20,
-    36
-   ]
-  },
-  {
-   "id": "rogue",
-   "cell": [
-    21,
-    36
-   ]
-  },
-  {
-   "id": "cleric",
-   "cell": [
-    20,
-    37
-   ]
-  },
-  {
-   "id": "wizard",
-   "cell": [
-    21,
-    37
-   ]
-  },
-  {
-   "id": "amber_entry",
-   "cell": [
-    20,
-    36
-   ]
-  },
+  {"id": "fighter", "cell": [20, 36]},
+  {"id": "rogue", "cell": [21, 36]},
+  {"id": "cleric", "cell": [20, 37]},
+  {"id": "wizard", "cell": [21, 37]},
+  {"id": "amber_entry", "cell": [20, 36]},
   {
    "id": "keeper_lisea",
-   "cell": [
-    12,
-    17
-   ],
+   "cell": [12, 17],
    "monster": "garden_keeper",
    "faction": "garden_keepers",
-   "facing": [
-    1,
-    1
-   ],
-   "name": {
-    "ko": "왕비의 석상",
-    "en": "The Queen's Statue"
-   },
+   "facing": [1, 1],
+   "name": {"ko": "왕비의 석상", "en": "The Queen's Statue"},
    "story_id": "keeper_lisea",
    "look": {
     "skin": "#918b78",
@@ -935,9 +213,7 @@
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#ffb84a",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -945,31 +221,17 @@
     "hair_style": "hair_bun",
     "body_type": "body_f",
     "beard": "beard_none",
-    "outfit_parts": [
-     "shawl",
-     "stole"
-    ]
+    "outfit_parts": ["shawl", "stole"]
    },
-   "when": [
-    "garden_awake|dead_keeper_lisea"
-   ]
+   "when": ["garden_awake|dead_keeper_lisea"]
   },
   {
    "id": "keeper_first",
-   "cell": [
-    12,
-    22
-   ],
+   "cell": [12, 22],
    "monster": "garden_keeper",
    "faction": "garden_keepers",
-   "facing": [
-    1,
-    1
-   ],
-   "name": {
-    "ko": "첫째의 석상",
-    "en": "The Eldest's Statue"
-   },
+   "facing": [1, 1],
+   "name": {"ko": "첫째의 석상", "en": "The Eldest's Statue"},
    "story_id": "keeper_first",
    "look": {
     "skin": "#8c8674",
@@ -977,9 +239,7 @@
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#ffb84a",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -987,30 +247,17 @@
     "hair_style": "hair_short",
     "body_type": "body_m",
     "beard": "beard_none",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
-   "when": [
-    "garden_awake|dead_keeper_first"
-   ]
+   "when": ["garden_awake|dead_keeper_first"]
   },
   {
    "id": "keeper_second",
-   "cell": [
-    12,
-    27
-   ],
+   "cell": [12, 27],
    "monster": "garden_keeper",
    "faction": "garden_keepers",
-   "facing": [
-    1,
-    1
-   ],
-   "name": {
-    "ko": "둘째의 석상",
-    "en": "The Second Child's Statue"
-   },
+   "facing": [1, 1],
+   "name": {"ko": "둘째의 석상", "en": "The Second Child's Statue"},
    "story_id": "keeper_second",
    "look": {
     "skin": "#968f7c",
@@ -1018,9 +265,7 @@
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#ffb84a",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1028,30 +273,17 @@
     "hair_style": "hair_braid",
     "body_type": "body_f",
     "beard": "beard_none",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
-   "when": [
-    "garden_awake|dead_keeper_second"
-   ]
+   "when": ["garden_awake|dead_keeper_second"]
   },
   {
    "id": "keeper_third",
-   "cell": [
-    28,
-    17
-   ],
+   "cell": [28, 17],
    "monster": "garden_keeper",
    "faction": "garden_keepers",
-   "facing": [
-    -1,
-    1
-   ],
-   "name": {
-    "ko": "셋째의 석상",
-    "en": "The Third Child's Statue"
-   },
+   "facing": [-1, 1],
+   "name": {"ko": "셋째의 석상", "en": "The Third Child's Statue"},
    "story_id": "keeper_third",
    "look": {
     "skin": "#8e8976",
@@ -1059,9 +291,7 @@
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#ffb84a",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1069,30 +299,17 @@
     "hair_style": "hair_wavy",
     "body_type": "body_m",
     "beard": "beard_none",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
-   "when": [
-    "garden_awake|dead_keeper_third"
-   ]
+   "when": ["garden_awake|dead_keeper_third"]
   },
   {
    "id": "keeper_grandson",
-   "cell": [
-    28,
-    22
-   ],
+   "cell": [28, 22],
    "monster": "garden_keeper",
    "faction": "garden_keepers",
-   "facing": [
-    -1,
-    1
-   ],
-   "name": {
-    "ko": "손자의 석상",
-    "en": "The Grandson's Statue"
-   },
+   "facing": [-1, 1],
+   "name": {"ko": "손자의 석상", "en": "The Grandson's Statue"},
    "story_id": "keeper_grandson",
    "look": {
     "skin": "#948c79",
@@ -1100,9 +317,7 @@
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#ffb84a",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1110,30 +325,17 @@
     "hair_style": "hair_messy",
     "body_type": "body_m",
     "beard": "beard_none",
-    "outfit_parts": [
-     "scarf"
-    ]
+    "outfit_parts": ["scarf"]
    },
-   "when": [
-    "garden_awake|dead_keeper_grandson"
-   ]
+   "when": ["garden_awake|dead_keeper_grandson"]
   },
   {
    "id": "keeper_teacher",
-   "cell": [
-    28,
-    27
-   ],
+   "cell": [28, 27],
    "monster": "garden_keeper",
    "faction": "garden_keepers",
-   "facing": [
-    -1,
-    1
-   ],
-   "name": {
-    "ko": "스승의 석상",
-    "en": "The Teacher's Statue"
-   },
+   "facing": [-1, 1],
+   "name": {"ko": "스승의 석상", "en": "The Teacher's Statue"},
    "story_id": "keeper_teacher",
    "look": {
     "skin": "#87816f",
@@ -1141,9 +343,7 @@
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#ffb84a",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1151,22 +351,15 @@
     "hair_style": "hair_long",
     "body_type": "body_m",
     "beard": "beard_sage",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
-   "when": [
-    "garden_awake|dead_keeper_teacher"
-   ]
+   "when": ["garden_awake|dead_keeper_teacher"]
   }
  ],
  "figures": [
   {
    "id": "vesperon",
-   "cell": [
-    21,
-    20
-   ],
+   "cell": [21, 20],
    "look": {
     "skin": "#d8b59a",
     "hair": "#e8e4da",
@@ -1176,48 +369,29 @@
     "eye_style": "eye_sleepy",
     "eye_color": "#c88a3a",
     "tunic": "#7a4636",
-    "outfit_parts": [
-     "stole",
-     "shawl"
-    ],
+    "outfit_parts": ["stole", "shawl"],
     "accent": "#c89a4a",
     "accent2": "#8a5a2a",
     "cloak": "cloak_of_protection",
     "cloak_color": "#5a3040",
-    "head": {
-     "shape": "circlet",
-     "color": "#d8b050"
-    },
+    "head": {"shape": "circlet", "color": "#d8b050"},
     "mood": "calm"
    },
-   "facing": [
-    0,
-    1
-   ],
-   "pose": [
-    "idle",
-    0.0
-   ],
+   "facing": [0, 1],
+   "pose": ["idle", 0.0],
    "amber": false,
-   "when": [
-    "!vesperon_defied"
-   ]
+   "when": ["!vesperon_defied"]
   },
   {
    "id": "statue_lisea",
-   "cell": [
-    12,
-    17
-   ],
+   "cell": [12, 17],
    "look": {
     "skin": "#918b78",
     "skin_kind": "stone",
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#5c5749",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1225,41 +399,24 @@
     "hair_style": "hair_bun",
     "body_type": "body_f",
     "beard": "beard_none",
-    "outfit_parts": [
-     "shawl",
-     "stole"
-    ]
+    "outfit_parts": ["shawl", "stole"]
    },
    "size": 1.12,
-   "facing": [
-    1,
-    1
-   ],
-   "pose": [
-    "idle",
-    0.0
-   ],
+   "facing": [1, 1],
+   "pose": ["idle", 0.0],
    "amber": false,
-   "when": [
-    "!garden_awake",
-    "!dead_keeper_lisea"
-   ]
+   "when": ["!garden_awake", "!dead_keeper_lisea"]
   },
   {
    "id": "statue_first",
-   "cell": [
-    12,
-    22
-   ],
+   "cell": [12, 22],
    "look": {
     "skin": "#8c8674",
     "skin_kind": "stone",
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#5c5749",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1267,40 +424,24 @@
     "hair_style": "hair_short",
     "body_type": "body_m",
     "beard": "beard_none",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
    "size": 1.12,
-   "facing": [
-    1,
-    1
-   ],
-   "pose": [
-    "walk",
-    0.12
-   ],
+   "facing": [1, 1],
+   "pose": ["walk", 0.12],
    "amber": false,
-   "when": [
-    "!garden_awake",
-    "!dead_keeper_first"
-   ]
+   "when": ["!garden_awake", "!dead_keeper_first"]
   },
   {
    "id": "statue_second",
-   "cell": [
-    12,
-    27
-   ],
+   "cell": [12, 27],
    "look": {
     "skin": "#968f7c",
     "skin_kind": "stone",
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#5c5749",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1308,40 +449,24 @@
     "hair_style": "hair_braid",
     "body_type": "body_f",
     "beard": "beard_none",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
    "size": 1.12,
-   "facing": [
-    1,
-    1
-   ],
-   "pose": [
-    "idle",
-    0.0
-   ],
+   "facing": [1, 1],
+   "pose": ["idle", 0.0],
    "amber": false,
-   "when": [
-    "!garden_awake",
-    "!dead_keeper_second"
-   ]
+   "when": ["!garden_awake", "!dead_keeper_second"]
   },
   {
    "id": "statue_third",
-   "cell": [
-    28,
-    17
-   ],
+   "cell": [28, 17],
    "look": {
     "skin": "#8e8976",
     "skin_kind": "stone",
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#5c5749",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1349,40 +474,24 @@
     "hair_style": "hair_wavy",
     "body_type": "body_m",
     "beard": "beard_none",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
    "size": 1.12,
-   "facing": [
-    -1,
-    1
-   ],
-   "pose": [
-    "idle",
-    0.0
-   ],
+   "facing": [-1, 1],
+   "pose": ["idle", 0.0],
    "amber": false,
-   "when": [
-    "!garden_awake",
-    "!dead_keeper_third"
-   ]
+   "when": ["!garden_awake", "!dead_keeper_third"]
   },
   {
    "id": "statue_grandson",
-   "cell": [
-    28,
-    22
-   ],
+   "cell": [28, 22],
    "look": {
     "skin": "#948c79",
     "skin_kind": "stone",
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#5c5749",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1390,40 +499,24 @@
     "hair_style": "hair_messy",
     "body_type": "body_m",
     "beard": "beard_none",
-    "outfit_parts": [
-     "scarf"
-    ]
+    "outfit_parts": ["scarf"]
    },
    "size": 1.12,
-   "facing": [
-    -1,
-    1
-   ],
-   "pose": [
-    "idle",
-    0.0
-   ],
+   "facing": [-1, 1],
+   "pose": ["idle", 0.0],
    "amber": false,
-   "when": [
-    "!garden_awake",
-    "!dead_keeper_grandson"
-   ]
+   "when": ["!garden_awake", "!dead_keeper_grandson"]
   },
   {
    "id": "statue_teacher",
-   "cell": [
-    28,
-    27
-   ],
+   "cell": [28, 27],
    "look": {
     "skin": "#87816f",
     "skin_kind": "stone",
     "carved": true,
     "hair": "#807a69",
     "eye_color": "#5c5749",
-    "eye_doll": {
-     "white": false
-    },
+    "eye_doll": {"white": false},
     "tunic": "#89836f",
     "accent": "#9c9682",
     "accent2": "#6f6a5a",
@@ -1431,92 +524,25 @@
     "hair_style": "hair_long",
     "body_type": "body_m",
     "beard": "beard_sage",
-    "outfit_parts": [
-     "stole"
-    ]
+    "outfit_parts": ["stole"]
    },
    "size": 1.12,
-   "facing": [
-    -1,
-    1
-   ],
-   "pose": [
-    "idle",
-    0.0
-   ],
+   "facing": [-1, 1],
+   "pose": ["idle", 0.0],
    "amber": false,
-   "when": [
-    "!garden_awake",
-    "!dead_keeper_teacher"
-   ]
+   "when": ["!garden_awake", "!dead_keeper_teacher"]
   }
  ],
- "escapes": [
-  {
-   "zone": "garden",
-   "faction": "garden_keepers",
-   "clear": [
-    "garden_awake"
-   ]
-  }
- ],
- "waypoints": [
-  {
-   "id": "garden_gate",
-   "cell": [
-    20,
-    35
-   ],
-   "name": {
-    "ko": "정원 문",
-    "en": "The Garden Gate"
-   }
-  }
- ],
+ "escapes": [{"zone": "garden", "faction": "garden_keepers", "clear": ["garden_awake"]}],
+ "waypoints": [{"id": "garden_gate", "cell": [20, 35], "name": {"ko": "정원 문", "en": "The Garden Gate"}}],
  "transitions": [
-  {
-   "cell": [
-    19,
-    38
-   ],
-   "to": "amber_fields",
-   "spawn": "garden_entry",
-   "name": {
-    "ko": "호박 평원으로",
-    "en": "To the Amber Fields"
-   }
-  },
-  {
-   "cell": [
-    20,
-    38
-   ],
-   "to": "amber_fields",
-   "spawn": "garden_entry",
-   "name": {
-    "ko": "호박 평원으로",
-    "en": "To the Amber Fields"
-   }
-  },
-  {
-   "cell": [
-    21,
-    38
-   ],
-   "to": "amber_fields",
-   "spawn": "garden_entry",
-   "name": {
-    "ko": "호박 평원으로",
-    "en": "To the Amber Fields"
-   }
-  }
+  {"cell": [19, 38], "to": "amber_fields", "spawn": "garden_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [20, 38], "to": "amber_fields", "spawn": "garden_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [21, 38], "to": "amber_fields", "spawn": "garden_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
   {
-   "cell": [
-    28,
-    6
-   ],
+   "cell": [28, 6],
    "id": "arbor_chest",
    "material": "wood",
    "hp": 12,
@@ -1524,30 +550,29 @@
    "blocks_movement": true,
    "art": "chest.closed",
    "art_open": "chest.open",
-   "loot": {
-    "gold": 90,
-    "potion_of_greater_healing": 1,
-    "supply_pack": 1
-   }
+   "loot": {"gold": 90, "potion_of_greater_healing": 1, "supply_pack": 1}
+  },
+  {
+   "cell": [63, 42],
+   "id": "last_room_box",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.closed",
+   "art_open": "chest.open",
+   "loot": {"gold": 110, "potion_of_superior_healing": 1}
   }
  ],
  "examines": [
   {
    "id": "base_lisea",
-   "cell": [
-    12,
-    18
-   ],
+   "cell": [12, 18],
    "ability": "wis",
    "skill": "insight",
    "dc": 5,
-   "requires": [
-    "!garden_awake"
-   ],
-   "name": {
-    "ko": "왕비의 석상",
-    "en": "The Queen's Statue"
-   },
+   "requires": ["!garden_awake"],
+   "name": {"ko": "왕비의 석상", "en": "The Queen's Statue"},
    "success": {
     "text": {
      "ko": "받침돌에 한 줄이 새겨져 있다. 「리세아.」 다른 석상에는 다 한마디씩 붙어 있는데 여기만 이름뿐이다. 쓸 말이 없어서가 아니라, 어떤 말도 모자라서일 것이다.",
@@ -1563,20 +588,12 @@
   },
   {
    "id": "base_first",
-   "cell": [
-    12,
-    23
-   ],
+   "cell": [12, 23],
    "ability": "wis",
    "skill": "insight",
    "dc": 5,
-   "requires": [
-    "!garden_awake"
-   ],
-   "name": {
-    "ko": "첫째의 석상",
-    "en": "The Eldest's Statue"
-   },
+   "requires": ["!garden_awake"],
+   "name": {"ko": "첫째의 석상", "en": "The Eldest's Statue"},
    "success": {
     "text": {
      "ko": "「첫째. 걸음이 빨랐다.」 석상은 한 발을 내디딘 채다. 발치의 풀이 눌려 있지 않다. 한 번도 그 발을 디딘 적이 없으니까.",
@@ -1592,20 +609,12 @@
   },
   {
    "id": "base_second",
-   "cell": [
-    12,
-    28
-   ],
+   "cell": [12, 28],
    "ability": "wis",
    "skill": "insight",
    "dc": 5,
-   "requires": [
-    "!garden_awake"
-   ],
-   "name": {
-    "ko": "둘째의 석상",
-    "en": "The Second Child's Statue"
-   },
+   "requires": ["!garden_awake"],
+   "name": {"ko": "둘째의 석상", "en": "The Second Child's Statue"},
    "success": {
     "text": {
      "ko": "「둘째. 지는 것을 싫어했다.」 글자 끝이 다른 줄보다 깊이 파였다. 새긴 사람이 여기서 끌을 오래 누르고 있었다.",
@@ -1621,49 +630,23 @@
   },
   {
    "id": "base_third",
-   "cell": [
-    28,
-    18
-   ],
+   "cell": [28, 18],
    "ability": "wis",
    "skill": "insight",
    "dc": 5,
-   "requires": [
-    "!garden_awake"
-   ],
-   "name": {
-    "ko": "셋째의 석상",
-    "en": "The Third Child's Statue"
-   },
-   "success": {
-    "text": {
-     "ko": "「셋째. 늘 늦었다. 그날만 빨랐다.」",
-     "en": "\"My third. Always late. Early only that once.\""
-    }
-   },
-   "fail": {
-    "text": {
-     "ko": "「셋째. 늘 늦었다. 그날만 빨랐다.」",
-     "en": "\"My third. Always late. Early only that once.\""
-    }
-   }
+   "requires": ["!garden_awake"],
+   "name": {"ko": "셋째의 석상", "en": "The Third Child's Statue"},
+   "success": {"text": {"ko": "「셋째. 늘 늦었다. 그날만 빨랐다.」", "en": "\"My third. Always late. Early only that once.\""}},
+   "fail": {"text": {"ko": "「셋째. 늘 늦었다. 그날만 빨랐다.」", "en": "\"My third. Always late. Early only that once.\""}}
   },
   {
    "id": "base_grandson",
-   "cell": [
-    28,
-    23
-   ],
+   "cell": [28, 23],
    "ability": "wis",
    "skill": "insight",
    "dc": 5,
-   "requires": [
-    "!garden_awake"
-   ],
-   "name": {
-    "ko": "손자의 석상",
-    "en": "The Grandson's Statue"
-   },
+   "requires": ["!garden_awake"],
+   "name": {"ko": "손자의 석상", "en": "The Grandson's Statue"},
    "success": {
     "text": {
      "ko": "「손자. 열아홉.」 석상의 어깨만 반들반들하다. 누가 지나갈 때마다 거기 손을 얹은 것이다. 백 년도 넘게.",
@@ -1679,20 +662,12 @@
   },
   {
    "id": "base_teacher",
-   "cell": [
-    28,
-    28
-   ],
+   "cell": [28, 28],
    "ability": "wis",
    "skill": "insight",
    "dc": 5,
-   "requires": [
-    "!garden_awake"
-   ],
-   "name": {
-    "ko": "스승의 석상",
-    "en": "The Teacher's Statue"
-   },
+   "requires": ["!garden_awake"],
+   "name": {"ko": "스승의 석상", "en": "The Teacher's Statue"},
    "success": {
     "text": {
      "ko": "「스승. 끝이 있어야 배운다고 하셨다.」 누가 그 줄을 끌로 긁어내려 한 자국이 있다. 반쯤 하다가 그만두었다.",
@@ -1708,870 +683,601 @@
   },
   {
    "id": "still_petal",
-   "cell": [
-    16,
-    14
-   ],
+   "cell": [16, 14],
    "ability": "wis",
    "skill": "perception",
    "dc": 8,
-   "name": {
-    "ko": "멈춘 꽃잎",
-    "en": "Hanging Petals"
-   },
+   "name": {"ko": "멈춘 꽃잎", "en": "Hanging Petals"},
    "success": {
     "text": {
      "ko": "꽃잎이 떨어지다 말았다. 손을 넣으면 손까지 느려진다. 발을 들이면 한 걸음이 두 걸음만큼 걸린다. 누구에게나 그럴 것이다. 돌에게도.",
      "en": "The petals stopped halfway down. Put a hand among them and the hand slows too. A step here takes as long as two. It would do that to anyone. Even to stone."
     }
    },
-   "fail": {
-    "text": {
-     "ko": "꽃잎이 떨어지다 말고 공중에 떠 있다. 가까이 가면 몸이 무거워진다.",
-     "en": "Petals hang in the air, halfway through their fall. Near them, your limbs grow heavy."
-    }
-   }
+   "fail": {"text": {"ko": "꽃잎이 떨어지다 말고 공중에 떠 있다. 가까이 가면 몸이 무거워진다.", "en": "Petals hang in the air, halfway through their fall. Near them, your limbs grow heavy."}}
   },
   {
    "id": "still_pond",
-   "cell": [
-    27,
-    30
-   ],
+   "cell": [27, 30],
    "ability": "int",
    "skill": "investigation",
    "dc": 10,
-   "name": {
-    "ko": "굳은 연못",
-    "en": "The Stopped Pond"
-   },
+   "name": {"ko": "굳은 연못", "en": "The Stopped Pond"},
    "success": {
     "text": {
      "ko": "둥근 물결이 새겨진 채 굳어 있다. 한가운데가 움푹하다. 돌 하나가 떨어진 바로 그 순간이다. 던진 사람은 물결이 물가에 닿는 것을 못 보았다.",
      "en": "Round ripples stand carved in the surface around a hollow at the center. This is the instant a stone went in. Whoever threw it never saw the ripples reach the bank."
     }
    },
-   "fail": {
-    "text": {
-     "ko": "물결이 둥글게 굳어 있다. 두드리면 단단하다.",
-     "en": "The ripples have set in rings. Knock on them and they're hard."
-    }
-   }
+   "fail": {"text": {"ko": "물결이 둥글게 굳어 있다. 두드리면 단단하다.", "en": "The ripples have set in rings. Knock on them and they're hard."}}
   },
   {
    "id": "stone_chair",
-   "cell": [
-    19,
-    19
-   ],
+   "cell": [19, 19],
    "ability": "int",
    "skill": "history",
    "dc": 12,
-   "name": {
-    "ko": "돌 의자",
-    "en": "The Stone Chair"
-   },
+   "name": {"ko": "돌 의자", "en": "The Stone Chair"},
    "success": {
     "text": {
      "ko": "팔걸이가 한쪽만 닳았다. 앉은 사람은 늘 왼손으로 짚고 일어났다. 등받이 뒤에 잔금이 줄지어 있다. 다섯 개씩 묶어 세면 백마흔이다.",
      "en": "Only one arm is worn. Whoever sits here always rose leaning on the left hand. Fine scratches run down the back of the chair in groups of five. They come to a hundred and forty."
     }
    },
-   "fail": {
-    "text": {
-     "ko": "등받이 뒤에 잔금이 빼곡하다. 무언가를 센 자국이다.",
-     "en": "The back of the chair is crowded with fine scratches. Someone was counting something."
-    }
-   }
+   "fail": {"text": {"ko": "등받이 뒤에 잔금이 빼곡하다. 무언가를 센 자국이다.", "en": "The back of the chair is crowded with fine scratches. Someone was counting something."}}
   },
   {
    "id": "fallen_wall",
-   "cell": [
-    7,
-    21
-   ],
+   "cell": [7, 21],
    "ability": "int",
    "skill": "investigation",
    "dc": 10,
-   "name": {
-    "ko": "무너진 담",
-    "en": "The Broken Wall"
-   },
+   "name": {"ko": "무너진 담", "en": "The Broken Wall"},
    "success": {
     "text": {
      "ko": "돌이 안쪽에서 바깥으로 밀려 나갔다. 문을 두고 담을 뚫은 사람이 있다. 무너진 지 오래인데 먼지 하나 가라앉지 않았다. 이 틈으로도 담 밖으로 나갈 수 있다.",
      "en": "The stones were pushed out from the inside. Someone went through the wall rather than use the gate. It fell long ago, yet the dust still hasn't settled. You could leave the garden this way too."
     }
    },
-   "fail": {
-    "text": {
-     "ko": "담이 무너져 바깥 오솔길과 이어진다.",
-     "en": "The wall has fallen here, opening onto a path outside."
-    }
-   }
+   "fail": {"text": {"ko": "담이 무너져 바깥 오솔길과 이어진다.", "en": "The wall has fallen here, opening onto a path outside."}}
   },
   {
    "id": "arbor_vines",
-   "cell": [
-    20,
-    7
-   ],
+   "cell": [20, 7],
    "ability": "int",
    "skill": "nature",
    "dc": 10,
-   "name": {
-    "ko": "덩굴 시렁",
-    "en": "The Arbor"
-   },
+   "name": {"ko": "덩굴 시렁", "en": "The Arbor"},
    "success": {
     "text": {
      "ko": "잎은 푸른데 새순이 하나도 없다. 자라지도 시들지도 않는다. 이 단 위에서는 정원이 한눈에 내려다보인다.",
      "en": "The leaves are green, but there isn't one new shoot. Nothing here grows, and nothing wilts. From this terrace you can see the whole garden."
     }
    },
-   "fail": {
+   "fail": {"text": {"ko": "덩굴이 시렁을 덮었다. 이 단 위에서는 정원이 한눈에 보인다.", "en": "Vines cover the arbor. From this terrace you can see the whole garden."}}
+  },
+  {
+   "id": "supper_table",
+   "cell": [46, 14],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {"ko": "식지 않은 저녁상", "en": "The Supper That Never Cooled"},
+   "success": {
     "text": {
-     "ko": "덩굴이 시렁을 덮었다. 이 단 위에서는 정원이 한눈에 보인다.",
-     "en": "Vines cover the arbor. From this terrace you can see the whole garden."
+     "ko": "수프에서 김이 오르다 멈췄다. 자리는 일곱. 여섯 자리의 의자는 바르게 놓였고 하나만 넘어져 있다. 늘 늦던 셋째가 막 뛰어 들어온 날인 모양이다.",
+     "en": "Steam stands still above the soup. There are seven places. Six chairs sit straight; the seventh lies on its side. This must be the evening the third child, always late, came running in."
     }
-   }
+   },
+   "fail": {"text": {"ko": "수프에서 김이 오르다 멈췄다. 자리는 일곱이다.", "en": "Steam stands still above the soup. The table is laid for seven."}}
+  },
+  {
+   "id": "still_cradle",
+   "cell": [57, 24],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 10,
+   "name": {"ko": "흔들리지 않는 요람", "en": "The Still Cradle"},
+   "success": {
+    "text": {
+     "ko": "요람은 비어 있고 이불만 따뜻하다. 옆 의자의 팔걸이가 왼쪽만 닳았다. 여기서도 그는 왼손으로 짚고 일어났다. 아기가 울 때마다.",
+     "en": "The cradle is empty, but the blanket is warm. The chair beside it is worn on the left arm only. Here too he leaned on that hand to rise, each time the baby cried."
+    }
+   },
+   "fail": {"text": {"ko": "요람은 비어 있고 이불만 따뜻하다.", "en": "The cradle is empty, but the blanket is warm."}}
+  },
+  {
+   "id": "name_rolls",
+   "cell": [48, 35],
+   "ability": "int",
+   "skill": "history",
+   "dc": 12,
+   "name": {"ko": "이름이 적힌 두루마리", "en": "The Rolls of Names"},
+   "success": {
+    "text": {
+     "ko": "해마다 한 두루마리. 그해 죽은 이들의 이름이다. 뒤로 갈수록 글씨가 작아진다. 종이가 모자랐던 게 아니라, 크게 쓰기가 힘들어진 것이다.",
+     "en": "One roll for every year: the names of that year's dead. The hand grows smaller toward the end. He wasn't short of paper. It had become hard to write them large."
+    }
+   },
+   "fail": {"text": {"ko": "해마다 한 두루마리. 그해 죽은 이들의 이름이다.", "en": "One roll for every year: the names of that year's dead."}}
+  },
+  {
+   "id": "last_bed",
+   "cell": [60, 43],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 12,
+   "name": {"ko": "그가 보여 주지 않은 방", "en": "The Room He Did Not Show"},
+   "success": {
+    "text": {
+     "ko": "베개에 눌린 자국이 하나. 그 옆에 의자가 하나. 다른 방은 다 멈춘 순간인데 여기만 아무 일도 멈춰 있지 않다. 왕비 리세아는 이미 떠났고, 그는 이 순간만은 붙잡지 않았다. 붙잡을 수가 없었을 것이다.",
+     "en": "A hollow in the pillow. One chair beside the bed. Every other room holds a moment; this one holds nothing at all. Queen Lisea had already gone, and this was the one moment he did not keep. Perhaps he could not bear to."
+    }
+   },
+   "fail": {"text": {"ko": "베개에 눌린 자국이 하나. 그 옆에 의자가 하나. 다른 방들과 달리 여기에는 아무도, 아무 일도 없다.", "en": "A hollow in the pillow. One chair beside the bed. Unlike the other rooms, nothing here is held."}}
+  },
+  {
+   "id": "cracked_step",
+   "cell": [50, 15],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 10,
+   "name": {"ko": "금 간 디딤돌", "en": "The Cracked Step"},
+   "success": {
+    "text": {
+     "ko": "가운데 돌이 한 사람 무게도 못 버티게 갈라졌다. 틈 아래로 다른 조각이 하나 보인다. 창에 불이 켜져 있다. 길은 왕좌 쪽으로도 돌아갈 수 있다.",
+     "en": "The middle stones are split; they won't bear one person's weight. Through the gap you glimpse another island below, with a candle burning. You could also go round by the throne."
+    }
+   },
+   "fail": {"text": {"ko": "돌에 금이 가 있다. 밟으면 버틸 것 같지 않다.", "en": "The stones are cracked. They don't look like they'd hold."}}
   }
  ],
  "flags": [
-  {
-   "cell": [
-    7,
-    13
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    7,
-    24
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    7,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    8,
-    16
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    8,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    9,
-    28
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    9,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    10,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    14,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    15,
-    19
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    15,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    16,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    17,
-    30
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    17,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    18,
-    33
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    18,
-    34
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    20,
-    19
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    22,
-    33
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    22,
-    34
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    23,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    24,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    25,
-    19
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    25,
-    32
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    32,
-    14
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    32,
-    19
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    33,
-    13
-   ],
-   "flags": [
-    "impassable"
-   ]
-  },
-  {
-   "cell": [
-    33,
-    24
-   ],
-   "flags": [
-    "impassable"
-   ]
-  }
+  {"cell": [7, 13], "flags": ["impassable"]},
+  {"cell": [7, 19], "flags": ["impassable"]},
+  {"cell": [7, 32], "flags": ["impassable"]},
+  {"cell": [8, 16], "flags": ["impassable"]},
+  {"cell": [8, 32], "flags": ["impassable"]},
+  {"cell": [10, 31], "flags": ["impassable"]},
+  {"cell": [9, 32], "flags": ["impassable"]},
+  {"cell": [10, 32], "flags": ["impassable"]},
+  {"cell": [14, 32], "flags": ["impassable"]},
+  {"cell": [15, 19], "flags": ["impassable"]},
+  {"cell": [15, 32], "flags": ["impassable"]},
+  {"cell": [16, 32], "flags": ["impassable"]},
+  {"cell": [17, 30], "flags": ["impassable"]},
+  {"cell": [17, 32], "flags": ["impassable"]},
+  {"cell": [18, 33], "flags": ["impassable"]},
+  {"cell": [18, 34], "flags": ["impassable"]},
+  {"cell": [20, 19], "flags": ["impassable"]},
+  {"cell": [22, 33], "flags": ["impassable"]},
+  {"cell": [22, 34], "flags": ["impassable"]},
+  {"cell": [23, 32], "flags": ["impassable"]},
+  {"cell": [24, 32], "flags": ["impassable"]},
+  {"cell": [25, 19], "flags": ["impassable"]},
+  {"cell": [25, 32], "flags": ["impassable"]},
+  {"cell": [32, 14], "flags": ["impassable"]},
+  {"cell": [32, 19], "flags": ["impassable"]},
+  {"cell": [33, 13], "flags": ["impassable"]},
+  {"cell": [33, 17], "flags": ["impassable"]},
+  {"cell": [45, 31], "flags": ["impassable"]},
+  {"cell": [54, 31], "flags": ["impassable"]},
+  {"cell": [42, 8], "flags": ["impassable"]},
+  {"cell": [49, 8], "flags": ["impassable"]},
+  {"cell": [44, 34], "flags": ["impassable"]},
+  {"cell": [46, 12], "flags": ["impassable"]},
+  {"cell": [45, 14], "flags": ["impassable"]},
+  {"cell": [47, 14], "flags": ["impassable"]},
+  {"cell": [44, 10], "flags": ["impassable"]},
+  {"cell": [46, 10], "flags": ["impassable"]},
+  {"cell": [48, 10], "flags": ["impassable"]},
+  {"cell": [49, 14], "flags": ["impassable"]},
+  {"cell": [42, 10], "flags": ["impassable"]},
+  {"cell": [50, 10], "flags": ["impassable"]},
+  {"cell": [41, 13], "flags": ["impassable"]},
+  {"cell": [43, 8], "flags": ["impassable"]},
+  {"cell": [55, 21], "flags": ["impassable"]},
+  {"cell": [59, 21], "flags": ["impassable"]},
+  {"cell": [60, 24], "flags": ["impassable"]},
+  {"cell": [54, 26], "flags": ["impassable"]},
+  {"cell": [47, 31], "flags": ["impassable"]},
+  {"cell": [52, 31], "flags": ["impassable"]},
+  {"cell": [46, 34], "flags": ["impassable"]},
+  {"cell": [53, 34], "flags": ["impassable"]},
+  {"cell": [45, 36], "flags": ["impassable"]},
+  {"cell": [60, 41], "flags": ["impassable"]},
+  {"cell": [58, 42], "flags": ["impassable"]},
+  {"cell": [62, 41], "flags": ["impassable"]},
+  {"cell": [42, 26], "flags": ["impassable"]},
+  {"cell": [45, 12], "flags": ["impassable"]},
+  {"cell": [47, 12], "flags": ["impassable"]},
+  {"cell": [61, 41], "flags": ["impassable"]},
+  {"cell": [49, 31], "flags": ["impassable"]},
+  {"cell": [50, 31], "flags": ["impassable"]},
+  {"cell": [49, 32], "flags": ["impassable"]},
+  {"cell": [50, 32], "flags": ["impassable"]},
+  {"cell": [56, 22], "flags": ["impassable"]},
+  {"cell": [57, 22], "flags": ["impassable"]}
  ],
  "discoveries": [
-  {
-   "zone": "garden",
-   "size": "small",
-   "name": {
-    "ko": "호박 정원",
-    "en": "The Amber Garden"
-   }
-  }
+  {"zone": "garden", "size": "small", "name": {"ko": "호박 정원", "en": "The Amber Garden"}},
+  {"zone": "memory_table", "size": "small", "name": {"ko": "멈춘 저녁상", "en": "The Stopped Supper"}},
+  {"zone": "memory_cradle", "size": "small", "name": {"ko": "흔들리지 않는 요람", "en": "The Still Cradle"}},
+  {"zone": "memory_throne", "size": "small", "name": {"ko": "이름을 읽던 자리", "en": "Where the Names Were Read"}},
+  {"zone": "memory_last", "size": "small", "name": {"ko": "그가 보여 주지 않은 방", "en": "The Room He Did Not Show"}}
  ],
- "zone_rewards": [
-  {
-   "zone": "garden",
-   "step": "combat_close_booster"
-  }
- ],
+ "zone_rewards": [{"zone": "garden", "step": "combat_close_booster"}],
  "art": {
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",
-  "ruin_walls_built": [
-   "stone",
-   "wood"
-  ],
+  "ruin_walls_built": ["stone", "wood"],
   "wall": "stone",
   "wall_top": "a",
   "cliff": "cave",
   "cliff_rock": "cave",
   "climb_art": "ladder",
   "buildings": [],
-  "water": {
-   "col": "#8a7a4c",
-   "deep": "#4a3a22",
-   "k": 0.8,
-   "lift": 0.7,
-   "still": [
-    31.4,
-    29.0
-   ]
-  },
-  "air": {
-   "motes": [
-    [
-     "petal",
-     3
-    ],
-    [
-     "amber",
-     3
-    ]
-   ],
-   "density": 1.2,
-   "haze": 0.12,
-   "mist_col": [
-    0.95,
-    0.7,
-    0.42
-   ],
-   "mist": [
-    0.8,
-    1.0,
-    0.12,
-    0.0
-   ]
-  },
-  "clean_walls": [
-   [
-    5,
-    4,
-    36,
-    34
-   ]
-  ],
+  "water": {"col": "#8a7a4c", "deep": "#4a3a22", "k": 0.8, "lift": 0.7, "still": [31.4, 29.0]},
+  "air": {"motes": [["petal", 3], ["amber", 3]], "density": 1.2, "haze": 0.12, "mist_col": [0.95, 0.7, 0.42], "mist": [0.8, 1.0, 0.12, 0.0]},
+  "clean_walls": [[5, 4, 36, 34]],
   "ruin_prop_gain": 0.85,
-  "ruin_stairs": [
-   [
-    13,
-    11,
-    "^"
-   ],
-   [
-    14,
-    11,
-    "^"
-   ],
-   [
-    26,
-    11,
-    "^"
-   ],
-   [
-    27,
-    11,
-    "^"
-   ]
-  ],
+  "ruin_stairs": [[13, 11, "^"], [14, 11, "^"], [26, 11, "^"], [27, 11, "^"]],
   "ruin_build": [
-   {
-    "kind": "column",
-    "x": 18.6,
-    "z": 34.25,
-    "y": 1.0,
-    "h": 3.7,
-    "r": 0.26
-   },
-   {
-    "kind": "column",
-    "x": 22.4,
-    "z": 34.25,
-    "y": 1.0,
-    "h": 3.7,
-    "r": 0.26
-   },
-   {
-    "kind": "arch",
-    "cx": 20.5,
-    "spring": 4.6,
-    "z": 34.25,
-    "r": 1.68,
-    "depth": 0.24
-   },
-   {
-    "kind": "pergola",
-    "x0": 12.5,
-    "x1": 28.5,
-    "z0": 6.4,
-    "z1": 9.4,
-    "h": 2.5,
-    "n": 5
-   },
-   {
-    "kind": "seat",
-    "x": 20.5,
-    "z": 19.5
-   },
-   {
-    "kind": "rubble",
-    "x": 4.2,
-    "z": 20.0,
-    "n": 8,
-    "spread": 0.7
-   },
-   {
-    "kind": "rubble",
-    "x": 4.4,
-    "z": 23.2,
-    "n": 7,
-    "spread": 0.6
-   },
-   {
-    "kind": "wall_low",
-    "x": 5.6,
-    "z": 19.3,
-    "len": 1.5
-   },
-   {
-    "kind": "stepping",
-    "x": 12.5,
-    "z": 17.62
-   },
-   {
-    "kind": "stepping",
-    "x": 12.5,
-    "z": 22.62
-   },
-   {
-    "kind": "stepping",
-    "x": 12.5,
-    "z": 27.62
-   },
-   {
-    "kind": "stepping",
-    "x": 28.5,
-    "z": 17.62
-   },
-   {
-    "kind": "stepping",
-    "x": 28.5,
-    "z": 22.62
-   },
-   {
-    "kind": "stepping",
-    "x": 28.5,
-    "z": 27.62
-   }
+   {"kind": "column", "x": 18.6, "z": 34.25, "y": 1.0, "h": 3.7, "r": 0.26},
+   {"kind": "column", "x": 22.4, "z": 34.25, "y": 1.0, "h": 3.7, "r": 0.26},
+   {"kind": "arch", "cx": 20.5, "spring": 4.6, "z": 34.25, "r": 1.68, "depth": 0.24},
+   {"kind": "pergola", "x0": 12.5, "x1": 28.5, "z0": 6.4, "z1": 9.4, "h": 2.5, "n": 5},
+   {"kind": "seat", "x": 20.5, "z": 19.5},
+   {"kind": "rubble", "x": 4.2, "z": 20.0, "n": 8, "spread": 0.7},
+   {"kind": "rubble", "x": 4.4, "z": 23.2, "n": 7, "spread": 0.6},
+   {"kind": "wall_low", "x": 5.6, "z": 19.3, "len": 1.5},
+   {"kind": "stepping", "x": 12.5, "z": 17.62},
+   {"kind": "stepping", "x": 12.5, "z": 22.62},
+   {"kind": "stepping", "x": 12.5, "z": 27.62},
+   {"kind": "stepping", "x": 28.5, "z": 17.62},
+   {"kind": "stepping", "x": 28.5, "z": 22.62},
+   {"kind": "stepping", "x": 28.5, "z": 27.62},
+   {"kind": "cradle", "x": 57.0, "z": 22.5},
+   {"kind": "throne", "x": 50.0, "z": 32.0, "s": 1.0},
+   {"kind": "upfall", "x0": 29.6, "x1": 33.2, "top": 1.1, "bot": -9.0, "z": 36.0, "col": "#fff0d0"},
+   {"kind": "upfall", "x0": 46.4, "x1": 47.6, "top": 1.05, "bot": -9.0, "z": 41.6, "col": "#fff0d0"},
+   {"kind": "column", "isle": 1, "x": 42.2, "z": 8.2, "y": 1.0, "h": 2.6, "r": 0.24},
+   {"kind": "column", "isle": 1, "x": 49.8, "z": 8.2, "y": 1.0, "h": 1.5, "r": 0.24},
+   {"kind": "column", "isle": 1, "x": 45.6, "z": 31.0, "y": 1.0, "h": 3.4, "r": 0.26},
+   {"kind": "column", "isle": 1, "x": 54.4, "z": 31.0, "y": 1.0, "h": 3.4, "r": 0.26},
+   {"kind": "column", "isle": 1, "x": 44.4, "z": 34.0, "y": 1.0, "h": 1.2, "r": 0.26},
+   {"kind": "rubble", "isle": 1, "x": 54.8, "z": 33.6, "n": 7, "spread": 0.6},
+   {"kind": "rubble", "isle": 1, "x": 36.4, "z": 17.4, "n": 6, "spread": 0.5}
   ],
   "ruin_block": [
-   [
-    20,
-    19
-   ],
-   [
-    7,
-    32
-   ],
-   [
-    8,
-    32
-   ],
-   [
-    9,
-    32
-   ],
-   [
-    15,
-    32
-   ],
-   [
-    16,
-    32
-   ],
-   [
-    17,
-    32
-   ],
-   [
-    24,
-    32
-   ],
-   [
-    25,
-    32
-   ],
-   [
-    10,
-    32
-   ],
-   [
-    23,
-    32
-   ],
-   [
-    14,
-    32
-   ],
-   [
-    7,
-    13
-   ],
-   [
-    7,
-    24
-   ],
-   [
-    33,
-    13
-   ],
-   [
-    33,
-    24
-   ],
-   [
-    8,
-    16
-   ],
-   [
-    32,
-    19
-   ],
-   [
-    9,
-    28
-   ],
-   [
-    15,
-    19
-   ],
-   [
-    25,
-    19
-   ],
-   [
-    17,
-    30
-   ],
-   [
-    32,
-    14
-   ],
-   [
-    18,
-    33
-   ],
-   [
-    22,
-    33
-   ],
-   [
-    18,
-    34
-   ],
-   [
-    22,
-    34
-   ]
+   [20, 19],
+   [7, 32],
+   [8, 32],
+   [9, 32],
+   [15, 32],
+   [16, 32],
+   [17, 32],
+   [24, 32],
+   [25, 32],
+   [10, 32],
+   [23, 32],
+   [14, 32],
+   [7, 13],
+   [7, 19],
+   [33, 13],
+   [33, 17],
+   [8, 16],
+   [32, 19],
+   [10, 31],
+   [15, 19],
+   [25, 19],
+   [17, 30],
+   [32, 14],
+   [18, 33],
+   [22, 33],
+   [18, 34],
+   [22, 34]
   ],
   "props": [
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     7,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     8,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     9,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     15,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     16,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     17,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     24,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "straight",
-    "at": [
-     25,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "overgrown",
-    "at": [
-     10,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "end",
-    "at": [
-     23,
-     32
-    ]
-   },
-   {
-    "id": "hedge",
-    "v": "end",
-    "at": [
-     14,
-     32
-    ]
-   },
-   {
-    "id": "bush",
-    "v": "flowering",
-    "at": [
-     7,
-     13
-    ]
-   },
-   {
-    "id": "bush",
-    "v": "flowering",
-    "at": [
-     7,
-     24
-    ]
-   },
-   {
-    "id": "bush",
-    "v": "flowering",
-    "at": [
-     33,
-     13
-    ]
-   },
-   {
-    "id": "bush",
-    "v": "flowering",
-    "at": [
-     33,
-     24
-    ]
-   },
-   {
-    "id": "tree_broadleaf",
-    "v": "autumn",
-    "at": [
-     8,
-     16
-    ]
-   },
-   {
-    "id": "tree_broadleaf",
-    "v": "autumn",
-    "at": [
-     32,
-     19
-    ]
-   },
-   {
-    "id": "bush",
-    "v": "flowering",
-    "at": [
-     9,
-     28
-    ]
-   },
-   {
-    "id": "bench",
-    "v": "base",
-    "at": [
-     15,
-     19
-    ]
-   },
-   {
-    "id": "bench",
-    "v": "base",
-    "at": [
-     25,
-     19
-    ]
-   },
-   {
-    "id": "flower_box",
-    "v": "flowers",
-    "at": [
-     18,
-     12
-    ]
-   },
-   {
-    "id": "flower_box",
-    "v": "flowers",
-    "at": [
-     22,
-     12
-    ]
-   },
-   {
-    "id": "temple_font",
-    "v": "dry",
-    "at": [
-     17,
-     30
-    ]
-   },
-   {
-    "id": "statue",
-    "v": "broken",
-    "at": [
-     32,
-     14
-    ]
-   }
+   {"id": "hedge", "v": "straight", "at": [7, 32]},
+   {"id": "hedge", "v": "straight", "at": [8, 32]},
+   {"id": "hedge", "v": "straight", "at": [9, 32]},
+   {"id": "hedge", "v": "straight", "at": [15, 32]},
+   {"id": "hedge", "v": "straight", "at": [16, 32]},
+   {"id": "hedge", "v": "straight", "at": [17, 32]},
+   {"id": "hedge", "v": "straight", "at": [24, 32]},
+   {"id": "hedge", "v": "straight", "at": [25, 32]},
+   {"id": "hedge", "v": "overgrown", "at": [10, 32]},
+   {"id": "hedge", "v": "end", "at": [23, 32]},
+   {"id": "hedge", "v": "end", "at": [14, 32]},
+   {"id": "bush", "v": "flowering", "at": [7, 13]},
+   {"id": "bush", "v": "flowering", "at": [7, 19]},
+   {"id": "bush", "v": "flowering", "at": [33, 13]},
+   {"id": "bush", "v": "flowering", "at": [33, 17]},
+   {"id": "tree_broadleaf", "v": "autumn", "at": [8, 16]},
+   {"id": "tree_broadleaf", "v": "autumn", "at": [32, 19]},
+   {"id": "bush", "v": "flowering", "at": [10, 31]},
+   {"id": "bench", "v": "base", "at": [15, 19]},
+   {"id": "bench", "v": "base", "at": [25, 19]},
+   {"id": "flower_box", "v": "flowers", "at": [18, 12]},
+   {"id": "flower_box", "v": "flowers", "at": [22, 12]},
+   {"id": "temple_font", "v": "dry", "at": [17, 30]},
+   {"id": "statue", "v": "broken", "at": [32, 14]},
+   {"id": "long_table", "v": "set", "at": [46, 12]},
+   {"id": "chair", "v": "n", "at": [45, 14]},
+   {"id": "chair", "v": "n", "at": [47, 14]},
+   {"id": "chair", "v": "s", "at": [44, 10]},
+   {"id": "chair", "v": "s", "at": [46, 10]},
+   {"id": "chair", "v": "s", "at": [48, 10]},
+   {"id": "chair", "v": "toppled", "at": [49, 14]},
+   {"id": "candelabra", "v": "lit", "at": [42, 10]},
+   {"id": "candelabra", "v": "lit", "at": [50, 10]},
+   {"id": "carpet", "v": "red", "at": [46, 13]},
+   {"id": "potted_plant", "v": "tree", "at": [41, 13]},
+   {"id": "bookshelf_tall", "v": "half", "at": [43, 8]},
+   {"id": "drinkware", "v": "toppled", "at": [44, 15]},
+   {"id": "armchair", "v": "worn", "at": [55, 21]},
+   {"id": "carpet", "v": "round", "at": [57, 23]},
+   {"id": "nightstand", "v": "candle", "at": [59, 21]},
+   {"id": "books", "v": "open", "at": [55, 24]},
+   {"id": "tree_broadleaf", "v": "autumn", "at": [60, 24]},
+   {"id": "flower_box", "v": "flowers", "at": [54, 26]},
+   {"id": "candelabra", "v": "lit", "at": [47, 31]},
+   {"id": "candelabra", "v": "lit", "at": [52, 31]},
+   {"id": "carpet", "v": "blue", "at": [49, 34]},
+   {"id": "scrolls", "v": "pile", "at": [46, 34]},
+   {"id": "scrolls", "v": "open", "at": [48, 36]},
+   {"id": "papers", "v": "a", "at": [50, 36]},
+   {"id": "papers", "v": "b", "at": [52, 35]},
+   {"id": "papers", "v": "a", "at": [47, 37]},
+   {"id": "papers", "v": "b", "at": [51, 38]},
+   {"id": "books", "v": "tall", "at": [53, 34]},
+   {"id": "scrolls", "v": "case", "at": [45, 36]},
+   {"id": "books", "v": "scattered", "at": [54, 37]},
+   {"id": "bed", "v": "made", "at": [60, 41]},
+   {"id": "chair", "v": "e", "at": [58, 42]},
+   {"id": "nightstand", "v": "candle", "at": [62, 41]},
+   {"id": "flowers", "v": "white", "at": [61, 43]},
+   {"id": "flowers", "v": "white", "at": [59, 44]},
+   {"id": "flowers", "v": "white", "at": [57, 43]},
+   {"id": "flowers", "v": "white", "at": [62, 44]},
+   {"id": "glow_crack", "v": "dead", "at": [6, 26]},
+   {"id": "glow_crack", "v": "dead_b", "at": [8, 28]},
+   {"id": "glow_crack", "v": "dead_b", "at": [7, 29]},
+   {"id": "glow_crack", "v": "dead", "at": [32, 22]},
+   {"id": "glow_crack", "v": "dead_b", "at": [33, 24]},
+   {"id": "glow_crack", "v": "dead_b", "at": [31, 21]},
+   {"id": "rubble", "v": "scatter", "at": [40, 28]},
+   {"id": "rubble", "v": "scatter", "at": [8, 45]},
+   {"id": "statue", "v": "broken", "at": [42, 26]},
+   {"id": "fallen_leaves", "v": "autumn", "at": [10, 45]},
+   {"id": "glow_crack", "v": "dead", "at": [52, 17]}
+  ],
+  "isle_props": [
+   [46, 12],
+   [45, 14],
+   [47, 14],
+   [44, 10],
+   [46, 10],
+   [48, 10],
+   [49, 14],
+   [42, 10],
+   [50, 10],
+   [46, 13],
+   [41, 13],
+   [43, 8],
+   [44, 15],
+   [55, 21],
+   [57, 23],
+   [59, 21],
+   [55, 24],
+   [60, 24],
+   [54, 26],
+   [47, 31],
+   [52, 31],
+   [49, 34],
+   [46, 34],
+   [48, 36],
+   [50, 36],
+   [52, 35],
+   [47, 37],
+   [51, 38],
+   [53, 34],
+   [45, 36],
+   [54, 37],
+   [60, 41],
+   [58, 42],
+   [62, 41],
+   [61, 43],
+   [59, 44],
+   [57, 43],
+   [62, 44],
+   [6, 26],
+   [8, 28],
+   [7, 29],
+   [32, 22],
+   [33, 24],
+   [31, 21],
+   [40, 28],
+   [8, 45],
+   [42, 26],
+   [10, 45],
+   [52, 17]
+  ],
+  "isle_solid": [
+   [46, 12],
+   [45, 14],
+   [47, 14],
+   [44, 10],
+   [46, 10],
+   [48, 10],
+   [49, 14],
+   [42, 10],
+   [50, 10],
+   [41, 13],
+   [43, 8],
+   [55, 21],
+   [59, 21],
+   [60, 24],
+   [54, 26],
+   [47, 31],
+   [52, 31],
+   [46, 34],
+   [53, 34],
+   [45, 36],
+   [60, 41],
+   [58, 42],
+   [62, 41],
+   [42, 26],
+   [45, 12],
+   [47, 12],
+   [61, 41],
+   [49, 31],
+   [50, 31],
+   [49, 32],
+   [50, 32],
+   [56, 22],
+   [57, 22]
+  ],
+  "surround": false,
+  "void": {"hi": "#ffb765", "mid": "#a85a50", "lo": "#43304f", "drift": 0.05, "sun": [31, 46, 5.5]},
+  "moods": [
+   {"exposure": 1.0, "tint": [1.08, 0.99, 0.88]},
+   {"zone": "memory_table", "exposure": 0.96, "tint": [1.24, 0.98, 0.72], "shadow": [1.0, 0.84, 0.82]},
+   {"zone": "memory_cradle", "exposure": 1.08, "tint": [1.12, 1.0, 0.98], "shadow": [1.0, 0.9, 1.06]},
+   {"zone": "memory_throne", "exposure": 0.88, "tint": [1.1, 0.9, 0.86], "shadow": [0.8, 0.72, 1.05]},
+   {"zone": "memory_last", "exposure": 0.74, "tint": [0.8, 0.94, 1.24], "shadow": [0.62, 0.74, 1.16], "sat": 0.75},
+   {"when": ["garden_awake"], "exposure": 0.9, "tint": [1.26, 0.82, 0.62], "shadow": [0.86, 0.62, 0.86], "sec": 1.2}
   ]
  },
- "source": "original"
+ "source": "original",
+ "collapses": [
+  {
+   "id": "garden_edge_west",
+   "note_ko": "거부하면 서쪽 귀퉁이가 떨어진다 — 서 있던 이는 아래 조각으로",
+   "cells": [
+    [5, 24],
+    [6, 24],
+    [7, 24],
+    [8, 24],
+    [5, 25],
+    [6, 25],
+    [7, 25],
+    [8, 25],
+    [9, 25],
+    [5, 26],
+    [6, 26],
+    [7, 26],
+    [8, 26],
+    [9, 26],
+    [5, 27],
+    [6, 27],
+    [7, 27],
+    [8, 27],
+    [9, 27],
+    [5, 28],
+    [6, 28],
+    [7, 28],
+    [8, 28],
+    [9, 28],
+    [5, 29],
+    [6, 29],
+    [7, 29],
+    [8, 29],
+    [9, 29],
+    [5, 30],
+    [6, 30],
+    [7, 30],
+    [8, 30]
+   ],
+   "drop": 4,
+   "below": [1, 18]
+  },
+  {
+   "id": "garden_edge_east",
+   "note_ko": "다음은 동쪽 귀퉁이",
+   "cells": [
+    [31, 20],
+    [32, 20],
+    [33, 20],
+    [34, 20],
+    [35, 20],
+    [30, 21],
+    [31, 21],
+    [32, 21],
+    [33, 21],
+    [34, 21],
+    [35, 21],
+    [30, 22],
+    [31, 22],
+    [32, 22],
+    [33, 22],
+    [34, 22],
+    [35, 22],
+    [30, 23],
+    [31, 23],
+    [32, 23],
+    [33, 23],
+    [34, 23],
+    [35, 23],
+    [30, 24],
+    [31, 24],
+    [32, 24],
+    [33, 24],
+    [34, 24],
+    [35, 24],
+    [31, 25],
+    [32, 25],
+    [33, 25],
+    [34, 25],
+    [35, 25]
+   ],
+   "drop": 4,
+   "below": [8, 5]
+  },
+  {
+   "id": "memory_step",
+   "note_ko": "식탁과 요람 사이 금 간 디딤돌 — 밟으면 꺼져 그가 보여 주지 않은 방으로 떨어진다",
+   "cells": [[51, 16], [52, 16], [51, 17], [52, 17], [53, 17], [51, 18], [52, 18]],
+   "drop": 3,
+   "below": [8, 26],
+   "max_kg": 40
+  }
+ ],
+ "links": [
+  {
+   "a": [54, 24],
+   "b": [58, 45],
+   "kind": "rope",
+   "art_a": "rope_crossing.anchor",
+   "art_b": "rope_crossing.anchor",
+   "name": {"ko": "덩굴을 타고 아래 조각으로", "en": "Climb down the vine"},
+   "name_b": {"ko": "늘어진 덩굴을 타고 오르기", "en": "Climb the hanging vine"},
+   "bar": {"flag": "garden_vine_down", "end": "a", "text": {"ko": "덩굴이 저 아래 조각의 난간에 감겨 있다. 여기서는 풀 수 없다.", "en": "The vine is wound fast around something on the island far below. It can't be freed from here."}}
+  }
+ ],
+ "arenas": [
+  {
+   "id": "garden_west",
+   "faction": "garden_keepers",
+   "break": {"collapse": "garden_edge_west", "now": true, "flag": "garden_breaking", "text": {"ko": "정원 서쪽 귀퉁이가 떨린다", "en": "The garden's western corner trembles"}}
+  },
+  {
+   "id": "garden_east",
+   "faction": "garden_keepers",
+   "break": {"collapse": "garden_edge_east", "round": 3, "flag": "garden_breaking_east", "text": {"ko": "정원 동쪽 귀퉁이가 떨린다", "en": "The garden's eastern corner trembles"}}
+  }
+ ],
+ "movers": [
+  {"kind": "lantern", "cell": [46, 13], "y": 2.2, "n": 9, "w": 10, "h": 2.5, "still": true},
+  {"kind": "shaft", "cell": [60.0, 42.0], "y": 0, "top": 5.0, "lean": 0.3, "w0": 0.6, "w1": 1.8, "col": [0.7, 0.86, 1.0, 0.22]}
+ ],
+ "light_sources": [
+  {"id": "mem_table_a", "cell": [42, 10], "bright": 3, "dim": 5},
+  {"id": "mem_table_b", "cell": [50, 10], "bright": 3, "dim": 5},
+  {"id": "mem_throne_a", "cell": [47, 31], "bright": 3, "dim": 5},
+  {"id": "mem_throne_b", "cell": [52, 31], "bright": 3, "dim": 5},
+  {"id": "mem_last", "cell": [62, 41], "bright": 2, "dim": 4}
+ ]
 }

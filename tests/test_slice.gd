@@ -145,7 +145,7 @@ func test_fallen_watch_map_is_sound() -> void:
 		assert_eq(g.height(cell), 3)
 	assert_eq(w["zone_rewards"]["cave"], "combat_close_major")
 	assert_eq(w["area_level"], 1)
-	assert_eq(w["discoveries"].size(), 2)
+	assert_eq(w["discoveries"].size(), 3, "두 곳 + 쓰러진 탑 속(2026-12-24)")
 	load("res://scripts/rules/spellcasting.gd").instances.clear()
 
 

@@ -6,8 +6,10 @@ extends Node3D
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Meshes := preload("res://scenes/battle/mover_meshes.gd")
+const Pieces := preload("res://scenes/battle/deck_pieces.gd")
 const Arena := preload("res://scripts/rules/arena.gd")
 const BODY := preload("res://scenes/battle/mover.gdshader")
+const GLOW := preload("res://scenes/battle/mover_glow.gdshader")
 const SHADE := preload("res://scenes/battle/deck_shade.gdshader")
 const SEGS := 16
 const FALL_SEC := 1.5
@@ -16,6 +18,7 @@ var view: Node3D
 var world: Dictionary
 var _body: ShaderMaterial
 var _decks: Array = []
+var _glow_mat: ShaderMaterial
 var _t := 0.0
 
 
@@ -55,6 +58,13 @@ func _done(id: String) -> bool:
 	return false
 
 
+func _glow() -> ShaderMaterial:
+	if _glow_mat == null:
+		_glow_mat = ShaderMaterial.new()
+		_glow_mat.shader = GLOW
+	return _glow_mat
+
+
 func _put(m: Meshes, e: Dictionary) -> Node3D:
 	var out := Node3D.new()
 	add_child(out)
@@ -63,7 +73,7 @@ func _put(m: Meshes, e: Dictionary) -> Node3D:
 		var mi := MeshInstance3D.new()
 		mi.mesh = ms[k]
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.material_override = _body if k == "m" else view._mats["rt_" + k]
+		mi.material_override = _body if k == "m" else _glow() if k == "glow" else view._mats["rt_" + k]
 		out.add_child(mi)
 	e["nodes"].append(out)
 	return out
@@ -74,10 +84,23 @@ func _build(e: Dictionary) -> void:
 		n.queue_free()
 	e["nodes"] = []
 	e["segs"] = []
-	if str(e["d"].get("kind", "planks")) == "dial":
+	var kind := str(e["d"].get("kind", "planks"))
+	if kind == "dial":
 		_dial(e)
+	elif kind != "planks":
+		_piece(e, kind)
 	else:
 		_planks(e)
+
+
+## 맵마다 하나뿐인 층(deck_pieces.gd의 함수 이름 = kind): 쓰러진 탑 속 등
+func _piece(e: Dictionary, kind: String) -> void:
+	var d: Dictionary = e["d"]
+	var m := Pieces.new()
+	m.rotten = _rotten(Vector2i(int(d["rect"][0]), int(d["rect"][1])))
+	m.holes = e.get("holes", {})
+	m.call("deck_" + kind, d, Vector3(float(d["rect"][0]), float(d["base"]), float(d["rect"][1])))
+	_put(m, e)
 
 
 # ── 비계 발판 ───────────────────────────────────────

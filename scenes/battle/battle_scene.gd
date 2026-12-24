@@ -372,6 +372,9 @@ func _ready() -> void:
 		var pp: PackedStringArray = args["preview"].split(",")
 		aim_ui._show_preview(Vector2i(int(pp[0]), int(pp[1])))
 	capture._apply_cam_arg()
+	for q in String(args.get("collapse", "")).split(",", false):  # 캡처: --collapse=<무너짐 id,…>
+		preload("res://scripts/rules/contraptions.gd").collapse(world, q)
+		map_view.refresh()
 	if args.has("cutscene"):  # 캡처: --cutscene=<id> [--cut_step=<n>]
 		cut.play(RulesDB.get_entry("cutscene", str(args["cutscene"])))
 	_check_combat()

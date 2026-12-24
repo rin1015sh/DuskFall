@@ -27,7 +27,8 @@ const FLOOR_SHADER := preload("res://scenes/battle/floor.gdshader")
 const TerrainNatural := preload("res://scenes/battle/terrain_natural.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const RUIN_SHADER := preload("res://scenes/battle/ruin_terrain.gdshader")
-const RuinProps := preload("res://scenes/battle/ruin_props.gd")
+const VoidSky := preload("res://scenes/battle/void_sky.gd")
+const SetPieces := preload("res://scenes/battle/set_pieces.gd")
 const RuinCrags := preload("res://scenes/battle/ruin_crags.gd")
 const MapShapes := preload("res://scripts/rules/map_shapes.gd")
 
@@ -250,7 +251,7 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 		ruin_t = TerrainRuin.new(self)
 		for k: String in TerrainRuin.mat_keys():
 			_mats["rt_" + k] = TerrainRuin.make_mat(k, RUIN_SHADER)
-		if not (art().get("buildings", []) as Array).is_empty():
+		if not (art().get("buildings", []) as Array).is_empty() or not (art().get("decks", []) as Array).is_empty():
 			bld_b = MapBuildings.new(self)
 		_mats["shade_veil"] = TerrainRuin.make_veil()  # 드리운 그늘 띠(풀 턱 밑 등 — rt_ 이름이 아니라 어둠 재질 목록에 안 들어감)
 	var rim_mat := StandardMaterial3D.new()
@@ -274,7 +275,8 @@ func build(g: Node, sorted_layer: Node3D, map_data: Dictionary = {}) -> void:
 		if bld_b != null:
 			bld_b.build(self)
 		RuinCrags.new(self).build(self)  # 바위 봉우리·물레
-		RuinProps.new(self).build(self)  # 유적 건축(art.ruin_build — 다리 칸 판 높이도 여기서)
+		VoidSky.build(self)
+		SetPieces.new(self).build(self)  # 유적 건축(art.ruin_build — 다리 칸 판 높이도 여기서)
 	decor_b._batch_decor(real_sorted)
 	for n: Node in stage.get_children():
 		stage.remove_child(n)

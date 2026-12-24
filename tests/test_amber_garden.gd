@@ -13,6 +13,9 @@ const Figures := preload("res://scripts/rules/figures.gd")
 const MapCheck := preload("res://scripts/rules/map_check.gd")
 const SimpleAI := preload("res://scripts/ai/simple_ai.gd")
 const ExplorationScript := preload("res://scripts/rules/exploration.gd")
+const Arena := preload("res://scripts/rules/arena.gd")
+const Contraptions := preload("res://scripts/rules/contraptions.gd")
+const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 const MAP := "amber_garden"
 const CHAIR := Vector2i(20, 22)
 const OUTSIDE := [Vector2i(20, 35), Vector2i(21, 35), Vector2i(20, 36), Vector2i(21, 36)]
@@ -188,3 +191,43 @@ func test_companions_speak_once_after_the_talk() -> void:
 	var data: Dictionary = RulesDB.get_entry("dialogue", "garden_vesperon")
 	assert_eq(AfterTalk.lines(w, data).map(func(b: Dictionary) -> String: return str(b["who"].name)), ["isern"])
 	assert_eq(AfterTalk.lines(w, data), [], "두 번 하지 않는다")
+
+
+# ---------- 떠 있는 정원(2026-12-24 스테이지 개별화) ----------
+
+func test_defied_garden_loses_its_corners_after_a_warning() -> void:
+	var w := _built()
+	_defy(w)
+	var g: Node = w["grid"]
+	var hero: Node = w["party"][1]
+	var edge := Vector2i(7, 27)
+	g.move_creature(hero, edge)
+	hero.hp_max = 200
+	hero.hp = 200
+	Arena.update(w)
+	assert_true(w["flags"].has("garden_breaking"))
+	assert_true(Arena.warned_cells(w).has(edge), "먼저 예고한다")
+	assert_false(g.has_flag(edge, "impassable"))
+	w["turns"].round_number = int(w["arena"]["garden_west"]) + 2
+	Arena.round_start(w)
+	assert_true(g.has_flag(edge, "impassable"), "귀퉁이가 떨어졌다")
+	var at: Vector2i = g.cell_of(hero)
+	assert_true(at.y > 40, "아래 조각에 떨어진다 %s" % at)
+	assert_true(hero.hp < 200)
+	assert_false(g.has_flag(Vector2i(32, 22), "impassable"), "동쪽은 아직")
+	assert_true(MapCheck.flood(g, [at], 1, {}).has(OUTSIDE[0]), "아래 조각에서 정원 문으로 걸어 돌아온다")
+
+
+func test_cracked_step_drops_into_the_hidden_room_and_the_vine_leads_back() -> void:
+	var w := _built()
+	var g: Node = w["grid"]
+	var hero: Node = w["party"][0]
+	var e: Dictionary = w["collapses"].filter(func(q: Dictionary) -> bool: return q["id"] == "memory_step")[0]
+	g.move_creature(hero, Vector2i(int(e["cells"][0][0]), int(e["cells"][0][1])))
+	Contraptions.update(w)
+	assert_true("memory_last" in g.zones(g.cell_of(hero)), str(g.cell_of(hero)))
+	var top := g.object_at(Vector2i(54, 24)) as Dictionary
+	assert_true(FloorLinks.barred(w, top["stair"]), "위에서는 덩굴이 묶여 있다")
+	g.move_creature(hero, Vector2i(58, 45))
+	assert_true(FloorLinks.use(w, Vector2i(58, 45), hero)["ok"])
+	assert_false(FloorLinks.barred(w, top["stair"]), "아래에서 한 번 오르면 늘 쓴다")

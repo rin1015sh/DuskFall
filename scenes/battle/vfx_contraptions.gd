@@ -18,8 +18,14 @@ static func on_event(fx: Node, ctx: Dictionary) -> void:
 	match str(ctx.get("kind", "")):
 		"roll":
 			_roll(fx, scene.map_view, ctx)
+		"warn":  # 곧 무너질 바닥: 흙먼지와 떨림
+			fx.shake(0.18)
+			for c: Vector2i in (ctx["cells"] as Array).filter(func(q: Vector2i) -> bool: return (q.x + q.y * 2) % 5 == 0):
+				fx._play("hit_thunder", _ground(scene.map_view, c), {"scale": 0.45, "delay": 0.07 * ((c.x * 3 + c.y) % 7)})
 		"hole":
 			fx.shake(0.3)
+			if scene.map_view.art().has("void"):
+				_drop_land(scene.map_view, ctx["cells"])
 			for c: Vector2i in (ctx["cells"] as Array).slice(0, 60).filter(func(q: Vector2i) -> bool: return (q.x * 3 + q.y * 5) % 4 == 0):
 				fx._play("hit_thunder", _ground(scene.map_view, c), {"scale": 0.6, "delay": 0.1 * ((c.x + c.y) % 5)})
 		"collapse":
@@ -87,6 +93,29 @@ static func _show_real(mv: Node3D, cell: Vector2i, on: bool) -> void:
 	for nd: Variant in mv._surf_nodes.get(cell, []):
 		if nd is Node3D and is_instance_valid(nd) and (nd as Node3D).has_meta("map_object"):
 			(nd as Node3D).visible = on
+
+
+## 떠 있는 땅 귀퉁이가 떨어진다: 칸마다 바위 덩이 하나가 기울며 아래로
+static func _drop_land(mv: Node3D, cells: Array) -> void:
+	for c: Vector2i in cells:
+		var b := mini(3, absi(c.x * 7 + c.y * 3) % 5)
+		var bm := BoxMesh.new()
+		bm.size = Vector3(1.0, 0.9 + 0.3 * b, 1.0)
+		var mi := MeshInstance3D.new()
+		mi.mesh = bm
+		var sm := StandardMaterial3D.new()
+		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		sm.albedo_color = Color(0.4, 0.37, 0.31) * (0.72 + 0.1 * b)
+		mi.material_override = sm
+		mv.add_child(mi)
+		var p := _ground(mv, c) - Vector3(0, bm.size.y * 0.5, 0.3)
+		mi.position = p
+		var tw := mi.create_tween().set_parallel()
+		var wait := 0.05 * float((c.x * 5 + c.y * 11) % 9)
+		var sec := 1.5 + 0.15 * b
+		tw.tween_property(mi, "position", p - Vector3(0, 16.0, 0), sec).set_delay(wait).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.tween_property(mi, "rotation", Vector3(0.5 * (b - 1), 0.2, 0.35 * (2 - b)), sec).set_delay(wait)
+		tw.chain().tween_callback(mi.queue_free)
 
 
 static func _collapse(fx: Node, mv: Node3D, ctx: Dictionary) -> void:

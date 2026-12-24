@@ -27,6 +27,7 @@ extends RefCounted
 ##   stamp   {preset, at, rot, flip, base}              지형 프리셋(map_stamps.gd)
 ##   flags   {points, flags, remove}                     다각형 안에 플래그(remove면 지움)
 ##   light   {points, light: bright|dim|dark}            다각형 안 기본 빛
+##   mask {at, rows, legend} 글자 그림으로 덮기(떠 있는 섬 — tools/maps/isles.py)
 ##   scatter {points(없으면 온 맵), props: [[id, 무게, 변형?]...], density, min_gap, block, avoid_floors(이 바닥 칸은 비움)}
 ##           칸마다 확률 density로 소품(같은 seed면 같은 자리). 벽·표면·길·오르기·생물·물체·이동 칸은 비운다. block이면 통행 막힘.
 ##
@@ -59,7 +60,7 @@ static func bake(map: Dictionary, presets: Dictionary = {}) -> Dictionary:
 ## 맵 크기(굽지 않고)
 static func size_of(map: Dictionary) -> Vector2i:
 	var rows: Array = map.get("rows", [])
-	if not rows.is_empty():
+	if not rows.is_empty() and not map.has("houses_open"):
 		return Vector2i(String(rows[0]).length(), rows.size())
 	var s: Array = map.get("size", [0, 0])
 	return Vector2i(int(s[0]), int(s[1]))
@@ -103,6 +104,8 @@ static func _bake(map: Dictionary, presets: Dictionary) -> Dictionary:
 				_layer_flags(t, layer)
 			"light":
 				_layer_light(t, layer)
+			"mask":
+				_layer_mask(t, layer)
 			"scatter":
 				_layer_scatter(t, layer, li, map)
 	_apply_stamps(t, map, presets, false)
@@ -507,6 +510,32 @@ static func _layer_flags(t: Dictionary, layer: Dictionary) -> void:
 	for i: int in cells:
 		for f: String in layer.get("flags", []):
 			set_flag(t, i, f, not bool(layer.get("remove", false)))
+
+
+## 글자 그림으로 덮기(2026-12-24 — 떠 있는 섬처럼 들쭉날쭉한 땅): "at" 왼쪽 위 칸, "rows", "legend" {글자: {material, floor, height, surface, flags, "clear": true(플래그·표면 지움)}}. 빈칸·legend에 없는 글자는 그대로 둔다
+static func _layer_mask(t: Dictionary, layer: Dictionary) -> void:
+	var at: Array = layer.get("at", [0, 0])
+	var legend: Dictionary = layer["legend"]
+	var rows: Array = layer["rows"]
+	for y in rows.size():
+		var row := String(rows[y])
+		for x in row.length():
+			var c := Vector2i(int(at[0]) + x, int(at[1]) + y)
+			if not legend.has(row[x]) or not inside(t, c):
+				continue
+			var l: Dictionary = legend[row[x]]
+			var i := idx(t, c)
+			_paint(t, i, l)
+			if l.has("height"):
+				t["height"][i] = int(l["height"])
+			if bool(l.get("clear", false)):
+				(t["surface"] as Dictionary).erase(i)
+				for f: String in ["wall", "impassable", "climb"]:
+					set_flag(t, i, f, false)
+			if l.has("surface"):
+				t["surface"][i] = String(l["surface"])
+			for f: String in l.get("flags", []):
+				set_flag(t, i, f)
 
 
 static func _layer_light(t: Dictionary, layer: Dictionary) -> void:
