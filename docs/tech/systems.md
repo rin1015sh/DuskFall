@@ -28,7 +28,7 @@
   플래그 스폰(2026-12-16): 맵 스폰 `when`(requires 문법) → StorySpawns. WorldBuilder.build(opts.story = StorySpawns.story_of(flags, tags, party) — travel.enter·SaveGame.rebuild)가 맞지 않으면 놓지 않고,
   Quests.apply_flags 첫 줄의 StorySpawns.sync가 그 뒤 놓고 치운다(world.held_spawns — 영입 동료·전투 중 제외). 화면은 _refresh에서 맵에 새로 생긴 생물 모두에 ActorView, 치울 때 StorySpawns.nodes도 같이.
   동료 이탈(2026-12-16): 대화 효과 `leave_party {who(스폰 id, 없으면 대화 상대), stay}` → PartyLeave.leave(명단·explore에서 빼고, 짐 보관함, 맵을 떠나면 world.departed — 화면 teardown이 치움). 시험 `--talk_pick=0,1`(--talk_mate 뒤 선택지 차례로).
-  물러나는 적(2026-12-16): 맵 스폰 `retreat` → Retreat(TurnManager._on_hp_zero·_on_damaged에서). 0 HP는 info.prevented로 죽음을 막고 HP 1. turns.leave → check_end.
+  물러나는 적(2026-12-16): 맵 스폰 `retreat` → Retreat(TurnManager._on_hp_zero·_on_damaged에서). 0 HP는 info.prevented로 죽음을 막고 HP 1. turns.leave → check_end. `mercy`면 바로 떠나지 않고 무기를 내린 채(메타 yielding) 자기 차례까지 머문다 — 그 사이 0 HP면 정말 죽고, 남은 부하는 다시 싸운다.
   떠난 인물: world.gone(CARRY·WORLD_KEYS) — StorySpawns.mark_gone(맵 인물 "<맵>:<id>" / 동료 id) → WorldBuilder가 opts.story.gone이면 짓지 않음, StorySpawns.sync도 건너뜀. 한마디 EventBus.on_bark → battle_scene 알림 줄.
   맵 옮기기(2026-12-18): 대화 효과 `travel {to, spawn}` → world.pending_travel(맵 이동 칸과 같은 길 — battle_scene이 탐험 중 대화가 끝나면 옮김). 경계 넘기(border_threshold → amber_fields border_entry).
   전투 결과 플래그(2026-12-16): 대화 효과 `result_flags {flags, on, who}` → BattleResults.mark(생물 메타 result_flags). record_deaths(Exploration.record_story_deaths 틱·TurnManager.end_combat)가 죽은 생물의 것과 story_id 사망 플래그를, on_retreat(Retreat)가 defeat 것을 켠다.

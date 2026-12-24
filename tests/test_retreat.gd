@@ -6,6 +6,7 @@ const SimpleAI := preload("res://scripts/ai/simple_ai.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
 const StorySpawns := preload("res://scripts/rules/story_spawns.gd")
+const TurnManager := preload("res://scripts/rules/turn_manager.gd")
 const PartyLeave := preload("res://scripts/rules/party_leave.gd")
 
 
@@ -102,3 +103,42 @@ func test_leave_marks_gone() -> void:
 	w["party"] = [a, t]
 	PartyLeave.leave(w, t)
 	assert_true(w["gone"].has("torvan"))
+
+
+## 자비(mercy, 2026-12-24): 물러나겠다고 말한 뒤 자기 차례까지 머문다. 그 사이에 베면 정말 죽고, 놔두면 떠난다.
+func _mercy_world() -> Dictionary:
+	var w := _world()
+	w["flags"] = {}
+	var tm: Node = own(TurnManager.new().setup(w))
+	w["turns"] = tm
+	var foe: Node = w["grid"].creatures()[1]
+	var knight := make_creature({"team": "enemy", "hp": 10, "hp_max": 10})
+	knight.faction = "ashcloak"
+	w["grid"].place(knight, Vector2i(4, 0))
+	foe.set_meta("retreat", {"at_hp": 0.5, "mercy": true, "with_faction": true, "set": ["ashcloak_fled"]})
+	load("res://scripts/rules/battle_results.gd").mark(w, foe, "death", ["ashcloak_slain"])
+	tm.start_combat("", [], [foe, knight, w["party"][0]])
+	Resolver.apply_damage(foe, [{"amount": 12, "damage_type": "slashing"}])
+	return {"w": w, "foe": foe, "knight": knight, "tm": tm}
+
+
+func test_mercy_left_alone_they_go() -> void:
+	var m := _mercy_world()
+	assert_true(m["w"]["grid"].has_creature(m["foe"]), "바로 사라지지 않는다")
+	assert_true(m["knight"].get_meta("yielding", false), "같은 세력도 무기를 내린다")
+	m["tm"].begin_turn(m["foe"])
+	assert_false(m["w"]["grid"].has_creature(m["foe"]))
+	assert_false(m["w"]["grid"].has_creature(m["knight"]))
+	assert_true(m["w"]["flags"].has("ashcloak_fled"))
+	assert_false(m["w"]["flags"].has("ashcloak_slain"))
+	assert_false(m["tm"].in_combat)
+
+
+func test_mercy_refused_they_die() -> void:
+	var m := _mercy_world()
+	Resolver.apply_damage(m["foe"], [{"amount": 30, "damage_type": "slashing"}])
+	assert_true(m["foe"].dead, "물러나겠다는 이를 베면 죽는다")
+	assert_false(m["knight"].get_meta("yielding", false), "남은 기사는 다시 무기를 든다")
+	load("res://scripts/rules/battle_results.gd").record_deaths(m["w"])
+	assert_true(m["w"]["flags"].has("ashcloak_slain"))
+	assert_false(m["w"]["flags"].has("ashcloak_fled"))

@@ -15,8 +15,8 @@ const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 
 static func take_turn(world: Dictionary, c: Node) -> void:
-	if c.dead or c.is_down() or c.has_flag("cannot_act"):
-		return
+	if c.dead or c.is_down() or c.has_flag("cannot_act") or c.get_meta("yielding", false):
+		return  # yielding: 무기를 내리고 물러날 차례를 기다린다(retreat.gd)
 	if c.has_condition("maddened"):
 		_maddened_turn(world, c)
 		return

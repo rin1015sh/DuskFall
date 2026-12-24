@@ -53,3 +53,17 @@ func test_every_scene_has_a_landscape_and_portrait() -> void:
 			own(p["node"])
 	for k: String in seen:
 		assert_eq(Land.paint(k, Vector2i(160, 90)).get_width(), 160, k)
+
+
+func test_companion_left_dead_gets_the_fallen_scene() -> void:
+	var c := make_creature({"team": "party"})
+	c.name = "torvan"
+	var w := {"flags": {"world_sun_set": true, "act3_sun_set_free": true, "torvan_recruited": true}, "party": [c]}
+	var ids := func() -> Array: return Epilogue.slides(w).map(func(s: Dictionary) -> String: return str(s["id"]))
+	assert_true("torvan_9" in ids.call(), "살아 있으면 평소대로")
+	c.dead = true
+	assert_true("torvan_fallen" in ids.call(), "되살리지 않고 결말을 맞으면 죽은 이의 글")
+	assert_false("torvan_9" in ids.call(), "살아서 문지기가 되었다는 글은 없다")
+	for st: Dictionary in RulesDB.get_entry("epilogue", "main")["stages"]:
+		if str(st.get("who", "player")) != "player":
+			assert_true(st.has("fallen"), "%s fallen" % st["who"])

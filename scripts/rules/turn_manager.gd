@@ -329,6 +329,8 @@ func _begin_group() -> void:
 
 ## 턴 시작(3단계 턴 순서 2): 반응 회복 → 턴 시작 효과(표면·연소) → 사망 내성 → 재충전 쿨다운 −1.
 func begin_turn(c: Node) -> void:
+	if Retreat.on_turn(world, c):
+		return  # 물러나겠다던 이가 떠났다(retreat.gd mercy)
 	c.set_meta("acting", true)  # 자기 턴(넘어지면 턴이 끝나는 판정 — BG3)
 	if c.has_meta("not_acted_yet"):
 		c.remove_meta("not_acted_yet")

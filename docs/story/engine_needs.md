@@ -206,7 +206,7 @@
 
 | 스폰 | 맵 | `retreat` | 근거 |
 | --- | --- | --- | --- |
-| 사이라 벨 `sayra` | `ember_road` / ambush | `at_hp 0.5`, `with_faction`, set `ashcloak_fled` · clear `ashcloak_slain`, line "…그만. 그만해!" | [1-12] |
+| 사이라 벨 `sayra` | `ember_road` / ambush | `at_hp 0.5`, `with_faction`, `mercy`(무기를 내리고 자기 차례까지 머묾 — 그 사이 베면 `ashcloak_slain`), set `ashcloak_fled` · clear `ashcloak_slain`, line "…그만. 그만해!" | [1-12] |
 | 이렌 `iren` | `vartan_march` / 헌납 | 0 HP, line(경계 안으로 물러남) — 2막 재등장 | [1-18] |
 | 오드릭 `odric` | `vartan_march` / 헌납 | 0 HP, line "…그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다." — 3막까지 살아야 함 | [1-18] |
 | 세레이 담 `serei` | `house_of_evening` | 0 HP(항복) | [2-05] |

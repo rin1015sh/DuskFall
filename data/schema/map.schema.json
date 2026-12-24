@@ -922,6 +922,7 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "mercy": {"$comment": "true면 바로 사라지지 않고 자기 차례에 떠난다 — 그 전에 쓰러뜨리면 정말 죽는다", "type": "boolean"},
               "at_hp": {
                 "type": "number",
                 "minimum": 0,

@@ -325,7 +325,7 @@
    "facing": [0, 1],
    "faction": "ashcloak",
    "dialogue": "ashcloak_ambush",
-   "retreat": {"at_hp": 0.5, "with_faction": true, "set": ["ashcloak_fled"], "clear": ["ashcloak_slain"], "line": {"ko": "…그만. 그만해!", "en": "...Enough. Enough!"}}
+   "retreat": {"at_hp": 0.5, "mercy": true, "with_faction": true, "set": ["ashcloak_fled"], "clear": ["ashcloak_slain"], "line": {"ko": "…그만. 그만해!", "en": "...Enough. Enough!"}}
   },
   {"id": "ashcloak_nw_a", "cell": [34, 39], "monster": "ashcloak_knight", "facing": [1, 1], "faction": "ashcloak"},
   {"id": "ashcloak_nw_b", "cell": [37, 37], "monster": "ashcloak_knight", "facing": [1, 1], "faction": "ashcloak"},

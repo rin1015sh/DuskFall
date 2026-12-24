@@ -243,3 +243,24 @@ func test_the_dead_do_not_reappear_on_the_next_map() -> void:
 	t.dead = true
 	w["explore"].record_story_deaths()
 	assert_true(w["flags"].has("dead_torvan"), "영입 전 동료의 죽음을 적는다")
+
+
+## 실패한 설득은 그 상대에게 다시 할 수 없다(2026-12-24 — BG3처럼 한 번뿐)
+func test_failed_check_is_gone_for_that_npc() -> void:
+	var w := make_world(["...."])
+	var p := make_creature({"team": "party", "abilities": {"cha": 1}})
+	var npc := make_creature({"team": "neutral"})
+	npc.name = "sayra"
+	w["grid"].place(p, Vector2i(0, 0))
+	w["grid"].place(npc, Vector2i(1, 0))
+	w["party"] = [p]
+	var D := preload("res://scripts/rules/dialogue.gd")
+	var d: RefCounted = D.start(w, "ashcloak_ambush", p, npc)
+	var pick := func(x: RefCounted) -> Array: return x.options().filter(func(o: Dictionary) -> bool: return o["kind"] == "check")
+	assert_eq(pick.call(d).size(), 1, "위협 하나")
+	d.choose(pick.call(d)[0]["index"], {"result": {"success": false, "total": 1}})
+	npc.team = "neutral"
+	var again: RefCounted = D.start(w, "ashcloak_ambush", p, npc)
+	assert_eq(pick.call(again).size(), 0, "실패한 위협은 사라진다")
+	npc.name = "other"
+	assert_eq(pick.call(D.start(w, "ashcloak_ambush", p, npc)).size(), 1, "다른 상대에게는 할 수 있다")

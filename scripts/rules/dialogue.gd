@@ -72,10 +72,10 @@ func text() -> Dictionary:
 func options() -> Array:
 	var out: Array = []
 	var opts: Array = node().get("options", [])
-	for i in opts.size():
+	var open: Array = range(opts.size()).filter(func(i: int) -> bool: return _open(opts[i]))
+	var fresh: Array = open.filter(func(i: int) -> bool: return not _failed(i))
+	for i: int in (fresh if not fresh.is_empty() else open):  # 남는 말이 없으면 막지 않는다
 		var o: Dictionary = opts[i]
-		if not _has_all(o.get("requires", [])) or Interact.count(world, "gold", speaker) < int(o.get("cost_gold", 0)):
-			continue
 		var row := {"index": i, "text": o["text"], "kind": "goto"}
 		if o.has("check"):
 			var ck: Dictionary = o["check"]
@@ -93,6 +93,19 @@ func options() -> Array:
 			"ko": "(파티 교대) 같이 가자. %s은(는) 캠프에서 쉰다." % speaker.label(),
 			"en": "(Swap) Come with us. %s rests at camp." % speaker.label()}})
 	return out
+
+
+func _open(o: Dictionary) -> bool:
+	return _has_all(o.get("requires", [])) and Interact.count(world, "gold", speaker) >= int(o.get("cost_gold", 0))
+
+
+## 실패한 판정은 그 상대에게 다시 할 수 없다(2026-12-24 사용자 결정 — BG3처럼 한 번뿐. 룰북 5단계)
+func _fail_key(i: int) -> String:
+	return "failed_%s_%s_%d%s" % [data["id"], node_id, i, "_" + str(npc.name) if npc != null else ""]
+
+
+func _failed(i: int) -> bool:
+	return world.get("flags", {}).has(_fail_key(i))
 
 
 ## 캠프 대기 동료와 첫 노드에서만: 말하는 사람과 자리를 바꾼다(Progression.swap).
@@ -128,7 +141,7 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 		finished = true
 		return {"ok": true, "swapped": true}
 	var o: Dictionary = node()["options"][index]
-	if not _has_all(o.get("requires", [])) or Interact.count(world, "gold", speaker) < int(o.get("cost_gold", 0)):
+	if not _open(o):
 		return {"ok": false, "reason": "고를 수 없다"}
 	history.append({"node": node_id, "option": index})
 	var res := {"ok": true}
@@ -147,6 +160,10 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 	var passed: bool = res.get("check", res.get("save", {"success": true}))["success"]
 	if passed:
 		_apply(o.get("effects", []))
+	elif o.has("check"):
+		if not world.has("flags"):
+			world["flags"] = {}
+		world["flags"][_fail_key(index)] = true
 	if next == "" or finished:
 		finished = true
 	else:
