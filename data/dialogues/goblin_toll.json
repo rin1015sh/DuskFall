@@ -8,6 +8,14 @@
   },
   "attitude": "hostile",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "goblin_toll_passed"
+      ],
+      "node": "settled"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -345,6 +353,14 @@
           "type": "hostile"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "지나가라니까. 두 번 말하면 배고프다.",
+        "en": "I said pass. Saying it twice makes me hungry."
+      },
       "end": true
     }
   ]

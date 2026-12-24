@@ -16,6 +16,14 @@
   },
   "attitude": "indifferent",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "debt_shifted_to_odric|debt_forged|orso_given_to_house"
+      ],
+      "node": "settled"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -136,6 +144,14 @@
           "type": "hostile"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "장부는 닫았어요. 저녁은 기다린답니다. 좋은 저녁 되세요.",
+        "en": "The ledger is closed. The evening will wait. A good evening to you."
+      },
       "end": true
     }
   ]

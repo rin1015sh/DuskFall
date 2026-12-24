@@ -15,6 +15,20 @@
   },
   "attitude": "friendly",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "sayra_took_oath"
+      ],
+      "node": "after_oath"
+    },
+    {
+      "requires": [
+        "sayra_cast_cloak"
+      ],
+      "node": "after_cast"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -157,6 +171,46 @@
           "flag": "sayra_cast_cloak"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "after_oath",
+      "text": {
+        "ko": "활은 챙겼어. 쏠 일이 없으면 제일 좋고.",
+        "en": "I've packed the bow. Best if I never draw it."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "쉬어요.",
+            "en": "Get some rest."
+          },
+          "goto": "bye"
+        }
+      ]
+    },
+    {
+      "id": "after_cast",
+      "text": {
+        "ko": "어깨가 가벼워. 이상할 만큼.",
+        "en": "My shoulders feel light. Strangely light."
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "쉬어요.",
+            "en": "Get some rest."
+          },
+          "goto": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": {
+        "ko": "(사이라가 고개를 끄덕인다.)",
+        "en": "(Sayra nods.)"
+      },
       "end": true
     }
   ]

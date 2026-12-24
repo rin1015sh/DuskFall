@@ -1226,6 +1226,7 @@
        "team": "neutral",
        "dialogue": "vesperon_last",
        "story_id": "vesperon",
+       "death_flags": ["act3_vesperon_fell"],
        "light": {"bright": 2, "dim": 3}
       },
       {"id": "iren_foe", "cell": [14, 7], "monster": "iren_foe", "faction": "top_iren", "facing": [-1, 1], "story_id": "iren", "when": ["iren_fought_last"]},

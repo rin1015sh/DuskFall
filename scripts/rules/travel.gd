@@ -67,10 +67,12 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 	if at.x < 0:
 		at = grid.size / 2
 	var placed: Array = []
+	var exits: Array = w.get("transitions", []).map(func(t: Dictionary) -> Vector2i: return Vector2i(int(t["cell"][0]), int(t["cell"][1])))
 	for c: Node in party + (carry.get("roster", []) if RulesDB.get_entry("map", map_id).get("camp", false) else []):
 		if c.dead and not c in party:
 			continue
-		var cell := _free_near(grid, at, placed)
+		# 이동 칸 위에는 세우지 않는다(2026-12-24 — 캠프에서 쉬는 동료 넷이 떠나는 칸 둘을 막아 나갈 수 없었다)
+		var cell := _free_near(grid, at, placed + exits)
 		placed.append(cell)
 		c.altitude = 0
 		c.awareness.clear()

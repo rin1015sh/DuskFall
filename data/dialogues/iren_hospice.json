@@ -16,6 +16,20 @@
   },
   "attitude": "friendly",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "iren_turned|iren_freed_kept"
+      ],
+      "node": "after_turned"
+    },
+    {
+      "requires": [
+        "iren_faith_kept"
+      ],
+      "node": "after_faith"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -160,6 +174,22 @@
           "flag": "iren_freed_kept"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "after_turned",
+      "text": {
+        "ko": "(이렌이 첫 줄에 앉아 한 사람씩 이름을 묻는다. 대답이 없어도 기다린다.)",
+        "en": "(Iren sits by the first row, asking each their name. She waits, even when no answer comes.)"
+      },
+      "end": true
+    },
+    {
+      "id": "after_faith",
+      "text": {
+        "ko": "(이렌이 눈을 감고 기도한다. 손끝이 비친다.) …믿어야 해요.",
+        "en": "(Iren prays with her eyes shut. Light shows through her fingertips.) ...I have to believe."
+      },
       "end": true
     }
   ]

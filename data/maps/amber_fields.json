@@ -621,7 +621,7 @@
    "faction": "house",
    "story_id": "orel",
    "facing": [0, 1],
-   "when": ["act1_refugees_given"]
+   "when": ["act1_refugees_given", "!dead_orel"]
   },
   {"id": "house_monk_0", "cell": [16, 40], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house", "when": ["act1_refugees_given"]},
   {"id": "house_monk_1", "cell": [26, 42], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house", "when": ["act1_refugees_given"]},
@@ -743,7 +743,7 @@
   },
   {
    "id": "crater_scout_1",
-   "cell": [108, 26],
+   "cell": [108, 28],
    "monster": "ashcloak_veteran",
    "faction": "ashcloak_scouts",
    "facing": [0, 1],
@@ -752,7 +752,7 @@
   },
   {
    "id": "crater_ally_1",
-   "cell": [108, 26],
+   "cell": [108, 28],
    "monster": "ashcloak_veteran",
    "team": "neutral",
    "name": {"ko": "재망토 정찰병", "en": "Ashcloak Scout"},

@@ -8,6 +8,14 @@
   },
   "attitude": "hostile",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "gate_open"
+      ],
+      "node": "settled"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -325,6 +333,14 @@
           "goto": "greet"
         }
       ]
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "(점등인이 비켜선 채 꺼진 등을 본다.) …문은 열려 있다.",
+        "en": "(The lamplighter stands aside, watching the dead lamp.) ...The gate is open."
+      },
+      "end": true
     }
   ],
   "on_enter": {

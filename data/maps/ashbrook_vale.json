@@ -356,7 +356,7 @@
    "cell": [76, 75],
    "team": "neutral",
    "facing": [0, -1],
-   "dialogue": "recruit_tis",
+   "dialogue": "recruit_tis", "story_id": "tis", "when": ["!tis_fled_toll"],
    "companion": {"class": "rogue", "build": {"background": "charlatan", "skills": ["acrobatics", "perception", "investigation", "stealth"]}, "name": {"ko": "티스 마르로우", "en": "Tis Marlowe"}}
   },
   {
@@ -364,7 +364,7 @@
    "cell": [64, 112],
    "team": "neutral",
    "facing": [0, 1],
-   "dialogue": "recruit_bruna",
+   "dialogue": "recruit_bruna", "story_id": "bruna",
    "companion": {"class": "cleric", "build": {"species": "human", "species_skill": "perception"}, "name": {"ko": "브루나 오스케", "en": "Bruna Oske"}}
   }
  ],

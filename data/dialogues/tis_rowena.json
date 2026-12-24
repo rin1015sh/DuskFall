@@ -8,6 +8,26 @@
   },
   "attitude": "friendly",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "tis_mother_tricked"
+      ],
+      "node": "after_tricked"
+    },
+    {
+      "requires": [
+        "tis_mother_let_go"
+      ],
+      "node": "after_let_go"
+    },
+    {
+      "requires": [
+        "tis_mother_exposed"
+      ],
+      "node": "after_exposed"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -196,6 +216,30 @@
       "text": {
         "ko": "천천히 가세요.",
         "en": "Go slowly."
+      },
+      "end": true
+    },
+    {
+      "id": "after_tricked",
+      "text": {
+        "ko": "짐이라곤 물동이 하나뿐이네. …금방 갈게. 정말이야.",
+        "en": "All I have to pack is one pail. ...I'll be along. Truly."
+      },
+      "end": true
+    },
+    {
+      "id": "after_let_go",
+      "text": {
+        "ko": "(로웨나가 우물가에 놓인 장갑 한 짝을 만지작거린다. 고개를 들지 않는다.)",
+        "en": "(Rowena turns over the glove left by the well. She does not look up.)"
+      },
+      "end": true
+    },
+    {
+      "id": "after_exposed",
+      "text": {
+        "ko": "(로웨나가 쏟아진 물을 본다. 물은 아직도 다 쏟아지지 않았다.)",
+        "en": "(Rowena watches the spilled water. It has not finished spilling.)"
       },
       "end": true
     }

@@ -47,16 +47,42 @@ static func sync(world: Dictionary) -> int:
 			continue
 		var on: bool = grid.has_creature(c)
 		var want := wanted(world, e["when"])
-		if want and not on:
+		if want and not on and not c.dead:
 			var cell := _free_near(grid, e["cell"])
 			if cell.x < 0:
 				continue
 			grid.place(c, cell, int(c.get_meta("cells", 1)))
 			n += 1
-		elif not want and on:
+		elif not want and on and not c.dead:
+			# 죽은 이는 치우지 않는다(when에 !dead_<id>가 있으면 죽는 순간 시체·전리품이 사라졌다 — 2026-12-24)
 			grid.remove(c)
 			n += 1
 	return n
+
+
+## 불러오기·다시 온 맵: 저장에는 있는데 새로 지은 맵에는 없는 이를 제자리에 놓는다(2026-12-24).
+##   ① when이 거짓이 된 뒤 남은 시체 ② 이 맵에 남은 동료(PartyLeave stay — gone이라 맵이 짓지 않는다). by_name에 넣어 준다.
+static func restore_missing(world: Dictionary, saved: Dictionary, by_name: Dictionary) -> void:
+	var grid: Node = world["grid"]
+	for n: String in saved:
+		var e: Dictionary = saved[n]
+		if by_name.has(n) or not e.get("cell") is Array:
+			continue
+		var metas: Dictionary = e.get("metas", {})
+		var c: Node = null
+		if metas.get("stayed", false) and metas.get("spec") is Dictionary:
+			c = load("res://scripts/rules/character_builder.gd").build(metas["spec"]).get("creature")
+			if c == null:
+				continue
+			c.name = n
+			if not world.has("departed"):
+				world["departed"] = []
+			world["departed"].append(c)  # 화면이 세계를 치울 때 같이 치운다
+		elif e.get("dead", false) and world.get("held_spawns", {}).has(n) and not is_gone(world, str(world.get("map_id", "")), n):
+			c = world["held_spawns"][n]["c"]
+		if c != null:
+			grid.place(c, Vector2i(int(e["cell"][0]), int(e["cell"][1])), int(c.get_meta("cells", 1)))
+			by_name[n] = c
 
 
 static func _free_near(grid: Node, at: Vector2i) -> Vector2i:

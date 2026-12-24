@@ -13,6 +13,14 @@
   },
   "attitude": "hostile",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "ashcloak_truce|ashcloak_fled"
+      ],
+      "node": "settled"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -346,6 +354,14 @@
           "type": "hostile"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "할 말은 끝났다. 가라. 활이 다시 올라가기 전에.",
+        "en": "We are done talking. Go. Before the bows come up again."
+      },
       "end": true
     }
   ]

@@ -215,6 +215,8 @@ func _rest(kind: String) -> void:
 	var r: Dictionary = Rest.short_rest(s.world, s.party) if kind == "short" else Rest.long_rest(s.world, s.party, {"tiny_hut": kind == "camp"})
 	s._notify(r)
 	s._refresh()
+	if kind != "short" and r.get("ok", false):
+		_autosave()  # 긴 휴식 뒤 자동 저장(적어 두고 부르지 않고 있었다 — 2026-12-24)
 
 
 func _save(slot: String = "quick") -> void:

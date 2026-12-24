@@ -8,6 +8,20 @@
   },
   "attitude": "friendly",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "tis_widow_told"
+      ],
+      "node": "after_told"
+    },
+    {
+      "requires": [
+        "tis_widow_voiced"
+      ],
+      "node": "after_voiced"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -140,6 +154,22 @@
       "text": {
         "ko": "아… 미안해요. 닮은 사람을.",
         "en": "Oh... sorry. You look like someone."
+      },
+      "end": true
+    },
+    {
+      "id": "after_told",
+      "text": {
+        "ko": "티스 씨한테 안부 전해 줘요. 진짜 이름으로요.",
+        "en": "Give Tis my best. By her real name."
+      },
+      "end": true
+    },
+    {
+      "id": "after_voiced",
+      "text": {
+        "ko": "(이다가 젖은 눈으로 허공을 보고 웃는다. 부르는 소리를 듣지 못한다.)",
+        "en": "(Ida smiles at the empty air, eyes wet. She does not hear you call.)"
       },
       "end": true
     }

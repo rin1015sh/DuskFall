@@ -42,6 +42,8 @@ static func leave(world: Dictionary, c: Node, stay: bool = false) -> bool:
 		if not world.has("departed"):
 			world["departed"] = []
 		world["departed"].append(c)
+	else:
+		c.set_meta("stayed", true)  # 불러오거나 다시 와도 그 자리에(StorySpawns.restore_missing)
 	Dice.log_text("%s가 파티를 떠났다" % c.label())
 	return true
 

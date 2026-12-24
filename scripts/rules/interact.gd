@@ -401,6 +401,7 @@ static func pick_up_corpse(world: Dictionary, c: Node, corpse: Node) -> Dictiona
 	take_from_corpse(world, c, corpse)
 	gain(world, item, 1, c)
 	grid.remove(corpse)
+	load("res://scripts/rules/story_spawns.gd").mark_gone(world, corpse, false)  # 다시 오거나 불러와도 산 채로 되살아나지 않게(2026-12-24)
 	update_load(c)
 	Dice.log_text("%s: %s을(를) 챙겼다" % [c.label(), _ko_name(item)])
 	return {"ok": true, "item": item}

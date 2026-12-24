@@ -23,6 +23,7 @@ var data: Dictionary
 var speaker: Node
 var npc: Node
 var node_id := ""
+var first_node := ""  # 이번 대화가 시작한 노드(starts로 갈릴 수 있다) — 파티 교대 선택지가 붙는 곳
 var finished := false
 ## 이번 노드에서 자동 판정으로 덧붙은 대사
 var extra_lines: Array = []
@@ -42,7 +43,8 @@ static func start(w: Dictionary, id: String, who: Node, with_npc: Node = null) -
 	s.data = d
 	s.speaker = who
 	s.npc = with_npc
-	s._enter(start_node(w, d))
+	s.first_node = start_node(w, d)
+	s._enter(s.first_node)
 	return s
 
 
@@ -95,7 +97,7 @@ func options() -> Array:
 
 ## 캠프 대기 동료와 첫 노드에서만: 말하는 사람과 자리를 바꾼다(Progression.swap).
 func _can_swap() -> bool:
-	return npc != null and node_id == str(data.get("start", "")) and world.get("at_camp", false) \
+	return npc != null and node_id == first_node and world.get("at_camp", false) \
 		and npc in world.get("roster", []) and speaker in world.get("party", [])
 
 
@@ -171,9 +173,27 @@ func _enter(id: String) -> void:
 		if best:
 			_tag(tag)
 			extra_lines.append(a["line"])
-	_apply(n.get("effects", []))
+	_apply(_first_time(n.get("effects", [])))
 	if n.get("end", false) or n.get("options", []).is_empty():
 		finished = true
+
+
+## 노드 보상(경험치·받는 금화·물건)은 상대마다 노드 하나에 한 번(2026-12-24 — 중립 인물에게 다시 말을 걸어 같은 보상을
+## 끝없이 받을 수 있었다). 이미 받은 노드로 다시 오면 보상만 빼고 나머지 효과는 그대로.
+func _first_time(effects: Array) -> Array:
+	if not effects.any(_is_reward):
+		return effects
+	if not world.has("flags"):
+		world["flags"] = {}
+	var key := "got_%s_%s%s" % [data["id"], node_id, "_" + str(npc.name) if npc != null else ""]
+	if world["flags"].has(key):
+		return effects.filter(func(e: Dictionary) -> bool: return not _is_reward(e))
+	world["flags"][key] = true
+	return effects
+
+
+static func _is_reward(e: Dictionary) -> bool:
+	return e["type"] in ["xp", "give_item"] or (e["type"] == "gold" and int(e["add"]) > 0)
 
 
 func _apply(effects: Array) -> void:

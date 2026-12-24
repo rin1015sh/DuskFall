@@ -58,7 +58,9 @@
             "en": "[Sayra] (Sayra steps forward)"
           },
           "requires": [
-            "sayra_in_party"
+            "sayra_in_party",
+            "!sayra_marok_accepts",
+            "!sayra_exiled"
           ],
           "goto": "sayra"
         },
@@ -68,7 +70,8 @@
             "en": "Sayra told us to find you inside."
           },
           "requires": [
-            "ashcloak_truce"
+            "ashcloak_truce",
+            "!ashcloak_allied"
           ],
           "goto": "truce"
         },
@@ -78,7 +81,8 @@
             "en": "[Persuasion] We both backed off on the hill road. Let's fight together now."
           },
           "requires": [
-            "ashcloak_fled"
+            "ashcloak_fled",
+            "!ashcloak_allied"
           ],
           "check": {
             "ability": "cha",

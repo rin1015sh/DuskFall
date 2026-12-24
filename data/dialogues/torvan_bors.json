@@ -8,6 +8,14 @@
   },
   "attitude": "indifferent",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "torvan_captain_spared|torvan_captain_given"
+      ],
+      "node": "settled"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -231,6 +239,14 @@
       "text": {
         "ko": "그럼 꺼져.",
         "en": "Then get lost."
+      },
+      "end": true
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "(보르스가 병마개를 도로 막는다.) 할 말은 다 했다. 하르크나 잘 챙겨.",
+        "en": "(Bors pushes the cork back into the bottle.) It's all been said. Look after Hark."
       },
       "end": true
     }

@@ -8,6 +8,14 @@
   },
   "attitude": "hostile",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "goblins_resettled|goblins_sold|goblins_scattered"
+      ],
+      "node": "settled"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -358,6 +366,14 @@
           "type": "hostile"
         }
       ],
+      "end": true
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "(니브가 아기들 보따리를 묶는다.) 갈 준비를 한다, 키 큰 것. 이야기는 다 했다.",
+        "en": "(Niv ties up the little ones' bundles.) We are packing, tall one. The story is told."
+      },
       "end": true
     }
   ]

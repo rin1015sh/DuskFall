@@ -18,6 +18,14 @@
   },
   "attitude": "friendly",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "isern_took_heir"
+      ],
+      "node": "after_heir"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -219,6 +227,14 @@
       "text": {
         "ko": "(마렌이 문 쪽을 오래 본다.) …그 사람이 올 줄 알았는데. (류트를 등에 멘다.) 괜찮아요. 늦는 건 늘 그 사람 몫이었으니까. 나는 내려갈게요. 노래 하나 남겨 두고.",
         "en": "(Maren watches the door for a long time.) ...I thought she'd come. (He slings the lute over his back.) It's all right. Being late was always her part. I'll go down. I'll leave a song behind."
+      },
+      "end": true
+    },
+    {
+      "id": "after_heir",
+      "text": {
+        "ko": "(마렌이 류트를 내려놓은 채 벽의 식만 본다. 이쪽을 보지 않는다.)",
+        "en": "(Maren has set down the lute. He watches only the figures on the wall, not you.)"
       },
       "end": true
     }

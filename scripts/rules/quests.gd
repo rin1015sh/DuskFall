@@ -58,6 +58,7 @@ static func _apply(world: Dictionary, flag: String, e: Dictionary) -> bool:
 			var obj: Dictionary = world["grid"].objects.get(cell2, {})
 			if obj.get("lock", {}).get("locked", false):
 				obj["lock"]["locked"] = false
+				load("res://scripts/rules/doors.gd").sync(world["grid"], cell2)  # 문이면 길 막힘·그림도(열쇠로 열 때와 같게 — 2026-12-24)
 				return true
 	return false
 

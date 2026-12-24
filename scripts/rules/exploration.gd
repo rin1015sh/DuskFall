@@ -83,7 +83,7 @@ func move_to(c: Node, to: Vector2i) -> int:
 		return 0
 	var grid: Node = world["grid"]
 	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != c and not o.is_hostile_to(c))
-	var p: Dictionary = grid.find_path(c, to, -1, allies)
+	var p: Dictionary = _route(c, to, allies)
 	if p.is_empty():
 		# 걸어서 못 가면(높은 바위 위 등) 점프로 내려가 이어 간다(탐험 중 점프는 비용 없음, 2단계 이상 떨어지면 낙하 피해)
 		var land := _jump_spot(c, to, allies)
@@ -97,8 +97,8 @@ func move_to(c: Node, to: Vector2i) -> int:
 			break
 		var other: Node = grid.creature_at(nxt)
 		if other != null and other != c:
-			# 묶인 파티원과는 자리를 바꿔 지나간다(좁은 통로)
-			if other in party and grid.size_of(other) == 1 and grid.size_of(c) == 1:
+			# 우리 편(파티·캠프에서 쉬는 동료)과는 자리를 바꿔 지나간다(좁은 통로)
+			if _ours(other) and grid.size_of(other) == 1 and grid.size_of(c) == 1:
 				grid.move_creature(other, grid.cell_of(c))
 			else:
 				break
@@ -109,6 +109,24 @@ func move_to(c: Node, to: Vector2i) -> int:
 		if c == leader or linked.get(c, false):
 			_follow(c, trail)
 	return steps
+
+
+## 자리를 바꿔 지나갈 수 있는 이: 파티원과 캠프에서 쉬는 동료(2026-12-24 — 쉬는 동료가 길목에 서면 나갈 수 없었다)
+func _ours(o: Node) -> bool:
+	return o in party or o in world.get("roster", [])
+
+
+## 걷는 길. 자리를 바꿔 줄 수 없는 이(중립 인물)가 길 위에 서 있으면 돌아가는 길을 먼저 고른다
+## (2026-12-24 — 중립 인물을 뚫고 가는 길을 골라 그 앞에서 멈춰 섰다). 돌아갈 길이 없으면 그 앞까지.
+func _route(c: Node, to: Vector2i, allies: Array) -> Dictionary:
+	var grid: Node = world["grid"]
+	var p: Dictionary = grid.find_path(c, to, -1, allies)
+	for n: Vector2i in p.get("path", []):
+		var o := _blocker(c, n)
+		if o != null and not _ours(o):
+			var q: Dictionary = grid.find_path(c, to, -1, allies.filter(_ours))
+			return p if q.is_empty() else q
+	return p
 
 
 ## 방향 걸음(WASD — 컨트롤러식 직접 이동): dir 쪽 이웃 칸으로 한 칸. 대각선이 막히면(벽 모서리 등) 가로·세로 중 되는 쪽으로.
@@ -128,7 +146,7 @@ func step_dir(c: Node, dir: Vector2i) -> bool:
 		if not grid.in_bounds(to) or grid.blocks_movement(to):
 			continue
 		var other: Node = grid.creature_at(to)
-		if other != null and not other in party:
+		if other != null and not _ours(other):
 			continue
 		var p: Dictionary = grid.find_path(c, to, -1, allies)
 		if p.is_empty() or (p["path"] as Array).size() != 1:
@@ -598,8 +616,25 @@ func _request_combat(near: Node, surprised: Array, reason: String, extra: Array 
 	for c: Node in grid.creatures():
 		if c.team != "party":
 			c.sneaking = false  # 매복은 전투가 시작되면 드러난다
-	if world.get("turns") != null and zone != "":
+	if world.get("turns") == null:
+		return
+	if zone != "":
 		world["turns"].start_combat(zone, surprised, extra)
+		return
+	var foes := _zoneless_foes(near)
+	if not foes.is_empty():
+		world["turns"].start_combat("", surprised, extra + foes)
+
+
+## 전투 구역 밖에 선 이와의 싸움(2026-12-24 — 구역 밖의 적은 쳐도 전투가 열리지 않아 공짜로 맞기만 했다. 룰북 5단계 '적대 행동 = 전투 시작'):
+## 그 사람과, 그가 보는 곳(12칸)의 구역 밖 같은 세력.
+func _zoneless_foes(near: Node) -> Array:
+	var grid: Node = world["grid"]
+	return grid.creatures().filter(func(o: Node) -> bool:
+		if o.dead or o.team != "enemy" or (o != near and (near.faction == "" or o.faction != near.faction)):
+			return false
+		var at: Vector2i = grid.cell_of(o)
+		return o == near or (grid.zones(at).is_empty() and grid.distance(at, grid.cell_of(near)) <= 12 and grid.has_line_of_sight(at, grid.cell_of(near), true)))
 
 
 # ======================================================================
@@ -670,7 +705,7 @@ func walk_to(c: Node, to: Vector2i, goal := Vector2(-1, -1), on_arrive := Callab
 		return ok
 	var grid: Node = world["grid"]
 	var allies: Array = grid.creatures().filter(func(o: Node) -> bool: return o != c and not o.is_hostile_to(c))
-	var p: Dictionary = {"path": []} if grid.cell_of(c) == to else grid.find_path(c, to, -1, allies)
+	var p: Dictionary = {"path": []} if grid.cell_of(c) == to else _route(c, to, allies)
 	if p.is_empty():
 		var land := _jump_spot(c, to, allies)
 		if land.x < 0 or not jump(c, land):
@@ -679,7 +714,7 @@ func walk_to(c: Node, to: Vector2i, goal := Vector2(-1, -1), on_arrive := Callab
 		if grid.cell_of(c) == to:
 			p = {"path": []}
 		else:
-			p = grid.find_path(c, to, -1, allies)
+			p = _route(c, to, allies)
 			if p.is_empty():
 				return false
 	var g := goal if goal.x >= 0.0 else center_of(c, to)
@@ -784,7 +819,7 @@ func _step_walk(c: Node, delta: float) -> void:
 		var nxt: Vector2i = cells[int(w["ci"])]
 		var blocker := _blocker(c, nxt)
 		if blocker != null:
-			if blocker in party and c in party and grid.size_of(blocker) == 1 and grid.size_of(c) == 1 and not walks.has(blocker):
+			if _ours(blocker) and c in party and grid.size_of(blocker) == 1 and grid.size_of(c) == 1 and not walks.has(blocker):
 				# 서 있는 파티원과는 자리를 바꿔 지나간다(좁은 통로)
 				var here: Vector2i = grid.cell_of(c)
 				grid.move_creature(blocker, here)
@@ -858,7 +893,7 @@ func push_dir(c: Node, dir: Vector2i) -> bool:
 		if not grid.in_bounds(to) or not grid.can_step_sized(end, to, grid.size_of(c), c, [c]):
 			continue
 		var o := _blocker(c, to)
-		if o != null and not (o in party):
+		if o != null and not _ours(o):
 			continue
 		var cb: Callable = walks[c]["on_arrive"] if walks.has(c) else Callable()
 		_set_walk(c, rest + [to], center_of(c, to), cb, WALK_CPS)

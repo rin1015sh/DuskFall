@@ -8,6 +8,14 @@
   },
   "attitude": "friendly",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "bruna_voice_answered|bruna_voice_refused"
+      ],
+      "node": "mended"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -165,6 +173,14 @@
       "text": {
         "ko": "(어머니가 대답 없이 천을 짠다.)",
         "en": "(The mother wrings the cloth without answering.)"
+      },
+      "end": true
+    },
+    {
+      "id": "mended",
+      "text": {
+        "ko": "(아이가 곤히 잔다. 이마가 식었다. 어머니가 입 모양으로만 고맙다고 한다.)",
+        "en": "(The child is fast asleep, his brow cool. The mother mouths a thank-you without a sound.)"
       },
       "end": true
     }

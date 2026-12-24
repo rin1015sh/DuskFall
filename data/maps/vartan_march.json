@@ -313,9 +313,9 @@
    "dialogue": "recruit_tis_camp",
    "companion": {"class": "rogue", "build": {"background": "charlatan", "skills": ["acrobatics", "perception", "investigation", "stealth"]}, "name": {"ko": "티스 마르로우", "en": "Tis Marlowe"}},
    "facing": [-1, 0],
-   "when": ["tis_fled_toll", "!tis_recruited"]
+   "when": ["tis_fled_toll", "!tis_recruited", "!dead_tis"]
   },
-  {"id": "bors", "cell": [49, 101], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "dialogue": "torvan_bors", "faction": "refugees", "facing": [0, -1]},
+  {"id": "bors", "cell": [49, 101], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "dialogue": "torvan_bors", "faction": "refugees", "facing": [0, -1], "when": ["!torvan_captain_killed"]},
   {"id": "mio_mother", "cell": [62, 87], "monster": "commoner", "team": "neutral", "name": {"ko": "미오의 어머니", "en": "Mio's Mother"}, "dialogue": "bruna_mio", "faction": "refugees", "facing": [0, 1]},
   {
    "id": "torvan",
@@ -324,7 +324,7 @@
    "dialogue": "recruit_torvan",
    "companion": {"class": "fighter", "name": {"ko": "토르방 하르크", "en": "Torvan Hark"}},
    "facing": [-1, 0],
-   "when": ["!torvan_recruited"]
+   "when": ["!torvan_recruited", "!dead_torvan"]
   },
   {
    "id": "bruna",
@@ -333,7 +333,7 @@
    "dialogue": "recruit_bruna",
    "companion": {"class": "cleric", "build": {"species": "human", "species_skill": "perception"}, "name": {"ko": "브루나 오스케", "en": "Bruna Oske"}},
    "facing": [0, 1],
-   "when": ["!bruna_recruited"]
+   "when": ["!bruna_recruited", "!dead_bruna"]
   },
   {"id": "refugee_0", "cell": [66, 92], "monster": "commoner", "team": "neutral", "name": {"ko": "피난민", "en": "Refugee"}, "faction": "refugees", "facing": [0, 1]},
   {"id": "refugee_1", "cell": [74, 93], "monster": "commoner", "team": "neutral", "name": {"ko": "피난민", "en": "Refugee"}, "faction": "refugees", "facing": [0, 1]},
@@ -409,7 +409,7 @@
    "faction": "vartan",
    "facing": [-1, 0],
    "when": ["!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"],
-   "retreat": {"at_hp": 0.25, "with_faction": true, "set": ["odric_yielded"], "line": {"ko": "…그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다.", "en": "...Enough. Take them. One year. After that, they're yours to answer for."}}
+   "retreat": {"at_hp": 0.25, "with_faction": true, "set": ["odric_yielded", "act1_refugees_saved"], "line": {"ko": "…그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다.", "en": "...Enough. Take them. One year. After that, they're yours to answer for."}}
   },
   {
    "id": "iren",

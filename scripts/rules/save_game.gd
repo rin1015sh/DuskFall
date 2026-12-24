@@ -18,7 +18,7 @@ const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_save
 	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings", "options"]
 ## 생물 메타 중 저장하는 것(대화를 이미 했는지, 경험치를 이미 줬는지, 레벨 업 명세)
 const CREATURE_METAS := ["dialogue_done", "xp_given", "spec", "beast_form", "wild_shape_hp", "spell_favorites", "leader", "dialogue", "result_flags",
-	"hp_max_lost", "spent_innate", "portent_values", "omen"]
+	"stayed", "hp_max_lost", "spent_innate", "portent_values", "omen"]
 ## 저장 칸: 빠른 저장(quick)·자동 저장(auto)·직접 저장 1~3
 const SLOTS := ["quick", "auto", "slot1", "slot2", "slot3"]
 
@@ -115,6 +115,7 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 	for c: Variant in opts.get("members", {}).values() + world.get("party", []) + world.get("roster", []):
 		if c is Node and is_instance_valid(c) and not by_name.has(str(c.name)):
 			by_name[str(c.name)] = c  # 맵에 없는 파티 사람(캠프에서 쉬는 동료)
+	load("res://scripts/rules/story_spawns.gd").restore_missing(world, snap["creatures"], by_name)
 	for n: String in snap["creatures"]:
 		var c: Node = by_name.get(n)
 		if c == null or n in opts.get("skip", []):

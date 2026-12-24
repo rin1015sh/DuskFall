@@ -16,6 +16,14 @@
   },
   "attitude": "indifferent",
   "start": "greet",
+  "starts": [
+    {
+      "requires": [
+        "orso_paid_off|orso_confessed|orso_lied"
+      ],
+      "node": "settled"
+    }
+  ],
   "source": "original",
   "nodes": [
     {
@@ -152,6 +160,14 @@
       "text": {
         "ko": "(남자는 아내의 손가락을 계속 감싸 쥐고 있다.)",
         "en": "(The man keeps holding his wife's finger.)"
+      },
+      "end": true
+    },
+    {
+      "id": "settled",
+      "text": {
+        "ko": "(페란은 아내의 손가락을 감싸 쥔 채 돌아보지 않는다. 할 말은 끝났다.)",
+        "en": "(Feran keeps his hands around his wife's fingers and does not turn. There is nothing left to say.)"
       },
       "end": true
     }

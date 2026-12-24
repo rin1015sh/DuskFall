@@ -5,6 +5,7 @@
   "speaker": {"ko": "통행소 산적", "en": "Toll Bandit"},
   "attitude": "hostile",
   "start": "greet",
+  "starts": [{"requires": ["bandit_toll_passed"], "node": "settled"}],
   "source": "original",
   "nodes": [
     {
@@ -59,6 +60,11 @@
       "id": "fight",
       "text": {"ko": "좋아, 그 칼부터 받아 주지!", "en": "Fine — we'll start with that blade!"},
       "effects": [{"type": "hostile"}]
+    },
+    {
+      "id": "settled",
+      "text": {"ko": "또 왜. 지나가라고 했잖아.", "en": "What now? I said you could pass."},
+      "end": true
     }
   ]
 }

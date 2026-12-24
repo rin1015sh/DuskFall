@@ -32,7 +32,7 @@ static func reveal(world: Dictionary, s: Dictionary) -> void:
 		Doors.sync(grid, c)  # 이미 드러남(불러온 저장의 문 상태 그대로)
 		return
 	var door: Dictionary = DEFAULT_DOOR.duplicate(true)
-	if s.has("door"):
+	if s.get("door") is Dictionary:  # true = 기본 문(해시계탑 하인 계단 — 찾는 순간 스크립트가 멈췄다, 2026-12-24)
 		door.merge(s["door"].duplicate(true), true)
 		door["door"] = DEFAULT_DOOR["door"].merged(s["door"].get("door", {}), true)
 	grid.place_object(c, door)
