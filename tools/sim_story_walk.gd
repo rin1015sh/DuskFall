@@ -98,7 +98,7 @@ func run(order: Array) -> String:
 				R["resolver"].apply_damage(p, [{"amount": 9999, "damage_type": "force"}], {})  # 큰 피해 = 즉사
 				log_line("%s 죽음: %s" % [p.name, p.dead])
 				_dirty = true
-		if policy.get("min", false):
+		if policy.get("min", false) and not map in policy.get("explore", []):  # explore = 최소 길에서도 샅샅이 도는 맵
 			_minimal(map)
 		else:
 			_explore()

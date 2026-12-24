@@ -97,7 +97,7 @@
 - 확인: tools/portrait_sheet.gd(`--rows=people,class,species,hair,eyes,beard,mood,monster --ids=all`). 옛 그림: `pixel_portrait_classic.gd`(실행 옵션 `--portrait=classic`).
 
 ## 몬스터 신체 구조 — art.doll.anatomy (2026-12-24)
-- 사람형은 monster_body.gd(몸·발·손·자세·무게)·monster_head.gd(머리), 짐승은 beast_body.gd(몸·머리)·beast_moves.gd(동작), 초상은 portrait/ink.gd(HEADS·QUADS — 그림은 tools/art/portrait_ink/beasts.py). 값이 없으면 사람 몸 그대로.
+- 사람형은 monster_body.gd(몸·발·손·자세·무게)·monster_head.gd(머리 — 2026-12-24 버섯 갓 `mushroom` 더함), 짐승은 beast_body.gd(몸·머리)·beast_moves.gd(동작), 초상은 portrait/ink.gd(HEADS·QUADS — 그림은 tools/art/portrait_ink/beasts.py). 값이 없으면 사람 몸 그대로.
 - 코드에 몬스터 이름을 적지 않는다. 새 몬스터는 데이터에서 고른다:
   - `skull` 사람형: goblin·orc·shaggy·hyena·drake·brute·troll·giant·skull·corpse·gaunt·owl·devil(+`horns` up·ram·wide)·insect·helm·block·rock·shade
   - `skull` 짐승: canine·feline·lion·bear·badger·boar·bovine·equine·dragon·saurian, 소용돌이 몸은 flame·wave

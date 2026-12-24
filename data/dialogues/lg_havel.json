@@ -1,0 +1,17 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_havel",
+ "note_ko": "풀어 주면 배수로 싸움에 함께 선다(allies).",
+ "speaker": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"},
+ "attitude": "friendly",
+ "start": "greet",
+ "starts": [{"requires": ["lg_met_havel"], "node": "again"}],
+ "after": [{"who": "leonic", "text": {"ko": "「삼백 명을 위해 문 하나를 안 닫았다. 그런 명을 받으면 나도 그럴 수 있을까.」", "en": "\"One gate left open for three hundred. I wonder if I'd have the nerve.\""}}],
+ "nodes": [
+  {"id": "greet", "text": {"ko": "기사가 벽에 기대앉아 있다. 발목에 쇠고랑, 어깨에 재 묻은 망토. 「등불 없이 왔군. 그럼 간수는 아니고. 밖은 며칠이나 지났소? 스무 밤 세고 그만뒀는데.」", "en": "A knight sits against the wall, a shackle on one ankle and an ash-stained cloak over the shoulders. \"No lamp. Then you're not a turnkey. How long has it been, outside? I counted twenty nights and gave up.\""}, "options": [{"text": {"ko": "「십오 년입니다.」", "en": "\"Fifteen years.\""}, "goto": "years"}, {"text": {"ko": "「지금 나갈 겁니다. 싸울 수 있습니까?」", "en": "\"We're leaving now. Can you fight?\""}, "goto": "fight"}]},
+  {"id": "years", "text": {"ko": "하벨은 아무 말이 없다. 손가락을 하나씩 접다가 만다. 「딸이 여섯 살이었소.」 그리고 한참 뒤에. 「…나보다 나이가 많겠군.」", "en": "Havel says nothing. The fingers fold down one by one, then stop. \"My daughter was six.\" And after a long while: \"...She'll be nearly my age.\""}, "options": [{"text": {"ko": "「만나러 갑시다. 싸울 수 있습니까?」", "en": "\"Then let's go and find her. Can you fight?\""}, "goto": "fight"}]},
+  {"id": "fight", "text": {"ko": "「성문을 닫으라는 명을 받았소. 밖에 피난민이 삼백이었지. 안 닫았소. 그래서 여기요. 칼만 주면 어느 문이든 다시 막아서겠소.」", "en": "\"They ordered me to shut the city gate with three hundred refugees outside it. I didn't. So here I am. Give me a sword and I'll stand in any gate you like.\""}, "options": [{"text": {"ko": "「배수로에서 만납시다. 족쇄부터 풀겠습니다.」", "en": "\"Meet us at the storm drain. Let's get that shackle off.\""}, "effects": [{"type": "set_flag", "flag": "lg_met_havel"}, {"type": "end"}]}]},
+  {"id": "again", "text": {"ko": "「족쇄는 저 고리에 걸려 있소. 조용히 하시오. 사슬은 소리가 크니까.」", "en": "\"The shackle's fixed to that ring. Go quietly. Chains carry.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

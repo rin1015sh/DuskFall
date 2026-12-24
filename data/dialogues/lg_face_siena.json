@@ -1,0 +1,12 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_face_siena",
+ "note_ko": "광장의 얼굴 — 풀어 준 사람만 선다.",
+ "speaker": {"ko": "노래꾼 시에나", "en": "Siena the Singer"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "시에나가 분수 가에 앉아 노래한다. 굳은 사람들 사이로 노래가 지나간다. 끝 소절이 나온다. 아침에 보자. 「다 불렀어요. 그런데 아무도 안 잡아가네요.」", "en": "Siena sits at the edge of the fountain and sings, and the song passes among the stopped people. The last line comes. See you in the morning. \"I sang all of it. And nobody came to take me.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

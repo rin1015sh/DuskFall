@@ -1,0 +1,12 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_face_miro",
+ "note_ko": "광장의 얼굴 — 풀어 준 사람만 선다.",
+ "speaker": {"ko": "심부름꾼 미로", "en": "Miro the Runner"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "미로가 기둥을 두드린다. 똑똑똑. 굳은 사람들을 하나씩 돌며 두드린다. 「혹시 안에서 듣고 있을까 봐요. 들리는 건 중요하거든요.」", "en": "Miro knocks on a pillar. Knock, knock, knock. Then moves on among the stopped people, tapping each gently on the shoulder. \"In case they can hear, in there. It matters, being heard.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

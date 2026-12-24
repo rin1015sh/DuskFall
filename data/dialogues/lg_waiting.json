@@ -1,0 +1,13 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_waiting",
+ "note_ko": "풀려난 이들이 배수로에서 함께 쓰는 말.",
+ "speaker": {"ko": "배수로에 모인 사람들", "en": "Those Waiting at the Drain"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "물소리 옆에 사람들이 등을 맞대고 앉아 있다. 등불은 없다. 서로의 숨소리로 수를 센다.", "en": "They sit back to back beside the running water, with no lamp between them, and count themselves by the sound of breathing."}, "options": [{"text": {"ko": "「수문을 올리면 온 옥이 듣습니다. 우리가 네 라운드는 막겠습니다.」", "en": "\"When the gate goes up, the whole gaol will hear. We'll hold them while you crawl out.\""}, "goto": "plan"}, {"text": {"ko": "「조금만 더 기다려요.」", "en": "\"A little longer.\""}, "effects": [{"type": "end"}]}]},
+  {"id": "plan", "text": {"ko": "누군가 고개를 끄덕인다. 어두워서 누군지는 모른다. 「감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」", "en": "Someone nods. It's too dark to see who. \"The winch is across the water. We'll be right up against the gate.\""}, "options": [{"text": {"ko": "감개 쪽을 본다.", "en": "Look toward the winch."}, "effects": [{"type": "set_flag", "flag": "lg_drain_known"}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

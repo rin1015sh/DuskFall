@@ -1,0 +1,10 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "하루장터 조우 보탬",
+ "encounters": [
+  {"id": "lm_plaza", "map": "lent_market", "zone": "plaza", "source": "original", "waves": [{"round": 3, "min": "hard", "caller": "salome_plaza", "sign": {"ko": "북문 쪽에서 미늘창 부딪는 소리가 난다", "en": "Halberds clatter at the north gate"}, "text": {"ko": "북문을 지키던 경비가 달려온다", "en": "The guard from the north gate comes running"}, "foes": [{"monster": "hourglass_guard", "cell": [40, 26]}]}]},
+  {"id": "lm_sift", "map": "lent_market", "zone": "sift_hall", "source": "original"},
+  {"id": "lm_vault", "map": "lent_market", "zone": "vault_front", "source": "original"},
+  {"id": "lm_pit", "map": "lent_market", "zone": "arena", "source": "original"}
+ ]
+}

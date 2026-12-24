@@ -1,11 +1,13 @@
 extends "res://tests/region_case.gd"
 ## 월드 확장 지역 여섯의 공통 점검(2026-12-24): 닿는 자리, 오가는 길, 죽은 깃발(켜는 곳 없는 조건), 퀘스트의 끝, 보상 물건, 도전.
 
-const REGIONS := ["drowned_bells", "greyear_warren", "noonhold", "starwreck"]
+const REGIONS := ["drowned_bells", "greyear_warren", "noonhold", "lent_market", "lightless_gaol", "starwreck"]
 
 
 func _maps() -> Array:
-	return REGIONS.filter(func(m: String) -> bool: return RulesDB.has_entry("map", m))
+	for m: String in REGIONS:
+		assert_true(RulesDB.has_entry("map", m), "지역 맵 %s가 있어야 한다" % m)
+	return REGIONS
 
 
 func test_every_place_is_reachable() -> void:
@@ -142,3 +144,24 @@ func test_every_region_item_can_be_found() -> void:
 		if FileAccess.file_exists(p):
 			for it: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(p))["items"]:
 				assert_true(text.contains("\"%s\"" % it["id"]), "%s: 얻는 곳이 없다" % it["id"])
+
+
+## 맵 스폰 death_flags: 쓰러뜨리면 실제로 켜진다(story_id가 없어도 — 와이번·살로메가 죽어도 기록되지 않던 것, 2026-12-24)
+func test_death_flags_are_set() -> void:
+	var results: GDScript = load("res://scripts/rules/battle_results.gd")
+	var checked := 0
+	for m: String in _maps():
+		for s: Dictionary in RulesDB.get_entry("map", m)["spawns"]:
+			if s.get("death_flags", []).is_empty():
+				continue
+			var w := built(m)
+			var c: Node = who(w, s["id"])
+			if c == null:  # 조건이 맞아야 나오는 이는 세워 놓고 본다
+				c = w["held_spawns"][s["id"]]["c"]
+				w["grid"].place(c, w["held_spawns"][s["id"]]["cell"], int(c.get_meta("cells", 1)))
+			c.dead = true
+			results.record_deaths(w)
+			for f: String in s["death_flags"]:
+				assert_true(flag(w, f), "%s.%s가 죽으면 %s가 켜진다" % [m, s["id"], f])
+				checked += 1
+	assert_true(checked >= 9, "실제로 본 깃발이 있다")

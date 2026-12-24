@@ -100,7 +100,7 @@ func _pick(id: String, d: RefCounted, opts: Array, seen: Dictionary) -> Dictiona
 	var ns := _nodes(d)
 	var here: Array = ns[d.node_id].get("options", [])
 	var idx: Array = opts.map(func(o: Dictionary) -> int: return int(o["index"])).filter(func(i: int) -> bool: return i < here.size())
-	if not sim.policy.get("min", false) and not sim.policy.get("want", {}).has(id):
+	if (not sim.policy.get("min", false) or str(sim.w["map_id"]) in sim.policy.get("explore", [])) and not sim.policy.get("want", {}).has(id):
 		for i: int in idx:
 			for g: Array in _outs(here[i]):
 				if g[1] and g[0] != "" and not seen.has(g[0]) and not _is_end(ns[g[0]]) and not here[i].has("check") and not _shop(here[i]) and score(ns[g[0]]) >= 0:
@@ -176,6 +176,6 @@ func score(n: Dictionary) -> float:
 					s -= 30.0
 				elif f == "act2_started" or f == "act3_started":
 					s += 0.0
-				else:
+				elif not sim.w.get("flags", {}).has(f):  # 이미 켜진 것은 다시 좋지 않다(같은 물음을 맴돌지 않게)
 					s += 2.0
 	return s

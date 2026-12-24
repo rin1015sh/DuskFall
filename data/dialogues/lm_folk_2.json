@@ -1,0 +1,15 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lm_folk_2",
+ "speaker": {"ko": "짐꾼", "en": "Porter"},
+ "attitude": "friendly",
+ "start": "a",
+ "starts": [{"requires": ["lm_sand_burned"], "node": "dark"}, {"requires": ["lm_market_freed"], "node": "freed"}, {"requires": ["lm_share"], "node": "share"}],
+ "nodes": [
+  {"id": "a", "text": {"ko": "「야적장 짐은 내가 안 져요. 져 본 적이 있는데, 따뜻하더라고.」 짐꾼은 더 말하지 않는다.", "en": "\"I don't carry for the yard. I did once. It was warm.\" The porter says no more."}, "end": true},
+  {"id": "freed", "text": {"ko": "「예순하나, 다 옮겼어요. 하나씩, 업어서. 수레는 안 썼습니다.」", "en": "\"I carried all sixty-one back. One at a time, on my back. I didn't use the cart.\""}, "end": true},
+  {"id": "dark", "text": {"ko": "「업고… 갔어요. 느려서… 하나에 반나절. 떨어뜨린 사람은… 없어요.」", "en": "\"I carried them... Half a day... for each. I didn't drop... a single one.\""}, "end": true},
+  {"id": "share", "text": {"ko": "짐꾼이 인장을 보고 짐을 반대쪽 어깨로 옮긴다. 당신과 그 사이에.", "en": "The porter sees the seal and shifts the load to the other shoulder, so that it sits between you."}, "end": true}
+ ],
+ "source": "original"
+}

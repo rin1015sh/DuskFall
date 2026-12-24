@@ -1,0 +1,11 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lm_stall_folk",
+ "speaker": {"ko": "빚꾼 장사꾼", "en": "Debtor Stallkeeper"},
+ "attitude": "friendly",
+ "start": "a",
+ "nodes": [
+  {"id": "a", "text": {"ko": "「모래는 안 팔아요. 나머지는 다 팔고. 외상도 돼요. 이자는 없고, 이름만 적어요.」", "en": "\"No sand here. Everything else is for sale, and on credit if you like. No interest. We just write down your name.\""}, "options": [{"text": {"ko": "「물건을 봅시다.」", "en": "\"Let me see the goods.\""}, "effects": [{"type": "open_shop", "shop": "shop_lent_folk"}, {"type": "end"}]}, {"text": {"ko": "「장사 잘되십시오.」", "en": "\"Good trading.\""}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

@@ -1,0 +1,12 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_face_pavel",
+ "note_ko": "광장의 얼굴 — 풀어 준 사람만 선다.",
+ "speaker": {"ko": "빵장수 파벨", "en": "Pavel the Baker"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "파벨이 광장 끝에 혼자 서 있다. 「다섯 사람한테 말했어요. 미로는 물통을 걷어찼고, 시에나는 아무 말 안 했고, 하벨은 빵을 달라더군요. 그게 제일 힘들었어요.」 손에 밀가루가 묻어 있다.", "en": "Pavel stands alone at the edge of the square. \"I told all five. Miro kicked a pail. Siena said nothing. Havel asked me for bread. That was the hardest.\" There is flour on both hands."}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

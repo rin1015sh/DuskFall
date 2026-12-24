@@ -111,3 +111,8 @@
 | 지역 | 맵 | 퀘스트 | 도전 | 확인 |
 | --- | --- | --- | --- | --- |
 | R1 종골 `drowned_bells` | 됨 — 84×84 + 집 두 채 도면·구덩이. 물 빠지는 두 단계. 잿개울 서쪽 물가(0, 85~87)에서 | `sq_bell_below`·`sq_who_closed`·`sq_salvage` | 종루 버티기 | tests/test_drowned_bells.gd · 시뮬(보통 아랫마을 100%·인양꾼 100%·종루 100%·하겐 83%) |
+| R6 한낮 수도원 `noonhold` | 됨 — 80×92 + 본당 세 층·지하 재 창고·잠긴 보물 굴. 정문·마른 협곡·벼랑길 셋으로 오른다. 언덕길에서 | `sq_pilgrims`·`sq_wyvern`·`sq_two_abbots` | 일곱 거울 · 와이번 둥지 | tests/test_noonhold.gd · 시뮬(보통 하룬 92%·와이번 94%, 어려움 42%·62%) |
+| R2 회색귀 옛 굴 `greyear_warren` | 됨 — 52×40 + 굴 다섯(버섯밭 여섯 단·우물방·숨구멍 갱도·새끼방·어미버섯). 호박 평원 북서 숲에서 | `sq_greyear_warren`·`sq_mother_cap` | 숨 참는 갱도(독 홀씨 함정 길) | tests/test_greyear_warren.gd · 시뮬(보통 100%, 어려움 어미버섯 100%·평균 4.7명 쓰러짐) |
+| R3 별배 무덤 `starwreck` | 됨 — 62×48 + 배 세 층·뱃머리·분화구 굴·떠 있는 파편 다리. 호박 평원 북쪽에서 | `sq_long_fall`·`sq_navigator` | 별심장 파수(기둥 둘) | tests/test_starwreck.gd · 시뮬(보통 100%, 어려움 100%·파수 평균 3.6명 쓰러짐) |
+| R4 하루장터 `lent_market` | 됨 — 장마당·지붕길·투기장·회관 층 도면·금고·체질장. 호박 평원 남쪽 고요골 샛길에서 | `sq_borrowed_day`·`sq_vault`·`sq_sand_source` | 모래 투기장 세 판 | tests/test_lent_market.gd · 시뮬(보통 살로메 90~100%, 어려움 투기장 셋째 판 50%·살로메 70%) |
+| R5 빛 없는 옥 `lightless_gaol` | 됨 — 앞마당·옥 두 층·물 감옥·배수로 탈출. 칼레단 마른 우물에서 | `sq_gaolbreak`·`sq_judge`·`sq_last_sentence` | 아홉 자물쇠 | tests/test_lightless_gaol.gd · 시뮬(보통 우두머리 95%, 어려움 30%) |

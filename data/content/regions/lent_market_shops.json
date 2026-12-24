@@ -1,0 +1,9 @@
+{
+ "schema": "shop_v1",
+ "note_ko": "하루장터 가게 셋 — 조합 / 지분 / 빚꾼",
+ "shops": [
+  {"id": "shop_lent_guild", "name": {"ko": "조합 가게", "en": "The Guild Stall"}, "source": "original", "stock": [{"item": "potion_of_healing", "count": 4}, {"item": "potion_of_greater_healing", "count": 3}, {"item": "supply_pack", "count": 2}, {"item": "white_bread", "count": 4}, {"item": "thieves_tools", "count": 2}, {"item": "hourglass_sand", "count": 2}, {"item": "potion_of_speed", "count": 1}], "gold": 420, "magic": {"count": 4, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"]}}},
+  {"id": "shop_lent_partner", "name": {"ko": "조합 가게(지분 가진 이)", "en": "The Guild Stall, Partner's Shelf"}, "source": "original", "stock": [{"item": "potion_of_healing", "count": 4}, {"item": "potion_of_greater_healing", "count": 3}, {"item": "supply_pack", "count": 2}, {"item": "white_bread", "count": 4}, {"item": "thieves_tools", "count": 2}, {"item": "hourglass_sand", "count": 6}, {"item": "potion_of_speed", "count": 3}, {"item": "elixir_of_heroism", "count": 2}, {"item": "lent_day", "count": 1}], "gold": 900, "magic": {"count": 7, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"]}}},
+  {"id": "shop_lent_folk", "name": {"ko": "빚꾼들의 장", "en": "The Debtors' Stall"}, "source": "original", "stock": [{"item": "potion_of_healing", "count": 4}, {"item": "potion_of_greater_healing", "count": 3}, {"item": "supply_pack", "count": 2}, {"item": "white_bread", "count": 4}, {"item": "thieves_tools", "count": 2}, {"item": "potion_of_superior_healing", "count": 1}, {"item": "elixir_of_guileful_movement", "count": 1}, {"item": "antidote", "count": 2}], "gold": 260, "magic": {"count": 4, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"]}}}
+ ]
+}

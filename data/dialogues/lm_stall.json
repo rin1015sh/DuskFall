@@ -1,0 +1,13 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lm_stall",
+ "speaker": {"ko": "조합 가게 점원", "en": "Guild Stallkeeper"},
+ "attitude": "friendly",
+ "start": "a",
+ "starts": [{"requires": ["lm_share"], "node": "p"}],
+ "nodes": [
+  {"id": "a", "text": {"ko": "「모래는 한 사람에 두 줌까지예요. 빵은 얼마든지.」", "en": "\"Two handfuls of sand to a customer. Bread, as much as you like.\""}, "options": [{"text": {"ko": "「물건을 봅시다.」", "en": "\"Let me see the goods.\""}, "effects": [{"type": "open_shop", "shop": "shop_lent_guild"}, {"type": "end"}]}, {"text": {"ko": "「됐습니다.」", "en": "\"No, thank you.\""}, "effects": [{"type": "end"}]}]},
+  {"id": "p", "text": {"ko": "「인장 가지신 분은 안쪽 선반도 보여 드려요. 병에 든 하루도 있고요. 어디 하루인지는 묻지 마시고.」", "en": "\"For the seal, there's the shelf in back. I've even a bottled day. Don't ask whose.\""}, "options": [{"text": {"ko": "「물건을 봅시다.」", "en": "\"Let me see the goods.\""}, "effects": [{"type": "open_shop", "shop": "shop_lent_partner"}, {"type": "end"}]}, {"text": {"ko": "「됐습니다.」", "en": "\"No, thank you.\""}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

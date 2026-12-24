@@ -1,0 +1,13 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lm_ring_talk",
+ "note_ko": "시간 금고의 받침 레버(lm_first_hour)를 당기면 열린다.",
+ "speaker": {"ko": "받침의 반지", "en": "The Ring on the Stand"},
+ "attitude": "indifferent",
+ "start": "start",
+ "on_flags": {"map": "lent_market", "requires": ["lm_first_hour"], "priority": 40},
+ "nodes": [
+  {"id": "start", "text": {"ko": "반지는 따뜻하다. 끼지 않았는데도 손끝이 먼저 움직인다. 받침 밑에 새긴 글. 「처음 들어온 사람에게서.」 이 장터의 첫 모래는 누군가의 첫 한 시간이었다.", "en": "The ring is warm. You haven't put it on, yet your fingertips are moving ahead of you. Beneath the stand is carved: \"From the first who came in.\" The first sand in this market was somebody's first hour."}, "options": [{"text": {"ko": "챙긴다.", "en": "Take it."}, "effects": [{"type": "give_item", "item": "first_hour"}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

@@ -1,0 +1,12 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_face_vera",
+ "note_ko": "광장의 얼굴 — 풀어 준 사람만 선다.",
+ "speaker": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "베라가 광장의 꺼진 등들을 올려다본다. 「켤까 말까 하고 있었소. 마흔 해 만에 내가 정해도 되는 등이라.」 그가 부싯돌을 만지작거린다. 「조금 더 어두운 채로 두지. 예쁘잖소.」", "en": "Vera looks up at the dark lamps around the square. \"I was wondering whether to light them. First lamps in forty years I've been free to decide about.\" The flint turns over in one hand. \"Let's leave them a while. It's pretty.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

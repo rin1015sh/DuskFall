@@ -1,0 +1,12 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_face_dorna",
+ "note_ko": "광장의 얼굴 — 풀어 준 사람만 선다.",
+ "speaker": {"ko": "서기 도르나", "en": "Dorna the Clerk"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "도르나가 분수 턱에 종이를 펴 놓고 쓴다. 손목에 천을 감았다. 「아홉 번째 사본이에요. 이번엔 숨기지 않고 쓰려고요. 구경하셔도 됩니다.」", "en": "Dorna has paper spread along the fountain's rim, a cloth wound around each wrist. \"The ninth copy. I'm not hiding while I write this one. You're welcome to watch.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

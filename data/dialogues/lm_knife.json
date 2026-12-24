@@ -1,0 +1,11 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lm_knife",
+ "speaker": {"ko": "트릭의 칼잡이", "en": "Trick's Knife"},
+ "attitude": "indifferent",
+ "start": "a",
+ "nodes": [
+  {"id": "a", "text": {"ko": "「나한테 말 걸지 마. 나는 벽이야.」", "en": "\"Don't talk to me. I'm a wall.\""}, "end": true}
+ ],
+ "source": "original"
+}

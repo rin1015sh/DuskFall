@@ -178,8 +178,10 @@
 
 ## 월드 확장 장치·도구 (2026-12-24 — docs/content_expansion/DESIGN.md)
 - 버티기 `scripts/rules/hold_out.gd`: 맵 `holds` [{zone, rounds, faction?, when?, set, sign, text}]. TurnManager가 전투 시작·라운드 시작·끝에 부른다.
+- 증원으로 오는 도움: 조우 `waves`에 `links`(장치 연결)를 쓰면 적 대신 그 연결이 켜진다. 난이도와 무관하고 `when`으로 앞서 한 일을 읽는다(예: act3_echoes_encounters.json — 종골의 종·별빛 닻줄이 꼭대기에서 해의 칼을 무디게 함). 시험 tests/test_starwreck.gd.
 - 차례 맞추기 `scripts/rules/sequences.gd`: 장치 연결 `{"sequence", "step", "of", "flag", "wrong"}`. 어디까지 눌렀는지는 world["counters"]에 저장.
 - `devices.gd`의 깃발 연결은 깃발이 바뀔 때만 `Quests.apply_flags`를 부른다(물 → 인물 → 자물쇠 차례. 잠긴 칸에는 인물이 설 수 없어 물이 먼저).
 - 지역 데이터는 `data/content/regions/<지역>_<items|quests|encounters|shops>.json`. 손으로 고치지 않고 `tools/maps/<지역>.py`(맵)·`<지역>_story.py`(콘텐츠)로 다시 굽는다. 글틀은 `content.py`, 맵 틀은 `region.py`.
 - 시험 틀 `tests/region_case.gd`(대화를 실제 선택지로 걷기·저장 왕복), 공통 점검 `tests/test_region_content.gd`(닿는 자리·켜는 곳 없는 깃발·얻는 곳 없는 물건·끝이 둘 이상인 퀘스트). 새 지역은 `REGIONS`에 이름만 더한다.
 - 시뮬 조우는 `tools/sim_regions.json`(`flags` = 켜 둘 깃발).
+- 지역 깃발 목록은 `python3 tools/maps/region_flags.py` → docs/story/flags_regions.md(생성물), 지역마다 얻는 경험치 어림은 `python3 tools/region_xp.py`.

@@ -1,0 +1,12 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_taul_oath",
+ "note_ko": "배수로의 타울(맹세).",
+ "speaker": {"ko": "형리 타울", "en": "Taul the Headsman"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "타울이 도낏자루로 바닥에 금을 긋는다. 「여기까지. 이 금을 넘는 건 등불이든 사람이든 내가 맡는다.」", "en": "Taul draws a line on the stone with the haft of the axe. \"This far. Whatever crosses it, lamp or man, is mine.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

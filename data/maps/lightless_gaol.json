@@ -1,0 +1,1922 @@
+{
+ "schema": "map_v2",
+ "id": "lightless_gaol",
+ "name": {"ko": "빛 없는 옥", "en": "The Lightless Gaol"},
+ "note_ko": "월드 확장 R5(66×50, 전체 어둠·숙영 금지) — 우물 바닥(남서) → 옥문 앞마당(간수 순찰) → 옥사(3층: 1층 첫째 옥·초소, 2층 심문실·간수장 방, 지하 물 감옥·증거 보관실) → 판사의 독방(굴) → 동쪽 큰 배수로(탈출 버티기). 숨은 길: 서쪽 벼랑 턱 사다리 → 셋째 감방 틈·2층 물받이. 간수는 등불만 본다: private_zones 넷 + 끌 수 있는 등. 깃발 lg_*.",
+ "area_level": 9,
+ "size": [140, 50],
+ "seed": 4419,
+ "light": "dark",
+ "zones": [
+  {"id": "hast_cell", "points": [[110, 2], [138, 2], [138, 22], [110, 22]]},
+  {"id": "well_bottom", "points": [[4, 37], [11, 32], [17, 33], [17, 46], [9, 47], [4, 44]]},
+  {"id": "gaol_yard", "points": [[18, 28], [49, 28], [49, 42], [18, 42]]},
+  {"id": "wall_ledge", "points": [[12, 8], [15, 1], [36, 1], [36, 4], [18, 4], [17.9, 30], [12, 31]]},
+  {"id": "storm_drain", "points": [[50, 8], [64, 8], [64, 43], [50, 43]]},
+  {"id": "outfall", "points": [[50, 1], [64, 1], [64, 7], [50, 7]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [8, 42]},
+  {"id": "rogue", "cell": [9, 42]},
+  {"id": "cleric", "cell": [8, 43]},
+  {"id": "wizard", "cell": [9, 43]},
+  {"id": "well_entry", "cell": [9, 41]},
+  {"id": "lightless_gaol_entry", "cell": [9, 41]},
+  {
+   "id": "havel",
+   "cell": [20, 6],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_havel",
+   "name": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"},
+   "look": {"skin": "#b88860", "hair": "#4a4440", "tunic": "#5a5450", "outfit_parts": ["glove_left"], "accent": "#8a4a2a"},
+   "when": ["!lg_free_havel"]
+  },
+  {
+   "id": "siena",
+   "cell": [26, 6],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_siena",
+   "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"},
+   "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "when": ["!lg_free_siena", "!lg_riot"]
+  },
+  {
+   "id": "siena_wait",
+   "cell": [51, 11],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_waiting",
+   "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"},
+   "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "when": ["lg_free_siena", "!lg_gate_up"]
+  },
+  {
+   "id": "pavel",
+   "cell": [36, 6],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_pavel",
+   "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"},
+   "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"},
+   "when": ["!lg_free_pavel", "!lg_riot"]
+  },
+  {
+   "id": "pavel_wait",
+   "cell": [54, 12],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_waiting",
+   "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"},
+   "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"},
+   "when": ["lg_free_pavel", "!lg_gate_up"]
+  },
+  {
+   "id": "miro",
+   "cell": [41, 7],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_miro",
+   "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"},
+   "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"},
+   "when": ["!lg_free_miro"]
+  },
+  {
+   "id": "miro_wait",
+   "cell": [52, 12],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_waiting",
+   "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"},
+   "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"},
+   "when": ["lg_free_miro", "!lg_gate_up"]
+  },
+  {
+   "id": "dorna",
+   "cell": [154, 6],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_dorna",
+   "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"},
+   "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"},
+   "when": ["!lg_free_dorna"]
+  },
+  {
+   "id": "dorna_wait",
+   "cell": [51, 13],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_waiting",
+   "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"},
+   "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"},
+   "when": ["lg_free_dorna", "!lg_gate_up"]
+  },
+  {
+   "id": "vera",
+   "cell": [202, 13],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_vera",
+   "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"},
+   "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"},
+   "when": ["!lg_free_vera", "lg_water_dry"]
+  },
+  {
+   "id": "vera_wait",
+   "cell": [54, 10],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_prisoners",
+   "facing": [0, 1],
+   "dialogue": "lg_waiting",
+   "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"},
+   "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"},
+   "when": ["lg_free_vera", "!lg_gate_up"]
+  },
+  {
+   "id": "havel_wait",
+   "cell": [53, 14],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "lg_freed_fighter",
+   "facing": [0, 1],
+   "dialogue": "lg_waiting",
+   "name": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"},
+   "look": {"skin": "#b88860", "hair": "#4a4440", "tunic": "#5a5450", "outfit_parts": ["glove_left"], "accent": "#8a4a2a", "weapon": "longsword"},
+   "story_id": "lg_havel",
+   "when": ["lg_free_havel", "!lg_held", "!lg_fled", "!dead_lg_havel"]
+  },
+  {
+   "id": "roen",
+   "cell": [130, 9],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_judge",
+   "facing": [0, 1],
+   "dialogue": "lg_roen",
+   "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"},
+   "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"},
+   "when": ["!lg_judge_free"]
+  },
+  {
+   "id": "roen_wait",
+   "cell": [52, 10],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_judge",
+   "facing": [0, 1],
+   "dialogue": "lg_waiting",
+   "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"},
+   "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"},
+   "when": ["lg_judge_free", "!lg_gate_up"]
+  },
+  {
+   "id": "taul",
+   "cell": [197, 22],
+   "monster": "lg_taul",
+   "team": "neutral",
+   "faction": "lg_taul",
+   "facing": [0, -1],
+   "dialogue": "lg_taul",
+   "name": {"ko": "형리 타울", "en": "Taul the Headsman"},
+   "story_id": "lg_taul",
+   "when": ["!lg_taul_oath", "!lg_taul_wild", "!lg_taul_ended", "!dead_lg_taul"]
+  },
+  {
+   "id": "taul_ally",
+   "cell": [54, 15],
+   "monster": "lg_taul",
+   "team": "neutral",
+   "faction": "lg_taul",
+   "facing": [0, 1],
+   "dialogue": "lg_taul_oath",
+   "name": {"ko": "형리 타울", "en": "Taul the Headsman"},
+   "story_id": "lg_taul",
+   "when": ["lg_taul_oath", "!lg_held", "!lg_fled", "!dead_lg_taul"]
+  },
+  {
+   "id": "taul_wild",
+   "cell": [61, 20],
+   "monster": "lg_taul",
+   "faction": "lg_pursuit",
+   "facing": [-1, 0],
+   "story_id": "lg_taul",
+   "death_flags": ["lg_taul_down"],
+   "when": ["lg_taul_wild", "lg_gate_up", "!lg_held", "!lg_fled", "!dead_lg_taul"]
+  },
+  {
+   "id": "yard_a",
+   "cell": [24, 33],
+   "monster": "lg_turnkey",
+   "team": "neutral",
+   "faction": "lg_yard",
+   "facing": [1, 0],
+   "dialogue": "lg_turnkey",
+   "patrol": [[24, 33], [24, 39], [31, 39], [31, 33]],
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_gate_up"]
+  },
+  {
+   "id": "yard_b",
+   "cell": [44, 36],
+   "monster": "lg_turnkey",
+   "team": "neutral",
+   "faction": "lg_yard",
+   "facing": [-1, 0],
+   "dialogue": "lg_turnkey",
+   "patrol": [[44, 36], [37, 39], [37, 32], [44, 31]],
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_gate_up"]
+  },
+  {
+   "id": "yard_c",
+   "cell": [35, 29],
+   "monster": "lg_chainman",
+   "team": "neutral",
+   "faction": "lg_yard",
+   "facing": [0, 1],
+   "dialogue": "lg_turnkey",
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_gate_up"]
+  },
+  {
+   "id": "block_a",
+   "cell": [21, 11],
+   "monster": "lg_turnkey",
+   "team": "neutral",
+   "faction": "lg_block",
+   "facing": [1, 0],
+   "dialogue": "lg_turnkey",
+   "patrol": [[21, 11], [32, 11]],
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_riot", "!lg_gate_up"]
+  },
+  {
+   "id": "block_b",
+   "cell": [44, 12],
+   "monster": "lg_turnkey",
+   "team": "neutral",
+   "faction": "lg_block",
+   "facing": [-1, 0],
+   "dialogue": "lg_turnkey",
+   "patrol": [[44, 12], [34, 12]],
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_riot", "!lg_gate_up"]
+  },
+  {
+   "id": "post_a",
+   "cell": [24, 18],
+   "monster": "lg_turnkey",
+   "team": "neutral",
+   "faction": "lg_block",
+   "facing": [1, 0],
+   "dialogue": "lg_turnkey",
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_riot", "!lg_gate_up"]
+  },
+  {
+   "id": "post_b",
+   "cell": [27, 16],
+   "monster": "lg_chainman",
+   "team": "neutral",
+   "faction": "lg_block",
+   "facing": [-1, 0],
+   "dialogue": "lg_turnkey",
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_riot", "!lg_gate_up"]
+  },
+  {
+   "id": "upper_a",
+   "cell": [157, 12],
+   "monster": "lg_turnkey",
+   "team": "neutral",
+   "faction": "lg_upper",
+   "facing": [1, 0],
+   "dialogue": "lg_turnkey",
+   "patrol": [[157, 12], [173, 12]],
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_riot", "!lg_gate_up"]
+  },
+  {
+   "id": "upper_b",
+   "cell": [165, 4],
+   "monster": "lg_turnkey",
+   "team": "neutral",
+   "faction": "lg_upper",
+   "facing": [0, 1],
+   "dialogue": "lg_turnkey",
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_gate_up"]
+  },
+  {
+   "id": "bask",
+   "cell": [170, 6],
+   "monster": "lg_bask",
+   "team": "neutral",
+   "faction": "lg_upper",
+   "facing": [0, 1],
+   "dialogue": "lg_bask",
+   "light": {"bright": 2, "dim": 2},
+   "when": ["!lg_gate_up", "!dead_lg_bask"],
+   "story_id": "lg_bask",
+   "name": {"ko": "간수장 바스크", "en": "Warden Bask"}
+  },
+  {"id": "riot_0", "cell": [21, 11], "monster": "lg_turnkey", "faction": "lg_riot", "facing": [0, 1], "when": ["lg_riot", "!lg_gate_up"], "light": {"bright": 2, "dim": 2}},
+  {"id": "riot_1", "cell": [31, 12], "monster": "lg_turnkey", "faction": "lg_riot", "facing": [0, 1], "when": ["lg_riot", "!lg_gate_up"], "light": {"bright": 2, "dim": 2}},
+  {"id": "riot_2", "cell": [43, 11], "monster": "lg_turnkey", "faction": "lg_riot", "facing": [0, 1], "when": ["lg_riot", "!lg_gate_up"], "light": {"bright": 2, "dim": 2}},
+  {"id": "riot_3", "cell": [35, 13], "monster": "lg_chainman", "faction": "lg_riot", "facing": [0, 1], "when": ["lg_riot", "!lg_gate_up"], "light": {"bright": 2, "dim": 2}},
+  {"id": "water_0", "cell": [205, 12], "monster": "lg_drowned_convict", "faction": "lg_water", "facing": [0, -1], "when": ["lg_water_dry"]},
+  {"id": "water_1", "cell": [211, 12], "monster": "lg_drowned_convict", "faction": "lg_water", "facing": [0, -1], "when": ["lg_water_dry"]},
+  {"id": "water_2", "cell": [206, 16], "monster": "lg_drowned_convict", "faction": "lg_water", "facing": [0, -1], "when": ["lg_water_dry"]},
+  {"id": "water_3", "cell": [212, 16], "monster": "lg_drowned_convict", "faction": "lg_water", "facing": [0, -1], "when": ["lg_water_dry"]},
+  {
+   "id": "bask_chase",
+   "cell": [52, 34],
+   "monster": "lg_bask",
+   "faction": "lg_pursuit",
+   "facing": [0, -1],
+   "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled", "!dead_lg_bask"],
+   "story_id": "lg_bask",
+   "light": {"bright": 3, "dim": 4}
+  },
+  {"id": "chase_0", "cell": [51, 36], "monster": "lg_turnkey", "faction": "lg_pursuit", "facing": [0, -1], "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"], "light": {"bright": 2, "dim": 2}},
+  {"id": "chase_1", "cell": [54, 36], "monster": "lg_turnkey", "faction": "lg_pursuit", "facing": [0, -1], "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"], "light": {"bright": 2, "dim": 2}},
+  {
+   "id": "chase_2",
+   "cell": [53, 38],
+   "monster": "lg_chainman",
+   "faction": "lg_pursuit",
+   "facing": [0, -1],
+   "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"],
+   "light": {"bright": 2, "dim": 2}
+  },
+  {"id": "chase_3", "cell": [52, 39], "monster": "lg_turnkey", "faction": "lg_pursuit", "facing": [0, -1], "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled"], "light": {"bright": 2, "dim": 2}},
+  {
+   "id": "betray_0",
+   "cell": [62, 14],
+   "monster": "lg_turnkey",
+   "faction": "lg_pursuit",
+   "facing": [-1, 0],
+   "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled", "lg_free_pavel", "!lg_pavel_turned"],
+   "light": {"bright": 2, "dim": 2}
+  },
+  {
+   "id": "betray_1",
+   "cell": [61, 12],
+   "monster": "lg_turnkey",
+   "faction": "lg_pursuit",
+   "facing": [-1, 0],
+   "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled", "lg_free_pavel", "!lg_pavel_turned"],
+   "light": {"bright": 2, "dim": 2}
+  }
+ ],
+ "figures": [
+  {
+   "id": "siena_lost",
+   "cell": [25, 11],
+   "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "facing": [0, 1],
+   "pose": ["death", 1.0],
+   "when": ["lg_riot", "!lg_free_siena"]
+  },
+  {
+   "id": "pavel_lost",
+   "cell": [35, 12],
+   "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"},
+   "facing": [0, 1],
+   "pose": ["death", 1.0],
+   "when": ["lg_riot", "!lg_free_pavel"]
+  }
+ ],
+ "waypoints": [{"id": "lg_well", "cell": [10, 43], "name": {"ko": "우물 바닥", "en": "The Bottom of the Well"}}, {"id": "lg_drain", "cell": [52, 40], "name": {"ko": "큰 배수로", "en": "The Storm Drain"}}],
+ "transitions": [
+  {"cell": [6, 39], "to": "calledan", "spawn": "lightless_gaol_entry", "name": {"ko": "밧줄로 우물 위에", "en": "Up the rope to the tower yard"}},
+  {"cell": [6, 40], "to": "calledan", "spawn": "lightless_gaol_entry", "name": {"ko": "밧줄로 우물 위에", "en": "Up the rope to the tower yard"}},
+  {"cell": [51, 1], "to": "calledan", "spawn": "lightless_drain_entry", "name": {"ko": "배수로 밖, 칼레단 거리로", "en": "Out of the drain, into Calledan"}, "when": ["lg_gate_up"]},
+  {"cell": [52, 1], "to": "calledan", "spawn": "lightless_drain_entry", "name": {"ko": "배수로 밖, 칼레단 거리로", "en": "Out of the drain, into Calledan"}, "when": ["lg_gate_up"]},
+  {"cell": [53, 1], "to": "calledan", "spawn": "lightless_drain_entry", "name": {"ko": "배수로 밖, 칼레단 거리로", "en": "Out of the drain, into Calledan"}, "when": ["lg_gate_up"]},
+  {"cell": [54, 1], "to": "calledan", "spawn": "lightless_drain_entry", "name": {"ko": "배수로 밖, 칼레단 거리로", "en": "Out of the drain, into Calledan"}, "when": ["lg_gate_up"]}
+ ],
+ "objects": [
+  {
+   "id": "drain_wicket",
+   "cell": [49, 34],
+   "material": "metal",
+   "hp": 45,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "locked_door.iron_barred",
+   "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+   "lock": {"dc": 20, "key": "lg_cell_keys", "locked": true}
+  },
+  {
+   "id": "storm_gate",
+   "cell": [53, 7],
+   "material": "metal",
+   "hp": 45,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "locked_door.iron_barred",
+   "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+   "lock": {"dc": 25, "key": "", "locked": true}
+  },
+  {
+   "id": "storm_winch",
+   "cell": [61, 33],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "winch.idle",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "수문 감기 — 온 옥이 듣는다", "en": "Raise the storm gate — the whole gaol will hear"},
+    "art_off": "winch.idle",
+    "art_on": "winch.turned2",
+    "links": [
+     {"door": [53, 7], "do": "open"},
+     {"collapse": "drain_vault"},
+     {"flag": "lg_gate_up", "do": "on", "note": {"ko": "쇠수문이 비명을 지르며 오른다. 바람이 들어온다", "en": "The iron gate shrieks upward, and wind comes in"}}
+    ],
+    "requires": ["lg_saved_1|lg_drain_known"],
+    "once": true
+   }
+  },
+  {
+   "id": "snuff_lamp_yard_w",
+   "cell": [27, 31],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.lit",
+   "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_yard_w", "do": "off"}], "once": true}
+  },
+  {
+   "id": "snuff_lamp_yard_e",
+   "cell": [41, 31],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.lit",
+   "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_yard_e", "do": "off"}], "once": true}
+  },
+  {"cell": [46, 39], "id": "yard_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "gold": 18}},
+  {"cell": [14, 12], "id": "ledge_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_greater_healing": 1, "arrow_of_darkness": 3}},
+  {
+   "cell": [62, 10],
+   "id": "drain_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 70, "potion_of_greater_healing": 1}
+  }
+ ],
+ "examines": [
+  {
+   "id": "well_rope",
+   "cell": [7, 40],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 11,
+   "name": {"ko": "우물 벽의 자국", "en": "Marks on the Well Wall"},
+   "success": {
+    "text": {
+     "ko": "손바닥으로 두드린 자국이 벽을 따라 번들거린다. 세 번, 쉬고, 세 번. 소리가 위로 가라고 여기까지 나온 사람이 있다. 그리고 다시 돌아갔다. 도로 들어가야만 했던 까닭이 있었다.",
+     "en": "Palms have worn the wall smooth. Three knocks, a pause, three more. Someone came this far out so that the sound would carry up. And then they went back in. They had a reason to go back."
+    },
+    "unlock": ["lg_knock_marks"]
+   },
+   "fail": {"text": {"ko": "손바닥으로 두드린 자국이 벽을 따라 번들거린다. 세 번, 쉬고, 세 번.", "en": "Palms have worn the wall smooth. Three knocks, a pause, three more."}}
+  },
+  {
+   "id": "ledge_soot",
+   "cell": [29, 2],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 13,
+   "name": {"ko": "벼랑 턱의 그을음 없는 돌", "en": "Clean Stone on the Ledge"},
+   "success": {
+    "text": {
+     "ko": "다른 돌은 모두 등불 그을음이 앉았는데 이 틈의 둘레만 깨끗하다. 어깨로 문지른 자국이다. 누가 드나들었다. 안쪽에서 짚 냄새가 난다. 감방이다.",
+     "en": "Every other stone here is black with lamp soot, but the edges of this crack are clean, rubbed so by someone's shoulders. A smell of straw comes from inside. It opens into a cell."
+    },
+    "unlock": ["lg_crack"]
+   },
+   "fail": {"text": {"ko": "바위 틈에서 짚 냄새가 난다. 안쪽이 비어 있다.", "en": "A smell of straw comes from the crack. There is a hollow behind it."}}
+  },
+  {
+   "id": "gate_dead",
+   "cell": [54, 9],
+   "ability": "wis",
+   "skill": "medicine",
+   "dc": 12,
+   "name": {"ko": "수문 앞의 뼈", "en": "Bones at the Gate"},
+   "success": {
+    "text": {
+     "ko": "여덟 사람이다. 수문까지 와서 죽었다. 손가락뼈가 쇠살 사이로 나가 있다. 감개는 물 건너에 있다. 누군가 남아서 감아야 문이 열린다. 여덟 가운데 아무도 남겠다고 하지 않았거나, 모두 남겠다고 했다.",
+     "en": "Eight people. They died within reach of the gate, with their finger bones through the bars. The winch is across the water. Someone has to stay behind and turn it. Either none of the eight would stay, or all of them offered to."
+    },
+    "unlock": ["lg_drain_known"]
+   },
+   "fail": {"text": {"ko": "여덟 사람이다. 수문까지 와서 죽었다. 감개는 물 건너에 있다.", "en": "Eight people. They died within reach of the gate. The winch is across the water."}}
+  }
+ ],
+ "light_sources": [
+  {"id": "lamp_yard_w", "cell": [27, 31], "bright": 2, "dim": 4},
+  {"id": "lamp_yard_e", "cell": [41, 31], "bright": 2, "dim": 4},
+  {"id": "lamp_gate", "cell": [35, 28], "bright": 1, "dim": 3},
+  {"id": "well_light", "cell": [8, 40], "bright": 1, "dim": 4},
+  {"id": "drain_light", "cell": [53, 5], "bright": 2, "dim": 6},
+  {"id": "drain_glim", "cell": [60, 16], "bright": 1, "dim": 3},
+  {"id": "gate_glim", "cell": [52, 11], "bright": 1, "dim": 4},
+  {"id": "drain_glim_b", "cell": [61, 34], "bright": 1, "dim": 4},
+  {"id": "drain_glim_c", "cell": [53, 37], "bright": 1, "dim": 3},
+  {"id": "roen_candle", "cell": [130, 10], "bright": 3, "dim": 4},
+  {"id": "roen_mouth", "cell": [114, 14], "bright": 1, "dim": 3}
+ ],
+ "flags": [
+  {"cell": [5, 41], "flags": ["impassable"]},
+  {"cell": [10, 38], "flags": ["impassable"]},
+  {"cell": [12, 33], "flags": ["impassable"]},
+  {"cell": [12, 45], "flags": ["impassable"]},
+  {"cell": [13, 43], "flags": ["impassable"]},
+  {"cell": [20, 31], "flags": ["impassable"]},
+  {"cell": [21, 38], "flags": ["impassable"]},
+  {"cell": [30, 36], "flags": ["impassable"]},
+  {"cell": [32, 30], "flags": ["impassable"]},
+  {"cell": [33, 39], "flags": ["impassable"]},
+  {"cell": [34, 39], "flags": ["impassable"]},
+  {"cell": [38, 30], "flags": ["impassable"]},
+  {"cell": [40, 39], "flags": ["impassable"]},
+  {"cell": [41, 39], "flags": ["impassable"]},
+  {"cell": [45, 33], "flags": ["impassable"]},
+  {"cell": [47, 30], "flags": ["impassable"]},
+  {"cell": [51, 8], "flags": ["impassable"]},
+  {"cell": [51, 21], "flags": ["impassable"]},
+  {"cell": [52, 8], "flags": ["impassable"]},
+  {"cell": [54, 8], "flags": ["impassable"]},
+  {"cell": [55, 8], "flags": ["impassable"]},
+  {"cell": [61, 24], "flags": ["impassable"]},
+  {"cell": [61, 38], "flags": ["impassable"]},
+  {"cell": [62, 17], "flags": ["impassable"]},
+  {"cell": [62, 26], "flags": ["impassable"]},
+  {"cell": [62, 34], "flags": ["impassable"]},
+  {"cell": [118, 11], "flags": ["impassable"]},
+  {"cell": [123, 11], "flags": ["impassable"]},
+  {"cell": [123, 16], "flags": ["impassable"]},
+  {"cell": [125, 8], "flags": ["impassable"]},
+  {"cell": [126, 8], "flags": ["impassable"]},
+  {"cell": [130, 11], "flags": ["impassable"]},
+  {"cell": [132, 10], "flags": ["impassable"]},
+  {"cell": [132, 14], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "hast_cell", "size": "small", "name": {"ko": "판사의 독방", "en": "The Judge's Cell"}},
+  {"zone": "well_bottom", "size": "small", "name": {"ko": "우물 바닥", "en": "The Bottom of the Well"}},
+  {"zone": "gaol_yard", "size": "small", "name": {"ko": "옥문 앞마당", "en": "The Gaol Yard"}},
+  {"zone": "storm_drain", "size": "medium", "name": {"ko": "큰 배수로", "en": "The Storm Drain"}},
+  {"zone": "first_gaol", "size": "medium", "name": {"ko": "첫째 옥", "en": "The First Gaol"}},
+  {"zone": "water_gaol", "size": "medium", "name": {"ko": "물 감옥", "en": "The Water Gaol"}},
+  {"zone": "warden_office", "size": "small", "name": {"ko": "간수장의 방", "en": "The Warden's Office"}},
+  {"zone": "evidence_vault", "size": "medium", "name": {"ko": "왕의 압수품", "en": "The King's Seizures"}},
+  {"zone": "last_cell", "size": "small", "name": {"ko": "마지막 문", "en": "The Last Door"}}
+ ],
+ "zone_rewards": [
+  {"zone": "gaol_yard", "step": "combat_close_booster"},
+  {"zone": "storm_drain", "step": "combat_close_main"},
+  {"zone": "first_gaol", "step": "combat_close_major"},
+  {"zone": "water_gaol", "step": "combat_close_major"},
+  {"zone": "warden_office", "step": "combat_close_major"}
+ ],
+ "links": [
+  {
+   "a": [13, 34],
+   "b": [14, 29],
+   "kind": "ladder",
+   "name": {"ko": "무너진 비계를 타고 벼랑 턱에", "en": "Up the broken scaffold to the ledge"},
+   "name_b": {"ko": "비계를 타고 우물 바닥에", "en": "Down the scaffold to the well floor"}
+  },
+  {
+   "a": [31, 3],
+   "b": [31, 7],
+   "kind": "cave",
+   "name": {"ko": "벽 틈으로 빈 감방에", "en": "Through the crack into an empty cell"},
+   "name_b": {"ko": "벽 틈으로 벼랑 턱에", "en": "Through the crack to the ledge"},
+   "art_a": "cracked_wall.broken",
+   "art_b": "cracked_wall.loose"
+  },
+  {"a": [16, 18], "b": [152, 12], "kind": "ladder", "name": {"ko": "물받이를 타고 2층 환기구에", "en": "Up the gutter to the second-floor vent"}, "name_b": {"ko": "환기구로 벼랑 턱에", "en": "Out the vent to the ledge"}},
+  {
+   "a": [221, 21],
+   "b": [113, 14],
+   "kind": "ladder",
+   "name": {"ko": "깊은 독방으로 내려가기", "en": "Down to the deep cell"},
+   "name_b": {"ko": "물 감옥 뒷길로 오르기", "en": "Up to the passage behind the water gaol"},
+   "art_a": "pit_trap.empty"
+  },
+  {
+   "a": [202, 22],
+   "b": [51, 38],
+   "kind": "cave",
+   "name": {"ko": "토사 물길로 배수로에", "en": "Through the silt pipe to the drain"},
+   "name_b": {"ko": "토사 물길로 물 감옥에", "en": "Through the silt pipe to the water gaol"},
+   "art_a": "drain_grate.open",
+   "art_b": "drain_grate.open",
+   "bar": {
+    "flag": "lg_pipe_open",
+    "end": "b",
+    "text": {"ko": "안쪽에서 쇠살이 물려 있다. 물 감옥 쪽에서 밀어야 열린다.", "en": "The grate is wedged from within. It will only open from the water gaol side."},
+    "open": {"ko": "쇠살을 밀어냈다 — 이제 배수로와 물 감옥이 이어졌다", "en": "You push the grate free. The drain and the water gaol are joined now"}
+   }
+  }
+ ],
+ "floods": [
+  {
+   "id": "lg_cells",
+   "note_ko": "물 감옥 — 감방 바닥",
+   "dry": ["lg_water_dry"],
+   "cells": [
+    [200, 11],
+    [201, 11],
+    [202, 11],
+    [203, 11],
+    [204, 11],
+    [205, 11],
+    [206, 11],
+    [207, 11],
+    [208, 11],
+    [209, 11],
+    [210, 11],
+    [211, 11],
+    [212, 11],
+    [213, 11],
+    [214, 11],
+    [200, 12],
+    [201, 12],
+    [202, 12],
+    [203, 12],
+    [204, 12],
+    [205, 12],
+    [206, 12],
+    [207, 12],
+    [208, 12],
+    [209, 12],
+    [210, 12],
+    [211, 12],
+    [212, 12],
+    [213, 12],
+    [214, 12],
+    [200, 13],
+    [201, 13],
+    [202, 13],
+    [203, 13],
+    [204, 13],
+    [205, 13],
+    [206, 13],
+    [207, 13],
+    [208, 13],
+    [209, 13],
+    [210, 13],
+    [211, 13],
+    [212, 13],
+    [213, 13],
+    [214, 13],
+    [200, 14],
+    [201, 14],
+    [202, 14],
+    [203, 14],
+    [204, 14],
+    [205, 14],
+    [206, 14],
+    [207, 14],
+    [208, 14],
+    [209, 14],
+    [210, 14],
+    [211, 14],
+    [212, 14],
+    [213, 14],
+    [214, 14],
+    [200, 15],
+    [201, 15],
+    [202, 15],
+    [203, 15],
+    [204, 15],
+    [205, 15],
+    [206, 15],
+    [207, 15],
+    [208, 15],
+    [209, 15],
+    [210, 15],
+    [211, 15],
+    [212, 15],
+    [213, 15],
+    [214, 15],
+    [200, 16],
+    [201, 16],
+    [202, 16],
+    [203, 16],
+    [204, 16],
+    [205, 16],
+    [206, 16],
+    [207, 16],
+    [208, 16],
+    [209, 16],
+    [210, 16],
+    [211, 16],
+    [212, 16],
+    [213, 16],
+    [214, 16],
+    [200, 17],
+    [201, 17],
+    [202, 17],
+    [203, 17],
+    [204, 17],
+    [205, 17],
+    [206, 17],
+    [207, 17],
+    [208, 17],
+    [209, 17],
+    [210, 17],
+    [211, 17],
+    [212, 17],
+    [213, 17],
+    [214, 17]
+   ]
+  }
+ ],
+ "holds": [
+  {
+   "zone": "storm_drain",
+   "rounds": 4,
+   "faction": "lg_pursuit",
+   "when": ["lg_gate_up"],
+   "set": ["lg_held"],
+   "sign": {"ko": "사슬 끄는 소리가 뒤에서 온다 — 네 라운드를 버티거나 수문 밖으로 달려라", "en": "Chains drag up the tunnel behind you. Hold four rounds, or run for the gate"},
+   "text": {"ko": "마지막 사람이 수문을 빠져나갔다. 등불들이 멈칫하더니 돌아선다", "en": "The last of them is through the gate. The lamps falter, then turn back"}
+  }
+ ],
+ "escapes": [{"zone": "storm_drain", "faction": "lg_pursuit", "set": ["lg_fled"]}],
+ "private_zones": [
+  {"zone": "gaol_yard", "faction": "lg_yard", "allow": ["lg_pass|lg_dealt"], "warn": {"ko": "…어둠이 움직였다. 거기 누구냐. 등불을 들어라.", "en": "...Something moved. Who goes there? Raise your lamp."}, "grace": 2},
+  {"zone": "gate_hall", "faction": "lg_block", "allow": ["lg_pass|lg_dealt"], "warn": {"ko": "…어둠이 움직였다. 거기 누구냐. 등불을 들어라.", "en": "...Something moved. Who goes there? Raise your lamp."}, "grace": 2},
+  {"zone": "first_gaol", "faction": "lg_block", "allow": ["lg_pass|lg_dealt"], "warn": {"ko": "…어둠이 움직였다. 거기 누구냐. 등불을 들어라.", "en": "...Something moved. Who goes there? Raise your lamp."}, "grace": 2},
+  {"zone": "guard_post", "faction": "lg_block", "allow": ["lg_pass|lg_dealt"], "warn": {"ko": "…어둠이 움직였다. 거기 누구냐. 등불을 들어라.", "en": "...Something moved. Who goes there? Raise your lamp."}, "grace": 2},
+  {"zone": "gaol_upper", "faction": "lg_upper", "allow": ["lg_pass|lg_dealt"], "warn": {"ko": "…어둠이 움직였다. 거기 누구냐. 등불을 들어라.", "en": "...Something moved. Who goes there? Raise your lamp."}, "grace": 2},
+  {
+   "zone": "warden_office",
+   "faction": "lg_upper",
+   "allow": ["lg_pass|lg_dealt"],
+   "warn": {"ko": "…어둠이 움직였다. 거기 누구냐. 등불을 들어라.", "en": "...Something moved. Who goes there? Raise your lamp."},
+   "grace": 2
+  }
+ ],
+ "allies": [{"zone": "storm_drain", "faction": "lg_taul", "when": ["lg_taul_oath"]}, {"zone": "storm_drain", "faction": "lg_freed_fighter", "when": ["lg_free_havel"]}],
+ "collapses": [{"id": "drain_vault", "cells": [[51, 24], [52, 24], [53, 24], [54, 24], [51, 25], [52, 25], [53, 25], [54, 25]], "drop": 1, "note_ko": "수문을 감으면 서쪽 둑길이 내려앉는다"}],
+ "flag_effects": [
+  {"flag": "lg_gate_up", "effects": [{"type": "mark", "cell": [53, 3], "text": {"ko": "열린 수문", "en": "The open gate"}}]},
+  {"flag": "lg_vault_open", "effects": [{"type": "unlock", "object": "vault_door"}]},
+  {
+   "flag": "lg_dealt",
+   "effects": [
+    {"type": "unlock", "object": "cell_havel"},
+    {"type": "unlock", "object": "cell_siena"},
+    {"type": "unlock", "object": "cell_empty"},
+    {"type": "unlock", "object": "cell_pavel"},
+    {"type": "unlock", "object": "cell_miro"},
+    {"type": "unlock", "object": "store_door"},
+    {"type": "unlock", "object": "question_door"},
+    {"type": "unlock", "object": "deep_door"},
+    {"type": "unlock", "object": "drain_wicket"}
+   ]
+  },
+  {"flag": "lg_gate_up", "effects": [{"type": "unlock", "object": "storm_gate"}]},
+  {
+   "flag": "lg_register",
+   "effects": [{"type": "mark", "cell": [156, 10], "text": {"ko": "심문실 — 도르나", "en": "The question room: Dorna"}}, {"type": "mark", "cell": [202, 14], "text": {"ko": "물 감옥 — 베라", "en": "The water gaol: Vera"}}]
+  },
+  {"flag": "lg_drain_known", "effects": [{"type": "mark", "object": "storm_winch", "text": {"ko": "배수로 수문 감개", "en": "The storm gate winch"}}]}
+ ],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "air": {"motes": [["dust", 1]], "density": 0.5, "haze": 0.1, "mist_col": [0.42, 0.5, 0.6], "mist": [1.0, 1.4, 0.2, 0.03]},
+  "moods": [
+   {"exposure": 0.98, "tint": [0.9, 0.97, 1.08], "shadow": [0.6, 0.7, 0.9]},
+   {"zone": "water_gaol", "exposure": 0.95, "tint": [0.82, 1.0, 1.04], "shadow": [0.5, 0.7, 0.84]},
+   {"zone": "hast_cell", "exposure": 1.04, "tint": [1.1, 1.0, 0.86], "shadow": [0.74, 0.7, 0.8]},
+   {"zone": "storm_drain", "exposure": 1.0, "tint": [0.88, 1.0, 1.06], "shadow": [0.58, 0.72, 0.88]}
+  ],
+  "caves": [[110, 2, 28, 20]],
+  "props": [
+   {"id": "well", "v": "broken", "at": [5, 41]},
+   {"id": "rope_coil", "v": "stack", "at": [10, 38]},
+   {"id": "crate", "v": "broken", "at": [13, 43]},
+   {"id": "barrel", "v": "broken", "at": [12, 45]},
+   {"id": "mine_support", "v": "sagging", "at": [12, 33]},
+   {"id": "street_lamp", "v": "unlit", "at": [20, 31]},
+   {"id": "street_lamp", "v": "bent", "at": [47, 30]},
+   {"id": "statue_robed", "v": "weeping", "at": [32, 30]},
+   {"id": "statue_robed", "v": "weeping", "at": [38, 30]},
+   {"id": "weapon_rack", "v": "half", "at": [30, 36]},
+   {"id": "cart", "v": "broken", "at": [40, 39]},
+   {"id": "barrel", "v": "stack", "at": [21, 38]},
+   {"id": "bench", "v": "base", "at": [33, 39]},
+   {"id": "crate", "v": "stack", "at": [45, 33]},
+   {"id": "bars", "v": "panel", "at": [51, 8]},
+   {"id": "bars", "v": "panel", "at": [52, 8]},
+   {"id": "bars", "v": "rusty", "at": [54, 8]},
+   {"id": "bars", "v": "rusty", "at": [55, 8]},
+   {"id": "winch", "v": "idle", "at": [62, 34]},
+   {"id": "barrel", "v": "broken", "at": [61, 38]},
+   {"id": "crate", "v": "broken", "at": [62, 26]},
+   {"id": "mine_support", "v": "sagging", "at": [51, 21]},
+   {"id": "mine_support", "v": "collapsed", "at": [61, 24]},
+   {"id": "rubble", "v": "large_b", "at": [62, 17]},
+   {"id": "desk", "v": "cluttered", "at": [130, 11]},
+   {"id": "bookshelf_tall", "v": "half", "at": [125, 8]},
+   {"id": "bookshelf_tall", "v": "empty", "at": [126, 8]},
+   {"id": "bed", "v": "bare", "at": [132, 14]},
+   {"id": "chair", "v": "s", "at": [132, 10]},
+   {"id": "bars", "v": "rusty", "at": [123, 11]},
+   {"id": "bars", "v": "panel", "at": [123, 16]},
+   {"id": "mine_support", "v": "sagging", "at": [118, 11]},
+   {"id": "bones", "v": "pile", "at": [53, 9]},
+   {"id": "skull", "v": "pair", "at": [51, 9]},
+   {"id": "bones", "v": "crossed", "at": [54, 9]},
+   {"id": "puddle", "v": "large", "at": [8, 39]},
+   {"id": "puddle", "v": "medium", "at": [10, 41]},
+   {"id": "footprints", "v": "wet", "at": [15, 36]},
+   {"id": "lantern", "v": "broken", "at": [36, 34]},
+   {"id": "bones", "v": "scatter_a", "at": [28, 40]},
+   {"id": "drag_marks", "v": "a", "at": [35, 31]},
+   {"id": "papers", "v": "stack", "at": [128, 10]},
+   {"id": "papers", "v": "a", "at": [127, 13]},
+   {"id": "papers", "v": "b", "at": [125, 14]},
+   {"id": "candles", "v": "stubs", "at": [131, 12]},
+   {"id": "books", "v": "scattered", "at": [128, 15]},
+   {"id": "bones", "v": "scatter_a", "at": [115, 15]}
+  ]
+ },
+ "world_rect": [0, 0, 66, 50],
+ "floors": [{"id": "hast_cell", "rect": [110, 2, 28, 20], "kind": "cave", "name": {"ko": "판사의 독방", "en": "The Judge's Cell"}, "dark": true}],
+ "layers": [
+  {"type": "fill", "material": "stone", "floor": "ground_rock", "height": 9},
+  {
+   "type": "region",
+   "note_ko": "우물 바닥과 옥문 앞마당",
+   "points": [[4, 38], [6, 34], [11, 31], [17, 29], [49, 28], [49, 40], [43, 42], [34, 41], [24, 42], [17, 46], [9, 47], [4, 44]],
+   "height": 2,
+   "wobble": 0.6,
+   "material": "stone",
+   "floor": "floor_old",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "큰 배수로 바닥", "points": [[50, 1], [64, 1], [64, 43], [50, 43]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "cliff"},
+  {"type": "region", "note_ko": "옥사 터", "points": [[17, 3], [49, 3], [49, 29], [17, 29]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {
+   "type": "region",
+   "note_ko": "서쪽 벼랑 턱",
+   "points": [[12, 8], [15, 1], [36, 1], [36, 4], [18, 4], [17.5, 30], [12, 31]],
+   "height": 5,
+   "wobble": 0.2,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "옥사 자리", "points": [[18, 4], [48, 4], [48, 28], [18, 28]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "배수로 물길", "points": [[56, 1], [60, 1], [60, 43], [56, 43]], "height": 0, "wobble": 0, "material": "earth", "floor": "ground_mud", "edge": "cliff"},
+  {
+   "type": "river",
+   "note_ko": "큰 배수로 물",
+   "points": [[58, 42], [58, 1]],
+   "width": [3, 3],
+   "deep_width": 0,
+   "bank": "earth",
+   "bank_floor": "ground_mud",
+   "material": "earth",
+   "floor": "ground_mud",
+   "height": 0
+  },
+  {"type": "region", "note_ko": "배수로 다리 북", "points": [[55, 16], [61, 16], [61, 18], [55, 18]], "height": 2, "wobble": 0, "material": "wood", "floor": "floorboard", "edge": "none"},
+  {"type": "region", "note_ko": "배수로 다리 남", "points": [[55, 32], [61, 32], [61, 34], [55, 34]], "height": 2, "wobble": 0, "material": "wood", "floor": "floorboard", "edge": "none"},
+  {"type": "region", "note_ko": "마당 칸막이 바위", "points": [[49, 28], [50, 28], [50, 43], [49, 43]], "height": 9, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "region", "note_ko": "배수로 쪽문 터", "points": [[49, 34], [50, 34], [50, 35], [49, 35]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "수문 벽", "points": [[50, 7], [64, 7], [64, 8], [50, 8]], "height": 7, "wobble": 0, "material": "stone", "floor": "floor_old", "edge": "cliff"},
+  {"type": "region", "note_ko": "수문 터", "points": [[53, 7], [54, 7], [54, 8], [53, 8]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [65, 0], [65, 49], [0, 49], [0, 0]], "material": "stone"},
+  {"type": "flags", "note_ko": "옥에서는 긴 휴식을 못 한다", "points": [[0, 0], [260, 0], [260, 50], [0, 50]], "flags": ["no_camp"]},
+  {"type": "light", "note_ko": "물 없는 우물 위의 저녁빛", "points": [[6, 38], [11, 38], [11, 43], [6, 43]], "light": "dim"},
+  {"type": "light", "note_ko": "수문 밖 저녁빛", "points": [[50, 1], [64, 1], [64, 7], [50, 7]], "light": "dim"},
+  {
+   "type": "scatter",
+   "note_ko": "옥 바닥 찌꺼기",
+   "props": [["gravel", 4, "sparse"], ["rubble", 2, "small"], ["puddle", 3, "small"], ["puddle", 2, "medium"], ["bones", 1, "scatter_a"]],
+   "density": 0.05,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floorboard", "ground_mud"],
+   "points": [[1, 1], [64, 1], [64, 48], [1, 48]]
+  },
+  {"type": "flags", "note_ko": "[hast_cell] 층 구역 띠(본 지역 밖)", "points": [[66, 0], [140, 0], [140, 50], [66, 50]], "flags": ["wall"]},
+  {"type": "flags", "note_ko": "[hast_cell] 굴 자리", "points": [[110, 2], [138, 2], [138, 22], [110, 22]], "flags": ["wall"], "remove": true},
+  {"type": "region", "note_ko": "[hast_cell] 굴 바위 덩이", "points": [[110, 2], [138, 2], [138, 22], [110, 22]], "height": 6, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock"},
+  {"type": "flags", "note_ko": "[hast_cell] 굴 바위", "points": [[110, 2], [138, 2], [138, 22], [110, 22]], "flags": ["impassable", "blocks_sight"]},
+  {"type": "region", "note_ko": "[hast_cell] 굴 방", "points": [[112, 11], [118, 10], [119, 16], [112, 17]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_old"},
+  {"type": "flags", "note_ko": "[hast_cell] 굴 방", "points": [[112, 11], [118, 10], [119, 16], [112, 17]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "region", "note_ko": "[hast_cell] 굴 방", "points": [[118, 12], [123, 12], [123, 15], [118, 15]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_old"},
+  {"type": "flags", "note_ko": "[hast_cell] 굴 방", "points": [[118, 12], [123, 12], [123, 15], [118, 15]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "region", "note_ko": "[hast_cell] 굴 방", "points": [[123, 7], [134, 6], [135, 17], [123, 18]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_old"},
+  {"type": "flags", "note_ko": "[hast_cell] 굴 방", "points": [[123, 7], [134, 6], [135, 17], [123, 18]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "light", "note_ko": "[hast_cell] 굴 어둠", "points": [[110, 2], [138, 2], [138, 22], [110, 22]], "light": "dark"},
+  {"type": "region", "note_ko": "[hast_cell] 굴 단", "points": [[128, 7], [134, 7], [134, 12], [128, 12]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_old", "edge": "none"}
+ ],
+ "houses": [
+  {
+   "id": "gaol",
+   "note_ko": "옥사 — 1층 첫째 옥(감방 다섯·초소·큰 빗장), 2층 심문실·간수장 방·막사, 지하 증거 보관실(아홉 자물쇠)·물 감옥·마지막 문",
+   "at": [18, 4],
+   "base": 2,
+   "style": "keep",
+   "material": "stone",
+   "roof": {"type": "flat", "key": "slate", "rise": 0.2},
+   "storeys": [
+    {
+     "rows": [
+      "##############################",
+      "#....#....#....#....#....#...#",
+      "#....#....#....#....#....#...#",
+      "#....#....#....#....#....#..U#",
+      "#....#....#....#....#....#...#",
+      "##d####d####d####d####d####d##",
+      "#............................#",
+      "#............................#",
+      "#............................#",
+      "#............................#",
+      "#####d#########.....##########",
+      "#.............#.....#........#",
+      "#.............#.....#........#",
+      "#.............#.....#........#",
+      "#.............d.....d........#",
+      "#.............#.....#.......N#",
+      "#.............#.....#........#",
+      "#####d#########.....#####d####",
+      "#.............#.....#........#",
+      "#.............#.....#........#",
+      "#.............d.....#........#",
+      "#.............#.....#........#",
+      "#.............#.....#........#",
+      "################...###########"
+     ],
+     "level": 3,
+     "wall_h": 3.4,
+     "floor": "paver",
+     "name": {"ko": "첫째 옥", "en": "The First Gaol"},
+     "props": [
+      ["straw_pile", "a", 1, 1, "walk"],
+      ["water_bucket", "empty", 4, 1],
+      ["straw_pile", "b", 9, 1, "walk"],
+      ["water_bucket", "toppled", 6, 4, "walk"],
+      ["straw_scatter", "dung", 12, 3, "walk"],
+      ["bones", "scatter_a", 11, 4, "walk"],
+      ["straw_pile", "a", 19, 1, "walk"],
+      ["water_bucket", "empty", 16, 4],
+      ["straw_pile", "b", 24, 1, "walk"],
+      ["blanket", "folded", 22, 2, "walk"],
+      ["key_rack", "few", 3, 11],
+      ["desk", "cluttered", 7, 13],
+      ["chair", "s", 7, 12],
+      ["weapon_rack", "half", 12, 11],
+      ["barrel", "water", 1, 16],
+      ["bench", "base", 10, 16],
+      ["long_table", "empty", 4, 20],
+      ["bench", "base", 4, 21],
+      ["bench", "base", 4, 19],
+      ["barrel", "stack", 12, 22],
+      ["crate", "stack", 1, 22],
+      ["keg_rack", "empty", 10, 18],
+      ["crate", "stack", 22, 11],
+      ["crate", "broken", 23, 16],
+      ["barrel", "broken", 27, 12],
+      ["rope_coil", "stack", 21, 16],
+      ["shrine_altar", "plain", 24, 22],
+      ["pew", "short", 22, 19],
+      ["pew", "short", 26, 19],
+      ["statue_robed", "weeping", 27, 22],
+      ["puddle", "small", 8, 8, "walk"],
+      ["drag_marks", "a", 20, 8, "walk"],
+      ["mud_stain", "wet", 17, 20, "walk"],
+      ["cobweb", "corner_l", 26, 1, "walk"]
+     ],
+     "zones": [{"id": "guard_post", "rect": [1, 11, 13, 12]}, {"id": "first_gaol", "rect": [1, 1, 28, 9]}, {"id": "gate_hall", "rect": [15, 10, 5, 14]}, {"id": "gaol_store", "rect": [21, 11, 8, 12]}],
+     "light_sources": [
+      {"id": "lamp_corr_w", "cell": [5, 6], "bright": 2, "dim": 4},
+      {"id": "lamp_corr_e", "cell": [24, 6], "bright": 2, "dim": 4},
+      {"id": "lamp_hall", "cell": [15, 17], "bright": 2, "dim": 4},
+      {"id": "lamp_post", "cell": [12, 14], "bright": 2, "dim": 4},
+      {"id": "lamp_mess", "cell": [7, 18], "bright": 2, "dim": 3},
+      {"id": "votive_gaol", "cell": [21, 22], "bright": 1, "dim": 2}
+     ],
+     "objects": [
+      {
+       "id": "cell_havel",
+       "cell": [2, 5],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 15, "key": "lg_cell_keys", "locked": true}
+      },
+      {
+       "id": "cell_siena",
+       "cell": [7, 5],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 15, "key": "lg_cell_keys", "locked": true}
+      },
+      {
+       "id": "cell_empty",
+       "cell": [12, 5],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 10, "key": "lg_cell_keys", "locked": true}
+      },
+      {
+       "id": "cell_pavel",
+       "cell": [17, 5],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 15, "key": "lg_cell_keys", "locked": true}
+      },
+      {
+       "id": "cell_miro",
+       "cell": [22, 5],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 15, "key": "lg_cell_keys", "locked": true}
+      },
+      {
+       "id": "post_door",
+       "cell": [14, 14],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.wood_unlocked",
+       "door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_unlocked"}
+      },
+      {
+       "id": "store_door",
+       "cell": [20, 14],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 15, "key": "lg_cell_keys", "locked": true}
+      },
+      {
+       "id": "snuff_lamp_corr_w",
+       "cell": [5, 6],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "torch_stand.lit",
+       "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_corr_w", "do": "off"}], "once": true}
+      },
+      {
+       "id": "snuff_lamp_corr_e",
+       "cell": [24, 6],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "torch_stand.lit",
+       "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_corr_e", "do": "off"}], "once": true}
+      },
+      {
+       "id": "snuff_lamp_hall",
+       "cell": [15, 17],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "torch_stand.lit",
+       "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_hall", "do": "off"}], "once": true}
+      },
+      {
+       "id": "snuff_lamp_post",
+       "cell": [12, 14],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "torch_stand.lit",
+       "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_post", "do": "off"}], "once": true}
+      },
+      {
+       "id": "snuff_lamp_mess",
+       "cell": [7, 18],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "torch_stand.lit",
+       "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_mess", "do": "off"}], "once": true}
+      },
+      {
+       "id": "shackle_havel",
+       "cell": [4, 3],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": false,
+       "art": "ironware_heap.chains",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "족쇄 풀어 주기", "en": "Unfasten the shackles"},
+        "art_off": "ironware_heap.chains",
+        "art_on": "chained_lock.broken",
+        "links": [
+         {"flag": "lg_free_havel", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
+         {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
+         {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
+        ],
+        "requires": ["lg_met_havel"],
+        "once": true
+       }
+      },
+      {
+       "id": "shackle_siena",
+       "cell": [9, 3],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": false,
+       "art": "ironware_heap.chains",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "족쇄 풀어 주기", "en": "Unfasten the shackles"},
+        "art_off": "ironware_heap.chains",
+        "art_on": "chained_lock.broken",
+        "links": [
+         {"flag": "lg_free_siena", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
+         {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
+         {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
+        ],
+        "requires": ["lg_met_siena", "!lg_riot"],
+        "once": true
+       }
+      },
+      {
+       "id": "shackle_pavel",
+       "cell": [19, 3],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": false,
+       "art": "ironware_heap.chains",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "족쇄 풀어 주기", "en": "Unfasten the shackles"},
+        "art_off": "ironware_heap.chains",
+        "art_on": "chained_lock.broken",
+        "links": [
+         {"flag": "lg_free_pavel", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
+         {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
+         {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
+        ],
+        "requires": ["lg_met_pavel", "!lg_riot"],
+        "once": true
+       }
+      },
+      {
+       "id": "shackle_miro",
+       "cell": [21, 4],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": false,
+       "art": "ironware_heap.chains",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "족쇄 풀어 주기", "en": "Unfasten the shackles"},
+        "art_off": "ironware_heap.chains",
+        "art_on": "chained_lock.broken",
+        "links": [
+         {"flag": "lg_free_miro", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
+         {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
+         {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
+        ],
+        "requires": ["lg_met_miro"],
+        "once": true
+       }
+      },
+      {"id": "key_board", "cell": [4, 11], "material": "wood", "hp": 10, "ac": 13, "blocks_movement": true, "art": "key_rack.full", "loot": {"lg_cell_keys": 1}},
+      {
+       "id": "master_bar",
+       "cell": [1, 12],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "winch.idle",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "큰 빗장 감기 — 감방 문이 한꺼번에 열린다", "en": "Wind back the master bar — every cell opens at once"},
+        "art_off": "winch.idle",
+        "art_on": "winch.turned2",
+        "links": [
+         {"door": [20, 9], "do": "open"},
+         {"door": [25, 9], "do": "open"},
+         {"door": [35, 9], "do": "open"},
+         {"door": [40, 9], "do": "open"},
+         {"flag": "lg_riot", "do": "on", "note": {"ko": "쇠문이 한꺼번에 열린다. 복도가 고함으로 찬다", "en": "The iron doors swing wide together, and the corridor fills with shouting"}}
+        ],
+        "once": true
+       }
+      },
+      {
+       "cell": [28, 18],
+       "id": "store_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"gold": 90, "potion_of_greater_healing": 1, "holy_water": 2}
+      },
+      {"cell": [2, 18], "id": "mess_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 3, "gold": 14}},
+      {"cell": [22, 13], "id": "store_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "oil_flask": 2}}
+     ],
+     "examines": [
+      {
+       "id": "gaol_register",
+       "cell": [8, 13],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 12,
+       "name": {"ko": "죄수 명부", "en": "The Prisoners' Register"},
+       "success": {
+        "text": {
+         "ko": "이름 옆마다 죄목이 적혀 있다. 하벨, 문을 닫으라는 명을 거스름. 시에나, 금지된 노래. 파벨, 저녁이 길다고 말함. 미로, 편지를 나름. 도르나, 판결문을 베낌(이 층 위). 베라, 등불을 껐음(이 층 아래). 파벨의 줄에만 잉크 색이 다르다. 나중에 써 넣은 이름이다.",
+         "en": "A crime stands beside every name. Havel: refused an order to shut a gate. Siena: a forbidden song. Pavel: said the evening was long. Miro: carried letters. Dorna: copied a verdict (floor above). Vera: put out a lamp (floor below). Only Pavel's line is in a different ink. Someone added that name later."
+        },
+        "unlock": ["lg_register", "lg_pavel_ink"]
+       },
+       "fail": {
+        "text": {"ko": "이름 옆마다 죄목이 적혀 있다. 하벨, 시에나, 파벨, 미로. 위층에 도르나. 아래층에 베라. 여섯이다.", "en": "A crime stands beside every name. Havel, Siena, Pavel, Miro. Dorna on the floor above, Vera below. Six in all."},
+        "unlock": ["lg_register"]
+       }
+      },
+      {
+       "id": "cell_tally",
+       "cell": [13, 1],
+       "ability": "wis",
+       "skill": "insight",
+       "dc": 13,
+       "name": {"ko": "빈 감방의 벽", "en": "The Empty Cell's Wall"},
+       "success": {
+        "text": {
+         "ko": "날을 세는 금이 벽을 채웠다. 스무 개째에서 멈췄다. 십오 년이 지났는데 스무 밤이다. 햇빛이 한 번도 든 적 없는 곳이라 저녁도 반만 들어왔다. 여기 갇힌 사람들은 멈춘 것이 아니라 느려졌다. 벽 밑의 돌 하나는 새로 끼운 것이다.",
+         "en": "Marks for the days cover the wall, and stop at twenty. Fifteen years have passed, and here it has been twenty nights. No sun ever reached this place, so the evening only half came in. The people here didn't stop. They slowed. One stone at the foot of the wall was set back not long ago."
+        },
+        "unlock": ["lg_slow_time"]
+       },
+       "fail": {"text": {"ko": "날을 세는 금이 벽에 스무 개 있다. 십오 년이 지났는데 스무 밤이다.", "en": "There are twenty marks on the wall. Fifteen years outside, twenty nights in here."}, "unlock": ["lg_slow_time"]}
+      }
+     ],
+     "flags": [{"rect": [0, 0, 30, 24], "flags": ["no_camp"]}]
+    },
+    {
+     "rows": [
+      "##############################",
+      "#..........#............#....#",
+      "#..........#............#....#",
+      "#..........#............#...N#",
+      "#..........#............#....#",
+      "#..........#............#....#",
+      "#..........#............#....#",
+      "#..........#............#....#",
+      "#..........#............#....#",
+      "#####d############d########d##",
+      "#............................#",
+      "#............................#",
+      "#............................#",
+      "#............................#",
+      "######d##########d############",
+      "#............#...............#",
+      "#............#...............#",
+      "#............#...............#",
+      "#............#...............#",
+      "#............#...............#",
+      "#............#...............#",
+      "#............#...............#",
+      "#............#...............#",
+      "##############################"
+     ],
+     "level": 3,
+     "wall_h": 3.4,
+     "floor": "floorboard",
+     "name": {"ko": "심문실과 간수장의 방", "en": "The Question Room and the Warden's Office"},
+     "props": [
+      ["brazier", "embers", 8, 2],
+      ["chair", "s", 3, 4],
+      ["desk", "broken", 6, 6],
+      ["bones", "crossed", 9, 7, "walk"],
+      ["water_bucket", "full", 2, 6],
+      ["ironware_heap", "chains", 1, 1],
+      ["desk", "cluttered", 18, 3],
+      ["armchair", "s", 18, 2],
+      ["bookshelf_tall", "full", 13, 1],
+      ["bookshelf_tall", "half", 14, 1],
+      ["cabinet", "closed", 22, 1],
+      ["lantern", "broken", 21, 7, "walk"],
+      ["papers", "stack", 16, 6, "walk"],
+      ["bunk_bed", "made", 2, 16],
+      ["bunk_bed", "messy", 5, 16],
+      ["bunk_bed", "made", 8, 16],
+      ["bunk_bed", "made", 2, 20],
+      ["bunk_bed", "messy", 5, 20],
+      ["weapon_rack", "full", 11, 22],
+      ["bookshelf", "empty", 14, 15],
+      ["bookshelf", "broken", 15, 15],
+      ["bookshelf", "half", 24, 15],
+      ["bookshelf", "empty", 25, 15],
+      ["long_table", "empty", 20, 18],
+      ["bench", "base", 20, 20],
+      ["papers", "b", 23, 19, "walk"],
+      ["statue", "headless", 15, 18],
+      ["books", "scattered", 26, 18, "walk"],
+      ["bench", "base", 16, 21],
+      ["crate", "stack", 27, 16],
+      ["barrel", "intact", 27, 21],
+      ["banner_hanging", "torn", 20, 15, "walk"],
+      ["papers", "a", 20, 11, "walk"],
+      ["cobweb", "corner_r", 28, 10, "walk"]
+     ],
+     "zones": [{"id": "question_room", "rect": [1, 1, 10, 8]}, {"id": "warden_office", "rect": [12, 1, 12, 8]}, {"id": "gaol_upper", "rect": [1, 10, 28, 13]}, {"id": "gaol_upper", "rect": [25, 1, 4, 8]}],
+     "light_sources": [
+      {"id": "ember_question", "cell": [8, 2], "bright": 1, "dim": 3},
+      {"id": "lamp_office", "cell": [20, 3], "bright": 3, "dim": 4},
+      {"id": "lamp_upper", "cell": [14, 10], "bright": 2, "dim": 4},
+      {"id": "lamp_barrack", "cell": [9, 19], "bright": 1, "dim": 3}
+     ],
+     "objects": [
+      {
+       "id": "snuff_lamp_upper",
+       "cell": [14, 10],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "torch_stand.lit",
+       "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_upper", "do": "off"}], "once": true}
+      },
+      {
+       "id": "snuff_lamp_barrack",
+       "cell": [9, 19],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "torch_stand.lit",
+       "lever": {"on": false, "verb": {"ko": "불 끄기", "en": "Put out the light"}, "art_off": "torch_stand.lit", "art_on": "torch_stand.unlit", "links": [{"light": "lamp_barrack", "do": "off"}], "once": true}
+      },
+      {
+       "id": "question_door",
+       "cell": [5, 9],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 15, "key": "lg_cell_keys", "locked": true}
+      },
+      {
+       "id": "office_door",
+       "cell": [18, 9],
+       "material": "metal",
+       "hp": 45,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "locked_door.wood_unlocked",
+       "door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_unlocked"}
+      },
+      {
+       "id": "shackle_dorna",
+       "cell": [4, 5],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": false,
+       "art": "ironware_heap.chains",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "족쇄 풀어 주기", "en": "Unfasten the shackles"},
+        "art_off": "ironware_heap.chains",
+        "art_on": "chained_lock.broken",
+        "links": [
+         {"flag": "lg_free_dorna", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
+         {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
+         {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
+        ],
+        "requires": ["lg_met_dorna"],
+        "once": true
+       }
+      },
+      {
+       "cell": [13, 7],
+       "id": "warden_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 20, "key": "", "locked": true},
+       "loot": {"gold": 160, "potion_of_superior_healing": 1, "lantern_glass": 1}
+      },
+      {"cell": [12, 16], "id": "barrack_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_healing": 2, "gold": 26}}
+     ],
+     "examines": [
+      {
+       "id": "ash_brazier",
+       "cell": [8, 3],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 12,
+       "name": {"ko": "심문실 화로", "en": "The Question Room Brazier"},
+       "success": {
+        "text": {
+         "ko": "재 속에 종이가 반쪽 남았다. 태우려다 그만둔 것이다. 불에 넣은 손이 도로 꺼냈다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼다. 뒷면에 엄지 자국이 있다. 간수장의 장갑 자국이다.",
+         "en": "Half a page survives in the ash. Someone began to burn it and stopped. The hand that put it in the fire took it out again. \"...a king may not call his people's endings a tax. This court therefore\" and there it is torn. On the back is a thumbprint from a gaoler's glove."
+        },
+        "unlock": ["lg_half"]
+       },
+       "fail": {
+        "text": {
+         "ko": "재 속에 종이가 반쪽 남았다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼다.",
+         "en": "Half a page survives in the ash. \"...a king may not call his people's endings a tax. This court therefore\" and there it is torn."
+        },
+        "unlock": ["lg_half"]
+       }
+      },
+      {
+       "id": "warden_desk",
+       "cell": [17, 3],
+       "ability": "dex",
+       "skill": "sleight_of_hand",
+       "dc": 15,
+       "name": {"ko": "간수장의 서랍", "en": "The Warden's Drawer"},
+       "success": {
+        "text": {
+         "ko": "소리 없이 서랍이 열린다. 작은 열쇠가 하나 있다. 꼬리표에 「아홉 가운데 일곱째」라고 적혀 있다. 그 밑에 왕의 명령서가 접혀 있다. 「판사는 살려 두어라. 죽이면 그 말이 옳은 것이 된다.」",
+         "en": "The drawer slides open without a sound. Inside is a small key, tagged \"Seventh of nine.\" Beneath it lies a folded order from the king: \"Keep the judge alive. A dead judge is a judge proven right.\""
+        },
+        "unlock": ["lg_key_seven", "lg_royal_order"]
+       },
+       "fail": {
+        "text": {
+         "ko": "서랍이 삐걱거린다. 손에 잡히는 대로 접힌 종이만 꺼냈다. 왕의 명령서다. 「판사는 살려 두어라.」 열쇠 꼬리표가 안쪽에서 짤랑거렸다.",
+         "en": "The drawer creaks, and you take only what your hand lands on: a folded order from the king. \"Keep the judge alive.\" Somewhere at the back, a key tag clinks."
+        },
+        "unlock": ["lg_royal_order"]
+       }
+      }
+     ],
+     "flags": [{"rect": [0, 0, 30, 24], "flags": ["no_camp"]}]
+    }
+   ],
+   "cellar": {
+    "rows": [
+     "##############################",
+     "#222222222#222222222222222222#",
+     "#222222222#222222222222222222#",
+     "#222222222d222222222222222222#",
+     "#222222222#222222222222222222#",
+     "#222222222#222222222222222222#",
+     "#222122222#222222222222222222#",
+     "#####################d########",
+     "#2221222222222222222222222222#",
+     "#2222222222222222222222222222#",
+     "#22222...............22222222#",
+     "#22222...............22222222#",
+     "#22222...............12222222#",
+     "#22222...............12222222#",
+     "#22222...............22222222#",
+     "#22222...............2222222U#",
+     "#22222...............22222222#",
+     "#2222222222222222222222222222#",
+     "###d####################d#####",
+     "#22222#2222222222222222222222#",
+     "#22222#2222222222222222222222#",
+     "#22222#2222222222222222222222#",
+     "#22222#2222222222222222222222#",
+     "##############################"
+    ],
+    "level": 3,
+    "wall_h": 3.4,
+    "floor": "paver",
+    "name": {"ko": "물 감옥", "en": "The Water Gaol"},
+    "props": [
+     ["chest", "empty", 2, 5],
+     ["crate", "stack", 8, 6],
+     ["bookshelf_tall", "half", 6, 1],
+     ["statue", "ruined", 8, 1],
+     ["papers", "b", 4, 4, "walk"],
+     ["display_cabinet", "broken", 1, 3],
+     ["bookshelf_tall", "empty", 12, 1],
+     ["bookshelf_tall", "half", 13, 1],
+     ["desk", "intact", 25, 2],
+     ["papers", "stack", 24, 4, "walk"],
+     ["bars", "panel", 9, 12],
+     ["bars", "rusty", 10, 12],
+     ["bars", "bent", 9, 15],
+     ["skeleton_chained", "base", 13, 11],
+     ["puddle", "large", 12, 14, "walk"],
+     ["puddle", "murky", 17, 12, "walk"],
+     ["bones", "ribcage", 18, 14, "walk"],
+     ["drain_grate", "clogged", 15, 13, "walk"],
+     ["barrel", "broken", 23, 9],
+     ["water_bucket", "toppled", 26, 12, "walk"],
+     ["straw_pile", "a", 1, 21, "walk"],
+     ["bones", "scatter_b", 5, 19, "walk"],
+     ["crate", "broken", 12, 21],
+     ["barrel", "toppled", 17, 20, "walk"],
+     ["rubble", "small", 22, 19, "walk"],
+     ["rubble", "large_b", 9, 19]
+    ],
+    "heights": {"U": 2, "d": 2},
+    "zones": [
+     {"id": "evidence_vault", "rect": [1, 1, 9, 6]},
+     {"id": "nine_locks", "rect": [11, 1, 18, 6]},
+     {"id": "water_gaol", "rect": [1, 8, 28, 10]},
+     {"id": "last_cell", "rect": [1, 19, 5, 4]},
+     {"id": "deep_passage", "rect": [7, 19, 22, 4]}
+    ],
+    "light_sources": [
+     {"id": "lamp_nine", "cell": [20, 1], "bright": 2, "dim": 4},
+     {"id": "lamp_vault", "cell": [5, 1], "bright": 1, "dim": 3},
+     {"id": "water_glim", "cell": [13, 13], "bright": 1, "dim": 4},
+     {"id": "lamp_landing", "cell": [27, 17], "bright": 1, "dim": 3},
+     {"id": "deep_glim", "cell": [16, 22], "bright": 1, "dim": 3},
+     {"id": "lamp_last", "cell": [2, 22], "bright": 1, "dim": 2}
+    ],
+    "objects": [
+     {
+      "id": "vault_door",
+      "cell": [10, 3],
+      "material": "metal",
+      "hp": 45,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "locked_door.iron_barred",
+      "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+      "lock": {"dc": 25, "key": "", "locked": true}
+     },
+     {
+      "id": "last_door",
+      "cell": [3, 18],
+      "material": "metal",
+      "hp": 45,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "locked_door.iron_unbarred",
+      "door": {"open": false, "art_closed": "locked_door.iron_unbarred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_unbarred"}
+     },
+     {
+      "id": "deep_door",
+      "cell": [24, 18],
+      "material": "metal",
+      "hp": 45,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "locked_door.iron_barred",
+      "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+      "lock": {"dc": 15, "key": "lg_cell_keys", "locked": true}
+     },
+     {
+      "id": "nine_1",
+      "cell": [13, 6],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "once": true,
+       "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 14}
+      }
+     },
+     {
+      "id": "nine_2",
+      "cell": [15, 6],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "once": true,
+       "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 17}
+      }
+     },
+     {
+      "id": "nine_3",
+      "cell": [17, 6],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "once": true,
+       "check": {"ability": "str", "skill": "athletics", "dc": 16}
+      }
+     },
+     {
+      "id": "nine_4",
+      "cell": [19, 6],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "once": true,
+       "check": {"ability": "int", "skill": "arcana", "dc": 15}
+      }
+     },
+     {
+      "id": "nine_5",
+      "cell": [23, 6],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "once": true,
+       "check": {"ability": "int", "skill": "history", "dc": 14}
+      }
+     },
+     {
+      "id": "nine_6",
+      "cell": [25, 6],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "once": true,
+       "check": {"ability": "wis", "skill": "perception", "dc": 15}
+      }
+     },
+     {
+      "id": "nine_7",
+      "cell": [15, 1],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "requires": ["lg_key_seven"],
+       "once": true
+      }
+     },
+     {
+      "id": "nine_8",
+      "cell": [18, 1],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "requires": ["lg_wax_mold"],
+       "once": true
+      }
+     },
+     {
+      "id": "nine_9",
+      "cell": [22, 1],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "자물쇠 풀기", "en": "Work the lock"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [{"count": "lg_nine", "need": 9, "flag": "lg_vault_open"}],
+       "requires": ["lg_taul_wire"],
+       "once": true
+      }
+     },
+     {
+      "cell": [3, 1],
+      "id": "royal_seizures",
+      "material": "wood",
+      "hp": 12,
+      "ac": 15,
+      "blocks_movement": true,
+      "art": "chest.locked",
+      "art_open": "chest.open",
+      "lock": {"dc": 0, "key": "", "locked": true},
+      "loot": {"day_counter": 1, "gold": 240, "potion_of_superior_healing": 1}
+     },
+     {
+      "id": "water_valve",
+      "cell": [4, 9],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "valve_wheel.idle",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "물 빼기 — 물 밑의 것들도 드러난다", "en": "Drain the cells — and whatever is lying in them"},
+       "art_off": "valve_wheel.idle",
+       "art_on": "valve_wheel.turned",
+       "links": [{"flag": "lg_water_dry", "do": "on", "note": {"ko": "검은 물이 돌아 내려간다. 바닥에서 여럿이 일어선다", "en": "Black water spins away. On the floor beneath it, several shapes stand up"}}],
+       "once": true
+      }
+     },
+     {
+      "id": "shackle_vera",
+      "cell": [8, 13],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": false,
+      "art": "ironware_heap.chains",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "족쇄 풀어 주기", "en": "Unfasten the shackles"},
+       "art_off": "ironware_heap.chains",
+       "art_on": "chained_lock.broken",
+       "links": [
+        {"flag": "lg_free_vera", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+        {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
+        {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
+        {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
+       ],
+       "requires": ["lg_met_vera"],
+       "once": true
+      }
+     },
+     {"cell": [27, 22], "id": "deep_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "potion_of_greater_healing": 1}}
+    ],
+    "secrets": [{"id": "vault_backdoor", "cell": [4, 7], "dc_find": 17, "door": true}],
+    "examines": [
+     {
+      "id": "seal_press",
+      "cell": [2, 3],
+      "ability": "int",
+      "skill": "investigation",
+      "dc": 12,
+      "name": {"ko": "압수품 선반", "en": "The Shelf of Seizures"},
+      "success": {
+       "text": {
+        "ko": "왕이 빼앗은 물건에 꼬리표가 달려 있다. 아이의 해시계. 종 없는 종틀. 새벽을 그린 그림. 맨 끝에 법정의 인장이 있다. 「하스트 판사. 돌려주지 말 것.」 아직 인주가 묻어 있다.",
+        "en": "Everything the king took has a tag. A child's sundial. A bell frame with no bell. A painting of dawn. At the end is the seal of a court: \"Judge Hast. Not to be returned.\" There is still wax on it."
+       },
+       "unlock": ["lg_seal"]
+      },
+      "fail": {
+       "text": {"ko": "왕이 빼앗은 물건에 꼬리표가 달려 있다. 맨 끝에 법정의 인장이 있다. 「하스트 판사. 돌려주지 말 것.」", "en": "Everything the king took has a tag. At the end is the seal of a court: \"Judge Hast. Not to be returned.\""},
+       "unlock": ["lg_seal"]
+      }
+     },
+     {
+      "id": "last_door_words",
+      "cell": [4, 17],
+      "ability": "wis",
+      "skill": "insight",
+      "dc": 13,
+      "name": {"ko": "문에 새긴 글", "en": "Words Cut into a Door"},
+      "success": {
+       "text": {
+        "ko": "「열지 마시오.」 안쪽에서 새긴 글이다. 글자가 문을 뚫고 나왔다. 문에는 자물쇠가 없다. 십오 년 동안 잠긴 적이 없는 문이다. 안에 있는 사람이 나오지 않았을 뿐이다.",
+        "en": "\"Do not open.\" The words were cut from the inside, so deep that they came through. There is no lock on this door. In fifteen years it was never locked. Whoever is inside simply never came out."
+       },
+       "unlock": ["lg_last_words"]
+      },
+      "fail": {"text": {"ko": "「열지 마시오.」 안쪽에서 새긴 글이다. 글자가 문을 뚫고 나왔다.", "en": "\"Do not open.\" The words were cut from the inside, so deep that they came through."}, "unlock": ["lg_last_words"]}
+     }
+    ],
+    "flags": [{"rect": [0, 0, 30, 24], "flags": ["no_camp"]}]
+   }
+  }
+ ],
+ "source": "original"
+}

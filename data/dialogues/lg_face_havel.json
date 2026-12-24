@@ -1,0 +1,12 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_face_havel",
+ "note_ko": "광장의 얼굴 — 풀어 준 사람만 선다.",
+ "speaker": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"},
+ "attitude": "friendly",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "하벨이 분수에 등을 기대고 광장의 문들을 하나씩 본다. 「전부 열려 있군. 닫힌 게 하나 남았고.」 그의 눈이 해시계탑에 멎는다. 「딸을 찾았소. 빵을 굽더군. 나보다 주름이 많아. 나를 보고 웃었소.」", "en": "Havel leans against the fountain and studies the gates around the square. \"All open. Only one left shut.\" The gaze stops at the Gnomon. \"I found my daughter. She bakes. She has more lines than I do. She laughed when she saw me.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

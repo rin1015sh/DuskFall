@@ -1,0 +1,13 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lm_guard",
+ "speaker": {"ko": "모래시계 조합 경비", "en": "Hourglass Guard"},
+ "attitude": "indifferent",
+ "start": "a",
+ "starts": [{"requires": ["lm_share"], "node": "p"}],
+ "nodes": [
+  {"id": "a", "text": {"ko": "「등 밑으로 다니십시오. 등 밖에서 쓰러지면 저희 책임이 아닙니다.」 경비의 허리춤에 작은 모래 주머니가 달려 있다. 품삯이다.", "en": "\"Stay under the lamps. If you drop outside them, that's no concern of ours.\" A small pouch of sand hangs at the guard's belt. Wages."}, "options": [{"text": {"ko": "지나간다.", "en": "Move on."}, "effects": [{"type": "end"}]}]},
+  {"id": "p", "text": {"ko": "경비가 인장을 보고 발을 모은다. 「지분 가진 분이시군요. 편히 다니십시오.」", "en": "The guard sees the seal and stands straighter. \"A partner. Go where you please.\""}, "options": [{"text": {"ko": "지나간다.", "en": "Move on."}, "effects": [{"type": "end"}]}]}
+ ],
+ "source": "original"
+}

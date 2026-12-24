@@ -1,0 +1,15 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lm_vello",
+ "note_ko": "회관 창구. 위아래층 통행패(lm_hall_pass)를 말로 얻는 길 — 금고 '말' 갈래.",
+ "speaker": {"ko": "저울지기 벨로", "en": "Vello, the Weigher"},
+ "attitude": "indifferent",
+ "start": "greet",
+ "nodes": [
+  {"id": "greet", "text": {"ko": "「다음 분. 한 시간은 은화 여덟, 하루는 금화 스물. 만지지 마시고, 숨은 옆으로 쉬세요. 저울이 흔들려요.」", "en": "\"Next. An hour is eight silver, a day is twenty gold. Don't touch, and breathe to the side. It sways the scale.\""}, "options": [{"text": {"ko": "(기만) 「왕도에서 온 저울 검사관입니다. 위아래층을 봐야겠군요.」", "en": "(Deception) \"Inspector of weights, from the capital. I need to see upstairs and down.\""}, "requires": ["!lm_hall_pass"], "check": {"ability": "cha", "skill": "deception", "dc": 14}, "success": "pass", "fail": "nopass"}, {"text": {"ko": "(설득) 「당신 추가 가벼운 걸 알고 있습니다. 조용히 보고만 나오지요.」", "en": "(Persuasion) \"Your weights run light, and we both know it. I'll look around and say nothing.\""}, "requires": ["!lm_hall_pass"], "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "pass", "fail": "nopass"}, {"text": {"ko": "「위층에는 뭐가 있습니까?」", "en": "\"What's upstairs?\""}, "goto": "up"}, {"text": {"ko": "「다음에요.」", "en": "\"Another time.\""}, "effects": [{"type": "end"}]}]},
+  {"id": "up", "text": {"ko": "「문서고요. 아래는 금고. 조합 사람만 다녀요. 금고는 모래시계 셋을 차례대로 뒤집어야 열리는데, 차례는 위층 벽에 떡하니 걸려 있죠. 조합장님 신조라나. 아무도 안 읽어요.」 벨로가 입을 다문다. 「…방금 건 못 들은 걸로 해 주세요.」", "en": "\"The archive. Below is the vault. Guild folk only. You turn three hourglasses in order to open it, and the order hangs framed on the wall upstairs, plain as day. The guildmaster's creed. Nobody reads it.\" Vello stops. \"...You didn't hear that.\""}, "options": [{"text": {"ko": "「못 들었습니다.」", "en": "\"Hear what?\""}, "effects": [{"type": "set_flag", "flag": "lm_heist_known"}, {"type": "end"}]}]},
+  {"id": "pass", "text": {"ko": "벨로가 추를 소매로 가리고 통행패를 민다. 「저는 점심 먹으러 간 겁니다. 이 땅에는 점심밖에 없으니까, 오래 걸려요.」", "en": "Vello covers the weights with a sleeve and slides a pass across. \"I've gone to lunch. It's always lunchtime in this land, so I'll be a while.\""}, "options": [{"text": {"ko": "통행패를 챙긴다.", "en": "Take the pass."}, "effects": [{"type": "set_flag", "flag": "lm_hall_pass"}, {"type": "xp", "add": 30}, {"type": "end"}]}]},
+  {"id": "nopass", "text": {"ko": "「검사관은 지난 열다섯 해 동안 한 번도 안 왔어요. 앞으로도 안 올 거고요. 다음 분.」", "en": "\"No inspector has come in fifteen years. None will. Next.\""}, "end": true}
+ ],
+ "source": "original"
+}

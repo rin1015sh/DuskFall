@@ -557,7 +557,9 @@
   {"type": "flags", "note_ko": "[밀바다] 굴 입구 치움", "points": [[20, 103], [23, 103], [23, 106], [20, 106]], "flags": ["impassable"], "remove": true},
   {"type": "flags", "note_ko": "[밀바다] 굴 입구 치움", "points": [[123, 46], [126, 46], [126, 49], [123, 49]], "flags": ["impassable"], "remove": true},
   {"type": "path", "note_ko": "[옛 굴 길] 북서 숲길", "points": [[22, 33], [16, 30], [12, 24], [7, 19], [3, 17]], "width": 2, "material": "earth", "floor": "ground_hardpan", "surface": ""},
-  {"type": "path", "note_ko": "[별배 길] 북동 골짜기길", "points": [[107, 24], [107, 16], [108, 8], [108, 1]], "width": 2, "material": "earth", "floor": "ground_hardpan", "surface": ""}
+  {"type": "path", "note_ko": "[별배 길] 북동 골짜기길", "points": [[107, 24], [107, 16], [108, 8], [108, 1]], "width": 2, "material": "earth", "floor": "ground_hardpan", "surface": ""},
+  {"type": "path", "note_ko": "[하루장터 길] 고요골 서쪽 샛길", "points": [[61, 97], [56.5, 103], [52, 112], [50, 124], [51, 132], [51.5, 139.5]], "width": 2.4, "material": "earth", "floor": "floor_dirt", "surface": ""},
+  {"type": "flags", "note_ko": "[하루장터 길] 남쪽 테두리(길이 지운 자리)", "points": [[50, 139], [54, 139], [54, 140], [50, 140]], "flags": ["impassable"]}
  ],
  "spawns": [
   {"id": "garden_entry", "cell": [154, 95]},
@@ -1001,7 +1003,8 @@
   {"id": "gate_entry", "cell": [154, 132]},
   {"id": "greyear_warren_entry", "cell": [6, 18]},
   {"id": "yuni_mill", "cell": [41, 110], "monster": "commoner", "team": "neutral", "faction": "mill", "facing": [0, 1], "dialogue": "nh_yuni_mill", "name": {"ko": "치유사 유니", "en": "Yuni the Healer"}, "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["shawl"], "accent": "#8a9a8a", "accent2": "#a8742a"}, "when": ["nh_yuni_free"]},
-  {"id": "starwreck_entry", "cell": [108, 4]}
+  {"id": "starwreck_entry", "cell": [108, 4]},
+  {"id": "lent_market_entry", "cell": [51, 135]}
  ],
  "waypoints": [
   {"id": "border_inside", "cell": [10, 72], "name": {"ko": "경계 안쪽", "en": "Inside the Border"}},
@@ -1014,7 +1017,8 @@
   {"id": "royal_road_start", "cell": [104, 74], "name": {"ko": "왕도 초입", "en": "Royal Road"}},
   {"id": "calledan_hill", "cell": [151, 74], "name": {"ko": "점등인의 언덕", "en": "The Lamplighter's Hill"}},
   {"id": "warren_path", "cell": [13, 26], "name": {"ko": "옛 굴 가는 숲길", "en": "The Warren Path"}},
-  {"id": "starwreck_path", "cell": [107, 14], "name": {"ko": "별배 가는 골짜기길", "en": "The Starwreck Path"}}
+  {"id": "starwreck_path", "cell": [107, 14], "name": {"ko": "별배 가는 골짜기길", "en": "The Starwreck Path"}},
+  {"id": "lent_market_path", "cell": [51, 128], "name": {"ko": "하루장터 가는 길", "en": "The Lent Market Path"}}
  ],
  "flag_effects": [{"flag": "dream3_seen", "effects": [{"type": "mark", "cell": [156, 95], "text": {"ko": "꽃잎이 떠 있는 곳", "en": "Where the petals hang"}}]}],
  "transitions": [
@@ -1039,7 +1043,10 @@
   {"cell": [3, 18], "to": "greyear_warren", "spawn": "fields_entry", "name": {"ko": "회색귀 옛 굴로", "en": "To the Old Greyear Warren"}},
   {"cell": [107, 1], "to": "starwreck", "spawn": "fields_entry", "name": {"ko": "별배 무덤으로", "en": "To the Starwreck"}},
   {"cell": [108, 1], "to": "starwreck", "spawn": "fields_entry", "name": {"ko": "별배 무덤으로", "en": "To the Starwreck"}},
-  {"cell": [109, 1], "to": "starwreck", "spawn": "fields_entry", "name": {"ko": "별배 무덤으로", "en": "To the Starwreck"}}
+  {"cell": [109, 1], "to": "starwreck", "spawn": "fields_entry", "name": {"ko": "별배 무덤으로", "en": "To the Starwreck"}},
+  {"cell": [50, 138], "to": "lent_market", "spawn": "amber_entry", "name": {"ko": "하루장터로", "en": "To the Lent Market"}},
+  {"cell": [51, 138], "to": "lent_market", "spawn": "amber_entry", "name": {"ko": "하루장터로", "en": "To the Lent Market"}},
+  {"cell": [52, 138], "to": "lent_market", "spawn": "amber_entry", "name": {"ko": "하루장터로", "en": "To the Lent Market"}}
  ],
  "source": "original",
  "houses": [
@@ -2693,7 +2700,8 @@
    "fail": {"text": {"ko": "바람이 밀밭을 눕히던 그대로 굳었다.", "en": "The wind was laying the wheat flat, and it set that way."}}
   },
   {"id": "small_prints", "cell": [15, 28], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "작은 발자국", "en": "Small Footprints"}, "success": {"text": {"ko": "고블린 발자국이다. 나온 자국뿐이다. 열다섯 해 전 것이 굳은 흙에 그대로 남았다. 가운데 하나는 자꾸 돌아서서 북서쪽을 보았다.", "en": "Goblin tracks, all of them leaving. They're fifteen years old, kept whole in the hardened mud. One of them kept turning around to look northwest."}, "unlock": ["gw_prints"]}, "fail": {"text": {"ko": "고블린 발자국이 북서쪽 숲에서 나왔다.", "en": "Goblin tracks lead out of the woods to the northwest."}}},
-  {"id": "far_fall", "cell": [106, 20], "ability": "wis", "skill": "perception", "dc": 9, "name": {"ko": "북쪽의 불빛", "en": "The Light to the North"}, "success": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}, "unlock": ["sw_fall_seen"]}, "fail": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}}}
+  {"id": "far_fall", "cell": [106, 20], "ability": "wis", "skill": "perception", "dc": 9, "name": {"ko": "북쪽의 불빛", "en": "The Light to the North"}, "success": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}, "unlock": ["sw_fall_seen"]}, "fail": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}}},
+  {"id": "lent_market_sign", "cell": [54, 110], "ability": "int", "skill": "investigation", "dc": 9, "name": {"ko": "모래가 묻은 이정표", "en": "A Sand-Dusted Signpost"}, "success": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다. 발을 대자 저리던 다리가 가벼워진다. 수레바퀴 자국이 고요골에서 와서 남쪽으로 간다. 갈 때가 더 깊다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post. Touch it with your boot, and the ache goes out of your leg. Cart ruts come from Stillvale and lead south. They are deeper going than coming."}, "unlock": ["lm_heard_road"]}, "fail": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post."}}}
  ],
  "discoveries": [
   {"zone": "entry", "size": "medium", "name": {"ko": "저녁 안으로", "en": "Into the Evening"}},

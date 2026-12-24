@@ -1,0 +1,15 @@
+{
+ "schema": "dialogue_v1",
+ "id": "lg_descend",
+ "note_ko": "우물 바닥에 처음 서면 한 번 — 지역 규칙(등불·어둠)을 보여 준다. 규칙은 무단 침입·은신 그대로.",
+ "speaker": {"ko": "우물 바닥", "en": "The Bottom of the Well"},
+ "attitude": "indifferent",
+ "start": "start",
+ "on_enter": {"map": "lightless_gaol", "zone": "well_bottom", "requires": ["!lg_gate_up"]},
+ "after": [{"who": "tis", "text": {"ko": "「등만 끄면 우린 없는 사람이네. 익숙한 일이야.」", "en": "\"Put out the lamps and we don't exist. I've had practice at that.\""}}, {"who": "bruna", "text": {"ko": "「해가 한 번도 안 든 데라 저녁도 반밖에 못 들어왔나 봐요. 그래서 걷는 거예요. 자지도 깨지도 못하고.」", "en": "\"No sun ever got in, so the evening only half did. That's why they walk. They can't sleep and they can't wake.\""}}],
+ "nodes": [
+  {"id": "start", "text": {"ko": "물은 없다. 벽에 난 굴을 지나자 돌로 지은 옥이 어둠 속에 서 있다. 멀리서 등불이 하나 지나간다. 사람이 등불을 든 것이 아니라, 등불이 사람을 끌고 가는 걸음이다.", "en": "There is no water. Beyond a tunnel in the wall, a gaol of dressed stone stands in the dark. A lamp goes by in the distance. The figure doesn't seem to carry it. The lamp leads, and the figure follows."}, "options": [{"text": {"ko": "지켜본다.", "en": "Watch."}, "goto": "watch"}]},
+  {"id": "watch", "text": {"ko": "간수가 돌부리를 스치고, 물웅덩이를 밟고, 쓰러진 수레를 돌아간다. 고개는 한 번도 빛 밖으로 나가지 않는다. 빛이 닿은 것만 있는 것이다. 이쪽이 등불을 들면, 있는 것이 된다.", "en": "The turnkey brushes a stone, treads through a puddle and walks around an overturned cart. Not once do the eyes leave the lamplight. Only what the light touches is there. Raise a light of your own, and you will be there too."}, "options": [{"text": {"ko": "불을 낮춘다.", "en": "Lower your light."}, "effects": [{"type": "set_flag", "flag": "lg_rule"}, {"type": "end"}]}]}
+ ],
+ "source": "original"
+}

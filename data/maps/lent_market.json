@@ -1,0 +1,1772 @@
+{
+ "schema": "map_v2",
+ "id": "lent_market",
+ "name": {"ko": "하루장터", "en": "The Lent Market"},
+ "note_ko": "월드 확장 R4(84×84) — 북쪽 밀밭 길 → 북문 앞마당(높이 4) → 장마당(3, 거점) → 동쪽 단(5)의 저울 회관(2층 + 금고 지하) · 서쪽 빚꾼 여인숙 · 남서 모래 투기장(관중석 4, 바닥 1) · 남동 뒷골목(2, 등이 꺼져 발이 느려짐) → 숨은 체질장(굴). 숨은 길: 뒷골목 사다리 → 창고 지붕(8) → 회관 2층 창. 고유 규칙: 모래등이 깨지거나 꺼진 자리는 느린 시간(slow_time — 어려운 지형).",
+ "area_level": 6,
+ "size": [170, 84],
+ "seed": 4406,
+ "light": "bright",
+ "zones": [
+  {"id": "sift_hall", "points": [[128, 2], [168, 2], [168, 32], [128, 32]]},
+  {"id": "wheat_road", "points": [[30, 1], [57, 1], [57, 15], [30, 15]]},
+  {"id": "yard", "points": [[9, 17], [75, 17], [75, 25], [9, 25]]},
+  {"id": "plaza", "points": [[9, 25], [53, 25], [53, 51], [9, 51]]},
+  {"id": "hall_terrace", "points": [[53, 25], [75, 25], [75, 46], [53, 46]]},
+  {"id": "back_alley", "points": [[42, 51], [64, 51], [64, 72], [42, 72]]},
+  {"id": "sift_yard", "points": [[64, 51], [75, 51], [75, 72], [64, 72]]},
+  {"id": "arena_stands", "points": [[12, 51], [41, 51], [41, 55], [12, 55]]},
+  {"id": "arena", "points": [[17, 55], [36, 55], [36, 68], [17, 68]]},
+  {"id": "rooftops", "points": [[61, 46], [75, 46], [75, 51], [61, 51]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [42, 3]},
+  {"id": "rogue", "cell": [43, 3]},
+  {"id": "cleric", "cell": [42, 4]},
+  {"id": "wizard", "cell": [43, 4]},
+  {"id": "amber_entry", "cell": [42, 3]},
+  {
+   "id": "vello",
+   "cell": [61, 35],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_guild",
+   "facing": [0, 1],
+   "dialogue": "lm_vello",
+   "name": {"ko": "저울지기 벨로", "en": "Vello, the Weigher"},
+   "look": {"skin": "#e0b898", "hair": "#5a3a24", "tunic": "#4a4a6a", "hair_style": "hair_swept", "outfit_parts": ["stole"], "accent": "#c8a040"},
+   "when": ["!lm_market_freed", "!lm_sand_burned"]
+  },
+  {
+   "id": "salome",
+   "cell": [67, 30],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_guild",
+   "facing": [0, 1],
+   "dialogue": "lm_salome",
+   "name": {"ko": "조합장 살로메 바인", "en": "Guildmaster Salome Vayne"},
+   "look": {"skin": "#d8b090", "hair": "#c8c0b0", "tunic": "#5a2e3a", "hair_style": "hair_bun", "outfit_parts": ["stole"], "accent": "#c8a040", "accent2": "#3a2430"},
+   "when": ["!lm_market_freed", "!lm_sand_burned", "!lm_uprising"]
+  },
+  {
+   "id": "dariya",
+   "cell": [23, 29],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_dariya",
+   "name": {"ko": "빚꾼 다리야", "en": "Dariya, a Debtor"},
+   "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a4a5a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c88a3a"},
+   "story_id": "dariya",
+   "when": ["!lm_dariya_lost", "!dead_dariya"]
+  },
+  {
+   "id": "yus_well",
+   "cell": [25, 30],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_yus",
+   "name": {"ko": "유스", "en": "Yus"},
+   "look": {"skin": "#b88860", "hair": "#3a2a1e", "tunic": "#5a6a7a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "when": ["lm_dariya_free", "!lm_sand_burned", "!lm_dariya_lost"]
+  },
+  {
+   "id": "orven",
+   "cell": [15, 34],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_orven",
+   "name": {"ko": "여인숙 주인 오르벤", "en": "Orven, the Innkeeper"},
+   "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#5a6a4a", "outfit_parts": ["tabard"], "accent": "#c8a040"}
+  },
+  {
+   "id": "trick",
+   "cell": [49, 61],
+   "monster": "broker_trick",
+   "team": "neutral",
+   "faction": "lm_trick",
+   "facing": [0, 1],
+   "dialogue": "lm_trick",
+   "name": {"ko": "거간꾼 트릭", "en": "Trick the Broker"},
+   "look": {"skin": "#c8a080", "hair": "#1e1a1a", "tunic": "#3a4a3a", "hair_style": "hair_swept", "outfit_parts": ["glove_left"], "accent": "#a84038"},
+   "when": ["!lm_heist_returned", "!lm_trick_gone"],
+   "death_flags": ["lm_trick_gone"]
+  },
+  {
+   "id": "trick_knife_0",
+   "cell": [51, 60],
+   "monster": "bandit_captain",
+   "name": {"ko": "트릭의 칼잡이", "en": "Trick's Knife"},
+   "team": "neutral",
+   "faction": "lm_trick",
+   "facing": [0, -1],
+   "dialogue": "lm_knife",
+   "when": ["!lm_heist_returned", "!lm_trick_gone"]
+  },
+  {
+   "id": "trick_knife_1",
+   "cell": [48, 62],
+   "monster": "bandit_captain",
+   "name": {"ko": "트릭의 칼잡이", "en": "Trick's Knife"},
+   "team": "neutral",
+   "faction": "lm_trick",
+   "facing": [0, -1],
+   "dialogue": "lm_knife",
+   "when": ["!lm_heist_returned", "!lm_trick_gone"]
+  },
+  {
+   "id": "bern",
+   "cell": [67, 59],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_bern",
+   "name": {"ko": "체질꾼 베른", "en": "Bern the Sifter"},
+   "look": {"skin": "#c09070", "hair": "#8a8074", "tunic": "#5a5044", "outfit_parts": ["glove_left"], "accent": "#d8d0c0"},
+   "story_id": "bern_sifter",
+   "when": ["!dead_bern_sifter"]
+  },
+  {
+   "id": "berge",
+   "cell": [26, 52],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_pit",
+   "facing": [0, 1],
+   "dialogue": "lm_berge",
+   "name": {"ko": "투기장 주인 베르게", "en": "Berge, Master of the Pit"},
+   "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#7a3a2a", "hair_style": "hair_short", "outfit_parts": ["tabard"], "accent": "#c8a040"}
+  },
+  {
+   "id": "pim_runner",
+   "cell": [40, 32],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_pim",
+   "name": {"ko": "심부름꾼 핌", "en": "Pim the Runner"},
+   "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "when": ["db_pim_leaves"]
+  },
+  {
+   "id": "folk_0",
+   "cell": [34, 40],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_folk_0",
+   "name": {"ko": "밀을 파는 사람", "en": "Grain-Seller"},
+   "look": {"skin": "#c09070", "hair": "#4a3020", "tunic": "#8a5a3a"},
+   "when": ["!lm_uprising|lm_market_freed"]
+  },
+  {
+   "id": "folk_1",
+   "cell": [22, 35],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_folk_1",
+   "name": {"ko": "하루를 사는 노인", "en": "Old Man Buying a Day"},
+   "look": {"skin": "#d8b090", "hair": "#8a8074", "tunic": "#6a5a48"},
+   "when": ["!lm_uprising|lm_market_freed"]
+  },
+  {
+   "id": "folk_2",
+   "cell": [47, 46],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_folk_2",
+   "name": {"ko": "짐꾼", "en": "Porter"},
+   "look": {"skin": "#a87850", "hair": "#2e241c", "tunic": "#5a7a4a"},
+   "when": ["!lm_uprising|lm_market_freed"]
+  },
+  {
+   "id": "folk_3",
+   "cell": [30, 22],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_folk_3",
+   "name": {"ko": "줄 선 여행자", "en": "Traveler in Line"},
+   "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#7a4a6a"},
+   "when": ["!lm_uprising|lm_market_freed"]
+  },
+  {
+   "id": "stall_guild",
+   "cell": [40, 41],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_guild",
+   "facing": [0, 1],
+   "dialogue": "lm_stall",
+   "name": {"ko": "조합 가게 점원", "en": "Guild Stallkeeper"},
+   "look": {"skin": "#d0a888", "hair": "#3a2a1e", "tunic": "#4a4a6a", "outfit_parts": ["stole"], "accent": "#c8a040"},
+   "when": ["!lm_market_freed", "!lm_sand_burned", "!lm_uprising"]
+  },
+  {
+   "id": "stall_folk",
+   "cell": [40, 41],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lm_folk",
+   "facing": [0, 1],
+   "dialogue": "lm_stall_folk",
+   "name": {"ko": "빚꾼 장사꾼", "en": "Debtor Stallkeeper"},
+   "look": {"skin": "#b88860", "hair": "#6a3a1e", "tunic": "#8a5a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c88a3a"},
+   "when": ["lm_market_freed"]
+  },
+  {
+   "id": "gate_guard_0",
+   "cell": [38, 19],
+   "monster": "hourglass_guard",
+   "team": "neutral",
+   "faction": "lm_guild",
+   "facing": [0, -1],
+   "dialogue": "lm_guard",
+   "when": ["!lm_market_freed", "!lm_uprising", "!lm_sand_burned"]
+  },
+  {
+   "id": "gate_guard_1",
+   "cell": [47, 19],
+   "monster": "hourglass_guard",
+   "team": "neutral",
+   "faction": "lm_guild",
+   "facing": [0, -1],
+   "dialogue": "lm_guard",
+   "when": ["!lm_market_freed", "!lm_uprising", "!lm_sand_burned"]
+  },
+  {
+   "id": "gate_guard_2",
+   "cell": [56, 34],
+   "monster": "hourglass_guard",
+   "team": "neutral",
+   "faction": "lm_guild",
+   "facing": [-1, 0],
+   "dialogue": "lm_guard",
+   "when": ["!lm_market_freed", "!lm_uprising", "!lm_sand_burned"]
+  },
+  {
+   "id": "hall_guard_0",
+   "cell": [191, 6],
+   "monster": "hourglass_guard",
+   "team": "neutral",
+   "faction": "lm_hall_guard",
+   "facing": [0, -1],
+   "dialogue": "lm_guard",
+   "when": ["!lm_market_freed", "!lm_sand_burned"]
+  },
+  {
+   "id": "hall_guard_1",
+   "cell": [192, 9],
+   "monster": "sand_weigher",
+   "team": "neutral",
+   "faction": "lm_hall_guard",
+   "facing": [-1, 0],
+   "dialogue": "lm_guard",
+   "when": ["!lm_market_freed", "!lm_sand_burned"]
+  },
+  {
+   "id": "hall_guard_2",
+   "cell": [186, 9],
+   "monster": "hourglass_guard",
+   "team": "neutral",
+   "faction": "lm_hall_guard",
+   "facing": [1, 0],
+   "dialogue": "lm_guard",
+   "when": ["!lm_market_freed", "!lm_sand_burned"]
+  },
+  {
+   "id": "hall_guard_3",
+   "cell": [193, 27],
+   "monster": "hourglass_guard",
+   "team": "neutral",
+   "faction": "lm_hall_guard",
+   "facing": [-1, 0],
+   "dialogue": "lm_guard",
+   "when": ["!lm_market_freed", "!lm_sand_burned"]
+  },
+  {"id": "vault_golem", "cell": [191, 28], "monster": "sand_golem", "faction": "lm_vault_golem", "facing": [-1, 0], "when": ["lm_alarm", "!lm_golem_down"], "death_flags": ["lm_golem_down"]},
+  {"id": "vault_glass_0", "cell": [184, 28], "monster": "glass_hound", "faction": "lm_vault_golem", "facing": [0, -1], "when": ["lm_alarm", "!lm_golem_down"]},
+  {"id": "vault_glass_1", "cell": [193, 28], "monster": "glass_hound", "faction": "lm_vault_golem", "facing": [0, -1], "when": ["lm_alarm", "!lm_golem_down"]},
+  {
+   "id": "houndmaster",
+   "cell": [26, 64],
+   "monster": "pit_houndmaster",
+   "faction": "lm_bout_one",
+   "facing": [0, -1],
+   "when": ["lm_bout1", "!lm_bout1_won"],
+   "death_flags": ["lm_bout1_won"],
+   "retreat": {"at_hp": 0, "with_faction": true, "set": ["lm_bout1_won"], "line": {"ko": "졌다! 개들은 놔둬. 개들은 잘못 없어!", "en": "I yield! Leave the hounds be. The hounds did nothing!"}}
+  },
+  {"id": "bout_hound_0", "cell": [22, 62], "monster": "glass_hound", "faction": "lm_bout_one", "facing": [0, -1], "when": ["lm_bout1", "!lm_bout1_won"]},
+  {"id": "bout_hound_1", "cell": [30, 62], "monster": "glass_hound", "faction": "lm_bout_one", "facing": [0, -1], "when": ["lm_bout1", "!lm_bout1_won"]},
+  {"id": "bout_hound_2", "cell": [24, 65], "monster": "glass_hound", "faction": "lm_bout_one", "facing": [0, -1], "when": ["lm_bout1", "!lm_bout1_won"]},
+  {"id": "bout_hound_3", "cell": [28, 65], "monster": "glass_hound", "faction": "lm_bout_one", "facing": [0, -1], "when": ["lm_bout1", "!lm_bout1_won"]},
+  {"id": "bout_golem", "cell": [26, 63], "monster": "sand_golem", "faction": "lm_bout_two", "facing": [0, -1], "when": ["lm_bout2", "!lm_bout2_won"]},
+  {"id": "bout_glass_0", "cell": [21, 60], "monster": "glass_hound", "faction": "lm_bout_two", "facing": [0, -1], "when": ["lm_bout2", "!lm_bout2_won"]},
+  {"id": "bout_glass_1", "cell": [31, 60], "monster": "glass_hound", "faction": "lm_bout_two", "facing": [0, -1], "when": ["lm_bout2", "!lm_bout2_won"]},
+  {"id": "bout_glass_2", "cell": [20, 64], "monster": "glass_hound", "faction": "lm_bout_two", "facing": [0, -1], "when": ["lm_bout2", "!lm_bout2_won"]},
+  {"id": "bout_glass_3", "cell": [32, 64], "monster": "glass_hound", "faction": "lm_bout_two", "facing": [0, -1], "when": ["lm_bout2", "!lm_bout2_won"]},
+  {
+   "id": "hadan",
+   "cell": [26, 64],
+   "monster": "hadan_slowblade",
+   "faction": "lm_bout_three",
+   "facing": [0, -1],
+   "when": ["lm_bout3", "!lm_bout3_won"],
+   "death_flags": ["lm_bout3_won"],
+   "retreat": {"at_hp": 0.25, "with_faction": true, "set": ["lm_bout3_won"], "line": {"ko": "…거기까지. 십오 년 만에 제때 맞았군.", "en": "...That's enough. First time in fifteen years a blow has landed on time."}}
+  },
+  {"id": "bout_second_0", "cell": [22, 63], "monster": "hourglass_guard", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
+  {"id": "bout_second_1", "cell": [30, 63], "monster": "hourglass_guard", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
+  {"id": "bout_second_2", "cell": [26, 66], "monster": "sand_weigher", "faction": "lm_bout_three", "facing": [0, -1], "when": ["lm_bout3", "!lm_bout3_won"]},
+  {
+   "id": "salome_plaza",
+   "cell": [36, 32],
+   "monster": "salome_vayne",
+   "faction": "lm_uprising",
+   "facing": [0, 1],
+   "when": ["lm_uprising", "!lm_market_freed"],
+   "death_flags": ["lm_salome_dead", "lm_market_freed"],
+   "retreat": {
+    "at_hp": 0.2,
+    "mercy": true,
+    "with_faction": true,
+    "set": ["lm_salome_fled", "lm_market_freed"],
+    "line": {"ko": "그만. 장부는 가져가요. 대신 한 가지만 세어 봐요. 내 등 밑에서 안 굳은 사람이 몇인지.", "en": "Enough. Take the books. But count one thing for me: how many never went still, because of my lamps."}
+   }
+  },
+  {"id": "rise_guard_0", "cell": [33, 33], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
+  {"id": "rise_guard_1", "cell": [40, 34], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
+  {"id": "rise_guard_2", "cell": [37, 30], "monster": "sand_weigher", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
+  {"id": "rise_guard_3", "cell": [42, 33], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
+  {"id": "rise_guard_4", "cell": [49, 36], "monster": "hourglass_guard", "faction": "lm_uprising", "facing": [0, 1], "when": ["lm_uprising", "!lm_market_freed"]},
+  {
+   "id": "salome_sift",
+   "cell": [163, 17],
+   "monster": "salome_vayne",
+   "faction": "lm_sift_foes",
+   "facing": [-1, 0],
+   "when": ["lm_sand_burned", "!lm_market_freed"],
+   "death_flags": ["lm_salome_dead", "lm_market_freed"],
+   "retreat": {
+    "at_hp": 0.2,
+    "mercy": true,
+    "with_faction": true,
+    "set": ["lm_salome_fled", "lm_market_freed"],
+    "line": {"ko": "그만. 장부는 가져가요. 대신 한 가지만 세어 봐요. 내 등 밑에서 안 굳은 사람이 몇인지.", "en": "Enough. Take the books. But count one thing for me: how many never went still, because of my lamps."}
+   }
+  },
+  {"id": "sift_guard_0", "cell": [162, 14], "monster": "hourglass_guard", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
+  {"id": "sift_guard_1", "cell": [162, 19], "monster": "hourglass_guard", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
+  {"id": "sift_guard_2", "cell": [150, 9], "monster": "sand_weigher", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
+  {"id": "sift_guard_3", "cell": [134, 15], "monster": "hourglass_guard", "faction": "lm_sift_foes", "facing": [-1, 0], "when": ["lm_sand_burned", "!lm_market_freed"]},
+  {
+   "id": "riser_0",
+   "cell": [32, 43],
+   "monster": "debtor_blade",
+   "name": {"ko": "일어선 빚꾼", "en": "Risen Debtor"},
+   "team": "neutral",
+   "faction": "lm_debtors",
+   "facing": [0, -1],
+   "dialogue": "lm_riser",
+   "when": ["lm_crowd_won"]
+  },
+  {
+   "id": "riser_1",
+   "cell": [37, 44],
+   "monster": "debtor_blade",
+   "name": {"ko": "일어선 빚꾼", "en": "Risen Debtor"},
+   "team": "neutral",
+   "faction": "lm_debtors",
+   "facing": [0, -1],
+   "dialogue": "lm_riser",
+   "when": ["lm_crowd_won"]
+  },
+  {
+   "id": "riser_2",
+   "cell": [40, 45],
+   "monster": "debtor_blade",
+   "name": {"ko": "일어선 빚꾼", "en": "Risen Debtor"},
+   "team": "neutral",
+   "faction": "lm_debtors",
+   "facing": [0, -1],
+   "dialogue": "lm_riser",
+   "when": ["lm_crowd_won"]
+  }
+ ],
+ "figures": [
+  {
+   "id": "yus_slow",
+   "cell": [25, 30],
+   "look": {"skin": "#b88860", "hair": "#3a2a1e", "tunic": "#5a6a7a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "facing": [0, 1],
+   "pose": ["idle", 0.2],
+   "size": 0.8,
+   "when": ["!lm_dariya_free", "!lm_dariya_lost"]
+  },
+  {
+   "id": "yus_still",
+   "cell": [25, 30],
+   "look": {"skin": "#b88860", "hair": "#3a2a1e", "tunic": "#5a6a7a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "facing": [0, 1],
+   "pose": ["idle", 0.2],
+   "size": 0.8,
+   "when": ["lm_dariya_free", "lm_sand_burned", "!lm_dariya_lost"]
+  },
+  {"id": "reaper_0", "cell": [36, 6], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [1, 0], "pose": ["cast_point", 0.3]},
+  {"id": "reaper_1", "cell": [49, 9], "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#b8564a"}, "facing": [-1, 0], "pose": ["walk", 0.3]},
+  {"id": "reaper_2", "cell": [53, 5], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [0, 1], "pose": ["idle", 0.3]},
+  {"id": "sifted_0", "cell": [145, 15], "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["!lm_market_freed"]},
+  {"id": "sifted_1", "cell": [149, 15], "look": {"skin": "#c8a080", "hair": "#a07040", "tunic": "#8a5a3a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["!lm_market_freed"]},
+  {"id": "sifted_2", "cell": [153, 15], "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#c88a3a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["!lm_market_freed"]},
+  {"id": "sifted_3", "cell": [145, 20], "look": {"skin": "#e0b898", "hair": "#4a3020", "tunic": "#6a5a9a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 0.7, "when": ["!lm_market_freed"]},
+  {"id": "sifted_4", "cell": [149, 20], "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#6a5a9a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["!lm_market_freed"]},
+  {"id": "sifted_5", "cell": [154, 20], "look": {"skin": "#d8b090", "hair": "#a07040", "tunic": "#a84038"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["!lm_market_freed"]},
+  {"id": "sifted_6", "cell": [143, 24], "look": {"skin": "#d0a888", "hair": "#4a3020", "tunic": "#b8564a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 0.7, "when": ["!lm_market_freed"]},
+  {"id": "sifted_7", "cell": [148, 25], "look": {"skin": "#b88860", "hair": "#c8c0b0", "tunic": "#8a5a3a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["!lm_market_freed"]},
+  {"id": "returned_0", "cell": [33, 5], "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a5a9a"}, "facing": [1, 0], "pose": ["idle", 0.3], "size": 1.0, "when": ["lm_market_freed"]},
+  {"id": "returned_1", "cell": [34, 11], "look": {"skin": "#c09070", "hair": "#8a8074", "tunic": "#c88a3a"}, "facing": [-1, 0], "pose": ["idle", 0.3], "size": 1.0, "when": ["lm_market_freed"]},
+  {"id": "returned_2", "cell": [39, 10], "look": {"skin": "#d0a888", "hair": "#5a3a24", "tunic": "#c88a3a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["lm_market_freed"]},
+  {"id": "returned_3", "cell": [47, 4], "look": {"skin": "#c8a080", "hair": "#4a3020", "tunic": "#6a5a9a"}, "facing": [1, 0], "pose": ["idle", 0.3], "size": 0.7, "when": ["lm_market_freed"]},
+  {"id": "returned_4", "cell": [52, 11], "look": {"skin": "#d0a888", "hair": "#3a2a1e", "tunic": "#b8564a"}, "facing": [-1, 0], "pose": ["idle", 0.3], "size": 1.0, "when": ["lm_market_freed"]},
+  {"id": "returned_5", "cell": [55, 8], "look": {"skin": "#e0b898", "hair": "#5a3a24", "tunic": "#2e6a6a"}, "facing": [0, 1], "pose": ["idle", 0.3], "size": 1.0, "when": ["lm_market_freed"]},
+  {
+   "id": "dariya_taken",
+   "cell": [156, 23],
+   "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a4a5a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c88a3a"},
+   "facing": [0, 1],
+   "pose": ["walk", 0.3],
+   "when": ["lm_dariya_lost"]
+  }
+ ],
+ "waypoints": [
+  {"id": "market_gate", "cell": [42, 14], "name": {"ko": "하루장터 북문", "en": "The Market Gate"}},
+  {"id": "market_plaza", "cell": [38, 34], "name": {"ko": "장마당", "en": "The Market Square"}},
+  {"id": "debtor_inn", "cell": [18, 38], "name": {"ko": "빚꾼 여인숙", "en": "The Debtors' Inn"}},
+  {"id": "sand_pit", "cell": [26, 53], "name": {"ko": "모래 투기장", "en": "The Sand Pit"}},
+  {"id": "unlit_alley", "cell": [52, 53], "name": {"ko": "등 꺼진 골목", "en": "The Unlit Alley"}}
+ ],
+ "transitions": [
+  {"cell": [41, 1], "to": "amber_fields", "spawn": "lent_market_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [42, 1], "to": "amber_fields", "spawn": "lent_market_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [43, 1], "to": "amber_fields", "spawn": "lent_market_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
+ ],
+ "objects": [
+  {
+   "id": "lamp_plaza_a",
+   "cell": [33, 35],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_plaza_a", "do": "off"}]
+  },
+  {
+   "id": "lamp_plaza_b",
+   "cell": [44, 38],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_plaza_b", "do": "off"}]
+  },
+  {
+   "id": "lamp_plaza_c",
+   "cell": [24, 38],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_plaza_c", "do": "off"}]
+  },
+  {
+   "id": "lamp_plaza_d",
+   "cell": [36, 47],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_plaza_d", "do": "off"}]
+  },
+  {
+   "id": "lamp_yard_a",
+   "cell": [35, 21],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_yard_a", "do": "off"}]
+  },
+  {
+   "id": "lamp_yard_b",
+   "cell": [50, 21],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_yard_b", "do": "off"}]
+  },
+  {
+   "id": "lamp_hall_a",
+   "cell": [55, 32],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_hall_a", "do": "off"}]
+  },
+  {
+   "id": "lamp_hall_b",
+   "cell": [55, 42],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_hall_b", "do": "off"}]
+  },
+  {
+   "id": "lamp_pit_a",
+   "cell": [19, 57],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_pit_a", "do": "off"}]
+  },
+  {
+   "id": "lamp_pit_b",
+   "cell": [33, 57],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_pit_b", "do": "off"}]
+  },
+  {
+   "id": "lamp_pit_c",
+   "cell": [19, 65],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_pit_c", "do": "off"}]
+  },
+  {
+   "id": "lamp_pit_d",
+   "cell": [33, 65],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sand_pit_d", "do": "off"}]
+  },
+  {
+   "id": "lamp_sift_a",
+   "cell": [140, 18],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sift_lamp_a", "do": "off"}]
+  },
+  {
+   "id": "lamp_sift_b",
+   "cell": [152, 24],
+   "material": "glass",
+   "hp": 6,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "street_lamp.lit",
+   "contents": {"surface": "slow_time", "radius": 2},
+   "on_break": [{"light": "sift_lamp_b", "do": "off"}]
+  },
+  {
+   "id": "sift_yard_door",
+   "cell": [69, 62],
+   "material": "metal",
+   "hp": 35,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "locked_door.iron_barred",
+   "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+   "lock": {"dc": 20, "key": "", "locked": true}
+  },
+  {
+   "id": "gong_one",
+   "cell": [24, 58],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.frame",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "첫째 징을 친다 — 개들의 판", "en": "Strike the first gong: the hounds"},
+    "art_off": "temple_bell.frame",
+    "art_on": "temple_bell.rope",
+    "links": [{"flag": "lm_bout1", "do": "on", "note": {"ko": "우리 문이 올라간다", "en": "The cage gate goes up"}}],
+    "requires": ["lm_pit_one"],
+    "once": true
+   }
+  },
+  {
+   "id": "gong_two",
+   "cell": [26, 58],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.frame",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "둘째 징을 친다 — 네 라운드를 버티는 판", "en": "Strike the second gong: outlast the glass"},
+    "art_off": "temple_bell.frame",
+    "art_on": "temple_bell.rope",
+    "links": [{"flag": "lm_bout2", "do": "on", "note": {"ko": "큰 모래시계가 뒤집힌다", "en": "The great hourglass is turned over"}}],
+    "requires": ["lm_pit_two"],
+    "once": true
+   }
+  },
+  {
+   "id": "gong_three",
+   "cell": [28, 58],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.frame",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "셋째 징을 친다 — 등을 깨는 판", "en": "Strike the third gong: the lamps go"},
+    "art_off": "temple_bell.frame",
+    "art_on": "temple_bell.rope",
+    "links": [
+     {"surface": "slow_time", "cell": [22, 61], "radius": 3},
+     {"surface": "slow_time", "cell": [30, 61], "radius": 3},
+     {"surface": "slow_time", "cell": [22, 65], "radius": 3},
+     {"surface": "slow_time", "cell": [30, 65], "radius": 3},
+     {"flag": "lm_bout3", "do": "on", "note": {"ko": "모래등 넷이 깨지고 바닥에 모래가 흐른다", "en": "Four sand lamps shatter, and sand runs across the floor"}}
+    ],
+    "requires": ["lm_pit_three"],
+    "once": true
+   }
+  },
+  {
+   "id": "market_bell",
+   "cell": [31, 40],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "temple_bell.rope",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "장종을 쳐 사람들을 모은다", "en": "Ring the market bell and call everyone"},
+    "art_off": "temple_bell.rope",
+    "art_on": "temple_bell.frame",
+    "links": [{"flag": "lm_rally", "do": "on", "note": {"ko": "흥정하던 소리가 뚝 그친다", "en": "The haggling stops dead"}}],
+    "requires": ["lm_nail|lm_sift_seen|lm_bern_told", "!lm_market_freed", "!lm_sand_burned", "!lm_share"],
+    "once": true
+   }
+  },
+  {
+   "id": "sift_furnace",
+   "cell": [157, 16],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "forge.embers",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "모래를 전부 가마에 붓는다", "en": "Pour all the sand into the furnace"},
+    "art_off": "forge.embers",
+    "art_on": "forge.lit",
+    "links": [{"flag": "lm_sand_burned", "do": "on", "note": {"ko": "모래가 운다. 위에서 등이 하나씩 터진다", "en": "The sand cries out. Above, the lamps burst one by one"}}],
+    "requires": ["!lm_market_freed", "!lm_share"],
+    "once": true
+   }
+  },
+  {"cell": [71, 65], "id": "yard_goods", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "hourglass_sand": 1, "gold": 25}},
+  {"cell": [43, 70], "id": "alley_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_greater_healing": 1, "gold": 18}},
+  {
+   "cell": [62, 47],
+   "id": "roof_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 90, "potion_of_greater_healing": 1, "oil_of_accuracy": 1}
+  },
+  {
+   "cell": [139, 26],
+   "id": "sift_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 80, "hourglass_sand": 2, "holy_water": 1}
+  }
+ ],
+ "examines": [
+  {
+   "id": "gate_prices",
+   "cell": [38, 18],
+   "ability": "int",
+   "skill": "history",
+   "dc": 9,
+   "name": {"ko": "장터 시세판", "en": "The Price Board"},
+   "success": {
+    "text": {
+     "ko": "「한 시간 — 은화 여덟. 하루 — 금화 스물. 한 해 — 조합과 상의.」 맨 밑에 작은 글씨. 「모래는 어디서도 나지 않음. 조합만 가지고 있음.」 어디서도 나지 않는 것을 어떻게 이만큼 갖고 있을까.",
+     "en": "\"An hour: eight silver. A day: twenty gold. A year: ask the Guild.\" In small print at the bottom: \"Sand is found nowhere. Only the Guild has it.\" If it is found nowhere, how do they have so much of it?"
+    }
+   },
+   "fail": {"text": {"ko": "「한 시간 — 은화 여덟. 하루 — 금화 스물. 한 해 — 조합과 상의.」", "en": "\"An hour: eight silver. A day: twenty gold. A year: ask the Guild.\""}}
+  },
+  {
+   "id": "broken_lamp",
+   "cell": [53, 52],
+   "ability": "wis",
+   "skill": "medicine",
+   "dc": 13,
+   "name": {"ko": "깨진 모래등", "en": "The Broken Sand Lamp"},
+   "success": {
+    "text": {
+     "ko": "쏟아진 모래를 손끝으로 헤쳤다. 호박빛 알갱이 사이에 얇고 둥근 조각이 있다. 손톱이다. 아이 것이다. 모래는 캔 것이 아니다. 긁어낸 것이다.",
+     "en": "You sift the spilled sand with a fingertip. Among the amber grains is a thin, curved sliver. A fingernail. A child's. The sand wasn't mined. It was scraped off."
+    },
+    "unlock": ["lm_nail"]
+   },
+   "fail": {
+    "text": {"ko": "쏟아진 모래가 호박빛이다. 발을 들이자 무릎까지 무거워진다. 등이 꺼진 자리에서는 누구나 느려진다.", "en": "The spilled sand is amber. Step into it and your legs grow heavy to the knee. Where a lamp goes dark, everyone slows."}
+   }
+  },
+  {
+   "id": "sift_tables",
+   "cell": [147, 17],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 10,
+   "name": {"ko": "체질하는 상", "en": "The Sifting Tables"},
+   "success": {
+    "text": {
+     "ko": "굳은 사람이 상 위에 누워 있다. 어깨부터 손목까지 곱게 갈려 나갔다. 피는 없다. 옆의 꼬리표. 「추수꾼, 고요골 길. 넉 달치.」 상이 열두 개다. 빈 상이 셋이다.",
+     "en": "One of the stilled lies on the table, filed smooth from shoulder to wrist. There is no blood. A tag beside it reads: \"Reaper, Stillvale road. Four months' worth.\" There are twelve tables. Three are empty."
+    },
+    "unlock": ["lm_sift_seen"]
+   },
+   "fail": {"text": {"ko": "굳은 사람이 상 위에 누워 있다. 어깨부터 손목까지 곱게 갈려 나갔다. 피는 없다.", "en": "One of the stilled lies on the table, filed smooth from shoulder to wrist. There is no blood."}, "unlock": ["lm_sift_seen"]}
+  },
+  {
+   "id": "roof_scuffs",
+   "cell": [60, 52],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 12,
+   "name": {"ko": "벽의 신발 자국", "en": "Scuffs on the Wall"},
+   "success": {
+    "text": {
+     "ko": "창고 벽에 신발 자국이 줄지어 있다. 동쪽 모퉁이에 낡은 사다리가 있고, 지붕은 회관 뒤까지 이어진다. 문서고 창에는 창살이 없다.",
+     "en": "A line of scuffs runs along the warehouse wall. There is an old ladder at the east corner, and the roofs run all the way behind the hall. The archive window has no bars."
+    },
+    "unlock": ["lm_roof_known"]
+   },
+   "fail": {"text": {"ko": "창고 벽에 신발 자국이 줄지어 있다.", "en": "A line of scuffs runs along the warehouse wall."}}
+  }
+ ],
+ "light_sources": [
+  {"id": "sand_plaza_a", "cell": [33, 35], "bright": 3, "dim": 5},
+  {"id": "sand_plaza_b", "cell": [44, 38], "bright": 3, "dim": 5},
+  {"id": "sand_plaza_c", "cell": [24, 38], "bright": 3, "dim": 5},
+  {"id": "sand_plaza_d", "cell": [36, 47], "bright": 3, "dim": 5},
+  {"id": "sand_yard_a", "cell": [35, 21], "bright": 3, "dim": 5},
+  {"id": "sand_yard_b", "cell": [50, 21], "bright": 3, "dim": 5},
+  {"id": "sand_hall_a", "cell": [55, 32], "bright": 3, "dim": 5},
+  {"id": "sand_hall_b", "cell": [55, 42], "bright": 3, "dim": 5},
+  {"id": "sand_pit_a", "cell": [19, 57], "bright": 3, "dim": 4},
+  {"id": "sand_pit_b", "cell": [33, 57], "bright": 3, "dim": 4},
+  {"id": "sand_pit_c", "cell": [19, 65], "bright": 3, "dim": 4},
+  {"id": "sand_pit_d", "cell": [33, 65], "bright": 3, "dim": 4},
+  {"id": "sift_lamp_a", "cell": [140, 18], "bright": 3, "dim": 5},
+  {"id": "sift_lamp_b", "cell": [152, 24], "bright": 3, "dim": 5},
+  {"id": "sift_forge", "cell": [157, 16], "bright": 2, "dim": 5},
+  {"id": "sift_door", "cell": [133, 16], "bright": 1, "dim": 3},
+  {"id": "inn_door", "cell": [20, 39], "bright": 2, "dim": 3},
+  {"id": "trick_lantern", "cell": [50, 62], "bright": 1, "dim": 3}
+ ],
+ "flags": [
+  {"cell": [32, 31], "flags": ["impassable"]},
+  {"cell": [45, 31], "flags": ["impassable"]},
+  {"cell": [14, 47], "flags": ["impassable"]},
+  {"cell": [23, 47], "flags": ["impassable"]},
+  {"cell": [47, 59], "flags": ["impassable"]},
+  {"cell": [58, 60], "flags": ["impassable"]},
+  {"cell": [47, 69], "flags": ["impassable"]},
+  {"cell": [12, 22], "flags": ["impassable"]},
+  {"cell": [13, 58], "flags": ["impassable"]},
+  {"cell": [14, 53], "flags": ["impassable"]},
+  {"cell": [14, 58], "flags": ["impassable"]},
+  {"cell": [14, 69], "flags": ["impassable"]},
+  {"cell": [15, 20], "flags": ["impassable"]},
+  {"cell": [16, 20], "flags": ["impassable"]},
+  {"cell": [16, 53], "flags": ["impassable"]},
+  {"cell": [18, 22], "flags": ["impassable"]},
+  {"cell": [19, 53], "flags": ["impassable"]},
+  {"cell": [20, 19], "flags": ["impassable"]},
+  {"cell": [20, 38], "flags": ["impassable"]},
+  {"cell": [20, 40], "flags": ["impassable"]},
+  {"cell": [20, 53], "flags": ["impassable"]},
+  {"cell": [21, 19], "flags": ["impassable"]},
+  {"cell": [22, 49], "flags": ["impassable"]},
+  {"cell": [23, 49], "flags": ["impassable"]},
+  {"cell": [25, 33], "flags": ["impassable"]},
+  {"cell": [26, 33], "flags": ["impassable"]},
+  {"cell": [28, 18], "flags": ["impassable"]},
+  {"cell": [28, 40], "flags": ["impassable"]},
+  {"cell": [29, 52], "flags": ["impassable"]},
+  {"cell": [30, 36], "flags": ["impassable"]},
+  {"cell": [31, 20], "flags": ["impassable"]},
+  {"cell": [31, 36], "flags": ["impassable"]},
+  {"cell": [31, 53], "flags": ["impassable"]},
+  {"cell": [32, 53], "flags": ["impassable"]},
+  {"cell": [33, 20], "flags": ["impassable"]},
+  {"cell": [34, 43], "flags": ["impassable"]},
+  {"cell": [35, 43], "flags": ["impassable"]},
+  {"cell": [36, 38], "flags": ["impassable"]},
+  {"cell": [36, 53], "flags": ["impassable"]},
+  {"cell": [37, 58], "flags": ["impassable"]},
+  {"cell": [37, 62], "flags": ["impassable"]},
+  {"cell": [38, 17], "flags": ["impassable"]},
+  {"cell": [38, 58], "flags": ["impassable"]},
+  {"cell": [38, 62], "flags": ["impassable"]},
+  {"cell": [38, 68], "flags": ["impassable"]},
+  {"cell": [41, 43], "flags": ["impassable"]},
+  {"cell": [42, 43], "flags": ["impassable"]},
+  {"cell": [43, 52], "flags": ["impassable"]},
+  {"cell": [46, 43], "flags": ["impassable"]},
+  {"cell": [47, 7], "flags": ["impassable"]},
+  {"cell": [47, 11], "flags": ["impassable"]},
+  {"cell": [47, 43], "flags": ["impassable"]},
+  {"cell": [47, 61], "flags": ["impassable"]},
+  {"cell": [48, 7], "flags": ["impassable"]},
+  {"cell": [49, 41], "flags": ["impassable"]},
+  {"cell": [50, 48], "flags": ["impassable"]},
+  {"cell": [52, 58], "flags": ["impassable"]},
+  {"cell": [52, 68], "flags": ["impassable"]},
+  {"cell": [53, 63], "flags": ["impassable"]},
+  {"cell": [54, 26], "flags": ["impassable"]},
+  {"cell": [54, 29], "flags": ["impassable"]},
+  {"cell": [54, 52], "flags": ["impassable"]},
+  {"cell": [55, 19], "flags": ["impassable"]},
+  {"cell": [55, 38], "flags": ["impassable"]},
+  {"cell": [57, 18], "flags": ["impassable"]},
+  {"cell": [60, 21], "flags": ["impassable"]},
+  {"cell": [63, 54], "flags": ["impassable"]},
+  {"cell": [63, 64], "flags": ["impassable"]},
+  {"cell": [64, 20], "flags": ["impassable"]},
+  {"cell": [65, 20], "flags": ["impassable"]},
+  {"cell": [66, 47], "flags": ["impassable"]},
+  {"cell": [66, 64], "flags": ["impassable"]},
+  {"cell": [66, 66], "flags": ["impassable"]},
+  {"cell": [68, 19], "flags": ["impassable"]},
+  {"cell": [71, 48], "flags": ["impassable"]},
+  {"cell": [72, 67], "flags": ["impassable"]},
+  {"cell": [138, 12], "flags": ["impassable"]},
+  {"cell": [139, 12], "flags": ["impassable"]},
+  {"cell": [145, 17], "flags": ["impassable"]},
+  {"cell": [146, 8], "flags": ["impassable"]},
+  {"cell": [146, 22], "flags": ["impassable"]},
+  {"cell": [150, 17], "flags": ["impassable"]},
+  {"cell": [152, 8], "flags": ["impassable"]},
+  {"cell": [153, 18], "flags": ["impassable"]},
+  {"cell": [155, 12], "flags": ["impassable"]},
+  {"cell": [156, 26], "flags": ["impassable"]},
+  {"cell": [157, 13], "flags": ["impassable"]},
+  {"cell": [158, 24], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "wheat_road", "size": "small", "name": {"ko": "하루장터 북쪽 길", "en": "The North Road"}},
+  {"zone": "yard", "size": "small", "name": {"ko": "북문 앞마당", "en": "The North Yard"}},
+  {"zone": "plaza", "size": "medium", "name": {"ko": "하루장터", "en": "The Lent Market"}},
+  {"zone": "back_alley", "size": "small", "name": {"ko": "등 꺼진 골목", "en": "The Unlit Alley"}},
+  {"zone": "arena", "size": "small", "name": {"ko": "모래 투기장", "en": "The Sand Pit"}},
+  {"zone": "rooftops", "size": "small", "name": {"ko": "지붕길", "en": "The Rooftops"}},
+  {"zone": "sift_hall", "size": "medium", "name": {"ko": "체질장", "en": "The Sifting Hall"}},
+  {"zone": "hall_vault", "size": "small", "name": {"ko": "시간 금고", "en": "The Vault of Hours"}},
+  {"zone": "hall_upper", "size": "small", "name": {"ko": "회관 문서고", "en": "The Hall Archive"}}
+ ],
+ "zone_rewards": [
+  {"zone": "plaza", "step": "combat_close_major"},
+  {"zone": "arena", "step": "combat_close_main"},
+  {"zone": "sift_hall", "step": "combat_close_main"},
+  {"zone": "vault_front", "step": "combat_close_booster"}
+ ],
+ "links": [
+  {
+   "a": [194, 32],
+   "b": [164, 16],
+   "kind": "cave",
+   "name": {"ko": "벽 뒤 모래 미끄럼길로", "en": "Down the sand chute behind the wall"},
+   "name_b": {"ko": "금고로 기어오르기", "en": "Climb back to the vault"},
+   "art_a": "wall_hole.a",
+   "art_b": "ladder.wall"
+  },
+  {
+   "a": [70, 69],
+   "b": [132, 16],
+   "kind": "cave",
+   "name": {"ko": "모래 묻은 뚜껑문 아래로", "en": "Down the sand-dusted hatch"},
+   "name_b": {"ko": "야적장으로", "en": "Up to the yard"},
+   "art_a": "ladder.hatch",
+   "art_b": "ladder.wall"
+  },
+  {"a": [68, 52], "b": [68, 49], "kind": "ladder", "name": {"ko": "창고 벽 사다리 오르기", "en": "Climb the warehouse ladder"}, "name_b": {"ko": "뒷골목으로", "en": "Down to the back alley"}},
+  {"a": [73, 34], "b": [193, 3], "kind": "rope", "name": {"ko": "지붕에서 문서고 창으로", "en": "From the roof through the archive window"}, "name_b": {"ko": "창밖 지붕으로", "en": "Out onto the roof"}}
+ ],
+ "holds": [
+  {
+   "zone": "arena",
+   "rounds": 4,
+   "faction": "lm_bout_two",
+   "when": ["lm_bout2"],
+   "set": ["lm_bout2_won"],
+   "sign": {"ko": "둘째 판 — 모래시계가 다 떨어질 때까지 네 라운드를 서 있어라", "en": "Second bout: stay standing for four rounds, until the glass runs out"},
+   "text": {"ko": "모래가 다 떨어졌다. 유리로 된 것들이 멈춘다", "en": "The glass runs out, and the things of glass go still"}
+  }
+ ],
+ "private_zones": [
+  {
+   "zone": "hall_upper",
+   "faction": "lm_hall_guard",
+   "allow": ["lm_hall_pass|lm_share|lm_market_freed"],
+   "warn": {"ko": "거기 누구냐. 위아래층은 조합 사람만 다닌다. 지금 나가라.", "en": "Who's there? Only guild folk above and below. Out. Now."},
+   "grace": 2
+  },
+  {
+   "zone": "vault_front",
+   "faction": "lm_hall_guard",
+   "allow": ["lm_hall_pass|lm_share|lm_market_freed"],
+   "warn": {"ko": "거기 누구냐. 위아래층은 조합 사람만 다닌다. 지금 나가라.", "en": "Who's there? Only guild folk above and below. Out. Now."},
+   "grace": 2
+  },
+  {
+   "zone": "hall_vault",
+   "faction": "lm_hall_guard",
+   "allow": ["lm_hall_pass|lm_share|lm_market_freed"],
+   "warn": {"ko": "거기 누구냐. 위아래층은 조합 사람만 다닌다. 지금 나가라.", "en": "Who's there? Only guild folk above and below. Out. Now."},
+   "grace": 2
+  }
+ ],
+ "allies": [{"zone": "plaza", "faction": "lm_debtors", "when": ["lm_crowd_won"]}],
+ "flag_effects": [
+  {
+   "flag": "lm_bout3",
+   "effects": [{"type": "break", "object": "lamp_pit_a"}, {"type": "break", "object": "lamp_pit_b"}, {"type": "break", "object": "lamp_pit_c"}, {"type": "break", "object": "lamp_pit_d"}]
+  },
+  {
+   "flag": "lm_sift_known",
+   "effects": [{"type": "unlock", "object": "sift_yard_door"}, {"type": "mark", "object": "sift_yard_door", "text": {"ko": "체질장으로 가는 야적장 문", "en": "The yard door to the sifting hall"}}]
+  },
+  {"flag": "lm_vault_open", "effects": [{"type": "unlock", "object": "hours_door"}]},
+  {"flag": "lm_roof_known", "effects": [{"type": "mark", "cell": [68, 52], "text": {"ko": "지붕으로 오르는 사다리", "en": "The ladder to the rooftops"}}]},
+  {"flag": "lm_dariya_met", "effects": [{"type": "mark", "spawn": "salome", "text": {"ko": "조합장 — 다리야의 빚", "en": "The guildmaster: Dariya's debt"}}]},
+  {
+   "flag": "lm_sand_burned",
+   "effects": [
+    {"type": "break", "object": "lamp_plaza_a"},
+    {"type": "break", "object": "lamp_plaza_b"},
+    {"type": "break", "object": "lamp_plaza_c"},
+    {"type": "break", "object": "lamp_plaza_d"},
+    {"type": "break", "object": "lamp_yard_a"},
+    {"type": "break", "object": "lamp_yard_b"},
+    {"type": "break", "object": "lamp_hall_a"},
+    {"type": "break", "object": "lamp_hall_b"},
+    {"type": "link", "link": {"surface": "slow_time", "cell": [33, 37], "radius": 2}},
+    {"type": "link", "link": {"surface": "slow_time", "cell": [44, 40], "radius": 2}},
+    {"type": "link", "link": {"surface": "slow_time", "cell": [22, 36], "radius": 2}},
+    {"type": "link", "link": {"surface": "slow_time", "cell": [47, 23], "radius": 2}}
+   ]
+  }
+ ],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [
+   {
+    "note_ko": "저울추 가게",
+    "rect": [29, 26, 35, 31],
+    "style": "cottage",
+    "house": "closed_1",
+    "storey": 0,
+    "base": 3,
+    "outer": [[3, 4], [7, 2.0]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.6}
+   },
+   {
+    "note_ko": "등잔 가게",
+    "rect": [42, 26, 49, 31],
+    "style": "cottage",
+    "house": "closed_2",
+    "storey": 0,
+    "base": 3,
+    "outer": [[3, 4], [7, 2.0]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "slate", "rise": 0.55}
+   },
+   {
+    "note_ko": "늙은 시계공 집",
+    "rect": [11, 41, 17, 47],
+    "style": "cottage",
+    "house": "closed_3",
+    "storey": 0,
+    "base": 3,
+    "outer": [[3, 4], [7, 1.8]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.6}
+   },
+   {
+    "note_ko": "밥집",
+    "rect": [20, 42, 27, 47],
+    "style": "cottage",
+    "house": "closed_4",
+    "storey": 0,
+    "base": 3,
+    "outer": [[3, 4], [7, 2.0]],
+    "closed": true,
+    "lit": true,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.6, "chimneys": [[22.0, 43.5]]}
+   },
+   {
+    "note_ko": "빈 쪽방",
+    "rect": [44, 54, 50, 59],
+    "style": "cottage",
+    "house": "closed_5",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 3], [5, 1.6]],
+    "closed": true,
+    "lit": false,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
+   },
+   {
+    "note_ko": "겹친 쪽방",
+    "rect": [55, 55, 62, 60],
+    "style": "cottage",
+    "house": "closed_6",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 4], [6, 2.0]],
+    "closed": true,
+    "lit": false,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.6}
+   },
+   {
+    "note_ko": "무너져 가는 쪽방",
+    "rect": [44, 64, 51, 69],
+    "style": "cottage",
+    "house": "closed_7",
+    "storey": 0,
+    "base": 2,
+    "outer": [[2, 3], [5, 1.4]],
+    "closed": true,
+    "lit": false,
+    "roof": {"type": "ew", "key": "shingle", "rise": 0.5}
+   }
+  ],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "air": {"motes": [["dust", 2]], "density": 0.9, "haze": 0.1, "mist_col": [0.86, 0.7, 0.48], "mist": [0.7, 1.2, 0.16, 0.03]},
+  "moods": [
+   {"exposure": 1.0, "tint": [1.08, 1.0, 0.88], "shadow": [0.8, 0.74, 0.84]},
+   {"zone": "back_alley", "exposure": 0.9, "tint": [0.92, 0.94, 1.04], "shadow": [0.62, 0.64, 0.84]},
+   {"zone": "sift_hall", "exposure": 0.92, "tint": [1.1, 0.94, 0.76], "shadow": [0.66, 0.56, 0.62]},
+   {"zone": "plaza", "when": ["lm_sand_burned"], "exposure": 0.86, "tint": [0.94, 0.92, 1.0], "shadow": [0.62, 0.62, 0.82]}
+  ],
+  "caves": [[128, 2, 40, 30]],
+  "props": [
+   {"id": "signpost", "v": "two", "at": [47, 11]},
+   {"id": "cart", "v": "sacks", "at": [47, 7]},
+   {"id": "market_stall", "v": "produce", "at": [25, 33]},
+   {"id": "market_stall", "v": "cloth", "at": [30, 36]},
+   {"id": "market_stall", "v": "pottery", "at": [41, 43]},
+   {"id": "market_stall", "v": "empty", "at": [46, 43]},
+   {"id": "market_stall", "v": "bread", "at": [22, 49]},
+   {"id": "plaza_monument", "v": "sundial", "at": [36, 38]},
+   {"id": "fountain", "v": "dry", "at": [28, 40]},
+   {"id": "notice_board", "v": "notices", "at": [38, 17]},
+   {"id": "queue_posts", "v": "rope", "at": [33, 20]},
+   {"id": "queue_posts", "v": "single", "at": [31, 20]},
+   {"id": "handcart", "v": "loaded", "at": [28, 18]},
+   {"id": "crate", "v": "stack", "at": [55, 19]},
+   {"id": "barrel", "v": "stack", "at": [57, 18]},
+   {"id": "cart", "v": "hay", "at": [64, 20]},
+   {"id": "hay_bale", "v": "stack", "at": [68, 19]},
+   {"id": "tent", "v": "canvas", "at": [15, 20]},
+   {"id": "tent", "v": "canvas_b", "at": [20, 19]},
+   {"id": "firepit", "v": "embers", "at": [18, 22]},
+   {"id": "well", "v": "plain", "at": [50, 48]},
+   {"id": "bench", "v": "base", "at": [34, 43]},
+   {"id": "street_tree", "v": "ring", "at": [20, 40]},
+   {"id": "street_tree", "v": "trimmed", "at": [49, 41]},
+   {"id": "planter", "v": "shrub", "at": [54, 29]},
+   {"id": "statue", "v": "headless", "at": [55, 38]},
+   {"id": "flag_pole", "v": "quartered", "at": [54, 26]},
+   {"id": "shop_sign", "v": "inn", "at": [20, 38]},
+   {"id": "weapon_rack", "v": "full", "at": [14, 53]},
+   {"id": "bench", "v": "base", "at": [19, 53]},
+   {"id": "bench", "v": "base", "at": [31, 53]},
+   {"id": "bench", "v": "broken", "at": [37, 58]},
+   {"id": "bench", "v": "base", "at": [37, 62]},
+   {"id": "bench", "v": "base", "at": [13, 58]},
+   {"id": "flag_pole", "v": "chevron", "at": [16, 53]},
+   {"id": "flag_pole", "v": "tattered", "at": [36, 53]},
+   {"id": "barrel", "v": "intact", "at": [38, 68]},
+   {"id": "treasure_coffer", "v": "closed", "at": [14, 69]},
+   {"id": "scale", "v": "coins", "at": [29, 52]},
+   {"id": "junk_pile", "v": "large", "at": [43, 52]},
+   {"id": "crate", "v": "broken", "at": [52, 68]},
+   {"id": "clothesline", "v": "sheets", "at": [53, 63]},
+   {"id": "washtub", "v": "empty", "at": [52, 58]},
+   {"id": "barrel", "v": "broken", "at": [63, 54]},
+   {"id": "street_lamp", "v": "bent", "at": [54, 52]},
+   {"id": "street_lamp", "v": "unlit", "at": [47, 61]},
+   {"id": "street_lamp", "v": "unlit", "at": [63, 64]},
+   {"id": "crate", "v": "stack", "at": [66, 64]},
+   {"id": "sack", "v": "pile", "at": [66, 66]},
+   {"id": "handcart", "v": "tipped", "at": [72, 67]},
+   {"id": "chimney", "v": "stone", "at": [66, 47]},
+   {"id": "chimney", "v": "brick", "at": [71, 48]},
+   {"id": "workbench", "v": "tools", "at": [145, 17]},
+   {"id": "workbench", "v": "empty", "at": [150, 17]},
+   {"id": "workbench", "v": "tools", "at": [153, 18]},
+   {"id": "workbench", "v": "empty", "at": [146, 22]},
+   {"id": "storage_jar", "v": "group", "at": [156, 26]},
+   {"id": "storage_jar", "v": "amphora", "at": [158, 24]},
+   {"id": "goods_shelf", "v": "hardware", "at": [146, 8]},
+   {"id": "goods_shelf", "v": "sparse", "at": [152, 8]},
+   {"id": "cart", "v": "sacks", "at": [138, 12]},
+   {"id": "grain_bin", "v": "full", "at": [155, 12]},
+   {"id": "grain_bin", "v": "low", "at": [157, 13]},
+   {"id": "price_tags", "v": "chalk_board", "at": [26, 34]},
+   {"id": "straw_scatter", "v": "b", "at": [24, 34]},
+   {"id": "carpet", "v": "worn", "at": [30, 37]},
+   {"id": "offerings", "v": "coins", "at": [36, 40]},
+   {"id": "dust", "v": "drift", "at": [53, 53]},
+   {"id": "bottle_shards", "v": "clear", "at": [53, 51]},
+   {"id": "bones", "v": "scatter_b", "at": [29, 60]},
+   {"id": "skull", "v": "single", "at": [22, 58]},
+   {"id": "carpet", "v": "red", "at": [28, 51]},
+   {"id": "dust", "v": "drift", "at": [148, 18]},
+   {"id": "dust", "v": "drift", "at": [154, 16]},
+   {"id": "dust", "v": "b", "at": [143, 21]},
+   {"id": "ledger", "v": "open", "at": [150, 10]},
+   {"id": "abandoned_things", "v": "satchel", "at": [142, 25]},
+   {"id": "abandoned_things", "v": "boot", "at": [144, 26]},
+   {"id": "abandoned_things", "v": "bundle", "at": [140, 24]}
+  ],
+  "ruin_build": [{"kind": "tree", "x": 12.5, "z": 22.5, "s": 1.0, "leaf": "leaves_red"}, {"kind": "tree", "x": 60.5, "z": 21.5, "s": 1.1, "leaf": "leaves_red"}],
+  "ruin_block": [[12, 22], [60, 21]]
+ },
+ "world_rect": [0, 0, 84, 84],
+ "floors": [{"id": "sift_hall", "rect": [128, 2, 40, 30], "kind": "cave", "name": {"ko": "체질장", "en": "The Sifting Hall"}, "dark": true}],
+ "layers": [
+  {"type": "fill", "material": "grass", "floor": "ground_meadow", "height": 3},
+  {"type": "region", "note_ko": "북쪽 밀밭", "points": [[0, 0], [84, 0], [84, 15], [0, 15]], "height": 3, "wobble": 0.8, "material": "earth", "floor": "ground_redsoil", "edge": "slope"},
+  {"type": "region", "note_ko": "장터 안마당", "points": [[8, 16], [76, 16], [76, 73], [8, 73]], "height": 3, "wobble": 0, "material": "earth", "floor": "ground_hardpan", "edge": "none"},
+  {"type": "region", "note_ko": "서쪽 바위 등", "points": [[0, 14], [7.5, 15], [7.5, 84], [0, 84]], "height": 9, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "region", "note_ko": "동쪽 바위 등", "points": [[76, 15], [84, 14], [84, 84], [76, 84]], "height": 9, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "region", "note_ko": "남쪽 바위 등", "points": [[7, 73], [76, 73], [76, 84], [7, 84]], "height": 9, "wobble": 0, "material": "stone", "floor": "ground_rock", "edge": "cliff"},
+  {"type": "flags", "note_ko": "바위 등은 못 간다(서)", "points": [[0, 15], [8, 15], [8, 84], [0, 84]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "바위 등은 못 간다(동)", "points": [[76, 15], [84, 15], [84, 84], [76, 84]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "바위 등은 못 간다(남)", "points": [[8, 73], [76, 73], [76, 84], [8, 84]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "북문 앞마당", "points": [[9, 17], [75, 17], [75, 25], [9, 25]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "장마당", "points": [[9, 25], [53, 25], [53, 51], [9, 51]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "저울 회관 단", "points": [[53, 25], [75, 25], [75, 46], [53, 46]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_brick", "edge": "cliff"},
+  {"type": "region", "note_ko": "뒷골목", "points": [[42, 51], [75, 51], [75, 72], [42, 72]], "height": 2, "wobble": 0, "material": "earth", "floor": "ground_mud", "edge": "cliff"},
+  {"type": "region", "note_ko": "창고 지붕", "points": [[61, 46], [75, 46], [75, 51], [61, 51]], "height": 8, "wobble": 0, "material": "wood", "floor": "room_wood", "edge": "cliff"},
+  {"type": "region", "note_ko": "지붕길 널다리", "points": [[73, 33], [75, 33], [75, 46], [73, 46]], "height": 8, "wobble": 0, "material": "wood", "floor": "room_wood", "edge": "cliff"},
+  {"type": "region", "note_ko": "투기장 관중석", "points": [[12, 51], [41, 51], [41, 72], [12, 72]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "cliff"},
+  {"type": "region", "note_ko": "투기장 바닥", "points": [[17, 55], [36, 55], [36, 68], [17, 68]], "height": 1, "wobble": 0, "material": "sand", "floor": "floor_dirt", "edge": "cliff"},
+  {"type": "region", "note_ko": "저울추 가게 터", "points": [[29, 26], [36, 26], [36, 32], [29, 32]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "저울추 가게", "points": [[33, 31], [35, 31], [35, 26], [29, 26], [29, 31], [31, 31]], "material": "stone"},
+  {"type": "flags", "note_ko": "저울추 가게 안(닫힘)", "points": [[30, 27], [35, 27], [35, 31], [30, 31]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "등잔 가게 터", "points": [[42, 26], [50, 26], [50, 32], [42, 32]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "등잔 가게", "points": [[46, 31], [49, 31], [49, 26], [42, 26], [42, 31], [44, 31]], "material": "stone"},
+  {"type": "flags", "note_ko": "등잔 가게 안(닫힘)", "points": [[43, 27], [49, 27], [49, 31], [43, 31]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "늙은 시계공 집 터", "points": [[11, 41], [18, 41], [18, 48], [11, 48]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "늙은 시계공 집", "points": [[15, 47], [17, 47], [17, 41], [11, 41], [11, 47], [13, 47]], "material": "stone"},
+  {"type": "flags", "note_ko": "늙은 시계공 집 안(닫힘)", "points": [[12, 42], [17, 42], [17, 47], [12, 47]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "밥집 터", "points": [[20, 42], [28, 42], [28, 48], [20, 48]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "밥집", "points": [[24, 47], [27, 47], [27, 42], [20, 42], [20, 47], [22, 47]], "material": "stone"},
+  {"type": "flags", "note_ko": "밥집 안(닫힘)", "points": [[21, 43], [27, 43], [27, 47], [21, 47]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "빈 쪽방 터", "points": [[44, 54], [51, 54], [51, 60], [44, 60]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "빈 쪽방", "points": [[48, 59], [50, 59], [50, 54], [44, 54], [44, 59], [46, 59]], "material": "stone"},
+  {"type": "flags", "note_ko": "빈 쪽방 안(닫힘)", "points": [[45, 55], [50, 55], [50, 59], [45, 59]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "겹친 쪽방 터", "points": [[55, 55], [63, 55], [63, 61], [55, 61]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "겹친 쪽방", "points": [[59, 60], [62, 60], [62, 55], [55, 55], [55, 60], [57, 60]], "material": "stone"},
+  {"type": "flags", "note_ko": "겹친 쪽방 안(닫힘)", "points": [[56, 56], [62, 56], [62, 60], [56, 60]], "flags": ["impassable"]},
+  {"type": "region", "note_ko": "무너져 가는 쪽방 터", "points": [[44, 64], [52, 64], [52, 70], [44, 70]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "무너져 가는 쪽방", "points": [[48, 69], [51, 69], [51, 64], [44, 64], [44, 69], [46, 69]], "material": "stone"},
+  {"type": "flags", "note_ko": "무너져 가는 쪽방 안(닫힘)", "points": [[45, 65], [51, 65], [51, 69], [45, 69]], "flags": ["impassable"]},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [83, 0], [83, 83], [0, 83], [0, 0]], "material": "stone"},
+  {"type": "flags", "note_ko": "북쪽 길 트임", "points": [[40, 0], [45, 0], [45, 1], [40, 1]], "flags": ["impassable"]},
+  {"type": "wall", "note_ko": "장터 담 서·북서", "points": [[38, 16], [8, 16], [8, 72], [75, 72], [75, 16], [46, 16]], "material": "stone"},
+  {"type": "path", "note_ko": "북쪽 밀밭 길 → 북문", "points": [[42.5, 0.5], [42.5, 8], [42.5, 18]], "width": 3.2, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "앞마당 → 장마당 큰길", "points": [[42.5, 18], [39, 26], [38.5, 36], [36, 44], [30, 51]], "width": 3.0, "material": "stone", "floor": "floor_flag", "grade": false},
+  {"type": "path", "note_ko": "장마당 → 회관", "points": [[38, 35.5], [46, 35.5], [53, 35.5]], "width": 2.6, "material": "stone", "floor": "floor_flag", "grade": false},
+  {"type": "region", "note_ko": "회관 단 계단", "points": [[52, 34], [53, 34], [53, 38], [52, 38]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "회관 단 남쪽 계단 위", "points": [[54, 46], [57, 46], [57, 47], [54, 47]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "회관 단 남쪽 계단 아래", "points": [[54, 47], [57, 47], [57, 51], [54, 51]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "투기장 내려가는 계단 3", "points": [[25, 55], [28, 55], [28, 56], [25, 56]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "투기장 내려가는 계단 2", "points": [[25, 56], [28, 56], [28, 57], [25, 57]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_cobble", "edge": "none"},
+  {"type": "region", "note_ko": "투기장 상품 궤짝 턱", "points": [[13, 68], [17, 68], [17, 71], [13, 71]], "height": 5, "wobble": 0, "material": "wood", "floor": "room_wood", "edge": "cliff"},
+  {"type": "light", "note_ko": "뒷골목 어스름", "points": [[42, 51], [75, 51], [75, 72], [42, 72]], "light": "dim"},
+  {
+   "type": "region",
+   "note_ko": "느려지는 골목 가",
+   "points": [[52, 61], [61, 61], [61, 67], [52, 67]],
+   "height": 2,
+   "wobble": 0,
+   "material": "earth",
+   "floor": "ground_mud",
+   "edge": "none",
+   "surface": "slow_time"
+  },
+  {
+   "type": "region",
+   "note_ko": "느려지는 쪽방 앞",
+   "points": [[45, 60], [51, 60], [51, 64], [45, 64]],
+   "height": 2,
+   "wobble": 0,
+   "material": "earth",
+   "floor": "ground_mud",
+   "edge": "none",
+   "surface": "slow_time"
+  },
+  {
+   "type": "region",
+   "note_ko": "느려지는 모퉁이",
+   "points": [[66, 53], [72, 53], [72, 57], [66, 57]],
+   "height": 2,
+   "wobble": 0,
+   "material": "earth",
+   "floor": "ground_mud",
+   "edge": "none",
+   "surface": "slow_time"
+  },
+  {"type": "wall", "note_ko": "야적장 담", "points": [[64, 62], [74, 62]], "material": "stone"},
+  {"type": "wall", "note_ko": "야적장 담 서쪽", "points": [[64, 62], [64, 71]], "material": "stone"},
+  {
+   "type": "scatter",
+   "note_ko": "길가 마른 나무 서쪽",
+   "points": [[4, 3], [34, 3], [34, 13], [4, 13]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.14,
+   "min_gap": 4,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "길가 마른 나무 동쪽",
+   "points": [[50, 3], [80, 3], [80, 13], [50, 13]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.14,
+   "min_gap": 4,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "멈춘 밀",
+   "props": [["grass_tall", 6, "dry"], ["grass_tall", 3, "wide"], ["fallen_leaves", 2, "autumn"], ["weeds", 2, "dead_bush"]],
+   "density": 0.2,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_dirt", "floor_cobble", "floor_flag", "floor_old", "floorboard"],
+   "points": [[1, 1], [83, 1], [83, 14], [1, 14]]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "장터 바닥",
+   "props": [["straw_scatter", 3, "a"], ["straw_scatter", 2, "b"], ["dust", 3, "a"], ["dust", 2, "c"], ["gravel", 2, "sparse"], ["cart_ruts", 1, "h"]],
+   "density": 0.05,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["room_wood", "floor_flag"],
+   "points": [[9, 17], [53, 17], [53, 51], [9, 51]]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "뒷골목 바닥",
+   "props": [["puddle", 3, "murky"], ["trash_heap", 1, "small"], ["dust", 4, "drift"], ["abandoned_things", 2, "boot"], ["abandoned_things", 2, "bundle"], ["mud_stain", 3, "a"]],
+   "density": 0.09,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["room_wood", "floor_flag"],
+   "points": [[42, 51], [75, 51], [75, 72], [42, 72]]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "투기장 모래",
+   "props": [["blood_splat", 2, "c"], ["drag_marks", 3, "a"], ["footprints", 3, "dust"], ["dust", 4, "b"]],
+   "density": 0.07,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_cobble"],
+   "points": [[17, 55], [36, 55], [36, 68], [17, 68]]
+  },
+  {"type": "flags", "note_ko": "[sift_hall] 층 구역 띠(본 지역 밖)", "points": [[84, 0], [170, 0], [170, 84], [84, 84]], "flags": ["wall"]},
+  {"type": "flags", "note_ko": "[sift_hall] 굴 자리", "points": [[128, 2], [168, 2], [168, 32], [128, 32]], "flags": ["wall"], "remove": true},
+  {"type": "region", "note_ko": "[sift_hall] 굴 바위 덩이", "points": [[128, 2], [168, 2], [168, 32], [128, 32]], "height": 7, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock"},
+  {"type": "flags", "note_ko": "[sift_hall] 굴 바위", "points": [[128, 2], [168, 2], [168, 32], [128, 32]], "flags": ["impassable", "blocks_sight"]},
+  {"type": "region", "note_ko": "[sift_hall] 굴 방", "points": [[130, 14], [137, 13], [137, 19], [130, 19]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_brick"},
+  {"type": "flags", "note_ko": "[sift_hall] 굴 방", "points": [[130, 14], [137, 13], [137, 19], [130, 19]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {
+   "type": "region",
+   "note_ko": "[sift_hall] 굴 방",
+   "points": [[136, 8], [144, 5], [158, 6], [161, 12], [161, 22], [155, 28], [141, 28], [136, 22]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "floor_brick"
+  },
+  {
+   "type": "flags",
+   "note_ko": "[sift_hall] 굴 방",
+   "points": [[136, 8], [144, 5], [158, 6], [161, 12], [161, 22], [155, 28], [141, 28], [136, 22]],
+   "flags": ["impassable", "blocks_sight"],
+   "remove": true
+  },
+  {"type": "region", "note_ko": "[sift_hall] 굴 방", "points": [[160, 14], [166, 13], [166, 20], [160, 20]], "height": 2, "wobble": 0, "edge": "none", "material": "stone", "floor": "floor_brick"},
+  {"type": "flags", "note_ko": "[sift_hall] 굴 방", "points": [[160, 14], [166, 13], [166, 20], [160, 20]], "flags": ["impassable", "blocks_sight"], "remove": true},
+  {"type": "light", "note_ko": "[sift_hall] 굴 어둠", "points": [[128, 2], [168, 2], [168, 32], [128, 32]], "light": "dark"},
+  {"type": "region", "note_ko": "[sift_hall] 굴 단", "points": [[142, 7], [158, 7], [159, 11], [142, 11]], "height": 4, "wobble": 0, "material": "stone", "floor": "room_wood", "edge": "none"},
+  {"type": "region", "note_ko": "[sift_hall] 굴 단", "points": [[139, 11], [142, 11], [142, 13], [139, 13]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_brick", "edge": "none"},
+  {"type": "region", "note_ko": "[sift_hall] 굴 단", "points": [[158, 11], [161, 11], [161, 13], [158, 13]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_brick", "edge": "none"}
+ ],
+ "houses": [
+  {
+   "id": "hall",
+   "note_ko": "저울 회관 — 1층 창구(조합장 살로메), 2층 문서고(계약서·신조), 지하 금고(모래시계 셋 = 차례, 따기 20)",
+   "at": [57, 28],
+   "base": 5,
+   "style": "keep",
+   "material": "stone",
+   "roof": {"type": "ew", "key": "slate", "rise": 0.6, "chimneys": [[60.0, 30.0]]},
+   "storeys": [
+    {
+     "rows": [
+      "###############",
+      "#N.....#.....U#",
+      "#......#......#",
+      "#......d......#",
+      "#......#......#",
+      "#####d#####d###",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#.............#",
+      "#####...#######"
+     ],
+     "level": 5,
+     "wall_h": 4.0,
+     "floor": "paver",
+     "name": {"ko": "저울 회관", "en": "The Scale Hall"},
+     "props": [
+      ["teller_counter", "closed", 3, 8],
+      ["teller_counter", "open", 4, 8],
+      ["teller_counter", "end", 5, 8],
+      ["scale", "weights", 10, 7],
+      ["plaza_monument", "sundial", 12, 8],
+      ["queue_posts", "rope", 8, 8, "walk"],
+      ["bank_documents", "pigeonholes", 9, 1],
+      ["bank_documents", "stacks", 12, 3],
+      ["desk", "cluttered", 10, 3],
+      ["bookshelf_tall", "full", 2, 1],
+      ["deposit_lockers", "closed", 4, 1],
+      ["deposit_lockers", "one_open", 5, 1],
+      ["bench", "base", 11, 9]
+     ],
+     "zones": [{"id": "hall_floor", "rect": [1, 1, 13, 9]}],
+     "light_sources": [
+      {"id": "hall_glim_a", "cell": [4, 7], "bright": 2, "dim": 5},
+      {"id": "hall_glim_b", "cell": [11, 7], "bright": 2, "dim": 5},
+      {"id": "hall_glim_c", "cell": [3, 3], "bright": 1, "dim": 3},
+      {"id": "hall_glim_d", "cell": [11, 2], "bright": 1, "dim": 4}
+     ]
+    },
+    {
+     "rows": [
+      "###############",
+      "#......#.....N#",
+      "#......#......#",
+      "#......d......#",
+      "#......#......#",
+      "####d###......#",
+      "#......#......#",
+      "#......#......#",
+      "#......d......#",
+      "#......#......#",
+      "###############"
+     ],
+     "level": 9,
+     "wall_h": 3.6,
+     "floor": "floorboard",
+     "name": {"ko": "회관 위층 문서고", "en": "The Hall Archive"},
+     "props": [
+      ["bookshelf_tall", "full_b", 1, 1],
+      ["bookshelf_tall", "ladder", 2, 1],
+      ["bookshelf_tall", "full", 3, 1],
+      ["ledger", "stack", 5, 2],
+      ["bank_documents", "bundles", 1, 4],
+      ["desk", "cluttered", 3, 3],
+      ["bookshelf_tall", "half", 1, 6],
+      ["bookshelf_tall", "full", 2, 6],
+      ["round_table", "candle", 4, 8],
+      ["valuables_case", "full", 9, 1],
+      ["armchair", "s", 10, 7],
+      ["big_safe", "closed", 13, 9],
+      ["gem_case", "tray", 9, 9]
+     ],
+     "zones": [{"id": "hall_upper", "rect": [1, 1, 13, 9]}],
+     "light_sources": [{"id": "archive_glim_a", "cell": [5, 2], "bright": 1, "dim": 3}, {"id": "archive_glim_b", "cell": [10, 3], "bright": 1, "dim": 4}, {"id": "archive_glim_c", "cell": [4, 8], "bright": 1, "dim": 3}],
+     "examines": [
+      {
+       "id": "lent_contract",
+       "cell": [3, 4],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 13,
+       "name": {"ko": "빌린 하루의 계약서", "en": "The Contract of the Lent Day"},
+       "success": {
+        "text": {
+         "ko": "「빌린 하루는 그 하루가 저물 때 갚는다. 갚지 못하면 하루에 하루를 더한다.」 저물 때. 이 땅에서는 열다섯 해째 아무 하루도 저물지 않았다. 갚을 날이 온 적이 없다. 이자도 붙은 적이 없다.",
+         "en": "\"A lent day is repaid when that day ends. If it is not repaid, one day is added for each day.\" When that day ends. In this land no day has ended for fifteen years. The debt has never come due. Not one day of interest was ever owed."
+        },
+        "unlock": ["lm_loophole"]
+       },
+       "fail": {
+        "text": {
+         "ko": "「빌린 하루는 그 하루가 저물 때 갚는다.」 글자가 작고 줄이 많다. 어딘가 이상한데 어디인지 짚지 못하겠다.",
+         "en": "\"A lent day is repaid when that day ends.\" The print is small and there are many lines. Something is off, though you can't say where."
+        }
+       }
+      },
+      {
+       "id": "vault_motto",
+       "cell": [10, 3],
+       "ability": "int",
+       "skill": "history",
+       "dc": 12,
+       "name": {"ko": "조합의 신조 액자", "en": "The Guild's Framed Creed"},
+       "success": {
+        "text": {
+         "ko": "「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 액자 뒤에 모래시계 셋이 그려져 있다. 흰 것, 검은 것, 붉은 것. 금고의 차례다.",
+         "en": "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" On the back of the frame are three hourglasses: white, black, red. It is the order of the vault."
+        }
+       },
+       "fail": {"text": {"ko": "「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」", "en": "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\""}}
+      }
+     ],
+     "objects": [
+      {
+       "cell": [13, 5],
+       "id": "archive_chest",
+       "material": "wood",
+       "hp": 12,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "chest.locked",
+       "art_open": "chest.open",
+       "lock": {"dc": 15, "key": "", "locked": true},
+       "loot": {"gold": 70, "hourglass_sand": 1}
+      }
+     ]
+    }
+   ],
+   "cellar": {
+    "rows": [
+     "###############",
+     "#U............#",
+     "#.............#",
+     "#.............#",
+     "#.............#",
+     "######d########",
+     "#.............#",
+     "#.............#",
+     "#.............#",
+     "#.............#",
+     "###############"
+    ],
+    "level": 4,
+    "wall_h": 3.8,
+    "floor": "paver",
+    "name": {"ko": "시간 금고", "en": "The Vault of Hours"},
+    "props": [
+     ["bank_grille", "panel", 2, 3],
+     ["deposit_lockers", "closed", 9, 1],
+     ["deposit_lockers", "looted", 10, 1],
+     ["strongbox", "closed", 13, 1],
+     ["coin_piles", "sack", 2, 6, "walk"],
+     ["coin_piles", "tray", 12, 6, "walk"],
+     ["storage_jar", "group", 1, 9],
+     ["storage_jar", "amphora", 13, 9],
+     ["trinket", "hourglass", 4, 9, "walk"],
+     ["trinket", "hourglass", 10, 9, "walk"]
+    ],
+    "zones": [{"id": "vault_front", "rect": [1, 1, 13, 4]}, {"id": "hall_vault", "rect": [1, 6, 13, 4]}],
+    "light_sources": [{"id": "vault_glim_a", "cell": [6, 2], "bright": 4, "dim": 8}, {"id": "vault_glim_b", "cell": [7, 8], "bright": 4, "dim": 8}],
+    "objects": [
+     {
+      "id": "glass_black",
+      "cell": [5, 2],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "검은 모래시계 뒤집기", "en": "Turn the black hourglass"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [
+        {
+         "sequence": "lm_vault",
+         "step": 2,
+         "of": 3,
+         "flag": "lm_vault_open",
+         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗는다. 종이 운다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
+         "note": {"ko": "모래가 다 떨어지지 않고 멈춘다", "en": "The sand stops halfway"}
+        }
+       ],
+       "requires": ["!lm_vault_open"]
+      }
+     },
+     {
+      "id": "glass_red",
+      "cell": [7, 2],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "붉은 모래시계 뒤집기", "en": "Turn the red hourglass"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [
+        {
+         "sequence": "lm_vault",
+         "step": 3,
+         "of": 3,
+         "flag": "lm_vault_open",
+         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗는다. 종이 운다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
+         "note": {"ko": "모래가 다 떨어지지 않고 멈춘다", "en": "The sand stops halfway"}
+        }
+       ],
+       "requires": ["!lm_vault_open"]
+      }
+     },
+     {
+      "id": "glass_white",
+      "cell": [9, 2],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "lock_pedestal.locked",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "흰 모래시계 뒤집기", "en": "Turn the white hourglass"},
+       "art_off": "lock_pedestal.locked",
+       "art_on": "lock_pedestal.unlocked",
+       "links": [
+        {
+         "sequence": "lm_vault",
+         "step": 1,
+         "of": 3,
+         "flag": "lm_vault_open",
+         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗는다. 종이 운다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
+         "note": {"ko": "모래가 다 떨어지지 않고 멈춘다", "en": "The sand stops halfway"}
+        }
+       ],
+       "requires": ["!lm_vault_open"]
+      }
+     },
+     {
+      "id": "hours_door",
+      "cell": [6, 5],
+      "material": "metal",
+      "hp": 60,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "locked_door.iron_barred",
+      "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+      "lock": {"dc": 20, "key": "", "locked": true}
+     },
+     {
+      "id": "first_hour_stand",
+      "cell": [7, 7],
+      "material": "metal",
+      "hp": 30,
+      "ac": 19,
+      "blocks_movement": true,
+      "art": "pedestal.orb",
+      "lever": {
+       "on": false,
+       "verb": {"ko": "받침에서 반지를 집어 든다", "en": "Lift the ring from its stand"},
+       "art_off": "pedestal.orb",
+       "art_on": "pedestal.empty",
+       "links": [{"flag": "lm_first_hour", "do": "on", "note": {"ko": "반지 안쪽에서 모래 한 알이 구른다", "en": "A single grain rolls inside the ring"}}],
+       "once": true
+      }
+     },
+     {
+      "cell": [11, 8],
+      "id": "hours_chest",
+      "material": "wood",
+      "hp": 12,
+      "ac": 15,
+      "blocks_movement": true,
+      "art": "chest.locked",
+      "art_open": "chest.open",
+      "lock": {"dc": 15, "key": "", "locked": true},
+      "loot": {"gold": 140, "hourglass_sand": 2}
+     }
+    ],
+    "examines": [
+     {
+      "id": "debt_ledger",
+      "cell": [3, 8],
+      "ability": "int",
+      "skill": "investigation",
+      "dc": 10,
+      "name": {"ko": "빚 장부", "en": "The Ledger of Debts"},
+      "success": {
+       "text": {
+        "ko": "이름마다 빌린 하루와 갚을 하루가 적혀 있다. 다리야 — 하루. 갚을 것 삼천 하루. 밑에 작은 글씨. 「동생 쪽이 모래가 더 나온다.」 장부를 통째로 품에 넣었다.",
+        "en": "Every name has a column for days lent and days owed. Dariya: one day lent. Three thousand owed. Beneath, in small writing: \"The brother will yield more sand.\" You take the whole ledger."
+       },
+       "unlock": ["lm_ledger"]
+      },
+      "fail": {
+       "text": {
+        "ko": "이름마다 빌린 하루와 갚을 하루가 적혀 있다. 다리야 — 하루. 갚을 것 삼천 하루. 장부를 통째로 품에 넣었다.",
+        "en": "Every name has a column for days lent and days owed. Dariya: one day lent. Three thousand owed. You take the whole ledger."
+       },
+       "unlock": ["lm_ledger"]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "inn",
+   "note_ko": "빚꾼 여인숙 — 다리야와 유스가 묵는 방, 쉼터",
+   "at": [11, 27],
+   "base": 3,
+   "style": "cottage",
+   "material": "wood",
+   "roof": {"type": "ew", "key": "shingle", "rise": 0.6, "chimneys": [[18.0, 28.5]]},
+   "storeys": [
+    {
+     "rows": [
+      "#################",
+      "#....#....#.....#",
+      "#....#....#.....#",
+      "#....d....d.....#",
+      "######....#######",
+      "#...............#",
+      "#...............#",
+      "#...............#",
+      "#...............#",
+      "######...########"
+     ],
+     "level": 3,
+     "wall_h": 3.4,
+     "floor": "floorboard",
+     "name": {"ko": "빚꾼 여인숙", "en": "The Debtors' Inn"},
+     "props": [
+      ["bunk_bed", "messy", 1, 1],
+      ["bunk_bed", "made", 3, 1],
+      ["bunk_bed", "messy", 12, 1],
+      ["bunk_bed", "messy", 14, 1],
+      ["bedroll", "used", 12, 3, "walk"],
+      ["fireplace", "lit", 7, 1],
+      ["inn_bar", "straight", 2, 5],
+      ["inn_bar", "mugs", 3, 5],
+      ["keg_rack", "tapped", 1, 5],
+      ["round_table", "candle", 7, 7],
+      ["stool", "base", 6, 7, "walk"],
+      ["long_table", "broken", 11, 6],
+      ["washtub", "laundry", 14, 8],
+      ["blanket", "crumpled", 13, 8, "walk"]
+     ],
+     "zones": [{"id": "debtor_inn", "rect": [1, 1, 15, 8]}],
+     "light_sources": [{"id": "inn_hearth", "cell": [7, 2], "bright": 3, "dim": 4}, {"id": "inn_candle", "cell": [7, 7], "bright": 2, "dim": 3}]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

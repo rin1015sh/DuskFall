@@ -235,6 +235,59 @@
         },
         {
           "text": {
+            "ko": "[설득] (판결문을 편다. 하스트의 인장이 찍혀 있다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 태우지 못한 건 당신이에요. 옳은 줄 알았으니까.",
+            "en": "[Persuasion] (Unfold the verdict, with Hast's seal on it.) \"A king may not call his people's endings a tax.\" You could have had it burned. You knew it was right."
+          },
+          "requires": [
+            "lg_verdict",
+            "lg_verdict_sealed",
+            "!lg_sold"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] (로엔의 판결문을 편다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 판사는 아직 기다려요. 당신이 읽기를.",
+            "en": "[Persuasion] (Unfold Roen's verdict.) \"A king may not call his people's endings a tax.\" The judge is still waiting. For you to read it."
+          },
+          "requires": [
+            "lg_verdict",
+            "!lg_verdict_sealed",
+            "!lg_sold"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 14
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
+            "ko": "[설득] (광장에서 글 읽는 소리가 올라온다) 들려요? 하스트 판사예요. 하나만 물어 달랬어요. 물었느냐고.",
+            "en": "[Persuasion] (A voice is reading aloud, far down in the square.) Can you hear? That's Judge Hast. I was told to put one question to you. Did you ask them?"
+          },
+          "requires": [
+            "lg_judge_free",
+            "lg_home"
+          ],
+          "check": {
+            "ability": "cha",
+            "skill": "persuasion",
+            "dc": 12
+          },
+          "success": "yield",
+          "fail": "fight"
+        },
+        {
+          "text": {
             "ko": "당신을 도울게요.",
             "en": "I'll help you."
           },

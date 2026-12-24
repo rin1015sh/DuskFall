@@ -139,6 +139,7 @@
 
 - 건물(map_buildings.gd·building_styles.gd·building_roofs.gd): 맵 `art.buildings` [{rect, style, …}]를 지붕·창·문틀·굴뚝으로. 양식 6가지는 building_styles.
   파티가 안에 들면 그 지붕을 걷고, 닫혀 있을 때는 벽보다 큰 실내 소품을 감춘다. 지붕은 방 안 어둠이 아니라 바깥 빛을 받는다(pixel_light on_roof). 캡처 `--roofs=open|closed`.
+  지붕 `"deck"`(building_shape.gd, 2026-12-24): 배의 널 갑판과 난간, 돛대 자리는 `masts`. 선체·뱃머리는 다각형 도면으로 그린다(본보기 tools/maps/starwreck.py).
 - 여러 층 건물(building_floors.gd, 2026-12-22 — 도면 `houses`): 층마다 앞벽 묶음(front, up1…)과 roof를 따로 걷는다(1층 = 전부, 2층 = 지붕·위층만 — map_buildings.view). 복층 앞면·난간·디딤·계단·마루 두께도 여기. 
 - 안쪽 벽(building_walls.gd, 2026-12-23): 칸막이·뒷벽·옆벽·앞벽 모두 같은 높이(wall_h), 문 위는 인방(문 구멍 2.7). 사람이 있는 방(과 그 방 문)을 가리는 벽은 한 면(갈림 사이 곧은 줄 — `_runs`)씩 점무늬로 사라진다(0.25초), 나가면 돌아온다. 바닥 자취 CUT_H 0.1. 앞벽도 가릴 때만(`front_low`). 마우스는 다른 방에 0.35초 머물면 그 방도 보여 준다. 바뀔 때 `inner` 묶음을 다시 쌓고 바뀐 면만 `ghosts` 그물로 비친다. 벽보다 높은 가구는 fit_scale. 캡처 `--room=x,y` = 그 칸에 누가 있는 것처럼.
 - 안쪽 벽면 꾸미기(building_inner.gd): 양식별 징두리·벽지·기둥·돌림·창·벽걸이·촛대. 벽 그물의 일부라 벽과 같이 사라진다. 키 큰 소품·물체 칸(busy) 앞에는 걸지 않는다. 도면에서 건 소품은 meta `hung`으로 같이 숨긴다.
