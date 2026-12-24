@@ -129,6 +129,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	world["examines"] = loaded["examines"]
 	world["private_zones"] = RulesDB.get_entry("map", map_id).get("private_zones", []).duplicate(true)  # 무단 침입(trespass.gd)
 	world["collapses"] = RulesDB.get_entry("map", map_id).get("collapses", []).duplicate(true)  # 무너지는 바닥(contraptions.gd)
+	world["arenas"] = RulesDB.get_entry("map", map_id).get("arenas", []).duplicate(true)  # 보스 싸움터 장치(arena.gd)
 	world["zone_rewards"] = loaded.get("zone_rewards", {})
 	world["area_level"] = int(loaded.get("area_level", 1))
 	world["discoveries"] = loaded.get("discoveries", [])

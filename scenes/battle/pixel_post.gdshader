@@ -12,6 +12,8 @@ uniform float dither = 0.06;  // 밝기 흔들림 폭(Oklab L)
 uniform ivec2 origin_px = ivec2(0);
 // 줄여 그리면 가는 먹선이 평균에 묻혀 흐려 보이므로 대비·채도를 조금 올린다
 uniform float exposure = 1.0;  // 노출(2026-12-22 — 밝은 맵도 가운데 밝기가 60/255라 형태가 묻혔다). 밝은 쪽은 어깨로 눌러 불·창이 안 날아간다
+uniform vec3 tint_hi = vec3(1.0);  // 구역 빛 대본(map_mood.gd): 밝은 쪽·어두운 쪽 색
+uniform vec3 tint_lo = vec3(1.0);
 uniform float split_k = 0.0;   // 명암 색 나누기: 어두운 쪽 서늘·밝은 쪽 따뜻(세기)
 uniform float contrast = 1.1;
 uniform float saturation = 1.12;
@@ -90,6 +92,7 @@ void fragment() {
 		vec3 e = c * exposure;
 		c = mix(e, 1.0 - exp(-e * 1.15), smoothstep(0.45, 1.0, max(max(e.r, e.g), e.b)));
 	}
+	c *= mix(tint_lo, tint_hi, smoothstep(0.05, 0.5, dot(c, vec3(0.299, 0.587, 0.114))));
 	float y = dot(c, vec3(0.299, 0.587, 0.114));
 	if (split_k > 0.0) {
 		vec3 cool = vec3(0.9, 1.0, 1.12);

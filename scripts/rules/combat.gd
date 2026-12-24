@@ -229,6 +229,8 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 		elif not has_ranged_line(grid, attacker, target):
 			ctx["line_blocked"] = true
 			ctx["invalid"] = "보이지 않는다"  # 원거리 공격도 시야선(벽·시야 차단 칸)이 있어야 한다 — 주문·던지기와 같게(2026-12-05)
+		elif atk.has("monster_action") and load("res://scripts/rules/arena.gd").blocks(world, attacker, target, str(atk["monster_action"])):
+			ctx["invalid"] = "바늘 그림자 안에는 닿지 않는다"  # 해시계탑 꼭대기(2026-12-24)
 	return ctx
 
 

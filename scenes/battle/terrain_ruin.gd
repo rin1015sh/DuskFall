@@ -266,7 +266,7 @@ func cliff_kind(c: Vector2i) -> String:
 
 
 func _skip(c: Vector2i) -> bool:
-	return grid.in_bounds(c) and mv._veil.has(c)
+	return grid.in_bounds(c) and (mv._veil.has(c) or mv.bld_b != null and mv.bld_b.void_cells.has(c))
 
 
 # ── 경계선 ─────────────────────────────────────────
@@ -292,7 +292,7 @@ func build_chunk(rect: Rect2i) -> Dictionary:
 			if _skip(c) or mv.bld_b != null and mv.bld_b.owns(c):
 				continue  # 건물 벽은 map_buildings가 그린다
 			if mv.bld_b != null and mv.bld_b.house_room(c):  # 도면 집: 바닥만(복층 앞면·디딤은 building_floors)
-				if not mv.bld_b.steps.has(c):
+				if not mv.bld_b.steps.has(c) and not mv.bld_b.wells.has(c):
 					_top(c)
 				continue
 			if _stairs.has(c):

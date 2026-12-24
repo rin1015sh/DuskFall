@@ -1,0 +1,13 @@
+{
+ "schema": "cutscene_v1",
+ "id": "gnomon_last_light",
+ "map": "gnomon",
+ "on": {"flags": true},
+ "requires": ["world_sun_set"],
+ "steps": [
+  {"cam": [183, 48], "zoom": 0.5, "sec": 2.0, "mover": {"pendulum": {"speed": 0}}, "sfx": "far_bell", "wait": 2.4},
+  {"cam": [183, 43], "zoom": 0.5, "sec": 4.0, "light": {"exposure": 0.5, "tint": [0.95, 0.7, 0.85], "shadow": [0.6, 0.55, 0.95]}, "light_sec": 4.0, "text": {"ko": "열다섯 해 만에 그림자가 길어진다.", "en": "For the first time in fifteen years, the shadows grow long."}, "wait": 4.6},
+  {"light": {"exposure": 0.16, "tint": [0.6, 0.65, 1.1], "shadow": [0.5, 0.55, 1.1]}, "light_sec": 3.0, "fade": 1, "fade_sec": 3.0, "wait": 3.0}
+ ],
+ "source": "original"
+}

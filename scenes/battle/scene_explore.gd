@@ -20,7 +20,7 @@ func _init(scene: BattleScene) -> void:
 ## 탐험 중 WASD = 고른 캐릭터 직접 걷기(컨트롤러식, 화면 기준 — 카메라 회전 없음: W 북·S 남·A 서·D 동, 둘 누르면 대각선).
 ## 누르고 있는 동안 걸음이 끝나 갈 때마다 한 칸씩. 묶인 파티원은 따라온다(Exploration.step_dir).
 func _wasd_walk() -> void:
-	if not s.exploring or s.dlg != null or s.selected == null or s.selected.team != "party" or not s.views.has(s.selected):
+	if not s.exploring or s.cut.playing or s.dlg != null or s.selected == null or s.selected.team != "party" or not s.views.has(s.selected):
 		return
 	if (s.sheet != null and s.sheet.visible) or (s.spellbook != null and s.spellbook.visible) or (s.level_win != null and s.level_win.visible):
 		return

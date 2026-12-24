@@ -32,6 +32,12 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 			zone_cells[z].append(c)
 	var links: Dictionary = load("res://scripts/rules/floor_links.gd").link_map(map)
 	var shut := _open_story_doors(grid, map)
+	var hid: Array[Vector2i] = []  # 숨은 문은 찾은 셈 치고 잰다(안쪽 방·지름길도 점검)
+	for sc: Dictionary in map.get("secrets", []):
+		var c := Vector2i(int(sc["cell"][0]), int(sc["cell"][1]))
+		if grid.in_bounds(c) and grid.has_flag(c, "wall"):
+			grid.set_flag(c, "wall", false)
+			hid.append(c)
 	var reached := flood(grid, starts, 1, links)
 	var big := flood(grid, starts, 2, links)  # 큰 생물은 연결을 못 쓰지만, 층 안 구역의 길 폭을 재려고 건넌 것으로 친다
 	var out := {"reached": reached, "unreached": [], "isolated": 0, "big_blocked": []}
@@ -58,6 +64,8 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 			out["isolated"] += 1
 	for c: Vector2i in shut:
 		grid.place_object(c, shut[c])
+	for c: Vector2i in hid:
+		grid.set_flag(c, "wall")
 	return out
 
 
@@ -84,6 +92,9 @@ static func _open_story_doors(grid: Node, map: Dictionary) -> Dictionary:
 static func _in_house(map: Dictionary, c: Vector2i) -> bool:
 	for b: Dictionary in map.get("art", {}).get("buildings", []):
 		if b.has("house") and c.x >= int(b["rect"][0]) and c.x <= int(b["rect"][2]) and c.y >= int(b["rect"][1]) and c.y <= int(b["rect"][3]):
+			return true
+	for d: Dictionary in map.get("art", {}).get("decks", []):
+		if Rect2i(int(d["rect"][0]), int(d["rect"][1]), int(d["rect"][2]), int(d["rect"][3])).has_point(c):
 			return true
 	return false
 

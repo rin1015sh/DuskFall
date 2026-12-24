@@ -9,6 +9,7 @@ extends RefCounted
 ##   끝 칸에 서거나 옆 칸에서 쓰면 반대쪽 끝(사람이 있으면 가까운 빈칸)으로 옮겨 간다 — 문·레버처럼 행동은 쓰지 않는다.
 ## 이동 비용(3단계 '오르기 지점' 규칙을 그대로 넓힘): 계단·입구·뚜껑문 1칸, 사다리 1칸 + 오르는 높이 단계(levels)마다 1칸.
 ##   전투 중엔 이동력에서 빼고, 떠나는 칸에서 기회 공격 창이 열린다(이탈하면 없음). 자유 탐험은 비용 없음.
+## 빗장(bar, 2026-12-24): 한쪽 끝에서만 풀 수 있는 지름길(승강기·밧줄·빗장문) — 푼 뒤에는 flag로 기억해 양쪽에서 쓴다. AI는 풀지 못한다.
 ## 길찾기는 연결을 지나지 않는다(층마다 길을 찾고, 층을 바꾸는 건 연결을 쓸 때만). AI도 연결을 써서 쫓아온다(chase, 2026-12-22 —
 ##   사용자 결정: 플레이어와 같은 이동 비용. 전에는 위층으로 피하면 아무도 못 쫓아왔다).
 ## 건물 위층(house_plans.gd): 층에 "over" {house, storey, dx, dy}가 있으면 본 지역의 그 집 바로 위 — 화면이 제자리에 겹쳐 그린다.
@@ -16,6 +17,7 @@ extends RefCounted
 const ADJACENT := 1
 ## 끝마다 기본 그림(키트 id.변형 — a = 위·바깥 쪽, b = 아래·안쪽). 동굴 입구는 지형(절벽 구멍)이 그림이라 바깥 끝은 비운다.
 const DEFAULT_ART := {"stairs": ["stairs_down.stone", "stairs_up.stone"], "ladder": ["ladder.hatch", "ladder.wall"],
+	"lift": ["winch.idle", "winch.idle"], "rope": ["ladder.hatch", "ladder.wall"],
 	"hatch": ["manhole.open", "ladder.wall"], "cave": ["", "stairs_up.worn"]}
 
 
@@ -37,6 +39,8 @@ static func link_objects(link: Dictionary) -> Array:
 			st["name"] = (link["name_b"] as Dictionary).duplicate()  # 끝마다 다른 이름(위층으로 · 아래층으로)
 		elif not nm.is_empty():
 			st["name"] = nm.duplicate()
+		if link.has("bar"):
+			st["bar"] = (link["bar"] as Dictionary).duplicate(true)
 		var obj := {"id": "stair_" + kind, "stair": st, "blocks_movement": false}
 		var art: Variant = link.get("art_" + pair[2], (DEFAULT_ART.get(kind, ["", ""]) as Array)[0 if pair[2] == "a" else 1])
 		if str(art) != "":
@@ -105,6 +109,8 @@ static func use(world: Dictionary, cell: Vector2i, by: Node, followers: Array = 
 	var st: Dictionary = obj["stair"]
 	var to := Vector2i(int(st["to"][0]), int(st["to"][1]))
 	var cost := int(st.get("cost", 1))
+	if barred(world, st):
+		return {"ok": false, "reason": str(st["bar"]["text"].get("ko", "저쪽에서 잠겨 있다"))}
 	var tm: Variant = world.get("turns")
 	var fight: bool = tm != null and tm.in_combat
 	if fight:
@@ -135,10 +141,21 @@ static func use(world: Dictionary, cell: Vector2i, by: Node, followers: Array = 
 			grid.move_creature(f, fc)
 			taken.append(fc)
 			moved.append(f)
+	if st.has("bar") and by.team == "party" and not (world.get("flags", {}) as Dictionary).has(str(st["bar"]["flag"])):
+		if not world.has("flags"):
+			world["flags"] = {}
+		world["flags"][str(st["bar"]["flag"])] = true  # 빗장을 풀었다 — 이제 양쪽에서 쓴다
+		Dice.log_text(str(st["bar"].get("open", {}).get("ko", "지름길이 열렸다")))
 	var nm: Dictionary = st.get("name", {})
 	var who := str(by.display_name.get("ko", "")) if str(by.display_name.get("ko", "")) != "" else str(by.name)
 	Dice.log_text("%s: %s" % [who, str(nm.get("ko", "다른 층으로 옮겨 갔다"))])
 	return {"ok": true, "to": dest, "moved": moved, "cost": cost if fight else 0}
+
+
+## 빗장 걸린 쪽인가(한쪽에서만 여는 지름길 — 2026-12-24). 반대쪽에서 한 번 쓰면 열린다
+static func barred(world: Dictionary, st: Dictionary) -> bool:
+	var b: Dictionary = st.get("bar", {})
+	return not b.is_empty() and str(b["end"]) == str(st.get("end", "")) and not (world.get("flags", {}) as Dictionary).has(str(b["flag"]))
 
 
 ## AI: 다른 층의 target을 쫓는다 — 닿을 수 있는 연결 가운데 target 곁까지 이어지는 첫 연결로 걸어가고, 이동력이 남으면 건넌다.
@@ -173,8 +190,8 @@ static func _route(grid: Node, reach: Dictionary, goal: Vector2i) -> Vector2i:
 	while not queue.is_empty():
 		var cur: Array = queue.pop_front()
 		for e: Vector2i in ends:
-			if used.has(e) or not _beside(grid, cur[0], e):
-				continue
+			if used.has(e) or not _beside(grid, cur[0], e) or (grid.objects[e]["stair"] as Dictionary).has("bar"):
+				continue  # 빗장 있는 지름길은 쫓아오는 길로 쓰지 않는다
 			used[e] = true
 			var st: Dictionary = grid.objects[e]["stair"]
 			var to := Vector2i(int(st["to"][0]), int(st["to"][1]))

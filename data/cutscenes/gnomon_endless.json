@@ -1,0 +1,13 @@
+{
+ "schema": "cutscene_v1",
+ "id": "gnomon_endless",
+ "map": "gnomon",
+ "on": {"flags": true},
+ "requires": ["world_endless"],
+ "steps": [
+  {"cam": [183, 48], "zoom": 0.5, "sec": 2.0, "wait": 2.2},
+  {"cam": [183, 43], "zoom": 0.5, "sec": 4.0, "light": {"exposure": 1.7, "tint": [1.35, 1.0, 0.62], "shadow": [1.2, 0.95, 0.7], "sat": 0.7}, "light_sec": 4.0, "sfx": "amb_dread", "text": {"ko": "그림자가 멈춘다. 종은 다시 울리지 않는다.", "en": "The shadow stops. The bell will not ring again."}, "wait": 4.6},
+  {"fade": 1, "fade_sec": 2.4, "wait": 2.4}
+ ],
+ "source": "original"
+}

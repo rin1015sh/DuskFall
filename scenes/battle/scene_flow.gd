@@ -60,6 +60,18 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	var figures: Node3D = preload("res://scenes/battle/map_figures.gd").new()  # 굳은 사람·빛줄기·깃발로 바뀌는 하늘
 	s.map_view.add_child(figures)
 	figures.setup(s.map_view, s.world, s.pixel)
+	var mood: Node = preload("res://scenes/battle/map_mood.gd").new()  # 구역·깃발마다 바뀌는 빛
+	mood.focus = s.focus_cell
+	mood.instant = s.args.has("shot") and not s.args.has("cutscene")
+	s.map_view.add_child(mood)
+	mood.setup(s.map_view, s.world, s.pixel)
+	var movers: Node3D = preload("res://scenes/battle/map_movers.gd").new()  # 살아 있는 배경(진자·톱니·등불…)
+	s.map_view.add_child(movers)
+	movers.setup(s.map_view, s.world)
+	var decks: Node3D = preload("res://scenes/battle/deck_view.gd").new()  # 벽 없는 위층(비계·해시계판)
+	s.map_view.add_child(decks)
+	decks.setup(s.map_view, s.world)
+	movers.focus = func() -> Vector3: return s.cam_target
 	for c: Node in s.party + s.foes + s.world.get("roster", []):
 		if s.world["grid"].has_creature(c) and not s.views.has(c):
 			var v: Node3D = ActorView.new()

@@ -218,6 +218,9 @@ static func _danger_map(grid: Node, c: Node) -> Dictionary:
 			var n: int = Tactics.cell_danger(grid, cell)
 			if n > 0:
 				out[cell] = 6 * n
+	if grid.has_meta("warned"):  # 곧 무너질 바닥(arena.gd)
+		for cell: Vector2i in grid.get_meta("warned"):
+			out[cell] = 12
 	return out
 
 

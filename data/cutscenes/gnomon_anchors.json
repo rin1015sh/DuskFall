@@ -1,0 +1,12 @@
+{
+ "schema": "cutscene_v1",
+ "id": "gnomon_anchors",
+ "map": "gnomon",
+ "on": {"zone": "anchor_chamber"},
+ "steps": [
+  {"cam": [147, 50], "zoom": 0.5, "sec": 1.2},
+  {"mover": {"anchor_light": {"amount": 2.0, "sec": 0.8}}, "light": {"exposure": 0.72}, "sfx": "arcane", "cam": [147, 47], "zoom": 1.0, "sec": 2.0, "text": {"ko": "네 사람이 빛기둥 속에 서 있다. 빛이 이들을 비추는 것이 아니다. 이들에게서 빠져나가고 있다.", "en": "Four people stand in shafts of light. The light is not falling on them. It is leaving them."}},
+  {"mover": {"anchor_light": {"amount": 1.0, "sec": 1.0}}, "wait": 0.8}
+ ],
+ "source": "original"
+}

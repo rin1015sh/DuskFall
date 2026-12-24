@@ -61,6 +61,8 @@ var flow := SceneFlow.new(self)  # 세계 올리기·내리기·캠프·전투 �
 const SceneTurns := preload("res://scenes/battle/scene_turns.gd")
 const SceneActions := preload("res://scenes/battle/scene_actions.gd")
 var turn_ctl := SceneTurns.new(self)  # 턴 진행(_advance)·수동 턴제·턴 종료·전투 WASD 한 걸음·모은 대상으로 시전.
+const SceneCutscene := preload("res://scenes/battle/scene_cutscene.gd")
+var cut := SceneCutscene.new(self)  # 컷신(카메라·띠·자막·빛)
 var act_ui := SceneActions.new(self)  # 단축 막대 행동 고르기·실행, 칸 확정 실행, 칸 정보(우클릭), 반응·표면 이름 글.
 var world: Dictionary
 var party: Array = []
@@ -370,6 +372,8 @@ func _ready() -> void:
 		var pp: PackedStringArray = args["preview"].split(",")
 		aim_ui._show_preview(Vector2i(int(pp[0]), int(pp[1])))
 	capture._apply_cam_arg()
+	if args.has("cutscene"):  # 캡처: --cutscene=<id> [--cut_step=<n>]
+		cut.play(RulesDB.get_entry("cutscene", str(args["cutscene"])))
 	_check_combat()
 	if args.has("load_now"):
 		await get_tree().create_timer(float(args.get("load_wait", "0"))).timeout
@@ -431,7 +435,9 @@ func _check_combat() -> void:
 			dialog_ui._open_shop(pu["shop"])
 		elif pu.has("respec") and is_instance_valid(pu["respec"]):
 			RespecFlow.open(self, world, pu["respec"], _refresh)
-	if epilogue_win != null:
+	if epilogue_win != null or cut.playing:
+		return
+	if exploring and dlg == null and not world["turns"].in_combat and cut.check():
 		return
 	if exploring and dlg == null and EpilogueScreen.Epilogue.due(world):
 		epilogue_win = EpilogueScreen.open(self, world, int(args.get("epilogue", "0")))
@@ -571,7 +577,7 @@ func _apply_camera() -> void:
 		var vc := Vector2i(-1, -1)
 		if selected != null and (world.has("floors") and not world["floors"].is_empty() or not world.get("world_rect", []).is_empty()):
 			# 캡처(--cam)는 카메라 자리의 층을 본다
-			vc = Vector2i(floori(cam_target.x), floori(cam_target.z)) if args.has("cam") else world["grid"].cell_of(selected)
+			vc = Vector2i(floori(cam_target.x), floori(cam_target.z)) if args.has("cam") or cut.playing else world["grid"].cell_of(selected)
 			vr = FloorLinksV.view_rect(world, vc)
 			inside = true  # 층 안이면 층 구역 밖을 도트 빛 층이 검게 가린다
 		var in_floor: bool = inside and not FloorLinksV.floor_of(world, vc).is_empty()
@@ -617,6 +623,13 @@ func _cut_south(r: Rect2i) -> Rect2i:
 	return out
 
 
+## 빛 대본(map_mood)이 보는 칸: 고른 캐릭터, 컷신·캡처(--cam)에서는 카메라 자리
+func focus_cell() -> Vector2i:
+	if selected != null and is_instance_valid(selected) and world["grid"].has_creature(selected) and not cut.playing and not args.has("cam"):
+		return world["grid"].cell_of(selected)
+	return Vector2i(floori(cam_target.x), floori(cam_target.z))
+
+
 func _set_view_box(r: Rect2) -> void:
 	if r == _view_box:
 		return
@@ -632,6 +645,10 @@ func _on_zoom(factor: float, _at: Vector2) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if cut.input(event):
+		if not event is InputEventMouse and not event is InputEventScreenTouch:  # 누르기는 건너뛰기 단추도 받아야 한다
+			get_viewport().set_input_as_handled()
+		return
 	# 마지막 입력 장치(터치·진짜 마우스)만 기록한다 — 이벤트는 소비하지 않는다
 	if event is InputEventScreenTouch:
 		touch_ui = true
@@ -648,6 +665,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if cut.playing:
+		return
 	if router == null: return  # 시작 화면·캐릭터 생성 중(_ready가 기다림) — 맵이 아직 없다
 	if level_win != null and level_win.visible:
 		return  # 레벨 업 창이 떠 있는 동안 맵 입력 없음(Esc는 창이 받는다)
@@ -713,13 +732,13 @@ func _process(delta: float) -> void:
 	if router == null: return
 	router.update(Time.get_ticks_msec())
 	turn_ctl._check_manual_turn()
-	if exploring and dlg == null and explore != null and explore.live and not world["turns"].in_combat:
+	if exploring and dlg == null and not cut.playing and explore != null and explore.live and not world["turns"].in_combat:
 		var was: bool = not explore.walks.is_empty()
 		explore.advance(delta)
 		_check_combat()
 		if was and explore.walks.is_empty():
 			_refresh()  # 다 걸었다 — 단축 막대·상태 줄을 새 자리로
-	if exploring and dlg == null and not args.has("shot"):
+	if exploring and dlg == null and not cut.playing and not args.has("shot"):
 		_tick_acc += delta
 		# 6초 틱은 생물 TICK_STEP마리씩 여러 프레임에 나눠(렉 줄이기 5차 — 생물 50이면 한 프레임 3.5밀리초가 몰렸다)
 		if _tick_acc >= TICK_SEC and not world["turns"].tick_pending():

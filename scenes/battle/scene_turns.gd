@@ -29,6 +29,8 @@ func _advance() -> void:
 			for m: Node in downed:
 				tm.end_turn(m)
 			continue
+		while s.cut.check():  # 싸움터가 바뀌는 장면(combat 컷신)
+			await s.get_tree().process_frame
 		var c: Node = group[0]
 		var ai: bool = c.team != "party" or c.has_meta("summoner") or c.has_meta("ally") or s.args.has("autoplay") or steps_left > 0
 		if not ai:

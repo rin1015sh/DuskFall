@@ -15,6 +15,7 @@ const Roofs := preload("res://scenes/battle/building_roofs.gd")
 const Floors := preload("res://scenes/battle/building_floors.gd")
 const Inner := preload("res://scenes/battle/building_inner.gd")
 const Walls := preload("res://scenes/battle/building_walls.gd")
+const Shape := preload("res://scenes/battle/building_shape.gd")  # 둥근 탑·여덟모·ㄷ자(2026-12-24)
 const PropOrder := preload("res://scenes/battle/prop_order.gd")
 const HT := 0.27        # 벽 반 두께(칸) — 규칙은 한 칸 전부 막힘
 const CUT_H := 0.1      # 사라진 벽이 바닥에 남기는 자취(여기 벽이 있다)
@@ -31,18 +32,25 @@ var grid: Node
 var list: Array[Dictionary] = []
 var owner := {}   # 벽 칸 → 건물 번호
 var room := {}    # 안쪽 바닥 칸 → 건물 번호
+var wells := {}   # 가운데가 뚫린 층의 구멍 칸(바닥을 그리지 않는다)
+var void_cells := {}  # 위층의 꼴 밖·벽 없는 층(deck_view) — 지형을 그리지 않는다
 var smokes: Array[Vector3] = []  # 불 땐 집 굴뚝 끝(map_air가 연기를 피운다)
 var steps := {}   # 복층으로 오르는 디딤 칸(집 바닥 + 1단계) → 오르는 쪽
 var houses := {}  # 도면 집 id → 1층 건물 번호
 var view := {}    # 지금 보는 위층 {house, storey}(battle_scene) — 비면 바깥·1층
 var forced := ""  # "open"·"closed" — 캡처용(--roofs)
 var _grp := "base"
+var warp: Shape.Bend = null  # 켜져 있으면 곧은 벽 좌표를 이 둘레로 휜다(building_shape)
 var _wall_vis := {}  # 칸 → 고르기 광선용 벽 높이(view3d.cell_top)
 
 
 func _init(host) -> void:
 	mv = host
 	grid = mv.grid
+	for k: Dictionary in mv.art().get("decks", []):
+		for y in int(k["rect"][3]):
+			for x in int(k["rect"][2]):
+				void_cells[Vector2i(int(k["rect"][0]) + x, int(k["rect"][1]) + y)] = true
 	for d: Dictionary in mv.art().get("buildings", []):
 		var r: Array = d["rect"]
 		var b := {"data": d, "rect": Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]) + 1, int(r[3]) - int(r[1]) + 1),
@@ -68,6 +76,25 @@ func _init(host) -> void:
 					_wall_vis[c] = _wall_y(b, c)
 				else:
 					room[c] = i
+		if d.has("shape"):
+			Shape.prepare(self, b)
+			var pit := {}  # 뚫린 칸(O): 막지만 너머가 보인다
+			for y in range(rc.position.y, rc.end.y):
+				for x in range(rc.position.x, rc.end.x):
+					var c := Vector2i(x, y)
+					if room.get(c, -1) == i and not Shape.inside(b, c):
+						room.erase(c)  # 꼴 밖
+						if int(d.get("storey", 0)) != 0:
+							void_cells[c] = true
+			if d.has("well"):
+				var w: Dictionary = d["well"]
+				for y in range(rc.position.y, rc.end.y):
+					for x in range(rc.position.x, rc.end.x):
+						if room.get(Vector2i(x, y), -1) == i and grid.has_flag(Vector2i(x, y), "impassable") and (Vector2(x, y) + Vector2(0.5, 0.5)).distance_to(Vector2(rc.position) + Vector2(float(w["at"][0]), float(w["at"][1]))) < float(w["r"]) + 0.6:
+							pit[Vector2i(x, y)] = true
+							wells[Vector2i(x, y)] = true
+			b["pit"] = pit
+			Shape.sort_rim(self, b, i)
 		var hi := 0.0
 		for c: Vector2i in owner:
 			if owner[c] == i:
@@ -92,6 +119,8 @@ func wall_top(c: Vector2i) -> float:
 
 ## 벽 칸이 집 테두리(바깥벽)인가 — 아니면 칸막이
 func _rim(b: Dictionary, c: Vector2i) -> bool:
+	if b.has("rim"):
+		return (b["rim"] as Dictionary).has(c)
 	var rc: Rect2i = b["rect"]
 	return c.x == rc.position.x or c.y == rc.position.y or c.x == rc.end.x - 1 or c.y == rc.end.y - 1
 
@@ -105,7 +134,7 @@ func in_h(b: Dictionary) -> float:
 func _wall_y(b: Dictionary, c: Vector2i) -> float:
 	var y0 := _base(c)
 	var y := _top_of(b, y0)
-	if not _indoor(b) or c.y == (b["rect"] as Rect2i).end.y - 1:
+	if not _indoor(b) or is_front(b, c):
 		return y
 	return y0 + CUT_H if (b.get("low", {}) as Dictionary).has(c) else minf(y, y0 + in_h(b))
 
@@ -172,6 +201,39 @@ func _st(key: String) -> SurfaceTool:
 	return super._st(_grp + "|" + key)
 
 
+## 앞벽(남쪽 바깥벽) 칸인가
+func is_front(b: Dictionary, c: Vector2i) -> bool:
+	return (b["south"] as Dictionary).has(c) if b.has("south") else c.y == (b["rect"] as Rect2i).end.y - 1
+
+
+func _tri(key: String, a: Vector3, b: Vector3, c: Vector3, hint: Vector3, ca: Color, cb: Color, cc: Color, ua := Vector2.ZERO, ub := Vector2.ZERO, uc := Vector2.ZERO) -> void:
+	if warp != null:
+		hint = warp.dir((a.x + b.x + c.x) / 3.0, hint)
+		ca = _dim(ca, warp.shade(a.x))
+		cb = _dim(cb, warp.shade(b.x))
+		cc = _dim(cc, warp.shade(c.x))
+		a = warp.put(a)
+		b = warp.put(b)
+		c = warp.put(c)
+	super._tri(key, a, b, c, hint, ca, cb, cc, ua, ub, uc)
+
+
+static func _dim(c: Color, k: float) -> Color:
+	return Color(c.r * k, c.g * k, c.b * k, c.a)
+
+
+## 휜 벽에서는 긴 면을 잘라 굽는다(a-b, d-c가 벽을 따라간 변)
+func _quad(key: String, a: Vector3, b: Vector3, c: Vector3, d: Vector3, hint: Vector3, col: Array) -> void:
+	var n := 1 if warp == null or warp.pts.size() < 3 else ceili(maxf(absf(b.x - a.x), absf(c.x - d.x)) / Shape.SPLIT)
+	if n <= 1:
+		super._quad(key, a, b, c, d, hint, col)
+		return
+	for i in n:
+		var t := float(i) / n
+		var e := float(i + 1) / n
+		super._quad(key, a.lerp(b, t), a.lerp(b, e), d.lerp(c, e), d.lerp(c, t), hint, [(col[0] as Color).lerp(col[1], t), (col[0] as Color).lerp(col[1], e), (col[3] as Color).lerp(col[2], e), (col[3] as Color).lerp(col[2], t)])
+
+
 # ── 쌓기 ───────────────────────────────────────────
 func build(parent: Node3D) -> void:
 	for i in list.size():
@@ -199,7 +261,7 @@ func walls_opened(cells: Dictionary) -> void:
 			b.erase(k)
 		_build_one(i, parent)
 		for c: Vector2i in owner:
-			if owner[c] == i and c.y < (b["rect"] as Rect2i).end.y - 1:
+			if owner[c] == i and not is_front(b, c):
 				_wall_vis[c] = _wall_y(b, c)
 		(b["nodes"]["inner"] as Node3D).visible = _inner_seen(b)
 		(b["nodes"]["cut"] as Node3D).visible = bool(b["open"]) and bool(b.get("front_low", true))
@@ -227,7 +289,15 @@ func _build_one(i: int, parent: Node3D) -> void:
 	b["front_y"] = rc.end.y - 1
 	_grp = "base"
 	var inside := _indoor(b)
+	var shaped := b.has("outline")
+	if shaped:
+		Shape.build(self, b, i)
 	for y in range(rc.position.y, rc.end.y):
+		if shaped:
+			for x in range(rc.position.x, rc.end.x):
+				if owner.get(Vector2i(x, y), -1) == i and not b["rim"].has(Vector2i(x, y)):
+					_foot(Vector2i(x, y))
+			continue
 		var front := y == rc.end.y - 1
 		if front or not inside:
 			_row(i, b, y)
@@ -243,12 +313,14 @@ func _build_one(i: int, parent: Node3D) -> void:
 	if b["data"].has("house"):
 		Floors.lofts(self, b, i)
 		Floors.stairs(self, b)
-		if int(b["data"]["storey"]) == 0:
+		if shaped:
+			pass  # 위층 바깥벽은 Shape.build가 했다
+		elif int(b["data"]["storey"]) == 0:
 			Floors.facade(self, b)
 		elif int(b["data"]["storey"]) > 0:
 			Floors.slab(self, b)
 		Floors.hidden_rooms(self, b)
-	if b["data"].has("roof"):
+	if b["data"].has("roof") and not shaped:
 		_grp = "roof"
 		Roofs.new(self, b).build()
 	_grp = "base"
@@ -575,8 +647,8 @@ func _set_open(b: Dictionary, open: bool, delta: float, up := 0) -> void:
 		b["front_down"] = down
 		(b["nodes"]["cut"] as Node3D).visible = down
 		var rc: Rect2i = b["rect"]
-		for x in range(rc.position.x, rc.end.x):  # 고르기 광선도 보이는 높이로
-			var c := Vector2i(x, rc.end.y - 1)
+		var fronts: Array = b["south"].keys() if b.has("south") else range(rc.position.x, rc.end.x).map(func(x: int) -> Vector2i: return Vector2i(x, rc.end.y - 1))
+		for c: Vector2i in fronts:  # 고르기 광선도 보이는 높이로
 			if owner.has(c):
 				_wall_vis[c] = _base(c) + (CUT_H if down else wall_top(c) - _base(c))
 	if not b.has("fades"):

@@ -11,6 +11,7 @@ const STYLES := {
 	"manor": {"h": 4.0, "wall": "masonry", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "mullion", "step": 3.0, "floor": "floorboard", "gable": "masonry", "buttress": 6.0, "band": true, "quoin": true, "wainscot": true},
 	"keep": {"h": 4.0, "wall": "masonry", "inner": "masonry", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "plinth_h": 0.7, "win": "lancet", "step": 3.8, "floor": "paver", "gable": "masonry", "buttress": 5.6, "band": true, "quoin": true},
 	"chapel": {"h": 4.0, "wall": "sandstone", "inner": "plaster_in", "trim": "block_top", "cap": "block_top", "plinth": "masonry", "win": "lancet", "step": 2.3, "floor": "paver", "gable": "sandstone", "buttress": 3.4, "quoin": true},
+	"spire": {"h": 4.0, "wall": "sandstone", "inner": "sandstone", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "plinth_h": 1.0, "win": "lancet", "step": 3.1, "floor": "paver", "gable": "sandstone", "plain": true},
 	"abbey": {"h": 5.4, "wall": "whitestone", "inner": "whitestone", "trim": "block_top", "cap": "block_top", "plinth": "ashlar", "win": "lancet", "step": 2.6, "floor": "", "gable": "whitestone", "buttress": 5.2, "band": true, "quoin": true, "wainscot": true},
 }
 const Dress := preload("res://scenes/battle/building_dress.gd")
@@ -34,7 +35,10 @@ static func outer_wall(m, b: Dictionary, x0: float, x1: float, y0: float, y1: fl
 		m.wall(st["plinth"], x0 - 0.04, x1 + 0.04, y0 + ph - 0.05, y0 + ph, z + 0.094, Color(1.2, 1.2, 1.18), 1.0)
 	var n := maxi(1, roundi(w / float(st["step"])))
 	var step := w / n
-	if bool(st.get("frame", false)):
+	if bool(st.get("plain", false)):  # 휜 탑: 띠 없이 곧은 벽기둥만(띠가 겹치면 갈비뼈처럼 보인다)
+		for k in n:
+			m.panel(trim, x0 + step * k - 0.17, x0 + step * k + 0.17, y0 + ph, y1, z, 0.15, Color(0.92, 0.9, 0.86), false)
+	elif bool(st.get("frame", false)):
 		Relief.frame(m, st, x0, x1, y0, y1, z, ph, n, step)
 		Dress.lace(m, x0, x1, y1, z + 0.08)
 	elif bool(st.get("posts", false)):

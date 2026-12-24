@@ -1,0 +1,13 @@
+{
+ "schema": "cutscene_v1",
+ "id": "gnomon_ring",
+ "map": "gnomon",
+ "on": {"combat": true},
+ "requires": ["top_shaking"],
+ "steps": [
+  {"cam": "vesperon", "zoom": 1.0, "sec": 0.9, "anim": {"vesperon": "cast_point"}, "sfx": "thunder", "shake": 0.35, "light": {"exposure": 1.25, "tint": [1.3, 0.9, 0.6]}, "light_sec": 0.3},
+  {"cam": [183, 51], "zoom": 0.5, "sec": 1.6, "shake": 0.4, "sfx": "glass_break", "text": {"ko": "해가 출렁인다. 바깥 바닥의 이음매가 벌어진다.", "en": "The sun lurches. The seam of the outer ring splits open."}},
+  {"cam": [183, 49], "zoom": 0.5, "sec": 0.8, "shake": 0.2, "text": {"ko": "바깥 고리가 곧 무너진다. 안쪽 판으로!", "en": "The outer ring is about to fall. Get to the inner dial!"}}
+ ],
+ "source": "original"
+}

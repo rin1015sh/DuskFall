@@ -1,7 +1,7 @@
 extends Node3D
-## 굳은 사람·깃발로 바뀌는 하늘(그림만 — 규칙은 scripts/rules/figures.gd, 2026-12-23).
+## 굳은 사람(그림만 — 규칙은 scripts/rules/figures.gd, 2026-12-23).
 ## 1) 맵 `figures`: 간이 3D 인형(doll_rig)을 한 자세에서 멈춰 한 번만 찍는다(생물 그림과 같은 도트). amber = 호박빛, beam = 하늘의 해까지 이어진 빛줄기.
-## 2) 맵 `art.moods` [{"when", "exposure", "sfx"}]: 깃발이 맞으면 화면 밝기를 천천히 바꾼다(하늘이 내려앉는다 [2-13]). 소리는 바뀌는 순간만.
+## 깃발·구역으로 바뀌는 빛은 map_mood.gd.
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Kit3D := preload("res://scenes/kit/kit3d.gd")
@@ -11,11 +11,9 @@ const Facing8 := preload("res://scenes/battle/facing8.gd")
 const Actor := preload("res://scenes/battle/actor_view.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
-const ScreenLook := preload("res://scenes/battle/screen_look.gd")
 const AMBER := Color(1.5, 1.2, 0.8)
 const RESIN := Color(0.93, 0.62, 0.2)  # 옷·살·머리 색을 이쪽으로 당긴다
 const FOOT := 0.18   # 칸 가운데에서 발까지(actor_view와 같다)
-const MOOD_SEC := 2.5
 
 var view: Node3D
 var world: Dictionary
@@ -23,7 +21,6 @@ var pixel: Variant
 var _made := {}
 var _sig := -1
 var _t := 0.0
-var _mood := -1
 
 
 func setup(v: Node3D, w: Dictionary, px: Variant) -> void:
@@ -41,7 +38,7 @@ func _process(delta: float) -> void:
 		refresh(false)
 
 
-func refresh(first: bool) -> void:
+func refresh(_first: bool) -> void:
 	var sig := hash([world.get("flags", {}), (world.get("party", []) as Array).size()])
 	if sig == _sig or view == null:
 		return
@@ -54,7 +51,6 @@ func refresh(first: bool) -> void:
 		elif not want and _made.has(id):
 			_made[id].queue_free()
 			_made.erase(id)
-	_refresh_mood(first)
 
 
 func _build(f: Dictionary) -> Node3D:
@@ -161,26 +157,3 @@ func _beam() -> Node3D:
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
-
-
-func _refresh_mood(first: bool) -> void:
-	var list: Array = view.art().get("moods", [])
-	var now := -1
-	for i in list.size():
-		if Dialogue.requires_met(world, list[i].get("when", [])):
-			now = i
-	if now == _mood:
-		return
-	_mood = now
-	if pixel == null:
-		return
-	var post: ShaderMaterial = pixel._post
-	var base := float(ScreenLook.get_look(str(pixel.look)).get("post", {}).get("exposure", 1.0))
-	var to := base * (float(list[now].get("exposure", 1.0)) if now >= 0 else 1.0)
-	if first:
-		post.set_shader_parameter("exposure", to)
-		return
-	if now >= 0 and list[now].has("sfx"):
-		Sfx.play(str(list[now]["sfx"]))
-	var from: Variant = post.get_shader_parameter("exposure")
-	create_tween().tween_method(func(v: float) -> void: post.set_shader_parameter("exposure", v), float(from) if from != null else base, to, MOOD_SEC)

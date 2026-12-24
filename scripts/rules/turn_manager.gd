@@ -4,6 +4,7 @@ extends Node
 ## 순서가 이어진 아군(party)은 공유 턴으로 묶여 원하는 순서로 행동한다.
 ## 턴은 바깥(화면·AI·테스트)이 end_turn으로 끝낸다.
 
+const Arena := preload("res://scripts/rules/arena.gd")
 const Retreat := preload("res://scripts/rules/retreat.gd")
 const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
@@ -166,6 +167,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 			c.apply_condition("surprised", -1, "combat_start")
 	_sort_order()
 	EventBus.on_combat_start.emit()
+	Arena.round_start(world)
 	EventBus.on_round_start.emit()
 	group_index = 0
 	_begin_group()
@@ -309,6 +311,7 @@ func is_current(c: Node) -> bool:
 
 func _begin_group() -> void:
 	_done.clear()
+	Arena.update(world)
 	while group_index < groups.size():
 		var alive: Array = groups[group_index].filter(func(c: Node) -> bool: return not c.dead)
 		if not alive.is_empty():
@@ -422,6 +425,9 @@ func _end_round() -> void:
 	_pending.clear()
 	order = order.filter(func(c: Node) -> bool: return not c.dead)
 	_sort_order()
+	if mode == "combat" and check_end():
+		return
+	Arena.round_start(world)  # 도는 그림자·무너지는 고리(보스 싸움터)
 	if mode == "combat" and check_end():
 		return
 	EventBus.on_round_start.emit()

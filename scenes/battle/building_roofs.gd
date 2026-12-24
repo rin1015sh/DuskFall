@@ -35,11 +35,11 @@ func _init(host, building: Dictionary) -> void:
 
 func build() -> void:
 	var rc: Rect2i = b["rect"]
-	var y := float(b["eave_y"])
-	var x0: float = rc.position.x + 0.5 - m.HT
-	var x1: float = rc.end.x - 0.5 + m.HT
-	var z0: float = rc.position.y + 0.5 - m.HT
-	var z1: float = rc.end.y - 0.5 + m.HT
+	build_box(rc.position.x + 0.5 - m.HT, rc.end.x - 0.5 + m.HT, rc.position.y + 0.5 - m.HT, rc.end.y - 0.5 + m.HT, float(b["eave_y"]))
+
+
+## 네모 하나를 덮는 지붕(꺾인 집은 날개마다 — building_shape "parts")
+func build_box(x0: float, x1: float, z0: float, z1: float, y: float) -> void:
 	_bx = [x0, x1, z0, z1, y]
 	if String(r.get("type", "ew")) == "flat":  # 성탑 옥상: 내민 돌림띠 + 판석 + 성가퀴(관문 탑, 2026-12-23)
 		_flat_top(x0, x1, z0, z1, y)

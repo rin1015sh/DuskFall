@@ -18,6 +18,10 @@ static func on_event(fx: Node, ctx: Dictionary) -> void:
 	match str(ctx.get("kind", "")):
 		"roll":
 			_roll(fx, scene.map_view, ctx)
+		"hole":
+			fx.shake(0.3)
+			for c: Vector2i in (ctx["cells"] as Array).slice(0, 60).filter(func(q: Vector2i) -> bool: return (q.x * 3 + q.y * 5) % 4 == 0):
+				fx._play("hit_thunder", _ground(scene.map_view, c), {"scale": 0.6, "delay": 0.1 * ((c.x + c.y) % 5)})
 		"collapse":
 			_collapse(fx, scene.map_view, ctx)
 

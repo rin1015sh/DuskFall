@@ -53,7 +53,7 @@ static func update(m, b: Dictionary, i: int, delta: float, cells: Array, hover: 
 			rise[c] = true
 	b["low"] = low
 	for c: Vector2i in m.owner:
-		if m.owner[c] == i and c.y < (b["rect"] as Rect2i).end.y - 1:
+		if m.owner[c] == i and not m.is_front(b, c):
 			m._wall_vis[c] = m._wall_y(b, c)
 			for n: Node in m.mv._props_at.get(c + Vector2i.DOWN, []):  # 벽에 건 소품
 				if is_instance_valid(n) and n.has_meta("hung"):
@@ -135,7 +135,7 @@ static func _commit(m, node: Node3D, mats: Variant, f: float) -> void:
 
 
 static func _draws(m, i: int, c: Vector2i) -> bool:
-	return m._own(i, c) and (_only.is_empty() or _only.has(c))
+	return m._own(i, c) and (_only.is_empty() or _only.has(c)) and not (m.list[i] as Dictionary).get("rim", {}).has(c)
 
 
 ## 방 나누기: 벽 사이 한 칸(문)을 뺀 바닥 칸을 잇는다. b.zone 칸 → 방 번호, b.doors 문 칸 → true
@@ -238,8 +238,10 @@ static func low_cells(m, b: Dictionary, i: int, zones: Array) -> Dictionary:
 	for c: Vector2i in see:
 		for k in range(1, reach(m, b) + 1):
 			var w := c + Vector2i(0, k)
-			if w.y == int(b["front_y"]):
+			if m.is_front(b, w) and (not b.has("rim") or m._own(i, w)):
 				b["front_low"] = true
+			elif b.has("rim") and b["rim"].has(w):
+				pass  # 둘레 벽은 앞벽만 걷힌다
 			elif m._own(i, w):
 				hit[w] = true
 	# 가리는 칸이 든 면은 통째로 — 토막 난 벽이 남지 않게
@@ -250,10 +252,10 @@ static func low_cells(m, b: Dictionary, i: int, zones: Array) -> Dictionary:
 	gone.erase(-1)
 	var low := {}
 	for c: Vector2i in runs:
-		if c.y != int(b["front_y"]) and (gone.has(runs[c]) or hit.has(c)):
+		if not _fixed(m, b, c) and (gone.has(runs[c]) or hit.has(c)):
 			low[c] = true
 	for c: Vector2i in runs:  # 둘레 벽이 다 사라진 갈림 칸도(홀로 선 기둥이 남지 않게)
-		if runs[c] == -1 and not low.has(c) and c.y != int(b["front_y"]):
+		if runs[c] == -1 and not low.has(c) and not _fixed(m, b, c):
 			var alone := true
 			for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 				alone = alone and (not m._own(i, c + d) or low.has(c + d))
@@ -262,9 +264,14 @@ static func low_cells(m, b: Dictionary, i: int, zones: Array) -> Dictionary:
 	return low
 
 
+## 방에 따라 낮아지지 않는 벽(앞벽·둘레 벽)
+static func _fixed(m, b: Dictionary, c: Vector2i) -> bool:
+	return m.is_front(b, c) or b.has("rim") and b["rim"].has(c)
+
+
 ## 그리는 벽 높이
 static func _y(m, b: Dictionary, c: Vector2i) -> float:
-	if c.y == int(b["front_y"]):
+	if m.is_front(b, c):
 		return m._base(c) + float(m.CUT_H) if bool(b.get("front_low", true)) else m._wall_y(b, c)
 	if _raised and _only.has(c):
 		return minf(m._top_of(b, m._base(c)), m._base(c) + m.in_h(b))
@@ -274,6 +281,9 @@ static func _y(m, b: Dictionary, c: Vector2i) -> float:
 static func build(m, b: Dictionary, i: int) -> void:
 	var rc: Rect2i = b["rect"]
 	m._grp = "inner"
+	if b.has("outline") and _only.is_empty():
+		m.Shape.inner(m, b)
+		m._grp = "inner"
 	for y in range(rc.position.y, rc.end.y - 1):
 		_row(m, b, i, y)
 		for x in range(rc.position.x, rc.end.x):

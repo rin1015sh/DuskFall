@@ -69,6 +69,19 @@
           "roof": {
             "type": "object"
           },
+          "shape": {
+            "$comment": "네모가 아닌 꼴(둥근·여덟모·꺾인 집 — scenes/battle/building_shape.gd 머리말, 2026-12-24)",
+            "type": "object"
+          },
+          "open": {
+            "$comment": "벽 없는 집(비계·발판 — 위층 발판만 선다)",
+            "type": "boolean"
+          },
+          "links": {
+            "$comment": "계단 짝(U·N) 말고 층을 건너뛰는 연결: [{a: [층, x, y], b: [층, x, y], kind, name, name_b, bar}] — 승강기·비상 사다리",
+            "type": "array",
+            "items": {"type": "object", "required": ["a", "b", "kind", "name"]}
+          },
           "storeys": {
             "type": "array",
             "minItems": 1,
@@ -79,6 +92,7 @@
               ],
               "additionalProperties": false,
               "properties": {
+                "shape": {"type": "object"}, "well": {"type": "object"}, "mood": {"type": "object"}, "movers": {"type": "array"}, "open": {"type": "boolean"}, "deck": {"type": "object"}, "collapses": {"type": "array"}, "arena": {"type": "object"},
                 "rows": {
                   "type": "array",
                   "minItems": 3,
@@ -139,7 +153,12 @@
                 "zones": {
                   "type": "array"
                 },
-                "figures": {
+                "movers": {
+      "$comment": "살아 있는 배경(그림만 — scenes/battle/map_movers.gd 머리말, 2026-12-24)",
+      "type": "array",
+      "items": {"type": "object", "required": ["kind", "cell"]}
+    },
+    "figures": {
                   "type": "array"
                 },
                 "flags": {
@@ -160,7 +179,8 @@
                 "$comment": "칸 플래그 네모(도면 안 칸): [{rect: [x, y, 너비, 높이], flags: [\"shadow\"]}] — 2026-12-23",
                 "type": "array"
               },
-              "rows": {
+              "shape": {"type": "object"}, "well": {"type": "object"}, "mood": {"type": "object"}, "movers": {"type": "array"}, "open": {"type": "boolean"}, "deck": {"type": "object"}, "collapses": {"type": "array"}, "arena": {"type": "object"},
+                "rows": {
                 "type": "array",
                 "minItems": 3,
                 "items": {
@@ -2140,6 +2160,16 @@
         }
       }
     },
+    "arenas": {
+      "$comment": "보스 싸움터 장치 — 도는 그림자·무너지는 고리(scripts/rules/arena.gd, 2026-12-24)",
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "of"]}
+    },
+    "movers": {
+      "$comment": "살아 있는 배경(그림만 — scenes/battle/map_movers.gd 머리말, 2026-12-24)",
+      "type": "array",
+      "items": {"type": "object", "required": ["kind", "cell"]}
+    },
     "figures": {
       "$comment": "굳은 사람(규칙 = 막힌 칸, 그림 = 멈춘 인형 — scripts/rules/figures.gd·scenes/battle/map_figures.gd, 2026-12-23). when이 맞을 때만 있다. 때리거나 대상으로 삼을 수 없다",
       "type": "array",
@@ -2192,6 +2222,7 @@
             "type": "integer",
             "minimum": 1
           },
+          "below": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}},
           "max_kg": {
             "type": "number"
           },
@@ -2307,8 +2338,10 @@
               "stairs",
               "ladder",
               "cave",
-              "hatch"
-            ]
+              "hatch",
+                "lift",
+                "rope"
+              ]
           },
           "levels": {
             "type": "integer",
@@ -2335,7 +2368,12 @@
               }
             }
           },
-          "name_b": {
+          "bar": {
+              "$comment": "한쪽에서만 여는 지름길(2026-12-24): end(a·b) 쪽에서는 flag가 서기 전엔 못 쓴다. 반대쪽에서 쓰면 flag가 서고 그 뒤로 양쪽 다.",
+              "type": "object", "required": ["flag", "end", "text"], "additionalProperties": false,
+              "properties": {"flag": {"type": "string"}, "end": {"enum": ["a", "b"]}, "text": {"type": "object", "required": ["ko", "en"]}, "open": {"type": "object", "required": ["ko", "en"]}}
+            },
+            "name_b": {
             "$comment": "b 끝에서 보일 이름(아래에서 위로 등 — 없으면 name)",
             "type": "object",
             "required": ["ko", "en"],

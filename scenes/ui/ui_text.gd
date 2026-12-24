@@ -69,6 +69,7 @@ const TEXT := {
 	"defeat_load": {"ko": "마지막 저장 불러오기", "en": "Load Last Save"},
 	"defeat_restart": {"ko": "처음부터", "en": "Start Over"},
 	"defeat_no_save": {"ko": "이 지역에서 저장한 것이 없다", "en": "No save in this area"},
+	"cut_skip": {"ko": "건너뛰기 ▶", "en": "Skip ▶"},
 	"loading": {"ko": "불러오는 중…", "en": "Loading…"},
 	"can_kill": {"ko": "† 처치 가능", "en": "† Can kill"},
 	"move_cost": {"ko": "이동 %d칸 (남은 %d)", "en": "Move %d (left %d)"},

@@ -14,6 +14,7 @@ extends RefCounted
 ##   무너지는 바닥(맵 "collapses": [{"id", "cells": [[x, y]…], "drop": 단계, "max_kg"?, "surface"?, "done"?}]):
 ##     max_kg가 있으면 그 칸들 위 생물·물체 무게 합이 넘을 때 무너진다(썩은 바닥·낡은 다리 — Plates.update가 부를 때마다 잰다).
 ##     무너지면 칸 높이가 drop만큼 내려가고(0 아래로는 아님), 위에 있던 생물은 drop 단계 낙하(Physics.fall), surface가 있으면 그 표면을 깐다.
+##     "below": [dx, dy](2026-12-24 — 건물 위층): 그 칸이 뚫려 못 지나가게 되고, 위의 생물은 (칸 + below)의 아래층에 떨어진다(그 자리가 막혔으면 가장 가까운 빈칸). 낙하 피해는 drop 단계.
 ##     한 번 무너지면 done — 저장된다(world["collapses"]), 불러오면 restore가 높이를 다시 내린다(맵은 JSON에서 새로 지으므로).
 
 const Area := preload("res://scripts/rules/area.gd")
@@ -173,6 +174,9 @@ static func collapse(world: Dictionary, id: String) -> String:
 		return ""
 	var grid: Node = world["grid"]
 	e["done"] = true
+	if e.has("below"):
+		_open_hole(world, e)
+		return "무너졌다"
 	var before := {}
 	for cell in _cells(e):
 		before[cell] = grid.height(cell) if grid.in_bounds(cell) else 0
@@ -189,7 +193,39 @@ static func collapse(world: Dictionary, id: String) -> String:
 	return "무너졌다"
 
 
+## 위층 바닥이 뚫린다: 칸은 막히고 위의 생물은 아래층으로
+static func _open_hole(world: Dictionary, e: Dictionary) -> void:
+	var grid: Node = world["grid"]
+	var cells := _cells(e)
+	var fallen: Array = []
+	for c: Node in grid.creatures():
+		if not c.dead and not c.has_flag("flying") and grid.cell_of(c) in cells:
+			fallen.append(c)
+	EventBus.on_contraption.emit({"kind": "hole", "id": e["id"], "cells": cells, "drop": int(e["drop"])})
+	var off := Vector2i(int(e["below"][0]), int(e["below"][1]))
+	for c: Node in fallen:
+		var to: Vector2i = grid.cell_of(c) + off
+		for r in 8:
+			var spot := Vector2i(-1, -1)
+			for y in range(-r, r + 1):
+				for x in range(-r, r + 1):
+					if spot.x < 0 and maxi(absi(x), absi(y)) == r and grid.in_bounds(to + Vector2i(x, y)) and grid.creature_at(to + Vector2i(x, y)) == null \
+							and not grid.has_flag(to + Vector2i(x, y), "wall") and not grid.has_flag(to + Vector2i(x, y), "impassable") and not bool(grid.object_at(to + Vector2i(x, y)).get("blocks_movement", false)):
+						spot = to + Vector2i(x, y)
+			if spot.x >= 0:
+				grid.move_creature(c, spot)
+				Physics.fall(c, int(e["drop"]))
+				break
+	_lower(grid, e)
+	Dice.log_text("바닥이 무너졌다")
+
+
 static func _lower(grid: Node, e: Dictionary) -> void:
+	if e.has("below"):
+		for cell in _cells(e):
+			if grid.in_bounds(cell):
+				grid.set_flag(cell, "impassable")
+		return
 	var drop := int(e.get("drop", 1))
 	for cell in _cells(e):
 		if grid.in_bounds(cell):

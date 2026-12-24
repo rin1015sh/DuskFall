@@ -9,10 +9,13 @@ extends RefCounted
 ##      "props": [[id, 변형, x, y, "flip"?, "walk"?]](도면 안 칸, walk·깔개가 아니면 막음), "objects"·"examines"·"light_sources"·"spawns"·"figures"(굳은 사람)·"secrets"(숨은 문 — rows에서는 # 벽 칸): 맵과 같은 꼴(cell은 도면 안 칸)}
 ##      "hidden": [{"by": [x, y] 숨은 문 칸, "rect": [x, y, 너비, 높이]}] — 그 문을 찾을 때까지 방을 지붕처럼 덮어 그린다(화면만)}
 ##      "zones": [{"id", "rect": [x, y, 너비, 높이]}] — 도면 안 네모를 구역으로(방 하나가 전투 구역·진입 대화 구역 — 층마다 다르게, 2026-12-23)
+##      "open"·"deck": 벽 없는 층(비계·옥상), "collapses"·"arena": 무너지는 바닥·보스 싸움터 장치(도면 안 칸)}
 ##      "flags": [{"rect": [x, y, 너비, 높이], "flags": ["shadow"]}] — 칸 플래그(그늘진 계단 — 관문 탑)
 ##      장치 연결 {"surface", "cell", "storey": k} — cell이 이 집 k층(0 = 1층, −1 = 지하) 도면 안 칸(천문관 렌즈 → 아래층 계산실)}
 ## 글자: B 책장(막고 시야도 끊는다 — 그림은 props) · # 벽 · . 바닥 · d 방문 자리 · 0~9 바닥보다 그만큼 높은 칸(복층 — 1은 오르는 계단) · U 위층 계단 · N 아래층 계단(위층의 U와 짝, 차례대로)
-## 모든 층은 같은 크기 네모. 위층 구역은 본 지역 오른쪽 GAP칸 밖에 ROW_GAP칸씩 띄워 놓는다(거리로 재는 효과가 층을 넘지 않게 — 사거리 상한 12칸).
+##       · 빈칸 " " 네모가 아닌 집의 바깥(1층은 밑의 마당 그대로) · O 뚫린 가운데(막지만 보인다 — "well")
+## "shape"(집 또는 층)·"well"(층): 둘레 꼴과 뚫린 가운데 — scenes/battle/building_shape.gd 머리말. 칸과 꼴은 tools/plan_shape.py가 같이 만든다.
+## 모든 층은 같은 크기 네모 안. 위층 구역은 본 지역 오른쪽 GAP칸 밖에 ROW_GAP칸씩 띄워 놓는다(거리로 재는 효과가 층을 넘지 않게 — 사거리 상한 12칸).
 
 const GAP := 44
 const ROW_GAP := 13
@@ -20,7 +23,7 @@ const LEVEL := 3
 const WALL_HUNG := ["painting", "wall_shelf", "coat_pegs", "kitchen_hangings", "tapestry", "wall_tablet", "rose_window"]
 const HANG_UP := 0.3  # 칸
 const HANG_DY := -50.0  # 도트(칸 64) — 벽면 바로 앞
-const LOCAL_LISTS := ["objects", "examines", "light_sources", "spawns", "secrets", "figures"]
+const LOCAL_LISTS := ["objects", "examines", "light_sources", "spawns", "secrets", "figures", "movers"]
 const UP := {"ko": "위층으로 올라가기", "en": "Go upstairs"}
 const DOWN := {"ko": "아래층으로 내려가기", "en": "Go downstairs"}
 const TO_CELLAR := {"ko": "지하로 내려가기", "en": "Go down to the cellar"}
@@ -99,9 +102,11 @@ static func expand(map: Dictionary) -> Dictionary:
 static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 	var rc := rect_of(h)
 	# 터에 있던 소품·칸 플래그는 도면이 대신한다
-	art["props"] = (art["props"] as Array).filter(func(p: Dictionary) -> bool: return not rc.has_point(Vector2i(int(p["at"][0]), int(p["at"][1]))))
+	var g: Array = h["storeys"][0]["rows"]
+	var in_house := func(c: Vector2i) -> bool: return rc.has_point(c) and String(g[c.y - rc.position.y])[c.x - rc.position.x] != " "
+	art["props"] = (art["props"] as Array).filter(func(p: Dictionary) -> bool: return not in_house.call(Vector2i(int(p["at"][0]), int(p["at"][1]))))
 	if m.has("flags"):
-		m["flags"] = (m["flags"] as Array).filter(func(f: Dictionary) -> bool: return not rc.has_point(Vector2i(int(f["cell"][0]), int(f["cell"][1]))))
+		m["flags"] = (m["flags"] as Array).filter(func(f: Dictionary) -> bool: return not in_house.call(Vector2i(int(f["cell"][0]), int(f["cell"][1]))))
 	var lvs := levels(h)
 	var top_n: int = (h["storeys"] as Array).size()
 	var outer: Array = []  # 층마다 [바닥 높이, 그림 벽 높이] — 겉모습용
@@ -120,6 +125,9 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 				b[key] = h[key]
 			if s.has(key):
 				b[key] = s[key]
+		for key: String in ["shape", "well"]:  # 둥근·여덟모·꺾인 꼴, 뚫린 가운데(building_shape.gd)
+			if s.has(key) or key == "shape" and h.has(key):
+				b[key] = s.get(key, h.get(key))
 		if k == 0:
 			b["outer"] = outer
 			b["roof"] = h.get("roof", {"type": "ew"})
@@ -141,6 +149,10 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 			for c: Vector2i in cells_of(s, ch):
 				steps.append([at.x + c.x, at.y + c.y, ch])
 		b["stairs"] = steps
+		if s.has("mood"):  # 층마다 다른 빛(map_mood.gd)
+			if not art.has("moods"):
+				art["moods"] = []
+			(art["moods"] as Array).append((s["mood"] as Dictionary).merged({"rect": [at.x, at.y, rc.size.x, rc.size.y]}))
 		for z: Dictionary in s.get("zones", []):
 			if not m.has("zones"):
 				m["zones"] = []
@@ -148,7 +160,28 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 		if s.has("hidden"):
 			b["hidden"] = (s["hidden"] as Array).map(func(q: Dictionary) -> Dictionary:
 				return {"by": [at.x + int(q["by"][0]), at.y + int(q["by"][1])], "rect": [at.x + int(q["rect"][0]), at.y + int(q["rect"][1]), int(q["rect"][2]), int(q["rect"][3])]})
-		(art["buildings"] as Array).append(b)
+		if bool(s.get("open", h.get("open", false))):  # 벽 없는 층(비계 발판·옥상 해시계판) — deck_view.gd가 그린다
+			if not art.has("decks"):
+				art["decks"] = []
+			if k != 0 or s.has("deck"):
+				(art["decks"] as Array).append((s.get("deck", {"kind": "planks"}) as Dictionary).merged({"rect": [at.x, at.y, rc.size.x, rc.size.y], "base": int(lv["base"]), "rows": s["rows"], "home": [rc.position.x, rc.position.y, int(h.get("base", 0))]}))
+		else:
+			(art["buildings"] as Array).append(b)
+		for e: Dictionary in s.get("collapses", []):  # 무너지는 위층 바닥: below = 떨어질 층 번호
+			if not m.has("collapses"):
+				m["collapses"] = []
+			var ce := e.duplicate(true)
+			ce["cells"] = (e["cells"] as Array).map(func(q: Array) -> Array: return [at.x + int(q[0]), at.y + int(q[1])])
+			for to: Dictionary in lvs:
+				if int(to["k"]) == int(e["below"]):
+					ce["below"] = [int(to["at"].x) - at.x, int(to["at"].y) - at.y]
+			(m["collapses"] as Array).append(ce)
+		if s.has("arena"):  # 보스 싸움터 장치(arena.gd)
+			var ar: Dictionary = (s["arena"] as Dictionary).duplicate(true)
+			ar["shade"]["at"] = [at.x + float(ar["shade"]["at"][0]), at.y + float(ar["shade"]["at"][1])]
+			if not m.has("arenas"):
+				m["arenas"] = []
+			(m["arenas"] as Array).append(ar)
 		for p: Array in s.get("props", []):
 			var q := {"id": p[0], "v": p[1], "at": [at.x + int(p[2]), at.y + int(p[3])], "flip": "flip" in p.slice(4)}
 			if p[0] in WALL_HUNG and int(p[3]) > 0 and String(s["rows"][int(p[3]) - 1])[int(p[2])] == "#":  # 북쪽 벽면에 건다
@@ -175,7 +208,16 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 		for j in mini(us.size(), ns.size()):
 			var a: Vector2i = (lo["at"] as Vector2i) + us[j]
 			var c: Vector2i = (hi["at"] as Vector2i) + ns[j]
-			(m["links"] as Array).append({"a": [a.x, a.y], "b": [c.x, c.y], "kind": "stairs", "name": UP, "name_b": TO_CELLAR if k < 0 else DOWN, "art_a": "", "art_b": ""})
+			(m["links"] as Array).append({"a": [a.x, a.y], "b": [c.x, c.y], "kind": "stairs", "name": UP, "name_b": TO_CELLAR if k < 0 else DOWN, "art_a": "", "art_b": "ladder.hatch" if bool((hi["storey"] as Dictionary).get("open", false)) else ""})
+
+
+	for l: Dictionary in h.get("links", []):  # 층을 건너뛰는 연결(승강기·비계 창문)
+		var q := l.duplicate(true)
+		for e: String in ["a", "b"]:
+			for lv: Dictionary in lvs:
+				if int(lv["k"]) == int(l[e][0]):
+					q[e] = [int(lv["at"].x) + int(l[e][1]), int(lv["at"].y) + int(l[e][2])]
+		(m["links"] as Array).append(q)
 
 
 static func cells_of(s: Dictionary, ch: String) -> Array[Vector2i]:
@@ -215,6 +257,8 @@ static func apply_cells(t: Dictionary, map: Dictionary) -> void:
 				var row := String(rows[y])
 				for x in row.length():
 					var i: int = MS.idx(t, at + Vector2i(x, y))
+					if row[x] == " ":  # 네모가 아닌 집의 바깥(1층은 마당 그대로, 위층은 허공)
+						continue
 					var wall := row[x] == "#"
 					t["height"][i] = int(lv["base"]) + (0 if wall else rise(s, row[x]))
 					t["material"][i] = String(h.get("material", "wood")) if wall or int(lv["k"]) >= 0 else "stone"
@@ -225,6 +269,8 @@ static func apply_cells(t: Dictionary, map: Dictionary) -> void:
 						t["light"][i] = 0
 					if wall:
 						MS.set_flag(t, i, "wall")
+					elif row[x] == "O":  # 가운데가 뚫린 층: 못 지나가지만 너머가 보인다
+						MS.set_flag(t, i, "impassable")
 					elif row[x] == "B":
 						MS.set_flag(t, i, "impassable")
 						MS.set_flag(t, i, "blocks_sight")

@@ -70,6 +70,7 @@ var _hk := 1.0  # 컷아웃 그림 px → 화면 px(키·HP 막대 높이)
 class Hud extends Node2D:
 	## 화면 위 표시: HP 막대·임시 HP·알아챔(?, !). 3D 발 위치를 화면에 투영해 그린다.
 	## HP는 탄·효과가 닿을 때(_last_hp — hold 동안 그대로) 줄고, 흰 막대가 따라 줄어든다(HpBar.trail_of — 검토 P2-1).
+	static var off := false  # 컷신 중에는 감춘다
 	var view: Node3D
 
 	func _process(_d: float) -> void:
@@ -79,7 +80,7 @@ class Hud extends Node2D:
 	func _draw() -> void:
 		var cam := view.get_viewport().get_camera_3d()
 		var c: Node = view.creature
-		if cam == null or c == null or c.dead or not view.visible:
+		if off or cam == null or c == null or c.dead or not view.visible:
 			return
 		var air: float = float(int(c.altitude))
 		var foot := cam.unproject_position(view.global_position + Vector3(0, air, 0))

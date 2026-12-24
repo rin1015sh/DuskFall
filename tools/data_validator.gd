@@ -277,8 +277,9 @@ func _check_map_reach() -> void:
 		var grid: Node = GW.new()
 		var surf: Node = SS.new()
 		surf.setup(grid)
-		ML.load_into(grid, surf, rec["entry"])
-		var r: Dictionary = MC.run(grid, rec["entry"])
+		var m: Dictionary = load("res://scripts/rules/house_plans.gd").expand(rec["entry"])  # 집 도면의 층·계단까지
+		ML.load_into(grid, surf, m)
+		var r: Dictionary = MC.run(grid, m)
 		for u: Array in r["unreached"]:
 			warnings.append("%s: map '%s' %s %s에 걸어서 닿지 않는다(점프만으로는 대체 경로가 아니다)" % [rec["file"], id, u[0], str(u[1])])
 		for u: Array in r["big_blocked"]:
