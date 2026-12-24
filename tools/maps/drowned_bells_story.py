@@ -13,9 +13,9 @@ monster("bell_crier","amber_wraith",("종 울리는 망자","The Knell-Ringer"),
   burst("knell","멎지 않는 울림","Unending Knell","wis",12,"1d8 thunder",{"shape":"sphere","radius_tiles":2},9,"5-6",[{"type":"apply_condition","id":"frightened","turns":1}])],ai={"style":"skirmisher","role":"caster"},**WET)
 monster("hagen_rote","lamplighter",("물에 묻힌 종장이 하겐","Hagen Rote, the Drowned Bellfounder"),"자체 보스(종골, 3레벨 넷). 조율종 셋이 약점 — 망자 둘을 재우고 망치 피해 주사위를 하나 뺀다. 번개 취약, 우물 바닥은 젖어 있다. 큰 울림은 재충전 5-6.",
  {"skin":"#6f8c86","hair":"#cfd8d0","hair_style":"hair_long","beard":"beard_full","eye_color":"#d8fff0","eye_doll":{"white":False},"tunic":"#3a4644","outfit_parts":["tabard"],"accent":"#6a5a3a","accent2":"#a8864a","weapon":"maul","hunch":8,"body_mul":{"arm":1.2},"anatomy":{"skull":"gaunt","stance":{"arms":8}}},
- cr=3,xp=1100,level=5,xp_category="miniboss",proficiency_bonus=2,ac=14,hp=82,speed_tiles=5,abilities={"str":18,"dex":8,"con":18,"int":11,"wis":12,"cha":10},saves={"str":6,"dex":-1,"con":6,"int":0,"wis":3,"cha":0},
+ cr=3,xp=1100,level=5,xp_category="miniboss",proficiency_bonus=2,ac=14,hp=58,speed_tiles=5,abilities={"str":18,"dex":8,"con":18,"int":11,"wis":12,"cha":10},saves={"str":6,"dex":-1,"con":6,"int":0,"wis":3,"cha":0},
  actions=[atk("founders_hammer","종장이의 망치","Founder's Hammer",6,"1d8+4 bludgeoning, 1d4 thunder",on_hit=[{"type":"apply_condition","id":"wet"}]),
-  burst("great_toll","큰 종의 울림","The Great Toll","con",13,"3d6 thunder",{"shape":"sphere","radius_tiles":3},3,"5-6",[{"type":"push","tiles":1}])],
+  burst("great_toll","큰 종의 울림","The Great Toll","con",13,"2d6 thunder",{"shape":"sphere","radius_tiles":3},3,"5-6",[{"type":"push","tiles":1}])],
  legendary={"count":1,"actions":["founders_hammer"]},multiattack={"count":2,"actions":["founders_hammer"]},drop=("traits",),ai={"style":"melee"},**WET)
 MAN={"skin":"#a87850","hair":"#2e241c","tunic":"#5a5038","armor":"leather_armor","outfit_parts":["scarf"],"accent":"#7a5a3a"}
 monster("salvage_diver","bandit",("인양꾼 잠수꾼","Salvage Diver"),"자체(종골). 바탕 SRD 산적 — CR 1/2. 갈고리 작살로 끌어당겨 넘어뜨린다(근력 11).",{**MAN,"weapon":"spear","ranged":"light_crossbow"},

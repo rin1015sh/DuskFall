@@ -11,7 +11,7 @@
  "xp_category": "miniboss",
  "proficiency_bonus": 2,
  "ac": 17,
- "hp": 150,
+ "hp": 132,
  "speed_tiles": 6,
  "abilities": {"str": 18, "dex": 16, "con": 16, "int": 11, "wis": 15, "cha": 12},
  "saves": {"str": 4, "dex": 6, "con": 3, "int": 0, "wis": 5, "cha": 1},

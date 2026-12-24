@@ -12,7 +12,7 @@ monster("lg_drowned_convict","deep_shadow",("물 밑의 죄수","Drowned Convict
  hp=58,vulnerabilities=["lightning"],actions=[atk("drag_under","끌어당기는 손","Drag Under",6,"1d8+4 bludgeoning, 1d6 cold",on_hit=[{"type":"apply_condition","id":"wet"}])],multiattack={"count":2,"actions":["drag_under"]})
 monster("lg_bask","lamplighter",("간수장 바스크","Warden Bask"),"자체 보스(빛 없는 옥, 9레벨 넷). 바탕 점등인 카일렌 모르(같은 이가 등불을 맡겼다) — 큰 등으로 후려치고, 등을 터뜨려 눈멀게 한다(건강 15). 암시야 없음.",
  {"skin":"#8a7a68","hair":"#5a544c","beard":"beard_full","eye_color":"#ffb040","eye_doll":{"white":False},"tunic":"#2a2630","armor":"plate_armor","cloak":"cloak_of_protection","cloak_color":"#4a2a22","weapon":"maul","outfit_parts":["tabard"],"accent":"#6a3a26","accent2":"#c8903a","body_mul":{"arm":1.15,"chest":1.1},"anatomy":{"stance":{"neck":6}}},drop=("legendary",),
- cr=8,xp=3900,level=10,xp_category="boss",ac=17,hp=168,legendary={"count":1,"actions":["great_lamp"]},
+ cr=8,xp=3900,level=10,xp_category="boss",ac=17,hp=150,legendary={"count":1,"actions":["great_lamp"]},
  actions=[atk("great_lamp","큰 등 내리치기","Great Lamp",9,"2d8+5 bludgeoning, 1d8 radiant"),atk("warden_hook","간수장의 갈고리","Warden's Hook",9,"2d6+5 piercing","ranged",1,6),
   burst("lamp_burst","등불 터뜨리기","Burst the Lamp","con",16,"6d6 radiant",{"shape":"sphere","radius_tiles":2},4,"5-6",[{"type":"apply_condition","id":"blinded","turns":1}])],multiattack={"count":2,"actions":["great_lamp","warden_hook"]},ai={"style":"melee"})
 monster("lg_taul","wight",("형리 타울","Taul the Headsman"),"자체(빛 없는 옥). 왕의 마지막 형리 — 사람이다. 맹세를 받아 풀면 배수로에서 함께 싸우고, 그냥 풀면 하던 일을 마치러 온다.",
@@ -327,7 +327,7 @@ MORE=("계단에서 등불이 하나 더 내려온다","Another lamp comes down 
 book(R5,"encounters",[
  {"id":"lg_yard","map":R5,"zone":"gaol_yard","source":"original","waves":[wave(2,BELL,("옥문에서 등불이 하나 더 나온다","Another lamp comes through the gaol door"),[("lg_turnkey",[35,28])],caller="yard_a")]},
  {"id":"lg_block","map":R5,"zone":"first_gaol","source":"original","waves":[wave(2,BELL,MORE,[("lg_turnkey",at("block_a",12,1))],caller="block_a")]},
- {"id":"lg_office","map":R5,"zone":"warden_office","source":"original","waves":[wave(3,("막사에서 침대가 끌리는 소리가 난다","Beds scrape across the floor of the barracks"),("막사 간수들이 문을 밀고 들어온다","The off-duty turnkeys shoulder through the door"),[("lg_turnkey",at("bask",-1,2))],"hard")],"spoils":[{"on":"bask","item":"lantern_glass","count":1}]},
+ {"id":"lg_office","map":R5,"zone":"warden_office","source":"original","waves":[wave(4,("막사에서 침대가 끌리는 소리가 난다","Beds scrape across the floor of the barracks"),("막사 간수들이 문을 밀고 들어온다","The off-duty turnkeys shoulder through the door"),[("lg_turnkey",at("bask",-1,2))],"hard")],"spoils":[{"on":"bask","item":"lantern_glass","count":1}]},
  {"id":"lg_water","map":R5,"zone":"water_gaol","source":"original","waves":[wave(2,("배수구가 울컥거린다","The drain gulps"),("물 밑의 죄수 하나가 배수구를 짚고 올라온다","One more convict climbs up out of the drain"),[("lg_drowned_convict",at("water_1",1,3))],"hard")]},
  {"id":"lg_drain","map":R5,"zone":"storm_drain","source":"original","waves":[wave(3,("쪽문 너머로 등불이 늘어선다","More lamps line up beyond the wicket"),("간수들이 쪽문으로 들어온다","Turnkeys pour in through the wicket"),[("lg_turnkey",[51,35])],"hard")],"spoils":[{"on":"bask_chase","item":"lantern_glass","count":1},{"on":"taul_wild","item":"condemned_hood","count":1}]},
 ],"빛 없는 옥(월드 확장 R5) 조우 — 증원·전리품")

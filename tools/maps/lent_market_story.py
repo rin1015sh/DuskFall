@@ -23,7 +23,7 @@ monster("sand_golem","king_golem",("저울 골렘","Scale Golem"),"자체(하루
   burst("spilled_sand","쏟아지는 모래","Spilled Sand","dex",14,"3d6 necrotic",{"shape":"cone","length_tiles":3},0,"5-6",[SLOWED()])],multiattack={"count":2,"actions":["scale_arm"]},drop=("traits",),vulnerabilities=["thunder"],**SAND)
 monster("hadan_slowblade","ashcloak_veteran",("느린 칼 하단","Hadan Slowblade"),"자체 우두머리(하루장터 투기장 셋째 판). CR 5 — 등이 꺼진 모래 위에서도 느려지지 않는다(어려운 지형 무시). HP 1/4이면 칼을 거둔다.",
  {"skin":"#a87850","hair":"#d8d0c0","hair_style":"hair_long","beard":"beard_full","tunic":"#3a3a44","armor":"studded_leather_armor","weapon":"greatsword","outfit_parts":["scarf"],"accent":"#c88a3a","eye_color":"#ffd070"},
- cr=5,xp=1800,level=7,xp_category="miniboss",ac=17,hp=150,speed_tiles=6,abilities={"str":18,"dex":16,"con":16,"int":11,"wis":15,"cha":12},saves={"str":4,"dex":6,"con":3,"int":0,"wis":5,"cha":1},
+ cr=5,xp=1800,level=7,xp_category="miniboss",ac=17,hp=132,speed_tiles=6,abilities={"str":18,"dex":16,"con":16,"int":11,"wis":15,"cha":12},saves={"str":4,"dex":6,"con":3,"int":0,"wis":5,"cha":1},
  actions=[atk("late_cut","늦게 오는 칼","The Late Cut",8,"2d6+5 slashing",on_hit=[{"type":"apply_condition","id":"slowed","turns":1,"save":{"ability":"con","dc":13}}])],multiattack={"count":2,"actions":["late_cut"]},legendary={"count":2,"actions":["late_cut"]},
  traits=[{"id":"ignore_difficult_terrain","name":T("제 시간의 발","Feet in True Time")}],ai={"style":"melee"})
 monster("salome_vayne","dusk_mage",("조합장 살로메 바인","Guildmaster Salome Vayne"),"자체 우두머리(하루장터). CR 5 — 시간을 덜어 낸다: 모래 바늘 둘, 체질(건강 14·반경 3·느려짐), 붙들기 1회. 한 번에 라운드당 전설 1회. HP 1/5이면 물러나겠다고 말한다(베면 죽는다).",

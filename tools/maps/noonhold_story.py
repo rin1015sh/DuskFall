@@ -10,7 +10,7 @@ monster("noon_acolyte","priest_acolyte",("한낮의 수사","Brother of the Noon
  cr=0.5,xp=100,level=2,ac=12,hp=17,actions=[atk("mace","철퇴","Mace",4,"1d6+2 bludgeoning"),atk("hand_mirror","손거울","Hand Mirror",4,"2d6 radiant","ranged",1,10)])
 monster("abbot_harun","priest",("원장 하룬 벨","Harun Vell, the Abbot"),"자체 보스(한낮 수도원, 4레벨 넷). 정오의 빛줄기는 직선 민첩 내성에 실명. 벽의 거울을 하나 돌릴 때마다 철퇴와 달군 빛의 광휘 주사위가 하나씩 준다. 전설적 행동 1.",
  {"skin":"#c49a7a","hair":"#8a6a3a","hair_style":"hair_swept","beard":"beard_short","tunic":"#e8d8a0","outfit_parts":["stole","tabard"],"accent":"#f8ecb8","accent2":"#c88a3a","weapon":"mace","cloak":"cloak_of_protection","cloak_color":"#d8b04a"},drop=("spellcasting",),
- cr=4,xp=1100,level=6,xp_category="miniboss",ac=15,hp=84,abilities={"str":16,"dex":11,"con":15,"int":13,"wis":17,"cha":16},saves={"str":3,"dex":0,"con":4,"int":1,"wis":5,"cha":5},
+ cr=4,xp=1100,level=6,xp_category="miniboss",ac=15,hp=74,abilities={"str":16,"dex":11,"con":15,"int":13,"wis":17,"cha":16},saves={"str":3,"dex":0,"con":4,"int":1,"wis":5,"cha":5},
  actions=[atk("noon_mace","정오의 철퇴","Noon Mace",6,"1d6+3 bludgeoning, 2d6 radiant"),atk("noon_brand","달군 빛","Searing Light",6,"1d6 fire, 2d6 radiant","ranged",1,12),
   burst("noon_ray","정오의 빛줄기","Ray of the Last Noon","dex",13,"4d6 radiant",{"shape":"line","length_tiles":10,"width_tiles":1},10,"5-6",[{"type":"apply_condition","id":"blinded","turns":1}])],
  multiattack={"count":2,"actions":["noon_mace","noon_brand"]},legendary={"count":1,"actions":["noon_mace","noon_brand"]},ai={"style":"skirmisher"})
@@ -20,7 +20,7 @@ monster("ash_pilgrim","zombie",("재가 된 순례자","Ash Pilgrim"),"자체(�
  traits=[{"id":"light_sensitivity","name":T("빛 민감","Light Sensitivity")}],immunities=["fire","poison"],condition_immunities=["poisoned"],vulnerabilities=["radiant"],senses={"darkvision_tiles":12},ai={"style":"melee"})
 monster("noonhold_wyvern","wyvern",("벼랑의 푸른 어미","The Blue Mother of the Cliff"),"자체 우두머리(한낮 수도원, 4레벨 넷). 바탕 SRD 와이번 — CR 5로 낮춤. 전설적 행동 1. 날갯짓은 두 칸 밀친다(근력 14): 낭떠러지를 등지지 말 것. 배의 상처 때문에 알을 잃은 뒤로 더 사납다. 비행은 생략.",
  {"body":"quad","front_legs":"none","skin":"#4a6a8a","skin2":"#a8b8b0","hair":"#2e4660","extras":["wings","spines","fangs"],"shape":{"len":24,"girth":6,"leg":13,"neck":14,"neck_tilt":55,"head_r":4.8,"snout":6.6,"tail":25,"wing":32},"horn_color":"#d8d0b8","eye_color":"#f0c040","skin_kind":"leather","anatomy":{"skull":"dragon","feet":"claw","tail":"spike","body":["scutes"]}},drop=("traits",),
- cr=5,xp=1800,level=6,xp_category="miniboss",proficiency_bonus=3,ac=14,hp=140,abilities={"str":18,"dex":12,"con":15,"int":5,"wis":13,"cha":7},saves={"str":4,"dex":1,"con":2,"int":-3,"wis":1,"cha":-2},
+ cr=5,xp=1800,level=6,xp_category="miniboss",proficiency_bonus=3,ac=14,hp=126,abilities={"str":18,"dex":12,"con":15,"int":5,"wis":13,"cha":7},saves={"str":4,"dex":1,"con":2,"int":-3,"wis":1,"cha":-2},
  actions=[atk("bite","물기","Bite",7,"2d8+4 piercing"),atk("sting","독침","Sting",7,"1d8+4 piercing, 4d6 poison",reach=2),
   burst("wing_gale","벼랑 날갯짓","Cliff Gale","str",14,"3d6 bludgeoning",{"shape":"cone","length_tiles":4},4,"5-6",[{"type":"push","tiles":2}])],multiattack={"count":2,"actions":["bite","sting"]},legendary={"count":1,"actions":["sting"]},ai={"style":"melee"})
 # ── 아이템 ──
