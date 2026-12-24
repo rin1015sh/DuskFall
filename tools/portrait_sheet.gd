@@ -1,6 +1,6 @@
 extends SceneTree
 ## 초상 확인 시트: 줄마다 한 갈래(인물·클래스·종족·머리 모양·눈·수염·표정·몬스터).
-##   godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> [--rows=people,class,species,hair,eyes,beard,mood,monster] [--scale=3] [--classic=1] [--cols=12] [--ids=a,b(몬스터)]
+##   godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> [--rows=people,class,species,hair,eyes,beard,mood,monster] [--scale=3] [--classic=1] [--cols=12] [--style=<pstyle.LIST 이름>] [--ids=a,b(몬스터)]
 
 var _done := false
 
@@ -20,6 +20,8 @@ func _process(_d: float) -> bool:
 	var Cut: GDScript = load("res://scripts/rules/cutout.gd")
 	var App: GDScript = load("res://scripts/rules/appearance.gd")
 	var db: Node = root.get_node("RulesDB")
+	var St: GDScript = load("res://scenes/ui/portrait/pstyle.gd")
+	St.cur = St.LIST[_arg("style", "")]
 	var cols := int(_arg("cols", "12"))
 	var rows: Array = []
 	for kind in _arg("rows", "people,class,species").split(","):

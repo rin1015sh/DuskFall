@@ -2,6 +2,7 @@ extends RefCounted
 ## 초상 도화지(2026-12-23 전면 개편): 64×64도트. 입체(타원체)를 쌓아 법선을 얻고, 캐릭터 인형(doll.gdshader)과 같은 7단 명암으로 칠한다.
 ## 좌표: 화면 x 오른쪽·y 아래·z 앞(보는 사람 쪽). 머리 좌표는 정면 기준이고 at()이 고개 돌림(yaw)·기울기(roll)를 넣어 화면으로 옮긴다.
 
+const Style := preload("res://scenes/ui/portrait/pstyle.gd")
 const N := 64
 const COOL := Color(0.16, 0.18, 0.3)
 const WARM := Color(1.0, 0.9, 0.7)
@@ -77,6 +78,11 @@ static func mul(c: Color, k: float) -> Color:
 
 ## 재질별 7단(0 깊은 그늘 … 3 제 색 … 6 빛점)
 static func ramp(c: Color, kind: int) -> Array:
+	var r := _ramp(c, kind)
+	return r if kind != SKIN and kind != HAIR else Style.tone(r, "tones" if kind == SKIN else "hair")
+
+
+static func _ramp(c: Color, kind: int) -> Array:
 	c.a = 1.0
 	if kind == METAL:
 		return [mul(c, 0.3).lerp(COOL, 0.4), mul(c, 0.46).lerp(COOL, 0.25), mul(c, 0.64).lerp(COOL, 0.1), mul(c, 0.82),

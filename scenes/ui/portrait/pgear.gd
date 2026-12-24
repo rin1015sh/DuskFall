@@ -2,6 +2,7 @@ extends RefCounted
 ## 초상 옷·갑옷·망토·머리 장비: 필드 인형과 같은 모습 데이터(armor·head_look·cloak_look·outfit)를 읽는다.
 
 const C := preload("res://scenes/ui/portrait/pcanvas.gd")
+const Style := preload("res://scenes/ui/portrait/pstyle.gd")
 const PFace := preload("res://scenes/ui/portrait/pface.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const NECK := 17.5  # 머리 가운데 → 어깨선
@@ -58,6 +59,7 @@ static func _bust(cv: C, lk: Dictionary, grow := 0.0) -> Dictionary:
 
 
 static func neck(cv: C, lk: Dictionary, f: Dictionary, skin: Color) -> void:
+	var under := C.mul(skin, 0.6).lerp(Color(0.42, 0.14, 0.18), 0.2)
 	var r := C.ramp(skin, C.SKIN)
 	var w: float = f["neck"]
 	var o := cv.origin
@@ -72,7 +74,12 @@ static func neck(cv: C, lk: Dictionary, f: Dictionary, skin: Color) -> void:
 			var d := Vector3(u, 0.1, sqrt(maxf(0.0, 1.0 - u * u))).dot(C.LIGHT) - 0.08
 			if y < o.y + 18.5 + u * 2.0:
 				d -= 0.4  # 턱 그림자
+			if y < o.y + 18.5 + u * 2.0 and not Style.cur.is_empty():  # 단순한 얼굴: 턱 그림자를 한 색으로 또렷이(턱과 목이 붙어 보이지 않게)
+				cv.put(x, y, under)
+				continue
 			cv.put(x, y, r[C.step(d, C.SKIN)])
+	if not Style.cur.is_empty():
+		return
 	# 목 힘줄·쇄골
 	for i in 5:
 		cv.shade(int(b.x) - 3 + i / 2, int(o.y) + int(NECK) + i, 0.82, Color(0.4, 0.14, 0.16))

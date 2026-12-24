@@ -3,6 +3,7 @@ extends RefCounted
 ## 눈 모양은 외형 데이터 eye_style(appearance.json) 이름 — 필드 인형과 같은 값을 읽는다.
 
 const C := preload("res://scenes/ui/portrait/pcanvas.gd")
+const Style := preload("res://scenes/ui/portrait/pstyle.gd")
 
 ## 눈 벌어진 모양(가까운 눈, 안쪽 0 → 바깥쪽 6칸): 줄마다 [처음, 끝]
 const EYES := {
@@ -77,6 +78,8 @@ static func shape_of(lk: Dictionary) -> Dictionary:
 		f["nose"] *= 0.82
 		f["brow"] *= 0.7
 	var bm: Dictionary = lk.get("body_mul", {})
+	for k: String in Style.cur.get("shape", {}):
+		f[k] += float(Style.cur["shape"][k])
 	f["head_w"] *= clampf(sqrt(float(bm.get("head_r", 1.0))), 0.92, 1.1)
 	return f
 
@@ -134,13 +137,19 @@ static func paint(cv: C, lk: Dictionary, f: Dictionary, mood: Dictionary, skin: 
 	C.smooth(surf)
 	var eye := cv.at(Vector3(4.9, f["eye_y"], 11.0))
 	var eye2 := cv.at(Vector3(-4.9, f["eye_y"], 11.0))
+	var plain := float(Style.cur.get("plain", 0.0)) if hide == "" else 0.0
+	var sock := 0.2 * float(Style.cur.get("socket", 1.0))
 	cv.fill(surf, r, kind, func(x: int, y: int, n: Vector3, _z: float) -> float:
 		var m := hide_tex(hide, x, y, n) if hide != "" else 0.0
+		if plain > 0.0:
+			var n2 := Style.egg(cv, f, x, y)
+			m += (n2.dot(C.LIGHT) + float(Style.cur.get("lift", 0.0)) - n.dot(C.LIGHT)) * plain
+			n = n2 if plain > 0.9 else n
 		# 눈구멍 그늘(눈썹뼈 밑)
 		for e: Vector3 in [eye, eye2]:
 			var q := Vector2((x + 0.5 - e.x) / 4.6, (y + 0.5 - e.y + 0.6) / 3.2).length()
 			if q < 1.0:
-				m -= 0.2 * (1.0 - q * 0.8)
+				m -= sock * (1.0 - q * 0.8)
 		if n.y > 0.35:
 			m -= 0.12  # 아래를 보는 면(턱 밑)
 		return m)
@@ -151,11 +160,14 @@ static func paint(cv: C, lk: Dictionary, f: Dictionary, mood: Dictionary, skin: 
 			for y in range(int(ck.y) - 2, int(ck.y) + 3):
 				for x in range(int(ck.x) - 3, int(ck.x) + 4):
 					if Vector2((x + 0.5 - ck.x) / 3.2, (y + 0.5 - ck.y) / 2.0).length() < 1.0 and x >= 0 and x < C.N and cv.solid[y * C.N + x] == 1:
-						cv.put(x, y, cv.get_px(x, y).lerp(Color(0.72, 0.26, 0.22), 0.1))
+						cv.put(x, y, cv.get_px(x, y).lerp(Color(0.72, 0.26, 0.22), float(Style.cur.get("blush", 0.1))))
 	if hide != "" and bool(lk.get("bare", false)):  # 만들어진 것(골렘·허수아비): 새긴 눈 틈과 입 틈만
 		_carved(cv, lk, r, hide)
 		return
-	_nose(cv, f, r)
+	if Style.cur.has("nose"):
+		Style.nose(cv, f, r, skin)
+	else:
+		_nose(cv, f, r)
 	if not "ears_pointed" in ex and not "ears_big" in ex:
 		_ears(cv, lk, f, r, skin)
 	if covered:
@@ -278,6 +290,14 @@ static func _eye(cv: C, lk: Dictionary, f: Dictionary, mood: Dictionary, near: b
 			cv.shade(col.call(u), y0 + open.size(), 0.6)
 		_brow(cv, mood, st, col, y0, near, hair, skin, r)
 		return
+	var kind := str(Style.cur.get("eye", "full"))
+	if kind == "doll":
+		Style.doll_eye(cv, x0, y0, sgn, near, clampi(open.size(), 2, 3), iris, lash, white)
+		_brow(cv, mood, st, col, y0, near, hair, skin, r)
+		return
+	if kind == "big":
+		open.insert(open.size() / 2, [0, 6])
+		y0 -= 1
 	var top := {}
 	var bot := {}
 	for i in open.size():
@@ -308,12 +328,12 @@ static func _eye(cv: C, lk: Dictionary, f: Dictionary, mood: Dictionary, near: b
 		elif int(st.get("lid", 0)) > 0:
 			cv.put(col.call(u), int(top[u]) - 2, r[2])
 			cv.put(col.call(u), int(top[u]) - 3, r[1])
-		else:
+		elif kind == "full":
 			cv.shade(col.call(u), int(top[u]) - 2, 0.84, Color(0.4, 0.14, 0.16))
 	for i in int(st.get("flick", 0)):
 		cv.put(col.call(6 + (i if near else 0)), int(top.get(6, top.get(5, y0))) - 1 - i, lash)
 	for u: int in bot:
-		if u >= 1 and u <= 5:
+		if u >= 1 and u <= 5 and (kind == "full" or bool(mood.get("bags", false))):
 			cv.shade(col.call(u), int(bot[u]) + 1, 0.78 if u > 2 else 0.86, Color(0.4, 0.14, 0.16))
 			if bool(mood.get("bags", false)):
 				cv.shade(col.call(u), int(bot[u]) + 2, 0.86, Color(0.3, 0.2, 0.35))
@@ -344,6 +364,10 @@ static func _mouth(cv: C, lk: Dictionary, _f: Dictionary, mood: Dictionary, _r: 
 	var c := cv.at(Vector3(0, 10.2, 12.0))
 	var x0 := int(round(c.x)) - ys.size() / 2
 	var y := int(round(c.y))
+	if Style.cur.has("mouth"):
+		Style.mouth(cv, m, skin, fem)
+		_tusks(cv, lk, x0, y, ys)
+		return
 	var line := C.mul(skin, 0.36).lerp(Color(0.3, 0.07, 0.1), 0.45)
 	var lip := skin.lerp(Color(0.68, 0.22, 0.24), 0.46 if fem else 0.24)
 	var gape := int(m.get("gape", 0))
@@ -372,6 +396,10 @@ static func _mouth(cv: C, lk: Dictionary, _f: Dictionary, mood: Dictionary, _r: 
 	for i in range(1, ys.size() - 1):
 		cv.shade(x0 + i, low, 0.84, Color(0.4, 0.12, 0.14))
 	cv.shade(x0 + ys.size(), y + int(ys[-1]), 0.8, Color(0.4, 0.12, 0.14))
+	_tusks(cv, lk, x0, y, ys)
+
+
+static func _tusks(cv: C, lk: Dictionary, x0: int, y: int, ys: Array) -> void:
 	if "tusks" in lk.get("extras", []):
 		for tx: int in [x0 - 1, x0 + ys.size() - 1]:
 			var ty := y + 1
