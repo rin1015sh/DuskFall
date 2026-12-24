@@ -57,6 +57,9 @@ static func short_rest(world: Dictionary, party: Array) -> Dictionary:
 			continue
 		_heal_to(c, c.hp_max if c.has_cap("short_rest_full_heal") else mini(c.hp_max, c.hp + c.hp_max / 2))  # 불굴: 전부
 		SpellPrep.open_window(c, "short")  # 주문 암기(능력 태그 prepare_swap_short_rest): 1개 교체
+		for id: String in c.get_meta("spent_innate", {}).keys():
+			if str(c.get_meta("spent_innate")[id][1]) == "short":
+				c.get_meta("spent_innate").erase(id)  # 벗어 둔 장비의 주문 횟수도 함께 찬다
 		for id: String in c.resources:
 			var r: Dictionary = c.resources[id]
 			match r.get("recharge", ""):
@@ -166,6 +169,10 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		if c.dead:
 			continue
 		c.temp_hp = 0
+		c.remove_meta("spent_innate")
+		if c.has_meta("hp_max_lost"):
+			c.hp_max += int(c.get_meta("hp_max_lost"))  # 생명 흡수로 줄어든 최대 HP는 긴 휴식에 돌아온다(7단계)
+			c.remove_meta("hp_max_lost")
 		c.death_saves = {"successes": 0, "failures": 0}
 		SpellPrep.open_window(c, "long")  # 준비 주문 교체 창(다음 전투까지)
 		for sk: String in c.get_meta("temp_skills", []):
@@ -264,7 +271,7 @@ static func _heal_to(c: Node, value: int) -> void:
 static func pass_time(world: Dictionary, turns: int) -> void:
 	for id: int in Spellcasting.instances.keys():
 		var inst: Dictionary = Spellcasting.instances[id]
-		if inst["world"] != world:
+		if not Spellcasting.in_world(inst, world):
 			continue
 		var spell := RulesDB.get_entry("spell", inst["spell"])
 		var t: String = spell.get("duration", {}).get("type", "instant")

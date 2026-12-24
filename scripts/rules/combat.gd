@@ -184,7 +184,11 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 	var dis: Array = []
 	# 무거운 무기 능력치 13 미만 불리(SRD 2024)는 BG3에 없다(2026-11-24 삭제)
 	var extra_adv: Array = []
+	var seen_riders := {}
 	for r: Dictionary in c.attack_riders:
+		if r.has("stack") and seen_riders.has(r["stack"]):
+			continue  # 같은 주문(확대 두 번)은 한 번만
+		seen_riders[r.get("stack", "")] = true
 		if r.get("when", "") == "always" and r.has("expr_add"):
 			expr += r["expr_add"]  # Enlarge(+1d4)·Reduce(−1d4)
 		if r.get("when", "") == "advantage":

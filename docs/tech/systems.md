@@ -157,3 +157,10 @@
 
 - 꼭대기 싸움의 변화 arena.gd(도는 바늘 그림자·무너지는 고리 — 규칙 결정 rules/changes 4단계), 장치 contraptions.gd.
 - 맵 `floods`(물 높이 바꾸기)는 `mask`·`surface: "none"`(표면 없음 — 밑이 트인 틈)을 받는다. `flag_effects`에 연결(link) 켜고 끄기.
+
+## 중첩·주문 이어 걸기 (2026-12-24 — scripts/rules/stacking.gd · spell_restore.gd · spell_variants.gd)
+- `Creature.modifier_entries()`가 `Stacking.strongest()`로 같은 이름(주문 id · 물약 `stack` · 출처 글자)·같은 효과를 하나로 거른다. 목록에는 다 남아 있어 하나가 끝나면 남은 것이 이어진다. `builder`(장비·기능) 항목은 거르지 않는다 — 같은 물건 둘은 `Equipment.active_effects`가 하나로.
+- 생물 값을 바로 바꾸는 주문은 `Stacking.add_hp_max·add_sense·set_field`로만 바꾼다(인스턴스 `reverts`). 먼저 건 것이 먼저 끝나면 되돌릴 값을 뒤엣것에 넘긴다. 장비 교체(`Builder.reapply`) 뒤에는 `Stacking.reapply`가 다시 얹는다.
+- 저장: `SpellRestore.snapshot/restore` — 다시 시전하지 않고 상태·수정치만 대상 모두에게 다시 건다(회복·피해·시전 훅 없음, 고른 갈래 유지). HP는 저장값. 맵 이동은 `pack/unpack`.
+- 주문이 지금 세계의 것인지는 `Spellcasting.in_world`(격자 노드)로 가른다 — 세계 사전을 `==`로 견주지 않는다.
+- 갈래: 주문 데이터 `variants{key, options}` → 시전자 `options["variant:<주문>"]` → 시전 opts. 화면은 `scenes/ui/spell_variant_row.gd`.

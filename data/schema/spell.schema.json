@@ -452,6 +452,44 @@
             }
           }
         },
+        "variants": {
+          "$comment": "시전 전에 고르는 갈래(spell_variants.gd) — 고른 id가 시전 opts[key]로",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "options"
+          ],
+          "properties": {
+            "key": {
+              "enum": [
+                "choice",
+                "curse",
+                "mode"
+              ]
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
         "targets_max": {
           "type": "integer",
           "minimum": 1

@@ -6,6 +6,8 @@ extends RefCounted
 
 ## 2(2026-12-11): 세계 전체 저장 — 다른 맵 상태·상점 재고·캠프 돌아갈 자리·표면·구름·캠프에서 쉬는 동료.
 ##   불러오기는 rebuild(snap)로 저장된 맵을 새로 짓는다(어느 맵에서든, 시작 화면 '이어하기'에서도). 1도 읽는다.
+const SpellRestore := preload("res://scripts/rules/spell_restore.gd")
+const Stacking := preload("res://scripts/rules/stacking.gd")
 const VERSION := 2
 const SAVE_DIR := "user://saves"
 ## 세계에서 그대로 저장하는 값(맵 이동이 들고 가는 값 travel.gd CARRY를 모두 포함해야 한다 — test_save_web)
@@ -13,9 +15,10 @@ const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resource
 	"goals_done", "xp", "options", "map_id", "traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "trespass", "markers", "visited_maps", "quest_zones",
 	"map_states", "shop_stock", "shop_gold", "shop_attitude", "shop_magic", "shop_roll", "return_to", "at_camp", "explored", "waypoints_found", "gone", "counters", "collapses", "arena"]
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",
-	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings"]
+	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings", "options"]
 ## 생물 메타 중 저장하는 것(대화를 이미 했는지, 경험치를 이미 줬는지, 레벨 업 명세)
-const CREATURE_METAS := ["dialogue_done", "xp_given", "spec", "beast_form", "wild_shape_hp", "spell_favorites", "leader", "dialogue", "result_flags"]
+const CREATURE_METAS := ["dialogue_done", "xp_given", "spec", "beast_form", "wild_shape_hp", "spell_favorites", "leader", "dialogue", "result_flags",
+	"hp_max_lost", "spent_innate", "portent_values", "omen"]
 ## 저장 칸: 빠른 저장(quick)·자동 저장(auto)·직접 저장 1~3
 const SLOTS := ["quick", "auto", "slot1", "slot2", "slot3"]
 
@@ -44,6 +47,7 @@ static func snapshot(world: Dictionary, full: bool = true) -> Dictionary:
 		var e := {}
 		for k: String in CREATURE_KEYS:
 			e[k] = _plain(c.get(k))
+		e["hp_max"] = c.hp_max - Stacking.hp_max_bonus(c)  # 원조가 준 몫은 주문을 이어 걸 때 다시 붙는다
 		e["cell"] = [grid.cell_of(c).x, grid.cell_of(c).y] if c in on_grid else null
 		e["facing"] = [c.facing.x, c.facing.y]
 		var res := {}
@@ -69,7 +73,7 @@ static func snapshot(world: Dictionary, full: bool = true) -> Dictionary:
 		var obj: Dictionary = grid.object_at(cell)
 		if not obj.is_empty():
 			out["objects"].append({"cell": [cell.x, cell.y], "obj": _plain(obj)})
-	out["spells"] = _snapshot_spells(world)
+	out["spells"] = SpellRestore.snapshot(world)
 	var surf: Array = []
 	for cell in grid.all_cells():
 		for layer: String in ["surface", "cloud"]:
@@ -93,33 +97,14 @@ static func snapshot(world: Dictionary, full: bool = true) -> Dictionary:
 	return out
 
 
-## 다시 걸 수 있는 지속 주문: 내성·공격 판정이 없는(이로운) 주문. 시전자·조준 칸·슬롯·남은 집중 시간.
-## 이런 주문이 건 상태·수정치는 따로 저장하지 않고(불러올 때 다시 걸림), 나머지는 '긴 휴식까지'로 남긴다.
-static func _snapshot_spells(world: Dictionary) -> Array:
-	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
-	var grid: Node = world["grid"]
-	var out: Array = []
-	for inst: Dictionary in Sp.instances.values():
-		if inst["world"] != world or not recastable(inst["spell"]) or not is_instance_valid(inst["caster"]):
-			continue
-		var c: Node = inst["caster"]
-		var aim: Vector2i = inst.get("entity", {}).get("cell", grid.cell_of(c) if grid.has_creature(c) else Vector2i.ZERO)
-		if not inst["targets"].is_empty() and is_instance_valid(inst["targets"][0]) and grid.has_creature(inst["targets"][0]):
-			aim = grid.cell_of(inst["targets"][0])
-		out.append({"spell": inst["spell"], "caster": str(c.name), "aim": [aim.x, aim.y], "slot": int(inst.get("slot", 0)),
-			"conc": int(c.concentration.get("turns_left", -1)) if c.concentration.get("instance") == inst["id"] else -2})
-	return out
-
-
-static func recastable(spell_id: String) -> bool:
-	var sp := RulesDB.get_entry("spell", spell_id)
-	return not sp.is_empty() and not sp.get("effects", {}).has("check") and not spell_id in ["find_familiar", "animate_dead", "glyph_of_warding"]
-
-
 ## opts.skip: 되살리지 않을 생물 이름(맵 이동 때 데리고 다니는 파티)
 static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) -> bool:
 	if not int(snap.get("version", 0)) in [1, VERSION]:
 		return false
+	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
+	for id: Variant in Sp.instances.keys():
+		if Sp.in_world(Sp.instances[id], world):
+			Sp.end_instance(id)  # 값을 덮어쓰기 전에 끝낸다(나중에 끝내면 저장값에서 원조 몫을 또 뺀다)
 	for k: String in snap["world"]:
 		if opts.get("skip", []).is_empty() or k in ["traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "map_id", "counters", "trespass", "collapses", "arena"]:
 			world[k] = snap["world"][k]  # 맵 이동이면 맵 고유 값만(소지품 등은 들고 온 값)
@@ -223,17 +208,11 @@ static func restore(world: Dictionary, snap: Dictionary, opts: Dictionary = {}) 
 				src.erase("creature")
 			grid.light_sources.append(src)
 	# 지속 주문 다시 걸기(비용 없이, 남은 집중 시간 이어서)
-	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
-	for id: Variant in Sp.instances.keys():
-		if Sp.instances[id]["world"] == world:
-			Sp.end_instance(id)
-	for sp: Dictionary in snap.get("spells", []):
-		var caster: Node = by_name.get(sp["caster"])
-		if caster == null or caster.dead:
-			continue
-		var r: Dictionary = Sp.cast(world, caster, sp["spell"], Vector2i(int(sp["aim"][0]), int(sp["aim"][1])), {"free": true, "slot": int(sp["slot"])})
-		if r.get("ok", false) and int(sp["conc"]) > 0 and not caster.concentration.is_empty():
-			caster.concentration["turns_left"] = int(sp["conc"])
+	SpellRestore.restore(world, snap.get("spells", []), by_name)
+	for n: String in snap["creatures"]:
+		if by_name.has(n) and not n in opts.get("skip", []) and not by_name[n].has_meta("beast_form"):
+			by_name[n].hp = mini(int(snap["creatures"][n]["hp"]), by_name[n].hp_max)  # 이어 건 주문이 HP를 바꾸지 않게 저장값으로
+			by_name[n].temp_hp = int(snap["creatures"][n].get("temp_hp", 0))
 	load("res://scripts/rules/quests.gd").apply_flags(world)  # 불러온 플래그 → 맵 flag_effects(B17)
 	if snap.has("dice_state"):
 		Dice.set_state(int(snap["dice_state"]))
@@ -379,7 +358,7 @@ static func _plain_effect(x: Dictionary) -> Dictionary:
 	var params: Dictionary = y.get("params", {})
 	var inst_id: Variant = params.get("instance", y.get("instance"))
 	var Sp: Variant = load("res://scripts/rules/spellcasting.gd")
-	if inst_id != null and Sp.instances.has(inst_id) and recastable(Sp.instances[inst_id]["spell"]):
+	if inst_id != null and Sp.instances.has(inst_id) and SpellRestore.recastable(Sp.instances[inst_id]):
 		y["recast"] = true  # 불러올 때 주문을 다시 거므로 이 항목은 버린다
 		params.erase("instance")
 		y.erase("instance")

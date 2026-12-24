@@ -134,11 +134,11 @@ static func _hit_riders(attacker: Node, target: Node, atk: Dictionary, res: Dict
 		_feature_hit_bonus(attacker, target, atk, res)
 		if res["crit"] and attacker.has_cap("brutal_critical") and str(atk.get("kind", "")) == "melee" and str(atk.get("hand", "main")) != "off" and not atk["damage"].is_empty():
 			# 잔혹한 치명타(바바리안 9레벨, BG3): 주 손 근접 무기·비무장 치명타에 피해 주사위 하나 더
-			res["extra_damage"].append({"dice": str(atk["damage"][0]["dice"]).get_slice("+", 0).get_slice("-", 0).replace("2d", "1d"), "damage_type": atk["damage"][0]["damage_type"]})
+			res["extra_damage"].append({"dice": str(atk["damage"][0]["dice"]).get_slice("+", 0).get_slice("-", 0).replace("2d", "1d"), "damage_type": atk["damage"][0]["damage_type"], "no_crit": true})
 		if res["crit"] and attacker.has_cap("savage_attacks") and atk.get("weapon", false) and str(atk.get("kind", "")) == "melee" and not atk["damage"].is_empty():
-			# 야만적인 공격(하프오크, BG3): 근접 무기 치명타에 무기 주사위 하나 더(치명타 배로 굴린다)
+			# 야만적인 공격(하프오크, BG3): 근접 무기 치명타의 무기 주사위가 두 배 대신 세 배 — 더하는 몫은 치명타로 또 배가 되지 않는다
 			var d0 := str(atk["damage"][0]["dice"]).get_slice("+", 0).get_slice("-", 0)
-			res["extra_damage"].append({"dice": d0, "damage_type": atk["damage"][0]["damage_type"]})
+			res["extra_damage"].append({"dice": d0, "damage_type": atk["damage"][0]["damage_type"], "no_crit": true})
 		var hc: Dictionary = target.condition_instance("hexblades_curse")
 		if not hc.is_empty() and is_same(hc.get("source"), attacker):
 			res["extra_damage"].append({"dice": str(attacker.proficiency_bonus), "damage_type": atk["damage"][0]["damage_type"]})  # 주술검사의 저주: 피해 + 숙련
@@ -317,7 +317,7 @@ static func _roll_damage(attacker: Node, atk: Dictionary, parts: Array, res: Dic
 		var rolled: Array = []
 		var total := 0
 		for p: Dictionary in parts:
-			var r := Dice.roll(p["dice"], "%s 피해" % atk.get("name", "공격"), res["crit"],
+			var r := Dice.roll(p["dice"], "%s 피해" % atk.get("name", "공격"), res["crit"] and not p.get("no_crit", false),
 				2 if atk.has("spell") and str(p["damage_type"]) in Resolver.adept_types(attacker) else 0, 2 if gwf else 0)
 			rolled.append({"amount": r["total"], "damage_type": p["damage_type"]})
 			total += r["total"]

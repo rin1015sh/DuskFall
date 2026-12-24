@@ -47,8 +47,7 @@ static func add_condition(ctx: Dictionary, t: Node, id: String, turns: int = 0, 
 
 ## 값을 바꾸고 주문이 끝나면 되돌린다
 static func set_until_end(ctx: Dictionary, t: Node, field: String, value: Variant) -> void:
-	ctx["instance"]["reverts"].append({"creature": t, "field": field, "value": t.get(field)})
-	t.set(field, value)
+	preload("res://scripts/rules/stacking.gd").set_field(ctx["instance"], t, field, value)
 
 
 ## 주문이 끝날 때 할 일을 덧붙인다(여러 개 가능)

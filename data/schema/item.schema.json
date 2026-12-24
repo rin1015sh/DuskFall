@@ -135,6 +135,10 @@
           "$comment": "같은 묶음은 하나만(BG3 영약 — elixir)",
           "type": "string"
         },
+        "stack": {
+          "$comment": "같은 이름으로 치는 주문 id — 그 주문과 겹쳐 더하지 않는다(가속 물약 = haste)",
+          "type": "string"
+        },
         "drink_cost": {
           "enum": [
             "bonus_action",

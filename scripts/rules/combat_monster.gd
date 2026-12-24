@@ -48,6 +48,7 @@ static func _monster_effect(world: Dictionary, m: Node, t: Node, e: Dictionary) 
 			var out := Resolver.apply_damage(t, [{"amount": r["total"], "damage_type": e["damage_type"]}], {"attacker": m})
 			if e.get("reduce_hp_max", false) and int(out["total"]) > 0 and not t.dead:
 				t.hp_max = maxi(t.hp_max - int(out["total"]), 0)  # 생명 흡수: 최대 HP 감소(긴 휴식까지 — 7단계)
+				t.set_meta("hp_max_lost", int(t.get_meta("hp_max_lost", 0)) + int(out["total"]))
 				t.hp = mini(t.hp, t.hp_max)
 				if t.hp_max == 0:
 					Resolver._die(t, "최대 HP 0")

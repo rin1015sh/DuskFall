@@ -689,7 +689,36 @@ static func reapply(c: Node, spec: Dictionary) -> void:
 	for m in c.extra_modifiers.duplicate():
 		if m.get("builder", false):
 			c.extra_modifiers.erase(m)  # 생성기가 단 것(기능 grants·장비)만 걷어 낸다
+	var keep := {}  # 긴 휴식에 굴려 둔 예지·징조, 셋째 눈 감각은 장비를 갈아입어도 그대로
+	for k: String in ["portent_values", "omen"]:
+		if c.has_meta(k):
+			keep[k] = c.get_meta(k)
+	var spent: Dictionary = c.get_meta("spent_innate", {}).duplicate()  # 벗은 장비가 주던 주문 횟수: 다시 껴도 쓴 만큼은 그대로
+	for id: String in used:
+		if id.begins_with("innate_") and int(used[id]) > 0:
+			spent[id] = [int(used[id]), str(c.resources[id].get("recharge", "long"))]
+	var rng := Dice.get_state()
 	apply(c, spec)
+	Dice.set_state(rng)
+	for k: String in keep:
+		c.set_meta(k, keep[k])
+	if keep.has("portent_values"):  # 레벨이 올라 예지 주사위가 늘면 그만큼만 새로 굴린다
+		for i in int(c.resources.get("portent_dice", {}).get("max", 0)) - int(used.get("portent_dice", 0)) - keep["portent_values"].size():
+			c.set_meta("portent_values", c.get_meta("portent_values") + [Dice.die(20)])
+	for id: String in spent:
+		if c.resources.has(id):
+			used[id] = int(spent[id][0])
+	c.set_meta("spent_innate", spent)
+	c.hp_max = maxi(c.hp_max - int(c.get_meta("hp_max_lost", 0)), 1)  # 생명 흡수: 긴 휴식까지
+	for sn: String in c.get_meta("temp_senses", []):
+		if not c.senses.has(sn):
+			c.senses.append(sn)
+	if c.has_meta("base_darkvision"):
+		c.set_meta("base_darkvision", c.darkvision_tiles)
+		c.darkvision_tiles = maxi(c.darkvision_tiles, 24)
+		if not c.senses.has("darkvision"):
+			c.senses.append("darkvision")
+	preload("res://scripts/rules/stacking.gd").reapply(c)  # 원조·암시야·확대 등 걸려 있는 주문
 	c.hp = 0 if was_down else maxi(1, c.hp_max - lost)
 	for id: String in c.resources:
 		if used.has(id):

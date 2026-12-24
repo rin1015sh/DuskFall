@@ -2,6 +2,7 @@ extends SceneTree
 ## 헤드리스 테스트 실행기. 실행: godot --headless --path . -s res://tests/run_all.gd
 ## tests/ 아래 test_*.gd를 모두 찾아 test_로 시작하는 메서드를 차례로 실행한다.
 ## 실패가 있으면 종료 코드 1. 인자 --filter=<글자>로 파일·메서드 이름을 골라 돌릴 수 있다.
+## --shard=<i>/<n>: 파일을 n묶음으로 나눠 i번째(0부터)만 — 여러 프로세스로 동시에 돌릴 때(tools/run_tests.sh).
 
 const TESTS_DIR := "res://tests"
 
@@ -36,16 +37,23 @@ func _process(_delta: float) -> bool:
 
 func _run_all() -> int:
 	var filter := ""
+	var shard := [0, 1]
 	for arg in OS.get_cmdline_user_args() + OS.get_cmdline_args():
 		if arg.begins_with("--filter="):
 			filter = arg.trim_prefix("--filter=")
+		if arg.begins_with("--shard="):
+			var p := arg.trim_prefix("--shard=").split("/")
+			shard = [int(p[0]), int(p[1])]
 	var errors := ErrorCounter.new()
 	OS.add_logger(errors)
 	load("res://scenes/battle/terrain_natural.gd").disk_cache = false  # 자연 지형 계산 기억을 기기 파일로 남기지 않는다(메모리 기억은 그대로)
 	var files := _find_tests(TESTS_DIR)
 	var passed := 0
 	var failed := 0
-	for path in files:
+	for i in files.size():
+		if i % int(shard[1]) != int(shard[0]):
+			continue
+		var path := files[i]
 		var script: Variant = load(path)
 		if script == null or not script.can_instantiate():
 			printerr("[실패] %s: 불러올 수 없다(문법 오류?)" % path)

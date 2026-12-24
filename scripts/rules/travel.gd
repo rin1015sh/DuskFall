@@ -4,6 +4,7 @@ extends RefCounted
 
 const WorldBuilder := preload("res://scripts/rules/world_builder.gd")
 const SaveGame := preload("res://scripts/rules/save_game.gd")
+const SpellRestore := preload("res://scripts/rules/spell_restore.gd")
 
 ## 맵을 넘어 들고 가는 세계 값
 const CARRY := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
@@ -22,6 +23,7 @@ static func leave(world: Dictionary) -> Dictionary:
 	if not carry.has("map_states"):
 		carry["map_states"] = {}
 	carry["map_states"][world["map_id"]] = SaveGame.snapshot(world, false)
+	carry["party_spells"] = SpellRestore.pack(world)
 	return carry
 
 
@@ -49,6 +51,8 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 	var states: Dictionary = carry.get("map_states", {})
 	if states.has(map_id):
 		SaveGame.restore(w, states[map_id], {"skip": names})
+	var packed: Dictionary = carry.get("party_spells", {})
+	carry.erase("party_spells")
 	for k: String in carry:
 		w[k] = carry[k]
 	w["map_id"] = map_id
@@ -72,6 +76,7 @@ static func enter(map_id: String, party: Array, carry: Dictionary, spawn: String
 		c.awareness.clear()
 		grid.place(c, cell, 1)
 	w["party"] = party
+	SpellRestore.unpack(w, party, packed)
 	b["party"] = party
 	b["foes"] = b["foes"]
 	return b

@@ -49,6 +49,9 @@ static func restore(world: Dictionary, snap: Dictionary) -> void:
 	_restore_conns(snap["conns"])
 	Spellcasting._next_id = int(snap["sp_next"])
 	Spellcasting.instances = snap["sp_instances"].duplicate(true)
+	for inst: Dictionary in Spellcasting.instances.values():
+		if Spellcasting.in_world(inst, world):
+			inst["world"] = world  # 복사본이 아니라 진짜 세계를 가리키게(안 그러면 휴식·저장이 그 주문을 못 알아본다)
 
 
 ## 미리 돌리기: 상태를 찍고, 연출을 끈 채 run을 돌린 뒤 되돌린다. answers = 지금까지 받은 답(순서대로).

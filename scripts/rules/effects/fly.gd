@@ -17,6 +17,6 @@ func apply(ctx: Dictionary) -> Dictionary:
 	U.set_until_end(ctx, t, "altitude", 2)
 	t.extra_modifiers.append({"effect": {"type": "modify", "stat": "speed_tiles", "add": maxi(12 - t.speed_tiles, 0)}, "instance": ctx["instance"]["id"], "source": "spell"})
 	U.on_end(ctx, func() -> void:
-		if is_instance_valid(t) and not t.dead:
+		if is_instance_valid(t) and not t.dead and not t.has_condition("flying"):  # 다른 비행이 남아 있으면 떨어지지 않는다
 			preload("res://scripts/rules/physics.gd").fall(t, 2))
 	return {"ok": true}

@@ -41,6 +41,10 @@ static func apply(who: Node, item: Dictionary) -> void:
 	var group := str(item.get("exclusive", ""))
 	if group != "":
 		clear_group(who, group)
+	var stack := str(item.get("stack", ""))  # 이 물약과 같은 이름으로 치는 주문(가속·축복) — 겹쳐 더하지 않는다
+	for m: Dictionary in who.extra_modifiers.duplicate():
+		if is_same(m.get("source"), src) or (m.get("source") is String and m["source"] == src):
+			who.extra_modifiers.erase(m)  # 같은 물약을 다시 마시면 지속시간만 새로(4단계 중첩)
 	var label := str(item.get("name", {}).get("en", "물약"))
 	for e: Dictionary in item.get("effects", []):
 		match str(e["type"]):
@@ -72,6 +76,8 @@ static func apply(who: Node, item: Dictionary) -> void:
 					m["until_long_rest"] = true
 				if group != "":
 					m["group"] = group
+				if stack != "":
+					m["stack"] = stack
 				who.extra_modifiers.append(m)
 	load("res://scripts/rules/interact.gd").update_load(who)  # 근력 영약이면 운반량이 바뀐다
 

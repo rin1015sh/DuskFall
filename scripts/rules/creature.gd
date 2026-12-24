@@ -2,6 +2,7 @@ extends Node
 ## 생물(규칙 데이터만). 룰북 8단계 'Godot 구조' — 능력치·상태·자원. 스프라이트와 분리한다.
 ## 판정은 Resolver가 하고, 여기는 값과 상태 목록, 그 값에서 바로 나오는 계산만 둔다.
 
+const Stacking := preload("res://scripts/rules/stacking.gd")
 const ABILITIES := ["str", "dex", "con", "int", "wis", "cha"]
 
 var display_name := {"ko": "", "en": ""}
@@ -388,7 +389,7 @@ func modifier_entries() -> Array[Dictionary]:
 			if e.has("only_creature_types") and not creature_type in e["only_creature_types"]:
 				continue  # 이 종류 생물에게만 드는 수정치(뼈 시림 — 언데드 공격 불리)
 			out.append({"effect": e, "condition": a["id"], "instance": a["instance"]})
-	for m in extra_modifiers:
+	for m in (extra_modifiers if extra_modifiers.size() < 2 else Stacking.strongest(extra_modifiers)):  # 같은 주문은 강한 것 하나만
 		out.append({"effect": m["effect"], "condition": "", "instance": m})
 	return out
 
@@ -441,8 +442,9 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 		conditions.append({"id": id, "turns_left": turns, "source": source, "params": params})
 	# 딸린 상태는 이 상태와 함께 끝난다(감사 D-7 — 최면이 끝나도 매혹이 남던 것). also_applies_stays는 남는다(기절 → 넘어짐: 깨어도 누워 있다)
 	for extra: String in def.get("also_applies", []):
-		var had := has_condition(extra)
-		if apply_condition(extra, -1, source) and not had and not extra in def.get("also_applies_stays", []):
+		if not condition_instance(extra).is_empty() and not extra in def.get("also_applies_stays", []):
+			continue  # 이미 다른 까닭으로 걸려 있다 — 그 지속시간을 '풀릴 때까지'로 늘리지 않는다(끝날 때 _keep_child가 이어받는다)
+		if apply_condition(extra, -1, source) and not extra in def.get("also_applies_stays", []):
 			condition_instance(extra)["parent"] = id
 	EventBus.on_condition_applied.emit(self, id)
 	if is_incapacitated() and not concentration.is_empty():
@@ -465,7 +467,23 @@ func remove_condition(id: String) -> bool:
 			EventBus.on_condition_removed.emit(self, id)
 			for inst in conditions.duplicate():
 				if str(inst.get("parent", "")) == id or str(RulesDB.get_entry("condition", inst["id"]).get("ends_with", "")) == id:
+					if str(inst.get("parent", "")) == id and _keep_child(inst["id"]):
+						continue  # 같은 딸린 상태를 다른 상태도 붙잡고 있다
 					remove_condition(inst["id"])  # 상태 ends_with: 그 상태가 끝나면 함께 끝난다(분노 변형 — 곰의 심장·야생 마법 효과)
+			return true
+	return false
+
+
+## 끝나려는 상태를 딸린 상태(also_applies)로 붙잡고 있는 다른 상태가 있으면 그쪽에 넘겨 남긴다(매혹 3턴 + 최면 → 최면이 끝날 때까지 매혹).
+func _keep_child(id: String) -> bool:
+	for p in conditions:
+		var def := RulesDB.get_entry("condition", p["id"])
+		if id in def.get("also_applies", []) and not id in def.get("also_applies_stays", []):
+			var child := condition_instance(id)
+			child["parent"] = p["id"]
+			child["turns_left"] = -1
+			child["source"] = p.get("source")
+			child["params"] = {}
 			return true
 	return false
 
@@ -476,7 +494,7 @@ func tick_conditions(phase: String = "end_turn") -> void:
 	for inst in conditions.duplicate():
 		if inst["turns_left"] > 0 and str(RulesDB.get_entry("condition", inst["id"]).get("tick", "end_turn")) == phase:
 			inst["turns_left"] -= 1
-			if inst["turns_left"] == 0:
+			if inst["turns_left"] == 0 and not _keep_child(inst["id"]):
 				remove_condition(inst["id"])
 	if phase != "end_turn":
 		return

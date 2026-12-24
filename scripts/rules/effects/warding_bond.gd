@@ -17,11 +17,10 @@ func apply(ctx: Dictionary) -> Dictionary:
 	U.add_condition(ctx, t, "warded")
 	var id: int = ctx["instance"]["id"]
 	t.extra_modifiers.append({"effect": {"type": "modify", "stat": "saving_throw", "add": "1"}, "instance": id, "source": "spell"})
-	var g := U.grid(ctx)
 	var cb := func(info: Dictionary) -> void:
 		if info.get("target") != t or info.get("opts", {}).get("bond", false):
 			return
-		if c.dead or c.is_down() or g.distance_between(c, t) > 12:
+		if c.dead or c.is_down() or _grid(id).distance_between(c, t) > 12:
 			load("res://scripts/rules/spellcasting.gd").end_instance(id)
 			return
 		Resolver.apply_damage(c, [{"amount": int(info.get("amount", 0)), "damage_type": "force"}], {"bond": true})
@@ -30,3 +29,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 		if EventBus.on_damage_taken.is_connected(cb):
 			EventBus.on_damage_taken.disconnect(cb))
 	return {"ok": true}
+
+
+static func _grid(id: int) -> Node:
+	return load("res://scripts/rules/spellcasting.gd").instances[id]["world"]["grid"]

@@ -22,7 +22,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	match kind:
 		"ability":
 			var ab: String = ctx.get("opts", {}).get("ability", "wis")
-			t.extra_modifiers.append({"effect": {"type": "advantage", "roll": "saving_throw", "side": "self", "value": "disadvantage", "ability": [ab]}, "instance": inst_id, "source": "spell"})
+			t.extra_modifiers.append({"effect": {"type": "advantage", "roll": "save", "side": "self", "value": "disadvantage", "ability": [ab]}, "instance": inst_id, "source": "spell"})
 			t.extra_modifiers.append({"effect": {"type": "advantage", "roll": "ability_check", "side": "self", "value": "disadvantage", "ability": [ab]}, "instance": inst_id, "source": "spell"})
 		"attack":
 			t.extra_modifiers.append({"effect": {"type": "advantage", "roll": "attack", "side": "self", "value": "disadvantage", "requires": "other_is_source"}, "instance": inst_id, "source": c})

@@ -94,12 +94,14 @@ static func active_effects(slots: Dictionary) -> Array:
 	var armor_on := str(slots.get("armor", "")) != ""
 	var shield_on := kind_of(str(slots.get("melee_off", ""))) == "shield"
 	var out: Array = []
+	var seen := {}
 	for s: String in SLOTS:
 		var id := str(slots.get(s, ""))
 		if id == "":
 			continue
 		var e := RulesDB.get_entry("item", id)
-		var eq: Dictionary = e.get("equip", {})
+		var eq: Dictionary = e.get("equip", {}) if not seen.has(id) else {}  # 같은 이름 물건 둘(반지 두 개·쌍검)의 착용 효과는 하나만(4단계 중첩)
+		seen[id] = true
 		var req: Dictionary = eq.get("requires", {})
 		if req.get("no_armor", false) and armor_on or req.get("no_shield", false) and shield_on:
 			continue  # 방어의 팔찌: 갑옷·방패가 없을 때만

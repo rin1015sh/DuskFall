@@ -33,6 +33,7 @@ var slots_label: Control  # 주문 슬롯(BG3 — 파란 네모 + 로마 숫자,
 ## 숫자키(1~0)에 붙는 칸 순서(BG3 단축키) — 보이는 순서대로 앞 10개
 var slot_keys: Array = []
 var _slot_btns := {}  # 행동 키 → 칸 버튼(못 쓰는 행동 흔들기)
+var variant_row: Control
 var sections: HBoxContainer
 var tabs_row: HBoxContainer
 var end_button: Button
@@ -66,6 +67,8 @@ func _ready() -> void:
 	mid.add_theme_constant_override("separation", 3)
 	mid.size_flags_vertical = Control.SIZE_SHRINK_END
 	add_child(mid)
+	variant_row = preload("res://scenes/ui/spell_variant_row.gd").new()
+	mid.add_child(variant_row)  # 고른 주문의 갈래(원소·능력…) — 없으면 숨음
 	var top := HBoxContainer.new()
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
 	top.add_theme_constant_override("separation", 10)
@@ -128,7 +131,7 @@ func _sync_band() -> void:
 	if _top_row == null or _slot_frame == null:
 		return
 	var sep := float(_mid_box.get_theme_constant("separation"))
-	var pad_h := _top_row.size.y + sep - 3.0  # 레인 separation 3을 뺀다
+	var pad_h := _top_row.position.y + _top_row.size.y + sep - 3.0  # 레인 separation 3을 뺀다
 	for p: Control in _lane_pads:
 		p.custom_minimum_size.y = maxf(pad_h, 0.0)
 	var fh := _slot_frame.size.y
@@ -604,6 +607,7 @@ func _set_blink(_c: Node, groups: Array, explore: bool) -> void:
 				if int(gr[0]) >= lv and int(gr[1]) > 0:
 					bl = int(gr[0])
 					break
+	variant_row.show_for(_c, selected_key)
 	res_marks.set_blink(bi)
 	slots_label.set_blink(bl)
 

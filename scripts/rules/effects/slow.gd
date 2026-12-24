@@ -31,7 +31,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 			continue
 		n += 1
 		for e: Dictionary in [{"type": "modify", "stat": "speed_tiles", "add": -(t.speed_tiles / 2)}, {"type": "modify", "stat": "ac", "add": -2},
-				{"type": "modify", "stat": "saving_throw_dex", "add": -2}, {"type": "modify", "stat": "no_reactions"}]:
+				{"type": "modify", "stat": "saving_throw_flat", "ability": "dex", "add": -2}, {"type": "modify", "stat": "no_reactions"}]:
 			t.extra_modifiers.append({"effect": e, "source": "slow", "instance": id, "turns_left": -1})
 		# 반복 내성은 표지 상태로 건다(턴 끝 처리가 같은 인스턴스 효과를 함께 걷는다)
 		t.apply_condition("slowed", -1, c, {"instance": id, "repeat_save": {"ability": "wis", "dc": dc}})

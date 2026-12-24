@@ -622,6 +622,32 @@
           "script": true
         }
       },
+      "variants": {
+        "key": "curse",
+        "options": [
+          {
+            "id": "damage",
+            "name": {
+              "ko": "추가 피해",
+              "en": "Extra Damage"
+            }
+          },
+          {
+            "id": "attack",
+            "name": {
+              "ko": "공격 불리",
+              "en": "Attack Disadvantage"
+            }
+          },
+          {
+            "id": "ability",
+            "name": {
+              "ko": "지혜 약화",
+              "en": "Weaken Wisdom"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "notes_ko": "저주 옵션 선택 UI",
       "review": false,
@@ -1171,6 +1197,53 @@
           "dice_add": "1d8"
         }
       },
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "fire",
+            "name": {
+              "ko": "화염",
+              "en": "Fire"
+            }
+          },
+          {
+            "id": "cold",
+            "name": {
+              "ko": "냉기",
+              "en": "Cold"
+            }
+          },
+          {
+            "id": "lightning",
+            "name": {
+              "ko": "번개",
+              "en": "Lightning"
+            }
+          },
+          {
+            "id": "acid",
+            "name": {
+              "ko": "산성",
+              "en": "Acid"
+            }
+          },
+          {
+            "id": "poison",
+            "name": {
+              "ko": "독",
+              "en": "Poison"
+            }
+          },
+          {
+            "id": "thunder",
+            "name": {
+              "ko": "천둥",
+              "en": "Thunder"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "notes_ko": "BG3: 피해 유형 선택 — 천둥 3d8, 산·냉기·화염·번개·독 2d8. 맞으면 대상 자리에 그 원소 표면.",
       "review": false,
@@ -1334,6 +1407,25 @@
         "per_slot_level": {
           "extra_targets": 1
         }
+      },
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "grovel",
+            "name": {
+              "ko": "엎드려",
+              "en": "Grovel"
+            }
+          },
+          {
+            "id": "halt",
+            "name": {
+              "ko": "멈춰",
+              "en": "Halt"
+            }
+          }
+        ]
       },
       "game_status": "included",
       "notes_ko": "원문 명령 5종(다가와·떨궈·도망쳐·엎드려·멈춰)을 선택지로",
@@ -2390,6 +2482,53 @@
           "extra_targets": 1
         }
       },
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "str",
+            "name": {
+              "ko": "근력",
+              "en": "Strength"
+            }
+          },
+          {
+            "id": "dex",
+            "name": {
+              "ko": "민첩",
+              "en": "Dexterity"
+            }
+          },
+          {
+            "id": "con",
+            "name": {
+              "ko": "건강",
+              "en": "Constitution"
+            }
+          },
+          {
+            "id": "int",
+            "name": {
+              "ko": "지능",
+              "en": "Intelligence"
+            }
+          },
+          {
+            "id": "wis",
+            "name": {
+              "ko": "지혜",
+              "en": "Wisdom"
+            }
+          },
+          {
+            "id": "cha",
+            "name": {
+              "ko": "매력",
+              "en": "Charisma"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "notes_ko": "고른 능력 판정 유리",
       "review": false,
@@ -2445,6 +2584,32 @@
         }
       },
       "script": "size_change",
+      "variants": {
+        "key": "mode",
+        "options": [
+          {
+            "id": "auto",
+            "name": {
+              "ko": "아군 확대 · 적 축소",
+              "en": "Ally Large / Foe Small"
+            }
+          },
+          {
+            "id": "enlarge",
+            "name": {
+              "ko": "확대",
+              "en": "Enlarge"
+            }
+          },
+          {
+            "id": "reduce",
+            "name": {
+              "ko": "축소",
+              "en": "Reduce"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "notes_ko": "밀치기·던지기 무게 한계 배수 변경(4단계)",
       "review": false,
@@ -5837,6 +6002,46 @@
           }
         ]
       },
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "fire",
+            "name": {
+              "ko": "화염",
+              "en": "Fire"
+            }
+          },
+          {
+            "id": "cold",
+            "name": {
+              "ko": "냉기",
+              "en": "Cold"
+            }
+          },
+          {
+            "id": "lightning",
+            "name": {
+              "ko": "번개",
+              "en": "Lightning"
+            }
+          },
+          {
+            "id": "acid",
+            "name": {
+              "ko": "산성",
+              "en": "Acid"
+            }
+          },
+          {
+            "id": "thunder",
+            "name": {
+              "ko": "천둥",
+              "en": "Thunder"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
@@ -7636,8 +7841,11 @@
         "apply": [
           {
             "type": "advantage",
-            "roll": "skill_check",
-            "skill": "intimidation",
+            "roll": "ability_check",
+            "side": "self",
+            "skill": [
+              "intimidation"
+            ],
             "value": "advantage",
             "context": "dialogue"
           }
@@ -9722,6 +9930,25 @@
         "consumed": false
       },
       "effects": {},
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "warm",
+            "name": {
+              "ko": "따뜻한 방패",
+              "en": "Warm Shield"
+            }
+          },
+          {
+            "id": "chill",
+            "name": {
+              "ko": "차가운 방패",
+              "en": "Chill Shield"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
@@ -10509,6 +10736,53 @@
         "consumed": false
       },
       "effects": {},
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "blinding_sickness",
+            "name": {
+              "ko": "실명병",
+              "en": "Blinding Sickness"
+            }
+          },
+          {
+            "id": "filth_fever",
+            "name": {
+              "ko": "오물 열병",
+              "en": "Filth Fever"
+            }
+          },
+          {
+            "id": "flesh_rot",
+            "name": {
+              "ko": "살 썩음",
+              "en": "Flesh Rot"
+            }
+          },
+          {
+            "id": "slimy_doom",
+            "name": {
+              "ko": "점액 파멸",
+              "en": "Slimy Doom"
+            }
+          },
+          {
+            "id": "seizure",
+            "name": {
+              "ko": "발작",
+              "en": "Seizure"
+            }
+          },
+          {
+            "id": "mindfire",
+            "name": {
+              "ko": "정신의 불",
+              "en": "Mindfire"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
@@ -15838,6 +16112,46 @@
         "consumed": false
       },
       "effects": {},
+      "variants": {
+        "key": "choice",
+        "options": [
+          {
+            "id": "fire",
+            "name": {
+              "ko": "화염",
+              "en": "Fire"
+            }
+          },
+          {
+            "id": "cold",
+            "name": {
+              "ko": "냉기",
+              "en": "Cold"
+            }
+          },
+          {
+            "id": "lightning",
+            "name": {
+              "ko": "번개",
+              "en": "Lightning"
+            }
+          },
+          {
+            "id": "acid",
+            "name": {
+              "ko": "산성",
+              "en": "Acid"
+            }
+          },
+          {
+            "id": "thunder",
+            "name": {
+              "ko": "천둥",
+              "en": "Thunder"
+            }
+          }
+        ]
+      },
       "game_status": "included",
       "notes_ko": "BG3 수치: 아군 무기 집중 10턴 명중 +1, 명중마다 1d4 원소(고르기, 5·6레벨 2d4)",
       "review": false,

@@ -198,7 +198,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 					var k0 := mini(ham, int(r["amount"]))
 					r["amount"] = int(r["amount"]) - k0
 					ham -= k0
-		var cut := int(res.get("damage_reduction", 0))  # 공격 피해 줄이기(몽크 공격 쳐내기)
+		var cut := int(res.get("damage_reduction", 0)) - mini(roll_bonus_dice(attacker, "damage_roll"), 0)  # 약화 광선(피해 굴림 −1d8) · 공격 피해 줄이기(몽크 공격 쳐내기)
 		for r: Dictionary in rolled:
 			if cut <= 0:
 				break
@@ -340,7 +340,7 @@ static func _collect_attack_mods(attacker: Node, target: Node, res: Dictionary) 
 static func _add_adv(m: Dictionary, roll: String, side: String, owner: Node, other: Node, res: Dictionary,
 		ability: String = "") -> void:
 	var e: Dictionary = m["effect"]
-	if e["type"] != "advantage" or e["roll"] != roll or e["side"] != side:
+	if e["type"] != "advantage" or e["roll"] != roll or e.get("side", "self") != side:
 		return
 	if e.has("ability") and not ability in e["ability"]:
 		return

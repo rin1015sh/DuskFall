@@ -10,6 +10,7 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
+const SpellRestore := preload("res://scripts/rules/spell_restore.gd")
 
 const SpellEffects := preload("res://scripts/rules/spell_effects.gd")
 static var _next_id := 1
@@ -617,6 +618,7 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 	var picked := not opts.has("slot")
 	opts = with_pick(caster, spell_id, opts)
 	picked = picked and opts.has("slot")
+	opts = preload("res://scripts/rules/spell_variants.gd").with(caster, spell_id, opts)
 	# 시전하는 동안 그 주문 클래스의 능력으로 DC·공격·수정치를 계산한다(멀티클래스)
 	var had := caster.has_meta("casting_ability")
 	var prev: Variant = caster.get_meta("casting_ability", "")
@@ -646,6 +648,11 @@ static func cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector2
 	elif is_instance_valid(caster):
 		caster.remove_meta("casting_ability")
 	return r
+
+
+## 이 주문이 지금 세계의 것인가 — 세계 사전은 값이 계속 바뀌므로 격자 노드로 가른다.
+static func in_world(inst: Dictionary, world: Dictionary) -> bool:
+	return is_same(inst["world"].get("grid"), world.get("grid"))
 
 
 static func world_of(inst: Dictionary) -> Dictionary:
@@ -726,6 +733,7 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 	Dice.log_text("%s: %s%s" % [caster.label(), spell["name"]["en"], " (%d레벨 슬롯)" % slot if slot > level else ""])
 	_cast_triggers(world, caster, spell_id)
 	var inst := new_instance(world, caster, spell, slot)
+	inst["opts"] = SpellRestore.keep_opts(opts)  # 저장: 고른 원소·확대/축소 등
 	if spell["concentration"]:
 		caster.start_concentration(spell_id, {"instance": inst["id"], "turns_left": _dur(spell, opts),
 			"advantage": opts.get("metamagic", "") == "extended"})  # 연장 주문: 집중 유지 내성 유리
@@ -858,6 +866,8 @@ static func end_instance(id: int) -> void:
 	instances.erase(id)
 	var world: Dictionary = inst["world"]
 	var everyone: Array = inst["targets"].duplicate()
+	if not is_instance_valid(world.get("grid")):
+		world = {}  # 맵이 이미 내려갔다
 	if world.has("grid"):
 		everyone.append_array(world["grid"].creatures())
 	for t: Node in everyone:
@@ -875,21 +885,7 @@ static func end_instance(id: int) -> void:
 		for m in t.extra_modifiers.duplicate():
 			if m.get("instance") == id:
 				t.extra_modifiers.erase(m)
-	for r: Dictionary in inst["reverts"]:
-		var t: Node = r["creature"]
-		if not is_instance_valid(t):
-			continue
-		match r["field"]:
-			"hp_max":
-				t.hp_max += int(r["add"])
-				t.hp = mini(t.hp, t.hp_max)
-			"darkvision_tiles":
-				t.darkvision_tiles = r["value"]
-				t.senses = r["senses"]
-			"senses":
-				t.senses = r["value"]
-			_:
-				t.set(r["field"], r["value"])  # 고도·편(team)·무게 등 그대로 되돌림
+	preload("res://scripts/rules/stacking.gd").revert(inst)
 	if world.has("grid"):
 		var grid: Node = world["grid"]
 		var key := "spell_%d" % id

@@ -8,6 +8,7 @@ const Area := preload("res://scripts/rules/area.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
+const Stacking := preload("res://scripts/rules/stacking.gd")
 
 
 ## 별자리 성배(별 회합): 슬롯을 쓴 회복 주문을 쓰면 6칸 안 가장 다친 생물(자신 포함) 1d8(10레벨 2d8) + 지혜 회복.
@@ -55,6 +56,8 @@ static func apply_effect(ctx: Dictionary, t: Node, e: Dictionary) -> void:
 	var opts: Dictionary = ctx.get("opts", {})
 	var dur := Spellcasting._dur(spell, opts)
 	e = SpellUtil.upcast_add(spell, e, slot)
+	if opts.get("restore", false) and e["type"] in ["heal", "temp_hp", "damage", "remove_condition", "push", "teleport", "resource"]:
+		return  # 불러오기로 이어 거는 주문: 이미 일어난 일은 되풀이하지 않는다
 	match e["type"]:
 		"damage":
 			var dtype: String = e["damage_type"] if e["damage_type"] != "chosen" else opts.get("choice", "fire")
@@ -157,18 +160,14 @@ static func _add_modifier(ctx: Dictionary, t: Node, e: Dictionary) -> void:
 				effect = {"type": "modify", "stat": "damage_resistance",
 					"damage_types": [opts.get("choice", "fire") if e.get("damage_type") == "chosen" else e.get("damage_type", "")]}
 			"hp_max":
-				t.hp_max += int(e["add"])
-				inst["reverts"].append({"creature": t, "field": "hp_max", "add": -int(e["add"])})
+				Stacking.add_hp_max(inst, t, int(e["add"]))
 				return
 			"darkvision_tiles":
-				inst["reverts"].append({"creature": t, "field": "darkvision_tiles", "value": t.darkvision_tiles, "senses": t.senses.duplicate()})
-				t.darkvision_tiles = maxi(t.darkvision_tiles, int(e["set"]))
-				if not t.senses.has("darkvision"):
-					t.senses.append("darkvision")
+				Stacking.set_field(inst, t, "darkvision_tiles", maxi(t.darkvision_tiles, int(e["set"])))
+				Stacking.add_sense(inst, t, "darkvision")
 				return
 			"sees_invisible":
-				inst["reverts"].append({"creature": t, "field": "senses", "value": t.senses.duplicate()})
-				t.senses.append("see_invisible")
+				Stacking.add_sense(inst, t, "see_invisible")
 				return
 	var m := {"effect": effect, "source": "spell", "instance": inst["id"], "turns_left": Spellcasting.duration_turns(ctx["spell"])}
 	match e.get("until", ""):

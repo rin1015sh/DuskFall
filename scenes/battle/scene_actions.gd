@@ -6,6 +6,7 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Actions := preload("res://scripts/rules/actions.gd")
+const SpellVariants := preload("res://scripts/rules/spell_variants.gd")
 
 var s: BattleScene
 
@@ -110,8 +111,8 @@ func _on_action(key: String) -> void:
 		return
 	var d := Actions.def_of(key)
 	if d.get("target", "self") == "self":
-		if s.touch_ui and s.armed_self != key:
-			# 터치: 첫 누르기 = 고르고 설명 카드, 같은 칸 다시 누르기 = 실행
+		if (s.touch_ui or not SpellVariants.of(key.trim_prefix("spell:")).is_empty()) and s.armed_self != key:
+			# 터치·갈래를 고르는 주문(화염 방패): 첫 누르기 = 고르고 설명 카드, 같은 칸 다시 누르기 = 실행
 			s._cancel_mode()
 			s.armed_self = key
 			s.hotbar.selected_key = key

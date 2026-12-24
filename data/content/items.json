@@ -4299,6 +4299,7 @@
     },
     {
       "id": "potion_of_speed",
+      "stack": "haste",
       "name": {
         "ko": "가속 물약",
         "en": "Potion of Speed"
@@ -4702,6 +4703,7 @@
     },
     {
       "id": "elixir_of_heroism",
+      "stack": "bless",
       "name": {
         "ko": "영웅의 영약",
         "en": "Elixir of Heroism"
