@@ -854,7 +854,7 @@
    "death_flags": ["rr_house_done"]
   },
   {"id": "rr_house_1", "cell": [135, 80], "monster": "dusk_mage", "faction": "house_revenge", "facing": [-1, 0], "ambush": true, "when": ["house_kept_freed", "!rr_ashcloak_done", "!rr_hounds_done"]},
-  {"id": "rr_house_2", "cell": [137, 75], "monster": "dusk_mage", "faction": "house_revenge", "facing": [-1, 0], "ambush": true, "when": ["house_kept_freed", "!rr_ashcloak_done", "!rr_hounds_done"]},
+  {"id": "rr_house_2", "cell": [137, 75], "monster": "priest_acolyte", "faction": "house_revenge", "facing": [-1, 0], "ambush": true, "when": ["house_kept_freed", "!rr_ashcloak_done", "!rr_hounds_done"]},
   {
    "id": "rr_house_3",
    "cell": [139, 78],
