@@ -1,0 +1,15 @@
+{
+ "schema": "cutscene_v1",
+ "id": "vartan_arrive",
+ "map": "vartan_march",
+ "on": {"arrive": true},
+ "steps": [
+  {"cam": [20, 126], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.4},
+  {"fade": 0, "fade_sec": 1.2, "cam": [60, 102], "zoom": 0.5, "sec": 3.6, "text": {"ko": "천막이 끝없이 서 있다. 동쪽으로 가던 사람들이 여기서 멈췄다.", "en": "Tents without end. The people who were heading east have stopped here."}},
+  {"cam": [68, 38], "zoom": 0.5, "sec": 3.6, "title": {"ko": "바르탄 영지", "en": "The Vartan March"}, "sub": {"ko": "빚으로 지은 집", "en": "A House Built on Debt"}},
+  {"cam": [150, 60], "zoom": 0.5, "cut": true, "fade": 1, "fade_sec": 0.3, "wait": 0.2},
+  {"fade": 0, "fade_sec": 0.8, "cam": [150, 78], "sec": 3.2, "text": {"ko": "그 너머에 빛의 벽이 서 있다. 하늘까지.", "en": "Beyond it stands a wall of light, all the way to the sky."}},
+  {"cam": "party", "zoom": 1.0, "fade": 0, "cut": true}
+ ],
+ "source": "original"
+}

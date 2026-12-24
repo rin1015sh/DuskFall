@@ -1,0 +1,15 @@
+{
+ "schema": "cutscene_v1",
+ "id": "vartan_tithe",
+ "map": "vartan_march",
+ "on": {"zone": "tithe_gate"},
+ "requires": ["!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"],
+ "steps": [
+  {"cam": [104, 94], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.3, "wait": 0.2},
+  {"fade": 0, "fade_sec": 0.8, "cam": [120, 88], "sec": 3.0, "text": {"ko": "밧줄 하나에 열두 사람이 묶여 있다. 앞사람이 걸으면 뒷사람도 걷는다.", "en": "Twelve people on one rope. When the first one walks, so does the last."}},
+  {"cam": [120, 99], "sec": 3.4, "text": {"ko": "아무도 울지 않는다. 저 너머에서는 아프지 않다고 들었기 때문이다.", "en": "No one is crying. They've been told that nothing hurts on the other side."}},
+  {"cam": [109, 95], "zoom": 1.0, "sec": 2.0, "title": {"ko": "헌납의 밤", "en": "The Night of the Tithe"}},
+  {"cam": "party", "zoom": 1.0, "sec": 1.2}
+ ],
+ "source": "original"
+}

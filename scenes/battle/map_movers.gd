@@ -145,7 +145,7 @@ func _node(m: Meshes, e: Dictionary, parent: Node3D) -> Node3D:
 			var g := ShaderMaterial.new()
 			g.shader = GLOW
 			g.render_priority = 24
-			g.set_shader_parameter("streak", 0.55 if str(e["d"]["kind"]) == "shaft" else 0.0)
+			g.set_shader_parameter("streak", float(e["d"].get("streak", 0.55 if str(e["d"]["kind"]) == "shaft" else 0.0)))
 			if not e.has("glow"):
 				e["glow"] = []
 			e["glow"].append(g)

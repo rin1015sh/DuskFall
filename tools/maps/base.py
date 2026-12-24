@@ -36,9 +36,9 @@ class Town:
         lv=base; o=[]
         for h in outer: o.append([lv,h]); lv+=int(h) if h==int(h) else h
         s.build.append({"note_ko":note,"rect":[x0,y0,x1,y1],"style":style,"house":"closed_%d"%s.n,"storey":0,"base":base,"outer":o,"closed":True,"lit":k.pop("lit",True),"roof":roof,**k})
-def zones_of(houses,w,h):
+def zones_of(houses,w,h,floors=()):
     """house_plans.gd expand와 같은 자리 계산: {(집 id, 층): [x, y]}"""
-    out={}; x=w+44; y=1; cw=0
+    out={}; x=max([w+44]+[f['rect'][0]+f['rect'][2]+13 for f in floors]); y=1; cw=0
     for a in houses:
         sz=(len(a['storeys'][0]['rows'][0]),len(a['storeys'][0]['rows']))
         ks=list(range(1,len(a['storeys'])))+([-1] if 'cellar' in a else [])
@@ -46,6 +46,20 @@ def zones_of(houses,w,h):
             if y+sz[1]+1>h: x+=cw+13; y=1; cw=0
             out[(a['id'],k)]=[x,y]; y+=sz[1]+13; cw=max(cw,sz[0])
     return out
+
+def cave(d,tag,i,name,rect,rooms,w,h,height=2,floor="street_gravel",dark=True,rock=5):
+    """본 지역 오른쪽에 굴 한 채를 떼어 놓는다(잿개울 거미 굴과 같은 방식): 바위 덩이 + 파낸 방(여러모꼴, 굴 안 좌표). rect = [x, y, 너비, 높이]. 겹쳐 돌려도 같다."""
+    x0,y0,W_,H_=rect; pts=lambda q:[[x0+a_,y0+b_] for a_,b_ in q]; box=R(x0,y0,x0+W_-1,y0+H_-1)
+    d['world_rect']=[0,0,w,h]; d['size']=[max(d['size'][0] if len(d.get('floors',[]))>1 else w,x0+W_+2),h]
+    d['floors']=[f for f in d.get('floors',[]) if f['id']!=i]+[{"id":i,"rect":rect,"kind":"cave","name":name,**({"dark":True} if dark else {})}]
+    a=d['art']; a['caves']=[c for c in a.get('caves',[]) if c!=rect]+[rect]
+    o=[{"type":"flags","note_ko":tag+" 층 구역 띠(본 지역 밖)","points":[[w,0],[x0+W_+2,0],[x0+W_+2,h],[w,h]],"flags":["wall"]},
+     {"type":"flags","note_ko":tag+" 굴 자리","points":box,"flags":["wall"],"remove":True},
+     {"type":"region","note_ko":tag+" 굴 바위 덩이","points":box,"height":rock,"wobble":0,"edge":"none","material":"stone","floor":"ground_rock"},
+     {"type":"flags","note_ko":tag+" 굴 바위","points":box,"flags":["impassable","blocks_sight"]}]
+    for q in rooms:
+        o+=[{"type":"region","note_ko":tag+" 굴 방","points":pts(q),"height":height,"wobble":0,"edge":"none","material":"stone","floor":floor},{"type":"flags","note_ko":tag+" 굴 방","points":pts(q),"flags":["impassable","blocks_sight"],"remove":True}]
+    return o+([{"type":"light","note_ko":tag+" 굴 어둠","points":box,"light":"dark"}] if dark else [])
 
 def cut(i,mp,on,steps,req=None,**k):
     """컷신 데이터(data/cutscenes/<id>.json) — 줄 하나 = 사전 하나"""
