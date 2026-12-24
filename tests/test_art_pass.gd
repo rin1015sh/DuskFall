@@ -103,6 +103,26 @@ func test_portrait_parts_cover_the_data() -> void:
 		assert_eq(_diff(a, b, Rect2i(80, 60, 34, 20)), 0, "%s 귀 둘레" % id)
 
 
+## 남녀는 얼굴 윤곽이 다르고(턱 쪽), 입은 바깥 윤곽에서 떨어져 있다(붙으면 튀어나와 보인다)
+func test_portrait_face_shapes() -> void:
+	for b: String in ["", "e", "s", "d", "o"]:
+		var at := {}
+		for x: String in ["m", "f"]:
+			var q: RefCounted = P.Ink.new()
+			q.lay("head_" + b + x)
+			var chin := int(P.Ink._chin.get(b + x, 0))
+			var y := 104 + chin
+			var row: Array = range(P.W).filter(func(i: int) -> bool: return q.buf[y * P.W + i] > 0)
+			at[x] = row.size()
+			var my := 96 + roundi(chin * 0.4)
+			var face: Array = range(P.W).filter(func(i: int) -> bool: return q.buf[my * P.W + i] > 0)
+			var r: RefCounted = P.Ink.new()
+			r.lay("mouth_calm_" + ("f" if x == "f" else ("b" if b == "o" else "m")), roundi(chin * 0.4))
+			var lips: Array = range(P.W).filter(func(i: int) -> bool: return r.buf[my * P.W + i] > 0)
+			assert_true(int(lips[0]) - int(face[0]) >= (2 if b == "o" else 4), "%s%s 입이 윤곽에서 떨어져 있다 %d %d" % [b, x, lips[0], face[0]])
+		assert_true(int(at["m"]) >= int(at["f"]) + 4, "%s 남자 턱이 더 넓다 %d %d" % [b, at["m"], at["f"]])
+
+
 ## 해질녘 보정(ART_DIRECTION 1.3): 맵 art.time — 기본 dusk 1, day 0, 숫자는 그 세기. 후처리 셰이더에 보정이 있다.
 func test_dusk_grade_strength() -> void:
 	var MapView := preload("res://scenes/battle/map_view.gd")

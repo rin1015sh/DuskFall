@@ -23,7 +23,7 @@ for k,f in Ha.STYLES.items():
 ink.OFF[1]=0
 for k,f in Ha.STYLES.items(): add(f'{k}_over',f()['over'])
 for k in Ha.BEARDS:
-    for i,w in enumerate((0,3)): p,q=Ha.beard(k,w); add(f'{k}_{i}',p); add(f'{k}_up_{i}',q)
+    for i,w in enumerate((0,3,-7)): p,q=Ha.beard(k,w); add(f'{k}_{i}',p); add(f'{k}_up_{i}',q)  # 보통 · 넓은 턱 · 갸름한 턱
 for k,p in D.layers().items(): add(k,p,16 if k=='hat' or k.startswith('crest_') else 0)
 for k,p in B.layers().items(): add(k,p)
 items=[]

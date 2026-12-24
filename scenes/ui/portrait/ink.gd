@@ -289,7 +289,7 @@ func person(lk: Dictionary, seed: int, m: Dictionary, sk: String) -> void:
 	var my := roundi(chin * 0.4)
 	var hood := hs == "hood"
 	var great := hs == "greathelm"
-	var wide := "1" if b[0] in ["d", "o"] else "0"
+	var wide := ("0" if fem else "1") if b[0] in ["d", "o"] else ("2" if fem else "0")
 	var horn := ""
 	if "horns" in ex or "horns_big" in ex:
 		horn = "horn_" + str((lk.get("anatomy", {}) as Dictionary).get("horns", "small" if not "horns_big" in ex else "wide"))
