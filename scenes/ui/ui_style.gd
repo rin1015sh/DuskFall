@@ -97,6 +97,14 @@ static func slot(border: Color = BRONZE_DARK, selected: bool = false) -> Ornate:
 	return sb
 
 
+## 아이템 칸: 등급 색 테두리 + 바탕에도 같은 색을 옅게(일반은 보통 칸)
+static func item_slot(rar: String) -> Ornate:
+	var sb := slot(rarity_deep(rar))
+	if rar != "common" and RARITY_COL.has(rar):
+		sb.bg_color = BG_SLOT.lerp(RARITY_COL[rar], 0.17)
+	return sb
+
+
 ## 알약 모양 탭·버튼
 static func pill(active: bool = false) -> Ornate:
 	var sb := Ornate.new()
@@ -425,16 +433,16 @@ static func icon_square(used: Rect2i, focus: String) -> Rect2i:
 	return Rect2i(x0, y0, s, s)
 
 
-## 도트 아이콘 아틀라스(2026-12-12 — 32×32, tools/icon_bake.gd가 굽는다: 장비 = 인형 부품, 나머지 = 종류 틀)
+## 도트 아이콘 아틀라스(48×48, tools/icon_bake.gd가 굽는다: 장비 = 입은 모형 사진, 나머지 = 종류 틀)
 const ICON_ATLAS := "res://assets/icons/items.png"
 const ICON_INDEX := "res://assets/icons/items.json"
 static var _atlas: Texture2D
 static var _atlas_idx := {}
-static var _atlas_cell := 32
+static var _atlas_cell := 48
 static var _atlas_cols := 32
 
 
-## 아이템 도트 아이콘: 아틀라스 칸 → (아틀라스에 없는 장비 아닌 아이템) 실행 중 종류 틀로 그림 → null(옛 그림으로)
+## 아이템 도트 아이콘: 아틀라스 칸 → (아직 안 구운 새 장비) 바탕 모양의 칸 → (안 구운 소모품) 실행 중 종류 틀로 그림 → null(옛 그림으로)
 static func pixel_icon(item: String) -> Texture2D:
 	if _atlas == null and ResourceLoader.exists(ICON_ATLAS):
 		_atlas = load(ICON_ATLAS)
@@ -448,14 +456,16 @@ static func pixel_icon(item: String) -> Texture2D:
 	if _icon_cache.has(key):
 		return _icon_cache[key]
 	var tex: Texture2D = null
-	if _atlas != null and _atlas_idx.has(item):
-		var n := int(_atlas_idx[item])
+	var Eq := preload("res://scripts/rules/equipment.gd")
+	var cell := item if _atlas_idx.has(item) else Eq.base_of(item)
+	if _atlas != null and _atlas_idx.has(cell):
+		var n := int(_atlas_idx[cell])
 		var at := AtlasTexture.new()
 		at.atlas = _atlas
 		at.region = Rect2((n % _atlas_cols) * _atlas_cell, int(n / _atlas_cols) * _atlas_cell, _atlas_cell, _atlas_cell)
 		tex = at
 	else:
-		var e: Dictionary = preload("res://scripts/rules/equipment.gd").entry(item)
+		var e: Dictionary = Eq.entry(item)
 		if not e.is_empty() and str(e.get("icon_path", "")) == "":
 			tex = ImageTexture.create_from_image(load("res://scenes/ui/icon_paint.gd").paint_id(item))  # 새 아이템(아직 안 구움)
 	_icon_cache[key] = tex

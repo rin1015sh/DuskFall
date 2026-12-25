@@ -1,14 +1,11 @@
 extends RefCounted
-## 아이템 도트 아이콘 그리기(2026-12-12 — 32×32): 모든 아이템을 2D 도트로 직접 찍는다.
-##   장비 = 외형 데이터(cutout_looks + gear_form 형태 — 입은 모습과 같은 모양·부품·색) → icon_weapon.gd(무기·방패)·icon_wear.gd(갑옷·머리·손·발·망토)
-##   나머지 = 종류 틀 + 이름 낱말·주제·등급 변형(물약·두루마리·던지는 것·독·화살·도구·금화·반지·목걸이, 음식 = icon_food.gd)
+## 소모품·도구 도트 아이콘 그리기(2026-12-12 — 32×32): 물약·두루마리·던지는 것·독·화살·도구·금화(음식 = icon_food.gd)를 종류 틀 + 이름 낱말·주제·등급 변형으로 찍는다.
+## 장비(무기·방패·갑옷·머리·손·발·망토·반지·목걸이)는 여기서 그리지 않는다 — 입은 모형을 그대로 찍는다(tools/gear_camera.gd, 48×48).
 ## 구도(2026-12-12 2차): 긴 것(무기·화살)은 왼쪽 아래 → 오른쪽 위 한 대각선, 나머지는 가운데 26칸 틀·바닥 줄 y≈29.
 ## 빛은 왼쪽 위 — 법선(공·통·평면·모서리 깎기 bevel·날 능선 ridge)으로 5단 색 계단(그늘 = 차가운 보라, 밝은 쪽 = 따뜻한 흰),
 ## 금속·유리는 반짝임 점(glint). 마지막에 바깥 외곽선(outline). 색은 채도를 낮춘 해질녘 톤(ART_DIRECTION 4절).
 
 const Food := preload("res://scenes/ui/icon_food.gd")
-const Weapon := preload("res://scenes/ui/icon_weapon.gd")
-const Wear := preload("res://scenes/ui/icon_wear.gd")
 const GearForm := preload("res://scripts/rules/gear_form.gd")
 const Cutout := preload("res://scripts/rules/cutout.gd")
 const Eq := preload("res://scripts/rules/equipment.gd")
@@ -251,34 +248,8 @@ static func h(id: String, k := 0) -> int:
 	return absi(hash(id + str(k)))
 
 
-## 아이템 칸(장비 그림 갈래): weapon·shield·armor·head·hands·feet·cloak, 그 밖 ""
-static func slot_of(id: String) -> String:
-	match Eq.kind_of(id):
-		"weapon":
-			return "weapon"
-		"armor":
-			return "armor"
-		"shield":
-			return "shield"
-	var s := str(RulesDB.get_entry("item", id).get("slot", ""))
-	return s if s in ["head", "hands", "feet", "cloak"] else ""
-
-
-## 아이템 id → 32×32 그림(외곽선 포함). 장비는 외형 데이터, 나머지는 종류 틀
+## 아이템 id → 32×32 그림(소모품·도구)
 static func paint_id(id: String) -> Image:
-	var slot := slot_of(id)
-	if slot != "":
-		var lk := Cutout.item_look(id)
-		if not lk.is_empty():
-			var im := blank()
-			if slot == "weapon":
-				Weapon.weapon(im, lk)
-			elif slot == "shield":
-				Weapon.shield(im, lk)
-			else:
-				Wear.paint(im, lk, slot)
-			outline(im)
-			return im
 	return paint(Eq.entry(id))
 
 
@@ -289,12 +260,7 @@ static func paint(e: Dictionary) -> Image:
 	var im := blank()
 	var id := str(e.get("id", ""))
 	var cat := str(e.get("category", ""))
-	var slot := str(e.get("slot", ""))
-	if slot == "ring":
-		ring(im, e)
-	elif slot == "amulet":
-		amulet(im, e)
-	elif id == "goodberry":
+	if id == "goodberry":
 		Food.paint(im, e)
 	elif cat == "potion":
 		potion(im, e)
@@ -592,51 +558,3 @@ static func coins(im: Image) -> void:
 	ellipse(im, 22, 25, 6, 2.5, g, 0.6, true)
 	ellipse(im, 21, 14, 6, 6, g, 0.7, true)
 	px(im, 21, 14, g.darkened(0.4))
-
-
-## 반지: 띠(등급 = 쇠 → 은 → 금 → 짙은 금 → 흰 금) + 보석(주제 색)
-const RING_METAL := {"common": "#8a8e96", "uncommon": "#b4bac2", "rare": "#c09a48", "very_rare": "#a8803a", "legendary": "#d8c890"}
-
-
-static func ring(im: Image, e: Dictionary) -> void:
-	var id := str(e.get("id", ""))
-	var metal := Color(str(RING_METAL.get(str(e.get("rarity", "uncommon")), "#b4bac2")))
-	var th := GearForm.theme_of(id, str(e.get("name", {}).get("en", "")) if e.get("name") is Dictionary else "")
-	var gem := Color(str(GearForm.THEME_COL.get(th, "#7a9ab8"))).darkened(0.1)
-	ellipse(im, 16, 20, 10, 8, metal, 1.0, true)
-	ellipse(im, 16, 20.5, 6.5, 4.5, Color(0, 0, 0, 0), 1.0, false, false)
-	for y in N:  # 안쪽 구멍 지우기
-		for x in N:
-			var u := (x + 0.5 - 16.0) / 6.5
-			var v := (y + 0.5 - 20.5) / 4.5
-			if u * u + v * v <= 1.0:
-				im.set_pixel(x, y, Color(0, 0, 0, 0))
-	var big := str(e.get("rarity", "")) in ["very_rare", "legendary"]
-	if big:  # 받침 발톱
-		poly(im, PackedVector2Array([Vector2(10, 12), Vector2(22, 12), Vector2(19, 16), Vector2(13, 16)]), metal.darkened(0.15))
-	ellipse(im, 16, 10, 4.5 if big else 3.5, 4.0 if big else 3.0, gem, 1.0, true)
-	px(im, 15, 9, Color(1, 1, 1, 0.8))
-
-
-## 목걸이: V자 사슬 + 펜던트(둥근·물방울·네모 — 이름 해시) + 보석
-static func amulet(im: Image, e: Dictionary) -> void:
-	var id := str(e.get("id", ""))
-	var metal := Color(str(RING_METAL.get(str(e.get("rarity", "uncommon")), "#b4bac2")))
-	var th := GearForm.theme_of(id, str(e.get("name", {}).get("en", "")) if e.get("name") is Dictionary else "")
-	var gem := Color(str(GearForm.THEME_COL.get(th, "#7a9ab8"))).darkened(0.1)
-	for i in 12:  # 사슬 고리
-		var t := float(i) / 11.0
-		var pL := Vector2(4, 3).lerp(Vector2(14, 17), t)
-		var pR := Vector2(28, 3).lerp(Vector2(18, 17), t)
-		px(im, int(pL.x), int(pL.y), metal.darkened(0.2 if i % 2 else 0.0))
-		px(im, int(pR.x), int(pR.y), metal.darkened(0.2 if i % 2 else 0.0))
-	match h(id) % 3:
-		0:
-			ellipse(im, 16, 23, 7, 7, metal, 1.0, true)
-		1:
-			poly(im, PackedVector2Array([Vector2(16, 15), Vector2(23, 23), Vector2(16, 31), Vector2(9, 23)]), metal)
-		2:
-			ellipse(im, 16, 24, 6, 7, metal, 1.0, true)
-			poly(im, PackedVector2Array([Vector2(12, 19), Vector2(16, 14), Vector2(20, 19)]), metal)
-	ellipse(im, 16, 23, 3.5, 3.5, gem, 1.0, true)
-	px(im, 15, 22, Color(1, 1, 1, 0.8))

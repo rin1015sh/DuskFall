@@ -1,7 +1,7 @@
 extends Node
-## 아이템 도트 아이콘 굽기(2026-12-12 — 32×32): 모두 2D 도트(scenes/ui/icon_paint.gd — 장비는 외형 데이터로 icon_weapon·icon_ranged·icon_wear,
-## 나머지는 종류 틀)로 그려 한 장 아틀라스 assets/icons/items.png + 색인 items.json으로 굽는다.
-## 화면은 ui_style.item_icon이 아틀라스에서 잘라 쓴다(없으면 실행 중 icon_paint, 그래도 없으면 옛 그림).
+## 아이템 도트 아이콘 굽기(48×48): 장비 = 인형이 실제로 입고 드는 모형을 찍은 사진(gear_camera.gd — 아이콘과 착용 모습이 저절로 같다),
+## 나머지 = 종류 틀(scenes/ui/icon_paint.gd, 32칸 그림을 48칸으로). 한 장 아틀라스 assets/icons/items.png + 색인 items.json으로 굽는다.
+## 화면은 ui_style.item_icon이 아틀라스에서 잘라 쓴다(안 구운 장비는 바탕 모양 칸, 소모품은 실행 중 icon_paint).
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/icon_bake.tscn
 ##   미리보기: -- --only=longsword,plate_armor,... [--cat=food] --preview=<png> [--scale=4] (아틀라스는 그대로, 고른 것만 한 장에)
 ## 아이템을 더하거나 외형을 바꾸면 다시 굽는다(tests/test_item_icons.gd가 빠진 아이콘을 잡는다).
@@ -9,7 +9,8 @@ extends Node
 const Paint := preload("res://scenes/ui/icon_paint.gd")
 const OUT_PNG := "res://assets/icons/items.png"
 const OUT_JSON := "res://assets/icons/items.json"
-const CELL := 32
+const GearCam := preload("res://tools/gear_camera.gd")
+const CELL := 48
 const COLS := 32
 
 
@@ -44,10 +45,13 @@ func _run() -> void:
 		ids = Array(only.split(",", false))
 	var cat := _arg("cat", "")
 	if cat != "":
-		ids = ids.filter(func(i: String) -> bool: return str(RulesDB.get_entry("item", i).get("category", "")) == cat or Paint.slot_of(i) == cat)
+		ids = ids.filter(func(i: String) -> bool: return str(RulesDB.get_entry("item", i).get("category", "")) == cat or GearCam.slot_of(i) == cat)
 	var imgs := {}
+	var gear := ids.filter(func(i: String) -> bool: return GearCam.slot_of(i) != "")
+	imgs = await GearCam.shoot(self, gear)
 	for id: String in ids:
-		imgs[id] = Paint.paint_id(id)
+		if not imgs.has(id):
+			imgs[id] = GearCam.upscale(Paint.paint_id(id))
 	var prev := _arg("preview", "")
 	if prev != "":
 		_sheet(ids, imgs, prev, int(_arg("scale", "4")))
@@ -74,7 +78,7 @@ func _atlas(ids: Array, imgs: Dictionary) -> void:
 
 ## 미리보기: 어두운 칸 바탕 위에 배율 확대
 func _sheet(ids: Array, imgs: Dictionary, path: String, sc: int) -> void:
-	var cols := mini(ids.size(), 12)
+	var cols := mini(ids.size(), int(_arg("cols", "12")))
 	var rows := int(ceil(float(ids.size()) / cols))
 	var pad := 4
 	var cw := CELL + pad

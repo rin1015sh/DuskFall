@@ -16,8 +16,7 @@
   머리 head_look(helmet = 이마까지 반구 + 테 — 머리카락 숨김, headband = 이마 고리), 망토 cloak_look(어깨 깃 + 등 뒤로 퍼짐), 손 hands_look(gloves·gauntlets — 팔뚝 끝까지 쇠·bracers 팔뚝 띠), 발 feet_look(boots — 정강이 아래 + 발),
   아이템 color가 있으면 재질 색 대신(엘프 망토 초록 등). 무기는 오른손(활은 왼손 — 활 동작이 왼팔로 겨눔)에 쥔 각 GRIP(칼끝이 앞으로 살짝 아래 120°, 활·지팡이·창은 팔 따라 곧추섬)으로 쥐고, 휘두를 땐 동작 키 weapon_r·weapon_l이 손목을 꺾어 칼이 팔을 곧게 잇는다(칼·도끼(날은 몸 바깥)·둔기·창·지팡이·활·석궁·총·투석구), 보조 손·방패는 왼손(팔뚝 바깥 둥근 방패).
   무기는 종류 동작 + 아이템 외형(2026-11-28 결정): 무기 종류(cutout_looks items의 look_<바탕 무기>)가 부품 틀 shape·공격 동작 motion(slash·thrust·blunt — actor_view가 이것으로 동작을 고름, 없으면 피해 종류)·기본 외형을 정하고,
-  아이템마다 외형(item_looks의 look_<아이템 id> — blade 날·머리 색, trim 코등이·쇠붙이, grip 손잡이·자루, rune 날 빛줄, glow, width, guard cross·wide·bar·cup·none, curve, head)을 바탕 위에 덮어쓴다(Cutout.item_look — shape·motion·material은 잠김).
-  장검 → 장검 +1(푸른 날 빛) → 장검 +2(금 코등이)처럼 같은 동작에 아이템만 다른 모습, 새 아이템(미스릴 장검 등)은 item_looks 한 줄로. 크기 WEAPON_K 0.42, 날 너비 3·두께 1.3으로 굵게, 마법 등급 보석(RARITY_GEM). 갑옷·방패 +1·+2도 item_looks color·trim으로.
+  아이템마다의 날·코등이·재질·색은 디자인(gear_designs.json)이 정한다(Cutout.item_look — shape·motion·material은 종류 것으로 잠김). 크기 WEAPON_K 0.42, 날 너비 3·두께 1.3으로 굵게.
   두손 쥐기(무기 데이터 two_handed, 또는 versatile인데 보조 손이 빔 — Cutout.item_look two_handed·versatile; 활·석궁·총은 제외): 왼손이 무기 자루 grip2를 쥐게 왼팔을 두 마디 IK(_ik_arm — 팔꿈치는 바깥·아래·뒤로)로 맞추고,
   서 있기·걷기는 idle_2h·walk_2h(팔꿈치를 굽혀 두 손을 배 앞에, 무기 방향 doll_rig._hold_2h — 거의 곧추, 기울기는 화면 평면 안으로만(앞·뒤 모습 = 바깥, 옆모습 = 앞), 도끼 머리는 앞 — 앞·옆·뒤 모두 무기가 보이게; 장대(지팡이·창·미늘창)는 서 있기·걷기에서 오른손 하나로 몸 옆에 곧게 짚고 왼팔은 보통 자세 — doll_rig._pole_carry, 공격은 두 손), 두손 칼은 손잡이가 길다.
   두손 공격은 동작 이름 + _2h(attack_slash_2h = 두 손으로 오른 어깨 위 → 대각선 내려벰, attack_blunt_2h = 머리 위에서 내려찍기, attack_thrust_2h = 장대를 허리 높이로 겨눠 당겼다가 크게 내딛으며 찌름 — 창끝이 늘 앞). 둔기 머리: mace = 쇠뭉치 + 날개 네 장(크게), hammer = 가로 쇠 머리 + 뾰족한 뒤(전쟁망치·대형망치·가벼운 망치), club = 끝이 굵은 나무(곤봉·대곤봉).
@@ -42,22 +41,14 @@
   (scripts/rules/appearance.gd) → 인형 doll_rig._build_hair·_build_beard(3D 부품), 초상 부품 tools/art/portrait_ink/hair.py(이름이 같은 2D 그림). 확인 tools/appearance_sheet.gd·doll_sheet `--hairs=`. tests/test_appearance.gd.
 - 체형 틀: 보통(인간·엘프·드로우·하프엘프·하프오크·티플링·아스트란), 작은(하플링·노움), 드워프는 작은 체형 변형. 드래곤본은 보통 체형 임시(전용 틀은 나중), 골리앗은 없다.
 - 장비는 `sprite_parts`로 부위를 바꿔 끼우고, 재질·등급은 색 바꾸기 셰이더로 표현한다.
-- 장비 형태(2026-12-12): 장비 코드는 doll_rig에서 떼어 냄 — 갑옷·머리·망토·손·발 scenes/battle/doll_gear.gd, 무기 doll_weapon.gd, 부품 그리기 doll_parts.gd.
-  Cutout.item_look이 형태 사전 form을 붙인다(scripts/rules/gear_form.gd — 등급 rank·주제 theme·크기 scale·빛 색 accent + 무리별 부품: 칼 guard·blade·pommel·adorn(2),
-  도끼·둔기 head·spike, 창 head·lugs, 지팡이 top, 활 tips·riser, 석궁 prongs, 방패 form·emblem·rim, 갑옷 pauldron·back·collar·chest·tasset, 머리 crest(2)·visor,
-  손 cuff·knuckle, 발 knee·heel, 망토 cut·mantle·clasp). 부품 수·크기는 등급으로(GearForm.POINTS·SCALE), 값은 이름 주제(THEME_WORDS)·이름 낱말(NAME_HINTS — 뿔 투구 = 뿔)·id 해시로 고르고,
-  item_looks의 look_<id> "form"이 덮어쓴다(전설 16개). 바탕 모양이 없는 머리·손·발·망토 마법 장비는 이름 낱말로 바탕(GearForm.synth_base — 투구·통투구·두건·모자·관·가면, 건틀릿·감싼 천·팔찌, 장화·신·각반).
+- **장비 모양(2026-12-25)**: 아이템마다 디자인 한 줄(data/rules/gear_designs.json) → Cutout.item_look의 `design` → scenes/battle/gear_*.gd가 3D 부품으로 짓는다. 아이콘도 이 모형의 사진(tools/gear_camera.gd).
+  체계·부품·데이터 쓰는 법은 docs/art/GEAR_DESIGN.md. `form`(gear_form.gd)은 초상·소리가 묻는 등급·주제·갑옷 계열만 준다. 착용 조립은 doll_gear.gd, 무기는 doll_weapon.gd.
   활은 scenes/battle/doll_bow.gd(2026-12-13): 원점 = 줌통(옛 활은 원점이 시위라 손과 활이 어긋남), 크기 ×1.2·활대 굵기 2, 시위는 끝 → 깍지 두 토막(카메라를 향한 1도트 띠 — STRING_PX), 화살(nocked_arrow). 쏘는 동작은 키 draw [x 0 시위 제자리 ~ 1 턱밑, y 1 = 놓음] — doll_bow.draw가 활을 과녁선(가슴 → 왼손)에 세우고(바깥 CANT 14°, 앞·뒤로 쏠 때는 활 면을 화면 쪽으로 SCREEN_CHEAT 45°), 오른손을 IK로 시위 → 가슴(깍지 자리 = 가슴 좌표로 오른 어깨 줄·어깨선 ANCHOR_DROP 3 아래·가슴 앞면 ANCHOR_FRONT 0.5 앞 — 가운데에 두면 아래팔이 몸통을 뚫었다; 당김 길이 상한 활 길이 × DRAW_K 0.55, 팔꿈치는 ELBOW_POLE (1, 0.3, -1)로 몸통 바깥 어깨 높이 — 활 쏘는 팔꿈치, 몸을 튼 자세라 옆모습에서 몸 뒤로 보임), 앞·뒤·대각선으로 쏘면 몸을 가까운 옆모습 쪽으로 AIM_TURN 50°까지 틂(doll_bow.aim_turn — doll_rig._yaw), 화면 돌림은 늘 화면 가로축 쪽으로, 놓아도 손은 끝까지 당긴 자리 그대로(뒤로 빼지 않음 — 사용자) 있다가 draw x가 줄며 동작 키 자세로 부드럽게 돌아옴(기본 쏘기는 끝 직전까지, 놓을 때 팔 동작이 있는 기법은 0.66초까지 — skill_motions build가 draw 키를 정리, 관절 순서 정렬로 다시 만들어도 같은 결과), 시위는 손까지 꺾이고 화살은 놓기 전까지(tools/skill_motions.py bow_keys도 draw 키). 활(왼손)은 doll_weapon.bow_face로 휜 면(배)을 화면 가로 쪽으로 — 서 있기·걷기는 곧추(16°, 아래 끝이 땅에 닿지 않게) 들고, 쏘기 등 다른 동작은 배를 화면 쪽으로 0.85만큼 돌림(앞·뒷모습에서 모로 서 선 하나로 보이던 것), 활대는 밝은 나무·굵기 1.6(2026-12-13). 한손 근접 무기(HANG — 칼·단검·도끼·망치·메이스·곤봉)는 서 있기·걷기에서 doll_weapon.hang으로 날을 아래로 늘어뜨린다(기울기는 화면 평면 안으로만 — 앞·뒤 모습 바깥·옆모습 앞, 땅에 닿지 않게 날 길이 meta len으로 22~60°, 어깨 흔들림 ×0.6; 2026-12-13). 근접 무기는 무기 관절 아래 축으로 -45°(YAW) 돌린 마디에, 방패는 -75°(SHIELD_YAW) — 날 면·방패 면이 앞·옆모습 모두에서 보이게. 시트 `doll_sheet --gear='w=<무기>,a=<갑옷>,h=,c=,g=,f=,o=|...'`(줄마다 한 벌). 테스트 tests/test_gear_form.gd.
-- **갑옷 계열·쇠 음영(2026-12-12 2차)**: 바탕 갑옷 → 계열(gear_form ARMOR_FAMILY: robe·leather·hide·medium·heavy), 몸통은 scenes/battle/doll_armor.gd STYLE대로
-  부위를 나눠 짓는다 — 판금: 속 사슬 위 8각 흉갑(앞 모서리 = 등줄)·아래 테·배 판 3겹(틈으로 속이 보임)·목 가리개·겹 어깨(돔 + 띠 판, Armor.pauldron — 형태 부품 어깨도 이것)·팔꿈치·무릎 판·허리 판 2장,
-  반판금·띠 갑옷·흉갑은 그 일부(흉갑 밑 = 누빔 천), 사슬 = 사슬 깃·가죽 어깨 덮개·멜빵, 가죽 = 접은 깃·앞 여밈·끈, 생가죽 = 털 어깨, 천(누빔) = 누빔 깃 → 등급이 있으면 긴 로브·넓은 소매·허리 천·앞 자락·단 테.
-  등급 부품 순서도 계열마다(ARMOR_ORDER). 등급 색: 천·가죽 = 주제 칠보 천 색(CLOTH_TINT, 등급 있을 때), 쇠 = 매우 희귀↑ 그을린·푸른·창백한 강철(METAL_TINT),
-  테 = 희귀 청동·매우 희귀↑ 금(TRIM — 흉갑 테·어깨 테·무기 코등이), 무기 날 = 희귀↑ 주제 날 쇠(BLADE_TINT), 전설 = 날·흉갑 가운데 은은한 빛줄. 주제 색은 채도를 낮췄다(쨍한 원색 금지).
+- **갑옷(gear_suit.gd)**: 몸통 21가지·팔 9·어깨 14·깃·자락(겹치기 "+")·가슴·다리·허리띠·등. 앞으로 뻗은 판금 팔은 무광 짙은 쇠(빛을 받으면 두 번째 칼날처럼 보인다).
 - **재질 kind 6 날(BLADE)**: 칼·단검·도끼·창 날은 잡음 없는 두 단(가운데 등줄 기준 한쪽 밝게) + 옆면 밝은 날 선. **쇠(kind 3)**: 빛 쪽 면 + 위를 향할수록(하늘 반사) 밝게,
   짙은 띠 너머는 땅 반사(따뜻한 중간) — 잡음 거의 없이 단을 깔끔하게. 쇠·천 모두 시선과 직각인 가장자리를 어둡게(부위 경계). 머리는 8각 머리통 + 6각 턱(앞 모서리 = 턱 끝) + 코, 머리카락 반구도 9각.
   확대 확인: 시트를 `--scale=1`로 굽고 인물 덩어리만 잘라 키워 본다(도트 단위로 봐야 단이 보인다).
-- **아이템 아이콘(2026-12-12 2차)**: 장비 아이콘은 인형을 찍지 않고 같은 외형 데이터(Cutout.item_look — 모양·머리·코등이·폭·휨·form 부품·색)로 2D 도트를 그린다(docs/tech/ui.md 아이템 아이콘).
-  장갑 모양(손바닥·굽은 손가락·엄지·건틀릿 손등 판)과 무릎 덮개 장화 = 무릎까지(덮개가 떠 보이지 않게)는 입은 인형에 그대로.
+- 아이콘 사진(look.photo): 몸·얼굴은 숨기고 장비만, 장갑은 손가락까지·신은 속 구멍까지 더 짓는다(인형 키에서는 한 덩어리).
 
 - 걷기(2026-12-23): 팔다리만 돌리고 몸통은 고정 각(앞으로 5°), 오르내림은 `hips_dot`(정수 도트) — 얼굴·몸통 도트가 걸음마다 새로 찍히지 않는다.
 

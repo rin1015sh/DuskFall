@@ -1,0 +1,38 @@
+{
+  "$comment": "장비 디자인 스키마(표현 데이터 — docs/art/GEAR_DESIGN.md).",
+  "type": "object",
+  "required": ["schema", "palette", "designs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "gear_design_v1"},
+    "note_ko": {"type": "string"},
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "color"],
+        "properties": {"id": {"type": "string"}, "color": {"type": "string"}}
+      }
+    },
+    "designs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "parts", "colors"],
+        "properties": {
+          "id": {"type": "string"},
+          "parts": {"type": "object", "additionalProperties": {"type": ["string", "number"]}},
+          "colors": {"type": "object", "additionalProperties": {"type": "string"}},
+          "story": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ko", "en"],
+            "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}
+          }
+        }
+      }
+    }
+  }
+}

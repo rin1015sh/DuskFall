@@ -10,6 +10,7 @@ const EYE := ["BB", "LL", "IW"]
 const CLOSED := [".", "LL"]
 const GLOW := ["EE"]
 const HIDE_EYES := ["greathelm", "mask"]
+const HIDE_DECO := ["visor_full", "blind", "snout"]  # 투구 덧부품(gear_wear) 가운데 눈을 가리는 것
 
 
 static func _cols(r: Node3D, hair: Color) -> Dictionary:
@@ -34,7 +35,10 @@ static func setup(r: Node3D, hr: float, c: Vector3, hair: Color) -> void:
 	var hs: String = r._head_shape()
 	var cols := _cols(r, hair)
 	var dv: Dictionary = r.look.get("eye_doll", {})
-	if not hs in HIDE_EYES:
+	var hd: Dictionary = r.look.get("head_look", {}) if r.look.get("head_look") is Dictionary else {}
+	var deco := str((hd.get("design", {}) as Dictionary).get("deco", "")).split("+")
+	var blind: bool = r.look.has("photo") or hs in HIDE_EYES or HIDE_DECO.any(func(e: String) -> bool: return e in deco)
+	if not blind:
 		var rows: Array = dv.get("dots", [])
 		if rows.is_empty():
 			rows = EYE.duplicate()

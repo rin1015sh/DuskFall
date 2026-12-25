@@ -22,3 +22,17 @@ func test_weapon_and_shield_compare() -> void:
 	var pl: Array = EquipCompare.lines(w, c, "plate_armor")
 	assert_true("방어도 16 → 19" in pl, "비늘 갑옷 → 판금: %s" % str(pl))
 	UiText.lang = old
+
+
+## 장착 전후 겉모습(2026-12-25): 보이는 장비는 두 모습이 다르고, 반지는 만들지 않으며, 실제 장비는 그대로
+func test_wear_preview_looks() -> void:
+	const WearPreview := preload("res://scenes/ui/wear_preview.gd")
+	var c: Node = own(Builder.build(Builder.default_spec("fighter", 3))["creature"])
+	var before: Dictionary = c.equipment.duplicate()
+	var lk: Array = WearPreview.looks(c, "titanfeller_greatsword")
+	assert_eq(lk.size(), 2)
+	assert_eq(str(lk[1]["weapon"]["design"].get("blade", "")), str(preload("res://scripts/rules/gear_design.gd").row("titanfeller_greatsword")["parts"]["blade"]))
+	assert_true((lk[1]["offhand"] as Dictionary).is_empty(), "두손 무기는 방패를 내린다")
+	assert_eq(str(WearPreview.looks(c, "longbow")[1]["set"]), "ranged", "활은 원거리 묶음으로 보여 준다")
+	assert_true(WearPreview.looks(c, "ring_of_protection").is_empty(), "반지는 겉모습이 없다")
+	assert_eq(c.equipment, before)

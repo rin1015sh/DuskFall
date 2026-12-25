@@ -1,6 +1,6 @@
 extends Control
 ## 화면 알림(BG3식, 2026-12-06): 기록 창을 보지 않아도 결과가 보이게.
-##   오른쪽 알림 줄 — 아이템 획득(아이콘·등급 색·×개수 합침)·금화·일지 갱신·저장.
+##   오른쪽 알림 줄 — 아이템 획득(아이콘·등급 색·×개수 합침)·금화·일지 갱신·저장. 희귀 이상 장비는 그림이 크고 등급이 붙는다(_grand), 전설은 큰 글도.
 ##     나타나(0.18초 페이드) 2.6초 머물고 0.4초에 사라진다. 최대 5줄(넘치면 오래된 것부터), 같은 알림은 ×n으로 합침.
 ##   굵은 글(2026-12-06 사용자 '경험치·레벨 업은 굵은 글로') — 화면 위 가운데 큰 명조 글 "+300 경험치"·"레벨 업!":
 ##     떠올라 2.2초 머물고 사라진다. 같은 열쇠(경험치)는 숫자를 더해 한 줄.
@@ -10,6 +10,8 @@ extends Control
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const ItemCard := preload("res://scenes/ui/item_card.gd")
+const GearForm := preload("res://scripts/rules/gear_form.gd")
+const Equipment := preload("res://scripts/rules/equipment.gd")
 
 const STAY := 2.6
 const MAX_ROWS := 5
@@ -75,7 +77,41 @@ func item(id: String, n: int) -> void:
 	var e := entry_of(id)
 	var rar := str(e.get("rarity", "common"))
 	var col: Color = ItemCard.RARITY_COLOR.get(rar, S.TEXT)
-	push("item:" + id, UiText.name_of(e.get("name", {"ko": id, "en": id})), n, col, S.item_icon(id))
+	var nm := UiText.name_of(e.get("name", {"ko": id, "en": id}))
+	var key := "item:" + id
+	var fresh := not (_rows.has(key) and is_instance_valid(_rows[key]["row"]))
+	push(key, nm, n, col, S.item_icon(id))
+	var rk := GearForm.rank_of(rar)
+	if fresh and rk >= 2 and Equipment.kind_of(id) != "":
+		_grand(_rows[key], rar, rk, col)
+		if rk >= 4:  # 전설: 화면 위 큰 글에도 이름을 한 번
+			big("gear:" + id, nm, 0, col, 2.4)
+
+
+## 희귀 이상 장비: 그림을 제 크기(48도트)로 키우고 등급을 적는다. 그림이 한 번 커졌다 제자리로 — 0.3초로 끝난다
+func _grand(r: Dictionary, rar: String, rk: int, col: Color) -> void:
+	r["timer"] = STAY + 0.6 * (rk - 1)
+	var h: HBoxContainer = (r["row"] as Control).get_child(0)
+	var tr: TextureRect = h.get_child(0)
+	tr.custom_minimum_size = Vector2(48, 48)
+	tr.pivot_offset = Vector2(24, 24)
+	tr.scale = Vector2.ONE * 1.35
+	tr.create_tween().tween_property(tr, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var lb: Label = r["label"]
+	h.remove_child(lb)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 0)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lb.add_theme_font_size_override("font_size", 16)
+	v.add_child(lb)
+	var sub := Label.new()
+	sub.text = "◆".repeat(rk) + " " + UiText.t("rarity_" + rar)
+	sub.add_theme_font_size_override("font_size", 12)
+	sub.add_theme_color_override("font_color", col.lerp(S.TEXT, 0.35))
+	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(sub)
+	h.add_child(v)
 
 
 ## 아무 글(경험치·레벨 업·일지·저장). key가 같으면 숫자를 더해 합친다(count > 0일 때).
@@ -117,6 +153,7 @@ func push(key: String, text: String, n: int = 0, col: Color = S.TEXT, icon: Text
 	lb.add_theme_constant_override("outline_size", 3)
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(lb)
+	row.set_meta("label", lb)
 	feed.add_child(row)
 	_rows[key] = {"row": row, "label": lb, "n": n, "base": text, "timer": STAY}
 	while feed.get_child_count() > MAX_ROWS:
@@ -222,7 +259,7 @@ func _pulse(row: Control) -> void:
 
 
 static func entry_of(id: String) -> Dictionary:
-	return preload("res://scripts/rules/equipment.gd").entry(id)
+	return Equipment.entry(id)
 
 
 ## 지금 보이는 알림 글(시험용).
@@ -230,5 +267,5 @@ func texts() -> Array:
 	var out: Array = []
 	for r: Node in feed.get_children():
 		if not r.is_queued_for_deletion():
-			out.append(r.get_child(0).get_child(r.get_child(0).get_child_count() - 1).text)
+			out.append((r.get_meta("label") as Label).text)
 	return out

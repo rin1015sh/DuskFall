@@ -9,6 +9,8 @@ signal select_requested(c: Node)
 signal spellbook_requested(c: Node)
 
 const EquipCompare := preload("res://scenes/ui/equip_compare.gd")
+const RarityMark := preload("res://scenes/ui/rarity_mark.gd")
+const WearPreview := preload("res://scenes/ui/wear_preview.gd")
 const ItemCard := preload("res://scenes/ui/item_card.gd")
 const ItemEffectText := preload("res://scenes/ui/item_effect_text.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
@@ -313,9 +315,10 @@ func _equip_slot(c: Node, slot: String, size_px: int = 46) -> Control:
 	p.item = id
 	p.member = c
 	p.custom_minimum_size = Vector2(size_px, size_px)
-	p.add_theme_stylebox_override("panel", S.slot(_rarity_color(id) if id != "" else S.BRONZE_DARK))
+	p.add_theme_stylebox_override("panel", S.item_slot(RarityMark.rarity_of(id)))
 	if id != "":
 		p.add_child(_icon(id))
+		RarityMark.attach(p, id)
 		p.tooltip_text = "%s\n%s" % [UiText.t("slot_" + slot), _tooltip(id)]
 	else:
 		var l := Label.new()
@@ -513,8 +516,9 @@ func _item_slot(item: String, n: int, where: String, owner_c: Node = null, size_
 	p.item = item
 	p.member = owner_c
 	p.custom_minimum_size = Vector2(size_px, size_px)
-	p.add_theme_stylebox_override("panel", S.slot(_rarity_color(item)))
+	p.add_theme_stylebox_override("panel", S.item_slot(RarityMark.rarity_of(item)))
 	p.add_child(_icon(item))
+	RarityMark.attach(p, item)
 	if n > 1:
 		var l := Label.new()
 		l.text = str(n)
@@ -537,10 +541,6 @@ func _icon(item: String) -> TextureRect:
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return tr
-
-
-func _rarity_color(item: String) -> Color:
-	return S.rarity_deep(str(Equipment.entry(item).get("rarity", "common")))
 
 
 ## 툴팁: 이름·희귀도, 무기 피해·갑옷 방어도, 마법 보너스·착용 효과, 무게·값.
@@ -580,20 +580,30 @@ func click_slot(src: ItemSlot, double: bool) -> void:
 	_card_src = src
 	var who: Node = src.member if src.member != null else creature
 	var extra: Array = EquipCompare.lines(world, who, src.item) if src.kind == "inv" else []  # 지금 낀 것과 비교(BG3)
-	card.show_item(src.item, int(who.inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item) + extra, who)
+	card.show_item(src.item, int(who.inventory.get(src.item, 1)) if src.kind == "inv" else 1, _effect_lines(src.item) + extra, who, WearPreview.make(who, src.item) if src.kind == "inv" else null)
 	card.visible = true
 	_place_card(src)
 	var w: WeakRef = weakref(src)
 	(func() -> void:  # 줄바꿈 높이는 다음 프레임에 정해진다 — 다시 줄여 아래 빈칸을 없앤다
 		if w.get_ref() != null:
-			_place_card(w.get_ref())).call_deferred()
+			_place_card(w.get_ref(), true)).call_deferred()
+
+
+## 소지품에서 그 아이템 칸을 찾아 카드를 연다(캡처·시험)
+func open_card(item: String) -> void:
+	for sl: Node in find_children("*", "PanelContainer", true, false):
+		if sl is ItemSlot and sl.kind == "inv" and sl.item == item:
+			click_slot(sl, false)
+			return
 
 
 ## 카드 크기를 내용에 맞추고 누른 칸 옆(화면 안)에 둔다.
-func _place_card(src: ItemSlot) -> void:
+func _place_card(src: ItemSlot, settled := false) -> void:
 	if not card.visible:
 		return
 	card.size = Vector2.ZERO
+	if settled:
+		card.fit(get_viewport_rect().size.y - 16.0)
 	card.reset_size()
 	var r := src.get_global_rect()
 	var at := r.position + Vector2(r.size.x + 8, 0)

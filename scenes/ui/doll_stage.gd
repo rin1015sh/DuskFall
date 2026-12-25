@@ -9,11 +9,13 @@ const Doll := preload("res://scenes/battle/doll_rig.gd")
 
 var platform := true
 var max_scale := 6.0
+var min_scale := 2.0
 var _vp: SubViewport
 var _doll: Node3D
 var _rect: TextureRect
 var _facing_i := 0
 var _pending: Node
+var _pending_look := {}
 
 
 func _ready() -> void:
@@ -46,6 +48,8 @@ func _ready() -> void:
 	if _pending != null and is_instance_valid(_pending):
 		show_creature(_pending)
 	_pending = null
+	if not _pending_look.is_empty():
+		show_look(_pending_look)
 
 
 ## 이 캐릭터의 지금 겉모습(장비 포함)으로 다시 입힌다.
@@ -53,7 +57,15 @@ func show_creature(c: Node) -> void:
 	if _doll == null:
 		_pending = c  # 아직 나무에 안 붙었다 — _ready에서 입힌다
 		return
-	_doll.apply_look(Cutout.look(c))
+	show_look(Cutout.look(c))
+
+
+## 모습 사전 그대로 입힌다(장착 전후 견주기 — wear_preview.gd)
+func show_look(lk: Dictionary) -> void:
+	if _doll == null:
+		_pending_look = lk
+		return
+	_doll.apply_look(lk)
 	_vp.size = _doll.canvas_px()
 	_doll.set_facing(CC.FACING_ORDER[_facing_i])
 	_place()
@@ -70,7 +82,7 @@ func _place() -> void:
 		return
 	var px := _vp.size
 	# 창(104도트)에는 무기 휘두를 여백이 있어 사람은 위 73도트뿐 — 사람 키로 배율을 정하고 옆은 잘라 낸다(clip)
-	var k := clampf(floorf(size.y * 0.93 / (75.0 * float(px.y) / 104.0)), 2.0, max_scale)
+	var k := clampf(floorf(size.y * 0.93 / (75.0 * float(px.y) / 104.0)), min_scale, max_scale)
 	var sz := Vector2(px) * k
 	_rect.size = sz
 	_rect.position = Vector2((size.x - sz.x) * 0.5, size.y * 0.9 - sz.y + _doll.foot_px() * k)

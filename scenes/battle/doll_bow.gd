@@ -8,7 +8,7 @@ const K_WOOD := 5  # doll_rig.K.WOOD
 const K_LEATHER := 2
 const BOW_K := 1.2  # 활 크기 배율(다른 무기보다 크게 — 몸에 묻히지 않게)
 const LIMB_W := 2.0  # 활대 굵기(도트 2개 — 1.3·1.6이면 끊겨 보임)
-const BELLY := 0.12  # 배 깊이 = 길이 × 이 값(끝이 줌통보다 이만큼 뒤)
+const BELLY := 0.19  # 배 깊이 = 길이 × 이 값(끝이 줌통보다 이만큼 뒤)
 const CANT := 14.0  # 쏠 때 활을 바깥으로 눕히는 각(도) — 앞모습에서도 활대 선이 비스듬히 보이게
 const SCREEN_CHEAT := 45.0  # 앞·뒤로 쏠 때 활 면을 화면 쪽으로 돌리는 각(도)
 const ARROW_K := 0.62  # 화살 길이 = 활 길이 × 이 값
@@ -20,18 +20,11 @@ const ANCHOR_DROP := 3.0  # 깍지 자리: 어깨선에서 아래로(도트) —
 const ANCHOR_FRONT := 0.5  # 깍지 자리: 가슴 앞면에서 앞으로(도트) — 손이 몸 안에 들어가지 않게
 
 
-static func build(r: Node3D, g: Node3D, w: Dictionary, L0: float, m: Dictionary, form: Dictionary, has_trim: bool, c: Color) -> float:
+static func build(r: Node3D, g: Node3D, d: Dictionary, L0: float, m: Dictionary) -> float:
 	var L := L0 * BOW_K
 	var belly := L * BELLY
-	var bm: Material = r._mat(Color(str(w.get("grip", c.darkened(0.1).to_html()))).lightened(0.18), 0, K_WOOD)
-	for i in 7:  # 활대 일곱 토막: 가운데(줌통)가 원점, 끝으로 갈수록 뒤(-z)로 휨
-		var u := (float(i) - 3.0) / 3.0
-		r._box(g, Vector3(LIMB_W, L * 0.18, LIMB_W), bm, Vector3(0, u * L * 0.45, -u * u * belly), Vector3(-rad_to_deg(atan(2.0 * u * belly / (L * 0.45))), 0, 0))  # 토막 기울기 = 곡선 기울기
-	r._box(g, Vector3(LIMB_W + 0.4, 2.6, LIMB_W + 0.4), m["trim"] if has_trim else r._mat(Color("#3a2618"), 0, K_LEATHER), Vector3.ZERO)  # 줌통 감개
-	var ex := Node3D.new()  # 형태 부품(끝 모양 — 옛 좌표는 시위 = 0, 끝 z 0.4)
-	ex.position = Vector3(0, 0, -belly - 0.4)
-	g.add_child(ex)
-	preload("res://scenes/battle/doll_parts.gd").bow_extras(r, ex, form, L, m, bm)
+	preload("res://scenes/battle/gear_bows.gd").limbs(r, g, str(d.get("limb", "self")), L, belly * 1.05, m)  # 활대·끝·줌통 장식(디자인)
+	r._box(g, Vector3(LIMB_W + 0.4, 2.8, LIMB_W + 0.4), m["dark"], Vector3.ZERO)  # 줌통 감개
 	var sm: Material = r._mat(Color(0.86, 0.82, 0.74), 4)
 	var tip := Vector3(0, L * 0.5, -belly * 1.05)
 	var parts := {}

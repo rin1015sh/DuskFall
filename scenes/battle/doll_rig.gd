@@ -271,14 +271,18 @@ func _kind_of(look_entry: Dictionary, def: int) -> int:
 	return int(MAT_KIND.get(str(look_entry.get("material", "")), def))
 
 
-func _mat(c: Color, pattern: int = 0, kind: int = K.SKIN) -> ShaderMaterial:
-	var key := "%s:%d:%d" % [c.to_html(), pattern, kind]
+## finish·c2 = 날 마감(gear_kit.ribbon — doll.gdshader)
+func _mat(c: Color, pattern: int = 0, kind: int = K.SKIN, finish: int = 0, c2 := Color.WHITE) -> ShaderMaterial:
+	var key := "%s:%d:%d:%d:%s" % [c.to_html(), pattern, kind, finish, c2.to_html()]
 	if not _mats.has(key):
 		var m := ShaderMaterial.new()
 		m.shader = SHADER_CLASSIC if classic_tone else SHADER
 		m.set_shader_parameter("col", c)
 		m.set_shader_parameter("pattern", pattern)
 		m.set_shader_parameter("kind", kind)
+		if finish > 0 and not classic_tone:
+			m.set_shader_parameter("finish", finish)
+			m.set_shader_parameter("col2", c2)
 		_mats[key] = m
 	return _mats[key]
 
@@ -456,7 +460,7 @@ func _capsule(r: float, len: float) -> CapsuleMesh:
 
 
 # ---------- 장비(착용 아이템) ----------
-# 갑옷·머리·망토·손·발은 doll_gear.gd, 무기는 doll_weapon.gd·형태 부품 doll_parts.gd(2026-12-12 떼어 냄 — 파일 크기 상한)
+# 갑옷·머리·망토·손·발은 doll_gear.gd, 무기는 doll_weapon.gd(모형 부품은 gear_*.gd)
 
 const Gear := preload("res://scenes/battle/doll_gear.gd")
 

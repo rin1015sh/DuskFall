@@ -17,6 +17,9 @@ static func build(r: Node3D, dm: Dictionary) -> void:
 	if o.is_empty():
 		return
 	var parts: Array = o.get("parts", [])
+	var ar: Dictionary = r.look.get("armor", {})
+	if int((ar.get("form", {}) as Dictionary).get("rank", 0)) > 0:  # 마법 갑옷은 제 디자인이 보이게 — 등·허리에 다는 것만 남긴다
+		parts = parts.filter(func(p: String) -> bool: return p in ["quiver", "pouches"])
 	var tunic := Color(str(r.look.get("tunic", "#6b5a48")))
 	var accent := Color(str(o.get("accent", "#c9a24a")))
 	var armored: bool = not (r.look.get("armor", {}) as Dictionary).get("clothes", false) and not (r.look.get("armor", {}) as Dictionary).is_empty()

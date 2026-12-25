@@ -12,6 +12,9 @@ uniform vec3 col : source_color = vec3(0.5);
 uniform int pattern = 0;
 uniform int kind = 0;
 uniform float pat_step = 2.6;
+// 날 띠(gear_kit.ribbon — uv로 그림): finish 0 옛 상자 날 · 1 민날 · 2 피홈 · 3 새긴 글자 · 4 물결무늬 강 · 5 갈라진 틈 빛 · 6 날 끝만 다른 쇠 · 7 끝으로 갈수록 물듦 · 8 별 박힘 · 9 등과 날이 다른 쇠
+uniform int finish = 0;
+uniform vec3 col2 : source_color = vec3(0.8);
 // 인형 세계 기준 빛 쪽: 왼쪽 위, 살짝 앞(카메라 쪽 +z)
 uniform vec3 light_dir = vec3(-0.55, 0.75, 0.35);
 uniform float bright = 0.86;
@@ -75,6 +78,22 @@ void fragment() {
 			vec3 band = mix(c * 0.36, cool, 0.35);
 			vec3 ground = mix(c * 0.62, vec3(0.42, 0.32, 0.22), 0.26);
 			o = t > 1.12 ? spec : (t > 0.72 ? hi : (t > 0.38 ? base : (t > 0.1 ? mid : (t > -0.32 ? band : ground))));
+		} else if (kind == 6 && finish > 0) {
+			float u = UV.x;
+			float v = UV.y;
+			vec3 xw = (MODEL_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
+			bool lit = (nloc.x > 0.0) == (dot(xw, normalize(light_dir)) > 0.0);
+			vec3 b = c;
+			if (finish == 7) b = mix(c, col2, clamp(floor((UV2.x - 0.25) * 6.0) / 3.0, 0.0, 1.0));
+			else if (finish == 9 && u > 0.15) b = col2;
+			else if (finish == 6 && abs(u) > 0.5) b = col2;
+			o = lit ? mix(b * 1.22, vec3(0.92, 0.95, 1.0), 0.16) : mix(b * 0.62, cool, 0.14);
+			if (finish == 2 && abs(u) < 0.3 && UV2.x < 0.72) o = mix(b * 0.46, cool, 0.2);
+			else if (finish == 3 && abs(u) < 0.42 && UV2.x < 0.8 && fract(v * 0.36) < 0.62 && h1(floor(v * 0.36) * 3.0 + floor(u * 3.0) + floor(v * 1.1)) > 0.32) o = col2;
+			else if (finish == 4 && sin(v * 1.7 + u * 2.6 + sin(v * 0.6) * 2.0) > 0.35) o *= 0.74;
+			else if (finish == 5 && abs(sin(v * 0.8 + u * 2.4) * 0.8 + sin(v * 1.9 - u) * 0.4) < 0.2) o = col2;
+			else if (finish == 8 && h1(floor(v * 1.1) * 7.0 + floor(u * 2.5) + 5.0) > 0.78) o = col2;
+			if (abs(u) > 0.78) o = mix(b * 1.3, vec3(1.0, 0.98, 0.94), 0.5);
 		} else if (kind == 6) {
 			// 날: 앞뒤 면은 가운데 등줄로 두 단, 옆면(날 끝)은 밝은 날 선
 			vec3 nl = normalize(nloc);

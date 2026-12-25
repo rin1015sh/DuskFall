@@ -231,7 +231,8 @@ func test_doll_gear_follows_items() -> void:
 	archer["key"] = "archer"
 	d.apply_look(archer)
 	assert_true(d.j.has("weapon_l") and not d.j.has("weapon_r"), "활은 왼손(활 동작이 왼팔로 겨눔)")
-	assert_eq(str(archer["cloak_look"].get("color", "")), "#4e3a5e", "아이템 색이 재질 색보다 먼저")
+	var dc := preload("res://scripts/rules/gear_design.gd")
+	assert_eq(Color(str(archer["cloak_look"].get("color", ""))), dc.color(str(dc.row("cloak_of_protection")["colors"]["main"])), "아이템 디자인 색이 재질 색보다 먼저")
 	for id: String in ["cloak_of_protection", "bracers_of_defense", "headband_of_intellect"]:
 		assert_false(Cutout.item_look(id).is_empty(), "착용 아이템 모양 %s" % id)
 
@@ -258,7 +259,7 @@ func test_doll_two_handed_and_clothes() -> void:
 		assert_true(hand.distance_to(grip) < 1.5, "%s: 왼손이 자루에 닿음(%.2f)" % [a, hand.distance_to(grip)])
 	# 기본 옷: 갑옷이 없어도 몸통에 윗옷(클래스 색)이 덮인다
 	var cloth := false
-	for mi: MeshInstance3D in d.j["chest"].find_children("*", "MeshInstance3D", false, false):
+	for mi: MeshInstance3D in d.j["chest"].find_children("*", "MeshInstance3D", true, false):
 		var m: ShaderMaterial = mi.material_override
 		if m != null and Color(m.get_shader_parameter("col")).is_equal_approx(Color("#2f4a6b")):
 			cloth = true
@@ -300,8 +301,8 @@ func test_item_looks_override_type_but_keep_motion() -> void:
 	assert_eq(str(base["motion"]), "slash", "장검 종류 동작 = 베기")
 	assert_eq(str(p1["motion"]), "slash", "아이템이 달라도 종류 동작 그대로")
 	assert_eq(str(p1["shape"]), "sword", "부품 틀도 종류 그대로")
-	assert_true(str(p1.get("blade", "")) != str(base.get("blade", "")) and str(p1.get("rune", "")) != "", "장검 +1은 제 외형(날 색·날 빛)")
-	assert_true(str(p2.get("trim", "")) != str(p1.get("trim", "")), "장검 +2는 또 다른 외형")
+	assert_true(str(p1["design"]) != str(base["design"]), "장검 +1은 제 디자인")
+	assert_true(str(p2["design"]) != str(p1["design"]), "장검 +2는 또 다른 디자인")
 	assert_eq(str(Cutout.item_look("rapier")["motion"]), "thrust", "레이피어 종류 = 찌르기")
 	assert_eq(str(Cutout.item_look("greataxe_plus_2")["motion"]), "blunt", "대도끼 +2도 대도끼 동작")
 	# 아이템 외형 항목은 종류의 틀·동작을 바꾸지 못한다
@@ -323,12 +324,11 @@ func test_item_looks_override_type_but_keep_motion() -> void:
 			s += Color((mi.material_override as ShaderMaterial).get_shader_parameter("col")).to_html() + ";"
 		cols.append(s)
 	assert_true(cols[0] != cols[1] and cols[1] != cols[2] and cols[0] != cols[2], "장검·장검 +1·장검 +2는 다른 모습")
-	# 아이템 외형 항목은 실제 아이템을 가리킨다
-	var f := FileAccess.open("res://data/rules/cutout_looks.json", FileAccess.READ)
-	var data: Dictionary = JSON.parse_string(f.get_as_text())
-	for o: Dictionary in data.get("item_looks", []):
-		var item_id := str(o["id"]).trim_prefix("look_")
-		assert_false(preload("res://scripts/rules/equipment.gd").entry(item_id).is_empty(), "아이템 외형 %s의 아이템이 있다" % item_id)
+	# 디자인 줄은 실제 아이템(또는 바탕 장비)을 가리킨다
+	for o: Dictionary in RulesDB.entries("gear_design"):
+		var item_id := str(o["id"])
+		if not item_id.begins_with("pal_"):
+			assert_false(preload("res://scripts/rules/equipment.gd").entry(item_id).is_empty(), "디자인 %s의 아이템이 있다" % item_id)
 
 
 ## 서 있기(2026-12-23 — '몸의 도트가 계속 바뀐다'): 어느 관절도 돌지 않고, 화면에서 정수 도트만 옮긴다(부위 안 도트가 그대로).

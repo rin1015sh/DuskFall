@@ -323,10 +323,13 @@ func _ready() -> void:
 	if args.has("equip"):
 		for it: String in str(args["equip"]).split(","):
 			Equipment.equip(world, selected, it)  # 시험용: --equip=아이템,아이템(소지품에 있어야)
+		_refresh.call_deferred()
 	if args.has("sheet"):
 		if str(args["sheet"]) == "party":
 			sheet.view_mode = "party"  # 캡처용: --sheet=party
 		sheet.show_for(world, selected)
+		if args.has("card"):
+			sheet.open_card.call_deferred(str(args["card"]))  # 캡처용: --sheet=1 --card=<아이템>(세부 카드 — 장착 전후 모습)
 	if args.has("flags"):
 		# 캡처·시험용: --flags=플래그,플래그 세계 플래그를 켜고 맵 flag_effects 적용, --journal=1 일지 창
 		if not world.has("flags"):

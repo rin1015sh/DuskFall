@@ -6,6 +6,8 @@ extends PanelContainer
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
+const GearForm := preload("res://scripts/rules/gear_form.gd")
+const GearDesign := preload("res://scripts/rules/gear_design.gd")
 const TermText := preload("res://scenes/ui/term_text.gd")  # 설명 글 = 용어 링크(살펴보기 T)
 
 const RARITY_COLOR := S.RARITY_COL  # 단일 출처 ui_style(검토 P2-12)
@@ -16,6 +18,8 @@ const ARMOR_CAT := {"light": {"ko": "경갑", "en": "Light Armour"}, "medium": {
 	"heavy": {"ko": "중갑", "en": "Heavy Armour"}, "shield": {"ko": "방패", "en": "Shield"}}
 
 var item := ""
+var _preview: Control  # 장착 전후 모습(글이 길어 화면을 넘으면 카드 오른쪽으로 — fit)
+var _row: HBoxContainer
 
 
 func _ready() -> void:
@@ -23,9 +27,11 @@ func _ready() -> void:
 
 
 ## 카드 내용을 채운다(count = 개수, effect_lines = 착용 효과 글 — 소지품 창 툴팁과 같은 줄)
+## preview: 장착 전후 겉모습(wear_preview.gd) — 있으면 카드 아래에 붙인다
 ## who: 보는 캐릭터(숙련이 없으면 무기 액션을 흐리게 "숙련 필요" — 감사 P3). 없으면 그대로.
-func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node = null) -> void:
+func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node = null, preview: Control = null) -> void:
 	item = id
+	_preview = null
 	for ch in get_children():
 		ch.queue_free()
 	var e := Equipment.entry(id)
@@ -34,9 +40,12 @@ func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node =
 	var rar := str(e.get("rarity", "common"))
 	var rc: Color = RARITY_COLOR.get(rar, RARITY_COLOR["common"])
 	add_theme_stylebox_override("panel", S.panel(8, rc, S.BG_DEEP, 2))
+	_row = HBoxContainer.new()
+	_row.add_theme_constant_override("separation", 10)
+	add_child(_row)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
-	add_child(v)
+	_row.add_child(v)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
 	v.add_child(top)
@@ -55,7 +64,8 @@ func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node =
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD
 	right.add_child(nm)
 	if rar != "common":
-		right.add_child(_small(UiText.t("rarity_" + rar), rc.darkened(0.15)))
+		var pips := "◆".repeat(GearForm.rank_of(rar)) + " " + UiText.t("rarity_" + rar)
+		right.add_child(_small(pips, rc.darkened(0.15)))
 	var bonus := int(e.get("bonus", 0))
 	if kind == "weapon":
 		var w := RulesDB.get_entry("weapon", base)
@@ -113,7 +123,30 @@ func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node =
 	var price := float(e.get("price_gp", 0))
 	tags.append(("%d gp" % int(price)) if price == floorf(price) else ("%.1f gp" % price))
 	v.add_child(TermText.make(" · ".join(tags.filter(func(t: String) -> bool: return t != "")), 12, S.TEXT, 356))
+	# 내력이 있는 장비(전설 등 — gear_designs.json story): 누가·어디서 만들었나
+	var story: Dictionary = GearDesign.row(id).get("story", {})
+	if not story.is_empty():
+		var sl := _small(UiText.name_of(story), rc.lerp(S.TEXT, 0.6))
+		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sl.custom_minimum_size = Vector2(356, 0)
+		v.add_child(sl)
+	if preview != null:
+		var pv := VBoxContainer.new()
+		pv.add_child(HSeparator.new())
+		pv.add_child(preview)
+		v.add_child(pv)
+		_preview = pv
 	v.add_child(_small(UiText.t("ic_hint"), S.TEXT_DIM))
+
+
+## 카드가 max_h보다 길면 겉모습 칸을 아래에서 카드 오른쪽으로 옮겨 세로로 쌓는다(글 높이가 정해진 다음 프레임에 부른다)
+func fit(max_h: float) -> void:
+	if _preview == null or _preview.get_parent() == _row or get_combined_minimum_size().y <= max_h:
+		return
+	_preview.get_parent().remove_child(_preview)
+	_preview.get_child(0).visible = false  # 가로 나눔선
+	_preview.get_child(1).stack()
+	_row.add_child(_preview)
 
 
 func _line(t: String, col: Color) -> Label:

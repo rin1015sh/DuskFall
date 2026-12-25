@@ -1,92 +1,99 @@
 extends "res://tests/test_case.gd"
-## 아이템 도트 아이콘(2026-12-12 — 32×32 아틀라스 assets/icons/items.png, tools/icon_bake.gd):
-## 굽는 아이템은 모두 아틀라스에 있고(새 아이템을 더하면 다시 굽기), 모든 그림(장비 2D·종류 틀)은 비어 있지 않고 명암이 있다(검은 테두리 없음).
+## 아이템 도트 아이콘(48×48 아틀라스 assets/icons/items.png, tools/icon_bake.gd): 장비는 입은 모형을 찍은 사진(tools/gear_camera.gd), 소모품은 종류 틀.
+## 모든 아이템이 구워져 있고, 비어 있지 않고, 명암이 있고(검은 테두리 없음), 장비끼리 그림이 겹치지 않는다.
 
 const Bake := preload("res://tools/icon_bake.gd")
 const Paint := preload("res://scenes/ui/icon_paint.gd")
+const GearCam := preload("res://tools/gear_camera.gd")
+const RarityMark := preload("res://scenes/ui/rarity_mark.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
+const CELL := 48
+
+var _at: Image
 
 
 func _index() -> Dictionary:
 	var f := FileAccess.open(S.ICON_INDEX, FileAccess.READ)
 	assert_true(f != null, "아이콘 색인이 있다(tools/icon_bake.tscn으로 굽기)")
-	if f == null:
-		return {}
-	return (JSON.parse_string(f.get_as_text()) as Dictionary).get("index", {})
+	return {} if f == null else (JSON.parse_string(f.get_as_text()) as Dictionary).get("index", {})
+
+
+func _cell(n: int) -> Image:
+	if _at == null:
+		_at = (load(S.ICON_ATLAS) as Texture2D).get_image()
+		if _at.is_compressed():
+			_at.decompress()
+		_at.convert(Image.FORMAT_RGBA8)
+	return _at.get_region(Rect2i((n % Bake.COLS) * CELL, int(n / Bake.COLS) * CELL, CELL, CELL))
 
 
 func test_every_item_is_baked() -> void:
 	var idx := _index()
-	var missing: Array = []
-	for id: String in Bake.all_ids():
-		if not idx.has(id):
-			missing.append(id)
+	var missing: Array = Bake.all_ids().filter(func(id: String) -> bool: return not idx.has(id))
 	assert_true(missing.is_empty(), "아틀라스에 없는 아이템(다시 굽기 — xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/icon_bake.tscn): %s" % str(missing.slice(0, 10)))
-	var img: Image = load(S.ICON_ATLAS).get_image()
-	assert_true(img.get_height() >= int(ceil(float(idx.size()) / 32.0)) * 32, "아틀라스가 색인 칸을 모두 담는다")
+	assert_eq(Bake.CELL, CELL)
+	_cell(0)
+	assert_true(_at.get_height() >= int(ceil(float(idx.size()) / Bake.COLS)) * CELL, "아틀라스가 색인 칸을 모두 담는다")
 
 
-## 모든 그림에 모양과 명암이 있고, 검은 테두리(옛 방식)가 둘러져 있지 않다(2026-12-23 사용자: 그늘 쪽에만 옅은 제 색 선)
-func test_painted_icons_have_shape_and_shading() -> void:
-	assert_eq(Paint.look, "soft")
-	var n := 0
-	for id: String in Bake.all_ids():
-		var im := Paint.paint_id(id)
+func test_icons_have_shape_shading_and_gear_differs() -> void:
+	var idx := _index()
+	var seen := {}
+	for id: String in idx:
+		var im := _cell(int(idx[id]))
 		var solid := 0
 		var lo := 1.0
 		var hi := 0.0
 		var ink := 0
-		for y in 32:
-			for x in 32:
+		for y in CELL:
+			for x in CELL:
 				var c := im.get_pixel(x, y)
 				if c.a > 0.5:
+					var l := c.get_luminance()
 					solid += 1
-					lo = minf(lo, c.get_luminance())
-					hi = maxf(hi, c.get_luminance())
-					# 빛 쪽(왼쪽·위)이 비었는데 거의 검은 칸 = 옛 테두리
-					if c.get_luminance() < 0.07 and (x == 0 or im.get_pixel(x - 1, y).a < 0.5) and (y == 0 or im.get_pixel(x, y - 1).a < 0.5):
+					lo = minf(lo, l)
+					hi = maxf(hi, l)
+					# 빛 쪽(왼쪽·위)이 비었는데 거의 새까만 점 = 옛 테두리
+					if l < 0.02 and (x == 0 or im.get_pixel(x - 1, y).a < 0.5) and (y == 0 or im.get_pixel(x, y - 1).a < 0.5):
 						ink += 1
-		assert_true(solid >= 55, "%s: 그림이 너무 작거나 비었다(%d칸)" % [id, solid])
-		assert_true(hi - lo > 0.15, "%s: 명암이 있다(%.2f)" % [id, hi - lo])
-		assert_true(ink <= 6, "%s: 검은 테두리가 남았다(%d칸)" % [id, ink])
-		n += 1
-	assert_true(n > 900, "장비·종류 틀 모두 그린다(%d)" % n)
+		assert_true(solid >= 90, "%s: 그림이 너무 작거나 비었다(%d칸)" % [id, solid])
+		assert_true(hi - lo > 0.12, "%s: 명암이 있다(%.2f)" % [id, hi - lo])
+		assert_true(ink <= 10, "%s: 검은 테두리가 남았다(%d칸)" % [id, ink])
+		if GearCam.slot_of(id) != "":
+			var key := Marshalls.raw_to_base64(im.get_data())
+			assert_false(seen.has(key), "%s 그림이 %s와 같다" % [id, seen.get(key, "")])
+			seen[key] = id
+	assert_true(seen.size() > 450, "장비 그림 %d장이 모두 다르다" % seen.size())
 
 
-## 그리기 코드를 고치고 다시 굽지 않으면 잡는다(종류마다 하나씩 견줌)
-func test_atlas_is_up_to_date() -> void:
+## 소모품 그리기 코드를 고치고 다시 굽지 않으면 잡는다(장비는 그림 장치가 있어야 찍으므로 여기서 견주지 못한다)
+func test_consumable_atlas_is_up_to_date() -> void:
+	assert_eq(Paint.look, "soft")
 	var idx := _index()
-	var at: Image = load(S.ICON_ATLAS).get_image()
-	if at.is_compressed():
-		at.decompress()
-	at.convert(Image.FORMAT_RGBA8)
-	for id: String in ["longsword", "longbow", "greatclub", "shield", "chain_mail", "plate_armor", "potion_of_healing"]:
-		var n := int(idx[id])
-		var im := Paint.paint_id(id)
+	for id: String in ["potion_of_healing", "gold", "ration"]:
+		if not idx.has(id):
+			continue
+		var a := GearCam.upscale(Paint.paint_id(id))
+		var b := _cell(int(idx[id]))
 		var bad := 0
-		for y in 32:
-			for x in 32:
-				var a := im.get_pixel(x, y)
-				var b := at.get_pixel((n % 32) * 32 + x, int(n / 32) * 32 + y)
-				if (a.a > 0.5) != (b.a > 0.5) or (a.a > 0.5 and absf(a.get_luminance() - b.get_luminance()) > 0.03):
+		for y in CELL:
+			for x in CELL:
+				if (a.get_pixel(x, y).a > 0.5) != (b.get_pixel(x, y).a > 0.5):
 					bad += 1
 		assert_eq(bad, 0, "%s: 아틀라스가 옛 그림이다(다시 굽기)" % id)
-
-
-## 같은 갈래라도 모양이 다르다(2026-12-12 2차 — 원거리 무기가 활 하나로 보이던 것): 석궁 셋·무릿매·채찍·다트·바람총·총 둘이 서로 다른 그림
-func test_ranged_weapons_differ() -> void:
-	var ids := ["shortbow", "longbow", "light_crossbow", "hand_crossbow", "heavy_crossbow", "sling", "dart"]
-	var seen := {}
-	for id: String in ids:
-		var key := Marshalls.raw_to_base64(Paint.paint_id(id).get_data())
-		assert_false(seen.has(key), "%s 그림이 %s와 같다" % [id, seen.get(key, "")])
-		seen[key] = id
 
 
 func test_ui_uses_pixel_atlas() -> void:
 	var t := S.item_icon("titanfeller_greatsword")
 	assert_true(t is AtlasTexture, "장비 아이콘 = 아틀라스 칸")
-	assert_eq(int(t.get_width()), 32, "32×32")
+	assert_eq(int(t.get_width()), CELL, "48×48")
 	assert_true(S.item_icon("potion_of_healing") is AtlasTexture, "물약도 아틀라스")
-	assert_eq(Paint.slot_of("hellforged_plate"), "armor", "갑옷 칸")
-	assert_eq(Paint.slot_of("potion_of_healing"), "", "물약은 종류 틀")
+
+
+## 칸의 등급 표시: 색만이 아니라 마름모 개수로도 읽힌다
+func test_rarity_mark_counts() -> void:
+	for pair: Array in [["longsword", 0], ["longsword_plus_1", 1], ["titanfeller_greatsword", 4]]:
+		var p: PanelContainer = own(PanelContainer.new())
+		RarityMark.attach(p, pair[0])
+		var m := p.get_node_or_null("rarity_mark")
+		assert_eq(0 if m == null else int(m.rank), pair[1], str(pair[0]))

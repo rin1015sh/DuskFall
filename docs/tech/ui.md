@@ -71,14 +71,15 @@
   못 가는 때(전투 중·적이 알아챔/6칸 안에서 봄·쓰러진 동료)는 목록 위에 까닭 글, 버튼은 꺼짐.
 - 미니맵도 가 본 칸만 그리고, 파티 칸이 바뀌면 MapReveal.update를 부른다(전투 중 기록 — 탐험 중은 exploration도 부름).
 - 길잡이 지점을 찾으면 화면 알림(EventBus.on_waypoint_found).
-- 아이템 아이콘(2026-12-12): `ui_style.item_icon` → `pixel_icon` = 32×32 도트 아틀라스(assets/icons/items.png + items.json — tools/icon_bake.tscn이 굽는다) 칸의 AtlasTexture.
-  아틀라스에 없는 아이템은 실행 중 icon_paint.paint_id로 그리고(새 아이템), 시체(icon_path)·그래도 없는 것은 옛 그림(assets/items, icon_focus 잘라내기). 프로젝트 기본 필터가 nearest라 칸 크기로 늘려도 도트가 선다.
+- 아이템 아이콘: `ui_style.item_icon` → `pixel_icon` = 48×48 도트 아틀라스(assets/icons/items.png + items.json — tools/icon_bake.tscn이 굽는다) 칸의 AtlasTexture. **장비 = 입은 모형 사진**(tools/gear_camera.gd, docs/art/GEAR_DESIGN.md), 소모품 = 종류 틀(icon_paint.gd 32칸 그림을 48칸으로).
+  아틀라스에 없는 새 장비는 바탕 모양의 칸, 새 소모품은 실행 중 icon_paint.paint_id, 시체(icon_path)·그래도 없는 것은 옛 그림(assets/items, icon_focus 잘라내기). 프로젝트 기본 필터가 nearest라 칸 크기로 늘려도 도트가 선다.
   명암(2026-12-23): scenes/ui/icon_tone.gd — doll.gdshader와 같은 7단, 쇠(채도 낮은 색)는 하늘·지평선 띠, 테두리는 오른쪽·아래에만 제 색 그늘(`icon_paint.look` "soft"). 이어 붙인 막대(활대·곤봉)는 rod_cells를 모아 _fill 한 번에(마디 그늘 방지).
   아이템 그림에는 ui_style.icon_material(채도 낮추기)을 씌우지 않는다. 단축 막대 무기 칸도 item_icon.
-  그리기(2026-12-12 2차 — 모두 2D): scenes/ui/icon_paint.gd = 엔진(5단 색 계단 ramp — 그늘 차가운 보라·밝은 쪽 따뜻한 흰, 법선 도형 ellipse·rect·rod·poly, 모서리 깎은 판 bevel, 날 능선 ridge, 반짝임 glint, 바깥 외곽선 outline)
-  + 갈래 나누기 paint_id(slot_of: weapon·shield → icon_weapon.gd(근접·방패)·icon_ranged.gd(활·석궁 셋·무릿매·채찍·다트·바람총·머스킷·권총), armor·head·hands·feet·cloak → icon_wear.gd, 그 밖 종류 틀 — 물약·두루마리·던지는 것·반지·목걸이, 음식 icon_food.gd).
-  구도: 무기·화살 = 한 대각선(축 좌표 s·t — icon_weapon.axis·W, 짧은 무기는 축 0.8배 가운데), 그 밖 = 가운데 26칸·바닥 y≈29. 갑옷 = 가슴·어깨 반신(바탕 갑옷 12종 무늬 LOOK 표 + form 부품), 투구 = 앞모습, 신 = 옆모습 한 켤레, 망토 = 걸린 앞모습.
+  소모품 그리기: icon_paint.gd = 엔진(법선 도형 ellipse·rect·rod·poly, bevel·ridge·glint·outline) + 종류 틀(물약·두루마리·던지는 것), 음식 icon_food.gd.
   물약 = 병 몸통 법선(공·통·원뿔) + 두꺼운 유리 둘레·빈 속·액체·수면·반사광·흰 반달 빛(icon_paint.flask·vessel — 기름·산·독 병도).
+- 등급 표시(2026-12-25): 칸 = `ui_style.item_slot(등급)`(테두리 + 옅은 바탕) + `rarity_mark.gd` 마름모 1~4개(색을 못 가려도 읽힘). 소지품·장비·전리품 칸.
+- 장착 전후(2026-12-25): 아이템 카드 아래 `wear_preview.gd` — 지금 모습 › 장착하면(Cutout.look_with로 장비를 바꾸지 않고 잰다, 누르면 돌아감). 글이 길면 카드 오른쪽에 세로로(item_card.fit). 전설은 내력 한 줄(gear_designs story). 캡처 `--give=<id> --sheet=1 --card=<id>`.
+- 획득 알림: 희귀 이상 장비는 그림을 48도트로 키우고 등급을 적는다(notify_feed._grand — 0.3초), 전설은 화면 위 큰 글에 이름도.
 - 은신 중 적 시야 원뿔(highlights.gd _explore_marks)은 본체가 보이는 적만 — scenes/battle/cone_view.gd(파티가 볼 수 있고 화면 안, 묶음이 바뀌면 다시 그림). 그림만 숨기고 발견 판정은 그대로.
 
 ## 컷신 (2026-12-24 — 스테이지 개별화)

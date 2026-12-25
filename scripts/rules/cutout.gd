@@ -58,8 +58,9 @@ static func species_look(species_id: String) -> Dictionary:
 
 
 ## 아이템 → 모양. 무기 종류(바탕 아이템 look_<바탕>)가 부품 틀(shape)·동작(motion)·기본 외형을 정하고,
-## 아이템 외형(item_looks의 look_<아이템 id>)이 있으면 그 위에 덮어쓴다(색·날 빛·코등이 등 — 동작·틀은 종류 그대로). 없으면 {}.
+## 아이템마다의 모양·재질·색은 디자인(gear_design.gd — data/rules/gear_designs.json)이 정한다(동작·틀은 종류 그대로). 없으면 {}.
 const GearForm := preload("res://scripts/rules/gear_form.gd")
+const GearDesign := preload("res://scripts/rules/gear_design.gd")
 const LOOK_LOCKED := ["id", "shape", "motion", "material"]
 
 
@@ -79,15 +80,22 @@ static func item_look(item_id: String) -> Dictionary:
 		if k not in LOOK_LOCKED and k != "form":
 			out[k] = own[k]
 	out["item"] = item_id
-	# 형태 부품(등급·주제 — scripts/rules/gear_form.gd): 날 모양·코등이·어깨·투구 장식… item_looks의 form이 덮어씀
-	var form := GearForm.form_for(item_id, out, ent)
-	var own_form: Dictionary = own.get("form", {})
-	for k: String in own_form:
-		form[k] = own_form[k]
-	out["form"] = form
-	if not out.has("color") and form.has("tint"):
-		out["color"] = str(form["tint"])  # 등급 옷 색(주제 — gear_form CLOTH_TINT·METAL_TINT)
-	out["color"] = str(out["color"]) if out.has("color") else material_color(str(e.get("material", "mat_steel")))  # 아이템 색이 따로 있으면 그것
+	# form = 초상·소리가 묻는 등급·주제·바탕 이름, design = 인형·아이콘이 그리는 부품
+	out["design"] = GearDesign.of(item_id, Equipment.base_of(item_id), ent, out)  # 모양·재질·색(gear_designs.json)
+	var d: Dictionary = out["design"]
+	var slot := str(ent.get("slot", "armor" if out.has("cover") else ""))
+	out["form"] = GearForm.form_for(item_id, out, ent)
+	(out["form"] as Dictionary).merge(GearDesign.portrait_form(slot, d))
+	if slot == "head" and d.has("base"):
+		out["shape"] = str(GearDesign.HEAD_SHAPE.get(str(d["base"]), "helmet"))
+	var dc: Dictionary = d.get("c", {})
+	var ck := "blade" if slot in ["weapon", "shield", ""] else "main"
+	if dc.has(ck):
+		out["color"] = "#" + GearDesign.color(str(dc[ck])).to_html(false)
+	elif not out.has("color"):
+		out["color"] = material_color(str(e.get("material", "mat_steel")))
+	if out.has("cover"):
+		out["pattern"] = str(d.get("pat", ""))
 	var rar := str(ent.get("rarity", "common"))
 	out["rarity"] = rar  # 등급 — 색 바꾸기(테두리 빛)
 	var props: Array = Equipment.entry(Equipment.base_of(item_id)).get("properties", [])
@@ -104,10 +112,14 @@ static func material_color(mat_id: String) -> String:
 static func look(c: Node) -> Dictionary:
 	if c.has_meta("monster"):
 		return monster_look(c)
+	return look_with(c, c.equipment)
+
+
+## 장비 칸 묶음 eq를 걸쳤을 때의 모습(실제 장비는 그대로 — 장착 전후 견주기). hand_set = 보여 줄 무기 묶음(melee·ranged), 비면 지금 든 것
+static func look_with(c: Node, eq: Dictionary, hand_set := "") -> Dictionary:
 	var app := appearance_of(c)
 	var sp := species_look(str(app.get("species", c.species_id)))
-	var eq: Dictionary = c.equipment
-	var set_name: String = str(c.active_set) if str(c.active_set) != "" else "melee"
+	var set_name: String = hand_set if hand_set != "" else (str(c.active_set) if str(c.active_set) != "" else "melee")
 	var main := str(eq.get(set_name + "_main", ""))
 	var off := str(eq.get(set_name + "_off", ""))
 	if main == "":

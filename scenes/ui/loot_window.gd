@@ -3,6 +3,7 @@ extends PanelContainer
 ## [모두 가져가기]는 전부, 시체면 [시체 챙기기]로 시체를 통째로 소지품에(Interact.pick_up_corpse). 닫기 ×·Esc.
 ## 아이템 그림은 정사각형 클로즈업(ui_style.item_icon), 설명은 소지품 창과 같은 툴팁.
 
+const RarityMark := preload("res://scenes/ui/rarity_mark.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const COLS := 5
@@ -138,7 +139,7 @@ func _slot(item: String, count: int) -> Control:
 	b.win = self
 	b.item = item
 	b.custom_minimum_size = Vector2(SLOT, SLOT)
-	b.add_theme_stylebox_override("normal", S.slot())
+	b.add_theme_stylebox_override("normal", S.item_slot(RarityMark.rarity_of(item)))
 	b.add_theme_stylebox_override("hover", S.slot(S.GOLD))
 	b.add_theme_stylebox_override("pressed", S.slot(S.GOLD, true))
 	b.add_theme_stylebox_override("disabled", S.slot())
@@ -156,6 +157,7 @@ func _slot(item: String, count: int) -> Control:
 	tr.offset_right = -4
 	tr.offset_bottom = -4
 	b.add_child(tr)
+	RarityMark.attach(b, item)
 	if count > 1:
 		var l := Label.new()
 		l.text = str(count)
