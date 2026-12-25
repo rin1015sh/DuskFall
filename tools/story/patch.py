@@ -42,6 +42,11 @@ def _spans(text, key):
             out.append((i, e)); i = e
 
 
+def _key(item):
+    """id가 없는 항목(이동 칸)은 칸·행선지·조건으로 알아본다"""
+    return item.get("id") or json.dumps([item.get("cell"), item.get("to"), item.get("when")])
+
+
 def _save(p, new):
     """바뀐 항목만 다시 쓴다(손으로 맞춘 줄 모양을 지킨다)."""
     if not os.path.exists(p):
@@ -59,10 +64,10 @@ def _save(p, new):
         spans, end = _spans(text, key)
         prev = {}
         for (x, y) in spans:
-            item = json.loads(text[x:y]); prev[item.get("id", item.get("cell") and str(item["cell"]))] = (x, y, item)
+            item = json.loads(text[x:y]); prev[_key(item)] = (x, y, item)
         cuts, tail = [], []
         for item in new[key]:
-            hit = prev.get(item.get("id"))
+            hit = prev.get(_key(item))
             one = json.dumps(item, ensure_ascii=False)
             if hit is None:
                 tail.append(one)

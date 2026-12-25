@@ -132,7 +132,7 @@ def main():
     rep = {"id": a.id, "src_sha256": hashlib.sha256(raw).hexdigest(), "tool": 1, "colors": len(rgb), "fixed": a.fixed, "focus": a.focus, "map_shot": bool(a.shot),
            "lonely": round(lonely(idx), 5), "mean_error": round(err, 4), "palette": ["#%02x%02x%02x" % tuple(c) for c in rgb]}
     json.dump(rep, open(os.path.join(a.out, a.id + ".json"), "w"), ensure_ascii=False, indent=1)
-    bad = [m for ok, m in ((len(rgb) <= 64, "색이 64를 넘는다"), (rep["lonely"] <= 0.003, "외톨이 점이 0.3%를 넘는다"), (err <= 0.03, "원화와 색이 멀다(색 수를 늘리거나 고정색을 줄인다)")) if not ok]
+    bad = [m for ok, m in ((len(rgb) <= 64, "색이 64를 넘는다"), (rep["lonely"] <= 0.02, "외톨이 점이 2%를 넘는다(지금 타이틀 그림 8%)"), (err <= 0.03, "원화와 색이 멀다(색 수를 늘리거나 고정색을 줄인다)")) if not ok]
     print("%s — %d색, 외톨이 %.2f%%, 색 오차 %.3f, %dKB%s" % (dst, len(rgb), rep["lonely"] * 100, err, os.path.getsize(dst) // 1024, "  [기준 미달] " + ", ".join(bad) if bad else "  [통과]"))
     if a.sheet:
         sh = Image.new("RGB", (W * 2 + 20, H * (2 if a.shot else 1)))

@@ -100,8 +100,8 @@ clash("leonic_isern", "leonic", "isern", ["isern_memory_restored"], {
     T("레오닉과 이세른", "Leonic and Isern"))
 
 clash("orso_iren", "orso", "iren", ["act2_started"], {
-    "first": ("(오르소의 셋째 줄이 오늘따라 더 낮다) 야, 흰 천. 우리 어머니도 너희 집에서 데려갔어. '쉬게 해 드린다'고. 누가 남았는지는 안 물어보더라. (이렌) …저희는 떠나는 분만 적었어요. 남은 분을 적는 칸은 없었어요.",
-              "(Orso's third string is flatter than usual.) Hey. White cloth. Your House took my mother. 'To give her rest.' No one asked who was left. (Iren) ...We only wrote down the ones who came. There was no column for the ones who stayed."),
+    "first": ("(오르소의 셋째 줄이 오늘따라 더 낮다) 야, 흰 천. 우리 어머니는 열다섯 해째 길 한가운데 서 계셔. 너희 집은 그걸 '쉰다'고 부르더라. 두고 온 사람은 뭐라고 부르는데? (이렌) …저희는 떠나는 분만 적었어요. 남은 분을 적는 칸은 없었어요.",
+              "(Orso's third string is flatter than usual.) Hey. White cloth. My mother's been standing in the middle of a street for fifteen years. Your House calls that 'rest.' What do you call the ones who left them there? (Iren) ...We only wrote down the ones who came. There was no column for the ones who stayed."),
     "side_leaver": ("오르소 말이 맞아요. 남은 사람도 사람이에요.", "Orso's right. The ones left behind are people, too."),
     "side_other": ("이렌은 몰랐어요. 이렌도 남겨진 사람이고요.", "Iren didn't know. Iren was left behind as well."),
     "calm": ("그럼 지금 적어요. 남은 사람 칸에, 오르소부터.", "Then write it now. The ones left behind. Start with Orso."),

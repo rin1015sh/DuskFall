@@ -1036,6 +1036,7 @@
    "item": "hands_of_returning_breath",
    "source": "original",
    "at": "gal_crate"
-  }
+  },
+  {"id": "p_vartan_swallowed_vs_cradle_box_vowkeeper_ring", "map": "vartan_swallowed", "item": "vowkeeper_ring", "source": "original", "at": "vs_cradle_box"}
  ]
 }

@@ -1,6 +1,6 @@
 extends "res://scenes/battle/mover_meshes.gd"
 ## 바르탄 영지의 큰 볼거리(2026-12-24 스테이지 개별화). map_movers "custom" {"file": "march_mesh", "fn"}:
-##   glasshouse {w, d, h, broken} 유리 온실(쇠 뼈대 + 비치는 유리 — 남쪽이 앞) · curtain {len, h, fold, seed} 하늘까지 선 빛의 벽 한 폭(남북으로 접힌 장막)
+##   glasshouse {w, d, h, broken} 유리 온실(쇠 뼈대 + 비치는 유리 — 남쪽이 앞) · curtain {len, h, fold, seed, flip} 하늘까지 선 빛의 벽 한 폭(남북으로 접힌 장막)
 
 const RIB := Color(0.3, 0.33, 0.29)
 const RIB2 := Color(0.17, 0.2, 0.18)
@@ -85,14 +85,15 @@ func curtain(d: Dictionary) -> void:
 			_tri("glow", a + up0, b + up0, b + up1, Vector3(0, 0, 1), c0, c0, c1, Vector2(u0, 0), Vector2(u1, 0), Vector2(u1, 1))
 			_tri("glow", a + up0, b + up1, a + up1, Vector3(0, 0, 1), c0, c1, c1, Vector2(u0, 0), Vector2(u1, 1), Vector2(u0, 1))
 	var half := ln * 0.5
+	var side := -1.0 if bool(d.get("flip", false)) else 1.0  # flip = 너머가 서쪽(먹힌 바르탄 — 장막이 지나갔다)
 	var cols := [[-7.0, 0.0], [-2.5, 0.12], [0.0, 0.42], [1.0, 0.62], [3.0, 0.5], [30.0, 0.62]]  # 너머가 빛에 잠긴다(왼쪽 = 이쪽)
 	for layer: Array in [[0.5, 0.7], [15.0, 0.8]]:
 		var y: float = layer[0]
 		for k in cols.size() - 1:
 			if y > 1.0 and k == 0:
 				continue
-			var x0: float = cols[k][0]
-			var x1: float = cols[k + 1][0]
+			var x0: float = float(cols[k][0]) * side
+			var x1: float = float(cols[k + 1][0]) * side
 			var c0 := Color(1.0, 0.66, 0.3, float(cols[k][1]) * float(layer[1]) * (0.0 if y > 1.0 and k == 1 else 1.0))
 			var c1 := Color(1.0, 0.66, 0.3, float(cols[k + 1][1]) * float(layer[1]))
 			var u := Vector2(0.5, 0.5)

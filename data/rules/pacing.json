@@ -19,6 +19,7 @@
     {"id": "noonhold", "level": 4, "floor": 4, "xp_rate": 0.9, "source": "original"},
     {"id": "starwreck", "level": 8, "floor": 7, "xp_rate": 0.8, "source": "original"},
     {"id": "lent_market", "level": 6, "floor": 6, "xp_rate": 0.6, "source": "original"},
-    {"id": "lightless_gaol", "level": 9, "floor": 8, "xp_rate": 0.8, "source": "original"}
+    {"id": "lightless_gaol", "level": 9, "floor": 8, "xp_rate": 0.8, "source": "original"},
+  {"id": "vartan_swallowed", "level": 8, "floor": 7, "xp_rate": 0.7, "source": "original"}
   ]
 }

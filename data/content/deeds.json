@@ -799,6 +799,9 @@
     "en": "Gave Olune to the king."
    },
    "source": "original"
-  }
+  },
+  {"id": "d_vs_lamp_carried", "flag": "vs_lamp_carried", "marks": ["mercy"], "standing": {"manor": 1}, "text": {"ko": "바르탄의 집사에게서 등을 넘겨받았다.", "en": "Took the lamp from Vartan's steward."}, "source": "original"},
+  {"id": "d_vs_lied_to_steward", "flag": "vs_lied_to_steward", "marks": ["deceit"], "standing": {}, "text": {"ko": "집사에게 다 나갔다고 거짓말했다.", "en": "Told the steward everyone got out. They didn't."}, "source": "original"},
+  {"id": "d_odric_freed_ten", "flag": "odric_freed_ten", "marks": ["freedom"], "standing": {"calledan": 1, "manor": 1}, "text": {"ko": "오드릭이 사슬에 묶인 열 사람의 이름을 불러 풀어 주게 했다.", "en": "Got Odric to name the ten in chains, and free them."}, "source": "original"}
  ]
 }
