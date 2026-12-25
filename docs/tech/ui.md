@@ -96,3 +96,12 @@
 - 대화 선택지가 넘치면 목록만 스크롤한다. 종이 울릴 선택에는 해시계 표시(`weighs`). 귀한 물건을 얻으면 item_reveal이 한 번 크게 보여 준다.
 - 장면 일러스트(plate_view.gd, 자리 data/content/plates.json — `at`은 `<대화>:<노드>` 또는 `cutscene:<id>`): `assets/illust/<id>.png`가 있을 때만, 이야기마다 한 번. 캡처 `--plate=<id>`(그림이 없으면 무엇을 그릴 자리인지 적힌 틀).
 - 설정: 소리·음악·화면 흔들림 막대(game_settings.gd에 저장).
+
+## 대화 글·나레이터 상자 (2026-12-25 — 지침 docs/story/VOICE_GUIDE.md)
+
+- **표기는 하나**: 노드 글은 `서술 「말」 서술`(영어는 `Narration. "Speech."`). 선택지는 그대로 내뱉는 말이라 「」 없이, 행동은 `(괄호)`로. `*서술*`은 쓰지 않는다. `scenes/ui/talk_text.gd`가 서술을 흐린 색, 말을 밝은 색으로 나눠 칠한다.
+- 기술 이름(`[설득]`)은 데이터에 적지 않는다 — 화면이 `skill`을 보고 붙인다. 숨은 판정으로 알아챈 덕에 열린 선택지는 `Dialogue.options`가 `noticed`를 달아 주고 화면이 `[통찰]`처럼 앞에 붙인다. 남의 이름 꼬리표(`[토르방]`)는 그 동료가 나선다는 뜻으로만 쓴다.
+- 대화가 전투나 상점으로 이어져도 도착한 노드의 글을 먼저 보여 주고, 창을 닫을 때 전투·상점을 연다(`Dialogue.choose`의 `entered`).
+- **나레이터 상자** `scenes/ui/narration_box.gd`: 조사·자물쇠·함정·레버의 결과처럼 읽어야 하는 글을 아래 가운데에 띄운다. 글 길이만큼 머물고, 누르면 다음. 게임은 멈추지 않고 대화창이 떠 있으면 기다린다. 부르는 길은 `EventBus.on_narrate(text, title)` 또는 `hud.narration.tell`.
+- 장치 글 `scenes/ui/device_text.gd`: 레버·자물쇠·함정의 성공·실패 글. 새 장치의 판정 글은 여기에 더한다.
+

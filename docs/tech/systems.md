@@ -169,7 +169,7 @@
 
 - `data/rules/difficulty.json` 세 단계를 `scripts/rules/difficulty.gd`가 읽는다. 적 몬스터 데이터의 **사본**(meta "monster")을 고치므로 살펴보기·명중 확률·AI가 같은 수를 본다.
   사본에 "difficulty" 표시가 남아 두 번 걸리지 않는다. 저장한 적은 늘어난 최대 HP를 이미 갖고 있어 HP는 기본값일 때만 건다.
-- `data/content/encounters.json`(맵·전투 구역마다 하나): `waves` 증원, `elite` 정예 배율, `spoils` 전리품. 엔진은 `scripts/rules/encounters.gd`.
+- `data/content/encounters.json`(맵·전투 구역마다 하나): `waves` 증원, `elite` 정예 배율, `spoils` 전리품. 엔진은 `scripts/rules/encounters.gd`. 예고 글이 가리키는 이는 `caller`(스폰 id) — `on_wave`에 생물로 실려 가고 town_life.gd가 그 머리 위에 "증원을 부른다"를 띄운다.
   증원은 `EventBus.on_wave`(sign 예고 / text 등장)로 화면에 알린다. 한 번 온 것은 `world.waves_done`에 남고 저장된다.
 - 우두머리 전설적 행동: 몬스터 데이터 `legendary {count, actions}`, `scripts/rules/legendary.gd`가 TurnManager.end_turn에서 부른다.
 - AI 몰아치기·쓰러진 상대 노리기: `scripts/ai/tactics.gd` focus_bonus·finish_target — 값은 난이도 표.
@@ -181,7 +181,7 @@
 - 증원으로 오는 도움: 조우 `waves`에 `links`(장치 연결)를 쓰면 적 대신 그 연결이 켜진다. 난이도와 무관하고 `when`으로 앞서 한 일을 읽는다(예: act3_echoes_encounters.json — 종골의 종·별빛 닻줄이 꼭대기에서 해의 칼을 무디게 함). 시험 tests/test_starwreck.gd.
 - 차례 맞추기 `scripts/rules/sequences.gd`: 장치 연결 `{"sequence", "step", "of", "flag", "wrong"}`. 어디까지 눌렀는지는 world["counters"]에 저장.
 - `devices.gd`의 깃발 연결은 깃발이 바뀔 때만 `Quests.apply_flags`를 부른다(물 → 인물 → 자물쇠 차례. 잠긴 칸에는 인물이 설 수 없어 물이 먼저).
-- 지역 데이터는 `data/content/regions/<지역>_<items|quests|encounters|shops>.json`. 손으로 고치지 않고 `tools/maps/<지역>.py`(맵)·`<지역>_story.py`(콘텐츠)로 다시 굽는다. 글틀은 `content.py`, 맵 틀은 `region.py`.
+- 지역 데이터는 `data/content/regions/<지역>_<items|quests|encounters|shops>.json`. `tools/maps/<지역>.py`(맵)·`<지역>_story.py`(콘텐츠)로 다시 굽는다(이미 있는 대화·몬스터는 건드리지 않는다 — 그 둘은 JSON이 원본). 글틀은 `content.py`, 맵 틀은 `region.py`.
 - 시험 틀 `tests/region_case.gd`(대화를 실제 선택지로 걷기·저장 왕복), 공통 점검 `tests/test_region_content.gd`(닿는 자리·켜는 곳 없는 깃발·얻는 곳 없는 물건·끝이 둘 이상인 퀘스트). 새 지역은 `REGIONS`에 이름만 더한다.
 - 시뮬 조우는 `tools/sim_regions.json`(`flags` = 켜 둘 깃발).
 - 지역 깃발 목록은 `python3 tools/maps/region_flags.py` → docs/story/flags_regions.md(생성물), 지역마다 얻는 경험치 어림은 `python3 tools/region_xp.py`.
@@ -196,6 +196,7 @@
 ## 우두머리 장치 (2026-12-25 — scripts/rules/boss.gd, 결정 rules/changes/3_combat.md)
 - 몬스터 데이터 `phases`(HP 비율마다 한 번 바뀜)·`omens`(예고 공격)·`legendary.move`. 쓸 수 있는 키는 boss.gd 머리말과 monster.schema.json.
 - TurnManager가 부른다: `_begin_group` → `Boss.update`(단계·수호막·끊김), `begin_turn` → `Boss.turn_start`(떨어짐 → 새 예고). 상태는 `world["boss"]`(저장됨).
+- 말을 못 하는 괴물의 예고는 `"narrated": true` — 말풍선 대신 이름 없는 서술로 나온다.
 - 예고 칸은 `Arena.refresh`가 grid 메타 "warned"에 합쳐 AI가 피하고(`Boss.step_out` — 턴 끝에 비킴), 화면은 highlights.gd가 붉게 칠한다. 연출은 scenes/battle/vfx_boss.gd(on_contraption omen·omen_land·phase·unward).
 - AI: 수호막 두른 적은 뒤로 미룸(tactics.gd), 스스로 쓰는 순간이동(`Boss.blink_spell`), 여러 대상 제압 주문 `ai.role: "mass"`.
 - 보기: `--map=test_arena --monster=<id> --combat --do=omen:<id>@0,0`(id 뒤 `!` = 떨어지는 것까지). 시험 tests/test_boss.gd. 난이도는 `tools/sim_battle.gd`의 그 조우로 잰다(사람 모형도 붉은 칸을 비킨다).
@@ -208,7 +209,9 @@
 - **종** `bells.gd` + bells.json: `quests.apply_flags`가 맨 먼저 부른다. 깃발 `bell_<n>`이 켜지면 스폰 `when`·빛 대본·대화 조건이 저절로 따라온다. 새 종 뒤 변화는 새 코드 없이 데이터에 `bell_<n>`만 쓴다.
 - **일감표** `daily.gd` + chores.json·gossips.json: 탐험 틱에서 0.2초마다. 화면은 `scenes/battle/town_life.gd`(동작 `chore_*`는 `tools/base_motions.py`). 캡처 `--daily=1`.
 - **출처 점검** `python3 tools/item_sources.py`: 마법 물품이 어디서 나오는지, 출처 없는 것·unique 표시 빠진 것. 전투 시뮬 `sim_battle.gd --brand=<힘,…>`은 낙인의 힘을 준 파티.
-- **덧붙이기 도구** `tools/story/patch.py` + `tools/story/patches/*.py`: 생성기가 만든 대화·맵에 더할 것은 모두 여기에 쓴다(여러 번 돌려도 같다). 지역 생성기를 다시 돌렸으면 이것과 `tools/story/talk_lines.py`를 다시 돌린다.
+- **덧붙이기 도구** `tools/story/patch.py` + `tools/story/patches/*.py`: 생성기가 만든 대화·맵에 더할 것은 모두 여기에 쓴다(여러 번 돌려도 같다). 맵을 다시 구웠으면 이것을 다시 돌린다(끝에서 `map_text.py`까지 돈다).
+- **글의 원본(2026-12-25부터)**: 대화·일지는 `data/`의 JSON이 원본이다. `content.py`·`os_data.py`·`talk_lines.py`는 이미 있는 대화를 덮어쓰지 않는다. 조사 성공·실패 글만은 맵을 다시 구우면 사라지므로 `tools/story/map_text.json`이 원본이고 `map_text.py`가 맵에 얹는다(`--check`).
+- **글 고치는 도구** `tools/story/revise.py`: `--dump <대화>`로 읽고, `{대화: {"노드"·"노드#선택지"·"노드~says"·"노드@덧붙는 줄"·"after*번째": [ko, en]}}`로 고친다. 글자만 바뀌고 구조와 줄 모양은 그대로다. 점검 `tools/story/check_voice.py`(표기·말높이·똑같은 글·긴 글, `--stats`), 시험 tests/test_story_text.gd.
 - **낙인** `brand.gd`(힘·물듦·거래, 데이터 brand_powers.json) · **이름의 책** `names_book.gd`(+ name_lines.json) · **따라가는 퀘스트** `quest_track.gd`.
 - **동료** 잡담 `banter.gd` + banters.json(화면은 on_gossip → town_life.gd) · 약속 `vows.gd` + vows.json(turn_manager가 전투 시작에 부른다) · 갈등은 대화 데이터 `companion_talk`(w9_clash.py의 `clash()` 하나로 한 쌍). 대화 노드 `says`(조건이 맞는 첫 글을 text 대신), 조건 `most:<동료>_<표식>`. 깃발 `wait_*`는 긴 휴식에 지워진다.
 - **연금술** `alchemy.gd` + recipes.json(id = 만들어지는 아이템), 창은 `scenes/ui/craft_window.gd`(소지품 창 [재료 섞기], 캡처 `--sheet=1 --craft=1`).
