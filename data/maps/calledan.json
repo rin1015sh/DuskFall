@@ -1895,6 +1895,7 @@
   {"zone": "gate_square", "step": "combat_close_major"}
  ],
  "art": {
+  "music": {"explore": "calledan"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

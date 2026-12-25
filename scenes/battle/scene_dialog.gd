@@ -2,6 +2,7 @@ extends RefCounted
 ## 대화창·판정 창(보이는 굴림)·조사·전리품·상점 창 열기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const PlateView := preload("res://scenes/ui/plate_view.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const ItemReveal := preload("res://scenes/ui/item_reveal.gd")
@@ -84,6 +85,7 @@ func _show_dialogue() -> void:
 	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null
 	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
 	_draw_speakers()
+	plate("%s:%s" % [s.dlg.data["id"], s.dlg.node().get("id", "")])
 	_gesture()
 	s.dlg_text.clear()
 	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
@@ -118,6 +120,24 @@ func _show_dialogue() -> void:
 			n += 1
 	s.dlg_use_insp.text = UiText.t("use_inspiration") % int(s.world.get("inspiration", 0))
 	_fit_options.call_deferred()
+
+
+## 장면 일러스트(plate_view.gd): 그 자리에 걸린 그림이 있으면 대화 위에 띄운다. force = 캡처(--plate)
+var plate_win: PlateView
+
+func plate(at: String, force: Dictionary = {}) -> void:
+	if force.is_empty() and PlateView.due(s.world, at).is_empty():
+		return
+	if plate_win == null:
+		plate_win = PlateView.new()
+		var layer := CanvasLayer.new()
+		layer.layer = 40
+		s.add_child(layer)
+		layer.add_child(plate_win)
+	if force.is_empty():
+		plate_win.check(s.world, at)
+	else:
+		plate_win.open(force)
 
 
 ## 노드가 바뀌면 말하는 이가 몸짓을 한다. 내가 고른 말에는 내 쪽이 먼저 짧게 말한다(talk_pose.gd)

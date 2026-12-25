@@ -1,0 +1,139 @@
+{
+ "schema": "plate_v1",
+ "note_ko": "장면 일러스트 자리(plate_view.gd, 기획서 8-5). 그림은 assets/illust/<id>.png(640×480, tools/art/make_illust.py가 만든다). 파일이 없으면 건너뛴다",
+ "plates": [
+  {
+   "id": "brand_hand",
+   "at": [
+    "cutscene:watch_arrive"
+   ],
+   "brief_ko": "첫 그림. 마차 행렬이 뒤집힌 밤, 진흙 속 왼손 손등의 반쪽 해. 1인칭에 가까운 손 확대, 손등만 호박색, 나머지 푸른 밤",
+   "text": {
+    "ko": "손은 당신 것이다. 표식은 기억에 없다.",
+    "en": "The hand is yours. You don't remember the mark."
+   },
+   "source": "original"
+  },
+  {
+   "id": "first_dream",
+   "at": [
+    "dream_garden_1:greet"
+   ],
+   "brief_ko": "꽃을 받친 두 손, 얼굴은 그늘. 두 손이 가운데, 꿀빛 역광",
+   "source": "original"
+  },
+  {
+   "id": "tithe_night",
+   "at": [
+    "tithe_night:greet"
+   ],
+   "brief_ko": "영주, 밧줄에 묶인 줄, 빛의 벽. 밧줄이 화면을 비스듬히 가른다. 앞은 횃불, 뒤는 찬 금빛",
+   "source": "original"
+  },
+  {
+   "id": "border",
+   "at": [
+    "border_threshold:cross"
+   ],
+   "brief_ko": "손톱만 한 파티 뒷모습, 아주 낮은 지평선. 앞은 밤, 벽 너머는 저녁",
+   "source": "original"
+  },
+  {
+   "id": "shelter",
+   "at": [
+    "abbess_serei:shelter"
+   ],
+   "brief_ko": "원장과 굳은 사람들의 줄. 소실점으로 이어지는 줄, 등불 하나, 우윳빛",
+   "source": "original"
+  },
+  {
+   "id": "isern_letter",
+   "at": [
+    "isern_letter:greet"
+   ],
+   "brief_ko": "이세른, 편지, 벽에는 관복 그림자. 그림자가 사람보다 크다. 촛불과 푸른 돔",
+   "source": "original"
+  },
+  {
+   "id": "rine",
+   "at": [
+    "torvan_rine:greet"
+   ],
+   "brief_ko": "무릎 꿇은 아버지와 다섯 살 아이, 두 손 사이가 중심. 해가 둘 사이에",
+   "source": "original"
+  },
+  {
+   "id": "rine_after",
+   "at": [
+    "torvan_rine:woken",
+    "torvan_rine:left"
+   ],
+   "brief_ko": "같은 자리 둘째 판. 손이 닿았거나, 닿지 않았거나",
+   "source": "original"
+  },
+  {
+   "id": "anchor_cut",
+   "at": [
+    "seventh_anchor:cut"
+   ],
+   "brief_ko": "끊긴 빛줄기가 세로로. 카스, 아래로 깨어나는 마을. 금빛이 빠지며 보라",
+   "source": "original"
+  },
+  {
+   "id": "king_named",
+   "at": [
+    "garden_vesperon:greet"
+   ],
+   "brief_ko": "돌 의자, 뒤돌아보는 옆얼굴. 첫 꿈과 같은 자리, 더 바랜 색",
+   "source": "original"
+  },
+  {
+   "id": "goddess",
+   "at": [
+    "olune_last:greet"
+   ],
+   "brief_ko": "거대한 돌 얼굴, 작은 사제. 아래에서 위로, 물에 비친 잿빛, 종만 따뜻하다",
+   "source": "original"
+  },
+  {
+   "id": "spare_anchor",
+   "at": [
+    "spare_anchor:greet"
+   ],
+   "brief_ko": "빛기둥 앞에서 돌아보는 얼굴, 가슴 위. 뒤가 하얗게 날아간다",
+   "source": "original"
+  },
+  {
+   "id": "ending",
+   "at": [
+    "last_bell:greet"
+   ],
+   "brief_ko": "손과 해. 첫 그림을 뒤집은 구도",
+   "source": "original"
+  },
+  {
+   "id": "curtain",
+   "at": [
+    "tis_last_night:curtain"
+   ],
+   "brief_ko": "커튼 사이의 세 실루엣, 좌우 분할, 좁은 방의 등",
+   "source": "original"
+  },
+  {
+   "id": "lamplighter",
+   "at": [
+    "lamplighter_bells:greet"
+   ],
+   "brief_ko": "꺼진 등 줄 끝의 등 하나. 넓은 어둠, 거의 검정에 점 하나",
+   "source": "original"
+  },
+  {
+   "id": "last_hand",
+   "at": [
+    "vesperon_last:greet"
+   ],
+   "brief_ko": "왕의 손과 해. 첫 그림의 좌우 반전, 가득한 해",
+   "source": "original"
+  }
+ ]
+}

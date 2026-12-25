@@ -1425,6 +1425,7 @@
   {"cell": [40, 41], "flags": ["impassable"]}
  ],
  "art": {
+  "music": {"explore": "calledan"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

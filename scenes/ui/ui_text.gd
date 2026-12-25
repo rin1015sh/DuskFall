@@ -223,6 +223,8 @@ const TEXT := {
 	"new_game_flow": {"ko": "다음: 주인공 만들기 → 프롤로그 '무너진 초소'에서 시작",
 		"en": "Next: create your hero → the story begins at the Fallen Watch"},
 	"opt_lang": {"ko": "언어", "en": "Language"},
+	"opt_music": {"ko": "음악 크기", "en": "Music"},
+	"opt_shake": {"ko": "화면 흔들림", "en": "Screen Shake"},
 	"opt_volume": {"ko": "소리 크기", "en": "Volume"},
 	"opt_fullscreen": {"ko": "전체 화면", "en": "Fullscreen"},
 	"opt_on": {"ko": "켬", "en": "On"},

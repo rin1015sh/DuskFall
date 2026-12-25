@@ -1,0 +1,65 @@
+{
+ "$comment": "장면 일러스트 자리(plate_view.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "plates"
+ ],
+ "properties": {
+  "schema": {
+   "const": "plate_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "plates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "at",
+     "brief_ko",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "at": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     },
+     "brief_ko": {
+      "type": "string"
+     },
+     "text": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "ko": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      }
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

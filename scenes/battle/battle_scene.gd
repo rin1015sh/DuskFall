@@ -326,6 +326,8 @@ func _ready() -> void:
 		for it: String in str(args["equip"]).split(","):
 			Equipment.equip(world, selected, it)  # 시험용: --equip=아이템,아이템(소지품에 있어야)
 		_refresh.call_deferred()
+	if args.has("plate"):
+		dialog_ui.plate("", RulesDB.get_entry("plate", str(args["plate"])))  # 캡처: 일러스트 자리(plate_view.gd)
 	if args.has("sheet"):
 		if str(args["sheet"]) == "party":
 			sheet.view_mode = "party"  # 캡처용: --sheet=party
@@ -457,6 +459,7 @@ func _check_combat() -> void:
 	if exploring and dlg == null and not world["turns"].in_combat and cut.check():
 		return
 	if exploring and dlg == null and EpilogueScreen.Epilogue.due(world):
+		Sfx.music.fixed = "ending"
 		epilogue_win = EpilogueScreen.open(self, world, int(args.get("epilogue", "0")))
 		return
 	if exploring and dlg == null:

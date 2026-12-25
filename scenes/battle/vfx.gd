@@ -8,6 +8,7 @@ extends Node2D
 ##   효과는 잠깐 광원이 되어(pixel_view.set_dyn_lights) 둘레 바닥·캐릭터를 물들인다. 피해·회복 숫자는 화면 글자(2D).
 ## 효과 위치는 3D 세계 좌표로 들고 있다가 그릴 때마다 화면에 투영한다(카메라가 움직여도 따라간다).
 
+const GameSettings := preload("res://scenes/ui/game_settings.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const PFX := preload("res://scenes/battle/pixel_fx.gd")
@@ -248,7 +249,7 @@ static func is_boss(c: Object) -> bool:
 
 ## 화면 흔들림(유닛). battle_scene._apply_camera가 shake_offset()을 더한다(도트 카메라는 그림 도트 격자에 맞춰 끊는다).
 func shake(amount: float) -> void:
-	_shake = maxf(_shake, amount)
+	_shake = maxf(_shake, amount * GameSettings.shake)  # 설정에서 줄이거나 끈다
 	_shake_t = 0.22
 
 

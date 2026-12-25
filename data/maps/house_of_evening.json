@@ -487,6 +487,7 @@
  ],
  "source": "original",
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "clean_walls": [[37, 57, 125, 120], [43, 9, 122, 54]],
   "ruin_walls": "rock",

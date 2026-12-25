@@ -33,8 +33,8 @@ trap("noonhold", "cellar_noon_glass", [174, 62], 15, 15, "con", 14, *RUNE, dmg("
 trap("olune_sanctum", "cloister_chime", [45, 47], 15, 15, "con", 15, *GAS, dmg("4d6", "thunder"), yields={"bell_chip": 3})
 
 # ── 언덕길: 숯쟁이 부부(기획서 7-1). 재망토에게 물을 주고, 낙인자에게도 물을 준다 ──
-spawn("ember_road", {"id": "kiln_man", "cell": [14, 61], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [1, 0], "name": T("숯쟁이 도반", "Dovan the Charcoal Burner"), "dialogue": "kiln_couple", "look": {"skin": "#c89068", "hair": "#4a4038", "tunic": "#3a3430", "weapon": ""}})
-spawn("ember_road", {"id": "kiln_wife", "cell": [16, 62], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [-1, 0], "name": T("숯쟁이 메라", "Mera the Charcoal Burner"), "dialogue": "kiln_couple", "look": {"skin": "#d8a078", "hair": "#6a4a30", "tunic": "#5a4638", "weapon": ""}})
+spawn("ember_road", {"id": "kiln_man", "cell": [24, 64], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [-1, 0], "name": T("숯쟁이 도반", "Dovan the Charcoal Burner"), "dialogue": "kiln_couple", "look": {"skin": "#c89068", "hair": "#4a4038", "tunic": "#3a3430", "weapon": ""}})
+spawn("ember_road", {"id": "kiln_wife", "cell": [22, 65], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [1, 0], "name": T("숯쟁이 메라", "Mera the Charcoal Burner"), "dialogue": "kiln_couple", "look": {"skin": "#d8a078", "hair": "#6a4a30", "tunic": "#5a4638", "weapon": ""}})
 dialogue("kiln_couple", "언덕길 숯쟁이 부부(기획서 7-1) — 재망토 다섯에게 물을 준 사람들. ember_warned(매복을 안다) · kiln_message(안부 → 매복 대화 선택지) · kiln_told_on(재망토에게 팔림)", T("숯쟁이 부부", "The Charcoal Burners"),
     N("greet", "(가마에서 연기가 가늘게 오른다. 두 사람 다 손끝이 까맣다. 여자가 물 사발을 내밀다 당신 손등에서 멈춘다. 그래도 내민다) 길이 멀죠. 앉아요. 재 묻어요, 거긴.",
         "(A thin smoke goes up from the kiln. They both have black fingertips. The woman holds out a bowl of water, stops at the back of your hand, and holds it out all the same.) Long road. Sit down. Not there, you'll get ash on you.", [

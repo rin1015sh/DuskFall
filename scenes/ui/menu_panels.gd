@@ -140,20 +140,11 @@ static func options(menu: Control) -> Control:
 			menu._open_panel(options(menu)))
 		lrow.add_child(b)
 	body.add_child(_label(UiText.t("opt_volume"), 17, S.GOLD_SOFT))
-	var vol := HSlider.new()
-	vol.min_value = 0
-	vol.max_value = 100
-	vol.step = 5
-	vol.value = Settings.volume * 100.0
-	vol.custom_minimum_size = Vector2(320, 28)
-	vol.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	vol.value_changed.connect(func(v: float) -> void:
-		Settings.volume = v / 100.0
-		Settings.apply())
-	vol.drag_ended.connect(func(_c: bool) -> void:
-		Settings.save_settings()
-		Sfx.play("ui_click"))
-	body.add_child(vol)
+	body.add_child(_slider(Settings.volume, func(v: float) -> void: Settings.volume = v))
+	body.add_child(_label(UiText.t("opt_music"), 17, S.GOLD_SOFT))
+	body.add_child(_slider(Settings.music, func(v: float) -> void: Settings.music = v))
+	body.add_child(_label(UiText.t("opt_shake"), 17, S.GOLD_SOFT))
+	body.add_child(_slider(Settings.shake, func(v: float) -> void: Settings.shake = v, 50))
 	if not OS.has_feature("web"):
 		var fs := Button.new()  # 켜짐/꺼짐 단추(테마의 체크 상자는 표시가 안 보여 단추로)
 		fs.toggle_mode = true
@@ -179,6 +170,24 @@ static func options(menu: Control) -> Control:
 	dev.pressed.connect(func() -> void: menu._open_panel(dev_maps(menu)))
 	body.add_child(dev)
 	return fr[0]
+
+
+## 0~100 미끄럼 막대: 움직이는 동안 바로 적용, 놓으면 남긴다
+static func _slider(now: float, put: Callable, step: int = 5) -> HSlider:
+	var h := HSlider.new()
+	h.min_value = 0
+	h.max_value = 100
+	h.step = step
+	h.value = now * 100.0
+	h.custom_minimum_size = Vector2(320, 28)
+	h.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	h.value_changed.connect(func(v: float) -> void:
+		put.call(v / 100.0)
+		Settings.apply())
+	h.drag_ended.connect(func(_c: bool) -> void:
+		Settings.save_settings()
+		Sfx.play("ui_click"))
+	return h
 
 
 # ── 개발: 맵 골라 바로 들어가기(옛 시작 화면) ─────────────

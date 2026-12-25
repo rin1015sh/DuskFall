@@ -5,7 +5,8 @@ extends Node
 ## 시험: played(최근 친 키 목록)로 무엇을 골랐는지 본다. muted = true면 소리는 안 내고 기록만.
 
 const AUDIO_DIR := "res://assets/audio/"
-const BUS_NAMES := {"sfx": "SFX", "ui": "UI", "steps": "Steps", "ambience": "Ambience"}
+const BUS_NAMES := {"sfx": "SFX", "ui": "UI", "steps": "Steps", "ambience": "Ambience", "music": "Music"}
+const Music := preload("res://scenes/audio/music.gd")
 
 var table: Dictionary = {}
 var muted := false
@@ -18,6 +19,7 @@ var _pool: Array = []
 var _next := 0
 var _amb: AudioStreamPlayer
 var _amb_key := ""
+var music: Node  # 배경 음악(music.gd)
 
 
 func _ready() -> void:
@@ -40,6 +42,8 @@ func _ready() -> void:
 	_amb = AudioStreamPlayer.new()
 	_amb.bus = BUS_NAMES["ambience"]
 	add_child(_amb)
+	music = Music.new()
+	add_child(music)
 	# 모든 버튼: 누르면 짧은 딸깍(창·단축 막대·메뉴 — 따로 소리를 내는 버튼은 meta sfx = "" 또는 다른 키)
 	get_tree().node_added.connect(_on_node_added)
 
@@ -185,5 +189,5 @@ func set_ambience(key: String) -> void:
 
 ## 온 소리를 죽였다가 되살린다(컷신 "hush" — 호박 평원으로 넘어오는 순간). UI 소리는 그대로.
 func hush(on: bool) -> void:
-	for k: String in ["sfx", "steps", "ambience"]:
+	for k: String in ["sfx", "steps", "ambience", "music"]:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(BUS_NAMES[k]), on)

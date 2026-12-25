@@ -1052,6 +1052,7 @@
   }
  ],
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "ruin_walls": "rock",
   "ruin_walls_built": ["stone", "wood"],

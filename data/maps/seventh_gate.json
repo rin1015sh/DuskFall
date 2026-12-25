@@ -1136,6 +1136,7 @@
  ],
  "zone_rewards": [{"zone": "square", "step": "combat_close_major"}, {"zone": "tower_stair", "step": "combat_close_major"}],
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

@@ -1146,6 +1146,7 @@
  ],
  "zone_rewards": [{"zone": "cloister", "step": "combat_close_major"}, {"zone": "bell_tower", "step": "combat_close_booster"}],
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

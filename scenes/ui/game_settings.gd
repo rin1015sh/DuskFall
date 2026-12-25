@@ -1,5 +1,5 @@
 extends RefCounted
-## 게임 설정(2026-12-20 메인 메뉴): 언어·전체 소리 크기·전체 화면을 user://settings.cfg에 남긴다(웹은 브라우저 저장소).
+## 게임 설정(2026-12-20 메인 메뉴): 언어·전체 소리 크기·음악 크기·화면 흔들림·전체 화면을 user://settings.cfg에 남긴다(웹은 브라우저 저장소).
 ## 실행 인자(--lang 등)가 있으면 인자가 앞선다 — battle_scene._ready가 apply()를 먼저 부르고 인자를 덮어쓴다.
 
 const UiText := preload("res://scenes/ui/ui_text.gd")
@@ -7,6 +7,8 @@ const PATH := "user://settings.cfg"
 
 static var lang := "ko"
 static var volume := 0.8  # 0~1(전체 버스)
+static var music := 0.7   # 0~1(음악 버스)
+static var shake := 1.0   # 화면 흔들림 0(끔)·0.5·1
 static var fullscreen := false
 static var _loaded := false
 
@@ -20,6 +22,8 @@ static func load_settings() -> void:
 		return
 	lang = str(cf.get_value("game", "lang", lang))
 	volume = clampf(float(cf.get_value("game", "volume", volume)), 0.0, 1.0)
+	music = clampf(float(cf.get_value("game", "music", music)), 0.0, 1.0)
+	shake = clampf(float(cf.get_value("game", "shake", shake)), 0.0, 1.0)
 	fullscreen = bool(cf.get_value("game", "fullscreen", fullscreen))
 
 
@@ -27,6 +31,8 @@ static func save_settings() -> void:
 	var cf := ConfigFile.new()
 	cf.set_value("game", "lang", lang)
 	cf.set_value("game", "volume", volume)
+	cf.set_value("game", "music", music)
+	cf.set_value("game", "shake", shake)
 	cf.set_value("game", "fullscreen", fullscreen)
 	cf.save(PATH)
 
@@ -38,6 +44,9 @@ static func apply() -> void:
 	var master := AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_volume_db(master, linear_to_db(maxf(volume, 0.0001)))
 	AudioServer.set_bus_mute(master, volume <= 0.001)
+	var mus := AudioServer.get_bus_index("Music")
+	if mus >= 0:
+		AudioServer.set_bus_volume_db(mus, linear_to_db(maxf(music, 0.0001)))
 	if not OS.has_feature("web") and DisplayServer.get_name() != "headless":
 		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want and not (want == DisplayServer.WINDOW_MODE_WINDOWED and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MAXIMIZED):
