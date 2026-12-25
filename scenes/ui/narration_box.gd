@@ -1,23 +1,23 @@
 extends Control
 ## 나레이터 상자(2026-12-25): 살펴본 결과·지름길·찾아낸 것처럼 **읽어야 하는 글**을 화면 아래 가운데에 띄운다.
-##   전에는 판정 기록에만 남아 플레이어가 볼 수 없었다. 글 길이만큼 머물다 사라지고, 누르면 바로 다음으로 간다.
-##   게임을 멈추지 않는다. 겹치면 차례로 보여 준다. 규칙은 모른다 — EventBus.on_narrate·scene_explore가 부른다.
+##   한 문장씩 타자 치듯 나오고, 상자를 누르거나 Space·Enter로 넘긴다(나오는 중이면 마저 보인다). 저절로 사라지지 않는다.
+##   게임을 멈추지 않는다 — 상자 밖을 누르면 그대로 걷는다. 겹치면 차례로 보여 준다. 규칙은 모른다 — EventBus.on_narrate·scene_explore가 부른다.
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const TalkText := preload("res://scenes/ui/talk_text.gd")
+const TypeLabel := preload("res://scenes/ui/type_label.gd")
 
 const WIDTH := 620.0
-const STAY_BASE := 3.0
-const STAY_PER_CHAR := 0.085  # 한국어 한 글자를 읽는 시간(넉넉히)
-const FADE := 0.25
 
 var box: PanelContainer
 var head: Label
 var body: RichTextLabel
-var queue: Array = []  # [{"title", "text", "ok"}]
-var left := 0.0
+var more: Label
+var queue: Array = []  # [{"title", "text", "pages"}]
+var at := 0
 var hold: Control  # 이 창이 떠 있는 동안 기다린다(대화창)
+var _since := 0.0
 
 
 func _ready() -> void:
@@ -44,12 +44,15 @@ func _ready() -> void:
 	head = S.title("", 15)
 	head.add_theme_color_override("font_color", S.GOLD_SOFT)
 	v.add_child(head)
-	body = RichTextLabel.new()
-	body.bbcode_enabled = true
-	body.fit_content = true
-	body.custom_minimum_size = Vector2(WIDTH - 32, 0)
-	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body = TypeLabel.new()
+	body.custom_minimum_size = Vector2(WIDTH - 32, 52)
 	v.add_child(body)
+	more = Label.new()
+	more.text = UiText.t("talk_next")
+	more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	more.add_theme_color_override("font_color", S.GOLD_SOFT)
+	more.add_theme_font_size_override("font_size", 12)
+	v.add_child(more)
 	box.visible = false
 
 
@@ -59,14 +62,11 @@ func hear(text: Dictionary, title: Dictionary) -> void:
 
 
 func tell(text: String, title := "") -> void:
-	if text.strip_edges() == "":
+	if text.strip_edges() == "" or queue.any(func(r: Dictionary) -> bool: return r["text"] == text and r["title"] == title):
 		return
-	var row := {"title": title, "text": text}
-	if row in queue:
-		return
-	queue.append(row)
+	queue.append({"title": title, "text": text, "pages": TalkText.pages(text)})
 	if queue.size() == 1:
-		_show()
+		_show(0)
 
 
 ## 지금 보이는 글("" = 없음) — 시험·캡처용
@@ -74,43 +74,56 @@ func current() -> String:
 	return "" if queue.is_empty() else str(queue[0]["text"])
 
 
-func stay_of(text: String) -> float:
-	return STAY_BASE + STAY_PER_CHAR * text.length()
-
-
+## 넘기기: 나오는 중이면 마저, 아니면 다음 문장, 다 읽었으면 다음 글(없으면 닫힘)
 func next() -> void:
-	queue.pop_front()
 	if queue.is_empty():
-		box.visible = false
+		return
+	if body.typing:
+		body.finish()
+	elif at < queue[0]["pages"].size() - 1:
+		_show(at + 1)
 	else:
-		_show()
+		queue.pop_front()
+		if queue.is_empty():
+			box.visible = false
+		else:
+			_show(0)
 
 
-func _show() -> void:
+func _show(i: int) -> void:
+	at = i
 	var row: Dictionary = queue[0]
-	head.text = row["title"]
-	head.visible = row["title"] != ""
-	body.clear()
-	body.append_text(TalkText.bb(row["text"]))
-	left = stay_of(row["text"])
-	box.visible = true
-	box.modulate.a = 0.0
+	var p: Dictionary = row["pages"][i]
+	head.text = p["who"] if p["who"] != "" else row["title"]
+	head.visible = head.text != ""
+	box.visible = not _held()
+	body.play(p, p["who"])
+	more.modulate.a = 0.0
 	box.reset_size()
+
+
+func _held() -> bool:
+	return hold != null and hold.visible
 
 
 func _process(delta: float) -> void:
 	if queue.is_empty():
 		return
-	box.visible = hold == null or not hold.visible  # 대화창이 떠 있으면 접어 두었다가 닫힌 뒤에 보인다
-	if not box.visible:
+	box.visible = not _held()  # 대화창이 떠 있으면 접어 두었다가 닫힌 뒤에 보인다
+	body.set_process(box.visible)
+	_since += delta
+	more.modulate.a = 0.0 if body.typing else 0.55 + 0.45 * sin(_since * 5.0)
+
+
+func _input(e: InputEvent) -> void:
+	if queue.is_empty() or not is_visible_in_tree() or not box.visible:
 		return
-	left -= delta
-	box.modulate.a = clampf(left / FADE, 0.0, 1.0) if left < FADE else minf(1.0, box.modulate.a + delta / FADE)
-	if left <= 0.0:
+	if e is InputEventKey and e.pressed and not e.echo and (e.physical_keycode if e.physical_keycode != KEY_NONE else e.keycode) in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+		get_viewport().set_input_as_handled()
 		next()
 
 
 func _on_input(e: InputEvent) -> void:
-	if (e is InputEventMouseButton and e.pressed) or (e is InputEventScreenTouch and e.pressed):
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		box.accept_event()
 		next()

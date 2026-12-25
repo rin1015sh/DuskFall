@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "도르나가 분수 턱에 종이를 펴 놓고 쓴다. 손목에 천을 감았다. 「아홉 번째 사본이에요. 이번엔 숨기지 않고 쓰려고요. 구경하셔도 됩니다.」", "en": "Dorna has paper spread along the fountain's rim, a cloth wound around each wrist. \"The ninth copy. I'm not hiding while I write this one. You're welcome to watch.\""}, "options": [{"text": {"ko": "틀린 글자 나오면 말해 줄게요.", "en": "I'll tell you if I spot a mistake."}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "도르나가 분수 턱에 종이를 펴 놓고 무언가를 쓰고 있습니다. 묶여 있던 손목에는 천을 감았습니다. 「아홉 번째 사본이에요. 이번엔 숨기지 않고 쓰려고요. 구경하셔도 됩니다.」", "en": "Dorna has spread some paper along the rim of the fountain and is busy writing. There's cloth wound around both wrists, where the ropes used to be. \"The ninth copy. I'm not hiding while I write this one. You're welcome to watch.\""}, "options": [{"text": {"ko": "틀린 글자 나오면 말해 줄게요.", "en": "I'll tell you if I spot a mistake."}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

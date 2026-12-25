@@ -29,8 +29,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "굳은 여인 곁에서 한 남자가 아주 느리게 움직인다. 여인의 맨손가락을 감싸 쥐고 있다. 「…그 노래.」 고개가 천천히 오르소 쪽으로 돈다. 「3년 전에 들었소. 아내가 굳은 걸 알고 쫓아 들어왔더니 손에 반지가 없었지. 누가 노래를 부르며 가져갔다고, 들판의 아이가 말해 줬소.」",
-        "en": "Beside a frozen woman a man is moving, very slowly, his hand closed around her bare finger. \"...That song.\" His head turns by degrees toward Orso. \"I heard about it three years ago. When I learned my wife had frozen and came in after her, there was no ring on her hand. A child in the fields told me someone took it, singing.\""
+        "ko": "굳은 여인 곁에 한 남자가 있습니다. 여인의 맨손가락을 감싸 쥐고 있는데, 움직임이 이상하리만치 느립니다. 그 고개가 천천히 오르소 쪽으로 돕니다. 「[slow]…그 노래.[/slow] 3년 전에 들었소. 아내가 굳은 걸 알고 쫓아 들어왔더니 손에 반지가 없었지. 누가 노래를 부르며 가져갔다고, 들판의 아이가 말해 줬소.」",
+        "en": "There is a man beside the frozen woman. He has his hand closed around her bare finger, and he moves so slowly that it's strange to watch. By degrees, his head turns toward Orso. \"[slow]...That song.[/slow] I heard about it three years ago. When I learned my wife had frozen and came in after her, there was no ring on her hand. A child in the fields told me someone took it, singing.\""
       },
       "options": [
         {
@@ -55,8 +55,8 @@
     {
       "id": "orso",
       "text": {
-        "ko": "오르소가 당신에게만 들리게 말한다. 「…입장료였어. 내가 그렇게 불렀지. 노래 한 곡에 반지 하나.」 웃어 보이려는데 입꼬리가 따라오지 않는다.",
-        "en": "Orso speaks so that only you can hear. \"...An entrance fee. That's what I called it. One song, one ring.\" He tries for a grin, and the corners of his mouth won't follow."
+        "ko": "오르소가 당신에게만 들리게 목소리를 낮춥니다. 오르소: 「[whisper]…입장료였어. 내가 그렇게 불렀지. 노래 한 곡에 반지 하나.[/whisper]」 늘 하던 대로 웃어 보이려는데, 이번에는 입꼬리가 따라 주지 않습니다.",
+        "en": "Orso drops his voice so that only you can hear. Orso: \"[whisper]...An entrance fee. That's what I called it. One song, one ring.[/whisper]\" He tries for the usual grin, but this time the corners of his mouth won't cooperate."
       },
       "options": [
         {
@@ -92,8 +92,8 @@
     {
       "id": "confessed",
       "text": {
-        "ko": "오르소: 「내가 가져갔어. 칼레단 갈 여비로 팔아서, 이제 없어.」 목에서 은방울 목걸이를 푼다. 「이건 우리 엄마가 준 거야. 반지값은 못 돼. 그래도 받아.」 페란이 방울을 손바닥에 올려 본다. 「…돌려받을 것은 반지가 아니었소. 이 사람이 깨어날 때 누가 곁에 있느냐지. 가시오.」",
-        "en": "Orso: \"I took it. Sold it to get to Calledan, so it's gone.\" He unties a little silver bell from his neck. \"My mother gave me this. It's not worth the ring. Take it anyway.\" Peran holds the bell in his open palm. \"...It was never the ring I needed back. It's who will be beside her when she wakes. Go.\""
+        "ko": "오르소: 「[drop]내가 가져갔어.[/drop] 칼레단 갈 여비로 팔아서, 이제 없어.」 오르소가 목에서 은방울 목걸이를 풀어 내밉니다. 오르소: 「이건 우리 엄마가 준 거야. 반지값은 못 돼. 그래도 받아.」 페란은 방울을 손바닥에 올려놓고 들여다봅니다. 「…돌려받을 것은 반지가 아니었소. 이 사람이 깨어날 때 누가 곁에 있느냐지. 가시오.」",
+        "en": "Orso: \"[drop]I took it.[/drop] Sold it to get to Calledan, so it's gone.\" He unties a little silver bell from around his neck and holds it out. Orso: \"My mother gave me this. It's not worth the ring. Take it anyway.\" Peran lays the bell on his open palm and looks at it. \"...It was never the ring I needed back. It's who will be beside her when she wakes. Go.\""
       },
       "effects": [
         {
@@ -107,12 +107,12 @@
       ],
       "end": true
     },
-    {"id": "caught", "text": {"ko": "남자가 고개를 젓는다. 「반음 낮은 줄까지, 아이가 흉내 낸 그대로요. 당신 어머니는 아시오? 아들이 산 사람 손에서 반지를 빼 먹고사는 걸.」 오르소의 웃음이 멎는다. 되받을 농담이 나오지 않는다.", "en": "The man shakes his head. \"It's just as the child hummed it to me, down to the flat string. Does your mother know? That her son lives off rings pulled from the hands of living people?\" Orso's smile stops. No joke comes to answer with."}, "options": [{"text": {"ko": "사실대로 말해, 오르소.", "en": "Tell him the truth, Orso."}, "goto": "confessed"}], "pose": "shake"},
+    {"id": "caught", "text": {"ko": "남자가 고개를 젓습니다. 「반음 낮은 줄까지, 아이가 흉내 낸 그대로요. 당신 어머니는 아시오? [shake]아들이 산 사람 손에서 반지를 빼 먹고사는 걸.[/shake]」 어머니 이야기가 나오자 오르소의 얼굴에서 웃음이 사라집니다. 무슨 말이든 농담으로 받던 사람이 이번에는 대꾸를 못 합니다.", "en": "The man shakes his head. \"It's just as the child hummed it to me, down to the flat string. Does your mother know? [shake]That her son lives off rings pulled from the hands of living people?[/shake]\" At the mention of his mother, the smile goes from Orso's face. He has a joke for everything, but he has no answer for this."}, "options": [{"text": {"ko": "사실대로 말해, 오르소.", "en": "Tell him the truth, Orso."}, "goto": "confessed"}], "pose": "shake"},
     {
       "id": "lied",
       "text": {
-        "ko": "페란이 오르소의 입을 본다. 「…그렇소? 그럼 그 가수를 만나거든 전해 주시오. 노래는 좋았다고.」 오르소가 대답할 박자를 놓친다.",
-        "en": "Peran watches Orso's mouth. \"...Is that so. Then if you meet that singer, tell him this. The song was good.\" Orso misses the beat where the answer should go."
+        "ko": "페란은 당신이 아니라 오르소의 입을 보고 있습니다. 「…그렇소? 그럼 그 가수를 만나거든 전해 주시오. [slow]노래는 좋았다고.[/slow]」 한마디쯤 받아칠 만한데, 오르소는 대답할 때를 놓치고 맙니다.",
+        "en": "Peran isn't looking at you. He's watching Orso's mouth. \"...Is that so. Then if you meet that singer, tell him this. [slow]The song was good.[/slow]\" You'd expect a quip in return, but Orso misses his moment to answer."
       },
       "effects": [
         {
@@ -125,8 +125,8 @@
     {
       "id": "paid",
       "text": {
-        "ko": "페란이 금화를 받아 아내의 굳은 손에 쥐여 준다. 손가락이 그것을 문 채 멈춘다. 「깨어나면 반지를 사 주겠소. …그때까지는 이 사람이 들고 있겠지.」",
-        "en": "Peran takes the gold and presses it into his wife's frozen hand. Her fingers stop around it. \"When she wakes, I'll buy her a ring. ...Until then, she can hold on to it.\""
+        "ko": "페란이 금화를 받아 아내의 굳은 손에 쥐여 줍니다. 굳은 손가락은 금화를 문 채 그대로 멈춥니다. 「깨어나면 반지를 사 주겠소. …그때까지는 이 사람이 들고 있겠지.」",
+        "en": "Peran takes the gold and presses it into his wife's frozen hand. Her fingers stop where they are, closed around the coins. \"When she wakes, I'll buy her a ring. ...Until then, she can hold on to it.\""
       },
       "effects": [
         {
@@ -143,16 +143,16 @@
     {
       "id": "leave",
       "text": {
-        "ko": "남자는 아내의 손가락을 계속 감싸 쥐고 있다.",
-        "en": "The man keeps holding his wife's finger."
+        "ko": "남자는 대답 없이 아내의 손가락을 계속 감싸 쥐고 있습니다.",
+        "en": "The man doesn't answer. He just goes on holding his wife's finger."
       },
       "end": true
     },
     {
       "id": "settled",
       "text": {
-        "ko": "페란은 아내의 손가락을 감싸 쥔 채 돌아보지 않는다. 할 말은 끝났다.",
-        "en": "Peran keeps his hand around his wife's finger and does not turn. There is nothing left to say."
+        "ko": "페란은 아내의 손가락을 감싸 쥔 채 당신을 돌아보지 않습니다. 더 할 말은 없는 모양입니다.",
+        "en": "Peran keeps his hand around his wife's finger and doesn't turn to look at you. It seems he has nothing left to say."
       },
       "end": true
     }

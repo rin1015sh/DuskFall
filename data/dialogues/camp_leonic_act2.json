@@ -18,12 +18,12 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "레오닉이 불 곁에 앉아 있다. 통나무 한쪽을 비워 두었다.", "en": "Leonic sits by the fire. She has left one end of the log free."}, "options": [{"text": {"ko": "모자, 안 썼네요.", "en": "You're not wearing the hat."}, "requires": ["leonic_pact_broken"], "goto": "broken"}, {"text": {"ko": "그림자가 조용하네요.", "en": "Your shadow's quiet."}, "requires": ["leonic_pact_renegotiated"], "goto": "reneg"}, {"text": {"ko": "그 값, 치르고 나니 어때요?", "en": "That price. How does it feel, now it's paid?"}, "requires": ["leonic_paid_with_ally"], "goto": "paid"}, {"text": {"ko": "그 눈, 돌려받는 길을 물어봤어요.", "en": "I asked how to get that eye back."}, "goto": "eye", "requires": ["leonic_paid_with_ally", "eye_lent"]}, {"text": {"ko": "예의 차리지 말고요. 지금 어때요?", "en": "Never mind being polite. How are you, really?"}, "goto": "daily"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
+    {"id": "greet", "text": {"ko": "레오닉이 모닥불 곁에 앉아 있습니다. 통나무 한쪽 끝을 비워 둔 것을 보니, 누가 와서 앉기를 기다린 모양입니다.", "en": "Leonic is sitting by the campfire. She has left one end of the log free, so she must have been hoping someone would come and sit."}, "options": [{"text": {"ko": "모자, 안 썼네요.", "en": "You're not wearing the hat."}, "requires": ["leonic_pact_broken"], "goto": "broken"}, {"text": {"ko": "그림자가 조용하네요.", "en": "Your shadow's quiet."}, "requires": ["leonic_pact_renegotiated"], "goto": "reneg"}, {"text": {"ko": "그 값, 치르고 나니 어때요?", "en": "That price. How does it feel, now it's paid?"}, "requires": ["leonic_paid_with_ally"], "goto": "paid"}, {"text": {"ko": "그 눈, 돌려받는 길을 물어봤어요.", "en": "I asked how to get that eye back."}, "goto": "eye", "requires": ["leonic_paid_with_ally", "eye_lent"]}, {"text": {"ko": "예의 차리지 말고요. 지금 어때요?", "en": "Never mind being polite. How are you, really?"}, "goto": "daily"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
     {
       "id": "broken",
       "text": {
-        "ko": "「그림자가 이제 제때 움직입니다. 열한 해를 늦기만 하던 놈이라 도리어 어색하네요. 아버지의 땅은 이제 경계가 덮칠 거예요. 제가 그렇게 만들었습니다. 미안해야 하는데… 미안하지가 않아서, 그게 무서워요. 빌어먹을.」 손으로 입을 가린다. 「…이럴 때 쓰는 말이 맞나요?」",
-        "en": "\"My shadow moves on time now. After eleven years of being late, it feels quite wrong. The border will swallow Father's land. I did that. I ought to be sorry... and I'm not, and that frightens me. Damn it.\" She puts a hand over her mouth. \"...Is that when one says it?\""
+        "ko": "「그림자가 이제 제때 움직입니다. 열한 해를 늦기만 하던 놈이라 도리어 어색하네요. 아버지의 땅은 이제 경계가 덮칠 거예요. 제가 그렇게 만들었습니다. 미안해야 하는데… [tremble]미안하지가 않아서, 그게 무서워요.[/tremble] 빌어먹을.」 제 입에서 나온 말에 놀랐는지, 레오닉이 얼른 손으로 입을 가립니다. 「[whisper]…이럴 때 쓰는 말이 맞나요?[/whisper]」",
+        "en": "\"My shadow moves on time now. After eleven years of being late, it feels quite wrong. The border will swallow Father's land. I did that. I ought to be sorry... [tremble]and I'm not, and that frightens me.[/tremble] Damn it.\" Leonic claps a hand over her mouth, startled, it seems, by what just came out of it. \"[whisper]...Is that when one says it?[/whisper]\""
       },
       "options": [
         {
@@ -38,8 +38,8 @@
     {
       "id": "reneg",
       "text": {
-        "ko": "「제 그림자는 이제 움직이지 않습니다. 걸어도 뛰어도 땅에 붙어 있습니다.」 발을 옮겨 보인다. 「열두 살 때부터 한 발 늦게나마 오던 놈이, 이제는 아예 따라오지를 않아요. 거짓말이라는 것을 태어나서 처음 해 봤는데, 잘했지요?」",
-        "en": "\"My shadow doesn't move anymore. Walk or run, it stays stuck to the ground.\" She takes a step to show you. \"Since I was twelve it at least came along, a pace behind. Now it doesn't come at all. That was the first lie I ever told in my life. I did it well, didn't I?\""
+        "ko": "레오닉이 발을 한 걸음 옮겨 보입니다. 그림자는 따라오지 않고 땅에 그대로 붙어 있습니다. 「제 그림자는 이제 움직이지 않습니다. 걸어도 뛰어도 저렇습니다. 열두 살 때부터 한 발 늦게나마 오던 놈이, 이제는 아예 따라오지를 않아요. 거짓말이라는 것을 태어나서 처음 해 봤는데, [tremble]잘했지요?[/tremble]」",
+        "en": "Leonic takes a step to show you. Her shadow doesn't follow; it stays stuck to the ground where it was. \"My shadow doesn't move anymore. Walk or run, it's like that. Since I was twelve it at least came along, a pace behind. Now it doesn't come at all. That was the first lie I ever told in my life. [tremble]I did it well, didn't I?[/tremble]\""
       },
       "options": [
         {
@@ -54,8 +54,8 @@
     {
       "id": "paid",
       "text": {
-        "ko": "「하나와 이천을 놓고 셈했습니다. 남는 셈이었습니다.」 모자를 더 깊이 쓴다. 「아버지라면 칭찬하셨을 겁니다.」",
-        "en": "\"I set one against two thousand and did the sum. It came out in profit.\" She pulls the hat lower. \"Father would have praised me.\""
+        "ko": "「하나와 이천을 놓고 셈했습니다. 남는 셈이었습니다.」 말하는 사이에 레오닉의 모자가 점점 더 깊이 내려옵니다. 「아버지라면 칭찬하셨을 겁니다.」",
+        "en": "\"I set one against two thousand and did the sum. It came out in profit.\" The whole time she's talking, Leonic keeps pulling the hat lower. \"Father would have praised me.\""
       },
       "options": [
         {
@@ -70,8 +70,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「…배고픕니다. 엄청.」 말해 놓고 주위를 살핀다. 「장원에서는 식탁에 앉아서도 배고프다는 말을 해서는 안 됐습니다. 귀족은 음식을 보고 반가워하는 법이 아니라고 배웠거든요.」",
-        "en": "\"...I'm hungry. Starving.\" She glances round, having said it. \"At the manor one wasn't to say so even when seated at the table. I was taught that the nobility is never pleased to see food.\""
+        "ko": "「[whisper]…배고픕니다. 엄청.[/whisper]」 레오닉은 말해 놓고, 누가 들었을까 봐 주위를 살핍니다. 「장원에서는 식탁에 앉아서도 배고프다는 말을 해서는 안 됐습니다. 귀족은 음식을 보고 반가워하는 법이 아니라고 배웠거든요.」",
+        "en": "\"[whisper]...I'm hungry. Starving.[/whisper]\" Having said it, Leonic glances round in case anyone heard. \"At the manor one wasn't to say so even when seated at the table. I was taught that the nobility is never pleased to see food.\""
       },
       "options": [
         {
@@ -91,6 +91,6 @@
       },
       "end": true
     },
-  {"id": "eye", "text": {"ko": "모자챙을 만지던 손이 멎는다. 「…길만 찾아 주십시오. 걷는 것은 제가 하겠습니다.」 불 쪽을 본다. 「제가 가리킨 사람이 매일 밤 저한테 등불을 건네줍니다. 어두우면 안 보이니 자기는 불 쪽에 앉겠다고요. 화를 내지 않습니다. 예의상이라도 한 번은 내 주셨으면 좋겠는데요.」", "en": "Her hand stops on the brim of the hat. \"...Only find me the road. I'll do the walking.\" She looks toward the fire. \"The one I pointed at hands me the lantern every night. Can't see in the dark, so they'd sooner sit by the fire, they say. They aren't angry with me. I wish they would be, just once, as a courtesy if nothing else.\""}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
+  {"id": "eye", "text": {"ko": "모자챙을 만지던 레오닉의 손이 멎습니다. 눈은 당신이 아니라 모닥불 쪽을 봅니다. 「…길만 찾아 주십시오. 걷는 것은 제가 하겠습니다. 제가 가리킨 사람이 매일 밤 저한테 등불을 건네줍니다. 어두우면 안 보이니 자기는 불 쪽에 앉겠다고요. 화를 내지 않습니다. 예의상이라도 한 번은 내 주셨으면 좋겠는데요.」", "en": "Leonic's hand stops on the brim of the hat. She looks toward the campfire instead of at you. \"...Only find me the road. I'll do the walking. The one I pointed at hands me the lantern every night. Can't see in the dark, so they'd sooner sit by the fire, they say. They aren't angry with me. I wish they would be, just once, as a courtesy if nothing else.\""}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
   ]
 }

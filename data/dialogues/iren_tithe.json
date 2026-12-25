@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "「소란은 피우지 말아 주세요. 이분들 놀라요.」 이렌이 줄 맨 앞 노인의 손을 잡은 채 말한다. 목소리가 하도 낮아서, 듣자면 한 걸음 다가서야 한다.",
-        "en": "\"Please don't make a scene. You'll frighten them.\" Iren is holding the hand of the old man at the head of the line. He speaks so low that you have to step closer to hear."
+        "ko": "이렌이 줄 맨 앞에 선 노인의 손을 잡고 있습니다. 목소리가 하도 낮아서, 당신은 한 걸음 다가서야 알아듣습니다. 「[whisper]소란은 피우지 말아 주세요. 이분들 놀라요.[/whisper]」",
+        "en": "Iren is holding the hand of the old man at the head of the line. He speaks so low that you have to step closer to make it out. \"[whisper]Please don't make a scene. You'll frighten them.[/whisper]\""
       },
       "auto": [
         {
@@ -23,8 +23,8 @@
           "dc": 12,
           "tag": "saw_iren_pause",
           "line": {
-            "ko": "말을 꺼내기 전에 숨이 멎는다. 하나, 둘. 그러고 나서야 다시 쉰다.",
-            "en": "Before he speaks, his breath stops. One. Two. Only then does he breathe again."
+            "ko": "이렌은 말을 꺼내기 전에 숨이 멎습니다. 속으로 둘을 셀 만큼 지나서야 다시 숨을 쉽니다.",
+            "en": "Before Iren speaks, his breath stops. You could count to two before he breathes again."
           }
         }
       ],
@@ -61,8 +61,8 @@
     {
       "id": "why",
       "text": {
-        "ko": "「저는 해가 지지 않아서 살아 있는 사람이에요. 십 년 전에 이 집 분들이 저를 저녁 안으로 데려갔고, 거기서 병이 멈췄어요. 여러분이 해를 지게 하려는 거라면, 음, 저를 죽이겠다는 말이 되거든요.」 미소. 「괜찮아요. 화나지 않았어요.」",
-        "en": "\"I'm alive because the sun doesn't set. Ten years ago the people of this house took me into the evening, and my illness stopped there. If you mean to make the sun go down, well, that comes to killing me.\" A smile. \"It's all right. I'm not angry.\""
+        "ko": "「저는 해가 지지 않아서 살아 있는 사람이에요. 십 년 전에 이 집 분들이 저를 저녁 안으로 데려갔고, 거기서 병이 멈췄어요. 여러분이 해를 지게 하려는 거라면, 음, [slow]저를 죽이겠다는 말이 되거든요.[/slow]」 그런 말을 해 놓고 이렌은 당신을 안심시키듯 미소를 짓습니다. 「괜찮아요. 화나지 않았어요.」",
+        "en": "\"I'm alive because the sun doesn't set. Ten years ago the people of this house took me into the evening, and my illness stopped there. If you mean to make the sun go down, well, [slow]that comes to killing me.[/slow]\" And having said that, Iren smiles, as if to put you at ease. \"It's all right. I'm not angry.\""
       },
       "effects": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "withdrew",
       "text": {
-        "ko": "대답하려던 이렌의 숨이 멎는다. 「…세 분이요. 일흔 분 중에, 세 분.」 수사들을 돌아본다. 「물러나 주세요. 오늘 밤은 저녁이 기다릴 수 있어요.」 곁을 지나며 당신에게만 말한다. 「그 세 분은 진심이었어요. 그건 기억해 주세요.」",
-        "en": "Iren starts to answer and his breath stops. \"...Three. Out of seventy. Three.\" He turns to the friars. \"Fall back, please. Tonight the evening can wait.\" Passing, he says to you alone, \"Those three meant it. Please remember that.\""
+        "ko": "대답하려던 이렌의 숨이 멎습니다. 「…[slow]세 분이요. 일흔 분 중에, 세 분.[/slow]」 그러고는 수사들을 돌아봅니다. 「물러나 주세요. 오늘 밤은 저녁이 기다릴 수 있어요.」 이렌은 당신 곁을 지나다가, 당신에게만 들리게 말합니다. 「[whisper]그 세 분은 진심이었어요. 그건 기억해 주세요.[/whisper]」",
+        "en": "Iren starts to answer, and his breath stops. \"...[slow]Three. Out of seventy. Three.[/slow]\" Then he turns to the friars. \"Fall back, please. Tonight the evening can wait.\" As he passes, he speaks so that only you can hear. \"[whisper]Those three meant it. Please remember that.[/whisper]\""
       },
       "effects": [
         {
@@ -109,8 +109,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "「미안해요. 이 손은 지금 놓으면 안 돼요.」 이렌은 비키지 않는다. 노인의 손을 고쳐 잡을 뿐이다.",
-        "en": "\"I'm sorry. This isn't a hand I can let go of just now.\" Iren doesn't move. He only shifts his grip on the old man's fingers."
+        "ko": "이렌은 비키지 않고, 노인의 손을 더 단단히 고쳐 잡습니다. 「미안해요. 이 손은 지금 놓으면 안 돼요.」",
+        "en": "Iren doesn't move. He only takes a firmer hold of the old man's hand. \"I'm sorry. This isn't a hand I can let go of just now.\""
       },
       "end": true
     }

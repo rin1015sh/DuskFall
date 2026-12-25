@@ -12,8 +12,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "손목을 잡을 생각도 못 한다. 뒤로 물러서다 넘어질 뻔한다. 「가져가요. 이게 다예요. 정말로 이게 다예요.」",
-    "en": "They don't even think to grab your wrist. They nearly fall, backing away. \"Take it. That's all there is. Really, that's all.\""
+    "ko": "들킨 건 당신인데, 겁을 먹은 건 저쪽입니다. 손목을 잡을 생각도 못 하고 뒤로 물러서다가 넘어질 뻔합니다. 「가져가요. 이게 다예요. [tremble]정말로 이게 다예요.[/tremble]」",
+    "en": "You're the one who got caught, but they're the one who's frightened. They don't even think to grab your wrist, and nearly fall over backing away. \"Take it. That's all there is. [tremble]Really, that's all.[/tremble]\""
    },
    "options": [
     {
@@ -72,8 +72,8 @@
   {
    "id": "leave_it",
    "text": {
-    "ko": "「…네.」 주머니를 두 손으로 덮고 선다. 「네, 네. 아무것도 못 봤어요.」",
-    "en": "\"…Yes.\" They stand with both hands over the pocket. \"Yes, yes. I saw nothing.\""
+    "ko": "그 사람은 두 손으로 주머니를 덮고 서서 고개를 끄덕입니다. 「…네. 네, 네. 아무것도 못 봤어요.」",
+    "en": "They stand there with both hands over the pocket, nodding. \"…Yes. Yes, yes. I saw nothing.\""
    },
    "options": [
     {
@@ -92,8 +92,8 @@
   {
    "id": "take",
    "text": {
-    "ko": "세지도 않고 건넨다. 그리고 서둘러 걸어간다. 뛰지 않으려고 애쓰는 걸음이다.",
-    "en": "They hand it over without counting, then walk off quickly, trying hard not to run."
+    "ko": "그 사람은 세어 보지도 않고 당신에게 돈을 건넵니다. 그러고는 서둘러 걸어갑니다. 뛰고 싶은 걸 억지로 참는 걸음입니다.",
+    "en": "They hand you the money without counting it, then walk off in a hurry. You can tell from the way they walk that they badly want to run."
    },
    "options": [
     {
@@ -120,8 +120,8 @@
   {
    "id": "give",
    "text": {
-    "ko": "「…왜요?」 당신이 돌아선 뒤에야 묻는다. 손바닥을 접지도 못한 채다.",
-    "en": "\"…Why?\" They only ask once you've turned away. Their palm is still open."
+    "ko": "당신이 돌아서고 나서야 등 뒤에서 묻는 소리가 들립니다. 「…왜요?」 그 사람은 돈을 받은 손바닥을 아직 접지도 못하고 있습니다.",
+    "en": "Only once you've turned away does the question come from behind you. \"…Why?\" They still haven't managed to close their hand around the coins."
    },
    "options": [
     {

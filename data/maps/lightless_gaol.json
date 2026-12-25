@@ -471,7 +471,7 @@
     "links": [
      {"door": [53, 7], "do": "open"},
      {"collapse": "drain_vault"},
-     {"flag": "lg_gate_up", "do": "on", "note": {"ko": "쇠수문이 비명을 지르며 오른다. 바람이 들어온다", "en": "The iron gate shrieks upward, and wind comes in"}}
+     {"flag": "lg_gate_up", "do": "on", "note": {"ko": "쇠수문이 비명 같은 소리를 내며 올라갑니다. 바람이 들어옵니다", "en": "The iron gate shrieks upward, and wind comes in"}}
     ],
     "requires": ["lg_saved_1|lg_drain_known"],
     "once": true
@@ -522,12 +522,12 @@
    "name": {"ko": "우물 벽의 자국", "en": "Marks on the Well Wall"},
    "success": {
     "text": {
-     "ko": "손바닥으로 두드린 자국이 벽을 따라 번들거린다. 세 번, 쉬고, 세 번. 소리가 위로 가라고 여기까지 나온 사람이 있다. 그리고 다시 돌아갔다. 도로 들어가야만 했던 까닭이 있었다.",
-     "en": "Palms have worn the wall smooth. Three knocks, a pause, three more. Someone came this far out so that the sound would carry up. And then they went back in. They had a reason to go back."
+     "ko": "벽을 따라 손바닥으로 두드린 자국이 번들거립니다. 세 번 두드리고, 쉬고, 다시 세 번입니다. 누군가 소리가 위로 닿으라고 여기까지 나왔다가 도로 들어갔습니다. 분명 돌아가야만 할 까닭이 있었을 겁니다.",
+     "en": "Palms have worn the wall to a shine, knocking three times, pausing, then three times more. Someone came this far out so the sound would carry up, and then went back in. They must have had a reason to go back."
     },
     "unlock": ["lg_knock_marks"]
    },
-   "fail": {"text": {"ko": "우물 벽 한쪽이 유난히 반들거린다. 물에 닳은 높이가 아니다. 손을 대 보니 손이 꼭 맞는다.", "en": "One part of the well wall is worn to a shine. It's too high for water to have done it. Lay a hand there and the hand fits."}}
+   "fail": {"text": {"ko": "우물 벽 한쪽이 유난히 반들거리는데, 물에 닳았다기에는 자리가 너무 높습니다. 손을 대 보니 꼭 맞습니다.", "en": "One part of the well wall is worn to a shine, and it's too high up for water to have done it. You lay your hand there, and it fits."}}
   },
   {
    "id": "ledge_soot",
@@ -538,12 +538,12 @@
    "name": {"ko": "벼랑 턱의 그을음 없는 돌", "en": "Clean Stone on the Ledge"},
    "success": {
     "text": {
-     "ko": "다른 돌은 모두 등불 그을음이 앉았는데 이 틈의 둘레만 깨끗하다. 어깨로 문지른 자국이다. 누가 드나들었다. 안쪽에서 짚 냄새가 난다. 감방이다.",
-     "en": "Every other stone here is black with lamp soot, but the edges of this crack are clean, rubbed so by someone's shoulders. A smell of straw comes from inside. It opens into a cell."
+     "ko": "다른 돌에는 모두 등불 그을음이 앉았는데 이 틈의 둘레만 깨끗합니다. 누가 어깨를 비비며 드나든 겁니다. 안쪽에서 짚 냄새가 나는 것을 보니 감방으로 이어집니다.",
+     "en": "Every other stone here is black with lamp soot, but the edges of this crack are clean. Someone has been squeezing through, shoulder first. You can smell straw inside, so it must open into a cell."
     },
     "unlock": ["lg_crack"]
    },
-   "fail": {"text": {"ko": "바위 틈에서 짚 냄새가 난다. 안쪽이 비어 있다.", "en": "A smell of straw comes from the crack. There is a hollow behind it."}}
+   "fail": {"text": {"ko": "바위 틈에서 짚 냄새가 새어 나옵니다. 벼랑에 짚이 있을 리 없으니, 안쪽이 비어 있는 모양입니다.", "en": "A smell of straw is coming out of the crack. There's no reason for straw on a cliff, so there must be a hollow behind it."}}
   },
   {
    "id": "gate_dead",
@@ -554,12 +554,12 @@
    "name": {"ko": "수문 앞의 뼈", "en": "Bones at the Gate"},
    "success": {
     "text": {
-     "ko": "여덟 사람이다. 수문까지 와서 죽었다. 손가락뼈가 쇠살 사이로 나가 있다. 감개는 물 건너에 있다. 누군가 남아서 감아야 문이 열린다. 여덟 가운데 아무도 남겠다고 하지 않았거나, 모두 남겠다고 했다.",
-     "en": "Eight people. They died within reach of the gate, with their finger bones through the bars. The winch is across the water. Someone has to stay behind and turn it. Either none of the eight would stay, or all of them offered to."
+     "ko": "여덟 사람이 수문까지 와서 죽었습니다. 손가락뼈가 쇠살 사이로 나가 있습니다. 감개는 물 건너에 있어서 누군가 남아 감아야 문이 열립니다. 아무도 남겠다고 하지 않았거나, 모두가 남겠다고 했을 겁니다.",
+     "en": "Eight people got as far as the gate and died here, with their finger bones through the bars. The winch is across the water, so someone has to stay behind and turn it. Either none of them would stay, or every one of them offered to."
     },
     "unlock": ["lg_drain_known"]
    },
-   "fail": {"text": {"ko": "수문 앞에 뼈가 쌓여 있다. 몇 사람인지 가려내기 어렵다. 모두 문 쪽으로 쓰러졌다. 문을 여는 장치는 이쪽에 보이지 않는다.", "en": "Bones, heaped against the gate. It's hard to tell how many people. They all fell toward it. There's no sign on this side of anything that would open it."}}
+   "fail": {"text": {"ko": "수문 앞에 뼈가 쌓여 있는데, 몇 사람인지 가려내기도 어렵습니다. 모두 문 쪽으로 쓰러졌습니다. 정작 문을 여는 장치는 이쪽에 보이지 않습니다.", "en": "Bones are heaped against the gate, so many that you can't tell how many people they were. They all fell toward it. But you see nothing on this side that would open it."}}
   }
  ],
  "light_sources": [
@@ -666,8 +666,8 @@
    "bar": {
     "flag": "lg_pipe_open",
     "end": "b",
-    "text": {"ko": "안쪽에서 쇠살이 물려 있다. 물 감옥 쪽에서 밀어야 열린다.", "en": "The grate is wedged from within. It will only open from the water gaol side."},
-    "open": {"ko": "쇠살을 밀어냈다 — 이제 배수로와 물 감옥이 이어졌다", "en": "You push the grate free. The drain and the water gaol are joined now"}
+    "text": {"ko": "안쪽에서 쇠살이 물려 있습니다. 물 감옥 쪽에서 밀어야 열리겠습니다.", "en": "The grate is wedged from the inside. It will only open if you push it from the water gaol side."},
+    "open": {"ko": "당신은 쇠살을 밀어냈습니다. 이제 배수로와 물 감옥이 이어졌습니다", "en": "You push the grate out of the way. The drain and the water gaol are joined now"}
    }
   }
  ],
@@ -793,7 +793,7 @@
    "when": ["lg_gate_up"],
    "set": ["lg_held"],
    "sign": {"ko": "사슬 끄는 소리가 뒤에서 온다 — 네 라운드를 버티거나 수문 밖으로 달려라", "en": "Chains drag up the tunnel behind you. Hold four rounds, or run for the gate"},
-   "text": {"ko": "마지막 사람이 수문을 빠져나갔다. 등불들이 멈칫하더니 돌아선다", "en": "The last of them is through the gate. The lamps falter, then turn back"}
+   "text": {"ko": "마지막 사람이 수문을 빠져나갔습니다. 등불들이 멈칫하더니 돌아섭니다", "en": "The last of them is through the gate. The lamps falter, then turn back"}
   }
  ],
  "escapes": [{"zone": "storm_drain", "faction": "lg_pursuit", "set": ["lg_fled"]}],
@@ -1208,7 +1208,7 @@
         "art_off": "ironware_heap.chains",
         "art_on": "chained_lock.broken",
         "links": [
-         {"flag": "lg_free_havel", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"flag": "lg_free_havel", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어집니다", "en": "Footsteps fade toward the drain"}},
          {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
          {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
          {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
@@ -1231,7 +1231,7 @@
         "art_off": "ironware_heap.chains",
         "art_on": "chained_lock.broken",
         "links": [
-         {"flag": "lg_free_siena", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"flag": "lg_free_siena", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어집니다", "en": "Footsteps fade toward the drain"}},
          {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
          {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
          {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
@@ -1254,7 +1254,7 @@
         "art_off": "ironware_heap.chains",
         "art_on": "chained_lock.broken",
         "links": [
-         {"flag": "lg_free_pavel", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"flag": "lg_free_pavel", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어집니다", "en": "Footsteps fade toward the drain"}},
          {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
          {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
          {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
@@ -1277,7 +1277,7 @@
         "art_off": "ironware_heap.chains",
         "art_on": "chained_lock.broken",
         "links": [
-         {"flag": "lg_free_miro", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"flag": "lg_free_miro", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어집니다", "en": "Footsteps fade toward the drain"}},
          {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
          {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
          {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
@@ -1305,7 +1305,7 @@
          {"door": [25, 9], "do": "open"},
          {"door": [35, 9], "do": "open"},
          {"door": [40, 9], "do": "open"},
-         {"flag": "lg_riot", "do": "on", "note": {"ko": "쇠문이 한꺼번에 열린다. 복도가 고함으로 찬다", "en": "The iron doors swing wide together, and the corridor fills with shouting"}}
+         {"flag": "lg_riot", "do": "on", "note": {"ko": "쇠문이 한꺼번에 열립니다. 복도가 고함으로 가득 찹니다", "en": "The iron doors swing wide together, and the corridor fills with shouting"}}
         ],
         "once": true
        }
@@ -1335,13 +1335,13 @@
        "name": {"ko": "죄수 명부", "en": "The Prisoners' Register"},
        "success": {
         "text": {
-         "ko": "이름 옆마다 죄목이 적혀 있다. 하벨, 문을 닫으라는 명을 거스름. 시에나, 금지된 노래. 파벨, 저녁이 길다고 말함. 미로, 편지를 나름. 도르나, 판결문을 베낌(이 층 위). 베라, 등불을 껐음(이 층 아래). 파벨의 줄에만 잉크 색이 다르다. 나중에 써 넣은 이름이다.",
-         "en": "A crime stands beside every name. Havel: refused an order to shut a gate. Siena: a forbidden song. Pavel: said the evening was long. Miro: carried letters. Dorna: copied a verdict (floor above). Vera: put out a lamp (floor below). Only Pavel's line is in a different ink. Someone added that name later."
+         "ko": "하벨은 문을 닫으라는 명을 거슬렀고, 시에나는 금지된 노래를 불렀고, 파벨은 저녁이 길다고 말했고, 미로는 편지를 날랐답니다. 위층의 도르나는 판결문을 베꼈고, 아래층의 베라는 등불을 껐습니다. 그런데 파벨의 줄만 잉크 색이 다릅니다. 분명 나중에 써 넣은 이름입니다.",
+         "en": "Havel refused an order to shut a gate, Siena sang a forbidden song, Pavel said the evening was long, and Miro carried letters. Dorna, on the floor above, copied a verdict, and Vera, on the floor below, put out a lamp. But Pavel's line is in a different ink. Someone added that name later."
         },
         "unlock": ["lg_register", "lg_pavel_ink"]
        },
        "fail": {
-        "text": {"ko": "이름이 여섯이다. 하벨, 시에나, 파벨, 미로. 위층에 도르나, 아래층에 베라. 죄목은 번졌다. 그런데 한 줄이 어딘가 튄다.", "en": "Six names. Havel, Siena, Pavel, Miro. Dorna on the floor above, Vera below. The crimes have blurred. One of the lines stands out from the rest, somehow."},
+        "text": {"ko": "명부에는 이름이 여섯입니다. 하벨, 시에나, 파벨, 미로가 있고, 위층에 도르나, 아래층에 베라가 있습니다. 죄목은 번져서 읽을 수 없는데, 그중 한 줄이 어딘가 튑니다.", "en": "There are six names in the register: Havel, Siena, Pavel and Miro, with Dorna on the floor above and Vera on the floor below. Their crimes have blurred past reading. But one of the lines stands out from the rest, somehow."},
         "unlock": ["lg_register"]
        }
       },
@@ -1354,12 +1354,12 @@
        "name": {"ko": "빈 감방의 벽", "en": "The Empty Cell's Wall"},
        "success": {
         "text": {
-         "ko": "날을 세는 금이 벽을 채웠다. 스무 개째에서 멈췄다. 십오 년이 지났는데 스무 밤이다. 햇빛이 한 번도 든 적 없는 곳이라 저녁도 반만 들어왔다. 여기 갇힌 사람들은 멈춘 것이 아니라 느려졌다. 벽 밑의 돌 하나는 새로 끼운 것이다.",
-         "en": "Marks for the days cover the wall, and stop at twenty. Fifteen years have passed, and here it has been twenty nights. No sun ever reached this place, so the evening only half came in. The people here didn't stop. They slowed. One stone at the foot of the wall was set back not long ago."
+         "ko": "바깥은 십오 년이 지났는데 벽에 그은 날짜는 스무 개에서 끝납니다. 햇빛이 든 적 없는 곳이라 저녁도 반만 들어와서, 여기 갇힌 사람들은 멈추지 않고 느려진 겁니다. 그리고 벽 밑의 돌 하나는 새로 끼운 것입니다.",
+         "en": "Fifteen years have gone by outside, but the marks for the days on this wall stop at twenty. The sun never reached this place, so the evening only half came in, and the people here didn't stop. They slowed. And one stone at the foot of the wall was set back not long ago."
         },
         "unlock": ["lg_slow_time"]
        },
-       "fail": {"text": {"ko": "벽에 그은 금이 스무 개다. 바깥은 열다섯 해인데 여기는 스무 밤이다. 벽 밑 어딘가에서 바람이 샌다.", "en": "Twenty marks on the wall. Fifteen years outside, twenty nights in here. A draught is getting in somewhere low down."}, "unlock": ["lg_slow_time"]}
+       "fail": {"text": {"ko": "벽에 날짜를 센 금이 스무 개 그어져 있습니다. 바깥은 열다섯 해가 지났는데 여기는 스무 밤입니다. 벽 밑 어딘가에서는 바람이 새어 나옵니다.", "en": "There are twenty marks on the wall, one for each day. Fifteen years have gone by outside, and in here it's been twenty nights. There's a draught coming from somewhere low down."}, "unlock": ["lg_slow_time"]}
       }
      ],
      "flags": [{"rect": [0, 0, 30, 24], "flags": ["no_camp"]}]
@@ -1494,7 +1494,7 @@
         "art_off": "ironware_heap.chains",
         "art_on": "chained_lock.broken",
         "links": [
-         {"flag": "lg_free_dorna", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+         {"flag": "lg_free_dorna", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어집니다", "en": "Footsteps fade toward the drain"}},
          {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
          {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
          {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
@@ -1527,15 +1527,15 @@
        "name": {"ko": "심문실 화로", "en": "The Question Room Brazier"},
        "success": {
         "text": {
-         "ko": "재 속에 종이가 반쪽 남았다. 태우려다 그만둔 것이다. 불에 넣은 손이 도로 꺼냈다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼다. 뒷면에 엄지 자국이 있다. 간수장의 장갑 자국이다.",
-         "en": "Half a page survives in the ash. Someone began to burn it and stopped. The hand that put it in the fire took it out again. \"...a king may not call his people's endings a tax. This court therefore\" and there it is torn. On the back is a thumbprint from a gaoler's glove."
+         "ko": "재 속에 종이가 반쪽 남아 있습니다. 태우려던 사람이 도로 꺼낸 모양입니다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼고, 뒷면에는 간수장의 장갑 자국이 엄지 모양으로 찍혀 있습니다.",
+         "en": "Half a page survives in the ash. Whoever put it in the fire seems to have pulled it out again. \"...a king may not call his people's endings a tax. This court therefore\" It's torn off there, and on the back is a thumbprint left by the gaoler's glove."
         },
         "unlock": ["lg_half"]
        },
        "fail": {
         "text": {
-         "ko": "재 속에서 종이 반쪽을 건졌다. 「…백성의 끝을 세금이라 부를 수 없다.」 그 뒤는 찢겼다. 불에 든 종이가 용케 덜 탔다.",
-         "en": "You fish half a page out of the ash. \"...may not call his people's endings a tax.\" The rest is torn away. Lucky, for a page that's been in a fire."
+         "ko": "당신은 재 속에서 종이 반쪽을 건집니다. 「…백성의 끝을 세금이라 부를 수 없다.」 그 뒤는 찢겨 나갔습니다. 불에 든 종이치고는 용케도 덜 탔네요.",
+         "en": "You fish half a page out of the ash. \"...may not call his people's endings a tax.\" The rest is torn away. It's lucky to have burned so little, for a page that's been in a fire."
         },
         "unlock": ["lg_half"]
        }
@@ -1549,15 +1549,15 @@
        "name": {"ko": "간수장의 서랍", "en": "The Warden's Drawer"},
        "success": {
         "text": {
-         "ko": "소리 없이 서랍이 열린다. 작은 열쇠가 하나 있다. 꼬리표에 「아홉 가운데 일곱째」라고 적혀 있다. 그 밑에 왕의 명령서가 접혀 있다. 「판사는 살려 두어라. 죽이면 그 말이 옳은 것이 된다.」",
-         "en": "The drawer slides open without a sound. Inside is a small key, tagged \"Seventh of nine.\" Beneath it lies a folded order from the king: \"Keep the judge alive. A dead judge is a judge proven right.\""
+         "ko": "서랍이 소리 없이 열립니다. 안에는 '아홉 가운데 일곱째'라는 꼬리표가 달린 작은 열쇠와, 접어 둔 왕의 명령서가 있습니다. 「판사는 살려 두어라. 죽이면 그 말이 옳은 것이 된다.」",
+         "en": "The drawer slides open without a sound. Inside are a small key with a tag that says 'Seventh of nine', and a folded order from the king. \"Keep the judge alive. A dead judge is a judge proven right.\""
         },
         "unlock": ["lg_key_seven", "lg_royal_order"]
        },
        "fail": {
         "text": {
-         "ko": "서랍이 삐걱거린다. 손에 잡히는 대로 접힌 종이만 꺼냈다. 왕의 명령서다. 「판사는 살려 두어라.」 열쇠 꼬리표가 안쪽에서 짤랑거렸다.",
-         "en": "The drawer creaks, and you take only what your hand lands on: a folded order from the king. \"Keep the judge alive.\" Somewhere at the back, a key tag clinks."
+         "ko": "서랍이 삐걱거려서 손에 잡히는 종이 한 장만 얼른 꺼냈습니다. 왕의 명령서입니다. 「판사는 살려 두어라.」 서랍 안쪽에서는 열쇠 꼬리표가 짤랑거렸습니다.",
+         "en": "The drawer creaks, so you grab the first paper your hand lands on. It's an order from the king. \"Keep the judge alive.\" Somewhere at the back of the drawer, a key tag clinked."
         },
         "unlock": ["lg_royal_order"]
        }
@@ -1861,7 +1861,7 @@
        "verb": {"ko": "물 빼기 — 물 밑의 것들도 드러난다", "en": "Drain the cells — and whatever is lying in them"},
        "art_off": "valve_wheel.idle",
        "art_on": "valve_wheel.turned",
-       "links": [{"flag": "lg_water_dry", "do": "on", "note": {"ko": "검은 물이 돌아 내려간다. 바닥에서 여럿이 일어선다", "en": "Black water spins away. On the floor beneath it, several shapes stand up"}}],
+       "links": [{"flag": "lg_water_dry", "do": "on", "note": {"ko": "검은 물이 소용돌이치며 빠집니다. 드러난 바닥에서 여럿이 일어섭니다", "en": "Black water spins away. On the floor beneath it, several shapes stand up"}}],
        "once": true
       }
      },
@@ -1879,7 +1879,7 @@
        "art_off": "ironware_heap.chains",
        "art_on": "chained_lock.broken",
        "links": [
-        {"flag": "lg_free_vera", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어진다", "en": "Footsteps fade toward the drain"}},
+        {"flag": "lg_free_vera", "do": "on", "note": {"ko": "배수로 쪽으로 발소리가 멀어집니다", "en": "Footsteps fade toward the drain"}},
         {"count": "lg_saved", "need": 1, "flag": "lg_saved_1"},
         {"count": "lg_saved", "need": 3, "flag": "lg_saved_3"},
         {"count": "lg_saved", "need": 6, "flag": "lg_saved_6"}
@@ -1901,13 +1901,13 @@
       "name": {"ko": "압수품 선반", "en": "The Shelf of Seizures"},
       "success": {
        "text": {
-        "ko": "왕이 빼앗은 물건에 꼬리표가 달려 있다. 아이의 해시계. 종 없는 종틀. 새벽을 그린 그림. 맨 끝에 법정의 인장이 있다. 「하스트 판사. 돌려주지 말 것.」 아직 인주가 묻어 있다.",
-        "en": "Everything the king took has a tag. A child's sundial. A bell frame with no bell. A painting of dawn. At the end is the seal of a court: \"Judge Hast. Not to be returned.\" There is still wax on it."
+        "ko": "왕이 빼앗은 물건마다 꼬리표가 달려 있습니다. 아이의 해시계, 종 없는 종틀, 새벽을 그린 그림이 있고, 맨 끝에 아직 인주가 묻은 법정의 인장이 있습니다. 「하스트 판사. 돌려주지 말 것.」",
+        "en": "Everything the king took has been given a tag. There's a child's sundial, a bell frame with no bell and a painting of dawn, and at the very end the seal of a court, with wax still on it. \"Judge Hast. Not to be returned.\""
        },
        "unlock": ["lg_seal"]
       },
       "fail": {
-       "text": {"ko": "빼앗은 물건마다 꼬리표가 달렸다. 선반 끝에 법정 인장이 있다. 「하스트 판사」. 나머지 꼬리표는 먼지에 묻혔다.", "en": "Everything here was taken from someone, and tagged. At the end of the shelf is the seal of a court. \"Judge Hast.\" Dust has buried the other tags."},
+       "text": {"ko": "선반의 물건은 모두 누군가에게서 빼앗은 것이고, 하나하나 꼬리표가 달렸습니다. 맨 끝에 있는 법정 인장에는 '하스트 판사'라고 적혀 있습니다. 나머지 꼬리표는 먼지에 묻혀 읽을 수 없습니다.", "en": "Everything on this shelf was taken from someone, and each thing has its tag. The seal of a court, at the very end, is marked 'Judge Hast'. The other tags are buried in dust."},
        "unlock": ["lg_seal"]
       }
      },
@@ -1920,12 +1920,12 @@
       "name": {"ko": "문에 새긴 글", "en": "Words Cut into a Door"},
       "success": {
        "text": {
-        "ko": "「열지 마시오.」 안쪽에서 새긴 글이다. 글자가 문을 뚫고 나왔다. 문에는 자물쇠가 없다. 십오 년 동안 잠긴 적이 없는 문이다. 안에 있는 사람이 나오지 않았을 뿐이다.",
-        "en": "\"Do not open.\" The words were cut from the inside, so deep that they came through. There is no lock on this door. In fifteen years it was never locked. Whoever is inside simply never came out."
+        "ko": "문에 글이 새겨져 있는데, 안쪽에서 판 글자가 문을 뚫고 나온 것입니다. 「[slow]열지 마시오.[/slow]」 문에는 자물쇠가 없습니다. 십오 년 동안 잠긴 적이 없으니, 안에 있는 사람이 스스로 나오지 않은 겁니다.",
+        "en": "There are words in the door, carved from the inside, so deep that they came through. \"[slow]Do not open.[/slow]\" There's no lock on it. In fifteen years it was never locked, so whoever is inside simply chose not to come out."
        },
        "unlock": ["lg_last_words"]
       },
-      "fail": {"text": {"ko": "문에 「열지 마시오」라고 새겨져 있다. 획의 깊이가 이상하다. 문 앞에 서서도 어느 쪽에서 한 말인지 헷갈린다.", "en": "\"Do not open,\" the door says. The cuts are deep in the wrong places. Even standing right in front of it, you're not sure which side is speaking."}, "unlock": ["lg_last_words"]}
+      "fail": {"text": {"ko": "문에 글이 새겨져 있습니다. 「열지 마시오」 그런데 획의 깊이가 이상합니다. 문 앞에 서서도 어느 쪽에서 한 말인지 헷갈립니다.", "en": "There are words carved in the door. \"Do not open.\" But the cuts are deep in the wrong places. Even standing right in front of it, you can't tell which side is speaking."}, "unlock": ["lg_last_words"]}
      }
     ],
     "flags": [{"rect": [0, 0, 30, 24], "flags": ["no_camp"]}]

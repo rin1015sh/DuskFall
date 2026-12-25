@@ -6,9 +6,9 @@
  "requires": ["!bruna_goddess_released|bruna_mantle_taken|bruna_voice_embraced|olune_released|olune_given_to_king"],
  "set": ["olune_watching"],
  "steps": [
-  {"cam": [40, 25], "zoom": 1.0, "sec": 0.8, "light": {"exposure": 0.7, "tint": [0.9, 0.96, 1.1]}, "text": {"ko": "돌로 된 두 팔이 신자석을 안고 있다.", "en": "Two arms of stone enclose the pews."}},
+  {"cam": [40, 25], "zoom": 1.0, "sec": 0.8, "light": {"exposure": 0.7, "tint": [0.9, 0.96, 1.1]}, "text": {"ko": "돌로 된 두 팔이 신자석을 감싸 안고 있습니다.", "en": "Two arms of stone are wrapped around the pews."}},
   {"cam": [40, 18], "zoom": 0.5, "sec": 3.2, "sfx": "amb_dread"},
-  {"cam": [40, 11], "zoom": 1.0, "sec": 2.6, "text": {"ko": "그 끝에 여신이 잠들어 있다. 아니, 잠들지 못하고 있다.", "en": "At their end the goddess sleeps. Or rather, she cannot."}},
+  {"cam": [40, 11], "zoom": 1.0, "sec": 2.6, "text": {"ko": "그 두 팔 끝에 [gold]여신[/gold]이 잠들어 있습니다. 아니, [slow]잠들지 못하고 있습니다.[/slow]", "en": "Where those arms end, the [gold]goddess[/gold] is sleeping. Or rather, [slow]she is not able to sleep.[/slow]"}},
   {"mover": {"olune_closed": {"show": false}, "olune_open": {"show": true}}, "light": {"exposure": 1.05, "tint": [1.2, 1.05, 0.8]}, "light_sec": 1.2, "sfx": "far_bell", "shake": 0.15, "cam": [40, 10], "zoom": 1.5, "sec": 1.6, "wait": 2.4},
   {"cam": [40, 12], "zoom": 1.0, "sec": 1.6, "title": {"ko": "올루네", "en": "Olune"}, "sub": {"ko": "하루를 닫는 손", "en": "The Hand That Closes the Day"}}
  ],

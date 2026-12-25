@@ -18,17 +18,17 @@
   ],
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "정문 앞, 가장 큰 등 아래 점등인이 서 있다. 그 곁에 오드릭 바르탄과 저녁의 집 수사 둘, 그리고 사슬에 묶인 바르탄 사람 열. 땅이 먹혀 가는 영주가 왕에게 마지막 헌납을 하러 왔다. 「기다렸습니다, 반쪽 해의 손님들. 이 문은 해 질 녘에만 열립니다. 그런데 해가 지지를 않는군요.」", "en": "Before the gate, under the largest lamp, stands the Lamplighter. Beside him are Odric Vartan, two House friars, and ten Vartan folk in chains. The lord whose land is being eaten has come to make the King one last tithe. \"I have been expecting you, guests of the half-sun. This door opens only at dusk. And the sun, you see, will not set.\""}, "says": [{"requires": ["leonic_opened_land|odric_freed_ten"], "text": {"ko": "정문 앞, 가장 큰 등 아래 점등인이 서 있다. 빈 사슬이 바닥에 늘어져 있고, 풀려난 열 사람은 성벽 쪽에 모여 서로의 손목을 문질러 준다. 「헌납은 물리셨군요. 그래도 문은 문입니다. 해 질 녘에만 열립니다.」", "en": "The Lamplighter stands before the gate, beneath the largest lamp. An empty chain lies across the stones, and by the wall ten freed people are rubbing one another's wrists. \"The tithe has been withdrawn, I see. A gate is still a gate. It opens only at dusk.\""}}], "options": [{"text": {"ko": "아직이에요. (성벽 아래로 물러나 마지막 밤을 보낸다)", "en": "Not yet. (Fall back beneath the wall and spend one last night)"}, "requires": ["!last_night_seen"], "goto": "not_yet"}, {"text": {"ko": "(오드릭에게) 뒷면에 적은 이름들, 갖고 있죠? 지금 꺼내요.", "en": "(To Odric) The names you wrote on the back. You have them, don't you? Take them out."}, "goto": "names_alone", "requires": ["odric_wrote_names", "!leonic_in_party", "!odric_freed_ten"]}, {"text": {"ko": "[레오닉] (레오닉이 앞으로 나선다)", "en": "[Leonic] (Leonic steps forward)"}, "requires": ["leonic_in_party"], "goto": "leonic"}, {"text": {"ko": "문 여는 값이 있을 것 아니에요. 얼마예요?", "en": "There'll be a price for opening it. How much?"}, "goto": "price"}, {"text": {"ko": "(함께 온 수사들에게 고갯짓한다) 저녁의 집이 왔어요. 문을 열어 주세요.", "en": "(Nod to the friars who came with you) The House of Evening is here. Open the door."}, "requires": ["act3_with_house"], "goto": "house_door"}, {"text": {"ko": "카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.", "en": "Kailen Mor. Court lamplighter. The man who lit the palace lamps every dusk. That's you, isn't it."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 20}, "success": "lamp_down", "fail": "fight"}, {"text": {"ko": "레오닉은 계약을 끝냈어요. 빌린 눈도 없이 그 문을 언제까지 지킬 거예요?", "en": "Leonic has ended the pact. How long can you keep that door without a borrowed eye?"}, "requires": ["leonic_pact_broken"], "check": {"ability": "cha", "skill": "persuasion", "dc": 18}, "success": "lamp_down", "fail": "fight"}, {"text": {"ko": "(정문은 두고 하수로로 간다. 그루샥이 그려 준 지도가 있다)", "en": "(Leave the gate and take the sewers. You have the map Grushak drew)"}, "requires": ["greyear_tunnel_map"], "goto": "tunnel"}, {"text": {"ko": "(꺼진 등에 적힌 번호를 읽는다. 서른에서 서른여섯까지)", "en": "(Read the numbers on the dark lamps. Thirty to thirty-six)"}, "goto": "lamps"}, {"text": {"ko": "비켜. 안 비키면 베고 지나간다.", "en": "Move. Or I'll cut my way past you."}, "goto": "fight"}]},
-    {"id": "leonic", "text": {"ko": "오드릭: 「레오닉. 네가 저자와 맺은 계약 이야기는 들었다. 그사이에도 영지는 먹히고 있다. 이천이 사는 땅이.」 레오닉이 모자챙을 쥔다. 「…압니다, 아버지. 그래서 왔습니다.」", "en": "Odric: \"Leonic. I've heard about that pact of yours with this creature. And all the while the estate is being eaten. Two thousand live on it.\" Leonic grips the brim of her hat. \"...I know, Father. That is why I have come.\""}, "options": [{"text": {"ko": "(오드릭에게) 열 명 이름, 직접 적었잖아요. 따님한테 보여 줘요.", "en": "(To Odric) You wrote those ten names yourself. Show your daughter."}, "goto": "names", "requires": ["odric_wrote_names"]}, {"text": {"ko": "(오드릭에게) 영지는 레오닉한테 맡기세요. 이천 명을 살릴 셈이 있대요.", "en": "(To Odric) Give the estate to Leonic. She has a sum that keeps all two thousand alive."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 16}, "success": "opened", "fail": "odric_refuses"}, {"text": {"ko": "(오드릭에게) 당신도 저 열을 더는 세고 싶지 않잖아요. 레오닉한테 넘기고, 여기서 기다려요.", "en": "(To Odric) You don't want to count those ten any more than we do. Hand it to Leonic, and wait here."}, "requires": ["odric_waits|odric_shaken"], "check": {"ability": "cha", "skill": "persuasion", "dc": 12}, "success": "opened", "fail": "odric_refuses"}, {"text": {"ko": "레오닉, 아버지가 하던 대로 해요. 이번엔 당신이 고르고요.", "en": "Do it your father's way, Leonic. Only this time, you choose."}, "requires": ["leonic_dark"], "goto": "kept"}, {"text": {"ko": "레오닉, 저 등이 당신을 묶은 불이죠. 꺼요. 당신 손으로.", "en": "Leonic, that lamp is the fire that bound you. Put it out. With your own hand."}, "goto": "lamp_out"}, {"text": {"ko": "(부녀 사이에서 물러난다)", "en": "(Step back from between father and daughter)"}, "goto": "greet"}]},
+    {"id": "greet", "text": {"ko": "정문 앞 가장 큰 등 아래에 점등인이 서 있습니다. 그 곁에는 오드릭 바르탄과 저녁의 집 수사 둘, 그리고 사슬에 묶인 바르탄 사람 열 명이 있습니다. 땅이 먹혀 가는 영주가 왕에게 마지막 헌납을 하러 온 것입니다. 「기다렸습니다, 반쪽 해의 손님들. 이 문은 해 질 녘에만 열립니다. 그런데 해가 지지를 않는군요.」", "en": "The Lamplighter is standing before the gate, under the largest of the lamps. Beside him you see Odric Vartan, two friars of the House, and ten Vartan people in chains. The lord whose land is being eaten has come to make the King one last tithe. \"I have been expecting you, guests of the half-sun. This door opens only at dusk. And the sun, you see, will not set.\""}, "says": [{"requires": ["leonic_opened_land|odric_freed_ten"], "text": {"ko": "정문 앞 가장 큰 등 아래에 점등인이 서 있습니다. 바닥에는 빈 사슬이 늘어져 있고, 풀려난 열 사람은 성벽 쪽에 모여 서로의 손목을 문질러 주고 있습니다. 「헌납은 물리셨군요. 그래도 문은 문입니다. 해 질 녘에만 열립니다.」", "en": "The Lamplighter is standing before the gate, under the largest of the lamps. An empty chain trails across the stones, and over by the wall the ten people who were in it are rubbing one another's wrists. \"The tithe has been withdrawn, I see. A gate is still a gate. It opens only at dusk.\""}}], "options": [{"text": {"ko": "아직이에요. (성벽 아래로 물러나 마지막 밤을 보낸다)", "en": "Not yet. (Fall back beneath the wall and spend one last night)"}, "requires": ["!last_night_seen"], "goto": "not_yet"}, {"text": {"ko": "(오드릭에게) 뒷면에 적은 이름들, 갖고 있죠? 지금 꺼내요.", "en": "(To Odric) The names you wrote on the back. You have them, don't you? Take them out."}, "goto": "names_alone", "requires": ["odric_wrote_names", "!leonic_in_party", "!odric_freed_ten"]}, {"text": {"ko": "[레오닉] (레오닉이 앞으로 나선다)", "en": "[Leonic] (Leonic steps forward)"}, "requires": ["leonic_in_party"], "goto": "leonic"}, {"text": {"ko": "문 여는 값이 있을 것 아니에요. 얼마예요?", "en": "There'll be a price for opening it. How much?"}, "goto": "price"}, {"text": {"ko": "(함께 온 수사들에게 고갯짓한다) 저녁의 집이 왔어요. 문을 열어 주세요.", "en": "(Nod to the friars who came with you) The House of Evening is here. Open the door."}, "requires": ["act3_with_house"], "goto": "house_door"}, {"fail_reply": {"ko": "옛 이름을 들은 점등인의 손이 잠깐 멈춥니다. 그러나 등은 흔들리지 않습니다. 「그런 사람이 있었지요. 등을 켜던 사람입니다. 저는 사람을 켭니다.」 그가 등을 들어 올리자 광장의 그림자가 모두 당신들 쪽으로 눕습니다. 「앞에 계신 분부터 켜 드리지요.」", "en": "At the sound of his old name, the Lamplighter's hand pauses for a moment. But the lamp doesn't waver. \"There was such a man. He lit lamps. I light people.\" He raises the lamp, and every shadow in the square lies down toward you. \"I shall begin with whoever stands in front.\""}, "text": {"ko": "카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.", "en": "Kailen Mor. Court lamplighter. The man who lit the palace lamps every dusk. That's you, isn't it."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 20}, "success": "lamp_down", "fail": "fight"}, {"fail_reply": {"ko": "점등인이 고개를 천천히 돌려 당신들을 한 사람씩 봅니다. 「눈이라면 여기 여러 쌍이 와 계십니다. 하나를 돌려드렸다고 문이 어두워지지는 않습니다.」 그가 등을 들어 올리자 광장의 그림자가 모두 당신들 쪽으로 눕습니다. 「앞에 계신 분부터 켜 드리지요.」", "en": "The Lamplighter turns his head slowly and looks at each of you in turn. \"As for eyes, several pairs have come to me today. A door does not go dark because I have given one back.\" He raises his lamp, and every shadow in the square lies down toward you. \"I shall begin with whoever stands in front.\""}, "text": {"ko": "레오닉은 계약을 끝냈어요. 빌린 눈도 없이 그 문을 언제까지 지킬 거예요?", "en": "Leonic has ended the pact. How long can you keep that door without a borrowed eye?"}, "requires": ["leonic_pact_broken"], "check": {"ability": "cha", "skill": "persuasion", "dc": 18}, "success": "lamp_down", "fail": "fight"}, {"text": {"ko": "(정문은 두고 하수로로 간다. 그루샥이 그려 준 지도가 있다)", "en": "(Leave the gate and take the sewers. You have the map Grushak drew)"}, "requires": ["greyear_tunnel_map"], "goto": "tunnel"}, {"text": {"ko": "(꺼진 등에 적힌 번호를 읽는다. 서른에서 서른여섯까지)", "en": "(Read the numbers on the dark lamps. Thirty to thirty-six)"}, "goto": "lamps"}, {"text": {"ko": "비켜. 안 비키면 베고 지나간다.", "en": "Move. Or I'll cut my way past you."}, "goto": "fight"}]},
+    {"id": "leonic", "text": {"ko": "오드릭 바르탄: 「레오닉. 네가 저자와 맺은 계약 이야기는 들었다. 그사이에도 영지는 먹히고 있다. 이천이 사는 땅이.」 레오닉은 모자챙을 꽉 쥐고 있습니다. 레오닉: 「…압니다, 아버지. [slow]그래서 왔습니다.[/slow]」", "en": "Odric Vartan: \"Leonic. I've heard about that pact of yours with this creature. And all the while the estate is being eaten. Two thousand live on it.\" Leonic is holding tight to the brim of her hat. Leonic: \"...I know, Father. [slow]That is why I have come.[/slow]\""}, "options": [{"text": {"ko": "(오드릭에게) 열 명 이름, 직접 적었잖아요. 따님한테 보여 줘요.", "en": "(To Odric) You wrote those ten names yourself. Show your daughter."}, "goto": "names", "requires": ["odric_wrote_names"]}, {"text": {"ko": "(오드릭에게) 영지는 레오닉한테 맡기세요. 이천 명을 살릴 셈이 있대요.", "en": "(To Odric) Give the estate to Leonic. She has a sum that keeps all two thousand alive."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 16}, "success": "opened", "fail": "odric_refuses"}, {"fail_reply": {"ko": "오드릭 바르탄: 「세고 싶지 않다고 해서 셈이 틀린 것은 아니다. 내가 놓으면 저 아이가 세야 해. [slow]그 짓을 물려주란 말인가.[/slow]」 그 말에 레오닉이 한 걸음 나섭니다. 레오닉: 「송구합니다만 아버지, 셈은 제가 더 잘합니다. [b]이천 명을 다 살리는[/b] 셈을요.」 오드릭은 딸을 바라볼 뿐 대꾸하지 못합니다.", "en": "Odric Vartan: \"Not wanting to count them doesn't make the sum wrong. If I put it down, she has to pick it up. [slow]Is that what you'd have me hand on?[/slow]\" At that, Leonic takes a step forward. Leonic: \"With respect, Father, I count better than you do. I have a sum in which [b]all two thousand live.[/b]\" Odric only looks at his daughter. He has no answer for her."}, "text": {"ko": "(오드릭에게) 당신도 저 열을 더는 세고 싶지 않잖아요. 레오닉한테 넘기고, 여기서 기다려요.", "en": "(To Odric) You don't want to count those ten any more than we do. Hand it to Leonic, and wait here."}, "requires": ["odric_waits|odric_shaken"], "check": {"ability": "cha", "skill": "persuasion", "dc": 12}, "success": "opened", "fail": "odric_refuses"}, {"text": {"ko": "레오닉, 아버지가 하던 대로 해요. 이번엔 당신이 고르고요.", "en": "Do it your father's way, Leonic. Only this time, you choose."}, "requires": ["leonic_dark"], "goto": "kept"}, {"text": {"ko": "레오닉, 저 등이 당신을 묶은 불이죠. 꺼요. 당신 손으로.", "en": "Leonic, that lamp is the fire that bound you. Put it out. With your own hand."}, "goto": "lamp_out"}, {"text": {"ko": "(부녀 사이에서 물러난다)", "en": "(Step back from between father and daughter)"}, "goto": "greet"}]},
     {
       "id": "odric_refuses",
       "text": {
-        "ko": "오드릭: 「셈도 할 줄 모르는 아이에게 이천 명을 맡기라는 말인가.」 레오닉이 한 걸음 나선다. 「송구합니다만 아버지, 셈은 제가 더 잘합니다. 이천 명을 다 살리는 셈을요.」 오드릭이 대꾸할 말을 찾는다. 찾지 못한다.",
-        "en": "Odric: \"You'd have me leave two thousand to a girl who can't do sums?\" Leonic takes a step forward. \"With respect, Father, I count better than you do. I have a sum in which all two thousand live.\" Odric looks for an answer. He doesn't find one."
+        "ko": "오드릭 바르탄: 「셈도 할 줄 모르는 아이에게 이천 명을 맡기라는 말인가.」 그 말에 레오닉이 한 걸음 나섭니다. 레오닉: 「송구합니다만 아버지, 셈은 제가 더 잘합니다. [b]이천 명을 다 살리는[/b] 셈을요.」 오드릭은 대꾸할 말을 찾습니다. 하지만 찾지 못한 모양입니다.",
+        "en": "Odric Vartan: \"You'd have me leave two thousand to a girl who can't do sums?\" At that, Leonic takes a step forward. Leonic: \"With respect, Father, I count better than you do. I have a sum in which [b]all two thousand live.[/b]\" Odric looks for something to say back to her. It doesn't seem that he finds it."
       },
       "options": [
         {
-          "text": {
+          "fail_reply": {"ko": "오드릭은 딸을 보다가 고개를 젓습니다. 오드릭 바르탄: 「말로는 땅이 안 멈춘다. 그 셈이 맞는지 틀리는지 알게 될 때는, 이천이 이미 없을 거다.」 점등인이 등을 들어 올리자 광장의 그림자가 모두 당신들 쪽으로 눕습니다. 「말씀은 여기까지 듣겠습니다. 앞에 계신 분부터 켜 드리지요.」", "en": "Odric looks at his daughter, and he shakes his head. Odric Vartan: \"Words won't stop the land from going. By the time we learn whether that sum is right, there'll be no two thousand left.\" The Lamplighter raises his lamp, and every shadow in the square lies down toward you. \"I believe I have heard enough. I shall light you one at a time, beginning with whoever stands in front.\""}, "text": {
             "ko": "들으셨죠. 저게 영주의 셈이에요.",
             "en": "You heard her. That's how a lord counts."
           },
@@ -45,8 +45,8 @@
     {
       "id": "opened",
       "text": {
-        "ko": "오드릭이 사슬 열쇠를 딸에게 건넨다. 열쇠끼리 부딪쳐 소리가 난다. 「…네 땅이다. 네 셈대로 해라.」 레오닉이 모자를 벗어 아버지 손에 쥐여 준다. 「예의상이 아니라, 진심으로 드리는 말씀입니다. 들어가 계십시오, 아버지. 이건 제 일입니다.」",
-        "en": "Odric hands his daughter the keys to the chains. They rattle against each other. \"...It's your land. Count it your way.\" Leonic takes off her hat and puts it in her father's hand. \"I say this not as a courtesy, but because I mean it. Go inside, Father. This is my work now.\""
+        "ko": "오드릭이 딸에게 사슬 열쇠를 건넵니다. 손이 떨리는지 열쇠끼리 부딪쳐 소리가 납니다. 오드릭 바르탄: 「[slow]…네 땅이다.[/slow] 네 셈대로 해라.」 레오닉은 모자를 벗어 아버지 손에 쥐여 줍니다. 레오닉: 「예의상이 아니라, 진심으로 드리는 말씀입니다. 들어가 계십시오, 아버지. [b]이건 제 일입니다.[/b]」",
+        "en": "Odric hands his daughter the keys to the chains. His hand must be shaking, because you can hear them rattle. Odric Vartan: \"[slow]...It's your land.[/slow] Count it your way.\" Leonic takes off her hat and puts it in her father's hand. Leonic: \"I say this not as a courtesy, but because I mean it. Go inside, Father. [b]This is my work now.[/b]\""
       },
       "effects": [
         {
@@ -64,12 +64,12 @@
         }
       ]
     },
-    {"id": "kept", "text": {"ko": "레오닉이 모자를 고쳐 쓴다. 「아버지, 열은 적습니다. 이번에는 제가 고르겠습니다.」 오드릭의 입가가 풀린다. 「그래. 그래야 내 딸이지.」 묶인 사람 하나가 울기 시작한다. 점등인이 레오닉에게 고개를 숙인다. 레오닉의 그림자가 주인보다 먼저 답례한다.", "en": "Leonic sets her hat straight. \"Ten is too few, Father. This time I shall choose.\" Odric's mouth eases. \"Yes. That's my daughter.\" One of the people in chains begins to cry. The Lamplighter bows to Leonic. Her shadow returns the bow before she does."}, "effects": [{"type": "set_flag", "flag": "gate_open"}, {"type": "set_flag", "flag": "leonic_kept_tithe"}, {"type": "pacify"}], "end": true, "pose": "bow"},
+    {"id": "kept", "text": {"ko": "레오닉이 모자를 고쳐 씁니다. 레오닉: 「아버지, 열은 적습니다. [slow]이번에는 제가 고르겠습니다.[/slow]」 굳어 있던 오드릭의 입가가 풀립니다. 오드릭 바르탄: 「그래. 그래야 내 딸이지.」 묶인 사람 하나가 울기 시작합니다. 점등인이 레오닉에게 고개를 숙이자, 레오닉보다 레오닉의 그림자가 먼저 답례합니다.", "en": "Leonic sets her hat straight. Leonic: \"Ten is too few, Father. [slow]This time I shall choose.[/slow]\" Odric's mouth had been set hard, and now it eases. Odric Vartan: \"Yes. That's my daughter.\" One of the people in chains begins to cry. The Lamplighter bows to Leonic, and her shadow returns the bow before she does."}, "effects": [{"type": "set_flag", "flag": "gate_open"}, {"type": "set_flag", "flag": "leonic_kept_tithe"}, {"type": "pacify"}], "end": true, "pose": "bow"},
     {
       "id": "lamp_out",
       "text": {
-        "ko": "레오닉이 가장 큰 등으로 걸어가 맨손으로 불꽃을 쥔다. 「열두 살 때 켜 주신 불이죠. 이제 끄겠습니다.」 불이 꺼지고, 점등인의 몸이 반으로 흐려진다. 레오닉의 무릎이 꺾인다. 숨이 가쁘다. 「…예의상, 괜찮다고 하겠습니다.」",
-        "en": "Leonic walks to the largest lamp and closes her bare hand on the flame. \"You lit this for me when I was twelve. I am putting it out now.\" The flame dies, and the Lamplighter's body fades by half. Leonic's knees give way. Her breath comes short. \"...As a courtesy, I shall say that I am fine.\""
+        "ko": "레오닉이 가장 큰 등으로 걸어가 맨손으로 불꽃을 움켜쥡니다. 레오닉: 「열두 살 때 켜 주신 불이죠. [drop]이제 끄겠습니다.[/drop]」 불이 꺼지고, 점등인의 몸이 반쯤 흐려집니다. 그와 함께 레오닉의 무릎도 꺾입니다. 숨이 가쁜 것이 보입니다. 레오닉: 「[tremble]…예의상, 괜찮다고 하겠습니다.[/tremble]」",
+        "en": "Leonic walks up to the largest lamp and closes her bare hand around the flame. Leonic: \"You lit this for me when I was twelve. [drop]I am putting it out now.[/drop]\" The flame dies, and the Lamplighter's body fades by half. Leonic's knees give way along with it, and you can see her fighting for breath. Leonic: \"[tremble]...As a courtesy, I shall say that I am fine.[/tremble]\""
       },
       "effects": [
         {
@@ -94,8 +94,8 @@
     {
       "id": "house_door",
       "text": {
-        "ko": "수사들이 정문의 빗장을 푼다. 점등인은 말리지 않고 지켜보다 등불을 내린다. 「…저녁의 집이 여신다면, 열린 것입니다. 올라가십시오. 꼭대기에서 왕께서 기다리십니다.」",
-        "en": "The friars lift the bar. The Lamplighter watches without stopping them, then lowers his lamp. \"...If the House of Evening opens it, then it is open. Please, go up. The King is waiting at the top.\""
+        "ko": "수사들이 정문의 빗장을 풉니다. 점등인은 말리지 않고 지켜보다가 들고 있던 등불을 내립니다. 「…저녁의 집이 여신다면, 열린 것입니다. 올라가십시오. 꼭대기에서 왕께서 기다리십니다.」",
+        "en": "The friars lift the bar from the gate. The Lamplighter watches them and does nothing to stop it, and then he lowers his lamp. \"...If the House of Evening opens it, then it is open. Please, go up. The King is waiting at the top.\""
       },
       "effects": [
         {
@@ -111,8 +111,8 @@
     {
       "id": "lamp_down",
       "text": {
-        "ko": "점등인의 손에서 등이 흔들린다. 「…해 질 녘마다. 예, 그랬지요. 궁의 등은 서른여덟, 아니요, 서른일곱 개였습니다. 마지막 해넘이 날 서른여섯 개를 켰는데—」 등을 바닥에 내려놓는다. 「하나를 못 켰습니다. 해가 지지 않아서요.」 그가 옆으로 비켜선다.",
-        "en": "The lamp wavers in the Lamplighter's hand. \"...Every dusk. Yes, so I did. The palace had thirty-eight lamps. No. Thirty-seven. On the day of the last sunset I had lit thirty-six, and...\" He sets the lamp on the ground. \"There is one I never lit. The sun did not set.\" He steps aside."
+        "ko": "점등인의 손에서 등이 흔들립니다. 「…해 질 녘마다. 예, 그랬지요. 궁의 등은 서른여덟, 아니요, 서른일곱 개였습니다. 마지막 해넘이 날 서른여섯 개를 켰는데— 하나를 못 켰습니다. 해가 지지 않아서요.」 그는 15년 동안 들고 있던 등을 바닥에 내려놓고, 옆으로 비켜섭니다.",
+        "en": "The lamp wavers in the Lamplighter's hand. \"...Every dusk. Yes, so I did. The palace had thirty-eight lamps. No. Thirty-seven. On the day of the last sunset I had lit thirty-six, and... There is one I never lit. The sun did not set.\" He sets the lamp he's carried for fifteen years down on the ground, and he steps aside for you."
       },
       "effects": [
         {
@@ -136,16 +136,16 @@
     {
       "id": "tunnel",
       "text": {
-        "ko": "그루샥이 그려 준 지도를 편다. 광장 남쪽 물 관리청, 그 지하에서 탑 아래까지 굵은 선이 이어진다. 버섯 그림 옆에 '이쪽, 먹지 마'라고 적혀 있다.",
-        "en": "You unfold the map Grushak drew. South of the square, beneath the Water Office, a thick line runs all the way under the tower. Beside a drawing of a mushroom: 'This way. Don't eat.'"
+        "ko": "당신은 그루샥이 그려 준 지도를 폅니다. 광장 남쪽 물 관리청의 지하에서 탑 아래까지 굵은 선이 이어져 있습니다. 버섯을 그려 놓은 옆에는 '이쪽, 먹지 마'라고 적혀 있습니다.",
+        "en": "You unfold the map Grushak drew for you. A thick line runs from the cellars of the Water Office, south of the square, all the way to the foot of the tower. There's a drawing of a mushroom, and next to it are the words 'This way. Don't eat.'"
       },
       "end": true
     },
     {
       "id": "fight",
       "text": {
-        "ko": "점등인이 등을 들어 올린다. 광장의 그림자가 모두 이쪽으로 눕는다. 「말씀은 여기까지 듣겠습니다. 앞에 계신 분부터 켜 드리지요.」",
-        "en": "The Lamplighter raises his lamp. Every shadow in the square lies down toward you. \"I believe I have heard enough. I shall light you one at a time, beginning with whoever stands in front.\""
+        "ko": "점등인이 등을 들어 올립니다. 그러자 광장의 그림자가 모두 당신들 쪽으로 눕습니다. 「말씀은 여기까지 듣겠습니다. 앞에 계신 분부터 켜 드리지요.」",
+        "en": "The Lamplighter raises his lamp, and every shadow in the square lies down toward you. \"I believe I have heard enough. I shall light you one at a time, beginning with whoever stands in front.\""
       },
       "effects": [
         {
@@ -157,7 +157,7 @@
     {
       "id": "not_yet",
       "text": {
-        "ko": "점등인이 등불을 조금 낮춘다. 「다녀오십시오. 문은 여기 있습니다. 종도 하룻밤은 참아 주겠지요. …마지막 밤은 길게 보내시기를 권합니다. 짧게 보낸 분들이 제게 그 이야기를 많이 하셨습니다.」",
+        "ko": "점등인이 등불을 조금 낮춥니다. 「다녀오십시오. 문은 여기 있습니다. 종도 하룻밤은 참아 주겠지요. …마지막 밤은 길게 보내시기를 권합니다. 짧게 보낸 분들이 제게 그 이야기를 많이 하셨습니다.」",
         "en": "The Lamplighter lowers his lantern a little. \"Go, then. The gate will be here. I expect the bell can hold its breath for one night. ...I would recommend making the last one long. Those who kept it short have spoken to me of it a good deal.\""
       },
       "end": true
@@ -165,8 +165,8 @@
     {
       "id": "lamps",
       "text": {
-        "ko": "점등인의 눈이 당신을 따라 꺼진 등으로 간다. 등을 들지 않은 손이 심지를 돋우는 시늉을 한다. 「…손대지 마십시오. 순서가 있습니다. 해가 지면, 서른부터. 해가 지면.」",
-        "en": "The Lamplighter's gaze follows yours to the dark lamps. His free hand makes the motion of trimming a wick. \"...Please do not touch them. There is an order. When the sun sets, from thirty. When the sun sets.\""
+        "ko": "점등인의 눈이 당신을 따라 꺼진 등으로 옮겨 갑니다. 등을 들지 않은 손이 저도 모르게 심지를 돋우는 시늉을 합니다. 「…손대지 마십시오. 순서가 있습니다. 해가 지면, 서른부터. 해가 지면.」",
+        "en": "The Lamplighter's eyes follow yours to the dark lamps. His free hand moves as if it were trimming a wick, and he doesn't seem to know it's doing so. \"...Please do not touch them. There is an order. When the sun sets, from thirty. When the sun sets.\""
       },
       "options": [
         {
@@ -181,15 +181,15 @@
     {
       "id": "settled",
       "text": {
-        "ko": "점등인이 비켜선 채 꺼진 등을 보고 있다. 「…문은 열려 있습니다.」",
-        "en": "The Lamplighter stands aside, watching the dark lamps. \"...The gate is open.\""
+        "ko": "점등인은 옆으로 비켜선 채 꺼진 등들을 바라보고 있습니다. 「…문은 열려 있습니다.」",
+        "en": "The Lamplighter has stepped aside, and he's standing there looking at the dark lamps. \"...The gate is open.\""
       },
       "end": true
     },
-  {"id": "price", "text": {"ko": "「하룻밤입니다.」 값부터 말한다. 「아껴 두신 쉼을 제게 주십시오. 짧은 쉼은 지금 전부, 다음 긴 밤은 반만. 그러면 싸우지 않고 문을 열어 드립니다. 위에서 후회하시겠지만, 그건 문값에 들어 있지 않습니다.」", "en": "\"One night.\" He names the price first. \"Give me the rest you have been saving. All of the short ones now, and half of your next long night. Then I open the gate, and there need be no fight. You will be sorry for it at the top, but that is not included in the price.\""}, "options": [{"text": {"ko": "(하룻밤을 내준다) 어차피 잠도 안 올 거예요.", "en": "(Give him the night) We weren't going to sleep anyway."}, "goto": "night_paid"}, {"text": {"ko": "잠은 못 줘요. 위에서 쓸 거라서요.", "en": "Not our rest. We'll need it up there."}, "goto": "greet"}]},
-  {"id": "night_paid", "text": {"ko": "하품이 나온다. 네 사람 모두, 한꺼번에. 등불이 조금 밝아진다. 「…열다섯 해 만에 졸리는군요. 올라가십시오. 눈은 감지 마시고요.」", "en": "A yawn takes you. All of you at once. The lamp burns a little brighter. \"…Fifteen years, and I am sleepy. Please, go up. And do not shut your eyes.\""}, "effects": [{"type": "set_flag", "flag": "gate_open"}, {"type": "set_flag", "flag": "gate_night_paid"}, {"type": "brand", "op": "owe_rest"}, {"type": "pacify"}], "end": true},
-  {"id": "names", "text": {"ko": "오드릭이 종이를 꺼낸다. 앞면은 헌납, 뒷면은 이름 열 개. 레오닉에게 뒷면이 보이게 내민다. 「이쪽이 앞이다. 네 어머니 셈으로는.」 레오닉이 열 줄을 다 읽도록 광장에서 말소리가 나지 않는다.", "en": "Odric takes out the page. Tithe on the front, ten names on the back. He holds it out to Leonic with the names up. \"This is the front. By your mother's reckoning.\" No one in the square says a word until Leonic has read all ten lines."}, "options": [{"text": {"ko": "(묶인 사람들을 본다. 이제 이름을 안다)", "en": "(Look at the people in chains. You know their names now)"}, "goto": "opened"}]},
-  {"id": "names_alone", "text": {"ko": "수사들이 사슬을 당기자 오드릭이 그 앞을 막아선다. 「읽어 줄까.」 열 이름을 소리 내어 읽고, 하나마다 고리 하나를 연다. 수사가 손을 뻗다가 다음 이름이 들리자 거둔다. 「…셈이 끝났다. 영이다.」", "en": "The friars pull at the chain, and Odric steps in front of it. \"Shall I read them to you?\" He reads ten names aloud, and opens a shackle for each. One of the friars reaches out, hears the next name, and draws the hand back. \"...The sum's done. It's zero.\""}, "effects": [{"type": "set_flag", "flag": "odric_freed_ten"}, {"type": "xp", "add": 600}], "options": [{"text": {"ko": "(빈 사슬을 넘어 점등인 앞에 선다)", "en": "(Step over the empty chain and face the Lamplighter)"}, "goto": "greet"}]}
+  {"id": "price", "text": {"ko": "점등인은 인사도 없이 값부터 말합니다. 「하룻밤입니다. 아껴 두신 쉼을 제게 주십시오. 짧은 쉼은 지금 전부, 다음 긴 밤은 반만. 그러면 싸우지 않고 문을 열어 드립니다. 위에서 후회하시겠지만, 그건 문값에 들어 있지 않습니다.」", "en": "The Lamplighter wastes no time on courtesies and names his price. \"One night. Give me the rest you have been saving. All of the short ones now, and half of your next long night. Then I open the gate, and there need be no fight. You will be sorry for it at the top, but that is not included in the price.\""}, "options": [{"text": {"ko": "(하룻밤을 내준다) 어차피 잠도 안 올 거예요.", "en": "(Give him the night) We weren't going to sleep anyway."}, "goto": "night_paid"}, {"text": {"ko": "잠은 못 줘요. 위에서 쓸 거라서요.", "en": "Not our rest. We'll need it up there."}, "goto": "greet"}]},
+  {"id": "night_paid", "text": {"ko": "갑자기 하품이 나옵니다. 당신만이 아니라 일행 모두가 한꺼번에 하품을 합니다. 점등인의 등불이 그만큼 밝아집니다. 「…열다섯 해 만에 졸리는군요. 올라가십시오. 눈은 감지 마시고요.」", "en": "All at once you yawn. It isn't only you, either: the whole party is yawning at the same moment. The Lamplighter's lamp burns a little brighter for it. \"…Fifteen years, and I am sleepy. Please, go up. And do not shut your eyes.\""}, "effects": [{"type": "set_flag", "flag": "gate_open"}, {"type": "set_flag", "flag": "gate_night_paid"}, {"type": "brand", "op": "owe_rest"}, {"type": "pacify"}], "end": true},
+  {"id": "names", "text": {"ko": "오드릭이 종이를 꺼냅니다. 앞면에는 헌납이, 뒷면에는 이름 열 개가 적혀 있습니다. 그는 레오닉에게 뒷면이 보이게 내밉니다. 오드릭 바르탄: 「[slow]이쪽이 앞이다.[/slow] 네 어머니 셈으로는.」 레오닉이 열 줄을 다 읽을 때까지 광장에서 입을 여는 사람이 없습니다.", "en": "Odric takes out the page. The tithe is written on the front, and on the back there are ten names. He holds it out to Leonic with the names facing up. Odric Vartan: \"[slow]This is the front.[/slow] By your mother's reckoning.\" Until Leonic has read all ten lines, no one in the square opens their mouth."}, "options": [{"text": {"ko": "(묶인 사람들을 본다. 이제 이름을 안다)", "en": "(Look at the people in chains. You know their names now)"}, "goto": "opened"}]},
+  {"id": "names_alone", "text": {"ko": "수사들이 사슬을 당기자 오드릭이 그 앞을 막아섭니다. 오드릭 바르탄: 「읽어 줄까.」 그는 열 사람의 이름을 소리 내어 읽으면서, 이름 하나마다 고리 하나를 풉니다. 말리려고 손을 뻗던 수사도 다음 이름이 들리자 손을 거둡니다. 오드릭 바르탄: 「…셈이 끝났다. [drop]영이다.[/drop]」", "en": "The friars pull at the chain, and Odric steps in front of it. Odric Vartan: \"Shall I read them to you?\" He reads all ten names aloud, and for every name he opens one shackle. One of the friars reaches out to stop him, hears the next name, and takes the hand back. Odric Vartan: \"...The sum's done. [drop]It's zero.[/drop]\""}, "effects": [{"type": "set_flag", "flag": "odric_freed_ten"}, {"type": "xp", "add": 600}], "options": [{"text": {"ko": "(빈 사슬을 넘어 점등인 앞에 선다)", "en": "(Step over the empty chain and face the Lamplighter)"}, "goto": "greet"}]}
   ],
   "on_enter": {
     "map": "calledan",

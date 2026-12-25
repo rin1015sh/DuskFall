@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이렌이 불 앞에 두 손을 펴고 있다. 「앉으세요. 이쪽이 연기가 덜 와요.」",
-        "en": "Iren holds both hands open to the fire. \"Please, sit. There's less smoke on this side.\""
+        "ko": "이렌이 두 손을 펴서 불을 쬐고 있다가, 당신을 보고 옆자리를 내줍니다. 「앉으세요. 이쪽이 연기가 덜 와요.」",
+        "en": "Iren is warming his open hands at the fire. When he sees you, he makes room beside him. \"Please, sit. There's less smoke on this side.\""
       },
       "options": [
         {
@@ -84,8 +84,8 @@
     {
       "id": "turned",
       "text": {
-        "ko": "「괜찮아요. …오늘은 숨을 안 멈추려고요. 멈추면, 세게 될까 봐. 남은 숨을.」 이렌이 웃는다. 「웃기죠. 평생 시간이 멈추길 바랐는데, 이제 하나 쉴 때마다 하나 줄어요.」",
-        "en": "\"I'm all right. ...I'm not going to hold my breath tonight. If I hold it, I'll start counting. The breaths I have left.\" Iren smiles. \"Funny, isn't it. All my life I wanted time to stop, and now every breath is one fewer.\""
+        "ko": "이렌은 웃으면서 이야기하는데, 말 사이마다 일부러 숨을 쉬는 것이 보입니다. 「괜찮아요. …오늘은 숨을 안 멈추려고요. 멈추면, 세게 될까 봐. [whisper]남은 숨을.[/whisper] 웃기죠. 평생 시간이 멈추길 바랐는데, 이제 하나 쉴 때마다 하나 줄어요.」",
+        "en": "Iren smiles as he talks, but you can see him taking care to breathe between the words. \"I'm all right. ...I'm not going to hold my breath tonight. If I hold it, I'll start counting. [whisper]The breaths I have left.[/whisper] Funny, isn't it. All my life I wanted time to stop, and now every breath is one fewer.\""
       },
       "options": [
         {
@@ -116,8 +116,8 @@
     {
       "id": "faith",
       "text": {
-        "ko": "「원장님이 그러셨어요. 다 돌려받는다고. 이분들도, 저도—」 말 가운데서 숨이 멎는다. 장작 하나가 무너지고서야 돌아온다. 「…놀라셨죠. 요즘 조금, 길어져요.」",
-        "en": "\"The Abbess said so. We get it all back. These people, and me, and —\" His breath stops in the middle of the word. It comes back only when a log has collapsed in the fire. \"...I startled you. They've been getting a little longer.\""
+        "ko": "「원장님이 그러셨어요. 다 돌려받는다고. 이분들도, [fade]저도—[/fade]」 말을 하던 도중에 이렌의 숨이 뚝 멎습니다. 당신이 기다리는 동안 장작 하나가 무너지고, 그제야 숨이 돌아옵니다. 「…놀라셨죠. 요즘 조금, 길어져요.」",
+        "en": "\"The Abbess said so. We get it all back. These people, [fade]and me, and —[/fade]\" In the middle of the sentence, Iren's breath simply stops. You wait. A log collapses in the fire, and only then does he breathe again. \"...I startled you. They've been getting a little longer.\""
       },
       "options": [
         {
@@ -132,8 +132,8 @@
     {
       "id": "bargain",
       "text": {
-        "ko": "「첫 번째로요.」 불빛에 댄 손끝이 조금 비친다. 「그 말, 좋네요. 저는 첫 번째였던 적이 없어서요. 원정대에서도… 마지막까지 남았을 뿐이에요.」",
-        "en": "\"First.\" His fingertips, held to the light, show it through a little. \"I like that word. I've never been first. Even in the expedition, I was only... the last one left.\""
+        "ko": "이렌이 불빛에 손을 대고 있는데, 손끝으로 빛이 조금 비쳐 나옵니다. 「첫 번째로요. 그 말, 좋네요. 저는 첫 번째였던 적이 없어서요. 원정대에서도… 마지막까지 남았을 뿐이에요.」",
+        "en": "Iren holds his hand to the firelight, and a little of it shows through his fingertips. \"First. I like that word. I've never been first. Even in the expedition, I was only... the last one left.\""
       },
       "options": [
         {

@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "칼레단 성문. 큰 해넘이제의 꽃 장식이 15년째 시들지 않고 걸려 있다. 문 너머에서 종소리의 여운이 끊이지 않는다. 들어가면 저녁 들판으로 돌아올 수 없다. 깨우지 못한 사람도, 묻지 못한 질문도 이쪽에 남는다. 종은 기다려 주지 않는다.",
-        "en": "The gates of Calledan. Garlands from the Great Sunset rite have hung here fifteen years without wilting. Beyond them the echo of a bell goes on and on. Go in, and there's no coming back to the evening fields. Those not woken, questions not asked: they stay on this side. The bell won't wait."
+        "ko": "칼레단 성문 앞입니다. 큰 해넘이제 때 걸어 둔 꽃 장식이 15년이 지났는데도 시들지 않았습니다. 문 너머에서는 종소리의 여운이 끊이지 않고 들려옵니다. [b]들어가면 저녁 들판으로 돌아올 수 없습니다.[/b] 깨우지 못한 사람도, 묻지 못한 질문도 이쪽에 남습니다. [gold]종은 기다려 주지 않습니다.[/gold]",
+        "en": "You're standing before the gates of Calledan. The garlands were hung here for the Great Sunset rite, and after fifteen years they still haven't wilted. From beyond the gates comes the echo of a bell that never quite dies away. [b]Once you go in, you cannot come back to the evening fields.[/b] Anyone you haven't woken, any question you haven't asked, stays on this side. [gold]The bell won't wait for you.[/gold]"
       },
       "options": [
         {
@@ -57,8 +57,8 @@
     {
       "id": "cross",
       "text": {
-        "ko": "몇 걸음 만에 등 뒤가 조용해진다. 돌아보니 문은 벌써 닫혀 있다. 거리 가득 사람이 서 있는데 돌바닥에 울리는 것은 당신들 발소리뿐이다. 갓 구운 빵 냄새가 난다. 빵집 주인은 쟁반을 든 채 굳어 있다.",
-        "en": "A few steps, and it goes quiet at your backs. When you look round, the gate is already shut. The street is full of people, and the only footsteps on the stone are yours. There's a smell of bread just out of the oven. The baker stands frozen, tray in hand."
+        "ko": "몇 걸음 만에 등 뒤가 조용해집니다. 돌아보니 문은 벌써 닫혀 있습니다. 거리에 사람이 가득한데, 돌바닥에 울리는 것은 당신들 발소리뿐입니다. 갓 구운 빵 냄새가 나서 보니, 빵집 주인이 쟁반을 든 채로 굳어 있습니다.",
+        "en": "A few steps in, it goes quiet behind you. You look round, and the gate is already shut. The street is full of people, and yet the only footsteps ringing on the stone are your own. You smell bread fresh from the oven, and there's the baker, frozen with the tray still in his hands."
       },
       "effects": [
         {
@@ -76,16 +76,16 @@
     {
       "id": "shut",
       "text": {
-        "ko": "두 짝 문은 꿈쩍도 하지 않는다. 틈으로 호박빛만 새어 나온다. 아직 열릴 때가 아니다. 저녁 들판에 남은 일을 마저 볼 시간은 있다. 왕도 끝 언덕에 등불 하나가 켜져 있다.",
-        "en": "The great doors don't budge. Only amber light seeps through the crack. It isn't time for them to open. There is still time for what remains in the evening fields. On the hill where the royal road ends, a single lamp is lit."
+        "ko": "힘껏 밀어 보지만 두 짝 문은 꿈쩍도 하지 않습니다. 문틈으로 호박빛만 새어 나옵니다. 아직 열릴 때가 아닌 모양입니다. 그래도 저녁 들판에 남은 일을 마저 볼 시간은 있습니다. 그리고 왕도 끝 언덕에 등불 하나가 켜져 있는 것이 보입니다.",
+        "en": "You push as hard as you can, and the great doors don't budge. Only amber light comes through the crack between them. It doesn't seem to be time for them to open yet. You do still have time to see to whatever is left in the evening fields. And on the hill where the royal road ends, you can see a single lamp burning."
       },
       "end": true
     },
     {
       "id": "wait",
       "text": {
-        "ko": "종소리의 여운이 조금 더 길어진다. 왕도 끝 언덕, 꺼진 가로등 줄에서 마지막 하나만 아직 켜져 있다. 그 아래 누군가 서 있다.",
-        "en": "The bell's echo lengthens a little. On the hill where the royal road ends, one last lamp still burns in the dead row. Someone is standing beneath it."
+        "ko": "종소리의 여운이 조금 더 길어집니다. 왕도 끝 언덕에는 꺼진 가로등이 줄지어 있는데, 마지막 하나만 아직 켜져 있습니다. 그 아래에 누군가 서 있습니다.",
+        "en": "The echo of the bell draws out a little longer. On the hill where the royal road ends there's a row of dead streetlamps, and only the last of them is still lit. Someone is standing underneath it."
       },
       "end": true
     }

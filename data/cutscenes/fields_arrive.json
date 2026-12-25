@@ -4,11 +4,11 @@
  "map": "amber_fields",
  "on": {"arrive": true},
  "steps": [
-  {"cam": [8, 71], "zoom": 1.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.6, "sfx": "far_bell", "text": {"ko": "벽을 지나는 동안에는 온갖 소리가 났다. 바람, 종, 누가 부르는 소리.", "en": "Inside the wall there was every kind of sound. Wind. Bells. Someone calling."}},
+  {"cam": [8, 71], "zoom": 1.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.6, "sfx": "far_bell", "text": {"ko": "벽을 지나는 동안에는 온갖 소리가 들렸습니다. 바람 소리, 종소리, 누가 당신을 부르는 듯한 소리까지.", "en": "While you were inside the wall, you could hear every kind of sound. There was wind, there were bells, there was even a voice that seemed to be calling you."}},
   {"fade": 0, "fade_sec": 0.5, "hush": true, "cam": [9, 71], "zoom": 1.5, "sec": 1.2, "wait": 1.8, "light": {"exposure": 1.1, "tint": [1.2, 1.0, 0.74]}, "light_sec": 0.1},
-  {"cam": [32, 72], "zoom": 0.5, "sec": 4.2, "wait": 0.8, "text": {"ko": "그리고 뚝 끊겼다.", "en": "Then it stopped."}},
+  {"cam": [32, 72], "zoom": 0.5, "sec": 4.2, "wait": 0.8, "text": {"ko": "그 소리가 전부, [drop]뚝 끊겼습니다.[/drop]", "en": "Then all of it [drop]stopped dead.[/drop]"}},
   {"cam": [60, 60], "zoom": 0.5, "sec": 4.6, "title": {"ko": "호박 평원", "en": "The Amber Fields"}, "sub": {"ko": "바람이 멈춘 자리에 파도가 섰다", "en": "Where the Wind Stopped, the Waves Stand"}},
-  {"cam": [111, 46], "zoom": 0.5, "sec": 5.0, "text": {"ko": "떨어진 해가 아직 타고 있다. 십오 년째.", "en": "The sun that fell is still burning. Fifteen years on."}},
+  {"cam": [111, 46], "zoom": 0.5, "sec": 5.0, "text": {"ko": "그날 떨어진 [gold]해[/gold]가 저기서 아직 타고 있습니다. 벌써 십오 년째입니다.", "en": "The [gold]sun[/gold] that fell that day is still burning over there. It has been fifteen years now."}},
   {"cam": "party", "zoom": 1.0, "cut": true, "fade": 0, "hush": false}
  ],
  "source": "original"

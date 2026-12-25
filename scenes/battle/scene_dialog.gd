@@ -19,11 +19,11 @@ const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
-const TalkText := preload("res://scenes/ui/talk_text.gd")
 
 var s: BattleScene
 var pick_win: Control  # 소매치기 창
 var reveal_win: Control  # 귀한 물건 창
+var pages: Node  # 글 넘기기(dialog_pages.gd)
 
 
 func _init(scene: BattleScene) -> void:
@@ -88,10 +88,18 @@ func _show_dialogue() -> void:
 	_draw_speakers()
 	plate("%s:%s" % [s.dlg.data["id"], s.dlg.node().get("id", "")])
 	_gesture()
-	s.dlg_text.clear()
-	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]), TalkText.bb(UiText.name_of(s.dlg.text()))])
-	for l: Dictionary in s.dlg.extra_lines:
-		s.dlg_text.append_text("%s\n" % TalkText.insight(str(l.get("skill", "")), UiText.name_of(l)))
+	for ch in s.dlg_options.get_children():
+		ch.queue_free()
+	s.dlg_me.get_parent().visible = false
+	pages.start(s.dlg, who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]))
+	_fit_options.call_deferred()
+
+
+## 글을 다 읽었다(dialog_pages.opened): 말하는 사람과 선택지를 연다
+func _draw_options() -> void:
+	if s.dlg == null:
+		return
+	s.dlg_me.get_parent().visible = not s.dlg.finished
 	for ch in s.dlg_options.get_children():
 		ch.queue_free()
 	if s.dlg.finished:

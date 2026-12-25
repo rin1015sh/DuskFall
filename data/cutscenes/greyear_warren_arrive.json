@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "굴 어귀에 작은 발자국이 수백 개. 모두 나가는 쪽이다.",
-    "en": "Hundreds of small footprints at the mouth of the burrow. All of them leaving."
+    "ko": "굴 어귀에 작은 발자국이 수백 개나 찍혀 있습니다. 그런데 모두 나가는 쪽뿐입니다.",
+    "en": "There are hundreds of small footprints at the mouth of the burrow. Every one of them is heading out."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "숲 바닥의 버섯이 천천히 부풀었다가 꺼진다. 모두 같은 박자로.",
-    "en": "The mushrooms on the forest floor swell, slowly, and sink. All of them in time."
+    "ko": "숲 바닥의 버섯들이 천천히 부풀었다가 꺼집니다. [wave]모두 같은 박자로[/wave] 숨을 쉬는 것 같습니다.",
+    "en": "The mushrooms on the forest floor slowly swell and sink. They seem to be breathing, [wave]all of them in time.[/wave]"
    }
   },
   {

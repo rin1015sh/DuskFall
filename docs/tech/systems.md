@@ -211,7 +211,9 @@
 - **출처 점검** `python3 tools/item_sources.py`: 마법 물품이 어디서 나오는지, 출처 없는 것·unique 표시 빠진 것. 전투 시뮬 `sim_battle.gd --brand=<힘,…>`은 낙인의 힘을 준 파티.
 - **덧붙이기 도구** `tools/story/patch.py` + `tools/story/patches/*.py`: 생성기가 만든 대화·맵에 더할 것은 모두 여기에 쓴다(여러 번 돌려도 같다). 맵을 다시 구웠으면 이것을 다시 돌린다(끝에서 `map_text.py`까지 돈다).
 - **글의 원본(2026-12-25부터)**: 대화·일지는 `data/`의 JSON이 원본이다. `content.py`·`os_data.py`·`talk_lines.py`는 이미 있는 대화를 덮어쓰지 않는다. 조사 성공·실패 글만은 맵을 다시 구우면 사라지므로 `tools/story/map_text.json`이 원본이고 `map_text.py`가 맵에 얹는다(`--check`).
-- **글 고치는 도구** `tools/story/revise.py`: `--dump <대화>`로 읽고, `{대화: {"노드"·"노드#선택지"·"노드~says"·"노드@덧붙는 줄"·"after*번째": [ko, en]}}`로 고친다. 글자만 바뀌고 구조와 줄 모양은 그대로다. 점검 `tools/story/check_voice.py`(표기·말높이·똑같은 글·긴 글, `--stats`), 시험 tests/test_story_text.gd.
+- **글 고치는 도구** `tools/story/revise.py`: `--dump <대화>`로 읽고, `{대화: {"노드"·"노드#선택지"·"노드~says"·"노드@덧붙는 줄"·"after*번째": [ko, en]}}`로 고친다. 글자만 바뀌고 구조와 줄 모양은 그대로다(`노드#선택지>`·`노드#선택지!`는 아래 대답을 새로 끼운다). `"data/….json"` 키면 컷신·에필로그·몬스터 등의 글도 JSON 경로로 고친다.
+- **고른 말에 대한 대답(2026-12-25)**: 선택지의 `reply`(goto·성공)·`fail_reply`(판정 실패)가 있으면 도착한 노드의 글 대신 그것을 보여 준다(`Dialogue.answer`). 노드의 효과·선택지는 그대로다. 여러 선택지가 한 노드로 모일 때 쓴다.
+- 글 점검: `tools/story/check_voice.py`(표기·말높이·똑같은 글·긴 글, `--stats`), 시험 tests/test_story_text.gd.
 - **낙인** `brand.gd`(힘·물듦·거래, 데이터 brand_powers.json) · **이름의 책** `names_book.gd`(+ name_lines.json) · **따라가는 퀘스트** `quest_track.gd`.
 - **동료** 잡담 `banter.gd` + banters.json(화면은 on_gossip → town_life.gd) · 약속 `vows.gd` + vows.json(turn_manager가 전투 시작에 부른다) · 갈등은 대화 데이터 `companion_talk`(w9_clash.py의 `clash()` 하나로 한 쌍). 대화 노드 `says`(조건이 맞는 첫 글을 text 대신), 조건 `most:<동료>_<표식>`. 깃발 `wait_*`는 긴 휴식에 지워진다.
 - **연금술** `alchemy.gd` + recipes.json(id = 만들어지는 아이템), 창은 `scenes/ui/craft_window.gd`(소지품 창 [재료 섞기], 캡처 `--sheet=1 --craft=1`).

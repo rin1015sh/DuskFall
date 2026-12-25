@@ -673,10 +673,10 @@
         "ko": "고지 사수 자리",
         "en": "Archer's Perch"
       },
-      "fail": {"text": {"ko": "절벽 위에 누가 있던 자리 같은데 해가 눈에 들어 자세히 보이지 않는다. 저기서는 이쪽이 잘 보이겠다.", "en": "Someone may have been up on that cliff, but the sun is in your eyes. From up there, this path would be easy to see."}}, "success": {
+      "fail": {"text": {"ko": "절벽 위에 누가 있던 자리 같은데, 해가 눈에 들어 자세히 보이지 않습니다. 저기서는 이쪽이 훤히 내려다보일 겁니다.", "en": "Someone may have been up on that cliff, but the sun is in your eyes and you can't be sure. From up there, they'd have a fine view of you."}}, "success": {
         "text": {
-          "ko": "절벽 위 화살 통 자국과 발자국. 고지에서 쏘면 맞히기 쉽다 — 비탈로 돌아 오르거나 동쪽 사다리로 붙어라.",
-          "en": "Quiver marks and footprints up on the cliff. Shots from up there land easier — go round by the slope or climb the east ladder."
+          "ko": "절벽 위 바닥에 화살 통을 세워 둔 자국과 발자국이 남아 있습니다. 저 높이에서 쏘면 아래를 맞히기가 훨씬 쉬울 겁니다. 비탈로 돌아 오르거나 동쪽 사다리를 타면 저기까지 붙을 수 있겠습니다.",
+          "en": "Someone stood a quiver up on that cliff and left footprints all around it. Shooting down from there would be a good deal easier than shooting up. You could get to them by going round the slope, or by climbing the east ladder."
         }
       }
     }

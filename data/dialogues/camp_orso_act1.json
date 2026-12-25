@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "오르소가 류트 줄을 고른다. 한 줄이 늘 반음 낮다. 「자, 손님! 앉는 건 공짜, 듣는 건 외상, 박수는 선불.」",
-        "en": "Orso tunes his lute. One string is always a half-step flat. \"Step up, customer! Sitting's free, listening's on credit, applause is payable in advance.\""
+        "ko": "오르소가 류트 줄을 고르고 있는데, 한 줄은 아무리 고쳐도 늘 반음이 낮습니다. 당신을 보자 얼굴부터 무대에 올라갑니다. 「[shout]자, 손님![/shout] 앉는 건 공짜, 듣는 건 외상, 박수는 선불.」",
+        "en": "Orso is tuning his lute, though one string always comes out a half-step flat. The moment he sees you, his face is on stage. \"[shout]Step up, customer![/shout] Sitting's free, listening's on credit, applause is payable in advance.\""
       },
       "options": [
         {
@@ -77,8 +77,8 @@
     {
       "id": "origin",
       "text": {
-        "ko": "「칼레단! 큰 해넘이제 날 아침에 엄마랑 대판 싸우고 나왔지. 엄마는 나를 올루네 성가대에 세우고 싶었고, 나는 술집 탁자에 서고 싶었거든. 그날 저녁에 해가 멈췄어.」 줄을 고르던 손이 멎는다. 「그 거리 어디에 서 있을 거야, 꽃 들고. 매년 '수집'하면서 조금씩 그쪽으로 가는데, 15년째 도착을 못 했네.」",
-        "en": "\"Calledan! Walked out on the morning of the Great Sunset after a blazing row with my mother. She wanted me standing in Olune's choir, I wanted to be standing on a tavern table. That evening the sun stopped.\" His hand goes still on the strings. \"She'll be somewhere on that street, holding a flower. Every year I 'collect' my way a bit closer. Fifteen years, and I still haven't arrived.\""
+        "ko": "「칼레단! 큰 해넘이제 날 아침에 엄마랑 대판 싸우고 나왔지. 엄마는 나를 올루네 성가대에 세우고 싶었고, 나는 술집 탁자에 서고 싶었거든. [gold]그날 저녁에 해가 멈췄어.[/gold]」 신나게 떠들며 줄을 고르던 손이 거기서 멎습니다. 「그 거리 어디에 서 있을 거야, 꽃 들고. 매년 '수집'하면서 조금씩 그쪽으로 가는데, [fade]15년째 도착을 못 했네.[/fade]」",
+        "en": "\"Calledan! Walked out on the morning of the Great Sunset after a blazing row with my mother. She wanted me standing in Olune's choir, I wanted to be standing on a tavern table. [gold]That evening the sun stopped.[/gold]\" He has been tuning away merrily as he talked, and that's where his hand goes still. \"She'll be somewhere on that street, holding a flower. Every year I 'collect' my way a bit closer. [fade]Fifteen years, and I still haven't arrived.[/fade]\""
       },
       "effects": [
         {
@@ -99,8 +99,8 @@
     {
       "id": "trade",
       "text": {
-        "ko": "「죽은 게 아니라 멈춘 거고, 멈춘 손님은 반지를 안 껴. 양쪽 다 손해 없는 거래지!」 두 팔을 벌리고 박수를 기다린다. 「…백 번쯤 한 대사인데 객석이 늘 이래. 하긴, 내 귀에도 별로야.」",
-        "en": "\"They're not dead, they're stopped, and a stopped customer has no use for rings. A deal where nobody loses!\" He spreads his arms and waits for the applause. \"...I've done that line a hundred times and the house is always like this. Can't blame them. I don't buy it either.\""
+        "ko": "「죽은 게 아니라 멈춘 거고, 멈춘 손님은 반지를 안 껴. 양쪽 다 손해 없는 거래지!」 오르소가 두 팔을 활짝 벌리고 박수를 기다립니다. 물론 박수는 나오지 않습니다. 「…백 번쯤 한 대사인데 객석이 늘 이래. 하긴, 내 귀에도 별로야.」",
+        "en": "\"They're not dead, they're stopped, and a stopped customer has no use for rings. A deal where nobody loses!\" Orso throws his arms wide and waits for the applause. There isn't any, of course. \"...I've done that line a hundred times and the house is always like this. Can't blame them. I don't buy it either.\""
       },
       "options": [
         {
@@ -115,8 +115,8 @@
     {
       "id": "bruna",
       "text": {
-        "ko": "브루나: 「그 손으로 무덤 파 본 적은 있어요?」 오르소: 「무덤엔 손님이 없어. 다들 서 있잖아.」 브루나: 「그게 더 나쁜 거잖아요, 이런 염— 아니, 됐어요.」",
-        "en": "Bruna: \"Ever dug a grave with those hands?\" Orso: \"No customers in graves. They're all standing up.\" Bruna: \"That's worse, you piece of sh— no. Never mind.\""
+        "ko": "브루나가 아까부터 오르소의 손을 노려보다가 기어이 한마디 합니다. 브루나: 「그 손으로 무덤 파 본 적은 있어요?」 오르소: 「무덤엔 손님이 없어. 다들 서 있잖아.」 브루나: 「그게 더 나쁜 거잖아요, [shake]이런 염—[/shake] 아니, 됐어요.」",
+        "en": "Bruna has been glaring at Orso's hands for a while, and finally he comes out with it. Bruna: \"Ever dug a grave with those hands?\" Orso: \"No customers in graves. They're all standing up.\" Bruna: \"That's worse, [shake]you piece of sh—[/shake] no. Never mind.\""
       },
       "options": [
         {

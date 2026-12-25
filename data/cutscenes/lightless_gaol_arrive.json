@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.2,
    "text": {
-    "ko": "우물 바닥은 말라 있다. 벽에 손톱으로 그은 줄이 스무 개.",
-    "en": "The bottom of the well is dry. Twenty lines are scratched into the wall, with a fingernail."
+    "ko": "우물 바닥은 바싹 말라 있습니다. 벽에는 누가 손톱으로 그은 줄이 스무 개 남아 있습니다.",
+    "en": "The bottom of the well is bone dry. Someone has scratched twenty lines into the wall with a fingernail."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "저 앞에서 등불 하나가 흔들리며 지나간다. 등불 밖에는 아무것도 보이지 않는다.",
-    "en": "Ahead, a single lamp swings past. Outside its light there is nothing at all."
+    "ko": "저 앞에서 등불 하나가 흔들리며 지나갑니다. 그 불빛 밖으로는 [whisper]아무것도 보이지 않습니다.[/whisper]",
+    "en": "Up ahead, a single lamp goes swinging past. Outside its light [whisper]you can't see anything at all.[/whisper]"
    }
   },
   {

@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "토르방이 숫돌로 칼을 간다. 고개는 안 들고 말한다. 「뭐.」",
-        "en": "Torvan is whetting his blade. He speaks without looking up. \"What.\""
+        "ko": "토르방이 숫돌에 칼을 갈고 있습니다. 당신이 온 것을 알면서도 고개는 들지 않습니다. 「뭐.」",
+        "en": "Torvan is working his blade along a whetstone. He knows you're there, but he doesn't look up. \"What.\""
       },
       "options": [
         {
@@ -93,8 +93,8 @@
     {
       "id": "rine",
       "text": {
-        "ko": "「…딸. 리네. 다섯 살이었다.」 숫돌이 멈춘다. 「다리 하나만 더 깎으면 됐는데. 생일에 주려고. 그날 관문 마을에서 나를 보러 오다가—」 칼날을 천으로 닦는다. 닦은 데를 또 닦는다. 「지금 스물이겠지. 아니. 아직 다섯이겠군. 저 안은 시간이 안 가니까.」",
-        "en": "\"...My daughter. Rine. She was five.\" The whetstone stops. \"One more leg to carve. For her birthday. That day, she was coming from the gate village to see me —\" He wipes the blade with a cloth. Wipes the same spot again. \"She'd be twenty now. No. She'd still be five. Time doesn't move in there.\""
+        "ko": "「…딸. 리네. [b]다섯 살[/b]이었다.」 숫돌 소리가 멎습니다. 「다리 하나만 더 깎으면 됐는데. 생일에 주려고. 그날 관문 마을에서 나를 보러 오다가—」 토르방은 말을 잇지 않고 천으로 칼날을 닦습니다. 이미 닦은 데를 자꾸 또 닦습니다. 「지금 스물이겠지. 아니. 아직 다섯이겠군. 저 안은 시간이 안 가니까.」",
+        "en": "\"...My daughter. Rine. She was [b]five.[/b]\" The scrape of the whetstone stops. \"One more leg to carve. For her birthday. That day, she was coming from the gate village to see me —\" Torvan doesn't finish. He wipes the blade with a cloth, and goes on wiping the part he's already cleaned. \"She'd be twenty now. No. She'd still be five. Time doesn't move in there.\""
       },
       "effects": [
         {
@@ -115,8 +115,8 @@
     {
       "id": "coerced",
       "text": {
-        "ko": "「화? 아니. 협박하는 놈들은 많이 봤다. 대개 겁먹은 놈들이지.」 그제야 고개를 든다. 「넌 뭐가 무섭나?」",
-        "en": "\"Angry? No. I've seen plenty who threaten. Mostly they're scared.\" Now he looks up. \"What are you afraid of?\""
+        "ko": "「화? 아니. 협박하는 놈들은 많이 봤다. 대개 겁먹은 놈들이지.」 토르방은 그제야 고개를 들고 당신을 똑바로 봅니다. 「넌 뭐가 무섭나?」",
+        "en": "\"Angry? No. I've seen plenty who threaten. Mostly they're scared.\" Only now does Torvan raise his head and look straight at you. \"What are you afraid of?\""
       },
       "options": [
         {
@@ -127,7 +127,7 @@
           "goto": "coerced2"
         },
         {
-          "text": {
+          "reply": {"ko": "「그래. 알 거 없지.」 토르방은 더 캐묻지 않고 다시 칼을 갈기 시작합니다. 「또 뭐.」", "en": "\"Right. None of mine.\" Torvan doesn't push. He goes back to whetting his blade. \"What else.\""}, "text": {
             "ko": "그건 당신이 알 거 없어요.",
             "en": "That's none of your business."
           },
@@ -138,8 +138,8 @@
     {
       "id": "coerced2",
       "text": {
-        "ko": "「나도.」 다시 칼을 간다. 「그럼 됐다. 겁먹은 놈끼리는 같이 다닐 수 있지.」",
-        "en": "\"Me too.\" Back to the blade. \"Then we're fine. Scared people can travel together.\""
+        "ko": "「나도.」 토르방은 그 한마디만 하고 다시 칼을 갑니다. 「그럼 됐다. 겁먹은 놈끼리는 같이 다닐 수 있지.」",
+        "en": "\"Me too.\" That's all he says about it before he goes back to the blade. \"Then we're fine. Scared people can travel together.\""
       },
       "options": [
         {
@@ -154,8 +154,8 @@
     {
       "id": "vesperon",
       "text": {
-        "ko": "「이름은 안다. 얼굴은 못 봤고. 변경 경비병이 왕 볼 일이 있나.」 숫돌에 침을 뱉는다. 「관문 위 문장에 반쪽 해가 있었다. 해 뜨는 왕국이라고들 했지.」 자기 손등을 본다. 「…지는 해였군. 이제 보니.」",
-        "en": "\"I know the name. Never saw the face. When does a border guard see a king?\" He spits on the whetstone. \"The crest over the gate had half a sun. A kingdom of the rising sun, people said.\" He looks at his hand. \"...It was a setting one. I see that now.\""
+        "ko": "「이름은 안다. 얼굴은 못 봤고. 변경 경비병이 왕 볼 일이 있나. 관문 위 문장에 [gold]반쪽 해[/gold]가 있었다. 해 뜨는 왕국이라고들 했지.」 토르방이 숫돌에 침을 뱉고 칼을 대려다가, 자기 손등의 표식을 내려다봅니다. 「…[b]지는[/b] 해였군. 이제 보니.」",
+        "en": "\"I know the name. Never saw the face. When does a border guard see a king? The crest over the gate had [gold]half a sun.[/gold] A kingdom of the rising sun, people said.\" Torvan spits on the whetstone and goes to set the blade to it, then looks down at the mark on his own hand. \"...It was a [b]setting[/b] one. I see that now.\""
       },
       "options": [
         {
@@ -170,8 +170,8 @@
     {
       "id": "saved",
       "text": {
-        "ko": "「손목 묶인 사람들. 15년 전에 문 뒤에서도 봤다. 그 얼굴들.」 칼을 내려놓는다. 「이번엔 줄이 끊어졌고.」 잠깐 말을 고른다. 「고맙다. 살아서 내려간 다음에 하겠다던 말. 이걸로 하지.」",
-        "en": "\"Bound wrists. I saw them fifteen years ago too, behind the gate. Those faces.\" He sets the blade down. \"This time the rope got cut.\" He picks his words. \"Thanks. What I said I'd say once we got down alive. This is it.\""
+        "ko": "「손목 묶인 사람들. 15년 전에 문 뒤에서도 봤다. 그 얼굴들. 이번엔 줄이 끊어졌고.」 토르방이 칼을 내려놓고 잠깐 말을 고릅니다. 이런 말에는 영 서툰 모양입니다. 「고맙다. 살아서 내려간 다음에 하겠다던 말. 이걸로 하지.」",
+        "en": "\"Bound wrists. I saw them fifteen years ago too, behind the gate. Those faces. This time the rope got cut.\" Torvan sets the blade down and takes a moment to pick his words. This clearly isn't the kind of thing he's used to saying. \"Thanks. What I said I'd say once we got down alive. This is it.\""
       },
       "effects": [
         {
@@ -192,8 +192,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「저녁밥. 우르사 스튜는 소금이 너무 많아.」 불가 쪽을 한 번 살핀다. 「말하진 마라.」",
-        "en": "\"Dinner. Ursa's stew has too much salt.\" He checks who's by the fire. \"Don't tell her.\""
+        "ko": "「저녁밥. 우르사 스튜는 소금이 너무 많아.」 토르방은 불가에 누가 있는지부터 살피고 나서 목소리를 낮춥니다. 「[whisper]말하진 마라.[/whisper]」",
+        "en": "\"Dinner. Ursa's stew has too much salt.\" Torvan checks who's by the fire before he lowers his voice. \"[whisper]Don't tell her.[/whisper]\""
       },
       "options": [
         {
@@ -208,12 +208,12 @@
     {
       "id": "leaving",
       "text": {
-        "ko": "짐은 이미 다 꾸려져 있다. 「난 한 번 문을 닫았다. 두 번은 안 한다.」 일어선다. 「저 줄에 아이는 없었다. 다음엔 있을 거다. …잘 있어라.」",
-        "en": "The pack is already tied. \"I shut a gate once. I won't do it twice.\" He stands. \"There were no children in that line. Next time there will be. ...Take care.\""
+        "ko": "짐은 벌써 다 꾸려져 있습니다. 당신이 오기 전에 마음을 정한 모양입니다. 「난 [b]한 번[/b] 문을 닫았다. 두 번은 안 한다.」 토르방이 자리에서 일어섭니다. 「저 줄에 아이는 없었다. 다음엔 있을 거다. …잘 있어라.」",
+        "en": "The pack is already tied. He must have made up his mind before you came over. \"I shut a gate [b]once.[/b] I won't do it twice.\" Torvan gets to his feet. \"There were no children in that line. Next time there will be. ...Take care.\""
       },
       "options": [
         {
-          "text": {
+          "fail_reply": {"ko": "「혼자가 낫다. 너희랑 찾다간 또 누굴 줄에 묶어 보내겠지. 딸은 [b]내가[/b] 찾는다.」 토르방이 짐을 집니다. 그러고는 피난민 천막들 사이를 지나 바르탄 캠프 쪽으로 걸어갑니다. 당신이 지켜보는 동안 한 번도 돌아보지 않습니다.", "en": "\"Better alone. Look for her with you lot, and you'd be sending someone else off on a rope. [b]I'll[/b] find her.\" Torvan shoulders his pack and walks off between the refugee tents, toward the Vartan camp. You watch him go, and he doesn't look back once."}, "text": {
             "ko": "경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?",
             "en": "Your daughter's beyond the border. How do you mean to find her alone?"
           },
@@ -237,8 +237,8 @@
     {
       "id": "stays_bitter",
       "text": {
-        "ko": "토르방이 꾸린 짐을 내려다본다. 끈은 풀지 않는다. 「…딸 때문이다. 너희 때문이 아니라. 그걸 잊지 마.」",
-        "en": "Torvan looks down at his pack. He doesn't untie it. \"...For her. Not for you lot. Don't forget that.\""
+        "ko": "토르방이 꾸려 둔 짐을 내려다봅니다. 떠나지는 않지만, 짐의 끈을 풀지도 않습니다. 「…딸 때문이다. 너희 때문이 아니라. 그걸 잊지 마.」",
+        "en": "Torvan looks down at the pack he tied. He isn't leaving, but he isn't untying it either. \"...For her. Not for you lot. Don't forget that.\""
       },
       "effects": [
         {
@@ -251,8 +251,8 @@
     {
       "id": "gone",
       "text": {
-        "ko": "「딸은 내가 찾는다.」 토르방이 짐을 진다. 바르탄 캠프 쪽으로, 피난민 천막들 사이로 걸어간다. 돌아보지 않는다.",
-        "en": "\"I'll find her myself.\" Torvan shoulders his pack. He walks off toward the Vartan camp, in among the refugee tents. He doesn't look back."
+        "ko": "「딸은 내가 찾는다.」 토르방이 짐을 집니다. 그러고는 피난민 천막들 사이를 지나 바르탄 캠프 쪽으로 걸어갑니다. 당신이 지켜보는 동안 한 번도 돌아보지 않습니다.",
+        "en": "\"I'll find her myself.\" Torvan shoulders his pack and walks off between the refugee tents, toward the Vartan camp. You watch him go, and he doesn't look back once."
       },
       "effects": [
         {

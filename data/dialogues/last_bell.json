@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "종이 운다. 일곱 번째다. 해가 지평선 아래로 미끄러지기 시작한다. 당신 손등의 낙인이 해를 향해 당겨진다. 손을 뻗으면 닿을 거리다.",
-        "en": "The bell tolls. The seventh. The sun begins to slide below the horizon. The mark on your hand pulls toward it. Reach out, and you could touch it."
+        "ko": "종이 웁니다. [gold]일곱 번째입니다.[/gold] 해가 지평선 아래로 미끄러지기 시작합니다. 당신 손등의 낙인이 해를 향해 당겨집니다. [slow]손을 뻗으면 닿을 거리입니다.[/slow]",
+        "en": "The bell tolls. [gold]It's the seventh.[/gold] The sun begins to slide below the horizon, and you feel the mark on your hand being pulled toward it. [slow]If you reached out now, you could touch it.[/slow]"
       },
       "options": [
         {
@@ -99,8 +99,8 @@
     {
       "id": "free_fell",
       "text": {
-        "ko": "해가 진다. 15년 만에. 하늘이 보라에서 남색으로, 남색에서 검정으로 넘어간다. 그리고 별.",
-        "en": "The sun sets. After fifteen years. The sky goes from violet to indigo, from indigo to black. And then, stars."
+        "ko": "[slow]해가 집니다.[/slow] 15년 만입니다. 하늘이 보라에서 남색으로, 남색에서 검정으로 넘어갑니다. 그리고 그 검은 하늘에, 별이 뜹니다.",
+        "en": "[slow]The sun sets.[/slow] It's been fifteen years. The sky goes from violet to indigo, and from indigo to black. And then, in all that black, the stars come out."
       },
       "effects": [
         {
@@ -117,8 +117,8 @@
     {
       "id": "free_yielded",
       "text": {
-        "ko": "베스페론이 마지막 이름을 읽는다. 자기 이름이다. 해가 진다. 그가 고개를 젖혀 별을 올려다본다. 「…이렇게 생겼었지.」",
-        "en": "Vesperon reads the last name. It's his own. The sun sets. He tips back his head and looks up at the stars. \"...So this is what they looked like.\""
+        "ko": "베스페론이 마지막 이름을 읽습니다. 자기 이름입니다. 그리고 해가 집니다. 늙은 왕은 고개를 젖혀 별을 올려다봅니다. 베스페론: 「[slow]…이렇게 생겼었지.[/slow]」",
+        "en": "Vesperon reads the last name, and it's his own. And then the sun sets. The old king tips back his head and looks up at the stars. Vesperon: \"[slow]...So this is what they looked like.[/slow]\""
       },
       "effects": [
         {
@@ -135,8 +135,8 @@
     {
       "id": "player",
       "text": {
-        "ko": "해가 손바닥에 들어온다. 뜨겁지 않다. 세상의 모든 하루가 당신 손안에서 숨을 쉰다. 손가락을 펴면 저물고, 쥐면 멎는다.",
-        "en": "The sun settles into your palm. It doesn't burn. Every day in the world breathes in your hand. Open your fingers, and it sets. Close them, and it stops."
+        "ko": "[gold]해[/gold]가 당신의 손바닥에 들어옵니다. 뜨겁지 않습니다. 세상의 모든 하루가 당신 손안에서 숨을 쉬고 있습니다. [slow]손가락을 펴면 저물고, 쥐면 멎습니다.[/slow]",
+        "en": "The [gold]sun[/gold] settles into the palm of your hand. It doesn't burn. Every day in the world is breathing there, inside your hand. [slow]If you open your fingers, it sets. If you close them, it stops.[/slow]"
       },
       "effects": [
         {
@@ -164,8 +164,8 @@
     {
       "id": "keep",
       "text": {
-        "ko": "당신은 하루를 닫는다. 문 하나를 닫듯이, 소리 나지 않게. 해가 진다. 당신의 손으로.",
-        "en": "You close the day the way one closes a door, taking care not to let it bang. The sun sets. By your hand."
+        "ko": "당신은 하루를 닫습니다. 잠든 사람이 깨지 않게 문을 닫을 때처럼, 소리가 나지 않게 닫습니다. [slow]해가 집니다. 당신의 손으로.[/slow]",
+        "en": "You close the day. You close it the way you'd close a door on someone sleeping, so that it doesn't make a sound. [slow]The sun sets, and it's your hand that does it.[/slow]"
       },
       "effects": [
         {
@@ -182,8 +182,8 @@
     {
       "id": "erase",
       "text": {
-        "ko": "당신은 손을 쥔다. 해가 멈춘다. 이번에는 영원히, 당신의 손안에서.",
-        "en": "You close your fist. The sun stops. Forever, this time, inside your hand."
+        "ko": "당신은 손을 쥡니다. 그러자 해가 멈춥니다. [drop]이번에는 영원히.[/drop] 당신의 손안에서 멈춥니다.",
+        "en": "You close your hand, and the sun stops. [drop]This time it's forever.[/drop] It has stopped there, inside your fist."
       },
       "effects": [
         {
@@ -200,8 +200,8 @@
     {
       "id": "vesperon",
       "text": {
-        "ko": "둘이 함께 당긴다. 해가 지평선 바로 위에서 멈추고, 다시는 움직이지 않는다. 베스페론이 소리 내어 웃는다. 백발은 그대로인데 웃음소리가 젊다.",
-        "en": "You pull together. The sun stops just above the horizon, and never moves again. Vesperon laughs aloud. His hair is as white as ever, but the laugh is a young man's."
+        "ko": "당신과 왕이 함께 해를 당깁니다. 해는 지평선 바로 위에서 멈추고, 다시는 움직이지 않습니다. 베스페론이 소리 내어 웃습니다. 머리는 여전히 하얗게 세어 있는데, [wave]웃음소리만은 젊은 사람 같습니다.[/wave]",
+        "en": "You and the King pull on the sun together. It stops just above the horizon, and it never moves again. Vesperon laughs out loud. His hair is as white as it ever was, [wave]but the laugh you hear is a young man's.[/wave]"
       },
       "effects": [
         {
@@ -218,8 +218,8 @@
     {
       "id": "rewritten",
       "text": {
-        "ko": "해가 이세른의 계산대로 각도를 바꾼다. 아래층 계산의 방에서 이세른이 그 각도를 붙들고 있다. 해는 꼭대기가 아니라 브루나의 손등으로 기운다. 브루나가 종을 친다. 해가 천천히, 아주 천천히 진다. 멈춰 있던 모든 사람에게 저녁 하나만큼의 시간을 남기면서.",
-        "en": "The sun shifts its angle, just as Isern calculated. Below, in the calculation room, she is holding that angle in place. The sun leans not toward the summit but toward the back of Bruna's hand. Bruna rings his bell. Slowly, very slowly, the sun goes down, leaving everyone who had stopped one evening's worth of time."
+        "ko": "해가 이세른이 계산한 대로 각도를 바꿉니다. 아래층 계산의 방에서 이세른이 그 각도를 붙들고 있습니다. 해는 꼭대기가 아니라 브루나의 손등을 향해 기웁니다. 브루나가 [gold]종[/gold]을 칩니다. [slow]해가 천천히, 아주 천천히 집니다.[/slow] 멈춰 있던 모든 사람에게 저녁 하나만큼의 시간을 남겨 주면서요.",
+        "en": "The sun changes its angle, just as Isern calculated. In the calculation room below, Isern is holding that angle in place. The sun leans away from the summit and toward the back of Bruna's hand, and Bruna rings his [gold]bell[/gold]. [slow]Slowly, very slowly, the sun goes down.[/slow] And as it goes, it leaves everyone who had stopped one evening's worth of time."
       },
       "effects": [
         {
@@ -236,8 +236,8 @@
     {
       "id": "shatter",
       "text": {
-        "ko": "바늘이 부러진다. 묶인 데를 잃은 해가 한순간에 떨어진다. 칼레단 전체가 15년을 한꺼번에 받는다. 꽃을 던지던 손이, 웃던 입이, 재가 된다. 경계 밖 변경 땅에도 그날 밤, 15년 만에 해가 진다.",
-        "en": "The needle snaps. The sun, with nothing left to hold it, falls in an instant. All of Calledan receives fifteen years at once. The hands throwing flowers, the laughing mouths, turn to ash. Out in the borderlands too, that night, the sun sets for the first time in fifteen years."
+        "ko": "바늘이 부러집니다. 붙들어 줄 것을 잃은 해가 한순간에 떨어집니다. 칼레단 전체가 15년을 한꺼번에 받습니다. 꽃을 던지던 손도, 웃던 입도, [fade]모두 재가 됩니다.[/fade] 그날 밤에는 경계 밖 변경 땅에도 15년 만에 해가 집니다.",
+        "en": "The needle snaps. There's nothing left to hold the sun, and it falls in an instant. All of Calledan receives its fifteen years at once. The hands that were throwing flowers, the mouths that were laughing, [fade]all of it turns to ash.[/fade] And out in the borderlands that night, the sun sets for the first time in fifteen years."
       },
       "effects": [
         {

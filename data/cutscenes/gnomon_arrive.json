@@ -6,9 +6,9 @@
  "requires": ["!gnomon_climbed"],
  "steps": [
   {"cam": [27, 47], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.2},
-  {"fade": 0, "fade_sec": 1.0, "cam": [27, 40], "zoom": 0.5, "sec": 3.0, "sfx": "far_bell", "text": {"ko": "종이 울리지 않는 탑. 꼭대기에 해가 걸려 있다.", "en": "A tower with no bell to ring. The sun is caught on its tip."}},
+  {"fade": 0, "fade_sec": 1.0, "cam": [27, 40], "zoom": 0.5, "sec": 3.0, "sfx": "far_bell", "text": {"ko": "이 탑에는 울릴 종이 없습니다. 대신 꼭대기에 [gold]해[/gold]가 걸려 있습니다.", "en": "This tower has no bell to ring. What hangs at the top of it is the [gold]sun.[/gold]"}},
   {"cam": [27, 22], "lift": 8, "zoom": 0.5, "sec": 4.0, "title": {"ko": "해시계탑", "en": "The Gnomon"}, "sub": {"ko": "열다섯 해를 붙들린 저녁", "en": "An evening held for fifteen years"}, "light": {"exposure": 1.12, "tint": [1.2, 0.94, 0.72]}},
-  {"cam": [37, 36], "zoom": 1.0, "sec": 2.4, "text": {"ko": "동쪽 벽에 버려진 비계가 붙어 있다. 3층 창 하나가 열려 있다.", "en": "Abandoned scaffolding clings to the east wall. A window on the third floor stands open."}}
+  {"cam": [37, 36], "zoom": 1.0, "sec": 2.4, "text": {"ko": "동쪽 벽에 버려진 비계가 붙어 있습니다. 그 위로 3층 창 하나가 열려 있는 것이 보입니다.", "en": "Abandoned scaffolding still clings to the east wall. Above it, you can see a third-floor window standing open."}}
  ],
  "source": "original"
 }

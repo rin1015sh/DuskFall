@@ -33,8 +33,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "우물가. 하플링 여인이 아주 천천히 물을 긷는다. 「어머, 손님이네.」 두레박이 한 뼘 올라온다. 「고요골은 서두를 게 없어요.」 또 한 뼘. 웃는 얼굴이다. 「물 한 잔 드릴까요?」",
-        "en": "By the well, a halfling woman is drawing water, very slowly. \"Oh, visitors.\" The bucket comes up a hand's breadth. \"There's no hurry in Stillvale.\" Another hand's breadth. She is smiling. \"A cup of water?\""
+        "ko": "우물가에서 하플링 여인이 물을 긷고 있습니다. 두레박이 한 번에 한 뼘씩, 보는 사람이 답답할 만큼 천천히 올라옵니다. 그런데도 여인은 웃는 얼굴입니다. 「어머, 손님이네. 고요골은 서두를 게 없어요. 물 한 잔 드릴까요?」",
+        "en": "By the well, a halfling woman is drawing water. The bucket comes up a hand's breadth at a time, so slowly it's hard to watch. She's smiling all the same. \"Oh, visitors. There's no hurry in Stillvale. A cup of water?\""
       },
       "options": [
         {
@@ -66,8 +66,8 @@
     {
       "id": "place",
       "text": {
-        "ko": "「아무도 부르지 않는 곳이요. 일하라고, 밥하라고, 울지 말라고.」 물동이를 내려놓는 데 숨 세 번이 걸린다. 「저녁의 집 원장님이 축복해 주셨어요. 그래서 시간이 아주 천천히 가요. 좋죠.」",
-        "en": "\"A place where no one calls you. Work, cook, stop crying.\" It takes her three breaths to set the bucket down. \"The Abbess of the House of Evening blessed it. So time goes very slowly here. It's nice.\""
+        "ko": "로웨나가 물동이를 내려놓습니다. 그것만 하는데 숨을 세 번이나 쉽니다. 「아무도 부르지 않는 곳이요. 일하라고, 밥하라고, 울지 말라고. 저녁의 집 원장님이 축복해 주셨어요. 그래서 시간이 [slow]아주 천천히[/slow] 가요. 좋죠.」",
+        "en": "Rowena sets her bucket down, and that alone takes her three whole breaths. \"A place where no one calls you. Work, cook, stop crying. The Abbess of the House of Evening blessed it. So time goes [slow]very slowly[/slow] here. It's nice.\""
       },
       "options": [
         {
@@ -82,8 +82,8 @@
     {
       "id": "tis",
       "text": {
-        "ko": "로웨나의 웃는 얼굴이 티스 앞에서 천천히 풀린다. 「…티스? 우리 티스? 다 컸네.」 손을 뻗었다가 멈춘다. 「아빠는? 아직— 아니, 묻지 않을게. 물으면 내가 나쁜 사람이 되니까.」 티스가 농담을 하려고 입을 연다. 아무 말도 안 나온다.",
-        "en": "In front of Tis, Rowena's smile slowly comes undone. \"...Tis? My Tis? You've grown.\" She reaches out, then stops. \"And your father? Is he still — no. I won't ask. If I ask, I become the bad one.\" Tis opens her mouth to make a joke. Nothing comes out."
+        "ko": "티스를 보자 로웨나의 웃는 얼굴이 천천히 풀립니다. 「…티스? [slow]우리 티스?[/slow] 다 컸네.」 로웨나가 손을 뻗었다가 중간에 멈춥니다. 「아빠는? 아직— 아니, 묻지 않을게. 물으면 내가 나쁜 사람이 되니까.」 티스가 농담을 하려고 입을 여는데, 아무 말도 나오지 않습니다.",
+        "en": "When she sees Tis, Rowena's smile slowly comes undone. \"...Tis? [slow]My Tis?[/slow] You've grown.\" She reaches out a hand, and stops halfway. \"And your father? Is he still — no. I won't ask. If I ask, I become the bad one.\" Tis opens her mouth to make a joke, and nothing comes out."
       },
       "effects": [
         {
@@ -104,8 +104,8 @@
     {
       "id": "why",
       "text": {
-        "ko": "「지쳤어. 아픈 남편, 우는 아이, 끝나지 않는 일.」 물에 비친 제 얼굴을 본다. 「경계가 마을을 스치던 밤에… 나 도망친 거 아니야. 걸어 들어왔어. 아무것도 안 해도 되는 데로.」 숨을 쉰다. 「여기선 아무도 날 안 불러. 그게 얼마나 좋은지, 넌 모를 거야.」",
-        "en": "\"I was tired. A sick husband, a crying child, work that never ended.\" She looks at her face in the water. \"The night the border brushed the village... I didn't run away. I walked in. To where I wouldn't have to do anything.\" A breath. \"No one calls me here. You can't know how good that is.\""
+        "ko": "로웨나는 티스를 보지 않고, 물에 비친 제 얼굴을 보면서 말합니다. 「지쳤어. 아픈 남편, 우는 아이, 끝나지 않는 일. 경계가 마을을 스치던 밤에… 나 도망친 거 아니야. [b]걸어 들어왔어.[/b] 아무것도 안 해도 되는 데로.」 거기까지 말하고 숨을 한 번 쉽니다. 「여기선 아무도 날 안 불러. 그게 얼마나 좋은지, 넌 모를 거야.」",
+        "en": "Rowena doesn't look at Tis. She talks to her own face in the water. \"I was tired. A sick husband, a crying child, work that never ended. The night the border brushed the village... I didn't run away. [b]I walked in.[/b] To where I wouldn't have to do anything.\" She stops there to take a breath. \"No one calls me here. You can't know how good that is.\""
       },
       "options": [
         {
@@ -120,8 +120,8 @@
     {
       "id": "slip",
       "text": {
-        "ko": "티스의 장갑 밑이 호박빛으로 달아오른다. 입이 먼저 열린다. 「'나 여기 있어, 페르. 자.'」 로웨나가 얼어붙는다. 「…그거 내 목소리잖아. 네가 그걸 어떻게—」 티스가 제 목을 움켜쥔다. 「8년 했어. 매일 밤. …엄마 대신.」",
-        "en": "Under Tis's glove, amber flares. Her mouth opens before she does. \"'I'm here, Per. Sleep.'\" Rowena freezes. \"...That's my voice. How do you —\" Tis has a hand clamped on her own throat. \"Eight years. Every night. ...Instead of you.\""
+        "ko": "티스의 장갑 밑이 [gold]호박빛[/gold]으로 달아오릅니다. 말하려던 것도 아닌데 입이 먼저 열리고, 거기서 나온 것은 티스의 목소리가 아닙니다. 티스: 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 로웨나가 그대로 얼어붙습니다. 「…그거 내 목소리잖아. 네가 그걸 어떻게—」 티스가 제 목을 움켜쥡니다. 그제야 제 목소리가 돌아옵니다. 티스: 「8년 했어. 매일 밤. …엄마 대신.」",
+        "en": "Under Tis's glove, [gold]amber light[/gold] flares up. Her mouth opens before she means it to, and the voice that comes out isn't hers. Tis: \"'[wave]I'm here, Per. Sleep.[/wave]'\" Rowena freezes where she stands. \"...That's my voice. How do you —\" Tis clamps a hand on her own throat, and only then does her own voice come back. Tis: \"Eight years. Every night. ...Instead of you.\""
       },
       "options": [
         {
@@ -156,8 +156,8 @@
     {
       "id": "tricked",
       "text": {
-        "ko": "티스가 숨을 고른다. 손님 앞에 앉을 때처럼 어깨가 펴진다. 「엄마. 아빠가 죽어 가. 엄마 이름만 불러.」 로웨나의 손에서 두레박줄이 미끄러진다. 「…가자. 가야지.」 티스의 귀가 새빨갛다. 로웨나는 보지 못했다.",
-        "en": "Tis steadies her breath. Her shoulders go back, the way they do in front of a customer. \"Mum. Dad's dying. He only says your name.\" The well rope slips through Rowena's hands. \"...Let's go. I have to go.\" Tis's ears are bright red. Rowena hasn't noticed."
+        "ko": "티스가 숨을 고르고 어깨를 폅니다. 손님 앞에 앉을 때의 그 자세입니다. 티스: 「엄마. 아빠가 [b]죽어 가.[/b] 엄마 이름만 불러.」 로웨나의 손에서 두레박줄이 스르르 미끄러집니다. 「…가자. 가야지.」 당신은 티스의 귀가 새빨개진 것을 봅니다. 로웨나는 그것을 보지 못했습니다.",
+        "en": "Tis steadies her breath and squares her shoulders. It's just how she sits down in front of a customer. Tis: \"Mum. Dad's [b]dying.[/b] He only says your name.\" The well rope slides out of Rowena's hands. \"...Let's go. I have to go.\" You can see that Tis's ears have gone bright red. Rowena hasn't noticed."
       },
       "effects": [
         {
@@ -170,8 +170,8 @@
     {
       "id": "caught",
       "text": {
-        "ko": "「엄마, 아빠가 죽어—」 로웨나가 티스의 귀를 본다. 「넌 아빠 닮았구나. 거짓말할 때 귀가 빨개져.」 뺨을 만져 보려다 손을 내린다. 「안 갈 거야, 티스. 미안해.」",
-        "en": "\"Mum, Dad's dy—\" Rowena is looking at Tis's ears. \"You're like your father. Your ears go red when you lie.\" She goes to touch her cheek, and lowers her hand. \"I'm not going, Tis. I'm sorry.\""
+        "ko": "티스: 「엄마, 아빠가 죽어—」 티스가 말을 맺기도 전에, 로웨나가 티스의 귀를 봅니다. 「넌 아빠 닮았구나. 거짓말할 때 귀가 빨개져.」 로웨나는 딸의 뺨을 만져 보려다가 손을 내립니다. 「[slow]안 갈 거야,[/slow] 티스. 미안해.」",
+        "en": "Tis: \"Mum, Dad's dy—\" Before she can finish, Rowena is looking at her ears. \"You're like your father. Your ears go red when you lie.\" She goes to touch her daughter's cheek, and lowers her hand. \"[slow]I'm not going,[/slow] Tis. I'm sorry.\""
       },
       "options": [
         {
@@ -186,8 +186,8 @@
     {
       "id": "let_go",
       "text": {
-        "ko": "「손님, 오늘 점괘는요, 그게…」 장사 목소리가 갈라진다. 티스가 입을 다물었다가 다시 연다. 「…엄마는 여기가 좋대. 그럼 됐어.」 장갑을 벗어 우물가에 두고, 맨손으로 걸어 나간다. 로웨나가 그 등에 대고 뭐라 하려다, 하지 않는다.",
-        "en": "\"Now then, dear customer, your fortune today is, it's...\" The sales voice cracks. Tis shuts her mouth, and opens it again. \"...She likes it here. Then that's that.\" She takes off her glove, leaves it by the well, and walks away barehanded. Rowena starts to call after her, then doesn't."
+        "ko": "티스: 「손님, 오늘 점괘는요, [fade]그게…[/fade]」 장사할 때 쓰는 목소리가 갈라집니다. 티스는 입을 다물었다가, 이번에는 제 목소리로 말합니다. 티스: 「…엄마는 여기가 좋대. 그럼 됐어.」 티스가 장갑을 벗어 우물가에 두고 맨손으로 걸어 나갑니다. 로웨나는 그 등에 대고 뭐라고 하려다가, 하지 않습니다.",
+        "en": "Tis: \"Now then, dear customer, your fortune today is, [fade]it's...[/fade]\" Her sales voice cracks. Tis shuts her mouth, and when she speaks again it's in her own. Tis: \"...She likes it here. Then that's that.\" She takes off her glove, leaves it by the well, and walks away barehanded. Rowena starts to call something after her, and then doesn't."
       },
       "effects": [
         {
@@ -200,8 +200,8 @@
     {
       "id": "exposed",
       "text": {
-        "ko": "「걸어 들어왔다고? 여기가 뭐 하는 덴지는 알아? 사람을 땔감으로 쓰는 데야! 다들 닳고 있다고! 엄마도!」 티스가 운다. 닦지도 않는다. 「시발, 난 8년을 커튼 뒤에서—」 말이 거기서 끊긴다. 로웨나가 물동이를 떨어뜨린다. 물이 아주 천천히 쏟아진다.",
-        "en": "\"You walked in? Do you know what this place is? They burn people for fuel! Everyone here is wearing away! You too!\" Tis is crying. She doesn't wipe it off. \"Eight fucking years I stood behind that curtain —\" It breaks off there. Rowena drops her bucket. The water spills very, very slowly."
+        "ko": "티스: 「걸어 들어왔다고? 여기가 뭐 하는 덴지는 알아? [shout]사람을 땔감으로 쓰는 데야![/shout] 다들 닳고 있다고! 엄마도!」 티스는 울고 있습니다. 눈물을 닦지도 않습니다. 티스: 「[shake]시발, 난 8년을 커튼 뒤에서—[/shake]」 말은 거기서 끊깁니다. 로웨나가 물동이를 떨어뜨립니다. 쏟아지는 물마저 여기서는 아주 천천히 쏟아집니다.",
+        "en": "Tis: \"You walked in? Do you know what this place is? [shout]They burn people for fuel![/shout] Everyone here is wearing away! You too!\" Tis is crying, and she isn't even wiping the tears off. Tis: \"[shake]Eight fucking years I stood behind that curtain —[/shake]\" She can't get any further. Rowena drops her bucket. Even the water, here, takes a long, slow time to spill."
       },
       "effects": [
         {
@@ -230,16 +230,16 @@
     {
       "id": "after_let_go",
       "text": {
-        "ko": "로웨나가 우물가에 놓인 장갑 한 짝을 만지작거린다. 고개를 들지 않는다.",
-        "en": "Rowena turns over the glove left by the well. She does not look up."
+        "ko": "로웨나가 우물가에 놓인 장갑 한 짝을 만지작거리고 있습니다. 티스가 두고 간 장갑입니다. 당신이 다가가도 고개를 들지 않습니다.",
+        "en": "Rowena is turning a glove over and over in her hands. It's the one Tis left by the well. She doesn't look up when you come near."
       },
       "end": true
     },
     {
       "id": "after_exposed",
       "text": {
-        "ko": "로웨나가 쏟아진 물을 본다. 물은 아직도 다 쏟아지지 않았다.",
-        "en": "Rowena watches the spilled water. It has not finished spilling."
+        "ko": "로웨나가 쏟아진 물을 내려다보고 있습니다. 그 물은 아직도 다 쏟아지지 않았습니다.",
+        "en": "Rowena is looking down at the water she spilled. It still hasn't finished spilling."
       },
       "end": true
     }

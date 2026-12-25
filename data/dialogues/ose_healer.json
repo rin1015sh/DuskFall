@@ -27,7 +27,7 @@
       },
       "end": true
     },
-  {"id": "heir", "text": {"ko": "「제가 보고 있어요. 저울은 못 쓰겠더라고요. 할다가 어느 쪽을 누르고 있었는지 몰라서.」 저울 접시의 먼지를 분다. 「…그냥 달라는 만큼 드려요. 뭐 드릴까요?」", "en": "\"I'm minding it. I can't make sense of the scales. I don't know which side Halda used to lean on.\" She blows the dust off a pan. \"...So I just give people what they ask for. What can I get you?\""}, "effects": [{"type": "open_shop", "shop": "shop_mill"}], "end": true},
+  {"id": "heir", "text": {"ko": "오세가 저울 접시에 앉은 먼지를 후 불어 냅니다. 「제가 보고 있어요. 저울은 못 쓰겠더라고요. 할다가 어느 쪽을 누르고 있었는지 몰라서. …그냥 달라는 만큼 드려요. 뭐 드릴까요?」", "en": "Ose blows the dust off one pan of the scales. \"I'm minding it. I can't make sense of the scales. I don't know which side Halda used to lean on. ...So I just give people what they ask for. What can I get you?\""}, "effects": [{"type": "open_shop", "shop": "shop_mill"}], "end": true},
   {"id": "halda_gone", "text": {"ko": "「칼레단에 갔어요. 곡식을 얻어 온다고. 저울은 두고 갔어요. 돌아올 사람은 저울을 두고 가는 거래요. …물건은 제가 내드릴게요.」", "en": "\"She's gone to Calledan. For grain. She left her scales. Someone who means to come back leaves their scales, she says. …I'll get you what you need.\""}, "effects": [{"type": "open_shop", "shop": "shop_mill"}], "end": true}
   ]
 }

@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "커튼 너머 침상에서 페르가 얕게 숨을 쉰다. 해가 지려 하자 멈춰 있던 병도 다시 흐른다. 「로웨나? 거기 있어?」 티스는 대답하지 못한다. 당신의 소매 끝을 잡고, 놓지 않는다.",
-        "en": "On the cot behind the curtain, Per breathes shallowly. With the sun about to set, his stopped illness flows again. \"Rowena? Are you there?\" Tis can't answer. She takes hold of the end of your sleeve, and doesn't let go."
+        "ko": "커튼 너머 침상에서 페르가 얕게 숨을 쉬고 있습니다. 해가 지려 하자, 멈춰 있던 병도 다시 흐르기 시작한 겁니다. 페르: 「[fade]로웨나? 거기 있어?[/fade]」 티스는 대답하지 못합니다. 대신 당신의 소매 끝을 잡고 놓지 않습니다.",
+        "en": "On the cot behind the curtain, Per is breathing in shallow little breaths. Now that the sun is about to set, the illness that had stopped in him is moving again. Per: \"[fade]Rowena? Are you there?[/fade]\" Tis can't answer. She takes hold of the end of your sleeve instead, and doesn't let go."
       },
       "effects": [
         {
@@ -39,7 +39,7 @@
           "goto": "lie"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "「[whisper]내 목소리로 하면… 아빠가 엄마는 어디 갔냐고 물을 거야. 오늘은 그거 대답 못 해.[/whisper]」 티스가 커튼 뒤에 섭니다. 그리고 거기서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「…응. 거기 있구나. 다행이다.」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다.", "en": "\"[whisper]If I use mine... he'll ask where Mum went. I can't answer that one. Not tonight.[/whisper]\" Tis goes to stand behind the curtain, and what comes out from there is her mother's voice. \"'[wave]I'm here, Per. Sleep.[/wave]'\" Per hears it, and smiles. Per: \"...Yes. There you are. Good.\" Soon he's asleep. All through a night that has no morning, Tis stands behind the curtain and says the same words over and over."}, "text": {
             "ko": "엄마 말고 네가 대답해, 티스. 네 목소리로.",
             "en": "You answer him, Tis. Not your mother. In your own voice."
           },
@@ -52,7 +52,7 @@
           "fail": "lie"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "티스가 '아빠' 하고 입 모양만 만들어 봅니다. 소리는 나오지 않습니다. 「[whisper]…안 나와. 그날은 나왔는데. 엄마 목소리는 나와. 8년을 했으니까.[/whisper]」 커튼 뒤로 들어간 티스가 엄마 목소리를 냅니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르: 「…응. 거기 있구나. 다행이다.」 페르는 웃으면서 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다.", "en": "Tis shapes the word 'Dad' with her mouth, but no sound comes. \"[whisper]...It won't come. It did that night. Mum's comes. I've had eight years of Mum's.[/whisper]\" She slips behind the curtain and speaks in her mother's voice. \"'[wave]I'm here, Per. Sleep.[/wave]'\" Per: \"...Yes. There you are. Good.\" Per falls asleep smiling. All through a night that has no morning, Tis stands behind the curtain and says the same words over and over."}, "text": {
             "ko": "그날 밤 '티스' 하고 불렀던 그 목소리 있잖아. 아빠한테도 들려줘.",
             "en": "That voice you said 'Tis' in, that night. Let your dad hear it too."
           },
@@ -82,8 +82,8 @@
     {
       "id": "lie",
       "text": {
-        "ko": "티스의 입이 '아빠' 모양으로 벌어졌다가 닫힌다. 커튼 뒤에서 나온 것은 엄마 목소리다. 「'나 여기 있어, 페르. 자.'」 페르가 웃는다. 「…응. 거기 있구나. 다행이다.」 그가 잠든다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이한다.",
-        "en": "Tis's mouth shapes the word 'Dad', and closes. What comes from behind the curtain is her mother's voice. \"'I'm here, Per. Sleep.'\" Per smiles. \"...Yes. There you are. Good.\" He falls asleep. All through a night that has no morning, Tis repeats the words behind the curtain."
+        "ko": "티스의 입이 '아빠' 하고 부르려는 모양으로 벌어졌다가 닫힙니다. 결국 커튼 뒤에서 나온 것은 엄마 목소리입니다. 「'[wave]나 여기 있어, 페르. 자.[/wave]'」 페르가 그 목소리를 듣고 웃습니다. 페르: 「…응. 거기 있구나. [fade]다행이다.[/fade]」 페르는 곧 잠이 듭니다. 아침이 오지 않는 밤 내내, 티스는 커튼 뒤에서 같은 말을 되풀이합니다.",
+        "en": "Tis's mouth opens in the shape of 'Dad', and closes again. In the end, what comes from behind the curtain is her mother's voice. \"'[wave]I'm here, Per. Sleep.[/wave]'\" Per hears it, and smiles. Per: \"...Yes. There you are. [fade]Good.[/fade]\" Soon he's asleep. All through a night that has no morning, Tis stands behind the curtain and says the same words over and over."
       },
       "effects": [
         {
@@ -96,8 +96,8 @@
     {
       "id": "curtain",
       "text": {
-        "ko": "티스가 커튼을 걷는다. 「아빠. 나야. 티스.」 페르가 눈을 깜박인다. 「…티스? 많이 컸네. 엄마는?」 「엄마는… 잘 있어. 아빠, 나 이제 거짓말 안 해. 그래서 이 말만 할게. 사랑해. …까먹어도 돼. 또 말해 줄게.」 페르가 웃으며 잠든다. 티스는 커튼을 도로 치지 않는다.",
-        "en": "Tis draws the curtain back. \"Dad. It's me. Tis.\" Per blinks. \"...Tis? You've grown. Where's your mother?\" \"Mum's... fine. Dad, I don't lie anymore. So I'll just say this. I love you. ...It's all right if you forget. I'll tell you again.\" Per falls asleep smiling. Tis leaves the curtain open."
+        "ko": "티스가 커튼을 걷습니다. 이번에는 제 목소리입니다. 「아빠. 나야. [drop]티스.[/drop]」 페르가 눈을 깜박이며 티스를 봅니다. 페르: 「…티스? 많이 컸네. 엄마는?」 「엄마는… 잘 있어. 아빠, 나 이제 거짓말 안 해. 그래서 이 말만 할게. [slow]사랑해.[/slow] …까먹어도 돼. 또 말해 줄게.」 페르는 웃으면서 잠이 듭니다. 티스는 커튼을 도로 치지 않습니다.",
+        "en": "Tis draws the curtain back. This time the voice is her own. \"Dad. It's me. [drop]Tis.[/drop]\" Per blinks up at her. Per: \"...Tis? You've grown. Where's your mother?\" \"Mum's... fine. Dad, I don't lie anymore. So I'll just say this. [slow]I love you.[/slow] ...It's all right if you forget. I'll tell you again.\" Per falls asleep smiling. Tis leaves the curtain open."
       },
       "effects": [
         {
@@ -110,8 +110,8 @@
     {
       "id": "mother",
       "text": {
-        "ko": "로웨나가 천막에 들어선다. 커튼 앞에서 멈췄다가, 손수 걷는다. 「페르. 나 왔어. 늦었지.」 페르가 눈을 뜬다. 「…로웨나. 목소리가 좀 변했네.」 티스가 제 입을 두 손으로 막는다. 8년을 흉내 낸 목소리가 거기 있다. 웃음이 새고, 그다음에 울음이 샌다.",
-        "en": "Rowena steps into the tent. She stops at the curtain, then draws it back herself. \"Per. I'm here. I'm late.\" Per opens his eyes. \"...Rowena. Your voice has changed a little.\" Tis claps both hands over her own mouth. There it is, the voice she copied for eight years. A laugh gets out, and then a sob."
+        "ko": "로웨나가 천막 안으로 들어섭니다. 커튼 앞에서 잠깐 멈추더니, 제 손으로 걷습니다. 로웨나: 「페르. 나 왔어. 늦었지.」 페르가 눈을 뜹니다. 페르: 「…로웨나. 목소리가 좀 변했네.」 티스가 두 손으로 제 입을 틀어막습니다. 8년 동안 흉내 낸 목소리의 진짜 주인이 바로 앞에 있습니다. 막은 손 사이로 웃음이 새더니, 곧 울음이 따라 나옵니다.",
+        "en": "Rowena steps into the tent. She stops for a moment at the curtain, then draws it back with her own hand. Rowena: \"Per. I'm here. I'm late.\" Per opens his eyes. Per: \"...Rowena. Your voice has changed a little.\" Tis claps both hands over her own mouth. The real owner of the voice she copied for eight years is standing right there. A laugh gets out between her fingers, and then a sob comes after it."
       },
       "effects": [
         {

@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이렌이 손끝을 불빛에 비춰 본다. 빛이 손끝을 지나 뺨에 닿는다. 「아. 앉으세요. 오늘은 따뜻하네요.」",
-        "en": "Iren holds his fingertips to the firelight. It passes through them and touches his cheek. \"Oh. Please, sit. It's warm tonight.\""
+        "ko": "이렌이 불빛에 손을 비춰 보고 있습니다. 빛은 손끝에 가려지지 않고 그대로 지나가 이렌의 뺨에 닿습니다. 「아. 앉으세요. 오늘은 따뜻하네요.」",
+        "en": "Iren is holding his hand up to the firelight. His fingertips don't block it any more. It passes straight through them and falls on his cheek. \"Oh. Please, sit. It's warm tonight.\""
       },
       "options": [
         {
@@ -50,8 +50,8 @@
     {
       "id": "hand",
       "text": {
-        "ko": "「내일이면 반대쪽 손도 이럴 거예요. 해가 지든, 안 지든.」 손을 소매에 넣는다. 「멈춰 있어도 닳는대요. 원장님은 그 말씀을 안 해 주셨어요. …바쁘셨나 봐요.」",
-        "en": "\"By tomorrow the other hand will be like this too. Whether the sun sets, or doesn't.\" He draws the hand into his sleeve. \"You wear away even when you're stopped. The Abbess never mentioned it. ...She must have been busy.\""
+        "ko": "이렌은 당신이 보지 못하게 손을 소매 속에 넣습니다. 「내일이면 반대쪽 손도 이럴 거예요. 해가 지든, 안 지든. 멈춰 있어도 닳는대요. 원장님은 그 말씀을 안 해 주셨어요. …바쁘셨나 봐요.」",
+        "en": "Iren draws the hand into his sleeve, where you can't see it. \"By tomorrow the other hand will be like this too. Whether the sun sets, or doesn't. You wear away even when you're stopped. The Abbess never mentioned it. ...She must have been busy.\""
       },
       "options": [
         {
@@ -66,8 +66,8 @@
     {
       "id": "stars",
       "text": {
-        "ko": "「그럴게요. 약속해요.」 손끝을 소매에 숨긴다. 「지킬 수 있을지는, 내일 정해져요. 제가 정하든, 다른 분이 정하든. 못 지키면… 미리 미안해요.」",
-        "en": "\"I will. I promise.\" He hides his fingertips in his sleeve. \"Whether I can keep it gets decided tomorrow. By me, or by someone else. If I can't... I'm sorry, in advance.\""
+        "ko": "이렌은 고개를 끄덕이면서도 비치는 손끝을 소매 속에 숨깁니다. 「그럴게요. 약속해요. 지킬 수 있을지는, 내일 정해져요. 제가 정하든, 다른 분이 정하든. 못 지키면… [slow]미리 미안해요.[/slow]」",
+        "en": "Iren nods, but he hides his see-through fingertips in his sleeve as he does. \"I will. I promise. Whether I can keep it gets decided tomorrow. By me, or by someone else. If I can't... [slow]I'm sorry, in advance.[/slow]\""
       },
       "options": [
         {

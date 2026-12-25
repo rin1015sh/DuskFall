@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "계단이 천 개. 난간마다 누가 이름을 새겨 놓았다. 중간부터는 이름이 없다.",
-    "en": "A thousand steps. Names are carved along the rail. Halfway up, the names stop."
+    "ko": "계단이 천 개입니다. 난간마다 누가 이름을 새겨 놓았는데, 중간부터는 이름이 보이지 않습니다.",
+    "en": "There are a thousand steps. People have carved their names along the rail, but from halfway up there are no more names."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.4,
    "text": {
-    "ko": "처마 밑에 순례자들이 앉아 있다. 다들 그늘 쪽 자리를 두고 다툰다.",
-    "en": "Pilgrims sit beneath the eaves. They quarrel over the places in the shade."
+    "ko": "처마 밑에 순례자들이 모여 앉아 있습니다. 다들 그늘진 자리를 차지하려고 다투는 중입니다.",
+    "en": "Pilgrims are sitting together under the eaves. They're squabbling over who gets the places in the shade."
    }
   },
   {
@@ -51,8 +51,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "위에서 거울 하나가 돌아간다. 빛이 벽을 훑고 지나간다.",
-    "en": "Above, a mirror turns. Light sweeps across the wall."
+    "ko": "위쪽에서 거울 하나가 돌아갑니다. 그러자 빛이 벽을 훑고 지나갑니다.",
+    "en": "Somewhere above you a mirror turns, and a beam of light sweeps across the wall."
    }
   },
   {

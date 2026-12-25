@@ -8,8 +8,8 @@
  "nodes": [
   {"id": "a", "text": {"ko": "「이 밀은 열다섯 해째 익어 있어요. 베어도 베어도 익어 있죠. 배는 부른데 추수한 기분은 안 나요.」", "en": "\"This wheat's been ripe for fifteen years. Cut it and it's still ripe. It fills your belly, but it never feels like harvest.\""}, "end": true},
   {"id": "freed", "text": {"ko": "「오늘은 값을 안 매겨요. 다들 손이 떨려서 저울을 못 보거든요.」", "en": "\"I'm not setting prices today. Everyone's hands shake too much to read the scale.\""}, "end": true},
-  {"id": "dark", "text": {"ko": "「밀을… 베는데… 한나절. 그래도… 내 한나절이에요.」", "en": "\"Takes me... half a day... to cut a sheaf. But it's... my half day.\""}, "end": true},
-  {"id": "share", "text": {"ko": "「지분 가진 분이죠? 밀값은 안 받을게요.」 눈을 마주치지 않는다.", "en": "\"You have a share, don't you? No charge for the wheat.\" The seller won't meet your eye."}, "end": true}
+  {"id": "dark", "text": {"ko": "「[slow]밀을… 베는데… 한나절.[/slow] 그래도… 내 한나절이에요.」", "en": "\"[slow]Takes me... half a day...[/slow] to cut a sheaf. But it's... my half day.\""}, "end": true},
+  {"id": "share", "text": {"ko": "밀 파는 사람은 당신의 인장을 보고 나서부터 눈을 마주치지 않습니다. 「지분 가진 분이죠? 밀값은 안 받을게요.」", "en": "Ever since catching sight of your seal, the wheat seller hasn't met your eye. \"You have a share, don't you? No charge for the wheat.\""}, "end": true}
  ],
  "source": "original"
 }

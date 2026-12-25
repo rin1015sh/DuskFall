@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "마지막 계단이다. 위에서 해의 열기가 내려오고, 아래에는 축제가 굳은 채 서 있다. 이 계단 끝에서 모든 것이 정해진다. 지금 돌아서면 이 일에서 영영 손을 떼는 것이고, 해는 다른 손이 잡는다.",
-        "en": "The last stair. The heat of the sun comes down from above; below, the festival stands frozen. Everything is decided at the top. Turn back now and you are done with this for good, and some other hand will catch the sun."
+        "ko": "이제 마지막 계단입니다. 위에서는 해의 열기가 내려오고, 아래에는 축제가 굳은 채로 서 있습니다. 이 계단 끝에서 모든 것이 정해집니다. [b]지금 돌아서면 당신은 이 일에서 영영 손을 떼게 됩니다.[/b] 그러면 해는 다른 손이 잡을 겁니다.",
+        "en": "This is the last stair. You can feel the heat of the sun coming down from above, and below you the festival still stands frozen. Everything will be decided at the top. [b]If you turn back now, you're done with this for good.[/b] Then some other hand will catch the sun."
       },
       "options": [
         {
@@ -44,8 +44,8 @@
     {
       "id": "up",
       "text": {
-        "ko": "계단이 끝난다. 바람이 세다.",
-        "en": "The stairs end. The wind is strong."
+        "ko": "마침내 계단이 끝납니다. 꼭대기에는 바람이 세게 붑니다.",
+        "en": "At last the stairs come to an end. Up here, the wind is strong."
       },
       "end": true,
       "effects": [
@@ -58,8 +58,8 @@
     {
       "id": "away",
       "text": {
-        "ko": "계단을 내려가 성문을 지나, 들판을 지나, 말없이 걷는다. 등 뒤에서 일곱 번째 종이 운다. 걸음이 빨라진다. 돌아보는 사람은 없다.",
-        "en": "Down the stairs, through the gate, across the fields, you walk without a word. Behind you the seventh bell tolls. Your steps quicken. No one looks back."
+        "ko": "당신들은 계단을 내려가 성문을 지나고, 들판을 지나, 말없이 걷습니다. 등 뒤에서 [gold]일곱 번째 종[/gold]이 웁니다. 걸음이 빨라집니다. [slow]돌아보는 사람은 없습니다.[/slow]",
+        "en": "You go down the stairs, out through the gate and across the fields, and none of you says a word. Behind you, the [gold]seventh bell[/gold] tolls. You all begin to walk faster. [slow]Not one of you looks back.[/slow]"
       },
       "effects": [
         {

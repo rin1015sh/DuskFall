@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "리네가 우르사 뒤에서 얼굴만 내민다. 「저 아저씨 또 나무 깎아. 아빠 친구래. 아빠는 언제 와?」",
-        "en": "Rine peeks out from behind Ursa. \"That mister's whittling again. He says he's my dad's friend. When's Dad coming?\""
+        "ko": "리네가 우르사 뒤에 숨어서 얼굴만 쏙 내밉니다. 「저 아저씨 또 나무 깎아. 아빠 친구래. 아빠는 언제 와?」",
+        "en": "Rine is hiding behind Ursa, with just her face poking out. \"That mister's whittling again. He says he's my dad's friend. When's Dad coming?\""
       },
       "options": [
         {
@@ -44,8 +44,8 @@
     {
       "id": "greet_knows",
       "text": {
-        "ko": "리네가 다리 셋인 나무 말을 불 옆에 세운다. 넘어진다. 다시 세운다. 「아빠가 다리 하나 더 깎아 준대. 아빠 손이 엄청 커졌어. 수염도 났어. 이상해.」",
-        "en": "Rine stands a three-legged wooden horse by the fire. It falls. She stands it up again. \"Dad's making it another leg. Dad's hands got huge. And he's got a beard. It's weird.\""
+        "ko": "리네가 다리 셋인 나무 말을 불 옆에 세웁니다. 말은 자꾸 넘어지는데, 리네는 그때마다 다시 세웁니다. 「아빠가 다리 하나 더 깎아 준대. 아빠 손이 [b]엄청[/b] 커졌어. 수염도 났어. 이상해.」",
+        "en": "Rine is standing a three-legged wooden horse up by the fire. It keeps falling over, and every time she stands it up again. \"Dad's making it another leg. Dad's hands got [b]huge.[/b] And he's got a beard. It's weird.\""
       },
       "options": [
         {
@@ -67,8 +67,8 @@
     {
       "id": "soon",
       "text": {
-        "ko": "「…응.」 토르방 쪽을 본다. 「저 아저씨도 그렇게 말했어. 그 말 할 때 울려고 했어.」",
-        "en": "\"...Okay.\" She looks toward Torvan. \"That mister said so too. He almost cried when he said it.\""
+        "ko": "「…응.」 리네가 토르방 쪽을 봅니다. 「저 아저씨도 그렇게 말했어. 그 말 할 때 울려고 했어.」",
+        "en": "\"...Okay.\" Rine looks over at Torvan. \"That mister said so too. He almost cried when he said it.\""
       },
       "end": true
     },

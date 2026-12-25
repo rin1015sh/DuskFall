@@ -6,9 +6,9 @@
  "requires": ["!house_kept_freed", "!evening_lamp_broken"],
  "steps": [
   {"cam": [82, 31], "zoom": 1.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.3},
-  {"fade": 0, "fade_sec": 1.0, "wait": 1.6, "text": {"ko": "등불이 하나 있다.", "en": "There is a single lamp."}},
+  {"fade": 0, "fade_sec": 1.0, "wait": 1.6, "text": {"ko": "등불 하나가 켜져 있습니다.", "en": "A single lamp is burning."}},
   {"cam": [82, 33], "zoom": 1.0, "sec": 2.4},
-  {"cam": [82, 35], "zoom": 0.5, "sec": 3.2, "sfx": "amb_dread", "text": {"ko": "침상이 있다. 그 옆에 사람이 서 있다. 그 옆에도. 그 너머에도.", "en": "There is a bed, and someone standing beside it. And another beside that. And beyond them, more."}},
+  {"cam": [82, 35], "zoom": 0.5, "sec": 3.2, "sfx": "amb_dread", "text": {"ko": "침상이 있고, 그 옆에 사람이 서 있습니다. 그 옆에도, 그 너머에도 [fade]계속 서 있습니다.[/fade]", "en": "There is a bed, and someone is standing beside it. There is another beside that one, and beyond them [fade]they just go on.[/fade]"}},
   {"cam": [60, 40], "zoom": 0.5, "sec": 3.0},
   {"cam": [59, 14], "zoom": 0.5, "sec": 3.6, "title": {"ko": "쉼터", "en": "The Sanctuary"}, "sub": {"ko": "안쪽 줄일수록 몸이 비쳐 보인다", "en": "The deeper the row, the more the light shows through"}},
   {"cam": "party", "zoom": 1.0, "sec": 1.4}

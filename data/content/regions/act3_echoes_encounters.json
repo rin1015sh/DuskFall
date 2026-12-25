@@ -4,9 +4,9 @@
  "encounters": [
   {"id": "gn_top_echoes", "map": "gnomon", "zone": "gnomon_top", "source": "original", "waves": [
    {"round": 2, "min": "normal", "present": "vesperon", "when": ["db_bell_right"], "foes": [], "links": [{"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}}],
-    "sign": {"ko": "서쪽 끝에서 종 줄이 팽팽해진다", "en": "Far to the west, a bell rope draws tight"}, "text": {"ko": "종골의 종이 한 번 울린다. 끝난 것은 끝났다고", "en": "The bell of Bellhollow tolls once, to say that what is over is over"}},
+    "sign": {"ko": "서쪽 끝에서 종 줄이 팽팽하게 당겨집니다", "en": "Far to the west, a bell rope draws tight"}, "text": {"ko": "종골의 종이 한 번 울립니다. 끝난 것은 끝났다고 알리는 소리입니다", "en": "The bell of Bellhollow tolls once, to say that what is over is over"}},
    {"round": 3, "min": "normal", "present": "vesperon", "when": ["sw_line_lit"], "foes": [], "links": [{"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}}],
-    "sign": {"ko": "하늘에 걸린 별빛 한 가닥이 떨린다", "en": "High above, a single thread of starlight trembles"}, "text": {"ko": "아인이 별빛 닻줄을 당긴다. 해가 한 뼘 기운다", "en": "Ain hauls on the line of starlight. The sun tilts by a hand's breadth"}}
+    "sign": {"ko": "하늘에 걸린 별빛 한 가닥이 떨립니다", "en": "High above, a single thread of starlight trembles"}, "text": {"ko": "아인이 별빛 닻줄을 당기자, 해가 한 뼘 기웁니다", "en": "Ain hauls on the line of starlight. The sun tilts by a hand's breadth"}}
   ]}
  ]
 }

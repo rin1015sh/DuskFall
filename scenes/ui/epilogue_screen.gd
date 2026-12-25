@@ -19,13 +19,17 @@ const SKIES := {
 	"still": {"from": 0.13, "to": 0.13, "sec": 0.1, "night": 0.0, "ash": 0.0},
 }
 const MARKS := {"none": 0, "half": 1, "full": 2, "line": 3}
-const CPS := 34.0  # 1초에 나오는 글자
+const TalkText := preload("res://scenes/ui/talk_text.gd")
+const TypeLabel := preload("res://scenes/ui/type_label.gd")
 
 var world: Dictionary
 var list: Array = []
 var index := -1
 var mat: ShaderMaterial
-var text: Label
+var text: RichTextLabel
+var pages: Array = []
+var page_at := 0
+var _person := ""
 var who_name: Label
 var face: TextureRect
 var face_box: PanelContainer
@@ -33,7 +37,6 @@ var next_btn: Button
 var _dots := Vector2i(480, 270)
 var _tw: Tween
 var _land_tw: Tween
-var _text_tw: Tween
 var _own: Array[Node] = []
 
 
@@ -131,12 +134,9 @@ func _build_panel(root: Control) -> void:
 	row.add_child(col)
 	who_name = S.title("", 24)
 	col.add_child(who_name)
-	text = Label.new()
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text = TypeLabel.new(21)
 	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text.add_theme_font_size_override("font_size", 20)
-	text.add_theme_constant_override("line_spacing", 7)
 	col.add_child(text)
 	next_btn = Button.new()
 	next_btn.custom_minimum_size = Vector2(150, 44)
@@ -156,9 +156,12 @@ func _input(e: InputEvent) -> void:
 
 ## 글이 나오는 중이면 마저 보이고, 다 나왔으면 다음 장
 func advance() -> void:
-	if _text_tw != null and _text_tw.is_running():
-		_text_tw.kill()
-		text.visible_ratio = 1.0
+	if text.typing:
+		text.finish()
+		return
+	if page_at < pages.size() - 1:
+		page_at += 1
+		_page()
 		return
 	if index >= list.size() - 1:
 		finished.emit()
@@ -181,14 +184,24 @@ func show_slide(i: int) -> void:
 	_land_tw.tween_method(func(v: float) -> void: mat.set_shader_parameter("swap", v), 0.0, 1.0, 0.9)
 	mat.set_shader_parameter("mark", MARKS.get(str(s.get("mark", "none")), 0))
 	_show_person(str(s.get("who", "")))
-	text.text = UiText.name_of(s["text"])
-	text.visible_ratio = 0.0
-	_text_tw = create_tween()
-	_text_tw.tween_interval(0.5)
-	_text_tw.tween_property(text, "visible_ratio", 1.0, text.text.length() / CPS)
-	next_btn.text = UiText.t("epilogue_end" if i == list.size() - 1 else "epilogue_next")
+	pages = TalkText.pages(UiText.name_of(s["text"]))
+	_person = who_name.text if who_name.visible else ""
+	page_at = 0
+	_page()
 	if i == list.size() - 1:
 		Sfx.play("far_bell")
+
+
+func _page() -> void:
+	var p: Dictionary = pages[page_at]
+	who_name.text = p["who"] if p["who"] != "" else _person  # 말하는 사람이 있으면 그 이름
+	who_name.visible = who_name.text != ""
+	text.play(p, p["who"])
+	_label_next()
+
+
+func _label_next() -> void:
+	next_btn.text = UiText.t("epilogue_end" if index == list.size() - 1 and page_at >= pages.size() - 1 else "epilogue_next")
 
 
 func _run_sky(kind: String, done := false) -> void:

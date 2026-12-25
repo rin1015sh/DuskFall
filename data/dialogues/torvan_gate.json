@@ -22,8 +22,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "토르방이 갑옷 끈을 두 번 확인한다. 세 번째로 확인한다. 「해가 지면 저 안 사람들이 다 한꺼번에 깬다. 관문으로 몰려들겠지. 15년 전처럼. …이번엔 문 앞에 누가 있어야 한다. 열어 두고 지키는 놈이.」",
-        "en": "Torvan checks his armour straps twice. Then a third time. \"When the sun sets, everyone in there wakes at once. They'll rush the gates. Like fifteen years ago. ...This time someone has to be at the gate. Someone who holds it open.\""
+        "ko": "토르방이 갑옷 끈을 확인합니다. 늘 두 번이면 끝내던 사람이 오늘은 세 번째로 확인합니다. 「해가 지면 저 안 사람들이 다 한꺼번에 깬다. 관문으로 몰려들겠지. 15년 전처럼. …이번엔 문 앞에 누가 있어야 한다. [b]열어 두고[/b] 지키는 놈이.」",
+        "en": "Torvan is checking the straps of his armour. Twice has always been enough for him, but tonight he goes over them a third time. \"When the sun sets, everyone in there wakes at once. They'll rush the gates. Like fifteen years ago. ...This time someone has to be at the gate. Someone who [b]holds it open.[/b]\""
       },
       "options": [
         {
@@ -44,7 +44,7 @@
           "goto": "held"
         },
         {"requires": ["!torvan_trusts_party"], 
-          "text": {
+          "fail_reply": {"ko": "「다른 놈을 세우면, 겁날 때 닫는다. 나도 그랬으니까. 난 두 번은 안 닫는다. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」", "en": "\"Put someone else there, and he shuts it when he gets scared. I did. I won't do it twice. ...This time [b]I[/b] decide.\" Torvan pulls a strap tight, then pulls the same one again. After that he gets to his feet. \"Good. ...Good. Thanks, once I'm back alive.\""}, "text": {
             "ko": "문 앞에는 다른 사람도 설 수 있어요. 아이 곁에는 당신뿐이에요.",
             "en": "Someone else can stand at a gate. Only you can stand by your child."
           },
@@ -57,7 +57,7 @@
           "fail": "held_sorry"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "「그래. 그 줄은 같이 끊었지. 그래서 간다. 이번엔 더 많이 나온다. 막아서는 놈이 없어야 하고. …이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」", "en": "\"We did. We cut that rope together. That's why I'm going. There'll be more of them this time, and nobody should be in their way. ...This time [b]I[/b] decide.\" Torvan pulls a strap tight, then pulls the same one again. After that he gets to his feet. \"Good. ...Good. Thanks, once I'm back alive.\""}, "text": {
             "ko": "묶인 사람들도 같이 풀어 줬잖아요. 한 번만 더 내 말 듣고, 리네한테 가요.",
             "en": "We untied those people together, didn't we? Listen to me once more, and go to Rine."
           },
@@ -73,7 +73,7 @@
           "fail": "held_sorry"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "「해는 너희가 맡아라. 그 애는 관문 안에 있다. 깨면 문으로 뛸 거다. 그때 문이 [b]열려 있어야[/b] 한다. …이번엔 내가 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」", "en": "\"The sun's your job. She's inside that gate. When she wakes, she'll run for it. It has to be [b]open.[/b] ...This time I decide.\" Torvan pulls a strap tight, then pulls the same one again. After that he gets to his feet. \"Good. ...Good. Thanks, once I'm back alive.\""}, "text": {
             "ko": "리네 곁에 있으려면 해를 잡는 손부터 막아야죠. 같이 올라가요.",
             "en": "If you want to be with Rine, we have to stop the hand that catches the sun. Climb with us."
           },
@@ -94,12 +94,12 @@
     {
       "id": "bargain",
       "text": {
-        "ko": "「…다섯 살 그대로. 아프지 않고. 영원히.」 칼을 쥔다. 「밤마다 그 말을 듣는다. 깨면 싫다고 한다. 애는 커야 한다. 이도 빠지고. 내가 늙는 것도 보고.」",
-        "en": "\"...Five forever. No pain. Always.\" He grips the sword. \"I hear it every night. I wake, and I say no. A child should grow. Lose her teeth. Watch me get old.\""
+        "ko": "「…다섯 살 그대로. 아프지 않고. [wave]영원히.[/wave]」 토르방이 칼을 꽉 쥡니다. 「밤마다 그 말을 듣는다. 깨면 싫다고 한다. 애는 [b]커야[/b] 한다. 이도 빠지고. 내가 늙는 것도 보고.」",
+        "en": "\"...Five forever. No pain. [wave]Always.[/wave]\" Torvan's grip tightens on his sword. \"I hear it every night. I wake, and I say no. A child should [b]grow.[/b] Lose her teeth. Watch me get old.\""
       },
       "options": [
         {
-          "text": {
+          "reply": {"ko": "「그래. 됐다.」 토르방이 고개를 끄덕이고 칼에서 손을 뗍니다. 「그럼 관문 얘기다. 해가 지면 다 한꺼번에 몰려나온다. 문 앞에 누가 있어야 한다. 열어 두고 지키는 놈이.」", "en": "\"Right. That'll do.\" Torvan nods and takes his hand off the sword. \"The gate, then. When the sun sets they'll all come out at once. Someone has to be there. Someone who holds it open.\""}, "text": {
             "ko": "그 대답이면 됐어요.",
             "en": "That's answer enough."
           },
@@ -110,9 +110,9 @@
     {
       "id": "held",
       "text": {
-        "ko": "「고맙다는 말은 살아서 돌아온 다음에 하지.」 나무 말을 당신 손에 쥐여 준다. 「다리 네 개. 다 깎았다.」",
-        "en": "\"I'll say thanks when I get back alive.\" He presses the wooden horse into your hand. \"Four legs. Finished.\""
-      }, "says": [{"requires": ["torvan_daughter_left", "!torvan_daughter_woken"], "text": {"ko": "「고맙다는 말은 살아서 돌아온 다음에 하지.」 빈 주머니를 두드린다. 나무 말이 있던 자리다. 「다리 하나 남았다. 돌아와서 깎는다. …먼저 깨면 말해 줘라. 문 앞에 있다고.」", "en": "\"I'll say thanks when I get back alive.\" He pats an empty pocket, where the wooden horse used to be. \"One leg to go. I'll carve it when I'm back. ...If she wakes first, tell her. I'm at the gate.\""}}, {"requires": ["torvan_daughter_woken"], "text": {"ko": "「고맙다는 말은 살아서 돌아온 다음에 하지.」 나무 말을 리네 손에 쥐여 준다. 「다리 네 개. 다 깎았다.」", "en": "\"I'll say thanks when I get back alive.\" He presses the wooden horse into Rine's hand. \"Four legs. Finished.\""}}],
+        "ko": "「고맙다는 말은 살아서 돌아온 다음에 하지.」 토르방이 당신 손에 나무 말을 쥐여 줍니다. 「다리 네 개. [b]다 깎았다.[/b]」",
+        "en": "\"I'll say thanks when I get back alive.\" Torvan presses the wooden horse into your hand. \"Four legs. [b]Finished.[/b]\""
+      }, "says": [{"requires": ["torvan_daughter_left", "!torvan_daughter_woken"], "text": {"ko": "「고맙다는 말은 살아서 돌아온 다음에 하지.」 토르방이 빈 주머니를 두드립니다. 나무 말을 넣고 다니던 자리입니다. 「다리 하나 남았다. 돌아와서 깎는다. …먼저 깨면 말해 줘라. [slow]문 앞에 있다고.[/slow]」", "en": "\"I'll say thanks when I get back alive.\" Torvan pats an empty pocket, the one where he used to carry the wooden horse. \"One leg to go. I'll carve it when I'm back. ...If she wakes first, tell her. [slow]I'm at the gate.[/slow]\""}}, {"requires": ["torvan_daughter_woken"], "text": {"ko": "「고맙다는 말은 살아서 돌아온 다음에 하지.」 토르방이 리네의 손에 나무 말을 쥐여 줍니다. 「다리 네 개. [b]다 깎았다.[/b]」", "en": "\"I'll say thanks when I get back alive.\" Torvan presses the wooden horse into Rine's hand. \"Four legs. [b]Finished.[/b]\""}}],
       "effects": [
         {
           "type": "set_flag",
@@ -128,8 +128,8 @@
     {
       "id": "held_sorry",
       "text": {
-        "ko": "「…맞는 말이다. 그래도 간다. 이번엔 내가 정한다.」 끈을 당긴다. 「됐다.」 한 번 더 당긴다. 「됐다.」 일어선다. 「고맙다는 말은 살아서 돌아온 다음에.」",
-        "en": "\"...You're right. I'm still going. This time I decide.\" He pulls a strap. \"Good.\" Pulls it again. \"Good.\" He stands. \"Thanks, once I'm back alive.\""
+        "ko": "「…맞는 말이다. 그래도 간다. 이번엔 [b]내가[/b] 정한다.」 토르방이 끈을 당겨 보고, 같은 끈을 한 번 더 당겨 봅니다. 그러고는 자리에서 일어섭니다. 「됐다. …됐다. 고맙다는 말은 살아서 돌아온 다음에.」",
+        "en": "\"...You're right. I'm still going. This time [b]I[/b] decide.\" Torvan pulls a strap tight, then pulls the same one again. After that he gets to his feet. \"Good. ...Good. Thanks, once I'm back alive.\""
       },
       "effects": [
         {
@@ -146,9 +146,9 @@
     {
       "id": "stayed",
       "text": {
-        "ko": "토르방이 갑옷 끈을 푼다. 하나, 그리고 하나 더. 손에 나무 말이 있다. 「…그래. 15년을 문만 지켰다. 하루쯤 안 지켜도 되겠지.」",
-        "en": "Torvan undoes a strap of his armour. Then another. The wooden horse is in his hand. \"...Right. Fifteen years guarding gates. I suppose I can leave one alone for a day.\""
-      }, "says": [{"requires": ["torvan_daughter_left", "!torvan_daughter_woken"], "text": {"ko": "토르방이 불을 본다. 손이 비어 있다. 나무 말은 관문 마을에서 리네가 쥐고 있다. 「…그래. 15년을 문만 지켰다. 하루쯤은 애 곁에 있어도 되겠지.」", "en": "Torvan looks at the fire. His hands are empty. The wooden horse is in the gate village, in Rine's. \"...Right. Fifteen years guarding gates. I suppose I can sit by my girl for a day.\""}}, {"requires": ["torvan_daughter_woken"], "text": {"ko": "토르방이 갑옷 끈을 풀다 멈춘다. 리네가 그의 무릎에 기대 잠들어 있다. 「…그래. 15년을 문만 지켰다. 하루쯤은 애 곁에 있어도 되겠지.」 목소리를 낮춘다. 「깨우지 마라.」", "en": "Torvan stops halfway through undoing a strap. Rine is asleep against his knee. \"...Right. Fifteen years guarding gates. I suppose I can sit by my girl for a day.\" He lowers his voice. \"Don't wake her.\""}}],
+        "ko": "토르방이 갑옷 끈을 하나 풀고, 또 하나를 풉니다. 손에는 나무 말이 들려 있습니다. 「…그래. 15년을 문만 지켰다. 하루쯤 안 지켜도 되겠지.」",
+        "en": "Torvan undoes one strap of his armour, and then another. The wooden horse is in his hand. \"...Right. Fifteen years guarding gates. I suppose I can leave one alone for a day.\""
+      }, "says": [{"requires": ["torvan_daughter_left", "!torvan_daughter_woken"], "text": {"ko": "토르방이 가만히 불을 봅니다. 손은 비어 있습니다. 나무 말은 관문 마을에 있는 리네가 쥐고 있으니까요. 「…그래. 15년을 문만 지켰다. 하루쯤은 애 곁에 있어도 되겠지.」", "en": "Torvan looks quietly at the fire. His hands are empty, because the wooden horse is in the gate village, in Rine's. \"...Right. Fifteen years guarding gates. I suppose I can sit by my girl for a day.\""}}, {"requires": ["torvan_daughter_woken"], "text": {"ko": "갑옷 끈을 풀던 토르방의 손이 멈춥니다. 리네가 그의 무릎에 기대 잠들어 있습니다. 「…그래. 15년을 문만 지켰다. 하루쯤은 애 곁에 있어도 되겠지. [whisper]깨우지 마라.[/whisper]」", "en": "Torvan's hands stop halfway through undoing a strap. Rine has fallen asleep against his knee. \"...Right. Fifteen years guarding gates. I suppose I can sit by my girl for a day. [whisper]Don't wake her.[/whisper]\""}}],
       "effects": [
         {
           "type": "set_flag",
@@ -160,8 +160,8 @@
     {
       "id": "stayed_party",
       "text": {
-        "ko": "「…그래. 그 애 곁에 있으려면 꼭대기에 가야지.」 관문 쪽을 보던 몸을 돌린다. 「가자. 칼 들고.」",
-        "en": "\"...Right. To be by her, I have to go to the top.\" He turns from the gate. \"Let's go. Blades out.\""
+        "ko": "「…그래. 그 애 곁에 있으려면 꼭대기에 가야지.」 관문 쪽만 보고 있던 토르방이 당신 쪽으로 몸을 돌립니다. 「가자. [b]칼 들고.[/b]」",
+        "en": "\"...Right. To be by her, I have to go to the top.\" Torvan has been facing the gate all this time, and now he turns to you. \"Let's go. [b]Blades out.[/b]\""
       },
       "effects": [
         {

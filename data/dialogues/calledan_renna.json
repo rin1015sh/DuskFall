@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "레나는 베 짜는 북을 손에 쥔 채 왔다. 두고 오는 걸 잊은 모양이다. 「여기까지 걸었어요. 하나만 물으려고요. 당신들이 다녀간 뒤로 오다가 밤마다 쉰셋까지 세요. 쉰둘이었잖아요. 늘 쉰둘이었는데.」",
-    "en": "Renna has come with the shuttle still in her hand. She seems to have forgotten to leave it. \"I walked all this way to ask one thing. Since you left, Oda counts to fifty-three every night. It was fifty-two. It was always fifty-two.\""
+    "ko": "레나는 베 짜는 북을 손에 쥔 채로 왔습니다. 집에 두고 오는 걸 잊은 모양입니다. 「여기까지 걸었어요. 하나만 물으려고요. 당신들이 다녀간 뒤로 오다가 밤마다 쉰셋까지 세요. 쉰둘이었잖아요. [slow]늘 쉰둘이었는데.[/slow]」",
+    "en": "Renna has come with her weaving shuttle still in her hand. She must have forgotten to leave it at home. \"I walked all this way to ask one thing. Since you left, Oda counts to fifty-three every night. It was fifty-two. [slow]It was always fifty-two.[/slow]\""
    },
    "options": [
     {
@@ -43,8 +43,8 @@
   {
    "id": "told",
    "text": {
-    "ko": "북을 쥔 손에 힘이 들어갔다가 풀린다. 「…장화 값은 받았어요, 거기서?」 대답을 기다리지 않는다. 「됐어요. 말해 줬으니까 됐어요. 돌아가서 내가 말할게요. 내 목소리로 하는 게 나아요. 거기 사람들은 내 욕은 들어 봤거든요.」",
-    "en": "Her grip tightens on the shuttle, then lets go. \"…Did you get paid for that? In boots?\" She doesn't wait for an answer. \"Never mind. You told me, that'll do. I'll go home and say it myself. It's better coming from me. They've heard me swear before.\""
+    "ko": "북을 쥔 레나의 손에 힘이 꽉 들어갔다가 풀립니다. 「…장화 값은 받았어요, 거기서?」 그렇게 물어 놓고 대답은 기다리지 않습니다. 「됐어요. 말해 줬으니까 됐어요. 돌아가서 내가 말할게요. 내 목소리로 하는 게 나아요. 거기 사람들은 내 욕은 들어 봤거든요.」",
+    "en": "Renna's hand tightens hard on the shuttle, and then lets go. \"…Did you get paid for that? In boots?\" She asks, but she doesn't wait for your answer. \"Never mind. You told me, that'll do. I'll go home and say it myself. It's better coming from me. They've heard me swear before.\""
    },
    "effects": [
     {
@@ -71,8 +71,8 @@
   {
    "id": "lied",
    "text": {
-    "ko": "레나의 눈이 당신의 신발에 가서 멎는다. 「…좋은 장화네요. 둑지기 거랑 똑같이 생겼어요.」 북을 고쳐 쥐고 돌아선다. 「나이 들면 그렇죠. 그런가 봐요.」",
-    "en": "Renna's eyes come to rest on your feet. \"…Good boots. Just like the dam-keeper's.\" She takes a fresh grip on the shuttle and turns away. \"That's what happens when you get old. I suppose.\""
+    "ko": "레나의 눈이 당신의 신발로 내려가 멎습니다. 「…좋은 장화네요. [slow]둑지기 거랑 똑같이 생겼어요.[/slow]」 그러고는 북을 고쳐 쥐고 돌아섭니다. 「나이 들면 그렇죠. 그런가 봐요.」",
+    "en": "Renna's eyes drop to your feet and stay there. \"…Good boots. [slow]Just like the dam-keeper's.[/slow]\" Then she takes a fresh grip on her shuttle and turns away. \"That's what happens when you get old. I suppose.\""
    },
    "effects": [
     {

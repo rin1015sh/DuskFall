@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "토르방이 굳은 아이 앞에 앉아 있다. 돌아보지 않는다. 「늦었군. 아니, 내가 일찍 온 거지. 15년 늦게.」",
-        "en": "Torvan sits before the frozen child. He doesn't turn. \"You're late. No. I came early. Fifteen years late.\""
+        "ko": "토르방이 굳은 아이 앞에 앉아 있습니다. 당신이 온 것을 알 텐데도 돌아보지 않습니다. 「늦었군. 아니, 내가 일찍 온 거지. [slow]15년 늦게.[/slow]」",
+        "en": "Torvan is sitting in front of the frozen child. He must know you're there, but he doesn't turn around. \"You're late. No. I came early. [slow]Fifteen years late.[/slow]\""
       },
       "options": [
         {
@@ -46,8 +46,8 @@
     {
       "id": "no",
       "text": {
-        "ko": "「난 한 번 문을 닫았다. 두 번은 안 한다고 했지. 너희는 했고.」 다시 아이를 본다. 「가라.」",
-        "en": "\"I shut a gate once. I said I wouldn't do it twice. You did.\" He looks back at the child. \"Go.\""
+        "ko": "「난 한 번 문을 닫았다. 두 번은 안 한다고 했지. [b]너희는 했고.[/b]」 토르방은 그 말만 하고 다시 아이를 봅니다. 「가라.」",
+        "en": "\"I shut a gate once. I said I wouldn't do it twice. [b]You did.[/b]\" That's all he has to say, and he turns back to the child. \"Go.\""
       },
       "options": [
         {
@@ -62,8 +62,8 @@
     {
       "id": "shard",
       "text": {
-        "ko": "새벽 조각이 손안에서 부서진다. 빛이 물처럼 흘러 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번진다. 손바닥에는 재만 남는다.",
-        "en": "The dawn shard crumbles in your hand. Its light runs like water from the child's outstretched fingertips to her arm, and from her arm to her cheek. Only ash is left on your palm."
+        "ko": "[gold]새벽 조각[/gold]이 당신 손안에서 부서집니다. 거기서 나온 빛이 물처럼 흘러, 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번져 갑니다. 당신 손바닥에 남은 것은 재뿐입니다.",
+        "en": "[gold]The dawn shard[/gold] crumbles in your hand. The light runs out of it like water, from the child's outstretched fingertips to her arm, and from her arm to her cheek. All that's left on your palm is ash."
       },
       "effects": [
         {
@@ -84,8 +84,8 @@
     {
       "id": "woken",
       "text": {
-        "ko": "리네가 숨을 몰아쉰다. 낯선 남자를 올려다본다. 「…아저씨 누구야?」 토르방은 대답 대신 나무 말을 내민다. 다리가 셋인 말을 아이가 받아 든다. 그제야 당신 쪽을 본다. 「…고맙다는 말은 안 하겠다. 너희한텐.」",
-        "en": "Rine gasps, and looks up at a stranger. \"...Who are you, mister?\" Instead of answering, Torvan holds out a wooden horse with three legs. The child takes it. Only then does he look your way. \"...I won't thank you. Not you.\""
+        "ko": "리네가 숨을 몰아쉬더니 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「…아저씨 누구야?」 토르방은 대답하지 않고 다리가 셋인 나무 말을 내밉니다. 아이가 그것을 받아 들자, 그제야 당신 쪽을 봅니다. 「…고맙다는 말은 안 하겠다. [b]너희한텐.[/b]」",
+        "en": "Rine gasps for breath, then looks up at the stranger in front of her. Rine: \"...Who are you, mister?\" Torvan doesn't answer. He holds out a wooden horse with three legs, and only when the child has taken it does he look your way. \"...I won't thank you. [b]Not you.[/b]\""
       },
       "effects": [
         {
@@ -98,8 +98,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "토르방은 끝내 돌아보지 않는다. 아이의 뻗은 손 옆에 제 손을 나란히 놓고 있다.",
-        "en": "Torvan never turns around. He has laid his own hand beside the child's outstretched one."
+        "ko": "토르방은 끝내 돌아보지 않습니다. 당신이 떠날 때 보니, 아이의 뻗은 손 옆에 제 손을 나란히 내밀고 있습니다.",
+        "en": "Torvan never does turn around. As you leave, you see that he's holding his own hand out beside the child's outstretched one."
       },
       "end": true
     }

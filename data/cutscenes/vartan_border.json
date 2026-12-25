@@ -5,7 +5,7 @@
  "on": {"zone": "border"},
  "steps": [
   {"cam": "party", "zoom": 1.0, "cut": true, "light": {"exposure": 1.0, "tint": [1.2, 1.0, 0.74]}, "light_sec": 0.8, "wait": 0.6},
-  {"cam": [153, 92], "zoom": 0.5, "sec": 3.0, "sfx": "arcane", "text": {"ko": "가까이 오니 소리가 먼저 사라진다. 바람도, 발소리도.", "en": "Close up, the sound goes first. The wind. Your own footsteps."}},
+  {"cam": [153, 92], "zoom": 0.5, "sec": 3.0, "sfx": "arcane", "text": {"ko": "가까이 다가가자 소리부터 사라집니다. 바람 소리도, 당신의 발소리도 [fade]들리지 않습니다.[/fade]", "en": "As you come close, the sound is the first thing to go. You can't hear the wind, or even [fade]your own footsteps.[/fade]"}},
   {"cam": [155, 84], "zoom": 0.5, "sec": 3.0, "title": {"ko": "황혼 경계", "en": "The Dusk Border"}, "sub": {"ko": "여기서부터 해가 지지 않는다", "en": "From Here the Sun Does Not Set"}},
   {"cam": "party", "zoom": 1.0, "sec": 1.4}
  ],

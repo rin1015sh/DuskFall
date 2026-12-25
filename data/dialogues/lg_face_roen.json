@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "판사가 분수 턱에 올라서 있다. 굳은 사람과 산 사람이 섞여 듣는다. 한 줄을 읽고, 숨을 쉬고, 또 한 줄을 읽는다. 줄과 줄 사이가 조금씩 길어진다. 「열한 줄까지 왔소. 서른 줄이오. 끝까지 갈 거요.」", "en": "The judge stands on the rim of the fountain, and the stopped and the living listen together. A line, a breath, another line. The gaps are growing longer. \"I'm at the eleventh. There are thirty. I'll get to the end.\""}, "options": [{"text": {"ko": "왕한테도 전할게요.", "en": "We'll take it to the king."}, "goto": "king"}]},
+  {"id": "greet", "text": {"ko": "판사가 분수 턱에 올라서서 판결문을 읽고, 산 사람들이 굳은 사람들 틈에 섞여 듣고 있습니다. 한 줄을 읽고 숨을 고른 다음 또 한 줄을 읽습니다. 그런데 줄과 줄 사이가 조금씩 길어지는 것 같습니다. 「열한 줄까지 왔소. 서른 줄이오. [slow]끝까지 갈 거요.[/slow]」", "en": "The judge is standing on the rim of the fountain, reading out the verdict, and the living have gathered among the stopped to listen. There's a line, then a breath, then another line. But the gaps between them seem to be getting longer. \"I'm at the eleventh. There are thirty. [slow]I'll get to the end.[/slow]\""}, "options": [{"text": {"ko": "왕한테도 전할게요.", "en": "We'll take it to the king."}, "goto": "king"}]},
   {"id": "king", "text": {"ko": "「전할 것 없소. 탑까지 들릴 거요. 거기 있는 사람한테 하나만 물어 주시오. 물었느냐고.」", "en": "\"No need. It carries as far as the tower. Only ask him one thing for me, when you get there. Ask him whether he asked.\""}, "effects": [{"type": "end"}], "end": true}
  ],
  "source": "original"

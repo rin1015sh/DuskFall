@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "티스가 동전을 굴린다.",
-        "en": "Tis rolls a coin."
+        "ko": "티스가 손가락 사이로 동전을 굴리고 있습니다.",
+        "en": "Tis is rolling a coin across her knuckles."
       },
       "options": [
         {
@@ -80,8 +80,8 @@
     {
       "id": "night",
       "text": {
-        "ko": "동전이 떨어진다. 티스가 주울 생각을 안 한다. 「…떨어뜨렸네. 처음이야. 웃긴 게 뭔지 알아? 8년 동안 내가 흉내 낸 그 목소리, 그거 아빠한테 쓰던 목소리야. 나한테 쓰던 게 아니라. 엄마가 날 어떻게 불렀는지는… 기억도 안 나.」",
-        "en": "The coin drops. Tis makes no move to pick it up. \"...Dropped it. First time ever. You know what's funny? That voice I did for eight years, it's the one she used for Dad. Not the one for me. How she used to call me, I... can't even remember.\""
+        "ko": "동전이 티스의 손에서 떨어져 바닥에 구릅니다. 한 번도 놓친 적이 없던 동전인데, 티스는 주울 생각도 하지 않습니다. 「…떨어뜨렸네. 처음이야. 웃긴 게 뭔지 알아? 8년 동안 내가 흉내 낸 그 목소리, 그거 아빠한테 쓰던 목소리야. 나한테 쓰던 게 아니라. 엄마가 날 어떻게 불렀는지는… [fade]기억도 안 나.[/fade]」",
+        "en": "The coin slips out of Tis's hand and rolls away across the ground. She has never once dropped it, and now she doesn't even move to pick it up. \"...Dropped it. First time ever. You know what's funny? That voice I did for eight years, it's the one she used for Dad. Not the one for me. How she used to call me, I... [fade]can't even remember.[/fade]\""
       },
       "options": [
         {
@@ -102,8 +102,8 @@
     {
       "id": "own",
       "text": {
-        "ko": "티스가 입을 연다. 닫는다. 다시 연다. 「…티스.」 코를 훌쩍이며 웃는다. 「이상하다. 내 목소리가 제일 어색해.」",
-        "en": "Tis opens her mouth. Closes it. Opens it. \"...Tis.\" She laughs, sniffling. \"Weird. My own voice sounds the strangest.\""
+        "ko": "티스가 입을 열었다가 그냥 다물고, 다시 엽니다. 이번에 나온 것은 누구의 흉내도 아닙니다. 「…[drop]티스.[/drop]」 티스는 코를 훌쩍이면서 웃습니다. 「이상하다. 내 목소리가 제일 어색해.」",
+        "en": "Tis opens her mouth, shuts it again, and then opens it once more. What comes out this time isn't an impression of anyone. \"...[drop]Tis.[/drop]\" She sniffles, and laughs. \"Weird. My own voice sounds the strangest.\""
       },
       "effects": [
         {
@@ -124,8 +124,8 @@
     {
       "id": "not_yet",
       "text": {
-        "ko": "「다음에. 오늘은 남의 목소리도 안 나와.」 동전을 발로 끌어온다.",
-        "en": "\"Another time. Tonight I can't even do other people's.\" She drags the coin closer with her foot."
+        "ko": "「다음에. 오늘은 남의 목소리도 안 나와.」 티스는 떨어진 동전을 줍는 대신 발로 슬슬 끌어옵니다.",
+        "en": "\"Another time. Tonight I can't even do other people's.\" Instead of picking up the coin, Tis drags it closer with her foot."
       },
       "options": [
         {
@@ -140,8 +140,8 @@
     {
       "id": "per",
       "text": {
-        "ko": "「오늘은 나를 '로웨나'라고 불렀어. 커튼도 없는데.」 동전을 쥔다. 「…그냥 '응' 했어. 내 목소리로. 근데 그것도 통하더라.」",
-        "en": "\"Today he called me 'Rowena'. There wasn't even a curtain.\" She grips the coin. \"...I just said 'yeah'. In my own voice. And that worked too.\""
+        "ko": "티스는 동전을 굴리지 않고 손안에 꼭 쥐고 있습니다. 「오늘은 나를 '로웨나'라고 불렀어. 커튼도 없는데. …그냥 '응' 했어. 내 목소리로. 근데 그것도 통하더라.」",
+        "en": "Tis isn't rolling the coin. She has it gripped tight in her hand. \"Today he called me 'Rowena'. There wasn't even a curtain. ...I just said 'yeah'. In my own voice. And that worked too.\""
       },
       "options": [
         {
@@ -156,8 +156,8 @@
     {
       "id": "tricked",
       "text": {
-        "ko": "「'아빠 아직 버티니?' '그럼, 버티지.' 이걸 하루에 여섯 번. 여섯 번이면 단골인데, 단골 할인도 없이.」 동전을 튕기려다 만다. 「나 원래 이 일 잘했는데. 요즘은 숨이 차.」",
-        "en": "\"'Is your father still hanging on?' 'Course he is.' Six times a day. Six times makes her a regular, and she doesn't even get the discount.\" She goes to flip the coin, and doesn't. \"I used to be good at this. These days I run out of breath.\""
+        "ko": "「'[wave]아빠 아직 버티니?[/wave]' '그럼, 버티지.' 이걸 하루에 여섯 번. 여섯 번이면 단골인데, 단골 할인도 없이.」 티스는 동전을 튕기려다가 그만둡니다. 「나 원래 이 일 잘했는데. 요즘은 [fade]숨이 차.[/fade]」",
+        "en": "\"'[wave]Is your father still hanging on?[/wave]' 'Course he is.' Six times a day. Six times makes her a regular, and she doesn't even get the discount.\" Tis goes to flip her coin, then thinks better of it. \"I used to be good at this. These days I [fade]run out of breath.[/fade]\""
       },
       "options": [
         {
@@ -172,8 +172,8 @@
     {
       "id": "expose",
       "text": {
-        "ko": "티스가 웃는다. 웃음이 제때 안 끝난다. 「아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 손님들이 다 알면 그 장사는 끝이야.」 짐을 싼다. 동전 하나를 당신 손에 쥐여 준다. 「거스름돈.」",
-        "en": "Tis laughs. The laugh goes on too long. \"Ah. Right. So everyone finds out. ...Then I'm going. Once the customers know, the trade's dead.\" She packs. She presses a coin into your hand. \"Your change.\""
+        "ko": "티스가 웃습니다. 그런데 끝나야 할 데서 웃음이 끝나지 않습니다. 「아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 손님들이 다 알면 그 장사는 끝이야.」 티스는 정말로 짐을 싸더니, 가기 전에 당신 손에 동전 하나를 쥐여 줍니다. 「거스름돈.」",
+        "en": "Tis laughs, and the laugh keeps going past the place where it should have ended. \"Ah. Right. So everyone finds out. ...Then I'm going. Once the customers know, the trade's dead.\" She really does pack her things. Before she goes, she presses a coin into your hand. \"Your change.\""
       },
       "effects": [
         {
@@ -190,8 +190,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「'내 말투 흉내 내지 마.' …어때, 똑같지? 끝에서 턱 드는 것까지. 안 할게. 아마.」",
-        "en": "\"'Stop copying how I talk.' ...Spot on, isn't it? Even the chin going up at the end. I'll stop. Probably.\""
+        "ko": "「'[wave]내 말투 흉내 내지 마.[/wave]' …어때, 똑같지? 끝에서 턱 드는 것까지. 안 할게. 아마.」",
+        "en": "\"'[wave]Stop copying how I talk.[/wave]' ...Spot on, isn't it? Even the chin going up at the end. I'll stop. Probably.\""
       },
       "options": [
         {

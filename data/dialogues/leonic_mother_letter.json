@@ -21,8 +21,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "레오닉이 편지를 끝까지 읽고, 첫 줄로 돌아가 다시 읽는다. 「…열병이었다고 들었습니다. 장례도 치렀습니다. 관이 가볍다고는 생각했습니다만, 열두 살이라, 관이란 원래 그런 줄로만 알았습니다.」",
-    "en": "Leonic reads the letter to the end, goes back to the first line, and reads it again. \"...I was told it was a fever. We held a funeral. It did seem to me that the coffin was light, but I was twelve, and I supposed that was simply how they were.\""
+    "ko": "레오닉이 편지를 끝까지 읽더니, 첫 줄로 돌아가 다시 읽습니다. 「…열병이었다고 들었습니다. 장례도 치렀습니다. 관이 가볍다고는 생각했습니다만, [tremble]열두 살이라,[/tremble] 관이란 원래 그런 줄로만 알았습니다.」",
+    "en": "Leonic reads the letter through to the end, then goes back to the first line and reads it again. \"...I was told it was a fever. We held a funeral. It did seem to me that the coffin was light, [tremble]but I was twelve,[/tremble] and I supposed that was simply how they were.\""
    },
    "options": [
     {
@@ -51,8 +51,8 @@
   {
    "id": "first",
    "text": {
-    "ko": "「예. 그래서 아버지께서는 늘 둘째 줄부터 세셨군요. 장부가 꼭 하나씩 맞지 않아서, 저는 아버지가 틀리신 줄 알고 몰래 고쳐 놓곤 했습니다.」 웃으려다 만다.",
-    "en": "\"Yes. So that is why Father always counted from the second line. The books were always out by one, and I thought he had slipped, and used to correct it when he wasn't looking.\" The laugh doesn't quite come."
+    "ko": "「예. 그래서 아버지께서는 늘 둘째 줄부터 세셨군요. 장부가 꼭 하나씩 맞지 않아서, 저는 아버지가 틀리신 줄 알고 몰래 고쳐 놓곤 했습니다.」 레오닉이 우스운 이야기를 한 것처럼 웃으려다가, 끝내 웃지 못합니다.",
+    "en": "\"Yes. So that is why Father always counted from the second line. The books were always out by one, and I thought he had slipped, and used to correct it when he wasn't looking.\" Leonic tries to laugh, as if it had been a funny story, but she can't quite manage it."
    },
    "options": [
     {
@@ -67,8 +67,8 @@
   {
    "id": "hat",
    "text": {
-    "ko": "모자를 벗는다. 안쪽 띠에 실로 꿰맨 글자가 둘 있다. 「…여태 상표인 줄 알았습니다. 이것도 어머니 글씨였군요.」 다시 쓴다. 이번에는 바로 쓴다.",
-    "en": "The hat comes off. Two letters are stitched into the band. \"...All this time I took them for a maker's mark. So this is her hand, too.\" It goes back on. Straight, this time."
+    "ko": "레오닉이 모자를 벗어 안쪽을 보여 줍니다. 띠에 실로 꿰맨 글자가 둘 있습니다. 「…여태 상표인 줄 알았습니다. 이것도 어머니 글씨였군요.」 레오닉이 모자를 다시 씁니다. 늘 깊이 눌러쓰더니 이번에는 바로 씁니다.",
+    "en": "Leonic takes off the hat and shows you the inside. Two letters are stitched into the band. \"...All this time I took them for a maker's mark. So this is her hand, too.\" She puts the hat back on. She usually pulls it down low, but this time she sets it straight."
    },
    "options": [
     {
@@ -83,8 +83,8 @@
   {
    "id": "sit",
    "text": {
-    "ko": "한동안 종이 만지는 소리만 난다. 「…예의상 여쭙습니다만, 얼마나 앉아 계실 생각이십니까.」 대답을 기다리지 않는다. 「조금만 더요.」",
-    "en": "For a while there's only the sound of fingers on paper. \"...I ask purely out of courtesy: how long do you intend to sit there?\" She doesn't wait for an answer. \"A little longer. Please.\""
+    "ko": "당신이 옆에 앉고도 한동안은 레오닉이 편지를 만지는 소리만 납니다. 「…예의상 여쭙습니다만, 얼마나 앉아 계실 생각이십니까.」 그렇게 물어 놓고, 레오닉은 당신이 대답하기도 전에 말을 잇습니다. 「[whisper]조금만 더요.[/whisper]」",
+    "en": "You sit down beside her, and for a while the only sound is Leonic's fingers on the paper. \"...I ask purely out of courtesy: how long do you intend to sit there?\" Then she goes on before you can answer. \"[whisper]A little longer. Please.[/whisper]\""
    },
    "options": [
     {
@@ -99,8 +99,8 @@
   {
    "id": "fold",
    "text": {
-    "ko": "편지를 접힌 자국대로 접는다. 「하나부터 세겠습니다. 어머니 다음이 저니까 둘까지는 셌습니다. 나머지는 가서 세어야지요. 칼레단으로 이천 명이 걸어가고 있습니다.」",
-    "en": "Leonic folds the letter along its own creases. \"I'll count from one, then. Mother first, and I come after her, so that is two. The rest we must go and count in person. There are two thousand people walking to Calledan.\""
+    "ko": "레오닉이 편지를 접혀 있던 자국 그대로 조심스럽게 접습니다. 「하나부터 세겠습니다. 어머니 다음이 저니까 둘까지는 셌습니다. 나머지는 가서 세어야지요. 칼레단으로 이천 명이 걸어가고 있습니다.」",
+    "en": "Leonic carefully folds the letter along its old creases. \"I'll count from one, then. Mother first, and I come after her, so that is two. The rest we must go and count in person. There are two thousand people walking to Calledan.\""
    },
    "effects": [
     {

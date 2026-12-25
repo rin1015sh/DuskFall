@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "사이라가 활을 닦는다. 다 닦은 데를 또 닦는다.",
-        "en": "Sayra polishes her bow. She goes back over the part she's just done."
+        "ko": "사이라가 모닥불 곁에서 활을 닦고 있습니다. 가만 보니 다 닦은 데를 또 닦습니다.",
+        "en": "Sayra is polishing her bow by the fire. Watch her for a moment and you'll see she keeps going back over the part she's just done."
       },
       "options": [
         {
@@ -97,8 +97,8 @@
     {
       "id": "will_tell",
       "text": {
-        "ko": "활을 내려놓는다. 「…경계 안에서 만나면, 말할게. 남한테 듣는 것보단… 응. 내 입으로.」",
-        "en": "She sets down the bow. \"...When we find him, inside the border. I'll say it. Better than hearing it from some... yeah. From me.\""
+        "ko": "사이라가 닦던 활을 내려놓습니다. 「…경계 안에서 만나면, 말할게. 남한테 듣는 것보단… 응. [drop]내 입으로.[/drop]」",
+        "en": "Sayra stops polishing and sets the bow down. \"...When we find him, inside the border. I'll say it. Better than hearing it from some... yeah. [drop]From me.[/drop]\""
       },
       "effects": [
         {
@@ -119,8 +119,8 @@
     {
       "id": "not_yet",
       "text": {
-        "ko": "「맞는 말이야. 근데 넌 단장님이 활 드는 거 못 봤잖아. 표식 있는 사람한테. 난…」 다시 닦기 시작한다. 「생각해 볼게.」",
-        "en": "\"You're right. But you've never seen him raise a bow. At someone with the mark. I've...\" She goes back to polishing. \"I'll think about it.\""
+        "ko": "「맞는 말이야. 근데 넌 단장님이 활 드는 거 못 봤잖아. 표식 있는 사람한테. 난… 생각해 볼게.」 사이라는 다시 활을 닦기 시작합니다. 그 이야기는 더 하고 싶지 않은 모양입니다.",
+        "en": "\"You're right. But you've never seen him raise a bow. At someone with the mark. I've... I'll think about it.\" She goes back to polishing. It looks as if she doesn't want to say any more about it."
       },
       "options": [
         {
@@ -135,8 +135,8 @@
     {
       "id": "kept",
       "text": {
-        "ko": "「고마워. 그런 말 처음 들어. 재망토에선 다들 맹세가 먼저라고…」 왼손 장갑을 고쳐 낀다. 「됐어. 아무튼.」",
-        "en": "\"Thanks. Nobody's ever said that. With the Ashcloaks it's always the oath comes first and...\" She tugs her left glove straight. \"Never mind. Anyway.\""
+        "ko": "「고마워. 그런 말 처음 들어. 재망토에선 다들 맹세가 먼저라고… 됐어. 아무튼.」 사이라가 왼손 장갑을 당겨 고쳐 낍니다.",
+        "en": "\"Thanks. Nobody's ever said that. With the Ashcloaks it's always the oath comes first and... never mind. Anyway.\" She tugs her left glove straight."
       },
       "effects": [
         {
@@ -157,8 +157,8 @@
     {
       "id": "origin",
       "text": {
-        "ko": "「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 직전에…」 활을 집어 든다. 「다음에.」",
-        "en": "\"The Seventh Gate village. Till I was fourteen. Got out that evening. Just before the gate...\" She picks the bow back up. \"Another time.\""
+        "ko": "「일곱째 관문 마을. 열네 살까지. 그날 저녁에 빠져나왔어. 문 닫히기 [fade]직전에…[/fade] 다음에.」 사이라가 내려놓았던 활을 도로 집어 듭니다. 오늘은 여기까지인 것 같습니다.",
+        "en": "\"The Seventh Gate village. Till I was fourteen. Got out that evening. Just before [fade]the gate...[/fade] Another time.\" She picks the bow back up. That seems to be all you'll get tonight."
       },
       "effects": [
         {
@@ -179,8 +179,8 @@
     {
       "id": "torvan",
       "text": {
-        "ko": "「…뭐?」 닦던 천이 멎는다. 모닥불 건너까지 열두 걸음. 그 거리에서 토르방의 얼굴을 뜯어본다. 「그 문 닫던 사람, 나 얼굴 기억해. 근데… 아니야. 수염이 없었어. 아닐 거야.」",
-        "en": "\"...What?\" The cloth stops. Twelve paces to the far side of the fire. From there she goes over Torvan's face. \"The man who shut that gate. I remember his face. But... no. No beard. It can't be.\""
+        "ko": "활을 닦던 천이 멎습니다. 사이라가 모닥불 건너, 열두 걸음쯤 떨어진 토르방의 얼굴을 뜯어봅니다. 「…뭐? 그 문 닫던 사람, 나 얼굴 기억해. 근데… 아니야. 수염이 없었어. [whisper]아닐 거야.[/whisper]」",
+        "en": "The cloth stops on the bow. Sayra looks across the fire, a good twelve paces, and goes over Torvan's face inch by inch. \"...What? The man who shut that gate. I remember his face. But... no. No beard. [whisper]It can't be.[/whisper]\""
       },
       "effects": [
         {

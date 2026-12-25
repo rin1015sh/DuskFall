@@ -22,8 +22,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "빛이 벽처럼 서 있다. 안쪽 들판은 호박빛으로 굳었고, 바람은 이쪽 풀까지만 분다. 흙에는 들어간 발자국뿐, 나온 발자국이 없다. 손등의 반원이 저절로 따뜻해진다. 넘으면 변경으로 돌아올 수 없다. 끝내지 못한 부탁도, 만나지 못한 사람도 여기 남는다.",
-        "en": "The light stands like a wall. The fields inside have set in amber, and the wind blows only as far as the grass on this side. Every footprint in the dirt leads in; none lead out. The half-circle on your hand warms by itself. Once across, there is no coming back to the borderlands. Favours unfinished, people unmet: they stay here."
+        "ko": "눈앞에 빛이 벽처럼 서 있습니다. 안쪽 들판은 호박빛으로 굳었고, 바람은 이쪽 풀까지만 불다가 뚝 그칩니다. 흙에 찍힌 발자국은 모두 들어간 것뿐, 나온 발자국은 하나도 없습니다. 당신 손등의 반원이 저절로 따뜻해집니다. [b]여기를 넘으면 변경으로 돌아올 수 없습니다.[/b] 끝내지 못한 부탁도, 만나지 못한 사람도 모두 이쪽에 남습니다.",
+        "en": "The light stands in front of you like a wall. The fields inside have set in amber, and the wind blows as far as the grass on this side and simply stops. Every footprint in the dirt leads in, and not one leads back out. The half-circle on your hand grows warm by itself. [b]Once you cross, you cannot come back to the borderlands.[/b] Any favour you haven't finished, anyone you haven't met, stays behind on this side."
       },
       "options": [
         {
@@ -55,8 +55,8 @@
     {
       "id": "torvan",
       "text": {
-        "ko": "토르방이 벽에서 세 걸음 떨어져 서 있다. 「15년 만이군. 이 빛을 등지고 섰던 게.」 배낭끈을 당겨 본다. 「가자. 이번엔 안쪽이다.」",
-        "en": "Torvan stands three paces from the wall. \"Fifteen years since I stood with my back to this.\" He tugs at his pack strap. \"Let's go. Inward, this time.\""
+        "ko": "토르방은 벽을 세 걸음 앞에 두고 멈춰 서서 배낭끈을 당겨 봅니다. 토르방: 「15년 만이군. 이 빛을 등지고 섰던 게. 가자. 이번엔 [b]안쪽[/b]이다.」",
+        "en": "Torvan has stopped three paces short of the wall, and he's tugging at his pack strap. Torvan: \"Fifteen years since I stood with my back to this. Let's go. [b]Inward[/b], this time.\""
       },
       "options": [
         {
@@ -78,8 +78,8 @@
     {
       "id": "cross",
       "text": {
-        "ko": "빛을 지나는 순간 귀가 먹먹해지고, 그림자가 몸보다 길게 늘어난다. 뒤를 돌아보면 변경의 빛이 물속처럼 흔들린다.",
-        "en": "As you pass through, your ears go dull and your shadow stretches longer than your body. Behind you, the borderland light ripples as if under water."
+        "ko": "빛을 지나는 순간 귀가 먹먹해지고, 당신의 그림자가 몸보다 길게 늘어납니다. 뒤를 돌아보니 두고 온 변경의 빛이 물속에서 보는 것처럼 흔들립니다.",
+        "en": "As you pass through the light your ears go dull, and your shadow stretches out longer than you are. You look back, and the borderland light you've left behind is rippling as if you were seeing it from under water."
       },
       "effects": [
         {
@@ -97,8 +97,8 @@
     {
       "id": "wait",
       "text": {
-        "ko": "손등의 온기가 천천히 식는다.",
-        "en": "The warmth in your hand slowly fades."
+        "ko": "당신이 물러서자 손등의 온기가 천천히 식습니다.",
+        "en": "You step back, and the warmth in your hand slowly fades."
       },
       "end": true
     }

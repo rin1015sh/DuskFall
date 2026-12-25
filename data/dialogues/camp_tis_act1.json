@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "티스가 동전을 손가락 사이로 굴린다. 한 번도 떨어뜨리지 않는다. 「왜, 점 봐 줄까? 동료 할인 있어. 1할.」",
-        "en": "Tis rolls a coin across her knuckles. She never drops it. \"What, want a reading? Friend discount. Ten percent.\""
+        "ko": "티스가 손가락 사이로 동전을 굴리고 있습니다. 당신이 다가가는 동안 한 번도 떨어뜨리지 않습니다. 「왜, 점 봐 줄까? 동료 할인 있어. 1할.」",
+        "en": "Tis is rolling a coin across her knuckles. She doesn't drop it once, all the while you're walking over. \"What, want a reading? Friend discount. Ten percent.\""
       },
       "options": [
         {
@@ -100,8 +100,8 @@
     {
       "id": "father",
       "text": {
-        "ko": "「열여섯. 경계가 우리 마을을 스치고 간 밤에, 아침에 보니 엄마가 없었어. 아빠가 하도 울길래 커튼 뒤에서 '나 여기 있어, 페르. 자.' 했지. 자더라.」 동전이 멈춘다. 「그 뒤로 매일 밤. 요즘 아빠는 엄마 사라진 걸 날마다 처음 들어. 지금은 옆집 아줌마가 대신해 줘. 나보다 못해. 음이 반이나 높다니까.」",
-        "en": "\"Sixteen. The night the border brushed our village. Come morning, no Mum. Dad wouldn't stop crying, so I got behind the curtain and said, 'I'm here, Per. Sleep.' And he slept.\" The coin stops. \"Every night since. These days Dad hears she's gone for the first time, every day. The neighbour's covering for me. She's worse at it. Pitches it way too high.\""
+        "ko": "「열여섯. 경계가 우리 마을을 스치고 간 밤에, 아침에 보니 엄마가 없었어. 아빠가 하도 울길래 커튼 뒤에서 '[wave]나 여기 있어, 페르. 자.[/wave]' 했지. 자더라.」 쉬지 않고 구르던 동전이 여기서 멈춥니다. 「그 뒤로 매일 밤. 요즘 아빠는 엄마 사라진 걸 날마다 처음 들어. 지금은 옆집 아줌마가 대신해 줘. 나보다 못해. 음이 반이나 높다니까.」",
+        "en": "\"Sixteen. The night the border brushed our village. Come morning, no Mum. Dad wouldn't stop crying, so I got behind the curtain and said, '[wave]I'm here, Per. Sleep.[/wave]' And he slept.\" The coin has been rolling all this time, and here it stops. \"Every night since. These days Dad hears she's gone for the first time, every day. The neighbour's covering for me. She's worse at it. Pitches it way too high.\""
       },
       "effects": [
         {
@@ -122,8 +122,8 @@
     {
       "id": "voiced",
       "text": {
-        "ko": "「몰라. 모른다고. 나 바렌 씨 결혼식 안 갔어, 넘어진 것도 처음 들었어, 근데 그게 내 입에서 막 나오는데 어떡해.」 장갑 낀 손을 반대쪽 겨드랑이에 끼운다. 「사라진 사람들 목소리면… 그 사람들 아직 어딘가 있다는 거잖아. 좋은 소식이야, 그거? 난 모르겠어.」",
-        "en": "\"I don't know. I don't! I wasn't at Baren's wedding, I'd never heard about him falling, and it just came pouring out of my mouth, what was I supposed to do?\" She tucks the gloved hand under her other arm. \"If they're voices of the vanished... then they're still somewhere. Is that good news? I can't tell.\""
+        "ko": "티스가 장갑 낀 손을 반대쪽 겨드랑이에 끼워 감춥니다. 말이 평소보다 빠른 걸 보니 겁이 난 모양입니다. 「몰라. [tremble]모른다고.[/tremble] 나 바렌 씨 결혼식 안 갔어, 넘어진 것도 처음 들었어, 근데 그게 내 입에서 막 나오는데 어떡해. 사라진 사람들 목소리면… 그 사람들 아직 어딘가 있다는 거잖아. 좋은 소식이야, 그거? 난 모르겠어.」",
+        "en": "Tis tucks her gloved hand away under her other arm. She's talking faster than usual, so she must be frightened. \"I don't know. [tremble]I don't![/tremble] I wasn't at Baren's wedding, I'd never heard about him falling, and it just came pouring out of my mouth, what was I supposed to do? If they're voices of the vanished... then they're still somewhere. Is that good news? I can't tell.\""
       },
       "effects": [
         {
@@ -144,8 +144,8 @@
     {
       "id": "told",
       "text": {
-        "ko": "「후련하긴. 단골을 하나 날렸는데. …근데 이상하게 가벼워.」 웃는다. 「이러다 정직해지면 어떡해. 굶어 죽어.」",
-        "en": "\"Better? I lost a regular. ...I do feel lighter, though. Weird.\" She laughs. \"What if I turn honest? I'll starve.\""
+        "ko": "「후련하긴. 단골을 하나 날렸는데. …근데 이상하게 가벼워.」 그렇게 말해 놓고 티스는 웃어 버립니다. 「이러다 정직해지면 어떡해. 굶어 죽어.」",
+        "en": "\"Better? I lost a regular. ...I do feel lighter, though. Weird.\" Having said that, Tis has to laugh. \"What if I turn honest? I'll starve.\""
       },
       "options": [
         {
@@ -160,8 +160,8 @@
     {
       "id": "coerced",
       "text": {
-        "ko": "「어머, 사과? 협박범이 사과하는 건 처음 보네. 이건 값을 어떻게 매기나.」 동전을 물어 본다. 「…받아 줄게. 이자 붙여서.」",
-        "en": "\"Ooh, an apology? First one I've ever had from a blackmailer. How do you even price that?\" She bites the coin. \"...Accepted. With interest.\""
+        "ko": "「어머, 사과? 협박범이 사과하는 건 처음 보네. 이건 값을 어떻게 매기나.」 티스가 진짜인지 확인하듯 동전을 깨물어 봅니다. 「…받아 줄게. 이자 붙여서.」",
+        "en": "\"Ooh, an apology? First one I've ever had from a blackmailer. How do you even price that?\" Tis bites her coin, as if to check that it's real. \"...Accepted. With interest.\""
       },
       "options": [
         {
@@ -176,8 +176,8 @@
     {
       "id": "covered",
       "text": {
-        "ko": "「아빠 약값. …농담이야.」 동전이 두 번 구른다. 「반은 진짜. 반값 할인.」",
-        "en": "\"Dad's medicine. ...Joking.\" The coin rolls twice. \"Half true. Half-price sale.\""
+        "ko": "「아빠 약값. …농담이야.」 동전이 손가락 위를 두 번 더 구르는 동안 티스는 말이 없습니다. 아무래도 농담만은 아닌 것 같습니다. 「반은 진짜. 반값 할인.」",
+        "en": "\"Dad's medicine. ...Joking.\" The coin rolls over twice more, and Tis says nothing while it does. You suspect that wasn't only a joke. \"Half true. Half-price sale.\""
       },
       "options": [
         {

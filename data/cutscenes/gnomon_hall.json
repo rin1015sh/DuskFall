@@ -5,8 +5,8 @@
  "on": {"zone": "hall"},
  "steps": [
   {"cam": [27, 29], "zoom": 1.0, "sec": 1.6, "light": {"exposure": 0.7, "tint": [0.9, 0.92, 1.1]}, "sfx": "door_open"},
-  {"cam": [27, 24], "zoom": 0.5, "sec": 2.6, "shake": 0.08, "text": {"ko": "추가 어둠을 가른다. 가운데가 지하에서 예배당까지 뚫려 있다.", "en": "A great pendulum cuts the dark. The tower is hollow from the cellar to the chapel."}},
-  {"cam": [27, 22], "zoom": 1.0, "sec": 1.6, "text": {"ko": "추가 지나갈 때마다 굳은 것들이 한 뼘씩 움직인다.", "en": "Each time it passes, the frozen things move, a hand's breadth at a time."}}
+  {"cam": [27, 24], "zoom": 0.5, "sec": 2.6, "shake": 0.08, "text": {"ko": "커다란 추가 어둠을 가르며 지나갑니다. 탑 가운데가 지하에서 예배당까지 뻥 뚫려 있습니다.", "en": "A great pendulum swings through the dark. The middle of the tower is hollow, all the way from the cellar up to the chapel."}},
+  {"cam": [27, 22], "zoom": 1.0, "sec": 1.6, "text": {"ko": "추가 지나갈 때마다 굳어 있던 것들이 한 뼘씩 움직입니다.", "en": "Each time it passes, the things that were frozen move by a hand's breadth."}}
  ],
  "source": "original"
 }

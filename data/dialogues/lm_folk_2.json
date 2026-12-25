@@ -6,10 +6,10 @@
  "start": "a",
  "starts": [{"requires": ["lm_sand_burned"], "node": "dark"}, {"requires": ["lm_market_freed"], "node": "freed"}, {"requires": ["lm_share"], "node": "share"}],
  "nodes": [
-  {"id": "a", "text": {"ko": "「야적장 짐은 내가 안 져요. 져 본 적이 있는데, 따뜻하더라고.」 짐꾼은 더 말하지 않는다.", "en": "\"I don't carry for the yard. I did once. It was warm.\" The porter says no more."}, "end": true},
+  {"id": "a", "text": {"ko": "「야적장 짐은 내가 안 져요. 져 본 적이 있는데, [whisper]따뜻하더라고.[/whisper]」 짐꾼은 그 말만 하고 입을 다물어 버립니다.", "en": "\"I don't carry for the yard. I did once. [whisper]It was warm.[/whisper]\" The porter says that much and then won't say another word."}, "end": true},
   {"id": "freed", "text": {"ko": "「다 옮겼어요. 하나씩, 업어서. 수레는 안 썼어요. 수레 소리 들으면 놀랄까 봐.」", "en": "\"I carried them all back. One at a time, on my back. I didn't use the cart. Thought the sound of it might scare them.\""}, "end": true},
-  {"id": "dark", "text": {"ko": "「업고… 갔어요. 느려서… 하나에 반나절. 떨어뜨린 사람은… 없어요.」", "en": "\"I carried them... Half a day... for each. I didn't drop... a single one.\""}, "end": true},
-  {"id": "share", "text": {"ko": "짐꾼이 인장을 보고 짐을 반대쪽 어깨로 옮긴다. 당신과 그 사이에.", "en": "The porter sees the seal and shifts the load to the other shoulder, so that it sits between you."}, "end": true}
+  {"id": "dark", "text": {"ko": "「업고… 갔어요. [slow]느려서… 하나에 반나절.[/slow] 떨어뜨린 사람은… 없어요.」", "en": "\"I carried them... [slow]Half a day... for each.[/slow] I didn't drop... a single one.\""}, "end": true},
+  {"id": "share", "text": {"ko": "짐꾼이 당신의 인장을 보더니 짐을 반대쪽 어깨로 옮겨 멥니다. 이제 당신과 짐꾼 사이를 그 짐이 가로막고 있습니다. 아무래도 말을 섞고 싶지 않은 모양입니다.", "en": "The porter sees your seal and shifts the load to the other shoulder. Now it sits like a wall between the two of you. You get the feeling this conversation is over before it began."}, "end": true}
  ],
  "source": "original"
 }

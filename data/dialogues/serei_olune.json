@@ -33,8 +33,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "원장이 지성소 문 앞에 서 있다. 손은 문고리 위에 있는데 밀지 않는다. 「잠깐 들렀어요. 금방 본원으로 돌아가야 해요. …저 종 보이세요? 스무 해를 닦았는데 저렇게 기울어 있네요. 손이 근질거려요.」",
-        "en": "The Abbess stands at the sanctum door, a hand on the latch. She doesn't push. \"I only stopped by. I'm needed back at the House. ...Do you see that bell? Twenty years I polished it, and look how it leans. My hands are itching.\""
+        "ko": "원장이 지성소 문 앞에 서 있습니다. 문고리에 손을 얹고도 밀지는 않습니다. 「잠깐 들렀어요. 금방 본원으로 돌아가야 해요. …저 종 보이세요? 스무 해를 닦았는데 저렇게 기울어 있네요. 손이 근질거려요.」",
+        "en": "The Abbess is standing at the sanctum door. Her hand is on the latch, but she isn't pushing. \"I only stopped by. I'm needed back at the House. ...Do you see that bell? Twenty years I polished it, and look how it leans. My hands are itching.\""
       },
       "options": [
         {
@@ -66,8 +66,8 @@
     {
       "id": "bruna",
       "text": {
-        "ko": "「들었지요, 형제…」 호칭이 나오다 만다. 문고리를 쥐지 않은 손이 브루나의 소매를 잡는다. 「나도 들었어, 브루나. 다정했지? 우리 여신님은 15년 동안 한마디도 안 하셨는데.」 눈은 문을 떠나지 않는다.",
-        "en": "\"I did, broth...\" The title stops halfway. Her free hand, the one not on the latch, catches Bruna by the sleeve. \"I heard it, Bruna. It was so kind, wasn't it, love? And our goddess hadn't said a word to us in fifteen years.\" Her eyes don't leave the door."
+        "ko": "「들었지요, [fade]형제…[/fade]」 원장은 늘 부르던 호칭을 끝맺지 못합니다. 문고리를 쥐지 않은 손으로 브루나의 소매를 잡으면서도, 눈은 문에서 떼지 않습니다. 「나도 들었어, 브루나. [whisper]다정했지?[/whisper] 우리 여신님은 15년 동안 한마디도 안 하셨는데.」",
+        "en": "\"I did, [fade]broth...[/fade]\" The Abbess can't finish the title she always uses. Her free hand catches Bruna by the sleeve, but her eyes don't leave the door. \"I heard it, Bruna. [whisper]It was so kind, wasn't it, love?[/whisper] And our goddess hadn't said a word to us in fifteen years.\""
       },
       "options": [
         {
@@ -89,8 +89,8 @@
     {
       "id": "door",
       "text": {
-        "ko": "「대답하실까 봐요.」 문고리에 땀자국이 났다. 「안 하실까 봐 무섭던 때는 지났어요. 지금은 대답하실까 봐 무서워요. 그러면 제가 그분들을 왜 세워 뒀는지, 말씀드려야 하잖아요?」",
-        "en": "\"In case she answers.\" There's sweat on the latch. \"I used to be afraid she wouldn't. Now I'm afraid she will. Because then I'd have to tell her why I've kept all those people standing, wouldn't I?\""
+        "ko": "원장이 쥔 문고리에 땀자국이 나 있습니다. 「대답하실까 봐요. 안 하실까 봐 무섭던 때는 지났어요. [tremble]지금은 대답하실까 봐 무서워요.[/tremble] 그러면 제가 그분들을 왜 세워 뒀는지, 말씀드려야 하잖아요?」",
+        "en": "There's sweat on the latch where the Abbess is holding it. \"In case she answers. I used to be afraid she wouldn't. [tremble]Now I'm afraid she will.[/tremble] Because then I'd have to tell her why I've kept all those people standing, wouldn't I?\""
       },
       "options": [
         {
@@ -105,32 +105,32 @@
     {
       "id": "leave",
       "text": {
-        "ko": "원장이 문에서 비켜선다. 「그러세요. …안부 좀 전해 주시겠어요? 종 닦던 세레이라고 하면 아실 거예요.」",
-        "en": "The Abbess steps aside from the door. \"Please do. ...Would you give her my regards? Say it's Serei, who polished the bells. She'll know.\""
+        "ko": "원장이 문에서 비켜섭니다. 어쩐지 조금 마음을 놓은 것처럼 보입니다. 「그러세요. …안부 좀 전해 주시겠어요? 종 닦던 세레이라고 하면 아실 거예요.」",
+        "en": "The Abbess steps aside from the door. She looks, somehow, a little relieved. \"Please do. ...Would you give her my regards? Say it's Serei, who polished the bells. She'll know.\""
       },
       "end": true
     },
     {
       "id": "after_rest",
       "text": {
-        "ko": "원장의 손이 문고리에서 떨어져 있다. 「방금 울렸죠. 한 번. 스무 해를 닦은 종인데, 저런 소리였나요? …가 봐야겠어요. 우리 분들이 깨어 계실 때 뵙고 싶어졌어요.」",
-        "en": "The Abbess's hand has left the latch. \"It rang just now, didn't it? Once. Twenty years I polished that bell. Is that what it sounds like? ...I should go. I find I want to see my people awake.\""
+        "ko": "원장의 손이 이제 문고리에서 떨어져 있습니다. 「방금 울렸죠. 한 번. 스무 해를 닦은 종인데, 저런 소리였나요? …가 봐야겠어요. 우리 분들이 깨어 계실 때 뵙고 싶어졌어요.」",
+        "en": "The Abbess's hand has left the latch at last. \"It rang just now, didn't it? Once. Twenty years I polished that bell. Is that what it sounds like? ...I should go. I find I want to see my people awake.\""
       },
       "end": true
     },
     {
       "id": "after_mantle",
       "text": {
-        "ko": "원장이 브루나의 손등에 제 손을 겹친다. 「따뜻하네, 브루나. 대답해 주는 쪽이 됐구나. …그 자리, 나는 못 앉았을 거야. 나라면 한 분도 못 보냈을 테니까.」",
-        "en": "The Abbess lays her hand over the back of Bruna's. \"It's warm, Bruna love. So you've become the one who answers. ...I couldn't have sat there. I'd never have let a single one of them go.\""
+        "ko": "원장이 브루나의 손등 위에 제 손을 가만히 겹칩니다. 「따뜻하네, 브루나. 대답해 주는 쪽이 됐구나. …그 자리, 나는 못 앉았을 거야. [slow]나라면 한 분도 못 보냈을 테니까.[/slow]」",
+        "en": "The Abbess quietly lays her hand over the back of Bruna's. \"It's warm, Bruna love. So you've become the one who answers. ...I couldn't have sat there. [slow]I'd never have let a single one of them go.[/slow]\""
       },
       "end": true
     },
     {
       "id": "after_given",
       "text": {
-        "ko": "원장이 눈을 감고 귀를 기울인다. 「들리세요? 이제 어디서나 들려요. 크고, 다정하고.」 모은 손이 떨린다. 「…그런데 왜 종소리가 듣고 싶을까요?」",
-        "en": "The Abbess closes her eyes, listening. \"Do you hear it? It's everywhere now. Loud, and kind.\" Her folded hands are shaking. \"...So why do I want to hear a bell?\""
+        "ko": "원장이 눈을 감고 귀를 기울입니다. 그런데 가만히 모은 손이 떨리고 있습니다. 「들리세요? 이제 어디서나 들려요. 크고, 다정하고. …[tremble]그런데 왜 종소리가 듣고 싶을까요?[/tremble]」",
+        "en": "The Abbess closes her eyes and listens. But her folded hands are shaking. \"Do you hear it? It's everywhere now. Loud, and kind. ...[tremble]So why do I want to hear a bell?[/tremble]\""
       },
       "end": true
     }

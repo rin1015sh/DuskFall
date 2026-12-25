@@ -488,8 +488,8 @@
       },
       "success": {
         "text": {
-          "ko": "뼈 사이에서 녹슨 도둑 도구를 찾았다.",
-          "en": "You find rusty thieves' tools among the bones."
+          "ko": "뼈 사이를 헤치자 녹슨 도둑 도구가 나옵니다. 아무래도 자물쇠를 따던 사람이었던 모양입니다.",
+          "en": "You feel around among the bones and find a set of rusty thieves' tools. This must have been someone who picked locks."
         },
         "items": [
           "thieves_tools"
@@ -497,8 +497,8 @@
       },
       "fail": {
         "text": {
-          "ko": "오래된 해골이다. 뼈가 묘하게 한쪽으로 몰려 있다. 헤집어 봤자 먼지만 난다.",
-          "en": "An old skeleton. The bones lie oddly to one side. Stir them and all you raise is dust."
+          "ko": "오래된 해골인데, 뼈가 묘하게 한쪽으로 몰려 있습니다. 헤집어 봐도 먼지만 납니다.",
+          "en": "It's an old skeleton, and the bones lie oddly to one side. You stir them, and all you raise is dust."
         }
       }
     }

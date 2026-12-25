@@ -7,8 +7,8 @@
  "priority": 10,
  "steps": [
   {"cam": [183, 51], "zoom": 0.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 0.3},
-  {"fade": 0, "fade_sec": 1.4, "cam": [183, 48], "zoom": 0.5, "sec": 3.6, "light": {"exposure": 1.0, "tint": [1.22, 0.92, 0.68]}, "text": {"ko": "탑이 끝난다. 바닥 전체가 해시계다.", "en": "The tower ends. The whole floor is a sundial."}},
-  {"cam": [183, 51], "zoom": 1.0, "sec": 2.2, "text": {"ko": "바늘의 그림자가 발밑을 덮고 있다. 그 안만 서늘하다.", "en": "The needle's shadow lies across your feet. Only there is it cool."}},
+  {"fade": 0, "fade_sec": 1.4, "cam": [183, 48], "zoom": 0.5, "sec": 3.6, "light": {"exposure": 1.0, "tint": [1.22, 0.92, 0.68]}, "text": {"ko": "탑은 여기서 끝납니다. 꼭대기 바닥 전체가 해시계입니다.", "en": "This is where the tower ends. The whole floor up here is a sundial."}},
+  {"cam": [183, 51], "zoom": 1.0, "sec": 2.2, "text": {"ko": "바늘의 그림자가 당신의 발밑까지 덮고 있습니다. 그 그늘 안만 서늘합니다.", "en": "The needle's shadow reaches across your feet. It is cool there, and nowhere else."}},
   {"cam": "vesperon", "zoom": 1.5, "sec": 2.4, "face": {"vesperon": [183, 39]}, "light": {"exposure": 0.78, "tint": [1.2, 0.84, 0.62], "shadow": [0.85, 0.66, 0.9]}, "sfx": "amb_dread", "wait": 2.6},
   {"cam": "vesperon", "zoom": 1.5, "sec": 0.4, "face": {"vesperon": [183, 52]}, "title": {"ko": "베스페론", "en": "Vesperon"}, "sub": {"ko": "해를 붙든 왕", "en": "The King Who Holds the Sun"}}
  ],

@@ -22,8 +22,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "토르방이 걸음을 멈춘다. 골목 끝, 긴 그림자 속에서 무언가 고개를 돌린다. 「때리지 마라. 저 사람들… 내가 아는 얼굴이다. 저건 빵집 헨. 저건 야경꾼 둘째.」",
-        "en": "Torvan stops. At the end of the lane, in the long shadows, something turns its head. \"Don't hit them. Those people... I know those faces. That's Hen, the baker. That's the watchman's second boy.\""
+        "ko": "토르방이 갑자기 걸음을 멈춥니다. 골목 끝의 긴 그림자 속에서 무언가가 이쪽으로 고개를 돌리고 있습니다. 「[b]때리지 마라.[/b] 저 사람들… 내가 아는 얼굴이다. 저건 빵집 헨. 저건 야경꾼 둘째.」",
+        "en": "Torvan stops dead. At the end of the lane, in the long shadows, something is turning its head your way. \"[b]Don't hit them.[/b] Those people... I know those faces. That's Hen, the baker. That's the watchman's second boy.\""
       },
       "options": [
         {
@@ -53,8 +53,8 @@
     {
       "id": "must",
       "text": {
-        "ko": "「…알아.」 칼자루를 쥐었다 놓는다. 「광장 등잔을 켜면 멈춘다. 켤 수 있으면 켜라. 부탁이다.」",
-        "en": "\"...I know.\" He grips his hilt, and lets go. \"Light the lamps in the square and they stop. If you can light them, light them. Please.\""
+        "ko": "「…알아.」 토르방이 칼자루를 쥐었다가 도로 놓습니다. 「광장 등잔을 켜면 멈춘다. 켤 수 있으면 켜라. [slow]부탁이다.[/slow]」",
+        "en": "\"...I know.\" Torvan grips the hilt of his sword, then lets it go again. \"Light the lamps in the square and they stop. If you can light them, light them. [slow]Please.[/slow]\""
       },
       "end": true
     }

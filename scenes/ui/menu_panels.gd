@@ -139,12 +139,20 @@ static func options(menu: Control) -> Control:
 			menu.refresh_texts()
 			menu._open_panel(options(menu)))
 		lrow.add_child(b)
-	body.add_child(_label(UiText.t("opt_volume"), 17, S.GOLD_SOFT))
-	body.add_child(_slider(Settings.volume, func(v: float) -> void: Settings.volume = v))
-	body.add_child(_label(UiText.t("opt_music"), 17, S.GOLD_SOFT))
-	body.add_child(_slider(Settings.music, func(v: float) -> void: Settings.music = v))
-	body.add_child(_label(UiText.t("opt_shake"), 17, S.GOLD_SOFT))
-	body.add_child(_slider(Settings.shake, func(v: float) -> void: Settings.shake = v, 50))
+	var grid := GridContainer.new()  # 막대 다섯 — 두 줄로(작은 화면에서도 한눈에)
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 36)
+	body.add_child(grid)
+	for row: Array in [
+			["opt_volume", Settings.volume, func(v: float) -> void: Settings.volume = v, 5],
+			["opt_music", Settings.music, func(v: float) -> void: Settings.music = v, 5],
+			["opt_text_speed", Settings.text_speed, func(v: float) -> void: Settings.text_speed = v, 25],
+			["opt_voice", Settings.voice, func(v: float) -> void: Settings.voice = v, 5],
+			["opt_shake", Settings.shake, func(v: float) -> void: Settings.shake = v, 50]]:
+		var cell := VBoxContainer.new()
+		cell.add_child(_label(UiText.t(row[0]), 16, S.GOLD_SOFT))
+		cell.add_child(_slider(row[1], row[2], row[3]))
+		grid.add_child(cell)
 	if not OS.has_feature("web"):
 		var fs := Button.new()  # 켜짐/꺼짐 단추(테마의 체크 상자는 표시가 안 보여 단추로)
 		fs.toggle_mode = true
@@ -179,7 +187,7 @@ static func _slider(now: float, put: Callable, step: int = 5) -> HSlider:
 	h.max_value = 100
 	h.step = step
 	h.value = now * 100.0
-	h.custom_minimum_size = Vector2(320, 28)
+	h.custom_minimum_size = Vector2(250, 28)
 	h.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	h.value_changed.connect(func(v: float) -> void:
 		put.call(v / 100.0)

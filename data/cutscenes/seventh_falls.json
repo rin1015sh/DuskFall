@@ -6,10 +6,10 @@
  "requires": ["seventh_anchor_cut"],
  "steps": [
   {"cam": [40, 42], "zoom": 0.5, "cut": true, "fade": 1, "fade_sec": 0.0, "mover": {"weight_w": {"show": true}, "weight_e": {"show": true}, "weight_chain_w": {"show": true}, "weight_chain_e": {"show": true}, "weight_down_w": {"show": false}, "weight_down_e": {"show": false}}, "light": {"exposure": 0.98, "tint": [1.1, 0.98, 0.84]}, "light_sec": 0.0, "wait": 0.2},
-  {"fade": 0, "fade_sec": 0.8, "wait": 1.2, "text": {"ko": "쇠사슬이 운다.", "en": "The chains begin to groan."}},
+  {"fade": 0, "fade_sec": 0.8, "wait": 1.2, "text": {"ko": "쇠사슬이 [shake]웁니다.[/shake]", "en": "The chains begin to [shake]groan.[/shake]"}},
   {"mover": {"weight_w": {"drop": 2.25, "sec": 0.7}, "weight_chain_w": {"show": false}, "weight_e": {"drop": 2.25, "sec": 0.7}, "weight_chain_e": {"show": false}}, "sfx": "thunder", "wait": 1.0},
-  {"cam": [40, 46], "zoom": 0.5, "sec": 2.2, "light": {"exposure": 0.62, "tint": [1.1, 0.8, 0.7]}, "light_sec": 2.2, "sfx": "far_bell", "text": {"ko": "하늘이 손가락 한 마디만큼 내려앉는다. 멀리서 종이 한 번 운다.", "en": "The sky sinks by a finger's breadth. Far off, a bell tolls once."}},
-  {"cam": [40, 56], "zoom": 1.0, "sec": 2.4, "light": {"exposure": 0.8}, "light_sec": 2.0, "text": {"ko": "광장에서 누군가 숨을 몰아쉰다. 그리고 또 누군가.", "en": "In the square, someone gasps for breath. Then someone else."}},
+  {"cam": [40, 46], "zoom": 0.5, "sec": 2.2, "light": {"exposure": 0.62, "tint": [1.1, 0.8, 0.7]}, "light_sec": 2.2, "sfx": "far_bell", "text": {"ko": "하늘이 손가락 한 마디만큼 내려앉습니다. 멀리서 종이 한 번 웁니다.", "en": "The sky sinks by the width of a finger. Far away, a bell tolls once."}},
+  {"cam": [40, 56], "zoom": 1.0, "sec": 2.4, "light": {"exposure": 0.8}, "light_sec": 2.0, "text": {"ko": "광장에서 누군가 숨을 몰아쉽니다. 곧이어 또 한 사람이 따라 숨을 쉽니다.", "en": "In the square, someone gasps for breath. A moment later, someone else does too."}},
   {"cam": [40, 58], "sec": 2.0, "title": {"ko": "내려앉은 하늘", "en": "The Sky Sinks"}},
   {"cam": "party", "zoom": 1.0, "sec": 1.4}
  ],

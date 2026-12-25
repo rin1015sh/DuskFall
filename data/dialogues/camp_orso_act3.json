@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "오르소가 반음 낮은 줄만 되풀이해 퉁긴다.",
-        "en": "Orso keeps plucking the flat string, only that one, over and over."
+        "ko": "오르소가 류트를 퉁기고 있습니다. 그런데 곡이 아니라, 반음 낮은 그 줄 하나만 자꾸 되풀이합니다.",
+        "en": "Orso is plucking at his lute. It isn't a tune, though. He keeps going back to that one flat string, over and over."
       },
       "options": [
         {
@@ -79,8 +79,8 @@
     {
       "id": "ring",
       "text": {
-        "ko": "「주머니에.」 꺼내 보이지는 않는다. 「무거워. 수백 개를 팔았는데, 이렇게 무거운 건 없었어.」",
-        "en": "\"In my pocket.\" He doesn't take it out. \"It's heavy. I've sold hundreds. None of them weighed this much.\""
+        "ko": "「주머니에.」 오르소는 주머니에 손을 얹기만 하고 꺼내 보이지는 않습니다. 「[slow]무거워.[/slow] 수백 개를 팔았는데, 이렇게 무거운 건 없었어.」",
+        "en": "\"In my pocket.\" Orso only rests a hand on the pocket. He doesn't take the ring out to show you. \"[slow]It's heavy.[/slow] I've sold hundreds. None of them weighed this much.\""
       },
       "options": [
         {

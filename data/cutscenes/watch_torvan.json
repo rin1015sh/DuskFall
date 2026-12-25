@@ -5,7 +5,7 @@
  "on": {"zone": "cliff"},
  "requires": ["!torvan_in_party", "!torvan_recruited"],
  "steps": [
-  {"cam": "torvan", "zoom": 0.5, "sec": 1.8, "text": {"ko": "부러진 망루 위에 한 사람이 매달려 있다. 아래를 오우거 둘이 돌고 있다.", "en": "Someone is holding out atop the broken watchpost. Two ogres circle below."}},
+  {"cam": "torvan", "zoom": 0.5, "sec": 1.8, "text": {"ko": "부러진 망루 위에 누군가 매달려 버티고 있습니다. 그 아래를 오우거 둘이 빙빙 돌고 있습니다.", "en": "Someone is clinging on at the top of the broken watchpost. Two ogres are circling below."}},
   {"cam": "torvan", "zoom": 1.0, "sec": 1.8, "sfx": "amb_dread"}
  ],
  "source": "original"

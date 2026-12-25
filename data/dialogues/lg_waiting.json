@@ -6,8 +6,8 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "물소리 옆에 사람들이 등을 맞대고 앉아 있다. 등불은 없다. 숨소리로 누가 옆에 있는지 안다.", "en": "They sit back to back beside the running water, with no lamp between them. They know who is beside them by the sound of breathing."}, "options": [{"text": {"ko": "수문을 올리면 온 옥이 들어요. 큰 숨 네 번 쉴 동안은 우리가 막을게요.", "en": "When the gate goes up, the whole gaol will hear. We'll hold them for as long as it takes to draw four deep breaths."}, "goto": "plan"}, {"text": {"ko": "조금만 더 기다려요.", "en": "A little longer."}, "effects": [{"type": "end"}]}]},
-  {"id": "plan", "text": {"ko": "누군가 숨을 크게 한 번 들이쉰다. 「…네 번이면 돼요. 감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」", "en": "Someone draws one deep breath, to try it. \"...Four will do. The winch is across the water. We'll be right up against the gate.\""}, "options": [{"text": {"ko": "(감개 쪽을 본다)", "en": "(Look toward the winch)"}, "effects": [{"type": "set_flag", "flag": "lg_drain_known"}, {"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "물소리가 나는 곳 옆에 사람들이 등을 맞대고 앉아 있습니다. 등불은 없습니다. 그래도 숨소리만 듣고 옆에 누가 있는지 다 아는 모양입니다.", "en": "People are sitting back to back beside the sound of running water. There's no lamp. Even so, they all seem to know who is next to them just from the breathing."}, "options": [{"text": {"ko": "수문을 올리면 온 옥이 들어요. 큰 숨 네 번 쉴 동안은 우리가 막을게요.", "en": "When the gate goes up, the whole gaol will hear. We'll hold them for as long as it takes to draw four deep breaths."}, "goto": "plan"}, {"text": {"ko": "조금만 더 기다려요.", "en": "A little longer."}, "effects": [{"type": "end"}]}]},
+  {"id": "plan", "text": {"ko": "어둠 속에서 누군가 시험 삼아 숨을 크게 들이쉬는 소리가 납니다. 「[whisper]…네 번이면 돼요.[/whisper] 감개는 물 건너예요. 우리는 문 앞에 붙어 있을게요.」", "en": "In the dark you hear someone draw one deep breath, to try it out. \"[whisper]...Four will do.[/whisper] The winch is across the water. We'll be right up against the gate.\""}, "options": [{"text": {"ko": "(감개 쪽을 본다)", "en": "(Look toward the winch)"}, "effects": [{"type": "set_flag", "flag": "lg_drain_known"}, {"type": "end"}]}]}
  ],
  "source": "original"
 }

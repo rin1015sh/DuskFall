@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "「빵이 아직 따뜻해요. 15년 됐다는데.」 빵을 쪼개 옆 사람에게 준다. 「해가 조금 내려갔죠? 나만 그렇게 보이나.」",
-        "en": "\"The bread's still warm. They say it's fifteen years old.\" The villager breaks it and hands half to a neighbour. \"The sun's a little lower, isn't it? Or is that just me?\""
+        "ko": "마을 사람이 빵을 쪼개 옆 사람에게 나눠 주다가 당신을 봅니다. 「빵이 아직 따뜻해요. 15년 됐다는데. 해가 조금 내려갔죠? 나만 그렇게 보이나.」",
+        "en": "The villager is breaking a loaf to share with a neighbour, and looks up at you. \"The bread's still warm. They say it's fifteen years old. The sun's a little lower, isn't it? Or is that just me?\""
       },
       "options": [
         {

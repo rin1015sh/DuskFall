@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "이마에 아직 젖은 천을 두르고 있다. 이제는 훈장 같다. 「나 이제 안 뜨거워요. 만져 봐도 돼요. 엄마가 아무나 만지게 하지 말랬는데, 당신은 아무나 아니래요.」",
-    "en": "There's still a wet cloth round his forehead. He wears it like a medal now. \"I'm not hot any more. You can feel. Mama said don't let just anyone, but she says you're not just anyone.\""
+    "ko": "아이는 열이 다 내렸는데도 이마에 젖은 천을 두르고 있습니다. 턱을 치켜든 걸 보니 이제는 훈장인 모양입니다. 「나 이제 안 뜨거워요. 만져 봐도 돼요. 엄마가 아무나 만지게 하지 말랬는데, 당신은 아무나 아니래요.」",
+    "en": "The boy's fever is long gone, but he still has a wet cloth tied round his forehead. From the way he holds his chin up, it has become a medal. \"I'm not hot any more. You can feel. Mama said don't let just anyone, but she says you're not just anyone.\""
    },
    "options": [
     {
@@ -71,12 +71,12 @@
     }
    ]
   },
-  {"id": "bruna", "text": {"ko": "「식었네요. 진짜로.」 브루나가 이마에서 손등을 뗀다. 아이는 벌써 허리의 종을 만지작거린다. 「…이거 고장 난 거 아니에요. 차례를 기다리는 거예요. 누가 다 끝냈을 때, 잘 끝냈을 때 치는 거라서.」 아이가 묻는다. 「못 끝내면요?」 종 쥔 브루나의 손이 멈춘다. 「그때도 쳐요. 그때는 더 크게요.」", "en": "\"Cool as anything. It really is.\" Bruna takes the back of his hand from the boy's brow. The boy is already fiddling with the bell on his belt. \"…It's not broken. It's waiting its turn. You ring it when somebody's finished. Finished properly.\" The boy asks, \"What if they don't?\" Bruna's hand goes still on the bell. \"Then too. Louder, then.\""}, "effects": [{"type": "set_flag", "flag": "mio_met"}, {"type": "xp", "add": 80}], "options": [{"text": {"ko": "그 차례, 천천히 왔으면 좋겠네요.", "en": "I hope its turn is a long way off."}, "goto": "greet"}]},
+  {"id": "bruna", "text": {"ko": "브루나가 이마에서 손등을 떼는 동안, 아이는 벌써 브루나의 허리에 달린 종을 만지작거립니다. 브루나: 「식었네요. 진짜로. …이거 고장 난 거 아니에요. 차례를 기다리는 거예요. 누가 다 끝냈을 때, 잘 끝냈을 때 치는 거라서.」 「못 끝내면요?」 그 말에 종을 쥔 브루나의 손이 멈춥니다. 브루나: 「그때도 쳐요. [slow]그때는 더 크게요.[/slow]」", "en": "Before Bruna has even taken the back of his hand from the boy's brow, the boy is fiddling with the bell on Bruna's belt. Bruna: \"Cool as anything. It really is. …It's not broken. It's waiting its turn. You ring it when somebody's finished. Finished properly.\" \"What if they don't?\" At that, Bruna's hand goes still on the bell. Bruna: \"Then too. [slow]Louder, then.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "mio_met"}, {"type": "xp", "add": 80}], "options": [{"text": {"ko": "그 차례, 천천히 왔으면 좋겠네요.", "en": "I hope its turn is a long way off."}, "goto": "greet"}]},
   {
    "id": "bell",
    "text": {
-    "ko": "「브루나 아저씨가 가르쳐 줬어요. 세게 치는 게 아니래요. 치고 나서 손을 안 떼는 거래요. 끝날 때까지.」 어머니가 아이 머리를 쓸어 넘긴다. 「방앗간에 작은 사당을 하나 놓기로 했어요. 누가 돌볼지는 아직인데… 애가 자꾸 자기래요.」",
-    "en": "\"Bruna taught me. It isn't about hitting it hard. You hit it and then you don't take your hand away. Not till it's done.\" His mother smooths his hair back. \"We're putting up a little shrine at the mill. We haven't settled who'll mind it, but… he keeps saying him.\""
+    "ko": "「브루나 아저씨가 가르쳐 줬어요. 세게 치는 게 아니래요. 치고 나서 손을 안 떼는 거래요. 끝날 때까지.」 옆에 있던 어머니가 아이의 머리를 쓸어 넘겨 줍니다. 미오의 어머니: 「방앗간에 작은 사당을 하나 놓기로 했어요. 누가 돌볼지는 아직인데… 애가 자꾸 자기래요.」",
+    "en": "\"Bruna taught me. It isn't about hitting it hard. You hit it and then you don't take your hand away. Not till it's done.\" Beside him, his mother smooths his hair back. Mio's Mother: \"We're putting up a little shrine at the mill. We haven't settled who'll mind it, but… he keeps saying him.\""
    },
    "options": [
     {
@@ -98,8 +98,8 @@
   {
    "id": "keeper",
    "text": {
-    "ko": "어머니가 아이를 본다. 아이는 벌써 손을 내밀고 있다. 「그럼 어른 될 때까지는 내가 옆에 있을게요. …종은 하나 더 만들어야겠네요. 작은 걸로.」",
-    "en": "She looks at the boy. He already has his hand out. \"Then I'll stand next to him till he's grown. …We'll need another bell. A small one.\""
+    "ko": "어머니가 어쩔까 하고 아이를 봅니다. 아이는 벌써 종을 달라고 손을 내밀고 있습니다. 미오의 어머니: 「그럼 어른 될 때까지는 내가 옆에 있을게요. …종은 하나 더 만들어야겠네요. 작은 걸로.」",
+    "en": "His mother looks down at the boy, wondering. He already has his hand out for the bell. Mio's Mother: \"Then I'll stand next to him till he's grown. …We'll need another bell. A small one.\""
    },
    "effects": [
     {
@@ -112,8 +112,8 @@
   {
    "id": "grown",
    "text": {
-    "ko": "아이가 입을 내민다. 어머니가 웃는다. 「그래요. 애는 애 일을 해야죠. 뛰고, 넘어지고. 내가 할게요. 나도 사흘 밤 손을 안 뗐으니까.」",
-    "en": "The boy sticks out his lip. His mother laughs. \"You're right. A child's work is running and falling over. I'll do it. I didn't take my hand away for three nights either.\""
+    "ko": "아이가 입을 삐죽 내밀자 어머니가 웃음을 터뜨립니다. 미오의 어머니: 「그래요. 애는 애 일을 해야죠. 뛰고, 넘어지고. 내가 할게요. 나도 사흘 밤 손을 안 뗐으니까.」",
+    "en": "The boy sticks out his lip, and his mother bursts out laughing. Mio's Mother: \"You're right. A child's work is running and falling over. I'll do it. I didn't take my hand away for three nights either.\""
    },
    "effects": [
     {
@@ -126,8 +126,8 @@
   {
    "id": "bye",
    "text": {
-    "ko": "아이가 천을 고쳐 묶는다. 「이건 안 벗을 거예요. 이겨서 받은 거니까.」",
-    "en": "He reties the cloth. \"I'm keeping this on. I won it.\""
+    "ko": "아이는 이마의 천을 풀었다가 더 단단히 고쳐 묶습니다. 「이건 안 벗을 거예요. 이겨서 받은 거니까.」",
+    "en": "The boy unties the cloth on his forehead and ties it again, tighter. \"I'm keeping this on. I won it.\""
    },
    "end": true
   }

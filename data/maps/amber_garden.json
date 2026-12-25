@@ -575,14 +575,14 @@
    "name": {"ko": "왕비의 석상", "en": "The Queen's Statue"},
    "success": {
     "text": {
-     "ko": "받침돌에 한 줄이 새겨져 있다. 「리세아.」 다른 석상에는 다 한마디씩 붙어 있는데 여기만 이름뿐이다. 이름 아래로 한 줄이 들어갈 만큼 돌이 비어 있다.",
-     "en": "One word is cut into the base: \"Lisea.\" Every other statue has a line beneath the name. Here there's only the name, and under it a blank space, just wide enough for a line."
+     "ko": "받침돌에는 「리세아.」 하고 이름만 새겨져 있습니다. 다른 석상에는 다 한마디씩 붙어 있는데 여기만 없군요. 이름 아래로 꼭 한 줄이 들어갈 만큼 돌이 비어 있습니다.",
+     "en": "There's only a name cut into the base, \"Lisea.\" Every other statue has a few words to go with it, and this one doesn't. Under the name the stone has been left blank, with just enough room for one line."
     }
    },
    "fail": {
     "text": {
-     "ko": "받침돌에 새긴 글이 있다. 볕이 정면으로 들어 홈이 보이지 않는다. 다른 석상보다 짧다는 것만 알겠다.",
-     "en": "There's something cut into the base, but the light falls straight on it and flattens the letters. It's shorter than the others. That much you can tell."
+     "ko": "받침돌에 새긴 글이 있지만, 볕이 정면으로 들어 홈이 보이지 않습니다. 다른 석상보다 글이 짧다는 것만 겨우 알겠습니다.",
+     "en": "Something is cut into the base, but the light falls straight on it and flattens the letters. All you can tell is that it's shorter than what's on the others."
     }
    }
   },
@@ -596,14 +596,14 @@
    "name": {"ko": "첫째의 석상", "en": "The Eldest's Statue"},
    "success": {
     "text": {
-     "ko": "「첫째. 걸음이 빨랐다.」 석상은 한 발을 내디딘 채다. 발치의 풀이 눌려 있지 않다. 한 번도 그 발을 디딘 적이 없으니까.",
-     "en": "\"My first. A quick walker.\" The statue is caught with one foot forward. The grass beneath it isn't pressed. That step was never finished."
+     "ko": "받침에 「첫째. 걸음이 빨랐다.」라고 새겨져 있습니다. 석상은 한 발을 막 내디딘 모습인데, 발치의 풀이 눌려 있지 않습니다. 저 발은 끝내 땅을 디디지 못한 겁니다.",
+     "en": "The base reads \"My first. A quick walker.\" The statue is caught with one foot stepping forward, but the grass under it isn't pressed down. That foot never did reach the ground."
     }
    },
    "fail": {
     "text": {
-     "ko": "받침돌을 읽으려는데 석상의 그림자가 글자 위에 걸린다. 그림자는 비켜 주지 않는다.",
-     "en": "The statue's own shadow lies across the words on its base. It isn't going to move."
+     "ko": "받침돌을 읽으려는데 석상의 그림자가 글자 위에 걸려 있습니다. 해가 움직이지 않으니 기다려도 비켜 주지 않겠지요.",
+     "en": "You try to read the base, but the statue's own shadow lies across the words. The sun doesn't move here, so there's no use waiting for it to pass."
     }
    }
   },
@@ -617,14 +617,14 @@
    "name": {"ko": "둘째의 석상", "en": "The Second Child's Statue"},
    "success": {
     "text": {
-     "ko": "「둘째. 지는 것을 싫어했다.」 글자 끝이 다른 줄보다 깊이 파였다. 새긴 사람이 여기서 끌을 오래 누르고 있었다.",
-     "en": "\"My second. Hated to lose.\" The last letters are cut deeper than the rest. Whoever carved this leaned on the chisel for a long time."
+     "ko": "받침에 「둘째. 지는 것을 싫어했다.」라고 새겨져 있습니다. 끝 글자들이 다른 줄보다 깊이 파였습니다. 새긴 사람이 여기서 끌을 누른 채 손을 떼지 못한 모양입니다.",
+     "en": "The base reads \"My second. Hated to lose.\" The last few letters are cut deeper than the rest. Whoever carved this must have leaned on the chisel and found it hard to let go."
     }
    },
    "fail": {
     "text": {
-     "ko": "입을 꾹 다문 석상이다. 받침의 글줄은 꽃가루에 반쯤 묻혔다. 불어도 날리지 않는다.",
-     "en": "The statue's mouth is shut tight. Pollen has half buried the words on the base. Blow on it and it stays put."
+     "ko": "입을 꾹 다문 석상입니다. 받침의 글은 꽃가루에 반쯤 묻혔는데, 당신이 불어 보아도 날리지 않습니다.",
+     "en": "This statue has its mouth shut tight. The words on the base are half buried in pollen, and when you blow on it, it stays right where it is."
     }
    }
   },
@@ -636,8 +636,8 @@
    "dc": 5,
    "requires": ["!garden_awake"],
    "name": {"ko": "셋째의 석상", "en": "The Third Child's Statue"},
-   "success": {"text": {"ko": "「셋째. 늘 늦었다. 그날만 빨랐다.」", "en": "\"My third. Always late. Early only that once.\""}},
-   "fail": {"text": {"ko": "머리가 헝클어진 석상이다. 받침의 글자가 다른 것보다 급하다. 읽힐 듯 읽히지 않는다.", "en": "The statue's hair is a mess. The letters on its base were cut in more of a hurry than the others, and they won't quite come clear."}}
+   "success": {"text": {"ko": "받침에 「셋째. 늘 늦었다. 그날만 빨랐다.」라고 새겨져 있습니다. 어느 날을 말하는 것인지는 적혀 있지 않습니다.", "en": "The base reads \"My third. Always late. Early only that once.\" It doesn't say which day that was."}},
+   "fail": {"text": {"ko": "머리가 헝클어진 석상입니다. 받침의 글자는 다른 것보다 급하게 새긴 듯, 읽힐 듯 말 듯 하다가 끝내 읽히지 않습니다.", "en": "This statue's hair is a mess. The letters on its base seem to have been cut in more of a hurry than the others, and they never quite come clear."}}
   },
   {
    "id": "base_grandson",
@@ -649,14 +649,14 @@
    "name": {"ko": "손자의 석상", "en": "The Grandson's Statue"},
    "success": {
     "text": {
-     "ko": "「손자. 열아홉.」 석상의 어깨만 반들반들하다. 누가 지나갈 때마다 거기 손을 얹은 것이다. 백 년도 넘게.",
-     "en": "\"My grandson. Nineteen.\" Only the statue's shoulder is polished smooth. Someone has laid a hand there every time he passed, for more than a hundred years."
+     "ko": "받침에 「손자. 열아홉.」이라고 새겨져 있습니다. 석상은 어깨만 반들반들합니다. 누군가 백 년이 넘도록 지나갈 때마다 거기에 손을 얹은 겁니다.",
+     "en": "The base reads \"My grandson. Nineteen.\" Only the shoulder of the statue is polished smooth. Someone must have laid a hand there every time he passed, for more than a hundred years."
     }
    },
    "fail": {
     "text": {
-     "ko": "앳된 얼굴이다. 받침의 글씨가 작아 허리를 굽혔는데도 흐리다. 돌이 한 군데만 유난히 매끄럽다.",
-     "en": "A young face. The writing on the base is small, and blurred even when you bend down to it. The stone is oddly smooth in just one spot."
+     "ko": "앳된 얼굴의 석상입니다. 받침의 글씨가 작아서 허리를 굽혀 보아도 흐릿합니다. 그런데 돌이 한 군데만 유난히 매끄럽네요.",
+     "en": "The statue has a young face. The writing on the base is so small that it's a blur even when you bend down to it. The stone is oddly smooth, though, in just one spot."
     }
    }
   },
@@ -670,14 +670,14 @@
    "name": {"ko": "스승의 석상", "en": "The Teacher's Statue"},
    "success": {
     "text": {
-     "ko": "「스승. 끝이 있어야 배운다고 하셨다.」 누가 그 줄을 끌로 긁어내려 한 자국이 있다. 반쯤 하다가 그만두었다.",
-     "en": "\"My teacher, who said we only learn because things end.\" Someone tried to chisel the line away. They stopped halfway."
+     "ko": "받침에 「스승. 끝이 있어야 배운다고 하셨다.」라고 새겨져 있습니다. 누군가 그 줄을 끌로 긁어내려다가 반쯤에서 그만두었습니다.",
+     "en": "The base reads \"My teacher, who said we only learn because things end.\" Someone tried to chisel that line away, and stopped halfway through."
     }
    },
    "fail": {
     "text": {
-     "ko": "노인의 석상이다. 받침의 글줄이 거칠게 일어나 있다. 돌이 상한 것인지, 누가 그런 것인지.",
-     "en": "A statue of an old scholar. The words on the base have been roughed up. Weather, perhaps, or a person."
+     "ko": "늙은 학자의 석상인데, 받침의 글이 거칠게 일어나 있습니다. 돌이 저절로 상한 걸까요, 아니면 누가 그런 걸까요?",
+     "en": "It's a statue of an old scholar, and the words on the base have been roughed up. Did the stone wear that way by itself, or did somebody do it?"
     }
    }
   },
@@ -690,11 +690,11 @@
    "name": {"ko": "멈춘 꽃잎", "en": "Hanging Petals"},
    "success": {
     "text": {
-     "ko": "꽃잎이 떨어지다 말았다. 손을 넣으면 손까지 느려진다. 발을 들이면 한 걸음이 두 걸음만큼 걸린다. 누구에게나 그럴 것이다. 돌에게도.",
-     "en": "The petals stopped halfway down. Put a hand among them and the hand slows too. A step here takes as long as two. It would do that to anyone. Even to stone."
+     "ko": "꽃잎이 떨어지다 말고 멈춰 있습니다. 당신이 그 사이로 손을 넣으면 손까지 느려지고, 발을 들이면 한 걸음이 두 걸음만큼 걸립니다. 누구든, 돌로 된 것이라도 그럴 겁니다.",
+     "en": "The petals stopped halfway down. When you put a hand among them, the hand slows as well, and a single step takes you as long as two. It would do the same to anyone, even to something made of stone."
     }
    },
-   "fail": {"text": {"ko": "꽃잎이 떨어지다 말고 공중에 떠 있다. 가까이 가면 몸이 무거워진다.", "en": "Petals hang in the air, halfway through their fall. Near them, your limbs grow heavy."}}
+   "fail": {"text": {"ko": "꽃잎이 떨어지다 말고 공중에 떠 있습니다. 가까이 다가갈수록 당신의 몸이 무거워집니다.", "en": "Petals are hanging in the air, halfway through their fall. The closer you get to them, the heavier your body feels."}}
   },
   {
    "id": "still_pond",
@@ -705,11 +705,11 @@
    "name": {"ko": "굳은 연못", "en": "The Stopped Pond"},
    "success": {
     "text": {
-     "ko": "둥근 물결이 새겨진 채 굳어 있다. 한가운데가 움푹하다. 돌 하나가 떨어진 바로 그 순간이다. 던진 사람은 물결이 물가에 닿는 것을 못 보았다.",
-     "en": "Round ripples stand carved in the surface around a hollow at the center. This is the instant a stone went in. Whoever threw it never saw the ripples reach the bank."
+     "ko": "둥근 물결이 굳어 있고 한가운데가 움푹합니다. 누가 돌을 던져 물에 빠진 바로 그 순간이군요. 던진 사람은 물결이 물가에 닿는 것을 보지 못했을 겁니다.",
+     "en": "The ripples have set in rings around a hollow in the middle. Someone threw a stone in, and this is the very instant it hit. Whoever it was can't have seen the ripples reach the bank."
     }
    },
-   "fail": {"text": {"ko": "물결이 둥글게 굳어 있다. 두드리면 단단하다.", "en": "The ripples have set in rings. Knock on them and they're hard."}}
+   "fail": {"text": {"ko": "연못의 물결이 둥글게 굳어 있습니다. 당신이 손등으로 두드려 보니 돌처럼 단단합니다.", "en": "The ripples on the pond have set in rings. You knock on them, and they're as hard as stone."}}
   },
   {
    "id": "stone_chair",
@@ -720,11 +720,11 @@
    "name": {"ko": "돌 의자", "en": "The Stone Chair"},
    "success": {
     "text": {
-     "ko": "팔걸이가 한쪽만 닳았다. 앉은 사람은 늘 왼손으로 짚고 일어났다. 등받이 뒤에 잔금이 줄지어 있다. 다섯 개씩 묶어 세면 백마흔이다.",
-     "en": "Only one arm is worn. Whoever sits here always rose leaning on the left hand. Fine scratches run down the back of the chair in groups of five. They come to a hundred and forty."
+     "ko": "돌 의자는 왼쪽 팔걸이만 닳았습니다. 앉았던 사람이 늘 왼손으로 짚고 일어난 겁니다. 등받이 뒤에는 잔금이 다섯 개씩 묶여 있는데, 세어 보니 모두 백마흔입니다.",
+     "en": "Only the left arm of the stone chair is worn. Whoever sat here always leaned on that hand to get up. Fine scratches run down the back in groups of five, and when you count them they come to a hundred and forty."
     }
    },
-   "fail": {"text": {"ko": "등받이 뒤에 잔금이 빼곡하다. 무언가를 센 자국이다.", "en": "The back of the chair is crowded with fine scratches. Someone was counting something."}}
+   "fail": {"text": {"ko": "돌 의자의 등받이 뒤에 잔금이 빼곡합니다. 누군가 여기 앉아 무언가를 센 모양인데, 무엇을 셌는지는 모르겠습니다.", "en": "The back of the stone chair is crowded with fine scratches. Someone sat here and kept count of something, but you can't tell what."}}
   },
   {
    "id": "fallen_wall",
@@ -735,11 +735,11 @@
    "name": {"ko": "무너진 담", "en": "The Broken Wall"},
    "success": {
     "text": {
-     "ko": "돌이 안쪽에서 바깥으로 밀려 나갔다. 문을 두고 담을 뚫은 사람이 있다. 무너진 지 오래인데 먼지 하나 가라앉지 않았다. 이 틈으로도 담 밖으로 나갈 수 있다.",
-     "en": "The stones were pushed out from the inside. Someone went through the wall rather than use the gate. It fell long ago, yet the dust still hasn't settled. You could leave the garden this way too."
+     "ko": "돌이 바깥으로 밀려 나간 것을 보니, 누군가 문을 두고 안쪽에서 담을 뚫고 나갔습니다. 무너진 지 오래인데 먼지는 아직도 떠 있군요. 당신도 이 틈으로 담 밖에 나갈 수 있겠습니다.",
+     "en": "The stones of the wall were pushed outward, from the inside. Someone went straight through it rather than use the gate. It fell long ago, and yet the dust is still in the air. You could get out of the garden this way too."
     }
    },
-   "fail": {"text": {"ko": "담이 무너졌다. 틈 너머로 바깥 오솔길이 보인다. 돌이 흩어진 모양이 어딘가 거꾸로다.", "en": "The wall has fallen, and through the gap there's a path outside. Something about the way the stones are scattered is back to front."}}
+   "fail": {"text": {"ko": "담이 무너져서 틈 너머로 바깥 오솔길이 보입니다. 그런데 돌이 흩어진 모양이 어딘가 거꾸로 된 것 같습니다.", "en": "The wall has fallen, and through the gap you can see a path outside. Something about the way the stones are scattered seems back to front, though."}}
   },
   {
    "id": "arbor_vines",
@@ -750,11 +750,11 @@
    "name": {"ko": "덩굴 시렁", "en": "The Arbor"},
    "success": {
     "text": {
-     "ko": "잎은 푸른데 새순이 하나도 없다. 자라지도 시들지도 않는다. 이 단 위에서는 정원이 한눈에 내려다보인다.",
-     "en": "The leaves are green, but there isn't one new shoot. Nothing here grows, and nothing wilts. From this terrace you can see the whole garden."
+     "ko": "덩굴잎은 푸른데 새순이 하나도 없습니다. 여기서는 아무것도 자라지 않고, 시들지도 않는 모양입니다. 이 단 위에 서면 정원이 한눈에 내려다보입니다.",
+     "en": "The leaves on the vine are green, but there isn't one new shoot. It seems nothing here grows, and nothing wilts either. From this terrace you can look down over the whole garden."
     }
    },
-   "fail": {"text": {"ko": "덩굴이 시렁을 덮었다. 푸르기는 한데 여름 덩굴 같지가 않다. 단 아래로 정원이 한눈에 든다.", "en": "Vines cover the arbor. They're green, but not the way summer vines are green. Below the terrace the whole garden lies open."}}
+   "fail": {"text": {"ko": "덩굴이 시렁을 푸르게 덮고 있는데, 어쩐지 여름 덩굴 같지가 않습니다. 단 아래로는 정원이 한눈에 들어옵니다.", "en": "Vines cover the arbor. They're green, but somehow not the way summer vines are green. Below the terrace you can take in the whole garden."}}
   },
   {
    "id": "supper_table",
@@ -765,11 +765,11 @@
    "name": {"ko": "식지 않은 저녁상", "en": "The Supper That Never Cooled"},
    "success": {
     "text": {
-     "ko": "수프에서 김이 오르다 멈췄다. 자리는 일곱. 여섯 자리의 의자는 바르게 놓였고 하나만 넘어져 있다. 늘 늦던 셋째가 막 뛰어 들어온 날인 모양이다.",
-     "en": "Steam stands still above the soup. There are seven places. Six chairs sit straight; the seventh lies on its side. This must be the evening the third child, always late, came running in."
+     "ko": "수프에서 오르던 김이 그대로 멈춰 있습니다. 의자 일곱 개 가운데 여섯은 바르게 놓였고 하나만 넘어져 있네요. 늘 늦던 셋째가 막 뛰어 들어온 저녁인 모양입니다.",
+     "en": "The steam has stopped where it was rising from the soup. There are seven chairs, and six stand straight while one lies on its side. This must be the evening the third child, always late, came running in."
     }
    },
-   "fail": {"text": {"ko": "저녁이 차려져 있고 김이 멎어 있다. 식구가 많은 집이다. 의자 하나로 자꾸 눈이 간다.", "en": "Supper is on the table, its steam gone still. A large family. Your eye keeps going back to one of the chairs."}}
+   "fail": {"text": {"ko": "저녁이 차려져 있고 김은 멎어 있습니다. 식구가 많은 집이었던 것 같습니다. 그런데 의자 하나에 자꾸 눈이 갑니다.", "en": "Supper is on the table, with the steam standing still above it. It looks like it was a large family. Your eye keeps going back to one of the chairs, though."}}
   },
   {
    "id": "still_cradle",
@@ -780,11 +780,11 @@
    "name": {"ko": "흔들리지 않는 요람", "en": "The Still Cradle"},
    "success": {
     "text": {
-     "ko": "요람은 비어 있고 이불만 따뜻하다. 옆 의자의 팔걸이가 왼쪽만 닳았다. 여기서도 그는 왼손으로 짚고 일어났다. 아기가 울 때마다.",
-     "en": "The cradle is empty, but the blanket is warm. The chair beside it is worn on the left arm only. Here too he leaned on that hand to rise, each time the baby cried."
+     "ko": "요람은 비어 있는데 이불이 아직 따뜻합니다. 옆에 놓인 의자는 왼쪽 팔걸이만 닳았습니다. 여기서도 그는 아기가 울 때마다 왼손으로 짚고 일어난 겁니다.",
+     "en": "The cradle is empty, but the blanket is still warm. The chair beside it is worn on the left arm only. Here too, each time the baby cried, he leaned on that hand and got up."
     }
    },
-   "fail": {"text": {"ko": "요람을 밀어 본다. 흔들리지 않는다. 곁에 놓인 의자가 요람 쪽으로 바짝 당겨져 있다.", "en": "Give the cradle a push. It doesn't rock. The chair beside it has been pulled up close."}}
+   "fail": {"text": {"ko": "당신이 밀어 보아도 요람은 흔들리지 않습니다. 곁에 놓인 의자는 요람 쪽으로 바짝 당겨져 있습니다.", "en": "You give the cradle a push, and it doesn't rock. The chair beside it has been pulled up very close."}}
   },
   {
    "id": "name_rolls",
@@ -795,11 +795,11 @@
    "name": {"ko": "이름이 적힌 두루마리", "en": "The Rolls of Names"},
    "success": {
     "text": {
-     "ko": "해마다 한 두루마리. 그해 죽은 이들의 이름이다. 뒤로 갈수록 글씨가 작아진다. 종이는 끝마다 넉넉히 남아 있다.",
-     "en": "One roll for every year: the names of that year's dead. The hand grows smaller toward the end. There is paper to spare at the foot of every roll."
+     "ko": "해마다 한 두루마리씩, 그해 죽은 이들의 이름을 적어 둔 것입니다. 해가 갈수록 글씨가 작아집니다. 그런데 두루마리마다 끝에 빈 데가 넉넉하니, 종이가 모자랐던 것은 아닙니다.",
+     "en": "There's one roll for every year, and each one lists the people who died in it. The writing gets smaller as the years go by. It wasn't for lack of paper, though. Every roll has plenty of room left at the foot."
     }
    },
-   "fail": {"text": {"ko": "이름, 이름, 또 이름이다. 몇 장을 펼쳐도 한 사람 글씨다. 첫 장과 끝 장을 나란히 놓으니 어딘가 다르다.", "en": "Names, names, more names. Unroll as many as you like, it's always the same hand. Lay the first beside the last, and something has changed."}}
+   "fail": {"text": {"ko": "펼치는 두루마리마다 이름만 가득한데, 모두 한 사람 글씨입니다. 첫 장과 끝 장을 나란히 놓으니 어딘가 다르긴 합니다.", "en": "Every roll you open is full of names and nothing else, all in the same hand. When you lay the first beside the last, something about them is different."}}
   },
   {
    "id": "last_bed",
@@ -810,11 +810,11 @@
    "name": {"ko": "그가 보여 주지 않은 방", "en": "The Room He Did Not Show"},
    "success": {
     "text": {
-     "ko": "베개에 눌린 자국이 하나. 그 옆에 의자가 하나. 왕비 리세아의 방이다. 다른 방은 다 멈춘 순간인데 여기만 아무 일도 멈춰 있지 않다. 그는 이 저녁만은 붙잡아 두지 않았다.",
-     "en": "A hollow in the pillow. One chair beside the bed. This was Queen Lisea's room. Every other room holds a moment; this one holds nothing at all. Of all his evenings, this is the one he didn't keep."
+     "ko": "왕비 리세아의 방에는 베개에 눌린 자국이 하나, 침대 옆에 의자가 하나 있습니다. 다른 방에는 다 멈춘 순간이 있었는데 여기에는 없군요. 그는 [slow]이 저녁만은[/slow] 붙잡아 두지 않은 겁니다.",
+     "en": "There's a hollow in the pillow and one chair beside the bed. This was Queen Lisea's room. Every other room held a moment that had been stopped, and this one holds none. [slow]Of all his evenings,[/slow] this is the one he didn't keep."
     }
    },
-   "fail": {"text": {"ko": "침대와 의자뿐인 방이다. 앞서 본 방들과 뭔가 다르다. 방문을 나서면서도 그게 무엇인지 떠오르지 않는다.", "en": "A bed and a chair, nothing more. It's different from the other rooms in some way. You're at the door again and still can't name it."}}
+   "fail": {"text": {"ko": "침대와 의자뿐인 방입니다. 앞서 본 방들과 뭔가 다른데, 당신은 문을 나설 때까지도 그게 무엇인지 짚어 내지 못합니다.", "en": "There's a bed and a chair in here, and nothing more. Something sets it apart from the other rooms, but you're back at the door and you still can't say what."}}
   },
   {
    "id": "cracked_step",
@@ -825,11 +825,11 @@
    "name": {"ko": "금 간 디딤돌", "en": "The Cracked Step"},
    "success": {
     "text": {
-     "ko": "가운데 돌이 한 사람 무게도 못 버티게 갈라졌다. 틈 아래로 다른 조각이 하나 보인다. 창에 불이 켜져 있다. 길은 왕좌 쪽으로도 돌아갈 수 있다.",
-     "en": "The middle stones are split; they won't bear one person's weight. Through the gap you glimpse another island below, with a candle burning. You could also go round by the throne."
+     "ko": "가운데 돌들은 금이 가서 한 사람 무게도 못 버팁니다. 틈 아래로 다른 조각이 하나 보이고, 그 창에 불이 켜져 있습니다. 건너기 싫다면 왕좌 쪽으로 돌아가는 길도 있습니다.",
+     "en": "The stones in the middle are split, and they won't bear even one person's weight. Through the gap you can see another island below, with a light burning in its window. If you'd rather not cross, you can also go round by the throne."
     }
    },
-   "fail": {"text": {"ko": "돌에 금이 가 있다. 밟으면 버틸 것 같지 않다.", "en": "The stones are cracked. They don't look like they'd hold."}}
+   "fail": {"text": {"ko": "디딤돌에 금이 가 있습니다. 밟으면 아무래도 버티지 못할 것 같습니다.", "en": "The stepping stones are cracked. You don't much like their chances of holding you."}}
   }
  ],
  "flags": [
@@ -1255,7 +1255,7 @@
    "art_b": "rope_crossing.anchor",
    "name": {"ko": "덩굴을 타고 아래 조각으로", "en": "Climb down the vine"},
    "name_b": {"ko": "늘어진 덩굴을 타고 오르기", "en": "Climb the hanging vine"},
-   "bar": {"flag": "garden_vine_down", "end": "a", "text": {"ko": "덩굴이 저 아래 조각의 난간에 감겨 있다. 여기서는 풀 수 없다.", "en": "The vine is wound fast around something on the island far below. It can't be freed from here."}}
+   "bar": {"flag": "garden_vine_down", "end": "a", "text": {"ko": "덩굴이 저 아래 떠 있는 조각의 난간에 단단히 감겨 있습니다. 여기서는 풀 수 없겠습니다.", "en": "The vine is wound tight around a railing on the island far below. You can't free it from here."}}
   }
  ],
  "arenas": [

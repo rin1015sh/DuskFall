@@ -97,7 +97,10 @@ func roll(expr: String, reason: String = "", crit: bool = false, min_face: int =
 
 
 ## 판정 요약 한 줄을 남긴다("주사위 + 수정치 = 합계 vs DC" 형식).
+## 글 기록. 화면의 글자 연출 표식([red]·[shout]… — scenes/ui/talk_text.gd TAGS)은 걷어 낸다
 func log_text(text: String, reason: String = "") -> void:
+	if text.contains("[/"):
+		text = RegEx.create_from_string("\\[/?(b|red|gold|shout|shake|tremble|whisper|slow|wave|drop|fade)\\]").sub(text, "", true)
 	roll_log.append({"kind": "text", "reason": reason, "rolls": [], "total": 0, "text": text})
 
 

@@ -21,8 +21,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "두 사람이 번호표를 쥐고 있다. 삼백십사, 삼백십오. 둘 다 기침을 하는데 한 사람이 조금 더 한다. 「앞에 한 분 남았어요. 한 달 기다렸는데 이제 한 분. …막상 가까우니까 이상하네요.」",
-    "en": "They're each holding a numbered tag. Three hundred and fourteen, three hundred and fifteen. They both cough, one a little more than the other. \"There's one person ahead of us. After a month, just one. ...Funny how it feels, now it's close.\""
+    "ko": "두 사람이 번호표를 하나씩 쥐고 기다리고 있습니다. 삼백십사번과 삼백십오번입니다. 둘 다 기침을 하는데, 한 사람이 조금 더 심합니다. 소프: 「앞에 한 분 남았어요. 한 달 기다렸는데 이제 한 분. …막상 가까우니까 이상하네요.」",
+    "en": "Two people are waiting, each holding a numbered tag. They have three hundred and fourteen, and three hundred and fifteen. They both cough, one a little worse than the other. Soph: \"There's one person ahead of us. After a month, just one. ...Funny how it feels, now it's close.\""
    },
    "options": [
     {
@@ -61,8 +61,8 @@
   {
    "id": "know",
    "text": {
-    "ko": "「안 아프대요.」 다른 한 사람도 고개를 끄덕인다. 「안 아프대요.」",
-    "en": "\"They say it doesn't hurt.\" The other one nods. \"They say it doesn't hurt.\""
+    "ko": "소프: 「안 아프대요.」 옆에 있던 사람도 고개를 끄덕이며 똑같이 말합니다. 가렛: 「안 아프대요.」",
+    "en": "Soph: \"They say it doesn't hurt.\" The other one nods, and says exactly the same. Garet: \"They say it doesn't hurt.\""
    },
    "options": [
     {
@@ -77,8 +77,8 @@
   {
    "id": "pair",
    "text": {
-    "ko": "「여기서 만났어요.」 소프가 가렛의 담요를 당겨 덮는다. 「그쪽은 가슴, 이쪽은 피. 의사가 둘 다 겨울까지랬어요. 겨울이 안 와서 이러고 있죠.」",
-    "en": "\"We met here.\" Soph pulls the blanket up over Garet. \"One's got the chest, the other the blood. The doctor gave us both till winter. Winter never came, so here we are.\""
+    "ko": "소프가 옆에 앉은 가렛의 담요를 당겨 덮어 줍니다. 소프: 「여기서 만났어요. 그쪽은 가슴, 이쪽은 피. 의사가 둘 다 겨울까지랬어요. 겨울이 안 와서 이러고 있죠.」",
+    "en": "Soph pulls the blanket up over Garet, who is sitting alongside. Soph: \"We met here. One's got the chest, the other the blood. The doctor gave us both till winter. Winter never came, so here we are.\""
    },
    "effects": [
     {
@@ -106,8 +106,8 @@
   {
    "id": "truth",
    "text": {
-    "ko": "가렛이 번호표를 뒤집어 본다. 뒷면에는 적힌 게 없다. 「…닳는다고요.」 소프가 먼저 웃는다. 기침이 섞인다. 「그럼 여기서 닳으나 저기서 닳으나. 저기는 서서 닳네요. 지랄, 다리 아프게.」",
-    "en": "Garet turns the tag over. There's nothing on the back. \"...Wearing away.\" Soph laughs first, through a cough. \"So we wear away out here, or we wear away in there. In there you do it standing up. Bloody hell, my legs.\""
+    "ko": "가렛이 번호표를 뒤집어 봅니다. 혹시 그런 말이 적혀 있나 본 모양인데, 뒷면에는 아무 글도 없습니다. 가렛: 「…닳는다고요.」 먼저 웃어 버린 건 소프입니다. 웃음에 기침이 섞입니다. 소프: 「그럼 여기서 닳으나 저기서 닳으나. 저기는 서서 닳네요. 지랄, 다리 아프게.」",
+    "en": "Garet turns the tag over, perhaps to see whether it mentions that. There's nothing written on the back. Garet: \"...Wearing away.\" It's Soph who laughs first, through a cough. Soph: \"So we wear away out here, or we wear away in there. In there you do it standing up. Bloody hell, my legs.\""
    },
    "options": [
     {
@@ -121,7 +121,7 @@
      ]
     },
     {
-     "text": {
+     "fail_reply": {"ko": "약 이야기를 꺼냈지만, 무슨 약이냐는 물음에 당신의 대답이 조금 늦습니다. 소프는 그 틈을 알아차리고 웃어 줍니다. 소프: 「의사도 꼭 거기서 말이 느려졌어요. 마음은 고마워요. 그래도… 여긴 안 아프다고, 바로 대답해 줬거든요.」 소프의 눈이 다시 문으로 갑니다.", "en": "You tell them about the remedy, but when they ask which one, your answer comes a little late. Soph notices, and smiles for your sake. Soph: \"That's just where the doctor slowed down, too. It's kind of you. But... here they told us right away that it wouldn't hurt.\" Soph's eyes go back to the door."}, "text": {
       "ko": "피 쪽은 약이 있어요. 고요한 게 아니라 낫는 약이요.",
       "en": "There's a remedy for the blood. The kind that cures you, not the kind that stills you."
      },
@@ -134,7 +134,7 @@
      "fail": "unsure"
     },
     {
-     "text": {
+     "fail_reply": {"ko": "번호표에 손을 뻗는데, 소프의 손이 그 위를 먼저 덮습니다. 화를 내는 것 같지는 않습니다. 소프: 「한 달을 쥐고 있었어요. 자면서도요. 그러니까 알아요, 누가 만지면. …마음은 고마워요.」 소프는 번호표 둘을 가지런히 모아 쥐고 문을 봅니다.", "en": "You reach for the tags, but Soph's hand covers them first. There's no anger in it. Soph: \"I've held on to these for a month. In my sleep, even. So I know when someone touches them. ...It's kind of you.\" Soph squares up the two tags and looks at the door."}, "text": {
       "ko": "(이야기하는 사이 번호표 둘을 맨 뒷번호와 바꿔 놓는다)",
       "en": "(While you talk, switch both tags for the last ones in the pile)"
      },
@@ -158,8 +158,8 @@
   {
    "id": "winter",
    "text": {
-    "ko": "둘이 서로를 본다. 「…그러네. 의사 말대로면 우린 아직 가을이네요.」",
-    "en": "They look at each other. \"...So it is. If the doctor's right, it's still autumn for us.\""
+    "ko": "두 사람이 그 생각은 못 했다는 듯 서로를 봅니다. 가렛: 「…그러네. 의사 말대로면 우린 아직 가을이네요.」",
+    "en": "The two of them look at each other as if that had never crossed their minds. Garet: \"...So it is. If the doctor's right, it's still autumn for us.\""
    },
    "options": [
     {
@@ -174,8 +174,8 @@
   {
    "id": "home",
    "text": {
-    "ko": "가렛이 번호표를 접어 배를 만든다. 「…바르탄까지 이틀이죠. 이틀은 가 봤으니까. 죽을 때 죽더라도 앉아서 죽어야지, 서서가 뭐야.」 소프가 벌써 담요를 개고 있다.",
-    "en": "Garet folds the tag into a boat. \"...Two days back to Vartan. We've done two days before. If I'm going to die I'll do it sitting down. Standing up, honestly.\" Soph is already folding the blanket."
+    "ko": "가렛이 번호표를 접어 종이배를 만듭니다. 가렛: 「…바르탄까지 이틀이죠. 이틀은 가 봤으니까. 죽을 때 죽더라도 앉아서 죽어야지, 서서가 뭐야.」 옆을 보니 소프는 벌써 담요를 개고 있습니다.",
+    "en": "Garet folds the tag into a little boat. Garet: \"...Two days back to Vartan. We've done two days before. If I'm going to die I'll do it sitting down. Standing up, honestly.\" When you look across, Soph is already folding the blanket."
    },
    "effects": [
     {
@@ -201,8 +201,8 @@
   {
    "id": "swapped",
    "text": {
-    "ko": "수사가 나와 삼백십사를 부른다. 일어서는 사람이 없다. 가렛이 제 표를 본다. 사백이십칠. 「…어. 한참 남았네.」 소프의 어깨에서 힘이 빠진다. 「아이고, 다행—」 소프가 제 입을 막는다.",
-    "en": "A friar comes out and calls three hundred and fourteen. No one stands. Garet looks at the tag. Four hundred and twenty-seven. \"...Oh. That's ages away.\" Soph's shoulders drop. \"Oh, thank good—\" Soph claps a hand over the rest of it."
+    "ko": "수사가 나와서 삼백십사번을 부르는데 일어서는 사람이 없습니다. 가렛이 제 번호표를 내려다봅니다. 거기에는 [b]사백이십칠[/b]이라고 적혀 있습니다. 가렛: 「…어. 한참 남았네.」 소프: 「아이고, 다행—」 소프는 어깨에서 힘이 쭉 빠졌다가, 얼른 제 입을 막습니다.",
+    "en": "A friar comes out and calls three hundred and fourteen, and no one stands. Garet looks down at the tag. It says [b]four hundred and twenty-seven[/b]. Garet: \"...Oh. That's ages away.\" Soph: \"Oh, thank good—\" All the strength goes out of Soph's shoulders, and then a hand claps over the rest of it."
    },
    "effects": [
     {
@@ -219,8 +219,8 @@
   {
    "id": "unsure",
    "text": {
-    "ko": "「마음은 고마워요. 그래도…」 소프가 번호표를 가지런히 쥐고 문을 본다. 「한 달을 기다렸으니까요.」",
-    "en": "\"It's kind of you. But...\" Soph squares up the tags and looks at the door. \"It's been a month.\""
+    "ko": "소프는 번호표를 가지런히 모아 쥐고 문을 봅니다. 소프: 「마음은 고마워요. 그래도… 한 달을 기다렸으니까요.」",
+    "en": "Soph squares up the tags and looks at the door. Soph: \"It's kind of you. But... it's been a month.\""
    },
    "options": [
     {
@@ -235,8 +235,8 @@
   {
    "id": "choice",
    "text": {
-    "ko": "대답이 없다. 소프가 담요를 당겨 가렛의 어깨까지 덮어 준다.",
-    "en": "They don't answer. Soph pulls the blanket up to Garet's shoulders."
+    "ko": "두 사람은 대답하지 않습니다. 소프가 담요를 당겨 가렛의 어깨까지 덮어 줄 뿐입니다.",
+    "en": "They don't answer you. Soph only pulls the blanket up to Garet's shoulders."
    },
    "effects": [
     {
@@ -249,16 +249,16 @@
   {
    "id": "leave",
    "text": {
-    "ko": "「저녁은 기다려요. …우리도요.」",
-    "en": "\"The evening waits. ...So do we.\""
+    "ko": "소프: 「저녁은 기다려요. …우리도요.」",
+    "en": "Soph: \"The evening waits. ...So do we.\""
    },
    "end": true
   },
   {
    "id": "still",
    "text": {
-    "ko": "둘이 사백이십칠번 번호표를 부채 삼아 부치고 있다. 「아직 멀었대요. 어제는 둘이 노래를 했어요. 가사를 다 까먹어서 그냥 소리만요.」",
-    "en": "They're fanning themselves with tag four hundred and twenty-seven. \"Not for ages yet, they say. We sang last night. We'd forgotten all the words, so it was just the noise.\""
+    "ko": "두 사람이 사백이십칠번 번호표를 부채 삼아 부치고 있습니다. 소프: 「아직 멀었대요. 어제는 둘이 노래를 했어요. 가사를 다 까먹어서 그냥 소리만요.」",
+    "en": "The two of them are fanning themselves with tag number four hundred and twenty-seven. Soph: \"Not for ages yet, they say. We sang last night. We'd forgotten all the words, so it was just the noise.\""
    },
    "end": true
   }

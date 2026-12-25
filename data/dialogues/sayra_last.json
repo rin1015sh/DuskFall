@@ -22,12 +22,12 @@
     {
       "id": "greet",
       "text": {
-        "ko": "사이라가 시위를 당긴다. 화살촉이 해로 뻗은 당신의 손을 겨눈다. 열 걸음. 빗나갈 거리가 아니다. 그 촉이 떨린다. 「뻗지 말라고 했잖아. 말했잖아.」",
-        "en": "Sayra draws. The arrowhead points at your hand, reaching for the sun. Ten paces. Nobody misses at that. The point is shaking. \"I told you not to reach. I told you.\""
+        "ko": "사이라가 시위를 당깁니다. 화살촉은 해로 뻗은 당신의 손을 겨누고 있습니다. 열 걸음이니 빗나갈 거리가 아닙니다. 그런데 그 화살촉이 떨리고 있습니다. 「뻗지 말라고 했잖아. [tremble]말했잖아.[/tremble]」",
+        "en": "Sayra draws her bow. The arrowhead is pointed at your hand, the one you're holding out to the sun. It's ten paces, and nobody misses at ten paces. But you can see the arrowhead shaking. \"I told you not to reach. [tremble]I told you.[/tremble]\""
       },
       "options": [
         {
-          "text": {
+          "fail_reply": {"ko": "「믿어. 믿는데… 그 자리에 앉으면 다들 그렇게 말했을 거 아냐. 난 맹세했어.」 당신을 겨눈 화살촉이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「…미안해. [drop]셋, 안 셀게.[/drop]」", "en": "\"I do. I do trust you, but... anyone in that spot would say the same, wouldn't they. I swore.\" The arrowhead has been shaking all this while, and now it isn't. \"...I'm sorry. [drop]I won't count to three.[/drop]\""}, "text": {
             "ko": "사이라. 나는 끝을 남길 거야. 믿어 줘.",
             "en": "Sayra. I'm going to leave endings in the world. Trust me."
           },
@@ -40,7 +40,7 @@
           "fail": "fight"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "사이라의 왼손이 활에서 떨어질 듯하다가, 다시 꽉 쥡니다. 「[tremble]그 손을 잡으면 활을 놓아야 하잖아.[/tremble] 이번엔… 이번엔 내가 할 일을 놓으면 안 돼.」 화살촉의 떨림이 멎습니다. 「…미안해. [drop]셋, 안 셀게.[/drop]」", "en": "Sayra's left hand almost comes off the bow, and then it clenches tight again. \"[tremble]I'd have to let go of the bow to take it.[/tremble] This time... this time I can't let go of what I'm supposed to do.\" The arrowhead stops shaking. \"...I'm sorry. [drop]I won't count to three.[/drop]\""}, "text": {
             "ko": "이번엔 놓지 마. 쏘지 말고, 내 손을 잡아.",
             "en": "Don't let go this time. Don't shoot. Take my hand."
           },
@@ -67,8 +67,8 @@
     {
       "id": "lower",
       "text": {
-        "ko": "시위가 천천히 풀린다. 화살이 발치에 떨어진다. 「…15년 전엔 손을 놨는데. 오늘은 활을 놓네.」 당신 옆에 와서 선다. 「끝, 남겨. 약속해.」",
-        "en": "The string slackens, slowly. The arrow drops at her feet. \"...Fifteen years ago I let go of a hand. Today it's a bow.\" She comes and stands beside you. \"Leave us the endings. Promise.\""
+        "ko": "시위가 천천히 풀리고, 화살이 사이라의 발치에 떨어집니다. 「…15년 전엔 손을 놨는데. 오늘은 활을 놓네.」 사이라가 다가와 당신 옆에 섭니다. 「끝, 남겨. [slow]약속해.[/slow]」",
+        "en": "The string slowly slackens, and the arrow drops at Sayra's feet. \"...Fifteen years ago I let go of a hand. Today it's a bow.\" She comes over and stands beside you. \"Leave us the endings. [slow]Promise.[/slow]\""
       },
       "effects": [
         {
@@ -81,8 +81,8 @@
     {
       "id": "fight",
       "text": {
-        "ko": "화살촉의 떨림이 멎는다. 「…미안해. 셋, 안 셀게.」",
-        "en": "The arrowhead stops shaking. \"...I'm sorry. I won't count to three.\""
+        "ko": "당신을 겨눈 화살촉이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「…미안해. [drop]셋, 안 셀게.[/drop]」",
+        "en": "The arrowhead pointed at you has been shaking all this while, and now it isn't. \"...I'm sorry. [drop]I won't count to three.[/drop]\""
       },
       "effects": [
         {

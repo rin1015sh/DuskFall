@@ -23,8 +23,8 @@
           "dc": 12,
           "tag": "isern_knows_script",
           "line": {
-            "ko": "처음 보는 글자라면서, 손가락이 다음 글자에 먼저 가서 기다린다.",
-            "en": "She claims the script is new to her, yet her finger gets to each letter early and waits."
+            "ko": "이세른은 처음 보는 글자라고 했습니다. 그런데 읽는 것을 보니, 손가락이 늘 다음 글자에 먼저 가서 기다립니다.",
+            "en": "Isern told you the script is new to her. But as you watch her read, her finger always gets to the next letter early and waits there."
           }
         },
         {
@@ -33,8 +33,8 @@
           "dc": 13,
           "tag": "inscription_dusk_rune",
           "line": {
-            "ko": "비문 끝에 덧새긴 문양 — 반원 아래로 줄 몇 개. 당신 손등의 것과 닮았다.",
-            "en": "A symbol carved after the rest: a half-circle trailing lines. Like the one on your hand."
+            "ko": "비문 끝에 누가 나중에 덧새긴 문양이 있습니다. 반원 아래로 줄이 몇 개 뻗은 모양인데, 당신 손등의 [gold]낙인[/gold]과 닮았습니다.",
+            "en": "At the end of the inscription there's a symbol that someone carved in later. It's a half-circle with a few lines trailing below it, and it looks a lot like [gold]the mark[/gold] on the back of your hand."
           }
         }
       ],
@@ -121,8 +121,8 @@
     {
       "id": "impressed",
       "text": {
-        "ko": "「…셋째 줄.」 다시 들여다본다. 펜이 줄 하나를 긋는다. 「순찰 기록이 맞아요. 제가 틀렸고요. 어떻게 알았는지는… 아니, 됐어요. 동행해도 될까요? 제 말을 고쳐 줄 사람이 곁에 있으면, 적어도 같은 데서 두 번 틀리지는 않을 것 같아서요.」",
-        "en": "\"...The third line.\" She looks again. Her pen strikes something out. \"It is a patrol log. I was wrong. How you knew is... no, never mind. May I travel with you? With someone at hand to correct me, I should at least avoid being wrong in the same place twice.\""
+        "ko": "이세른이 셋째 줄을 다시 들여다보더니, 제가 써 둔 것 위에 펜으로 줄을 하나 긋습니다. 「…셋째 줄. 순찰 기록이 맞아요. 제가 틀렸고요. 어떻게 알았는지는… 아니, 됐어요. 동행해도 될까요? 제 말을 고쳐 줄 사람이 곁에 있으면, 적어도 같은 데서 두 번 틀리지는 않을 것 같아서요.」",
+        "en": "Isern takes another look at the third line, then strikes out something in her own notes. \"...The third line. It is a patrol log. I was wrong. How you knew is... no, never mind. May I travel with you? With someone at hand to correct me, I should at least avoid being wrong in the same place twice.\""
       },
       "effects": [
         {
@@ -165,8 +165,8 @@
     {
       "id": "rune",
       "text": {
-        "ko": "펜이 멈춘다. 「…같은 문양이네요. 저도 있어요.」 소매를 걷자 잿빛 반원이 있다. 「어젯밤에 생겼으니 우연이라고 부르기에는 확률이 너무 낮고요. 학자로서 제안하자면, 같이 다니는 편이 낫겠어요. 표본은 많을수록 좋으니까요.」",
-        "en": "Her pen stops. \"...It is the same symbol. I have one too.\" She rolls up a sleeve: a grey half-circle. \"It appeared last night, which makes the odds of coincidence far too low to deserve the word. Speaking as a scholar, I propose we travel together. One always wants more samples.\""
+        "ko": "쉬지 않고 움직이던 이세른의 펜이 멈춥니다. 소매를 걷어 보이는데, 거기에도 잿빛 반원이 있습니다. 「…같은 문양이네요. 저도 있어요. 어젯밤에 생겼으니 우연이라고 부르기에는 확률이 너무 낮고요. 학자로서 제안하자면, 같이 다니는 편이 낫겠어요. 표본은 많을수록 좋으니까요.」",
+        "en": "Isern's pen, which hasn't rested until now, stops. She rolls up a sleeve to show you, and there is a grey half-circle there, too. \"...It is the same symbol. I have one too. It appeared last night, which makes the odds of coincidence far too low to deserve the word. Speaking as a scholar, I propose we travel together. One always wants more samples.\""
       },
       "effects": [
         {
@@ -182,8 +182,8 @@
     {
       "id": "doubt",
       "text": {
-        "ko": "「…짐작이 좋은 편이에요.」 펜을 쥔 손에 힘이 들어간다. 「변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.」",
-        "en": "\"...I am a good guesser.\" Her grip on the pen tightens. \"Wander the borderlands long enough and even strange letters begin to look familiar, which is not a remarkable thing. Not at all.\""
+        "ko": "「…짐작이 좋은 편이에요.」 대답은 태연한데 펜을 쥔 손에는 힘이 들어가 있습니다. 「변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.」",
+        "en": "\"...I am a good guesser.\" She says it calmly enough, but you can see her grip tighten on the pen. \"Wander the borderlands long enough and even strange letters begin to look familiar, which is not a remarkable thing. Not at all.\""
       },
       "options": [
         {
@@ -227,8 +227,8 @@
     {
       "id": "join",
       "text": {
-        "ko": "「…동굴 벽. 그렇죠, 그게 있었죠.」 벌써 책을 챙기고 있다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 그 벽을 다 읽을 때까지예요.」",
-        "en": "\"...The cave wall. Yes, there was that.\" She is already packing her books. \"Very well, I'll accompany you for a while. By 'a while' I mean, to be precise, until I have finished reading that wall.\""
+        "ko": "「…동굴 벽. 그렇죠, 그게 있었죠.」 대답이 끝나기도 전에 이세른은 벌써 책을 챙기고 있습니다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 그 벽을 다 읽을 때까지예요.」",
+        "en": "\"...The cave wall. Yes, there was that.\" Isern is packing up her books before she has even given you an answer. \"Very well, I'll accompany you for a while. By 'a while' I mean, to be precise, until I have finished reading that wall.\""
       },
       "effects": [
         {
@@ -252,8 +252,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "대답은 없다. 펜이 벌써 다음 줄로 넘어가 있다.",
-        "en": "No answer. Her pen has already moved on to the next line."
+        "ko": "이세른은 대답하지 않습니다. 펜이 벌써 다음 줄로 넘어간 것을 보니, 당신이 있다는 것도 잊은 모양입니다.",
+        "en": "Isern doesn't answer. Her pen has already moved on to the next line, and she seems to have forgotten you're there."
       },
       "end": true
     }

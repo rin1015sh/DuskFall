@@ -35,6 +35,8 @@ var extra_lines: Array = []
 ## 대화 결과: "" | "hostile"(적대로 넘어감)
 var outcome := ""
 var history: Array = []
+## 고른 말에만 하는 대답(선택지 reply·fail_reply) — 도착한 노드의 글 대신 보인다. 효과·선택지는 그 노드 그대로라 갈래가 늘지 않는다
+var answer: Dictionary = {}
 
 
 static func start(w: Dictionary, id: String, who: Node, with_npc: Node = null) -> RefCounted:
@@ -72,6 +74,8 @@ func node() -> Dictionary:
 
 func text() -> Dictionary:
 	var n := node()
+	if not answer.is_empty():
+		return Law.fill(world, answer)
 	for s: Dictionary in n.get("says", []):  # 조건이 맞는 첫 말(같은 노드, 다른 첫마디)
 		if requires_met(world, s["requires"]):
 			return Law.fill(world, s["text"])
@@ -216,12 +220,14 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 		finished = true
 	else:
 		_enter(next)
+		answer = o.get("reply" if passed else "fail_reply", {})
 		res["entered"] = true  # 새 노드의 글이 있다 — 싸움·상점으로 넘어가도 화면이 먼저 보여 준다
 	return res
 
 
 func _enter(id: String) -> void:
 	node_id = id
+	answer = {}
 	extra_lines.clear()
 	var n := node()
 	for a: Dictionary in n.get("auto", []):

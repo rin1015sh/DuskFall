@@ -275,7 +275,7 @@
     "verb": {"ko": "바위를 지렛대로 밀기", "en": "Lever the boulder aside"},
     "art_off": "mine_support.sagging",
     "art_on": "mine_support.collapsed",
-    "links": [{"flag": "gw_shortcut_open", "do": "on", "note": {"ko": "바위가 굴러 비탈 아래로 떨어진다. 찬 굴바람이 분다", "en": "The boulder rolls away down the slope. Cold air breathes out of the dark"}}],
+    "links": [{"flag": "gw_shortcut_open", "do": "on", "note": {"ko": "바위가 비탈 아래로 굴러떨어집니다. 굴 안에서 찬 바람이 불어 나옵니다", "en": "The boulder rolls away down the slope. Cold air breathes out of the dark"}}],
     "requires": ["!gw_shortcut_open"],
     "once": true,
     "check": {"ability": "str", "skill": "athletics", "dc": 17}
@@ -348,7 +348,7 @@
     "verb": {"ko": "어미의 큰 뿌리 끊기 — 내리치는 힘이 준다", "en": "Sever the great root — her blows weaken"},
     "art_off": "roots.knot",
     "art_on": "roots.c",
-    "links": [{"dim": "mother_cap", "action": "cap_slam", "note": {"ko": "어미버섯이 휘청인다", "en": "The Mother Cap staggers"}}],
+    "links": [{"dim": "mother_cap", "action": "cap_slam", "note": {"ko": "어미버섯이 휘청입니다", "en": "The Mother Cap staggers"}}],
     "once": true,
     "check": {"ability": "str", "skill": "athletics", "dc": 14}
    }
@@ -366,7 +366,7 @@
     "verb": {"ko": "어미의 큰 뿌리 끊기 — 내리치는 힘이 준다", "en": "Sever the great root — her blows weaken"},
     "art_off": "roots.knot",
     "art_on": "roots.c",
-    "links": [{"dim": "mother_cap", "action": "cap_slam", "note": {"ko": "어미버섯이 휘청인다", "en": "The Mother Cap staggers"}}],
+    "links": [{"dim": "mother_cap", "action": "cap_slam", "note": {"ko": "어미버섯이 휘청입니다", "en": "The Mother Cap staggers"}}],
     "once": true,
     "check": {"ability": "str", "skill": "athletics", "dc": 14}
    }
@@ -480,11 +480,11 @@
    "name": {"ko": "뼈로 만든 이정표", "en": "The Bone Marker"},
    "success": {
     "text": {
-     "ko": "고블린 이정표다. 귀 하나, 버섯 하나, 이빨 셋. 「우리 굴. 밥 있음. 물지 마.」 이빨 셋은 농담 표시다. 아래에 누가 덧새겼다. 「돌아온다.」",
-     "en": "A goblin marker: one ear, one mushroom, three teeth. \"Our hole. Food inside. No biting.\" The three teeth mean it's a joke. Someone carved beneath it later: \"We'll be back.\""
+     "ko": "고블린의 이정표인데 귀 하나, 버섯 하나, 이빨 셋이 달려 있습니다. 「우리 굴. 밥 있음. 물지 마.」라는 뜻이고, 이빨 셋은 농담이라는 표시입니다. 아래에는 누가 나중에 「돌아온다.」라고 덧새겼습니다.",
+     "en": "It's a goblin signpost with one ear, one mushroom and three teeth on it. That means \"Our hole. Food inside. No biting,\" and the three teeth tell you it's a joke. Someone came along later and carved \"We'll be back\" underneath."
     }
    },
-   "fail": {"text": {"ko": "뼈를 엮은 이정표다. 귀, 버섯, 이빨. 오라는 말일까, 오지 말라는 말일까.", "en": "A marker made of bones. An ear, a mushroom, some teeth. It could mean come in. It could mean keep out."}}
+   "fail": {"text": {"ko": "뼈를 엮어 만든 이정표에 귀와 버섯과 이빨이 달려 있습니다. 들어오라는 말일까요, 오지 말라는 말일까요?", "en": "Someone has made a signpost out of bones and hung an ear, a mushroom and some teeth on it. Is it telling you to come in, or to keep out?"}}
   },
   {
    "id": "vent_hole",
@@ -495,12 +495,12 @@
    "name": {"ko": "숨 쉬는 구멍", "en": "The Breathing Hole"},
    "success": {
     "text": {
-     "ko": "구멍이 숨을 쉰다. 들이쉬고, 멈추고, 누런 홀씨를 내쉰다. 땅 밑에 이만큼 큰 허파가 있다는 뜻이다. 마른 땅만 밟으면 걸어갈 수 있겠다. 불은 켜지 않는 편이 낫다.",
-     "en": "The hole breathes: in, a pause, then out in a plume of yellow spores. Something down there has lungs this big. Keep to the dry patches and you could walk it. Better not to light a fire."
+     "ko": "구멍이 숨을 들이쉬고, 멈추었다가, 누런 홀씨를 내쉽니다. 땅 밑에 이만큼 큰 허파가 있다는 뜻입니다. 마른 땅만 밟으면 지나갈 수 있겠지만, 불은 켜지 않는 편이 낫겠습니다.",
+     "en": "The hole breathes in, waits, and breathes out a plume of yellow spores. That means there's something under the ground with lungs this big. You could walk across if you keep to the dry patches, but you'd better not light a fire."
     },
     "unlock": ["gw_vent_rhythm"]
    },
-   "fail": {"text": {"ko": "구멍이 누런 홀씨를 뿜다가 멎는다. 언제 다시 뿜을지 재 보려다 놓친다. 홀씨는 젖은 땅에만 앉는다.", "en": "The hole puffs out yellow spores, then stops. You try to time the next one and miss it. The spores only settle where the ground is wet."}}
+   "fail": {"text": {"ko": "구멍이 누런 홀씨를 뿜다가 멎습니다. 당신은 언제 다시 뿜을지 재 보려다 놓칩니다. 홀씨는 젖은 땅에만 내려앉네요.", "en": "The hole puffs out yellow spores, and then it stops. You try to time the next one, and you miss it. The spores only seem to settle where the ground is wet."}}
   },
   {
    "id": "starved_camp",
@@ -512,12 +512,12 @@
    "requires": ["goblins_scattered|goblins_slain"],
    "success": {
     "text": {
-     "ko": "작은 몸 셋이 서로 기대어 있다. 굴 입구까지 스무 걸음. 집에 다 왔는데 들어가지 못했다. 발이 먼저 굳었다. 주머니마다 회색 귀 부적이 있다. 무너진 초소의 고블린들이 차고 있던 것과 같다.",
-     "en": "Three small bodies lean on one another, twenty paces from the mouth of the warren. They had come all the way home and couldn't go in. Their feet froze first. Each carries a grey ear charm, like the ones the band at the watchtower wore."
+     "ko": "작은 몸 셋이 서로 기대어 있습니다. 굴 입구까지 스무 걸음을 남기고 발이 먼저 굳는 바람에, 집에 다 와서 들어가지 못한 겁니다. 주머니마다 든 회색 귀 부적은 무너진 초소의 고블린들이 차고 있던 것과 같습니다.",
+     "en": "Three small bodies are leaning on one another. Their feet froze first, twenty paces from the mouth of the warren, so they came all the way home and couldn't go in. Each has a grey ear charm in a pocket, the same kind the goblins at the fallen watch were wearing."
     },
     "unlock": ["gw_starved"]
    },
-   "fail": {"text": {"ko": "작은 몸 셋이 잠든 것처럼 모여 있다. 불을 피운 자리는 없다. 굴 입구가 여기서 빤히 보인다.", "en": "Three small bodies, huddled as if asleep. They never made a fire. The mouth of the warren is in plain sight from here."}}
+   "fail": {"text": {"ko": "작은 몸 셋이 잠든 것처럼 모여 있는데, 불을 피운 자리는 없습니다. 굴 입구가 여기서 빤히 보입니다.", "en": "Three small bodies are huddled together as if they were asleep, but they never made a fire. You can see the mouth of the warren plainly from here."}}
   },
   {
    "id": "niv_claw",
@@ -528,15 +528,15 @@
    "name": {"ko": "벽의 손톱 글씨", "en": "Claw-Marks on the Wall"},
    "success": {
     "text": {
-     "ko": "「돌아온다. 다정하게 저주하러.」 니브의 글씨다. 그 옆에 굴 그림이 있다. 이 굴이 아니다. 네모난 탑과 물길. 칼레단 하수로다. 할매는 젊어서 왕도까지 훔치러 다닌 모양이다.",
-     "en": "\"We'll be back. To curse you, kindly.\" It's Niv's hand. Beside it is a drawing of tunnels, but not these: a square tower and waterways. The sewers of Calledan. In her youth, it seems, Gran Niv went thieving as far as the capital."
+     "ko": "니브가 손톱으로 쓴 글씨입니다. 「돌아온다. 다정하게 저주하러.」 그 옆에는 이 굴이 아니라 네모난 탑과 물길이 그려져 있는데, 바로 [b]칼레단 하수로[/b]입니다. 할매는 젊어서 왕도까지 훔치러 다닌 모양이군요.",
+     "en": "Niv wrote this with a claw. \"We'll be back. To curse you, kindly.\" The drawing beside it isn't of this warren at all. It shows a square tower and waterways, and those are [b]the sewers of Calledan[/b]. It seems Gran Niv went thieving as far as the capital when she was young."
     },
     "unlock": ["greyear_tunnel_map", "gw_claw_read"]
    },
    "fail": {
     "text": {
-     "ko": "손톱으로 쓴 글과 그림이다. 글은 고블린 말이라 반도 모르겠다. 그림은 네모난 탑 밑으로 난 물길이다. 베껴 둘 만하다.",
-     "en": "Writing and a drawing, done with claws. The words are goblin, and most of them are lost on you. The drawing is of waterways under a square tower. Worth copying."
+     "ko": "손톱으로 쓴 글과 그림이 있습니다. 글은 고블린 말이라 당신은 반도 알아보지 못합니다. 그림은 네모난 탑 밑으로 난 물길인데, 베껴 둘 만합니다.",
+     "en": "There's writing here, and a drawing, both done with a claw. The words are goblin, and you can't follow even half of them. The drawing shows waterways running under a square tower, and it's worth copying down."
     },
     "unlock": ["greyear_tunnel_map"]
    }
@@ -550,12 +550,12 @@
    "name": {"ko": "우물가의 늙은 고블린", "en": "The Old Goblin at the Well"},
    "success": {
     "text": {
-     "ko": "두레박을 끌어 올리다 굳었다. 물은 아직 두레박에 있다. 니브와 눈썹이 닮았다. 다른 굳은 이들은 손끝부터 바스라지는데, 이 노인은 손톱 하나 상하지 않았다. 발등에 실 같은 뿌리가 감겨 있다. 새끼방 쪽으로 이어진다.",
-     "en": "He froze hauling up a bucket, and the water is still in it. He has Niv's eyebrows. Others who froze are crumbling at the fingertips, but not a nail on this old goblin has chipped. Threadlike roots wind about his feet and run off toward the nursery."
+     "ko": "늙은 고블린이 두레박을 끌어 올리다 굳었는데, 눈썹이 니브와 똑 닮았습니다. 다른 굳은 이들은 손끝부터 바스라지는데, 이 노인은 손톱 하나 상하지 않았습니다. 발등에 감긴 실 같은 뿌리가 새끼방 쪽으로 이어집니다.",
+     "en": "This old goblin froze while hauling up a bucket, with the water still in it, and he has Niv's eyebrows exactly. The others who froze are crumbling from the fingertips, but not one of his nails is even chipped. Threadlike roots are wound about his feet, and they run off toward the nursery."
     },
     "unlock": ["gw_brother_seen"]
    },
-   "fail": {"text": {"ko": "늙은 고블린이 물을 긷다 굳었다. 눈썹이 어디선가 본 눈썹이다. 발치에 실뿌리 같은 것이 밟힌다.", "en": "An old goblin, frozen while drawing water. You've seen those eyebrows somewhere. Something like fine roots gives underfoot."}}
+   "fail": {"text": {"ko": "늙은 고블린이 물을 긷다 굳었는데, 어디선가 본 눈썹입니다. 당신의 발밑에서 실뿌리 같은 것이 밟힙니다.", "en": "An old goblin froze here while drawing water, and you've seen those eyebrows somewhere before. Something like fine roots gives under your foot."}}
   },
   {
    "id": "unworn_kids",
@@ -566,13 +566,13 @@
    "name": {"ko": "닳지 않은 새끼들", "en": "The Children Who Haven't Worn"},
    "success": {
     "text": {
-     "ko": "여덟이 술래잡기를 하다 멈췄다. 열다섯 해가 지났는데 솜털까지 그대로다. 버섯 뿌리가 발목마다 감겨 있고, 뿌리는 숨을 쉰다. 무엇인가 이 애들의 꿈을 먹는다. 그리고 먹는 동안은 닳지 않게 붙들어 둔다.",
-     "en": "Eight of them stopped in the middle of a game of tag. Fifteen years have passed, and even the down on their ears is whole. Mushroom roots circle every ankle, and the roots breathe. Something is eating these children's dreams, and while it eats, it keeps them from wearing away."
+     "ko": "술래잡기를 하다 멈춘 새끼 여덟이, 열다섯 해가 지났는데 솜털까지 그대로입니다. 발목마다 버섯 뿌리가 감겨 있고, [wave]그 뿌리가 숨을 쉽니다.[/wave] 무엇인가 이 애들의 꿈을 먹으면서, 먹는 동안은 닳지 않게 붙들어 두는 겁니다.",
+     "en": "Eight little ones stopped in the middle of a game of tag, and after fifteen years even the down on them is whole. Mushroom roots are wound around every ankle, and [wave]the roots are breathing.[/wave] Something is eating these children's dreams, and for as long as it eats, it keeps them from wearing away."
     },
     "unlock": ["gw_know_kids"]
    },
    "fail": {
-    "text": {"ko": "새끼 여덟이 놀다가 그대로 굳었다. 귀 끝 하나 상하지 않았다. 발목에 감긴 버섯 뿌리를 떼려 하자, 뿌리가 먼저 움찔한다.", "en": "Eight little ones, frozen at play. Not so much as an ear-tip is worn. There are mushroom roots around their ankles. Reach to pull one off and it's the root that flinches."},
+    "text": {"ko": "새끼 여덟이 놀다가 그대로 굳었는데, 귀 끝 하나 상하지 않았습니다. 당신이 발목에 감긴 버섯 뿌리를 떼려 하자 뿌리가 먼저 움찔합니다.", "en": "Eight little ones froze while they were playing, and not so much as an ear-tip is worn. You reach for the mushroom roots around their ankles, and before you touch them, the roots flinch."},
     "unlock": ["gw_know_kids"]
    }
   }

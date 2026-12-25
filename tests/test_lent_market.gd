@@ -125,6 +125,16 @@ func test_share_or_burn() -> void:
 	assert_true(who(c, "yus_well") == null)
 
 
+## 설득에 실패해도 물러날 수 있다(2026-12-25): 종은 다시 못 치지만 모래를 태우는 길은 남는다
+func test_back_off_from_the_bell() -> void:
+	var w := rich({}, {"lm_sift_seen": true})
+	pull(w, "market_bell")
+	scene(w, "lm_rally_talk", ["doubt", "back_off"])
+	assert_true(flag(w, "lm_rally_lost") and not flag(w, "lm_uprising"))
+	assert_true(who(w, "salome_plaza") == null, "싸움이 나지 않는다")
+	assert_true(pull(w, "sift_furnace")["ok"], "모래를 태우는 길은 열려 있다")
+
+
 ## 설득하지 못하면 싸운다. 군중을 얻었으면 빚꾼 셋이 우리 편에서 싸운다
 func test_uprising_with_and_without_the_crowd() -> void:
 	for crowd: bool in [true, false]:

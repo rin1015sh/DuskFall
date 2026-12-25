@@ -40,8 +40,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "관문 안쪽. 다섯 살 아이가 문을 향해 손을 뻗은 채 호박빛으로 굳어 있다. 머리끈이 바람에 날리다 멈췄다. 토르방이 무릎을 꿇는다. 「…문이 닫히는 게 보였을 거다. 내가 보였을 거고. 아빠가 문을 닫는 게.」",
-        "en": "Inside the gate. A five-year-old stands frozen in amber, reaching for the gate. Her hair ribbon stopped mid-flutter. Torvan kneels. \"...She would've seen the gate closing. Would've seen me. Her father, shutting the gate.\""
+        "ko": "관문 안쪽에 다섯 살쯤 된 아이가 서 있습니다. 문을 향해 손을 뻗은 채 [gold]호박빛[/gold]으로 굳었고, 바람에 날리던 머리끈도 그대로 멈춰 있습니다. 토르방이 그 앞에 무릎을 꿇습니다. 「…문이 닫히는 게 보였을 거다. 내가 보였을 거고. [slow]아빠가 문을 닫는 게.[/slow]」",
+        "en": "Just inside the gate stands a child of about five. She's frozen in [gold]amber[/gold] with one hand reaching for the gate, and even her hair ribbon has stopped mid-flutter. Torvan kneels in front of her. \"...She would've seen the gate closing. Would've seen me. [slow]Her father, shutting the gate.[/slow]\""
       },
       "options": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "greet_cut",
       "text": {
-        "ko": "광장이 숨을 쉰다. 누군가 울고, 누군가 주저앉는다. 관문 앞의 아이가 15년 전에 내딛던 걸음을 마저 내딛다 휘청인다. 토르방은 이미 뛰고 있다.",
-        "en": "The square is breathing. Someone weeps; someone sinks to the ground. At the gate a child finishes the step she began fifteen years ago, and stumbles. Torvan is already running."
+        "ko": "광장 전체가 다시 숨을 쉬기 시작합니다. 누군가는 울고, 누군가는 그 자리에 주저앉습니다. 관문 앞의 아이는 15년 전에 내딛던 걸음을 마저 내딛다가 휘청거립니다. 당신이 돌아보니 토르방은 벌써 뛰고 있습니다.",
+        "en": "The whole square has started breathing again. Someone is weeping, and someone else sinks to the ground. At the gate, a child finishes the step she began fifteen years ago, and stumbles. By the time you look round for Torvan, he's already running."
       },
       "options": [
         {
@@ -99,8 +99,8 @@
     {
       "id": "shard",
       "text": {
-        "ko": "새벽 조각이 손안에서 부서진다. 빛이 물처럼 흘러 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번진다. 손바닥에는 재만 남는다.",
-        "en": "The dawn shard crumbles in your hand. Its light runs like water from the child's outstretched fingertips to her arm, and from her arm to her cheek. Only ash is left on your palm."
+        "ko": "[gold]새벽 조각[/gold]이 당신 손안에서 부서집니다. 거기서 나온 빛이 물처럼 흘러, 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번져 갑니다. 당신 손바닥에 남은 것은 재뿐입니다.",
+        "en": "[gold]The dawn shard[/gold] crumbles in your hand. The light runs out of it like water, from the child's outstretched fingertips to her arm, and from her arm to her cheek. All that's left on your palm is ash."
       },
       "effects": [
         {
@@ -121,8 +121,8 @@
     {
       "id": "torvan_decides",
       "text": {
-        "ko": "「…못 정하겠다. 깨우면 그 애는 서른일곱 살 먹은 낯선 놈이랑 산다. 기다리면 언젠가 해가 지고, 늙은 아빠를 만난다.」 손을 폈다 쥔다. 떨리는 게 멎지 않는다. 「네가 정해라. 이번 한 번만.」",
-        "en": "\"...I can't. Wake her, and she lives with some stranger of thirty-seven. Wait, and someday the sun sets and she meets an old father.\" He opens his hand and closes it. The shaking doesn't stop. \"You decide. Just this once.\""
+        "ko": "「…못 정하겠다. 깨우면 그 애는 서른일곱 살 먹은 낯선 놈이랑 산다. 기다리면 언젠가 해가 지고, 늙은 아빠를 만난다.」 토르방이 손을 폈다가 쥡니다. 그래도 손은 계속 떨립니다. 「네가 정해라. [tremble]이번 한 번만.[/tremble]」",
+        "en": "\"...I can't. Wake her, and she lives with some stranger of thirty-seven. Wait, and someday the sun sets and she meets an old father.\" Torvan opens his hand and closes it, but it goes on shaking. \"You decide. [tremble]Just this once.[/tremble]\""
       },
       "options": [
         {
@@ -137,8 +137,8 @@
     {
       "id": "woken",
       "text": {
-        "ko": "리네가 숨을 몰아쉬고 손을 마저 뻗는다. 문은 이미 열려 있다. 그 애가 앞의 낯선 남자를 본다. 「…아저씨 누구야? 우리 아빠는? 우리 아빠 수염 없어.」",
-        "en": "Rine gasps and finishes her reach. The gate is already open. She looks at the stranger in front of her. \"...Who are you, mister? Where's my dad? My dad doesn't have a beard.\""
+        "ko": "리네가 숨을 몰아쉬면서 뻗다 만 손을 마저 뻗습니다. 문은 이미 열려 있습니다. 그리고 리네는 앞에 있는 낯선 남자를 올려다봅니다. 리네: 「…아저씨 누구야? [tremble]우리 아빠는?[/tremble] 우리 아빠 수염 없어.」",
+        "en": "Rine gasps for breath and finishes reaching out her hand. The gate is already open. Then she looks up at the stranger in front of her. Rine: \"...Who are you, mister? [tremble]Where's my dad?[/tremble] My dad doesn't have a beard.\""
       },
       "effects": [
         {
@@ -172,8 +172,8 @@
     {
       "id": "rine_knows",
       "text": {
-        "ko": "리네의 눈이 수염에서 손으로 내려온다. 손에 든 나무 말로. 「…그거 내 거야. 다리 하나 없어.」 울기 시작한다. 그래도 토르방의 소매를 놓지 않는다.",
-        "en": "Rine's eyes go from the beard down to the hand. To the wooden horse in it. \"...That's mine. It's missing a leg.\" She starts to cry. But she doesn't let go of Torvan's sleeve."
+        "ko": "리네가 남자의 수염을 보다가, 손을 보고, 그 손에 들린 나무 말을 봅니다. 리네: 「…그거 내 거야. [tremble]다리 하나 없어.[/tremble]」 리네는 울음을 터뜨립니다. 그러면서도 토르방의 소매는 놓지 않습니다.",
+        "en": "Rine looks at the man's beard, then at his hand, and then at the wooden horse in it. Rine: \"...That's mine. [tremble]It's missing a leg.[/tremble]\" She bursts into tears. But all the while she doesn't let go of Torvan's sleeve."
       },
       "effects": [
         {
@@ -186,24 +186,24 @@
     {
       "id": "rine_hides",
       "text": {
-        "ko": "「아니야. 우리 아빠 수염 없어.」 리네가 뒤로 물러선다. 토르방이 내밀던 손을 거둔다. 「…괜찮다. 괜찮아. 아저씨가 아빠한테 데려다주마.」",
-        "en": "\"No. My dad doesn't have a beard.\" Rine backs away. Torvan pulls back the hand he was holding out. \"...It's all right. It's all right. I'll take you to your dad.\""
+        "ko": "리네: 「아니야. 우리 아빠 수염 없어.」 리네가 겁을 먹고 뒤로 물러섭니다. 토르방은 내밀던 손을 거둡니다. 「…괜찮다. [slow]괜찮아.[/slow] 아저씨가 아빠한테 데려다주마.」",
+        "en": "Rine: \"No. My dad doesn't have a beard.\" Rine backs away, frightened. Torvan pulls back the hand he was holding out. \"...It's all right. [slow]It's all right.[/slow] I'll take you to your dad.\""
       },
       "end": true
     },
     {
       "id": "friend",
       "text": {
-        "ko": "토르방이 입을 열었다 닫는다. 손으로 수염을 문지른다. 「…아빠 친구다. 아빠한테 데려다주마.」 리네가 그 손을 잡는다.",
-        "en": "Torvan opens his mouth, and closes it. He rubs at his beard. \"...I'm a friend of your dad's. I'll take you to him.\" Rine takes his hand."
+        "ko": "토르방이 입을 열었다가 그냥 닫고, 손으로 수염을 문지릅니다. 「…아빠 [slow]친구다.[/slow] 아빠한테 데려다주마.」 그 말을 믿었는지, 리네가 그 손을 잡습니다.",
+        "en": "Torvan opens his mouth, closes it again, and rubs at his beard. \"...I'm [slow]a friend[/slow] of your dad's. I'll take you to him.\" Rine must believe him, because she takes his hand."
       },
       "end": true
     },
     {
       "id": "left",
       "text": {
-        "ko": "토르방이 나무 말을 리네의 뻗은 손에 쥐여 준다. 굳은 손가락이 그것을 쥔 채 멈춘다. 「다리 하나는 아직이다. …끝나면 마저 깎아 주마.」 일어선다. 돌아보지 않는다.",
-        "en": "Torvan places the wooden horse in Rine's outstretched hand. Her stiff fingers stop around it. \"One leg's still missing. ...When this is over, I'll finish it.\" He stands. He doesn't look back."
+        "ko": "토르방이 리네의 뻗은 손에 나무 말을 쥐여 줍니다. 굳은 손가락이 꼭 말을 쥐고 있는 것처럼 보입니다. 「다리 하나는 아직이다. …끝나면 마저 깎아 주마.」 토르방이 일어섭니다. 걸어 나가는 동안 한 번도 돌아보지 않습니다.",
+        "en": "Torvan fits the wooden horse into Rine's outstretched hand. With her stiff fingers around it, she looks as if she's holding on to it. \"One leg's still missing. ...When this is over, I'll finish it.\" He gets up and walks away, and he doesn't look back once."
       },
       "effects": [
         {

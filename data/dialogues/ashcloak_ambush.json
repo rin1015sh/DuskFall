@@ -23,7 +23,7 @@
   ],
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "「거기 서. 소매 걷어. 손등.」 바위 위에서 활시위가 당겨진다. 「…역시. 반쪽 해네. 미안한데, 너희는 여기까지야.」", "en": "\"Stop there. Sleeve up. Your hand.\" A bowstring creaks on the rocks above. \"...Thought so. Half a sun. Sorry. This is as far as you go.\""}, "auto": [{"ability": "wis", "skill": "insight", "dc": 13, "tag": "ashcloak_reluctant", "line": {"ko": "시위는 팽팽한데 목소리가 지쳤다. 미안하다고 할 때마다 활끝이 조금씩 처진다.", "en": "The bowstring is taut but the voice is tired. Each time she says sorry, the arrow dips a little."}}, {"ability": "int", "skill": "history", "dc": 15, "tag": "ashcloak_heraldry", "line": {"ko": "재로 물들인 망토 — 사라진 왕국 에셀모어 기사들의 상복이다.", "en": "Ash-dyed cloaks: mourning dress of the knights of fallen Ethelmore."}}], "options": [{"text": {"ko": "메라가 안부 전하래요. 죽 남았다고.", "en": "Mera sends her regards. There's porridge left."}, "goto": "mera", "requires": ["kiln_message"]}, {"text": {"ko": "왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.", "en": "Why kill us? We don't even know what this is."}, "goto": "why"}, {"text": {"ko": "재로 물들인 망토면… 에셀모어 기사들이죠?", "en": "Cloaks dyed with ash... You're knights of Ethelmore, aren't you?"}, "requires": ["ashcloak_heraldry"], "goto": "heraldry"}, {"text": {"ko": "[토르방] 그 망토. 일곱째 관문에서 봤다.", "en": "[Torvan] That cloak. I saw it at the Seventh Gate."}, "requires": ["torvan_in_party"], "goto": "torvan"}, {"text": {"ko": "활 내려. 다섯으로는 우리 못 막아.", "en": "Bows down. Five of you won't stop us."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 16}, "success": "withdraw", "fail": "fight"}, {"text": {"ko": "내려와. 아니면 내가 올라가서 벤다.", "en": "Come down here. Or I come up there and cut you down."}, "goto": "fight"}]},
+    {"id": "greet", "text": {"ko": "「거기 서. 소매 걷어. 손등.」 바위 위에서 활시위 당기는 소리가 들립니다. 당신의 손등을 본 궁수가 짧게 숨을 내쉽니다. 「…역시. 반쪽 해네. 미안한데, 너희는 여기까지야.」", "en": "\"Stop there. Sleeve up. Your hand.\" You hear a bowstring being drawn on the rocks above. The archer sees the back of your hand and lets out a short breath. \"...Thought so. Half a sun. Sorry. This is as far as you go.\""}, "auto": [{"ability": "wis", "skill": "insight", "dc": 13, "tag": "ashcloak_reluctant", "line": {"ko": "시위는 팽팽한데 목소리는 몹시 지쳐 있습니다. 미안하다고 할 때마다 활끝이 조금씩 처지는 것도 보입니다. 아무래도 쏘고 싶지 않은 모양입니다.", "en": "The bowstring is taut, but the voice behind it is worn out. You notice that each time she says sorry, the arrow dips a little. She doesn't seem to want to shoot."}}, {"ability": "int", "skill": "history", "dc": 15, "tag": "ashcloak_heraldry", "line": {"ko": "당신은 재로 물들인 저 망토를 알아봅니다. 사라진 왕국 에셀모어의 기사들이 입는 상복입니다.", "en": "You recognise those ash-dyed cloaks. They are the mourning dress of the knights of Ethelmore, the kingdom that fell."}}], "options": [{"text": {"ko": "메라가 안부 전하래요. 죽 남았다고.", "en": "Mera sends her regards. There's porridge left."}, "goto": "mera", "requires": ["kiln_message"]}, {"text": {"ko": "왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.", "en": "Why kill us? We don't even know what this is."}, "goto": "why"}, {"text": {"ko": "재로 물들인 망토면… 에셀모어 기사들이죠?", "en": "Cloaks dyed with ash... You're knights of Ethelmore, aren't you?"}, "requires": ["ashcloak_heraldry"], "goto": "heraldry"}, {"text": {"ko": "[토르방] 그 망토. 일곱째 관문에서 봤다.", "en": "[Torvan] That cloak. I saw it at the Seventh Gate."}, "requires": ["torvan_in_party"], "goto": "torvan"}, {"fail_reply": {"ko": "사이라가 아래를 훑어봅니다. 세어 보는 눈입니다. 「다섯으로 모자란 거 알아. 알고 왔어. [slow]우린 이기러 온 게 아니야.[/slow] 베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop]」", "en": "Sayra looks you over from above, counting. \"I know five's not enough. Knew it when we came. [slow]We're not here to win.[/slow] Better here than Vesperon gets you. I shoot on three. [drop]One.[/drop]\""}, "text": {"ko": "활 내려. 다섯으로는 우리 못 막아.", "en": "Bows down. Five of you won't stop us."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 16}, "success": "withdraw", "fail": "fight"}, {"reply": {"ko": "바위 위에서 시위 다섯이 한꺼번에 당겨집니다. 「올라오긴 어딜. 거기서 여기까지 서른 걸음이야. 반도 못 와. …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop]」", "en": "Five bowstrings draw at once up on the rocks. \"You won't get up here. It's thirty paces. You won't make half. ...Better here than Vesperon gets you. I shoot on three. [drop]One.[/drop]\""}, "text": {"ko": "내려와. 아니면 내가 올라가서 벤다.", "en": "Come down here. Or I come up there and cut you down."}, "goto": "fight"}]},
     {
       "id": "heraldry",
       "text": {
@@ -43,8 +43,8 @@
     {
       "id": "torvan",
       "text": {
-        "ko": "토르방이 앞으로 나선다. 「일곱째 관문. 그날 명령 들고 온 놈들. 그 망토였다.」 사이라의 활끝이 흔들린다. 「…관문 경비병? 살아 있었어? 그럼 너는 알겠네. 우리가 왜 이러는지.」",
-        "en": "Torvan steps forward. \"Seventh Gate. The ones who brought the order that day. Same cloak.\" Sayra's arrow wavers. \"...A gate guard? You lived? Then you know. Why we do this.\""
+        "ko": "토르방이 당신 앞으로 나섭니다. 토르방: 「일곱째 관문. 그날 명령 들고 온 놈들. [b]그 망토였다.[/b]」 겨누고 있던 사이라의 활끝이 흔들립니다. 「…관문 경비병? 살아 있었어? 그럼 너는 알겠네. 우리가 왜 이러는지.」",
+        "en": "Torvan steps out in front of you. Torvan: \"Seventh Gate. The ones who brought the order that day. [b]Same cloak.[/b]\" The arrow Sayra has been holding on you wavers. \"...A gate guard? You lived? Then you know. Why we do this.\""
       },
       "effects": [
         {
@@ -65,8 +65,8 @@
     {
       "id": "why",
       "text": {
-        "ko": "「몰라? 그게 제일 위험해. 15년 전에도 그랬어. 일곱이 그걸 지녔는데 뭔지는 하나도 몰랐고, 그날 해가 멈췄어. 베스페론 왕이 고른 일곱이었어. 그 왕이 지금 또 고르고 있어. …너희를.」",
-        "en": "\"Don't know? That's the worst kind. Same as fifteen years ago. Seven people had it, not one knew what it was, and that day the sun stopped. King Vesperon picked those seven. And now he's picking again. ...You.\""
+        "ko": "「몰라? 그게 제일 위험해. 15년 전에도 그랬어. 일곱이 그걸 지녔는데 뭔지는 하나도 몰랐고, 그날 해가 멈췄어. [gold]베스페론[/gold] 왕이 고른 일곱이었어. 그 왕이 지금 또 고르고 있어. …[drop]너희를.[/drop]」",
+        "en": "\"Don't know? That's the worst kind. Same as fifteen years ago. Seven people had it, not one knew what it was, and that day the sun stopped. King [gold]Vesperon[/gold] picked those seven. And now he's picking again. ...[drop]You.[/drop]\""
       },
       "effects": [
         {
@@ -94,8 +94,8 @@
     {
       "id": "vesperon",
       "text": {
-        "ko": "「미친 왕. 에셀모어의 마지막 왕. 해를 지평선에 못 박은 놈.」 활이 조금 내려간다. 「…진짜 처음 듣는 얼굴이네. 하, 젠장.」",
-        "en": "\"The mad king. Ethelmore's last. The bastard who nailed the sun to the horizon.\" Her bow dips a little. \"...You've really never heard of him. Hah. Damn it.\""
+        "ko": "「미친 왕. 에셀모어의 마지막 왕. 해를 지평선에 못 박은 놈.」 당신의 얼굴을 살피던 사이라가 활을 조금 내립니다. 「…진짜 처음 듣는 얼굴이네. 하, 젠장.」",
+        "en": "\"The mad king. Ethelmore's last. The bastard who nailed the sun to the horizon.\" Sayra studies your face, and her bow comes down a little. \"...You've really never heard of him. Hah. Damn it.\""
       },
       "options": [
         {
@@ -120,8 +120,8 @@
     {
       "id": "isern",
       "text": {
-        "ko": "이세른이 펜을 줍는다. 손이 떨린다. 「괜찮아요. 정확히는 손이 미끄러졌을 뿐이고, 저 사람의 이야기와는 아무 관계도 없는 일이에요. …계속하세요.」",
-        "en": "Isern picks up her pen. Her hand shakes. \"I'm fine. To be precise, it slipped, which has nothing whatsoever to do with what that woman was saying. ...Do go on.\""
+        "ko": "이세른이 허리를 굽혀 펜을 줍는데, 그 손이 떨리고 있습니다. 이세른: 「괜찮아요. 정확히는 손이 미끄러졌을 뿐이고, 저 사람의 이야기와는 아무 관계도 없는 일이에요. …계속하세요.」",
+        "en": "Isern bends down for her pen, and you can see her hand shaking. Isern: \"I'm fine. To be precise, it slipped, which has nothing whatsoever to do with what that woman was saying. ...Do go on.\""
       },
       "effects": [
         {
@@ -147,7 +147,7 @@
       },
       "options": [
         {
-          "text": {
+          "fail_reply": {"ko": "시위가 끝까지 당겨집니다. 「믿냐고? 아니. 근데 15년 전엔 아무도 안 쐈고, 해가 멈췄어. [shake]빌어먹을.[/shake] …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop]」", "en": "The string comes all the way back. \"Believe it? No. But fifteen years ago nobody shot, and the sun stopped. [shake]God damn it.[/shake] ...Better here than Vesperon gets you. I shoot on three. [drop]One.[/drop]\""}, "text": {
             "ko": "우릴 쏘면 이게 끝난다고, 정말 그렇게 믿어요?",
             "en": "Shoot us and it's over? Do you really believe that?"
           },
@@ -160,7 +160,7 @@
           "fail": "fight"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "활끝이 내려올 듯하다가, 다시 올라옵니다. 「쏘기 싫지. 싫다고 안 쏘면… 그다음은 누가 책임져. 다른 길 같은 거, 15년 찾았어. 없어. 베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [tremble]하나.[/tremble]」", "en": "The arrow starts to come down, and then it comes back up. \"No, I don't want to. And if I don't, then... who answers for what comes next? Another way. We looked for fifteen years. There isn't one. Better here than Vesperon gets you. I shoot on three. [tremble]One.[/tremble]\""}, "text": {
             "ko": "당신도 쏘기 싫잖아요. 활 내리고 다른 길을 같이 찾아요.",
             "en": "You don't want to shoot either. Put the bow down. We'll find another way together."
           },
@@ -176,7 +176,7 @@
           "fail": "fight"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "사이라가 당신의 손등을 봅니다. 눈을 떼지 못합니다. 「지금은 그렇겠지. 네가 거짓말한다는 게 아니야. 근데 그게 계속 부르면? 나는… 됐어. 베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop]」", "en": "Sayra looks at the back of your hand and can't seem to look away. \"Sure. For now. I'm not saying you're lying. But if it keeps calling? I'd... never mind. Better here than Vesperon gets you. I shoot on three. [drop]One.[/drop]\""}, "text": {
             "ko": "저는 이 힘을 안 썼어요. 쓰라고 부를 때도요. 앞으로도 안 써요.",
             "en": "I never used this power. Not even when it called me to. I never will."
           },
@@ -192,7 +192,7 @@
           "fail": "fight"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "아무도 활을 내리지 않습니다. 사이라의 손도 이제 떨리지 않습니다. 「명령은 단장님만 해. 너 말고. …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop]」", "en": "Nobody lowers a bow. Sayra's hand has stopped shaking, too. \"The Commander gives me orders. Not you. ...Better here than Vesperon gets you. I shoot on three. [drop]One.[/drop]\""}, "text": {
             "ko": "활 내려. 지금.",
             "en": "Bows down. Now."
           },
@@ -216,8 +216,8 @@
     {
       "id": "truce",
       "text": {
-        "ko": "사이라가 먼저 시위를 푼다. 「…내려. 다들 내려.」 바위 위에서 숨 내쉬는 소리가 들린다. 「오늘은 안 쏴. 근데 그게 번지는 거 보이면, 다음엔 말 안 걸어. 단장님한테 너희 얘기 해 둘게. 마로크 엘스. 경계 안에서 만나게 될 거야. 아마.」",
-        "en": "Sayra eases her bowstring first. \"...Down. All of you, down.\" Someone on the rocks lets out a breath. \"Not today. But if I see that thing spread, next time I don't say hello. I'll tell the Commander about you. Marok Els. You'll meet us inside the border. Probably.\""
+        "ko": "사이라가 제일 먼저 시위를 풉니다. 「…내려. 다들 내려.」 그 말에 바위 위 여기저기서 참았던 숨을 내쉽니다. 쏘고 싶던 사람은 없었던 모양입니다. 「오늘은 안 쏴. 근데 그게 번지는 거 보이면, 다음엔 말 안 걸어. 단장님한테 너희 얘기 해 둘게. 마로크 엘스. 경계 안에서 만나게 될 거야. 아마.」",
+        "en": "Sayra is the first to ease her bowstring. \"...Down. All of you, down.\" All along the rocks you hear people let out the breath they were holding. It seems none of them wanted to shoot. \"Not today. But if I see that thing spread, next time I don't say hello. I'll tell the Commander about you. Marok Els. You'll meet us inside the border. Probably.\""
       },
       "effects": [
         {
@@ -237,8 +237,8 @@
     {
       "id": "withdraw",
       "text": {
-        "ko": "기사 하나가 먼저 활을 내린다. 사이라가 노려보지만 말리지는 않는다. 「…내려. 다 내려. 착각하지 마. 너희가 센 게 아니라 우리가 지친 거야. 그 손, 베스페론이 고른 손이야. 안 끝났어.」",
-        "en": "One knight lowers his bow first. Sayra glares at him but doesn't stop him. \"...Down. All of you. Don't flatter yourselves. You're not strong, we're tired. Vesperon picked that hand. This isn't over.\""
+        "ko": "기사 하나가 먼저 활을 내립니다. 사이라가 그쪽을 노려보지만 말리지는 않습니다. 「…내려. 다 내려. 착각하지 마. 너희가 센 게 아니라 우리가 지친 거야. 그 손, [gold]베스페론[/gold]이 고른 손이야. 안 끝났어.」",
+        "en": "One of the knights lowers his bow first. Sayra glares at him, but she doesn't stop him. \"...Down. All of you. Don't flatter yourselves. You're not strong, we're tired. [gold]Vesperon[/gold] picked that hand. This isn't over.\""
       },
       "effects": [
         {
@@ -258,8 +258,8 @@
     {
       "id": "fight",
       "text": {
-        "ko": "시위가 끝까지 당겨진다. 사이라의 손이 떨리다가, 떨림이 멎는다. 「빌어먹을. …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. 하나.」",
-        "en": "The string comes all the way back. Sayra's hand shakes, and then it stops shaking. \"God damn it. ...Better here than Vesperon gets you. I shoot on three. One.\""
+        "ko": "시위가 끝까지 당겨집니다. 사이라의 손이 내내 떨리고 있었는데, 이제 떨리지 않습니다. 「빌어먹을. …베스페론한테 넘기느니 여기서 끝내. 셋 세면 쏜다. [drop]하나.[/drop]」",
+        "en": "The string comes all the way back. Sayra's hand has been shaking this whole time, and now it isn't. \"God damn it. ...Better here than Vesperon gets you. I shoot on three. [drop]One.[/drop]\""
       },
       "effects": [
         {
@@ -287,6 +287,6 @@
       },
       "end": true
     },
-  {"id": "mera", "text": {"ko": "활시위가 천천히 풀린다. 바위 위에서 누가 웃음을 참는다. 「…그 아주머니는 아무한테나 물을 줘.」 사이라가 숨을 길게 내쉰다. 「아니, 아무한테나는 아니지. 사람은 볼 줄 아니까. …말해 봐. 짧게.」", "en": "The bowstring slackens. Up on the rocks someone is trying not to laugh. \"...That woman gives water to anyone.\" Sayra lets out a long breath. \"No. Not anyone. She knows people. ...Talk. Keep it short.\""}, "options": [{"text": {"ko": "죽 식기 전에 같이 내려가요.", "en": "Then come down with us before it gets cold."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 10}, "success": "truce", "fail": "decide"}, {"text": {"ko": "죽 나눠 먹을 사이인데, 왜 쏘려는 거예요?", "en": "We drink from the same bowls. So why shoot us?"}, "goto": "why"}]}
+  {"id": "mera", "text": {"ko": "활시위가 천천히 풀립니다. 바위 위에서 누군가 웃음을 참는 소리도 들립니다. 「…그 아주머니는 아무한테나 물을 줘.」 사이라가 숨을 길게 내쉽니다. 「아니, 아무한테나는 아니지. 사람은 볼 줄 아니까. …말해 봐. 짧게.」", "en": "The bowstring slowly slackens. Up on the rocks you can hear someone trying not to laugh. \"...That woman gives water to anyone.\" Sayra lets out a long breath. \"No. Not anyone. She knows people. ...Talk. Keep it short.\""}, "options": [{"fail_reply": {"ko": "사이라가 언덕 아래를 한번 내려다봅니다. 그러고는 고개를 젓습니다. 「그러고 싶은데. …네 손등 봤잖아. 못 본 척하고 옆에 앉아서 죽을 어떻게 먹어. 할 말 더 있으면 지금 해. 없으면… 빨리 끝낼게.」", "en": "Sayra glances down the hill, and then she shakes her head. \"I'd like that. ...But I've seen your hand. I can't sit next to it and eat porridge like I haven't. Got more to say, say it now. If not... I'll make it quick.\""}, "text": {"ko": "죽 식기 전에 같이 내려가요.", "en": "Then come down with us before it gets cold."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 10}, "success": "truce", "fail": "decide"}, {"text": {"ko": "죽 나눠 먹을 사이인데, 왜 쏘려는 거예요?", "en": "We drink from the same bowls. So why shoot us?"}, "goto": "why"}]}
   ]
 }

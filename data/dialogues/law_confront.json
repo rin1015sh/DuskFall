@@ -84,7 +84,7 @@
      "fail": "unmoved"
     },
     {
-     "text": {
+     "fail_reply": {"ko": "「방금요?」 상대가 수첩을 펴서 당신 얼굴과 번갈아 봅니다. 「여기 적힌 옷이랑 똑같은데요. 거짓말까지 했으니 벌금을 더 적을게요. 이제 {fine}닢이에요.」", "en": "\"Only just?\" They open the notebook and look from the page to your face and back. \"That's the very coat I have written here. And now you've lied about it, so I'm adding to the fine. That's {fine} gold now.\""}, "text": {
       "ko": "사람 잘못 봤어요. 저 방금 왔는데요.",
       "en": "You've got the wrong person. I only just got here."
      },
@@ -97,7 +97,7 @@
      "fail": "insulted"
     },
     {
-     "text": {
+     "fail_reply": {"ko": "「혼자 온 건 말로 끝내려고 그런 거예요. 소리 한 번 지르면 혼자가 아니고요.」 상대는 물러서지 않고 수첩에 줄 하나를 더 긋습니다. 「겁준 값도 적을게요. 이제 {fine}닢이에요.」", "en": "\"I came alone because I meant to settle this by talking. One shout, and I'm not alone.\" They don't step back. Another line goes into the notebook. \"I'm adding the threat to it. That's {fine} gold now.\""}, "text": {
       "ko": "혼자 왔네요. 정말로 여기서 이걸 하고 싶어요?",
       "en": "You came alone. Do you really want to do this here?"
      },
@@ -135,8 +135,8 @@
   {
    "id": "returned",
    "text": {
-    "ko": "「…다 있네요.」 하나씩 세어 본다. 「그래도 없던 일은 아니에요. 금화 {fine}닢.」",
-    "en": "\"…It's all here.\" They count it, piece by piece. \"That doesn't make it not have happened. {fine} gold.\""
+    "ko": "당신이 내놓은 물건을 하나씩 꼼꼼히 세어 봅니다. 「…다 있네요. 그래도 없던 일은 아니에요. 금화 {fine}닢.」",
+    "en": "They count what you've handed over, carefully, piece by piece. \"…It's all here. That doesn't make it not have happened. {fine} gold.\""
    },
    "options": [
     {
@@ -217,8 +217,8 @@
   {
    "id": "bribed",
    "text": {
-    "ko": "손이 닫힌다. 「…제가 잘못 본 것 같네요. 오늘은 해가 좀 눈부셔서요.」",
-    "en": "The hand closes. \"…I must've been mistaken. The sun's in my eyes today.\""
+    "ko": "금화를 받은 손이 슬그머니 닫힙니다. 「…제가 잘못 본 것 같네요. 오늘은 해가 좀 눈부셔서요.」",
+    "en": "The hand quietly closes over your gold. \"…I must've been mistaken. The sun's in my eyes today.\""
    },
    "options": [
     {
@@ -237,8 +237,8 @@
   {
    "id": "let_go",
    "text": {
-    "ko": "한숨이 새어 나온다. 「저도 그런 해가 있었어요. 가요. 대신 여기서 그 얼굴로 다시 만나지는 말죠.」",
-    "en": "A sigh gets out. \"I've had a year like that. Go on. Just don't let me see that look on you here again.\""
+    "ko": "당신을 가만히 보던 얼굴에서 한숨이 새어 나옵니다. 「[slow]저도 그런 해가 있었어요.[/slow] 가요. 대신 여기서 그 얼굴로 다시 만나지는 말죠.」",
+    "en": "They look at you for a moment, and a sigh gets out. \"[slow]I've had a year like that.[/slow] Go on. Just don't let me see that look on you here again.\""
    },
    "options": [
     {
@@ -261,8 +261,8 @@
   {
    "id": "let_go_lie",
    "text": {
-    "ko": "「…그래요? 옷이 비슷했나. 됐어요, 가 봐요.」 등 뒤에서 한 번 더 쳐다본다.",
-    "en": "\"…Is that so? Similar coat, maybe. Fine, off you go.\" You feel them look a second time."
+    "ko": "「…그래요? 옷이 비슷했나. 됐어요, 가 봐요.」 돌아서 가는데 등 뒤로 시선이 한 번 더 따라붙습니다. 다 믿지는 않은 모양입니다.",
+    "en": "\"…Is that so? Similar coat, maybe. Fine, off you go.\" As you walk away, you feel them look at you a second time. They may not have believed all of it."
    },
    "options": [
     {
@@ -288,7 +288,7 @@
     }
    ]
   },
-  {"id": "let_go_fear", "text": {"ko": "한 걸음 물러난다. 「…아니요. 저도 집에 가야죠. 저는 아무것도 못 봤어요.」", "en": "They step back. \"…No. I've a home to get to. I saw nothing.\""}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "law", "do": "let_go"}, {"type": "regard", "marks": ["cruelty"]}, {"type": "end"}]}], "pose": "startle"},
+  {"id": "let_go_fear", "text": {"ko": "상대가 주위를 둘러보고는 한 걸음 물러납니다. 「[tremble]…아니요.[/tremble] 저도 집에 가야죠. 저는 아무것도 못 봤어요.」", "en": "They look around, and then they take a step back from you. \"[tremble]…No.[/tremble] I've a home to get to. I saw nothing.\""}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "law", "do": "let_go"}, {"type": "regard", "marks": ["cruelty"]}, {"type": "end"}]}], "pose": "startle"},
   {
    "id": "unmoved",
    "text": {
@@ -308,8 +308,8 @@
   {
    "id": "insulted",
    "text": {
-    "ko": "「그렇게 나올 줄은 몰랐네요.」 표정이 굳는다. 수첩에 줄 하나가 더 그어진다. 「벌금을 더 적을게요. 이제 {fine}닢이에요.」",
-    "en": "\"I'd hoped for better from you.\" The face hardens, and another line goes into the notebook. \"I'm adding to it. That's {fine} gold now.\""
+    "ko": "상대의 표정이 굳더니 수첩에 줄 하나를 더 긋습니다. 「그렇게 나올 줄은 몰랐네요. 벌금을 더 적을게요. 이제 {fine}닢이에요.」",
+    "en": "Their face hardens, and another line goes into the notebook. \"I'd hoped for better from you. I'm adding to it. That's {fine} gold now.\""
    },
    "options": [
     {
@@ -330,8 +330,8 @@
   {
    "id": "jail",
    "text": {
-    "ko": "좁은 방, 짚 한 단, 물그릇 하나. 밖에서 누가 밤새 같은 노래를 틀리게 부른다. 아침에 문이 열렸을 때 훔친 물건은 없고, 잠도 별로 자지 못했다.",
-    "en": "A narrow room, one bale of straw, one bowl of water. All night someone outside sings the same song wrong. When the door opens in the morning, the stolen goods are gone and you've barely slept."
+    "ko": "당신은 좁은 방에 갇힙니다. 있는 것이라고는 짚 한 단과 물그릇 하나뿐입니다. 밖에서는 누가 밤새 같은 노래를 자꾸 틀리게 부릅니다. 아침에 문이 열렸을 때 훔친 물건은 사라졌고, 당신은 잠도 별로 자지 못했습니다.",
+    "en": "You're locked in a narrow room with nothing in it but a bale of straw and a bowl of water. All night long, someone outside sings the same song and keeps getting it wrong. When the door opens in the morning, the stolen goods are gone and you've barely slept."
    },
    "options": [
     {
@@ -354,8 +354,8 @@
   {
    "id": "flee",
    "text": {
-    "ko": "발소리가 뒤를 따라오다가 멀어진다. 얼굴은 이미 봤을 것이다. 한동안은 이 근처에서 눈에 띄지 않는 게 좋겠다.",
-    "en": "Footsteps follow, then fall behind. They've seen your face. Best not be noticed around here for a while."
+    "ko": "발소리가 당신을 따라오다가 점점 멀어집니다. 그래도 얼굴은 이미 봤을 겁니다. 한동안은 이 근처에서 눈에 띄지 않는 게 좋겠습니다.",
+    "en": "Footsteps come after you, then fall further and further behind. They'll have seen your face, though. You'd best not be noticed around here for a while."
    },
    "options": [
     {
@@ -378,8 +378,8 @@
   {
    "id": "fight",
    "text": {
-    "ko": "「겨우 이런 일로 칼을.」 목소리가 한 뼘 낮아진다. 외투 자락이 뒤로 젖혀진다. 「…그래요. 그럼.」",
-    "en": "\"Steel. Over a thing like this.\" The voice drops, and a coat is swept back from a belt. \"...All right, then.\""
+    "ko": "상대의 목소리가 낮아지고, 외투 자락이 뒤로 젖혀집니다. 「겨우 이런 일로 칼을. …그래요. [drop]그럼.[/drop]」",
+    "en": "The voice drops, and a coat is swept back from a belt. \"Steel. Over a thing like this. ...All right, [drop]then.[/drop]\""
    },
    "options": [
     {

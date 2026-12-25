@@ -12,8 +12,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "누가 손목을 잡는다. 목소리는 오히려 낮다. 「쉿. 소리 지르면 저도 귀찮아져요. 금화 서른 닢이면 저는 그냥 손이 따뜻했던 걸로 할게요.」",
-    "en": "A hand closes on your wrist. The voice drops, if anything. \"Shh. If I shout, it's a bother for me as well. Thirty gold, and I'll remember it as a warm hand.\""
+    "ko": "누가 당신의 손목을 덥석 잡습니다. 그런데 소리를 지르기는커녕 오히려 목소리를 낮춥니다. 「[whisper]쉿.[/whisper] 소리 지르면 저도 귀찮아져요. 금화 서른 닢이면 저는 그냥 손이 따뜻했던 걸로 할게요.」",
+    "en": "A hand closes on your wrist. You brace for a shout, but the voice only drops lower. \"[whisper]Shh.[/whisper] If I shout, it's a bother for me as well. Thirty gold, and I'll remember it as a warm hand.\""
    },
    "options": [
     {
@@ -31,7 +31,7 @@
      ]
     },
     {
-     "text": {
+     "fail_reply": {"ko": "손목을 쥔 손에 도리어 힘이 들어갑니다. 「다섯 개요? 지금 잡힌 쪽이 누군데요. 그 값은 못 깎아 드려요. [shout]도둑이야![/shout]」 사방에서 고개가 돌아옵니다. 소리가 어찌나 큰지, 지른 사람도 놀란 얼굴입니다.", "en": "The grip on your wrist only gets tighter. \"Five fingers? Which of us has been caught here? No discount for that. [shout]Thief![/shout]\" Heads turn on every side. It was so loud that even the one who shouted looks startled."}, "text": {
       "ko": "그 손목, 놔. 손가락 다섯 개 다 쓰고 싶으면.",
       "en": "Let go of the wrist. If you want to keep using all five fingers."
      },
@@ -55,8 +55,8 @@
   {
    "id": "ok",
    "text": {
-    "ko": "손목을 놓고 소매까지 매만져 준다. 「좋은 하루 보내세요. 아, 저쪽 큰 모자 쓴 사람은 안 돼요. 제 사촌이에요.」",
-    "en": "They let go, and even straighten your cuff. \"Have a pleasant day. Oh, and not the one in the big hat. That's my cousin.\""
+    "ko": "그 사람은 당신의 손목을 놓고 구겨진 소매까지 매만져 줍니다. 「좋은 하루 보내세요. 아, 저쪽 큰 모자 쓴 사람은 안 돼요. 제 사촌이에요.」",
+    "en": "They let go of your wrist and even smooth out your crumpled cuff. \"Have a pleasant day. Oh, and not the one in the big hat. That's my cousin.\""
    },
    "options": [
     {
@@ -75,8 +75,8 @@
   {
    "id": "scared",
    "text": {
-    "ko": "손이 떨어진다. 손가락을 하나씩 접어 소매 속에 넣는다. 「…농담이었어요. 여기서는 다들 이런 농담을 해요.」",
-    "en": "The hand comes off. The fingers fold away into a sleeve, one by one. \"…I was joking. Everyone here jokes like that.\""
+    "ko": "당신의 손목에서 손이 떨어집니다. 그 사람은 손가락을 하나씩 접어 소매 속에 감춥니다. 「…[tremble]농담이었어요.[/tremble] 여기서는 다들 이런 농담을 해요.」",
+    "en": "The hand comes off your wrist. They fold their fingers away one by one and hide them in a sleeve. \"…[tremble]I was joking.[/tremble] Everyone here jokes like that.\""
    },
    "options": [
     {
@@ -98,7 +98,7 @@
     }
    ]
   },
-  {"id": "shout", "text": {"ko": "「도둑이야!」 너무 큰 소리라 저도 놀란 얼굴이다.", "en": "\"Thief!\" It comes out so loud that even they look startled."}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "pocket", "do": "report"}, {"type": "end"}]}], "pose": "startle"}
+  {"id": "shout", "text": {"ko": "「[shout]도둑이야![/shout]」 소리가 어찌나 큰지, 지른 사람도 놀란 얼굴입니다.", "en": "\"[shout]Thief![/shout]\" It comes out so loud that even the one who shouted looks startled."}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "pocket", "do": "report"}, {"type": "end"}]}], "pose": "startle"}
  ],
  "source": "original"
 }

@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "협곡 위에 재 묻은 망토들이 늘어서 있다. 시위는 벌써 당겨져 있다.",
-        "en": "Ash-stained cloaks line the canyon rim. The bowstrings are already drawn."
+        "ko": "협곡 위에 재 묻은 망토들이 늘어서서 당신을 내려다보고 있습니다. 시위는 벌써 당겨져 있습니다. 당신이 이리로 올 줄 알고 기다린 모양입니다.",
+        "en": "A row of ash-stained cloaks looks down at you from the canyon rim. Their bowstrings are already drawn. It seems they knew you would come this way."
       },
       "options": [
         {
@@ -74,8 +74,8 @@
     {
       "id": "spread",
       "text": {
-        "ko": "「가려도 보인다. 거기까지 번졌잖아. …시발, 안 번지길 바랐는데.」",
-        "en": "\"Cover it all you like, we can see. It's gone that far. ...Fuck. I was hoping it wouldn't.\""
+        "ko": "「가려도 보인다. 거기까지 번졌잖아. …[shake]시발,[/shake] 안 번지길 바랐는데.」",
+        "en": "\"Cover it all you like, we can see. It's gone that far. ...[shake]Fuck.[/shake] I was hoping it wouldn't.\""
       },
       "effects": [
         {
@@ -87,8 +87,8 @@
     {
       "id": "vengeance",
       "text": {
-        "ko": "「언덕길에서 다섯. 전부 내 밥을 나눠 먹던 놈들이다. 이름은 하나씩 불러 주지. 네놈들이 뒈질 때까지, 천천히.」",
-        "en": "\"Five, on the hill road. Every one of them ate from my pot. I'll say their names, one at a time. Nice and slow, till you bastards drop.\""
+        "ko": "「언덕길에서 다섯. 전부 내 밥을 나눠 먹던 놈들이다. 이름은 하나씩 불러 주지. [red]네놈들이 뒈질 때까지,[/red] [slow]천천히.[/slow]」",
+        "en": "\"Five, on the hill road. Every one of them ate from my pot. I'll say their names, one at a time. [slow]Nice and slow,[/slow] [red]till you bastards drop.[/red]\""
       },
       "effects": [
         {

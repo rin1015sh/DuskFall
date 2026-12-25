@@ -38,8 +38,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "토르방이 솥을 내려놓는다. 세게. 「어제 그 사람한테 한 말. 거짓말이었지.」 티스가 동전을 튕긴다. 「그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?」 토르방은 웃지 않는다. 「나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.」",
-    "en": "Torvan sets the pot down, hard. \"What we told that man yesterday. It was a lie.\" Tis flips the coin. \"And nobody died of it, mister. I'd call that a profit, wouldn't you?\" Torvan doesn't smile. \"That's the kind of thing they told me while I was shutting a gate. Fifteen years ago.\""
+    "ko": "토르방이 솥을 쾅 소리가 나게 내려놓습니다. 아무래도 단단히 화가 난 것 같습니다. 토르방: 「어제 그 사람한테 한 말. [b]거짓말[/b]이었지.」 티스는 대수롭지 않다는 듯 동전을 튕깁니다. 티스: 「그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?」 토르방은 웃지 않습니다. 토르방: 「나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.」",
+    "en": "Torvan bangs the pot down hard. He's properly angry, by the look of it. Torvan: \"What we told that man yesterday. It was a [b]lie.[/b]\" Tis flips her coin as if it were nothing much. Tis: \"And nobody died of it, mister. I'd call that a profit, wouldn't you?\" Torvan doesn't smile. Torvan: \"That's the kind of thing they told me while I was shutting a gate. Fifteen years ago.\""
    },
    "options": [
     {
@@ -70,7 +70,7 @@
      "fail": "ignored"
     },
     {
-     "text": {
+     "reply": {"ko": "당신이 불만 뒤적이자, 토르방이 당신을 한 번 보고 먼저 일어납니다. 토르방: 「너도 할 말이 없나 보군. …됐다. 거짓말은 거짓말이다.」 티스는 어깨를 으쓱하고 제 그릇을 챙깁니다. 결국 둘은 불의 양쪽 끝으로 가서 따로 앉습니다.", "en": "You go on poking the fire. Torvan gives you one look and gets up first. Torvan: \"Nothing to say either, I see. ...Fine. A lie's a lie.\" Tis shrugs and collects her bowl. In the end the two of them sit down at opposite ends of the fire."}, "text": {
       "ko": "(끼어들지 않고 불을 뒤적인다)",
       "en": "(Stay out of it and poke the fire)"
      },
@@ -81,8 +81,8 @@
   {
    "id": "with_leaver",
    "text": {
-    "ko": "「…그래.」 솥을 다시 건다. 「짜면 말해라. 그것도 거짓말하지 말고.」",
-    "en": "\"...Good.\" He hangs the pot back up. \"If it's salty, say so. No lying about that, either.\""
+    "ko": "토르방: 「…그래.」 토르방이 솥을 다시 불에 겁니다. 이번에는 큰 소리가 나지 않습니다. 토르방: 「짜면 말해라. 그것도 거짓말하지 말고.」",
+    "en": "Torvan: \"...Good.\" Torvan hangs the pot back over the fire. He doesn't bang it this time. Torvan: \"If it's salty, say so. No lying about that, either.\""
    },
    "effects": [
     {
@@ -95,8 +95,8 @@
   {
    "id": "with_other",
    "text": {
-    "ko": "「…알았다.」 토르방이 국자를 당신 쪽에 놓고 물러난다. 티스는 동전을 손에 쥔 채 안 튕긴다. 이긴 얼굴이 아니다.",
-    "en": "\"...Right.\" Torvan sets the ladle down on your side and steps away. Tis closes a hand over the coin and doesn't flip it. That isn't the face of someone who won."
+    "ko": "토르방: 「…알았다.」 토르방이 국자를 당신 쪽에 놓고 물러납니다. 티스는 동전을 손에 쥔 채 튕기지 않습니다. 편을 들어 줬는데도 이긴 사람의 얼굴이 아닙니다.",
+    "en": "Torvan: \"...Right.\" Torvan sets the ladle down on your side and steps away. Tis keeps the coin shut in her hand and doesn't flip it. You took her part, but that isn't the face of someone who won."
    },
    "effects": [
     {
@@ -113,8 +113,8 @@
   {
    "id": "ignored",
    "text": {
-    "ko": "「걱정은 걱정이고. 거짓말은 거짓말이다.」 토르방이 먼저 일어난다. 티스는 어깨를 으쓱하고 그릇을 챙긴다. 둘은 불의 양쪽 끝에 가서 앉는다.",
-    "en": "\"Worry's worry. A lie's a lie.\" Torvan gets up first. Tis shrugs and collects her bowl. They end up at opposite ends of the fire."
+    "ko": "토르방: 「걱정은 걱정이고. 거짓말은 거짓말이다.」 토르방이 먼저 일어나고, 티스는 어깨를 으쓱하더니 제 그릇을 챙깁니다. 결국 둘은 불의 양쪽 끝으로 가서 따로 앉습니다.",
+    "en": "Torvan: \"Worry's worry. A lie's a lie.\" Torvan gets up first. Tis shrugs and collects her bowl. In the end the two of them sit down at opposite ends of the fire."
    },
    "effects": [
     {
@@ -131,8 +131,8 @@
   {
    "id": "calmed",
    "text": {
-    "ko": "티스가 먼저 그릇을 내민다. 「…아저씨 거짓말 못 하는 거, 그거 재능이에요. 비싼 재능. 부러워서 그래요, 됐죠?」 토르방이 국을 떠 준다. 「…네 거짓말도 쓸 데가 있더라. 세 번에 한 번쯤.」",
-    "en": "Tis holds out a bowl first. \"...Not being able to lie, mister, that's a gift. An expensive one. I'm jealous, all right?\" Torvan ladles her some stew. \"...Yours have their uses. One time in three.\""
+    "ko": "먼저 그릇을 내민 쪽은 티스입니다. 티스: 「…아저씨 거짓말 못 하는 거, 그거 재능이에요. 비싼 재능. 부러워서 그래요, 됐죠?」 토르방이 말없이 그 그릇에 국을 떠 줍니다. 토르방: 「…네 거짓말도 쓸 데가 있더라. 세 번에 한 번쯤.」",
+    "en": "It's Tis who holds out her bowl first. Tis: \"...Not being able to lie, mister, that's a gift. An expensive one. I'm jealous, all right?\" Without a word, Torvan ladles some stew into it. Torvan: \"...Yours have their uses. One time in three.\""
    },
    "effects": [
     {
@@ -149,8 +149,8 @@
   {
    "id": "again",
    "text": {
-    "ko": "「또다.」 토르방은 이번엔 솥을 살살 내려놓는다. 목소리도 안 높인다. 「두 번은 참는다. 문지기는 두 번까지 부르거든. 누구냐, 하고. 세 번째는 안 부른다.」",
-    "en": "\"Again.\" This time Torvan sets the pot down gently. He doesn't raise his voice. \"I'll take it twice. A gatekeeper calls out twice. 'Who goes there.' There isn't a third.\""
+    "ko": "토르방: 「또다.」 토르방은 이번에는 솥을 살살 내려놓고 목소리도 높이지 않습니다. 저번보다 더 화가 난 것이 분명합니다. 토르방: 「두 번은 참는다. 문지기는 두 번까지 부르거든. 누구냐, 하고. [slow]세 번째는 안 부른다.[/slow]」",
+    "en": "Torvan: \"Again.\" This time Torvan sets the pot down gently, and he doesn't raise his voice. That can only mean he's angrier than before. Torvan: \"I'll take it twice. A gatekeeper calls out twice. 'Who goes there.' [slow]There isn't a third.[/slow]\""
    },
    "options": [
     {
@@ -179,8 +179,8 @@
   {
    "id": "calmed2",
    "text": {
-    "ko": "「편하지. 문 닫는 것도 편했다.」 어깨를 한 번 친다. 「됐다. 말했으면 됐어.」",
-    "en": "\"It is easier. So was shutting the gate.\" He claps your shoulder, once. \"That'll do. You said it, so that'll do.\""
+    "ko": "토르방: 「편하지. 문 닫는 것도 편했다.」 토르방이 당신의 어깨를 툭 한 번 칩니다. 토르방: 「됐다. 말했으면 됐어.」",
+    "en": "Torvan: \"It is easier. So was shutting the gate.\" Torvan claps you on the shoulder, just once. Torvan: \"That'll do. You said it, so that'll do.\""
    },
    "effects": [
     {
@@ -197,8 +197,8 @@
   {
    "id": "warned",
    "text": {
-    "ko": "토르방이 짐 끈을 확인한다. 한 번 더 확인한다. 「두 번이다.」",
-    "en": "Torvan checks the straps on his pack. He checks them again. \"That's two.\""
+    "ko": "토르방은 짐의 끈을 확인하고, 같은 끈을 한 번 더 확인합니다. 언제든 떠날 수 있게 해 두려는 모양입니다. 토르방: 「[b]두 번[/b]이다.」",
+    "en": "Torvan checks the straps on his pack, and then checks the same straps again. He seems to be making sure he can leave whenever he likes. Torvan: \"That's [b]two.[/b]\""
    },
    "effects": [
     {
@@ -215,12 +215,12 @@
   {
    "id": "last",
    "text": {
-    "ko": "짐이 싸여 있다. 솥은 닦아서 엎어 놓았다. 「셋째는 안 부른다고 했지.」 티스가 불가에서 일어선다. 웃지 않는다.",
-    "en": "His pack is tied. The pot's been scrubbed and turned over. \"I said there wasn't a third.\" By the fire, Tis stands up. No smile."
+    "ko": "토르방의 짐이 벌써 싸여 있습니다. 솥은 깨끗이 닦아서 엎어 놓았습니다. 토르방: 「셋째는 안 부른다고 했지.」 불가에 있던 티스가 일어섭니다. 이번에는 티스도 웃지 않습니다.",
+    "en": "Torvan's pack is already tied. The pot has been scrubbed clean and turned over. Torvan: \"I said there wasn't a third.\" Tis gets up from beside the fire. This time even she isn't smiling."
    },
    "options": [
     {
-     "text": {
+     "fail_reply": {"ko": "토르방: 「불렀다. [b]두 번.[/b] 너희는 안 멈췄고. 세 번 부른다고 멈추겠나.」 토르방이 짐을 지고 걸음을 옮깁니다. 토르방: 「스튜는 소금 반만 넣어라.」 여기에는 문이 없습니다. 그런데도 토르방은 나가면서 뒤로 손을 뻗어 문을 닫는 시늉을 합니다.", "en": "Torvan: \"I called. [b]Twice.[/b] You didn't stop. You think a third would do it?\" Torvan shoulders his pack and starts walking. Torvan: \"Half the salt, in the stew.\" There's no door here. Even so, on his way out he reaches behind him as if to close one."}, "text": {
       "ko": "가지 말아요. 당신이 부르는 소리가 있어야 우리가 멈춰요.",
       "en": "Don't go. We need someone who calls out. It's how we know to stop."
      },
@@ -236,7 +236,7 @@
      "fail": "goes"
     },
     {
-     "text": {
+     "fail_reply": {"ko": "토르방: 「이제 너희끼리 불러라. 할 줄 알잖나. …난 더 부를 목이 없다.」 토르방이 짐을 지고 걸음을 옮깁니다. 토르방: 「스튜는 소금 반만 넣어라.」 여기에는 문이 없습니다. 그런데도 토르방은 나가면서 뒤로 손을 뻗어 문을 닫는 시늉을 합니다.", "en": "Torvan: \"Call out for each other, then. You know how. ...I've no voice left for it.\" Torvan shoulders his pack and starts walking. Torvan: \"Half the salt, in the stew.\" There's no door here. Even so, on his way out he reaches behind him as if to close one."}, "text": {
       "ko": "가지 말아요. 당신이 부르는 소리가 있어야 우리가 멈춰요.",
       "en": "Don't go. We need someone who calls out. It's how we know to stop."
      },
@@ -263,8 +263,8 @@
   {
    "id": "stays",
    "text": {
-    "ko": "토르방이 짐을 진 채 서 있다. 「…끈이 풀렸군.」 풀리지 않았다. 그는 짐을 내려놓는다. 티스가 조용히 솥을 다시 건다.",
-    "en": "Torvan stands there with the pack on his back. \"...Strap's come loose.\" It hasn't. He puts the pack down. Tis quietly hangs the pot back up."
+    "ko": "토르방이 짐을 진 채로 가만히 서 있습니다. 토르방: 「…끈이 풀렸군.」 당신이 보기에 끈은 멀쩡합니다. 그래도 토르방은 짐을 내려놓고, 티스는 조용히 솥을 다시 겁니다.",
+    "en": "Torvan stands there with the pack on his back. Torvan: \"...Strap's come loose.\" As far as you can see, there's nothing wrong with the strap. He puts the pack down all the same, and Tis quietly hangs the pot back up."
    },
    "effects": [
     {
@@ -277,8 +277,8 @@
   {
    "id": "goes",
    "text": {
-    "ko": "「스튜는 소금 반만 넣어라.」 문이 없는데도, 나가면서 뒤로 손을 뻗어 닫는 시늉을 한다.",
-    "en": "\"Half the salt, in the stew.\" There's no door. Going out, he reaches behind him anyway, as if to close one."
+    "ko": "토르방: 「스튜는 소금 반만 넣어라.」 여기에는 문이 없습니다. 그런데도 토르방은 나가면서 뒤로 손을 뻗어 문을 닫는 시늉을 합니다.",
+    "en": "Torvan: \"Half the salt, in the stew.\" There's no door here. Even so, on his way out Torvan reaches behind him as if to close one."
    },
    "effects": [
     {

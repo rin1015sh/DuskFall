@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이렌이 불 곁에 등을 곧게 펴고 앉아 있다. 가슴이 멎었다가, 조금 뒤에 다시 움직인다. 「아, 앉으세요. 불은 좋네요. 저녁 안에서는 불도 멈춰 있거든요. 타는데, 줄지를 않아요.」",
-        "en": "Iren sits straight-backed by the fire. His chest goes still, and a little later it moves again. \"Ah, please, sit. Fire is nice. Inside the evening, fire stands still too. It burns, but it never shrinks.\""
+        "ko": "이렌이 불 곁에 등을 곧게 펴고 앉아 있습니다. 가만 보니 숨 쉬던 가슴이 뚝 멎었다가, 조금 뒤에야 다시 움직입니다. 「아, 앉으세요. 불은 좋네요. 저녁 안에서는 불도 멈춰 있거든요. 타는데, 줄지를 않아요.」",
+        "en": "Iren sits by the fire with his back very straight. As you watch, his chest goes quite still, and only a little later does it move again. \"Ah, please, sit. Fire is nice. Inside the evening, fire stands still too. It burns, but it never shrinks.\""
       },
       "options": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "stars",
       "text": {
-        "ko": "「여기서는 안 보여요. 별이 뜨려면 밤이 와야 하는데, 밤이 오면 저는…」 이렌이 담요를 밀어 준다. 「춥지 않으세요? 별 얘기는 다음에 해요. 다음이 있으면.」",
-        "en": "\"You can't see it from here. For stars to rise, night has to come, and when night comes, I...\" Iren nudges a blanket toward you. \"Aren't you cold? Let's talk about stars another time. If there's another time.\""
+        "ko": "「여기서는 안 보여요. 별이 뜨려면 밤이 와야 하는데, [fade]밤이 오면 저는…[/fade]」 이렌은 말을 맺지 않고, 대신 담요를 당신 쪽으로 밀어 줍니다. 「춥지 않으세요? 별 얘기는 다음에 해요. 다음이 있으면.」",
+        "en": "\"You can't see it from here. For stars to rise, night has to come, and [fade]when night comes, I...[/fade]\" Iren doesn't finish. He nudges a blanket toward you instead. \"Aren't you cold? Let's talk about stars another time. If there's another time.\""
       },
       "effects": [
         {
@@ -105,8 +105,8 @@
     {
       "id": "oldman",
       "text": {
-        "ko": "「당신이 그러자고 하셔서요. …아니, 거짓말이네요. 그분 손이 저 아팠을 때처럼 떨렸어요. 데려가지 않은 분은, 그분이 처음이에요. 원장님께는 말하지 말아 주세요.」",
-        "en": "\"Because you said so. ...No, that's a lie. His hands shook the way mine did when I was ill. He's the first one I ever didn't take. Please don't tell the Abbess.\""
+        "ko": "「당신이 그러자고 하셔서요. …아니, 거짓말이네요. 그분 손이 저 아팠을 때처럼 떨렸어요. 데려가지 않은 분은, 그분이 처음이에요. [whisper]원장님께는 말하지 말아 주세요.[/whisper]」",
+        "en": "\"Because you said so. ...No, that's a lie. His hands shook the way mine did when I was ill. He's the first one I ever didn't take. [whisper]Please don't tell the Abbess.[/whisper]\""
       },
       "options": [
         {
@@ -121,8 +121,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「먹어요. 경계 밖에서는 맛이 나거든요. 저녁 안에서는 뭘 먹어도 처음 한 입 맛만 계속 나요.」 한 숟갈 뜬다. 「아. 우르사 님 스튜는… 소금이 많네요. 좋아요.」",
-        "en": "\"I do. Outside the border, food has a taste. Inside the evening, everything tastes like the first bite, over and over.\" He takes a spoonful. \"Ah. Ursa's stew is... very salty. I like it.\""
+        "ko": "이렌은 그제야 숟가락을 들어 스튜를 한 입 떠먹습니다. 「먹어요. 경계 밖에서는 맛이 나거든요. 저녁 안에서는 뭘 먹어도 처음 한 입 맛만 계속 나요. 아. 우르사 님 스튜는… 소금이 많네요. 좋아요.」",
+        "en": "Only now does Iren pick up his spoon and try a mouthful of the stew. \"I do. Outside the border, food has a taste. Inside the evening, everything tastes like the first bite, over and over. Ah. Ursa's stew is... very salty. I like it.\""
       },
       "options": [
         {

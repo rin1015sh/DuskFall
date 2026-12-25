@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "「같은 걸 지니셨군요.」 모자를 들어 인사하려다, 뿔이 보일까 도로 눌러쓴다. 「레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… 둘째 딸이고요. 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」",
-        "en": "\"You bear the same thing I do.\" She begins to lift her hat in greeting, then presses it back down over her horns. \"My name is Leonic Vartan. I am the... second daughter of the lord of this estate. For courtesy's sake, I should say at once that I am not the heir.\""
+        "ko": "한 아가씨가 당신의 손등을 보고 다가옵니다. 모자를 들어 인사하려다가, 뿔이 보일까 봐 얼른 도로 눌러씁니다. 「같은 걸 지니셨군요. 레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… [whisper]둘째 딸이고요.[/whisper] 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」",
+        "en": "A young woman notices the back of your hand and comes over. She begins to lift her hat in greeting, then quickly presses it back down so that her horns won't show. \"You bear the same thing I do. My name is Leonic Vartan. I am the... [whisper]second daughter[/whisper] of the lord of this estate. For courtesy's sake, I should say at once that I am not the heir.\""
       },
       "auto": [
         {
@@ -23,8 +23,8 @@
           "dc": 13,
           "tag": "leonic_shadow_lag",
           "line": {
-            "ko": "고개를 숙일 때, 그림자는 반 박자 늦게 숙인다.",
-            "en": "When she bows her head, her shadow bows half a beat later."
+            "ko": "레오닉이 고개를 숙일 때 당신은 이상한 것을 봅니다. 발밑의 그림자가 반 박자 늦게 고개를 숙입니다.",
+            "en": "You notice something odd when Leonic bows her head. The shadow at her feet bows half a beat later."
           }
         }
       ],
@@ -72,8 +72,8 @@
     {
       "id": "mark",
       "text": {
-        "ko": "장갑을 벗는다. 반원이다. 「어젯밤에 생겼습니다. 아버지께는 아직 말씀드리지 못했습니다. 말씀드리면 아마 걱정하실 테고, 걱정하시면 또 여러 가지를 살피셔야 할 테니까요. …예. 걱정하시겠지요.」",
-        "en": "She removes a glove: the half-circle. \"It appeared last night. I have not yet been able to tell my father. If I did, he would worry, I expect, and if he worried there would be a great many things for him to see to. ...Yes. He would worry.\""
+        "ko": "레오닉이 장갑을 벗자 손등에 [gold]반원[/gold]이 드러납니다. 「어젯밤에 생겼습니다. 아버지께는 아직 말씀드리지 못했습니다. 말씀드리면 아마 걱정하실 테고, 걱정하시면 또 여러 가지를 살피셔야 할 테니까요. [whisper]…예. 걱정하시겠지요.[/whisper]」",
+        "en": "Leonic takes off a glove, and there on the back of her hand is [gold]the half-circle[/gold]. \"It appeared last night. I have not yet been able to tell my father. If I did, he would worry, I expect, and if he worried there would be a great many things for him to see to. [whisper]...Yes. He would worry.[/whisper]\""
       },
       "options": [
         {
@@ -88,8 +88,8 @@
     {
       "id": "shadow",
       "text": {
-        "ko": "웃음이 그대로 멎는다. 「빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.」 모자를 고쳐 쓰는 손이 느리다. 「…그렇다고 해 주시겠습니까. 부탁드립니다.」",
-        "en": "Her smile stops where it is. \"It is the light. All the light in these parts is a little strange.\" Her hand is slow, straightening the hat. \"...Would you let it be that? Please.\""
+        "ko": "레오닉의 웃음이 그대로 굳습니다. 「빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.」 모자를 고쳐 쓰는데, 시간을 벌려는 듯 손이 느립니다. 「[tremble]…그렇다고 해 주시겠습니까.[/tremble] 부탁드립니다.」",
+        "en": "Leonic's smile freezes in place. \"It is the light. All the light in these parts is a little strange.\" She straightens her hat, slowly, as if she were buying time. \"[tremble]...Would you let it be that?[/tremble] Please.\""
       },
       "effects": [
         {
@@ -123,7 +123,7 @@
         }
       ]
     },
-    {"id": "join", "text": {"ko": "「저와 말씀입니까?」 뒤를 돌아본다. 다른 사람은 없다. 「캠프 일을 맡은 몸이라 사양하는 것이 도리입니다만… 이 손 이야기를 나눌 분은 여러분뿐이군요. 따라가겠습니다. 우선은, 영지 안에서만요.」", "en": "\"With me?\" She looks behind her. There is no one else. \"I have been given charge of the camp, so the proper thing would be to decline, but... you are the only people I can speak to about this hand. I will come. For now, only as far as the estate goes.\""}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true, "pose": "startle"},
+    {"id": "join", "text": {"ko": "레오닉이 자기 말고 누가 또 있나 싶었는지 뒤를 돌아봅니다. 뒤에는 다른 사람이 없습니다. 「저와 말씀입니까? 캠프 일을 맡은 몸이라 사양하는 것이 도리입니다만… 이 손 이야기를 나눌 분은 여러분뿐이군요. 따라가겠습니다. 우선은, 영지 안에서만요.」", "en": "Leonic looks behind her, as if you might have meant someone else. There is no one else there. \"With me? I have been given charge of the camp, so the proper thing would be to decline, but... you are the only people I can speak to about this hand. I will come. For now, only as far as the estate goes.\""}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true, "pose": "startle"},
     {
       "id": "leave",
       "text": {

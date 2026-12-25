@@ -53,8 +53,8 @@
      "bar": {
       "flag": "gnomon_lift_free",
       "end": "a",
-      "text": {"ko": "승강기가 위에서 묶여 있다. 4층에서 고리를 풀어야 내려온다", "en": "The lift is tied off above. Someone must free it from the fourth floor"},
-      "open": {"ko": "승강기 고리를 풀었다 — 이제 지하와 4층을 오간다", "en": "You free the lift. It now runs between the cellar and the fourth floor"}
+      "text": {"ko": "승강기가 위에서 묶여 있습니다. 4층에서 고리를 풀어야 내려옵니다", "en": "The lift is tied off above. It won't come down until someone frees it from the fourth floor"},
+      "open": {"ko": "당신은 승강기 고리를 풀었습니다. 이제 지하와 4층을 오갈 수 있습니다", "en": "You free the lift. Now you can ride it between the cellar and the fourth floor"}
      }
     }
    ],
@@ -222,11 +222,11 @@
        "name": {"ko": "왕의 상", "en": "The King's Statue"},
        "success": {
         "text": {
-         "ko": "책을 든 왕의 상. 받침에 해마다 새긴 금이 140개. 마지막 금 옆에 누가 손톱으로 썼다. 「이제 그만 새겨도 되겠지.」",
-         "en": "The King, holding a book. A hundred and forty notches in the base, one for each year. Beside the last, someone has scratched with a fingernail: \"We can stop carving now, surely.\""
+         "ko": "책을 든 왕의 상이고, 받침에 해마다 새긴 금이 140개 있습니다. 마지막 금 옆에는 누가 손톱으로 「이제 그만 새겨도 되겠지.」라고 써 놓았습니다.",
+         "en": "It's a statue of the King holding a book, and there are a hundred and forty notches in the base, one for each year. Beside the last, someone has scratched with a fingernail, \"We can stop carving now, surely.\""
         }
        },
-       "fail": {"text": {"ko": "책을 든 왕의 상이다. 받침에 금이 촘촘한데 세다가 자꾸 틀린다. 끝 쪽의 손톱자국은 너무 얕아 읽히지 않는다.", "en": "The King, holding a book. The base is crowded with notches, and the count comes out different each time. Near the end something was scratched with a nail, too faintly to read."}}
+       "fail": {"text": {"ko": "책을 든 왕의 상입니다. 받침에 금이 촘촘한데, 당신은 세다가 자꾸 틀립니다. 끝 쪽에 손톱자국 같은 것도 있지만 너무 얕아서 읽히지 않습니다.", "en": "It's a statue of the King holding a book. The base is crowded with notches, and you get a different count each time. Near the end there's something scratched with a nail, but it's too faint to read."}}
       },
       {
        "id": "hall_roster",
@@ -236,10 +236,10 @@
        "dc": 8,
        "name": {"ko": "경비 근무표", "en": "The Guard Roster"},
        "success": {
-        "text": {"ko": "마지막 해넘이제 날의 근무표. 저녁 교대 칸에 이름 넷이 있다. 그 넷은 아직 교대하지 못했다.", "en": "The roster for the day of the last Great Sunset. Four names for the evening shift. Those four have never been relieved."}
+        "text": {"ko": "마지막 해넘이제 날의 경비 근무표입니다. 저녁 교대 칸에 이름이 넷 있습니다. 저녁이 오지 않았으니, 그 넷은 아직도 교대하지 못한 겁니다.", "en": "This is the guard roster for the day of the last Great Sunset. There are four names down for the evening shift. The evening never came, so those four still haven't been relieved."}
        },
        "fail": {
-        "text": {"ko": "경비 근무표다. 이름과 시각이 빽빽하다. 줄 하나에서 눈이 걸리는데, 무엇이 이상한지 짚지 못하겠다.", "en": "The guard roster, dense with names and hours. One line snags the eye. What's wrong with it won't come clear."}
+        "text": {"ko": "경비 근무표에 이름과 시각이 빽빽합니다. 어느 줄에선가 자꾸 눈이 걸리는데, 무엇이 이상한지는 짚어 내지 못하겠습니다.", "en": "The guard roster is crammed with names and hours. Your eye keeps catching on one of the lines, but you can't put your finger on what's wrong with it."}
        }
       }
      ],
@@ -347,12 +347,12 @@
        "name": {"ko": "굳은 시종장", "en": "The Frozen Chamberlain"},
        "success": {
         "text": {
-         "ko": "시종장이 계단 앞에 굳어 있다. 한 손에 쇠 패를 들었다. 「왕명」. 회랑의 쇠 골렘에게 보이면 길을 비키라는 표다. 손가락을 하나씩 펴서 패를 꺼냈다. 멀리서 쇳소리가 한 번 나고, 멎었다.",
-         "en": "The chamberlain stands frozen before the stair, an iron tablet in his hand: \"By Order of the King.\" Shown to the iron golem in the gallery, it means stand aside. You open his fingers one by one and take it. Somewhere ahead, metal groans once, and is still."
+         "ko": "계단 앞에 굳은 시종장이 「왕명」이라고 새긴 쇠 패를 들고 있습니다. 회랑의 쇠 골렘에게 보이면 길을 비키라는 표입니다. 당신이 손가락을 하나씩 펴서 패를 꺼내자, 멀리서 쇳소리가 한 번 나더니 멎습니다.",
+         "en": "The chamberlain stands frozen before the stair with an iron tablet in his hand, marked \"By Order of the King.\" Show it to the iron golem in the gallery and it's meant to stand aside. You open his fingers one by one and take it, and somewhere ahead metal groans once, then goes quiet."
         },
         "unlock": ["kings_order"]
        },
-       "fail": {"text": {"ko": "시종장이 손에 쇠 패를 꽉 쥐고 있다. 손가락이 펴지지 않는다.", "en": "The chamberlain grips an iron tablet. His fingers will not open."}}
+       "fail": {"text": {"ko": "시종장이 쇠 패를 꽉 쥔 채 굳어 있습니다. 당신이 아무리 애를 써도 손가락이 펴지지 않습니다.", "en": "The chamberlain has frozen with an iron tablet clenched in his hand. However hard you try, you can't get his fingers open."}}
       },
       {
        "id": "gallery_painting",
@@ -363,14 +363,14 @@
        "name": {"ko": "왕실의 초상", "en": "The Royal Portrait"},
        "success": {
         "text": {
-         "ko": "왕과 왕비, 아이 셋, 손자. 왕만 빼고 모두 얼굴에 흰 꽃이 한 송이씩 붙어 있다. 꽃마다 날짜가 있다.",
-         "en": "The King and Queen, three children, a grandson. On every face but the King's, a white flower has been pinned. Each flower bears a date."
+         "ko": "왕과 왕비, 아이 셋, 손자를 그린 초상입니다. 왕만 빼고 모두 얼굴에 흰 꽃이 한 송이씩 붙어 있고, 꽃마다 날짜가 적혀 있습니다.",
+         "en": "It's a portrait of the King and Queen with three children and a grandson. A white flower has been pinned over every face except the King's, and each flower has a date on it."
         }
        },
        "fail": {
         "text": {
-         "ko": "왕실 식구를 그린 큰 그림이다. 화가 말고 다른 손이 닿은 데가 있다. 높이 걸려 자세히 보이지 않는다.",
-         "en": "A large painting of the royal family. A hand other than the painter's has been at it. It hangs too high to see more."
+         "ko": "왕실 식구를 그린 큰 그림입니다. 화가 말고 다른 사람이 손을 댄 데가 있는 것 같은데, 높이 걸려 있어 자세히 보이지 않습니다.",
+         "en": "It's a large painting of the royal family. Someone other than the painter seems to have been at it, but it hangs too high for you to see it properly."
         }
        }
       }
@@ -480,11 +480,11 @@
        "name": {"ko": "왕의 침대", "en": "The King's Bed"},
        "success": {
         "text": {
-         "ko": "이불에 접힌 자국이 그대로다. 15년 동안 아무도 눕지 않았다. 베개 옆에 여자 옷 한 벌이 개켜져 있다. 이건 매일 새로 개킨 자국이 있다.",
-         "en": "The blanket still holds its fold. No one has lain here in fifteen years. A woman's dress lies folded beside the pillow. That has been refolded every day."
+         "ko": "이불에 접힌 자국이 그대로인 것을 보니 15년 동안 아무도 눕지 않았습니다. 그런데 베개 옆에 개켜 둔 여자 옷 한 벌은 다릅니다. [slow]매일 새로 개킨 자국[/slow]이 있거든요.",
+         "en": "The blanket still holds its fold, so nobody has slept here in fifteen years. The woman's dress lying beside the pillow is another matter, though. It has been [slow]folded again every single day.[/slow]"
         }
        },
-       "fail": {"text": {"ko": "왕의 침대다. 이불 주름이 자로 잰 듯하다. 먼지가 앉은 방인데 한 군데만 먼지가 없다.", "en": "The King's bed, its blanket creased as if by a ruler. There is dust all over the room, except in one place."}}
+       "fail": {"text": {"ko": "왕의 침대는 이불 주름이 자로 잰 듯 반듯합니다. 온 방에 먼지가 앉았는데 딱 한 군데만 먼지가 없군요.", "en": "The King's bed is made with creases as straight as a ruler. There's dust all over the room, except in one place."}}
       },
       {
        "id": "king_desk",
@@ -494,9 +494,9 @@
        "dc": 12,
        "name": {"ko": "왕의 책상", "en": "The King's Desk"},
        "success": {
-        "text": {"ko": "편지 초안이 백 장 넘게 쌓여 있다. 모두 같은 첫 줄이다. 「백성들에게. 미안하다.」 그다음 줄은 없다.", "en": "More than a hundred drafts of a letter. Each has the same first line: \"To my people. I am sorry.\" None has a second."}
+        "text": {"ko": "편지 초안이 백 장 넘게 쌓여 있는데, 모두 첫 줄이 똑같습니다. 「백성들에게. 미안하다.」 둘째 줄이 있는 것은 한 장도 없습니다.", "en": "There are more than a hundred drafts of a letter piled here, and they all have the same first line. \"To my people. I am sorry.\" Not one of them has a second."}
        },
-       "fail": {"text": {"ko": "쓰다 만 편지가 쌓여 있다. 첫 줄 뒤가 모두 비었다.", "en": "A stack of unfinished letters. Everything after the first line is blank."}}
+       "fail": {"text": {"ko": "쓰다 만 편지가 수북이 쌓여 있습니다. 어느 것이나 첫 줄만 쓰고 그 뒤로는 비워 두었습니다.", "en": "Unfinished letters are piled high on the desk. In every one of them, everything after the first line has been left blank."}}
       },
       {
        "id": "children_room",
@@ -505,8 +505,8 @@
        "skill": "insight",
        "dc": 8,
        "name": {"ko": "아이들의 방", "en": "The Children's Room"},
-       "success": {"text": {"ko": "작은 침대 두 개. 벽에 키를 잰 금이 있다. 셋 다 같은 높이에서 멈췄다.", "en": "Two small beds. Heights are marked on the wall. All three stop at the same line."}},
-       "fail": {"text": {"ko": "작은 침대와 낮은 문고리. 벽에 그어 놓은 금이 벽지 무늬와 섞여 버렸다.", "en": "Small beds, a low door handle. There are lines drawn on the wall, but they've got lost in the pattern of the paper."}}
+       "success": {"text": {"ko": "작은 침대가 두 개 있고, 벽에는 아이들 키를 잰 금이 있습니다. 셋의 금이 모두 [slow]같은 높이에서 멈췄습니다.[/slow]", "en": "There are two small beds, and the children's heights are marked on the wall. All three sets of marks [slow]stop at the same line.[/slow]"}},
+       "fail": {"text": {"ko": "작은 침대와 낮은 문고리가 있는 방입니다. 벽에 누가 금을 그어 두었는데, 벽지 무늬와 섞여 잘 알아볼 수 없습니다.", "en": "The beds in this room are small, and the door handle is set low. Someone has drawn lines on the wall, but they get lost in the pattern of the paper."}}
       },
       {
        "id": "servant_niche",
@@ -517,14 +517,14 @@
        "name": {"ko": "시종의 자리", "en": "The Servants' Nook"},
        "success": {
         "text": {
-         "ko": "벽 속에 사람 하나 지날 만한 길이 있다. 등잔 옆 벽에 쪽지가 겹겹이 붙었다. 「전하께서 오늘도 식사를 물리셨다.」 날짜는 모두 다르고, 글은 모두 같다. 사다리가 위로 이어진다. 예배당 벽 뒤를 지나 5층까지 간다.",
-         "en": "A passage runs inside the wall, just wide enough for one. By the lamp, notes are pasted layer on layer: \"His Majesty sent back his meal again today.\" The dates differ; the words never do. A ladder climbs on, behind the chapel wall, to the fifth floor."
+         "ko": "벽 속에 한 사람이 지날 만한 길이 있고, 등잔 옆에는 「전하께서 오늘도 식사를 물리셨다.」라는 쪽지가 겹겹이 붙어 있습니다. 날짜만 모두 다릅니다. 사다리는 위로 이어져, 예배당 벽 뒤를 지나 5층까지 올라갑니다.",
+         "en": "There's a passage inside the wall, just wide enough for one, and by the lamp hang layer upon layer of notes that all say \"His Majesty sent back his meal again today.\" Only the dates are different. A ladder leads on up, behind the chapel wall, all the way to the fifth floor."
         }
        },
        "fail": {
         "text": {
-         "ko": "벽 속에 틈이 있다. 쪽지가 겹겹이 붙어 글씨가 서로를 덮었다. 머리 위 어두운 데서 찬 바람이 내려온다.",
-         "en": "There's a gap inside the wall. Notes are pasted over notes until none can be read. A cold draught comes down from the dark overhead."
+         "ko": "벽 속에 틈이 하나 있습니다. 쪽지가 하도 겹겹이 붙어서 읽을 수가 없습니다. 머리 위 어두운 데서 찬 바람이 내려옵니다.",
+         "en": "There's a gap inside the wall. So many notes are pasted over one another that you can't read any of them. A cold draught comes down on you from the dark overhead."
         }
        }
       }
@@ -609,11 +609,11 @@
        "name": {"ko": "종이 걸려 있던 자리", "en": "Where the Bell Hung"},
        "success": {
         "text": {
-         "ko": "틀만 남았다. 놋쇠 판에 글이 있다. 「여기에 종을 걸지 말 것 — 왕명.」 판 뒷면에 작은 글씨로 누가 새겼다. 「그래도 매일 줄을 당겨 봅니다.」",
-         "en": "Only the frame remains. A brass plate reads: \"No bell shall be hung here, by Order of the King.\" On the back, someone has scratched small: \"I still pull the rope every day.\""
+         "ko": "종은 없고 틀만 남았는데, 놋쇠 판에 「여기에 종을 걸지 말 것 — 왕명.」이라고 적혀 있습니다. 판을 뒤집어 보니 누가 작게 새겨 놓았군요. 「그래도 매일 줄을 당겨 봅니다.」",
+         "en": "The bell is gone and only its frame is left, with a brass plate that says \"No bell shall be hung here, by Order of the King.\" You turn the plate over, and someone has scratched something small on the back. \"I still pull the rope every day.\""
         }
        },
-       "fail": {"text": {"ko": "종이 걸렸던 틀이다. 놋쇠 판의 글은 닦이고 닦여 희미하다. 판을 박은 못 하나가 헐겁다.", "en": "The frame where a bell once hung. The brass plate has been polished until the words are nearly gone. One of the nails that hold it is loose."}}
+       "fail": {"text": {"ko": "종이 걸려 있던 틀입니다. 놋쇠 판의 글은 하도 닦여서 희미합니다. 판을 박은 못 하나가 헐거워져 있네요.", "en": "A bell used to hang in this frame. The brass plate has been polished so often that the words have nearly gone. One of the nails holding it is loose."}}
       }
      ],
      "spawns": [
@@ -743,11 +743,11 @@
        "name": {"ko": "바닥의 이름들", "en": "The Names in the Floor"},
        "success": {
         "text": {
-         "ko": "원 둘레에 일곱 이름. 첫째 테반 루크. 일곱째 카스 엘스. 가운데 넷은 왕의 신하들이다. 이름마다 옆에 같은 글씨로 적혀 있다. 「자원함.」 하나에만 다르게 적혀 있다. 「내가 부탁함.」",
-         "en": "Seven names around the circle. The first, Teven Luk. The seventh, Kas Els. The four between were the King's own court. Beside each, in the same hand: \"Volunteered.\" Beside one alone: \"I asked.\""
+         "ko": "원 둘레에 일곱 이름이 있습니다. 첫째는 테반 루크, 일곱째는 카스 엘스, 가운데 넷은 왕의 신하들입니다. 이름마다 옆에 같은 글씨로 「자원함.」이라고 적혀 있는데, 하나만 다릅니다. 「[slow]내가 부탁함.[/slow]」",
+         "en": "There are seven names around the circle. The first is Teven Luk, the seventh is Kas Els, and the four between were the King's own court. Beside each, in the same hand, is the word \"Volunteered,\" and only one is different. \"[slow]I asked.[/slow]\""
         }
        },
-       "fail": {"text": {"ko": "원 둘레에 일곱 이름이 새겨져 있다. 닳아서 다 읽히지는 않는다.", "en": "Seven names are cut around the circle, too worn to read them all."}}
+       "fail": {"text": {"ko": "원 둘레에 일곱 이름이 새겨져 있습니다. 많이 닳아서 다 읽을 수는 없습니다. 당신은 몇 글자를 더듬다가 손을 뗍니다.", "en": "Seven names are cut around the circle. They're too worn for you to read them all. You feel out a few of the letters, and then you give it up."}}
       }
      ]
     },
@@ -825,11 +825,11 @@
        "name": {"ko": "벽의 계산식", "en": "The Calculation on the Wall"},
        "success": {
         "text": {
-         "ko": "일곱 점을 잇는 식. 답이 맞다. 한 군데도 틀리지 않았다. 맨 아래 작은 글씨. 「검산 — 마렌. 맞음. 근데 이거 사람 숫자야?」 대답은 없다.",
-         "en": "The figures that join the seven points. The answer is right. There is not one error. At the bottom, small: \"Checked by Maren. Correct. But are these numbers people?\" There is no reply."
+         "ko": "일곱 점을 잇는 계산식인데, 한 군데도 틀리지 않았습니다. 맨 아래에 작은 글씨가 있습니다. 「검산 — 마렌. 맞음. 근데 이거 사람 숫자야?」 거기에 대답은 적혀 있지 않습니다.",
+         "en": "These figures join up seven points, and there isn't a single mistake in them. At the very bottom is some small writing. \"Checked by Maren. Correct. But are these numbers people?\" Nobody has written an answer."
         }
        },
-       "fail": {"text": {"ko": "벽 가득 계산식이다. 일곱 점을 잇는 것 같다.", "en": "A wall of figures. They seem to join seven points."}}
+       "fail": {"text": {"ko": "벽이 온통 계산식입니다. 일곱 점을 잇는 것 같기는 한데, 무엇을 구하려던 것인지는 따라갈 수가 없습니다.", "en": "The whole wall is covered in figures. They seem to join up seven points, but you can't follow what they were meant to find."}}
       }
      ],
      "spawns": [
@@ -1094,10 +1094,10 @@
         "art_off": "great_mirror.active",
         "art_on": "great_mirror.dormant",
         "links": [
-         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌습니다", "en": "The Sun Blade dims"}},
          {"light": "top_a", "do": "off"},
          {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
-         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었습니다", "en": "Vesperon falls to his knees"}}
         ]
        }
       },
@@ -1118,10 +1118,10 @@
         "art_off": "great_mirror.active",
         "art_on": "great_mirror.dormant",
         "links": [
-         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌습니다", "en": "The Sun Blade dims"}},
          {"light": "top_b", "do": "off"},
          {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
-         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었습니다", "en": "Vesperon falls to his knees"}}
         ]
        }
       },
@@ -1142,10 +1142,10 @@
         "art_off": "great_mirror.active",
         "art_on": "great_mirror.dormant",
         "links": [
-         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌습니다", "en": "The Sun Blade dims"}},
          {"light": "top_c", "do": "off"},
          {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
-         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었습니다", "en": "Vesperon falls to his knees"}}
         ]
        }
       },
@@ -1166,10 +1166,10 @@
         "art_off": "great_mirror.active",
         "art_on": "great_mirror.dormant",
         "links": [
-         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌다", "en": "The Sun Blade dims"}},
+         {"dim": "vesperon", "action": "sun_blade", "note": {"ko": "해의 칼이 흐려졌습니다", "en": "The Sun Blade dims"}},
          {"light": "top_d", "do": "off"},
          {"count": "top_mirrors", "need": 4, "flag": "act3_vesperon_fell"},
-         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었다", "en": "Vesperon falls to his knees"}}
+         {"pacify": "gn_top", "if": "act3_vesperon_fell", "note": {"ko": "베스페론이 무릎을 꿇었습니다", "en": "Vesperon falls to his knees"}}
         ]
        }
       }
@@ -1184,14 +1184,14 @@
        "name": {"ko": "해", "en": "The Sun"},
        "success": {
         "text": {
-         "ko": "손을 뻗으면 닿을 것 같다. 뜨겁지 않다. 가까이서 보니 해의 가장자리가 떨리고 있다. 15년 동안 잡혀 있던 것이 떨고 있다.",
-         "en": "It looks close enough to touch. It is not hot. Up close, its edge is trembling. Something held for fifteen years is shaking."
+         "ko": "해가 손을 뻗으면 닿을 듯 가까운데 뜨겁지는 않습니다. 가까이서 보니 [gold][tremble]가장자리가 떨리고 있습니다.[/tremble][/gold] 15년 동안 붙잡혀 있던 것이 떨고 있는 겁니다.",
+         "en": "The sun looks close enough to touch, and yet it isn't hot. From this near, you can see that [gold][tremble]its edge is trembling.[/tremble][/gold] It has been held here for fifteen years, and it's shaking."
         }
        },
        "fail": {
         "text": {
-         "ko": "손으로 해를 가리자 손가락 사이가 붉다. 이렇게 가까운데 얼굴이 익지 않는다. 눈이 시려 더 볼 수가 없다.",
-         "en": "Hold a hand up to the sun and the light comes red between the fingers. This close, it ought to burn, and it doesn't. The eyes give out before you learn more."
+         "ko": "당신이 손으로 해를 가리자 손가락 사이가 붉게 비칩니다. 이렇게 가까운데도 얼굴이 익지 않는군요. 눈이 시려서 더는 볼 수가 없습니다.",
+         "en": "You hold a hand up against the sun, and the light comes red between your fingers. This close it ought to burn your face, and it doesn't. Then your eyes give out, and you can't look any longer."
         }
        }
       },
@@ -1204,14 +1204,14 @@
        "name": {"ko": "해시계판", "en": "The Dial"},
        "success": {
         "text": {
-         "ko": "판 전체가 해시계다. 바늘의 그림자가 시계 방향으로 돈다. 그림자 안은 서늘하다. 해의 빛이 여기에는 닿지 않는다. 왕의 빛도 마찬가지일 것이다. 바깥 고리에는 이음매를 따라 금이 가 있다. 큰 충격이 오면 버티지 못한다.",
-         "en": "The whole floor is a sundial. The needle's shadow turns clockwise. It is cool inside the shadow; the sun's light does not reach here, and neither would the King's. Along the seam of the outer ring run cracks. It would not survive a great shock."
+         "ko": "이 바닥 전체가 해시계이고, 바늘의 그림자가 시계 방향으로 돕니다. 그림자 안은 서늘해서 해의 빛이 닿지 않는데, 아마 왕의 빛도 마찬가지일 겁니다. 바깥 고리에는 이음매를 따라 금이 가 있어서 큰 충격이 오면 버티지 못하겠습니다.",
+         "en": "This whole floor is a sundial, and the shadow of the needle turns clockwise around it. It's cool inside the shadow, where the sun's light can't reach, and most likely the King's can't either. The outer ring is cracked along its seam, and it won't survive a great shock."
         }
        },
        "fail": {
         "text": {
-         "ko": "바닥 전체가 해시계판이다. 바늘의 그림자가 천천히 돈다. 그림자가 발등을 스치고 지나갈 때 잠깐 눈이 편하다.",
-         "en": "The whole floor is a sundial, and the needle's shadow creeps around it. As it passes over your feet there's a moment's ease for the eyes."
+         "ko": "바닥 전체가 해시계판이고, 바늘의 그림자가 천천히 돕니다. 그림자가 당신의 발등을 스치고 지나갈 때는 잠깐 눈이 편합니다.",
+         "en": "The whole floor is a sundial, and the needle's shadow creeps around it. When it passes over your feet, your eyes get a moment's rest."
         }
        }
       }
@@ -1306,14 +1306,14 @@
       "name": {"ko": "누가 자던 자리", "en": "Where Someone Slept"},
       "success": {
        "text": {
-        "ko": "담요 두 장. 벽에 날을 센 금이 있다. 서른까지 세다가, 그 뒤로는 금 대신 해를 그렸다. 똑같은 해를 줄줄이.",
-        "en": "Two blankets. Someone kept count of the days on the wall. At thirty the marks stop, and after that they drew suns instead. The same sun, over and over."
+        "ko": "담요가 두 장 있고 벽에는 날을 센 금이 있습니다. 서른까지 세고는, 그 뒤로 금 대신 해를 그렸군요. 똑같은 해를 줄줄이 그려 놓았습니다.",
+        "en": "There are two blankets, and someone kept count of the days on the wall. They got as far as thirty, and after that they drew suns instead of marks. The same sun, over and over, in rows."
        }
       },
       "fail": {
        "text": {
-        "ko": "누가 자던 자리다. 벽에 금과 동그라미가 가득하다. 뭔가를 세다가 다른 것을 센 모양이다.",
-        "en": "Someone slept here. The wall is covered in strokes and circles. A tally of something, that turned along the way into a tally of something else."
+        "ko": "누가 자던 자리입니다. 벽에 금과 동그라미가 가득한 걸 보니, 뭔가를 세다가 도중에 다른 것을 세기 시작한 모양입니다.",
+        "en": "Someone used to sleep here. The wall is covered in strokes and circles, as if they'd been counting one thing and then started counting another."
        }
       }
      }
@@ -1367,11 +1367,11 @@
        "name": {"ko": "비계 널", "en": "The Boards"},
        "success": {
         "text": {
-         "ko": "안쪽 널은 단단하다. 바깥쪽 널 넷은 색이 다르고, 밟으면 꺼질 만큼 썩었다. 탑 벽에 붙어 걸으면 된다.",
-         "en": "The inner boards are sound. Four of the outer ones are a different color, rotted enough to give way. Keep close to the tower wall."
+         "ko": "안쪽 널은 단단합니다. 바깥쪽 널 넷은 색이 다른데, 밟으면 꺼질 만큼 썩었습니다. 탑 벽에 붙어 걸으면 괜찮겠습니다.",
+         "en": "The inner boards are sound. Four of the outer ones are a different color, and they're so rotten that they'd give way under you. You'll be all right if you keep close to the tower wall."
         }
        },
-       "fail": {"text": {"ko": "널이 군데군데 낡았다. 디딜 때마다 어느 쪽에선가 삐걱 소리가 난다. 탑 벽 쪽은 조용하다.", "en": "Some of the boards look old. At every step one of them creaks. It's quieter over by the tower wall."}}
+       "fail": {"text": {"ko": "널이 군데군데 낡아서, 디딜 때마다 어느 쪽에선가 삐걱 소리가 납니다. 탑 벽 쪽은 조용한 편이네요.", "en": "Some of the boards are old, and one or another of them creaks at every step you take. It's quieter over by the tower wall."}}
       }
      ]
     }

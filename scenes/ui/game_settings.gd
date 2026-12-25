@@ -9,6 +9,8 @@ static var lang := "ko"
 static var volume := 0.8  # 0~1(전체 버스)
 static var music := 0.7   # 0~1(음악 버스)
 static var shake := 1.0   # 화면 흔들림 0(끔)·0.5·1
+static var text_speed := 0.5  # 글자 나오는 빠르기 0(느림)~1(한꺼번에)
+static var voice := 0.6       # 글자 소리 0(끔)~1
 static var fullscreen := false
 static var _loaded := false
 
@@ -24,6 +26,8 @@ static func load_settings() -> void:
 	volume = clampf(float(cf.get_value("game", "volume", volume)), 0.0, 1.0)
 	music = clampf(float(cf.get_value("game", "music", music)), 0.0, 1.0)
 	shake = clampf(float(cf.get_value("game", "shake", shake)), 0.0, 1.0)
+	text_speed = clampf(float(cf.get_value("game", "text_speed", text_speed)), 0.0, 1.0)
+	voice = clampf(float(cf.get_value("game", "voice", voice)), 0.0, 1.0)
 	fullscreen = bool(cf.get_value("game", "fullscreen", fullscreen))
 
 
@@ -33,8 +37,15 @@ static func save_settings() -> void:
 	cf.set_value("game", "volume", volume)
 	cf.set_value("game", "music", music)
 	cf.set_value("game", "shake", shake)
+	cf.set_value("game", "text_speed", text_speed)
+	cf.set_value("game", "voice", voice)
 	cf.set_value("game", "fullscreen", fullscreen)
 	cf.save(PATH)
+
+
+## 글자 빠르기 배율: 0 → 0.5배, 0.5 → 1배, 1 직전 → 2.7배(1이면 한꺼번에)
+static func type_rate() -> float:
+	return lerpf(0.5, 1.0, text_speed * 2.0) if text_speed <= 0.5 else lerpf(1.0, 2.7, (text_speed - 0.5) * 2.0)
 
 
 ## 지금 값을 게임에 적용(언어·소리·화면)

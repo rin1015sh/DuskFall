@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "a",
  "nodes": [
-  {"id": "a", "text": {"ko": "「물.」 유스가 말한다. 말이 제때 끝난다. 스스로도 놀란 얼굴이다. 「…맛있다. 이 말 한 달 전부터 하고 싶었어요.」", "en": "\"Water,\" says Yus. The word ends when it should. Yus looks as surprised as you are. \"...It's good. I've been wanting to say that for a month.\""}, "options": [{"text": {"ko": "느린 동안에는 뭐가 보였어요?", "en": "What did you see while you were slow?"}, "goto": "b"}, {"text": {"ko": "천천히 마셔요. 아니, 빨리 마셔도 돼요.", "en": "Take your time with it. Or don't. You can gulp it now."}, "effects": [{"type": "end"}]}], "pose": "startle"},
+  {"id": "a", "text": {"ko": "유스가 말을 하는데, 이제는 말이 제때 끝납니다. 그게 스스로도 놀라운지 눈이 동그래집니다. 「[b]물.[/b] …맛있다. 이 말 한 달 전부터 하고 싶었어요.」", "en": "Yus speaks, and now the word ends when it should. His eyes go round, as if he's the one most surprised by it. \"[b]Water.[/b] ...It's good. I've been wanting to say that for a month.\""}, "options": [{"text": {"ko": "느린 동안에는 뭐가 보였어요?", "en": "What did you see while you were slow?"}, "goto": "b"}, {"text": {"ko": "천천히 마셔요. 아니, 빨리 마셔도 돼요.", "en": "Take your time with it. Or don't. You can gulp it now."}, "effects": [{"type": "end"}]}], "pose": "startle"},
   {"id": "b", "text": {"ko": "「다리야가요. 번개처럼 왔다 갔다 했어요. 울다가 웃다가 자다가. 저는 '물' 하나 말하는 동안 다 봤어요.」", "en": "\"Dariya. Back and forth like lightning. Crying, laughing, sleeping. I saw all of it in the time it took me to say one word.\""}, "options": [{"text": {"ko": "이제는 둘이 같은 빠르기네요.", "en": "Now you're both at the same speed."}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"

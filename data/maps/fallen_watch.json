@@ -215,8 +215,8 @@
    "skill": "arcana",
    "dc": 13,
    "name": {"ko": "벽의 낡은 문자", "en": "Worn Runes"},
-   "success": {"text": {"ko": "옛 초소의 경고문이다: 「절벽 위 큰 놈은 열쇠를 목에 건다.」", "en": "An old watch warning: \"The big one on the cliff wears the key.\""}, "unlock": ["raider_key_hint"], "goal": "decipher_text"},
-   "fail": {"text": {"ko": "옛 초소의 글씨다. 습기에 뭉개져 「절벽 위」와 「열쇠」만 남았다.", "en": "Old watch script, blurred by damp. Only \"on the cliff\" and \"key\" are left."}}
+   "success": {"text": {"ko": "옛 초소에서 남긴 경고문입니다. 「절벽 위 큰 놈은 열쇠를 목에 건다.」", "en": "The old watch left a warning here. \"The big one on the cliff wears the key.\""}, "unlock": ["raider_key_hint"], "goal": "decipher_text"},
+   "fail": {"text": {"ko": "옛 초소에서 쓰던 글씨인데 습기에 다 뭉개졌습니다. 「절벽 위」와 「열쇠」라는 말만 겨우 읽힙니다.", "en": "This is the old watch's script, but the damp has blurred nearly all of it. You can just make out \"on the cliff\" and \"key.\""}}
   },
   {
    "id": "clearing_tracks",
@@ -225,15 +225,15 @@
    "skill": "survival",
    "dc": 12,
    "name": {"ko": "발자국", "en": "Tracks"},
-   "success": {"text": {"ko": "고블린 넷, 그중 하나는 무겁다. 동쪽 풀숲으로 돌아가면 눈에 덜 띈다.", "en": "Four goblins, one heavy. Circling east through the grass keeps you hidden."}},
-   "fail": {"text": {"ko": "고블린 발자국이 엉켜 있다. 몇인지 세다가 번번이 놓친다. 동쪽 풀은 밟힌 데가 없다.", "en": "Goblin tracks, all in a tangle. Try to count them and you lose your place. The grass to the east hasn't been trodden at all."}}
+   "success": {"text": {"ko": "고블린 넷이 지나갔고, 그중 하나는 몸이 무겁습니다. 동쪽 풀숲으로 돌아가면 눈에 덜 띄겠습니다.", "en": "Four goblins came through here, and one of them is heavy. If you circle east through the tall grass, they're less likely to see you."}},
+   "fail": {"text": {"ko": "고블린 발자국이 잔뜩 엉켜 있어서, 몇인지 세다가 번번이 놓칩니다. 동쪽 풀은 밟힌 데가 없군요.", "en": "The goblin tracks are all in a tangle, and every time you try to count them you lose your place. The grass to the east hasn't been trodden at all."}}
   },
   {
    "id": "hamon_note",
    "cell": [3, 26],
    "dc": 0,
    "name": {"ko": "마차 위 쪽지", "en": "Note on the Wagon"},
-   "fail": {"text": {"ko": "마차에 쪽지가 꽂혀 있다. 빗물에 번져 「잿개울」과 「외상」만 읽힌다. 갚지 못한 빚인 모양이다.", "en": "A note is stuck to the wagon. Rain has washed out all but \"Ashbrook\" and \"owe\". A debt nobody got to pay, by the look of it."}}, "success": {"text": {"ko": "「잿개울 사당 사제에게 약값 외상 남음 — 하몬」", "en": "\"Still owe the Ashbrook shrine priest for medicine — Hamon\""}, "unlock": ["heard_ashbrook_healer"]}
+   "fail": {"text": {"ko": "마차에 꽂힌 쪽지가 빗물에 번져 「잿개울」과 「외상」만 읽힙니다. 누군가 갚지 못한 빚이 있는 모양입니다.", "en": "Rain has washed over the note stuck to the wagon, and you can only read \"Ashbrook\" and \"owe.\" It looks as if someone never got to pay a debt."}}, "success": {"text": {"ko": "마차 위에 쪽지가 한 장 남아 있습니다. 「잿개울 사당 사제에게 약값 외상 남음 — 하몬」", "en": "There's a note left on top of the wagon. \"Still owe the Ashbrook shrine priest for medicine — Hamon\""}, "unlock": ["heard_ashbrook_healer"]}
   },
   {
    "id": "caravan_wreck",
@@ -244,11 +244,11 @@
    "name": {"ko": "쓰러진 행렬", "en": "The Fallen Caravan"},
    "success": {
     "text": {
-     "ko": "죽은 이들 손등에도 반원이 있다. 낙인이 있는 자만 쓰러진 채 숨이 붙어 있었다 — 고블린 칼에 죽기 전까지.",
-     "en": "The dead bear half-circles on their hands too. Only the marked had still been breathing where they fell — until the goblin blades."
+     "ko": "죽은 이들의 손등에도 당신과 같은 반원이 있습니다. 낙인이 있는 사람만 쓰러진 뒤에도 숨이 붙어 있었습니다. 고블린의 칼에 [red]숨이 끊기기 전까지는[/red] 말입니다.",
+     "en": "The dead have the same half-circle on their hands that you do. Only the marked were still breathing after they fell, [red]until the goblins' blades finished it.[/red]"
     }
    },
-   "fail": {"text": {"ko": "시신들이 손등을 움켜쥐고 있다.", "en": "The bodies are clutching the backs of their hands."}}
+   "fail": {"text": {"ko": "시신들이 하나같이 손등을 움켜쥐고 있습니다. 당신이 손가락을 떼어 보려 해도 이미 뻣뻣하게 굳었습니다.", "en": "Every one of the bodies is clutching the back of a hand. You try to loosen the fingers, but they've already gone stiff."}}
   },
   {
    "id": "caravan_packs",
@@ -259,12 +259,12 @@
    "name": {"ko": "행렬 짐 더미", "en": "Caravan Packs"},
    "success": {
     "text": {
-     "ko": "찢어진 짐 자루들. 식량은 다 털렸는데, 작은 나무 말 하나가 남아 있다. 고블린도 안 가져간 것. 다리 하나가 아직 나무토막이다. 바닥에 서툰 글씨: 리네.",
-     "en": "Torn packs. The food is all gone, but a small wooden horse remains. Even the goblins left it. One leg is still a block of wood. Clumsy letters on the base: RINE."
+     "ko": "식량은 다 털렸는데, 고블린도 안 가져간 작은 나무 말이 하나 남아 있습니다. 다리 하나는 아직 깎다 만 나무토막입니다. 바닥에는 서툰 글씨로 '리네'라고 새겨져 있네요.",
+     "en": "The food is all gone, but there's a small wooden horse that even the goblins didn't want. One of its legs is still an uncarved block. On the base, in clumsy letters, is the name 'RINE'."
     },
     "unlock": ["found_wooden_horse"]
    },
-   "fail": {"text": {"ko": "찢어진 짐 자루들이다. 식량은 부스러기까지 털렸다. 자루 하나에 딱딱한 것이 만져지는데, 장작 토막 같다.", "en": "Torn packs, picked clean to the last crumb. There's something hard at the bottom of one. A stick of firewood, it feels like."}}
+   "fail": {"text": {"ko": "찢어진 짐 자루들인데 식량은 부스러기까지 털렸습니다. 자루 하나에서 딱딱한 것이 만져집니다. 아무래도 장작 토막 같습니다.", "en": "The packs are torn open and picked clean to the last crumb. You can feel something hard at the bottom of one. It's probably just a stick of firewood."}}
   },
   {
    "id": "watch_inscription_stone",
@@ -275,12 +275,12 @@
    "name": {"ko": "감시탑 비문", "en": "Watchtower Inscription"},
    "success": {
     "text": {
-     "ko": "「일곱째 순찰. 해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라. 순찰 기록: 동쪽 길 이상 없음. 늑대 둘. 상인 행렬 하나, 통과. ─────(긁힘)─────」 비문 끝에 덧새긴 반원과 그 아래 줄 다섯.",
-     "en": "\"Seventh patrol. Watch the leaning sun. When evening comes, shut the gate; when the bell rings, open it. Patrol log: east road clear. Two wolves. One merchant caravan, passed. ─────(scratched out)─────\" Carved after: a half-circle with five lines below it."
+     "ko": "비문에 감시탑의 순찰 기록이 새겨져 있습니다. 「일곱째 순찰. 해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라. 순찰 기록: 동쪽 길 이상 없음. 늑대 둘. 상인 행렬 하나, 통과. ─────(긁힘)─────」 끝에는 누가 반원 하나와 그 아래 줄 다섯을 덧새겨 두었습니다.",
+     "en": "The watch's patrol record is carved in the stone. \"Seventh patrol. Watch the leaning sun. When evening comes, shut the gate; when the bell rings, open it. Patrol log: east road clear. Two wolves. One merchant caravan, passed. ─────(scratched out)─────\" At the end, someone has added a half-circle with five lines below it."
     },
     "unlock": ["watch_inscription_read"]
    },
-   "fail": {"text": {"ko": "오래된 순찰 기록이다. 끝에 반원 하나가 덧새겨져 있다.", "en": "An old patrol log. A half-circle has been carved at the end."}}
+   "fail": {"text": {"ko": "오래된 순찰 기록인데 닳아서 읽기가 어렵습니다. 끝에 누가 반원 하나를 덧새겨 두었습니다.", "en": "It's an old patrol log, too worn to read with any ease. Someone has added a half-circle at the end."}}
   },
   {
    "id": "cliff_boulder_look",
@@ -289,7 +289,7 @@
    "skill": "perception",
    "dc": 11,
    "name": {"ko": "절벽 위 바위", "en": "Boulder Up Top"},
-   "fail": {"text": {"ko": "절벽 끝에 바위 하나가 얹혀 있다. 올려다보고 있으면 지금도 떨어지는 중 같다.", "en": "A boulder is perched on the cliff edge. Look up at it long enough and it seems to be already falling."}}, "success": {"text": {"ko": "절벽 끝에 바위 하나가 나무 쐐기에 걸려 있다. 남쪽 들로 곧장 굴러 내려갈 자리다.", "en": "A boulder sits on a wooden wedge at the cliff edge, lined straight down the southern field."}}
+   "fail": {"text": {"ko": "절벽 끝에 바위 하나가 얹혀 있습니다. 계속 올려다보고 있으면 지금도 떨어지는 중인 것만 같습니다.", "en": "A boulder is perched on the edge of the cliff. The longer you look up at it, the more it seems to be falling already."}}, "success": {"text": {"ko": "절벽 끝에 바위 하나가 나무 쐐기에 걸려 있습니다. 쐐기만 빠지면 남쪽 들로 곧장 굴러 내려갈 자리입니다.", "en": "A boulder at the edge of the cliff is resting on a wooden wedge. If that wedge came out, it would roll straight down onto the southern field."}}
   }
  ],
  "spawns": [
@@ -510,9 +510,9 @@
        "dc": 10,
        "name": {"ko": "금 간 바닥", "en": "The Cracked Floor"},
        "success": {
-        "text": {"ko": "앞쪽 돌바닥이 아래 동굴 위에 떠 있다. 가운데 넷은 한 사람 무게도 못 버틴다. 벽에 붙어서 지나가면 된다.", "en": "The stones ahead hang over the cave below. The four in the middle will not hold one person. Keep to the wall."}
+        "text": {"ko": "앞쪽 돌바닥은 밑이 비어 있고, 그 아래는 동굴입니다. 가운데 넷은 한 사람 무게도 버티지 못합니다. 벽에 붙어서 지나가면 되겠습니다.", "en": "There's nothing under the stones ahead except the cave below. The four in the middle won't hold even one person. You can get past if you keep to the wall."}
        },
-       "fail": {"text": {"ko": "바닥에 금이 가 있다. 아래에서 물소리가 난다.", "en": "The floor is cracked. You can hear water below."}}
+       "fail": {"text": {"ko": "돌바닥에 금이 가 있고, 아래쪽 어딘가에서 물소리가 납니다. 어디를 디뎌야 할지는 잘 모르겠군요.", "en": "The stone floor is cracked, and you can hear water somewhere below. It's hard to say where you ought to step."}}
       },
       {
        "id": "tower_log",
@@ -523,11 +523,11 @@
        "name": {"ko": "탑지기의 수첩", "en": "The Watchman's Notebook"},
        "success": {
         "text": {
-         "ko": "마지막 장: 「해가 한 번 꿀렁하더니 땅이 따라 꿀렁했다. 탑이 운다. 내려가야 하는데 계단이 벽이 되었다.」",
-         "en": "The last page: \"The sun lurched, and the ground lurched after it. The tower is groaning. I should go down, but the stairs have become a wall.\""
+         "ko": "탑지기의 수첩에서 마지막 장이 펼쳐집니다. 「해가 한 번 꿀렁하더니 땅이 따라 꿀렁했다. 탑이 운다. 내려가야 하는데 [tremble]계단이 벽이 되었다.[/tremble]」",
+         "en": "The tower keeper's notebook falls open at the last page. \"The sun lurched, and the ground lurched after it. The tower is groaning. I should go down, but [tremble]the stairs have become a wall.[/tremble]\""
         }
        },
-       "fail": {"text": {"ko": "물에 젖어 번진 글씨뿐이다. '해'라는 글자만 읽힌다.", "en": "The ink has run. You can only make out the word 'sun'."}}
+       "fail": {"text": {"ko": "탑지기의 수첩은 물에 젖어 글씨가 다 번졌습니다. 알아볼 수 있는 것은 '해'라는 글자뿐입니다.", "en": "The tower keeper's notebook got wet, and all the ink has run. The only word you can make out is 'sun'."}}
       }
      ]
     }
@@ -562,8 +562,8 @@
    "bar": {
     "flag": "watch_rope_down",
     "end": "a",
-    "text": {"ko": "천장 구멍이 보이지만 손이 닿지 않는다. 위에서 밧줄을 내려야 한다", "en": "There is a hole in the ceiling, out of reach. Someone would have to lower a rope from above"},
-    "open": {"ko": "밧줄을 내렸다 — 이제 동굴과 탑 속을 오간다", "en": "You drop a rope. The cave and the tower are joined now"}
+    "text": {"ko": "천장에 구멍이 보이지만 손이 닿지 않습니다. 누가 위에서 밧줄을 내려 주어야 합니다", "en": "You can see a hole in the ceiling, but you can't reach it. Someone would have to lower a rope from above"},
+    "open": {"ko": "당신은 밧줄을 내렸습니다. 이제 동굴과 탑 속을 오갈 수 있습니다", "en": "You drop a rope. Now you can go back and forth between the cave and the tower"}
    }
   }
  ],

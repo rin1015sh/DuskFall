@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "벼랑이 갈라져 있다. 번개 자국이 아니다. 무언가 위에서 떨어졌다.",
-    "en": "The cliff is split. Lightning did not do this. Something fell."
+    "ko": "벼랑이 쩍 갈라져 있습니다. 번개 자국은 아닙니다. 무언가 위에서 떨어진 것이 분명합니다.",
+    "en": "The cliff has been split wide open. Lightning didn't do this. Something must have fallen on it from above."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 4.0,
    "text": {
-    "ko": "배다. 물 한 방울 없는 벼랑 위에.",
-    "en": "A ship. On a cliff without a drop of water."
+    "ko": "그건 배입니다. 물 한 방울 없는 벼랑 위에 배가 얹혀 있습니다.",
+    "en": "It's a ship. There is a ship lying on top of a cliff without a drop of water anywhere."
    }
   },
   {
@@ -51,8 +51,8 @@
    "zoom": 0.5,
    "sec": 3.4,
    "text": {
-    "ko": "갑판에 불이 켜져 있고, 누가 구령을 부른다. 잠시 뒤 같은 구령을 또 부른다.",
-    "en": "There are lights on the deck, and someone calling orders. A moment later they call the same orders again."
+    "ko": "갑판에 불이 켜져 있고, 누가 구령을 부르는 소리가 들립니다. 잠시 뒤 [wave]똑같은 구령[/wave]이 또 들려옵니다.",
+    "en": "There are lights on the deck, and you can hear someone calling orders. A moment later you hear [wave]the very same orders[/wave] again."
    }
   },
   {

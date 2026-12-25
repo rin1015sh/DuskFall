@@ -44,8 +44,8 @@
   {
    "id": "hurt",
    "text": {
-    "ko": "「알아요. 깨어날 때도 아팠어요.」 손으로 배를 문지르며 웃는다. 「그래도 그날 아침에 배가 고팠어요. 15년 만에. 그게 얼마나 좋았는지 몰라요.」",
-    "en": "\"I know. Waking hurt too.\" They rub their belly and smile. \"But I was hungry that morning. After fifteen years. You can't imagine how good it was.\""
+    "ko": "「알아요. 깨어날 때도 아팠어요. 그래도 그날 아침에 배가 고팠어요. 15년 만에. 그게 얼마나 좋았는지 몰라요.」 그러면서 손으로 배를 문지르며 웃습니다.",
+    "en": "\"I know. Waking hurt too. But I was hungry that morning. After fifteen years. You can't imagine how good it was.\" They rub their belly as they say it, and they're smiling."
    },
    "end": true
   }

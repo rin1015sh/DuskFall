@@ -2,7 +2,7 @@
  "schema": "encounter_v1",
  "note_ko": "옛 굴 조우 보탬 — 증원",
  "encounters": [
-  {"id": "gw_mother", "map": "greyear_warren", "zone": "mother_cap", "source": "original", "waves": [{"round": 2, "min": "normal", "caller": "mother_cap", "sign": {"ko": "벽의 버섯 하나가 뿌리를 뽑는다. 어미버섯이 쓰러지지 않으면 곧 걸어 나온다", "en": "A mushroom on the wall is pulling up its roots. Unless the mother cap falls, it will soon be walking"}, "text": {"ko": "버섯 걸음이가 일어선다", "en": "A cap walker rises"}, "foes": [{"monster": "cap_walker", "cell": [319, 21]}]}]},
-  {"id": "gw_warren", "map": "greyear_warren", "zone": "warren", "source": "original", "waves": [{"round": 3, "min": "hard", "sign": {"ko": "아래 단의 버섯이 돌아선다", "en": "The mushrooms on the lower terrace turn"}, "text": {"ko": "버섯 걸음이가 단을 오른다", "en": "A cap walker climbs the terrace"}, "foes": [{"monster": "cap_walker", "cell": [122, 29]}]}]}
+  {"id": "gw_mother", "map": "greyear_warren", "zone": "mother_cap", "source": "original", "waves": [{"round": 2, "min": "normal", "caller": "mother_cap", "sign": {"ko": "벽의 버섯 하나가 뿌리를 뽑고 있습니다. 어미버섯을 쓰러뜨리지 않으면 곧 걸어 나옵니다", "en": "A mushroom on the wall is pulling up its roots. Unless the mother cap falls, it will soon be walking"}, "text": {"ko": "버섯 걸음이가 일어섭니다", "en": "A cap walker rises"}, "foes": [{"monster": "cap_walker", "cell": [319, 21]}]}]},
+  {"id": "gw_warren", "map": "greyear_warren", "zone": "warren", "source": "original", "waves": [{"round": 3, "min": "hard", "sign": {"ko": "아래 단의 버섯들이 이쪽으로 돌아섭니다", "en": "The mushrooms on the lower terrace turn"}, "text": {"ko": "버섯 걸음이가 단을 올라옵니다", "en": "A cap walker climbs the terrace"}, "foes": [{"monster": "cap_walker", "cell": [122, 29]}]}]}
  ]
 }

@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "토르방이 칼끝으로 나무를 깎는다. 말 다리 하나가 조금씩 모양을 갖춘다. 「뭐.」",
-        "en": "Torvan is carving with the tip of his knife. A horse's leg is slowly taking shape. \"What.\""
+        "ko": "토르방이 칼끝으로 나무를 깎고 있습니다. 가만 보니 말 다리 하나가 조금씩 모양을 갖춰 갑니다. 「뭐.」",
+        "en": "Torvan is carving a bit of wood with the tip of his knife. Look closely and you can see a horse's leg slowly taking shape. \"What.\""
       },
       "options": [
         {
@@ -98,8 +98,8 @@
     {
       "id": "woken",
       "text": {
-        "ko": "「'아저씨.'」 칼이 멈춘다. 「…괜찮다. 아저씨면 됐다. 살아만 있으면.」",
-        "en": "\"'Mister.'\" The knife stops. \"...It's fine. Mister is fine. As long as she's alive.\""
+        "ko": "「'아저씨.'」 그 말을 하면서 토르방의 칼이 멈춥니다. 「…괜찮다. 아저씨면 됐다. 살아만 있으면.」",
+        "en": "\"'Mister.'\" As he says it, Torvan's knife comes to a stop. \"...It's fine. Mister is fine. As long as she's alive.\""
       },
       "options": [
         {
@@ -120,8 +120,8 @@
     {
       "id": "woken2",
       "text": {
-        "ko": "「…안 괜찮다.」 무릎의 나무 부스러기를 턴다. 「그래도 신발은 사 줘야 한다. 발이 시리더라. 아저씨가 사 줘도 신발은 신발이지.」",
-        "en": "\"...It's not fine.\" He brushes the shavings off his knee. \"Still have to buy her shoes. Her feet are cold. Shoes are shoes, even from a mister.\""
+        "ko": "「…[b]안[/b] 괜찮다.」 토르방은 무릎에 쌓인 나무 부스러기를 털어 냅니다. 「그래도 신발은 사 줘야 한다. 발이 시리더라. 아저씨가 사 줘도 신발은 신발이지.」",
+        "en": "\"...It's [b]not[/b] fine.\" Torvan brushes the shavings off his knee. \"Still have to buy her shoes. Her feet are cold. Shoes are shoes, even from a mister.\""
       },
       "effects": [
         {
@@ -158,8 +158,8 @@
     {
       "id": "left",
       "text": {
-        "ko": "「15년째. 누가 잡아 주길.」 칼이 나무를 한 겹 벗긴다. 「내가 잡으면 서른일곱 살 먹은 놈이랑 살아야 한다. 기다리면 언젠가 해가 지고, 아빠를 만난다. 늙은 아빠를.」 또 한 겹. 「그때까지 이건 다 깎는다.」",
-        "en": "\"Fifteen years. Waiting for someone to take it.\" The knife peels off a layer. \"If I take it, she has to live with a man of thirty-seven. If I wait, one day the sun sets and she meets her father. An old one.\" Another layer. \"I'll have this done by then.\""
+        "ko": "「15년째. 누가 잡아 주길.」 토르방은 말하면서도 칼을 놓지 않습니다. 한마디 할 때마다 나무가 한 겹씩 벗겨집니다. 「내가 잡으면 서른일곱 살 먹은 놈이랑 살아야 한다. 기다리면 언젠가 해가 지고, 아빠를 만난다. [slow]늙은 아빠를.[/slow] 그때까지 이건 다 깎는다.」",
+        "en": "\"Fifteen years. Waiting for someone to take it.\" Torvan keeps the knife going while he talks. With every few words another layer peels off the wood. \"If I take it, she has to live with a man of thirty-seven. If I wait, one day the sun sets and she meets her father. [slow]An old one.[/slow] I'll have this done by then.\""
       },
       "options": [
         {
@@ -174,8 +174,8 @@
     {
       "id": "marok",
       "text": {
-        "ko": "「늙었더군.」 나무 부스러기를 불에 던진다. 「15년 동안 그 서명만 봤다. 글씨가 크고 반듯해서 덩치 큰 놈일 줄 알았지. …끈을 두 번 확인하더라. 나처럼.」",
-        "en": "\"He's old.\" He throws the shavings on the fire. \"Fifteen years, that signature was all I had. Big straight letters. I figured a big man. ...He checks his straps twice. Like me.\""
+        "ko": "「늙었더군. 15년 동안 그 서명만 봤다. 글씨가 크고 반듯해서 덩치 큰 놈일 줄 알았지.」 토르방이 모아 둔 나무 부스러기를 불에 던져 넣습니다. 「…끈을 [b]두 번[/b] 확인하더라. 나처럼.」",
+        "en": "\"He's old. Fifteen years, that signature was all I had. Big straight letters. I figured a big man.\" Torvan throws a handful of shavings on the fire. \"...He checks his straps [b]twice.[/b] Like me.\""
       },
       "options": [
         {
@@ -190,8 +190,8 @@
     {
       "id": "leave_seized",
       "text": {
-        "ko": "「이 집은 사람을 닳게 한다. 그걸 너희가 차지했다. 애를 여기 못 둔다.」 리네의 손을 잡는다. 「피난처로 간다. 잘 있어라.」",
-        "en": "\"That house wears people away. And you lot took it over. I can't keep her near that.\" He takes Rine's hand. \"We're going to the refuge. Take care.\""
+        "ko": "「이 집은 사람을 닳게 한다. 그걸 너희가 차지했다. 애를 여기 못 둔다.」 토르방이 리네의 손을 잡습니다. 당신이 붙잡을 틈은 없어 보입니다. 「피난처로 간다. 잘 있어라.」",
+        "en": "\"That house wears people away. And you lot took it over. I can't keep her near that.\" Torvan takes Rine by the hand. He doesn't look like a man waiting to be talked round. \"We're going to the refuge. Take care.\""
       },
       "effects": [
         {
@@ -208,8 +208,8 @@
     {
       "id": "bitter",
       "text": {
-        "ko": "「딸 때문에 있다. 그 얘긴 끝났다.」 칼은 쉬지 않는다.",
-        "en": "\"I'm here for my daughter. That's been said.\" The knife doesn't pause."
+        "ko": "「딸 때문에 있다. 그 얘긴 끝났다.」 토르방은 당신과 말하면서도 칼을 쉬지 않습니다.",
+        "en": "\"I'm here for my daughter. That's been said.\" Torvan's knife doesn't pause for you."
       },
       "options": [
         {
@@ -224,8 +224,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "「애들 입맛은 모르겠다. 그 짠 걸.」 빈 그릇을 제 그릇 밑에 포갠다. 「…맛있다더라.」",
-        "en": "\"I don't understand children. That salty stuff.\" He stacks her empty bowl under his own. \"...She says it's good.\""
+        "ko": "「애들 입맛은 모르겠다. 그 짠 걸.」 토르방이 리네가 비운 그릇을 제 그릇 밑에 포개 놓습니다. 툴툴대기는 해도 싫지 않은 눈치입니다. 「…맛있다더라.」",
+        "en": "\"I don't understand children. That salty stuff.\" Torvan stacks Rine's empty bowl under his own. He's grumbling, but he doesn't seem to mind. \"...She says it's good.\""
       },
       "options": [
         {

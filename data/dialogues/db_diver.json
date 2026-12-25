@@ -6,8 +6,8 @@
  "start": "a",
  "starts": [{"requires": ["db_lasko_cleared|db_salvage_deal"], "node": "b"}],
  "nodes": [
-  {"id": "a", "text": {"ko": "「물 밑에서 손을 잡혔어. 염병, 놓으라니까 놓더라고. …말을 알아들은 거잖아, 그거.」", "en": "\"Something took my hand down there. Shit, I said let go, and it did. ...Means it understood me, doesn't it?\""}, "options": [{"text": {"ko": "(지나간다)", "en": "(Move on)"}, "effects": [{"type": "end"}]}]},
-  {"id": "b", "text": {"ko": "「라스코 저 새끼가 밥을 먹어. 석 달 만에. 내 것까지 처먹더라니까.」 욕하는 입이 자꾸 웃는다.", "en": "\"That bastard Lasko's eating again. First time in three months. Ate mine, too.\" The diver can't quite keep a straight face."}, "options": [{"text": {"ko": "(지나간다)", "en": "(Move on)"}, "effects": [{"type": "end"}]}]}
+  {"id": "a", "text": {"ko": "「물 밑에서 손을 잡혔어. 염병, 놓으라니까 놓더라고. …[slow]말을 알아들은 거잖아, 그거.[/slow]」", "en": "\"Something took my hand down there. Shit, I said let go, and it did. ...[slow]Means it understood me, doesn't it?[/slow]\""}, "options": [{"text": {"ko": "(지나간다)", "en": "(Move on)"}, "effects": [{"type": "end"}]}]},
+  {"id": "b", "text": {"ko": "「라스코 저 새끼가 밥을 먹어. 석 달 만에. 내 것까지 처먹더라니까.」 입으로는 욕을 하는데 자꾸 웃음이 새어 나옵니다. 어지간히 마음을 졸였던 모양입니다.", "en": "\"That bastard Lasko's eating again. First time in three months. Ate mine, too.\" The words are rude, but the diver can't keep a straight face. They must have been worried sick."}, "options": [{"text": {"ko": "(지나간다)", "en": "(Move on)"}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

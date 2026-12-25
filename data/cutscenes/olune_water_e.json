@@ -6,7 +6,7 @@
  "requires": ["os_bell_e"],
  "steps": [
   {"cam": [48, 51], "zoom": 1.0, "sec": 0.6, "sfx": "far_bell", "shake": 0.12},
-  {"cam": [58, 65], "zoom": 0.5, "sec": 3.4, "text": {"ko": "동쪽 정원의 물이 빠진다. 바닥에 계단이 하나 입을 벌리고 있다.", "en": "The east garden drains. In its floor a stair stands open."}}
+  {"cam": [58, 65], "zoom": 0.5, "sec": 3.4, "text": {"ko": "동쪽 정원의 물이 빠집니다. 물이 있던 바닥에 계단 하나가 입을 벌리고 있습니다.", "en": "The water drains out of the east garden. In the floor it covered, a stairway stands open."}}
  ],
  "source": "original"
 }

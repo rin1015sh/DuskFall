@@ -20,7 +20,7 @@ func test_speech_and_narration_are_told_apart() -> void:
 	assert_eq(p.map(func(x: Dictionary) -> bool: return x["speech"]), [false, true, false])
 	assert_eq(p[1]["text"], "「뭐.」")
 	assert_eq(TalkText.parts("He stops. \"What.\"")[1]["text"], "\"What.\"")
-	assert_true(TalkText.bb("[b]").contains("[lb]b"), "글 속 대괄호가 꾸밈으로 읽히지 않는다")
+	assert_true(str(TalkText.pages("[url]")[0]["bb"]).contains("[lb]url"), "모르는 대괄호가 꾸밈으로 읽히지 않는다")
 
 
 ## 모든 대화 글: 따옴표 짝이 맞고, 기술 이름을 글에 적지 않는다(화면이 붙인다)
@@ -98,25 +98,77 @@ func test_examines_answer_both_ways() -> void:
 	assert_true(found > 200, "조사 글 %d개" % found)
 
 
-func test_narration_box_queues_and_waits() -> void:
+func test_narration_box_waits_for_the_player() -> void:
 	var box: Control = own(Narration.new())
 	box._ready()
 	var talk: Control = own(Control.new())
 	box.hold = talk
 	talk.visible = true
-	box.tell("첫째.", "벽")
-	box.tell("첫째.", "벽")
-	box.tell("둘째.")
+	box.tell("첫째 문장이 여기 있습니다. 둘째 문장이 여기 있습니다.", "벽")
+	box.tell("첫째 문장이 여기 있습니다. 둘째 문장이 여기 있습니다.", "벽")
+	box.tell("다른 글.")
 	assert_eq(box.queue.size(), 2, "같은 글은 한 번")
 	box._process(99.0)
-	assert_eq(box.current(), "첫째.", "대화 중에는 시간이 가지 않는다")
-	assert_false(box.box.visible)
+	assert_false(box.box.visible, "대화 중에는 접혀 있다")
 	talk.visible = false
 	box._process(99.0)
-	assert_eq(box.current(), "둘째.")
+	assert_true(box.box.visible)
+	assert_true(box.current().begins_with("첫째"), "시간이 지나도 저절로 넘어가지 않는다")
+	box.next()
+	assert_false(box.body.typing, "나오는 중에 넘기면 마저 보인다")
+	assert_eq(box.at, 0)
+	box.next()
+	assert_eq(box.at, 1, "한 문장씩")
+	box.next()
+	box.next()
+	assert_eq(box.current(), "다른 글.")
+	box.next()
 	box.next()
 	assert_eq(box.current(), "")
-	assert_true(box.stay_of("가".repeat(60)) > box.stay_of("가"), "긴 글은 오래 머문다")
+
+
+## 쪽 자르기: 서술과 말이 한 쪽에 섞이지 않고, 한 쪽에 한 문장
+func test_pages_hold_one_sentence() -> void:
+	var p := TalkText.pages("당신은 문을 두드립니다. 대답이 없네요. 「…누구야? 이 밤에.」 오드릭: 「[shout]들어와라![/shout]」")
+	assert_eq(p.map(func(x: Dictionary) -> String: return x["text"]), ["당신은 문을 두드립니다.", "대답이 없네요.", "…누구야? 이 밤에.", "들어와라!"])
+	assert_eq(p.map(func(x: Dictionary) -> bool: return x["speech"]), [false, false, true, true])
+	assert_eq(p[3]["who"], "오드릭")
+	assert_true(p[3]["shout"])
+	assert_eq(p[3]["beats"].size(), 5, "글자마다 박자 하나")
+	assert_eq(TalkText.pages("난 그때… 안 멈췄다.").size(), 1, "말줄임표에서는 자르지 않는다")
+	var en := TalkText.pages("He waits... then nods. \"What? No.\" Odric: \"Come in.\"")
+	assert_eq(en.map(func(x: Dictionary) -> String: return x["text"]), ["He waits... then nods.", "What? No.", "Come in."])
+	assert_eq(en[2]["who"], "Odric")
+
+
+## 연출 표식: 문장을 넘어가도 이어지고, 맨 글에는 남지 않는다
+func test_tone_marks_carry_over_and_strip() -> void:
+	var p := TalkText.pages("[red]피가 흐릅니다. 바닥까지.[/red]")
+	assert_true(p[0]["bb"].contains("e5503f") and p[-1]["bb"].contains("e5503f"))
+	assert_eq(TalkText.plain("[b]굵게[/b] [모름]"), "굵게 [모름]")
+
+
+## 고른 말에만 하는 대답(fail_reply)은 노드 글을 대신하고 효과는 그 노드 그대로다
+func test_fail_reply_answers_the_line() -> void:
+	var w := make_world(["....."])
+	var c := make_creature({"team": "party"})
+	w["grid"].place(c, Vector2i(0, 0))
+	w["party"] = [c]
+	var d: RefCounted = Dialogue.new()
+	d.world = w
+	d.speaker = c
+	d.data = {"id": "t_reply", "nodes": [
+		{"id": "a", "text": {"ko": "가", "en": "a"}, "options": [
+			{"text": {"ko": "설득", "en": "p"}, "check": {"ability": "cha", "skill": "persuasion", "dc": 40}, "success": "a", "fail": "b", "fail_reply": {"ko": "안 돼", "en": "no"}},
+			{"text": {"ko": "간다", "en": "go"}, "goto": "b"}]},
+		{"id": "b", "text": {"ko": "나", "en": "b"}, "options": [{"text": {"ko": "뒤로", "en": "back"}, "goto": "a"}]}]}
+	d._enter("a")
+	d.choose(0)
+	assert_eq(str(d.text()["ko"]), "안 돼")
+	d.choose(0)
+	assert_eq(str(d.text()["ko"]), "가", "대답은 그 자리에서만")
+	d.choose(1)
+	assert_eq(str(d.text()["ko"]), "나")
 
 
 func test_device_words_fit_the_device() -> void:

@@ -40,13 +40,13 @@
     }
    ]
   },
-  {"id": "wake", "text": {"ko": "수사가 소매를 걷고 손바닥에 받아 적는다. 물, 담요, 등. 「몇 명분입니까. …전부요. 네. 전부.」 두 걸음 만에 뛰기 시작한다.", "en": "The friar pushes up a sleeve and writes it on his palm. Water, blankets, lamp. \"For how many? …All of them. Yes. All of them.\" Two steps, and he's running."}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wake"}, {"type": "standing", "community": "mill", "add": 1, "why": {"ko": "쉼터 사람들이 깨어날 준비를 시켰다", "en": "Had the sanctuary made ready for its sleepers to wake"}}, {"type": "xp", "add": 150}], "end": true},
-  {"id": "wait", "text": {"ko": "「네. 그대로.」 물으러 올 때보다 빨리 고개를 숙인다. 「원장님도 늘 그렇게 말씀하셨습니다.」", "en": "\"Yes. As it is.\" He bows, quicker than he asked. \"That's what the Abbess always said, too.\""}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wait"}], "end": true, "pose": "bow"},
+  {"id": "wake", "text": {"ko": "수사는 소매를 걷어붙이고 손바닥에 물, 담요, 등이라고 받아 적습니다. 「몇 명분입니까. …전부요. 네. [b]전부.[/b]」 그러고는 걸어서 나가는가 싶더니, 두 걸음 만에 뛰기 시작합니다.", "en": "The friar pushes up his sleeve and writes it down on his palm: water, blankets, lamp. \"For how many? …All of them. Yes. [b]All of them.[/b]\" He sets off at a walk, and two steps later he's running."}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wake"}, {"type": "standing", "community": "mill", "add": 1, "why": {"ko": "쉼터 사람들이 깨어날 준비를 시켰다", "en": "Had the sanctuary made ready for its sleepers to wake"}}, {"type": "xp", "add": 150}], "end": true},
+  {"id": "wait", "text": {"ko": "「네. 그대로. 원장님도 늘 그렇게 말씀하셨습니다.」 수사가 고개를 숙입니다. 물으러 올 때는 한참 머뭇거리더니, 물러가는 것은 금방입니다.", "en": "\"Yes. As it is. That's what the Abbess always said, too.\" The friar bows. He took his time coming to ask you, and he's very quick to go."}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wait"}], "end": true, "pose": "bow"},
   {
    "id": "free",
    "text": {
-    "ko": "「…저희가요?」 수사가 뒤를 본다. 뒤에 선 수사들도 뒤를 본다. 「정해 본 적이 없어서요.」 빈 물통을 들었다 놓는다. 「저는, 저는 물을 데우고 싶습니다.」",
-    "en": "\"…Us?\" The friar looks behind him. The friars behind him look behind them. \"We've never decided anything.\" He picks up an empty pail and puts it down. \"I — I'd like to heat some water.\""
+    "ko": "「…저희가요?」 수사가 뒤를 돌아보고, 뒤에 선 수사들도 덩달아 자기 뒤를 돌아봅니다. 수사는 애꿎은 빈 물통만 들었다 놓습니다. 「정해 본 적이 없어서요. 저는, [slow]저는 물을 데우고 싶습니다.[/slow]」",
+    "en": "\"…Us?\" The friar looks behind him, and the friars behind him look behind them. He picks up an empty pail for no reason and puts it down again. \"We've never decided anything. I — [slow]I'd like to heat some water.[/slow]\""
    },
    "effects": [
     {

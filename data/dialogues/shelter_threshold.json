@@ -21,8 +21,8 @@
     {
       "id": "rows",
       "text": {
-        "ko": "계단 끝. 긴 홀 여섯에 사람들이 줄지어 서 있다. 숨소리가 없다. 천장 가운데 등불 하나가 해 질 녘 빛으로 타고 있다.",
-        "en": "The foot of the stairs. Six long halls of people standing in rows. No sound of breathing. In the middle of the ceiling a single lamp burns with the light of sundown."
+        "ko": "계단을 다 내려오자 긴 홀 여섯이 나타나고, 홀마다 사람들이 줄지어 서 있습니다. 이렇게 많은데 숨소리가 들리지 않습니다. 천장 가운데에는 등불 하나가 해 질 녘 빛으로 타고 있습니다.",
+        "en": "At the foot of the stairs you find six long halls, and in every one of them people are standing in rows. There are so many of them, and you can't hear a single breath. In the middle of the ceiling, one lamp burns with the light of sundown."
       },
       "options": [
         {
@@ -37,8 +37,8 @@
     {
       "id": "steps",
       "text": {
-        "ko": "뒤에서 촛불이 다가온다. 원장 세레이가 계단을 내려온다. 놀란 기색도, 화난 기색도 없다. 「여기까지 오셨어요? 어두우셨겠다. 괜찮아요, 깨는 분은 없어요. 이리 오세요. 보여 드릴게요.」",
-        "en": "Candlelight comes up behind you. Abbess Serei is coming down the stairs, neither startled nor angry. \"You came all this way? It must have been dark. It's all right, no one wakes. Come here. Let me show you.\""
+        "ko": "등 뒤에서 촛불이 다가옵니다. 원장 세레이가 계단을 내려오고 있습니다. 몰래 들어온 당신을 보고도 놀라거나 화난 기색이 없습니다. 「여기까지 오셨어요? 어두우셨겠다. 괜찮아요, 깨는 분은 없어요. 이리 오세요. 보여 드릴게요.」",
+        "en": "Candlelight comes up behind you. Abbess Serei is coming down the stairs. You've crept in without asking, but she looks neither startled nor angry. \"You came all this way? It must have been dark. It's all right, no one wakes. Come here. Let me show you.\""
       },
       "effects": [
         {

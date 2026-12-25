@@ -45,15 +45,12 @@
 | **이야기 통주행·겹침 디버깅** | 1차 완료 2026-12-24 | `tools/sim_story.gd` 11가지 길 모두 에필로그까지, 그림 겹침 10가지 고침 — 아이패드 확인 기다림 |
 | **월드 확장(새 지역 여섯)** | 1차 완료 2026-12-24 | 퀘스트 16·도전 7, 통주행 `--route=side` 끝까지 — [설계·상태](content_expansion/DESIGN.md). 사람의 한 판·아이패드 확인 기다림 |
 | **마법 물품 생략 효과 271개 · 보스 고치기** | 1차 완료 2026-12-25 | 생략 0개, 우두머리 25명에 예고 공격·단계·수호막, 새 지역 도착 장면 여섯 — [검토](review/2026-12-25_boss_and_staging.md). 사람의 한 판·아이패드 확인 기다림 |
-| **시나리오·대사·서술 개편** | 1차 완료 2026-12-25 | 대화 210개·조사·일지·신호 글, 나레이터 상자, 점검 도구 — [지침](story/VOICE_GUIDE.md) · [진단](review/2026-12-25_narrative_audit.md). 사람이 읽어 보는 것 기다림 |
+| **시나리오·대사·서술 개편** | 1차 완료 2026-12-25 | 대화 210개·조사·컷신·에필로그 글, '당신'에게 말하는 나레이터, 한 문장씩 넘기기·타자·글자 연기, 고른 말마다 대답 — [지침](story/VOICE_GUIDE.md) · [진단](review/2026-12-25_narrative_audit.md). 사람이 읽어 보는 것 기다림 |
 | **BG3 비교 개선 기획(W1~W10)** | 구현 1차 완료 2026-12-25 | 문제 60개 — [실행 명세](plan/IMPROVEMENT_EXECUTION.md)에 항목마다 상태. 묶음마다 커밋이 따로라 하나만 되돌릴 수 있다. 사람의 한 판·아이패드 확인 기다림 |
 | 클라우드 개발 환경 | 완료 2026-12-12 | 개인 환경 DuskFall — 세션마다 Godot 4.7 설치·import(테스트·검증·캡처 가능) |
 
 ## 다음 할 일 (우선순위 순)
 
-**대사·서술 개편에서 남은 것(2026-12-25)** — 글이 아니라 대화 구조를 바꿔야 풀리는 것(지금은 어느 쪽에서 와도 말이 되게 써 둠):
-   설득 실패와 다른 선택지가 한 노드를 함께 씀(clash_torvan_tis/ignored · camp_torvan_act1/gone · tis_last_night/lie · nh_harun/rage · db_hagen/rage · bandit_toll/angry · osrel/refuse · sayra_last/fight · abbess_serei/refuse · bruna_high_priest/brewery · clash_orso_iren/goes).
-   되돌아가면 첫 인사가 되풀이됨(sw_madi/down · lm_salome/guild·tl_patron · sw_yug/time). 마로크를 안 만나도 그가 보냈다는 말이 뜸(seventh_anchor/greet 첫 선택지). 실패 뒤 무기 선택지뿐(lm_rally_talk/doubt). 통찰 없이도 빼돌림을 아는 길(recruit_tis/greet). 레오닉의 캠프 대화가 계약을 깬 갈래와 다시 맺은 갈래를 안 가름(camp_last_night leonic_* · camp_leonic_act3).
 **개선 기획에서 남은 것(2026-12-25)** — 사용자가 할 것: 음악 고르기(자리·이름은 data/rules/audio.json), 일러스트 원화 16장(data/content/plates.json), 효과음 원 출처, 아이패드 실기기, 사람의 한 판.
    만들 것: 새 공간 넷(숯굽는 숲·이름의 서고·등불 없는 길·얼어붙은 여울 — 기획서 7-2)과 숨은 공간·작은 이야기(7-1·7-3), 안 나오는 몬스터 더 섞기(시체 5·짐승 3만 넣음), 관계의 동료별 짧은 대사.
 

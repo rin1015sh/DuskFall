@@ -26,8 +26,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "길이 물속으로 들어간다. 지붕 몇 개가 물 위에 떠 있는 것처럼 보인다.",
-    "en": "The road walks into the water. A few roofs seem to float on it."
+    "ko": "길이 그대로 물속으로 들어갑니다. 지붕 몇 개가 물 위에 떠 있는 것처럼 보입니다.",
+    "en": "The road runs straight on into the water. A few roofs look as if they were floating on it."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -40,8 +40,8 @@
    "zoom": 0.5,
    "sec": 3.6,
    "text": {
-    "ko": "바람이 없는데 종이 운다. 물 밑에서.",
-    "en": "There is no wind, and a bell is ringing. Under the water."
+    "ko": "바람 한 점 없는데 종이 웁니다. 소리는 [wave]물 밑에서[/wave] 올라옵니다.",
+    "en": "There isn't a breath of wind, and yet a bell is ringing. The sound is coming up from [wave]under the water.[/wave]"
    }
   },
   {
@@ -52,8 +52,8 @@
    "zoom": 0.5,
    "sec": 3.6,
    "text": {
-    "ko": "골짜기 끝에 둑이 서 있다. 누군가 수문을 닫았고, 아무도 다시 열지 않았다.",
-    "en": "A dam stands at the head of the hollow. Someone shut the gates, and no one has opened them since."
+    "ko": "골짜기 끝에 둑이 서 있습니다. 누군가 수문을 닫았고, 그 뒤로 다시 연 사람이 없습니다.",
+    "en": "A dam stands at the head of the hollow. Someone shut its gates, and no one has opened them since."
    }
   },
   {

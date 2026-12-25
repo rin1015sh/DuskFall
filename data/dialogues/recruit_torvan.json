@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "「멈춰. 거기서. …고블린 아니군. 됐다. 가던 길 가.」",
-        "en": "\"Stop. Right there. ...Not goblins. Fine. Go on your way.\""
+        "ko": "「[b]멈춰.[/b] 거기서. …고블린 아니군. 됐다. 가던 길 가.」",
+        "en": "\"[b]Stop.[/b] Right there. ...Not goblins. Fine. Go on your way.\""
       },
       "auto": [
         {
@@ -23,8 +23,8 @@
           "dc": 10,
           "tag": "torvan_leg_hurt",
           "line": {
-            "ko": "왼쪽 다리를 감싼 천이 검붉다. 벽에서 등을 떼지 않는다.",
-            "en": "The cloth around his left leg is dark with blood. He keeps his back against the wall."
+            "ko": "왼쪽 다리에 감은 천이 [red]검붉게[/red] 젖어 있습니다. 벽에서 등을 떼지 않는 걸 보니 혼자 서 있기도 힘든 모양입니다.",
+            "en": "The cloth around his left leg is soaked [red]dark with blood.[/red] He keeps his back against the wall, so he probably has trouble standing without it."
           }
         },
         {
@@ -33,8 +33,8 @@
           "dc": 12,
           "tag": "torvan_sees_mark",
           "line": {
-            "ko": "눈이 당신 손등의 낙인에 꽂혔다가 비켜 간다.",
-            "en": "His eyes catch on the mark on your hand, then slide away."
+            "ko": "남자의 눈이 당신 손등의 [gold]낙인[/gold]에 꽂혔다가, 들킬까 봐 그러는지 얼른 비켜 갑니다.",
+            "en": "The man's eyes catch on [gold]the mark[/gold] on your hand, then slide away quickly, as if he'd rather you hadn't noticed."
           }
         }
       ],
@@ -47,7 +47,7 @@
           "goto": "caravan"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "당신이 천에 손을 대자 토르방이 이를 악물고 그 손을 밀어냅니다. 「놔라. 그렇게 감으면 더 샌다. …내려간다. 내 발로. 시간이 좀 걸릴 뿐이다.」", "en": "You get as far as touching the cloth before Torvan grits his teeth and pushes your hand away. \"Leave it. Wrap it like that and it bleeds worse. ...I'll get down. On my own feet. It takes time, that's all.\""}, "text": {
             "ko": "그 다리로는 못 내려가요. 천부터 다시 감죠.",
             "en": "You won't get down on that leg. Let me rebind it first."
           },
@@ -130,8 +130,8 @@
     {
       "id": "mark",
       "text": {
-        "ko": "「…있다. 왼손. 해 반쪽.」 손을 쥐었다 편다. 「안 아파. 칼도 쥐어진다. 이상한 건 그거다.」",
-        "en": "\"...I do. Left hand. Half a sun.\" He closes the hand and opens it. \"Doesn't hurt. Still holds a sword. That's what's strange.\""
+        "ko": "「…있다. 왼손. [gold]해 반쪽.[/gold]」 토르방이 그 손을 쥐었다가 펴 보입니다. 「안 아파. 칼도 쥐어진다. 이상한 건 그거다.」",
+        "en": "\"...I do. Left hand. [gold]Half a sun.[/gold]\" Torvan closes the hand and opens it again to show you. \"Doesn't hurt. Still holds a sword. That's what's strange.\""
       },
       "options": [
         {
@@ -153,8 +153,8 @@
     {
       "id": "mark2",
       "text": {
-        "ko": "「글쎄. 생긴 날 꿈을 꿨다. 문이 하나 있는데…」 끈을 당겨 맨다. 「됐다. 다리나 보자. 됐어.」",
-        "en": "\"Maybe. The night it came, I dreamed. There was a gate...\" He pulls a strap tight. \"Enough. Let's see to the leg. Enough.\""
+        "ko": "「글쎄. 생긴 날 꿈을 꿨다. [slow]문이 하나 있는데…[/slow]」 토르방은 거기서 말을 끊고 다리에 감은 끈을 당겨 맵니다. 「됐다. 다리나 보자. 됐어.」",
+        "en": "\"Maybe. The night it came, I dreamed. [slow]There was a gate...[/slow]\" Torvan breaks off there and pulls the strap on his leg tight. \"Enough. Let's see to the leg. Enough.\""
       },
       "options": [
         {
@@ -169,8 +169,8 @@
     {
       "id": "horse",
       "text": {
-        "ko": "「…그거.」 손이 먼저 나온다. 「다리 하나 덜 깎았다. 뭐 하러 주워 왔어.」 받아서 주머니에 넣는다. 손은 주머니에서 나오지 않는다. 「…고맙다.」",
-        "en": "\"...That.\" His hand comes out before he does. \"One leg's not finished. What'd you pick that up for.\" He puts it in his pocket. The hand stays in there. \"...Thanks.\""
+        "ko": "「…그거.」 말보다 손이 먼저 나옵니다. 「다리 하나 덜 깎았다. 뭐 하러 주워 왔어.」 토르방은 나무 말을 받아 주머니에 넣습니다. 그런데 넣은 손이 주머니에서 나오지 않습니다. 「…고맙다.」",
+        "en": "\"...That.\" His hand is out before the word is. \"One leg's not finished. What'd you pick that up for.\" Torvan takes the wooden horse and puts it in his pocket. But the hand that put it there doesn't come back out. \"...Thanks.\""
       },
       "effects": [
         {
@@ -237,16 +237,16 @@
     {
       "id": "stubborn_end",
       "text": {
-        "ko": "「올라오면 하나씩 받으면 된다. 계단이 좁다.」 칼을 무릎에 얹는다. 「가. …필요하면 부른다.」",
-        "en": "\"If they come up, I take them one at a time. Stairs are narrow.\" He lays the sword across his knees. \"Go. ...If I need you, I'll call.\""
+        "ko": "「올라오면 하나씩 받으면 된다. 계단이 좁다.」 토르방이 칼을 무릎에 얹어 놓습니다. 더 말해 봐야 소용없을 것 같습니다. 「가. …필요하면 부른다.」",
+        "en": "\"If they come up, I take them one at a time. Stairs are narrow.\" Torvan lays the sword across his knees. You don't think more talking will help. \"Go. ...If I need you, I'll call.\""
       },
       "end": true
     },
     {
       "id": "forced",
       "text": {
-        "ko": "「하. 말 한번 더럽게 하는군. 틀린 말은 아니고.」 벽을 짚고 일어선다. 「가자. 너희가 앞에 서라. 내 뒤엔 서지 마.」",
-        "en": "\"Hah. That's a filthy way to say it. Not wrong, though.\" He gets up, one hand on the wall. \"Move. You lot in front. Nobody stands behind me.\""
+        "ko": "「하. 말 한번 더럽게 하는군. 틀린 말은 아니고.」 토르방이 벽을 짚고 겨우 일어섭니다. 「가자. 너희가 앞에 서라. [b]내 뒤엔 서지 마.[/b]」",
+        "en": "\"Hah. That's a filthy way to say it. Not wrong, though.\" Torvan hauls himself up, one hand on the wall. \"Move. You lot in front. [b]Nobody stands behind me.[/b]\""
       },
       "effects": [
         {
@@ -266,8 +266,8 @@
     {
       "id": "scoff",
       "text": {
-        "ko": "「이 칼?」 뽑지도 않는다. 손만 얹는다. 「와서 가져가 봐. …못 하겠으면 꺼져.」",
-        "en": "\"This sword?\" He doesn't draw it. Just rests a hand on it. \"Come and take it. ...No? Then piss off.\""
+        "ko": "「이 칼?」 토르방은 칼을 뽑지도 않고 손만 얹어 둡니다. 「와서 가져가 봐. …못 하겠으면 꺼져.」",
+        "en": "\"This sword?\" Torvan doesn't even draw it. He just rests a hand on it. \"Come and take it. ...No? Then piss off.\""
       },
       "end": true
     },

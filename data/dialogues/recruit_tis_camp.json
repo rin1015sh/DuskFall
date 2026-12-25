@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "「어머, 고자질쟁이네. 덕분에 자루는 반밖에 못 챙겼잖아.」 티스가 장부라도 펴듯 손바닥을 편다. 「그러니까 이번엔 내가 협박할게. '안 데려가면 다리 밑 일 다 떠들고 다닌다.' 어때, 무섭지? 데려갈 거지?」",
-        "en": "\"Oh look, the snitch. Thanks to you I only got away with half that sack.\" Tis opens her palm as if it were a ledger. \"So this time I'll do the blackmail. 'Take me along or I tell everyone about the bridge.' Well? Scary, right? You're taking me, right?\""
+        "ko": "「어머, 고자질쟁이네. 덕분에 자루는 반밖에 못 챙겼잖아.」 티스가 장부라도 펴는 것처럼 당신 앞에 손바닥을 펴 보입니다. 「그러니까 이번엔 내가 협박할게. '안 데려가면 다리 밑 일 다 떠들고 다닌다.' 어때, 무섭지? 데려갈 거지?」",
+        "en": "\"Oh look, the snitch. Thanks to you I only got away with half that sack.\" Tis holds her palm open in front of you, as if it were a ledger. \"So this time I'll do the blackmail. 'Take me along or I tell everyone about the bridge.' Well? Scary, right? You're taking me, right?\""
       },
       "options": [
         {
@@ -43,8 +43,8 @@
     {
       "id": "mark",
       "text": {
-        "ko": "장갑을 벗는다. 「…응. 혼자 있으니까 무섭더라.」 도로 낀다. 두 번 만에 들어간다. 「무섭다고 한 거 어디 가서 말하지 마. 장사 망해.」",
-        "en": "She pulls off the glove. \"...Yeah. It's scary, on my own.\" She puts it back on. It takes her two tries. \"Don't go telling people I said scary. It's bad for business.\""
+        "ko": "티스가 장갑을 벗어 손등을 보여 줍니다. 「…응. 혼자 있으니까 [tremble]무섭더라.[/tremble]」 장갑을 도로 끼는데 한 번에 들어가지 않아 두 번 만에야 낍니다. 「무섭다고 한 거 어디 가서 말하지 마. 장사 망해.」",
+        "en": "Tis pulls off her glove and shows you the back of her hand. \"...Yeah. It's [tremble]scary,[/tremble] on my own.\" She goes to put the glove back on, and it takes her two tries. \"Don't go telling people I said scary. It's bad for business.\""
       },
       "options": [
         {

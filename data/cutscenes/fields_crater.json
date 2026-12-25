@@ -5,9 +5,9 @@
  "on": {"zone": "crater"},
  "steps": [
   {"cam": "party", "zoom": 1.0, "cut": true, "light": {"exposure": 1.08, "tint": [1.25, 0.98, 0.66]}, "light_sec": 0.6, "wait": 0.5},
-  {"cam": [113, 47], "zoom": 0.5, "sec": 3.2, "sfx": "fire", "text": {"ko": "흙이 유리가 됐다. 밟을 때마다 발밑에서 저녁이 비친다.", "en": "The soil has turned to glass. Every step shows you the evening, underfoot."}},
+  {"cam": [113, 47], "zoom": 0.5, "sec": 3.2, "sfx": "fire", "text": {"ko": "흙이 녹아 유리가 되었습니다. 걸음을 디딜 때마다 발밑에 저녁 하늘이 비칩니다.", "en": "The soil has melted into glass. With every step you take, you see the evening sky under your feet."}},
   {"cam": [113, 45], "zoom": 1.0, "sec": 2.6, "title": {"ko": "떨어진 해 구덩이", "en": "The Crater of the Fallen Sun"}},
-  {"cam": [112, 48], "zoom": 1.0, "sec": 2.0, "sfx": "dark", "shake": 0.15, "text": {"ko": "그림자들은 해를 등지고 서 있다. 우리 쪽을 보고.", "en": "The shadows stand with their backs to the sun. They are facing us."}},
+  {"cam": [112, 48], "zoom": 1.0, "sec": 2.0, "sfx": "dark", "shake": 0.15, "text": {"ko": "그림자들은 해를 등지고 서 있습니다. 모두 [red]이쪽을 보고[/red] 있습니다.", "en": "The shadows are standing with their backs to the sun. Every one of them is [red]looking this way.[/red]"}},
   {"cam": "party", "zoom": 1.0, "sec": 1.2}
  ],
  "source": "original"

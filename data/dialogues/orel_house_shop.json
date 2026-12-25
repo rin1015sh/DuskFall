@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "「다시 뵙네요. 저녁은 기다린다고 말씀드렸지요. 필요한 것은 모두 갖추어 두었습니다. 잠이 필요하시면, 잠도요. …병에 담긴 거지만요.」",
-        "en": "\"We meet again. I did say the evening waits. All that you need has been provided. Even sleep, if you need it. ...Well, it comes in a bottle.\""
+        "ko": "「다시 뵙네요. 저녁은 기다린다고 말씀드렸지요. 필요한 것은 모두 갖추어 두었습니다. 잠이 필요하시면, [slow]잠도요.[/slow] …병에 담긴 거지만요.」",
+        "en": "\"We meet again. I did say the evening waits. All that you need has been provided. [slow]Even sleep,[/slow] if you need it. ...Well, it comes in a bottle.\""
       },
       "options": [
         {

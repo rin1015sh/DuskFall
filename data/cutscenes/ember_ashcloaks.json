@@ -4,9 +4,9 @@
  "map": "ember_road",
  "on": {"zone": "ambush"},
  "steps": [
-  {"cam": "party", "zoom": 1.0, "cut": true, "light": {"exposure": 0.72, "tint": [1.0, 0.86, 0.82], "shadow": [0.7, 0.6, 0.66]}, "light_sec": 0.8, "sfx": "step_gravel", "wait": 0.6, "text": {"ko": "재가 내린다. 바람도 없는데.", "en": "Ash is falling. There is no wind."}},
+  {"cam": "party", "zoom": 1.0, "cut": true, "light": {"exposure": 0.72, "tint": [1.0, 0.86, 0.82], "shadow": [0.7, 0.6, 0.66]}, "light_sec": 0.8, "sfx": "step_gravel", "wait": 0.6, "text": {"ko": "바람도 없는데 재가 내립니다.", "en": "Ash is falling, though there is no wind to carry it."}},
   {"cam": [36, 38], "zoom": 1.0, "sec": 2.2, "wait": 0.4},
-  {"mover": {"ash_heap_0": {"show": false}, "ash_heap_1": {"show": false}}, "sfx": "armor", "cam": [36, 38], "zoom": 1.0, "sec": 1.6, "text": {"ko": "바위 위의 재 더미가 일어선다. 망토다.", "en": "The heaps of ash on the rocks stand up. They are cloaks."}},
+  {"mover": {"ash_heap_0": {"show": false}, "ash_heap_1": {"show": false}}, "sfx": "armor", "cam": [36, 38], "zoom": 1.0, "sec": 1.6, "text": {"ko": "바위 위에 쌓인 재 더미가 일어섭니다. 재가 아니라 망토를 쓴 사람들입니다.", "en": "The heaps of ash on the rocks stand up. They aren't ash at all. They are people in cloaks."}},
   {"cam": [50, 43], "zoom": 1.0, "sec": 1.6},
   {"mover": {"ash_heap_2": {"show": false}, "ash_heap_3": {"show": false}}, "sfx": "bow_draw", "wait": 1.2},
   {"cam": [40, 30], "zoom": 1.5, "sec": 2.0, "sfx": "combat_start", "light": {"exposure": 1.0, "tint": [1.16, 0.92, 0.78], "shadow": [0.9, 0.62, 0.6]}, "light_sec": 0.8, "title": {"ko": "재망토", "en": "The Ashcloaks"}},

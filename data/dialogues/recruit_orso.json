@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "지하실 철창 안에서 짧은 엄니가 솟은 회녹색 하프오크가 콧노래를 부른다. 손목에 사슬, 손등에 반쪽 해. 「오, 손님! 열쇠 소리 좋네. 영주님 서고 열쇠는 금고 열쇠보다 반음 높거든. 이런 귀를 여기다 가둬 두다니, 음악계의 손실이야.」",
-        "en": "Behind the cellar bars, a grey-green half-orc with short tusks is humming. Chains on his wrists, half a sun on his hand. \"Oh, a visitor! Lovely sound, that key. His lordship's archive key rings a half-tone higher than the vault. Locking up an ear like this, honestly, it's a loss to music.\""
+        "ko": "지하실 철창 안에서 짧은 엄니가 솟은 회녹색 하프오크가 콧노래를 부르고 있습니다. 손목에는 사슬이 감겼고, 손등에는 [gold]반쪽 해[/gold]가 있습니다. 「[shout]오, 손님![/shout] 열쇠 소리 좋네. 영주님 서고 열쇠는 금고 열쇠보다 반음 높거든. 이런 귀를 여기다 가둬 두다니, 음악계의 손실이야.」",
+        "en": "Behind the cellar bars, a grey-green half-orc with short tusks is humming to himself. There are chains on his wrists, and [gold]half a sun[/gold] on the back of his hand. \"[shout]Oh, a visitor![/shout] Lovely sound, that key. His lordship's archive key rings a half-tone higher than the vault. Locking up an ear like this, honestly, it's a loss to music.\""
       },
       "auto": [
         {
@@ -23,8 +23,8 @@
           "dc": 12,
           "tag": "orso_scared",
           "line": {
-            "ko": "말은 쉬지 않는데, 눈은 당신 허리의 빵 주머니에 가 있다.",
-            "en": "The talk never stops, but his eyes are on the bread pouch at your belt."
+            "ko": "사내는 잠시도 쉬지 않고 떠드는데, 눈은 당신 허리에 달린 빵 주머니에서 떨어지지 않습니다. 배가 어지간히 고픈 모양입니다.",
+            "en": "The man never stops talking, but his eyes never leave the bread pouch at your belt, either. He must be very hungry."
           }
         }
       ],
@@ -95,8 +95,8 @@
     {
       "id": "relics",
       "text": {
-        "ko": "「유물 창고. 헌납된 사람들 물건이야. 반지, 편지, 아이 신발. 저녁의 집이 '쉬러 가는 분들은 물건이 필요 없다'면서 영주한테 팔아. 11년 치를. …나? 나도 같은 장사야. 경계 안에서 굳은 손님들 물건을 팔거든. 근데 그걸 남이 하니까, 염병, 화가 나더라고.」",
-        "en": "\"The relic room. Things that belonged to the tithed. Rings, letters, a child's shoes. The House says 'those going to rest have no need of belongings' and sells them to the lord. Eleven years of it. ...Me? Same trade. I sell off my frozen customers' things from inside the border. But watching someone else do it, damn it all, it made me angry.\""
+        "ko": "「유물 창고. 헌납된 사람들 물건이야. 반지, 편지, 아이 신발. 저녁의 집이 '쉬러 가는 분들은 물건이 필요 없다'면서 영주한테 팔아. 11년 치를. …나? 나도 같은 장사야. 경계 안에서 굳은 손님들 물건을 팔거든. 근데 그걸 남이 하니까, [shake]염병, 화가 나더라고.[/shake]」",
+        "en": "\"The relic room. Things that belonged to the tithed. Rings, letters, a child's shoes. The House says 'those going to rest have no need of belongings' and sells them to the lord. Eleven years of it. ...Me? Same trade. I sell off my frozen customers' things from inside the border. But watching someone else do it, [shake]damn it all, it made me angry.[/shake]\""
       },
       "effects": [
         {
@@ -133,8 +133,8 @@
     {
       "id": "scared",
       "text": {
-        "ko": "「…들켰네. 사흘째 물만 먹었어.」 콧노래가 멎는다. 「배고플 때 노래가 더 잘 나온다고들 하지. 그 말 한 새끼는 배불렀을 거야.」",
-        "en": "\"...Caught me. Three days on water.\" The humming has stopped. \"They say you sing better hungry. The bastard who said that was full.\""
+        "ko": "콧노래가 뚝 멎습니다. 「[whisper]…들켰네. 사흘째 물만 먹었어.[/whisper] 배고플 때 노래가 더 잘 나온다고들 하지. 그 말 한 새끼는 배불렀을 거야.」",
+        "en": "The humming stops dead. \"[whisper]...Caught me. Three days on water.[/whisper] They say you sing better hungry. The bastard who said that was full.\""
       },
       "options": [
         {

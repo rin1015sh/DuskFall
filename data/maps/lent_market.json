@@ -592,7 +592,7 @@
     "verb": {"ko": "첫째 징을 친다 — 개들의 판", "en": "Strike the first gong: the hounds"},
     "art_off": "temple_bell.frame",
     "art_on": "temple_bell.rope",
-    "links": [{"flag": "lm_bout1", "do": "on", "note": {"ko": "우리 문이 올라간다", "en": "The cage gate goes up"}}],
+    "links": [{"flag": "lm_bout1", "do": "on", "note": {"ko": "우리 문이 올라갑니다", "en": "The cage gate goes up"}}],
     "requires": ["lm_pit_one"],
     "once": true
    }
@@ -610,7 +610,7 @@
     "verb": {"ko": "둘째 징을 친다 — 네 라운드를 버티는 판", "en": "Strike the second gong: outlast the glass"},
     "art_off": "temple_bell.frame",
     "art_on": "temple_bell.rope",
-    "links": [{"flag": "lm_bout2", "do": "on", "note": {"ko": "큰 모래시계가 뒤집힌다", "en": "The great hourglass is turned over"}}],
+    "links": [{"flag": "lm_bout2", "do": "on", "note": {"ko": "큰 모래시계가 뒤집힙니다", "en": "The great hourglass is turned over"}}],
     "requires": ["lm_pit_two"],
     "once": true
    }
@@ -633,7 +633,7 @@
      {"surface": "slow_time", "cell": [30, 61], "radius": 3},
      {"surface": "slow_time", "cell": [22, 65], "radius": 3},
      {"surface": "slow_time", "cell": [30, 65], "radius": 3},
-     {"flag": "lm_bout3", "do": "on", "note": {"ko": "모래등 넷이 깨지고 바닥에 모래가 흐른다", "en": "Four sand lamps shatter, and sand runs across the floor"}}
+     {"flag": "lm_bout3", "do": "on", "note": {"ko": "모래등 넷이 깨지고, 바닥에 모래가 흐릅니다", "en": "Four sand lamps shatter, and sand runs across the floor"}}
     ],
     "requires": ["lm_pit_three"],
     "once": true
@@ -652,7 +652,7 @@
     "verb": {"ko": "장종을 쳐 사람들을 모은다", "en": "Ring the market bell and call everyone"},
     "art_off": "temple_bell.rope",
     "art_on": "temple_bell.frame",
-    "links": [{"flag": "lm_rally", "do": "on", "note": {"ko": "흥정하던 소리가 뚝 그친다", "en": "The haggling stops dead"}}],
+    "links": [{"flag": "lm_rally", "do": "on", "note": {"ko": "흥정하던 소리가 뚝 그칩니다", "en": "The haggling stops dead"}}],
     "requires": ["lm_nail|lm_sift_seen|lm_bern_told", "!lm_market_freed", "!lm_sand_burned", "!lm_share"],
     "once": true
    }
@@ -670,7 +670,7 @@
     "verb": {"ko": "모래를 전부 가마에 붓는다", "en": "Pour all the sand into the furnace"},
     "art_off": "forge.embers",
     "art_on": "forge.lit",
-    "links": [{"flag": "lm_sand_burned", "do": "on", "note": {"ko": "모래가 운다. 위에서 등이 하나씩 터진다", "en": "The sand cries out. Above, the lamps burst one by one"}}],
+    "links": [{"flag": "lm_sand_burned", "do": "on", "note": {"ko": "모래가 웁니다. 위에서 등이 하나씩 터집니다", "en": "The sand cries out. Above, the lamps burst one by one"}}],
     "requires": ["!lm_market_freed", "!lm_share"],
     "once": true
    }
@@ -712,11 +712,11 @@
    "name": {"ko": "장터 시세판", "en": "The Price Board"},
    "success": {
     "text": {
-     "ko": "「한 시간 — 은화 여덟. 하루 — 금화 스물. 한 해 — 조합과 상의.」 맨 밑에 작은 글씨. 「모래는 어디서도 나지 않음. 조합만 가지고 있음.」 어디서도 나지 않는 것을 어떻게 이만큼 갖고 있을까.",
-     "en": "\"An hour: eight silver. A day: twenty gold. A year: ask the Guild.\" In small print at the bottom: \"Sand is found nowhere. Only the Guild has it.\" If it is found nowhere, how do they have so much of it?"
+     "ko": "시세판에는 시간의 값이 적혀 있습니다. 「한 시간 — 은화 여덟. 하루 — 금화 스물. 한 해 — 조합과 상의.」 맨 밑에는 작은 글씨로 한 줄이 더 있습니다. 「모래는 어디서도 나지 않음. 조합만 가지고 있음.」 어디서도 나지 않는 것을, 조합은 어떻게 이만큼 갖고 있을까요?",
+     "en": "The board lists what time costs here. \"An hour: eight silver. A day: twenty gold. A year: ask the Guild.\" There's one more line at the bottom, in small print. \"Sand is found nowhere. Only the Guild has it.\" If it's found nowhere, how did the Guild come by so much of it?"
     }
    },
-   "fail": {"text": {"ko": "값을 적은 판이다. 한 시간, 하루, 한 해. 맨 밑의 글씨만 유난히 작은데, 모래 먼지가 앉아 읽히지 않는다.", "en": "A board of prices: by the hour, the day, the year. The line at the bottom is much smaller than the rest, and sand has settled over it."}}
+   "fail": {"text": {"ko": "한 시간, 하루, 한 해의 값을 적어 놓은 판입니다. 맨 밑의 글씨만 유난히 작은데, 하필 거기에 모래 먼지가 앉아 읽을 수가 없습니다.", "en": "It's a board of prices, by the hour, the day and the year. The line at the bottom is much smaller than the rest, and that's just where the sand has settled, so you can't read it."}}
   },
   {
    "id": "broken_lamp",
@@ -727,13 +727,13 @@
    "name": {"ko": "깨진 모래등", "en": "The Broken Sand Lamp"},
    "success": {
     "text": {
-     "ko": "쏟아진 모래를 손끝으로 헤쳤다. 호박빛 알갱이 사이에 얇고 둥근 조각이 있다. 손톱이다. 아이 것이다. 모래는 캔 것이 아니다. 긁어낸 것이다.",
-     "en": "You sift the spilled sand with a fingertip. Among the amber grains is a thin, curved sliver. A fingernail. A child's. The sand wasn't mined. It was scraped off."
+     "ko": "쏟아진 모래를 손끝으로 헤치자 호박빛 알갱이 사이에서 얇고 둥근 조각이 나옵니다. [red]아이의 손톱입니다.[/red] 이 모래는 어디서 캔 것이 아니라, 누군가에게서 긁어낸 것입니다.",
+     "en": "You sift the spilled sand with a fingertip, and among the amber grains you find a thin, curved sliver. [red]It's a child's fingernail.[/red] Nobody mined this sand. It was scraped off someone."
     },
     "unlock": ["lm_nail"]
    },
    "fail": {
-    "text": {"ko": "쏟아진 모래가 호박빛이다. 발을 들이자 무릎까지 무거워진다. 등이 꺼진 자리에서는 누구나 느려진다.", "en": "The spilled sand is amber. Step into it and your legs grow heavy to the knee. Where a lamp goes dark, everyone slows."}
+    "text": {"ko": "호박빛 모래가 쏟아져 있습니다. 발을 들이자 다리가 무릎까지 무거워집니다. 등이 꺼진 자리에서는 누구나 이렇게 느려지는 모양입니다.", "en": "Amber sand has spilled across the ground. You step into it and your legs grow heavy to the knee. It seems everyone slows down where a lamp has gone out."}
    }
   },
   {
@@ -745,12 +745,12 @@
    "name": {"ko": "체질하는 상", "en": "The Sifting Tables"},
    "success": {
     "text": {
-     "ko": "굳은 사람이 상 위에 누워 있다. 어깨부터 손목까지 곱게 갈려 나갔다. 피는 없다. 옆의 꼬리표. 「추수꾼, 고요골 길. 넉 달치.」 상이 열두 개다. 빈 상이 셋이다.",
-     "en": "One of the stilled lies on the table, filed smooth from shoulder to wrist. There is no blood. A tag beside it reads: \"Reaper, Stillvale road. Four months' worth.\" There are twelve tables. Three are empty."
+     "ko": "상 위에 굳은 사람이 누워 있는데, 어깨부터 손목까지 피 한 방울 없이 곱게 갈려 나갔습니다. 옆에는 꼬리표가 달려 있습니다. 「추수꾼, 고요골 길. 넉 달치.」 이런 상이 열두 개이고, 그 가운데 셋은 비어 있습니다.",
+     "en": "One of the stilled is lying on the table, filed smooth from shoulder to wrist without a drop of blood. There's a tag beside them. \"Reaper, Stillvale road. Four months' worth.\" There are twelve tables like this one, and three of them are empty."
     },
     "unlock": ["lm_sift_seen"]
    },
-   "fail": {"text": {"ko": "상 위에 굳은 사람이 누워 있다. 한쪽 팔이 사포로 민 듯 매끈하게 줄었다. 피는 없다. 꼬리표는 뒤집혀 있다.", "en": "One of the stilled is lying on the table. One arm has been rubbed down, smooth as if with sandpaper. There is no blood. The tag has been turned face down."}, "unlock": ["lm_sift_seen"]}
+   "fail": {"text": {"ko": "상 위에 굳은 사람이 누워 있습니다. 한쪽 팔이 사포로 민 것처럼 매끈하게 줄었는데 피는 없습니다. 꼬리표는 누가 뒤집어 놓았습니다.", "en": "One of the stilled is lying on the table. One arm has been worn down smooth, as if with sandpaper, and there's no blood. Someone has turned the tag face down."}, "unlock": ["lm_sift_seen"]}
   },
   {
    "id": "roof_scuffs",
@@ -761,14 +761,14 @@
    "name": {"ko": "벽의 신발 자국", "en": "Scuffs on the Wall"},
    "success": {
     "text": {
-     "ko": "창고 벽에 신발 자국이 줄지어 있다. 동쪽 모퉁이에 낡은 사다리가 있고, 지붕은 회관 뒤까지 이어진다. 문서고 창에는 창살이 없다.",
-     "en": "A line of scuffs runs along the warehouse wall. There is an old ladder at the east corner, and the roofs run all the way behind the hall. The archive window has no bars."
+     "ko": "창고 벽을 따라 신발 자국이 줄지어 올라갑니다. 동쪽 모퉁이에 낡은 사다리가 있고, 지붕은 회관 뒤까지 이어져 있습니다. 마침 그쪽 문서고 창에는 창살이 없습니다.",
+     "en": "A line of shoe marks climbs along the warehouse wall. There's an old ladder at the east corner, and from there the roofs run all the way behind the hall. As it happens, the archive window back there has no bars."
     },
     "unlock": ["lm_roof_known"]
    },
-   "fail": {"text": {"ko": "창고 벽에 신발 자국이 있다. 벽을 걸어 올라간 것 같은 높이다. 이 길로 다니는 사람이 장터 어딘가에 있을 것이다.", "en": "There are shoe marks on the warehouse wall, as high up as if someone had walked it. Whoever uses this way must be somewhere in the market."}}
+   "fail": {"text": {"ko": "창고 벽에 신발 자국이 나 있는데, 벽을 걸어 올라가기라도 한 것 같은 높이입니다. 이 길로 다니는 사람이 분명 장터 어딘가에 있을 겁니다.", "en": "There are shoe marks on the warehouse wall, so high up that someone might have walked it. Whoever uses this way must be somewhere in the market."}}
   },
-  {"id": "fenel_note", "cell": [182, 31], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "먼지 위의 네모 자국", "en": "A Square in the Dust"}, "success": {"text": {"ko": "장부 한 권이 있던 자리. 쪽지는 이미 읽었다.", "en": "Where a ledger used to be. You've read the note already."}}, "fail": {"text": {"ko": "선반의 먼지가 네모나게 비었다. 책 한 권이 빠진 자리다. 둘레를 더듬어 봐도 나오는 것이 없다.", "en": "There's a clean square in the dust on the shelf, the size of a book. You feel around it and turn up nothing."}}}
+  {"id": "fenel_note", "cell": [182, 31], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "먼지 위의 네모 자국", "en": "A Square in the Dust"}, "success": {"text": {"ko": "먼지 위에 네모난 자국이 남아 있습니다. 장부 한 권이 있던 자리입니다. 여기 있던 쪽지는 당신이 이미 읽었습니다.", "en": "There's a square mark in the dust where a ledger used to be. You've already read the note that was left here."}}, "fail": {"text": {"ko": "선반의 먼지가 딱 책 한 권 크기로 네모나게 비어 있습니다. 둘레를 더듬어 봐도 손에 잡히는 것이 없습니다.", "en": "There's a clean square in the dust on the shelf, just the size of a book. You feel all around it and turn up nothing."}}}
  ],
  "light_sources": [
   {"id": "sand_plaza_a", "cell": [33, 35], "bright": 3, "dim": 5},
@@ -927,7 +927,7 @@
    "when": ["lm_bout2"],
    "set": ["lm_bout2_won"],
    "sign": {"ko": "둘째 판 — 모래시계가 다 떨어질 때까지 네 라운드를 서 있어라", "en": "Second bout: stay standing for four rounds, until the glass runs out"},
-   "text": {"ko": "모래가 다 떨어졌다. 유리로 된 것들이 멈춘다", "en": "The glass runs out, and the things of glass go still"}
+   "text": {"ko": "모래가 다 떨어졌습니다. 유리로 된 것들이 멈춥니다", "en": "The glass runs out, and the things of glass go still"}
   }
  ],
  "private_zones": [
@@ -1442,15 +1442,15 @@
        "name": {"ko": "빌린 하루의 계약서", "en": "The Contract of the Lent Day"},
        "success": {
         "text": {
-         "ko": "「빌린 하루는 그 하루가 저물 때 갚는다. 갚지 못하면 하루에 하루를 더한다.」 저물 때. 이 땅에서는 열다섯 해째 아무 하루도 저물지 않았다. 갚을 날이 온 적이 없다. 이자도 붙은 적이 없다.",
-         "en": "\"A lent day is repaid when that day ends. If it is not repaid, one day is added for each day.\" When that day ends. In this land no day has ended for fifteen years. The debt has never come due. Not one day of interest was ever owed."
+         "ko": "계약서에는 갚는 날이 이렇게 정해져 있습니다. 「빌린 하루는 [gold]그 하루가 저물 때[/gold] 갚는다. 갚지 못하면 하루에 하루를 더한다.」 그런데 이 땅에서는 열다섯 해 동안 하루도 저문 적이 없습니다. 그러니 갚을 날이 온 적도, 이자가 붙은 적도 없는 겁니다.",
+         "en": "The contract sets the day of repayment like this. \"A lent day is repaid [gold]when that day ends[/gold]. If it is not repaid, one day is added for each day.\" But in this land, no day has ended for fifteen years. So the debt has never come due, and not one day of interest was ever owed."
         },
         "unlock": ["lm_loophole"]
        },
        "fail": {
         "text": {
-         "ko": "글자가 작고 줄이 많다. 갚는 날을 정한 줄로 자꾸 눈이 돌아간다. 어딘가 이상한데 어디인지 짚지 못하겠다.",
-         "en": "The print is small and there are a great many lines. Your eye keeps going back to the one that sets the day of repayment. Something is off, and you can't put a finger on it."
+         "ko": "글자는 작고 줄은 끝도 없이 많은데, 갚는 날을 정한 줄로 자꾸 눈이 돌아갑니다. 어딘가 이상합니다. 하지만 그게 어디인지는 짚어 낼 수가 없습니다.",
+         "en": "The print is small and there's no end of it, yet your eye keeps going back to the line that sets the day of repayment. Something about it is off. You just can't put your finger on what."
         }
        }
       },
@@ -1463,11 +1463,11 @@
        "name": {"ko": "조합의 신조 액자", "en": "The Guild's Framed Creed"},
        "success": {
         "text": {
-         "ko": "「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 액자 뒤에 모래시계 셋이 그려져 있다. 흰 것, 검은 것, 붉은 것. 금고의 차례다.",
-         "en": "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" On the back of the frame are three hourglasses: white, black, red. It is the order of the vault."
+         "ko": "액자에는 조합의 신조가 적혀 있습니다. 「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 뒤집어 보니 흰 것, 검은 것, 붉은 것, 모래시계 셋이 차례로 그려져 있습니다. 이것이 금고의 차례입니다.",
+         "en": "The Guild's motto hangs in a frame. \"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" You turn it over, and on the back are three hourglasses in a row: white, black, red. That's the order of the vault."
         }
        },
-       "fail": {"text": {"ko": "「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 장사꾼다운 말이다. 액자가 벽에서 조금 떠 있다.", "en": "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" A merchant's sort of wisdom. The frame doesn't sit quite flat against the wall."}}
+       "fail": {"text": {"ko": "액자에는 조합의 신조가 적혀 있습니다. 「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 과연 장사꾼다운 말입니다. 그런데 액자가 벽에서 조금 떠 있네요.", "en": "The Guild's motto hangs in a frame. \"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" That's a merchant for you. The frame doesn't sit quite flat against the wall, though."}}
       }
      ],
      "objects": [
@@ -1538,8 +1538,8 @@
          "step": 2,
          "of": 3,
          "flag": "lm_vault_open",
-         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗는다. 종이 운다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
-         "note": {"ko": "모래가 다 떨어지지 않고 멈춘다", "en": "The sand stops halfway"}
+         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
+         "note": {"ko": "모래가 떨어지다 말고 멈춥니다", "en": "The sand stops halfway"}
         }
        ],
        "requires": ["!lm_vault_open"]
@@ -1564,8 +1564,8 @@
          "step": 3,
          "of": 3,
          "flag": "lm_vault_open",
-         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗는다. 종이 운다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
-         "note": {"ko": "모래가 다 떨어지지 않고 멈춘다", "en": "The sand stops halfway"}
+         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
+         "note": {"ko": "모래가 떨어지다 말고 멈춥니다", "en": "The sand stops halfway"}
         }
        ],
        "requires": ["!lm_vault_open"]
@@ -1590,8 +1590,8 @@
          "step": 1,
          "of": 3,
          "flag": "lm_vault_open",
-         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗는다. 종이 운다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
-         "note": {"ko": "모래가 다 떨어지지 않고 멈춘다", "en": "The sand stops halfway"}
+         "wrong": [{"flag": "lm_alarm", "do": "on", "note": {"ko": "벽감에 서 있던 저울이 팔을 뻗습니다. 종이 웁니다", "en": "The great scale in the alcove unfolds its arms. A bell rings"}}],
+         "note": {"ko": "모래가 떨어지다 말고 멈춥니다", "en": "The sand stops halfway"}
         }
        ],
        "requires": ["!lm_vault_open"]
@@ -1621,7 +1621,7 @@
        "verb": {"ko": "받침에서 반지를 집어 든다", "en": "Lift the ring from its stand"},
        "art_off": "pedestal.orb",
        "art_on": "pedestal.empty",
-       "links": [{"flag": "lm_first_hour", "do": "on", "note": {"ko": "반지 안쪽에서 모래 한 알이 구른다", "en": "A single grain rolls inside the ring"}}],
+       "links": [{"flag": "lm_first_hour", "do": "on", "note": {"ko": "반지 안쪽에서 모래 한 알이 구릅니다", "en": "A single grain rolls inside the ring"}}],
        "once": true
       }
      },
@@ -1648,15 +1648,15 @@
       "name": {"ko": "빚 장부", "en": "The Ledger of Debts"},
       "success": {
        "text": {
-        "ko": "이름마다 빌린 하루와 갚을 하루가 적혀 있다. 다리야 — 하루. 갚을 것 삼천 하루. 밑에 작은 글씨. 「동생 쪽이 모래가 더 나온다.」 장부를 통째로 품에 넣었다.",
-        "en": "Every name has a column for days lent and days owed. Dariya: one day lent. Three thousand owed. Beneath, in small writing: \"The brother will yield more sand.\" You take the whole ledger."
+        "ko": "이름마다 빌린 하루와 갚을 하루가 적혀 있습니다. 다리야는 하루를 빌렸는데 갚을 것이 삼천 하루이고, 그 밑에 작은 글씨가 있습니다. 「동생 쪽이 모래가 더 나온다.」 당신은 장부를 통째로 품에 넣습니다.",
+        "en": "Beside every name are the days lent and the days owed. Dariya borrowed one day and owes three thousand, and there's something in small writing underneath. \"The brother will yield more sand.\" You take the whole ledger."
        },
        "unlock": ["lm_ledger"]
       },
       "fail": {
        "text": {
-        "ko": "이름마다 빌린 날과 갚을 날이 있다. 다리야는 하루를 빌려 삼천 하루를 갚아야 한다. 작은 글씨까지 볼 틈은 없다. 장부를 통째로 품에 넣었다.",
-        "en": "Days lent and days owed, name by name. Dariya borrowed one day and owes three thousand. There's no time for the small print. You take the whole ledger."
+        "ko": "장부에는 이름마다 빌린 날과 갚을 날이 적혀 있습니다. 다리야는 하루를 빌려 삼천 하루를 갚아야 한답니다. 작은 글씨까지 볼 틈이 없어, 당신은 장부를 통째로 품에 넣습니다.",
+        "en": "The ledger lists days lent and days owed, name by name. Dariya borrowed one day and owes three thousand. There's no time for the small print, so you take the whole ledger."
        },
        "unlock": ["lm_ledger"]
       }

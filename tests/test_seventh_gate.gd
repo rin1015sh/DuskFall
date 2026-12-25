@@ -189,3 +189,15 @@ func test_wall_town_levels_and_chain() -> void:
 	g.move_creature(w["party"][0], brake + Vector2i(0, 1))
 	Levers.pull(w, brake, w["party"][0])
 	assert_true(w["flags"].has("sg_chain_down"), "사슬이 늘어지면 탑 권양기 방으로 건널 수 있다")
+
+
+## 카스에게 "마로크가 보냈다"는 마로크의 부탁을 받았을 때만(2026-12-25). 만난 적이 없으면 다른 말로 같은 것을 듣는다
+func test_kas_only_hears_what_you_know() -> void:
+	for asked: bool in [false, true]:
+		var w := _built({"marok_asked_cut": true} if asked else {})
+		var d: RefCounted = Dialogue.start(w, "seventh_anchor", w["party"][0], _by_id(w, "kas"))
+		var rows: Array = d.options().map(func(o: Dictionary) -> String: return str(o["text"]))
+		assert_eq(rows.any(func(t: String) -> bool: return "마로크가 보냈" in t), asked)
+		assert_eq(rows.any(func(t: String) -> bool: return "만난 적이 없" in t), not asked)
+		_pick(d, "father")
+		assert_true(w["flags"].has("knows_cut_hastens"), "닻을 끊으면 해가 빨리 진다는 것은 어느 쪽으로도 안다")

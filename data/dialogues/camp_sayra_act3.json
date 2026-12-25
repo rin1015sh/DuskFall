@@ -34,8 +34,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "사이라가 재망토 인장이 찍힌 편지를 쥐고 있다. 귀퉁이가 벌써 구겨졌다. 「전령이 왔었어. 마지막 명령이래.」",
-        "en": "Sayra is holding a letter with the Ashcloak seal. One corner is already crushed. \"A runner came. Last order, he says.\""
+        "ko": "사이라가 편지 한 통을 쥐고 있습니다. 재망토 인장이 찍혀 있고, 얼마나 꽉 쥐었는지 귀퉁이가 벌써 구겨졌습니다. 「전령이 왔었어. 마지막 명령이래.」",
+        "en": "Sayra is holding a letter with the Ashcloak seal on it. She's been gripping it so hard that one corner is already crushed. \"A runner came. Last order, he says.\""
       },
       "options": [
         {
@@ -73,8 +73,8 @@
     {
       "id": "spread",
       "text": {
-        "ko": "사이라의 눈이 손등에서 활로 갔다가 돌아온다. 「…그래서 보내셨구나.」",
-        "en": "Sayra's eyes go from your hand to her bow, and back. \"...So that's why he sent it.\""
+        "ko": "사이라가 당신의 손등을 보고, 자기 활을 보고, 다시 손등을 봅니다. 「…그래서 보내셨구나.」",
+        "en": "Sayra looks at your hand, then at her own bow, then at your hand again. \"...So that's why he sent it.\""
       },
       "options": [
         {
@@ -102,8 +102,8 @@
     {
       "id": "letter",
       "text": {
-        "ko": "「사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — 쏘아라. 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크」",
-        "en": "\"Sayra. At the top, if anyone reaches for the sun — whoever it is, even the one with the wick — shoot. The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok\""
+        "ko": "당신은 편지를 받아 읽습니다. 마로크의 편지: 「사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크」",
+        "en": "You take the letter and read it. Marok's letter: \"Sayra. At the top, if anyone reaches for the sun — whoever it is, even the one with the wick — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok\""
       },
       "options": [
         {
@@ -125,8 +125,8 @@
     {
       "id": "letter_left",
       "text": {
-        "ko": "「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — 쏘아라. 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 목소리가 갈라진다. 「시발. …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.」",
-        "en": "\"He wrote it before he fell. 'Sayra. At the top, if anyone reaches for the sun — whoever it is — shoot. The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok'\" Her voice cracks. \"Fuck. ...And I'm reading it next to the one who killed him.\""
+        "ko": "「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 여기까지 읽고 사이라의 목소리가 갈라집니다. 「[tremble]시발.[/tremble] …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.」",
+        "en": "\"He wrote it before he fell. 'Sayra. At the top, if anyone reaches for the sun — whoever it is — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok'\" She gets that far, and her voice cracks. \"[tremble]Fuck.[/tremble] ...And I'm reading it next to the one who killed him.\""
       },
       "options": [
         {
@@ -148,8 +148,8 @@
     {
       "id": "oath",
       "text": {
-        "ko": "「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어. 그러니까…」 당신의 손을 본다. 「뻗지 마.」",
-        "en": "\"...All right. Someone has to hold that bow. Glad it's me. If you don't reach, I don't shoot. So...\" She looks at your hand. \"Don't reach.\""
+        "ko": "「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어.」 사이라가 당신의 손을 봅니다. 「그러니까… [slow]뻗지 마.[/slow]」",
+        "en": "\"...All right. Someone has to hold that bow. Glad it's me. If you don't reach, I don't shoot.\" Sayra looks at your hand. \"So... [slow]don't reach.[/slow]\""
       },
       "effects": [
         {
@@ -162,8 +162,8 @@
     {
       "id": "cast",
       "text": {
-        "ko": "편지가 탄다. 사이라가 재로 물들인 망토를 벗어 불에 던진다. 「열다섯 해 동안 쏘는 사람이었어. 내일은 그냥… 옆에 서 있는 사람 할래.」",
-        "en": "The letter burns. Sayra takes off her ash-dyed cloak and throws it on the fire. \"Fifteen years I've been the one who shoots. Tomorrow I'll just... be the one standing next to you.\""
+        "ko": "편지가 불 속에서 타들어 갑니다. 사이라가 재로 물들인 망토까지 벗어 그 위에 던집니다. 「열다섯 해 동안 쏘는 사람이었어. 내일은 그냥… 옆에 서 있는 사람 할래.」",
+        "en": "The letter curls up and burns. Then Sayra takes off her ash-dyed cloak and throws that on the fire, too. \"Fifteen years I've been the one who shoots. Tomorrow I'll just... be the one standing next to you.\""
       },
       "effects": [
         {

@@ -95,7 +95,7 @@ func test_righting_a_bell_lays_one_priest_down() -> void:
 	assert_eq(_standing(w), 6, "실패하면 그대로")
 	var r: Dictionary = Levers.attempt(w, BELL, hero, {"result": {"success": true}})
 	assert_true(r["ok"])
-	assert_true(str(r["notes"]).contains("종소리에 누웠다"), "빛이 아니라 종소리 글: %s" % str(r["notes"]))
+	assert_true(str(r["notes"]).contains("종소리에 누웠습니다"), "빛이 아니라 종소리 글: %s" % str(r["notes"]))
 	assert_eq(_standing(w), 5)
 	assert_eq(str(w["grid"].object_at(BELL)["art"]), "great_bell.upright")
 	Levers.attempt(w, BELL, hero, {"result": {"success": true}})

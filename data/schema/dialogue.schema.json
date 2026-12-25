@@ -260,6 +260,12 @@
         "text": {
           "$ref": "#/$defs/text"
         },
+        "reply": {
+          "$ref": "#/$defs/text"
+        },
+        "fail_reply": {
+          "$ref": "#/$defs/text"
+        },
         "requires": {
           "type": "array",
           "items": {

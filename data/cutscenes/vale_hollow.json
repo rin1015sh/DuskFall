@@ -5,7 +5,7 @@
  "on": {"zone": "hollow"},
  "steps": [
   {"cam": [36, 54], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.3, "wait": 0.2},
-  {"fade": 0, "fade_sec": 0.7, "cam": [34, 47], "zoom": 1.0, "sec": 2.8, "text": {"ko": "뼈가 바람에 부딪친다. 이불을 기운 천이 펄럭인다.", "en": "Bones knock together in the wind. Patched blankets flap."}},
+  {"fade": 0, "fade_sec": 0.7, "cam": [34, 47], "zoom": 1.0, "sec": 2.8, "text": {"ko": "매달아 놓은 뼈들이 바람에 부딪칩니다. 이불을 기워 만든 천이 펄럭입니다.", "en": "Hanging bones knock together in the wind. Cloth patched together out of blankets is flapping."}},
   {"cam": [30, 40], "zoom": 1.0, "sec": 2.4, "title": {"ko": "고블린 분지", "en": "The Goblin Hollow"}},
   {"cam": "party", "zoom": 1.0, "sec": 1.2}
  ],

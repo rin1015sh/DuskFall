@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "관문 탑 꼭대기. 젊은 기사가 반쯤 호박빛으로 굳은 채, 하늘의 해까지 이어진 빛줄기에 묶여 있다. 「…사람이군요. 15년 만입니다. 일어서서 맞지 못해 죄송합니다. 혹시, 아버지가 보내셨습니까?」",
-        "en": "The top of the gate tower. A young knight, half gone to amber, bound by a beam of light that runs all the way to the sun. \"...A person. The first in fifteen years. Forgive me for not receiving you properly. Did my father send you, by any chance?\""
+        "ko": "관문 탑 꼭대기에 젊은 기사가 한 사람 있습니다. 몸은 반쯤 [gold]호박빛[/gold]으로 굳었고, 하늘의 해에서 내려온 빛줄기에 묶여 있습니다. 「…사람이군요. 15년 만입니다. 일어서서 맞지 못해 죄송합니다. 혹시, 아버지가 보내셨습니까?」",
+        "en": "There's a young knight at the top of the gate tower. Half his body has set into [gold]amber,[/gold] and he's bound by a beam of light that runs all the way up to the sun. \"...A person. The first in fifteen years. Forgive me for not receiving you properly. Did my father send you, by any chance?\""
       },
       "options": [
         {
@@ -22,7 +22,7 @@
             "ko": "마로크가 보냈어요. 당신을 끊어 달라고.",
             "en": "Marok sent us. He asked us to cut you free."
           },
-          "goto": "father"
+          "requires": ["marok_asked_cut|knows_marok_order"], "goto": "father"
         },
         {
           "text": {
@@ -44,14 +44,14 @@
             "en": "We can't cut it yet. Hold on a while longer."
           },
           "goto": "kept"
-        }
+        }, {"text": {"ko": "아버지라는 분은 만난 적이 없어요. 우리가 스스로 올라왔어요.", "en": "I've never met your father. We climbed up here on our own."}, "requires": ["!marok_asked_cut", "!knows_marok_order"], "reply": {"ko": "「…그렇습니까.」 카스의 시선이 계단 쪽에 조금 더 머물다가 당신에게 돌아옵니다. 「마로크 엘스. 재망토의 단장입니다. 저를 묶으라는 명을 전하신 분이고, 끊고 싶어 하시는 분입니다. 끊으시면 저는 끝납니다. 그건 괜찮습니다. 문제는 [b]해가 빨리 진다는 겁니다.[/b] 왕은 그날을 기다립니다. 지는 해를 잡으려고요. 닻이 빨리 끊길수록 그날도 빨리 옵니다.」", "en": "\"...I see.\" Kas's gaze rests on the stairs a little longer, and then it comes back to you. \"Marok Els. He commands the Ashcloaks. He carried the order that bound me here, and he wants it cut. If you cut it, I end. That's quite all right. The trouble is that [b]the sun will set sooner.[/b] The King is waiting for that day, to catch the sun as it falls. The faster the anchors break, the sooner it comes.\""}, "goto": "father"}
       ]
     },
     {
       "id": "father",
       "text": {
-        "ko": "「그분답습니다. 직접은 못 오시고.」 웃는다. 「끊으시면 저는 끝납니다. 그건 괜찮습니다. 문제는 해가 빨리 진다는 겁니다. 아버지는 그걸 해방이라고 믿으십니다. 왕은 그날을 기다립니다. 지는 해를 잡으려고요. 닻이 빨리 끊길수록 그날도 빨리 옵니다.」",
-        "en": "\"That's him. Can't come himself.\" A laugh. \"If you cut it, I end. That's quite all right. The trouble is that the sun will set sooner. My father believes that's freedom. The King is waiting for that day, to catch the sun as it falls. The faster the anchors break, the sooner it comes.\""
+        "ko": "카스가 웃습니다. 놀란 얼굴은 아닙니다. 「그분답습니다. 직접은 못 오시고. 끊으시면 저는 끝납니다. 그건 괜찮습니다. 문제는 [b]해가 빨리 진다는 겁니다.[/b] 아버지는 그걸 해방이라고 믿으십니다. 왕은 그날을 기다립니다. 지는 해를 잡으려고요. 닻이 빨리 끊길수록 그날도 빨리 옵니다.」",
+        "en": "Kas laughs. He doesn't look surprised. \"That's him. Can't come himself. If you cut it, I end. That's quite all right. The trouble is that [b]the sun will set sooner.[/b] My father believes that's freedom. The King is waiting for that day, to catch the sun as it falls. The faster the anchors break, the sooner it comes.\""
       },
       "effects": [
         {
@@ -72,8 +72,8 @@
     {
       "id": "want",
       "text": {
-        "ko": "「…그걸 물어보신 분은 처음입니다.」 대답이 늦다. 「끝내고 싶습니다. 근무가 이렇게 길 줄은 몰랐습니다. 하지만 원하는 것과 해야 하는 건 다릅니다. 아버지도 그걸 아셔서 못 올라오시는 겁니다.」",
-        "en": "\"...You're the first to ask me that.\" The answer is slow in coming. \"I want it to end. I didn't expect the watch to be this long. But what I want and what I must do are different things. My father knows that too. That's why he can't climb up here.\""
+        "ko": "「…그걸 물어보신 분은 처음입니다.」 카스는 한동안 대답을 찾지 못합니다. 「[slow]끝내고 싶습니다.[/slow] 근무가 이렇게 길 줄은 몰랐습니다. 하지만 원하는 것과 해야 하는 건 다릅니다. 아버지도 그걸 아셔서 못 올라오시는 겁니다.」",
+        "en": "\"...You're the first to ask me that.\" It takes Kas a while to find the answer. \"[slow]I want it to end.[/slow] I didn't expect the watch to be this long. But what I want and what I must do are different things. My father knows that too. That's why he can't climb up here.\""
       },
       "options": [
         {
@@ -88,8 +88,8 @@
     {
       "id": "cut",
       "text": {
-        "ko": "「고맙습니다. 아버지께… 아니, 됐습니다. 말 안 해도 아실 겁니다.」 빛줄기가 끊어진다. 하늘이 손가락 한 마디만큼 내려앉고, 멀리서 종이 한 번 운다. 탑 아래 관문 마을에서 누군가 숨을 몰아쉰다. 또 누군가. 카스의 얼굴에서 호박빛이 빠진다. 그는 늙지 않은 얼굴로 눈을 감는다.",
-        "en": "\"Thank you. Please tell my father — no, never mind. He'll know.\" The beam snaps. The sky drops a finger's width, and far off a bell tolls once. Below the tower, in the gate village, someone gasps for breath. Then another. The amber drains from Kas's face. He closes his eyes, his face no older than it was."
+        "ko": "「고맙습니다. 아버지께… 아니, 됐습니다. [slow]말 안 해도 아실 겁니다.[/slow]」 빛줄기가 끊어집니다. 하늘이 손가락 한 마디만큼 내려앉고, 멀리서 [gold]종이 한 번 웁니다.[/gold] 탑 아래 관문 마을에서 누군가 막혔던 숨을 몰아쉽니다. 이어서 또 한 사람이 숨을 쉽니다. 카스의 얼굴에서 호박빛이 빠져나갑니다. 그는 15년 전의 젊은 얼굴 그대로 눈을 감습니다.",
+        "en": "\"Thank you. Please tell my father — no, never mind. [slow]He'll know.[/slow]\" The beam snaps. The sky drops by a finger's width, and far away [gold]a bell tolls once.[/gold] Down in the gate village, below the tower, someone gasps for breath. Then someone else does. The amber drains out of Kas's face. He closes his eyes, and he looks as young as he did fifteen years ago."
       },
       "effects": [
         {
@@ -110,8 +110,8 @@
     {
       "id": "kept",
       "text": {
-        "ko": "「예. 그럼 계속 붙들고 있겠습니다. 제 근무니까요.」 굳은 어깨를 펴 보려 한다. 「다만 알아 두십시오. 끊으면 해가 빨리 집니다. 왕이 기다리는 게 그겁니다. 끊으실 땐 그걸 알고 끊으십시오.」",
-        "en": "\"Understood. Then I'll keep holding. It's my watch.\" He tries to square his stiffened shoulders. \"But please know this: cut, and the sun sets sooner. That is what the King is waiting for. If you do cut it, cut it knowing that.\""
+        "ko": "「예. 그럼 계속 붙들고 있겠습니다. 제 근무니까요.」 카스가 굳은 어깨를 펴 보려 하지만 잘 되지 않습니다. 「다만 알아 두십시오. 끊으면 [b]해가 빨리 집니다.[/b] 왕이 기다리는 게 그겁니다. 끊으실 땐 그걸 알고 끊으십시오.」",
+        "en": "\"Understood. Then I'll keep holding. It's my watch.\" Kas tries to square his stiffened shoulders, without much luck. \"But please know this: cut, and [b]the sun sets sooner.[/b] That is what the King is waiting for. If you do cut it, cut it knowing that.\""
       },
       "effects": [
         {

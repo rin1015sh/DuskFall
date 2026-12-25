@@ -102,6 +102,11 @@
 - **표기는 하나**: 노드 글은 `서술 「말」 서술`(영어는 `Narration. "Speech."`). 선택지는 그대로 내뱉는 말이라 「」 없이, 행동은 `(괄호)`로. `*서술*`은 쓰지 않는다. `scenes/ui/talk_text.gd`가 서술을 흐린 색, 말을 밝은 색으로 나눠 칠한다.
 - 기술 이름(`[설득]`)은 데이터에 적지 않는다 — 화면이 `skill`을 보고 붙인다. 숨은 판정으로 알아챈 덕에 열린 선택지는 `Dialogue.options`가 `noticed`를 달아 주고 화면이 `[통찰]`처럼 앞에 붙인다. 남의 이름 꼬리표(`[토르방]`)는 그 동료가 나선다는 뜻으로만 쓴다.
 - 대화가 전투나 상점으로 이어져도 도착한 노드의 글을 먼저 보여 주고, 창을 닫을 때 전투·상점을 연다(`Dialogue.choose`의 `entered`).
-- **나레이터 상자** `scenes/ui/narration_box.gd`: 조사·자물쇠·함정·레버의 결과처럼 읽어야 하는 글을 아래 가운데에 띄운다. 글 길이만큼 머물고, 누르면 다음. 게임은 멈추지 않고 대화창이 떠 있으면 기다린다. 부르는 길은 `EventBus.on_narrate(text, title)` 또는 `hud.narration.tell`.
+- **나레이터 상자** `scenes/ui/narration_box.gd`: 조사·자물쇠·함정·레버의 결과를 아래 가운데에 한 문장씩. 누를 때까지 머문다. 게임은 멈추지 않고 대화창이 떠 있으면 기다린다. 부르는 길은 `EventBus.on_narrate(text, title)` 또는 `hud.narration.tell`.
+- **한 문장씩 넘기기** `scenes/battle/dialog_pages.gd`(대화) — 글은 `TalkText.pages`가 문장마다, 서술과 말이 바뀔 때마다 쪽으로 가른다. `이름: 「말」`의 이름은 글에서 빠져 쪽 위 이름표·초상이 된다. 조사 글의 ` / `도 쪽을 가른다.
+  누르기·Space·Enter·→ = 쓰는 중이면 마저 쓰고, 다 썼으면 다음 쪽. ← = 앞 문장, [건너뛰기] = 선택지로, 숫자키 1~9 = 선택. 선택지는 마지막 쪽에서만 나오고 잠깐(GUARD) 누름을 안 받는다. 이미 읽은 글로 돌아오면 바로 선택지. 컷신 자막(scene_cutscene)·에필로그도 같은 방식.
+- **타자** `scenes/ui/type_label.gd`: `play(쪽, 말하는 이)`·`finish()`. 서술은 송명체, 말은 본문 글꼴. 문장부호에서 쉰다. 글자 소리는 `scenes/audio/talk_voice.gd`(코드로 만든 소리 — 말하는 이마다 높이가 다름).
+- **글자의 연기** `scenes/ui/talk_fx.gd`(RichTextEffect): 표식 `[shout] [shake] [tremble] [whisper] [slow] [drop] [fade] [wave] [red] [gold] [b]`. 쓰는 법은 지침 0.2-1, 새 표식은 `TalkText.TAGS` + `tools/story/revise.py` TAGS. 화면이 아닌 곳(기록)은 `TalkText.plain`.
+- 설정: 글자 속도(0이면 한꺼번에)·글자 소리·화면·글자 흔들림(0이면 안 떨림). 캡처 `--dialogue=<물체·사람 이름> --page=<n>`.
 - 장치 글 `scenes/ui/device_text.gd`: 레버·자물쇠·함정의 성공·실패 글. 새 장치의 판정 글은 여기에 더한다.
 

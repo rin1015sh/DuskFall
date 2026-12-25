@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "타울이 도낏자루로 바닥에 금을 긋는다. 「여기까지. 이 금을 넘는 건 등불이든 사람이든 내가 맡는다.」", "en": "Taul draws a line on the stone with the haft of the axe. \"This far. Whatever crosses it, lamp or man, is mine.\""}, "options": [{"text": {"ko": "(금 안쪽으로 물러선다)", "en": "(Step back behind the line)"}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "타울이 도낏자루로 바닥을 드르륵 긁어 금을 하나 긋습니다. 「[drop]여기까지.[/drop] 이 금을 넘는 건 등불이든 사람이든 내가 맡는다.」", "en": "Taul drags the haft of the axe across the stone with a long scrape, and leaves a line there. \"[drop]This far.[/drop] Whatever crosses it, lamp or man, is mine.\""}, "options": [{"text": {"ko": "(금 안쪽으로 물러선다)", "en": "(Step back behind the line)"}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

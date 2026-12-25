@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "책상 위, 흰 끈으로 묶은 편지 다섯 통. 맨 위 글씨가 낯익다. 오렐 수사의 글씨다.",
-    "en": "On the desk, five letters tied with white string. The hand on the top one is familiar. It's Brother Orel's."
+    "ko": "책상 위에 편지 다섯 통이 흰 끈으로 묶여 있습니다. 맨 위 편지의 글씨가 낯익습니다. 당신이 아는 [b]오렐 수사[/b]의 글씨입니다.",
+    "en": "Five letters lie on the desk, tied together with white string. You know the hand on the top one. It's [b]Brother Orel's[/b]."
    },
    "options": [
     {
@@ -59,16 +59,16 @@
   {
    "id": "seen",
    "text": {
-    "ko": "끈이 책상을 스친다. 원장은 등을 돌린 채다. 「그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. 나중에요.」",
-    "en": "The string brushes the desk. The Abbess keeps her back turned. \"He has a lovely hand, that boy, hasn't he? I'll show you later. Later.\""
+    "ko": "당신이 빼낸 끈이 책상을 스치며 작은 소리를 냅니다. 원장은 여전히 등을 돌리고 있는데, 아무래도 다 알고 있는 것 같습니다. 원장: 「그 아이 글씨가 참 예쁘지요? 나중에 보여 드릴게요. [slow]나중에요.[/slow]」",
+    "en": "The string brushes the desk as you pull, and makes a small sound. The Abbess still has her back to you, but you have the feeling she knows exactly what you're doing. Abbess: \"He has a lovely hand, that boy, hasn't he? I'll show you later. [slow]Later.[/slow]\""
    },
    "end": true
   },
   {
    "id": "read",
    "text": {
-    "ko": "「원장님께. 반쪽 해를 지닌 분들은 오늘 양초 셋과 마른 빵을 사셨습니다. 한 분은 잠을 못 주무십니다. 서쪽으로 가신답니다. 친절한 분들입니다. 꼭 쉬게 해 드렸으면 합니다.」 다섯 통이 다 이렇다. 산 물건, 한 말, 가는 길. 그리고 매번 마지막에, 친절한 분들입니다.",
-    "en": "\"To the Abbess. The bearers of the half-sun bought three candles and some dry bread today. One of them isn't sleeping. They say they're headed west. They are kind people. I do hope we can bring them rest.\" All five are like this. Things bought, things said, the road ahead. And each time, at the end: they are kind people."
+    "ko": "「원장님께. 반쪽 해를 지닌 분들은 오늘 양초 셋과 마른 빵을 사셨습니다. 한 분은 잠을 못 주무십니다. 서쪽으로 가신답니다. 친절한 분들입니다. 꼭 [b]쉬게 해[/b] 드렸으면 합니다.」 당신들 이야기입니다. 다섯 통에 모두 당신들이 산 물건과 한 말, 가는 길이 적혀 있습니다. 그리고 끝에는 매번 '친절한 분들입니다'라고 되어 있습니다.",
+    "en": "\"To the Abbess. The bearers of the half-sun bought three candles and some dry bread today. One of them isn't sleeping. They say they're headed west. They are kind people. I do hope we can [b]bring them rest[/b].\" This is about you. All five letters are the same: what you bought, what you said, which road you're taking. And every one of them ends with 'they are kind people'."
    },
    "effects": [
     {
@@ -109,8 +109,8 @@
   {
    "id": "swapped",
    "text": {
-    "ko": "다섯 통을 옆에 펴 놓고 한 획씩 옮긴다. 마지막은 똑같이, 친절한 분들입니다. 획이 조금 떨렸는데, 오렐의 글씨도 거기서 떨린다.",
-    "en": "You lay the five out alongside and copy stroke by stroke. The ending is the same: they are kind people. The pen shakes a little there, but then so did Orel's."
+    "ko": "당신은 다섯 통을 옆에 펴 놓고 한 획씩 따라 씁니다. 마지막 줄도 똑같이 '친절한 분들입니다'로 맺습니다. 거기서 획이 조금 떨렸지만 괜찮을 겁니다. 오렐의 글씨도 꼭 그 자리에서 떨리니까요.",
+    "en": "You spread the five out beside you and copy stroke by stroke. You give it the same last line, 'they are kind people'. The pen shakes a little there, but that should be all right. Orel's shakes in exactly the same place."
    },
    "effects": [
     {
@@ -127,16 +127,16 @@
   {
    "id": "blot",
    "text": {
-    "ko": "잉크가 번진다. '친절한'의 획이 뭉개졌다. 여섯 번째 편지는 불쏘시개가 되고, 다섯 통은 도로 묶인다.",
-    "en": "The ink runs, and 'kind' is a smear. The sixth letter becomes kindling. The five are tied up again."
+    "ko": "잉크가 번져서 '친절한'이라는 글자가 뭉개집니다. 이래서는 누구도 속지 않을 겁니다. 당신은 여섯 번째 편지를 불쏘시개로 쓰고, 다섯 통은 도로 묶어 둡니다.",
+    "en": "The ink runs, and the word 'kind' turns into a smear. This won't fool anybody. You feed the sixth letter to the fire and tie the other five up again."
    },
    "end": true
   },
   {
    "id": "taken",
    "text": {
-    "ko": "편지 다섯 통이 품으로 들어간다. 다 합쳐도 마른 빵 한 쪽보다 얇다.",
-    "en": "The five letters go inside your coat. All together, they're thinner than a slice of dry bread."
+    "ko": "당신은 편지 다섯 통을 품에 넣습니다. 다 합쳐도 마른 빵 한 쪽보다 얇습니다.",
+    "en": "You tuck the five letters inside your coat. All together, they're thinner than a slice of dry bread."
    },
    "effects": [
     {
@@ -149,16 +149,16 @@
   {
    "id": "leave_read",
    "text": {
-    "ko": "끈을 똑같이 묶는다. 두 번 돌리고 한 번 매듭.",
-    "en": "You tie the string just as it was. Twice round, one knot."
+    "ko": "당신은 끈을 원래대로 묶어 놓습니다. 두 번 돌리고 매듭을 한 번 지으니, 손댄 티가 나지 않습니다.",
+    "en": "You tie the string just as you found it, twice round and one knot. Nobody would know it had been touched."
    },
    "end": true
   },
   {
    "id": "leave",
    "text": {
-    "ko": "끈은 단단히 묶여 있다.",
-    "en": "The string is tied tight."
+    "ko": "당신은 편지 묶음을 그대로 둡니다. 끈은 여전히 단단히 묶여 있습니다.",
+    "en": "You leave the bundle as it is, with the string still tied tight."
    },
    "end": true
   }

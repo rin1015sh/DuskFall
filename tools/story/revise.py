@@ -7,6 +7,8 @@
   python3 tools/story/revise.py 고침.json …                           # 써 넣기(줄 모양은 그대로)
 
 고침 파일: {"<대화 id>": {"<주소>": ["한국어", "English"], …}, "quests": {"<퀘스트 id>/<주소>": [...]}}
+ 그 밖의 파일: {"data/cutscenes/x.json": {"steps/0/text": ["한국어", "English"]}} — 키가 data/로 시작하면 주소는 JSON 경로
+ 고른 말에만 하는 대답: greet#1! = 판정 실패 때(fail_reply), greet#1> = 성공·goto 때(reply). 없으면 새로 끼운다(도착 노드의 글 대신 보이고 효과·선택지는 그대로)
  대화 주소: speaker · greet(노드 글) · greet#2(셋째 선택지) · greet@0(첫 숨은 판정 줄) · greet~0(조건 있는 첫마디 says) · after*0(대화 뒤 한마디)
  퀘스트 주소: name · desc · steps#<단계 id>
 """
@@ -14,6 +16,9 @@ import glob, json, os, re, sys
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 _dec = json.JSONDecoder()
+TAGS = ("b", "red", "gold", "shout", "shake", "tremble", "whisper", "slow", "wave", "drop", "fade")  # scenes/ui/talk_text.gd TAGS와 같게
+TAG = re.compile(r"\[(/?)([a-z]+)\]")
+NAMED = re.compile(r"(?:^|(?<=[.?!…」]) ?)([^.?!…「」:]{1,24}): ?(?=「)")
 
 
 def spans(text):
@@ -59,6 +64,9 @@ def dialogue_addresses(d):
         p = ("nodes", i)
         if "text" in n: out[n["id"]] = p + ("text",)
         for j, _ in enumerate(n.get("options", [])): out["%s#%d" % (n["id"], j)] = p + ("options", j, "text")
+        for j, o in enumerate(n.get("options", [])):
+            for mark, k in ((">", "reply"), ("!", "fail_reply")):
+                if k in o: out["%s#%d%s" % (n["id"], j, mark)] = p + ("options", j, k)
         for j, _ in enumerate(n.get("auto", [])): out["%s@%d" % (n["id"], j)] = p + ("auto", j, "line")
         for j, _ in enumerate(n.get("says", [])): out["%s~%d" % (n["id"], j)] = p + ("says", j, "text")
     for j, _ in enumerate(d.get("after", [])): out["after*%d" % j] = ("after", j, "text")
@@ -75,6 +83,52 @@ def quest_addresses(d):
     return out
 
 
+REPLY = {">": "reply", "!": "fail_reply"}
+
+
+def can_reply(d, addr, a):
+    """대답을 새로 달 수 있는 선택지인가(!는 판정이 있어야, >는 갈 곳이 있어야)"""
+    if a[-1:] not in REPLY or a[:-1] not in addr or "#" not in a: return False
+    o = at(d, addr[a[:-1]][:-1])
+    return "check" in o if a[-1] == "!" else bool(o.get("goto") or o.get("success"))
+
+
+def plain(t):
+    return TAG.sub(lambda m: "" if m[2] in TAGS else m[0], t)
+
+
+def sentences(ko):
+    """화면이 자르는 쪽과 같게: (말인가, 문장)"""
+    out = []
+    for part in re.findall(r"「[^」]*」|[^「]+", NAMED.sub(" ", plain(ko))):
+        said = part[0] == "「"
+        for x in re.split(r"(?<=[.?!]) | / ", part.strip("「」 ")):
+            if not x.strip(): continue
+            if out and out[-1][0] == said and len(out[-1][1]) <= 6: out[-1] = (said, out[-1][1] + " " + x.strip())
+            else: out.append((said, x.strip()))
+    return out
+
+
+def narration_lint(ko):
+    """나레이터는 '당신'에게 들려주는 합쇼체(지침 0.2)"""
+    for said, x in sentences(ko):
+        if said: continue
+        x = re.sub(r"'[^']*'", "", x)
+        for y in re.split(r"(?<=[.?!…])\s*", x):
+            if re.search(r"다[.…]*$", y.strip()) and not re.search(r"니다[.…]*$", y.strip()): return ["서술 해라체 — " + y.strip()[-24:]]
+    return []
+
+
+def tag_lint(t):
+    open_ = []
+    for m in re.finditer(r"\[([^\]]*)\]", t):
+        k = m[1]
+        if k.lstrip("/") not in TAGS: return ["모르는 표식 [%s]" % k]
+        if not k.startswith("/"): open_.append(k)
+        elif not open_ or open_.pop() != k[1:]: return ["표식 짝 [%s]" % k]
+    return ["안 닫힌 표식 " + open_[0]] if open_ else []
+
+
 def at(d, path):
     for k in path:
         d = d[k]
@@ -89,6 +143,9 @@ def rewrite(p, changes, addr):
     """changes: 주소 → [ko, en]. 바뀐 개수"""
     text = open(p, encoding="utf-8").read(); d = json.loads(text); sp = spans(text); cuts = []
     for a, (ko, en) in changes.items():
+        if a not in addr:  # 새 대답: 그 선택지의 "text" 앞에 끼운다
+            opt = addr[a[:-1]][:-1]; x = text.rindex('"text"', 0, sp[opt + ("text", "ko")][0])
+            cuts.append((x, x, '"%s": %s, ' % (REPLY[a[-1]], json.dumps({"ko": ko, "en": en}, ensure_ascii=False)))); continue
         path = addr[a]
         for lang, new in (("ko", ko), ("en", en)):
             if at(d, path)[lang] != new:
@@ -129,12 +186,16 @@ def lint(a, ko, en):
     if not ko.strip() or not en.strip(): bad.append("빈 글")
     if ko.count("「") != ko.count("」"): bad.append("「」 짝")
     if en.count('"') % 2: bad.append('영어 " 짝')
+    opt = "#" in a and a[-1] not in REPLY
+    if not opt: bad += tag_lint(ko) + tag_lint(en)  # 선택지의 [티스]는 화자 꼬리표
+    if (opt or "*" in a or a == "speaker") and TAG.search(ko + en): bad.append("연출 표식은 노드 글에만(선택지·머리 위 말에는 안 보인다)")
     if re.match(r"^[\[(](설득|통찰|기만|위협|종교|의학|역사|비전|자연|지각|조사|생존|운동|곡예|손재주|은신|공연|동물 조련)[\])]", ko): bad.append("기술 이름은 화면이 붙인다")
-    if "#" in a:
+    if "#" in a and a[-1] not in REPLY:
         if "「" in ko: bad.append("선택지에는 「」를 쓰지 않는다(행동만 괄호)")
         if re.search(r"(거요|이오|하오|겠소|했소|았소|었소|있소|없소|시오)[.?!…]*$", ko) and not re.search(r"십시오[.?!…]*$", ko): bad.append("주인공 하오체")
     elif "*" not in a and "/" not in a and a != "speaker":
         if "(" in ko: bad.append("노드 글의 서술은 괄호 없이 쓴다")
+        bad += narration_lint(ko)
     if re.search(r"— 또는|또는 그의 손에|자막 —", ko): bad.append("작가 메모")
     return bad
 
@@ -164,13 +225,23 @@ def main():
                 errs += ["퀘스트 주소 없음 " + a for a in left]
                 errs += ["%s: %s" % (a, b) for a, v in ch.items() for b in lint(a, *v)]
                 continue
+            if did.startswith("data/"):
+                d = json.load(open(did)); ad = {}
+                for a in ch:
+                    path = tuple(int(k) if k.isdigit() else k for k in a.split("/"))
+                    try: at(d, path)["ko"]; ad[a] = path
+                    except (KeyError, IndexError, TypeError): errs.append("%s %s 주소 없음" % (did, a))
+                errs += ["%s %s: %s" % (did, a, b) for a, v in ch.items() for b in tag_lint(v[0]) + tag_lint(v[1])]
+                writes[did], k = rewrite(did, {a: v for a, v in ch.items() if a in ad}, ad); n += k
+                continue
             p = "data/dialogues/%s.json" % did
             if not os.path.exists(p):
                 errs.append("대화 없음 " + did); continue
-            ad = dialogue_addresses(json.load(open(p)))
-            errs += ["%s/%s 주소 없음" % (did, a) for a in ch if a not in ad]
+            d = json.load(open(p)); ad = dialogue_addresses(d)
+            new = {a for a in ch if a not in ad and can_reply(d, ad, a)}
+            errs += ["%s/%s 주소 없음" % (did, a) for a in ch if a not in ad and a not in new]
             errs += ["%s/%s: %s" % (did, a, b) for a, v in ch.items() for b in lint(a, *v)]
-            writes[p], k = rewrite(p, {a: v for a, v in ch.items() if a in ad}, ad); n += k
+            writes[p], k = rewrite(p, {a: v for a, v in ch.items() if a in ad or a in new}, ad); n += k
     for e in errs: print("!", e)
     if errs: raise SystemExit("고칠 것 %d개 — 아무것도 쓰지 않았다" % len(errs))
     if not dry:

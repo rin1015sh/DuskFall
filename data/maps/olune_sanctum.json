@@ -309,11 +309,11 @@
        "name": {"ko": "저녁 기도 기록", "en": "The Vespers Book"},
        "success": {
         "text": {
-         "ko": "하루에 한 줄씩, 날마다 같은 말로 끝난다. 「하루 닫음.」 마지막 쪽은 줄이 반만 차 있다. 「해 질 녘. 종을 칠 차례는 세」 거기서 멈췄다. 앞쪽 여백에는 아이 글씨로 「오늘 종 브루나가 닦음」이 여러 번 적혀 있다.",
-         "en": "One line a day, each ending with the same words: \"The day is closed.\" On the last page the line is half filled. \"Dusk. The bell falls to Ser\", and there it stops. In the earlier margins, in a child's hand, over and over: \"Bells polished today by Bruna.\""
+         "ko": "하루에 한 줄씩 적은 기록이 모두 '하루 닫음'으로 끝나는데, 마지막 줄만 쓰다가 끊겼습니다. 「해 질 녘. 종을 칠 [fade]차례는 세[/fade]」 앞쪽 여백에는 아이 글씨로 같은 말이 여러 번 적혀 있습니다. 「오늘 종 브루나가 닦음」",
+         "en": "There's one line for each day, and they all end with 'The day is closed', except the last, which breaks off. \"Dusk. The bell [fade]falls to Ser[/fade]\" In the margins of the earlier pages, a child has written the same thing over and over. \"Bells polished today by Bruna.\""
         }
        },
-       "fail": {"text": {"ko": "날마다 「하루 닫음」으로 끝나는 기록. 마지막 줄만 끝나지 않았다.", "en": "A record that ends every day with \"The day is closed.\" Only the last line is unfinished."}}
+       "fail": {"text": {"ko": "날마다 '하루 닫음'으로 끝나는 기록입니다. 그런데 마지막 줄만 끝을 맺지 못했습니다.", "en": "It's a record in which every day ends with 'The day is closed.' Only the last line was never finished."}}
       }
      ],
      "figures": [
@@ -445,11 +445,11 @@
       "name": {"ko": "빈 석관", "en": "Empty Sarcophagi"},
       "success": {
        "text": {
-        "ko": "뚜껑이 모두 안에서 밀려 있다. 억지로 연 자국은 없다. 바닥 먼지에 맨발 자국이 줄을 지어 계단으로 이어진다. 뛰지도 헤매지도 않았다. 늘 가던 시간에 늘 가던 곳으로 간 발걸음이다.",
-        "en": "Every lid has been pushed aside from within, none of them forced. Bare footprints cross the dust in a line toward the stair. No one ran, no one wandered. They went where they always went, at the hour they always did."
+        "ko": "석관 뚜껑이 모두 안에서 밀려 있습니다. 먼지 위의 맨발 자국은 줄을 지어 계단으로 이어지는데, 뛰거나 헤맨 흔적이 없습니다. 늘 가던 시간에 늘 가던 곳으로 간 모양입니다.",
+        "en": "Every coffin lid has been pushed aside from within. Bare footprints cross the dust in a line toward the stair, and nobody ran or wandered. They seem to have gone where they always went, at the hour they always did."
        }
       },
-      "fail": {"text": {"ko": "석관이 모두 비었다. 깨진 뚜껑은 하나도 없다. 도둑이 든 것치고는 너무 얌전하다.", "en": "All the coffins are empty, and not one lid is broken. For grave robbers, they were very tidy."}}
+      "fail": {"text": {"ko": "석관이 모두 비었는데 깨진 뚜껑은 하나도 없습니다. 도둑이 들었다기에는 너무 얌전합니다.", "en": "All the coffins are empty, and yet not one lid is broken. If it was grave robbers, they were very tidy about it."}}
      }
     ],
     "mood": {"exposure": 0.8, "tint": [0.84, 0.98, 1.12], "shadow": [0.62, 0.8, 1.08]}
@@ -508,11 +508,11 @@
        "name": {"ko": "닦는 아이들의 벽", "en": "The Polishers' Wall"},
        "success": {
         "text": {
-         "ko": "종을 닦은 아이들이 벽에 이름을 새겨 놓았다. 수십 개다. 가장 낮은 곳에 삐뚤빼뚤하게 「브루나」. 그보다 한 뼘 위, 반듯하고 오래된 글씨로 「세레이」.",
-         "en": "The children who polished the bells carved their names here, dozens of them. At the very bottom, crooked: \"Bruna.\" A hand's breadth above it, neat and much older: \"Serei.\""
+         "ko": "종을 닦던 아이들이 벽에 제 이름을 수십 개나 새겨 놓았습니다. 가장 낮은 곳에 삐뚤빼뚤한 글씨로 '브루나'가 있습니다. 그보다 한 뼘 위에는 반듯하고 훨씬 오래된 글씨로 '세레이'가 있습니다.",
+         "en": "The children who polished the bells carved their names here, dozens of them. At the very bottom, in crooked letters, is 'Bruna'. A hand's breadth above it, neat and much older, is 'Serei'."
         }
        },
-       "fail": {"text": {"ko": "벽에 작은 이름들이 빼곡하다. 낮은 데일수록 글씨가 삐뚤다. 아는 이름이 있을 것 같은데 빛이 모자란다.", "en": "The wall is thick with small carved names, and the lower they are the more they wander. There might be one you know, if there were light enough."}}
+       "fail": {"text": {"ko": "벽에 작은 이름들이 빼곡한데, 낮은 데일수록 글씨가 삐뚤빼뚤합니다. 아는 이름이 있을 것도 같은데 빛이 모자랍니다.", "en": "The wall is crowded with small carved names, and the lower they are, the more crooked they get. There might be one you know, but there isn't enough light."}}
       }
      ]
     },
@@ -595,11 +595,11 @@
        "name": {"ko": "종지기의 수첩", "en": "The Ringer's Notebook"},
        "success": {
         "text": {
-         "ko": "「종이 안 울린 지 사흘. 줄을 당기면 기울기만 한다.」 「스무날. 정원 쪽이 시끄럽다.」 「헤아릴 수 없음. 나라도 쳐야겠다. 줄이 안 되면 손으로, 손이 안 되면 종추로.」 뒤는 없다. 마지막 글씨는 힘을 너무 줘서 종이가 찢어졌다.",
-         "en": "\"Three days since the bells last rang. Pull the rope and they only tilt.\" \"Twenty days. It is noisy out in the garden.\" \"Lost count. Someone has to ring them. If the rope won't do it, my hands. If my hands won't, the clapper.\" Nothing after that. The last words were pressed so hard they tore the page."
+         "ko": "종지기의 수첩에는 종이 울리지 않는 날들이 적혀 있습니다. 「종이 안 울린 지 사흘. 줄을 당기면 기울기만 한다.」 「스무날. 정원 쪽이 시끄럽다.」 「헤아릴 수 없음. 나라도 쳐야겠다. 줄이 안 되면 손으로, [shake]손이 안 되면 종추로.[/shake]」 뒤에는 아무것도 없습니다. 마지막 글씨는 어찌나 힘을 주었는지 종이가 찢어졌습니다.",
+         "en": "The bell-ringer kept a notebook of the days the bells wouldn't ring. \"Three days since the bells last rang. Pull the rope and they only tilt.\" \"Twenty days. It is noisy out in the garden.\" \"Lost count. Someone has to ring them. If the rope won't do it, my hands. [shake]If my hands won't, the clapper.[/shake]\" There's nothing after that. The last words were pressed so hard that they tore the page."
         }
        },
-       "fail": {"text": {"ko": "종이 울리지 않는다는 말만 되풀이된다. 뒤로 갈수록 글씨가 거칠다.", "en": "It says only, again and again, that the bells won't ring. The hand grows rougher toward the end."}}
+       "fail": {"text": {"ko": "수첩에는 종이 울리지 않는다는 말만 되풀이됩니다. 뒤로 갈수록 글씨가 거칠어지는 것이, 어지간히 속이 탔던 모양입니다.", "en": "The notebook says the same thing again and again: the bells won't ring. The writing grows rougher toward the end. Whoever it was must have been beside themselves."}}
       }
      ]
     },
@@ -763,11 +763,11 @@
       "name": {"ko": "젖은 이름표들", "en": "The Wet Name Tags"},
       "success": {
        "text": {
-        "ko": "제단에 나무 이름표가 쌓여 있다. 해가 멎던 날 장례를 치르려던 이들이다. 물에 불어 글씨는 번졌는데 한 장만 말라 있다. 이름 자리가 비어 있고 뒤에 이렇게 적혔다. 「여신님 것. 끝나시면 쓸 것.」",
-        "en": "Wooden name tags are heaped on the altar, for those who were to be buried the day the sun stopped. The ink has run on all but one, which is dry. The place for a name is blank. On the back: \"For the goddess. To be written when she ends.\""
+        "ko": "해가 멎던 날 장례를 치르려던 이들의 나무 이름표가 제단에 쌓여 있습니다. 다 물에 불어 번졌는데 한 장만 말라 있습니다. 이름 자리는 비었고, 뒤에 이렇게 적혀 있습니다. 「[gold]여신님 것.[/gold] 끝나시면 쓸 것.」",
+        "en": "Wooden name tags are heaped on the altar, for the people who were to be buried the day the sun stopped. The ink has run on all of them but one, which is dry. The place for a name is blank, and there's writing on the back. \"[gold]For the goddess.[/gold] To be written when she ends.\""
        }
       },
-      "fail": {"text": {"ko": "제단에 나무 이름표가 쌓여 있다. 글씨가 번져 이름이 되지 못한다. 손에 닿은 것 하나가 다른 것과 느낌이 달랐다.", "en": "Wooden name tags are heaped on the altar, their ink run past reading. One of them felt different from the others in the hand."}}
+      "fail": {"text": {"ko": "제단에 나무 이름표가 쌓여 있는데, 글씨가 번져 읽을 수 없습니다. 그런데 방금 손에 닿은 하나가 다른 것과 느낌이 달랐습니다.", "en": "Wooden name tags are heaped on the altar, their ink run past reading. But one that you touched just now felt different from the others."}}
      }
     ]
    }
@@ -798,7 +798,7 @@
    "kind": "ladder",
    "name": {"ko": "바닥 뚜껑을 열고 내려가기", "en": "Down through the floor hatch"},
    "name_b": {"ko": "사다리로 종탑에 오르기", "en": "Up the ladder to the bell tower"},
-   "bar": {"flag": "os_tower_hatch", "end": "a", "text": {"ko": "뚜껑 아래에 빗장이 걸려 있다. 틈으로 물 냄새가 올라온다.", "en": "The hatch is bolted from below. A smell of standing water rises through the gap."}}
+   "bar": {"flag": "os_tower_hatch", "end": "a", "text": {"ko": "뚜껑 아래쪽에 빗장이 걸려 있습니다. 틈으로 고인 물 냄새가 올라옵니다.", "en": "The hatch is bolted from below. You can smell standing water through the gap."}}
   }
  ],
  "zones": [
@@ -972,7 +972,7 @@
     "check": {"ability": "str", "skill": "athletics", "dc": 14},
     "art_off": "great_bell.leaning",
     "art_on": "great_bell.upright",
-    "links": [{"vanish": "amber_wraith", "note": {"ko": "종소리에 누웠다", "en": "lay down at the sound of the bell"}}, {"flag": "os_bell_w", "do": "on"}]
+    "links": [{"vanish": "amber_wraith", "note": {"ko": "종소리에 누웠습니다", "en": "lay down at the sound of the bell"}}, {"flag": "os_bell_w", "do": "on"}]
    }
   },
   {
@@ -990,7 +990,7 @@
     "check": {"ability": "str", "skill": "athletics", "dc": 14},
     "art_off": "great_bell.leaning",
     "art_on": "great_bell.upright",
-    "links": [{"vanish": "amber_wraith", "note": {"ko": "종소리에 누웠다", "en": "lay down at the sound of the bell"}}, {"flag": "os_bell_n", "do": "on"}]
+    "links": [{"vanish": "amber_wraith", "note": {"ko": "종소리에 누웠습니다", "en": "lay down at the sound of the bell"}}, {"flag": "os_bell_n", "do": "on"}]
    }
   },
   {
@@ -1008,7 +1008,7 @@
     "check": {"ability": "str", "skill": "athletics", "dc": 14},
     "art_off": "great_bell.leaning",
     "art_on": "great_bell.upright",
-    "links": [{"vanish": "amber_wraith", "note": {"ko": "종소리에 누웠다", "en": "lay down at the sound of the bell"}}, {"flag": "os_bell_e", "do": "on"}]
+    "links": [{"vanish": "amber_wraith", "note": {"ko": "종소리에 누웠습니다", "en": "lay down at the sound of the bell"}}, {"flag": "os_bell_e", "do": "on"}]
    }
   }
  ],
@@ -1022,11 +1022,11 @@
    "name": {"ko": "빈 무덤들", "en": "Empty Graves"},
    "success": {
     "text": {
-     "ko": "정원의 무덤이 모두 열려 있다. 흙은 바깥쪽으로 밀려났다. 누가 판 것이 아니라 안에서 걸어 나온 것이다. 발자국은 전부 북쪽, 회랑을 향한다.",
-     "en": "Every grave in the garden stands open, the earth pushed outward. No one dug these. They walked out. Every set of footprints leads north, to the cloister."
+     "ko": "정원의 무덤이 모두 열려 있는데, 흙이 바깥쪽으로 밀려나 있습니다. 누가 판 것이 아니라 [b]안에서 걸어 나온[/b] 겁니다. 발자국은 전부 북쪽 회랑으로 갑니다.",
+     "en": "Every grave in the garden stands open, and the earth has been pushed outward. Nobody dug these up. The dead [b]walked out[/b]. All the footprints lead north, to the cloister."
     }
    },
-   "fail": {"text": {"ko": "무덤마다 비어 있다. 둔덕이 삽으로 판 모양과 다르다. 바닥이 어지러워 그다음은 읽히지 않는다.", "en": "Every grave is empty. The mounds aren't the shape a spade leaves. The ground is too churned to tell you what came next."}}
+   "fail": {"text": {"ko": "무덤이 하나같이 비었습니다. 둔덕 모양이 삽으로 판 것과는 다른데, 바닥이 어지러워 그다음은 알아볼 수가 없습니다.", "en": "Every last grave is empty. The mounds aren't the shape a spade leaves, but the ground is too churned up to tell you any more."}}
   },
   {
    "id": "fallen_bell",
@@ -1037,11 +1037,11 @@
    "name": {"ko": "떨어진 종", "en": "A Fallen Bell"},
    "success": {
     "text": {
-     "ko": "종루의 종 일곱 가운데 셋이 안뜰로 떨어졌다. 배에는 지평선에 반쯤 걸린 해, 입술에는 「하루 닫음」이라고 새겨져 있다. 금은 가지 않았다. 바로 세우기만 하면 울릴 것이다. 저 사제들이 평생 하루를 끝내던 소리다.",
-     "en": "Three of the belfry's seven bells fell into the court. A sun half-sunk on the horizon is cast into the waist, and around the lip: \"The day is closed.\" It isn't cracked. Set upright, it would ring. For these priests, that sound ended every day of their lives."
+     "ko": "종루의 종 일곱 가운데 셋이 안뜰로 떨어졌습니다. 종에는 지평선에 반쯤 걸린 해와 '하루 닫음'이라는 글이 새겨져 있습니다. 금이 가지 않아 바로 세우면 울릴 겁니다. 저 사제들이 평생 하루를 끝내던 소리입니다.",
+     "en": "Three of the belfry's seven bells have fallen into the court. A sun half-sunk on the horizon is cast into the side, and around the lip it says 'The day is closed.' It isn't cracked, so it would ring if you set it upright. For these priests, that sound ended every day of their lives."
     }
    },
-   "fail": {"text": {"ko": "종루에서 떨어진 큰 종이다. 기울어 있을 뿐 깨지지는 않았다.", "en": "A great bell fallen from the belfry. Tilted, not broken."}}
+   "fail": {"text": {"ko": "종루에서 떨어진 큰 종입니다. 기울어 있을 뿐, 어디 깨진 데는 없습니다.", "en": "It's a great bell that came down from the belfry. It has tipped over, but it isn't broken anywhere."}}
   },
   {
    "id": "still_water",
@@ -1052,11 +1052,11 @@
    "name": {"ko": "잠긴 무덤", "en": "The Drowned Graves"},
    "success": {
     "text": {
-     "ko": "물은 발목이 아니라 허리 깊이다. 비석 끝만 줄지어 나와 있고, 장례 등이 그 사이를 떠다닌다. 물은 고여 있는데 아주 작게, 규칙적으로 떨린다. 종이 울려야 할 시각마다. 종을 바로 세우면 이 물도 갈 곳을 찾을지 모른다.",
-     "en": "The water is waist-deep, not ankle-deep. Only the tips of the headstones show, and funeral lanterns drift between them. It doesn't flow, but it trembles, very faintly, at regular times: whenever a bell ought to ring. Set the bells upright and this water might remember where to go."
+     "ko": "물은 발목이 아니라 허리까지 옵니다. 비석 끝만 줄지어 나와 있고, 그 사이로 장례 등이 떠다닙니다. 고인 물인데도 종이 울려야 할 시각마다 아주 작게 떨립니다. 종을 바로 세우면 이 물도 갈 곳을 찾을지 모릅니다.",
+     "en": "The water comes up to your waist, not your ankles. Only the tips of the headstones show in their rows, with funeral lanterns drifting between them. It's standing water, but it trembles very faintly at every hour when a bell ought to ring. Set the bells upright, and it might remember where to go."
     }
    },
-   "fail": {"text": {"ko": "비석 끝만 물 위로 나와 있다. 등이 떠다니다 비석에 부딪힌다. 고인 물인데 수면이 이따금 저 혼자 떨린다.", "en": "Only the tips of the headstones clear the water. A lantern drifts into one and turns away. It's standing water, but now and then the surface shivers by itself."}}
+   "fail": {"text": {"ko": "물 위로 비석 끝만 나와 있고, 떠다니던 등이 거기에 부딪힙니다. 분명 고인 물인데 수면이 이따금 저 혼자 떨립니다.", "en": "Only the tips of the headstones clear the water, and a drifting lantern bumps against one. It's standing water, no doubt about it, but now and then the surface shivers all by itself."}}
   }
  ],
  "flags": [

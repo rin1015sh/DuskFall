@@ -25,8 +25,8 @@
    "zoom": 1.0,
    "sec": 3.0,
    "text": {
-    "ko": "평원은 내내 조용했다. 여기는 시끄럽다. 사람 사는 소리다.",
-    "en": "The plain was silent the whole way. Here it is loud. The sound of people living."
+    "ko": "평원은 오는 내내 조용했는데 여기는 시끄럽습니다. 사람 사는 소리가 납니다.",
+    "en": "The plain was silent the whole way here, but this place is loud. It's the sound of people living."
    },
    "fade": 0,
    "fade_sec": 1.2
@@ -39,8 +39,8 @@
    "zoom": 0.5,
    "sec": 3.8,
    "text": {
-    "ko": "기둥마다 모래등이 걸려 있다. 모래가 떨어지는 동안만 등이 켜진다.",
-    "en": "A sand-lamp hangs on every post. Each burns only while its sand is falling."
+    "ko": "기둥마다 모래등이 걸려 있습니다. 모래가 떨어지는 동안만 불이 들어오는 등입니다.",
+    "en": "There is a sand-lamp hanging on every post. Each one stays lit only while its sand is falling."
    }
   },
   {
@@ -51,8 +51,8 @@
    "zoom": 0.5,
    "sec": 3.2,
    "text": {
-    "ko": "등 꺼진 골목에서는 사람들이 물속처럼 걷는다.",
-    "en": "In the unlit alley, people walk as if through water."
+    "ko": "등이 꺼진 골목에서는 사람들이 물속을 걷듯 느리게 움직입니다.",
+    "en": "In the alley where the lamps have gone out, people move slowly, as if they were wading through water."
    }
   },
   {

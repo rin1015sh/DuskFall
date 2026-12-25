@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "사이라가 화살 깃을 고른다. 성한 것도 몇 개 버린다.",
-        "en": "Sayra sorts fletchings. She throws out a few good ones, too."
+        "ko": "사이라가 화살 깃을 고르고 있습니다. 그런데 당신이 보기에는 성한 깃도 몇 개 버리고 있습니다. 손만 움직이고 생각은 딴 데 가 있는 모양입니다.",
+        "en": "Sayra is sorting feathers for her arrows. You notice she's throwing out some perfectly good ones, too. Her hands are busy, but her mind seems to be somewhere else."
       },
       "options": [
         {
@@ -94,8 +94,8 @@
     {
       "id": "forgiven",
       "text": {
-        "ko": "「아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게…」 깃 하나를 빛에 비춰 본다. 「좋더라.」",
-        "en": "\"We did fletchings together this morning. Not one word. And it was...\" She holds a feather up to the light. \"Nice.\""
+        "ko": "「아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게… 좋더라.」 사이라가 깃 하나를 들어 빛에 비춰 봅니다. 이번 것은 버리지 않습니다.",
+        "en": "\"We did fletchings together this morning. Not one word. And it was... nice.\" Sayra holds a feather up to the light. She doesn't throw this one away."
       },
       "options": [
         {
@@ -142,8 +142,8 @@
     {
       "id": "exiled",
       "text": {
-        "ko": "「재망토가 집이었는데. 집에서 쫓겨난 거, 두 번째야. 첫 번째는 문이었고. 이번엔…」 말을 맺지 않는다. 깃만 고른다.",
-        "en": "\"The Ashcloaks were home. So that's twice now I've been shut out. First time it was a gate. This time...\" She doesn't finish. She goes on sorting."
+        "ko": "「재망토가 집이었는데. 집에서 쫓겨난 거, 두 번째야. 첫 번째는 문이었고. [fade]이번엔…[/fade]」 사이라는 말을 맺지 못하고 다시 깃을 고르기 시작합니다.",
+        "en": "\"The Ashcloaks were home. So that's twice now I've been shut out. First time it was a gate. [fade]This time...[/fade]\" She can't finish it. She goes back to sorting feathers."
       },
       "options": [
         {

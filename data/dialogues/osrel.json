@@ -24,12 +24,12 @@
     {
       "id": "greet",
       "text": {
-        "ko": "분필이 멎는다. 벽을 보던 엘프가 천천히 돌아선다. 손끝이 하얗다. 「…이세른? 계산이 틀렸어. 틀렸다고. 15년째 다시 하고 있는데, 답이 같아.」",
-        "en": "The chalk stops. The elf at the wall turns slowly. His fingertips are white. \"...Isern? The calculation's wrong. It's wrong. Fifteen years I've been redoing it, and the answer's the same.\""
+        "ko": "벽을 긁던 분필 소리가 멎습니다. 벽을 보고 있던 엘프가 천천히 돌아섭니다. 얼마나 썼는지 손끝이 온통 하얗습니다. 「…이세른? 계산이 틀렸어. [tremble]틀렸다고.[/tremble] 15년째 다시 하고 있는데, 답이 같아.」",
+        "en": "The scratching of the chalk stops. The elf who was facing the wall slowly turns around. He has been writing so long that his fingertips are white. \"...Isern? The calculation's wrong. [tremble]It's wrong.[/tremble] Fifteen years I've been redoing it, and the answer's the same.\""
       },
       "options": [
         {
-          "text": {
+          "fail_reply": {"ko": "「맞았다고? 처음부터? [tremble]그럼 그 답도 맞다는 거잖아.[/tremble] 아니야. 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야.」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」", "en": "\"Right? From the start? [tremble]Then the answer's right, too.[/tremble] No. You're not Isern. Isern would have said it was wrong.\" The numbers on the wall blaze up dusk-red. \"[shout]Don't erase it! I'm almost done![/shout]\""}, "text": {
             "ko": "그날 일곱 점을 잰 기록을 봤어요. 당신 셈은 처음부터 맞았어요.",
             "en": "I've seen the record of the seven points. Your sums were right from the start."
           },
@@ -42,7 +42,7 @@
           "fail": "refuse"
         },
         {
-          "text": {
+          "fail_reply": {"ko": "절반이라는 말에 오스렐이 두 귀를 막습니다. 귓가에 분필 가루가 하얗게 묻습니다. 「[shake]그 숫자 말하지 마.[/shake] 한 번만 더 하면 다르게 나와. 이세른이라면 틀렸다고 했을 거야. 넌 이세른이 아니야!」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」", "en": "At the word 'half', Osrel claps his hands over his ears and leaves them white with chalk. \"[shake]Don't say that number.[/shake] Once more and it'll come out different. Isern would have said it was wrong. You're not Isern!\" The numbers on the wall blaze up dusk-red. \"[shout]Don't erase it! I'm almost done![/shout]\""}, "text": {
             "ko": "두려운 건 식이 아니라 답이잖아요. 절반이라는 답.",
             "en": "It isn't the equation you're afraid of. It's the answer. Half."
           },
@@ -55,7 +55,7 @@
           "fail": "refuse"
         },
         {
-          "text": {
+          "reply": {"ko": "오스렐이 분필을 가슴에 끌어안고 벽을 막아섭니다. 「이걸 놓으면 누가 마저 풀어. [tremble]아니야. 아니야![/tremble] 이세른이라면 그런 말 안 해.」 등 뒤에서 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」", "en": "Osrel hugs the chalk to his chest and puts himself between you and the wall. \"If I drop it, who's going to finish? [tremble]No. No![/tremble] Isern would never say that.\" Behind him, the numbers on the wall blaze up dusk-red. \"[shout]Don't erase it! I'm almost done![/shout]\""}, "text": {
             "ko": "분필 내려놔. (무기를 뽑는다)",
             "en": "Drop the chalk. (Draw your weapon.)"
           },
@@ -66,8 +66,8 @@
     {
       "id": "yield",
       "text": {
-        "ko": "이세른: 「오스렐. 네 셈은 맞았어. 틀린 건 그걸 자랑스러워한 나야.」 오스렐이 분필을 떨어뜨린다. 소리 없이 운다. 마법사들의 손이 하나둘 멎는다. 「…그럼 이제, 그만 써도 되나.」 벽에서 물러나 바닥에 앉는다.",
-        "en": "Isern: \"Osrel. Your sums were right. What was wrong was me, being proud of them.\" Osrel drops the chalk. He weeps without a sound. One by one the mages' hands go still. \"...Then may I stop writing now?\" He backs away from the wall and sits down on the floor."
+        "ko": "이세른: 「오스렐. 네 셈은 맞았어. [slow]틀린 건 그걸 자랑스러워한 나야.[/slow]」 오스렐이 분필을 떨어뜨리고 소리 없이 웁니다. 다른 마법사들의 손도 하나둘 멎습니다. 「…그럼 이제, [whisper]그만 써도 되나.[/whisper]」 그러고는 벽에서 물러나 바닥에 주저앉습니다.",
+        "en": "Isern: \"Osrel. Your sums were right. [slow]What was wrong was me, being proud of them.[/slow]\" Osrel drops the chalk and weeps without a sound. One after another, the other mages' hands go still. \"...Then [whisper]may I stop writing now?[/whisper]\" He backs away from the wall and sinks down onto the floor."
       },
       "effects": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "refuse",
       "text": {
-        "ko": "「아니야. 아니야! 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야.」 벽의 숫자들이 황혼빛으로 타오른다. 「지우지 마! 거의 다 됐어!」",
-        "en": "\"No. No! You're not Isern. Isern would have said it was wrong.\" The numbers on the wall burn dusk-red. \"Don't erase it! I'm almost done!\""
+        "ko": "「아니야. [tremble]아니야![/tremble] 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야.」 벽의 숫자들이 황혼빛으로 타오릅니다. 「[shout]지우지 마! 거의 다 됐어![/shout]」",
+        "en": "\"No. [tremble]No![/tremble] You're not Isern. Isern would have said it was wrong.\" The numbers on the wall blaze up dusk-red. \"[shout]Don't erase it! I'm almost done![/shout]\""
       },
       "effects": [
         {

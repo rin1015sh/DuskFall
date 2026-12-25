@@ -172,7 +172,7 @@
     "verb": {"ko": "수문 감개 돌리기", "en": "Turn the sluice winch"},
     "art_off": "winch.idle",
     "art_on": "winch.turned2",
-    "links": [{"flag": "db_lower_dry", "do": "on", "note": {"ko": "둑이 우르릉 울린다. 십오 년 묵은 물이 빠진다", "en": "The dam groans. Fifteen years of water runs out"}}],
+    "links": [{"flag": "db_lower_dry", "do": "on", "note": {"ko": "둑이 우르릉 울립니다. 십오 년 묵은 물이 빠져나갑니다", "en": "The dam groans. Fifteen years of water runs out"}}],
     "requires": ["db_handle", "!db_lower_dry"],
     "once": true
    }
@@ -190,7 +190,7 @@
     "verb": {"ko": "맨손으로 톱니 돌리기", "en": "Turn the gears by hand"},
     "art_off": "valve_wheel.rusted",
     "art_on": "valve_wheel.turned",
-    "links": [{"flag": "db_lower_dry", "do": "on", "note": {"ko": "손바닥이 벗겨진다. 톱니가 한 칸씩 넘어간다. 물이 빠진다", "en": "Your palms tear. The gears give, one tooth at a time, and the water runs out"}}],
+    "links": [{"flag": "db_lower_dry", "do": "on", "note": {"ko": "손바닥이 벗겨지도록 돌리자 톱니가 한 칸씩 넘어갑니다. 물이 빠져나갑니다", "en": "Your palms tear. The gears give, one tooth at a time, and the water runs out"}}],
     "requires": ["!db_lower_dry"],
     "once": true,
     "check": {"ability": "str", "skill": "athletics", "dc": 17}
@@ -236,7 +236,7 @@
     "verb": {"ko": "조율종 울리기 — 물속의 사람을 재운다", "en": "Ring the tuning bell — it lays the drowned to rest"},
     "art_off": "temple_bell.frame",
     "art_on": "temple_bell.rope",
-    "links": [{"vanish": "drowned_villager", "note": {"ko": "물속의 사람이 눕는다", "en": "one of the drowned lies down"}}],
+    "links": [{"vanish": "drowned_villager", "note": {"ko": "물속의 사람이 자리에 눕습니다", "en": "one of the drowned lies down"}}],
     "once": true,
     "check": {"ability": "dex", "skill": "performance", "dc": 12}
    }
@@ -254,7 +254,7 @@
     "verb": {"ko": "조율종 울리기 — 물속의 사람을 재운다", "en": "Ring the tuning bell — it lays the drowned to rest"},
     "art_off": "temple_bell.frame",
     "art_on": "temple_bell.rope",
-    "links": [{"vanish": "drowned_villager", "note": {"ko": "물속의 사람이 눕는다", "en": "one of the drowned lies down"}}],
+    "links": [{"vanish": "drowned_villager", "note": {"ko": "물속의 사람이 자리에 눕습니다", "en": "one of the drowned lies down"}}],
     "once": true,
     "check": {"ability": "dex", "skill": "performance", "dc": 12}
    }
@@ -272,7 +272,7 @@
     "verb": {"ko": "금 간 종 울리기 — 하겐의 망치가 무뎌진다", "en": "Ring the cracked bell — Hagen's hammer falters"},
     "art_off": "temple_bell.frame",
     "art_on": "temple_bell.rope",
-    "links": [{"dim": "hagen_rote", "action": "founders_hammer", "note": {"ko": "하겐의 손이 떨린다", "en": "Hagen's hands shake"}}],
+    "links": [{"dim": "hagen_rote", "action": "founders_hammer", "note": {"ko": "하겐의 손이 떨립니다", "en": "Hagen's hands shake"}}],
     "once": true,
     "check": {"ability": "dex", "skill": "performance", "dc": 12}
    }
@@ -288,12 +288,12 @@
    "name": {"ko": "수문 장부", "en": "The Sluice Ledger"},
    "success": {
     "text": {
-     "ko": "날마다 여닫은 때를 적었다. 마지막 줄은 황혼낙하 그날이다. 「저녁 종 뒤. 닫음.」 도둑이 망가뜨렸다면 장부를 적을 리 없다. 닫은 사람이 제 손으로 적었다. 마을 공고문과 같은 글씨, 촌장의 글씨다.",
-     "en": "It records every opening and closing. The last line is the day of Duskfall: \"After the evening bell. Closed.\" A thief who broke the gate would not have written it down. Whoever closed it signed for it, in the same hand as the village notices. The elder's."
+     "ko": "수문을 여닫은 때를 날마다 적은 장부인데, 마지막 줄은 황혼낙하 그날의 「저녁 종 뒤. 닫음.」입니다. 도둑이 망가뜨렸다면 장부에 적었을 리가 없습니다. 게다가 이 글씨는 마을 공고문과 똑같은 [b]촌장의 글씨[/b]입니다.",
+     "en": "It records every opening and closing of the gate, and the last line, on the day of Duskfall, says \"After the evening bell. Closed.\" A thief who broke the gate would hardly have written that down. What's more, it's the same hand as the village notices, [b]the elder's hand[/b]."
     },
     "unlock": ["db_ledger"]
    },
-   "fail": {"text": {"ko": "여닫은 때가 날마다 적혀 있다. 젖은 장이 엉겨 붙어 마지막 날은 떼어지지 않는다. 마을 어딘가에서 본 글씨 같다.", "en": "Every opening and closing, day by day. The wet pages have stuck together, and the last day won't come free. You've seen this handwriting somewhere in the village."}}
+   "fail": {"text": {"ko": "수문을 여닫은 때가 날마다 적혀 있는데, 젖은 장이 엉겨 마지막 날은 떼어지지 않습니다. 그런데 이 글씨를 마을 어딘가에서 본 것 같군요.", "en": "Every opening and closing is here, day by day, but the wet pages have stuck together and the last day won't come free. You feel sure you've seen this handwriting somewhere in the village."}}
   },
   {
    "id": "wet_walker",
@@ -304,12 +304,12 @@
    "name": {"ko": "길 위의 시체", "en": "The Body on the Road"},
    "success": {
     "text": {
-     "ko": "물에 오래 있던 몸이다. 그런데 발바닥에 흙이 묻었다. 죽은 뒤에 걸어왔다. 손은 아직 줄을 당기는 모양이다. 종지기의 손이다.",
-     "en": "This body has been in water a long time, yet there is dirt on the soles of its feet. It walked here after it died. The hands are still curled as if around a rope. A bell-ringer's hands."
+     "ko": "물속에 오래 있던 몸인데 발바닥에 흙이 묻어 있습니다. 그러니까 [slow]죽은 뒤에 걸어온 겁니다.[/slow] 손이 아직 줄을 당기는 모양인 것을 보니 종지기였겠네요.",
+     "en": "This body was in the water a long time, and yet there's dirt on the soles of its feet. In other words, [slow]it walked here after it died.[/slow] The hands are still curled as if around a rope, so this must have been a bell-ringer."
     },
     "unlock": ["db_heard_bell"]
    },
-   "fail": {"text": {"ko": "물에 불은 몸이다. 물가는 저 아래인데 길 위에 누워 있다. 누가 끌고 온 자국은 없다.", "en": "The body is swollen with water. The shore is a long way down, and yet here it lies on the road. There are no drag marks."}}
+   "fail": {"text": {"ko": "물에 불은 몸이 길 위에 누워 있습니다. 물가는 저 아래인데, 누가 여기까지 끌고 온 자국은 없습니다.", "en": "The body lying in the road is swollen with water. The shore is a long way down from here, and there are no marks to show that anyone dragged it up."}}
   },
   {
    "id": "village_notice",
@@ -320,12 +320,12 @@
    "name": {"ko": "마을 공고문", "en": "The Village Notice"},
    "success": {
     "text": {
-     "ko": "「수문을 망가뜨린 도둑 바엘 둔을 마을에서 내쫓았다. 열다섯 해가 지나도 우리는 잊지 않는다. 촌장 오다 벨름.」 둔. 남쪽 물가 인양꾼들의 깃발에도 그 이름이 있다.",
-     "en": "\"Bael Dunn, the thief who broke the gate, was driven from this village. Fifteen years on, we have not forgotten. Oda Belm, Elder.\" Dunn. The same name flies on the salvagers' flag across the water."
+     "ko": "마을 공고문이 붙어 있습니다. 「수문을 망가뜨린 도둑 바엘 둔을 마을에서 내쫓았다. 열다섯 해가 지나도 우리는 잊지 않는다. 촌장 오다 벨름.」 '둔'이라면 남쪽 물가 인양꾼들의 깃발에도 있던 이름입니다.",
+     "en": "There's a village notice posted here. \"Bael Dunn, the thief who broke the gate, was driven from this village. Fifteen years on, we have not forgotten. Oda Belm, Elder.\" Dunn is also the name on the salvagers' flag, down on the southern shore."
     },
     "unlock": ["db_notice"]
    },
-   "fail": {"text": {"ko": "공고문이 물에 불어 번졌다. 「…둔을 마을에서 내쫓았다」까지 읽힌다. 무슨 죄였는지는 마을 사람에게 물어야겠다.", "en": "The notice has swollen and run. \"...Dunn was driven from this village\" is all that's left. You'd have to ask someone here what the crime was."}}
+   "fail": {"text": {"ko": "공고문이 물에 불어 번지는 바람에 「…둔을 마을에서 내쫓았다」까지만 읽힙니다. 무슨 죄였는지는 마을 사람에게 물어봐야겠습니다.", "en": "The notice has swollen with water and the ink has run, so all you can read is \"...Dunn was driven from this village.\" You'd have to ask someone here what the crime was."}}
   },
   {
    "id": "lasko_locker",
@@ -336,10 +336,10 @@
    "name": {"ko": "인양꾼 두목의 궤짝", "en": "The Salvage Boss's Locker"},
    "requires": ["!db_handle"],
    "success": {
-    "text": {"ko": "그물 밑에 손을 넣었다. 쇠 손잡이가 잡힌다. 톱니가 감개와 맞는다. 아무도 보지 못했다.", "en": "You slip a hand beneath the nets and close it around an iron crank. The teeth will fit the winch. No one saw."},
+    "text": {"ko": "그물 밑에 손을 넣자 쇠 손잡이가 잡힙니다. 톱니를 보니 감개에 꼭 맞겠습니다. 당신이 손잡이를 꺼내는 동안 아무도 돌아보지 않았습니다.", "en": "You slip a hand beneath the nets, and it closes around an iron crank. By the look of the teeth, it'll fit the winch. Nobody turned to look while you were taking it."},
     "unlock": ["db_handle"]
    },
-   "fail": {"text": {"ko": "쇠붙이가 부딪쳤다. 갑판 쪽에서 고개가 돌아간다. 손을 뺐다.", "en": "Metal clinks. A head turns by the rafts, and you draw your hand back."}}
+   "fail": {"text": {"ko": "안에서 쇠붙이가 부딪치는 소리가 납니다. 갑판 쪽에서 누가 고개를 돌리는 바람에, 당신은 얼른 손을 뺍니다.", "en": "Metal clinks against metal inside. Over by the rafts somebody's head turns, and you quickly pull your hand back."}}
   },
   {
    "id": "quarry_marks",
@@ -350,12 +350,12 @@
    "name": {"ko": "닳은 밧줄 고리", "en": "The Worn Rope Ring"},
    "success": {
     "text": {
-     "ko": "돌 고리에 새 밧줄이 매여 있다. 종루까지 이어진다. 아이 신발 자국이 여럿이다. 누군가 자주 오간다.",
-     "en": "A new rope is tied to the old stone ring. It runs all the way to the belfry. There are a child's footprints, many of them. Someone comes here often."
+     "ko": "닳은 돌 고리에 새 밧줄이 매여 종루까지 이어집니다. 둘레에 아이 신발 자국이 여럿 찍혀 있군요. 누군가 이리로 자주 오가는 모양입니다.",
+     "en": "A new rope is tied to the worn old ring, and it runs all the way to the belfry. There are a child's footprints around it, quite a lot of them. Someone must come this way often."
     },
     "unlock": ["db_pim_rope"]
    },
-   "fail": {"text": {"ko": "돌 고리는 닳았는데 밧줄은 빳빳하다. 반대쪽 끝이 어디에 매였는지 여기서는 보이지 않는다.", "en": "The stone ring is worn, but the rope is stiff. You can't see from here what the other end is tied to."}}
+   "fail": {"text": {"ko": "돌 고리는 닳았는데 거기 맨 밧줄은 빳빳합니다. 반대쪽 끝이 어디에 매였는지는 여기서 보이지 않습니다.", "en": "The stone ring is worn, but the rope tied to it is still stiff. You can't see from here what the other end is fastened to."}}
   },
   {
    "id": "doorways",
@@ -366,12 +366,12 @@
    "name": {"ko": "문간의 사람들", "en": "The People in the Doorways"},
    "success": {
     "text": {
-     "ko": "집집마다 문간에 사람이 서 있었던 자국이 있다. 물이 들어오기 전에 이미 멈춰 있었다. 물은 이들을 죽이지 않았다. 종이 먼저였다.",
-     "en": "In every doorway there are marks where someone stood. They had already stopped before the water came. The water didn't take these people. The bell did."
+     "ko": "집집마다 문간에 사람이 서 있던 자국이 있는데, 모두 물이 들어오기 전에 이미 멈춰 있었습니다. 이들을 앗아간 것은 물이 아닙니다. [slow]종이 먼저였습니다.[/slow]",
+     "en": "In every doorway there are marks where a person stood. They had already stopped moving before the water came in. It wasn't the water that took these people. [slow]The bell came first.[/slow]"
     },
     "unlock": ["db_doorways"]
    },
-   "fail": {"text": {"ko": "집마다 문이 열려 있다. 달아난 집이라면 세간이 빠졌을 텐데 그대로다. 문간 바닥만 얼룩진 모양이 이상하다.", "en": "Every door stands open. If they fled, they took nothing with them. The stains on the thresholds are an odd shape."}}
+   "fail": {"text": {"ko": "집마다 문이 열려 있습니다. 달아난 것이라면 세간을 챙겼을 텐데 전부 그대로입니다. 문간 바닥의 얼룩은 모양이 이상하네요.", "en": "Every door is standing open. If these people had fled, they'd have taken their things, but it's all still here. The stains on the thresholds are an odd shape, too."}}
   }
  ],
  "light_sources": [
@@ -502,7 +502,7 @@
    "faction": "db_tower",
    "set": ["db_tower_held"],
    "sign": {"ko": "종소리가 물속의 것들을 부른다 — 네 라운드를 버텨라", "en": "The bell calls up what lies in the water. Hold for four rounds"},
-   "text": {"ko": "종이 멎는다. 물속의 것들이 돌아서서 계단을 내려간다", "en": "The bell falls silent. The drowned turn and go back down the stairs"}
+   "text": {"ko": "종이 멎습니다. 물속의 것들이 돌아서서 계단을 내려갑니다", "en": "The bell falls silent. The drowned turn and go back down the stairs"}
   }
  ],
  "flag_effects": [
@@ -1044,7 +1044,7 @@
           "step": 3,
           "of": 4,
           "flag": "db_vault_open",
-          "note": {"ko": "네 음이 맞물렸다 — 아래층 어딘가에서 빗장이 풀렸다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
+          "note": {"ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
           "wrong": []
          }
         ]
@@ -1069,7 +1069,7 @@
           "step": 1,
           "of": 4,
           "flag": "db_vault_open",
-          "note": {"ko": "네 음이 맞물렸다 — 아래층 어딘가에서 빗장이 풀렸다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
+          "note": {"ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
           "wrong": []
          }
         ]
@@ -1094,7 +1094,7 @@
           "step": 4,
           "of": 4,
           "flag": "db_vault_open",
-          "note": {"ko": "네 음이 맞물렸다 — 아래층 어딘가에서 빗장이 풀렸다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
+          "note": {"ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
           "wrong": []
          }
         ]
@@ -1119,7 +1119,7 @@
           "step": 2,
           "of": 4,
           "flag": "db_vault_open",
-          "note": {"ko": "네 음이 맞물렸다 — 아래층 어딘가에서 빗장이 풀렸다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
+          "note": {"ko": "네 음이 맞물렸습니다. 아래층 어딘가에서 빗장 풀리는 소리가 들립니다", "en": "The four notes lock together. Somewhere below, a bolt slides back"},
           "wrong": []
          }
         ]
@@ -1136,14 +1136,14 @@
        "name": {"ko": "벽에 새긴 가락", "en": "The Verse on the Wall"},
        "success": {
         "text": {
-         "ko": "「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 줄마다 손때가 묻었다. 종 넷의 차례다. 작은 종, 큰 종, 금 간 종, 추 없는 종.",
-         "en": "\"Dawn speaks with the smallest mouth. Noon laughs with the widest belly. Evening rings true only once it cracks, and night has no tongue.\" Each line is worn by fingers. It is an order for the four bells: small, great, cracked, and the one with no clapper."
+         "ko": "벽에 노래 구절이 새겨져 있고 줄마다 손때가 묻었습니다. 「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 이것은 종 넷을 치는 차례입니다. [gold]작은 종, 큰 종, 금 간 종, 추 없는 종[/gold]입니다.",
+         "en": "A verse is cut into the wall, and every line is worn by fingers. \"Dawn speaks with the smallest mouth. Noon laughs with the widest belly. Evening rings true only once it cracks, and night has no tongue.\" It's the order for ringing the four bells, [gold]small, great, cracked, and the one with no clapper[/gold]."
         }
        },
        "fail": {
         "text": {
-         "ko": "「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 네 줄뿐이다. 무엇을 두고 한 말인지는 적혀 있지 않다.",
-         "en": "\"Dawn speaks with the smallest mouth. Noon laughs with the widest belly. Evening rings true only once it cracks, and night has no tongue.\" Four lines, and nothing to say what they're about."
+         "ko": "벽에 노래 구절이 새겨져 있습니다. 「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 네 줄이 전부이고, 무엇을 두고 한 말인지는 적혀 있지 않습니다.",
+         "en": "A verse is cut into the wall. \"Dawn speaks with the smallest mouth. Noon laughs with the widest belly. Evening rings true only once it cracks, and night has no tongue.\" Those four lines are all there is, and nothing says what they're about."
         }
        }
       },
@@ -1156,15 +1156,15 @@
        "name": {"ko": "책상 위의 편지", "en": "The Letter on the Desk"},
        "success": {
         "text": {
-         "ko": "「오다, 종이 멎지 않소. 소리가 닿은 아이들이 문간에서 느려지고 있소. 장정 쉰하나를 데리고 내려가 추를 떼겠소. 우리가 올라올 때까지 수문을 붙들어 주시오. 하겐.」 봉투가 없다. 답장이 뒷면에 있다. 한 줄, 다른 글씨다. 「미안해요.」",
-         "en": "\"Oda, the bell will not stop. The children it touches are slowing in their doorways. I am taking fifty-one men down to pull the clapper. Hold the gate until we come up. Hagen.\" There is no envelope. The answer is on the back, one line in another hand: \"I'm sorry.\""
+         "ko": "책상 위에 봉투도 없는 편지가 놓여 있습니다. 「오다, 종이 멎지 않소. 소리가 닿은 아이들이 문간에서 느려지고 있소. 장정 쉰하나를 데리고 내려가 추를 떼겠소. 우리가 올라올 때까지 수문을 붙들어 주시오. 하겐.」 뒷면에는 다른 글씨로 답장이 한 줄 적혀 있습니다. 「[whisper]미안해요.[/whisper]」",
+         "en": "There's a letter on the desk, without an envelope. \"Oda, the bell will not stop. The children it touches are slowing in their doorways. I am taking fifty-one men down to pull the clapper. Hold the gate until we come up. Hagen.\" On the back, in another hand, is a one-line answer. \"[whisper]I'm sorry.[/whisper]\""
         },
         "unlock": ["db_letter"]
        },
        "fail": {
         "text": {
-         "ko": "젖어 번진 편지다. 하겐이 촌장 오다에게 썼다. 「…올라올 때까지 수문을 붙들어 주시오.」 뒷면에 다른 글씨로 한마디가 있다. 「미안해요.」",
-         "en": "A letter, blurred by water, from Hagen to the elder, Oda. \"...hold the gate until we come up.\" There are two words on the back in another hand. \"I'm sorry.\""
+         "ko": "하겐이라는 사람이 촌장 오다에게 쓴 편지인데, 젖어서 다 번지고 끝만 남았습니다. 「…올라올 때까지 수문을 붙들어 주시오.」 뒷면에는 다른 글씨로 한마디가 있습니다. 「미안해요.」",
+         "en": "Someone called Hagen wrote this letter to the elder, Oda, but the water has blurred all of it except the end. \"...hold the gate until we come up.\" There are two words on the back in another hand. \"I'm sorry.\""
         },
         "unlock": ["db_letter"]
        }
@@ -1240,7 +1240,7 @@
        "verb": {"ko": "둘째 수문 돌리기", "en": "Turn the second gate"},
        "art_off": "valve_wheel.idle",
        "art_on": "valve_wheel.turned",
-       "links": [{"flag": "db_pit_dry", "do": "on", "note": {"ko": "발밑에서 물이 빠지는 소리가 오래 이어진다. 종 구덩이가 드러났다", "en": "Water drains beneath your feet for a long while. The bell pit lies open"}}],
+       "links": [{"flag": "db_pit_dry", "do": "on", "note": {"ko": "발밑에서 물 빠지는 소리가 오래 이어집니다. 종 구덩이가 드러났습니다", "en": "Water drains beneath your feet for a long while. The bell pit lies open"}}],
        "once": true
       }
      }
@@ -1296,12 +1296,12 @@
        "name": {"ko": "문패 더미", "en": "The Heap of Nameplates"},
        "success": {
         "text": {
-         "ko": "마을 사람들이 집마다 문패를 떼어 여기 모아 두었다. 물이 차오르는 동안 한 일이다. 도망칠 시간에 이름을 옮겼다. 쉰두 장이다. 맨 위는 「로트 — 하겐, 미레」.",
-         "en": "As the water rose, someone went door to door and brought the nameplates here. They spent the time they had to run on carrying names. There are fifty-two. The top one reads: \"Rote. Hagen, Mire.\""
+         "ko": "물이 차오르는 동안 마을 사람들이 집마다 문패를 떼어 여기에 모아 두었습니다. 도망칠 시간에 이름을 옮긴 겁니다. 모두 쉰두 장이고, 맨 위는 「로트 — 하겐, 미레」입니다.",
+         "en": "While the water was rising, the villagers took down the nameplate from every house and brought them here. They could have spent that time running, and they carried names instead. There are fifty-two, and the top one reads \"Rote. Hagen, Mire.\""
         },
         "unlock": ["db_nameplates"]
        },
-       "fail": {"text": {"ko": "집집에서 떼어 온 문패가 쉰두 장이다. 버린 것치고는 가지런하다. 누가 왜 옮겼는지는 어디에도 적혀 있지 않다.", "en": "Fifty-two nameplates, taken down from fifty-two doors. They're stacked too neatly to have been thrown away. Nothing says who brought them, or why."}, "unlock": ["db_nameplates"]}
+       "fail": {"text": {"ko": "집집에서 떼어 온 문패가 쉰두 장 쌓여 있습니다. 버린 것치고는 가지런한데, 누가 왜 옮겼는지는 어디에도 적혀 있지 않습니다.", "en": "Fifty-two nameplates are piled here, taken down from people's doors. They're stacked too neatly to have been thrown away, but nothing says who brought them, or why."}, "unlock": ["db_nameplates"]}
       }
      ]
     },
@@ -1329,7 +1329,7 @@
         "verb": {"ko": "종줄 당기기 — 물속의 것들이 들을 것이다", "en": "Pull the bell rope — the things in the water will hear"},
         "art_off": "temple_bell.rope",
         "art_on": "temple_bell.frame",
-        "links": [{"flag": "db_tower_rung", "do": "on", "note": {"ko": "젖은 발소리가 계단을 오른다", "en": "Wet footsteps climb the stairs"}}],
+        "links": [{"flag": "db_tower_rung", "do": "on", "note": {"ko": "젖은 발소리가 계단을 올라옵니다", "en": "Wet footsteps climb the stairs"}}],
         "once": true
        }
       },

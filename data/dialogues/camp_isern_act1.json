@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이세른이 무릎에 편지지를 올려 두고 쓴다. 첫 줄은 늘 같다. '마렌에게.' 「말해도 돼요. 쓰면서 듣는 건 어렵지 않고, 정확히는 쓰는 쪽이 더 더디니까요.」",
-        "en": "Isern writes on paper across her knee. The first line is always the same. 'To Maren.' \"Go ahead and speak. Listening while I write isn't difficult; strictly, it's the writing that's slower.\""
+        "ko": "이세른이 무릎에 편지지를 올려 두고 무언가를 쓰고 있습니다. 언제 봐도 첫 줄은 똑같이 '마렌에게.'입니다. 「말해도 돼요. 쓰면서 듣는 건 어렵지 않고, 정확히는 쓰는 쪽이 더 더디니까요.」",
+        "en": "Isern is writing on a sheet of paper balanced on her knee. Whenever you look, the first line is the same: 'To Maren.' \"Go ahead and speak. Listening while I write isn't difficult; strictly, it's the writing that's slower.\""
       },
       "options": [
         {
@@ -70,8 +70,8 @@
     {
       "id": "calc",
       "text": {
-        "ko": "「흔한 머리글자예요. 이반 메르, 이솔 마크, 내가 이름을 댈 수 있는 사람만 세어도 천문원에 I. M.이 열은 있었을 거예요.」 펜은 종이 위에 멈춰 있다. 잉크가 번진다.",
-        "en": "\"They're common initials. Ivan Mer, Isol Mark; counting only the ones I could name for you, the Observatory must have had ten I. M.s.\" Her pen has stopped on the page. The ink is spreading."
+        "ko": "「흔한 머리글자예요. 이반 메르, 이솔 마크, 내가 이름을 댈 수 있는 사람만 세어도 천문원에 I. M.이 열은 있었을 거예요.」 대답은 막힘이 없는데, 펜은 아까부터 종이 한 자리에 멈춰 있습니다. 그 밑으로 잉크가 번져 갑니다.",
+        "en": "\"They're common initials. Ivan Mer, Isol Mark; counting only the ones I could name for you, the Observatory must have had ten I. M.s.\" The answer comes smoothly enough, but her pen hasn't moved from one spot on the page. The ink is spreading underneath it."
       },
       "options": [
         {
@@ -103,8 +103,8 @@
     {
       "id": "pressed",
       "text": {
-        "ko": "이세른이 편지지를 계산서 옆에 나란히 놓는다. 「…같은 필체네요. 그런데 나는 해의 길을 일곱 점에 묶는 계산 같은 건 해 본 적이 없고, 했다면 그런 걸 잊었을 리도 없어요.」 떨리는 손을 다른 손으로 누른다. 「기억은 없다는데 손은 안다고 하면, 둘 중 어느 쪽을 고쳐야 하는 걸까요. …오늘은 여기까지만 할게요.」",
-        "en": "Isern sets her letter down beside the calculation. \"...It's the same hand. But I have never calculated how to bind the sun's path at seven points, and if I had, it isn't a thing I could have forgotten.\" She presses one shaking hand still with the other. \"If my memory says no and my hand says yes, which of the two am I supposed to correct? ...I'd like to stop here for today.\""
+        "ko": "이세른이 쓰던 편지지를 계산서 옆에 나란히 놓습니다. 손이 떨리자 다른 손으로 꾹 눌러 둡니다. 「…같은 필체네요. 그런데 나는 해의 길을 일곱 점에 묶는 계산 같은 건 해 본 적이 없고, 했다면 그런 걸 잊었을 리도 없어요. [slow]기억은 없다는데 손은 안다고 하면,[/slow] 둘 중 어느 쪽을 고쳐야 하는 걸까요. …오늘은 여기까지만 할게요.」",
+        "en": "Isern lays her letter down beside the calculation. Her hand starts to shake, so she presses it still with the other one. \"...It's the same hand. But I have never calculated how to bind the sun's path at seven points, and if I had, it isn't a thing I could have forgotten. [slow]If my memory says no and my hand says yes,[/slow] which of the two am I supposed to correct? ...I'd like to stop here for today.\""
       },
       "effects": [
         {
@@ -117,8 +117,8 @@
     {
       "id": "spared",
       "text": {
-        "ko": "이세른이 무언가 고쳐 말하려다 그만둔다. 「…고마워요. 무엇이 고마운지는 정확히 말하지 못하겠지만, 틀린 인사는 아닐 거예요.」",
-        "en": "Isern starts to correct something, then lets it go. \"...Thank you. I couldn't say precisely what for, but I don't believe I've got it wrong.\""
+        "ko": "이세른이 당신 말을 고쳐 주려는 듯 입을 열었다가 그만둡니다. 남의 말을 고칠 기회를 그냥 보내다니, 이 사람답지 않은 일입니다. 「…고마워요. 무엇이 고마운지는 정확히 말하지 못하겠지만, 틀린 인사는 아닐 거예요.」",
+        "en": "Isern opens her mouth as if to correct you, then lets it go. It isn't like her to pass up a correction. \"...Thank you. I couldn't say precisely what for, but I don't believe I've got it wrong.\""
       },
       "effects": [
         {
@@ -139,8 +139,8 @@
     {
       "id": "maren",
       "text": {
-        "ko": "「수도에 두고 온 동반자예요. 류트를 탔고, 내가 별 이야기를 하면 그걸 곡으로 만들었는데, 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈어요.」 편지를 접는다. 「부칠 데가 없으니 부치지는 않아요. 얼굴이 자꾸 흐려져서, 쓰는 동안만이라도 붙잡아 두려는 거예요.」",
-        "en": "\"My companion, whom I left behind in the capital. He played the lute, and when I talked about the stars he made songs of it, and when I corrected the errors he was furious with me for ruining the tune.\" She folds the letter. \"There's nowhere to send them, so I don't. His face keeps blurring, and while I'm writing, at least, I can hold it still.\""
+        "ko": "이세른이 쓰던 편지를 접으며 대답합니다. 「수도에 두고 온 동반자예요. 류트를 탔고, 내가 별 이야기를 하면 그걸 곡으로 만들었는데, 틀린 데를 고쳐 주면 곡이 망가진다고 화를 냈어요. 부칠 데가 없으니 부치지는 않아요. [slow]얼굴이 자꾸 흐려져서,[/slow] 쓰는 동안만이라도 붙잡아 두려는 거예요.」",
+        "en": "Isern folds up the letter as she answers. \"My companion, whom I left behind in the capital. He played the lute, and when I talked about the stars he made songs of it, and when I corrected the errors he was furious with me for ruining the tune. There's nowhere to send them, so I don't. [slow]His face keeps blurring,[/slow] and while I'm writing, at least, I can hold it still.\""
       },
       "effects": [
         {
@@ -193,8 +193,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "펜 소리가 다시 이어진다.",
-        "en": "The scratch of the pen resumes."
+        "ko": "당신이 물러나자 펜 소리가 다시 이어집니다.",
+        "en": "As you step away, you hear the scratch of the pen start up again."
       },
       "end": true
     }

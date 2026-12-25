@@ -7,7 +7,7 @@
   "on_spot": {"map": "fallen_watch", "examine": "caravan_wreck", "requires": ["corpse", "!dead_caravan_done"]},
   "start": "ask",
   "nodes": [
-    {"id": "ask", "text": {"ko": "턱이 열린다. 눈은 뜨지 않는다. 목소리는 먼 데서 온다. 「…묻는 말에만. 답한다.」", "en": "The jaw opens. The eyes don't. The voice comes from far off. \"...Only what is asked. I will answer.\""}, "options": [
+    {"id": "ask", "text": {"ko": "죽은 마부의 턱이 삐걱 열립니다. 눈은 감긴 그대로이고, 목소리는 아주 먼 데서 오는 것처럼 들립니다. 「[wave]…묻는 말에만. 답한다.[/wave]」", "en": "The dead driver's jaw creaks open, but the eyes stay shut. The voice sounds as if it's coming from a long way off. \"[wave]...Only what is asked. I will answer.[/wave]\""}, "options": [
       {"text": {"ko": "그날 밤 무슨 일이 있었어요?", "en": "What happened that night?"}, "requires": ["!dead_caravan_q0"], "goto": "a0"},
       {"text": {"ko": "누가 당신을 죽였어요?", "en": "Who killed you?"}, "requires": ["!dead_caravan_q1"], "goto": "a1"},
       {"text": {"ko": "어디 숨겨 둔 게 있어요?", "en": "Did you hide anything?"}, "requires": ["!dead_caravan_q2"], "goto": "a2"},
@@ -16,13 +16,13 @@
     {"id": "a0", "text": {"ko": "「하늘이 접혔다. 천처럼. 손이 뜨거웠다. 넘어졌다. 말이 울었다. 말은 안 넘어졌다.」", "en": "\"The sky folded. Like cloth. My hand burned. I fell. The horses cried. The horses did not fall.\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q0"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a1", "text": {"ko": "「작은 손. 빵을 먼저 집었다. 그다음에 나를 봤다. 울면서 찔렀다.」", "en": "\"Small hands. They took the bread first. Then they saw me. It was crying when it stabbed.\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q1"}, {"type": "set_flag", "flag": "goblin_starving"}], "options": [
+    {"id": "a1", "text": {"ko": "「작은 손. 빵을 먼저 집었다. 그다음에 나를 봤다. [slow]울면서 찔렀다.[/slow]」", "en": "\"Small hands. They took the bread first. Then they saw me. [slow]It was crying when it stabbed.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q1"}, {"type": "set_flag", "flag": "goblin_starving"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
     {"id": "a2", "text": {"ko": "「절벽 위 큰 것이 목에 건 열쇠. 우리 상자 열쇠. 동굴에 있다. 훈제한 것. 겨울 것.」", "en": "\"The key the big one wears, up on the cliff. It opens our chest. In the cave. Smoked meat. For the winter.\""}, "effects": [{"type": "set_flag", "flag": "dead_caravan_q2"}, {"type": "set_flag", "flag": "knows_cave_chest"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "rest", "text": {"ko": "턱이 닫힌다. 손등의 반원이 먼저 식는다.", "en": "The jaw closes. The half-circle on the hand goes cold first."}, "effects": [{"type": "set_flag", "flag": "dead_caravan_done"}], "end": true}
+    {"id": "rest", "text": {"ko": "턱이 천천히 닫힙니다. 손을 대 보니 손등에 난 반원 자국부터 식어 가고 있습니다.", "en": "The jaw slowly closes. When you touch the hand, the half-circle on the back of it is the first part to go cold."}, "effects": [{"type": "set_flag", "flag": "dead_caravan_done"}], "end": true}
   ],
   "source": "original"
 }

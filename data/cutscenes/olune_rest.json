@@ -6,7 +6,7 @@
  "requires": ["olune_watching", "bruna_goddess_released|olune_released"],
  "steps": [
   {"cam": [40, 11], "zoom": 1.0, "sec": 1.6, "light": {"exposure": 1.25, "tint": [1.2, 1.08, 0.86]}, "light_sec": 0.6},
-  {"cam": [40, 10], "zoom": 1.5, "sec": 2.0, "light": {"exposure": 0.72, "tint": [0.86, 0.96, 1.14]}, "light_sec": 2.2, "sfx": "far_bell", "wait": 3.0, "text": {"ko": "돌로 된 눈꺼풀이 내려온다. 이번에는 정말로 잠든 얼굴이다.", "en": "The stone eyelids come down. This time the face is truly asleep."}}
+  {"cam": [40, 10], "zoom": 1.5, "sec": 2.0, "light": {"exposure": 0.72, "tint": [0.86, 0.96, 1.14]}, "light_sec": 2.2, "sfx": "far_bell", "wait": 3.0, "text": {"ko": "돌로 된 눈꺼풀이 내려옵니다. [slow]이번에는 정말로 잠든 얼굴입니다.[/slow]", "en": "The stone eyelids come down. [slow]This time her face is truly asleep.[/slow]"}}
  ],
  "source": "original"
 }

@@ -5,13 +5,15 @@ extends RefCounted
 ##   "text": {ko, en}, "who": {ko, en}(말하는 이) · "title": {ko, en}, "sub": {ko, en}
 ##   "light": {exposure, tint, shadow, sat}, "light_sec" · "sfx" · "hush": 온 소리 죽임(끝나면 되살림) · "shake": 세기 · "fx": 효과 이름, "at": [x, y]
 ##   "anim": {이름: 동작 키} · "face": {이름: [x, y]} · "place": {이름: [x, y]} · "mover": {id: {값}} · "fade": 0(보임)~1(검정)
-## 누르면(클릭·터치·Space) 다음 줄로, 건너뛰기 단추·Esc는 끝까지. 끝나면 카메라·빛을 돌려놓고 finish로 결과를 남긴다.
+## 글은 한 문장씩 타자 치듯 나오고 넘겨야 다음 문장(talk_text.gd). 누르면(클릭·터치·Space) 다음으로, 건너뛰기 단추·Esc는 끝까지. 끝나면 카메라·빛을 돌려놓고 finish로 결과를 남긴다.
 ## 캡처: --cutscene=<id> [--cut_step=<n>] 그 장면을 n번째 줄부터 튼다.
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Cutscenes := preload("res://scripts/rules/cutscenes.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
+const TalkText := preload("res://scenes/ui/talk_text.gd")
+const TypeLabel := preload("res://scenes/ui/type_label.gd")
 const FAR := 30.0
 const BAR := 0.11       # 띠 높이(화면 비율)
 const LINE_SEC := 1.2   # 자막 기본 + 글자마다
@@ -21,8 +23,9 @@ var s: BattleScene
 var playing := false
 var _layer: CanvasLayer
 var _bars: Array[ColorRect] = []
-var _text: Label
+var _text: RichTextLabel
 var _who: Label
+var _more: Label
 var _title: Label
 var _sub: Label
 var _black: ColorRect
@@ -162,12 +165,8 @@ func _step(st: Dictionary) -> void:
 			_tw.tween_property(s, "cam_target", to, sec)
 			_tw.tween_property(s, "cam_zoom", float(st.get("zoom", s.cam_zoom)), sec)
 		hold = float(st.get("sec", 2.0))
-	_text.text = UiText.name_of(st["text"]) if st.has("text") else ""
-	_who.text = UiText.name_of(st["who"]) if st.has("who") else ""
-	if st.has("text"):
-		hold = maxf(hold, LINE_SEC + CHAR_SEC * _text.text.length())
-		_text.modulate.a = 0.0
-		s.create_tween().tween_property(_text, "modulate:a", 1.0, 0.25)
+	_text.clear()
+	_who.text = ""
 	if st.has("title"):
 		_title.text = UiText.name_of(st["title"])
 		_sub.text = UiText.name_of(st["sub"]) if st.has("sub") else ""
@@ -176,6 +175,13 @@ func _step(st: Dictionary) -> void:
 		tt.tween_interval(maxf(1.4, float(st.get("wait", 2.6)) - 1.4))
 		tt.tween_property(_title.get_parent(), "modulate:a", 0.0, 0.7)
 		hold = maxf(hold, 2.8)
+	if st.has("text"):
+		await _read(st)
+		if not is_instance_valid(s) or not s.is_inside_tree():
+			return
+		if st.has("cam") and _tw != null and _tw.is_running():
+			_tw.custom_step(99.0)
+		return
 	hold = float(st.get("wait", hold))
 	var t := 0.0
 	while t < hold and not _next and not _skip:
@@ -185,6 +191,29 @@ func _step(st: Dictionary) -> void:
 		t += s.get_process_delta_time()
 	if _next and st.has("cam") and _tw != null and _tw.is_running():
 		_tw.custom_step(99.0)
+
+
+## 자막: 한 문장씩 타자 치듯, 넘겨야 다음 문장(카메라는 그동안 제 갈 길을 간다). 캡처 때는 시간만큼만 기다린다.
+func _read(st: Dictionary) -> void:
+	var who := UiText.name_of(st["who"]) if st.has("who") else ""
+	for p: Dictionary in TalkText.pages(UiText.name_of(st["text"])):
+		_who.text = p["who"] if p["who"] != "" else who
+		_text.play(p, _who.text)
+		_next = false
+		var t := 0.0
+		while not _skip:
+			await s.get_tree().process_frame
+			if not is_instance_valid(s) or not s.is_inside_tree():
+				return
+			t += s.get_process_delta_time()
+			_more.modulate.a = 0.0 if _text.typing else 0.55 + 0.45 * sin(t * 5.0)
+			if _next and _text.typing:
+				_text.finish()
+				_next = false
+			elif _next or (s.args.has("shot") and t > LINE_SEC + CHAR_SEC * str(p["text"]).length()):
+				break
+		_more.modulate.a = 0.0
+	_next = false
 
 
 ## 머리 위 HP 막대도 장면 중에는 감춘다
@@ -264,7 +293,15 @@ func _build() -> void:
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(box)
 	_who = _label(box, 17, S.GOLD)
-	_text = _label(box, 24, S.TEXT)
+	_text = TypeLabel.new(23)
+	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_text.custom_minimum_size = Vector2(minf(900.0, s.get_viewport().get_visible_rect().size.x * 0.8), 72)
+	_text.add_theme_color_override("font_outline_color", Color(0.02, 0.018, 0.02))
+	_text.add_theme_constant_override("outline_size", 6)
+	box.add_child(_text)
+	_more = _label(box, 13, S.GOLD_SOFT)
+	_more.text = UiText.t("talk_next")
+	_more.modulate.a = 0.0
 	var tb := VBoxContainer.new()
 	tb.anchor_left = 0.5
 	tb.anchor_right = 0.5

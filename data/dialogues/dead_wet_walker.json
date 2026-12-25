@@ -7,13 +7,13 @@
   "on_spot": {"map": "drowned_bells", "examine": "wet_walker", "requires": ["corpse", "!dead_wet_walker_done"]},
   "start": "ask",
   "nodes": [
-    {"id": "ask", "text": {"ko": "물이 먼저 나온다. 그다음에 말이 나온다. 「…아직. 울리나.」", "en": "Water comes out first. Then words. \"...Is it. Still ringing.\""}, "options": [
+    {"id": "ask", "text": {"ko": "종지기가 입을 벌리자 물부터 쏟아집니다. 물이 다 빠지고 나서야 말이 나옵니다. 「[wave]…아직. 울리나.[/wave]」", "en": "The ringer's mouth opens, and water pours out of it. Only when the water has drained do any words come. \"[wave]...Is it. Still ringing.[/wave]\""}, "options": [
       {"text": {"ko": "왜 물에서 걸어 나왔어요?", "en": "Why did you walk out of the water?"}, "requires": ["!dead_wet_walker_q0"], "goto": "a0"},
       {"text": {"ko": "수문은 누가 닫았어요?", "en": "Who closed the sluice?"}, "requires": ["!dead_wet_walker_q1"], "goto": "a1"},
       {"text": {"ko": "종은 어떻게 멈춰요?", "en": "How do we stop the bell?"}, "requires": ["!dead_wet_walker_q2"], "goto": "a2"},
       {"text": {"ko": "그만 올라와도 돼요. 이제 쉬세요.", "en": "You don't have to climb any more. Rest now."}, "goto": "rest"}
     ]},
-    {"id": "a0", "text": {"ko": "「종이 부른다. 하겐이 부른다. 올라가라고. 다들 올라가라고. 그래서 올라온다. 죽었어도.」", "en": "\"The bell calls. Hagen calls. Go up, he says. Everyone go up. So we come up. Dead or not.\""}, "effects": [{"type": "set_flag", "flag": "dead_wet_walker_q0"}, {"type": "set_flag", "flag": "db_bell_heard"}], "options": [
+    {"id": "a0", "text": {"ko": "「[gold]종[/gold]이 부른다. 하겐이 부른다. 올라가라고. 다들 올라가라고. 그래서 올라온다. [slow]죽었어도.[/slow]」", "en": "\"The [gold]bell[/gold] calls. Hagen calls. Go up, he says. Everyone go up. So we come up. [slow]Dead or not.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "dead_wet_walker_q0"}, {"type": "set_flag", "flag": "db_bell_heard"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
     {"id": "a1", "text": {"ko": "「둑 위. 등불 하나. 여자. 손잡이를 돌렸다. 울면서 셌다. 계단에 선 아이들을.」", "en": "\"On the dam. One lamp. A woman. She turned the handle. She was crying, and counting. The children on the stairs.\""}, "effects": [{"type": "set_flag", "flag": "dead_wet_walker_q1"}, {"type": "set_flag", "flag": "db_oda_suspect"}, {"type": "set_flag", "flag": "db_doorways"}], "options": [
@@ -22,7 +22,7 @@
     {"id": "a2", "text": {"ko": "「당기지 마라. 같이 잡아라. 그 사람은 혼자 잡고 있다.」", "en": "\"Don't pull it. Hold it with him. He's holding it alone.\""}, "effects": [{"type": "set_flag", "flag": "dead_wet_walker_q2"}, {"type": "xp", "add": 50}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "rest", "text": {"ko": "손이 줄을 놓는 모양으로 펴진다. 손바닥에 고였던 물이 흐른다.", "en": "The hand opens, as if letting go of a rope. The water cupped in the palm runs out."}, "effects": [{"type": "set_flag", "flag": "dead_wet_walker_done"}], "end": true}
+    {"id": "rest", "text": {"ko": "내내 쥐고 있던 밧줄을 놓듯이 손이 펴집니다. 손바닥에 고여 있던 물이 손가락 사이로 흘러내립니다.", "en": "The hand opens, as if it were finally letting go of a rope. The water that had pooled in the palm runs out between the fingers."}, "effects": [{"type": "set_flag", "flag": "dead_wet_walker_done"}], "end": true}
   ],
   "source": "original"
 }
