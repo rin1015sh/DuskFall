@@ -1288,6 +1288,9 @@
               }
             }
           },
+          "yields": {
+            "type": "object"
+          },
           "half_on_save": {
             "type": "boolean"
           },

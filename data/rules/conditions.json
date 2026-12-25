@@ -5656,6 +5656,9 @@
       ],
       "notes_ko": "우두머리 단계(boss.gd): 이동 +2칸.",
       "source": "original"
-    }
+    },
+    {"id": "vow_strike", "icon": "rally", "name": {"ko": "함께 치기", "en": "Strike Together"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "attack_roll", "add": "1d4"}], "notes_ko": "마지막 밤의 약속: 두 사람의 공격 굴림 +1d4, 3턴.", "source": "original"},
+    {"id": "vow_shield", "icon": "covered", "name": {"ko": "대신 맞기", "en": "In Your Place"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "ac", "add": 2}, {"type": "modify", "stat": "saving_throw", "add": "1d4"}], "notes_ko": "마지막 밤의 약속: 동료가 앞을 막아 준다. AC +2, 내성 +1d4, 3턴.", "source": "original"},
+    {"id": "vow_rise", "icon": "knight_vigil", "name": {"ko": "한 번 더 일어서기", "en": "Up Once More"}, "category": "combat", "stack": "keep_longest", "flags": {"death_ward": true}, "notes_ko": "마지막 밤의 약속: 처음 0 HP가 될 때 1 HP로 남고 끝난다. 그 싸움 동안.", "source": "original"}
   ]
 }

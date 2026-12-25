@@ -91,7 +91,9 @@
   {"id": "den_wolf_a", "cell": [8, 29], "monster": "wolf", "faction": "den_wolves"},
   {"id": "den_wolf_b", "cell": [17, 27], "monster": "wolf", "faction": "den_wolves"},
   {"id": "den_wolf_c", "cell": [11, 33], "monster": "wolf", "faction": "den_wolves"},
-  {"id": "noonhold_entry", "cell": [57, 4]}
+  {"id": "noonhold_entry", "cell": [57, 4]},
+  {"id": "kiln_man", "cell": [14, 61], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [1, 0], "name": {"ko": "숯쟁이 도반", "en": "Dovan the Charcoal Burner"}, "dialogue": "kiln_couple", "look": {"skin": "#c89068", "hair": "#4a4038", "tunic": "#3a3430", "weapon": ""}},
+  {"id": "kiln_wife", "cell": [16, 62], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [-1, 0], "name": {"ko": "숯쟁이 메라", "en": "Mera the Charcoal Burner"}, "dialogue": "kiln_couple", "look": {"skin": "#d8a078", "hair": "#6a4a30", "tunic": "#5a4638", "weapon": ""}}
  ],
  "waypoints": [
   {"id": "hill_foot", "cell": [8, 72], "name": {"ko": "언덕길 들머리", "en": "Hill Road Foot"}},

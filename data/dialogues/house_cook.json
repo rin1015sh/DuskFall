@@ -1,0 +1,149 @@
+{
+ "schema": "dialogue_v1",
+ "id": "house_cook",
+ "note_ko": "저녁의 집 부엌 수사(기획서 7-1) — house_bread_count(빵은 마흔, 자리는 삼백) → 세레이에게 내미는 말",
+ "speaker": {
+  "ko": "부엌 수사",
+  "en": "Kitchen Brother"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "house_kept_freed"
+   ],
+   "node": "freed"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(반죽을 친다. 큰 솥 네 개가 비어 있고 작은 솥 하나만 끓는다) 빵은 마흔 개. 매일 마흔 개. 예전엔 삼백을 구웠는데. 손목은 편하지, 뭐.",
+    "en": "(He's slapping dough. Four big pots stand empty; only one small one is on.) Forty loaves. Forty a day. Used to be three hundred. Kinder on the wrists, I suppose."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "손님이 줄었어요?",
+      "en": "Fewer guests?"
+     },
+     "goto": "fewer"
+    },
+    {
+     "text": {
+      "ko": "원장님은 잘 드세요?",
+      "en": "Does the Abbess eat well?"
+     },
+     "goto": "abbess"
+    },
+    {
+     "text": {
+      "ko": "하나 얻어도 돼요?",
+      "en": "Could I have one?"
+     },
+     "goto": "bread",
+     "requires": [
+      "!house_bread_got"
+     ]
+    },
+    {
+     "text": {
+      "ko": "(나간다)",
+      "en": "(Go)"
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "fewer",
+   "text": {
+    "ko": "늘었지. 아래층이 꽉 찼는데. (반죽을 멈춘다) …꽉 찼는데 안 먹어. 나는 부엌 사람이라 그것만 알아. 삼백이 들어갔는데 빵이 안 줄어. (다시 친다. 더 세게) 배고프단 소리를 한 번만 들었으면 좋겠어.",
+    "en": "More of them. Downstairs is full. (He stops.) ...Full, and they don't eat. I'm a kitchen man, that's all I know. Three hundred went in and the bread doesn't go down. (He starts again, harder.) I'd give a lot to hear one of them say they're hungry."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "house_bread_count"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "abbess",
+   "text": {
+    "ko": "두 사람분을 올리라고 하셔. 한 접시는 늘 그대로 내려와. 누구 거냐고 물었더니, 올 사람이 있대. (목소리를 낮춘다) 십구 년째래. 전임 부엌 수사가 그랬어.",
+    "en": "She has me send up two plates. One always comes back untouched. I asked whose it was. Someone who's coming, she said. (He lowers his voice.) Nineteen years of it. The brother before me told me."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "serei_second_plate"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "bread",
+   "text": {
+    "ko": "(제일 잘 부푼 걸 골라 준다. 고르는 데 한참 걸린다) 뜨거워. 지금 먹어. 지금. …그렇지. 그 소리. 바삭하는 거.",
+    "en": "(He picks out the best risen. It takes him a while.) It's hot. Eat it now. Now. ...There. That sound. That crunch."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "house_bread_got"
+    },
+    {
+     "type": "give_item",
+     "item": "white_bread",
+     "count": 1
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "leave",
+   "text": {
+    "ko": "(등 뒤에서 반죽 치는 소리. 마흔 번이면 멎는다)",
+    "en": "(The slap of dough behind you. It stops at forty.)"
+   },
+   "end": true
+  },
+  {
+   "id": "freed",
+   "text": {
+    "ko": "(솥 다섯 개가 다 끓는다. 밀가루를 뒤집어쓴 얼굴에 땀 자국이 두 줄 났다) 삼백 개! 모자라! 소금 좀 집어 줘, 거기!",
+    "en": "(All five pots are on. There are two tracks of sweat through the flour on his face.) Three hundred! It's not enough! Pass the salt, will you, there!"
+   },
+   "end": true
+  }
+ ]
+}

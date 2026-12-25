@@ -208,3 +208,6 @@
 - **종** `bells.gd` + bells.json: `quests.apply_flags`가 맨 먼저 부른다. 깃발 `bell_<n>`이 켜지면 스폰 `when`·빛 대본·대화 조건이 저절로 따라온다. 새 종 뒤 변화는 새 코드 없이 데이터에 `bell_<n>`만 쓴다.
 - **일감표** `daily.gd` + chores.json·gossips.json: 탐험 틱에서 0.2초마다. 화면은 `scenes/battle/town_life.gd`(동작 `chore_*`는 `tools/base_motions.py`). 캡처 `--daily=1`.
 - **덧붙이기 도구** `tools/story/patch.py` + `tools/story/patches/*.py`: 생성기가 만든 대화·맵에 더할 것은 모두 여기에 쓴다(여러 번 돌려도 같다). 지역 생성기를 다시 돌렸으면 이것과 `tools/story/talk_lines.py`를 다시 돌린다.
+- **낙인** `brand.gd`(힘·물듦·거래, 데이터 brand_powers.json) · **이름의 책** `names_book.gd`(+ name_lines.json) · **따라가는 퀘스트** `quest_track.gd`.
+- **동료** 잡담 `banter.gd` + banters.json(화면은 on_gossip → town_life.gd) · 약속 `vows.gd` + vows.json(turn_manager가 전투 시작에 부른다) · 갈등은 대화 데이터 `companion_talk`(w9_clash.py의 `clash()` 하나로 한 쌍). 대화 노드 `says`(조건이 맞는 첫 글을 text 대신), 조건 `most:<동료>_<표식>`. 깃발 `wait_*`는 긴 휴식에 지워진다.
+- **연금술** `alchemy.gd` + recipes.json(id = 만들어지는 아이템), 창은 `scenes/ui/craft_window.gd`(소지품 창 [재료 섞기], 캡처 `--sheet=1 --craft=1`).

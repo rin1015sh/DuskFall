@@ -2022,7 +2022,10 @@
   {"id": "river_glow_4", "cell": [247, 9], "bright": 2, "dim": 4},
   {"id": "sun_core", "cell": [113, 45], "bright": 1, "dim": 1}
  ],
- "traps": [],
+ "traps": [
+  {"id": "crater_ember", "cell": [112, 48], "dc_find": 14, "dc_disarm": 15, "save": {"ability": "dex", "dc": 14}, "half_on_save": true, "radius": 2, "art": "flame_nozzle.idle", "art_spent": "flame_nozzle.scorched", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "fire"}]},
+  {"id": "field_noon_plate", "cell": [135, 110], "dc_find": 14, "dc_disarm": 14, "save": {"ability": "con", "dc": 14}, "half_on_save": true, "radius": 2, "art": "rune_trap.armed", "art_spent": "rune_trap.spent", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "radiant"}]}
+ ],
  "examines": [
   {
    "id": "garden_petals",

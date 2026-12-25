@@ -430,26 +430,8 @@
    "facing": [0, 1],
    "when": ["serei_went_down", "!dead_serei"]
   },
-  {
-   "id": "cloister_warden_0",
-   "cell": [83, 114],
-   "monster": "priest",
-   "team": "neutral",
-   "name": {"ko": "경비 수사", "en": "Warden Brother"},
-   "faction": "house",
-   "facing": [0, 1],
-   "patrol": [[83, 114], [72, 112], [67, 100], [67, 86]]
-  },
-  {
-   "id": "cloister_warden_1",
-   "cell": [99, 84],
-   "monster": "priest",
-   "team": "neutral",
-   "name": {"ko": "경비 수사", "en": "Warden Brother"},
-   "faction": "house",
-   "facing": [-1, 0],
-   "patrol": [[99, 84], [99, 104], [94, 112], [99, 92]]
-  },
+  {"id": "cloister_warden_0", "cell": [83, 114], "monster": "priest", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [0, 1], "patrol": [[83, 114], [72, 112], [67, 100], [67, 86]], "when": ["!house_wardens_away"]},
+  {"id": "cloister_warden_1", "cell": [99, 84], "monster": "priest", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [-1, 0], "patrol": [[99, 84], [99, 104], [94, 112], [99, 92]], "when": ["!house_wardens_away"]},
   {"id": "cloister_brother_0", "cell": [80, 116], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [0, 1]},
   {"id": "cloister_brother_1", "cell": [86, 116], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [0, 1]},
   {"id": "shelter_brother_0", "cell": [79, 38], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house", "facing": [0, 1]},
@@ -481,15 +463,17 @@
    "when": ["iren_withdrew", "!iren_recruited"]
   },
   {"id": "gardener", "cell": [50, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "정원지기 수사", "en": "Gardener Brother"}, "faction": "house_lay", "facing": [0, 1]},
-  {"id": "cook", "cell": [112, 98], "monster": "commoner", "team": "neutral", "name": {"ko": "부엌 수사", "en": "Kitchen Brother"}, "faction": "house_lay", "facing": [-1, 0]},
+  {"id": "cook", "cell": [112, 98], "monster": "commoner", "team": "neutral", "name": {"ko": "부엌 수사", "en": "Kitchen Brother"}, "faction": "house_lay", "facing": [-1, 0], "dialogue": "house_cook"},
   {"id": "novice_0", "cell": [71, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "어린 수련자", "en": "Young Novice"}, "faction": "house_lay", "facing": [0, -1]},
-  {"id": "novice_1", "cell": [91, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "어린 수련자", "en": "Young Novice"}, "faction": "house_lay", "facing": [0, -1]},
+  {"id": "novice_1", "cell": [91, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "의심하는 수련자 유트", "en": "Yut, a Doubting Novice"}, "faction": "house_lay", "facing": [0, -1], "dialogue": "house_doubter"},
   {"id": "pilgrim_0", "cell": [70, 128], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
   {"id": "pilgrim_1", "cell": [76, 131], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
-  {"id": "pilgrim_2", "cell": [90, 132], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
-  {"id": "pilgrim_3", "cell": [98, 128], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
+  {"id": "pilgrim_2", "cell": [90, 132], "monster": "commoner", "team": "neutral", "name": {"ko": "차례를 기다리는 소프", "en": "Soph, Waiting for a Turn"}, "faction": "pilgrims", "facing": [0, -1], "dialogue": "house_waiting", "when": ["!waiting_sent_home"]},
+  {"id": "pilgrim_3", "cell": [98, 128], "monster": "commoner", "team": "neutral", "name": {"ko": "차례를 기다리는 가렛", "en": "Garet, Waiting for a Turn"}, "faction": "pilgrims", "facing": [0, -1], "dialogue": "house_waiting", "when": ["!waiting_sent_home"]},
   {"id": "pilgrim_4", "cell": [66, 134], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
-  {"id": "pilgrim_5", "cell": [104, 133], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]}
+  {"id": "pilgrim_5", "cell": [104, 133], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
+  {"id": "praying_warden_0", "cell": [78, 70], "monster": "priest", "team": "neutral", "faction": "house", "facing": [0, -1], "name": {"ko": "경비 수사", "en": "Warden Brother"}, "when": ["house_wardens_away"]},
+  {"id": "praying_warden_1", "cell": [83, 70], "monster": "priest", "team": "neutral", "faction": "house", "facing": [0, -1], "name": {"ko": "경비 수사", "en": "Warden Brother"}, "when": ["house_wardens_away"]}
  ],
  "waypoints": [
   {"id": "pilgrim_field", "cell": [96, 128], "name": {"ko": "순례자 들", "en": "Pilgrims' Field"}},
@@ -1454,7 +1438,9 @@
   {"id": "gate_torch_w", "cell": [79, 119], "bright": 2, "dim": 2},
   {"id": "gate_torch_e", "cell": [85, 119], "bright": 2, "dim": 2}
  ],
- "traps": [],
+ "traps": [
+  {"id": "shelter_censer", "cell": [60, 14], "dc_find": 14, "dc_disarm": 14, "save": {"ability": "wis", "dc": 14}, "half_on_save": true, "radius": 1, "art": "gas_grate.idle", "art_spent": "gas_grate.stained", "effects": [{"type": "apply_condition", "id": "slowed", "turns": 3}, {"type": "damage", "dice": "2d6", "damage_type": "necrotic"}], "yields": {"evening_incense": 2, "lost_hour": 1}}
+ ],
  "examines": [
   {
    "id": "shelter_ledger",

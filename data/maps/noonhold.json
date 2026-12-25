@@ -1547,5 +1547,10 @@
    }
   }
  ],
- "source": "original"
+ "source": "original",
+ "traps": [
+  {"id": "gorge_rockfall", "cell": [13, 67], "dc_find": 14, "dc_disarm": 14, "save": {"ability": "dex", "dc": 14}, "half_on_save": true, "radius": 2, "art": "pressure_plate.rune", "art_spent": "pressure_plate.rune_pressed", "effects": [{"type": "damage", "dice": "3d8", "damage_type": "bludgeoning"}, {"type": "apply_condition", "id": "prone", "turns": 1}]},
+  {"id": "cellar_noon_glass", "cell": [174, 62], "dc_find": 15, "dc_disarm": 15, "save": {"ability": "con", "dc": 14}, "half_on_save": true, "radius": 1, "art": "rune_trap.armed", "art_spent": "rune_trap.spent", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "radiant"}], "yields": {"noon_glass": 3}}
+ 
+ ]
 }

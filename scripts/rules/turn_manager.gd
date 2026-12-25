@@ -172,6 +172,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	_sort_order()
 	Encounters.combat_start(world)  # 난이도 수치·증원 예고
 	HoldOut.combat_start(world)  # 버티기 알림
+	load("res://scripts/rules/vows.gd").combat_start(world, order)  # 마지막 밤의 약속
 	EventBus.on_combat_start.emit()
 	for c: Node in order:
 		load("res://scripts/rules/item_traits.gd").fire("combat_start", c)

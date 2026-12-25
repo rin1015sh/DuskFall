@@ -2436,5 +2436,10 @@
   {"kind": "lantern", "cell": [76, 64], "y": 6.0, "n": 5, "w": 12, "h": 2.0, "sz": 0.75, "still": true},
   {"kind": "lantern", "cell": [56, 64], "y": 3.0, "n": 3, "w": 6, "h": 2.0, "sz": 0.75, "still": true},
   {"kind": "lantern", "cell": [97, 84], "y": 2.6, "n": 4, "w": 5, "h": 2.0, "sz": 0.75, "still": true}
+ ],
+ "traps": [
+  {"id": "festival_powder", "cell": [26, 80], "dc_find": 15, "dc_disarm": 15, "save": {"ability": "dex", "dc": 15}, "half_on_save": true, "radius": 2, "art": "flame_nozzle.idle", "art_spent": "flame_nozzle.scorched", "effects": [{"type": "damage", "dice": "5d6", "damage_type": "fire"}]},
+  {"id": "quarter_ward", "cell": [111, 30], "dc_find": 16, "dc_disarm": 16, "save": {"ability": "wis", "dc": 15}, "half_on_save": true, "radius": 2, "art": "rune_trap.armed", "art_spent": "rune_trap.spent", "effects": [{"type": "damage", "dice": "5d6", "damage_type": "force"}]}
+ 
  ]
 }

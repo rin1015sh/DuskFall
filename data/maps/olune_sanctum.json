@@ -2057,5 +2057,9 @@
   {"kind": "lantern", "cell": [64, 65], "y": 0.16, "n": 5, "w": 6, "h": 0.0, "sz": 0.42, "col": "#f2d9a0", "still": true, "when": ["os_bell_e"]},
   {"kind": "lantern", "cell": [52, 69], "y": 0.16, "n": 5, "w": 6, "h": 0.0, "sz": 0.42, "col": "#f2d9a0", "still": true, "when": ["os_bell_e"]},
   {"kind": "lantern", "cell": [61, 70], "y": 0.16, "n": 3, "w": 4, "h": 0.0, "sz": 0.42, "col": "#f2d9a0", "still": true, "when": ["os_bell_e"]}
+ ],
+ "traps": [
+  {"id": "cloister_chime", "cell": [45, 47], "dc_find": 15, "dc_disarm": 15, "save": {"ability": "con", "dc": 15}, "half_on_save": true, "radius": 1, "art": "gas_grate.idle", "art_spent": "gas_grate.stained", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "thunder"}], "yields": {"bell_chip": 3}}
+ 
  ]
 }

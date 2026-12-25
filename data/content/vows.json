@@ -1,0 +1,118 @@
+{
+ "schema": "vow_v1",
+ "note_ko": "마지막 밤의 약속(vows.gd): 깃발 vow_<id>가 있고 against와 싸우기 시작하면 한 번",
+ "vows": [
+  {
+   "id": "torvan",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_shield",
+   "give": "you",
+   "turns": 3,
+   "text": {
+    "ko": "뒤에 서라. 이번엔 안 닫는다.",
+    "en": "Behind me. This one's not closing."
+   },
+   "source": "original"
+  },
+  {
+   "id": "tis",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_strike",
+   "give": "both",
+   "turns": 3,
+   "text": {
+    "ko": "신호 봤어. 내가 뒤에서.",
+    "en": "Got your signal. I'll take the back."
+   },
+   "source": "original"
+  },
+  {
+   "id": "isern",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_rise",
+   "give": "me",
+   "turns": 100,
+   "text": {
+    "ko": "깨운다고 했죠. 계산에 넣어 뒀어요.",
+    "en": "You said you'd wake me. I've put it in the sums."
+   },
+   "source": "original"
+  },
+  {
+   "id": "bruna",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_rise",
+   "give": "me",
+   "turns": 100,
+   "text": {
+    "ko": "오늘 장례 휴무예요. 전부 다요.",
+    "en": "No funerals today. That goes for everyone."
+   },
+   "source": "original"
+  },
+  {
+   "id": "leonic",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_shield",
+   "give": "you",
+   "turns": 3,
+   "text": {
+    "ko": "제 뒤로 오십시오. 예의상이 아닙니다.",
+    "en": "Get behind me. This isn't courtesy."
+   },
+   "source": "original"
+  },
+  {
+   "id": "iren",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_rise",
+   "give": "me",
+   "turns": 100,
+   "text": {
+    "ko": "손, 놓지 마세요. 한 번은 돌아올게요.",
+    "en": "Don't let go. I'll come back once."
+   },
+   "source": "original"
+  },
+  {
+   "id": "sayra",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_shield",
+   "give": "you",
+   "turns": 3,
+   "text": {
+    "ko": "안 놔. 이번엔.",
+    "en": "Not letting go. Not this time."
+   },
+   "source": "original"
+  },
+  {
+   "id": "orso",
+   "against": [
+    "vesperon"
+   ],
+   "condition": "vow_strike",
+   "give": "both",
+   "turns": 3,
+   "text": {
+    "ko": "네 박자에 들어간다. 하나, 둘—",
+    "en": "Coming in on your beat. One, two—"
+   },
+   "source": "original"
+  }
+ ]
+}

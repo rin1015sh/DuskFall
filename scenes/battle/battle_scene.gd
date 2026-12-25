@@ -330,6 +330,8 @@ func _ready() -> void:
 		if str(args["sheet"]) == "party":
 			sheet.view_mode = "party"  # 캡처용: --sheet=party
 		sheet.show_for(world, selected)
+		if args.has("craft"):
+			sheet.CraftWindow.open.call_deferred(sheet)
 		if args.has("card"):
 			sheet.open_card.call_deferred(str(args["card"]))  # 캡처용: --sheet=1 --card=<아이템>(세부 카드 — 장착 전후 모습)
 	if args.has("loot"):

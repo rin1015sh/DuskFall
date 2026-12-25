@@ -1,0 +1,300 @@
+{
+ "schema": "dialogue_v1",
+ "id": "clash_leonic_isern",
+ "note_ko": "동료의 갈등(w9_clash.py) — leonic_isern",
+ "speaker": {
+  "ko": "레오닉과 이세른",
+  "en": "Leonic and Isern"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "clash_leonic_isern_2"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "clash_leonic_isern_1"
+   ],
+   "node": "again"
+  }
+ ],
+ "companion_talk": {
+  "who": "leonic",
+  "requires": [
+   "leonic_in_party",
+   "isern_in_party",
+   "!clash_leonic_isern_ok",
+   "!wait_clash_leonic_isern",
+   "isern_memory_restored"
+  ],
+  "priority": 40
+ },
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(레오닉의 그림자가 먼저 이세른 쪽으로 기울어 있다) 여쭙겠습니다. 그 계산으로 몇 사람이 죽었습니까. (이세른이 펜을 놓는다) 일곱 도시. 그 뒤로는 안 셌어. (레오닉) 제 아버지는 백열둘을 세셨습니다. 적어도 세셨죠.",
+    "en": "(Leonic's shadow is already leaning toward Isern.) May I ask. How many people died of that calculation? (Isern puts the pen down.) Seven cities. I stopped counting after that. (Leonic) My father counted a hundred and twelve. He did, at least, count."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "레오닉 말이 맞아요. 세는 건 해야 해요.",
+      "en": "Leonic's right. Someone has to count them."
+     },
+     "goto": "with_leaver"
+    },
+    {
+     "text": {
+      "ko": "이세른은 이미 알아요. 그걸로 충분히 벌받고 있어요.",
+      "en": "Isern knows. That's punishment enough."
+     },
+     "goto": "with_other"
+    },
+    {
+     "text": {
+      "ko": "[설득] 둘 다 남의 장부를 물려받은 사람이에요.",
+      "en": "[Persuasion] You've both been left with someone else's ledger."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 13
+     },
+     "success": "calmed",
+     "fail": "ignored"
+    },
+    {
+     "text": {
+      "ko": "(끼어들지 않는다)",
+      "en": "(Stay out of it)"
+     },
+     "goto": "ignored"
+    }
+   ]
+  },
+  {
+   "id": "with_leaver",
+   "text": {
+    "ko": "(이세른) …같이 세어 줄래? 혼자서는 숫자가 자꾸 얼굴이 돼. (레오닉이 모자를 벗고 앉는다)",
+    "en": "(Isern) ...Would you count with me? On my own, the numbers keep turning into faces. (Leonic takes off the hat and sits down.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_ok"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "with_other",
+   "text": {
+    "ko": "(모자챙이 내려간다) 충분하다. 저희 집에서도 자주 쓰던 말입니다.",
+    "en": "(The brim of the hat comes down.) 'Enough.' We used that word a great deal at home."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_1"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_leonic_isern"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "ignored",
+   "text": {
+    "ko": "(이세른이 편지지를 접는다. 레오닉의 그림자가 한 박자 늦게 물러난다)",
+    "en": "(Isern folds the paper. Leonic's shadow draws back, a beat late.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_1"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_leonic_isern"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "calmed",
+   "text": {
+    "ko": "(이세른) 네 아버지 장부, 지금도 있어? (레오닉) …있습니다. (이세른) 내 것도 있어. 둘 다 펴 놓자. 끝까지.",
+    "en": "(Isern) Your father's ledger. Do you still have it? (Leonic) ...I do. (Isern) I have mine. Let's open them both. To the last page."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_ok"
+    },
+    {
+     "type": "xp",
+     "add": 100
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "again",
+   "text": {
+    "ko": "한 번 더 여쭙겠습니다, 예의를 갖춰서요. (그림자가 레오닉보다 먼저 일어선다) 저 사람은 용서받고 제 아버지는 아닙니까. 그 차이를 말씀해 주시지 못하면, 다음에는 여쭙지 않고 가겠습니다.",
+    "en": "I'll ask once more, as politely as I can. (The shadow stands up before Leonic does.) Isern is forgiven, and my father isn't. If you can't tell me the difference, next time I won't ask. I'll go."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "차이는 하나예요. 이세른은 지금 고치러 가고 있어요. 용서한 적은 없어요.",
+      "en": "There's one difference. Isern's on the way to put it right. I never said forgiven."
+     },
+     "goto": "calmed2"
+    },
+    {
+     "text": {
+      "ko": "그건 당신 아버지 문제예요.",
+      "en": "That's about your father, not Isern."
+     },
+     "goto": "warned"
+    },
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "warned"
+    }
+   ]
+  },
+  {
+   "id": "calmed2",
+   "text": {
+    "ko": "(오래 생각한다) …고치러 간다. 그건 셀 수 있군요. (이세른을 본다) 가는 길을 세겠습니다.",
+    "en": "(A long thought.) ...On the way to put it right. Now that can be counted. (To Isern.) I'll count the steps."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_ok"
+    },
+    {
+     "type": "xp",
+     "add": 100
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "warned",
+   "text": {
+    "ko": "감사합니다. (예의상도 아니었다)",
+    "en": "Thank you. (It wasn't even a courtesy.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_2"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_leonic_isern"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "(모자, 장갑, 작은 가방. 그림자는 이미 길에 나가 있다) 여쭙지 않겠다고 했지요. 약속은 지킵니다. 그것 하나는 아버지와 달라서.",
+    "en": "(Hat, gloves, a small case. The shadow's already out on the road.) I said I wouldn't ask. I keep my word. It's the one way I'm not like my father."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "[설득] 하나만 더 달라져 봐요. 남아요.",
+      "en": "[Persuasion] Be unlike him one more way. Stay."
+     },
+     "requires": [
+      "sour:leonic"
+     ],
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 16
+     },
+     "success": "stays",
+     "fail": "goes"
+    },
+    {
+     "text": {
+      "ko": "[설득] 하나만 더 달라져 봐요. 남아요.",
+      "en": "[Persuasion] Be unlike him one more way. Stay."
+     },
+     "requires": [
+      "!sour:leonic"
+     ],
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 10
+     },
+     "success": "stays",
+     "fail": "goes"
+    },
+    {
+     "text": {
+      "ko": "잘 가요, 레오닉 바르탄.",
+      "en": "Goodbye, Leonic Vartan."
+     },
+     "goto": "goes"
+    }
+   ]
+  },
+  {
+   "id": "stays",
+   "text": {
+    "ko": "(그림자가 돌아온다. 레오닉보다 먼저 앉는다) …저것이 저보다 솔직하군요. (모자를 벗는다)",
+    "en": "(The shadow comes back, and sits down before Leonic does.) ...It's more honest than I am. (The hat comes off.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_ok"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "goes",
+   "text": {
+    "ko": "바르탄은 빼 주십시오. (그림자가 한 박자 늦게 손을 흔든다. 그쪽은 섭섭했던 모양이다)",
+    "en": "Leave off the Vartan, please. (A beat late, the shadow waves. That one, it seems, was sorry to go.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_leonic_isern_ok"
+    },
+    {
+     "type": "set_flag",
+     "flag": "leonic_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "leonic"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

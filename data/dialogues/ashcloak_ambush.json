@@ -23,84 +23,7 @@
   ],
   "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "거기 서. 소매 걷어. 손등. (바위 위에서 활시위가 당겨진다) …역시. 반쪽 해. 미안하지만 너희는 여기까지다.",
-        "en": "Stop there. Roll up your sleeve. The hand. (A bowstring creaks on the rocks above.) ...Thought so. Half a sun. Sorry, but this is as far as you go."
-      },
-      "auto": [
-        {
-          "ability": "wis",
-          "skill": "insight",
-          "dc": 13,
-          "tag": "ashcloak_reluctant",
-          "line": {
-            "ko": "(통찰) 목소리가 지쳤다. 좋아서 하는 일이 아니다.",
-            "en": "(Insight) Her voice is tired. She takes no joy in this."
-          }
-        },
-        {
-          "ability": "int",
-          "skill": "history",
-          "dc": 15,
-          "tag": "ashcloak_heraldry",
-          "line": {
-            "ko": "(역사) 재로 물들인 망토 — 사라진 왕국 에셀모어 기사들의 상복이다.",
-            "en": "(History) Ash-dyed cloaks: mourning dress of the knights of fallen Ethelmore."
-          }
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.",
-            "en": "Why kill us? We don't even know what this is."
-          },
-          "goto": "why"
-        },
-        {
-          "text": {
-            "ko": "재로 물들인 망토… 에셀모어 기사인가?",
-            "en": "Ash-dyed cloaks... knights of Ethelmore?"
-          },
-          "requires": [
-            "ashcloak_heraldry"
-          ],
-          "goto": "heraldry"
-        },
-        {
-          "text": {
-            "ko": "[토르방] 그 망토. 일곱째 관문의…",
-            "en": "[Torvan] That cloak. From the Seventh Gate..."
-          },
-          "requires": [
-            "torvan_in_party"
-          ],
-          "goto": "torvan"
-        },
-        {
-          "text": {
-            "ko": "[위협] 활 내려. 다섯으로 우릴 못 막는다.",
-            "en": "[Intimidation] Bows down. Five of you won't stop us."
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "intimidation",
-            "dc": 16
-          },
-          "success": "withdraw",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "덤벼라.",
-            "en": "Come on, then."
-          },
-          "goto": "fight"
-        }
-      ]
-    },
+    {"id": "greet", "text": {"ko": "거기 서. 소매 걷어. 손등. (바위 위에서 활시위가 당겨진다) …역시. 반쪽 해. 미안하지만 너희는 여기까지다.", "en": "Stop there. Roll up your sleeve. The hand. (A bowstring creaks on the rocks above.) ...Thought so. Half a sun. Sorry, but this is as far as you go."}, "auto": [{"ability": "wis", "skill": "insight", "dc": 13, "tag": "ashcloak_reluctant", "line": {"ko": "(통찰) 목소리가 지쳤다. 좋아서 하는 일이 아니다.", "en": "(Insight) Her voice is tired. She takes no joy in this."}}, {"ability": "int", "skill": "history", "dc": 15, "tag": "ashcloak_heraldry", "line": {"ko": "(역사) 재로 물들인 망토 — 사라진 왕국 에셀모어 기사들의 상복이다.", "en": "(History) Ash-dyed cloaks: mourning dress of the knights of fallen Ethelmore."}}], "options": [{"text": {"ko": "메라가 안부 전하래요. 죽 남았다고.", "en": "Mera sends her regards. There's porridge left."}, "goto": "mera", "requires": ["kiln_message"]}, {"text": {"ko": "왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.", "en": "Why kill us? We don't even know what this is."}, "goto": "why"}, {"text": {"ko": "재로 물들인 망토… 에셀모어 기사인가?", "en": "Ash-dyed cloaks... knights of Ethelmore?"}, "requires": ["ashcloak_heraldry"], "goto": "heraldry"}, {"text": {"ko": "[토르방] 그 망토. 일곱째 관문의…", "en": "[Torvan] That cloak. From the Seventh Gate..."}, "requires": ["torvan_in_party"], "goto": "torvan"}, {"text": {"ko": "[위협] 활 내려. 다섯으로 우릴 못 막는다.", "en": "[Intimidation] Bows down. Five of you won't stop us."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 16}, "success": "withdraw", "fail": "fight"}, {"text": {"ko": "덤벼라.", "en": "Come on, then."}, "goto": "fight"}]},
     {
       "id": "heraldry",
       "text": {
@@ -363,6 +286,7 @@
         "en": "We are done talking. Go. Before the bows come up again."
       },
       "end": true
-    }
+    },
+  {"id": "mera", "text": {"ko": "(활시위가 천천히 풀린다. 바위 위에서 누군가 웃음을 참는다) …그 아주머니는 아무한테나 물을 줘. (긴 숨) 아무한테나는 아니지. 사람 볼 줄은 아니까. 좋아. 말해 봐. 짧게.", "en": "(The bowstring slackens. Up on the rocks someone is trying not to laugh.) ...That woman gives water to anyone. (A long breath.) No. Not anyone. She knows people. All right. Talk. Keep it short."}, "options": [{"text": {"ko": "[설득] 죽 식기 전에 같이 내려가요.", "en": "[Persuasion] Then come down with us before it gets cold."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 10}, "success": "truce", "fail": "decide"}, {"text": {"ko": "왜 우릴 죽이려는 거예요?", "en": "Why do you want us dead?"}, "goto": "why"}]}
   ]
 }

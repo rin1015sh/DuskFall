@@ -71,7 +71,11 @@ func node() -> Dictionary:
 
 
 func text() -> Dictionary:
-	return Law.fill(world, node().get("text", {"ko": "", "en": ""}))
+	var n := node()
+	for s: Dictionary in n.get("says", []):  # 조건이 맞는 첫 말(같은 노드, 다른 첫마디)
+		if requires_met(world, s["requires"]):
+			return Law.fill(world, s["text"])
+	return Law.fill(world, n.get("text", {"ko": "", "en": ""}))
 
 
 ## 지금 고를 수 있는 선택지: [{"index", "text", "kind": "goto|check|save", "dc", "chance"}]

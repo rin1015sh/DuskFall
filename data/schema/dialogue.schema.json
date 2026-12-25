@@ -185,6 +185,19 @@
         "text": {
           "$ref": "#/$defs/text"
         },
+        "says": {
+          "$comment": "조건이 맞는 첫 항목의 글을 text 대신 쓴다(마지막 밤의 첫마디)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["requires", "text"],
+            "properties": {
+              "requires": {"type": "array", "items": {"type": "string"}},
+              "text": {"$ref": "#/$defs/text"}
+            }
+          }
+        },
         "pose": {
           "$comment": "말하는 이가 필드에서 하는 몸짓(scenes/battle/talk_pose.gd). 없으면 말하기 둘을 번갈아, none = 가만히",
           "enum": ["say_a", "say_b", "nod", "shake", "fold", "point", "bow", "startle", "none"]

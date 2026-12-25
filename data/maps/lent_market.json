@@ -1712,5 +1712,9 @@
    ]
   }
  ],
- "source": "original"
+ "source": "original",
+ "traps": [
+  {"id": "vault_spring", "cell": [189, 28], "dc_find": 14, "dc_disarm": 15, "save": {"ability": "dex", "dc": 14}, "half_on_save": true, "radius": 0, "art": "spike_trap.half", "art_spent": "spike_trap.bloody", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "piercing"}], "yields": {"clear_spring": 3}}
+ 
+ ]
 }

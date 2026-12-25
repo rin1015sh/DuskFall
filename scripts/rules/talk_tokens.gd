@@ -4,6 +4,7 @@ extends RefCounted
 ##   마음과 소문(deeds.gd·law.gd): regard:tis_deceit(그 동료가 그 표식을 세 번 이상 봤다) · fond:tis · sour:tis(기운 마음 ±3)
 ##   kin:<공동체>(이웃 이상) · shunned:<공동체>(꺼림 이하) · knows:theft(지금 말하는 상대가 기억) · law:<추궁 상태> · wanted:any(어디서든 쫓기는 중) · names:read(이름의 책을 다 읽어 줬다)
 ##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품) · level:5(그 레벨 이상)
+##   most:tis_deceit(세 번 이상 본 표식 중 그 동료가 가장 많이 본 것)
 ## 말하는 사람(who)을 모르는 자리(시작 노드·구역 대화·맵 조건)에서는 살아 있는 파티원 중 한 명이라도 맞으면 된다.
 ## 선택지 앞 꼬리표는 label이 만든다(글에 적지 않는다).
 
@@ -33,6 +34,8 @@ static func met(w: Dictionary, who: Variant, k: String) -> bool:
 			return Interact.count(w, v) > 0
 		"regard":
 			return Deeds.seen_count(w, v.get_slice("_", 0), v.get_slice("_", 1)) >= Deeds.STEADY
+		"most":  # most:tis_deceit — 그 동료가 가장 많이 본 표식(세 번 이상)
+			return Deeds.strongest(w, v.get_slice("_", 0)) == v.get_slice("_", 1) and Deeds.seen_count(w, v.get_slice("_", 0), v.get_slice("_", 1)) >= Deeds.STEADY
 		"fond":
 			return Deeds.leaning(w, v) >= Deeds.STEADY
 		"sour":
@@ -110,7 +113,7 @@ static func problem(k: String, exists: Callable) -> String:
 		return "" if v.is_valid_int() else "level은 숫자"
 	if head in ["fond", "sour"]:
 		return "" if exists.call("regard", v) else "동료 '%s'이(가) regard.json에 없다" % v
-	if head == "regard":
+	if head in ["regard", "most"]:
 		return "" if exists.call("regard", v.get_slice("_", 0)) and Deeds.MARKS.has(v.get_slice("_", 1)) else "동료·표식 '%s'" % v
 	if head in ["kin", "shunned"]:
 		return "" if exists.call("community", v) else "공동체 '%s'이(가) 없다" % v

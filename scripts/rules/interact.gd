@@ -269,6 +269,8 @@ static func disarm(world: Dictionary, c: Node, t: Dictionary, opts: Dictionary =
 	var r := visible_check(world, c, "dex", "sleight_of_hand", int(t["dc_disarm"]), opts)
 	if r["success"]:
 		t["state"] = "disarmed"
+		for item: String in t.get("yields", {}):  # 부품이 쓸 만한 함정(연금술 재료)
+			gain(world, item, int(t["yields"][item]), c)
 	else:
 		take(world, DISARM_KIT, 1, c)
 		t["retry_blocked"] = true

@@ -1932,5 +1932,9 @@
    }
   }
  ],
- "source": "original"
+ "source": "original",
+ "traps": [
+  {"id": "drain_blades", "cell": [57, 24], "dc_find": 14, "dc_disarm": 15, "save": {"ability": "dex", "dc": 14}, "half_on_save": true, "radius": 0, "art": "spike_trap.half", "art_spent": "spike_trap.bloody", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "slashing"}], "yields": {"clear_spring": 1, "construct_plate": 1}}
+ 
+ ]
 }

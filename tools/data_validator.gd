@@ -107,6 +107,18 @@ func _check_talk_tokens() -> void:
 	var TalkTokens: Variant = load("res://scripts/rules/talk_tokens.gd")
 	var exists := func(kind: String, id: String) -> bool:
 		return entries.get(kind, {}).has(id) or (kind == "item" and (entries.get("weapon", {}).has(id) or entries.get("armor", {}).has(id)))
+	for bid: String in entries.get("banter", {}):
+		for t: String in entries["banter"][bid]["entry"].get("when", []):
+			for k: String in t.trim_prefix("!").split("|"):
+				if TalkTokens.is_token(k) and TalkTokens.problem(k, exists) != "":
+					errors.append("잡담 '%s': 조건 '%s' — %s" % [bid, k, TalkTokens.problem(k, exists)])
+	for vid: String in entries.get("vow", {}):
+		if not entries.get("condition", {}).has(str(entries["vow"][vid]["entry"]["condition"])):
+			errors.append("약속 '%s': 없는 상태 '%s'" % [vid, entries["vow"][vid]["entry"]["condition"]])
+	for rid: String in entries.get("recipe", {}):
+		for item: String in [rid] + entries["recipe"][rid]["entry"]["needs"].keys():
+			if not exists.call("item", item):
+				errors.append("제조법 '%s': 없는 아이템 '%s'" % [rid, item])
 	for did: String in entries.get("dialogue", {}):
 		var reqs: Array = []
 		_requires_in(entries["dialogue"][did]["entry"], reqs)

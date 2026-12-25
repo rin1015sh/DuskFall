@@ -13,6 +13,7 @@ const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Plates := preload("res://scripts/rules/plates.gd")
 const Secrets := preload("res://scripts/rules/secrets.gd")
+const Banter := preload("res://scripts/rules/banter.gd")
 const ZoneTalk := preload("res://scripts/rules/zone_talk.gd")
 const Trespass := preload("res://scripts/rules/trespass.gd")
 const Law := preload("res://scripts/rules/law.gd")
@@ -802,6 +803,7 @@ func advance(delta: float) -> void:
 	_update_followers()
 	_update_patrols(delta)
 	Daily.advance(self, delta)
+	Banter.advance(self, delta)
 	for c: Node in walks.keys():
 		if walks.has(c):
 			_step_walk(c, delta)

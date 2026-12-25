@@ -1,0 +1,1558 @@
+{
+ "schema": "banter_v1",
+ "note_ko": "동료끼리 걸으며 주고받는 말(banter.gd). 앞쪽 = 사연에 딸린 말이 먼저. 한 판에 한 번씩",
+ "banters": [
+  {
+   "id": "banter_hat_off",
+   "who": [
+    "torvan",
+    "leonic"
+   ],
+   "when": [
+    "leonic_defied_father"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "모자 벗은 거. 잘했다.",
+      "en": "Taking off the hat. That was well done."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…예의상 감사합니다.",
+      "en": "...Thank you, as a courtesy."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "예의상 말고.",
+      "en": "Not as a courtesy."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…감사합니다.",
+      "en": "...Thank you."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_bad_customer",
+   "who": [
+    "iren",
+    "leonic"
+   ],
+   "when": [
+    "leonic_dark|leonic_stood_by_father"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "당신 아버지는 좋은 고객이에요.",
+      "en": "Your father is a good client."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…모자를 좀 써야겠군요.",
+      "en": "...I believe I'll put my hat on."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "이미 쓰고 있어요.",
+      "en": "You're wearing it."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "더 깊이요.",
+      "en": "Lower."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_god_invoice",
+   "who": [
+    "tis",
+    "bruna"
+   ],
+   "when": [
+    "bruna_goddess_released"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "신 장례 치른 거, 돈은 받았어요?",
+      "en": "That funeral for a god. Did you get paid?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "받을 데가 없잖아.",
+      "en": "By whom?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "내가 청구서 써 줄까요? 목소리 흉내로.",
+      "en": "Shall I write up the bill? I do voices."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…써 봐요. 그분 목소리로.",
+      "en": "...Go on, then. In hers."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_silver_bell",
+   "who": [
+    "bruna",
+    "orso"
+   ],
+   "when": [
+    "orso_confessed"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "은방울, 줬다면서요.",
+      "en": "I heard you gave up the silver bell."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "장례 사제한테 칭찬받으니까 이상하네.",
+      "en": "Feels odd, being praised by a funeral priest."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "칭찬 아니에요. …조금은 맞고.",
+      "en": "It's not praise. ...All right, a little."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_i_knew",
+   "who": [
+    "leonic",
+    "isern"
+   ],
+   "when": [
+    "isern_memory_restored"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "몰랐다면 죄가 아닌가요?",
+      "en": "If you didn't know, is it still a crime?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "나는 알았어요. 그러니 당신은 나보다 나아요.",
+      "en": "I knew. So you're better off than I am."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…위로입니까, 계산입니까.",
+      "en": "...Is that comfort, or arithmetic?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "둘을 나누는 법을 아직 몰라요.",
+      "en": "I never learned to tell them apart."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_did_you_ask",
+   "who": [
+    "torvan",
+    "iren"
+   ],
+   "when": [
+    "act2_started"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "그 안에 있는 사람들. 물어봤나. 가고 싶은지.",
+      "en": "The people in there. Did you ask them if they wanted to go?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "당신 딸은 물어봤나요?",
+      "en": "Did you ask your daughter?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…아니.",
+      "en": "...No."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "저도요.",
+      "en": "Neither did I."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_mister",
+   "who": [
+    "torvan",
+    "tis"
+   ],
+   "when": [
+    "torvan_daughter_woken"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "그 애가 날 아저씨라고 부른다.",
+      "en": "She calls me 'mister.'"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "아저씨 맞잖아요.",
+      "en": "You are a mister."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…그렇지.",
+      "en": "...True."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "나중에 바꿔 부르면, 그때 울어요. 지금 말고.",
+      "en": "When she calls you something else, cry then. Not now."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_still_reaching",
+   "who": [
+    "bruna",
+    "torvan"
+   ],
+   "when": [
+    "torvan_daughter_left"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "그 애 손이요. 안 차가웠어요.",
+      "en": "That child's hand. It wasn't cold."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "만져 봤나.",
+      "en": "You touched it?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "사제잖아요. 차가운 손은 제가 제일 잘 알아요. 그건 아니었어요.",
+      "en": "I'm a priest. I know cold hands better than anyone. That wasn't one."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…고맙다.",
+      "en": "...Thank you."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_same_illness",
+   "who": [
+    "isern",
+    "tis"
+   ],
+   "when": [
+    "tis_mother_tricked|tis_mother_let_go|tis_mother_exposed"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "부치지 못한 편지와 흉내 낸 목소리는 같은 병이에요. 없는 사람한테 말 거는 병.",
+      "en": "Unsent letters and borrowed voices are the same illness. Talking to people who aren't there."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "치료법은요?",
+      "en": "What's the cure?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "몰라요. 알면 내가 먼저 먹었죠.",
+      "en": "I don't know. If I did, I'd have taken it first."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_your_mother",
+   "who": [
+    "bruna",
+    "tis"
+   ],
+   "when": [
+    "tis_mother_tricked|tis_mother_let_go|tis_mother_exposed"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "…괜찮아?",
+      "en": "...You all right?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "네 가지 대답이 있어요. 어느 걸로 할까요?",
+      "en": "I've got four answers to that. Which would you like?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "안 하는 걸로.",
+      "en": "The one where you don't."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…그건 처음 팔아 보네.",
+      "en": "...Never sold that one before."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_clipped_sum",
+   "who": [
+    "sayra",
+    "isern"
+   ],
+   "when": [
+    "act2_started"
+   ],
+   "lines": [
+    {
+     "by": 1,
+     "text": {
+      "ko": "낙인자를 쏘는 손에 낙인이라. 계산이 안 맞아요.",
+      "en": "A brand on the hand that shoots the branded. The sums don't work."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그러니까 장갑을 끼지.",
+      "en": "That's what the glove is for."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_price_on_me",
+   "who": [
+    "orso",
+    "leonic"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "아가씨 아버지가 날 팔려고 했어.",
+      "en": "Your father tried to sell me."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…압니다. 장부에 있었습니다. 값이 꽤 나가더군요.",
+      "en": "...I know. It was in the ledger. You fetched quite a price."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그건 좀 기분 좋네.",
+      "en": "Well, that's a bit flattering."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_partners",
+   "who": [
+    "orso",
+    "tis"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "목소리 흉내로 돈 번다며. 동업할까? 내가 물건, 네가 사연.",
+      "en": "I hear you sell voices. Partners? I bring the goods, you bring the story."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…난 그만뒀어요.",
+      "en": "...I quit."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "나도 그 말 백 번 했어.",
+      "en": "I've said that a hundred times."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_seen_you",
+   "who": [
+    "sayra",
+    "torvan"
+   ],
+   "lines": [
+    {
+     "by": 1,
+     "text": {
+      "ko": "뭐.",
+      "en": "What."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…아니야. 아는 얼굴이랑 닮아서.",
+      "en": "...Nothing. You look like someone I knew."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "수염 때문에 다들 그래.",
+      "en": "It's the beard. Everyone says that."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_mourner",
+   "who": [
+    "bruna",
+    "tis"
+   ],
+   "maps": [
+    "vartan_march",
+    "ashbrook_vale",
+    "forest_ford"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "너 지난번 그 과부 장례식에 있었지.",
+      "en": "You were at that widow's funeral, weren't you."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…조문객이었어요. 아주 진심인.",
+      "en": "...As a mourner. A very sincere one."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "부조는 얼마 했는데.",
+      "en": "How much did you give?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…",
+      "en": "..."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_angry_voice",
+   "who": [
+    "tis",
+    "torvan"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "'뭐.'",
+      "en": "'What.'"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…",
+      "en": "..."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "아저씨 목소리, 우리 아빠랑 비슷해요. 화난 척하는 거.",
+      "en": "You sound like my dad. The pretending-to-be-angry part."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "화난 척 아니다.",
+      "en": "I'm not pretending."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그것도 똑같아.",
+      "en": "He says that, too."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_no_proof",
+   "who": [
+    "isern",
+    "bruna"
+   ],
+   "when": [
+    "!isern_memory_restored"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "신은 증명이 안 돼요.",
+      "en": "A god can't be proven."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "당신 기억도 증명이 안 되잖아요.",
+      "en": "Neither can your memory."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…그건 무슨 뜻이죠.",
+      "en": "...What do you mean by that?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "몰라요. 그냥 해 본 소리예요.",
+      "en": "No idea. It just came out."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_law_of_dusk",
+   "who": [
+    "torvan",
+    "isern"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "법칙이면 뭐가 달라지나.",
+      "en": "So it's a law. What does that change?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "이름을 붙일 수 있어요. 이름을 붙이면 덜 무섭죠.",
+      "en": "You can name it. Named things are less frightening."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그럼 저건 뭐라고 부르지.",
+      "en": "Then what do you call that?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…아직이요.",
+      "en": "...Not yet."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_two_straps",
+   "who": [
+    "leonic",
+    "torvan"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "끈은 왜 두 번 확인하십니까.",
+      "en": "Why do you check your straps twice?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "한 번은 갑옷이고.",
+      "en": "Once is for the armour."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "두 번째는요?",
+      "en": "And the second?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "손이 떨리나 보는 거다.",
+      "en": "To see if my hands are shaking."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_stew",
+   "who": [
+    "torvan",
+    "bruna"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "스튜 말이다.",
+      "en": "About that stew."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "짜죠.",
+      "en": "It's salty."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…말하지 마라.",
+      "en": "...Don't tell her."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "장례 사제가 비밀 하나는 잘 지켜요.",
+      "en": "If a funeral priest is good at one thing, it's secrets."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_coin",
+   "who": [
+    "leonic",
+    "tis"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "그 동전은 한 번도 안 떨어뜨리십니까?",
+      "en": "Do you never drop that coin?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "내기할래요?",
+      "en": "Want to bet?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…아버지가 내기는 이길 때만 하라고 하셨습니다.",
+      "en": "...My father said to bet only when you'll win."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "우리 아빠도요. 근데 우리 아빤 맨날 졌어요.",
+      "en": "So did mine. Mine always lost."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_snoring",
+   "who": [
+    "isern",
+    "torvan"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "어젯밤에 백열두 번 골았어요.",
+      "en": "You snored a hundred and twelve times last night."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "안 골았다.",
+      "en": "I don't snore."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "백십삼 번째는 화를 내면서 골더군요.",
+      "en": "The hundred-and-thirteenth sounded offended."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_letters",
+   "who": [
+    "isern",
+    "leonic"
+   ],
+   "lines": [
+    {
+     "by": 1,
+     "text": {
+      "ko": "편지를 매일 쓰시더군요. 답장은 옵니까?",
+      "en": "You write a letter every night. Do you get answers?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "부치질 않으니까요.",
+      "en": "I don't send them."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "저도 아버지께 그런 편지가 있습니다. 예의상 부치지 않은.",
+      "en": "I have some like that, to my father. Unsent, as a courtesy."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_list_of_drinks",
+   "who": [
+    "bruna",
+    "leonic"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "아가씨, 술은 뭐 좋아해요?",
+      "en": "What do you drink, my lady?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "포도주를… 한 잔이요. 식사 때.",
+      "en": "Wine... one glass. At supper."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그건 약이고요. 술이요, 술.",
+      "en": "That's medicine. I said a drink."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…추천해 주십시오.",
+      "en": "...I'm open to advice."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_shadow_late",
+   "who": [
+    "tis",
+    "leonic"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "그림자가 또 늦었어요.",
+      "en": "Your shadow's late again."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "알고 있습니다. 예의가 없는 편이라.",
+      "en": "I know. It has no manners."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "난 걔 마음에 드는데. 눈치 보다 따라오는 거잖아.",
+      "en": "I like it. It checks the room before it follows."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_lie_count",
+   "who": [
+    "tis",
+    "isern"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "오늘 거짓말 세 번 했어요.",
+      "en": "I told three lies today."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "네 번이에요.",
+      "en": "Four."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…이거까지 세면요?",
+      "en": "...Counting that one?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "네.",
+      "en": "Yes."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_wheat",
+   "who": [
+    "bruna",
+    "isern"
+   ],
+   "maps": [
+    "amber_fields",
+    "seventh_gate",
+    "amber_garden"
+   ],
+   "when": [
+    "act2_started"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "15년째 같은 밀밭이에요. 질리지도 않나.",
+      "en": "Fifteen years, the same field of wheat. You'd think it would get bored."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "밀은 질리지 않아요.",
+      "en": "Wheat doesn't get bored."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그건 증명했어요?",
+      "en": "Have you proven that?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…아니요. 가설이에요.",
+      "en": "...No. It's a hypothesis."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_bell_counts",
+   "who": [
+    "bruna",
+    "torvan"
+   ],
+   "when": [
+    "act2_started"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "종이 또 치네.",
+      "en": "There it goes again."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "몇 번째지.",
+      "en": "How many is that?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "세지 마요. 종은 세라고 치는 게 아니에요.",
+      "en": "Don't count. That's not what bells are for."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "그럼?",
+      "en": "Then what?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "오늘은 여기까지. 그 말이에요.",
+      "en": "'That's enough for today.' That's all it means."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_old_road",
+   "who": [
+    "torvan",
+    "leonic"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "이 길, 행군으로 걸어 봤다.",
+      "en": "I marched this road once."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "그때는 어떤 길이었습니까?",
+      "en": "What was it like?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "길었다.",
+      "en": "Long."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "지금은요?",
+      "en": "And now?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "말동무가 있군.",
+      "en": "There's someone to talk to."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_calledan_shadow",
+   "who": [
+    "isern",
+    "torvan"
+   ],
+   "maps": [
+    "calledan",
+    "gnomon"
+   ],
+   "when": [
+    "act3_started"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "15년 전에 이 성문의 그림자를 쟀어요.",
+      "en": "I measured this gate's shadow, fifteen years ago."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "몇이었나.",
+      "en": "What was it?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "지금하고 같아요. 그게 문제죠.",
+      "en": "The same as now. That's the trouble."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_last_street",
+   "who": [
+    "tis",
+    "bruna"
+   ],
+   "maps": [
+    "calledan"
+   ],
+   "when": [
+    "act3_started"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "저 사람들, 다 깨면 배고프겠다.",
+      "en": "When they all wake up, they'll be hungry."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "15년 치요.",
+      "en": "Fifteen years' worth."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "빵집부터 깨우자고 해요, 우리.",
+      "en": "Let's tell them to wake the baker first."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_quiet_city",
+   "who": [
+    "leonic",
+    "bruna"
+   ],
+   "maps": [
+    "calledan"
+   ],
+   "when": [
+    "act3_started"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "수도에 오면 드레스를 입을 줄 알았습니다.",
+      "en": "I always thought I'd wear a gown to the capital."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "지금 옷도 좋아요. 피만 좀 닦으면.",
+      "en": "What you've got is fine. Bar the blood."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "제 피가 아니라서 예의상 두었습니다.",
+      "en": "It isn't mine. I left it, as a courtesy."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_counting_breath",
+   "who": [
+    "tis",
+    "iren"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "방금 숨 안 쉬었죠.",
+      "en": "You weren't breathing just now."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "쉬는 거예요.",
+      "en": "I was resting it."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그건 내가 써먹어야겠다. '안 훔쳤어요. 쉬는 거예요.'",
+      "en": "I'm stealing that. 'I'm not thieving. I'm resting.'"
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_your_illness",
+   "who": [
+    "isern",
+    "iren"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "당신 병은 멈춘 게 아니라 늘어난 거예요.",
+      "en": "Your illness hasn't stopped. It's been stretched."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "알아요.",
+      "en": "I know."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…아는 사람한테 말한 건 처음이네요.",
+      "en": "...I've never told someone who already knew."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "말해 주는 사람도 처음이에요.",
+      "en": "No one's ever told me, either."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_holding_hands",
+   "who": [
+    "bruna",
+    "iren"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "손 잡는 거, 우리 사제들이랑 똑같네요.",
+      "en": "You hold hands just like our priests do."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "저는 보내 드리려고 잡는 게 아니에요.",
+      "en": "I'm not holding them to send them off."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "알아요. 그래서 무서운 거예요.",
+      "en": "I know. That's what scares me."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_watch",
+   "who": [
+    "torvan",
+    "sayra"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "잠은 자나.",
+      "en": "Do you ever sleep?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "원래 잠이 없어.",
+      "en": "I don't need much."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "보초 선 놈들이 다 그렇게 말했지. 셋째 날에 쓰러졌고.",
+      "en": "Every sentry I knew said that. They dropped on the third day."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…그럼 둘째 날에 깨울게.",
+      "en": "...Then I'll wake you on the second."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_feathers",
+   "who": [
+    "leonic",
+    "sayra"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "활을 가르쳐 주실 수 있습니까?",
+      "en": "Would you teach me the bow?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "왜. 그림자가 있잖아.",
+      "en": "Why? You've got the shadow."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "제 손으로 하는 걸 하나쯤 갖고 싶어서요.",
+      "en": "I'd like to have one thing I do with my own hands."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…모자부터 벗어. 시위에 걸려.",
+      "en": "...Hat off, first. It'll catch the string."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_sleeve",
+   "who": [
+    "sayra",
+    "tis"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "내 장갑 훔쳤지.",
+      "en": "You took my glove."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "돌려놨잖아요.",
+      "en": "I put it back."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "왜 돌려놨어.",
+      "en": "Why'd you put it back?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "안에 해가 있던데요. 난 해는 안 팔아요.",
+      "en": "There was a sun in it. I don't sell suns."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_bow_wax",
+   "who": [
+    "bruna",
+    "sayra"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "활은 왜 자꾸 닦아요?",
+      "en": "Why do you keep polishing that bow?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "너는 종을 왜 닦아.",
+      "en": "Why do you polish the bell?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…칠 일이 없으니까.",
+      "en": "...Because I never get to ring it."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "나는 쏠 일이 없었으면 해서.",
+      "en": "I polish so I won't have to shoot."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_flat_string",
+   "who": [
+    "isern",
+    "orso"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "셋째 줄이 반음 낮아요.",
+      "en": "Your third string is flat."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "알아.",
+      "en": "I know."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "고쳐 줄까요?",
+      "en": "Shall I fix it?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "누가 고치면 도망갈 거야. 진짜로.",
+      "en": "Anyone fixes it, I run. I mean it."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "banter_customers",
+   "who": [
+    "torvan",
+    "orso"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "그 사람들을 손님이라고 부르지 마라.",
+      "en": "Don't call those people customers."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "그럼 뭐라고 불러. 이름을 모르는데.",
+      "en": "What, then? I don't know their names."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그럼 물어봐.",
+      "en": "Then ask."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "…대답을 못 하잖아.",
+      "en": "...They can't answer."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그래도.",
+      "en": "Even so."
+     }
+    }
+   ],
+   "source": "original"
+  }
+ ]
+}

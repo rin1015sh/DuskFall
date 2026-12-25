@@ -8,6 +8,7 @@ signal changed
 signal select_requested(c: Node)
 signal spellbook_requested(c: Node)
 
+const CraftWindow := preload("res://scenes/ui/craft_window.gd")
 const EquipCompare := preload("res://scenes/ui/equip_compare.gd")
 const RarityMark := preload("res://scenes/ui/rarity_mark.gd")
 const WearPreview := preload("res://scenes/ui/wear_preview.gd")
@@ -341,6 +342,8 @@ func _right(c: Node) -> Control:
 	var fill := Control.new()
 	fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(fill)  # 골드는 위 탭 줄에(BG3)
+	if CraftWindow.ready_for(world):
+		head.add_child(CraftWindow.opener(self))
 	if world.get("at_camp", false):
 		var sb := Button.new()
 		sb.text = UiText.t("inventory") if show_stash else UiText.t("camp_stash")
