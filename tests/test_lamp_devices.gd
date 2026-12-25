@@ -98,7 +98,7 @@ func test_map_has_a_lamp_for_every_shadow() -> void:
 		own(n)
 	var g: Node = own(b["world"]["grid"])
 	var shades: Array = g.creatures().filter(func(c: Node) -> bool: return str(c.name).begins_with("lamp_shade_"))
-	assert_eq(shades.size(), 5)
+	assert_eq(shades.size(), 4, "그림자 셋과 등불 끄던 이 하나(2026-12-25 무리 섞기)")
 	for c: Node in shades:
 		assert_true("lamps" in g.zones(g.cell_of(c)) and g.has_flag(g.cell_of(c), "shadow"), "%s: 등불 길 그림자 칸" % c.name)
 	var hero: Node = g.creatures().filter(func(c: Node) -> bool: return str(c.name) == "fighter")[0]
@@ -111,4 +111,4 @@ func test_map_has_a_lamp_for_every_shadow() -> void:
 			for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1)]:
 				reach = reach or (not g.blocks_movement(c + d) and not g.find_path(hero, c + d).get("path", []).is_empty())
 			assert_true(reach, "가로등 %s 옆까지 걸어간다" % c)
-	assert_eq(n, 5, "그림자 수만큼 켤 등이 있다")
+	assert_eq(n, 5, "켤 등 다섯(그림자보다 하나 많다)")

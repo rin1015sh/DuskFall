@@ -164,6 +164,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 	if full:
 		_spend_supplies(world, Difficulty.supplies(world))
 	pass_time(world, -1)
+	load("res://scripts/rules/nonlethal.gd").wake_all(world)
 	var everyone: Array = party.duplicate()
 	everyone.append_array(opts.get("roster", world.get("roster", [])))  # 쉬는 동료도 긴 휴식은 받는다(7단계)
 	for c: Node in everyone:

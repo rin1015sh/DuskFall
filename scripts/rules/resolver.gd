@@ -12,6 +12,7 @@ extends RefCounted
 ## 훅 리스너는 넘겨받은 결과 Dictionary를 고쳐 판정에 끼어든다
 ## (예: on_after_attack_roll에서 res["ac_bonus"] += 5 = Shield).
 
+const Nonlethal := preload("res://scripts/rules/nonlethal.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 ## 굴림 로그용 피해 종류 이름(엔진 로그는 한국어 — 화면 글은 UiText.damage_name)
 const DAMAGE_KO := {"acid": "산", "bludgeoning": "타격", "cold": "냉기", "fire": "화염", "force": "역장", "lightning": "번개",
@@ -208,7 +209,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 			var k := mini(cut, int(r["amount"]))
 			r["amount"] = int(r["amount"]) - k
 			cut -= k
-		res["damage"] = apply_damage(target, rolled, {"crit": res["crit"], "attacker": attacker,
+		res["damage"] = apply_damage(target, rolled, {"crit": res["crit"], "attacker": attacker, "nonlethal": Nonlethal.wants(attacker, atk),
 			"in_combat": ctx.get("in_combat", true), "ignore_resistance": atk.get("tweak", {}).get("ignore_resistance", [])})
 		if attacker.has_cap("bonus_attack_on_crit_kill") and atk.get("weapon", false) and str(atk.get("kind", "")) == "melee" \
 				and (res["crit"] or target.hp == 0) and not atk.get("gwm_bonus", false):
@@ -706,7 +707,10 @@ static func _hp_zero(target: Node, remainder: int, opts: Dictionary, out: Dictio
 		heal(hsrc, maxi(1, hsrc.feature_level("hexblades_curse") + hsrc.ability_mod("cha")), "hexblades_curse")  # 저주받은 대상이 죽으면 회복
 	if target.has_meta("beast_form"):
 		load("res://scripts/rules/effects/wild_shape.gd").revert(target)  # 0 HP(무력화)면 야생 형상이 풀린다
-	if not target.is_player_character:
+	if not target.is_player_character and opts.get("nonlethal", false) and Nonlethal.can(target):
+		_die(target, "기절(비살상)")
+		target.set_meta("spared", true)
+	elif not target.is_player_character:
 		_die(target, "몬스터는 0 HP에서 즉사")
 	elif remainder >= target.hp_max:
 		_die(target, "즉사(남은 피해 %d ≥ 최대 HP %d)" % [remainder, target.hp_max])

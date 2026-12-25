@@ -590,7 +590,7 @@
   },
   {"id": "amber_wraith_0", "cell": [139, 45], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 1]},
   {"id": "amber_wraith_1", "cell": [141, 51], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 1]},
-  {"id": "amber_wraith_2", "cell": [135, 53], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 1]}
+  {"id": "amber_wraith_2", "cell": [135, 53], "monster": "ghoul", "faction": "amber_dead", "facing": [-1, 1], "name": {"ko": "돌아오지 못한 말몰이", "en": "The Drover Who Never Came Back"}}
  ],
  "waypoints": [
   {"id": "march_road", "cell": [10, 128], "name": {"ko": "영지 들머리", "en": "March Road"}},

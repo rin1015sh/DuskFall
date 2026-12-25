@@ -792,7 +792,7 @@
   {"id": "square_wraith_1", "cell": [49, 55], "monster": "amber_wraith", "faction": "gate_dead", "facing": [-1, 0], "when": ["!seventh_anchor_cut"]},
   {"id": "square_wraith_2", "cell": [33, 50], "monster": "amber_wraith", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"]},
   {"id": "square_wraith_3", "cell": [31, 47], "monster": "amber_wraith", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"]},
-  {"id": "square_wraith_4", "cell": [32, 60], "monster": "amber_wraith", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"]},
+  {"id": "square_wraith_4", "cell": [32, 60], "monster": "ghoul", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"], "name": {"ko": "성문 밑에서 굶던 이", "en": "The One Who Starved Below the Gate"}},
   {
    "id": "awake_0",
    "cell": [38, 55],

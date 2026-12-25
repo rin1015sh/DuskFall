@@ -66,6 +66,19 @@ def _save(p, new):
                 tail.append(one)
             elif hit[2] != item:
                 cuts.append((hit[0], hit[1], one))
+        keep = {str(i.get("id")) for i in new[key]}
+        for k, (x, y, it) in prev.items():  # 뺀 항목(뒤의 쉼표·줄바꿈까지)
+            if it.get("id") and str(it["id"]) not in keep:
+                e = y
+                while e < len(text) and text[e] in ", \t\r\n":
+                    e += 1
+                if text[e] != "]":
+                    cuts.append((x, e, ""))
+                else:
+                    b = x
+                    while text[b - 1] in ", \t\r\n":
+                        b -= 1
+                    cuts.append((b, y, ""))
         if tail:
             at = spans[-1][1] if spans else text.rindex("[", 0, end) + 1
             pad = "\n  "

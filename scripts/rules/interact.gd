@@ -389,6 +389,8 @@ static func corpse_contents(corpse: Node) -> Dictionary:
 static func take_from_corpse(world: Dictionary, c: Node, corpse: Node, only: String = "") -> Dictionary:
 	if corpse == null or not corpse.dead:
 		return {"ok": false, "reason": "시체가 아니다"}
+	if corpse.has_meta("spared"):
+		return {"ok": false, "reason": "아직 숨을 쉰다"}
 	var picked: Array = [only] if only != "" else corpse_contents(corpse).keys()
 	for item: String in picked:
 		if corpse.inventory.has(item):

@@ -921,9 +921,8 @@ func _mode_range() -> int:
 		return Physics.throw_range_tiles(c, float(Combat.weapon_data(key.get_slice(":", 1)).get("weight_kg", 1.0)))
 	if key.begins_with("throw_item:") or key.begins_with("throw_potion:"):
 		return Combat.gear_throw_range(c, RulesDB.get_entry("item", key.get_slice(":", 1)))
-	if key == "throw":
-		var obj := Actions._throwable(world, c)
-		return Physics.throw_range_tiles(c, float(obj.get("weight_kg", 10))) if not obj.is_empty() else 0
+	if key.get_slice(":", 0) == "throw":
+		return Actions.Throwing.range_of(world, c, key)
 	var sid := ""
 	if key.begins_with("spell:"):
 		sid = key.trim_prefix("spell:")

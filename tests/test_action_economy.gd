@@ -71,7 +71,7 @@ func test_throw_uses_extra_attack() -> void:
 	Actions.execute(w, f, "attack", Vector2i(2, 0))
 	assert_eq(int(f.turn["action"]), 0, "공격 행동")
 	assert_true(int(f.turn["attacks_left"]) > 0, "추가 공격이 남았다")
-	assert_true(not Actions._throwable(w, f).is_empty(), "옆에 던질 돌")
+	assert_true(not Actions.Throwing.things(w, f).is_empty(), "옆에 던질 돌")
 	assert_eq(Actions.unavailable(w, f, "throw"), "", "남은 공격으로 던지기")
 
 
