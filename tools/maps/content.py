@@ -9,6 +9,16 @@ import json, os
 T = lambda ko, en: {"ko": ko, "en": en}
 J = lambda v: json.dumps(v, ensure_ascii=False)
 OUT = "data/content/regions"
+REWRITE = os.environ.get("DUSKFALL_REWRITE") == "1"
+
+
+def put_new(p, t):
+    """대화·몬스터·일지는 **JSON이 원본**이다(2026-12-25 내러티브 개편). 이미 있는 파일은 다시 쓰지 않는다 —
+    전에는 지역 스크립트를 다시 돌리면 고친 대사와 나중에 넣은 우두머리 단계·예고가 사라졌다. 정말 새로 쓰려면 DUSKFALL_REWRITE=1."""
+    if os.path.exists(p) and not REWRITE:
+        if open(p).read() != t: print("그대로 둠(JSON이 원본):", p)
+        return
+    open(p, "w").write(t)
 
 
 def fxs(s):
@@ -78,7 +88,7 @@ def talk(id, speaker, attitude, nodes, note="", starts=(), on_enter=None, on_fla
     lost = ids - seen - {d["start"]} - {s["node"] for s in d.get("starts", [])}
     assert not lost, (id, "닿지 않는 노드", lost)
     t = "{\n" + "".join(' "%s": %s,\n' % (a, J(b)) for a, b in d.items() if a != "source") + ' "nodes": [\n' + ",\n".join("  " + J(n) for n in nodes) + '\n ],\n "source": "original"\n}\n'
-    json.loads(t); open("data/dialogues/%s.json" % id, "w").write(t)
+    json.loads(t); put_new("data/dialogues/%s.json" % id, t)
     return id
 
 
@@ -89,7 +99,7 @@ def monster(id, base, name, note, art=None, drop=(), **over):
     d.update({"id": id, "name": T(*name), "source": "original", "notes_ko": note}, **over)
     if art: d["art"] = {"image": over.get("image", d["art"]["image"]), "doll": art}
     d.pop("image", None)
-    open("data/monsters/%s.json" % id, "w").write("{\n" + ",\n".join(' "%s": %s' % (k, J(v)) for k, v in d.items()) + "\n}\n")
+    put_new("data/monsters/%s.json" % id, "{\n" + ",\n".join(' "%s": %s' % (k, J(v)) for k, v in d.items()) + "\n}\n")
     return id
 
 
@@ -139,4 +149,4 @@ def book(region, kind, rows, note):
     p = "%s/%s_%s.json" % (OUT, region, kind)
     ids = [r["id"] for r in rows]; assert len(ids) == len(set(ids)), ids
     t = '{\n "schema": "%s_v1",\n "note_ko": %s,\n "%s": [\n' % (s, J(note), kind) + ",\n".join("  " + J(r) for r in rows) + "\n ]\n}\n"
-    json.loads(t); open(p, "w").write(t)
+    json.loads(t); put_new(p, t)

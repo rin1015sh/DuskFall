@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """대화·맵에 덧붙이는 것(2026-12-25). 지역 생성기(tools/maps/*_story.py)가 다시 쓰는 파일에도 다시 얹을 수 있게 따로 둔다.
-  python3 tools/story/patch.py            patches/*.py를 모두 얹는다(여러 번 돌려도 같다)
+  python3 tools/story/patch.py            patches/*.py를 맵에 모두 얹는다(여러 번 돌려도 같다). 대화는 건드리지 않는다 — JSON이 원본(고칠 때는 revise.py)
+  python3 tools/story/patch.py w11_새묶음   새로 쓴 묶음 하나를 대화까지 얹는다
 patches/<묶음>.py가 쓰는 말:
   T(ko, en)                              글
   O(ko, en, goto=…, requires=[…], …)     선택지
@@ -11,7 +12,7 @@ patches/<묶음>.py가 쓰는 말:
   spawn(맵, 항목) · spawn_set(맵, 스폰 id, {…}) · thing(맵, "examines"|"objects"|…, 항목)   맵에 놓기(id가 같으면 갈아 끼운다)
   mood(맵, 빛)                           빛 대본(art.moods)의 바탕에 끼우기
 """
-import glob, json, os, runpy
+import glob, json, os, runpy, sys
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 _open = {}
@@ -211,15 +212,21 @@ def _write_moods(m, items):
 def main():
     env = {k: v for k, v in globals().items() if not k.startswith("_") and k != "main"}
     n = 0
-    for f in sorted(glob.glob("tools/story/patches/*.py")):
+    names = sys.argv[1:]
+    for f in ["tools/story/patches/%s.py" % x for x in names] or sorted(glob.glob("tools/story/patches/*.py")):
         runpy.run_path(f, init_globals=env); n += 1
     for p, j in _open.items():
+        if not names and p.startswith("data/dialogues/") and os.path.exists(p):
+            continue
         out = _save(p, j)
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(out)
     for m, items in _moods.items():
         _write_moods(m, items)
     print("묶음 %d개를 파일 %d개에 얹었다" % (n, len(_open)))
+    sys.path.insert(0, "tools/story")
+    import map_text
+    map_text.apply()  # 조사 글(map_text.json)은 늘 마지막에
 
 
 if __name__ == "__main__":

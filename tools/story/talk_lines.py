@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """대화에 '내가 누구라서 할 수 있는 말'을 더한다(기획서 6-5절, 2026-12-25).
 
-  python3 tools/story/talk_lines.py          # data/dialogues/에 써 넣는다(몇 번 돌려도 같다)
+  python3 tools/story/talk_lines.py          # 아직 없는 말만 data/dialogues/에 더한다. 이미 있는 말은 JSON이 원본이라 두고(2026-12-25), 고칠 때는 revise.py
   python3 tools/story/talk_lines.py --count  # 클래스·종족·배경·기술마다 몇 마디인지
 
 말은 여기 한곳에 모아 둔다 — 지역 생성기(tools/maps/*_story.py)가 대화 파일을 새로 써도 이것만 다시 돌리면 된다.
-우리가 더한 노드는 이름이 tl_로 시작한다. 다시 돌리면 tl_ 노드와 그리로 가는 선택지를 걷어 내고 새로 단다.
+우리가 더한 노드는 이름이 tl_로 시작한다.
 선택지는 늘 목록 끝에 붙는다(실패한 판정이 번호로 저장되므로). 화면은 꼬리표가 있는 말을 앞에 보여 준다.
 꼬리표([클레릭] 등)는 글에 적지 않는다 — 조건에서 만들어진다(scripts/rules/talk_tokens.gd).
 
@@ -256,10 +256,6 @@ def dump(d):
     return "\n".join(out) + "\n}\n"
 
 
-def ours(o):
-    return str(o.get("goto", "")).startswith("tl_") or str(o.get("success", "")).startswith("tl_")
-
-
 def main():
     if "--count" in sys.argv:
         c = collections.Counter(k for l in LINES for r in l["req"] for k in r.lstrip("!").split("|"))
@@ -272,11 +268,10 @@ def main():
         by[l["did"]].append(l)
     for did, ls in by.items():
         d = load(did)
-        d["nodes"] = [n for n in d["nodes"] if not n["id"].startswith("tl_")]
-        for n in d["nodes"]:
-            if n.get("options"):
-                n["options"] = [o for o in n["options"] if not ours(o)]
         ids = {n["id"]: n for n in d["nodes"]}
+        ls = [l for l in ls if l["key"] not in ids]
+        if not ls:
+            continue
         for l in ls:
             seen = "%s_said" % l["key"]
             o = {"text": T(*l["say"]), "requires": l["req"] + ["!" + seen]}
@@ -300,7 +295,7 @@ def main():
             d["nodes"].extend(l["more"])
         with open(os.path.join(DLG, did + ".json"), "w", encoding="utf-8") as f:
             f.write(dump(d))
-    print("말 %d마디를 대화 %d개에 달았다" % (len(LINES), len(by)))
+    print("말 %d마디 가운데 없는 것만 달았다" % len(LINES))
 
 
 if __name__ == "__main__":

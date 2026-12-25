@@ -1,3 +1,4 @@
+import os
 import json
 T=lambda ko,en:{"ko":ko,"en":en}
 w=json.load(open('data/monsters/wight.json'))
@@ -22,7 +23,8 @@ if 'olunes_little_bell' not in s:
      "notes_ko":"지혜 내성 +1. 성역(1레벨)·치유의 기도(2레벨)를 긴 휴식마다 1회씩. 값은 같은 희귀도 목걸이(치유의 말 목걸이 160gp) 기준. 올루네 사원 종탑의 보상.","source":"original","icon":"amber_amulet"}
     i=s.rindex('\n  ]'); s=s[:i]+',\n'+'\n'.join('    '+l for l in json.dumps(it,ensure_ascii=False,indent=2).split('\n'))+s[i:]
     json.loads(s); open(p,'w').write(s)
-# 대화
+# 대화 — 한 번 쓴 뒤로는 JSON이 원본이다(2026-12-25, 고칠 때는 tools/story/revise.py)
+if os.path.exists('data/dialogues/cloister_song.json'): raise SystemExit('대화는 그대로 둠(JSON이 원본)')
 def dlg(d): open('data/dialogues/%s.json'%d['id'],'w').write(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
 o=lambda ko,en,goto=None,**k:{"text":T(ko,en),**({"goto":goto} if goto else {}),**k}
 ck=lambda sk,ab,dc,ok,no:{"check":{"ability":ab,"skill":sk,"dc":dc},"success":ok,"fail":no}

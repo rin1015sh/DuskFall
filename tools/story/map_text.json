@@ -1,0 +1,1398 @@
+{
+ "amber_fields": {
+  "garden_petals": {
+   "fail": [
+    "꽃잎 한 장을 손끝으로 밀어 본다. 밀리지 않는다. 이 들에 이런 꽃을 피울 나무가 있었나.",
+    "Push at one of the petals with a fingertip and it won't be pushed. Was there ever a tree in these fields to drop it?"
+   ]
+  },
+  "moment_harvester": {
+   "success": [
+    "낫을 들어 올린 채다. 이삭 한 줌이 남았다. 베어 놓은 단은 벌써 묶여 있고, 겉옷은 돌담에 개켜 두었다. 이것만 베면 갈 참이었다.",
+    "Scythe raised, one handful of grain left. The cut sheaves are already bound, and his coat lies folded on the wall. This was the last of it, and then he'd have been off."
+   ],
+   "fail": [
+    "낫을 들어 올린 채다. 이삭이 발치에 조금 남았다. 눈은 낫 끝이 아니라 다른 데를 보고 있다.",
+    "Scythe raised, a little grain still standing at his feet. His eyes aren't on the blade. They're on something else."
+   ]
+  },
+  "moment_postman": {
+   "fail": [
+    "우체부가 봉투 하나를 쥐고 있다. 엄지가 글씨를 덮었다. 엄지는 펴지지 않는다.",
+    "The postman is gripping an envelope. His thumb covers the writing, and the thumb won't lift."
+   ],
+   "success": [
+    "손에 편지. 봉투에 「큰 해넘이제 날 꼭 전할 것」. 받는 이 주소는 칼레단.",
+    "A letter in hand. On the envelope: \"Deliver on the day of the Great Sunset without fail.\" Addressed to Calledan."
+   ]
+  },
+  "moment_lovers": {
+   "fail": [
+    "두 사람이 마주 서 있다. 사이에 손바닥 하나가 들어갈까 말까 하다. 다투는 중인지도 모른다.",
+    "Two people, face to face, barely a palm's width between them. They might be quarrelling."
+   ]
+  },
+  "moment_child": {
+   "fail": [
+    "아이가 팔을 크게 휘두른 채 웃는다. 개는 네 발이 다 땅에서 떨어졌다. 둘이 같은 데를 올려다본다.",
+    "The child is laughing, one arm flung wide. All four of the dog's paws are off the ground. They're both looking up at the same thing."
+   ]
+  },
+  "moment_priest": {
+   "fail": [
+    "늙은 사제가 팔을 치켜들고 섰다. 한 손으로 버틸 무게가 아니다. 눈은 서쪽에 가 있다.",
+    "The old priest stands with his arm raised, holding up more weight than one arm should. His eyes are on the west."
+   ]
+  },
+  "moment_soldier": {
+   "success": [
+    "동쪽으로 뛰다 멈췄다. 경계 쪽이다. 뒤에서 쫓아오는 것은 없다. 얼굴이 웃고 있다.",
+    "Stopped mid-run, eastward, toward the border. Nothing is chasing him. He's smiling."
+   ],
+   "fail": [
+    "병사 하나가 뛰다 멈췄다. 달아나는 건지 달려가는 건지, 발만 봐서는 알 수 없다.",
+    "A soldier, stopped mid-run. From the feet alone there's no telling whether he was running from something or to it."
+   ]
+  },
+  "stillvale_rules": {
+   "fail": [
+    "「고요골 규칙」까지는 또렷한데 그 밑은 손때에 번들거려 읽히지 않는다. 여기 사람들은 다 외우는 모양이다.",
+    "\"Stillvale rules\" is clear enough. Below that the board is worn shiny by hands. The people here must know it by heart."
+   ]
+  },
+  "canyon_boulders_look": {
+   "fail": [
+    "절벽 끝에 바위들이 얹혀 있다. 저런 자리에 저절로 멈춰 서는 돌은 드물다.",
+    "Boulders are perched along the clifftops. Stones don't often come to rest in places like that by themselves."
+   ]
+  },
+  "oil_chute_look": {
+   "fail": [
+    "비탈을 따라 나무 홈통이 내려간다. 물길치고는 냄새가 미끈하다.",
+    "A wooden chute runs down the slope. It smells too greasy to be for water."
+   ]
+  },
+  "mill_wheel": {
+   "fail": [
+    "바퀴 축은 멀쩡하다. 그런데 온 힘으로 밀어도 돌지 않는다. 걸린 데가 보이지 않는다.",
+    "The axle is sound. Put your whole weight on the wheel and it still won't turn, and there's nothing you can see jamming it."
+   ]
+  },
+  "crater_lip_look": {
+   "fail": [
+    "가장자리에서 잔돌이 굴러떨어진다. 바닥에 닿는 소리가 생각보다 늦다.",
+    "Pebbles keep slipping over the edge. The sound of them landing comes later than it should."
+   ]
+  },
+  "stillvale_floor_look": {
+   "fail": [
+    "한 걸음마다 마루가 운다. 낡아서인지, 다른 까닭이 있는지.",
+    "The floor groans at every step. It could be age. It could be something else."
+   ]
+  },
+  "stillvale_table": {
+   "fail": [
+    "상이 차려져 있다. 방금 누가 일어난 자리 같은데 의자가 뒤로 밀리지 않았다.",
+    "The table is laid. It looks as if someone just got up, except that the chair was never pushed back."
+   ]
+  },
+  "chapter_register": {
+   "fail": [
+    "기도 시간과 초 값이 몇 해 치 이어진다. 한 쪽만 눌어붙어 떨어지지 않는다. 맞춰 볼 장부가 다른 데 있을 것이다.",
+    "Years of prayer hours and candle money. One page is stuck fast and won't come free. Somewhere there must be another ledger to check it against."
+   ],
+   "success": [
+    "「헌납 인계 — 바르탄 70.」 그 밑에 다른 손으로: 「인계받은 사람들은 어디로 갔는가?」 답은 없다.",
+    "\"Tithe received — Vartan, 70.\" Beneath, in another hand: \"Where did the received go?\" No answer."
+   ]
+  },
+  "frozen_letter": {
+   "fail": [
+    "편지 한 통이 떨어지다 말았다. 겉봉은 땅을 보고 있고, 돌리려 해도 돌아가지 않는다. 배달부는 고요골 쪽으로 가던 길이다.",
+    "A letter, stopped in mid-fall, face down. It won't be turned over. The postman was on the way to Stillvale."
+   ],
+   "success": [
+    "우편배달부 손에서 떨어지던 편지가 무릎 높이에 떠 있다. 겉봉: 「고요골 로웨나에게 — 아버지가.」",
+    "A letter falling from the postman's hand hangs at knee height. On it: \"To Rowena, Stillvale — from Father.\""
+   ]
+  },
+  "feran_wife": {
+   "fail": [
+    "여인의 얼굴은 편안하다. 한쪽 손만 앞으로 나와 있다. 비었는데, 빈손 같지 않은 모양이다.",
+    "Her face is calm. One hand is held out in front of her. It's empty, but it isn't shaped like an empty hand."
+   ]
+  },
+  "bent_lamp": {
+   "fail": [
+    "가로등 기둥이 휘었다. 눈높이에 칼자국이 촘촘하다. 장난으로 낸 것치고는 간격이 고르다.",
+    "The lamppost is bent. At eye level it's crowded with knife cuts, spaced too evenly for idle whittling."
+   ]
+  },
+  "festival_cart": {
+   "fail": [
+    "꽃을 가득 실은 수레다. 수레꾼은 팔지도 내리지도 않고, 주먹 하나를 쥔 채 서쪽을 본다.",
+    "A cart piled with flowers. The carter is neither selling nor unloading. One fist is closed, and the face is turned west."
+   ]
+  },
+  "river_ceiling": {
+   "fail": [
+    "강이 머리 위로 지나간다. 물소리가 없다. 저만한 물이 한 방울도 쏟아지지 않는다. 자꾸 어깨가 움츠러든다.",
+    "A river passes overhead without a sound. So much water, and not one drop of it comes down. It's hard not to hunch your shoulders."
+   ]
+  },
+  "river_bed_note": {
+   "fail": [
+    "짚자리와 빈 그릇. 누가 강바닥에서 꽤 지냈다. 벽에 뭔가 새겼는데 물이끼가 덮었다.",
+    "A straw bed and an empty bowl. Someone lived down here a good while. They cut something into the wall, but the river weed has covered it."
+   ]
+  },
+  "camp_boats": {
+   "fail": [
+    "물도 없는 언덕에 강배가 올라와 있다. 밑창이 긁힌 자국투성이다. 뱃전의 글씨는 칠이 벗겨져 읽히지 않는다.",
+    "River boats, on a hill, with no water anywhere near. The hulls are scraped raw. Whatever was painted on the bows has flaked away."
+   ]
+  },
+  "wave_look": {
+   "fail": [
+    "밀밭이 한쪽으로 누워 있다. 바람은 없다. 옷자락이 스치자 어디선가 유리 긁는 소리가 난다.",
+    "The wheat leans all one way. There is no wind. A sleeve brushes past, and from somewhere comes a sound like scraped glass."
+   ]
+  },
+  "small_prints": {
+   "fail": [
+    "작은 맨발 자국이 북서쪽 숲에서 나왔다. 아이들 발인가 했는데 발톱이 길다. 흙이 굳어 언제 찍혔는지 가늠이 안 된다.",
+    "Small bare footprints come out of the woods to the northwest. Children, you'd think, but for the claws. The mud has set too hard to say how old they are."
+   ]
+  },
+  "far_fall": {
+   "fail": [
+    "북쪽 하늘에서 뭔가 번쩍했다. 고개를 돌렸을 때는 벌써 없다. 한 박자 늦게 그쪽에서 소리가 온다.",
+    "Something flashed in the northern sky. By the time you turn your head it's gone. A moment later the sound arrives from that way."
+   ]
+  },
+  "lent_market_sign": {
+   "fail": [
+    "「하루 팝니다」까지 읽힌다. 아랫줄은 모래가 엉겨 뭉개졌다. 화살표만 남쪽을 가리킨다.",
+    "\"Days for sale\" can still be read. The line beneath is caked with sand. Only the arrow is left, pointing south."
+   ]
+  },
+  "border_gone": {
+   "fail": [
+    "벽이 섰던 자리가 휑하다. 한 걸음이면 저쪽이다. 멀리서 뭔가 움직인 것 같은데, 다시 보면 없다.",
+    "There's nothing where the wall stood. One step and you're across. Something seemed to move, far off. Look again and it isn't there."
+   ]
+  }
+ },
+ "amber_garden": {
+  "base_lisea": {
+   "success": [
+    "받침돌에 한 줄이 새겨져 있다. 「리세아.」 다른 석상에는 다 한마디씩 붙어 있는데 여기만 이름뿐이다. 이름 아래로 한 줄이 들어갈 만큼 돌이 비어 있다.",
+    "One word is cut into the base: \"Lisea.\" Every other statue has a line beneath the name. Here there's only the name, and under it a blank space, just wide enough for a line."
+   ],
+   "fail": [
+    "받침돌에 새긴 글이 있다. 볕이 정면으로 들어 홈이 보이지 않는다. 다른 석상보다 짧다는 것만 알겠다.",
+    "There's something cut into the base, but the light falls straight on it and flattens the letters. It's shorter than the others. That much you can tell."
+   ]
+  },
+  "base_first": {
+   "fail": [
+    "받침돌을 읽으려는데 석상의 그림자가 글자 위에 걸린다. 그림자는 비켜 주지 않는다.",
+    "The statue's own shadow lies across the words on its base. It isn't going to move."
+   ]
+  },
+  "base_second": {
+   "fail": [
+    "입을 꾹 다문 석상이다. 받침의 글줄은 꽃가루에 반쯤 묻혔다. 불어도 날리지 않는다.",
+    "The statue's mouth is shut tight. Pollen has half buried the words on the base. Blow on it and it stays put."
+   ]
+  },
+  "base_third": {
+   "fail": [
+    "머리가 헝클어진 석상이다. 받침의 글자가 다른 것보다 급하다. 읽힐 듯 읽히지 않는다.",
+    "The statue's hair is a mess. The letters on its base were cut in more of a hurry than the others, and they won't quite come clear."
+   ]
+  },
+  "base_grandson": {
+   "fail": [
+    "앳된 얼굴이다. 받침의 글씨가 작아 허리를 굽혔는데도 흐리다. 돌이 한 군데만 유난히 매끄럽다.",
+    "A young face. The writing on the base is small, and blurred even when you bend down to it. The stone is oddly smooth in just one spot."
+   ]
+  },
+  "base_teacher": {
+   "fail": [
+    "노인의 석상이다. 받침의 글줄이 거칠게 일어나 있다. 돌이 상한 것인지, 누가 그런 것인지.",
+    "A statue of an old scholar. The words on the base have been roughed up. Weather, perhaps, or a person."
+   ]
+  },
+  "fallen_wall": {
+   "fail": [
+    "담이 무너졌다. 틈 너머로 바깥 오솔길이 보인다. 돌이 흩어진 모양이 어딘가 거꾸로다.",
+    "The wall has fallen, and through the gap there's a path outside. Something about the way the stones are scattered is back to front."
+   ]
+  },
+  "arbor_vines": {
+   "fail": [
+    "덩굴이 시렁을 덮었다. 푸르기는 한데 여름 덩굴 같지가 않다. 단 아래로 정원이 한눈에 든다.",
+    "Vines cover the arbor. They're green, but not the way summer vines are green. Below the terrace the whole garden lies open."
+   ]
+  },
+  "supper_table": {
+   "fail": [
+    "저녁이 차려져 있고 김이 멎어 있다. 식구가 많은 집이다. 의자 하나로 자꾸 눈이 간다.",
+    "Supper is on the table, its steam gone still. A large family. Your eye keeps going back to one of the chairs."
+   ]
+  },
+  "still_cradle": {
+   "fail": [
+    "요람을 밀어 본다. 흔들리지 않는다. 곁에 놓인 의자가 요람 쪽으로 바짝 당겨져 있다.",
+    "Give the cradle a push. It doesn't rock. The chair beside it has been pulled up close."
+   ]
+  },
+  "name_rolls": {
+   "success": [
+    "해마다 한 두루마리. 그해 죽은 이들의 이름이다. 뒤로 갈수록 글씨가 작아진다. 종이는 끝마다 넉넉히 남아 있다.",
+    "One roll for every year: the names of that year's dead. The hand grows smaller toward the end. There is paper to spare at the foot of every roll."
+   ],
+   "fail": [
+    "이름, 이름, 또 이름이다. 몇 장을 펼쳐도 한 사람 글씨다. 첫 장과 끝 장을 나란히 놓으니 어딘가 다르다.",
+    "Names, names, more names. Unroll as many as you like, it's always the same hand. Lay the first beside the last, and something has changed."
+   ]
+  },
+  "last_bed": {
+   "success": [
+    "베개에 눌린 자국이 하나. 그 옆에 의자가 하나. 왕비 리세아의 방이다. 다른 방은 다 멈춘 순간인데 여기만 아무 일도 멈춰 있지 않다. 그는 이 저녁만은 붙잡아 두지 않았다.",
+    "A hollow in the pillow. One chair beside the bed. This was Queen Lisea's room. Every other room holds a moment; this one holds nothing at all. Of all his evenings, this is the one he didn't keep."
+   ],
+   "fail": [
+    "침대와 의자뿐인 방이다. 앞서 본 방들과 뭔가 다르다. 방문을 나서면서도 그게 무엇인지 떠오르지 않는다.",
+    "A bed and a chair, nothing more. It's different from the other rooms in some way. You're at the door again and still can't name it."
+   ]
+  }
+ },
+ "ashbrook_vale": {
+  "tower_statue": {
+   "fail": [
+    "받침의 글은 이끼가 파먹었다. 「뒤쪽」 한 마디만 남았다. 돌아가 볼 까닭은 되겠다.",
+    "Moss has eaten the words on the plinth. Only \"rear\" is left. It's reason enough to walk around the back."
+   ],
+   "success": [
+    "옛 골짜기 수비대의 석상이다. 받침에 「뒤쪽 바위에 사다리를 걸었다」고 새겨져 있다.",
+    "A statue of the old vale guard. The plinth reads: \"A ladder hangs on the rear rock.\""
+   ]
+  },
+  "farm_ashes": {
+   "fail": [
+    "재가 한쪽으로 쓸려 있다. 바람인지 발인지, 비가 한 번 지나가 버렸다.",
+    "The ash has been swept to one side. Wind, or feet. Rain has been through since."
+   ]
+  },
+  "farm_cellar": {
+   "fail": [
+    "어둡고 눅눅하다. 흙냄새 사이로 먹을 만한 냄새가 섞인다. 내려가 봐야 알겠다.",
+    "Dark and musty. Under the smell of earth there's something that might be food. You'd have to go down to know."
+   ]
+  },
+  "dusk_wolf_corpse": {
+   "fail": [
+    "죽은 늑대다. 파리 한 마리 붙지 않았고 냄새도 없다. 옆에 서 있으면 자꾸 발밑을 보게 된다.",
+    "A dead wolf. Not one fly on it, and no smell. Stand beside it and your eyes keep going to the ground."
+   ]
+  },
+  "shrine_register": {
+   "fail": [
+    "묻은 이의 이름과 날짜다. 뒤로 갈수록 같은 말이 되풀이되는데 촛농에 덮였다. 적은 사람은 이 사당 사제다.",
+    "Names of the buried, and dates. Toward the end one phrase keeps coming back, but candle wax has covered it. The priest of this shrine wrote it."
+   ]
+  },
+  "hollow_boulder_look": {
+   "fail": [
+    "고블린들이 능선에 큰 바위를 올려 두었다. 길을 막으려던 것 같은데 놓은 자리가 엉뚱하다.",
+    "The goblins hauled a big rock up onto the ridge. If it's meant to block the road, they put it in an odd place."
+   ]
+  },
+  "tower_undercroft_look": {
+   "fail": [
+    "마루가 발밑에서 조금 가라앉는다. 한 발 물러서자 천천히 도로 올라온다.",
+    "The boards dip a little underfoot. Step back, and they slowly rise again."
+   ]
+  },
+  "toll_board": {
+   "fail": [
+    "통행세를 적은 판이다. 맨 밑에 칼끝으로 긁은 자국이 있다. 낙서 같은데 누가 문질러 지우려 했다.",
+    "A list of tolls. Near the bottom someone has scratched at the wood with a knife. Someone else has tried to rub it out."
+   ],
+   "success": [
+    "「다리 하나 — 은화 다섯. 짐수레 — 열. 군말 — 스물.」 아래 누가 긁어 써 놓았다: 「강 하류에 여울 있음.」",
+    "\"Bridge — five silver. Cart — ten. Back-talk — twenty.\" Scratched below: \"Ford downstream.\""
+   ]
+  },
+  "trapper_mark": {
+   "fail": [
+    "나무껍질에 칼집이 나 있다. 벗기려던 자국은 아니다. 아는 사람만 읽으라고 낸 표시다.",
+    "There are knife cuts in the bark, and not from stripping it. It's a sign, meant for someone who already knows how to read it."
+   ]
+  },
+  "den_victim": {
+   "fail": [
+    "거미줄에 단단히 싸인 사람이다. 허리춤에 종이 귀퉁이가 나와 있는데, 줄이 들러붙어 손이 닿지 않는다.",
+    "Someone wrapped tight in webbing. The corner of a paper shows at the belt, but the threads stick to your hand before you reach it."
+   ]
+  },
+  "cellar_mushrooms": {
+   "fail": [
+    "축축한 흙에 버섯이 돋았다. 몇 군데는 밑동만 남았다. 벌레는 이렇게 깨끗이 먹지 않는다.",
+    "Mushrooms are coming up through the damp earth. In a few places only the stumps are left, too clean for insects."
+   ]
+  },
+  "toll_loot": {
+   "fail": [
+    "다리를 건너려면 저 집 밑을 지나야 한다. 처마에 잡동사니가 주렁주렁 매달렸다. 장사하는 집 같지는 않다.",
+    "The way across runs beneath that house. All sorts of odds and ends dangle from the eaves. It doesn't look like a shop."
+   ]
+  },
+  "rib_hall_look": {
+   "fail": [
+    "기둥인 줄 알았는데 뼈다. 지붕까지 한 마리다. 이만한 것이 왜 여기 누웠는지는 알 수 없다.",
+    "What looked like pillars are bones, and it's all one animal, right up to the roof. Why a thing that size lay down here, there's no knowing."
+   ]
+  },
+  "bellhollow_sign": {
+   "fail": [
+    "「종골」 두 글자는 남았다. 그 밑의 칼자국은 이끼에 먹혔다. 물은 이정표가 가리키는 쪽에서 내려온다.",
+    "\"Bellhollow\" can still be read. The knife marks beneath are lost in moss. The stream comes down from where the sign is pointing."
+   ]
+  }
+ },
+ "calledan": {
+  "inn_ledger": {
+   "fail": [
+    "마지막 장은 방이 모두 찬 날이다. 이름 옆에 칸이 하나 더 있는데, 잉크가 앞장에 배어 줄이 뒤엉켰다.",
+    "The last page is a night when every room was taken. There's an extra column beside the names, but the ink has bled through and the lines run together."
+   ]
+  },
+  "inn_window": {
+   "fail": [
+    "지붕 너머로 탑이 솟아 있다. 눈이 부셔 끝까지 올려다볼 수 없다. 동쪽 집들만 유난히 어둡다.",
+    "A tower rises beyond the roofs, too bright to follow to the top. The houses to the east are darker than the rest."
+   ]
+  },
+  "west_watch_log": {
+   "fail": [
+    "해마다 같은 글씨로 등불 켠 시각만 적혀 있다. 맨 끝 장이 앞장에 들러붙어 넘어가지 않는다.",
+    "The hours of lamp-lighting, year after year, in the same hand. The last leaf has stuck to the one before it and won't turn."
+   ]
+  },
+  "book_of_names": {
+   "fail": [
+    "왕이 해마다 읽던 이름들이다. 마지막 장은 거의 비었고 여백의 글씨는 번졌다. 왜 거기서 끝났는지는 쓴 사람에게 들어야겠다.",
+    "The names the King read out each year. The last page is nearly bare, and the note in its margin has run. Why it stops there, only the one who wrote it could say."
+   ]
+  },
+  "librarian_note": {
+   "fail": [
+    "사서가 눌러쓴 쪽지다. 「책은 왕께서 직접」까지 읽힌다. 그 뒤는 글자가 겹쳐 있다. 손이 떨린 것 같다.",
+    "A note in the librarian's hand, pressed hard into the paper. \"The King himself\" is legible. After that the letters run over each other, as if the hand shook."
+   ]
+  },
+  "water_plan": {
+   "fail": [
+    "벽 한 면이 도시 물길이다. 손가락으로 따라가다 번번이 놓친다. 내려가서 물 가는 쪽을 보는 편이 빠르겠다.",
+    "One whole wall is the city's waterways. You follow a line with a finger and lose it, again and again. It might be quicker to go down and see which way the water runs."
+   ]
+  },
+  "sewer_marks": {
+   "fail": [
+    "벽 낮은 데에 긁힌 자국이 있다. 쥐가 냈다기엔 줄이 곧다. 사람이 손댈 높이도 아니다.",
+    "Scratches, low on the wall. Too straight for rats. Too low for a person."
+   ]
+  },
+  "float_bed": {
+   "fail": [
+    "수레 속에 누가 먹고 자던 자리가 있다. 벽에 해 그림이 여러 장이다. 다 비슷한데 어딘가 조금씩 다르다.",
+    "Someone ate and slept inside the float. There are drawings of the sun all over the wall, nearly alike, and none of them quite the same."
+   ]
+  },
+  "roof_view": {
+   "fail": [
+    "거리가 끝까지 내려다보인다. 도시가 통째로 숨을 참은 것 같다. 그런데 고개들이 묘하게 가지런하다.",
+    "You can see to the end of the street. It's as if the whole city were holding its breath. The tilt of the heads is strangely even."
+   ]
+  },
+  "drunk_ex": {
+   "fail": [
+    "잔을 높이 든 남자다. 건배하는 것 같은데 마주 잔을 든 사람이 없다.",
+    "A man with his cup held high. It looks like a toast, but nobody is raising a cup back."
+   ]
+  },
+  "father_ex": {
+   "fail": [
+    "아이가 탑 쪽을 가리킨다. 아버지는 고개를 끄덕이려던 참인데, 눈은 딴 데 가 있다.",
+    "The child points toward the tower. The father was about to nod, but his eyes are somewhere else."
+   ]
+  },
+  "orso_mother_ex": {
+   "fail": [
+    "늙은 하프오크 여인이 흰 꽃을 들었다. 다른 손은 소매에 반쯤 가렸고, 거기서 종이 귀퉁이가 조금 나와 있다.",
+    "An old half-orc woman with a white flower. Her sleeve half hides the other hand, and the corner of a paper is showing."
+   ]
+  },
+  "shut_gate": {
+   "fail": [
+    "성문이 닫혀 있다. 들어올 때는 열려 있었다. 문 닫히는 소리를 들은 사람이 없다.",
+    "The gate is shut. It was open when you came in. Nobody heard it close."
+   ]
+  },
+  "feast_board": {
+   "fail": [
+    "축제 알림판이다. 술과 꽃 이야기가 먼저 눈에 든다. 맨 아래 줄은 잉크 빛이 다른데, 붙은 꽃잎이 글자를 가렸다.",
+    "Notices for the feast. Wine and flowers come first. The bottom line is in a different ink, and a petal has stuck across it."
+   ]
+  },
+  "fountain_ex": {
+   "fail": [
+    "분수가 선 채로 멎었다. 물방울마다 눈이 부시다. 바닥에 동전치고는 허연 것이 가득하다.",
+    "The fountain has stopped where it stood, every drop too bright to look at. The basin is full of something, and it's too pale to be coins."
+   ]
+  },
+  "queen_stone": {
+   "fail": [
+    "흰 꽃밭 한가운데 낮은 비석이다. 「리세아」. 이름 아래로 잔금이 줄지어 있다. 장식은 아닌 것 같다.",
+    "A low stone amid white flowers. \"Lisea.\" Fine scratches run in rows beneath the name. They don't look like ornament."
+   ]
+  },
+  "tower_shut": {
+   "fail": [
+    "망루 문이 열리지 않는다. 밀면 안에서 돌 구르는 소리가 난다. 올려다본 꼭대기가 전보다 어둡다.",
+    "The tower door won't open. Push, and something stony shifts inside. The top looks darker than it did."
+   ]
+  },
+  "gaol_well_look": {
+   "fail": [
+    "마른 우물이다. 두레박도 없이 밧줄만 있다. 귀를 기울이자 뭔가 들리다 만다. 바람은 아닌 것 같다.",
+    "A dry well, with a rope and no bucket. Lean in and there's a sound, or there was. It didn't seem like wind."
+   ]
+  }
+ },
+ "drowned_bells": {
+  "sluice_ledger": {
+   "fail": [
+    "여닫은 때가 날마다 적혀 있다. 젖은 장이 엉겨 붙어 마지막 날은 떼어지지 않는다. 마을 어딘가에서 본 글씨 같다.",
+    "Every opening and closing, day by day. The wet pages have stuck together, and the last day won't come free. You've seen this handwriting somewhere in the village."
+   ]
+  },
+  "wet_walker": {
+   "fail": [
+    "물에 불은 몸이다. 물가는 저 아래인데 길 위에 누워 있다. 누가 끌고 온 자국은 없다.",
+    "The body is swollen with water. The shore is a long way down, and yet here it lies on the road. There are no drag marks."
+   ]
+  },
+  "village_notice": {
+   "fail": [
+    "공고문이 물에 불어 번졌다. 「…둔을 마을에서 내쫓았다」까지 읽힌다. 무슨 죄였는지는 마을 사람에게 물어야겠다.",
+    "The notice has swollen and run. \"...Dunn was driven from this village\" is all that's left. You'd have to ask someone here what the crime was."
+   ]
+  },
+  "quarry_marks": {
+   "fail": [
+    "돌 고리는 닳았는데 밧줄은 빳빳하다. 반대쪽 끝이 어디에 매였는지 여기서는 보이지 않는다.",
+    "The stone ring is worn, but the rope is stiff. You can't see from here what the other end is tied to."
+   ]
+  },
+  "doorways": {
+   "fail": [
+    "집마다 문이 열려 있다. 달아난 집이라면 세간이 빠졌을 텐데 그대로다. 문간 바닥만 얼룩진 모양이 이상하다.",
+    "Every door stands open. If they fled, they took nothing with them. The stains on the thresholds are an odd shape."
+   ]
+  },
+  "tuning_verse": {
+   "fail": [
+    "「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 네 줄뿐이다. 무엇을 두고 한 말인지는 적혀 있지 않다.",
+    "\"Dawn speaks with the smallest mouth. Noon laughs with the widest belly. Evening rings true only once it cracks, and night has no tongue.\" Four lines, and nothing to say what they're about."
+   ]
+  },
+  "hagen_letter": {
+   "fail": [
+    "젖어 번진 편지다. 하겐이 촌장 오다에게 썼다. 「…올라올 때까지 수문을 붙들어 주시오.」 뒷면에 다른 글씨로 한마디가 있다. 「미안해요.」",
+    "A letter, blurred by water, from Hagen to the elder, Oda. \"...hold the gate until we come up.\" There are two words on the back in another hand. \"I'm sorry.\""
+   ]
+  },
+  "nameplates": {
+   "fail": [
+    "집집에서 떼어 온 문패가 쉰두 장이다. 버린 것치고는 가지런하다. 누가 왜 옮겼는지는 어디에도 적혀 있지 않다.",
+    "Fifty-two nameplates, taken down from fifty-two doors. They're stacked too neatly to have been thrown away. Nothing says who brought them, or why."
+   ]
+  }
+ },
+ "ember_road": {
+  "ashcloak_orders": {
+   "fail": [
+    "명령서 한 장. 「낙인자는 보는 즉시.」 서명은 마로크 엘스. 일지도 있는데 반쯤 탔다. 이름 하나를 자꾸 피해서 쓴 것 같다.",
+    "An order. \"The marked, on sight.\" Signed Marok Els. There's a journal too, half burned. It seems to keep stepping around a name."
+   ],
+   "success": [
+    "「낙인자는 보는 즉시. 말을 섞지 말 것. 그들은 자기가 무엇인지 모른다 — 그래서 위험하다. 왕은 다시 고르고 있다. — 마로크 엘스」 일지도 한 권: 「베스페론. 오늘도 그 이름을 쓰지 않으려고 '왕'이라고 썼다.」",
+    "\"The marked, on sight. Do not speak with them. They don't know what they are — that is why they are dangerous. The king is choosing again. — Marok Els\" And a journal: \"Vesperon. Today again I wrote 'the king' so I wouldn't write the name.\""
+   ]
+  },
+  "amber_pup": {
+   "fail": [
+    "새끼 늑대다. 손을 내밀어도 피하지 않는다. 눈을 한 번 깜빡이는 데 시간이 걸린다.",
+    "A wolf pup. It doesn't shy from an outstretched hand. When it blinks, the blink takes a while."
+   ]
+  },
+  "ambush_tracks": {
+   "fail": [
+    "수레 자국 위로 발자국이 어지럽다. 몇은 길 가운데서 뚝 끊긴다.",
+    "Footprints crowd the old cart ruts. A few of them simply stop in the middle of the road."
+   ]
+  },
+  "nw_boulder_look": {
+   "fail": [
+    "바위가 구를 듯 구르지 않고 서 있다. 밑이 그늘져 무엇이 받치는지 보이지 않는다.",
+    "The boulder looks about to roll, and doesn't. It's too dark underneath to see what's holding it."
+   ]
+  },
+  "se_boulder_look": {
+   "fail": [
+    "둥근 바위 하나가 길 위쪽에 얹혀 있다. 둘레의 흙이 파헤쳐졌다. 저절로 온 돌은 아니다.",
+    "A round boulder sits above the road. The earth around it has been dug up. It didn't get here by itself."
+   ]
+  },
+  "hill_cache": {
+   "fail": [
+    "돌무더기다. 길 표시로 쌓은 것치고는 낮고, 무덤치고는 작다.",
+    "A heap of stones. Too low for a waymark, too small for a grave."
+   ]
+  },
+  "dead_courier": {
+   "fail": [
+    "재에 반쯤 묻힌 사람이다. 타 버린 가방에서 종이 재가 날린다. 냄새 때문에 더 뒤지지 못한다.",
+    "Someone, half buried in ash. Flakes of burned paper blow out of the bag. The smell puts an end to the search."
+   ]
+  },
+  "roadside_shrine": {
+   "fail": [
+    "해 질 녘에게 바친 작은 사당이다. 버려진 길에 있는 것치고는 깨끗하다.",
+    "A small shrine to dusk. It's clean, for something on an abandoned road."
+   ]
+  },
+  "den_bones": {
+   "fail": [
+    "뼈가 수북하다. 이빨 자국이 깊다. 무엇의 뼈인지까지는 가려내지 못하겠다. 굴 안쪽에서 가는 숨소리가 난다.",
+    "Bones in heaps, deeply gnawed. You can't make out what they belonged to. From further in comes a sound of small, quick breathing."
+   ]
+  },
+  "burrow_marks": {
+   "fail": [
+    "발자국이 서로 밟고 밟혔다. 여러 마리가 한꺼번에 지나갔다. 무엇이 그렇게 급했는지는 흙에 남지 않았다.",
+    "The tracks trample one another. A good many animals came through at once. The dirt doesn't say what the hurry was."
+   ]
+  },
+  "hanging_wagon": {
+   "fail": [
+    "마차가 벼랑 밖으로 반쯤 나가 있다. 다가설 때마다 밧줄이 운다. 짐칸은 들여다보지 못했다.",
+    "The wagon hangs half over the edge. At every step toward it the ropes groan. You don't get close enough to see into the bed."
+   ]
+  },
+  "noon_milestone": {
+   "fail": [
+    "해를 새긴 이정표다. 「한낮 수도원 — 천 계단」. 그 밑은 끌 자국과 숯 글씨가 겹쳐 서로를 지웠다.",
+    "A milestone carved with a sun. \"Noonhold. A thousand steps.\" Below that, chisel marks and charcoal have cancelled each other out."
+   ]
+  }
+ },
+ "fallen_watch": {
+  "cave_runes": {
+   "fail": [
+    "옛 초소의 글씨다. 습기에 뭉개져 「절벽 위」와 「열쇠」만 남았다.",
+    "Old watch script, blurred by damp. Only \"on the cliff\" and \"key\" are left."
+   ],
+   "success": [
+    "옛 초소의 경고문이다: 「절벽 위 큰 놈은 열쇠를 목에 건다.」",
+    "An old watch warning: \"The big one on the cliff wears the key.\""
+   ]
+  },
+  "clearing_tracks": {
+   "fail": [
+    "고블린 발자국이 엉켜 있다. 몇인지 세다가 번번이 놓친다. 동쪽 풀은 밟힌 데가 없다.",
+    "Goblin tracks, all in a tangle. Try to count them and you lose your place. The grass to the east hasn't been trodden at all."
+   ]
+  },
+  "hamon_note": {
+   "fail": [
+    "마차에 쪽지가 꽂혀 있다. 빗물에 번져 「잿개울」과 「외상」만 읽힌다. 갚지 못한 빚인 모양이다.",
+    "A note is stuck to the wagon. Rain has washed out all but \"Ashbrook\" and \"owe\". A debt nobody got to pay, by the look of it."
+   ]
+  },
+  "caravan_packs": {
+   "fail": [
+    "찢어진 짐 자루들이다. 식량은 부스러기까지 털렸다. 자루 하나에 딱딱한 것이 만져지는데, 장작 토막 같다.",
+    "Torn packs, picked clean to the last crumb. There's something hard at the bottom of one. A stick of firewood, it feels like."
+   ]
+  },
+  "cliff_boulder_look": {
+   "fail": [
+    "절벽 끝에 바위 하나가 얹혀 있다. 올려다보고 있으면 지금도 떨어지는 중 같다.",
+    "A boulder is perched on the cliff edge. Look up at it long enough and it seems to be already falling."
+   ]
+  }
+ },
+ "gnomon": {
+  "hall_king": {
+   "fail": [
+    "책을 든 왕의 상이다. 받침에 금이 촘촘한데 세다가 자꾸 틀린다. 끝 쪽의 손톱자국은 너무 얕아 읽히지 않는다.",
+    "The King, holding a book. The base is crowded with notches, and the count comes out different each time. Near the end something was scratched with a nail, too faintly to read."
+   ]
+  },
+  "hall_roster": {
+   "fail": [
+    "경비 근무표다. 이름과 시각이 빽빽하다. 줄 하나에서 눈이 걸리는데, 무엇이 이상한지 짚지 못하겠다.",
+    "The guard roster, dense with names and hours. One line snags the eye. What's wrong with it won't come clear."
+   ]
+  },
+  "gallery_painting": {
+   "fail": [
+    "왕실 식구를 그린 큰 그림이다. 화가 말고 다른 손이 닿은 데가 있다. 높이 걸려 자세히 보이지 않는다.",
+    "A large painting of the royal family. A hand other than the painter's has been at it. It hangs too high to see more."
+   ]
+  },
+  "king_bed": {
+   "fail": [
+    "왕의 침대다. 이불 주름이 자로 잰 듯하다. 먼지가 앉은 방인데 한 군데만 먼지가 없다.",
+    "The King's bed, its blanket creased as if by a ruler. There is dust all over the room, except in one place."
+   ]
+  },
+  "children_room": {
+   "fail": [
+    "작은 침대와 낮은 문고리. 벽에 그어 놓은 금이 벽지 무늬와 섞여 버렸다.",
+    "Small beds, a low door handle. There are lines drawn on the wall, but they've got lost in the pattern of the paper."
+   ]
+  },
+  "servant_niche": {
+   "fail": [
+    "벽 속에 틈이 있다. 쪽지가 겹겹이 붙어 글씨가 서로를 덮었다. 머리 위 어두운 데서 찬 바람이 내려온다.",
+    "There's a gap inside the wall. Notes are pasted over notes until none can be read. A cold draught comes down from the dark overhead."
+   ]
+  },
+  "no_bell": {
+   "fail": [
+    "종이 걸렸던 틀이다. 놋쇠 판의 글은 닦이고 닦여 희미하다. 판을 박은 못 하나가 헐겁다.",
+    "The frame where a bell once hung. The brass plate has been polished until the words are nearly gone. One of the nails that hold it is loose."
+   ]
+  },
+  "top_sun_ex": {
+   "fail": [
+    "손으로 해를 가리자 손가락 사이가 붉다. 이렇게 가까운데 얼굴이 익지 않는다. 눈이 시려 더 볼 수가 없다.",
+    "Hold a hand up to the sun and the light comes red between the fingers. This close, it ought to burn, and it doesn't. The eyes give out before you learn more."
+   ]
+  },
+  "top_dial_ex": {
+   "fail": [
+    "바닥 전체가 해시계판이다. 바늘의 그림자가 천천히 돈다. 그림자가 발등을 스치고 지나갈 때 잠깐 눈이 편하다.",
+    "The whole floor is a sundial, and the needle's shadow creeps around it. As it passes over your feet there's a moment's ease for the eyes."
+   ]
+  },
+  "cellar_beds": {
+   "fail": [
+    "누가 자던 자리다. 벽에 금과 동그라미가 가득하다. 뭔가를 세다가 다른 것을 센 모양이다.",
+    "Someone slept here. The wall is covered in strokes and circles. A tally of something, that turned along the way into a tally of something else."
+   ]
+  },
+  "scaffold_ex": {
+   "fail": [
+    "널이 군데군데 낡았다. 디딜 때마다 어느 쪽에선가 삐걱 소리가 난다. 탑 벽 쪽은 조용하다.",
+    "Some of the boards look old. At every step one of them creaks. It's quieter over by the tower wall."
+   ]
+  }
+ },
+ "greyear_warren": {
+  "warren_sign": {
+   "fail": [
+    "뼈를 엮은 이정표다. 귀, 버섯, 이빨. 오라는 말일까, 오지 말라는 말일까.",
+    "A marker made of bones. An ear, a mushroom, some teeth. It could mean come in. It could mean keep out."
+   ]
+  },
+  "vent_hole": {
+   "fail": [
+    "구멍이 누런 홀씨를 뿜다가 멎는다. 언제 다시 뿜을지 재 보려다 놓친다. 홀씨는 젖은 땅에만 앉는다.",
+    "The hole puffs out yellow spores, then stops. You try to time the next one and miss it. The spores only settle where the ground is wet."
+   ]
+  },
+  "starved_camp": {
+   "success": [
+    "작은 몸 셋이 서로 기대어 있다. 굴 입구까지 스무 걸음. 집에 다 왔는데 들어가지 못했다. 발이 먼저 굳었다. 주머니마다 회색 귀 부적이 있다. 무너진 초소의 고블린들이 차고 있던 것과 같다.",
+    "Three small bodies lean on one another, twenty paces from the mouth of the warren. They had come all the way home and couldn't go in. Their feet froze first. Each carries a grey ear charm, like the ones the band at the watchtower wore."
+   ],
+   "fail": [
+    "작은 몸 셋이 잠든 것처럼 모여 있다. 불을 피운 자리는 없다. 굴 입구가 여기서 빤히 보인다.",
+    "Three small bodies, huddled as if asleep. They never made a fire. The mouth of the warren is in plain sight from here."
+   ]
+  },
+  "niv_claw": {
+   "fail": [
+    "손톱으로 쓴 글과 그림이다. 글은 고블린 말이라 반도 모르겠다. 그림은 네모난 탑 밑으로 난 물길이다. 베껴 둘 만하다.",
+    "Writing and a drawing, done with claws. The words are goblin, and most of them are lost on you. The drawing is of waterways under a square tower. Worth copying."
+   ]
+  },
+  "frozen_brother": {
+   "fail": [
+    "늙은 고블린이 물을 긷다 굳었다. 눈썹이 어디선가 본 눈썹이다. 발치에 실뿌리 같은 것이 밟힌다.",
+    "An old goblin, frozen while drawing water. You've seen those eyebrows somewhere. Something like fine roots gives underfoot."
+   ]
+  },
+  "unworn_kids": {
+   "fail": [
+    "새끼 여덟이 놀다가 그대로 굳었다. 귀 끝 하나 상하지 않았다. 발목에 감긴 버섯 뿌리를 떼려 하자, 뿌리가 먼저 움찔한다.",
+    "Eight little ones, frozen at play. Not so much as an ear-tip is worn. There are mushroom roots around their ankles. Reach to pull one off and it's the root that flinches."
+   ]
+  }
+ },
+ "hill_path": {
+  "archer_perch": {
+   "fail": [
+    "절벽 위에 누가 있던 자리 같은데 해가 눈에 들어 자세히 보이지 않는다. 저기서는 이쪽이 잘 보이겠다.",
+    "Someone may have been up on that cliff, but the sun is in your eyes. From up there, this path would be easy to see."
+   ]
+  }
+ },
+ "house_of_evening": {
+  "shelter_ledger": {
+   "fail": [
+    "기도문 사이에 편지가, 편지 사이에 숫자가 끼어 있다. 일부러 섞어 놓은 순서다. 섞은 사람만 풀 수 있게.",
+    "Letters are slipped between the prayers, and figures between the letters. Someone shuffled these on purpose, into an order only they could undo."
+   ]
+  },
+  "greyears_frozen": {
+   "fail": [
+    "줄 끝에 키 작은 형체가 모여 있다. 등불이 거기까지는 잘 닿지 않는다. 아이들인가 했는데 귀가 길다.",
+    "Short figures stand together at the end of the row, where the lamplight is weakest. Children, you'd think, if it weren't for the ears."
+   ]
+  },
+  "chapel_bell_lamp": {
+   "fail": [
+    "종틀에 종 대신 등불이 걸렸다. 들보가 군데군데 패었다. 얌전히 바꿔 단 자리가 아니다.",
+    "A lamp hangs where a bell should be. The beam is gouged in places. Rough work, for a change of ornament."
+   ]
+  },
+  "chapel_censer_look": {
+   "fail": [
+    "무쇠 향로가 머리 위에서 조금씩 돈다. 바람도 없는데 돈다. 밑에 서 있으면 목덜미가 서늘하다.",
+    "Iron censers turn slowly overhead, though there's no draught to turn them. It isn't a comfortable place to stand."
+   ]
+  },
+  "dorm_floor_look": {
+   "fail": [
+    "마루가 낮게 삐걱인다. 여럿이 쓰는 방인데, 닳은 자국은 한쪽 벽을 따라서만 나 있다.",
+    "The floor creaks, low down. Plenty of people use this room, but the boards are worn only along one wall."
+   ]
+  },
+  "sewer_mouth": {
+   "success": [
+    "언덕 밑으로 물길이 뚫려 있다. 안쪽에 녹슨 쇠창살이 있다. 경첩이 삭아서 힘깨나 쓰면 들어 올릴 수 있을 것 같다.",
+    "A channel cuts under the hill. There's a rusted grate further in. The hinges are nearly eaten through; with enough muscle it might lift."
+   ],
+   "fail": [
+    "언덕 밑으로 물길이 들어간다. 안쪽은 불을 들이대도 어둡다. 쇠 녹 냄새가 물에 섞여 나온다.",
+    "A channel runs in under the hill. Hold a light to it and it's still dark further in. The water comes out smelling of rust."
+   ]
+  },
+  "garden_breach": {
+   "fail": [
+    "담쟁이가 담을 덮었다. 잎이 한 군데만 안쪽으로 꺼져 있다. 그 밑은 절벽이라 가까이 가기가 어렵다.",
+    "Ivy covers the wall. In one place the leaves sag inward. There's a cliff below it, and no easy way to get close."
+   ]
+  },
+  "frozen_garden": {
+   "fail": [
+    "꽃밭이 고요하다. 건드려도 꽃대가 흔들리지 않는다. 날갯짓 소리가 나야 할 것 같은 자리다.",
+    "The flowerbed is quiet. Touch a stem and it doesn't sway. There ought to be a hum of wings here."
+   ]
+  },
+  "pilgrim_cots": {
+   "fail": [
+    "짐마다 쪽지가 꽂혔다. 글씨가 모두 같다. 누운 사람들 가운데 하나가 너무 조용하다.",
+    "There's a note in every bundle, all in the same writing. One of the people lying here is too quiet."
+   ],
+   "success": [
+    "짐마다 같은 쪽지: 「본원에서 쉬면 낫는다.」 그중 하나는 이미 식었다 — 차례를 기다리다.",
+    "The same note in every bundle: \"Rest at the mother house and be healed.\" One of them has gone cold — waiting their turn."
+   ]
+  },
+  "orel_letters": {
+   "fail": [
+    "원장의 책상이다. 끈 한 오라기가 남아 있다. 뭔가를 묶었던 자국대로 꼬불꼬불하다.",
+    "The Abbess's desk. A bit of string has been left behind. It still holds the kinks of whatever it was tied around."
+   ]
+  },
+  "shelter_row_one": {
+   "success": [
+    "빛이 몸을 지나간다. 사람들 너머로 벽이 비친다. 맨 끝 자리에 이름표 하나 — 「이렌 콜」. 그 자리는 비어 있다.",
+    "Light passes through them. You can see the wall behind the people. At the end of the row, a name tag — \"Iren Kol\". The place is empty."
+   ]
+  }
+ },
+ "lent_market": {
+  "gate_prices": {
+   "fail": [
+    "값을 적은 판이다. 한 시간, 하루, 한 해. 맨 밑의 글씨만 유난히 작은데, 모래 먼지가 앉아 읽히지 않는다.",
+    "A board of prices: by the hour, the day, the year. The line at the bottom is much smaller than the rest, and sand has settled over it."
+   ]
+  },
+  "sift_tables": {
+   "fail": [
+    "상 위에 굳은 사람이 누워 있다. 한쪽 팔이 사포로 민 듯 매끈하게 줄었다. 피는 없다. 꼬리표는 뒤집혀 있다.",
+    "One of the stilled is lying on the table. One arm has been rubbed down, smooth as if with sandpaper. There is no blood. The tag has been turned face down."
+   ]
+  },
+  "roof_scuffs": {
+   "fail": [
+    "창고 벽에 신발 자국이 있다. 벽을 걸어 올라간 것 같은 높이다. 이 길로 다니는 사람이 장터 어딘가에 있을 것이다.",
+    "There are shoe marks on the warehouse wall, as high up as if someone had walked it. Whoever uses this way must be somewhere in the market."
+   ]
+  },
+  "fenel_note": {
+   "fail": [
+    "선반의 먼지가 네모나게 비었다. 책 한 권이 빠진 자리다. 둘레를 더듬어 봐도 나오는 것이 없다.",
+    "There's a clean square in the dust on the shelf, the size of a book. You feel around it and turn up nothing."
+   ]
+  },
+  "lent_contract": {
+   "fail": [
+    "글자가 작고 줄이 많다. 갚는 날을 정한 줄로 자꾸 눈이 돌아간다. 어딘가 이상한데 어디인지 짚지 못하겠다.",
+    "The print is small and there are a great many lines. Your eye keeps going back to the one that sets the day of repayment. Something is off, and you can't put a finger on it."
+   ]
+  },
+  "vault_motto": {
+   "fail": [
+    "「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 장사꾼다운 말이다. 액자가 벽에서 조금 떠 있다.",
+    "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" A merchant's sort of wisdom. The frame doesn't sit quite flat against the wall."
+   ]
+  },
+  "debt_ledger": {
+   "fail": [
+    "이름마다 빌린 날과 갚을 날이 있다. 다리야는 하루를 빌려 삼천 하루를 갚아야 한다. 작은 글씨까지 볼 틈은 없다. 장부를 통째로 품에 넣었다.",
+    "Days lent and days owed, name by name. Dariya borrowed one day and owes three thousand. There's no time for the small print. You take the whole ledger."
+   ]
+  }
+ },
+ "lightless_gaol": {
+  "well_rope": {
+   "fail": [
+    "우물 벽 한쪽이 유난히 반들거린다. 물에 닳은 높이가 아니다. 손을 대 보니 손이 꼭 맞는다.",
+    "One part of the well wall is worn to a shine. It's too high for water to have done it. Lay a hand there and the hand fits."
+   ]
+  },
+  "gate_dead": {
+   "fail": [
+    "수문 앞에 뼈가 쌓여 있다. 몇 사람인지 가려내기 어렵다. 모두 문 쪽으로 쓰러졌다. 문을 여는 장치는 이쪽에 보이지 않는다.",
+    "Bones, heaped against the gate. It's hard to tell how many people. They all fell toward it. There's no sign on this side of anything that would open it."
+   ]
+  },
+  "gaol_register": {
+   "fail": [
+    "이름이 여섯이다. 하벨, 시에나, 파벨, 미로. 위층에 도르나, 아래층에 베라. 죄목은 번졌다. 그런데 한 줄이 어딘가 튄다.",
+    "Six names. Havel, Siena, Pavel, Miro. Dorna on the floor above, Vera below. The crimes have blurred. One of the lines stands out from the rest, somehow."
+   ]
+  },
+  "cell_tally": {
+   "fail": [
+    "벽에 그은 금이 스무 개다. 바깥은 열다섯 해인데 여기는 스무 밤이다. 벽 밑 어딘가에서 바람이 샌다.",
+    "Twenty marks on the wall. Fifteen years outside, twenty nights in here. A draught is getting in somewhere low down."
+   ]
+  },
+  "ash_brazier": {
+   "fail": [
+    "재 속에서 종이 반쪽을 건졌다. 「…백성의 끝을 세금이라 부를 수 없다.」 그 뒤는 찢겼다. 불에 든 종이가 용케 덜 탔다.",
+    "You fish half a page out of the ash. \"...may not call his people's endings a tax.\" The rest is torn away. Lucky, for a page that's been in a fire."
+   ]
+  },
+  "seal_press": {
+   "fail": [
+    "빼앗은 물건마다 꼬리표가 달렸다. 선반 끝에 법정 인장이 있다. 「하스트 판사」. 나머지 꼬리표는 먼지에 묻혔다.",
+    "Everything here was taken from someone, and tagged. At the end of the shelf is the seal of a court. \"Judge Hast.\" Dust has buried the other tags."
+   ]
+  },
+  "last_door_words": {
+   "fail": [
+    "문에 「열지 마시오」라고 새겨져 있다. 획의 깊이가 이상하다. 문 앞에 서서도 어느 쪽에서 한 말인지 헷갈린다.",
+    "\"Do not open,\" the door says. The cuts are deep in the wrong places. Even standing right in front of it, you're not sure which side is speaking."
+   ]
+  }
+ },
+ "noonhold": {
+  "stair_shoes": {
+   "fail": [
+    "계단 끝에 아이 신 한 켤레가 가지런하다. 벗어 던진 것이 아니라 놓아 둔 것이다. 아이는 보이지 않는다.",
+    "A child's shoes, side by side at the edge of the stair. Nobody kicked these off. They were placed. There's no child in sight."
+   ]
+  },
+  "mirror_verse": {
+   "fail": [
+    "「먼저 우는 것은 볏이 붉다. 그 눈물이 풀잎에서 마르면 쇠가 흙을 연다. 목마른 이들이 줄을 서고, 고양이가 뜨거워서 내려온다. 발이 저를 밟으면, 쇠가 열두 번 운다.」 거울 등마다 다른 그림이 있다. 비문과 무슨 사이인지는 모르겠다.",
+    "\"First cries the one with the red comb. When its tears have dried from the grass, iron opens the earth. The thirsty stand in line, and the cat comes down because it burns. When your feet stand upon yourself, iron cries twelve times.\" There's a different picture on the back of each mirror. What they have to do with the verse isn't clear."
+   ]
+  },
+  "gorge_ash": {
+   "fail": [
+    "협곡 바닥에 재가 무릎까지 쌓였다. 여기서 불을 피운 자국은 없다. 위쪽 바위에 시커먼 구멍이 하나 보인다.",
+    "The gorge floor is knee-deep in ash, and nothing was ever burned here. There's a black hole in the rock overhead."
+   ]
+  },
+  "blood_steps": {
+   "fail": [
+    "염소 털과 피가 이어지다 벼랑에서 끊긴다. 발톱 자국이 어른 팔뚝만 하다. 여기서 어디로 갔는지, 길에는 답이 없다.",
+    "Goat hair and blood lead to the cliff edge and stop. The claw marks are as long as a forearm. Where it went from here, the path doesn't say."
+   ]
+  },
+  "broken_bow": {
+   "fail": [
+    "활이 두 동강 났다. 사람 힘은 아니다. 임자는 없고 화살 하나가 통에 남았다. 촉이 지저분해 자세히 보기 어렵다.",
+    "A bow, broken in two, and not by any person. The owner is gone. There's one arrow left in the quiver, its head too fouled to make out."
+   ]
+  },
+  "nest_scrape": {
+   "fail": [
+    "둥지가 비었다. 알이 놓였던 자리만 움푹하다. 둘레에 사람 발자국이 있다. 누가 가져간 것이다. 발자국은 바위에서 끊긴다.",
+    "The nest is empty, with a hollow where an egg lay. There are human footprints around it. Somebody took it. The trail gives out on bare rock."
+   ]
+  },
+  "dry_well": {
+   "fail": [
+    "돌멩이를 떨어뜨리자 물소리가 늦게 온다. 수도원이 마실 물치고는 두레박 줄이 길다.",
+    "Drop a pebble and the splash comes late. The bucket rope is longer than you'd expect for a monastery's drinking water."
+   ]
+  },
+  "nave_sermon": {
+   "fail": [
+    "「해는 지지 않는다. 우리가 눈을 돌릴 뿐이다.」 양피지가 여기만 얇다. 그늘에서 비춰 보면 다를 텐데, 이 방에는 그늘이 없다.",
+    "\"The sun does not set. We only look away.\" The parchment is thinner here. It might look different in the shade, but there's no shade in this room."
+   ]
+  },
+  "pilgrim_register": {
+   "fail": [
+    "해가 흔들린 밤부터 스물세 명이 들었다. 「정오에 듦」이 줄줄이 이어진다. 나간 사람을 찾아 넘겨 보지만, 볕에 바랜 칸뿐이다.",
+    "Twenty-three have come in since the night the sun shook. \"Entered noon,\" line after line. You leaf through for anyone who left. Those boxes are only sun-bleached paper."
+   ]
+  },
+  "ash_heap": {
+   "fail": [
+    "재가 너무 곱다. 장작을 태운 재가 아니다. 손끝에 단추 하나가 걸린다. 거기서 손이 멎는다.",
+    "The ash is too fine to be from firewood. Your fingers catch on a button, and stop there."
+   ]
+  }
+ },
+ "old_observatory": {
+  "anchor_roster": {
+   "fail": [
+    "왕의 인장이 찍힌 명부다. 별 이름과 사람 이름이 뒤섞였다. 무엇의 명단인지는 별을 읽는 사람이라야 알겠다.",
+    "A roster under the royal seal, with star names and people's names run together. It would take someone who reads the stars to say what it's a list of."
+   ]
+  },
+  "anchor_roster_isern": {
+   "fail": [
+    "이세른이 별 이름을 걷어 내며 읽는다. 해의 길 일곱 점에 사람이 하나씩. 첫째 테반 루크, 둘째 카스 엘스, 셋째 마렌. 셋째 줄에서 손가락이 멎는다. 나머지는 지워졌다.",
+    "Isern reads it with the star names stripped away. Seven points on the sun's path, one person at each. The first, Teven Luk. The second, Kas Els. The third, Maren. There her finger stops. The rest have been erased."
+   ]
+  },
+  "osrel_calc": {
+   "fail": [
+    "같은 식이 벽을 몇백 번 덮었다. 시작도 끝도 모르겠다. 이 셈을 해 본 사람이 보면 다를 것이다.",
+    "The same equation, over and over, until there's no wall left. You can't find where it starts. Someone who had done this sum before might."
+   ]
+  },
+  "osrel_calc_isern": {
+   "fail": [
+    "이세른이 벽을 따라 걸으며 읽는다. 해가 그냥 지면 멈춘 이들에게 열다섯 해 치 끝이 한꺼번에 온다. 어느 줄이나 답은 절반이다. 여백의 작은 글씨는 번졌다.",
+    "Isern reads as she walks along the wall. If the sun simply sets, fifteen years of endings reach the stopped all at once. Every line comes out the same: half. The small note in the margin has smudged."
+   ]
+  },
+  "observatory_sun": {
+   "fail": [
+    "난간 너머에 해가 있다. 똑바로 볼 수가 없다. 렌즈 밑에서도 뭔가 반짝였는데 눈에 남은 빛 때문에 가려내지 못하겠다.",
+    "Beyond the rail is the sun, too bright to face. Something glinted beneath the lens as well, but you can't make it out through the glare still in your eyes."
+   ]
+  },
+  "ring_chart": {
+   "fail": [
+    "고리 바닥에 놋쇠가 점점이 박혀 있다. 무늬를 따라 걷다 보면 어디서 시작했는지 잊는다.",
+    "The floor of the ring is dotted with brass. Walk along the pattern and you soon forget where you started."
+   ]
+  },
+  "dome_view": {
+   "fail": [
+    "들판이 끝까지 펼쳐져 있다. 너무 넓어 눈 둘 데가 없다. 어딘가 이상한데, 짚으려고 하면 달아난다.",
+    "Fields, all the way to the edge of the sky, with nowhere for the eye to rest. Something is odd about them. Try to say what, and it slips away."
+   ]
+  },
+  "sun_stones": {
+   "fail": [
+    "둥글게 선 돌들이다. 해가 가는 길을 재던 것 같지만 눈금이 닳았다. 돌끼리 서로 무언가를 맞춰 보고 있는 모양이다.",
+    "A ring of standing stones. They must have measured the sun's path once, but the marks are worn. They look as if they were checking something against one another."
+   ]
+  }
+ },
+ "olune_sanctum": {
+  "empty_niches": {
+   "fail": [
+    "석관이 모두 비었다. 깨진 뚜껑은 하나도 없다. 도둑이 든 것치고는 너무 얌전하다.",
+    "All the coffins are empty, and not one lid is broken. For grave robbers, they were very tidy."
+   ]
+  },
+  "polish_wall": {
+   "fail": [
+    "벽에 작은 이름들이 빼곡하다. 낮은 데일수록 글씨가 삐뚤다. 아는 이름이 있을 것 같은데 빛이 모자란다.",
+    "The wall is thick with small carved names, and the lower they are the more they wander. There might be one you know, if there were light enough."
+   ]
+  },
+  "chapel_names": {
+   "fail": [
+    "제단에 나무 이름표가 쌓여 있다. 글씨가 번져 이름이 되지 못한다. 손에 닿은 것 하나가 다른 것과 느낌이 달랐다.",
+    "Wooden name tags are heaped on the altar, their ink run past reading. One of them felt different from the others in the hand."
+   ]
+  },
+  "empty_graves": {
+   "fail": [
+    "무덤마다 비어 있다. 둔덕이 삽으로 판 모양과 다르다. 바닥이 어지러워 그다음은 읽히지 않는다.",
+    "Every grave is empty. The mounds aren't the shape a spade leaves. The ground is too churned to tell you what came next."
+   ]
+  },
+  "still_water": {
+   "fail": [
+    "비석 끝만 물 위로 나와 있다. 등이 떠다니다 비석에 부딪힌다. 고인 물인데 수면이 이따금 저 혼자 떨린다.",
+    "Only the tips of the headstones clear the water. A lantern drifts into one and turns away. It's standing water, but now and then the surface shivers by itself."
+   ]
+  }
+ },
+ "seventh_gate": {
+  "gate_order": {
+   "fail": [
+    "「관문은 해가 지는 순간 닫는다.」 왕의 인장이 있다. 그 뒤는 접힌 자리에서 닳았다. 밑에 다른 사람 글씨가 있는데 너무 작다.",
+    "\"The gate closes the moment the sun goes down.\" It bears the King's seal. The rest is worn away along the fold. Someone else has written underneath, too small to read."
+   ]
+  },
+  "kas_desk": {
+   "fail": [
+    "쓰다 만 편지다. 15년이 지났는데 잉크가 젖어 있다. 번질까 봐 손대지 못하고 첫마디만 읽었다. 「아버지께.」",
+    "An unfinished letter, the ink still wet after fifteen years. For fear of smearing it you read no further than the first word. \"Father.\""
+   ]
+  },
+  "anchor_sun": {
+   "fail": [
+    "빛 한 줄기가 기사에게서 서쪽으로 뻗어 있다. 그를 꿰뚫은 것도 같고 그가 쥔 것도 같다. 가까이 서면 이가 울린다.",
+    "A line of light runs from the knight away to the west. It might have pierced him. He might be holding it. Stand close and your teeth hum."
+   ]
+  },
+  "hark_doorpost": {
+   "fail": [
+    "문설주에 칼자국이 몇 줄 나 있다. 문틀을 고치려던 것이라면 자리가 너무 낮다.",
+    "There are a few knife marks on the doorpost. They're low down for someone mending the frame."
+   ]
+  },
+  "hark_whittling": {
+   "fail": [
+    "작업대에 나무 부스러기가 그대로다. 깎던 것이 하나 있는데, 너무 작아 무엇이 되려던 것인지 모르겠다.",
+    "The shavings are still on the workbench. There's something half made among them, too small to tell what it was going to be."
+   ]
+  },
+  "bell_bow": {
+   "fail": [
+    "벽에 작은 활이 걸려 있다. 어른이 당길 활은 아니다. 손잡이의 글씨는 손때에 묻혔다.",
+    "A small bow hangs on the wall. It wasn't made for a grown archer. There's writing on the grip, rubbed dark by a hand."
+   ]
+  },
+  "chain_ledger": {
+   "fail": [
+    "사슬과 추를 감은 기록이다. 끝으로 갈수록 글씨가 커지고 줄이 비뚤다. 마지막 장은 녹물이 먹었다.",
+    "A record of chains and weights. Toward the end the writing gets larger and the lines start to slope. Rust has soaked the last page."
+   ]
+  },
+  "wall_marks": {
+   "fail": [
+    "통로 벽에 숯 자국이 있다. 등불 그을음과 섞여 어디까지가 그린 것인지 모르겠다. 모두 어른 가슴보다 낮다.",
+    "Charcoal on the passage wall, mixed up with the lamp soot. You can't tell which marks were made on purpose. None is higher than a grown man's chest."
+   ]
+  },
+  "nest_tables": {
+   "fail": [
+    "문이 모두 열려 있고 저녁이 차려져 있다. 집마다 뭔가 하나씩 어긋난 것 같은데, 들여다봐도 짚이지 않는다.",
+    "Open doors, and supper on every table. Each house seems to have some one thing out of place. You look and look and can't find it."
+   ]
+  },
+  "rine_frozen": {
+   "fail": [
+    "굳은 아이가 있다. 다섯 살이나 되었을까. 뻗은 손을 눈으로 좇으면 관문이다. 거기 무엇이 있었는지는 보이지 않는다.",
+    "A frozen child, five years old at most. Follow the outstretched hand and you come to the gate. Whatever was there, it isn't now."
+   ]
+  },
+  "gate_marks": {
+   "fail": [
+    "커다란 문짝이 열린 채 서 있다. 안쪽 면이 거칠다. 비바람에 삭은 것 같지는 않은데 그늘져 자세히 보이지 않는다.",
+    "The great doors stand open. Their inner face is rough, and not from weather. It's too deep in shadow to see more."
+   ]
+  },
+  "bors_frozen": {
+   "fail": [
+    "보르스다. 부르면 욕부터 할 것 같은 얼굴이다. 불러도 대답이 없다.",
+    "It's Bors. He looks as if he'd curse you for saying his name. You say it, and he doesn't."
+   ]
+  },
+  "empty_bottles": {
+   "fail": [
+    "빈 술병이 나뒹군다. 마신 사람은 없다. 하필 여기서 마신 까닭은 병에 적혀 있지 않다.",
+    "Empty bottles, lying about. Whoever drank them is gone. The bottles don't say why it had to be here."
+   ]
+  },
+  "festival_board": {
+   "fail": [
+    "마을 돌비다. 「일곱째 관문 마을」까지는 또렷하다. 그 밑은 해가 비스듬히 들어 획이 서로를 덮는다.",
+    "The village stone. \"Seventh Gate Village\" is plain enough. Below that the light comes in low, and the strokes throw shadows over one another."
+   ]
+  }
+ },
+ "starwreck": {
+  "falling_light": {
+   "fail": [
+    "하늘에서 불빛이 떨어졌다. 고개를 숙였다 드니 또 떨어진다. 세어 보려다 몇 번째인지 놓친다.",
+    "A light fell from the sky. Look down, look up again, and there's another. You try to keep count and lose it."
+   ]
+  },
+  "eleven_stones": {
+   "fail": [
+    "별 모양 글자를 새긴 돌무더기들이다. 읽을 수가 없다. 맨 아래 한 줄만 공용어다. 「북쪽 불빛으로 간다. 이렌 콜.」",
+    "Cairns, marked in a script like scattered stars. You can't read it. Only the last line is in Common. \"Going north, toward the light. Iren Kol.\""
+   ]
+  },
+  "crash_scar": {
+   "fail": [
+    "배가 땅을 길게 긁었다. 곧게 오다가 끝에서 휜다. 바위에 튕겼나 싶은데 바위가 없다.",
+    "The ship tore a long groove in the ground. It runs straight, then bends near the end. You'd think it struck a rock, but there's no rock."
+   ]
+  },
+  "ship_log": {
+   "fail": [
+    "항해 일지의 마지막 쪽이다. 같은 글을 자꾸 덧써서 새카맣다. 「순서가 틀렸다」와 「선장 오르마」만 읽힌다.",
+    "The last page of the ship's log, written over and over until it's black. All you can read is \"the order was wrong\" and \"Ormah, Captain.\""
+   ]
+  },
+  "crew_rules": {
+   "fail": [
+    "하늘이 비틀릴 때의 수칙이다. 「하나, 별판부터. 둘, 종.」 셋째 줄은 손때에 묻혔다. 끝줄은 「심장」이다. 피오라는 사람의 낙서가 있다.",
+    "Rules for when the sky bends. \"One, the star table. Two, the bell.\" The third line is lost under fingermarks. The last says \"heart.\" Someone called Pio has scribbled below."
+   ]
+  },
+  "star_math": {
+   "fail": [
+    "바늘이 되돌아올 때마다 식을 처음부터 짚는다. 분명 어딘가 틀렸다. 이 하늘에 맞지 않는 줄이 있는데 찾지 못하겠다.",
+    "Each time the needle springs back you go through the equation again from the top. It's wrong somewhere. One of these lines doesn't fit this sky, and you can't find which."
+   ]
+  },
+  "lost_three": {
+   "fail": [
+    "난간이 군데군데 휘었다. 휜 데를 잡으니 방금까지 누가 쥐던 것처럼 미지근하다. 갑판에는 다른 사람이 없다.",
+    "The rail is bent in places. Take hold of one and it's faintly warm, as if someone had only just let go. There's no one else on deck."
+   ]
+  },
+  "figurehead": {
+   "fail": [
+    "눈을 가린 사람이 두 팔을 벌리고 있다. 맞이하는 것 같기도 하고 떨어지는 것 같기도 하다. 밑판은 그을음에 덮였다.",
+    "A blindfolded figure, arms spread wide. It could be a welcome. It could be a fall. Soot has covered the plate below."
+   ]
+  }
+ },
+ "test_arena": {
+  "old_skeleton": {
+   "fail": [
+    "오래된 해골이다. 뼈가 묘하게 한쪽으로 몰려 있다. 헤집어 봤자 먼지만 난다.",
+    "An old skeleton. The bones lie oddly to one side. Stir them and all you raise is dust."
+   ]
+  }
+ },
+ "vartan_march": {
+  "tithe_ledger": {
+   "fail": [
+    "지붕 값, 종자 값, 말 먹이. 줄 맞춘 글씨가 끝없이 이어진다. 한 권만 책등이 닳았는데, 복도에서 발소리가 난다.",
+    "Roof repairs, seed, horse feed. The ruled lines go on and on. One spine is more worn than the others, but there are footsteps in the corridor."
+   ]
+  },
+  "tithe_ledger_leonic": {
+   "fail": [
+    "레오닉이 맨 아래 서랍을 연다. 장부를 펴고, 한 줄에서 눈이 멎는다. 덮으려다 만다. 「레오닉에게는 말하지 말 것.」",
+    "Leonic opens the bottom drawer and spreads out the ledger. Her eyes stop at one line. She starts to close it, and doesn't. \"Do not tell Leonic.\""
+   ],
+   "success": [
+    "레오닉이 맨 아래 서랍을 연다. 「아버지는 중요한 건 늘 여기 두셨습니다.」 장부를 펴던 손이 멈춘다. 한 줄을 소리 내어 읽는다. 「…‘레오닉에게는 말하지 말 것.’」",
+    "Leonic opens the bottom drawer. \"Father always kept the important things here.\" Her hand stops on the open ledger, and she reads one line aloud. \"...'Do not tell Leonic.'\""
+   ]
+  },
+  "watch_lamp_note": {
+   "fail": [
+    "등잔은 꺼졌고 옆에 지렛대가 있다. 굳은 경비병들이 선 자리가 한쪽으로 치우쳤다. 왜 거기였을까.",
+    "The lamp is out. There's a lever beside it. The frozen guards are all standing off to one side. Why there?"
+   ]
+  },
+  "gate_boulders_look": {
+   "fail": [
+    "능선 양쪽에 바위가 솟아 있다. 산이 저 혼자 저렇게 짝을 맞추지는 않는다.",
+    "Boulders stand on the ridge to either side. For something the mountain did by itself, they match too well."
+   ]
+  },
+  "mine_tally": {
+   "fail": [
+    "갱도 벽에 빗금이 빽빽하다. 수레를 센 것인지 날을 센 것인지. 끝에 글이 있는데 돌가루가 덮였다.",
+    "The shaft wall is crowded with strokes. Carts, or days. There are words at the end, under a crust of rock dust."
+   ],
+   "success": [
+    "광부들이 날마다 그은 눈금. 마지막 줄 옆에 「해가 안 진다 — 오늘도」라고 새겨 있다.",
+    "The miners scratched a mark each day. Beside the last row: \"The sun won't set — again today.\""
+   ]
+  },
+  "stable_hay": {
+   "fail": [
+    "건초뿐이다. 한쪽이 유난히 눌렸다. 누가 자주 앉아 쉬던 자리인가 보다.",
+    "Only hay. One side is pressed flatter than the rest. Someone must have liked to sit there."
+   ],
+   "success": [
+    "건초 속에 마부가 감춘 주머니 — 영주 몰래 모은 돈과 편지 한 장: 「아이들은 보내지 마십시오.」",
+    "A pouch hidden in the hay by the groom — savings kept from the lord, and a note: \"Please don't send the children.\""
+   ]
+  },
+  "lord_portrait": {
+   "fail": [
+    "영주 일가의 초상이다. 볕을 받아 번들거린다. 비켜서서 봐도 얼굴 하나가 끝내 보이지 않는다.",
+    "A portrait of the lord's family, shiny with glare. Step to the side, step back again, and still there's one face you can't make out."
+   ]
+  },
+  "camp_drawings": {
+   "fail": [
+    "분필 그림이다. 해는 알아보겠다. 그 밑의 선들은 사람인지 산인지. 글씨는 발에 쓸려 지워졌다.",
+    "A chalk drawing. The sun is easy. The lines below it might be people, or hills. Feet have scuffed the words away."
+   ],
+   "success": [
+    "분필로 그린 해. 가운데에 사람 둘 — 하나는 누워 있고 하나는 손을 흔든다. 「엄마 돌아와」.",
+    "A chalk sun. Two figures under it — one lying down, one waving. \"Come back, Mum.\""
+   ]
+  },
+  "camp_roll": {
+   "fail": [
+    "피난민 이름이 이어진다. 군데군데 잉크가 튀었다. 그런데 튄 자리가 하나같이 이름 옆이다.",
+    "Name after name of refugees. There are specks of ink here and there. Every one of them is beside a name."
+   ]
+  },
+  "gallery_wall": {
+   "fail": [
+    "캐다 만 갱도 벽이다. 은이 비치는 데가 없는데 곡괭이질은 멀리까지 갔다. 안쪽에서 시큼한 냄새가 흘러온다.",
+    "A half-dug face. There isn't a glint of silver in it, yet the digging goes on a long way. A sour smell drifts from further in."
+   ]
+  },
+  "glass_bill": {
+   "fail": [
+    "못에 청구서가 꽂혀 있다. 습기에 번져 숫자가 읽히지 않는다. 화분은 많은데 꽃 냄새가 없다.",
+    "Bills on a nail. The damp has blurred the figures. There are plenty of pots, and no smell of flowers."
+   ]
+  },
+  "west_empty": {
+   "fail": [
+    "휘장이 걸린 방이다. 발소리가 크게 울린다. 밖에서 창을 올려다봤을 때는 이런 방인 줄 몰랐다.",
+    "A room with curtains. Your footsteps ring in it. From outside, looking up at the window, you'd never have guessed."
+   ]
+  },
+  "east_tags": {
+   "fail": [
+    "물건마다 작은 종이가 달려 있다. 선물에 다는 것은 아니다. 글씨가 작고 숫자가 섞였다.",
+    "There's a slip of paper on everything. Not the sort you tie to a gift. The writing is small, with figures in it."
+   ]
+  }
+ },
+ "vartan_swallowed": {
+  "vs_mother_letter": {
+   "fail": [
+    "부인의 글씨다. 「레오닉에게.」 첫 명단의 빈 첫 줄에 제 이름을 적었다고 한다. 가운데는 번졌고 끝은 또렷하다. 「1부터 세지 말고 하나부터 세라.」",
+    "It's the lady's hand. \"To Leonic.\" The first line of the first list was blank, she says, so she put her own name there. The middle has run. The end is clear. \"Don't start from the number one. Start from one person.\""
+   ]
+  },
+  "vs_cradle": {
+   "fail": [
+    "요람이다. 저택 물건마다 달린 딱지가 여기에는 없다. 바닥에 떨어진 것도 없다.",
+    "The cradle. Everything in the manor has a tag, and this doesn't. There's nothing on the floor around it, either."
+   ],
+   "success": [
+    "다른 물건의 딱지는 그대로인데 요람의 딱지만 다 떼어졌다. 뗀 조각은 반으로 접혀 요람 안에 있다. 뒷면에 「팔지 않음」.",
+    "Everything else still has its tag. The cradle's has been peeled right off, folded in half and left inside. On the back: NOT FOR SALE."
+   ]
+  },
+  "vs_page_given": {
+   "fail": [
+    "글씨가 떨려 띄엄띄엄 읽힌다. 「11년째: 70명. …종이 다섯 번 울리고 왔다. 일흔으로 종 셋을 샀다.」 한 줄은 그어졌고 한 줄은 비었다. 맨 끝은 「레오닉에게 말할 것.」",
+    "The writing shakes, and you only get it in pieces. \"Year 11: 70. ...The bell rang a fifth time and it came. Seventy, for three bells.\" One line is struck out and one is blank. The last says, \"Tell Leonic.\""
+   ]
+  },
+  "vs_page_home": {
+   "fail": [
+    "글씨가 떨려 띄엄띄엄 읽힌다. 「11년째」 옆의 숫자는 덧써서 뭉개졌다. 「캠프에 여덟이 남아 있었다. 이름은 엠릭이 안다. 나는 모른다.」",
+    "The writing shakes, and you only get it in pieces. The figure beside \"Year 11\" has been written over into a blot. \"There were eight still in the camp. Emric knows their names. I don't.\""
+   ]
+  },
+  "vs_page_saved": {
+   "fail": [
+    "글씨가 떨려 띄엄띄엄 읽힌다. 「일흔이 걸어서 나갔다. …장원에 여섯이 남았다.」 그 뒤에 잉크가 크게 고였다. 「부르지 않고 나왔다.」",
+    "The writing shakes, and you only get it in pieces. \"The seventy walked out. ...Six stayed in the manor.\" After that, a great pool of ink. \"I left without calling.\""
+   ]
+  },
+  "vs_portrait": {
+   "fail": [
+    "초상의 얼굴 하나를 누가 종이로 가렸다. 눈이 자꾸 그리로 간다. 불을 가져다 대면 종이가 번들거려 더 안 보인다.",
+    "Someone has covered one of the faces in the portrait with paper. Your eye keeps going to it. Hold a light up and the paper only shines back."
+   ]
+  },
+  "vs_flame": {
+   "fail": [
+    "난로에 불이 있다. 장작 타는 소리가 없다. 불을 보고 있으면 이쪽 눈이 먼저 깜빡인다.",
+    "There's a fire in the hearth, and no crackle. Stare at it and you're the one who blinks."
+   ]
+  },
+  "vs_guard": {
+   "fail": [
+    "경비병이 뛰다 굳었다. 투구를 쓸 새도 없었던 모양이다. 다른 손에 쥔 것은 몸에 가려 보이지 않는다.",
+    "A guard, frozen at a run. There wasn't even time to put the helmet on. Whatever is in the other hand is hidden by the body."
+   ]
+  },
+  "vs_camp_saved": {
+   "fail": [
+    "천막이 듬성듬성하다. 쫓겨 나간 자리 같지는 않다. 우물가에 분필 가루가 떨어져 있다.",
+    "There are gaps between the tents. It doesn't look like a place people were driven from. There's chalk dust by the well."
+   ],
+   "success": [
+    "천막은 걷다 만 것이 없다. 다 걷었거나 그냥 두었거나다. 우물가에 분필 글씨. 「물 맛있었음. 우리 감.」 옆에 다른 글씨로 「고맙」. 거기서 분필이 떨어졌다.",
+    "No tent here is half packed. They either struck it or left it. There's chalk by the well: \"Water was good. We're off.\" And beside it, in another hand, \"Than\". The chalk ran out there."
+   ]
+  },
+  "vs_camp_given": {
+   "fail": [
+    "빈자리가 줄지어 있다. 급히 떠난 자리가 아니다. 물건 하나 흘린 것이 없다.",
+    "Empty places, row on row. They weren't left in a hurry. Nobody dropped a thing."
+   ]
+  },
+  "vs_camp_home": {
+   "fail": [
+    "두 사람이 저녁을 나누다 굳었다. 김은 오르는 것 같은데 냄새가 없다. 무슨 이야기를 하던 참인지, 입이 벌어져 있다.",
+    "Two people, frozen over supper. There seems to be steam, but there's no smell. Their mouths are open. They were in the middle of saying something."
+   ]
+  },
+  "vs_roll": {
+   "fail": [
+    "쇠고리가 잔뜩 꿰인 줄이다. 고리마다 찌그러진 데가 있다. 망치 자국은 아니다.",
+    "A line strung with iron rings. Every one of them is dented somewhere. No hammer did that."
+   ]
+  },
+  "vs_stone": {
+   "fail": [
+    "글을 새긴 돌이 넘어져 있다. 반은 흙에 묻혀 「여기부터」만 보인다.",
+    "A lettered stone, lying on its side. Half of it has sunk into the dirt. All you can see is \"BEGINS HERE.\""
+   ],
+   "success": [
+    "「여기부터 경계」라고 적힌 돌이 누워 있다. 이제 여기부터가 아니다.",
+    "A stone that reads THE BORDER BEGINS HERE, lying on its side. It doesn't, any more."
+   ]
+  }
+ }
+}
