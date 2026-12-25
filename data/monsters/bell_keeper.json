@@ -204,7 +204,7 @@
       "text": {
         "ko": "종이 뒤로 한껏 젖혀진다",
         "en": "The bell draws all the way back"
-      },
+      }, "narrated": true,
       "shape": "line",
       "save": "str",
       "dc": 14,

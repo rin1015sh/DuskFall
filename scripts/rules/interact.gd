@@ -214,7 +214,7 @@ static func on_party_enter(world: Dictionary, c: Node) -> void:
 					"advantage": ["함정 감각"] if c.has_cap("trap_sense") else []})
 				if r["success"]:
 					t["found"] = true
-					Dice.log_text("%s가 함정을 찾았다: %s" % [c.label(), t.get("id", "")])
+					Dice.log_text("%s가 함정을 찾았다" % c.label())
 		if cell in grid.occupied_cells(c):
 			trigger(world, t, c)
 
@@ -231,7 +231,7 @@ static func trigger(world: Dictionary, t: Dictionary, by: Node = null, include_b
 	var targets := Area.creatures_in(grid, cells)
 	if include_by and by != null and not by in targets:
 		targets.append(by)
-	Dice.log_text("함정 발동: %s" % t.get("id", ""))
+	Dice.log_text("함정이 발동했다")
 	var save: Dictionary = t.get("save", {})
 	var fail: Array = t.get("effects", [])
 	var success: Array = []
@@ -441,7 +441,7 @@ static func examine(world: Dictionary, c: Node, ex: Dictionary, opts: Dictionary
 		return {"ok": false, "reason": "이미 살펴봤다"}
 	if not examine_open(world, ex):
 		return {"ok": false, "reason": "지금은 살펴볼 수 없다"}
-	var r := visible_check(world, c, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]), opts)
+	var r := {"success": true, "auto": true} if int(ex["dc"]) <= 0 else visible_check(world, c, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]), opts)  # DC 0 = 그냥 읽힌다(자연 1로 놓치지 않게)
 	ex["done"] = true
 	var out: Dictionary = ex.get("success" if r["success"] else "fail", {})
 	for tag: String in out.get("unlock", []):

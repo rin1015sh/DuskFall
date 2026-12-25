@@ -115,6 +115,20 @@ func test_no_wave_in_story_or_when_caller_dead() -> void:
 	_free()
 
 
+## 예고는 누구를 막아야 하는지 같이 알려 준다(화면이 그 머리 위에 표시)
+func test_sign_points_at_the_caller() -> void:
+	var b := _world("ashbrook_vale", "normal", 2)
+	var tm := _fight(b, "hollow")
+	var got: Array = []
+	var hear := func(ctx: Dictionary) -> void: got.append(ctx)
+	EventBus.on_wave.connect(hear)
+	Encounters.combat_start(tm.world)
+	EventBus.on_wave.disconnect(hear)
+	assert_eq(got.size(), 1)
+	assert_eq(got[0].get("caller"), _by(b, "hollow_boss"))
+	_free()
+
+
 func test_spoils_are_carried() -> void:
 	var b := _world("ashbrook_vale", "story", 2)
 	assert_eq(int(_by(b, "hollow_boss").inventory.get("gloves_of_the_bramble_archer", 0)), 1)

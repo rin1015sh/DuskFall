@@ -6,6 +6,7 @@ const ActorView := preload("res://scenes/battle/actor_view.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const NotifyFeed := preload("res://scenes/ui/notify_feed.gd")
+const NarrationBox := preload("res://scenes/ui/narration_box.gd")
 const InitiativeIntro := preload("res://scenes/ui/initiative_intro.gd")
 const LevelUpWindow := preload("res://scenes/ui/level_up_window.gd")
 const MenuDock := preload("res://scenes/ui/menu_dock.gd")
@@ -31,6 +32,7 @@ const StatusIcons := preload("res://scenes/ui/status_icons.gd")
 const LevelArrow := preload("res://scenes/battle/level_arrow.gd")
 
 var s: BattleScene
+var narration: NarrationBox
 
 
 func _init(scene: BattleScene) -> void:
@@ -358,6 +360,10 @@ func _build_ui() -> void:
 	s.spellbook = SpellbookWindow.new()
 	s.spellbook.changed.connect(s._refresh)
 	root.add_child(s.spellbook)
+	narration = NarrationBox.new()
+	narration.hold = s.dlg_panel
+	root.add_child(narration)
+	EventBus.on_narrate.connect(narration.hear)
 	s.notify = NotifyFeed.new()
 	root.add_child(s.notify)
 	s.defeat_win = DefeatScreen.new()

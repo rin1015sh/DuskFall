@@ -8,6 +8,7 @@ const Doors := preload("res://scripts/rules/doors.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const DeviceText := preload("res://scenes/ui/device_text.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
 const CompanionTalk := preload("res://scripts/rules/companion_talk.gd")
@@ -342,6 +343,8 @@ func _explore_execute(cell: Vector2i) -> void:
 					if r.get("success", false) and a["obj"].has("art_open") and not Doors.is_door(a["obj"]):
 						a["obj"]["art"] = a["obj"]["art_open"]
 					s._notify(r)
+					if r.has("check"):
+						s.hud.narration.tell(DeviceText.lock(r["success"]))
 					if r.get("success", false) and not a["obj"].get("loot", {}).is_empty():
 						s.dialog_ui._open_loot(cell, null)  # 열었으면 바로 전리품 창
 					s.map_view.refresh()
@@ -371,22 +374,29 @@ func _explore_execute(cell: Vector2i) -> void:
 					s._notify({"ok": false, "reason": "이 함정은 다시 시도할 수 없다"})
 				else:
 					s.dialog_ui._visible_roll(c1, "dex", "sleight_of_hand", int(trap["dc_disarm"]), UiText.t("disarm").get_slice(" DC", 0), func(res: Dictionary) -> void:
-						s._notify(Interact.disarm(s.world, c1, trap, {"result": res}))
+						var dis := Interact.disarm(s.world, c1, trap, {"result": res})
+						s._notify(dis)
+						if dis.has("check"):
+							s.hud.narration.tell(DeviceText.trap(dis["success"]))
 						s.map_view.refresh()
 						s._refresh())
 		"examine":
 			if _reach(cell, "read"):
 				var ex: Dictionary = a["examine"]
 				var c2: Node = s.selected
-				s.dialog_ui._visible_roll(c2, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]),
-					UiText.name_of(ex.get("name", {"ko": ex["id"], "en": ex["id"]})), func(res: Dictionary) -> void:
+				var look := func(res: Dictionary) -> void:
 						var r := Interact.examine(s.world, c2, ex, {"result": res})
 						if r.get("ok", false):
 							var txt: Dictionary = r["result"].get("text", {})
 							if not txt.is_empty():
 								Dice.log_text(UiText.name_of(txt))
+								s.hud.narration.tell(UiText.name_of(txt), UiText.name_of(ex.get("name", {})))
 						s._notify(r)
-						s._refresh())
+						s._refresh()
+				if int(ex["dc"]) <= 0:
+					look.call({})  # 굴릴 것 없이 읽힌다
+				else:
+					s.dialog_ui._visible_roll(c2, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]), UiText.name_of(ex.get("name", {"ko": ex["id"], "en": ex["id"]})), look)
 	s.map_view.refresh()
 	s._refresh()
 	s._check_combat()
@@ -407,7 +417,10 @@ func use_device(cell: Vector2i) -> void:
 			return
 		var ck: Dictionary = obj["lever"]["check"]
 		s.dialog_ui._visible_roll(who, str(ck["ability"]), str(ck["skill"]), int(ck["dc"]), lever_name(obj), func(res: Dictionary) -> void:
-			_device_done(true, Levers.attempt(s.world, cell, who, {"result": res})))
+			var done := Levers.attempt(s.world, cell, who, {"result": res})
+			if not done.get("success", true):
+				done["tell"] = DeviceText.lever_fail(obj["lever"])
+			_device_done(true, done))
 		return
 	_device_done(lever, Levers.pull(s.world, cell, s.selected) if lever else Doors.toggle(s.world["grid"], cell, s.selected))
 
@@ -428,7 +441,7 @@ func lever_text(obj: Dictionary) -> String:
 func _device_done(lever: bool, r: Dictionary) -> void:
 	if r.get("ok", false) and not r.get("success", true):
 		if s.notify != null:
-			s.notify.push("lever_fail", UiText.t("failure"))
+			s.notify.push("lever_fail", str(r.get("tell", UiText.t("failure"))))
 	elif r.get("ok", false):
 		Sfx.play("unlock" if lever else "door_open")
 		if lever and s.notify != null:

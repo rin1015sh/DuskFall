@@ -110,7 +110,7 @@ static func use(world: Dictionary, cell: Vector2i, by: Node, followers: Array = 
 	var to := Vector2i(int(st["to"][0]), int(st["to"][1]))
 	var cost := int(st.get("cost", 1))
 	if barred(world, st):
-		return {"ok": false, "reason": str(st["bar"]["text"].get("ko", "저쪽에서 잠겨 있다"))}
+		return {"ok": false, "reason": str(st["bar"]["text"].get("ko", "저쪽에서 잠겨 있다")), "narrate": st["bar"]["text"]}
 	var tm: Variant = world.get("turns")
 	var fight: bool = tm != null and tm.in_combat
 	if fight:
@@ -145,7 +145,9 @@ static func use(world: Dictionary, cell: Vector2i, by: Node, followers: Array = 
 		if not world.has("flags"):
 			world["flags"] = {}
 		world["flags"][str(st["bar"]["flag"])] = true  # 빗장을 풀었다 — 이제 양쪽에서 쓴다
-		Dice.log_text(str(st["bar"].get("open", {}).get("ko", "지름길이 열렸다")))
+		var opened: Dictionary = st["bar"].get("open", {"ko": "지름길이 열렸다.", "en": "The shortcut is open."})
+		Dice.log_text(str(opened.get("ko", "")))
+		EventBus.on_narrate.emit(opened, {})
 	var nm: Dictionary = st.get("name", {})
 	var who := str(by.display_name.get("ko", "")) if str(by.display_name.get("ko", "")) != "" else str(by.name)
 	Dice.log_text("%s: %s" % [who, str(nm.get("ko", "다른 층으로 옮겨 갔다"))])

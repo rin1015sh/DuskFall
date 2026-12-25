@@ -39,6 +39,8 @@ signal on_damage_taken(ctx: Dictionary)
 signal on_hp_zero(ctx: Dictionary)
 ## 생물이 한마디 한다(물러나는 적 등 — 화면 알림 줄). text = {ko, en}
 signal on_bark(creature: Object, text: Dictionary)
+## 나레이터 글(narration_box.gd): 읽어야 하는 일 — 지름길이 열림 등. title은 비어도 된다
+signal on_narrate(text: Dictionary, title: Dictionary)
 ## 종이 울렸다(bells.gd): {"n", "news": [{ko, en}]}
 signal on_bell(ctx: Dictionary)
 ## 마을 사람이 일감 자리에 닿아 일을 시작한다(daily.gd): {"creature", "act", "sec"}

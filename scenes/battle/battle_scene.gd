@@ -471,7 +471,7 @@ func _check_combat() -> void:
 			selected = pd["speaker"]
 		if pd["id"] != "":
 			dialog_ui._open_dialogue(pd["id"], pd["npc"])
-	if exploring and world["turns"].in_combat:
+	if exploring and world["turns"].in_combat and not dialog_ui.last_words():
 		dialog_ui._close_dialogue()
 		flow._begin_battle()
 
@@ -965,7 +965,7 @@ func _flush_gained() -> void:
 ## 생물의 한마디(물러나는 적 등 — EventBus.on_bark): 알림 줄에 "이름: 말"
 func _on_bark(c: Object, text: Dictionary) -> void:
 	var who: String = c.label() if c != null and is_instance_valid(c) else ""
-	notify.push("bark:%s:%s" % [who, str(text.get("ko", ""))], "%s: %s" % [who, UiText.name_of(text)], 0, S.GOLD_SOFT)
+	notify.push("bark:%s:%s" % [who, str(text.get("ko", ""))], UiText.name_of(text) if who == "" else "%s: %s" % [who, UiText.name_of(text)], 0, S.GOLD_SOFT)
 
 
 ## 동료가 이 일을 마음에 둔다(deeds.gd) — 숫자는 보이지 않는다
@@ -975,7 +975,7 @@ func _on_regard(c: Object, sign: int) -> void:
 
 ## 증원 예고·도착(encounters.gd) — 화면 가운데 큰 글
 func _on_wave(ctx: Dictionary) -> void:
-	notify.big("wave_" + str(ctx["kind"]) + str(ctx["round"]), UiText.name_of(ctx["text"]), 0, S.GOLD if ctx["kind"] == "sign" else Color(0.86, 0.42, 0.32), 5.0)  # 전투 시작 글이 지나간 뒤에도 읽을 수 있게
+	notify.big("wave_%s%s:%s" % [ctx["kind"], ctx["round"], ctx["text"]["ko"]], UiText.name_of(ctx["text"]), 0, S.GOLD if ctx["kind"] == "sign" else Color(0.86, 0.42, 0.32), 5.0)  # 전투 시작 글이 지나간 뒤에도 읽을 수 있게
 	Sfx.play("ui_denied" if ctx["kind"] == "sign" else "page")
 
 
@@ -1011,7 +1011,9 @@ func _check_journal() -> void:
 func _notify(r: Dictionary) -> void:
 	if not r.get("ok", true):
 		Sfx.play("ui_denied")
-		if notify != null:
+		if r.has("narrate") and hud.narration != null:
+			hud.narration.tell(UiText.name_of(r["narrate"]))
+		elif notify != null:
 			notify.error(str(r.get("reason", "")))
 	if not r.get("ok", true) and r.has("reason"):
 		Dice.log_text(r["reason"])

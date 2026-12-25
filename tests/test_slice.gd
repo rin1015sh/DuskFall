@@ -89,7 +89,7 @@ func test_detected_by_talker_opens_dialogue_not_combat() -> void:
 	p.inventory["gold"] = 0
 	Dice.force([20, 20])  # 통찰 성공, 위협 성공
 	var d: RefCounted = Dialogue.start(w, "goblin_toll", p, boss)
-	var idx: int = d.options().filter(func(o: Dictionary) -> bool: return o["text"]["en"].begins_with("[Intimidation]"))[0]["index"]
+	var idx: int = d.options().filter(func(o: Dictionary) -> bool: return o.get("skill", "") == "intimidation")[0]["index"]
 	d.choose(idx)
 	assert_eq(mook.team, "neutral", "물러난 세력은 중립")
 	ex.check_zone_rewards()
@@ -208,7 +208,7 @@ func test_failed_check_option_gives_no_goal() -> void:
 	w["dialogue_tags"] = {"goblin_bluffing": true}
 	Dice.force([2, 1])  # 통찰(이미 태그) 건너뜀 → 위협 자연 1
 	var d: RefCounted = Dialogue.start(w, "goblin_toll", c)
-	var idx: int = d.options().filter(func(o: Dictionary) -> bool: return o["text"]["en"].begins_with("[Intimidation]"))[0]["index"]
+	var idx: int = d.options().filter(func(o: Dictionary) -> bool: return o.get("skill", "") == "intimidation")[0]["index"]
 	d.choose(idx)
 	assert_eq(int(w.get("inspiration", 0)), 0, "위협에 실패하면 목표 달성이 아니다")
 

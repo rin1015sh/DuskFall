@@ -138,8 +138,8 @@
         "en": "Sunfall Leap"
       },
       "text": {
-        "ko": "거기 서 있어. 내가 간다.",
-        "en": "Stay where you are. I am coming."
+        "ko": "거기 계세요. 제가 갈게요.",
+        "en": "Stay there, please. I will come to you."
       },
       "shape": "leap",
       "save": "dex",
@@ -165,8 +165,8 @@
         "en": "Sever the Oath"
       },
       "text": {
-        "ko": "이 줄 위에 서지 마라.",
-        "en": "Do not stand on this line."
+        "ko": "이 줄은 밟지 마세요. 부탁이에요.",
+        "en": "Please do not step on this line. I am asking."
       },
       "shape": "line",
       "save": "dex",

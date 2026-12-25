@@ -99,7 +99,7 @@ func test_pacify_gives_xp_of_avoided_fight() -> void:
 	own(ExplorationScript.new().setup(w, [p]))
 	Dice.force([20, 20])  # 통찰 성공, 위협 성공
 	var d: RefCounted = load("res://scripts/rules/dialogue.gd").start(w, "goblin_toll", p, boss)
-	var idx: int = d.options().filter(func(o: Dictionary) -> bool: return o["text"]["en"].begins_with("[Intimidation]"))[0]["index"]
+	var idx: int = d.options().filter(func(o: Dictionary) -> bool: return o.get("skill", "") == "intimidation")[0]["index"]
 	d.choose(idx)
 	assert_eq(mook.team, "neutral")
 	assert_eq(int(w.get("xp", 0)), 40 + 10, "말로 피한 전투 = 두목(정예 3레벨 40) + 전사(10)")

@@ -180,7 +180,7 @@ static func _mark(world: Dictionary, m: Node, o: Dictionary, st: Dictionary) -> 
 	st["omen"] = {"id": str(o["id"]), "cells": list.map(func(q: Vector2i) -> Array: return [q.x, q.y]), "at": [at.x, at.y]}
 	Dice.log_text("%s — 예고: %s(다음 턴이 시작될 때 표시된 칸에 떨어진다)" % [m.label(), o["name"]["ko"]])
 	EventBus.on_contraption.emit({"kind": "omen", "creature": m, "cells": list, "types": o.get("damage", []).map(func(d: Dictionary) -> String: return str(d["damage_type"]))})
-	EventBus.on_bark.emit(m, o.get("text", o["name"]))
+	EventBus.on_bark.emit(null if o.get("narrated", false) else m, o.get("text", o["name"]))  # 말 못 하는 괴물은 서술로(이름을 붙이지 않는다)
 	if st.get("told", false):
 		_tell(world, o["name"], "sign")
 	else:  # 싸움마다 처음 한 번은 하는 법까지

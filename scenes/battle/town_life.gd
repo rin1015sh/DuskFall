@@ -8,6 +8,7 @@ const Daily := preload("res://scripts/rules/daily.gd")
 const LINE_SEC := 2.6      # 짧은 말이 머무는 시간
 const SEC_PER_CHAR := 0.07
 const NEWS_GAP := 2.4
+const CALL_SEC := 6.0  # 증원을 부르는 이의 표시
 
 var s: BattleScene
 var _busy := {}     # 생물 → 남은 초
@@ -16,6 +17,7 @@ var _label: Label
 var _who: Object
 var _queue: Array = []  # [생물, 글, 초]
 var _left := 0.0
+var _calling := false  # 싸움 중에도 지우지 않는 표시(증원을 부르는 이)
 
 
 func _init(scene: BattleScene) -> void:
@@ -26,6 +28,7 @@ func _init(scene: BattleScene) -> void:
 func _ready() -> void:
 	EventBus.on_chore.connect(_on_chore)
 	EventBus.on_gossip.connect(_on_gossip)
+	EventBus.on_wave.connect(_on_wave)
 	EventBus.on_bell.connect(_on_bell)
 	if s.args.has("daily"):
 		_show_all.call_deferred()
@@ -69,6 +72,14 @@ func _on_gossip(cast: Array, lines: Array) -> void:
 			s.views[cast[i]].face_toward(s.world["grid"].cell_of(cast[(i + 1) % cast.size()]))
 
 
+## 증원을 부르는 이의 머리 위에 표시 — 예고 글의 '그자'가 누구인지 보이게(이름이 옆의 적과 같을 때가 많다)
+func _on_wave(ctx: Dictionary) -> void:
+	if ctx.has("caller"):
+		_queue = [[ctx["caller"], UiText.t("wave_caller"), CALL_SEC]]
+		_left = 0.0
+		_calling = true
+
+
 func _on_bell(ctx: Dictionary) -> void:
 	Sfx.play("far_bell")
 	s.notify.big("bell", UiText.t("bell_rings"), 0, S.GOLD_SOFT, 3.6)
@@ -94,12 +105,13 @@ func _process(delta: float) -> void:
 
 func _talk(delta: float) -> void:
 	_left -= delta
-	var stop: bool = not s.exploring or s.dlg != null or s.cut.playing
+	var stop: bool = (not s.exploring and not _calling) or s.dlg != null or s.cut.playing
 	if stop:
 		_queue.clear()
 		_left = 0.0
 	if _left <= 0.0:
 		_who = null
+		_calling = _calling and not _queue.is_empty()
 		if not _queue.is_empty():
 			var q: Array = _queue.pop_front()
 			if is_instance_valid(q[0]) and not q[0].dead and s.views.has(q[0]):
@@ -110,6 +122,9 @@ func _talk(delta: float) -> void:
 	if _bubble.visible:
 		var at := s.camera.unproject_position(s.views[_who].global_position + Vector3(0, 1.9, 0))
 		var vp := _bubble.get_viewport_rect().size
+		if _calling and not Rect2(Vector2.ZERO, vp).has_point(at):
+			_bubble.visible = false  # 화면 밖이면 가장자리에 붙이지 않는다(단추와 겹침) — 카메라가 가면 보인다
+			return
 		_bubble.position = (at - Vector2(_bubble.size.x * 0.5, _bubble.size.y + 6)).clamp(Vector2(8, 8), vp - _bubble.size - Vector2(8, 8))
 
 

@@ -532,6 +532,10 @@
               }
             }
           },
+          "narrated": {
+            "$comment": "말 못 하는 괴물 — 예고 글을 말풍선이 아니라 서술로",
+            "type": "boolean"
+          },
           "every": {
             "type": "integer",
             "minimum": 1

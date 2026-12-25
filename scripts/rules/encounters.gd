@@ -135,4 +135,9 @@ static func _free(grid: Node, at: Vector2i, size: int) -> Vector2i:
 
 static func _say(world: Dictionary, w: Dictionary, key: String) -> void:
 	Dice.log_text(str(w[key]["ko"]))
-	EventBus.on_wave.emit({"kind": key, "text": w[key], "round": int(w["round"])})
+	var ctx := {"kind": key, "text": w[key], "round": int(w["round"])}
+	if key == "sign" and w.has("caller"):  # 누구를 막아야 하는지 화면이 그 머리 위에 표시한다(town_life.gd)
+		for c: Node in world["turns"].order:
+			if str(c.name) == str(w["caller"]) and not c.dead:
+				ctx["caller"] = c
+	EventBus.on_wave.emit(ctx)

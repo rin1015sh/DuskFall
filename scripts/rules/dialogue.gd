@@ -100,6 +100,10 @@ func options() -> Array:
 		var tag := TalkTokens.label(world, speaker, o.get("requires", []))
 		if not tag.is_empty():
 			row["tag"] = tag
+		else:
+			var seen := _noticed(o.get("requires", []))
+			if not seen.is_empty():
+				row["noticed"] = seen
 		row["weighs"] = Bells.weighs(world, data["nodes"], o)  # 고르면 종이 운다 — 화면이 미리 알린다
 		out.append(row)
 	# 내가 누구라서 할 수 있는 말을 앞에(번호는 데이터 순서 그대로 — 저장된 실패 기록이 밀리지 않게)
@@ -109,6 +113,15 @@ func options() -> Array:
 			"ko": "(파티 교대) 같이 가자. %s은(는) 캠프에서 쉰다." % speaker.label(),
 			"en": "(Swap) Come with us. %s rests at camp." % speaker.label()}})
 	return out
+
+
+## 숨은 판정으로 알아챈 덕에 열린 말이면 그 기술 이름(꼬리표). 글에는 적지 않는다
+func _noticed(requires: Array) -> Dictionary:
+	for n: Dictionary in data["nodes"]:
+		for a: Dictionary in n.get("auto", []):
+			if a["tag"] in requires and str(a.get("skill", "")) != "":
+				return {"ko": TalkTokens.SKILLS.get(a["skill"], a["skill"]), "en": str(a["skill"]).capitalize()}
+	return {}
 
 
 func _open(o: Dictionary) -> bool:
@@ -203,6 +216,7 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 		finished = true
 	else:
 		_enter(next)
+		res["entered"] = true  # 새 노드의 글이 있다 — 싸움·상점으로 넘어가도 화면이 먼저 보여 준다
 	return res
 
 
@@ -224,7 +238,7 @@ func _enter(id: String) -> void:
 				break
 		if best:
 			_tag(tag)
-			extra_lines.append(a["line"])
+			extra_lines.append(a["line"].merged({"skill": a.get("skill", "")}))
 	_apply(_first_time(n.get("effects", [])))
 	if n.get("end", false) or n.get("options", []).is_empty():
 		finished = true

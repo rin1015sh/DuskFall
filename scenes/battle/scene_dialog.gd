@@ -19,6 +19,7 @@ const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
+const TalkText := preload("res://scenes/ui/talk_text.gd")
 
 var s: BattleScene
 var pick_win: Control  # 소매치기 창
@@ -88,14 +89,14 @@ func _show_dialogue() -> void:
 	plate("%s:%s" % [s.dlg.data["id"], s.dlg.node().get("id", "")])
 	_gesture()
 	s.dlg_text.clear()
-	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
+	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]), TalkText.bb(UiText.name_of(s.dlg.text()))])
 	for l: Dictionary in s.dlg.extra_lines:
-		s.dlg_text.append_text("[color=#9ad]%s[/color]\n" % UiText.name_of(l))
+		s.dlg_text.append_text("%s\n" % TalkText.insight(str(l.get("skill", "")), UiText.name_of(l)))
 	for ch in s.dlg_options.get_children():
 		ch.queue_free()
 	if s.dlg.finished:
 		var b := Button.new()
-		b.text = UiText.t("close")
+		b.text = UiText.t(_leave_word())
 		b.pressed.connect(_close_dialogue)
 		s.dlg_options.add_child(b)
 	else:
@@ -103,15 +104,19 @@ func _show_dialogue() -> void:
 		for o: Dictionary in s.dlg.options():
 			var b := Button.new()
 			var tag := ""
+			var head := "[%s] " % UiText.name_of(o["tag"]) if o.has("tag") else ""  # 내가 누구라서 할 수 있는 말(talk_tokens.gd)
+			if o.has("noticed"):
+				head = "[%s] " % UiText.name_of(o["noticed"])  # 숨은 판정으로 알아챈 덕에 열린 말
 			if o["kind"] == "check":
 				tag = "  [DC %d · %d%%]" % [o["dc"], roundi(o["chance"] * 100)]
+				var sk := "[%s] " % _skill_name(o["skill"]) if o["skill"] != "" else ""
+				head += sk if sk != head else ""  # 기술 이름은 데이터에 적지 않는다
 			elif o["kind"] == "save":
-				tag = "  [%s DC %d]" % [o["ability"].to_upper(), o["dc"]]
+				tag = "  [%s DC %d]" % [UiText.t("dlg_save") % UiText.ability_name(str(o["ability"])), o["dc"]]
 			if o.get("weighs", false):
 				tag += "  — " + UiText.t("dlg_weighs")
-			b.text = "%d. %s%s" % [n, UiText.name_of(o["text"]), tag]
-			if o.has("tag"):  # 내가 누구라서 할 수 있는 말(talk_tokens.gd)
-				b.text = "%d. [%s] %s%s" % [n, UiText.name_of(o["tag"]), UiText.name_of(o["text"]), tag]
+			b.text = "%d. %s%s%s" % [n, head, UiText.name_of(o["text"]), tag]
+			if o.has("tag"):
 				for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 					b.add_theme_color_override(k, S.GOLD)
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -219,16 +224,13 @@ func _finish_choice(index: int, opts: Dictionary) -> void:
 		# 말하던 사람이 파티를 떠났다(leave_party): 남은 첫 파티원을 고른다
 		s.party = s.world["party"]
 		s.selected = s.party[0]
-	if s.world.has("pending_ui"):
+	# 싸움·상점으로 넘어가는 노드도 글을 먼저 보여 준다(2026-12-25) — 단추를 누르면 넘어간다
+	var said: bool = r.get("entered", false) and UiText.name_of(s.dlg.text()).strip_edges() != ""
+	if s.world.has("pending_ui") and not said:
 		_close_dialogue()
 		s._check_combat()
 		return
-	for k: String in ["check", "save"]:
-		if r.has(k):
-			var c: Dictionary = r[k]
-			s.dlg_text.append_text("%s\n" % (UiText.t("roll_result") % [int(c["natural"]), int(c["total"]), int(c["dc"]),
-				UiText.t("success") if c["success"] else UiText.t("failure")]))
-	if s.dlg.outcome == "hostile":
+	if s.dlg.outcome == "hostile" and not said:
 		_close_dialogue()
 		s._refresh()
 		s._check_combat()
@@ -366,7 +368,8 @@ func _draw_roll() -> void:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_theme_constant_override("separation", 8)
 	s.roll_panel.add_child(v)
-	var t := S.title(UiText.t("roll_title") % s._roll_ctx["title"], 20)
+	var sk := _skill_name(s._roll_ctx["skill"])
+	var t := S.title(UiText.t("roll_title") % sk if s._roll_ctx["title"] in [sk, ""] else "%s — %s" % [sk, s._roll_ctx["title"]], 20)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
 	var pv := Interact.preview_check(c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"])
@@ -437,10 +440,25 @@ func _draw_roll() -> void:
 	row.add_child(ok)
 
 
+## 싸움이 정해졌지만 마지막 말이 아직 화면에 있다(battle_scene._check_combat가 기다린다)
+func last_words() -> bool:
+	return s.dlg != null and s.dlg.outcome == "hostile" and s.dlg_panel.visible
+
+
+func _leave_word() -> String:
+	if s.dlg.outcome == "hostile":
+		return "dlg_fight"
+	var ui: Dictionary = s.world.get("pending_ui", {})
+	return "dlg_trade" if ui.has("shop") else "close"
+
+
 func _close_dialogue() -> void:
+	var go_on: bool = s.dlg != null and (s.dlg.outcome == "hostile" or s.world.has("pending_ui"))
 	if s.dlg != null:
 		_after_barks(s.dlg.data)
 	s.dlg = null
+	if go_on:
+		s._check_combat.call_deferred()
 	if not s._cam_before.is_empty() and s.camera != null:
 		var tw := s.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(s, "cam_zoom", s._cam_before["zoom"], 0.35)
