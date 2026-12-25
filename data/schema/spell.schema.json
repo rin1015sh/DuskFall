@@ -596,6 +596,7 @@
               "enum": [
                 "heal",
                 "attack_cantrip",
+                "mass",
                 "buff",
                 "area",
                 "aura",

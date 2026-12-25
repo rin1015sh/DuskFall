@@ -82,9 +82,19 @@ static func update(world: Dictionary) -> void:
 		if not world.has("flags"):
 			world["flags"] = {}
 		world["flags"][str(b["flag"])] = true
-		world["grid"].set_meta("warned", warned_cells(world))
 		EventBus.on_contraption.emit({"kind": "warn", "cells": Contraptions._cells(Contraptions._entry(world, str(b["collapse"])))})
 		Dice.log_text("%s — 한 라운드 뒤 무너진다" % str(b.get("text", {"ko": "바깥 바닥이 떨린다"})["ko"]))
+	refresh(world)
+
+
+## AI가 피할 칸(grid 메타 "warned") = 무너지겠다고 예고한 바닥 + 우두머리의 예고 공격(boss.gd)
+static func refresh(world: Dictionary) -> void:
+	var cells := warned_cells(world)
+	cells.merge(load("res://scripts/rules/boss.gd").omen_cells(world))
+	if not cells.is_empty():
+		world["grid"].set_meta("warned", cells)
+	elif world["grid"].has_meta("warned"):
+		world["grid"].remove_meta("warned")
 
 
 ## 라운드가 시작될 때(예고 뒤 한 라운드를 다 지냈으면 무너뜨린다)
@@ -93,7 +103,5 @@ static func round_start(world: Dictionary) -> void:
 		if a.has("shade") and int(world["turns"].round_number) > 1:
 			Dice.log_text("해시계 바늘의 그림자가 움직였다")
 		if a.has("break") and world.get("arena", {}).has(a["id"]) and int(world["turns"].round_number) >= int(world["arena"][a["id"]]) + 2:
-			if world["grid"].has_meta("warned"):
-				world["grid"].remove_meta("warned")
 			Contraptions.collapse(world, str(a["break"]["collapse"]))
 	update(world)

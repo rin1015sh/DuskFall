@@ -1,0 +1,69 @@
+{
+ "schema": "cutscene_v1",
+ "id": "greyear_warren_arrive",
+ "map": "greyear_warren",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    48,
+    21
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    45,
+    21
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "굴 어귀에 작은 발자국이 수백 개. 모두 나가는 쪽이다.",
+    "en": "Hundreds of small footprints at the mouth of the burrow. All of them leaving."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    34,
+    20
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "숲 바닥의 버섯이 천천히 부풀었다가 꺼진다. 모두 같은 박자로.",
+    "en": "The mushrooms on the forest floor swell, slowly, and sink. All of them in time."
+   }
+  },
+  {
+   "cam": [
+    34,
+    20
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "회색귀 옛 굴",
+    "en": "The Old Greyear Warren"
+   },
+   "sub": {
+    "ko": "숨 쉬는 것은 우리만이 아니다",
+    "en": "We Are Not the Only Ones Breathing"
+   }
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

@@ -9,7 +9,7 @@ func is_implemented() -> bool:
 
 func apply(ctx: Dictionary) -> Dictionary:
 	var c: Node = ctx["self"]
-	var wid: String = c.weapon("main")
+	var wid := str(load("res://scripts/rules/combat.gd").weapon_data(c.weapon("main")).get("id", ""))  # 마법 곤봉·지팡이도 바탕 무기로
 	if not wid in ["club", "quarterstaff"]:
 		return {"ok": false, "reason": "곤봉이나 육척봉을 쥐어야 한다"}
 	c.set_meta("shillelagh", {"weapon": wid, "ability": str(c.get_meta("casting_ability", "wis"))})

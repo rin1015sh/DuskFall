@@ -37,9 +37,11 @@ func _check(e: Dictionary, c: Node, b: Dictionary, a: Dictionary) -> Array:
 	var bad: Array = []
 	var eq: Dictionary = e.get("equip", {})
 	var gr: Dictionary = eq.get("grants", {})
-	var mods: Array = eq.get("modifiers", [])
+	var mods: Array = eq.get("modifiers", []).filter(func(m: Dictionary) -> bool: return not m.has("when"))  # 조건부는 test_gear_traits.gd
 	for ab: String in eq.get("ability_bonus", {}):
 		var want := mini(maxi(int(b["abilities"][ab]), int(eq.get("ability_min", {}).get(ab, 0))) + int(eq["ability_bonus"][ab]), 30)
+		if eq.get("ability_cap", {}).has(ab):
+			want = maxi(int(b["abilities"][ab]), mini(want, int(eq["ability_cap"][ab])))
 		if int(a["abilities"][ab]) != want:
 			bad.append("능력치 %s %d ≠ %d" % [ab, a["abilities"][ab], want])
 	for ab: String in eq.get("ability_min", {}):
@@ -111,7 +113,7 @@ func _check(e: Dictionary, c: Node, b: Dictionary, a: Dictionary) -> Array:
 ## 명중 효과: 강제 명중 한 번에 데이터의 추가 피해·상태가 붙는가(only가 맞는 공격으로).
 func _check_hits(e: Dictionary, c: Node) -> Array:
 	var eq: Dictionary = e.get("equip", {})
-	var list: Array = eq.get("on_hit", []) + eq.get("on_weapon_hit", [])
+	var list: Array = (eq.get("on_hit", []) + eq.get("on_weapon_hit", [])).filter(func(h: Dictionary) -> bool: return not h.has("if"))
 	if list.is_empty():
 		return []
 	var bad: Array = []
@@ -185,6 +187,10 @@ func test_every_magic_item_effect_applies() -> void:
 			for sl: String in worn:  # 갈아입혀 빠진 원래 장비(갑옷·두손 무기에 밀린 방패)를 되돌린다
 				if c.equipment.get(sl, "") != worn[sl] and int(c.inventory.get(worn[sl], 0)) > 0:
 					Equipment.equip({}, c, worn[sl])  # 밀린 장비는 소지품에 돌아와 있다
+			c.extra_modifiers = c.extra_modifiers.filter(func(m: Dictionary) -> bool: return not str(m.get("source", "")).begins_with("gear:"))  # 몇 턴짜리 발동 효과는 벗어도 턴이 다해야 풀린다
+			for cd: Dictionary in c.conditions.duplicate():
+				if cd.get("turns_left", -1) > 0:
+					c.remove_condition(str(cd["id"]))
 			var after := _snap(c)
 			for k: String in before:
 				if str(before[k]) != str(after[k]):

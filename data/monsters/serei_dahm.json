@@ -151,7 +151,10 @@
       "eye_style": "eye_sleepy",
       "beard": "beard_none",
       "body_type": "body_f",
-      "outfit_parts": ["shawl", "stole"],
+      "outfit_parts": [
+        "shawl",
+        "stole"
+      ],
       "accent": "#c8a868",
       "accent2": "#d0a040"
     }
@@ -159,5 +162,81 @@
   "ai": {
     "role": "support"
   },
-  "source": "original"
+  "source": "original",
+  "phases": [
+    {
+      "at_hp": 0.5,
+      "name": {
+        "ko": "세레이 — 저녁의 품: 시종이 기도하는 동안 상처가 닫힌다",
+        "en": "Serei — Evening's embrace: wounds close while an acolyte prays"
+      },
+      "say": {
+        "ko": "다들 피곤하잖아요. 이제 누우세요.",
+        "en": "You are all so tired. Lie down now."
+      },
+      "minions": [
+        {
+          "monster": "priest_acolyte",
+          "count": 1
+        }
+      ],
+      "ward": true,
+      "cleanse": true
+    }
+  ],
+  "omens": [
+    {
+      "id": "candle_ring",
+      "name": {
+        "ko": "촛불 고리",
+        "en": "Ring of Candles"
+      },
+      "text": {
+        "ko": "촛불 안쪽으로 들어오세요. 바깥은 추워요.",
+        "en": "Come inside the candles. It is cold out there."
+      },
+      "shape": "ring",
+      "save": "wis",
+      "dc": 14,
+      "damage": [
+        {
+          "dice": "4d8",
+          "damage_type": "radiant"
+        }
+      ],
+      "radius": 5,
+      "every": 3,
+      "from": 2
+    },
+    {
+      "id": "soft_light",
+      "name": {
+        "ko": "부드러운 빛",
+        "en": "Soft Light"
+      },
+      "text": {
+        "ko": "눈 감으세요.",
+        "en": "Close your eyes."
+      },
+      "shape": "foes",
+      "save": "con",
+      "dc": 14,
+      "damage": [
+        {
+          "dice": "3d8",
+          "damage_type": "radiant"
+        }
+      ],
+      "radius": 1,
+      "count": 2,
+      "every": 2,
+      "phase": 1,
+      "conditions": [
+        {
+          "id": "blinded",
+          "turns": 1
+        }
+      ]
+    }
+  ]
 }

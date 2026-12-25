@@ -36,7 +36,13 @@
     "insight": 5,
     "religion": 4
   },
-  "legendary": {"count": 2, "actions": ["greatsword"]},
+  "legendary": {
+    "count": 2,
+    "actions": [
+      "greatsword"
+    ],
+    "move": true
+  },
   "traits": [
     {
       "id": "legendary_resistance",
@@ -102,5 +108,81 @@
   },
   "condition_immunities": [
     "frightened"
+  ],
+  "phases": [
+    {
+      "at_hp": 0.5,
+      "name": {
+        "ko": "이렌 — 맹세를 버린다",
+        "en": "Iren — the oath is broken"
+      },
+      "say": {
+        "ko": "왕께 드린 맹세였다. 이제 나한테 남은 건 이 칼뿐이야.",
+        "en": "I swore it to a king. All I have left is this sword."
+      },
+      "cleanse": true,
+      "temp_hp": 20,
+      "conditions": [
+        {
+          "id": "oathless",
+          "turns": 10
+        }
+      ]
+    }
+  ],
+  "omens": [
+    {
+      "id": "sunfall_leap",
+      "name": {
+        "ko": "해 떨어지듯 내려찍기",
+        "en": "Sunfall Leap"
+      },
+      "text": {
+        "ko": "거기 서 있어. 내가 간다.",
+        "en": "Stay where you are. I am coming."
+      },
+      "shape": "leap",
+      "save": "dex",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "4d8",
+          "damage_type": "radiant"
+        },
+        {
+          "dice": "2d6",
+          "damage_type": "slashing"
+        }
+      ],
+      "radius": 2,
+      "every": 3,
+      "from": 2
+    },
+    {
+      "id": "oath_line",
+      "name": {
+        "ko": "맹세 가르기",
+        "en": "Sever the Oath"
+      },
+      "text": {
+        "ko": "이 줄 위에 서지 마라.",
+        "en": "Do not stand on this line."
+      },
+      "shape": "line",
+      "save": "dex",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "6d6",
+          "damage_type": "radiant"
+        }
+      ],
+      "length": 9,
+      "radius": 1,
+      "count": 1,
+      "every": 2,
+      "phase": 1,
+      "push": 2
+    }
   ]
 }

@@ -237,6 +237,10 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 				return "원거리 무기가 없다"
 	if key.begins_with("wa_") and not explore:
 		var wa := RulesDB.get_entry("weapon_action", key)
+		if wa.get("per_turn", false) and key in c.turn.get("item_rider_used", []):
+			return "이번 턴에 이미 썼다"
+		if not load("res://scripts/rules/item_traits.gd").holds(c, wa.get("when", [])):
+			return "지금은 쓸 수 없다"
 		if str(wa["cost"]) == "movement" and int(c.turn.get("movement", 0)) < int(wa.get("move_tiles", 0)):
 			return "이동력이 모자란다"
 		if wa.has("requires_turn") and not (wa["requires_turn"] as Array).any(func(f: String) -> bool: return c.turn.get(f, false)):
@@ -455,7 +459,9 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 				cells.append(cell + dd)
 			out["area"] = cells
 		_:
-			if key.begins_with("wa_"):
+			if key.begins_with("wa_") and str(d.get("kind", "")) == "gear":
+				load("res://scripts/rules/gear_actions.gd").preview(world, c, key, d, cell, t, out)
+			elif key.begins_with("wa_"):
 				var wa := def_of(key)
 				var wid := _wa_weapon(c, key)
 				var p := Combat.preview_attack(world, c, t, {"weapon": wid})
@@ -675,7 +681,7 @@ static func weapon_actions_for(c: Node) -> Array:
 		if _wa_weapon(c, wa["id"]) != "":
 			out.append(wa["id"])
 			if not wa.get("unlimited", false) and not wa.has("resource") and not c.resources.has(wa["id"]):
-				c.resources[wa["id"]] = {"current": 1, "max": 1, "recharge": "short"}  # 짧은 휴식에 1회(캐릭터마다)
+				c.resources[wa["id"]] = {"current": 1, "max": 1, "recharge": str(wa.get("recharge", "short"))}  # 짧은 휴식에 1회(캐릭터마다)
 	return out
 
 
@@ -685,8 +691,13 @@ static func _wa_weapon(c: Node, key: String) -> String:
 	var wk := str(wa.get("weapon_kind", ""))
 	if wa.has("group") and (wk == "" or str(wa.get("kind", "")) in ["self_buff", "ally_temp_hp", "passive", "command"]):
 		return "-"  # 무기가 필요 없는 기법(회피 발놀림·재정비·반격·정밀·지휘)
+	if str(wa.get("group", "")) == "gear" and str(wa.get("kind", "")) == "gear":
+		return "-"
 	for set_name: String in ["melee", "ranged"]:
 		var wid: String = c.weapon_sets.get(set_name, {}).get("main", "")
+		var gid := str(c.get_meta("gear_actions", {}).get(key, ""))
+		if str(wa.get("group", "")) == "gear" and wid != gid and load("res://scripts/rules/equipment.gd").kind_of(gid) == "weapon":
+			continue  # 장비 고유 무기 동작은 그 무기로만
 		if wid == "":
 			continue
 		if wk != "":
@@ -833,6 +844,8 @@ static func reaction_name(c: Node, r: String) -> Dictionary:
 		return {"ko": sp["name"].get("ko") if sp["name"].get("ko") != null else sp["name"]["en"], "en": sp["name"]["en"]}
 	if c.feature_data.has(r):
 		return c.feature_data[r].get("name", {"ko": r, "en": r})
+	if RulesDB.has_entry("weapon_action", r):
+		return RulesDB.get_entry("weapon_action", r)["name"]  # 장비가 여는 반응(방패 치기)
 	return {"ko": r, "en": r}
 
 

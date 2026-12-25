@@ -88,7 +88,10 @@
       "hair_style": "hair_swept",
       "beard": "beard_goatee",
       "eye_style": "eye_narrow",
-      "outfit_parts": ["high_collar", "chain"],
+      "outfit_parts": [
+        "high_collar",
+        "chain"
+      ],
       "accent": "#4a141c",
       "accent2": "#d0a040"
     }
@@ -108,5 +111,31 @@
   "ai": {
     "style": "skirmisher"
   },
-  "notes_ko": "자체 인물(황혼낙하 — 오드릭 바르탄, 영주). 바탕 SRD 산적 두목(Bandit Captain) CR 2 — 장검·흉갑(AC 16, HP 58). 헌납의 밤 지휘관, 맵 retreat로 HP 절반에 물러난다."
+  "notes_ko": "자체 인물(황혼낙하 — 오드릭 바르탄, 영주). 바탕 SRD 산적 두목(Bandit Captain) CR 2 — 장검·흉갑(AC 16, HP 58). 헌납의 밤 지휘관, 맵 retreat로 HP 절반에 물러난다.",
+  "omens": [
+    {
+      "id": "volley_order",
+      "name": {
+        "ko": "일제 사격 명령",
+        "en": "Volley on My Mark"
+      },
+      "text": {
+        "ko": "저기다. 셋에 쏜다.",
+        "en": "There. On three."
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 12,
+      "damage": [
+        {
+          "dice": "2d6",
+          "damage_type": "piercing"
+        }
+      ],
+      "radius": 1,
+      "count": 1,
+      "every": 3,
+      "from": 2
+    }
+  ]
 }

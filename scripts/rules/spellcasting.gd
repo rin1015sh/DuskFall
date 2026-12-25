@@ -6,6 +6,7 @@ extends RefCounted
 ## 집중이 깨지거나 지속시간이 끝나면 end_instance로 한꺼번에 걷어낸다.
 ## 지속: 즉시 = 1턴(상태가 있을 때), N턴, 긴 휴식까지 = -1(7단계 휴식이 끝낸다).
 
+const ItemTraits := preload("res://scripts/rules/item_traits.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Area := preload("res://scripts/rules/area.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -80,6 +81,12 @@ static func innate_id(spell_id: String) -> String:
 
 ## 이 생물이 그 주문에 쓰는 무료 횟수 자원: 몬스터 시전(SRD 5.2.1 "2/Day Each", 여러 주문이 나눠 쓰는 "Divine Aid 3/Day")은
 ## 메타 innate_pool {주문: 자원}으로, 아니면 innate_<주문>.
+## 남은 무료 횟수(장비 조건이 안 맞으면 0 — item_traits "when").
+static func innate_left(c: Node, spell_id: String) -> int:
+	var id := innate_res(c, spell_id)
+	return c.resource(id) if ItemTraits.holds(c, c.resources.get(id, {}).get("when", [])) else 0
+
+
 static func innate_res(c: Node, spell_id: String) -> String:
 	var pool: Dictionary = c.get_meta("innate_pool", {}) if c.has_meta("innate_pool") else {}
 	return str(pool.get(spell_id, innate_id(spell_id)))
@@ -462,10 +469,12 @@ static func can_cast(world: Dictionary, caster: Node, spell_id: String, aim: Vec
 	if cost == "action" and not opts.get("free", false) and int(caster.turn.get("action", 0)) <= int(caster.turn.get("surge_actions", 0)):
 		return "행동 폭증로 얻은 행동은 주문에 쓸 수 없다"
 	if int(spell["level"]) > 0 and not opts.get("no_slot", false) and not opts.get("free", false) and _slot(caster, int(opts.get("slot", spell["level"]))) == "" \
-			and caster.resource(innate_res(caster, spell_id)) <= 0:
+			and innate_left(caster, spell_id) <= 0 and ItemTraits.free_slot(caster, spell) == "":
 		return "주문 슬롯이 없다"
 	if caster.has_condition("incapacitated"):
 		return "무력화"
+	if caster.has_flag("silenced") and spell.get("components", {}).get("verbal", false):
+		return "목소리가 나오지 않아 음성 구성 요소 주문을 쓸 수 없다"
 	if caster.has_flag("no_spellcasting") and not _beast_spells(caster):
 		return "지금은 주문을 쓸 수 없다(숙련 없는 갑옷·분노·야생 형상)"
 	if spell.get("components", {}).get("verbal", false) and metamagic_for(caster, spell) != "subtle" and world.has("grid") and world["grid"].has_creature(caster) \
@@ -525,9 +534,9 @@ static func free_cast_feature(c: Node, spell: Dictionary) -> String:
 ## 슬롯이 없어 못 쓰나(can_cast와 단축 막대가 같은 기준 — 감사 D-15): 의식·횟수 없음·기능 무료 시전·계약 슬롯·타고난 횟수(마법 입문 등)는 슬롯 없이도.
 static func lacks_slot(world: Dictionary, caster: Node, spell_id: String) -> bool:
 	var spell := RulesDB.get_entry("spell", spell_id)
-	if int(spell.get("level", 0)) <= 0 or ritual_free(world, spell) or spell_id in caster.get_meta("at_will", []) or free_cast_feature(caster, spell) != "":
+	if int(spell.get("level", 0)) <= 0 or ritual_free(world, spell) or spell_id in caster.get_meta("at_will", []) or free_cast_feature(caster, spell) != "" or ItemTraits.free_slot(caster, spell) != "":
 		return false
-	return _slot(caster, int(spell["level"])) == "" and caster.resource(innate_res(caster, spell_id)) <= 0
+	return _slot(caster, int(spell["level"])) == "" and innate_left(caster, spell_id) <= 0
 
 
 static func _slot(c: Node, level: int) -> String:
@@ -682,14 +691,15 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 		opts = opts.duplicate()
 		opts["no_slot"] = true  # 영창의 무료 시전(그림자 갑옷 등)
 	var free_fid := free_cast_feature(caster, spell) if not opts.get("no_slot", false) and not opts.get("free", false) else ""
-	if free_fid != "":
+	var free_cond := ItemTraits.free_slot(caster, spell) if free_fid == "" and not opts.get("no_slot", false) and not opts.get("free", false) else ""
+	if free_fid != "" or free_cond != "":
 		opts = opts.duplicate()
 		opts["no_slot"] = true
 	# 무료 횟수(타고난 시전 innate_<주문> — 선호하는 적·마법 입문)가 남아 있으면 먼저 쓴다(사용자 결정 2026-11-23)
 	var use_innate: bool = level > 0 and not opts.get("no_slot", false) and not opts.get("free", false) and not opts.has("slot") \
-		and caster.resource(innate_res(caster, spell_id)) > 0
+		and innate_left(caster, spell_id) > 0
 	var slot_id := _slot(caster, int(opts.get("slot", level))) if level > 0 and not use_innate and not opts.get("no_slot", false) and not opts.get("free", false) else ""
-	var slot: int = int(slot_id.get_slice("_", 2)) if slot_id != "" else int(opts.get("slot", level))
+	var slot: int = int(slot_id.get_slice("_", 2)) if slot_id != "" else maxi(int(opts.get("slot", level)), int(caster.resources.get(innate_res(caster, spell_id), {}).get("level", 0)) if use_innate else 0)  # 장비 올려 쓰기
 	var cost := _mm_cost(caster, spell)
 	if cost != "explore" and cost != "attack" and not opts.get("free", false):
 		Combat.spend(caster, cost)
@@ -726,12 +736,15 @@ static func _cast(world: Dictionary, caster: Node, spell_id: String, aim: Vector
 		caster.spend_resource(str(caster.feature_data[free_fid]["resource"]))
 		caster.options[free_fid] = "off"  # 한 번 쓰면 꺼진다
 		Dice.log_text("%s: %s — 슬롯 없이 시전" % [caster.label(), caster.feature_data[free_fid]["name"]["ko"]])
+	if free_cond != "":
+		caster.remove_condition(free_cond)  # 비전 축전지: 다음 주문 하나는 슬롯 없이
 	if slot_id != "":
 		caster.spend_resource(slot_id)
 	elif use_innate:
 		caster.spend_resource(innate_res(caster, spell_id))  # 타고난 시전 1회
 	Dice.log_text("%s: %s%s" % [caster.label(), spell["name"]["en"], " (%d레벨 슬롯)" % slot if slot > level else ""])
 	_cast_triggers(world, caster, spell_id)
+	ItemTraits.fire("cast", caster, {"spell": spell, "foe": world["grid"].creature_at(aim) if world.has("grid") else null})
 	var inst := new_instance(world, caster, spell, slot)
 	inst["opts"] = SpellRestore.keep_opts(opts)  # 저장: 고른 원소·확대/축소 등
 	if spell["concentration"]:

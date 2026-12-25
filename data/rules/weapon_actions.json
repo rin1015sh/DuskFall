@@ -1118,7 +1118,8 @@
       "cost": "bonus",
       "weapons": [],
       "group": "dirty_trick",
-      "dc": "cha", "unlimited": true,
+      "dc": "cha",
+      "unlimited": true,
       "weapon_kind": "melee",
       "save": "dex",
       "condition": "disarmed",
@@ -1144,7 +1145,8 @@
       "cost": "bonus",
       "weapons": [],
       "group": "dirty_trick",
-      "dc": "dex", "unlimited": true,
+      "dc": "dex",
+      "unlimited": true,
       "weapon_kind": "melee",
       "damage": "1d6",
       "damage_type": "bludgeoning",
@@ -1171,11 +1173,15 @@
       "cost": "bonus",
       "weapons": [],
       "group": "dirty_trick",
-      "dc": "cha", "unlimited": true,
+      "dc": "cha",
+      "unlimited": true,
       "kind": "save_only",
       "range_tiles": 12,
       "damage": "1d4",
-      "damage_by_level": {"5": "2d4", "10": "3d4"},
+      "damage_by_level": {
+        "5": "2d4",
+        "10": "3d4"
+      },
       "damage_type": "psychic",
       "save": "wis",
       "condition": "mocked",
@@ -1268,6 +1274,1922 @@
       "push_tiles": 4,
       "icon": "res://assets/statuses/suppress.webp",
       "glyph": "shove",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_shield_bash",
+      "name": {
+        "ko": "방패 치기",
+        "en": "Shield Bash"
+      },
+      "desc": {
+        "ko": "근접 공격에 맞으면 반응으로 밀쳐 낸다: 민첩 내성 실패 시 넘어짐.",
+        "en": "When hit in melee, use your reaction: DEX save or fall Prone."
+      },
+      "cost": "reaction",
+      "weapons": [],
+      "group": "gear",
+      "kind": "passive",
+      "target": "self",
+      "unlimited": true,
+      "icon": "res://assets/statuses/shield_arm.webp",
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_rebuke",
+      "name": {
+        "ko": "강자의 응징",
+        "en": "Rebuke of the Mighty"
+      },
+      "desc": {
+        "ko": "근접 공격에 맞으면 반응으로 역장 2d4, 민첩 내성 실패 시 넘어짐.",
+        "en": "When hit in melee, use your reaction: 2d4 force and DEX save or Prone."
+      },
+      "cost": "reaction",
+      "weapons": [],
+      "group": "gear",
+      "kind": "passive",
+      "target": "self",
+      "unlimited": true,
+      "icon": "res://assets/statuses/dread_hatred_burst.webp",
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_counter_palm",
+      "name": {
+        "ko": "되받는 손바닥",
+        "en": "Answering Palm"
+      },
+      "desc": {
+        "ko": "근접 공격이 빗나가면 반응으로 맨손 공격을 한다.",
+        "en": "When a melee attack misses you, use your reaction to strike unarmed."
+      },
+      "cost": "reaction",
+      "weapons": [],
+      "group": "gear",
+      "kind": "passive",
+      "target": "self",
+      "unlimited": true,
+      "icon": "res://assets/statuses/counter_stance.webp",
+      "glyph": "swirl",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_duel_riposte",
+      "name": {
+        "ko": "사령의 덧찌르기",
+        "en": "Withering Follow-up"
+      },
+      "desc": {
+        "ko": "이 무기로 맞히면 반응으로 숙련 보너스만큼 사령 피해를 더한다.",
+        "en": "On hit with this weapon, use your reaction to add necrotic damage equal to your proficiency bonus."
+      },
+      "cost": "reaction",
+      "weapons": [],
+      "group": "gear",
+      "kind": "passive",
+      "target": "self",
+      "unlimited": true,
+      "icon": "res://assets/statuses/blater_grudge_weak.webp",
+      "glyph": "spear",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_true_riposte",
+      "name": {
+        "ko": "진실의 응수",
+        "en": "True Riposte"
+      },
+      "desc": {
+        "ko": "근접 공격이 빗나가면 반응으로 그 적을 노리는 다음 공격이 유리해진다.",
+        "en": "When a melee attack misses you, use your reaction to gain advantage on your next attack."
+      },
+      "cost": "reaction",
+      "weapons": [],
+      "group": "gear",
+      "kind": "passive",
+      "target": "self",
+      "unlimited": true,
+      "icon": "res://assets/statuses/counter_stance.webp",
+      "glyph": "spear",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_spore_burst",
+      "name": {
+        "ko": "포자 퍼뜨리기",
+        "en": "Spreading Spores"
+      },
+      "desc": {
+        "ko": "공생체 상태에서: 2칸 안 적이 건강 내성, 실패하면 사령 2d8.",
+        "en": "While in Symbiotic Entity: foes within 2 tiles make a CON save or take 2d8 necrotic."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "spell",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": "2d8",
+              "damage_type": "necrotic"
+            }
+          ]
+        }
+      ],
+      "target": "self",
+      "to": "foes:2",
+      "when": [
+        "cond:symbiotic_entity"
+      ],
+      "icon": "res://assets/statuses/rot.webp",
+      "glyph": "swirl",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_dusk_veil",
+      "name": {
+        "ko": "땅거미 장막",
+        "en": "Dusk Veil"
+      },
+      "desc": {
+        "ko": "10턴 동안 AC +2.",
+        "en": "+2 AC for 10 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "modify",
+          "effect": {
+            "type": "modify",
+            "stat": "ac",
+            "add": 2
+          },
+          "turns": 10
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "icon": "res://assets/statuses/dread_veil.webp",
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_death_howl",
+      "name": {
+        "ko": "망자의 울부짖음",
+        "en": "Howl of the Dead"
+      },
+      "desc": {
+        "ko": "2칸 안 적이 건강 내성(DC 15), 실패하면 1턴 동안 행동도 반응도 하지 못한다.",
+        "en": "Foes within 2 tiles: CON save (DC 15) or cannot act or react for 1 turn."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": 15,
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "numbed",
+              "turns": 1
+            }
+          ]
+        }
+      ],
+      "target": "self",
+      "to": "foes:2",
+      "hostile": true,
+      "icon": "res://assets/statuses/dread_rage.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_bull_rush",
+      "name": {
+        "ko": "황소 돌진",
+        "en": "Bull Rush"
+      },
+      "desc": {
+        "ko": "4칸 안 적에게 곧장 달려들어 근력 내성, 실패하면 넘어뜨리고 1칸 민다(턴당 1회).",
+        "en": "Rush a foe within 4 tiles: STR save or knocked Prone and pushed 1 tile (once per turn)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "rush"
+        },
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "prone",
+              "turns": 1
+            },
+            {
+              "type": "push",
+              "tiles": 1
+            }
+          ]
+        }
+      ],
+      "range_tiles": 4,
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/dread_rage.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_rough_leap",
+      "name": {
+        "ko": "거친 도약",
+        "en": "Rough Landing"
+      },
+      "desc": {
+        "ko": "4칸 안 적에게 뛰어들어 민첩 내성, 실패하면 넘어뜨린다(턴당 1회).",
+        "en": "Leap at a foe within 4 tiles: DEX save or Prone (once per turn)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "rush"
+        },
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "prone",
+              "turns": 1
+            }
+          ]
+        }
+      ],
+      "range_tiles": 4,
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/winding_up.webp",
+      "glyph": "topple",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_lunar_bulwark",
+      "name": {
+        "ko": "달의 수호",
+        "en": "Lunar Bulwark"
+      },
+      "desc": {
+        "ko": "10턴 동안 AC +2, 임시 HP 10.",
+        "en": "+2 AC for 10 turns and 10 temporary HP."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "modify",
+          "effect": {
+            "type": "modify",
+            "stat": "ac",
+            "add": 2
+          },
+          "turns": 10
+        },
+        {
+          "type": "temp_hp",
+          "dice": "10"
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "icon": "res://assets/statuses/knight_vigil.webp",
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_dark_curse",
+      "name": {
+        "ko": "어둠의 저주",
+        "en": "Curse of the Dark"
+      },
+      "desc": {
+        "ko": "12칸 안 적 하나: 3턴 동안 가려진 곳에 들어가거나 거기서 턴을 시작하면 사령 2d8.",
+        "en": "One foe within 12 tiles: for 3 turns, entering or starting a turn in obscurity deals 2d8 necrotic."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "shade_cursed",
+          "turns": 3
+        }
+      ],
+      "range_tiles": 12,
+      "icon": "res://assets/statuses/tomb_curse.webp",
+      "glyph": "drops",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_shadow_noose",
+      "name": {
+        "ko": "그림자 올가미",
+        "en": "Shadow Garrote"
+      },
+      "desc": {
+        "ko": "곁의 인간형: 근력 내성 실패 시 2턴 동안 목이 졸린다(이동·음성 불가, 턴마다 타격 1d6).",
+        "en": "Adjacent humanoid: STR save or Garroted for 2 turns (no movement or speech, 1d6 bludgeoning each turn)."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "garroted",
+              "turns": 2
+            }
+          ]
+        }
+      ],
+      "range_tiles": 1,
+      "target_types": [
+        "humanoid"
+      ],
+      "icon": "res://assets/statuses/dread_groggy.webp",
+      "glyph": "swap",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_clockwork_link",
+      "name": {
+        "ko": "회로 접속",
+        "en": "Clockwork Link"
+      },
+      "desc": {
+        "ko": "3턴 동안 구조물처럼: 무기 명중 유리, 번개 저항, 중독·매혹·공포 면역.",
+        "en": "For 3 turns act as a construct: advantage on attacks, lightning resistance, immune to Poisoned, Charmed and Frightened."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "clockwork_linked",
+          "turns": 3
+        }
+      ],
+      "target": "self",
+      "icon": "res://assets/statuses/golem_skeleton.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_unseen_grip",
+      "name": {
+        "ko": "보이지 않는 손아귀",
+        "en": "Unseen Grip"
+      },
+      "desc": {
+        "ko": "12칸 안 적: 근력 내성(주문 DC) 실패 시 4칸 내던지고 넘어뜨린다.",
+        "en": "Foe within 12 tiles: STR save (spell DC) or flung 4 tiles and Prone."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "spell",
+          "on_fail": [
+            {
+              "type": "push",
+              "tiles": 4
+            },
+            {
+              "type": "apply_condition",
+              "id": "prone",
+              "turns": 1
+            }
+          ]
+        }
+      ],
+      "range_tiles": 12,
+      "max_size": "large",
+      "icon": "res://assets/statuses/magnetized.webp",
+      "glyph": "swap",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_hurl_shoe",
+      "name": {
+        "ko": "신발 던지기",
+        "en": "Hurl a Shoe"
+      },
+      "desc": {
+        "ko": "6칸 안 적: 민첩 내성 실패 시 정신 2d4. 신발은 돌아온다.",
+        "en": "Foe within 6 tiles: DEX save or 2d4 psychic. The shoe returns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": "2d4",
+              "damage_type": "psychic"
+            }
+          ]
+        }
+      ],
+      "range_tiles": 6,
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/f3_disoriented.webp",
+      "glyph": "swap",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_ember_glare",
+      "name": {
+        "ko": "잿불 노려봄",
+        "en": "Immolating Glare"
+      },
+      "desc": {
+        "ko": "12칸 안 적: 지혜 내성(DC 15) 실패 시 2턴 동안 불타고 겁에 질린다.",
+        "en": "Foe within 12 tiles: WIS save (DC 15) or Burning and Frightened for 2 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": 15,
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "burning",
+              "turns": 2
+            },
+            {
+              "type": "apply_condition",
+              "id": "frightened",
+              "turns": 2
+            }
+          ]
+        }
+      ],
+      "range_tiles": 12,
+      "icon": "res://assets/statuses/fear.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_menace",
+      "name": {
+        "ko": "위협 공격",
+        "en": "Menacing Strike"
+      },
+      "desc": {
+        "ko": "근접 무기 공격(턴당 1회). 맞히면 지혜 내성 실패 시 2턴 공포.",
+        "en": "Melee attack (once per turn). On hit: WIS save or Frightened for 2 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "save": "wis",
+      "condition": "frightened",
+      "turns": 2,
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/intimidated.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_draw_focus",
+      "name": {
+        "ko": "넋의 숨",
+        "en": "Spirit's Breath"
+      },
+      "desc": {
+        "ko": "기 2점을 되찾는다. 대신 지혜 내성(DC 13)에 실패하면 1턴 동안 웃음을 터뜨린다.",
+        "en": "Regain 2 focus. WIS save (DC 13) or burst out laughing for 1 turn."
+      },
+      "cost": "free",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "resource",
+          "resource": "focus",
+          "amount": 2
+        },
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": 13,
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "laughing",
+              "turns": 1
+            }
+          ]
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "when": [
+        "res:focus"
+      ],
+      "icon": "res://assets/statuses/refreshed.webp",
+      "glyph": "heart",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_wake_focus",
+      "name": {
+        "ko": "깨어난 숨",
+        "en": "Wakened Breath"
+      },
+      "desc": {
+        "ko": "기를 1d8점 되찾는다.",
+        "en": "Regain 1d8 focus."
+      },
+      "cost": "free",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "resource",
+          "resource": "focus",
+          "dice": "1d8"
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "when": [
+        "res:focus"
+      ],
+      "icon": "res://assets/statuses/refreshed.webp",
+      "glyph": "heart",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_dark_mantle",
+      "name": {
+        "ko": "어둠 망토",
+        "en": "Mantle of Night"
+      },
+      "desc": {
+        "ko": "몸 둘레 1칸에 마법 어둠을 3턴 두르고 바로 숨는다.",
+        "en": "Shroud yourself in magical darkness (1 tile, 3 turns) and hide at once."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "surface",
+          "id": "magical_darkness",
+          "radius": 1,
+          "turns": 3
+        },
+        {
+          "type": "hide"
+        }
+      ],
+      "target": "self",
+      "icon": "res://assets/statuses/dread_veil.webp",
+      "glyph": "swirl",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_ember_guard",
+      "name": {
+        "ko": "타오르는 반격",
+        "en": "Blazing Retort"
+      },
+      "desc": {
+        "ko": "방패 뒤에 웅크려 다음 턴까지 AC +1, 빗나간 근접 공격자에게 화염 1d6(턴당 1회).",
+        "en": "Crouch behind the shield: +1 AC until next turn; melee attackers who miss take 1d6 fire (once per turn)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "ember_guard",
+          "turns": 2
+        }
+      ],
+      "target": "self",
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/burn.webp",
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_mirror_shell",
+      "name": {
+        "ko": "반사 껍질",
+        "en": "Reflective Shell"
+      },
+      "desc": {
+        "ko": "2턴 동안 나를 맞힌 원거리 공격을 쏜 이에게 되돌린다.",
+        "en": "For 2 turns, ranged attacks that hit you are thrown back at the shooter."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "mirror_shell",
+          "turns": 3
+        }
+      ],
+      "target": "self",
+      "icon": "res://assets/statuses/shield_arm.webp",
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_giant_form",
+      "name": {
+        "ko": "거인 모습",
+        "en": "Giant Form"
+      },
+      "desc": {
+        "ko": "10턴 동안 무기 피해 +1d6, 근력 판정·내성 유리, 임시 HP 27.",
+        "en": "For 10 turns: weapon damage +1d6, advantage on STR checks and saves, and 27 temporary HP."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "giant_form",
+          "turns": 10
+        },
+        {
+          "type": "temp_hp",
+          "dice": "27"
+        }
+      ],
+      "target": "self",
+      "icon": "res://assets/statuses/troll_frenzy.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_whirlwind",
+      "name": {
+        "ko": "회오리 공격",
+        "en": "Whirlwind Attack"
+      },
+      "desc": {
+        "ko": "닿는 적 모두를 따로 공격한다.",
+        "en": "Make a separate attack against every foe in reach."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "kind": "sweep",
+      "keep_weapon_damage": true,
+      "around": true,
+      "icon": "res://assets/statuses/blast_scorched.webp",
+      "glyph": "sweep",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_balanced_strike",
+      "name": {
+        "ko": "완벽한 균형 일격",
+        "en": "Perfectly Balanced Strike"
+      },
+      "desc": {
+        "ko": "보너스 행동으로 이 무기 공격 한 번(턴당 1회).",
+        "en": "Attack once with this weapon as a bonus action (once per turn)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/counter_stance.webp",
+      "glyph": "spear",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_tendon_cut",
+      "name": {
+        "ko": "힘줄 끊기",
+        "en": "Tendon Cutter"
+      },
+      "desc": {
+        "ko": "무기 공격. 맞히면 건강 내성 실패 시 2턴 불구(이동 0, 민첩 내성 불리).",
+        "en": "Weapon attack. On hit: CON save or Crippled for 2 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "save": "con",
+      "dc_bonus": 2,
+      "condition": "crippled",
+      "turns": 2,
+      "icon": "res://assets/statuses/snare.webp",
+      "glyph": "hamstring",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_corrosive_strike",
+      "name": {
+        "ko": "부식 일격",
+        "en": "Corrosive Strike"
+      },
+      "desc": {
+        "ko": "무기 공격 + 산 1d6. 맞히면 2턴 동안 산(AC −2).",
+        "en": "Weapon attack +1d6 acid. On hit: Acid for 2 turns (−2 AC)."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "extra_damage": [
+        {
+          "dice": "1d6",
+          "damage_type": "acid"
+        }
+      ],
+      "condition": "acid",
+      "turns": 2,
+      "icon": "res://assets/statuses/acid_corrosion.webp",
+      "glyph": "drops",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_web_shot",
+      "name": {
+        "ko": "거미줄 쏘기",
+        "en": "Web Shot"
+      },
+      "desc": {
+        "ko": "12칸 안 적: 민첩 내성(DC 13) 실패 시 2턴 속박, 발밑에 거미줄.",
+        "en": "Foe within 12 tiles: DEX save (DC 13) or Restrained for 2 turns in webbing."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": 13,
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "restrained",
+              "turns": 2
+            }
+          ]
+        },
+        {
+          "type": "surface",
+          "id": "web",
+          "radius": 0,
+          "turns": 3
+        }
+      ],
+      "range_tiles": 12,
+      "max_size": "large",
+      "icon": "res://assets/statuses/snare.webp",
+      "glyph": "swap",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_guard_trade",
+      "name": {
+        "ko": "방벽 자세",
+        "en": "Guarding Stance"
+      },
+      "desc": {
+        "ko": "이번 턴 명중 −1, 다음 턴까지 AC·모든 내성 +1(턴당 1회).",
+        "en": "−1 to attack rolls this turn; +1 AC and saving throws until next turn (once per turn)."
+      },
+      "cost": "free",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "modify",
+          "effect": {
+            "type": "modify",
+            "stat": "attack_flat",
+            "add": -1
+          },
+          "turns": 1
+        },
+        {
+          "type": "modify",
+          "effect": {
+            "type": "modify",
+            "stat": "ac",
+            "add": 1
+          },
+          "turns": 2
+        },
+        {
+          "type": "modify",
+          "effect": {
+            "type": "modify",
+            "stat": "saving_throw_flat",
+            "add": 1
+          },
+          "turns": 2
+        }
+      ],
+      "target": "self",
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/shield_wall.webp",
+      "glyph": "shield",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_duel_call",
+      "name": {
+        "ko": "결투 신청",
+        "en": "Challenge to a Duel"
+      },
+      "desc": {
+        "ko": "6칸 안 적: 지혜 내성 실패 시 3턴 결투 강요, 2턴 출혈.",
+        "en": "Foe within 6 tiles: WIS save or Compelled to duel for 3 turns and Bleeding for 2."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "challenged_duel",
+              "turns": 3
+            },
+            {
+              "type": "apply_condition",
+              "id": "bleeding",
+              "turns": 2
+            }
+          ]
+        }
+      ],
+      "range_tiles": 6,
+      "icon": "res://assets/statuses/taunt.webp",
+      "glyph": "spear",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_commanders_strike",
+      "name": {
+        "ko": "지휘관의 일격",
+        "en": "Commander's Strike"
+      },
+      "desc": {
+        "ko": "12칸 안 아군이 반응으로 가장 가까운 적을 친다(피해 +1d8).",
+        "en": "An ally within 12 tiles uses its reaction to strike the nearest foe (+1d8 damage)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "command",
+          "dice": "1d8"
+        }
+      ],
+      "target": "ally",
+      "range_tiles": 12,
+      "icon": "res://assets/statuses/march_order.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_gut",
+      "name": {
+        "ko": "살 가르기",
+        "en": "Gut"
+      },
+      "desc": {
+        "ko": "무기 공격 + 베기 1d6. 맞히면 건강 내성 실패 시 3턴 출혈.",
+        "en": "Weapon attack +1d6 slashing. On hit: CON save or Bleeding for 3 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "extra_damage": [
+        {
+          "dice": "1d6",
+          "damage_type": "slashing"
+        }
+      ],
+      "save": "con",
+      "dc_bonus": 2,
+      "condition": "bleeding",
+      "turns": 3,
+      "icon": "res://assets/statuses/bleeding.webp",
+      "glyph": "drops",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_invigorate",
+      "name": {
+        "ko": "기운 북돋는 일격",
+        "en": "Invigorating Strike"
+      },
+      "desc": {
+        "ko": "무기 공격. 맞히면 임시 HP 1d8과 추진력 2턴.",
+        "en": "Weapon attack. On hit: 1d8 temporary HP and 2 turns of Momentum."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "on_hit_do": [
+        {
+          "type": "temp_hp",
+          "dice": "1d8",
+          "to": "self"
+        },
+        {
+          "type": "apply_condition",
+          "id": "momentum",
+          "turns": 2,
+          "to": "self"
+        }
+      ],
+      "icon": "res://assets/statuses/rally.webp",
+      "glyph": "heart",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_dark_pact",
+      "name": {
+        "ko": "악마 동맹 소환",
+        "en": "Call the Pact"
+      },
+      "desc": {
+        "ko": "잿빛 사냥개 한 마리를 불러 긴 휴식까지 함께 싸운다.",
+        "en": "Summon a dusk hound that fights for you until a long rest."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "summon",
+          "monster": "dusk_hound"
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "icon": "res://assets/statuses/dread_human_form.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_cutting_wind",
+      "name": {
+        "ko": "칼바람",
+        "en": "Cutting Wind"
+      },
+      "desc": {
+        "ko": "6칸 직선의 적: 근력 내성 실패 시 베기 2d6과 2칸 밀림.",
+        "en": "Foes in a 6-tile line: STR save or 2d6 slashing and pushed 2 tiles."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": "2d6",
+              "damage_type": "slashing"
+            },
+            {
+              "type": "push",
+              "tiles": 2
+            }
+          ]
+        }
+      ],
+      "to": "line:6",
+      "range_tiles": 6,
+      "icon": "res://assets/statuses/sandblown.webp",
+      "glyph": "sweep",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_storm_rush",
+      "name": {
+        "ko": "폭풍 질주",
+        "en": "Zephyr Flash"
+      },
+      "desc": {
+        "ko": "6칸 안 적에게 바람을 타고 뛰어들어, 둘레 1칸 적이 근력 내성 실패 시 천둥 2d6과 2칸 밀림.",
+        "en": "Ride the wind to a foe within 6 tiles; foes within 1 tile: STR save or 2d6 thunder and pushed 2 tiles."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "rush"
+        },
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": "2d6",
+              "damage_type": "thunder"
+            },
+            {
+              "type": "push",
+              "tiles": 2
+            }
+          ],
+          "to": "foes:1"
+        }
+      ],
+      "range_tiles": 6,
+      "icon": "res://assets/statuses/sandblown.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_storm_call",
+      "name": {
+        "ko": "폭풍 부름",
+        "en": "Call the Storm"
+      },
+      "desc": {
+        "ko": "12칸 안 적과 그 둘레 1칸 적: 민첩 내성 실패 시 번개 3d6.",
+        "en": "A foe within 12 tiles and foes beside it: DEX save or 3d6 lightning."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": "3d6",
+              "damage_type": "lightning"
+            }
+          ]
+        }
+      ],
+      "to": "near_foe:1",
+      "range_tiles": 12,
+      "icon": "res://assets/statuses/magnetized.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_blade_song",
+      "name": {
+        "ko": "칼의 노래",
+        "en": "Sword Song"
+      },
+      "desc": {
+        "ko": "4칸 안 아군(나 포함)이 5턴 동안 명중 +1d4.",
+        "en": "You and allies within 4 tiles gain +1d4 to attack rolls for 5 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "modify",
+          "effect": {
+            "type": "modify",
+            "stat": "attack_roll",
+            "add": "1d4"
+          },
+          "turns": 5
+        }
+      ],
+      "target": "self",
+      "to": "party:4",
+      "resource": "wa_g_blade_song",
+      "icon": "res://assets/statuses/rally.webp",
+      "glyph": "heart",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_blade_shriek",
+      "name": {
+        "ko": "칼의 비명",
+        "en": "Sword Shriek"
+      },
+      "desc": {
+        "ko": "4칸 안 적이 5턴 동안 명중 −1d4.",
+        "en": "Foes within 4 tiles suffer −1d4 to attack rolls for 5 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "modify",
+          "effect": {
+            "type": "modify",
+            "stat": "attack_roll",
+            "add": "-1d4"
+          },
+          "turns": 5
+        }
+      ],
+      "target": "self",
+      "to": "foes:4",
+      "resource": "wa_g_blade_song",
+      "hostile": true,
+      "icon": "res://assets/statuses/f3_auditory.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_blood_boil",
+      "name": {
+        "ko": "피 끓이기",
+        "en": "Boiling Blood"
+      },
+      "desc": {
+        "ko": "무기 공격 + 화염 1d6. 맞히면 건강 내성 실패 시 2턴 연소.",
+        "en": "Weapon attack +1d6 fire. On hit: CON save or Burning for 2 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "extra_damage": [
+        {
+          "dice": "1d6",
+          "damage_type": "fire"
+        }
+      ],
+      "save": "con",
+      "dc_bonus": 2,
+      "condition": "burning",
+      "turns": 2,
+      "icon": "res://assets/statuses/burn.webp",
+      "glyph": "drops",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_lash",
+      "name": {
+        "ko": "후려치기",
+        "en": "Lash"
+      },
+      "desc": {
+        "ko": "2칸 안 적: 근력 내성 실패 시 1칸 밀린다(턴당 1회).",
+        "en": "Foe within 2 tiles: STR save or pushed 1 tile (once per turn)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "push",
+              "tiles": 1
+            }
+          ]
+        }
+      ],
+      "range_tiles": 2,
+      "unlimited": true,
+      "per_turn": true,
+      "max_size": "large",
+      "icon": "res://assets/statuses/suppress.webp",
+      "glyph": "sweep",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_arcane_rounds",
+      "name": {
+        "ko": "비전 탄환",
+        "en": "Arcane Rounds"
+      },
+      "desc": {
+        "ko": "이번 턴 이 쇠뇌의 명중마다 역장 1d4.",
+        "en": "This turn, hits with this crossbow deal +1d4 force."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "force_rounds",
+          "turns": 1
+        }
+      ],
+      "target": "self",
+      "icon": "res://assets/statuses/telegraphed.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_blinding_beam",
+      "name": {
+        "ko": "눈부신 광선",
+        "en": "Blinding Beam"
+      },
+      "desc": {
+        "ko": "12칸 직선의 적: 건강 내성 실패 시 2턴 실명.",
+        "en": "Foes in a 12-tile line: CON save or Blinded for 2 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "blinded",
+              "turns": 2
+            }
+          ]
+        }
+      ],
+      "to": "line:12",
+      "range_tiles": 12,
+      "icon": "res://assets/statuses/blind.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_flare",
+      "name": {
+        "ko": "조명탄",
+        "en": "Flare"
+      },
+      "desc": {
+        "ko": "12칸 안 적과 둘레 2칸 적에게 빛나는 구 1턴.",
+        "en": "A foe within 12 tiles and foes within 2 tiles of it gain Radiating Orb for 1 turn."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "radiating_orb",
+          "turns": 1
+        }
+      ],
+      "to": "near_foe:2",
+      "range_tiles": 12,
+      "icon": "res://assets/statuses/miner_helmet.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_holy_bolt",
+      "name": {
+        "ko": "성스러운 탄환",
+        "en": "Holy Bolt"
+      },
+      "desc": {
+        "ko": "무기 공격 + 광휘 1d6. 언데드는 지혜 내성 실패 시 2턴 동안 달아날 엄두도 못 낸다(공포·얼얼함).",
+        "en": "Weapon attack +1d6 radiant. Undead: WIS save or turned for 2 turns (Frightened and Numbed)."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "ranged",
+      "consume": "always",
+      "extra_damage": [
+        {
+          "dice": "1d6",
+          "damage_type": "radiant"
+        }
+      ],
+      "on_hit_do": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "apply_condition",
+              "id": "frightened",
+              "turns": 2
+            },
+            {
+              "type": "apply_condition",
+              "id": "numbed",
+              "turns": 2
+            }
+          ],
+          "only_type": "undead"
+        }
+      ],
+      "icon": "res://assets/statuses/knight_vigil.webp",
+      "glyph": "spear",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_celestial_haste",
+      "name": {
+        "ko": "천상의 가속",
+        "en": "Celestial Haste"
+      },
+      "desc": {
+        "ko": "3턴 동안 이동 +6칸, AC +2, 민첩 내성 유리, 턴마다 행동 하나 더. 무기력은 오지 않는다.",
+        "en": "For 3 turns: +6 tiles, +2 AC, advantage on DEX saves and an extra action each turn, with no lethargy."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "celestial_haste",
+          "turns": 3
+        },
+        {
+          "type": "turn",
+          "key": "action",
+          "add": 1
+        },
+        {
+          "type": "modify",
+          "effect": {
+            "type": "grant_action",
+            "action": "haste_action"
+          },
+          "turns": 3
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "icon": "res://assets/statuses/haste.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_celestial_shot",
+      "name": {
+        "ko": "천상의 빛 화살",
+        "en": "Bolt of Celestial Light"
+      },
+      "desc": {
+        "ko": "무기 공격. 맞히면 지혜 내성 실패 시 2턴 공포. 그 뒤 3턴 동안 이 활의 명중마다 광휘 1d4.",
+        "en": "Weapon attack. On hit: WIS save or Frightened for 2 turns. For 3 turns hits with this bow deal +1d4 radiant."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "ranged",
+      "consume": "always",
+      "save": "wis",
+      "condition": "frightened",
+      "turns": 2,
+      "on_hit_do": [
+        {
+          "type": "apply_condition",
+          "id": "celestial_shot",
+          "turns": 3,
+          "to": "self"
+        }
+      ],
+      "icon": "res://assets/statuses/miner_helmet_weak.webp",
+      "glyph": "spear",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_reel_in",
+      "name": {
+        "ko": "끌어당기기",
+        "en": "Reel In"
+      },
+      "desc": {
+        "ko": "12칸 안 적: 근력 내성 실패 시 내 쪽으로 6칸 끌려온다.",
+        "en": "Foe within 12 tiles: STR save or pulled 6 tiles toward you."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "weapon",
+          "on_fail": [
+            {
+              "type": "pull",
+              "tiles": 6
+            }
+          ]
+        }
+      ],
+      "range_tiles": 12,
+      "max_size": "large",
+      "icon": "res://assets/statuses/snare.webp",
+      "glyph": "swap",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_blinding_shot",
+      "name": {
+        "ko": "실명 사격",
+        "en": "Blinding Shot"
+      },
+      "desc": {
+        "ko": "무기 공격. 맞히면 건강 내성 실패 시 2턴 실명.",
+        "en": "Weapon attack. On hit: CON save or Blinded for 2 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "ranged",
+      "consume": "always",
+      "save": "con",
+      "dc_bonus": 2,
+      "condition": "blinded",
+      "turns": 2,
+      "icon": "res://assets/statuses/blind.webp",
+      "glyph": "spear",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_shoving_shot",
+      "name": {
+        "ko": "밀치는 사격",
+        "en": "Shoving Shot"
+      },
+      "desc": {
+        "ko": "무기 공격. 맞히면 근력 내성 실패 시 3칸 밀린다.",
+        "en": "Weapon attack. On hit: STR save or pushed 3 tiles."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "ranged",
+      "consume": "always",
+      "save": "str",
+      "push_tiles": 3,
+      "icon": "res://assets/statuses/suppress.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_poison_mist",
+      "name": {
+        "ko": "독 안개",
+        "en": "Venom Mist"
+      },
+      "desc": {
+        "ko": "무기 공격 + 독 1d6. 맞힌 자리에 2턴 동안 악취 구름.",
+        "en": "Weapon attack +1d6 poison. Leaves a stinking cloud on the target for 2 turns."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "extra_damage": [
+        {
+          "dice": "1d6",
+          "damage_type": "poison"
+        }
+      ],
+      "on_hit_do": [
+        {
+          "type": "surface",
+          "id": "stinking_cloud",
+          "radius": 0,
+          "turns": 2
+        }
+      ],
+      "icon": "res://assets/statuses/poison.webp",
+      "glyph": "swirl",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_traitors_recovery",
+      "name": {
+        "ko": "배신자의 회복",
+        "en": "Traitor's Recovery"
+      },
+      "desc": {
+        "ko": "곁의 적: 건강 내성(주문 DC) 실패 시 사령 2d6, 나는 2d6 회복.",
+        "en": "Adjacent foe: CON save (spell DC) or 2d6 necrotic; you regain 2d6 HP."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "spell",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": "2d6",
+              "damage_type": "necrotic"
+            }
+          ]
+        },
+        {
+          "type": "heal",
+          "dice": "2d6",
+          "to": "self"
+        }
+      ],
+      "range_tiles": 1,
+      "icon": "res://assets/statuses/vitality_drain.webp",
+      "glyph": "heart",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_incense",
+      "name": {
+        "ko": "향 피우기",
+        "en": "Light the Censer"
+      },
+      "desc": {
+        "ko": "3턴 동안 2칸 안에서 턴을 시작하는 아군이 1d4 회복.",
+        "en": "For 3 turns, allies starting their turn within 2 tiles regain 1d4 HP."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "incense_aura",
+          "turns": 3
+        }
+      ],
+      "target": "self",
+      "icon": "res://assets/statuses/refreshed.webp",
+      "glyph": "heart",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_arcane_battery",
+      "name": {
+        "ko": "비전 축전지",
+        "en": "Arcane Battery"
+      },
+      "desc": {
+        "ko": "다음에 쓰는 주문 하나는 슬롯을 쓰지 않는다.",
+        "en": "The next spell you cast doesn't use a spell slot."
+      },
+      "cost": "free",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "arcane_battery",
+          "turns": 10
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "icon": "res://assets/statuses/ildium_overheat.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_favour_fire",
+      "name": {
+        "ko": "원소의 은총: 불꽃",
+        "en": "Elemental Favour: Fire"
+      },
+      "desc": {
+        "ko": "10턴 동안 화염에 저항하고, 내가 주는 그 피해가 숙련 보너스만큼 는다(세 원소가 횟수를 함께 쓴다).",
+        "en": "For 10 turns: resist fire and add your proficiency bonus to the fire damage you deal (shared use)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "favour_fire",
+          "turns": 10
+        }
+      ],
+      "target": "self",
+      "resource": "wa_g_favour_fire",
+      "icon": "res://assets/statuses/burn.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_favour_cold",
+      "name": {
+        "ko": "원소의 은총: 서리",
+        "en": "Elemental Favour: Frost"
+      },
+      "desc": {
+        "ko": "10턴 동안 냉기에 저항하고, 내가 주는 그 피해가 숙련 보너스만큼 는다(세 원소가 횟수를 함께 쓴다).",
+        "en": "For 10 turns: resist cold and add your proficiency bonus to the cold damage you deal (shared use)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "favour_cold",
+          "turns": 10
+        }
+      ],
+      "target": "self",
+      "resource": "wa_g_favour_fire",
+      "icon": "res://assets/statuses/frost.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_favour_lightning",
+      "name": {
+        "ko": "원소의 은총: 번개",
+        "en": "Elemental Favour: Lightning"
+      },
+      "desc": {
+        "ko": "10턴 동안 번개에 저항하고, 내가 주는 그 피해가 숙련 보너스만큼 는다(세 원소가 횟수를 함께 쓴다).",
+        "en": "For 10 turns: resist lightning and add your proficiency bonus to the lightning damage you deal (shared use)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "apply_condition",
+          "id": "favour_lightning",
+          "turns": 10
+        }
+      ],
+      "target": "self",
+      "resource": "wa_g_favour_fire",
+      "icon": "res://assets/statuses/magnetized.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_scarlet_feast",
+      "name": {
+        "ko": "진홍 만찬",
+        "en": "Scarlet Feast"
+      },
+      "desc": {
+        "ko": "진홍의 보답 3을 모두 써서 이번 턴 행동 하나와 임시 HP 15를 얻는다.",
+        "en": "Spend Scarlet Remittance 3: gain an action this turn and 15 temporary HP."
+      },
+      "cost": "free",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "remove_condition",
+          "ids": [
+            "scarlet_3"
+          ]
+        },
+        {
+          "type": "turn",
+          "key": "action",
+          "add": 1
+        },
+        {
+          "type": "temp_hp",
+          "dice": "15"
+        }
+      ],
+      "target": "self",
+      "recharge": "long",
+      "when": [
+        "cond:scarlet_3"
+      ],
+      "icon": "res://assets/statuses/vamp_blood_feast.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_moon_motes",
+      "name": {
+        "ko": "달 티끌",
+        "en": "Moon Motes"
+      },
+      "desc": {
+        "ko": "12칸 안 적과 둘레 1칸 적: 건강 내성(주문 DC) 실패 시 광휘 2d8.",
+        "en": "A foe within 12 tiles and foes beside it: CON save (spell DC) or 2d8 radiant."
+      },
+      "cost": "action",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "spell",
+          "on_fail": [
+            {
+              "type": "damage",
+              "dice": "2d8",
+              "damage_type": "radiant"
+            }
+          ]
+        }
+      ],
+      "to": "near_foe:1",
+      "range_tiles": 12,
+      "icon": "res://assets/statuses/moon_frenzy.webp",
+      "glyph": "surge",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_evening_dark",
+      "name": {
+        "ko": "저녁의 암흑",
+        "en": "Evenfall"
+      },
+      "desc": {
+        "ko": "내 둘레 1칸에 마법 어둠을 2턴 두른다(턴당 1회).",
+        "en": "Magical darkness around you (1 tile) for 2 turns (once per turn)."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "kind": "gear",
+      "do": [
+        {
+          "type": "surface",
+          "id": "magical_darkness",
+          "radius": 1,
+          "turns": 2
+        }
+      ],
+      "target": "self",
+      "unlimited": true,
+      "per_turn": true,
+      "icon": "res://assets/statuses/dread_veil.webp",
+      "glyph": "swirl",
+      "source": "original"
+    },
+    {
+      "id": "wa_g_haft_blow",
+      "name": {
+        "ko": "자루 치기",
+        "en": "Pommel Strike"
+      },
+      "desc": {
+        "ko": "보너스 행동: 타격 1d4. 맞히면 건강 내성 실패 시 2턴 비틀거림.",
+        "en": "Bonus action: 1d4 bludgeoning. On hit: CON save or Reeling for 2 turns."
+      },
+      "cost": "bonus",
+      "weapons": [],
+      "group": "gear",
+      "weapon_kind": "melee",
+      "consume": "always",
+      "damage": "1d4",
+      "damage_type": "bludgeoning",
+      "no_mod": true,
+      "save": "con",
+      "dc_bonus": 2,
+      "condition": "reeling",
+      "turns": 2,
+      "icon": "res://assets/statuses/daze.webp",
+      "glyph": "pommel",
       "source": "original"
     }
   ]

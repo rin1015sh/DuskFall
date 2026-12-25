@@ -166,6 +166,10 @@
           ],
           "additionalProperties": false,
           "properties": {
+            "unless_cap": {
+              "$comment": "이 능력 태그가 있으면 내성을 굴리지 않는다(미끄러지지 않는 걸음)",
+              "type": "string"
+            },
             "ability": {
               "enum": [
                 "str",

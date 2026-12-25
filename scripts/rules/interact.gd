@@ -340,6 +340,7 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 			world["pending_dialogue"] = {"id": obj["owner_dialogue"], "npc": witness, "reason": "theft"}
 		return {"ok": true, "stolen": true, "witness": witness}
 	if owner != "":
+		load("res://scripts/rules/item_traits.gd").fire("steal", c)
 		Goals.complete(world, "steal_unseen")
 	return {"ok": true, "stolen": owner != ""}
 
@@ -503,6 +504,6 @@ static func reroll(world: Dictionary, c: Node, r: Dictionary, kind: String) -> D
 
 ## 보이는 굴림 미리보기: 성공 확률(자연 20·1 반영)과 보너스.
 static func preview_check(c: Node, ability: String, skill: String, dc: int, assist_avg: float = 0.0) -> Dictionary:
-	var bonus: float = c.ability_mod(ability) + int(c.skill_bonuses.get(skill, 0)) + assist_avg + Resolver.avg_bonus_dice(c, "ability_check")
+	var bonus: float = c.ability_mod(ability) + c.check_flat(ability) + int(c.skill_bonuses.get(skill, 0)) + assist_avg + Resolver.avg_bonus_dice(c, "ability_check")
 	var p := clampf((21.0 - (dc - bonus)) / 20.0, 0.05, 0.95)
 	return {"dc": dc, "bonus": bonus, "chance": p}

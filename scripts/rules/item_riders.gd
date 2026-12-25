@@ -6,9 +6,10 @@ extends RefCounted
 ##       · temp_hp_self{dice} · heal_self{dice}. 횟수 제한 once_per_turn: true(그 효과 묶음이 턴당 1회).
 ##       효과마다 only: "melee" | "ranged" | "unarmed"(그 공격일 때만 — 맨손 장갑·활 반지 등).
 const Equipment := preload("res://scripts/rules/equipment.gd")
+const ItemTraits := preload("res://scripts/rules/item_traits.gd")
 
 
-static func extra(attacker: Node, target: Node, atk: Dictionary) -> Array:
+static func extra(attacker: Node, target: Node, atk: Dictionary, seen: Dictionary = {}) -> Array:
 	var out: Array = []
 	if str(atk.get("kind", "")) == "ranged":
 		out.append_array(attacker.get_meta("arrow_hit", []))
@@ -24,7 +25,8 @@ static func extra(attacker: Node, target: Node, atk: Dictionary) -> Array:
 		if eq.has("on_weapon_hit"):
 			lists.append(["%s:on_weapon_hit" % id, eq["on_weapon_hit"]])
 		for pair: Array in lists:
-			var fits: Array = pair[1].filter(func(e: Dictionary) -> bool: return _only_ok(str(e.get("only", "")), atk))
+			var fits: Array = pair[1].filter(func(e: Dictionary) -> bool:
+				return _only_ok(str(e.get("only", "")), atk) and ItemTraits.fits(attacker, e.get("if", {}), seen.merged({"foe": target, "atk": atk}), id))
 			if fits.is_empty():
 				continue  # 이 공격에 맞는 효과가 없으면 턴당 1회도 쓰지 않는다(감사 P3)
 			if eq.get("once_per_turn", false):
@@ -32,7 +34,7 @@ static func extra(attacker: Node, target: Node, atk: Dictionary) -> Array:
 					continue
 				used.append(pair[0])
 			for e: Dictionary in fits:
-				_one(attacker, target, e, out)
+				_one(attacker, target, e, out, atk)
 	attacker.turn["item_rider_used"] = used
 	return out
 
@@ -46,18 +48,23 @@ static func _only_ok(only: String, atk: Dictionary) -> bool:
 	return true
 
 
-static func _one(attacker: Node, target: Node, e: Dictionary, out: Array) -> void:
+static func _one(attacker: Node, target: Node, e: Dictionary, out: Array, atk: Dictionary = {}) -> void:
 	var R: Variant = load("res://scripts/rules/resolver.gd")
 	match str(e["type"]):
 		"damage":
-			out.append({"dice": str(e["dice"]), "damage_type": str(e["damage_type"])})
+			var dt := str(e["damage_type"])
+			if dt == "weapon":
+				dt = str(atk["damage"][0]["damage_type"])
+			out.append({"dice": ItemTraits.expr(attacker, str(e["dice"])), "damage_type": dt, "no_crit": e.get("no_crit", false)})
 		"apply_condition":
 			target.apply_condition(str(e["id"]), int(e.get("turns", 0)), attacker)
 		"save":
-			if not target.dead and not R.saving_throw(target, str(e["ability"]), int(e.get("dc", 13))).get("success", false):
+			if not target.dead and not R.saving_throw(target, str(e["ability"]), ItemTraits.Fx.dc_of(attacker, e.get("dc", 13)), {"source": attacker}).get("success", false):
 				for f: Dictionary in e.get("on_fail", []):
-					_one(attacker, target, f, out)
+					_one(attacker, target, f, out, atk)
 		"temp_hp_self":
 			R.grant_temp_hp(attacker, Dice.roll(str(e["dice"]), "장비")["total"])
 		"heal_self":
 			R.heal(attacker, Dice.roll(str(e["dice"]), "장비")["total"])
+		_:
+			ItemTraits.Fx.run(attacker, [e], {"foe": target, "atk": atk})  # 밀치기 등 장비 효과 공용(item_fx.gd)

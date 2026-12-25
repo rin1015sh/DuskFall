@@ -1,0 +1,78 @@
+{
+ "schema": "cutscene_v1",
+ "id": "lightless_gaol_arrive",
+ "map": "lightless_gaol",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    10,
+    43
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    10,
+    43
+   ],
+   "zoom": 1.0,
+   "sec": 3.2,
+   "text": {
+    "ko": "우물 바닥은 말라 있다. 벽에 손톱으로 그은 줄이 스무 개.",
+    "en": "The bottom of the well is dry. Twenty lines are scratched into the wall, with a fingernail."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    20,
+    38
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "저 앞에서 등불 하나가 흔들리며 지나간다. 등불 밖에는 아무것도 보이지 않는다.",
+    "en": "Ahead, a single lamp swings past. Outside its light there is nothing at all."
+   }
+  },
+  {
+   "cam": [
+    20,
+    38
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "빛 없는 옥",
+    "en": "The Lightless Gaol"
+   },
+   "sub": {
+    "ko": "등불을 든 쪽이 간수다",
+    "en": "Whoever Holds the Lamp Is the Warden"
+   },
+   "light": {
+    "exposure": 0.86,
+    "tint": [
+     0.86,
+     0.94,
+     1.1
+    ]
+   },
+   "light_sec": 1.5
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

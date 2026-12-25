@@ -40,12 +40,21 @@ const FX := {
 	"frenzy": ["st_rage", false], "incited": ["st_rage", false], "giants_rage": ["st_rage", false], "wholeness": ["st_glow_holy", false],
 	"resonating_ki": ["st_glow_arcane", false], "fire_snake_fangs": ["st_glow_fire", false], "drunk": ["st_confused", true],
 	"withered_healing": ["st_cursed", false], "baned": ["st_cursed", true],
+	# 마법 물품(2026-12-25)
+	"arcane_acuity": ["st_glow_arcane", false], "radiating_orb": ["st_glow_holy", false], "lightning_charges": ["st_glow_lightning", false],
+	"force_conduit": ["st_glow_arcane", false], "built_heat": ["st_glow_fire", false], "unsteady": ["st_confused", true], "silenced": ["st_cursed", true],
+	"ruptured": ["st_bleeding", false], "shade_cursed": ["st_cursed", true], "garroted": ["st_bleeding", false], "numbed": ["st_stunned", true],
+	"laughing": ["st_confused", true], "ember_guard": ["st_glow_fire", false], "mirror_shell": ["st_glow_arcane", false], "incense_aura": ["st_glow_holy", false],
+	"celestial_shot": ["st_glow_holy", false], "celestial_haste": ["st_glow_holy", false], "favour_fire": ["st_glow_fire", false],
+	"favour_cold": ["st_glow_cold", false], "favour_lightning": ["st_glow_lightning", false],
+	# 우두머리(boss.gd)
+	"boss_ward": ["st_glow_holy", false], "oathless": ["st_rage", false], "lamp_oiled": ["st_glow_shadow", false],
 }
 ## 앞 글자 → 효과(같은 갈래가 여럿인 상태 묶음)
 const PREFIX := {"disease_": ["st_poisoned", false], "toxin_": ["st_poisoned", false], "rage_": ["st_rage", false], "wm_": ["st_glow_arcane", false],
 	"starry_": ["st_glow_holy", false], "mantle_": ["st_glow_holy", false]}
 ## 원소가 뒤에 붙는 무기·몸 강화(transmuters_stone_fire·elemental_edge_cold·elemental_cleaver_acid) → 그 원소 빛
-const ELEMENT_PREFIX := ["transmuters_stone_", "elemental_edge_", "elemental_cleaver_"]
+const ELEMENT_PREFIX := ["transmuters_stone_", "absorbed_", "elemental_edge_", "elemental_cleaver_"]
 const ELEMENT_GLOW := {"fire": "st_glow_fire", "cold": "st_glow_cold", "lightning": "st_glow_lightning", "acid": "st_glow_nature",
 	"thunder": "st_glow_lightning", "speed": "st_glow_arcane", "radiant": "st_glow_holy", "necrotic": "st_glow_shadow", "poison": "st_glow_nature"}
 ## 다음 무기 명중을 기다리는 강타(_ready) → 이름에 든 원소 낱말의 빛(없으면 신성)
@@ -56,7 +65,9 @@ const QUIET := ["invisible", "prone", "petrified", "coated_weapon", "flying", "l
 	"water_breathing", "divine_sensed", "banished", "feasted", "surge_teleport", "vow_of_enmity_self", "feigning_death",
 	"surprised", "winded", "weak_grip", "disarmed", "armor_unproficient", "encumbered", "heavily_encumbered", "wild_shaped", "heroic_inspiration",
 	"reactionless", "evasive_footwork", "spurred", "defensive_flourish", "frenzied_strain", "dirty_advantage", "shadow_stepped",
-	"life_of_the_party", "relentless_avenger", "vigilant"]
+	"life_of_the_party", "relentless_avenger", "vigilant",
+	"momentum", "gale_step", "mind_edge", "clockwork_linked", "giant_form", "arcane_battery", "life_essence", "force_rounds", "weapon_revealed",
+	"scarlet_1", "scarlet_2", "scarlet_3"]
 ## 몸 색(곱하기): 얼음·돌·껍질·흐릿함
 const TINT := {"frozen": Color(0.7, 0.88, 1.15), "petrified": Color(0.62, 0.62, 0.64), "barkskin": Color(0.92, 0.82, 0.68),
 	"chilled": Color(0.88, 0.96, 1.08), "ethereal": Color(0.85, 0.9, 1.1, 0.5), "surge_blur": Color(1, 1, 1, 0.7)}

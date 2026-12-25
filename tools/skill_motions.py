@@ -365,6 +365,31 @@ def build(m: dict, two: bool) -> dict:
     return a
 
 
+# 마법 물품이 주는 행동(wa_g_*, 2026-12-25): 새로 짜지 않고 뜻이 비슷한 동작을 같이 쓴다
+GEAR_SAME = {
+    "wa_sternum_strike": ["shield_bash", "bull_rush", "guard_trade", "hurl_shoe", "unseen_grip", "shadow_noose", "clockwork_link"],
+    "wa_m_riposte": ["rebuke", "counter_palm", "duel_riposte", "true_riposte"],
+    "wa_gather_strength": ["spore_burst", "death_howl", "ember_guard", "giant_form", "dark_pact", "blade_shriek", "arcane_battery", "celestial_haste",
+                           "favour_fire", "favour_cold", "favour_lightning", "scarlet_feast", "traitors_recovery"],
+    "wa_set_stance": ["lunar_bulwark", "mirror_shell", "draw_focus", "wake_focus", "arcane_rounds"],
+    "wa_m_rally": ["dusk_veil", "dark_mantle", "incense", "blade_song", "evening_dark"],
+    "wa_crushing_blow": ["rough_leap"],
+    "wa_m_commanders_strike": ["commanders_strike", "duel_call", "dark_curse", "storm_call", "moon_motes", "flare", "ember_glare", "blinding_beam", "web_shot"],
+    "wa_m_menacing_attack": ["menace", "invigorate"],
+    "wa_sweep": ["whirlwind", "cutting_wind", "storm_rush"],
+    "wa_m_precision_attack": ["balanced_strike", "corrosive_strike"],
+    "wa_crippling_cut": ["tendon_cut"],
+    "wa_impale": ["gut", "blood_boil"],
+    "wa_m_disarming_attack": ["lash", "reel_in"],
+    "wa_pommel": ["haft_blow"],
+    "wa_a_piercing": ["celestial_shot", "holy_bolt", "poison_mist"],
+    "wa_a_banishing": ["blinding_shot", "shoving_shot"],
+}
+for _base, _names in GEAR_SAME.items():
+    for _n in _names:
+        MOTIONS["wa_g_" + _n] = MOTIONS[_base]
+
+
 def main() -> None:
     acts = [e["id"] for e in json.load(open("data/rules/weapon_actions.json"))["actions"]]
     missing = [a for a in acts if a not in MOTIONS]

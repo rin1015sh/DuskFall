@@ -43,6 +43,7 @@
   fx.family = 원소 꼬리(빛 색·hit_/bolt_ 그림), fx.area = 자기 둘레 바닥 판 반지름(칸). 갈래마다 인형 동작(cast·cast_point·wa_gather_strength·wa_m_rally·wa_set_stance)과 효과(대상 또는 자신), move는 자리가 1.5칸 넘게 바뀌면 떠난 자리·닿은 자리.
   기능이 공격·주문을 일으켰으면(vfx._on_attack·_on_spell이 _feat covered) 몸짓·맞음 효과는 그 신호에 맡긴다(연타·기 주문 등 겹치지 않게).
   캡처: `--fx=이름,이름 --fx_lead=<프레임>`(기준 생물 옆에 늘어놓기, `area:<꼬리>:<반지름>[:dx:dz]` = 범위 효과), 캡처 중엔 효과 시계를 1/30초씩(vfx.fixed_dt).
+  우두머리(2026-12-25, scenes/battle/vfx_boss.gd — EventBus.on_contraption의 omen·omen_land·phase·unward): 예고 고리 → 떨어질 때 원소 폭발·흔들림, 단계가 바뀌면 바닥 고리와 멈칫. 붉은 칸은 highlights.gd(숨쉬듯 밝아짐). 캡처 `--do=omen:<몬스터>[!]@0,0`.
   맵 장치(2026-12-19, scenes/battle/vfx_contraptions.gd — EventBus.on_contraption): 굴러가는 바위는 판정이 즉시 끝나고 맵이 멈춘 칸에 바위를 다시 그리므로,
   화면은 같은 키트 그림을 출발 칸에서 칸마다 0.09초·0.12유닛 튀며 굴리고(Tween — 실제 시간, 구르는 척: 반 칸마다 좌우 뒤집기·땅에 닿을 때 12% 눌림 — 도트를 돌리면 깨진다), 도착 전까지 멈춘 칸의 진짜 바위(map_surfaces가 meta map_object를 단 물체 그림)를 0.05초마다 가린다.
   지나는 칸마다 흙먼지(hit_thunder 0.55배·흙빛), 생물을 친 칸은 blunt, 멈출 때 흔들림 0.08. 무너짐은 무너진 칸 가운데 area_burst thunder + 칸마다 먼지 + 흔들림(0.06 + 0.05×drop).

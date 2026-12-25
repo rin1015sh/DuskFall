@@ -173,5 +173,82 @@
   "ai": {
     "style": "melee"
   },
-  "notes_ko": "자체 몬스터(황혼낙하 — 올루네 사원 종탑). 종 일곱 가운데 하나를 쳐서 깨운 존재. 바탕 SRD 와이트(CR 3)를 힘 18·HP 112로 키우고 종추(큰망치)와 재충전 종소리(천둥 6d8)를 더함 — 7~8레벨 4인 선택 전투용(사용자 확인 2026-12-24). 햇빛 민감은 와이트 그대로."
+  "notes_ko": "자체 몬스터(황혼낙하 — 올루네 사원 종탑). 종 일곱 가운데 하나를 쳐서 깨운 존재. 바탕 SRD 와이트(CR 3)를 힘 18·HP 112로 키우고 종추(큰망치)와 재충전 종소리(천둥 6d8)를 더함 — 7~8레벨 4인 선택 전투용(사용자 확인 2026-12-24). 햇빛 민감은 와이트 그대로.",
+  "phases": [
+    {
+      "at_hp": 0.5,
+      "name": {
+        "ko": "종 지기 — 죽은 이들을 부르는 종",
+        "en": "The Bell Keeper — a toll for the dead"
+      },
+      "say": {
+        "ko": "일곱 번 울리면 다 일어난다. 이게 여섯 번째야.",
+        "en": "Seven tolls and they all rise. This is the sixth."
+      },
+      "minions": [
+        {
+          "monster": "amber_wraith",
+          "count": 1
+        }
+      ],
+      "ward": true
+    }
+  ],
+  "omens": [
+    {
+      "id": "great_swing",
+      "name": {
+        "ko": "큰 종 흔들기",
+        "en": "The Great Swing"
+      },
+      "text": {
+        "ko": "종이 뒤로 한껏 젖혀진다",
+        "en": "The bell draws all the way back"
+      },
+      "shape": "line",
+      "save": "str",
+      "dc": 14,
+      "damage": [
+        {
+          "dice": "4d8",
+          "damage_type": "thunder"
+        }
+      ],
+      "length": 8,
+      "radius": 2,
+      "count": 1,
+      "every": 3,
+      "from": 2,
+      "push": 3
+    },
+    {
+      "id": "seventh_toll",
+      "name": {
+        "ko": "일곱 번째 종소리",
+        "en": "The Seventh Toll"
+      },
+      "text": {
+        "ko": "일곱 번째다.",
+        "en": "The seventh."
+      },
+      "shape": "self",
+      "save": "con",
+      "dc": 14,
+      "damage": [
+        {
+          "dice": "6d8",
+          "damage_type": "thunder"
+        }
+      ],
+      "radius": 4,
+      "every": 3,
+      "phase": 1,
+      "conditions": [
+        {
+          "id": "silenced",
+          "turns": 1
+        }
+      ]
+    }
+  ]
 }

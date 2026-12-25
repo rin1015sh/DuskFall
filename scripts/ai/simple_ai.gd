@@ -3,6 +3,8 @@ extends RefCounted
 ## 쓰러진 아군 돕기 → 회복(Healing Word) → 근접 공격 → 사거리 주문·원거리 공격 → 다가가기.
 ## 적 AI의 난이도·성격은 5단계 이후에 데이터로 옮긴다.
 
+const Boss := preload("res://scripts/rules/boss.gd")
+const CombatMonster := preload("res://scripts/rules/combat_monster.gd")
 const SpellRoles := preload("res://scripts/ai/spell_roles.gd")
 const ShootSpot := preload("res://scripts/ai/shoot_spot.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
@@ -15,6 +17,12 @@ const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 
 static func take_turn(world: Dictionary, c: Node) -> void:
+	_take_turn(world, c)
+	if not c.dead and not c.is_down() and not c.has_flag("cannot_act"):
+		Boss.step_out(world, c)  # 예고된 칸에서 비킨다
+
+
+static func _take_turn(world: Dictionary, c: Node) -> void:
 	if c.dead or c.is_down() or c.has_flag("cannot_act") or c.get_meta("yielding", false):
 		return  # yielding: 무기를 내리고 물러날 차례를 기다린다(retreat.gd)
 	if c.has_condition("maddened"):
@@ -58,6 +66,7 @@ static func take_turn(world: Dictionary, c: Node) -> void:
 				if ally != c and not ally.is_down() and Features.use(world, c, fid, ally).get("ok", false):
 					break  # 바드의 격려 등: 받을 수 있는 첫 아군
 	Tactics.pre_turn(world, c)
+	_cast_mass(world, c)
 	_cast_best_area(world, c)
 	_cast_best_single(world, c)
 	_light_up(world, c)
@@ -279,6 +288,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 		return
 	Tactics.pre_turn(world, m)
 	_monster_bonus(world, m, "start")
+	Boss.blink_spell(world, m, Tactics.pick_target(world, m))
 	_monster_spells(world, m)
 	_skirmish_back(world, m)
 	var guard := 0
@@ -296,6 +306,8 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 			if a["type"] == "save" and int(m.cooldowns.get(a["id"], 0)) == 0 and not a.get("replaces_attack", false):
 				var rng: Variant = a.get("range_tiles", 1)
 				var base_rng: int = mini(int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0]), 12)  # 사거리 상한 12칸(BG3 18m)
+				if CombatMonster.from_self(a):
+					base_rng = CombatMonster.self_reach(a)
 				if dist <= (grid.effective_range(m, grid.cell_of(foe), base_rng) if base_rng > 1 else base_rng) and grid.can_see(m, foe) \
 						and int(m.turn.get("attacks_left", 0)) <= 0 and _area_ok(world, m, a, foe):
 					did = Combat.monster_action(world, m, a["id"], foe).get("ok", false)
@@ -366,6 +378,7 @@ static func _monster_spells(world: Dictionary, m: Node) -> void:
 		if near.size() >= mini(2, int(sp.get("targets_max", 1))) and Spellcasting.can_cast(world, m, sid, grid.cell_of(near[0])) == "":
 			Spellcasting.cast(world, m, sid, grid.cell_of(near[0]), {"targets": near})
 			break
+	_cast_mass(world, m)
 	_cast_best_area(world, m)
 	_cast_best_single(world, m, 0, Tactics.pick_target(world, m))
 	for sid: String in m.spells:
@@ -563,6 +576,23 @@ static func _cast_best_area(world: Dictionary, c: Node) -> void:
 				best_cell = cell
 		if best_cell.x >= 0:
 			Spellcasting.cast(world, c, sid, best_cell)
+			return
+
+
+## 여러 대상을 고르는 제압 주문(ai.role "mass" — 둔화·수면): 닿는 적 둘 이상에게. HP 합으로 재우는 주문(hp_pool)은 재울 만한 적이 있을 때만.
+static func _cast_mass(world: Dictionary, c: Node) -> void:
+	var grid: Node = world["grid"]
+	for sid: String in SpellRoles.known(c, "mass"):
+		var sp := RulesDB.get_entry("spell", sid)
+		if int(c.turn.get("action", 0)) <= 0 or _breaks_concentration(c, sp):
+			continue
+		var pool := int(sp.get("hp_pool", {}).get("base", 0))
+		var near: Array = _foes(world, c).filter(func(o: Node) -> bool: return grid.can_see(c, o) and grid.distance_between(c, o) <= Spellcasting.range_tiles(sp) \
+			and (pool <= 0 or o.hp <= pool) and not _already_has(o, sp))
+		near.sort_custom(func(a: Node, b: Node) -> bool: return a.hp < b.hp if pool > 0 else grid.distance_between(c, a) < grid.distance_between(c, b))
+		near = near.slice(0, int(sp.get("targets_max", 6)))
+		if near.size() >= (1 if pool > 0 else 2) and Spellcasting.can_cast(world, c, sid, grid.cell_of(near[0])) == "":
+			Spellcasting.cast(world, c, sid, grid.cell_of(near[0]), {} if pool > 0 else {"targets": near})
 			return
 
 

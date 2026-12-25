@@ -6,7 +6,7 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const Equipment := preload("res://scripts/rules/equipment.gd")
 const Glossary := preload("res://scenes/ui/glossary.gd")
 const ROLL_NAMES := {"ability_check": ["능력 판정", "ability checks"], "save": ["내성", "saving throws"], "attack": ["명중", "attack rolls"],
-	"initiative": ["이니셔티브", "initiative"]}
+	"initiative": ["이니셔티브", "initiative"], "death_save": ["죽음 내성", "death saves"]}
 const ONLY := {"melee": ["근접", "melee"], "ranged": ["원거리", "ranged"], "unarmed": ["맨손", "unarmed"]}
 
 
@@ -47,11 +47,12 @@ static func lines(item: String) -> Array:
 	for a: String in eq.get("ability_min", {}):
 		out.append(UiText.t("tip_min") % [UiText.ability_name(a), int(eq["ability_min"][a])])
 	for a: String in eq.get("ability_bonus", {}):
-		out.append("%s %+d" % [UiText.ability_name(a), int(eq["ability_bonus"][a])])
+		out.append("%s %+d" % [UiText.ability_name(a), int(eq["ability_bonus"][a])]
+			+ (_t(" (최대 %d)", " (max %d)") % int(eq["ability_cap"][a]) if eq.get("ability_cap", {}).has(a) else ""))
 	for s: String in eq.get("skill_bonus", {}):
 		out.append("%s %+d" % [_skill(s), int(eq["skill_bonus"][s])])
 	for m: Dictionary in eq.get("modifiers", []) + eq.get("advantage", []):
-		var ln := _modifier(m)
+		var ln := _modifier(m) if not m.has("when") else ""  # 조건부는 아래 text 줄이 말한다
 		if ln != "":
 			out.append(ln)
 	for cap: String in eq.get("caps", []):
@@ -59,13 +60,16 @@ static func lines(item: String) -> Array:
 	out.append_array(_grants(eq.get("grants", {})))
 	for sp: Dictionary in eq.get("spells", []):
 		var rest := _t("짧은 휴식", "short rest") if str(sp.get("recharge", "long")) == "short" else _t("긴 휴식", "long rest")
-		out.append(_t("주문: %s (%s마다 %d회)", "Spell: %s (%d per %s)") % ([_entry_name("spell", str(sp["id"])), rest, int(sp.get("uses", 1))]
-			if UiText.lang == "ko" else [_entry_name("spell", str(sp["id"])), int(sp.get("uses", 1)), rest]))
+		var nm := _entry_name("spell", str(sp["id"])) + (_t(" %d레벨로", " at level %d") % int(sp["level"]) if sp.has("level") else "")
+		out.append(_t("주문: %s (%s마다 %d회)", "Spell: %s (%d per %s)") % ([nm, rest, int(sp.get("uses", 1))]
+			if UiText.lang == "ko" else [nm, int(sp.get("uses", 1)), rest])
+			+ (_t(" — 가려진 곳에서만", " — only while obscured") if "obscured" in sp.get("when", []) else ""))
 	var once := _t(" (턴당 1회)", " (once per turn)") if eq.get("once_per_turn", false) else ""
-	for e: Dictionary in eq.get("on_hit", []):
+	for e: Dictionary in (eq.get("on_hit", []) as Array).filter(func(x: Dictionary) -> bool: return not x.has("if")):
 		out.append(_t("이 무기로 명중: ", "On hit with this weapon: ") + _hit(e) + once)
-	for e: Dictionary in eq.get("on_weapon_hit", []):
+	for e: Dictionary in (eq.get("on_weapon_hit", []) as Array).filter(func(x: Dictionary) -> bool: return not x.has("if")):
 		out.append(_t("무기 명중: ", "On weapon hit: ") + _hit(e) + once)
+	out.append_array(load("res://scenes/ui/gear_text.gd").lines(eq))  # 조건부 효과·장비 행동·무기 성질(2026-12-25)
 	out.append_array(load("res://scenes/ui/item_use_text.gd").lines(Equipment.entry(item), load("res://scenes/ui/item_effect_text.gd")))  # 쓰는 아이템 효과(물약·던지기·화살·두루마리)
 	return out
 
@@ -75,6 +79,10 @@ static func _modifier(m: Dictionary) -> String:
 		var what: String = _list(m["skill"], _skill) if m.has("skill") else (
 			_list(m["ability"], func(a: String) -> String: return UiText.ability_name(a)) + " " + _pair(ROLL_NAMES.get(str(m.get("roll", "")), ["", ""])) if m.has("ability")
 			else _pair(ROLL_NAMES.get(str(m.get("roll", "")), [str(m.get("roll", "")), str(m.get("roll", ""))])))
+		if m.get("magic", false):
+			what = _t("주문에 대한 내성", "saves against spells")
+		elif m.get("spell_attack", false):
+			what = _t("주문 명중", "spell attack rolls")
 		var dis := str(m.get("value", "advantage")) == "disadvantage"
 		if str(m.get("side", "self")) == "against":
 			return _t("나를 노린 %s %s", "%s against you have %s") % [what, _t("불리", "disadvantage") if dis else _t("유리", "advantage")]
@@ -101,6 +109,12 @@ static func _modifier(m: Dictionary) -> String:
 				else _t("내성 %s", "Saving throws %s") % _num(add)
 		"crit_range":
 			return _t("치명타 범위 %d (눈 %d 이상)", "Critical range %d (%d or higher)") % [int(add), 20 - int(add)]
+		"save_vs_magic":
+			return _t("주문에 대한 내성 %s", "Saves against spells %s") % _num(add)
+		"ability_check_flat":
+			return _t("%s 능력 판정 %s", "%s ability checks %s") % [UiText.ability_name(str(m.get("ability", ""))), _num(add)]
+		"ac":
+			return _t("AC %s", "AC %s") % _num(add) if m.has("add") else _t("AC 최소 %d", "AC at least %d") % int(m.get("floor", 0))
 		"initiative":
 			return _t("이니셔티브 %s", "Initiative %s") % _num(add)
 		"jump_tiles":

@@ -101,18 +101,58 @@
       "cloak_color": "#8a8480",
       "weapon": "shortsword",
       "ranged": "longbow",
-      "extras": ["ears_pointed"],
+      "extras": [
+        "ears_pointed"
+      ],
       "hair_style": "hair_braid",
       "eye_style": "eye_sharp",
       "beard": "beard_none",
       "body_type": "body_f",
-      "outfit_parts": ["glove_left", "quiver"],
+      "outfit_parts": [
+        "glove_left",
+        "quiver"
+      ],
       "accent": "#2e241c",
-      "face_marks": [{"x": 0.5, "y": -0.1, "rows": ["R"], "color": "#8a4038"}]
+      "face_marks": [
+        {
+          "x": 0.5,
+          "y": -0.1,
+          "rows": [
+            "R"
+          ],
+          "color": "#8a4038"
+        }
+      ]
     }
   },
   "source": "original",
   "ai": {
     "style": "skirmisher"
-  }
+  },
+  "omens": [
+    {
+      "id": "marked_shot",
+      "name": {
+        "ko": "표적 화살",
+        "en": "Marked Shot"
+      },
+      "text": {
+        "ko": "움직이지 마. 빗나가면 아파.",
+        "en": "Hold still. It hurts more if I miss."
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 12,
+      "damage": [
+        {
+          "dice": "2d6",
+          "damage_type": "piercing"
+        }
+      ],
+      "radius": 1,
+      "count": 1,
+      "every": 3,
+      "from": 2
+    }
+  ]
 }

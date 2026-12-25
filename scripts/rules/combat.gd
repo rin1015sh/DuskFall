@@ -4,6 +4,7 @@ extends RefCounted
 ## 모든 함수는 첫 인자로 world를 받는다: {"grid", "surfaces", "reactions"(ReactionQueue, 없으면 null)}
 
 const Interact := preload("res://scripts/rules/interact.gd")
+const ItemTraits := preload("res://scripts/rules/item_traits.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const DiceExpr := preload("res://scripts/rules/dice_expr.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
@@ -58,6 +59,7 @@ static func weapon_data(id: String) -> Dictionary:
 		w["magic_bonus"] = int(item.get("bonus", 0))
 		w["item_id"] = id
 		w["name"] = item["name"]
+		ItemTraits.weapon_tweak(w, item)
 		return w
 	return {}
 
@@ -118,6 +120,8 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 		ability = "dex"  # 교묘 무기, 몽크 무술(민첩 공격)
 	if c.has_cap("pact_blade") and not is_ranged_weapon(w) and w["id"] != "unarmed" and c.ability_mod("cha") > c.ability_mod(ability):
 		ability = "cha"  # 계약의 칼날(워락): 근접 무기에 매력
+	if w.get("tweak", {}).get("spell_ability", false) and c.spellcasting_ability != "" and c.ability_mod(c.spellcasting_ability) > c.ability_mod(ability):
+		ability = c.spellcasting_ability  # 무기 성질: 주문 능력으로 싸운다
 	var hexed: bool = c.has_meta("hexed_weapon") and str(c.get_meta("hexed_weapon")) == str(w["id"])
 	if hexed and c.ability_mod("cha") > c.ability_mod(ability):
 		ability = "cha"  # 저주 무기 결속(주술검사, BG3): 결속한 무기에 매력
@@ -144,6 +148,7 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 		dmg_mod = 0
 	if opts.get("no_ability_damage", false) and mod > 0:
 		dmg_mod = 0
+	dmg_mod += ItemTraits.tweak_damage(c, w, dmg_mod)
 	var dmg_bonus := int(w.get("magic_bonus", 0))  # 마법 무기 +N(명중·피해)
 	for m in c.modifier_entries():
 		var me: Dictionary = m["effect"]
@@ -193,7 +198,7 @@ static func build_weapon_attack(c: Node, weapon_id: String, opts: Dictionary = {
 			expr += r["expr_add"]  # Enlarge(+1d4)·Reduce(−1d4)
 		if r.get("when", "") == "advantage":
 			extra_adv.append({"dice": r["dice"], "damage_type": r.get("damage_type", w["damage_type"])})
-	return {"martial": martial, "name": str(w.get("name", {}).get("ko", w["id"])) if w.has("name") else w["id"], "weapon_id": w["id"], "item_id": str(w.get("item_id", w["id"])),
+	return {"tweak": w.get("tweak", {}), "hand": str(opts.get("hand", "main")), "martial": martial, "name": str(w.get("name", {}).get("ko", w["id"])) if w.has("name") else w["id"], "weapon_id": w["id"], "item_id": str(w.get("item_id", w["id"])),
 		"extra_if_advantage": extra_adv,
 		"bonus": mod + (c.proficiency_bonus if proficient else 0) + hit_bonus, "ability": ability, "ability_mod": mod,
 		"two_handed": opts.get("two_handed", false) or "two_handed" in props,
@@ -225,7 +230,8 @@ static func attack_context(world: Dictionary, attacker: Node, target: Node, atk:
 			ctx["invalid"] = "사거리 밖"
 		elif dist > normal:
 			ctx["disadvantage"].append("먼 사거리")
-		if is_threatened(world, attacker) and not (attacker.has_cap("crossbow_point_blank") and "crossbow" in str(atk.get("weapon_id", ""))):
+		if is_threatened(world, attacker) and not (attacker.has_cap("crossbow_point_blank") and "crossbow" in str(atk.get("weapon_id", ""))) \
+				and not (attacker.has_cap("spell_point_blank") and atk.has("spell")):
 			ctx["disadvantage"].append("근접 위협")  # 쇠뇌 전문가: 석궁은 근접 위협 불리 없음
 		if blocks_ranged(grid, grid.cell_of(attacker)) or blocks_ranged(grid, grid.cell_of(target)):
 			ctx["invalid"] = "어둠·안개 안팎으로는 원거리 공격을 할 수 없다"  # BG3
@@ -423,7 +429,10 @@ static func attack_object(world: Dictionary, attacker: Node, cell: Vector2i, opt
 	var hit: bool = d["natural"] == 20 or (d["natural"] != 1 and total >= int(obj.get("ac", 10)))
 	Dice.log_text("%s → %s: %d vs AC %d → %s" % [attacker.label(), obj.get("id", "물체"), total, int(obj.get("ac", 10)), "명중" if hit else "빗나감"])
 	if hit and world.get("surfaces") != null:
-		var dmg: int = Dice.roll(atk["damage"][0]["dice"], "물체 피해")["total"]
+		var tw: Dictionary = atk["tweak"]
+		var dmg: int = Dice.roll(atk["damage"][0]["dice"], "물체 피해", bool(tw.get("object_crit", false)))["total"]  # 아다만틴: 물체는 늘 치명타
+		if tw.has("object_damage"):
+			dmg += int(Dice.roll(str(tw["object_damage"]), "물체 피해")["total"])
 		world["surfaces"].tile_damage([cell], atk["damage"][0]["damage_type"], maxi(dmg, 1), attacker)
 	if world.get("turns") != null:
 		world["turns"].notify_hostile_action(attacker)
@@ -598,6 +607,7 @@ static func move(world: Dictionary, c: Node, to: Vector2i, opts: Dictionary = {}
 			out["stopped"] = "이동 중 쓰러지거나 멈춤"
 			break
 		load("res://scripts/rules/spellcasting.gd").on_moved(world, c)
+		ItemTraits.on_step(c)
 		out["stopped"] = MoveSteps.after(world, c, st, budget_key)  # 넘어짐·숨은 채 원뿔(move_steps.gd)
 		if out["stopped"] != "":
 			break
@@ -655,6 +665,7 @@ static func dash(c: Node, cost: String = "action") -> Dictionary:
 		return _fail("행동이 없다")
 	c.turn["movement"] = int(c.turn.get("movement", 0)) + c.speed()
 	c.turn["dashed"] = true
+	ItemTraits.fire("dash", c)
 	if c.has_cap("dash_temp_hp"):
 		Resolver.grant_temp_hp(c, 2 * c.feature_level("rage"))  # 짐승의 면모: 종마 — 질주하면 임시 HP = 바바리안 레벨 × 2
 	return {"ok": true}
@@ -787,9 +798,10 @@ static func jump_distance(c: Node) -> int:
 ## 원거리 무기 공격으로 — 그 무기의 피해 주사위·능력 수정치(근력, 기교면 높은 쪽)·숙련, 사거리 = 던지기 공식(무게·근력, 최대 12칸),
 ## 공격 하나(추가 공격과 이어진다). 던진 무기는 맞든 빗나가든 대상 자리 바닥에 떨어져 주울 수 있다(drop_item).
 static func throw_weapon(world: Dictionary, c: Node, item_id: String, target: Node) -> Dictionary:
-	if int(c.inventory.get(item_id, 0)) <= 0:
-		return _fail("소지품에 없다")
 	var w := weapon_data(item_id)
+	var back: bool = w.get("tweak", {}).get("returns", false)  # 던지면 손으로 돌아온다 — 쥔 채로도 던진다
+	if int(c.inventory.get(item_id, 0)) <= 0 and not (back and item_id in c.equipment.values()):
+		return _fail("소지품에 없다")
 	if not "thrown" in w.get("properties", []):
 		return _fail("던지는 무기가 아니다")
 	if target == null or target.dead:
@@ -801,6 +813,8 @@ static func throw_weapon(world: Dictionary, c: Node, item_id: String, target: No
 	var at: Vector2i = grid.cell_of(target)
 	var r := attack(world, c, target, {"weapon": item_id, "thrown": true})
 	if not r.get("ok", true) and r.has("reason"):
+		return r
+	if back:
 		return r
 	Interact.give(world, item_id, -1, c)  # 하나 빼기(0이면 지움·무게 갱신)
 	drop_item(grid, at, item_id)
@@ -966,7 +980,7 @@ static func monster_area_targets(world: Dictionary, m: Node, a: Dictionary, targ
 		"line":
 			cov = Area.cov_line(grid, origin, aim, int(ar["length_tiles"]), 0.5 * int(ar.get("width_tiles", 1)))
 		_:
-			cov = Area.cov_circle(grid, grid.cell_of(target), int(ar.get("radius_tiles", 1)))
+			cov = Area.cov_circle(grid, origin if CombatMonster.from_self(a) else grid.cell_of(target), int(ar.get("radius_tiles", 1)))
 	var own_cells: Array[Vector2i] = grid.occupied_cells(m)
 	var cells: Array[Vector2i] = []
 	for c: Vector2i in cov:

@@ -14,7 +14,7 @@
   "xp_category": "boss",
   "proficiency_bonus": 4,
   "ac": 17,
-  "hp": 135,
+  "hp": 120,
   "speed_tiles": 6,
   "abilities": {
     "str": 14,
@@ -37,7 +37,13 @@
     "religion": 4,
     "perception": 9
   },
-  "legendary": {"count": 2, "actions": ["evening_flame", "muffled_bell"]},
+  "legendary": {
+    "count": 2,
+    "actions": [
+      "evening_flame",
+      "muffled_bell"
+    ]
+  },
   "traits": [
     {
       "id": "legendary_resistance",
@@ -174,5 +180,87 @@
   "ai": {
     "role": "support"
   },
-  "source": "original"
+  "source": "original",
+  "phases": [
+    {
+      "at_hp": 0.65,
+      "name": {
+        "ko": "저녁 기도 — 시종들의 기도가 브루나를 지킨다",
+        "en": "Evening Prayer — the acolytes shield Bruna"
+      },
+      "say": {
+        "ko": "무릎 꿇으세요. 저녁이 오고 있어요.",
+        "en": "Kneel. Evening is coming."
+      },
+      "minions": [
+        {
+          "monster": "priest_acolyte",
+          "count": 2
+        }
+      ],
+      "ward": true,
+      "cleanse": true
+    },
+    {
+      "at_hp": 0.3,
+      "name": {
+        "ko": "브루나 — 저녁이 입을 연다",
+        "en": "Bruna — evening opens its mouth"
+      },
+      "say": {
+        "ko": "들려요? 저한테 노래하고 있어요.",
+        "en": "Do you hear it? It is singing to me."
+      },
+      "temp_hp": 15
+    }
+  ],
+  "omens": [
+    {
+      "id": "dusk_pillars",
+      "name": {
+        "ko": "저녁 기둥",
+        "en": "Pillars of Dusk"
+      },
+      "text": {
+        "ko": "빛이 내릴 자리를 비워 두세요.",
+        "en": "Leave room for the light to fall."
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 17,
+      "damage": [
+        {
+          "dice": "4d8",
+          "damage_type": "radiant"
+        }
+      ],
+      "radius": 1,
+      "count": 3,
+      "every": 3,
+      "from": 2
+    },
+    {
+      "id": "last_vespers",
+      "name": {
+        "ko": "마지막 저녁 기도",
+        "en": "Last Vespers"
+      },
+      "text": {
+        "ko": "가까이 온 이만 살려 드릴게요.",
+        "en": "Only those who come close will be spared."
+      },
+      "shape": "ring",
+      "save": "wis",
+      "dc": 17,
+      "damage": [
+        {
+          "dice": "6d8",
+          "damage_type": "radiant"
+        }
+      ],
+      "radius": 6,
+      "every": 2,
+      "phase": 2
+    }
+  ]
 }

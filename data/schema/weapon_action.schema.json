@@ -160,11 +160,13 @@
               "maneuver",
               "arcane_shot",
               "dirty_trick",
-              "flourish"
+              "flourish",
+              "gear"
             ]
           },
           "kind": {
             "enum": [
+              "gear",
               "command",
               "self_buff",
               "ally_temp_hp",
@@ -249,6 +251,43 @@
           },
           "max_targets": {
             "type": "integer"
+          },
+          "recharge": {
+            "$comment": "횟수가 차는 때(없으면 짧은 휴식)",
+            "enum": ["short", "long"]
+          },
+          "per_turn": {
+            "type": "boolean"
+          },
+          "around": {
+            "$comment": "kind sweep: 앞쪽만이 아니라 둘레 모두",
+            "type": "boolean"
+          },
+          "do": {
+            "$comment": "장비 행동(kind gear)의 효과 목록 — scripts/rules/item_fx.gd",
+            "type": "array",
+            "items": {"type": "object", "required": ["type"]}
+          },
+          "on_hit_do": {
+            "$comment": "장비 고유 무기 동작이 맞힌 뒤의 효과 목록 — item_fx.gd",
+            "type": "array",
+            "items": {"type": "object", "required": ["type"]}
+          },
+          "to": {
+            "$comment": "효과의 기본 대상: self·foe·party:N·foes:N·near_foe:N·line:N",
+            "type": "string"
+          },
+          "when": {
+            "$comment": "쓸 수 있는 조건(상태시험 — item_traits.gd)",
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "hostile": {
+            "type": "boolean"
+          },
+          "target_types": {
+            "type": "array",
+            "items": {"type": "string"}
           }
         }
       }

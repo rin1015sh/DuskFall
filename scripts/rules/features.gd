@@ -73,6 +73,7 @@ static func use(world: Dictionary, creature: Node, feature_id: String, target: V
 		if res_id != "" and not r.get("keep_resource", false):
 			for i in pay_n:
 				creature.spend_resource(res_id)
+		load("res://scripts/rules/item_traits.gd").fire("feature", creature, {"feature": feature_id, "resource": res_id, "foe": target if target is Node else null})
 	return r
 
 

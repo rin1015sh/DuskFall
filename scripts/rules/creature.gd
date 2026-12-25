@@ -3,6 +3,7 @@ extends Node
 ## 판정은 Resolver가 하고, 여기는 값과 상태 목록, 그 값에서 바로 나오는 계산만 둔다.
 
 const Stacking := preload("res://scripts/rules/stacking.gd")
+const ItemTraits := preload("res://scripts/rules/item_traits.gd")
 const ABILITIES := ["str", "dex", "con", "int", "wis", "cha"]
 
 var display_name := {"ko": "", "en": ""}
@@ -212,7 +213,7 @@ func dex_ac_part() -> int:
 	var armor_id := str(get_meta("armor", ""))
 	if armor_id != "":
 		var a := RulesDB.get_entry("armor", armor_id)
-		var cap: Variant = a.get("dex_cap")
+		var cap: Variant = a.get("dex_cap") if not has_cap("full_dex_armor") else null
 		if cap != null and str(a.get("category", "")) == "medium" and has_cap("medium_armor_master"):
 			cap = 3
 		if cap != null:
@@ -261,7 +262,7 @@ func has_feature(id: String) -> bool:
 ## 엔진 메커니즘 검사(룰북 1단계 클래스 확장 원칙): 기능 이름이 아니라 능력 태그로.
 ## 몬스터는 특성 ID가 곧 태그 이름이다(pack_tactics 등) — 그래서 기능 ID도 함께 본다.
 func has_cap(cap: String) -> bool:
-	return caps.has(cap) or has_feature(cap)
+	return caps.has(cap) or has_feature(cap) or (has_meta(&"gear_while") and ItemTraits.while_has(self, "caps", cap))
 
 
 ## 같은 태그를 준 기능 수(도약 +1칸처럼 겹치는 메커니즘)
@@ -388,10 +389,25 @@ func modifier_entries() -> Array[Dictionary]:
 		for e: Dictionary in a["def"].get("modifiers", []):
 			if e.has("only_creature_types") and not creature_type in e["only_creature_types"]:
 				continue  # 이 종류 생물에게만 드는 수정치(뼈 시림 — 언데드 공격 불리)
+			if e.get("per_turn_left", false):
+				e = e.duplicate()
+				e["add"] = int(e["add"]) * maxi(1, int(a["instance"].get("turns_left", 1)))  # 남은 턴만큼 커지는 상태(비전 예리함 등 — BG3)
 			out.append({"effect": e, "condition": a["id"], "instance": a["instance"]})
 	for m in (extra_modifiers if extra_modifiers.size() < 2 else Stacking.strongest(extra_modifiers)):  # 같은 주문은 강한 것 하나만
+		if (m["effect"] as Dictionary).has("when") and not ItemTraits.holds(self, m["effect"]["when"]):
+			continue  # 조건부 장비 수정치(item_traits.gd)
 		out.append({"effect": m["effect"], "condition": "", "instance": m})
 	return out
+
+
+## 능력 판정에 붙는 고정 수(장비 '민첩 능력 판정 +1' — stat ability_check_flat).
+func check_flat(ability: String) -> int:
+	var total := 0
+	for m in modifier_entries():
+		var e: Dictionary = m["effect"]
+		if e["type"] == "modify" and e["stat"] == "ability_check_flat" and str(e.get("ability", ability)) == ability:
+			total += int(e["add"])
+	return total
 
 
 func is_condition_immune(id: String) -> bool:
@@ -399,6 +415,8 @@ func is_condition_immune(id: String) -> bool:
 		return true
 	if id in ["charmed", "frightened"] and has_cap("mindless_rage") and has_condition("raging"):
 		return true  # 무의식적 격노(광전사 6레벨)
+	if has_meta(&"gear_while") and ItemTraits.while_has(self, "condition_immunities", id):
+		return true
 	if load("res://scripts/rules/auras.gd").immune(self, id):
 		return true  # 용기·헌신의 오라(팔라딘)
 	for a in active_conditions():
@@ -426,6 +444,9 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 		turns = int(def.get("default_duration_turns", -1))
 	for r: String in def.get("removes_on_apply", []):
 		remove_condition(r)
+	for held in conditions.duplicate():
+		if id in RulesDB.get_entry("condition", str(held["id"])).get("ended_by", []):
+			remove_condition(str(held["id"]))  # 추진력: 넘어지거나 묶이면 끝
 	var old := condition_instance(id)
 	if not old.is_empty():
 		# 같은 상태를 건 주문 인스턴스를 모두 기억한다 — 하나가 끝나도 다른 시전자가 붙잡고 있으면 남는다(감사 P2)
@@ -434,7 +455,10 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 			if iid != null and not iid in holders:
 				holders.append(iid)
 		old["holders"] = holders
-		if _longer(turns, old["turns_left"]):
+		if str(def.get("stack", "")) == "add_turns" and turns > 0:
+			old["turns_left"] = mini(int(old["turns_left"]) + turns, int(def.get("max_turns", 10)))  # 쌓이는 상태(BG3 번개 충전 등): 턴을 더한다
+			old["source"] = source
+		elif _longer(turns, old["turns_left"]):
 			old["turns_left"] = turns
 			old["source"] = source
 			old["params"] = params
@@ -447,6 +471,7 @@ func apply_condition(id: String, turns: int = 0, source: Variant = null, params:
 		if apply_condition(extra, -1, source) and not extra in def.get("also_applies_stays", []):
 			condition_instance(extra)["parent"] = id
 	EventBus.on_condition_applied.emit(self, id)
+	ItemTraits.after_condition(self, id, source)
 	if is_incapacitated() and not concentration.is_empty():
 		break_concentration("무력화")
 	var fl: Dictionary = def.get("flags", {})
@@ -534,12 +559,12 @@ func _damage_list(stat: String, base: Array) -> Array:
 
 
 func resists(damage_type: String) -> bool:
-	var l := _damage_list("damage_resistance", damage_resistances)
+	var l := _damage_list("damage_resistance", damage_resistances) + ItemTraits.aura_types(self, "resist")
 	return l.has(damage_type) or l.has("all")
 
 
 func vulnerable_to(damage_type: String) -> bool:
-	var l := _damage_list("damage_vulnerability", damage_vulnerabilities)
+	var l := _damage_list("damage_vulnerability", damage_vulnerabilities) + ItemTraits.aura_types(self, "vulnerable")
 	return l.has(damage_type) or l.has("all")
 
 

@@ -7,6 +7,7 @@ extends RefCounted
 ##   4. 원거리·시전자는 쏜 뒤 적에게서 물러남(기회 공격을 맞지 않을 때만)
 ## 못 하는 것(그래서 잘하는 사람보다는 약하다): 숨어서 먼저 치기, 두루마리·폭탄, 대화로 푼 뒤 자리 잡기, 맵 레버.
 
+const Boss := preload("res://scripts/rules/boss.gd")
 const AI := preload("res://scripts/ai/simple_ai.gd")
 const Tactics := preload("res://scripts/ai/tactics.gd")
 const SpellRoles := preload("res://scripts/ai/spell_roles.gd")
@@ -37,6 +38,10 @@ static func threat(f: Node) -> float:
 ## 피해 dmg의 값: 위협 × 깎은 몫, 쓰러뜨리면 더(집중 공격이 여기서 나온다)
 static func worth(f: Node, dmg: float) -> float:
 	var part := minf(dmg / maxf(1.0, f.hp), 1.0)
+	if f.has_condition("boss_ward"):
+		part *= 0.45  # 수호막: 부하부터(사람은 화면 글을 읽는다)
+	elif f.has_meta("summon_ward"):
+		part *= 1.6
 	return threat(f) * (part + (0.6 if part >= 1.0 else 0.0)) * (1.25 if not f.concentration.is_empty() else 1.0)
 
 
@@ -81,7 +86,8 @@ static func take_turn(world: Dictionary, c: Node) -> void:
 			break
 	_bonus(world, c)
 	if not c.dead and not c.is_down():
-		_step_back(world, c)
+		if not Boss.step_out(world, c):  # 붉은 칸에서 비킨다(사람이면 당연히)
+			_step_back(world, c)
 		AI._use_when(world, c, "end_of_turn", null)
 
 

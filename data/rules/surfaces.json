@@ -54,7 +54,8 @@
             "type": "apply_condition",
             "id": "prone"
           }
-        ]
+        ],
+        "unless_cap": "sure_footed"
       },
       "source": "original",
       "on_enter_or_turn_start": [
@@ -114,7 +115,8 @@
       "on_enter_or_turn_start": [
         {
           "type": "apply_condition",
-          "id": "acid"
+          "id": "acid",
+          "unless_cap": "acid_walker"
         }
       ],
       "source": "original"
@@ -197,7 +199,8 @@
             "type": "apply_condition",
             "id": "restrained"
           }
-        ]
+        ],
+        "unless_cap": "sure_footed"
       },
       "source": "SRD 5.2.1",
       "notes_ko": "지속은 주문을 따른다. 화염을 받으면 타는 거미줄이 된다."
@@ -441,7 +444,8 @@
             "type": "apply_condition",
             "id": "prone"
           }
-        ]
+        ],
+        "unless_cap": "sure_footed"
       },
       "source": "original",
       "notes_ko": "BG3 미끄러운 기름(주문 Grease): 험지, 민첩 내성 실패 → 넘어짐, 불이 붙는다."

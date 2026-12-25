@@ -448,6 +448,8 @@ func _apply_layers(creature: Node, c: Vector2i, trigger: String, stepped: Dictio
 		var used := not effects.is_empty()
 		for eff: Dictionary in effects:
 			_apply_effect(creature, eff, inst)
+		if creature.has_cap(str(save.get("unless_cap", "-"))):
+			save = {}  # 미끄러지거나 걸리지 않는 걸음
 		if not save.is_empty() and (trigger == "enter" or not save.get("on_enter_only", false)):
 			used = true
 			var r := Resolver.saving_throw(creature, save["ability"], int(inst.get("dc", DEFAULT_DC)))

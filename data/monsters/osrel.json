@@ -13,7 +13,7 @@
   "xp_category": "miniboss",
   "proficiency_bonus": 3,
   "ac": 15,
-  "hp": 81,
+  "hp": 72,
   "speed_tiles": 6,
   "abilities": {
     "str": 9,
@@ -36,7 +36,13 @@
     "history": 6,
     "perception": 4
   },
-  "legendary": {"count": 1, "actions": ["arcane_burst", "arcane_burst_melee"]},
+  "legendary": {
+    "count": 1,
+    "actions": [
+      "arcane_burst",
+      "arcane_burst_melee"
+    ]
+  },
   "traits": [
     {
       "id": "legendary_resistance",
@@ -135,11 +141,16 @@
       "armor": "obsidian_threaded_robe",
       "weapon": "quarterstaff",
       "eye_color": "#e0a040",
-      "extras": ["ears_pointed"],
+      "extras": [
+        "ears_pointed"
+      ],
       "hair_style": "hair_long",
       "eye_style": "eye_narrow",
       "beard": "beard_none",
-      "outfit_parts": ["high_collar", "stole"],
+      "outfit_parts": [
+        "high_collar",
+        "stole"
+      ],
       "accent": "#4a3a5e",
       "accent2": "#d0a040"
     }
@@ -155,5 +166,91 @@
       "arcane_burst",
       "arcane_burst_melee"
     ]
-  }
+  },
+  "phases": [
+    {
+      "at_hp": 0.6,
+      "name": {
+        "ko": "오스렐 — 자리를 바꾼다",
+        "en": "Osrel — elsewhere"
+      },
+      "say": {
+        "ko": "계산은 이미 끝났습니다. 여러분 자리도 정해 두었고요.",
+        "en": "The sums are done. I have already marked your places."
+      },
+      "cleanse": true,
+      "cover": {
+        "id": "fog",
+        "radius": 2,
+        "turns": 2
+      },
+      "blink": "far"
+    },
+    {
+      "at_hp": 0.3,
+      "name": {
+        "ko": "오스렐 — 마지막 수식",
+        "en": "Osrel — the last equation"
+      },
+      "say": {
+        "ko": "한 줄만, 한 줄만 더 쓰면 돼!",
+        "en": "One line. One more line!"
+      },
+      "blink": "far"
+    }
+  ],
+  "omens": [
+    {
+      "id": "star_fix",
+      "name": {
+        "ko": "별자리 못 박기",
+        "en": "Fixed Stars"
+      },
+      "text": {
+        "ko": "거기, 그리고 거기.",
+        "en": "There. And there."
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 15,
+      "damage": [
+        {
+          "dice": "3d8",
+          "damage_type": "radiant"
+        }
+      ],
+      "radius": 1,
+      "count": 2,
+      "every": 3,
+      "from": 2
+    },
+    {
+      "id": "slow_orbit",
+      "name": {
+        "ko": "느린 궤도",
+        "en": "Slow Orbit"
+      },
+      "text": {
+        "ko": "시간은 원을 그립니다.",
+        "en": "Time runs in circles."
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 15,
+      "damage": [
+        {
+          "dice": "3d8",
+          "damage_type": "force"
+        }
+      ],
+      "radius": 2,
+      "count": 1,
+      "every": 2,
+      "phase": 2,
+      "surface": {
+        "id": "slow_time",
+        "turns": 2
+      }
+    }
+  ]
 }

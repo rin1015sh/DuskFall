@@ -185,3 +185,17 @@
 - 시험 틀 `tests/region_case.gd`(대화를 실제 선택지로 걷기·저장 왕복), 공통 점검 `tests/test_region_content.gd`(닿는 자리·켜는 곳 없는 깃발·얻는 곳 없는 물건·끝이 둘 이상인 퀘스트). 새 지역은 `REGIONS`에 이름만 더한다.
 - 시뮬 조우는 `tools/sim_regions.json`(`flags` = 켜 둘 깃발).
 - 지역 깃발 목록은 `python3 tools/maps/region_flags.py` → docs/story/flags_regions.md(생성물), 지역마다 얻는 경험치 어림은 `python3 tools/region_xp.py`.
+
+## 마법 물품 효과 (2026-12-25 — scripts/rules/item_traits.gd · item_fx.gd · gear_actions.gd)
+- 아이템 `equip`의 `while` = 조건이 맞을 때만 듣는 수정치, `procs` = 사건(공격·내성·턴 시작·이동·상태 걸림 …)에 하는 일, `reduce` = 받는 피해 줄이기, `strikes` = 무기 명중에 더하는 피해, `light` = 빛, `actions` = 장비가 주는 행동.
+  사건은 `ItemTraits.fire(사건, 생물, …)` 한 곳으로 들어오고, 하는 일은 `item_fx.gd`가 종류마다 하나씩 갖는다. 적이 아닌 상대의 사건은 세지 않는다(FOE_EVENTS).
+- 장비 행동은 `data/rules/weapon_actions.json`의 `wa_g_*`(`"kind": "gear"`는 gear_actions.gd가, 나머지는 무기 액션 그대로). 동작은 있는 것을 같이 쓴다 — `tools/skill_motions.py` GEAR_SAME.
+- 카드 글: 자동(scenes/ui/gear_text.gd) + 아이템 `equip.text` 줄.
+- 빛나는 장비의 광원(`gear_<이름>`)은 갈아입기·맵 들어가기·불러오기에서 `sync_lights`가 다시 센다.
+
+## 우두머리 장치 (2026-12-25 — scripts/rules/boss.gd, 결정 rules/changes/3_combat.md)
+- 몬스터 데이터 `phases`(HP 비율마다 한 번 바뀜)·`omens`(예고 공격)·`legendary.move`. 쓸 수 있는 키는 boss.gd 머리말과 monster.schema.json.
+- TurnManager가 부른다: `_begin_group` → `Boss.update`(단계·수호막·끊김), `begin_turn` → `Boss.turn_start`(떨어짐 → 새 예고). 상태는 `world["boss"]`(저장됨).
+- 예고 칸은 `Arena.refresh`가 grid 메타 "warned"에 합쳐 AI가 피하고(`Boss.step_out` — 턴 끝에 비킴), 화면은 highlights.gd가 붉게 칠한다. 연출은 scenes/battle/vfx_boss.gd(on_contraption omen·omen_land·phase·unward).
+- AI: 수호막 두른 적은 뒤로 미룸(tactics.gd), 스스로 쓰는 순간이동(`Boss.blink_spell`), 여러 대상 제압 주문 `ai.role: "mass"`.
+- 보기: `--map=test_arena --monster=<id> --combat --do=omen:<id>@0,0`(id 뒤 `!` = 떨어지는 것까지). 시험 tests/test_boss.gd. 난이도는 `tools/sim_battle.gd`의 그 조우로 잰다(사람 모형도 붉은 칸을 비킨다).

@@ -18,6 +18,7 @@ const DAMAGE_KO := {"acid": "산", "bludgeoning": "타격", "cold": "냉기", "f
 	"necrotic": "사령", "piercing": "관통", "poison": "독", "psychic": "정신", "radiant": "광휘", "slashing": "참격", "thunder": "천둥"}
 const Features := preload("res://scripts/rules/features.gd")
 const Auras := preload("res://scripts/rules/auras.gd")
+const ItemTraits := preload("res://scripts/rules/item_traits.gd")
 
 const ResolverHit := preload("res://scripts/rules/resolver_hit.gd")
 const ResolverFeats := preload("res://scripts/rules/resolver_feats.gd")
@@ -78,7 +79,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 	res["rolls"] = d["rolls"]
 	res["natural"] = d["natural"]
 	res["crit_threshold"] = crit_threshold_for(attacker, target, atk) if not target.has_cap("no_crits_against") else 21  # 치명타를 맞지 않는 장비(BG3)
-	var bonus_dice := roll_bonus_dice(attacker, "attack_roll")
+	var bonus_dice := roll_bonus_dice(attacker, "attack_roll") + ItemTraits.strike_dice(attacker, target, atk, int(res["mode"]))
 	res["bonus_dice"] = bonus_dice
 	res["total"] = res["natural"] + res["attack_bonus"] + bonus_dice
 	_decide_hit(res)
@@ -150,6 +151,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 	# 5. 명중 직후 반응(Shield 등)
 	EventBus.on_after_attack_roll.emit(res)
 	_decide_hit(res)
+	ItemTraits.deflect(res)
 	ResolverFeats._mirror_image(attacker, target, res)
 	# 6. 명중 결과
 	if res["hit"] and not res["crit"] and target.auto_crit_against_within(res["distance"], str(atk.get("kind", "melee")) == "melee"):
@@ -165,6 +167,7 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 		if attacker.has_cap("eldritch_strike") and atk.get("weapon", false):
 			target.set_meta("eldritch_strike", attacker)
 		ResolverHit._hit_riders(attacker, target, atk, res)
+		ItemTraits.before_damage(res)
 		if res["crit"]:
 			EventBus.on_crit.emit(res)
 			if attacker.has_cap("crit_free_move"):
@@ -206,10 +209,11 @@ static func attack(attacker: Node, target: Node, atk: Dictionary, ctx: Dictionar
 			r["amount"] = int(r["amount"]) - k
 			cut -= k
 		res["damage"] = apply_damage(target, rolled, {"crit": res["crit"], "attacker": attacker,
-			"in_combat": ctx.get("in_combat", true)})
+			"in_combat": ctx.get("in_combat", true), "ignore_resistance": atk.get("tweak", {}).get("ignore_resistance", [])})
 		if attacker.has_cap("bonus_attack_on_crit_kill") and atk.get("weapon", false) and str(atk.get("kind", "")) == "melee" \
 				and (res["crit"] or target.hp == 0) and not atk.get("gwm_bonus", false):
 			attacker.turn["bonus_attack_ready"] = true  # 대형 무기 강타: 치명타·처치 → 보너스 행동 공격(턴에 여러 번 — 그 추가 공격 자체로는 안 남, BG3)
+	ItemTraits.after_attack(res)
 	return res
 
 
@@ -222,7 +226,7 @@ static func preview_attack(attacker: Node, target: Node, atk: Dictionary, ctx: D
 		return res
 	var thr := crit_threshold_for(attacker, target, atk)
 	var pc := clampf((21.0 - thr) / 20.0, 0.05, 1.0)  # 치명타 눈(챔피언 19 등)은 늘 명중
-	var p := maxf(hit_probability(target.ac() + res["ac_bonus"], res["attack_bonus"] + avg_bonus_dice(attacker, "attack_roll")), pc)
+	var p := maxf(hit_probability(target.ac() + res["ac_bonus"], res["attack_bonus"] + avg_bonus_dice(attacker, "attack_roll") + ItemTraits.strike_avg(attacker, target, atk, int(res["mode"]))), pc)
 	res["hit_chance"] = apply_mode(p, res["mode"])
 	res["crit_chance"] = apply_mode(pc, res["mode"])
 	var lo := 0.0
@@ -245,7 +249,7 @@ static func crit_threshold_for(attacker: Node, target: Node, atk: Dictionary) ->
 		thr -= attacker.cap_count("spell_crit_minus_1")  # 주문 저격수: 주문 공격 치명타 눈 −1(겹친다)
 	if is_same(target.condition_instance("hexblades_curse").get("source"), attacker):
 		thr -= 1  # 주술검사의 저주: 치명타 범위 −1
-	return thr
+	return thr - ItemTraits.crit_bonus(attacker, target, atk)
 
 
 ## 명중 확률 p = (21 − (AC − 공격 보너스)) / 20, 5~95%로 자른다(자연 1·20).
@@ -304,6 +308,7 @@ static func _attack_setup(attacker: Node, target: Node, atk: Dictionary, ctx: Di
 		if rq != null and is_instance_valid(rq) and rq.world.has("grid") and rq.world["grid"].has_creature(attacker) \
 				and load("res://scripts/rules/combat.gd").is_threatened(rq.world, attacker):
 			res["disadvantage"].append("근접 위협")
+	ItemTraits.attack_setup(attacker, target, atk, res)
 	EventBus.on_before_attack_roll.emit(res)
 	ResolverHit._brutal_strike_setup(attacker, atk, res, preview)
 	if not preview:
@@ -348,6 +353,8 @@ static func _add_adv(m: Dictionary, roll: String, side: String, owner: Node, oth
 		return  # 기능 한정 유리(엘프 장화: 은신)
 	if e.get("spell_attack", false) and not res.get("attack", {}).has("spell"):
 		return  # 주문 공격 한정(타고난 마법)
+	if e.get("magic", false) and not res.get("magic", false):
+		return  # 주문에 대한 내성만(장비)
 	if e.has("attacker_types") and (other == null or not other.creature_type in e["attacker_types"]):
 		return  # Protection from Evil and Good
 	var dist := int(res.get("distance", 1))
@@ -445,7 +452,7 @@ static func check_mode(c: Node, ability: String) -> int:
 
 ## 수동 기능 값(BG3): 10 + 능력 수정치 + 기능 보너스, 그 판정에 유리면 +5·불리면 −5.
 static func passive_skill(c: Node, ability: String, skill: String) -> int:
-	return 10 + c.ability_mod(ability) + _skill_bonus(c, skill) + 5 * check_mode(c, ability)
+	return 10 + c.ability_mod(ability) + c.check_flat(ability) + _skill_bonus(c, skill) + 5 * check_mode(c, ability)
 
 
 static func _skill_bonus(c: Node, skill: String) -> int:
@@ -571,6 +578,8 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 		var amount := maxi(floori(int(p["amount"]) * float(p.get("multiplier", 1.0))), 0)
 		raw[t] = raw.get(t, 0) + amount
 	ResolverFeats._dampen_elements(target, raw, opts)
+	ItemTraits.boost(opts.get("attacker"), raw, opts)
+	ItemTraits.reduce(target, raw)
 	var total := 0
 	for t: String in raw.keys():
 		var v := int(modify_amount(target, raw[t], t, 1.0, true))
@@ -578,7 +587,7 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 			heal(target, int(raw[t]), "fire_absorption")  # 화염 흡수(강철 골렘): 화염 피해만큼 회복
 			v = 0
 		var src: Variant = opts.get("attacker")
-		if src is Node and (t in adept_types(src) or t in src.get_meta("ignore_resistance", [])) and target.resists(t) and not target.immune_to(t) and not target.vulnerable_to(t):
+		if src is Node and (t in adept_types(src) or t in src.get_meta("ignore_resistance", []) or t in opts.get("ignore_resistance", [])) and target.resists(t) and not target.immune_to(t) and not target.vulnerable_to(t):
 			v = int(raw[t])  # 원소 통달: 그 원소 저항 무시
 		if src is Node and src.has_meta("casting_spell") and src != target and not target.resists(t) and not target.immune_to(t) and Auras.spell_resistance(target):
 			v = v / 2  # 수호의 오라(선조의 맹세 7레벨, BG3): 주문 피해 절반(다른 저항과 겹치지 않는다)
@@ -667,6 +676,9 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 		return out
 	if not was_down and target.hp == 0:
 		_hp_zero(target, rest - out["hp_lost"], opts, out)
+		if target.hp == 0:
+			ItemTraits.fire("kill", opts.get("attacker"), {"foe": target})
+	ItemTraits.after_damage(target, out["by_type"], total, opts)
 	return out
 
 
@@ -682,6 +694,8 @@ static func _hp_zero(target: Node, remainder: int, opts: Dictionary, out: Dictio
 	EventBus.on_hp_zero.emit(info)
 	if not info["prevented"]:
 		Features.hook("on_hp_zero", target, {"res": info})
+	if not info["prevented"]:
+		ItemTraits.fire("down", target, info)  # 장비: 쓰러지는 대신 버틴다
 	if info["prevented"] or target.hp > 0:
 		return
 	ResolverFeats._transfer_on_drop(target)
@@ -752,6 +766,8 @@ static func heal(target: Node, amount: int, source: Variant = null) -> int:
 			if a["def"].get("ends_on_heal", false):
 				target.remove_condition(str(a["id"]))  # 출혈·불구·다리 부상 등(BG3): 회복하면 풀린다
 	EventBus.on_heal.emit({"target": target, "amount": gained, "source": source})
+	if source is Node and source != target and gained > 0:
+		ItemTraits.fire("heal_other", source, {"foe": target})
 	return gained
 
 
@@ -830,6 +846,7 @@ static func saving_throw(creature: Node, ability: String, dc: int, opts: Diction
 	Dice.log_text("%s %s 내성%s: %d + %d = %d vs DC %d → %s" % [creature.label(), ability,
 		_mode_note(res["mode"], d["rolls"]), res["natural"], res["bonus"], res["total"], dc,
 		"성공" if res["success"] else "실패"])
+	ItemTraits.after_save(creature, res, src)
 	return res
 
 
@@ -848,6 +865,9 @@ static func _save_setup(creature: Node, ability: String, dc: int, opts: Dictiona
 		"bonus": creature.save_bonus(ability) + int(opts.get("bonus", 0)) + Auras.save_bonus(creature),
 		"advantage": opts.get("advantage", []).duplicate(), "disadvantage": opts.get("disadvantage", []).duplicate(),
 		"auto": false, "success": false, "natural": 0, "total": 0, "mode": 0}
+	var by: Variant = opts.get("source")
+	res["magic"] = opts.get("magic", false) or (by is Node and by.has_meta("casting_spell"))
+	ItemTraits.save_setup(creature, opts, res)
 	if creature.auto_fails_save(ability):
 		res["auto"] = true
 		return res
@@ -863,7 +883,7 @@ static func _save_setup(creature: Node, ability: String, dc: int, opts: Dictiona
 					break
 	if ability in creature.save_advantage_abilities:
 		res["advantage"].append("%s 내성 유리" % ability)
-	if opts.get("magic", false) and creature.has_cap("magic_resistance"):
+	if res["magic"] and creature.has_cap("magic_resistance"):
 		res["advantage"].append("마법 저항")  # 주문 내성 유리(돌 골렘 등)
 	return res
 
@@ -892,7 +912,7 @@ static func concentration_check(creature: Node, damage: int, attacker: Variant =
 
 static func ability_check(creature: Node, ability: String, dc: int, opts: Dictionary = {}) -> Dictionary:
 	var res := {"creature": creature, "ability": ability, "dc": dc, "auto": false,
-		"bonus": creature.ability_mod(ability) + _skill_bonus(creature, str(opts.get("skill", ""))) + int(opts.get("bonus", 0)) \
+		"bonus": creature.ability_mod(ability) + creature.check_flat(ability) + _skill_bonus(creature, str(opts.get("skill", ""))) + int(opts.get("bonus", 0)) \
 			+ (creature.proficiency_bonus / 2 if creature.has_cap("half_proficiency_physical") and ability in ["str", "dex", "con"] \
 				and not creature.skill_bonuses.has(str(opts.get("skill", "")))  else 0),
 		"advantage": opts.get("advantage", []).duplicate(), "disadvantage": opts.get("disadvantage", []).duplicate(),
@@ -900,7 +920,7 @@ static func ability_check(creature: Node, ability: String, dc: int, opts: Dictio
 	if str(opts.get("skill", "")) == "stealth":
 		var armor := str(creature.get_meta("armor", ""))
 		if armor != "" and bool(RulesDB.get_entry("armor", armor).get("stealth_disadvantage", false)) \
-				and not (creature.has_cap("medium_armor_master") and str(RulesDB.get_entry("armor", armor).get("category", "")) == "medium"):
+				and not creature.has_cap("quiet_armor") and not (creature.has_cap("medium_armor_master") and str(RulesDB.get_entry("armor", armor).get("category", "")) == "medium"):
 			res["disadvantage"].append("갑옷(은신 불리)")  # SRD 갑옷 표 Stealth Disadvantage
 		res["bonus"] += ResolverFeats._wolf_stealth(creature)
 	if opts.get("requires_sight", false) and creature.has_flag("fails_sight_checks"):

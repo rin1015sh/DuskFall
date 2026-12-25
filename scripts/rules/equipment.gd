@@ -15,6 +15,7 @@ extends RefCounted
 ##                         "on_hit"(이 무기로 맞히면)·"on_weapon_hit"(아무 무기로 맞히면)·"once_per_turn" — item_riders.gd,
 ##                         "requires": {"no_armor", "no_shield"}}
 
+const ItemTraits := preload("res://scripts/rules/item_traits.gd")
 const SLOTS := ["head", "cloak", "armor", "hands", "feet", "amulet", "ring1", "ring2",
 	"melee_main", "melee_off", "ranged_main", "ranged_off"]
 const ACCESSORY := {"head": ["head"], "cloak": ["cloak"], "hands": ["hands"], "feet": ["feet"], "amulet": ["amulet"],
@@ -107,6 +108,15 @@ static func active_effects(slots: Dictionary) -> Array:
 			continue  # 방어의 팔찌: 갑옷·방패가 없을 때만
 		if not eq.is_empty() or e.has("bonus"):
 			out.append([s, eq, e])
+		var n := 0
+		for part: Dictionary in eq.get("parts", []):  # 따로 조건이 붙은 묶음(보조 손이면·맨몸이면 — item_traits.gd)
+			n += 1
+			var pr: Dictionary = part.get("requires", {})
+			if pr.get("no_armor", false) and armor_on or pr.get("no_shield", false) and shield_on \
+					or pr.has("hand") and s.ends_with("_off") != (str(pr["hand"]) == "off") \
+					or pr.get("off_empty", false) and str(slots.get("melee_off", "")) != "":
+				continue
+			out.append([s, part.merged({"part": str(n)}), {"id": id}])
 	return out
 
 
@@ -120,14 +130,14 @@ static func ability_mins(slots: Dictionary) -> Dictionary:
 	return out
 
 
-## 착용 능력치 더하기(BG3 장비 '근력 +2' 등 — 최대 30). 최소값을 적용한 뒤에 더한다.
-static func ability_bonus(slots: Dictionary) -> Dictionary:
-	var out := {}
+## 착용 능력치 더하기(BG3 장비 '근력 +2' 등 — 최대 30, 물건에 ability_cap이 있으면 그 상한까지만). 최소값을 적용한 뒤에 더한다.
+static func add_ability_bonus(slots: Dictionary, ab: Dictionary, species: String = "") -> void:
 	for row: Array in active_effects(slots):
-		var b: Dictionary = row[1].get("ability_bonus", {})
+		var b: Dictionary = row[1].get("ability_bonus", {}).duplicate()
+		b.merge(row[1].get("species_ability_bonus", {}).get(species, {}))  # 특정 종족에게만 맞는 장비
 		for a: String in b:
-			out[a] = int(out.get(a, 0)) + int(b[a])
-	return out
+			var cap := maxi(int(ab[a]), int(row[1].get("ability_cap", {}).get(a, 30)))
+			ab[a] = maxi(1, mini(int(ab[a]) + int(b[a]), cap))
 
 
 ## 장비가 주는 시전 횟수: [{"id", "recharge", "uses"}]
@@ -160,6 +170,7 @@ static func apply_to(c: Node, slots: Dictionary) -> void:
 		for adv: Dictionary in eq.get("advantage", []) + eq.get("modifiers", []):
 			c.extra_modifiers.append({"effect": adv.duplicate(true), "source": src, "builder": true})
 		c.caps.append_array(eq.get("caps", []))
+	ItemTraits.prepare(c, slots)
 
 
 static func in_combat(world: Dictionary) -> bool:
@@ -196,7 +207,9 @@ static func unproficient(c: Node) -> bool:
 		var k := kind_of(id)
 		if k in ["armor", "shield"] and not str(RulesDB.get_entry("armor", base_of(id))["category"]) in training:
 			return true
-	return false
+	var head := RulesDB.get_entry("item", str(c.equipment.get("head", "")))
+	var need := str(head.get("equip", {}).get("requires_training", ""))
+	return need != "" and not need in training  # 투구도 갑옷 숙련을 본다(BG3)
 
 
 ## 장비에 따른 상태를 맞춘다: 숙련 없는 갑옷(armor_unproficient), 무게(interact.update_load).
@@ -272,3 +285,4 @@ static func _commit(c: Node, slots: Dictionary) -> void:
 	for k: String in ["armor", "shield", "weapons"]:
 		spec.erase(k)  # 옛 명세 키는 equipment로 대신한다
 	load("res://scripts/rules/character_builder.gd").reapply(c, spec)
+	ItemTraits.sync_lights(ItemTraits.world())

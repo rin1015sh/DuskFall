@@ -1,0 +1,90 @@
+{
+ "schema": "cutscene_v1",
+ "id": "noonhold_arrive",
+ "map": "noonhold",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    40,
+    88
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    40,
+    86
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "계단이 천 개. 난간마다 누가 이름을 새겨 놓았다. 중간부터는 이름이 없다.",
+    "en": "A thousand steps. Names are carved along the rail. Halfway up, the names stop."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    39,
+    72
+   ],
+   "zoom": 0.5,
+   "sec": 3.4,
+   "text": {
+    "ko": "처마 밑에 순례자들이 앉아 있다. 다들 그늘 쪽 자리를 두고 다툰다.",
+    "en": "Pilgrims sit beneath the eaves. They quarrel over the places in the shade."
+   }
+  },
+  {
+   "cam": [
+    39,
+    46
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "위에서 거울 하나가 돌아간다. 빛이 벽을 훑고 지나간다.",
+    "en": "Above, a mirror turns. Light sweeps across the wall."
+   }
+  },
+  {
+   "cam": [
+    39,
+    46
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "한낮 수도원",
+    "en": "Noonhold"
+   },
+   "sub": {
+    "ko": "그림자가 허락되지 않는 곳",
+    "en": "Where No Shadow Is Allowed"
+   },
+   "light": {
+    "exposure": 1.15,
+    "tint": [
+     1.12,
+     1.06,
+     0.92
+    ]
+   },
+   "light_sec": 1.5
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

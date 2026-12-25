@@ -83,7 +83,7 @@ static func preview_shove(grid: Node, shover: Node, target: Node, ally: bool = f
 	if ally:
 		plan["chance"] = 1.0
 		return plan
-	var bonus: float = shover.ability_mod("str") + Resolver._skill_bonus(shover, "athletics") + Resolver.avg_bonus_dice(shover, "ability_check")
+	var bonus: float = shover.ability_mod("str") + shover.check_flat("str") + Resolver._skill_bonus(shover, "athletics") + Resolver.avg_bonus_dice(shover, "ability_check")
 	var p := clampf((21.0 - (plan["dc"] - bonus)) / 20.0, 0.05, 1.0)  # 밀치기는 치명적 실패가 없다
 	var mode := 1 if _hidden(shover) else Resolver.check_mode(shover, "str")
 	plan["chance"] = Resolver.apply_mode(p, mode)
@@ -142,6 +142,8 @@ static func fall(creature: Node, levels: int, landing: String = "") -> Dictionar
 		creature.turn["reaction"] = int(creature.turn.get("reaction", 1)) - 1  # 몽크 낙하 둔화: 반응, 몽크 레벨 × 5 줄이기
 		amount = maxi(0, amount - 5 * creature.feature_level("slow_fall"))
 		Dice.log_text("%s 낙하 둔화: 낙하 피해 −%d" % [creature.label(), 5 * creature.feature_level("slow_fall")])
+	if creature.has_cap("fall_immune"):
+		amount = 0  # 상시 깃털 낙하(장비)
 	if creature.has_cap("fall_resistance"):
 		amount = amount / 2  # 2층 작업(BG3): 낙하 피해 저항
 	var dmg := Resolver.apply_damage(creature, [{"amount": amount, "damage_type": "bludgeoning"}], {"in_combat": not EventBus.realtime})

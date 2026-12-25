@@ -128,11 +128,13 @@ static func _dim(world: Dictionary, link: Dictionary) -> String:
 					return ""
 				c.set_meta("monster", m)
 				return str(link.get("note", {}).get("ko", "빛이 약해졌다"))
-			if dmg.size() < 2:
+			if dmg.is_empty():
 				continue
 			var part: Dictionary = dmg[-1]
 			var bits := str(part["dice"]).split("d")
 			var n := int(bits[0]) - 1
+			if n <= 0 and dmg.size() < 2:
+				continue  # 하나뿐인 줄의 마지막 주사위는 남는다
 			if n <= 0:
 				dmg.pop_back()
 			else:

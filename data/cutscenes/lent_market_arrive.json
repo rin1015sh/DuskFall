@@ -1,0 +1,81 @@
+{
+ "schema": "cutscene_v1",
+ "id": "lent_market_arrive",
+ "map": "lent_market",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    42,
+    4
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    42,
+    14
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "평원은 내내 조용했다. 여기는 시끄럽다. 사람 사는 소리다.",
+    "en": "The plain was silent the whole way. Here it is loud. The sound of people living."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    38,
+    34
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "기둥마다 모래등이 걸려 있다. 모래가 떨어지는 동안만 등이 켜진다.",
+    "en": "A sand-lamp hangs on every post. Each burns only while its sand is falling."
+   }
+  },
+  {
+   "cam": [
+    52,
+    53
+   ],
+   "zoom": 0.5,
+   "sec": 3.2,
+   "text": {
+    "ko": "등 꺼진 골목에서는 사람들이 물속처럼 걷는다.",
+    "en": "In the unlit alley, people walk as if through water."
+   }
+  },
+  {
+   "cam": [
+    52,
+    53
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "하루장터",
+    "en": "The Lent Market"
+   },
+   "sub": {
+    "ko": "값은 하루부터",
+    "en": "Prices Start at One Day"
+   }
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

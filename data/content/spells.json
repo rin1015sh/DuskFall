@@ -7166,6 +7166,9 @@
     },
     {
       "id": "sleep",
+      "ai": {
+        "role": "mass"
+      },
       "name": {
         "ko": "수면",
         "en": "Sleep"
@@ -7297,6 +7300,9 @@
     },
     {
       "id": "slow",
+      "ai": {
+        "role": "mass"
+      },
       "name": {
         "ko": "둔화",
         "en": "Slow"

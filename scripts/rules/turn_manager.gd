@@ -4,6 +4,7 @@ extends Node
 ## 순서가 이어진 아군(party)은 공유 턴으로 묶여 원하는 순서로 행동한다.
 ## 턴은 바깥(화면·AI·테스트)이 end_turn으로 끝낸다.
 
+const Boss := preload("res://scripts/rules/boss.gd")
 const Arena := preload("res://scripts/rules/arena.gd")
 const Legendary := preload("res://scripts/rules/legendary.gd")
 const Encounters := preload("res://scripts/rules/encounters.gd")
@@ -172,6 +173,8 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	Encounters.combat_start(world)  # 난이도 수치·증원 예고
 	HoldOut.combat_start(world)  # 버티기 알림
 	EventBus.on_combat_start.emit()
+	for c: Node in order:
+		load("res://scripts/rules/item_traits.gd").fire("combat_start", c)
 	Arena.round_start(world)
 	EventBus.on_round_start.emit()
 	group_index = 0
@@ -227,6 +230,7 @@ func end_combat(outcome: String = "victory") -> void:
 		HoldOut.finish(world, outcome)
 		load("res://scripts/rules/allies.gd").leave(world)
 		load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 이야기 인물 사망·전투 결과 플래그(H9)
+		Arena.refresh(world)  # 예고 칸 지우기
 	if outcome == "victory" and world.has("xp"):
 		load("res://scripts/rules/progression.gd").award_defeated(world, order)
 	order.clear()
@@ -318,6 +322,7 @@ func is_current(c: Node) -> bool:
 func _begin_group() -> void:
 	_done.clear()
 	Arena.update(world)
+	Boss.update(world)  # 우두머리 단계 전환·수호막(boss.gd)
 	while group_index < groups.size():
 		var alive: Array = groups[group_index].filter(func(c: Node) -> bool: return not c.dead)
 		if not alive.is_empty():
@@ -373,11 +378,15 @@ func begin_turn(c: Node) -> void:
 			if e["type"] == "grant_action" and e.get("action", "") == "haste_action" and not c.is_incapacitated():
 				c.turn["action"] = int(c.turn.get("action", 0)) + 1  # Haste: 추가 행동(공격 1회·질주·이탈·숨기·활용)
 				c.turn["surge_actions"] = int(c.turn.get("surge_actions", 0)) + 1
+	load("res://scripts/rules/item_traits.gd").on_turn_start(c)
+	if mode == "combat":
+		Boss.turn_start(world, c)  # 예고 공격이 떨어지고 새로 예고한다
 
 
 ## 턴 끝(3단계 턴 순서 4): 턴 종료 효과 → 상태 지속시간 감소. 기습은 첫 턴이 끝나면 풀린다.
 func end_turn(c: Node) -> void:
 	EventBus.on_turn_end.emit(c)
+	load("res://scripts/rules/item_traits.gd").fire("turn_end", c)
 	# 분노(원문): 이번 턴에 적을 공격·내성 강요·분노 연장을 하지 않았거나 무력화면 끝난다
 	if c.has_condition("raging") and ((not c.turn.get("rage_kept", false) and not c.has_meta("rage_damaged")) or c.is_incapacitated()):
 		c.remove_condition("raging")

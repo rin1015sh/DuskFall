@@ -55,6 +55,9 @@ func test_impact_keys_on_beat() -> void:
 	var a := _anims()
 	var free := ["wa_set_stance", "wa_gather_strength", "wa_steady_aim", "wa_m_commanders_strike", "wa_m_evasive_footwork",
 		"wa_m_rally", "wa_d_mockery", "wa_follow_through"]
+	for e: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/rules/weapon_actions.json"))["actions"]:
+		if str(e.get("kind", "")) == "gear":
+			free.append(str(e["id"]))  # 마법 물품의 행동(공격 굴림 없음): 자세·지휘 동작을 같이 쓴다
 	for id: String in a:
 		if not id.begins_with("wa_") or id.ends_with("_2h") or id in free:
 			continue

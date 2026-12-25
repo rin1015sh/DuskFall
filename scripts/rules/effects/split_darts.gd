@@ -12,7 +12,7 @@ func is_implemented() -> bool:
 
 func apply(ctx: Dictionary) -> Dictionary:
 	var grid: Node = ctx["world"]["grid"]
-	var darts := 3 + maxi(int(ctx["slot"]) - 1, 0)
+	var darts := 3 + maxi(int(ctx["slot"]) - 1, 0) + (1 if ctx["self"].has_cap("extra_dart") else 0)  # 다트 하나 더(장비)
 	var targets: Array = ctx["opts"].get("targets", [])
 	if targets.is_empty():
 		var t: Node = grid.creature_at(ctx["aim"])

@@ -35,6 +35,8 @@ static func pick_target(world: Dictionary, c: Node) -> Node:
 		var s: float = role_score(world, c, o, role, smart) - focus_bonus(world, c, o, smart) + ZoneEscape.out_of_leash(world, c, o)
 		if not grid.can_see(c, o):
 			s += 3.0
+		if o.has_condition("boss_ward"):
+			s += 6.0  # 수호막이 걷힐 때까지 부하부터(boss.gd)
 		if not pins.is_empty() and grid.distance_between(c, o) > Combat.reach_of(c):
 			s += (OA_WEIGHT if smart else OA_WEIGHT * 0.5) * pins.size()  # 떠나면 기회 공격(감사 P1 — BG3 AI는 위험을 본다)
 		if s < best_s:

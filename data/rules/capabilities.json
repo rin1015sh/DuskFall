@@ -1918,6 +1918,78 @@
       },
       "note_ko": "이 생물을 노린 공격은 치명타가 되지 않는다(resolver — BG3 장비)",
       "source": "original"
+    },
+    {
+      "id": "full_dex_armor",
+      "name": {
+        "ko": "평갑 민첩 전부",
+        "en": "Unhindered Dexterity"
+      },
+      "note_ko": "평갑도 민첩 수정치를 모두 AC에 더한다(이국적 재질 — BG3)",
+      "source": "original"
+    },
+    {
+      "id": "quiet_armor",
+      "name": {
+        "ko": "소리 없는 갑옷",
+        "en": "Silent Armour"
+      },
+      "note_ko": "갑옷의 은신 불리가 없다(BG3)",
+      "source": "original"
+    },
+    {
+      "id": "sure_footed",
+      "name": {
+        "ko": "미끄러지지 않는 걸음",
+        "en": "Sure Footing"
+      },
+      "note_ko": "거미줄·기름·얼음의 넘어짐·속박 내성을 굴리지 않는다(surface save.unless_cap)",
+      "source": "original"
+    },
+    {
+      "id": "acid_walker",
+      "name": {
+        "ko": "산성 걸음",
+        "en": "Acid Walker"
+      },
+      "note_ko": "산성 표면의 효과를 받지 않는다(surface unless_cap)",
+      "source": "original"
+    },
+    {
+      "id": "vine_walker",
+      "name": {
+        "ko": "덩굴 걸음",
+        "en": "Vine Walker"
+      },
+      "note_ko": "덩굴·우거짐 표면이 어려운 지형이 아니다(grid_world)",
+      "source": "original"
+    },
+    {
+      "id": "spell_point_blank",
+      "name": {
+        "ko": "맞붙은 시전",
+        "en": "Point-blank Casting"
+      },
+      "note_ko": "적이 곁에 있어도 원거리 주문 명중이 불리하지 않다(combat 근접 위협)",
+      "source": "original"
+    },
+    {
+      "id": "extra_dart",
+      "name": {
+        "ko": "화살 하나 더",
+        "en": "Extra Dart"
+      },
+      "note_ko": "마력탄 다트가 하나 늘어난다(split_darts)",
+      "source": "original"
+    },
+    {
+      "id": "fall_immune",
+      "name": {
+        "ko": "깃털 낙하",
+        "en": "Feather Fall"
+      },
+      "note_ko": "낙하 피해를 받지 않는다(physics — 장비)",
+      "source": "original"
     }
   ]
 }

@@ -126,5 +126,75 @@
       }
     }
   ],
-  "notes_ko": "자체 몬스터(황혼낙하 3막 — 왕의 시중을 들던 쇠 골렘). 강철 골렘(CR 16)은 이 조우에 너무 세서 돌 골렘을 바탕으로 낮춤. '왕명' 패(kings_order)를 보이면 싸우지 않는다."
+  "notes_ko": "자체 몬스터(황혼낙하 3막 — 왕의 시중을 들던 쇠 골렘). 강철 골렘(CR 16)은 이 조우에 너무 세서 돌 골렘을 바탕으로 낮춤. '왕명' 패(kings_order)를 보이면 싸우지 않는다.",
+  "phases": [
+    {
+      "at_hp": 0.5,
+      "name": {
+        "ko": "골렘 — 왕명을 되뇐다",
+        "en": "The Golem — repeating the royal order"
+      },
+      "say": {
+        "ko": "명, 받들, 겠, 습니다.",
+        "en": "The, order, is, obeyed."
+      },
+      "cleanse": true,
+      "temp_hp": 25
+    }
+  ],
+  "omens": [
+    {
+      "id": "steward_leap",
+      "name": {
+        "ko": "시종의 뜀뛰기",
+        "en": "The Steward's Leap"
+      },
+      "text": {
+        "ko": "손님, 자리를, 치우겠, 습니다.",
+        "en": "Guest. Clearing. Your. Seat."
+      },
+      "shape": "leap",
+      "save": "str",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "5d8",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "radius": 2,
+      "every": 3,
+      "from": 1,
+      "conditions": [
+        {
+          "id": "prone",
+          "turns": 0
+        }
+      ]
+    },
+    {
+      "id": "floor_slam",
+      "name": {
+        "ko": "바닥 울리기",
+        "en": "Shake the Floor"
+      },
+      "text": {
+        "ko": "두 팔이 천장까지 올라간다",
+        "en": "Both arms rise to the ceiling"
+      },
+      "shape": "self",
+      "save": "str",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "6d8",
+          "damage_type": "thunder"
+        }
+      ],
+      "radius": 3,
+      "every": 2,
+      "phase": 1,
+      "push": 2
+    }
+  ]
 }

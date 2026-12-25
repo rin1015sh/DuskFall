@@ -27,7 +27,7 @@ func apply(ctx: Dictionary) -> Dictionary:
 	for o: Node in Area.creatures_in(grid, cells):
 		if o == c or o.dead:
 			continue
-		var ok: bool = Resolver.saving_throw(o, str(f.get("save", "dex")), dc, {"source": c})["success"]
+		var ok: bool = Resolver.saving_throw(o, str(f.get("save", "dex")), dc, {"source": c, "breath": true})["success"]
 		Resolver.apply_damage(o, [{"amount": n / 2 if ok else n, "damage_type": str(f.get("damage_type", "fire"))}], {"attacker": c})
 		hit += 1
 	if world_surfaces(ctx) != null:

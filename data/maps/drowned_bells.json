@@ -244,7 +244,7 @@
     "verb": {"ko": "조율종 울리기 — 물속의 사람을 재운다", "en": "Ring the tuning bell — it lays the drowned to rest"},
     "art_off": "temple_bell.frame",
     "art_on": "temple_bell.rope",
-    "links": [{"vanish": "pit_drowned_a", "note": {"ko": "물속의 사람이 눕는다", "en": "one of the drowned lies down"}}],
+    "links": [{"vanish": "drowned_villager", "note": {"ko": "물속의 사람이 눕는다", "en": "one of the drowned lies down"}}],
     "once": true,
     "check": {"ability": "dex", "skill": "performance", "dc": 12}
    }
@@ -262,7 +262,7 @@
     "verb": {"ko": "조율종 울리기 — 물속의 사람을 재운다", "en": "Ring the tuning bell — it lays the drowned to rest"},
     "art_off": "temple_bell.frame",
     "art_on": "temple_bell.rope",
-    "links": [{"vanish": "pit_drowned_b", "note": {"ko": "물속의 사람이 눕는다", "en": "one of the drowned lies down"}}],
+    "links": [{"vanish": "drowned_villager", "note": {"ko": "물속의 사람이 눕는다", "en": "one of the drowned lies down"}}],
     "once": true,
     "check": {"ability": "dex", "skill": "performance", "dc": 12}
    }

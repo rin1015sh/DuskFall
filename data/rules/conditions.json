@@ -385,7 +385,9 @@
         "en": "Wet"
       },
       "category": "environment",
-      "combines": {"chilled": "frozen"},
+      "combines": {
+        "chilled": "frozen"
+      },
       "stack": "keep_longest",
       "default_duration_turns": 2,
       "modifiers": [
@@ -3225,10 +3227,20 @@
     {
       "id": "dirty_advantage",
       "icon": "ambush_hunter",
-      "name": {"ko": "지저분한 유리", "en": "Dirty Advantage"},
+      "name": {
+        "ko": "지저분한 유리",
+        "en": "Dirty Advantage"
+      },
       "category": "combat",
       "stack": "keep_longest",
-      "modifiers": [{"type": "advantage", "roll": "attack", "side": "self", "value": "advantage"}],
+      "modifiers": [
+        {
+          "type": "advantage",
+          "roll": "attack",
+          "side": "self",
+          "value": "advantage"
+        }
+      ],
       "ends_on_attack": true,
       "default_duration_turns": 2,
       "notes_ko": "지저분한 수법(스워시버클러, BG3): 다음 공격 굴림 하나 유리(2턴).",
@@ -4286,29 +4298,1364 @@
     {
       "id": "vigilant",
       "icon": "dread_buff_staring_eye",
-      "name": {"ko": "경계", "en": "Vigilant"},
+      "name": {
+        "ko": "경계",
+        "en": "Vigilant"
+      },
       "category": "combat",
       "stack": "keep_longest",
-      "condition_immunities": ["surprised"],
+      "condition_immunities": [
+        "surprised"
+      ],
       "notes_ko": "경계의 영약(BG3): 기습당하지 않는다. 기습은 전투 시작 판정이 surprised 상태로 건다.",
       "source": "original"
     },
-    {"id": "withered_healing", "icon": "heal_block", "name": {"ko": "회복 막힘", "en": "Withered Healing"}, "category": "combat", "stack": "keep_longest", "no_healing": true, "default_duration_turns": 1, "notes_ko": "비탄의 화살(BG3): 1턴 동안 HP를 회복할 수 없다.", "source": "original"},
-    {"id": "baned", "icon": "intimidated", "name": {"ko": "재앙", "en": "Baned"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 2, "modifiers": [{"type": "modify", "stat": "attack_roll", "add": "-1d4"}, {"type": "modify", "stat": "saving_throw", "add": "-1d4"}], "notes_ko": "재앙의 기름(BG3 코팅): 명중·내성 −1d4 2턴.", "source": "original"},
-    {"id": "toxin_d4", "icon": "poison", "name": {"ko": "독소(d4)", "en": "Toxin (d4)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d4", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d4 독 피해.", "source": "original"},
-    {"id": "toxin_d6", "icon": "poison", "name": {"ko": "독소(d6)", "en": "Toxin (d6)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d6", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d6 독 피해.", "source": "original"},
-    {"id": "toxin_d8", "icon": "poison", "name": {"ko": "독소(d8)", "en": "Toxin (d8)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d8", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d8 독 피해.", "source": "original"},
-    {"id": "toxin_d10", "icon": "poison", "name": {"ko": "독소(d10)", "en": "Toxin (d10)"}, "category": "combat", "stack": "keep_longest", "default_duration_turns": 1, "hooks": {"on_turn_start": [{"type": "damage", "dice": "1d10", "damage_type": "poison"}]}, "notes_ko": "독소 코팅(BG3): 다음 턴에 1d10 독 피해.", "source": "original"},
-    {"id": "coat_basic_poison", "icon": "venom_weapon", "name": {"ko": "기본 독 바름", "en": "Basic Poison Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 11 실패 시 중독 3턴(BG3는 성공할 때까지 — 3턴으로 줄임).", "source": "original"},
-    {"id": "coat_crawler_mucus", "icon": "venom_weapon", "name": {"ko": "기어다니는 자 점액 바름", "en": "Crawler Mucus Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 2}, {"type": "apply_condition", "id": "paralyzed", "turns": 2}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·마비 2턴.", "source": "original"},
-    {"id": "coat_dark_elf_poison", "icon": "venom_weapon", "name": {"ko": "어둠 엘프 독 바름", "en": "Dark Elf Poison Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "poisoned", "turns": 3}, {"type": "apply_condition", "id": "asleep", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·잠듦 3턴(피해 받으면 깬다).", "source": "original"},
-    {"id": "coat_malice", "icon": "venom_weapon", "name": {"ko": "악의 바름", "en": "Malice Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 15, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "blinded", "turns": 3}, {"type": "apply_condition", "id": "poisoned", "turns": 3}]}]}, "notes_ko": "무기 명중: 건강 DC 15 실패 시 실명·중독 3턴.", "source": "original"},
-    {"id": "coat_purple_worm_toxin", "icon": "venom_weapon", "name": {"ko": "보라 벌레 독소 바름", "en": "Purple Worm Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 19, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d10", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 19 실패 시 다음 턴 1d10 독.", "source": "original"},
-    {"id": "coat_serpent_fang_toxin", "icon": "venom_weapon", "name": {"ko": "뱀 송곳니 독소 바름", "en": "Serpent Fang Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 13, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d6", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 13 실패 시 다음 턴 1d6 독.", "source": "original"},
-    {"id": "coat_simple_toxin", "icon": "venom_weapon", "name": {"ko": "간단한 독소 바름", "en": "Simple Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d4", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 11 실패 시 다음 턴 1d4 독.", "source": "original"},
-    {"id": "coat_wyvern_toxin", "icon": "venom_weapon", "name": {"ko": "와이번 독소 바름", "en": "Wyvern Toxin Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 15, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "con"}, "on_fail": [{"type": "apply_condition", "id": "toxin_d8", "turns": 1}]}]}, "notes_ko": "무기 명중: 건강 DC 15 실패 시 다음 턴 1d8 독.", "source": "original"},
-    {"id": "coat_oil_of_bane", "icon": "venom_weapon", "name": {"ko": "재앙의 기름 바름", "en": "Oil of Bane Coating"}, "category": "combat", "stack": "keep_longest", "save_dc": 11, "hooks": {"on_weapon_hit": [{"type": "save", "save": {"ability": "cha"}, "on_fail": [{"type": "apply_condition", "id": "baned", "turns": 2}]}]}, "notes_ko": "무기 명중: 매력 DC 11 실패 시 재앙 2턴.", "source": "original"},
-    {"id": "coat_oil_of_accuracy", "icon": "venom_weapon", "name": {"ko": "정확의 기름 바름", "en": "Oil of Accuracy Coating"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "weapon_attack", "add": 2}], "notes_ko": "무기 명중 +2.", "source": "original"},
-    {"id": "coat_diluted_oil_of_sharpness", "icon": "venom_weapon", "name": {"ko": "묽은 예리함의 기름 바름", "en": "Diluted Oil of Sharpness Coating"}, "category": "combat", "stack": "keep_longest", "modifiers": [{"type": "modify", "stat": "weapon_attack_and_damage", "add": 1}], "notes_ko": "무기 명중·피해 +1.", "source": "original"}
+    {
+      "id": "withered_healing",
+      "icon": "heal_block",
+      "name": {
+        "ko": "회복 막힘",
+        "en": "Withered Healing"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "no_healing": true,
+      "default_duration_turns": 1,
+      "notes_ko": "비탄의 화살(BG3): 1턴 동안 HP를 회복할 수 없다.",
+      "source": "original"
+    },
+    {
+      "id": "baned",
+      "icon": "intimidated",
+      "name": {
+        "ko": "재앙",
+        "en": "Baned"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "default_duration_turns": 2,
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "attack_roll",
+          "add": "-1d4"
+        },
+        {
+          "type": "modify",
+          "stat": "saving_throw",
+          "add": "-1d4"
+        }
+      ],
+      "notes_ko": "재앙의 기름(BG3 코팅): 명중·내성 −1d4 2턴.",
+      "source": "original"
+    },
+    {
+      "id": "toxin_d4",
+      "icon": "poison",
+      "name": {
+        "ko": "독소(d4)",
+        "en": "Toxin (d4)"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "default_duration_turns": 1,
+      "hooks": {
+        "on_turn_start": [
+          {
+            "type": "damage",
+            "dice": "1d4",
+            "damage_type": "poison"
+          }
+        ]
+      },
+      "notes_ko": "독소 코팅(BG3): 다음 턴에 1d4 독 피해.",
+      "source": "original"
+    },
+    {
+      "id": "toxin_d6",
+      "icon": "poison",
+      "name": {
+        "ko": "독소(d6)",
+        "en": "Toxin (d6)"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "default_duration_turns": 1,
+      "hooks": {
+        "on_turn_start": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "poison"
+          }
+        ]
+      },
+      "notes_ko": "독소 코팅(BG3): 다음 턴에 1d6 독 피해.",
+      "source": "original"
+    },
+    {
+      "id": "toxin_d8",
+      "icon": "poison",
+      "name": {
+        "ko": "독소(d8)",
+        "en": "Toxin (d8)"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "default_duration_turns": 1,
+      "hooks": {
+        "on_turn_start": [
+          {
+            "type": "damage",
+            "dice": "1d8",
+            "damage_type": "poison"
+          }
+        ]
+      },
+      "notes_ko": "독소 코팅(BG3): 다음 턴에 1d8 독 피해.",
+      "source": "original"
+    },
+    {
+      "id": "toxin_d10",
+      "icon": "poison",
+      "name": {
+        "ko": "독소(d10)",
+        "en": "Toxin (d10)"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "default_duration_turns": 1,
+      "hooks": {
+        "on_turn_start": [
+          {
+            "type": "damage",
+            "dice": "1d10",
+            "damage_type": "poison"
+          }
+        ]
+      },
+      "notes_ko": "독소 코팅(BG3): 다음 턴에 1d10 독 피해.",
+      "source": "original"
+    },
+    {
+      "id": "coat_basic_poison",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "기본 독 바름",
+        "en": "Basic Poison Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 11,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "poisoned",
+                "turns": 3
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 11 실패 시 중독 3턴(BG3는 성공할 때까지 — 3턴으로 줄임).",
+      "source": "original"
+    },
+    {
+      "id": "coat_crawler_mucus",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "기어다니는 자 점액 바름",
+        "en": "Crawler Mucus Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 13,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "poisoned",
+                "turns": 2
+              },
+              {
+                "type": "apply_condition",
+                "id": "paralyzed",
+                "turns": 2
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·마비 2턴.",
+      "source": "original"
+    },
+    {
+      "id": "coat_dark_elf_poison",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "어둠 엘프 독 바름",
+        "en": "Dark Elf Poison Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 13,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "poisoned",
+                "turns": 3
+              },
+              {
+                "type": "apply_condition",
+                "id": "asleep",
+                "turns": 3
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 13 실패 시 중독·잠듦 3턴(피해 받으면 깬다).",
+      "source": "original"
+    },
+    {
+      "id": "coat_malice",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "악의 바름",
+        "en": "Malice Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 15,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "blinded",
+                "turns": 3
+              },
+              {
+                "type": "apply_condition",
+                "id": "poisoned",
+                "turns": 3
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 15 실패 시 실명·중독 3턴.",
+      "source": "original"
+    },
+    {
+      "id": "coat_purple_worm_toxin",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "보라 벌레 독소 바름",
+        "en": "Purple Worm Toxin Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 19,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "toxin_d10",
+                "turns": 1
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 19 실패 시 다음 턴 1d10 독.",
+      "source": "original"
+    },
+    {
+      "id": "coat_serpent_fang_toxin",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "뱀 송곳니 독소 바름",
+        "en": "Serpent Fang Toxin Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 13,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "toxin_d6",
+                "turns": 1
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 13 실패 시 다음 턴 1d6 독.",
+      "source": "original"
+    },
+    {
+      "id": "coat_simple_toxin",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "간단한 독소 바름",
+        "en": "Simple Toxin Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 11,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "toxin_d4",
+                "turns": 1
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 11 실패 시 다음 턴 1d4 독.",
+      "source": "original"
+    },
+    {
+      "id": "coat_wyvern_toxin",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "와이번 독소 바름",
+        "en": "Wyvern Toxin Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 15,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "con"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "toxin_d8",
+                "turns": 1
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 건강 DC 15 실패 시 다음 턴 1d8 독.",
+      "source": "original"
+    },
+    {
+      "id": "coat_oil_of_bane",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "재앙의 기름 바름",
+        "en": "Oil of Bane Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "save_dc": 11,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "save",
+            "save": {
+              "ability": "cha"
+            },
+            "on_fail": [
+              {
+                "type": "apply_condition",
+                "id": "baned",
+                "turns": 2
+              }
+            ]
+          }
+        ]
+      },
+      "notes_ko": "무기 명중: 매력 DC 11 실패 시 재앙 2턴.",
+      "source": "original"
+    },
+    {
+      "id": "coat_oil_of_accuracy",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "정확의 기름 바름",
+        "en": "Oil of Accuracy Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "weapon_attack",
+          "add": 2
+        }
+      ],
+      "notes_ko": "무기 명중 +2.",
+      "source": "original"
+    },
+    {
+      "id": "coat_diluted_oil_of_sharpness",
+      "icon": "venom_weapon",
+      "name": {
+        "ko": "묽은 예리함의 기름 바름",
+        "en": "Diluted Oil of Sharpness Coating"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "weapon_attack_and_damage",
+          "add": 1
+        }
+      ],
+      "notes_ko": "무기 명중·피해 +1.",
+      "source": "original"
+    },
+    {
+      "id": "arcane_acuity",
+      "icon": "riddle_empowered",
+      "name": {
+        "ko": "비전 예리함",
+        "en": "Arcane Acuity"
+      },
+      "category": "combat",
+      "stack": "add_turns",
+      "drain_on_damage": 2,
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "spell_dc",
+          "add": 1,
+          "per_turn_left": true
+        },
+        {
+          "type": "modify",
+          "stat": "spell_attack",
+          "add": 1,
+          "per_turn_left": true
+        }
+      ],
+      "notes_ko": "BG3: 남은 턴마다 주문 명중·내성 DC +1(최대 10). 피해를 받을 때마다 2턴 준다.",
+      "source": "original",
+      "max_turns": 10
+    },
+    {
+      "id": "radiating_orb",
+      "icon": "miner_helmet",
+      "name": {
+        "ko": "빛나는 구",
+        "en": "Radiating Orb"
+      },
+      "category": "combat",
+      "stack": "add_turns",
+      "drain_on_attack": 2,
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "attack_flat",
+          "add": -1,
+          "per_turn_left": true
+        }
+      ],
+      "notes_ko": "BG3: 남은 턴마다 공격 굴림 −1(최대 10). 공격할 때마다 2턴 준다.",
+      "source": "original",
+      "max_turns": 10
+    },
+    {
+      "id": "lightning_charges",
+      "icon": "magnetized",
+      "name": {
+        "ko": "번개 충전",
+        "en": "Lightning Charges"
+      },
+      "category": "combat",
+      "stack": "add_turns",
+      "tick": "start_turn",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "attack_flat",
+          "add": 1
+        }
+      ],
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1",
+            "damage_type": "lightning"
+          }
+        ]
+      },
+      "burst": {
+        "at": 5,
+        "on": "hit",
+        "dice": "1d8",
+        "damage_type": "lightning"
+      },
+      "notes_ko": "BG3: 명중 +1, 명중마다 번개 1. 5턴 넘게 쌓이면 다음 명중에 모두 풀려 번개 1d8. 턴 시작마다 1 준다.",
+      "source": "original",
+      "max_turns": 10
+    },
+    {
+      "id": "force_conduit",
+      "icon": "blater_grudge",
+      "name": {
+        "ko": "역장 전도",
+        "en": "Force Conduit"
+      },
+      "category": "combat",
+      "stack": "add_turns",
+      "tick": "start_turn",
+      "reduce_per_turn": 1,
+      "burst": {
+        "at": 5,
+        "on": "melee_hit_taken",
+        "dice": "1d4",
+        "damage_type": "force",
+        "tiles": 4
+      },
+      "notes_ko": "BG3: 받는 베기·관통·타격 피해가 남은 턴만큼 준다(최대 7). 5턴 넘게 쌓였을 때 근접 공격에 맞으면 4칸 안 적에게 역장 1d4를 터뜨리고 사라진다.",
+      "source": "original",
+      "max_turns": 7
+    },
+    {
+      "id": "built_heat",
+      "icon": "ildium_overheat",
+      "name": {
+        "ko": "열기",
+        "en": "Heat"
+      },
+      "category": "combat",
+      "stack": "add_turns",
+      "tick": "start_turn",
+      "hooks": {
+        "on_turn_start": [
+          {
+            "type": "damage",
+            "dice": "1d4",
+            "damage_type": "fire"
+          }
+        ]
+      },
+      "burst": {
+        "at": 4,
+        "on": "weapon_hit",
+        "per_turn_damage": 1,
+        "damage_type": "fire"
+      },
+      "notes_ko": "BG3: 턴 시작마다 화염 1d4를 입는다(최대 7). 4턴 넘게 쌓이면 다음 무기 명중에 모두 풀어 남은 턴만큼 화염을 더한다(BG3의 따로 쓰는 '열 수렴'을 자동으로 — 자체).",
+      "source": "original",
+      "max_turns": 7
+    },
+    {
+      "id": "momentum",
+      "icon": "haste",
+      "name": {
+        "ko": "추진력",
+        "en": "Momentum"
+      },
+      "category": "combat",
+      "stack": "add_turns",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "speed_tiles",
+          "add": 1,
+          "per_turn_left": true
+        }
+      ],
+      "ended_by": [
+        "prone",
+        "restrained",
+        "incapacitated",
+        "slowed",
+        "hamstrung"
+      ],
+      "notes_ko": "BG3: 남은 턴마다 이동 1칸(1.5m) 증가. 넘어지거나 묶이면 사라진다(최대 5는 자체 값).",
+      "source": "original",
+      "max_turns": 5
+    },
+    {
+      "id": "unsteady",
+      "icon": "suppress",
+      "name": {
+        "ko": "휘청임",
+        "en": "Unsteady"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "attack_flat",
+          "add": -1,
+          "per_turn_left": true
+        }
+      ],
+      "notes_ko": "아다만틴 방어구에 부딪힌 충격: 남은 턴마다 공격 굴림 −1(BG3 '비틀거림'을 따른 값).",
+      "source": "original"
+    },
+    {
+      "id": "silenced",
+      "icon": "seal",
+      "name": {
+        "ko": "침묵",
+        "en": "Silenced"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "flags": {
+        "silenced": true
+      },
+      "notes_ko": "목소리가 나오지 않아 음성 구성 요소가 있는 주문을 쓸 수 없다.",
+      "source": "original"
+    },
+    {
+      "id": "ruptured",
+      "icon": "half_buried",
+      "name": {
+        "ko": "파열",
+        "en": "Ruptured"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "step_damage": {
+        "amount": 2,
+        "damage_type": "piercing"
+      },
+      "ends_on_heal": true,
+      "notes_ko": "한 칸 움직일 때마다 관통 2(자체 값). 회복하면 풀린다.",
+      "source": "original"
+    },
+    {
+      "id": "shade_cursed",
+      "icon": "tomb_curse",
+      "name": {
+        "ko": "어둠의 저주",
+        "en": "Curse of the Dark"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "shade_damage": {
+        "dice": "2d8",
+        "damage_type": "necrotic"
+      },
+      "notes_ko": "가려진 칸에 들어가거나 거기서 턴을 시작하면 사령 2d8(턴당 한 번).",
+      "source": "original"
+    },
+    {
+      "id": "garroted",
+      "icon": "dread_groggy",
+      "name": {
+        "ko": "목 졸림",
+        "en": "Garroted"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "flags": {
+        "speed_zero": true,
+        "silenced": true
+      },
+      "hooks": {
+        "on_turn_start": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "bludgeoning"
+          }
+        ]
+      },
+      "helpable": true,
+      "notes_ko": "움직일 수 없고 말할 수 없으며 턴 시작마다 타격 1d6(자체 값).",
+      "source": "original"
+    },
+    {
+      "id": "numbed",
+      "icon": "lethargy",
+      "name": {
+        "ko": "얼얼함",
+        "en": "Numbed"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "includes": [
+        "incapacitated"
+      ],
+      "notes_ko": "행동·보너스 행동·반응을 할 수 없다(BG3 이름, 풀이는 자체 — 무력화와 같다).",
+      "source": "original"
+    },
+    {
+      "id": "laughing",
+      "icon": "dread_human_form",
+      "name": {
+        "ko": "웃음 발작",
+        "en": "Laughing Fit"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "includes": [
+        "incapacitated"
+      ],
+      "also_applies": [
+        "prone"
+      ],
+      "ends_on_damage": true,
+      "notes_ko": "넘어지고 웃느라 아무것도 못 한다. 피해를 받으면 풀린다.",
+      "source": "original"
+    },
+    {
+      "id": "gale_step",
+      "icon": "winding_up",
+      "name": {
+        "ko": "바람 걸음의 일격",
+        "en": "Gale Step"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "consume_on_trigger": true,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d8",
+            "damage_type": "force"
+          }
+        ]
+      },
+      "notes_ko": "다음 무기 명중에 역장 1d8.",
+      "source": "original"
+    },
+    {
+      "id": "mind_edge",
+      "icon": "vamp_blood_veil",
+      "name": {
+        "ko": "정신의 날",
+        "en": "Mind Edge"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "consume_on_trigger": true,
+      "melee_only": true,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d4",
+            "damage_type": "psychic"
+          }
+        ]
+      },
+      "notes_ko": "다음 근접 무기 명중에 정신 1d4.",
+      "source": "original"
+    },
+    {
+      "id": "absorbed_acid",
+      "icon": "dread_proliferating",
+      "name": {
+        "ko": "원소 흡수: 산",
+        "en": "Absorbed Acid"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "consume_on_trigger": true,
+      "melee_only": true,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "acid"
+          }
+        ]
+      },
+      "notes_ko": "흡수한 원소: 다음 근접 무기 명중에 산 1d6.",
+      "source": "original"
+    },
+    {
+      "id": "absorbed_cold",
+      "icon": "dread_proliferating",
+      "name": {
+        "ko": "원소 흡수: 냉기",
+        "en": "Absorbed Cold"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "consume_on_trigger": true,
+      "melee_only": true,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "cold"
+          }
+        ]
+      },
+      "notes_ko": "흡수한 원소: 다음 근접 무기 명중에 냉기 1d6.",
+      "source": "original"
+    },
+    {
+      "id": "absorbed_fire",
+      "icon": "dread_proliferating",
+      "name": {
+        "ko": "원소 흡수: 화염",
+        "en": "Absorbed Fire"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "consume_on_trigger": true,
+      "melee_only": true,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "fire"
+          }
+        ]
+      },
+      "notes_ko": "흡수한 원소: 다음 근접 무기 명중에 화염 1d6.",
+      "source": "original"
+    },
+    {
+      "id": "absorbed_lightning",
+      "icon": "dread_proliferating",
+      "name": {
+        "ko": "원소 흡수: 번개",
+        "en": "Absorbed Lightning"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "consume_on_trigger": true,
+      "melee_only": true,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "lightning"
+          }
+        ]
+      },
+      "notes_ko": "흡수한 원소: 다음 근접 무기 명중에 번개 1d6.",
+      "source": "original"
+    },
+    {
+      "id": "absorbed_thunder",
+      "icon": "dread_proliferating",
+      "name": {
+        "ko": "원소 흡수: 천둥",
+        "en": "Absorbed Thunder"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "consume_on_trigger": true,
+      "melee_only": true,
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "thunder"
+          }
+        ]
+      },
+      "notes_ko": "흡수한 원소: 다음 근접 무기 명중에 천둥 1d6.",
+      "source": "original"
+    },
+    {
+      "id": "clockwork_linked",
+      "icon": "golem_skeleton",
+      "name": {
+        "ko": "회로 접속",
+        "en": "Clockwork Link"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "advantage",
+          "roll": "attack",
+          "side": "self",
+          "value": "advantage"
+        },
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "lightning"
+          ]
+        }
+      ],
+      "condition_immunities": [
+        "poisoned",
+        "charmed",
+        "frightened"
+      ],
+      "notes_ko": "구조물처럼: 무기 명중 유리, 번개 저항, 중독·매혹·공포에 걸리지 않는다.",
+      "source": "original"
+    },
+    {
+      "id": "ember_guard",
+      "icon": "burn",
+      "name": {
+        "ko": "타오르는 방벽",
+        "en": "Ember Guard"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "ac",
+          "add": 1
+        }
+      ],
+      "notes_ko": "방패 뒤에 웅크림: AC +1, 근접 공격이 빗나간 적에게 화염이 튄다.",
+      "source": "original"
+    },
+    {
+      "id": "mirror_shell",
+      "icon": "shield_arm",
+      "name": {
+        "ko": "반사 껍질",
+        "en": "Reflective Shell"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "flags": {
+        "reflect_projectiles": true
+      },
+      "notes_ko": "나를 맞힌 원거리 공격을 쏜 이에게 되돌린다.",
+      "source": "original"
+    },
+    {
+      "id": "giant_form",
+      "icon": "troll_frenzy",
+      "name": {
+        "ko": "거인 모습",
+        "en": "Giant Form"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "advantage",
+          "roll": "save",
+          "side": "self",
+          "value": "advantage",
+          "ability": [
+            "str"
+          ]
+        },
+        {
+          "type": "advantage",
+          "roll": "ability_check",
+          "side": "self",
+          "value": "advantage",
+          "ability": [
+            "str"
+          ]
+        }
+      ],
+      "hooks": {
+        "on_weapon_hit": [
+          {
+            "type": "damage",
+            "dice": "1d6",
+            "damage_type": "weapon"
+          }
+        ]
+      },
+      "notes_ko": "무기 피해 +1d6, 근력 판정·내성 유리(BG3).",
+      "source": "original"
+    },
+    {
+      "id": "incense_aura",
+      "icon": "vitality_drain",
+      "name": {
+        "ko": "치유의 향",
+        "en": "Healing Incense"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "notes_ko": "2칸 안에서 턴을 시작하는 아군이 1d4 회복.",
+      "source": "original"
+    },
+    {
+      "id": "arcane_battery",
+      "icon": "ildium_overheat",
+      "name": {
+        "ko": "비전 축전지",
+        "en": "Arcane Battery"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "free_slot": {},
+      "notes_ko": "다음에 쓰는 주문 하나는 슬롯을 쓰지 않는다(BG3).",
+      "source": "original"
+    },
+    {
+      "id": "life_essence",
+      "icon": "soul_exhaustion",
+      "name": {
+        "ko": "생명 정수",
+        "en": "Life Essence"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "free_slot": {
+        "school": "necromancy"
+      },
+      "notes_ko": "다음에 쓰는 사령술 주문 하나는 슬롯을 쓰지 않는다(BG3).",
+      "source": "original"
+    },
+    {
+      "id": "favour_fire",
+      "icon": "burn",
+      "name": {
+        "ko": "원소의 은총: 불꽃",
+        "en": "Elemental Favour: Fire"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "fire"
+          ]
+        }
+      ],
+      "notes_ko": "그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다.",
+      "source": "original"
+    },
+    {
+      "id": "favour_cold",
+      "icon": "frost",
+      "name": {
+        "ko": "원소의 은총: 서리",
+        "en": "Elemental Favour: Frost"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "cold"
+          ]
+        }
+      ],
+      "notes_ko": "그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다.",
+      "source": "original"
+    },
+    {
+      "id": "favour_lightning",
+      "icon": "magnetized",
+      "name": {
+        "ko": "원소의 은총: 번개",
+        "en": "Elemental Favour: Lightning"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "lightning"
+          ]
+        }
+      ],
+      "notes_ko": "그 원소에 저항하고, 내가 주는 그 원소 피해가 숙련 보너스만큼 는다.",
+      "source": "original"
+    },
+    {
+      "id": "force_rounds",
+      "icon": "telegraphed",
+      "name": {
+        "ko": "비전 탄환",
+        "en": "Arcane Rounds"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "notes_ko": "이번 턴 이 쇠뇌의 명중마다 역장 1d4.",
+      "source": "original"
+    },
+    {
+      "id": "celestial_shot",
+      "icon": "miner_helmet_weak",
+      "name": {
+        "ko": "천상의 빛 화살",
+        "en": "Celestial Light"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "notes_ko": "이 활의 명중마다 광휘 1d4.",
+      "source": "original"
+    },
+    {
+      "id": "celestial_haste",
+      "icon": "haste",
+      "name": {
+        "ko": "천상의 가속",
+        "en": "Celestial Haste"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "speed_tiles",
+          "add": 6
+        },
+        {
+          "type": "modify",
+          "stat": "ac",
+          "add": 2
+        },
+        {
+          "type": "advantage",
+          "roll": "save",
+          "side": "self",
+          "value": "advantage",
+          "ability": [
+            "dex"
+          ]
+        }
+      ],
+      "notes_ko": "이동 +6칸, AC +2, 민첩 내성 유리, 턴마다 행동 하나 더. 끝나도 무기력해지지 않는다.",
+      "source": "original"
+    },
+    {
+      "id": "weapon_revealed",
+      "icon": "tear_sealed",
+      "name": {
+        "ko": "드러난 무기",
+        "en": "Weapon Revealed"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "notes_ko": "보이지 않는 무기의 궤적이 드러났다: 유리를 잃는다.",
+      "source": "original"
+    },
+    {
+      "id": "scarlet_1",
+      "icon": "vamp_blood_feast",
+      "name": {
+        "ko": "진홍의 보답 1",
+        "en": "Scarlet Remittance 1"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "attack_flat",
+          "add": 1
+        },
+        {
+          "type": "modify",
+          "stat": "spell_dc",
+          "add": 1
+        }
+      ],
+      "removes_on_apply": [
+        "scarlet_2",
+        "scarlet_3"
+      ],
+      "notes_ko": "적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +1(BG3 — 최대 3, 긴 휴식까지).",
+      "source": "original"
+    },
+    {
+      "id": "scarlet_2",
+      "icon": "vamp_blood_feast",
+      "name": {
+        "ko": "진홍의 보답 2",
+        "en": "Scarlet Remittance 2"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "attack_flat",
+          "add": 2
+        },
+        {
+          "type": "modify",
+          "stat": "spell_dc",
+          "add": 2
+        }
+      ],
+      "removes_on_apply": [
+        "scarlet_1",
+        "scarlet_3"
+      ],
+      "notes_ko": "적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +2(BG3 — 최대 3, 긴 휴식까지).",
+      "source": "original"
+    },
+    {
+      "id": "scarlet_3",
+      "icon": "vamp_blood_feast",
+      "name": {
+        "ko": "진홍의 보답 3",
+        "en": "Scarlet Remittance 3"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "attack_flat",
+          "add": 3
+        },
+        {
+          "type": "modify",
+          "stat": "spell_dc",
+          "add": 3
+        }
+      ],
+      "removes_on_apply": [
+        "scarlet_1",
+        "scarlet_2"
+      ],
+      "notes_ko": "적을 죽일 때마다: 명중·주문 DC·이 무기 피해 +3(BG3 — 최대 3, 긴 휴식까지).",
+      "source": "original"
+    },
+    {
+      "id": "boss_ward",
+      "icon": "covered",
+      "name": {
+        "ko": "수호막",
+        "en": "Warded by Servants"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "damage_resistance",
+          "damage_types": [
+            "acid",
+            "bludgeoning",
+            "cold",
+            "fire",
+            "force",
+            "lightning",
+            "necrotic",
+            "piercing",
+            "poison",
+            "psychic",
+            "radiant",
+            "slashing",
+            "thunder"
+          ]
+        }
+      ],
+      "notes_ko": "우두머리 단계(boss.gd): 불러낸 부하가 살아 있는 동안 모든 피해에 저항. 부하를 다 쓰러뜨리면 풀린다.",
+      "source": "original"
+    },
+    {
+      "id": "oathless",
+      "icon": "dread_rage",
+      "name": {
+        "ko": "물러설 곳 없음",
+        "en": "Nothing Left to Lose"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "speed_tiles",
+          "add": 2
+        },
+        {
+          "type": "modify",
+          "stat": "ac",
+          "add": -1
+        },
+        {
+          "type": "modify",
+          "stat": "attack_flat",
+          "add": 1
+        }
+      ],
+      "notes_ko": "우두머리 단계(boss.gd): 이동 +2칸·명중 +1, 대신 AC −1.",
+      "source": "original"
+    },
+    {
+      "id": "lamp_oiled",
+      "icon": "dread_rage",
+      "name": {
+        "ko": "어둠에 익은 눈",
+        "en": "Eyes for the Dark"
+      },
+      "category": "combat",
+      "stack": "keep_longest",
+      "modifiers": [
+        {
+          "type": "modify",
+          "stat": "speed_tiles",
+          "add": 2
+        }
+      ],
+      "notes_ko": "우두머리 단계(boss.gd): 이동 +2칸.",
+      "source": "original"
+    }
   ]
 }

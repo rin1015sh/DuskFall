@@ -14,7 +14,7 @@
   "xp_category": "boss",
   "proficiency_bonus": 4,
   "ac": 17,
-  "hp": 105,
+  "hp": 95,
   "speed_tiles": 6,
   "abilities": {
     "str": 12,
@@ -40,7 +40,13 @@
   "senses": {
     "darkvision_tiles": 12
   },
-  "legendary": {"count": 2, "actions": ["longbow", "shortsword"]},
+  "legendary": {
+    "count": 2,
+    "actions": [
+      "longbow",
+      "shortsword"
+    ]
+  },
   "traits": [
     {
       "id": "legendary_resistance",
@@ -148,5 +154,87 @@
   "source": "original",
   "ai": {
     "style": "skirmisher"
-  }
+  },
+  "phases": [
+    {
+      "at_hp": 0.5,
+      "name": {
+        "ko": "사이라 — 안개로 숨는다",
+        "en": "Sayra — into the mist"
+      },
+      "say": {
+        "ko": "가까이 오지 마. 활이 먼저 울어.",
+        "en": "Stay back. The bow sings first."
+      },
+      "cleanse": true,
+      "cover": {
+        "id": "fog",
+        "radius": 2,
+        "turns": 3
+      },
+      "blink": "far",
+      "conditions": [
+        {
+          "id": "invisible",
+          "turns": 1
+        }
+      ]
+    }
+  ],
+  "omens": [
+    {
+      "id": "falling_arrows",
+      "name": {
+        "ko": "하늘로 쏜 화살",
+        "en": "Arrows for the Sky"
+      },
+      "text": {
+        "ko": "올려다보지 마.",
+        "en": "Do not look up."
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "4d6",
+          "damage_type": "piercing"
+        }
+      ],
+      "radius": 1,
+      "count": 2,
+      "every": 3,
+      "from": 1
+    },
+    {
+      "id": "pinning_volley",
+      "name": {
+        "ko": "발을 묶는 화살비",
+        "en": "Pinning Volley"
+      },
+      "text": {
+        "ko": "발밑을 봐. 늦었겠지만.",
+        "en": "Look down. Too late, I think."
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "4d6",
+          "damage_type": "piercing"
+        }
+      ],
+      "radius": 1,
+      "count": 3,
+      "every": 3,
+      "phase": 1,
+      "conditions": [
+        {
+          "id": "hobbled",
+          "turns": 1
+        }
+      ]
+    }
+  ]
 }

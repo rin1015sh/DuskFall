@@ -27,6 +27,8 @@ static func on_event(fx: Node, ctx: Dictionary) -> void:
 			Sfx.play("door_open")
 		"drain":
 			_drain(scene.map_view, ctx["cells"])
+		"omen", "omen_land", "phase", "unward":
+			preload("res://scenes/battle/vfx_boss.gd").on_event(fx, scene, ctx)
 		"hole":
 			fx.shake(0.3)
 			if scene.map_view.art().has("void"):

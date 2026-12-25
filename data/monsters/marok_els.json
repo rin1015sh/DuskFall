@@ -5,7 +5,7 @@
     "ko": "마로크 엘스",
     "en": "Marok Els"
   },
-  "notes_ko": "자체 인물(황혼낙하 — 재망토 단장 마로크 엘스, 61세 인간 팔라딘). 바탕 SRD 기사(Knight) — 대검 + 광휘 1d8, CR 7 체급(HP 110·AC 18). 2막 야영지 대화 실패 시 보스. 시뮬(2026-12-18)로 공격 3회 → 2회.",
+  "notes_ko": "자체 인물(황혼낙하 — 재망토 단장 마로크 엘스, 61세 인간 팔라딘). 바탕 SRD 기사(Knight) — 대검 + 광휘 1d8, CR 7 체급(HP 98·AC 18). 2막 야영지 대화 실패 시 보스. 시뮬(2026-12-18)로 공격 3회 → 2회.",
   "size": "medium",
   "creature_type": "humanoid",
   "cr": 7,
@@ -14,7 +14,7 @@
   "xp_category": "miniboss",
   "proficiency_bonus": 3,
   "ac": 18,
-  "hp": 110,
+  "hp": 98,
   "speed_tiles": 6,
   "abilities": {
     "str": 18,
@@ -102,8 +102,22 @@
       "hair_style": "hair_swept",
       "beard": "beard_long",
       "eye_style": "eye_fierce",
-      "face_marks": [{"x": 0.45, "y": 0.25, "rows": ["R", "R", "R"], "color": "#8a4038"}],
-      "outfit_parts": ["great_pauldrons", "tabard"],
+      "face_marks": [
+        {
+          "x": 0.45,
+          "y": 0.25,
+          "rows": [
+            "R",
+            "R",
+            "R"
+          ],
+          "color": "#8a4038"
+        }
+      ],
+      "outfit_parts": [
+        "great_pauldrons",
+        "tabard"
+      ],
       "accent": "#6a6460",
       "accent2": "#8a8c92",
       "body_type": "body_m"
@@ -122,5 +136,80 @@
   },
   "condition_immunities": [
     "frightened"
+  ],
+  "phases": [
+    {
+      "at_hp": 0.5,
+      "name": {
+        "ko": "마로크 — 재망토를 부른다",
+        "en": "Marok — to me, Ashcloaks"
+      },
+      "say": {
+        "ko": "재망토! 내 뒤로 서라. 아직 안 끝났다.",
+        "en": "Ashcloaks! Behind me. We are not done."
+      },
+      "cleanse": true,
+      "minions": [
+        {
+          "monster": "ashcloak_knight",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "omens": [
+    {
+      "id": "commanders_charge",
+      "name": {
+        "ko": "단장의 돌진",
+        "en": "The Commander's Charge"
+      },
+      "text": {
+        "ko": "비켜라. 두 번 말하지 않는다.",
+        "en": "Out of my way. I will not say it twice."
+      },
+      "shape": "leap",
+      "save": "str",
+      "dc": 15,
+      "damage": [
+        {
+          "dice": "3d8",
+          "damage_type": "radiant"
+        }
+      ],
+      "radius": 1,
+      "every": 3,
+      "from": 2,
+      "conditions": [
+        {
+          "id": "prone",
+          "turns": 0
+        }
+      ]
+    },
+    {
+      "id": "ash_volley",
+      "name": {
+        "ko": "재빛 일제 사격",
+        "en": "Ashen Volley"
+      },
+      "text": {
+        "ko": "쏴라!",
+        "en": "Loose!"
+      },
+      "shape": "foes",
+      "save": "dex",
+      "dc": 15,
+      "damage": [
+        {
+          "dice": "3d8",
+          "damage_type": "piercing"
+        }
+      ],
+      "radius": 1,
+      "count": 2,
+      "every": 3,
+      "phase": 1
+    }
   ]
 }

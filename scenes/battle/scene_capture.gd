@@ -45,7 +45,9 @@ func _capture_do() -> void:
 		Dice.force(vals)
 	var before: int = Dice.roll_log.size()
 	var cell := Vector2i(int(xy[0]), int(xy[1]))
-	if spec[0].begins_with("monster:"):  # 몬스터 행동(숨결 등 — --monster로 놓은 몬스터, --do_by=goblin_a): monster:<행동 id>@대상 칸
+	if spec[0].begins_with("omen:"):  # 우두머리의 예고 공격(boss.gd): --do=omen:<몬스터 id>@0,0 — 차례가 될 때까지 턴을 연다. id 뒤에 !를 붙이면 떨어지는 것까지
+		_capture_omen(spec[0].trim_prefix("omen:"))
+	elif spec[0].begins_with("monster:"):  # 몬스터 행동(숨결 등 — --monster로 놓은 몬스터, --do_by=goblin_a): monster:<행동 id>@대상 칸
 		var res: Dictionary = Combat.monster_action(s.world, s.selected, spec[0].trim_prefix("monster:"), s.world["grid"].creature_at(cell))
 		print("몬스터 행동: ", res.get("reason", "ok") if not res.get("ok", false) else "ok")
 	elif spec[0].begins_with("act:"):  # 행동 키(아이템 — act:throw_item:<id>·act:drink:<id>, --give로 쥐여 줌)
@@ -60,6 +62,19 @@ func _capture_do() -> void:
 		s.act_ui._execute(cell)
 	for r: Dictionary in Dice.roll_log.slice(before):
 		print("판정: ", str(r.get("text", r)))
+
+
+func _capture_omen(id: String) -> void:
+	const Boss := preload("res://scripts/rules/boss.gd")
+	for m: Node in s.world["grid"].creatures():
+		if str(m.get_meta("monster", {}).get("id", "")) == id.trim_suffix("!"):
+			for i in 6:
+				Boss.turn_start(s.world, m)
+				if not Boss.omen_cells(s.world).is_empty():
+					break
+			if id.ends_with("!"):
+				Boss.turn_start(s.world, m)
+			print("예고: ", Boss.omen_cells(s.world).keys())
 
 
 func _capture_actor() -> void:

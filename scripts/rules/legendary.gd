@@ -1,7 +1,7 @@
 extends RefCounted
 ## 전설적 행동(2026-12-24 — SRD 5.2.1 Legendary Actions를 BG3 명예 모드처럼 우두머리에게): 다른 이의 턴이 끝난 직후 우두머리가 한 수 더 둔다.
 ##   왜: 혼자인 우두머리는 네 사람의 턴 사이에 한 번만 움직여 두어 라운드 만에 잡혔다(사람 모형 승률 100%, 남은 HP 80~100%).
-##   몬스터 데이터 "legendary": {"count": 라운드마다 최대, "actions": [행동 id — 앞에서부터 쓸 수 있는 것]}. 실제 횟수 = min(count, 난이도 legendary).
+##   몬스터 데이터 "legendary": {"count": 라운드마다 최대, "actions": [행동 id — 앞에서부터 쓸 수 있는 것], "move": 닿는 적이 없으면 속도 절반만큼 다가선다}. 실제 횟수 = min(count, 난이도 legendary).
 ##   한 턴에 한 번, 행동·반응을 쓰지 않는다. 행동 불능이면 못 쓴다. 재충전 행동은 쓰지 않는다(본 턴의 몫).
 
 const Difficulty := preload("res://scripts/rules/difficulty.gd")
@@ -54,4 +54,13 @@ static func _act(world: Dictionary, m: Node) -> Dictionary:
 			if r.get("ok", false):
 				CombatMonster._monster_on_hit(world, m, t, a, r)
 				return r
+	if m.get_meta("monster")["legendary"].get("move", false) and m.speed() > 0:
+		# 닿는 적이 없으면 절반만큼 움직인다(BG3 명예 모드 우두머리 — 멀리서 쏘기만 하는 싸움을 막는다)
+		var had := int(m.turn.get("movement", 0))
+		m.turn["movement"] = maxi(1, m.speed() / 2)
+		var moved: bool = load("res://scripts/ai/simple_ai.gd")._approach(world, m, foe)
+		m.turn["movement"] = had
+		if moved:
+			Dice.log_text("%s — 전설적 행동(다가선다)" % m.label())
+			return {"ok": true, "moved": true}
 	return {}

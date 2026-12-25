@@ -528,11 +528,16 @@ func _corner_blocks(c: Vector2i) -> bool:
 ## 들어가는 칸의 이동 비용. 어려운 지형 2배, 오르기는 높이 1단계마다 +1칸(3단계).
 ## mover가 질주한 턴에 능력 태그 dash_ignores_difficult(날랜 발)면 어려운 지형을 1배로.
 func step_cost(from: Vector2i, to: Vector2i, mover: Node = null) -> int:
-	return _step_cost(from, to, _ignores_difficult(mover))
+	return _step_cost(from, to, _ignores_difficult(mover) or _vine_walk(to, mover))
 
 
 func _ignores_difficult(mover: Node) -> bool:
 	return mover != null and ((mover.has_cap("dash_ignores_difficult") and mover.turn.get("dashed", false)) or mover.has_cap("ignore_difficult_terrain"))
+
+
+## 덩굴 표면만은 걸림 없이(능력 태그 vine_walker)
+func _vine_walk(to: Vector2i, mover: Node) -> bool:
+	return mover != null and surface_id(to) in ["vines", "overgrowth"] and mover.has_cap("vine_walker")
 
 
 func _step_cost(from: Vector2i, to: Vector2i, easy: bool) -> int:

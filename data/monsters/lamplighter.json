@@ -13,7 +13,7 @@
   "xp_category": "boss",
   "proficiency_bonus": 4,
   "ac": 16,
-  "hp": 150,
+  "hp": 138,
   "speed_tiles": 6,
   "abilities": {
     "str": 18,
@@ -31,7 +31,12 @@
     "wis": 7,
     "cha": 3
   },
-  "legendary": {"count": 2, "actions": ["lamp_pole"]},
+  "legendary": {
+    "count": 2,
+    "actions": [
+      "lamp_pole"
+    ]
+  },
   "traits": [
     {
       "id": "legendary_resistance",
@@ -155,5 +160,81 @@
   "ai": {
     "style": "melee"
   },
-  "notes_ko": "자체 몬스터(황혼낙하 3막 — 궁의 등 서른일곱 개를 켜던 점등관). 바탕 종 지기(CR 5)를 HP 150·AC 16·두 번 공격 +8·사거리 2칸·등불 터뜨리기(반지름 3칸 8d6 광휘, 재충전 5-6)로 키움 — 9~10레벨 4인 보스(사용자 확인 2026-12-24). 각본의 '사람을 등불로 굳히기'는 뺌."
+  "notes_ko": "자체 몬스터(황혼낙하 3막 — 궁의 등 서른일곱 개를 켜던 점등관). 바탕 종 지기(CR 5)를 HP 138·AC 16·두 번 공격 +8·사거리 2칸·등불 터뜨리기(반지름 3칸 8d6 광휘, 재충전 5-6)로 키움 — 9~10레벨 4인 보스(사용자 확인 2026-12-24). 각본의 '사람을 등불로 굳히기'는 뺌.",
+  "phases": [
+    {
+      "at_hp": 0.55,
+      "name": {
+        "ko": "카일렌 — 서른일곱 번째 등",
+        "en": "Kailen — the thirty-seventh lamp"
+      },
+      "say": {
+        "ko": "하나만 더 켜면 다 켜집니다. 여러분이 그 하나예요.",
+        "en": "One more and they are all lit. You are the one."
+      },
+      "cleanse": true,
+      "cover": {
+        "id": "fire",
+        "radius": 1,
+        "turns": 2
+      }
+    }
+  ],
+  "omens": [
+    {
+      "id": "light_the_row",
+      "name": {
+        "ko": "한 줄 켜기",
+        "en": "Light the Row"
+      },
+      "text": {
+        "ko": "이 줄부터 켜겠습니다.",
+        "en": "I will start with this row."
+      },
+      "shape": "line",
+      "save": "dex",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "5d6",
+          "damage_type": "fire"
+        }
+      ],
+      "length": 10,
+      "radius": 1,
+      "count": 1,
+      "every": 3,
+      "from": 2
+    },
+    {
+      "id": "all_the_lamps",
+      "name": {
+        "ko": "모두 켜기",
+        "en": "All the Lamps"
+      },
+      "text": {
+        "ko": "눈부시면 말씀하세요.",
+        "en": "Do tell me if it is too bright."
+      },
+      "shape": "foes",
+      "save": "con",
+      "dc": 16,
+      "damage": [
+        {
+          "dice": "4d8",
+          "damage_type": "radiant"
+        }
+      ],
+      "radius": 1,
+      "count": 4,
+      "every": 3,
+      "phase": 1,
+      "conditions": [
+        {
+          "id": "blinded",
+          "turns": 1
+        }
+      ]
+    }
+  ]
 }

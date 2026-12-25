@@ -58,6 +58,8 @@ static func _monster_save_action(world: Dictionary, m: Node, a: Dictionary, targ
 	var grid: Node = world["grid"]
 	var rng: Variant = a.get("range_tiles", 1)
 	var reach: int = int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0])
+	if reach <= 0 and a.has("area"):
+		reach = self_reach(a)
 	if target == null or grid.distance_between(m, target) > reach or not grid.can_see(m, target):
 		return Combat._fail("대상이 사거리 밖")
 	if a.has("area"):
@@ -70,6 +72,16 @@ static func _monster_save_action(world: Dictionary, m: Node, a: Dictionary, targ
 		for e: Dictionary in a.get("fail", []):
 			_monster_effect(world, m, target, e)
 	return {"ok": true, "save": s}
+
+
+## 사거리 0인 범위 행동(별 터짐·쏟아지는 모래): 자기 몸에서 나온다 — 닿는 거리는 범위의 크기(2026-12-25 — 전에는 적이 사거리 0 안에 있을 수 없어 한 번도 안 썼다)
+static func from_self(a: Dictionary) -> bool:
+	var rng: Variant = a.get("range_tiles", 1)
+	return a.has("area") and (int(rng) if typeof(rng) != TYPE_ARRAY else int(rng[0])) <= 0
+
+
+static func self_reach(a: Dictionary) -> int:
+	return int(a["area"].get("length_tiles", a["area"].get("radius_tiles", 1)))
 
 
 static func _monster_area_save(world: Dictionary, m: Node, a: Dictionary, target: Node) -> Dictionary:
@@ -86,7 +98,7 @@ static func _monster_area_save(world: Dictionary, m: Node, a: Dictionary, target
 		"line":
 			cov = Area.cov_line(grid, origin, aim, int(ar["length_tiles"]), 0.5 * int(ar.get("width_tiles", 1)))
 		_:
-			cov = Area.cov_circle(grid, grid.cell_of(target), int(ar.get("radius_tiles", 1)))
+			cov = Area.cov_circle(grid, origin if from_self(a) else grid.cell_of(target), int(ar.get("radius_tiles", 1)))
 	var cells: Array[Vector2i] = []
 	var own_cells: Array[Vector2i] = grid.occupied_cells(m)
 	for c: Vector2i in cov:

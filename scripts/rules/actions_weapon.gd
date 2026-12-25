@@ -125,12 +125,14 @@ static func _weapon_action(world: Dictionary, c: Node, key: String, t: Node) -> 
 ## 기법(배틀 마스터)·비전 사격(아케인 아처): 배운 것만, 자원(우월 주사위·비전 화살)을 쓴다. kind별 장치.
 static func _special_attack(world: Dictionary, c: Node, key: String, wa: Dictionary, wid: String, t: Node) -> Dictionary:
 	var grid: Node = world["grid"]
-	var res_id := str(wa.get("resource", ""))
+	var res_id := str(wa.get("resource", key if str(wa["group"]) == "gear" and not wa.get("unlimited", false) else ""))
 	if res_id != "" and c.resource(res_id) <= 0:
 		return {"ok": false, "reason": "남은 횟수가 없다"}
 	var kind := str(wa.get("kind", ""))
 	var die := Actions.special_die(c, res_id)
 	var name := str(wa["name"]["ko"])
+	if kind == "gear":
+		return load("res://scripts/rules/gear_actions.gd").use(world, c, key, wa, t)
 	match kind:
 		"self_buff":
 			c.spend_resource(res_id)
@@ -179,6 +181,7 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 		return {"ok": false, "reason": "보너스 행동이 없다"}
 	if str(wa.get("also_costs", "")) != "":
 		Combat.spend(c, str(wa["also_costs"]))
+	load("res://scripts/rules/gear_actions.gd").mark(c, wa)
 	var out := {"ok": true}
 	if kind == "command":
 		c.spend_resource(res_id)
@@ -199,7 +202,7 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 		# 내성만(지저분한 수법 '조롱'): 사거리 안 대상 내성 실패 → 피해 + 상태
 		if grid.distance_between(c, t) > int(wa.get("range_tiles", 12)):
 			return {"ok": false, "reason": "너무 멀다"}
-		var svo := Resolver.saving_throw(t, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c})
+		var svo := Resolver.saving_throw(t, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c, "weapon_action": true})
 		if not svo["success"]:
 			Resolver.apply_damage(t, [{"amount": Dice.roll(Actions._scaled_dice(c, wa), name)["total"], "damage_type": str(wa["damage_type"])}], {"attacker": c})
 			if not t.dead and wa.has("condition"):
@@ -241,7 +244,7 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 				if o.dead or o == c or not c.is_hostile_to(o) or grid.distance_between(c, o) > Combat.reach_of(c) or (o != t and out.has("_t_" + str(o.get_instance_id()))):
 					continue
 				var v: Vector2i = grid.cell_of(o) - me
-				if (o == t or v.x * dir.x + v.y * dir.y > 0) and not out.has("_t_" + str(o.get_instance_id())):
+				if (o == t or wa.get("around", false) or v.x * dir.x + v.y * dir.y > 0) and not out.has("_t_" + str(o.get_instance_id())):
 					out["_t_" + str(o.get_instance_id())] = true
 					var rr := Combat._do_attack(world, c, o, atk.duplicate(true))
 					any_hit = any_hit or rr.get("hit", false)
@@ -264,7 +267,7 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 					hit_list.append(o)
 			out["line"] = []
 			for o: Node in hit_list:
-				var sv := Resolver.saving_throw(o, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c})
+				var sv := Resolver.saving_throw(o, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c, "weapon_action": true})
 				var dmg: int = Dice.roll(atk["damage"][0]["dice"], name)["total"]
 				var parts := [{"amount": dmg, "damage_type": atk["damage"][0]["damage_type"]}]
 				if not sv["success"]:
@@ -290,9 +293,11 @@ static func _special_attack(world: Dictionary, c: Node, key: String, wa: Diction
 				if int(wa.get("push_tiles", 0)) > 0:
 					var pushed := true
 					if wa.has("save"):
-						pushed = not Resolver.saving_throw(t, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c})["success"]
+						pushed = not Resolver.saving_throw(t, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c, "weapon_action": true})["success"]
 					if pushed:
 						out["push"] = Combat._push_up_to(world, c, t, int(wa["push_tiles"]))  # 내성 없는 밀기(기동적 기만 공격)
+				if wa.has("on_hit_do"):
+					load("res://scripts/rules/item_fx.gd").run(c, wa["on_hit_do"], {"foe": t, "atk": atk}, "foe", wid)  # 장비 고유 무기 동작
 				if wa.has("self_condition"):
 					c.apply_condition(str(wa["self_condition"]), int(wa.get("self_turns", 1)), c)  # 방어적 기만 공격: AC +4
 				if wa.has("ally_condition"):
@@ -322,7 +327,7 @@ static func _wa_condition(c: Node, key: String, t: Node, res: Dictionary) -> voi
 	if not wa.has("save"):
 		t.apply_condition(str(wa["condition"]), int(wa.get("turns", 1)), c)  # 내성 없는 상태(주의 돌리기)
 		return
-	var sv := Resolver.saving_throw(t, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c})
+	var sv := Resolver.saving_throw(t, str(wa["save"]), Actions.weapon_action_dc(c, key), {"source": c, "weapon_action": true})
 	res["wa_save"] = sv
 	if not sv["success"]:
 		var turns := int(wa.get("turns", 1))

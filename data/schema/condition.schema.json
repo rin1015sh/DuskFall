@@ -178,7 +178,9 @@
                 "attack_roll",
                 "saving_throw",
                 "weapon_attack",
-                "weapon_attack_and_damage"
+                "weapon_attack_and_damage",
+                "attack_flat",
+                "spell_attack"
               ]
             },
             "add": {
@@ -199,6 +201,10 @@
             "floor": {
               "$comment": "stat ac: AC가 이보다 낮으면 이 값(나무껍질 피부)",
               "type": "integer"
+            },
+            "per_turn_left": {
+              "$comment": "add × 남은 턴(BG3 비전 예리함·추진력)",
+              "type": "boolean"
             },
             "multiply": {
               "$comment": "곱하기(무게 초과 이동·도약 — 더하기 뒤에 곱하고 내림)",
@@ -392,7 +398,8 @@
         },
         "stack": {
           "enum": [
-            "keep_longest"
+            "keep_longest",
+            "add_turns"
           ]
         },
         "default_duration_turns": {
@@ -528,6 +535,14 @@
             "ends_concentration": {
               "type": "boolean"
             },
+            "silenced": {
+              "$comment": "음성 구성 요소 주문을 못 쓴다",
+              "type": "boolean"
+            },
+            "reflect_projectiles": {
+              "$comment": "맞은 원거리 공격을 쏜 이에게 되돌린다",
+              "type": "boolean"
+            },
             "ends_own_turn": {
               "type": "boolean"
             },
@@ -620,6 +635,51 @@
         "no_healing": {
           "type": "boolean",
           "description": "HP를 회복할 수 없다(BG3 뼈 시림)"
+        },
+        "max_turns": {
+          "$comment": "stack add_turns의 턴 상한",
+          "type": "integer"
+        },
+        "drain_on_attack": {
+          "$comment": "공격할 때마다 줄어드는 턴",
+          "type": "integer"
+        },
+        "drain_on_damage": {
+          "$comment": "피해를 받을 때마다 줄어드는 턴",
+          "type": "integer"
+        },
+        "reduce_per_turn": {
+          "$comment": "받는 베기·관통·타격 피해가 남은 턴 × 이만큼 준다(역장 전도)",
+          "type": "integer"
+        },
+        "burst": {
+          "$comment": "at턴 이상 쌓이면 on(hit·weapon_hit·melee_hit_taken)에 모두 풀려 피해(item_traits._stack_rules)",
+          "type": "object",
+          "required": ["at", "on", "damage_type"],
+          "additionalProperties": false,
+          "properties": {"at": {"type": "integer"}, "on": {"enum": ["hit", "weapon_hit", "melee_hit_taken"]}, "dice": {"type": "string"}, "per_turn_damage": {"type": "integer"}, "damage_type": {"$ref": "#/$defs/damage_type"}, "tiles": {"type": "integer"}}
+        },
+        "step_damage": {
+          "$comment": "한 칸 움직일 때마다 받는 피해(파열 — move_damage는 움직임 한 번에)",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"amount": {"type": "integer"}, "damage_type": {"$ref": "#/$defs/damage_type"}}
+        },
+        "shade_damage": {
+          "$comment": "가려진 칸에 들어가거나 거기서 턴을 시작하면 받는 피해(턴당 1회)",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"dice": {"type": "string"}, "damage_type": {"$ref": "#/$defs/damage_type"}}
+        },
+        "free_slot": {
+          "$comment": "다음 주문 하나를 슬롯 없이 쓴다(school이 있으면 그 학파만)",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"school": {"type": "string"}}
+        },
+        "ended_by": {
+          "$comment": "이 상태들 가운데 하나에 걸리면 끝난다(추진력 — 넘어짐·속박)",
+          "$ref": "#/$defs/id_list"
         },
         "ends_on_heal": {
           "type": "boolean",

@@ -268,9 +268,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	var mins := Equipment.ability_mins(slots)
 	for a: String in mins:
 		ab[a] = maxi(int(ab[a]), int(mins[a]))
-	var plus := Equipment.ability_bonus(slots)
-	for a: String in plus:
-		ab[a] = mini(int(ab[a]) + int(plus[a]), 30)  # 장비 능력치 +N(BG3)
+	Equipment.add_ability_bonus(slots, ab, str(spec.get("species", "")))  # 장비 능력치 +N(BG3)
 	c.abilities = ab
 	# 크기·속도·감각
 	c.size = spec.get("size", sp.get("size", "medium"))
@@ -459,6 +457,8 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			c.darkvision_tiles = int(gr["darkvision_tiles"])  # 악마의 시야
 			if not c.senses.has("darkvision"):
 				c.senses.append("darkvision")
+		if gr.has("darkvision_upgrade") and c.darkvision_tiles > int(gr.get("darkvision_tiles", 0)):
+			c.darkvision_tiles = maxi(c.darkvision_tiles, int(gr["darkvision_upgrade"]))  # 이미 어둠을 보는 이는 더 멀리(뿔 투구)
 		c.caps.append_array(gr.get("caps", []))
 		c.save_advantage_vs.append_array(gr.get("save_advantage_vs", []))  # 장비·기능: 이 상태를 거는 효과의 내성 유리
 		for r: String in gr.get("resistances", []):
@@ -652,6 +652,10 @@ static func apply(c: Node, spec: Dictionary) -> void:
 				c.spells.append(str(g["id"]))
 			var n := int(g.get("uses", 1))
 			c.resources["innate_" + str(g["id"])] = {"current": n, "max": n, "recharge": str(g.get("recharge", "long"))}
+			for k: String in ["level", "when"]:
+				if g.has(k):
+					c.resources["innate_" + str(g["id"])][k] = g[k]  # 올려 쓰기 레벨·쓸 수 있는 조건(item_traits.holds)
+	Equipment.ItemTraits.add_resources(c, slots)
 	# 반응
 	c.known_reactions = ["opportunity_attack"]
 	for sid: String in c.spells:
@@ -662,6 +666,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 			c.known_reactions.append(fid)  # 반응 기능(기묘한 회피 등)
 	if c.has_cap("riposte"):
 		c.known_reactions.append("riposte")  # 반격(기법 — 무기 액션 능력 태그): 반응 설정·기록을 따른다(2026-12-05)
+	c.known_reactions.append_array(Equipment.ItemTraits.reactions(c))
 	if c.has_cap("cosmic_omen"):
 		c.set_meta("omen", "weal" if Dice.die(20) % 2 == 0 else "woe")  # 우주의 징조: 긴 휴식마다 짝수 행운·홀수 불운
 	if c.has_cap("portent") and c.resources.has("portent_dice"):
@@ -695,7 +700,7 @@ static func reapply(c: Node, spec: Dictionary) -> void:
 			keep[k] = c.get_meta(k)
 	var spent: Dictionary = c.get_meta("spent_innate", {}).duplicate()  # 벗은 장비가 주던 주문 횟수: 다시 껴도 쓴 만큼은 그대로
 	for id: String in used:
-		if id.begins_with("innate_") and int(used[id]) > 0:
+		if (id.begins_with("innate_") or id.begins_with("gear_") or id.begins_with("wa_g_")) and int(used[id]) > 0:
 			spent[id] = [int(used[id]), str(c.resources[id].get("recharge", "long"))]
 	var rng := Dice.get_state()
 	apply(c, spec)
@@ -765,7 +770,7 @@ static func armor_class(c: Node, armor_id: String, shield: bool, training: Array
 	ac += extra
 	if armor_id != "":
 		var a := RulesDB.get_entry("armor", armor_id)
-		var cap: Variant = a.get("dex_cap")
+		var cap: Variant = a.get("dex_cap") if not c.has_cap("full_dex_armor") else null  # 이국적 재질(BG3): 민첩을 모두
 		# 중갑(상한 0)은 민첩을 더하지도 빼지도 않는다(SRD Heavy Armor)
 		if cap != null and str(a.get("category", "")) == "medium" and c.has_cap("medium_armor_master"):
 			cap = 3  # 평갑의 달인: 민첩 +3까지

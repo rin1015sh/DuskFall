@@ -270,7 +270,7 @@
                 "type": "object",
                 "required": ["id"],
                 "additionalProperties": false,
-                "properties": {"id": {"type": "string"}, "recharge": {"enum": ["short", "long"]}, "uses": {"type": "integer"}}
+                "properties": {"id": {"type": "string"}, "recharge": {"enum": ["short", "long"]}, "uses": {"type": "integer"}, "level": {"$comment": "올려 쓰는 레벨", "type": "integer"}, "when": {"$comment": "쓸 수 있는 조건(상태시험)", "type": "array", "items": {"type": "string"}}}
               }
             },
             "on_hit": {
@@ -287,6 +287,23 @@
               "$comment": "기술 판정 +N(BG3 장비)",
               "type": "object"
             },
+            "strikes": {"$comment": "조건부 명중·치명타 눈 [{if, attack, crit, advantage}]", "type": "array", "items": {"type": "object"}},
+            "procs": {"$comment": "사건 발동 [{on, if, per, chance, react, to, do}]", "type": "array", "items": {"type": "object"}},
+            "reduce": {"$comment": "받는 피해 줄이기 [{types, amount, when}]", "type": "array", "items": {"type": "object"}},
+            "damage_bonus": {"$comment": "내가 주는 피해 더하기 [{types, amount, cantrip, when}]", "type": "array", "items": {"type": "object"}},
+            "impose": {"$comment": "내가 강요하는 내성에 불리 [조건]", "type": "array", "items": {"type": "object"}},
+            "gear_aura": {"$comment": "둘레 오라 {tiles, foes|allies{types, resist|vulnerable}}", "type": "object"},
+            "weapon": {"$comment": "무기 성질 {finesse, thrown, spell_ability, damage_type, add_mod, double_mod, reroll_low, ignore_resistance, returns, object_crit, object_damage}", "type": "object"},
+            "resource_bonus": {"$comment": "자원 최대치 +n", "type": "object"},
+            "ability_cap": {"$comment": "ability_bonus의 상한 {능력: 값}", "type": "object"},
+            "species_ability_bonus": {"$comment": "그 종족에게만 {종족: {능력: n}}", "type": "object"},
+            "while": {"$comment": "조건이 맞는 동안의 능력 태그·면역 {when, caps, condition_immunities}", "type": "object"},
+            "spell_rider": {"$comment": "내가 건 주문이 닿은 동료의 명중 {spell, strike}", "type": "object"},
+            "light": {"type": "object", "additionalProperties": false, "properties": {"bright": {"type": "integer"}, "dim": {"type": "integer"}}},
+            "actions": {"$comment": "장비가 주는 행동(weapon_actions.json group gear)", "type": "array", "items": {"type": "string"}},
+            "parts": {"$comment": "조건이 따로 붙는 묶음 [{requires, …같은 키}]", "type": "array", "items": {"type": "object"}},
+            "requires_training": {"$comment": "투구: 이 갑옷 숙련이 없으면 숙련 없는 갑옷과 같다", "enum": ["light", "medium", "heavy"]},
+            "text": {"$comment": "조건부 효과의 설명 줄(화면 — item_effect_text.gd)", "type": "array", "items": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}},
             "once_per_turn": {
               "type": "boolean"
             },
