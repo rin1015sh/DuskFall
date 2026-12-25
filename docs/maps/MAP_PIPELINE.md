@@ -42,6 +42,7 @@
 | `stories` | `[{"scene": "family_fled", "at": [x,y], "flip": true, "when": ["!saved"]}]` | 사건 하나 = 묶음 하나(map_stories.gd SCENES). 걷는 땅에 둔다(tests/test_map_stories.gd) |
 | `meadow`·`ground_vary` | `false` | 들풀 무리·넓은 바닥 얼룩 끄기 |
 | `crags` | `false` 또는 숫자 | 바위 봉우리 끄기·밀도 배율 |
+| 있는 맵의 두 번째 상태 | `python3 tools/story/vartan_swallowed.py`를 본보기로 — 원본 JSON을 읽어 사람·빛·물건·글만 갈아 끼운다 |
 
 ## 3. 점검 (만들 때마다)
 
@@ -140,3 +141,4 @@
 | starwreck | 62×48 + 배 도면·굴 | 도형 층 + 도면 | 2막 별배 무덤(월드 확장) — 추락 고랑·분화구·떠 있는 파편 다리·배 세 층·뱃머리, → amber_fields. 생성기 tools/maps/starwreck.py |
 | lent_market | 170×84 | 도형 층 + 도면 | 2막 하루장터(월드 확장) — 장마당·골목·지붕길·모래 투기장·회관(층·금고)·체질장, → amber_fields. 생성기 tools/maps/lent_market.py |
 | lightless_gaol | 140×50 | 도형 층 + 도면 | 3막 빛 없는 옥(월드 확장) — 우물 들머리·앞마당·옥 두 층·물 감옥·배수로, → calledan(우물·배수로). 생성기 tools/maps/lightless_gaol.py |
+| vartan_swallowed | 160×140 + 도면 | 도형 층 + 도면 | 2막 끝 먹힌 바르탄 — vartan_march의 지형·집 그대로, 사람·빛·물건만 바꿈(직접 고치지 않는다). 생성기 tools/story/vartan_swallowed.py(1막 지도를 고치면 다시 돌리고 bake_terrain), → amber_fields(다섯째 종 뒤) |

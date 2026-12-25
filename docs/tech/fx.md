@@ -50,6 +50,9 @@
 
 - 오토로드: `RulesDB`(JSON 로드·스키마 검사), `Dice`(시드 난수·굴림 로그), `EventBus`(훅 시그널), `Sfx`(효과음 — 표현 계층 scenes/audio/sfx.gd, 표 data/rules/audio.json:
   키 → 파일·사건 → 키, 같은 키 0.06초 안 한 번·높이 ±5%, 버스 SFX·UI·Steps·Ambience. 연출 박자는 vfx._later로, 모든 버튼 딸깍(meta sfx로 바꿈·"" = 끔), 맵 art.ambience, 확인 `--sfx_log`).
+- **음악**(2026-12-25 — `Sfx.music`, scenes/audio/music.gd): 틀만 있고 곡은 아직 없다(없으면 조용하다). audio.json `music.cues`에 자리(menu·explore·camp·stealth·battle·boss·border·calledan·ending)마다 파일 하나를 적고 `assets/music/`에 넣으면 된다.
+  고르는 차례 우두머리 > 전투 > 캠프 > 은신 > 탐험, 맵 `art.music {자리: 다른 자리}`로 바꾼다. 교차 재생 0.8초(전투)·2초, 종이 울리면 1초 멈춘다. 크기는 설정의 음악 막대.
+- 화면 흔들림은 설정값(`GameSettings.shake`)을 곱한다 — 새 흔들림도 `vfx.shake()`로만.
 
 
 ## 시전 준비·원소별 탄·타격 (2026-12-23, scenes/battle/vfx_cast.gd)

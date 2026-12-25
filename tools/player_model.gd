@@ -209,11 +209,31 @@ static func _best_move(world: Dictionary, c: Node) -> bool:
 			if best["set"] == "melee":
 				AI._use_when(world, c, "before_attack", foe)
 			AI.decide_toggles(world, c, foe)
+			if best["set"] == "melee" and _smite(world, c, foe):
+				return true
 			if AI.try_weapon_action(world, c, foe):
 				return true
 			return Combat.attack(world, c, foe).get("ok", false)
 	var near := AI._nearest_foe(world, c)
 	return near != null and AI._approach(world, c, near)
+
+
+## 강타 주문(script smite_attack — 근접 공격 하나를 대신한다): 곧 쓰러질 적에게는 아끼고, 튼튼한 적에게는 높은 슬롯부터(2026-12-25)
+static func _smite(world: Dictionary, c: Node, foe: Node) -> bool:
+	if foe.hp <= 8:
+		return false
+	var known: Array = Array(c.spells).filter(func(id: String) -> bool: return str(RulesDB.get_entry("spell", id).get("script", "")) == "smite_attack")
+	known.sort_custom(func(a: String, b: String) -> bool: return a == "divine_smite" and b != a)  # 집중이 없는 것부터
+	for sid: String in known:
+		var sp := RulesDB.get_entry("spell", sid)
+		if (bool(sp.get("concentration", false)) and not c.concentration.is_empty()):
+			continue
+		for lv: int in range(5, int(sp["level"]) - 1, -1):
+			var opts := {"slot": lv}
+			if (lv > int(sp["level"]) and foe.hp < 9 * lv) or Spellcasting.can_cast(world, c, sid, world["grid"].cell_of(foe), opts) != "":
+				continue
+			return Spellcasting.cast(world, c, sid, world["grid"].cell_of(foe), opts).get("ok", false)
+	return false
 
 
 static func _ranged_fallback(world: Dictionary, c: Node) -> bool:

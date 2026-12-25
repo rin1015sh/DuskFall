@@ -99,8 +99,8 @@ for i in (0, 1):
     s = [x for x in gmap("house_of_evening")["spawns"] if x["id"] == "cloister_warden_%d" % i][0]
     spawn("house_of_evening", {"id": "praying_warden_%d" % i, "cell": [78 + 5 * i, 70], "monster": "priest", "team": "neutral", "faction": "house", "facing": [0, -1], "name": s["name"], "when": ["house_wardens_away"]})
 
-spawn_set("house_of_evening", "pilgrim_3", {"dialogue": "house_waiting", "name": T("차례를 기다리는 가렛", "Garet, Waiting for a Turn")})
-spawn_set("house_of_evening", "pilgrim_2", {"dialogue": "house_waiting", "name": T("차례를 기다리는 소프", "Soph, Waiting for a Turn")})
+spawn_set("house_of_evening", "pilgrim_3", {"facing": [-1, 1], "look": {"tunic": "#5a6450", "hair": "#a89c8c"}, "dialogue": "house_waiting", "name": T("차례를 기다리는 가렛", "Garet, Waiting for a Turn")})
+spawn_set("house_of_evening", "pilgrim_2", {"cell": [97, 128], "facing": [1, 1], "look": {"tunic": "#7a4a3a", "hair": "#2e2420"}, "dialogue": "house_waiting", "name": T("차례를 기다리는 소프", "Soph, Waiting for a Turn")})
 dialogue("house_waiting", "저녁의 집 문 앞에서 차례를 기다리는 두 사람(기획서 7-1) — waiting_sent_home(돌아감) · waiting_swapped(번호표를 바꿈) · waiting_went_in", T("차례를 기다리는 두 사람", "Two Waiting Pilgrims"),
     N("greet", "(두 사람이 번호표를 쥐고 있다. 삼백십사, 삼백십오. 둘 다 기침을 한다. 한 사람이 조금 더 한다) 앞에 한 분 남았어요. 한 달 기다렸는데 이제 한 분. …순서가 가까우니까 이상하네요.",
         "(They're each holding a numbered tag. Three hundred and fourteen, three hundred and fifteen. They both cough. One of them coughs a little more.) There's one person ahead of us. After a month, just one. ...Funny, how it feels, now it's close.", [

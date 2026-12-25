@@ -99,3 +99,8 @@
 - 큰 생물 눈·입은 도트를 키우지 않고 더 촘촘한 무늬로(doll_face 도트의 `u` = 1) — 픽셀 밀도를 맞춘다.
 - 확인: `tools/doll_sheet.tscn -- --monsters=a,b --anim=…`, `portrait_sheet.gd -- --rows=monster --ids=a,b`, 전후 비교 docs/art/samples/visual_overhaul/monsters_before_after.png. 테스트 test_monster_anatomy.gd(이름이 틀린 두개골·부위를 잡는다).
 - 판의 앞뒤(발 금 아래·누운 몸·같은 줄·비치는 몸)는 actor_plane.gd — docs/tech/render.md 「캐릭터 판의 앞뒤」. 엎드리면(prone) 망토 아랫마디(`cloak2`)를 상체 젖힌 만큼 되돌린다(doll_cloth — 윗옷 자락이 망토를 뚫지 않게).
+
+## 대화 몸짓·만지는 동작·생활 동작 (2026-12-25)
+
+- 대화 몸짓 여덟: 대화 노드 `pose`가 말하는 사람의 인형에 잠깐 얹힌다. 장치·자물쇠·상자·시체를 만질 때도 저마다 동작이 있다.
+- 마을 사람의 일감 동작 `chore_*`는 `tools/base_motions.py`가 만든다(때 맞춰 부르는 쪽은 scenes/battle/town_life.gd, 데이터 chores.json).

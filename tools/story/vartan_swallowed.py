@@ -70,7 +70,7 @@ m["spawns"] = [{"id": r, "cell": list(c)} for r, c in zip(("fighter", "rogue", "
     foe("vs_hound_0", (108, 90), "dusk_hound"), foe("vs_hound_1", (110, 97), "dusk_hound"), foe("vs_hound_2", (105, 94), "dusk_hound"), foe("vs_wight", (103, 93), "wight"),
     foe("vs_wraith_0", (66, 34), "amber_wraith", ["!vs_lamp_carried"]), foe("vs_wraith_1", (70, 34), "amber_wraith", ["!vs_lamp_carried"]), foe("vs_wraith_2", (70, 31), "amber_wraith", ["!vs_lamp_carried"]),
     foe("vs_wraith_3", (58, 35), "amber_wraith", ["!vs_lamp_carried"]), foe("vs_wraith_4", (76, 34), "amber_wraith", ["!vs_lamp_carried"]), foe("vs_shadow", (72, 26), "deep_shadow"),
-    {"id": "emric", "cell": [70, 38], "monster": "commoner", "team": "neutral", "name": T("집사 엠릭", "Emric the Steward"), "dialogue": "vartan_steward", "facing": [0, 1], "faction": "vartan_after", "look": {"skin": "#d8b090", "hair": "#c8c4bc", "tunic": "#3a3440"}, "when": ["!vs_steward_rested"]}]
+    {"id": "emric", "cell": [70, 38], "monster": "commoner", "team": "neutral", "name": T("집사 엠릭", "Emric the Steward"), "dialogue": "vartan_steward", "facing": [0, 1], "faction": "vartan_after", "look": {"skin": "#d8b090", "hair": "#c8c4bc", "tunic": "#3a3440", "weapon": "apprentice_acid_staff"}, "when": ["!vs_steward_rested"]}]
 
 # ── 읽는 것 ──
 def ex(id, cell, name, ability, skill, dc, ok, no, when=None, unlock=None):
