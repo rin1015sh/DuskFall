@@ -548,7 +548,7 @@ func _next(here: Dictionary) -> Dictionary:
 		var r := _region_of(_stand(a["cell"], a.get("beside", false)))
 		if r < 0:
 			continue
-		var d := float(a["cell"].distance_to(at)) + r * 60.0 + float(a.get("late", 0)) * 1000.0
+		var d := float(a["cell"].distance_to(at)) + r * 60.0 + float(a.get("late", 0)) * 1000.0 - (1.0e6 if a["key"] in policy.get("first", []) else 0.0)  # first = 닿으면 맨 먼저 할 일(장부를 보고 영주에게)
 		if d < best_d:
 			best_d = d
 			best = a

@@ -421,6 +421,13 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		grid.place(m, cell, int(m.get_meta("cells", 1)))
 		foes.append(m)
 	_fence(grid, b["party"] + foes)
+	for af: Array in enc.get("allies", []):  # 같이 싸우는 이웃(맵 allies — 전투가 시작되면 파티 편이 된다. 승패에는 안 센다)
+		var al: Node = MF.spawn(af[0])
+		al.name = str(af[1])
+		al.team = "neutral"
+		al.faction = str(af[2])
+		grid.place(al, _map_spawn_cell(enc["map"], str(af[1])), int(al.get_meta("cells", 1)))
+		foes.append(al)
 	var slots_before := 0
 	for c: Node in b["party"]:
 		for k: String in c.resources.keys():

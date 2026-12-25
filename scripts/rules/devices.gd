@@ -13,6 +13,7 @@ extends RefCounted
 ##     {"pacify": "<세력>", "if": "<플래그>"} — 켜질 때 그 플래그가 서 있으면 그 세력이 싸움을 멈춘다(중립·경험치 — 대화 pacify와 같음). 앞의 count가 켠 플래그를 본다
 ##       (등 일곱 → 점등인, 2026-12-24). "note"가 알림 글.
 ##     {"dim": "<스폰 id>", "action": "<행동 id>"} — 켜질 때 그 적의 행동 피해 가운데 마지막 줄의 주사위가 하나 준다(해시계 거울 → 해의 칼, 2026-12-24).
+##       내성 행동(type save)이면 실패·성공 피해의 주사위가 하나씩 준다(하나는 남음 — 원장의 빛줄기, 2026-12-25).
 ##     "do" 생략 = toggle: 장치 상태를 따른다(켜짐 = 열림·해제·true).
 ##   perceive: 숨은 장치(dc_find) 자동 지각 — 함정 발견과 같은 규칙(룰북 5단계: 3칸 안, 캐릭터마다 1회, 지혜(지각) 숨은 굴림).
 
@@ -120,7 +121,14 @@ static func _dim(world: Dictionary, link: Dictionary) -> String:
 		var m: Dictionary = (c.get_meta("monster") as Dictionary).duplicate(true)
 		for a: Dictionary in m.get("actions", []):
 			var dmg: Array = a.get("damage", [])
-			if str(a["id"]) != str(link["action"]) or dmg.size() < 2:
+			if str(a["id"]) != str(link["action"]):
+				continue
+			if str(a.get("type", "")) == "save":
+				if not _dim_save(a):
+					return ""
+				c.set_meta("monster", m)
+				return str(link.get("note", {}).get("ko", "빛이 약해졌다"))
+			if dmg.size() < 2:
 				continue
 			var part: Dictionary = dmg[-1]
 			var bits := str(part["dice"]).split("d")
@@ -132,6 +140,18 @@ static func _dim(world: Dictionary, link: Dictionary) -> String:
 			c.set_meta("monster", m)
 			return str(link.get("note", {}).get("ko", "빛이 약해졌다"))
 	return ""
+
+
+## 내성으로 버티는 범위 행동(원장의 빛줄기): 실패·성공 피해의 주사위를 하나씩 줄인다. 하나는 남는다. 더 줄일 것이 없으면 false
+static func _dim_save(a: Dictionary) -> bool:
+	var cut := false
+	for side: String in ["fail", "success"]:
+		for e: Dictionary in a.get(side, []):
+			var bits := str(e.get("dice", "")).split("d")
+			if str(e.get("type", "")) == "damage" and bits.size() == 2 and int(bits[0]) > 1:
+				e["dice"] = "%dd%s" % [int(bits[0]) - 1, bits[1]]
+				cut = true
+	return cut
 
 
 static func _pacify(world: Dictionary, link: Dictionary) -> String:

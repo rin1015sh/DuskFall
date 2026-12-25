@@ -141,10 +141,27 @@ func test_mirrors_change_the_fights() -> void:
 	assert_true(before != once, "첫 거울")
 	Levers.pull(w, cell(w, "noon_glass_b"))
 	assert_true(once != ray.call(), "둘째 거울")
+	var line: Dictionary = who(w, "abbot_harun").get_meta("monster")["actions"].filter(func(a: Dictionary) -> bool: return a["id"] == "noon_ray")[0]
+	assert_eq(str(line["fail"][0]["dice"]), "2d6", "거울 둘에 직선 빛줄기도 4d6 → 2d6")
+	assert_eq(str(line["success"][0]["dice"]), "2d6")
+	assert_eq(str(who(built(MAP), "abbot_harun").get_meta("monster")["actions"].filter(func(a: Dictionary) -> bool: return a["id"] == "noon_ray")[0]["fail"][0]["dice"]), "4d6", "원본은 그대로")
 	var ash := func() -> int: return range(4).filter(func(i: int) -> bool: return who(w, "cellar_ash_%d" % i) != null).size()
 	assert_eq(ash.call(), 4)
 	Levers.pull(w, cell(w, "cellar_mirror"))
 	assert_true(ash.call() < 4)
+
+
+## 하룬과 손잡으면 처마의 두 사람이 떠나고, 뒤에 거울이 꺼지거나 깨지면 돌아온다
+func test_the_eaves_folk_come_back() -> void:
+	var there := func(w: Dictionary) -> int: return ["nona", "gert", "nona_back", "gert_back"].filter(func(i: String) -> bool: return who(w, i) != null).size()
+	assert_eq(there.call(built(MAP)), 2)
+	var w := built(MAP, {"nh_harun_kept": true, "nh_mirrors_bright": true})
+	assert_eq(there.call(w), 0, "늘 낮인 곳에서는 장사를 접는다")
+	for f: String in ["nh_mirrors_dark", "nh_mirror_broken"]:
+		w = built(MAP, {"nh_harun_kept": true, "nh_mirrors_bright": true, f: true})
+		assert_eq(there.call(w), 2, f)
+		assert_eq(there.call(reload(w)), 2, "불러와도 그대로")
+	assert_eq(there.call(built(MAP, {"nh_mirrors_dark": true})), 2, "손잡은 적이 없으면 겹쳐 나오지 않는다")
 
 
 ## 2막: 풀어 준 유니만 물방앗간에 있다

@@ -48,6 +48,18 @@
    "when": ["!nh_mirrors_bright"]
   },
   {
+   "id": "gert_back",
+   "cell": [50, 69],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "eaves",
+   "facing": [0, 1],
+   "dialogue": "nh_gert",
+   "name": {"ko": "사냥꾼 게르트", "en": "Gert the Hunter"},
+   "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a34", "hair_style": "hair_short", "outfit_parts": ["glove_left"], "accent": "#5a3a26"},
+   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken"]
+  },
+  {
    "id": "nona",
    "cell": [33, 68],
    "monster": "commoner",
@@ -58,6 +70,18 @@
    "name": {"ko": "처마지기 노나", "en": "Nona of the Eaves"},
    "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#8a6a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c8a03a"},
    "when": ["!nh_mirrors_bright"]
+  },
+  {
+   "id": "nona_back",
+   "cell": [33, 68],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "eaves",
+   "facing": [0, 1],
+   "dialogue": "nh_nona",
+   "name": {"ko": "처마지기 노나", "en": "Nona of the Eaves"},
+   "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#8a6a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c8a03a"},
+   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken"]
   },
   {
    "id": "yol_eaves",
@@ -1347,7 +1371,8 @@
         "art_on": "great_mirror.dormant",
         "links": [
          {"dim": "abbot_harun", "action": "noon_mace", "note": {"ko": "철퇴의 빛이 사그라든다", "en": "The light on the mace sinks"}},
-         {"dim": "abbot_harun", "action": "noon_brand", "note": {"ko": "빛줄기가 가늘어진다", "en": "The beam grows thin"}}
+         {"dim": "abbot_harun", "action": "noon_brand", "note": {"ko": "달군 쇠의 빛이 식는다", "en": "The glow on the brand cools"}},
+         {"dim": "abbot_harun", "action": "noon_ray", "note": {"ko": "빛줄기가 가늘어진다", "en": "The beam grows thin"}}
         ],
         "once": true,
         "check": {"ability": "str", "skill": "athletics", "dc": 11}
@@ -1368,7 +1393,8 @@
         "art_on": "great_mirror.dormant",
         "links": [
          {"dim": "abbot_harun", "action": "noon_mace", "note": {"ko": "철퇴의 빛이 사그라든다", "en": "The light on the mace sinks"}},
-         {"dim": "abbot_harun", "action": "noon_brand", "note": {"ko": "빛줄기가 가늘어진다", "en": "The beam grows thin"}}
+         {"dim": "abbot_harun", "action": "noon_brand", "note": {"ko": "달군 쇠의 빛이 식는다", "en": "The glow on the brand cools"}},
+         {"dim": "abbot_harun", "action": "noon_ray", "note": {"ko": "빛줄기가 가늘어진다", "en": "The beam grows thin"}}
         ],
         "once": true,
         "check": {"ability": "str", "skill": "athletics", "dc": 11}

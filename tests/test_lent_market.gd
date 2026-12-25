@@ -138,6 +138,27 @@ func test_uprising_with_and_without_the_crowd() -> void:
 			assert_eq(str(who(w, "riser_0").team), "party", "빚꾼이 함께 싸운다")
 
 
+## 회관 위층을 돌아다니다 들키면 경고 뒤 싸움이 된다. 통행패가 있으면 아니다
+func test_caught_in_the_upper_hall() -> void:
+	const Trespass := preload("res://scripts/rules/trespass.gd")
+	for pass_held: bool in [false, true]:
+		var w := rich({"lm_hall_pass": true} if pass_held else {})
+		var hero: Node = w["party"][0]
+		var guard: Node = who(w, "hall_guard_0")
+		w["grid"].remove(hero)
+		w["grid"].place(hero, w["grid"].cell_of(guard) + guard.facing * 2)
+		var seen := Trespass.check(w, hero)
+		assert_eq(seen.has("warned"), not pass_held)
+		for _i in 3:
+			Trespass.check(w, hero, true)
+		assert_eq(str(guard.team), "neutral" if pass_held else "enemy")
+		if pass_held:
+			continue
+		w["turns"].start_combat("hall_upper", [], [])
+		assert_true(w["turns"].in_combat and w["turns"].order.has(who(w, "hall_guard_1")), "위층 경비가 함께 싸운다")
+		assert_eq(str(who(w, "salome").team), "neutral", "장마당 사람들은 아직 모른다")
+
+
 ## 모래 투기장: 징을 칠 때마다 그 판의 규칙. 상품 셋 중 하나, 또는 다리야의 빚
 func test_three_bouts() -> void:
 	var w := rich({"lm_dariya_met": true})

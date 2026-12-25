@@ -383,4 +383,7 @@ book(R4,"quests",[
 book(R4,"encounters",[
  {"id":"lm_plaza","map":R4,"zone":"plaza","source":"original","waves":[{"round":3,"min":"hard","caller":"salome_plaza","sign":T("북문 쪽에서 미늘창 부딪는 소리가 난다","Halberds clatter at the north gate"),"text":T("북문을 지키던 경비가 달려온다","The guard from the north gate comes running"),"foes":[{"monster":"hourglass_guard","cell":[40,26]}]}]},
  {"id":"lm_sift","map":R4,"zone":"sift_hall","source":"original"},{"id":"lm_vault","map":R4,"zone":"vault_front","source":"original"},
+ {"id":"lm_hall","map":R4,"zone":"hall_upper","source":"original","waves":[
+  {"round":2,"min":"normal","sign":T("계단 밑에서 호루라기가 울린다","A whistle shrills at the foot of the stairs"),"text":T("아래층 경비 둘이 계단을 뛰어 올라온다","Two guards from below come pounding up the stairs"),"foes":[{"monster":"hourglass_guard","cell":[192,3]},{"monster":"hourglass_guard","cell":[191,2]}]},
+  {"round":3,"min":"hard","sign":T("계단에서 모래 쏟아지는 소리가 난다","Sand hisses on the stairs"),"text":T("저울꾼이 자루를 끌고 올라온다","A weigher hauls a sack up into the room"),"foes":[{"monster":"sand_weigher","cell":[192,4]}]}]},
  {"id":"lm_pit","map":R4,"zone":"arena","source":"original"}],"하루장터 조우 보탬")

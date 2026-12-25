@@ -16,7 +16,7 @@ const ROUTES := {
 	"side_fight": {"style": "fight", "recruit": true, "min": true, "side": true, "want": {"vesperon_last": "fight", "last_bell": "free_fell"}},
 	"solo": {"style": "talk", "recruit": false, "want": {"recruit_tis_camp": "leave", "recruit_sayra": "leave"}},
 	"alt": {"style": "talk", "recruit": true, "with": ["bruna", "tis", "leonic"], "want": {"olune_last": "mantle"}},
-	"black": {"style": "talk", "recruit": true, "with": ["orso", "tis", "sayra"], "want": {"tithe_night": "blackmail", "recruit_orso": "join",
+	"black": {"style": "talk", "recruit": true, "with": ["orso", "tis", "sayra"], "first": ["exam:tithe_ledger"], "want": {"tithe_night": "blackmail", "recruit_orso": "join",
 		"vesperon_last": "claim", "last_bell": "player"}},
 	"dead": {"style": "fight", "recruit": true, "stay_dead": ["torvan", "isern"], "dies_at": "ember_road", "with": ["iren", "bruna"], "want": {"tithe_night": "given", "iren_convoy": "let_go", "vesperon_last": "yield"}},
 	"leave": {"style": "talk", "recruit": true, "leave": true, "want": {"tithe_night": "given", "olune_last": "embraced", "isern_maren": "fled",

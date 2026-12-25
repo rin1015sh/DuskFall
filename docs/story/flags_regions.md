@@ -73,7 +73,7 @@
 | `nh_hesta_met` | dialogues/nh_hesta | content/regions/noonhold_quests<br>dialogues/nh_hesta<br>dialogues/nh_yol<br>maps/noonhold |
 | `nh_hesta_reunited` | dialogues/nh_hesta | content/regions/noonhold_quests<br>dialogues/nh_hesta |
 | `nh_hesta_truth` | dialogues/nh_hesta | content/regions/noonhold_quests<br>dialogues/nh_hesta |
-| `nh_mirror_broken` | dialogues/nh_edwin_noon<br>maps/noonhold | content/regions/noonhold_quests<br>dialogues/nh_monk<br>dialogues/nh_nona<br>maps/noonhold |
+| `nh_mirror_broken` | dialogues/nh_edwin_noon<br>maps/noonhold | content/epilogue<br>content/regions/noonhold_quests<br>dialogues/nh_monk<br>dialogues/nh_nona<br>maps/noonhold |
 | `nh_mirrors_aligned` | maps/noonhold | maps/noonhold |
 | `nh_mirrors_bright` | dialogues/nh_harun | dialogues/nh_monk<br>maps/noonhold |
 | `nh_mirrors_dark` | dialogues/nh_edwin_noon | content/epilogue<br>content/regions/noonhold_quests<br>dialogues/nh_edwin_noon<br>dialogues/nh_monk<br>dialogues/nh_nona<br>maps/noonhold |
