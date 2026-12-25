@@ -54,9 +54,7 @@
       {"text": {"ko": "말없이 돌아선다.", "en": "Turn away without a word."}, "effects": [{"type": "end"}]}
     ]},
     {"id": "sold2", "text": {"ko": "판사가 적는다. 「왕의 값치고는 싸군. 내 값치고는 비싸고.」", "en": "The judge writes it down. \"Cheap for a king. Dear for me.\""}, "effects": [{"type": "end"}], "end": true},
-    {"id": "waiting", "text": {"ko": "「아직이오? 괜찮소. 기다리는 데는 이력이 났으니.」 판사는 읽던 데를 손가락으로 짚고 있다.", "en": "\"Not yet? That's all right. I've had practice at waiting.\" The judge keeps a finger on the line."}, "options": [
-      {"text": {"ko": "「곧 읽겠습니다.」", "en": "\"We'll read it soon.\""}, "effects": [{"type": "end"}]}
-    ]},
+    {"id": "waiting", "text": {"ko": "「아직이오? 괜찮소. 기다리는 데는 이력이 났으니.」 판사는 읽던 데를 손가락으로 짚고 있다.", "en": "\"Not yet? That's all right. I've had practice at waiting.\" The judge keeps a finger on the line."}, "options": [{"text": {"ko": "「곧 읽겠습니다.」", "en": "\"We'll read it soon.\""}, "effects": [{"type": "end"}]}], "pose": "point"},
     {"id": "again", "text": {"ko": "「방청인께서 돌아오셨군.」", "en": "\"My audience returns.\""}, "options": [
       {"text": {"ko": "(타다 만 반쪽을 내민다) 「여기 있습니다.」", "en": "(Hold out the charred half) \"Here.\""}, "requires": ["lg_half"], "goto": "write"},
       {"text": {"ko": "「그 판결을 직접 읽어 주십시오. 사람들 앞에서.」", "en": "\"Read it aloud, in front of the people it was for.\""}, "goto": "ask"},

@@ -107,22 +107,7 @@
       ],
       "end": true
     },
-    {
-      "id": "caught",
-      "text": {
-        "ko": "(남자가 오르소의 목소리를 듣는다. 고개를 젓는다.) 같은 목소리요. (오르소의 어깨가 내려앉는다.)",
-        "en": "(The man listens to Orso's voice. Shakes his head.) Same voice. (Orso's shoulders drop.)"
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "사실대로 말해, 오르소.",
-            "en": "Tell him the truth, Orso."
-          },
-          "goto": "confessed"
-        }
-      ]
-    },
+    {"id": "caught", "text": {"ko": "(남자가 오르소의 목소리를 듣는다. 고개를 젓는다.) 같은 목소리요. (오르소의 어깨가 내려앉는다.)", "en": "(The man listens to Orso's voice. Shakes his head.) Same voice. (Orso's shoulders drop.)"}, "options": [{"text": {"ko": "사실대로 말해, 오르소.", "en": "Tell him the truth, Orso."}, "goto": "confessed"}], "pose": "shake"},
     {
       "id": "lied",
       "text": {

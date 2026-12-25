@@ -332,7 +332,7 @@ func _explore_execute(cell: Vector2i) -> void:
 				s.explore.leader = other
 				s.selected = other
 		"lock":
-			if _reach(cell):
+			if _reach(cell, "pick_lock" if str(a["obj"]["lock"].get("key", "")) == "" or Interact.count(s.world, a["obj"]["lock"]["key"]) <= 0 else "interact"):
 				var lk: Dictionary = a["obj"]["lock"]
 				var c0: Node = s.selected
 				var open_with := func(res: Dictionary) -> void:
@@ -353,16 +353,16 @@ func _explore_execute(cell: Vector2i) -> void:
 				else:
 					s.dialog_ui._visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
 		"door", "lever", "stair":
-			if _reach(cell):
+			if _reach(cell, "pull" if Levers.is_lever(s.world["grid"].object_at(cell)) else "interact"):
 				use_device(cell)
 		"loot":
-			if _reach(cell, "pickup"):
+			if _reach(cell, "open_lid" if s.world["grid"].object_at(cell).has("art_open") else "pickup"):
 				s.dialog_ui._open_loot(cell, null)  # BG3식 전리품 창(칸을 누르면 가져감)
 		"corpse":
-			if _reach(cell, "pickup"):
+			if _reach(cell, "search"):
 				s.dialog_ui._open_loot(cell, a["creature"])
 		"disarm":
-			if _reach(cell, "pickup"):
+			if _reach(cell, "pick_lock"):
 				var trap: Dictionary = a["trap"]
 				var c1: Node = s.selected
 				if Interact.count(s.world, "trap_disarm_kit", s.selected) <= 0:
@@ -375,7 +375,7 @@ func _explore_execute(cell: Vector2i) -> void:
 						s.map_view.refresh()
 						s._refresh())
 		"examine":
-			if _reach(cell):
+			if _reach(cell, "read"):
 				var ex: Dictionary = a["examine"]
 				var c2: Node = s.selected
 				s.dialog_ui._visible_roll(c2, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]),

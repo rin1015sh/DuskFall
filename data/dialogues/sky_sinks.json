@@ -72,13 +72,6 @@
       },
       "end": true
     },
-    {
-      "id": "quiet",
-      "text": {
-        "ko": "(여자가 고개를 끄덕인다. 누운 사람 하나에게 제 겉옷을 덮어 준다.) 문이 열려 있네요. 늘 열려 있었나요?",
-        "en": "(She nods, and lays her coat over one of the sleepers.) The gate's open. Was it always open?"
-      },
-      "end": true
-    }
+    {"id": "quiet", "text": {"ko": "(여자가 고개를 끄덕인다. 누운 사람 하나에게 제 겉옷을 덮어 준다.) 문이 열려 있네요. 늘 열려 있었나요?", "en": "(She nods, and lays her coat over one of the sleepers.) The gate's open. Was it always open?"}, "end": true, "pose": "nod"}
   ]
 }

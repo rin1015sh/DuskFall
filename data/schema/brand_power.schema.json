@@ -87,6 +87,9 @@
      },
      "source": {
       "type": "string"
+     },
+     "ai": {
+      "type": "object"
      }
     }
    }

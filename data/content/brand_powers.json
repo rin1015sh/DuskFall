@@ -12,7 +12,7 @@
    "glyph": "run", "icon": "statuses/haste.webp", "notes_ko": "자체 수치. 도착 칸만 밝지 않으면 된다.", "source": "original"},
   {"id": "amber_gaze", "flag": "mark_spread_3", "name": {"ko": "호박 시선", "en": "Amber Gaze"},
    "desc": {"ko": "보너스 행동. 긴 휴식마다 한 번, 12칸 안 적의 다음 한 턴을 빼앗는다(지혜 내성).", "en": "Bonus action. Once per long rest, take the next turn from a foe within 12 tiles (WIS save)."},
-   "kind": "bonus_action", "target": "enemy", "script": "amber_gaze", "resource": "amber_gaze", "resources": [{"id": "amber_gaze", "max": 1, "recharge": "long"}],
+   "kind": "bonus_action", "target": "enemy", "script": "amber_gaze", "ai": {"when": "before_attack", "priority": 9}, "resource": "amber_gaze", "resources": [{"id": "amber_gaze", "max": 1, "recharge": "long"}],
    "glyph": "eye", "icon": "statuses/fear.webp", "notes_ko": "자체 수치. DC = 8 + 숙련 + 지능·지혜·매력 중 높은 것.", "source": "original"},
   {"id": "clear_eyes", "flag": "mark_refused_1", "unless": ["mark_spread_1", "mark_spread_2", "mark_spread_3"], "name": {"ko": "맑은 눈", "en": "Clear Eyes"},
    "desc": {"ko": "정원의 손을 뿌리친 사람의 눈. 매혹과 공포에 버티는 내성 굴림이 유리하다. 한 번이라도 손을 잡으면 흐려진다.", "en": "The eyes of someone who shook off the hand in the garden. Advantage on saves against being Charmed or Frightened. Take the hand even once and they cloud."},

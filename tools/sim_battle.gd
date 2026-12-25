@@ -3,6 +3,7 @@ extends SceneTree
 ## 실행: godot --headless --path . -s res://tools/sim_battle.gd -- --encounter=example_1 --runs=200
 ##   --swap=<클래스>: 기준 파티에서 같은 역할(ai_role: melee 전사·ranged 로그·caster 위저드·healer 클레릭)의 한 명을 그 클래스 추천 빌드로 바꾼다.
 ##   --classes: 모든 클래스를 하나씩 바꿔 넣어 표로(승률·바꿔 넣은 캐릭터의 피해·쓰러짐).
+##   --brand=<힘,…>: 첫 사람에게 낙인의 힘(held_breath,evening_walk,amber_gaze 또는 clear_eyes).
 ##   --gear: 레벨에 맞는 마법 물품을 끼운다(5~: 무기·갑옷·방패 +1, 11~: 보호의 망토, 13~: 무기 +2, 15~: 갑옷·방패 +2 — SRD 등급 기준 1차 가정).
 ## 파티·적 모두 단순 AI(scripts/ai/simple_ai.gd). 조우 난이도는 SRD 5.2.1 XP Budget per Character.
 
@@ -213,6 +214,7 @@ static func gear_up(c: Node, lv: int) -> void:
 
 
 var _difficulty := "normal"
+var _brand := ""  # --brand=<힘,…>
 
 
 func _process(_d: float) -> bool:
@@ -232,6 +234,7 @@ func _process(_d: float) -> bool:
 			root.get_node("RulesDB").get_entry("encounter", eid)["elite"] = elite_for(p)
 	_line = args.has("line")
 	_under = int(args.get("under", "0"))  # --under=<n>: 곁길을 건너뛴 파티(조우 레벨보다 n 낮게)
+	_brand = str(args.get("brand", ""))
 	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
 	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else _encs.keys()
 	var cap: int = int(JSON.parse_string(FileAccess.get_file_as_string("res://data/rules/progression.json"))["level_cap"])
@@ -370,6 +373,10 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		for f2: String in enc["flags"]:
 			w["flags"][f2] = true
 		load("res://scripts/rules/floods.gd").update(w)
+	if _brand != "":  # --brand=held_breath,evening_walk,amber_gaze: 첫 사람(플레이어 자리)에게 낙인의 힘(brand.gd, 2026-12-25)
+		var bs: Dictionary = b["party"][0].get_meta("spec").duplicate(true)
+		bs["brand"] = Array(_brand.split(","))
+		load("res://scripts/rules/character_builder.gd").reapply(b["party"][0], bs)
 	var swapped: Node = null
 	var slot_class := ""
 	if swap != "":

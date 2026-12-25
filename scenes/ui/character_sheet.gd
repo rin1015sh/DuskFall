@@ -217,7 +217,7 @@ func _build_tabs() -> void:
 
 
 func _left(c: Node) -> Control:
-	return SheetLeft.build(c)  # 종족·인장·능력치·덩굴 제목 목록(sheet_left.gd)
+	return SheetLeft.build(c, world)  # 종족·인장·능력치·덩굴 제목 목록(sheet_left.gd)
 
 
 func _center(c: Node) -> Control:

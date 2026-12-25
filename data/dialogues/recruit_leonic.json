@@ -123,23 +123,7 @@
         }
       ]
     },
-    {
-      "id": "join",
-      "text": {
-        "ko": "저와요? (진심으로 놀란다) 아버지께서 캠프 관리를 맡기셨는데… 아니, 낙인 얘기를 나눌 분은 당신들뿐이군요. 따라가겠습니다. 영지 안에서는요. 일단은.",
-        "en": "Me? (Genuinely surprised.) Father put me in charge of the camp, but... no, you're the only ones I can talk to about this mark. I'll come. Within the estate. For now."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "leonic_recruited"
-        },
-        {
-          "type": "recruit"
-        }
-      ],
-      "end": true
-    },
+    {"id": "join", "text": {"ko": "저와요? (진심으로 놀란다) 아버지께서 캠프 관리를 맡기셨는데… 아니, 낙인 얘기를 나눌 분은 당신들뿐이군요. 따라가겠습니다. 영지 안에서는요. 일단은.", "en": "Me? (Genuinely surprised.) Father put me in charge of the camp, but... no, you're the only ones I can talk to about this mark. I'll come. Within the estate. For now."}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true, "pose": "startle"},
     {
       "id": "leave",
       "text": {

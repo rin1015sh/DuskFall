@@ -24,6 +24,8 @@ static func apply_flags(world: Dictionary) -> int:
 		for e: Dictionary in fe.get("effects", []):
 			if _apply(world, str(fe["flag"]), e):
 				n += 1
+	if world.has("tracked"):
+		load("res://scripts/rules/quest_track.gd").refresh(world)  # 따라가는 일의 다음 자리
 	return n
 
 

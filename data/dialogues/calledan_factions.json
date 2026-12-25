@@ -110,48 +110,9 @@
         }
       ]
     },
-    {
-      "id": "ashcloak",
-      "text": {
-        "ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라.",
-        "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "act3_with_ashcloak"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "ashcloak_cut",
-      "text": {
-        "ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라. (낮게) …카스 일은 고맙다. 아직 말 못 했지.",
-        "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up. (Quietly.) ...Thank you, for Kas. I never said it."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "act3_with_ashcloak"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "house",
-      "text": {
-        "ko": "(세레이가 망설이다 고개를 숙인다.) 왕의 손님이시니까요. 수사들, 문으로. (그녀가 당신 곁에서 작게) 그분이 정말 돌려주실까요? …대답하지 마세요.",
-        "en": "(Serei hesitates, then bows.) You're the King's guests. Brothers, to the door. (Quietly, at your side) Will he truly give them back? ...Don't answer."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "act3_with_house"
-        }
-      ],
-      "end": true
-    },
+    {"id": "ashcloak", "text": {"ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라.", "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up."}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
+    {"id": "ashcloak_cut", "text": {"ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라. (낮게) …카스 일은 고맙다. 아직 말 못 했지.", "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up. (Quietly.) ...Thank you, for Kas. I never said it."}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
+    {"id": "house", "text": {"ko": "(세레이가 망설이다 고개를 숙인다.) 왕의 손님이시니까요. 수사들, 문으로. (그녀가 당신 곁에서 작게) 그분이 정말 돌려주실까요? …대답하지 마세요.", "en": "(Serei hesitates, then bows.) You're the King's guests. Brothers, to the door. (Quietly, at your side) Will he truly give them back? ...Don't answer."}, "effects": [{"type": "set_flag", "flag": "act3_with_house"}], "end": true, "pose": "bow"},
     {
       "id": "house_seized",
       "text": {

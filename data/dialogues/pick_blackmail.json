@@ -98,30 +98,7 @@
     }
    ]
   },
-  {
-   "id": "shout",
-   "text": {
-    "ko": "도둑이야! (너무 큰 소리라 저도 놀란 얼굴이다)",
-    "en": "Thief! (It comes out so loud that even they look startled.)"
-   },
-   "options": [
-    {
-     "text": {
-      "ko": "(자리를 뜬다)",
-      "en": "(Leave)"
-     },
-     "effects": [
-      {
-       "type": "pocket",
-       "do": "report"
-      },
-      {
-       "type": "end"
-      }
-     ]
-    }
-   ]
-  }
+  {"id": "shout", "text": {"ko": "도둑이야! (너무 큰 소리라 저도 놀란 얼굴이다)", "en": "Thief! (It comes out so loud that even they look startled.)"}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "pocket", "do": "report"}, {"type": "end"}]}], "pose": "startle"}
  ],
  "source": "original"
 }

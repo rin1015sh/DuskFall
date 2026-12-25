@@ -41,11 +41,7 @@
     {"id": "confess", "text": {"ko": "오다가 공고문 앞으로 걸어간다. 종이를 떼고, 뒤집어 벽에 댄다. 「바엘 둔은 아무것도 훔치지 않았다. 수문은 내가 닫았다.」 다 쓰고 나니 등 뒤에 사람들이 서 있다. 아무도 소리치지 않는다. 누군가 등불을 하나 더 가져온다.", "en": "Oda walks to the notice, tears it down and turns it over against the wall. \"Bael Dunn stole nothing. I closed the gate.\" By the time the last word is written, people are standing behind. No one shouts. Someone brings another lamp."}, "options": [
       {"text": {"ko": "「하겐에게도 전하겠습니다.」", "en": "\"We'll tell Hagen, too.\""}, "effects": [{"type": "set_flag", "flag": "db_oda_done"}, {"type": "set_flag", "flag": "db_oda_confessed"}, {"type": "xp", "add": 60}, {"type": "give_item", "item": "dam_keepers_boots"}, {"type": "end"}]}
     ]},
-    {"id": "refuse", "text": {"ko": "「그러면 저 백서른 명은 십오 년 동안 무엇을 믿고 산 겁니까?」 오다는 고개를 젓는다. 「말하려거든 당신들이 하세요. 나는 못 합니다.」", "en": "\"And what have those hundred and thirty been living on for fifteen years?\" Oda shakes their head. \"If it must be said, you say it. I can't.\""}, "options": [
-      {"text": {"ko": "「그럼 내가 말하지요.」", "en": "\"Then I will.\""}, "goto": "expose"},
-      {"text": {"ko": "「이 일은 덮겠습니다.」", "en": "\"This stays between us.\""}, "goto": "cover"},
-      {"text": {"ko": "지금은 물러난다.", "en": "Leave it for now."}, "goto": "bye"}
-    ]},
+    {"id": "refuse", "text": {"ko": "「그러면 저 백서른 명은 십오 년 동안 무엇을 믿고 산 겁니까?」 오다는 고개를 젓는다. 「말하려거든 당신들이 하세요. 나는 못 합니다.」", "en": "\"And what have those hundred and thirty been living on for fifteen years?\" Oda shakes their head. \"If it must be said, you say it. I can't.\""}, "options": [{"text": {"ko": "「그럼 내가 말하지요.」", "en": "\"Then I will.\""}, "goto": "expose"}, {"text": {"ko": "「이 일은 덮겠습니다.」", "en": "\"This stays between us.\""}, "goto": "cover"}, {"text": {"ko": "지금은 물러난다.", "en": "Leave it for now."}, "goto": "bye"}], "pose": "shake"},
     {"id": "expose", "text": {"ko": "물가에 사람들이 모인다. 장부의 한 줄을 읽는 데는 숨 한 번이면 된다. 오다는 변명하지 않는다. 집에 들어가 등불을 끄고, 작은 보퉁이 하나를 들고 나와 큰길로 걸어간다. 아무도 막지 않는다. 아무도 배웅하지 않는다.", "en": "People gather on the shore. It takes one breath to read a single line from a ledger. Oda makes no excuses. The elder goes inside, puts out the lamp, and comes back with one small bundle, then walks to the road. No one stops them. No one sees them off."}, "options": [
       {"text": {"ko": "떠나는 뒷모습을 본다.", "en": "Watch them go."}, "effects": [{"type": "set_flag", "flag": "db_oda_done"}, {"type": "set_flag", "flag": "db_oda_exposed"}, {"type": "set_flag", "flag": "db_oda_left"}, {"type": "xp", "add": 60}, {"type": "end"}]}
     ]},

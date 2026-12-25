@@ -55,9 +55,7 @@
     {"id": "tl_signed", "text": {"ko": "(오드릭의 눈이 서고 창으로 간다.) …뒷면. '저녁이 땅을 비켜 가는 해마다 하나씩 더한다.' 내년은 열하나. 그다음은 열둘. (그가 줄을 다시 센다. 처음 보는 사람처럼.)", "en": "(Odric's eyes go to the archive window.) …The back. 'One more for every year the evening passes by.' Eleven next year. Then twelve. (He counts the line again, as if seeing it for the first time.)"}, "effects": [{"type": "set_flag", "flag": "tl_signed_said"}, {"type": "set_flag", "flag": "odric_doubts"}], "options": [
       {"text": {"ko": "…", "en": "…"}, "goto": "decide"}
     ]},
-    {"id": "tl_sum", "text": {"ko": "(그가 손가락으로 허공에 적는다. 지운다. 다시 적는다.) …마흔한 해. 내 딸이 예순넷이 되는 해요.", "en": "(He writes in the air with a finger. Rubs it out. Writes it again.) …Forty-one years. My daughter would be sixty-four."}, "effects": [{"type": "set_flag", "flag": "tl_sum_said"}], "options": [
-      {"text": {"ko": "…", "en": "…"}, "goto": "stand_down"}
-    ]}
+    {"id": "tl_sum", "text": {"ko": "(그가 손가락으로 허공에 적는다. 지운다. 다시 적는다.) …마흔한 해. 내 딸이 예순넷이 되는 해요.", "en": "(He writes in the air with a finger. Rubs it out. Writes it again.) …Forty-one years. My daughter would be sixty-four."}, "effects": [{"type": "set_flag", "flag": "tl_sum_said"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "stand_down"}], "pose": "point"}
   ],
   "source": "original"
 }

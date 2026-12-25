@@ -64,27 +64,7 @@
         }
       ]
     },
-    {
-      "id": "kept",
-      "text": {
-        "ko": "(레오닉이 모자를 고쳐 쓴다.) 아버지. 열은 적습니다. 이번엔 제가 고르겠습니다. (오드릭이 웃는다.) 그래. 그래야 내 딸이지. (점등인이 레오닉에게 고개를 숙인다. 그녀의 그림자가 늦지 않고 함께 숙인다.)",
-        "en": "(Leonic straightens her hat.) Father. Ten is too few. This time I'll choose. (Odric smiles.) Yes. That's my daughter. (The Lamplighter bows to Leonic. Her shadow bows with her, not a beat late.)"
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "gate_open"
-        },
-        {
-          "type": "set_flag",
-          "flag": "leonic_kept_tithe"
-        },
-        {
-          "type": "pacify"
-        }
-      ],
-      "end": true
-    },
+    {"id": "kept", "text": {"ko": "(레오닉이 모자를 고쳐 쓴다.) 아버지. 열은 적습니다. 이번엔 제가 고르겠습니다. (오드릭이 웃는다.) 그래. 그래야 내 딸이지. (점등인이 레오닉에게 고개를 숙인다. 그녀의 그림자가 늦지 않고 함께 숙인다.)", "en": "(Leonic straightens her hat.) Father. Ten is too few. This time I'll choose. (Odric smiles.) Yes. That's my daughter. (The Lamplighter bows to Leonic. Her shadow bows with her, not a beat late.)"}, "effects": [{"type": "set_flag", "flag": "gate_open"}, {"type": "set_flag", "flag": "leonic_kept_tithe"}, {"type": "pacify"}], "end": true, "pose": "bow"},
     {
       "id": "lamp_out",
       "text": {

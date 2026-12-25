@@ -62,9 +62,7 @@
     {"id": "kas_cut", "text": {"ko": "(지도 위 돌 하나를 치운다. 오래 말이 없다.) …고맙다. 그 아이가 무슨 말을 하던가.", "en": "(He takes one stone off the map. He is silent a long time.) ...Thank you. Did the boy say anything?"}, "options": [
       {"text": {"ko": "'말 안 해도 알 거다'라고 했어요.", "en": "'He'll know without my saying it.'"}, "goto": "kas_word"}
     ]},
-    {"id": "kas_word", "text": {"ko": "(마로크가 고개를 끄덕이려다 만다. 15년 만에, 늙은 기사가 운다. 천막 밖의 누구도 돌아보지 않는다.)", "en": "(Marok starts to nod, and doesn't. For the first time in fifteen years the old knight weeps. No one outside the tent turns to look.)"}, "options": [
-      {"text": {"ko": "…", "en": "..."}, "goto": "greet"}
-    ]},
+    {"id": "kas_word", "text": {"ko": "(마로크가 고개를 끄덕이려다 만다. 15년 만에, 늙은 기사가 운다. 천막 밖의 누구도 돌아보지 않는다.)", "en": "(Marok starts to nod, and doesn't. For the first time in fifteen years the old knight weeps. No one outside the tent turns to look.)"}, "options": [{"text": {"ko": "…", "en": "..."}, "goto": "greet"}], "pose": "nod"},
     {"id": "tl_wind", "text": {"ko": "(마로크가 처음으로 당신 얼굴을 제대로 본다.) 스무 해 버릇이다. 젊은 놈들은 바람 때문인 줄 안다. (발치의 화살통을 민다) 눈이 좋은 놈한테 주려고 남겨 둔 거다.", "en": "(For the first time, Marok really looks at your face.) Twenty years' habit. The young ones think it's the wind. (He nudges a quiver over with his foot.) Been saving that for someone with eyes."}, "effects": [{"type": "set_flag", "flag": "tl_wind_said"}, {"type": "give_item", "item": "arrow_of_fire", "count": 4}], "options": [
       {"text": {"ko": "…", "en": "…"}, "goto": "greet"}
     ]},

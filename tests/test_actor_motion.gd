@@ -1,6 +1,8 @@
 extends "res://tests/test_case.gd"
 ## 동작 고르기·시전 준비·무기 궤적(2026-12-23 캐릭터 개편 — scenes/battle/actor_motion.gd·vfx_cast.gd·doll_trail.gd)
 
+const TalkPose := preload("res://scenes/battle/talk_pose.gd")
+const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const Motion := preload("res://scenes/battle/actor_motion.gd")
 const Cast := preload("res://scenes/battle/vfx_cast.gd")
 const Trail := preload("res://scenes/battle/doll_trail.gd")
@@ -81,6 +83,7 @@ func test_every_motion_exists() -> void:
 	var names: Array = Motion.HIT_BY_TYPE.values() + Motion.BY_SHAPE.values() + Motion.GAITS
 	names += ["hit_heavy", "hit_crit", "hit_back", "down_fwd", "down_kneel", "down_fly", "stop", "equip", "interact", "pickup", "attack_kick", "attack_claw",
 		"attack_unarmed", "attack_sling", "attack_crossbow", "cast_raise", "cast_sweep", "cast_slam", "cast_hex", "cast_ward"]
+	names += TalkPose.POSES + ["pull", "pick_lock", "open_lid", "search", "read"]
 	for e: Array in Motion.STATE_POSE:
 		names.append(e[0])
 		for id: String in e[1]:
@@ -141,3 +144,30 @@ func test_pose_step_lands_with_the_hit() -> void:
 	var before: String = r._pose_key("attack_slash", Vfx.SWING_HIT - 0.02)
 	assert_true(r._pose_key("attack_slash", Vfx.SWING_HIT) != before, "맞는 프레임에 자세가 넘어간다")
 	r.free()
+
+
+## 대화 몸짓: pose가 있으면 그것, 지문만 있는 노드는 가만히, 말하는 노드는 둘을 번갈아. 데이터의 pose는 모두 있는 동작
+func test_talk_pose() -> void:
+	assert_eq(TalkPose.of_node({"text": {"ko": "그래."}, "pose": "bow"}, 0), "bow", "적은 몸짓")
+	assert_eq(TalkPose.of_node({"text": {"ko": "그래."}, "pose": "none"}, 0), "", "가만히")
+	assert_eq(TalkPose.of_node({"text": {"ko": "(바람이 분다.)"}}, 0), "", "지문")
+	assert_eq(TalkPose.of_node({"text": {"ko": "(웃는다) 왔구나."}}, 0), "say_a", "말")
+	assert_eq(TalkPose.of_node({"text": {"ko": "왔구나."}}, 1), "say_b", "다음 말")
+	var n := 0
+	for d: Dictionary in RulesDB.entries_ro("dialogue"):
+		for node: Dictionary in d["nodes"]:
+			if node.has("pose"):
+				n += 1
+				assert_true(str(node["pose"]) == "none" or str(node["pose"]) in TalkPose.POSES, "%s/%s" % [d["id"], node["id"]])
+	assert_true(n > 20, "몸짓을 적은 노드 %d" % n)
+
+
+## 주문 아이콘 범위 모양: 범위가 있는 주문은 모두 모양이 있고, 하나를 겨누는 주문에는 없다
+func test_spell_icon_shape() -> void:
+	assert_eq(ActionIcons.shape_of("spell:fireball"), "ring", "화염구")
+	assert_eq(ActionIcons.shape_of("spell:burning_hands"), "cone", "불타는 손길")
+	assert_eq(ActionIcons.shape_of("spell:lightning_bolt"), "line", "번개 줄기")
+	assert_eq(ActionIcons.shape_of("spell:fire_bolt"), "", "화염 화살")
+	for sp: Dictionary in RulesDB.entries_ro("spell"):
+		if sp.get("area") != null:
+			assert_true(ActionIcons.shape_of("spell:" + str(sp["id"])) != "", str(sp["id"]))

@@ -9,10 +9,12 @@ const CrestIcon := preload("res://scenes/ui/crest_icon.gd")
 const ActionIcons := preload("res://scenes/ui/action_icons.gd")
 const TermText := preload("res://scenes/ui/term_text.gd")
 const Glossary := preload("res://scenes/ui/glossary.gd")
+const Deeds := preload("res://scripts/rules/deeds.gd")
+const Brand := preload("res://scripts/rules/brand.gd")
 const ABIL := ["str", "dex", "con", "int", "wis", "cha"]
 
 
-static func build(c: Node) -> Control:
+static func build(c: Node, world: Dictionary = {}) -> Control:
 	var panel := PanelContainer.new()
 	var sb := S.panel(4, S.BRONZE_DARK, Color(0.085, 0.07, 0.058, 0.96), 1)
 	sb.set_content_margin_all(10)
@@ -44,6 +46,11 @@ static func build(c: Node) -> Control:
 		parts.append(UiText.t("class_level") % [c.level, UiText.name_of(cls.get("name", {"ko": "", "en": ""}))])
 	var lv := _center(_label(" / ".join(parts), 17, S.TEXT, true))
 	v.add_child(lv)
+	var note := _story_line(c, world)
+	if not note.is_empty():
+		var l := _center(_label(UiText.name_of(note[0]), 13, note[1], false))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(l)
 	var ab := HBoxContainer.new()
 	ab.alignment = BoxContainer.ALIGNMENT_CENTER
 	ab.add_theme_constant_override("separation", 2)
@@ -95,6 +102,20 @@ static func build(c: Node) -> Control:
 		ic.kind = "feature:" + fid
 		v.add_child(_row(ic, UiText.name_of(fd.get("name", {"ko": fid, "en": fid})), "", Glossary.plain(UiText.name_of(fd.get("desc", {"ko": "", "en": ""})))))
 	return panel
+
+
+## 이야기 한 줄(2026-12-25): 동료 = 당신을 어떻게 보는지, 낙인을 받은 이 = 손등 빛 세 단계(숫자는 보이지 않는다)
+static func _story_line(c: Node, world: Dictionary) -> Array:
+	if world.is_empty():
+		return []
+	if RulesDB.has_entry("regard", str(c.name)):
+		return [Deeds.regard_line(world, str(c.name)), S.TEXT_DIM]
+	if Brand.holder(world) != c or c.get_meta("spec").get("brand", []).is_empty() or "clear_eyes" in c.get_meta("spec")["brand"]:
+		return []
+	var f: Dictionary = world.get("flags", {})
+	if f.has("brand_tinted"):
+		return [UiText.TEXT["brand_glow_3"], Color(0.98, 0.72, 0.3)]
+	return [UiText.TEXT["brand_glow_2"], Color(0.86, 0.66, 0.38)] if f.has("brand_used") else [UiText.TEXT["brand_glow_1"], Color(0.68, 0.58, 0.44)]
 
 
 static func _subclass_name(c: Node) -> String:

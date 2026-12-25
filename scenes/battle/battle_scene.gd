@@ -344,6 +344,7 @@ func _ready() -> void:
 		_refresh()  # 플래그로 나타난 인물의 그림(story_spawns)
 	if args.has("journal"):
 		hud._toggle_journal()
+		journal._pick(str(args["journal"]).trim_prefix("1"))  # --journal=people·news·names·<퀘스트>
 	if args.has("map_win"):
 		map_win.toggle()  # 캡처: --map_win=1 큰 지도
 	if args.has("spellbook"):

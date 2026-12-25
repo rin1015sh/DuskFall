@@ -193,6 +193,6 @@
       ],
       "end": true
     },
-    {"id": "paid", "text": {"ko": "(레오닉이 모자를 깊이 쓴다. 파티를 둘러본다. 셈을 한다.) …하나와 이천. (그녀가 한 사람을 가리킨다. 등불이 그쪽으로 기운다.)", "en": "(Leonic pulls her hat low. Looks around the party. Counts.) ...One, and two thousand. (She points at someone. The lamp tilts toward them.)"}, "effects": [{"type": "set_flag", "flag": "leonic_paid_with_ally"}, {"type": "brand", "op": "lend_ally", "by": "leonic"}], "end": true}
+    {"id": "paid", "text": {"ko": "(레오닉이 모자를 깊이 쓴다. 파티를 둘러본다. 셈을 한다.) …하나와 이천. (그녀가 한 사람을 가리킨다. 등불이 그쪽으로 기운다.)", "en": "(Leonic pulls her hat low. Looks around the party. Counts.) ...One, and two thousand. (She points at someone. The lamp tilts toward them.)"}, "effects": [{"type": "set_flag", "flag": "leonic_paid_with_ally"}, {"type": "brand", "op": "lend_ally", "by": "leonic"}], "end": true, "pose": "point"}
   ]
 }

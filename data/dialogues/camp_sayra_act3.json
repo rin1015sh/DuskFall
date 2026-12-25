@@ -205,13 +205,6 @@
         }
       ]
     },
-    {
-      "id": "bye",
-      "text": {
-        "ko": "(사이라가 고개를 끄덕인다.)",
-        "en": "(Sayra nods.)"
-      },
-      "end": true
-    }
+    {"id": "bye", "text": {"ko": "(사이라가 고개를 끄덕인다.)", "en": "(Sayra nods.)"}, "end": true, "pose": "nod"}
   ]
 }

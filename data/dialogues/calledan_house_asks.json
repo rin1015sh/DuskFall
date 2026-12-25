@@ -41,24 +41,7 @@
    ]
   },
   {"id": "wake", "text": {"ko": "(받아 적는다. 물, 담요, 등.) 몇 명분입니까. …전부요. 네. 전부. (처음 받아 본 지시처럼 뛰어간다)", "en": "(He writes it down. Water, blankets, lamp.) For how many? …All of them. Yes. All of them. (He runs off as if it were the first order anyone ever gave him.)"}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wake"}, {"type": "standing", "community": "mill", "add": 1, "why": {"ko": "쉼터 사람들이 깨어날 준비를 시켰다", "en": "Had the sanctuary made ready for its sleepers to wake"}}, {"type": "xp", "add": 150}], "end": true},
-  {
-   "id": "wait",
-   "text": {
-    "ko": "네. 그대로. (고개를 숙인다) 원장님도 늘 그렇게 말씀하셨습니다.",
-    "en": "Yes. As it is. (He bows.) That's what the Abbess always said, too."
-   },
-   "effects": [
-    {
-     "type": "set_flag",
-     "flag": "house_orders_given"
-    },
-    {
-     "type": "set_flag",
-     "flag": "house_told_wait"
-    }
-   ],
-   "end": true
-  },
+  {"id": "wait", "text": {"ko": "네. 그대로. (고개를 숙인다) 원장님도 늘 그렇게 말씀하셨습니다.", "en": "Yes. As it is. (He bows.) That's what the Abbess always said, too."}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wait"}], "end": true, "pose": "bow"},
   {
    "id": "free",
    "text": {

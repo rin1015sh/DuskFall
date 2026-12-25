@@ -13,6 +13,7 @@ const Stealth := preload("res://scripts/rules/stealth.gd")
 const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const AfterTalk := preload("res://scripts/rules/after_talk.gd")
+const TalkPose := preload("res://scenes/battle/talk_pose.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
@@ -83,6 +84,7 @@ func _show_dialogue() -> void:
 	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null
 	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
 	_draw_speakers()
+	_gesture()
 	s.dlg_text.clear()
 	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
 	for l: Dictionary in s.dlg.extra_lines:
@@ -116,6 +118,19 @@ func _show_dialogue() -> void:
 			n += 1
 	s.dlg_use_insp.text = UiText.t("use_inspiration") % int(s.world.get("inspiration", 0))
 	_fit_options.call_deferred()
+
+
+## 노드가 바뀌면 말하는 이가 몸짓을 한다. 내가 고른 말에는 내 쪽이 먼저 짧게 말한다(talk_pose.gd)
+var _posed := ""
+
+func _gesture() -> void:
+	var n: Dictionary = s.dlg.node()
+	var key := "%s/%s" % [s.dlg.data["id"], n.get("id", "")]
+	if key == _posed or n.is_empty():
+		return  # 말하는 사람만 바꿨을 때는 다시 하지 않는다
+	_posed = key
+	if s.dlg.npc != null and is_instance_valid(s.dlg.npc):
+		TalkPose.play(s.views.get(s.dlg.npc), TalkPose.of_node(n, key.hash()))
 
 
 ## 선택지 줄 높이를 화면에 맞춘다: 다 들어가면 그대로, 넘치면 그 안에서 굴린다.
@@ -169,6 +184,7 @@ func _choose_option(index: int) -> void:
 
 
 func _finish_choice(index: int, opts: Dictionary) -> void:
+	TalkPose.play(s.views.get(s.dlg.speaker), "say_b" if index % 2 else "say_a")
 	var r: Dictionary = s.dlg.choose(index, opts)
 	if r.get("swapped", false):
 		# 파티 교대(캠프 대기 동료와의 대화): 말한 사람은 캠프로, 들어온 동료를 고른다

@@ -16,7 +16,7 @@
   {"id": "left", "text": {"ko": "「서쪽 능선 너머로 갔어. 발에 뭘 쥐고. 마주쳤는데 서로 돌아갔지.」 게르트가 빈 화살통을 내려놓는다. 「이건 이제 됐어. 자네 가져.」", "en": "\"She went over the west ridge with something in her claws. Our eyes met, and we both went another way.\" Gert sets the empty quiver down. \"Here. I won't be needing the rest of my kit.\""}, "options": [{"text": {"ko": "짐을 받는다.", "en": "Take it."}, "effects": [{"type": "set_flag", "flag": "nh_gert_paid"}, {"type": "give_item", "item": "potion_of_healing", "count": 2}, {"type": "give_item", "item": "antidote"}, {"type": "gold", "add": 40}, {"type": "xp", "add": 45}, {"type": "end"}]}]},
   {"id": "calm", "text": {"ko": "게르트가 염소에게 풀을 먹인다. 염소는 이제 제 이름이 있다.", "en": "Gert is feeding the goat. It has a name now."}, "options": [{"text": {"ko": "지나간다.", "en": "Move on."}, "effects": [{"type": "end"}]}]},
   {"id": "again", "text": {"ko": "「아직 저 위에 있어.」", "en": "\"She's still up there.\""}, "options": [{"text": {"ko": "「둥지에서 알이 없어졌습니다. 샌들 자국이 있었고요.」", "en": "\"An egg is gone from her nest. There were sandal prints.\""}, "requires": ["nh_egg_stolen", "!nh_egg_known"], "goto": "egg"}, {"text": {"ko": "「미끼 이야기를 다시 해 주세요.」", "en": "\"Tell me about the bait again.\""}, "goto": "how"}, {"text": {"ko": "「다녀오겠습니다.」", "en": "\"We'll be back.\""}, "goto": "bye"}]},
-  {"id": "bye", "text": {"ko": "게르트가 고개만 끄덕인다.", "en": "Gert only nods."}, "effects": [{"type": "set_flag", "flag": "nh_gert_met"}], "end": true}
+  {"id": "bye", "text": {"ko": "게르트가 고개만 끄덕인다.", "en": "Gert only nods."}, "effects": [{"type": "set_flag", "flag": "nh_gert_met"}], "end": true, "pose": "nod"}
  ],
  "source": "original"
 }

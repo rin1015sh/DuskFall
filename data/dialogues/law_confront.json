@@ -288,36 +288,7 @@
     }
    ]
   },
-  {
-   "id": "let_go_fear",
-   "text": {
-    "ko": "(한 걸음 물러난다) …아니요. 저도 집에 가야죠. 저는 아무것도 못 봤어요.",
-    "en": "(They step back.) …No. I've a home to get to. I saw nothing."
-   },
-   "options": [
-    {
-     "text": {
-      "ko": "(자리를 뜬다)",
-      "en": "(Leave)"
-     },
-     "effects": [
-      {
-       "type": "law",
-       "do": "let_go"
-      },
-      {
-       "type": "regard",
-       "marks": [
-        "cruelty"
-       ]
-      },
-      {
-       "type": "end"
-      }
-     ]
-    }
-   ]
-  },
+  {"id": "let_go_fear", "text": {"ko": "(한 걸음 물러난다) …아니요. 저도 집에 가야죠. 저는 아무것도 못 봤어요.", "en": "(They step back.) …No. I've a home to get to. I saw nothing."}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "law", "do": "let_go"}, {"type": "regard", "marks": ["cruelty"]}, {"type": "end"}]}], "pose": "startle"},
   {
    "id": "unmoved",
    "text": {

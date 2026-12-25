@@ -152,6 +152,40 @@ func _draw() -> void:
 	draw_circle(_c, 19.5 * _k, Color(0.02, 0.02, 0.025))
 	draw_circle(_c, 15.0 * _k, Color(_col, 0.07))
 	_motif(sp[0])
+	_shape_mark(shape_of(kind))
+
+
+## 주문 범위 모양(2026-12-25 C12): 같은 문양을 쓰는 주문(불꽃 7종 등)을 모양으로 가른다 — 원·원뿔·선·네모. 단일 대상은 없음
+static func shape_of(key: String) -> String:
+	if not key.begins_with("spell:"):
+		return ""
+	var area: Variant = RulesDB.get_entry("spell", key.trim_prefix("spell:")).get("area")
+	if area == null:
+		return ""
+	return {"sphere": "ring", "cylinder": "ring", "emanation": "aura", "cone": "cone", "line": "line", "cube": "square"}.get(str((area as Dictionary).get("shape", "")), "")
+
+
+## 오른쪽 위 모서리에 작게(주문 레벨 숫자는 오른쪽 아래, 비용 점은 왼쪽 위라 비어 있다)
+func _shape_mark(shape: String) -> void:
+	if shape == "":
+		return
+	var c := _p(13.2, -13.2)
+	var r := 4.6 * _k
+	var col := Color(0.96, 0.9, 0.76, _col.a)
+	draw_circle(c, r + 2.6 * _k, Color(0.02, 0.02, 0.025, 0.92))
+	var w := maxf(1.2, 1.5 * _k)
+	match shape:
+		"ring":
+			draw_arc(c, r, 0.0, TAU, 20, col, w, true)
+		"aura":  # 나를 둘러싼 범위 — 가운데 점
+			draw_arc(c, r, 0.0, TAU, 20, col, w, true)
+			draw_circle(c, r * 0.36, col)
+		"cone":
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-r, r * 0.9), c + Vector2(-r * 0.1, -r), c + Vector2(r, r * 0.1)]), col)
+		"line":
+			draw_line(c + Vector2(-r, r), c + Vector2(r, -r), col, w * 1.6, true)
+		"square":
+			draw_rect(Rect2(c - Vector2(r, r) * 0.85, Vector2(r, r) * 1.7), col, false, w)
 
 
 # ---------- 붓획 도구(빛 번짐 3겹 + 심) ----------

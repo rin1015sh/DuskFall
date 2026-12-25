@@ -133,20 +133,7 @@
       ],
       "end": true
     },
-    {
-      "id": "claim",
-      "text": {
-        "ko": "(그가 당신 손을 본다. 반원 — 또는 꽉 찬 원.) …그래. 너라면. 내 손이 아니어도 좋다고 했지. 거짓말이 아니었다. (한 걸음 물러난다) 끝을 남길지 없앨지는 네가 정해라. 다만 — 잡아라.",
-        "en": "(He looks at your hand. The half-circle — or the full one.) ...Yes. You. I said it needn't be my hand. That wasn't a lie. (He steps back.) Whether to keep endings or end them is yours to decide. Only — catch it."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "act3_claimed_seat"
-        }
-      ],
-      "end": true
-    },
+    {"id": "claim", "text": {"ko": "(그가 당신 손을 본다. 반원 — 또는 꽉 찬 원.) …그래. 너라면. 내 손이 아니어도 좋다고 했지. 거짓말이 아니었다. (한 걸음 물러난다) 끝을 남길지 없앨지는 네가 정해라. 다만 — 잡아라.", "en": "(He looks at your hand. The half-circle — or the full one.) ...Yes. You. I said it needn't be my hand. That wasn't a lie. (He steps back.) Whether to keep endings or end them is yours to decide. Only — catch it."}, "effects": [{"type": "set_flag", "flag": "act3_claimed_seat"}], "end": true, "pose": "startle"},
     {
       "id": "fight",
       "text": {
@@ -181,7 +168,7 @@
   {"id": "q3_ash", "text": {"ko": "(낙인이 재가 되어 손등에서 떨어진다. 그가 그 재를 눈으로 좇는다. 오래.) …그래. 남의 손으로는 안 되는구나. 140년 동안 내 손으로도 못 한 걸.", "en": "(The mark falls from the back of your hand as ash. He follows it down with his eyes, for a long time.) …So. It cannot be done with another's hand. Nor with mine, in a hundred and forty years."}, "effects": [{"type": "set_flag", "flag": "king_q3"}, {"type": "set_flag", "flag": "mark_ash_fallen"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "weigh"}]},
   {"id": "q3_yes", "text": {"ko": "(긴 침묵. 바람이 이름처럼 들린다.) …그렇구나.", "en": "(A long silence. The wind sounds like names.) …I see."}, "effects": [{"type": "set_flag", "flag": "king_q3"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "weigh"}]},
   {"id": "q3_no", "text": {"ko": "다르지 않구나. 우리는 다르지 않아. (웃지 않는다)", "en": "No different, then. We are no different. (He isn't smiling.)"}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "weigh"}]},
-  {"id": "weigh", "text": {"ko": "(종이 한 번 운다. 그가 세 물음을 손가락으로 되짚는다.)", "en": "(The bell sounds once. He counts the three questions back on his fingers.)"}, "options": [{"text": {"ko": "(그의 손이 내려오기를 기다린다)", "en": "(Wait for his hand to come down)"}, "goto": "yield", "requires": ["king_q1|king_q2", "king_q2|king_q3", "king_q1|king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["king_q1", "!king_q2", "!king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["!king_q1", "king_q2", "!king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["!king_q1", "!king_q2", "king_q3"]}, {"text": {"ko": "(답이 되지 못했다. 칼을 뽑는다)", "en": "(None of it was an answer. Draw your sword)"}, "goto": "fight", "requires": ["!king_q1", "!king_q2", "!king_q3"]}]},
+  {"id": "weigh", "text": {"ko": "(종이 한 번 운다. 그가 세 물음을 손가락으로 되짚는다.)", "en": "(The bell sounds once. He counts the three questions back on his fingers.)"}, "options": [{"text": {"ko": "(그의 손이 내려오기를 기다린다)", "en": "(Wait for his hand to come down)"}, "goto": "yield", "requires": ["king_q1|king_q2", "king_q2|king_q3", "king_q1|king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["king_q1", "!king_q2", "!king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["!king_q1", "king_q2", "!king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["!king_q1", "!king_q2", "king_q3"]}, {"text": {"ko": "(답이 되지 못했다. 칼을 뽑는다)", "en": "(None of it was an answer. Draw your sword)"}, "goto": "fight", "requires": ["!king_q1", "!king_q2", "!king_q3"]}], "pose": "point"},
   {"id": "shaken", "text": {"ko": "(그가 한숨을 쉰다. 해를 쥔 손 하나가 이미 조금 풀려 있다.) 하나는 맞았다. 하나로는 모자라. …와라. (빛이 그의 손에서 칼처럼 늘어난다. 아까보다 짧다.)", "en": "(He sighs. One of the hands that holds the sun has already loosened.) You were right about one. One isn't enough. …Come, then. (Light draws out of his hand like a blade. It's shorter than it was.)"}, "effects": [{"type": "weaken", "hp": 0.75}, {"type": "set_flag", "flag": "vesperon_fight"}, {"type": "result_flags", "flags": ["act3_vesperon_fell"], "on": "defeat"}, {"type": "hostile"}], "end": true}
   ]
 }

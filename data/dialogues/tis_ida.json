@@ -113,24 +113,7 @@
       ],
       "end": true
     },
-    {
-      "id": "knew",
-      "text": {
-        "ko": "(이다가 웃는다.) 네. 알아요. 그래도 듣고 싶었어요. 거짓말인 거 알면서 듣는 것도… 위로가 되거든요. (티스가 고개를 숙인다.) 돈은 됐어요. 대신 진짜 이름 알려 줘요. (티스) …티스예요. 티스 마르로우.",
-        "en": "(Ida smiles.) Yes. I know. I still wanted to hear it. Hearing a lie you know is a lie... can be a comfort too. (Tis bows her head.) Keep the money. Just tell me your real name. (Tis) ...Tis. Tis Marrow."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "tis_widow_told"
-        },
-        {
-          "type": "xp",
-          "add": 100
-        }
-      ],
-      "end": true
-    },
+    {"id": "knew", "text": {"ko": "(이다가 웃는다.) 네. 알아요. 그래도 듣고 싶었어요. 거짓말인 거 알면서 듣는 것도… 위로가 되거든요. (티스가 고개를 숙인다.) 돈은 됐어요. 대신 진짜 이름 알려 줘요. (티스) …티스예요. 티스 마르로우.", "en": "(Ida smiles.) Yes. I know. I still wanted to hear it. Hearing a lie you know is a lie... can be a comfort too. (Tis bows her head.) Keep the money. Just tell me your real name. (Tis) ...Tis. Tis Marrow."}, "effects": [{"type": "set_flag", "flag": "tis_widow_told"}, {"type": "xp", "add": 100}], "end": true, "pose": "bow"},
     {
       "id": "voiced",
       "text": {
