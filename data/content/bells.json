@@ -1,0 +1,262 @@
+{
+ "schema": "bell_v1",
+ "note_ko": "일곱 번의 종(bells.gd). when = 울리는 조건, left = 그 맵을 다녀온 뒤, news = 그때 떠도는 소식(조건 맞는 것 세 줄까지). 깃발 bell_<n>이 켜진다",
+ "bells": [
+  {
+   "id": "bell_1",
+   "n": 1,
+   "when": [],
+   "note_ko": "게임이 시작되는 밤 — 셋째 닻이 끊어졌다",
+   "news": [],
+   "source": "original"
+  },
+  {
+   "id": "bell_2",
+   "n": 2,
+   "when": [
+    "act2_started"
+   ],
+   "note_ko": "경계를 넘음",
+   "news": [
+    {
+     "text": {
+      "ko": "헌납 행렬에서 빠져나온 피난민들이 호박 평원의 낡은 방앗간에 자리를 잡았다. 바퀴는 안 돌지만 지붕은 있다고, 다들 같은 말을 한다.",
+      "en": "The refugees who slipped the tithe have settled in the old mill on the amber plain. The wheel won't turn but there's a roof, they all say, in the same words."
+     },
+     "when": [
+      "act1_refugees_saved"
+     ]
+    },
+    {
+     "text": {
+      "ko": "바르탄에서 다음 행렬의 명단을 적기 시작했다. 이번에는 빈칸부터 만들어 두었다.",
+      "en": "In Vartan they've begun the list for the next procession. This time they drew the blank lines first."
+     },
+     "when": [
+      "act1_refugees_given"
+     ]
+    },
+    {
+     "text": {
+      "ko": "오드릭 바르탄이 장부를 태웠다. 재를 센 사람이 있다고 한다.",
+      "en": "Odric Vartan burned the ledgers. They say somebody counted the ashes."
+     },
+     "when": [
+      "act1_odric_blackmailed"
+     ]
+    },
+    {
+     "text": {
+      "ko": "옛 농가에 굴뚝 연기가 난다. 회색귀들이 빵 굽는 법을 두고 싸운다.",
+      "en": "There's smoke from the old farm's chimney. The Greyears are fighting over how to bake bread."
+     },
+     "when": [
+      "goblins_resettled"
+     ]
+    },
+    {
+     "text": {
+      "ko": "잿개울 언덕의 굴이 비었다. 지나는 사람마다 돌을 하나씩 얹어, 입구가 무덤처럼 보인다.",
+      "en": "The burrow on Ashbrook hill stands empty. Every passer-by leaves a stone, and the mouth has begun to look like a grave."
+     },
+     "when": [
+      "goblins_sold|goblins_slain"
+     ]
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "bell_3",
+   "n": 3,
+   "left": "house_of_evening",
+   "when": [
+    "house_truth_seen|house_protected|house_seized|house_kept_freed"
+   ],
+   "note_ko": "저녁의 집을 떠남",
+   "news": [
+    {
+     "text": {
+      "ko": "저녁의 집에서 풀려난 이들이 줄지어 동쪽으로 걷는다. 맨 앞의 사람은 자기 이름을 계속 중얼거린다.",
+      "en": "Those freed from the House of Evening are walking east in a line. The one in front keeps repeating their own name."
+     },
+     "when": [
+      "house_kept_freed"
+     ]
+    },
+    {
+     "text": {
+      "ko": "저녁의 집 굴뚝에서 다시 연기가 난다. 오늘은 순례자를 받지 않는다고 써 붙였다. 내일은 받는다고.",
+      "en": "The House of Evening's chimney is smoking again. The notice says no pilgrims today. Tomorrow, it says, as usual."
+     },
+     "when": [
+      "house_protected"
+     ]
+    },
+    {
+     "text": {
+      "ko": "재망토들이 저녁의 집 지붕에 깃발을 꽂았다. 부엌에서는 아직 같은 수프를 끓인다.",
+      "en": "The Ashcloaks have planted a banner on the House of Evening. The kitchen still makes the same soup."
+     },
+     "when": [
+      "house_seized"
+     ]
+    },
+    {
+     "text": {
+      "ko": "고요골이 한 줄 더 굳었다. 어제 말하던 사람이 말하던 입 모양 그대로다.",
+      "en": "Another row of Stillvale has gone stiff. A man who was talking yesterday still has the shape of the word in his mouth."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "bell_4",
+   "n": 4,
+   "when": [
+    "seventh_anchor_cut|seventh_anchor_kept"
+   ],
+   "note_ko": "관문의 닻",
+   "news": [
+    {
+     "text": {
+      "ko": "일곱째 관문에서 사람들이 깨어났다. 첫날 한 일은 밀린 빨래를 걷는 것이었다.",
+      "en": "People have woken at the Seventh Gate. The first thing they did was take in fifteen years of washing."
+     },
+     "when": [
+      "seventh_anchor_cut"
+     ]
+    },
+    {
+     "text": {
+      "ko": "관문의 기사는 아직 해를 붙들고 있다. 순찰이 두 배로 늘었고, 아무도 까닭을 묻지 않는다.",
+      "en": "The knight at the Gate still holds the sun. The patrols have doubled, and no one asks why."
+     },
+     "when": [
+      "seventh_anchor_kept"
+     ]
+    },
+    {
+     "text": {
+      "ko": "해가 손가락 한 마디 내려앉았다. 호박 평원의 그림자가 도랑 하나를 더 건넜다.",
+      "en": "The sun has settled by a finger's width. The shadows on the amber plain have crossed one more ditch."
+     },
+     "when": [
+      "seventh_anchor_cut"
+     ]
+    },
+    {
+     "text": {
+      "ko": "첫 닻을 지키던 테반이 짐을 쌌다. 문은 잠그지 않았다.",
+      "en": "Teven, who kept the first anchor, has packed. He left the door unlocked."
+     },
+     "when": [
+      "seventh_anchor_kept",
+      "!dead_teven",
+      "knows_teven_why"
+     ]
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "bell_5",
+   "n": 5,
+   "when": [
+    "bruna_goddess_released|bruna_mantle_taken|bruna_voice_embraced|olune_released|olune_given_to_king|act3_started"
+   ],
+   "note_ko": "올루네의 결말",
+   "news": [
+    {
+     "text": {
+      "ko": "바르탄이 경계에 먹혔다. 영지의 깃발은 펄럭이던 모양대로 멈췄다. 빠져나온 이들은 칼레단 쪽으로 걷는다.",
+      "en": "The border has swallowed Vartan. The banners stopped mid-wave. Those who got out are walking toward Calledan."
+     }
+    },
+    {
+     "text": {
+      "ko": "신전마다 종이 저절로 한 번 울렸다. 어디서는 누가 처음으로 죽었고, 식구들은 울면서 고마워했다.",
+      "en": "In every temple a bell rang once by itself. Somewhere, for the first time, somebody died, and the family wept and gave thanks."
+     },
+     "when": [
+      "bruna_goddess_released|olune_released"
+     ]
+    },
+    {
+     "text": {
+      "ko": "올루네의 신상들이 눈을 감았다. 깎은 사람들은 원래 뜨고 있었다고 한다.",
+      "en": "Olune's statues have closed their eyes. Their carvers swear they were made open."
+     },
+     "when": [
+      "olune_given_to_king|bruna_voice_embraced"
+     ]
+    },
+    {
+     "text": {
+      "ko": "길에서 죽어 가던 사람들이 같은 꿈을 꾸었다. 브루나라는 사람이 손을 잡고 있었다고 한다.",
+      "en": "The dying on the roads all had the same dream. Someone called Bruna was holding their hand."
+     },
+     "when": [
+      "bruna_mantle_taken"
+     ]
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "bell_6",
+   "n": 6,
+   "when": [
+    "last_night_seen"
+   ],
+   "note_ko": "마지막 야영",
+   "news": [
+    {
+     "text": {
+      "ko": "하루장터가 문을 닫았다. 빚꾼들이 마지막 모래를 나눠 갖고, 아무도 더 달라고 하지 않았다.",
+      "en": "The Lent Market has shut its gates. The debtors shared out the last of the sand, and nobody asked for more."
+     },
+     "when": [
+      "lm_market_freed"
+     ]
+    },
+    {
+     "text": {
+      "ko": "하루장터가 하루를 통째로 문 닫았다. 저울을 광장으로 옮긴다고 한다.",
+      "en": "The Lent Market has closed for a whole day. They say it's moving its scales to the city square."
+     },
+     "when": [
+      "!lm_market_freed"
+     ]
+    },
+    {
+     "text": {
+      "ko": "칼레단 광장에 사람이 찬다. 서로 어디서 왔는지는 묻는데, 얼마나 있을 건지는 묻지 않는다.",
+      "en": "Calledan's square is filling. They ask each other where they've come from. Nobody asks how long they'll stay."
+     }
+    },
+    {
+     "text": {
+      "ko": "종골의 물이 빠진 자리에 누가 보리를 뿌렸다. 싹이 나려면 해가 져야 한다는 것을 아는 사람이다.",
+      "en": "Somebody sowed barley where Bellhollow's water used to be. Somebody who knows a seed needs a night to sprout."
+     },
+     "when": [
+      "db_bell_right|db_bell_broken"
+     ]
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "bell_7",
+   "n": 7,
+   "when": [
+    "act3_vesperon_fell|act3_vesperon_yielded|act3_sided_with_vesperon|act3_claimed_seat|act3_walked_away"
+   ],
+   "note_ko": "해시계탑 꼭대기",
+   "news": [],
+   "source": "original"
+  }
+ ]
+}

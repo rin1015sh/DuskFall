@@ -103,6 +103,8 @@ func _show_dialogue() -> void:
 				tag = "  [DC %d · %d%%]" % [o["dc"], roundi(o["chance"] * 100)]
 			elif o["kind"] == "save":
 				tag = "  [%s DC %d]" % [o["ability"].to_upper(), o["dc"]]
+			if o.get("weighs", false):
+				tag += "  — " + UiText.t("dlg_weighs")
 			b.text = "%d. %s%s" % [n, UiText.name_of(o["text"]), tag]
 			if o.has("tag"):  # 내가 누구라서 할 수 있는 말(talk_tokens.gd)
 				b.text = "%d. [%s] %s%s" % [n, UiText.name_of(o["tag"]), UiText.name_of(o["text"]), tag]

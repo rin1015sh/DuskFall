@@ -72,4 +72,22 @@ func show_for(world: Dictionary) -> void:
 		var sp := Control.new()
 		sp.custom_minimum_size = Vector2(0, 8)
 		body.add_child(sp)
+	_news(world)
 	visible = true
+
+
+## 종이 울릴 때마다 들려온 소식(bells.gd) — 새것이 위
+func _news(world: Dictionary) -> void:
+	var list: Array = world.get("news", [])
+	if list.is_empty():
+		return
+	body.add_child(S.title(UiText.t("news_title"), 17))
+	for i in range(list.size() - 1, -1, -1):
+		if i < list.size() - 1 and int(list[i]["bell"]) != int(list[i + 1]["bell"]):
+			body.add_child(HSeparator.new())
+		var l := Label.new()
+		l.text = UiText.name_of(list[i]["text"])
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 14)
+		l.add_theme_color_override("font_color", S.TEXT if int(list[i]["bell"]) == int(list[-1]["bell"]) else S.TEXT_DIM)
+		body.add_child(l)

@@ -1,0 +1,91 @@
+{
+ "$comment": "마을 사람들이 주고받는 말(daily.gd). by = who의 차례",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "gossips"
+ ],
+ "properties": {
+  "schema": {
+   "const": "gossip_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "gossips": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "source",
+     "map",
+     "who",
+     "lines"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "source": {
+      "type": "string"
+     },
+     "note_ko": {
+      "type": "string"
+     },
+     "map": {
+      "type": "string"
+     },
+     "who": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "when": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "by",
+        "text"
+       ],
+       "properties": {
+        "by": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "object",
+         "required": [
+          "ko",
+          "en"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "ko": {
+           "type": "string"
+          },
+          "en": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

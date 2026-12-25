@@ -1,0 +1,1010 @@
+{
+ "schema": "chore_v1",
+ "note_ko": "일감표(daily.gd): 종마다 달리 쓰려면 when에 bell_<n>. 자리는 문에서 두 칸 넘게 떨어진 빈칸",
+ "chores": [
+  {
+   "id": "ashbrook_vale_farm_settler_a",
+   "map": "ashbrook_vale",
+   "who": "farm_settler_a",
+   "round": [
+    {
+     "cell": [
+      22,
+      112
+     ],
+     "act": "tend",
+     "sec": 9
+    },
+    {
+     "cell": [
+      21,
+      104
+     ],
+     "act": "carry",
+     "sec": 5
+    },
+    {
+     "cell": [
+      26,
+      116
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "ashbrook_vale_farm_settler_b",
+   "map": "ashbrook_vale",
+   "who": "farm_settler_b",
+   "round": [
+    {
+     "cell": [
+      24,
+      114
+     ],
+     "act": "sweep",
+     "sec": 8
+    },
+    {
+     "cell": [
+      24,
+      105
+     ],
+     "act": "draw",
+     "sec": 7
+    },
+    {
+     "cell": [
+      28,
+      110
+     ],
+     "act": "look",
+     "sec": 5
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "vartan_march_refugee_0",
+   "map": "vartan_march",
+   "who": "refugee_0",
+   "round": [
+    {
+     "cell": [
+      66,
+      92
+     ],
+     "act": "sit",
+     "sec": 9
+    },
+    {
+     "cell": [
+      64,
+      96
+     ],
+     "act": "draw",
+     "sec": 6
+    },
+    {
+     "cell": [
+      70,
+      88
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "vartan_march_refugee_1",
+   "map": "vartan_march",
+   "who": "refugee_1",
+   "round": [
+    {
+     "cell": [
+      74,
+      93
+     ],
+     "act": "mend",
+     "sec": 10
+    },
+    {
+     "cell": [
+      73,
+      88
+     ],
+     "act": "carry",
+     "sec": 5
+    },
+    {
+     "cell": [
+      79,
+      92
+     ],
+     "act": "look",
+     "sec": 6
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "vartan_march_refugee_3",
+   "map": "vartan_march",
+   "who": "refugee_3",
+   "round": [
+    {
+     "cell": [
+      80,
+      95
+     ],
+     "act": "look",
+     "sec": 6
+    },
+    {
+     "cell": [
+      81,
+      91
+     ],
+     "act": "carry",
+     "sec": 5
+    },
+    {
+     "cell": [
+      72,
+      95
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "vartan_march_refugee_5",
+   "map": "vartan_march",
+   "who": "refugee_5",
+   "round": [
+    {
+     "cell": [
+      88,
+      88
+     ],
+     "act": "pray",
+     "sec": 9
+    },
+    {
+     "cell": [
+      89,
+      95
+     ],
+     "act": "sit",
+     "sec": 10
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "vartan_march_mio_mother",
+   "map": "vartan_march",
+   "who": "mio_mother",
+   "round": [
+    {
+     "cell": [
+      62,
+      87
+     ],
+     "act": "look",
+     "sec": 8
+    },
+    {
+     "cell": [
+      56,
+      88
+     ],
+     "act": "draw",
+     "sec": 7
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "amber_fields_halda",
+   "map": "amber_fields",
+   "who": "halda",
+   "round": [
+    {
+     "cell": [
+      32,
+      108
+     ],
+     "act": "tend",
+     "sec": 12
+    },
+    {
+     "cell": [
+      30,
+      106
+     ],
+     "act": "look",
+     "sec": 7,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "amber_fields_ose",
+   "map": "amber_fields",
+   "who": "ose",
+   "round": [
+    {
+     "cell": [
+      36,
+      119
+     ],
+     "act": "mend",
+     "sec": 9
+    },
+    {
+     "cell": [
+      33,
+      113
+     ],
+     "act": "tend",
+     "sec": 7
+    },
+    {
+     "cell": [
+      38,
+      117
+     ],
+     "act": "look",
+     "sec": 5,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "amber_fields_mill_refugee_0",
+   "map": "amber_fields",
+   "who": "mill_refugee_0",
+   "round": [
+    {
+     "cell": [
+      38,
+      114
+     ],
+     "act": "sweep",
+     "sec": 9
+    },
+    {
+     "cell": [
+      38,
+      107
+     ],
+     "act": "tend",
+     "sec": 8
+    },
+    {
+     "cell": [
+      38,
+      120
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "amber_fields_mill_refugee_1",
+   "map": "amber_fields",
+   "who": "mill_refugee_1",
+   "round": [
+    {
+     "cell": [
+      12,
+      110
+     ],
+     "act": "tend",
+     "sec": 10
+    },
+    {
+     "cell": [
+      20,
+      110
+     ],
+     "act": "carry",
+     "sec": 6
+    },
+    {
+     "cell": [
+      14,
+      116
+     ],
+     "act": "sit",
+     "sec": 9
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "amber_fields_stillvale_0",
+   "map": "amber_fields",
+   "who": "stillvale_0",
+   "round": [
+    {
+     "cell": [
+      70,
+      112
+     ],
+     "act": "look",
+     "sec": 9
+    },
+    {
+     "cell": [
+      67,
+      108
+     ],
+     "act": "draw",
+     "sec": 9
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "amber_fields_stillvale_1",
+   "map": "amber_fields",
+   "who": "stillvale_1",
+   "round": [
+    {
+     "cell": [
+      78,
+      114
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    },
+    {
+     "cell": [
+      82,
+      110
+     ],
+     "act": "sweep",
+     "sec": 8
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "amber_fields_stillvale_3",
+   "map": "amber_fields",
+   "who": "stillvale_3",
+   "round": [
+    {
+     "cell": [
+      86,
+      120
+     ],
+     "act": "sit",
+     "sec": 12
+    },
+    {
+     "cell": [
+      82,
+      116
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "house_of_evening_gardener",
+   "map": "house_of_evening",
+   "who": "gardener",
+   "round": [
+    {
+     "cell": [
+      50,
+      70
+     ],
+     "act": "tend",
+     "sec": 10
+    },
+    {
+     "cell": [
+      46,
+      74
+     ],
+     "act": "draw",
+     "sec": 7
+    },
+    {
+     "cell": [
+      51,
+      63
+     ],
+     "act": "tend",
+     "sec": 8
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "house_of_evening_cook",
+   "map": "house_of_evening",
+   "who": "cook",
+   "round": [
+    {
+     "cell": [
+      112,
+      98
+     ],
+     "act": "tend",
+     "sec": 9
+    },
+    {
+     "cell": [
+      108,
+      95
+     ],
+     "act": "carry",
+     "sec": 5
+    },
+    {
+     "cell": [
+      119,
+      99
+     ],
+     "act": "draw",
+     "sec": 7
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "house_of_evening_novice_0",
+   "map": "house_of_evening",
+   "who": "novice_0",
+   "round": [
+    {
+     "cell": [
+      71,
+      70
+     ],
+     "act": "sweep",
+     "sec": 9
+    },
+    {
+     "cell": [
+      75,
+      74
+     ],
+     "act": "pray",
+     "sec": 8
+    },
+    {
+     "cell": [
+      84,
+      70
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "house_of_evening_novice_1",
+   "map": "house_of_evening",
+   "who": "novice_1",
+   "round": [
+    {
+     "cell": [
+      91,
+      70
+     ],
+     "act": "sweep",
+     "sec": 9
+    },
+    {
+     "cell": [
+      91,
+      63
+     ],
+     "act": "carry",
+     "sec": 5
+    },
+    {
+     "cell": [
+      86,
+      70
+     ],
+     "act": "talk",
+     "sec": 8
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "drowned_bells_oda",
+   "map": "drowned_bells",
+   "who": "oda",
+   "round": [
+    {
+     "cell": [
+      31,
+      19
+     ],
+     "act": "look",
+     "sec": 10
+    },
+    {
+     "cell": [
+      37,
+      17
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    },
+    {
+     "cell": [
+      35,
+      23
+     ],
+     "act": "look",
+     "sec": 7
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "drowned_bells_renna",
+   "map": "drowned_bells",
+   "who": "renna",
+   "round": [
+    {
+     "cell": [
+      48,
+      18
+     ],
+     "act": "mend",
+     "sec": 14
+    },
+    {
+     "cell": [
+      54,
+      20
+     ],
+     "act": "carry",
+     "sec": 5
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "drowned_bells_folk_0",
+   "map": "drowned_bells",
+   "who": "folk_0",
+   "round": [
+    {
+     "cell": [
+      38,
+      23
+     ],
+     "act": "mend",
+     "sec": 12
+    },
+    {
+     "cell": [
+      42,
+      19
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "drowned_bells_folk_1",
+   "map": "drowned_bells",
+   "who": "folk_1",
+   "round": [
+    {
+     "cell": [
+      53,
+      22
+     ],
+     "act": "mend",
+     "sec": 9
+    },
+    {
+     "cell": [
+      50,
+      19
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    },
+    {
+     "cell": [
+      56,
+      26
+     ],
+     "act": "look",
+     "sec": 8
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "drowned_bells_diver_0",
+   "map": "drowned_bells",
+   "who": "diver_0",
+   "round": [
+    {
+     "cell": [
+      38,
+      71
+     ],
+     "act": "look",
+     "sec": 7
+    },
+    {
+     "cell": [
+      32,
+      73
+     ],
+     "act": "carry",
+     "sec": 5
+    },
+    {
+     "cell": [
+      40,
+      68
+     ],
+     "act": "carry",
+     "sec": 5
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "lent_market_folk_0",
+   "map": "lent_market",
+   "who": "folk_0",
+   "round": [
+    {
+     "cell": [
+      34,
+      40
+     ],
+     "act": "talk",
+     "sec": 10,
+     "gossip": true
+    },
+    {
+     "cell": [
+      31,
+      41
+     ],
+     "act": "carry",
+     "sec": 5
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "lent_market_folk_2",
+   "map": "lent_market",
+   "who": "folk_2",
+   "round": [
+    {
+     "cell": [
+      47,
+      46
+     ],
+     "act": "carry",
+     "sec": 5
+    },
+    {
+     "cell": [
+      50,
+      41
+     ],
+     "act": "look",
+     "sec": 5
+    },
+    {
+     "cell": [
+      51,
+      50
+     ],
+     "act": "carry",
+     "sec": 5
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "lent_market_orven",
+   "map": "lent_market",
+   "who": "orven",
+   "round": [
+    {
+     "cell": [
+      15,
+      34
+     ],
+     "act": "sweep",
+     "sec": 9
+    },
+    {
+     "cell": [
+      18,
+      38
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "lent_market_bern",
+   "map": "lent_market",
+   "who": "bern",
+   "round": [
+    {
+     "cell": [
+      67,
+      59
+     ],
+     "act": "tend",
+     "sec": 10
+    },
+    {
+     "cell": [
+      62,
+      61
+     ],
+     "act": "sweep",
+     "sec": 8
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "noonhold_gert",
+   "map": "noonhold",
+   "who": "gert",
+   "round": [
+    {
+     "cell": [
+      50,
+      69
+     ],
+     "act": "mend",
+     "sec": 10
+    },
+    {
+     "cell": [
+      53,
+      64
+     ],
+     "act": "look",
+     "sec": 8
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "noonhold_nona",
+   "map": "noonhold",
+   "who": "nona",
+   "round": [
+    {
+     "cell": [
+      33,
+      68
+     ],
+     "act": "mend",
+     "sec": 11
+    },
+    {
+     "cell": [
+      36,
+      63
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "noonhold_hesta",
+   "map": "noonhold",
+   "who": "hesta",
+   "round": [
+    {
+     "cell": [
+      45,
+      66
+     ],
+     "act": "look",
+     "sec": 10
+    },
+    {
+     "cell": [
+      38,
+      67
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "starwreck_yug",
+   "map": "starwreck",
+   "who": "yug",
+   "round": [
+    {
+     "cell": [
+      35,
+      39
+     ],
+     "act": "tend",
+     "sec": 12
+    },
+    {
+     "cell": [
+      39,
+      41
+     ],
+     "act": "mend",
+     "sec": 8
+    },
+    {
+     "cell": [
+      34,
+      45
+     ],
+     "act": "look",
+     "sec": 6,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "starwreck_madi",
+   "map": "starwreck",
+   "who": "madi",
+   "round": [
+    {
+     "cell": [
+      29,
+      38
+     ],
+     "act": "tend",
+     "sec": 9
+    },
+    {
+     "cell": [
+      33,
+      42
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    },
+    {
+     "cell": [
+      23,
+      40
+     ],
+     "act": "look",
+     "sec": 7
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "seventh_gate_awake_0",
+   "map": "seventh_gate",
+   "who": "awake_0",
+   "round": [
+    {
+     "cell": [
+      38,
+      55
+     ],
+     "act": "sweep",
+     "sec": 9
+    },
+    {
+     "cell": [
+      45,
+      55
+     ],
+     "act": "talk",
+     "sec": 9,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "seventh_gate_awake_1",
+   "map": "seventh_gate",
+   "who": "awake_1",
+   "round": [
+    {
+     "cell": [
+      42,
+      53
+     ],
+     "act": "look",
+     "sec": 9
+    },
+    {
+     "cell": [
+      47,
+      49
+     ],
+     "act": "talk",
+     "sec": 8,
+     "gossip": true
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "seventh_gate_awake_2",
+   "map": "seventh_gate",
+   "who": "awake_2",
+   "round": [
+    {
+     "cell": [
+      33,
+      46
+     ],
+     "act": "mend",
+     "sec": 9
+    },
+    {
+     "cell": [
+      31,
+      41
+     ],
+     "act": "carry",
+     "sec": 5
+    }
+   ],
+   "source": "original"
+  }
+ ]
+}

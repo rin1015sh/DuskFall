@@ -211,6 +211,38 @@ SNEAK = gait(1.0, 8, hip=[-50, -38, -24, -8, 2, -16, -44, -58], knee=[40, 44, 44
 SNEAK["keys"]["hips_pos"] = [[0, [0, -4.2, 0]]]
 
 
+# ---------- 일감(마을 사람 — daily.gd·town_life.gd): 처음과 끝이 같은 고리 ----------
+def cycle(length: float, keys: list) -> dict:
+    joints = {j for _, p in keys for j in p} | set(REST.keys())
+    joints.discard("weapon_r")
+    out: dict = {j: [[t, p.get(j, REST.get(j, [0, 0, 0]))] for t, p in keys] + [[length, keys[0][1].get(j, REST.get(j, [0, 0, 0]))]] for j in sorted(joints)}
+    return {"length": length, "loop": True, "fps": 10, "keys": out}
+
+
+SEAT = {"hip_l": [-82, 0, 8], "knee_l": [84, 0, 0], "hip_r": [-78, 0, -8], "knee_r": [80, 0, 0], "hips_pos": [0, -11.5, -1]}
+CHORES = {
+    "chore_sweep": cycle(1.5, [(0.0, M(STEP, {"shoulder_r": [-52, 34, 0], "elbow_r": [-46, 0, 0], "shoulder_l": [-66, -10, 0], "elbow_l": [-40, 0, 0], "chest": [20, 20, 0], "head": [10, -6, 0]})),
+                               (0.75, M(STEP, {"shoulder_r": [-46, -22, 0], "elbow_r": [-34, 0, 0], "shoulder_l": [-58, -44, 0], "elbow_l": [-52, 0, 0], "chest": [22, -20, 0], "head": [10, 8, 0]}))]),
+    "chore_draw": cycle(1.4, [(0.0, M(STAND, {"shoulder_r": [-104, 6, 0], "elbow_r": [-14, 0, 0], "shoulder_l": [-62, -6, 0], "elbow_l": [-64, 0, 0], "chest": [12, 6, 0], "head": [12, 0, 0]})),
+                              (0.7, M(CROUCH, {"shoulder_r": [-62, 6, 0], "elbow_r": [-66, 0, 0], "shoulder_l": [-106, -6, 0], "elbow_l": [-12, 0, 0], "chest": [18, -6, 0], "head": [14, 0, 0], "hips_pos": [0, -2.6, 0]}))]),
+    "chore_tend": cycle(1.8, [(0.0, M(KNEEL, {"shoulder_r": [-66, 8, 0], "elbow_r": [-18, 0, 0], "shoulder_l": [-56, -8, 0], "elbow_l": [-34, 0, 0], "chest": [32, 4, 0], "head": [8, 0, 0], "hips_pos": [0, -7, 0]})),
+                              (0.9, M(KNEEL, {"shoulder_r": [-54, 20, 0], "elbow_r": [-44, 0, 0], "shoulder_l": [-66, -12, 0], "elbow_l": [-20, 0, 0], "chest": [28, -6, 0], "head": [10, 4, 0], "hips_pos": [0, -7, 0]}))]),
+    "chore_mend": cycle(1.6, [(0.0, M(SEAT, {"shoulder_r": [-40, 26, 0], "elbow_r": [-84, 0, 0], "shoulder_l": [-40, -26, 0], "elbow_l": [-84, 0, 0], "chest": [14, 0, 0], "head": [20, 0, 0]})),
+                              (0.8, M(SEAT, {"shoulder_r": [-58, -10, -14], "elbow_r": [-78, 0, 0], "shoulder_l": [-40, -26, 0], "elbow_l": [-84, 0, 0], "chest": [12, -4, 0], "head": [18, 4, 0]}))]),
+    "chore_talk": cycle(2.6, [(0.0, M(STAND, {"shoulder_r": [-8, 0, -10], "elbow_r": [-24, 0, 0], "head": [0, 0, 0]})),
+                              (0.6, M(STAND, {"shoulder_r": [-44, 0, -24], "elbow_r": [-74, 0, 0], "chest": [2, 6, 0], "head": [-4, -4, 4]})),
+                              (1.1, M(STAND, {"shoulder_r": [-34, -14, -30], "elbow_r": [-58, 0, 0], "chest": [2, -2, 0], "head": [6, 4, 0]})),
+                              (1.7, M(STAND, {"shoulder_r": [-10, 0, -10], "elbow_r": [-28, 0, 0], "shoulder_l": [-26, 0, 16], "elbow_l": [-54, 0, 0], "head": [2, 0, -4]}))]),
+    "chore_sit": cycle(3.6, [(0.0, M(SEAT, {"shoulder_r": [-34, 10, 0], "elbow_r": [-52, 0, 0], "shoulder_l": [-34, -10, 0], "elbow_l": [-52, 0, 0], "chest": [16, 0, 0], "head": [10, 0, 0]})),
+                             (1.8, M(SEAT, {"shoulder_r": [-34, 10, 0], "elbow_r": [-52, 0, 0], "shoulder_l": [-34, -10, 0], "elbow_l": [-52, 0, 0], "chest": [19, 0, 0], "head": [14, 8, 0]}))]),
+    "chore_pray": cycle(3.4, [(0.0, M(KNEEL, {"shoulder_r": [-52, 28, 0], "elbow_r": [-104, 0, 0], "shoulder_l": [-52, -28, 0], "elbow_l": [-104, 0, 0], "chest": [10, 0, 0], "head": [22, 0, 0], "hips_pos": [0, -7, 0]})),
+                              (1.7, M(KNEEL, {"shoulder_r": [-52, 28, 0], "elbow_r": [-104, 0, 0], "shoulder_l": [-52, -28, 0], "elbow_l": [-104, 0, 0], "chest": [16, 0, 0], "head": [28, 0, 0], "hips_pos": [0, -7.3, 0]}))]),
+    "chore_look": cycle(4.0, [(0.0, M(STAND, {"head": [-4, -26, 0], "chest": [0, -6, 0]})),
+                              (1.4, M(STAND, {"shoulder_r": [-118, 20, 0], "elbow_r": [-108, 0, 0], "head": [-10, 6, 0], "chest": [-3, 0, 0]})),
+                              (2.6, M(STAND, {"shoulder_r": [-118, 20, 0], "elbow_r": [-108, 0, 0], "head": [-10, 26, 0], "chest": [-3, 6, 0]}))]),
+}
+
+
 def main() -> None:
     d = json.load(open(PATH))
     anims = [t for t in d["templates"] if t["id"] == "medium"][0]["doll_anims"]
@@ -225,6 +257,7 @@ def main() -> None:
             if name in ("attack_chop", "attack_slash_b"):
                 anims[name + "_2h"] = build(m, True)
     anims.update(DOWNS)
+    anims.update(CHORES)
     for name, (pose, length) in STATES.items():
         anims[name] = still(anims["idle"], pose, None, length)
     for name, a in (("run", RUN), ("sneak", SNEAK)):
@@ -241,7 +274,7 @@ def main() -> None:
     with open(PATH, "w") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print("기본 동작 %d개 → %s" % (n + len(DOWNS) + len(STATES) + 2, PATH))
+    print("기본 동작 %d개 → %s" % (n + len(DOWNS) + len(CHORES) + len(STATES) + 2, PATH))
 
 
 if __name__ == "__main__":

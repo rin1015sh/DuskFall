@@ -39,6 +39,12 @@ signal on_damage_taken(ctx: Dictionary)
 signal on_hp_zero(ctx: Dictionary)
 ## 생물이 한마디 한다(물러나는 적 등 — 화면 알림 줄). text = {ko, en}
 signal on_bark(creature: Object, text: Dictionary)
+## 종이 울렸다(bells.gd): {"n", "news": [{ko, en}]}
+signal on_bell(ctx: Dictionary)
+## 마을 사람이 일감 자리에 닿아 일을 시작한다(daily.gd): {"creature", "act", "sec"}
+signal on_chore(ctx: Dictionary)
+## 마을 사람들이 말을 주고받는다: cast = 생물들, lines = [{"by", "text"}]
+signal on_gossip(cast: Array, lines: Array)
 ## 동료가 플레이어의 일을 마음에 둔다(deeds.gd — sign 1 좋게, −1 언짢게)
 signal on_regard(creature: Object, sign: int)
 ## 회복될 때

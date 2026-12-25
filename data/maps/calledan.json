@@ -1491,7 +1491,8 @@
   {"id": "lg_face_vera", "story_id": "lg_vera", "cell": [84, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_vera", "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"}, "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"}, "when": ["lg_home", "lg_free_vera", "!lg_fled"]},
   {"id": "lg_face_pavel", "story_id": "lg_pavel", "cell": [90, 78], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_pavel", "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"}, "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"}, "when": ["lg_home", "lg_free_pavel", "lg_pavel_turned"]},
   {"id": "lg_face_roen", "story_id": "lg_roen", "cell": [76, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_roen", "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"}, "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"}, "when": ["lg_home", "lg_judge_free"]},
-  {"id": "fence_ruka", "cell": [51, 72], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, 1], "dialogue": "calledan_fence", "name": {"ko": "루카", "en": "Ruka"}, "death_flags": ["dead_ruka"], "look": {"skin": "#a87850", "hair": "#1e1a1c", "tunic": "#3a3440", "hair_style": "hair_short", "outfit_parts": ["shawl"], "accent": "#8a6a3a"}}
+  {"id": "fence_ruka", "cell": [51, 72], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, 1], "dialogue": "calledan_fence", "name": {"ko": "루카", "en": "Ruka"}, "death_flags": ["dead_ruka"], "look": {"skin": "#a87850", "hair": "#1e1a1c", "tunic": "#3a3440", "hair_style": "hair_short", "outfit_parts": ["shawl"], "accent": "#8a6a3a"}},
+  {"id": "halda", "story_id": "halda", "cell": [58, 78], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [1, 0], "name": {"ko": "할다", "en": "Halda"}, "dialogue": "calledan_halda", "when": ["bell_5", "act1_refugees_saved", "!dead_halda"]}
  ],
  "figures": [
   {"id": "feast_0", "cell": [33, 64], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
@@ -2192,21 +2193,7 @@
   ],
   "water": {"col": "#5f8f9a", "deep": "#1c3440", "k": 0.82, "lift": 0.72},
   "air": {"motes": [["petal", 3], ["amber", 3]], "density": 1.1, "haze": 0.1, "mist_col": [0.95, 0.68, 0.34], "mist": [0.8, 1.0, 0.12, 0.0]},
-  "moods": [
-   {"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"},
-   {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]},
-   {"rect": [92, 8, 62, 35], "exposure": 0.95, "tint": [1.0, 0.94, 1.12], "shadow": [0.86, 0.8, 1.12]},
-   {"rect": [56, 106, 98, 25], "exposure": 0.94, "tint": [0.92, 1.0, 1.06], "shadow": [0.8, 0.94, 1.1]},
-   {"rect": [113, 57, 41, 37], "exposure": 0.8, "tint": [0.82, 0.92, 1.14], "shadow": [0.66, 0.78, 1.16]},
-   {"rect": [113, 57, 17, 17], "when": ["ca_lit_a"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [113, 66, 17, 17], "when": ["ca_lit_b"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [113, 77, 17, 17], "when": ["ca_lit_c"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [120, 80, 17, 17], "when": ["ca_lit_d"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [131, 80, 17, 17], "when": ["ca_lit_e"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [140, 74, 17, 17], "when": ["ca_lit_f"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [140, 58, 17, 17], "when": ["ca_lit_g"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [113, 57, 41, 37], "when": ["gate_open"], "exposure": 1.06, "tint": [1.14, 1.02, 0.84], "shadow": [0.98, 0.9, 0.92]}
-  ],
+  "moods": [{"when": ["bell_6"], "exposure": 0.93, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"}, {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]}, {"rect": [92, 8, 62, 35], "exposure": 0.95, "tint": [1.0, 0.94, 1.12], "shadow": [0.86, 0.8, 1.12]}, {"rect": [56, 106, 98, 25], "exposure": 0.94, "tint": [0.92, 1.0, 1.06], "shadow": [0.8, 0.94, 1.1]}, {"rect": [113, 57, 41, 37], "exposure": 0.8, "tint": [0.82, 0.92, 1.14], "shadow": [0.66, 0.78, 1.16]}, {"rect": [113, 57, 17, 17], "when": ["ca_lit_a"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 66, 17, 17], "when": ["ca_lit_b"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 77, 17, 17], "when": ["ca_lit_c"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [120, 80, 17, 17], "when": ["ca_lit_d"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [131, 80, 17, 17], "when": ["ca_lit_e"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [140, 74, 17, 17], "when": ["ca_lit_f"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [140, 58, 17, 17], "when": ["ca_lit_g"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 57, 41, 37], "when": ["gate_open"], "exposure": 1.06, "tint": [1.14, 1.02, 0.84], "shadow": [0.98, 0.9, 0.92]}],
   "clean_walls": [[4, 129, 155, 134], [4, 33, 59, 36], [57, 6, 155, 9], [4, 33, 7, 133], [153, 6, 156, 133], [60, 44, 90, 50], [112, 42, 154, 60]],
   "stories": [
    {"scene": "stopped_dusk", "at": [47, 56]},

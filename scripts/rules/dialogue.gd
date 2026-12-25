@@ -13,6 +13,7 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const Goals := preload("res://scripts/rules/goals.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
 const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
+const Bells := preload("res://scripts/rules/bells.gd")
 const Law := preload("res://scripts/rules/law.gd")
 const Deeds := preload("res://scripts/rules/deeds.gd")
 
@@ -95,6 +96,7 @@ func options() -> Array:
 		var tag := TalkTokens.label(world, speaker, o.get("requires", []))
 		if not tag.is_empty():
 			row["tag"] = tag
+		row["weighs"] = Bells.weighs(world, data["nodes"], o)  # 고르면 종이 운다 — 화면이 미리 알린다
 		out.append(row)
 	# 내가 누구라서 할 수 있는 말을 앞에(번호는 데이터 순서 그대로 — 저장된 실패 기록이 밀리지 않게)
 	out = out.filter(func(r: Dictionary) -> bool: return r.has("tag")) + out.filter(func(r: Dictionary) -> bool: return not r.has("tag"))

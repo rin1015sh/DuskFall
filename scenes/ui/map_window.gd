@@ -126,6 +126,7 @@ func show_for(world: Dictionary) -> void:
 func _fill_side(world: Dictionary) -> void:
 	for ch in side.get_children():
 		ch.queue_free()
+	side.add_child(preload("res://scenes/ui/sundial_bar.gd").make(world))
 	side.add_child(S.title(t("waypoints"), 17))
 	var why := MapReveal.blocked_reason(world)
 	if why != "":

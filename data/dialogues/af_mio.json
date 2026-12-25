@@ -1,0 +1,135 @@
+{
+ "schema": "dialogue_v1",
+ "id": "af_mio",
+ "note_ko": "종 3 뒤 방앗간의 미오와 어머니 — 열이 내린 아이가 브루나를 찾아 경계를 넘었다. mio_keeps_bell → 브루나 결말 한 장",
+ "speaker": {
+  "ko": "미오",
+  "en": "Mio"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(이마에 아직 젖은 천을 두르고 있다. 이제는 자랑으로) 나 이제 안 뜨거워요. 만져 봐도 돼요. 엄마가 아무나 만지게 하지 말랬는데 당신은 아무나 아니래요.",
+    "en": "(There's still a wet cloth round his forehead. These days he wears it with pride.) I'm not hot any more. You can feel. Mama said don't let just anyone, but she says you're not just anyone."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "[브루나] (브루나가 이마에 손등을 댄다)",
+      "en": "[Bruna] (Bruna lays the back of his hand on the boy's forehead)"
+     },
+     "goto": "bruna",
+     "requires": [
+      "bruna_in_party",
+      "!mio_met"
+     ]
+    },
+    {
+     "text": {
+      "ko": "왜 여기까지 왔어?",
+      "en": "Why did you come all this way?"
+     },
+     "goto": "why"
+    },
+    {
+     "text": {
+      "ko": "종 치는 법은 배웠어?",
+      "en": "Have you learned to ring the bell?"
+     },
+     "goto": "bell",
+     "requires": [
+      "mio_met",
+      "!mio_keeps_bell"
+     ]
+    },
+    {
+     "text": {
+      "ko": "이마 식었네. 다행이다.",
+      "en": "Nice and cool. Good."
+     },
+     "goto": "bye"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "text": {
+    "ko": "열이 안 내릴 때 옆에 있던 사람이 여기로 갔대서요. 엄마는 고맙다고 하러 왔고, 나는 그 종 보러 왔어요. 허리에 달린 거. 소리 안 내던데. 고장 났어요?",
+    "en": "The man who sat by me when I was hot went this way. Mama came to say thank you. I came to see the bell. On his belt. It never made a noise. Is it broken?"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "…"
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {"id": "bruna", "text": {"ko": "(브루나) 식었네요. 진짜로. (아이가 허리의 종을 만지작거린다. 브루나가 말리지 않는다) …이거 고장 난 거 아니에요. 칠 때를 기다리는 거예요. 언제냐고요? 음. 누가 다 끝냈을 때. 잘 끝냈을 때요. (아이가 묻는다) 못 끝내면요? (한참) 그때도 쳐요. 그때는 더 크게요.", "en": "(Bruna) Cool as anything. It really is. (The boy is fiddling with the bell on his belt. Bruna lets him.) …It's not broken. It's waiting for its turn. When? Well. When somebody's finished. Finished properly. (The boy asks: what if they don't?) (A long pause.) Then too. Louder, then."}, "effects": [{"type": "set_flag", "flag": "mio_met"}, {"type": "xp", "add": 80}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
+  {
+   "id": "bell",
+   "text": {
+    "ko": "브루나 아저씨가 가르쳐 줬어요. 세게 치는 게 아니래요. 치고 나서 손을 안 떼는 거래요. 끝날 때까지. (어머니가) 방앗간에 작은 사당을 하나 놓기로 했어요. 누가 돌볼지는 아직인데… 애가 자꾸 자기래요.",
+    "en": "Bruna taught me. It isn't about hitting it hard. You hit it and then you don't take your hand away. Not till it's done. (His mother) We're putting up a little shrine at the mill. We haven't settled who'll mind it, but… he keeps saying him."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "미오가 하면 되겠네요. 끝까지 손을 안 떼니까.",
+      "en": "Mio, then. He doesn't take his hand away."
+     },
+     "goto": "keeper"
+    },
+    {
+     "text": {
+      "ko": "아이한테는 너무 무거운 일이에요. 어른이 하세요.",
+      "en": "That's a heavy thing for a child. Let a grown-up do it."
+     },
+     "goto": "grown"
+    }
+   ]
+  },
+  {
+   "id": "keeper",
+   "text": {
+    "ko": "(어머니가 아이를 본다. 아이는 벌써 손을 내밀고 있다) 그럼 어른 될 때까지는 내가 옆에 있을게요. …종은 하나 더 만들어야겠네요. 작은 걸로.",
+    "en": "(She looks at the boy. He already has his hand out.) Then I'll stand next to him till he's grown. …We'll need another bell. A small one."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "mio_keeps_bell"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "grown",
+   "text": {
+    "ko": "(아이가 입을 내민다. 어머니가 웃는다) 그래요. 애는 애 일을 해야죠. 뛰고, 넘어지고. 내가 할게요. 나도 사흘 밤 손을 안 뗐으니까.",
+    "en": "(The boy sticks out his lip. His mother laughs.) You're right. A child's work is running and falling over. I'll do it. I didn't take my hand away for three nights either."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "mio_mother_keeps_bell"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "bye",
+   "text": {
+    "ko": "(아이가 천을 고쳐 묶는다) 이건 안 벗을 거예요. 이겨서 받은 거니까.",
+    "en": "(He reties the cloth.) I'm keeping this on. I won it."
+   },
+   "end": true
+  }
+ ]
+}

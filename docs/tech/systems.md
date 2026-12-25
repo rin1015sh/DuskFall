@@ -199,3 +199,12 @@
 - 예고 칸은 `Arena.refresh`가 grid 메타 "warned"에 합쳐 AI가 피하고(`Boss.step_out` — 턴 끝에 비킴), 화면은 highlights.gd가 붉게 칠한다. 연출은 scenes/battle/vfx_boss.gd(on_contraption omen·omen_land·phase·unward).
 - AI: 수호막 두른 적은 뒤로 미룸(tactics.gd), 스스로 쓰는 순간이동(`Boss.blink_spell`), 여러 대상 제압 주문 `ai.role: "mass"`.
 - 보기: `--map=test_arena --monster=<id> --combat --do=omen:<id>@0,0`(id 뒤 `!` = 떨어지는 것까지). 시험 tests/test_boss.gd. 난이도는 `tools/sim_battle.gd`의 그 조우로 잰다(사람 모형도 붉은 칸을 비킨다).
+
+## 살아 있는 세계 (2026-12-25 — 결정 rules/changes/2·3·5)
+- **대화 조건** `talk_tokens.gd`: `class: species: item: regard: fond: kin: wanted:` 같은 말머리. 자리에 붙은 말(시체·짐승)은 `talk_spots.gd` — 대화 데이터 `on_spot`.
+- **사건 장부** `deeds.gd`(동료의 표식 여덟·공동체의 마음·상대의 기억) · **법** `law.gd`(추궁·벌금·수배) · **소매치기** `pickpocket.gd`. 데이터 regard·crimes·communities·deeds·pockets.
+- **전리품** `loot.gd` + loot_tables·loot_items, **상점** `shop.gd`(신뢰·선물·되사기·마법 진열).
+- **던지기** `throwing.gd`(행동 키 `throw:<x>_<y>`) · **비살상** `nonlethal.gd`(`options.nonlethal`, 메타 `spared`, 깃발 `spared_<이름>`).
+- **종** `bells.gd` + bells.json: `quests.apply_flags`가 맨 먼저 부른다. 깃발 `bell_<n>`이 켜지면 스폰 `when`·빛 대본·대화 조건이 저절로 따라온다. 새 종 뒤 변화는 새 코드 없이 데이터에 `bell_<n>`만 쓴다.
+- **일감표** `daily.gd` + chores.json·gossips.json: 탐험 틱에서 0.2초마다. 화면은 `scenes/battle/town_life.gd`(동작 `chore_*`는 `tools/base_motions.py`). 캡처 `--daily=1`.
+- **덧붙이기 도구** `tools/story/patch.py` + `tools/story/patches/*.py`: 생성기가 만든 대화·맵에 더할 것은 모두 여기에 쓴다(여러 번 돌려도 같다). 지역 생성기를 다시 돌렸으면 이것과 `tools/story/talk_lines.py`를 다시 돌린다.

@@ -81,7 +81,7 @@ static func _collect(v: Variant, out: Dictionary) -> void:
 
 func test_no_condition_waits_for_a_flag_nobody_sets() -> void:
 	var made := setters()
-	var auto := RegEx.create_from_string("^(dead|seen|cut|failed|got)_|_in_party$")
+	var auto := RegEx.create_from_string("^(dead|seen|cut|failed|got|bell|spared)_|_in_party$")
 	var ask := func(where: String, tags: Array) -> void:
 		for t: String in tags:
 			for f: String in t.trim_prefix("!").split("|"):

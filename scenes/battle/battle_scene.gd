@@ -261,6 +261,7 @@ func _ready() -> void:
 	EventBus.on_bark.connect(_on_bark)
 	EventBus.on_wave.connect(_on_wave)
 	EventBus.on_regard.connect(_on_regard)
+	add_child(preload("res://scenes/battle/town_life.gd").new(self))  # 마을 사람들의 하루·머리 위 말·종
 	if args.has("boss"):  # 캡처: --boss=<생물 이름> 그 적을 보스로(보스 등장·막대 점검 — 검토 P2-10)
 		for f: Node in foes:
 			if f.name == args["boss"]:

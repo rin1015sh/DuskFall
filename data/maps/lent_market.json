@@ -1136,12 +1136,7 @@
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_prop_gain": 0.85,
   "air": {"motes": [["dust", 2]], "density": 0.9, "haze": 0.1, "mist_col": [0.86, 0.7, 0.48], "mist": [0.7, 1.2, 0.16, 0.03]},
-  "moods": [
-   {"exposure": 1.0, "tint": [1.08, 1.0, 0.88], "shadow": [0.8, 0.74, 0.84]},
-   {"zone": "back_alley", "exposure": 0.9, "tint": [0.92, 0.94, 1.04], "shadow": [0.62, 0.64, 0.84]},
-   {"zone": "sift_hall", "exposure": 0.92, "tint": [1.1, 0.94, 0.76], "shadow": [0.66, 0.56, 0.62]},
-   {"zone": "plaza", "when": ["lm_sand_burned"], "exposure": 0.86, "tint": [0.94, 0.92, 1.0], "shadow": [0.62, 0.62, 0.82]}
-  ],
+  "moods": [{"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]}, {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"exposure": 1.0, "tint": [1.08, 1.0, 0.88], "shadow": [0.8, 0.74, 0.84]}, {"zone": "back_alley", "exposure": 0.9, "tint": [0.92, 0.94, 1.04], "shadow": [0.62, 0.64, 0.84]}, {"zone": "sift_hall", "exposure": 0.92, "tint": [1.1, 0.94, 0.76], "shadow": [0.66, 0.56, 0.62]}, {"zone": "plaza", "when": ["lm_sand_burned"], "exposure": 0.86, "tint": [0.94, 0.92, 1.0], "shadow": [0.62, 0.62, 0.82]}],
   "caves": [[128, 2, 40, 30]],
   "props": [
    {"id": "signpost", "v": "two", "at": [47, 11]},

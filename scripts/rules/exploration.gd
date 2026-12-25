@@ -3,6 +3,7 @@ extends Node
 ## 원뿔 판정(들어갈 때·틱마다), 함정 자동 지각·발동, 발견·적대 행동이면 전투 시작(전투 구역, 기습).
 ## world["explore"] = 이 노드. 실시간에서는 반응이 발동하지 않는다(적대 행동은 전투를 시작한다).
 
+const Daily := preload("res://scripts/rules/daily.gd")
 const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const MapReveal := preload("res://scripts/rules/map_reveal.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
@@ -800,6 +801,7 @@ func advance(delta: float) -> void:
 	_update_trail()
 	_update_followers()
 	_update_patrols(delta)
+	Daily.advance(self, delta)
 	for c: Node in walks.keys():
 		if walks.has(c):
 			_step_walk(c, delta)

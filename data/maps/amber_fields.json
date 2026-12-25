@@ -570,7 +570,7 @@
   {"id": "wizard", "cell": [9, 71]},
   {"id": "border_entry", "cell": [8, 70]},
   {"id": "house_entry", "cell": [8, 42]},
-  {"id": "halda", "story_id": "halda", "cell": [32, 108], "monster": "commoner", "team": "neutral", "name": {"ko": "할다", "en": "Halda"}, "dialogue": "halda_mill", "faction": "refugees", "facing": [0, 1], "when": ["act1_refugees_saved"]},
+  {"id": "halda", "story_id": "halda", "cell": [32, 108], "monster": "commoner", "team": "neutral", "name": {"ko": "할다", "en": "Halda"}, "dialogue": "halda_mill", "faction": "refugees", "facing": [0, 1], "when": ["act1_refugees_saved", "!bell_5"]},
   {"id": "ose", "cell": [36, 119], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "치유사 오세", "en": "Ose the Healer"}, "dialogue": "ose_healer", "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved"]},
   {"id": "ida", "story_id": "ida", "cell": [16, 116], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "faction": "refugees", "facing": [1, 0], "when": ["act1_refugees_saved"]},
   {"id": "bors", "story_id": "bors", "cell": [40, 120], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved", "torvan_captain_spared"]},
@@ -648,7 +648,9 @@
   {"id": "greyear_warren_entry", "cell": [6, 18]},
   {"id": "starwreck_entry", "cell": [108, 4]},
   {"id": "lent_market_entry", "cell": [51, 135]},
-  {"id": "yuni_mill", "story_id": "nh_yuni", "cell": [41, 110], "monster": "commoner", "team": "neutral", "faction": "mill", "facing": [0, 1], "dialogue": "nh_yuni_mill", "name": {"ko": "치유사 유니", "en": "Yuni the Healer"}, "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["shawl"], "accent": "#8a9a8a", "accent2": "#a8742a"}, "when": ["nh_yuni_free", "!dead_nh_yuni"]}
+  {"id": "yuni_mill", "story_id": "nh_yuni", "cell": [41, 110], "monster": "commoner", "team": "neutral", "faction": "mill", "facing": [0, 1], "dialogue": "nh_yuni_mill", "name": {"ko": "치유사 유니", "en": "Yuni the Healer"}, "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["shawl"], "accent": "#8a9a8a", "accent2": "#a8742a"}, "when": ["nh_yuni_free", "!dead_nh_yuni"]},
+  {"id": "mio_mother", "cell": [22, 114], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [1, 0], "name": {"ko": "미오의 어머니", "en": "Mio's Mother"}, "dialogue": "af_mio", "when": ["bell_3", "act1_refugees_saved", "bruna_voice_answered|bruna_voice_refused"]},
+  {"id": "mio", "cell": [23, 114], "monster": "goblin_minion", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "미오", "en": "Mio"}, "dialogue": "af_mio", "when": ["bell_3", "act1_refugees_saved", "bruna_voice_answered|bruna_voice_refused"], "look": {"skin": "#d8a880", "hair": "#4a3020", "hair_style": "hair_short", "tunic": "#8a6a4a", "extras": [], "anatomy": {"skull": "human", "hands": "human", "feet": "bare"}}}
  ],
  "waypoints": [
   {"id": "border_inside", "cell": [10, 72], "name": {"ko": "경계 안쪽", "en": "Inside the Border"}},
@@ -1637,12 +1639,7 @@
   "caves": [[206, 2, 50, 34]],
   "limewash": {"grass": [1.0, 0.7, 0.26, 0.62], "grass_dry": [1.0, 0.72, 0.3, 0.45], "moss": [0.92, 0.62, 0.24, 0.6], "furrow": [0.8, 0.52, 0.22, 0.35], "dirt": [0.34, 0.24, 0.2, 0.0]},
   "surface_tint": {"ice": [1.0, 0.62, 0.24]},
-  "moods": [
-   {"rect": [90, 24, 44, 42], "exposure": 1.02, "tint": [1.18, 0.98, 0.74], "shadow": [0.92, 0.7, 0.66]},
-   {"rect": [104, 86, 55, 52], "exposure": 0.94, "tint": [1.06, 0.9, 0.84], "shadow": [0.72, 0.64, 0.86]},
-   {"rect": [56, 1, 50, 31], "exposure": 0.95, "tint": [1.0, 0.93, 0.86], "shadow": [0.8, 0.78, 0.88]},
-   {"rect": [58, 98, 46, 32], "exposure": 1.04, "tint": [1.08, 1.0, 0.82], "shadow": [1.0, 0.88, 0.8]}
-  ],
+  "moods": [{"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]}, {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"rect": [90, 24, 44, 42], "exposure": 1.02, "tint": [1.18, 0.98, 0.74], "shadow": [0.92, 0.7, 0.66]}, {"rect": [104, 86, 55, 52], "exposure": 0.94, "tint": [1.06, 0.9, 0.84], "shadow": [0.72, 0.64, 0.86]}, {"rect": [56, 1, 50, 31], "exposure": 0.95, "tint": [1.0, 0.93, 0.86], "shadow": [0.8, 0.78, 0.88]}, {"rect": [58, 98, 46, 32], "exposure": 1.04, "tint": [1.08, 1.0, 0.82], "shadow": [1.0, 0.88, 0.8]}],
   "meadow_look": "wheat",
   "ruin_floor": {"street_rutted": "furrow"}
  },

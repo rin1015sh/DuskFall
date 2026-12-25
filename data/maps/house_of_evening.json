@@ -1289,13 +1289,7 @@
   ],
   "ruin_prop_gain": 0.72,
   "void": {"hi": "#cfd8dc", "mid": "#8fa3b4", "lo": "#41566e", "drift": 0.15, "cliff": 9.0, "mist": [-2.4, -4.4, -6.6], "mist_col": "#c4d0d8"},
-  "moods": [
-   {"rect": [38, 58, 24, 61], "exposure": 1.0, "tint": [0.96, 1.0, 1.06], "shadow": [0.88, 0.94, 1.08]},
-   {"rect": [62, 77, 42, 42], "exposure": 1.04, "tint": [1.06, 1.02, 0.96], "shadow": [0.92, 0.92, 1.04]},
-   {"rect": [43, 9, 79, 45], "exposure": 0.86, "tint": [0.9, 0.94, 1.1], "shadow": [0.72, 0.78, 1.12]},
-   {"rect": [76, 9, 13, 45], "when": ["!evening_lamp_broken", "!house_kept_freed"], "exposure": 0.98, "tint": [1.18, 0.92, 0.76], "shadow": [0.96, 0.76, 0.86]},
-   {"rect": [43, 9, 79, 45], "when": ["house_kept_freed"], "exposure": 1.0, "tint": [1.12, 1.02, 0.86], "shadow": [0.96, 0.9, 0.92]}
-  ],
+  "moods": [{"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"rect": [38, 58, 24, 61], "exposure": 1.0, "tint": [0.96, 1.0, 1.06], "shadow": [0.88, 0.94, 1.08]}, {"rect": [62, 77, 42, 42], "exposure": 1.04, "tint": [1.06, 1.02, 0.96], "shadow": [0.92, 0.92, 1.04]}, {"rect": [43, 9, 79, 45], "exposure": 0.86, "tint": [0.9, 0.94, 1.1], "shadow": [0.72, 0.78, 1.12]}, {"rect": [76, 9, 13, 45], "when": ["!evening_lamp_broken", "!house_kept_freed"], "exposure": 0.98, "tint": [1.18, 0.92, 0.76], "shadow": [0.96, 0.76, 0.86]}, {"rect": [43, 9, 79, 45], "when": ["house_kept_freed"], "exposure": 1.0, "tint": [1.12, 1.02, 0.86], "shadow": [0.96, 0.9, 0.92]}],
   "limewash": {"masonry": [0.93, 0.92, 0.88, 0.72], "block_top": [0.93, 0.92, 0.88, 0.72], "ashlar": [0.93, 0.92, 0.88, 0.72], "plaster": [1.12, 1.1, 1.04, 0.62]}
  },
  "zones": [

@@ -9,6 +9,7 @@ patches/<묶음>.py가 쓰는 말:
   node(대화, 노드)                       노드를 더한다(같은 id면 갈아 끼운다)
   dialogue(id, 머리말, 말하는 이, 노드…)  새 대화 파일
   spawn(맵, 항목) · spawn_set(맵, 스폰 id, {…}) · thing(맵, "examines"|"objects"|…, 항목)   맵에 놓기(id가 같으면 갈아 끼운다)
+  mood(맵, 빛)                           빛 대본(art.moods)의 바탕에 끼우기
 """
 import glob, json, os, runpy
 
@@ -174,6 +175,33 @@ def thing(m, kind, item):
     put(gmap(m).setdefault(kind, []), item)
 
 
+def mood(m, item):
+    """art.moods 맨 앞(바탕 — 뒤의 것이 이긴다)에 끼운다. 줄 모양을 지키려고 글로 고친다. 같은 when·자리면 갈아 끼운다"""
+    _moods.setdefault(m, []).append(item)
+
+
+_moods = {}
+
+
+def _write_moods(m, items):
+    p = "data/maps/%s.json" % m
+    text = open(p, encoding="utf-8").read(); old = json.loads(text)["art"].get("moods")
+    a = text.index('"art"')
+    if old is None:
+        i = text.index("{", a) + 1
+        text = text[:i] + '"moods": [%s], ' % ", ".join(json.dumps(x, ensure_ascii=False) for x in items) + text[i:]
+    else:
+        i = text.index('"moods"', a); i = text.index("[", i)
+        _, e = json.JSONDecoder().raw_decode(text, i)
+        key = lambda x: json.dumps([x.get("when"), x.get("rect"), x.get("zone")])
+        mine = {key(x) for x in items}
+        keep = items + [x for x in old if key(x) not in mine]
+        if keep == old:
+            return
+        text = text[:i] + "[" + ", ".join(json.dumps(x, ensure_ascii=False) for x in keep) + "]" + text[e:]
+    json.loads(text); open(p, "w", encoding="utf-8").write(text)
+
+
 def main():
     env = {k: v for k, v in globals().items() if not k.startswith("_") and k != "main"}
     n = 0
@@ -183,6 +211,8 @@ def main():
         out = _save(p, j)
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(out)
+    for m, items in _moods.items():
+        _write_moods(m, items)
     print("묶음 %d개를 파일 %d개에 얹었다" % (n, len(_open)))
 
 

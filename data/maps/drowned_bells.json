@@ -634,12 +634,7 @@
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_prop_gain": 0.85,
   "air": {"motes": [["dust", 1], ["leaf", 1]], "density": 0.8, "haze": 0.12, "mist_col": [0.62, 0.74, 0.72], "mist": [1.0, 1.6, 0.26, 0.04]},
-  "moods": [
-   {"exposure": 0.95, "tint": [0.95, 1.02, 1.02], "shadow": [0.72, 0.84, 0.94]},
-   {"zone": "stilts", "exposure": 1.02, "tint": [1.1, 1.0, 0.86], "shadow": [0.86, 0.84, 0.92]},
-   {"zone": "bell_pit", "exposure": 0.92, "tint": [0.86, 1.0, 1.04], "shadow": [0.6, 0.76, 0.9]},
-   {"zone": "lower_town", "when": ["db_lower_dry"], "exposure": 0.92, "tint": [0.94, 1.0, 0.94], "shadow": [0.66, 0.78, 0.8], "sfx": "far_bell"}
-  ],
+  "moods": [{"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]}, {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"exposure": 0.95, "tint": [0.95, 1.02, 1.02], "shadow": [0.72, 0.84, 0.94]}, {"zone": "stilts", "exposure": 1.02, "tint": [1.1, 1.0, 0.86], "shadow": [0.86, 0.84, 0.92]}, {"zone": "bell_pit", "exposure": 0.92, "tint": [0.86, 1.0, 1.04], "shadow": [0.6, 0.76, 0.9]}, {"zone": "lower_town", "when": ["db_lower_dry"], "exposure": 0.92, "tint": [0.94, 1.0, 0.94], "shadow": [0.66, 0.78, 0.8], "sfx": "far_bell"}],
   "caves": [[128, 2, 36, 30]],
   "props": [
    {"id": "boat", "v": "beached", "at": [15, 25]},
