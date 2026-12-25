@@ -2,7 +2,7 @@
  "schema": "encounter_v1",
  "note_ko": "하루장터 조우 보탬",
  "encounters": [
-  {"id": "lm_plaza", "map": "lent_market", "zone": "plaza", "source": "original", "waves": [{"round": 3, "min": "hard", "caller": "salome_plaza", "sign": {"ko": "북문 쪽에서 미늘창 부딪는 소리가 난다", "en": "Halberds clatter at the north gate"}, "text": {"ko": "북문을 지키던 경비가 달려온다", "en": "The guard from the north gate comes running"}, "foes": [{"monster": "hourglass_guard", "cell": [40, 26]}]}]},
+  {"id": "lm_plaza", "map": "lent_market", "zone": "plaza", "source": "original", "waves": [{"round": 3, "min": "hard", "caller": "salome_plaza", "sign": {"ko": "북문 쪽에서 미늘창 부딪는 소리가 난다. 살로메가 쓰러지지 않으면 경비가 온다", "en": "Halberds clatter at the north gate. Unless Salome falls, the guard there will come"}, "text": {"ko": "북문을 지키던 경비가 달려온다", "en": "The guard from the north gate comes running"}, "foes": [{"monster": "hourglass_guard", "cell": [40, 26]}]}]},
   {"id": "lm_sift", "map": "lent_market", "zone": "sift_hall", "source": "original"},
   {"id": "lm_vault", "map": "lent_market", "zone": "vault_front", "source": "original"},
   {"id": "lm_hall", "map": "lent_market", "zone": "hall_upper", "source": "original", "waves": [{"round": 2, "min": "normal", "sign": {"ko": "계단 밑에서 호루라기가 울린다", "en": "A whistle shrills at the foot of the stairs"}, "text": {"ko": "아래층 경비 둘이 계단을 뛰어 올라온다", "en": "Two guards from below come pounding up the stairs"}, "foes": [{"monster": "hourglass_guard", "cell": [192, 3]}, {"monster": "hourglass_guard", "cell": [191, 2]}]}, {"round": 3, "min": "hard", "sign": {"ko": "계단에서 모래 쏟아지는 소리가 난다", "en": "Sand hisses on the stairs"}, "text": {"ko": "저울꾼이 자루를 끌고 올라온다", "en": "A weigher hauls a sack up into the room"}, "foes": [{"monster": "sand_weigher", "cell": [192, 4]}]}]},

@@ -17,28 +17,28 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(서랍이 이세른의 손에 저절로 열린다. 편지 한 장. 그녀의 필체.) 「네가 이걸 읽는다면, 너는 또 도망치는 데 실패한 것이다. 나는 지금 너에게서 기억을 떼어 낸다. 사흘 전 해가 멈췄다. 계산은 정확했다. 오차는 일곱 점 모두 0.0001 이내. 나는 자랑스러웠다. 사흘 동안. 마렌이 셋째 닻이다. 왕이 그를 골랐다. 내가 계산을 뒤집지 못하게. 나는 그걸 알고도 계산을 끝냈다. 끝내면 왕이 마렌을 놓아줄 줄 알았다. 왕은 약속을 어기지 않았다. 처음부터 그런 약속을 하지 않았을 뿐이다. 봉인은 이 서랍 바닥에 있다. 깨면 돌아온다. 전부. 깨지 마라. 너는 지금의 네가 더 낫다. 틀린 걸 고쳐 주면 고맙다고 하는 사람. 나는 한 번도 그런 사람이 아니었다. — 이세른, 해가 멈춘 지 사흘째」",
-        "en": "(The drawer opens on its own under Isern's hand. A single letter. Her handwriting.) \"If you're reading this, you've failed to run away again. I am taking your memory from you now. Three days ago the sun stopped. The calculation was exact. Error under 0.0001 at all seven points. I was proud. For three days. Maren is the third anchor. The king chose him, so I couldn't reverse the calculation. I knew, and I finished it anyway. I thought if I finished, the king would let Maren go. The king didn't break his promise. He simply never made one. The seal is at the bottom of this drawer. Break it and everything returns. Don't. You're better as you are now. Someone who says thank you when corrected. I was never that woman. — Isern, the third day after the sun stopped\""
+        "ko": "서랍이 이세른의 손에 저절로 열린다. 편지 한 장, 이세른의 필체다. 「이걸 읽는다면 너는 또 도망치는 데 실패했다. 사흘 전 해가 멈췄다. 계산은 정확했다. 오차는 일곱 점 모두 0.0001 이내. 사흘 동안 자랑스러웠다. 셋째 닻은 마렌이다. 내가 계산을 뒤집지 못하게 왕이 골랐다. 알고도 끝냈다. 끝내면 놓아줄 줄 알았는데, 왕은 그런 약속을 한 적이 없다. 그래서 네 기억을 떼어 낸다. 봉인은 서랍 바닥에 있다. 깨면 전부 돌아온다. 깨지 마라. 너는 틀린 걸 고쳐 주면 고맙다고 하는 사람이다. 나는 그런 사람이 아니었다. — 이세른, 해가 멈춘 지 사흘째」",
+        "en": "The drawer opens on its own under Isern's hand. A single letter, in Isern's handwriting. \"If you're reading this, you've failed to run away again. Three days ago the sun stopped. The calculation was exact. Error under 0.0001 at all seven points. For three days I was proud. The third anchor is Maren. The king chose him so that I couldn't reverse the calculation. I knew, and I finished it. I thought he'd let Maren go once I had; the king never promised any such thing. So I am taking your memory from you. The seal is at the bottom of the drawer. Break it and everything returns. Don't. You are someone who says thank you when corrected. I never was. — Isern, the third day after the sun stopped\""
       },
       "options": [
         {
           "text": {
-            "ko": "봉인을 깨요.",
-            "en": "Break the seal."
+            "ko": "봉인을 깨요. 알아야 고칠 수 있어요.",
+            "en": "Break the seal. You can't correct what you don't know."
           },
           "goto": "restored"
         },
         {
           "text": {
-            "ko": "편지를 태워요.",
-            "en": "Burn the letter."
+            "ko": "태워요. 지금의 당신으로 충분해요.",
+            "en": "Burn it. Who you are now is enough."
           },
           "goto": "burned"
         },
         {
           "text": {
-            "ko": "[통찰] 이세른, 당신이 정해요.",
-            "en": "[Insight] Isern, you decide."
+            "ko": "당신이 당신한테 쓴 편지예요. 당신이 정해요.",
+            "en": "You wrote it to yourself. You decide."
           },
           "check": {
             "ability": "wis",
@@ -53,21 +53,21 @@
     {
       "id": "silent",
       "text": {
-        "ko": "(이세른이 편지를 쥔 채 아무 말도 하지 않는다. 오래.) …당신이 정해 줘요. 나는 15년 전에도 남이 정한 대로 계산했어요.",
-        "en": "(Isern holds the letter and says nothing. For a long time.) ...You decide. Fifteen years ago, I also calculated what others decided."
+        "ko": "편지를 쥔 손이 움직이지 않는다. 「…당신이 정해 줘요. 내가 정해야 한다는 말은 옳지만, 나는 15년 전에도 남이 정한 대로 계산한 사람이에요.」",
+        "en": "The hand holding the letter doesn't move. \"...You decide. You're right that it ought to be me, but fifteen years ago, too, I was someone who calculated what others had decided.\""
       },
       "options": [
         {
           "text": {
-            "ko": "봉인을 깨요.",
-            "en": "Break the seal."
+            "ko": "그럼 깨요.",
+            "en": "Then break it."
           },
           "goto": "restored"
         },
         {
           "text": {
-            "ko": "편지를 태워요.",
-            "en": "Burn the letter."
+            "ko": "그럼 태워요.",
+            "en": "Then burn it."
           },
           "goto": "burned"
         }
@@ -76,8 +76,8 @@
     {
       "id": "chose",
       "text": {
-        "ko": "(그녀가 오래 편지를 본다.) …깰게요. 마렌의 얼굴이 보고 싶어요. 그게 다예요. 그게 다라서 부끄럽네요. (서랍 바닥의 봉인을 누른다. 그녀의 눈이 한 번 비었다가 — 가득 찬다.) 아. 그래. 그랬지. 그래.",
-        "en": "(She looks at the letter a long time.) ...I'll break it. I want to see Maren's face. That's all. It's only that, and I'm ashamed. (She presses the seal at the drawer's bottom. Her eyes go empty once — then fill.) Ah. Yes. That's how it was. Yes."
+        "ko": "이세른이 편지의 마지막 줄을 손톱으로 짚고 있다. 「깰게요. 마렌의 얼굴이 보고 싶어요. 더 그럴듯한 이유를 대고 싶은데, 그게 다라서 부끄럽네요.」 서랍 바닥의 봉인을 누른다. 눈이 한 번 비었다가 가득 찬다. 「아. 그래. 그랬지. 그날 내가—」 문장이 끝나지 않는다.",
+        "en": "Isern has a fingernail on the letter's last line. \"I'll break it. I want to see Maren's face. I'd like to offer you a better reason, but that's the whole of it, and I'm ashamed.\" She presses the seal at the drawer's bottom. Her eyes go empty once, then fill. \"Ah. Yes. That's how it was. That day, I—\" The sentence doesn't end."
       },
       "effects": [
         {
@@ -94,8 +94,8 @@
     {
       "id": "restored",
       "text": {
-        "ko": "(이세른이 봉인을 누른다. 그녀의 눈이 한 번 비었다가 가득 찬다. 등이 곧게 펴진다. 목소리가 낮고 짧아진다.) …기억났다. 계산도, 마렌의 얼굴도. 그날 내가 웃었던 것도. (편지를 접는다) 고맙다는 말은 — 아직 할 줄 아는지 모르겠군.",
-        "en": "(Isern presses the seal. Her eyes empty, then fill. Her back straightens. Her voice turns low and clipped.) ...I remember. The calculation. Maren's face. That I smiled that day. (She folds the letter.) As for saying thank you — I'm not sure I still know how."
+        "ko": "이세른이 봉인을 누른다. 눈이 한 번 비었다가 가득 찬다. 등이 곧게 펴진다. 「기억났어. 계산도, 마렌 얼굴도. 그날 내가 웃은 것도.」 편지를 네모나게 접는다. 「빌어먹게 정확했네. …고맙다는 말은 아직 할 줄 아는지 모르겠어.」",
+        "en": "Isern presses the seal. Her eyes go empty once, then fill. Her back straightens. \"I remember. The calculation. Maren's face. That I smiled that day.\" She folds the letter into a neat square. \"It was so damned exact. ...As for thank you, I'm not sure I still know how.\""
       },
       "effects": [
         {
@@ -108,8 +108,8 @@
     {
       "id": "burned",
       "text": {
-        "ko": "(편지가 타들어 간다. 이세른이 불꽃을 본다.) 태운 게 맞았어요? (웃음) 틀렸으면 고쳐 줘요. 그게 당신 일이잖아요.",
-        "en": "(The letter burns. Isern watches the flame.) Was that right? (A laugh.) If I was wrong, correct me. That's your job, isn't it?"
+        "ko": "편지가 타들어 간다. 이세른은 마지막 귀퉁이가 말릴 때까지 본다. 「태운 게 맞았는지 이제 내 손으로는 검산할 수 없네요. 그러니 틀렸다 싶으면 당신이 고쳐 줘요.」",
+        "en": "The letter burns. Isern watches until the last corner curls. \"So now I can't check for myself whether that was right. If you come to think it was wrong, then, you'll have to correct me.\""
       },
       "effects": [
         {

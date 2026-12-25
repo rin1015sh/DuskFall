@@ -17,14 +17,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(굳은 축제 인파 한가운데, 세 무리가 서로를 겨누고 있다. 재 망토의 기사들, 흰 천의 수사들, 같은 주문을 되풀이하며 떠도는 마법사들. 해시계탑 정문은 광장 끝에 닫혀 있다. 종이 운다. 세 무리가 동시에 당신을 본다.)",
-        "en": "(In the middle of the frozen festival crowd, three groups face each other. Ash-cloaked knights, white-robed friars, and mages drifting as they repeat the same spells. The Gnomon's gate is shut at the far end. The bell tolls. All three turn to look at you at once.)"
+        "ko": "굳은 축제 인파 한가운데서 세 무리가 서로를 겨누고 있다. 재 망토의 기사들, 흰 천의 수사들, 같은 주문을 되풀이하며 떠도는 마법사들. 해시계탑 정문은 광장 끝에 닫혀 있다. 종이 울리자 세 무리의 고개가 한꺼번에 이쪽으로 돌아온다.",
+        "en": "In the middle of the frozen festival crowd, three groups have each other at weapon's point. Ash-cloaked knights, white-robed friars, and mages drifting as they repeat the same spell. The Gnomon's gate is shut at the far end of the square. The bell tolls, and all three heads of the quarrel turn to you at once."
       },
       "options": [
         {
           "text": {
-            "ko": "(마로크에게) 약속대로 왔어요.",
-            "en": "(To Marok) We came, as promised."
+            "ko": "(마로크에게) 약속대로 왔어요. 우리가 설 자리는 어디예요?",
+            "en": "(To Marok) We came, as promised. Where do you want us?"
           },
           "requires": [
             "ashcloak_allied",
@@ -35,8 +35,8 @@
         },
         {
           "text": {
-            "ko": "(마로크에게) 약속대로 왔어요.",
-            "en": "(To Marok) We came, as promised."
+            "ko": "(마로크에게) 약속대로 왔어요. 카스가 지키던 데를 지나서요.",
+            "en": "(To Marok) We came, as promised. By way of the place Kas was holding."
           },
           "requires": [
             "ashcloak_allied",
@@ -47,8 +47,8 @@
         },
         {
           "text": {
-            "ko": "(재망토 부관들에게) 단장은 없지만, 약속은 남았어요.",
-            "en": "(To the Ashcloak lieutenants) Your commander is gone, but the promise stands."
+            "ko": "(재망토 부관들에게) 단장이 한 약속은 아직 살아 있어요?",
+            "en": "(To the Ashcloak lieutenants) Your commander's promise. Is it still alive?"
           },
           "requires": [
             "ashcloak_allied",
@@ -58,8 +58,8 @@
         },
         {
           "text": {
-            "ko": "(세레이에게) 문을 열어 주세요.",
-            "en": "(To Serei) Open the door."
+            "ko": "(세레이에게) 원장님, 저 문 좀 열어 주시겠어요?",
+            "en": "(To Serei) Abbess, would you open that door for us?"
           },
           "requires": [
             "house_protected",
@@ -69,8 +69,8 @@
         },
         {
           "text": {
-            "ko": "(오렐 수사에게) 원장은 없지만, 문은 열 수 있겠지.",
-            "en": "(To Brother Orel) The Abbess is gone, but you can still open the door."
+            "ko": "(오렐 수사에게) 원장님 열쇠, 당신이 갖고 있죠. 문을 열어요.",
+            "en": "(To Brother Orel) You have the Abbess's key, don't you. Open the door."
           },
           "requires": [
             "house_protected",
@@ -81,8 +81,8 @@
         },
         {
           "text": {
-            "ko": "(수사들에게) 이 집은 우리 말을 듣는다.",
-            "en": "(To the friars) This House answers to us."
+            "ko": "(수사들에게) 이 집이 누구 말을 듣는지 잊었어? 문으로 가.",
+            "en": "(To the friars) Forgotten who this House answers to? Get to the gate."
           },
           "requires": [
             "house_seized"
@@ -91,8 +91,8 @@
         },
         {
           "text": {
-            "ko": "[통찰] 마법사들은 같은 말만 반복하는군. 오스렐을 찾자.",
-            "en": "[Insight] The mages repeat the same words. Find Osrel."
+            "ko": "이세른, 저 마법사들 중에 오스렐이 있어요? 주문부터 멈추게 해요.",
+            "en": "Isern, is Osrel among those mages? Let's stop that spell first."
           },
           "requires": [
             "isern_in_party",
@@ -103,21 +103,21 @@
         },
         {
           "text": {
-            "ko": "아무와도 손잡지 않는다.",
-            "en": "We side with no one."
+            "ko": "어느 쪽 편도 안 들어요. 다들 비켜요.",
+            "en": "We're on nobody's side. All of you, move."
           },
           "goto": "alone"
         }
       ]
     },
-    {"id": "ashcloak", "text": {"ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라.", "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up."}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
-    {"id": "ashcloak_cut", "text": {"ko": "(마로크가 고개를 끄덕인다. 재 망토들이 당신 곁으로 선다.) 문은 점등인이 지킨다. 우리가 그 녀석 등불을 붙잡겠다. 너희는 올라가라. (낮게) …카스 일은 고맙다. 아직 말 못 했지.", "en": "(Marok nods. The Ashcloaks fall in beside you.) The Lamplighter holds the door. We'll keep his lamp busy. You go up. (Quietly.) ...Thank you, for Kas. I never said it."}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
-    {"id": "house", "text": {"ko": "(세레이가 망설이다 고개를 숙인다.) 왕의 손님이시니까요. 수사들, 문으로. (그녀가 당신 곁에서 작게) 그분이 정말 돌려주실까요? …대답하지 마세요.", "en": "(Serei hesitates, then bows.) You're the King's guests. Brothers, to the door. (Quietly, at your side) Will he truly give them back? ...Don't answer."}, "effects": [{"type": "set_flag", "flag": "act3_with_house"}], "end": true, "pose": "bow"},
+    {"id": "ashcloak", "text": {"ko": "마로크가 해시계탑과 당신을 번갈아 재 보고 손짓한다. 재 망토들이 당신 곁으로 선다. 「문은 점등인이 지키네. 등불은 우리가 붙잡지. 자네들은 올라가게.」", "en": "Marok measures the Gnomon, then you, and gives a sign. The Ashcloaks fall in beside you. \"The Lamplighter has the door. We'll hold his lamp. You go up.\""}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
+    {"id": "ashcloak_cut", "text": {"ko": "마로크가 손짓한다. 재 망토들이 당신 곁으로 선다. 「문은 점등인이 지키네. 등불은 우리가 붙잡지. 자네들은 올라가게.」 돌아서려다 멈춘다. 「…카스 일은, 고맙네. 말을 못 했더군.」", "en": "Marok gives a sign. The Ashcloaks fall in beside you. \"The Lamplighter has the door. We'll hold his lamp. You go up.\" He starts to turn, and stops. \"...About Kas. Thank you. I find I never said it.\""}, "effects": [{"type": "set_flag", "flag": "act3_with_ashcloak"}], "end": true, "pose": "nod"},
+    {"id": "house", "text": {"ko": "세레이가 망설이다 고개를 숙인다. 「왕의 손님이신데 문 앞에 세워 둘 수는 없겠지요? 수사님들, 문으로 가 주세요.」 당신 곁을 지나며 목소리를 낮춘다. 「그분이 정말 돌려주실까요? …아니요, 대답하지 마세요.」", "en": "Serei hesitates, then bows. \"We can't very well leave the King's guests standing at the door, can we? Brothers, to the gate, please.\" Passing you, she lowers her voice. \"Will he truly give them back? ...No. Don't answer.\""}, "effects": [{"type": "set_flag", "flag": "act3_with_house"}], "end": true, "pose": "bow"},
     {
       "id": "house_seized",
       "text": {
-        "ko": "(수사들이 머뭇거리다 당신 뒤로 늘어선다.) 저녁은 누구의 것도 아니에요. 하지만 오늘은 당신들 것이네요.",
-        "en": "(The friars hesitate, then line up behind you.) The evening belongs to no one. But today, it's yours."
+        "ko": "수사들이 머뭇거리다 당신 뒤로 늘어선다. 맨 앞의 수사가 앞만 보고 말한다. 「저녁은 누구의 것도 아니라고 배웠어요. 오늘은 당신들 것이네요.」",
+        "en": "The friars hesitate, then line up behind you. The one in front speaks without turning his head. \"We were taught that the evening belongs to no one. Today, it seems, it's yours.\""
       },
       "effects": [
         {
@@ -130,8 +130,8 @@
     {
       "id": "osrel",
       "text": {
-        "ko": "(이세른이 마법사들 사이에서 오스렐을 찾아낸다. 오스렐이 이세른을 보고 주문을 멈춘다. 마법사들이 하나둘 멈춘다.) …계산이 틀렸어, 이세른. 답이 같아. (이세른) 알아. 이번엔 같이 고치자.",
-        "en": "(Isern finds Osrel among the mages. Osrel sees Isern and stops casting. One by one, the mages stop.) ...The calculation's wrong, Isern. The answer's the same. (Isern) I know. Let's fix it together this time."
+        "ko": "이세른이 마법사들 사이로 들어가 한 사람의 소매를 붙든다. 오스렐의 입이 멎는다. 나머지도 하나둘 주문을 멈춘다. 「…계산이 틀렸어, 이세른. 답이 늘 같아.」 「알아. 같은 식을 같은 순서로 풀었으니까. 이번엔 같이 고치자.」 이세른은 소매를 놓지 않는다.",
+        "en": "Isern walks in among the mages and takes one of them by the sleeve. Osrel's lips stop. One by one, the rest fall silent. \"...The calculation's wrong, Isern. The answer's always the same.\" \"I know. Same equation, same order. This time we'll fix it together.\" Isern doesn't let go of the sleeve."
       },
       "effects": [
         {
@@ -148,8 +148,8 @@
     {
       "id": "ashcloak_heir",
       "text": {
-        "ko": "(재 망토의 기사들이 서로를 본다. 가장 나이 든 기사가 앞으로 나온다.) 단장님은 당신들 손에 쓰러졌지. 그래도 단장님이 맺은 약속이다. 우린 그분 말을 지킨다 — 그게 우리가 남은 이유니까. 등불은 우리가 붙잡겠다. (그는 당신과 눈을 맞추지 않는다.)",
-        "en": "(The ash-cloaked knights look at one another. The oldest steps forward.) The Commander fell by your hand. Still, it was his promise. We keep his word — that's why we're still here. We'll hold the lamp. (He won't meet your eyes.)"
+        "ko": "기사들이 서로 눈치를 본다. 가장 나이 든 기사가 앞으로 나온다. 「단장님은 당신들 손에 쓰러졌지. 여기 그걸 잊은 놈은 없어. 그래도 단장님이 맺은 약속이다. 등불은 우리가 붙잡겠다.」 말하는 내내 당신과 눈을 맞추지 않는다. 「고맙다는 말은 하지 마라.」",
+        "en": "The knights glance at one another. The oldest steps forward. \"The Commander fell by your hand. There's not a bastard here who's forgotten. Still, it was his promise. We'll hold the lamp.\" He never once meets your eyes. \"Don't thank us.\""
       },
       "effects": [
         {
@@ -162,8 +162,8 @@
     {
       "id": "house_heir",
       "text": {
-        "ko": "(오렐이 떨리는 손으로 원장의 열쇠를 꺼낸다.) 원장님은… 돌려주실 거라고 믿으셨어요. 저는 이제 뭘 믿어야 할지 모르겠지만, 문은 열 수 있어요. 수사들, 문으로.",
-        "en": "(Orel draws out the Abbess's key with shaking hands.) The Abbess believed... that he'd give them back. I don't know what to believe anymore, but I can open a door. Brothers, to the gate."
+        "ko": "오렐이 원장의 열쇠를 꺼내다 두 번 떨어뜨린다. 「저녁의 집은 누구도 서두르게 하지 않습니다. 저녁의 집은… 죄송해요. 원장님은 돌려주실 거라고 믿으셨는데, 저는 뭘 믿어야 할지 모르겠어요. 그래도 문은 열 수 있습니다. 수사님들, 문으로.」",
+        "en": "Orel takes out the Abbess's key and drops it twice. \"The House of Evening hurries no one. The House of Evening... I'm sorry. The Abbess believed he'd give them back. I don't know what to believe. But I can open a door. Brothers, to the gate.\""
       },
       "effects": [
         {
@@ -176,8 +176,8 @@
     {
       "id": "alone",
       "text": {
-        "ko": "(세 무리가 다시 서로를 겨눈다. 정문은 점등인이 지킨다. 아니면 남쪽 물 관리청 아래 하수로. 어느 쪽이든 먼저 이 광장을 벗어나야 한다. 길을 막으려는 이들이 벌써 이쪽으로 걸어온다.)",
-        "en": "(The three sides level their weapons at each other again. The Lamplighter guards the main gate. Or there are the sewers, under the Water Office to the south. Either way, you must first leave this square, and some of them are already walking over to block your path.)"
+        "ko": "세 무리가 다시 서로를 겨눈다. 정문은 점등인이 지키고, 다른 길이라면 남쪽 물 관리청 아래 하수로가 있다. 어느 쪽이든 먼저 이 광장을 벗어나야 하는데, 몇이 벌써 길을 막으러 이쪽으로 걸어온다.",
+        "en": "The three sides level their weapons at each other again. The Lamplighter guards the main gate; the other way is the sewers, under the Water Office to the south. Either way you must first get out of this square, and a few of them are already walking over to block your path."
       },
       "effects": [
         {
@@ -188,8 +188,8 @@
       "options": [
         {
           "text": {
-            "ko": "[은신] 세 무리가 서로 노려보는 틈으로 빠져나간다.",
-            "en": "[Stealth] Slip away while they glare at one another."
+            "ko": "(세 무리가 서로 노려보는 틈으로 빠져나간다)",
+            "en": "(Slip away while they glare at one another)"
           },
           "check": {
             "ability": "dex",
@@ -201,8 +201,8 @@
         },
         {
           "text": {
-            "ko": "[운동] 이름의 발코니로 기어올라 지붕 쪽으로 넘어간다.",
-            "en": "[Athletics] Climb the Balcony of Names and cross by the roofs."
+            "ko": "(이름의 발코니로 기어올라 지붕 쪽으로 넘어간다)",
+            "en": "(Climb the Balcony of Names and cross by the roofs)"
           },
           "check": {
             "ability": "str",
@@ -214,8 +214,8 @@
         },
         {
           "text": {
-            "ko": "(막아서는 이들에게 똑바로 걸어간다)",
-            "en": "(Walk straight at those in the way)"
+            "ko": "(칼자루에 손을 얹고, 막아서는 이들에게 똑바로 걸어간다)",
+            "en": "(Hand on your hilt, walk straight at those in the way)"
           },
           "goto": "blocked"
         }
@@ -224,8 +224,8 @@
     {
       "id": "slipped",
       "text": {
-        "ko": "(누구도 먼저 눈을 떼지 않는다. 당신들이 지나간 것은 나중에야 알 것이다.)",
-        "en": "(No one dares look away first. They will only notice later that you have gone.)"
+        "ko": "먼저 눈을 떼는 쪽이 지는 싸움이다. 다들 서로를 노려보느라 당신들이 지나간 자리에는 눈길 하나 오지 않는다.",
+        "en": "Whoever looks away first loses. They are so busy staring one another down that not one glance falls on the place where you just passed."
       },
       "effects": [
         {
@@ -238,8 +238,8 @@
     {
       "id": "climbed",
       "text": {
-        "ko": "(왕이 140년 동안 짚었던 난간을 짚고 올라선다. 아래에서 세 무리가 당신들이 서 있던 자리를 두고 다툰다.)",
-        "en": "(You haul yourself up by the rail the King gripped for a hundred and forty years. Below, the three sides quarrel over the place where you stood.)"
+        "ko": "왕이 140년 동안 짚었던 난간을 짚고 올라선다. 아래에서 세 무리가 당신들이 서 있던 자리를 두고 다툰다.",
+        "en": "You haul yourself up by the rail the King gripped for a hundred and forty years. Below, the three sides quarrel over the place where you stood."
       },
       "effects": [
         {
@@ -252,8 +252,8 @@
     {
       "id": "blocked",
       "text": {
-        "ko": "(그들이 길을 막는다.) 해시계탑에 손대게 둘 수 없다.",
-        "en": "(They bar the way.) We can't let you touch the Gnomon."
+        "ko": "길을 막은 이들의 칼끝이 당신 쪽으로 모인다. 「탑에는 손 못 댄다. 돌아가든가, 여기서 뒈지든가.」",
+        "en": "The blades in your way swing round to you. \"Nobody touches the tower. Turn around, or drop dead right here.\""
       },
       "effects": [
         {

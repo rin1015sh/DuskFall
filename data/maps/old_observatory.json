@@ -232,7 +232,7 @@
         },
         "unlock": ["knows_seven_anchors"]
        },
-       "fail": {"text": {"ko": "왕의 인장이 찍힌 명부. 별자리 이름과 사람 이름이 뒤섞여 있어 무엇의 명단인지 읽어 낼 수 없다.", "en": "A roster under the royal seal. Star names and people's names run together; you can't tell what it is a list of."}}
+       "fail": {"text": {"ko": "왕의 인장이 찍힌 명부다. 별 이름과 사람 이름이 뒤섞였다. 무엇의 명단인지는 별을 읽는 사람이라야 알겠다.", "en": "A roster under the royal seal, with star names and people's names run together. It would take someone who reads the stars to say what it's a list of."}}
       },
       {
        "id": "anchor_roster_isern",
@@ -251,8 +251,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.」",
-         "en": "\"The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.\""
+         "ko": "이세른이 별 이름을 걷어 내며 읽는다. 해의 길 일곱 점에 사람이 하나씩. 첫째 테반 루크, 둘째 카스 엘스, 셋째 마렌. 셋째 줄에서 손가락이 멎는다. 나머지는 지워졌다.",
+         "en": "Isern reads it with the star names stripped away. Seven points on the sun's path, one person at each. The first, Teven Luk. The second, Kas Els. The third, Maren. There her finger stops. The rest have been erased."
         },
         "unlock": ["knows_seven_anchors"]
        }
@@ -401,7 +401,7 @@
         },
         "unlock": ["knows_sunset_cost"]
        },
-       "fail": {"text": {"ko": "같은 식이 벽 전체에 수백 번 적혀 있다. 어디서 시작해 어디서 끝나는지조차 알 수 없다.", "en": "The same equation fills the wall, hundreds of times over. You can't even tell where it begins or ends."}}
+       "fail": {"text": {"ko": "같은 식이 벽을 몇백 번 덮었다. 시작도 끝도 모르겠다. 이 셈을 해 본 사람이 보면 다를 것이다.", "en": "The same equation, over and over, until there's no wall left. You can't find where it starts. Someone who had done this sum before might."}}
       },
       {
        "id": "osrel_calc_isern",
@@ -420,8 +420,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「자연 해넘이 시 멈춘 자의 예후. 15년 치 끝이 한 번에 도달. / 1년째 계산: 생존 0.52. 2년째: 0.51. … 15년째: 0.50. / 틀렸다. 틀렸어야 한다. 다시 한다. / (같은 식이 벽 전체에 수백 번. 답은 언제나 절반.) / 여백: 천천히 지게 할 손이 있다면 — 그 손은 이미 죽어 가고 있다.」",
-         "en": "\"Prognosis for the stopped upon a natural sunset. Fifteen years of endings arriving at once. / Year 1: survival 0.52. Year 2: 0.51. ... Year 15: 0.50. / Wrong. It must be wrong. Again. / (The same equation, hundreds of times across the wall. Always half.) / Margin: If there were a hand to set it slowly — that hand is already dying.\""
+         "ko": "이세른이 벽을 따라 걸으며 읽는다. 해가 그냥 지면 멈춘 이들에게 열다섯 해 치 끝이 한꺼번에 온다. 어느 줄이나 답은 절반이다. 여백의 작은 글씨는 번졌다.",
+         "en": "Isern reads as she walks along the wall. If the sun simply sets, fifteen years of endings reach the stopped all at once. Every line comes out the same: half. The small note in the margin has smudged."
         },
         "unlock": ["knows_sunset_cost"]
        }
@@ -585,8 +585,8 @@
        },
        "fail": {
         "text": {
-         "ko": "난간 너머, 렌즈가 향한 곳에 해가 걸려 있다. 15년 동안 한 치도 움직이지 않은 해. 렌즈 받침에는 아래층 계산실로 빛을 떨어뜨리는 거울 통로가 나 있다.",
-         "en": "Beyond the rail, where the lens points, hangs the sun. It hasn't moved a hair in fifteen years. Beneath the lens a mirrored shaft drops its light into the calculation room below."
+         "ko": "난간 너머에 해가 있다. 똑바로 볼 수가 없다. 렌즈 밑에서도 뭔가 반짝였는데 눈에 남은 빛 때문에 가려내지 못하겠다.",
+         "en": "Beyond the rail is the sun, too bright to face. Something glinted beneath the lens as well, but you can't make it out through the glare still in your eyes."
         }
        }
       },
@@ -603,7 +603,7 @@
          "en": "Brass stars are set into the ring's floor. One full turn is one night. The students pushed it round every evening and walked through the seasons. The last turn stopped in autumn."
         }
        },
-       "fail": {"text": {"ko": "고리 바닥에 놋쇠 별을 박아 두었다.", "en": "Brass stars are set into the ring's floor."}}
+       "fail": {"text": {"ko": "고리 바닥에 놋쇠가 점점이 박혀 있다. 무늬를 따라 걷다 보면 어디서 시작했는지 잊는다.", "en": "The floor of the ring is dotted with brass. Walk along the pattern and you soon forget where you started."}}
       }
      ],
      "movers": [
@@ -754,7 +754,7 @@
          "en": "You can see all of the Amber Fields from here. The stilled wheat lies in folds like waves, and a line of light rises from the pit at its center. Far off stands the needle of Calledan. Every shadow lies the same way."
         }
        },
-       "fail": {"text": {"ko": "여기서는 호박 평원이 다 보인다.", "en": "You can see all of the Amber Fields from here."}}
+       "fail": {"text": {"ko": "들판이 끝까지 펼쳐져 있다. 너무 넓어 눈 둘 데가 없다. 어딘가 이상한데, 짚으려고 하면 달아난다.", "en": "Fields, all the way to the edge of the sky, with nowhere for the eye to rest. Something is odd about them. Try to say what, and it slips away."}}
       }
      ]
     }
@@ -810,7 +810,7 @@
      "en": "Seven stones stand in a ring. Each is carved with a point on the sun's path, and all seven are set to the same hour of the same day: one sunset, the day of the Great Sunset Festival."
     }
    },
-   "fail": {"text": {"ko": "돌 일곱이 둥글게 섰다. 해가 지나는 길을 재던 돌 같지만, 눈금이 닳아 읽을 수 없다.", "en": "Seven stones stand in a ring. They seem to have measured the sun's path, but the marks are too worn to read."}}
+   "fail": {"text": {"ko": "둥글게 선 돌들이다. 해가 가는 길을 재던 것 같지만 눈금이 닳았다. 돌끼리 서로 무언가를 맞춰 보고 있는 모양이다.", "en": "A ring of standing stones. They must have measured the sun's path once, but the marks are worn. They look as if they were checking something against one another."}}
   },
   {
    "id": "student_camp",

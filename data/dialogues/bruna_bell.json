@@ -22,20 +22,20 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(브루나가 허리의 종을 푼다.) 이건 장례예요. 세상 전체의. 장례에는 종을 쳐요. 하루가 끝났다고. …치면 해가 질 거예요. 안 치면 — 안 치면 나는 또 종을 닦겠죠.",
-        "en": "(Bruna unhooks the bell from his waist.) This is a funeral. For the whole world. You ring the bell at a funeral. To say the day is done. ...If I ring it, the sun will set. If I don't — if I don't, I'll go back to polishing it."
+        "ko": "브루나가 허리의 종을 푼다. 「이거 장례예요. 세상 통째로. 장례엔 종을 쳐야 하거든요, 하루 끝났다고. …치면 해가 질 거예요. 안 치면, 안 치면 난 또 이거나 닦고 앉았겠죠.」",
+        "en": "Bruna unhooks the bell from his waist. \"This is a funeral. For the whole world. And at a funeral you ring the bell, to say the day's done. ...If I ring it, the sun will set. If I don't, well, if I don't, I'll be sitting there polishing the thing again.\""
       },
       "options": [
         {
           "text": {
-            "ko": "쳐, 브루나.",
+            "ko": "쳐요, 브루나.",
             "en": "Ring it, Bruna."
           },
           "goto": "rang"
         },
         {
           "text": {
-            "ko": "치지 마.",
+            "ko": "치지 말아요.",
             "en": "Don't."
           },
           "goto": "silent"
@@ -45,8 +45,8 @@
     {
       "id": "rang",
       "text": {
-        "ko": "(종소리. 15년 만에 처음으로 끝까지 울리는 종소리. 브루나가 노래를 시작한다. 이번엔 혼자가 아니다 — 아래 도시 어딘가에서 누군가 따라 부른다.)",
-        "en": "(The bell. For the first time in fifteen years, a bell that rings all the way out. Bruna begins to sing. This time he isn't alone — somewhere in the city below, someone joins in.)"
+        "ko": "종이 울린다. 15년을 닦기만 한 종인데, 소리가 끝까지 간다. 「…야, 너 이런 소리였냐.」 브루나가 노래를 시작한다. 둘째 줄에서 아래 도시 어딘가의 목소리가 따라붙는다.",
+        "en": "The bell rings. Fifteen years of nothing but polish, and the sound carries all the way out. \"...So that's what you sound like.\" Bruna begins to sing. On the second line a voice somewhere in the city below joins in."
       },
       "effects": [
         {
@@ -59,8 +59,8 @@
     {
       "id": "silent",
       "text": {
-        "ko": "(브루나가 종을 손바닥에 쥔다. 소리가 나지 않게.) …그래요. 오늘은 아니네요.",
-        "en": "(Bruna closes his hand around the bell, so it can't ring.) ...All right. Not today."
+        "ko": "브루나가 종을 손바닥에 쥐고 엄지로 추를 누른다. 「…그래요. 오늘은 아니네요. 신발은, 신고 있죠, 뭐.」",
+        "en": "Bruna closes his hand around the bell, his thumb on the clapper. \"...All right. Not today, then. We'll just, keep our boots on.\""
       },
       "effects": [
         {

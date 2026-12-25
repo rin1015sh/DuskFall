@@ -1414,7 +1414,7 @@
     },
     "unlock": ["tithe_ledger_found"]
    },
-   "fail": {"text": {"ko": "장부가 많다. 무엇이 무엇인지 모르겠다.", "en": "So many ledgers. You can't tell which is which."}}
+   "fail": {"text": {"ko": "지붕 값, 종자 값, 말 먹이. 줄 맞춘 글씨가 끝없이 이어진다. 한 권만 책등이 닳았는데, 복도에서 발소리가 난다.", "en": "Roof repairs, seed, horse feed. The ruled lines go on and on. One spine is more worn than the others, but there are footsteps in the corridor."}}
   },
   {
    "id": "tithe_ledger_leonic",
@@ -1426,12 +1426,12 @@
    "name": {"ko": "맨 아래 서랍", "en": "The Bottom Drawer"},
    "success": {
     "text": {
-     "ko": "레오닉이 맨 아래 서랍을 연다. \"아버지는 중요한 건 늘 여기 두셨습니다.\" …그녀의 손이 멈춘다. \"…'레오닉에게는 말하지 말 것.'\"",
-     "en": "Leonic opens the bottom drawer. \"Father always kept the important things here.\" ...Her hand stops. \"...'Do not tell Leonic.'\""
+     "ko": "레오닉이 맨 아래 서랍을 연다. 「아버지는 중요한 건 늘 여기 두셨습니다.」 장부를 펴던 손이 멈춘다. 한 줄을 소리 내어 읽는다. 「…‘레오닉에게는 말하지 말 것.’」",
+     "en": "Leonic opens the bottom drawer. \"Father always kept the important things here.\" Her hand stops on the open ledger, and she reads one line aloud. \"...'Do not tell Leonic.'\""
     },
     "unlock": ["tithe_ledger_found"]
    },
-   "fail": {"text": {"ko": "레오닉이 서랍을 열다 멈춘다. 다시 연다.", "en": "Leonic opens the drawer, stops, opens it again."}, "unlock": ["tithe_ledger_found"]}
+   "fail": {"text": {"ko": "레오닉이 맨 아래 서랍을 연다. 장부를 펴고, 한 줄에서 눈이 멎는다. 덮으려다 만다. 「레오닉에게는 말하지 말 것.」", "en": "Leonic opens the bottom drawer and spreads out the ledger. Her eyes stop at one line. She starts to close it, and doesn't. \"Do not tell Leonic.\""}, "unlock": ["tithe_ledger_found"]}
   },
   {
    "id": "watch_log",
@@ -1456,7 +1456,7 @@
    "dc": 10,
    "name": {"ko": "초소 등잔", "en": "The Post Lamp"},
    "success": {"text": {"ko": "등잔 옆 지렛대에 손때가 짙다. 굳은 경비병들은 모두 등잔 불빛이 닿지 않는 자리에 서 있다.", "en": "The lever by the lamp is worn smooth by hands. Every frozen guard stands just where the lamplight wouldn't reach."}},
-   "fail": {"text": {"ko": "꺼진 등잔과 지렛대.", "en": "An unlit lamp and a lever."}}
+   "fail": {"text": {"ko": "등잔은 꺼졌고 옆에 지렛대가 있다. 굳은 경비병들이 선 자리가 한쪽으로 치우쳤다. 왜 거기였을까.", "en": "The lamp is out. There's a lever beside it. The frozen guards are all standing off to one side. Why there?"}}
   },
   {
    "id": "rope_north",
@@ -1524,7 +1524,7 @@
    "skill": "perception",
    "dc": 12,
    "name": {"ko": "능선 위 괸 바위", "en": "Boulders on the Ridge"},
-   "success": {"text": {"ko": "양쪽 능선 끝에 바위가 쐐기로 괴어 있다. 길을 막으려던 것인지 — 쐐기를 맞히면 협로를 쓸어 버린다.", "en": "Boulders sit wedged at both ridge lips. Meant to close the road, maybe — hit a wedge and they sweep the pass."}}
+   "fail": {"text": {"ko": "능선 양쪽에 바위가 솟아 있다. 산이 저 혼자 저렇게 짝을 맞추지는 않는다.", "en": "Boulders stand on the ridge to either side. For something the mountain did by itself, they match too well."}}, "success": {"text": {"ko": "양쪽 능선 끝에 바위가 쐐기로 괴어 있다. 길을 막으려던 것인지 — 쐐기를 맞히면 협로를 쓸어 버린다.", "en": "Boulders sit wedged at both ridge lips. Meant to close the road, maybe — hit a wedge and they sweep the pass."}}
   },
   {
    "id": "mine_tally",
@@ -1533,7 +1533,7 @@
    "skill": "investigation",
    "dc": 12,
    "name": {"ko": "갱도 벽 눈금", "en": "Tally on the Shaft Wall"},
-   "success": {"text": {"ko": "광부들이 날마다 그은 눈금. 마지막 줄 옆에 '해가 안 진다 — 오늘도'라고 새겨 있다.", "en": "The miners scratched a mark each day. Beside the last row: 'The sun won't set — again today.'"}}
+   "fail": {"text": {"ko": "갱도 벽에 빗금이 빽빽하다. 수레를 센 것인지 날을 센 것인지. 끝에 글이 있는데 돌가루가 덮였다.", "en": "The shaft wall is crowded with strokes. Carts, or days. There are words at the end, under a crust of rock dust."}}, "success": {"text": {"ko": "광부들이 날마다 그은 눈금. 마지막 줄 옆에 「해가 안 진다 — 오늘도」라고 새겨 있다.", "en": "The miners scratched a mark each day. Beside the last row: \"The sun won't set — again today.\""}}
   },
   {
    "id": "stable_hay",
@@ -1543,10 +1543,10 @@
    "dc": 15,
    "name": {"ko": "마구간 건초", "en": "Stable Hay"},
    "success": {
-    "text": {"ko": "건초 속에 마부가 감춘 주머니 — 영주 몰래 모은 돈과 편지 한 장: '아이들은 보내지 마십시오.'", "en": "A pouch hidden in the hay by the groom — savings kept from the lord, and a note: 'Please don't send the children.'"},
+    "text": {"ko": "건초 속에 마부가 감춘 주머니 — 영주 몰래 모은 돈과 편지 한 장: 「아이들은 보내지 마십시오.」", "en": "A pouch hidden in the hay by the groom — savings kept from the lord, and a note: \"Please don't send the children.\""},
     "items": ["potion_of_healing", "dried_sausage_links"]
    },
-   "fail": {"text": {"ko": "건초뿐이다.", "en": "Only hay."}}
+   "fail": {"text": {"ko": "건초뿐이다. 한쪽이 유난히 눌렸다. 누가 자주 앉아 쉬던 자리인가 보다.", "en": "Only hay. One side is pressed flatter than the rest. Someone must have liked to sit there."}}
   },
   {
    "id": "lord_portrait",
@@ -1555,7 +1555,7 @@
    "skill": "history",
    "dc": 12,
    "name": {"ko": "영주 일가 초상", "en": "Portrait of the Lord's Family"},
-   "success": {"text": {"ko": "젊은 오드릭과 아내, 어린 레오닉. 아내 얼굴만 칼로 그어져 있다.", "en": "Young Odric, his wife, little Leonic. Only the wife's face has been slashed."}}
+   "fail": {"text": {"ko": "영주 일가의 초상이다. 볕을 받아 번들거린다. 비켜서서 봐도 얼굴 하나가 끝내 보이지 않는다.", "en": "A portrait of the lord's family, shiny with glare. Step to the side, step back again, and still there's one face you can't make out."}}, "success": {"text": {"ko": "젊은 오드릭과 아내, 어린 레오닉. 아내 얼굴만 칼로 그어져 있다.", "en": "Young Odric, his wife, little Leonic. Only the wife's face has been slashed."}}
   },
   {
    "id": "camp_drawings",
@@ -1564,7 +1564,7 @@
    "skill": "insight",
    "dc": 8,
    "name": {"ko": "아이들 그림", "en": "Children's Drawings"},
-   "success": {"text": {"ko": "분필로 그린 해. 가운데에 사람 둘 — 하나는 누워 있고 하나는 손을 흔든다. '엄마 돌아와'.", "en": "A chalk sun. Two figures under it — one lying down, one waving. 'Come back, Mum.'"}}
+   "fail": {"text": {"ko": "분필 그림이다. 해는 알아보겠다. 그 밑의 선들은 사람인지 산인지. 글씨는 발에 쓸려 지워졌다.", "en": "A chalk drawing. The sun is easy. The lines below it might be people, or hills. Feet have scuffed the words away."}}, "success": {"text": {"ko": "분필로 그린 해. 가운데에 사람 둘 — 하나는 누워 있고 하나는 손을 흔든다. 「엄마 돌아와」.", "en": "A chalk sun. Two figures under it — one lying down, one waving. \"Come back, Mum.\""}}
   },
   {
    "id": "camp_roll",
@@ -1573,7 +1573,7 @@
    "skill": "investigation",
    "dc": 10,
    "name": {"ko": "피난민 명단", "en": "Refugee Roll"},
-   "success": {"text": {"ko": "이름 옆에 영지 서기가 점을 찍어 두었다. 점이 찍힌 이름이 일흔 개다.", "en": "The estate clerk put a dot beside some names. Seventy of them are dotted."}, "unlock": ["camp_roll_seen"]}
+   "fail": {"text": {"ko": "피난민 이름이 이어진다. 군데군데 잉크가 튀었다. 그런데 튄 자리가 하나같이 이름 옆이다.", "en": "Name after name of refugees. There are specks of ink here and there. Every one of them is beside a name."}}, "success": {"text": {"ko": "이름 옆에 영지 서기가 점을 찍어 두었다. 점이 찍힌 이름이 일흔 개다.", "en": "The estate clerk put a dot beside some names. Seventy of them are dotted."}, "unlock": ["camp_roll_seen"]}
   },
   {
    "id": "gallery_wall",
@@ -1588,7 +1588,7 @@
      "en": "The silver ran out twenty years ago, but the pick marks go on, heading west. They weren't looking for silver any more. They were digging a way to the manor's wine cellar, where the creditors wouldn't see."
     }
    },
-   "fail": {"text": {"ko": "은맥은 스무 해 전에 끊겼다. 그 뒤로도 곡괭이 자국이 서쪽으로 이어진다.", "en": "The silver ran out twenty years ago, but the pick marks go on, heading west."}}
+   "fail": {"text": {"ko": "캐다 만 갱도 벽이다. 은이 비치는 데가 없는데 곡괭이질은 멀리까지 갔다. 안쪽에서 시큼한 냄새가 흘러온다.", "en": "A half-dug face. There isn't a glint of silver in it, yet the digging goes on a long way. A sour smell drifts from further in."}}
   },
   {
    "id": "glass_bill",
@@ -1603,7 +1603,7 @@
      "en": "Twelve bills hang on a nail. The glass cost as much as the house. The pots have labels, and not one of the flowers on the labels is growing."
     }
    },
-   "fail": {"text": {"ko": "못에 꽂힌 청구서가 열두 장이다.", "en": "Twelve bills hang on a nail."}}
+   "fail": {"text": {"ko": "못에 청구서가 꽂혀 있다. 습기에 번져 숫자가 읽히지 않는다. 화분은 많은데 꽃 냄새가 없다.", "en": "Bills on a nail. The damp has blurred the figures. There are plenty of pots, and no smell of flowers."}}
   }
  ],
  "discoveries": [
@@ -2216,7 +2216,7 @@
          "en": "Curtains hang at the window, and nothing else is here. The paper on the walls stops just where it can no longer be seen from outside. Furniture has been dragged out over these boards again and again."
         }
        },
-       "fail": {"text": {"ko": "창가에만 휘장이 걸려 있고 방은 비었다.", "en": "Curtains hang at the window, and nothing else is here."}}
+       "fail": {"text": {"ko": "휘장이 걸린 방이다. 발소리가 크게 울린다. 밖에서 창을 올려다봤을 때는 이런 방인 줄 몰랐다.", "en": "A room with curtains. Your footsteps ring in it. From outside, looking up at the window, you'd never have guessed."}}
       }
      ]
     }
@@ -2252,7 +2252,7 @@
          "en": "Every piece carries a tag from a Calledan pawnbroker: the silver, the paintings, a cradle. Someone began to peel the tag off the cradle, and stopped."
         }
        },
-       "fail": {"text": {"ko": "물건마다 칼레단 전당포의 딱지가 붙어 있다.", "en": "Every piece carries a tag from a Calledan pawnbroker."}}
+       "fail": {"text": {"ko": "물건마다 작은 종이가 달려 있다. 선물에 다는 것은 아니다. 글씨가 작고 숫자가 섞였다.", "en": "There's a slip of paper on everything. Not the sort you tie to a gift. The writing is small, with figures in it."}}
       }
      ]
     },

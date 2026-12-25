@@ -19,14 +19,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(계단 아래. 흰 천을 두른 기사가 길을 막고 서 있다. 헌납의 밤에 본 얼굴이다.) 여기는 쉬는 곳이에요. 소란을 피우실 거면 돌아가세요. …제발요.",
-        "en": "(The foot of the stairs. A knight wrapped in white cloth blocks the way. The face from the night of the tithe.) This is a place of rest. If you've come to make trouble, turn back. ...Please."
+        "ko": "계단 아래. 흰 천을 두른 기사가 길을 막고 서 있다. 헌납의 밤에 본 얼굴이다. 「여기는 쉬는 곳이에요. 소란을 피우실 거면, 돌아가 주세요. …부탁드려요.」",
+        "en": "The foot of the stairs. A knight wrapped in white cloth blocks the way. The face from the night of the tithe. \"This is a place of rest. If you've come to make trouble, please, turn back. ...I'm asking you.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.",
-            "en": "[Persuasion] The people you brought here are wearing away. Come and look with me."
+            "ko": "당신이 데려온 사람들, 지금 닳고 있어요. 같이 보러 가요.",
+            "en": "The people you brought here are wearing away. Come and look with me."
           },
           "check": {
             "ability": "cha",
@@ -45,8 +45,8 @@
         },
         {
           "text": {
-            "ko": "비켜.",
-            "en": "Move."
+            "ko": "비켜. 안 비키면 밀고 간다.",
+            "en": "Move, or I go through you."
           },
           "goto": "blocked"
         },
@@ -62,14 +62,14 @@
     {
       "id": "hands",
       "text": {
-        "ko": "(이렌이 손을 등 뒤로 숨긴다.) 등불 그늘이 그래요. 아무것도 아니에요.",
-        "en": "(Iren hides his hands behind his back.) It's the lamp's shadow. It's nothing."
+        "ko": "이렌이 손을 등 뒤로 숨긴다. 「등불 때문에 그래요. 계단 어두우니 조심하세요.」",
+        "en": "Iren hides his hands behind his back. \"It's just the lamp. The stairs are dark, please be careful.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "등불은 저 뒤예요.",
+            "en": "The lamp's behind you."
           },
           "goto": "greet"
         }
@@ -78,8 +78,8 @@
     {
       "id": "stood_aside",
       "text": {
-        "ko": "(긴 침묵. 그가 숨을 멈췄다가, 다시 쉰다.) …첫 줄. 제가 처음 데려온 사람들이 거기 있어요. 같이… 가 주세요.",
-        "en": "(A long silence. He stops breathing — then breathes again.) ...The first row. The first people I brought are there. Come with me... please."
+        "ko": "이렌의 가슴이 멎었다가, 다시 움직인다. 「…첫 줄이요. 제가 처음 모셔 온 분들이 거기 계세요. 혼자서는 못 보겠더라고요. 같이… 가 주세요.」",
+        "en": "Iren's chest goes still, then moves again. \"...The first row. The first people I brought are there. I couldn't look, not alone. Come with me... please.\""
       },
       "effects": [
         {
@@ -96,8 +96,8 @@
     {
       "id": "blocked",
       "text": {
-        "ko": "(그가 칼을 뽑는다. 천천히, 미안하다는 듯이.) 그럼 쉬게 해 드릴게요. 수사님들!",
-        "en": "(He draws his sword. Slowly, as if apologising.) Then I'll help you rest. Brothers!"
+        "ko": "「못 비켜요. 저 안을 보면, 제가 못 서 있을 것 같아서요.」 이렌이 검을 뽑는다. 천천히. 「미안해요. 쉬게 해 드릴게요. …수사님들, 이쪽이에요.」",
+        "en": "\"I can't move. If I look in there, I don't think I could go on standing.\" Iren draws his sword, slowly. \"I'm sorry. I'll help you rest. ...Brothers, over here.\""
       },
       "effects": [
         {
@@ -109,8 +109,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "(그는 길에서 비키지 않는다.)",
-        "en": "(He doesn't move from the path.)"
+        "ko": "이렌은 길에서 비키지 않는다. 고개만 숙인다.",
+        "en": "Iren doesn't move from the path. He only bows his head."
       },
       "end": true
     }

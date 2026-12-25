@@ -7,48 +7,48 @@
   "start": "greet",
   "starts": [{"requires": ["nh_harun_kept"], "node": "after"}],
   "on_enter": {"map": "noonhold", "zone": "noon_room", "npc": "abbot_harun", "requires": ["!nh_harun_down", "!nh_harun_kept"]},
-  "after": [{"who": "leonic", "text": {"ko": "「나쁜 사람인 줄 알고 올라왔는데. …그냥 무서운 사람이었어.」", "en": "\"I came up here for a wicked man. ...He was only a frightened one.\""}, "requires": ["nh_harun_yielded"]}, {"who": "torvan", "text": {"ko": "「값은 받았고. 이제 그 돈 쓰는 데마다 재 냄새가 나겠군.」", "en": "\"Well, we're paid. And everything we buy with it will smell of ash.\""}, "requires": ["nh_harun_kept"]}, {"who": "iren", "text": {"ko": "「끝나지 않게 하려고 끝을 스물두 번 낸 사람이네.」", "en": "\"To keep one thing from ending, he ended twenty-two.\""}, "requires": ["nh_harun_down"]}],
+  "after": [{"who": "leonic", "text": {"ko": "사악한 분을 뵐 각오로 계단을 올랐습니다만, 꼭대기에 계신 분은 그저 아이들을 부르던 아버지셨습니다. …차라리 사악하셨으면 했습니다.", "en": "I climbed those stairs prepared to meet a wicked man, and at the top there was only a father who had called his children in. ...I would have preferred him wicked."}, "requires": ["nh_harun_yielded"]}, {"who": "torvan", "text": {"ko": "값은 받았다. 은화에서 탄내가 난다. 씻어도 날 거다.", "en": "We got paid. The coin smells burnt. It'll still smell when it's washed."}, "requires": ["nh_harun_kept"]}, {"who": "iren", "text": {"ko": "끝나는 게 무서워서… 남들을 먼저 끝냈네요. 저는 저분이 하나도 낯설지 않아요.", "en": "He was so afraid of it ending that he... ended the others first. He isn't strange to me at all."}, "requires": ["nh_harun_down"]}],
   "nodes": [
-    {"id": "greet", "text": {"ko": "방 한가운데로 빛이 쏟아진다. 돌판 앞에 선 사람은 웃고 있다. 지친 웃음이다. 「왔군요. 손을 여기 올리세요. 왼손입니다. 이번에는 멈출 겁니다. 이번에는 거울을 반 뼘 뒤로 물렸어요.」", "en": "Light pours into the middle of the room. The man at the slab is smiling, and he looks worn out. \"You came. Put your hand here. The left. It will stop this time. I've moved the mirrors back half a hand.\""}, "options": [
-      {"text": {"ko": "「스물두 번 다 그렇게 말했습니까?」", "en": "\"Did you say that all twenty-two times?\""}, "goto": "count"},
-      {"text": {"ko": "「돌판에 손이 스물두 개 탔습니다. 나간 사람은 없고요. 그만두십시오.」", "en": "\"There are twenty-two hands burned into that slab. No one ever left. Stop this.\""}, "requires": ["nh_altar_hands", "nh_register"], "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "yield", "fail": "rage"},
-      {"text": {"ko": "「아래 수사들이 창을 내려놓았습니다. 다 압니다.」", "en": "\"Your monks have laid down their spears. They all know.\""}, "requires": ["nh_monks_told"], "check": {"ability": "cha", "skill": "persuasion", "dc": 11}, "success": "yield", "fail": "rage"},
-      {"text": {"ko": "「욜 하른을 올려보내지요. 우리는 상관하지 않겠습니다.」", "en": "\"Send for Yol Harn. We won't interfere.\""}, "requires": ["!nh_yol_free", "nh_yol_met"], "goto": "deal_yol"},
-      {"text": {"ko": "「수도원 일에는 상관하지 않겠습니다. 대신 값을 주십시오.」", "en": "\"The monastery's business is its own. For a price.\""}, "requires": ["nh_yol_free"], "goto": "deal"},
-      {"text": {"ko": "칼을 뽑는다.", "en": "Draw your weapon."}, "goto": "rage"},
-      {"text": {"ko": "물러난다.", "en": "Step back."}, "goto": "back"},
-      {"text": {"ko": "(손바닥에 작은 빛을 켠다. 뜨겁지 않은 빛이다) 「빛은 태우지 않고도 비춥니다. 보세요. 여기 손을 올려 보세요.」", "en": "(Light a small glow in your palm. It isn't hot.) 'Light can shine without burning. Look. Put your hand here.'"}, "requires": ["class:sorcerer|species:astran|class:paladin", "!tl_own_light_said"], "check": {"ability": "int", "skill": "arcana", "dc": 14}, "success": "tl_own_light", "fail": "rage"}
+    {"id": "greet", "text": {"ko": "방 한가운데로 빛이 쏟아진다. 돌판 앞에 선 사람이 웃고 있다. 눈 밑이 검다. 「왔군요. 겁먹지 말고, 손을 여기 올려 봐요. 왼손. 옳지. 이번에는 멈출 거예요. 이번에는 거울을 반 뼘 뒤로 물렸거든요.」", "en": "Light pours into the middle of the room. The man at the slab is smiling. The skin beneath his eyes is dark. \"You came. Don't be frightened, just put your hand here. The left. That's it. It will stop this time. I've moved the mirrors back half a hand, you see.\""}, "options": [
+      {"text": {"ko": "스물두 번 다 그렇게 말했어요?", "en": "Did you say that all twenty-two times?"}, "goto": "count"},
+      {"text": {"ko": "돌판에 탄 손이 스물둘이에요. 나간 사람은 없고요. 그만하세요.", "en": "There are twenty-two hands burned into that slab, and no one ever left. Stop this."}, "requires": ["nh_altar_hands", "nh_register"], "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "yield", "fail": "rage"},
+      {"text": {"ko": "아래 수사들이 창을 내려놨어요. 이제 다들 알아요.", "en": "Your monks have laid down their spears. They all know now."}, "requires": ["nh_monks_told"], "check": {"ability": "cha", "skill": "persuasion", "dc": 11}, "success": "yield", "fail": "rage"},
+      {"text": {"ko": "욜 하른을 부르세요. 우린 문 쪽을 보고 있을게요.", "en": "Send for Yol Harn. We'll be looking at the door."}, "requires": ["!nh_yol_free", "nh_yol_met"], "goto": "deal_yol"},
+      {"text": {"ko": "수도원 일엔 참견 안 할게요. 대신 값은 쳐 주셔야죠.", "en": "What the monastery does is its own affair. But that costs."}, "requires": ["nh_yol_free"], "goto": "deal"},
+      {"text": {"ko": "(칼을 뽑는다)", "en": "(Draw your weapon)"}, "goto": "rage"},
+      {"text": {"ko": "(물러난다)", "en": "(Step back)"}, "goto": "back"},
+      {"text": {"ko": "(손바닥에 작은 빛을 켠다. 뜨겁지 않은 빛이다) 빛이 꼭 태우지는 않아요. 봐요. 여기에 손을 올려 봐요.", "en": "(Light a small glow in your palm. It isn't hot.) Light doesn't have to burn. Look. Put your hand here."}, "requires": ["class:sorcerer|species:astran|class:paladin", "!tl_own_light_said"], "check": {"ability": "int", "skill": "arcana", "dc": 14}, "success": "tl_own_light", "fail": "rage"}
     ]},
-    {"id": "count", "text": {"ko": "하룬의 웃음이 그대로 멎는다. 「…세고 있었습니까? 나도 셉니다. 자려고 누우면요. 그런데 여기선 아무도 못 자요. 밝아서.」", "en": "The smile stays where it was. \"...You counted? So do I. When I lie down to sleep. But no one can sleep here. It's too bright.\""}, "options": [
-      {"text": {"ko": "「그만둘 수 있습니다. 지금.」", "en": "\"You can stop. Now.\""}, "requires": ["nh_altar_hands|nh_register|nh_monks_told"], "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "yield", "fail": "rage"},
-      {"text": {"ko": "「아이들이 저녁을 못 먹었지요.」", "en": "\"Your children never had their supper.\""}, "requires": ["nh_edwin_free"], "goto": "supper"},
-      {"text": {"ko": "칼을 뽑는다.", "en": "Draw your weapon."}, "goto": "rage"},
-      {"text": {"ko": "물러난다.", "en": "Step back."}, "goto": "back"},
-      {"text": {"ko": "「숫자를 세면 더 못 잡니다. 저도 해 봤습니다. 이름으로 세십시오.」", "en": "'Counting keeps you awake. I've tried it. Count by name.'"}, "requires": ["class:monk|background:haunted", "!tl_counting_said"], "goto": "tl_counting"}
+    {"id": "count", "text": {"ko": "하룬의 웃음이 그대로 멎는다. 「…세고 있었어요? 나도 세요. 자려고 누우면. 그런데 여기선 아무도 못 자요. 밝아서.」", "en": "The smile stays where it was. \"...You counted? So do I. When I lie down to sleep. But no one can sleep here. It's too bright.\""}, "options": [
+      {"text": {"ko": "그만둬도 돼요. 지금 끈만 놓으면 돼요.", "en": "You can stop. Now. All you have to do is let go of the cord."}, "requires": ["nh_altar_hands|nh_register|nh_monks_told"], "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "yield", "fail": "rage"},
+      {"text": {"ko": "아이들이 저녁을 못 먹었죠.", "en": "Your children never had their supper."}, "requires": ["nh_edwin_free"], "goto": "supper"},
+      {"text": {"ko": "(칼을 뽑는다)", "en": "(Draw your weapon)"}, "goto": "rage"},
+      {"text": {"ko": "(물러난다)", "en": "(Step back)"}, "goto": "back"},
+      {"text": {"ko": "세면 더 못 자요. 저도 해 봤어요. 이름으로 불러 봐요.", "en": "Counting only keeps you awake. I've tried it. Say their names instead."}, "requires": ["class:monk|background:haunted", "!tl_counting_said"], "goto": "tl_counting"}
     ]},
-    {"id": "supper", "text": {"ko": "하룬이 돌판을 짚는다. 「내가 불렀어요. 들어오라고. 저녁이라고.」 빛줄기 속으로 먼지가 떨어진다. 「그 말만 안 했으면 아직 낮이었을 겁니다.」", "en": "Harun puts a hand on the slab. \"I called them. Come in, I said. It's evening.\" Dust falls through the beam. \"If I hadn't said the word, it would still be day.\""}, "options": [
-      {"text": {"ko": "「당신이 불러서 해가 진 게 아닙니다.」", "en": "\"The sun didn't set because you called.\""}, "goto": "yield"},
-      {"text": {"ko": "「그래서 스물둘을 태웠습니까?」", "en": "\"And so you burned twenty-two people?\""}, "goto": "rage"}
+    {"id": "supper", "text": {"ko": "하룬이 돌판을 짚는다. 「내가 불렀어요. 들어오라고. 저녁이라고.」 빛줄기 속으로 먼지가 떨어진다. 「그 말만 안 했으면 아직 낮이었을 거예요. 아직 밭에 있을 거고요. 흙투성이로.」", "en": "Harun puts a hand on the slab. \"I called them. Come in, I said. It's evening.\" Dust falls through the beam. \"If I hadn't said the word, it would still be day. They'd still be out in the field. Covered in dirt.\""}, "options": [
+      {"text": {"ko": "당신이 불러서 해가 진 게 아니에요.", "en": "The sun didn't set because you called."}, "goto": "yield"},
+      {"text": {"ko": "그래서 스물둘을 태웠어? 지금 그걸 핑계라고 대?", "en": "So you burned twenty-two people? That's your excuse?"}, "goto": "rage"}
     ]},
     {"id": "yield", "text": {"ko": "하룬이 거울 끈을 놓는다. 빛이 반 뼘 비껴 벽을 데운다. 그는 돌판 앞에 무릎을 꿇고 손자국 하나에 제 손을 맞춰 본다. 크기가 다르다. 다음 것도 맞춰 본다.", "en": "Harun lets go of the mirror cord. The beam slips half a hand and warms the wall instead. He kneels at the slab and lays his own hand over one of the prints. It doesn't fit. He tries the next one."}, "options": [
-      {"text": {"ko": "일으켜 세워 데리고 나간다.", "en": "Help him up and lead him out."}, "effects": [{"type": "pacify", "faction": "noon_abbot"}, {"type": "set_flag", "flag": "nh_harun_down"}, {"type": "set_flag", "flag": "nh_harun_yielded"}, {"type": "set_flag", "flag": "nh_brand_truth"}, {"type": "xp", "add": 110}, {"type": "end"}]}
+      {"text": {"ko": "(일으켜 세워 데리고 나간다)", "en": "(Help him up and lead him out)"}, "effects": [{"type": "pacify", "faction": "noon_abbot"}, {"type": "set_flag", "flag": "nh_harun_down"}, {"type": "set_flag", "flag": "nh_harun_yielded"}, {"type": "set_flag", "flag": "nh_brand_truth"}, {"type": "xp", "add": 110}, {"type": "end"}]}
     ]},
     {"id": "deal_yol", "text": {"ko": "하룬이 종을 한 번 친다. 욜이 올라온다. 제 발로 걸어서, 신을 벗고. 이쪽을 보고 고개를 숙인다. 고맙다는 뜻이다. 당신은 문 쪽을 보고 서 있다. 빛은 이번에도 표식에서 멈추지 않는다. 하룬이 거울을 반 뼘 더 물린다. 「다음에는.」", "en": "Harun rings a bell once. Yol comes up on his own two feet, his shoes already off. He bows his head to you. It is meant as thanks. You stand facing the door. The light does not stop at the mark this time, either. Harun moves the mirror back another half hand. \"Next time.\""}, "options": [
-      {"text": {"ko": "값을 받는다.", "en": "Take your payment."}, "effects": [{"type": "set_flag", "flag": "nh_harun_kept"}, {"type": "set_flag", "flag": "nh_mirrors_bright"}, {"type": "set_flag", "flag": "nh_yol_burned"}, {"type": "give_item", "item": "abbots_sun_gloves"}, {"type": "gold", "add": 150}, {"type": "xp", "add": 60}, {"type": "end"}]}
+      {"text": {"ko": "(값을 받는다)", "en": "(Take your payment)"}, "effects": [{"type": "set_flag", "flag": "nh_harun_kept"}, {"type": "set_flag", "flag": "nh_mirrors_bright"}, {"type": "set_flag", "flag": "nh_yol_burned"}, {"type": "give_item", "item": "abbots_sun_gloves"}, {"type": "gold", "add": 150}, {"type": "xp", "add": 60}, {"type": "end"}]}
     ]},
-    {"id": "deal", "text": {"ko": "「값이라.」 하룬은 서랍을 통째로 뺀다. 안을 보지도 않는다. 「가져가세요. 여기선 돈 쓸 저녁이 없으니까. 거울을 여섯 장 더 주문할 겁니다. 산 아래까지 비치게.」", "en": "\"A price.\" Harun pulls out the whole drawer without looking inside. \"Take it. There's no evening here to spend it in. I'll be ordering six more mirrors. Enough to reach the foot of the mountain.\""}, "options": [
-      {"text": {"ko": "서랍을 비운다.", "en": "Empty the drawer."}, "effects": [{"type": "set_flag", "flag": "nh_harun_kept"}, {"type": "set_flag", "flag": "nh_mirrors_bright"}, {"type": "give_item", "item": "abbots_sun_gloves"}, {"type": "gold", "add": 150}, {"type": "xp", "add": 60}, {"type": "end"}]}
+    {"id": "deal", "text": {"ko": "「값이라.」 하룬은 서랍을 통째로 뺀다. 안을 보지도 않는다. 「가져가요. 여기선 돈 쓸 저녁이 없으니까. 거울을 여섯 장 더 주문할 거예요. 산 아래까지 비치게. 다들 무섭지 않게.」", "en": "\"A price.\" Harun pulls out the whole drawer without looking inside. \"Take it. There's no evening here to spend it in. I'll be ordering six more mirrors. Enough to reach the foot of the mountain. So no one down there need be afraid.\""}, "options": [
+      {"text": {"ko": "(서랍을 비운다)", "en": "(Empty the drawer)"}, "effects": [{"type": "set_flag", "flag": "nh_harun_kept"}, {"type": "set_flag", "flag": "nh_mirrors_bright"}, {"type": "give_item", "item": "abbots_sun_gloves"}, {"type": "gold", "add": 150}, {"type": "xp", "add": 60}, {"type": "end"}]}
     ]},
-    {"id": "rage", "text": {"ko": "「눈을 돌리지 마세요. 보고 있으면 지지 않습니다!」 거울 일곱이 한꺼번에 돈다.", "en": "\"Don't look away! It can't set while we're looking!\" Seven mirrors turn at once."}, "effects": [{"type": "hostile", "faction": "noon_abbot"}, {"type": "end"}], "end": true},
-    {"id": "back", "text": {"ko": "「기다리겠습니다. 나는 여기 있어요. 늘 낮이니까.」", "en": "\"I'll wait. I'll be here. It's always day.\""}, "effects": [{"type": "end"}], "end": true},
+    {"id": "rage", "text": {"ko": "「그만두면 해가 져요.」 하룬이 거울 끈을 감아쥔다. 「눈 돌리지 마세요. 보고 있으면 안 져요. 보고 있으면— 보라고. 보라니까! 고개 들어!」 거울 일곱이 한꺼번에 돈다.", "en": "\"If I stop, it sets.\" Harun winds the mirror cord around his fist. \"Please don't look away. It can't set while we're looking. While we're— look at it. I said look! Get your head up!\" Seven mirrors turn at once."}, "effects": [{"type": "hostile", "faction": "noon_abbot"}, {"type": "end"}], "end": true},
+    {"id": "back", "text": {"ko": "「기다릴게요. 천천히 와요. 나는 여기 있을게요. 늘 낮이니까.」", "en": "\"I'll wait. Take your time. I'll be here. It's always day.\""}, "effects": [{"type": "end"}], "end": true},
     {"id": "after", "text": {"ko": "하룬은 거울을 닦고 있다. 그림자 하나 없는 방에서 그 사람만 흐릿하다.", "en": "Harun is polishing a mirror. In a room without a single shadow, he is the only thing that looks faded."}, "options": [
-      {"text": {"ko": "돌아선다.", "en": "Turn away."}, "effects": [{"type": "end"}]}
+      {"text": {"ko": "(돌아선다)", "en": "(Turn away)"}, "effects": [{"type": "end"}]}
     ]},
-    {"id": "tl_own_light", "text": {"ko": "하룬이 손을 올린다. 데지 않는다. 그는 제 손바닥을 뒤집어 보고, 돌판에 탄 손자국 스물둘을 본다. 「…안 뜨거울 수도 있었군요.」", "en": "Harun puts his hand on it. It doesn't burn. He turns his palm over, then looks at the twenty-two hands scorched into the slab. 'So it could have been cool.'"}, "effects": [{"type": "set_flag", "flag": "tl_own_light_said"}], "options": [
-      {"text": {"ko": "…", "en": "…"}, "goto": "yield"}
+    {"id": "tl_own_light", "text": {"ko": "하룬이 손을 올린다. 데지 않는다. 그는 제 손바닥을 뒤집어 보고, 돌판에 탄 손자국 스물둘을 본다. 「…안 뜨거울 수도 있었군요.」", "en": "Harun puts his hand on it. It doesn't burn. He turns his palm over, then looks at the twenty-two hands scorched into the slab. \"...So it could have been cool.\""}, "effects": [{"type": "set_flag", "flag": "tl_own_light_said"}], "options": [
+      {"text": {"ko": "(그가 손을 뗄 때까지 빛을 켜 둔다)", "en": "(Keep the light burning until he takes his hand away)"}, "goto": "yield"}
     ]},
-    {"id": "tl_counting", "text": {"ko": "하룬의 입이 움직인다. 소리는 나지 않는다. 열일곱에서 멈춘다. 「…다섯은 모르겠어요. 물어본 적이 없어요. 아이들이었는데.」", "en": "Harun's mouth moves without a sound. It stops at seventeen. 'Five I don't know. I never asked. They were children.'"}, "effects": [{"type": "set_flag", "flag": "tl_counting_said"}], "options": [
-      {"text": {"ko": "…", "en": "…"}, "goto": "supper"}
+    {"id": "tl_counting", "text": {"ko": "하룬의 입이 움직인다. 소리는 나지 않는다. 열일곱에서 멈춘다. 「…다섯은 모르겠어요. 물어본 적이 없어요. 아이들이었는데.」", "en": "Harun's mouth moves without a sound. It stops at seventeen. \"...Five I don't know. I never asked. They were children.\""}, "effects": [{"type": "set_flag", "flag": "tl_counting_said"}], "options": [
+      {"text": {"ko": "…당신도 아이가 있었어요?", "en": "...Did you have children?"}, "goto": "supper"}
     ]}
   ],
   "source": "original"

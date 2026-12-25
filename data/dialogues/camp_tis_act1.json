@@ -20,20 +20,20 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(티스가 동전을 손가락 사이로 굴린다. 한 번도 떨어뜨리지 않는다.) 왜, 점 봐 줄까? 동료 할인 있어. 1할.",
-        "en": "(Tis rolls a coin across her knuckles. She never drops it.) What, want a reading? Friend discount. Ten percent."
+        "ko": "티스가 동전을 손가락 사이로 굴린다. 한 번도 떨어뜨리지 않는다. 「왜, 점 봐 줄까? 동료 할인 있어. 1할.」",
+        "en": "Tis rolls a coin across her knuckles. She never drops it. \"What, want a reading? Friend discount. Ten percent.\""
       },
       "options": [
         {
           "text": {
-            "ko": "목소리 흉내, 언제부터 했어요?",
+            "ko": "목소리 흉내, 언제부터 했어?",
             "en": "When did you start doing voices?"
           },
           "goto": "father"
         },
         {
           "text": {
-            "ko": "이다 씨 남편 목소리… 그거 뭐였어요?",
+            "ko": "이다 씨 남편 목소리… 그거 뭐였어?",
             "en": "Ida's husband's voice... what was that?"
           },
           "requires": [
@@ -43,8 +43,8 @@
         },
         {
           "text": {
-            "ko": "이다 씨한테 사실대로 말했잖아요. 어때요?",
-            "en": "You told Ida the truth. How do you feel?"
+            "ko": "이다 씨한테 사실대로 말했잖아. 후련해?",
+            "en": "You told Ida the truth. Feel better?"
           },
           "requires": [
             "tis_widow_told"
@@ -53,7 +53,7 @@
         },
         {
           "text": {
-            "ko": "협박한 거, 미안해요.",
+            "ko": "협박한 거, 미안해.",
             "en": "Sorry for blackmailing you."
           },
           "requires": [
@@ -63,8 +63,8 @@
         },
         {
           "text": {
-            "ko": "산적 자루는 왜 털었어요?",
-            "en": "Why skim from the bandits?"
+            "ko": "산적 자루는 왜 털었어? 걸리면 죽었을 텐데.",
+            "en": "Why skim from the bandits? They'd have killed you."
           },
           "requires": [
             "tis_covered"
@@ -73,7 +73,7 @@
         },
         {
           "text": {
-            "ko": "내 거짓말이 그렇게 형편없었어요?",
+            "ko": "내 거짓말이 그렇게 형편없었어?",
             "en": "Was my lie really that bad?"
           },
           "requires": [
@@ -83,15 +83,15 @@
         },
         {
           "text": {
-            "ko": "내일 날씨는?",
-            "en": "Tomorrow's weather?"
+            "ko": "점쟁이님, 내일 날씨는요?",
+            "en": "O fortune-teller, what's tomorrow's weather?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬자.",
-            "en": "Let's rest."
+            "ko": "그만 자자.",
+            "en": "Let's get some sleep."
           },
           "goto": "leave"
         }
@@ -100,8 +100,8 @@
     {
       "id": "father",
       "text": {
-        "ko": "열여섯. 엄마가 사라진 밤부터. 경계가 우리 마을을 스치고 지나갔는데, 아침에 엄마가 없었어. 아빠가 엄마를 찾으면서 울길래 커튼 뒤에서 '나 여기 있어, 페르. 자.' 했지. 아빠가 잠들더라. (동전이 멈춘다) 그 뒤로 매일 밤. 아빠는 요즘 엄마가 사라진 걸 매일 처음 들어. 그러니까 매일 밤 해야 해. 지금은 옆집 아줌마가 대신해 주고 있어. 나보다 못하지만.",
-        "en": "Sixteen. The night Mum vanished. The border brushed our village, and in the morning she was gone. Dad was crying for her, so I said from behind the curtain, 'I'm here, Per. Sleep.' He slept. (The coin stops.) Every night since. These days Dad hears she's gone as if for the first time, every day. So it has to be every night. The neighbour's covering for me now. She's worse at it than me."
+        "ko": "「열여섯. 경계가 우리 마을을 스치고 간 밤에, 아침에 보니 엄마가 없었어. 아빠가 하도 울길래 커튼 뒤에서 '나 여기 있어, 페르. 자.' 했지. 자더라.」 동전이 멈춘다. 「그 뒤로 매일 밤. 요즘 아빠는 엄마 사라진 걸 날마다 처음 들어. 지금은 옆집 아줌마가 대신해 줘. 나보다 못해. 음이 반이나 높다니까.」",
+        "en": "\"Sixteen. The night the border brushed our village. Come morning, no Mum. Dad wouldn't stop crying, so I got behind the curtain and said, 'I'm here, Per. Sleep.' And he slept.\" The coin stops. \"Every night since. These days Dad hears she's gone for the first time, every day. The neighbour's covering for me. She's worse at it. Pitches it way too high.\""
       },
       "effects": [
         {
@@ -112,8 +112,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(동전이 다시 구를 때까지 기다린다)",
+            "en": "(Wait until the coin rolls again)"
           },
           "goto": "greet"
         }
@@ -122,8 +122,8 @@
     {
       "id": "voiced",
       "text": {
-        "ko": "몰라. 그게 문제야. 난 바렌 씨 결혼식에 안 갔어. 그 얘기 처음 들었어. 근데 내 입에서 나왔다고. (장갑을 꽉 쥔다) 이 손이 누구 목소리를 빌려 오는 건지 모르겠어. 사라진 사람들 거면… 그 사람들 아직 어딘가 있는 거잖아. 그게 좋은 건지 무서운 건지 모르겠어.",
-        "en": "I don't know. That's the problem. I never went to Baren's wedding. First I'd heard of it. But it came out of my mouth. (She grips her glove.) I don't know whose voice this hand borrows. If it's the vanished... then they're still somewhere. I don't know if that's good or terrifying."
+        "ko": "「몰라. 모른다고. 나 바렌 씨 결혼식 안 갔어, 넘어진 것도 처음 들었어, 근데 그게 내 입에서 막 나오는데 어떡해.」 장갑 낀 손을 반대쪽 겨드랑이에 끼운다. 「사라진 사람들 목소리면… 그 사람들 아직 어딘가 있다는 거잖아. 좋은 소식이야, 그거? 난 모르겠어.」",
+        "en": "\"I don't know. I don't! I wasn't at Baren's wedding, I'd never heard about him falling, and it just came pouring out of my mouth, what was I supposed to do?\" She tucks the gloved hand under her other arm. \"If they're voices of the vanished... then they're still somewhere. Is that good news? I can't tell.\""
       },
       "effects": [
         {
@@ -134,8 +134,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(더 묻지 않는다)",
+            "en": "(Don't press it)"
           },
           "goto": "greet"
         }
@@ -144,14 +144,14 @@
     {
       "id": "told",
       "text": {
-        "ko": "이상해. 돈은 줄었는데 가벼워. (웃는다) 이러다 정직해지면 어떡하지. 굶어 죽을 거야.",
-        "en": "Weird. Less money, but I feel lighter. (She laughs.) What if I turn honest? I'll starve."
+        "ko": "「후련하긴. 단골을 하나 날렸는데. …근데 이상하게 가벼워.」 웃는다. 「이러다 정직해지면 어떡해. 굶어 죽어.」",
+        "en": "\"Better? I lost a regular. ...I do feel lighter, though. Weird.\" She laughs. \"What if I turn honest? I'll starve.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -160,14 +160,14 @@
     {
       "id": "coerced",
       "text": {
-        "ko": "사과? 협박범이 사과하는 건 처음 보네. …받아 줄게. 이자 붙여서.",
-        "en": "An apology? First time I've seen a blackmailer apologise. ...Accepted. With interest."
+        "ko": "「어머, 사과? 협박범이 사과하는 건 처음 보네. 이건 값을 어떻게 매기나.」 동전을 물어 본다. 「…받아 줄게. 이자 붙여서.」",
+        "en": "\"Ooh, an apology? First one I've ever had from a blackmailer. How do you even price that?\" She bites the coin. \"...Accepted. With interest.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -176,14 +176,14 @@
     {
       "id": "covered",
       "text": {
-        "ko": "아빠 약값. …농담이야. 반은 진짜.",
-        "en": "Dad's medicine. ...Joking. Half true."
+        "ko": "「아빠 약값. …농담이야.」 동전이 두 번 구른다. 「반은 진짜. 반값 할인.」",
+        "en": "\"Dad's medicine. ...Joking.\" The coin rolls twice. \"Half true. Half-price sale.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -192,14 +192,14 @@
     {
       "id": "outconned",
       "text": {
-        "ko": "형편없었지. 눈썹이 다 말해 줬어. 근데 형편없는 거짓말쟁이는 믿을 만해. 잘하는 놈들이 무서운 거지. 나 같은.",
-        "en": "Terrible. Your eyebrows gave it all away. But bad liars are trustworthy. It's the good ones you should fear. Like me."
+        "ko": "「형편없었지. 눈썹이 다 불던데. 근데 말이야, 거짓말 못하는 손님은 외상을 줘도 돼. 외상 주면 안 되는 건 잘하는 놈들이지. 나 같은.」",
+        "en": "\"Terrible. Your eyebrows confessed to everything. But listen, a customer who can't lie, you can give credit. It's the good liars you never give credit. Like me.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -208,14 +208,14 @@
     {
       "id": "daily",
       "text": {
-        "ko": "저녁. 내일도 저녁. 모레도 저녁. 점쟁이 하기 참 쉬운 동네야.",
-        "en": "Evening. Tomorrow, evening. Day after, evening. Easiest place in the world to be a fortune-teller."
+        "ko": "「어디 보자아. 저녁. 내일도 저녁. 모레도 저녁. 점쟁이 하기 참 쉬운 동네야. 동전 한 닢.」",
+        "en": "\"Let me seeee. Evening. Tomorrow, evening. Day after, evening. Easiest town in the world for a fortune-teller. That'll be one coin.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -224,8 +224,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자. 코 골면 흉내 낼 거야.",
-        "en": "Night. If you snore, I'll do an impression."
+        "ko": "「잘 자. 코 골면 흉내 낼 거야.」",
+        "en": "\"Night. If you snore, I'll do an impression.\""
       },
       "end": true
     }

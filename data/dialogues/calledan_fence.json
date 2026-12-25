@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(벽에 기대서서 사과를 깎고 있다. 껍질은 끊어지지 않는다) 여긴 가게가 아니에요. 그러니까 살 것도 없고, 팔 것도 없고, 저는 당신을 못 봤어요. …뭐 찾아요?",
-    "en": "(Leaning on the wall, peeling an apple. The peel hasn't broken once.) This isn't a shop. So there's nothing to buy, nothing to sell, and I never saw you. …What're you after?"
+    "ko": "벽에 기대서서 사과를 깎고 있다. 껍질은 끊어지지 않는다. 「여긴 가게가 아니에요. 그러니까 살 것도 없고, 팔 것도 없고, 저는 당신을 못 봤어요. …뭐 찾아요?」",
+    "en": "Leaning on the wall, peeling an apple. The peel hasn't broken once. \"This isn't a shop. So there's nothing to buy, nothing to sell, and I never saw you. …What're you after?\""
    },
    "options": [
     {
@@ -26,7 +26,7 @@
     },
     {
      "text": {
-      "ko": "(티스에게 눈짓한다) 아는 사이예요?",
+      "ko": "(티스 쪽을 눈짓한다) 둘이 아는 사이예요?",
       "en": "(Glance at Tis) You two know each other?"
      },
      "goto": "tis",
@@ -36,22 +36,22 @@
     },
     {
      "text": {
-      "ko": "출처가 좀 곤란한 물건이 있는데.",
-      "en": "I've something with an awkward past."
+      "ko": "어디서 났는지 안 물어봐 줬으면 하는 물건이 있는데요.",
+      "en": "I've something I'd rather you didn't ask about."
      },
      "goto": "hot"
     },
     {
      "text": {
-      "ko": "이 동네에 오래 있었어요?",
-      "en": "Been here long?"
+      "ko": "가게도 아닌데 여기 얼마나 서 있었어요?",
+      "en": "If it's not a shop, how long have you been standing here?"
      },
      "goto": "long"
     },
     {
      "text": {
-      "ko": "아무것도 아니에요.",
-      "en": "Never mind."
+      "ko": "나도 당신 못 봤어요. 갈게요.",
+      "en": "Then I never saw you either. I'm off."
      },
      "goto": "bye"
     }
@@ -60,8 +60,8 @@
   {
    "id": "shop",
    "text": {
-    "ko": "보기만 하는 건 공짜예요. 만지면 만진 거고요.",
-    "en": "Looking's free. If you touch it, you touched it."
+    "ko": "「보기만 하는 건 공짜예요. 만지면 만진 거고요.」",
+    "en": "\"Looking's free. If you touch it, you touched it.\""
    },
    "effects": [
     {
@@ -74,8 +74,8 @@
   {
    "id": "tis",
    "text": {
-    "ko": "(칼이 멈춘다. 껍질이 끊어진다) 아. 그 사람이 살아 있었네. 저 사람이 제 첫 손님이에요. 가짜 금반지를 진짜 값에 사 줬어요. 다음 날 진짜 금반지를 가짜 값에 팔아먹고 갔고. 어느 쪽이 손해인지 아직도 계산 중이에요. 다섯 해째.",
-    "en": "(The knife stops. The peel breaks.) Oh. So that one's alive. My first customer. Bought a fake gold ring off me at the real price. Next day sold me a real one at the fake price. I'm still working out who lost. Five years now."
+    "ko": "칼이 멈춘다. 껍질이 끊어진다. 「아. 저 사람 살아 있었네. 제 첫 손님이에요. 가짜 금반지를 진짜 값에 사 줬어요. 다음 날 진짜 금반지를 가짜 값에 팔아먹고 갔고. 어느 쪽이 손해인지 아직도 계산 중이에요. 다섯 해째.」",
+    "en": "The knife stops. The peel breaks. \"Oh. So that one's alive. My first customer. Bought a fake gold ring off me at the real price. Next day sold me a real one at the fake price. I'm still working out who lost. Five years now.\""
    },
    "options": [
     {
@@ -90,8 +90,8 @@
   {
    "id": "tis2",
    "text": {
-    "ko": "'예의상'이었대요. 뒤쪽 물건도 보여 드릴게요. 저 사람 앞에서 아닌 척하면 제가 더 우스워지니까.",
-    "en": "'A courtesy', apparently. I'll show you the back shelf as well. Playing innocent in front of that one only makes me look sillier."
+    "ko": "「'첫 손님 할인'이었대요. 할인은 제가 해 주는 건데.」 혀를 차고 발치의 상자를 끌어낸다. 「뒤쪽 물건도 보여 드릴게요. 저 사람 앞에서 아닌 척하면 저만 우스워지니까.」",
+    "en": "\"'First-customer discount', apparently. I'm the one who's meant to give those.\" Ruka clicks a tongue and drags out a box. \"I'll show you the back shelf as well. Playing innocent in front of that one only makes me look silly.\""
    },
    "effects": [
     {
@@ -109,8 +109,8 @@
   {
    "id": "hot",
    "text": {
-    "ko": "곤란한 물건은 없어요. 곤란한 주인이 있을 뿐이지. 반값이에요. 나머지 반은 제가 못 본 값이고요.",
-    "en": "There's no such thing as an awkward item, only awkward owners. Half price. The other half's what it costs me to forget."
+    "ko": "「곤란한 물건은 없어요. 곤란한 주인이 있을 뿐이지. 반값이에요. 나머지 반은 제가 못 본 값이고요.」",
+    "en": "\"There's no such thing as an awkward item, only awkward owners. Half price. The other half's what it costs me to forget.\""
    },
    "effects": [
     {
@@ -123,8 +123,8 @@
   {
    "id": "long",
    "text": {
-    "ko": "해가 저기 걸린 날부터요. 여기 골목은 하루 종일 그늘이에요. 십오 년 동안 한 번도 자리를 안 옮겼어요. 그늘이 안 옮기니까.",
-    "en": "Since the day the sun stuck up there. This alley's in shade all day long. Fifteen years and I've never had to move, because the shade never does."
+    "ko": "「해가 저기 걸린 날부터요. 여기 골목은 하루 종일 그늘이에요. 십오 년 동안 한 번도 자리를 안 옮겼어요. 그늘이 안 옮기니까.」",
+    "en": "\"Since the day the sun stuck up there. This alley's in shade all day long. Fifteen years and I've never had to move, because the shade never does.\""
    },
    "options": [
     {
@@ -139,21 +139,21 @@
   {
    "id": "moves",
    "text": {
-    "ko": "(사과를 반으로 갈라 한쪽을 내민다) 그럼 이사해야죠. 생각만 해도 귀찮네.",
-    "en": "(Ruka halves the apple and holds a piece out.) Then I'd have to move. It makes me tired just thinking about it."
+    "ko": "사과를 반으로 갈라 한쪽을 내민다. 「그럼 이사해야죠. 생각만 해도 귀찮네.」",
+    "en": "Ruka halves the apple and holds a piece out. \"Then I'd have to move. It makes me tired just thinking about it.\""
    },
    "options": [
     {
      "text": {
-      "ko": "(받는다) 물건 좀 볼게요.",
-      "en": "(Take it) Let me see the goods."
+      "ko": "(사과를 받는다) 이사 가기 전에 물건 좀 볼게요.",
+      "en": "(Take the apple) Let me see the goods before you move, then."
      },
      "goto": "shop"
     },
     {
      "text": {
-      "ko": "또 올게요.",
-      "en": "I'll be back."
+      "ko": "이사 가면 어디로 갔는지 써 붙여 놔요. 또 올게요.",
+      "en": "If you do move, leave a note. I'll be back."
      },
      "goto": "bye"
     }
@@ -162,8 +162,8 @@
   {
    "id": "bye",
    "text": {
-    "ko": "누가요? 여기 아무도 안 왔는데.",
-    "en": "Who will? Nobody's been here."
+    "ko": "「누가요? 여기 아무도 안 왔는데.」",
+    "en": "\"Who will? Nobody's been here.\""
    },
    "end": true
   }

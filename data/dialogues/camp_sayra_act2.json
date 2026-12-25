@@ -21,14 +21,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(사이라가 화살 깃을 고른다.)",
-        "en": "(Sayra sorts arrow fletchings.)"
+        "ko": "사이라가 화살 깃을 고른다. 성한 것도 몇 개 버린다.",
+        "en": "Sayra sorts fletchings. She throws out a few good ones, too."
       },
       "options": [
         {
           "text": {
-            "ko": "토르방과는 어때요?",
-            "en": "How are things with Torvan?"
+            "ko": "토르방이랑은 어때?",
+            "en": "How's it going with Torvan?"
           },
           "requires": [
             "sayra_forgiven"
@@ -37,8 +37,8 @@
         },
         {
           "text": {
-            "ko": "토르방이 아직 말을 안 걸지?",
-            "en": "Torvan still isn't talking to you?"
+            "ko": "토르방이 아직 말 안 걸지?",
+            "en": "Torvan still not talking to you?"
           },
           "requires": [
             "sayra_confessed_torvan"
@@ -47,8 +47,8 @@
         },
         {
           "text": {
-            "ko": "아직 말 안 했지? 리네 일.",
-            "en": "You still haven't told anyone? About Rine."
+            "ko": "리네 일, 아직 아무한테도 말 안 했지?",
+            "en": "You still haven't told anyone about Rine, have you?"
           },
           "requires": [
             "sayra_kept_rine_secret"
@@ -57,8 +57,8 @@
         },
         {
           "text": {
-            "ko": "야영지에서 쫓겨난 거, 괜찮아요?",
-            "en": "Being driven out of the camp — are you all right?"
+            "ko": "야영지에서 쫓겨난 거, 괜찮아?",
+            "en": "Getting thrown out of the camp. You all right?"
           },
           "requires": [
             "sayra_exiled"
@@ -67,8 +67,8 @@
         },
         {
           "text": {
-            "ko": "단장이 받아 줬군.",
-            "en": "The Commander accepted you."
+            "ko": "단장이 받아 줬네.",
+            "en": "The Commander took you back."
           },
           "requires": [
             "sayra_marok_accepts"
@@ -77,15 +77,15 @@
         },
         {
           "text": {
-            "ko": "쏘는 것 말고 할 줄 아는 거 있어요?",
-            "en": "Anything you can do besides shoot?"
+            "ko": "쏘는 거 말고 할 줄 아는 거 있어?",
+            "en": "Can you do anything besides shoot?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬어요.",
-            "en": "Rest."
+            "ko": "쉬어.",
+            "en": "Get some rest."
           },
           "goto": "leave"
         }
@@ -94,8 +94,8 @@
     {
       "id": "forgiven",
       "text": {
-        "ko": "아침에 화살 깃을 같이 손질했어. 아무 말도 안 했어. 그게… 좋더라.",
-        "en": "We fixed fletchings together this morning. Neither of us said a word. It was... nice."
+        "ko": "「아침에 깃을 같이 손질했어. 말은 한마디도 안 하고. 근데 그게…」 깃 하나를 빛에 비춰 본다. 「좋더라.」",
+        "en": "\"We did fletchings together this morning. Not one word. And it was...\" She holds a feather up to the light. \"Nice.\""
       },
       "options": [
         {
@@ -110,8 +110,8 @@
     {
       "id": "cold",
       "text": {
-        "ko": "응. 괜찮아. 나라도 그랬을 거야. 15년 동안 미워할 사람이 필요했던 건 나도 마찬가지니까.",
-        "en": "No. It's fine. I'd do the same. I needed someone to hate for fifteen years too."
+        "ko": "「응. 괜찮아. 나라도 그래. 15년 동안 미워할 사람이 필요했던 건… 나도니까.」",
+        "en": "\"Yeah. It's fine. I'd be the same. Needing someone to hate, fifteen years... that was me too.\""
       },
       "options": [
         {
@@ -126,8 +126,8 @@
     {
       "id": "kept",
       "text": {
-        "ko": "언젠가는. …그 말, 열다섯 해째 하고 있네.",
-        "en": "Someday. ...I've been saying that for fifteen years."
+        "ko": "「언젠가는. …열다섯 해째 그 소리네. 젠장.」",
+        "en": "\"Someday. ...Fifteen years I've been saying that. Damn it.\""
       },
       "options": [
         {
@@ -142,8 +142,8 @@
     {
       "id": "exiled",
       "text": {
-        "ko": "재망토가 집이었어. 집에서 쫓겨난 게 두 번째야. 첫 번째는 문이었지.",
-        "en": "The Ashcloaks were home. This is the second time I've been shut out of home. The first time was a gate."
+        "ko": "「재망토가 집이었는데. 집에서 쫓겨난 거, 두 번째야. 첫 번째는 문이었고. 이번엔…」 말을 맺지 않는다. 깃만 고른다.",
+        "en": "\"The Ashcloaks were home. So that's twice now I've been shut out. First time it was a gate. This time...\" She doesn't finish. She goes on sorting."
       },
       "options": [
         {
@@ -158,8 +158,8 @@
     {
       "id": "accepted",
       "text": {
-        "ko": "'번지지 않는 한.' 단장님 말은 늘 조건이 붙어. 그래도 처음으로 조건이 고마웠어.",
-        "en": "'As long as it doesn't spread.' His words always come with conditions. For once I was grateful for one."
+        "ko": "「'번지지 않는 한.' 단장님은 꼭 조건을 달아. 근데 조건이 있으면… 지킬 수 있잖아. 고맙더라, 그게.」",
+        "en": "\"'As long as it doesn't spread.' He always puts a condition on it. But a condition, you can... you can keep that. I was glad of it.\""
       },
       "options": [
         {
@@ -174,8 +174,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "요리. 못해. 바느질. 못해. 노래. …토르방이 웃을걸.",
-        "en": "Cooking: no. Sewing: no. Singing: ...Torvan would laugh."
+        "ko": "「요리. 못해. 바느질도. 노래는… 안 해. 토르방이 웃을걸.」",
+        "en": "\"Cooking. No. Sewing, no. Singing, I... no. Torvan would laugh.\""
       },
       "options": [
         {
@@ -190,8 +190,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자.",
-        "en": "Night."
+        "ko": "「잘 자.」",
+        "en": "\"Night.\""
       },
       "end": true
     }

@@ -13,21 +13,21 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(선반 앞에 사람이 하나 있다. 장부를 무릎에 펴고 손가락으로 줄을 훑는다. 고개를 들지 않는다) 자물쇠 아홉 중 일곱은 제가 열었어요. 나머지 둘을 열어 주셔서 감사해요. 수고비는 달아 두죠.",
-    "en": "(Someone's already at the shelves, a ledger open on their knees, one finger going down the lines. They don't look up.) I opened seven of the nine locks. Thank you for doing the other two. I'll put your labour on account."
+    "ko": "선반 앞에 누가 앉아 있다. 장부를 무릎에 펴고 손가락으로 줄을 훑는다. 「자물쇠 아홉 중 일곱은 제가 열었어요. 나머지 둘을 열어 주셔서 감사해요. 수고비는 달아 둘게요.」 손가락은 멈추지 않는다.",
+    "en": "Someone is sitting at the shelves, a ledger open on their knees, one finger going down the lines. \"I opened seven of the nine locks. Thank you for doing the other two. I'll put your labour on account.\" The finger doesn't stop."
    },
    "options": [
     {
      "text": {
-      "ko": "뭘 찾아요?",
-      "en": "What are you looking for?"
+      "ko": "여기서 뭘 찾아요?",
+      "en": "What are you looking for in here?"
      },
      "goto": "what"
     },
     {
      "text": {
-      "ko": "장터 금고에서 쪽지를 봤어요. 페넬은 없음.",
-      "en": "I saw your note in the market vault. No Fenel."
+      "ko": "장터 금고에서 쪽지를 봤어요. 뒷면까지요.",
+      "en": "I saw your note in the market vault. Both sides of it."
      },
      "goto": "self",
      "requires": [
@@ -36,8 +36,8 @@
     },
     {
      "text": {
-      "ko": "그 장부, 내려놔요.",
-      "en": "Put that ledger down."
+      "ko": "그 장부 내려놔요. 우리가 먼저 필요해요.",
+      "en": "Put that ledger down. We need it first."
      },
      "goto": "race"
     },
@@ -53,8 +53,8 @@
   {
    "id": "what",
    "text": {
-    "ko": "셈이 안 맞는 줄이요. 수도로 간 사람이 삼백열둘, 받았다는 사람이 삼백열셋. 하나가 남아요. 제 일은 남는 하나를 없애는 거예요.",
-    "en": "A line that doesn't add up. Three hundred and twelve sent to the capital, three hundred and thirteen received. One too many. My job is to make the extra one go away."
+    "ko": "「안 맞는 줄이요. 수도로 가신 분이 삼백열둘, 받았다는 분이 삼백열셋. 한 분이 남아요. 저는 남는 분을 없애는 사람이고요.」 장을 넘긴다. 「장부에서요.」",
+    "en": "\"A line that doesn't add up. Three hundred and twelve sent to the capital, three hundred and thirteen received. One too many. I'm the person who makes the extra one go away.\" Fenel turns a page. \"From the ledger.\""
    },
    "options": [
     {
@@ -66,8 +66,8 @@
     },
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "계속해요. 방해 안 할게요.",
+      "en": "Carry on. I won't disturb you."
      },
      "goto": "greet"
     }
@@ -76,21 +76,21 @@
   {
    "id": "self",
    "text": {
-    "ko": "(손가락이 멎는다. 처음으로 고개를 든다) …저는 저녁의 집 문 앞에 놓여 있었대요. 이름표도 없이. 원장님이 이름을 지어 주셨죠. 그러니 어딘가에 저를 데려온 줄이 있어야 해요. 어느 장부에든. 없으면 저는 셈 밖이에요.",
-    "en": "(The finger stops. For the first time they look up.) …They tell me I was left at the door of the House. No name tag. The Abbess gave me one. So there has to be a line somewhere that brought me in. In some ledger. If there isn't, I'm not part of the sum."
+    "ko": "손가락이 멎는다. 페넬이 고개를 든다. 「…저는 저녁의 집 문 앞에 놓여 있었대요. 이름표도 없이. 이름은 원장님이 지어 주셨고요. 그러니까 어느 장부엔가 저를 들여온 줄이 있어야 해요. 없으면 저는, 셈 밖이에요.」",
+    "en": "The finger stops. Fenel looks up. \"…They tell me I was left at the door of the House. No name tag. The Abbess gave me the name. So there has to be a line, in some ledger, that enters me. If there isn't, then I'm not part of the sum.\""
    },
    "options": [
     {
      "text": {
-      "ko": "같이 찾아요. 우리가 본 이름을 다 말해 줄게요.",
-      "en": "Let's look together. I'll tell you every name we've seen."
+      "ko": "같이 찾아요. 우리가 본 이름을 다 불러 줄게요.",
+      "en": "Let's look together. I'll read you every name we've seen."
      },
      "goto": "share"
     },
     {
      "text": {
-      "ko": "[조사] (어깨 너머로 읽는다) 남는 하나 옆에 글씨가 달라요. 나중에 누가 끼워 넣은 줄이에요.",
-      "en": "[Investigation] (Read over their shoulder) The hand's different beside the extra one. Someone added that line later."
+      "ko": "(어깨 너머로 읽는다) 남는 하나 옆에 글씨가 달라요. 나중에 끼워 넣은 줄이에요.",
+      "en": "(Read over their shoulder) The hand's different beside the extra one. Someone added that line later."
      },
      "check": {
       "ability": "int",
@@ -102,8 +102,8 @@
     },
     {
      "text": {
-      "ko": "유감이네요.",
-      "en": "Too bad."
+      "ko": "그건 그쪽 사정이고요.",
+      "en": "That's your problem."
      },
      "goto": "greet"
     }
@@ -112,8 +112,8 @@
   {
    "id": "share",
    "text": {
-    "ko": "(적는다. 하나도 되묻지 않고 전부. 다 적고 나서 펜을 닦는다) …교환이니까 저도 하나 드리죠. 판결문은 셋째 선반이에요. 간수장이 '태움'이라고 적어 놓고 태우지 않았어요. 거짓 기재예요. 아주 나쁜 거죠.",
-    "en": "(They write. All of it, without asking you to repeat a single one, and then wipe the pen.) …It's an exchange, so here's one for you. The verdict is on the third shelf. The Warden entered it as burned and never burned it. A false entry. That's a very bad thing."
+    "ko": "페넬이 받아 적는다. 되묻지도 않고 전부. 「…교환이니까 저도 하나 드릴게요. 판결문은 셋째 선반이에요. 간수장이 '태움'이라고 적어 놓고 태우지 않았어요. 거짓 기재예요. 사람을 때리는 것보다 나쁘죠.」",
+    "en": "Fenel writes it all down without asking you to repeat a single one. \"…It's an exchange, so here's one for you. The verdict is on the third shelf. The Warden entered it as burned and never burned it. A false entry. That's worse than hitting a person.\""
    },
    "effects": [
     {
@@ -134,8 +134,8 @@
   {
    "id": "found",
    "text": {
-    "ko": "(당신 손가락 끝을 본다. 오래.) …원장님 글씨네요. 십구 년 전. 「아이 하나. 셈에 넣지 말 것.」 (장부를 덮는다. 다시 편다. 덮는다) 칼레단으로 가야겠어요. 원본은 거기 있으니까.",
-    "en": "(They look at the tip of your finger for a long time.) …It's the Abbess's hand. Nineteen years ago. \"One child. Not to be counted.\" (They close the ledger. Open it. Close it.) I'll have to go to Calledan. That's where the original is."
+    "ko": "페넬이 당신 손가락이 짚은 자리를 본다. 「…원장님 글씨네요. 십구 년 전. '아이 하나. 셈에 넣지 말 것.'」 장부를 덮는다. 다시 편다. 또 덮는다. 「칼레단으로 가야겠어요. 원본은 거기 있으니까.」",
+    "en": "Fenel looks at the place under your fingertip. \"…It's the Abbess's hand. Nineteen years ago. 'One child. Not to be counted.'\" The ledger closes. Opens. Closes again. \"I'll have to go to Calledan. That's where the original is.\""
    },
    "effects": [
     {
@@ -160,14 +160,14 @@
   {
    "id": "miss",
    "text": {
-    "ko": "그건 제가 방금 묻힌 잉크예요. …그래도 읽으려고는 하셨네요. 그런 사람은 드물어요.",
-    "en": "That's ink I just dripped. …You did try to read it, though. Not many do."
+    "ko": "「그건 제가 방금 묻힌 잉크예요.」 페넬이 번진 자리를 압지로 누른다. 「…그래도 읽으려고는 하셨네요. 보통은 두께만 보고 가시는데.」",
+    "en": "\"That's ink I just dripped.\" Fenel presses a blotter to the smudge. \"…You did try to read it, though. Most people look at how thick it is and leave.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "그럼 다시 읽어 볼게요.",
+      "en": "Then let me try again."
      },
      "goto": "greet"
     }
@@ -176,14 +176,14 @@
   {
    "id": "race",
    "text": {
-    "ko": "싫은데요. (장부를 안은 채 일어선다. 문까지의 걸음을 세는 눈이다)",
-    "en": "No, thank you. (They stand up, hugging it. Those are the eyes of someone counting the steps to the door.)"
+    "ko": "「싫은데요.」 페넬이 장부를 안고 일어선다. 눈이 문까지의 바닥 돌을 하나씩 짚는다.",
+    "en": "\"No, thank you.\" Fenel stands up, hugging the ledger, eyes going over the floor stones one by one, all the way to the door."
    },
    "options": [
     {
      "text": {
-      "ko": "[운동] (문을 먼저 막는다)",
-      "en": "[Athletics] (Get to the door first)"
+      "ko": "(문을 먼저 막는다)",
+      "en": "(Get to the door first)"
      },
      "check": {
       "ability": "str",
@@ -195,8 +195,8 @@
     },
     {
      "text": {
-      "ko": "[기만] 간수가 올라와요. 장부를 들고 있으면 증거가 되겠네요.",
-      "en": "[Deception] There's a turnkey on the stairs. That ledger would make fine evidence."
+      "ko": "간수가 올라와요. 장부를 안고 있으면 볼만하겠네요.",
+      "en": "There's a turnkey on the stairs. You'll make a fine sight, hugging that."
      },
      "check": {
       "ability": "cha",
@@ -218,8 +218,8 @@
   {
    "id": "beaten",
    "text": {
-    "ko": "(장부를 내려놓는다. 모서리를 선반에 맞춰서) …일 대 영으로 적어 두죠. 다음 장에서 봬요.",
-    "en": "(They set the ledger down, squaring its corners with the shelf.) …I'll enter that as one to nothing. See you on the next page."
+    "ko": "페넬이 장부를 내려놓는다. 모서리를 선반에 맞춘다. 「…일 대 영으로 적어 둘게요. 다음 장에서 봬요.」",
+    "en": "Fenel sets the ledger down and squares its corners with the shelf. \"…I'll enter that as one to nothing. See you on the next page.\""
    },
    "effects": [
     {
@@ -240,8 +240,8 @@
   {
    "id": "slip",
    "text": {
-    "ko": "(당신 겨드랑이 밑으로 빠져나간다. 계단에서 목소리만 들린다) 수고비는 두 배로 달아 뒀어요!",
-    "en": "(They duck under your arm and are gone. A voice comes back up the stairs.) I've put you down for double!"
+    "ko": "페넬이 겨드랑이 밑으로 빠져나간다. 계단에서 목소리만 올라온다. 「수고비는 두 배로 달아 뒀어요!」",
+    "en": "Fenel ducks under your arm and is gone. Only a voice comes back up the stairs. \"I've put you down for double!\""
    },
    "effects": [
     {
@@ -258,8 +258,8 @@
   {
    "id": "leave",
    "text": {
-    "ko": "(장부 넘기는 소리가 등 뒤에서 이어진다. 한 줄도 건너뛰지 않는다)",
-    "en": "(Behind you the pages go on turning. They don't skip a line.)"
+    "ko": "장부 넘기는 소리가 등 뒤에서 이어진다. 한 줄도 건너뛰지 않는다.",
+    "en": "Behind you the pages go on turning. They don't skip a line."
    },
    "end": true
   }

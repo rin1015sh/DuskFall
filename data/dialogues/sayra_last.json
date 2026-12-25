@@ -22,14 +22,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(사이라가 활시위를 당긴다. 화살촉이 해를 향한 당신의 손을 겨눈다. 그녀의 손이 떨린다.) 뻗지 말라고 했잖아. 말했잖아.",
-        "en": "(Sayra draws her bowstring. The arrowhead points at your hand, reaching for the sun. Her hands are shaking.) I told you not to reach. I told you."
+        "ko": "사이라가 시위를 당긴다. 화살촉이 해로 뻗은 당신의 손을 겨눈다. 열 걸음. 빗나갈 거리가 아니다. 그 촉이 떨린다. 「뻗지 말라고 했잖아. 말했잖아.」",
+        "en": "Sayra draws. The arrowhead points at your hand, reaching for the sun. Ten paces. Nobody misses at that. The point is shaking. \"I told you not to reach. I told you.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 사이라. 나는 끝을 남길 거요. 믿어 줘.",
-            "en": "[Persuasion] Sayra. I'll keep endings. Trust me."
+            "ko": "사이라. 나는 끝을 남길 거야. 믿어 줘.",
+            "en": "Sayra. I'm going to leave endings in the world. Trust me."
           },
           "check": {
             "ability": "cha",
@@ -41,8 +41,8 @@
         },
         {
           "text": {
-            "ko": "[설득] 이번엔 손을 놓지 마. 쏘는 대신 내 손을 잡아.",
-            "en": "[Persuasion] Don't let go this time. Take my hand instead of shooting."
+            "ko": "이번엔 놓지 마. 쏘지 말고, 내 손을 잡아.",
+            "en": "Don't let go this time. Don't shoot. Take my hand."
           },
           "requires": [
             "sayra_let_go_revealed"
@@ -57,8 +57,8 @@
         },
         {
           "text": {
-            "ko": "쏴라.",
-            "en": "Shoot."
+            "ko": "그럼 쏴. 이 손은 안 거둬.",
+            "en": "Then shoot. I'm not taking this hand back."
           },
           "goto": "fight"
         }
@@ -67,8 +67,8 @@
     {
       "id": "lower",
       "text": {
-        "ko": "(긴 침묵. 시위가 풀린다. 화살이 발치에 떨어진다.) …15년 전엔 손을 놓았어. 오늘은 활을 놓네. (그녀가 당신 옆에 선다.) 끝을 남겨. 약속했어.",
-        "en": "(A long silence. The string slackens. The arrow drops at her feet.) ...Fifteen years ago I let go of a hand. Today I let go of a bow. (She comes to stand beside you.) Keep the endings. You promised."
+        "ko": "시위가 천천히 풀린다. 화살이 발치에 떨어진다. 「…15년 전엔 손을 놨는데. 오늘은 활을 놓네.」 당신 옆에 와서 선다. 「끝, 남겨. 약속해.」",
+        "en": "The string slackens, slowly. The arrow drops at her feet. \"...Fifteen years ago I let go of a hand. Today it's a bow.\" She comes and stands beside you. \"Leave us the endings. Promise.\""
       },
       "effects": [
         {
@@ -81,8 +81,8 @@
     {
       "id": "fight",
       "text": {
-        "ko": "미안해. 정말로.",
-        "en": "I'm sorry. Truly."
+        "ko": "화살촉의 떨림이 멎는다. 「…미안해. 셋, 안 셀게.」",
+        "en": "The arrowhead stops shaking. \"...I'm sorry. I won't count to three.\""
       },
       "effects": [
         {

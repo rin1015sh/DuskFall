@@ -24,14 +24,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(분필이 멎는다. 벽을 보던 엘프가 천천히 돌아선다. 손끝이 하얗다.) …이세른? 계산이 틀렸어. 틀렸다고. 15년째 다시 하고 있는데, 답이 같아.",
-        "en": "(The chalk stops. The elf at the wall turns slowly. His fingertips are white.) ...Isern? The calculation's wrong. It's wrong. Fifteen years I've been redoing it, and the answer's the same."
+        "ko": "분필이 멎는다. 벽을 보던 엘프가 천천히 돌아선다. 손끝이 하얗다. 「…이세른? 계산이 틀렸어. 틀렸다고. 15년째 다시 하고 있는데, 답이 같아.」",
+        "en": "The chalk stops. The elf at the wall turns slowly. His fingertips are white. \"...Isern? The calculation's wrong. It's wrong. Fifteen years I've been redoing it, and the answer's the same.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[역사] 그날 일곱 점을 잰 기록을 봤소. 당신 셈은 처음부터 맞았소.",
-            "en": "[History] I've seen the record of the seven points. Your sums were right from the start."
+            "ko": "그날 일곱 점을 잰 기록을 봤어요. 당신 셈은 처음부터 맞았어요.",
+            "en": "I've seen the record of the seven points. Your sums were right from the start."
           },
           "check": {
             "ability": "int",
@@ -43,8 +43,8 @@
         },
         {
           "text": {
-            "ko": "[비전] 식이 아니라 답이 두려운 거요. 절반이라는 답이.",
-            "en": "[Arcana] It isn't the equation you fear. It's the answer. Half."
+            "ko": "두려운 건 식이 아니라 답이잖아요. 절반이라는 답.",
+            "en": "It isn't the equation you're afraid of. It's the answer. Half."
           },
           "check": {
             "ability": "int",
@@ -56,8 +56,8 @@
         },
         {
           "text": {
-            "ko": "분필 내려놓으시오. (무기를 뽑는다)",
-            "en": "Put down the chalk. (Draw your weapon.)"
+            "ko": "분필 내려놔. (무기를 뽑는다)",
+            "en": "Drop the chalk. (Draw your weapon.)"
           },
           "goto": "refuse"
         }
@@ -66,8 +66,8 @@
     {
       "id": "yield",
       "text": {
-        "ko": "(이세른) 오스렐. 네 셈은 맞았다. 틀린 건 내가 그걸 자랑스러워한 거야. (오스렐이 분필을 떨어뜨린다. 소리 없이 운다. 마법사들의 손이 하나둘 멎는다.) …그럼 이제, 그만 써도 되나. (그는 벽에서 물러나 바닥에 앉는다.)",
-        "en": "(Isern) Osrel. Your sums were right. What was wrong is that I was proud of them. (Osrel drops the chalk. He weeps without a sound. One by one the mages' hands go still.) ...Then may I stop writing now? (He backs away from the wall and sits down on the floor.)"
+        "ko": "이세른: 「오스렐. 네 셈은 맞았어. 틀린 건 그걸 자랑스러워한 나야.」 오스렐이 분필을 떨어뜨린다. 소리 없이 운다. 마법사들의 손이 하나둘 멎는다. 「…그럼 이제, 그만 써도 되나.」 벽에서 물러나 바닥에 앉는다.",
+        "en": "Isern: \"Osrel. Your sums were right. What was wrong was me, being proud of them.\" Osrel drops the chalk. He weeps without a sound. One by one the mages' hands go still. \"...Then may I stop writing now?\" He backs away from the wall and sits down on the floor."
       },
       "effects": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "refuse",
       "text": {
-        "ko": "아니야. 아니야! 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야. (벽의 숫자들이 황혼빛으로 타오른다.) 지우지 마! 거의 다 됐어!",
-        "en": "No. No! You're not Isern. Isern would have said it was wrong. (The numbers on the wall burn dusk-red.) Don't erase it! I'm almost done!"
+        "ko": "「아니야. 아니야! 넌 이세른이 아니야. 이세른이라면 틀렸다고 했을 거야.」 벽의 숫자들이 황혼빛으로 타오른다. 「지우지 마! 거의 다 됐어!」",
+        "en": "\"No. No! You're not Isern. Isern would have said it was wrong.\" The numbers on the wall burn dusk-red. \"Don't erase it! I'm almost done!\""
       },
       "effects": [
         {

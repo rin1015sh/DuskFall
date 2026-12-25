@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "그림자 좀 치워 줄래요? 글자가 안 보이니까. …고마워요. 아니, 아직 고맙지 않네요. 아직 거기 서 있으니.",
-        "en": "Would you move your shadow? I can't see the letters. ...Thank you. No, not yet. You're still standing there."
+        "ko": "「그림자 좀 치워 줄래요? 글자가 안 보여서요. …고마워요. 아니, 정확히는 아직 고맙지 않네요. 아직도 거기 서 있으니까요.」",
+        "en": "\"Would you kindly move your shadow? I can't see the letters. ...Thank you. No, to be precise, not yet. You are still standing in the light.\""
       },
       "auto": [
         {
@@ -23,8 +23,8 @@
           "dc": 12,
           "tag": "isern_knows_script",
           "line": {
-            "ko": "(통찰) 처음 보는 글자라면서, 손가락이 글자 순서를 미리 따라간다.",
-            "en": "(Insight) She claims the script is new to her, yet her finger runs ahead of the letters."
+            "ko": "처음 보는 글자라면서, 손가락이 다음 글자에 먼저 가서 기다린다.",
+            "en": "She claims the script is new to her, yet her finger gets to each letter early and waits."
           }
         },
         {
@@ -33,23 +33,23 @@
           "dc": 13,
           "tag": "inscription_dusk_rune",
           "line": {
-            "ko": "(지식) 비문 끝에 덧새긴 문양 — 반원 아래로 줄 몇 개. 당신 손등의 것과 닮았다.",
-            "en": "(Arcana) A symbol carved after the rest: a half-circle trailing lines. Like the one on your hand."
+            "ko": "비문 끝에 덧새긴 문양 — 반원 아래로 줄 몇 개. 당신 손등의 것과 닮았다.",
+            "en": "A symbol carved after the rest: a half-circle trailing lines. Like the one on your hand."
           }
         }
       ],
       "options": [
         {
           "text": {
-            "ko": "뭘 읽는 거요?",
-            "en": "What are you reading?"
+            "ko": "뭘 그렇게 읽고 있어요?",
+            "en": "What are you reading so hard?"
           },
           "goto": "reading"
         },
         {
           "text": {
-            "ko": "[역사] 그 셋째 줄, 경고문이 아니라 순찰 기록이에요.",
-            "en": "[History] That third line is a patrol log, not a warning."
+            "ko": "그 셋째 줄, 경고문이 아니라 순찰 기록이에요.",
+            "en": "That third line is a patrol log, not a warning."
           },
           "check": {
             "ability": "int",
@@ -61,8 +61,8 @@
         },
         {
           "text": {
-            "ko": "비문 끝의 문양, 내 손에 있는 거랑 같군.",
-            "en": "That symbol at the end matches the one on my hand."
+            "ko": "비문 끝의 문양, 제 손에 있는 거랑 같아요.",
+            "en": "That symbol at the end. It's the same as the one on my hand."
           },
           "requires": [
             "inscription_dusk_rune"
@@ -71,8 +71,8 @@
         },
         {
           "text": {
-            "ko": "처음 보는 글자를 참 잘 읽는군.",
-            "en": "For letters you've never seen, you read them well."
+            "ko": "처음 보는 글자를 참 잘 읽으시네요.",
+            "en": "You read very well, for someone who's never seen those letters."
           },
           "requires": [
             "isern_knows_script"
@@ -81,15 +81,15 @@
         },
         {
           "text": {
-            "ko": "같이 갈래요? 여긴 위험해요.",
-            "en": "Will you come with us? It's dangerous here."
+            "ko": "같이 갈래요? 혼자 있기엔 위험한 데예요.",
+            "en": "Come with us? This is no place to be alone."
           },
           "goto": "offer"
         },
         {
           "text": {
-            "ko": "방해했군.",
-            "en": "Sorry to disturb you."
+            "ko": "그림자째로 비켜 드릴게요.",
+            "en": "I'll be going. And I'll take my shadow with me."
           },
           "goto": "leave"
         }
@@ -98,8 +98,8 @@
     {
       "id": "reading",
       "text": {
-        "ko": "옛 변경 초소의 비문이에요. 지워진 왕국 글자로 썼는데, 나도 처음 보는 서체라 짐작으로 읽는 거예요. 대략 — '해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라.' 마지막 줄은 누가 긁어냈고.",
-        "en": "An old border watch inscription, in a lost kingdom's script. I've never seen this hand before, so I'm guessing. Roughly: 'Watch the leaning sun. When evening comes, shut the gate; when the bell rings, open it.' Someone scratched out the last line."
+        "ko": "「옛 변경 초소의 비문인데, 지워진 왕국의 글자인 데다 저도 처음 보는 서체라 어디까지나 짐작이에요. 대략, '해 기우는 쪽을 지켜라. 저녁이 오면 문을 닫고, 종이 울리면 열어라.' 마지막 줄은 누가 일부러 긁어냈는데, 그 솜씨가 글씨보다 낫네요.」",
+        "en": "\"An old border watch inscription, written in a lost kingdom's script and in a hand I have never seen, so this is strictly guesswork. Roughly: 'Watch the leaning sun. When evening comes, shut the gate; when the bell rings, open it.' Someone scratched out the last line on purpose, with rather more skill than whoever carved it.\""
       },
       "options": [
         {
@@ -111,8 +111,8 @@
         },
         {
           "text": {
-            "ko": "같이 가지 않을래요?",
-            "en": "Won't you come with us?"
+            "ko": "그 짐작, 우리랑 같이 다니면서 해 볼래요?",
+            "en": "Would you like to do that guessing on the road with us?"
           },
           "goto": "offer"
         }
@@ -121,8 +121,8 @@
     {
       "id": "impressed",
       "text": {
-        "ko": "…셋째 줄. (다시 들여다본다) 순찰 기록. 맞아요. 어떻게 — 아니, 됐어요. 틀린 걸 고쳐 준 사람은 오랜만이네요. 동행해도 될까요? 당신 곁에 있으면 덜 틀릴 것 같아서.",
-        "en": "...The third line. (She looks again.) A patrol log. Correct. How did you — no, never mind. It's been a long time since anyone corrected me. May I travel with you? I suspect I'd be wrong less often."
+        "ko": "「…셋째 줄.」 다시 들여다본다. 펜이 줄 하나를 긋는다. 「순찰 기록이 맞아요. 제가 틀렸고요. 어떻게 알았는지는… 아니, 됐어요. 동행해도 될까요? 제 말을 고쳐 줄 사람이 곁에 있으면, 적어도 같은 데서 두 번 틀리지는 않을 것 같아서요.」",
+        "en": "\"...The third line.\" She looks again. Her pen strikes something out. \"It is a patrol log. I was wrong. How you knew is... no, never mind. May I travel with you? With someone at hand to correct me, I should at least avoid being wrong in the same place twice.\""
       },
       "effects": [
         {
@@ -142,21 +142,21 @@
     {
       "id": "corrected_back",
       "text": {
-        "ko": "틀렸어요. 아, 기분 나빠하지 마요. 틀리는 건 배움의 첫 단계니까. 두 번째 단계는 내 말을 듣는 거고요.",
-        "en": "Wrong. Oh, don't take it badly. Being wrong is the first step of learning. The second is listening to me."
+        "ko": "「틀렸어요. 아, 기분 나빠하지는 마요. 틀리는 것은 배움의 첫 단계이고, 보통은 거기서 그만두지만 않으면 돼요. 두 번째 단계는 제 말을 듣는 것이고요.」",
+        "en": "\"Wrong. Oh, please don't take offence. Being wrong is the first stage of learning, and most people need only refrain from stopping there. The second stage is listening to me.\""
       },
       "options": [
         {
           "text": {
-            "ko": "같이 가지 않을래요?",
-            "en": "Won't you come with us?"
+            "ko": "그럼 같이 가면서 두 번째 단계 좀 가르쳐 줄래요?",
+            "en": "Then come with us and teach me the second stage?"
           },
           "goto": "offer"
         },
         {
           "text": {
-            "ko": "그럼 공부 열심히 해요.",
-            "en": "Then study hard."
+            "ko": "비석하고 말씀 나누세요. 우린 갈게요.",
+            "en": "I'll leave you to talk to the stone, then."
           },
           "goto": "leave"
         }
@@ -165,8 +165,8 @@
     {
       "id": "rune",
       "text": {
-        "ko": "(손이 멈춘다) …같은 문양이군. 나도. (소매를 걷는다. 잿빛 반원) 어젯밤에 생겼어요. 우연치고는 고약하죠. 학자로서 말하건대, 같이 다니는 편이 낫겠어요. 표본은 많을수록 좋으니까.",
-        "en": "(Her hand stops.) ...The same. Mine too. (She rolls up a sleeve: a grey half-circle.) It appeared last night. A nasty coincidence. Speaking as a scholar, we should travel together. The more samples, the better."
+        "ko": "펜이 멈춘다. 「…같은 문양이네요. 저도 있어요.」 소매를 걷자 잿빛 반원이 있다. 「어젯밤에 생겼으니 우연이라고 부르기에는 확률이 너무 낮고요. 학자로서 제안하자면, 같이 다니는 편이 낫겠어요. 표본은 많을수록 좋으니까요.」",
+        "en": "Her pen stops. \"...It is the same symbol. I have one too.\" She rolls up a sleeve: a grey half-circle. \"It appeared last night, which makes the odds of coincidence far too low to deserve the word. Speaking as a scholar, I propose we travel together. One always wants more samples.\""
       },
       "effects": [
         {
@@ -182,8 +182,8 @@
     {
       "id": "doubt",
       "text": {
-        "ko": "…짐작이 좋은 편이에요. (펜을 내려놓지 않는다) 변경을 오래 떠돌면 낯선 글자도 낯이 익는 법이에요.",
-        "en": "...I'm a good guesser. (She doesn't put down her pen.) Wander the borderlands long enough and even strange letters start to look familiar."
+        "ko": "「…짐작이 좋은 편이에요.」 펜을 쥔 손에 힘이 들어간다. 「변경을 오래 떠돌다 보면 낯선 글자도 낯이 익는 법이고, 그건 특별히 이상한 일이 아니에요. 전혀요.」",
+        "en": "\"...I am a good guesser.\" Her grip on the pen tightens. \"Wander the borderlands long enough and even strange letters begin to look familiar, which is not a remarkable thing. Not at all.\""
       },
       "options": [
         {
@@ -198,14 +198,14 @@
     {
       "id": "offer",
       "text": {
-        "ko": "위험? 고블린 말이에요? 그 친구들은 글을 안 읽으니 내겐 관심이 없어요.",
-        "en": "Dangerous? The goblins? They don't read, so they have no interest in me."
+        "ko": "「위험하다는 게 고블린 이야기라면, 그 친구들은 글을 읽지 않으니 서로 관심을 둘 일이 없어요.」",
+        "en": "\"If by dangerous you mean the goblins, they do not read, so I can't think what we would want with each other.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 동굴 벽에 더 오래된 글이 있다던데요. 혼자선 못 들어가잖아요.",
-            "en": "[Persuasion] I hear there's older writing on the cave wall. You can't get in alone."
+            "ko": "동굴 벽에 더 오래된 글이 있다던데요. 거긴 혼자 못 들어가잖아요.",
+            "en": "I hear there's older writing on the cave wall. You can't get in there alone."
           },
           "check": {
             "ability": "cha",
@@ -217,8 +217,8 @@
         },
         {
           "text": {
-            "ko": "알겠어요.",
-            "en": "Understood."
+            "ko": "고블린이 글을 배우면 다시 올게요.",
+            "en": "I'll come back when the goblins learn to read."
           },
           "goto": "leave"
         }
@@ -227,8 +227,8 @@
     {
       "id": "join",
       "text": {
-        "ko": "…동굴 벽. 그래요, 그게 있었죠. 좋아요. 잠깐만 동행할게요. 잠깐만.",
-        "en": "...The cave wall. Yes, there was that. Very well. I'll come along for a while. Only a while."
+        "ko": "「…동굴 벽. 그렇죠, 그게 있었죠.」 벌써 책을 챙기고 있다. 「좋아요, 잠깐만 동행할게요. 잠깐이라는 건, 정확히는, 그 벽을 다 읽을 때까지예요.」",
+        "en": "\"...The cave wall. Yes, there was that.\" She is already packing her books. \"Very well, I'll accompany you for a while. By 'a while' I mean, to be precise, until I have finished reading that wall.\""
       },
       "effects": [
         {
@@ -244,16 +244,16 @@
     {
       "id": "later",
       "text": {
-        "ko": "생각해 볼게요. 나는 여기 있을 거예요. 이 줄이 끝날 때까지는.",
-        "en": "I'll consider it. I'll be here until this line is done."
+        "ko": "「생각해 볼게요. 거절은 아니고, 읽던 줄을 끝내지 않고 일어나 본 적이 없어서 그래요. 저는 여기 있을 거예요.」",
+        "en": "\"I'll consider it. That is not a refusal; I have simply never stood up in the middle of a line. I shall be here.\""
       },
       "end": true
     },
     {
       "id": "leave",
       "text": {
-        "ko": "(이미 다시 쓰고 있다.)",
-        "en": "(She's already writing again.)"
+        "ko": "대답은 없다. 펜이 벌써 다음 줄로 넘어가 있다.",
+        "en": "No answer. Her pen has already moved on to the next line."
       },
       "end": true
     }

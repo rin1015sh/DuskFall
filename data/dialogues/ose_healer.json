@@ -10,24 +10,24 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "다친 사람이 있으면 데려와요. 여기선 피가 천천히 흘러요. 그래서 시간이 있어요.", "en": "Bring me anyone who's hurt. Blood runs slowly here. So there's time."}, "options": [{"text": {"ko": "쓰러진 동료를 살려 줘. (한 명에 금화 200닢)", "en": "Bring back our fallen. (200 gold each)"}, "cost_gold": 200, "goto": "revived", "effects": [{"type": "camp_revive"}]}, {"text": {"ko": "할다가 안 보이네요.", "en": "I don't see Halda."}, "goto": "halda_gone", "requires": ["bell_5", "!dead_halda"]}, {"text": {"ko": "할다의 가게는요?", "en": "What about Halda's shop?"}, "goto": "heir", "requires": ["dead_halda"]}, {"text": {"ko": "고마워.", "en": "Thanks."}, "goto": "bye"}]},
+    {"id": "greet", "text": {"ko": "「다친 사람이 있으면 데려와요. 여기선 피가 천천히 흘러요. 그래서 시간이 있어요.」", "en": "\"Bring me anyone who's hurt. Blood runs slowly here. So there's time.\""}, "options": [{"text": {"ko": "쓰러진 동료를 살려 주세요. (한 명에 금화 200닢)", "en": "Please bring back our fallen. (200 gold each)"}, "cost_gold": 200, "goto": "revived", "effects": [{"type": "camp_revive"}]}, {"text": {"ko": "할다가 안 보이네요.", "en": "I don't see Halda."}, "goto": "halda_gone", "requires": ["bell_5", "!dead_halda"]}, {"text": {"ko": "할다의 가게는요?", "en": "What about Halda's shop?"}, "goto": "heir", "requires": ["dead_halda"]}, {"text": {"ko": "고마워요. 지금은 다친 사람이 없어요.", "en": "Thank you. No one's hurt just now."}, "goto": "bye"}]},
     {
       "id": "revived",
       "text": {
-        "ko": "…돌아왔네요. 숨이 느려요. 곧 제 속도로 돌아올 거예요.",
-        "en": "...There. The breath is slow. It'll find its own pace soon."
+        "ko": "「…됐어요, 돌아왔어요. 숨이 느리죠? 놀라지 말아요. 곧 제 속도를 찾을 거예요.」",
+        "en": "\"...There. They're back. The breath's slow, isn't it? Don't be frightened. It'll find its own pace soon.\""
       },
       "end": true
     },
     {
       "id": "bye",
       "text": {
-        "ko": "천천히 가요. 여기선 다 그래요.",
-        "en": "Go slowly. Everything does here."
+        "ko": "「그럼 다행이고요. 천천히 가요. 여기선 다 그래요.」",
+        "en": "\"I'm glad to hear it. Go slowly. Everything does here.\""
       },
       "end": true
     },
-  {"id": "heir", "text": {"ko": "제가 보고 있어요. 저울은 못 쓰겠더라고요. 할다가 어느 쪽을 누르고 있었는지 몰라서. …그냥 달라는 만큼 드려요.", "en": "I'm minding it. I can't make sense of the scales. I don't know which side Halda used to lean on. …So I just give people what they ask for."}, "effects": [{"type": "open_shop", "shop": "shop_mill"}], "end": true},
-  {"id": "halda_gone", "text": {"ko": "칼레단에 갔어요. 곡식을 얻어 온다고. 저울은 두고 갔어요. 돌아올 사람은 저울을 두고 가는 거래요. …물건은 제가 내드릴게요.", "en": "She's gone to Calledan. For grain. She left her scales. Someone who means to come back leaves their scales, she says. …I'll get you what you need."}, "effects": [{"type": "open_shop", "shop": "shop_mill"}], "end": true}
+  {"id": "heir", "text": {"ko": "「제가 보고 있어요. 저울은 못 쓰겠더라고요. 할다가 어느 쪽을 누르고 있었는지 몰라서.」 저울 접시의 먼지를 분다. 「…그냥 달라는 만큼 드려요. 뭐 드릴까요?」", "en": "\"I'm minding it. I can't make sense of the scales. I don't know which side Halda used to lean on.\" She blows the dust off a pan. \"...So I just give people what they ask for. What can I get you?\""}, "effects": [{"type": "open_shop", "shop": "shop_mill"}], "end": true},
+  {"id": "halda_gone", "text": {"ko": "「칼레단에 갔어요. 곡식을 얻어 온다고. 저울은 두고 갔어요. 돌아올 사람은 저울을 두고 가는 거래요. …물건은 제가 내드릴게요.」", "en": "\"She's gone to Calledan. For grain. She left her scales. Someone who means to come back leaves their scales, she says. …I'll get you what you need.\""}, "effects": [{"type": "open_shop", "shop": "shop_mill"}], "end": true}
   ]
 }

@@ -13,28 +13,28 @@
     {
       "id": "greet",
       "text": {
-        "ko": "어머, 고자질쟁이네. (웃음) 덕분에 그 자루 반은 챙겼어. 고마워서 말인데— 같이 갈래? 이번엔 내가 협박할게. '안 데려가면 다리 밑 일 다 떠들고 다닌다.' 어때, 무섭지?",
-        "en": "Oh look, the snitch. (She laughs.) Thanks to you, I got away with half that sack. So, as thanks — want to travel together? This time I'll do the blackmail. 'Take me along or I tell everyone about the bridge.' Scary, right?"
+        "ko": "「어머, 고자질쟁이네. 덕분에 자루는 반밖에 못 챙겼잖아.」 티스가 장부라도 펴듯 손바닥을 편다. 「그러니까 이번엔 내가 협박할게. '안 데려가면 다리 밑 일 다 떠들고 다닌다.' 어때, 무섭지? 데려갈 거지?」",
+        "en": "\"Oh look, the snitch. Thanks to you I only got away with half that sack.\" Tis opens her palm as if it were a ledger. \"So this time I'll do the blackmail. 'Take me along or I tell everyone about the bridge.' Well? Scary, right? You're taking me, right?\""
       },
       "options": [
         {
           "text": {
-            "ko": "무섭군. 가자.",
-            "en": "Terrifying. Let's go."
+            "ko": "무서워서 못 살겠네. 가자.",
+            "en": "I'm shaking in my boots. Let's go."
           },
           "goto": "join"
         },
         {
           "text": {
-            "ko": "손등 그거 때문이지?",
-            "en": "It's the mark, isn't it?"
+            "ko": "농담 말고. 손등 그거 때문이지?",
+            "en": "Jokes aside. It's the mark, isn't it?"
           },
           "goto": "mark"
         },
         {
           "text": {
-            "ko": "사양하지.",
-            "en": "No thanks."
+            "ko": "떠들어. 난 너 안 데려가.",
+            "en": "Tell whoever you like. You're not coming."
           },
           "goto": "leave"
         }
@@ -43,14 +43,14 @@
     {
       "id": "mark",
       "text": {
-        "ko": "(장갑을 벗는다) …응. 혼자 있으니까 무섭더라. 무섭다고 말한 거 아무한테도 하지 마. 장사 망해.",
-        "en": "(She pulls off the glove.) ...Yeah. Being alone with it is scary. Don't tell anyone I said scary. It's bad for business."
+        "ko": "장갑을 벗는다. 「…응. 혼자 있으니까 무섭더라.」 도로 낀다. 두 번 만에 들어간다. 「무섭다고 한 거 어디 가서 말하지 마. 장사 망해.」",
+        "en": "She pulls off the glove. \"...Yeah. It's scary, on my own.\" She puts it back on. It takes her two tries. \"Don't go telling people I said scary. It's bad for business.\""
       },
       "options": [
         {
           "text": {
-            "ko": "가자.",
-            "en": "Let's go."
+            "ko": "혼자 안 있어도 돼. 가자.",
+            "en": "You don't have to be on your own. Let's go."
           },
           "goto": "join"
         }
@@ -59,8 +59,8 @@
     {
       "id": "join",
       "text": {
-        "ko": "좋아. 우리 서로 등 뒤는 봐 주자. 지갑은 각자.",
-        "en": "Good. We watch each other's backs. Purses, everyone for themselves."
+        "ko": "「좋아. 서로 등은 봐 주자. 지갑은 각자 보고.」",
+        "en": "\"Good. We watch each other's backs. Everyone watches their own purse.\""
       },
       "effects": [
         {
@@ -76,8 +76,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "아쉽네. 마음 바뀌면 이다 아줌마 천막으로 와.",
-        "en": "Shame. If you change your mind, I'm at Ida's tent."
+        "ko": "「매정하네. 다리 얘기, 한 번에 한 닢씩 받고 팔아야지. 마음 바뀌면 이다 아줌마 천막으로 와.」",
+        "en": "\"Cold. I'll be selling that bridge story, then, a coin a go. If you change your mind, I'm at Ida's tent.\""
       },
       "end": true
     }

@@ -20,20 +20,20 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(이세른이 분필 하나를 손안에서 굴린다.)",
-        "en": "(Isern rolls a stick of chalk in her palm.)"
+        "ko": "이세른이 분필 하나를 손안에서 굴린다.",
+        "en": "Isern rolls a stick of chalk in her palm."
       },
       "options": [
         {
           "text": {
-            "ko": "마렌을 만나면 뭐라고 할 거요?",
-            "en": "What will you say to Maren?"
+            "ko": "마렌을 만나면 뭐라고 할 거예요?",
+            "en": "What will you say to Maren when you see him?"
           },
           "goto": "maren"
         },
         {
           "text": {
-            "ko": "분필은 왜?",
+            "ko": "분필은 왜 들고 있어요?",
             "en": "Why the chalk?"
           },
           "goto": "chalk"
@@ -50,14 +50,14 @@
     {
       "id": "maren",
       "text": {
-        "ko": "'고맙다.' 연습하고 있어요. (한숨) 그런데 그 사람은 분명 '순서가 틀렸어'라고 할 거예요. 미안이 먼저라고. 그 사람은 늘 내 순서를 고쳤죠.",
-        "en": "'Thank you.' I'm practising. (A sigh.) But he'll surely say, 'Wrong order.' That sorry comes first. He always corrected my order."
-      },
+        "ko": "「'고맙다'부터 하려고 연습하고 있어요. 그래도 그 사람은 분명히 순서가 틀렸다고, 미안하다가 먼저라고 할 거예요. 내 순서를 고치는 사람은 늘 그 사람이었으니까요.」",
+        "en": "\"I'm practising 'thank you', and I mean to begin with it. He'll certainly tell me the order is wrong and that sorry comes first. It was always Maren who corrected my order.\""
+      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「'고맙다'부터. 연습했어. 그 애는 순서가 틀렸다고 하겠지. 미안하다가 먼저라고.」 분필이 손안에서 한 바퀴 돈다. 「맞는 말이라서 더 싫어.」", "en": "\"'Thank you' first. I've practised. He'll say the order's wrong. Sorry comes first.\" The chalk turns once in her palm. \"He'll be right, which is worse.\""}}],
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "틀리면 고쳐 달라고 해요.",
+            "en": "Then let him correct you."
           },
           "goto": "greet"
         }
@@ -66,14 +66,14 @@
     {
       "id": "chalk",
       "text": {
-        "ko": "15년 전의 식을 고치려면 분필이 필요해요. 잉크로 쓴 건 지울 수 없으니까. …사람도 그런가 생각 중이에요.",
-        "en": "To correct a fifteen-year-old equation, you need chalk. What's written in ink can't be erased. ...I'm wondering whether people are the same."
-      },
+        "ko": "「15년 전의 식을 고치려면 지워지는 것으로 써야 해요. 잉크로 쓴 건 지울 수 없으니까요.」 손끝에 묻은 가루를 본다. 「…사람도 그런지는 아직 증명하지 못했어요.」",
+        "en": "\"To correct an equation fifteen years old, one has to write in something that rubs out. Ink can't be erased.\" She looks at the dust on her fingertips. \"...Whether that holds for people, I haven't yet been able to prove.\""
+      }, "says": [{"requires": ["isern_memory_restored"], "text": {"ko": "「내 식을 고치러 가니까. 지워지는 걸로 써야지. 잉크로 썼다가 15년이 갔어.」 손끝의 가루를 턴다. 「…사람도 고쳐지는지는 몰라. 증명 안 됐어.」", "en": "\"I'm going to correct my own equation. You use something that rubs out. I used ink, and it cost fifteen years.\" She dusts off her fingertips. \"...Whether people can be corrected, I don't know. Not proven.\""}}],
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "못 지우면 옆에 이어 써요.",
+            "en": "If it won't rub out, write on beside it."
           },
           "goto": "greet"
         }
@@ -82,8 +82,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "(분필이 손안에서 멈춘다.)",
-        "en": "(The chalk stops in her hand.)"
+        "ko": "분필이 손안에서 멈춘다.",
+        "en": "The chalk stops in her hand."
       },
       "end": true
     }

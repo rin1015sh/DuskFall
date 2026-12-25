@@ -20,14 +20,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(축제 거리. 오르소가 굳은 늙은 하프오크 여인 앞에서 멈춘다. 그녀는 흰 꽃을 던지려는 손을 든 채, 입이 누군가의 이름을 부르는 모양이다.) …엄마. 15년 동안 이 거리 끝까지 오는 데 걸렸네. 빨리 온 편이지?",
-        "en": "(The festival street. Orso stops before a frozen old half-orc woman. Her hand is raised to throw a white flower; her mouth is shaped around someone's name.) ...Mother. Took me fifteen years to get to the end of this street. Pretty quick, really."
+        "ko": "축제 거리 끝. 오르소가 굳은 늙은 하프오크 여인 앞에서 멈춘다. 흰 꽃을 던지려고 든 손, 누군가의 이름을 부르다 만 입. 「…엄마. 집 나와서 여기까지 15년 걸렸네. 빨리 온 편이지?」",
+        "en": "The end of the festival street. Orso stops before a frozen old half-orc woman. A hand raised to throw a white flower, a mouth halfway through calling someone's name. \"...Mother. Fifteen years, from the front door to here. That's not bad going, is it?\""
       },
       "options": [
         {
           "text": {
-            "ko": "(그녀의 다른 손에 쪽지가 있다)",
-            "en": "(There's a note in her other hand)"
+            "ko": "(어머니의 다른 손에서 쪽지를 본다)",
+            "en": "(Look at the note in her other hand)"
           },
           "goto": "note"
         }
@@ -36,20 +36,20 @@
     {
       "id": "note",
       "text": {
-        "ko": "「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게. 네 노래 들으러. 성가대 얘기는 안 할게. — 엄마」 (오르소가 쪽지를 오래 본다. 그녀의 입 모양이 무슨 이름인지, 이제 안다.)",
-        "en": "\"Orso. When this year's names are read, I'll come by the tavern to hear you sing. I won't mention the choir. — Mother\" (Orso stares at the note a long time. Now he knows what name her mouth is shaped around.)"
+        "ko": "'오르소. 올해 이름 읽기 끝나면 술집에 가 볼게. 네 노래 들으러. 성가대 얘기는 안 할게. — 엄마' 오르소가 어머니의 입 모양을 따라 해 본다. 오. 르. 소.",
+        "en": "'Orso. When this year's names are read, I'll come by the tavern to hear you sing. I won't mention the choir. — Mother' Orso tries the shape of her mouth with his own. Or. So."
       },
       "options": [
         {
           "text": {
-            "ko": "반지를 가져가.",
-            "en": "Take the ring."
+            "ko": "반지, 네가 챙겨.",
+            "en": "The ring. Take it, it's yours."
           },
           "goto": "ring"
         },
         {
           "text": {
-            "ko": "노래를 불러 줘.",
+            "ko": "노래를 불러 드려.",
             "en": "Sing for her."
           },
           "goto": "sing"
@@ -59,8 +59,8 @@
     {
       "id": "ring",
       "text": {
-        "ko": "(오르소가 그녀 손가락의 반지를 본다. 오래. 그리고 빼낸다. 손이 떨린다.) …기념품이야. 수집가는 늘 하나쯤 남기거든. (반지를 주머니에 넣는다. 그녀의 손가락에 빈자리가 남는다.)",
-        "en": "(Orso looks at the ring on her finger. For a long time. Then slides it off. His hand shakes.) ...A keepsake. A collector always keeps one. (He pockets it. An empty place is left on her finger.)"
+        "ko": "오르소가 어머니 손가락의 반지를 잡는다. 수백 번 해 본 손이 자꾸 미끄러진다. 「…왜 이렇게 안 빠져. 시발.」 빠진다. 「기념품이야. 수집가는 늘 하나쯤 남기거든.」 웃는 사람이 없다. 반지가 있던 자리에 눌린 자국이 하얗다.",
+        "en": "Orso takes hold of the ring on his mother's finger. Hands that have done this hundreds of times keep slipping. \"...Why won't it come off. Fuck.\" It comes off. \"A keepsake. A collector always keeps one.\" No one laughs. Where the ring was, the skin is dented and white."
       },
       "effects": [
         {
@@ -73,8 +73,8 @@
     {
       "id": "sing",
       "text": {
-        "ko": "(오르소가 노래한다. 술집 노래가 아니라 올루네 성가대의 저녁 노래. 15년 동안 안 부른 노래. 반음 낮은 줄도 그대로. 끝나고 그는 반지를 건드리지 않는다.) 술집에서 부를 줄 알았지, 엄마? 오늘은 엄마 노래야.",
-        "en": "(Orso sings. Not a tavern song — the evening hymn of Olune's choir. A song he hasn't sung in fifteen years, flat string and all. When he finishes, he doesn't touch the ring.) You thought I'd sing a tavern song, didn't you, Mother? Today it's your song."
+        "ko": "오르소가 노래한다. 술집 노래가 아니라 올루네 성가대의 저녁 노래, 15년 동안 안 부른 노래다. 반음 낮은 줄도 그대로 간다. 끝나고도 반지는 건드리지 않는다. 「술집 노래는 술집에 와서 들어, 엄마. 온다며. 오늘은 엄마 노래야.」",
+        "en": "Orso sings. Not a tavern song but the evening hymn of Olune's choir, one he hasn't sung in fifteen years, flat string and all. When it's over he leaves the ring alone. \"For the tavern songs you'll have to come to the tavern, Mother. You said you would. Today it's yours.\""
       },
       "effects": [
         {

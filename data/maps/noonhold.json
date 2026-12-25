@@ -601,7 +601,7 @@
     },
     "unlock": ["nh_shoes_stair"]
    },
-   "fail": {"text": {"ko": "아이 신 한 켤레가 계단 끝에 놓여 있다. 앞코가 아래를 본다.", "en": "A child's shoes stand at the edge of the stair, toes pointing down."}, "unlock": ["nh_shoes_stair"]}
+   "fail": {"text": {"ko": "계단 끝에 아이 신 한 켤레가 가지런하다. 벗어 던진 것이 아니라 놓아 둔 것이다. 아이는 보이지 않는다.", "en": "A child's shoes, side by side at the edge of the stair. Nobody kicked these off. They were placed. There's no child in sight."}, "unlock": ["nh_shoes_stair"]}
   },
   {
    "id": "mirror_verse",
@@ -618,8 +618,8 @@
    },
    "fail": {
     "text": {
-     "ko": "「먼저 우는 것은 볏이 붉다. 그 눈물이 풀잎에서 마르면 쇠가 흙을 연다. 목마른 이들이 줄을 서고, 고양이가 뜨거워서 내려온다. 발이 저를 밟으면, 쇠가 열두 번 운다.」 거울 등마다 그림이 하나씩 새겨져 있다.",
-     "en": "\"First cries the one with the red comb. When its tears have dried from the grass, iron opens the earth. The thirsty stand in line, and the cat comes down because it burns. When your feet stand upon yourself, iron cries twelve times.\" A picture is carved on the back of each mirror."
+     "ko": "「먼저 우는 것은 볏이 붉다. 그 눈물이 풀잎에서 마르면 쇠가 흙을 연다. 목마른 이들이 줄을 서고, 고양이가 뜨거워서 내려온다. 발이 저를 밟으면, 쇠가 열두 번 운다.」 거울 등마다 다른 그림이 있다. 비문과 무슨 사이인지는 모르겠다.",
+     "en": "\"First cries the one with the red comb. When its tears have dried from the grass, iron opens the earth. The thirsty stand in line, and the cat comes down because it burns. When your feet stand upon yourself, iron cries twelve times.\" There's a different picture on the back of each mirror. What they have to do with the verse isn't clear."
     }
    }
   },
@@ -637,7 +637,7 @@
     },
     "unlock": ["nh_ash_seen"]
    },
-   "fail": {"text": {"ko": "협곡 바닥에 재가 무릎까지 쌓였다. 위쪽 바위 구멍에서 떨어진 것이다.", "en": "Ash lies knee-deep on the gorge floor. It fell from a hole in the rock above."}, "unlock": ["nh_ash_seen"]}
+   "fail": {"text": {"ko": "협곡 바닥에 재가 무릎까지 쌓였다. 여기서 불을 피운 자국은 없다. 위쪽 바위에 시커먼 구멍이 하나 보인다.", "en": "The gorge floor is knee-deep in ash, and nothing was ever burned here. There's a black hole in the rock overhead."}, "unlock": ["nh_ash_seen"]}
   },
   {
    "id": "blood_steps",
@@ -653,7 +653,7 @@
     },
     "unlock": ["nh_blood_seen"]
    },
-   "fail": {"text": {"ko": "염소를 끌고 간 자국이다. 발톱 자국이 어른 팔뚝만 하다.", "en": "A goat was dragged through here. The claw prints are as long as a forearm."}, "unlock": ["nh_blood_seen"]}
+   "fail": {"text": {"ko": "염소 털과 피가 이어지다 벼랑에서 끊긴다. 발톱 자국이 어른 팔뚝만 하다. 여기서 어디로 갔는지, 길에는 답이 없다.", "en": "Goat hair and blood lead to the cliff edge and stop. The claw marks are as long as a forearm. Where it went from here, the path doesn't say."}, "unlock": ["nh_blood_seen"]}
   },
   {
    "id": "broken_bow",
@@ -669,7 +669,7 @@
     },
     "unlock": ["nh_blood_seen"]
    },
-   "fail": {"text": {"ko": "한 번에 꺾였다. 화살통에 화살이 하나 남았다.", "en": "It was snapped in one blow. One arrow is left in the quiver."}, "unlock": ["nh_blood_seen"]}
+   "fail": {"text": {"ko": "활이 두 동강 났다. 사람 힘은 아니다. 임자는 없고 화살 하나가 통에 남았다. 촉이 지저분해 자세히 보기 어렵다.", "en": "A bow, broken in two, and not by any person. The owner is gone. There's one arrow left in the quiver, its head too fouled to make out."}, "unlock": ["nh_blood_seen"]}
   },
   {
    "id": "nest_scrape",
@@ -685,7 +685,7 @@
     },
     "unlock": ["nh_egg_stolen"]
    },
-   "fail": {"text": {"ko": "알자리가 둘인데 알은 없다. 둘레에 샌들 자국이 있다.", "en": "There are hollows for two eggs and no eggs. Sandal prints ring the nest."}, "unlock": ["nh_egg_stolen"]}
+   "fail": {"text": {"ko": "둥지가 비었다. 알이 놓였던 자리만 움푹하다. 둘레에 사람 발자국이 있다. 누가 가져간 것이다. 발자국은 바위에서 끊긴다.", "en": "The nest is empty, with a hollow where an egg lay. There are human footprints around it. Somebody took it. The trail gives out on bare rock."}, "unlock": ["nh_egg_stolen"]}
   },
   {
    "id": "dry_well",
@@ -700,7 +700,7 @@
      "en": "The water is low. The stain on the stones is two hands above it. The mirrors heat the rock and the spring dries. If they burn any brighter, this well is finished."
     }
    },
-   "fail": {"text": {"ko": "물이 줄었다. 돌벽에 남은 물때가 손 두 뼘 위다.", "en": "The water is low. The stain on the stones is two hands above it."}}
+   "fail": {"text": {"ko": "돌멩이를 떨어뜨리자 물소리가 늦게 온다. 수도원이 마실 물치고는 두레박 줄이 길다.", "en": "Drop a pebble and the splash comes late. The bucket rope is longer than you'd expect for a monastery's drinking water."}}
   }
  ],
  "light_sources": [
@@ -1182,7 +1182,7 @@
         },
         "unlock": ["nh_old_sermon"]
        },
-       "fail": {"text": {"ko": "「해는 지지 않는다. 우리가 눈을 돌릴 뿐이다.」 옛 글을 긁어 내고 그 위에 썼다.", "en": "\"The sun does not set. We only look away.\" It's written over something that was scraped away."}}
+       "fail": {"text": {"ko": "「해는 지지 않는다. 우리가 눈을 돌릴 뿐이다.」 양피지가 여기만 얇다. 그늘에서 비춰 보면 다를 텐데, 이 방에는 그늘이 없다.", "en": "\"The sun does not set. We only look away.\" The parchment is thinner here. It might look different in the shade, but there's no shade in this room."}}
       }
      ],
      "objects": [{"cell": [20, 4], "id": "nave_pantry", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 3, "holy_water": 1, "gold": 14}}]
@@ -1285,8 +1285,8 @@
        },
        "fail": {
         "text": {
-         "ko": "해가 흔들린 밤부터 스물세 명. 스물둘 옆에 「정오에 듦」이라고 적혀 있다. 나간 날을 적는 칸은 모두 비었다.",
-         "en": "Twenty-three names since the night the sun shook. Twenty-two are marked \"Entered noon.\" The column for the day of leaving is blank all the way down."
+         "ko": "해가 흔들린 밤부터 스물세 명이 들었다. 「정오에 듦」이 줄줄이 이어진다. 나간 사람을 찾아 넘겨 보지만, 볕에 바랜 칸뿐이다.",
+         "en": "Twenty-three have come in since the night the sun shook. \"Entered noon,\" line after line. You leaf through for anyone who left. Those boxes are only sun-bleached paper."
         },
         "unlock": ["nh_register"]
        }
@@ -1541,7 +1541,7 @@
        },
        "unlock": ["nh_ash_seen"]
       },
-      "fail": {"text": {"ko": "장작 재가 아니다. 단추와 죔쇠가 섞여 있다.", "en": "This isn't wood ash. There are buttons in it, and buckles."}, "unlock": ["nh_ash_seen"]}
+      "fail": {"text": {"ko": "재가 너무 곱다. 장작을 태운 재가 아니다. 손끝에 단추 하나가 걸린다. 거기서 손이 멎는다.", "en": "The ash is too fine to be from firewood. Your fingers catch on a button, and stop there."}, "unlock": ["nh_ash_seen"]}
      }
     ]
    }

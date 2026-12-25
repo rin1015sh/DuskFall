@@ -2045,7 +2045,7 @@
      "en": "There are no blossoming trees in these fields. Yet a few white petals hang at waist height, unmoving in the wind. They thicken toward the east, where something like a garden wall comes and goes from sight."
     }
    },
-   "fail": {"text": {"ko": "흰 꽃잎 몇 장이 공중에 떠 있다. 바람이 부는데 움직이지 않는다.", "en": "A few white petals hang in the air, unmoving in the wind."}}
+   "fail": {"text": {"ko": "꽃잎 한 장을 손끝으로 밀어 본다. 밀리지 않는다. 이 들에 이런 꽃을 피울 나무가 있었나.", "en": "Push at one of the petals with a fingertip and it won't be pushed. Was there ever a tree in these fields to drop it?"}}
   },
   {
    "id": "moment_harvester",
@@ -2054,8 +2054,8 @@
    "skill": "insight",
    "dc": 8,
    "name": {"ko": "추수꾼", "en": "The Harvester"},
-   "success": {"text": {"ko": "낫을 들어 올린 채. 마지막 이삭 한 줌. 오늘 일을 끝내면 집에 가서 잘 생각이었다.", "en": "Scythe raised. The last handful of grain. He meant to finish today's work and go home to sleep."}},
-   "fail": {"text": {"ko": "낫을 들어 올린 채. 마지막 이삭 한 줌. 오늘 일을 끝내면 집에 가서 잘 생각이었다.", "en": "Scythe raised. The last handful of grain. He meant to finish today's work and go home to sleep."}}
+   "success": {"text": {"ko": "낫을 들어 올린 채다. 이삭 한 줌이 남았다. 베어 놓은 단은 벌써 묶여 있고, 겉옷은 돌담에 개켜 두었다. 이것만 베면 갈 참이었다.", "en": "Scythe raised, one handful of grain left. The cut sheaves are already bound, and his coat lies folded on the wall. This was the last of it, and then he'd have been off."}},
+   "fail": {"text": {"ko": "낫을 들어 올린 채다. 이삭이 발치에 조금 남았다. 눈은 낫 끝이 아니라 다른 데를 보고 있다.", "en": "Scythe raised, a little grain still standing at his feet. His eyes aren't on the blade. They're on something else."}}
   },
   {
    "id": "moment_postman",
@@ -2064,8 +2064,8 @@
    "skill": "insight",
    "dc": 8,
    "name": {"ko": "우체부", "en": "The Postman"},
-   "success": {"text": {"ko": "손에 편지. 봉투에 '큰 해넘이제 날 꼭 전할 것'. 받는 이 주소는 칼레단.", "en": "A letter in hand. On the envelope: 'Deliver on the day of the Great Sunset without fail.' Addressed to Calledan."}},
-   "fail": {"text": {"ko": "손에 편지. 봉투에 '큰 해넘이제 날 꼭 전할 것'. 받는 이 주소는 칼레단.", "en": "A letter in hand. On the envelope: 'Deliver on the day of the Great Sunset without fail.' Addressed to Calledan."}}
+   "success": {"text": {"ko": "손에 편지. 봉투에 「큰 해넘이제 날 꼭 전할 것」. 받는 이 주소는 칼레단.", "en": "A letter in hand. On the envelope: \"Deliver on the day of the Great Sunset without fail.\" Addressed to Calledan."}},
+   "fail": {"text": {"ko": "우체부가 봉투 하나를 쥐고 있다. 엄지가 글씨를 덮었다. 엄지는 펴지지 않는다.", "en": "The postman is gripping an envelope. His thumb covers the writing, and the thumb won't lift."}}
   },
   {
    "id": "moment_lovers",
@@ -2075,7 +2075,7 @@
    "dc": 8,
    "name": {"ko": "연인 둘", "en": "Two Lovers"},
    "success": {"text": {"ko": "입을 맞추기 직전. 15년째 직전.", "en": "About to kiss. For fifteen years, about to."}},
-   "fail": {"text": {"ko": "입을 맞추기 직전. 15년째 직전.", "en": "About to kiss. For fifteen years, about to."}}
+   "fail": {"text": {"ko": "두 사람이 마주 서 있다. 사이에 손바닥 하나가 들어갈까 말까 하다. 다투는 중인지도 모른다.", "en": "Two people, face to face, barely a palm's width between them. They might be quarrelling."}}
   },
   {
    "id": "moment_child",
@@ -2085,7 +2085,7 @@
    "dc": 8,
    "name": {"ko": "아이와 개", "en": "A Child and a Dog"},
    "success": {"text": {"ko": "아이가 던진 막대기가 공중에 멈춰 있다. 개는 뛰어오르는 중.", "en": "A stick the child threw hangs in the air. The dog is mid-leap."}},
-   "fail": {"text": {"ko": "아이가 던진 막대기가 공중에 멈춰 있다. 개는 뛰어오르는 중.", "en": "A stick the child threw hangs in the air. The dog is mid-leap."}}
+   "fail": {"text": {"ko": "아이가 팔을 크게 휘두른 채 웃는다. 개는 네 발이 다 땅에서 떨어졌다. 둘이 같은 데를 올려다본다.", "en": "The child is laughing, one arm flung wide. All four of the dog's paws are off the ground. They're both looking up at the same thing."}}
   },
   {
    "id": "moment_priest",
@@ -2095,7 +2095,7 @@
    "dc": 8,
    "name": {"ko": "늙은 사제", "en": "The Old Priest"},
    "success": {"text": {"ko": "종을 칠 망치를 들어 올렸다. 해가 지는 순간 치려고. 순간이 오지 않았다.", "en": "Hammer raised to strike the bell — at the moment of sunset. The moment never came."}},
-   "fail": {"text": {"ko": "종을 칠 망치를 들어 올렸다. 해가 지는 순간 치려고. 순간이 오지 않았다.", "en": "Hammer raised to strike the bell — at the moment of sunset. The moment never came."}}
+   "fail": {"text": {"ko": "늙은 사제가 팔을 치켜들고 섰다. 한 손으로 버틸 무게가 아니다. 눈은 서쪽에 가 있다.", "en": "The old priest stands with his arm raised, holding up more weight than one arm should. His eyes are on the west."}}
   },
   {
    "id": "moment_soldier",
@@ -2104,8 +2104,8 @@
    "skill": "insight",
    "dc": 8,
    "name": {"ko": "병사", "en": "The Soldier"},
-   "success": {"text": {"ko": "동쪽으로 뛰다 멈췄다. 경계 쪽. 얼굴이 웃고 있다. 집에 가는 길이었다.", "en": "Stopped mid-run, eastward, toward the border. He's smiling. He was on his way home."}},
-   "fail": {"text": {"ko": "동쪽으로 뛰다 멈췄다. 경계 쪽. 얼굴이 웃고 있다. 집에 가는 길이었다.", "en": "Stopped mid-run, eastward, toward the border. He's smiling. He was on his way home."}}
+   "success": {"text": {"ko": "동쪽으로 뛰다 멈췄다. 경계 쪽이다. 뒤에서 쫓아오는 것은 없다. 얼굴이 웃고 있다.", "en": "Stopped mid-run, eastward, toward the border. Nothing is chasing him. He's smiling."}},
+   "fail": {"text": {"ko": "병사 하나가 뛰다 멈췄다. 달아나는 건지 달려가는 건지, 발만 봐서는 알 수 없다.", "en": "A soldier, stopped mid-run. From the feet alone there's no telling whether he was running from something or to it."}}
   },
   {
    "id": "fallen_sunshard",
@@ -2135,7 +2135,7 @@
     "text": {"ko": "「고요골 규칙: 1. 서두르지 말 것. 2. 이름을 부르지 말 것. 3. 내일 일은 내일도 오지 않는다.」", "en": "\"Stillvale rules: 1. Do not hurry. 2. Do not call anyone by name. 3. Tomorrow's work does not come tomorrow either.\""}
    },
    "fail": {
-    "text": {"ko": "「고요골 규칙: 1. 서두르지 말 것. 2. 이름을 부르지 말 것. 3. 내일 일은 내일도 오지 않는다.」", "en": "\"Stillvale rules: 1. Do not hurry. 2. Do not call anyone by name. 3. Tomorrow's work does not come tomorrow either.\""}
+    "text": {"ko": "「고요골 규칙」까지는 또렷한데 그 밑은 손때에 번들거려 읽히지 않는다. 여기 사람들은 다 외우는 모양이다.", "en": "\"Stillvale rules\" is clear enough. Below that the board is worn shiny by hands. The people here must know it by heart."}
    }
   },
   {
@@ -2157,7 +2157,7 @@
    "skill": "perception",
    "dc": 12,
    "name": {"ko": "절벽 위 괸 바위", "en": "Boulders on the Cliffs"},
-   "success": {
+   "fail": {"text": {"ko": "절벽 끝에 바위들이 얹혀 있다. 저런 자리에 저절로 멈춰 서는 돌은 드물다.", "en": "Boulders are perched along the clifftops. Stones don't often come to rest in places like that by themselves."}}, "success": {
     "text": {"ko": "양쪽 절벽 끝에 바위가 쐐기에 걸려 있다. 협곡 길은 좁다 — 위에서 쐐기를 치면 길이 한 번 쓸린다.", "en": "Boulders hang on wedges at both cliff lips. The canyon road is narrow — strike a wedge from above and it gets swept once."}
    }
   },
@@ -2168,7 +2168,7 @@
    "skill": "investigation",
    "dc": 10,
    "name": {"ko": "기름 홈통", "en": "Oil Chute"},
-   "success": {
+   "fail": {"text": {"ko": "비탈을 따라 나무 홈통이 내려간다. 물길치고는 냄새가 미끈하다.", "en": "A wooden chute runs down the slope. It smells too greasy to be for water."}}, "success": {
     "text": {
      "ko": "비탈 아래로 이어진 나무 홈통. 위 통에 기름이 가득하다 — 레버를 당기면 언덕길이 미끄러워진다(불을 붙이면 더 나쁘다).",
      "en": "A wooden chute down the slope. The tank above is full of oil — pull the lever and the hill road turns slick (worse with a spark)."
@@ -2182,7 +2182,7 @@
    "skill": "arcana",
    "dc": 10,
    "name": {"ko": "멈춘 물레바퀴", "en": "The Stopped Wheel"},
-   "success": {
+   "fail": {"text": {"ko": "바퀴 축은 멀쩡하다. 그런데 온 힘으로 밀어도 돌지 않는다. 걸린 데가 보이지 않는다.", "en": "The axle is sound. Put your whole weight on the wheel and it still won't turn, and there's nothing you can see jamming it."}}, "success": {
     "text": {
      "ko": "물이 바퀴 날개 사이에 맺힌 채 떨어지지 않는다. 물방울 하나를 손끝으로 밀면 — 움직이지 않는다. 시간이 아니라 물이 멈춰 있다.",
      "en": "Water hangs between the paddles and does not fall. Push a single drop with a fingertip — it will not move. It isn't time that stopped. It's the water."
@@ -2196,7 +2196,7 @@
    "skill": "survival",
    "dc": 13,
    "name": {"ko": "갈라진 가장자리", "en": "Cracked Lip"},
-   "success": {"text": {"ko": "가장자리 흙이 속이 비었다. 한 사람은 버티겠지만 둘이면 무너진다 — 적을 여기로 꾀어 내면.", "en": "The rim is hollow underneath. It'll hold one — two and it goes. Lure something heavy here."}}
+   "fail": {"text": {"ko": "가장자리에서 잔돌이 굴러떨어진다. 바닥에 닿는 소리가 생각보다 늦다.", "en": "Pebbles keep slipping over the edge. The sound of them landing comes later than it should."}}, "success": {"text": {"ko": "가장자리 흙이 속이 비었다. 한 사람은 버티겠지만 둘이면 무너진다 — 적을 여기로 꾀어 내면.", "en": "The rim is hollow underneath. It'll hold one — two and it goes. Lure something heavy here."}}
   },
   {
    "id": "stillvale_floor_look",
@@ -2205,7 +2205,7 @@
    "skill": "perception",
    "dc": 12,
    "name": {"ko": "삐걱이는 마루", "en": "Creaking Boards"},
-   "success": {"text": {"ko": "마루 밑이 비어 있다 — 저장고. 밟으면 꺼질 것 같다.", "en": "Hollow beneath the boards — a cellar. Step on it and it'll give."}}
+   "fail": {"text": {"ko": "한 걸음마다 마루가 운다. 낡아서인지, 다른 까닭이 있는지.", "en": "The floor groans at every step. It could be age. It could be something else."}}, "success": {"text": {"ko": "마루 밑이 비어 있다 — 저장고. 밟으면 꺼질 것 같다.", "en": "Hollow beneath the boards — a cellar. Step on it and it'll give."}}
   },
   {
    "id": "stillvale_table",
@@ -2214,7 +2214,7 @@
    "skill": "insight",
    "dc": 8,
    "name": {"ko": "차려진 식탁", "en": "A Laid Table"},
-   "success": {"text": {"ko": "국이 아직 따뜻하다. 숟가락이 입으로 가다 멈춘 자리에 떠 있다 — 사람은 없다.", "en": "The soup is still warm. A spoon hangs in the air where it stopped on its way to a mouth — no one is there."}}
+   "fail": {"text": {"ko": "상이 차려져 있다. 방금 누가 일어난 자리 같은데 의자가 뒤로 밀리지 않았다.", "en": "The table is laid. It looks as if someone just got up, except that the chair was never pushed back."}}, "success": {"text": {"ko": "국이 아직 따뜻하다. 숟가락이 입으로 가다 멈춘 자리에 떠 있다 — 사람은 없다.", "en": "The soup is still warm. A spoon hangs in the air where it stopped on its way to a mouth — no one is there."}}
   },
   {
    "id": "chapter_register",
@@ -2223,8 +2223,8 @@
    "skill": "investigation",
    "dc": 13,
    "name": {"ko": "수도원 기록부", "en": "Chapter Register"},
-   "success": {
-    "text": {"ko": "'헌납 인계 — 바르탄 70.' 그 밑에 다른 손으로: '인계받은 사람들은 어디로 갔는가?' 답은 없다.", "en": "'Tithe received — Vartan, 70.' Beneath, in another hand: 'Where did the received go?' No answer."},
+   "fail": {"text": {"ko": "기도 시간과 초 값이 몇 해 치 이어진다. 한 쪽만 눌어붙어 떨어지지 않는다. 맞춰 볼 장부가 다른 데 있을 것이다.", "en": "Years of prayer hours and candle money. One page is stuck fast and won't come free. Somewhere there must be another ledger to check it against."}}, "success": {
+    "text": {"ko": "「헌납 인계 — 바르탄 70.」 그 밑에 다른 손으로: 「인계받은 사람들은 어디로 갔는가?」 답은 없다.", "en": "\"Tithe received — Vartan, 70.\" Beneath, in another hand: \"Where did the received go?\" No answer."},
     "unlock": ["chapter_register_read"]
    }
   },
@@ -2235,8 +2235,8 @@
    "skill": "perception",
    "dc": 8,
    "name": {"ko": "공중의 편지", "en": "Letter in the Air"},
-   "success": {
-    "text": {"ko": "우편배달부 손에서 떨어지던 편지가 무릎 높이에 떠 있다. 겉봉: '고요골 로웨나에게 — 아버지가.'", "en": "A letter falling from the postman's hand hangs at knee height. On it: 'To Rowena, Stillvale — from Father.'"},
+   "fail": {"text": {"ko": "편지 한 통이 떨어지다 말았다. 겉봉은 땅을 보고 있고, 돌리려 해도 돌아가지 않는다. 배달부는 고요골 쪽으로 가던 길이다.", "en": "A letter, stopped in mid-fall, face down. It won't be turned over. The postman was on the way to Stillvale."}}, "success": {
+    "text": {"ko": "우편배달부 손에서 떨어지던 편지가 무릎 높이에 떠 있다. 겉봉: 「고요골 로웨나에게 — 아버지가.」", "en": "A letter falling from the postman's hand hangs at knee height. On it: \"To Rowena, Stillvale — from Father.\""},
     "unlock": ["rowena_letter_seen"]
    }
   },
@@ -2255,8 +2255,8 @@
    },
    "fail": {
     "text": {
-     "ko": "맨손가락에 반지 자국만 희게 남았다. 누군가 그 손을 아주 오래 감싸 쥐고 있었다. 손만 따뜻하다.",
-     "en": "A pale band marks the bare finger where a ring once sat. Someone has held this hand for a very long time. Only the hand is warm."
+     "ko": "여인의 얼굴은 편안하다. 한쪽 손만 앞으로 나와 있다. 비었는데, 빈손 같지 않은 모양이다.",
+     "en": "Her face is calm. One hand is held out in front of her. It's empty, but it isn't shaped like an empty hand."
     }
    }
   },
@@ -2271,7 +2271,7 @@
     "text": {"ko": "기둥에 점등인이 새긴 줄이 하루에 하나씩. 마지막 줄은 반만 그어져 있다. 그날은 불을 켤 필요가 없었다.", "en": "The lamplighter cut one notch in the post for each day. The last is only half cut. That day, no one needed the lamps."}
    },
    "fail": {
-    "text": {"ko": "기둥에 점등인이 새긴 줄이 하루에 하나씩. 마지막 줄은 반만 그어져 있다. 그날은 불을 켤 필요가 없었다.", "en": "The lamplighter cut one notch in the post for each day. The last is only half cut. That day, no one needed the lamps."}
+    "text": {"ko": "가로등 기둥이 휘었다. 눈높이에 칼자국이 촘촘하다. 장난으로 낸 것치고는 간격이 고르다.", "en": "The lamppost is bent. At eye level it's crowded with knife cuts, spaced too evenly for idle whittling."}
    }
   },
   {
@@ -2285,7 +2285,7 @@
     "text": {"ko": "해넘이제에 뿌릴 꽃. 15년째 시들지 않는다. 수레꾼은 해가 지면 던지려고 한 줌을 쥐고 있다.", "en": "Flowers for the Great Sunset. Unwilted for fifteen years. The carter holds a handful, ready to throw when the sun goes down."}
    },
    "fail": {
-    "text": {"ko": "해넘이제에 뿌릴 꽃. 15년째 시들지 않는다. 수레꾼은 해가 지면 던지려고 한 줌을 쥐고 있다.", "en": "Flowers for the Great Sunset. Unwilted for fifteen years. The carter holds a handful, ready to throw when the sun goes down."}
+    "text": {"ko": "꽃을 가득 실은 수레다. 수레꾼은 팔지도 내리지도 않고, 주먹 하나를 쥔 채 서쪽을 본다.", "en": "A cart piled with flowers. The carter is neither selling nor unloading. One fist is closed, and the face is turned west."}
    }
   },
   {
@@ -2301,7 +2301,7 @@
      "en": "The river is overhead. The shadow of a fish hangs in it with its fins spread. You could reach up and touch it, and your fingers would come away dry. The water hasn't yet arrived at the moment when it falls."
     }
    },
-   "fail": {"text": {"ko": "머리 위가 강이다. 물고기 그림자 하나가 지느러미를 편 채 걸려 있다.", "en": "The river is overhead. The shadow of a fish hangs in it with its fins spread."}}
+   "fail": {"text": {"ko": "강이 머리 위로 지나간다. 물소리가 없다. 저만한 물이 한 방울도 쏟아지지 않는다. 자꾸 어깨가 움츠러든다.", "en": "A river passes overhead without a sound. So much water, and not one drop of it comes down. It's hard not to hunch your shoulders."}}
   },
   {
    "id": "river_bed_note",
@@ -2316,7 +2316,7 @@
      "en": "A mill hand slept here. Seventeen marks on the wall. The tunnel to the cellar at Stillvale is their work. Beside the last mark: 'People there never say they're hungry. Something's wrong.'"
     }
    },
-   "fail": {"text": {"ko": "방앗간 일꾼의 잠자리다. 벽에 금이 열일곱 줄.", "en": "A mill hand slept here. Seventeen marks on the wall."}}
+   "fail": {"text": {"ko": "짚자리와 빈 그릇. 누가 강바닥에서 꽤 지냈다. 벽에 뭔가 새겼는데 물이끼가 덮었다.", "en": "A straw bed and an empty bowl. Someone lived down here a good while. They cut something into the wall, but the river weed has covered it."}}
   },
   {
    "id": "camp_boats",
@@ -2331,7 +2331,7 @@
      "en": "Five river boats. They were stuck fast the day the water stopped, and the Ashcloaks dragged them up here. The old names are still on the bows: Tomorrow. The Day After. Next Spring."
     }
    },
-   "fail": {"text": {"ko": "강배 다섯 척이다. 물이 멈춘 날 강에 박혀 있던 것을 재망토가 언덕까지 끌어 올렸다.", "en": "Five river boats. They were stuck fast the day the water stopped, and the Ashcloaks dragged them up here."}}
+   "fail": {"text": {"ko": "물도 없는 언덕에 강배가 올라와 있다. 밑창이 긁힌 자국투성이다. 뱃전의 글씨는 칠이 벗겨져 읽히지 않는다.", "en": "River boats, on a hill, with no water anywhere near. The hulls are scraped raw. Whatever was painted on the bows has flaked away."}}
   },
   {
    "id": "wave_look",
@@ -2346,12 +2346,12 @@
      "en": "The wind was laying the wheat flat, and it set that way. Snap off an ear and it breaks like glass. The break smells of summer, fifteen years ago."
     }
    },
-   "fail": {"text": {"ko": "바람이 밀밭을 눕히던 그대로 굳었다.", "en": "The wind was laying the wheat flat, and it set that way."}}
+   "fail": {"text": {"ko": "밀밭이 한쪽으로 누워 있다. 바람은 없다. 옷자락이 스치자 어디선가 유리 긁는 소리가 난다.", "en": "The wheat leans all one way. There is no wind. A sleeve brushes past, and from somewhere comes a sound like scraped glass."}}
   },
-  {"id": "small_prints", "cell": [15, 28], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "작은 발자국", "en": "Small Footprints"}, "success": {"text": {"ko": "고블린 발자국이다. 나온 자국뿐이다. 열다섯 해 전 것이 굳은 흙에 그대로 남았다. 가운데 하나는 자꾸 돌아서서 북서쪽을 보았다.", "en": "Goblin tracks, all of them leaving. They're fifteen years old, kept whole in the hardened mud. One of them kept turning around to look northwest."}, "unlock": ["gw_prints"]}, "fail": {"text": {"ko": "고블린 발자국이 북서쪽 숲에서 나왔다.", "en": "Goblin tracks lead out of the woods to the northwest."}}},
-  {"id": "far_fall", "cell": [106, 20], "ability": "wis", "skill": "perception", "dc": 9, "name": {"ko": "북쪽의 불빛", "en": "The Light to the North"}, "success": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}, "unlock": ["sw_fall_seen"]}, "fail": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}}},
-  {"id": "lent_market_sign", "cell": [54, 110], "ability": "int", "skill": "investigation", "dc": 9, "name": {"ko": "모래가 묻은 이정표", "en": "A Sand-Dusted Signpost"}, "success": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다. 발을 대자 저리던 다리가 가벼워진다. 수레바퀴 자국이 고요골에서 와서 남쪽으로 간다. 갈 때가 더 깊다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post. Touch it with your boot, and the ache goes out of your leg. Cart ruts come from Stillvale and lead south. They are deeper going than coming."}, "unlock": ["lm_heard_road"]}, "fail": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post."}}},
-  {"id": "border_gone", "cell": [5, 67], "ability": "wis", "skill": "perception", "dc": 8, "requires": ["bell_5"], "name": {"ko": "경계가 서 있던 자리", "en": "Where the Border Stood"}, "success": {"text": {"ko": "빛의 벽이 없다. 땅에 불에 그은 듯한 금만 남았다. 금 너머 바르탄의 들이 이쪽과 같은 빛깔이다. 멀리 언덕 위에 노란 점 하나. 등불이다. 그것만 흔들린다.", "en": "The wall of light is gone. There's only a line on the ground, as if scorched. Beyond it the fields of Vartan are the same colour as these. Far off, on the hill, there's a yellow speck. A lamp. It's the only thing that moves."}}, "fail": {"text": {"ko": "빛의 벽이 없다. 걸어서 넘어갈 수 있다.", "en": "The wall of light is gone. You could just walk across."}}}
+  {"id": "small_prints", "cell": [15, 28], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "작은 발자국", "en": "Small Footprints"}, "success": {"text": {"ko": "고블린 발자국이다. 나온 자국뿐이다. 열다섯 해 전 것이 굳은 흙에 그대로 남았다. 가운데 하나는 자꾸 돌아서서 북서쪽을 보았다.", "en": "Goblin tracks, all of them leaving. They're fifteen years old, kept whole in the hardened mud. One of them kept turning around to look northwest."}, "unlock": ["gw_prints"]}, "fail": {"text": {"ko": "작은 맨발 자국이 북서쪽 숲에서 나왔다. 아이들 발인가 했는데 발톱이 길다. 흙이 굳어 언제 찍혔는지 가늠이 안 된다.", "en": "Small bare footprints come out of the woods to the northwest. Children, you'd think, but for the claws. The mud has set too hard to say how old they are."}}},
+  {"id": "far_fall", "cell": [106, 20], "ability": "wis", "skill": "perception", "dc": 9, "name": {"ko": "북쪽의 불빛", "en": "The Light to the North"}, "success": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}, "unlock": ["sw_fall_seen"]}, "fail": {"text": {"ko": "북쪽 하늘에서 뭔가 번쩍했다. 고개를 돌렸을 때는 벌써 없다. 한 박자 늦게 그쪽에서 소리가 온다.", "en": "Something flashed in the northern sky. By the time you turn your head it's gone. A moment later the sound arrives from that way."}}},
+  {"id": "lent_market_sign", "cell": [54, 110], "ability": "int", "skill": "investigation", "dc": 9, "name": {"ko": "모래가 묻은 이정표", "en": "A Sand-Dusted Signpost"}, "success": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다. 발을 대자 저리던 다리가 가벼워진다. 수레바퀴 자국이 고요골에서 와서 남쪽으로 간다. 갈 때가 더 깊다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post. Touch it with your boot, and the ache goes out of your leg. Cart ruts come from Stillvale and lead south. They are deeper going than coming."}, "unlock": ["lm_heard_road"]}, "fail": {"text": {"ko": "「하루 팝니다」까지 읽힌다. 아랫줄은 모래가 엉겨 뭉개졌다. 화살표만 남쪽을 가리킨다.", "en": "\"Days for sale\" can still be read. The line beneath is caked with sand. Only the arrow is left, pointing south."}}},
+  {"id": "border_gone", "cell": [5, 67], "ability": "wis", "skill": "perception", "dc": 8, "requires": ["bell_5"], "name": {"ko": "경계가 서 있던 자리", "en": "Where the Border Stood"}, "success": {"text": {"ko": "빛의 벽이 없다. 땅에 불에 그은 듯한 금만 남았다. 금 너머 바르탄의 들이 이쪽과 같은 빛깔이다. 멀리 언덕 위에 노란 점 하나. 등불이다. 그것만 흔들린다.", "en": "The wall of light is gone. There's only a line on the ground, as if scorched. Beyond it the fields of Vartan are the same colour as these. Far off, on the hill, there's a yellow speck. A lamp. It's the only thing that moves."}}, "fail": {"text": {"ko": "벽이 섰던 자리가 휑하다. 한 걸음이면 저쪽이다. 멀리서 뭔가 움직인 것 같은데, 다시 보면 없다.", "en": "There's nothing where the wall stood. One step and you're across. Something seemed to move, far off. Look again and it isn't there."}}}
  ],
  "discoveries": [
   {"zone": "entry", "size": "medium", "name": {"ko": "저녁 안으로", "en": "Into the Evening"}},

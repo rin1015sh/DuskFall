@@ -226,7 +226,7 @@
          "en": "The King, holding a book. A hundred and forty notches in the base, one for each year. Beside the last, someone has scratched with a fingernail: \"We can stop carving now, surely.\""
         }
        },
-       "fail": {"text": {"ko": "책을 든 왕의 상. 받침에 금이 촘촘히 새겨져 있다.", "en": "The King, holding a book. The base is notched all over."}}
+       "fail": {"text": {"ko": "책을 든 왕의 상이다. 받침에 금이 촘촘한데 세다가 자꾸 틀린다. 끝 쪽의 손톱자국은 너무 얕아 읽히지 않는다.", "en": "The King, holding a book. The base is crowded with notches, and the count comes out different each time. Near the end something was scratched with a nail, too faintly to read."}}
       },
       {
        "id": "hall_roster",
@@ -239,7 +239,7 @@
         "text": {"ko": "마지막 해넘이제 날의 근무표. 저녁 교대 칸에 이름 넷이 있다. 그 넷은 아직 교대하지 못했다.", "en": "The roster for the day of the last Great Sunset. Four names for the evening shift. Those four have never been relieved."}
        },
        "fail": {
-        "text": {"ko": "마지막 해넘이제 날의 근무표. 저녁 교대 칸에 이름 넷이 있다. 그 넷은 아직 교대하지 못했다.", "en": "The roster for the day of the last Great Sunset. Four names for the evening shift. Those four have never been relieved."}
+        "text": {"ko": "경비 근무표다. 이름과 시각이 빽빽하다. 줄 하나에서 눈이 걸리는데, 무엇이 이상한지 짚지 못하겠다.", "en": "The guard roster, dense with names and hours. One line snags the eye. What's wrong with it won't come clear."}
        }
       }
      ],
@@ -369,8 +369,8 @@
        },
        "fail": {
         "text": {
-         "ko": "왕과 왕비, 아이 셋, 손자. 왕만 빼고 모두 얼굴에 흰 꽃이 한 송이씩 붙어 있다. 꽃마다 날짜가 있다.",
-         "en": "The King and Queen, three children, a grandson. On every face but the King's, a white flower has been pinned. Each flower bears a date."
+         "ko": "왕실 식구를 그린 큰 그림이다. 화가 말고 다른 손이 닿은 데가 있다. 높이 걸려 자세히 보이지 않는다.",
+         "en": "A large painting of the royal family. A hand other than the painter's has been at it. It hangs too high to see more."
         }
        }
       }
@@ -484,7 +484,7 @@
          "en": "The blanket still holds its fold. No one has lain here in fifteen years. A woman's dress lies folded beside the pillow. That has been refolded every day."
         }
        },
-       "fail": {"text": {"ko": "이불에 접힌 자국이 그대로다. 아무도 눕지 않은 침대다.", "en": "The blanket still holds its fold. No one sleeps here."}}
+       "fail": {"text": {"ko": "왕의 침대다. 이불 주름이 자로 잰 듯하다. 먼지가 앉은 방인데 한 군데만 먼지가 없다.", "en": "The King's bed, its blanket creased as if by a ruler. There is dust all over the room, except in one place."}}
       },
       {
        "id": "king_desk",
@@ -506,7 +506,7 @@
        "dc": 8,
        "name": {"ko": "아이들의 방", "en": "The Children's Room"},
        "success": {"text": {"ko": "작은 침대 두 개. 벽에 키를 잰 금이 있다. 셋 다 같은 높이에서 멈췄다.", "en": "Two small beds. Heights are marked on the wall. All three stop at the same line."}},
-       "fail": {"text": {"ko": "작은 침대 두 개. 벽에 키를 잰 금이 있다. 셋 다 같은 높이에서 멈췄다.", "en": "Two small beds. Heights are marked on the wall. All three stop at the same line."}}
+       "fail": {"text": {"ko": "작은 침대와 낮은 문고리. 벽에 그어 놓은 금이 벽지 무늬와 섞여 버렸다.", "en": "Small beds, a low door handle. There are lines drawn on the wall, but they've got lost in the pattern of the paper."}}
       },
       {
        "id": "servant_niche",
@@ -523,8 +523,8 @@
        },
        "fail": {
         "text": {
-         "ko": "벽 속에 사람 하나 지날 만한 길이 있다. 등잔 옆 벽에 쪽지가 겹겹이 붙었다. 「전하께서 오늘도 식사를 물리셨다.」 날짜는 모두 다르고, 글은 모두 같다. 사다리가 위로 이어진다. 예배당 벽 뒤를 지나 5층까지 간다.",
-         "en": "A passage runs inside the wall, just wide enough for one. By the lamp, notes are pasted layer on layer: \"His Majesty sent back his meal again today.\" The dates differ; the words never do. A ladder climbs on, behind the chapel wall, to the fifth floor."
+         "ko": "벽 속에 틈이 있다. 쪽지가 겹겹이 붙어 글씨가 서로를 덮었다. 머리 위 어두운 데서 찬 바람이 내려온다.",
+         "en": "There's a gap inside the wall. Notes are pasted over notes until none can be read. A cold draught comes down from the dark overhead."
         }
        }
       }
@@ -613,7 +613,7 @@
          "en": "Only the frame remains. A brass plate reads: \"No bell shall be hung here, by Order of the King.\" On the back, someone has scratched small: \"I still pull the rope every day.\""
         }
        },
-       "fail": {"text": {"ko": "틀만 남았다. 놋쇠 판에 글이 있다. 「여기에 종을 걸지 말 것 — 왕명.」", "en": "Only the frame remains. A brass plate reads: \"No bell shall be hung here, by Order of the King.\""}}
+       "fail": {"text": {"ko": "종이 걸렸던 틀이다. 놋쇠 판의 글은 닦이고 닦여 희미하다. 판을 박은 못 하나가 헐겁다.", "en": "The frame where a bell once hung. The brass plate has been polished until the words are nearly gone. One of the nails that hold it is loose."}}
       }
      ],
      "spawns": [
@@ -1190,8 +1190,8 @@
        },
        "fail": {
         "text": {
-         "ko": "손을 뻗으면 닿을 것 같다. 뜨겁지 않다. 가까이서 보니 해의 가장자리가 떨리고 있다. 15년 동안 잡혀 있던 것이 떨고 있다.",
-         "en": "It looks close enough to touch. It is not hot. Up close, its edge is trembling. Something held for fifteen years is shaking."
+         "ko": "손으로 해를 가리자 손가락 사이가 붉다. 이렇게 가까운데 얼굴이 익지 않는다. 눈이 시려 더 볼 수가 없다.",
+         "en": "Hold a hand up to the sun and the light comes red between the fingers. This close, it ought to burn, and it doesn't. The eyes give out before you learn more."
         }
        }
       },
@@ -1210,8 +1210,8 @@
        },
        "fail": {
         "text": {
-         "ko": "판 전체가 해시계다. 바늘의 그림자가 시계 방향으로 돈다. 그림자 안은 서늘하다. 해의 빛이 여기에는 닿지 않는다. 왕의 빛도 마찬가지일 것이다. 바깥 고리에는 이음매를 따라 금이 가 있다. 큰 충격이 오면 버티지 못한다.",
-         "en": "The whole floor is a sundial. The needle's shadow turns clockwise. It is cool inside the shadow; the sun's light does not reach here, and neither would the King's. Along the seam of the outer ring run cracks. It would not survive a great shock."
+         "ko": "바닥 전체가 해시계판이다. 바늘의 그림자가 천천히 돈다. 그림자가 발등을 스치고 지나갈 때 잠깐 눈이 편하다.",
+         "en": "The whole floor is a sundial, and the needle's shadow creeps around it. As it passes over your feet there's a moment's ease for the eyes."
         }
        }
       }
@@ -1312,8 +1312,8 @@
       },
       "fail": {
        "text": {
-        "ko": "담요 두 장. 벽에 날을 센 금이 있다. 서른까지 세다가, 그 뒤로는 금 대신 해를 그렸다. 똑같은 해를 줄줄이.",
-        "en": "Two blankets. Someone kept count of the days on the wall. At thirty the marks stop, and after that they drew suns instead. The same sun, over and over."
+        "ko": "누가 자던 자리다. 벽에 금과 동그라미가 가득하다. 뭔가를 세다가 다른 것을 센 모양이다.",
+        "en": "Someone slept here. The wall is covered in strokes and circles. A tally of something, that turned along the way into a tally of something else."
        }
       }
      }
@@ -1371,7 +1371,7 @@
          "en": "The inner boards are sound. Four of the outer ones are a different color, rotted enough to give way. Keep close to the tower wall."
         }
        },
-       "fail": {"text": {"ko": "널이 군데군데 낡았다.", "en": "Some of the boards look old."}}
+       "fail": {"text": {"ko": "널이 군데군데 낡았다. 디딜 때마다 어느 쪽에선가 삐걱 소리가 난다. 탑 벽 쪽은 조용하다.", "en": "Some of the boards look old. At every step one of them creaks. It's quieter over by the tower wall."}}
       }
      ]
     }

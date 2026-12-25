@@ -293,7 +293,7 @@
     },
     "unlock": ["db_ledger"]
    },
-   "fail": {"text": {"ko": "마지막 줄은 황혼낙하 그날이다. 「저녁 종 뒤. 닫음.」 누군가 제 손으로 적었다.", "en": "The last line is the day of Duskfall: \"After the evening bell. Closed.\" Someone wrote it by hand."}}
+   "fail": {"text": {"ko": "여닫은 때가 날마다 적혀 있다. 젖은 장이 엉겨 붙어 마지막 날은 떼어지지 않는다. 마을 어딘가에서 본 글씨 같다.", "en": "Every opening and closing, day by day. The wet pages have stuck together, and the last day won't come free. You've seen this handwriting somewhere in the village."}}
   },
   {
    "id": "wet_walker",
@@ -309,7 +309,7 @@
     },
     "unlock": ["db_heard_bell"]
    },
-   "fail": {"text": {"ko": "물에 오래 있던 몸이다. 발바닥에 마른 흙이 묻었다.", "en": "This body has been in water a long time. There is dry dirt on the soles of its feet."}}
+   "fail": {"text": {"ko": "물에 불은 몸이다. 물가는 저 아래인데 길 위에 누워 있다. 누가 끌고 온 자국은 없다.", "en": "The body is swollen with water. The shore is a long way down, and yet here it lies on the road. There are no drag marks."}}
   },
   {
    "id": "village_notice",
@@ -325,7 +325,7 @@
     },
     "unlock": ["db_notice"]
    },
-   "fail": {"text": {"ko": "「수문을 망가뜨린 도둑 바엘 둔을 마을에서 내쫓았다. 촌장 오다 벨름.」", "en": "\"Bael Dunn, the thief who broke the gate, was driven from this village. Oda Belm, Elder.\""}}
+   "fail": {"text": {"ko": "공고문이 물에 불어 번졌다. 「…둔을 마을에서 내쫓았다」까지 읽힌다. 무슨 죄였는지는 마을 사람에게 물어야겠다.", "en": "The notice has swollen and run. \"...Dunn was driven from this village\" is all that's left. You'd have to ask someone here what the crime was."}}
   },
   {
    "id": "lasko_locker",
@@ -355,7 +355,7 @@
     },
     "unlock": ["db_pim_rope"]
    },
-   "fail": {"text": {"ko": "돌 고리에 새 밧줄이 매여 있다. 종루까지 이어진다.", "en": "A new rope is tied to the old stone ring. It runs all the way to the belfry."}}
+   "fail": {"text": {"ko": "돌 고리는 닳았는데 밧줄은 빳빳하다. 반대쪽 끝이 어디에 매였는지 여기서는 보이지 않는다.", "en": "The stone ring is worn, but the rope is stiff. You can't see from here what the other end is tied to."}}
   },
   {
    "id": "doorways",
@@ -371,7 +371,7 @@
     },
     "unlock": ["db_doorways"]
    },
-   "fail": {"text": {"ko": "집집마다 문간에 사람이 서 있었던 자국이 있다.", "en": "In every doorway there are marks where someone stood."}}
+   "fail": {"text": {"ko": "집마다 문이 열려 있다. 달아난 집이라면 세간이 빠졌을 텐데 그대로다. 문간 바닥만 얼룩진 모양이 이상하다.", "en": "Every door stands open. If they fled, they took nothing with them. The stains on the thresholds are an odd shape."}}
   }
  ],
  "light_sources": [
@@ -1142,8 +1142,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」",
-         "en": "\"Dawn speaks with the smallest mouth. Noon laughs with the widest belly. Evening rings true only once it cracks, and night has no tongue.\""
+         "ko": "「새벽은 가장 작은 입으로 말하고, 한낮은 가장 큰 배로 웃는다. 저녁은 금이 가야 제 소리가 나고, 밤은 혀가 없다.」 네 줄뿐이다. 무엇을 두고 한 말인지는 적혀 있지 않다.",
+         "en": "\"Dawn speaks with the smallest mouth. Noon laughs with the widest belly. Evening rings true only once it cracks, and night has no tongue.\" Four lines, and nothing to say what they're about."
         }
        }
       },
@@ -1163,8 +1163,8 @@
        },
        "fail": {
         "text": {
-         "ko": "하겐이 촌장 오다에게 쓴 편지다. 「우리가 올라올 때까지 수문을 붙들어 주시오.」 뒷면에 다른 글씨로 한 줄. 「미안해요.」",
-         "en": "A letter from Hagen to the elder, Oda: \"Hold the gate until we come up.\" On the back, in another hand: \"I'm sorry.\""
+         "ko": "젖어 번진 편지다. 하겐이 촌장 오다에게 썼다. 「…올라올 때까지 수문을 붙들어 주시오.」 뒷면에 다른 글씨로 한마디가 있다. 「미안해요.」",
+         "en": "A letter, blurred by water, from Hagen to the elder, Oda. \"...hold the gate until we come up.\" There are two words on the back in another hand. \"I'm sorry.\""
         },
         "unlock": ["db_letter"]
        }
@@ -1301,7 +1301,7 @@
         },
         "unlock": ["db_nameplates"]
        },
-       "fail": {"text": {"ko": "집집의 문패가 쌓여 있다. 쉰두 장이다.", "en": "Nameplates from every house, stacked in a heap. Fifty-two of them."}, "unlock": ["db_nameplates"]}
+       "fail": {"text": {"ko": "집집에서 떼어 온 문패가 쉰두 장이다. 버린 것치고는 가지런하다. 누가 왜 옮겼는지는 어디에도 적혀 있지 않다.", "en": "Fifty-two nameplates, taken down from fifty-two doors. They're stacked too neatly to have been thrown away. Nothing says who brought them, or why."}, "unlock": ["db_nameplates"]}
       }
      ]
     },

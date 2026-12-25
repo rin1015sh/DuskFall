@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "빵이 아직 따뜻해요. 15년 됐다는데. (빵을 쪼개 옆 사람에게 준다.) 해가 조금 내려갔죠? 나만 그렇게 보이나.",
-        "en": "The bread's still warm. They say it's fifteen years old. (Breaks it, hands half to a neighbour.) The sun's a little lower, isn't it? Or is that just me?"
+        "ko": "「빵이 아직 따뜻해요. 15년 됐다는데.」 빵을 쪼개 옆 사람에게 준다. 「해가 조금 내려갔죠? 나만 그렇게 보이나.」",
+        "en": "\"The bread's still warm. They say it's fifteen years old.\" The villager breaks it and hands half to a neighbour. \"The sun's a little lower, isn't it? Or is that just me?\""
       },
       "options": [
         {
@@ -26,8 +26,8 @@
         },
         {
           "text": {
-            "ko": "몸조심해요.",
-            "en": "Take care."
+            "ko": "빵 식기 전에 드세요. 몸조심하고요.",
+            "en": "Eat that before it cools. And take care."
           },
           "goto": "bye"
         }
@@ -36,16 +36,16 @@
     {
       "id": "go",
       "text": {
-        "ko": "문이 열렸으니 나가야죠. 근데 다들 문 앞까지 갔다가 돌아와요. 밖에서 우리를 기다린 사람이 있을까 싶어서.",
-        "en": "The gate's open, so we should leave. But everyone walks up to it and comes back. We wonder if anyone waited for us."
+        "ko": "「문이 열렸으니 나가야죠. 근데 다들 문 앞까지 갔다가 돌아와요. 빵 두고 왔다, 문 안 잠갔다, 하면서요. …밖에서 우리를 기다린 사람이 있을까요?」",
+        "en": "\"The gate's open, so we should leave. But everyone walks up to it and comes back. Forgot the bread, left the door unlocked. ...Do you think anyone out there waited for us?\""
       },
       "end": true
     },
     {
       "id": "bye",
       "text": {
-        "ko": "당신들도요. 손등이 빛나네요. 예쁘다고 하면 안 되는 거죠?",
-        "en": "You too. Your hands are glowing. I shouldn't call it pretty, should I?"
+        "ko": "「당신들도요. 손등이 빛나네요. 예쁘다고 하면 안 되는 거죠?」",
+        "en": "\"You too. Your hands are glowing. I shouldn't call it pretty, should I?\""
       },
       "end": true
     }

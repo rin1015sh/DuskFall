@@ -527,7 +527,7 @@
     },
     "unlock": ["lg_knock_marks"]
    },
-   "fail": {"text": {"ko": "손바닥으로 두드린 자국이 벽을 따라 번들거린다. 세 번, 쉬고, 세 번.", "en": "Palms have worn the wall smooth. Three knocks, a pause, three more."}}
+   "fail": {"text": {"ko": "우물 벽 한쪽이 유난히 반들거린다. 물에 닳은 높이가 아니다. 손을 대 보니 손이 꼭 맞는다.", "en": "One part of the well wall is worn to a shine. It's too high for water to have done it. Lay a hand there and the hand fits."}}
   },
   {
    "id": "ledge_soot",
@@ -559,7 +559,7 @@
     },
     "unlock": ["lg_drain_known"]
    },
-   "fail": {"text": {"ko": "여덟 사람이다. 수문까지 와서 죽었다. 감개는 물 건너에 있다.", "en": "Eight people. They died within reach of the gate. The winch is across the water."}}
+   "fail": {"text": {"ko": "수문 앞에 뼈가 쌓여 있다. 몇 사람인지 가려내기 어렵다. 모두 문 쪽으로 쓰러졌다. 문을 여는 장치는 이쪽에 보이지 않는다.", "en": "Bones, heaped against the gate. It's hard to tell how many people. They all fell toward it. There's no sign on this side of anything that would open it."}}
   }
  ],
  "light_sources": [
@@ -1341,7 +1341,7 @@
         "unlock": ["lg_register", "lg_pavel_ink"]
        },
        "fail": {
-        "text": {"ko": "이름 옆마다 죄목이 적혀 있다. 하벨, 시에나, 파벨, 미로. 위층에 도르나. 아래층에 베라. 여섯이다.", "en": "A crime stands beside every name. Havel, Siena, Pavel, Miro. Dorna on the floor above, Vera below. Six in all."},
+        "text": {"ko": "이름이 여섯이다. 하벨, 시에나, 파벨, 미로. 위층에 도르나, 아래층에 베라. 죄목은 번졌다. 그런데 한 줄이 어딘가 튄다.", "en": "Six names. Havel, Siena, Pavel, Miro. Dorna on the floor above, Vera below. The crimes have blurred. One of the lines stands out from the rest, somehow."},
         "unlock": ["lg_register"]
        }
       },
@@ -1359,7 +1359,7 @@
         },
         "unlock": ["lg_slow_time"]
        },
-       "fail": {"text": {"ko": "날을 세는 금이 벽에 스무 개 있다. 십오 년이 지났는데 스무 밤이다.", "en": "There are twenty marks on the wall. Fifteen years outside, twenty nights in here."}, "unlock": ["lg_slow_time"]}
+       "fail": {"text": {"ko": "벽에 그은 금이 스무 개다. 바깥은 열다섯 해인데 여기는 스무 밤이다. 벽 밑 어딘가에서 바람이 샌다.", "en": "Twenty marks on the wall. Fifteen years outside, twenty nights in here. A draught is getting in somewhere low down."}, "unlock": ["lg_slow_time"]}
       }
      ],
      "flags": [{"rect": [0, 0, 30, 24], "flags": ["no_camp"]}]
@@ -1534,8 +1534,8 @@
        },
        "fail": {
         "text": {
-         "ko": "재 속에 종이가 반쪽 남았다. 「…왕은 백성의 끝을 세금이라 부를 수 없다. 이에 본 법정은」 거기서 찢겼다.",
-         "en": "Half a page survives in the ash. \"...a king may not call his people's endings a tax. This court therefore\" and there it is torn."
+         "ko": "재 속에서 종이 반쪽을 건졌다. 「…백성의 끝을 세금이라 부를 수 없다.」 그 뒤는 찢겼다. 불에 든 종이가 용케 덜 탔다.",
+         "en": "You fish half a page out of the ash. \"...may not call his people's endings a tax.\" The rest is torn away. Lucky, for a page that's been in a fire."
         },
         "unlock": ["lg_half"]
        }
@@ -1907,7 +1907,7 @@
        "unlock": ["lg_seal"]
       },
       "fail": {
-       "text": {"ko": "왕이 빼앗은 물건에 꼬리표가 달려 있다. 맨 끝에 법정의 인장이 있다. 「하스트 판사. 돌려주지 말 것.」", "en": "Everything the king took has a tag. At the end is the seal of a court: \"Judge Hast. Not to be returned.\""},
+       "text": {"ko": "빼앗은 물건마다 꼬리표가 달렸다. 선반 끝에 법정 인장이 있다. 「하스트 판사」. 나머지 꼬리표는 먼지에 묻혔다.", "en": "Everything here was taken from someone, and tagged. At the end of the shelf is the seal of a court. \"Judge Hast.\" Dust has buried the other tags."},
        "unlock": ["lg_seal"]
       }
      },
@@ -1925,7 +1925,7 @@
        },
        "unlock": ["lg_last_words"]
       },
-      "fail": {"text": {"ko": "「열지 마시오.」 안쪽에서 새긴 글이다. 글자가 문을 뚫고 나왔다.", "en": "\"Do not open.\" The words were cut from the inside, so deep that they came through."}, "unlock": ["lg_last_words"]}
+      "fail": {"text": {"ko": "문에 「열지 마시오」라고 새겨져 있다. 획의 깊이가 이상하다. 문 앞에 서서도 어느 쪽에서 한 말인지 헷갈린다.", "en": "\"Do not open,\" the door says. The cuts are deep in the wrong places. Even standing right in front of it, you're not sure which side is speaking."}, "unlock": ["lg_last_words"]}
      }
     ],
     "flags": [{"rect": [0, 0, 30, 24], "flags": ["no_camp"]}]

@@ -13,14 +13,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(토르방이 굳은 아이 앞에 앉아 있다. 돌아보지 않는다.) 늦었군. 아니, 내가 일찍 온 거지. 15년 늦게.",
-        "en": "(Torvan sits before the frozen child. He doesn't turn.) You're late. No. I came early. Fifteen years late."
+        "ko": "토르방이 굳은 아이 앞에 앉아 있다. 돌아보지 않는다. 「늦었군. 아니, 내가 일찍 온 거지. 15년 늦게.」",
+        "en": "Torvan sits before the frozen child. He doesn't turn. \"You're late. No. I came early. Fifteen years late.\""
       },
       "options": [
         {
           "text": {
-            "ko": "새벽 조각이 있어요. 이 아이를 깨울 수 있어요.",
-            "en": "I have a dawn shard. It can wake her."
+            "ko": "새벽 조각을 가져왔어요. 이거면 깨울 수 있어요.",
+            "en": "I brought a dawn shard. It can wake her."
           },
           "requires": [
             "has_dawn_shard"
@@ -46,14 +46,14 @@
     {
       "id": "no",
       "text": {
-        "ko": "난 한 번 문을 닫았다. 두 번은 안 한다고 했지. 너희는 했고. (다시 아이를 본다.) 가라.",
-        "en": "I shut a gate once. I said I wouldn't do it twice. You did. (He looks back at the child.) Go."
+        "ko": "「난 한 번 문을 닫았다. 두 번은 안 한다고 했지. 너희는 했고.」 다시 아이를 본다. 「가라.」",
+        "en": "\"I shut a gate once. I said I wouldn't do it twice. You did.\" He looks back at the child. \"Go.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(말없이 물러선다)",
+            "en": "(Step back without a word)"
           },
           "goto": "greet"
         }
@@ -62,8 +62,8 @@
     {
       "id": "shard",
       "text": {
-        "ko": "(새벽 조각이 손안에서 부서진다. 빛이 물처럼 흘러 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번진다. 손바닥에는 재만 남는다.)",
-        "en": "(The dawn shard crumbles in your hand. Its light runs like water from the child's outstretched fingertips to her arm, and from her arm to her cheek. Only ash is left on your palm.)"
+        "ko": "새벽 조각이 손안에서 부서진다. 빛이 물처럼 흘러 아이의 뻗은 손끝에서 팔로, 팔에서 뺨으로 번진다. 손바닥에는 재만 남는다.",
+        "en": "The dawn shard crumbles in your hand. Its light runs like water from the child's outstretched fingertips to her arm, and from her arm to her cheek. Only ash is left on your palm."
       },
       "effects": [
         {
@@ -74,8 +74,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(숨을 죽인다)",
+            "en": "(Hold your breath)"
           },
           "goto": "woken"
         }
@@ -84,8 +84,8 @@
     {
       "id": "woken",
       "text": {
-        "ko": "(리네가 숨을 몰아쉰다. 낯선 남자를 올려다본다.) …아저씨 누구야? (토르방이 오래 말이 없다. 나무 말을 내민다. 다리가 셋인 말을, 아이가 받아 든다.) …고맙다는 말은 안 하겠다. 너희한텐.",
-        "en": "(Rine gasps, and looks up at a stranger.) ...Who are you, mister? (Torvan says nothing for a long time. He holds out a wooden horse with three legs. The child takes it.) ...I won't thank you. Not you."
+        "ko": "리네가 숨을 몰아쉰다. 낯선 남자를 올려다본다. 「…아저씨 누구야?」 토르방은 대답 대신 나무 말을 내민다. 다리가 셋인 말을 아이가 받아 든다. 그제야 당신 쪽을 본다. 「…고맙다는 말은 안 하겠다. 너희한텐.」",
+        "en": "Rine gasps, and looks up at a stranger. \"...Who are you, mister?\" Instead of answering, Torvan holds out a wooden horse with three legs. The child takes it. Only then does he look your way. \"...I won't thank you. Not you.\""
       },
       "effects": [
         {
@@ -98,8 +98,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "…",
-        "en": "..."
+        "ko": "토르방은 끝내 돌아보지 않는다. 아이의 뻗은 손 옆에 제 손을 나란히 놓고 있다.",
+        "en": "Torvan never turns around. He has laid his own hand beside the child's outstretched one."
       },
       "end": true
     }

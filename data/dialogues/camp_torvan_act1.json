@@ -20,14 +20,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(토르방이 숫돌로 칼을 간다. 고개는 안 들고 말한다.) 뭐.",
-        "en": "(Torvan is whetting his blade. He speaks without looking up.) What."
+        "ko": "토르방이 숫돌로 칼을 간다. 고개는 안 들고 말한다. 「뭐.」",
+        "en": "Torvan is whetting his blade. He speaks without looking up. \"What.\""
       },
       "options": [
         {
           "text": {
-            "ko": "(헌납을 도운 뒤) …토르방?",
-            "en": "(After the tithe) ...Torvan?"
+            "ko": "짐은 왜 싸요, 토르방?",
+            "en": "Why are you packing, Torvan?"
           },
           "requires": [
             "act1_refugees_given"
@@ -36,7 +36,7 @@
         },
         {
           "text": {
-            "ko": "그 나무 말, 누구 거요?",
+            "ko": "그 나무 말, 누구 거예요?",
             "en": "Whose is the wooden horse?"
           },
           "requires": [
@@ -46,8 +46,8 @@
         },
         {
           "text": {
-            "ko": "아직도 화났어요? 탑 위에서 협박한 거.",
-            "en": "Still angry? About the threat on the tower?"
+            "ko": "탑 위에서 협박한 거, 아직도 화났어요?",
+            "en": "Still angry that I threatened you on the tower?"
           },
           "requires": [
             "torvan_coerced"
@@ -66,8 +66,8 @@
         },
         {
           "text": {
-            "ko": "오늘 그 줄. 괜찮아요?",
-            "en": "That line tonight. Are you all right?"
+            "ko": "오늘 그 줄에 묶인 사람들. 괜찮아요, 당신은?",
+            "en": "Those people on the rope tonight. Are you all right?"
           },
           "requires": [
             "act1_refugees_saved"
@@ -76,8 +76,8 @@
         },
         {
           "text": {
-            "ko": "무슨 생각 해요?",
-            "en": "What are you thinking about?"
+            "ko": "무슨 생각을 그렇게 해요? 칼 다 닳겠네.",
+            "en": "What are you thinking about? You'll wear that blade away."
           },
           "goto": "daily"
         },
@@ -93,8 +93,8 @@
     {
       "id": "rine",
       "text": {
-        "ko": "…딸. 리네. 다섯 살이었다. (숫돌이 멈춘다) 다리 하나만 더 깎으면 됐는데. 생일에 주려고. 그날 관문 마을에서 나를 보러 오다가— (말이 끊긴다) 지금 스물이겠지. 아니. 아직 다섯이겠군. 저 안은 시간이 안 가니까.",
-        "en": "...My daughter. Rine. She was five. (The whetstone stops.) One more leg to carve. For her birthday. That day, she was coming from the gate village to see me — (He stops.) She'd be twenty now. No. She'd still be five. Time doesn't move in there."
+        "ko": "「…딸. 리네. 다섯 살이었다.」 숫돌이 멈춘다. 「다리 하나만 더 깎으면 됐는데. 생일에 주려고. 그날 관문 마을에서 나를 보러 오다가—」 칼날을 천으로 닦는다. 닦은 데를 또 닦는다. 「지금 스물이겠지. 아니. 아직 다섯이겠군. 저 안은 시간이 안 가니까.」",
+        "en": "\"...My daughter. Rine. She was five.\" The whetstone stops. \"One more leg to carve. For her birthday. That day, she was coming from the gate village to see me —\" He wipes the blade with a cloth. Wipes the same spot again. \"She'd be twenty now. No. She'd still be five. Time doesn't move in there.\""
       },
       "effects": [
         {
@@ -105,8 +105,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(나무 말을 돌려준다)",
+            "en": "(Hand the horse back)"
           },
           "goto": "greet"
         }
@@ -115,21 +115,21 @@
     {
       "id": "coerced",
       "text": {
-        "ko": "화? 아니. 협박하는 놈들은 많이 봤다. 대개 겁먹은 놈들이지. (처음으로 고개를 든다) 넌 뭐가 무섭나?",
-        "en": "Angry? No. I've seen plenty of men who threaten. Usually they're scared. (He looks up for the first time.) What are you afraid of?"
+        "ko": "「화? 아니. 협박하는 놈들은 많이 봤다. 대개 겁먹은 놈들이지.」 그제야 고개를 든다. 「넌 뭐가 무섭나?」",
+        "en": "\"Angry? No. I've seen plenty who threaten. Mostly they're scared.\" Now he looks up. \"What are you afraid of?\""
       },
       "options": [
         {
           "text": {
-            "ko": "이 손등의 거.",
-            "en": "This mark."
+            "ko": "이거요. 손등에 있는 거.",
+            "en": "This. What's on my hand."
           },
           "goto": "coerced2"
         },
         {
           "text": {
-            "ko": "말하고 싶지 않아요.",
-            "en": "I'd rather not say."
+            "ko": "그건 당신이 알 거 없어요.",
+            "en": "That's none of your business."
           },
           "goto": "greet"
         }
@@ -138,14 +138,14 @@
     {
       "id": "coerced2",
       "text": {
-        "ko": "나도. (다시 칼을 간다) 그럼 됐다. 겁먹은 놈끼리는 같이 다닐 수 있지.",
-        "en": "Me too. (Back to the blade.) Then we're fine. Scared men can travel together."
+        "ko": "「나도.」 다시 칼을 간다. 「그럼 됐다. 겁먹은 놈끼리는 같이 다닐 수 있지.」",
+        "en": "\"Me too.\" Back to the blade. \"Then we're fine. Scared people can travel together.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -154,14 +154,14 @@
     {
       "id": "vesperon",
       "text": {
-        "ko": "변경 경비병은 왕 얼굴을 못 본다. 이름은 알지. 관문 위 문장에 반쪽 해가 있었다. 해 뜨는 왕국이라고 다들 그랬지. (자기 손등을 본다) …지는 해였군. 이제 보니.",
-        "en": "Border guards never see the king's face. We knew the name. The crest over the gate had half a sun. Everyone said it meant a kingdom of the rising sun. (He looks at his hand.) ...It was a setting one. I see that now."
+        "ko": "「이름은 안다. 얼굴은 못 봤고. 변경 경비병이 왕 볼 일이 있나.」 숫돌에 침을 뱉는다. 「관문 위 문장에 반쪽 해가 있었다. 해 뜨는 왕국이라고들 했지.」 자기 손등을 본다. 「…지는 해였군. 이제 보니.」",
+        "en": "\"I know the name. Never saw the face. When does a border guard see a king?\" He spits on the whetstone. \"The crest over the gate had half a sun. A kingdom of the rising sun, people said.\" He looks at his hand. \"...It was a setting one. I see that now.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -170,8 +170,8 @@
     {
       "id": "saved",
       "text": {
-        "ko": "손목 묶인 사람들. 15년 전에 내가 문 뒤에서 본 것도 그런 얼굴이었다. 이번엔 안 보고 싶었는데… 봤지. 그리고 막았다. (칼을 내려놓는다) 고맙다. 살아서 내려간 다음에 하겠다던 말, 이걸로 하지.",
-        "en": "Bound wrists. Fifteen years ago, behind that gate, I saw the same faces. I didn't want to see them again... and I did. And we stopped it. (He sets the blade down.) Thanks. The thanks I said I'd give once we got down alive — here it is."
+        "ko": "「손목 묶인 사람들. 15년 전에 문 뒤에서도 봤다. 그 얼굴들.」 칼을 내려놓는다. 「이번엔 줄이 끊어졌고.」 잠깐 말을 고른다. 「고맙다. 살아서 내려간 다음에 하겠다던 말. 이걸로 하지.」",
+        "en": "\"Bound wrists. I saw them fifteen years ago too, behind the gate. Those faces.\" He sets the blade down. \"This time the rope got cut.\" He picks his words. \"Thanks. What I said I'd say once we got down alive. This is it.\""
       },
       "effects": [
         {
@@ -182,8 +182,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -192,14 +192,14 @@
     {
       "id": "daily",
       "text": {
-        "ko": "저녁밥. 우르사 스튜는 소금이 너무 많아. (작게) 말하진 마라.",
-        "en": "Dinner. Ursa's stew has too much salt. (Quietly) Don't tell her."
+        "ko": "「저녁밥. 우르사 스튜는 소금이 너무 많아.」 불가 쪽을 한 번 살핀다. 「말하진 마라.」",
+        "en": "\"Dinner. Ursa's stew has too much salt.\" He checks who's by the fire. \"Don't tell her.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -208,14 +208,14 @@
     {
       "id": "leaving",
       "text": {
-        "ko": "(토르방이 짐을 다 꾸려 놓았다.) 난 한 번 문을 닫았다. 두 번은 안 한다. (일어선다) 저 줄에 아이는 없었다. 그건 다행이었지. 다음엔 있을 거다. …잘 있어라.",
-        "en": "(Torvan has already packed.) I shut a gate once. I won't do it twice. (He stands.) There were no children in that line. That was luck. Next time there will be. ...Take care."
+        "ko": "짐은 이미 다 꾸려져 있다. 「난 한 번 문을 닫았다. 두 번은 안 한다.」 일어선다. 「저 줄에 아이는 없었다. 다음엔 있을 거다. …잘 있어라.」",
+        "en": "The pack is already tied. \"I shut a gate once. I won't do it twice.\" He stands. \"There were no children in that line. Next time there will be. ...Take care.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 경계 안에 당신 딸이 있어요. 우리와 가야 찾아요.",
-            "en": "[Persuasion] Your daughter's beyond the border. With us, you can find her."
+            "ko": "경계 안에 당신 딸이 있어요. 혼자 가서 어떻게 찾을 건데요?",
+            "en": "Your daughter's beyond the border. How do you mean to find her alone?"
           },
           "check": {
             "ability": "cha",
@@ -227,8 +227,8 @@
         },
         {
           "text": {
-            "ko": "가요.",
-            "en": "Go."
+            "ko": "안 잡아요. 가요.",
+            "en": "I won't stop you. Go."
           },
           "goto": "gone"
         }
@@ -237,8 +237,8 @@
     {
       "id": "stays_bitter",
       "text": {
-        "ko": "(긴 침묵) …딸 때문이다. 너 때문이 아니라. 그걸 잊지 마.",
-        "en": "(A long silence.) ...For her. Not for you. Don't forget that."
+        "ko": "토르방이 꾸린 짐을 내려다본다. 끈은 풀지 않는다. 「…딸 때문이다. 너희 때문이 아니라. 그걸 잊지 마.」",
+        "en": "Torvan looks down at his pack. He doesn't untie it. \"...For her. Not for you lot. Don't forget that.\""
       },
       "effects": [
         {
@@ -251,8 +251,8 @@
     {
       "id": "gone",
       "text": {
-        "ko": "(토르방이 바르탄 캠프 쪽으로 걸어간다. 피난민 천막들 사이로. 돌아보지 않는다.)",
-        "en": "(Torvan walks off toward the refugee tents. He doesn't look back.)"
+        "ko": "「딸은 내가 찾는다.」 토르방이 짐을 진다. 바르탄 캠프 쪽으로, 피난민 천막들 사이로 걸어간다. 돌아보지 않는다.",
+        "en": "\"I'll find her myself.\" Torvan shoulders his pack. He walks off toward the Vartan camp, in among the refugee tents. He doesn't look back."
       },
       "effects": [
         {
@@ -269,8 +269,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "그래.",
-        "en": "Right."
+        "ko": "「그래.」",
+        "en": "\"Right.\""
       },
       "end": true
     }

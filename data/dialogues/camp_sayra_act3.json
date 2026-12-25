@@ -34,13 +34,13 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(사이라가 재망토의 봉인이 찍힌 편지를 쥐고 있다.) 재망토 전령이 왔어. 마지막 명령이래.",
-        "en": "(Sayra holds a letter sealed with the Ashcloak seal.) An Ashcloak runner came. A last order, he says."
+        "ko": "사이라가 재망토 인장이 찍힌 편지를 쥐고 있다. 귀퉁이가 벌써 구겨졌다. 「전령이 왔었어. 마지막 명령이래.」",
+        "en": "Sayra is holding a letter with the Ashcloak seal. One corner is already crushed. \"A runner came. Last order, he says.\""
       },
       "options": [
         {
           "text": {
-            "ko": "읽어 봐요.",
+            "ko": "읽어 봐.",
             "en": "Read it."
           },
           "requires": [
@@ -50,7 +50,7 @@
         },
         {
           "text": {
-            "ko": "읽어 봐요.",
+            "ko": "읽어 봐.",
             "en": "Read it."
           },
           "requires": [
@@ -60,8 +60,8 @@
         },
         {
           "text": {
-            "ko": "(내 손등은 이제 꽉 찬 원이다)",
-            "en": "(The mark on my hand is a full circle now)"
+            "ko": "(꽉 찬 원이 된 손등을 보여 준다)",
+            "en": "(Show her the mark on your hand, a full circle now)"
           },
           "requires": [
             "mark_spread_3"
@@ -73,14 +73,14 @@
     {
       "id": "spread",
       "text": {
-        "ko": "(그녀가 오래 당신의 손을 본다.) …그래서 단장님이 이 편지를 보냈구나.",
-        "en": "(She looks at your hand for a long time.) ...So that's why he sent this."
+        "ko": "사이라의 눈이 손등에서 활로 갔다가 돌아온다. 「…그래서 보내셨구나.」",
+        "en": "Sayra's eyes go from your hand to her bow, and back. \"...So that's why he sent it.\""
       },
       "options": [
         {
           "text": {
-            "ko": "읽어 봐요.",
-            "en": "Read it."
+            "ko": "그래도 읽어 봐.",
+            "en": "Read it anyway."
           },
           "requires": [
             "!dead_marok"
@@ -89,8 +89,8 @@
         },
         {
           "text": {
-            "ko": "읽어 봐요.",
-            "en": "Read it."
+            "ko": "그래도 읽어 봐.",
+            "en": "Read it anyway."
           },
           "requires": [
             "dead_marok"
@@ -108,15 +108,15 @@
       "options": [
         {
           "text": {
-            "ko": "명령을 지켜도 괜찮아요.",
-            "en": "You can keep the order."
+            "ko": "명령이잖아. 지켜도 돼.",
+            "en": "It's an order. You can keep it."
           },
           "goto": "oath"
         },
         {
           "text": {
-            "ko": "편지를 태워.",
-            "en": "Burn the letter."
+            "ko": "태워 버려.",
+            "en": "Burn it."
           },
           "goto": "cast"
         }
@@ -125,21 +125,21 @@
     {
       "id": "letter_left",
       "text": {
-        "ko": "(사이라의 목소리가 갈라진다.) 단장님이 쓰러지기 전에 써 두신 거래. 부관들이 품에서 찾았대. 「사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — 쏘아라. 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크」 …단장님을 죽인 사람 옆에서 이걸 읽고 있네, 내가.",
-        "en": "(Sayra's voice cracks.) He wrote it before he fell. The lieutenants found it on him. \"Sayra. At the top, if anyone reaches for the sun — whoever it is — shoot. The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok\" ...And here I am, reading it beside the one who killed him."
+        "ko": "「쓰러지기 전에 써 두신 거래. '사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든 — 쏘아라. 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크'」 목소리가 갈라진다. 「시발. …단장님 죽인 사람 옆에서 이걸 읽고 있네, 내가.」",
+        "en": "\"He wrote it before he fell. 'Sayra. At the top, if anyone reaches for the sun — whoever it is — shoot. The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok'\" Her voice cracks. \"Fuck. ...And I'm reading it next to the one who killed him.\""
       },
       "options": [
         {
           "text": {
-            "ko": "명령을 지켜도 괜찮아요.",
-            "en": "You can keep the order."
+            "ko": "명령이잖아. 지켜도 돼.",
+            "en": "It's an order. You can keep it."
           },
           "goto": "oath"
         },
         {
           "text": {
-            "ko": "편지를 태워.",
-            "en": "Burn the letter."
+            "ko": "태워 버려.",
+            "en": "Burn it."
           },
           "goto": "cast"
         }
@@ -148,8 +148,8 @@
     {
       "id": "oath",
       "text": {
-        "ko": "…그래. 누군가는 그 활을 들어야 해. 그게 나라서 다행이야. 네가 손을 뻗지 않으면 쏠 일도 없겠지. 그러니까 — 뻗지 마.",
-        "en": "...All right. Someone has to hold that bow. I'm glad it's me. If you don't reach out, I won't have to shoot. So — don't reach."
+        "ko": "「…그래. 누군가는 그 활을 들어야 하니까. 나라서 다행이야. 네가 안 뻗으면 쏠 일도 없어. 그러니까…」 당신의 손을 본다. 「뻗지 마.」",
+        "en": "\"...All right. Someone has to hold that bow. Glad it's me. If you don't reach, I don't shoot. So...\" She looks at your hand. \"Don't reach.\""
       },
       "effects": [
         {
@@ -162,8 +162,8 @@
     {
       "id": "cast",
       "text": {
-        "ko": "(편지가 탄다. 사이라가 재 망토를 벗어 불에 던진다. 재가 재 위로 떨어진다.) 열다섯 해 동안 나는 쏘는 사람이었어. 내일은 그냥 옆에 서 있는 사람 할래.",
-        "en": "(The letter burns. Sayra takes off her ash-dyed cloak and throws it on the fire. Ash falls on ash.) For fifteen years I've been the one who shoots. Tomorrow I'll just be the one standing next to you."
+        "ko": "편지가 탄다. 사이라가 재로 물들인 망토를 벗어 불에 던진다. 「열다섯 해 동안 쏘는 사람이었어. 내일은 그냥… 옆에 서 있는 사람 할래.」",
+        "en": "The letter burns. Sayra takes off her ash-dyed cloak and throws it on the fire. \"Fifteen years I've been the one who shoots. Tomorrow I'll just... be the one standing next to you.\""
       },
       "effects": [
         {
@@ -176,13 +176,13 @@
     {
       "id": "after_oath",
       "text": {
-        "ko": "활은 챙겼어. 쏠 일이 없으면 제일 좋고.",
-        "en": "I've packed the bow. Best if I never draw it."
+        "ko": "「활은 챙겼어. 쏠 일 없으면… 제일 좋고.」",
+        "en": "\"Bow's packed. If I don't need it... best of all.\""
       },
       "options": [
         {
           "text": {
-            "ko": "쉬어요.",
+            "ko": "쉬어.",
             "en": "Get some rest."
           },
           "goto": "bye"
@@ -192,19 +192,19 @@
     {
       "id": "after_cast",
       "text": {
-        "ko": "어깨가 가벼워. 이상할 만큼.",
-        "en": "My shoulders feel light. Strangely light."
+        "ko": "「어깨가 가벼워. 이상하게.」",
+        "en": "\"My shoulders are light. It's odd.\""
       },
       "options": [
         {
           "text": {
-            "ko": "쉬어요.",
+            "ko": "쉬어.",
             "en": "Get some rest."
           },
           "goto": "bye"
         }
       ]
     },
-    {"id": "bye", "text": {"ko": "(사이라가 고개를 끄덕인다.)", "en": "(Sayra nods.)"}, "end": true, "pose": "nod"}
+    {"id": "bye", "text": {"ko": "「…응. 너도.」", "en": "\"...Yeah. You too.\""}, "end": true, "pose": "nod"}
   ]
 }

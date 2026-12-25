@@ -459,8 +459,8 @@
        },
        "fail": {
         "text": {
-         "ko": "마지막 장. 큰 해넘이제 전날 방이 모두 찼다. 손님마다 적어 낸 이름 옆에 '내일 부를 이름' 칸이 있다. 어머니, 남편, 막내, 이름 모를 병사. 마지막 줄은 주인의 글씨다. 「올해는 나도 하나 적는다.」 그 뒤는 비어 있다.",
-         "en": "The last page. Every room taken on the eve of the Great Sunset rite. Beside each guest's name is a column: 'Name to call tomorrow.' Mother. Husband. My youngest. A soldier whose name I never knew. The last line is the innkeeper's hand: \"This year I have one of my own.\" The rest is blank."
+         "ko": "마지막 장은 방이 모두 찬 날이다. 이름 옆에 칸이 하나 더 있는데, 잉크가 앞장에 배어 줄이 뒤엉켰다.",
+         "en": "The last page is a night when every room was taken. There's an extra column beside the names, but the ink has bled through and the lines run together."
         }
        }
       }
@@ -565,8 +565,8 @@
        },
        "fail": {
         "text": {
-         "ko": "창으로 도시 한가운데 해시계탑이 보인다. 바늘 끝이 해를 가리킨다. 탑 그림자가 집집을 넘어 동쪽 끝까지 뻗어 있다. 15년째 같은 지붕 위에.",
-         "en": "Through the window, the Gnomon stands at the heart of the city, its needle pointing at the sun. Its shadow runs over the rooftops all the way east. For fifteen years, over the same rooftops."
+         "ko": "지붕 너머로 탑이 솟아 있다. 눈이 부셔 끝까지 올려다볼 수 없다. 동쪽 집들만 유난히 어둡다.",
+         "en": "A tower rises beyond the roofs, too bright to follow to the top. The houses to the east are darker than the rest."
         }
        }
       }
@@ -633,7 +633,7 @@
          "en": "\"Three lamps after sunset. One before dawn.\" The same hand, year after year. Only the last line differs: \"Court mage Teven went up. Has not come down. The hour for lighting the lamps has not come.\""
         }
        },
-       "fail": {"text": {"ko": "망루 일지. 해마다 같은 글씨로 등불 켠 시각만 적혀 있다.", "en": "A watch log. Year after year, the same hand, noting only when the lamps were lit."}}
+       "fail": {"text": {"ko": "해마다 같은 글씨로 등불 켠 시각만 적혀 있다. 맨 끝 장이 앞장에 들러붙어 넘어가지 않는다.", "en": "The hours of lamp-lighting, year after year, in the same hand. The last leaf has stuck to the one before it and won't turn."}}
       }
      ]
     },
@@ -920,8 +920,8 @@
        },
        "fail": {
         "text": {
-         "ko": "왕이 140년 동안 큰 해넘이제에 읽은 이름들. 마지막 장은 비어 있고, 여백에 왕의 글씨가 있다. 「올해는 아무도 쓰지 않는다. 이 책은 여기서 끝난다.」",
-         "en": "The names the King read at the Great Sunset rite for a hundred and forty years. The last page is blank. In the margin, the King's hand: \"No one is written this year. This book ends here.\""
+         "ko": "왕이 해마다 읽던 이름들이다. 마지막 장은 거의 비었고 여백의 글씨는 번졌다. 왜 거기서 끝났는지는 쓴 사람에게 들어야겠다.",
+         "en": "The names the King read out each year. The last page is nearly bare, and the note in its margin has run. Why it stops there, only the one who wrote it could say."
         }
        }
       },
@@ -1021,8 +1021,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「책은 왕께서 직접 가져다 두고 가셨다. 울지 않으셨다. 이제 울지 않으실 거라고, 웃으며 말씀하셨다. 나는 그게 더 무서웠다.」",
-         "en": "\"The King brought the book back himself. He did not weep. He told me, smiling, that he would not weep again. That frightened me more.\""
+         "ko": "사서가 눌러쓴 쪽지다. 「책은 왕께서 직접」까지 읽힌다. 그 뒤는 글자가 겹쳐 있다. 손이 떨린 것 같다.",
+         "en": "A note in the librarian's hand, pressed hard into the paper. \"The King himself\" is legible. After that the letters run over each other, as if the hand shook."
         }
        }
       }
@@ -1107,7 +1107,7 @@
         },
         "unlock": ["sewer_way_found"]
        },
-       "fail": {"text": {"ko": "벽 한 면이 도시 물길 도면이다. 선이 너무 많다. 어느 길이 어디로 가는지 알아보기 어렵다.", "en": "One whole wall is a plan of the city's waterways. Too many lines. Hard to tell which leads where."}}
+       "fail": {"text": {"ko": "벽 한 면이 도시 물길이다. 손가락으로 따라가다 번번이 놓친다. 내려가서 물 가는 쪽을 보는 편이 빠르겠다.", "en": "One whole wall is the city's waterways. You follow a line with a finger and lose it, again and again. It might be quicker to go down and see which way the water runs."}}
       }
      ]
     }
@@ -1192,7 +1192,7 @@
       "dc": 12,
       "name": {"ko": "벽의 발톱 자국", "en": "Claw Marks on the Wall"},
       "success": {"text": {"ko": "벽에 낮게 그은 발톱 자국. 고블린 길 표시다. 화살 하나와 버섯 하나. 「이쪽, 먹지 마.」", "en": "Low claw marks on the wall. Goblin way-signs. One arrow, one mushroom. \"This way. Don't eat.\""}},
-      "fail": {"text": {"ko": "벽에 낮게 그은 발톱 자국. 고블린 길 표시다. 화살 하나와 버섯 하나. 「이쪽, 먹지 마.」", "en": "Low claw marks on the wall. Goblin way-signs. One arrow, one mushroom. \"This way. Don't eat.\""}}
+      "fail": {"text": {"ko": "벽 낮은 데에 긁힌 자국이 있다. 쥐가 냈다기엔 줄이 곧다. 사람이 손댈 높이도 아니다.", "en": "Scratches, low on the wall. Too straight for rats. Too low for a person."}}
      }
     ],
     "spawns": [
@@ -1255,7 +1255,7 @@
         "en": "Whoever made the paper sun ate and slept here. Sketches are pinned to the wall. In the first the sun is smiling with its eyes open. In the last they are shut. A note in the corner reads: \"Says a sleepy sun is prettier. The Queen does.\""
        }
       },
-      "fail": {"text": {"ko": "종이 해를 만든 이의 잠자리다. 벽에 밑그림이 붙어 있다.", "en": "The bed of whoever made the paper sun. Sketches are pinned to the wall."}}
+      "fail": {"text": {"ko": "수레 속에 누가 먹고 자던 자리가 있다. 벽에 해 그림이 여러 장이다. 다 비슷한데 어딘가 조금씩 다르다.", "en": "Someone ate and slept inside the float. There are drawings of the sun all over the wall, nearly alike, and none of them quite the same."}}
      }
     ]
    }
@@ -1402,7 +1402,7 @@
          "en": "The whole festival lies stopped beneath you. From up here you can see that everyone is looking the same way. Not at the Gnomon. At the gilded float at the end of the street, where a paper sun looks back at them with its eyes shut."
         }
        },
-       "fail": {"text": {"ko": "발밑에 축제가 통째로 멈춰 있다.", "en": "The whole festival lies stopped beneath you."}}
+       "fail": {"text": {"ko": "거리가 끝까지 내려다보인다. 도시가 통째로 숨을 참은 것 같다. 그런데 고개들이 묘하게 가지런하다.", "en": "You can see to the end of the street. It's as if the whole city were holding its breath. The tilt of the heads is strangely even."}}
       }
      ]
     }
@@ -1680,19 +1680,19 @@
  ],
  "examines": [
   {"id": "flower_girl_ex", "cell": [30, 104], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "꽃 파는 소녀", "en": "The Flower Girl"}, "success": {"text": {"ko": "열일곱쯤 된 소녀. 바구니에 흰 꽃이 가득하다. 올루네의 꽃이다. 장례 축제에선 죽은 이의 이름을 부르며 이 꽃을 던진다.", "en": "A girl of about seventeen, her basket full of white flowers. Olune's flowers. At the funeral feast you throw them while calling the names of the dead."}}, "fail": {"text": {"ko": "바구니에 흰 꽃이 가득한 소녀. 꽃 한 송이가 손끝에서 떠나지 못했다.", "en": "A girl with a basket of white flowers. One of them has not quite left her fingers."}}},
-  {"id": "drunk_ex", "cell": [35, 88], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "잔을 든 남자", "en": "The Man with the Cup"}, "success": {"text": {"ko": "잔을 들어 올렸다. 술이 넘치다 멈췄다. 입은 누군가의 이름을 외치는 모양이다. 웃는 얼굴인데 눈가가 젖어 있다.", "en": "His cup is raised, the wine stopped mid-spill. His mouth is shaped around someone's name. He is laughing, and his eyes are wet."}}, "fail": {"text": {"ko": "잔을 들어 올린 채 굳은 남자. 술이 넘치다 멈췄다.", "en": "A man frozen with his cup raised, the wine stopped mid-spill."}}},
-  {"id": "father_ex", "cell": [36, 75], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "아이를 데려온 아버지", "en": "The Father and Child"}, "success": {"text": {"ko": "아이가 동쪽을 가리킨다. 손끝을 따라가면 해시계탑 아래 발코니다. 왕이 이름을 읽던 자리. 아버지는 아이가 아니라 그 발코니를 보고 있다.", "en": "The child points east. Follow the finger and you find the balcony below the Gnomon, where the King read the names. The father is watching the balcony, not the child."}}, "fail": {"text": {"ko": "아이가 동쪽의 해시계탑을 가리키고 있다.", "en": "The child is pointing east, at the Gnomon."}}},
+  {"id": "drunk_ex", "cell": [35, 88], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "잔을 든 남자", "en": "The Man with the Cup"}, "success": {"text": {"ko": "잔을 들어 올렸다. 술이 넘치다 멈췄다. 입은 누군가의 이름을 외치는 모양이다. 웃는 얼굴인데 눈가가 젖어 있다.", "en": "His cup is raised, the wine stopped mid-spill. His mouth is shaped around someone's name. He is laughing, and his eyes are wet."}}, "fail": {"text": {"ko": "잔을 높이 든 남자다. 건배하는 것 같은데 마주 잔을 든 사람이 없다.", "en": "A man with his cup held high. It looks like a toast, but nobody is raising a cup back."}}},
+  {"id": "father_ex", "cell": [36, 75], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "아이를 데려온 아버지", "en": "The Father and Child"}, "success": {"text": {"ko": "아이가 동쪽을 가리킨다. 손끝을 따라가면 해시계탑 아래 발코니다. 왕이 이름을 읽던 자리. 아버지는 아이가 아니라 그 발코니를 보고 있다.", "en": "The child points east. Follow the finger and you find the balcony below the Gnomon, where the King read the names. The father is watching the balcony, not the child."}}, "fail": {"text": {"ko": "아이가 탑 쪽을 가리킨다. 아버지는 고개를 끄덕이려던 참인데, 눈은 딴 데 가 있다.", "en": "The child points toward the tower. The father was about to nod, but his eyes are somewhere else."}}},
   {"id": "old_woman_ex", "cell": [31, 87], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "늙은 여인", "en": "The Old Woman"}, "success": {"text": {"ko": "손에 쪽지를 쥐고 있다. 「올해는 내 이름도 읽히겠지. 그 양반 목소리로 듣고 싶었는데.」", "en": "A note in her hand: \"This year my name will be read too. I'd have liked to hear it in his voice.\""}}, "fail": {"text": {"ko": "손에 쪽지를 꼭 쥔 늙은 여인. 글씨가 손가락에 가려 있다.", "en": "An old woman clutching a note, the writing hidden by her fingers."}}},
-  {"id": "orso_mother_ex", "cell": [35, 70], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "흰 꽃을 든 하프오크 여인", "en": "The Half-Orc Woman with a White Flower"}, "requires": ["!orso_in_party"], "success": {"text": {"ko": "늙은 하프오크 여인이 흰 꽃을 던지려 한다. 다른 손에 쪽지가 있다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」", "en": "An old half-orc woman about to throw a white flower. In her other hand, a note: \"Orso. When the names are read this year, I'll come by the tavern.\""}}, "fail": {"text": {"ko": "늙은 하프오크 여인이 흰 꽃을 던지려 한다. 다른 손에 쪽지가 있다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」", "en": "An old half-orc woman about to throw a white flower. In her other hand, a note: \"Orso. When the names are read this year, I'll come by the tavern.\""}}},
-  {"id": "shut_gate", "cell": [30, 130], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "닫힌 성문", "en": "The Closed Gate"}, "success": {"text": {"ko": "등 뒤에서 성문이 닫혔다. 바깥 들판의 바람 소리가 끊겼다. 문틈의 빛은 움직이지 않는다.", "en": "The gate has closed behind you. The wind of the fields is gone. The light in the gap does not move."}}, "fail": {"text": {"ko": "등 뒤에서 성문이 닫혔다. 바깥 들판의 바람 소리가 끊겼다. 문틈의 빛은 움직이지 않는다.", "en": "The gate has closed behind you. The wind of the fields is gone. The light in the gap does not move."}}},
-  {"id": "feast_board", "cell": [34, 113], "ability": "int", "skill": "history", "dc": 8, "name": {"ko": "축제 알림판", "en": "The Feast Notices"}, "success": {"text": {"ko": "「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새 글씨다. 「올해는 종이 울리지 않을 수 있음.」", "en": "\"The Great Sunset. The names begin at the seventh evening bell. One flower to each. The Crown pays for the wine. Do not mock those who weep.\" The bottom line is in a fresher hand: \"This year the bell may not ring.\""}}, "fail": {"text": {"ko": "「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새 글씨다. 「올해는 종이 울리지 않을 수 있음.」", "en": "\"The Great Sunset. The names begin at the seventh evening bell. One flower to each. The Crown pays for the wine. Do not mock those who weep.\" The bottom line is in a fresher hand: \"This year the bell may not ring.\""}}},
-  {"id": "fountain_ex", "cell": [77, 67], "ability": "wis", "skill": "perception", "dc": 8, "name": {"ko": "멈춘 분수", "en": "The Stopped Fountain"}, "success": {"text": {"ko": "물줄기가 공중에 멈춰 있다. 물방울 하나하나에 해가 들어 있다. 바닥에는 던져 넣은 동전 대신 접은 종이가 가득하다. 모두 이름이다.", "en": "The jets hang in the air, a small sun in every drop. The basin is full, not of coins but of folded papers. Every one is a name."}}, "fail": {"text": {"ko": "물줄기가 공중에 멈춰 있다. 물방울 하나하나에 해가 들어 있다. 바닥에는 던져 넣은 동전 대신 접은 종이가 가득하다. 모두 이름이다.", "en": "The jets hang in the air, a small sun in every drop. The basin is full, not of coins but of folded papers. Every one is a name."}}},
+  {"id": "orso_mother_ex", "cell": [35, 70], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "흰 꽃을 든 하프오크 여인", "en": "The Half-Orc Woman with a White Flower"}, "requires": ["!orso_in_party"], "success": {"text": {"ko": "늙은 하프오크 여인이 흰 꽃을 던지려 한다. 다른 손에 쪽지가 있다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」", "en": "An old half-orc woman about to throw a white flower. In her other hand, a note: \"Orso. When the names are read this year, I'll come by the tavern.\""}}, "fail": {"text": {"ko": "늙은 하프오크 여인이 흰 꽃을 들었다. 다른 손은 소매에 반쯤 가렸고, 거기서 종이 귀퉁이가 조금 나와 있다.", "en": "An old half-orc woman with a white flower. Her sleeve half hides the other hand, and the corner of a paper is showing."}}},
+  {"id": "shut_gate", "cell": [30, 130], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "닫힌 성문", "en": "The Closed Gate"}, "success": {"text": {"ko": "등 뒤에서 성문이 닫혔다. 바깥 들판의 바람 소리가 끊겼다. 문틈의 빛은 움직이지 않는다.", "en": "The gate has closed behind you. The wind of the fields is gone. The light in the gap does not move."}}, "fail": {"text": {"ko": "성문이 닫혀 있다. 들어올 때는 열려 있었다. 문 닫히는 소리를 들은 사람이 없다.", "en": "The gate is shut. It was open when you came in. Nobody heard it close."}}},
+  {"id": "feast_board", "cell": [34, 113], "ability": "int", "skill": "history", "dc": 8, "name": {"ko": "축제 알림판", "en": "The Feast Notices"}, "success": {"text": {"ko": "「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새 글씨다. 「올해는 종이 울리지 않을 수 있음.」", "en": "\"The Great Sunset. The names begin at the seventh evening bell. One flower to each. The Crown pays for the wine. Do not mock those who weep.\" The bottom line is in a fresher hand: \"This year the bell may not ring.\""}}, "fail": {"text": {"ko": "축제 알림판이다. 술과 꽃 이야기가 먼저 눈에 든다. 맨 아래 줄은 잉크 빛이 다른데, 붙은 꽃잎이 글자를 가렸다.", "en": "Notices for the feast. Wine and flowers come first. The bottom line is in a different ink, and a petal has stuck across it."}}},
+  {"id": "fountain_ex", "cell": [77, 67], "ability": "wis", "skill": "perception", "dc": 8, "name": {"ko": "멈춘 분수", "en": "The Stopped Fountain"}, "success": {"text": {"ko": "물줄기가 공중에 멈춰 있다. 물방울 하나하나에 해가 들어 있다. 바닥에는 던져 넣은 동전 대신 접은 종이가 가득하다. 모두 이름이다.", "en": "The jets hang in the air, a small sun in every drop. The basin is full, not of coins but of folded papers. Every one is a name."}}, "fail": {"text": {"ko": "분수가 선 채로 멎었다. 물방울마다 눈이 부시다. 바닥에 동전치고는 허연 것이 가득하다.", "en": "The fountain has stopped where it stood, every drop too bright to look at. The basin is full of something, and it's too pale to be coins."}}},
   {"id": "balcony_ex", "cell": [76, 49], "ability": "int", "skill": "history", "dc": 10, "name": {"ko": "이름의 발코니", "en": "The Balcony of Names"}, "success": {"text": {"ko": "왕이 140년 동안 이름을 읽던 자리. 난간 가운데가 손 모양으로 닳아 있다. 오른손 자리가 더 깊다. 왼손에는 늘 책을 들었다.", "en": "Where the King read the names for a hundred and forty years. The middle of the rail is worn to the shape of hands. The right is deeper. The left always held the book."}}, "fail": {"text": {"ko": "왕이 이름을 읽던 발코니. 난간 가운데가 닳아 있다.", "en": "The balcony where the King read the names. The middle of the rail is worn smooth."}}},
   {"id": "sun_dial_ex", "cell": [126, 67], "ability": "int", "skill": "arcana", "dc": 12, "name": {"ko": "해시계탑 그림자", "en": "The Shadow of the Gnomon"}, "success": {"text": {"ko": "바닥의 눈금은 열두 개. 탑 그림자는 마지막 눈금의 바로 앞에서 멈춰 있다. 돌바닥이 그 자리만 검게 식었다. 15년 동안 한 번도 해를 못 본 돌이다.", "en": "Twelve marks are set in the paving. The tower's shadow stops just short of the last. The stone there is black and cold: it has not seen the sun in fifteen years."}}, "fail": {"text": {"ko": "바닥에 시각 눈금이 있다. 그림자가 마지막 눈금 바로 앞에서 멈춰 있다.", "en": "Hour-marks set in the paving. The shadow stops just short of the last."}}},
-  {"id": "queen_stone", "cell": [125, 122], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "왕비의 뜰", "en": "The Queen's Garden"}, "success": {"text": {"ko": "흰 꽃밭 한가운데 낮은 비석. 「리세아」. 아래에 해마다 하나씩 그은 금이 있다. 세어 보면 백서른아홉 개. 마지막 금 옆에 긋다 만 자국이 있다.", "en": "A low stone amid white flowers: \"Lisea.\" Beneath it, one notch for each year. A hundred and thirty-nine of them. Beside the last, one begun and never finished."}}, "fail": {"text": {"ko": "흰 꽃밭 한가운데 낮은 비석. 「리세아」라는 이름뿐이다.", "en": "A low stone amid white flowers. It bears only a name: \"Lisea.\""}}},
-  {"id": "tower_shut", "cell": [16, 50], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "무너진 망루", "en": "The Fallen Watchtower"}, "requires": ["seventh_anchor_cut"], "success": {"text": {"ko": "망루 꼭대기에 빛이 없다. 첫째 닻이 이미 무너졌다. 안쪽 계단이 내려앉아 문이 돌에 막혔다.", "en": "No light at the top of the tower. The first anchor has already failed. The stair within has fallen, and stone blocks the door."}}, "fail": {"text": {"ko": "망루 꼭대기에 빛이 없다. 첫째 닻이 이미 무너졌다. 안쪽 계단이 내려앉아 문이 돌에 막혔다.", "en": "No light at the top of the tower. The first anchor has already failed. The stair within has fallen, and stone blocks the door."}}},
+  {"id": "queen_stone", "cell": [125, 122], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "왕비의 뜰", "en": "The Queen's Garden"}, "success": {"text": {"ko": "흰 꽃밭 한가운데 낮은 비석. 「리세아」. 아래에 해마다 하나씩 그은 금이 있다. 세어 보면 백서른아홉 개. 마지막 금 옆에 긋다 만 자국이 있다.", "en": "A low stone amid white flowers: \"Lisea.\" Beneath it, one notch for each year. A hundred and thirty-nine of them. Beside the last, one begun and never finished."}}, "fail": {"text": {"ko": "흰 꽃밭 한가운데 낮은 비석이다. 「리세아」. 이름 아래로 잔금이 줄지어 있다. 장식은 아닌 것 같다.", "en": "A low stone amid white flowers. \"Lisea.\" Fine scratches run in rows beneath the name. They don't look like ornament."}}},
+  {"id": "tower_shut", "cell": [16, 50], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "무너진 망루", "en": "The Fallen Watchtower"}, "requires": ["seventh_anchor_cut"], "success": {"text": {"ko": "망루 꼭대기에 빛이 없다. 첫째 닻이 이미 무너졌다. 안쪽 계단이 내려앉아 문이 돌에 막혔다.", "en": "No light at the top of the tower. The first anchor has already failed. The stair within has fallen, and stone blocks the door."}}, "fail": {"text": {"ko": "망루 문이 열리지 않는다. 밀면 안에서 돌 구르는 소리가 난다. 올려다본 꼭대기가 전보다 어둡다.", "en": "The tower door won't open. Push, and something stony shifts inside. The top looks darker than it did."}}},
   {"id": "great_lamp_ex", "cell": [136, 63], "ability": "wis", "skill": "insight", "dc": 12, "name": {"ko": "가장 큰 등", "en": "The Greatest Lamp"}, "success": {"text": {"ko": "받침에 숫자가 새겨져 있다. 「서른일곱」. 광장의 다른 등에도 번호가 있다. 서른에서 서른여섯. 심지는 새것인데 한 번도 불이 붙은 적이 없다. 이 등만 켜져 있고, 나머지는 켤 사람을 기다린다.", "en": "A number is cut into the base: \"Thirty-seven.\" The other lamps in the plaza are numbered too, thirty to thirty-six. Their wicks are new and have never been lit. Only this one burns. The rest are waiting for someone to light them."}}, "fail": {"text": {"ko": "받침에 「서른일곱」이라 새겨진 등. 광장의 다른 등은 모두 꺼져 있다.", "en": "A lamp with \"Thirty-seven\" cut into its base. Every other lamp in the plaza is dark."}}},
-  {"id": "gaol_well_look", "cell": [11, 51], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "탑 마당의 마른 우물", "en": "The Dry Well in the Tower Yard"}, "success": {"text": {"ko": "두레박이 없다. 대신 새 밧줄이 매여 있다. 매듭은 안쪽에서 지은 것이다. 귀를 대면 멀리서 두드리는 소리가 난다. 세 번, 쉬고, 세 번. 물소리는 아니다.", "en": "There is no bucket, but the rope is new, and the knot was tied from the inside. Put an ear to it and you hear knocking, far down. Three knocks, a pause, three more. That isn't water."}, "unlock": ["lg_knock"]}, "fail": {"text": {"ko": "귀를 대면 멀리서 두드리는 소리가 난다. 세 번, 쉬고, 세 번.", "en": "Put an ear to it and you hear knocking, far down. Three knocks, a pause, three more."}}}
+  {"id": "gaol_well_look", "cell": [11, 51], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "탑 마당의 마른 우물", "en": "The Dry Well in the Tower Yard"}, "success": {"text": {"ko": "두레박이 없다. 대신 새 밧줄이 매여 있다. 매듭은 안쪽에서 지은 것이다. 귀를 대면 멀리서 두드리는 소리가 난다. 세 번, 쉬고, 세 번. 물소리는 아니다.", "en": "There is no bucket, but the rope is new, and the knot was tied from the inside. Put an ear to it and you hear knocking, far down. Three knocks, a pause, three more. That isn't water."}, "unlock": ["lg_knock"]}, "fail": {"text": {"ko": "마른 우물이다. 두레박도 없이 밧줄만 있다. 귀를 기울이자 뭔가 들리다 만다. 바람은 아닌 것 같다.", "en": "A dry well, with a rope and no bucket. Lean in and there's a sound, or there was. It didn't seem like wind."}}}
  ],
  "light_sources": [
   {"id": "fest_torch_a", "cell": [30, 66], "bright": 4, "dim": 3, "off": true},

@@ -20,14 +20,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(오르소가 불 곁에 앉아 있다.)",
-        "en": "(Orso sits by the fire.)"
+        "ko": "오르소가 반음 낮은 줄만 되풀이해 퉁긴다.",
+        "en": "Orso keeps plucking the flat string, only that one, over and over."
       },
       "options": [
         {
           "text": {
-            "ko": "엄마 앞에서 무슨 노래 불렀어요?",
-            "en": "What did you sing for your mother?"
+            "ko": "엄마 앞에서 부른 거, 무슨 노래였어?",
+            "en": "What was it you sang for your mother?"
           },
           "requires": [
             "orso_sang_for_mother"
@@ -36,8 +36,8 @@
         },
         {
           "text": {
-            "ko": "그 반지.",
-            "en": "That ring."
+            "ko": "그 반지, 갖고 있어?",
+            "en": "That ring. Do you have it on you?"
           },
           "requires": [
             "orso_took_ring"
@@ -46,15 +46,15 @@
         },
         {
           "text": {
-            "ko": "끝나면 뭐 할 거요?",
-            "en": "What will you do when it's over?"
+            "ko": "끝나면 뭐 할 거야?",
+            "en": "What'll you do when it's over?"
           },
           "goto": "daily"
         },
         {
           "text": {
-            "ko": "쉬어요.",
-            "en": "Rest."
+            "ko": "쉬어.",
+            "en": "Get some rest."
           },
           "goto": "leave"
         }
@@ -63,8 +63,8 @@
     {
       "id": "sang",
       "text": {
-        "ko": "성가대 노래. 엄마가 부르라던 거. 15년 늦게 소원 들어줬네. 해가 지면 — 엄마가 깨면 — 술집 노래도 하나 해 줘야지. 그게 공평하잖아.",
-        "en": "The choir song. The one she always wanted. Granted her wish fifteen years late. When the sun sets — if she wakes — I'll sing her a tavern song too. That's only fair."
+        "ko": "「성가대 저녁 노래. 엄마가 부르라고, 부르라고 하던 거. 신청곡을 15년 늦게 받았네. 해 지고 엄마가 깨면 그다음은 술집 노래야. 한 곡씩 주고받아야 공평하지.」",
+        "en": "\"The choir's evening hymn. The one she was forever at me to sing. Took her request fifteen years late. When the sun's down and she wakes, the next one's a tavern song. A song each, that's only fair.\""
       },
       "options": [
         {
@@ -79,8 +79,8 @@
     {
       "id": "ring",
       "text": {
-        "ko": "주머니에 있어. 무거워. 반지 하나가 이렇게 무거운 줄 몰랐어. 수백 개를 팔았는데.",
-        "en": "It's in my pocket. Heavy. Never knew one ring could weigh this much. And I've sold hundreds."
+        "ko": "「주머니에.」 꺼내 보이지는 않는다. 「무거워. 수백 개를 팔았는데, 이렇게 무거운 건 없었어.」",
+        "en": "\"In my pocket.\" He doesn't take it out. \"It's heavy. I've sold hundreds. None of them weighed this much.\""
       },
       "options": [
         {
@@ -95,8 +95,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "술집. 반음 낮은 줄 그대로 두고. 손님이 고치라고 하면, 이건 원래 그런 거라고 할 거야.",
-        "en": "A tavern. With the flat string left as it is. If anyone tells me to fix it, I'll say it's meant to be that way."
+        "ko": "「술집 차릴 거야! 간판은 크게, 외상은 없이, 이 줄은 반음 낮은 그대로. 손님이 고치라고 하면 원래 그런 노래라고 우기고.」",
+        "en": "\"I'm opening a tavern! Big sign, no credit, and this string stays half a step flat. If a customer tells me to fix it, I'll swear that's how the song goes.\""
       },
       "options": [
         {
@@ -111,8 +111,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자.",
-        "en": "Night."
+        "ko": "「잘 자.」",
+        "en": "\"Night.\""
       },
       "end": true
     }

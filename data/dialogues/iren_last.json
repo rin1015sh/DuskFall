@@ -21,14 +21,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(이렌이 검을 뽑는다. 손끝이 비친다.) 미안해요. 정말로. 저는 죽는 게 무서워요. 당신은 안 무섭나요? 그럼 당신이 이상한 거예요.",
-        "en": "(Iren draws his sword. His fingertips are translucent.) I'm sorry. Truly. I'm afraid to die. Aren't you? Then you're the strange one."
+        "ko": "이렌이 검을 뽑는다. 자루를 쥔 손끝이 비친다. 「미안해요. 정말로요. 저는 죽는 게 무서워요. 당신은 안 무서우세요? 그럼… 당신이 이상한 거예요.」",
+        "en": "Iren draws his sword. The fingertips on the hilt are translucent. \"I'm sorry. Truly. I'm afraid to die. Aren't you? Then... you're the strange one.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 별을 보고 싶다 했잖아요. 밤이 와야 떠요.",
-            "en": "[Persuasion] You said you wanted to see the stars. Night has to come for them to rise."
+            "ko": "별을 보고 싶다고 했잖아요. 밤이 와야 떠요.",
+            "en": "You said you wanted to see the stars. Night has to come for them to rise."
           },
           "check": {
             "ability": "cha",
@@ -40,8 +40,8 @@
         },
         {
           "text": {
-            "ko": "[설득] (돌아선 이렌) 별을 보고 싶다 했잖아요.",
-            "en": "[Persuasion] (Iren who turned) You wanted to see the stars."
+            "ko": "흰 천을 벗은 날 이미 골랐잖아요. 깜빡이는 별, 같이 봐요.",
+            "en": "You already chose, the day you took off the white cloth. Let's go and see that blinking star."
           },
           "requires": [
             "iren_turned"
@@ -56,8 +56,8 @@
         },
         {
           "text": {
-            "ko": "[설득] (하스킨을 놓아준 이렌) 그 노인은 손녀 얼굴을 보고 죽었을 거예요. 당신도 골라요.",
-            "en": "[Persuasion] (He let Haskin go) That old man died looking at his granddaughter's face. You choose too."
+            "ko": "하스킨 씨는 손녀를 봤을 거예요. 당신이 보내 줘서. 당신도 봐야죠.",
+            "en": "Haskin will have seen his granddaughter, because you let him go. Now you should see what you want to see."
           },
           "requires": [
             "iren_let_one_go"
@@ -72,8 +72,8 @@
         },
         {
           "text": {
-            "ko": "(해를 잡겠다고 했다) 살고 싶어요?",
-            "en": "(You claimed the sun) Do you want to live?"
+            "ko": "해는 내가 잡아요. 말해 봐요. 살고 싶어요?",
+            "en": "I'm the one who'll hold the sun. Tell me. Do you want to live?"
           },
           "requires": [
             "act3_claimed_seat"
@@ -82,8 +82,8 @@
         },
         {
           "text": {
-            "ko": "(왕 편에 섰다) 왕의 곁에 서요.",
-            "en": "(You sided with the King) Stand by the King."
+            "ko": "우리도 왕의 편이에요. 왕의 곁에 서요.",
+            "en": "We're on the King's side too. Go and stand by him."
           },
           "requires": [
             "act3_sided_with_vesperon"
@@ -92,8 +92,8 @@
         },
         {
           "text": {
-            "ko": "검을 내려놓지 않으면 싸울 수밖에 없어요.",
-            "en": "Put down the sword or we fight."
+            "ko": "검 내려놔. 아니면 여기서 베겠어.",
+            "en": "Put the sword down, or I cut you down here."
           },
           "goto": "fight"
         }
@@ -102,8 +102,8 @@
     {
       "id": "end",
       "text": {
-        "ko": "(검끝이 내려간다.) …그러네요. 보고 싶어요. 우리 별. 깜빡이는 거. (검을 바닥에 놓는다. 숨이 멎는다. 오래. 그리고 다시 쉰다 — 이번엔 쉬는 게 아니라, 숨 쉬는 것을 고른다.)",
-        "en": "(The blade lowers.) ...You're right. I want to see it. Our star. The one that blinks. (He lays the sword on the floor. His breath stops. A long time. Then resumes — this time not resting, but choosing to breathe.)"
+        "ko": "검끝이 내려간다. 「…그러네요. 보고 싶어요. 우리 별. 깜빡이는 거.」 검이 바닥에 놓인다. 숨이 멎는다. 바람 소리만 난다. 그러다 이렌이 숨을 들이쉰다. 다 들리게, 크게.",
+        "en": "The blade lowers. \"...You're right. I want to see it. Our star. The one that blinks.\" He lays the sword on the floor. His breath stops. There's only the wind. Then Iren breathes in, deep and loud enough to hear."
       },
       "effects": [
         {
@@ -116,8 +116,8 @@
     {
       "id": "begged",
       "text": {
-        "ko": "(이렌이 무릎을 꿇는다.) 살려 주세요. 당신이 신이 되면… 저를 살려 주세요. 첫 번째로요. 저 한 번도 첫 번째였던 적이 없어요.",
-        "en": "(Iren kneels.) Let me live. When you're a god... let me live. First. I've never once been first."
+        "ko": "이렌이 무릎을 꿇는다. 「살려 주세요. 당신이 신이 되면… 저를 살려 주세요. 첫 번째로요. 저, 한 번도 첫 번째였던 적이 없어요.」 검은 아직 손에 있다.",
+        "en": "Iren kneels. \"Let me live. When you're a god... let me live. First. I've, I've never once been first.\" The sword is still in his hand."
       },
       "effects": [
         {
@@ -130,8 +130,8 @@
     {
       "id": "king",
       "text": {
-        "ko": "(이렌이 베스페론 곁에 선다. 검을 해 쪽으로 겨눈다 — 지키는 자세.) 첫 번째 기사. 좋은 말이네요.",
-        "en": "(Iren takes his place beside Vesperon. Holds his sword toward the sun — a guard's stance.) First knight. I like the sound of that."
+        "ko": "이렌이 베스페론 곁으로 걸어가 선다. 검끝이 해 쪽을 향한다. 지키는 자세다. 「첫 번째 기사. …좋은 말이네요.」",
+        "en": "Iren walks over and takes his place beside Vesperon. His sword points toward the sun, a guard's stance. \"First knight. ...I like the sound of that.\""
       },
       "effects": [
         {
@@ -144,8 +144,8 @@
     {
       "id": "fight",
       "text": {
-        "ko": "(그의 숨이 멎은 채, 검이 움직인다.)",
-        "en": "(His breath held, his blade moves.)"
+        "ko": "「밤이 오면, 저는 없어요. …미안해요. 아프지 않게 할게요.」 이렌의 숨이 멎는다. 검이 움직인다.",
+        "en": "\"When night comes, I won't be there. ...I'm sorry. I'll try not to let it hurt.\" Iren's breath stops. His blade moves."
       },
       "effects": [
         {

@@ -21,14 +21,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(리네가 우르사 뒤에서 얼굴만 내민다.) 저 아저씨 또 나무 깎아. 아빠 친구래. 아빠는 언제 와?",
-        "en": "(Rine peeks out from behind Ursa.) That mister's whittling again. He says he's my dad's friend. When's Dad coming?"
+        "ko": "리네가 우르사 뒤에서 얼굴만 내민다. 「저 아저씨 또 나무 깎아. 아빠 친구래. 아빠는 언제 와?」",
+        "en": "Rine peeks out from behind Ursa. \"That mister's whittling again. He says he's my dad's friend. When's Dad coming?\""
       },
       "options": [
         {
           "text": {
             "ko": "곧 올 거야. 아주 가까이 있어.",
-            "en": "Soon. He's very close."
+            "en": "Soon. He's really close."
           },
           "goto": "soon"
         },
@@ -44,14 +44,14 @@
     {
       "id": "greet_knows",
       "text": {
-        "ko": "(리네가 다리 셋인 나무 말을 불 옆에 세운다. 넘어진다. 다시 세운다.) 아빠가 다리 하나 더 깎아 준대. 아빠 손이 엄청 커졌어. 수염도 났어. 이상해.",
-        "en": "(Rine stands a three-legged wooden horse by the fire. It falls. She stands it up again.) Dad's making it another leg. Dad's hands got huge. And he's got a beard. It's weird."
+        "ko": "리네가 다리 셋인 나무 말을 불 옆에 세운다. 넘어진다. 다시 세운다. 「아빠가 다리 하나 더 깎아 준대. 아빠 손이 엄청 커졌어. 수염도 났어. 이상해.」",
+        "en": "Rine stands a three-legged wooden horse by the fire. It falls. She stands it up again. \"Dad's making it another leg. Dad's hands got huge. And he's got a beard. It's weird.\""
       },
       "options": [
         {
           "text": {
-            "ko": "아빠가 많이 기다렸어.",
-            "en": "Your dad waited a long time."
+            "ko": "아빠가 너 많이 기다렸어.",
+            "en": "Your dad waited for you a long time."
           },
           "goto": "waited"
         },
@@ -67,24 +67,24 @@
     {
       "id": "soon",
       "text": {
-        "ko": "…응. (토르방 쪽을 본다.) 저 아저씨도 그렇게 말했어. 그 말 할 때 울려고 했어.",
-        "en": "...Okay. (She looks toward Torvan.) That mister said so too. He almost cried when he said it."
+        "ko": "「…응.」 토르방 쪽을 본다. 「저 아저씨도 그렇게 말했어. 그 말 할 때 울려고 했어.」",
+        "en": "\"...Okay.\" She looks toward Torvan. \"That mister said so too. He almost cried when he said it.\""
       },
       "end": true
     },
     {
       "id": "waited",
       "text": {
-        "ko": "알아. 아빠가 나 볼 때마다 숨 참아. 나 이제 안 멈추는데.",
-        "en": "I know. Dad holds his breath whenever he looks at me. I don't stop anymore, though."
+        "ko": "「알아. 아빠가 나 볼 때마다 숨 참아. 나 이제 안 멈추는데.」",
+        "en": "\"I know. Dad holds his breath whenever he looks at me. I don't stop anymore, though.\""
       },
       "end": true
     },
     {
       "id": "food",
       "text": {
-        "ko": "스튜 먹었어. 두 그릇. 짠데 맛있어. 할머니가 더 준댔어.",
-        "en": "I had stew. Two bowls. It's salty but good. Granny said I can have more."
+        "ko": "「스튜 먹었어. 두 그릇. 짠데 맛있어. 할머니가 더 준댔어.」",
+        "en": "\"I had stew. Two bowls. It's salty but good. Granny said I can have more.\""
       },
       "end": true
     }

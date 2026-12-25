@@ -1457,7 +1457,7 @@
     },
     "unlock": ["shelter_ledger_taken"]
    },
-   "fail": {"text": {"ko": "장부·편지·기도문이 뒤섞여 있다. 무엇이 무엇인지 모르겠다.", "en": "Ledgers, letters and prayers all in a heap. You can't tell which is which."}}
+   "fail": {"text": {"ko": "기도문 사이에 편지가, 편지 사이에 숫자가 끼어 있다. 일부러 섞어 놓은 순서다. 섞은 사람만 풀 수 있게.", "en": "Letters are slipped between the prayers, and figures between the letters. Someone shuffled these on purpose, into an order only they could undo."}}
   },
   {
    "id": "sewer_grate_force",
@@ -1478,8 +1478,8 @@
    "name": {"ko": "첫 줄", "en": "The First Row"},
    "success": {
     "text": {
-     "ko": "빛이 몸을 지나간다. 사람들 너머로 벽이 비친다. 맨 끝 자리에 이름표 하나 — '이렌 콜'. 그 자리는 비어 있다.",
-     "en": "Light passes through them. You can see the wall behind the people. At the end of the row, a name tag — 'Iren Kol'. The place is empty."
+     "ko": "빛이 몸을 지나간다. 사람들 너머로 벽이 비친다. 맨 끝 자리에 이름표 하나 — 「이렌 콜」. 그 자리는 비어 있다.",
+     "en": "Light passes through them. You can see the wall behind the people. At the end of the row, a name tag — \"Iren Kol\". The place is empty."
     }
    },
    "fail": {"text": {"ko": "희미한 사람들. 오래 보면 눈이 아프다.", "en": "Faint people. Your eyes ache if you look too long."}}
@@ -1512,7 +1512,7 @@
     "text": {"ko": "니브 할매. 새끼들. 손목에 사슬 자국. 바르탄이 올해 헌납에 그들을 섞었다.", "en": "Gran Niv. The young ones. Chain marks on their wrists. Vartan mixed them into this year's tithe."},
     "unlock": ["found_greyears_frozen"]
    },
-   "fail": {"text": {"ko": "줄 끝에 키 작은 형체 열둘.", "en": "Twelve short figures at the end of the row."}}
+   "fail": {"text": {"ko": "줄 끝에 키 작은 형체가 모여 있다. 등불이 거기까지는 잘 닿지 않는다. 아이들인가 했는데 귀가 길다.", "en": "Short figures stand together at the end of the row, where the lamplight is weakest. Children, you'd think, if it weren't for the ears."}}
   },
   {
    "id": "evening_lamp_look",
@@ -1537,7 +1537,7 @@
    "dc": 10,
    "name": {"ko": "종 없는 종틀", "en": "A Bell Frame Without a Bell"},
    "success": {"text": {"ko": "올루네의 종을 떼어 낸 자리에 등불을 매달았다. 종지기의 철퇴 자국이 아직 들보에 남아 있다.", "en": "Where Olune's bell was taken down, a lamp now hangs. Dents from the bell-keeper's mace still mark the beam."}},
-   "fail": {"text": {"ko": "빈 종틀에 등불 하나.", "en": "A lamp in an empty bell frame."}}
+   "fail": {"text": {"ko": "종틀에 종 대신 등불이 걸렸다. 들보가 군데군데 패었다. 얌전히 바꿔 단 자리가 아니다.", "en": "A lamp hangs where a bell should be. The beam is gouged in places. Rough work, for a change of ornament."}}
   },
   {
    "id": "chapel_censer_look",
@@ -1546,7 +1546,7 @@
    "skill": "perception",
    "dc": 10,
    "name": {"ko": "매단 향로", "en": "Hanging Censers"},
-   "success": {"text": {"ko": "가는 줄에 무쇠 향로가 매달려 있다. 줄은 낡았다 — 끊으면 아래 사람이 다친다.", "en": "Iron censers hang on thin cords. The cords are old — cut one and whoever's below gets hurt."}}
+   "fail": {"text": {"ko": "무쇠 향로가 머리 위에서 조금씩 돈다. 바람도 없는데 돈다. 밑에 서 있으면 목덜미가 서늘하다.", "en": "Iron censers turn slowly overhead, though there's no draught to turn them. It isn't a comfortable place to stand."}}, "success": {"text": {"ko": "가는 줄에 무쇠 향로가 매달려 있다. 줄은 낡았다 — 끊으면 아래 사람이 다친다.", "en": "Iron censers hang on thin cords. The cords are old — cut one and whoever's below gets hurt."}}
   },
   {
    "id": "dorm_floor_look",
@@ -1555,7 +1555,7 @@
    "skill": "perception",
    "dc": 12,
    "name": {"ko": "삐걱이는 마루", "en": "Creaking Boards"},
-   "success": {"text": {"ko": "마루 밑이 비어 있다. 한 사람은 버티겠지만 둘이면 꺼진다.", "en": "Hollow beneath the boards. It'll hold one. Two, and it gives."}}
+   "fail": {"text": {"ko": "마루가 낮게 삐걱인다. 여럿이 쓰는 방인데, 닳은 자국은 한쪽 벽을 따라서만 나 있다.", "en": "The floor creaks, low down. Plenty of people use this room, but the boards are worn only along one wall."}}, "success": {"text": {"ko": "마루 밑이 비어 있다. 한 사람은 버티겠지만 둘이면 꺼진다.", "en": "Hollow beneath the boards. It'll hold one. Two, and it gives."}}
   },
   {
    "id": "sewer_mouth",
@@ -1564,7 +1564,7 @@
    "skill": "survival",
    "dc": 10,
    "name": {"ko": "하수로 어귀", "en": "Culvert Mouth"},
-   "success": {"text": {"ko": "언덕 밑으로 물길이 뚫려 있다. 안쪽에 녹슨 쇠창살 — 힘으로 들어 올릴 수 있을 것 같다(운동).", "en": "A channel cuts under the hill. A rusted grate further in — it might lift by force (Athletics)."}}
+   "fail": {"text": {"ko": "언덕 밑으로 물길이 들어간다. 안쪽은 불을 들이대도 어둡다. 쇠 녹 냄새가 물에 섞여 나온다.", "en": "A channel runs in under the hill. Hold a light to it and it's still dark further in. The water comes out smelling of rust."}}, "success": {"text": {"ko": "언덕 밑으로 물길이 뚫려 있다. 안쪽에 녹슨 쇠창살이 있다. 경첩이 삭아서 힘깨나 쓰면 들어 올릴 수 있을 것 같다.", "en": "A channel cuts under the hill. There's a rusted grate further in. The hinges are nearly eaten through; with enough muscle it might lift."}}
   },
   {
    "id": "garden_breach",
@@ -1573,7 +1573,7 @@
    "skill": "perception",
    "dc": 10,
    "name": {"ko": "담쟁이 덮인 담", "en": "Ivy-Covered Wall"},
-   "success": {
+   "fail": {"text": {"ko": "담쟁이가 담을 덮었다. 잎이 한 군데만 안쪽으로 꺼져 있다. 그 밑은 절벽이라 가까이 가기가 어렵다.", "en": "Ivy covers the wall. In one place the leaves sag inward. There's a cliff below it, and no easy way to get close."}}, "success": {
     "text": {
      "ko": "담쟁이 밑 담이 무너져 있다. 절벽에 박힌 쇠고리 — 기어오르면 정원으로 들어간다. 정원에는 정원지기 하나뿐이다.",
      "en": "Under the ivy the wall has collapsed. Iron rings are set in the cliff — climb, and you're in the garden. Only a gardener is there."
@@ -1587,7 +1587,7 @@
    "skill": "perception",
    "dc": 8,
    "name": {"ko": "굳은 꽃", "en": "Stilled Flowers"},
-   "success": {"text": {"ko": "꽃잎이 바람 방향으로 휜 채 멈춰 있다. 벌 한 마리가 꽃 위 손가락 한 마디 높이에 떠 있다.", "en": "The petals are bent with a wind that isn't blowing. A bee hangs a finger's width above a bloom."}}
+   "fail": {"text": {"ko": "꽃밭이 고요하다. 건드려도 꽃대가 흔들리지 않는다. 날갯짓 소리가 나야 할 것 같은 자리다.", "en": "The flowerbed is quiet. Touch a stem and it doesn't sway. There ought to be a hum of wings here."}}, "success": {"text": {"ko": "꽃잎이 바람 방향으로 휜 채 멈춰 있다. 벌 한 마리가 꽃 위 손가락 한 마디 높이에 떠 있다.", "en": "The petals are bent with a wind that isn't blowing. A bee hangs a finger's width above a bloom."}}
   },
   {
    "id": "pilgrim_cots",
@@ -1596,11 +1596,11 @@
    "skill": "medicine",
    "dc": 10,
    "name": {"ko": "순례자들의 짐", "en": "Pilgrims' Bundles"},
-   "success": {
-    "text": {"ko": "짐마다 같은 쪽지: '본원에서 쉬면 낫는다.' 그중 하나는 이미 식었다 — 차례를 기다리다.", "en": "The same note in every bundle: 'Rest at the mother house and be healed.' One of them has gone cold — waiting their turn."}
+   "fail": {"text": {"ko": "짐마다 쪽지가 꽂혔다. 글씨가 모두 같다. 누운 사람들 가운데 하나가 너무 조용하다.", "en": "There's a note in every bundle, all in the same writing. One of the people lying here is too quiet."}}, "success": {
+    "text": {"ko": "짐마다 같은 쪽지: 「본원에서 쉬면 낫는다.」 그중 하나는 이미 식었다 — 차례를 기다리다.", "en": "The same note in every bundle: \"Rest at the mother house and be healed.\" One of them has gone cold — waiting their turn."}
    }
   },
-  {"id": "orel_letters", "cell": [114, 62], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "원장의 책상", "en": "The Abbess's Desk"}, "success": {"text": {"ko": "편지 묶음은 이제 없다. 끈만 남았다.", "en": "The bundle of letters is gone. Only the string is left."}}, "fail": {"text": {"ko": "편지 묶음은 이제 없다. 끈만 남았다.", "en": "The bundle of letters is gone. Only the string is left."}}}
+  {"id": "orel_letters", "cell": [114, 62], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "원장의 책상", "en": "The Abbess's Desk"}, "success": {"text": {"ko": "편지 묶음은 이제 없다. 끈만 남았다.", "en": "The bundle of letters is gone. Only the string is left."}}, "fail": {"text": {"ko": "원장의 책상이다. 끈 한 오라기가 남아 있다. 뭔가를 묶었던 자국대로 꼬불꼬불하다.", "en": "The Abbess's desk. A bit of string has been left behind. It still holds the kinks of whatever it was tied around."}}}
  ],
  "discoveries": [
   {"zone": "pilgrim_field", "size": "small", "name": {"ko": "순례자 들", "en": "Pilgrims' Field"}},

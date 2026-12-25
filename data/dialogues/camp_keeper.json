@@ -13,14 +13,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "불 꺼지기 전에 와서 다행이군. 뭐가 필요하지?",
-        "en": "Glad you made it before the fire died. What do you need?"
+        "ko": "「불 꺼지기 전에 왔군. 앉게. 앉아서 말하게. 뭐가 필요한가?」",
+        "en": "\"You made it before the fire died. Sit. Sit down, then talk. What do you need?\""
       },
       "options": [
         {
           "text": {
-            "ko": "쓰러진 동료를 살려 줘. (한 명에 금화 200닢)",
-            "en": "Bring back our fallen. (200 gold each)"
+            "ko": "쓰러진 동료를 살려 주세요. (한 명에 금화 200닢)",
+            "en": "Please, bring back our fallen. (200 gold each)"
           },
           "cost_gold": 200,
           "goto": "revived",
@@ -32,8 +32,8 @@
         },
         {
           "text": {
-            "ko": "나를 처음부터 다시 다듬고 싶다. (금화 100닢)",
-            "en": "I want to start over as someone new. (100 gold)"
+            "ko": "처음부터 다시 배우고 싶어요. 전부 다. (금화 100닢)",
+            "en": "I want to learn it all again from the start. (100 gold)"
           },
           "cost_gold": 100,
           "goto": "respec",
@@ -45,8 +45,8 @@
         },
         {
           "text": {
-            "ko": "물건을 보고 싶다.",
-            "en": "Show me your wares."
+            "ko": "물건 좀 볼게요.",
+            "en": "Let me see what you've got."
           },
           "goto": "shop",
           "effects": [
@@ -58,7 +58,7 @@
         },
         {
           "text": {
-            "ko": "이제 가 보겠다.",
+            "ko": "이제 가 볼게요.",
             "en": "We'll be going."
           },
           "goto": "bye"
@@ -68,14 +68,14 @@
     {
       "id": "revived",
       "text": {
-        "ko": "…숨이 돌아왔다. 다음엔 조심하게.",
-        "en": "...Breath returns. Be careful next time."
+        "ko": "「숨 돌아왔네. 등 두드리지 말고 물부터 먹이게. …다음엔 업고 오지 말고 걸어서들 오고.」",
+        "en": "\"Breath's back. Don't thump him, give him water. ...And next time, walk in. Don't get carried.\""
       },
       "options": [
         {
           "text": {
-            "ko": "고맙다.",
-            "en": "Thanks."
+            "ko": "고마워요. 정말로요.",
+            "en": "Thank you. I mean it."
           },
           "goto": "greet"
         }
@@ -84,24 +84,24 @@
     {
       "id": "respec",
       "text": {
-        "ko": "눈을 감게. 불빛 속에서 다시 그려 보지.",
-        "en": "Close your eyes. Let the firelight draw you anew."
+        "ko": "「눈 감게. 불 쪽으로 더 붙어. 손에 밴 것부터 하나씩 풀어 보지.」",
+        "en": "\"Eyes shut. Closer to the fire. We'll unpick what your hands have learned, one thing at a time.\""
       },
       "end": true
     },
     {
       "id": "shop",
       "text": {
-        "ko": "골라 보게.",
-        "en": "Take a look."
+        "ko": "「골라 보게. 만졌으면 제자리에 놓고.」",
+        "en": "\"Have a look. If you pick it up, put it back where it was.\""
       },
       "end": true
     },
     {
       "id": "bye",
       "text": {
-        "ko": "불은 켜 두지.",
-        "en": "I'll keep the fire going."
+        "ko": "「밥은 먹고 가나? …됐네, 가게. 불은 켜 두지.」",
+        "en": "\"Have you eaten? ...Never mind, go. I'll keep the fire lit.\""
       },
       "end": true
     }

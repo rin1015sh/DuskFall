@@ -21,21 +21,21 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(마지막 계단. 위에서 해의 열기가 내려온다. 아래에서는 도시의 축제가 굳은 채 기다린다.) 이 계단 끝에서 모든 것이 정해진다. 돌아서면 — 누군가 다른 손이 해를 잡을 것이다.",
-        "en": "(The last stair. Heat from the sun pours down from above. Below, the city's festival waits, frozen.) Everything is decided at the top of these stairs. Turn back — and some other hand will catch the sun."
+        "ko": "마지막 계단이다. 위에서 해의 열기가 내려오고, 아래에는 축제가 굳은 채 서 있다. 이 계단 끝에서 모든 것이 정해진다. 지금 돌아서면 이 일에서 영영 손을 떼는 것이고, 해는 다른 손이 잡는다.",
+        "en": "The last stair. The heat of the sun comes down from above; below, the festival stands frozen. Everything is decided at the top. Turn back now and you are done with this for good, and some other hand will catch the sun."
       },
       "options": [
         {
           "text": {
-            "ko": "올라간다.",
-            "en": "Climb."
+            "ko": "올라간다. 여기서부터는 끝까지다.",
+            "en": "Climb. From here on, it's to the end."
           },
           "goto": "up"
         },
         {
           "text": {
-            "ko": "돌아선다. 이건 우리 일이 아니다.",
-            "en": "Turn back. This isn't our business."
+            "ko": "(돌아선다. 해는 남의 손에 맡기고, 여기서 영영 떠난다)",
+            "en": "(Turn back. Leave the sun to someone else, and walk away for good)"
           },
           "goto": "away"
         }
@@ -44,8 +44,8 @@
     {
       "id": "up",
       "text": {
-        "ko": "(계단이 끝난다. 바람이 세다.)",
-        "en": "(The stairs end. The wind is strong.)"
+        "ko": "계단이 끝난다. 바람이 세다.",
+        "en": "The stairs end. The wind is strong."
       },
       "end": true,
       "effects": [
@@ -58,8 +58,8 @@
     {
       "id": "away",
       "text": {
-        "ko": "(당신들은 계단을 내려간다. 성문을 지나, 들판을 지나. 등 뒤에서 일곱 번째 종이 운다. 돌아보지 않는다.)",
-        "en": "(You walk back down the stairs. Through the gate, across the fields. Behind you, the seventh bell tolls. You don't look back.)"
+        "ko": "계단을 내려가 성문을 지나, 들판을 지나, 말없이 걷는다. 등 뒤에서 일곱 번째 종이 운다. 걸음이 빨라진다. 돌아보는 사람은 없다.",
+        "en": "Down the stairs, through the gate, across the fields, you walk without a word. Behind you the seventh bell tolls. Your steps quicken. No one looks back."
       },
       "effects": [
         {

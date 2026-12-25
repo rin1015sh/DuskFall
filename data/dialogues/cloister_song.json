@@ -23,14 +23,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(회랑 안뜰. 사제복을 입은 것들이 지성소를 향해 줄지어 서 있다. 저녁 예배 줄 그대로다. 브루나가 문턱에서 멈춘다.) …정원 무덤이 왜 비었나 했더니. 다들 여기 와 있었네. 예배 끝내 줄 사람을 기다리느라.",
-        "en": "(The cloister court. Things in priests' robes stand in rows, facing the sanctum, exactly as they stood for evening prayer. Bruna stops at the threshold.) ...I wondered why the graves in the garden were empty. They all came here. Waiting for someone to end the service."
+        "ko": "회랑 안뜰. 사제복을 입은 것들이 지성소를 향해 줄지어 서 있다. 저녁 예배 줄 그대로다. 브루나가 문턱에서 멈춘다. 「…정원 무덤이 왜 비었나 했더니. 다들 여기 와 있었어? 신발도 안 벗고. 예배 끝내 줄 사람이 안 와서, 여태.」",
+        "en": "The cloister court. Things in priests' robes stand in rows, facing the sanctum, exactly as they stood for evening prayer. Bruna stops at the threshold. \"...I wondered why the graves in the garden were empty. So this is where you all got to? With your boots still on. All this time, because no one came to end the service.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[종교] 둘이 부르면 장례라면서요. 같이 불러요.",
-            "en": "[Religion] Sung by two, it's a funeral. You said so. Sing with me."
+            "ko": "둘이 부르면 장례라면서요. 불러요. 이번에도 따라갈게요.",
+            "en": "Sung by two, it's a funeral. You said so. Sing. I'll follow you again."
           },
           "requires": [
             "bruna_song_sung"
@@ -45,8 +45,8 @@
         },
         {
           "text": {
-            "ko": "[종교] 장례 노래를 불러요. 나도 따라 부를게요.",
-            "en": "[Religion] Sing them the funeral song. I'll follow you."
+            "ko": "장례 노래를 불러요. 모르는 데는 흥얼거릴게요.",
+            "en": "Sing them the funeral song. I'll hum the parts I don't know."
           },
           "requires": [
             "!bruna_song_sung"
@@ -61,8 +61,8 @@
         },
         {
           "text": {
-            "ko": "노래로 될 일이 아니에요. 무기 들어요.",
-            "en": "A song won't do it. Weapons up."
+            "ko": "노래로 될 상대가 아니에요. 무기 들어요.",
+            "en": "They're past singing to. Weapons up."
           },
           "goto": "fight"
         }
@@ -71,8 +71,8 @@
     {
       "id": "song",
       "text": {
-        "ko": "(두 목소리가 회랑 기둥 사이를 돈다. 줄 맨 앞의 하나가 고개를 숙인다. 그 옆이, 그 뒤가 숙인다. 호박빛이 하나씩 꺼지고 사제들이 제자리에 천천히 눕는다.) …하루 닫습니다. 고생들 하셨어요. 15년 동안.",
-        "en": "(Two voices circle among the cloister pillars. At the head of the row, one of them bows. Then the one beside it, then the ones behind. One by one the amber lights go out, and the priests lie down slowly where they stood.) ...The day is closed. You've worked hard, all of you. Fifteen years of it."
+        "ko": "두 목소리가 회랑 기둥 사이를 돈다. 줄 맨 앞의 하나가 고개를 숙이고, 그 옆이, 그 뒤가 따라 숙인다. 호박빛이 꺼진 사제들이 제자리에 천천히 눕는다. 「하루 닫는다. 고생들 했어, 15년이나. 할매도 누워. 형씨도. …됐다. 신발은 내가 벗겨 줄게.」",
+        "en": "Two voices circle among the cloister pillars. At the head of the row one of them bows, then the one beside it, then the ones behind. Their amber lights go out, and the priests lie down slowly where they stood. \"Day's closed. Good work, all of you, fifteen years of it. You too, granny, lie down. You too, mate. ...There. I'll see to your boots.\""
       },
       "effects": [
         {
@@ -89,16 +89,16 @@
     {
       "id": "off",
       "text": {
-        "ko": "(노래가 둘째 줄에서 어긋난다. 고개들이 한꺼번에 이쪽으로 돌아온다. 호박빛 눈이다.) …괜찮아요. 우리가 틀린 게 아니에요. 너무 오래 기다린 거지. 종! 안뜰에 떨어진 종을 세워요, 종소리는 알아들을 거예요!",
-        "en": "(The song slips on the second line. Every head turns at once. Amber eyes.) ...It's all right. We weren't wrong. They've just waited too long. The bells! Right the fallen bells in the court, they'll still know a bell!"
+        "ko": "노래가 둘째 줄에서 어긋난다. 고개들이 한꺼번에 이쪽으로 돌아온다. 호박빛 눈이다. 「이런 염— 아니, 너희 말고! 우리가 틀린 게 아니에요, 너무 기다린 거지. 종! 안뜰에 떨어진 종을 세워요, 종소리는 알아들을 거예요!」",
+        "en": "The song slips on the second line. Every head turns this way at once. Amber eyes. \"Oh, for f— no, not you lot! We didn't get it wrong, they've just waited too long. The bells! Right the fallen bells in the court, they'll still know a bell!\""
       },
       "end": true
     },
     {
       "id": "fight",
       "text": {
-        "ko": "(고개를 끄덕인다) 그럼 빨리 끝내 줍시다. 안뜰에 떨어진 종이 셋 있네요. 바로 세우면 울릴 거예요. 그 소리는 저 사람들도 알아들어요.",
-        "en": "(He nods.) Then let's make it quick for them. There are three fallen bells in the court. Set one upright and it'll ring. That's a sound they still know."
+        "ko": "「…그럼 빨리 끝내 줍시다. 오래 끌면 저 사람들 무릎만 상해요.」 브루나가 소매를 걷는다. 「안뜰에 떨어진 종이 셋 있네요. 바로 세우면 울릴 거예요. 그 소리는 저 사람들도 알아들어요.」",
+        "en": "\"...Then let's make it quick for them. Drag it out and it's only hard on their knees.\" Bruna rolls up his sleeves. \"There are three fallen bells in the court. Set one upright and it'll ring. That's a sound they still know.\""
       },
       "end": true
     }

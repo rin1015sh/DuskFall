@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(길바닥에 장부 여덟 권을 펴 놓고 앉아 있다. 바람이 불 때마다 손으로 한 장씩 누른다) 밟지 마세요. 그쪽은 열두 해 전이에요.",
-    "en": "(They're sitting in the road with eight ledgers open around them, holding down a page whenever the wind blows.) Don't step there. That's twelve years ago."
+    "ko": "길바닥에 장부 여덟 권이 펼쳐져 있다. 페넬이 그 한가운데 앉아, 바람이 불 때마다 들썩이는 장을 손으로 누른다. 「밟지 마세요. 그쪽은 열두 해 전이에요.」",
+    "en": "Eight ledgers lie open on the road. Fenel sits in the middle of them, holding down a page each time the wind lifts one. \"Don't step there. That's twelve years ago.\""
    },
    "options": [
     {
@@ -29,15 +29,15 @@
     },
     {
      "text": {
-      "ko": "찾았어요?",
-      "en": "Did you find it?"
+      "ko": "찾던 줄, 찾았어요?",
+      "en": "Did you find the line you were looking for?"
      },
      "goto": "line"
     },
     {
      "text": {
-      "ko": "장부를 왕에게 보여 주고 싶어요.",
-      "en": "I want to show those to the King."
+      "ko": "그 장부, 왕한테 보여 줘야겠어요.",
+      "en": "I need to show those to the King."
      },
      "goto": "king"
     },
@@ -53,14 +53,14 @@
   {
    "id": "spared",
    "text": {
-    "ko": "네. 갈비뼈 둘. 끝내지 않으셨더라고요. 그런 건 어느 칸에 적어야 하는지 몰라서 비워 뒀어요. 빈칸은 싫은데, 그 칸은 그렇게 싫지 않네요.",
-    "en": "Yes. Two ribs. And you stopped there. I didn't know which column that belongs in, so I left it blank. I can't stand a blank. I don't mind that one so much."
+    "ko": "「네. 갈비뼈 두 대. 거기서 끝내지 않으셨더라고요. 그런 건 어느 칸에 적는지 규정이 없어서 비워 뒀어요. 저는 빈칸을 싫어하는데, 그 칸은 덜 싫네요.」",
+    "en": "\"Yes. Two ribs. And you didn't finish it there. There's no rule for which column that belongs in, so I left it blank. I dislike a blank. I dislike that one less.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "그 칸은 비워 둬요.",
+      "en": "Leave that one blank."
      },
      "goto": "greet"
     }
@@ -69,8 +69,8 @@
   {
    "id": "line",
    "text": {
-    "ko": "(가장 얇은 장부를 편다. 마지막 장) 찾았어요. 「여자 하나와 아이 하나. 헌납. 여자는 쉼터 첫 줄. 아이는 문 앞에 둘 것.」 …저도 누가 갚은 거였어요. 평생 남의 빚을 받으러 다녔는데.",
-    "en": "(They open the thinnest of the ledgers to the last page.) I found it. \"One woman, one child. Tithe. The woman to the first row. Leave the child at the door.\" …Someone paid me over. All my life I've gone round collecting what other people owed."
+    "ko": "페넬이 가장 얇은 장부의 마지막 장을 편다. 「찾았어요. '여자 하나와 아이 하나. 헌납. 여자는 쉼터 첫 줄. 아이는 문 앞에 둘 것.' …저도 누가 낸 몫이었네요. 평생 남의 빚을 받으러 다녔는데.」",
+    "en": "Fenel opens the thinnest of the ledgers to the last page. \"I found it. 'One woman, one child. Tithe. The woman to the first row. Leave the child at the door.' …So I was somebody's payment too. All my life I've gone round collecting what other people owed.\""
    },
    "options": [
     {
@@ -82,8 +82,8 @@
     },
     {
      "text": {
-      "ko": "그 여자, 첫 줄에 있던 사람들은 깨어났어요.",
-      "en": "That first row. Those people woke up."
+      "ko": "첫 줄 사람들, 깨어났어요. 장부엔 아직 안 적혔겠지만.",
+      "en": "The first row woke up. That won't be in your ledger yet."
      },
      "goto": "woke",
      "requires": [
@@ -92,8 +92,8 @@
     },
     {
      "text": {
-      "ko": "그럼 그 빚은 받을 사람이 없네요.",
-      "en": "Then there's no one left to collect it."
+      "ko": "그럼 그 빚은 받을 사람이 없네요. 떼였다고 쳐요.",
+      "en": "Then there's no one left to collect it. Call it a bad debt."
      },
      "goto": "void"
     }
@@ -102,8 +102,8 @@
   {
    "id": "woke",
    "text": {
-    "ko": "(펜을 떨어뜨린다. 줍지 않는다) …깨어났다고요. 첫 줄이. (장부 여덟 권을 그대로 두고 일어선다. 바람이 십이 년 치를 넘긴다) 저, 가 봐야 해요. 셈은 — 셈은 나중에요.",
-    "en": "(The pen drops. They don't pick it up.) …Woke up. The first row. (They stand up, leaving all eight where they lie. The wind turns over twelve years.) I have to go. The sum — the sum can wait."
+    "ko": "펜이 떨어진다. 줍지 않는다. 「…깨어나셨다고요. 첫 줄이.」 페넬이 장부 여덟 권을 그대로 두고 일어선다. 바람이 십이 년 치를 넘긴다. 「저, 가 봐야 해요. 셈은… 셈은 나중에요.」",
+    "en": "The pen drops. Fenel doesn't pick it up. \"…Awake. The first row.\" Fenel stands, leaving all eight ledgers where they lie. The wind turns over twelve years. \"I have to go. The sum… the sum can wait.\""
    },
    "effects": [
     {
@@ -132,8 +132,8 @@
   {
    "id": "named",
    "text": {
-    "ko": "(오래 걸린다. 두 글자인데도) …페넬. 원장님이 지어 준 거지만, 지금은 제가 적었으니까 제 거예요. (장부를 내민다) 가져가세요. 다 맞춘 장부는 저한테 쓸모가 없어요.",
-    "en": "(It takes a long while, for so short a name.) …Fenel. The Abbess chose it. But I'm the one who wrote it down just now, so it's mine. (They hold the ledger out.) Take it. A ledger that balances is no use to me."
+    "ko": "두 글자를 적는 데 잉크를 세 번 찍는다. 「…페넬. 원장님이 지어 주셨지만 지금 제가 적었으니까, 이제 제 자산이에요.」 장부를 내민다. 「가져가세요. 다 맞은 장부는 저한테 쓸모가 없어요.」",
+    "en": "It's a short name, and it takes three dips of ink. \"…Fenel. The Abbess chose it, but I wrote it down just now, so it's my property.\" Fenel holds the ledger out. \"Take it. A ledger that balances is no use to me.\""
    },
    "effects": [
     {
@@ -158,14 +158,14 @@
   {
    "id": "void",
    "text": {
-    "ko": "받을 사람이 없는 빚. (그 말을 장부 귀퉁이에 적는다) 그런 항목은 없어요. 만들어야겠네요.",
-    "en": "A debt with no one to collect it. (They write that in the corner of the page.) There's no heading for that. I'll have to make one."
+    "ko": "「받을 사람이 없는 빚.」 페넬이 그 말을 장부 귀퉁이에 적고 자를 대어 밑줄을 긋는다. 「그런 항목은 없어요. 만들어야겠네요.」",
+    "en": "\"A debt with no one to collect it.\" Fenel writes that in the corner of the page and rules a line beneath it. \"There's no heading for that. I'll have to make one.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "항목 이름은 당신이 정해요.",
+      "en": "You get to name the heading."
      },
      "goto": "greet"
     }
@@ -174,8 +174,8 @@
   {
    "id": "king",
    "text": {
-    "ko": "왕께요? 이건 저녁의 집 자산이에요. …셈이 틀렸다는 걸 보여 주러 가는 거예요, 맞다는 걸 보여 주러 가는 거예요?",
-    "en": "To the King? These are the property of the House. …Are you going to show him the sum is wrong, or that it's right?"
+    "ko": "「이건 저녁의 집 자산이에요. 반출하려면 사유를 적어야 하고요.」 페넬이 펜을 든다. 「셈이 틀렸다고 보여 드리러 가시는 거예요, 맞다고 보여 드리러 가시는 거예요?」",
+    "en": "\"These are the property of the House. To take them out, I have to enter a reason.\" Fenel picks up the pen. \"Are you going to show him that the sum is wrong, or that it's right?\""
    },
    "options": [
     {
@@ -187,8 +187,8 @@
     },
     {
      "text": {
-      "ko": "숫자가 아니라 이름이라는 걸요.",
-      "en": "That they aren't numbers. They're names."
+      "ko": "숫자가 아니라 이름이라고요. 당신도 이름을 찾았잖아요.",
+      "en": "That they're names, not numbers. You were looking for one yourself."
      },
      "goto": "king_yes",
      "requires": [
@@ -197,8 +197,8 @@
     },
     {
      "text": {
-      "ko": "다시 생각해 볼게요.",
-      "en": "Let me think about it."
+      "ko": "사유는 더 생각해 볼게요.",
+      "en": "Let me think about the reason."
      },
      "goto": "greet"
     }
@@ -207,8 +207,8 @@
   {
    "id": "king_yes",
    "text": {
-    "ko": "(한참 만에 가장 두꺼운 것을 민다) …보여 드리세요. 한 장도 안 빠졌어요. 빠진 게 없다는 게 이렇게 무거울 줄은 몰랐네요.",
-    "en": "(It's a while before they push the thickest one across to you.) …Show him, then. Not a page missing. I never knew nothing missing could weigh this much."
+    "ko": "페넬이 가장 두꺼운 것을 골라 이쪽으로 민다. 한 손은 아직 표지에 있다. 「…보여 드리세요. 한 장도 안 빠졌어요. 빠진 게 없으면 가벼울 줄 알았는데, 아니네요.」",
+    "en": "Fenel picks out the thickest and pushes it across, one hand still on the cover. \"…Show him, then. There isn't a page missing. I thought nothing missing would weigh less than this.\""
    },
    "effects": [
     {
@@ -219,8 +219,8 @@
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "(표지 위의 손이 떨어지기를 기다린다)",
+      "en": "(Wait for the hand to leave the cover)"
      },
      "goto": "greet"
     }
@@ -229,8 +229,8 @@
   {
    "id": "leave",
    "text": {
-    "ko": "(등 뒤에서 종이 누르는 소리가 난다. 탁. 탁.)",
-    "en": "(Behind you, the sound of a hand on paper. Pat. Pat.)"
+    "ko": "등 뒤에서 종이 누르는 소리가 난다. 탁. 탁.",
+    "en": "Behind you, the sound of a hand on paper. Pat. Pat."
    },
    "end": true
   }

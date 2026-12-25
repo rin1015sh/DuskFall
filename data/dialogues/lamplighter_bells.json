@@ -14,12 +14,12 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(왕도 끝, 칼레단 성벽이 보이는 언덕. 꺼진 가로등 줄 끝에서 등 하나가 켜진다. 그 아래 길쭉한 그림자 같은 남자. 멀리서 종이 운다. 땅이 흔들린다.) 기다렸다, 반쪽 해의 손님들. 들었나. 해시계탑의 종이다. 닻이 하나씩 버티지 못할 때마다 울지. 일곱 번 울리면, 해가 진다.", "en": "(The end of the royal road, a hill overlooking the walls of Calledan. At the end of a line of dead streetlamps, one lamp lights. Beneath it, a man like a stretched shadow. Far off, a bell tolls. The ground shakes.) I've been waiting, guests of the half-sun. Did you hear? The Gnomon's bell. It tolls each time an anchor gives way. When it has tolled seven times, the sun sets."}, "effects": [{"type": "set_flag", "flag": "knows_seven_bells"}], "options": [{"text": {"ko": "무슨 종이에요?", "en": "What bell?"}, "goto": "bells"}, {"text": {"ko": "닻이 저절로 무너진다고?", "en": "The anchors are failing on their own?"}, "goto": "failing"}, {"text": {"ko": "당신은 누구요?", "en": "Who are you?"}, "goto": "who"}, {"text": {"ko": "[레오닉] (레오닉이 모자를 쥔다)", "en": "[Leonic] (Leonic grips her hat)"}, "requires": ["leonic_in_party"], "goto": "leonic"}, {"text": {"ko": "내 손의 점은 뭐요?", "en": "What is the dot on my hand?"}, "goto": "wick"}, {"text": {"ko": "등지기는 거래를 한다던데요.", "en": "I hear the Lamplighter makes bargains."}, "goto": "deal"}, {"text": {"ko": "칼레단으로 갈게요.", "en": "We're going to Calledan."}, "goto": "leave"}]},
+    {"id": "greet", "text": {"ko": "칼레단 성벽이 보이는 언덕. 꺼진 가로등 줄 끝에서 등 하나가 켜지고, 그 아래 그림자처럼 길쭉한 남자가 서 있다. 멀리서 종이 울자 땅이 흔들린다. 「기다렸습니다, 반쪽 해의 손님들. 들으셨습니까. 해시계탑의 종입니다. 닻 하나가 버티지 못할 때마다 울고, 일곱 번 울리면 해가 집니다.」", "en": "A hill in sight of the walls of Calledan. At the end of a line of dead streetlamps one lamp lights, and beneath it stands a man as long as a shadow. Far off a bell tolls, and the ground shakes. \"I have been expecting you, guests of the half-sun. Did you hear? That is the Gnomon's bell. It tolls each time an anchor gives way. When it has tolled seven times, the sun sets.\""}, "effects": [{"type": "set_flag", "flag": "knows_seven_bells"}], "options": [{"text": {"ko": "몇 번 울렸는데요, 저 종?", "en": "That bell. How many times has it rung?"}, "goto": "bells"}, {"text": {"ko": "닻이 저절로도 무너져요? 우리가 안 끊어도?", "en": "The anchors fail by themselves? Even if we don't cut them?"}, "goto": "failing"}, {"text": {"ko": "우릴 기다렸다는 당신은 누구예요?", "en": "And who are you, to be expecting us?"}, "goto": "who"}, {"text": {"ko": "[레오닉] (모자를 쥔 레오닉 곁에 선다)", "en": "[Leonic] (Stand beside Leonic, who is gripping her hat)"}, "requires": ["leonic_in_party"], "goto": "leonic"}, {"text": {"ko": "내 손의 이 점, 뭔지 알아요?", "en": "This dot on my hand. Do you know what it is?"}, "goto": "wick"}, {"text": {"ko": "등지기는 거래를 한다던데요. 값부터 들어 볼게요.", "en": "I hear the Lamplighter makes bargains. Let's hear the price."}, "goto": "deal"}, {"text": {"ko": "할 말 다 했으면 비켜 줘요. 칼레단으로 갈 거니까.", "en": "If that's all, step aside. We're going to Calledan."}, "goto": "leave"}]},
     {
       "id": "bells",
       "text": {
-        "ko": "닻이 하나 버티지 못할 때마다 운다. 일곱 번 울리면 해가 진다. 마지막 해넘이. 왕께서 그때 해를 잡으신다. 몇 번 울렸는지는 직접 세어 봐라. 너희가 끊은 것까지.",
-        "en": "It tolls each time an anchor gives out. When it has tolled seven times, the sun sets. The last sunset. That's when the King catches it. Count the tolls yourself. Include the ones you cut."
+        "ko": "「닻이 하나 버티지 못할 때마다 한 번입니다. 일곱 번째에 마지막 해넘이가 오고, 왕께서 그때 해를 잡으십니다. 몇 번 울렸는지는 손님께서 직접 세어 보시지요. 손님들이 끊으신 것까지 넣어서요.」",
+        "en": "\"Once for each anchor that gives way. With the seventh comes the last sunset, and that is when the King will catch the sun. As for how many so far, I would invite you to count them yourselves. Do include the ones you cut.\""
       },
       "options": [
         {
@@ -34,8 +34,8 @@
     {
       "id": "failing",
       "text": {
-        "ko": "열다섯 해. 사람은 그렇게 오래 해를 붙들 수 없다. 너희가 끊지 않아도 무너진다. 끊으면 빨리 무너지고. 어느 쪽이든 종은 운다.",
-        "en": "Fifteen years. No one can hold the sun that long. They'll fail whether you cut them or not. Cut them, and they fail sooner. Either way, the bell tolls."
+        "ko": "「열다섯 해입니다. 사람이 그렇게 오래 해를 붙들지는 못합니다. 끊지 않으셔도 무너지고, 끊으시면 빨리 무너집니다. 심지가 타는 것과 같습니다. 어느 쪽이든 종은 웁니다.」",
+        "en": "\"It has been fifteen years. People cannot hold the sun as long as that. Leave them, and they fail; cut them, and they fail sooner. It is the way of a wick. In either case, the bell tolls.\""
       },
       "options": [
         {
@@ -50,8 +50,8 @@
     {
       "id": "who",
       "text": {
-        "ko": "궁정 점등관이었다. 해 질 녘마다 궁의 등을 켰지. 이제 해가 지지 않으니 사람을 켠다. 거둬서, 저녁 안에. (등불이 흔들린다) 칼레단 해시계탑 문 앞에서 다시 보자. 나는 그 문을 지킨다.",
-        "en": "I was the court lamplighter. Every dusk I lit the palace lamps. Now the sun doesn't set, so I light people instead. I gather them into the evening. (The lamp flickers.) We'll meet again at the door of the Gnomon in Calledan. I keep that door."
+        "ko": "「궁정 점등관이었습니다. 해 질 녘마다 궁의 등을 켰지요. 이제는 해가 지지 않으니 사람을 켭니다. 거두어서, 저녁 안에.」 등불이 흔들린다. 「칼레단 해시계탑 문 앞에서 다시 뵙겠습니다. 그 문을 제가 지킵니다.」",
+        "en": "\"I was the court lamplighter. Every dusk I lit the palace lamps. Now that the sun does not set, I light people. I gather them in, to the evening.\" The lamp flickers. \"We shall meet again at the door of the Gnomon in Calledan. I am the one who keeps it.\""
       },
       "options": [
         {
@@ -66,9 +66,9 @@
     {
       "id": "leonic",
       "text": {
-        "ko": "(점등인이 레오닉을 본다.) 오래간만이군, 내 눈. 값은 치렀나? (레오닉은 대답하지 않는다. 그녀의 그림자가 대신 고개를 숙인다 — 또는 움직이지 않는다.)",
-        "en": "(The Lamplighter looks at Leonic.) Long time, my eyes. Is the debt paid? (Leonic doesn't answer. Her shadow bows for her — or doesn't move at all.)"
-      },
+        "ko": "점등인이 레오닉에게는 고개를 숙이지 않는다. 「오래간만이구나, 내 눈. 값은 치렀느냐.」 레오닉이 입을 열었다가 다문다. 발밑의 그림자가 대신 고개를 숙인다.",
+        "en": "To Leonic the Lamplighter does not bow. \"It has been a long time, my eyes. Have you paid what you owe?\" Leonic opens her mouth, and closes it. At her feet, her shadow bows for her."
+      }, "says": [{"requires": ["leonic_pact_broken|leonic_lamp_out"], "text": {"ko": "점등인이 레오닉에게는 고개를 숙이지 않는다. 「오래간만이구나, 내 눈. 값은 치렀느냐.」 레오닉은 대답하지 않는다. 그림자도 움직이지 않는다.", "en": "To Leonic the Lamplighter does not bow. \"It has been a long time, my eyes. Have you paid what you owe?\" Leonic doesn't answer. Neither does her shadow."}}],
       "options": [
         {
           "text": {
@@ -82,8 +82,8 @@
     {
       "id": "wick",
       "text": {
-        "ko": "심지. 끊어진 셋째 닻에서 곧장 튄 해의 가운데. 다른 손등의 것은 해 부스러기고, 네 것은 해의 심이다. 왕께서 해를 잡으실 손이 하나 필요하다면, 그건 너다. 왕이 아니어도 좋다고 하셨지. 기억해라.",
-        "en": "The wick. The heart of the sun, flung straight from the broken third anchor. What the others carry are crumbs of sun; yours is its core. If the King needs one hand to catch the sun, it's yours. He said it needn't be him. Remember."
+        "ko": "「심지입니다. 끊어진 셋째 닻에서 곧장 튄, 해의 가운데지요. 다른 분들 손등의 것은 해 부스러기고, 손님 것은 해의 심입니다. 왕께서 해를 잡을 손이 하나 필요하시다면 그건 손님 손입니다. 꼭 왕의 손이 아니어도 좋다고 하셨으니까요. 기억해 두십시오.」",
+        "en": "\"It is the wick. The heart of the sun, flung straight from the third anchor when it broke. What the others carry are crumbs of sun; yours is its core. If the King needs one hand to catch the sun, it is yours. He has said that it need not be his own. Please remember that.\""
       },
       "effects": [
         {
@@ -104,8 +104,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "칼레단에서 보자. (돌아서다 멈춘다) …아, 그리고 네 손의 점. 다른 이들 손등의 것은 해 부스러기지만, 네 것은 해의 심지다. 왕께서 너를 기다리시는 이유지. 등을 켜 두마.",
-        "en": "See you in Calledan. (He turns, then stops.) ...Ah, and the dot on your hand. What the others carry are crumbs of sun; yours is its wick. That's why the King waits for you. I'll leave a lamp lit."
+        "ko": "「칼레단에서 뵙겠습니다.」 비켜서다 멈춘다. 「…손등의 그 점 말씀입니다만. 다른 분들 것은 해 부스러기고, 손님 것은 해의 심지입니다. 왕께서 손님을 기다리시는 까닭이지요. 등을 켜 두겠습니다.」",
+        "en": "\"I shall see you in Calledan.\" He moves aside, then stops. \"...Concerning the dot on your hand. What the others carry are crumbs of sun; yours is its wick. That is why the King is waiting for you. I shall leave a lamp lit.\""
       },
       "effects": [
         {
@@ -115,13 +115,13 @@
       ],
       "end": true
     },
-  {"id": "deal", "text": {"ko": "한다. 왕께서는 공짜라고 하시지. 나는 값부터 말한다. 궁정에서 배운 유일한 예의다. (등을 들어 당신을 비춘다) 값은 눈이다. 준 사람은 어둠을 못 본다. 돌려받는 길은 하나 있고, 물으면 말해 주마.", "en": "I do. His Majesty will tell you it costs nothing. I name the price first. It's the only manners the court ever taught me. (He lifts the lamp to look at you.) The price is an eye. Whoever gives it can't see in the dark. There is one way to get it back. Ask, and I'll tell you."}, "options": [{"text": {"ko": "손등의 물을 빼 주세요. 값은 동료의 눈으로.", "en": "Draw the evening out of my hand. A companion's eye will pay."}, "goto": "cleanse_ally", "requires": ["brand_used", "!eye_lent"]}, {"text": {"ko": "손등의 물을 빼 주세요. 값은 내 눈으로.", "en": "Draw the evening out of my hand. Take my eye."}, "goto": "cleanse_self", "requires": ["brand_used", "!eye_lent"]}, {"text": {"ko": "[레오닉] 레오닉이 진 빚, 내가 질게요. 그 사람 눈은 돌려줘요.", "en": "[Leonic] I'll carry Leonic's debt. Give that eye back."}, "goto": "debt", "requires": ["leonic_paid_with_ally", "eye_lent", "!leonic_debt_taken"]}, {"text": {"ko": "죽은 이름 하나를 되돌릴 수 있어요?", "en": "Can you give back one of the dead?"}, "goto": "name", "requires": ["read_book_of_names", "!name_erased"]}, {"text": {"ko": "눈은 어떻게 돌려받아요?", "en": "How does one get the eye back?"}, "goto": "how"}, {"text": {"ko": "안 해요.", "en": "No bargain."}, "goto": "greet"}]},
-  {"id": "cleanse_ally", "text": {"ko": "(당신이 한 사람을 가리킨다. 등불이 그쪽으로 기울었다가 바로 선다. 그 사람은 한쪽 눈을 천천히 깜박인다. 그리고 당신을 본다. 알고 있다.) 받았다. 네 손은 깨끗하다. 네 손은.", "en": "(You point at someone. The lamp leans that way, then straightens. They blink one eye, slowly. Then they look at you. They know.) Paid. Your hand is clean. Your hand is."}, "effects": [{"type": "brand", "op": "cleanse"}, {"type": "brand", "op": "lend_ally"}, {"type": "regard", "marks": ["cruelty"]}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}], "pose": "point"},
-  {"id": "cleanse_self", "text": {"ko": "(등불이 당신 눈에 비친다. 한쪽이 꺼진다. 아프지 않다. 손등의 호박빛이 옅어진다.) 받았다. …네 것을 내는 사람은 오랜만이다.", "en": "(The lamp shines in your eyes. In one of them it goes out. It doesn't hurt. The amber on the back of your hand fades.) Paid. …It's a long while since anyone gave their own."}, "effects": [{"type": "brand", "op": "cleanse"}, {"type": "brand", "op": "lend_player"}, {"type": "regard", "marks": ["sacrifice"]}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
-  {"id": "debt", "text": {"ko": "(등불 속에서 작은 빛 하나가 나와 원래 주인에게 돌아간다. 다음은 당신 차례다. 레오닉이 모자를 벗는다. 쓰지 않고 들고 있다.) …장부에서 이름을 옮겨 적으마. 레오닉 바르탄. 빚 없음.", "en": "(A small light leaves the lamp and goes home to its owner. Then it's your turn. Leonic takes off the hat and stands there holding it.) …I'll move the name in the ledger. Leonic Vartan. Nothing owed."}, "effects": [{"type": "brand", "op": "return"}, {"type": "brand", "op": "lend_player"}, {"type": "set_flag", "flag": "leonic_debt_taken"}, {"type": "regard", "marks": ["sacrifice"]}, {"type": "xp", "add": 200}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
-  {"id": "name", "text": {"ko": "하나. 한 번. 대신 왕의 책에서 다른 이름 하나를 지운다. 누구의 이름인지는 나도 모르고 너도 모르게 된다. 그 사람을 아는 이가 세상에 하나도 없게 되는 거다. 죽는 것과는 다르다.", "en": "One. Once. In exchange, another name is struck from the King's book. I won't know whose, and neither will you. No one left in the world will ever have known them. It is not the same as dying."}, "options": [{"text": {"ko": "(지운다) 돌려줘요.", "en": "(Strike it out.) Give them back."}, "goto": "name_yes"}, {"text": {"ko": "…그건 끝보다 나빠요.", "en": "…That's worse than ending."}, "goto": "name_no"}]},
-  {"id": "name_yes", "text": {"ko": "(등불이 한 번 어두워졌다 밝아진다. 쓰러졌던 사람이 숨을 들이쉰다. 당신은 무언가를 잊었다. 무엇을 잊었는지도 잊었다.) 받았다.", "en": "(The lamp dims, then brightens. Someone who had fallen draws breath. You've forgotten something. You've forgotten what it was.) Paid."}, "effects": [{"type": "camp_revive"}, {"type": "set_flag", "flag": "name_erased"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
-  {"id": "name_no", "text": {"ko": "(그가 처음으로 고개를 끄덕인다.) …그래. 열다섯 해 동안 그렇게 대답한 사람은 둘이다. 하나는 이름을 잊었다. 농담이다. 등지기도 농담을 한다.", "en": "(He nods. It's the first time.) …Yes. In fifteen years, two people have given that answer. One of them, I forget the name. That was a joke. Lamplighters make jokes."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}], "pose": "nod"},
-  {"id": "how", "text": {"ko": "칼레단 탑 앞에 꺼진 등이 일곱 있다. 서른부터 서른여섯. 내가 마지막으로 켰던 것들이지. 순서대로 켜면 나는 내가 누구였는지 떠올릴 거다. 그 사람은 남의 눈을 들고 있을 사람이 아니다. …나를 꺼도 돌아간다. 빠르기는 그쪽이 빠르다.", "en": "There are seven dead lamps before the tower in Calledan. Thirty through thirty-six. The last ones I ever lit. Light them in order and I'll remember who I was. That man would not be standing here with other people's eyes. …Put me out and they go home too. That's the quicker way."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "deal"}]}
+  {"id": "deal", "text": {"ko": "「합니다. 왕께서는 공짜라고 하시지만, 저는 값부터 말씀드립니다. 궁정에서 그렇게 배웠습니다.」 등을 들어 당신을 비춘다. 「값은 눈입니다. 내주신 분은 어둠을 보지 못합니다. 돌려받는 길은 하나 있고, 물으시면 알려 드립니다.」", "en": "\"I do. His Majesty will tell you it costs nothing. I name the price first. That is how I was taught at court.\" He lifts the lamp to look at you. \"The price is an eye. Whoever gives it can no longer see in the dark. There is one way to get it back. If you ask, I will tell you.\""}, "options": [{"text": {"ko": "손등에 든 저녁을 빼 주세요. 값은… 우리 중 다른 사람 눈으로요.", "en": "Draw the evening out of my hand. The price... take it from one of the others."}, "goto": "cleanse_ally", "requires": ["brand_used", "!eye_lent"]}, {"text": {"ko": "손등에 든 저녁을 빼 주세요. 눈은 내 걸로 가져가요.", "en": "Draw the evening out of my hand. Take my own eye for it."}, "goto": "cleanse_self", "requires": ["brand_used", "!eye_lent"]}, {"text": {"ko": "[레오닉] 레오닉이 진 빚은 내가 질게요. 그 사람 눈은 돌려줘요.", "en": "[Leonic] I'll carry Leonic's debt. Give that eye back."}, "goto": "debt", "requires": ["leonic_paid_with_ally", "eye_lent", "!leonic_debt_taken"]}, {"text": {"ko": "이름의 책을 읽었어요. 우리 쪽에서 죽은 사람도 되돌릴 수 있어요?", "en": "I've read the Book of Names. Could you give back one of our own dead?"}, "goto": "name", "requires": ["read_book_of_names", "!name_erased"]}, {"text": {"ko": "준 눈은 어떻게 돌려받아요?", "en": "How does one get the eye back?"}, "goto": "how"}, {"text": {"ko": "값만 들었어요. 거래는 안 해요.", "en": "I only wanted the price. No bargain."}, "goto": "greet"}]},
+  {"id": "cleanse_ally", "text": {"ko": "당신이 한 사람을 가리킨다. 등불이 그쪽으로 기울었다가 바로 선다. 그 사람은 한쪽 눈을 천천히 깜박이다가, 당신 손가락이 어디를 가리키는지 본다. 「받았습니다. 손님 손은 이제 깨끗합니다. 손은요.」", "en": "You point at someone. The lamp leans that way, then straightens. They blink one eye, slowly, and then they see where your finger is pointing. \"Received. Your hand is clean now. Your hand is.\""}, "effects": [{"type": "brand", "op": "cleanse"}, {"type": "brand", "op": "lend_ally"}, {"type": "regard", "marks": ["cruelty"]}], "options": [{"text": {"ko": "(가리키던 손을 내린다)", "en": "(Lower the hand you pointed with)"}, "goto": "greet"}], "pose": "point"},
+  {"id": "cleanse_self", "text": {"ko": "등불이 당신 눈에 비친다. 한쪽이 꺼진다. 아프지 않다. 손등의 호박빛이 옅어진다. 「받았습니다. …자기 것을 내시는 분은 오랜만입니다.」", "en": "The lamp shines in your eyes. In one of them it goes out. It doesn't hurt. The amber on the back of your hand fades. \"Received. …It is a long while since anyone gave their own.\""}, "effects": [{"type": "brand", "op": "cleanse"}, {"type": "brand", "op": "lend_player"}, {"type": "regard", "marks": ["sacrifice"]}], "options": [{"text": {"ko": "(한쪽이 어두운 채로 눈을 깜박여 본다)", "en": "(Blink, with one side gone dark)"}, "goto": "greet"}]},
+  {"id": "debt", "text": {"ko": "등불에서 작은 빛 하나가 나와 원래 주인에게 돌아간다. 다음은 당신 차례다. 레오닉이 모자를 벗는다. 쓰지 않고 들고 있다. 점등인이 장부를 넘긴다. 「…이름을 옮겨 적겠습니다. 레오닉 바르탄. 빚 없음.」", "en": "A small light leaves the lamp and goes home to its owner. Then it's your turn. Leonic takes off her hat and stands there holding it. The Lamplighter turns a page of his ledger. \"…I shall move the name. Leonic Vartan. Nothing owed.\""}, "effects": [{"type": "brand", "op": "return"}, {"type": "brand", "op": "lend_player"}, {"type": "set_flag", "flag": "leonic_debt_taken"}, {"type": "regard", "marks": ["sacrifice"]}, {"type": "xp", "add": 200}], "options": [{"text": {"ko": "모자는 이제 안 써도 돼요, 레오닉.", "en": "You needn't put that back on, Leonic."}, "goto": "greet"}]},
+  {"id": "name", "text": {"ko": "「한 분, 한 번입니다. 대신 왕의 책에서 다른 이름 하나를 지웁니다. 누구 이름인지는 저도 손님도 모르게 됩니다. 그분을 아는 이가 세상에 하나도 남지 않습니다. 돌아가시는 것과는 다릅니다.」", "en": "\"One person, one time. In exchange, another name is struck from the King's book. I shall not know whose, and neither will you. No one left in the world will ever have known them. It is not the same as dying.\""}, "options": [{"text": {"ko": "지워요. 대신 그 사람을 돌려줘요.", "en": "Strike it out. And give them back."}, "goto": "name_yes"}, {"text": {"ko": "잊히는 사람은 대답도 못 하잖아요. 안 해요.", "en": "Whoever's forgotten can't even say no. I won't."}, "goto": "name_no"}]},
+  {"id": "name_yes", "text": {"ko": "등불이 한 번 어두워졌다 밝아진다. 쓰러졌던 사람이 숨을 들이쉰다. 당신은 무언가를 잊었다. 무엇을 잊었는지도 잊었다. 「받았습니다.」", "en": "The lamp dims, then brightens. Someone who had fallen draws breath. You've forgotten something. You've forgotten what it was. \"Received.\""}, "effects": [{"type": "camp_revive"}, {"type": "set_flag", "flag": "name_erased"}], "options": [{"text": {"ko": "(잠깐, 입안에서 맴돌던 이름을 찾아본다)", "en": "(For a moment, feel about for a name that was on your tongue)"}, "goto": "greet"}]},
+  {"id": "name_no", "text": {"ko": "그가 고개를 끄덕인다. 「…예. 열다섯 해 동안 그렇게 대답하신 분이 두 분입니다. 한 분은 성함을 잊었습니다.」 등불이 한 번 깜박인다. 「농담입니다. 점등인도 농담을 합니다.」", "en": "He nods. \"…Yes. In fifteen years, two people have given me that answer. One of them, I have forgotten the name.\" The lamp blinks once. \"That was a joke. Lamplighters do make them.\""}, "options": [{"text": {"ko": "하나도 안 웃겨요.", "en": "That's not funny at all."}, "goto": "greet"}], "pose": "nod"},
+  {"id": "how", "text": {"ko": "「칼레단 탑 앞에 꺼진 등이 일곱 있습니다. 서른부터 서른여섯, 제가 마지막으로 켰던 것들입니다. 순서대로 켜시면 저는 제가 누구였는지 떠올릴 테고, 그 사람은 남의 눈을 들고 있을 사람이 아닙니다. …저를 끄셔도 돌아갑니다. 빠르기는 그쪽이 빠릅니다.」", "en": "\"There are seven dead lamps before the tower in Calledan. Thirty through thirty-six, the last I ever lit. Light them in order and I shall remember who I was, and he was not a man to go about holding other people's eyes. …Put me out, and they also go home. That is the quicker way.\""}, "options": [{"text": {"ko": "서른부터 서른여섯. 외워 둘게요.", "en": "Thirty through thirty-six. I'll remember."}, "goto": "deal"}]}
   ]
 }

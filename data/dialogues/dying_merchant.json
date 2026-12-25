@@ -6,21 +6,21 @@
   "attitude": "friendly",
   "start": "greet",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(마차 바퀴에 기댄 남자가 손등을 움켜쥐고 있다. 당신 손등에도 같은 잿빛 반원이 있다.) …너도냐. 너도 그거 생겼냐. 하늘이… 하늘이 한 번 꿀렁했어. 그러더니 다들 손을 쥐고 쓰러지고.", "en": "(A man slumps against a wagon wheel, clutching the back of his hand. Yours bears the same grey half-circle.) ...You too? You got it too? The sky... the sky lurched. Then everyone grabbed their hands and fell."}, "options": [
-      {"text": {"ko": "정신 차려요. 상처를 볼게요.", "en": "Stay with me. Let me see the wound."}, "goto": "wound"},
-      {"text": {"ko": "이게 뭐요? 이 손등의 거.", "en": "What is this? On our hands?"}, "goto": "mark"},
-      {"text": {"ko": "고블린은 몇이었어요?", "en": "How many goblins?"}, "goto": "goblins"},
+    {"id": "greet", "text": {"ko": "마차 바퀴에 기댄 남자가 손등을 움켜쥐고 있다. 당신 손등에도 같은 잿빛 반원이 있다. 「…너도냐. 너도 그거 생겼냐. 하늘이… 시발, 하늘이 꿀렁했어. 하늘이. 그러더니 다들 손을 쥐고 픽픽…」", "en": "A man slumps against a wagon wheel, clutching the back of his hand. Yours bears the same grey half-circle. \"...You too? You got it too? The sky... fuck, the sky lurched. The sky did. Then everyone grabbed their hands and just went down...\""}, "options": [
+      {"text": {"ko": "정신 차려요. 손 치워 봐요, 상처 좀 볼게요.", "en": "Stay with me. Move your hand, let me see the wound."}, "goto": "wound"},
+      {"text": {"ko": "이거 뭐예요? 우리 손등에 있는 거.", "en": "What is this? This thing on our hands?"}, "goto": "mark"},
+      {"text": {"ko": "고블린은 몇이었어요? 어디로 갔어요?", "en": "How many goblins? Which way did they go?"}, "goto": "goblins"},
       {"text": {"ko": "끝까지 여기 있을게요. 이름이 뭐예요?", "en": "I'll stay until the end. What's your name?"}, "requires": ["class:cleric|class:paladin|prof:medicine", "!tl_stay_said"], "goto": "tl_stay"}
     ]},
-    {"id": "wound", "text": {"ko": "(배의 상처가 깊다. 이미 늦었다.) 됐어, 됐어. 장사꾼은 손해 보는 셈은 할 줄 알아. …잿개울. 골짜기 지나 길가 사당에, 사제가 있댔어. 사람도 고치고 죽은 것도 눕힌다고. 거기로 가. 그 손 보여 줘.", "en": "(The belly wound is deep. Too late.) Leave it. A merchant knows a bad trade. ...Ashbrook. Past the vale, a roadside shrine. There's a priest. Mends the living, lays the dead. Go there. Show her that hand."}, "effects": [{"type": "set_flag", "flag": "heard_ashbrook_healer"}], "end": true},
-    {"id": "mark", "text": {"ko": "몰라. 몰라서 무서운 거야. 아프지도 않아. 그게 더 무서워. …잿개울 사당에 사제가 있댔어. 거기 가 봐.", "en": "Don't know. That's what scares me. Doesn't even hurt. That's worse. ...There's a priest at the Ashbrook shrine. Go see her."}, "effects": [{"type": "set_flag", "flag": "heard_ashbrook_healer"}], "options": [
-      {"text": {"ko": "당신은?", "en": "And you?"}, "goto": "wound"}
+    {"id": "wound", "text": {"ko": "배의 상처가 깊다. 이미 늦었다. 「됐어, 됐어. 장사꾼은 손해 보는 셈은 할 줄 알아. …잿개울. 골짜기 지나 길가 사당에, 사제가 있댔어. 사람도 고치고 죽은 것도 눕힌다고. 거기로 가. 그 손 보여 줘.」", "en": "The belly wound is deep. Too late. \"Leave it, leave it. A merchant knows a bad trade. ...Ashbrook. Past the vale, a roadside shrine. They say there's a priest. Mends the living, lays the dead. Go there. Show him that hand.\""}, "effects": [{"type": "set_flag", "flag": "heard_ashbrook_healer"}], "end": true},
+    {"id": "mark", "text": {"ko": "「몰라. 아프지도 않아. 이만큼 생겼으면 아파야 되잖아. 안 아파. 그게 더, 염병… 잿개울 사당에 사제가 있댔어. 거기 가 봐.」", "en": "\"Don't know. Doesn't even hurt. Thing like that, it ought to hurt. It doesn't. That's worse, that's... shit. There's a priest at the Ashbrook shrine, they said. Go there.\""}, "effects": [{"type": "set_flag", "flag": "heard_ashbrook_healer"}], "options": [
+      {"text": {"ko": "당신은요? 배에서 피가 나잖아요.", "en": "What about you? Your belly's bleeding."}, "goto": "wound"}
     ]},
-    {"id": "goblins", "text": {"ko": "넷, 다섯. 굶은 눈이었어. 탑 위에 용병 하나가 버티고 있을 거야. 행렬 호위였는데… 고집이 세.", "en": "Four, five. Starving eyes. There's a sellsword holding the tower top. He was our guard... stubborn as a mule."}, "options": [
-      {"text": {"ko": "당신을 두고 갈 순 없어요.", "en": "I can't leave you."}, "goto": "wound"}
+    {"id": "goblins", "text": {"ko": "「넷, 다섯. 눈이 굶었어. 우리 짐을, 빵부터 뜯더라고. …탑 위에 용병 하나가 버티고 있을 거야. 행렬 호위. 고집이 더럽게 세.」", "en": "\"Four, five. Starving eyes. Went through our bags for the bread first. ...There's a sellsword up the tower, still holding, I reckon. Our guard. Stubborn as hell.\""}, "options": [
+      {"text": {"ko": "얘기는 그만하고, 당신부터 봐요. 두고는 못 가요.", "en": "Never mind that. Let me look at you. I'm not leaving you here."}, "goto": "wound"}
     ]},
-    {"id": "tl_stay", "text": {"ko": "(남자의 숨이 조금 느려진다.) 하몬. 하몬 텔. …마차 바닥 판자 하나가 들려. 딸 주려고 산 건데, 셈이 이상하게 됐네. 네가 가져.", "en": "(The man's breathing slows a little.) Harmon. Harmon Tell. …One of the wagon's floorboards lifts up. Bought it for my daughter. The sums came out strange. You have it."}, "effects": [{"type": "set_flag", "flag": "tl_stay_said"}, {"type": "give_item", "item": "potion_of_healing"}], "options": [
-      {"text": {"ko": "…", "en": "…"}, "goto": "wound"}
+    {"id": "tl_stay", "text": {"ko": "남자의 숨이 조금 느려진다. 「하몬. 하몬 텔. …마차 바닥 판자 하나가 들려. 거기 있는 거, 딸 주려고 산 건데. 셈이 이상하게 됐네. 네가 가져.」", "en": "The man's breathing slows a little. \"Harmon. Harmon Tell. ...One of the wagon's floorboards lifts up. What's under it, I bought for my daughter. Sums came out strange. You have it.\""}, "effects": [{"type": "set_flag", "flag": "tl_stay_said"}, {"type": "give_item", "item": "potion_of_healing"}], "options": [
+      {"text": {"ko": "하몬. 손 치워 봐요. 배 좀 볼게요.", "en": "Harmon. Move your hand. Let me see your belly."}, "goto": "wound"}
     ]}
   ],
   "source": "original"

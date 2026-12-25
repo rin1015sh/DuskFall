@@ -17,18 +17,18 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(브루나가 허리의 작은 종을 닦는다. 닦고 또 닦는다. 울리지는 않는다.) 왜요. 장례 예약이면 다음 달까지 꽉 찼어요.", "en": "(Bruna polishes the little bell at his waist. Polishes and polishes. Never rings it.) What? If it's a funeral booking, I'm full till next month."}, "options": [{"text": {"ko": "[이름의 책] 읽어 줄 이름이 있어요.", "en": "[Book of Names] There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "(헌납을 도운 뒤) …브루나?", "en": "(After the tithe) ...Bruna?"}, "requires": ["act1_refugees_given"], "goto": "leaving"}, {"text": {"ko": "그 목소리, 누구요?", "en": "That voice — whose is it?"}, "requires": ["bruna_voice_answered"], "goto": "voice"}, {"text": {"ko": "부르지 말라고 해서 미안해요. 힘들었죠?", "en": "Sorry I told you not to call it. Was it hard?"}, "requires": ["bruna_voice_refused"], "goto": "refused"}, {"text": {"ko": "올루네는 어떤 신이에요?", "en": "What kind of god is Olune?"}, "goto": "olune"}, {"text": {"ko": "꿈이 뭐요? 사제 말고.", "en": "What's your dream? Besides priesthood."}, "goto": "dream"}, {"text": {"ko": "종은 왜 안 울려요?", "en": "Why don't you ring the bell?"}, "goto": "bell"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
+    {"id": "greet", "text": {"ko": "「왜요. 장례 예약이면 다음 달까지 꽉 찼어요.」 브루나가 허리의 작은 종을 닦는다. 엄지로 추를 누르고 있다. 소리가 나지 않게.", "en": "\"What? If it's a funeral booking, I'm full till next month.\" Bruna is polishing the little bell at his waist, thumb on the clapper so it won't make a sound."}, "options": [{"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "브루나, 짐은 왜 싸요?", "en": "Bruna, why are you packing?"}, "requires": ["act1_refugees_given"], "goto": "leaving"}, {"text": {"ko": "그 목소리, 누구예요?", "en": "That voice. Whose is it?"}, "requires": ["bruna_voice_answered"], "goto": "voice"}, {"text": {"ko": "부르지 말라고 해서 미안해요. 힘들었죠?", "en": "Sorry I told you not to call it. Was it hard?"}, "requires": ["bruna_voice_refused"], "goto": "refused"}, {"text": {"ko": "올루네는 어떤 신이에요?", "en": "What kind of god is Olune?"}, "goto": "olune"}, {"text": {"ko": "사제 말고, 하고 싶은 거 있어요?", "en": "Is there anything you want to do, besides being a priest?"}, "goto": "dream"}, {"text": {"ko": "종은 왜 안 울려요?", "en": "Why don't you ring the bell?"}, "goto": "bell"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
     {
       "id": "voice",
       "text": {
-        "ko": "몰라요. 묻지 않았어요. 묻는 순간 대답할 것 같아서. (종을 내려놓는다) 대답이 마음에 안 들면, 그 아이 열은 누가 내려 준 게 되는 거예요?",
-        "en": "I don't know. I didn't ask. I think it'd answer the moment I did. (He sets the bell down.) And if I don't like the answer — then who broke that child's fever?"
+        "ko": "「몰라요. 안 물어봤어요, 물으면 바로 대답할 것 같아서.」 브루나가 종을 신발 옆에 내려놓는다. 「들어 보고 마음에 안 들면요, 그 애 열은 누가 내려 준 게 되는 거예요? 도로 물러요?」",
+        "en": "\"I don't know. I didn't ask, because I think it'd answer straight off.\" Bruna sets the bell down beside his boots. \"And say I don't like what I hear. Then who broke that kid's fever? Do I give it back?\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "애는 나았어요.",
+            "en": "The boy got better."
           },
           "goto": "greet"
         }
@@ -37,14 +37,14 @@
     {
       "id": "refused",
       "text": {
-        "ko": "힘들었죠. 근데 고마워요. 그 목소리 불렀으면 난 아마 계속 불렀을 거예요. 쉬우니까. (웃는다) 장례 사제는 쉬운 거 싫어해야 하는데.",
-        "en": "It was. But thanks. If I'd called it, I'd have kept calling. It's easy. (He laughs.) Funeral priests are supposed to hate easy."
+        "ko": "「힘들었죠. 애는 끙끙대지, 나는 해 줄 게 없지, 이런 염— 아니, 죄송해요, 입이.」 신발 끈을 고쳐 맨다. 「근데 고마워요. 한 번 불렀으면 계속 불렀을 거예요. 쉽거든요. 삽질보다 훨씬.」",
+        "en": "\"It was. The kid moaning away, me with nothing to give him, son of a — no, sorry, my mouth.\" He reties his bootlace. \"But thanks. If I'd called it once, I'd have kept on calling. It's easy. A lot easier than digging.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "욕은 하셔도 돼요.",
+            "en": "You're allowed to swear, you know."
           },
           "goto": "greet"
         }
@@ -53,14 +53,14 @@
     {
       "id": "olune",
       "text": {
-        "ko": "하루를 닫아 주는 엄마. 일 끝내고 신발 벗을 때 그 느낌 있죠? 아, 오늘은 끝났다. 그게 올루네예요. …요즘 아무도 신발을 못 벗어요. 하루가 안 끝나서.",
-        "en": "The mother who closes the day. You know that feeling when you finish work and take your boots off? Ah, today's done. That's Olune. ...Nobody gets to take their boots off these days. The day never ends."
+        "ko": "「하루 닫아 주는 엄마요. 일 끝내고 신발 벗을 때 있죠, 발가락 쫙 펴지고, 아, 오늘은 끝났다. 그게 올루네예요. …요즘은 다들 신발을 못 벗어요. 하루가 안 끝나서.」",
+        "en": "\"The mum who closes up the day. You know when you finish work and pull your boots off, and your toes spread out, and, ah, that's today done? That's Olune. ...Nobody gets their boots off these days. The day won't end.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "그래서 신고 자는군요.",
+            "en": "So that's why you sleep in them."
           },
           "goto": "greet"
         }
@@ -69,8 +69,8 @@
     {
       "id": "dream",
       "text": {
-        "ko": "양조장. 동생 헤다랑. 이름도 정했어요. '하루 끝'. 장례 끝나면 다들 한잔하잖아요. 난 평생 그 한잔을 남이 따라 주는 걸 봤어요. 이젠 내가 따를 거예요. (손가락을 꼽는다) 흑맥주 하나, 꿀술 하나, 그리고 아주 쓴 거 하나. 쓴 건 장례용.",
-        "en": "A brewery. With my sister Heda. I've even picked the name: 'Day's End'. After a funeral, everyone has a drink. All my life I've watched other people pour that drink. Now I'll pour it. (He counts on his fingers.) A stout, a mead, and something very bitter. The bitter one's for funerals."
+        "ko": "「양조장이요. 동생 헤다랑. 이름도 정했어요, '하루 끝'. 장례 끝나면 다들 한잔하잖아요, 난 평생 남이 따라 주는 것만 봤거든.」 손가락을 꼽는다. 「흑맥주 하나, 꿀술 하나, 그리고 아주 쓴 거 하나. 쓴 건 장례용.」",
+        "en": "\"A brewery. With my sister Heda. I've even picked the name, 'Day's End'. After a funeral everyone has a drink, right, and all my life I've just watched other people pour.\" He counts on his fingers. \"A stout, a mead, and something very bitter. The bitter one's for funerals.\""
       },
       "effects": [
         {
@@ -81,8 +81,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "쓴 걸로 한 잔 예약할게요.",
+            "en": "Put me down for the bitter one."
           },
           "goto": "greet"
         }
@@ -91,14 +91,14 @@
     {
       "id": "bell",
       "text": {
-        "ko": "이건 하루를 닫을 때 치는 종이에요. 해가 지는 순간에. (종을 손바닥에 올린다) 해가 안 지니까 칠 때가 없죠. 15년 동안 올루네 사제들 종이 다 이래요. 닦기만 해요.",
-        "en": "This is the bell you ring to close the day. The moment the sun sets. (He sets it on his palm.) The sun doesn't set, so there's never a time to ring it. Every priest of Olune for fifteen years — same thing. We just polish them."
+        "ko": "「해가 딱 넘어갈 때 치는 종이거든요, 이게.」 종을 손바닥에 올려 무게를 단다. 「해가 안 넘어가니 칠 일이 있나요. 올루네 사제들 종이 15년째 다 이래요. 광만 나요. 거울로 써도 돼, 이제.」",
+        "en": "\"You ring this one right when the sun goes under, see.\" He weighs the bell in his palm. \"The sun doesn't go under, so when would I ring it? Every priest of Olune's been the same for fifteen years. All shine. You could shave in it by now.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "칠 날이 오겠죠.",
+            "en": "You'll get to ring it one day."
           },
           "goto": "greet"
         }
@@ -107,8 +107,8 @@
     {
       "id": "leaving",
       "text": {
-        "ko": "(브루나가 이미 사제복을 갈아입었다.) 난 사람을 묻는 사람이에요. 산 사람을 묶어서 보내는 사람이 아니라. (종을 허리에 단다) 당신들 장례는… 아니에요. 그런 말은 안 할래요. 잘 있어요. 진심으로.",
-        "en": "(Bruna has already changed into his travelling robe.) I bury people. I don't tie up the living and send them off. (He hangs the bell at his waist.) Your funerals... no. I won't say that. Take care. I mean it."
+        "ko": "브루나는 벌써 길 떠나는 옷으로 갈아입었다. 「난 사람을 묻는 사람이에요. 산 사람을 묶어서 보내는 사람이 아니라.」 종을 허리에 단다. 「당신들한텐 종도 안—」 입을 다문다. 「…아니에요. 그 말은 안 할래요. 잘 있어요.」",
+        "en": "Bruna has already changed into his travelling robe. \"I bury people. I don't tie up the living and send them off.\" He hangs the bell at his waist. \"For you lot I wouldn't even ring the —\" He shuts his mouth. \"...No. I'm not saying that one. Take care of yourselves.\""
       },
       "effects": [
         {
@@ -125,11 +125,11 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자요. 일어나면 안 돼요, 아침까지. 아, 아침이 없지.",
-        "en": "Sleep well. Don't get up till morning. Oh, right, there's no morning."
+        "ko": "「잘 자요. 아침까지 일어나지 마요. 아, 아침이 없지.」",
+        "en": "\"Sleep well. Don't get up till morning. Oh, right, there isn't one.\""
       },
       "end": true
     },
-  {"id": "names", "text": {"ko": "(브루나가 묻지 않는다. 책을 받아 펴고, 종을 한 번 울린다. 하나씩 읽는다. 좋은 사람이었는지는 말하지 않는다. 이름과, 무엇을 하던 사람인지만. 다 읽으면 줄을 긋는다.) …됐어요. 이제 이건 당신만 아는 이름이 아니에요. 그게 장례예요. 별거 아니죠. 별거 아닌 걸 안 하면 별일이 돼요.", "en": "(Bruna doesn't ask. He takes the book, opens it, rings the bell once, and reads them out one at a time. He doesn't say whether they were good people. Only the name, and what they did. When he's done he draws the lines through.) …There. Now you're not the only one who knows them. That's all a funeral is. It isn't much. It's when you skip it that it turns into something."}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
+  {"id": "names", "text": {"ko": "브루나가 묻지 않는다. 책을 받아 펴고, 종을 한 번 울린다. 하나씩 읽는다. 좋은 사람이었는지는 말하지 않는다. 이름과, 무엇을 하던 사람인지만. 다 읽으면 줄을 긋는다. 「…됐어요. 이제 이건 당신만 아는 이름이 아니에요. 그게 장례예요. 별거 아니죠. 별거 아닌 걸 안 하면 별일이 돼요.」", "en": "Bruna doesn't ask. He takes the book, opens it, rings the bell once, and reads them out one at a time. He doesn't say whether they were good people. Only the name, and what they did. When he's done he draws the lines through. \"…There. Now you're not the only one who knows them. That's all a funeral is. It isn't much. It's when you skip it that it turns into something.\""}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "고마워요, 브루나.", "en": "Thank you, Bruna."}, "goto": "greet"}]}
   ]
 }

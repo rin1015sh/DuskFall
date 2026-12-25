@@ -5,7 +5,7 @@
  "attitude": "indifferent",
  "start": "a",
  "nodes": [
-  {"id": "a", "text": {"ko": "「나한테 말 걸지 마. 나는 벽이야.」", "en": "\"Don't talk to me. I'm a wall.\""}, "end": true}
+  {"id": "a", "text": {"ko": "「말 걸지 마. 나 벽이야. 벽이 대답하는 거 봤냐, 시발.」", "en": "\"Don't talk to me. I'm a wall. You ever seen a fucking wall answer?\""}, "end": true}
  ],
  "source": "original"
 }

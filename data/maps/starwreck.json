@@ -210,8 +210,8 @@
    },
    "fail": {
     "text": {
-     "ko": "하늘에서 불빛 하나가 떨어진다. 배에 닿기 직전에 멈칫하고, 사라지고, 다시 맨 위에서 떨어진다. 같은 자리에서 같은 모양으로 쪼개진다. 소리는 한 박자 늦다.",
-     "en": "A light falls out of the sky. Just before it reaches the wreck it hesitates, vanishes, and begins again from the top. It breaks apart in the same place, in the same shape, every time. The sound comes a beat late."
+     "ko": "하늘에서 불빛이 떨어졌다. 고개를 숙였다 드니 또 떨어진다. 세어 보려다 몇 번째인지 놓친다.",
+     "en": "A light fell from the sky. Look down, look up again, and there's another. You try to keep count and lose it."
     }
    }
   },
@@ -229,7 +229,7 @@
     },
     "unlock": ["sw_survivors"]
    },
-   "fail": {"text": {"ko": "별계 글자로 적은 돌무더기 여덟. 맨 아래 한 줄은 공용어다. 「북쪽 불빛으로 간다. 이렌 콜.」", "en": "Eight cairns marked in astral script. The last line is in Common: \"Going north, toward the light. Iren Kol.\""}}
+   "fail": {"text": {"ko": "별 모양 글자를 새긴 돌무더기들이다. 읽을 수가 없다. 맨 아래 한 줄만 공용어다. 「북쪽 불빛으로 간다. 이렌 콜.」", "en": "Cairns, marked in a script like scattered stars. You can't read it. Only the last line is in Common. \"Going north, toward the light. Iren Kol.\""}}
   },
   {
    "id": "crash_scar",
@@ -247,8 +247,8 @@
    },
    "fail": {
     "text": {
-     "ko": "배가 땅을 긁은 자국이 동쪽에서 왔다. 마지막 순간에 누가 키를 꺾었다. 그러지 않았으면 고요골에 떨어졌을 것이다.",
-     "en": "The furrow runs in from the east. At the last moment someone wrenched the helm over. If they hadn't, the ship would have come down on Stillvale."
+     "ko": "배가 땅을 길게 긁었다. 곧게 오다가 끝에서 휜다. 바위에 튕겼나 싶은데 바위가 없다.",
+     "en": "The ship tore a long groove in the ground. It runs straight, then bends near the end. You'd think it struck a rock, but there's no rock."
     }
    }
   }
@@ -802,8 +802,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「별판을 맞출 때까지 기다리지 못했다. 종도 없이 돛을 접었고, 셋이 날아갔다. 순서가 틀렸다. 선장 오르마.」",
-         "en": "\"I did not wait for the star table to be set. We furled without ringing the bell, and three were lost. The order was wrong. Ormah, Captain.\""
+         "ko": "항해 일지의 마지막 쪽이다. 같은 글을 자꾸 덧써서 새카맣다. 「순서가 틀렸다」와 「선장 오르마」만 읽힌다.",
+         "en": "The last page of the ship's log, written over and over until it's black. All you can read is \"the order was wrong\" and \"Ormah, Captain.\""
         }
        }
       },
@@ -823,8 +823,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「하나, 별판. 둘, 종. 셋, 돛. 넷, 심장은 맨 마지막에.」 밑에 낙서. 「외웠음. 피오.」",
-         "en": "\"One, the star table. Two, the bell. Three, the sail. Four, the heart, always last.\" Beneath it someone scrawled: \"Learned it. Pio.\""
+         "ko": "하늘이 비틀릴 때의 수칙이다. 「하나, 별판부터. 둘, 종.」 셋째 줄은 손때에 묻혔다. 끝줄은 「심장」이다. 피오라는 사람의 낙서가 있다.",
+         "en": "Rules for when the sky bends. \"One, the star table. Two, the bell.\" The third line is lost under fingermarks. The last says \"heart.\" Someone called Pio has scribbled below."
         }
        }
       },
@@ -842,7 +842,7 @@
         },
         "unlock": ["sw_loop_math"]
        },
-       "fail": {"text": {"ko": "바늘이 한 시간을 가고 되돌아온다. 식 어딘가가 틀렸다는 것까지는 알겠다.", "en": "The needle runs one hour and springs back. Something in the equation is wrong. That much is clear."}}
+       "fail": {"text": {"ko": "바늘이 되돌아올 때마다 식을 처음부터 짚는다. 분명 어딘가 틀렸다. 이 하늘에 맞지 않는 줄이 있는데 찾지 못하겠다.", "en": "Each time the needle springs back you go through the equation again from the top. It's wrong somewhere. One of these lines doesn't fit this sky, and you can't find which."}}
       }
      ]
     },
@@ -923,7 +923,7 @@
          "en": "The rail is bent outward in three places, a handprint at each. Every hour the prints appear, and every hour, one after another, they let go. If the bell had rung first they would have held on."
         }
        },
-       "fail": {"text": {"ko": "난간이 세 군데 바깥으로 휘었다. 손자국이 하나씩 있다.", "en": "The rail is bent outward in three places, a handprint at each."}}
+       "fail": {"text": {"ko": "난간이 군데군데 휘었다. 휜 데를 잡으니 방금까지 누가 쥐던 것처럼 미지근하다. 갑판에는 다른 사람이 없다.", "en": "The rail is bent in places. Take hold of one and it's faintly warm, as if someone had only just let go. There's no one else on deck."}}
       }
      ]
     }
@@ -985,7 +985,7 @@
          "en": "A blindfolded figure with arms spread wide. The ship's name and motto are on the plate below. \"The Answerer. When the sky calls, we go.\" Twenty years ago this sky called, and one ship answered."
         }
        },
-       "fail": {"text": {"ko": "눈을 가린 사람이 두 팔을 벌리고 있다. 밑판에 배 이름이 있다. 「<대답하는 이>」.", "en": "A blindfolded figure with arms spread wide. The plate bears the ship's name: \"The Answerer.\""}}
+       "fail": {"text": {"ko": "눈을 가린 사람이 두 팔을 벌리고 있다. 맞이하는 것 같기도 하고 떨어지는 것 같기도 하다. 밑판은 그을음에 덮였다.", "en": "A blindfolded figure, arms spread wide. It could be a welcome. It could be a fall. Soot has covered the plate below."}}
       }
      ]
     }

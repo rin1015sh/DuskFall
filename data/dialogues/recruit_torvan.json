@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "멈춰. 거기서. …고블린은 아니군. 그럼 됐다. 가던 길 가.",
-        "en": "Stop. Right there. ...Not goblins. Fine, then. Go on your way."
+        "ko": "「멈춰. 거기서. …고블린 아니군. 됐다. 가던 길 가.」",
+        "en": "\"Stop. Right there. ...Not goblins. Fine. Go on your way.\""
       },
       "auto": [
         {
@@ -23,8 +23,8 @@
           "dc": 10,
           "tag": "torvan_leg_hurt",
           "line": {
-            "ko": "(의학) 왼쪽 다리를 감싼 천이 검붉다. 서 있는 것도 버티는 중이다.",
-            "en": "(Medicine) The cloth around his left leg is dark with blood. Standing is an effort."
+            "ko": "왼쪽 다리를 감싼 천이 검붉다. 벽에서 등을 떼지 않는다.",
+            "en": "The cloth around his left leg is dark with blood. He keeps his back against the wall."
           }
         },
         {
@@ -33,8 +33,8 @@
           "dc": 12,
           "tag": "torvan_sees_mark",
           "line": {
-            "ko": "(통찰) 그의 눈이 당신 손등의 낙인에 꽂혔다가 비켜 간다.",
-            "en": "(Insight) His eyes catch on the mark on your hand, then slide away."
+            "ko": "눈이 당신 손등의 낙인에 꽂혔다가 비켜 간다.",
+            "en": "His eyes catch on the mark on your hand, then slide away."
           }
         }
       ],
@@ -48,8 +48,8 @@
         },
         {
           "text": {
-            "ko": "[의학] 그 다리로는 못 내려가.",
-            "en": "[Medicine] You won't get down on that leg."
+            "ko": "그 다리로는 못 내려가요. 천부터 다시 감죠.",
+            "en": "You won't get down on that leg. Let me rebind it first."
           },
           "requires": [
             "torvan_leg_hurt"
@@ -64,15 +64,15 @@
         },
         {
           "text": {
-            "ko": "같이 내려갑시다. 혼자는 무리요.",
+            "ko": "같이 내려가요. 혼자서는 무리예요.",
             "en": "Come down with us. You can't do this alone."
           },
           "goto": "stubborn"
         },
         {
           "text": {
-            "ko": "당신도 그 표식이 있지?",
-            "en": "You've got the mark too, don't you?"
+            "ko": "왜 제 손을 봐요? 당신도 있는 거죠, 이 표식.",
+            "en": "Why are you looking at my hand? You've got it too, don't you? The mark."
           },
           "requires": [
             "torvan_sees_mark"
@@ -91,8 +91,8 @@
         },
         {
           "text": {
-            "ko": "[위협] 여기서 죽을 거면 칼이나 두고 가.",
-            "en": "[Intimidation] If you're dying up here, leave the sword."
+            "ko": "여기서 죽을 거면 칼은 두고 죽어. 내가 쓰게.",
+            "en": "If you're dying up here, leave the sword. I'll use it."
           },
           "check": {
             "ability": "cha",
@@ -104,8 +104,8 @@
         },
         {
           "text": {
-            "ko": "알아서 해요.",
-            "en": "Suit yourself."
+            "ko": "그럼 알아서 버텨요.",
+            "en": "Suit yourself, then. Hold on up here."
           },
           "goto": "later"
         }
@@ -114,8 +114,8 @@
     {
       "id": "caravan",
       "text": {
-        "ko": "행렬은 열넷이었다. 지금은 나 하나. 하늘이 꿀렁하고, 다들 손을 쥐고 쓰러지고, 그다음이 고블린이었지. 싸운 건 나 하나였다. 칭찬받을 일은 아니고.",
-        "en": "Fourteen in the caravan. Now it's me. The sky lurched, everyone grabbed their hands and dropped, and then came the goblins. I was the only one who fought. Nothing to be proud of."
+        "ko": "「열넷이었다. 지금은 나 하나. 하늘이 꿀렁했고, 다들 손을 쥐고 쓰러졌다. 그다음이 고블린. 서 있던 건 나뿐이었다. 호위는 나였고.」",
+        "en": "\"Fourteen. Now one. The sky lurched. Everyone grabbed their hands and dropped. Then goblins. I was the only one standing. And I was the guard.\""
       },
       "options": [
         {
@@ -130,8 +130,8 @@
     {
       "id": "mark",
       "text": {
-        "ko": "…있다. 왼쪽 손등. 해 반쪽 같은 거. 아프진 않아. 이상하게… 아프진 않다.",
-        "en": "...I do. Left hand. Like half a sun. Doesn't hurt. Strange... it doesn't hurt."
+        "ko": "「…있다. 왼손. 해 반쪽.」 손을 쥐었다 편다. 「안 아파. 칼도 쥐어진다. 이상한 건 그거다.」",
+        "en": "\"...I do. Left hand. Half a sun.\" He closes the hand and opens it. \"Doesn't hurt. Still holds a sword. That's what's strange.\""
       },
       "options": [
         {
@@ -153,8 +153,8 @@
     {
       "id": "mark2",
       "text": {
-        "ko": "글쎄. 그게 생긴 밤에 꿈을 꿨다. 오래된 꿈. (말을 끊는다) 됐다. 꿈 얘기는 애들이나 하는 거지.",
-        "en": "Maybe. The night it came, I dreamed. An old dream. (He cuts himself off.) Enough. Dreams are for children."
+        "ko": "「글쎄. 생긴 날 꿈을 꿨다. 문이 하나 있는데…」 끈을 당겨 맨다. 「됐다. 다리나 보자. 됐어.」",
+        "en": "\"Maybe. The night it came, I dreamed. There was a gate...\" He pulls a strap tight. \"Enough. Let's see to the leg. Enough.\""
       },
       "options": [
         {
@@ -169,8 +169,8 @@
     {
       "id": "horse",
       "text": {
-        "ko": "…그거. (한참 말이 없다) 다 깎지도 못한 걸 뭐 하러 주워 왔어. (받아서 주머니에 넣는다. 손이 오래 주머니 안에 있다) …고맙다.",
-        "en": "...That. (A long silence.) Why'd you pick that up, it's not even finished. (He takes it and pockets it. His hand stays in the pocket a long time.) ...Thanks."
+        "ko": "「…그거.」 손이 먼저 나온다. 「다리 하나 덜 깎았다. 뭐 하러 주워 왔어.」 받아서 주머니에 넣는다. 손은 주머니에서 나오지 않는다. 「…고맙다.」",
+        "en": "\"...That.\" His hand comes out before he does. \"One leg's not finished. What'd you pick that up for.\" He puts it in his pocket. The hand stays in there. \"...Thanks.\""
       },
       "effects": [
         {
@@ -191,8 +191,8 @@
     {
       "id": "accept_help",
       "text": {
-        "ko": "…그래. 고집 부릴 때가 아니지. 손 좀 빌리자. 고맙다는 말은 살아서 내려간 다음에 하지.",
-        "en": "...Right. Not the time to be stubborn. Lend me a hand. I'll say thanks once we're down alive."
+        "ko": "「…그래. 어깨 좀 빌리자. 왼쪽으로 서. 고맙단 말은 살아서 내려간 다음에 하지.」",
+        "en": "\"...Right. Lend me a shoulder. Stand on my left. Thanks can wait till we're down alive.\""
       },
       "effects": [
         {
@@ -208,14 +208,14 @@
     {
       "id": "stubborn",
       "text": {
-        "ko": "내려갈 수 있다. 시간이 좀 걸릴 뿐이지.",
-        "en": "I can get down. It'll just take a while."
+        "ko": "「내려간다. 내 발로. 시간이 좀 걸릴 뿐이다.」",
+        "en": "\"I'll get down. On my own feet. It takes time, that's all.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 고블린이 그 시간을 줄 것 같아요?",
-            "en": "[Persuasion] Think the goblins will give you that while?"
+            "ko": "고블린이 그 시간을 줄 것 같아요?",
+            "en": "Think the goblins will give you that time?"
           },
           "check": {
             "ability": "cha",
@@ -228,7 +228,7 @@
         {
           "text": {
             "ko": "그럼 아래 고블린부터 치우고 올게요.",
-            "en": "Then we'll clear the goblins first."
+            "en": "Then we'll clear out the goblins first and come back."
           },
           "goto": "later"
         }
@@ -237,16 +237,16 @@
     {
       "id": "stubborn_end",
       "text": {
-        "ko": "됐다. 가. …정말 필요하면 부르지.",
-        "en": "Enough. Go. ...If I really need you, I'll call."
+        "ko": "「올라오면 하나씩 받으면 된다. 계단이 좁다.」 칼을 무릎에 얹는다. 「가. …필요하면 부른다.」",
+        "en": "\"If they come up, I take them one at a time. Stairs are narrow.\" He lays the sword across his knees. \"Go. ...If I need you, I'll call.\""
       },
       "end": true
     },
     {
       "id": "forced",
       "text": {
-        "ko": "하. 말은 고약한데 틀린 말은 아니군. 좋다, 같이 가 주지. 대신 등 뒤는 조심해.",
-        "en": "Hah. Nasty way of putting it, but not wrong. Fine, I'll come. Watch your back, though."
+        "ko": "「하. 말 한번 더럽게 하는군. 틀린 말은 아니고.」 벽을 짚고 일어선다. 「가자. 너희가 앞에 서라. 내 뒤엔 서지 마.」",
+        "en": "\"Hah. That's a filthy way to say it. Not wrong, though.\" He gets up, one hand on the wall. \"Move. You lot in front. Nobody stands behind me.\""
       },
       "effects": [
         {
@@ -266,16 +266,16 @@
     {
       "id": "scoff",
       "text": {
-        "ko": "(코웃음) 칼은 내 손에 있을 때 제일 쓸모 있다. 가라.",
-        "en": "(He snorts.) A sword's most useful in my hand. Go."
+        "ko": "「이 칼?」 뽑지도 않는다. 손만 얹는다. 「와서 가져가 봐. …못 하겠으면 꺼져.」",
+        "en": "\"This sword?\" He doesn't draw it. Just rests a hand on it. \"Come and take it. ...No? Then piss off.\""
       },
       "end": true
     },
     {
       "id": "later",
       "text": {
-        "ko": "그래. 가.",
-        "en": "Right. Go."
+        "ko": "「그래. 가. 계단 셋째 단 조심하고.」",
+        "en": "\"Right. Go. Watch the third step.\""
       },
       "end": true
     }

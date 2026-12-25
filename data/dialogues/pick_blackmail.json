@@ -12,8 +12,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(손목을 잡는다. 목소리는 오히려 낮다) 쉿. 소리 지르면 저도 귀찮아져요. 금화 서른닢이면 저는 그냥 손이 따뜻했던 걸로 할게요.",
-    "en": "(A hand closes on your wrist. The voice drops, if anything.) Shh. If I shout, it's a bother for me as well. Thirty gold, and I'll remember it as a warm hand."
+    "ko": "누가 손목을 잡는다. 목소리는 오히려 낮다. 「쉿. 소리 지르면 저도 귀찮아져요. 금화 서른 닢이면 저는 그냥 손이 따뜻했던 걸로 할게요.」",
+    "en": "A hand closes on your wrist. The voice drops, if anything. \"Shh. If I shout, it's a bother for me as well. Thirty gold, and I'll remember it as a warm hand.\""
    },
    "options": [
     {
@@ -32,8 +32,8 @@
     },
     {
      "text": {
-      "ko": "[위협] 그 손목, 놓는 게 좋을 거예요.",
-      "en": "[Intimidation] You'll want to let go of that wrist."
+      "ko": "그 손목, 놔. 손가락 다섯 개 다 쓰고 싶으면.",
+      "en": "Let go of the wrist. If you want to keep using all five fingers."
      },
      "check": {
       "ability": "cha",
@@ -45,8 +45,8 @@
     },
     {
      "text": {
-      "ko": "소리 질러 봐요.",
-      "en": "Go on, shout."
+      "ko": "질러 봐요. 당신도 귀찮아진다면서요.",
+      "en": "Go on, shout. You said it'd be a bother for you too."
      },
      "goto": "shout"
     }
@@ -55,8 +55,8 @@
   {
    "id": "ok",
    "text": {
-    "ko": "(손목을 놓고 소매까지 매만져 준다) 좋은 하루 보내세요. 아, 저쪽 큰 모자 쓴 사람은 안 돼요. 제 사촌이에요.",
-    "en": "(They let go, and even straighten your cuff.) Have a pleasant day. Oh, and not the one in the big hat. That's my cousin."
+    "ko": "손목을 놓고 소매까지 매만져 준다. 「좋은 하루 보내세요. 아, 저쪽 큰 모자 쓴 사람은 안 돼요. 제 사촌이에요.」",
+    "en": "They let go, and even straighten your cuff. \"Have a pleasant day. Oh, and not the one in the big hat. That's my cousin.\""
    },
    "options": [
     {
@@ -75,8 +75,8 @@
   {
    "id": "scared",
    "text": {
-    "ko": "(손을 놓는다) …농담이었어요. 여기서는 다들 이런 농담을 해요.",
-    "en": "(They let go.) …I was joking. Everyone here jokes like that."
+    "ko": "손이 떨어진다. 손가락을 하나씩 접어 소매 속에 넣는다. 「…농담이었어요. 여기서는 다들 이런 농담을 해요.」",
+    "en": "The hand comes off. The fingers fold away into a sleeve, one by one. \"…I was joking. Everyone here jokes like that.\""
    },
    "options": [
     {
@@ -98,7 +98,7 @@
     }
    ]
   },
-  {"id": "shout", "text": {"ko": "도둑이야! (너무 큰 소리라 저도 놀란 얼굴이다)", "en": "Thief! (It comes out so loud that even they look startled.)"}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "pocket", "do": "report"}, {"type": "end"}]}], "pose": "startle"}
+  {"id": "shout", "text": {"ko": "「도둑이야!」 너무 큰 소리라 저도 놀란 얼굴이다.", "en": "\"Thief!\" It comes out so loud that even they look startled."}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "pocket", "do": "report"}, {"type": "end"}]}], "pose": "startle"}
  ],
  "source": "original"
 }

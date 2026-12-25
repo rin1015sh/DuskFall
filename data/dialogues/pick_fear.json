@@ -12,14 +12,14 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(손목을 잡을 생각도 못 한다. 뒤로 물러서다 넘어질 뻔한다) 가져가요. 이게 다예요. 정말로 이게 다예요.",
-    "en": "(They don't even think to grab your wrist. They nearly fall, backing away.) Take it. That's all there is. Really, that's all."
+    "ko": "손목을 잡을 생각도 못 한다. 뒤로 물러서다 넘어질 뻔한다. 「가져가요. 이게 다예요. 정말로 이게 다예요.」",
+    "en": "They don't even think to grab your wrist. They nearly fall, backing away. \"Take it. That's all there is. Really, that's all.\""
    },
    "options": [
     {
      "text": {
-      "ko": "(돌아선다) 못 본 걸로 해 줘요.",
-      "en": "(Turn away) Pretend you never saw me."
+      "ko": "(돌아선다) 넣어 둬요. 서로 못 본 걸로 해요.",
+      "en": "(Turn away) Put it away. We never saw each other."
      },
      "goto": "leave_it",
      "effects": [
@@ -72,8 +72,8 @@
   {
    "id": "leave_it",
    "text": {
-    "ko": "…네. (주머니를 두 손으로 덮고 선다) 네, 아무것도 못 봤어요.",
-    "en": "…Yes. (They stand with both hands over the pocket.) Yes. I saw nothing."
+    "ko": "「…네.」 주머니를 두 손으로 덮고 선다. 「네, 네. 아무것도 못 봤어요.」",
+    "en": "\"…Yes.\" They stand with both hands over the pocket. \"Yes, yes. I saw nothing.\""
    },
    "options": [
     {
@@ -92,8 +92,8 @@
   {
    "id": "take",
    "text": {
-    "ko": "(세지도 않고 건넨다. 그리고 서둘러 걸어간다. 뛰지 않으려고 애쓰는 걸음이다)",
-    "en": "(They hand it over without counting, then walk off quickly, trying hard not to run.)"
+    "ko": "세지도 않고 건넨다. 그리고 서둘러 걸어간다. 뛰지 않으려고 애쓰는 걸음이다.",
+    "en": "They hand it over without counting, then walk off quickly, trying hard not to run."
    },
    "options": [
     {
@@ -120,8 +120,8 @@
   {
    "id": "give",
    "text": {
-    "ko": "…왜요? (한참 뒤에 묻는다. 손바닥을 접지도 못한 채)",
-    "en": "…Why? (It takes them a while to ask. Their palm is still open.)"
+    "ko": "「…왜요?」 당신이 돌아선 뒤에야 묻는다. 손바닥을 접지도 못한 채다.",
+    "en": "\"…Why?\" They only ask once you've turned away. Their palm is still open."
    },
    "options": [
     {

@@ -7,22 +7,22 @@
   "on_spot": {"map": "ashbrook_vale", "examine": "den_victim", "requires": ["corpse", "!dead_trapper_done"]},
   "start": "ask",
   "nodes": [
-    {"id": "ask", "text": {"ko": "(실 안에서 입이 움직인다.) …이빨. 이빨 조심.", "en": "(The mouth moves inside the silk.) …Teeth. Mind the teeth."}, "options": [
-      {"text": {"ko": "덫은 어디 묻었지?", "en": "Where did you bury the traps?"}, "requires": ["!dead_trapper_q0"], "goto": "a0"},
-      {"text": {"ko": "짐은 어디에?", "en": "Where's your pack?"}, "requires": ["!dead_trapper_q1"], "goto": "a1"},
-      {"text": {"ko": "거미가 왜 안 먹었지?", "en": "Why didn't the spiders eat you?"}, "requires": ["!dead_trapper_q2"], "goto": "a2"},
-      {"text": {"ko": "이제 쉬세요.", "en": "Rest now."}, "goto": "rest"}
+    {"id": "ask", "text": {"ko": "실 안에서 입이 움직인다. 「…이빨. 이빨 조심.」", "en": "The mouth moves inside the silk. \"...Teeth. Mind the teeth.\""}, "options": [
+      {"text": {"ko": "덫은 어디에 묻었어요?", "en": "Where did you bury the traps?"}, "requires": ["!dead_trapper_q0"], "goto": "a0"},
+      {"text": {"ko": "짐은 어디 있어요?", "en": "Where's your pack?"}, "requires": ["!dead_trapper_q1"], "goto": "a1"},
+      {"text": {"ko": "거미가 왜 당신을 안 먹었어요?", "en": "Why didn't the spiders eat you?"}, "requires": ["!dead_trapper_q2"], "goto": "a2"},
+      {"text": {"ko": "조심할게요. 이제 쉬세요.", "en": "We'll be careful. Rest now."}, "goto": "rest"}
     ]},
-    {"id": "a0", "text": {"ko": "숲 어귀. 칼집 셋. 그 왼쪽. 하나 더. 굴 앞. 내가 묻고 내가 밟았다.", "en": "Mouth of the wood. Three notches. Left of them. One more, at the burrow. I buried it. I stepped in it."}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q0"}, {"type": "xp", "add": 40}], "options": [
+    {"id": "a0", "text": {"ko": "「숲 어귀. 칼집 셋. 그 왼쪽. 하나 더. 굴 앞. 내가 묻고 내가 밟았다.」", "en": "\"Mouth of the wood. Three notches. Left of them. One more, at the burrow. I buried it. I stepped in it.\""}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q0"}, {"type": "xp", "add": 40}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a1", "text": {"ko": "안쪽 굴. 자루. 물약 둘. 아껴 뒀다. 아끼면 안 되는 거였다.", "en": "Inner burrow. A sack. Two potions. I was saving them. That was the mistake."}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q1"}], "options": [
+    {"id": "a1", "text": {"ko": "「안쪽 굴. 자루. 물약 둘. 아껴 뒀다. 아끼면 안 되는 거였다.」", "en": "\"Inner burrow. A sack. Two potions. I was saving them. That was the mistake.\""}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q1"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a2", "text": {"ko": "새끼 넷. 덫에. 나는 못 봤다고 했다. 봤다.", "en": "Four little ones. In my traps. I said I hadn't seen. I saw."}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q2"}], "options": [
+    {"id": "a2", "text": {"ko": "「새끼 넷. 덫에. 나는 못 봤다고 했다. 봤다.」", "en": "\"Four little ones. In my traps. I said I hadn't seen. I saw.\""}, "effects": [{"type": "set_flag", "flag": "dead_trapper_q2"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "rest", "text": {"ko": "(실이 한 번 부풀었다 꺼진다.)", "en": "(The silk swells once, and sinks.)"}, "effects": [{"type": "set_flag", "flag": "dead_trapper_done"}], "end": true}
+    {"id": "rest", "text": {"ko": "실이 한 번 부풀었다 꺼진다.", "en": "The silk swells once, and sinks."}, "effects": [{"type": "set_flag", "flag": "dead_trapper_done"}], "end": true}
   ],
   "source": "original"
 }

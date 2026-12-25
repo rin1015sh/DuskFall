@@ -449,7 +449,7 @@
         "en": "Every lid has been pushed aside from within, none of them forced. Bare footprints cross the dust in a line toward the stair. No one ran, no one wandered. They went where they always went, at the hour they always did."
        }
       },
-      "fail": {"text": {"ko": "뚜껑이 모두 안에서 밀려 있다. 관은 비었다.", "en": "Every lid has been pushed aside from within. The coffins are empty."}}
+      "fail": {"text": {"ko": "석관이 모두 비었다. 깨진 뚜껑은 하나도 없다. 도둑이 든 것치고는 너무 얌전하다.", "en": "All the coffins are empty, and not one lid is broken. For grave robbers, they were very tidy."}}
      }
     ],
     "mood": {"exposure": 0.8, "tint": [0.84, 0.98, 1.12], "shadow": [0.62, 0.8, 1.08]}
@@ -512,7 +512,7 @@
          "en": "The children who polished the bells carved their names here, dozens of them. At the very bottom, crooked: \"Bruna.\" A hand's breadth above it, neat and much older: \"Serei.\""
         }
        },
-       "fail": {"text": {"ko": "벽에 작은 이름들이 빼곡히 새겨져 있다.", "en": "The wall is thick with small carved names."}}
+       "fail": {"text": {"ko": "벽에 작은 이름들이 빼곡하다. 낮은 데일수록 글씨가 삐뚤다. 아는 이름이 있을 것 같은데 빛이 모자란다.", "en": "The wall is thick with small carved names, and the lower they are the more they wander. There might be one you know, if there were light enough."}}
       }
      ]
     },
@@ -767,7 +767,7 @@
         "en": "Wooden name tags are heaped on the altar, for those who were to be buried the day the sun stopped. The ink has run on all but one, which is dry. The place for a name is blank. On the back: \"For the goddess. To be written when she ends.\""
        }
       },
-      "fail": {"text": {"ko": "제단에 나무 이름표가 쌓여 있다. 물에 불어 글씨가 번졌다.", "en": "Wooden name tags are heaped on the altar. The ink has run."}}
+      "fail": {"text": {"ko": "제단에 나무 이름표가 쌓여 있다. 글씨가 번져 이름이 되지 못한다. 손에 닿은 것 하나가 다른 것과 느낌이 달랐다.", "en": "Wooden name tags are heaped on the altar, their ink run past reading. One of them felt different from the others in the hand."}}
      }
     ]
    }
@@ -1026,7 +1026,7 @@
      "en": "Every grave in the garden stands open, the earth pushed outward. No one dug these. They walked out. Every set of footprints leads north, to the cloister."
     }
    },
-   "fail": {"text": {"ko": "정원의 무덤이 모두 열려 있다. 비어 있다.", "en": "Every grave in the garden stands open. All of them are empty."}}
+   "fail": {"text": {"ko": "무덤마다 비어 있다. 둔덕이 삽으로 판 모양과 다르다. 바닥이 어지러워 그다음은 읽히지 않는다.", "en": "Every grave is empty. The mounds aren't the shape a spade leaves. The ground is too churned to tell you what came next."}}
   },
   {
    "id": "fallen_bell",
@@ -1056,7 +1056,7 @@
      "en": "The water is waist-deep, not ankle-deep. Only the tips of the headstones show, and funeral lanterns drift between them. It doesn't flow, but it trembles, very faintly, at regular times: whenever a bell ought to ring. Set the bells upright and this water might remember where to go."
     }
    },
-   "fail": {"text": {"ko": "비석 끝만 물 위로 나와 있다. 장례 등이 그 사이를 떠다닌다.", "en": "Only the tips of the headstones show above the water. Funeral lanterns drift between them."}}
+   "fail": {"text": {"ko": "비석 끝만 물 위로 나와 있다. 등이 떠다니다 비석에 부딪힌다. 고인 물인데 수면이 이따금 저 혼자 떨린다.", "en": "Only the tips of the headstones clear the water. A lantern drifts into one and turns away. It's standing water, but now and then the surface shivers by itself."}}
   }
  ],
  "flags": [

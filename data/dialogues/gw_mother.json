@@ -7,43 +7,43 @@
   "start": "greet",
   "starts": [{"requires": ["gw_mother_spared"], "node": "full"}],
   "on_enter": {"map": "greyear_warren", "zone": "mother_cap", "npc": "mother_cap", "requires": ["!gw_mother_asleep", "!gw_mother_spared", "!gw_mother_burned"]},
-  "after": [{"who": "isern", "text": {"ko": "「방금 무엇을 잃었는지 기억나나요? …그렇군요. 적어 두었어야 했는데.」", "en": "\"Do you remember what you just lost? ...I see. I should have written it down.\""}, "requires": ["gw_mother_spared"]}, {"who": "iren", "text": {"ko": "「굶주린 것이 다 악한 것은 아니지. 그래도 재워 줘서 다행이야.」", "en": "\"Not every hungry thing is wicked. Still, I'm glad you let it sleep.\""}, "requires": ["gw_mother_asleep"]}],
+  "after": [{"who": "isern", "text": {"ko": "방금 무엇을 내주었는지 기억나요? …그렇군요. 잃기 전에 목록을 만들어 두었어야 했는데, 잃고 나면 무엇을 적어야 하는지부터 모르게 되니까요.", "en": "Do you remember what you just gave away? ...I see. We ought to have made a list beforehand, since once a thing is gone one no longer knows what it was one should have written down."}, "requires": ["gw_mother_spared"]}, {"who": "iren", "text": {"ko": "배가 고픈 게 죄는 아니잖아요. 그래도… 재워 줘서 다행이에요. 자는 동안은 안 고플 테니까요.", "en": "Being hungry isn't a sin. Still... I'm glad you let it sleep. It won't feel it, asleep."}, "requires": ["gw_mother_asleep"]}],
   "nodes": [
     {"id": "greet", "text": {"ko": "굴 가운데 붉은 갓이 숨을 쉰다. 목소리는 귀가 아니라 꿈에서 들린다. 니브를 닮은 목소리, 아이 목소리, 당신이 아는 누군가의 목소리. 「깨어 있는 것들이구나. 오랜만이야. 깨어 있는 꿈은 맛이 세지.」", "en": "In the middle of the cavern a red cap breathes. The voice comes not to your ears but to your dreams. It sounds like Niv, then like a child, then like someone you know. \"Waking ones. It's been so long. Waking dreams have such a strong taste.\""}, "options": [
-      {"text": {"ko": "「새끼들을 왜 붙들고 있지?」", "en": "\"Why are you holding on to the children?\""}, "goto": "why"},
-      {"text": {"ko": "「새끼들은 이미 데려갔다.」", "en": "\"The children are already gone.\""}, "requires": ["gw_kids_moved"], "goto": "gone"},
-      {"text": {"ko": "불을 켠다.", "en": "Light a flame."}, "goto": "fight"}
+      {"text": {"ko": "애들은 왜 붙들고 있어?", "en": "Why are you holding on to the children?"}, "goto": "why"},
+      {"text": {"ko": "새끼들은 벌써 데려갔어. 네 품은 비었어.", "en": "We've already taken the little ones. Your arms are empty."}, "requires": ["gw_kids_moved"], "goto": "gone"},
+      {"text": {"ko": "(불을 켠다)", "en": "(Light a flame)"}, "goto": "fight"}
     ]},
-    {"id": "why", "text": {"ko": "「너희 왕의 저녁이 저 애들을 바스러뜨리려 했어. 나는 뿌리를 감았지. 열다섯 해 동안 귀털 하나 안 상했어. 그 대신 꿈을 조금 먹었고. 공정하지 않니? 너희가 나를 태우면 저 애들은 오늘부터 닳기 시작해.」 거짓말이 아니다. 전부를 말한 것도 아니다.", "en": "\"The evening of your king would have crumbled them. I wound my roots around them. Fifteen years, and not a hair on their ears is harmed. In return I ate a few dreams. Isn't that fair? Burn me, and they begin to wear away today.\" It isn't a lie. It isn't all of it, either."}, "options": [
-      {"text": {"ko": "「꿈이 셋밖에 안 남았다던데.」", "en": "\"The child says there are only three dreams left.\""}, "requires": ["gw_dreams_running_out"], "goto": "three"},
-      {"text": {"ko": "「그럼 계속 지켜라. 대신 내 꿈 하나를 두고 가겠다.」", "en": "\"Then keep them safe. I'll leave you one of my own dreams.\""}, "goto": "spare"},
-      {"text": {"ko": "「새끼들을 놓아라.」", "en": "\"Let them go.\""}, "check": {"ability": "cha", "skill": "intimidation", "dc": 17}, "success": "sleep", "fail": "fight"},
-      {"text": {"ko": "「끝내자.」", "en": "\"Let's end this.\""}, "goto": "fight"},
+    {"id": "why", "text": {"ko": "「너희 왕의 저녁이 저 애들을 바스러뜨리려 했어. 나는 뿌리를 감았지. 열다섯 해 동안 귀털 하나 안 상했어. 그 대신 꿈을 조금 먹었고. 공정하지 않니? 너희가 나를 태우면 저 애들은 오늘부터 닳기 시작해.」 말하는 동안 뿌리 끝 몇 가닥이 갓 밑으로 슬며시 들어간다.", "en": "\"The evening of your king would have crumbled them. I wound my roots around them. Fifteen years, and not a hair on their ears is harmed. In return I ate a few dreams. Isn't that fair? Burn me, and they begin to wear away today.\" As it speaks, a few root-tips slip out of sight beneath the cap."}, "options": [
+      {"text": {"ko": "꿈이 셋밖에 안 남았다던데. '조금' 먹었다고?", "en": "There are only three dreams left, I hear. That's 'a few'?"}, "requires": ["gw_dreams_running_out"], "goto": "three"},
+      {"text": {"ko": "그럼 계속 지켜 줘. 대신 내 꿈을 하나 두고 갈게.", "en": "Then keep them safe. I'll leave you one of my own dreams."}, "goto": "spare"},
+      {"text": {"ko": "놔. 하나도 남김없이. 안 놓으면 뿌리부터 태운다.", "en": "Let go. Every one of them. Or I start burning at the roots."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 17}, "success": "sleep", "fail": "fight"},
+      {"text": {"ko": "말은 됐어. 여기서 끝내자.", "en": "Enough talk. We end this here."}, "goto": "fight"},
       {"text": {"ko": "뿌리 끝이 하얗게 말랐네. 배부른 게 아니라 굶고 있잖아.", "en": "Your root-tips are white and dry. You're not full. You're starving."}, "requires": ["class:druid|class:ranger|class:warlock", "!tl_taste_said"], "goto": "tl_taste"}
     ]},
-    {"id": "three", "text": {"ko": "숨이 멎는다. 처음으로. 「…그래. 셋. 그다음엔 걷게 되겠지. 저 바깥 것들처럼. 나도 처음엔 이러려던 게 아니야. 배가 고팠고, 저 애들은 따뜻했어.」", "en": "The breathing stops, for the first time. \"...Yes. Three. After that they'll walk, like the ones outside. I never meant it to come to this. I was hungry, and they were warm.\""}, "options": [
-      {"text": {"ko": "(자연) 「홀씨로 돌아가 자라. 겨울을 나는 버섯처럼.」", "en": "(Nature) \"Go back to spores and sleep, the way mushrooms wait out the winter.\""}, "check": {"ability": "int", "skill": "nature", "dc": 14}, "success": "sleep", "fail": "fight"},
-      {"text": {"ko": "「내 꿈을 하나 주지. 저 셋은 남겨 둬.」", "en": "\"Take one of mine, and leave them their three.\""}, "goto": "spare"},
-      {"text": {"ko": "「그러니까 끝내야 한다.」", "en": "\"That's why this has to end.\""}, "goto": "fight"}
+    {"id": "three", "text": {"ko": "갓의 숨이 멎는다. 「…그래. 셋. 그다음엔 걷게 되겠지. 저 바깥 것들처럼. 나도 이러려던 게 아니야. 배가 고팠고, 저 애들은 따뜻했어.」", "en": "The breathing stops. \"...Yes. Three. After that they'll walk, like the ones outside. I never meant it to come to this. I was hungry, and they were warm.\""}, "options": [
+      {"text": {"ko": "홀씨로 돌아가서 자. 겨울 나는 버섯처럼. 그러면 안 고파.", "en": "Go back to spores and sleep, like mushrooms in winter. You won't be hungry then."}, "check": {"ability": "int", "skill": "nature", "dc": 14}, "success": "sleep", "fail": "fight"},
+      {"text": {"ko": "내 꿈을 하나 줄게. 저 셋은 남겨 둬.", "en": "Take one of mine. Leave them their three."}, "goto": "spare"},
+      {"text": {"ko": "그러니까 지금 끝내야지. 하나라도 남았을 때.", "en": "Then it ends now. While they've still got any left."}, "goto": "fight"}
     ]},
     {"id": "gone", "text": {"ko": "「알아. 발끝이 시리더라.」 갓이 조금 처진다. 「그럼 이제 나와 배고픔뿐이네. 너희 넷은 얼마나 꿀까.」", "en": "\"I know. My toes went cold.\" The cap droops a little. \"So it's only me and the hunger now. I wonder how much the four of you dream.\""}, "options": [
-      {"text": {"ko": "(자연) 「아이들이 없으니 버틸 이유도 없다. 홀씨로 돌아가 자라.」", "en": "(Nature) \"With the children gone, you've no reason to hold on. Go back to spores. Sleep.\""}, "check": {"ability": "int", "skill": "nature", "dc": 13}, "success": "sleep", "fail": "fight"},
-      {"text": {"ko": "(설득) 「지켜 준 건 고맙다. 이제 쉬어라.」", "en": "(Persuasion) \"Thank you for keeping them. You can rest now.\""}, "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "sleep", "fail": "fight"},
-      {"text": {"ko": "「넷 다 사양하지.」", "en": "\"You'll get nothing from us.\""}, "goto": "fight"}
+      {"text": {"ko": "애들도 없는데 뭐 하러 버텨. 홀씨로 돌아가서 자.", "en": "The children are gone. What are you holding on for? Go back to spores. Sleep."}, "check": {"ability": "int", "skill": "nature", "dc": 13}, "success": "sleep", "fail": "fight"},
+      {"text": {"ko": "지켜 준 건 고마워. 이제 쉬어도 돼.", "en": "Thank you for keeping them. You can rest now."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 14}, "success": "sleep", "fail": "fight"},
+      {"text": {"ko": "굶어. 우리 건 한 조각도 못 줘.", "en": "Then starve. You're not getting a crumb of ours."}, "goto": "fight"}
     ]},
     {"id": "sleep", "text": {"ko": "붉은 갓이 천천히 닫힌다. 주름 사이에서 홀씨가 쏟아져 바닥에 눈처럼 쌓인다. 아이 목소리로 한 번 웃고, 굴이 조용해진다. 가운데 단단한 심지 하나가 남는다.", "en": "The red cap slowly folds shut. Spores pour from its gills and settle like snow. It laughs once in a child's voice, and the cavern goes quiet. A single hard stalk is left standing at the center."}, "options": [
-      {"text": {"ko": "심지를 거둔다.", "en": "Take the stalk."}, "effects": [{"type": "pacify", "faction": "gw_mother"}, {"type": "set_flag", "flag": "gw_mother_asleep"}, {"type": "give_item", "item": "spore_staff"}, {"type": "xp", "add": 150}, {"type": "end"}]}
+      {"text": {"ko": "(심지를 거둔다)", "en": "(Take the stalk)"}, "effects": [{"type": "pacify", "faction": "gw_mother"}, {"type": "set_flag", "flag": "gw_mother_asleep"}, {"type": "give_item", "item": "spore_staff"}, {"type": "xp", "add": 150}, {"type": "end"}]}
     ]},
     {"id": "spare", "text": {"ko": "무엇을 줄지 고를 수는 없다. 가느다란 뿌리가 이마에 닿았다 떨어진다. 무언가 하나가 비었다. 따뜻한 것이었다는 것만 안다. 「…맛있어라. 열 해는 가겠다.」 갓 하나가 툭 떨어져 발치로 굴러 온다.", "en": "You don't get to choose which. A thin root touches your forehead and draws away. Something is missing. All you know is that it was warm. \"...Oh, that's good. That will last me ten years.\" A small cap drops with a soft thud and rolls to your feet."}, "options": [
-      {"text": {"ko": "갓을 집어 든다.", "en": "Pick up the cap."}, "effects": [{"type": "pacify", "faction": "gw_mother"}, {"type": "set_flag", "flag": "gw_mother_spared"}, {"type": "give_item", "item": "dreaming_cap"}, {"type": "xp", "add": 150}, {"type": "end"}]}
+      {"text": {"ko": "(갓을 집어 든다)", "en": "(Pick up the cap)"}, "effects": [{"type": "pacify", "faction": "gw_mother"}, {"type": "set_flag", "flag": "gw_mother_spared"}, {"type": "give_item", "item": "dreaming_cap"}, {"type": "xp", "add": 150}, {"type": "end"}]}
     ]},
     {"id": "full", "text": {"ko": "「열 해. 약속은 지켜.」 갓이 숨 쉬는 박자가 느긋해졌다.", "en": "\"Ten years. I keep my word.\" The cap breathes more slowly now."}, "options": [
-      {"text": {"ko": "돌아선다.", "en": "Turn away."}, "effects": [{"type": "end"}]},
-      {"text": {"ko": "「마음이 바뀌었다.」 불을 켠다.", "en": "\"I've changed my mind.\" Light a flame."}, "goto": "fight"}
+      {"text": {"ko": "(돌아선다)", "en": "(Turn away)"}, "effects": [{"type": "end"}]},
+      {"text": {"ko": "마음이 바뀌었어. (불을 켠다)", "en": "I've changed my mind. (Light a flame)"}, "goto": "fight"}
     ]},
-    {"id": "fight", "text": {"ko": "천장의 홀씨주머니가 한꺼번에 열린다. 「그럼 전부 두고 가.」", "en": "Every spore sac on the ceiling opens at once. \"Then leave me all of them.\""}, "effects": [{"type": "hostile", "faction": "gw_mother"}, {"type": "end"}], "end": true},
-    {"id": "tl_taste", "text": {"ko": "갓이 숨을 멈춘다. 「…너는 읽을 줄 아는구나. 꿈은 배가 차지 않아. 아무리 먹어도.」", "en": "The cap stops breathing. 'You can read me. Dreams don't fill you. However many you eat.'"}, "effects": [{"type": "set_flag", "flag": "tl_taste_said"}, {"type": "set_flag", "flag": "gw_dreams_running_out"}], "options": [
-      {"text": {"ko": "…", "en": "…"}, "goto": "three"}
+    {"id": "fight", "text": {"ko": "숨 쉬던 갓이 딱 멎는다. 「그럼 전부 두고 가.」 아이 목소리도, 니브의 목소리도 아니다. 천장의 홀씨주머니가 한꺼번에 열린다.", "en": "The cap goes still in mid-breath. \"Then leave me all of them.\" It isn't the child's voice now, or Niv's. Every spore sac on the ceiling opens at once."}, "effects": [{"type": "hostile", "faction": "gw_mother"}, {"type": "end"}], "end": true},
+    {"id": "tl_taste", "text": {"ko": "갓이 숨을 멈춘다. 「…너는 읽을 줄 아는구나. 꿈은 배가 차지 않아. 아무리 먹어도.」", "en": "The cap stops breathing. \"...You know how to read me. Dreams don't fill you. However many you eat.\""}, "effects": [{"type": "set_flag", "flag": "tl_taste_said"}, {"type": "set_flag", "flag": "gw_dreams_running_out"}], "options": [
+      {"text": {"ko": "그래서, 얼마나 남았어? 저 애들 꿈.", "en": "So how many are left? Of theirs."}, "goto": "three"}
     ]}
   ],
   "source": "original"

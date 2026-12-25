@@ -18,18 +18,18 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(정원. 이번엔 노인이 서 있다. 꽃을 받치던 손이 비어 있다.) 이제 꿈으로 만나는 건 그만하자. 너는 저녁 안에 있으니까. 동쪽 들판 끝, 꽃잎이 떠 있는 곳으로 오너라. 걸어서.", "en": "(The garden. This time the old man is standing. The hands that held the flower are empty.) Let's stop meeting in dreams. You're inside the evening now. Come to the end of the eastern fields, where the petals float. On foot."}, "effects": [{"type": "set_flag", "flag": "dream3_seen"}], "options": [{"text": {"ko": "가면 무엇이 있어요?", "en": "What's there if I come?"}, "goto": "what"}, {"text": {"ko": "손에 꽃이 없군.", "en": "Your hands are empty."}, "goto": "flower"}, {"text": {"ko": "(손등이 식지 않는다) 당신이 준 걸 썼어요.", "en": "(The back of your hand won't cool.) I used what you gave me."}, "goto": "used", "requires": ["brand_used"]}, {"text": {"ko": "(손등이 따끔거린다)", "en": "(The back of your hand prickles)"}, "goto": "gift"}]},
+    {"id": "greet", "text": {"ko": "또 그 정원이다. 이번에는 노인이 서 있다. 꽃을 받치던 손이 비어 있다. 「꿈에서 만나는 건 이제 그만하자꾸나. 너도 벌써 저녁 안에 들어와 있으니 말이다. 동쪽 들판 끝, 꽃잎이 떠 있는 곳으로 오너라. 네 발로 걸어서.」", "en": "The garden again. This time the old man is standing, and the hands that held the flower are empty. \"Let's have no more of meeting in dreams. You're inside the evening now yourself, after all. Come to the far end of the eastern fields, where the petals float. On your own two feet.\""}, "effects": [{"type": "set_flag", "flag": "dream3_seen"}], "options": [{"text": {"ko": "거기까지 걸어가면 뭐가 있는데요?", "en": "And what's there, if I walk all that way?"}, "goto": "what"}, {"text": {"ko": "들고 있던 꽃은 어쨌어요?", "en": "What happened to the flower?"}, "goto": "flower"}, {"text": {"ko": "(손등이 식지 않는다) 당신이 준 거, 썼어요.", "en": "(The back of your hand won't cool) I used what you gave me."}, "goto": "used", "requires": ["brand_used"]}, {"text": {"ko": "(손등이 따끔거린다) 또 뭘 주려는 거예요?", "en": "(The back of your hand prickles) What are you giving me this time?"}, "goto": "gift"}]},
     {
       "id": "what",
       "text": {
-        "ko": "나. 그리고 네가 묻고 싶은 것들의 답. 전부는 아니고. 늙은이는 늘 조금 남겨 두는 법이다.",
-        "en": "Me. And answers to what you want to ask. Not all of them. Old men always keep a little back."
+        "ko": "「내가 있지. 그리고 네가 묻고 싶어 하는 것들의 답도 있단다. 전부는 아니고. 늙은이는 늘 조금 남겨 두어야 다음에 또 찾아와 주지 않겠느냐.」",
+        "en": "\"I am. And so are the answers to the things you've been wanting to ask. Not quite all of them. An old man has to keep a little back, or who would ever come and see him twice?\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "다 말해 준다고는 안 하네요.",
+            "en": "So you admit you're keeping something back."
           },
           "goto": "greet"
         }
@@ -38,14 +38,14 @@
     {
       "id": "flower",
       "text": {
-        "ko": "(그가 빈손을 본다) 떨어졌다. 네가 처음 손을 뿌리친 날이었나, 아니면 다른 날이었나. 상관없다. 꽃은 또 있다.",
-        "en": "(He looks at his empty hands.) It fell. Was it the day you first pulled away, or another day? It doesn't matter. There are other flowers."
+        "ko": "노인이 빈손을 내려다본다. 「떨어졌단다. 네가 내 손을 뿌리친 날이었는지 다른 날이었는지, 이제는 잘 모르겠구나. 상관없다. 꽃은 또 있으니까.」",
+        "en": "The old man looks down at his empty hands. \"It fell. Whether that was the day you pulled away from me or some other day, I can't quite tell anymore. It doesn't matter. There are other flowers.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(노인의 빈손에서 눈을 뗀다)",
+            "en": "(Look away from his empty hands)"
           },
           "goto": "greet"
         }
@@ -54,8 +54,8 @@
     {
       "id": "gift",
       "text": {
-        "ko": "두 번째 선물이다. 그림자에서 그림자로 걷는 법. 저녁 안에선 그림자가 길어서 쓸모가 많을 거다. (손을 내민다)",
-        "en": "A second gift. How to walk from shadow to shadow. Inside the evening, shadows are long — you'll find it useful. (He holds out his hand.)"
+        "ko": "「두 번째 선물이란다. 그림자에서 그림자로 걷는 법인데, 저녁 안에서는 그림자가 다 길게 누워 있으니 제법 쓸모가 있을 게다.」 노인이 손을 내민다.",
+        "en": "\"A second gift. It's a way of walking from one shadow into another, and since every shadow in the evening lies down so long, I think you'll find it quite useful.\" The old man holds out his hand."
       },
       "options": [
         {
@@ -67,8 +67,8 @@
         },
         {
           "text": {
-            "ko": "(손을 잡지 않는다)",
-            "en": "(Don't take it)"
+            "ko": "(손을 잡지 않는다) 내 발로 걸을게요.",
+            "en": "(Don't take it) I'll walk on my own feet."
           },
           "goto": "refuse"
         }
@@ -77,8 +77,8 @@
     {
       "id": "accept",
       "text": {
-        "ko": "(그림자가 발밑에서 한 뼘 늘어난다. 당신의 의지대로.) 잘했다. 기다리마.",
-        "en": "(The shadow at your feet stretches a hand's length — at your will.) Good. I'll be waiting."
+        "ko": "발밑의 그림자가 당신이 뜻한 쪽으로 한 뼘 늘어난다. 「처음 걸음마를 뗀 아이처럼 잘하는구나. 기다리고 있으마.」",
+        "en": "The shadow at your feet stretches a hand's length, just where you meant it to go. \"How well you do it, like a child taking a first step. I'll be waiting for you.\""
       },
       "effects": [
         {
@@ -91,8 +91,8 @@
     {
       "id": "refuse",
       "text": {
-        "ko": "그래도 된다. 문은— 아, 이 말은 이미 했지. (그가 웃는다.) 기다리마.",
-        "en": "That's all right. The door is — ah, I've said that already. (He smiles.) I'll be waiting."
+        "ko": "「그래도 된단다. 문은 늘— 아, 이 말은 전에도 했던가.」 노인이 멋쩍게 웃으며 손을 거둔다. 「기다리고 있으마.」",
+        "en": "\"That's quite all right. The door is always— ah, have I said that one already?\" He smiles, a little abashed, and takes back his hand. \"I'll be waiting for you.\""
       },
       "effects": [
         {
@@ -102,6 +102,6 @@
       ],
       "end": true
     },
-  {"id": "used", "text": {"ko": "안다. 나도 거기 있었으니까. 쓰러지려던 그 한순간, 멈춘 건 너지만 붙든 건 나다. (빈손을 쥐었다 편다) 고맙다는 말은 하지 마라. 버릇이 된다.", "en": "I know. I was there. In that instant when you should have fallen, it was you who stopped, but I who held. (He closes his empty hand, and opens it.) Don't thank me. It becomes a habit."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
+  {"id": "used", "text": {"ko": "「안단다. 나도 거기 있었으니까. 네가 쓰러지려던 그 순간에 멈춘 것은 너였지만, 붙들고 있던 것은 나였거든.」 빈손을 쥐었다 편다. 「고맙다는 말은 하지 말거라. 그러다 버릇이 된단다.」", "en": "\"I know. I was there, you see. In that moment when you ought to have fallen, it was you who stopped, but it was I who was holding on.\" He closes his empty hand, and opens it. \"You mustn't thank me. It gets to be a habit.\""}, "options": [{"text": {"ko": "고맙다고 할 생각 없었어요.", "en": "I wasn't going to thank you."}, "goto": "greet"}]}
   ]
 }

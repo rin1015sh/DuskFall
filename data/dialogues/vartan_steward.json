@@ -13,21 +13,21 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(등을 든 노인이 현관 앞에 서 있다. 말 한마디가 입에서 나오는 데 숨 세 번이 걸린다) 어서… 오십시오. …나가시는 분은… 저쪽입니다. (등으로 정문을 가리킨다. 팔이 다 올라가는 동안 당신은 계단을 다 오른다)",
-    "en": "(An old man stands at the door with a lamp. It takes him three breaths to get a word out.) Good... evening. ...If you're leaving... it's that way. (He points the lamp at the gate. You've climbed all the steps by the time his arm is up.)"
+    "ko": "등을 든 노인이 현관 앞에 서 있다. 말 한마디가 입에서 나오는 데 숨 세 번이 걸린다. 「어서… 오십시오. …나가시는 분은… 저쪽입니다.」 등으로 정문을 가리킨다. 팔이 다 올라가는 동안 당신은 계단을 다 오른다.",
+    "en": "An old man stands at the door with a lamp. It takes him three breaths to get a word out. \"Good... evening. ...If you're leaving... it's that way.\" He points the lamp at the gate. You've climbed all the steps by the time his arm is up."
    },
    "options": [
     {
      "text": {
-      "ko": "계속 여기 서 있었어요?",
-      "en": "Have you been standing here all this time?"
+      "ko": "계속 여기 서 있었어요? 혼자서?",
+      "en": "Have you been standing here all this time? Alone?"
      },
      "goto": "why"
     },
     {
      "text": {
-      "ko": "안에 뭐가 있어요?",
-      "en": "What's inside?"
+      "ko": "안에서 뭐가 움직이는데요. 뭐예요?",
+      "en": "Something's moving in there. What is it?"
      },
      "goto": "inside"
     },
@@ -43,7 +43,7 @@
     },
     {
      "text": {
-      "ko": "일흔은 걸어서 나갔어요. 전부.",
+      "ko": "일흔 명은 걸어서 나갔어요. 전부.",
       "en": "The seventy walked out. All of them."
      },
      "goto": "saved",
@@ -74,8 +74,8 @@
     },
     {
      "text": {
-      "ko": "[기만] 다 나갔어요. 마지막 한 사람까지.",
-      "en": "[Deception] Everyone's out. Every last one."
+      "ko": "다 나갔어요. 마지막 한 사람까지요.",
+      "en": "Everyone's out. Every last one of them."
      },
      "requires": [
       "act1_refugees_given",
@@ -91,8 +91,8 @@
     },
     {
      "text": {
-      "ko": "(지나간다)",
-      "en": "(Go past)"
+      "ko": "(말이 끝나기 전에 지나간다)",
+      "en": "(Go past before he finishes)"
      },
      "goto": "leave"
     }
@@ -101,14 +101,14 @@
   {
    "id": "why",
    "text": {
-    "ko": "문간이… 어두우면… 못 찾습니다. (기름은 가득하다. 줄지 않는다) 다 나가시면… 끄려고요. …몇 분이… 남으셨는지… 제가… 셈이 느려서.",
-    "en": "If the doorway's... dark... they won't find it. (The oil is full. It isn't going down.) When everyone's out... I'll put it out. ...How many are... still in... I'm slow... at sums."
+    "ko": "「문간이… 어두우면… 못 찾습니다.」 기름은 가득하다. 줄지 않는다. 「다 나가시면… 끄려고요. …몇 분이… 남으셨는지… 제가… 셈이 느려서.」",
+    "en": "\"If the doorway's... dark... they won't find it.\" The oil is full. It isn't going down. \"When everyone's out... I'll put it out. ...How many are... still in... I'm slow... at sums.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(다른 걸 묻는다)",
+      "en": "(Ask something else)"
      },
      "goto": "greet"
     }
@@ -117,8 +117,8 @@
   {
    "id": "inside",
    "text": {
-    "ko": "전에 가신… 분들입니다. 명단에… 계시던. (홀 쪽에서 무언가 마룻바닥을 끈다) 어두우면… 걸으십니다. 불이 있으면… 그냥… 사람이십니다. 홀의 등은… 난로 옆에… 줄이 있습니다.",
-    "en": "The ones who... went before. From the lists. (Something drags across the boards in the hall.) In the dark... they walk. With a light on... they're just... people. The hall lamp has... a pull... by the hearth."
+    "ko": "「전에 가신… 분들입니다. 명단에… 계시던.」 홀 쪽에서 무언가 마룻바닥을 끈다. 「어두우면… 걸으십니다. 불이 있으면… 그냥… 사람이십니다. 홀의 등은… 난로 옆에… 줄이 있습니다.」",
+    "en": "\"The ones who... went before. From the lists.\" Something drags across the boards in the hall. \"In the dark... they walk. With a light on... they're just... people. The hall lamp has... a pull... by the hearth.\""
    },
    "effects": [
     {
@@ -129,8 +129,8 @@
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(다른 걸 묻는다)",
+      "en": "(Ask something else)"
      },
      "goto": "greet"
     }
@@ -139,8 +139,8 @@
   {
    "id": "leonic",
    "text": {
-    "ko": "(등이 처음으로 흔들린다) 아가씨. …모자가… 크십니다. 아버님 것을… 또. (레오닉) …엠릭. 이제 나오셔도 됩니다. 제가 마지막입니다. (엠릭이 레오닉의 뒤를 오래 본다. 아무도 없다는 걸 확인한다)",
-    "en": "(For the first time the lamp wavers.) Miss. ...That hat's... too big. Your father's... again. (Leonic) ...Emric. You can come out now. I'm the last. (Emric looks past Leonic for a long time, making sure there's no one behind.)"
+    "ko": "등이 흔들린다. 「아가씨. …모자가… 크십니다. 아버님 것을… 또.」 레오닉이 벗은 모자를 가슴에 댄다. 「…엠릭. 이제 나오셔도 됩니다. 제가 마지막입니다.」 엠릭이 고개를 기울여 레오닉의 뒤를 살핀다. 정말 아무도 없는지.",
+    "en": "The lamp wavers. \"Miss. ...That hat's... too big. Your father's... again.\" Leonic holds the hat to her chest. \"...Emric. You may come out now. I'm the last.\" Emric tilts his head to look past her, making sure there is really no one behind."
    },
    "options": [
     {
@@ -155,8 +155,8 @@
   {
    "id": "saved",
    "text": {
-    "ko": "(셈을 한다. 입술이 일흔 번 움직인다. 당신은 끝까지 기다린다) …맞습니다. 그럼… 여섯이군요. 저희는… 원래… 문 닫는 사람들이라. (웃는 데도 한참 걸린다. 등을 내민다)",
-    "en": "(He counts. His lips move seventy times. You wait for all of them.) ...That's right. Then... six. But we... are the ones who... lock up. (Even the smile takes a while. He holds out the lamp.)"
+    "ko": "셈을 한다. 입술이 일흔 번 움직인다. 당신은 끝까지 기다린다. 「…맞습니다. 그럼… 여섯이군요. 저희는… 원래… 문 닫는 사람들이라.」 웃는 데도 한참 걸린다. 등을 내민다.",
+    "en": "He counts. His lips move seventy times. You wait for all of them. \"...That's right. Then... six. But we... are the ones who... lock up.\" Even the smile takes a while. He holds out the lamp."
    },
    "options": [
     {
@@ -171,14 +171,14 @@
   {
    "id": "home",
    "text": {
-    "ko": "예. …올해는 아무도… 안 부르셔서… 다들 저녁을… 드시고 계셨지요. (캠프 쪽을 본다) 국이… 식기 전에… 앉으라고… 제가… 종을 쳤습니다. (등을 든 손이 떨린다)",
-    "en": "Yes. ...No one was called... this year... so they were all... having supper. (He looks toward the camp.) So it wouldn't... get cold... I rang... the bell. (The hand with the lamp is shaking.)"
+    "ko": "「예. …올해는 아무도… 안 부르셔서… 다들 저녁을… 드시고 계셨지요.」 캠프 쪽을 본다. 「국이… 식기 전에… 앉으라고… 제가… 종을 쳤습니다.」 등을 든 손이 떨린다.",
+    "en": "\"Yes. ...No one was called... this year... so they were all... having supper.\" He looks toward the camp. \"So it wouldn't... get cold... I rang... the bell.\" The hand with the lamp is shaking."
    },
    "options": [
     {
      "text": {
-      "ko": "[설득] 저녁 먹으라고 부른 거잖아요. 그 사람들, 웃고 있어요. 봤어요.",
-      "en": "[Persuasion] You called them to supper. They're smiling. I saw them."
+      "ko": "저녁 먹으라고 부른 거잖아요. 그 사람들 웃고 있어요. 내가 봤어요.",
+      "en": "You called them to supper. They're smiling. I saw them."
      },
      "check": {
       "ability": "cha",
@@ -191,14 +191,14 @@
     {
      "text": {
       "ko": "그날 장부를 쥐고 있던 건 나예요. 당신이 아니라.",
-      "en": "I was the one holding the ledger that night. Not you."
+      "en": "I was the one holding the ledger that day. Not you."
      },
      "goto": "home_lamp"
     },
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(할 말을 찾지 못한다)",
+      "en": "(Find nothing to say)"
      },
      "goto": "greet"
     }
@@ -207,8 +207,8 @@
   {
    "id": "home_lamp",
    "text": {
-    "ko": "(오래 듣는다. 말이 닿는 데도 시간이 걸리는 모양이다) …웃고… 계셨군요. 그럼… 상은… 안 치워도… 되겠습니다. (등을 내민다)",
-    "en": "(He listens for a long time. Words take a while to arrive, too, it seems.) ...Smiling... were they. Then I needn't... clear the table. (He holds out the lamp.)"
+    "ko": "말이 그에게 닿는 데도 시간이 걸린다. 떨리던 등이 천천히 멎는다. 「…웃고… 계셨군요. 그럼… 상은… 안 치워도… 되겠습니다.」 등을 내민다.",
+    "en": "Words take a while to reach him, too. Slowly the lamp stops shaking. \"...Smiling... were they. Then I needn't... clear the table.\" He holds out the lamp."
    },
    "options": [
     {
@@ -223,8 +223,8 @@
   {
    "id": "given",
    "text": {
-    "ko": "압니다. (안주머니에서 접은 종이를 꺼낸다. 접힌 데가 닳았다) 제가… 깨끗이… 옮겨 적었으니까요. 글씨가… 좋다고… 하셔서. …그분들 몫으로… 켜 둔 겁니다. 이건… 못… 드립니다.",
-    "en": "I know. (He takes a folded sheet from his coat. It's worn through at the folds.) I made... the fair copy. He always said... I had a good hand. ...It's them... I keep this lit for. This one... I can't... give you."
+    "ko": "「압니다.」 안주머니에서 접은 종이를 꺼낸다. 접힌 데가 닳았다. 「제가… 깨끗이… 옮겨 적었으니까요. 글씨가… 좋다고… 하셔서. …그분들 몫으로… 켜 둔 겁니다. 이건… 못… 드립니다.」",
+    "en": "\"I know.\" He takes a folded sheet from his coat. It's worn through at the folds. \"I made... the fair copy. He always said... I had a good hand. ...It's them... I keep this lit for. This one... I can't... give you.\""
    },
    "effects": [
     {
@@ -242,8 +242,8 @@
     },
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(종이에서 눈을 돌린다)",
+      "en": "(Look away from the paper)"
      },
      "goto": "greet"
     }
@@ -252,8 +252,8 @@
   {
    "id": "keep",
    "text": {
-    "ko": "예. (등을 조금 더 높이 든다. 그게 당신에게도 비친다) …안은… 난로 옆… 줄을… 당기십시오.",
-    "en": "Yes. (He lifts the lamp a little higher. It falls on you, too.) ...Inside... by the hearth... pull... the cord."
+    "ko": "「예.」 등을 조금 더 높이 든다. 그게 당신에게도 비친다. 「…안은… 난로 옆… 줄을… 당기십시오.」",
+    "en": "\"Yes.\" He lifts the lamp a little higher. It falls on you, too. \"...Inside... by the hearth... pull... the cord.\""
    },
    "effects": [
     {
@@ -266,8 +266,8 @@
   {
    "id": "lied",
    "text": {
-    "ko": "(눈을 감는다. 감기는 데 숨 다섯 번) …다행… 입니다. 제가… 적은… 이름들이라. (등을 내민다. 손이 가볍다. 당신 손만 무겁다)",
-    "en": "(He closes his eyes. It takes five breaths.) ...Thank... goodness. I... wrote those... names. (He holds out the lamp. His hand is light. It's yours that's heavy.)"
+    "ko": "눈을 감는다. 감기는 데 숨 다섯 번이 걸린다. 「…다행… 입니다. 제가… 적은… 이름들이라.」 등을 내미는 손이 가볍다. 등은 가볍지 않다.",
+    "en": "He closes his eyes. It takes five breaths. \"...Thank... goodness. I... wrote those... names.\" The hand that holds out the lamp is light. The lamp isn't."
    },
    "effects": [
     {
@@ -288,8 +288,8 @@
   {
    "id": "caught",
    "text": {
-    "ko": "(당신을 본다. 화내는 얼굴이 아니다) …명단은… 제가… 적었습니다. 돌아온 분이… 없는 건… 제가… 압니다.",
-    "en": "(He looks at you. It isn't anger.) ...I wrote... the list. That no one... came back... I would know."
+    "ko": "당신을 본다. 등은 내밀지 않는다. 「…명단은… 제가… 적었습니다. 돌아온 분이… 없는 건… 제가… 압니다.」",
+    "en": "He looks at you. He doesn't hold out the lamp. \"...I wrote... the list. That no one... came back... I would know.\""
    },
    "effects": [
     {
@@ -300,8 +300,8 @@
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(대꾸하지 못한다)",
+      "en": "(Have no answer)"
      },
      "goto": "greet"
     }
@@ -310,14 +310,14 @@
   {
    "id": "stay",
    "text": {
-    "ko": "(고개를 젓는다. 한 번 젓는 데 구름이 하나 지나갈 만큼 걸린다. 구름은 움직이지 않는다)",
-    "en": "(He shakes his head. A cloud could cross the sky in the time it takes. The clouds here don't move.)"
+    "ko": "고개를 젓는다. 한 번 젓는 데 구름 하나가 지나갈 만큼 걸린다. 「…저는… 등을… 돌리고 있어서… 얼굴은… 못… 뵈었습니다.」",
+    "en": "He shakes his head. A cloud could cross the sky in the time it takes. \"...I had... my back turned... I never... saw... their faces.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(기다린다)",
+      "en": "(Wait)"
      },
      "goto": "home"
     }
@@ -326,8 +326,8 @@
   {
    "id": "lamp",
    "text": {
-    "ko": "(등이 당신 손으로 넘어온다. 따뜻하다. 엠릭이 현관 계단에 앉는다. 서른 해 만에 앉는 사람처럼. 눈이 감기고, 다시 뜨이지 않는다. 홀 안에서 끌리던 소리가 멎는다. 빛이 문턱을 넘는다)",
-    "en": "(The lamp passes into your hand. It's warm. Emric sits down on the steps like someone who hasn't sat in thirty years. His eyes close, and don't open again. In the hall, the dragging stops. The light goes in over the threshold.)"
+    "ko": "등이 당신 손으로 넘어온다. 따뜻하다. 엠릭이 현관 계단에 앉는다. 무릎 굽히는 법을 잊었던 사람처럼 조심스럽게. 눈이 감기고, 다시 뜨이지 않는다. 홀 안에서 끌리던 소리가 멎는다. 빛이 문턱을 넘는다.",
+    "en": "The lamp passes into your hand. It's warm. Emric sits down on the steps, carefully, like someone who had forgotten how to bend his knees. His eyes close, and don't open again. In the hall, the dragging stops. The light goes in over the threshold."
    },
    "effects": [
     {
@@ -348,8 +348,8 @@
   {
    "id": "leave",
    "text": {
-    "ko": "살펴… (당신은 이미 안에 있다) …가십시오.",
-    "en": "Mind... (you're already inside) ...how you go."
+    "ko": "「살펴…」 당신은 이미 안에 있다. 「…가십시오.」",
+    "en": "\"Mind...\" You're already inside. \"...how you go.\""
    },
    "end": true
   }

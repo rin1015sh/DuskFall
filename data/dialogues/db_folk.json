@@ -6,10 +6,10 @@
  "start": "a",
  "starts": [{"requires": ["db_oda_exposed"], "node": "c"}, {"requires": ["db_bell_right|db_bell_broken"], "node": "b"}],
  "nodes": [
-  {"id": "a", "text": {"ko": "「쉰둘 세고 나면 자도 돼요. 여긴 그래요.」", "en": "\"Once you've counted to fifty-two, you're allowed to sleep. That's how it is here.\""}, "options": [{"text": {"ko": "「쉰둘이 누굽니까?」", "en": "\"Who are the fifty-two?\""}, "goto": "a2"}, {"text": {"ko": "지나간다.", "en": "Move on."}, "effects": [{"type": "end"}]}]},
-  {"id": "a2", "text": {"ko": "「아래 있는 사람들요. 이름을 부르면 울까 봐 수로 세요.」", "en": "\"The ones below. We're afraid we'll cry if we say the names, so we count.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "set_flag", "flag": "db_bell_heard"}, {"type": "end"}]}]},
-  {"id": "b", "text": {"ko": "「어제는 아무도 안 셌어요. 자다가 깼는데 조용해서. 다시 잤어요.」", "en": "\"No one counted last night. I woke up and it was quiet. So I went back to sleep.\""}, "options": [{"text": {"ko": "「잘됐군요.」", "en": "\"I'm glad.\""}, "effects": [{"type": "end"}]}]},
-  {"id": "c", "text": {"ko": "「오다가 갔어요. 욕하려고 밤새 말을 골랐는데, 아침에 보니 없네요. 말만 남았어요.」", "en": "\"Oda's gone. I stayed up all night choosing what to call them, and in the morning they weren't there. Now I'm just stuck with the words.\""}, "options": [{"text": {"ko": "지나간다.", "en": "Move on."}, "effects": [{"type": "end"}]}]}
+  {"id": "a", "text": {"ko": "「쉰둘 세고 나면 자도 돼요. 여긴 그래요.」", "en": "\"Once you've counted to fifty-two, you're allowed to sleep. That's how it is here.\""}, "options": [{"text": {"ko": "쉰둘이 누구예요?", "en": "Who are the fifty-two?"}, "goto": "a2"}, {"text": {"ko": "(지나간다)", "en": "(Move on)"}, "effects": [{"type": "end"}]}]},
+  {"id": "a2", "text": {"ko": "「아래 있는 사람들요. 이름을 부르면 울까 봐 수로 세요.」", "en": "\"The ones below. We're afraid we'll cry if we say the names, so we count.\""}, "options": [{"text": {"ko": "(물 쪽을 한 번 돌아본다)", "en": "(Glance back at the water)"}, "effects": [{"type": "set_flag", "flag": "db_bell_heard"}, {"type": "end"}]}]},
+  {"id": "b", "text": {"ko": "「어제는 아무도 안 셌어요. 자다가 깼는데 조용해서. 다시 잤어요.」", "en": "\"No one counted last night. I woke up and it was quiet. So I went back to sleep.\""}, "options": [{"text": {"ko": "잘됐네요. 푹 주무세요.", "en": "I'm glad. Sleep well."}, "effects": [{"type": "end"}]}]},
+  {"id": "c", "text": {"ko": "「오다가 갔대요. 욕해 주려고 밤새 말을 골라 갔는데 빈집이더라고요. 골라 둔 말은 이제 어디다 버려요?」", "en": "\"Oda's gone, they say. I sat up all night picking out the words, went over there, and the house was empty. Where am I supposed to put them now?\""}, "options": [{"text": {"ko": "(지나간다)", "en": "(Move on)"}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

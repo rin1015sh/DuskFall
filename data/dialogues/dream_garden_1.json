@@ -19,8 +19,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(저녁 정원. 꽃잎이 떨어지다 공중에서 멈춰 있다. 백발의 노인이 시든 꽃 하나를 두 손으로 받치고 있다.) 아, 왔구나. 앉아라. 여기선 서두를 게 없다.",
-        "en": "(An evening garden. Falling petals hang motionless in the air. A white-haired old man cups a withered flower in both hands.) Ah, you've come. Sit. There's no need to hurry here."
+        "ko": "저녁 정원. 떨어지던 꽃잎들이 공중에 멈춰 있다. 백발의 노인이 시든 꽃 하나를 두 손으로 받치고 있다가 고개를 든다. 「아, 왔구나. 이리 와서 앉거라. 여기서는 아무것도 서두르지 않아도 된단다.」",
+        "en": "An evening garden. Petals hang in the air where they were falling. A white-haired old man, cupping a withered flower in both hands, looks up. \"Ah, there you are. Come and sit by me. There's nothing here, you know, that needs to be hurried.\""
       },
       "auto": [
         {
@@ -29,37 +29,37 @@
           "dc": 14,
           "tag": "dream_old_man_sad",
           "line": {
-            "ko": "(통찰) 그는 꽃을 살리려는 게 아니다. 떨어지지 않게 붙들고만 있다.",
-            "en": "(Insight) He isn't trying to save the flower. He's only keeping it from falling."
+            "ko": "물을 주지도, 볕 쪽으로 돌려 주지도 않는다. 꽃잎 밑에 두 손을 받치고 떨어지는 것만 막고 있다.",
+            "en": "He doesn't water it, or turn it toward the light. He holds his hands under the petals, and all he does is keep them from falling."
           }
         }
       ],
       "options": [
         {
           "text": {
-            "ko": "여긴 어디요?",
+            "ko": "여기가 어디예요?",
             "en": "Where is this?"
           },
           "goto": "where"
         },
         {
           "text": {
-            "ko": "당신은 누구요?",
-            "en": "Who are you?"
+            "ko": "날 기다린 것처럼 말하네요. 누구세요?",
+            "en": "You talk as if you'd been expecting me. Who are you?"
           },
           "goto": "who"
         },
         {
           "text": {
-            "ko": "내 손의 이건 뭐요?",
-            "en": "What is this on my hand?"
+            "ko": "내 손에 이거, 당신이 한 거예요?",
+            "en": "This thing on my hand. Did you do it?"
           },
           "goto": "mark"
         },
         {
           "text": {
-            "ko": "꽃을 놓아 주세요. 이미 졌어요.",
-            "en": "Let the flower go. It's already wilted."
+            "ko": "그 꽃, 놓아 주세요. 벌써 졌어요.",
+            "en": "That flower. Let it go. It's already wilted."
           },
           "requires": [
             "dream_old_man_sad"
@@ -71,8 +71,8 @@
     {
       "id": "where",
       "text": {
-        "ko": "정원이다. 오래된. 해가 제일 고울 때 멈춘 곳이지. 너는 피곤해 보이는구나. 다들 그렇지.",
-        "en": "A garden. An old one. It stopped when the light was loveliest. You look tired. Everyone does."
+        "ko": "「정원이란다. 아주 오래된 정원인데, 해가 제일 고울 때 멈추어서 그 뒤로는 한 번도 저물지 않았지. 너는 많이 피곤해 보이는구나. 하기야 여기 오는 아이들은 다들 그렇더라.」",
+        "en": "\"A garden, child. A very old one. It stopped when the light was at its loveliest, and it hasn't grown dark since. How tired you look. But then, all the children who come here do.\""
       },
       "options": [
         {
@@ -87,8 +87,8 @@
     {
       "id": "who",
       "text": {
-        "ko": "늙은이. 정원지기. 이름은 — 이름 같은 건 끝난 사람들 묘비에나 쓰는 거다. 나는 아직이니.",
-        "en": "An old man. The gardener. A name? Names are for the gravestones of people who are finished. I'm not, yet."
+        "ko": "「늙은이지. 보다시피 정원 일을 하는. 이름은, 글쎄, 이름 같은 것은 다 끝난 사람들 묘비에나 새기는 것이라서 아직 끝나지 않은 나는 쓸 일이 별로 없단다.」",
+        "en": "\"An old man who keeps a garden, as you see. A name? Well, names are what they carve on the stones of people who are finished, and since I'm not finished yet, I've very little use for mine.\""
       },
       "options": [
         {
@@ -103,28 +103,28 @@
     {
       "id": "mark",
       "text": {
-        "ko": "그건 병이 아니다. 너는 아픈 게 아니라 남겨진 거다. 무언가가 너를 골랐지. 끝을 거부한 사람을. (꽃에서 한 손을 떼어 당신 손등에 얹는다) 힘들 때 이걸 쥐어라. 한 번은 쓰러지지 않을 거다. 쓰러지는 순간을… 멈추면 되니까.",
-        "en": "It isn't a sickness. You're not ill, you're left behind. Something chose you — someone who refused an ending. (He takes one hand from the flower and lays it on yours.) Hold on to this when it's hard. Once, you won't fall. You simply... stop the moment of falling."
+        "ko": "「그건 병이 아니란다. 너는 아픈 게 아니라 남겨진 거야. 끝을 마다한 너를 무언가가 골라 준 게지.」 꽃에서 한 손을 떼어 당신 손등에 얹는다. 「힘이 들거든 이걸 꼭 쥐어 보거라. 쓰러지는 그 순간을 멈추어 둘 수 있으니, 한 번은 쓰러지지 않을 게다.」",
+        "en": "\"It isn't a sickness. You're not ill, child, you were kept. You refused an ending, and something chose you for it.\" He takes one hand from the flower and lays it on yours. \"When things grow hard, hold on to this. It will stop the very moment of falling, and so, once, you won't fall.\""
       },
       "options": [
         {
           "text": {
-            "ko": "(손을 잡는다) 어떻게 쓰는지 알려 주세요.",
-            "en": "(Take his hand) Show me how."
+            "ko": "(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.",
+            "en": "(Take his hand) Show me how it's done."
           },
           "goto": "accept"
         },
         {
           "text": {
-            "ko": "(손을 뺀다) 남의 것 같은 힘은 싫어요.",
-            "en": "(Pull away) I don't want power that isn't mine."
+            "ko": "(손을 뺀다) 내 것도 아닌 힘은 됐어요.",
+            "en": "(Pull away) I'll pass on power that isn't mine."
           },
           "goto": "refuse"
         },
         {
           "text": {
-            "ko": "대가는 뭐요?",
-            "en": "What does it cost?"
+            "ko": "공짜로 주는 것치고는 너무 다정한데요. 대가는요?",
+            "en": "You're very kind for someone giving things away. What does it cost?"
           },
           "goto": "cost"
         }
@@ -133,21 +133,21 @@
     {
       "id": "cost",
       "text": {
-        "ko": "대가라. (웃는다) 젊은 사람들은 늘 셈부터 하지. 쓸수록 저녁이 네 몸에 조금 더 머문다. 그뿐이다. 저녁은 따뜻하단다.",
-        "en": "Cost. (He smiles.) The young always count first. The more you use it, the longer the evening stays in you. That's all. The evening is warm."
+        "ko": "「대가라.」 노인이 웃는다. 「젊은 사람들은 늘 셈부터 하더구나. 쓰면 쓸수록 저녁이 네 몸에 조금씩 더 오래 머물 게다. 그뿐이야. 그리고 저녁은, 있어 보면 알겠지만, 참 따뜻하단다.」",
+        "en": "\"What it costs.\" The old man smiles. \"The young always begin with the sums. The more you use it, the longer the evening will linger in you, a little at a time. That's all. And the evening is so very warm, as you'll find once you've sat in it.\""
       },
       "options": [
         {
           "text": {
-            "ko": "(손을 잡는다)",
-            "en": "(Take his hand)"
+            "ko": "(그래도 손을 잡는다)",
+            "en": "(Take his hand anyway)"
           },
           "goto": "accept"
         },
         {
           "text": {
-            "ko": "(손을 뺀다)",
-            "en": "(Pull away)"
+            "ko": "(손을 뺀다) 내 몸엔 내가 있을 거예요.",
+            "en": "(Pull away) The only one staying in me is me."
           },
           "goto": "refuse"
         }
@@ -156,8 +156,8 @@
     {
       "id": "accept",
       "text": {
-        "ko": "그래. 착하구나. (손등의 반원이 호박빛으로 달아오른다. 꽃잎 하나가 떨어지려다 멈춘다.) 기억해라. 끝은 고르는 거다. 그리고 너는 고르지 않아도 된다.",
-        "en": "Good. Kind child. (The half-circle on your hand glows amber. A petal begins to fall, then stops.) Remember: an ending is a choice. And you don't have to choose it."
+        "ko": "「그래, 착하구나.」 손등의 반원이 호박빛으로 달아오른다. 떨어지려던 꽃잎 하나가 공중에 선다. 「끝이라는 건 고를 수 있는 것이고, 너는 그걸 고르지 않아도 된단다. 그 말만 기억해 두렴.」",
+        "en": "\"There. Good child.\" The half-circle on your hand glows amber. A petal about to fall stands still in the air. \"An ending is a thing one chooses, and you needn't ever choose it. Only remember that much for me.\""
       },
       "effects": [
         {
@@ -174,8 +174,8 @@
     {
       "id": "refuse",
       "text": {
-        "ko": "(손을 거둔다. 섭섭한 기색 없이) 그래도 된다. 문은 늘 열려 있다. (그가 받치던 꽃에서 꽃잎이 한 장 떨어진다. 그가 그것을 오래 본다.)",
-        "en": "(He withdraws his hand, without reproach.) That's all right. The door is always open. (A petal drops from the flower he holds. He watches it for a long time.)"
+        "ko": "노인은 섭섭한 기색 없이 손을 거둔다. 「그래도 된단다. 문은 늘 열려 있으니까.」 받치고 있던 꽃에서 꽃잎이 한 장 떨어진다. 노인의 눈이 그것을 따라 내려가서 올라오지 않는다.",
+        "en": "He withdraws his hand, without reproach. \"That's quite all right. The door is always open.\" A petal drops from the flower he holds. The old man's eyes follow it down, and don't come up again."
       },
       "effects": [
         {
@@ -192,14 +192,14 @@
     {
       "id": "flower",
       "text": {
-        "ko": "놓으면 떨어진다. 떨어지면 끝이다. (꽃을 더 꼭 감싼다) …너는 아직 젊어서 그 말을 쉽게 하는구나.",
-        "en": "Let go and it falls. If it falls, it ends. (He cups it closer.) ...You're young. That's why you say it so easily."
+        "ko": "「놓으면 떨어지고, 떨어지면 그걸로 끝인데, 그래도 놓으라는 말이구나.」 꽃을 더 꼭 감싼다. 「…너는 아직 젊어서 그 말을 쉽게 하는 거란다.」",
+        "en": "\"If I let go it will fall, and once it's fallen that's the end of it, and still you tell me to let go.\" He cups it closer. \"...You're young yet, child. That's why it's so easy for you to say.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…그럼 내 손의 이건 뭐요?",
-            "en": "...Then what is this on my hand?"
+            "ko": "…그럼 내 손의 이건요? 이것도 못 떨어지게 붙든 거예요?",
+            "en": "...Then what's this on my hand? Is this you holding on, too?"
           },
           "goto": "mark"
         }

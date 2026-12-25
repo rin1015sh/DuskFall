@@ -17,18 +17,18 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(정원. 꽃잎이 모두 떨어져 바닥에 쌓여 있다. 노인이 그 위에 앉아 있다. 금관을 벗어 무릎에 두었다.) 이게 마지막 꿈이다. 다음엔 탑 꼭대기에서 보자. …마지막 선물이 있다.", "en": "(The garden. Every petal has fallen and lies piled on the ground. The old man sits among them, his circlet on his knee.) This is the last dream. Next time, we meet at the top of the tower. ...I have one last gift."}, "options": [{"text": {"ko": "무슨 선물이에요?", "en": "What gift?"}, "goto": "gift"}, {"text": {"ko": "꽃잎이 다 떨어졌군.", "en": "All the petals have fallen."}, "goto": "petals"}, {"text": {"ko": "(손등이 이제 밤에도 빛난다)", "en": "(The back of your hand glows even with your eyes shut.)"}, "goto": "tint", "requires": ["brand_tinted"]}]},
+    {"id": "greet", "text": {"ko": "꽃잎이 모두 떨어져 바닥에 쌓여 있다. 노인이 그 위에 앉아, 금관을 벗어 무릎에 두었다. 「왔구나. 이게 마지막 꿈이란다. 다음에는 탑 꼭대기에서 보게 될 테지. 그 전에 마지막 선물을 하나 주고 싶어서 불렀다.」", "en": "Every petal has fallen and lies piled on the ground. The old man sits among them with his circlet in his lap. \"There you are. This is the last of the dreams. The next time we meet will be at the top of the tower, I expect. But I wanted to give you one last gift before then.\""}, "options": [{"text": {"ko": "이번엔 무슨 선물인데요?", "en": "What is it this time?"}, "goto": "gift"}, {"text": {"ko": "꽃잎이 다 떨어졌네요. 못 막았군요.", "en": "The petals have all fallen. So you couldn't stop them."}, "goto": "petals"}, {"text": {"ko": "(눈을 감아도 손등이 환하다. 그 손을 내보인다)", "en": "(The back of your hand glows even with your eyes shut. Show him)"}, "goto": "tint", "requires": ["brand_tinted"]}]},
     {
       "id": "petals",
       "text": {
-        "ko": "그래. 다 떨어졌다. 그런데 봐라 — 하나도 끝나지 않았다. 떨어진 채로 여기 있지. (한 장을 집어 든다) 끝이 없다는 건 이런 거다. 무섭냐?",
-        "en": "Yes. All of them. But look — none of them has ended. They're here, fallen. (He picks one up.) This is what a world without endings looks like. Does it frighten you?"
+        "ko": "「그래, 다 떨어졌지. 그런데 잘 보렴, 하나도 끝나지는 않았단다. 떨어진 채로 이렇게 다 여기 있지 않느냐.」 한 장을 집어 당신 쪽으로 들어 보인다. 「끝이 없는 세상이라는 건 이런 거란다. 무서우냐?」",
+        "en": "\"Yes, all of them. But look closely, and you'll see that not one of them has ended. They've fallen, and here they all still are.\" He picks one up and holds it out to you. \"That's all a world without endings is, child. Does it frighten you?\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "조금요. 마르지도 않잖아요.",
+            "en": "A little. They don't even dry."
           },
           "goto": "gift"
         }
@@ -37,8 +37,8 @@
     {
       "id": "gift",
       "text": {
-        "ko": "해를 쥐는 법. 네 손등의 심지가 해 전체를 견디게 하는 법. 이걸 받으면 마지막 종이 울릴 때 너는 해를 잡을 수 있다. 나 대신. 받지 않아도 된다. 그럼 내가 잡지. 아니면 아무도.",
-        "en": "How to hold the sun. How to make the wick in your hand bear the whole of it. Take this, and when the last bell rings, you'll be able to catch the sun. In my place. You needn't take it. Then I'll catch it. Or no one will."
+        "ko": "「해를 쥐는 법이란다. 이걸 받으면 네 손의 심지가 해를 통째로 견딜 테니, 마지막 종이 울릴 때 나 대신 네가 해를 잡을 수 있겠지. 받지 않아도 괜찮다. 그러면 내가 잡을 것이고, 내가 못 잡으면 누구도 못 잡을 테니까.」",
+        "en": "\"It's how to hold the sun. Take this, and the wick in your hand will bear the whole of it, so that when the last bell rings you could catch it in my place. You needn't, if you'd rather not. Then I shall catch it; and if I can't, then no one will.\""
       },
       "effects": [
         {
@@ -56,8 +56,8 @@
         },
         {
           "text": {
-            "ko": "(손을 잡지 않는다)",
-            "en": "(Don't)"
+            "ko": "(손을 잡지 않는다) 그런 건 쥐고 싶지 않아요.",
+            "en": "(Don't take it) That's not something I want to hold."
           },
           "goto": "refuse"
         }
@@ -66,8 +66,8 @@
     {
       "id": "accept",
       "text": {
-        "ko": "(손등의 반원이 꽉 찬 원이 된다. 해 전체. 뜨겁지 않다.) …고맙다. 네 손이라면 안심이다. 끝을 남길지 없앨지는, 그때 네가 정해라.",
-        "en": "(The half-circle on your hand becomes a full circle. The whole sun. It doesn't burn.) ...Thank you. If it's your hand, I'm at ease. Whether to keep endings or end them — decide then."
+        "ko": "손등의 반원이 꽉 찬 원이 된다. 해 하나가 온전히 들어 있는데 뜨겁지 않다. 「…고맙구나. 네 손이라면 이 늙은이도 마음을 놓을 수 있겠다. 끝을 남길지 없앨지는 그때 가서 네가 정하렴.」",
+        "en": "The half-circle on your hand becomes a full circle. There's a whole sun in there, and it doesn't burn. \"...Thank you. If it's to be your hand, then even this old man can rest easy. Whether to keep endings or be rid of them, you can decide when the time comes.\""
       },
       "effects": [
         {
@@ -80,8 +80,8 @@
     {
       "id": "refuse",
       "text": {
-        "ko": "(그가 오래 당신 손을 본다.) 세 번이구나. 세 번 다 뿌리쳤어. (웃는다. 처음으로 늙어 보인다.) 그럼 내 손이 닿지 않겠지. 네 손은 끝내 내 것이 아니니까.",
-        "en": "(He looks at your hand a long time.) Three times. You refused all three. (He laughs. For the first time, he looks old.) Then my reach won't touch you. Your hand was never going to be mine."
+        "ko": "노인이 내민 손을 거두지 못하고 당신 손을 본다. 「세 번째로 내민 손인데, 뿌리치는구나.」 웃는데, 주름이 전부 드러난다. 「그러면 내 손이 네게 닿을 일은 없겠지. 네 손은 끝내 내 것이 아니었던 게야.」",
+        "en": "The old man looks at your hand, his own still held out. \"The third time I've offered it, and you pull away.\" He smiles, and every line in his face shows. \"Then my hand won't ever reach you. Yours was never going to be mine, was it.\""
       },
       "effects": [
         {
@@ -91,6 +91,6 @@
       ],
       "end": true
     },
-  {"id": "tint", "text": {"ko": "보기 좋구나. (당신의 손을 자기 손 옆에 나란히 둔다. 색이 같다.) 봐라. 이제 누가 누구 손인지 모르겠지.", "en": "It suits you. (He lays your hand beside his. They're the same colour.) Look. You couldn't say now which is whose."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
+  {"id": "tint", "text": {"ko": "「보기 좋구나.」 당신 손을 자기 손 옆에 나란히 놓는다. 두 손의 색이 같다. 「이것 보렴. 이렇게 두니 어느 쪽이 누구 손인지 나도 잘 모르겠구나.」", "en": "\"It suits you.\" He lays your hand beside his. They're the same colour. \"Look at that. Side by side like this, I can hardly tell myself which of them is whose.\""}, "options": [{"text": {"ko": "(내 손을 빼낸다. 이쪽이 내 손이다)", "en": "(Pull back a hand. This one is mine)"}, "goto": "greet"}]}
   ]
 }

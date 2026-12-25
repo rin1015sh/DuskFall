@@ -22,21 +22,21 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(토르방이 걸음을 멈춘다. 골목 끝, 긴 그림자 속에서 무언가 고개를 돌린다.) 때리지 마라. 저 사람들… 내가 아는 얼굴이다. 저건 빵집 헨. 저건 야경꾼 둘째.",
-        "en": "(Torvan stops. At the end of the lane, in the long shadows, something turns its head.) Don't hit them. Those people... I know those faces. That's Hen, the baker. That's the watchman's second boy."
+        "ko": "토르방이 걸음을 멈춘다. 골목 끝, 긴 그림자 속에서 무언가 고개를 돌린다. 「때리지 마라. 저 사람들… 내가 아는 얼굴이다. 저건 빵집 헨. 저건 야경꾼 둘째.」",
+        "en": "Torvan stops. At the end of the lane, in the long shadows, something turns its head. \"Don't hit them. Those people... I know those faces. That's Hen, the baker. That's the watchman's second boy.\""
       },
       "options": [
         {
           "text": {
-            "ko": "그럼 어떻게 해요?",
-            "en": "Then what do we do?"
+            "ko": "아는 사람들이군요. 그럼 어떻게 해요?",
+            "en": "You know them. Then what do we do?"
           },
           "goto": "lamps"
         },
         {
           "text": {
-            "ko": "덤비면 어쩔 수 없어요.",
-            "en": "If they come at us, there's no choice."
+            "ko": "아는 얼굴이라도, 덤비면 어쩔 수 없어요.",
+            "en": "Faces you know or not, if they come at us there's no choice."
           },
           "goto": "must"
         }
@@ -45,16 +45,16 @@
     {
       "id": "lamps",
       "text": {
-        "ko": "광장에 등잔이 셋 있다. 내가 저녁마다 켰지. 빛이 닿으면 멈춘다. 그림자 밖으로 다니면 못 본 척해 줄 거고.",
-        "en": "There are three lamps in the square. I lit them every evening. Where the light reaches, they stop. Keep out of the shadows and they'll let us by."
+        "ko": "「광장에 등잔이 셋 있다. 내가 저녁마다 켰지. 빛이 닿으면 멈춘다. 그림자 밖으로 다니면 못 본 척해 줄 거고.」",
+        "en": "\"There are three lamps in the square. I lit them every evening. Where the light reaches, they stop. Keep out of the shadows and they'll let us by.\""
       },
       "end": true
     },
     {
       "id": "must",
       "text": {
-        "ko": "…알아. (칼자루를 쥐었다 놓는다.) 광장 등잔을 켜면 멈춘다. 켤 수 있으면 켜라. 부탁이다.",
-        "en": "...I know. (He grips his hilt, and lets go.) Light the square's lamps and they stop. If you can light them, light them. Please."
+        "ko": "「…알아.」 칼자루를 쥐었다 놓는다. 「광장 등잔을 켜면 멈춘다. 켤 수 있으면 켜라. 부탁이다.」",
+        "en": "\"...I know.\" He grips his hilt, and lets go. \"Light the lamps in the square and they stop. If you can light them, light them. Please.\""
       },
       "end": true
     }

@@ -27,8 +27,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(이다가 티스를 보고 손을 맞잡는다.) 당신! 그때 그 분이죠? 우리 바렌 목소리 들려준 분. 덕분에 일 년을 버텼어요. 정말로요.",
-        "en": "(Ida sees Tis and grabs her hands.) You! You're the one, aren't you? Who let me hear my Baren's voice. I got through a whole year because of you. Truly."
+        "ko": "이다가 티스를 보고 두 손을 덥석 잡는다. 「어머, 그때 그분이죠? 우리 바렌 목소리 들려준 분! 덕분에 일 년을 버텼어요. 정말로요.」",
+        "en": "Ida sees Tis and seizes both her hands. \"Oh, it's you, isn't it? You let me hear my Baren's voice! I got through a whole year because of you. Truly.\""
       },
       "auto": [
         {
@@ -37,8 +37,8 @@
           "dc": 14,
           "tag": "ida_knows",
           "line": {
-            "ko": "(통찰) 이다의 눈은 웃고 있지만, 이미 무언가를 알고 있는 눈이다.",
-            "en": "(Insight) Ida's eyes are smiling, but they already know something."
+            "ko": "이다의 눈은 티스의 얼굴이 아니라 목에 가 있다. 목소리가 나오는 데를 보고 있다.",
+            "en": "Ida's eyes aren't on Tis's face but on her throat. She's watching where the voice comes from."
           }
         }
       ],
@@ -65,21 +65,21 @@
     {
       "id": "tis",
       "text": {
-        "ko": "(티스) …아, 네. 그랬죠. (이다) 염치없지만 한 번만 더 해 주실래요? 여기 떠나기 전에. 그 사람이 '이다야' 하고 부르는 거, 한 번만.",
-        "en": "(Tis) ...Ah, yes. That was me. (Ida) I know it's shameless, but — once more? Before I leave here. Him calling 'Ida, love', just once."
+        "ko": "「…아, 네. 그랬죠.」 티스의 웃음이 반 박자 늦는다. 이다가 손을 놓지 않는다. 「염치없지만 한 번만 더 해 주실래요? 여기 떠나기 전에. 그 사람이 '이다야' 하고 부르는 거, 한 번만.」",
+        "en": "\"...Ah, yes. That was me.\" Tis's smile comes half a beat late. Ida doesn't let go of her hands. \"I know it's shameless, but — once more? Before I leave here. Him calling 'Ida, love', just once.\""
       },
       "options": [
         {
           "text": {
-            "ko": "티스, 사실대로 말해.",
-            "en": "Tis, tell her the truth."
+            "ko": "티스, 이분한테는 사실대로 말해.",
+            "en": "Tis, tell her the truth. She deserves it."
           },
           "goto": "told"
         },
         {
           "text": {
-            "ko": "[통찰] (이다 씨, 이미 알고 계시죠?)",
-            "en": "[Insight] (Ida, you already know, don't you?)"
+            "ko": "이다 씨. 그 목소리가 누구 건지, 이미 알고 계셨죠?",
+            "en": "Ida. You already know whose voice that was, don't you?"
           },
           "requires": [
             "ida_knows"
@@ -88,8 +88,8 @@
         },
         {
           "text": {
-            "ko": "티스, 한 번만 더 해 줘.",
-            "en": "Tis, do it once more."
+            "ko": "티스, 해 드려. 한 번만 더.",
+            "en": "Do it for her, Tis. Once more."
           },
           "goto": "voiced"
         }
@@ -98,8 +98,8 @@
     {
       "id": "told",
       "text": {
-        "ko": "(티스가 오래 입을 다물었다가 연다.) 그거… 저였어요. 제 목소리요. 바렌 씨 목소리 몰라요. 동네 사람들한테 말버릇 물어봐서 흉내 낸 거예요. (주머니를 턴다) 돈은 돌려드릴게요. (이다가 한참 티스를 본다.) …알았어요. 사실 알고 있었어요. 그 사람은 '이다야'라고 안 불렀거든요. '이다'라고 했지. 그래도 고마웠어요. 그 일 년은 진짜였으니까.",
-        "en": "(Tis is silent a long time, then speaks.) That... was me. My voice. I never knew Baren's voice. I asked the neighbours how he talked and copied it. (She empties her pocket.) I'll give the money back. (Ida looks at Tis for a long while.) ...I know. I knew, really. He never said 'Ida, love'. He just said 'Ida'. Still, I was grateful. That year was real."
+        "ko": "「그거… 저였어요. 제 목소리요. 바렌 씨 목소리는 몰라요. 동네 사람들한테 말버릇 물어보고 흉내 낸 거예요.」 티스가 주머니를 턴다. 「돈은 돌려드릴게요.」 이다가 그 손을 도로 감싼다. 「알고 있었어요. 그 사람은 '이다야'라고 안 했거든요. '이다' 했지. 그래도 고마웠어요. 일 년을 살았으니까.」",
+        "en": "\"That... was me. My voice. I never knew Baren's. I asked the neighbours how he talked and copied it.\" Tis empties her pocket. \"I'll give the money back.\" Ida folds her hands around Tis's. \"I knew. He never said 'Ida, love'. He just said 'Ida'. I was still grateful. It got me through a year.\""
       },
       "effects": [
         {
@@ -113,12 +113,12 @@
       ],
       "end": true
     },
-    {"id": "knew", "text": {"ko": "(이다가 웃는다.) 네. 알아요. 그래도 듣고 싶었어요. 거짓말인 거 알면서 듣는 것도… 위로가 되거든요. (티스가 고개를 숙인다.) 돈은 됐어요. 대신 진짜 이름 알려 줘요. (티스) …티스예요. 티스 마르로우.", "en": "(Ida smiles.) Yes. I know. I still wanted to hear it. Hearing a lie you know is a lie... can be a comfort too. (Tis bows her head.) Keep the money. Just tell me your real name. (Tis) ...Tis. Tis Marrow."}, "effects": [{"type": "set_flag", "flag": "tis_widow_told"}, {"type": "xp", "add": 100}], "end": true, "pose": "bow"},
+    {"id": "knew", "text": {"ko": "이다가 웃는다. 「네. 알아요. 거짓말이면 어때요, 듣는 동안은 부엌이 안 조용했는데.」 티스가 뭐라 하려다 못 한다. 「돈은 됐어요. 대신 진짜 이름 알려 줘요.」 「…티스예요. 티스 마르로우.」", "en": "Ida smiles. \"Yes. I know. So what if it was a lie? While I was listening, the kitchen wasn't quiet.\" Tis starts to say something and can't. \"Keep the money. Just tell me your real name.\" \"...Tis. Tis Marrow.\""}, "effects": [{"type": "set_flag", "flag": "tis_widow_told"}, {"type": "xp", "add": 100}], "end": true, "pose": "bow"},
     {
       "id": "voiced",
       "text": {
-        "ko": "(티스가 눈을 감는다. 목소리가 낮게 바뀐다. 그런데 그녀가 준비한 대사가 아니다.) '이다. 결혼식 날 내가 넘어졌을 때, 당신이 웃어서 다행이었어. 지금도 웃어.' (이다가 무너지듯 주저앉는다.) 그건… 아무한테도 말 안 한 건데. (티스가 눈을 뜬다. 얼굴이 하얗다. 장갑 밑 반원이 호박빛으로 식어 간다.)",
-        "en": "(Tis closes her eyes. Her voice drops. But these aren't the words she prepared.) 'Ida. When I fell at our wedding, I'm glad you laughed. Laugh now too.' (Ida sinks to the ground.) That's... I never told anyone that. (Tis opens her eyes. She's white. Under her glove, the half-circle cools from amber.)"
+        "ko": "티스가 눈을 감는다. 목소리가 낮게 바뀐다. 「'이다. 결혼식 날 내가 넘어졌을 때, 당신이 웃어서 다행이었어. 지금도 웃어.'」 이다가 주저앉는다. 「그건… 누구한테도 말 안 한 건데.」 티스가 눈을 뜬다. 얼굴이 하얗다. 「나 그런 말 준비 안 했어요.」 장갑 밑에서 호박빛이 식어 간다.",
+        "en": "Tis closes her eyes. Her voice drops. \"'Ida. When I fell at our wedding, I'm glad you laughed. Laugh now too.'\" Ida sinks to the ground. \"That's... I never told anyone that.\" Tis opens her eyes. She's white. \"That's not what I'd prepared.\" Under her glove, the amber glow cools."
       },
       "effects": [
         {
@@ -135,24 +135,24 @@
     {
       "id": "leave",
       "text": {
-        "ko": "아… 미안해요. 닮은 사람을.",
-        "en": "Oh... sorry. You look like someone."
+        "ko": "「아… 미안해요. 닮은 사람을.」",
+        "en": "\"Oh... sorry. You look like someone.\""
       },
       "end": true
     },
     {
       "id": "after_told",
       "text": {
-        "ko": "티스 씨한테 안부 전해 줘요. 진짜 이름으로요.",
-        "en": "Give Tis my best. By her real name."
+        "ko": "「티스 씨한테 안부 전해 줘요. 진짜 이름으로요.」",
+        "en": "\"Give Tis my best. By her real name.\""
       },
       "end": true
     },
     {
       "id": "after_voiced",
       "text": {
-        "ko": "(이다가 젖은 눈으로 허공을 보고 웃는다. 부르는 소리를 듣지 못한다.)",
-        "en": "(Ida smiles at the empty air, eyes wet. She does not hear you call.)"
+        "ko": "이다가 젖은 눈으로 허공을 보고 웃는다. 불러도 돌아보지 않는다.",
+        "en": "Ida smiles at the empty air, eyes wet. She doesn't turn when you call."
       },
       "end": true
     }

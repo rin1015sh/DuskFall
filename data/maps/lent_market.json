@@ -716,7 +716,7 @@
      "en": "\"An hour: eight silver. A day: twenty gold. A year: ask the Guild.\" In small print at the bottom: \"Sand is found nowhere. Only the Guild has it.\" If it is found nowhere, how do they have so much of it?"
     }
    },
-   "fail": {"text": {"ko": "「한 시간 — 은화 여덟. 하루 — 금화 스물. 한 해 — 조합과 상의.」", "en": "\"An hour: eight silver. A day: twenty gold. A year: ask the Guild.\""}}
+   "fail": {"text": {"ko": "값을 적은 판이다. 한 시간, 하루, 한 해. 맨 밑의 글씨만 유난히 작은데, 모래 먼지가 앉아 읽히지 않는다.", "en": "A board of prices: by the hour, the day, the year. The line at the bottom is much smaller than the rest, and sand has settled over it."}}
   },
   {
    "id": "broken_lamp",
@@ -750,7 +750,7 @@
     },
     "unlock": ["lm_sift_seen"]
    },
-   "fail": {"text": {"ko": "굳은 사람이 상 위에 누워 있다. 어깨부터 손목까지 곱게 갈려 나갔다. 피는 없다.", "en": "One of the stilled lies on the table, filed smooth from shoulder to wrist. There is no blood."}, "unlock": ["lm_sift_seen"]}
+   "fail": {"text": {"ko": "상 위에 굳은 사람이 누워 있다. 한쪽 팔이 사포로 민 듯 매끈하게 줄었다. 피는 없다. 꼬리표는 뒤집혀 있다.", "en": "One of the stilled is lying on the table. One arm has been rubbed down, smooth as if with sandpaper. There is no blood. The tag has been turned face down."}, "unlock": ["lm_sift_seen"]}
   },
   {
    "id": "roof_scuffs",
@@ -766,9 +766,9 @@
     },
     "unlock": ["lm_roof_known"]
    },
-   "fail": {"text": {"ko": "창고 벽에 신발 자국이 줄지어 있다.", "en": "A line of scuffs runs along the warehouse wall."}}
+   "fail": {"text": {"ko": "창고 벽에 신발 자국이 있다. 벽을 걸어 올라간 것 같은 높이다. 이 길로 다니는 사람이 장터 어딘가에 있을 것이다.", "en": "There are shoe marks on the warehouse wall, as high up as if someone had walked it. Whoever uses this way must be somewhere in the market."}}
   },
-  {"id": "fenel_note", "cell": [182, 31], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "먼지 위의 네모 자국", "en": "A Square in the Dust"}, "success": {"text": {"ko": "장부 한 권이 있던 자리. 쪽지는 이미 읽었다.", "en": "Where a ledger used to be. You've read the note already."}}, "fail": {"text": {"ko": "장부 한 권이 있던 자리.", "en": "Where a ledger used to be."}}}
+  {"id": "fenel_note", "cell": [182, 31], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "먼지 위의 네모 자국", "en": "A Square in the Dust"}, "success": {"text": {"ko": "장부 한 권이 있던 자리. 쪽지는 이미 읽었다.", "en": "Where a ledger used to be. You've read the note already."}}, "fail": {"text": {"ko": "선반의 먼지가 네모나게 비었다. 책 한 권이 빠진 자리다. 둘레를 더듬어 봐도 나오는 것이 없다.", "en": "There's a clean square in the dust on the shelf, the size of a book. You feel around it and turn up nothing."}}}
  ],
  "light_sources": [
   {"id": "sand_plaza_a", "cell": [33, 35], "bright": 3, "dim": 5},
@@ -1449,8 +1449,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「빌린 하루는 그 하루가 저물 때 갚는다.」 글자가 작고 줄이 많다. 어딘가 이상한데 어디인지 짚지 못하겠다.",
-         "en": "\"A lent day is repaid when that day ends.\" The print is small and there are many lines. Something is off, though you can't say where."
+         "ko": "글자가 작고 줄이 많다. 갚는 날을 정한 줄로 자꾸 눈이 돌아간다. 어딘가 이상한데 어디인지 짚지 못하겠다.",
+         "en": "The print is small and there are a great many lines. Your eye keeps going back to the one that sets the day of repayment. Something is off, and you can't put a finger on it."
         }
        }
       },
@@ -1467,7 +1467,7 @@
          "en": "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" On the back of the frame are three hourglasses: white, black, red. It is the order of the vault."
         }
        },
-       "fail": {"text": {"ko": "「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」", "en": "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\""}}
+       "fail": {"text": {"ko": "「한낮부터 팔아라. 밤은 덤으로 주어라. 저녁은 맨 끝에, 가장 비싸게 팔아라.」 장사꾼다운 말이다. 액자가 벽에서 조금 떠 있다.", "en": "\"Sell the noon first. Throw in the night for free. Sell the evening last, and dearest.\" A merchant's sort of wisdom. The frame doesn't sit quite flat against the wall."}}
       }
      ],
      "objects": [
@@ -1655,8 +1655,8 @@
       },
       "fail": {
        "text": {
-        "ko": "이름마다 빌린 하루와 갚을 하루가 적혀 있다. 다리야 — 하루. 갚을 것 삼천 하루. 장부를 통째로 품에 넣었다.",
-        "en": "Every name has a column for days lent and days owed. Dariya: one day lent. Three thousand owed. You take the whole ledger."
+        "ko": "이름마다 빌린 날과 갚을 날이 있다. 다리야는 하루를 빌려 삼천 하루를 갚아야 한다. 작은 글씨까지 볼 틈은 없다. 장부를 통째로 품에 넣었다.",
+        "en": "Days lent and days owed, name by name. Dariya borrowed one day and owes three thousand. There's no time for the small print. You take the whole ledger."
        },
        "unlock": ["lm_ledger"]
       }

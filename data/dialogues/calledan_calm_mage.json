@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "…조용하군. 15년 만이오. 내 머릿속이. (빈 손을 내려다본다) 서고는 열려 있소. 이름의 책은 1층 독서대에 있소. 왕께서 마지막으로 놓고 가신 자리 그대로.",
-    "en": "...Quiet. For the first time in fifteen years. Inside my head. (He looks at his empty hands.) The archive is open. The Book of Names is on the stand, ground floor. Just where the King left it."
+    "ko": "마법사가 빈 손을 내려다본다. 주문의 모양대로 굽어 있던 손가락이 하나씩 펴진다. 「…조용하군. 내 머릿속이, 15년 만에. 서고는 열려 있소. 이름의 책은 1층 독서대에 있고. 왕께서 마지막으로 놓고 가신 자리 그대로요.」",
+    "en": "The mage looks down at his empty hands. The fingers, crooked to the shape of a spell, straighten one by one. \"...Quiet. Inside my head. For the first time in fifteen years. The archive is open. The Book of Names is on the stand, ground floor. Just where the King last set it down.\""
    },
    "end": true
   }

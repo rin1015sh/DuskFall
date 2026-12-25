@@ -4,27 +4,27 @@
   "encounters": [
     {"id": "av_farm", "map": "ashbrook_vale", "zone": "farm", "source": "original",
       "waves": [
-        {"foes": [{"cell": [39, 112], "monster": "wolf"}], "min": "normal", "round": 3, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "Another wolf cuts across the field", "ko": "늑대가 한 마리 더 밭을 가로질러 온다"}},
-        {"foes": [{"cell": [39, 100], "monster": "wolf"}], "min": "hard", "round": 4, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "The last of the pack leaps the wall", "ko": "무리의 마지막 늑대가 담을 넘는다"}}
+        {"foes": [{"cell": [39, 112], "monster": "wolf"}], "min": "normal", "round": 3, "sign": {"en": "Past the wall a wolf howls, long and low. There are more of them", "ko": "담 너머에서 늑대가 길게 운다. 무리가 더 있다"}, "text": {"en": "Another wolf cuts across the field", "ko": "늑대가 한 마리 더 밭을 가로질러 온다"}},
+        {"foes": [{"cell": [39, 100], "monster": "wolf"}], "min": "hard", "round": 4, "sign": {"en": "Past the wall a wolf howls, long and low. There are more of them", "ko": "담 너머에서 늑대가 길게 운다. 무리가 더 있다"}, "text": {"en": "The last of the pack leaps the wall", "ko": "무리의 마지막 늑대가 담을 넘는다"}}
       ]
     },
     {"id": "av_toll", "map": "ashbrook_vale", "zone": "toll", "source": "original",
       "waves": [
-        {"caller": "toll_boss", "foes": [{"cell": [69, 77], "monster": "bandit"}], "min": "normal", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "A bandit runs in from across the bridge", "ko": "다리 건너에서 산적이 달려온다"}},
-        {"caller": "toll_boss", "foes": [{"cell": [71, 77], "monster": "bandit"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "The lookout follows", "ko": "망을 보던 산적이 뒤따른다"}}
+        {"caller": "toll_boss", "foes": [{"cell": [69, 77], "monster": "bandit"}], "min": "normal", "round": 3, "sign": {"en": "One of the bandits blows a horn. Unless that one falls, more will come from across the bridge", "ko": "산적 하나가 뿔피리를 분다. 그자가 쓰러지지 않으면 다리 건너에서 더 온다"}, "text": {"en": "A bandit runs in from across the bridge", "ko": "다리 건너에서 산적이 달려온다"}},
+        {"caller": "toll_boss", "foes": [{"cell": [71, 77], "monster": "bandit"}], "min": "hard", "round": 3, "sign": {"en": "One of the bandits blows a horn. Unless that one falls, more will come from across the bridge", "ko": "산적 하나가 뿔피리를 분다. 그자가 쓰러지지 않으면 다리 건너에서 더 온다"}, "text": {"en": "The lookout follows", "ko": "망을 보던 산적이 뒤따른다"}}
       ],
       "spoils": [{"item": "wayfarers_ring", "on": "toll_boss"}]
     },
     {"id": "av_hollow", "map": "ashbrook_vale", "zone": "hollow", "source": "original",
       "waves": [
-        {"caller": "hollow_boss", "foes": [{"cell": [32, 51], "monster": "goblin_warrior"}], "min": "normal", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "A goblin scrambles out from behind the hollow", "ko": "움푹 땅 뒤에서 고블린이 기어 나온다"}},
-        {"caller": "hollow_boss", "foes": [{"cell": [28, 51], "monster": "goblin_warrior"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "More goblins pour in", "ko": "고블린이 더 몰려온다"}}
+        {"caller": "hollow_boss", "foes": [{"cell": [32, 51], "monster": "goblin_warrior"}], "min": "normal", "round": 3, "sign": {"en": "The goblin boss bangs on a pot lid. Unless the boss falls, more goblins will come out of hiding", "ko": "고블린 두목이 냄비 뚜껑을 두드린다. 두목이 쓰러지지 않으면 숨은 고블린이 더 나온다"}, "text": {"en": "A goblin scrambles out from behind the hollow", "ko": "움푹 땅 뒤에서 고블린이 기어 나온다"}},
+        {"caller": "hollow_boss", "foes": [{"cell": [28, 51], "monster": "goblin_warrior"}], "min": "hard", "round": 3, "sign": {"en": "The goblin boss bangs on a pot lid. Unless the boss falls, more goblins will come out of hiding", "ko": "고블린 두목이 냄비 뚜껑을 두드린다. 두목이 쓰러지지 않으면 숨은 고블린이 더 나온다"}, "text": {"en": "One more goblin bursts out of hiding", "ko": "숨어 있던 고블린이 하나 더 뛰어든다"}}
       ],
       "spoils": [{"item": "gloves_of_the_bramble_archer", "on": "hollow_boss"}]
     },
     {"id": "av_tower", "map": "ashbrook_vale", "zone": "tower", "source": "original",
       "waves": [
-        {"caller": "tower_captain", "foes": [{"cell": [72, 38], "monster": "bandit"}], "min": "normal", "round": 2, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "Bandits burst out of the tower", "ko": "탑 안에서 산적들이 뛰어나온다"}}
+        {"caller": "tower_captain", "foes": [{"cell": [72, 38], "monster": "bandit"}], "min": "normal", "round": 2, "sign": {"en": "The bandit captain bellows at the tower for everyone to get out here. While the captain stands, more will come", "ko": "산적 두목이 탑에 대고 다 나오라고 고함친다. 두목이 서 있는 한 안에서 더 나온다"}, "text": {"en": "A bandit bursts out of the tower", "ko": "탑 안에서 산적이 하나 뛰어나온다"}}
       ],
       "spoils": [{"item": "longsword_plus_1", "on": "tower_captain"}]
     },
@@ -36,26 +36,26 @@
     },
     {"id": "er_ambush", "map": "ember_road", "zone": "ambush", "source": "original",
       "waves": [
-        {"caller": "sayra", "foes": [{"cell": [28, 41], "monster": "ashcloak_knight"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "An Ashcloak knight joins from behind the rocks", "ko": "바위 뒤에서 재망토 기사가 합류한다"}}
+        {"caller": "sayra", "foes": [{"cell": [28, 41], "monster": "ashcloak_knight"}], "min": "hard", "round": 3, "sign": {"en": "The Ashcloak lieutenant whistles through her fingers. Unless she falls, a knight will come from behind the rocks", "ko": "재망토 부관이 손가락을 물고 휘파람을 분다. 부관이 쓰러지지 않으면 바위 뒤에서 기사가 온다"}, "text": {"en": "An Ashcloak knight joins from behind the rocks", "ko": "바위 뒤에서 재망토 기사가 합류한다"}}
       ],
       "spoils": [{"item": "striders_band", "on": "ashcloak_nw_a"}]
     },
     {"id": "er_wreck", "map": "ember_road", "zone": "wreck", "elite": {"hp": 1.4, "dmg": 1.85, "hit": 2}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [69, 16], "monster": "long_shadow"}, {"cell": [69, 18], "monster": "long_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "More shadows stretch out from under the burnt wagon", "ko": "불탄 마차 밑에서 그림자가 더 늘어진다"}},
-        {"foes": [{"cell": [69, 14], "monster": "long_shadow"}], "min": "hard", "round": 3, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "Shadows rise from the ash", "ko": "재 속에서 그림자가 일어선다"}}
+        {"foes": [{"cell": [69, 16], "monster": "long_shadow"}, {"cell": [69, 18], "monster": "long_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The burnt wagon's shadow is longer than the wagon, and still growing", "ko": "불탄 마차의 그림자가 마차보다 길다. 아직도 길어지고 있다"}, "text": {"en": "More shadows stretch out from under the burnt wagon", "ko": "불탄 마차 밑에서 그림자가 더 늘어진다"}},
+        {"foes": [{"cell": [69, 14], "monster": "long_shadow"}], "min": "hard", "round": 3, "sign": {"en": "The burnt wagon's shadow is longer than the wagon, and still growing", "ko": "불탄 마차의 그림자가 마차보다 길다. 아직도 길어지고 있다"}, "text": {"en": "Shadows rise from the ash", "ko": "재 속에서 그림자가 일어선다"}}
       ]
     },
     {"id": "er_den", "map": "ember_road", "zone": "wolf_den", "elite": {"hp": 1.25, "dmg": 1.5, "hit": 1}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [23, 30], "monster": "wolf"}, {"cell": [23, 32], "monster": "wolf"}], "min": "normal", "round": 2, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "The hunting wolves return to the den", "ko": "사냥 나갔던 늑대들이 굴로 돌아온다"}},
-        {"foes": [{"cell": [21, 30], "monster": "dire_wolf"}], "min": "hard", "round": 3, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "The alpha's mate comes out of the den", "ko": "우두머리의 짝이 굴 안에서 나온다"}}
+        {"foes": [{"cell": [23, 30], "monster": "wolf"}, {"cell": [23, 32], "monster": "wolf"}], "min": "normal", "round": 2, "sign": {"en": "A howl answers from outside the den. The wolves that went hunting are coming back", "ko": "굴 밖에서 울음이 답한다. 사냥 나간 늑대들이 돌아오고 있다"}, "text": {"en": "The hunting wolves return to the den", "ko": "사냥 나갔던 늑대들이 굴로 돌아온다"}},
+        {"foes": [{"cell": [21, 30], "monster": "dire_wolf"}], "min": "hard", "round": 3, "sign": {"en": "A howl answers from outside the den. The wolves that went hunting are coming back", "ko": "굴 밖에서 울음이 답한다. 사냥 나간 늑대들이 돌아오고 있다"}, "text": {"en": "The alpha's mate comes out of the den", "ko": "우두머리의 짝이 굴 안에서 나온다"}}
       ]
     },
     {"id": "vm_manor", "map": "vartan_march", "zone": "manor", "elite": {"hp": 1.3, "dmg": 1.6, "hit": 1}, "source": "original",
       "waves": [
-        {"caller": "manor_guard_5", "foes": [{"cell": [70, 32], "monster": "vartan_guard"}, {"cell": [72, 32], "monster": "vartan_guard"}, {"cell": [66, 32], "monster": "vartan_guard"}], "min": "normal", "round": 2, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Three guards rush in from the barracks", "ko": "숙소에서 경비 셋이 뛰어온다"}},
-        {"caller": "manor_guard_5", "foes": [{"cell": [68, 32], "monster": "vartan_guard"}, {"cell": [55, 48], "monster": "priest_acolyte"}], "min": "hard", "round": 4, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "A guard and an acolyte come from the main house", "ko": "안채에서 경비와 수사가 나온다"}}
+        {"caller": "manor_guard_5", "foes": [{"cell": [70, 32], "monster": "vartan_guard"}, {"cell": [72, 32], "monster": "vartan_guard"}, {"cell": [66, 32], "monster": "vartan_guard"}], "min": "normal", "round": 2, "sign": {"en": "A guard is ringing the yard bell. Unless that guard falls, more will come running from the barracks", "ko": "경비 하나가 마당 종을 친다. 그자가 쓰러지지 않으면 숙소에서 더 뛰어온다"}, "text": {"en": "Three guards rush in from the barracks", "ko": "숙소에서 경비 셋이 뛰어온다"}},
+        {"caller": "manor_guard_5", "foes": [{"cell": [68, 32], "monster": "vartan_guard"}, {"cell": [55, 48], "monster": "priest_acolyte"}], "min": "hard", "round": 4, "sign": {"en": "A guard is ringing the yard bell. Unless that guard falls, more will come running from the barracks", "ko": "경비 하나가 마당 종을 친다. 그자가 쓰러지지 않으면 숙소에서 더 뛰어온다"}, "text": {"en": "A guard and an acolyte come from the main house", "ko": "안채에서 경비와 수사가 나온다"}}
       ],
       "spoils": [{"item": "sentinel_shield", "on": "manor_guard_5"}]
     },
@@ -64,19 +64,19 @@
     },
     {"id": "vm_border_watch", "map": "vartan_march", "zone": "border_watch", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [145, 48], "monster": "amber_wraith"}, {"cell": [148, 48], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths walk in from outside the post", "ko": "초소 밖에서 망령이 걸어 들어온다"}},
-        {"foes": [{"cell": [128, 48], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Another wraith approaches", "ko": "망령이 또 하나 걸어온다"}}
+        {"foes": [{"cell": [145, 48], "monster": "amber_wraith"}, {"cell": [148, 48], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Outside the post, empty reins are dragging closer", "ko": "초소 밖에서 빈 고삐 끄는 소리가 다가온다"}, "text": {"en": "Wraiths walk in from outside the post", "ko": "초소 밖에서 망령이 걸어 들어온다"}},
+        {"foes": [{"cell": [128, 48], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Outside the post, empty reins are dragging closer", "ko": "초소 밖에서 빈 고삐 끄는 소리가 다가온다"}, "text": {"en": "One more wraith steps over the threshold", "ko": "망령이 하나 더 문턱을 넘는다"}}
       ]
     },
     {"id": "af_crater", "map": "amber_fields", "zone": "crater", "elite": {"hp": 1.35, "dmg": 1.7, "hit": 1}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [100, 45], "monster": "amber_wraith"}, {"cell": [104, 52], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths come down the crater slope", "ko": "구덩이 비탈로 망령이 내려온다"}},
-        {"foes": [{"cell": [104, 54], "monster": "amber_wraith"}, {"cell": [98, 45], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "More wraiths descend", "ko": "망령이 더 내려온다"}}
+        {"foes": [{"cell": [100, 45], "monster": "amber_wraith"}, {"cell": [104, 52], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Dirt trickles from the crater's rim. Something is coming down", "ko": "구덩이 가장자리에서 흙이 굴러떨어진다. 누가 내려온다"}, "text": {"en": "Wraiths come down the crater slope", "ko": "구덩이 비탈로 망령이 내려온다"}},
+        {"foes": [{"cell": [104, 54], "monster": "amber_wraith"}, {"cell": [98, 45], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Dirt trickles from the crater's rim. Something is coming down", "ko": "구덩이 가장자리에서 흙이 굴러떨어진다. 누가 내려온다"}, "text": {"en": "One more wraith comes down on either side", "ko": "비탈 양쪽에서 망령이 하나씩 더 내려온다"}}
       ]
     },
     {"id": "af_wraiths_b", "map": "amber_fields", "zone": "field_wraiths_b", "elite": {"hp": 1.1, "dmg": 1.2, "hit": 0}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [128, 113], "monster": "amber_wraith"}, {"cell": [121, 113], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths step out of the frozen wheat", "ko": "굳은 밀 사이에서 망령이 걸어 나온다"}}
+        {"foes": [{"cell": [128, 113], "monster": "amber_wraith"}, {"cell": [121, 113], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "There's no wind, but the frozen wheat is rustling", "ko": "바람이 없는데 굳은 밀이 서걱거린다"}, "text": {"en": "Wraiths step out of the frozen wheat", "ko": "굳은 밀 사이에서 망령이 걸어 나온다"}}
       ]
     },
     {"id": "af_ashcloak_camp", "map": "amber_fields", "zone": "ashcloak_camp", "source": "original",
@@ -84,132 +84,132 @@
     },
     {"id": "af_ashcloak_hunt", "map": "amber_fields", "zone": "ashcloak_hunt", "elite": {"hp": 1.05, "dmg": 1.1, "hit": 0}, "source": "original",
       "waves": [
-        {"caller": "hunt_avenger_0", "foes": [{"cell": [32, 21], "monster": "ashcloak_veteran"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "A straggling knight enters the canyon", "ko": "뒤처졌던 기사가 협곡으로 들어선다"}}
+        {"caller": "hunt_avenger_0", "foes": [{"cell": [32, 21], "monster": "ashcloak_veteran"}], "min": "hard", "round": 3, "sign": {"en": "An Ashcloak raps the rock three times with the flat of a sword. Unless that one falls, a straggler will answer", "ko": "재망토 하나가 칼등으로 바위를 세 번 친다. 그자가 쓰러지지 않으면 뒤처진 기사가 온다"}, "text": {"en": "A straggling knight enters the canyon", "ko": "뒤처졌던 기사가 협곡으로 들어선다"}}
       ],
       "spoils": [{"item": "forgotten_masterwork_gauntlets", "on": "hunt_avenger_0"}]
     },
     {"id": "af_debt", "map": "amber_fields", "zone": "debt_ambush", "elite": {"hp": 1.4, "dmg": 1.85, "hit": 2}, "source": "original",
       "waves": [
-        {"caller": "fenel", "foes": [{"cell": [49, 99], "monster": "vartan_guard"}, {"cell": [49, 101], "monster": "vartan_guard"}], "min": "normal", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "The guards blocking the road behind close in", "ko": "길 뒤쪽을 막고 있던 경비가 온다"}},
-        {"caller": "fenel", "foes": [{"cell": [49, 84], "monster": "priest_acolyte"}, {"cell": [49, 96], "monster": "vartan_guard"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "More collectors arrive", "ko": "빚쟁이들이 더 온다"}}
+        {"caller": "fenel", "foes": [{"cell": [49, 99], "monster": "vartan_guard"}, {"cell": [49, 101], "monster": "vartan_guard"}], "min": "normal", "round": 3, "sign": {"en": "Fenel shuts the ledger and raises a hand. Unless Fenel falls, those blocking the road behind will close in", "ko": "페넬이 장부를 덮고 손을 든다. 페넬이 쓰러지지 않으면 뒷길을 막던 이들이 온다"}, "text": {"en": "The two guards blocking the road behind close in", "ko": "뒷길을 막고 있던 경비 둘이 온다"}},
+        {"caller": "fenel", "foes": [{"cell": [49, 84], "monster": "priest_acolyte"}, {"cell": [49, 96], "monster": "vartan_guard"}], "min": "hard", "round": 3, "sign": {"en": "Fenel shuts the ledger and raises a hand. Unless Fenel falls, those blocking the road behind will close in", "ko": "페넬이 장부를 덮고 손을 든다. 페넬이 쓰러지지 않으면 뒷길을 막던 이들이 온다"}, "text": {"en": "Two more of the collectors arrive", "ko": "수금하러 온 사람이 둘 더 온다"}}
       ],
       "spoils": [{"item": "amulet_of_mending_words", "on": "fenel"}]
     },
     {"id": "af_lamps", "map": "amber_fields", "zone": "lamps", "elite": {"hp": 1.5, "dmg": 1.95, "hit": 2}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [113, 83], "monster": "long_shadow"}, {"cell": [113, 70], "monster": "long_shadow"}, {"cell": [113, 68], "monster": "long_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "A shadow falls from every dead lamp", "ko": "꺼진 등불마다 그림자가 하나씩 떨어진다"}},
-        {"foes": [{"cell": [113, 81], "monster": "deep_shadow"}], "min": "hard", "round": 3, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "The shadows thicken into one", "ko": "그림자들이 하나로 짙어진다"}}
+        {"foes": [{"cell": [113, 83], "monster": "long_shadow"}, {"cell": [113, 70], "monster": "long_shadow"}, {"cell": [113, 68], "monster": "long_shadow"}], "min": "normal", "round": 2, "sign": {"en": "There are more lamppost shadows on the ground than lampposts", "ko": "땅에 누운 가로등 그림자가 가로등보다 많다"}, "text": {"en": "A shadow falls from every dead lamp", "ko": "꺼진 등불마다 그림자가 하나씩 떨어진다"}},
+        {"foes": [{"cell": [113, 81], "monster": "deep_shadow"}], "min": "hard", "round": 3, "sign": {"en": "There are more lamppost shadows on the ground than lampposts", "ko": "땅에 누운 가로등 그림자가 가로등보다 많다"}, "text": {"en": "The shadows thicken into one", "ko": "그림자들이 하나로 짙어진다"}}
       ]
     },
     {"id": "af_royal_road", "map": "amber_fields", "zone": "royal_road", "source": "original",
       "waves": [
-        {"caller": "rr_house_0", "foes": [{"cell": [132, 69], "monster": "dusk_mage"}, {"cell": [132, 86], "monster": "priest_acolyte"}], "min": "normal", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "More from the House of Evening crest the hill", "ko": "저녁의 집 사람들이 언덕을 넘어온다"}},
-        {"foes": [{"cell": [132, 71], "monster": "dusk_hound"}], "min": "normal", "present": "rr_hound_0", "round": 3, "sign": {"en": "A howl answers from beyond the trees", "ko": "숲 너머에서 울음이 답한다"}, "text": {"en": "Another hound picks up the scent", "ko": "사냥개가 한 마리 더 냄새를 찾아온다"}}
+        {"caller": "rr_house_0", "foes": [{"cell": [132, 69], "monster": "dusk_mage"}, {"cell": [132, 86], "monster": "priest_acolyte"}], "min": "normal", "round": 3, "sign": {"en": "A mage sends up an amber flare. Unless that mage falls, more will come over the hill", "ko": "마법사 하나가 호박빛 불꽃을 쏘아 올린다. 그자가 쓰러지지 않으면 언덕 너머에서 더 온다"}, "text": {"en": "More from the House of Evening crest the hill", "ko": "저녁의 집 사람들이 언덕을 넘어온다"}},
+        {"foes": [{"cell": [132, 71], "monster": "dusk_hound"}], "min": "normal", "present": "rr_hound_0", "round": 3, "sign": {"en": "One of the hounds is baying into the distance. Unless it falls, another will follow the sound", "ko": "사냥개 하나가 멀리 대고 짖는다. 그놈이 쓰러지지 않으면 한 마리가 더 따라온다"}, "text": {"en": "Another hound picks up the scent", "ko": "사냥개가 한 마리 더 냄새를 찾아온다"}}
       ],
       "spoils": [{"item": "robe_of_keen_focus", "on": "rr_house_0"}, {"item": "sidestep_shoes", "on": "rr_ashcloak_0"}]
     },
     {"id": "ob_stacks", "map": "old_observatory", "zone": "stacks", "elite": {"hp": 1.15, "dmg": 1.3, "hit": 1}, "source": "original",
       "waves": [
-        {"caller": "stacks_mage_0", "foes": [{"cell": [52, 22], "monster": "dusk_mage"}], "min": "normal", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "A mage appears from behind the shelves", "ko": "서가 뒤에서 마법사가 나타난다"}}
+        {"caller": "stacks_mage_0", "foes": [{"cell": [52, 22], "monster": "dusk_mage"}], "min": "normal", "round": 3, "sign": {"en": "A mage is knocking on the shelves. Unless that mage falls, another will come out from behind them", "ko": "마법사 하나가 서가를 두드린다. 그자가 쓰러지지 않으면 뒤에서 하나가 더 나온다"}, "text": {"en": "A mage appears from behind the shelves", "ko": "서가 뒤에서 마법사가 나타난다"}}
       ],
       "spoils": [{"item": "keen_scholars_cap", "on": "stacks_mage_0"}]
     },
     {"id": "ob_calc", "map": "old_observatory", "zone": "calc_room", "elite": {"hp": 1.05, "dmg": 1.1, "hit": 0}, "source": "original",
       "waves": [
-        {"caller": "osrel", "foes": [{"cell": [129, 5], "monster": "dusk_mage"}], "min": "hard", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "A mage bursts into the calculation room", "ko": "계산실로 마법사가 뛰어든다"}}
+        {"caller": "osrel", "foes": [{"cell": [129, 5], "monster": "dusk_mage"}], "min": "hard", "round": 3, "sign": {"en": "Osrel slams a hand on the desk. Unless Osrel falls, a pupil will come running", "ko": "오스렐이 탁자를 내리친다. 오스렐이 쓰러지지 않으면 제자가 뛰어온다"}, "text": {"en": "A mage bursts into the calculation room", "ko": "계산실로 마법사가 뛰어든다"}}
       ],
       "spoils": [{"item": "lament_staff", "on": "osrel"}]
     },
     {"id": "sg_square", "map": "seventh_gate", "zone": "square", "elite": {"hp": 1.7, "dmg": 2.45, "hit": 3}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [52, 61], "monster": "amber_wraith"}, {"cell": [43, 61], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths come out of the alleys", "ko": "골목에서 망령이 나온다"}},
-        {"foes": [{"cell": [46, 61], "monster": "amber_wraith"}, {"cell": [50, 61], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "More wraiths gather in the square", "ko": "광장으로 망령이 더 모인다"}}
+        {"foes": [{"cell": [52, 61], "monster": "amber_wraith"}, {"cell": [43, 61], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Feet are dragging in every alley that opens on the square", "ko": "광장으로 난 골목마다 발 끄는 소리가 난다"}, "text": {"en": "Wraiths come out of the alleys", "ko": "골목에서 망령이 나온다"}},
+        {"foes": [{"cell": [46, 61], "monster": "amber_wraith"}, {"cell": [50, 61], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Feet are dragging in every alley that opens on the square", "ko": "광장으로 난 골목마다 발 끄는 소리가 난다"}, "text": {"en": "Two more wraiths step into the square", "ko": "망령이 둘 더 광장으로 들어선다"}}
       ]
     },
     {"id": "sg_tower_stair", "map": "seventh_gate", "zone": "tower_stair", "elite": {"hp": 1.7, "dmg": 2.45, "hit": 3}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [125, 10], "monster": "long_shadow"}, {"cell": [125, 6], "monster": "long_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "Shadows spill down the stairs", "ko": "계단 아래로 그림자가 흘러내린다"}},
-        {"foes": [{"cell": [125, 8], "monster": "deep_shadow"}], "min": "hard", "round": 2, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "The deepest shadow rises", "ko": "가장 깊은 그림자가 일어선다"}}
+        {"foes": [{"cell": [125, 10], "monster": "long_shadow"}, {"cell": [125, 6], "monster": "long_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The stairs are going dark from the top, one step at a time", "ko": "계단이 위에서부터 한 단씩 어두워진다"}, "text": {"en": "Shadows spill down the stairs", "ko": "계단 아래로 그림자가 흘러내린다"}},
+        {"foes": [{"cell": [125, 8], "monster": "deep_shadow"}], "min": "hard", "round": 2, "sign": {"en": "The stairs are going dark from the top, one step at a time", "ko": "계단이 위에서부터 한 단씩 어두워진다"}, "text": {"en": "The deepest shadow rises", "ko": "가장 깊은 그림자가 일어선다"}}
       ]
     },
     {"id": "os_cloister", "map": "olune_sanctum", "zone": "cloister", "elite": {"hp": 1.5, "dmg": 1.95, "hit": 2}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [29, 47], "monster": "amber_wraith"}, {"cell": [49, 39], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Two more priests rise at the end of the cloister", "ko": "회랑 끝에서 사제 둘이 더 일어선다"}},
-        {"foes": [{"cell": [29, 39], "monster": "amber_wraith"}], "min": "hard", "round": 4, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "The remaining priests rise", "ko": "남은 사제들이 일어선다"}}
+        {"foes": [{"cell": [29, 47], "monster": "amber_wraith"}, {"cell": [49, 39], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "The robes lying in the cloister begin to stir", "ko": "회랑 바닥의 사제복들이 들썩인다"}, "text": {"en": "Two more priests rise at the end of the cloister", "ko": "회랑 끝에서 사제 둘이 더 일어선다"}},
+        {"foes": [{"cell": [29, 39], "monster": "amber_wraith"}], "min": "hard", "round": 4, "sign": {"en": "The robes lying in the cloister begin to stir", "ko": "회랑 바닥의 사제복들이 들썩인다"}, "text": {"en": "The last of the priests rises", "ko": "마지막 사제가 일어선다"}}
       ]
     },
     {"id": "os_bell_tower", "map": "olune_sanctum", "zone": "bell_tower", "elite": {"hp": 1.05, "dmg": 1.1, "hit": 0}, "source": "original",
       "waves": [
-        {"caller": "bell_keeper", "foes": [{"cell": [160, 2], "monster": "amber_wraith"}, {"cell": [159, 10], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "The keeper reaches for the rope — the bell will call the priests", "ko": "종지기가 종줄을 잡는다 — 울리면 사제들이 온다"}, "text": {"en": "The priests rise at the bell", "ko": "종소리에 사제들이 일어선다"}},
-        {"caller": "bell_keeper", "foes": [{"cell": [159, 4], "monster": "amber_wraith"}, {"cell": [159, 8], "monster": "amber_wraith"}], "min": "hard", "round": 4, "sign": {"en": "The keeper reaches for the rope — the bell will call the priests", "ko": "종지기가 종줄을 잡는다 — 울리면 사제들이 온다"}, "text": {"en": "The bell tolls again", "ko": "종소리가 다시 울린다"}}
+        {"caller": "bell_keeper", "foes": [{"cell": [160, 2], "monster": "amber_wraith"}, {"cell": [159, 10], "monster": "amber_wraith"}], "min": "normal", "round": 3, "sign": {"en": "The keeper takes hold of the rope. Unless the keeper falls, the bell will call the priests", "ko": "종지기가 종줄을 잡는다. 종지기가 쓰러지지 않으면 종이 사제들을 부른다"}, "text": {"en": "The priests rise at the bell", "ko": "종소리에 사제들이 일어선다"}},
+        {"caller": "bell_keeper", "foes": [{"cell": [159, 4], "monster": "amber_wraith"}, {"cell": [159, 8], "monster": "amber_wraith"}], "min": "hard", "round": 4, "sign": {"en": "The keeper takes hold of the rope. Unless the keeper falls, the bell will call the priests", "ko": "종지기가 종줄을 잡는다. 종지기가 쓰러지지 않으면 종이 사제들을 부른다"}, "text": {"en": "The bell tolls again. Two more priests come", "ko": "종이 다시 울린다. 사제가 둘 더 온다"}}
       ]
     },
     {"id": "ca_festival", "map": "calledan", "zone": "festival_street", "elite": {"hp": 1.6, "dmg": 2.2, "hit": 2}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [34, 87], "monster": "amber_wraith"}, {"cell": [29, 87], "monster": "amber_wraith"}, {"cell": [31, 87], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths break from the frozen procession", "ko": "축제 행렬에서 망령들이 빠져나온다"}},
-        {"foes": [{"cell": [22, 87], "monster": "amber_wraith"}, {"cell": [37, 87], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "The procession moves again", "ko": "행렬이 다시 움직인다"}}
+        {"foes": [{"cell": [34, 87], "monster": "amber_wraith"}, {"cell": [29, 87], "monster": "amber_wraith"}, {"cell": [31, 87], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "In the frozen procession, a tambourine jingles once", "ko": "멈춘 행렬 속에서 탬버린이 한 번 울린다"}, "text": {"en": "Wraiths break from the frozen procession", "ko": "축제 행렬에서 망령들이 빠져나온다"}},
+        {"foes": [{"cell": [22, 87], "monster": "amber_wraith"}, {"cell": [37, 87], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "In the frozen procession, a tambourine jingles once", "ko": "멈춘 행렬 속에서 탬버린이 한 번 울린다"}, "text": {"en": "The procession moves again", "ko": "행렬이 다시 움직인다"}}
       ]
     },
     {"id": "ca_square", "map": "calledan", "zone": "square", "elite": {"hp": 1.25, "dmg": 1.5, "hit": 1}, "source": "original",
       "waves": [
-        {"caller": "block_knight_0", "foes": [{"cell": [87, 60], "monster": "ashcloak_veteran"}, {"cell": [63, 60], "monster": "ashcloak_veteran"}], "min": "normal", "round": 2, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "Two knights come over the barricade", "ko": "바리케이드 너머에서 기사 둘이 온다"}},
-        {"caller": "block_knight_0", "foes": [{"cell": [87, 72], "monster": "ashcloak_veteran"}], "min": "hard", "round": 3, "sign": {"en": "A horn sounds — help is coming unless the caller falls", "ko": "뿔피리 소리가 울린다 — 부르는 이를 막지 못하면 증원이 온다"}, "text": {"en": "One more knight arrives", "ko": "기사가 한 명 더 온다"}},
-        {"caller": "block_priest_0", "foes": [{"cell": [63, 72], "monster": "priest"}, {"cell": [87, 64], "monster": "priest_acolyte"}, {"cell": [63, 66], "monster": "priest_acolyte"}], "min": "normal", "present": "block_serei", "round": 2, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "The House of Evening enters the square", "ko": "저녁의 집 사람들이 광장으로 들어온다"}}
+        {"caller": "block_knight_0", "foes": [{"cell": [87, 60], "monster": "ashcloak_veteran"}, {"cell": [63, 60], "monster": "ashcloak_veteran"}], "min": "normal", "round": 2, "sign": {"en": "An Ashcloak knight shouts names over the barricade. Unless that knight falls, they will come", "ko": "재망토 기사 하나가 바리케이드 너머로 이름을 부른다. 그자가 쓰러지지 않으면 불린 이들이 온다"}, "text": {"en": "Two knights come over the barricade", "ko": "바리케이드 너머에서 기사 둘이 온다"}},
+        {"caller": "block_knight_0", "foes": [{"cell": [87, 72], "monster": "ashcloak_veteran"}], "min": "hard", "round": 3, "sign": {"en": "An Ashcloak knight shouts names over the barricade. Unless that knight falls, they will come", "ko": "재망토 기사 하나가 바리케이드 너머로 이름을 부른다. 그자가 쓰러지지 않으면 불린 이들이 온다"}, "text": {"en": "One more knight arrives", "ko": "기사가 한 명 더 온다"}},
+        {"caller": "block_priest_0", "foes": [{"cell": [63, 72], "monster": "priest"}, {"cell": [87, 64], "monster": "priest_acolyte"}, {"cell": [63, 66], "monster": "priest_acolyte"}], "min": "normal", "present": "block_serei", "round": 2, "sign": {"en": "A brother of the House is waving a white cloth. Unless he falls, more of the House will come", "ko": "저녁의 집 수사 하나가 흰 천을 흔든다. 그자가 쓰러지지 않으면 저녁의 집 사람들이 더 온다"}, "text": {"en": "The House of Evening enters the square", "ko": "저녁의 집 사람들이 광장으로 들어온다"}}
       ],
       "spoils": [{"item": "shield_plus_2", "on": "block_knight_0"}, {"item": "spirit_caller_staff", "on": "block_priest_0"}]
     },
     {"id": "ca_observatory", "map": "calledan", "zone": "observatory_quarter", "elite": {"hp": 1.1, "dmg": 1.25, "hit": 0}, "source": "original",
       "waves": [
-        {"caller": "obs_mage_0", "foes": [{"cell": [105, 22], "monster": "dusk_mage"}, {"cell": [111, 22], "monster": "dusk_mage"}], "min": "normal", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Mages come out of the observatory", "ko": "천문원 안에서 마법사들이 나온다"}},
-        {"caller": "obs_mage_0", "foes": [{"cell": [108, 22], "monster": "dusk_mage"}], "min": "hard", "round": 4, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Another mage comes out", "ko": "마법사가 또 나온다"}}
+        {"caller": "obs_mage_0", "foes": [{"cell": [105, 22], "monster": "dusk_mage"}, {"cell": [111, 22], "monster": "dusk_mage"}], "min": "normal", "round": 3, "sign": {"en": "A mage is flashing a hand mirror at the observatory windows. Unless that mage falls, more will come out", "ko": "마법사 하나가 손거울로 천문원 창에 빛을 비춘다. 그자가 쓰러지지 않으면 안에서 더 나온다"}, "text": {"en": "Mages come out of the observatory", "ko": "천문원 안에서 마법사들이 나온다"}},
+        {"caller": "obs_mage_0", "foes": [{"cell": [108, 22], "monster": "dusk_mage"}], "min": "hard", "round": 4, "sign": {"en": "A mage is flashing a hand mirror at the observatory windows. Unless that mage falls, more will come out", "ko": "마법사 하나가 손거울로 천문원 창에 빛을 비춘다. 그자가 쓰러지지 않으면 안에서 더 나온다"}, "text": {"en": "One more mage slips out before the door swings shut", "ko": "문이 닫히기 전에 마법사가 하나 더 나온다"}}
       ],
       "spoils": [{"item": "hood_of_spellweaving", "on": "obs_mage_0"}]
     },
     {"id": "ca_west_tower", "map": "calledan", "zone": "west_tower", "elite": {"hp": 1.05, "dmg": 1.1, "hit": 0}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [210, 30], "monster": "deep_shadow"}, {"cell": [210, 30], "monster": "deep_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The shadows are listening to the fight", "ko": "그림자가 싸움의 소리를 듣고 있다"}, "text": {"en": "Shadows slide down the tower wall", "ko": "망루 벽을 타고 그림자가 내려온다"}}
+        {"foes": [{"cell": [210, 30], "monster": "deep_shadow"}, {"cell": [210, 30], "monster": "deep_shadow"}], "min": "normal", "round": 2, "sign": {"en": "Something is scraping its way down the tower wall", "ko": "망루 벽을 긁는 소리가 위에서부터 내려온다"}, "text": {"en": "Shadows slide down the tower wall", "ko": "망루 벽을 타고 그림자가 내려온다"}}
       ]
     },
     {"id": "ca_sewer", "map": "calledan", "zone": "sewer", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [223, 123], "monster": "deep_shadow"}, {"cell": [223, 130], "monster": "giant_spider"}], "min": "normal", "round": 2, "sign": {"en": "The webs tremble from far off", "ko": "거미줄이 멀리서부터 떨린다"}, "text": {"en": "Something more comes from deeper in the channel", "ko": "물길 안쪽에서 무언가 더 온다"}}
+        {"foes": [{"cell": [223, 123], "monster": "deep_shadow"}, {"cell": [223, 130], "monster": "giant_spider"}], "min": "normal", "round": 2, "sign": {"en": "Deeper in the channel, the sound of water stops dead", "ko": "물길 안쪽에서 물소리가 뚝 끊긴다"}, "text": {"en": "Something more comes from deeper in the channel", "ko": "물길 안쪽에서 무언가 더 온다"}}
       ]
     },
     {"id": "gt_lamplighter", "map": "calledan", "zone": "gate_square", "source": "original",
       "waves": [
-        {"caller": "lamplighter", "foes": [{"cell": [140, 63], "monster": "deep_shadow"}, {"cell": [121, 78], "monster": "deep_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The Lamplighter snuffs the lamps — the shadows will come unless he falls", "ko": "점등인이 등을 하나씩 끈다 — 쓰러뜨리지 못하면 그림자가 온다"}, "text": {"en": "Deep shadows rise beneath the dead lamps", "ko": "꺼진 등 밑에서 깊은 그림자가 일어선다"}},
-        {"caller": "lamplighter", "foes": [{"cell": [140, 61], "monster": "deep_shadow"}], "min": "hard", "round": 3, "sign": {"en": "The Lamplighter snuffs the lamps — the shadows will come unless he falls", "ko": "점등인이 등을 하나씩 끈다 — 쓰러뜨리지 못하면 그림자가 온다"}, "text": {"en": "The last lamp goes out", "ko": "마지막 등이 꺼진다"}}
+        {"caller": "lamplighter", "foes": [{"cell": [140, 63], "monster": "deep_shadow"}, {"cell": [121, 78], "monster": "deep_shadow"}], "min": "normal", "round": 2, "sign": {"en": "The Lamplighter is putting out the lamps. Unless he falls, shadows will come from beneath them", "ko": "점등인이 등을 하나씩 끈다. 점등인이 쓰러지지 않으면 꺼진 등 밑에서 그림자가 온다"}, "text": {"en": "Deep shadows rise beneath the dead lamps", "ko": "꺼진 등 밑에서 깊은 그림자가 일어선다"}},
+        {"caller": "lamplighter", "foes": [{"cell": [140, 61], "monster": "deep_shadow"}], "min": "hard", "round": 3, "sign": {"en": "The Lamplighter is putting out the lamps. Unless he falls, shadows will come from beneath them", "ko": "점등인이 등을 하나씩 끈다. 점등인이 쓰러지지 않으면 꺼진 등 밑에서 그림자가 온다"}, "text": {"en": "The last lamp goes out", "ko": "마지막 등이 꺼진다"}}
       ],
       "spoils": [{"item": "boots_of_the_folded_step", "on": "lamplighter"}]
     },
     {"id": "gn_floor1", "map": "gnomon", "zone": "hall", "elite": {"hp": 1.55, "dmg": 2.1, "hit": 2}, "source": "original",
       "waves": [
-        {"foes": [{"cell": [32, 16], "monster": "amber_wraith"}, {"cell": [22, 16], "monster": "amber_wraith"}, {"cell": [22, 38], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "Wraiths step from behind the pillars", "ko": "홀의 기둥 뒤에서 망령이 나온다"}},
-        {"foes": [{"cell": [31, 38], "monster": "deep_shadow"}, {"cell": [26, 38], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Amber eyes kindle one by one in the dark", "ko": "어둠 속에서 호박빛 눈이 하나씩 켜진다"}, "text": {"en": "The hall grows darker", "ko": "홀이 더 어두워진다"}}
+        {"foes": [{"cell": [32, 16], "monster": "amber_wraith"}, {"cell": [22, 16], "monster": "amber_wraith"}, {"cell": [22, 38], "monster": "amber_wraith"}], "min": "normal", "round": 2, "sign": {"en": "Behind the pillars of the hall, amber lights come on one by one", "ko": "홀 기둥 뒤마다 호박빛이 하나씩 켜진다"}, "text": {"en": "Wraiths step from behind the pillars", "ko": "홀의 기둥 뒤에서 망령이 나온다"}},
+        {"foes": [{"cell": [31, 38], "monster": "deep_shadow"}, {"cell": [26, 38], "monster": "amber_wraith"}], "min": "hard", "round": 3, "sign": {"en": "Behind the pillars of the hall, amber lights come on one by one", "ko": "홀 기둥 뒤마다 호박빛이 하나씩 켜진다"}, "text": {"en": "The hall grows darker, and the dark comes walking out", "ko": "홀이 더 어두워진다. 그 어둠이 걸어 나온다"}}
       ]
     },
     {"id": "gn_floor2", "map": "gnomon", "zone": "gallery", "elite": {"hp": 1.15, "dmg": 1.3, "hit": 1}, "source": "original",
       "waves": [
-        {"caller": "court_mage_0", "foes": [{"cell": [117, 4], "monster": "court_mage"}], "min": "normal", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "A court mage comes from the end of the gallery", "ko": "회랑 끝에서 궁정 마법사가 온다"}}
+        {"caller": "court_mage_0", "foes": [{"cell": [117, 4], "monster": "court_mage"}], "min": "normal", "round": 3, "sign": {"en": "A court mage pulls the bell cord on the wall. Unless that mage falls, another will come", "ko": "궁정 마법사 하나가 벽의 설렁줄을 당긴다. 그자가 쓰러지지 않으면 하나가 더 온다"}, "text": {"en": "A court mage comes from the end of the gallery", "ko": "회랑 끝에서 궁정 마법사가 온다"}}
       ],
       "spoils": [{"item": "flickering_ring", "on": "court_mage_0"}]
     },
     {"id": "gn_chapel", "map": "gnomon", "zone": "chapel", "elite": {"hp": 1.25, "dmg": 1.5, "hit": 1}, "source": "original",
       "waves": [
-        {"caller": "high_priest_bruna", "foes": [{"cell": [157, 12], "monster": "priest"}], "min": "normal", "round": 3, "sign": {"en": "The evening hymn begins — while Bruna stands, the faithful gather", "ko": "사제들이 저녁 기도를 부른다 — 브루나가 서 있는 동안 신도가 모인다"}, "text": {"en": "The faithful enter the chapel", "ko": "신도가 예배당으로 들어온다"}}
+        {"caller": "high_priest_bruna", "foes": [{"cell": [157, 12], "monster": "priest"}], "min": "normal", "round": 3, "sign": {"en": "The priests begin the evening hymn. While Bruna stands, the faithful will gather", "ko": "사제들이 저녁 기도를 부른다. 브루나가 서 있는 동안 신도가 모인다"}, "text": {"en": "The faithful enter the chapel", "ko": "신도가 예배당으로 들어온다"}}
       ],
       "spoils": [{"item": "vowkeeper_ring", "on": "chapel_brother_0"}]
     },
     {"id": "he_cloister", "map": "house_of_evening", "zone": "cloister", "elite": {"hp": 1.5, "dmg": 1.95, "hit": 2}, "source": "original",
       "waves": [
-        {"caller": "cloister_warden_0", "foes": [{"cell": [94, 117], "monster": "priest_acolyte"}, {"cell": [95, 109], "monster": "priest_acolyte"}], "min": "normal", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Acolytes run from their prayers", "ko": "기도하던 수사들이 뛰어온다"}},
-        {"caller": "cloister_warden_0", "foes": [{"cell": [95, 111], "monster": "priest"}], "min": "hard", "round": 4, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Another warden arrives", "ko": "경비 수사가 한 명 더 온다"}}
+        {"caller": "cloister_warden_0", "foes": [{"cell": [94, 117], "monster": "priest_acolyte"}, {"cell": [95, 109], "monster": "priest_acolyte"}], "min": "normal", "round": 3, "sign": {"en": "A warden brother is hammering the prayer bell. Unless he falls, those at prayer will come running", "ko": "경비 수사 하나가 기도 종을 마구 친다. 그자가 쓰러지지 않으면 기도하던 이들이 뛰어온다"}, "text": {"en": "Acolytes run from their prayers", "ko": "기도하던 수사들이 뛰어온다"}},
+        {"caller": "cloister_warden_0", "foes": [{"cell": [95, 111], "monster": "priest"}], "min": "hard", "round": 4, "sign": {"en": "A warden brother is hammering the prayer bell. Unless he falls, those at prayer will come running", "ko": "경비 수사 하나가 기도 종을 마구 친다. 그자가 쓰러지지 않으면 기도하던 이들이 뛰어온다"}, "text": {"en": "Another warden arrives", "ko": "경비 수사가 한 명 더 온다"}}
       ],
       "spoils": [{"item": "mace_plus_1", "on": "cloister_warden_0"}]
     },
     {"id": "he_shelter", "map": "house_of_evening", "zone": "shelter", "elite": {"hp": 1.2, "dmg": 1.4, "hit": 1}, "source": "original",
       "waves": [
-        {"caller": "serei_below", "foes": [{"cell": [95, 37], "monster": "priest_acolyte"}], "min": "hard", "round": 3, "sign": {"en": "A guard rings the bell — help is coming unless they fall", "ko": "경비가 종을 울린다 — 울린 이를 막지 못하면 증원이 온다"}, "text": {"en": "Acolytes come down the stairs", "ko": "계단으로 수사들이 내려온다"}}
+        {"caller": "serei_below", "foes": [{"cell": [95, 37], "monster": "priest_acolyte"}], "min": "hard", "round": 3, "sign": {"en": "Abbess Serei claps twice, softly. Unless she falls, someone will come down from upstairs", "ko": "원장 세레이가 손뼉을 가볍게 두 번 친다. 원장이 쓰러지지 않으면 위층에서 사람이 내려온다"}, "text": {"en": "An acolyte comes down the stairs", "ko": "계단으로 시종이 하나 내려온다"}}
       ],
       "spoils": [{"item": "pendant_of_quiet_counsel", "on": "shelter_brother_0"}]
     },

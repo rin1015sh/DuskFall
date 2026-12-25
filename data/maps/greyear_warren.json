@@ -484,7 +484,7 @@
      "en": "A goblin marker: one ear, one mushroom, three teeth. \"Our hole. Food inside. No biting.\" The three teeth mean it's a joke. Someone carved beneath it later: \"We'll be back.\""
     }
    },
-   "fail": {"text": {"ko": "귀 하나, 버섯 하나, 이빨 셋. 고블린 이정표다.", "en": "One ear, one mushroom, three teeth. A goblin marker."}}
+   "fail": {"text": {"ko": "뼈를 엮은 이정표다. 귀, 버섯, 이빨. 오라는 말일까, 오지 말라는 말일까.", "en": "A marker made of bones. An ear, a mushroom, some teeth. It could mean come in. It could mean keep out."}}
   },
   {
    "id": "vent_hole",
@@ -500,7 +500,7 @@
     },
     "unlock": ["gw_vent_rhythm"]
    },
-   "fail": {"text": {"ko": "구멍이 누런 홀씨를 내뿜는다. 박자가 있다.", "en": "The hole puffs out yellow spores. There's a rhythm to it."}}
+   "fail": {"text": {"ko": "구멍이 누런 홀씨를 뿜다가 멎는다. 언제 다시 뿜을지 재 보려다 놓친다. 홀씨는 젖은 땅에만 앉는다.", "en": "The hole puffs out yellow spores, then stops. You try to time the next one and miss it. The spores only settle where the ground is wet."}}
   },
   {
    "id": "starved_camp",
@@ -512,12 +512,12 @@
    "requires": ["goblins_scattered|goblins_slain"],
    "success": {
     "text": {
-     "ko": "작은 몸 셋이 서로 기대어 있다. 굴 입구까지 스무 걸음. 집에 다 왔는데 들어가지 못했다. 발이 먼저 굳었다. 주머니마다 1막에서 본 것과 같은 회색 귀 부적이 있다.",
+     "ko": "작은 몸 셋이 서로 기대어 있다. 굴 입구까지 스무 걸음. 집에 다 왔는데 들어가지 못했다. 발이 먼저 굳었다. 주머니마다 회색 귀 부적이 있다. 무너진 초소의 고블린들이 차고 있던 것과 같다.",
      "en": "Three small bodies lean on one another, twenty paces from the mouth of the warren. They had come all the way home and couldn't go in. Their feet froze first. Each carries a grey ear charm, like the ones the band at the watchtower wore."
     },
     "unlock": ["gw_starved"]
    },
-   "fail": {"text": {"ko": "작은 몸 셋이 서로 기대어 있다. 회색귀다.", "en": "Three small bodies lean on one another. Greyears."}}
+   "fail": {"text": {"ko": "작은 몸 셋이 잠든 것처럼 모여 있다. 불을 피운 자리는 없다. 굴 입구가 여기서 빤히 보인다.", "en": "Three small bodies, huddled as if asleep. They never made a fire. The mouth of the warren is in plain sight from here."}}
   },
   {
    "id": "niv_claw",
@@ -535,8 +535,8 @@
    },
    "fail": {
     "text": {
-     "ko": "「돌아온다. 다정하게 저주하러.」 옆에 물길 그림이 있다. 네모난 탑 밑으로 이어진다. 베껴 둘 만하다.",
-     "en": "\"We'll be back. To curse you, kindly.\" Beside it is a drawing of waterways running beneath a square tower. Worth copying."
+     "ko": "손톱으로 쓴 글과 그림이다. 글은 고블린 말이라 반도 모르겠다. 그림은 네모난 탑 밑으로 난 물길이다. 베껴 둘 만하다.",
+     "en": "Writing and a drawing, done with claws. The words are goblin, and most of them are lost on you. The drawing is of waterways under a square tower. Worth copying."
     },
     "unlock": ["greyear_tunnel_map"]
    }
@@ -555,7 +555,7 @@
     },
     "unlock": ["gw_brother_seen"]
    },
-   "fail": {"text": {"ko": "두레박을 든 채 굳은 늙은 고블린이다. 니브와 눈썹이 닮았다. 발등에 뿌리가 감겨 있다.", "en": "An old goblin frozen with a bucket in his hands. He has Niv's eyebrows. Roots wind about his feet."}}
+   "fail": {"text": {"ko": "늙은 고블린이 물을 긷다 굳었다. 눈썹이 어디선가 본 눈썹이다. 발치에 실뿌리 같은 것이 밟힌다.", "en": "An old goblin, frozen while drawing water. You've seen those eyebrows somewhere. Something like fine roots gives underfoot."}}
   },
   {
    "id": "unworn_kids",
@@ -572,7 +572,7 @@
     "unlock": ["gw_know_kids"]
    },
    "fail": {
-    "text": {"ko": "여덟이 술래잡기를 하다 멈췄다. 상한 데가 없다. 발목마다 버섯 뿌리가 감겨 있다.", "en": "Eight of them stopped in the middle of a game of tag. There isn't a mark on them. Mushroom roots circle every ankle."},
+    "text": {"ko": "새끼 여덟이 놀다가 그대로 굳었다. 귀 끝 하나 상하지 않았다. 발목에 감긴 버섯 뿌리를 떼려 하자, 뿌리가 먼저 움찔한다.", "en": "Eight little ones, frozen at play. Not so much as an ear-tip is worn. There are mushroom roots around their ankles. Reach to pull one off and it's the root that flinches."},
     "unlock": ["gw_know_kids"]
    }
   }

@@ -31,8 +31,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(벽 전체가 15년 전 이세른의 계산식이다. 그 가운데 류트를 안은 남자.) 이세른. 늦었네. 근데 너 고맙다는 말 할 줄 알게 됐다며? 해 봐. (천장에서 목소리) 내 가장 좋은 학생. 이번엔 끝까지 계산해 보겠느냐? 해가 질 각도는 너만 안다.",
-        "en": "(The whole wall is covered in Isern's calculations from fifteen years ago. In the middle, a man holding a lute.) Isern. You're late. But I hear you've learned to say thank you. Go on. (A voice from the ceiling) My best student. Will you finish the calculation this time? Only you know the angle at which the sun will set."
+        "ko": "벽 전체가 15년 전 이세른의 계산식이다. 그 가운데 앉은 남자가 류트를 안은 채 발소리 쪽을 본다. 「이세른. 늦었네. 너 고맙다는 말 할 줄 알게 됐다며? 해 봐.」 천장에서 다정한 목소리가 내려온다. 「내 가장 좋은 학생아, 이번에는 끝까지 계산해 보지 않겠느냐. 해가 질 각도를 아는 사람은 세상에 너뿐이란다.」",
+        "en": "The whole wall is covered in Isern's calculations from fifteen years ago. In the middle sits a man with a lute in his arms, looking toward the footsteps. \"Isern. You're late. I hear you've learned to say thank you. Go on, then.\" A gentle voice comes down from the ceiling. \"Best of all my students, will you not see the calculation through to its end this time? In all the world there is only you who knows the angle at which the sun will set.\""
       },
       "effects": [
         {
@@ -43,8 +43,8 @@
       "options": [
         {
           "text": {
-            "ko": "[이세른] (이세른이 마렌 앞에 선다)",
-            "en": "[Isern] (Isern stands before Maren)"
+            "ko": "(이세른이 마렌 앞에 선다)",
+            "en": "(Isern steps up to Maren)"
           },
           "requires": [
             "isern_in_party"
@@ -53,8 +53,8 @@
         },
         {
           "text": {
-            "ko": "(이세른이 먼저 와 있다 — 떠났던 그)",
-            "en": "(Isern is already here — the one who left)"
+            "ko": "(먼저 와 있던 이세른에게 다가간다)",
+            "en": "(Go to Isern, who got here before you)"
           },
           "requires": [
             "isern_left"
@@ -76,13 +76,13 @@
     {
       "id": "isern",
       "text": {
-        "ko": "(이세른) …고맙다, 마렌. 15년 동안 미안했고. (마렌이 웃는다.) 순서가 틀렸어. 미안이 먼저지. 고쳐 줄까? (이세른이 웃는다. 처음으로, 크게.)",
-        "en": "(Isern) ...Thank you, Maren. And I'm sorry, for fifteen years. (Maren laughs.) Wrong order. Sorry comes first. Want me to correct you? (Isern laughs. For the first time, out loud.)"
+        "ko": "이세른: 「고마워, 마렌. 그리고 미안해. 15년 치야.」 마렌이 류트 줄 하나를 튕긴다. 「순서가 틀렸어. 미안이 먼저지. 고쳐 줄까?」 이세른이 소리 내어 웃는다.",
+        "en": "Isern: \"Thank you, Maren. And I'm sorry. That's fifteen years' worth.\" Maren plucks a single string. \"Wrong order. Sorry comes first. Want me to correct it?\" Isern laughs out loud."
       },
       "options": [
         {
           "text": {
-            "ko": "계산을 뒤집어, 이세른.",
+            "ko": "계산을 뒤집어요, 이세른.",
             "en": "Reverse the calculation, Isern."
           },
           "requires": [
@@ -92,8 +92,8 @@
         },
         {
           "text": {
-            "ko": "[비전] (기억 없이) 계산을 뒤집어 봐.",
-            "en": "[Arcana] (Without memory) Try to reverse it."
+            "ko": "기억이 없어도 식은 눈앞에 있잖아요. 뒤집어 봐요.",
+            "en": "You don't have the memory, but the equation's right there. Try to reverse it."
           },
           "requires": [
             "isern_letter_burned"
@@ -108,15 +108,15 @@
         },
         {
           "text": {
-            "ko": "왕의 제안을 받아들여.",
+            "ko": "왕의 제안을 받아들여요.",
             "en": "Accept the King's offer."
           },
           "goto": "heir"
         },
         {
           "text": {
-            "ko": "[비전] (왕과 거래했다) 왕의 제안을 받아들여.",
-            "en": "[Arcana] (The bargain) Accept the King's offer."
+            "ko": "왕과는 얘기가 끝났어요. 당신 자리는 그쪽이에요.",
+            "en": "It's settled with the King. Your place is on his side."
           },
           "requires": [
             "bargain_for_isern"
@@ -125,8 +125,8 @@
         },
         {
           "text": {
-            "ko": "마렌을 데리고 가.",
-            "en": "Take Maren and go."
+            "ko": "계산은 두고, 마렌을 데리고 가요.",
+            "en": "Leave the sums. Take Maren and go."
           },
           "goto": "fled"
         }
@@ -135,21 +135,21 @@
     {
       "id": "fail_calc",
       "text": {
-        "ko": "(분필이 벽 위에서 멈춘다.) …안 된다. 모르는 걸 고칠 순 없어. (마렌이 그녀의 손을 잡는다.) 괜찮아. 넌 원래 다 맞히는 사람 아니었어.",
-        "en": "(The chalk stops on the wall.) ...I can't. You can't correct what you don't know. (Maren takes his hand.) It's fine. You were never someone who got everything right."
+        "ko": "분필이 벽 위에서 멈춘다. 「식은 읽을 수 있는데, 왜 이렇게 썼는지를 모르겠어요. 모르는 걸 고칠 수는—」 말이 끊긴다. 마렌이 분필 쥔 손을 잡는다. 「괜찮아. 너 원래 다 맞히는 사람 아니었어.」",
+        "en": "The chalk stops on the wall. \"I can read the equation, but I don't know why I wrote it this way. One can't correct what one doesn't—\" She breaks off. Maren takes the hand with the chalk in it. \"It's all right. You never did get everything right.\""
       },
       "options": [
         {
           "text": {
-            "ko": "마렌을 데리고 가.",
+            "ko": "마렌을 데리고 가요.",
             "en": "Take Maren and go."
           },
           "goto": "fled"
         },
         {
           "text": {
-            "ko": "왕의 제안을 받아들여.",
-            "en": "Accept the King's offer."
+            "ko": "그럼 왕의 제안을 받아들여요.",
+            "en": "Then accept the King's offer."
           },
           "goto": "heir"
         }
@@ -158,9 +158,9 @@
     {
       "id": "reversed",
       "text": {
-        "ko": "(이세른이 분필을 든다. 15년 전의 식 위에 새 줄을 긋는다. 일곱째 점이 꼭대기가 아니라 — 다른 곳을 가리킨다.) 각도는 누군가 붙들고 있어야 해. 해가 다 질 때까지. 여기, 일곱째 자리에서. 나는 위로 못 가. (당신을 본다) 해가 다정하게 지면 — 저녁 하나를 받듯 천천히 지면 — 나는 내려갈 수 있을 거야. 해가 한꺼번에 지면, 그 무게를 붙든 채로 나도 끝나겠지. 어느 쪽인지는 꼭대기에서 당신이 정해. (마렌) 또 혼자 정하네. (이세른) 이번엔 혼자가 아니야. …틀렸으면 고쳐 줘.",
-        "en": "(Isern raises the chalk and draws a new line over the fifteen-year-old equation. The seventh point no longer aims at the summit — but somewhere else.) Someone must hold the angle until the sun has fully set. Here, in the seventh place. I can't come up with you. (She looks at you.) If the sun sets gently — slowly, like being given an evening — I'll be able to walk down. If it falls all at once, I'll end with its weight still in my hands. Which it is, you'll decide at the top. (Maren) Deciding alone again. (Isern) Not alone, this time. ...Correct me if I'm wrong."
-      },
+        "ko": "이세른이 15년 전의 식 위에 새 줄을 긋는다. 일곱째 점이 꼭대기를 비켜 간다. 「해가 다 질 때까지 누가 여기 일곱째 자리에서 각도를 붙들어야 해. 나는 위로 못 가.」 당신을 본다. 「해가 저녁 하나를 받듯 천천히 지면 걸어 내려갈 수 있어. 한꺼번에 지면 무게를 쥔 채 끝나고. 꼭대기에서 당신이 정해.」 마렌: 「또 혼자 정하네.」 이세른: 「이번엔 아니야. …틀렸으면 고쳐 줘.」",
+        "en": "Isern draws a new line over the fifteen-year-old equation. The seventh point swings clear of the summit. \"Until the sun has fully set, someone has to hold the angle here, in the seventh place. I can't come up with you.\" She looks at you. \"If it sets slowly, the way you'd be given an evening, I can walk down. If it falls all at once, I end with the weight in my hands. You decide, at the top.\" Maren: \"Deciding alone again.\" Isern: \"Not this time. ...Correct me if I'm wrong.\""
+      }, "says": [{"requires": ["!isern_memory_restored"], "text": {"ko": "이세른이 제 것인 줄도 몰랐던 식 위에 새 줄을 긋는다. 일곱째 점이 꼭대기를 비켜 간다. 「해가 다 질 때까지 누가 여기서 각도를 붙들어야 해요. 저는 위로 못 가요. 해가 천천히 지면 걸어 내려갈 수 있고, 한꺼번에 지면 무게를 쥔 채 끝나요. 꼭대기에서 당신이 정해 줘요.」 마렌이 말한다. 「또 혼자 정하네.」 「이번엔 아니야. …틀렸으면 고쳐 줘.」", "en": "Isern draws a new line over an equation she never knew was hers. The seventh point swings clear of the summit. \"Until the sun has fully set, someone must hold the angle here. I can't come up. If it sets slowly, I can walk down. If it falls all at once, I end with the weight in my hands. Decide for me, at the top.\" Maren says, \"Deciding alone again.\" \"Not this time. ...Correct me if I'm wrong.\""}}],
       "effects": [
         {
           "type": "set_flag",
@@ -189,8 +189,8 @@
     {
       "id": "heir",
       "text": {
-        "ko": "(천장의 목소리가 웃는다.) 잘 왔다. (이세른이 분필을 내려놓는다. 마렌이 류트를 내려놓는다.) …15년 전에도 이랬지. 나는 늘 계산이 정확한 쪽에 섰어.",
-        "en": "(The voice in the ceiling laughs.) Welcome. (Isern sets down the chalk. Maren sets down his lute.) ...It was like this fifteen years ago too. I always stood on the side where the numbers were exact."
+        "ko": "천장의 목소리가 부드러워진다. 「잘 왔다, 아이야. 네 자리는 그동안 한 번도 치우지 않았단다.」 이세른이 분필을 내려놓는다. 「15년 전에도 이랬지. 나는 늘 계산이 맞는 쪽에 섰어.」 마렌이 류트를 내려놓는다.",
+        "en": "The voice in the ceiling softens. \"Welcome, child. In all this time I have never once had your place cleared away.\" Isern sets down the chalk. \"It was like this fifteen years ago, too. I always stood where the numbers came out right.\" Maren sets down his lute."
       },
       "effects": [
         {
@@ -203,8 +203,8 @@
     {
       "id": "fled",
       "text": {
-        "ko": "(이세른이 마렌의 손을 잡는다.) 가자. 남쪽 바다. 별이 잘 보인다는. (돌아본다) 미안해. 이번에도 도망이네. (그들은 계단을 내려간다.)",
-        "en": "(Isern takes Maren's hand.) Let's go. The southern sea. They say you can see the stars there. (She looks back.) I'm sorry. Running again. (They go down the stairs.)"
+        "ko": "이세른이 마렌의 손을 잡는다. 「가자. 남쪽 바다로. 별이 잘 보인대.」 계단 앞에서 돌아본다. 「미안해. 또 도망이야.」 두 사람의 발소리가 아래로 멀어진다.",
+        "en": "Isern takes Maren's hand. \"Come on. The southern sea. They say you can see the stars there.\" At the stairs she looks back. \"I'm sorry. I'm running again.\" Two sets of footsteps fade downward."
       },
       "effects": [
         {
@@ -225,16 +225,16 @@
     {
       "id": "alone",
       "text": {
-        "ko": "(마렌이 문 쪽을 오래 본다.) …그 사람이 올 줄 알았는데. (류트를 등에 멘다.) 괜찮아요. 늦는 건 늘 그 사람 몫이었으니까. 나는 내려갈게요. 노래 하나 남겨 두고.",
-        "en": "(Maren watches the door for a long time.) ...I thought she'd come. (He slings the lute over his back.) It's all right. Being late was always her part. I'll go down. I'll leave a song behind."
+        "ko": "마렌이 당신 뒤의 빈 문간을 본다. 「…올 줄 알았는데.」 류트를 등에 멘다. 「괜찮아요. 늦는 건 늘 그 사람이었거든요. 먼저 내려가 있을게요. 노래는 하나 남겨 두고요.」",
+        "en": "Maren looks at the empty doorway behind you. \"...I thought she'd come.\" He slings the lute over his back. \"It's all right. She was always the late one. I'll go on down ahead. I'll leave a song behind.\""
       },
       "end": true
     },
     {
       "id": "after_heir",
       "text": {
-        "ko": "(마렌이 류트를 내려놓은 채 벽의 식만 본다. 이쪽을 보지 않는다.)",
-        "en": "(Maren has set down the lute. He watches only the figures on the wall, not you.)"
+        "ko": "마렌이 류트를 내려놓은 채 벽의 식만 본다. 이쪽을 보지 않는다.",
+        "en": "Maren has set down the lute. He watches only the figures on the wall, not you."
       },
       "end": true
     }

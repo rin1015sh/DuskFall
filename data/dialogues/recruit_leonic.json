@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "같은 걸 지니셨군요. (모자를 살짝 들어 인사하려다, 뿔이 보일까 다시 눌러쓴다) 레오닉 바르탄입니다. 이 영지 영주의… 둘째 딸이고요. 예의상 말씀드리면, 후계자는 아닙니다.",
-        "en": "You bear the same thing I do. (She starts to lift her hat in greeting, then presses it down again over her horns.) Leonic Vartan. The lord's... second daughter. For courtesy's sake: not the heir."
+        "ko": "「같은 걸 지니셨군요.」 모자를 들어 인사하려다, 뿔이 보일까 도로 눌러쓴다. 「레오닉 바르탄이라고 합니다. 이 영지를 맡고 계신 분의… 둘째 딸이고요. 예의상 먼저 말씀드리자면, 후계자는 아닙니다.」",
+        "en": "\"You bear the same thing I do.\" She begins to lift her hat in greeting, then presses it back down over her horns. \"My name is Leonic Vartan. I am the... second daughter of the lord of this estate. For courtesy's sake, I should say at once that I am not the heir.\""
       },
       "auto": [
         {
@@ -23,23 +23,23 @@
           "dc": 13,
           "tag": "leonic_shadow_lag",
           "line": {
-            "ko": "(지각) 그녀가 고개를 숙일 때, 그녀의 그림자는 반 박자 늦게 숙인다.",
-            "en": "(Perception) When she bows her head, her shadow bows half a beat later."
+            "ko": "고개를 숙일 때, 그림자는 반 박자 늦게 숙인다.",
+            "en": "When she bows her head, her shadow bows half a beat later."
           }
         }
       ],
       "options": [
         {
           "text": {
-            "ko": "같은 거라니?",
-            "en": "The same thing?"
+            "ko": "같은 거라니요? 이 손등 말이에요?",
+            "en": "The same thing? You mean my hand?"
           },
           "goto": "mark"
         },
         {
           "text": {
-            "ko": "당신 그림자, 늦게 움직이는군.",
-            "en": "Your shadow moves late."
+            "ko": "그림자가 늦게 움직이네요. 당신 것만.",
+            "en": "Your shadow moves late. Only yours."
           },
           "requires": [
             "leonic_shadow_lag"
@@ -48,22 +48,22 @@
         },
         {
           "text": {
-            "ko": "이 캠프는 뭐요?",
-            "en": "What is this camp?"
+            "ko": "이 캠프는 뭐예요? 영주님이 만든 거예요?",
+            "en": "What is this camp? Did the lord set it up?"
           },
           "goto": "camp"
         },
         {
           "text": {
-            "ko": "같이 다닐래요?",
-            "en": "Will you travel with us?"
+            "ko": "같이 다닐래요? 손등 얘기할 사람도 필요하잖아요.",
+            "en": "Will you travel with us? You could use someone to talk to about that hand."
           },
           "goto": "join"
         },
         {
           "text": {
-            "ko": "실례.",
-            "en": "Excuse me."
+            "ko": "인사는 다음에 제대로 할게요.",
+            "en": "I'll greet you properly another time."
           },
           "goto": "leave"
         }
@@ -72,8 +72,8 @@
     {
       "id": "mark",
       "text": {
-        "ko": "(장갑을 벗는다. 반원.) 어젯밤에요. 아버지께는 아직 말씀 안 드렸습니다. 말씀드리면… 아마 걱정하실 겁니다. 예. 걱정하시겠지요.",
-        "en": "(She removes a glove: the half-circle.) Last night. I haven't told Father. If I did... he'd worry, I expect. Yes. He'd worry."
+        "ko": "장갑을 벗는다. 반원이다. 「어젯밤에 생겼습니다. 아버지께는 아직 말씀드리지 못했습니다. 말씀드리면 아마 걱정하실 테고, 걱정하시면 또 여러 가지를 살피셔야 할 테니까요. …예. 걱정하시겠지요.」",
+        "en": "She removes a glove: the half-circle. \"It appeared last night. I have not yet been able to tell my father. If I did, he would worry, I expect, and if he worried there would be a great many things for him to see to. ...Yes. He would worry.\""
       },
       "options": [
         {
@@ -88,8 +88,8 @@
     {
       "id": "shadow",
       "text": {
-        "ko": "(웃음이 굳는다) 빛 때문입니다. 여기 빛은 다 이상하니까요. (모자를 고쳐 쓴다) 예의상, 그렇다고 해 주시겠습니까.",
-        "en": "(Her smile freezes.) It's the light. All the light here is strange. (She adjusts her hat.) For courtesy's sake — would you let it be that?"
+        "ko": "웃음이 그대로 멎는다. 「빛 때문입니다. 이 지방의 빛은 어디서나 조금씩 이상하니까요.」 모자를 고쳐 쓰는 손이 느리다. 「…그렇다고 해 주시겠습니까. 부탁드립니다.」",
+        "en": "Her smile stops where it is. \"It is the light. All the light in these parts is a little strange.\" Her hand is slow, straightening the hat. \"...Would you let it be that? Please.\""
       },
       "effects": [
         {
@@ -110,8 +110,8 @@
     {
       "id": "camp",
       "text": {
-        "ko": "잿개울 쪽에서 온 피난민들입니다. 아버지께서 먹이고 재워 주시지요. 아버지는 엄격하시지만 영지를 지키신 분입니다. 그건… 사실입니다.",
-        "en": "Refugees from Ashbrook way. Father feeds and shelters them. He's strict, but he kept this land safe. That much... is true."
+        "ko": "「잿개울 쪽에서 오신 분들입니다. 아버지께서 먹을 것과 잠자리를 내주고 계시지요. 엄격하다는 말씀은 많이 듣는 분입니다만, 그래도 이 영지를 지켜 내신 분입니다. 그건… 사실입니다.」",
+        "en": "\"These people come from Ashbrook way. My father provides them with food and a place to sleep. He is often called strict, but he is nonetheless the one who kept this land safe. That much... is true.\""
       },
       "options": [
         {
@@ -123,12 +123,12 @@
         }
       ]
     },
-    {"id": "join", "text": {"ko": "저와요? (진심으로 놀란다) 아버지께서 캠프 관리를 맡기셨는데… 아니, 낙인 얘기를 나눌 분은 당신들뿐이군요. 따라가겠습니다. 영지 안에서는요. 일단은.", "en": "Me? (Genuinely surprised.) Father put me in charge of the camp, but... no, you're the only ones I can talk to about this mark. I'll come. Within the estate. For now."}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true, "pose": "startle"},
+    {"id": "join", "text": {"ko": "「저와 말씀입니까?」 뒤를 돌아본다. 다른 사람은 없다. 「캠프 일을 맡은 몸이라 사양하는 것이 도리입니다만… 이 손 이야기를 나눌 분은 여러분뿐이군요. 따라가겠습니다. 우선은, 영지 안에서만요.」", "en": "\"With me?\" She looks behind her. There is no one else. \"I have been given charge of the camp, so the proper thing would be to decline, but... you are the only people I can speak to about this hand. I will come. For now, only as far as the estate goes.\""}, "effects": [{"type": "set_flag", "flag": "leonic_recruited"}, {"type": "recruit"}], "end": true, "pose": "startle"},
     {
       "id": "leave",
       "text": {
-        "ko": "예의상, 조심히 가십시오.",
-        "en": "For courtesy's sake: travel safely."
+        "ko": "「살펴 가십시오. 밤길이 어두울 테니… 아, 밤이 없지요. 그래도 살펴 가십시오.」",
+        "en": "\"Do take care on your way. The night road will be dark... ah, there is no night. Take care all the same.\""
       },
       "end": true
     }

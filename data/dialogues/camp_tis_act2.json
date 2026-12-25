@@ -20,14 +20,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(티스가 동전을 굴린다.)",
-        "en": "(Tis rolls a coin.)"
+        "ko": "티스가 동전을 굴린다.",
+        "en": "Tis rolls a coin."
       },
       "options": [
         {
           "text": {
-            "ko": "(로웨나를 만난 그날 밤) 티스.",
-            "en": "(The night after Rowena) Tis."
+            "ko": "티스. 고요골에서 나온 뒤로 농담을 한 번도 안 했어.",
+            "en": "Tis. You haven't made one joke since Stillvale."
           },
           "requires": [
             "met_rowena"
@@ -36,7 +36,7 @@
         },
         {
           "text": {
-            "ko": "아버지는 좀 어때요?",
+            "ko": "아버지는 좀 어때?",
             "en": "How's your father?"
           },
           "requires": [
@@ -56,8 +56,8 @@
         },
         {
           "text": {
-            "ko": "모두에게 말하지. 네가 뭘 팔고 다녔는지.",
-            "en": "I'll tell everyone. What you've been selling."
+            "ko": "다들 모아 놓고 말할 거야. 네가 그동안 뭘 팔고 다녔는지.",
+            "en": "I'm calling everyone together. They should hear what you've been selling."
           },
           "goto": "expose"
         },
@@ -80,14 +80,14 @@
     {
       "id": "night",
       "text": {
-        "ko": "(동전이 떨어진다. 처음으로.) …떨어뜨렸네. 처음이야. 웃긴 게 뭔지 알아? 8년 동안 내가 흉내 낸 그 목소리, 엄마가 나한테 쓰던 목소리가 아니었어. 아빠한테 쓰던 목소리였지. 난 엄마가 나를 부르던 목소리는 기억도 안 나.",
-        "en": "(The coin drops. For the first time.) ...Dropped it. First time ever. You know what's funny? For eight years, the voice I did wasn't the one Mum used for me. It was the one she used for Dad. I can't even remember how she said my name."
+        "ko": "동전이 떨어진다. 티스가 주울 생각을 안 한다. 「…떨어뜨렸네. 처음이야. 웃긴 게 뭔지 알아? 8년 동안 내가 흉내 낸 그 목소리, 그거 아빠한테 쓰던 목소리야. 나한테 쓰던 게 아니라. 엄마가 날 어떻게 불렀는지는… 기억도 안 나.」",
+        "en": "The coin drops. Tis makes no move to pick it up. \"...Dropped it. First time ever. You know what's funny? That voice I did for eight years, it's the one she used for Dad. Not the one for me. How she used to call me, I... can't even remember.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 네 목소리로 불러 봐. 네 이름.",
-            "en": "[Persuasion] Say it in your own voice. Your name."
+            "ko": "엄마 목소리 말고. 네 목소리로 네 이름을 불러 봐.",
+            "en": "Not hers. Say your name in your own voice."
           },
           "check": {
             "ability": "cha",
@@ -102,8 +102,8 @@
     {
       "id": "own",
       "text": {
-        "ko": "(티스가 입을 연다. 닫는다. 다시 연다.) …티스. (웃는다. 우는 것처럼.) 이상하다. 내 목소리가 제일 어색해.",
-        "en": "(Tis opens her mouth. Closes it. Opens it.) ...Tis. (She laughs, almost crying.) Weird. My own voice sounds the strangest."
+        "ko": "티스가 입을 연다. 닫는다. 다시 연다. 「…티스.」 코를 훌쩍이며 웃는다. 「이상하다. 내 목소리가 제일 어색해.」",
+        "en": "Tis opens her mouth. Closes it. Opens it. \"...Tis.\" She laughs, sniffling. \"Weird. My own voice sounds the strangest.\""
       },
       "effects": [
         {
@@ -114,8 +114,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(동전을 주워 건넨다)",
+            "en": "(Pick up the coin and hand it to her)"
           },
           "goto": "greet"
         }
@@ -124,14 +124,14 @@
     {
       "id": "not_yet",
       "text": {
-        "ko": "다음에. 오늘은 남의 목소리도 안 나와.",
-        "en": "Another time. Tonight I can't even do other people's."
+        "ko": "「다음에. 오늘은 남의 목소리도 안 나와.」 동전을 발로 끌어온다.",
+        "en": "\"Another time. Tonight I can't even do other people's.\" She drags the coin closer with her foot."
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(더 묻지 않는다)",
+            "en": "(Don't press it)"
           },
           "goto": "greet"
         }
@@ -140,14 +140,14 @@
     {
       "id": "per",
       "text": {
-        "ko": "오늘은 나를 '로웨나'라고 불렀어. 커튼도 없는데. (동전을 쥔다) …그냥 '응' 했어. 엄마 목소리도 아니고, 내 목소리로.",
-        "en": "Today he called me 'Rowena'. There's no curtain. (She grips the coin.) ...I just said 'yeah'. Not in Mum's voice. In mine."
+        "ko": "「오늘은 나를 '로웨나'라고 불렀어. 커튼도 없는데.」 동전을 쥔다. 「…그냥 '응' 했어. 내 목소리로. 근데 그것도 통하더라.」",
+        "en": "\"Today he called me 'Rowena'. There wasn't even a curtain.\" She grips the coin. \"...I just said 'yeah'. In my own voice. And that worked too.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -156,14 +156,14 @@
     {
       "id": "tricked",
       "text": {
-        "ko": "거짓말이 거짓말을 낳는 거, 나 원래 이 일 잘했는데. 요즘은 숨이 차.",
-        "en": "Lies breeding lies — I used to be good at this. These days I get short of breath."
+        "ko": "「'아빠 아직 버티니?' '그럼, 버티지.' 이걸 하루에 여섯 번. 여섯 번이면 단골인데, 단골 할인도 없이.」 동전을 튕기려다 만다. 「나 원래 이 일 잘했는데. 요즘은 숨이 차.」",
+        "en": "\"'Is your father still hanging on?' 'Course he is.' Six times a day. Six times makes her a regular, and she doesn't even get the discount.\" She goes to flip the coin, and doesn't. \"I used to be good at this. These days I run out of breath.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(더 묻지 않는다)",
+            "en": "(Don't press it)"
           },
           "goto": "greet"
         }
@@ -172,8 +172,8 @@
     {
       "id": "expose",
       "text": {
-        "ko": "(티스가 웃는다. 웃음이 안 끝난다.) 아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 사람들이 알면 그 일은 끝이야. (짐을 싼다. 동전 하나를 당신 손에 쥐여 준다.) 거스름돈.",
-        "en": "(Tis laughs. The laugh doesn't stop.) Ah. Right. So everyone finds out. ...Then I'm going. Once people know, the job's over. (She packs. Presses a coin into your hand.) Your change."
+        "ko": "티스가 웃는다. 웃음이 제때 안 끝난다. 「아. 그래. 다들 알게 되는 거네. …그럼 난 갈게. 손님들이 다 알면 그 장사는 끝이야.」 짐을 싼다. 동전 하나를 당신 손에 쥐여 준다. 「거스름돈.」",
+        "en": "Tis laughs. The laugh goes on too long. \"Ah. Right. So everyone finds out. ...Then I'm going. Once the customers know, the trade's dead.\" She packs. She presses a coin into your hand. \"Your change.\""
       },
       "effects": [
         {
@@ -190,14 +190,14 @@
     {
       "id": "daily",
       "text": {
-        "ko": "'자, 그러니까.' …어때, 똑같지? 당신 맨날 그래. 안 할게. 아마.",
-        "en": "'Right, so.' ...Spot on, isn't it? You always say that. I'll stop. Probably."
+        "ko": "「'내 말투 흉내 내지 마.' …어때, 똑같지? 끝에서 턱 드는 것까지. 안 할게. 아마.」",
+        "en": "\"'Stop copying how I talk.' ...Spot on, isn't it? Even the chin going up at the end. I'll stop. Probably.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -206,8 +206,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자.",
-        "en": "Night."
+        "ko": "「잘 자.」",
+        "en": "\"Night.\""
       },
       "end": true
     }

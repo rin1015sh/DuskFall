@@ -13,14 +13,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "다시 뵙네요. 저녁은 기다린다고 했지요. 필요한 건 다 있습니다. 잠이 필요하시면, 잠도.",
-        "en": "We meet again. I said the evening waits. We have all you need. Even sleep, if you need it."
+        "ko": "「다시 뵙네요. 저녁은 기다린다고 말씀드렸지요. 필요한 것은 모두 갖추어 두었습니다. 잠이 필요하시면, 잠도요. …병에 담긴 거지만요.」",
+        "en": "\"We meet again. I did say the evening waits. All that you need has been provided. Even sleep, if you need it. ...Well, it comes in a bottle.\""
       },
       "options": [
         {
           "text": {
-            "ko": "물품을 보여 줘.",
-            "en": "Show me your provisions."
+            "ko": "물건 좀 볼게요.",
+            "en": "Let me see your goods."
           },
           "goto": "shop",
           "effects": [
@@ -32,8 +32,8 @@
         },
         {
           "text": {
-            "ko": "쓰러진 동료를 깨워 줘. (금화 200닢)",
-            "en": "Wake our fallen. (200 gold)"
+            "ko": "(금화 200닢) 쓰러진 동료를 깨워 주세요.",
+            "en": "(200 gold) Wake our fallen, please."
           },
           "cost_gold": 200,
           "goto": "revived",
@@ -45,8 +45,8 @@
         },
         {
           "text": {
-            "ko": "가 보겠다.",
-            "en": "We'll go."
+            "ko": "가 볼게요.",
+            "en": "I'm off."
           },
           "goto": "bye"
         }
@@ -55,24 +55,24 @@
     {
       "id": "shop",
       "text": {
-        "ko": "천천히 고르세요. 서두를 이유가 없지요.",
-        "en": "Choose at your leisure. There's no reason to hurry."
+        "ko": "「천천히 고르십시오. 저녁의 집은 누구도 서두르게 하지 않습니다.」",
+        "en": "\"Take your time. The House of Evening hurries no one.\""
       },
       "end": true
     },
     {
       "id": "revived",
       "text": {
-        "ko": "돌아오셨군요. 다음엔 조금 더 오래 쉬셔도 됩니다.",
-        "en": "Welcome back. Next time you may rest a little longer."
+        "ko": "「돌아오셨군요. 저녁이 함께하시기를. …더 주무셔도 되는데요.」",
+        "en": "\"You have returned. May the evening be with you. ...You could sleep a little more, you know.\""
       },
       "end": true
     },
     {
       "id": "bye",
       "text": {
-        "ko": "저녁이 함께하길.",
-        "en": "May the evening be with you."
+        "ko": "「저녁은 기다립니다. 저녁이 함께하시기를.」",
+        "en": "\"The evening waits. May the evening be with you.\""
       },
       "end": true
     }

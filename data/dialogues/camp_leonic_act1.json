@@ -20,14 +20,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(레오닉이 모자를 무릎에 올려놓고 앉아 있다. 불빛에 뿔 그림자가 길다 — 그리고 그 그림자가 반 박자 늦게 흔들린다.) 아, 예. 앉으십시오. 예의상… 아니, 그냥 앉으세요.",
-        "en": "(Leonic sits with her hat on her knee. The firelight throws long horn-shadows — which sway half a beat late.) Ah, yes. Please, sit. For courtesy's — no. Just sit."
+        "ko": "레오닉이 모자를 무릎에 올려놓고 앉아 있다. 불빛에 뿔 그림자가 길고, 그 그림자만 반 박자 늦게 흔들린다. 「아, 예. 마땅한 자리를 권해 드려야 하는데 보시다시피 통나무밖에 없어서… 아니, 그냥 앉으세요.」",
+        "en": "Leonic sits with her hat on her knee. The firelight throws her horns' shadow long, and the shadow alone sways half a beat late. \"Ah, yes. I ought to offer you a proper seat, but as you see there is only the log, and... no. Just sit.\""
       },
       "options": [
         {
           "text": {
-            "ko": "아버지에게 맞선 거, 괜찮아요?",
-            "en": "Standing up to your father — are you all right?"
+            "ko": "아버지한테 그렇게 맞서고 나서, 괜찮아요?",
+            "en": "After standing up to your father like that, are you all right?"
           },
           "requires": [
             "leonic_defied_father"
@@ -36,8 +36,8 @@
         },
         {
           "text": {
-            "ko": "아버지 편에 섰더군.",
-            "en": "You stood with your father."
+            "ko": "끝까지 아버지 편에 섰네요.",
+            "en": "You stood by your father to the end."
           },
           "requires": [
             "leonic_stood_by_father"
@@ -46,8 +46,8 @@
         },
         {
           "text": {
-            "ko": "'레오닉에게는 말하지 말 것.' 장부의 그 줄.",
-            "en": "'Do not tell Leonic.' That line in the ledger."
+            "ko": "장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'",
+            "en": "There was a line in the ledger. 'Do not tell Leonic.'"
           },
           "requires": [
             "tithe_ledger_found"
@@ -73,8 +73,8 @@
     {
       "id": "defied",
       "text": {
-        "ko": "괜찮지 않습니다. 예의상 괜찮다고 해야 하는데. (모자를 만지작거린다) 모자를 벗고 서 있던 게 처음이었어요. 다들 제 뿔을 봤죠. 아무도 웃지 않았습니다. …아버지만 빼고 모두가 저를 봤어요. 아버지는 줄 선 사람들을 보고 계셨죠. 끝까지.",
-        "en": "I'm not. Courtesy says I should be. (She fiddles with the hat.) That was the first time I've stood bareheaded in front of people. Everyone saw my horns. No one laughed. ...Everyone looked at me except Father. He was looking at the people in line. To the end."
+        "ko": "「괜찮다고 말씀드리는 것이 옳겠지만, 괜찮지 않습니다.」 모자를 만지작거린다. 「사람들 앞에 모자를 벗고 선 적이 없었습니다. 다들 제 뿔을 봤는데 아무도 웃지 않았어요. …아버지만 저를 보지 않으셨습니다. 줄 선 사람들만 보고 계셨어요. 끝까지요.」",
+        "en": "\"It would be proper to tell you that I am, but I'm not.\" She fiddles with the hat. \"I had never stood bareheaded in front of people before. Everyone saw my horns, and no one laughed. ...Only Father didn't look at me. He was looking at the people in line. To the very end.\""
       },
       "effects": [
         {
@@ -95,14 +95,14 @@
     {
       "id": "stood",
       "text": {
-        "ko": "(모자를 깊이 눌러쓴다.) 예. 아버지는 영지를 지키신 분이니까요.",
-        "en": "(She pulls the hat low.) Yes. Father kept the land safe."
+        "ko": "모자를 깊이 눌러쓴다. 「예. 아버지께서 영지를 지키신 덕에 제가 지금껏 먹고 입었으니, 그 편에 서는 것이 도리라고 생각했습니다.」",
+        "en": "She pulls the hat low. \"Yes. Everything I've ever eaten or worn, I owe to Father's keeping the land safe, and so I thought it only right to stand on his side.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 그게 정말 네 뜻이었나?",
-            "en": "[Persuasion] Was that really what you wanted?"
+            "ko": "도리 말고요. 당신은 뭘 원했어요?",
+            "en": "Never mind what's right and proper. What did you want?"
           },
           "check": {
             "ability": "cha",
@@ -114,8 +114,8 @@
         },
         {
           "text": {
-            "ko": "그게 맞아요. 셈을 할 줄 아는 건 죄가 아니에요.",
-            "en": "That was right. Knowing how to count isn't a crime."
+            "ko": "잘한 거예요. 셈할 줄 아는 게 죄는 아니에요.",
+            "en": "You did right. Knowing how to count isn't a crime."
           },
           "goto": "dark"
         }
@@ -124,8 +124,8 @@
     {
       "id": "doubts",
       "text": {
-        "ko": "(그녀가 오래 대답하지 않는다.) …모르겠습니다. 열두 살 때부터 저는 아버지 땅을 제가 지키는 줄 알았어요. 오늘 그게 아니란 걸 알았는데, 아는 것과 아버지에게 맞서는 건 다른 일이더군요. (모자를 벗는다) 다음엔… 다음엔 벗고 서 보겠습니다. 아마도.",
-        "en": "(She doesn't answer for a long time.) ...I don't know. Since I was twelve, I thought I was the one keeping Father's land safe. Today I learned I wasn't. But knowing and standing against him are different things. (She takes off the hat.) Next time... next time I'll try standing bareheaded. Perhaps."
+        "ko": "레오닉이 대답을 고르다가 그만둔다. 「…모르겠습니다. 열두 살 때부터 아버지의 땅은 제가 지키는 줄로 알았습니다. 그게 아니라는 것은 오늘 알았습니다만, 아는 것과 아버지께 맞서는 것은 다른 일이더군요.」 모자를 벗는다. 「다음에는 벗고 서 보겠습니다. 아마도요.」",
+        "en": "Leonic starts to choose an answer, then gives it up. \"...I don't know. Ever since I was twelve, I believed that I was the one keeping Father's land safe. Today I learned that it wasn't so, but learning it and standing against him turn out to be different things.\" She takes off the hat. \"Next time I'll try standing without it. Perhaps.\""
       },
       "effects": [
         {
@@ -146,8 +146,8 @@
     {
       "id": "hardens",
       "text": {
-        "ko": "예의상, 그렇다고 하겠습니다. (그 뒤로 그녀는 그 밤 내내 모자를 벗지 않는다.)",
-        "en": "For courtesy's sake, I'll say so. (She doesn't take the hat off for the rest of the night.)"
+        "ko": "「…아버지의 뜻이 곧 제 뜻이었다고, 그렇게 말씀드리겠습니다.」 모자챙이 한 뼘 내려온다. 그 밤 내내 올라가지 않는다.",
+        "en": "\"...I shall say that what my father wanted was what I wanted, and leave it there.\" The brim of the hat comes down a hand's breadth. It stays down all night."
       },
       "options": [
         {
@@ -162,8 +162,8 @@
     {
       "id": "dark",
       "text": {
-        "ko": "(레오닉의 얼굴에서 무언가가 조용히 꺼진다. 그리고 다른 것이 켜진다.) …그렇죠. 셈. 일흔과 이천. 아버지가 옳았습니다. 저도 셈을 배워야겠군요. (그녀의 그림자가 이번엔 늦지 않고 함께 고개를 끄덕인다.)",
-        "en": "(Something goes quietly out in Leonic's face. Something else comes on.) ...Of course. Counting. Seventy and two thousand. Father was right. I suppose I should learn to count too. (This time her shadow nods with her, not a beat late.)"
+        "ko": "레오닉의 얼굴에서 무언가가 꺼진다. 「…그렇군요. 일흔과 이천이면, 아버지가 옳으셨습니다. 저도 셈을 배워야겠습니다.」 그림자가 이번에는 늦지 않는다. 둘이 함께 고개를 끄덕인다.",
+        "en": "Something goes out in Leonic's face. \"...I see. Seventy against two thousand. Then Father was right. I suppose I had better learn to count, too.\" This time the shadow isn't late. The two of them nod together."
       },
       "effects": [
         {
@@ -184,8 +184,8 @@
     {
       "id": "ledger",
       "text": {
-        "ko": "…'그 애는 이걸로 경계가 멈춘 줄 안다.' (웃음 비슷한 소리) 예. 저는 정말 그렇게 믿었습니다. 열두 살 때 계약을 했거든요. 그림자하고. (손을 든다. 멈춘다.) 아니요. 지금은 말씀 못 드리겠습니다. 예의상이 아니라, 정말로 아직 못 하겠어요.",
-        "en": "...'The girl thinks she's the reason the border stopped.' (Something like a laugh.) Yes. I truly believed it. I made a pact when I was twelve. With a shadow. (She raises a hand. Stops.) No. I can't tell you now. Not out of courtesy — I truly can't, yet."
+        "ko": "「'그 애는 이걸로 경계가 멈춘 줄 안다.' 그렇게 이어지지요.」 웃음 비슷한 소리가 난다. 「예, 정말로 그런 줄 알았습니다. 열두 살 때 계약을 했습니다. 그림자하고요.」 손을 들어 보이려다 내린다. 「그다음은… 죄송합니다. 아직은 말씀드리지 못하겠어요. 정말로요.」",
+        "en": "\"'The girl thinks she's the reason the border stopped.' That is how it goes on.\" Something like a laugh. \"Yes, I truly believed that. I made a pact when I was twelve. With a shadow.\" She begins to raise a hand to show you, then lowers it. \"As for the rest... I'm sorry. I can't tell you yet. I truly can't.\""
       },
       "effects": [
         {
@@ -206,8 +206,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "덥습니다. 예의상, 안 덥다고 하겠습니다.",
-        "en": "It's hot. For courtesy's sake, I'll say it isn't."
+        "ko": "「덥습니다. 예의상, 안 덥다고 하겠습니다.」",
+        "en": "\"It's hot. For courtesy's sake, I'll say it isn't.\""
       },
       "options": [
         {
@@ -222,8 +222,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "편히 쉬십시오. 예의상이 아니라 진심으로요.",
-        "en": "Rest well. Not out of courtesy. I mean it."
+        "ko": "「편히 쉬십시오. 불은 제가 보고 있겠습니다.」",
+        "en": "\"Rest well. I'll mind the fire.\""
       },
       "end": true
     }

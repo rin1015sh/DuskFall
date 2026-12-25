@@ -22,8 +22,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(이세른이 사슬에 손을 얹는다. 자물쇠 안에서 무언가 돌아가고, 사슬이 저절로 풀려 내린다.) …나는 이 문을 본 적이 없어요. 그런데 문이 나를 알아보네요.",
-        "en": "(Isern lays a hand on the chain. Something turns inside the lock, and the chain slides loose on its own.) ...I've never seen this door. But it seems to know me."
+        "ko": "이세른이 사슬에 손을 얹는다. 자물쇠 안에서 무언가 돌아가고, 사슬이 저절로 풀려 내린다. 「나는 이 문을 본 기억이 없는데, 문 쪽에서는 나를 알아보는 모양이네요.」",
+        "en": "Isern lays a hand on the chain. Something turns inside the lock, and the chain slides loose on its own. \"I have no memory of ever seeing this door, but the door, it appears, remembers me.\""
       },
       "effects": [
         {

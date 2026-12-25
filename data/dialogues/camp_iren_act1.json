@@ -20,8 +20,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(이렌이 불 곁에 등을 곧게 펴고 앉아 있다. 가끔 숨이 멎었다가 다시 쉰다.) 아, 앉으세요. 불은 좋네요. 저녁 안에는 불도 멈춰 있거든요. 타지만 줄지 않아요.",
-        "en": "(Iren sits straight-backed by the fire. Now and then his breath stops, then resumes.) Ah, sit. Fire is nice. Inside the evening, fire stands still too. It burns but never shrinks."
+        "ko": "이렌이 불 곁에 등을 곧게 펴고 앉아 있다. 가슴이 멎었다가, 조금 뒤에 다시 움직인다. 「아, 앉으세요. 불은 좋네요. 저녁 안에서는 불도 멈춰 있거든요. 타는데, 줄지를 않아요.」",
+        "en": "Iren sits straight-backed by the fire. His chest goes still, and a little later it moves again. \"Ah, please, sit. Fire is nice. Inside the evening, fire stands still too. It burns, but it never shrinks.\""
       },
       "options": [
         {
@@ -40,8 +40,8 @@
         },
         {
           "text": {
-            "ko": "그 노인, 왜 보내 줬어요?",
-            "en": "Why did you let that old man go?"
+            "ko": "하스킨 씨는 왜 보내 줬어요?",
+            "en": "Why did you let Haskin go?"
           },
           "requires": [
             "iren_let_one_go"
@@ -50,8 +50,8 @@
         },
         {
           "text": {
-            "ko": "음식은 먹어요?",
-            "en": "Do you eat?"
+            "ko": "그릇이 그대로네요. 먹기는 해요?",
+            "en": "Your bowl's untouched. Do you eat at all?"
           },
           "goto": "daily"
         },
@@ -67,14 +67,14 @@
     {
       "id": "breath",
       "text": {
-        "ko": "멈추는 게 아니라 쉬는 거예요. 몸이 기억하거든요. 아팠을 때 숨 쉬는 게 얼마나 힘들었는지. 그래서 가끔, 아무도 안 볼 때 쉬어요. …보셨네요.",
-        "en": "It's not stopping, it's resting. My body remembers how hard breathing was when I was ill. So sometimes, when nobody's looking, I rest. ...You saw."
+        "ko": "「멈추는 게 아니라 쉬는 거예요. 아팠을 때는 한 번 들이쉬는 데 손을 꼭 쥐어야 했거든요. 그래서 가끔, 보는 분이 없을 때 쉬어요. …들켰네요.」",
+        "en": "\"It isn't stopping, it's resting. When I was ill, I had to clench my fists for every breath in. So sometimes, when nobody's looking, I rest. ...You caught me.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "안 숨겨도 돼요.",
+            "en": "You don't have to hide it."
           },
           "goto": "greet"
         }
@@ -83,8 +83,8 @@
     {
       "id": "stars",
       "text": {
-        "ko": "여기서는 안 보여요. 저녁이니까. 별이 뜨려면 밤이 와야 하는데, 밤이 오면 저는… (웃는다) 별 얘기는 다음에 해요. 다음이 있으면.",
-        "en": "You can't see it from here. It's evening. For stars to rise, night has to come, and when night comes, I... (He laughs.) Let's talk about stars another time. If there's another time."
+        "ko": "「여기서는 안 보여요. 별이 뜨려면 밤이 와야 하는데, 밤이 오면 저는…」 이렌이 담요를 밀어 준다. 「춥지 않으세요? 별 얘기는 다음에 해요. 다음이 있으면.」",
+        "en": "\"You can't see it from here. For stars to rise, night has to come, and when night comes, I...\" Iren nudges a blanket toward you. \"Aren't you cold? Let's talk about stars another time. If there's another time.\""
       },
       "effects": [
         {
@@ -95,8 +95,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "다음은 있어요.",
+            "en": "There'll be another time."
           },
           "goto": "greet"
         }
@@ -105,14 +105,14 @@
     {
       "id": "oldman",
       "text": {
-        "ko": "당신이 그러자고 해서요. …아니, 거짓말이네요. 그 사람 눈이 저를 닮아서요. 처음이었어요. 데려가지 않은 사람. 원장님께는 말하지 마세요.",
-        "en": "Because you said so. ...No, that's a lie. His eyes looked like mine. He was the first. The first one I didn't take. Don't tell the Abbess."
+        "ko": "「당신이 그러자고 하셔서요. …아니, 거짓말이네요. 그분 손이 저 아팠을 때처럼 떨렸어요. 데려가지 않은 분은, 그분이 처음이에요. 원장님께는 말하지 말아 주세요.」",
+        "en": "\"Because you said so. ...No, that's a lie. His hands shook the way mine did when I was ill. He's the first one I ever didn't take. Please don't tell the Abbess.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "말 안 할게요.",
+            "en": "I won't."
           },
           "goto": "greet"
         }
@@ -121,14 +121,14 @@
     {
       "id": "daily",
       "text": {
-        "ko": "경계 밖에선 맛이 나요. 그래서 좋아요. 저녁 안에선 뭘 먹어도 처음 한 입 맛만 나거든요. 계속. 아, 우르사 스튜는 소금이 너무 많아요.",
-        "en": "Outside the border, food has flavour. I like that. Inside the evening, everything tastes like the first bite. Forever. Oh — Ursa's stew has too much salt."
+        "ko": "「먹어요. 경계 밖에서는 맛이 나거든요. 저녁 안에서는 뭘 먹어도 처음 한 입 맛만 계속 나요.」 한 숟갈 뜬다. 「아. 우르사 님 스튜는… 소금이 많네요. 좋아요.」",
+        "en": "\"I do. Outside the border, food has a taste. Inside the evening, everything tastes like the first bite, over and over.\" He takes a spoonful. \"Ah. Ursa's stew is... very salty. I like it.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "식기 전에 먹어요.",
+            "en": "Eat it before it gets cold."
           },
           "goto": "greet"
         }
@@ -137,8 +137,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자요. 일어났을 때도 저녁일 거예요. 늘 그렇듯이.",
-        "en": "Sleep well. It'll be evening when you wake. As always."
+        "ko": "「잘 주무세요. 일어나셔도 저녁일 거예요. 놀라지 마세요.」",
+        "en": "\"Sleep well. It'll still be evening when you wake. Don't be alarmed.\""
       },
       "end": true
     }

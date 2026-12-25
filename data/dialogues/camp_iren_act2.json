@@ -21,14 +21,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(이렌이 숨을 고른다. 오늘은 멈추지 않는다.)",
-        "en": "(Iren steadies his breathing. Tonight it doesn't stop.)"
+        "ko": "이렌이 불 앞에 두 손을 펴고 있다. 「앉으세요. 이쪽이 연기가 덜 와요.」",
+        "en": "Iren holds both hands open to the fire. \"Please, sit. There's less smoke on this side.\""
       },
       "options": [
         {
           "text": {
-            "ko": "(돌아선 밤) 이렌.",
-            "en": "(The night he turned) Iren."
+            "ko": "흰 천이 없으니 추워 보여요.",
+            "en": "You look cold without the white cloth."
           },
           "requires": [
             "iren_turned"
@@ -37,8 +37,8 @@
         },
         {
           "text": {
-            "ko": "(사람들을 깨운 밤) 이렌.",
-            "en": "(The night he woke them) Iren."
+            "ko": "다들 깨웠네요. 당신은 괜찮아요?",
+            "en": "You woke them all. Are you all right?"
           },
           "requires": [
             "iren_freed_kept"
@@ -47,8 +47,8 @@
         },
         {
           "text": {
-            "ko": "(믿음을 지킨 밤) 이렌.",
-            "en": "(The night he kept faith) Iren."
+            "ko": "원장님 말, 아직 믿어요?",
+            "en": "Do you still believe the Abbess?"
           },
           "requires": [
             "iren_faith_kept"
@@ -57,7 +57,7 @@
         },
         {
           "text": {
-            "ko": "왕이 당신을 첫 번째로 고친다 했지.",
+            "ko": "왕이 당신을 먼저 고쳐 준댔어요.",
             "en": "The King said he'd heal you first."
           },
           "requires": [
@@ -84,14 +84,14 @@
     {
       "id": "turned",
       "text": {
-        "ko": "오늘은 안 쉬어요. 쉬면 세게 될까 봐. 남은 숨을. (웃는다) 웃기죠. 평생 시간이 멈추길 바랐는데, 이제 남은 걸 세고 있어요.",
-        "en": "I'm not resting tonight. If I rest, I'll start counting. My remaining breaths. (He laughs.) Funny, isn't it. All my life I wanted time to stop, and now I'm counting what's left."
+        "ko": "「괜찮아요. …오늘은 숨을 안 멈추려고요. 멈추면, 세게 될까 봐. 남은 숨을.」 이렌이 웃는다. 「웃기죠. 평생 시간이 멈추길 바랐는데, 이제 하나 쉴 때마다 하나 줄어요.」",
+        "en": "\"I'm all right. ...I'm not going to hold my breath tonight. If I hold it, I'll start counting. The breaths I have left.\" Iren smiles. \"Funny, isn't it. All my life I wanted time to stop, and now every breath is one fewer.\""
       },
       "options": [
         {
           "text": {
-            "ko": "고향 별 얘기, 다음에 하자던 거.",
-            "en": "The story about your home star. You said next time."
+            "ko": "숨 말고 별 얘기 해요. 고향 별.",
+            "en": "Tell me about stars instead. Your home star."
           },
           "goto": "stars"
         }
@@ -100,14 +100,14 @@
     {
       "id": "stars",
       "text": {
-        "ko": "…반짝이는 게 아니라 깜빡여요. 우리 별은. 숨 쉬듯이. 어릴 때 별이 숨 쉰다고 생각했어요. 그래서 저도 숨을 참으면 별이 기다려 줄 줄 알았어요.",
-        "en": "...It doesn't twinkle. It blinks. Our star. Like breathing. As a child I thought stars breathed. So I thought if I held my breath, the star would wait for me."
+        "ko": "「…우리 별은 반짝이지 않아요. 깜빡여요. 숨 쉬듯이. 어릴 때는 별이 정말 숨을 쉬는 줄 알고, 저도 숨을 참았어요. 그러면, 기다려 줄 줄 알고요.」",
+        "en": "\"...Our star doesn't twinkle. It blinks. Like breathing. As a child I thought it really was breathing, so I'd hold my own breath. I thought it would wait for me.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "같이 봐요. 그 별.",
+            "en": "Let's see it together."
           },
           "goto": "greet"
         }
@@ -116,14 +116,14 @@
     {
       "id": "faith",
       "text": {
-        "ko": "원장님이 그러셨어요. 다 돌려받는다고. (숨이 멎는다. 오래. 다시 쉰다.) …지금 그거 봤어요? 점점 길어져요.",
-        "en": "The Abbess said so. We get it all back. (His breath stops. A long time. Resumes.) ...Did you see that? It's getting longer."
+        "ko": "「원장님이 그러셨어요. 다 돌려받는다고. 이분들도, 저도—」 말 가운데서 숨이 멎는다. 장작 하나가 무너지고서야 돌아온다. 「…놀라셨죠. 요즘 조금, 길어져요.」",
+        "en": "\"The Abbess said so. We get it all back. These people, and me, and —\" His breath stops in the middle of the word. It comes back only when a log has collapsed in the fire. \"...I startled you. They've been getting a little longer.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "숨 쉬어요. 지금.",
+            "en": "Breathe. Now."
           },
           "goto": "greet"
         }
@@ -132,14 +132,14 @@
     {
       "id": "bargain",
       "text": {
-        "ko": "첫 번째로요. (손끝을 본다. 조금 비친다.) 첫 번째라는 말, 좋아요. 저는 한 번도 첫 번째였던 적이 없어서. 원정대에서도 마지막으로 남았을 뿐이고.",
-        "en": "First. (He looks at his fingertips. Slightly translucent.) I like that word, first. I've never been first. Even in the expedition, I was just the last one left."
+        "ko": "「첫 번째로요.」 불빛에 댄 손끝이 조금 비친다. 「그 말, 좋네요. 저는 첫 번째였던 적이 없어서요. 원정대에서도… 마지막까지 남았을 뿐이에요.」",
+        "en": "\"First.\" His fingertips, held to the light, show it through a little. \"I like that word. I've never been first. Even in the expedition, I was only... the last one left.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "값은 안 물어봐요?",
+            "en": "You're not asking the price?"
           },
           "goto": "greet"
         }
@@ -148,14 +148,14 @@
     {
       "id": "daily",
       "text": {
-        "ko": "여기 음식은 다시 첫 한 입 맛만 나요. 경계 밖에서 먹은 그 스튜, 짠 거. 그게 그리워요. 이상하죠.",
-        "en": "Here everything tastes like the first bite again. That stew outside the border, the salty one. I miss it. Strange, isn't it."
+        "ko": "「다시 첫 한 입 맛만 나요. 경계 밖에서 먹은 그 스튜, 짠 거. 그게 자꾸 생각나요. 혀가 아릴 만큼 짰는데.」",
+        "en": "\"It's all the first bite again. I keep thinking of that stew outside the border, the salty one. It was so salty it stung.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "나가면 또 먹어요.",
+            "en": "We'll have it again when we're out."
           },
           "goto": "greet"
         }
@@ -164,8 +164,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자요.",
-        "en": "Good night."
+        "ko": "「잘 주무세요. 불은 제가 볼게요.」",
+        "en": "\"Sleep well. I'll watch the fire.\""
       },
       "end": true
     }

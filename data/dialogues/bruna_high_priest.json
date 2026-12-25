@@ -21,14 +21,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(흰 사제복. 허리의 종에 천을 감아 소리를 막았다. 손등이 호박빛으로 탄다.) 왔네요. 올라가지 마요. 해가 지면 다들 죽어요. 장례가 너무 많아. 나 이제 그거 못 해요.",
-        "en": "(White robes. Cloth wrapped around the bell at his waist to silence it. The back of his hand burns amber.) You came. Don't go up. If the sun sets, everyone dies. Too many funerals. I can't do that anymore."
+        "ko": "흰 사제복. 허리의 종에는 천이 칭칭 감겨 있다. 손등이 호박빛으로 탄다. 「왔네요. 올라가지 마요. 해가 지면 다들 죽어요. 장례가 너무 많아. 삽 들 사람도 모자라요. 나 이제 그거 못 해요.」",
+        "en": "White robes. The bell at his waist is bound round and round with cloth. The back of his hand burns amber. \"You came. Don't go up. If the sun sets, everyone dies. Too many funerals. Not enough hands to hold a shovel. I can't do that anymore.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[설득] 양조장 이름이 뭐였지?",
-            "en": "[Persuasion] What was the brewery called?"
+            "ko": "양조장 이름이 뭐였죠?",
+            "en": "What was the brewery going to be called?"
           },
           "requires": [
             "bruna_told_brewery"
@@ -43,8 +43,8 @@
         },
         {
           "text": {
-            "ko": "[설득] 당신이 그 목소리를 부른 건 미오 때문이었잖아요. 이건 미오를 멈추려는 손이에요.",
-            "en": "[Persuasion] You called that voice for Mio. This hand wants to stop Mio forever."
+            "ko": "그 목소리, 미오를 살리려고 불렀잖아요. 지금 그 손은 미오를 영영 멈추려는 손이에요.",
+            "en": "You called that voice to save Mio. The hand you've got now would stop Mio forever."
           },
           "check": {
             "ability": "cha",
@@ -56,8 +56,8 @@
         },
         {
           "text": {
-            "ko": "비켜, 브루나.",
-            "en": "Move, Bruna."
+            "ko": "비켜. 안 비키면 베고 간다.",
+            "en": "Move, or I cut my way through."
           },
           "goto": "fight"
         }
@@ -66,8 +66,8 @@
     {
       "id": "brewery",
       "text": {
-        "ko": "(종이 그 손에서 미끄러진다. 감았던 천이 풀린다. 종이 바닥에 떨어지며 운다.) …하루 끝. 하루 끝이었어요. (그가 계단에 주저앉는다.) 올라가요. 난 여기서… 장례 노래 연습이나 할게요.",
-        "en": "(The bell slips from his hand. The cloth unwinds. It hits the floor and rings.) ...Day's End. It was Day's End. (He sits down on the stairs.) Go up. I'll stay here and... practise the funeral song."
+        "ko": "종이 손에서 미끄러진다. 감아 둔 천이 풀리고, 종이 바닥에 떨어지며 운다. 「…하루 끝. 하루가 안 끝나면 미오는 언제 커서 한잔해.」 계단에 주저앉는다. 「올라가요. 난 여기서… 장례 노래 연습이나 할게요.」",
+        "en": "The bell slips from his hand. The cloth unwinds, and it hits the floor and rings. \"...Day's End. If the day never ends, when does Mio grow up and have a drink there?\" He sits down on the stairs. \"Go on up. I'll stay here and... practise the funeral song.\""
       },
       "effects": [
         {
@@ -83,8 +83,8 @@
     {
       "id": "fight",
       "text": {
-        "ko": "미안해요. 진짜로.",
-        "en": "I'm sorry. Really."
+        "ko": "「이런 염병, 왜 하필 당신들이에요.」 브루나가 종을 감은 천을 한 번 더 조인다. 「미안해요. 진짜로.」",
+        "en": "\"Oh, for — shit. Why did it have to be you.\" Bruna pulls the cloth round the bell one turn tighter. \"I'm sorry. Really.\""
       },
       "effects": [
         {

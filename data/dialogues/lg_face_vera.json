@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "베라가 광장의 꺼진 등들을 올려다본다. 「켤까 말까 하고 있었소. 마흔 해 만에 내가 정해도 되는 등이라.」 그가 부싯돌을 만지작거린다. 「조금 더 어두운 채로 두지. 예쁘잖소.」", "en": "Vera looks up at the dark lamps around the square. \"I was wondering whether to light them. First lamps in forty years I've been free to decide about.\" The flint turns over in one hand. \"Let's leave them a while. It's pretty.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "베라가 광장의 꺼진 등들을 올려다본다. 「켤까 말까 하던 참이야. 마흔 해 만에 내가 정해도 되는 등이거든.」 부싯돌이 손안에서 달그락거린다. 「조금 더 어두운 채로 두지, 뭐. 예쁘잖아.」", "en": "Vera looks up at the dark lamps around the square. \"I was wondering whether to light them. First lamps in forty years I've been free to decide about.\" The flint turns over in one hand. \"Let's leave them a while. It's pretty.\""}, "options": [{"text": {"ko": "(같이 올려다본다)", "en": "(Look up with Vera)"}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

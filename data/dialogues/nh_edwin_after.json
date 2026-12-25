@@ -6,8 +6,8 @@
  "start": "a",
  "starts": [{"requires": ["nh_harun_slain"], "node": "b"}],
  "nodes": [
-  {"id": "a", "text": {"ko": "에드빈이 뜰 계단에 앉아 국을 먹는다. 수사들이 띄엄띄엄 앉아 같은 하늘을 본다. 「하룬은 부엌에 있어. 그릇을 씻네. 스물두 개. 날마다 스물두 개를 더 씻어.」", "en": "Edwin sits on the court steps with a bowl of soup. The monks sit here and there, looking at the same sky. \"Harun's in the kitchen, washing bowls. Twenty-two. Every day he washes twenty-two more.\""}, "options": [{"text": {"ko": "곁에 앉는다.", "en": "Sit beside him."}, "effects": [{"type": "end"}]}]},
-  {"id": "b", "text": {"ko": "에드빈이 뜰 계단에 앉아 국을 먹는다. 옆에 그릇이 하나 더 있다. 「하룬 거야. 묻기는 저 솔밭에 묻었는데, 저녁은 줘야지.」", "en": "Edwin sits on the court steps with a bowl of soup, and there is another beside him. \"Harun's. We buried him in the pines. But he ought to have his supper.\""}, "options": [{"text": {"ko": "곁에 앉는다.", "en": "Sit beside him."}, "effects": [{"type": "end"}]}]}
+  {"id": "a", "text": {"ko": "에드빈이 뜰 계단에 앉아 국을 먹는다. 수사들이 띄엄띄엄 앉아 같은 하늘을 본다. 「하룬은 부엌에 있어. 그릇을 씻네. 씻은 걸 또 씻어. 스물두 개는 따로 엎어 두더군. 쓰지 말라고.」", "en": "Edwin sits on the court steps with a bowl of soup. The monks sit here and there, looking at the same sky. \"Harun's in the kitchen, washing bowls. Then washing them again. Twenty-two he sets apart, upside down. Nobody's to use those.\""}, "options": [{"text": {"ko": "(곁에 앉는다)", "en": "(Sit beside him)"}, "effects": [{"type": "end"}]}]},
+  {"id": "b", "text": {"ko": "에드빈이 뜰 계단에 앉아 국을 먹는다. 옆에 그릇이 하나 더 있다. 「하룬 거야. 묻기는 저 솔밭에 묻었는데, 저녁은 줘야지.」", "en": "Edwin sits on the court steps with a bowl of soup, and there is another beside him. \"Harun's. We buried him in the pines. But he ought to have his supper.\""}, "options": [{"text": {"ko": "(곁에 앉는다)", "en": "(Sit beside him)"}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

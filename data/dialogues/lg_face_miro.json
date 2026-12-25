@@ -6,7 +6,7 @@
  "attitude": "friendly",
  "start": "greet",
  "nodes": [
-  {"id": "greet", "text": {"ko": "미로가 기둥을 두드린다. 똑똑똑. 굳은 사람들을 하나씩 돌며 두드린다. 「혹시 안에서 듣고 있을까 봐요. 들리는 건 중요하거든요.」", "en": "Miro knocks on a pillar. Knock, knock, knock. Then moves on among the stopped people, tapping each gently on the shoulder. \"In case they can hear, in there. It matters, being heard.\""}, "options": [{"text": {"ko": "고개를 끄덕인다.", "en": "Nod."}, "effects": [{"type": "end"}]}]}
+  {"id": "greet", "text": {"ko": "미로가 기둥을 두드린다. 똑똑똑. 굳은 사람들을 하나씩 돌며 두드린다. 「혹시 안에서 듣고 있을까 봐요. 들리는 건 중요하거든요.」", "en": "Miro knocks on a pillar. Knock, knock, knock. Then moves on among the stopped people, tapping each gently on the shoulder. \"In case they can hear, in there. It matters, being heard.\""}, "options": [{"text": {"ko": "(옆 사람 어깨를 같이 두드린다. 똑똑똑)", "en": "(Tap the next shoulder along with Miro. Knock, knock, knock)"}, "effects": [{"type": "end"}]}]}
  ],
  "source": "original"
 }

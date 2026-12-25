@@ -13,8 +13,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "왔네요. 문이 닫히기 전에 우리도 들어왔어요. 여관이 비어 있길래 불부터 피웠어요. 장작이 줄지를 않네요. 여기선 아무것도 안 줄어요. 그러니까 푹 쉬어요. 끝나기 전에 한 번은.",
-    "en": "You made it. We slipped in before the gate closed. The inn was empty, so I lit the fire first. The wood never burns down. Nothing runs out here. So rest. Once, before it ends."
+    "ko": "「왔네요. 문이 닫히기 전에 우리도 들어왔어요. 여관이 비어 있길래 불부터 피웠어요. 장작이 줄지를 않네요. 여기선 아무것도 안 줄어요. 그러니까 푹 쉬어요. 끝나기 전에 한 번은.」",
+    "en": "\"You made it. We slipped in before the gate closed. The inn was empty, so I lit the fire first. The wood never burns down. Nothing runs out here. So rest. Once, before it ends.\""
    },
    "options": [
     {
@@ -36,8 +36,8 @@
     },
     {
      "text": {
-      "ko": "바르탄 영지는요?",
-      "en": "What of the Vartan estate?"
+      "ko": "바르탄 영지는 어떻게 됐대요?",
+      "en": "What became of the Vartan estate?"
      },
      "requires": [
       "leonic_pact_broken"
@@ -56,7 +56,7 @@
     },
     {
      "text": {
-      "ko": "왜 여기까지 왔어요?",
+      "ko": "이 먼 데까지 왜 왔어요?",
       "en": "Why come all this way?"
      },
      "goto": "why"
@@ -73,14 +73,14 @@
   {
    "id": "why",
    "text": {
-    "ko": "우리도 보러 왔어요. 해가 지는 거. 다들 걸음이 느려졌어요. 우리도 언젠가 저 들판 사람들처럼 되겠죠. 해가 안 지면.",
-    "en": "We came to watch too. The sun setting. We've all grown slow. Someday we'll be like the people in those fields. If the sun never sets."
+    "ko": "「방앗간에 있으나 여기 있으나 해가 안 지긴 마찬가지니까요. 그럴 거면 제일 먼저 지는 걸 볼 데로 오자 했죠. 다들 걸음이 느려졌어요. 해가 계속 저러면 우리도 저 들판 사람들처럼 되겠죠. 국자 든 채로.」",
+    "en": "\"Sit at the mill or sit here, the sun doesn't set either way. So we thought, let's go where we'd see it go down first. We've all grown slow. If it keeps on like that we'll end up like those people in the fields. Me with a ladle in my hand.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "국자는 내려놓고 있어요, 그럼.",
+      "en": "Then put the ladle down now and again."
      },
      "goto": "greet"
     }
@@ -89,8 +89,8 @@
   {
    "id": "shop",
    "text": {
-    "ko": "빈 집들에서 모은 거예요. 주인이 깨어나면 돌려줄 거니까, 값은 적어 둬요.",
-    "en": "Gathered from empty houses. I'll pay the owners back when they wake, so I keep a tally."
+    "ko": "「빈 집들에서 모은 거예요. 주인이 깨어나면 돌려줄 거니까, 값은 적어 둬요.」",
+    "en": "\"Gathered from empty houses. I'll pay the owners back when they wake, so I keep a tally.\""
    },
    "effects": [
     {
@@ -103,8 +103,8 @@
   {
    "id": "still",
    "text": {
-    "ko": "고요골이 불탔대요. 재망토가 그랬다고도 하고, 저녁의 집이 스스로 불을 냈다고도 하고. 살아 나온 사람은 몇 없대요.",
-    "en": "Stillvale burned, they say. Some say the Ashcloaks did it, some say the House set it themselves. Only a few got out."
+    "ko": "「고요골이 탔대요. 누구는 재망토가 질렀다 하고, 누구는 저녁의 집이 제 손으로 놨다 하고. 직접 본 사람은 없어요. 나온 사람이 몇 없다길래 이름을 물어봤는데, 이름까지 아는 사람은 또 없더라고요.」",
+    "en": "\"Stillvale's burned. One says the Ashcloaks lit it, the next says the House did it with their own hands. Nobody who tells it was there. Only a few got out, they say, so I asked for names. And nobody had any names.\""
    },
    "options": [
     {
@@ -119,8 +119,8 @@
   {
    "id": "vartan",
    "text": {
-    "ko": "바르탄 영지가 반쯤 먹혔대요. 영주가 사람들 데리고 경계 안으로 들어왔다는데, 왕한테 뭘 바치러 간 거래요.",
-    "en": "Half the Vartan estate is swallowed. The lord's come inside the border with some people, to make an offering to the King, they say."
+    "ko": "「바르탄 댁 땅이 반이나 먹혔다네요. 영주님은 사람들을 데리고 경계 안으로 들어왔대요. 왕한테 뭘 바치러 간다나. 나는 그 댁에서 '바친다'는 소리만 나오면 목덜미가 서늘해요. 장작을 하나 더 넣어야겠네.」",
+    "en": "\"Half the Vartan land's been swallowed, I hear. The lord's come inside the border with some of his people. Off to make an offering to the King, they say. Whenever that house says 'offering', the back of my neck goes cold. I'd better put another log on.\""
    },
    "options": [
     {
@@ -135,14 +135,14 @@
   {
    "id": "gob",
    "text": {
-    "ko": "농가 고블린들이 버섯을 보냈어요. '할매가 그랬다, 먹고 이겨라'래요.",
-    "en": "The farm goblins sent mushrooms. 'Gran says eat and win,' they said."
+    "ko": "「농가 고블린들이 버섯을 한 자루 보냈어요. '할매가 그랬다, 먹고 이겨라'래요. 국 끓여 놨으니까 먹고 가요. 내가 먼저 먹어 봤는데, 멀쩡해요.」",
+    "en": "\"The farm goblins sent a sack of mushrooms. 'Gran says eat and win,' it says. I've made soup, so have some before you go. I tried it first, and I'm still standing.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "한 그릇 주세요.",
+      "en": "I'll take a bowl."
      },
      "goto": "greet"
     }
@@ -151,8 +151,8 @@
   {
    "id": "bye",
    "text": {
-    "ko": "불은 안 꺼뜨릴게요. 꺼지지도 않지만.",
-    "en": "I'll keep the fire in. Not that it can go out."
+    "ko": "「불은 안 꺼뜨릴게요. 꺼지지도 않지만.」",
+    "en": "\"I'll keep the fire in. Not that it can go out.\""
    },
    "end": true
   }

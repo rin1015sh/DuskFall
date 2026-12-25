@@ -21,8 +21,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(천막 안, 다섯 살쯤 된 아이가 땀에 젖어 누워 있다. 어머니가 젖은 천을 짠다.) 사제님이시죠? 제발요. 사흘째 열이 안 내려요.",
-        "en": "(In the tent, a child of about five lies soaked in sweat. The mother wrings a wet cloth.) You're a priest, aren't you? Please. The fever won't break. Three days now."
+        "ko": "천막 안, 다섯 살쯤 된 아이가 땀에 젖어 누워 있다. 어머니가 젖은 천을 짜다 일어선다. 「사제님 오신 거죠? 제발요. 사흘째 열이 안 내려요. 물도 자꾸 게워 내고요.」",
+        "en": "In the tent, a child of about five lies soaked in sweat. The mother is wringing out a cloth; she stands up. \"Is it the priest? Please. The fever won't break. Three days now. He can't even keep water down.\""
       },
       "options": [
         {
@@ -37,8 +37,8 @@
         },
         {
           "text": {
-            "ko": "[의학] 열을 봅시다.",
-            "en": "[Medicine] Let me look at the fever."
+            "ko": "이마 좀 짚어 볼게요. 이불부터 걷고요.",
+            "en": "Let me feel his forehead. Blankets off first."
           },
           "check": {
             "ability": "wis",
@@ -50,8 +50,8 @@
         },
         {
           "text": {
-            "ko": "미안해요.",
-            "en": "I'm sorry."
+            "ko": "미안해요. 우리가 할 수 있는 게 없어요.",
+            "en": "I'm sorry. There's nothing we can do."
           },
           "goto": "leave"
         }
@@ -60,21 +60,21 @@
     {
       "id": "bruna",
       "text": {
-        "ko": "(브루나의 기도가 끝난다. 아무 일도 일어나지 않는다. 그가 다시 한다. 아무 일도.) …안 돼요. 올루네께서 안 들으세요. (그때, 그의 고개가 천천히 옆으로 돌아간다. 아무도 없는 쪽.) (자막 — 브루나에게만 들리는 목소리) 「나를 불러라, 브루나. 그 아이는 아프지 않아도 된다.」 (브루나가 당신을 본다. 손등의 반원이 떨린다.)",
-        "en": "(Bruna finishes the prayer. Nothing happens. He tries again. Nothing.) ...It won't work. Olune isn't listening. (Then his head turns slowly to one side, toward no one.) (Subtitle — a voice only Bruna hears) \"Call me, Bruna. The child need not hurt.\" (Bruna looks at you. The half-circle on his hand trembles.)"
+        "ko": "브루나가 아이 이마에 손을 얹고 기도한다. 끝났는데 처음부터 다시 한다. 아이의 숨은 그대로 가쁘다. 「잠깐만요, 제가 한 줄 빼먹었나 봐요.」 세 번째는 입술만 움직인다. 「…안 들으시네. 이런 염— 아니, 죄송해요, 어머니.」 브루나의 고개가 빈 구석으로 돌아간다. 「저기서 누가 대답을 해요. 자기를 부르래요. 그럼 애가 안 아플 거래요. 목소리가, 참 다정해요.」",
+        "en": "Bruna lays a hand on the boy's brow and prays. He finishes, then starts over. The boy's breath comes just as fast. \"Hang on, I must've skipped a line.\" The third time only his lips move. \"...She's not listening. Oh, for fu— sorry. Sorry, mother.\" His head turns toward an empty corner. \"Someone's answering, over there. Says to call them. Says he won't hurt any more. It's such a kind voice.\""
       },
       "options": [
         {
           "text": {
-            "ko": "그 목소리를 불러, 브루나.",
-            "en": "Call the voice, Bruna."
+            "ko": "불러요, 브루나. 누구든 간에 애부터 살려야죠.",
+            "en": "Call it, Bruna. Whoever it is, the boy comes first."
           },
           "goto": "answered"
         },
         {
           "text": {
-            "ko": "부르지 마. 다른 방법을 찾자.",
-            "en": "Don't. We'll find another way."
+            "ko": "부르지 마요. 이름도 안 대는 목소리잖아요. 다른 방법을 찾아요.",
+            "en": "Don't. It won't even give its name. We'll find another way."
           },
           "goto": "refused"
         }
@@ -83,8 +83,8 @@
     {
       "id": "answered",
       "text": {
-        "ko": "(브루나가 눈을 감고 무언가를 부른다. 이름이 없는 부름. 그의 손이 호박빛으로 달아오르고 — 아이가 깊게 숨을 쉰다. 열이 그 자리에서 내린다. 어머니가 운다. 브루나는 울지 않는다. 그는 자기 손을 오래 본다.) …고마워요, 라고 해야 하는데. 누구한테 해야 할지 모르겠네요.",
-        "en": "(Bruna shuts his eyes and calls something. A call without a name. His hand flares amber — and the child draws a deep breath. The fever breaks on the spot. The mother weeps. Bruna doesn't. He stares at his hand a long time.) ...I should say thank you. I don't know who to say it to."
+        "ko": "브루나가 눈을 감고 소리 없이 누군가를 부른다. 손이 호박빛으로 달아오르고, 아이가 깊게 숨을 쉰다. 열이 그 자리에서 내린다. 어머니가 아이를 끌어안고 운다. 브루나는 제 손을 뒤집어 본다. 「…고맙다고 해야 하는데요, 이거. 누구 앞으로 해야 할지를 모르겠네.」",
+        "en": "Bruna shuts his eyes and calls someone without a sound. His hand flares amber, and the child draws a deep breath. The fever breaks on the spot. The mother clutches the boy and weeps. Bruna turns his own hand over. \"...I ought to say thank you for this. I just don't know who to make it out to.\""
       },
       "effects": [
         {
@@ -98,12 +98,12 @@
       ],
       "end": true
     },
-    {"id": "refused", "text": {"ko": "(브루나가 고개를 끄덕인다. 떨면서.) 그래요. 그래야죠. 물 더 가져와요. 차가운 걸로. 밤새 갈아 줄 거예요.", "en": "(Bruna nods. Shaking.) Yes. Right. Bring more water. Cold. I'll change the cloths all night."}, "options": [{"text": {"ko": "[의학] 같이 돌볼게요.", "en": "[Medicine] I'll help tend him."}, "check": {"ability": "wis", "skill": "medicine", "dc": 14}, "success": "refused_ok", "fail": "refused_long"}], "pose": "nod"},
+    {"id": "refused", "text": {"ko": "브루나가 빈 구석에서 눈을 뗀다. 소매를 걷는 손이 떨린다. 「그래요. 그래야죠. 자, 물 더 가져와요. 우물 제일 밑에 있는 걸로, 차가운 거. 밤새 갈아 줄 거니까.」", "en": "Bruna drags his eyes from the empty corner. His hands shake as he rolls up his sleeves. \"Right. Yes. Of course. Well, more water, then. From the bottom of the well, the cold stuff. We'll be changing cloths all night.\""}, "options": [{"text": {"ko": "천은 제가 짤게요. 한숨이라도 자 둬요.", "en": "I'll wring the cloths. Get some sleep if you can."}, "check": {"ability": "wis", "skill": "medicine", "dc": 14}, "success": "refused_ok", "fail": "refused_long"}], "pose": "nod"},
     {
       "id": "refused_ok",
       "text": {
-        "ko": "(밤새 둘이 번갈아 천을 간다. 새벽 — 아니, 새벽이라 부를 수 없는 같은 저녁빛 아래 — 열이 조금씩 내린다.) 봐요. 신 없이도 되네. 조금 느릴 뿐이지.",
-        "en": "(All night, you take turns with the cloths. By dawn — or what passes for dawn under the same evening light — the fever eases.) See? It works without a god. Just slower."
+        "ko": "밤새 둘이 번갈아 천을 간다. 새벽이라고 부르기로 한, 똑같은 저녁빛 아래서 열이 조금씩 내린다. 브루나가 물통에 걸터앉아 양말을 벗어 짠다. 「봐요. 신 없이도 되네. 발이 좀 젖을 뿐이지.」",
+        "en": "All night you take turns with the cloths. Under the same evening light you've agreed to call dawn, the fever eases. Bruna sits on the bucket and wrings out his socks. \"See? Works without a god. You just get wet feet.\""
       },
       "effects": [
         {
@@ -120,8 +120,8 @@
     {
       "id": "refused_long",
       "text": {
-        "ko": "(사흘이 걸린다. 브루나는 사흘 동안 거의 자지 않는다. 사흘째, 아이가 눈을 뜨고 물을 달라고 한다. 브루나는 대답 대신 그 자리에서 잠든다.)",
-        "en": "(It takes three days. Bruna barely sleeps. On the third day, the child opens his eyes and asks for water. Bruna falls asleep right where he sits instead of answering.)"
+        "ko": "열은 사흘을 더 간다. 브루나는 앉은 채로만 존다. 사흘째, 아이가 눈을 뜨고 물을 달라고 한다. 어머니가 돌아보니 브루나는 젖은 천을 쥔 채 잠들어 있다.",
+        "en": "The fever holds for three more days. Bruna only ever dozes sitting up. On the third, the child opens his eyes and asks for water. When the mother turns to tell him, Bruna is asleep with the wet cloth still in his fist."
       },
       "effects": [
         {
@@ -134,32 +134,32 @@
     {
       "id": "med_ok",
       "text": {
-        "ko": "(당신이 할 수 있는 것을 한다. 열은 내리지 않지만 숨이 고르다.) 사제를 데려오면 더 나을 거요.",
-        "en": "(You do what you can. The fever holds, but his breathing steadies.) A priest would do more."
+        "ko": "겉옷을 벗기고 겨드랑이와 목에 찬 천을 댄다. 열은 그대로지만 숨이 고르다. 어머니가 그 숨을 세고 있다. 「숨소리가 달라졌어요. 고마워요. …사제님이 오시면, 그때는 열도 내릴까요?」",
+        "en": "You strip off his outer clothes and lay cold cloths at his neck and under his arms. The fever holds, but his breathing steadies. The mother is counting the breaths. \"He sounds different. Thank you. ...If a priest came, would the fever go too?\""
       },
       "end": true
     },
     {
       "id": "med_fail",
       "text": {
-        "ko": "(무엇을 해야 할지 모르겠다.)",
-        "en": "(You don't know what to do.)"
+        "ko": "이마가 불덩이다. 상처도, 물린 자국도 없다. 손댈 곳을 찾지 못한 당신 손을 어머니가 본다. 「…괜찮아요. 다들 거기서 멈추더라고요. 사제님을 찾아봐야겠어요.」",
+        "en": "His forehead is burning. No wound, no bite. The mother watches your hand hang there with nowhere to go. \"...It's all right. Everyone stops there. I'll have to find a priest.\""
       },
       "end": true
     },
     {
       "id": "leave",
       "text": {
-        "ko": "(어머니가 대답 없이 천을 짠다.)",
-        "en": "(The mother wrings the cloth without answering.)"
+        "ko": "「…네.」 어머니는 돌아보지 않는다. 다 짠 천을 또 짠다.",
+        "en": "\"...Yes.\" The mother doesn't turn round. She wrings the cloth she has already wrung."
       },
       "end": true
     },
     {
       "id": "mended",
       "text": {
-        "ko": "(아이가 곤히 잔다. 이마가 식었다. 어머니가 입 모양으로만 고맙다고 한다.)",
-        "en": "(The child is fast asleep, his brow cool. The mother mouths a thank-you without a sound.)"
+        "ko": "아이가 곤히 잔다. 이마가 식었다. 어머니가 입 모양으로만 고맙다고 한다.",
+        "en": "The child is fast asleep, his brow cool. The mother mouths a thank-you without a sound."
       },
       "end": true
     }

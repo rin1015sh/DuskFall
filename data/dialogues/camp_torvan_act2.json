@@ -20,14 +20,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(토르방이 나무 말을 깎는다. 다리 하나가 조금씩 모양을 갖춘다.) 뭐.",
-        "en": "(Torvan is carving the wooden horse. One leg is slowly taking shape.) What."
+        "ko": "토르방이 칼끝으로 나무를 깎는다. 말 다리 하나가 조금씩 모양을 갖춘다. 「뭐.」",
+        "en": "Torvan is carving with the tip of his knife. A horse's leg is slowly taking shape. \"What.\""
       },
       "options": [
         {
           "text": {
-            "ko": "애가 당신을 뭐라고 불러요?",
-            "en": "What does she call you?"
+            "ko": "리네가 당신을 뭐라고 불러요?",
+            "en": "What does Rine call you?"
           },
           "requires": [
             "torvan_daughter_woken"
@@ -36,8 +36,8 @@
         },
         {
           "text": {
-            "ko": "그 손, 아직도 뻗고 있겠지.",
-            "en": "Her hand must still be reaching."
+            "ko": "리네는 아직도 손을 뻗고 있겠죠.",
+            "en": "Rine must still be reaching out her hand."
           },
           "requires": [
             "torvan_daughter_left",
@@ -57,8 +57,8 @@
         },
         {
           "text": {
-            "ko": "(저녁의 집을 차지한 뒤) …토르방?",
-            "en": "(After seizing the House) ...Torvan?"
+            "ko": "짐을 쌌네요. 저녁의 집 때문이에요?",
+            "en": "You've packed. Is it because of the House?"
           },
           "requires": [
             "house_seized",
@@ -68,8 +68,8 @@
         },
         {
           "text": {
-            "ko": "(헌납 뒤 남은 토르방에게) 아직도 화났어요?",
-            "en": "(He stayed after the tithe) Still angry?"
+            "ko": "아직도 나랑은 말하기 싫어요?",
+            "en": "Still don't want to talk to me?"
           },
           "requires": [
             "torvan_stays_bitter"
@@ -78,8 +78,8 @@
         },
         {
           "text": {
-            "ko": "리네가 스튜를 잘 먹던데.",
-            "en": "Rine seems to like the stew."
+            "ko": "리네가 스튜를 두 그릇이나 먹던데요.",
+            "en": "Rine put away two bowls of stew."
           },
           "requires": [
             "torvan_daughter_woken"
@@ -98,14 +98,14 @@
     {
       "id": "woken",
       "text": {
-        "ko": "'아저씨.' (칼이 멈춘다) …괜찮다. 아저씨면 됐다. 살아만 있으면.",
-        "en": "'Mister.' (The knife stops.) ...It's fine. Mister is fine. As long as she's alive."
+        "ko": "「'아저씨.'」 칼이 멈춘다. 「…괜찮다. 아저씨면 됐다. 살아만 있으면.」",
+        "en": "\"'Mister.'\" The knife stops. \"...It's fine. Mister is fine. As long as she's alive.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[통찰] 괜찮지 않잖아요.",
-            "en": "[Insight] It's not fine."
+            "ko": "괜찮은 사람은 칼을 멈추지 않아요.",
+            "en": "Someone who's fine doesn't stop carving."
           },
           "check": {
             "ability": "wis",
@@ -120,8 +120,8 @@
     {
       "id": "woken2",
       "text": {
-        "ko": "…안 괜찮다. 안 괜찮은데, 그래도 된다. 그게 아버지라는 거다.",
-        "en": "...It's not fine. It's not, and that's all right. That's what being a father is."
+        "ko": "「…안 괜찮다.」 무릎의 나무 부스러기를 턴다. 「그래도 신발은 사 줘야 한다. 발이 시리더라. 아저씨가 사 줘도 신발은 신발이지.」",
+        "en": "\"...It's not fine.\" He brushes the shavings off his knee. \"Still have to buy her shoes. Her feet are cold. Shoes are shoes, even from a mister.\""
       },
       "effects": [
         {
@@ -132,8 +132,8 @@
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(더 묻지 않는다)",
+            "en": "(Don't press it)"
           },
           "goto": "greet"
         }
@@ -142,14 +142,14 @@
     {
       "id": "woken3",
       "text": {
-        "ko": "괜찮다고 했다.",
-        "en": "I said it's fine."
+        "ko": "「괜찮다고 했다.」",
+        "en": "\"I said it's fine.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(더 묻지 않는다)",
+            "en": "(Don't press it)"
           },
           "goto": "greet"
         }
@@ -158,14 +158,14 @@
     {
       "id": "left",
       "text": {
-        "ko": "15년째. 누가 잡아 주길. 내가 잡으면 그 애는 서른일곱 살 남자랑 사는 거다. 기다리면… 언젠가 해가 지면 그 애는 아빠를 만나겠지. 늙은 아빠를. (나무를 깎는다) 그때 이걸 다 깎아 놓을 거다.",
-        "en": "Fifteen years. Waiting for someone to take it. If I take it, she lives with a thirty-seven-year-old. If I wait... one day the sun sets, and she meets her father. Her old father. (He carves.) I'll have this finished by then."
+        "ko": "「15년째. 누가 잡아 주길.」 칼이 나무를 한 겹 벗긴다. 「내가 잡으면 서른일곱 살 먹은 놈이랑 살아야 한다. 기다리면 언젠가 해가 지고, 아빠를 만난다. 늙은 아빠를.」 또 한 겹. 「그때까지 이건 다 깎는다.」",
+        "en": "\"Fifteen years. Waiting for someone to take it.\" The knife peels off a layer. \"If I take it, she has to live with a man of thirty-seven. If I wait, one day the sun sets and she meets her father. An old one.\" Another layer. \"I'll have this done by then.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(더 묻지 않는다)",
+            "en": "(Don't press it)"
           },
           "goto": "greet"
         }
@@ -174,14 +174,14 @@
     {
       "id": "marok",
       "text": {
-        "ko": "그 늙은이가 명령서에 서명했다. 15년 동안 그 서명을 미워했지. 막상 보니 나처럼 생겼더군. 문 닫고 산 얼굴.",
-        "en": "That old man signed the order. I hated that signature for fifteen years. Then I saw him. He looks like me. A face that's lived behind a shut gate."
+        "ko": "「늙었더군.」 나무 부스러기를 불에 던진다. 「15년 동안 그 서명만 봤다. 글씨가 크고 반듯해서 덩치 큰 놈일 줄 알았지. …끈을 두 번 확인하더라. 나처럼.」",
+        "en": "\"He's old.\" He throws the shavings on the fire. \"Fifteen years, that signature was all I had. Big straight letters. I figured a big man. ...He checks his straps twice. Like me.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -190,8 +190,8 @@
     {
       "id": "leave_seized",
       "text": {
-        "ko": "애를 그런 사람들 곁에 둘 수 없다. 사람을 닳게 하는 집을 차지한 사람들 곁에. (리네의 손을 잡는다) 피난처로 간다. 잘 있어라.",
-        "en": "I can't keep her near people like that. People who took over a house that wears people away. (He takes Rine's hand.) We're going to the refuge. Take care."
+        "ko": "「이 집은 사람을 닳게 한다. 그걸 너희가 차지했다. 애를 여기 못 둔다.」 리네의 손을 잡는다. 「피난처로 간다. 잘 있어라.」",
+        "en": "\"That house wears people away. And you lot took it over. I can't keep her near that.\" He takes Rine's hand. \"We're going to the refuge. Take care.\""
       },
       "effects": [
         {
@@ -208,14 +208,14 @@
     {
       "id": "bitter",
       "text": {
-        "ko": "…",
-        "en": "..."
+        "ko": "「딸 때문에 있다. 그 얘긴 끝났다.」 칼은 쉬지 않는다.",
+        "en": "\"I'm here for my daughter. That's been said.\" The knife doesn't pause."
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(더 묻지 않는다)",
+            "en": "(Don't press it)"
           },
           "goto": "greet"
         }
@@ -224,14 +224,14 @@
     {
       "id": "daily",
       "text": {
-        "ko": "애들 입맛은 모르겠다. 그 짠 걸. (작게) 맛있다더라.",
-        "en": "I don't understand children. That salty stuff. (Quietly) She says it's good."
+        "ko": "「애들 입맛은 모르겠다. 그 짠 걸.」 빈 그릇을 제 그릇 밑에 포갠다. 「…맛있다더라.」",
+        "en": "\"I don't understand children. That salty stuff.\" He stacks her empty bowl under his own. \"...She says it's good.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(다른 걸 묻는다)",
+            "en": "(Ask something else)"
           },
           "goto": "greet"
         }
@@ -240,8 +240,8 @@
     {
       "id": "leave",
       "text": {
-        "ko": "그래.",
-        "en": "Right."
+        "ko": "「그래.」",
+        "en": "\"Right.\""
       },
       "end": true
     }

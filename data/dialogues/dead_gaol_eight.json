@@ -7,22 +7,22 @@
   "on_spot": {"map": "lightless_gaol", "examine": "gate_dead", "requires": ["corpse", "!dead_gaol_eight_done"]},
   "start": "ask",
   "nodes": [
-    {"id": "ask", "text": {"ko": "(뼈 여덟 벌이 한 목소리로 말한다. 조금씩 어긋난다.) …먼저. 가라고. 했다.", "en": "(Eight sets of bones speak as one, not quite together.) …Go first. We said."}, "options": [
-      {"text": {"ko": "왜 아무도 감개를 돌리지 않았지?", "en": "Why didn't anyone turn the winch?"}, "requires": ["!dead_gaol_eight_q0"], "goto": "a0"},
-      {"text": {"ko": "이 물길은 어디로 나가지?", "en": "Where does this drain lead?"}, "requires": ["!dead_gaol_eight_q1"], "goto": "a1"},
-      {"text": {"ko": "전할 말은?", "en": "Any last words to carry?"}, "requires": ["!dead_gaol_eight_q2"], "goto": "a2"},
-      {"text": {"ko": "이제 쉬세요.", "en": "Rest now."}, "goto": "rest"}
+    {"id": "ask", "text": {"ko": "뼈 여덟 벌이 함께 말한다. 조금씩 어긋난다. 「…먼저. 먼저. 가라고. 했다.」", "en": "Eight sets of bones speak together, not quite in time. \"...Go. Go first. We said.\""}, "options": [
+      {"text": {"ko": "왜 감개를 돌리지 않았어요?", "en": "Why did no one turn the winch?"}, "requires": ["!dead_gaol_eight_q0"], "goto": "a0"},
+      {"text": {"ko": "이 물길은 어디로 나가요?", "en": "Where does this drain lead?"}, "requires": ["!dead_gaol_eight_q1"], "goto": "a1"},
+      {"text": {"ko": "밖에 전할 말이 있어요?", "en": "Any word to carry outside?"}, "requires": ["!dead_gaol_eight_q2"], "goto": "a2"},
+      {"text": {"ko": "이제 쉬세요. 여덟 분 다.", "en": "Rest now. All eight of you."}, "goto": "rest"}
     ]},
-    {"id": "a0", "text": {"ko": "다들 남겠다고 했다. 제비를 뽑았다. 짧은 게 나왔는데 다들 제 것이 짧다고 했다. 물이 찼다.", "en": "We all said we'd stay. We drew lots. The short one came up, and all of us said it was ours. The water rose."}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q0"}, {"type": "xp", "add": 50}], "options": [
+    {"id": "a0", "text": {"ko": "「다들 남겠다고 했다. 제비를 뽑았다. 짧은 게 나왔는데 다들 제 것이 짧다고 했다. 물이 찼다.」", "en": "\"We all said we'd stay. We drew lots. The short one came up, and all of us said it was ours. The water rose.\""}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q0"}, {"type": "xp", "add": 50}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a1", "text": {"ko": "바깥. 바람 냄새가 났다. 감개는 셋이 돌리면 빠르다. 하나는 남아야 한다.", "en": "Outside. We could smell the wind. Three can turn it fast. One has to stay."}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q1"}, {"type": "set_flag", "flag": "lg_drain_known"}], "options": [
+    {"id": "a1", "text": {"ko": "「바깥. 바람 냄새가 났다. 감개는 셋이 돌리면 빠르다. 하나는 남아야 한다.」", "en": "\"Outside. We could smell the wind. Three can turn it fast. One has to stay.\""}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q1"}, {"type": "set_flag", "flag": "lg_drain_known"}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "a2", "text": {"ko": "이름을 불러 줘. 번호 말고. 명부에 있다. 사십일부터 사십팔.", "en": "Say our names. Not the numbers. They're in the register. Forty-one to forty-eight."}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q2"}, {"type": "xp", "add": 40}], "options": [
+    {"id": "a2", "text": {"ko": "「이름을 불러 다오. 번호 말고. 명부에 있다. 사십일부터 사십팔.」", "en": "\"Say our names. Not the numbers. They're in the register. Forty-one to forty-eight.\""}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_q2"}, {"type": "xp", "add": 40}], "options": [
       {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
     ]},
-    {"id": "rest", "text": {"ko": "(손가락뼈가 쇠살에서 떨어진다. 여덟이 한꺼번에.)", "en": "(The finger bones let go of the bars. All eight at once.)"}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_done"}], "end": true}
+    {"id": "rest", "text": {"ko": "손가락뼈가 쇠살에서 떨어진다. 여덟이 한꺼번에.", "en": "The finger bones let go of the bars. All eight at once."}, "effects": [{"type": "set_flag", "flag": "dead_gaol_eight_done"}], "end": true}
   ],
   "source": "original"
 }

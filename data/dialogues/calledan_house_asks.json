@@ -13,40 +13,40 @@
   {
    "id": "greet",
    "text": {
-    "ko": "저… 이제 이 집은 당신들 거라고 들었습니다. 그럼 여쭤봐도 됩니까. 아침 기도는 뭐라고 하면 됩니까? 아침이 없어서 안 했는데, 주인이 바뀌면 하는 건지. 그리고 쉼터의 사람들은요. 등에 기름은 계속 채웁니까?",
-    "en": "Um… they say the House is yours now. May I ask, then? What do we say at morning prayer? We never said it, there being no morning, but with a new master I wasn't sure. And the people in the sanctuary. Do we go on filling the lamp?"
+    "ko": "「저… 이제 이 집은 당신들 거라고 들었습니다. 그럼 여쭤봐도 됩니까. 아침 기도는 뭐라고 하면 됩니까? 아침이 없어서 안 했는데, 주인이 바뀌면 하는 건지. 그리고 쉼터의 사람들은요. 등에 기름은 계속 채웁니까?」",
+    "en": "\"Um… they say the House is yours now. May I ask, then? What do we say at morning prayer? We never said it, there being no morning, but with a new master I wasn't sure. And the people in the sanctuary. Do we go on filling the lamp?\""
    },
    "options": [
     {
      "text": {
-      "ko": "해가 지면 등을 꺼요. 그 전에 물을 데워 두고, 담요를 접어 둬요.",
-      "en": "When the sun sets, put out the lamp. Before that, heat water. Fold blankets."
+      "ko": "해가 지면 등을 꺼요. 그 전에 물을 데우고 담요를 개 둬요.",
+      "en": "When the sun sets, put out the lamp. Before that, heat water and fold blankets."
      },
      "goto": "wake"
     },
     {
      "text": {
-      "ko": "그대로 두세요. 우리가 내려올 때까지.",
-      "en": "Leave it as it is. Until we come down."
+      "ko": "건드리지 말고 그대로 둬요. 우리가 내려올 때까지.",
+      "en": "Don't touch a thing. Leave it as it is until we come down."
      },
      "goto": "wait"
     },
     {
      "text": {
-      "ko": "이 집은 우리 게 아니에요. 당신들이 정해요.",
-      "en": "It isn't ours. You decide."
+      "ko": "여긴 우리 집이 아니에요. 당신들이 정해요.",
+      "en": "It isn't our house. You decide."
      },
      "goto": "free"
     }
    ]
   },
-  {"id": "wake", "text": {"ko": "(받아 적는다. 물, 담요, 등.) 몇 명분입니까. …전부요. 네. 전부. (처음 받아 본 지시처럼 뛰어간다)", "en": "(He writes it down. Water, blankets, lamp.) For how many? …All of them. Yes. All of them. (He runs off as if it were the first order anyone ever gave him.)"}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wake"}, {"type": "standing", "community": "mill", "add": 1, "why": {"ko": "쉼터 사람들이 깨어날 준비를 시켰다", "en": "Had the sanctuary made ready for its sleepers to wake"}}, {"type": "xp", "add": 150}], "end": true},
-  {"id": "wait", "text": {"ko": "네. 그대로. (고개를 숙인다) 원장님도 늘 그렇게 말씀하셨습니다.", "en": "Yes. As it is. (He bows.) That's what the Abbess always said, too."}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wait"}], "end": true, "pose": "bow"},
+  {"id": "wake", "text": {"ko": "수사가 소매를 걷고 손바닥에 받아 적는다. 물, 담요, 등. 「몇 명분입니까. …전부요. 네. 전부.」 두 걸음 만에 뛰기 시작한다.", "en": "The friar pushes up a sleeve and writes it on his palm. Water, blankets, lamp. \"For how many? …All of them. Yes. All of them.\" Two steps, and he's running."}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wake"}, {"type": "standing", "community": "mill", "add": 1, "why": {"ko": "쉼터 사람들이 깨어날 준비를 시켰다", "en": "Had the sanctuary made ready for its sleepers to wake"}}, {"type": "xp", "add": 150}], "end": true},
+  {"id": "wait", "text": {"ko": "「네. 그대로.」 물으러 올 때보다 빨리 고개를 숙인다. 「원장님도 늘 그렇게 말씀하셨습니다.」", "en": "\"Yes. As it is.\" He bows, quicker than he asked. \"That's what the Abbess always said, too.\""}, "effects": [{"type": "set_flag", "flag": "house_orders_given"}, {"type": "set_flag", "flag": "house_told_wait"}], "end": true, "pose": "bow"},
   {
    "id": "free",
    "text": {
-    "ko": "…저희가요? (주위를 본다. 다른 수사들도 주위를 본다) 정해 본 적이 없어서요. (조금 뒤) 저는 — 저는 물을 데우고 싶습니다.",
-    "en": "…Us? (He looks round. So do the others.) We've never decided anything. (After a moment.) I think — I'd like to heat some water."
+    "ko": "「…저희가요?」 수사가 뒤를 본다. 뒤에 선 수사들도 뒤를 본다. 「정해 본 적이 없어서요.」 빈 물통을 들었다 놓는다. 「저는, 저는 물을 데우고 싶습니다.」",
+    "en": "\"…Us?\" The friar looks behind him. The friars behind him look behind them. \"We've never decided anything.\" He picks up an empty pail and puts it down. \"I — I'd like to heat some water.\""
    },
    "effects": [
     {

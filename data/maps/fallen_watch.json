@@ -215,8 +215,8 @@
    "skill": "arcana",
    "dc": 13,
    "name": {"ko": "벽의 낡은 문자", "en": "Worn Runes"},
-   "success": {"text": {"ko": "옛 초소의 경고문이다: '절벽 위 큰 놈은 열쇠를 목에 건다.'", "en": "An old watch warning: 'The big one on the cliff wears the key.'"}, "unlock": ["raider_key_hint"], "goal": "decipher_text"},
-   "fail": {"text": {"ko": "닳아서 읽을 수 없다.", "en": "Too worn to read."}}
+   "success": {"text": {"ko": "옛 초소의 경고문이다: 「절벽 위 큰 놈은 열쇠를 목에 건다.」", "en": "An old watch warning: \"The big one on the cliff wears the key.\""}, "unlock": ["raider_key_hint"], "goal": "decipher_text"},
+   "fail": {"text": {"ko": "옛 초소의 글씨다. 습기에 뭉개져 「절벽 위」와 「열쇠」만 남았다.", "en": "Old watch script, blurred by damp. Only \"on the cliff\" and \"key\" are left."}}
   },
   {
    "id": "clearing_tracks",
@@ -226,14 +226,14 @@
    "dc": 12,
    "name": {"ko": "발자국", "en": "Tracks"},
    "success": {"text": {"ko": "고블린 넷, 그중 하나는 무겁다. 동쪽 풀숲으로 돌아가면 눈에 덜 띈다.", "en": "Four goblins, one heavy. Circling east through the grass keeps you hidden."}},
-   "fail": {"text": {"ko": "발자국이 엉켜 있다.", "en": "The tracks are a mess."}}
+   "fail": {"text": {"ko": "고블린 발자국이 엉켜 있다. 몇인지 세다가 번번이 놓친다. 동쪽 풀은 밟힌 데가 없다.", "en": "Goblin tracks, all in a tangle. Try to count them and you lose your place. The grass to the east hasn't been trodden at all."}}
   },
   {
    "id": "hamon_note",
    "cell": [3, 26],
    "dc": 0,
    "name": {"ko": "마차 위 쪽지", "en": "Note on the Wagon"},
-   "success": {"text": {"ko": "「잿개울 사당 사제에게 약값 외상 남음 — 하몬」", "en": "\"Still owe the Ashbrook shrine priest for medicine — Hamon\""}, "unlock": ["heard_ashbrook_healer"]}
+   "fail": {"text": {"ko": "마차에 쪽지가 꽂혀 있다. 빗물에 번져 「잿개울」과 「외상」만 읽힌다. 갚지 못한 빚인 모양이다.", "en": "A note is stuck to the wagon. Rain has washed out all but \"Ashbrook\" and \"owe\". A debt nobody got to pay, by the look of it."}}, "success": {"text": {"ko": "「잿개울 사당 사제에게 약값 외상 남음 — 하몬」", "en": "\"Still owe the Ashbrook shrine priest for medicine — Hamon\""}, "unlock": ["heard_ashbrook_healer"]}
   },
   {
    "id": "caravan_wreck",
@@ -264,7 +264,7 @@
     },
     "unlock": ["found_wooden_horse"]
    },
-   "fail": {"text": {"ko": "찢어진 짐 자루들뿐이다.", "en": "Nothing but torn packs."}}
+   "fail": {"text": {"ko": "찢어진 짐 자루들이다. 식량은 부스러기까지 털렸다. 자루 하나에 딱딱한 것이 만져지는데, 장작 토막 같다.", "en": "Torn packs, picked clean to the last crumb. There's something hard at the bottom of one. A stick of firewood, it feels like."}}
   },
   {
    "id": "watch_inscription_stone",
@@ -289,7 +289,7 @@
    "skill": "perception",
    "dc": 11,
    "name": {"ko": "절벽 위 바위", "en": "Boulder Up Top"},
-   "success": {"text": {"ko": "절벽 끝에 바위 하나가 나무 쐐기에 걸려 있다. 남쪽 들로 곧장 굴러 내려갈 자리다.", "en": "A boulder sits on a wooden wedge at the cliff edge, lined straight down the southern field."}}
+   "fail": {"text": {"ko": "절벽 끝에 바위 하나가 얹혀 있다. 올려다보고 있으면 지금도 떨어지는 중 같다.", "en": "A boulder is perched on the cliff edge. Look up at it long enough and it seems to be already falling."}}, "success": {"text": {"ko": "절벽 끝에 바위 하나가 나무 쐐기에 걸려 있다. 남쪽 들로 곧장 굴러 내려갈 자리다.", "en": "A boulder sits on a wooden wedge at the cliff edge, lined straight down the southern field."}}
   }
  ],
  "spawns": [

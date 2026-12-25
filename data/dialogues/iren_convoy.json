@@ -23,21 +23,21 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(경계 앞 마지막 언덕. 줄 중간의 노인이 주저앉는다.) (노인 하스킨) 난 안 가오. 아파도 좋소. 손녀가 바르탄에 있소. 아파도 손녀 얼굴 보다 죽겠소. (이렌이 무릎을 꿇고 그의 손을 잡는다. 그리고 당신을 본다.)",
-        "en": "(The last hill before the border. An old man in the middle of the line sits down.) (Old Haskin) I won't go. I don't care if it hurts. My granddaughter's in Vartan. I'd rather hurt and die looking at his face. (Iren kneels and takes his hand. Then he looks at you.)"
+        "ko": "경계 앞 마지막 언덕. 줄 가운데서 노인 하나가 주저앉는다. 「난 안 가오. 아파도 좋소. 손녀가 바르탄에 있소. 아파도 그 애 얼굴 보다 죽겠소.」 이렌이 무릎을 꿇고 하스킨 노인의 손을 잡는다. 그대로 당신을 올려다본다.",
+        "en": "The last hill before the border. In the middle of the line an old man sits down. \"I won't go. I don't care if it hurts. My granddaughter's in Vartan. I'd rather hurt, and die looking at her face.\" Iren kneels and takes old Haskin's hand. From there he looks up at you."
       },
       "options": [
         {
           "text": {
-            "ko": "그 노인은 보내 줍시다.",
-            "en": "Let the old man go."
+            "ko": "풀어 줘요. 손녀 보고 싶다잖아요.",
+            "en": "Untie him. He wants to see his granddaughter."
           },
           "goto": "let_go"
         },
         {
           "text": {
-            "ko": "끝까지 데려가요. 약속은 약속이에요.",
-            "en": "We take him. A deal's a deal."
+            "ko": "일으켜요. 일흔 명이라고 했으면 일흔 명이에요.",
+            "en": "Get him up. We said seventy, so it's seventy."
           },
           "goto": "complete"
         },
@@ -50,12 +50,12 @@
         }
       ]
     },
-    {"id": "ask", "text": {"ko": "(이렌이 놀란 얼굴을 한다. 누가 그걸 묻는 게 처음인 얼굴.) 저요? …저는 데려가고 싶어요. 그게 자비니까. 그런데 이분 눈이 저를 닮았네요. 죽는 게 무서운 눈. 그러니까 — 모르겠어요. 당신이 정해 주세요.", "en": "(Iren looks surprised — like no one has ever asked him that.) Me? ...I want to take him. That's mercy. But his eyes look like mine. Eyes afraid of dying. So — I don't know. You decide."}, "options": [{"text": {"ko": "보내 줍시다.", "en": "Let him go."}, "goto": "let_go"}, {"text": {"ko": "데려갑시다.", "en": "Take him."}, "goto": "complete"}], "pose": "startle"},
+    {"id": "ask", "text": {"ko": "이렌이 눈을 깜빡인다. 그런 질문은 받아 본 적이 없는 얼굴이다. 「저요? …저는 모셔 가고 싶어요. 그게 자비니까요. 그런데 이분 손이, 차갑고 자꾸 떨려요. 제 손도 이랬거든요. 그래서… 모르겠어요. 당신이 정해 주세요.」", "en": "Iren blinks, like someone who has never been asked. \"Me? ...I'd like to take him. That's the mercy. But his hand's cold, and it keeps shaking. Mine used to. So... I don't know. You decide, please.\""}, "options": [{"text": {"ko": "그 손 놓고 줄을 풀어요. 보내 줘요.", "en": "Let go of his hand and untie the rope. Send him home."}, "goto": "let_go"}, {"text": {"ko": "그럼 하던 대로 해요. 데려가요.", "en": "Then do what you came to do. Take him."}, "goto": "complete"}], "pose": "startle"},
     {
       "id": "let_go",
       "text": {
-        "ko": "(긴 침묵. 숨이 멎었다가 다시 쉰다.) …한 명쯤은. 저녁은 한 명쯤은 기다릴 수 있으니까요. (노인의 줄을 풀어 준다. 노인이 비틀거리며 언덕을 내려간다. 이렌이 그 뒷모습을 끝까지 본다.) 경계 안까지 같이 가요. 원장님께 당신들을 소개해 드릴게요. 낙인을 거둬 주실 거예요.",
-        "en": "(A long silence. His breath stops, then starts.) ...One, perhaps. The evening can wait for one. (He unties his rope. The old man stumbles down the hill. Iren watches him until he's gone.) Come with me into the border. I'll introduce you to the Abbess. She'll lift your marks."
+        "ko": "이렌의 숨이 멎었다가 다시 이어진다. 「…한 분쯤은요. 저녁은 한 분쯤은 기다릴 수 있으니까요.」 노인의 줄을 푼다. 노인이 비틀거리며 언덕을 내려간다. 이렌은 그 등이 안 보일 때까지 서 있다. 「경계 안까지 같이 가요. 원장님께 당신들을 소개해 드릴게요. 낙인을 거둬 주실 거예요.」",
+        "en": "Iren's breath stops, then goes on. \"...One, perhaps. The evening can wait for one.\" He unties the rope. The old man stumbles off down the hill. Iren stands there until his back is out of sight. \"Come with me into the border. I'll introduce you to the Abbess. She'll lift your marks.\""
       },
       "effects": [
         {
@@ -79,8 +79,8 @@
     {
       "id": "complete",
       "text": {
-        "ko": "그래요. 그게 자비예요. (노인의 손을 다시 잡는다) 아프지 않을 거예요. 정말이에요. 저도 그랬으니까. (노인이 운다. 이렌은 손을 놓지 않는다.) …경계 안까지 같이 가요. 원장님께 소개해 드릴게요.",
-        "en": "Yes. That's mercy. (He takes his hand again.) It won't hurt. I promise. It didn't for me. (The old man weeps. Iren doesn't let go.) ...Come with me into the border. I'll introduce you to the Abbess."
+        "ko": "「그래요. 그게 자비예요.」 이렌이 노인을 부축해 일으킨다. 「아프지 않을 거예요. 정말이에요. 저도 넘기 전엔 울었는데, 넘어가니까 안 아팠어요.」 노인이 운다. 이렌은 손을 놓지 않는다. 「…경계 안까지 같이 가요. 원장님께 소개해 드릴게요.」",
+        "en": "\"Yes. That's the mercy.\" Iren helps the old man to his feet. \"It won't hurt. Truly. I cried before I crossed, and once I was across, nothing hurt.\" The old man weeps. Iren doesn't let go of his hand. \"...Come with me into the border. I'll introduce you to the Abbess.\""
       },
       "effects": [
         {

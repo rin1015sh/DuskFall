@@ -38,28 +38,28 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(사이라가 화살을 센다) 놓아준 게 몇이지. 그중에 하나는 돌아와서 쏴. 내가 그런 놈을 봤어. (브루나가 종을 닦으며) 묻어 준 게 몇인지는 안 세요? (사이라) …세.",
-    "en": "(Sayra's counting arrows.) How many have we let go? One of them will come back and shoot. I've seen it. (Bruna, polishing the bell) Do you count the ones we've buried? (Sayra) ...Yes."
+    "ko": "사이라가 화살을 센다. 「놓아준 게 몇이지. 그중 하나는 돌아와서 쏴. 내가 봤어, 그런 놈.」 브루나는 삽날의 흙을 긁어내고 있다. 「묻어 준 게 몇인지는 안 세요?」 사이라의 손이 멎는다. 「…세.」",
+    "en": "Sayra is counting arrows. \"How many have we let go? One of them comes back and shoots. I've seen it.\" Bruna is scraping the dirt off his shovel. \"Do you count the ones we've buried?\" Sayra's hand stops. \"...I count.\""
    },
    "options": [
     {
      "text": {
-      "ko": "사이라 말이 맞아요. 뒤를 더 볼게요.",
+      "ko": "사이라 말이 맞아. 뒤를 더 볼게.",
       "en": "Sayra's right. I'll watch our backs."
      },
      "goto": "with_leaver"
     },
     {
      "text": {
-      "ko": "브루나가 맞아요. 돌아오면 그때 생각해요.",
-      "en": "Bruna's right. If one comes back, we'll deal with it then."
+      "ko": "브루나 말이 맞아. 돌아오면 그때 생각해.",
+      "en": "Bruna's right. If one comes back, we'll think about it then."
      },
      "goto": "with_other"
     },
     {
      "text": {
-      "ko": "[설득] 놓아주는 사람이랑 지켜보는 사람, 둘 다 필요해요.",
-      "en": "[Persuasion] One of us to let them go, and one to watch them leave. We need both."
+      "ko": "놓아주는 사람, 지켜보는 사람. 둘 다 있어야 돼.",
+      "en": "One of us to let them go, one to watch them leave. We need both."
      },
      "check": {
       "ability": "cha",
@@ -81,8 +81,8 @@
   {
    "id": "with_leaver",
    "text": {
-    "ko": "…볼 사람은 나로 해. (화살통을 멘다. 조금 가벼운 손짓이다)",
-    "en": "...I'll do the watching. (She slings the quiver. It looks a little lighter.)"
+    "ko": "「…보는 건 내가 해.」 사이라가 화살통을 멘 채로 앉는다. 「너는 자.」",
+    "en": "\"...I'll do the watching.\" Sayra sits down with the quiver on her back. \"You sleep.\""
    },
    "effects": [
     {
@@ -95,8 +95,8 @@
   {
    "id": "with_other",
    "text": {
-    "ko": "(사이라가 화살 하나를 부러뜨린다. 못 쓰는 화살이었다. 아마도)",
-    "en": "(Sayra snaps an arrow. It was a bad one. Probably.)"
+    "ko": "「그때면 늦—」 사이라가 말을 하다 말고 화살 하나를 부러뜨린다. 못 쓰는 화살이었다. 아마도.",
+    "en": "\"By then it's too —\" Sayra doesn't finish. She snaps an arrow. It was a bad one. Probably."
    },
    "effects": [
     {
@@ -113,8 +113,8 @@
   {
    "id": "ignored",
    "text": {
-    "ko": "(대답하는 사람이 없다. 종 닦는 소리와 화살 세는 소리만 난다)",
-    "en": "(No one answers. There's only the cloth on the bell, and arrows being counted.)"
+    "ko": "대답이 없다. 삽날 긁는 소리와 화살 세는 소리만 난다.",
+    "en": "No one answers. There's only the scrape of the shovel, and arrows being counted."
    },
    "effects": [
     {
@@ -131,8 +131,8 @@
   {
    "id": "calmed",
    "text": {
-    "ko": "(브루나) 그럼 돌아오는 놈은 네가 쏴. 묻는 건 내가 할게. (사이라) …그건 좀 웃기네. (안 웃는다. 하지만 화살을 세다 만다)",
-    "en": "(Bruna) Fine. If one comes back, you shoot him. I'll do the burying. (Sayra) ...That's almost funny. (She doesn't laugh. But she's stopped counting.)"
+    "ko": "「그럼 돌아오는 놈은 그쪽이 쏴요, 묻는 건 내가 할 테니까.」 브루나가 삽을 세운다. 사이라가 그를 본다. 「…그거 좀 웃기네.」 안 웃는다. 하지만 화살을 세다 만다.",
+    "en": "\"Fine, if one comes back you shoot him, and I'll do the burying.\" Bruna stands his shovel up. Sayra looks at him. \"...That's almost funny.\" She doesn't laugh. But she's stopped counting."
    },
    "effects": [
     {
@@ -149,28 +149,28 @@
   {
    "id": "again",
    "text": {
-    "ko": "또 놓아줬지. (낮게) 재망토에서는 이런 걸 세 번 하면 망토를 벗어. 난 한 번 벗어 봤어. 두 번은 쉽더라. …한 번 더 보면 갈게. 이번엔 말하고 가는 거야.",
-    "en": "We let another one go. (Low.) In the Ashcloaks, three times and you hand in the cloak. I've done it once. The second time's easier. ...Once more, and I'm gone. I'm telling you first, this time."
+    "ko": "「또 놓아줬지.」 사이라가 장갑을 벗었다 낀다. 「재망토에선 세 번이면 망토 벗어. 한 번 벗어 봤어, 나. 두 번은 쉽더라. …한 번 더 보면 갈게. 이번엔 말하고 가는 거야.」",
+    "en": "\"We let another one go.\" Sayra takes her glove off and puts it on again. \"In the Ashcloaks, three times and you hand in the cloak. I've done it once. The second time's easier. ...Once more, and I'm gone. I'm telling you first, this time.\""
    },
    "options": [
     {
      "text": {
-      "ko": "당신이 잠 못 자는 걸 몰랐어요. 미안해요.",
-      "en": "I didn't know you weren't sleeping. I'm sorry."
+      "ko": "너 요즘 못 자는 거, 이제 알았어. 미안해.",
+      "en": "I only just noticed you're not sleeping. I'm sorry."
      },
      "goto": "calmed2"
     },
     {
      "text": {
-      "ko": "그래도 놓아줄 거예요.",
+      "ko": "그래도 난 놓아줄 거야.",
       "en": "I'm still going to let them go."
      },
      "goto": "warned"
     },
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(활시위만 본다)",
+      "en": "(Look at her bowstring)"
      },
      "goto": "warned"
     }
@@ -179,8 +179,8 @@
   {
    "id": "calmed2",
    "text": {
-    "ko": "…원래 안 자. (시위를 푼다) 오늘은 자 볼게.",
-    "en": "...I never do. (She unstrings the bow.) I'll try, tonight."
+    "ko": "「…원래 안 자.」 그러더니 시위를 푼다. 「오늘은 뭐. 자 볼게.」",
+    "en": "\"...I never do.\" Then she unstrings the bow. \"Tonight, well. I'll try.\""
    },
    "effects": [
     {
@@ -197,8 +197,8 @@
   {
    "id": "warned",
    "text": {
-    "ko": "(고개만 끄덕인다. 시위를 풀지 않은 채 돌아눕는다)",
-    "en": "(She just nods, and turns over with the bow still strung.)"
+    "ko": "「알았어.」 그게 다다. 사이라는 시위를 풀지 않은 채 돌아눕는다.",
+    "en": "\"Right.\" That's all. Sayra turns over with the bow still strung."
    },
    "effects": [
     {
@@ -215,14 +215,14 @@
   {
    "id": "last",
    "text": {
-    "ko": "(활과 화살통. 짐은 그게 전부다. 브루나가 먼저 와서 앞에 서 있다) 비켜, 사제. 말하고 간다고 했잖아.",
-    "en": "(A bow and a quiver. That's all she owns. Bruna's got there first and is standing in the way.) Move, priest. I said I'd tell you first."
+    "ko": "활과 화살통. 짐은 그게 전부다. 「비켜, 사제. 말하고 간다고 했잖아.」 브루나는 삽을 짚은 채 길 앞에서 꿈쩍하지 않는다.",
+    "en": "A bow and a quiver. That's all she has. \"Move, priest. I said I'd tell you first.\" Bruna stands in the way, leaning on his shovel, and doesn't budge."
    },
    "options": [
     {
      "text": {
-      "ko": "[설득] 돌아오는 놈을 본 게 당신이면, 안 돌아온 놈들도 봐 줘요.",
-      "en": "[Persuasion] You saw the one who came back. Stay, and see the ones who don't."
+      "ko": "돌아온 놈 때문에 이러는 거 알아. 안 돌아온 놈들도 보고 가.",
+      "en": "I know this is about the one who came back. See the ones who didn't, before you go."
      },
      "requires": [
       "sour:sayra"
@@ -237,8 +237,8 @@
     },
     {
      "text": {
-      "ko": "[설득] 돌아오는 놈을 본 게 당신이면, 안 돌아온 놈들도 봐 줘요.",
-      "en": "[Persuasion] You saw the one who came back. Stay, and see the ones who don't."
+      "ko": "돌아온 놈은 네가 봤잖아. 안 돌아온 놈들도 봐 줘.",
+      "en": "You saw the one who came back. See the ones who don't, too."
      },
      "requires": [
       "!sour:sayra"
@@ -253,8 +253,8 @@
     },
     {
      "text": {
-      "ko": "말해 줘서 고마워요.",
-      "en": "Thank you for telling me."
+      "ko": "말해 줘서 고마워. 가.",
+      "en": "Thanks for telling me. Go."
      },
      "goto": "goes"
     }
@@ -263,8 +263,8 @@
   {
    "id": "stays",
    "text": {
-    "ko": "…몇이나 되는데. (브루나) 세어 봐. (사이라가 앉는다. 손가락으로 센다. 한 손이 모자란다)",
-    "en": "...How many is that? (Bruna) Count. (Sayra sits down and counts on her fingers. She runs out of hand.)"
+    "ko": "「…몇이나 되는데.」 사이라의 발이 멈춘다. 브루나가 삽을 눕힌다. 「세어 봐요.」 사이라가 앉아 손가락을 꼽는다. 한 손이 모자란다.",
+    "en": "\"...How many is that?\" Sayra's feet have stopped. Bruna lays the shovel down. \"Count them.\" Sayra sits and counts on her fingers. She runs out of hand."
    },
    "effects": [
     {
@@ -277,8 +277,8 @@
   {
    "id": "goes",
    "text": {
-    "ko": "망토는 안 벗어도 돼서 좋네. (어둠 속으로 두 걸음. 소리가 없다. 원래 없는 사람처럼)",
-    "en": "At least there's no cloak to hand in. (Two steps into the dark, and no sound at all. As if she'd never been there.)"
+    "ko": "「벗을 망토도 없고. 편하네.」 사이라가 어둠 속으로 두 걸음 걷는다. 두 걸음째부터 소리가 없다.",
+    "en": "\"No cloak to hand in. That's easy, then.\" Sayra takes two steps into the dark. After the second there's no sound."
    },
    "effects": [
     {

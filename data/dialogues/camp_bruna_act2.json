@@ -18,17 +18,17 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(브루나가 종을 손에 쥐고 있다. 닦지 않는다.)", "en": "(Bruna holds the bell. He isn't polishing it.)"}, "options": [{"text": {"ko": "[이름의 책] 읽어 줄 이름이 있어요.", "en": "[Book of Names] There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "(여신을 보낸 밤) 브루나.", "en": "(The night the goddess rested) Bruna."}, "requires": ["bruna_goddess_released"], "goto": "released"}, {"text": {"ko": "(빛을 받은 밤) 브루나.", "en": "(The night he took the light) Bruna."}, "requires": ["bruna_mantle_taken"], "goto": "mantle"}, {"text": {"ko": "세레이 원장, 어땠어요?", "en": "What did you make of Abbess Serei?"}, "requires": ["serei_met_bruna"], "goto": "serei"}, {"text": {"ko": "헤다한테 편지는 썼어요?", "en": "Did you write to Heda?"}, "goto": "daily"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
+    {"id": "greet", "text": {"ko": "브루나가 종을 그냥 쥐고 있다. 헝겊은 접힌 채다. 「앉아요. 신발 말리는 중이에요.」 신발은 말라 있다.", "en": "Bruna is just holding the bell. The rag's still folded. \"Sit down. I'm drying my boots.\" His boots are dry."}, "options": [{"text": {"ko": "(이름의 책을 내민다) 읽어 줄 이름이 있어요.", "en": "(Hold out the Book of Names) There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "그 종소리, 아직 귀에 있어요.", "en": "I can still hear that bell."}, "requires": ["bruna_goddess_released"], "goto": "released"}, {"text": {"ko": "브루나, 손이 빛나요.", "en": "Bruna, your hand's glowing."}, "requires": ["bruna_mantle_taken"], "goto": "mantle"}, {"text": {"ko": "세레이 원장, 어땠어요?", "en": "What did you make of Abbess Serei?"}, "requires": ["serei_met_bruna"], "goto": "serei"}, {"text": {"ko": "헤다한테 편지는 썼어요?", "en": "Did you write to Heda?"}, "goto": "daily"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
     {
       "id": "released",
       "text": {
-        "ko": "칠 일이 생겼네요. 한 번. (웃다가 운다) 내가 내 신 장례를 치렀어요. 사제 이십 년에 이런 장례는 처음이야. 노래가 끝까지 안 틀렸어요.",
-        "en": "There was finally a reason to ring it. Once. (Laughs, then cries.) I held my own god's funeral. Twenty years a priest and never a funeral like that. I didn't miss a single note."
+        "ko": "「칠 일이 생기긴 하더라고요. 딱 한 번.」 웃는다. 「내가 내 신 장례를 치렀어요. 사제 이십 년에 이런 장례는 또 처음이네. 노래도 끝까지 안 틀리고, 나 진짜 잘했—」 뒷말이 안 나온다.",
+        "en": "\"Turns out there was a reason to ring it. Just the once.\" He laughs. \"I held my own god's funeral. Twenty years a priest, and that's a new one. Didn't miss a note either, I was really pretty g—\" The rest won't come."
       },
       "options": [
         {
           "text": {
-            "ko": "이제 무엇을 섬겨요?",
+            "ko": "이제는 뭘 섬겨요?",
             "en": "What will you serve now?"
           },
           "goto": "released2"
@@ -38,14 +38,14 @@
     {
       "id": "released2",
       "text": {
-        "ko": "섬기긴 뭘 섬겨요. 사람 묻고, 사람 고치고, 술 팔 거예요. 원래 하던 거. 신이 있을 때도 그게 다였어요.",
-        "en": "Serve what? I'll bury people, heal people, and sell beer. Same as always. Even when there was a god, that's all it was."
+        "ko": "「섬기긴 뭘 섬겨요. 사람 묻고, 사람 고치고, 술 팔 거예요. 원래 하던 거. 신이 계실 때도 삽은 내가 들었어요.」",
+        "en": "\"Serve what? I'll bury people, patch people up, and sell beer. Same as ever. Even when there was a god, I was the one holding the shovel.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "첫 손님은 나예요.",
+            "en": "I'm your first customer."
           },
           "goto": "greet"
         }
@@ -54,13 +54,13 @@
     {
       "id": "mantle",
       "text": {
-        "ko": "몸이 뜨거워요. 이게 신이 되는 느낌이면 별로네요. (손을 본다) 아무도 나한테 기도 안 했으면 좋겠어요. 들리거든요. 다.",
-        "en": "My body's burning. If this is what becoming a god feels like, it's not great. (He looks at his hand.) I hope no one prays to me. I can hear them. All of them."
+        "ko": "「뜨겁죠. 이게 신 되는 느낌이면 별로예요, 새 신발보다 별로야.」 손을 뒤집어 본다. 「다들 나한테 기도 안 했으면 좋겠어요. 들리거든요. 다. 지금도 누가 신발 한 짝을 찾아 달래.」",
+        "en": "\"It burns, yes. If this is what becoming a god feels like, it's worse than new boots.\" He turns the hand over. \"I wish people wouldn't pray to me. I can hear them. All of them. Right now someone wants help finding a shoe.\""
       },
       "options": [
         {
           "text": {
-            "ko": "원치 않으면 내려놓을 수 있어요?",
+            "ko": "싫으면 내려놓을 수 있어요?",
             "en": "Can you put it down, if you don't want it?"
           },
           "goto": "mantle2"
@@ -70,14 +70,14 @@
     {
       "id": "mantle2",
       "text": {
-        "ko": "모르겠어요. 올루네도 원해서 된 게 아니었을걸요. 다들 그냥… 누가 해야 하니까.",
-        "en": "I don't know. Olune probably didn't want it either. Everyone just... someone has to."
+        "ko": "「모르겠어요. 올루네도 좋아서 맡은 건 아니었을걸요. 관 앞쪽은 꼭 남더라고. 다들 눈치만 보다가, 그냥, 누가 드는 거죠.」",
+        "en": "\"I don't know. I doubt Olune took it on because she wanted to. The front end of the coffin's always left over. Everyone looks at everyone, and then, well, someone picks it up.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "뒤쪽은 내가 들게요.",
+            "en": "I'll take the back end."
           },
           "goto": "greet"
         }
@@ -86,14 +86,14 @@
     {
       "id": "serei",
       "text": {
-        "ko": "그 사람이 나예요. 내가 그 목소리를 계속 불렀으면 된 나. (종을 쥔다) 무서운 건 그 사람이 나빠 보이지 않았다는 거예요.",
-        "en": "She's me. The me I'd have become if I'd kept calling that voice. (He grips the bell.) The scary part is she didn't seem bad."
+        "ko": "「그 사람이 나예요. 그 목소리를 계속 불렀으면 딱 그렇게 됐을 나.」 종을 쥔다. 「근데 손이 따뜻하더라고요. 이런 젠— …나빠 보였으면 얼마나 좋아요.」",
+        "en": "\"She's me. Exactly the me I'd be if I'd kept calling that voice.\" He grips the bell. \"And her hand was warm. God d— ...I'd have liked it so much better if she'd seemed bad.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "당신은 멈췄잖아요.",
+            "en": "You stopped."
           },
           "goto": "greet"
         }
@@ -102,14 +102,14 @@
     {
       "id": "daily",
       "text": {
-        "ko": "썼어요. '양조장 터 알아봐 놔.' 답장 올 리 없는데. 경계 안이잖아. 그냥 써 봤어요.",
-        "en": "I did. 'Scout a spot for the brewery.' She'll never answer. We're inside the border. I just wanted to write it."
+        "ko": "「썼어요. '양조장 터 알아봐 놔, 물 좋은 데로.' 답장 올 리는 없죠, 우린 경계 안이잖아. 부칠 데도 없는데 봉투까지 붙였네.」",
+        "en": "\"I did. 'Find us a spot for the brewery, somewhere with good water.' She won't answer, we're inside the border. Nowhere to post it, and I went and sealed the envelope.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "나가서 직접 줘요.",
+            "en": "Hand it to her yourself."
           },
           "goto": "greet"
         }
@@ -118,11 +118,11 @@
     {
       "id": "leave",
       "text": {
-        "ko": "잘 자요. 이번엔 진짜로.",
-        "en": "Good night. For real, this time."
+        "ko": "「잘 자요. 신발은 벗고요.」",
+        "en": "\"Good night. Take your boots off.\""
       },
       "end": true
     },
-  {"id": "names", "text": {"ko": "(브루나가 묻지 않는다. 책을 받아 펴고, 종을 한 번 울린다. 하나씩 읽는다. 좋은 사람이었는지는 말하지 않는다. 이름과, 무엇을 하던 사람인지만. 다 읽으면 줄을 긋는다.) …됐어요. 이제 이건 당신만 아는 이름이 아니에요. 그게 장례예요. 별거 아니죠. 별거 아닌 걸 안 하면 별일이 돼요.", "en": "(Bruna doesn't ask. He takes the book, opens it, rings the bell once, and reads them out one at a time. He doesn't say whether they were good people. Only the name, and what they did. When he's done he draws the lines through.) …There. Now you're not the only one who knows them. That's all a funeral is. It isn't much. It's when you skip it that it turns into something."}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
+  {"id": "names", "text": {"ko": "브루나가 책을 받아 불빛 쪽으로 기울인다. 종을 한 번 울리고, 이름과 무엇을 하던 사람인지만 읽는다. 「…고생했다. 누워. 너는, 아이고, 너는 왜 벌써 여기 있냐.」 다 읽은 이름에 줄을 긋는다. 「됐어요. 이제 당신 혼자 아는 이름 아니에요.」", "en": "Bruna takes the book and tilts it to the fire. He rings the bell once and reads only the names, and what they did. \"...You worked hard. Lie down now. And you, oh, what are you doing in here already?\" He draws a line through each one. \"There. You're not the only one who knows them now.\""}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "(그은 줄을 본다)", "en": "(Look at the lines he's drawn)"}, "goto": "greet"}]}
   ]
 }

@@ -10,18 +10,18 @@
  "start": "greet",
  "source": "original",
  "nodes": [
-  {"id": "greet", "text": {"ko": "(빈 자루 셋을 깔고 앉아 있다가 일어선다) 거기도 살아 있었네! 빵 그냥 줬던 거, 기억해요? 그 빵이 마지막 밀이었어요. 말 안 했죠. 말하면 안 먹을 얼굴이라.", "en": "(Gets up off three empty sacks.) You're alive too! That bread I wouldn't take money for, remember? That was the last of the flour. I didn't say. You had the face of someone who wouldn't have eaten it."}, "options": [{"text": {"ko": "방앗간 사람들은 어때요?", "en": "How's everyone at the mill?"}, "goto": "mill"}, {"text": {"ko": "여긴 왜 왔어요?", "en": "What brings you here?"}, "goto": "why"}, {"text": {"ko": "(가진 보급품을 나눈다)", "en": "(Share your supplies)"}, "goto": "fed", "requires": ["item:supply_pack", "!halda_fed"], "effects": [{"type": "take_item", "item": "supply_pack"}]}, {"text": {"ko": "광장이 위험해질지도 몰라요.", "en": "The square may get dangerous."}, "goto": "square", "requires": ["!halda_square"]}, {"text": {"ko": "또 봐요.", "en": "See you."}, "goto": "bye"}]},
+  {"id": "greet", "text": {"ko": "빈 자루 셋을 깔고 앉아 있던 할다가 벌떡 일어선다. 「거기도 살아 있었네! 빵 그냥 줬던 거, 기억해요? 그 빵이 마지막 밀이었어요. 말 안 했죠. 말하면 안 먹을 얼굴이라.」", "en": "Halda jumps up off three empty sacks. \"You're alive too! That bread I wouldn't take money for, remember? That was the last of the flour. I didn't say. You had the face of someone who wouldn't have eaten it.\""}, "options": [{"text": {"ko": "방앗간 사람들은 어때요?", "en": "How's everyone at the mill?"}, "goto": "mill"}, {"text": {"ko": "여긴 왜 왔어요?", "en": "What brings you here?"}, "goto": "why"}, {"text": {"ko": "(가진 보급품을 나눈다)", "en": "(Share your supplies)"}, "goto": "fed", "requires": ["item:supply_pack", "!halda_fed"], "effects": [{"type": "take_item", "item": "supply_pack"}]}, {"text": {"ko": "광장이 위험해질지도 몰라요. 사람들을 뒤로 물려 두세요.", "en": "The square may get dangerous. Keep your people back."}, "goto": "square", "requires": ["!halda_square"]}, {"text": {"ko": "또 봐요.", "en": "See you."}, "goto": "bye"}]},
   {
    "id": "mill",
    "text": {
-    "ko": "일흔 그대로. 하나도 안 줄었어요. 이다는 아직 그 노래를 불러요. 요즘은 둘째 절도 불러요. 둘째 절이 있는 노래였더라고.",
-    "en": "Still seventy. Not one fewer. Ida's still singing that song. She sings the second verse now. Turns out it had one."
+    "ko": "「일흔 그대로. 하나도 안 줄었어요. 이다는 아직 그 노래를 불러요. 요즘은 둘째 절도 불러요. 둘째 절이 있는 노래였더라고.」",
+    "en": "\"Still seventy. Not one fewer. Ida's still singing that song. She sings the second verse now. Turns out it had one.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "그 둘째 절, 나중에 들으러 갈게요.",
+      "en": "I'll come and hear that second verse some day."
      },
      "goto": "greet"
     }
@@ -30,25 +30,25 @@
   {
    "id": "why",
    "text": {
-    "ko": "곡식 얻으러요. 안 늙고 안 아픈데 배는 고프대요, 애들이. 배고픈 건 좋은 거라고 오세가 그러데요. 하루가 돌아오는 중이라고. 그래서 왔죠. 하루 치가 얼만지 물어보러.",
-    "en": "For grain. Nobody ages, nobody ails, and now the little ones say they're hungry. Ose says that's good. Says it means the days are coming back. So here I am, asking the price of one."
+    "ko": "「곡식 얻으러요. 안 늙고 안 아픈데 배는 고프대요, 애들이. 배고픈 건 좋은 거라고 오세가 그러데요. 하루가 돌아오는 중이라고. 그래서 왔죠. 하루 치가 얼만지 물어보러.」",
+    "en": "\"For grain. Nobody ages, nobody ails, and now the little ones say they're hungry. Ose says that's good. Says it means the days are coming back. So here I am, asking the price of one.\""
    },
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "하루 치라. 꼭 받아 가요.",
+      "en": "The price of a day. I hope you get it."
      },
      "goto": "greet"
     }
    ]
   },
-  {"id": "fed", "text": {"ko": "(자루에 넣지 않고 두 손으로 든다) …이건 외상 아니에요. 저울 없이 받은 건 갚는 법이 달라요. 광장 사람들한테 당신 얘기를 할게요. 나쁜 얘기 빼고.", "en": "(She doesn't put it in the sack. She holds it in both hands.) …This isn't credit. What you take without scales, you pay back differently. I'll tell the folk in the square about you. Leaving out the bad parts."}, "effects": [{"type": "set_flag", "flag": "halda_fed"}, {"type": "xp", "add": 100}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
+  {"id": "fed", "text": {"ko": "자루에 넣지 않고 두 손으로 받아 든다. 「…이건 외상 아니에요. 저울 없이 받은 건 갚는 법이 달라요. 광장 사람들한테 당신 얘기를 할게요. 나쁜 얘기 빼고.」", "en": "She doesn't put it in the sack. She holds it in both hands. \"…This isn't credit. What you take without scales, you pay back differently. I'll tell the folk in the square about you. Leaving out the bad parts.\""}, "effects": [{"type": "set_flag", "flag": "halda_fed"}, {"type": "xp", "add": 100}], "options": [{"text": {"ko": "나쁜 얘기도 조금은 해도 돼요.", "en": "You can leave a few of the bad ones in."}, "goto": "greet"}]},
   {
    "id": "square",
    "text": {
-    "ko": "알아요. 헌납의 밤도 광장이었어요. 그때는 다들 줄을 섰죠. 이번엔 줄 말고 뒷문 쪽에 서 있으라고 할게요. 서로 손 잡고요. 뛰면 넘어지니까.",
-    "en": "I know. The tithe was in a square too. We all stood in line. This time I'll have them stand by the back way instead. Holding hands. People fall when they run."
+    "ko": "「알아요. 헌납의 밤도 광장이었어요. 그때는 다들 줄을 섰죠. 이번엔 줄 말고 뒷문 쪽에 서 있으라고 할게요. 서로 손 잡고요. 뛰면 넘어지니까.」",
+    "en": "\"I know. The tithe was in a square too. We all stood in line. This time I'll have them stand by the back way instead. Holding hands. People fall when they run.\""
    },
    "effects": [
     {
@@ -59,8 +59,8 @@
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "…"
+      "ko": "네. 손 놓지 말라고 해 주세요.",
+      "en": "Good. Tell them not to let go."
      },
      "goto": "greet"
     }
@@ -69,8 +69,8 @@
   {
    "id": "bye",
    "text": {
-    "ko": "살아서 봐요. 그게 제일 싼 거예요.",
-    "en": "See you alive. It's the cheapest thing there is."
+    "ko": "「살아서 봐요. 그게 제일 싼 거예요.」",
+    "en": "\"See you alive. It's the cheapest thing there is.\""
    },
    "end": true
   }

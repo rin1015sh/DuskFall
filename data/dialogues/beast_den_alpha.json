@@ -7,22 +7,22 @@
   "on_spot": {"map": "ember_road", "faction": "den_wolves", "requires": ["animals|prof:animal_handling|class:druid|class:ranger"]},
   "start": "greet",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(커다란 늑대가 굳은 새끼 앞에 엎드려 있다. 고개만 든다. 털이 듬성듬성하다. 오래 핥은 자리다.)", "en": "(A huge wolf lies in front of the stiffened pup. Only her head comes up. The pup's fur is worn thin where she has been licking it.)"}, "options": [
-      {"text": {"ko": "골짜기의 늑대가 말했어. 여기 안 깬 아이가 있다고.", "en": "The wolves in the vale told me. There's one here that didn't wake."}, "requires": ["den_pup_known"], "goto": "told"},
+    {"id": "greet", "text": {"ko": "커다란 늑대가 굳은 새끼 앞에 엎드려 있다. 고개만 든다. 새끼의 털은 한쪽만 닳았다. 혀가 닿는 쪽이다.", "en": "A huge wolf lies in front of a stiffened pup. Only her head comes up. The pup's fur is worn thin on one side. The side her tongue can reach."}, "options": [
+      {"text": {"ko": "골짜기의 늑대가 말했어. 여기 안 깬 아이가 있다고.", "en": "The wolf in the vale told me. There's one here that didn't wake."}, "requires": ["den_pup_known"], "goto": "told"},
       {"text": {"ko": "그 아이, 언제부터 이랬어?", "en": "How long has the pup been like this?"}, "requires": ["animals"], "goto": "pup"},
-      {"text": {"ko": "[동물 조련] (천천히 뒤로 물러나 앉는다)", "en": "[Animal Handling] (Back away slowly, and sit)"}, "check": {"ability": "wis", "skill": "animal_handling", "dc": 14}, "success": "let", "fail": "bite"},
-      {"text": {"ko": "[의학] (새끼의 가슴에 손을 대 보게 해 달라고 한다)", "en": "[Medicine] (Ask to lay a hand on the pup's chest)"}, "check": {"ability": "wis", "skill": "medicine", "dc": 13}, "success": "heart", "fail": "bite"},
-      {"text": {"ko": "(무기를 든다)", "en": "(Raise your weapon)"}, "goto": "bite"}
+      {"text": {"ko": "(천천히 뒤로 물러나 앉는다)", "en": "(Back away slowly, and sit)"}, "check": {"ability": "wis", "skill": "animal_handling", "dc": 14}, "success": "let", "fail": "bite"},
+      {"text": {"ko": "(새끼의 가슴에 손을 대 보게 해 달라고 한다)", "en": "(Ask to lay a hand on the pup's chest)"}, "check": {"ability": "wis", "skill": "medicine", "dc": 13}, "success": "heart", "fail": "bite"},
+      {"text": {"ko": "(무기를 들고 새끼 쪽으로 다가선다)", "en": "(Raise your weapon and step toward the pup)"}, "goto": "bite"}
     ]},
-    {"id": "told", "text": {"ko": "「찢긴 귀. 살았군. 셋도?」 (당신이 고개를 끄덕인다. 큰 늑대가 길게 숨을 내쉰다.) 「가라. 굴은 지나가도 된다. 이 아이만 밟지 마라.」", "en": "'Torn-Ear. Alive, then. And the three?' (You nod. The big wolf lets out a long breath.) 'Go. You may cross the den. Only don't step on this one.'"}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "xp", "add": 75}, {"type": "pacify"}], "end": true},
-    {"id": "pup", "text": {"ko": "「눈이 오기 전. 저녁이 굴 입구까지 왔다가 갔다. 이 아이만 꼬리가 밖에 있었다. 숨을 쉰다. 느리게. 내가 백 번 쉴 때 한 번.」", "en": "'Before the snow. The evening came to the mouth of the den and went away. Only this one's tail was outside. It breathes. Slowly. Once for every hundred of mine.'"}, "options": [
-      {"text": {"ko": "해가 지면 깨어날지도 몰라. 우리가 그걸 하러 가는 길이야.", "en": "It might wake when the sun sets. That's what we're going to do."}, "goto": "wait"},
-      {"text": {"ko": "(무기를 든다)", "en": "(Raise your weapon)"}, "goto": "bite"}
+    {"id": "told", "text": {"ko": "「찢긴 귀 냄새가 난다. 너한테서. 살았군. 셋도?」 당신이 고개를 끄덕인다. 큰 늑대가 길게 숨을 내쉰다. 「가라. 굴은 지나가도 된다. 이 아이만 밟지 마라.」", "en": "\"You smell of Torn-Ear. Alive, then. And the three?\" You nod. The big wolf lets out a long breath. \"Go. You may cross the den. Only don't step on this one.\""}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "xp", "add": 75}, {"type": "pacify"}], "end": true},
+    {"id": "pup", "text": {"ko": "「눈이 오기 전. 저녁이 굴 입구까지 왔다가 갔다. 이 아이만 꼬리가 밖에 있었다.」 코끝을 새끼의 배에 댄다. 「따뜻하다. 숨을 쉰다. 내가 백 번 쉴 때 한 번.」", "en": "\"Before the snow. The evening came to the mouth of the den and went away. Only this one's tail was outside.\" She puts her nose to the pup's belly. \"Warm. It breathes. Once for every hundred of mine.\""}, "options": [
+      {"text": {"ko": "해가 지면 깨어날지도 몰라. 우리가 그걸 하러 가는 길이야.", "en": "It might wake when the sun sets. That's what we're on our way to do."}, "goto": "wait"},
+      {"text": {"ko": "(이야기를 끊고 무기를 든다)", "en": "(Cut the talk short and raise your weapon)"}, "goto": "bite"}
     ]},
-    {"id": "heart", "text": {"ko": "(손바닥에 아무것도 닿지 않는다. 한참 뒤, 톡. 살아 있다. 어미가 당신 얼굴을 보고 안다.)", "en": "(Nothing under your palm. Then, after a long time, a tap. It's alive. The mother sees your face, and knows.)"}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "set_flag", "flag": "den_pup_promise"}, {"type": "pacify"}], "end": true},
-    {"id": "wait", "text": {"ko": "「해가 지면.」 (늑대가 그 말을 오래 씹는다.) 「그러면 기다린다. 기다리는 건 잘한다.」", "en": "'When the sun sets.' (The wolf chews on that a long time.) 'Then I wait. I'm good at waiting.'"}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "set_flag", "flag": "den_pup_promise"}, {"type": "pacify"}], "end": true},
-    {"id": "let", "text": {"ko": "(늑대가 다시 새끼에게 고개를 묻는다. 다른 늑대들이 벽 쪽으로 비켜선다. 지나가도 좋다는 뜻이다.)", "en": "(The wolf lowers her head to the pup again. The others move to the wall. You may pass.)"}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "pacify"}], "end": true},
-    {"id": "bite", "text": {"ko": "(소리 없이 일어난다. 짖지 않는 것이 더 무섭다.)", "en": "(She rises without a sound. It's worse that she doesn't snarl.)"}, "effects": [{"type": "hostile"}], "end": true}
+    {"id": "heart", "text": {"ko": "손바닥에 아무것도 오지 않는다. 손을 떼려는데, 톡. 어미가 당신 얼굴을 살핀다. 그러고는 앞발을 끌어당겨 지나갈 자리를 낸다.", "en": "Nothing under your palm. You are about to take your hand away when, tap. The mother searches your face. Then she draws in her forepaws and leaves you room to pass."}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "set_flag", "flag": "den_pup_promise"}, {"type": "pacify"}], "end": true},
+    {"id": "wait", "text": {"ko": "「해가 지면.」 늑대가 그 말을 뼈처럼 씹는다. 「기다린다. 기다리는 건 잘한다. 지나가라.」", "en": "\"When the sun sets.\" The wolf chews on that like a bone. \"I'll wait. I'm good at waiting. Go through.\""}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "set_flag", "flag": "den_pup_promise"}, {"type": "pacify"}], "end": true},
+    {"id": "let", "text": {"ko": "늑대가 냄새를 한 번 맡고, 다시 새끼에게 고개를 묻는다. 다른 늑대들이 벽 쪽으로 비켜선다. 굴 가운데로 길이 난다.", "en": "The wolf takes one sniff, and lowers her head to the pup again. The others move aside to the walls. A way opens down the middle of the den."}, "effects": [{"type": "set_flag", "flag": "den_wolves_spared"}, {"type": "pacify"}], "end": true},
+    {"id": "bite", "text": {"ko": "어미가 새끼를 타 넘어 앞에 선다. 짖지도 으르렁대지도 않는다. 어두운 벽 쪽에서 눈이 하나씩 켜진다.", "en": "The mother steps over the pup and stands in front of it. No bark, no growl. Along the dark walls, eyes light up one by one."}, "effects": [{"type": "hostile"}], "end": true}
   ],
   "source": "original"
 }

@@ -13,13 +13,13 @@
     {
       "id": "greet",
       "text": {
-        "ko": "이상하네, 하루 종일 일해도 안 배고파요. …1년이라던 영주 말, 들었죠? 1년 안에 경계가 우리 마을 다 먹고 우릴 따라 들어올 거래요. 그럼 여기서 살아야죠. 방앗간 바퀴는 안 돌지만 지붕은 있어요.",
-        "en": "Strange — I work all day and never get hungry. ...You heard what the lord said, one year? Within a year the border'll eat our whole village and follow us in. So we live here. The wheel doesn't turn, but there's a roof."
+        "ko": "「이상하네, 하루 종일 장작을 패도 배가 안 고파요. …1년이라던 영주 말, 들었죠? 1년 안에 경계가 우리 마을을 다 먹고 우릴 따라 들어올 거래요. 그럼 여기서 살아야죠. 방앗간 바퀴는 안 돌지만 지붕은 있어요.」",
+        "en": "\"Strange, I chop wood all day and never get hungry. ...You heard what the lord said, one year? Within a year the border'll eat our whole village and follow us in. So we live here. The wheel doesn't turn, but there's a roof.\""
       },
       "options": [
         {
           "text": {
-            "ko": "물건 좀 보자.",
+            "ko": "물건 좀 볼게요.",
             "en": "Let's see what you have."
           },
           "goto": "shop",
@@ -32,15 +32,15 @@
         },
         {
           "text": {
-            "ko": "다들 괜찮아?",
-            "en": "Is everyone all right?"
+            "ko": "다들 지낼 만해요?",
+            "en": "Is everyone getting by?"
           },
           "goto": "well"
         },
         {
           "text": {
-            "ko": "또 올게.",
-            "en": "We'll be back."
+            "ko": "또 들를게요.",
+            "en": "We'll stop by again."
           },
           "goto": "bye"
         }
@@ -49,14 +49,14 @@
     {
       "id": "well",
       "text": {
-        "ko": "괜찮아요. 너무 괜찮아서 무서워요. 아무도 안 아프고, 아무도 안 늙어요. 이다 아주머니는 매일 같은 노래를 불러요. 매일 처음인 것처럼.",
-        "en": "We're fine. So fine it scares me. Nobody gets sick, nobody gets older. Ida sings the same song every day. Every day like it's the first time."
+        "ko": "「괜찮아요. 너무 괜찮아요. 기침하던 애도 뚝 그치고, 손톱은 깎을 일이 없고. 그런데 이다 아주머니가 매일 같은 노래를 불러요. 부를 때마다 새로 배운 노래래요.」",
+        "en": "\"We're fine. Too fine. The boy with the cough just stopped, and nobody's needed to cut their nails. But Ida sings the same song every day. And every day she says it's one she's just learned.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…알겠어.",
-            "en": "...I see."
+            "ko": "…할다 씨는요? 어제 뭐 했는지 기억나요?",
+            "en": "...And you, Halda? Do you remember what you did yesterday?"
           },
           "goto": "greet"
         }
@@ -65,16 +65,16 @@
     {
       "id": "shop",
       "text": {
-        "ko": "많진 않아요. 그래도 골라 봐요.",
-        "en": "It isn't much. Take a look anyway."
+        "ko": "「많진 않아요. 만져 보고 골라요. 값은, 뭐, 옛날 마을 값으로.」",
+        "en": "\"It isn't much. Pick it up, have a feel. As for prices, well, same as back in the village.\""
       },
       "end": true
     },
     {
       "id": "bye",
       "text": {
-        "ko": "바퀴가 돌면 알려 드릴게요. 안 돌겠지만.",
-        "en": "I'll tell you if the wheel turns. It won't."
+        "ko": "「바퀴가 돌면 알려 드릴게요. 안 돌겠지만.」",
+        "en": "\"I'll tell you if the wheel turns. It won't.\""
       },
       "end": true
     }

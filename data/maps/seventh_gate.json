@@ -196,8 +196,8 @@
        },
        "fail": {
         "text": {
-         "ko": "「관문은 해가 지는 순간 닫는다. 안에 누가 있든 다시 열지 않는다. — 왕명. 전달: 왕실 기사 마로크 엘스.」 아래에 다른 손으로 작게 적혀 있다. 「아버지, 저는 위에 있겠습니다. 문은 누가 닫든, 위는 제가 봅니다. — 카스」",
-         "en": "\"The gate closes the moment the sun goes down. Whoever is within, it does not open again. By the King's command. Delivered by royal knight Marok Els.\" Below, small, in another hand: \"Father, I'll be up top. Whoever shuts the gate, I'll keep watch above. — Kas\""
+         "ko": "「관문은 해가 지는 순간 닫는다.」 왕의 인장이 있다. 그 뒤는 접힌 자리에서 닳았다. 밑에 다른 사람 글씨가 있는데 너무 작다.",
+         "en": "\"The gate closes the moment the sun goes down.\" It bears the King's seal. The rest is worn away along the fold. Someone else has written underneath, too small to read."
         }
        }
       }
@@ -332,7 +332,7 @@
          "en": "An unfinished letter. \"Father. I volunteered. Not because the King commanded it. I felt one of us should be holding up the sun instead of shutting the gate. Tomorrow I'll have supper at ho—\" It stops there."
         }
        },
-       "fail": {"text": {"ko": "쓰다 만 편지. 잉크가 15년 동안 마르지 않았다.", "en": "An unfinished letter. The ink hasn't dried in fifteen years."}}
+       "fail": {"text": {"ko": "쓰다 만 편지다. 15년이 지났는데 잉크가 젖어 있다. 번질까 봐 손대지 못하고 첫마디만 읽었다. 「아버지께.」", "en": "An unfinished letter, the ink still wet after fifteen years. For fear of smearing it you read no further than the first word. \"Father.\""}}
       }
      ]
     },
@@ -369,8 +369,8 @@
        },
        "fail": {
         "text": {
-         "ko": "빛줄기가 기사의 가슴에서 나와 서쪽 하늘의 해까지 이어져 있다. 팽팽하다. 해가 잡아당기고, 그가 버틴다. 15년째.",
-         "en": "A cord of light runs from the knight's chest to the sun in the western sky. It is taut. The sun pulls, and he holds. For fifteen years."
+         "ko": "빛 한 줄기가 기사에게서 서쪽으로 뻗어 있다. 그를 꿰뚫은 것도 같고 그가 쥔 것도 같다. 가까이 서면 이가 울린다.",
+         "en": "A line of light runs from the knight away to the west. It might have pierced him. He might be holding it. Stand close and your teeth hum."
         }
        }
       }
@@ -583,7 +583,7 @@
          "en": "Five notches cut into the doorpost. Beside the topmost: \"Rine, five.\" Above it a line has already been scratched for six. It has no name beside it."
         }
        },
-       "fail": {"text": {"ko": "문설주에 칼자국 몇 줄이 나 있다.", "en": "A few knife marks on the doorpost."}}
+       "fail": {"text": {"ko": "문설주에 칼자국이 몇 줄 나 있다. 문틀을 고치려던 것이라면 자리가 너무 낮다.", "en": "There are a few knife marks on the doorpost. They're low down for someone mending the frame."}}
       },
       {
        "id": "hark_whittling",
@@ -593,7 +593,7 @@
        "dc": 8,
        "name": {"ko": "깎다 만 나무", "en": "Half-Carved Wood"},
        "success": {"text": {"ko": "작업대 위에 손가락만 한 나무 다리 하나. 말의 다리다. 다른 셋은 여기 없다.", "en": "On the workbench, a wooden leg the length of a finger. It belongs to a horse. The other three aren't here."}},
-       "fail": {"text": {"ko": "작업대 위에 손가락만 한 나무 다리 하나. 말의 다리다. 다른 셋은 여기 없다.", "en": "On the workbench, a wooden leg the length of a finger. It belongs to a horse. The other three aren't here."}}
+       "fail": {"text": {"ko": "작업대에 나무 부스러기가 그대로다. 깎던 것이 하나 있는데, 너무 작아 무엇이 되려던 것인지 모르겠다.", "en": "The shavings are still on the workbench. There's something half made among them, too small to tell what it was going to be."}}
       }
      ]
     }
@@ -639,8 +639,8 @@
        },
        "fail": {
         "text": {
-         "ko": "벽에 아이용 활이 걸려 있다. 손잡이에 서툰 글씨로 「사이라」. 화살통 자리는 비어 있다. 누군가 급히 뛰어나갔다.",
-         "en": "A child's bow hangs on the wall, with \"Sayra\" scratched clumsily into the grip. The quiver's hook is empty. Someone ran out in a hurry."
+         "ko": "벽에 작은 활이 걸려 있다. 어른이 당길 활은 아니다. 손잡이의 글씨는 손때에 묻혔다.",
+         "en": "A small bow hangs on the wall. It wasn't made for a grown archer. There's writing on the grip, rubbed dark by a hand."
         }
        }
       }
@@ -679,7 +679,7 @@
          "en": "Two weights, four chains, wound once each day at sundown. The last line is from an autumn fifteen years ago. \"The tower chain is pulling itself tight. Hung more weight. It feels as if something up there is hauling.\""
         }
        },
-       "fail": {"text": {"ko": "추 두 개, 사슬 넷. 날마다 해 질 녘에 한 번씩 감았다고 적혀 있다.", "en": "Two weights, four chains, wound once each day at sundown."}}
+       "fail": {"text": {"ko": "사슬과 추를 감은 기록이다. 끝으로 갈수록 글씨가 커지고 줄이 비뚤다. 마지막 장은 녹물이 먹었다.", "en": "A record of chains and weights. Toward the end the writing gets larger and the lines start to slope. Rust has soaked the last page."}}
       }
      ]
     }
@@ -731,7 +731,7 @@
         "en": "Charcoal lines run along the passage wall, with the names of many children. The hanging houses have no doorposts to mark, so they must have done it here."
        }
       },
-      "fail": {"text": {"ko": "통로 벽에 숯으로 그은 금이 줄지어 있다.", "en": "Charcoal lines run along the passage wall."}}
+      "fail": {"text": {"ko": "통로 벽에 숯 자국이 있다. 등불 그을음과 섞여 어디까지가 그린 것인지 모르겠다. 모두 어른 가슴보다 낮다.", "en": "Charcoal on the passage wall, mixed up with the lamp soot. You can't tell which marks were made on purpose. None is higher than a grown man's chest."}}
      }
     ]
    }
@@ -769,7 +769,7 @@
          "en": "Every door stands open, every table is laid, and each is one spoon short. It isn't that someone hadn't come home yet. Someone had run out first."
         }
        },
-       "fail": {"text": {"ko": "집마다 문이 열려 있고 상이 차려져 있다.", "en": "Every door stands open, and every table is laid."}}
+       "fail": {"text": {"ko": "문이 모두 열려 있고 저녁이 차려져 있다. 집마다 뭔가 하나씩 어긋난 것 같은데, 들여다봐도 짚이지 않는다.", "en": "Open doors, and supper on every table. Each house seems to have some one thing out of place. You look and look and can't find it."}}
       }
      ]
     }
@@ -978,7 +978,7 @@
      "en": "A child of about five, frozen amber, reaching for the gate. Her palm is empty, the fingers slightly curled, as if she had been holding someone's hand a moment ago."
     }
    },
-   "fail": {"text": {"ko": "다섯 살쯤 된 아이. 문을 향해 손을 뻗은 채 호박빛으로 굳어 있다.", "en": "A child of about five, frozen amber, reaching for the gate."}}
+   "fail": {"text": {"ko": "굳은 아이가 있다. 다섯 살이나 되었을까. 뻗은 손을 눈으로 좇으면 관문이다. 거기 무엇이 있었는지는 보이지 않는다.", "en": "A frozen child, five years old at most. Follow the outstretched hand and you come to the gate. Whatever was there, it isn't now."}}
   },
   {
    "id": "gate_marks",
@@ -993,7 +993,7 @@
      "en": "The gate stands wide open. From the inside, at least. Its inner face is layered with scratches and palm prints, grown and small. The gate that was shut from outside has stayed, since the sun stopped, unshut."
     }
    },
-   "fail": {"text": {"ko": "관문은 활짝 열려 있다. 안에서 보면 그렇다.", "en": "The gate stands wide open. From the inside, at least."}}
+   "fail": {"text": {"ko": "커다란 문짝이 열린 채 서 있다. 안쪽 면이 거칠다. 비바람에 삭은 것 같지는 않은데 그늘져 자세히 보이지 않는다.", "en": "The great doors stand open. Their inner face is rough, and not from weather. It's too deep in shadow to see more."}}
   },
   {
    "id": "border_light",
@@ -1026,8 +1026,8 @@
    },
    "fail": {
     "text": {
-     "ko": "보르스. 저녁의 집 사람들이 약속한 '쉼'이 이것이었다. 얼굴이 관문 쪽을 향해 있다. 끝내 여기까지는 온 모양이다.",
-     "en": "Bors. This was the 'rest' the House promised him. His face is turned toward the gate. He made it this far, at least."
+     "ko": "보르스다. 부르면 욕부터 할 것 같은 얼굴이다. 불러도 대답이 없다.",
+     "en": "It's Bors. He looks as if he'd curse you for saying his name. You say it, and he doesn't."
     }
    }
   },
@@ -1047,8 +1047,8 @@
    },
    "fail": {
     "text": {
-     "ko": "빈 술병 여섯. 관문이 보이는 자리에 누가 오래 앉아 있었다. 발자국은 관문 쪽으로 몇 걸음 갔다가 돌아 나간다.",
-     "en": "Six empty bottles. Someone sat here a long while, in sight of the gate. The footprints go a few steps toward it, then turn back."
+     "ko": "빈 술병이 나뒹군다. 마신 사람은 없다. 하필 여기서 마신 까닭은 병에 적혀 있지 않다.",
+     "en": "Empty bottles, lying about. Whoever drank them is gone. The bottles don't say why it had to be here."
     }
    }
   },
@@ -1067,8 +1067,8 @@
    },
    "fail": {
     "text": {
-     "ko": "「일곱째 관문 마을. 해가 마지막으로 닿는 문. 저녁마다 등잔 셋을 켠다. 돌아오는 이가 길을 잃지 않게.」",
-     "en": "\"Seventh Gate Village. The last gate the sun touches. Every evening three lamps are lit, so that those coming home do not lose their way.\""
+     "ko": "마을 돌비다. 「일곱째 관문 마을」까지는 또렷하다. 그 밑은 해가 비스듬히 들어 획이 서로를 덮는다.",
+     "en": "The village stone. \"Seventh Gate Village\" is plain enough. Below that the light comes in low, and the strokes throw shadows over one another."
     }
    }
   }

@@ -21,14 +21,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(칼레단 성문. 큰 해넘이제의 꽃 장식이 15년째 시들지 않은 채 걸려 있다. 문 너머에서 종소리의 여운이 끝나지 않는다.) 이 문을 넘으면 돌아올 수 없다. 저녁 들판에 남은 일 — 깨우지 못한 사람, 묻지 못한 질문 — 은 남겨진다. 종은 기다려 주지 않는다.",
-        "en": "(The gates of Calledan. Garlands from the Great Sunset rite hang there, unwilted for fifteen years. Beyond the gate, the echo of the bell never fades.) Once through, there's no going back. Whatever remains in the evening fields — those not woken, questions not asked — will be left behind. The bell won't wait."
+        "ko": "칼레단 성문. 큰 해넘이제의 꽃 장식이 15년째 시들지 않고 걸려 있다. 문 너머에서 종소리의 여운이 끊이지 않는다. 들어가면 저녁 들판으로 돌아올 수 없다. 깨우지 못한 사람도, 묻지 못한 질문도 이쪽에 남는다. 종은 기다려 주지 않는다.",
+        "en": "The gates of Calledan. Garlands from the Great Sunset rite have hung here fifteen years without wilting. Beyond them the echo of a bell goes on and on. Go in, and there's no coming back to the evening fields. Those not woken, questions not asked: they stay on this side. The bell won't wait."
       },
       "options": [
         {
           "text": {
-            "ko": "넘는다.",
-            "en": "Enter."
+            "ko": "넘는다. 저녁 들판에는 다시 못 온다.",
+            "en": "Go through. There's no returning to the evening fields."
           },
           "requires": [
             "knows_wick"
@@ -37,8 +37,8 @@
         },
         {
           "text": {
-            "ko": "문을 밀어 본다.",
-            "en": "Push the gate."
+            "ko": "(문을 밀어 본다)",
+            "en": "(Push the gate)"
           },
           "requires": [
             "!knows_wick"
@@ -47,8 +47,8 @@
         },
         {
           "text": {
-            "ko": "아직이다.",
-            "en": "Not yet."
+            "ko": "아직이다. 들판에 볼일이 남았다.",
+            "en": "Not yet. There are things left to do in the fields."
           },
           "goto": "wait"
         }
@@ -57,8 +57,8 @@
     {
       "id": "cross",
       "text": {
-        "ko": "(성문을 지나자 거리의 사람들이 축제 차림 그대로 굳어 있다. 꽃을 던지던 손, 웃던 입. 15년 전 오늘, 이 도시는 장례 축제 중이었다.)",
-        "en": "(Past the gate, the people in the streets stand frozen in festival dress. Hands mid-throw with flowers, mouths mid-laugh. Fifteen years ago today, this city was celebrating a funeral feast.)"
+        "ko": "몇 걸음 만에 등 뒤가 조용해진다. 돌아보니 문은 벌써 닫혀 있다. 거리 가득 사람이 서 있는데 돌바닥에 울리는 것은 당신들 발소리뿐이다. 갓 구운 빵 냄새가 난다. 빵집 주인은 쟁반을 든 채 굳어 있다.",
+        "en": "A few steps, and it goes quiet at your backs. When you look round, the gate is already shut. The street is full of people, and the only footsteps on the stone are yours. There's a smell of bread just out of the oven. The baker stands frozen, tray in hand."
       },
       "effects": [
         {
@@ -76,16 +76,16 @@
     {
       "id": "shut",
       "text": {
-        "ko": "(두 짝 문은 꿈쩍도 하지 않는다. 틈으로 호박빛만 새어 나온다. 아직은 열리지 않는다. 저녁 들판에 남은 일을 마저 할 시간이 있다.)",
-        "en": "(The great doors don't budge. Only amber light seeps through the crack. They won't open yet. There is still time for what remains in the evening fields.)"
+        "ko": "두 짝 문은 꿈쩍도 하지 않는다. 틈으로 호박빛만 새어 나온다. 아직 열릴 때가 아니다. 저녁 들판에 남은 일을 마저 볼 시간은 있다. 왕도 끝 언덕에 등불 하나가 켜져 있다.",
+        "en": "The great doors don't budge. Only amber light seeps through the crack. It isn't time for them to open. There is still time for what remains in the evening fields. On the hill where the royal road ends, a single lamp is lit."
       },
       "end": true
     },
     {
       "id": "wait",
       "text": {
-        "ko": "(종소리의 여운이 조금 더 길어진다. 왕도 끝 언덕, 꺼진 가로등 줄의 마지막 하나만 아직 켜져 있다. 그 아래 누군가 서 있다.)",
-        "en": "(The bell's echo lengthens a little more. At the hilltop where the royal road ends, only the last lamp in the dead row is still lit. Someone is standing beneath it.)"
+        "ko": "종소리의 여운이 조금 더 길어진다. 왕도 끝 언덕, 꺼진 가로등 줄에서 마지막 하나만 아직 켜져 있다. 그 아래 누군가 서 있다.",
+        "en": "The bell's echo lengthens a little. On the hill where the royal road ends, one last lamp still burns in the dead row. Someone is standing beneath it."
       },
       "end": true
     }

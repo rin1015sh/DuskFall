@@ -21,8 +21,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(반죽을 친다. 큰 솥 네 개가 비어 있고 작은 솥 하나만 끓는다) 빵은 마흔 개. 매일 마흔 개. 예전엔 삼백을 구웠는데. 손목은 편하지, 뭐.",
-    "en": "(He's slapping dough. Four big pots stand empty; only one small one is on.) Forty loaves. Forty a day. Used to be three hundred. Kinder on the wrists, I suppose."
+    "ko": "큰 솥 네 개는 비어 있고 작은 솥 하나만 끓는다. 부엌 수사가 반죽을 내리친다. 「빵은 마흔 개. 매일 마흔 개. 예전엔 삼백을 구웠는데. 손목은 편하지, 뭐.」",
+    "en": "Four big pots stand empty; only one small one is on. The kitchen friar slaps down the dough. \"Forty loaves. Forty a day. Used to be three hundred. Kinder on the wrists, I suppose.\""
    },
    "options": [
     {
@@ -61,8 +61,8 @@
   {
    "id": "fewer",
    "text": {
-    "ko": "늘었지. 아래층이 꽉 찼는데. (반죽을 멈춘다) …꽉 찼는데 안 먹어. 나는 부엌 사람이라 그것만 알아. 삼백이 들어갔는데 빵이 안 줄어. (다시 친다. 더 세게) 배고프단 소리를 한 번만 들었으면 좋겠어.",
-    "en": "More of them. Downstairs is full. (He stops.) ...Full, and they don't eat. I'm a kitchen man, that's all I know. Three hundred went in and the bread doesn't go down. (He starts again, harder.) I'd give a lot to hear one of them say they're hungry."
+    "ko": "「늘었지. 아래층이 꽉 찼는데.」 반죽을 멈춘다. 「…꽉 찼는데 안 먹어. 나는 부엌 사람이라 그것만 알아. 삼백이 들어갔는데 빵이 안 줄어.」 다시 친다. 더 세게. 「젠장, 배고프단 소리를 한 번만 들었으면 좋겠어.」",
+    "en": "\"More of them. Downstairs is full.\" He stops. \"...Full, and they don't eat. I'm a kitchen man, that's all I know. Three hundred went in and the bread doesn't go down.\" He starts again, harder. \"Damn it, I'd give a lot to hear one of them say they're hungry.\""
    },
    "effects": [
     {
@@ -73,8 +73,8 @@
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "원장님도 들으셔야겠네요.",
+      "en": "The Abbess ought to hear that."
      },
      "goto": "greet"
     }
@@ -83,8 +83,8 @@
   {
    "id": "abbess",
    "text": {
-    "ko": "두 사람분을 올리라고 하셔. 한 접시는 늘 그대로 내려와. 누구 거냐고 물었더니, 올 사람이 있대. (목소리를 낮춘다) 십구 년째래. 전임 부엌 수사가 그랬어.",
-    "en": "She has me send up two plates. One always comes back untouched. I asked whose it was. Someone who's coming, she said. (He lowers his voice.) Nineteen years of it. The brother before me told me."
+    "ko": "「두 사람분을 올리라고 하셔. 한 접시는 늘 그대로 내려와. 누구 거냐고 물었더니, 올 사람이 있대. 십구 년째래. 전임 부엌 수사가 그랬어.」 식은 접시를 턱으로 가리킨다. 「버리질 못해서 내가 먹어.」",
+    "en": "\"She has me send up two plates. One always comes back untouched. I asked whose it was. Someone who's coming, she said. Nineteen years of it, the brother before me told me.\" He nods at a cold plate. \"I can't throw it out, so I eat it.\""
    },
    "effects": [
     {
@@ -95,8 +95,8 @@
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "누군지는 말 안 하시고요?",
+      "en": "And she doesn't say who?"
      },
      "goto": "greet"
     }
@@ -105,8 +105,8 @@
   {
    "id": "bread",
    "text": {
-    "ko": "(제일 잘 부푼 걸 골라 준다. 고르는 데 한참 걸린다) 뜨거워. 지금 먹어. 지금. …그렇지. 그 소리. 바삭하는 거.",
-    "en": "(He picks out the best risen. It takes him a while.) It's hot. Eat it now. Now. ...There. That sound. That crunch."
+    "ko": "제일 잘 부푼 놈을 고르느라 세 개를 두드려 본다. 「뜨거워. 지금 먹어. 지금. …그렇지. 그 소리. 바삭하는 거.」",
+    "en": "He raps on three of them before he settles on the best risen. \"It's hot. Eat it now. Now. ...There. That sound. That crunch.\""
    },
    "effects": [
     {
@@ -122,8 +122,8 @@
    "options": [
     {
      "text": {
-      "ko": "…",
-      "en": "..."
+      "ko": "(바삭)",
+      "en": "(Crunch)"
      },
      "goto": "greet"
     }
@@ -132,16 +132,16 @@
   {
    "id": "leave",
    "text": {
-    "ko": "(등 뒤에서 반죽 치는 소리. 마흔 번이면 멎는다)",
-    "en": "(The slap of dough behind you. It stops at forty.)"
+    "ko": "등 뒤에서 반죽 치는 소리가 난다. 마흔 번이면 멎는다.",
+    "en": "Behind you, the slap of dough. It stops at forty."
    },
    "end": true
   },
   {
    "id": "freed",
    "text": {
-    "ko": "(솥 다섯 개가 다 끓는다. 밀가루를 뒤집어쓴 얼굴에 땀 자국이 두 줄 났다) 삼백 개! 모자라! 소금 좀 집어 줘, 거기!",
-    "en": "(All five pots are on. There are two tracks of sweat through the flour on his face.) Three hundred! It's not enough! Pass the salt, will you, there!"
+    "ko": "솥 다섯 개가 다 끓는다. 밀가루를 뒤집어쓴 얼굴에 땀 자국이 두 줄 났다. 「삼백 개! 모자라! 짜다고 욕하는 놈도 있어! 소금 좀 집어 줘, 거기!」",
+    "en": "All five pots are on. There are two tracks of sweat through the flour on his face. \"Three hundred! It's not enough! One of them even swore at me, said it's too salty! Pass the salt, will you, there!\""
    },
    "end": true
   }

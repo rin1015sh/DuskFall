@@ -18,12 +18,12 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {"id": "greet", "text": {"ko": "(레오닉이 불 곁에 앉아 있다.)", "en": "(Leonic sits by the fire.)"}, "options": [{"text": {"ko": "(계약을 깬 밤) 레오닉.", "en": "(The night she broke the pact) Leonic."}, "requires": ["leonic_pact_broken"], "goto": "broken"}, {"text": {"ko": "(재협상한 밤) 레오닉.", "en": "(The night she renegotiated) Leonic."}, "requires": ["leonic_pact_renegotiated"], "goto": "reneg"}, {"text": {"ko": "(값을 치른 밤) 레오닉.", "en": "(The night she paid) Leonic."}, "requires": ["leonic_paid_with_ally"], "goto": "paid"}, {"text": {"ko": "그 눈, 돌려받는 길을 물어봤어요.", "en": "I asked how to get that eye back."}, "goto": "eye", "requires": ["leonic_paid_with_ally", "eye_lent"]}, {"text": {"ko": "예의상— 말고, 지금 어때요?", "en": "Not 'for courtesy' — how are you, really?"}, "goto": "daily"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
+    {"id": "greet", "text": {"ko": "레오닉이 불 곁에 앉아 있다. 통나무 한쪽을 비워 두었다.", "en": "Leonic sits by the fire. She has left one end of the log free."}, "options": [{"text": {"ko": "모자, 안 썼네요.", "en": "You're not wearing the hat."}, "requires": ["leonic_pact_broken"], "goto": "broken"}, {"text": {"ko": "그림자가 조용하네요.", "en": "Your shadow's quiet."}, "requires": ["leonic_pact_renegotiated"], "goto": "reneg"}, {"text": {"ko": "그 값, 치르고 나니 어때요?", "en": "That price. How does it feel, now it's paid?"}, "requires": ["leonic_paid_with_ally"], "goto": "paid"}, {"text": {"ko": "그 눈, 돌려받는 길을 물어봤어요.", "en": "I asked how to get that eye back."}, "goto": "eye", "requires": ["leonic_paid_with_ally", "eye_lent"]}, {"text": {"ko": "예의 차리지 말고요. 지금 어때요?", "en": "Never mind being polite. How are you, really?"}, "goto": "daily"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
     {
       "id": "broken",
       "text": {
-        "ko": "(모자가 없다.) 그림자가 이제 제때 움직입니다. 이상하죠. 열한 해 동안 늦는 게 정상이었는데. 아버지 땅은 이제 경계가 덮칠 겁니다. 제가 그렇게 만들었어요. …예의상 미안하다고 해야 하는데, 이번엔 진심으로 미안하지가 않습니다. 그게 무섭습니다.",
-        "en": "(No hat.) My shadow moves on time now. Strange. For eleven years, being late was normal. The border will swallow Father's land now. I did that. ...Courtesy says I should be sorry. This time, I honestly am not. That frightens me."
+        "ko": "「그림자가 이제 제때 움직입니다. 열한 해를 늦기만 하던 놈이라 도리어 어색하네요. 아버지의 땅은 이제 경계가 덮칠 거예요. 제가 그렇게 만들었습니다. 미안해야 하는데… 미안하지가 않아서, 그게 무서워요. 빌어먹을.」 손으로 입을 가린다. 「…이럴 때 쓰는 말이 맞나요?」",
+        "en": "\"My shadow moves on time now. After eleven years of being late, it feels quite wrong. The border will swallow Father's land. I did that. I ought to be sorry... and I'm not, and that frightens me. Damn it.\" She puts a hand over her mouth. \"...Is that when one says it?\""
       },
       "options": [
         {
@@ -38,8 +38,8 @@
     {
       "id": "reneg",
       "text": {
-        "ko": "제 그림자는 이제 움직이지 않습니다. 걸어도, 뛰어도. 땅에 붙어서. (웃는다) 열두 살 때부터 저보다 한 발 늦던 놈이 이젠 아예 안 옵니다. 거짓말을 처음 해 봤어요. 잘했죠?",
-        "en": "My shadow doesn't move anymore. Walk, run — it stays stuck to the ground. (She laughs.) The thing that trailed a step behind me since I was twelve doesn't come at all now. First lie I ever told. Did well, didn't I?"
+        "ko": "「제 그림자는 이제 움직이지 않습니다. 걸어도 뛰어도 땅에 붙어 있습니다.」 발을 옮겨 보인다. 「열두 살 때부터 한 발 늦게나마 오던 놈이, 이제는 아예 따라오지를 않아요. 거짓말이라는 것을 태어나서 처음 해 봤는데, 잘했지요?」",
+        "en": "\"My shadow doesn't move anymore. Walk or run, it stays stuck to the ground.\" She takes a step to show you. \"Since I was twelve it at least came along, a pace behind. Now it doesn't come at all. That was the first lie I ever told in my life. I did it well, didn't I?\""
       },
       "options": [
         {
@@ -54,8 +54,8 @@
     {
       "id": "paid",
       "text": {
-        "ko": "셈을 했습니다. 하나와 이천. (모자를 더 깊이 쓴다) 아버지라면 칭찬하셨을 겁니다.",
-        "en": "I did the sums. One, and two thousand. (She pulls the hat lower.) Father would have praised me."
+        "ko": "「하나와 이천을 놓고 셈했습니다. 남는 셈이었습니다.」 모자를 더 깊이 쓴다. 「아버지라면 칭찬하셨을 겁니다.」",
+        "en": "\"I set one against two thousand and did the sum. It came out in profit.\" She pulls the hat lower. \"Father would have praised me.\""
       },
       "options": [
         {
@@ -70,8 +70,8 @@
     {
       "id": "daily",
       "text": {
-        "ko": "…배고픕니다. 엄청. 장원에서는 배고프다는 말을 하면 안 됐거든요. 귀족은 배가 안 고픈 척해야 해서.",
-        "en": "...Hungry. Starving. At the manor I wasn't allowed to say so. Nobles have to pretend they're never hungry."
+        "ko": "「…배고픕니다. 엄청.」 말해 놓고 주위를 살핀다. 「장원에서는 식탁에 앉아서도 배고프다는 말을 해서는 안 됐습니다. 귀족은 음식을 보고 반가워하는 법이 아니라고 배웠거든요.」",
+        "en": "\"...I'm hungry. Starving.\" She glances round, having said it. \"At the manor one wasn't to say so even when seated at the table. I was taught that the nobility is never pleased to see food.\""
       },
       "options": [
         {
@@ -86,11 +86,11 @@
     {
       "id": "leave",
       "text": {
-        "ko": "편히 쉬십시오.",
-        "en": "Rest well."
+        "ko": "「편히 쉬십시오.」",
+        "en": "\"Rest well.\""
       },
       "end": true
     },
-  {"id": "eye", "text": {"ko": "(모자챙을 만지던 손이 멎는다) …제가 가리킨 사람이 저한테 불을 건네줍니다. 매일 밤요. 어두워서 안 보이니까, 불 쪽에 앉겠다고. 화를 안 냅니다. 예의상이라도 내 줬으면 좋겠는데요.", "en": "(Her hand stops on the brim of the hat.) …The one I pointed at hands me the lantern. Every night. Can't see in the dark, so they'd sooner sit by the fire, they say. They aren't angry. I wish they would be, as a courtesy if nothing else."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
+  {"id": "eye", "text": {"ko": "모자챙을 만지던 손이 멎는다. 「…길만 찾아 주십시오. 걷는 것은 제가 하겠습니다.」 불 쪽을 본다. 「제가 가리킨 사람이 매일 밤 저한테 등불을 건네줍니다. 어두우면 안 보이니 자기는 불 쪽에 앉겠다고요. 화를 내지 않습니다. 예의상이라도 한 번은 내 주셨으면 좋겠는데요.」", "en": "Her hand stops on the brim of the hat. \"...Only find me the road. I'll do the walking.\" She looks toward the fire. \"The one I pointed at hands me the lantern every night. Can't see in the dark, so they'd sooner sit by the fire, they say. They aren't angry with me. I wish they would be, just once, as a courtesy if nothing else.\""}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
   ]
 }

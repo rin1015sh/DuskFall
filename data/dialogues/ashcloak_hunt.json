@@ -20,14 +20,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(협곡 위에서 재 묻은 망토들이 내려다본다. 활시위가 당겨져 있다.)",
-        "en": "(Ash-stained cloaks look down from the canyon rim. Bowstrings are drawn.)"
+        "ko": "협곡 위에 재 묻은 망토들이 늘어서 있다. 시위는 벌써 당겨져 있다.",
+        "en": "Ash-stained cloaks line the canyon rim. The bowstrings are already drawn."
       },
       "options": [
         {
           "text": {
-            "ko": "(기다린다.)",
-            "en": "(Wait.)"
+            "ko": "(손등을 들어 보인다)",
+            "en": "(Hold up the back of your hand)"
           },
           "requires": [
             "ashcloak_fled",
@@ -37,8 +37,8 @@
         },
         {
           "text": {
-            "ko": "(기다린다.)",
-            "en": "(Wait.)"
+            "ko": "(소매를 내려 손등을 가린다)",
+            "en": "(Tug your sleeve down over your hand)"
           },
           "requires": [
             "ashcloak_fled",
@@ -48,8 +48,8 @@
         },
         {
           "text": {
-            "ko": "(기다린다.)",
-            "en": "(Wait.)"
+            "ko": "(망토들의 얼굴을 살핀다)",
+            "en": "(Look at the faces under the hoods)"
           },
           "requires": [
             "ashcloak_slain"
@@ -61,8 +61,8 @@
     {
       "id": "pass",
       "text": {
-        "ko": "아직 안 번졌군. 다행이다. …오늘은 지나가라.",
-        "en": "It hasn't spread yet. Good. ...Pass, today."
+        "ko": "「…아직 안 번졌군. 부관님 말이 맞았어. 가라. 오늘은 못 본 걸로 한다.」",
+        "en": "\"...Hasn't spread yet. The lieutenant was right. Go on. Today we didn't see you.\""
       },
       "effects": [
         {
@@ -74,8 +74,8 @@
     {
       "id": "spread",
       "text": {
-        "ko": "번졌군. 손등을 봐라. …미안하다.",
-        "en": "It's spread. Look at your hand. ...I'm sorry."
+        "ko": "「가려도 보인다. 거기까지 번졌잖아. …시발, 안 번지길 바랐는데.」",
+        "en": "\"Cover it all you like, we can see. It's gone that far. ...Fuck. I was hoping it wouldn't.\""
       },
       "effects": [
         {
@@ -87,8 +87,8 @@
     {
       "id": "vengeance",
       "text": {
-        "ko": "언덕길의 다섯. 이름을 하나씩 불러 주지. 네가 쓰러질 때까지.",
-        "en": "The five on the hill road. I'll say their names one by one. Until you fall."
+        "ko": "「언덕길에서 다섯. 전부 내 밥을 나눠 먹던 놈들이다. 이름은 하나씩 불러 주지. 네놈들이 뒈질 때까지, 천천히.」",
+        "en": "\"Five, on the hill road. Every one of them ate from my pot. I'll say their names, one at a time. Nice and slow, till you bastards drop.\""
       },
       "effects": [
         {

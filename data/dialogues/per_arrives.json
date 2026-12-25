@@ -13,8 +13,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(지친 하플링 아주머니가 노인을 업고 있다.) 티스! 아이고, 티스! 마을이 먹혔어. 저녁이 그냥 걸어 들어왔어. 너희 아빠 데려왔어. 여기 사람들이 길을 알려 줘서.",
-        "en": "(A tired halfling woman carries an old man on her back.) Tis! Oh, Tis! The village is gone. The evening just walked in. I brought your father. The people here showed me the way."
+        "ko": "지친 하플링 아주머니가 노인을 업고 있다. 「티스! 아이고, 티스 여기 있니? 마을이 먹혔어. 저녁이 그냥 걸어 들어왔어, 대문도 안 두드리고. 너희 아빠는 내가 업고 왔다. 여기 사람들이 길을 알려 줘서.」",
+        "en": "A tired halfling woman carries an old man on her back. \"Tis! Oh, is Tis here? The village is gone. The evening just walked in, didn't even knock. I've brought your father, on my back. The people here showed me the way.\""
       },
       "options": [
         {
@@ -29,8 +29,8 @@
         },
         {
           "text": {
-            "ko": "쉴 곳을 찾아 드릴게요.",
-            "en": "We'll find you somewhere to rest."
+            "ko": "우선 내려놓으세요. 쉴 곳을 찾아 드릴게요.",
+            "en": "Set him down first. We'll find you somewhere to rest."
           },
           "goto": "rest"
         }
@@ -39,8 +39,8 @@
     {
       "id": "tis",
       "text": {
-        "ko": "(티스) 아빠. (페르가 눈을 뜬다. 딸을 보지 않고 주위를 둘러본다.) 로웨나? 로웨나 어딨어? (티스가 숨을 들이쉰다. 커튼은 없다. 그녀는 아버지의 등 뒤로 돌아가 엄마 목소리로 말한다.) '나 여기 있어, 페르. 자.' (페르가 웃으며 다시 잠든다. 티스는 한참 그 등 뒤에 서 있다.)",
-        "en": "(Tis) Dad. (Per opens his eyes. He doesn't look at his daughter; he looks around.) Rowena? Where's Rowena? (Tis draws a breath. There's no curtain. She steps behind her father and speaks in her mother's voice.) 'I'm here, Per. Sleep.' (Per smiles and falls asleep again. Tis stands behind him a long while.)"
+        "ko": "「아빠.」 페르가 눈을 뜬다. 딸을 지나쳐 두리번거린다. 「로웨나? 로웨나 어딨어?」 티스가 숨을 들이쉰다. 여기엔 커튼이 없다. 티스는 아버지 등 뒤로 돌아가 엄마 목소리로 말한다. 「나 여기 있어, 페르. 자.」 페르가 웃으며 다시 잠든다. 티스는 그 등 뒤에서 나오지 않는다.",
+        "en": "\"Dad.\" Per opens his eyes. He looks past his daughter, all around. \"Rowena? Where's Rowena?\" Tis draws a breath. There's no curtain here. She steps behind her father and speaks in her mother's voice. \"I'm here, Per. Sleep.\" Per smiles and drifts off again. Tis doesn't come out from behind him."
       },
       "effects": [
         {
@@ -53,8 +53,8 @@
     {
       "id": "rest",
       "text": {
-        "ko": "고마워요. 정말. (페르가 중얼거린다) 로웨나…",
-        "en": "Thank you. Truly. (Per mumbles) Rowena..."
+        "ko": "「고마워요. 정말이지, 허리가 두 동강 나는 줄 알았어요.」 업힌 노인이 중얼거린다. 「로웨나…」 마타가 못 들은 척 고쳐 업는다.",
+        "en": "\"Thank you. Truly, I thought my back would snap in two.\" The old man on it mumbles. \"Rowena...\" Mata pretends not to hear, and hitches him higher."
       },
       "effects": [
         {

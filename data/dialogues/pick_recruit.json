@@ -12,8 +12,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "(손목을 잡은 채로 손가락을 하나씩 살핀다) 엄지가 느리네. 나머지는 쓸 만해. 누구한테 배웠어?",
-    "en": "(Still holding your wrist, they study your fingers one at a time.) Thumb's slow. The rest'll do. Who taught you?"
+    "ko": "손목을 잡은 채로 손가락을 하나씩 살핀다. 「엄지가 느리네. 나머지는 쓸 만해. 누구한테 배웠어?」",
+    "en": "Still holding your wrist, they study your fingers one at a time. \"Thumb's slow. The rest'll do. Who taught you?\""
    },
    "options": [
     {
@@ -32,8 +32,8 @@
     },
     {
      "text": {
-      "ko": "[손재주] (대답하는 동안 다른 손으로 다시 해 본다)",
-      "en": "[Sleight of Hand] (Try again with the other hand while you answer)"
+      "ko": "(대답하는 동안 다른 손으로 다시 해 본다)",
+      "en": "(Try again with the other hand while you answer)"
      },
      "check": {
       "ability": "dex",
@@ -48,8 +48,8 @@
   {
    "id": "self",
    "text": {
-    "ko": "그런 것 같더라. (손을 놓아준다) 다음에는 말을 걸면서 해. 사람은 대답할 때 주머니를 안 봐.",
-    "en": "Thought so. (They let go.) Next time talk to them while you do it. Nobody watches their pocket while they're answering."
+    "ko": "「그런 것 같더라.」 손을 놓아준다. 「다음에는 말을 걸면서 해. 사람은 대답할 때 주머니를 안 봐.」",
+    "en": "\"Thought so.\" They let go. \"Next time talk to them while you do it. Nobody watches their pocket while they're answering.\""
    },
    "options": [
     {
@@ -68,8 +68,8 @@
   {
    "id": "teacher",
    "text": {
-    "ko": "그럼 좋은 스승은 아니었네. (손을 놓아준다. 웃고 있다) 가. 오늘 일은 수업료로 치지.",
-    "en": "Not that good, then. (They let go, grinning.) Off you go. We'll call it a lesson."
+    "ko": "「그럼 좋은 스승은 아니었네.」 손을 놓아준다. 웃고 있다. 「가. 오늘 일은 수업료로 치지.」",
+    "en": "\"Not that good, then.\" They let go, grinning. \"Off you go. We'll call it a lesson.\""
    },
    "options": [
     {
@@ -88,8 +88,8 @@
   {
    "id": "again",
    "text": {
-    "ko": "(빈 주머니를 만져 보고 한참 웃는다) 아. 아아. 가져가. 돌려받으면 내가 못 배우잖아.",
-    "en": "(They pat an empty pocket and laugh for a long while.) Oh. Ohh. Keep it. If I took it back I'd learn nothing."
+    "ko": "빈 주머니를 만져 보더니 어깨를 들썩이며 웃는다. 「아. 아아. 가져가. 돌려받으면 내가 못 배우잖아.」",
+    "en": "They pat an empty pocket, and their shoulders start to shake with laughter. \"Oh. Ohh. Keep it. If I took it back I'd learn nothing.\""
    },
    "options": [
     {
@@ -118,8 +118,8 @@
   {
    "id": "again_fail",
    "text": {
-    "ko": "엄지라니까. (이번에는 손등을 가볍게 때린다) 가 봐.",
-    "en": "I said, the thumb. (A light slap across the knuckles this time.) Go on."
+    "ko": "「엄지라니까.」 이번에는 손등을 가볍게 때린다. 「가 봐.」",
+    "en": "\"I said, the thumb.\" A light slap across the knuckles this time. \"Go on.\""
    },
    "options": [
     {

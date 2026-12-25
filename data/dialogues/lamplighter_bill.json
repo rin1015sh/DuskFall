@@ -23,14 +23,14 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(꺼진 가로등 줄 끝, 등 하나 아래.) 열한 해 동안 너의 눈으로 저녁 밖을 보았다, 레오닉. 덕분에 고를 수 있었지. 어느 마을이 다음인지. (등불이 흔들린다) 이제 값을 치를 때다. 반쪽 해를 지닌 눈 하나. 영원히.",
-        "en": "(Beneath the one lamp at the end of a row of dead streetlamps.) For eleven years I've looked beyond the evening through your eyes, Leonic. That's how I chose which village would be next. (The lamp flickers.) Now the price. One eye that bears the half-sun. Forever."
+        "ko": "꺼진 가로등 줄 끝, 등 하나가 레오닉 쪽을 비춘다. 「열한 해 동안 네 눈으로 저녁 밖을 보았다, 내 눈. 덕분에 고를 수 있었지. 어느 마을이 다음인지.」 그러고는 당신들에게 고개를 숙인다. 「값을 받으러 왔습니다. 반쪽 해를 지닌 눈 하나. 영원히.」",
+        "en": "At the end of a row of dead streetlamps, one lamp turns its light toward Leonic. \"For eleven years I looked beyond the evening through you, my eyes. That is how I chose. Which village would be next.\" Then he bows to the rest of you. \"I have come to collect. One eye that bears the half-sun. Forever.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[레오닉] (레오닉이 앞으로 나선다)",
-            "en": "[Leonic] (Leonic steps forward)"
+            "ko": "[레오닉] (레오닉이 앞으로 나선다. 막지 않는다)",
+            "en": "[Leonic] (Leonic steps forward. Let her)"
           },
           "requires": [
             "leonic_in_party"
@@ -39,8 +39,8 @@
         },
         {
           "text": {
-            "ko": "누구의 눈 말이에요?",
-            "en": "Whose eye?"
+            "ko": "반쪽 해를 지닌 눈이라면, 누구 눈 말이에요?",
+            "en": "An eye that bears the half-sun. Whose do you mean?"
           },
           "goto": "whose"
         }
@@ -49,14 +49,14 @@
     {
       "id": "whose",
       "text": {
-        "ko": "반쪽 해를 지닌 자. 너희 중 누구든. 그 아이가 고르게 될 거다. (등불이 레오닉 쪽으로 기운다.)",
-        "en": "One who bears the half-sun. Any of you. The girl will choose. (The lamp leans toward Leonic.)"
+        "ko": "「표식을 지니신 분이면 어느 분이든 상관없습니다. 고르는 것은 저 아이 몫이고요.」 등불이 레오닉 쪽으로 기운다. 「그렇지, 내 눈.」",
+        "en": "\"Any of you who carry the mark will do. The choosing is left to the girl.\" The lamp leans toward Leonic. \"Is that not so, my eyes.\""
       },
       "options": [
         {
           "text": {
-            "ko": "[레오닉] (레오닉이 앞으로 나선다)",
-            "en": "[Leonic] (Leonic steps forward)"
+            "ko": "[레오닉] (레오닉이 앞으로 나선다. 막지 않는다)",
+            "en": "[Leonic] (Leonic steps forward. Let her)"
           },
           "requires": [
             "leonic_in_party"
@@ -65,8 +65,8 @@
         },
         {
           "text": {
-            "ko": "(등불이 꺼진다)",
-            "en": "(The lamp goes out)"
+            "ko": "오늘은 아무 눈도 못 줘요. (등불이 꺼질 때까지 노려본다)",
+            "en": "You get no eyes today. (Stare at the lamp until it goes out)"
           },
           "goto": "gone"
         }
@@ -75,29 +75,29 @@
     {
       "id": "gone",
       "text": {
-        "ko": "(등불이 꺼진다. 다음 긴 휴식에 그 등은 다시 켜져 있을 것이다.)",
-        "en": "(The lamp goes out. By the next long rest, it will be lit again.)"
+        "ko": "등불이 꺼지고 목소리만 남는다. 「한 번 푹 주무시고 오십시오. 다시 켜 두겠습니다.」",
+        "en": "The lamp goes out, and only the voice is left. \"Have one long night's rest, and come back. I shall have it lit again.\""
       },
       "end": true
     },
     {
       "id": "leonic",
       "text": {
-        "ko": "(레오닉) …제 눈으로 고르셨다고요. 다음 마을을. 아버지 장부의 일흔 명은— 제가 본 사람들이었습니까. (그녀의 그림자가 처음으로 그녀보다 먼저 움직인다.)",
-        "en": "(Leonic) ...You chose with my eyes. The next village. The seventy in Father's ledger — were they people I had seen? (For the first time, her shadow moves before she does.)"
+        "ko": "레오닉: 「…제 눈으로 고르셨다고요. 다음 마을을. 그러면 아버지 장부의 일흔 명은, 제가, 제가 인사를 드리고 지나온 분들이었습니까.」 레오닉보다 레오닉의 그림자가 먼저 고개를 든다.",
+        "en": "Leonic: \"...You chose with my eyes. The next village. Then the seventy in my father's ledger, were they, were they people I had stopped to wish good day?\" Leonic's shadow raises its head before she does."
       },
       "options": [
         {
           "text": {
-            "ko": "계약을 깨, 레오닉.",
-            "en": "Break the pact, Leonic."
+            "ko": "계약을 깨요, 레오닉. 뒷일은 같이 감당해요.",
+            "en": "Break the pact, Leonic. Whatever comes, we'll face it together."
           },
           "goto": "broken"
         },
         {
           "text": {
-            "ko": "[기만] 눈 대신 다른 값을 치르게 하자.",
-            "en": "[Deception] Make him take a different price."
+            "ko": "눈이라고만 했지, 누구 눈인지는 안 정했죠. 다른 걸 내밀어 봐요, 레오닉.",
+            "en": "It only said an eye. It never said what sort. Offer him something else, Leonic."
           },
           "check": {
             "ability": "cha",
@@ -109,8 +109,8 @@
         },
         {
           "text": {
-            "ko": "[기만] (레오닉, 모자를 벗고 말해) 다른 값을.",
-            "en": "[Deception] (Leonic, bareheaded) A different price."
+            "ko": "모자 벗은 얼굴로 말해요, 레오닉. 다른 값을 부르겠다고.",
+            "en": "Tell him bareheaded, Leonic, the way you told us. You're naming a different price."
           },
           "requires": [
             "leonic_hat_off"
@@ -125,8 +125,8 @@
         },
         {
           "text": {
-            "ko": "값을 치러, 레오닉.",
-            "en": "Pay it, Leonic."
+            "ko": "값을 치러요, 레오닉. 누구 눈을 줄지는 당신이 고르고요.",
+            "en": "Pay it, Leonic. You pick whose eye."
           },
           "requires": [
             "leonic_dark"
@@ -138,21 +138,21 @@
     {
       "id": "insist",
       "text": {
-        "ko": "눈 하나. 영원히. 그 외엔 받지 않는다.",
-        "en": "One eye. Forever. Nothing else."
+        "ko": "「말씀이 유창하실수록 눈이 등을 피하시는군요. 눈 하나, 영원히. 그 밖의 것은 받지 않습니다.」",
+        "en": "\"The finer the speech, the more your eyes slide off the lamp. One eye, forever. I accept nothing else.\""
       },
       "options": [
         {
           "text": {
-            "ko": "계약을 깨, 레오닉.",
-            "en": "Break the pact, Leonic."
+            "ko": "그럼 거래는 없어요. 레오닉, 계약을 깨요.",
+            "en": "Then there's no deal. Leonic, break the pact."
           },
           "goto": "broken"
         },
         {
           "text": {
-            "ko": "값을 치러, 레오닉.",
-            "en": "Pay it, Leonic."
+            "ko": "안 통하네요. 레오닉, 그냥 치러요. 누구든 하나 골라서.",
+            "en": "He's not buying it. Just pay, Leonic. Pick someone."
           },
           "requires": [
             "leonic_dark"
@@ -164,8 +164,8 @@
     {
       "id": "broken",
       "text": {
-        "ko": "(레오닉이 모자를 벗는다. 자기 그림자를 밟는다. 무언가 찢어지는 소리.) 계약은 끝났습니다. 예의상이 아니라. (점등인의 등불이 흔들린다.) 그럼 네 아버지 땅도 끝났다, 아이야. (멀리, 경계 밖 어딘가에서 빛의 벽이 한 걸음 내딛는다.)",
-        "en": "(Leonic takes off her hat. Steps on her own shadow. Something tears.) The pact is over. Not out of courtesy. (The Lamplighter's lamp wavers.) Then so is your father's land, child. (Far away, somewhere beyond the border, the wall of light takes a step.)"
+        "ko": "레오닉이 모자를 벗고 자기 그림자를 밟는다. 천이 찢어지는 소리가 난다. 「계약은 끝났습니다. 예의상 드리는 말씀이 아닙니다.」 등불이 흔들린다. 「그럼 네 아버지 땅도 끝났다, 내 눈.」 멀리 경계 쪽에서 빛의 벽이 한 걸음 내딛는다.",
+        "en": "Leonic takes off her hat and steps on her own shadow. There is a sound like cloth tearing. \"The pact is over. I do not say so out of courtesy.\" The lamp wavers. \"Then so is your father's land, my eyes.\" Far off, at the border, the wall of light takes a step."
       },
       "effects": [
         {
@@ -182,8 +182,8 @@
     {
       "id": "reneg",
       "text": {
-        "ko": "(레오닉) 그림자 하나의 눈을 드리지요. 반쪽 해를 지닌 자의 그림자. 제 것. (점등인이 웃는다 — 처음으로.) 영리해졌구나. 받지. (레오닉의 그림자가 땅에 붙은 채 움직이지 않는다. 그 뒤로 영원히.)",
-        "en": "(Leonic) I'll give you the eye of a shadow. The shadow of one who bears the half-sun. Mine. (The Lamplighter laughs — for the first time.) You've grown clever. Accepted. (Leonic's shadow stays flat on the ground, motionless. Forever after.)"
+        "ko": "레오닉이 허리를 편다. 「그림자 하나의 눈을 드리겠습니다. 반쪽 해를 지닌 자의 그림자, 제 것입니다.」 점등인이 소리 없이 웃는다. 「영리해졌구나. 받으마.」 그림자가 땅에 붙는다. 레오닉이 걸음을 옮겨도 그 모양 그대로다.",
+        "en": "Leonic straightens her back. \"I offer you the eye of a shadow. The shadow of one who bears the half-sun: mine.\" The Lamplighter laughs without a sound. \"You have grown clever. Accepted.\" The shadow goes flat to the ground. When Leonic takes a step, it no longer changes shape."
       },
       "effects": [
         {
@@ -193,6 +193,6 @@
       ],
       "end": true
     },
-    {"id": "paid", "text": {"ko": "(레오닉이 모자를 깊이 쓴다. 파티를 둘러본다. 셈을 한다.) …하나와 이천. (그녀가 한 사람을 가리킨다. 등불이 그쪽으로 기운다.)", "en": "(Leonic pulls her hat low. Looks around the party. Counts.) ...One, and two thousand. (She points at someone. The lamp tilts toward them.)"}, "effects": [{"type": "set_flag", "flag": "leonic_paid_with_ally"}, {"type": "brand", "op": "lend_ally", "by": "leonic"}], "end": true, "pose": "point"}
+    {"id": "paid", "text": {"ko": "레오닉이 모자를 깊이 눌러쓰고 일행을 둘러본다. 입술이 움직인다. 세고 있다. 「…하나와 이천.」 손이 한 사람을 가리킨다. 떨리지 않는다. 등불이 그쪽으로 기운다.", "en": "Leonic pulls her hat low and looks round the party. Her lips move. She is counting. \"...One, and two thousand.\" Her hand points at someone. It doesn't shake. The lamp tilts toward them."}, "effects": [{"type": "set_flag", "flag": "leonic_paid_with_ally"}, {"type": "brand", "op": "lend_ally", "by": "leonic"}], "end": true, "pose": "point"}
   ]
 }

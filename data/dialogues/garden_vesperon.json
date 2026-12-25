@@ -32,8 +32,8 @@
     {
       "id": "greet",
       "text": {
-        "ko": "(정원. 꿈에서 본 그대로. 이번엔 꽃잎이 진짜로 떠 있다. 노인이 돌아본다. 백발 위에 가는 금관.) 왔구나. 이번엔 걸어서. 앉아라. 이제 이름을 말해도 되겠지. 베스페론이다. 에셀모어의 왕이었고, 아직 그렇다.",
-        "en": "(The garden, exactly as in the dream. This time the petals truly hang in the air. The old man turns. A thin gold circlet on his white hair.) You've come. On foot, this time. Sit. I suppose I may tell you my name now. Vesperon. I was the king of Ethelmore, and I still am."
+        "ko": "꿈에서 본 그 정원이다. 이번에는 꽃잎이 정말로 떠 있다. 돌 의자 곁의 노인이 돌아본다. 백발 위에 가는 금관을 썼다. 「왔구나, 이번에는 네 발로 걸어서. 앉거라. 이제는 이름을 말해도 되겠지. 베스페론이란다. 에셀모어의 왕이었고, 아직도 그렇지.」",
+        "en": "The garden from the dream. This time the petals truly hang in the air. By a stone chair the old man turns, a thin gold circlet on his white hair. \"There you are, and on your own two feet. Sit. I suppose I may tell you my name now. It's Vesperon. I was the king of Ethelmore, and I still am.\""
       },
       "auto": [
         {
@@ -42,8 +42,8 @@
           "dc": 16,
           "tag": "vesperon_sincere",
           "line": {
-            "ko": "(통찰) 그는 한 마디도 거짓말을 하지 않는다. 다만 무언가를 말하지 않는다.",
-            "en": "(Insight) He hasn't told a single lie. But he's leaving something out."
+            "ko": "말이 막히는 데도, 눈을 피하는 데도 없다. 다만 당신 손등에 눈이 갈 때마다 하려던 말을 한 번 삼킨다.",
+            "en": "He never stumbles, and never looks away. Only, each time his eyes fall on the back of your hand, he swallows something he was about to say."
           }
         }
       ],
@@ -63,15 +63,15 @@
         },
         {
           "text": {
-            "ko": "내 손의 이 점은 뭐요?",
+            "ko": "내 손의 이 점은 뭐예요?",
             "en": "What is this dot on my hand?"
           },
           "goto": "wick"
         },
         {
           "text": {
-            "ko": "[토르방] 리네를 돌려줄 수 있어요?",
-            "en": "[Torvan] Can you give Rine back?"
+            "ko": "리네를 토르방한테 돌려줄 수 있어요?",
+            "en": "Can you give Rine back to Torvan?"
           },
           "requires": [
             "torvan_in_party",
@@ -82,8 +82,8 @@
         },
         {
           "text": {
-            "ko": "[이세른] 마렌을 놓아줄 수 있어요?",
-            "en": "[Isern] Can you free Maren?"
+            "ko": "마렌을 놓아줄 수 있어요? 이세른이 듣고 있어요.",
+            "en": "Can you let Maren go? Isern is listening."
           },
           "requires": [
             "isern_in_party",
@@ -93,8 +93,8 @@
         },
         {
           "text": {
-            "ko": "[이렌] 이렌의 병을 고칠 수 있어요?",
-            "en": "[Iren] Can you cure Iren?"
+            "ko": "이렌의 병, 당신은 고칠 수 있어요?",
+            "en": "Iren's sickness. Could you cure it?"
           },
           "requires": [
             "iren_in_party",
@@ -104,8 +104,8 @@
         },
         {
           "text": {
-            "ko": "[통찰] 말하지 않는 게 있군.",
-            "en": "[Insight] There's something you're not saying."
+            "ko": "아직 말 안 한 게 있죠. 거짓말은 안 했지만.",
+            "en": "There's something you haven't said. You didn't lie, but you left it out."
           },
           "requires": [
             "vesperon_sincere"
@@ -114,8 +114,8 @@
         },
         {
           "text": {
-            "ko": "당신을 막겠어요.",
-            "en": "I'll stop you."
+            "ko": "더 들을 것 없어요. 여기서 당신을 막을 거예요.",
+            "en": "I've heard enough. I'm stopping you, here and now."
           },
           "goto": "defied"
         }
@@ -124,8 +124,8 @@
     {
       "id": "ask",
       "text": {
-        "ko": "(그가 돌 의자 등받이에 손을 얹고 기다린다. 꽃잎은 여전히 떨어지지 않는다.) 더 물어라. 여기서는 아무도 재촉하지 않는다.",
-        "en": "(He waits with one hand on the back of the stone chair. The petals still do not fall.) Ask more. No one is hurried here."
+        "ko": "노인이 돌 의자 등받이에 손을 얹고 기다린다. 꽃잎은 여전히 떨어지지 않는다. 「더 물어보렴. 여기서는 누구도 너를 재촉하지 않는단다.」",
+        "en": "The old man waits with one hand on the back of the stone chair. The petals still do not fall. \"Ask me whatever else you like. No one is going to hurry you here.\""
       },
       "options": [
         {
@@ -137,15 +137,15 @@
         },
         {
           "text": {
-            "ko": "내 손의 이 점은 뭐요?",
+            "ko": "내 손의 이 점은 뭐예요?",
             "en": "What is this dot on my hand?"
           },
           "goto": "wick"
         },
         {
           "text": {
-            "ko": "[토르방] 리네를 돌려줄 수 있어요?",
-            "en": "[Torvan] Can you give Rine back?"
+            "ko": "리네를 토르방한테 돌려줄 수 있어요?",
+            "en": "Can you give Rine back to Torvan?"
           },
           "requires": [
             "torvan_in_party",
@@ -156,8 +156,8 @@
         },
         {
           "text": {
-            "ko": "[이세른] 마렌을 놓아줄 수 있어요?",
-            "en": "[Isern] Can you free Maren?"
+            "ko": "마렌을 놓아줄 수 있어요? 이세른이 듣고 있어요.",
+            "en": "Can you let Maren go? Isern is listening."
           },
           "requires": [
             "isern_in_party",
@@ -167,8 +167,8 @@
         },
         {
           "text": {
-            "ko": "[이렌] 이렌의 병을 고칠 수 있어요?",
-            "en": "[Iren] Can you cure Iren?"
+            "ko": "이렌의 병, 당신은 고칠 수 있어요?",
+            "en": "Iren's sickness. Could you cure it?"
           },
           "requires": [
             "iren_in_party",
@@ -178,8 +178,8 @@
         },
         {
           "text": {
-            "ko": "[통찰] 말하지 않는 게 있군.",
-            "en": "[Insight] There's something you're not saying."
+            "ko": "아직 말 안 한 게 있죠. 거짓말은 안 했지만.",
+            "en": "There's something you haven't said. You didn't lie, but you left it out."
           },
           "requires": [
             "vesperon_sincere"
@@ -188,14 +188,14 @@
         },
         {
           "text": {
-            "ko": "당신을 막겠어요.",
-            "en": "I'll stop you."
+            "ko": "더 들을 것 없어요. 여기서 당신을 막을 거예요.",
+            "en": "I've heard enough. I'm stopping you, here and now."
           },
           "goto": "defied"
         },
         {
           "text": {
-            "ko": "오늘은 이만 가겠어요.",
+            "ko": "오늘은 이만 갈게요.",
             "en": "I'll go now."
           },
           "goto": "leave_be"
@@ -205,16 +205,16 @@
     {
       "id": "leave_be",
       "text": {
-        "ko": "그래라. 이 저녁은 어디 가지 않는다. 네가 돌아올 때까지도.",
-        "en": "As you like. This evening isn't going anywhere. It will still be here when you come back."
+        "ko": "「그러려무나. 이 저녁은 어디로도 가지 않으니, 네가 언제 돌아오더라도 꼭 이대로 있을 게다.」",
+        "en": "\"As you like, child. This evening isn't going anywhere, and whenever you come back you'll find it just as you left it.\""
       },
       "end": true
     },
     {
       "id": "hidden",
       "text": {
-        "ko": "(그가 웃는다.) 늙은이는 늘 조금 남겨 둔다고 했지. 남겨 둔 건 — 해를 잡는 손이 내 손이 아니어도 좋다는 말의 뜻이다. 그날 알게 될 거다.",
-        "en": "(He smiles.) I said old men always keep a little back. What I've kept back is what it means when I say the hand that catches the sun needn't be mine. You'll learn on the day."
+        "ko": "노인이 웃는다. 「늙은이는 늘 조금 남겨 둔다고 했지 않느냐. 내가 남겨 둔 것은, 해를 잡는 손이 꼭 내 손이 아니어도 좋다는 말의 뜻이란다. 그날이 오면 너도 알게 될 게다.」",
+        "en": "The old man smiles. \"I did say that old men always keep a little back. What I've kept is what it means when I say that the hand which catches the sun needn't be mine. When the day comes, you'll understand it too.\""
       },
       "options": [
         {
@@ -229,21 +229,21 @@
     {
       "id": "why1",
       "text": {
-        "ko": "나는 140년 동안 해마다 이름을 읽었다. 큰 해넘이제 날, 그해 죽은 이들의 이름을. 왕비 리세아. 첫째. 둘째. 셋째. 손자. 스승. 사람들은 그걸 슬픔이라 부르지만, 나는 그걸 세금이라 불렀다. 올루네는 해마다 거둬 갔다. 묻지도 않고.",
-        "en": "For a hundred and forty years I read names. Every year at the Great Sunset rite, the names of that year's dead. Queen Lisea. My first child. My second. My third. A grandson. My teacher. People call it grief. I called it a tax. Every year, Olune collected. Without asking."
+        "ko": "「나는 해마다 이름을 읽었단다. 큰 해넘이제 날, 그해에 죽은 이들의 이름을, 백마흔 해 동안. 왕비 리세아. 첫째. 둘째. 셋째. 손자. 스승. 사람들은 그걸 슬픔이라 부르더구나. 나는 세금이라 불렀다. 올루네는 묻지도 않고 해마다 거둬 갔으니까.」",
+        "en": "\"Every year I read names. On the day of the Great Sunset, the names of that year's dead, for a hundred and forty years. Queen Lisea. My first. My second. My third. A grandson. My teacher. People call that grief. I called it a tax, since every year Olune came and collected it, and never once asked.\""
       },
       "options": [
         {
           "text": {
-            "ko": "(계속 듣는다)",
-            "en": "(Keep listening)"
+            "ko": "(말없이 다음 말을 기다린다)",
+            "en": "(Say nothing, and wait for him to go on)"
           },
           "goto": "why2"
         },
         {
           "text": {
-            "ko": "당신을 막겠어요.",
-            "en": "I'll stop you."
+            "ko": "더 들을 것 없어요. 여기서 당신을 막을 거예요.",
+            "en": "I've heard enough. I'm stopping you, here and now."
           },
           "goto": "defied"
         }
@@ -252,8 +252,8 @@
     {
       "id": "why2",
       "text": {
-        "ko": "모든 고통은 끝에서 온다. 굶주림도 끝이 두려워서고, 전쟁도 남의 끝을 가져와서다. 끝을 없애면 고통의 뿌리가 없어진다. 그래서 나는 올루네의 자리에 앉으려 한다. 하루를 닫는 손의 자리에. 그리고 다시는 닫지 않을 거다.",
-        "en": "All suffering comes from endings. Hunger is fear of the end; war is taking someone else's. Remove endings and you remove the root of suffering. So I mean to take Olune's seat. The seat of the hand that closes the day. And I will never close it again."
+        "ko": "「굶주림도 끝이 두려워서 아픈 것이고, 전쟁도 남의 끝을 가져오겠다는 짓이 아니더냐. 그러니 끝을 뽑아내면 고통은 뿌리째 마를 게다. 나는 올루네의 자리, 하루를 닫는 손의 자리에 앉으려 한단다. 그리고 다시는 닫지 않으마.」",
+        "en": "\"Hunger hurts because we fear the end, and what is war but going to fetch someone else's? Pull up endings, then, and suffering will wither at the root. I mean to sit in Olune's seat, child, the seat of the hand that closes the day. And I shall never close it again.\""
       },
       "effects": [
         {
@@ -271,8 +271,8 @@
         },
         {
           "text": {
-            "ko": "[통찰] 멈춘 사람들이 닳고 있어요. 알고 있죠?",
-            "en": "[Insight] The stopped people are wearing away. You know, don't you?"
+            "ko": "쉼터 사람들은 멈춘 채로 닳고 있어요. 알고 있죠?",
+            "en": "The people in the sanctuary are wearing away where they stand. You know that, don't you?"
           },
           "requires": [
             "house_truth_seen"
@@ -281,8 +281,8 @@
         },
         {
           "text": {
-            "ko": "당신을 막겠어요.",
-            "en": "I'll stop you."
+            "ko": "더 들을 것 없어요. 여기서 당신을 막을 거예요.",
+            "en": "I've heard enough. I'm stopping you, here and now."
           },
           "goto": "defied"
         }
@@ -291,14 +291,14 @@
     {
       "id": "fade",
       "text": {
-        "ko": "안다. 그들의 남은 시간이 내 손이 될 것이다. 그리고 내가 신이 되면 돌려준다. 하나도 빠짐없이.",
-        "en": "I know. Their remaining time will become my hand. And when I'm a god, I'll return it. Every moment."
+        "ko": "「안다. 그 아이들에게 남은 시간이 모여서 내 손이 되어 줄 테니까. 내가 신이 되는 날에 돌려줄 거란다. 한 사람도, 한순간도 빠뜨리지 않고.」",
+        "en": "\"I know. The time those children have left is being gathered up to make my hand. And on the day I become a god, I shall give it back to them, leaving out not one of them, and not one moment.\""
       },
       "options": [
         {
           "text": {
-            "ko": "돌려받은 그들은 어떻게 돼요?",
-            "en": "And what becomes of them?"
+            "ko": "돌려받으면, 그 사람들은 어떻게 되는데요?",
+            "en": "And when they get it back, what becomes of them?"
           },
           "goto": "fade2"
         }
@@ -307,14 +307,14 @@
     {
       "id": "fade2",
       "text": {
-        "ko": "그 순간에 머문다. 영원히. 고통 없이. 아이는 아이로, 연인은 연인으로. (꽃잎 하나를 손끝으로 받친다) …너는 그게 사는 게 아니라고 말하려는구나. 너는 아직 젊어서 그 말을 쉽게 하는 거다.",
-        "en": "They stay in that moment. Forever. Without pain. The child stays a child, the lovers stay lovers. (He holds up a petal with a fingertip.) ...You're about to say that isn't living. You say it easily because you're still young."
+        "ko": "「그 순간에 머무는 거지. 아이는 아이로, 연인은 연인으로, 아프지 않고, 영원히.」 꽃잎 하나를 손끝으로 받친다. 「…그건 사는 게 아니라고 말하고 싶은 얼굴이구나. 너는 아직 젊어서 그 말을 쉽게 하는 거란다.」",
+        "en": "\"They stay in that moment. The child still a child, the lovers still in love, without pain, forever.\" He holds up a petal on a fingertip. \"...I can see from your face that you'd like to tell me that isn't living. You're young yet, child. That's why it's so easy for you to say.\""
       },
       "options": [
         {
           "text": {
-            "ko": "(끝까지 듣는다)",
-            "en": "(Hear him out)"
+            "ko": "(대꾸를 삼키고 끝까지 듣는다)",
+            "en": "(Swallow your answer and hear him out)"
           },
           "goto": "why3"
         }
@@ -323,21 +323,21 @@
     {
       "id": "why3",
       "text": {
-        "ko": "나는 신이 되고 싶은 게 아니다. 나는 늙었다. 해를 잡는 손이 내 손이 아니어도 좋다. 끝이 없는 세상이면 된다. (당신을 본다) 기억해 둬라. 그날이 오면 묻겠다.",
-        "en": "I don't want to be a god. I'm old. The hand that catches the sun needn't be mine. A world without endings is enough. (He looks at you.) Remember that. When the day comes, I'll ask you."
+        "ko": "「내가 신이 되고 싶어서 이러는 줄 아느냐. 나는 늙었단다. 끝이 없는 세상만 온다면 해를 잡는 손이 내 손이 아니어도 좋아.」 노인의 눈이 당신 손에 머문다. 「이 말을 기억해 두렴. 그날이 오면 네게 물으마.」",
+        "en": "\"Do you suppose I do this because I long to be a god? I'm old. If only the world without endings comes, the hand that catches the sun needn't be mine.\" His eyes rest on your hand. \"Keep that in mind for me. When the day comes, I'll ask you.\""
       },
       "options": [
         {
           "text": {
-            "ko": "(고개를 끄덕인다)",
-            "en": "(Nod)"
+            "ko": "기억은 해 둘게요. 약속은 아니에요.",
+            "en": "I'll remember. That's not a promise."
           },
           "goto": "heard"
         },
         {
           "text": {
-            "ko": "그날 당신을 막겠어요.",
-            "en": "On that day, I'll stop you."
+            "ko": "물어볼 것 없어요. 내 답은 지금 할게요. 당신을 막겠어요.",
+            "en": "No need to wait and ask. You can have my answer now. I'm stopping you."
           },
           "goto": "defied"
         }
@@ -346,8 +346,8 @@
     {
       "id": "heard",
       "text": {
-        "ko": "들어 줘서 고맙다. 140년 동안 아무도 내 말을 끝까지 듣지 않았다. 다들 내가 읽는 이름만 들었지. …가거라. 정원은 늘 여기 있다.",
-        "en": "Thank you for listening. In a hundred and forty years no one has heard me out. They only ever listened to the names I read. ...Go. The garden will always be here."
+        "ko": "「끝까지 들어 주어서 고맙구나. 백마흔 해 동안 사람들은 내가 읽는 이름만 들었지, 내 말을 끝까지 들어 준 적은 없었단다. …이제 가 보거라. 정원은 늘 여기 있을 테니.」",
+        "en": "\"Thank you for hearing me to the end. For a hundred and forty years people listened to the names I read, and never stayed for what I had to say after. ...Go along now. The garden will always be here.\""
       },
       "effects": [
         {
@@ -364,14 +364,14 @@
     {
       "id": "wick",
       "text": {
-        "ko": "(그가 당신 손을 본다. 오래.) …심지가 있구나. 너는 내 자리에 맞는 손을 가졌다. 언젠가 그 얘기를 하자. 오늘은 아니다.",
-        "en": "(He studies your hand. For a long time.) ...There's a wick in it. You have a hand that fits my seat. We'll speak of it one day. Not today."
+        "ko": "노인이 당신 손을 두 손으로 받쳐 들고 들여다본다. 「…심지가 있구나. 내 자리에 꼭 맞는 손을 네가 가지고 태어났어. 언젠가 그 이야기를 해야겠지만, 오늘은 그만두자꾸나.」",
+        "en": "The old man takes your hand in both of his and peers into it. \"...There's a wick in it. A hand that would fit my seat exactly, and it's yours. We shall have to speak of that someday, but let's leave it for today.\""
       },
       "options": [
         {
           "text": {
-            "ko": "…",
-            "en": "..."
+            "ko": "(손을 빼낸다)",
+            "en": "(Take your hand back)"
           },
           "goto": "ask"
         }
@@ -380,8 +380,8 @@
     {
       "id": "b_torvan",
       "text": {
-        "ko": "(토르방이 숨을 멈춘다.) 물론이다. 그 아이는 다섯 살 그대로, 아프지 않고, 아버지 곁에. 영원히. 내가 신이 되면. (토르방은 대답하지 않는다. 대답하지 않는다는 게 대답이다.)",
-        "en": "(Torvan holds his breath.) Of course. She'll stay five, without pain, at her father's side. Forever. When I'm a god. (Torvan doesn't answer. Not answering is an answer.)"
+        "ko": "토르방이 숨을 멈춘다. 「돌려주다마다. 내가 신이 되면 그 아이는 다섯 살 그대로, 아픈 데 없이, 언제까지나 아버지 곁에 있을 게다.」 토르방은 대답하지 않는다. 끈을 확인하던 손이 매듭 위에 그대로 있다.",
+        "en": "Torvan stops breathing. \"But of course I can. When I'm a god she'll be at her father's side, five years old just as she is, with nothing to hurt her, for always.\" Torvan doesn't answer. The hand that was checking a strap stays where it is, on the knot."
       },
       "effects": [
         {
@@ -413,8 +413,8 @@
     {
       "id": "b_isern",
       "text": {
-        "ko": "마렌은 이미 풀렸다. 셋째 닻이 끊어진 밤에. 그 아이는 내 탑에 있다. 깨어서. 네가 오면 둘을 함께 두마. 내 학생과 그 연인을. 영원히. (이세른의 손이 떨린다.)",
-        "en": "Maren is already free — since the night the third anchor broke. He's in my tower. Awake. When you come, I'll keep the two of you together. My student and her love. Forever. (Isern's hands shake.)"
+        "ko": "「마렌은 셋째 닻이 끊어지던 밤에 벌써 풀려났단다. 지금은 내 탑에서 깨어 있지. 네가 오면 둘을 함께 있게 해 주마. 내 학생과 그 연인을, 언제까지나.」 이세른이 무언가 고쳐 말하려다 문장을 잇지 못한다.",
+        "en": "\"Maren has been free since the night the third anchor broke. He's awake now, in my tower. Come to me, and I'll let the two of you be together, my student and her love, for always.\" Isern opens her mouth to correct something, and can't finish the sentence."
       },
       "effects": [
         {
@@ -446,8 +446,8 @@
     {
       "id": "b_iren",
       "text": {
-        "ko": "이렌. 내 첫 기사가 될 아이. 신이 되면 너를 첫 번째로 고치마. 약속한다. (이렌이 무릎을 꿇는다.)",
-        "en": "Iren. You'll be my first knight. When I'm a god, I'll heal you first. I promise. (Iren kneels.)"
+        "ko": "「이렌. 내 첫 기사가 되어 줄 아이로구나. 내가 신이 되면 누구보다 너부터 고쳐 주마. 약속한단다.」 이렌의 숨이 멎었다가 돌아온다. 그리고 무릎을 꿇는다.",
+        "en": "\"Iren. The child who is to be my first knight. When I'm a god I shall heal you before anyone else. You have my promise.\" Iren's breath stops, and comes back. Then he kneels."
       },
       "effects": [
         {
@@ -479,8 +479,8 @@
     {
       "id": "defied",
       "text": {
-        "ko": "(그가 웃는다. 정원이 흐려진다. 꽃잎이 한꺼번에 떨어지기 시작하고 — 그 사이로 정원지기 석상들이 움직인다.) 그래도 된다. 문은 늘 열려 있다.",
-        "en": "(He smiles. The garden blurs. The petals all begin to fall at once — and between them, the garden's stone keepers begin to move.) That's all right. The door is always open."
+        "ko": "「막겠다고. 그래, 그래도 된단다. 문은 늘 열려 있으니까.」 노인이 웃는 채로 흐려진다. 떠 있던 꽃잎이 한꺼번에 떨어지기 시작하고, 그 사이로 정원지기 석상들이 고개를 돌린다. 전부 당신들 쪽이다.",
+        "en": "\"You'll stop me. Well, that's quite all right, child. The door is always open.\" The old man blurs, still smiling. All the floating petals begin to fall at once, and among them the garden's stone keepers turn their heads. Every one of them toward you."
       },
       "effects": [
         {
@@ -514,24 +514,15 @@
         "en": "...I didn't answer. I didn't."
       }
     },
-    {
-      "who": "isern",
-      "requires": [
-        "knows_vesperon_goal"
-      ],
-      "text": {
-        "ko": "그의 논리엔 오차가 없소. 그게 문제요. 전제가 틀렸는데 계산이 정확하면, 틀린 답이 아주 정확하게 나오지.",
-        "en": "His logic has no error. That's the problem. Get the premise wrong and calculate perfectly, and you get the wrong answer, perfectly."
-      }
-    },
+    {"who": "isern", "requires": ["knows_vesperon_goal", "!isern_memory_restored"], "text": {"ko": "그의 논리에는 오차가 없어요. 그게 문제예요. 전제가 틀렸는데 계산이 정확하면, 틀린 답이 아주 정확하게 나오거든요.", "en": "His logic contains no error, and that is precisely the problem. Start from a false premise and calculate without a slip, and you obtain the wrong answer, to a great many decimal places."}}, {"who": "isern", "requires": ["knows_vesperon_goal", "isern_memory_restored"], "text": {"ko": "그 사람 논리에는 오차가 없어. 옛날의 내 논리가 그랬지. 전제가 틀리면 계산은 정확할수록 나빠.", "en": "His logic has no error in it. Neither did mine, once. When the premise is wrong, the better the arithmetic, the worse it gets."}},
     {
       "who": "bruna",
       "requires": [
         "knows_vesperon_goal"
       ],
       "text": {
-        "ko": "세금이라니. 장례 사제한테 그 말 하면 안 되는데. …근데 나도 그렇게 생각한 적 있어.",
-        "en": "A tax. You don't say that to a funeral priest. ...But I've thought it too."
+        "ko": "세금이라니요. 장례 사제 앞에서 할 말이 따로 있지, 삽자루로 확. …근데요, 나도 그렇게 생각한 적 있어요. 비 오는 날 셋을 묻고 나서.",
+        "en": "A tax. Of all the things to say in front of a funeral priest, I could've taken the shovel to... But, well. I've thought it too. Once, after burying three in the rain."
       }
     },
     {
@@ -540,8 +531,8 @@
         "vesperon_met"
       ],
       "text": {
-        "ko": "저 할아버지, 거짓말 하나도 안 했어. 그래서 더 소름 끼쳐.",
-        "en": "That old man didn't lie once. That's what gives me the creeps."
+        "ko": "저 할아버지, 바가지를 하나도 안 씌웠어. 거짓말도 안 하고. 나 그런 장사꾼 처음 봐. 소름 끼쳐.",
+        "en": "That old man didn't overcharge us once. Didn't lie, either. I've never met a seller like that. Gives me the creeps."
       }
     },
     {
@@ -550,8 +541,8 @@
         "vesperon_met"
       ],
       "text": {
-        "ko": "예의 바른 분이시군요. 아버지보다.",
-        "en": "A courteous man. More than Father."
+        "ko": "예의 바른 분이셨습니다. 제 아버지보다도요. 그래서 자리에서 일어날 때를 놓칠 뻔했습니다.",
+        "en": "A most courteous man. More so than my father. I very nearly missed the proper moment to rise and leave."
       }
     },
     {
