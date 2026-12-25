@@ -66,6 +66,35 @@ func test_icons_have_shape_shading_and_gear_differs() -> void:
 	assert_true(seen.size() > 450, "장비 그림 %d장이 모두 다르다" % seen.size())
 
 
+## 뜻 없는 외톨이 도트(2026-12-25 사용자 지적 — 보라·흰 점이 반복됨): 둘레 여덟 칸 모두와 색이 크게 다른 점. 고치기 전 2,516개
+func test_gear_icons_have_few_stray_dots() -> void:
+	var idx := _index()
+	var total := 0
+	for id: String in idx:
+		if GearCam.slot_of(id) == "":
+			continue
+		var im := _cell(int(idx[id]))
+		var n := 0
+		for y in range(1, CELL - 1):
+			for x in range(1, CELL - 1):
+				var c := im.get_pixel(x, y)
+				if c.a < 0.5:
+					continue
+				var open := 0
+				var near := INF
+				for q: Vector2i in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)]:
+					var o := im.get_pixel(x + q.x, y + q.y)
+					if o.a < 0.5:
+						open += 1
+					else:
+						near = minf(near, absf(o.r - c.r) + absf(o.g - c.g) + absf(o.b - c.b))
+				if open <= 2 and near > 0.275:
+					n += 1
+		assert_true(n <= 12, "%s: 뜻 없는 점 %d개" % [id, n])
+		total += n
+	assert_true(total <= 600, "장비 아이콘 전체의 외톨이 점 %d개" % total)
+
+
 ## 소모품 그리기 코드를 고치고 다시 굽지 않으면 잡는다(장비는 그림 장치가 있어야 찍으므로 여기서 견주지 못한다)
 func test_consumable_atlas_is_up_to_date() -> void:
 	assert_eq(Paint.look, "soft")

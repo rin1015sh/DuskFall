@@ -24,7 +24,7 @@ func test_weapon_and_shield_compare() -> void:
 	UiText.lang = old
 
 
-## 장착 전후 겉모습(2026-12-25): 보이는 장비는 두 모습이 다르고, 반지는 만들지 않으며, 실제 장비는 그대로
+## 장착 전후 겉모습(2026-12-25): 보이는 장비는 두 모습이 다르고, 반지는 손·목걸이는 초상 그림으로 보여 주며, 실제 장비는 그대로
 func test_wear_preview_looks() -> void:
 	const WearPreview := preload("res://scenes/ui/wear_preview.gd")
 	var c: Node = own(Builder.build(Builder.default_spec("fighter", 3))["creature"])
@@ -34,5 +34,10 @@ func test_wear_preview_looks() -> void:
 	assert_eq(str(lk[1]["weapon"]["design"].get("blade", "")), str(preload("res://scripts/rules/gear_design.gd").row("titanfeller_greatsword")["parts"]["blade"]))
 	assert_true((lk[1]["offhand"] as Dictionary).is_empty(), "두손 무기는 방패를 내린다")
 	assert_eq(str(WearPreview.looks(c, "longbow")[1]["set"]), "ranged", "활은 원거리 묶음으로 보여 준다")
-	assert_true(WearPreview.looks(c, "ring_of_protection").is_empty(), "반지는 겉모습이 없다")
+	var rg: Array = WearPreview.looks(c, "ring_of_protection")  # 반지는 손 그림으로(맨손 → 낀 손)
+	assert_eq([rg[0]["ring"], rg[1]["ring"]], ["", "ring_of_protection"])
+	var am: Array = WearPreview.looks(c, "rimeshard_amulet")
+	assert_true((am[0]["amulet_look"] as Dictionary).is_empty() and str(am[1]["amulet_look"]["form"]["pend"]) == "shard", "목걸이는 상징까지 모습에 들어간다")
+	for id: String in ["ring_of_protection", "rimeshard_amulet"]:
+		assert_true(own(WearPreview.make(c, id)) != null, "%s: 장착 전후 그림" % id)
 	assert_eq(c.equipment, before)

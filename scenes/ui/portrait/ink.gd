@@ -10,7 +10,7 @@ const FIX := 0
 const SKIN := 1
 const MARK := 16
 const CLEAR := 20
-const SLOTS := 21
+const SLOTS := 24  # 20 = 지움, 21 갑옷 둘째 색, 22 돌·상징, 23 목걸이 쇠·줄
 const INK := Color(0.04, 0.03, 0.05)
 
 ## 사람 얼굴이 아닌 머리(anatomy.skull → 부품). 나머지 해골 모양은 사람 얼굴에 부위를 얹는다(_face_skull)
@@ -70,7 +70,7 @@ func lay(n: String, oy := 0) -> void:
 		for x in w:
 			var v := _px[s + x]
 			if v != 0:
-				buf[d + x] = v if v <= CLEAR * 7 else 0
+				buf[d + x] = v if v <= CLEAR * 7 or v > CLEAR * 7 + 7 else 0
 
 
 ## 부품이 살에 드리우는 그늘: (ox, oy)만큼 밀린 자리의 살을 한 단 어둡게
@@ -192,7 +192,9 @@ static func _palette(lk: Dictionary, skin_kind: String) -> PackedInt32Array:
 	var shape := head_shape(lk)
 	var hk := "cloth" if shape in ["hood", "hat", "cavalier", "headband"] else "metal"
 	var hdef: Color = {"hood": Color("#3e4a34"), "hat": Color("#283c74"), "cavalier": Color("#4a2a5a"), "headband": Color("#8a2e2a"), "circlet": Color("#d8b04a"), "crown": Color("#d8b04a"), "mask": Color("#c8b070")}.get(shape, Color("#9a9ea6"))
-	var trim := str((ar.get("form", {}) as Dictionary).get("trim", ""))
+	var af: Dictionary = ar.get("form", {})
+	var gc: Dictionary = (lk.get("amulet_look", {}) as Dictionary).get("form", {})
+	var trim := str(af.get("trim", ""))
 	var e := _m(eye, 1.25)
 	e = Color(e.r + 0.05, e.g + 0.05, e.b + 0.05)
 	var white := Color(0.86, 0.84, 0.8).lerp(skin, 0.12)
@@ -209,7 +211,8 @@ static func _palette(lk: Dictionary, skin_kind: String) -> PackedInt32Array:
 		ramp(Color("#6a4426"), "leather"), ramp(hex(lk.get("horn_color"), "#5a4a4c"), "leather"),
 		ramp(look_color(hl, hdef), look_kind(hl, hk)), ramp(Color(str(hf.get("accent", hf.get("trim", "#d0b870")))), "metal" if str(hf.get("crest", "")) != "plume" else "cloth"),
 		ramp(look_color(cl, Color("#4e3a5e")), "cloth"), [skin.lerp(_m(mc, 0.62), 0.8), skin.lerp(mc, 0.85), _m(skin, 1.1).lerp(Color(1, 0.85, 0.75), 0.3), skin, skin, skin, skin],
-		ramp(_m(skin, 1.12).lerp(Color(0.92, 0.84, 0.68), 0.32), "hide"), ramp(Color("#8a7256"), "hair"), ramp(Color("#6f8a3e"), "cloth")]
+		ramp(_m(skin, 1.12).lerp(Color(0.92, 0.84, 0.68), 0.32), "hide"), ramp(Color(str(af.get("bone", "#8a7256"))), "hide" if af.has("bone") else "hair"), ramp(Color("#6f8a3e"), "cloth"),
+		ramp(skin, "skin"), ramp(Color(str(af.get("c2", "#5a5060"))), "cloth"), ramp(Color(str(gc.get("gem", af.get("gem", "#c9a24a")))), "metal"), ramp(Color(str(gc.get("main", "#c9a24a"))), "metal")]
 	var out := PackedInt32Array()
 	out.resize(SLOTS * 7 + 1)
 	for s in rows.size():
@@ -444,14 +447,13 @@ func body(lk: Dictionary, sz: String, creature: bool) -> void:
 			pat = "robe"
 		elif pat == "":
 			pat = "plate" if look_kind(ar, "metal") == "metal" else ("hide" if fam == "hide" or str(ar.get("material", "")).contains("hide") else "leather")
-		lay(pat + sz)
+		var bd := "b_" + str(form.get("body", "")) + sz  # 디자인 몸통(tools/art/portrait_ink/gear.py), 없으면 무늬
+		lay(bd if has_part(bd) else pat + sz)
+		lay("chest_" + str(form.get("chest", "")) + sz)
 		var collar := str(form.get("collar", ""))
-		if collar in ["high", "fur"]:
-			lay("collar_" + collar + sz)
+		lay(("neck_" if has_part("neck_" + collar + sz) else "collar_") + collar + sz)
 		var paul := str(form.get("pauldron", ""))
-		if paul == "mantle":
-			lay("mantle" + sz)
-		elif has_part("paul_" + paul + sz):
+		if has_part("paul_" + paul + sz):
 			lay("paul_" + paul + sz)
 		elif pat == "plate" and fam in ["", "heavy"]:
 			lay("paul_layered" + sz)
@@ -460,6 +462,10 @@ func body(lk: Dictionary, sz: String, creature: bool) -> void:
 			lay(("chain_jewel" if p == "chain" else p) + sz)
 	if not (lk.get("cloak_look", {}) as Dictionary).is_empty():
 		lay("cloak" + sz)
+	var am: Dictionary = (lk.get("amulet_look", {}) as Dictionary).get("form", {})
+	if not am.is_empty():
+		lay("cord_" + str(am["cord"]) + sz)
+		lay("pend_" + str(am["pend"]) + sz)
 
 
 func head_gear(lk: Dictionary) -> void:

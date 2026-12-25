@@ -7,6 +7,7 @@ const Kit := preload("res://scenes/battle/gear_kit.gd")
 const Suit := preload("res://scenes/battle/gear_suit.gd")
 const Armor := preload("res://scenes/battle/doll_armor.gd")
 const Cloth := preload("res://scenes/battle/doll_cloth.gd")
+const Glove := preload("res://scenes/battle/gear_glove.gd")
 const Design := preload("res://scripts/rules/gear_design.gd")
 enum K { SKIN, CLOTH, LEATHER, METAL, HAIR, WOOD, BLADE }
 const KIND := {"cloth": K.CLOTH, "leather": K.LEATHER, "metal": K.METAL, "wood": K.WOOD, "skin": K.SKIN, "fur": K.HAIR}
@@ -409,19 +410,10 @@ static func hands(r: Node3D, d: Dictionary, ar: float, arm: float) -> void:
 		var s: float = SIDES[sd]
 		var hn: Node3D = r.j["hand_" + sd]
 		var el: Node3D = r.j["elbow_" + sd]
-		var gk := 1.16 if base in ["gauntlet", "vambrace_g", "mitten"] else 1.0
-		var f_m: Material = m["shade"]
+		var gk := 1.08 if base in ["gauntlet", "mitten"] else 1.0
 		var fur_or: Material = m["c2"]
 		if not base in ["bracer", "vambrace"]:
-			var palm: Material = m["main"] if base != "wraps" else m["plain"]
-			r._box(hn, Vector3(ar * 2.2, ar * 1.7, ar * 1.5) * gk, palm, Vector3(0, -0.6, 0.2))
-			if r.look.has("photo"):  # 아이콘은 손가락까지(인형 키에서는 손 전체가 네 도트라 한 덩어리)
-				_fingers(r, hn, s, ar * gk, base, m)
-			elif base != "fingerless":
-				r._box(hn, Vector3(ar * (2.0 if base != "mitten" else 2.2), ar * 1.1, ar * 1.3) * gk, f_m if base != "wraps" else m["c2"], Vector3(0, -0.6 - ar * 1.3 * gk, 0.55), Vector3(-22, 0, 0))
-				r._box(hn, Vector3(ar * 0.7, ar * 1.1, ar * 0.7) * gk, m["plain"], Vector3(-s * ar * 1.2 * gk, -0.5, 0.7), Vector3(0, 0, -s * 20.0))
-			else:
-				Armor.ring(r, hn, ar * 1.3, ar * 1.3, 0.8, m["trim"], Vector3(0, -0.8 - ar * 0.7, 0.2), Vector3.ZERO, Vector3(1, 1, 0.8), 8)
+			Glove.hand(r, hn, s, ar * gk, base, m, "tabs" in str(d.get("deco", "")))
 		match base:
 			"glove", "fingerless":
 				Armor.ring(r, el, ar + 0.35, ar + 0.5, arm * 0.1, m["main"], Vector3(0, -arm * 0.4, 0), Vector3.ZERO, Vector3.ONE, 10)
@@ -431,7 +423,6 @@ static func hands(r: Node3D, d: Dictionary, ar: float, arm: float) -> void:
 			"wraps":  # 엇갈려 감은 천
 				for k in 5:
 					Armor.ring(r, el, ar + 0.4, ar + 0.5, 1.3, m["main"] if k % 2 == 0 else m["c2"], Vector3(0, -arm * 0.14 - k * 1.25, 0), Vector3(0, 0, 11.0 * (1 if k % 2 == 0 else -1)), Vector3.ONE, 10)
-				Armor.ring(r, hn, ar * 1.25, ar * 1.25, 1.1, m["c2"], Vector3(0, -1.0, 0.2), Vector3(0, 0, 18), Vector3(1, 1, 0.85), 8)
 			"mitten":
 				Armor.ring(r, el, ar + 0.5, ar + 1.2, arm * 0.14, m["main"], Vector3(0, -arm * 0.36, 0), Vector3.ZERO, Vector3.ONE, 10)
 			"bracer", "vambrace":  # 팔뚝만: 가죽 받침 + 판
@@ -441,10 +432,7 @@ static func hands(r: Node3D, d: Dictionary, ar: float, arm: float) -> void:
 			"gauntlet":  # 판 건틀릿: 겹 손목 + 손등 판
 				Armor.ring(r, el, ar + 1.5, ar + 0.5, arm * 0.2, m["plain"], Vector3(0, -arm * 0.34, 0), Vector3.ZERO, Vector3.ONE, 8)
 				Armor.ring(r, el, ar + 1.6, ar + 1.6, 0.9, m["trim"], Vector3(0, -arm * 0.24, 0), Vector3.ZERO, Vector3.ONE, 8)
-				r._box(hn, Vector3(ar * 2.5, ar * 1.5, 0.9), m["lite"], Vector3(0, -0.4, ar * 0.98), Vector3(4, 0, 0))
-				for k in 3:
-					r._box(hn, Vector3(ar * 0.66, ar * 1.0, 0.9), m["plain"], Vector3((k - 1) * ar * 0.78, -0.6 - ar * 1.4, ar * 0.95), Vector3(-22, 0, 0))
-		var front := ar * 0.75 * gk + 0.35  # 손등(앞) 면
+		var front := ar * 0.66 * gk + 0.25  # 손등(앞) 면
 		if base in ["bracer", "vambrace"]:  # 손이 맨손이면 장식은 팔뚝 판에
 			hn = _at(el, Vector3(0, -arm * 0.27, 0))
 			front = ar + 0.85
@@ -459,21 +447,22 @@ static func hands(r: Node3D, d: Dictionary, ar: float, arm: float) -> void:
 						r._ball(el, 1.4, m["fur"], Vector3(sin(a) * (ar + 0.4), -arm * 0.3, cos(a) * (ar + 0.4)))
 				"lace":  # 물결 소맷단
 					Suit.drape(r, el, ar + 0.6, ar * 1.9, arm * 0.14, -180, 180, "points", 1.4, fur_or, Vector3(0, -arm * 0.28, 0), Vector3(1, -1, 1))
-				"knuckles":  # 마디 쇠
-					r._box(hn, Vector3(ar * 2.4, 1.2, 1.2), m["trim"], Vector3(0, -0.6 - ar * 0.7, front), Vector3(-8, 0, 0))
+				"knuckles":  # 손가락 뿌리에 두른 마디 쇠
+					Armor.ring(r, hn, ar * 1.06, ar * 1.02, 1.3, m["trim"], Vector3(0, -ar * 1.42, 0.2), Vector3.ZERO, Vector3(1, 1, 0.62), 12)
+				"brass":  # 두툼한 주먹 덮개: 손을 감싸는 휜 판 + 마디 넷
+					Armor.ring(r, hn, ar * 1.14, ar * 1.1, ar * 0.9, m["trim"], Vector3(0, -ar * 1.2, 0.25), Vector3.ZERO, Vector3(1, 1, 0.7), 12)
+					for k in 4:
+						r._ball(hn, ar * 0.34, m["trim"], Vector3((k - 1.5) * ar * 0.52, -ar * 1.5, ar * 0.62), Vector3(1, 0.9, 0.9))
+				"claws":  # 손끝에 이어 붙인 발톱(짧은 장갑은 손가락 뿌리에서)
+					var cy := (2.55 if base != "fingerless" else 1.85) if r.look.has("photo") else 2.1
 					for k in 3:
-						r._ball(hn, 0.75, m["trim"], Vector3((k - 1) * ar * 0.8, -0.6 - ar * 0.7, front + 0.6))
-				"brass":  # 두툼한 주먹 덮개
-					r._box(hn, Vector3(ar * 2.7, ar * 1.3, 1.6), m["trim"], Vector3(0, -0.8 - ar * 0.5, front + 0.3), Vector3(-6, 0, 0))
-				"claws":
-					for k in 3:
-						Kit.spike(r, hn, Vector3((k - 1) * ar * 0.7, -0.6 - ar * 1.7, 0.9), Vector3(0, -1, 0.45), 0.55, 2.4, m["bone"])
+						Kit.spike(r, hn, Vector3((k - 1) * ar * 0.56, -ar * (cy - absf(k - 1) * 0.18), 0.1), Vector3((k - 1) * 0.12, -1, -0.15), 0.62, 2.3, m["bone"])
 				"gem":
 					Kit.ring(r, hn, Vector3(0, -0.5, front), 1.2, 0.7, m["trim"])
 					r._ball(hn, 1.0, m["gem"], Vector3(0, -0.5, front + 0.1), Vector3(1, 1, 0.6))
 				"eye":
-					r._ball(hn, 1.3, m["bone"], Vector3(0, -0.5, front), Vector3(1.2, 0.8, 0.5))
-					r._ball(hn, 0.7, m["glow"], Vector3(0, -0.5, front + 0.5), Vector3(1, 1, 0.6))
+					r._ball(hn, 1.5, m["bone"], Vector3(0, -0.5, front), Vector3(1.3, 0.85, 0.5))
+					r._ball(hn, 0.95, m["glow"], Vector3(0, -0.5, front + 0.5), Vector3(1, 1, 0.6))
 				"sun", "star":
 					for k in (6 if e == "sun" else 4):
 						var a2 := TAU * k / (6.0 if e == "sun" else 4.0)
@@ -497,9 +486,6 @@ static func hands(r: Node3D, d: Dictionary, ar: float, arm: float) -> void:
 						Kit.spike(r, el, Vector3(s * (ar + 0.7), -arm * (0.2 + k * 0.09), 0.6), Vector3(s, 0.4, 0.3), 0.45, 1.5, m["trim"])
 				"bowguard":  # 시위 막이 긴 판
 					Kit.plate(r, _at(el, Vector3(0, -arm * 0.28, ar + 0.7)), Kit.pts([-1.6, -3.4, 1.6, -3.4, 2.0, 2.0, 0, 3.8, -2.0, 2.0]), m["trim"], 0.8)
-				"tabs":  # 손가락 덧댐(궁수·소매치기)
-					for k in 2:
-						r._box(hn, Vector3(ar * 0.66, ar * 0.9, 0.7), fur_or, Vector3((k - 0.5) * ar * 0.86, -0.8 - ar * 1.4, front - 0.1), Vector3(-22, 0, 0))
 				"gears":
 					Kit.ring(r, hn, Vector3(0, -0.4, front), 1.5, 0.9, m["trim"])
 					for k in 6:
@@ -507,9 +493,6 @@ static func hands(r: Node3D, d: Dictionary, ar: float, arm: float) -> void:
 						r._box(hn, Vector3(0.8, 0.8, 0.7), m["trim"], Vector3(sin(a3) * 2.0, -0.4 + cos(a3) * 2.0, front), Vector3(0, 0, -rad_to_deg(a3)))
 					for k in 2:
 						Kit.seg(r, el, Vector3((k - 0.5) * 2.0, -arm * 0.42, ar + 0.8), Vector3((k - 0.5) * 2.0, -arm * 0.16, ar + 1.0), 0.55, 0.55, m["trim"])
-				"studs":
-					for k in 4:
-						r._ball(hn, 0.55, m["trim"], Vector3((k % 2 - 0.5) * 2.0, 0.2 - (k / 2) * 1.6, front))
 				"feathers":  # 손목 깃
 					for k in 4:
 						var n := _at(el, Vector3(s * (ar + 0.4) * (0.4 + 0.2 * k), -arm * 0.36, 1.4 - k * 1.1), Vector3(0, s * (30.0 + k * 34.0), s * -14.0))
@@ -520,33 +503,12 @@ static func hands(r: Node3D, d: Dictionary, ar: float, arm: float) -> void:
 				"shield":  # 손등에 겹친 둥근 작은 방패
 					Armor.ring(r, el, 0.1, 3.4, 1.0, m["trim"], Vector3(0, -arm * 0.34, ar + 1.0), Vector3(90, 0, 0), Vector3.ONE, 10)
 					r._ball(el, 1.1, m["gem"], Vector3(0, -arm * 0.34, ar + 1.6), Vector3(1, 1, 0.6))
-				"notes":  # 소맷단 단추 줄
+				"wire":  # 손목에 감은 쇠줄
 					for k in 3:
-						r._ball(el, 0.6, m["trim"], Vector3(0, -arm * (0.2 + k * 0.08), ar + 0.9))
-				"chain":
-					Kit.chain(r, el, Vector3(-1.2, -arm * 0.2, ar + 0.9), Vector3(1.4, -arm * 0.46, ar + 0.9), 5, m["trim"])
+						Armor.ring(r, el, ar + 0.8, ar + 0.8, 0.75, m["trim"], Vector3(0, -arm * (0.18 + k * 0.1), 0), Vector3(0, 0, 13), Vector3.ONE, 12)
 				"bones":  # 손가락 뼈 덧그림
 					for k in 3:
 						Kit.seg(r, hn, Vector3((k - 1) * ar * 0.72, 0.4, front), Vector3((k - 1) * ar * 0.78, -0.6 - ar * 1.7, front + 0.2), 0.4, 0.4, m["bone"])
-				"runes":
-					for k in 3:
-						r._box(el, Vector3(1.5 if k != 1 else 0.8, 0.8, 0.5), m["glow"], Vector3(0, -arm * (0.2 + k * 0.08), ar + 0.9))
-
-
-static func _fingers(r: Node3D, hn: Node3D, s: float, a: float, base: String, m: Dictionary) -> void:
-	var skin_tip := base == "fingerless"
-	var mt: Material = m["c2"] if base == "wraps" else m["plain"]
-	var ln := 0.55 if skin_tip else 1.0
-	if base == "mitten":
-		r._ball(hn, a * 1.12, m["plain"], Vector3(0, -0.6 - a * 1.5, 0.3), Vector3(1, 1.15, 0.72))
-	else:
-		for k in 4:
-			var x := (k - 1.5) * a * 0.56
-			var tip := (1.75 - absf(k - 1.4) * 0.22) * ln
-			Kit.seg(r, hn, Vector3(x, -0.6 - a * 0.7, 0.2), Vector3(x * 1.16, -0.6 - a * (0.8 + tip), 0.4), a * 0.29, a * 0.25, mt if k % 2 == 0 else m["shade"])
-			if skin_tip:
-				Armor.ring(r, hn, a * 0.33, a * 0.33, 0.5, m["trim"], Vector3(x * 1.14, -0.6 - a * (0.8 + tip), 0.4), Vector3.ZERO, Vector3.ONE, 8)
-	Kit.seg(r, hn, Vector3(-s * a * 0.9, -0.2, 0.4), Vector3(-s * a * 1.75, -0.6 - a * 0.85 * ln, 0.8), a * 0.34, a * 0.28, mt)
 
 
 # ---------- 발 ----------
@@ -642,9 +604,6 @@ static func feet(r: Node3D, d: Dictionary, lr: float, shin: float) -> void:
 					for k in 2:
 						var x := (k - 0.5) * 2.2
 						Kit.seg(r, kn, Vector3(x * 0.4, -shin + 1.4, fz - 0.2), Vector3(x, ty - 0.8, fz + 0.1), 0.4, 0.35, m["glow"])
-				"runes":
-					for k in 3:
-						r._box(kn, Vector3(1.6 if k != 1 else 0.8, 0.9, 0.6), m["glow"], Vector3(0, ty - 1.4 - k * h * 0.24, fz + 0.1))
 				"cracks":
 					Kit.seg(r, kn, Vector3(-1.0, ty - 1.0, fz), Vector3(0.4, ty - h * 0.45, fz), 0.42, 0.42, m["glow"])
 					Kit.seg(r, kn, Vector3(0.4, ty - h * 0.45, fz), Vector3(-0.6, ty - h * 0.85, fz - 0.2), 0.42, 0.3, m["glow"])

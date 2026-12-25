@@ -1,5 +1,6 @@
 extends RefCounted
-## 반지·목걸이 모형(2026-12-25 — 아이콘 사진용. 인형 키 52도트에서는 한 도트가 안 돼 착용 모습에는 그리지 않는다).
+## 반지·목걸이 모형(2026-12-25 — 아이콘 사진, 카드의 손 그림 trinket_preview.gd). 인형(키 52도트)에는 목걸이만 줄과 펜던트로 간추려 건다(worn) —
+## 반지는 한 도트가 되어 뜻 없는 점으로 보이므로 맵에는 찍지 않는다.
 ## 디자인 부품: band(고리)·cord(줄) + setting(물림 테) + motif(가운데 상징) + deco. 상징은 아이템 이름·효과에서 고른다.
 
 const Kit := preload("res://scenes/battle/gear_kit.gd")
@@ -124,6 +125,26 @@ static func _ring(r: Node3D, pivot: Node3D, ds: Dictionary, m: Dictionary) -> vo
 
 
 # ---------- 목걸이 ----------
+
+## 인형에 건 목걸이(모습 amulet_look — gear_design.gd amulet_look): 끊기지 않는 V자 줄 하나와 세 도트 펜던트. 깃이 높으면 펜던트만 보인다
+static func worn(r: Node3D, lk: Dictionary, dm: Dictionary, over: float) -> void:
+	var f: Dictionary = lk["form"]
+	var ch: Node3D = r.j["chest"]
+	var z: float = float(dm["depth"]) + over
+	var top := Vector3(float(dm["sh"]) * 0.44, float(dm["torso"]) * 0.98, z - 0.9)
+	var at := Vector3(0, float(dm["torso"]) * 0.84, z)  # 가슴 문장 위쪽 — 겹치면 얼룩이 된다
+	var cord: Material = r._mat(Color(str(f["main"])).darkened(0.1), 0, K.LEATHER)
+	for s: float in [-1.0, 1.0]:
+		Kit.seg(r, ch, Vector3(top.x * s, top.y, top.z), at, 0.62, 0.62, cord)
+	var gem: Material = r._mat(Color(str(f["gem"])), 0, K.METAL)
+	match str(f["pend"]):
+		"round", "eye", "star":
+			r._ball(ch, 1.55, gem, at + Vector3(0, -0.8, 0.2), Vector3(1, 1, 0.6))
+		"square", "mask", "bell":
+			r._box(ch, Vector3(2.6, 2.9, 0.9), gem, at + Vector3(0, -1.0, 0.2))
+		_:
+			r._ball(ch, 1.5, gem, at + Vector3(0, -1.0, 0.2), Vector3(0.85, 1.35, 0.6))
+
 
 static func _amulet(r: Node3D, pivot: Node3D, ds: Dictionary, m: Dictionary) -> void:
 	var g := _n(pivot, Vector3.ZERO, Vector3(0, -8, 0))

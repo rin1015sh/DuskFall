@@ -51,8 +51,8 @@ def thin(p,n=40):
     for x,y in pts:
         if 0<=x<W and 0<=y<H: m[y,x]=True
     return m
-SLOTS=['fix','skin','hair','brow','eye','lip','tunic','acc','acc2','armor','trim','strap','horn','hat','hatacc','cloak','mark','belly','fur','leaf','clear']
-FIX,SKIN,HAIR,BROW,EYE,LIP,TUNIC,ACC,ACC2,ARMOR,TRIM,STRAP,HORN,HAT,HATACC,CLOAK,MARK,BELLY,FUR,LEAF,CLEAR=range(21)
+SLOTS=['fix','skin','hair','brow','eye','lip','tunic','acc','acc2','armor','trim','strap','horn','hat','hatacc','cloak','mark','belly','fur','leaf','clear','gear2','gem','cord']
+FIX,SKIN,HAIR,BROW,EYE,LIP,TUNIC,ACC,ACC2,ARMOR,TRIM,STRAP,HORN,HAT,HATACC,CLOAK,MARK,BELLY,FUR,LEAF,CLEAR,GEAR2,GEM,CORD=range(24)
 # fix: 0 먹 1 흰빛 2 흰자 3 흰자 그늘 4 입안 5 이 6 이 그늘 | eye: 0 테 1 짙은 눈동자 2 밝은 눈동자 3 빛 | lip: 0 윗입술 1 아랫입술 2 빛 3 눈구석 분홍
 class Ramp:
     def __init__(s,slot): s.slot=slot

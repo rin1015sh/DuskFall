@@ -330,6 +330,8 @@ func _ready() -> void:
 		sheet.show_for(world, selected)
 		if args.has("card"):
 			sheet.open_card.call_deferred(str(args["card"]))  # 캡처용: --sheet=1 --card=<아이템>(세부 카드 — 장착 전후 모습)
+	if args.has("loot"):
+		dialog_ui.open_first_loot.call_deferred(str(args["loot"]))  # 캡처용: --loot=1(가장 가까운 상자) 또는 --loot=<아이템,…>(그 물건을 담아 연다)
 	if args.has("flags"):
 		# 캡처·시험용: --flags=플래그,플래그 세계 플래그를 켜고 맵 flag_effects 적용, --journal=1 일지 창
 		if not world.has("flags"):

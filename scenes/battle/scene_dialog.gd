@@ -177,6 +177,23 @@ func _open_loot(cell: Vector2i, corpse: Node) -> void:
 		s.loot_win.open_object(s, cell)
 
 
+## 캡처용(--loot=): 고른 캐릭터에게 가장 가까운 상자를 연다. 아이템 id를 적으면 그 물건을 담아서
+func open_first_loot(what: String) -> void:
+	var objs: Dictionary = s.world["grid"].objects
+	var me: Vector2i = s.world["grid"].cell_of(s.selected)
+	var at := Vector2i(-1, -1)
+	for cell: Vector2i in objs:
+		if ((objs[cell] as Dictionary).has("loot") or not what in ["", "true", "1"]) and (at.x < 0 or (cell - me).length() < (at - me).length()):
+			at = cell
+	if at.x < 0:
+		return
+	if not what in ["", "true", "1"]:
+		objs[at]["loot"] = {}
+		for id in what.split(",", false):
+			objs[at]["loot"][id] = 1
+	_open_loot(at, null)
+
+
 # ---------- 상점 창(scenes/ui/shop_window.gd) ----------
 
 

@@ -1,6 +1,6 @@
 extends SceneTree
-## 초상 확인 시트: 줄마다 한 갈래(인물·클래스·종족·머리 모양·눈·수염·표정·몬스터).
-##   godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> [--rows=people,class,species,hair,eyes,beard,mood,monster] [--scale=3] [--classic=1] [--cols=12] [--ids=a,b(몬스터)]
+## 초상 확인 시트: 줄마다 한 갈래(인물·클래스·종족·머리 모양·눈·수염·표정·장비·몬스터).
+##   godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> [--rows=people,class,species,hair,eyes,beard,mood,gear,monster] [--scale=3] [--classic=1] [--cols=12] [--ids=a,b(몬스터)]
 
 var _done := false
 
@@ -50,6 +50,16 @@ func _process(_d: float) -> bool:
 				for m: String in P.MOODS:
 					var a: Dictionary = App.defaults("human", "", "body_f" if items.size() % 2 else "body_m")
 					items.append([Cut.look_for("human", a, ""), 0, m])
+			"gear":  # 장비 입은 초상: --ids=<갑옷 또는 목걸이,…> --worn=<늘 함께 입는 갑옷>
+				var db_eq: GDScript = load("res://scripts/rules/gear_design.gd")
+				for id in _arg("ids", "plate_armor").split(","):
+					var slot := str(db.get_entry("item", id).get("slot", "armor")) if db.has_entry("item", id) else "armor"
+					var lk: Dictionary = Cut.look_for("human", App.defaults("human", "", "body_f" if items.size() % 2 else "body_m"), "", {"armor": id if slot == "armor" else _arg("worn", "")})
+					if slot == "amulet":
+						lk["amulet_look"] = db_eq.amulet_look(id)
+					elif slot == "head":
+						lk["head_look"] = Cut.item_look(id)
+					items.append([lk, 0])
 			"monster":
 				var ids := _arg("ids", "goblin_warrior,ogre")
 				if ids == "all":  # 데이터의 몬스터 전부

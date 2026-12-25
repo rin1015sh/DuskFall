@@ -78,7 +78,7 @@
   소모품 그리기: icon_paint.gd = 엔진(법선 도형 ellipse·rect·rod·poly, bevel·ridge·glint·outline) + 종류 틀(물약·두루마리·던지는 것), 음식 icon_food.gd.
   물약 = 병 몸통 법선(공·통·원뿔) + 두꺼운 유리 둘레·빈 속·액체·수면·반사광·흰 반달 빛(icon_paint.flask·vessel — 기름·산·독 병도).
 - 등급 표시(2026-12-25): 칸 = `ui_style.item_slot(등급)`(테두리 + 옅은 바탕) + `rarity_mark.gd` 마름모 1~4개(색을 못 가려도 읽힘). 소지품·장비·전리품 칸.
-- 장착 전후(2026-12-25): 아이템 카드 아래 `wear_preview.gd` — 지금 모습 › 장착하면(Cutout.look_with로 장비를 바꾸지 않고 잰다, 누르면 돌아감). 글이 길면 카드 오른쪽에 세로로(item_card.fit). 전설은 내력 한 줄(gear_designs story). 캡처 `--give=<id> --sheet=1 --card=<id>`.
+- 장착 전후(2026-12-25): 아이템 카드 아래 `wear_preview.gd` — 지금 모습 › 장착하면(Cutout.look_with로 장비를 바꾸지 않고 잰다, 누르면 돌아감). 반지는 손을, 목걸이는 초상의 목 자리를 크게(`trinket_preview.gd`). 글이 길면 카드 오른쪽에 세로로(item_card.fit). 전설은 내력 한 줄(gear_designs story). 캡처 `--give=<id> --sheet=1 --card=<id>`, 전리품 창 `--loot=<id,…>`(가까운 상자에 담아 연다), 창 크기는 `--` 앞에 `--resolution 1180x820`.
 - 획득 알림: 희귀 이상 장비는 그림을 48도트로 키우고 등급을 적는다(notify_feed._grand — 0.3초), 전설은 화면 위 큰 글에 이름도.
 - 은신 중 적 시야 원뿔(highlights.gd _explore_marks)은 본체가 보이는 적만 — scenes/battle/cone_view.gd(파티가 볼 수 있고 화면 안, 묶음이 바뀌면 다시 그림). 그림만 숨기고 발견 판정은 그대로.
 

@@ -120,7 +120,7 @@
 | 무엇 | 원본 → 결과 | 명령 | 언제 다시 |
 | --- | --- | --- | --- |
 | 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT·나무 잎 다시 찍기 LEAF_C는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
-| 얼굴 초상(사람·몬스터 전부) | tools/art/portrait_ink/*.py → assets/portrait/parts.png·parts.json(부품 461개, 96×112도트 기준) | `python3 tools/art/portrait_ink/bake.py` 후 `godot --headless --path . --import`. 확인 `godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> --rows=people,class,species,hair,beard,mood,monster --ids=all` | 머리·수염·눈·갑옷 무늬·모자·몬스터 머리를 더하거나 고칠 때(docs/tech/doll.md 초상) |
+| 얼굴 초상(사람·몬스터 전부) | tools/art/portrait_ink/*.py → assets/portrait/parts.png·parts.json(부품 653개, 96×112도트 기준) | `python3 tools/art/portrait_ink/bake.py` 후 `godot --headless --path . --import`. 확인 `godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> --rows=people,class,species,hair,beard,mood,monster --ids=all`, 장비 `--rows=gear --ids=<갑옷·목걸이>` | 머리·수염·눈·갑옷 무늬·모자·몬스터 머리를 더하거나 고칠 때(docs/tech/doll.md 초상) |
 | 바닥 장식(풀·꽃·돌멩이·잎·폐허 윗돌) | 코드로 그림 → assets/pixel_decor | `python3 tools/make_decor.py` | 바닥 그림 색이 바뀌거나 장식 추가 |
 | 벽 갓돌(윗면 판석·앞 턱 띠, 돌·이끼, 솟은 벽 윗면 어둠) | 코드로 그림 → assets/pixel_decor/wall_cap.png | `python3 tools/make_wall_cap.py` 뒤 `godot --headless --path . --import` | 벽 윗면 색·판석 모양을 바꿀 때 |
 | 몬스터 도트 | assets/monsters(원화) → assets/pixel_actors | `python3 tools/pixelize_actors.py` | 몬스터 그림 추가·교체 |
@@ -279,6 +279,7 @@
 | 2026-12-24 | 나무는 땅에 앉힌다: 식물 둘레 선은 옅게, 바닥에 수관 그늘, 밑동 앞 풀 포기, 잎·줄기 색은 잔디 색상 쪽으로([전후](samples/relief_edges/tree_ground_before_after.png), plant_ground.gd) | 사용자 지적: 나무가 잔디와 어우러지지 않음 — 까만 테·끊긴 뿌리·혼자 밝은 잎·주황 줄기·없는 그늘이 원인 |
 | 2026-12-24 | 활엽수·덤불 잎도 한 방향으로 흐르는 결로 그린다([전후](samples/relief_edges/leaf_before_after.png), ink_broad.py) | 사용자 지적: 잎 자체가 안 맞는 느낌 — 활엽수만 동그란 알갱이라 잔디·상록수와 그림체가 달랐다 |
 | 2026-12-25 | 장비는 아이템마다 손으로 정한 디자인 한 줄 — 아이콘은 입은 모형의 사진. 등급은 크기·금색·빛이 아니라 만듦새로([체계](GEAR_DESIGN.md), [검토](../review/2026-12-25_gear_looks.md), [전후](samples/gear_design/before_after.png)). 2026-12-12의 등급 형태 부품·크기 배율·2D 장비 아이콘을 대신한다 | 사용자: 아이콘이 다 같아 보이고 좋은 무기의 외형이 확확 변해야 한다 |
+| 2026-12-25 | 장비 그림의 점은 뜻이 있을 때만: 무늬는 두 도트 이상, 단·버클은 번쩍이지 않게, 같은 보석·룬을 돌려 쓰지 않음. 장갑은 손 모양으로 새로. 반지는 맵 인형에 찍지 않고 카드의 손 그림으로([전후](samples/gear_design/dots_gloves_before_after.png), [검토](../review/2026-12-25_gear_looks.md)) | 사용자 지적: 뜻 없어 보이는 보라·흰 점이 반복됨, 장갑 손바닥이 각지고 큼 |
 
 ## 5. 할 일 (아트)
 

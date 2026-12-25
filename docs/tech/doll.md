@@ -79,7 +79,7 @@
 - 구운 부품 그림 한 장(assets/portrait/parts.png + parts.json 자리표)을 `portrait/ink.gd`가 겹치고 고른 색을 입힌다. 화소 값은 색이 아니라 **색 자리 × 7 + 명암 단 + 1**이라 피부·머리·눈·옷 색이 무엇이든 부품은 하나다. png는 `importer="image"`(Image로 읽음)여야 한다.
 - 색 자리(ink.py `SLOTS` = ink.gd `_palette` 줄 차례)·재질마다 다른 7단은 ink.gd `ramp`(살·머리·쇠·가죽·천·짐승 가죽). 흰머리는 가닥이 보이게 조금 눌러 둔다.
 - 부품 이름 = 데이터 이름: `hair_*`(back·front·over) `beard_*`(_0·_1·_2 턱 너비, `_up` = 콧수염) `eye_*_<상태>` `brow_안_밖` `mouth_*`, 갑옷 `armor.pattern`, 어깨 `form.pauldron`, 겉치레 `outfit.parts`, 머리 장비 `head_look.shape`·`crest`, 짐승·괴물 `anatomy.skull`. 옷은 어깨 너비 셋(_s·_m·_l).
-- 그림 고치기: `tools/art/portrait_ink/`(ink 도화지·face 얼굴·hair 머리와 수염·dress 옷과 모자·wear 재질 도구·beasts 짐승과 괴물) → `bake.py` → `godot --import`. 새 머리 모양·수염·눈·무늬를 데이터에 더하면 여기에도 같은 이름으로 그린다(빠지면 tests/test_art_pass.gd가 잡는다).
+- 그림 고치기: `tools/art/portrait_ink/`(ink 도화지·face 얼굴·hair 머리와 수염·dress 옷과 모자·gear 장비 디자인 부품(`b_`몸통·`paul_`·`neck_`·`chest_`·`cord_`·`pend_`, 색 자리 gear2·gem·cord)·wear 재질 도구·beasts 짐승과 괴물) → `bake.py` → `godot --import`. 새 머리 모양·수염·눈·무늬를 데이터에 더하면 여기에도 같은 이름으로 그린다(빠지면 tests/test_art_pass.gd가 잡는다).
 - 얼굴형: face.py `contour`에 남·여 윤곽이 따로 있고(남 = 각진 턱 모서리·넓고 긴 턱, 여 = 갸름하고 짧은 턱) 종족은 `BUILDS`가 거기에 더한다. 입은 바깥 윤곽에서 3도트 넘게 띄우고 턱 끝을 앞에 둔다 — 붙거나 턱이 물러나면 입이 튀어나와 보인다(검사 있음). 수염은 턱 너비 셋(_0 보통 · _1 넓은 · _2 갸름한).
 - 수염은 턱 모서리(좌표 y 88)에서 시작한다 — 귀까지 올리지 않는다(검사 있음). 볼에는 광대 그늘을 넣지 않는다.
 - 표정: 부르는 쪽이 `texture_for(c, "angry")`처럼 줄 수 있고, 비우면 `mood_of`(HP 절반 지침 · 4분의 1 고통 · 0 눈 감음 · 공포 상태) → 모습 데이터 `mood` → 씨앗. 표는 `MOODS`(눈 상태·눈썹·입). 짐승·괴물 머리는 표정이 하나다.

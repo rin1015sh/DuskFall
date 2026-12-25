@@ -130,6 +130,28 @@ static func clothes(armor: Dictionary, look: Dictionary) -> Dictionary:
 	return d
 
 
+## 디자인 몸통 → 초상 그림 b_<이름>(없으면 재질 무늬: 판금·사슬·비늘·가죽…)
+const PORTRAIT_BODY := {"wrap": "wrap", "soft": "gown", "coat": "coat", "doublet": "coat", "lamellar": "lamellar", "brig": "brig", "vest": "vest", "harness": "harness", "bark": "bark", "ribs": "ribs", "box": "box"}
+## 목걸이 줄·상징 → 초상 그림 cord_·pend_
+const PORTRAIT_CORD := {"chain": "chain", "double": "chain", "beads": "beads", "teeth": "beads", "torc": "torc"}
+const PORTRAIT_PEND := {"eye": "eye", "heart": "heart", "leaf": "leaf", "shard": "shard", "bolt": "bolt", "book": "square", "lock": "square", "scroll": "square", "bell": "bell", "mask": "mask", "ghost": "mask", "drop": "drop",
+	"flame": "drop", "feather": "leaf", "hand": "hand", "fist": "hand", "horn": "drop", "wing": "leaf", "cut": "shard", "prism": "shard", "star": "star", "compass": "star"}
+
+
+## 목걸이 모습(초상·인형): 줄·상징·색. 없으면 {}
+static func amulet_look(item_id: String) -> Dictionary:
+	if item_id == "" or not RulesDB.has_entry("item", item_id):
+		return {}
+	var e := RulesDB.get_entry("item", item_id)
+	var d := of(item_id, "amulet", e, {"shape": "amulet"})
+	var c: Dictionary = d.get("c", {})
+	var main := color(str(c.get("main", "silver")))
+	var cord := str(d.get("cord", "chain"))
+	return {"item": item_id, "form": {"cord": str(PORTRAIT_CORD.get(cord, "cord")), "pend": str(PORTRAIT_PEND.get(str(d.get("motif", "")), "round")),
+		"main": "#" + (main if PORTRAIT_CORD.has(cord) else color(str(c.get("c2", c.get("main", "leather"))))).to_html(false),
+		"gem": "#" + color(str(c.get("glow", c.get("gem", c.get("trim", "silver"))))).to_html(false)}}
+
+
 ## 초상(scenes/ui/portrait/ink.gd)이 아는 이름으로 옮긴 형태: 어깨·깃·투구 장식·테 색
 static func portrait_form(slot: String, d: Dictionary) -> Dictionary:
 	var out := {}
@@ -137,11 +159,15 @@ static func portrait_form(slot: String, d: Dictionary) -> Dictionary:
 	if c.has("trim"):
 		out["trim"] = "#" + color(str(c["trim"])).to_html(false)
 	if slot == "armor":
-		out["pauldron"] = str({"mantle": "mantle", "capelet": "mantle", "dome": "round_big", "square": "round_big", "asym": "round_big", "shell": "round_big",
-			"lames": "layered", "scale": "layered", "cap": "layered", "bark": "layered", "leaf": "layered", "fold": "winged", "spur": "spiked", "skull": "spiked"}.get(str(d.get("shoulder", "")), "none"))
-		out["collar"] = str({"high": "high", "bevor": "high", "cowl": "high", "ruff": "high", "leafy": "high", "fur": "fur"}.get(str(d.get("collar", "")), ""))
-		if str(d.get("shoulder", "")) == "fur":
-			out["collar"] = "fur"
+		out["body"] = str(PORTRAIT_BODY.get(str(d.get("body", "")), ""))
+		out["pauldron"] = str({"dome": "round_big", "lames": "layered", "scale": "layered", "fold": "winged", "spur": "spiked", "fur": "none"}.get(str(d.get("shoulder", "none")), str(d.get("shoulder", "none"))))
+		out["collar"] = "fur" if str(d.get("shoulder", "")) == "fur" else str({"quilt": "stand"}.get(str(d.get("collar", "")), str(d.get("collar", ""))))
+		out["chest"] = str({"open_eye": "eye", "fist": "hand", "leaves": "leaf", "double_buttons": "buttons", "veins": "cracks", "medal": "sun", "lining": "bib"}.get(str(d.get("chest", "")), str(d.get("chest", ""))))
+		for k: String in ["c2", "gem", "glow", "bone"]:
+			if c.has(k):
+				out["gem" if k == "glow" else k] = "#" + color(str(c[k])).to_html(false)
+		if out["body"] == "ribs" or out["pauldron"] == "skull":
+			out["bone"] = "#" + color(str(c.get("bone", "bone"))).to_html(false)
 	elif slot == "head":
 		var deco := str(d.get("deco", "")).split("+", false)
 		for e: String in deco:

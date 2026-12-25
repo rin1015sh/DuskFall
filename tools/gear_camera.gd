@@ -228,7 +228,7 @@ static func _bounds(n: Node3D) -> Rect2:
 	return Rect2(lo, hi - lo) if lo.x < hi.x else Rect2(-10, -10, 20, 20)
 
 
-## 4×4 화소 → 1도트: 반 가까이 덮였으면 가장 많은 색
+## 4×4 화소 → 1도트: 반 가까이 덮였으면 가장 많은 색 무리(가까운 색끼리 한 표). 그다음 외톨이 도트를 지운다(_despeckle)
 static func _shrink(im: Image) -> Image:
 	im.convert(Image.FORMAT_RGBA8)
 	var data := im.get_data()
@@ -238,7 +238,6 @@ static func _shrink(im: Image) -> Image:
 		for x in CELL:
 			var n := {}
 			var cov := 0
-			var best := -1
 			for sy in SS:
 				var o := ((y * SS + sy) * w + x * SS) * 4
 				for sx in SS:
@@ -246,13 +245,63 @@ static func _shrink(im: Image) -> Image:
 						cov += 1
 						var key := (data[o] << 16) | (data[o + 1] << 8) | data[o + 2]
 						n[key] = int(n.get(key, 0)) + 1
-						if best < 0 or n[key] > n[best]:
-							best = key
 					o += 4
-			if cov >= 6:
-				out.set_pixel(x, y, Color8(best >> 16, (best >> 8) & 255, best & 255))
+			if cov < 6:
+				continue
+			var best := -1
+			var top := -1.0
+			for a: int in n:
+				var v := float(n[a])
+				for b: int in n:
+					if b != a and _gap(a, b) < 60:
+						v += float(n[b]) * 0.6
+				if v > top:
+					top = v
+					best = a
+			out.set_pixel(x, y, Color8(best >> 16, (best >> 8) & 255, best & 255))
+	for i in 2:
+		_despeckle(out)
 	Tone.outline(out, "soft")
 	return out
+
+
+static func _gap(a: int, b: int) -> int:
+	return absi((a >> 16) - (b >> 16)) + absi(((a >> 8) & 255) - ((b >> 8) & 255)) + absi((a & 255) - (b & 255))
+
+
+## 외톨이 도트: 둘레 여덟 칸 어디에도 비슷한 색이 없는 한 도트 = 뜻 없는 점 → 둘레에서 가장 흔한 색으로.
+## 떠 있는 부스러기(이웃이 하나도 없는 도트)는 지운다. 알아볼 무늬(눈·보석·못)는 두 도트 이상으로 짓는다.
+static func _despeckle(im: Image) -> void:
+	var src := im.duplicate() as Image
+	for y in CELL:
+		for x in CELL:
+			if src.get_pixel(x, y).a < 0.5:
+				continue
+			var me := src.get_pixel(x, y).to_rgba32() >> 8
+			var near: Array[int] = []
+			var alone := true
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					var q := Vector2i(x + dx, y + dy)
+					if (dx == 0 and dy == 0) or q.x < 0 or q.y < 0 or q.x >= CELL or q.y >= CELL or src.get_pixelv(q).a < 0.5:
+						continue
+					var c := src.get_pixelv(q).to_rgba32() >> 8
+					near.append(c)
+					if _gap(me, c) < 64:
+						alone = false
+			if near.size() < 2:
+				im.set_pixel(x, y, Color(0, 0, 0, 0))
+			elif alone and near.size() >= 5:
+				var best := near[0]
+				var top := -1
+				for a in near:
+					var v := 0
+					for b in near:
+						v += 1 if _gap(a, b) < 40 else 0
+					if v > top:
+						top = v
+						best = a
+				im.set_pixel(x, y, Color8(best >> 16, (best >> 8) & 255, best & 255))
 
 
 ## 32칸 도트 그림(옷·무기 말고 나머지 종류 틀)을 48칸으로: 3배 도트 늘리기(모서리 잇기) → 절반

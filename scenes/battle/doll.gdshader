@@ -71,7 +71,7 @@ void fragment() {
 			// 쇠: 거울 반사 방향이 위(하늘)면 밝게, 지평선이면 짙은 띠, 아래면 따뜻한 땅 반사 — 띠 여섯 단, 잡음 없음
 			vec3 R = (INV_VIEW_MATRIX * vec4(reflect(-normalize(VIEW), normalize(NORMAL)), 0.0)).xyz;
 			float t = d + (R.y + 0.64) * 0.5;
-			vec3 spec = mix(c * 1.35, vec3(1.0, 0.97, 0.9), 0.5);
+			vec3 spec = mix(c * 1.24, vec3(1.0, 0.97, 0.9), 0.17);  // 하얗게 뜨지 않게 — 흰 점은 뜻 없는 도트로 읽힌다
 			vec3 hi = mix(c * 1.18, vec3(0.86, 0.9, 1.0), 0.16);
 			vec3 base = c * 0.82;
 			vec3 mid = mix(c * 0.6, cool, 0.12);
@@ -140,7 +140,7 @@ void fragment() {
 			} else if (pattern == 2) {
 				if (f.y < 0.45) o *= fract(g.x * 0.8 + sh) > 0.6 ? 0.55 : 0.8;
 			} else if (pattern == 3) {
-				if (f.y < 0.5 && fract(g.x * 0.5 + sh) < 0.28) o = mix(o, vec3(0.8, 0.75, 0.62), 0.75);
+				if (f.y < 0.62 && fract(g.x * 0.5 + sh) < 0.3) o = mix(o, vec3(0.8, 0.75, 0.62), 0.75);
 			} else if (pattern == 5) {
 				if (f.y < 0.4) o *= 0.8;
 			} else if (pattern == 6) {

@@ -1,7 +1,7 @@
 """초상 부품 굽기: python3 tools/art/portrait_ink/bake.py → assets/portrait/parts.png(한 장에 모은 회색 그림) + parts.json(자리).
 화소 값 = 색 자리 × 7 + 명암 단 + 1(0 = 빈 곳). 색 자리 차례는 ink.SLOTS — 게임(scenes/ui/portrait/ink.gd)의 자리 번호와 같아야 한다."""
 import os,json,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from ink import *; import ink,face as F,hair as Ha,dress as D,beasts as B
+from ink import *; import ink,face as F,hair as Ha,dress as D,beasts as B,gear as E
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../assets/portrait/"); os.makedirs(OUT,exist_ok=True)
 L={}  # 이름 → (그림, 위로 올릴 도트)
 def add(n,p,up=0): L[n]=(p,round(up*SC))
@@ -26,6 +26,7 @@ for k in Ha.BEARDS:
     for i,w in enumerate((0,3,-7)): p,q=Ha.beard(k,w); add(f'{k}_{i}',p); add(f'{k}_up_{i}',q)  # 보통 · 넓은 턱 · 갸름한 턱
 for k,p in D.layers().items(): add(k,p,16 if k=='hat' or k.startswith('crest_') else 0)
 for k,p in B.layers().items(): add(k,p)
+for k,p in E.layers().items(): add(k,p)  # 장비 디자인(몸통·어깨·깃·문장·목걸이)
 items=[]
 for n,(p,up) in L.items():
     v=np.where(p.a,p.slot.astype(int)*7+p.step+1,0).astype(np.uint8)

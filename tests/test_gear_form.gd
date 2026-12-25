@@ -114,6 +114,45 @@ func test_doll_builds_every_item() -> void:
 		assert_true(n > 0, "%s: 입으면 인형에 보인다" % e["id"])
 
 
+## 장갑(2026-12-25 — 상자 손바닥이 크고 각졌던 것): 손목이 손가락 뿌리보다 좁고, 인형의 장갑 낀 손은 팔 굵기의 두 배 남짓을 넘지 않는다
+func test_gloves_are_hand_shaped() -> void:
+	const Glove := preload("res://scenes/battle/gear_glove.gd")
+	assert_true(float(Glove.PALM[0][2]) < float(Glove.PALM[3][2]) * 0.8, "손목이 좁다")
+	var d: Node3D = own(Doll.new())
+	for id: String in ["frostknuckle_wraps", "gauntlets_of_titan_grip", "gloves_of_searing_fists"]:
+		d.apply_look({"template": "medium", "skin": "#c99a7a", "hair": "#4a3222", "extras": [], "hands_look": Cutout.item_look(id), "key": "g_" + id})
+		var w := 0.0
+		for mi: MeshInstance3D in d.j["hand_r"].find_children("*", "MeshInstance3D", true, false):
+			if not mi.is_queued_for_deletion() and mi.mesh != null:
+				w = maxf(w, mi.mesh.get_aabb().size.x * mi.scale.x)
+		assert_true(w > 2.0 and w < float(d._d("arm_r", 2.1)) * 2.8, "%s: 손 너비 %.1f" % [id, w])
+
+
+## 초상도 갑옷 디자인을 따른다: 갑옷마다 다른 그림, 부품 이름은 모두 초상 그림에 있다, 목걸이가 보인다
+func test_portraits_follow_armor_and_amulet() -> void:
+	const Ink := preload("res://scenes/ui/portrait/ink.gd")
+	const App := preload("res://scripts/rules/appearance.gd")
+	Ink.paint(Cutout.look_for("human", App.defaults("human", "", "body_m"), ""), 0, {})
+	var seen := {}
+	var n := 0
+	for e: Dictionary in _gear_items():
+		var id := str(e["id"])
+		if str(e["slot"]) != "armor":
+			continue
+		var f: Dictionary = Cutout.item_look(id).get("form", {})
+		for q: Array in [["body", "b_"], ["pauldron", "paul_"], ["chest", "chest_"], ["collar", "neck_"]]:
+			var v := str(f.get(q[0], ""))
+			assert_true(v in ["", "none", "placket"] or Ink.has_part(str(q[1]) + v + "_m") or Ink.has_part("collar_" + v + "_m"), "%s: 초상에 없는 부품 %s %s" % [id, q[0], v])
+		var im := Ink.paint(Cutout.look_for("human", App.defaults("human", "", "body_m"), "", {"armor": id}), 0, {})
+		seen[Marshalls.raw_to_base64(im.get_data()).md5_text()] = id
+		n += 1
+	assert_true(seen.size() >= int(n * 0.93), "갑옷 %d벌이 초상 %d가지" % [n, seen.size()])
+	var lk := Cutout.look_for("human", App.defaults("human", "", "body_m"), "")
+	var bare := Ink.paint(lk, 0, {}).get_data()
+	lk["amulet_look"] = GearDesign.amulet_look("rimeshard_amulet")
+	assert_false(Ink.paint(lk, 0, {}).get_data() == bare, "목걸이가 초상에 보인다")
+
+
 ## 등급을 크기로 나타내지 않는다: 같은 바탕 무기의 키(위로 뻗은 높이)는 보통 것의 1.35배를 넘지 않는다
 func test_weapons_keep_human_scale() -> void:
 	var d: Node3D = own(Doll.new())

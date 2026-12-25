@@ -66,6 +66,8 @@ static func build(r: Node3D, armor: Dictionary, dm: Dictionary) -> void:
 	var main := Design.color(str(c.get("main", "wood")))
 	var c2 := Design.color(str(c.get("c2", c.get("main", "wood"))))
 	var trim := Design.color(str(c.get("trim", "iron")))
+	if not r.look.has("photo") and trim.get_luminance() - main.get_luminance() > 0.1:
+		trim = trim.lerp(main, 0.5)  # 인형에서 테는 한 도트가 안 된다 — 바탕과 너무 벌어지면 흰 점으로 끊겨 보인다
 	var under := Design.color(str(c.get("under", "dark")))
 	if r.look.has("tunic") and str(d.get("uk", "cloth")) == "cloth" and not armor.get("clothes", false):
 		under = Color(str(r.look["tunic"])).darkened(0.08)  # 갑옷 밑 옷은 클래스 색 — 멀리서도 누가 누군지
@@ -78,7 +80,8 @@ static func build(r: Node3D, armor: Dictionary, dm: Dictionary) -> void:
 		"gem": r._mat(Design.color(str(c.get("gem", "iron"))), 0, K.METAL), "glow": r._mat(Design.color(str(c.get("glow", c.get("gem", "amber")))), 4),
 		"strap": r._mat(Color("#3a2a1e"), 0, K.LEATHER), "fur": r._mat(Design.color(str(c.get("fur", "ash"))), 0, K.HAIR),
 		"bone": r._mat(Design.color(str(c.get("bone", "bone"))), 0, K.SKIN), "hole": r._mat(Color("#1a1418"), 4), "cloth": r._mat(c2, 0, K.CLOTH), "dark": r._mat(main.darkened(0.45), 0, kind),
-		"grip": r._mat(Color("#3a2a1e"), 0, K.LEATHER),
+		"grip": r._mat(Color("#3a2a1e"), 0, K.LEATHER), "has_gem": c.has("gem"),
+		"soft": r._mat(trim.darkened(0.16), 0, K.CLOTH if tk != K.LEATHER else K.LEATHER), "buckle": r._mat(trim.darkened(0.08), 0, K.LEATHER),  # 단·버클: 번쩍이지 않는 쇠(흰 점이 줄지어 뜨지 않게)
 	}
 	var b := {"zs": (dm["depth"] + T) / (dm["sh"] + T), "zw": (dm["depth"] + T) / (dm["waist"] + T), "front": dm["depth"] + T}
 	_legs(r, dm, d, m)
@@ -149,7 +152,7 @@ static func _body(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary, b: Di
 	match kind:
 		"wrap":  # 엇갈린 앞섶
 			for s: float in [-1.0, 1.0]:
-				r._box(ch, Vector3(2.6, to * 0.78, 0.6), m["c2"], Vector3(s * sh * 0.3, to * 0.66, f + (0.25 if s < 0 else 0.0)), Vector3(-6, 0, s * 27.0))
+				r._box(ch, Vector3(2.6, to * 0.78, 0.6), m["c2"], Vector3(s * sh * 0.3, to * 0.66, f + (0.25 if s < 0 else 0.0)), Vector3(-6, 0, -s * 27.0))
 		"vest":  # 앞이 열린 조끼(속옷이 가운데 보인다)
 			drape(r, ch, sh + o, wa + o, to * 0.98, 24, 336, "", 0, m["main"], Vector3(0, to * 0.47, 0), Vector3(1, 1, czs))
 			Armor.facet_ball(r, ch, sh + o, m["main"], Vector3(0, to - 0.8, -0.8), Vector3(1, 0.42, zs), 14, 4)
@@ -238,7 +241,7 @@ static func _arms(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary) -> vo
 				var mt: Material = m["main"] if str(d["arm"]) == "mail" else m["plain"]
 				r._shell("shoulder_" + sd, ar + T, arm * 0.5, mt)
 				r._shell("elbow_" + sd, ar * 0.88 + T, arm * 0.36, mt)
-				Armor.ring(r, el, ar + 0.75, ar + 0.85, 1.4, m["trim"], Vector3(0, -arm * 0.37, 0), Vector3.ZERO, Vector3.ONE, 10)
+				Armor.ring(r, el, ar + 0.75, ar + 0.85, 1.4, m["soft"], Vector3(0, -arm * 0.37, 0), Vector3.ZERO, Vector3.ONE, 10)
 			"under":  # 속옷 소매 + 가죽 토시
 				r._shell("shoulder_" + sd, ar + T * 0.8, arm * 0.5, m["under"])
 				r._shell("elbow_" + sd, ar * 0.88 + T * 0.7, arm * 0.3, m["under"])
@@ -246,8 +249,10 @@ static func _arms(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary) -> vo
 			"bell":  # 팔꿈치 아래로 벌어진 소매
 				r._shell("shoulder_" + sd, ar + T, arm * 0.5, m["plain"])
 				drape(r, el, ar + T, ar * 2.1, arm * 0.36, -180, 180, str(d.get("cuff", "")), 1.6, m["plain"], Vector3(0, -arm * 0.18, 0))
-				Armor.ring(r, el, ar * 2.05, ar * 2.15, 1.0, m["trim"], Vector3(0, -arm * 0.35, 0), Vector3.ZERO, Vector3.ONE, 12)
+				if str(d.get("cuff", "")) == "":
+					Armor.ring(r, el, ar * 2.05, ar * 2.15, 1.3, m["soft"], Vector3(0, -arm * 0.35, 0), Vector3.ZERO, Vector3.ONE, 12)
 			"wide":  # 어깨부터 넓은 도포 소매
+				r._shell("shoulder_" + sd, ar + T, arm * 0.3, m["plain"])  # 어깨 끝 살이 비치지 않게
 				Armor.ring(r, sj, ar + T, ar * 1.7, arm * 0.5, m["plain"], Vector3(0, -arm * 0.25, 0), Vector3.ZERO, Vector3.ONE, 10)
 				drape(r, el, ar * 1.6, ar * 2.4, arm * 0.4, -180, 180, "tail", 2.2, m["plain"], Vector3(0, -arm * 0.17, 0))
 				Armor.ring(r, el, ar * 1.2, ar * 1.2, 1.0, m["c2"], Vector3(0, -arm * 0.34, 0), Vector3.ZERO, Vector3.ONE, 10)
@@ -257,7 +262,7 @@ static func _arms(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary) -> vo
 					r._box(sj, Vector3(0.8, ar * 3.2, 0.6), m["plain"], Vector3(s * 0.3 + (k - 1) * 1.7, -1.6, ar * 1.6 - absf(k - 1.0) * 0.8), Vector3(0, (k - 1) * 30.0, 0))
 				r._shell("shoulder_" + sd, ar + T * 0.6, arm * 0.5, m["plain"])
 				r._shell("elbow_" + sd, ar * 0.88 + T * 0.7, arm * 0.36, m["plain"])
-				Armor.ring(r, el, ar + 0.4, ar + 1.2, 1.6, m["trim"], Vector3(0, -arm * 0.36, 0), Vector3.ZERO, Vector3.ONE, 10)
+				Armor.ring(r, el, ar + 0.4, ar + 1.2, 1.6, m["soft"], Vector3(0, -arm * 0.36, 0), Vector3.ZERO, Vector3.ONE, 10)
 			"wraps":  # 감은 천
 				r._shell("shoulder_" + sd, ar + T * 0.7, arm * 0.28, m["plain"])
 				for k in 4:
@@ -295,7 +300,7 @@ static func _skirt(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary, b: D
 			var fl: float = {"short": 1.8, "mid": 2.3, "long": 2.9}[kind]
 			drape(r, hp, wa, wa + fl, h, -180, 180, hem, deep, _cm(r, m, "main", fold, h, (wa + fl) * zs, zs), Vector3(0, -h * 0.5, 0), z3)
 			if hem == "":
-				Armor.ring(r, hp, wa + fl, wa + fl + 0.2, 1.1, Cloth.mat(r, m["trim_c"], 0, m["tk"], h, (wa + fl) * zs, zs, 0.0, true), Vector3(0, -h + 0.5, 0), Vector3.ZERO, z3, 20)
+				Armor.ring(r, hp, wa + fl, wa + fl + 0.2, 1.1, Cloth.mat(r, (m["trim_c"] as Color).darkened(0.16), 0, K.CLOTH, h, (wa + fl) * zs, zs, 0.0, true), Vector3(0, -h + 0.5, 0), Vector3.ZERO, z3, 20)
 		"coat":  # 앞이 갈라진 긴 겉자락(걸을 때 앞이 열린다)
 			drape(r, hp, wa + 0.3, wa + 3.0, long, 26, 334, hem, deep, _cm(r, m, "main", fold, long, (wa + 3.0) * zs, zs), Vector3(0, -long * 0.5, 0), z3)
 			for s: float in [-1.0, 1.0]:
@@ -344,22 +349,21 @@ static func _skirt(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary, b: D
 				n2.rotation.y = a7
 				hp.add_child(n2)
 				Kit.plate(r, n2, Kit.pts([-1.5, 0.6, 1.5, 0.6, 1.4, -4.6, 0, -5.8, -1.4, -4.6]), Cloth.mat(r, m["main_c"], 0, m["kind"], 9.0, wa * zs), 0.7)
-				r._ball(n2, 0.5, m["trim"], Vector3(0, -3.8, 0.45))
+				r._box(n2, Vector3(2.7, 1.0, 0.5), m["soft"], Vector3(0, -3.6, 0.3))  # 끝 마감 쇠(띠마다 한 줄로 이어져 보인다)
 
 
 static func _belt(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary, b: Dictionary) -> void:
 	var ch: Node3D = r.j["chest"]
 	var wa: float = dm["waist"] + T + 0.6
 	var z3 := Vector3(1, 1, (dm["depth"] + T + 0.75) / wa)
-	var f: float = dm["depth"] + T + 0.8
+	var f: float = dm["depth"] + T + (2.5 if str(d.get("body", "")) == "box" else 0.8)  # 통판은 배가 더 나온다
 	match str(d.get("belt", "leather")):
 		"leather":
 			Armor.ring(r, ch, wa, wa, 1.5, m["strap"], Vector3(0, 0.8, 0), Vector3.ZERO, z3, 14)
-			r._box(ch, Vector3(1.8, 1.8, 0.7), m["trim"] if m["tk"] == K.METAL else m["trim2"], Vector3(0, 0.8, f + 0.1))
-		"wide":  # 넓은 가죽 허리 받침 + 버클 둘
+			_buckle(r, ch, Vector3(0, 0.8, f + 0.1), Vector2(2.6, 2.2), m)
+		"wide":  # 넓은 가죽 허리 받침 + 큰 버클
 			Armor.ring(r, ch, wa + 0.2, wa + 0.1, 4.0, m["strap"], Vector3(0, 1.8, 0), Vector3.ZERO, z3, 14)
-			for y: float in [0.9, 2.8]:
-				r._box(ch, Vector3(2.0, 1.0, 0.7), m["trim2"], Vector3(0, y, f + 0.35))
+			_buckle(r, ch, Vector3(0, 1.8, f + 0.4), Vector2(3.4, 3.0), m)
 		"sash":  # 천 띠 + 옆 매듭
 			Armor.ring(r, ch, wa + 0.1, wa, 2.4, m["c2"], Vector3(0, 1.0, 0), Vector3.ZERO, z3, 14)
 			for k in 2:
@@ -375,8 +379,17 @@ static func _belt(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary, b: Di
 			r._box(r.j["hips"], Vector3(1.0, 5.0, 0.7), m["trim"], Vector3(0, -3.0, f + 0.2), Vector3(-6, 0, 0))
 		"plaque":  # 큰 장식 버클
 			Armor.ring(r, ch, wa, wa, 2.0, m["strap"], Vector3(0, 0.9, 0), Vector3.ZERO, z3, 14)
-			Kit.plate(r, ch, Kit.pts([-2.6, 0.9, 0, 3.2, 2.6, 0.9, 0, -1.6]), m["trim2"], 0.9, f + 0.3)
-			r._ball(ch, 0.95, m["gem"], Vector3(0, 0.8, f + 0.9), Vector3(1, 1, 0.6))
+			Kit.plate(r, ch, Kit.pts([-2.6, 0.9, 0, 3.2, 2.6, 0.9, 0, -1.6]), m["buckle"], 0.9, f + 0.3)
+			if m["has_gem"]:
+				r._ball(ch, 1.15, m["gem"], Vector3(0, 0.8, f + 0.9), Vector3(1, 1, 0.6))
+			else:  # 돌 없는 장식판: 안쪽 새김
+				Kit.plate(r, ch, Kit.pts([-1.3, 0.85, 0, 2.0, 1.3, 0.85, 0, -0.4]), m["strap"], 0.5, f + 0.75)
+
+
+## 버클: 네모 테 + 속으로 보이는 가죽(점이 아니라 버클로 읽히게)
+static func _buckle(r: Node3D, g: Node3D, at: Vector3, size: Vector2, m: Dictionary) -> void:
+	r._box(g, Vector3(size.x, size.y, 0.6), m["buckle"], at)
+	r._box(g, Vector3(size.x - 1.5, size.y - 1.4, 0.5), m["strap"], at + Vector3(0, 0, 0.2))
 
 
 # ---------- 가슴 ----------
@@ -397,11 +410,11 @@ static func _chest(r: Node3D, dm: Dictionary, m: Dictionary, b: Dictionary, kind
 				r._box(ch, Vector3(2.6, 0.7, 0.5), m["trim"], Vector3(0, to * (0.48 + i * 0.13), f), Vector3(0, 0, 22.0 if i % 2 == 0 else -22.0))
 		"buttons":
 			for i in 5:
-				r._ball(ch, 0.65, m["trim"], Vector3(0, to * (0.24 + i * 0.155), f), Vector3(1, 1, 0.7))
+				r._box(ch, Vector3(1.25, 1.25, 0.6), m["soft"], Vector3(0, to * (0.24 + i * 0.155), f))
 		"double_buttons":
 			for s: float in [-1.0, 1.0]:
 				for i in 3:
-					r._ball(ch, 0.75, m["trim"], Vector3(s * (1.8 + i * 0.5), to * (0.36 + i * 0.2), f), Vector3(1, 1, 0.7))
+					r._box(ch, Vector3(1.25, 1.25, 0.6), m["soft"], Vector3(s * (1.8 + i * 0.5), to * (0.36 + i * 0.2), f))
 		"buckles":
 			for i in 3:
 				r._box(ch, Vector3(6.0, 1.1, 0.5), m["strap"], Vector3(0, to * (0.34 + i * 0.2), f - 0.1))
@@ -465,8 +478,8 @@ static func _chest(r: Node3D, dm: Dictionary, m: Dictionary, b: Dictionary, kind
 			Kit.plate(r, ch, Kit.pts([-2.6, to * 1.0, 2.6, to * 1.0, 0, to * 0.34]), m["c2"], 0.6, f - 0.1)
 		_:  # 문장: 방패 문장 그림을 작게(sun은 해살)
 			var n := Node3D.new()
-			n.position = Vector3(0, to * 0.64, f - 0.5)
-			n.scale = Vector3.ONE * 0.78
+			n.position = Vector3(0, to * 0.64, f - (0.5 if kind != "moon" else -0.4))
+			n.scale = Vector3.ONE * (1.4 if kind in ["anvil", "hand", "moon"] else 0.95)  # 잔 모양은 크게
 			ch.add_child(n)
 			if kind == "sun":
 				for i in 8:
@@ -568,7 +581,6 @@ static func _shoulder(r: Node3D, dm: Dictionary, d: Dictionary, m: Dictionary, b
 			"flap":  # 겹친 가죽 두 장
 				for k in 2:
 					r._box(sj, Vector3(ar * 2.5 - k * 0.5, 0.8, ar * 2.7), m["plain"] if k == 0 else m["shade"], Vector3(s * (0.7 + k * 0.6), 1.0 - k * 1.7, 0), Vector3(0, 0, -s * (20.0 + k * 14.0)))
-					r._ball(sj, 0.5, m["trim"], Vector3(s * (1.8 + k * 0.7), 1.2 - k * 1.9, ar * 0.8))
 
 
 # ---------- 깃·등 ----------

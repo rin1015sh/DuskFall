@@ -143,6 +143,7 @@ static func look_with(c: Node, eq: Dictionary, hand_set := "") -> Dictionary:
 		"cloak_look": item_look(str(eq.get("cloak", ""))),
 		"hands_look": item_look(str(eq.get("hands", ""))),
 		"feet_look": item_look(str(eq.get("feet", ""))),
+		"amulet_look": GearDesign.amulet_look(str(eq.get("amulet", ""))),
 		"weapon": item_look(main),
 		"offhand": item_look(off),
 		"set": set_name,
