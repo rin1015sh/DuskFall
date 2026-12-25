@@ -160,14 +160,14 @@ MONK={"tunic":"#d8c48a","outfit_parts":["stole"],"accent":"#f0e0a8","accent2":"#
 YUNI={"skin":"#d8b090","hair":"#3a2a1e","hair_style":"hair_messy",**MONK,"tunic":"#c8b478"}; YOL=look("#b88860","#2e241c","#5a6a7a","hair_short",(),None); EDWIN={"skin":"#c8a080","hair":"#d8d8d0","hair_style":"hair_long","beard":"beard_full",**MONK,"tunic":"#8a8478"}
 r.npc("hesta",[45,66],"nh_hesta",("헤스타 하른","Hesta Harn"),HESTA,faction="eaves",story="hesta_harn",when=["!nh_hesta_lie"])
 BACK=["nh_mirrors_bright","nh_mirrors_dark|nh_mirror_broken"]  # 하룬과 손잡아 떠났다가, 거울이 꺼지면 돌아온다
-r.npc("gert",[50,69],"nh_gert",("사냥꾼 게르트","Gert the Hunter"),GERT,faction="eaves",when=["!nh_mirrors_bright"])
-r.npc("gert_back",[50,69],"nh_gert",("사냥꾼 게르트","Gert the Hunter"),GERT,faction="eaves",when=BACK)
-r.npc("nona",[33,68],"nh_nona",("처마지기 노나","Nona of the Eaves"),NONA,faction="eaves",when=["!nh_mirrors_bright"])
-r.npc("nona_back",[33,68],"nh_nona",("처마지기 노나","Nona of the Eaves"),NONA,faction="eaves",when=BACK)
-r.npc("yol_eaves",[46,67],"nh_yol",("욜 하른","Yol Harn"),YOL,faction="eaves",when=["nh_yol_free"])
-r.npc("yuni_eaves",[35,70],"nh_yuni",("견습 수사 유니","Yuni the Novice"),YUNI,faction="eaves",when=["nh_yuni_free"])
-r.npc("yuni_cell",A("hall",1,[17,7]),"nh_yuni",("견습 수사 유니","Yuni the Novice"),YUNI,faction="noon_kept",when=["!nh_yuni_free"])
-r.npc("yol_cell",A("hall",1,[19,8]),"nh_yol",("욜 하른","Yol Harn"),YOL,faction="noon_kept",when=["!nh_yol_free","!nh_yol_burned"])
+r.npc("gert",[50,69],"nh_gert",("사냥꾼 게르트","Gert the Hunter"),GERT,story="nh_gert",faction="eaves",when=["!nh_mirrors_bright"])
+r.npc("gert_back",[50,69],"nh_gert",("사냥꾼 게르트","Gert the Hunter"),GERT,story="nh_gert",faction="eaves",when=BACK)
+r.npc("nona",[33,68],"nh_nona",("처마지기 노나","Nona of the Eaves"),NONA,story="nh_nona",faction="eaves",when=["!nh_mirrors_bright"])
+r.npc("nona_back",[33,68],"nh_nona",("처마지기 노나","Nona of the Eaves"),NONA,story="nh_nona",faction="eaves",when=BACK)
+r.npc("yol_eaves",[46,67],"nh_yol",("욜 하른","Yol Harn"),YOL,story="yol_harn",faction="eaves",when=["nh_yol_free"])
+r.npc("yuni_eaves",[35,70],"nh_yuni",("견습 수사 유니","Yuni the Novice"),YUNI,story="nh_yuni",faction="eaves",when=["nh_yuni_free"])
+r.npc("yuni_cell",A("hall",1,[17,7]),"nh_yuni",("견습 수사 유니","Yuni the Novice"),YUNI,story="nh_yuni",faction="noon_kept",when=["!nh_yuni_free"])
+r.npc("yol_cell",A("hall",1,[19,8]),"nh_yol",("욜 하른","Yol Harn"),YOL,story="yol_harn",faction="noon_kept",when=["!nh_yol_free","!nh_yol_burned"])
 r.npc("edwin",A("hall",-1,[19,3]),"nh_edwin",("옛 원장 에드빈","Edwin, the Old Abbot"),EDWIN,faction="noon_kept",story="edwin_sorel",when=["!nh_edwin_free"])
 r.npc("edwin_noon",A("hall",2,[9,8]),"nh_edwin_noon",("옛 원장 에드빈","Edwin, the Old Abbot"),EDWIN,faction="noon_kept",story="edwin_sorel",when=["nh_edwin_free","nh_harun_down","!nh_mirrors_dark","!nh_mirror_broken"])
 r.npc("edwin_court",[40,30],"nh_edwin_after",("원장 에드빈","Abbot Edwin"),EDWIN,faction="noon_kept",story="edwin_sorel",when=["nh_mirrors_dark"])
@@ -209,5 +209,5 @@ link_hub("ember_road",{
    T("「한낮 수도원 — 천 계단. 손등에 표식 든 이는 올라오라. 정오가 태워 준다.」","\"Noonhold. A thousand steps. You who bear the mark on your hand, come up. Noon will burn it away.\""),unlock=["nh_heard_road"])]},
  lambda k,x: x.get("note_ko","").startswith(TAG) or x.get("to")=="noonhold" or x.get("id") in("noonhold_entry","thousand_steps","noon_milestone"))
 # ── 2막: 풀려난 유니가 물방앗간에서 앓는 이를 돌본다 ──
-link_hub("amber_fields",{"spawns":[{"id":"yuni_mill","cell":[41,110],"monster":"commoner","team":"neutral","faction":"mill","facing":[0,1],"dialogue":"nh_yuni_mill","name":T("치유사 유니","Yuni the Healer"),"look":{**YUNI,"outfit_parts":["shawl"],"accent":"#8a9a8a"},"when":["nh_yuni_free"]}]},
+link_hub("amber_fields",{"spawns":[{"id":"yuni_mill","cell":[41,110],"monster":"commoner","team":"neutral","faction":"mill","facing":[0,1],"dialogue":"nh_yuni_mill","name":T("치유사 유니","Yuni the Healer"),"look":{**YUNI,"outfit_parts":["shawl"],"accent":"#8a9a8a"},"story_id":"nh_yuni","when":["nh_yuni_free","!dead_nh_yuni"]}]},
  lambda k,x: x.get("id")=="yuni_mill")

@@ -1,0 +1,105 @@
+{
+ "$comment": "일감표(daily.gd): 마을 사람이 자리 두세 곳을 돌며 하는 일",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "chores"
+ ],
+ "properties": {
+  "schema": {
+   "const": "chore_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "chores": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "source",
+     "map",
+     "who",
+     "round"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "source": {
+      "type": "string"
+     },
+     "note_ko": {
+      "type": "string"
+     },
+     "map": {
+      "type": "string"
+     },
+     "who": {
+      "type": "string"
+     },
+     "when": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "round": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "cell",
+        "act",
+        "sec"
+       ],
+       "properties": {
+        "cell": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "face": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "act": {
+         "enum": [
+          "look",
+          "sweep",
+          "draw",
+          "tend",
+          "carry",
+          "talk",
+          "sit",
+          "pray",
+          "mend"
+         ]
+        },
+        "sec": {
+         "type": "number"
+        },
+        "gossip": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

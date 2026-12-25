@@ -285,7 +285,7 @@ static func target_plan(caster: Node, spell_id: String, slot: int = -1) -> Dicti
 			return {"count": 3 + maxi(slot - 2, 0), "kind": "creature", "repeat": true}
 		"eldritch_blast":
 			return {"count": 3 if caster.level >= 10 else (2 if caster.level >= 5 else 1), "kind": "creature", "repeat": true}
-		"twin_gate":
+		"twin_gate", "telekinesis":
 			return {"count": 2, "kind": "cell", "repeat": false}
 		"hp_pool":
 			return {"count": 0, "kind": "creature", "repeat": false}

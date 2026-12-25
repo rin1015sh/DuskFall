@@ -26,6 +26,17 @@ static func is_gone(story: Dictionary, map_id: String, sid: String) -> bool:
 	return g.has(sid) or g.has("%s:%s" % [map_id, sid])
 
 
+## 스폰의 등장 조건. 이야기 이름(story_id)이 있는 사람은 죽었으면(dead_<id>) 다른 자리·다른 맵에서도 다시 나오지 않는다
+## (2026-12-25, 기획서 A10 — 할다·핌·보르스 등이 죽인 뒤 다음 자리에 멀쩡히 서 있었다). 맵 데이터에 !dead_를 일일이 적지 않아도 된다.
+static func when_of(story: Dictionary, info: Dictionary) -> Array:
+	var when: Array = (info.get("when", []) as Array).duplicate()
+	if info.has("story_id"):
+		var alive := "!dead_" + str(info["story_id"])
+		if not when.any(func(t: String) -> bool: return t == alive or t.begins_with(alive + "|")) and (not when.is_empty() or story.get("flags", {}).has(alive.substr(1))):
+			when.append(alive)
+	return when
+
+
 static func wanted(world: Dictionary, when: Array) -> bool:
 	return Dialogue.requires_met(world, when)
 

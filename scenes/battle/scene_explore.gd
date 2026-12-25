@@ -2,6 +2,8 @@ extends RefCounted
 ## 탐험 중 칸 행동(살펴보기·열기·함정·도약·다가가기)과 WASD 걷기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const Pickpocket := preload("res://scripts/rules/pickpocket.gd")
+const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const Doors := preload("res://scripts/rules/doors.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
@@ -88,10 +90,13 @@ func _loot_kind(cell: Vector2i) -> String:
 func _explore_action(cell: Vector2i) -> Dictionary:
 	var g: Node = s.world["grid"]
 	var target: Node = g.creature_at(cell)
+	TalkSpots.refresh(s.world)
 	if target != null and target != s.selected:
 		var cid := CompanionTalk.talk_id(s.world, s.selected, target)
 		if cid != "":
 			return {"kind": "talk", "creature": target, "dialogue": cid}  # 캠프의 동료 — 대기 동료는 대화 안에서 교대
+		if Pickpocket.problem(s.world, s.selected, target) == "":
+			return {"kind": "pick", "creature": target}  # 숨어서 다가간다 — 말을 걸려면 은신을 끈다
 		if s.world.get("at_camp", false) and target in s.world.get("roster", []):
 			return {"kind": "swap", "creature": target}
 		if target.has_meta("dialogue") and not target.dead and target.team != "party" and not target.get_meta("dialogue_done", false):
@@ -120,6 +125,9 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	var t := _trap_at(cell)
 	if not t.is_empty():
 		return {"kind": "disarm", "trap": t}
+	var spot := TalkSpots.at_cell(s.world, cell, s.selected)
+	if spot != "":
+		return {"kind": "speak", "dialogue": spot}  # 죽은 자에게 묻는다(talk_spots.gd)
 	var e := _examine_at(cell)
 	if not e.is_empty():
 		return {"kind": "examine", "examine": e}
@@ -173,6 +181,11 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 				lines.append(UiText.t("surprise_hint"))
 		"talk":
 			lines.append(UiText.t("talk") % a["creature"].label())
+		"pick":
+			lines.append(UiText.t("pick_title") % a["creature"].label())
+			lines.append(UiText.t("pick_hint"))
+		"speak":
+			lines.append(UiText.t("talk") % UiText.name_of(RulesDB.get_entry("dialogue", a["dialogue"])["speaker"]))
 		"swap":
 			lines.append(UiText.t("swap") % [s.selected.label(), a["creature"].label()])
 		"lock":
@@ -191,6 +204,9 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			lines.append(UiText.t("loot"))
 			if a["obj"].get("owner", "") != "":
 				lines.append(UiText.t("owned"))
+				var eyes := Pickpocket.owner_watchers(s.world, s.selected, str(a["obj"]["owner"]))
+				if not eyes.is_empty():
+					lines.append(UiText.t("pick_watched") % ", ".join(eyes.map(func(o: Node) -> String: return o.label())))
 		"disarm":
 			var t: Dictionary = a["trap"]
 			var pv := Interact.preview_check(s.selected, "dex", "sleight_of_hand", int(t["dc_disarm"]))
@@ -302,6 +318,12 @@ func _explore_execute(cell: Vector2i) -> void:
 		"talk":
 			if _approach(cell):
 				s.dialog_ui._open_dialogue(a.get("dialogue", a["creature"].get_meta("dialogue", "")), a["creature"])
+		"pick":
+			if _approach(cell):
+				s.dialog_ui.open_pick(s.selected, a["creature"])
+		"speak":
+			if _approach(cell):
+				s.dialog_ui._open_dialogue(a["dialogue"], null)
 		"swap":
 			var other: Node = a["creature"]
 			if Progression.swap(s.world, s.selected, other):
@@ -310,7 +332,7 @@ func _explore_execute(cell: Vector2i) -> void:
 				s.explore.leader = other
 				s.selected = other
 		"lock":
-			if _reach(cell):
+			if _reach(cell, "pick_lock" if str(a["obj"]["lock"].get("key", "")) == "" or Interact.count(s.world, a["obj"]["lock"]["key"]) <= 0 else "interact"):
 				var lk: Dictionary = a["obj"]["lock"]
 				var c0: Node = s.selected
 				var open_with := func(res: Dictionary) -> void:
@@ -331,16 +353,16 @@ func _explore_execute(cell: Vector2i) -> void:
 				else:
 					s.dialog_ui._visible_roll(c0, "dex", "sleight_of_hand", int(lk["dc"]), UiText.t("pick_lock").get_slice(" DC", 0), open_with)
 		"door", "lever", "stair":
-			if _reach(cell):
+			if _reach(cell, "pull" if Levers.is_lever(s.world["grid"].object_at(cell)) else "interact"):
 				use_device(cell)
 		"loot":
-			if _reach(cell, "pickup"):
+			if _reach(cell, "open_lid" if s.world["grid"].object_at(cell).has("art_open") else "pickup"):
 				s.dialog_ui._open_loot(cell, null)  # BG3식 전리품 창(칸을 누르면 가져감)
 		"corpse":
-			if _reach(cell, "pickup"):
+			if _reach(cell, "search"):
 				s.dialog_ui._open_loot(cell, a["creature"])
 		"disarm":
-			if _reach(cell, "pickup"):
+			if _reach(cell, "pick_lock"):
 				var trap: Dictionary = a["trap"]
 				var c1: Node = s.selected
 				if Interact.count(s.world, "trap_disarm_kit", s.selected) <= 0:
@@ -353,7 +375,7 @@ func _explore_execute(cell: Vector2i) -> void:
 						s.map_view.refresh()
 						s._refresh())
 		"examine":
-			if _reach(cell):
+			if _reach(cell, "read"):
 				var ex: Dictionary = a["examine"]
 				var c2: Node = s.selected
 				s.dialog_ui._visible_roll(c2, ex.get("ability", "int"), ex.get("skill", "investigation"), int(ex["dc"]),

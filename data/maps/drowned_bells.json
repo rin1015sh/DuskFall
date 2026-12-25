@@ -38,18 +38,7 @@
    "story_id": "oda_belm",
    "when": ["!db_oda_left", "!dead_oda_belm"]
   },
-  {
-   "id": "renna",
-   "cell": [48, 18],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "stilts",
-   "facing": [0, 1],
-   "dialogue": "db_renna",
-   "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"},
-   "look": {"skin": "#b88860", "hair": "#8a8074", "tunic": "#7a4a4a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#b8864a"},
-   "when": ["!db_bell_sold"]
-  },
+  {"id": "renna", "cell": [48, 18], "monster": "commoner", "team": "neutral", "faction": "stilts", "facing": [0, 1], "dialogue": "db_renna", "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"}, "look": {"skin": "#b88860", "hair": "#8a8074", "tunic": "#7a4a4a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#b8864a"}, "when": ["!db_bell_sold"], "death_flags": ["dead_renna"], "story_id": "renna"},
   {
    "id": "pim",
    "cell": [24, 25],
@@ -60,7 +49,8 @@
    "dialogue": "db_pim",
    "name": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["!db_hagen_done"]
+   "story_id": "pim",
+   "when": ["!db_hagen_done", "!dead_pim"]
   },
   {
    "id": "pim_pit",
@@ -72,7 +62,8 @@
    "dialogue": "db_pim_bell",
    "name": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["db_hagen_done", "!db_bell_right", "!db_bell_broken", "!db_bell_sold"]
+   "story_id": "pim",
+   "when": ["db_hagen_done", "!db_bell_right", "!db_bell_broken", "!db_bell_sold", "!dead_pim"]
   },
   {
    "id": "pim_after",
@@ -84,7 +75,8 @@
    "dialogue": "db_pim_after",
    "name": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["db_bell_right|db_bell_broken"]
+   "story_id": "pim",
+   "when": ["db_bell_right|db_bell_broken", "!dead_pim"]
   },
   {
    "id": "folk_0",
@@ -642,12 +634,7 @@
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_prop_gain": 0.85,
   "air": {"motes": [["dust", 1], ["leaf", 1]], "density": 0.8, "haze": 0.12, "mist_col": [0.62, 0.74, 0.72], "mist": [1.0, 1.6, 0.26, 0.04]},
-  "moods": [
-   {"exposure": 0.95, "tint": [0.95, 1.02, 1.02], "shadow": [0.72, 0.84, 0.94]},
-   {"zone": "stilts", "exposure": 1.02, "tint": [1.1, 1.0, 0.86], "shadow": [0.86, 0.84, 0.92]},
-   {"zone": "bell_pit", "exposure": 0.92, "tint": [0.86, 1.0, 1.04], "shadow": [0.6, 0.76, 0.9]},
-   {"zone": "lower_town", "when": ["db_lower_dry"], "exposure": 0.92, "tint": [0.94, 1.0, 0.94], "shadow": [0.66, 0.78, 0.8], "sfx": "far_bell"}
-  ],
+  "moods": [{"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]}, {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"exposure": 0.95, "tint": [0.95, 1.02, 1.02], "shadow": [0.72, 0.84, 0.94]}, {"zone": "stilts", "exposure": 1.02, "tint": [1.1, 1.0, 0.86], "shadow": [0.86, 0.84, 0.92]}, {"zone": "bell_pit", "exposure": 0.92, "tint": [0.86, 1.0, 1.04], "shadow": [0.6, 0.76, 0.9]}, {"zone": "lower_town", "when": ["db_lower_dry"], "exposure": 0.92, "tint": [0.94, 1.0, 0.94], "shadow": [0.66, 0.78, 0.8], "sfx": "far_bell"}],
   "caves": [[128, 2, 36, 30]],
   "props": [
    {"id": "boat", "v": "beached", "at": [15, 25]},

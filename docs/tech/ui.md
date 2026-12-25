@@ -88,3 +88,11 @@
 - `on`: arrive(맵 첫 도착)·zone(구역 첫 진입)·flags·combat. 클릭·터치·Space = 다음 줄, Esc·단추 = 건너뛰기(끝 상태는 똑같이 남는다). 화면이 없거나 빠른 실행이면 결과만 남긴다.
 - `hush: true`는 온 소리를 죽인다(끝나면 되살림 — 호박 평원 도착). `mover: {id: {show·speed·drop·slide·amount}}`로 배경을 움직인다.
 - 캡처: `--cutscene=<id> [--cut_step=<n>] --create=0`.
+
+## 일지·상점·대화·일러스트 (2026-12-25 — 개선 기획)
+
+- 일지 두 단(journal_window — 왼쪽 목록, 오른쪽 내용): 퀘스트 · 사람들 · 소식 · 이름의 책. 퀘스트 하나를 따라가면(`quest_track.gd`) 작은 지도와 화면 가장자리에 표시. 캡처 `--journal=people|news|names|<퀘스트>`.
+- 소매치기 창은 훔칠 것과 난이도를 먼저 보인다(캡처 `--steal`). 상점은 선물·되사기·마법 진열이 갈린다. 소지품 창 [재료 섞기]는 craft_window(캡처 `--sheet=1 --craft=1`).
+- 대화 선택지가 넘치면 목록만 스크롤한다. 종이 울릴 선택에는 해시계 표시(`weighs`). 귀한 물건을 얻으면 item_reveal이 한 번 크게 보여 준다.
+- 장면 일러스트(plate_view.gd, 자리 data/content/plates.json — `at`은 `<대화>:<노드>` 또는 `cutscene:<id>`): `assets/illust/<id>.png`가 있을 때만, 이야기마다 한 번. 캡처 `--plate=<id>`(그림이 없으면 무엇을 그릴 자리인지 적힌 틀).
+- 설정: 소리·음악·화면 흔들림 막대(game_settings.gd에 저장).

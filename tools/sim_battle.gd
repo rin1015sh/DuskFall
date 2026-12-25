@@ -3,6 +3,7 @@ extends SceneTree
 ## 실행: godot --headless --path . -s res://tools/sim_battle.gd -- --encounter=example_1 --runs=200
 ##   --swap=<클래스>: 기준 파티에서 같은 역할(ai_role: melee 전사·ranged 로그·caster 위저드·healer 클레릭)의 한 명을 그 클래스 추천 빌드로 바꾼다.
 ##   --classes: 모든 클래스를 하나씩 바꿔 넣어 표로(승률·바꿔 넣은 캐릭터의 피해·쓰러짐).
+##   --brand=<힘,…>: 첫 사람에게 낙인의 힘(held_breath,evening_walk,amber_gaze 또는 clear_eyes).
 ##   --gear: 레벨에 맞는 마법 물품을 끼운다(5~: 무기·갑옷·방패 +1, 11~: 보호의 망토, 13~: 무기 +2, 15~: 갑옷·방패 +2 — SRD 등급 기준 1차 가정).
 ## 파티·적 모두 단순 AI(scripts/ai/simple_ai.gd). 조우 난이도는 SRD 5.2.1 XP Budget per Character.
 
@@ -67,7 +68,7 @@ const ENCOUNTERS := {
 			["vartan_guard", "tithe_guard_3"]]},
 	"vm_border_watch": {"note": "바르탄 영지 ③ 버려진 초소(5레벨, 호박 망령 3 — 등잔 꺼짐)", "level": 4, "map": "vartan_march", "zone": "border_watch",
 		"party_at": [[137, 59], [138, 59], [136, 60], [139, 60]],
-		"foes": [["amber_wraith", "amber_wraith_0"], ["amber_wraith", "amber_wraith_1"], ["amber_wraith", "amber_wraith_2"]]},
+		"foes": [["amber_wraith", "amber_wraith_0"], ["amber_wraith", "amber_wraith_1"], ["ghoul", "amber_wraith_2"]]},
 	"af_crater": {"note": "호박 평원 ① 떨어진 해 구덩이(6레벨, 호박 망령 4 — 그림자 칸, 조각 깨기 없이)", "level": 5, "map": "amber_fields", "zone": "crater",
 		"party_at": [[92, 56], [93, 57], [91, 57], [92, 58]],
 		"foes": [["amber_wraith", "crater_wraith_0"], ["amber_wraith", "crater_wraith_1"], ["amber_wraith", "crater_wraith_2"], ["amber_wraith", "crater_wraith_3"]]},
@@ -85,7 +86,7 @@ const ENCOUNTERS := {
 		"foes": [["priest", "fenel"], ["priest_acolyte", "debt_0"], ["priest_acolyte", "debt_1"], ["vartan_guard", "debt_2"], ["vartan_guard", "debt_3"]]},
 	"af_lamps": {"note": "호박 평원 ⑥ 꺼진 등불 길(7레벨, 늘어진 그림자 5 — 가로등 켜지 않고 정면)", "level": 6, "map": "amber_fields", "zone": "lamps",
 		"party_at": [[102, 73], [102, 74], [101, 73], [101, 74]],
-		"foes": [["long_shadow", "lamp_shade_0"], ["long_shadow", "lamp_shade_1"], ["long_shadow", "lamp_shade_2"], ["long_shadow", "lamp_shade_3"], ["long_shadow", "lamp_shade_4"]]},
+		"foes": [["long_shadow", "lamp_shade_0"], ["long_shadow", "lamp_shade_1"], ["bell_crier", "lamp_shade_2"], ["long_shadow", "lamp_shade_3"]]},
 	"af_royal_house": {"note": "호박 평원 ⑦ 왕도 매복 — 저녁의 집 복수(6레벨, 황혼 물든 마법사 2 + 사제 1 + 수사 2)", "level": 6, "map": "amber_fields", "zone": "royal_road",
 		"party_at": [[121, 76], [121, 77], [120, 76], [120, 77]],
 		"foes": [["dusk_mage", "rr_house_0"], ["dusk_mage", "rr_house_1"], ["priest_acolyte", "rr_house_2"], ["priest", "rr_house_3"], ["priest_acolyte", "rr_house_4"]]},
@@ -103,7 +104,7 @@ const ENCOUNTERS := {
 		"foes": [["osrel", "osrel"], ["dusk_mage", "calc_mage_0"], ["dusk_mage", "calc_mage_1"], ["dusk_mage", "calc_mage_2"]]},
 	"sg_square": {"note": "일곱째 관문 ① 광장(7레벨, 호박 망령 5 — 등잔 켜지 않고 큰길에서)", "level": 7, "map": "seventh_gate", "zone": "square",
 		"party_at": [[40, 50], [41, 50], [40, 49], [41, 49]],
-		"foes": [["amber_wraith", "square_wraith_0"], ["amber_wraith", "square_wraith_1"], ["amber_wraith", "square_wraith_2"], ["amber_wraith", "square_wraith_3"], ["amber_wraith", "square_wraith_4"]]},
+		"foes": [["amber_wraith", "square_wraith_0"], ["amber_wraith", "square_wraith_1"], ["amber_wraith", "square_wraith_2"], ["amber_wraith", "square_wraith_3"], ["ghoul", "square_wraith_4"]]},
 	"sg_tower_stair": {"note": "일곱째 관문 ② 탑 계단(7레벨, 늘어진 그림자 4 — 덧문 열지 않고)", "level": 7, "map": "seventh_gate", "zone": "tower_stair",
 		"party_at": [[135, 4], [134, 4], [135, 5], [134, 3]],
 		"foes": [["long_shadow", "stair_shade_0"], ["long_shadow", "stair_shade_1"], ["long_shadow", "stair_shade_2"], ["long_shadow", "stair_shade_3"]]},
@@ -118,7 +119,7 @@ const ENCOUNTERS := {
 		"foes": [["garden_keeper", "keeper_lisea"], ["garden_keeper", "keeper_first"], ["garden_keeper", "keeper_second"], ["garden_keeper", "keeper_third"], ["garden_keeper", "keeper_grandson"], ["garden_keeper", "keeper_teacher"]]},
 	"ca_festival": {"note": "칼레단 ① 축제 거리(9레벨, 호박 망령 6 — 횃불 켜지 않고)", "level": 9, "map": "calledan", "zone": "festival_street",
 		"party_at": [[31, 98], [32, 98], [31, 99], [32, 99]],
-		"foes": [["amber_wraith", "fest_wraith_0"], ["amber_wraith", "fest_wraith_1"], ["amber_wraith", "fest_wraith_2"], ["amber_wraith", "fest_wraith_3"], ["amber_wraith", "fest_wraith_4"], ["amber_wraith", "fest_wraith_5"]]},
+		"foes": [["amber_wraith", "fest_wraith_0"], ["amber_wraith", "fest_wraith_1"], ["bell_crier", "fest_wraith_2"], ["amber_wraith", "fest_wraith_3"], ["amber_wraith", "fest_wraith_4"], ["amber_wraith", "fest_wraith_5"]]},
 	"ca_square": {"note": "칼레단 ② 광장 막힘(9레벨, 재망토 기사 4 — 혼자 가기로 하고 정면)", "level": 9, "map": "calledan", "zone": "square",
 		"party_at": [[74, 69], [75, 69], [76, 69], [75, 71]],
 		"foes": [["ashcloak_veteran", "block_knight_0"], ["ashcloak_veteran", "block_knight_1"], ["ashcloak_veteran", "block_knight_2"], ["ashcloak_veteran", "block_knight_3"]]},
@@ -213,6 +214,7 @@ static func gear_up(c: Node, lv: int) -> void:
 
 
 var _difficulty := "normal"
+var _brand := ""  # --brand=<힘,…>
 
 
 func _process(_d: float) -> bool:
@@ -232,6 +234,7 @@ func _process(_d: float) -> bool:
 			root.get_node("RulesDB").get_entry("encounter", eid)["elite"] = elite_for(p)
 	_line = args.has("line")
 	_under = int(args.get("under", "0"))  # --under=<n>: 곁길을 건너뛴 파티(조우 레벨보다 n 낮게)
+	_brand = str(args.get("brand", ""))
 	_log = args.has("log")  # --difficulty=hard(적 역할 AI — 2026-12-05)
 	var ids: Array = [args.get("encounter", "")] if args.has("encounter") else _encs.keys()
 	var cap: int = int(JSON.parse_string(FileAccess.get_file_as_string("res://data/rules/progression.json"))["level_cap"])
@@ -370,6 +373,10 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		for f2: String in enc["flags"]:
 			w["flags"][f2] = true
 		load("res://scripts/rules/floods.gd").update(w)
+	if _brand != "":  # --brand=held_breath,evening_walk,amber_gaze: 첫 사람(플레이어 자리)에게 낙인의 힘(brand.gd, 2026-12-25)
+		var bs: Dictionary = b["party"][0].get_meta("spec").duplicate(true)
+		bs["brand"] = Array(_brand.split(","))
+		load("res://scripts/rules/character_builder.gd").reapply(b["party"][0], bs)
 	var swapped: Node = null
 	var slot_class := ""
 	if swap != "":

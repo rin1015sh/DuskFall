@@ -8,9 +8,12 @@ extends RefCounted
 
 ## 맵 flag_effects를 켜진 플래그만큼 적용한다. 새로 적용한 효과 수.
 static func apply_flags(world: Dictionary) -> int:
+	load("res://scripts/rules/brand.gd").sync(world)  # 낙인의 힘
+	load("res://scripts/rules/bells.gd").sync(world)  # 일곱 번의 종 — 맨 먼저: 종이 켠 깃발로 인물·모습이 바뀐다
 	load("res://scripts/rules/figures.gd").sync(world)  # 굳은 사람이 서 있는 칸 — 먼저: 사라진 모습의 칸을 비워야 깨어난 이가 바로 그 자리에 선다
 	load("res://scripts/rules/floods.gd").update(world)  # 물에 잠긴 곳(깃발이 서면 물이 빠진다) — 인물보다 먼저: 잠긴 칸에는 설 수 없다
 	load("res://scripts/rules/story_spawns.gd").sync(world)  # 플래그로 나타나고 사라지는 인물(스폰 when)
+	load("res://scripts/rules/deeds.gd").sync(world)  # 사건 장부 — 동료의 태도 표식·공동체의 마음
 	var flags: Dictionary = world.get("flags", {})
 	if not world.has("markers"):
 		world["markers"] = {}
@@ -21,6 +24,8 @@ static func apply_flags(world: Dictionary) -> int:
 		for e: Dictionary in fe.get("effects", []):
 			if _apply(world, str(fe["flag"]), e):
 				n += 1
+	if world.has("tracked"):
+		load("res://scripts/rules/quest_track.gd").refresh(world)  # 따라가는 일의 다음 자리
 	return n
 
 
@@ -112,7 +117,8 @@ static func cond_met(world: Dictionary, cond: Dictionary) -> bool:
 	return false
 
 
-## 일지: [{id, name, desc, done, steps: [{id, text}]}] — 시작된 것만, 진행 중 먼저.
+## 일지: [{id, name, desc, done, failed, steps: [{id, text}]}] — 시작된 것만, 진행 중 먼저.
+## failed = 끝내 못 한 일(단계 fails — 부탁한 사람이 죽었다 등, 2026-12-25). 이미 끝낸 일이면 실패 단계는 적지 않는다.
 static func journal(world: Dictionary) -> Array:
 	var out: Array = []
 	for q: Dictionary in RulesDB.entries("quest"):
@@ -121,12 +127,20 @@ static func journal(world: Dictionary) -> Array:
 			started = started or cond_met(world, cond)
 		if not started:
 			continue
+		var met: Array = q.get("steps", []).filter(func(st: Dictionary) -> bool: return cond_met(world, st["when"]))
+		var done := met.any(func(st: Dictionary) -> bool: return bool(st.get("completes", false)))
 		var steps: Array = []
-		var done := false
-		for st: Dictionary in q.get("steps", []):
-			if cond_met(world, st["when"]):
-				steps.append({"id": st["id"], "text": st["text"]})
-				done = done or bool(st.get("completes", false))
-		out.append({"id": q["id"], "name": q["name"], "desc": q.get("desc", {"ko": "", "en": ""}), "done": done, "steps": steps})
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (not a["done"]) and b["done"])
+		var failed := false
+		for st: Dictionary in met:
+			if bool(st.get("fails", false)):
+				if done:
+					continue
+				failed = true
+			steps.append({"id": st["id"], "text": st["text"]})
+		out.append({"id": q["id"], "name": q["name"], "desc": q.get("desc", {"ko": "", "en": ""}), "done": done, "failed": failed, "steps": steps})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _over(a) < _over(b))
 	return out
+
+
+static func _over(q: Dictionary) -> int:
+	return 1 if q["done"] else (2 if q["failed"] else 0)

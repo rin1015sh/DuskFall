@@ -1,0 +1,41 @@
+{
+ "$comment": "연금술 제조법(alchemy.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "recipes"
+ ],
+ "properties": {
+  "schema": {
+   "const": "recipe_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "recipes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "needs",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "needs": {
+      "type": "object"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

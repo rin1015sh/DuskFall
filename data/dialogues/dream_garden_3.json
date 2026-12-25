@@ -18,42 +18,7 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "(정원. 이번엔 노인이 서 있다. 꽃을 받치던 손이 비어 있다.) 이제 꿈으로 만나는 건 그만하자. 너는 저녁 안에 있으니까. 동쪽 들판 끝, 꽃잎이 떠 있는 곳으로 오너라. 걸어서.",
-        "en": "(The garden. This time the old man is standing. The hands that held the flower are empty.) Let's stop meeting in dreams. You're inside the evening now. Come to the end of the eastern fields, where the petals float. On foot."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "dream3_seen"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "가면 무엇이 있어요?",
-            "en": "What's there if I come?"
-          },
-          "goto": "what"
-        },
-        {
-          "text": {
-            "ko": "손에 꽃이 없군.",
-            "en": "Your hands are empty."
-          },
-          "goto": "flower"
-        },
-        {
-          "text": {
-            "ko": "(손등이 따끔거린다)",
-            "en": "(The back of your hand prickles)"
-          },
-          "goto": "gift"
-        }
-      ]
-    },
+    {"id": "greet", "text": {"ko": "(정원. 이번엔 노인이 서 있다. 꽃을 받치던 손이 비어 있다.) 이제 꿈으로 만나는 건 그만하자. 너는 저녁 안에 있으니까. 동쪽 들판 끝, 꽃잎이 떠 있는 곳으로 오너라. 걸어서.", "en": "(The garden. This time the old man is standing. The hands that held the flower are empty.) Let's stop meeting in dreams. You're inside the evening now. Come to the end of the eastern fields, where the petals float. On foot."}, "effects": [{"type": "set_flag", "flag": "dream3_seen"}], "options": [{"text": {"ko": "가면 무엇이 있어요?", "en": "What's there if I come?"}, "goto": "what"}, {"text": {"ko": "손에 꽃이 없군.", "en": "Your hands are empty."}, "goto": "flower"}, {"text": {"ko": "(손등이 식지 않는다) 당신이 준 걸 썼어요.", "en": "(The back of your hand won't cool.) I used what you gave me."}, "goto": "used", "requires": ["brand_used"]}, {"text": {"ko": "(손등이 따끔거린다)", "en": "(The back of your hand prickles)"}, "goto": "gift"}]},
     {
       "id": "what",
       "text": {
@@ -136,6 +101,7 @@
         }
       ],
       "end": true
-    }
+    },
+  {"id": "used", "text": {"ko": "안다. 나도 거기 있었으니까. 쓰러지려던 그 한순간, 멈춘 건 너지만 붙든 건 나다. (빈손을 쥐었다 편다) 고맙다는 말은 하지 마라. 버릇이 된다.", "en": "I know. I was there. In that instant when you should have fallen, it was you who stopped, but I who held. (He closes his empty hand, and opens it.) Don't thank me. It becomes a habit."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
   ]
 }

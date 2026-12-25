@@ -3,6 +3,8 @@ extends Node
 ## 원뿔 판정(들어갈 때·틱마다), 함정 자동 지각·발동, 발견·적대 행동이면 전투 시작(전투 구역, 기습).
 ## world["explore"] = 이 노드. 실시간에서는 반응이 발동하지 않는다(적대 행동은 전투를 시작한다).
 
+const Daily := preload("res://scripts/rules/daily.gd")
+const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const MapReveal := preload("res://scripts/rules/map_reveal.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
@@ -11,8 +13,11 @@ const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Plates := preload("res://scripts/rules/plates.gd")
 const Secrets := preload("res://scripts/rules/secrets.gd")
+const Banter := preload("res://scripts/rules/banter.gd")
 const ZoneTalk := preload("res://scripts/rules/zone_talk.gd")
 const Trespass := preload("res://scripts/rules/trespass.gd")
+const Law := preload("res://scripts/rules/law.gd")
+const Pickpocket := preload("res://scripts/rules/pickpocket.gd")
 
 var world: Dictionary = {}
 ## 활성 파티(최대 4)
@@ -355,6 +360,7 @@ func _observe(observer: Node, target: Node, reroll: bool = false) -> void:
 
 
 func _talker_of(o: Node) -> Node:
+	TalkSpots.refresh(world)
 	for c: Node in world["grid"].creatures():
 		if c.dead or not c.has_meta("dialogue") or c.get_meta("dialogue_done", false):
 			continue
@@ -479,12 +485,15 @@ func _tick_rest() -> void:
 				_observe(o, p, true)
 	for p: Node in party:
 		_check_trespass(p, true)
+	Pickpocket.tick(world)
 
 
 ## 무단 침입(trespass.gd): 경고 뒤에도 보이면 주인 세력이 적대 → 전투
 func _check_trespass(c: Node, on_tick: bool) -> void:
 	if in_combat() or world.has("pending_dialogue"):
 		return
+	if Law.watch(world, c, on_tick):
+		return  # 수배된 사람을 알아봤다 — 추궁 대화가 열린다
 	var r := Trespass.check(world, c, on_tick)
 	if r.has("hostile"):
 		_request_combat(r["hostile"], [], "무단 침입", [c])
@@ -793,6 +802,8 @@ func advance(delta: float) -> void:
 	_update_trail()
 	_update_followers()
 	_update_patrols(delta)
+	Daily.advance(self, delta)
+	Banter.advance(self, delta)
 	for c: Node in walks.keys():
 		if walks.has(c):
 			_step_walk(c, delta)

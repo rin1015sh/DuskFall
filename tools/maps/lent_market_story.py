@@ -54,7 +54,7 @@ book(R4,"items",[
  item("slowblade_boots",("느린 칼의 장화","Slowblade Boots"),"magic","rare",300,"wyvern_boots","어려운 지형(느린 시간 자리 포함)에서 느려지지 않는다, 이니셔티브 +1. 모래 투기장 상품 셋 중 하나.",0.9,"leather",slot="feet",equip={"grants":{"caps":["ignore_difficult_terrain"]},"modifiers":[M("initiative",1)]}),
  item("houndmasters_hood",("개 부리는 이의 두건","Houndmaster's Hood"),"magic","rare",280,"wyvern_hood","지각 +2, 겁먹음·매혹 내성 유리. 모래 투기장 상품 셋 중 하나.",0.3,"leather",slot="head",equip={"skill_bonus":{"perception":2},"grants":{"save_advantage_vs":["frightened","charmed"]}}),
 ],"하루장터(월드 확장 R4) 아이템 — tools/maps/lent_market_story.py가 굽는다. 값·수치는 같은 희귀도의 기존 마법 물품에 맞춤.")
-def shop(id,ko,en,stock,gold,n): return {"id":id,"name":T(ko,en),"source":"original","stock":[{"item":i,"count":c} for i,c in stock],"gold":gold,"magic":{"count":n,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}
+def shop(id,ko,en,stock,gold,n): return {"id":id,"community":"guild",**({"fence":True} if id=="shop_lent_folk" else {}),"name":T(ko,en),"source":"original","stock":[{"item":i,"count":c} for i,c in stock],"gold":gold,"magic":{"count":n,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}
 BASE=[("potion_of_healing",4),("potion_of_greater_healing",3),("supply_pack",2),("white_bread",4),("thieves_tools",2)]
 book(R4,"shops",[shop("shop_lent_guild","조합 가게","The Guild Stall",BASE+[("hourglass_sand",2),("potion_of_speed",1)],420,4),
  shop("shop_lent_partner","조합 가게(지분 가진 이)","The Guild Stall, Partner's Shelf",BASE+[("hourglass_sand",6),("potion_of_speed",3),("elixir_of_heroism",2),("lent_day",1)],900,7),
@@ -133,7 +133,7 @@ talk("lm_dariya",("빚꾼 다리야","Dariya, a Debtor"),"friendly",[
  N("bye","다리야는 다시 숨을 센다.","Dariya goes back to counting breaths.",fx="flag:lm_dariya_met")],
  starts=[("lm_dariya_free !lm_day_repaid","thanks"),("lm_dariya_free lm_sand_burned","still"),("lm_dariya_free","later"),("lm_market_freed","void"),("lm_dariya_met","again")],
  note="7 빌린 하루. 갚음(paid)·계약의 구멍(loophole)·장부(stolen)·투기장(won)·조합이 사라짐(voided) — 어느 길이든 lm_dariya_free. 3막 칼레단에 온다.",
- after=[("cyra","「세 번 세고도 또 세는 사람은, 아직 안 진 사람이야.」","\"Someone who counts three times and counts again hasn't lost yet.\"","!lm_dariya_free"),("leonic","「이름을 적어 둔다고 했지. 우리 집에서는 갚는 쪽이 아니라 받는 쪽만 적었는데.」","\"They're writing down our names. In my house, we only ever wrote down who owed us.\"","lm_day_repaid")])
+ after=[("tis","「세 번 세고도 또 세는 사람은, 아직 안 진 사람이야.」","\"Someone who counts three times and counts again hasn't lost yet.\"","!lm_dariya_free"),("leonic","「이름을 적어 둔다고 했지. 우리 집에서는 갚는 쪽이 아니라 받는 쪽만 적었는데.」","\"They're writing down our names. In my house, we only ever wrote down who owed us.\"","lm_day_repaid")])
 talk("lm_yus",("유스","Yus"),"friendly",[
  N("a","「물.」 유스가 말한다. 말이 제때 끝난다. 스스로도 놀란 얼굴이다. 「…맛있다. 이 말 한 달 전부터 하고 싶었어요.」","\"Water,\" says Yus. The word ends when it should. Yus looks as surprised as you are. \"...It's good. I've been wanting to say that for a month.\"",[
   O("「무엇이 보였습니까, 느린 동안?」","\"What did you see while you were slow?\"","b"),O("「천천히 드세요.」","\"Take your time with it.\"",fx="end")]),
@@ -188,7 +188,7 @@ talk("lm_salome",("조합장 살로메 바인","Guildmaster Salome Vayne"),"indi
   O("장부를 덮는다.","Close the ledger.",fx="end")]),
  N("bye","살로메는 접시에서 모래 한 알을 덜어 낸다.","Salome lifts one grain from the scale.")],starts=[("lm_share","partner")],
  note="모래시계 조합장. 굳은 이를 깎아 산 이를 걷게 한다 — 셈은 맞다고 믿는다. 악의가 아니라 산수로 드러난다.",
- after=[("torvan","「셈이 맞는 것과 옳은 건 다르다. 내가 비싸게 배운 거야.」","\"Correct and right aren't the same. I paid a lot to learn that.\"","lm_share"),("cyra","「미래를 팔아 본 사람 눈이야. 나도 아는 눈이고.」","\"Those are the eyes of someone who's sold the future. I know them.\"","!lm_share")])
+ after=[("torvan","「셈이 맞는 것과 옳은 건 다르다. 내가 비싸게 배운 거야.」","\"Correct and right aren't the same. I paid a lot to learn that.\"","lm_share"),("tis","「미래를 팔아 본 사람 눈이야. 나도 아는 눈이고.」","\"Those are the eyes of someone who's sold the future. I know them.\"","!lm_share")])
 talk("lm_vello",("저울지기 벨로","Vello, the Weigher"),"indifferent",[
  N("greet","「다음 분. 한 시간은 은화 여덟, 하루는 금화 스물. 만지지 마시고, 숨은 옆으로 쉬세요. 저울이 흔들려요.」","\"Next. An hour is eight silver, a day is twenty gold. Don't touch, and breathe to the side. It sways the scale.\"",[
   O("(기만) 「왕도에서 온 저울 검사관입니다. 위아래층을 봐야겠군요.」","(Deception) \"Inspector of weights, from the capital. I need to see upstairs and down.\"",ck="cha deception 14 pass nopass",req="!lm_hall_pass"),
@@ -358,7 +358,8 @@ book(R4,"quests",[
   ("stolen","flag lm_dariya_stolen","장부는 여인숙 난로에서 탔다. 빚꾼들의 빚이 함께 탔다.","The ledger burned in the inn's hearth, and every debtor's debt burned with it.",1),
   ("won","flag lm_dariya_won","투기장의 상품으로 삼천 하루를 받아 냈다.","We took three thousand days as our prize from the pit.",1),
   ("voided","flag lm_dariya_voided","조합이 사라지자 빚도 사라졌다. 다리야는 하루만은 갚겠다고 한다.","With the Guild gone, so is the debt. Dariya still means to repay the one day.",1),
-  ("lost","flag lm_dariya_lost","유스가 있는 방을 조합에 알려 주었다. 여인숙의 그 방은 비었다.","We told the Guild where to find Yus. That room at the inn is empty now.",1)]),
+  ("lost","flag lm_dariya_lost","유스가 있는 방을 조합에 알려 주었다. 여인숙의 그 방은 비었다.","We told the Guild where to find Yus. That room at the inn is empty now.",1),
+  ("dead_dariya","flag dead_dariya","다리야가 죽었다. 빚은 동생 유스에게 넘어갔다.","Dariya is dead. The debt has passed to Yus.","fail")]),
  quest("sq_vault",("시간 금고","The Vault of Hours"),("저울 회관 지하에 이 장터의 첫 모래로 만든 반지가 있다.","Beneath the Scale Hall lies a ring made from the market's first sand."),["flag lm_heist_known","flag lm_vault_open","flag lm_alarm","flag lm_first_hour"],[
   ("ways","flag lm_heist_known","금고로 가는 길은 셋. 창구의 말, 창고 지붕에서 문서고 창, 야적장 밑의 기어오르는 구멍. 모래시계 차례는 위층 액자에 있다.","Three ways to the vault: talk past the counter, take the warehouse roof to the archive window, or crawl up from under the yard. The order of the hourglasses is in a frame upstairs."),
   ("alarm","flag lm_alarm","모래시계 차례를 틀렸다. 저울 골렘이 일어났다.","We turned the hourglasses out of order. The scale golem is awake."),

@@ -63,7 +63,7 @@ static func lines(world: Dictionary, c: Node, item: String) -> Array:
 	var cur := str(c.equipment.get(slot, ""))
 	var out: Array = [_t("worn") % (_name(cur) if cur != "" else _t("empty"))]
 	var why := Equipment.equip_blocked(world, c, item, slot)
-	if why != "":
+	if why != "" and int(c.inventory.get(item, 0)) > 0:  # 상점에서 보는 물건은 아직 내 것이 아니다
 		out.append(_t("blocked") % UiText.reason(why))
 	var now := _build(c, c.equipment)
 	var then := _build(c, swapped(c, item, slot))

@@ -17,73 +17,7 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "(브루나가 허리의 작은 종을 닦는다. 닦고 또 닦는다. 울리지는 않는다.) 왜요. 장례 예약이면 다음 달까지 꽉 찼어요.",
-        "en": "(Bruna polishes the little bell at his waist. Polishes and polishes. Never rings it.) What? If it's a funeral booking, I'm full till next month."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(헌납을 도운 뒤) …브루나?",
-            "en": "(After the tithe) ...Bruna?"
-          },
-          "requires": [
-            "act1_refugees_given"
-          ],
-          "goto": "leaving"
-        },
-        {
-          "text": {
-            "ko": "그 목소리, 누구요?",
-            "en": "That voice — whose is it?"
-          },
-          "requires": [
-            "bruna_voice_answered"
-          ],
-          "goto": "voice"
-        },
-        {
-          "text": {
-            "ko": "부르지 말라고 해서 미안해요. 힘들었죠?",
-            "en": "Sorry I told you not to call it. Was it hard?"
-          },
-          "requires": [
-            "bruna_voice_refused"
-          ],
-          "goto": "refused"
-        },
-        {
-          "text": {
-            "ko": "올루네는 어떤 신이에요?",
-            "en": "What kind of god is Olune?"
-          },
-          "goto": "olune"
-        },
-        {
-          "text": {
-            "ko": "꿈이 뭐요? 사제 말고.",
-            "en": "What's your dream? Besides priesthood."
-          },
-          "goto": "dream"
-        },
-        {
-          "text": {
-            "ko": "종은 왜 안 울려요?",
-            "en": "Why don't you ring the bell?"
-          },
-          "goto": "bell"
-        },
-        {
-          "text": {
-            "ko": "잘 자요.",
-            "en": "Good night."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
+    {"id": "greet", "text": {"ko": "(브루나가 허리의 작은 종을 닦는다. 닦고 또 닦는다. 울리지는 않는다.) 왜요. 장례 예약이면 다음 달까지 꽉 찼어요.", "en": "(Bruna polishes the little bell at his waist. Polishes and polishes. Never rings it.) What? If it's a funeral booking, I'm full till next month."}, "options": [{"text": {"ko": "[이름의 책] 읽어 줄 이름이 있어요.", "en": "[Book of Names] There are names I'd like read."}, "goto": "names", "requires": ["names:unread"]}, {"text": {"ko": "(헌납을 도운 뒤) …브루나?", "en": "(After the tithe) ...Bruna?"}, "requires": ["act1_refugees_given"], "goto": "leaving"}, {"text": {"ko": "그 목소리, 누구요?", "en": "That voice — whose is it?"}, "requires": ["bruna_voice_answered"], "goto": "voice"}, {"text": {"ko": "부르지 말라고 해서 미안해요. 힘들었죠?", "en": "Sorry I told you not to call it. Was it hard?"}, "requires": ["bruna_voice_refused"], "goto": "refused"}, {"text": {"ko": "올루네는 어떤 신이에요?", "en": "What kind of god is Olune?"}, "goto": "olune"}, {"text": {"ko": "꿈이 뭐요? 사제 말고.", "en": "What's your dream? Besides priesthood."}, "goto": "dream"}, {"text": {"ko": "종은 왜 안 울려요?", "en": "Why don't you ring the bell?"}, "goto": "bell"}, {"text": {"ko": "잘 자요.", "en": "Good night."}, "goto": "leave"}]},
     {
       "id": "voice",
       "text": {
@@ -195,6 +129,7 @@
         "en": "Sleep well. Don't get up till morning. Oh, right, there's no morning."
       },
       "end": true
-    }
+    },
+  {"id": "names", "text": {"ko": "(브루나가 묻지 않는다. 책을 받아 펴고, 종을 한 번 울린다. 하나씩 읽는다. 좋은 사람이었는지는 말하지 않는다. 이름과, 무엇을 하던 사람인지만. 다 읽으면 줄을 긋는다.) …됐어요. 이제 이건 당신만 아는 이름이 아니에요. 그게 장례예요. 별거 아니죠. 별거 아닌 걸 안 하면 별일이 돼요.", "en": "(Bruna doesn't ask. He takes the book, opens it, rings the bell once, and reads them out one at a time. He doesn't say whether they were good people. Only the name, and what they did. When he's done he draws the lines through.) …There. Now you're not the only one who knows them. That's all a funeral is. It isn't much. It's when you skip it that it turns into something."}, "effects": [{"type": "names_rite"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
   ]
 }

@@ -15,7 +15,7 @@
     "note_ko": {"type": "string"},
     "map": {"type": "string"},
     "on": {"type": "object", "additionalProperties": false, "properties": {"arrive": {"type": "boolean"}, "zone": {"type": "string"}, "flags": {"type": "boolean"}, "combat": {"type": "boolean"}}},
-    "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(\\|[a-z][a-z0-9_]*)*$"}},
+    "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
     "priority": {"type": "integer"},
     "set": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
     "place": {"type": "object"},

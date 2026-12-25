@@ -1,0 +1,124 @@
+{
+ "$comment": "전리품 표와 배치(loot.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "tables",
+  "placed"
+ ],
+ "properties": {
+  "schema": {
+   "const": "loot_table_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "tables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "rolls",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "monsters": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "types": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "regions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "source": {
+      "enum": [
+       "original"
+      ]
+     },
+     "rolls": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "item",
+        "chance"
+       ],
+       "properties": {
+        "item": {
+         "type": "string"
+        },
+        "chance": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "min": {
+         "type": "integer"
+        },
+        "max": {
+         "type": "integer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "placed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "map",
+     "item",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "map": {
+      "type": "string"
+     },
+     "on": {
+      "$comment": "지닌 이(스폰 id)",
+      "type": "string"
+     },
+     "at": {
+      "$comment": "상자(물체 id)",
+      "type": "string"
+     },
+     "item": {
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "original"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

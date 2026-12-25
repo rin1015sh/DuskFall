@@ -1,17 +1,37 @@
 {
- "schema": "dialogue_v1",
- "id": "db_hagen",
- "note_ko": "보스. 증거나 말로 재우거나 싸운다. 바닥의 종이 그의 십오 년이다.",
- "speaker": {"ko": "물에 묻힌 종장이 하겐", "en": "Hagen Rote, the Drowned Bellfounder"},
- "attitude": "hostile",
- "start": "greet",
- "on_enter": {"map": "drowned_bells", "zone": "bell_pit", "npc": "hagen_rote", "requires": ["!db_hagen_done"]},
- "after": [{"who": "torvan", "text": {"ko": "「일을 끝내지 못한 대장장이만큼 무거운 망령도 없지.」", "en": "\"No ghost is heavier than a smith with a job unfinished.\""}, "requires": ["db_hagen_rests"]}, {"who": "bruna", "text": {"ko": "「앉아서 잠든 거예요. 오늘은 아무도 깨우지 마요.」", "en": "\"He's only sleeping sitting up. Nobody wake him today.\""}, "requires": ["db_hagen_rests"]}],
- "nodes": [
-  {"id": "greet", "text": {"ko": "구덩이 바닥에 기울어진 종이 있다. 물에 불은 노인이 두 손으로 추를 붙들고 당긴다. 놓칠 때마다 종이 운다. 십오 년째 그러고 있다. 「…오다? 수문, 아직인가? 조금만. 조금만 더 붙들어.」", "en": "A great bell lies tilted at the bottom of the pit. An old man, swollen with water, grips the clapper in both hands and pulls. Each time it slips, the bell rings. He has been at it for fifteen years. \"...Oda? The gate, is it holding? A little longer. Hold it a little longer.\""}, "options": [{"text": {"ko": "「오다가 마을에 제 입으로 말했습니다. 수문을 닫은 건 자기라고.」", "en": "\"Oda told the village with their own mouth. Oda closed the gate.\""}, "requires": ["db_oda_confessed"], "goto": "peace"}, {"text": {"ko": "(편지를 읽어 준다) 「답장이 있습니다. '미안해요.'」", "en": "(Read the letter) \"There's an answer. 'I'm sorry.'\""}, "requires": ["db_letter", "!db_oda_confessed"], "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "peace", "fail": "rage"}, {"text": {"ko": "(종교) 하루 닫는 말을 왼다.", "en": "(Religion) Speak the words that close the day."}, "check": {"ability": "int", "skill": "religion", "dc": 14}, "success": "peace", "fail": "rage"}, {"text": {"ko": "「백서른 명이 살았습니다. 당신이 시간을 번 겁니다.」", "en": "\"A hundred and thirty lived. You bought them the time.\""}, "requires": ["db_doorways"], "check": {"ability": "wis", "skill": "insight", "dc": 14}, "success": "peace", "fail": "rage"}, {"text": {"ko": "함께 추를 붙든다.", "en": "Take hold of the clapper beside him."}, "goto": "pull"}, {"text": {"ko": "「비켜라, 망자여.」", "en": "\"Stand aside, dead man.\""}, "goto": "rage"}]},
-  {"id": "pull", "text": {"ko": "쇠가 얼음처럼 차다. 둘이 당기자 추가 한 뼘 움직인다. 노인이 처음으로 당신을 본다. 오다가 아니라는 것을 안다. 「…그럼, 오다는? 물은? 저 물은 누가—」 그가 천장을 본다. 물이 있던 자리를 본다.", "en": "The iron is cold as ice. With two of you pulling, the clapper shifts a hand's breadth. For the first time the old man looks at you, and sees that you aren't Oda. \"...Then where is Oda? The water. Who let in the—\" He looks up at where the water used to be."}, "options": [{"text": {"ko": "「오다가 닫았습니다. 백서른 명을 살리려고.」", "en": "\"Oda closed it. To save a hundred and thirty.\""}, "check": {"ability": "cha", "skill": "persuasion", "dc": 12}, "success": "peace", "fail": "rage"}, {"text": {"ko": "아무 말도 하지 않는다.", "en": "Say nothing."}, "goto": "rage"}]},
-  {"id": "peace", "text": {"ko": "노인의 손이 추에서 떨어진다. 손가락이 펴지는 데 오래 걸린다. 「…그럼 다 올라갔나.」 대답을 기다리지 않는다. 구덩이 안에 서 있던 이들이 하나씩 앉는다. 하겐은 마지막에 앉는다. 종에 등을 대고, 일을 마친 사람처럼.", "en": "His hands come away from the clapper. The fingers take a long time to open. \"...Then everyone's up?\" He doesn't wait for an answer. One by one, those standing in the pit sit down. Hagen is the last, his back against the bell, like a man who has finished his work."}, "options": [{"text": {"ko": "눈을 감겨 준다.", "en": "Close his eyes."}, "effects": [{"type": "pacify", "faction": "db_pit"}, {"type": "set_flag", "flag": "db_hagen_rests"}, {"type": "set_flag", "flag": "db_hagen_done"}, {"type": "xp", "add": 110}, {"type": "end"}]}]},
-  {"id": "rage", "text": {"ko": "「거짓말. 수문은 아직 열려 있어. 아직 시간이 있어!」 추가 벽을 친다. 물이 없는 구덩이에 물소리가 찬다. 망자들이 고개를 든다.", "en": "\"Liar. The gate's still open. There's still time!\" The clapper slams the wall, and the dry pit fills with the sound of water. The drowned lift their heads."}, "effects": [{"type": "hostile", "faction": "db_pit"}, {"type": "end"}], "end": true}
- ],
- "source": "original"
+  "schema": "dialogue_v1",
+  "id": "db_hagen",
+  "note_ko": "보스. 증거나 말로 재우거나 싸운다. 바닥의 종이 그의 십오 년이다.",
+  "speaker": {"ko": "물에 묻힌 종장이 하겐", "en": "Hagen Rote, the Drowned Bellfounder"},
+  "attitude": "hostile",
+  "start": "greet",
+  "on_enter": {"map": "drowned_bells", "zone": "bell_pit", "npc": "hagen_rote", "requires": ["!db_hagen_done"]},
+  "after": [{"who": "torvan", "text": {"ko": "「일을 끝내지 못한 대장장이만큼 무거운 망령도 없지.」", "en": "\"No ghost is heavier than a smith with a job unfinished.\""}, "requires": ["db_hagen_rests"]}, {"who": "bruna", "text": {"ko": "「앉아서 잠든 거예요. 오늘은 아무도 깨우지 마요.」", "en": "\"He's only sleeping sitting up. Nobody wake him today.\""}, "requires": ["db_hagen_rests"]}],
+  "nodes": [
+    {"id": "greet", "text": {"ko": "구덩이 바닥에 기울어진 종이 있다. 물에 불은 노인이 두 손으로 추를 붙들고 당긴다. 놓칠 때마다 종이 운다. 십오 년째 그러고 있다. 「…오다? 수문, 아직인가? 조금만. 조금만 더 붙들어.」", "en": "A great bell lies tilted at the bottom of the pit. An old man, swollen with water, grips the clapper in both hands and pulls. Each time it slips, the bell rings. He has been at it for fifteen years. \"...Oda? The gate, is it holding? A little longer. Hold it a little longer.\""}, "options": [
+      {"text": {"ko": "「오다가 마을에 제 입으로 말했습니다. 수문을 닫은 건 자기라고.」", "en": "\"Oda told the village with their own mouth. Oda closed the gate.\""}, "requires": ["db_oda_confessed"], "goto": "peace"},
+      {"text": {"ko": "(편지를 읽어 준다) 「답장이 있습니다. '미안해요.'」", "en": "(Read the letter) \"There's an answer. 'I'm sorry.'\""}, "requires": ["db_letter", "!db_oda_confessed"], "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "peace", "fail": "rage"},
+      {"text": {"ko": "(종교) 하루 닫는 말을 왼다.", "en": "(Religion) Speak the words that close the day."}, "check": {"ability": "int", "skill": "religion", "dc": 14}, "success": "peace", "fail": "rage"},
+      {"text": {"ko": "「백서른 명이 살았습니다. 당신이 시간을 번 겁니다.」", "en": "\"A hundred and thirty lived. You bought them the time.\""}, "requires": ["db_doorways"], "check": {"ability": "wis", "skill": "insight", "dc": 14}, "success": "peace", "fail": "rage"},
+      {"text": {"ko": "함께 추를 붙든다.", "en": "Take hold of the clapper beside him."}, "goto": "pull"},
+      {"text": {"ko": "「비켜라, 망자여.」", "en": "\"Stand aside, dead man.\""}, "goto": "rage"},
+      {"text": {"ko": "(종소리를 입으로 받는다. 한 음 낮게, 길게. 끝나는 소리로)", "en": "(Answer the bell with your voice. One note lower, and long. The sound of an ending)"}, "requires": ["class:bard|background:entertainer|prof:performance", "!tl_last_note_said"], "check": {"ability": "cha", "skill": "performance", "dc": 13}, "success": "tl_last_note", "fail": "rage"}
+    ]},
+    {"id": "pull", "text": {"ko": "쇠가 얼음처럼 차다. 둘이 당기자 추가 한 뼘 움직인다. 노인이 처음으로 당신을 본다. 오다가 아니라는 것을 안다. 「…그럼, 오다는? 물은? 저 물은 누가—」 그가 천장을 본다. 물이 있던 자리를 본다.", "en": "The iron is cold as ice. With two of you pulling, the clapper shifts a hand's breadth. For the first time the old man looks at you, and sees that you aren't Oda. \"...Then where is Oda? The water. Who let in the—\" He looks up at where the water used to be."}, "options": [
+      {"text": {"ko": "「오다가 닫았습니다. 백서른 명을 살리려고.」", "en": "\"Oda closed it. To save a hundred and thirty.\""}, "check": {"ability": "cha", "skill": "persuasion", "dc": 12}, "success": "peace", "fail": "rage"},
+      {"text": {"ko": "아무 말도 하지 않는다.", "en": "Say nothing."}, "goto": "rage"},
+      {"text": {"ko": "(추를 두 팔로 안아 버틴다)", "en": "(Wrap both arms around the clapper and hold)"}, "requires": ["class:barbarian|class:monk|species:half_orc|species:dragonborn", "!tl_hold_said"], "check": {"ability": "str", "skill": "athletics", "dc": 15}, "success": "tl_hold", "fail": "rage"}
+    ]},
+    {"id": "peace", "text": {"ko": "노인의 손이 추에서 떨어진다. 손가락이 펴지는 데 오래 걸린다. 「…그럼 다 올라갔나.」 대답을 기다리지 않는다. 구덩이 안에 서 있던 이들이 하나씩 앉는다. 하겐은 마지막에 앉는다. 종에 등을 대고, 일을 마친 사람처럼.", "en": "His hands come away from the clapper. The fingers take a long time to open. \"...Then everyone's up?\" He doesn't wait for an answer. One by one, those standing in the pit sit down. Hagen is the last, his back against the bell, like a man who has finished his work."}, "options": [
+      {"text": {"ko": "눈을 감겨 준다.", "en": "Close his eyes."}, "effects": [{"type": "pacify", "faction": "db_pit"}, {"type": "set_flag", "flag": "db_hagen_rests"}, {"type": "set_flag", "flag": "db_hagen_done"}, {"type": "xp", "add": 110}, {"type": "end"}]}
+    ]},
+    {"id": "rage", "text": {"ko": "「거짓말. 수문은 아직 열려 있어. 아직 시간이 있어!」 추가 벽을 친다. 물이 없는 구덩이에 물소리가 찬다. 망자들이 고개를 든다.", "en": "\"Liar. The gate's still open. There's still time!\" The clapper slams the wall, and the dry pit fills with the sound of water. The drowned lift their heads."}, "effects": [{"type": "hostile", "faction": "db_pit"}, {"type": "end"}], "end": true},
+    {"id": "tl_last_note", "text": {"ko": "노인의 손이 그 음을 따라 내려온다. 종장이는 안다. 이건 멎는 소리다. 추가 저 혼자 한 번 흔들리고, 벽에 닿지 않는다.", "en": "The old man's hands follow the note down. A bell-founder knows. This is how a bell stops. The clapper swings once by itself and doesn't touch the wall."}, "effects": [{"type": "set_flag", "flag": "tl_last_note_said"}], "options": [
+      {"text": {"ko": "…", "en": "…"}, "goto": "peace"}
+    ]},
+    {"id": "tl_hold", "text": {"ko": "쇠가 가슴을 민다. 버틴다. 한 번. 두 번. 세 번째에는 밀지 않는다. 물이 고인 구덩이가 조용해진다. 열다섯 해 만이다. 노인이 당신 어깨를 두드린다. 일 잘하는 사람한테 하듯이.", "en": "Iron shoves at your chest. You hold. Once. Twice. The third time it doesn't push. The pit goes quiet for the first time in fifteen years. The old man pats your shoulder, the way you would a good worker."}, "effects": [{"type": "set_flag", "flag": "tl_hold_said"}], "options": [
+      {"text": {"ko": "…", "en": "…"}, "goto": "peace"}
+    ]}
+  ],
+  "source": "original"
 }

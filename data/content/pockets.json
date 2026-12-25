@@ -1,0 +1,434 @@
+{
+ "schema": "pocket_v1",
+ "note_ko": "품에 든 것. 맞는 줄은 인물(who) > 세력(factions) > 몬스터(monsters) 순서로 하나만. 이야기에 꼭 필요한 물건은 넣지 않는다.",
+ "pockets": [
+  {
+   "id": "folk",
+   "temper": "report",
+   "monsters": [
+    "commoner"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 3,
+     "max": 14
+    },
+    {
+     "item": "red_apple",
+     "min": 1,
+     "max": 1,
+     "chance": 0.4
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "poor",
+   "temper": "fear",
+   "factions": [
+    "refugees",
+    "pilgrims",
+    "stilts",
+    "eaves"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "item": "white_bread",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "clergy",
+   "temper": "report",
+   "monsters": [
+    "priest_acolyte",
+    "priest"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 6,
+     "max": 18
+    },
+    {
+     "item": "holy_water",
+     "min": 1,
+     "max": 1,
+     "chance": 0.35
+    },
+    {
+     "item": "potion_of_healing",
+     "min": 1,
+     "max": 1,
+     "chance": 0.3
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "guards",
+   "temper": "report",
+   "monsters": [
+    "vartan_guard",
+    "ashcloak_veteran",
+    "hourglass_guard",
+    "sand_weigher"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "item": "potion_of_healing",
+     "min": 1,
+     "max": 1,
+     "chance": 0.4
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "market",
+   "temper": "blackmail",
+   "factions": [
+    "lm_folk",
+    "lm_guild"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 15,
+     "max": 60
+    },
+    {
+     "item": "hourglass_sand",
+     "min": 1,
+     "max": 1,
+     "chance": 0.25
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "trick",
+   "temper": "recruit",
+   "who": [
+    "trick",
+    "trick_knife_0",
+    "trick_knife_1"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 40,
+     "max": 90
+    },
+    {
+     "item": "thieves_tools",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "item": "smokepowder_bomb",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "pit",
+   "temper": "violent",
+   "who": [
+    "berge",
+    "riser_0",
+    "riser_1",
+    "riser_2"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 30,
+     "max": 70
+    },
+    {
+     "item": "elixir_of_hill_giant_strength",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "vello",
+   "temper": "blackmail",
+   "who": [
+    "vello"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 80,
+     "max": 140
+    },
+    {
+     "item": "hourglass_sand",
+     "min": 2,
+     "max": 3
+    }
+   ],
+   "source": "original",
+   "note": {
+    "item": "hourglass_sand",
+    "text": {
+     "ko": "장부 조각 하나가 딸려 나왔다. '살로메 — 하루, 아직 안 갚음.' 조합장의 글씨다.",
+     "en": "A scrap of ledger came with it: 'Salome — one day, still owed.' It's the guildmaster's hand."
+    }
+   }
+  },
+  {
+   "id": "halda",
+   "temper": "report",
+   "who": [
+    "halda"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 12,
+     "max": 20
+    },
+    {
+     "item": "red_apple",
+     "min": 2,
+     "max": 2
+    }
+   ],
+   "source": "original",
+   "note": {
+    "item": "red_apple",
+    "text": {
+     "ko": "사과를 싼 종이에 적혀 있다. '다음 종에는 마흔둘. 자루는 서른.' 나누어 줄 몫을 세던 종이다.",
+     "en": "Written on the apple's wrapping: 'Forty-two by the next bell. Thirty sacks.' She's been counting out shares."
+    }
+   }
+  },
+  {
+   "id": "orel",
+   "temper": "blackmail",
+   "who": [
+    "orel"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 25,
+     "max": 40
+    },
+    {
+     "item": "potion_of_sleep",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "source": "original",
+   "note": {
+    "item": "potion_of_sleep",
+    "text": {
+     "ko": "약병에 이름표가 붙어 있다. '오렐, 잠이 오지 않을 때.' 재우는 사람도 잠을 못 이룬다.",
+     "en": "The vial has a label: 'Orel — when sleep won't come.' The one who puts others to sleep can't."
+    }
+   }
+  },
+  {
+   "id": "renna",
+   "temper": "report",
+   "who": [
+    "renna"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 20,
+     "max": 35
+    },
+    {
+     "item": "antidote",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "lasko",
+   "temper": "recruit",
+   "who": [
+    "lasko"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 40,
+     "max": 80
+    },
+    {
+     "item": "potion_of_healing",
+     "min": 2,
+     "max": 2
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "divers",
+   "temper": "violent",
+   "factions": [
+    "salvagers"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 8,
+     "max": 22
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "odd_gardener",
+   "temper": "report",
+   "who": [
+    "gardener"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "item": "basic_poison",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "source": "original",
+   "note": {
+    "item": "basic_poison",
+    "text": {
+     "ko": "원예용이라고 적혀 있다. 글씨가 너무 정성스럽다.",
+     "en": "It's marked 'for the garden'. The handwriting is a little too careful."
+    }
+   }
+  },
+  {
+   "id": "prisoners",
+   "temper": "fear",
+   "factions": [
+    "lg_prisoners"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 0,
+     "max": 2
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "turnkey",
+   "temper": "violent",
+   "monsters": [
+    "lg_turnkey",
+    "lg_chainman"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 6,
+     "max": 16
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "goblins",
+   "temper": "recruit",
+   "factions": [
+    "greyears",
+    "settled_goblins"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "item": "red_apple",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "madi",
+   "temper": "report",
+   "who": [
+    "madi"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 20,
+     "max": 45
+    },
+    {
+     "item": "oil_flask",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "noon",
+   "temper": "report",
+   "factions": [
+    "noon_monks",
+    "noon_gate"
+   ],
+   "items": [
+    {
+     "item": "gold",
+     "min": 4,
+     "max": 10
+    },
+    {
+     "item": "holy_water",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    }
+   ],
+   "source": "original"
+  }
+ ]
+}

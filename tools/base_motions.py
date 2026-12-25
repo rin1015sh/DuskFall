@@ -211,11 +211,90 @@ SNEAK = gait(1.0, 8, hip=[-50, -38, -24, -8, 2, -16, -44, -58], knee=[40, 44, 44
 SNEAK["keys"]["hips_pos"] = [[0, [0, -4.2, 0]]]
 
 
+# ---------- 일감(마을 사람 — daily.gd·town_life.gd): 처음과 끝이 같은 고리 ----------
+def cycle(length: float, keys: list) -> dict:
+    joints = {j for _, p in keys for j in p} | set(REST.keys())
+    joints.discard("weapon_r")
+    out: dict = {j: [[t, p.get(j, REST.get(j, [0, 0, 0]))] for t, p in keys] + [[length, keys[0][1].get(j, REST.get(j, [0, 0, 0]))]] for j in sorted(joints)}
+    return {"length": length, "loop": True, "fps": 10, "keys": out}
+
+
+SEAT = {"hip_l": [-82, 0, 8], "knee_l": [84, 0, 0], "hip_r": [-78, 0, -8], "knee_r": [80, 0, 0], "hips_pos": [0, -11.5, -1]}
+CHORES = {
+    "chore_sweep": cycle(1.5, [(0.0, M(STEP, {"shoulder_r": [-52, 34, 0], "elbow_r": [-46, 0, 0], "shoulder_l": [-66, -10, 0], "elbow_l": [-40, 0, 0], "chest": [20, 20, 0], "head": [10, -6, 0]})),
+                               (0.75, M(STEP, {"shoulder_r": [-46, -22, 0], "elbow_r": [-34, 0, 0], "shoulder_l": [-58, -44, 0], "elbow_l": [-52, 0, 0], "chest": [22, -20, 0], "head": [10, 8, 0]}))]),
+    "chore_draw": cycle(1.4, [(0.0, M(STAND, {"shoulder_r": [-104, 6, 0], "elbow_r": [-14, 0, 0], "shoulder_l": [-62, -6, 0], "elbow_l": [-64, 0, 0], "chest": [12, 6, 0], "head": [12, 0, 0]})),
+                              (0.7, M(CROUCH, {"shoulder_r": [-62, 6, 0], "elbow_r": [-66, 0, 0], "shoulder_l": [-106, -6, 0], "elbow_l": [-12, 0, 0], "chest": [18, -6, 0], "head": [14, 0, 0], "hips_pos": [0, -2.6, 0]}))]),
+    "chore_tend": cycle(1.8, [(0.0, M(KNEEL, {"shoulder_r": [-66, 8, 0], "elbow_r": [-18, 0, 0], "shoulder_l": [-56, -8, 0], "elbow_l": [-34, 0, 0], "chest": [32, 4, 0], "head": [8, 0, 0], "hips_pos": [0, -7, 0]})),
+                              (0.9, M(KNEEL, {"shoulder_r": [-54, 20, 0], "elbow_r": [-44, 0, 0], "shoulder_l": [-66, -12, 0], "elbow_l": [-20, 0, 0], "chest": [28, -6, 0], "head": [10, 4, 0], "hips_pos": [0, -7, 0]}))]),
+    "chore_mend": cycle(1.6, [(0.0, M(SEAT, {"shoulder_r": [-40, 26, 0], "elbow_r": [-84, 0, 0], "shoulder_l": [-40, -26, 0], "elbow_l": [-84, 0, 0], "chest": [14, 0, 0], "head": [20, 0, 0]})),
+                              (0.8, M(SEAT, {"shoulder_r": [-58, -10, -14], "elbow_r": [-78, 0, 0], "shoulder_l": [-40, -26, 0], "elbow_l": [-84, 0, 0], "chest": [12, -4, 0], "head": [18, 4, 0]}))]),
+    "chore_talk": cycle(2.6, [(0.0, M(STAND, {"shoulder_r": [-8, 0, -10], "elbow_r": [-24, 0, 0], "head": [0, 0, 0]})),
+                              (0.6, M(STAND, {"shoulder_r": [-44, 0, -24], "elbow_r": [-74, 0, 0], "chest": [2, 6, 0], "head": [-4, -4, 4]})),
+                              (1.1, M(STAND, {"shoulder_r": [-34, -14, -30], "elbow_r": [-58, 0, 0], "chest": [2, -2, 0], "head": [6, 4, 0]})),
+                              (1.7, M(STAND, {"shoulder_r": [-10, 0, -10], "elbow_r": [-28, 0, 0], "shoulder_l": [-26, 0, 16], "elbow_l": [-54, 0, 0], "head": [2, 0, -4]}))]),
+    "chore_sit": cycle(3.6, [(0.0, M(SEAT, {"shoulder_r": [-34, 10, 0], "elbow_r": [-52, 0, 0], "shoulder_l": [-34, -10, 0], "elbow_l": [-52, 0, 0], "chest": [16, 0, 0], "head": [10, 0, 0]})),
+                             (1.8, M(SEAT, {"shoulder_r": [-34, 10, 0], "elbow_r": [-52, 0, 0], "shoulder_l": [-34, -10, 0], "elbow_l": [-52, 0, 0], "chest": [19, 0, 0], "head": [14, 8, 0]}))]),
+    "chore_pray": cycle(3.4, [(0.0, M(KNEEL, {"shoulder_r": [-52, 28, 0], "elbow_r": [-104, 0, 0], "shoulder_l": [-52, -28, 0], "elbow_l": [-104, 0, 0], "chest": [10, 0, 0], "head": [22, 0, 0], "hips_pos": [0, -7, 0]})),
+                              (1.7, M(KNEEL, {"shoulder_r": [-52, 28, 0], "elbow_r": [-104, 0, 0], "shoulder_l": [-52, -28, 0], "elbow_l": [-104, 0, 0], "chest": [16, 0, 0], "head": [28, 0, 0], "hips_pos": [0, -7.3, 0]}))]),
+    "chore_look": cycle(4.0, [(0.0, M(STAND, {"head": [-4, -26, 0], "chest": [0, -6, 0]})),
+                              (1.4, M(STAND, {"shoulder_r": [-118, 20, 0], "elbow_r": [-108, 0, 0], "head": [-10, 6, 0], "chest": [-3, 0, 0]})),
+                              (2.6, M(STAND, {"shoulder_r": [-118, 20, 0], "elbow_r": [-108, 0, 0], "head": [-10, 26, 0], "chest": [-3, 6, 0]}))]),
+}
+
+
+# ---------- 대화 몸짓(talk_pose.gd) — 한 번 하고 선 자세로. 말하는 사람이 노드가 바뀔 때 ----------
+_ARMS = {"shoulder_r": [-6, 0, -8], "elbow_r": [-22, 0, 0], "shoulder_l": [-6, 0, 8], "elbow_l": [-22, 0, 0]}
+_FOLD = {"shoulder_r": [-46, 42, 0], "elbow_r": [-92, 0, 0], "shoulder_l": [-40, -42, 0], "elbow_l": [-98, 0, 0]}
+TALKS = {
+    "say_a": melee(1.5, [(0.3, M(STAND, _ARMS, {"shoulder_r": [-46, 0, -26], "elbow_r": [-78, 0, 0], "chest": [3, 6, 0], "head": [-4, -4, 3]})),
+                         (0.7, M(STAND, _ARMS, {"shoulder_r": [-34, -12, -34], "elbow_r": [-56, 0, 0], "chest": [2, -2, 0], "head": [5, 3, 0]})),
+                         (1.1, M(STAND, _ARMS, {"shoulder_r": [-42, 4, -22], "elbow_r": [-70, 0, 0], "chest": [2, 2, 0], "head": [-2, -2, 0]}))]),
+    "say_b": melee(1.6, [(0.35, M(STAND, {"shoulder_r": [-34, 0, -30], "elbow_r": [-64, 0, 0], "shoulder_l": [-34, 0, 30], "elbow_l": [-64, 0, 0], "chest": [4, 0, 0], "head": [-3, 0, -5]})),
+                         (0.8, M(STAND, {"shoulder_r": [-26, 0, -44], "elbow_r": [-46, 0, 0], "shoulder_l": [-26, 0, 44], "elbow_l": [-46, 0, 0], "chest": [-3, 0, 0], "head": [-6, 0, 5]})),
+                         (1.15, M(STAND, {"shoulder_r": [-30, 0, -26], "elbow_r": [-58, 0, 0], "shoulder_l": [-20, 0, 18], "elbow_l": [-40, 0, 0], "chest": [2, 0, 0], "head": [4, 0, 0]}))]),
+    "nod": melee(1.0, [(0.18, M(STAND, _ARMS, {"head": [20, 0, 0], "chest": [5, 0, 0]})), (0.38, M(STAND, _ARMS, {"head": [-4, 0, 0]})), (0.6, M(STAND, _ARMS, {"head": [18, 0, 0], "chest": [4, 0, 0]}))]),
+    "shake": melee(1.1, [(0.18, M(STAND, _ARMS, {"head": [6, 26, 0], "chest": [2, 5, 0]})), (0.42, M(STAND, _ARMS, {"head": [6, -26, 0], "chest": [2, -5, 0]})), (0.66, M(STAND, _ARMS, {"head": [6, 18, 0]}))]),
+    "fold": melee(2.6, [(0.4, M(STAND, _FOLD, {"chest": [-4, 0, 0], "head": [2, 0, 4]})), (1.4, M(STAND, _FOLD, {"chest": [-5, 0, 0], "head": [6, 0, 6]})), (2.2, M(STAND, _FOLD, {"chest": [-4, 0, 0], "head": [2, 0, 4]}))]),
+    "point": melee(1.4, [(0.25, M(STEP, _ARMS, {"shoulder_r": [-88, -26, 0], "elbow_r": [-6, 0, 0], "chest": [6, -14, 0], "head": [0, -8, 0]})),
+                         (0.95, M(STEP, _ARMS, {"shoulder_r": [-90, -28, 0], "elbow_r": [-2, 0, 0], "chest": [6, -16, 0], "head": [0, 10, 0]}))]),
+    "bow": melee(1.7, [(0.4, M(STAND, {"shoulder_r": [-44, 46, 0], "elbow_r": [-84, 0, 0], "shoulder_l": [16, 0, 14], "elbow_l": [-16, 0, 0], "chest": [28, 0, 0], "head": [18, 0, 0], "hips_pos": [0, -0.6, -1.6]})),
+                       (1.0, M(STAND, {"shoulder_r": [-44, 46, 0], "elbow_r": [-84, 0, 0], "shoulder_l": [16, 0, 14], "elbow_l": [-16, 0, 0], "chest": [30, 0, 0], "head": [20, 0, 0], "hips_pos": [0, -0.6, -1.6]}))]),
+    "startle": melee(1.0, [(0.1, M(STEP, {"shoulder_r": [-60, 0, -34], "elbow_r": [-96, 0, 0], "shoulder_l": [-60, 0, 34], "elbow_l": [-96, 0, 0], "chest": [-14, 0, 0], "head": [-10, 0, 0], "hips_pos": [0, 0.4, -2.4]})),
+                           (0.5, M(STAND, {"shoulder_r": [-40, 0, -22], "elbow_r": [-90, 0, 0], "shoulder_l": [-40, 0, 22], "elbow_l": [-90, 0, 0], "chest": [-6, 0, 0], "head": [-2, 0, 0], "hips_pos": [0, 0, -1.2]}))]),
+}
+# ---------- 만지는 몸짓(scene_explore._reach) — 무엇을 만지느냐에 따라 ----------
+TOUCH = {
+    # 장치: 두 손으로 자루를 쥐고 몸무게로 끌어내린다
+    "pull": melee(0.95, [(0.2, M(STEP, {"shoulder_r": [-120, 10, 0], "elbow_r": [-20, 0, 0], "shoulder_l": [-116, -10, 0], "elbow_l": [-22, 0, 0], "chest": [4, 0, 0], "head": [-8, 0, 0]})),
+                         (0.34, M(STEP, {"shoulder_r": [-116, 10, 0], "elbow_r": [-30, 0, 0], "shoulder_l": [-112, -10, 0], "elbow_l": [-32, 0, 0], "chest": [0, 0, 0], "head": [-6, 0, 0], "hips_pos": [0, -0.6, -1.0]})),
+                         (0.6, M(CROUCH, {"shoulder_r": [-44, 8, 0], "elbow_r": [-40, 0, 0], "shoulder_l": [-42, -8, 0], "elbow_l": [-42, 0, 0], "chest": [18, 0, 0], "head": [4, 0, 0], "hips_pos": [0, -3.4, -2.0]}))]),
+    # 자물쇠: 무릎 꿇고 눈높이에서 두 손끝을 놀린다
+    "pick_lock": melee(1.5, [(0.3, M(KNEEL, {"shoulder_r": [-62, 16, 0], "elbow_r": [-52, 0, 0], "shoulder_l": [-62, -16, 0], "elbow_l": [-52, 0, 0], "chest": [12, 0, 0], "head": [10, 0, 0], "hips_pos": [0, -7, 0]})),
+                             (0.6, M(KNEEL, {"shoulder_r": [-68, 10, 0], "elbow_r": [-44, 0, 0], "shoulder_l": [-62, -16, 0], "elbow_l": [-52, 0, 0], "chest": [14, 3, 0], "head": [12, 8, 0], "hips_pos": [0, -7, 0]})),
+                             (0.85, M(KNEEL, {"shoulder_r": [-60, 20, 0], "elbow_r": [-56, 0, 0], "shoulder_l": [-66, -12, 0], "elbow_l": [-46, 0, 0], "chest": [14, -3, 0], "head": [12, -6, 0], "hips_pos": [0, -7, 0]})),
+                             (1.15, M(KNEEL, {"shoulder_r": [-70, 8, 0], "elbow_r": [-40, 0, 0], "shoulder_l": [-62, -16, 0], "elbow_l": [-52, 0, 0], "chest": [12, 0, 0], "head": [8, 0, 0], "hips_pos": [0, -7, 0]}))]),
+    # 상자: 뚜껑을 두 손으로 들어 올리고 들여다본다
+    "open_lid": melee(1.0, [(0.22, M(CROUCH, {"shoulder_r": [-52, 8, 0], "elbow_r": [-14, 0, 0], "shoulder_l": [-52, -8, 0], "elbow_l": [-14, 0, 0], "chest": [30, 0, 0], "head": [4, 0, 0], "hips_pos": [0, -3.4, -1.0]})),
+                            (0.5, M(STEP, {"shoulder_r": [-104, 6, 0], "elbow_r": [-24, 0, 0], "shoulder_l": [-104, -6, 0], "elbow_l": [-24, 0, 0], "chest": [10, 0, 0], "head": [16, 0, 0]})),
+                            (0.72, M(STEP, {"shoulder_r": [-96, 6, 0], "elbow_r": [-24, 0, 0], "shoulder_l": [-60, -6, 0], "elbow_l": [-24, 0, 0], "chest": [20, 0, 0], "head": [18, 0, 0]}))]),
+    # 뒤지기: 한 무릎 꿇고 두 손을 번갈아 넣는다
+    "search": melee(1.4, [(0.26, M(KNEEL, {"shoulder_r": [-64, 6, 0], "elbow_r": [-10, 0, 0], "shoulder_l": [-30, 0, 8], "elbow_l": [-60, 0, 0], "chest": [38, 8, 0], "head": [6, 0, 0], "hips_pos": [0, -7.5, 0]})),
+                          (0.56, M(KNEEL, {"shoulder_r": [-34, 0, -8], "elbow_r": [-56, 0, 0], "shoulder_l": [-64, -6, 0], "elbow_l": [-10, 0, 0], "chest": [38, -8, 0], "head": [8, 0, 0], "hips_pos": [0, -7.5, 0]})),
+                          (0.86, M(KNEEL, {"shoulder_r": [-66, 8, 0], "elbow_r": [-8, 0, 0], "shoulder_l": [-40, 0, 8], "elbow_l": [-50, 0, 0], "chest": [40, 6, 0], "head": [6, 0, 0], "hips_pos": [0, -7.5, 0]})),
+                          (1.12, M(STEP, {"shoulder_r": [-40, 30, 0], "elbow_r": [-95, 0, 0], "chest": [12, 4, 0], "head": [10, 0, 0]}))]),
+    # 읽기·살피기: 허리를 굽혀 손끝으로 줄을 따라간다
+    "read": melee(1.5, [(0.3, M(STEP, {"shoulder_r": [-62, 18, 0], "elbow_r": [-46, 0, 0], "shoulder_l": [-14, 0, 10], "elbow_l": [-60, 0, 0], "chest": [20, 6, 0], "head": [12, 10, 0]})),
+                        (0.9, M(STEP, {"shoulder_r": [-62, -16, 0], "elbow_r": [-36, 0, 0], "shoulder_l": [-14, 0, 10], "elbow_l": [-60, 0, 0], "chest": [20, -4, 0], "head": [12, -10, 0]})),
+                        (1.2, M(STAND, {"shoulder_r": [-40, 24, 0], "elbow_r": [-110, 0, 0], "chest": [6, 0, 0], "head": [10, 0, 0]}))]),
+}
+
+
 def main() -> None:
     d = json.load(open(PATH))
     anims = [t for t in d["templates"] if t["id"] == "medium"][0]["doll_anims"]
     n = 0
-    for group in (ATTACKS, CASTS, HITS, LIFE, SHOTS):
+    for group in (ATTACKS, CASTS, HITS, LIFE, SHOTS, TALKS, TOUCH):
         for name, m in group.items():
             a = build(m, False)
             if group is not SHOTS:
@@ -225,6 +304,7 @@ def main() -> None:
             if name in ("attack_chop", "attack_slash_b"):
                 anims[name + "_2h"] = build(m, True)
     anims.update(DOWNS)
+    anims.update(CHORES)
     for name, (pose, length) in STATES.items():
         anims[name] = still(anims["idle"], pose, None, length)
     for name, a in (("run", RUN), ("sneak", SNEAK)):
@@ -241,7 +321,7 @@ def main() -> None:
     with open(PATH, "w") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print("기본 동작 %d개 → %s" % (n + len(DOWNS) + len(STATES) + 2, PATH))
+    print("기본 동작 %d개 → %s" % (n + len(DOWNS) + len(CHORES) + len(STATES) + 2, PATH))
 
 
 if __name__ == "__main__":

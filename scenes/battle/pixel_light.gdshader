@@ -26,6 +26,7 @@ uniform vec3 warm = vec3(1.0, 0.96, 0.88);
 uniform vec3 dusk = vec3(0.86, 0.9, 1.0);
 uniform vec3 night = vec3(0.8, 0.86, 1.0);
 uniform vec3 shade = vec3(0.62, 0.6, 0.82);  // 드리운 그림자 곱 색(푸른 보라 — 해질녘 디렉션)
+uniform float actor_lift = 1.0;  // 어두운 곳의 캐릭터에 얹는 옅은 빛(0 = 끔)
 uniform float vignette = 0.22;
 // 명암 덩어리(2026-11-29 — 화면 위계): 맵 크기 잡음으로 햇빛 자리·서늘한 그늘 얼룩(구름 그늘처럼, 움직이지 않음) 2단.
 // 곱하기 판이라 밝게는 못 하니 그늘 자리만 어둡고 차갑게. 0이면 끔(어둠 맵·실내).
@@ -295,6 +296,7 @@ void fragment() {
 			}
 			if (actor) {
 				outc = mix(outc, vec3(dot(outc, vec3(0.3, 0.55, 0.15))), 0.35) * actor_glow;
+				outc += vec3(0.030, 0.036, 0.050) * actor_lift * (1.0 - smoothstep(0.05, 0.4, inf.b));  // 어두운 맵(옥·굴)에서 인물이 배경에 묻히지 않게 — 선이 아니라 옅은 빛(2026-12-25 G3)
 			}
 		}
 		if (view_box.z > view_box.x && back_on) {

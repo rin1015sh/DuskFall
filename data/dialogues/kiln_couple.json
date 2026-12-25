@@ -1,0 +1,251 @@
+{
+ "schema": "dialogue_v1",
+ "id": "kiln_couple",
+ "note_ko": "언덕길 숯쟁이 부부(기획서 7-1) — 재망토 다섯에게 물을 준 사람들. ember_warned(매복을 안다) · kiln_message(안부 → 매복 대화 선택지) · kiln_told_on(재망토에게 팔림)",
+ "speaker": {
+  "ko": "숯쟁이 부부",
+  "en": "The Charcoal Burners"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "ashcloak_truce",
+    "kiln_message",
+    "!kiln_porridge"
+   ],
+   "node": "after_truce"
+  },
+  {
+   "requires": [
+    "ashcloak_slain"
+   ],
+   "node": "after_slain"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(가마에서 연기가 가늘게 오른다. 두 사람 다 손끝이 까맣다. 여자가 물 사발을 내밀다 당신 손등에서 멈춘다. 그래도 내민다) 길이 멀죠. 앉아요. 재 묻어요, 거긴.",
+    "en": "(A thin smoke goes up from the kiln. They both have black fingertips. The woman holds out a bowl of water, stops at the back of your hand, and holds it out all the same.) Long road. Sit down. Not there, you'll get ash on you."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "손등을 보고도 주네요.",
+      "en": "You saw my hand, and you're still offering."
+     },
+     "goto": "hand"
+    },
+    {
+     "text": {
+      "ko": "이 앞길에 뭐가 있어요?",
+      "en": "What's on the road ahead?"
+     },
+     "goto": "ahead"
+    },
+    {
+     "text": {
+      "ko": "[통찰] 사발이 일곱 개예요. 두 분인데.",
+      "en": "[Insight] There are seven bowls here. And two of you."
+     },
+     "check": {
+      "ability": "wis",
+      "skill": "insight",
+      "dc": 12
+     },
+     "success": "bowls",
+     "fail": "hand"
+    },
+    {
+     "text": {
+      "ko": "(물을 마시고 일어난다)",
+      "en": "(Drink, and get up)"
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "hand",
+   "text": {
+    "ko": "(남자가 웃는다. 이가 하나 없다) 우리 손은 뭐 하얗소? 물은 색을 안 가려요. 목이 마른가 안 마른가만 보지.",
+    "en": "(The man laughs. He's missing a tooth.) Are ours any whiter? Water doesn't look at colour. Only whether you're thirsty."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "bowls",
+   "text": {
+    "ko": "(여자가 사발을 앞치마로 닦는다. 이미 깨끗한 것을) …다섯이 자고 갔어요. 재 묻은 망토에. 예의 바른 애들이에요. 설거지도 하고. (남편을 본다. 남편이 고개를 끄덕인다) 바위 위에 있어요. 양쪽에. 당신 같은 손을 기다려요.",
+    "en": "(The woman wipes a bowl on her apron. It was already clean.) ...Five of them slept here. Ashy cloaks. Nice manners. They did the washing up. (She looks at her husband. He nods.) They're up on the rocks. Both sides. Waiting for a hand like yours."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "ember_warned"
+    },
+    {
+     "type": "xp",
+     "add": 50
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "왜 알려 줘요?",
+      "en": "Why are you telling me?"
+     },
+     "goto": "why"
+    },
+    {
+     "text": {
+      "ko": "그 바위, 얼마나 단단해요?",
+      "en": "How solid are those rocks?"
+     },
+     "goto": "rocks"
+    }
+   ]
+  },
+  {
+   "id": "ahead",
+   "text": {
+    "ko": "(두 사람이 서로를 본다) 바위요. 바위가 많아요. (남자가 부지깽이로 재를 뒤적인다) 요즘은 바위를 잘 보고 다녀야 해요. 위쪽을.",
+    "en": "(They look at each other.) Rocks. Lots of rocks. (He stirs the ash with a poker.) You want to watch the rocks these days. The tops of them."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "위에 누가 있군요.",
+      "en": "There's someone up there."
+     },
+     "goto": "bowls"
+    },
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "text": {
+    "ko": "걔들 활 드는 애가 물을 두 번 마시더라고요. 한 번은 목말라서. 한 번은 가기 싫어서. (사발을 엎어 놓는다) 안부 전해 줘요. 메라가 그랬다고. 죽 남았다고.",
+    "en": "The one with the bow drank twice. Once because she was thirsty. Once because she didn't want to go. (She sets the bowl upside down.) Give her my regards. Say Mera said so. Say there's porridge left."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "kiln_message"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "그 바위, 얼마나 단단해요?",
+      "en": "How solid are those rocks?"
+     },
+     "goto": "rocks"
+    },
+    {
+     "text": {
+      "ko": "전할게요.",
+      "en": "I'll tell her."
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "rocks",
+   "text": {
+    "ko": "(남자가 갑자기 전문가의 얼굴이 된다) 길 서쪽 것 말이오, 쐐기 하나로 버텨요. 내가 받쳐 놨으니 알지. 동쪽 것도. 우리 마차 지나갈 때 구를까 봐. …빼면 굴러요. 그 말은 내가 안 한 걸로 합시다.",
+    "en": "(His face turns suddenly professional.) The one west of the road, that's held up by a single wedge. I should know, I put it there. Same on the east. So they wouldn't roll when our cart went by. ...Pull it, and it rolls. Let's say I never said that."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "왜 알려 줘요?",
+      "en": "Why are you telling me?"
+     },
+     "goto": "why",
+     "requires": [
+      "!kiln_message"
+     ]
+    },
+    {
+     "text": {
+      "ko": "못 들은 걸로 할게요.",
+      "en": "Never heard a thing."
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "leave",
+   "text": {
+    "ko": "(뒤에서 여자가 사발을 헹군다. 일곱 개를 다)",
+    "en": "(Behind you, the woman rinses the bowls. All seven.)"
+   },
+   "end": true
+  },
+  {
+   "id": "after_truce",
+   "text": {
+    "ko": "(사발이 여덟 개로 늘었다. 여자가 하나를 채운다) 다 먹고 갔어요, 죽. 활 든 애가 세 그릇. 그 말 전한 사람도 먹으라고, 한 그릇 남겨 뒀어요.",
+    "en": "(There are eight bowls now. The woman fills one.) They finished the porridge. The one with the bow had three. She made them leave a bowl for whoever passed on the message."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(먹는다)",
+      "en": "(Eat)"
+     },
+     "goto": "eaten"
+    }
+   ]
+  },
+  {
+   "id": "eaten",
+   "text": {
+    "ko": "짜죠? 걔가 울면서 먹어서 그래요.",
+    "en": "Salty, isn't it? She was crying in it."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "kiln_porridge"
+    },
+    {
+     "type": "give_item",
+     "item": "stew_pot",
+     "count": 1
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "after_slain",
+   "text": {
+    "ko": "(사발이 두 개다. 나머지 다섯은 씻어서 엎어 놓았다. 여자가 당신 신발의 피를 보고 고개를 돌린다. 그래도 물은 있다) …마시고 가요.",
+    "en": "(There are two bowls. The other five have been washed and turned over. She sees the blood on your boots and looks away. There's still water.) ...Drink, and go."
+   },
+   "end": true
+  }
+ ]
+}

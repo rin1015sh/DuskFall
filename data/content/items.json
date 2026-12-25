@@ -9546,7 +9546,8 @@
       },
       "notes_ko": "AC +2, 주문 내성 DC +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "elder_dragon_leather_armor"
+      "icon": "elder_dragon_leather_armor",
+      "unique": true
     },
     {
       "id": "bloodletter_studded_leather",
@@ -9695,7 +9696,8 @@
       },
       "notes_ko": "AC +1, 은신 판정 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "wyvern_leather_armor"
+      "icon": "wyvern_leather_armor",
+      "unique": true
     },
     {
       "id": "webweave_armor",
@@ -10629,7 +10631,8 @@
       },
       "notes_ko": "AC +1, 치명타를 맞지 않음. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "adamantium_plate"
+      "icon": "adamantium_plate",
+      "unique": true
     },
     {
       "id": "unyielding_plate",
@@ -11203,6 +11206,7 @@
     },
     {
       "id": "robe_of_keen_focus",
+      "unique": true,
       "name": {
         "ko": "예리한 집중의 로브",
         "en": "Robe of Keen Focus"
@@ -11632,7 +11636,8 @@
       },
       "notes_ko": "AC +2, 주문 내성 DC +1, 주문 명중 +1. 옷(갑옷 아님, BG3 AC 10)을 누비 갑옷 바탕으로 넣고 bonus를 1 낮춰 AC를 맞춤. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "world_fiber_robe"
+      "icon": "world_fiber_robe",
+      "unique": true
     },
     {
       "id": "spirit_mending_vest",
@@ -11747,7 +11752,12 @@
       },
       "notes_ko": "AC +1, 화염·냉기 저항, 물 만들기/없애기를 짧은 휴식마다 1회. 옷(갑옷 아님, BG3 AC 10)을 누비 갑옷 바탕으로 넣고 bonus를 1 낮춰 AC를 맞춤. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "spirit_silk_robe"
+      "icon": "spirit_silk_robe",
+      "unique": true,
+      "flavor": {
+        "ko": "종이 바로 울린 뒤에야 마무리한 옷.",
+        "en": "She only finished it once the bell rang true."
+      }
     },
     {
       "id": "shadowstitch_studded_leather",
@@ -11774,6 +11784,7 @@
     },
     {
       "id": "gauntlets_of_creeping_shade",
+      "unique": true,
       "name": {
         "ko": "스며드는 그늘의 건틀릿",
         "en": "Gauntlets of Creeping Shade"
@@ -11903,10 +11914,12 @@
       },
       "notes_ko": "손재주 판정 유리.",
       "source": "original",
-      "icon": "leather_gloves"
+      "icon": "leather_gloves",
+      "unique": true
     },
     {
       "id": "gloves_of_the_bramble_archer",
+      "unique": true,
       "name": {
         "ko": "가시덤불 사수의 장갑",
         "en": "Gloves of the Bramble Archer"
@@ -12353,7 +12366,8 @@
       },
       "notes_ko": "AC +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "elder_dragon_gloves"
+      "icon": "elder_dragon_gloves",
+      "unique": true
     },
     {
       "id": "gloves_of_the_strangler",
@@ -12421,7 +12435,8 @@
       },
       "notes_ko": "명령 시전(원작은 3레벨로 올려 시전), 긴 휴식마다 1회. 주문 내성 DC +1. 맨손 공격 역장 1d4 추가.",
       "source": "original",
-      "icon": "orichalcum_gauntlets"
+      "icon": "orichalcum_gauntlets",
+      "unique": true
     },
     {
       "id": "gauntlets_of_titan_grip",
@@ -12687,6 +12702,7 @@
     },
     {
       "id": "forgotten_masterwork_gauntlets",
+      "unique": true,
       "name": {
         "ko": "잊힌 명장의 건틀릿",
         "en": "Forgotten Masterwork Gauntlets"
@@ -12866,7 +12882,8 @@
       },
       "notes_ko": "소생 시전(3레벨), 긴 휴식마다 1회. 근력 내성 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "moonstone_gauntlets"
+      "icon": "moonstone_gauntlets",
+      "unique": true
     },
     {
       "id": "boots_of_the_acid_wader",
@@ -12892,7 +12909,8 @@
       },
       "notes_ko": "산성 저항. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "troll_hide_boots"
+      "icon": "troll_hide_boots",
+      "unique": true
     },
     {
       "id": "tumblers_slippers",
@@ -12924,10 +12942,12 @@
       },
       "notes_ko": "민첩 내성 유리. 곡예 +1.",
       "source": "original",
-      "icon": "leather_boots"
+      "icon": "leather_boots",
+      "unique": true
     },
     {
       "id": "sidestep_shoes",
+      "unique": true,
       "name": {
         "ko": "비켜 딛는 신",
         "en": "Sidestep Shoes"
@@ -12950,6 +12970,7 @@
     },
     {
       "id": "boots_of_the_folded_step",
+      "unique": true,
       "name": {
         "ko": "접힌 걸음 장화",
         "en": "Boots of the Folded Step"
@@ -13104,7 +13125,8 @@
       },
       "notes_ko": "활보 상시: 속도 +2칸(3m). 운동 +1.",
       "source": "original",
-      "icon": "ark_sabatons"
+      "icon": "ark_sabatons",
+      "unique": true
     },
     {
       "id": "boots_of_the_unbound_stride",
@@ -13236,7 +13258,8 @@
       },
       "notes_ko": "장궁·단궁 숙련. 원거리 무기 공격 피해 +2(관통으로 둠 — 원작은 무기 피해 종류).",
       "source": "original",
-      "icon": "drake_gloves"
+      "icon": "drake_gloves",
+      "unique": true
     },
     {
       "id": "gloves_of_the_sworn_guard",
@@ -13380,7 +13403,12 @@
       },
       "notes_ko": "근력 내성 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "steel_gauntlets"
+      "icon": "steel_gauntlets",
+      "unique": true,
+      "flavor": {
+        "ko": "할다의 앞치마 끈을 풀어 감은 장갑. '밀가루 묻어도 돼.'",
+        "en": "Bound with a string from Halda's apron. 'Never mind the flour.'"
+      }
     },
     {
       "id": "gloves_of_pale_glow",
@@ -13430,7 +13458,8 @@
       },
       "notes_ko": "근력 내성 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "wyvern_gloves"
+      "icon": "wyvern_gloves",
+      "unique": true
     },
     {
       "id": "gloves_of_the_hapless_pickpocket",
@@ -13732,7 +13761,8 @@
       },
       "notes_ko": "근력 내성 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "wyvern_gloves"
+      "icon": "wyvern_gloves",
+      "unique": true
     },
     {
       "id": "gloves_of_heavy_knuckles",
@@ -14019,7 +14049,8 @@
       },
       "notes_ko": "깃털 낙하를 슬롯 없이 마음대로.",
       "source": "original",
-      "icon": "wyvern_boots"
+      "icon": "wyvern_boots",
+      "unique": true
     },
     {
       "id": "boots_of_the_haughty_stride",
@@ -14349,7 +14380,8 @@
       },
       "notes_ko": "운동 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "moonstone_sabatons"
+      "icon": "moonstone_sabatons",
+      "unique": true
     },
     {
       "id": "dulled_band_of_thought",
@@ -14370,7 +14402,12 @@
       },
       "notes_ko": "지능을 17로 만든다(원래 더 높으면 효과 없음).",
       "source": "original",
-      "icon": "linen_hood"
+      "icon": "linen_hood",
+      "unique": true,
+      "flavor": {
+        "ko": "쉼터에 누운 이가 벗어 둔 머리띠. 명부에는 '깨면 돌려줄 것'이라고 적혀 있다.",
+        "en": "A sleeper's headband. The register says: 'Return on waking.'"
+      }
     },
     {
       "id": "gravebone_crown",
@@ -14414,7 +14451,12 @@
       },
       "notes_ko": "긴 휴식마다 1회 시체 되살리기(3레벨). 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "ark_helm"
+      "icon": "ark_helm",
+      "unique": true,
+      "flavor": {
+        "ko": "전 원장의 관. 아무도 쓰지 않으려 했다.",
+        "en": "The last abbot's crown. No one wanted to wear it."
+      }
     },
     {
       "id": "searing_circlet",
@@ -14443,6 +14485,7 @@
     },
     {
       "id": "keen_scholars_cap",
+      "unique": true,
       "name": {
         "ko": "예리한 학자의 모자",
         "en": "Keen Scholar's Cap"
@@ -14504,7 +14547,12 @@
       },
       "notes_ko": "짧은 휴식마다 1회 투명체 보기(2레벨). 암시야 3m(2칸), 이니셔티브 +2.",
       "source": "original",
-      "icon": "spirit_silk_hood"
+      "icon": "spirit_silk_hood",
+      "unique": true,
+      "flavor": {
+        "ko": "'이건 안 파는 건데.' 하면서 값을 부른다.",
+        "en": "'This one's not for sale,' and then a price."
+      }
     },
     {
       "id": "diadem_of_majesty",
@@ -14528,7 +14576,8 @@
       },
       "notes_ko": "매력 +2(BG3 상한 22). 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "orichalcum_helm"
+      "icon": "orichalcum_helm",
+      "unique": true
     },
     {
       "id": "emberdark_helm",
@@ -14570,6 +14619,7 @@
     },
     {
       "id": "hood_of_spellweaving",
+      "unique": true,
       "name": {
         "ko": "주문 엮기 두건",
         "en": "Hood of Spellweaving"
@@ -14634,7 +14684,8 @@
       },
       "notes_ko": "설득·기만 판정에 이점.",
       "source": "original",
-      "icon": "moon_silk_hood"
+      "icon": "moon_silk_hood",
+      "unique": true
     },
     {
       "id": "mask_of_inner_sight",
@@ -14698,7 +14749,8 @@
       },
       "notes_ko": "지혜 내성 숙련. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "leather_hood"
+      "icon": "leather_hood",
+      "unique": true
     },
     {
       "id": "clockwork_sentinel_helm",
@@ -14825,7 +14877,12 @@
       },
       "notes_ko": "AC +1, 모든 내성 +1, 기절 면역, 치명타를 맞지 않음. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "mystium_helm"
+      "icon": "mystium_helm",
+      "unique": true,
+      "flavor": {
+        "ko": "간수장이 압수품 가운데 하나만 자기 방에 두었다. 이 투구다.",
+        "en": "Of everything confiscated, the head turnkey kept one thing in his own room. This helm."
+      }
     },
     {
       "id": "forgefire_greathelm",
@@ -14918,7 +14975,8 @@
       },
       "notes_ko": "주문 내성 DC +1, 주문 명중 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "spirit_silk_cloak"
+      "icon": "spirit_silk_cloak",
+      "unique": true
     },
     {
       "id": "mantle_of_the_zealous_knight",
@@ -14943,7 +15001,12 @@
       },
       "notes_ko": "짧은 휴식마다 1회 열성의 망토(3레벨).",
       "source": "original",
-      "icon": "world_fiber_cloak"
+      "icon": "world_fiber_cloak",
+      "unique": true,
+      "flavor": {
+        "ko": "광장에서 불타던 망토를 누가 건져 왔다.",
+        "en": "Someone pulled it out of the fire in the square."
+      }
     },
     {
       "id": "padded_leather_cap",
@@ -15018,7 +15081,8 @@
       },
       "notes_ko": "위협 판정 +1.",
       "source": "original",
-      "icon": "iron_helm"
+      "icon": "iron_helm",
+      "unique": true
     },
     {
       "id": "spined_bone_helm",
@@ -15101,7 +15165,8 @@
       },
       "notes_ko": "자연 판정 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "ogre_hood"
+      "icon": "ogre_hood",
+      "unique": true
     },
     {
       "id": "shadowed_cowl",
@@ -15142,7 +15207,12 @@
       },
       "notes_ko": "민첩 내성 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "linen_hood"
+      "icon": "linen_hood",
+      "unique": true,
+      "flavor": {
+        "ko": "물이 배지 않는다. 레나가 가라앉은 마을의 무늬로 짰다.",
+        "en": "Water won't soak it. Renna wove it with the drowned village's pattern."
+      }
     },
     {
       "id": "helm_of_battle_focus",
@@ -15191,7 +15261,8 @@
       },
       "notes_ko": "민첩 내성 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "frost_wool_hood"
+      "icon": "frost_wool_hood",
+      "unique": true
     },
     {
       "id": "helm_of_last_breath",
@@ -15384,7 +15455,12 @@
       },
       "notes_ko": "건강 내성 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "airilje_helm"
+      "icon": "airilje_helm",
+      "unique": true,
+      "flavor": {
+        "ko": "순례자가 등불 대신 쓰고 다녔다.",
+        "en": "A pilgrim used to wear it instead of carrying a lamp."
+      }
     },
     {
       "id": "cracked_emberdark_helm",
@@ -15491,6 +15567,7 @@
     },
     {
       "id": "striders_band",
+      "unique": true,
       "name": {
         "ko": "성큼걸음 반지",
         "en": "Strider's Band"
@@ -15556,7 +15633,8 @@
       },
       "notes_ko": "실명에 걸리지 않는다.",
       "source": "original",
-      "icon": "bluestone_ring"
+      "icon": "bluestone_ring",
+      "unique": true
     },
     {
       "id": "ring_of_rolling_thunder",
@@ -15639,7 +15717,8 @@
       },
       "notes_ko": "도약(1레벨)을 짧은 휴식마다 1회.",
       "source": "original",
-      "icon": "copper_ring"
+      "icon": "copper_ring",
+      "unique": true
     },
     {
       "id": "hushstep_ring",
@@ -15761,10 +15840,16 @@
       },
       "notes_ko": "투명화(2레벨)를 긴 휴식마다 1회.",
       "source": "original",
-      "icon": "bloodstone_ring"
+      "icon": "bloodstone_ring",
+      "unique": true,
+      "flavor": {
+        "ko": "전 주인은 이걸 끼고 나가서 아직 안 돌아왔다. 그게 자랑이라고 한다.",
+        "en": "The last owner put it on, walked out and hasn't come back. Apparently that's the selling point."
+      }
     },
     {
       "id": "flickering_ring",
+      "unique": true,
       "name": {
         "ko": "깜박이는 반지",
         "en": "Flickering Ring"
@@ -15856,7 +15941,8 @@
       },
       "notes_ko": "AC +1, 모든 내성 +1.",
       "source": "original",
-      "icon": "mithril_ring"
+      "icon": "mithril_ring",
+      "unique": true
     },
     {
       "id": "ring_of_keen_insight",
@@ -15885,7 +15971,8 @@
       },
       "notes_ko": "통찰 판정에 이점.",
       "source": "original",
-      "icon": "quartz_ring"
+      "icon": "quartz_ring",
+      "unique": true
     },
     {
       "id": "gamblers_ring",
@@ -15917,7 +16004,8 @@
       },
       "notes_ko": "공격 굴림에 이점, 대신 내성 굴림에 불리.",
       "source": "original",
-      "icon": "bloodstone_ring"
+      "icon": "bloodstone_ring",
+      "unique": true
     },
     {
       "id": "ring_of_the_wavering_form",
@@ -15947,10 +16035,12 @@
       },
       "notes_ko": "투명화(2레벨)와 흐릿함(2레벨)을 각각 긴 휴식마다 1회.",
       "source": "original",
-      "icon": "moonstone_ring"
+      "icon": "moonstone_ring",
+      "unique": true
     },
     {
       "id": "vowkeeper_ring",
+      "unique": true,
       "name": {
         "ko": "맹세지기 반지",
         "en": "Vowkeeper Ring"
@@ -16024,6 +16114,7 @@
     },
     {
       "id": "wayfarers_ring",
+      "unique": true,
       "name": {
         "ko": "나그네의 반지",
         "en": "Wayfarer's Ring"
@@ -16063,10 +16154,12 @@
       },
       "notes_ko": "기만 +1.",
       "source": "original",
-      "icon": "amber_ring"
+      "icon": "amber_ring",
+      "unique": true
     },
     {
       "id": "scholars_band",
+      "unique": true,
       "name": {
         "ko": "학자의 띠",
         "en": "Scholar's Band"
@@ -16164,7 +16257,8 @@
       },
       "notes_ko": "매력 내성 +1, 대신 지혜 내성 −1.",
       "source": "original",
-      "icon": "steel_ring"
+      "icon": "steel_ring",
+      "unique": true
     },
     {
       "id": "ring_of_the_guarded_will",
@@ -16187,7 +16281,12 @@
       },
       "notes_ko": "매혹에 맞서는 내성에 이점.",
       "source": "original",
-      "icon": "moonstone_ring"
+      "icon": "moonstone_ring",
+      "unique": true,
+      "flavor": {
+        "ko": "피난민이 맡기고 간 가보. '찾으러 올 거야. 안 오면 네가 가져.'",
+        "en": "A refugee's heirloom, left for safekeeping. 'They'll be back for it. If not, it's yours.'"
+      }
     },
     {
       "id": "braggarts_pendant",
@@ -16292,7 +16391,8 @@
       },
       "notes_ko": "하급 회복(2레벨)을 짧은 휴식마다 1회.",
       "source": "original",
-      "icon": "jade_amulet"
+      "icon": "jade_amulet",
+      "unique": true
     },
     {
       "id": "rimeshard_amulet",
@@ -16317,7 +16417,8 @@
       },
       "notes_ko": "얼음 칼(1레벨)을 긴 휴식마다 1회.",
       "source": "original",
-      "icon": "glacier_fang_amulet"
+      "icon": "glacier_fang_amulet",
+      "unique": true
     },
     {
       "id": "mistveil_amulet",
@@ -16365,7 +16466,12 @@
       },
       "notes_ko": "춤추는 빛을 마음대로 쓴다.",
       "source": "original",
-      "icon": "amber_amulet"
+      "icon": "amber_amulet",
+      "unique": true,
+      "flavor": {
+        "ko": "유리 안에 별이 하나 들어 있다. 마디는 '아직 덜 죽은 놈'이라고 부른다.",
+        "en": "There's a star inside the glass. Madi calls it 'the one that isn't quite dead'."
+      }
     },
     {
       "id": "mindspark_pendant",
@@ -16420,10 +16526,12 @@
       },
       "notes_ko": "인간형 매혹(1레벨)을 짧은 휴식마다 1회.",
       "source": "original",
-      "icon": "obsidian_amulet"
+      "icon": "obsidian_amulet",
+      "unique": true
     },
     {
       "id": "pendant_of_quiet_counsel",
+      "unique": true,
       "name": {
         "ko": "조용한 조언의 펜던트",
         "en": "Pendant of Quiet Counsel"
@@ -16472,6 +16580,7 @@
     },
     {
       "id": "amulet_of_mending_words",
+      "unique": true,
       "name": {
         "ko": "치유의 단어 목걸이",
         "en": "Amulet of Mending Words"
@@ -16534,7 +16643,8 @@
       },
       "notes_ko": "지혜 내성에 이점. 방어막(1레벨)을 긴 휴식마다 1회.",
       "source": "original",
-      "icon": "amber_amulet"
+      "icon": "amber_amulet",
+      "unique": true
     },
     {
       "id": "murmuring_spirit_pendant",
@@ -16643,7 +16753,8 @@
       },
       "notes_ko": "죽은 자와 대화(3레벨)를 긴 휴식마다 1회.",
       "source": "original",
-      "icon": "bone_amulet"
+      "icon": "bone_amulet",
+      "unique": true
     },
     {
       "id": "mindreaders_pendant",
@@ -16668,7 +16779,8 @@
       },
       "notes_ko": "생각 탐지(2레벨)를 긴 휴식마다 1회.",
       "source": "original",
-      "icon": "quartz_amulet"
+      "icon": "quartz_amulet",
+      "unique": true
     },
     {
       "id": "amulet_of_iron_vigor",
@@ -16734,7 +16846,8 @@
       },
       "notes_ko": "주문 내성 DC +2. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "tomb_ritual_amulet"
+      "icon": "tomb_ritual_amulet",
+      "unique": true
     },
     {
       "id": "raven_feather_token",
@@ -16925,7 +17038,8 @@
       },
       "notes_ko": "영웅심(1레벨)을 긴 휴식마다 1회 쓴다. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "redwood_shield"
+      "icon": "redwood_shield",
+      "unique": true
     },
     {
       "id": "lookouts_shield",
@@ -16956,7 +17070,8 @@
       },
       "notes_ko": "지각 판정에 유리.",
       "source": "original",
-      "icon": "steel_shield"
+      "icon": "steel_shield",
+      "unique": true
     },
     {
       "id": "thornbark_shield",
@@ -16983,7 +17098,8 @@
       },
       "notes_ko": "속박의 일격을 짧은 휴식마다 1회 쓴다.",
       "source": "original",
-      "icon": "ironwood_shield"
+      "icon": "ironwood_shield",
+      "unique": true
     },
     {
       "id": "bulwark_of_resolve",
@@ -17072,7 +17188,8 @@
       },
       "notes_ko": "화염 방패(4레벨, 원래는 냉기 쪽)를 긴 휴식마다 1회 쓴다. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "moonstone_shield"
+      "icon": "moonstone_shield",
+      "unique": true
     },
     {
       "id": "duskwatch_greatshield",
@@ -17207,7 +17324,12 @@
       },
       "notes_ko": "민첩 내성에 유리, 주문 내성 DC +1, 주문 명중 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "mithril_shield"
+      "icon": "mithril_shield",
+      "unique": true,
+      "flavor": {
+        "ko": "숙박비 대신 두고 간 방패. 주인은 여섯 해째 외출 중이다.",
+        "en": "Left in place of the room fee. Its owner has been out for six years."
+      }
     },
     {
       "id": "unsleeping_shield",
@@ -17548,7 +17670,12 @@
       },
       "notes_ko": "AC +1 마법 방패. 수호의 결속을 긴 휴식마다 1회 쓴다. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "adamantium_tower_shield"
+      "icon": "adamantium_tower_shield",
+      "unique": true,
+      "flavor": {
+        "ko": "왕의 골렘이 왼팔로 썼다. 팔이 떨어지자 방패만 남았다.",
+        "en": "The king's golem wore it for a left arm. When the arm came off, a shield was left."
+      }
     },
     {
       "id": "shadowthread_shield",
@@ -18438,6 +18565,11 @@
             "en": "Critical hit: both you and the target make a DC 13 WIS save or laugh helplessly for 2 turns"
           }
         ]
+      },
+      "unique": true,
+      "flavor": {
+        "ko": "광대가 저당 잡히고 웃으며 갔다. 찾으러 오지는 않았다.",
+        "en": "The jester pawned it laughing. Nobody came back for it."
       }
     },
     {
@@ -18818,7 +18950,12 @@
       },
       "notes_ko": "+3, 명중 시 사령 1d4. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "mystium_sword"
+      "icon": "mystium_sword",
+      "unique": true,
+      "flavor": {
+        "ko": "느린 칼 하단은 평생 이 칼로 한 사람도 먼저 찌르지 않았다. 기다리면 되었기 때문이다.",
+        "en": "Hadan Slowblade never struck first with it in his life. He only had to wait."
+      }
     },
     {
       "id": "marshals_longsword",
@@ -19047,7 +19184,12 @@
       },
       "notes_ko": "+1, 원소 무기화 긴 휴식마다 1회(원래는 산·냉기·화염 중 하나, 자기 무기만). 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "mithril_mace"
+      "icon": "mithril_mace",
+      "unique": true,
+      "flavor": {
+        "ko": "휘두르면 모래 새는 소리가 난다.",
+        "en": "It hisses like sand when you swing it."
+      }
     },
     {
       "id": "gutting_shortsword",
@@ -19425,7 +19567,8 @@
       },
       "notes_ko": "+2, 주문 내성 DC +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "orichalcum_sword"
+      "icon": "orichalcum_sword",
+      "unique": true
     },
     {
       "id": "colossus_greatsword",
@@ -19527,7 +19670,8 @@
       },
       "notes_ko": "+1, 명중 시 정신 1d4.",
       "source": "original",
-      "icon": "mithril_warhammer"
+      "icon": "mithril_warhammer",
+      "unique": true
     },
     {
       "id": "deepdark_shortsword",
@@ -19735,7 +19879,8 @@
       },
       "notes_ko": "+1, 도약 거리 +1칸. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "mithril_halberd"
+      "icon": "mithril_halberd",
+      "unique": true
     },
     {
       "id": "nightglow_glaive",
@@ -20075,7 +20220,8 @@
       },
       "notes_ko": "+2, 명령 긴 휴식마다 1회.",
       "source": "original",
-      "icon": "mithril_sword"
+      "icon": "mithril_sword",
+      "unique": true
     },
     {
       "id": "spiritbound_greataxe",
@@ -20900,7 +21046,8 @@
       },
       "notes_ko": "+1, 속박의 일격 긴 휴식마다 1회. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "mithril_sword"
+      "icon": "mithril_sword",
+      "unique": true
     },
     {
       "id": "skullbore_shortsword",
@@ -21599,6 +21746,11 @@
             "en": "On hit, DC 15 DEX save or the next attack against the target has advantage"
           }
         ]
+      },
+      "unique": true,
+      "flavor": {
+        "ko": "별배의 심장을 지키던 것이 등에 메고 있었다. 활시위는 별이 질 때 감았다고 한다.",
+        "en": "The thing that guarded the ship's heart wore it across its back. They say the string was wound as a star went down."
       }
     },
     {
@@ -21779,6 +21931,7 @@
     },
     {
       "id": "ashrider_longbow",
+      "unique": true,
       "name": {
         "ko": "재기수의 장궁",
         "en": "Ashrider Longbow"
@@ -22627,6 +22780,7 @@
     },
     {
       "id": "lament_staff",
+      "unique": true,
       "name": {
         "ko": "비탄의 지팡이",
         "en": "Staff of Lament"
@@ -22887,6 +23041,7 @@
     },
     {
       "id": "spirit_caller_staff",
+      "unique": true,
       "name": {
         "ko": "영혼 부름 지팡이",
         "en": "Spirit-Caller Staff"
@@ -23358,7 +23513,12 @@
       },
       "notes_ko": "+2 육척봉. 주문 내성 DC·주문 공격 굴림 +1. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "world_tree_staff"
+      "icon": "world_tree_staff",
+      "unique": true,
+      "flavor": {
+        "ko": "왕의 상자 바닥에 비스듬히 누워 있었다. 일곱 빛 가운데 하나가 비어 있다. 저녁의 빛이다.",
+        "en": "It lay aslant at the bottom of the king's chest. One of its seven colors is missing: evening."
+      }
     },
     {
       "id": "apprentice_acid_staff",
@@ -23921,7 +24081,12 @@
       },
       "notes_ko": "+3 창. 지혜 내성·지각 판정 유리. 암시야 12m(8칸). 긴 휴식마다 1회 달빛 기둥(BG3는 3레벨로 시전). 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "moonstone_spear"
+      "icon": "moonstone_spear",
+      "unique": true,
+      "flavor": {
+        "ko": "여신의 예배당에 바친 창. 마지막으로 밤을 본 날짜가 새겨져 있다.",
+        "en": "A spear offered in the goddess's chapel. The date is carved on it: the last night anyone saw."
+      }
     },
     {
       "id": "eventide_shadow_spear",
@@ -23982,7 +24147,12 @@
       },
       "notes_ko": "+3 창. 장님 면역. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "mystium_spear"
+      "icon": "mystium_spear",
+      "unique": true,
+      "flavor": {
+        "ko": "천문관 돔에서 저녁별을 가리키던 바늘이다. 가리킬 별이 없어지자 창으로 고쳤다.",
+        "en": "Once the pointer for the evening star in the dome. When there was no star to point at, someone made it a spear."
+      }
     },
     {
       "id": "ravening_broken_flail",
@@ -24586,7 +24756,12 @@
       },
       "notes_ko": "+3 철퇴. 긴 휴식마다 1회 햇빛 광선. 조건부 효과는 equip 데이터(2026-12-25).",
       "source": "original",
-      "icon": "orichalcum_mace"
+      "icon": "orichalcum_mace",
+      "unique": true,
+      "flavor": {
+        "ko": "예배당 상자 안, 성수병 사이에 감춰져 있었다. 자루에 '아침이 오면 돌려줄 것'이라고 적혀 있다.",
+        "en": "Hidden among the holy water in the chapel. The haft reads: 'To be returned when morning comes.'"
+      }
     },
     {
       "id": "eye_piercer_spear",
@@ -24877,6 +25052,7 @@
     },
     {
       "id": "olunes_little_bell",
+      "unique": true,
       "name": {
         "ko": "올루네의 작은 종",
         "en": "Olune's Little Bell"

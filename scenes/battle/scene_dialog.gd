@@ -2,20 +2,27 @@ extends RefCounted
 ## 대화창·판정 창(보이는 굴림)·조사·전리품·상점 창 열기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const PlateView := preload("res://scenes/ui/plate_view.gd")
 const V := preload("res://scenes/battle/view3d.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const ItemReveal := preload("res://scenes/ui/item_reveal.gd")
+const PickWindow := preload("res://scenes/ui/pickpocket_window.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
+const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const AfterTalk := preload("res://scripts/rules/after_talk.gd")
+const TalkPose := preload("res://scenes/battle/talk_pose.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
 
 var s: BattleScene
+var pick_win: Control  # 소매치기 창
+var reveal_win: Control  # 귀한 물건 창
 
 
 func _init(scene: BattleScene) -> void:
@@ -77,8 +84,11 @@ func _show_dialogue() -> void:
 	var me: Node = s.dlg.speaker
 	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null
 	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
+	_draw_speakers()
+	plate("%s:%s" % [s.dlg.data["id"], s.dlg.node().get("id", "")])
+	_gesture()
 	s.dlg_text.clear()
-	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
+	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
 	for l: Dictionary in s.dlg.extra_lines:
 		s.dlg_text.append_text("[color=#9ad]%s[/color]\n" % UiText.name_of(l))
 	for ch in s.dlg_options.get_children():
@@ -97,12 +107,90 @@ func _show_dialogue() -> void:
 				tag = "  [DC %d · %d%%]" % [o["dc"], roundi(o["chance"] * 100)]
 			elif o["kind"] == "save":
 				tag = "  [%s DC %d]" % [o["ability"].to_upper(), o["dc"]]
+			if o.get("weighs", false):
+				tag += "  — " + UiText.t("dlg_weighs")
 			b.text = "%d. %s%s" % [n, UiText.name_of(o["text"]), tag]
+			if o.has("tag"):  # 내가 누구라서 할 수 있는 말(talk_tokens.gd)
+				b.text = "%d. [%s] %s%s" % [n, UiText.name_of(o["tag"]), UiText.name_of(o["text"]), tag]
+				for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+					b.add_theme_color_override(k, S.GOLD)
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.pressed.connect(_choose_option.bind(o["index"]))
 			s.dlg_options.add_child(b)
 			n += 1
 	s.dlg_use_insp.text = UiText.t("use_inspiration") % int(s.world.get("inspiration", 0))
+	_fit_options.call_deferred()
+
+
+## 장면 일러스트(plate_view.gd): 그 자리에 걸린 그림이 있으면 대화 위에 띄운다. force = 캡처(--plate)
+var plate_win: PlateView
+
+func plate(at: String, force: Dictionary = {}) -> void:
+	if force.is_empty() and PlateView.due(s.world, at).is_empty():
+		return
+	if plate_win == null:
+		plate_win = PlateView.new()
+		var layer := CanvasLayer.new()
+		layer.layer = 40
+		s.add_child(layer)
+		layer.add_child(plate_win)
+	if force.is_empty():
+		plate_win.check(s.world, at)
+	else:
+		plate_win.open(force)
+
+
+## 노드가 바뀌면 말하는 이가 몸짓을 한다. 내가 고른 말에는 내 쪽이 먼저 짧게 말한다(talk_pose.gd)
+var _posed := ""
+
+func _gesture() -> void:
+	var n: Dictionary = s.dlg.node()
+	var key := "%s/%s" % [s.dlg.data["id"], n.get("id", "")]
+	if key == _posed or n.is_empty():
+		return  # 말하는 사람만 바꿨을 때는 다시 하지 않는다
+	_posed = key
+	if s.dlg.npc != null and is_instance_valid(s.dlg.npc):
+		TalkPose.play(s.views.get(s.dlg.npc), TalkPose.of_node(n, key.hash()))
+
+
+## 선택지 줄 높이를 화면에 맞춘다: 다 들어가면 그대로, 넘치면 그 안에서 굴린다.
+const OPTIONS_MAX := 330.0
+
+func _fit_options() -> void:
+	await s.get_tree().process_frame  # 지운 단추가 빠지고 글 높이가 정해진 뒤
+	var sc: ScrollContainer = s.dlg_options.get_parent()
+	var room := clampf(s.get_viewport().get_visible_rect().size.y - 90.0 - s.dlg_text.get_combined_minimum_size().y - 60.0, 120.0, OPTIONS_MAX)
+	sc.custom_minimum_size.y = minf(s.dlg_options.get_combined_minimum_size().y, room)
+	sc.scroll_vertical = 0
+	s.dlg_panel.reset_size()
+	var full: Vector2 = (s.dlg_panel.get_parent() as Control).size
+	s.dlg_panel.position = Vector2((full.x - s.dlg_panel.size.x) / 2.0, full.y - s.dlg_panel.size.y - 14.0)
+
+
+## 말하는 사람 바꾸기: 곁의 파티원 초상 줄(누르면 그 사람이 말한다 — 선택지가 달라진다)
+func _draw_speakers() -> void:
+	var row: Node = s.dlg_me.get_parent()
+	for ch in row.get_children():
+		if ch is TextureButton:
+			ch.queue_free()
+	if s.dlg.finished:
+		return
+	for c: Node in s.dlg.speakers():
+		if c == s.dlg.speaker:
+			continue
+		var b := TextureButton.new()
+		b.texture_normal = S.face_tex(c)
+		b.custom_minimum_size = Vector2(44, 44)
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		b.modulate = Color(1, 1, 1, 0.72)
+		b.tooltip_text = UiText.t("dlg_switch") % c.label()
+		S.crisp(b)
+		b.pressed.connect(func() -> void:
+			if s.dlg.switch_speaker(c):
+				s.selected = c
+				_show_dialogue())
+		row.add_child(b)
 
 
 func _choose_option(index: int) -> void:
@@ -116,6 +204,7 @@ func _choose_option(index: int) -> void:
 
 
 func _finish_choice(index: int, opts: Dictionary) -> void:
+	TalkPose.play(s.views.get(s.dlg.speaker), "say_b" if index % 2 else "say_a")
 	var r: Dictionary = s.dlg.choose(index, opts)
 	if r.get("swapped", false):
 		# 파티 교대(캠프 대기 동료와의 대화): 말한 사람은 캠프로, 들어온 동료를 고른다
@@ -159,22 +248,58 @@ func _open_loot(cell: Vector2i, corpse: Node) -> void:
 	if s.loot_win == null:
 		s.loot_win = LootWindow.new()
 		s.ui.get_child(0).add_child(s.loot_win)
-		s.loot_win.taken.connect(func(r: Dictionary) -> void:
-			if not r.get("ok", true) or r.has("item"):
-				s._notify(r)
-			var pd: Dictionary = s.world.get("pending_dialogue", {})
-			if not pd.is_empty():
-				s.world.erase("pending_dialogue")
-				s.loot_win.close()
-				if pd["id"] != "":
-					_open_dialogue(pd["id"], pd["npc"])
-			s.map_view.refresh()
-			s._refresh())
+		s.loot_win.taken.connect(_on_taken.bind(s.loot_win))
 	if corpse != null:
 		s.loot_win.open_corpse(s, corpse)
 	else:
 		Sfx.play("chest_open")
 		s.loot_win.open_object(s, cell)
+
+
+## 귀한 물건을 얻은 순간(item_reveal.gd) — 탐험 중에만
+func reveal(c: Object, item: String) -> void:
+	if not s.exploring or not ItemReveal.worthy(item):
+		return
+	if reveal_win == null:
+		reveal_win = ItemReveal.new()
+		s.ui.get_child(0).add_child(reveal_win)
+	reveal_win.add(item, c)
+
+
+## 소매치기 창(pickpocket_window.gd)
+func open_pick(c: Node, t: Node) -> void:
+	if pick_win == null:
+		pick_win = PickWindow.new()
+		s.ui.get_child(0).add_child(pick_win)
+		pick_win.taken.connect(_on_taken.bind(pick_win))
+	pick_win.open_target(s, c, t)
+
+
+## 캡처용(--steal=<인물>[,law]): 그 인물의 품을 연다 / 그 인물이 추궁한다
+func open_steal(what: String) -> void:
+	for o: Node in s.world["grid"].creatures():
+		if o.name == what.get_slice(",", 0):
+			if what.ends_with(",law"):
+				load("res://scripts/rules/law.gd").caught(s.world, s.selected, o, "theft", 40, {"potion_of_healing": 1})
+			else:
+				open_pick(s.selected, o)
+
+
+## 물건을 꺼낸 뒤: 알림, 들켰으면 창을 닫고 추궁(주인 대화)을 연다
+func _on_taken(r: Dictionary, win: Control) -> void:
+	if not r.get("ok", true) or r.has("item"):
+		s._notify(r)
+	if r.has("text"):
+		s.notify.push("pick_note", UiText.name_of(r["text"]), 0, S.GOLD_SOFT)
+	var pd: Dictionary = s.world.get("pending_dialogue", {})
+	if not pd.is_empty():
+		s.world.erase("pending_dialogue")
+		win.close()
+		if pd["id"] != "":
+			_open_dialogue(pd["id"], pd["npc"])
+	s.map_view.refresh()
+	s._refresh()
+	s._check_combat()
 
 
 ## 캡처용(--loot=): 고른 캐릭터에게 가장 가까운 상자를 연다. 아이템 id를 적으면 그 물건을 담아서
@@ -197,24 +322,20 @@ func open_first_loot(what: String) -> void:
 # ---------- 상점 창(scenes/ui/shop_window.gd) ----------
 
 
-func _open_shop(shop_id: String) -> void:
+func _open_shop(shop_id: String, pick := "") -> void:  # pick: 캡처용(--shop=<상점> --pick=<물건>)
 	if s.shop_panel == null:
 		s.shop_panel = ShopWindow.new()
 		s.shop_panel.notify_result.connect(s._notify)
 		s.shop_panel.closed.connect(s._refresh)
 		s.ui.get_child(0).add_child(s.shop_panel)
-	s.shop_panel.open(s.world, shop_id, s.selected)
+	s.shop_panel.open(s.world, shop_id, s.selected, pick)
 
 
 # ---------- 판정 창(보이는 굴림 — 2단계, BG3 주사위 창 참고) ----------
 
 
 func _skill_name(skill: String) -> String:
-	var ko := {"sleight_of_hand": "손재주", "persuasion": "설득", "intimidation": "위협", "deception": "기만", "insight": "통찰",
-		"investigation": "조사", "arcana": "비전", "history": "역사", "perception": "지각", "survival": "생존", "athletics": "운동",
-		"acrobatics": "곡예", "stealth": "은신", "religion": "종교", "medicine": "의학", "nature": "자연", "performance": "공연",
-		"animal_handling": "동물 조련"}
-	return ko.get(skill, skill) if UiText.lang == "ko" else skill.capitalize()
+	return TalkTokens.SKILLS.get(skill, skill) if UiText.lang == "ko" else skill.capitalize()
 
 
 ## 판정 창을 띄운다: DC·보너스·성공 확률을 먼저 보여 주고(굴리기), 실패하면 영감 재굴림·전술적 판단을 고른다.

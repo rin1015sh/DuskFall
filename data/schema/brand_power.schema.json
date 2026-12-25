@@ -1,0 +1,98 @@
+{
+ "$comment": "낙인의 힘(brand.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "brand_powers"
+ ],
+ "properties": {
+  "schema": {
+   "const": "brand_power_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "brand_powers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "desc",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "flag": {
+      "type": "string"
+     },
+     "unless": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "name": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "desc": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "hook": {
+      "type": "string"
+     },
+     "script": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "target": {
+      "type": "string"
+     },
+     "explore": {
+      "type": "boolean"
+     },
+     "resource": {
+      "type": "string"
+     },
+     "resources": {
+      "type": "array"
+     },
+     "grants": {
+      "type": "object"
+     },
+     "glyph": {
+      "type": "string"
+     },
+     "icon": {
+      "type": "string"
+     },
+     "notes_ko": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "ai": {
+      "type": "object"
+     }
+    }
+   }
+  }
+ }
+}

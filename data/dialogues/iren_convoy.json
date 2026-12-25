@@ -50,29 +50,7 @@
         }
       ]
     },
-    {
-      "id": "ask",
-      "text": {
-        "ko": "(이렌이 놀란 얼굴을 한다. 누가 그걸 묻는 게 처음인 얼굴.) 저요? …저는 데려가고 싶어요. 그게 자비니까. 그런데 이분 눈이 저를 닮았네요. 죽는 게 무서운 눈. 그러니까 — 모르겠어요. 당신이 정해 주세요.",
-        "en": "(Iren looks surprised — like no one has ever asked him that.) Me? ...I want to take him. That's mercy. But his eyes look like mine. Eyes afraid of dying. So — I don't know. You decide."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "보내 줍시다.",
-            "en": "Let him go."
-          },
-          "goto": "let_go"
-        },
-        {
-          "text": {
-            "ko": "데려갑시다.",
-            "en": "Take him."
-          },
-          "goto": "complete"
-        }
-      ]
-    },
+    {"id": "ask", "text": {"ko": "(이렌이 놀란 얼굴을 한다. 누가 그걸 묻는 게 처음인 얼굴.) 저요? …저는 데려가고 싶어요. 그게 자비니까. 그런데 이분 눈이 저를 닮았네요. 죽는 게 무서운 눈. 그러니까 — 모르겠어요. 당신이 정해 주세요.", "en": "(Iren looks surprised — like no one has ever asked him that.) Me? ...I want to take him. That's mercy. But his eyes look like mine. Eyes afraid of dying. So — I don't know. You decide."}, "options": [{"text": {"ko": "보내 줍시다.", "en": "Let him go."}, "goto": "let_go"}, {"text": {"ko": "데려갑시다.", "en": "Take him."}, "goto": "complete"}], "pose": "startle"},
     {
       "id": "let_go",
       "text": {

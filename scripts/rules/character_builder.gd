@@ -13,6 +13,7 @@ extends RefCounted
 ##   "armor": "chain_mail", "shield": true, "weapons": {"melee": {"main", "off"}, "ranged": {"main"}}
 ## }
 
+const Brand := preload("res://scripts/rules/brand.gd")
 const CreatureScript := preload("res://scripts/rules/creature.gd")
 const Levels := preload("res://scripts/rules/levels.gd")
 const SpellPrep := preload("res://scripts/rules/spell_prep.gd")
@@ -309,6 +310,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 				_add_feature(c, f)
 	for f: Dictionary in sp.get("features", []) + lin.get("features", []):
 		_add_feature(c, f)
+	var brand_res: Array = Brand.add_to(c, spec, _add_feature)  # 낙인의 힘(명세 brand)
 	# 고르는 기능(choice_kind): 명세 키 = 기능 id. feat = 재주, expertise = 전문화, option = choice_grants 효과
 	var expertise: Array = spec.get("expertise", []).duplicate()
 	var extra_skill: Array = []
@@ -564,6 +566,8 @@ static func apply(c: Node, spec: Dictionary) -> void:
 	for fid: String in feats:
 		for r: Dictionary in RulesDB.get_entry("feat", fid).get("resources", []):
 			res_src.append([r, lv])  # 재주 자원(행운 점수)
+	for r: Dictionary in brand_res:
+		res_src.append([r, lv])
 	for row: Array in res_src:
 		var r: Dictionary = row[0]
 		var mx := _resource_max(r["max"], int(row[1]), c.proficiency_bonus, c)
@@ -674,6 +678,7 @@ static func apply(c: Node, spec: Dictionary) -> void:
 		for i in int(c.resources["portent_dice"]["max"]):
 			pv.append(Dice.die(20))
 		c.set_meta("portent_values", pv)  # 예지: 새로 만든 캐릭터는 막 쉰 것처럼 굴려 둔다
+	Brand.finish(c)
 	c.set_meta("spec", spec.duplicate(true))
 	# 새로 만든 캐릭터는 막 쉰 것처럼 준비 교체 창이 열려 있다(spell_prep.gd)
 	SpellPrep.open_window(c, "long")

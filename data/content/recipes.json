@@ -1,0 +1,230 @@
+{
+ "schema": "recipe_v1",
+ "note_ko": "연금술(alchemy.gd, 룰북 1단계 '제작' — 판정 없이 재료만): id = 만들어지는 아이템. 만든 것의 값이 재료 값을 넘지 않는다(되팔아 벌지 못하게)",
+ "recipes": [
+  {
+   "id": "potion_of_healing",
+   "needs": {
+    "amber_petal": 1,
+    "spore_cap": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "potion_of_greater_healing",
+   "needs": {
+    "amber_petal": 2,
+    "water_core": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "potion_of_superior_healing",
+   "needs": {
+    "amber_petal": 2,
+    "water_core": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "antidote",
+   "needs": {
+    "venom_gland": 1,
+    "spore_cap": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "potion_of_feather_fall",
+   "needs": {
+    "wyvern_plume": 1,
+    "spider_silk": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "potion_of_flying",
+   "needs": {
+    "wyvern_plume": 3,
+    "dusk_shard": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "potion_of_glorious_vaulting",
+   "needs": {
+    "clear_spring": 1,
+    "wolf_pelt": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "potion_of_sleep",
+   "needs": {
+    "lost_hour": 3,
+    "evening_incense": 3
+   },
+   "source": "original"
+  },
+  {
+   "id": "potion_of_speed",
+   "needs": {
+    "lost_hour": 2,
+    "clear_spring": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "elixir_of_fire_resistance",
+   "needs": {
+    "ember_core": 1,
+    "bell_chip": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "elixir_of_cold_resistance",
+   "needs": {
+    "ember_core": 1,
+    "shroud_scrap": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "elixir_of_lightning_resistance",
+   "needs": {
+    "star_iron_crumb": 3,
+    "clear_spring": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "elixir_of_necrotic_resistance",
+   "needs": {
+    "grave_silver": 3,
+    "dusk_shard": 3
+   },
+   "source": "original"
+  },
+  {
+   "id": "elixir_of_barkskin",
+   "needs": {
+    "earth_core": 2,
+    "wolf_pelt": 3
+   },
+   "source": "original"
+  },
+  {
+   "id": "elixir_of_heroism",
+   "needs": {
+    "knight_signet": 3,
+    "ember_core": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "elixir_of_vigilance",
+   "needs": {
+    "noon_glass": 4,
+    "sundial_splinter": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "alchemists_fire",
+   "needs": {
+    "ember_core": 1,
+    "goblin_trinket": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "holy_water",
+   "needs": {
+    "water_core": 2,
+    "prayer_tag": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "acid_vial",
+   "needs": {
+    "venom_gland": 2,
+    "star_ink": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "web_grenade",
+   "needs": {
+    "spider_silk": 5,
+    "clear_spring": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "poisonous_slime_bomb",
+   "needs": {
+    "spore_cap": 2,
+    "bone_whistle": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "flashblinder",
+   "needs": {
+    "noon_glass": 5,
+    "clear_spring": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "smokepowder_bomb",
+   "needs": {
+    "ember_core": 3,
+    "soldier_buckle": 2
+   },
+   "source": "original"
+  },
+  {
+   "id": "basic_poison",
+   "needs": {
+    "venom_gland": 3,
+    "beast_fang": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "simple_toxin",
+   "needs": {
+    "venom_gland": 4,
+    "shroud_scrap": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "dark_elf_poison",
+   "needs": {
+    "dusk_shard": 4,
+    "venom_gland": 1
+   },
+   "source": "original"
+  },
+  {
+   "id": "oil_of_accuracy",
+   "needs": {
+    "star_ink": 2,
+    "noon_glass": 3
+   },
+   "source": "original"
+  },
+  {
+   "id": "diluted_oil_of_sharpness",
+   "needs": {
+    "star_iron_crumb": 3,
+    "construct_plate": 2
+   },
+   "source": "original"
+  }
+ ]
+}

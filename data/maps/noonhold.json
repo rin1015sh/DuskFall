@@ -45,7 +45,8 @@
    "dialogue": "nh_gert",
    "name": {"ko": "사냥꾼 게르트", "en": "Gert the Hunter"},
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a34", "hair_style": "hair_short", "outfit_parts": ["glove_left"], "accent": "#5a3a26"},
-   "when": ["!nh_mirrors_bright"]
+   "story_id": "nh_gert",
+   "when": ["!nh_mirrors_bright", "!dead_nh_gert"]
   },
   {
    "id": "gert_back",
@@ -57,7 +58,8 @@
    "dialogue": "nh_gert",
    "name": {"ko": "사냥꾼 게르트", "en": "Gert the Hunter"},
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a34", "hair_style": "hair_short", "outfit_parts": ["glove_left"], "accent": "#5a3a26"},
-   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken"]
+   "story_id": "nh_gert",
+   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken", "!dead_nh_gert"]
   },
   {
    "id": "nona",
@@ -69,7 +71,8 @@
    "dialogue": "nh_nona",
    "name": {"ko": "처마지기 노나", "en": "Nona of the Eaves"},
    "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#8a6a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c8a03a"},
-   "when": ["!nh_mirrors_bright"]
+   "story_id": "nh_nona",
+   "when": ["!nh_mirrors_bright", "!dead_nh_nona"]
   },
   {
    "id": "nona_back",
@@ -81,7 +84,8 @@
    "dialogue": "nh_nona",
    "name": {"ko": "처마지기 노나", "en": "Nona of the Eaves"},
    "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#8a6a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c8a03a"},
-   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken"]
+   "story_id": "nh_nona",
+   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken", "!dead_nh_nona"]
   },
   {
    "id": "yol_eaves",
@@ -93,7 +97,8 @@
    "dialogue": "nh_yol",
    "name": {"ko": "욜 하른", "en": "Yol Harn"},
    "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#5a6a7a", "hair_style": "hair_short"},
-   "when": ["nh_yol_free"]
+   "story_id": "yol_harn",
+   "when": ["nh_yol_free", "!dead_yol_harn"]
   },
   {
    "id": "yuni_eaves",
@@ -105,7 +110,8 @@
    "dialogue": "nh_yuni",
    "name": {"ko": "견습 수사 유니", "en": "Yuni the Novice"},
    "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
-   "when": ["nh_yuni_free"]
+   "story_id": "nh_yuni",
+   "when": ["nh_yuni_free", "!dead_nh_yuni"]
   },
   {
    "id": "yuni_cell",
@@ -117,7 +123,8 @@
    "dialogue": "nh_yuni",
    "name": {"ko": "견습 수사 유니", "en": "Yuni the Novice"},
    "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
-   "when": ["!nh_yuni_free"]
+   "story_id": "nh_yuni",
+   "when": ["!nh_yuni_free", "!dead_nh_yuni"]
   },
   {
    "id": "yol_cell",
@@ -129,7 +136,8 @@
    "dialogue": "nh_yol",
    "name": {"ko": "욜 하른", "en": "Yol Harn"},
    "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#5a6a7a", "hair_style": "hair_short"},
-   "when": ["!nh_yol_free", "!nh_yol_burned"]
+   "story_id": "yol_harn",
+   "when": ["!nh_yol_free", "!nh_yol_burned", "!dead_yol_harn"]
   },
   {
    "id": "edwin",
@@ -170,19 +178,7 @@
    "story_id": "edwin_sorel",
    "when": ["nh_mirrors_dark", "!dead_edwin_sorel"]
   },
-  {
-   "id": "gav",
-   "cell": [38, 50],
-   "monster": "noon_warden",
-   "team": "neutral",
-   "faction": "noon_gate",
-   "facing": [0, 1],
-   "dialogue": "nh_gav",
-   "name": {"ko": "문지기 수사 가브", "en": "Brother Gav, Keeper of the Stair"},
-   "look": {"skin": "#a87850", "hair": "#2e241c", "hair_style": "hair_short", "tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a", "armor": "chain_shirt", "weapon": "spear"},
-   "when": ["!nh_mirrors_dark", "!nh_mirror_broken"],
-   "death_flags": ["nh_gate_open"]
-  },
+  {"id": "gav", "cell": [38, 50], "monster": "noon_warden", "team": "neutral", "faction": "noon_gate", "facing": [0, 1], "dialogue": "nh_gav", "name": {"ko": "문지기 수사 가브", "en": "Brother Gav, Keeper of the Stair"}, "look": {"skin": "#a87850", "hair": "#2e241c", "hair_style": "hair_short", "tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a", "armor": "chain_shirt", "weapon": "spear"}, "when": ["!nh_mirrors_dark", "!nh_mirror_broken"], "death_flags": ["nh_gate_open"], "story_id": "gav"},
   {
    "id": "gate_warden_0",
    "cell": [35, 50],
@@ -301,8 +297,7 @@
   },
   {"id": "gorge_ash_0", "cell": [10, 64], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
   {"id": "gorge_ash_1", "cell": [14, 70], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
-  {"id": "gorge_ash_2", "cell": [8, 69], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
-  {"id": "gorge_ash_3", "cell": [17, 66], "monster": "ash_pilgrim", "faction": "nh_ash", "facing": [1, 1]},
+  {"id": "gorge_ash_3", "cell": [17, 66], "monster": "cultist_fanatic", "faction": "nh_ash", "facing": [1, 1], "name": {"ko": "재가 되라고 말하던 이", "en": "The One Who Preached the Ash"}},
   {"id": "cellar_ash_0", "cell": [172, 59], "monster": "ash_pilgrim", "faction": "nh_ash_cellar", "facing": [0, 1]},
   {"id": "cellar_ash_1", "cell": [176, 65], "monster": "ash_pilgrim", "faction": "nh_ash_cellar", "facing": [0, 1]},
   {"id": "cellar_ash_2", "cell": [181, 65], "monster": "ash_pilgrim", "faction": "nh_ash_cellar", "facing": [0, 1]},
@@ -1552,5 +1547,10 @@
    }
   }
  ],
- "source": "original"
+ "source": "original",
+ "traps": [
+  {"id": "gorge_rockfall", "cell": [13, 67], "dc_find": 14, "dc_disarm": 14, "save": {"ability": "dex", "dc": 14}, "half_on_save": true, "radius": 2, "art": "pressure_plate.rune", "art_spent": "pressure_plate.rune_pressed", "effects": [{"type": "damage", "dice": "3d8", "damage_type": "bludgeoning"}, {"type": "apply_condition", "id": "prone", "turns": 1}]},
+  {"id": "cellar_noon_glass", "cell": [174, 62], "dc_find": 15, "dc_disarm": 15, "save": {"ability": "con", "dc": 14}, "half_on_save": true, "radius": 1, "art": "rune_trap.armed", "art_spent": "rune_trap.spent", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "radiant"}], "yields": {"noon_glass": 3}}
+ 
+ ]
 }

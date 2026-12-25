@@ -32,6 +32,9 @@ uniform vec2 plant_origin = vec2(0.0);
 uniform vec2 plant_size = vec2(1.0);
 uniform float plant_k = 0.74;       // 선 자리 밝기(1 = 선 없음)
 
+// 인물 둘레 가라앉히기(2026-12-25, 기획서 8-3 G1): 캐릭터 둘레 배경의 튀는 잔점만 이웃 평균 쪽으로 누르고 조금 어둡게 — 인형은 건드리지 않는다
+uniform float actor_focus = 1.0;  // 0 = 끔
+
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.0, 1.0);
 }
@@ -65,6 +68,23 @@ vec3 line_mul(vec3 here, vec3 there, vec3 own, float dark) {
 
 bool about(float v, float want) {
 	return abs(v - want) < want * crease_tol;
+}
+
+// 이 화면 자리가 캐릭터 둘레 타원 안에 얼마나 깊이 드는가(0~1). 타원 = 몸 가운데에서 가로 0.8칸·세로 1.05칸
+float calm_at(vec3 at, mat4 view) {
+	float k_max = 0.0;
+	for (int k = 0; k < 32; k++) {
+		if (k >= actor_n) {
+			break;
+		}
+		vec4 b = actor_box[k];
+		vec3 m = (view * vec4(b.x, b.w + 0.8, b.y, 1.0)).xyz;
+		if (at.z > m.z + 0.45) {
+			continue;  // 캐릭터를 가린 벽·턱(가려진 이의 비침 그림 위)은 건드리지 않는다
+		}
+		k_max = max(k_max, 1.0 - smoothstep(0.55, 1.15, length((at.xy - m.xy) / vec2(0.8, 1.05))));
+	}
+	return k_max * actor_focus;
 }
 
 void fragment() {
@@ -114,6 +134,28 @@ void fragment() {
 			if (about(n0 - u1, crease_top) && about(u1 - u2, crease_top) && about(d1 - d2, crease_face) && n0 > d1) {
 				mul = line_mul(here, col_at(c - up, lim), own, crease_dark);
 			}
+		}
+	}
+	if (actor_focus > 0.0 && actor_n > 0 && !edge) {
+		vec2 cuv = (vec2(c) + 0.5) / vec2(VIEWPORT_SIZE);
+		vec4 cv = INV_PROJECTION_MATRIX * vec4(vec3(cuv, texelFetch(depth_tex, clamp(c, ivec2(0), lim), 0).r) * 2.0 - 1.0, 1.0);
+		float calm = calm_at(cv.xyz / cv.w, VIEW_MATRIX);
+		if (calm > 0.0 && !on_actor((INV_VIEW_MATRIX * (cv / cv.w)).xyz)) {
+			float sum = 0.0;
+			float cnt = 0.0;
+			for (int k = 0; k < 8; k++) {
+				ivec2 q = c + ivec2(k % 3 - 1, k / 3 - 1) * t * 2;
+				q = k == 4 ? c + ivec2(2, 2) * t : q;
+				if (abs(near_at(q, lim) - n0) < 0.16) {  // 같은 바닥만(인물·소품 색이 번지지 않게)
+					sum += lum(col_at(q, lim));
+					cnt += 1.0;
+				}
+			}
+			float me = lum(own);
+			if (cnt > 2.0 && me > 0.012) {
+				mul *= mix(1.0, clamp(sum / cnt / me, 0.45, 1.0), 0.75 * calm);
+			}
+			mul *= 1.0 - 0.17 * calm;
 		}
 	}
 	ALBEDO = clamp(mul, vec3(0.0), vec3(1.0));

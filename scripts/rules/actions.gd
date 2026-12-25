@@ -9,6 +9,7 @@ extends RefCounted
 ## 탐험 중 적대 행동은 먼저 처리하고 전투를 시작한다(숨은 채 하면 알아채지 못한 적은 기습 — 5단계).
 
 const NoteText := preload("res://scripts/rules/note_text.gd")
+const HostileWatch := preload("res://scripts/rules/hostile_watch.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
@@ -29,6 +30,8 @@ const ENTITY_ACTIONS := {
 		"cost": "action", "target": "cell", "tab": "spells", "icon": "res://assets/statuses/shield_arm.webp", "explore": true},
 }
 
+const Throwing := preload("res://scripts/rules/throwing.gd")
+const Nonlethal := preload("res://scripts/rules/nonlethal.gd")
 const ActionsWeapon := preload("res://scripts/rules/actions_weapon.gd")
 const COST_NAME := {"action_": "action", "bonus_action": "bonus", "action": "action", "free": "free", "reaction": "reaction"}
 
@@ -82,6 +85,10 @@ static func def_of(key: String) -> Dictionary:
 	var base: Dictionary = defs().get(parts[0], {})
 	if parts.size() > 1 and not base.is_empty():
 		base = base.duplicate(true)
+		if parts[0] == "throw":
+			var tn := Throwing.name_of(key)
+			base["name"] = {"ko": "%s: %s" % [base["name"]["ko"], tn["ko"]], "en": "%s: %s" % [base["name"]["en"], tn["en"]]}
+			return base
 		base["item"] = parts[1]
 		var item := RulesDB.get_entry("item", parts[1])
 		base["name"] = {"ko": "%s: %s" % [base["name"]["ko"], item.get("name", {}).get("ko", parts[1])],
@@ -130,6 +137,11 @@ static func list_for(world: Dictionary, c: Node, explore: bool = false) -> Dicti
 			continue
 		if explore and not d["explore"]:
 			continue
+		if id == "throw":  # 던질 것마다 한 칸(throwing.gd). 없으면 흐린 던지기 하나
+			var near: Array = Throwing.things(world, c).map(func(t: Dictionary) -> String: return t["key"])
+			if not near.is_empty():
+				out[d["tab"]].append_array(near.slice(0, 5))
+				continue
 		out[d["tab"]].append(id)
 	for fid: String in c.feature_data:
 		var f: Dictionary = c.feature_data[fid]
@@ -201,7 +213,7 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 			return "이 무기로는 쓸 수 없다"
 	if not explore:
 		var cost: String = d.get("cost", "action")
-		if (key in ["attack", "ranged_attack", "throw"] or key.get_slice(":", 0) in ["throw_item", "throw_weapon", "shoot_arrow"]) and int(c.turn.get("attacks_left", 0)) > 0:
+		if (key in ["attack", "ranged_attack"] or key.get_slice(":", 0) in ["throw", "throw_item", "throw_weapon", "shoot_arrow"]) and int(c.turn.get("attacks_left", 0)) > 0:
 			cost = "free"  # 공격 행동의 남은 공격(추가 공격) — 던지기도 공격 하나(bg3.wiki Throw: 추가 공격을 일으키고 남은 공격으로 던진다)
 		if key.begins_with("spell:") and d.has("spell") and not (d["spell"] as Dictionary).is_empty():
 			cost = Spellcasting._mm_cost(c, d["spell"])  # 보너스 행동으로 바뀐 주문(개선된 하급환영·신속 주문)
@@ -217,6 +229,8 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 		return "지금은 쓸 수 없다"
 	if key.begins_with("spell:") and Spellcasting.lacks_slot(world, c, key.trim_prefix("spell:")):
 		return "주문 슬롯이 없다"
+	if key.get_slice(":", 0) == "throw" and Throwing.pick(world, c, key).is_empty():
+		return "옆에 던질 물체가 없다"
 	match key:
 		"stand_up":
 			if not c.has_condition("prone"):
@@ -227,9 +241,6 @@ static func unavailable(world: Dictionary, c: Node, key: String, explore: bool =
 		"dip":
 			if _dip_kind(world, c) == "":
 				return "담글 표면이 없다"
-		"throw":
-			if _throwable(world, c).is_empty():
-				return "옆에 던질 물체가 없다"
 		"sneak_melee", "sneak_ranged":
 			if c.turn.get("sneak_used", false) and not explore:
 				return "이번 턴에 이미 암습을 했다"
@@ -411,16 +422,10 @@ static func preview(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 			if p["fall_levels"] > 0:
 				out["lines"].append("낙하 %d단계" % p["fall_levels"])
 		"throw":
-			var obj := _throwable(world, c)
-			var w := float(obj.get("weight_kg", 10))
-			if w > Physics.max_throw_kg(c):
-				return {"valid": false, "lines": ["너무 무겁다"]}
-			var trng := Physics.throw_range_tiles(c, w)
-			if t != null and grid.distance_between(c, t) > grid.effective_range(c, cell, trng):
-				return {"valid": false, "lines": ["사거리 밖(%d칸)" % trng]}
-			if not grid.has_line_of_sight(grid.cell_of(c), cell):
-				return {"valid": false, "lines": ["보이지 않는다"]}
-			out["lines"].append("%s 던지기 · 피해 %s" % [obj.get("id", ""), Physics.throw_damage_dice(w)])
+			var tp := Throwing.preview(world, c, key, cell)
+			if not tp["valid"]:
+				return tp
+			out["lines"].append_array(tp["lines"])
 		"throw_weapon":
 			var wid := key.get_slice(":", 1)
 			if t == null or t.dead:
@@ -497,19 +502,31 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	if why != "":
 		return {"ok": false, "reason": why}
 	var t: Node = grid.creature_at(cell)
-	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.get_slice(":", 0) in ["throw_weapon", "shoot_arrow"] or key.begins_with("wa_"))
+	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "sneak_melee", "sneak_ranged"] or key.get_slice(":", 0) in ["throw", "throw_weapon", "shoot_arrow"] or key.begins_with("wa_") or HostileWatch.aimed(c, key, def_of(key), t))
 	if key.begins_with("spell:"):
 		var hit_foe: Node = spell_hostile_target(world, c, RulesDB.get_entry("spell", key.trim_prefix("spell:")), cell)
 		hostile = hit_foe != null
 		if hostile and (t == null or not c.is_hostile_to(t)):
 			t = hit_foe  # 적 옆 빈칸에 쏜 범위 주문: 범위에 든 적이 전투 시작 상대
+	if key.begins_with("throw:"):  # 적을 집어 던지는 것은 어디로 던지든 적대 행동이다
+		var held: Node = Throwing.pick(world, c, key).get("creature")
+		if held != null and c.is_hostile_to(held):
+			hostile = true
+			t = held
 	# 탐험 중 숨은 채 하는 적대 행동: 알아채지 못한 적에게는 숨은 상태의 공격(유리 — 5단계 은신 공격)
 	if explore and hostile and c.sneaking and t != null and t.awareness.get(c, {}).get("state", "") != "alerted":
 		c.apply_condition("invisible", -1, "hide", {"stealth_total": int(c.get_meta("stealth_total", 10))})
-	var r: Dictionary = _run(world, c, key, cell, t)
-	r["hostile"] = hostile
 	# 수동 턴제(적 없는 턴제)에서의 적대 행동도 진짜 전투를 시작한다(2026-12-05, B16)
 	var manual: bool = world.get("turns") != null and world["turns"].mode == "manual"
+	var snap: Dictionary = HostileWatch.before(world, c) if (explore or manual) and not hostile else {}
+	var r: Dictionary = _run(world, c, key, cell, t)
+	if not r.get("ok", true):
+		hostile = false  # 못 한 행동(너무 멀다 등)은 싸움을 걸지 않는다
+	var hurt: Node = HostileWatch.harmed(snap)  # 빈칸에 던졌어도 옆의 적이 다쳤으면 적대 행동이다
+	if hurt != null:
+		hostile = true
+		t = hurt
+	r["hostile"] = hostile
 	if (explore or manual) and hostile and world.get("explore") != null and t != null:
 		world["explore"].hostile_action(c, t)
 	return r
@@ -595,15 +612,7 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 		"shove":
 			return Combat.shove(world, c, t)
 		"throw":
-			var obj := _throwable(world, c)
-			var r := Combat.throw_object(world, c, t, float(obj.get("weight_kg", 10)), -1, str(obj.get("art", obj.get("id", ""))))
-			if r.get("ok", false):
-				var at: Vector2i = obj["_cell"]
-				grid.remove_object(at)
-				if world.get("surfaces") != null and not obj.get("contents", {}).is_empty():
-					grid.place_object(grid.cell_of(t), obj)
-					world["surfaces"].break_object(grid.cell_of(t))  # 기름통 등은 맞은 자리에서 깨진다
-			return r
+			return Throwing.execute(world, c, key, cell)
 		"dash":
 			return Combat.dash(c)
 		"disengage":
@@ -651,20 +660,6 @@ static func _dip_kind(world: Dictionary, c: Node) -> String:
 		if sid == "fire" or (sid != "" and RulesDB.get_entry("surface", sid).get("coats", "") != ""):
 			return sid
 	return ""
-
-
-## 옆 칸(또는 자기 칸)에 있는 던질 수 있는 물체(무게가 있는 것). 결과에 "_cell"을 붙인다.
-static func _throwable(world: Dictionary, c: Node) -> Dictionary:
-	var grid: Node = world["grid"]
-	for dy in [-1, 0, 1]:
-		for dx in [-1, 0, 1]:
-			var cell: Vector2i = grid.cell_of(c) + Vector2i(dx, dy)
-			var obj: Dictionary = grid.object_at(cell)
-			if not obj.is_empty() and obj.has("weight_kg") and float(obj["weight_kg"]) <= Physics.max_throw_kg(c):
-				var o := obj.duplicate(true)
-				o["_cell"] = cell
-				return o
-	return {}
 
 
 # ======================================================================
@@ -818,6 +813,8 @@ static func passives(c: Node) -> Array:
 				name_of = v["name"]
 		out.append({"id": fid, "name": f.get("name", {"ko": fid, "en": fid}), "state": name_of,
 			"desc": f["toggle"].get("desc", {"ko": "", "en": ""})})
+	if c.is_player_character:
+		out.append(Nonlethal.passive(c))
 	for r: String in c.known_reactions:
 		var st: String = c.reaction_setting(r)
 		out.append({"id": "reaction:" + r, "name": reaction_name(c, r),
@@ -850,6 +847,8 @@ static func reaction_name(c: Node, r: String) -> Dictionary:
 
 
 static func toggle_passive(c: Node, id: String) -> void:
+	if id == "nonlethal":
+		return Nonlethal.toggle(c)
 	if id.begins_with("reaction:"):
 		var r := id.trim_prefix("reaction:")
 		c.reaction_settings[r] = {"auto": "ask", "ask": "off", "off": "auto"}.get(c.reaction_setting(r), "auto")  # BG3식 세 가지(2026-12-05)

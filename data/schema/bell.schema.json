@@ -1,0 +1,89 @@
+{
+ "$comment": "일곱 번의 종(bells.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "bells"
+ ],
+ "properties": {
+  "schema": {
+   "const": "bell_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "bells": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "source",
+     "n",
+     "when",
+     "news"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "source": {
+      "type": "string"
+     },
+     "note_ko": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "when": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "left": {
+      "type": "string"
+     },
+     "news": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "text"
+       ],
+       "properties": {
+        "text": {
+         "type": "object",
+         "required": [
+          "ko",
+          "en"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "ko": {
+           "type": "string"
+          },
+          "en": {
+           "type": "string"
+          }
+         }
+        },
+        "when": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

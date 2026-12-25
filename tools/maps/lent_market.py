@@ -147,7 +147,7 @@ UP=["!lm_market_freed"]
 r.npc("vello",A("hall",0,[4,7]),"lm_vello",("저울지기 벨로","Vello, the Weigher"),look("#e0b898","#5a3a24","#4a4a6a","hair_swept",["stole"],"#c8a040"),faction="lm_guild",when=UP+["!lm_sand_burned"])
 r.npc("salome",A("hall",0,[10,2]),"lm_salome",("조합장 살로메 바인","Guildmaster Salome Vayne"),SALO,faction="lm_guild",when=UP+["!lm_sand_burned","!lm_uprising"])
 r.npc("dariya",A("inn",0,[12,2]),"lm_dariya",("빚꾼 다리야","Dariya, a Debtor"),DARI,story="dariya",faction="lm_folk",when=["!lm_dariya_lost"])
-r.npc("yus_well",A("inn",0,[14,3]),"lm_yus",("유스","Yus"),YUS,faction="lm_folk",when=["lm_dariya_free","!lm_sand_burned","!lm_dariya_lost"])
+r.npc("yus_well",A("inn",0,[14,3]),"lm_yus",("유스","Yus"),YUS,story="yus",faction="lm_folk",when=["lm_dariya_free","!lm_sand_burned","!lm_dariya_lost"])
 r.fig("yus_slow",A("inn",0,[14,3]),{**YUS},(0,1),("idle",0.2),size=0.8,when=["!lm_dariya_free","!lm_dariya_lost"])
 r.npc("orven",A("inn",0,[4,7]),"lm_orven",("여인숙 주인 오르벤","Orven, the Innkeeper"),look("#d0a888","#c8c0b0","#5a6a4a",None,["tabard"],"#c8a040"),faction="lm_folk")
 r.fig("yus_still",A("inn",0,[14,3]),{**YUS},(0,1),("idle",0.2),size=0.8,when=["lm_dariya_free","lm_sand_burned","!lm_dariya_lost"])
@@ -155,7 +155,7 @@ r.npc("trick",[49,61],"lm_trick",("거간꾼 트릭","Trick the Broker"),TRICK,"
 for i,c in enumerate(((51,60),(48,62))): r.d["spawns"].append({"id":"trick_knife_%d"%i,"cell":list(c),"monster":"bandit_captain","name":T("트릭의 칼잡이","Trick's Knife"),"team":"neutral","faction":"lm_trick","facing":[0,-1],"dialogue":"lm_knife","when":["!lm_heist_returned","!lm_trick_gone"]})
 r.npc("bern",[67,59],"lm_bern",("체질꾼 베른","Bern the Sifter"),BERN,faction="lm_folk",story="bern_sifter")
 r.npc("berge",[26,52],"lm_berge",("투기장 주인 베르게","Berge, Master of the Pit"),look("#8a6040","#2e241c","#7a3a2a","hair_short",["tabard"],"#c8a040"),faction="lm_pit")
-r.npc("pim_runner",[40,32],"lm_pim",("심부름꾼 핌","Pim the Runner"),PIM,faction="lm_folk",when=["db_pim_leaves"])
+r.npc("pim_runner",[40,32],"lm_pim",("심부름꾼 핌","Pim the Runner"),PIM,story="pim",faction="lm_folk",when=["db_pim_leaves"])
 for i,(c,l,n) in enumerate((((34,40),look("#c09070","#4a3020","#8a5a3a"),("밀을 파는 사람","Grain-Seller")),((22,35),look("#d8b090","#8a8074","#6a5a48"),("하루를 사는 노인","Old Man Buying a Day")),((47,46),look("#a87850","#2e241c","#5a7a4a"),("짐꾼","Porter")),((30,22),look("#e0b898","#a07040","#7a4a6a"),("줄 선 여행자","Traveler in Line")))):
     r.npc("folk_%d"%i,list(c),"lm_folk_%d"%i,n,l,faction="lm_folk",when=["!lm_uprising|lm_market_freed"])
 r.npc("stall_guild",[40,41],"lm_stall",("조합 가게 점원","Guild Stallkeeper"),look("#d0a888","#3a2a1e","#4a4a6a",None,["stole"],"#c8a040"),faction="lm_guild",when=UP+["!lm_sand_burned","!lm_uprising"])

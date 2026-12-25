@@ -18,59 +18,7 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "(레오닉이 불 곁에 앉아 있다.)",
-        "en": "(Leonic sits by the fire.)"
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(계약을 깬 밤) 레오닉.",
-            "en": "(The night she broke the pact) Leonic."
-          },
-          "requires": [
-            "leonic_pact_broken"
-          ],
-          "goto": "broken"
-        },
-        {
-          "text": {
-            "ko": "(재협상한 밤) 레오닉.",
-            "en": "(The night she renegotiated) Leonic."
-          },
-          "requires": [
-            "leonic_pact_renegotiated"
-          ],
-          "goto": "reneg"
-        },
-        {
-          "text": {
-            "ko": "(값을 치른 밤) 레오닉.",
-            "en": "(The night she paid) Leonic."
-          },
-          "requires": [
-            "leonic_paid_with_ally"
-          ],
-          "goto": "paid"
-        },
-        {
-          "text": {
-            "ko": "예의상— 말고, 지금 어때요?",
-            "en": "Not 'for courtesy' — how are you, really?"
-          },
-          "goto": "daily"
-        },
-        {
-          "text": {
-            "ko": "쉬어요.",
-            "en": "Rest."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
+    {"id": "greet", "text": {"ko": "(레오닉이 불 곁에 앉아 있다.)", "en": "(Leonic sits by the fire.)"}, "options": [{"text": {"ko": "(계약을 깬 밤) 레오닉.", "en": "(The night she broke the pact) Leonic."}, "requires": ["leonic_pact_broken"], "goto": "broken"}, {"text": {"ko": "(재협상한 밤) 레오닉.", "en": "(The night she renegotiated) Leonic."}, "requires": ["leonic_pact_renegotiated"], "goto": "reneg"}, {"text": {"ko": "(값을 치른 밤) 레오닉.", "en": "(The night she paid) Leonic."}, "requires": ["leonic_paid_with_ally"], "goto": "paid"}, {"text": {"ko": "그 눈, 돌려받는 길을 물어봤어요.", "en": "I asked how to get that eye back."}, "goto": "eye", "requires": ["leonic_paid_with_ally", "eye_lent"]}, {"text": {"ko": "예의상— 말고, 지금 어때요?", "en": "Not 'for courtesy' — how are you, really?"}, "goto": "daily"}, {"text": {"ko": "쉬어요.", "en": "Rest."}, "goto": "leave"}]},
     {
       "id": "broken",
       "text": {
@@ -142,6 +90,7 @@
         "en": "Rest well."
       },
       "end": true
-    }
+    },
+  {"id": "eye", "text": {"ko": "(모자챙을 만지던 손이 멎는다) …제가 가리킨 사람이 저한테 불을 건네줍니다. 매일 밤요. 어두워서 안 보이니까, 불 쪽에 앉겠다고. 화를 안 냅니다. 예의상이라도 내 줬으면 좋겠는데요.", "en": "(Her hand stops on the brim of the hat.) …The one I pointed at hands me the lantern. Every night. Can't see in the dark, so they'd sooner sit by the fire, they say. They aren't angry. I wish they would be, as a courtesy if nothing else."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
   ]
 }

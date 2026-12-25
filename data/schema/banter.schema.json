@@ -1,0 +1,95 @@
+{
+ "$comment": "동료끼리 걸으며 주고받는 말(banter.gd). by = who의 차례",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "banters"
+ ],
+ "properties": {
+  "schema": {
+   "const": "banter_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "banters": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "source",
+     "who",
+     "lines"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "source": {
+      "type": "string"
+     },
+     "note_ko": {
+      "type": "string"
+     },
+     "who": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "string"
+      }
+     },
+     "when": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "by",
+        "text"
+       ],
+       "properties": {
+        "by": {
+         "type": "integer"
+        },
+        "text": {
+         "type": "object",
+         "required": [
+          "ko",
+          "en"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "ko": {
+           "type": "string"
+          },
+          "en": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "maps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

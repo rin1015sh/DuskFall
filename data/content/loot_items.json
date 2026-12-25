@@ -1,0 +1,582 @@
+{
+ "schema": "item_v1",
+ "note_ko": "전리품 재료·장신구(2026-12-25 — loot_tables.json). 팔거나 연금술(alchemy.gd)에 쓴다. 무게는 거의 없다.",
+ "items": [
+  {
+   "id": "wolf_pelt",
+   "name": {
+    "ko": "늑대 가죽",
+    "en": "Wolf Pelt"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.5,
+   "price_gp": 4,
+   "material": "cloth",
+   "flavor": {
+    "ko": "목덜미 털이 유난히 두껍다. 해가 멈춘 뒤로 털갈이를 하지 않는다.",
+    "en": "The ruff is unusually thick. They haven't shed since the sun stopped."
+   },
+   "icon": "silver_mane_pelt",
+   "source": "original"
+  },
+  {
+   "id": "beast_fang",
+   "name": {
+    "ko": "짐승 송곳니",
+    "en": "Beast Fang"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 2,
+   "material": "stone",
+   "flavor": {
+    "ko": "끝이 닳은 쪽이 늙은 짐승의 것이다.",
+    "en": "The blunter the tip, the older the beast."
+   },
+   "icon": "alpha_fang_necklace",
+   "source": "original"
+  },
+  {
+   "id": "spider_silk",
+   "name": {
+    "ko": "거미줄 타래",
+    "en": "Skein of Spider Silk"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 3,
+   "material": "cloth",
+   "flavor": {
+    "ko": "손에 붙지 않게 감으려면 침을 조금 묻힌다.",
+    "en": "Wind it with a little spit and it won't cling to your fingers."
+   },
+   "icon": "twine",
+   "source": "original"
+  },
+  {
+   "id": "venom_gland",
+   "name": {
+    "ko": "독샘",
+    "en": "Venom Gland"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 6,
+   "material": "grass",
+   "flavor": {
+    "ko": "누르지 말 것.",
+    "en": "Do not squeeze."
+   },
+   "icon": "mine_moss_salve",
+   "source": "original"
+  },
+  {
+   "id": "wyvern_plume",
+   "name": {
+    "ko": "와이번의 목깃",
+    "en": "Wyvern Ruff"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 8,
+   "material": "stone",
+   "flavor": {
+    "ko": "햇빛 쪽만 색이 바랬다. 멈춘 뒤로 같은 쪽으로만 앉았다.",
+    "en": "Faded on one side only. It has roosted facing the same way for years."
+   },
+   "icon": "chief_tooth_charm",
+   "source": "original"
+  },
+  {
+   "id": "goblin_trinket",
+   "name": {
+    "ko": "고블린 노리개",
+    "en": "Goblin Trinket"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 2,
+   "material": "stone",
+   "flavor": {
+    "ko": "강가의 조약돌을 하도 만져서 윤이 난다.",
+    "en": "A river pebble, rubbed to a shine by one worried thumb."
+   },
+   "icon": "gnome_trinket",
+   "source": "original"
+  },
+  {
+   "id": "soldier_buckle",
+   "name": {
+    "ko": "병사의 허리띠 고리",
+    "en": "Soldier's Buckle"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 2,
+   "material": "metal",
+   "flavor": {
+    "ko": "안쪽에 이름을 새겼다가 지운 자국이 있다.",
+    "en": "A name was scratched inside, then scratched out."
+   },
+   "icon": "rusty_buckle",
+   "source": "original"
+  },
+  {
+   "id": "knight_signet",
+   "name": {
+    "ko": "기사의 인장 반지",
+    "en": "Knight's Signet"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 7,
+   "material": "metal",
+   "flavor": {
+    "ko": "문장은 알아볼 수 없지만 봉급은 끊긴 지 오래다.",
+    "en": "The crest is worn away. So, long since, was the pay."
+   },
+   "icon": "squire_signet",
+   "source": "original"
+  },
+  {
+   "id": "torn_bounty",
+   "name": {
+    "ko": "찢어진 현상 전단",
+    "en": "Torn Bounty Notice"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 1,
+   "material": "cloth",
+   "flavor": {
+    "ko": "그린 얼굴이 산적 자신을 닮았다.",
+    "en": "The face on it looks a lot like the bandit carrying it."
+   },
+   "icon": "torn_bounty",
+   "source": "original"
+  },
+  {
+   "id": "pawned_ring",
+   "name": {
+    "ko": "저당 잡힌 반지",
+    "en": "Pawned Ring"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 6,
+   "material": "metal",
+   "flavor": {
+    "ko": "끈에 딱지가 매여 있다. '사흘.'",
+    "en": "A ticket is tied to it: 'Three days.'"
+   },
+   "icon": "copper_ring",
+   "source": "original"
+  },
+  {
+   "id": "evening_incense",
+   "name": {
+    "ko": "저녁 향",
+    "en": "Evening Incense"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 3,
+   "material": "grass",
+   "flavor": {
+    "ko": "반쯤 타다 만 것. 끝까지 태우면 잠이 든다고 한다.",
+    "en": "Half burnt. They say you're asleep before it finishes."
+   },
+   "icon": "incense_stick",
+   "source": "original"
+  },
+  {
+   "id": "prayer_tag",
+   "name": {
+    "ko": "기도 패",
+    "en": "Prayer Tag"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 2,
+   "material": "wood",
+   "flavor": {
+    "ko": "앞에는 신의 이름, 뒤에는 사람의 이름.",
+    "en": "A god's name on the front. A person's on the back."
+   },
+   "icon": "tomb_seal_charm",
+   "source": "original"
+  },
+  {
+   "id": "loose_pages",
+   "name": {
+    "ko": "주문서 낱장",
+    "en": "Loose Spellbook Pages"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 6,
+   "material": "cloth",
+   "flavor": {
+    "ko": "여백에 다른 글씨로 '이 부분은 틀렸다'고 적혀 있다.",
+    "en": "A different hand has written in the margin: 'This part is wrong.'"
+   },
+   "icon": "loose_pages",
+   "source": "original"
+  },
+  {
+   "id": "star_ink",
+   "name": {
+    "ko": "마법사의 잉크",
+    "en": "Mage's Ink"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 4,
+   "material": "glass",
+   "flavor": {
+    "ko": "흔들면 잠깐 별자리가 보인다.",
+    "en": "Shake it and for a moment you'll see a constellation."
+   },
+   "icon": "ink_pot",
+   "source": "original"
+  },
+  {
+   "id": "grave_silver",
+   "name": {
+    "ko": "부장 은화",
+    "en": "Grave Silver"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 3,
+   "material": "metal",
+   "flavor": {
+    "ko": "눈 위에 올려 두던 것이다. 둘이 한 벌이다.",
+    "en": "These are laid on the eyes. They come in pairs."
+   },
+   "icon": "old_silver_coin",
+   "source": "original"
+  },
+  {
+   "id": "shroud_scrap",
+   "name": {
+    "ko": "수의 조각",
+    "en": "Scrap of Shroud"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 1,
+   "material": "cloth",
+   "flavor": {
+    "ko": "바느질이 촘촘하다. 누군가 오래 걸려 지었다.",
+    "en": "Fine stitching. Somebody took their time over it."
+   },
+   "icon": "shroud_rag",
+   "source": "original"
+  },
+  {
+   "id": "amber_petal",
+   "name": {
+    "ko": "굳은 꽃잎",
+    "en": "Hardened Petal"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 5,
+   "material": "stone",
+   "flavor": {
+    "ko": "호박 속에 꽃잎 한 장. 떨어지던 모양 그대로다.",
+    "en": "A petal in amber, still in the shape of falling."
+   },
+   "icon": "magic_stone_5",
+   "source": "original"
+  },
+  {
+   "id": "dusk_shard",
+   "name": {
+    "ko": "어둠 조각",
+    "en": "Shard of Dusk"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 6,
+   "material": "glass",
+   "flavor": {
+    "ko": "낮에는 보이지 않는다. 그러니까 여기서는 늘 조금만 보인다.",
+    "en": "You can't see it by day. Around here, that means you can almost see it."
+   },
+   "icon": "mana_ice_shard",
+   "source": "original"
+  },
+  {
+   "id": "ember_core",
+   "name": {
+    "ko": "꺼지지 않는 불씨",
+    "en": "Undying Ember"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 9,
+   "material": "stone",
+   "flavor": {
+    "ko": "주머니에 넣어도 된다. 다만 잊어버리지는 말 것.",
+    "en": "Safe in a pocket. Just don't forget which one."
+   },
+   "icon": "undying_ember",
+   "source": "original"
+  },
+  {
+   "id": "water_core",
+   "name": {
+    "ko": "흐르는 물방울",
+    "en": "Running Drop"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 9,
+   "material": "glass",
+   "flavor": {
+    "ko": "기울이면 물이 아래가 아니라 북쪽으로 흐른다.",
+    "en": "Tilt it and the water runs north, not down."
+   },
+   "icon": "goddess_tear",
+   "source": "original"
+  },
+  {
+   "id": "earth_core",
+   "name": {
+    "ko": "두근거리는 돌",
+    "en": "Beating Stone"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 9,
+   "material": "stone",
+   "flavor": {
+    "ko": "귀에 대면 아주 느린 맥이 있다.",
+    "en": "Hold it to your ear and there's a very slow pulse."
+   },
+   "icon": "floor_stone_1",
+   "source": "original"
+  },
+  {
+   "id": "construct_plate",
+   "name": {
+    "ko": "인형의 쇳조각",
+    "en": "Construct Plating"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.5,
+   "price_gp": 6,
+   "material": "metal",
+   "flavor": {
+    "ko": "안쪽에 만든 이의 지문이 남아 있다.",
+    "en": "The maker's fingerprint is still on the inside."
+   },
+   "icon": "iron_scrap",
+   "source": "original"
+  },
+  {
+   "id": "clear_spring",
+   "name": {
+    "ko": "태엽 부스러기",
+    "en": "Broken Mainspring"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 5,
+   "material": "metal",
+   "flavor": {
+    "ko": "아직 조금 감겨 있다.",
+    "en": "Still wound, a little."
+   },
+   "icon": "steel_relic",
+   "source": "original"
+  },
+  {
+   "id": "spore_cap",
+   "name": {
+    "ko": "홀씨 갓",
+    "en": "Spore Cap"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 4,
+   "material": "grass",
+   "flavor": {
+    "ko": "두드리면 푸른 가루가 난다. 말소리에 닿으면 가루가 떤다.",
+    "en": "Tap it for blue dust. The dust trembles when you speak."
+   },
+   "icon": "crystal_mushroom",
+   "source": "original"
+  },
+  {
+   "id": "bone_whistle",
+   "name": {
+    "ko": "뼈 호루라기",
+    "en": "Bone Whistle"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 4,
+   "material": "stone",
+   "flavor": {
+    "ko": "사람 귀에는 들리지 않는다. 개들이 돌아본다.",
+    "en": "You can't hear it. Dogs turn their heads."
+   },
+   "icon": "wind_bone_flute",
+   "source": "original"
+  },
+  {
+   "id": "bell_chip",
+   "name": {
+    "ko": "젖은 종 부스러기",
+    "en": "Wet Bell Chip"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 4,
+   "material": "metal",
+   "flavor": {
+    "ko": "물에 담그면 아주 작게 울린다.",
+    "en": "Drop it in water and it rings, very small."
+   },
+   "icon": "bell_clapper",
+   "source": "original"
+  },
+  {
+   "id": "noon_glass",
+   "name": {
+    "ko": "한낮 유리",
+    "en": "Noon Glass"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 4,
+   "material": "glass",
+   "flavor": {
+    "ko": "들여다보면 해가 정수리에 있다.",
+    "en": "Look through it and the sun stands directly overhead."
+   },
+   "icon": "magic_stone_7",
+   "source": "original"
+  },
+  {
+   "id": "star_iron_crumb",
+   "name": {
+    "ko": "별쇠 부스러기",
+    "en": "Star-iron Crumb"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 5,
+   "material": "metal",
+   "flavor": {
+    "ko": "무게가 있다 없다 한다.",
+    "en": "It has weight, on and off."
+   },
+   "icon": "copper_ore",
+   "source": "original"
+  },
+  {
+   "id": "lost_hour",
+   "name": {
+    "ko": "흘린 한 시간",
+    "en": "Spilled Hour"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 6,
+   "material": "glass",
+   "flavor": {
+    "ko": "손에 쥐면 방금 무엇을 하려 했는지 잊는다.",
+    "en": "Hold it and you'll forget what you were just about to do."
+   },
+   "icon": "gobl_quartz",
+   "source": "original"
+  },
+  {
+   "id": "gaol_tally",
+   "name": {
+    "ko": "날을 센 나무패",
+    "en": "Tally Stick"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 2,
+   "material": "wood",
+   "flavor": {
+    "ko": "금이 삼천 개쯤 되다가 멈췄다.",
+    "en": "About three thousand notches, and then none."
+   },
+   "icon": "explorer_tag",
+   "source": "original"
+  },
+  {
+   "id": "sundial_splinter",
+   "name": {
+    "ko": "해시계 조각",
+    "en": "Sundial Splinter"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 6,
+   "material": "stone",
+   "flavor": {
+    "ko": "그림자가 언제나 같은 쪽으로 눕는다.",
+    "en": "Its shadow always lies the same way."
+   },
+   "icon": "sundial_gnomon",
+   "source": "original"
+  },
+  {
+   "id": "vartan_scrip",
+   "name": {
+    "ko": "바르탄 급료표",
+    "en": "Vartan Pay Chit"
+   },
+   "category": "material",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 1,
+   "material": "cloth",
+   "flavor": {
+    "ko": "'다음 달에.' 여섯 번 적혀 있다.",
+    "en": "'Next month.' It says so six times."
+   },
+   "icon": "dog_eared_book",
+   "source": "original"
+  }
+ ]
+}

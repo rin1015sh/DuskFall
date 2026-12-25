@@ -2,6 +2,6 @@
  "schema": "shop_v1",
  "note_ko": "종골 말뚝마을 가게",
  "shops": [
-  {"id": "shop_stilts", "name": {"ko": "레나의 베틀 가게", "en": "Renna's Loom"}, "source": "original", "stock": [{"item": "potion_of_healing", "count": 3}, {"item": "white_bread", "count": 4}, {"item": "supply_pack", "count": 1}, {"item": "bell_dust", "count": 2}, {"item": "thieves_tools", "count": 1}, {"item": "holy_water", "count": 1}, {"item": "oil_flask", "count": 2}], "gold": 260, "magic": {"count": 3, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"]}}}
+  {"id": "shop_stilts", "community": "stilts", "name": {"ko": "레나의 베틀 가게", "en": "Renna's Loom"}, "source": "original", "stock": [{"item": "potion_of_healing", "count": 3}, {"item": "white_bread", "count": 4}, {"item": "supply_pack", "count": 1}, {"item": "bell_dust", "count": 2}, {"item": "thieves_tools", "count": 1}, {"item": "holy_water", "count": 1}, {"item": "oil_flask", "count": 2}], "gold": 260, "magic": {"count": 3, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"]}, "slots": ["cloak", "feet", "hands", "head"]}, "keepers": ["renna"], "trait": {"ko": "옷과 망토.", "en": "Clothes and cloaks."}, "special": [{"item": "shadowed_cowl"}, {"item": "tidecallers_robe", "when": ["db_bell_right"]}]}
  ]
 }

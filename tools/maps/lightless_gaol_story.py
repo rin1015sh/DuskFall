@@ -331,17 +331,4 @@ book(R5,"encounters",[
  {"id":"lg_water","map":R5,"zone":"water_gaol","source":"original","waves":[wave(2,("배수구가 울컥거린다","The drain gulps"),("물 밑의 죄수 하나가 배수구를 짚고 올라온다","One more convict climbs up out of the drain"),[("lg_drowned_convict",at("water_1",1,3))],"hard")]},
  {"id":"lg_drain","map":R5,"zone":"storm_drain","source":"original","waves":[wave(3,("쪽문 너머로 등불이 늘어선다","More lamps line up beyond the wicket"),("간수들이 쪽문으로 들어온다","Turnkeys pour in through the wicket"),[("lg_turnkey",[51,35])],"hard")],"spoils":[{"on":"bask_chase","item":"lantern_glass","count":1},{"on":"taul_wild","item":"condemned_hood","count":1}]},
 ],"빛 없는 옥(월드 확장 R5) 조우 — 증원·전리품")
-# ── 왕 앞의 새 말(더하기만 — 다시 돌려도 하나) ──
-p="data/dialogues/vesperon_last.json"; d=json.load(open(p)); node=[n for n in d["nodes"] if n["id"]=="talk"][0]
-MARK=("lg_verdict","lg_judge_free","lg_verdict_sealed")
-node["options"]=[o for o in node["options"] if not any(t.lstrip("!") in MARK for t in o.get("requires",[]))]
-new=[]
-for req,dc,ko,en in (
- ("lg_verdict lg_verdict_sealed !lg_sold",12,"[설득] (판결문을 편다. 하스트의 인장이 찍혀 있다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 태우지 못한 건 당신이에요. 옳은 줄 알았으니까.","[Persuasion] (Unfold the verdict, with Hast's seal on it.) \"A king may not call his people's endings a tax.\" You could have had it burned. You knew it was right."),
- ("lg_verdict !lg_verdict_sealed !lg_sold",14,"[설득] (로엔의 판결문을 편다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 판사는 아직 기다려요. 당신이 읽기를.","[Persuasion] (Unfold Roen's verdict.) \"A king may not call his people's endings a tax.\" The judge is still waiting. For you to read it."),
- ("lg_judge_free lg_home",12,"[설득] (광장에서 글 읽는 소리가 올라온다) 들려요? 하스트 판사예요. 하나만 물어 달랬어요. 물었느냐고.","[Persuasion] (A voice is reading aloud, far down in the square.) Can you hear? That's Judge Hast. I was told to put one question to you. Did you ask them?")):
-    new.append({"text":T(ko,en),"requires":req.split(),"check":{"ability":"cha","skill":"persuasion","dc":dc},"success":"yield","fail":"fight"})
-i=[k for k,o in enumerate(node["options"]) if o.get("check")][-1]+1
-node["options"][i:i]=new
-open(p,"w").write(json.dumps(d,ensure_ascii=False,indent=2)+"\n")
-print("왕 앞 새 말",len(new))
+# 왕 앞에서 판결문·판사를 꺼내는 말은 tools/story/patches/w7_brand.py(왕의 세 물음)가 쓴다

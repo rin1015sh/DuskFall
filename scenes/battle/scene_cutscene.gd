@@ -58,6 +58,9 @@ func play(d: Dictionary) -> void:
 	_skip = false
 	if s.explore != null:
 		s.explore.stop_all()
+	s.dialog_ui.plate("cutscene:" + str(d["id"]))  # 앞에 걸린 그림이 있으면 먼저
+	if s.dialog_ui.plate_win != null and s.dialog_ui.plate_win.showing != "":
+		await s.dialog_ui.plate_win.closed
 	_build()
 	var back := {"pos": s.cam_target, "zoom": s.cam_zoom, "follow": s.follow, "ui": s.ui.visible}
 	s.follow = false

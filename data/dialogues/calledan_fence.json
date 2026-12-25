@@ -1,0 +1,171 @@
+{
+ "schema": "dialogue_v1",
+ "id": "calledan_fence",
+ "note_ko": "칼레단 골목의 장물아비 루카 — 상점 shop_fence. 티스가 있으면 먼저 알아본다.",
+ "speaker": {
+  "ko": "이름 없는 가게의 루카",
+  "en": "Ruka of the Shop With No Name"
+ },
+ "attitude": "indifferent",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(벽에 기대서서 사과를 깎고 있다. 껍질은 끊어지지 않는다) 여긴 가게가 아니에요. 그러니까 살 것도 없고, 팔 것도 없고, 저는 당신을 못 봤어요. …뭐 찾아요?",
+    "en": "(Leaning on the wall, peeling an apple. The peel hasn't broken once.) This isn't a shop. So there's nothing to buy, nothing to sell, and I never saw you. …What're you after?"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "물건 좀 볼게요.",
+      "en": "Let me see the goods."
+     },
+     "goto": "shop"
+    },
+    {
+     "text": {
+      "ko": "(티스에게 눈짓한다) 아는 사이예요?",
+      "en": "(Glance at Tis) You two know each other?"
+     },
+     "goto": "tis",
+     "requires": [
+      "tis_in_party"
+     ]
+    },
+    {
+     "text": {
+      "ko": "출처가 좀 곤란한 물건이 있는데.",
+      "en": "I've something with an awkward past."
+     },
+     "goto": "hot"
+    },
+    {
+     "text": {
+      "ko": "이 동네에 오래 있었어요?",
+      "en": "Been here long?"
+     },
+     "goto": "long"
+    },
+    {
+     "text": {
+      "ko": "아무것도 아니에요.",
+      "en": "Never mind."
+     },
+     "goto": "bye"
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "text": {
+    "ko": "보기만 하는 건 공짜예요. 만지면 만진 거고요.",
+    "en": "Looking's free. If you touch it, you touched it."
+   },
+   "effects": [
+    {
+     "type": "open_shop",
+     "shop": "shop_fence"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "tis",
+   "text": {
+    "ko": "(칼이 멈춘다. 껍질이 끊어진다) 아. 그 사람이 살아 있었네. 저 사람이 제 첫 손님이에요. 가짜 금반지를 진짜 값에 사 줬어요. 다음 날 진짜 금반지를 가짜 값에 팔아먹고 갔고. 어느 쪽이 손해인지 아직도 계산 중이에요. 다섯 해째.",
+    "en": "(The knife stops. The peel breaks.) Oh. So that one's alive. My first customer. Bought a fake gold ring off me at the real price. Next day sold me a real one at the fake price. I'm still working out who lost. Five years now."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "티스는 뭐래요?",
+      "en": "What does Tis say?"
+     },
+     "goto": "tis2"
+    }
+   ]
+  },
+  {
+   "id": "tis2",
+   "text": {
+    "ko": "'예의상'이었대요. 뒤쪽 물건도 보여 드릴게요. 저 사람 앞에서 아닌 척하면 제가 더 우스워지니까.",
+    "en": "'A courtesy', apparently. I'll show you the back shelf as well. Playing innocent in front of that one only makes me look sillier."
+   },
+   "effects": [
+    {
+     "type": "trust",
+     "shop": "shop_fence",
+     "add": 60
+    },
+    {
+     "type": "open_shop",
+     "shop": "shop_fence"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "hot",
+   "text": {
+    "ko": "곤란한 물건은 없어요. 곤란한 주인이 있을 뿐이지. 반값이에요. 나머지 반은 제가 못 본 값이고요.",
+    "en": "There's no such thing as an awkward item, only awkward owners. Half price. The other half's what it costs me to forget."
+   },
+   "effects": [
+    {
+     "type": "open_shop",
+     "shop": "shop_fence"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "long",
+   "text": {
+    "ko": "해가 저기 걸린 날부터요. 여기 골목은 하루 종일 그늘이에요. 십오 년 동안 한 번도 자리를 안 옮겼어요. 그늘이 안 옮기니까.",
+    "en": "Since the day the sun stuck up there. This alley's in shade all day long. Fifteen years and I've never had to move, because the shade never does."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "해가 다시 움직이면요?",
+      "en": "And if the sun moves again?"
+     },
+     "goto": "moves"
+    }
+   ]
+  },
+  {
+   "id": "moves",
+   "text": {
+    "ko": "(사과를 반으로 갈라 한쪽을 내민다) 그럼 이사해야죠. 생각만 해도 귀찮네.",
+    "en": "(Ruka halves the apple and holds a piece out.) Then I'd have to move. It makes me tired just thinking about it."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(받는다) 물건 좀 볼게요.",
+      "en": "(Take it) Let me see the goods."
+     },
+     "goto": "shop"
+    },
+    {
+     "text": {
+      "ko": "또 올게요.",
+      "en": "I'll be back."
+     },
+     "goto": "bye"
+    }
+   ]
+  },
+  {
+   "id": "bye",
+   "text": {
+    "ko": "누가요? 여기 아무도 안 왔는데.",
+    "en": "Who will? Nobody's been here."
+   },
+   "end": true
+  }
+ ]
+}

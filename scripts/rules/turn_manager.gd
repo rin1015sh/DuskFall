@@ -172,6 +172,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	_sort_order()
 	Encounters.combat_start(world)  # 난이도 수치·증원 예고
 	HoldOut.combat_start(world)  # 버티기 알림
+	load("res://scripts/rules/vows.gd").combat_start(world, order)  # 마지막 밤의 약속
 	EventBus.on_combat_start.emit()
 	for c: Node in order:
 		load("res://scripts/rules/item_traits.gd").fire("combat_start", c)
@@ -250,6 +251,10 @@ func check_end() -> bool:
 		if c.team == "party":
 			party_alive = true
 		elif c.team == "enemy":
+			foes_alive = true
+	# 다음 라운드에 들어올 적(구역 밖에서 맞고 달려오는 무리·불러낸 것)이 남아 있으면 아직 끝나지 않았다(2026-12-25, 기획서 A2)
+	for c: Node in _pending:
+		if is_instance_valid(c) and c.team == "enemy" and not c.dead and not c.is_down():
 			foes_alive = true
 	# 전멸은 활성 파티 전원이 죽거나 쓰러졌을 때(7단계). 구역 밖 파티원이 서 있으면 전투가 이어진다.
 	for c: Node in world.get("party", []):

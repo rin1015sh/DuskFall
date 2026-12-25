@@ -70,6 +70,8 @@ static func _collect(v: Variant, out: Dictionary) -> void:
 		for k: String in v:
 			if k in ["flag", "tag"] and v[k] is String:
 				out[v[k]] = true
+			elif k == "story_id":
+				out["dead_" + str(v[k])] = true  # 이야기 인물이 죽으면(battle_results.gd)
 			elif k in ["set", "unlock", "death_flags", "flags"] and v[k] is Array:
 				for x: Variant in v[k]:
 					if x is String:
@@ -79,10 +81,12 @@ static func _collect(v: Variant, out: Dictionary) -> void:
 
 func test_no_condition_waits_for_a_flag_nobody_sets() -> void:
 	var made := setters()
-	var auto := RegEx.create_from_string("^(dead|seen|cut|failed|got)_|_in_party$")
+	var auto := RegEx.create_from_string("^(dead|seen|cut|failed|got|bell|spared)_|_in_party$")
 	var ask := func(where: String, tags: Array) -> void:
 		for t: String in tags:
 			for f: String in t.trim_prefix("!").split("|"):
+				if ":" in f:
+					continue  # 말머리 토큰(talk_tokens.gd) — 데이터 검증이 본다
 				assert_true(made.has(f) or auto.search(f) != null, "%s: '%s'를 켜는 곳이 없다" % [where, f])
 	for m: String in _maps():
 		var md: Dictionary = RulesDB.get_entry("map", m)

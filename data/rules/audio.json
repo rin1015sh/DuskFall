@@ -4,6 +4,7 @@
   "source": "original",
   "note_ko": "효과음 표(표현 계층 scenes/audio/sfx.gd — 오토로드 Sfx). sounds = 키 → 파일(여러 개면 번갈아), 소리 크기 db, 높이 흔들기 ±pitch_jitter. 나머지 표는 사건 → 소리 키. 파일 출처·제목은 docs/from_dungeon_and_stone/AUDIO.md.",
   "buses": {"sfx": 0.0, "ui": -4.0, "steps": -10.0, "ambience": -14.0},
+  "music": {"db": -6.0, "cues": {"menu": "menu", "explore": "field", "camp": "camp", "stealth": "stealth", "battle": "battle", "boss": "boss", "border": "border", "calledan": "calledan", "ending": "ending"}},
   "pitch_jitter": 0.05,
   "dedupe_sec": 0.06,
   "voices": 12,

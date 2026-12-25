@@ -1,0 +1,403 @@
+{
+ "schema": "dialogue_v1",
+ "id": "law_confront",
+ "note_ko": "공용 추궁 대화(law.gd). 어느 세력이든 이 하나로 추궁한다. {fine} {bribe} {name}은 그때의 값.",
+ "speaker": {
+  "ko": "추궁하는 사람",
+  "en": "The One Who Saw"
+ },
+ "attitude": "hostile",
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "거기 {name}, 멈춰요. 본 사람이 있어요. 도망칠 생각이면 지금 말고 저 문 앞에서 하고, 말할 생각이면 여기서 해요. 벌금은 금화 {fine}닢이에요.",
+    "en": "You there, {name}. Stop. Someone saw you. If you mean to run, you might at least start nearer the gate. If you mean to talk, do it here. The fine's {fine} gold."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(훔친 것을 꺼내 돌려준다. 벌금이 반으로 준다)",
+      "en": "(Hand back what was taken. The fine is halved)"
+     },
+     "goto": "returned",
+     "requires": [
+      "law:has_goods"
+     ],
+     "effects": [
+      {
+       "type": "law",
+       "do": "return"
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "(벌금 {fine}닢을 낸다)",
+      "en": "(Pay the {fine} gold fine)"
+     },
+     "goto": "paid",
+     "requires": [
+      "law:can_pay"
+     ],
+     "effects": [
+      {
+       "type": "law",
+       "do": "pay"
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "(금화 {bribe}닢을 손에 쥐여 준다) 이건 제가 여기 떨어뜨린 겁니다.",
+      "en": "(Press {bribe} gold into their hand) I seem to have dropped this."
+     },
+     "goto": "bribed",
+     "requires": [
+      "law:can_bribe"
+     ],
+     "effects": [
+      {
+       "type": "law",
+       "do": "bribe"
+      },
+      {
+       "type": "regard",
+       "marks": [
+        "deceit"
+       ]
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "[설득] 아이 먹일 게 필요했습니다. 두 번은 없어요.",
+      "en": "[Persuasion] There was a mouth to feed. It won't happen twice."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc_law": true
+     },
+     "success": "let_go",
+     "fail": "unmoved"
+    },
+    {
+     "text": {
+      "ko": "[기만] 사람을 잘못 봤군요. 저는 방금 왔어요.",
+      "en": "[Deception] You've the wrong person. I only just got here."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "deception",
+      "dc_law": true
+     },
+     "success": "let_go_lie",
+     "fail": "insulted"
+    },
+    {
+     "text": {
+      "ko": "[위협] 정말로 여기서 이걸 하고 싶어요?",
+      "en": "[Intimidation] Do you really want to do this here?"
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "intimidation",
+      "dc_law": true
+     },
+     "success": "let_go_fear",
+     "fail": "insulted"
+    },
+    {
+     "text": {
+      "ko": "(두 손을 내민다) 가죠.",
+      "en": "(Hold out your hands) Let's go, then."
+     },
+     "goto": "jail"
+    },
+    {
+     "text": {
+      "ko": "(뛴다)",
+      "en": "(Run)"
+     },
+     "goto": "flee"
+    },
+    {
+     "text": {
+      "ko": "(칼을 뽑는다)",
+      "en": "(Draw steel)"
+     },
+     "goto": "fight"
+    }
+   ]
+  },
+  {
+   "id": "returned",
+   "text": {
+    "ko": "…다 있네요. (하나씩 세어 본다) 그래도 없던 일은 아니에요. 금화 {fine}닢.",
+    "en": "…It's all here. (They count it, piece by piece.) That doesn't make it not have happened. {fine} gold."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(벌금 {fine}닢을 낸다)",
+      "en": "(Pay the {fine} gold fine)"
+     },
+     "goto": "paid",
+     "requires": [
+      "law:can_pay"
+     ],
+     "effects": [
+      {
+       "type": "law",
+       "do": "pay"
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "돈이 없어요.",
+      "en": "I haven't got it."
+     },
+     "goto": "poor"
+    },
+    {
+     "text": {
+      "ko": "(다른 말을 해 본다)",
+      "en": "(Try something else)"
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "poor",
+   "text": {
+    "ko": "돈은 없는데 돌려줄 마음은 있었다. …그런 도둑은 처음 보네요. 하룻밤 자고 가요. 문은 잠글 거예요.",
+    "en": "No money, but you gave it back. …That's a new kind of thief. Sleep it off here tonight. I'll be locking the door."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(따라간다)",
+      "en": "(Go along)"
+     },
+     "goto": "jail"
+    },
+    {
+     "text": {
+      "ko": "(뛴다)",
+      "en": "(Run)"
+     },
+     "goto": "flee"
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "text": {
+    "ko": "받았어요. 장부에는 '물건값'이라고 적을게요. 다음에는 정말 물건값이면 좋겠네요.",
+    "en": "Received. I'll put it in the book as 'goods'. Next time I'd like that to be true."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bribed",
+   "text": {
+    "ko": "(손이 닫힌다) …제가 잘못 본 것 같네요. 오늘은 해가 좀 눈부셔서요.",
+    "en": "(The hand closes.) …I must've been mistaken. The sun's in my eyes today."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "let_go",
+   "text": {
+    "ko": "(한숨을 쉰다) 저도 그런 해가 있었어요. 가요. 대신 여기서 그 얼굴로 다시 만나지는 말죠.",
+    "en": "(A sigh.) I've had a year like that. Go on. Just don't let me see that look on you here again."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "let_go"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "let_go_lie",
+   "text": {
+    "ko": "…그래요? 옷이 비슷했나. 됐어요, 가 봐요. (등 뒤에서 한 번 더 쳐다본다)",
+    "en": "…Is that so? Similar coat, maybe. Fine, off you go. (You feel them look a second time.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "let_go"
+      },
+      {
+       "type": "regard",
+       "marks": [
+        "deceit"
+       ]
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {"id": "let_go_fear", "text": {"ko": "(한 걸음 물러난다) …아니요. 저도 집에 가야죠. 저는 아무것도 못 봤어요.", "en": "(They step back.) …No. I've a home to get to. I saw nothing."}, "options": [{"text": {"ko": "(자리를 뜬다)", "en": "(Leave)"}, "effects": [{"type": "law", "do": "let_go"}, {"type": "regard", "marks": ["cruelty"]}, {"type": "end"}]}], "pose": "startle"},
+  {
+   "id": "unmoved",
+   "text": {
+    "ko": "그 말, 오늘만 세 번째예요. 다들 먹일 입이 있더라고요. 벌금은 {fine}닢 그대로예요.",
+    "en": "You're the third today to say so. Everyone has a mouth to feed. The fine stands: {fine} gold."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(다시 생각한다)",
+      "en": "(Think again)"
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "insulted",
+   "text": {
+    "ko": "(표정이 굳는다) 그렇게 나올 줄은 몰랐네요. 벌금을 더 적을게요. 이제 {fine}닢이에요.",
+    "en": "(Their face hardens.) I'd hoped for better. I'm adding to it. That's {fine} gold now."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(다시 생각한다)",
+      "en": "(Think again)"
+     },
+     "goto": "greet"
+    }
+   ],
+   "effects": [
+    {
+     "type": "law",
+     "do": "harsher"
+    }
+   ]
+  },
+  {
+   "id": "jail",
+   "text": {
+    "ko": "(좁은 방, 짚 한 단, 물그릇 하나. 밖에서 누가 밤새 같은 노래를 틀리게 부른다. 아침에 문이 열렸을 때 훔친 물건은 없고, 잠도 별로 자지 못했다.)",
+    "en": "(A narrow room, one bale of straw, one bowl of water. All night someone outside sings the same song wrong. When the door opens in the morning, the stolen goods are gone and you've barely slept.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(밖으로 나온다)",
+      "en": "(Step outside)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "jail"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flee",
+   "text": {
+    "ko": "(발소리가 뒤를 따라오다가 멀어진다. 얼굴은 이미 봤을 것이다. 한동안은 이 근처에서 눈에 띄지 않는 게 좋겠다.)",
+    "en": "(Footsteps follow, then fall behind. They've seen your face. Best not be noticed around here for a while.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(숨을 고른다)",
+      "en": "(Catch your breath)"
+     },
+     "effects": [
+      {
+       "type": "law",
+       "do": "flee"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fight",
+   "text": {
+    "ko": "(목소리가 한 뼘 낮아진다) 겨우 이런 일로. …그래요. 그럼.",
+    "en": "(The voice drops.) Over a thing like this. …All right, then."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(싸운다)",
+      "en": "(Fight)"
+     },
+     "effects": [
+      {
+       "type": "hostile"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

@@ -76,6 +76,69 @@
               },
               "rarity_by_level": {
                 "type": "object"
+              },
+              "slots": {
+                "$comment": "이 상점이 다루는 부위 — 무작위 진열 후보를 좁힌다",
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "weapon",
+                    "armor",
+                    "shield",
+                    "ring",
+                    "cloak",
+                    "head",
+                    "hands",
+                    "feet",
+                    "amulet"
+                  ]
+                }
+              }
+            }
+          },
+          "community": {
+            "type": "string"
+          },
+          "fence": {
+            "type": "boolean"
+          },
+          "trait": {
+            "$comment": "상점의 성격 한 줄(창 머리)",
+            "type": "object",
+            "required": [
+              "ko",
+              "en"
+            ]
+          },
+          "keepers": {
+            "$comment": "주인(스폰 id) — 죽으면 값진 셋을 떨어뜨린다",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "special": {
+            "$comment": "고유 물건: 한 번만 판다. trust = 신뢰가 이만큼이면 뒷방에서 나온다, when = 이야기 조건",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "item"
+              ],
+              "properties": {
+                "item": {
+                  "type": "string"
+                },
+                "trust": {
+                  "type": "integer"
+                },
+                "when": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }

@@ -570,13 +570,13 @@
   {"id": "wizard", "cell": [9, 71]},
   {"id": "border_entry", "cell": [8, 70]},
   {"id": "house_entry", "cell": [8, 42]},
-  {"id": "halda", "cell": [32, 108], "monster": "commoner", "team": "neutral", "name": {"ko": "할다", "en": "Halda"}, "dialogue": "halda_mill", "faction": "refugees", "facing": [0, 1], "when": ["act1_refugees_saved"]},
-  {"id": "ose", "cell": [36, 119], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "치유사 오세", "en": "Ose the Healer"}, "dialogue": "ose_healer", "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved"]},
-  {"id": "ida", "cell": [16, 116], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "faction": "refugees", "facing": [1, 0], "when": ["act1_refugees_saved"]},
-  {"id": "bors", "cell": [40, 120], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved", "torvan_captain_spared"]},
+  {"id": "halda", "story_id": "halda", "cell": [32, 108], "monster": "commoner", "team": "neutral", "name": {"ko": "할다", "en": "Halda"}, "dialogue": "halda_mill", "faction": "refugees", "facing": [0, 1], "when": ["act1_refugees_saved", "!bell_5"]},
+  {"id": "ose", "cell": [36, 119], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "치유사 오세", "en": "Ose the Healer"}, "dialogue": "ose_healer", "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved"], "story_id": "ose"},
+  {"id": "ida", "story_id": "ida", "cell": [16, 116], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "faction": "refugees", "facing": [1, 0], "when": ["act1_refugees_saved"]},
+  {"id": "bors", "story_id": "bors", "cell": [40, 120], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved", "torvan_captain_spared"]},
   {"id": "mill_refugee_0", "cell": [38, 114], "monster": "commoner", "team": "neutral", "name": {"ko": "피난민", "en": "Refugee"}, "faction": "refugees", "when": ["act1_refugees_saved"]},
   {"id": "mill_refugee_1", "cell": [12, 110], "monster": "commoner", "team": "neutral", "name": {"ko": "피난민", "en": "Refugee"}, "faction": "refugees", "when": ["act1_refugees_saved"]},
-  {"id": "per_neighbor", "cell": [33, 122], "monster": "commoner", "team": "neutral", "name": {"ko": "이웃 마타", "en": "Mata the Neighbor"}, "dialogue": "per_arrives", "faction": "refugees", "when": ["met_rowena", "!per_in_camp"]},
+  {"id": "per_neighbor", "cell": [33, 122], "monster": "commoner", "team": "neutral", "name": {"ko": "이웃 마타", "en": "Mata the Neighbor"}, "dialogue": "per_arrives", "faction": "refugees", "when": ["met_rowena", "!per_in_camp"], "story_id": "per_neighbor"},
   {"id": "orel", "cell": [20, 46], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "오렐 수사", "en": "Brother Orel"}, "dialogue": "orel_house_shop", "faction": "house", "story_id": "orel", "facing": [0, 1], "when": ["act1_refugees_given", "!dead_orel"]},
   {"id": "house_monk_0", "cell": [16, 40], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house", "when": ["act1_refugees_given"]},
   {"id": "house_monk_1", "cell": [26, 42], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house", "when": ["act1_refugees_given"]},
@@ -615,7 +615,7 @@
   {"id": "debt_3", "cell": [46, 95], "monster": "vartan_guard", "team": "neutral", "name": {"ko": "저녁의 집 경비", "en": "House Warden"}, "faction": "house_debt", "facing": [-1, 0], "when": ["act1_odric_blackmailed"]},
   {"id": "field_wraith_a_0", "cell": [118, 90], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 0]},
   {"id": "field_wraith_a_1", "cell": [130, 90], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 0]},
-  {"id": "field_wraith_a_2", "cell": [140, 97], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 0]},
+  {"id": "field_wraith_a_2", "cell": [140, 97], "monster": "bell_crier", "faction": "amber_dead", "facing": [-1, 0], "name": {"ko": "새참을 알리던 이", "en": "The One Who Rang for Supper"}},
   {"id": "field_wraith_b_0", "cell": [128, 106], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 0]},
   {"id": "field_wraith_b_1", "cell": [140, 112], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 0]},
   {"id": "field_wraith_b_2", "cell": [134, 117], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 0]},
@@ -623,10 +623,9 @@
   {"id": "field_wyvern", "cell": [146, 108], "monster": "wyvern", "faction": "amber_wild", "facing": [-1, 0]},
   {"id": "lamp_shade_0", "cell": [108, 72], "monster": "long_shadow", "faction": "lamp_shades", "ambush": true},
   {"id": "lamp_shade_1", "cell": [115, 75], "monster": "long_shadow", "faction": "lamp_shades", "ambush": true},
-  {"id": "lamp_shade_2", "cell": [110, 75], "monster": "long_shadow", "faction": "lamp_shades", "ambush": true},
+  {"id": "lamp_shade_2", "cell": [110, 75], "monster": "bell_crier", "faction": "lamp_shades", "ambush": true, "name": {"ko": "등불 끄던 이", "en": "The Snuffer"}},
   {"id": "lamp_shade_3", "cell": [114, 77], "monster": "long_shadow", "faction": "lamp_shades", "ambush": true},
-  {"id": "lamp_shade_4", "cell": [118, 77], "monster": "long_shadow", "faction": "lamp_shades", "ambush": true},
-  {"id": "feran", "cell": [129, 63], "monster": "commoner", "team": "neutral", "name": {"ko": "페란", "en": "Peran"}, "dialogue": "orso_toll", "faction": "amber_folk", "facing": [1, -1]},
+  {"id": "feran", "cell": [129, 63], "monster": "commoner", "team": "neutral", "name": {"ko": "페란", "en": "Peran"}, "dialogue": "orso_toll", "faction": "amber_folk", "facing": [1, -1], "story_id": "feran"},
   {"id": "rr_house_0", "cell": [133, 76], "monster": "dusk_mage", "faction": "house_revenge", "facing": [-1, 0], "ambush": true, "when": ["house_kept_freed", "!rr_ashcloak_done", "!rr_hounds_done"], "story_id": "rr_house_0", "death_flags": ["rr_house_done"]},
   {"id": "rr_house_1", "cell": [135, 80], "monster": "dusk_mage", "faction": "house_revenge", "facing": [-1, 0], "ambush": true, "when": ["house_kept_freed", "!rr_ashcloak_done", "!rr_hounds_done"]},
   {"id": "rr_house_2", "cell": [137, 75], "monster": "priest_acolyte", "faction": "house_revenge", "facing": [-1, 0], "ambush": true, "when": ["house_kept_freed", "!rr_ashcloak_done", "!rr_hounds_done"]},
@@ -649,7 +648,10 @@
   {"id": "greyear_warren_entry", "cell": [6, 18]},
   {"id": "starwreck_entry", "cell": [108, 4]},
   {"id": "lent_market_entry", "cell": [51, 135]},
-  {"id": "yuni_mill", "cell": [41, 110], "monster": "commoner", "team": "neutral", "faction": "mill", "facing": [0, 1], "dialogue": "nh_yuni_mill", "name": {"ko": "치유사 유니", "en": "Yuni the Healer"}, "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["shawl"], "accent": "#8a9a8a", "accent2": "#a8742a"}, "when": ["nh_yuni_free"]}
+  {"id": "yuni_mill", "story_id": "nh_yuni", "cell": [41, 110], "monster": "commoner", "team": "neutral", "faction": "mill", "facing": [0, 1], "dialogue": "nh_yuni_mill", "name": {"ko": "치유사 유니", "en": "Yuni the Healer"}, "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["shawl"], "accent": "#8a9a8a", "accent2": "#a8742a"}, "when": ["nh_yuni_free", "!dead_nh_yuni"]},
+  {"id": "mio_mother", "cell": [22, 114], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [1, 0], "name": {"ko": "미오의 어머니", "en": "Mio's Mother"}, "dialogue": "af_mio", "when": ["bell_3", "act1_refugees_saved", "bruna_voice_answered|bruna_voice_refused"], "story_id": "mio_mother"},
+  {"id": "mio", "cell": [23, 114], "monster": "goblin_minion", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "미오", "en": "Mio"}, "dialogue": "af_mio", "when": ["bell_3", "act1_refugees_saved", "bruna_voice_answered|bruna_voice_refused"], "look": {"skin": "#d8a880", "hair": "#4a3020", "hair_style": "hair_short", "tunic": "#8a6a4a", "extras": [], "anatomy": {"skull": "human", "hands": "human", "feet": "bare"}}, "story_id": "mio"},
+  {"id": "vartan_after_entry", "cell": [8, 70]}
  ],
  "waypoints": [
   {"id": "border_inside", "cell": [10, 72], "name": {"ko": "경계 안쪽", "en": "Inside the Border"}},
@@ -691,7 +693,10 @@
   {"cell": [109, 1], "to": "starwreck", "spawn": "fields_entry", "name": {"ko": "별배 무덤으로", "en": "To the Starwreck"}},
   {"cell": [50, 138], "to": "lent_market", "spawn": "amber_entry", "name": {"ko": "하루장터로", "en": "To the Lent Market"}},
   {"cell": [51, 138], "to": "lent_market", "spawn": "amber_entry", "name": {"ko": "하루장터로", "en": "To the Lent Market"}},
-  {"cell": [52, 138], "to": "lent_market", "spawn": "amber_entry", "name": {"ko": "하루장터로", "en": "To the Lent Market"}}
+  {"cell": [52, 138], "to": "lent_market", "spawn": "amber_entry", "name": {"ko": "하루장터로", "en": "To the Lent Market"}},
+  {"cell": [3, 69], "to": "vartan_swallowed", "spawn": "amber_entry", "when": ["bell_5"], "name": {"ko": "먹힌 바르탄으로", "en": "Into Swallowed Vartan"}},
+  {"cell": [3, 70], "to": "vartan_swallowed", "spawn": "amber_entry", "when": ["bell_5"], "name": {"ko": "먹힌 바르탄으로", "en": "Into Swallowed Vartan"}},
+  {"cell": [3, 71], "to": "vartan_swallowed", "spawn": "amber_entry", "when": ["bell_5"], "name": {"ko": "먹힌 바르탄으로", "en": "Into Swallowed Vartan"}}
  ],
  "source": "original",
  "houses": [
@@ -1051,6 +1056,7 @@
   }
  ],
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "ruin_walls": "rock",
   "ruin_walls_built": ["stone", "wood"],
@@ -1638,12 +1644,7 @@
   "caves": [[206, 2, 50, 34]],
   "limewash": {"grass": [1.0, 0.7, 0.26, 0.62], "grass_dry": [1.0, 0.72, 0.3, 0.45], "moss": [0.92, 0.62, 0.24, 0.6], "furrow": [0.8, 0.52, 0.22, 0.35], "dirt": [0.34, 0.24, 0.2, 0.0]},
   "surface_tint": {"ice": [1.0, 0.62, 0.24]},
-  "moods": [
-   {"rect": [90, 24, 44, 42], "exposure": 1.02, "tint": [1.18, 0.98, 0.74], "shadow": [0.92, 0.7, 0.66]},
-   {"rect": [104, 86, 55, 52], "exposure": 0.94, "tint": [1.06, 0.9, 0.84], "shadow": [0.72, 0.64, 0.86]},
-   {"rect": [56, 1, 50, 31], "exposure": 0.95, "tint": [1.0, 0.93, 0.86], "shadow": [0.8, 0.78, 0.88]},
-   {"rect": [58, 98, 46, 32], "exposure": 1.04, "tint": [1.08, 1.0, 0.82], "shadow": [1.0, 0.88, 0.8]}
-  ],
+  "moods": [{"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]}, {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"rect": [90, 24, 44, 42], "exposure": 1.02, "tint": [1.18, 0.98, 0.74], "shadow": [0.92, 0.7, 0.66]}, {"rect": [104, 86, 55, 52], "exposure": 0.94, "tint": [1.06, 0.9, 0.84], "shadow": [0.72, 0.64, 0.86]}, {"rect": [56, 1, 50, 31], "exposure": 0.95, "tint": [1.0, 0.93, 0.86], "shadow": [0.8, 0.78, 0.88]}, {"rect": [58, 98, 46, 32], "exposure": 1.04, "tint": [1.08, 1.0, 0.82], "shadow": [1.0, 0.88, 0.8]}],
   "meadow_look": "wheat",
   "ruin_floor": {"street_rutted": "furrow"}
  },
@@ -2026,7 +2027,10 @@
   {"id": "river_glow_4", "cell": [247, 9], "bright": 2, "dim": 4},
   {"id": "sun_core", "cell": [113, 45], "bright": 1, "dim": 1}
  ],
- "traps": [],
+ "traps": [
+  {"id": "crater_ember", "cell": [112, 48], "dc_find": 14, "dc_disarm": 15, "save": {"ability": "dex", "dc": 14}, "half_on_save": true, "radius": 2, "art": "flame_nozzle.idle", "art_spent": "flame_nozzle.scorched", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "fire"}]},
+  {"id": "field_noon_plate", "cell": [135, 110], "dc_find": 14, "dc_disarm": 14, "save": {"ability": "con", "dc": 14}, "half_on_save": true, "radius": 2, "art": "rune_trap.armed", "art_spent": "rune_trap.spent", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "radiant"}]}
+ ],
  "examines": [
   {
    "id": "garden_petals",
@@ -2346,7 +2350,8 @@
   },
   {"id": "small_prints", "cell": [15, 28], "ability": "wis", "skill": "survival", "dc": 10, "name": {"ko": "작은 발자국", "en": "Small Footprints"}, "success": {"text": {"ko": "고블린 발자국이다. 나온 자국뿐이다. 열다섯 해 전 것이 굳은 흙에 그대로 남았다. 가운데 하나는 자꾸 돌아서서 북서쪽을 보았다.", "en": "Goblin tracks, all of them leaving. They're fifteen years old, kept whole in the hardened mud. One of them kept turning around to look northwest."}, "unlock": ["gw_prints"]}, "fail": {"text": {"ko": "고블린 발자국이 북서쪽 숲에서 나왔다.", "en": "Goblin tracks lead out of the woods to the northwest."}}},
   {"id": "far_fall", "cell": [106, 20], "ability": "wis", "skill": "perception", "dc": 9, "name": {"ko": "북쪽의 불빛", "en": "The Light to the North"}, "success": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}, "unlock": ["sw_fall_seen"]}, "fail": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어진다. 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 또 떨어진다.", "en": "To the north a light falls from the sky. A little later the same light falls again, from the same place."}}},
-  {"id": "lent_market_sign", "cell": [54, 110], "ability": "int", "skill": "investigation", "dc": 9, "name": {"ko": "모래가 묻은 이정표", "en": "A Sand-Dusted Signpost"}, "success": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다. 발을 대자 저리던 다리가 가벼워진다. 수레바퀴 자국이 고요골에서 와서 남쪽으로 간다. 갈 때가 더 깊다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post. Touch it with your boot, and the ache goes out of your leg. Cart ruts come from Stillvale and lead south. They are deeper going than coming."}, "unlock": ["lm_heard_road"]}, "fail": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post."}}}
+  {"id": "lent_market_sign", "cell": [54, 110], "ability": "int", "skill": "investigation", "dc": 9, "name": {"ko": "모래가 묻은 이정표", "en": "A Sand-Dusted Signpost"}, "success": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다. 발을 대자 저리던 다리가 가벼워진다. 수레바퀴 자국이 고요골에서 와서 남쪽으로 간다. 갈 때가 더 깊다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post. Touch it with your boot, and the ache goes out of your leg. Cart ruts come from Stillvale and lead south. They are deeper going than coming."}, "unlock": ["lm_heard_road"]}, "fail": {"text": {"ko": "「하루 팝니다. 남쪽으로 반나절.」 밑동에 호박빛 모래가 조금 흘러 있다.", "en": "\"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of the post."}}},
+  {"id": "border_gone", "cell": [5, 67], "ability": "wis", "skill": "perception", "dc": 8, "requires": ["bell_5"], "name": {"ko": "경계가 서 있던 자리", "en": "Where the Border Stood"}, "success": {"text": {"ko": "빛의 벽이 없다. 땅에 불에 그은 듯한 금만 남았다. 금 너머 바르탄의 들이 이쪽과 같은 빛깔이다. 멀리 언덕 위에 노란 점 하나. 등불이다. 그것만 흔들린다.", "en": "The wall of light is gone. There's only a line on the ground, as if scorched. Beyond it the fields of Vartan are the same colour as these. Far off, on the hill, there's a yellow speck. A lamp. It's the only thing that moves."}}, "fail": {"text": {"ko": "빛의 벽이 없다. 걸어서 넘어갈 수 있다.", "en": "The wall of light is gone. You could just walk across."}}}
  ],
  "discoveries": [
   {"zone": "entry", "size": "medium", "name": {"ko": "저녁 안으로", "en": "Into the Evening"}},

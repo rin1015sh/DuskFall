@@ -98,28 +98,7 @@
       ],
       "end": true
     },
-    {
-      "id": "refused",
-      "text": {
-        "ko": "(브루나가 고개를 끄덕인다. 떨면서.) 그래요. 그래야죠. 물 더 가져와요. 차가운 걸로. 밤새 갈아 줄 거예요.",
-        "en": "(Bruna nods. Shaking.) Yes. Right. Bring more water. Cold. I'll change the cloths all night."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "[의학] 같이 돌볼게요.",
-            "en": "[Medicine] I'll help tend him."
-          },
-          "check": {
-            "ability": "wis",
-            "skill": "medicine",
-            "dc": 14
-          },
-          "success": "refused_ok",
-          "fail": "refused_long"
-        }
-      ]
-    },
+    {"id": "refused", "text": {"ko": "(브루나가 고개를 끄덕인다. 떨면서.) 그래요. 그래야죠. 물 더 가져와요. 차가운 걸로. 밤새 갈아 줄 거예요.", "en": "(Bruna nods. Shaking.) Yes. Right. Bring more water. Cold. I'll change the cloths all night."}, "options": [{"text": {"ko": "[의학] 같이 돌볼게요.", "en": "[Medicine] I'll help tend him."}, "check": {"ability": "wis", "skill": "medicine", "dc": 14}, "success": "refused_ok", "fail": "refused_long"}], "pose": "nod"},
     {
       "id": "refused_ok",
       "text": {

@@ -260,6 +260,8 @@ func _ready() -> void:
 	EventBus.on_xp_gained.connect(_on_xp_gained)
 	EventBus.on_bark.connect(_on_bark)
 	EventBus.on_wave.connect(_on_wave)
+	EventBus.on_regard.connect(_on_regard)
+	add_child(preload("res://scenes/battle/town_life.gd").new(self))  # 마을 사람들의 하루·머리 위 말·종
 	if args.has("boss"):  # 캡처: --boss=<생물 이름> 그 적을 보스로(보스 등장·막대 점검 — 검토 P2-10)
 		for f: Node in foes:
 			if f.name == args["boss"]:
@@ -324,10 +326,14 @@ func _ready() -> void:
 		for it: String in str(args["equip"]).split(","):
 			Equipment.equip(world, selected, it)  # 시험용: --equip=아이템,아이템(소지품에 있어야)
 		_refresh.call_deferred()
+	if args.has("plate"):
+		dialog_ui.plate("", RulesDB.get_entry("plate", str(args["plate"])))  # 캡처: 일러스트 자리(plate_view.gd)
 	if args.has("sheet"):
 		if str(args["sheet"]) == "party":
 			sheet.view_mode = "party"  # 캡처용: --sheet=party
 		sheet.show_for(world, selected)
+		if args.has("craft"):
+			sheet.CraftWindow.open.call_deferred(sheet)
 		if args.has("card"):
 			sheet.open_card.call_deferred(str(args["card"]))  # 캡처용: --sheet=1 --card=<아이템>(세부 카드 — 장착 전후 모습)
 	if args.has("loot"):
@@ -342,6 +348,7 @@ func _ready() -> void:
 		_refresh()  # 플래그로 나타난 인물의 그림(story_spawns)
 	if args.has("journal"):
 		hud._toggle_journal()
+		journal._pick(str(args["journal"]).trim_prefix("1"))  # --journal=people·news·names·<퀘스트>
 	if args.has("map_win"):
 		map_win.toggle()  # 캡처: --map_win=1 큰 지도
 	if args.has("spellbook"):
@@ -357,7 +364,7 @@ func _ready() -> void:
 	if args.has("camp"):
 		flow._go_camp()
 	if args.has("shop"):
-		dialog_ui._open_shop(args["shop"])
+		dialog_ui._open_shop(args["shop"], str(args.get("pick", "")))
 	if args.has("roll"):
 		dialog_ui._visible_roll(selected, "dex", "sleight_of_hand", 15, dialog_ui._skill_name("sleight_of_hand"), func(_r: Dictionary) -> void: pass)
 		if args["roll"] == "fail":
@@ -370,6 +377,8 @@ func _ready() -> void:
 			_roll_ctx["result"] = Interact.visible_check(world, selected, "dex", "sleight_of_hand", 15)
 			_roll_ctx["rolling"] = true
 			dialog_ui._draw_roll()
+	if args.has("steal"):
+		dialog_ui.open_steal(args["steal"])
 	if args.has("dialogue"):
 		for o: Node in foes:
 			if o.name == args["dialogue"]:
@@ -450,6 +459,7 @@ func _check_combat() -> void:
 	if exploring and dlg == null and not world["turns"].in_combat and cut.check():
 		return
 	if exploring and dlg == null and EpilogueScreen.Epilogue.due(world):
+		Sfx.music.fixed = "ending"
 		epilogue_win = EpilogueScreen.open(self, world, int(args.get("epilogue", "0")))
 		return
 	if exploring and dlg == null:
@@ -854,6 +864,8 @@ func _toggle_highlight() -> void:
 
 ## 고르던 행동·대상 취소(Esc·우클릭 — BG3).
 func _cancel_mode() -> void:
+	if dialog_ui.pick_win != null and dialog_ui.pick_win.visible:
+		dialog_ui.pick_win.close()
 	if loot_win != null and loot_win.visible:
 		loot_win.close()
 	if examine_win != null and examine_win.visible:
@@ -916,9 +928,8 @@ func _mode_range() -> int:
 		return Physics.throw_range_tiles(c, float(Combat.weapon_data(key.get_slice(":", 1)).get("weight_kg", 1.0)))
 	if key.begins_with("throw_item:") or key.begins_with("throw_potion:"):
 		return Combat.gear_throw_range(c, RulesDB.get_entry("item", key.get_slice(":", 1)))
-	if key == "throw":
-		var obj := Actions._throwable(world, c)
-		return Physics.throw_range_tiles(c, float(obj.get("weight_kg", 10))) if not obj.is_empty() else 0
+	if key.get_slice(":", 0) == "throw":
+		return Actions.Throwing.range_of(world, c, key)
 	var sid := ""
 	if key.begins_with("spell:"):
 		sid = key.trim_prefix("spell:")
@@ -937,8 +948,9 @@ func _mode_range() -> int:
 
 
 ## 얻은 아이템 → 오른쪽 알림 + 소리(같은 프레임에 여럿이면 한 번 — 금화·희귀 구별).
-func _on_item_gained(_c: Object, item: String, n: int) -> void:
+func _on_item_gained(c: Object, item: String, n: int) -> void:
 	notify.item(item, n)
+	dialog_ui.reveal(c, item)
 	if _gained.is_empty():
 		call_deferred("_flush_gained")
 	_gained.append(item)
@@ -954,6 +966,11 @@ func _flush_gained() -> void:
 func _on_bark(c: Object, text: Dictionary) -> void:
 	var who: String = c.label() if c != null and is_instance_valid(c) else ""
 	notify.push("bark:%s:%s" % [who, str(text.get("ko", ""))], "%s: %s" % [who, UiText.name_of(text)], 0, S.GOLD_SOFT)
+
+
+## 동료가 이 일을 마음에 둔다(deeds.gd) — 숫자는 보이지 않는다
+func _on_regard(c: Object, sign: int) -> void:
+	notify.push("regard:%s" % c.name, UiText.t("regard_up" if sign > 0 else "regard_down") % c.label(), 0, S.GOLD_SOFT if sign > 0 else Color(0.78, 0.62, 0.55))
 
 
 ## 증원 예고·도착(encounters.gd) — 화면 가운데 큰 글
@@ -1140,7 +1157,7 @@ static func _tex_sig(t: Texture2D) -> Variant:
 
 ## Esc = 맨 위 창부터 하나 닫기(검토 2026-12-06 P1-7). 닫은 창이 있으면 true. 반응 묻기 팝업은 답해야 해서 닫지 않는다.
 func close_top_window() -> bool:
-	for w: Variant in [examine_win, loot_win, save_win, shop_panel, map_win, journal, spellbook, sheet]:
+	for w: Variant in [examine_win, loot_win, dialog_ui.pick_win, save_win, shop_panel, map_win, journal, spellbook, sheet]:
 		if w != null and w.visible:
 			if w.has_method("close"):
 				w.close()

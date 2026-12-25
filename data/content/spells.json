@@ -12841,7 +12841,7 @@
       "area": null,
       "duration": {
         "type": "turns",
-        "turns": 100
+        "turns": 10
       },
       "concentration": true,
       "components": {
@@ -12851,14 +12851,23 @@
         "consumed": false
       },
       "effects": {},
-      "game_status": "excluded_v1",
+      "game_status": "included",
       "review": false,
       "source": "SRD 5.2.1",
       "name": {
         "ko": "염력",
         "en": "Telekinesis"
       },
-      "notes_ko": "조종 장치가 필요해 1차 제외"
+      "notes_ko": "BG3 수치: 물체나 생물을 집어 12칸 안 다른 칸으로 던진다(집을 것 → 던질 자리). 적은 근력 내성에 성공하면 버틴다. 집중하는 10턴 동안 행동으로 다시 쓴다(슬롯 없음).",
+      "icon": {
+        "glyph": "hand",
+        "family": "transmutation"
+      },
+      "recast": {
+        "cost": "action",
+        "en": "Hurl another object or creature without a spell slot."
+      },
+      "script": "telekinesis"
     },
     {
       "id": "telepathic_bond",

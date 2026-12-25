@@ -1,0 +1,78 @@
+{
+ "$comment": "소문과 법이 닿는 무리(deeds.gd·law.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "communities"
+ ],
+ "properties": {
+  "schema": {
+   "const": "community_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "communities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "factions",
+     "law",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "name": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "factions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "neighbors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "law": {
+      "enum": [
+       "fine",
+       "none"
+      ]
+     },
+     "bribe": {
+      "type": "boolean"
+     },
+     "blurb": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "source": {
+      "enum": [
+       "original",
+       "SRD 5.2.1"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

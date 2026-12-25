@@ -1,0 +1,258 @@
+{
+ "schema": "dialogue_v1",
+ "id": "clash_orso_iren",
+ "note_ko": "동료의 갈등(w9_clash.py) — orso_iren",
+ "speaker": {
+  "ko": "오르소와 이렌",
+  "en": "Orso and Iren"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "clash_orso_iren_2"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "clash_orso_iren_1"
+   ],
+   "node": "again"
+  }
+ ],
+ "companion_talk": {
+  "who": "orso",
+  "requires": [
+   "orso_in_party",
+   "iren_in_party",
+   "!clash_orso_iren_ok",
+   "!wait_clash_orso_iren",
+   "act2_started"
+  ],
+  "priority": 40
+ },
+ "nodes": [
+  {"id": "greet", "text": {"ko": "(오르소의 셋째 줄이 오늘따라 더 낮다) 야, 흰 천. 우리 어머니는 열다섯 해째 길 한가운데 서 계셔. 너희 집은 그걸 '쉰다'고 부르더라. 두고 온 사람은 뭐라고 부르는데? (이렌) …저희는 떠나는 분만 적었어요. 남은 분을 적는 칸은 없었어요.", "en": "(Orso's third string is flatter than usual.) Hey. White cloth. My mother's been standing in the middle of a street for fifteen years. Your House calls that 'rest.' What do you call the ones who left them there? (Iren) ...We only wrote down the ones who came. There was no column for the ones who stayed."}, "options": [{"text": {"ko": "오르소 말이 맞아요. 남은 사람도 사람이에요.", "en": "Orso's right. The ones left behind are people, too."}, "goto": "with_leaver"}, {"text": {"ko": "이렌은 몰랐어요. 이렌도 남겨진 사람이고요.", "en": "Iren didn't know. Iren was left behind as well."}, "goto": "with_other"}, {"text": {"ko": "[설득] 그럼 지금 적어요. 남은 사람 칸에, 오르소부터.", "en": "[Persuasion] Then write it now. The ones left behind. Start with Orso."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 13}, "success": "calmed", "fail": "ignored"}, {"text": {"ko": "(끼어들지 않는다)", "en": "(Stay out of it)"}, "goto": "ignored"}]},
+  {
+   "id": "with_leaver",
+   "text": {
+    "ko": "(이렌) …성함이 어떻게 되셨어요, 어머님. (오르소가 줄을 퉁긴다. 대답은 안 하는데 노래가 된다)",
+    "en": "(Iren) ...What was her name, your mother? (Orso plucks the string. He doesn't answer, but it turns into a song.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_ok"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "with_other",
+   "text": {
+    "ko": "(오르소가 웃는다. 손님한테 웃는 웃음이다) 그래, 다들 몰랐대. 나도 상자 안에 뭐가 들었는지 몰랐고.",
+    "en": "(Orso smiles. It's the one he keeps for customers.) Sure. Nobody knew. I didn't know what was in the crates, either."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_1"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_orso_iren"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "ignored",
+   "text": {
+    "ko": "(오르소가 류트를 자루에 넣는다. 이렌은 숨을 멈춘 채 다섯을 센다)",
+    "en": "(Orso puts the lute in its sack. Iren holds a breath and counts to five.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_1"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_orso_iren"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "calmed",
+   "text": {
+    "ko": "(이렌이 종이를 편다. 펜을 쥐고 기다린다. 오르소가 한참 만에 말한다) …성은 케인. 이름은 내가 부를게. 쓰지 말고 들어. (노래한다. 셋째 줄이 맞는다)",
+    "en": "(Iren unfolds a sheet of paper, takes up a pen, and waits. It's a long time before Orso speaks.) ...Surname's Kane. The rest I'll sing. Don't write. Listen. (He sings. The third string is in tune.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_ok"
+    },
+    {
+     "type": "xp",
+     "add": 100
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "again",
+   "text": {
+    "ko": "(오르소가 불가에 안 앉는다) 저 천 쓴 친구 옆에선 노래가 안 나와. 난 도망 잘 치거든. 알지? 이번엔 미리 말해 주는 거야. 다음엔 자리가 비어 있을 거다.",
+    "en": "(Orso won't sit by the fire.) I can't sing next to that cloth. I'm good at running. You know that. I'm telling you in advance, for once. Next time there'll just be an empty place."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "어머니 얘기, 내가 들을게요. 끝까지.",
+      "en": "Tell me about your mother. All of it. I'll listen."
+     },
+     "goto": "calmed2"
+    },
+    {
+     "text": {
+      "ko": "그건 둘이 풀어요.",
+      "en": "Sort it out between the two of you."
+     },
+     "goto": "warned"
+    },
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "warned"
+    }
+   ]
+  },
+  {
+   "id": "calmed2",
+   "text": {
+    "ko": "…길어. (앉는다) 노래로 하면 짧고. (둘 다 한다)",
+    "en": "...It's long. (He sits.) Shorter if I sing it. (He does both.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_ok"
+    },
+    {
+     "type": "xp",
+     "add": 100
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "warned",
+   "text": {
+    "ko": "그럴 줄 알았어. (웃는다. 이번엔 손님용도 아니다)",
+    "en": "Thought so. (He grins. It isn't even the one for customers.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_2"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_orso_iren"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "(자리가 비어 있다. 류트 자루만 있다. 덤불 뒤에서 목소리가 난다) …류트를 두고 갈 수가 있어야지. 못 본 걸로 해.",
+    "en": "(His place is empty. Only the lute sack's there. A voice from behind the bush.) ...Can't leave without the lute, can I? You didn't see me."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "[설득] 셋째 줄, 이렌이 고쳐 놨어요. 한 번만 쳐 봐요.",
+      "en": "[Persuasion] Iren fixed the third string. Play it once."
+     },
+     "requires": [
+      "sour:orso"
+     ],
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 16
+     },
+     "success": "stays",
+     "fail": "goes"
+    },
+    {
+     "text": {
+      "ko": "[설득] 셋째 줄, 이렌이 고쳐 놨어요. 한 번만 쳐 봐요.",
+      "en": "[Persuasion] Iren fixed the third string. Play it once."
+     },
+     "requires": [
+      "!sour:orso"
+     ],
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 10
+     },
+     "success": "stays",
+     "fail": "goes"
+    },
+    {
+     "text": {
+      "ko": "(류트를 던져 준다)",
+      "en": "(Toss him the lute)"
+     },
+     "goto": "goes"
+    }
+   ]
+  },
+  {
+   "id": "stays",
+   "text": {
+    "ko": "(한 음. 맞는다. 덤불이 한참 조용하다) …누가 고치면 도망간다고 했는데. (나온다) 늙었나 봐.",
+    "en": "(One note. It's true. The bush is quiet for a long time.) ...I said if anyone fixed it, I'd run. (He comes out.) Must be getting old."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_ok"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "goes",
+   "text": {
+    "ko": "(받는다. 안 떨어뜨린다) 거 봐, 진짜로 간다고 했지. (노래가 멀어진다. 반음 낮게)",
+    "en": "(He catches it. Doesn't drop it.) See? I said I meant it. (A song, getting further off. Half a tone flat.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_orso_iren_ok"
+    },
+    {
+     "type": "set_flag",
+     "flag": "orso_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "orso"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

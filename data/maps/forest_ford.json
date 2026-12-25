@@ -37,8 +37,9 @@
     {"id": "cleric", "cell": [3, 47]},
     {"id": "wizard", "cell": [4, 48]},
     {"id": "plateau_goblin_a", "cell": [49, 10], "monster": "goblin_warrior", "facing": [-1, 1], "faction": "ford_goblins"},
-    {"id": "plateau_goblin_b", "cell": [51, 12], "monster": "goblin_warrior", "facing": [-1, 1], "faction": "ford_goblins"},
-    {"id": "slope_goblin", "cell": [40, 18], "monster": "goblin_warrior", "facing": [-1, 1], "faction": "ford_goblins"}
+    {"id": "plateau_goblin_b", "cell": [51, 12], "monster": "goblin_minion", "facing": [-1, 1], "faction": "ford_goblins"},
+    {"id": "slope_goblin", "cell": [40, 18], "monster": "goblin_warrior", "facing": [-1, 1], "faction": "ford_goblins"},
+  {"id": "plateau_goblin_c", "cell": [50, 9], "monster": "goblin_minion", "facing": [-1, 1], "faction": "ford_goblins"}
   ],
   "waypoints": [
     {"id": "ford_road", "cell": [6, 46], "name": {"ko": "여울 길목", "en": "Ford Road"}},

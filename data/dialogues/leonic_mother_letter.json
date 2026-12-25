@@ -1,0 +1,118 @@
+{
+ "schema": "dialogue_v1",
+ "id": "leonic_mother_letter",
+ "note_ko": "레오닉이 어머니의 편지를 읽는다(기획서 7-2 ⑤) — leonic_read_letter",
+ "speaker": {
+  "ko": "레오닉 바르탄",
+  "en": "Leonic Vartan"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "on_spot": {
+  "map": "vartan_swallowed",
+  "examine": "vs_mother_letter",
+  "requires": [
+   "leonic_in_party",
+   "!leonic_read_letter"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(레오닉이 편지를 읽는다. 끝까지 읽고, 처음으로 돌아가 다시 읽는다) …열병이었다고 들었습니다. 장례도 했습니다. 관이 가벼웠다는 건— 열두 살이라, 원래 그런 줄 알았고요.",
+    "en": "(Leonic reads the letter. Gets to the end, goes back to the top, and reads it again.) ...I was told it was a fever. There was a funeral. The coffin was light, and I— I was twelve. I thought that's how they were."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "첫 줄에 자기 이름을 적었네요.",
+      "en": "She put her own name on the first line."
+     },
+     "goto": "first"
+    },
+    {
+     "text": {
+      "ko": "모자, 잠깐 벗을래요?",
+      "en": "Do you want to take the hat off for a minute?"
+     },
+     "goto": "hat"
+    },
+    {
+     "text": {
+      "ko": "(말없이 옆에 앉는다)",
+      "en": "(Sit down beside Leonic, saying nothing)"
+     },
+     "goto": "sit"
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "text": {
+    "ko": "예. 그래서 아버지는 둘째 줄부터만 세셨군요. 장부가 늘 하나씩 안 맞았습니다. 저는… 아버지가 셈을 틀리신 줄 알고, 몰래 고쳐 놓곤 했습니다. (웃으려다 만다)",
+    "en": "Yes. So Father only ever counted from the second line. The books were always out by one. I... thought he'd slipped, and used to correct it when he wasn't looking. (The laugh doesn't quite come.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "fold"
+    }
+   ]
+  },
+  {
+   "id": "hat",
+   "text": {
+    "ko": "(벗는다. 안쪽 띠에 실로 꿰맨 글자가 둘 있다. 전에는 상표인 줄 알았던 것) …이분 글씨체군요. 이것도. (다시 쓴다. 이번에는 바로 쓴다)",
+    "en": "(It comes off. Two letters are stitched into the band; Leonic had always taken them for a maker's mark.) ...Hers. This, too. (It goes back on. Straight, this time.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "fold"
+    }
+   ]
+  },
+  {
+   "id": "sit",
+   "text": {
+    "ko": "(한참 있다가) …예의상 여쭙는 건데, 얼마나 앉아 계실 겁니까. (대답을 기다리지 않는다) 조금만 더 앉아 계십시오.",
+    "en": "(After a long while) ...I ask only out of politeness: how long do you mean to sit there? (No waiting for an answer.) Do stay a little longer."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "fold"
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "text": {
+    "ko": "(편지를 접는다. 접힌 자국대로) 하나부터 세겠습니다. 어머니 다음이 저니까, 둘까지는 셌습니다. 나머지는… 가서 셉시다. 칼레단에 이천 명이 걸어가고 있습니다.",
+    "en": "(Leonic folds the letter along its own creases.) From one person, then. Mother first; I come after. That's two. As for the rest... let's go and count them. There are two thousand people walking to Calledan."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "leonic_read_letter"
+    },
+    {
+     "type": "xp",
+     "add": 400
+    }
+   ],
+   "end": true
+  }
+ ]
+}

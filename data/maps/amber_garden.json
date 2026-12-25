@@ -908,6 +908,7 @@
  ],
  "zone_rewards": [{"zone": "garden", "step": "combat_close_booster"}],
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

@@ -33,6 +33,12 @@ const FOE_EVENTS := ["hit", "crit", "miss", "hit_taken", "missed_by", "deal", "d
 static var _depth := 0
 
 
+
+## 본모습을 숨기고 있나(변장·변신 — 장비 조건, 절도 목격, 수배가 같이 쓴다)
+static func disguised(c: Node) -> bool:
+	return c.has_meta("disguised") or c.has_meta("beast_form") or _under_spell(c, ["disguise_self", "alter_self", "polymorph"])
+
+
 static func _r() -> Variant:
 	return load("res://scripts/rules/resolver.gd")
 
@@ -172,7 +178,7 @@ static func _test(c: Node, t: String, item: String) -> bool:
 		"beast_form":
 			return c.has_meta("beast_form") or c.has_condition("wild_shaped")
 		"disguised":
-			return c.has_meta("disguised") or c.has_meta("beast_form") or _under_spell(c, ["disguise_self", "alter_self", "polymorph"])
+			return disguised(c)
 		"temp_hp":
 			return c.temp_hp > 0
 		"spell":

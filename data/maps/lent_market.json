@@ -25,30 +25,8 @@
   {"id": "cleric", "cell": [42, 4]},
   {"id": "wizard", "cell": [43, 4]},
   {"id": "amber_entry", "cell": [42, 3]},
-  {
-   "id": "vello",
-   "cell": [61, 35],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "lm_guild",
-   "facing": [0, 1],
-   "dialogue": "lm_vello",
-   "name": {"ko": "저울지기 벨로", "en": "Vello, the Weigher"},
-   "look": {"skin": "#e0b898", "hair": "#5a3a24", "tunic": "#4a4a6a", "hair_style": "hair_swept", "outfit_parts": ["stole"], "accent": "#c8a040"},
-   "when": ["!lm_market_freed", "!lm_sand_burned"]
-  },
-  {
-   "id": "salome",
-   "cell": [67, 30],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "lm_guild",
-   "facing": [0, 1],
-   "dialogue": "lm_salome",
-   "name": {"ko": "조합장 살로메 바인", "en": "Guildmaster Salome Vayne"},
-   "look": {"skin": "#d8b090", "hair": "#c8c0b0", "tunic": "#5a2e3a", "hair_style": "hair_bun", "outfit_parts": ["stole"], "accent": "#c8a040", "accent2": "#3a2430"},
-   "when": ["!lm_market_freed", "!lm_sand_burned", "!lm_uprising"]
-  },
+  {"id": "vello", "cell": [61, 35], "monster": "commoner", "team": "neutral", "faction": "lm_guild", "facing": [0, 1], "dialogue": "lm_vello", "name": {"ko": "저울지기 벨로", "en": "Vello, the Weigher"}, "look": {"skin": "#e0b898", "hair": "#5a3a24", "tunic": "#4a4a6a", "hair_style": "hair_swept", "outfit_parts": ["stole"], "accent": "#c8a040"}, "when": ["!lm_market_freed", "!lm_sand_burned"], "story_id": "vello"},
+  {"id": "salome", "cell": [67, 30], "monster": "commoner", "team": "neutral", "faction": "lm_guild", "facing": [0, 1], "dialogue": "lm_salome", "name": {"ko": "조합장 살로메 바인", "en": "Guildmaster Salome Vayne"}, "look": {"skin": "#d8b090", "hair": "#c8c0b0", "tunic": "#5a2e3a", "hair_style": "hair_bun", "outfit_parts": ["stole"], "accent": "#c8a040", "accent2": "#3a2430"}, "when": ["!lm_market_freed", "!lm_sand_burned", "!lm_uprising"], "story_id": "salome"},
   {
    "id": "dariya",
    "cell": [23, 29],
@@ -72,32 +50,11 @@
    "dialogue": "lm_yus",
    "name": {"ko": "유스", "en": "Yus"},
    "look": {"skin": "#b88860", "hair": "#3a2a1e", "tunic": "#5a6a7a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["lm_dariya_free", "!lm_sand_burned", "!lm_dariya_lost"]
+   "story_id": "yus",
+   "when": ["lm_dariya_free", "!lm_sand_burned", "!lm_dariya_lost", "!dead_yus"]
   },
-  {
-   "id": "orven",
-   "cell": [15, 34],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "lm_folk",
-   "facing": [0, 1],
-   "dialogue": "lm_orven",
-   "name": {"ko": "여인숙 주인 오르벤", "en": "Orven, the Innkeeper"},
-   "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#5a6a4a", "outfit_parts": ["tabard"], "accent": "#c8a040"}
-  },
-  {
-   "id": "trick",
-   "cell": [49, 61],
-   "monster": "broker_trick",
-   "team": "neutral",
-   "faction": "lm_trick",
-   "facing": [0, 1],
-   "dialogue": "lm_trick",
-   "name": {"ko": "거간꾼 트릭", "en": "Trick the Broker"},
-   "look": {"skin": "#c8a080", "hair": "#1e1a1a", "tunic": "#3a4a3a", "hair_style": "hair_swept", "outfit_parts": ["glove_left"], "accent": "#a84038"},
-   "when": ["!lm_heist_returned", "!lm_trick_gone"],
-   "death_flags": ["lm_trick_gone"]
-  },
+  {"id": "orven", "cell": [15, 34], "monster": "commoner", "team": "neutral", "faction": "lm_folk", "facing": [0, 1], "dialogue": "lm_orven", "name": {"ko": "여인숙 주인 오르벤", "en": "Orven, the Innkeeper"}, "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#5a6a4a", "outfit_parts": ["tabard"], "accent": "#c8a040"}, "story_id": "orven"},
+  {"id": "trick", "cell": [49, 61], "monster": "broker_trick", "team": "neutral", "faction": "lm_trick", "facing": [0, 1], "dialogue": "lm_trick", "name": {"ko": "거간꾼 트릭", "en": "Trick the Broker"}, "look": {"skin": "#c8a080", "hair": "#1e1a1a", "tunic": "#3a4a3a", "hair_style": "hair_swept", "outfit_parts": ["glove_left"], "accent": "#a84038"}, "when": ["!lm_heist_returned", "!lm_trick_gone"], "death_flags": ["lm_trick_gone"], "story_id": "trick"},
   {
    "id": "trick_knife_0",
    "cell": [51, 60],
@@ -133,17 +90,7 @@
    "story_id": "bern_sifter",
    "when": ["!dead_bern_sifter"]
   },
-  {
-   "id": "berge",
-   "cell": [26, 52],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "lm_pit",
-   "facing": [0, 1],
-   "dialogue": "lm_berge",
-   "name": {"ko": "투기장 주인 베르게", "en": "Berge, Master of the Pit"},
-   "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#7a3a2a", "hair_style": "hair_short", "outfit_parts": ["tabard"], "accent": "#c8a040"}
-  },
+  {"id": "berge", "cell": [26, 52], "monster": "commoner", "team": "neutral", "faction": "lm_pit", "facing": [0, 1], "dialogue": "lm_berge", "name": {"ko": "투기장 주인 베르게", "en": "Berge, Master of the Pit"}, "look": {"skin": "#8a6040", "hair": "#2e241c", "tunic": "#7a3a2a", "hair_style": "hair_short", "outfit_parts": ["tabard"], "accent": "#c8a040"}, "story_id": "berge"},
   {
    "id": "pim_runner",
    "cell": [40, 32],
@@ -154,7 +101,8 @@
    "dialogue": "lm_pim",
    "name": {"ko": "심부름꾼 핌", "en": "Pim the Runner"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["db_pim_leaves"]
+   "story_id": "pim",
+   "when": ["db_pim_leaves", "!dead_pim"]
   },
   {
    "id": "folk_0",
@@ -819,7 +767,8 @@
     "unlock": ["lm_roof_known"]
    },
    "fail": {"text": {"ko": "창고 벽에 신발 자국이 줄지어 있다.", "en": "A line of scuffs runs along the warehouse wall."}}
-  }
+  },
+  {"id": "fenel_note", "cell": [182, 31], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "먼지 위의 네모 자국", "en": "A Square in the Dust"}, "success": {"text": {"ko": "장부 한 권이 있던 자리. 쪽지는 이미 읽었다.", "en": "Where a ledger used to be. You've read the note already."}}, "fail": {"text": {"ko": "장부 한 권이 있던 자리.", "en": "Where a ledger used to be."}}}
  ],
  "light_sources": [
   {"id": "sand_plaza_a", "cell": [33, 35], "bright": 3, "dim": 5},
@@ -1134,12 +1083,7 @@
   "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
   "ruin_prop_gain": 0.85,
   "air": {"motes": [["dust", 2]], "density": 0.9, "haze": 0.1, "mist_col": [0.86, 0.7, 0.48], "mist": [0.7, 1.2, 0.16, 0.03]},
-  "moods": [
-   {"exposure": 1.0, "tint": [1.08, 1.0, 0.88], "shadow": [0.8, 0.74, 0.84]},
-   {"zone": "back_alley", "exposure": 0.9, "tint": [0.92, 0.94, 1.04], "shadow": [0.62, 0.64, 0.84]},
-   {"zone": "sift_hall", "exposure": 0.92, "tint": [1.1, 0.94, 0.76], "shadow": [0.66, 0.56, 0.62]},
-   {"zone": "plaza", "when": ["lm_sand_burned"], "exposure": 0.86, "tint": [0.94, 0.92, 1.0], "shadow": [0.62, 0.62, 0.82]}
-  ],
+  "moods": [{"when": ["bell_3"], "exposure": 0.98, "tint": [1.05, 0.98, 0.9], "shadow": [0.97, 0.93, 0.98]}, {"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"exposure": 1.0, "tint": [1.08, 1.0, 0.88], "shadow": [0.8, 0.74, 0.84]}, {"zone": "back_alley", "exposure": 0.9, "tint": [0.92, 0.94, 1.04], "shadow": [0.62, 0.64, 0.84]}, {"zone": "sift_hall", "exposure": 0.92, "tint": [1.1, 0.94, 0.76], "shadow": [0.66, 0.56, 0.62]}, {"zone": "plaza", "when": ["lm_sand_burned"], "exposure": 0.86, "tint": [0.94, 0.92, 1.0], "shadow": [0.62, 0.62, 0.82]}],
   "caves": [[128, 2, 40, 30]],
   "props": [
    {"id": "signpost", "v": "two", "at": [47, 11]},
@@ -1768,5 +1712,9 @@
    ]
   }
  ],
- "source": "original"
+ "source": "original",
+ "traps": [
+  {"id": "vault_spring", "cell": [189, 28], "dc_find": 14, "dc_disarm": 15, "save": {"ability": "dex", "dc": 14}, "half_on_save": true, "radius": 0, "art": "spike_trap.half", "art_spent": "spike_trap.bloody", "effects": [{"type": "damage", "dice": "4d6", "damage_type": "piercing"}], "yields": {"clear_spring": 3}}
+ 
+ ]
 }

@@ -33,6 +33,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = S.theme()
+	Sfx.music.fixed = "menu"
 	art = TitleArt.new()
 	add_child(art)
 	shade = TextureRect.new()

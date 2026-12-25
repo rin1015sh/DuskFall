@@ -1,0 +1,81 @@
+{
+ "schema": "dialogue_v1",
+ "id": "fenel_note",
+ "note_ko": "하루장터 금고 앞, 수금 수사 페넬이 한발 먼저 다녀간 자리(기획서 6-6 첫 번째)",
+ "speaker": {
+  "ko": "쪽지",
+  "en": "A Note"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(먼지 위에 네모난 자국이 있다. 장부 한 권만 한 자국. 그 자리에 쪽지가 놓여 있다. 글씨가 자로 그은 듯 곧다.) 「살로메 님. 예순하나의 이름은 제가 옮겨 적었습니다. 원본은 저녁의 집 소유이니 가져갑니다. 셈이 맞지 않는 것은 악입니다. — 수금 페넬」",
+    "en": "(There's a square in the dust, the size of a ledger. A note sits in the middle of it. The hand is so straight it might have been ruled.) \"Mistress Salome. I have copied out the sixty-one names. The original belongs to the House of Evening and goes with me. A sum left wrong is an evil. — Fenel, Collections.\""
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "fenel_trail_1"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "(뒷면을 본다)",
+      "en": "(Turn it over)"
+     },
+     "goto": "back"
+    },
+    {
+     "text": {
+      "ko": "(내려놓는다)",
+      "en": "(Put it down)"
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "text": {
+    "ko": "(뒷면에 작은 글씨.) 「예순하나 중에 페넬은 없음.」 (줄이 두 번 그어져 있다.)",
+    "en": "(In small writing on the back:) \"No Fenel among the sixty-one.\" (It's underlined twice.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "fenel_seeks_self"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "(내려놓는다)",
+      "en": "(Put it down)"
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "leave",
+   "text": {
+    "ko": "(먼지에 당신 손자국이 하나 더 남는다.)",
+    "en": "(Now there's a handprint of yours in the dust too.)"
+   },
+   "end": true
+  }
+ ],
+ "on_spot": {
+  "map": "lent_market",
+  "examine": "fenel_note",
+  "requires": [
+   "!fenel_trail_1",
+   "!dead_fenel|spared_fenel"
+  ]
+ }
+}

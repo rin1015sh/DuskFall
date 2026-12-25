@@ -111,6 +111,7 @@ def burst(id, ko, en, ab, dc, dmg, shape, rng=0, recharge="5-6", extra=(), **k):
 
 def item(id, name, category, rarity, price, icon, notes="", kg=0.1, material="metal", **k):
     d = {"id": id, "name": T(*name), "category": category, "rarity": rarity, "weight_kg": kg, "price_gp": price, "material": material}
+    if category == "magic": d = {"id": id, "unique": True, **d}  # 상점 무작위 진열에서 빠진다
     d.update(k)
     if notes: d["notes_ko"] = notes
     d["source"] = "original"; d["icon"] = icon
@@ -118,9 +119,9 @@ def item(id, name, category, rarity, price, icon, notes="", kg=0.1, material="me
 
 
 def quest(id, name, desc, start, steps):
-    """steps: (id, 조건, ko, en[, True = 끝]) — 조건 글: "flag a" · "zone z" · "map m" · "a & b"(모두) · "a | b"(하나라도) · "!a"(아님)"""
+    """steps: (id, 조건, ko, en[, True = 끝 | "fail" = 끝내 못 함]) — 조건 글: "flag a" · "zone z" · "map m" · "a & b"(모두) · "a | b"(하나라도) · "!a"(아님)"""
     return {"id": id, "name": T(*name), "desc": T(*desc), "start": [cond(s) for s in start],
-            "steps": [{"id": s[0], "when": cond(s[1]), "text": T(s[2], s[3]), **({"completes": True} if len(s) > 4 else {})} for s in steps], "source": "original"}
+            "steps": [{"id": s[0], "when": cond(s[1]), "text": T(s[2], s[3]), **(({"fails": True} if s[4] == "fail" else {"completes": True}) if len(s) > 4 else {})} for s in steps], "source": "original"}
 
 
 def cond(s):

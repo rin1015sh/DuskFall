@@ -10,39 +10,7 @@
  "start": "greet",
  "source": "original",
  "nodes": [
-  {
-   "id": "greet",
-   "text": {
-    "ko": "땅이 매일 한 마지기씩 사라진다. 이천 명이 그 위에 산다. 열을 주면 이천이 산다. 나는 15년 동안 그 셈을 했다. 틀렸다고 말하려거든 다른 셈을 가져와라.",
-    "en": "The land shrinks by a field a day. Two thousand live on it. Give ten, and two thousand live. I've done that sum for fifteen years. If you mean to tell me it's wrong, bring me another."
-   },
-   "options": [
-    {
-     "text": {
-      "ko": "레오닉이 다른 셈을 가져왔어요.",
-      "en": "Leonic brought you another."
-     },
-     "requires": [
-      "leonic_opened_land"
-     ],
-     "goto": "opened"
-    },
-    {
-     "text": {
-      "ko": "그 열 명에게도 물어봤어요?",
-      "en": "Did you ask the ten?"
-     },
-     "goto": "ten"
-    },
-    {
-     "text": {
-      "ko": "(물러난다)",
-      "en": "(Step away)"
-     },
-     "goto": "bye"
-    }
-   ]
-  },
+  {"id": "greet", "text": {"ko": "땅이 매일 한 마지기씩 사라진다. 이천 명이 그 위에 산다. 열을 주면 이천이 산다. 나는 15년 동안 그 셈을 했다. 틀렸다고 말하려거든 다른 셈을 가져와라.", "en": "The land shrinks by a field a day. Two thousand live on it. Give ten, and two thousand live. I've done that sum for fifteen years. If you mean to tell me it's wrong, bring me another."}, "options": [{"text": {"ko": "(장부의 마지막 장을 내민다)", "en": "(Hold out the last page of the ledger)"}, "goto": "page", "requires": ["vartan_last_page", "!odric_page_returned"]}, {"text": {"ko": "레오닉이 다른 셈을 가져왔어요.", "en": "Leonic brought you another."}, "requires": ["leonic_opened_land"], "goto": "opened"}, {"text": {"ko": "그 열 명에게도 물어봤어요?", "en": "Did you ask the ten?"}, "goto": "ten"}, {"text": {"ko": "(물러난다)", "en": "(Step away)"}, "goto": "bye"}]},
   {
    "id": "opened",
    "text": {
@@ -66,6 +34,28 @@
     "en": "When the gate opens, stand aside. I'll settle the account."
    },
    "end": true
-  }
+  },
+  {"id": "lost", "text": {"ko": "(외투에 흙이 묻어 있다. 털지 않는다) 어젯밤 종에 장원이 넘어갔다. 집사가 마지막까지 등을 들고 있었다더군. 이제 나는 땅 없는 영주다. 그런 건 말이 안 되지. 말이 안 되는 채로 서 있는 거다.", "en": "(There's earth on his coat. He hasn't brushed it off.) The manor went at the last bell. They tell me the steward held up a lamp to the end. So I am a lord with no land. There's no such thing. And yet here I stand, being one."}, "effects": [{"type": "set_flag", "flag": "odric_met_3"}], "options": [{"text": {"ko": "그 땅 사람들은 살았어요. 땅만 없는 거예요.", "en": "Your people are alive. It's only the land that's gone."}, "goto": "people", "requires": ["act1_refugees_saved"]}, {"text": {"ko": "이제 줄 게 없네요.", "en": "Then you've nothing left to give him."}, "goto": "nothing"}, {"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
+  {"id": "people", "text": {"ko": "…할다라는 여자가 빈 자루를 들고 지나가면서 나한테 고개를 숙였다. 내가 저 문으로 보내려던 여자다. (한참) 돌려 숙이는 데 오래 걸렸다.", "en": "…A woman called Halda went by with empty sacks and bowed to me. I'd meant to send her through that gate. (A long pause.) It took me some time to bow back."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
+  {"id": "nothing", "text": {"ko": "하나 있다. (사슬 끝을 쥔 손을 본다) 셈하는 버릇. 그건 땅이랑 같이 안 넘어가더군.", "en": "One thing. (He looks at the hand holding the end of the chain.) The habit of counting. That didn't go down with the land."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
+  {"id": "ledger", "text": {"ko": "장부로 나를 쥔 사람들이군. 올해는 한 명도 안 보냈다. 약속은 지켰지. 그랬더니 경계가 석 달 치를 하루에 먹었다. 너희 장부에 그 줄도 적어 두었나.", "en": "The ones who held my own ledger to my throat. I sent no one this year. I kept my word. The border ate three months of land in a day. Did you write that line in your ledger too?"}, "effects": [{"type": "set_flag", "flag": "odric_met_3"}], "options": [{"text": {"ko": "그게 당신 탓은 아니에요.", "en": "That part isn't your doing."}, "goto": "greet"}, {"text": {"ko": "(대답하지 않는다)", "en": "(Say nothing)"}, "goto": "greet"}]},
+  {"id": "thanks", "text": {"ko": "그날 밤 일은 고맙게 생각한다. 일흔으로 칠백을 샀지. …이번엔 열이다. 같이 서 주겠나. 한 번 해 봤으니 어렵지 않을 거다.", "en": "I've not forgotten that night. Seventy bought seven hundred. …It's ten this time. Will you stand with me? You've done it once. It won't be hard."}, "effects": [{"type": "set_flag", "flag": "odric_met_3"}], "options": [{"text": {"ko": "한 번 해 봐서 알아요. 어려워요.", "en": "I've done it once. That's how I know it's hard."}, "goto": "hard"}, {"text": {"ko": "(고개를 젓는다)", "en": "(Shake your head)"}, "goto": "greet"}]},
+  {"id": "hard", "text": {"ko": "(당신을 오래 본다. 눈을 먼저 피하는 쪽은 그다.) …그런가. 다들 나만 그런 줄 알았는데.", "en": "(He looks at you for a long time. He's the one who looks away.) …Is it. I had thought it was only me."}, "effects": [{"type": "set_flag", "flag": "odric_shaken"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
+  {"id": "seventy", "text": {"ko": "일흔을 데려간 사람들이군. 다른 길을 찾아 준다고 했지. 일 년 기다렸다. 찾았나.", "en": "You're the ones who walked off with my seventy. You said you'd find another way. I've waited. Did you find one?"}, "effects": [{"type": "set_flag", "flag": "odric_met_3"}], "options": [{"text": {"ko": "지금 찾으러 올라가요.", "en": "I'm on my way up to it now."}, "goto": "up"}, {"text": {"ko": "아직이요.", "en": "Not yet."}, "goto": "greet"}]},
+  {"id": "up", "text": {"ko": "(코웃음을 치려다 그만둔다) …그럼 이 열은 네가 내려올 때까지 세지 않고 있으마. 오래는 못 버틴다.", "en": "(He starts to scoff, and doesn't.) …Then I'll leave these ten uncounted until you come down. I can't hold out long."}, "effects": [{"type": "set_flag", "flag": "odric_waits"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]},
+  {"id": "page", "text": {"ko": "(받지 않는다. 자기 글씨라는 건 안다) …거기까지 갔나. 엠릭은.", "en": "(He doesn't take it. He knows his own hand.) ...You went back there. Emric—"}, "effects": [{"type": "set_flag", "flag": "odric_page_returned"}, {"type": "set_flag", "flag": "odric_met_3"}, {"type": "xp", "add": 500}], "options": [{"text": {"ko": "등을 넘겨줬어요. 이제 앉아 있어요.", "en": "He gave us the lamp. He's sitting down now."}, "goto": "page_rest", "requires": ["vs_lamp_carried"]}, {"text": {"ko": "아직 등을 들고 있어요. 다 나갈 때까지.", "en": "He's still holding the lamp. Until everyone's out."}, "goto": "page_lit", "requires": ["!vs_lamp_carried"]}]},
+  {"id": "page_rest", "text": {"ko": "…앉으라고 해도 안 앉던 사람이야. 삼십 년을. (종이를 받는다. 접지 못하고 들고 있다)", "en": "...I told that man to sit down for thirty years. He never would. (He takes the page. He can't seem to fold it.)"}, "options": [{"text": {"ko": "부인 편지도 읽었어요.", "en": "We read your wife's letter, too."}, "goto": "page_wife", "requires": ["vartan_mother_letter"]}, {"text": {"ko": "…", "en": "..."}, "goto": "page_ten"}]},
+  {"id": "page_lit", "text": {"ko": "(눈을 감는다) 내가 '다 나갔다'고 말해 주지 않고 나왔다. 말해 주는 데 숨 한 번이면 됐는데.", "en": "(He shuts his eyes.) I left without telling him everyone was out. It would have taken one breath."}, "options": [{"text": {"ko": "부인 편지도 읽었어요.", "en": "We read your wife's letter, too."}, "goto": "page_wife", "requires": ["vartan_mother_letter"]}, {"text": {"ko": "…", "en": "..."}, "goto": "page_ten"}]},
+  {"id": "page_wife", "text": {"ko": "(처음으로 목소리가 갈라진다) 첫 줄을 지우려고 했다. 칼로. 종이가 안 지워져서 그림을 그었지. …그 사람이 하나부터 세라고 했나. 그래. 그게 그 사람 셈이다.", "en": "(For the first time, his voice cracks.) I tried to scrape out that first line. The paper wouldn't give, so I took the knife to the painting. ...Count from one person, she said? Yes. That's how she did her sums."}, "effects": [{"type": "set_flag", "flag": "odric_heard_wife"}], "options": [{"text": {"ko": "…", "en": "..."}, "goto": "page_ten"}]},
+  {"id": "page_ten", "text": {"ko": "(묶인 열 사람을 돌아본다. 맨 앞 사람에게 묻는다) …이름이 뭔가. (한 명씩, 열 번 묻는다. 종이 뒷면에 적는다. 열을 다 적고 나자 펜을 쥔 채 서 있다) 이렇게 적어 놓으니… 못 보내겠군.", "en": "(He turns to the ten in chains, and asks the one at the front.) ...What's your name? (One at a time; ten times. He writes them on the back of the page. When all ten are down he just stands there with the pen.) Now it's written like this... I can't send them."}, "effects": [{"type": "set_flag", "flag": "odric_waits"}, {"type": "set_flag", "flag": "odric_wrote_names"}], "options": [{"text": {"ko": "그러라고 적는 거예요.", "en": "That's what writing it down is for."}, "goto": "greet"}]}
+ ],
+ "starts": [
+  {"requires": ["leonic_opened_land"], "node": "greet"},
+  {"requires": ["odric_met_3"], "node": "greet"},
+  {"requires": ["bell_5"], "node": "lost"},
+  {"requires": ["act1_odric_blackmailed"], "node": "ledger"},
+  {"requires": ["act1_refugees_given"], "node": "thanks"},
+  {"requires": ["act1_refugees_saved"], "node": "seventy"}
+ 
  ]
 }

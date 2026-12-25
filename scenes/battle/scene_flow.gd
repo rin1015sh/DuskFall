@@ -48,6 +48,8 @@ func _setup_world(b: Dictionary, map_id: String) -> void:
 	s.map_view = MapView.new()
 	s.add_child(s.map_view)
 	Sfx.set_ambience(str(RulesDB.get_entry("map", map_id).get("art", {}).get("ambience", "")))  # 맵 환경음(art.ambience = 소리 키)
+	Sfx.music.scene = s
+	Sfx.music.fixed = ""
 	s.add_child(s.sorted)
 	if s.highlights != null and s.highlights.get_parent() == s:
 		s.move_child(s.highlights, -1)

@@ -141,6 +141,8 @@ func setup(values: Dictionary) -> Node:
 
 
 func label() -> String:
+	if dead and has_meta("spared"):
+		return "%s (기절)" % (display_name["ko"] if display_name.get("ko", "") != "" else str(name))
 	if display_name.get("ko", "") != "":
 		return display_name["ko"]
 	if display_name.get("en", "") != "":

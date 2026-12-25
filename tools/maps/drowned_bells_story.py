@@ -36,7 +36,7 @@ book(R1,"items",[
  item("dam_keepers_boots",("둑지기 장화","Dam-Keeper's Boots"),"magic","uncommon",70,"troll_hide_boots","운동 +2, 근력 내성 +1. 촌장의 비밀을 덮어 준 값.",0.9,"leather",slot="feet",equip={"skill_bonus":{"athletics":2},"modifiers":[M("saving_throw_flat",1,ability="str")]}),
  item("bell_dust",("종 가루","Bell Dust"),"gear","uncommon",30,"mine_powder_pouch","던지기: 반경 1칸, 건강 DC 13 실패 시 천둥 2d8. 종 구덩이의 청동 가루 — 부딪치면 운다.",0.2,use={"throw":{"radius":1,"save":"con","dc":13,"fail":[{"type":"damage","dice":"2d8","damage_type":"thunder"}]}}),
 ],"종골(월드 확장 R1) 아이템 — tools/maps/drowned_bells_story.py가 굽는다. 값·수치는 같은 희귀도의 기존 마법 물품에 맞춤.")
-book(R1,"shops",[{"id":"shop_stilts","name":T("레나의 베틀 가게","Renna's Loom"),"source":"original","stock":[{"item":i,"count":n} for i,n in(("potion_of_healing",3),("white_bread",4),("supply_pack",1),("bell_dust",2),("thieves_tools",1),("holy_water",1),("oil_flask",2))],"gold":260,"magic":{"count":3,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}],"종골 말뚝마을 가게")
+book(R1,"shops",[{"id":"shop_stilts","community":"stilts","name":T("레나의 베틀 가게","Renna's Loom"),"source":"original","stock":[{"item":i,"count":n} for i,n in(("potion_of_healing",3),("white_bread",4),("supply_pack",1),("bell_dust",2),("thieves_tools",1),("holy_water",1),("oil_flask",2))],"gold":260,"magic":{"count":3,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}],"종골 말뚝마을 가게")
 # ── 대화 ──
 talk("db_arrive",("종골 말뚝마을","Bellhollow"),"indifferent",[
  N("start","물 위에 말뚝을 박고 지은 마을이다. 사람들은 문을 닫고 등불을 켰다. 해는 기운 채 그대로인데, 다들 밤인 것처럼 군다.","A village on stilts above the water. The doors are shut and the lamps are lit. The sun hangs low where it always hangs, yet everyone behaves as if it were night.",
@@ -215,7 +215,8 @@ book(R1,"quests",[
   ("letter","tag db_letter","하겐은 오다에게 우리가 올라올 때까지 수문을 붙들어 달라고 썼다. 뒷면의 답은 「미안해요」였다.","Hagen asked Oda to hold the gate until they came up. The answer on the back was \"I'm sorry.\""),
   ("confessed","flag db_oda_confessed","오다가 제 손으로 공고문을 고쳐 썼다.","Oda rewrote the notice in their own hand.",1),
   ("exposed","flag db_oda_exposed","마을에 알렸다. 오다는 보퉁이 하나를 들고 떠났다.","We told the village. Oda left with a single bundle.",1),
-  ("covered","flag db_oda_covered","덮어 두었다. 종골은 여전히 도둑을 미워한다.","We buried it. Bellhollow still hates its thief.",1)]),
+  ("covered","flag db_oda_covered","덮어 두었다. 종골은 여전히 도둑을 미워한다.","We buried it. Bellhollow still hates its thief.",1),
+  ("dead_oda","flag dead_oda_belm","오다가 죽었다. 그날 밤 수문을 닫은 손이 누구였는지 제 입으로 말할 사람은 이제 없다.","Oda is dead. No one is left who could say, in their own words, whose hand closed the gate that night.","fail")]),
  quest("sq_salvage",("건져 올린 몫","The Salvagers' Share"),("수문 감개의 손잡이를 남쪽 물가의 인양꾼들이 가져갔다.","The salvagers on the south shore took the crank of the sluice winch."),["flag db_salvage_known","tag db_notice","flag db_lasko_met","flag db_handle","tag db_handle","flag db_salvage_fight"],[
   ("dunn","tag db_notice","마을은 바엘 둔이 수문을 망가뜨렸다고 한다. 라스코 둔은 그의 아들이다.","The village blames Bael Dunn for the gate. Lasko Dunn is his child."),
   ("handle","flag db_handle | tag db_handle","수문 손잡이를 손에 넣었다.","We have the crank."),

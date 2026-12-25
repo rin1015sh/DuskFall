@@ -792,7 +792,7 @@
   {"id": "square_wraith_1", "cell": [49, 55], "monster": "amber_wraith", "faction": "gate_dead", "facing": [-1, 0], "when": ["!seventh_anchor_cut"]},
   {"id": "square_wraith_2", "cell": [33, 50], "monster": "amber_wraith", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"]},
   {"id": "square_wraith_3", "cell": [31, 47], "monster": "amber_wraith", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"]},
-  {"id": "square_wraith_4", "cell": [32, 60], "monster": "amber_wraith", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"]},
+  {"id": "square_wraith_4", "cell": [32, 60], "monster": "ghoul", "faction": "gate_dead", "facing": [1, 0], "when": ["!seventh_anchor_cut"], "name": {"ko": "성문 밑에서 굶던 이", "en": "The One Who Starved Below the Gate"}},
   {
    "id": "awake_0",
    "cell": [38, 55],
@@ -1136,6 +1136,7 @@
  ],
  "zone_rewards": [{"zone": "square", "step": "combat_close_major"}, {"zone": "tower_stair", "step": "combat_close_major"}],
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",
@@ -1294,5 +1295,9 @@
   {"id": "chain_square", "kind": "custom", "file": "gate_mesh", "fn": "span", "cell": [35.0, 36.9], "y": 4.9, "to": [-6.5, -6.2, 29.6], "sag": 1.6, "sz": 1.2, "when": ["!seventh_anchor_cut"]},
   {"id": "heap_a", "kind": "custom", "file": "gate_mesh", "fn": "heap", "cell": [32.5, 46.5], "y": 0, "n": 9, "seed": 3, "when": ["seventh_anchor_cut"]},
   {"id": "heap_b", "kind": "custom", "file": "gate_mesh", "fn": "heap", "cell": [31.0, 56.5], "y": 0, "n": 10, "seed": 8, "when": ["seventh_anchor_cut"]}
+ ],
+ "traps": [
+  {"id": "gate_counterweight", "cell": [40, 52], "dc_find": 15, "dc_disarm": 15, "save": {"ability": "dex", "dc": 15}, "half_on_save": true, "radius": 2, "art": "pressure_plate.rune", "art_spent": "pressure_plate.rune_pressed", "effects": [{"type": "damage", "dice": "4d8", "damage_type": "bludgeoning"}]}
+ 
  ]
 }

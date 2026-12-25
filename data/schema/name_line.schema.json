@@ -1,0 +1,53 @@
+{
+ "$comment": "이름의 책 한 줄(names_book.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "name_lines"
+ ],
+ "properties": {
+  "schema": {
+   "const": "name_line_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "name_lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "text",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "name": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "text": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

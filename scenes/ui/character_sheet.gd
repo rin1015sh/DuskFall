@@ -8,6 +8,7 @@ signal changed
 signal select_requested(c: Node)
 signal spellbook_requested(c: Node)
 
+const CraftWindow := preload("res://scenes/ui/craft_window.gd")
 const EquipCompare := preload("res://scenes/ui/equip_compare.gd")
 const RarityMark := preload("res://scenes/ui/rarity_mark.gd")
 const WearPreview := preload("res://scenes/ui/wear_preview.gd")
@@ -217,7 +218,7 @@ func _build_tabs() -> void:
 
 
 func _left(c: Node) -> Control:
-	return SheetLeft.build(c)  # 종족·인장·능력치·덩굴 제목 목록(sheet_left.gd)
+	return SheetLeft.build(c, world)  # 종족·인장·능력치·덩굴 제목 목록(sheet_left.gd)
 
 
 func _center(c: Node) -> Control:
@@ -341,6 +342,8 @@ func _right(c: Node) -> Control:
 	var fill := Control.new()
 	fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(fill)  # 골드는 위 탭 줄에(BG3)
+	if CraftWindow.ready_for(world):
+		head.add_child(CraftWindow.opener(self))
 	if world.get("at_camp", false):
 		var sb := Button.new()
 		sb.text = UiText.t("inventory") if show_stash else UiText.t("camp_stash")
@@ -560,6 +563,8 @@ func _tooltip(item: String) -> String:
 	lines.append_array(_effect_lines(item).map(func(l: String) -> String: return ItemEffectText.Glossary.plain(l)))
 	var gp := float(e.get("price_gp", 0))
 	lines.append(UiText.t("tip_weight") % [float(e.get("weight_kg", 0.0)), ("%d" % int(gp)) if gp == floorf(gp) else ("%.1f" % gp)])  # 0.5gp가 0으로 보이지 않게(감사 P3)
+	if e.has("flavor"):
+		lines.append(UiText.name_of(e["flavor"]))
 	return "\n".join(lines)
 
 

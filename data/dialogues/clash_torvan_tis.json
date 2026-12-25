@@ -1,0 +1,300 @@
+{
+ "schema": "dialogue_v1",
+ "id": "clash_torvan_tis",
+ "note_ko": "동료의 갈등(w9_clash.py) — torvan_tis",
+ "speaker": {
+  "ko": "토르방과 티스",
+  "en": "Torvan and Tis"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "starts": [
+  {
+   "requires": [
+    "clash_torvan_tis_2"
+   ],
+   "node": "last"
+  },
+  {
+   "requires": [
+    "clash_torvan_tis_1"
+   ],
+   "node": "again"
+  }
+ ],
+ "companion_talk": {
+  "who": "torvan",
+  "requires": [
+   "torvan_in_party",
+   "tis_in_party",
+   "!clash_torvan_tis_ok",
+   "!wait_clash_torvan_tis",
+   "regard:torvan_deceit"
+  ],
+  "priority": 40
+ },
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(토르방이 솥을 내려놓는다. 세게) 어제 그 사람한테 한 말. 거짓말이었지. (티스가 동전을 튕긴다) 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. (토르방) 나도 그 말 들으면서 문을 닫았다. 열다섯 해 전에.",
+    "en": "(Torvan sets the pot down, hard.) What we told that man yesterday. It was a lie. (Tis flips the coin.) And nobody died of it, mister. (Torvan) That's what they told me, while I was shutting a gate. Fifteen years ago."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "토르방이 맞아요. 다음엔 그냥 말할게요.",
+      "en": "Torvan's right. Next time I'll just say it."
+     },
+     "goto": "with_leaver"
+    },
+    {
+     "text": {
+      "ko": "티스가 맞아요. 거짓말이 칼보다 싸요.",
+      "en": "Tis is right. A lie's cheaper than a sword."
+     },
+     "goto": "with_other"
+    },
+    {
+     "text": {
+      "ko": "[설득] 둘 다 같은 걸 걱정하잖아요. 사람이 다칠까 봐.",
+      "en": "[Persuasion] You're both afraid of the same thing. Someone getting hurt."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 13
+     },
+     "success": "calmed",
+     "fail": "ignored"
+    },
+    {
+     "text": {
+      "ko": "(끼어들지 않는다)",
+      "en": "(Stay out of it)"
+     },
+     "goto": "ignored"
+    }
+   ]
+  },
+  {
+   "id": "with_leaver",
+   "text": {
+    "ko": "…그래. (솥을 다시 건다) 짜면 말해라. 그것도 거짓말하지 말고.",
+    "en": "...Good. (He hangs the pot back up.) If it's salty, say so. No lying about that, either."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_ok"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "with_other",
+   "text": {
+    "ko": "(토르방이 당신을 오래 본다) …알았다. (티스가 동전을 손에 쥔 채 안 튕긴다. 이긴 얼굴이 아니다)",
+    "en": "(Torvan looks at you for a long time.) ...Right. (Tis closes a hand over the coin and doesn't flip it. That isn't the face of someone who won.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_1"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_torvan_tis"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "ignored",
+   "text": {
+    "ko": "(둘 다 당신을 본다. 당신은 불을 본다. 토르방이 먼저 일어난다)",
+    "en": "(They both look at you. You look at the fire. Torvan gets up first.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_1"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_torvan_tis"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "calmed",
+   "text": {
+    "ko": "(티스가 먼저 그릇을 내민다) …아저씨 거짓말 못 하는 거, 그거 재능이에요. 부러워서 그래. (토르방) …네 거짓말도 쓸 데가 있더라. 세 번에 한 번쯤.",
+    "en": "(Tis holds out a bowl first.) ...Not being able to lie, mister, that's a gift. I'm jealous, all right? (Torvan) ...Yours have their uses. One time in three."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_ok"
+    },
+    {
+     "type": "xp",
+     "add": 100
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "again",
+   "text": {
+    "ko": "또다. (토르방은 이번엔 솥을 안 내려놓는다. 목소리도 안 높인다. 그게 더 나쁘다) 두 번은 참는다. 문지기는 두 번까지 부르거든. 누구냐, 하고. 세 번째는 안 부른다.",
+    "en": "Again. (He doesn't slam the pot this time. He doesn't raise his voice. That's worse.) I'll take it twice. A gatekeeper calls out twice. 'Who goes there.' There isn't a third."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…미안해요. 편해서 그랬어요.",
+      "en": "...I'm sorry. It was easier, that's all."
+     },
+     "goto": "calmed2"
+    },
+    {
+     "text": {
+      "ko": "앞으로도 필요하면 할 거예요.",
+      "en": "I'll do it again, if I have to."
+     },
+     "goto": "warned"
+    },
+    {
+     "text": {
+      "ko": "…",
+      "en": "..."
+     },
+     "goto": "warned"
+    }
+   ]
+  },
+  {
+   "id": "calmed2",
+   "text": {
+    "ko": "편하지. 문 닫는 것도 편했다. (어깨를 한 번 친다) 됐다. 말했으면 됐어.",
+    "en": "It is easier. So was shutting the gate. (He claps your shoulder, once.) That'll do. You said it, so that'll do."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_ok"
+    },
+    {
+     "type": "xp",
+     "add": 100
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "warned",
+   "text": {
+    "ko": "(고개를 끄덕인다. 끈을 두 번 확인한다. 짐 끈을) 두 번이다.",
+    "en": "(He nods. He checks the straps twice. The ones on his pack.) That's two."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_2"
+    },
+    {
+     "type": "set_flag",
+     "flag": "wait_clash_torvan_tis"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "last",
+   "text": {
+    "ko": "(짐이 싸여 있다. 솥은 닦아서 엎어 놓았다) 셋째는 안 부른다고 했지. (티스가 불가에서 일어선다. 웃지 않는다)",
+    "en": "(His pack is tied. The pot's been scrubbed and turned over.) I said there wasn't a third. (By the fire, Tis stands up. No smile.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "[설득] 가지 말아요. 당신이 부르는 소리가 있어야 우리가 멈춰요.",
+      "en": "[Persuasion] Don't go. We need someone who calls out. It's how we know to stop."
+     },
+     "requires": [
+      "sour:torvan"
+     ],
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 16
+     },
+     "success": "stays",
+     "fail": "goes"
+    },
+    {
+     "text": {
+      "ko": "[설득] 가지 말아요. 당신이 부르는 소리가 있어야 우리가 멈춰요.",
+      "en": "[Persuasion] Don't go. We need someone who calls out. It's how we know to stop."
+     },
+     "requires": [
+      "!sour:torvan"
+     ],
+     "check": {
+      "ability": "cha",
+      "skill": "persuasion",
+      "dc": 10
+     },
+     "success": "stays",
+     "fail": "goes"
+    },
+    {
+     "text": {
+      "ko": "…조심히 가요.",
+      "en": "...Travel safe."
+     },
+     "goto": "goes"
+    }
+   ]
+  },
+  {
+   "id": "stays",
+   "text": {
+    "ko": "(한참 서 있다) …끈이 풀렸군. (풀리지 않았다. 그는 짐을 내려놓는다. 티스가 조용히 솥을 다시 건다)",
+    "en": "(He stands there a good while.) ...Strap's come loose. (It hasn't. He puts the pack down. Tis quietly hangs the pot back up.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_ok"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "goes",
+   "text": {
+    "ko": "스튜는 소금 반만 넣어라. (문이 없는데도, 나가면서 뒤로 손을 뻗어 닫는 시늉을 한다)",
+    "en": "Half the salt, in the stew. (There's no door. Going out, he reaches behind him anyway, as if to close one.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "clash_torvan_tis_ok"
+    },
+    {
+     "type": "set_flag",
+     "flag": "torvan_walked_out"
+    },
+    {
+     "type": "leave_party",
+     "who": "torvan"
+    }
+   ],
+   "end": true
+  }
+ ]
+}

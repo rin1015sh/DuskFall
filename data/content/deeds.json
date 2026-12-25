@@ -1,0 +1,807 @@
+{
+ "schema": "deed_v1",
+ "note_ko": "큰 선택이 남기는 것. 깃발이 켜질 때 한 번 헤아린다. 새 선택에는 여기 한 줄을 더한다.",
+ "deeds": [
+  {
+   "id": "d_goblins_resettled",
+   "flag": "goblins_resettled",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "greyears": 2,
+    "mill": 1
+   },
+   "text": {
+    "ko": "회색귀에게 농장을 내주었다.",
+    "en": "Gave the Greyears a farm."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_goblins_scattered",
+   "flag": "goblins_scattered",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "greyears": 1
+   },
+   "text": {
+    "ko": "회색귀를 흩어져 떠나게 했다.",
+    "en": "Let the Greyears scatter."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_goblins_sold",
+   "flag": "goblins_sold",
+   "marks": [
+    "cruelty",
+    "greed"
+   ],
+   "standing": {
+    "greyears": -3,
+    "manor": 1
+   },
+   "text": {
+    "ko": "회색귀를 바르탄에게 팔았다.",
+    "en": "Sold the Greyears to Vartan."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_goblins_fed_watch",
+   "flag": "goblins_fed_watch",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "greyears": 1
+   },
+   "text": {
+    "ko": "굶던 파수병을 먹였다.",
+    "en": "Fed the starving sentries."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_vale_wolves_spared",
+   "flag": "vale_wolves_spared",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "농장의 늑대를 살려 보냈다.",
+    "en": "Let the farm wolves go."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_grove_spiders_spared",
+   "flag": "grove_spiders_spared",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "숲의 거미를 죽이지 않고 지났다.",
+    "en": "Passed the grove spiders without a kill."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_tower_stood_down",
+   "flag": "tower_stood_down",
+   "marks": [
+    "order",
+    "mercy"
+   ],
+   "standing": {
+    "mill": 1
+   },
+   "text": {
+    "ko": "고원 탑의 산적을 해산시켰다.",
+    "en": "Dismissed the tower's bandits."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_tower_paid_off",
+   "flag": "tower_paid_off",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "mill": 1
+   },
+   "text": {
+    "ko": "고원 탑의 산적을 값을 치러 내보냈다.",
+    "en": "Paid the tower's bandits to leave."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_tower_driven_off",
+   "flag": "tower_driven_off",
+   "marks": [
+    "cruelty"
+   ],
+   "standing": {
+    "mill": 1
+   },
+   "text": {
+    "ko": "고원 탑의 산적을 겁주어 쫓았다.",
+    "en": "Frightened the tower's bandits off."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_act1_refugees_saved",
+   "flag": "act1_refugees_saved",
+   "marks": [
+    "sacrifice",
+    "mercy"
+   ],
+   "standing": {
+    "mill": 3,
+    "manor": -2
+   },
+   "text": {
+    "ko": "길 위의 피난민을 지켰다.",
+    "en": "Protected the refugees on the road."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_act1_refugees_given",
+   "flag": "act1_refugees_given",
+   "marks": [
+    "cruelty",
+    "order"
+   ],
+   "standing": {
+    "mill": -3,
+    "manor": 2
+   },
+   "text": {
+    "ko": "피난민을 바르탄에게 넘겼다.",
+    "en": "Handed the refugees to Vartan."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_act1_odric_blackmailed",
+   "flag": "act1_odric_blackmailed",
+   "marks": [
+    "deceit",
+    "freedom"
+   ],
+   "standing": {
+    "mill": 2,
+    "manor": -1
+   },
+   "text": {
+    "ko": "오드릭의 약점을 쥐고 피난민을 빼냈다.",
+    "en": "Blackmailed Odric to free the refugees."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_house_kept_freed",
+   "flag": "house_kept_freed",
+   "marks": [
+    "freedom"
+   ],
+   "standing": {
+    "house": -2,
+    "pilgrims": 1
+   },
+   "text": {
+    "ko": "집이 붙든 이들을 깨워 내보냈다.",
+    "en": "Woke and freed those the House kept."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_house_protected",
+   "flag": "house_protected",
+   "marks": [
+    "order",
+    "mercy"
+   ],
+   "standing": {
+    "house": 2,
+    "ember": -1
+   },
+   "text": {
+    "ko": "집의 문을 지켰다.",
+    "en": "Guarded the House's doors."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_house_seized",
+   "flag": "house_seized",
+   "marks": [
+    "cruelty",
+    "greed"
+   ],
+   "standing": {
+    "house": -3
+   },
+   "text": {
+    "ko": "집을 빼앗았다.",
+    "en": "Seized the House."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_evening_lamp_broken",
+   "flag": "evening_lamp_broken",
+   "marks": [
+    "freedom"
+   ],
+   "standing": {
+    "house": -2
+   },
+   "text": {
+    "ko": "저녁 등불을 깨뜨렸다.",
+    "en": "Broke the Evening Lamp."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_db_oda_confessed",
+   "flag": "db_oda_confessed",
+   "marks": [
+    "honesty"
+   ],
+   "standing": {
+    "stilts": 2
+   },
+   "text": {
+    "ko": "오다가 스스로 말하게 했다.",
+    "en": "Let Oda tell it herself."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_db_oda_exposed",
+   "flag": "db_oda_exposed",
+   "marks": [
+    "honesty"
+   ],
+   "standing": {
+    "stilts": 1
+   },
+   "text": {
+    "ko": "오다가 한 일을 마을 앞에 밝혔다.",
+    "en": "Exposed Oda before the village."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_db_oda_covered",
+   "flag": "db_oda_covered",
+   "marks": [
+    "deceit",
+    "mercy"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "오다가 한 일을 덮어 주었다.",
+    "en": "Covered for Oda."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_db_hagen_rests",
+   "flag": "db_hagen_rests",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "stilts": 1
+   },
+   "text": {
+    "ko": "물속의 하겐을 쉬게 했다.",
+    "en": "Laid Hagen to rest."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_db_bell_sold",
+   "flag": "db_bell_sold",
+   "marks": [
+    "greed"
+   ],
+   "standing": {
+    "stilts": -2,
+    "guild": 1
+   },
+   "text": {
+    "ko": "건진 종을 팔았다.",
+    "en": "Sold the raised bell."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_dariya_paid",
+   "flag": "lm_dariya_paid",
+   "marks": [
+    "sacrifice"
+   ],
+   "standing": {
+    "guild": 1
+   },
+   "text": {
+    "ko": "다리야의 하루를 대신 치렀다.",
+    "en": "Paid Dariya's day."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_dariya_stolen",
+   "flag": "lm_dariya_stolen",
+   "marks": [
+    "deceit",
+    "freedom"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "다리야의 하루를 훔쳐 돌려주었다.",
+    "en": "Stole Dariya's day back."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_dariya_won",
+   "flag": "lm_dariya_won",
+   "marks": [
+    "freedom"
+   ],
+   "standing": {
+    "guild": 1
+   },
+   "text": {
+    "ko": "다리야의 하루를 되찾아 왔다.",
+    "en": "Won Dariya's day back."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_dariya_lost",
+   "flag": "lm_dariya_lost",
+   "marks": [
+    "cruelty"
+   ],
+   "standing": {
+    "guild": -1
+   },
+   "text": {
+    "ko": "다리야의 하루를 잃게 두었다.",
+    "en": "Let Dariya lose her day."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_market_freed",
+   "flag": "lm_market_freed",
+   "marks": [
+    "freedom"
+   ],
+   "standing": {
+    "guild": 2
+   },
+   "text": {
+    "ko": "하루장터의 장부를 비웠다.",
+    "en": "Emptied the Lent Market's ledgers."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_heist_sold",
+   "flag": "lm_heist_sold",
+   "marks": [
+    "greed"
+   ],
+   "standing": {
+    "guild": -1
+   },
+   "text": {
+    "ko": "훔쳐 낸 하루들을 팔았다.",
+    "en": "Sold the stolen days."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_heist_returned",
+   "flag": "lm_heist_returned",
+   "marks": [
+    "mercy",
+    "honesty"
+   ],
+   "standing": {
+    "guild": 2
+   },
+   "text": {
+    "ko": "훔쳐 낸 하루들을 주인에게 돌려주었다.",
+    "en": "Returned the stolen days."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lm_heist_kept",
+   "flag": "lm_heist_kept",
+   "marks": [
+    "greed"
+   ],
+   "standing": {
+    "guild": -1
+   },
+   "text": {
+    "ko": "훔쳐 낸 하루들을 가졌다.",
+    "en": "Kept the stolen days."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_nh_harun_kept",
+   "flag": "nh_harun_kept",
+   "marks": [
+    "order"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "정오의 원장을 자리에 두었다.",
+    "en": "Left the Abbot of Noon in his seat."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_nh_yol_burned",
+   "flag": "nh_yol_burned",
+   "marks": [
+    "cruelty"
+   ],
+   "standing": {
+    "eaves": -2
+   },
+   "text": {
+    "ko": "욜이 타도록 두었다.",
+    "en": "Let Yol burn."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_nh_yol_free",
+   "flag": "nh_yol_free",
+   "marks": [
+    "freedom",
+    "mercy"
+   ],
+   "standing": {
+    "eaves": 2
+   },
+   "text": {
+    "ko": "욜을 데리고 나왔다.",
+    "en": "Brought Yol out."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_nh_hesta_truth",
+   "flag": "nh_hesta_truth",
+   "marks": [
+    "honesty"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "헤스타에게 사실을 말했다.",
+    "en": "Told Hesta the truth."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_nh_hesta_lie",
+   "flag": "nh_hesta_lie",
+   "marks": [
+    "deceit",
+    "mercy"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "헤스타에게 듣고 싶은 말을 해 주었다.",
+    "en": "Told Hesta what she needed to hear."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_sw_ain_ashore",
+   "flag": "sw_ain_ashore",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "starwreck": 2
+   },
+   "text": {
+    "ko": "아인을 뭍으로 데려왔다.",
+    "en": "Brought Ain ashore."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_sw_shard_sold",
+   "flag": "sw_shard_sold",
+   "marks": [
+    "greed"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "별 조각을 팔았다.",
+    "en": "Sold the star shard."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lg_sold",
+   "flag": "lg_sold",
+   "marks": [
+    "cruelty",
+    "greed"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "갇힌 이들을 간수장에게 팔았다.",
+    "en": "Sold the prisoners to the head turnkey."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_lg_home",
+   "flag": "lg_home",
+   "marks": [
+    "freedom",
+    "sacrifice"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "불 없는 감옥에서 갇힌 이들을 데리고 나왔다.",
+    "en": "Led the prisoners out of the Lightless Gaol."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_gw_mother_spared",
+   "flag": "gw_mother_spared",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "greyears": 1
+   },
+   "text": {
+    "ko": "회색귀의 어미를 살렸다.",
+    "en": "Spared the Greyear mother."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_gw_mother_burned",
+   "flag": "gw_mother_burned",
+   "marks": [
+    "cruelty"
+   ],
+   "standing": {
+    "greyears": -2
+   },
+   "text": {
+    "ko": "회색귀의 어미를 태웠다.",
+    "en": "Burned the Greyear mother."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_gw_kids_moved",
+   "flag": "gw_kids_moved",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "greyears": 2
+   },
+   "text": {
+    "ko": "회색귀 아이들을 옮겨 주었다.",
+    "en": "Moved the Greyear children to safety."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_ashcloak_slain",
+   "flag": "ashcloak_slain",
+   "marks": [
+    "cruelty"
+   ],
+   "standing": {
+    "ember": -3
+   },
+   "text": {
+    "ko": "잿빛 망토를 쓰러뜨렸다.",
+    "en": "Cut down the Ashcloaks."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_ashcloak_truce",
+   "flag": "ashcloak_truce",
+   "marks": [
+    "mercy",
+    "honesty"
+   ],
+   "standing": {
+    "ember": 2
+   },
+   "text": {
+    "ko": "잿빛 망토와 칼을 거두었다.",
+    "en": "Made a truce with the Ashcloaks."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_ashcloak_allied",
+   "flag": "ashcloak_allied",
+   "marks": [
+    "order"
+   ],
+   "standing": {
+    "ember": 2
+   },
+   "text": {
+    "ko": "잿빛 망토와 손을 잡았다.",
+    "en": "Allied with the Ashcloaks."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_sayra_exiled",
+   "flag": "sayra_exiled",
+   "marks": [
+    "freedom"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "사이라가 망토를 벗게 했다.",
+    "en": "Let Sayra shed the cloak."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_seventh_anchor_kept",
+   "flag": "seventh_anchor_kept",
+   "marks": [
+    "mercy"
+   ],
+   "standing": {
+    "calledan": 1
+   },
+   "text": {
+    "ko": "일곱째 닻을 끊지 않았다.",
+    "en": "Left the seventh anchor uncut."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_seventh_anchor_cut",
+   "flag": "seventh_anchor_cut",
+   "marks": [
+    "sacrifice"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "일곱째 닻을 끊었다.",
+    "en": "Cut the seventh anchor."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_torvan_daughter_woken",
+   "flag": "torvan_daughter_woken",
+   "marks": [
+    "mercy",
+    "sacrifice"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "토르방의 딸을 깨웠다.",
+    "en": "Woke Torvan's daughter."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_tis_mother_exposed",
+   "flag": "tis_mother_exposed",
+   "marks": [
+    "honesty"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "티스의 어머니 일을 밝혔다.",
+    "en": "Brought the matter of Tis's mother into the open."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_leonic_stood_by_father",
+   "flag": "leonic_stood_by_father",
+   "marks": [
+    "order"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "레오닉의 아버지 편에 섰다.",
+    "en": "Stood by Leonic's father."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_leonic_defied_father",
+   "flag": "leonic_defied_father",
+   "marks": [
+    "freedom"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "레오닉이 아버지에게 맞서게 했다.",
+    "en": "Stood by Leonic against her father."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_bruna_goddess_released",
+   "flag": "bruna_goddess_released",
+   "marks": [
+    "freedom",
+    "mercy"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "브루나의 여신을 놓아주었다.",
+    "en": "Released Bruna's goddess."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_olune_released",
+   "flag": "olune_released",
+   "marks": [
+    "freedom"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "올루네를 놓아주었다.",
+    "en": "Released Olune."
+   },
+   "source": "original"
+  },
+  {
+   "id": "d_olune_given_to_king",
+   "flag": "olune_given_to_king",
+   "marks": [
+    "order",
+    "cruelty"
+   ],
+   "standing": {},
+   "text": {
+    "ko": "올루네를 왕에게 넘겼다.",
+    "en": "Gave Olune to the king."
+   },
+   "source": "original"
+  },
+  {"id": "d_vs_lamp_carried", "flag": "vs_lamp_carried", "marks": ["mercy"], "standing": {"manor": 1}, "text": {"ko": "바르탄의 집사에게서 등을 넘겨받았다.", "en": "Took the lamp from Vartan's steward."}, "source": "original"},
+  {"id": "d_vs_lied_to_steward", "flag": "vs_lied_to_steward", "marks": ["deceit"], "standing": {}, "text": {"ko": "집사에게 다 나갔다고 거짓말했다.", "en": "Told the steward everyone got out. They didn't."}, "source": "original"},
+  {"id": "d_odric_freed_ten", "flag": "odric_freed_ten", "marks": ["freedom"], "standing": {"calledan": 1, "manor": 1}, "text": {"ko": "오드릭이 사슬에 묶인 열 사람의 이름을 불러 풀어 주게 했다.", "en": "Got Odric to name the ten in chains, and free them."}, "source": "original"}
+ ]
+}

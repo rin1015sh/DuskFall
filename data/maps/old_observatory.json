@@ -863,6 +863,7 @@
  ],
  "zone_rewards": [{"zone": "stacks", "step": "combat_close_major"}, {"zone": "calc_room", "step": "combat_close_major"}],
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",

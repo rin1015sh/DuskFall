@@ -269,6 +269,8 @@ static func disarm(world: Dictionary, c: Node, t: Dictionary, opts: Dictionary =
 	var r := visible_check(world, c, "dex", "sleight_of_hand", int(t["dc_disarm"]), opts)
 	if r["success"]:
 		t["state"] = "disarmed"
+		for item: String in t.get("yields", {}):  # 부품이 쓸 만한 함정(연금술 재료)
+			gain(world, item, int(t["yields"][item]), c)
 	else:
 		take(world, DISARM_KIT, 1, c)
 		t["retry_blocked"] = true
@@ -324,8 +326,10 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 				witness = o
 				break
 	var picked: Array = [only] if only != "" else obj["loot"].keys()
+	var stolen := {}
 	for item: String in picked:
 		if obj["loot"].has(item):
+			stolen[item] = int(obj["loot"][item])
 			gain(world, item, int(obj["loot"][item]), c)  # 가져간 캐릭터에게
 			obj["loot"].erase(item)
 	update_load(c)
@@ -334,15 +338,29 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 	load("res://scripts/rules/plates.gd").update(world)  # 압력판 위 물건을 주우면 올라온다
 	if witness != null:
 		Dice.log_text("%s가 절도를 목격했다" % witness.label())
-		if str(obj.get("owner_dialogue", "")) == "":
-			Resolver.provoke(c, witness)  # 대화가 없는 소유물(B11): 목격한 무리가 적대로 돌아선다(BG3 — 들킨 절도)
-		else:
+		var worth := 0
+		for item: String in stolen:
+			worth += int(stolen[item]) if item == "gold" else roundi(float(load("res://scripts/rules/shop.gd").entry(item).get("price_gp", 1)) * int(stolen[item]))
+		if str(obj.get("owner_dialogue", "")) != "" and not load("res://scripts/rules/item_traits.gd").disguised(c):
 			world["pending_dialogue"] = {"id": obj["owner_dialogue"], "npc": witness, "reason": "theft"}
+		else:
+			var got: String = load("res://scripts/rules/law.gd").caught(world, c, witness, "theft", worth, stolen)  # 추궁·적대·누군지 모름(law.gd)
+			if got != "hostile":
+				_mark_stolen(world, owner, stolen)
+			if got == "unknown":
+				return {"ok": true, "stolen": true, "witness": witness, "unknown": true}
 		return {"ok": true, "stolen": true, "witness": witness}
 	if owner != "":
+		_mark_stolen(world, owner, stolen)
 		load("res://scripts/rules/item_traits.gd").fire("steal", c)
 		Goals.complete(world, "steal_unseen")
 	return {"ok": true, "stolen": owner != ""}
+
+
+static func _mark_stolen(world: Dictionary, faction: String, items: Dictionary) -> void:
+	var com := str(load("res://scripts/rules/deeds.gd").community_of(faction).get("id", ""))
+	for item: String in items:
+		load("res://scripts/rules/law.gd").mark_stolen(world, com, item, int(items[item]))
 
 
 # ---------- 시체 ----------
@@ -373,6 +391,8 @@ static func corpse_contents(corpse: Node) -> Dictionary:
 static func take_from_corpse(world: Dictionary, c: Node, corpse: Node, only: String = "") -> Dictionary:
 	if corpse == null or not corpse.dead:
 		return {"ok": false, "reason": "시체가 아니다"}
+	if corpse.has_meta("spared"):
+		return {"ok": false, "reason": "아직 숨을 쉰다"}
 	var picked: Array = [only] if only != "" else corpse_contents(corpse).keys()
 	for item: String in picked:
 		if corpse.inventory.has(item):

@@ -467,7 +467,7 @@
      ],
      "spawns": [
       {
-       "id": "inn_halda",
+       "id": "inn_halda", "story_id": "halda",
        "cell": [4, 8],
        "monster": "commoner",
        "team": "neutral",
@@ -1431,7 +1431,7 @@
   {"id": "sewer_back_entry", "cell": [228, 134]},
   {"id": "fest_wraith_0", "cell": [25, 65], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_1", "cell": [28, 70], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
-  {"id": "fest_wraith_2", "cell": [24, 76], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
+  {"id": "fest_wraith_2", "cell": [24, 76], "monster": "bell_crier", "faction": "ca_festival", "facing": [1, 0], "name": {"ko": "축제 종지기", "en": "Festival Ringer"}},
   {"id": "fest_wraith_3", "cell": [28, 83], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_4", "cell": [25, 89], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_5", "cell": [28, 95], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
@@ -1441,7 +1441,7 @@
   {"id": "square_knight_2", "cell": [64, 73], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_square", "facing": [1, 0], "when": ["!act3_with_ashcloak", "!square_blocked"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
   {"id": "serei_square", "cell": [88, 68], "monster": "serei_dahm", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "when": ["house_protected|house_seized", "!dead_serei", "!act3_with_house", "!square_blocked"], "story_id": "serei"},
   {"id": "square_brother_0", "cell": [89, 66], "monster": "priest", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "when": ["!act3_with_house", "!square_blocked"], "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}},
-  {"id": "square_brother_1", "cell": [89, 70], "monster": "priest", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "when": ["!act3_with_house", "!square_blocked"], "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}},
+  {"id": "square_brother_1", "cell": [89, 70], "monster": "priest", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "when": ["!act3_with_house", "!square_blocked", "!orel_letters_swapped"], "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}},
   {"id": "osrel_square", "cell": [76, 75], "monster": "osrel", "team": "neutral", "faction": "mage_square", "facing": [0, -1], "when": ["!dead_osrel", "!square_blocked"], "story_id": "osrel"},
   {"id": "square_mage_0", "cell": [72, 77], "monster": "dusk_mage", "team": "neutral", "faction": "mage_square", "facing": [1, -1], "when": ["!square_blocked"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}},
   {"id": "square_mage_1", "cell": [80, 76], "monster": "dusk_mage", "team": "neutral", "faction": "mage_square", "facing": [-1, -1], "when": ["!square_blocked"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}},
@@ -1468,7 +1468,7 @@
   {"id": "gate_shade_1", "cell": [127, 74], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
   {"id": "gate_shade_2", "cell": [138, 74], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
   {"id": "gate_shade_3", "cell": [141, 69], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
-  {"id": "odric", "cell": [139, 63], "monster": "odric_vartan", "team": "neutral", "faction": "vartan_gate", "facing": [-1, 0], "when": ["!dead_odric"], "dialogue": "calledan_odric"},
+  {"id": "odric", "cell": [139, 63], "monster": "odric_vartan", "team": "neutral", "faction": "vartan_gate", "facing": [-1, 0], "when": ["!dead_odric"], "dialogue": "calledan_odric", "story_id": "odric"},
   {"id": "gate_brother_0", "cell": [138, 60], "monster": "priest", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house_gate", "facing": [-1, 1], "when": ["!act3_with_house"]},
   {"id": "gate_brother_1", "cell": [140, 60], "monster": "priest", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house_gate", "facing": [-1, 1], "when": ["!act3_with_house"]},
   {"id": "gate_knight_0", "cell": [122, 64], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_ally", "facing": [1, 0], "when": ["act3_with_ashcloak"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}, "dialogue": "calledan_ally_knight"},
@@ -1484,13 +1484,18 @@
   {"id": "lm_debtor_gate", "cell": [118, 74], "monster": "debtor_blade", "team": "neutral", "faction": "lm_debtors", "facing": [1, 0], "dialogue": "lm_dariya_calledan", "name": {"ko": "장터에서 온 빚꾼", "en": "Debtor from the Market"}, "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "act3_with_ashcloak|act3_with_house|act3_alone|square_passed"]},
   {"id": "lightless_gaol_entry", "cell": [14, 55]},
   {"id": "lightless_drain_entry", "cell": [20, 55]},
-  {"id": "lg_face_havel", "cell": [67, 79], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_havel", "name": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"}, "look": {"skin": "#b88860", "hair": "#4a4440", "tunic": "#5a5450", "outfit_parts": ["glove_left"], "accent": "#8a4a2a"}, "when": ["lg_home", "lg_free_havel", "!dead_lg_havel"]},
-  {"id": "lg_face_siena", "cell": [72, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_siena", "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"}, "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"}, "when": ["lg_home", "lg_free_siena"]},
-  {"id": "lg_face_miro", "cell": [62, 78], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_miro", "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"}, "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"}, "when": ["lg_home", "lg_free_miro"]},
-  {"id": "lg_face_dorna", "cell": [87, 80], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_dorna", "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"}, "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"}, "when": ["lg_home", "lg_free_dorna"]},
-  {"id": "lg_face_vera", "cell": [84, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_vera", "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"}, "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"}, "when": ["lg_home", "lg_free_vera", "!lg_fled"]},
-  {"id": "lg_face_pavel", "cell": [90, 78], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_pavel", "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"}, "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"}, "when": ["lg_home", "lg_free_pavel", "lg_pavel_turned"]},
-  {"id": "lg_face_roen", "cell": [76, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_roen", "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"}, "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"}, "when": ["lg_home", "lg_judge_free"]}
+  {"id": "lg_face_havel", "story_id": "lg_havel", "cell": [67, 79], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_havel", "name": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"}, "look": {"skin": "#b88860", "hair": "#4a4440", "tunic": "#5a5450", "outfit_parts": ["glove_left"], "accent": "#8a4a2a"}, "when": ["lg_home", "lg_free_havel", "!dead_lg_havel"]},
+  {"id": "lg_face_siena", "story_id": "lg_siena", "cell": [72, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_siena", "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"}, "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"}, "when": ["lg_home", "lg_free_siena"]},
+  {"id": "lg_face_miro", "story_id": "lg_miro", "cell": [62, 78], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_miro", "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"}, "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"}, "when": ["lg_home", "lg_free_miro"]},
+  {"id": "lg_face_dorna", "story_id": "lg_dorna", "cell": [87, 80], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_dorna", "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"}, "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"}, "when": ["lg_home", "lg_free_dorna"]},
+  {"id": "lg_face_vera", "story_id": "lg_vera", "cell": [84, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_vera", "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"}, "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"}, "when": ["lg_home", "lg_free_vera", "!lg_fled"]},
+  {"id": "lg_face_pavel", "story_id": "lg_pavel", "cell": [90, 78], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_pavel", "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"}, "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"}, "when": ["lg_home", "lg_free_pavel", "lg_pavel_turned"]},
+  {"id": "lg_face_roen", "story_id": "lg_roen", "cell": [76, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_roen", "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"}, "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"}, "when": ["lg_home", "lg_judge_free"]},
+  {"id": "fence_ruka", "cell": [51, 72], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, 1], "dialogue": "calledan_fence", "name": {"ko": "루카", "en": "Ruka"}, "death_flags": ["dead_ruka"], "look": {"skin": "#a87850", "hair": "#1e1a1c", "tunic": "#3a3440", "hair_style": "hair_short", "outfit_parts": ["shawl"], "accent": "#8a6a3a"}, "story_id": "fence_ruka"},
+  {"id": "halda", "story_id": "halda", "cell": [58, 78], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [1, 0], "name": {"ko": "할다", "en": "Halda"}, "dialogue": "calledan_halda", "when": ["bell_5", "act1_refugees_saved", "!dead_halda"]},
+  {"id": "fenel_last", "story_id": "fenel", "cell": [66, 75], "monster": "priest", "team": "neutral", "faction": "house_debt", "facing": [1, 0], "name": {"ko": "수금 수사 페넬", "en": "Fenel the Collector"}, "dialogue": "fenel_last", "when": ["fenel_trail_1|fenel_vault_done|debt_shifted_to_odric|debt_forged|orso_given_to_house|spared_fenel", "!fenel_closed", "!dead_fenel|spared_fenel"]},
+  {"id": "renna_asks", "story_id": "renna", "cell": [66, 80], "monster": "commoner", "team": "neutral", "faction": "folk", "facing": [1, 0], "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"}, "dialogue": "calledan_renna", "when": ["db_oda_covered", "!renna_answered", "!dead_renna"]},
+  {"id": "house_asks", "cell": [92, 74], "monster": "priest_acolyte", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "name": {"ko": "젊은 수사", "en": "A Young Brother"}, "dialogue": "calledan_house_asks", "when": ["house_seized", "!house_orders_given", "!square_blocked"]}
  ],
  "figures": [
   {"id": "feast_0", "cell": [33, 64], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
@@ -1890,6 +1895,7 @@
   {"zone": "gate_square", "step": "combat_close_major"}
  ],
  "art": {
+  "music": {"explore": "calledan"},
   "look": "ink",
   "terrain": "ruin",
   "ruin_walls": "rock",
@@ -2191,21 +2197,7 @@
   ],
   "water": {"col": "#5f8f9a", "deep": "#1c3440", "k": 0.82, "lift": 0.72},
   "air": {"motes": [["petal", 3], ["amber", 3]], "density": 1.1, "haze": 0.1, "mist_col": [0.95, 0.68, 0.34], "mist": [0.8, 1.0, 0.12, 0.0]},
-  "moods": [
-   {"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"},
-   {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]},
-   {"rect": [92, 8, 62, 35], "exposure": 0.95, "tint": [1.0, 0.94, 1.12], "shadow": [0.86, 0.8, 1.12]},
-   {"rect": [56, 106, 98, 25], "exposure": 0.94, "tint": [0.92, 1.0, 1.06], "shadow": [0.8, 0.94, 1.1]},
-   {"rect": [113, 57, 41, 37], "exposure": 0.8, "tint": [0.82, 0.92, 1.14], "shadow": [0.66, 0.78, 1.16]},
-   {"rect": [113, 57, 17, 17], "when": ["ca_lit_a"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [113, 66, 17, 17], "when": ["ca_lit_b"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [113, 77, 17, 17], "when": ["ca_lit_c"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [120, 80, 17, 17], "when": ["ca_lit_d"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [131, 80, 17, 17], "when": ["ca_lit_e"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [140, 74, 17, 17], "when": ["ca_lit_f"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [140, 58, 17, 17], "when": ["ca_lit_g"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
-   {"rect": [113, 57, 41, 37], "when": ["gate_open"], "exposure": 1.06, "tint": [1.14, 1.02, 0.84], "shadow": [0.98, 0.9, 0.92]}
-  ],
+  "moods": [{"when": ["bell_6"], "exposure": 0.93, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"}, {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]}, {"rect": [92, 8, 62, 35], "exposure": 0.95, "tint": [1.0, 0.94, 1.12], "shadow": [0.86, 0.8, 1.12]}, {"rect": [56, 106, 98, 25], "exposure": 0.94, "tint": [0.92, 1.0, 1.06], "shadow": [0.8, 0.94, 1.1]}, {"rect": [113, 57, 41, 37], "exposure": 0.8, "tint": [0.82, 0.92, 1.14], "shadow": [0.66, 0.78, 1.16]}, {"rect": [113, 57, 17, 17], "when": ["ca_lit_a"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 66, 17, 17], "when": ["ca_lit_b"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 77, 17, 17], "when": ["ca_lit_c"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [120, 80, 17, 17], "when": ["ca_lit_d"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [131, 80, 17, 17], "when": ["ca_lit_e"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [140, 74, 17, 17], "when": ["ca_lit_f"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [140, 58, 17, 17], "when": ["ca_lit_g"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 57, 41, 37], "when": ["gate_open"], "exposure": 1.06, "tint": [1.14, 1.02, 0.84], "shadow": [0.98, 0.9, 0.92]}],
   "clean_walls": [[4, 129, 155, 134], [4, 33, 59, 36], [57, 6, 155, 9], [4, 33, 7, 133], [153, 6, 156, 133], [60, 44, 90, 50], [112, 42, 154, 60]],
   "stories": [
    {"scene": "stopped_dusk", "at": [47, 56]},
@@ -2445,5 +2437,10 @@
   {"kind": "lantern", "cell": [76, 64], "y": 6.0, "n": 5, "w": 12, "h": 2.0, "sz": 0.75, "still": true},
   {"kind": "lantern", "cell": [56, 64], "y": 3.0, "n": 3, "w": 6, "h": 2.0, "sz": 0.75, "still": true},
   {"kind": "lantern", "cell": [97, 84], "y": 2.6, "n": 4, "w": 5, "h": 2.0, "sz": 0.75, "still": true}
+ ],
+ "traps": [
+  {"id": "festival_powder", "cell": [26, 80], "dc_find": 15, "dc_disarm": 15, "save": {"ability": "dex", "dc": 15}, "half_on_save": true, "radius": 2, "art": "flame_nozzle.idle", "art_spent": "flame_nozzle.scorched", "effects": [{"type": "damage", "dice": "5d6", "damage_type": "fire"}]},
+  {"id": "quarter_ward", "cell": [111, 30], "dc_find": 16, "dc_disarm": 16, "save": {"ability": "wis", "dc": 15}, "half_on_save": true, "radius": 2, "art": "rune_trap.armed", "art_spent": "rune_trap.spent", "effects": [{"type": "damage", "dice": "5d6", "damage_type": "force"}]}
+ 
  ]
 }

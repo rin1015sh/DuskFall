@@ -140,9 +140,9 @@ ODA=look("#c8a080","#c8c0b0","#4a5a5e","hair_bun",["shawl"],"#7a8a86"); RENNA=lo
 LASKO=look("#a87850","#2e241c","#5a4a34","hair_swept",["glove_left"],"#8a4a2a")
 r.npc("oda",[31,19],"db_oda",("촌장 오다 벨름","Oda Belm, the Elder"),ODA,story="oda_belm",when=["!db_oda_left"],faction="stilts")
 r.npc("renna",[48,18],"db_renna",("베 짜는 레나","Renna the Weaver"),RENNA,faction="stilts",when=["!db_bell_sold"])
-r.npc("pim",[24,25],"db_pim",("뱃사공 핌","Pim the Ferrier"),PIM,faction="stilts",when=["!db_hagen_done"])
-r.npc("pim_pit",pit(5,14),"db_pim_bell",("뱃사공 핌","Pim the Ferrier"),PIM,faction="stilts",f=(1,0),when=["db_hagen_done","!db_bell_right","!db_bell_broken","!db_bell_sold"])
-r.npc("pim_after",[27,23],"db_pim_after",("뱃사공 핌","Pim the Ferrier"),PIM,faction="stilts",when=["db_bell_right|db_bell_broken"])
+r.npc("pim",[24,25],"db_pim",("뱃사공 핌","Pim the Ferrier"),PIM,story="pim",faction="stilts",when=["!db_hagen_done"])
+r.npc("pim_pit",pit(5,14),"db_pim_bell",("뱃사공 핌","Pim the Ferrier"),PIM,story="pim",faction="stilts",f=(1,0),when=["db_hagen_done","!db_bell_right","!db_bell_broken","!db_bell_sold"])
+r.npc("pim_after",[27,23],"db_pim_after",("뱃사공 핌","Pim the Ferrier"),PIM,story="pim",faction="stilts",when=["db_bell_right|db_bell_broken"])
 for i,(c,l,n) in enumerate((([38,23],look("#c09070","#4a3020","#5a6a5a"),("그물 깁는 사람","Net-Mender")),([53,22],look("#d8b090","#8a8074","#6a5a48"),("늙은 어부","Old Fisher")))): r.npc("folk_%d"%i,c,"db_folk",n,l,faction="stilts",when=["!db_bell_sold"])
 r.npc("lasko",[44,71],"db_lasko",("인양꾼 라스코 둔","Lasko Dunn, Salvager"),LASKO,"lasko_dunn",story="lasko_dunn",faction="salvagers",death_flags=["db_handle","db_lasko_dead"])
 for i,(c,m) in enumerate((([38,71],"salvage_diver"),([49,69],"salvage_diver"),([34,70],"salvage_diver"),([51,71],"salvage_diver"))):

@@ -12,11 +12,16 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Goals := preload("res://scripts/rules/goals.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
+const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
+const Bells := preload("res://scripts/rules/bells.gd")
+const Law := preload("res://scripts/rules/law.gd")
+const Deeds := preload("res://scripts/rules/deeds.gd")
 
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
 ## 캠프 대기 동료와의 대화 첫 노드에 엔진이 덧붙이는 '파티 교대' 선택지 번호(companion_talk.gd)
 const SWAP_INDEX := 1000
 const BASE_DC := 15
+const SPEAKER_REACH := 12
 
 var world: Dictionary
 var data: Dictionary
@@ -43,6 +48,7 @@ static func start(w: Dictionary, id: String, who: Node, with_npc: Node = null) -
 	s.data = d
 	s.speaker = who
 	s.npc = with_npc
+	w["talking_to"] = str(with_npc.name) if with_npc != null else ""  # 그 사람이 기억하는 일(knows:)
 	s.first_node = start_node(w, d)
 	s._enter(s.first_node)
 	return s
@@ -65,7 +71,11 @@ func node() -> Dictionary:
 
 
 func text() -> Dictionary:
-	return node().get("text", {"ko": "", "en": ""})
+	var n := node()
+	for s: Dictionary in n.get("says", []):  # 조건이 맞는 첫 말(같은 노드, 다른 첫마디)
+		if requires_met(world, s["requires"]):
+			return Law.fill(world, s["text"])
+	return Law.fill(world, n.get("text", {"ko": "", "en": ""}))
 
 
 ## 지금 고를 수 있는 선택지: [{"index", "text", "kind": "goto|check|save", "dc", "chance"}]
@@ -76,7 +86,7 @@ func options() -> Array:
 	var fresh: Array = open.filter(func(i: int) -> bool: return not _failed(i))
 	for i: int in (fresh if not fresh.is_empty() else open):  # 남는 말이 없으면 막지 않는다
 		var o: Dictionary = opts[i]
-		var row := {"index": i, "text": o["text"], "kind": "goto"}
+		var row := {"index": i, "text": Law.fill(world, o["text"]), "kind": "goto"}
 		if o.has("check"):
 			var ck: Dictionary = o["check"]
 			row["kind"] = "check"
@@ -87,7 +97,13 @@ func options() -> Array:
 			row["kind"] = "save"
 			row["dc"] = int(o["save"]["dc"])
 			row["ability"] = o["save"]["ability"]
+		var tag := TalkTokens.label(world, speaker, o.get("requires", []))
+		if not tag.is_empty():
+			row["tag"] = tag
+		row["weighs"] = Bells.weighs(world, data["nodes"], o)  # 고르면 종이 운다 — 화면이 미리 알린다
 		out.append(row)
+	# 내가 누구라서 할 수 있는 말을 앞에(번호는 데이터 순서 그대로 — 저장된 실패 기록이 밀리지 않게)
+	out = out.filter(func(r: Dictionary) -> bool: return r.has("tag")) + out.filter(func(r: Dictionary) -> bool: return not r.has("tag"))
 	if _can_swap():
 		out.append({"index": SWAP_INDEX, "kind": "swap", "text": {
 			"ko": "(파티 교대) 같이 가자. %s은(는) 캠프에서 쉰다." % speaker.label(),
@@ -97,6 +113,23 @@ func options() -> Array:
 
 func _open(o: Dictionary) -> bool:
 	return _has_all(o.get("requires", [])) and Interact.count(world, "gold", speaker) >= int(o.get("cost_gold", 0))
+
+
+## 말하는 사람 바꾸기(대화 창의 초상을 누름): 곁에 있는 산 파티원. 캠프 동료와의 대화(교대가 걸린 자리)에서는 안 된다.
+func speakers() -> Array:
+	if npc != null and npc in world.get("roster", []) + world.get("party", []):
+		return [speaker]
+	var g: Node = world["grid"]
+	return world.get("party", []).filter(func(c: Node) -> bool:
+		return c == speaker or (is_instance_valid(c) and not c.dead and c.hp > 0 and g.has_creature(c) \
+			and g.distance_between(c, speaker) <= SPEAKER_REACH))
+
+
+func switch_speaker(c: Node) -> bool:
+	if finished or not c in speakers():
+		return false
+	speaker = c
+	return true
 
 
 ## 실패한 판정은 그 상대에게 다시 할 수 없다(2026-12-24 사용자 결정 — BG3처럼 한 번뿐. 룰북 5단계)
@@ -126,6 +159,8 @@ func option_check(index: int) -> Dictionary:
 
 
 func dc_of(ck: Dictionary) -> int:
+	if ck.get("dc_law", false):
+		return Law.dc(world)  # 추궁을 말로 넘기기
 	if ck.has("dc"):
 		return int(ck["dc"])
 	return BASE_DC + int(ATTITUDE_DC.get(data.get("attitude", "indifferent"), 0))
@@ -288,6 +323,21 @@ func _apply(effects: Array) -> void:
 				PartyLeave.leave(world, who, bool(e.get("stay", false)))
 			"travel":
 				world["pending_travel"] = {"to": str(e["to"]), "spawn": str(e.get("spawn", "return"))}  # 막 넘기(2026-12-18) — 맵 이동 칸과 같은 길
+			"law":
+				Law.act(world, str(e["do"]), npc)
+			"brand":
+				world["deal_by"] = str(npc.name) if npc != null and not npc.is_hostile_to(speaker) and RulesDB.has_entry("regard", str(npc.name)) else str(e.get("by", ""))
+				load("res://scripts/rules/brand.gd").deal(world, str(e["op"]))
+			"names_rite":
+				load("res://scripts/rules/names_book.gd").rite(world)
+			"trust":
+				load("res://scripts/rules/shop.gd").add_trust(world, str(e["shop"]), speaker, int(e["add"]))
+			"pocket":
+				load("res://scripts/rules/pickpocket.gd").act(world, str(e["do"]), npc)
+			"regard":
+				Deeds.mark(world, e["marks"])
+			"standing":
+				Deeds.shift(world, str(e["community"]), int(e["add"]), e.get("why", {}))
 			"xp":
 				Progression.award(world, int(e["add"]), "대화")
 			"end":
@@ -309,18 +359,19 @@ static func pacify(w: Dictionary, fac: String, who: Node = null) -> void:
 
 
 func _has_all(tags: Array) -> bool:
-	return requires_met(world, tags)
+	return requires_met(world, tags, speaker)
 
 
 ## requires 판정(선택지·긴 휴식 대화 공용). '!x' = x가 없어야. 'a|b' = 둘 중 하나라도.
+## 'class:cleric' 같은 말머리 토큰은 말하는 사람(who)을 본다(talk_tokens.gd).
 ## '<이름>_in_party' = 그 이름의 생물이 파티에 살아 있음(동료 동행 선택지).
-static func requires_met(w: Dictionary, tags: Array) -> bool:
+static func requires_met(w: Dictionary, tags: Array, who: Node = null) -> bool:
 	for t: String in tags:
 		var neg := t.begins_with("!")
 		var body := t.substr(1) if neg else t
 		var any := false
 		for k: String in body.split("|"):
-			any = any or _has_one(w, k)
+			any = any or (TalkTokens.met(w, who, k) if TalkTokens.is_token(k) else _has_one(w, k))
 		if neg == any:
 			return false
 	return true

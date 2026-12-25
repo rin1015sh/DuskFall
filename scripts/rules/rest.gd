@@ -161,9 +161,16 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 		if caller != null and grid.has_flag(grid.cell_of(caller), "no_camp"):
 			return {"ok": false, "reason": "여기서는 캠프를 칠 수 없다"}
 	var full: bool = supplies(world) >= Difficulty.supplies(world) and not opts.get("partial", false)
+	if world.get("rest_owed", false):  # 점등인에게 하룻밤을 빚졌다(brand.gd): 이번 밤은 반만 쉰다
+		full = false
+		world.erase("rest_owed")
 	if full:
 		_spend_supplies(world, Difficulty.supplies(world))
 	pass_time(world, -1)
+	load("res://scripts/rules/nonlethal.gd").wake_all(world)
+	for f: String in world.get("flags", {}).keys():
+		if f.begins_with("wait_"):  # 하룻밤 뒤에 이어지는 이야기(동료의 갈등 등)
+			world["flags"].erase(f)
 	var everyone: Array = party.duplicate()
 	everyone.append_array(opts.get("roster", world.get("roster", [])))  # 쉬는 동료도 긴 휴식은 받는다(7단계)
 	for c: Node in everyone:

@@ -430,26 +430,8 @@
    "facing": [0, 1],
    "when": ["serei_went_down", "!dead_serei"]
   },
-  {
-   "id": "cloister_warden_0",
-   "cell": [83, 114],
-   "monster": "priest",
-   "team": "neutral",
-   "name": {"ko": "경비 수사", "en": "Warden Brother"},
-   "faction": "house",
-   "facing": [0, 1],
-   "patrol": [[83, 114], [72, 112], [67, 100], [67, 86]]
-  },
-  {
-   "id": "cloister_warden_1",
-   "cell": [99, 84],
-   "monster": "priest",
-   "team": "neutral",
-   "name": {"ko": "경비 수사", "en": "Warden Brother"},
-   "faction": "house",
-   "facing": [-1, 0],
-   "patrol": [[99, 84], [99, 104], [94, 112], [99, 92]]
-  },
+  {"id": "cloister_warden_0", "cell": [83, 114], "monster": "priest", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [0, 1], "patrol": [[83, 114], [72, 112], [67, 100], [67, 86]], "when": ["!house_wardens_away"]},
+  {"id": "cloister_warden_1", "cell": [99, 84], "monster": "priest", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [-1, 0], "patrol": [[99, 84], [99, 104], [94, 112], [99, 92]], "when": ["!house_wardens_away"]},
   {"id": "cloister_brother_0", "cell": [80, 116], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [0, 1]},
   {"id": "cloister_brother_1", "cell": [86, 116], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "경비 수사", "en": "Warden Brother"}, "faction": "house", "facing": [0, 1]},
   {"id": "shelter_brother_0", "cell": [79, 38], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house", "facing": [0, 1]},
@@ -481,15 +463,17 @@
    "when": ["iren_withdrew", "!iren_recruited"]
   },
   {"id": "gardener", "cell": [50, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "정원지기 수사", "en": "Gardener Brother"}, "faction": "house_lay", "facing": [0, 1]},
-  {"id": "cook", "cell": [112, 98], "monster": "commoner", "team": "neutral", "name": {"ko": "부엌 수사", "en": "Kitchen Brother"}, "faction": "house_lay", "facing": [-1, 0]},
+  {"id": "cook", "cell": [112, 98], "monster": "commoner", "team": "neutral", "name": {"ko": "부엌 수사", "en": "Kitchen Brother"}, "faction": "house_lay", "facing": [-1, 0], "dialogue": "house_cook"},
   {"id": "novice_0", "cell": [71, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "어린 수련자", "en": "Young Novice"}, "faction": "house_lay", "facing": [0, -1]},
-  {"id": "novice_1", "cell": [91, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "어린 수련자", "en": "Young Novice"}, "faction": "house_lay", "facing": [0, -1]},
+  {"id": "novice_1", "cell": [91, 70], "monster": "commoner", "team": "neutral", "name": {"ko": "의심하는 수련자 유트", "en": "Yut, a Doubting Novice"}, "faction": "house_lay", "facing": [0, -1], "dialogue": "house_doubter"},
   {"id": "pilgrim_0", "cell": [70, 128], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
   {"id": "pilgrim_1", "cell": [76, 131], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
-  {"id": "pilgrim_2", "cell": [90, 132], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
-  {"id": "pilgrim_3", "cell": [98, 128], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
+  {"id": "pilgrim_2", "cell": [97, 128], "monster": "commoner", "team": "neutral", "name": {"ko": "차례를 기다리는 소프", "en": "Soph, Waiting for a Turn"}, "faction": "pilgrims", "facing": [1, 1], "dialogue": "house_waiting", "when": ["!waiting_sent_home"], "look": {"tunic": "#7a4a3a", "hair": "#2e2420"}},
+  {"id": "pilgrim_3", "cell": [98, 128], "monster": "commoner", "team": "neutral", "name": {"ko": "차례를 기다리는 가렛", "en": "Garet, Waiting for a Turn"}, "faction": "pilgrims", "facing": [-1, 1], "dialogue": "house_waiting", "when": ["!waiting_sent_home"], "look": {"tunic": "#5a6450", "hair": "#a89c8c"}},
   {"id": "pilgrim_4", "cell": [66, 134], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
-  {"id": "pilgrim_5", "cell": [104, 133], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]}
+  {"id": "pilgrim_5", "cell": [104, 133], "monster": "commoner", "team": "neutral", "name": {"ko": "병든 순례자", "en": "Ailing Pilgrim"}, "faction": "pilgrims", "facing": [0, -1]},
+  {"id": "praying_warden_0", "cell": [78, 70], "monster": "priest", "team": "neutral", "faction": "house", "facing": [0, -1], "name": {"ko": "경비 수사", "en": "Warden Brother"}, "when": ["house_wardens_away"]},
+  {"id": "praying_warden_1", "cell": [83, 70], "monster": "priest", "team": "neutral", "faction": "house", "facing": [0, -1], "name": {"ko": "경비 수사", "en": "Warden Brother"}, "when": ["house_wardens_away"]}
  ],
  "waypoints": [
   {"id": "pilgrim_field", "cell": [96, 128], "name": {"ko": "순례자 들", "en": "Pilgrims' Field"}},
@@ -503,6 +487,7 @@
  ],
  "source": "original",
  "art": {
+  "music": {"explore": "border"},
   "look": "ink",
   "clean_walls": [[37, 57, 125, 120], [43, 9, 122, 54]],
   "ruin_walls": "rock",
@@ -1289,13 +1274,7 @@
   ],
   "ruin_prop_gain": 0.72,
   "void": {"hi": "#cfd8dc", "mid": "#8fa3b4", "lo": "#41566e", "drift": 0.15, "cliff": 9.0, "mist": [-2.4, -4.4, -6.6], "mist_col": "#c4d0d8"},
-  "moods": [
-   {"rect": [38, 58, 24, 61], "exposure": 1.0, "tint": [0.96, 1.0, 1.06], "shadow": [0.88, 0.94, 1.08]},
-   {"rect": [62, 77, 42, 42], "exposure": 1.04, "tint": [1.06, 1.02, 0.96], "shadow": [0.92, 0.92, 1.04]},
-   {"rect": [43, 9, 79, 45], "exposure": 0.86, "tint": [0.9, 0.94, 1.1], "shadow": [0.72, 0.78, 1.12]},
-   {"rect": [76, 9, 13, 45], "when": ["!evening_lamp_broken", "!house_kept_freed"], "exposure": 0.98, "tint": [1.18, 0.92, 0.76], "shadow": [0.96, 0.76, 0.86]},
-   {"rect": [43, 9, 79, 45], "when": ["house_kept_freed"], "exposure": 1.0, "tint": [1.12, 1.02, 0.86], "shadow": [0.96, 0.9, 0.92]}
-  ],
+  "moods": [{"when": ["bell_4"], "exposure": 0.94, "tint": [1.09, 0.95, 0.82], "shadow": [0.92, 0.86, 0.98]}, {"when": ["bell_5"], "exposure": 0.9, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"rect": [38, 58, 24, 61], "exposure": 1.0, "tint": [0.96, 1.0, 1.06], "shadow": [0.88, 0.94, 1.08]}, {"rect": [62, 77, 42, 42], "exposure": 1.04, "tint": [1.06, 1.02, 0.96], "shadow": [0.92, 0.92, 1.04]}, {"rect": [43, 9, 79, 45], "exposure": 0.86, "tint": [0.9, 0.94, 1.1], "shadow": [0.72, 0.78, 1.12]}, {"rect": [76, 9, 13, 45], "when": ["!evening_lamp_broken", "!house_kept_freed"], "exposure": 0.98, "tint": [1.18, 0.92, 0.76], "shadow": [0.96, 0.76, 0.86]}, {"rect": [43, 9, 79, 45], "when": ["house_kept_freed"], "exposure": 1.0, "tint": [1.12, 1.02, 0.86], "shadow": [0.96, 0.9, 0.92]}],
   "limewash": {"masonry": [0.93, 0.92, 0.88, 0.72], "block_top": [0.93, 0.92, 0.88, 0.72], "ashlar": [0.93, 0.92, 0.88, 0.72], "plaster": [1.12, 1.1, 1.04, 0.62]}
  },
  "zones": [
@@ -1460,7 +1439,9 @@
   {"id": "gate_torch_w", "cell": [79, 119], "bright": 2, "dim": 2},
   {"id": "gate_torch_e", "cell": [85, 119], "bright": 2, "dim": 2}
  ],
- "traps": [],
+ "traps": [
+  {"id": "shelter_censer", "cell": [60, 14], "dc_find": 14, "dc_disarm": 14, "save": {"ability": "wis", "dc": 14}, "half_on_save": true, "radius": 1, "art": "gas_grate.idle", "art_spent": "gas_grate.stained", "effects": [{"type": "apply_condition", "id": "slowed", "turns": 3}, {"type": "damage", "dice": "2d6", "damage_type": "necrotic"}], "yields": {"evening_incense": 2, "lost_hour": 1}}
+ ],
  "examines": [
   {
    "id": "shelter_ledger",
@@ -1618,7 +1599,8 @@
    "success": {
     "text": {"ko": "짐마다 같은 쪽지: '본원에서 쉬면 낫는다.' 그중 하나는 이미 식었다 — 차례를 기다리다.", "en": "The same note in every bundle: 'Rest at the mother house and be healed.' One of them has gone cold — waiting their turn."}
    }
-  }
+  },
+  {"id": "orel_letters", "cell": [114, 62], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "원장의 책상", "en": "The Abbess's Desk"}, "success": {"text": {"ko": "편지 묶음은 이제 없다. 끈만 남았다.", "en": "The bundle of letters is gone. Only the string is left."}}, "fail": {"text": {"ko": "편지 묶음은 이제 없다. 끈만 남았다.", "en": "The bundle of letters is gone. Only the string is left."}}}
  ],
  "discoveries": [
   {"zone": "pilgrim_field", "size": "small", "name": {"ko": "순례자 들", "en": "Pilgrims' Field"}},

@@ -993,5 +993,9 @@
    "shape": {"type": "poly", "points": [[10.77, 0.4], [10.77, 8.6], [5.0, 8.6], [0.4, 4.5], [5.0, 0.4]]}
   }
  ],
- "source": "original"
+ "source": "original",
+ "traps": [
+  {"id": "wreck_coil", "cell": [18, 21], "dc_find": 15, "dc_disarm": 16, "save": {"ability": "con", "dc": 15}, "half_on_save": true, "radius": 2, "art": "flame_nozzle.idle", "art_spent": "flame_nozzle.scorched", "effects": [{"type": "damage", "dice": "4d8", "damage_type": "lightning"}]}
+ 
+ ]
 }

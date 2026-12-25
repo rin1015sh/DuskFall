@@ -1,0 +1,541 @@
+{
+ "schema": "gossip_v1",
+ "note_ko": "마을 사람들이 주고받는 말(daily.gd): 일감 자리에 gossip이 있을 때, 듣는 이가 곁에 있고 파티가 들을 만한 거리면. 한 번씩만",
+ "gossips": [
+  {
+   "id": "gossip_ashbrook_vale_1",
+   "map": "ashbrook_vale",
+   "who": [
+    "farm_settler_a",
+    "farm_settler_b"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "밀은 언제 익어?",
+      "en": "When does wheat get ripe?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "해가 지면.",
+      "en": "When the sun goes down."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "…그럼 밀 말고.",
+      "en": "…Then not wheat."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "gossip_vartan_march_2",
+   "map": "vartan_march",
+   "who": [
+    "refugee_0",
+    "refugee_3"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "명단에 이름이 두 번 적힌 사람도 있대.",
+      "en": "They say some people are on the list twice."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "그럼 두 번 가?",
+      "en": "Do they go twice?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "밥은 한 번 주고.",
+      "en": "And get fed once."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "!act1_refugees_saved"
+   ]
+  },
+  {
+   "id": "gossip_vartan_march_3",
+   "map": "vartan_march",
+   "who": [
+    "refugee_3",
+    "refugee_0"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "저녁의 집에 다녀온 사람을 봤어?",
+      "en": "Have you met anyone who's been to the House?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "다녀올 사람은 많이 봤지.",
+      "en": "I've met plenty who were going."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "heard_house_rumor"
+   ]
+  },
+  {
+   "id": "gossip_amber_fields_4",
+   "map": "amber_fields",
+   "who": [
+    "mill_refugee_0",
+    "ose"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "오늘이 며칠째죠?",
+      "en": "How many days has it been?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "아직 첫날이에요. 여기서는.",
+      "en": "It's still the first one. Here, it is."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "gossip_amber_fields_5",
+   "map": "amber_fields",
+   "who": [
+    "ose",
+    "halda"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "저울이 또 기울었어요.",
+      "en": "The scale's off again."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "내 손가락이 올라가 있어서 그래. 돌려주는 쪽으로.",
+      "en": "That's my finger on it. On the giving side."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "gossip_amber_fields_6",
+   "map": "amber_fields",
+   "who": [
+    "mill_refugee_0",
+    "ose"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "고요골 사람이 물을 얻으러 왔었는데, 아직 문간에 서 있어요.",
+      "en": "Somebody from Stillvale came for water. They're still standing in the doorway."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "담요를 덮어 줘요. 춥진 않겠지만.",
+      "en": "Put a blanket on them. They won't be cold. But still."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "bell_3"
+   ]
+  },
+  {
+   "id": "gossip_amber_fields_7",
+   "map": "amber_fields",
+   "who": [
+    "stillvale_1",
+    "stillvale_3"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "인사는 어제 했나?",
+      "en": "Did I greet you yesterday?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "지금 하고 있어요.",
+      "en": "You're doing it now."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "gossip_amber_fields_8",
+   "map": "amber_fields",
+   "who": [
+    "halda",
+    "ose"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "누가 남의 물건을 들고 다닌다던데.",
+      "en": "I hear somebody's been walking about with other folks' things."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "할다. 바로 저기 있어요.",
+      "en": "Halda. They're right there."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "알아. 그러니까 하는 말이야.",
+      "en": "I know. That's why I'm saying it."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "wanted:any"
+   ]
+  },
+  {
+   "id": "gossip_house_of_evening_9",
+   "map": "house_of_evening",
+   "who": [
+    "novice_0",
+    "novice_1"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "쉼터 문은 왜 밖에서 잠가?",
+      "en": "Why does the shelter lock from the outside?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "안에서는 아무도 안 잠가 달라고 해서 그렇대.",
+      "en": "Because nobody inside ever asks for it, they say."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "!house_truth_seen"
+   ]
+  },
+  {
+   "id": "gossip_drowned_bells_10",
+   "map": "drowned_bells",
+   "who": [
+    "folk_1",
+    "folk_0"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "어젯밤에는 스물두 번 쳤어.",
+      "en": "Twenty-two last night."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "스물한 번이야.",
+      "en": "Twenty-one."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "하나는 나한테 친 거야.",
+      "en": "One of them was for me."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "!db_hagen_done"
+   ]
+  },
+  {
+   "id": "gossip_drowned_bells_11",
+   "map": "drowned_bells",
+   "who": [
+    "oda",
+    "folk_0"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "조용하구나.",
+      "en": "It's quiet."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "그러게요. 잠이 안 와요.",
+      "en": "It is. I can't sleep."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "db_hagen_done"
+   ]
+  },
+  {
+   "id": "gossip_lent_market_12",
+   "map": "lent_market",
+   "who": [
+    "folk_0",
+    "orven"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "외상 되나?",
+      "en": "Do you give credit?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "여긴 외상밖에 안 돼.",
+      "en": "We don't take anything else."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "!lm_market_freed"
+   ]
+  },
+  {
+   "id": "gossip_lent_market_13",
+   "map": "lent_market",
+   "who": [
+    "orven",
+    "folk_0"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "방값은 뭐로 받지?",
+      "en": "What do I charge for a room now?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "돈으로 받게.",
+      "en": "Try money."
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "그게 얼만데?",
+      "en": "How much is that?"
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "lm_market_freed"
+   ]
+  },
+  {
+   "id": "gossip_noonhold_14",
+   "map": "noonhold",
+   "who": [
+    "nona",
+    "hesta"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "나으러 간 사람 신발이 또 하나 늘었어요.",
+      "en": "One more pair of shoes from those who went up to be cured."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "세지 마세요. 세면 많아져요.",
+      "en": "Don't count them. It gets to be a lot."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "!nh_mirrors_dark"
+   ]
+  },
+  {
+   "id": "gossip_noonhold_15",
+   "map": "noonhold",
+   "who": [
+    "hesta",
+    "nona"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "그늘이 이렇게 시원했나요?",
+      "en": "Was shade always this cool?"
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "그늘은 그대로예요. 우리가 뜨거웠지.",
+      "en": "The shade's the same. We were hot."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "nh_mirrors_dark"
+   ]
+  },
+  {
+   "id": "gossip_starwreck_16",
+   "map": "starwreck",
+   "who": [
+    "yug",
+    "madi"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "시계가 맞았어.",
+      "en": "The clock's right."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "언제?",
+      "en": "When?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "방금. 이제 또 틀려.",
+      "en": "Just now. It's wrong again."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "gossip_seventh_gate_17",
+   "map": "seventh_gate",
+   "who": [
+    "awake_0",
+    "awake_1"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "우리 애가 나보다 나이가 많아졌어.",
+      "en": "My boy's older than I am now."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "인사는 했고?",
+      "en": "Have you said hello?"
+     }
+    },
+    {
+     "by": 0,
+     "text": {
+      "ko": "존댓말이 나오더라고.",
+      "en": "I called him sir."
+     }
+    }
+   ],
+   "source": "original"
+  },
+  {
+   "id": "gossip_seventh_gate_18",
+   "map": "seventh_gate",
+   "who": [
+    "awake_1",
+    "awake_0"
+   ],
+   "lines": [
+    {
+     "by": 0,
+     "text": {
+      "ko": "바르탄 쪽에서 아무도 안 와.",
+      "en": "Nobody's come from Vartan."
+     }
+    },
+    {
+     "by": 1,
+     "text": {
+      "ko": "올 사람이 다 온 거겠지.",
+      "en": "Then everyone who's coming has come."
+     }
+    }
+   ],
+   "source": "original",
+   "when": [
+    "bell_5"
+   ]
+  }
+ ]
+}

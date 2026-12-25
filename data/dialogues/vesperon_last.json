@@ -70,7 +70,8 @@
             "en": "[Wick] I'll catch the sun."
           },
           "requires": [
-            "knows_wick"
+            "knows_wick",
+            "mark_spread_3"
           ],
           "goto": "claim"
         },
@@ -99,231 +100,7 @@
         }
       ]
     },
-    {
-      "id": "talk",
-      "text": {
-        "ko": "해가 그냥 지면 어떻게 되는지 아느냐. 15년 치 끝이 한꺼번에 온다. 죽기 직전에 멈췄던 이, 오래 닳은 이 — 절반은 깨자마자 죽는다. 그 아이들 이름을 누가 읽지? 너냐? (처음으로 목소리가 떨린다) 너희가 '해방'이라 부르는 건 15년 미뤄 둔 장례다. 한꺼번에.",
-        "en": "Do you know what happens if the sun simply sets? Fifteen years of endings arrive at once. Those who stopped at death's door, those long worn away — half die the moment they wake. Who will read their names? You? (For the first time his voice shakes.) What you call 'freedom' is fifteen years of postponed funerals. All at once."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "knows_sunset_cost"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "[설득] 그래도 그들의 끝이에요. 당신이 묻지 않았을 뿐.",
-            "en": "[Persuasion] They're still their endings. You just never asked them."
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 20
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] (정원에서 끝까지 들었다) 당신은 140년 동안 이름을 읽었어요. 이번엔 마지막으로 읽어요. 당신 이름까지.",
-            "en": "[Persuasion] (Heard him out) You read names for 140 years. Read them one last time. Your own included."
-          },
-          "requires": [
-            "vesperon_heard_out"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 16
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] 쉼터에서 깨어난 사람들을 봤어요. 아파도 살고 싶어 했어요.",
-            "en": "[Persuasion] I saw the ones who woke in the sanctuary. In pain, and still wanting to live."
-          },
-          "requires": [
-            "house_kept_freed"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 16
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] 리네는 자라고 싶어 해요. 끝이 없으면 아이는 안 자라요.",
-            "en": "[Persuasion] Rine wants to grow up. Without endings, children never grow."
-          },
-          "requires": [
-            "torvan_daughter_woken"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 16
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] 이렌이 당신 대신 물었어요. 몇이 원했냐고. 셋이었어요.",
-            "en": "[Persuasion] Iren asked what you never did — how many wanted it. Three."
-          },
-          "requires": [
-            "iren_withdrew"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 16
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] (예비 닻이 시간을 벌었다) 아직 한 시간 있어요. 같이 셈해 봐요.",
-            "en": "[Persuasion] (A spare bought time) There's still an hour. Let's count it together."
-          },
-          "requires": [
-            "anchors_given"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 18
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "(손을 편다) 세 번 다 뿌리쳤어요. 내 손은 당신 것이 아니에요.",
-            "en": "(Open your hand) I refused you three times. My hand isn't yours."
-          },
-          "requires": [
-            "mark_refused_1",
-            "mark_refused_2",
-            "mark_refused_3"
-          ],
-          "goto": "released"
-        },
-        {
-          "text": {
-            "ko": "[설득] 테반이 전해 달랬어요. 울어도 된다고.",
-            "en": "[Persuasion] Teven asked me to tell you: it's all right to weep."
-          },
-          "requires": [
-            "first_anchor_cut"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 14
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] (판결문을 편다. 하스트의 인장이 찍혀 있다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 태우지 못한 건 당신이에요. 옳은 줄 알았으니까.",
-            "en": "[Persuasion] (Unfold the verdict, with Hast's seal on it.) \"A king may not call his people's endings a tax.\" You could have had it burned. You knew it was right."
-          },
-          "requires": [
-            "lg_verdict",
-            "lg_verdict_sealed",
-            "!lg_sold"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 12
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] (로엔의 판결문을 편다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 판사는 아직 기다려요. 당신이 읽기를.",
-            "en": "[Persuasion] (Unfold Roen's verdict.) \"A king may not call his people's endings a tax.\" The judge is still waiting. For you to read it."
-          },
-          "requires": [
-            "lg_verdict",
-            "!lg_verdict_sealed",
-            "!lg_sold"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 14
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] (광장에서 글 읽는 소리가 올라온다) 들려요? 하스트 판사예요. 하나만 물어 달랬어요. 물었느냐고.",
-            "en": "[Persuasion] (A voice is reading aloud, far down in the square.) Can you hear? That's Judge Hast. I was told to put one question to you. Did you ask them?"
-          },
-          "requires": [
-            "lg_judge_free",
-            "lg_home"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 12
-          },
-          "success": "yield",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "당신을 도울게요.",
-            "en": "I'll help you."
-          },
-          "goto": "sided"
-        },
-        {
-          "text": {
-            "ko": "칼로 하자.",
-            "en": "Let's use steel."
-          },
-          "goto": "fight"
-        }
-      ]
-    },
-    {
-      "id": "released",
-      "text": {
-        "ko": "(당신이 손을 편다. 낙인이 재가 되어 손등에서 떨어진다. 해를 향해 뻗던 베스페론의 손이 허공을 쥔다 — 심지가 없으니 해가 그에게 오지 않는다. 그가 오래 빈손을 본다.) …그래. 남의 손으로는 안 되는구나. 140년 동안 내 손으로도 못 한 걸. (그가 무릎을 꿇고, 이름을 읽기 시작한다.) 리세아. 첫째. 둘째…",
-        "en": "(You open your hand. The mark crumbles to ash and falls away. Vesperon's hands, reaching for the sun, close on air — without a wick, the sun won't come to him. He stares at his empty hands a long time.) ...So. It can't be done with another's hand. Nor could I do it with my own, in 140 years. (He kneels and begins to read the names.) Lisea. My first. My second..."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "act3_vesperon_yielded"
-        },
-        {
-          "type": "set_flag",
-          "flag": "mark_ash_fallen"
-        },
-        {
-          "type": "xp",
-          "add": 2000
-        }
-      ],
-      "end": true
-    },
+    {"id": "talk", "text": {"ko": "해가 그냥 지면 어떻게 되는지 아느냐. 15년 치 끝이 한꺼번에 온다. 죽기 직전에 멈췄던 이, 오래 닳은 이 — 절반은 깨자마자 죽는다. 그 아이들 이름을 누가 읽지? 너냐? (처음으로 목소리가 떨린다) 너희가 '해방'이라 부르는 건 15년 미뤄 둔 장례다. 한꺼번에.", "en": "Do you know what happens if the sun simply sets? Fifteen years of endings arrive at once. Those who stopped at death's door, those long worn away — half die the moment they wake. Who will read their names? You? (For the first time his voice shakes.) What you call 'freedom' is fifteen years of postponed funerals. All at once."}, "effects": [{"type": "set_flag", "flag": "knows_sunset_cost"}], "options": [{"text": {"ko": "물어보세요. 당신이 묻고 내가 답할게요.", "en": "Then ask. You ask, I'll answer."}, "goto": "q1"}, {"text": {"ko": "당신을 도울게요.", "en": "I'll help you."}, "goto": "sided"}, {"text": {"ko": "칼로 하자.", "en": "Swords, then."}, "goto": "fight"}]},
     {
       "id": "yield",
       "text": {
@@ -356,20 +133,7 @@
       ],
       "end": true
     },
-    {
-      "id": "claim",
-      "text": {
-        "ko": "(그가 당신 손을 본다. 반원 — 또는 꽉 찬 원.) …그래. 너라면. 내 손이 아니어도 좋다고 했지. 거짓말이 아니었다. (한 걸음 물러난다) 끝을 남길지 없앨지는 네가 정해라. 다만 — 잡아라.",
-        "en": "(He looks at your hand. The half-circle — or the full one.) ...Yes. You. I said it needn't be my hand. That wasn't a lie. (He steps back.) Whether to keep endings or end them is yours to decide. Only — catch it."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "act3_claimed_seat"
-        }
-      ],
-      "end": true
-    },
+    {"id": "claim", "text": {"ko": "(그가 당신 손을 본다. 반원 — 또는 꽉 찬 원.) …그래. 너라면. 내 손이 아니어도 좋다고 했지. 거짓말이 아니었다. (한 걸음 물러난다) 끝을 남길지 없앨지는 네가 정해라. 다만 — 잡아라.", "en": "(He looks at your hand. The half-circle — or the full one.) ...Yes. You. I said it needn't be my hand. That wasn't a lie. (He steps back.) Whether to keep endings or end them is yours to decide. Only — catch it."}, "effects": [{"type": "set_flag", "flag": "act3_claimed_seat"}], "end": true, "pose": "startle"},
     {
       "id": "fight",
       "text": {
@@ -393,6 +157,18 @@
         }
       ],
       "end": true
-    }
+    },
+  {"id": "q1", "text": {"ko": "그래. 셋을 묻겠다. 140년 동안 아무도 내게 답하지 않은 것들이다. (해에서 눈을 떼지 않는다) 왜 끝나야 하느냐.", "en": "Very well. Three questions. In a hundred and forty years no one has answered me. (He doesn't take his eyes off the sun.) Why must things end?"}, "options": [{"text": {"ko": "리네는 자라고 싶어 해요. 끝이 없으면 아이는 안 자라요.", "en": "Rine wants to grow up. Without endings, children don't."}, "goto": "q1_yes", "requires": ["torvan_daughter_woken"]}, {"text": {"ko": "테반이 전해 달랬어요. 울어도 된다고.", "en": "Teven asked me to tell you. It's all right to cry."}, "goto": "q1_yes", "requires": ["first_anchor_cut"]}, {"text": {"ko": "정원에서 끝까지 들었어요. 당신은 140년 동안 이름을 읽었죠. 끝난 이름만 읽을 수 있어요.", "en": "I heard you out in the garden. A hundred and forty years you read the names. Only a name that has ended can be read."}, "goto": "q1_yes", "requires": ["vesperon_heard_out"]}, {"text": {"ko": "[토르방] (토르방이 앞으로 나온다) 다섯 살 그대로라고 하셨지. 싫소. 그 애가 늙는 걸 내가 못 보는 게 맞소.", "en": "[Torvan] (Torvan steps forward.) Five years old forever, you said. No. She should grow old, and I should not be there to see it."}, "goto": "q1_yes", "requires": ["bargain_for_torvan", "torvan_in_party"]}, {"text": {"ko": "[이렌] (이렌이 숨을 한 번 고른다) 첫 번째로 고쳐 주신다고 하셨죠. 안 고쳐도 됩니다. 별을 보고 싶거든요. 해가 져야 보이는.", "en": "[Iren] (Iren steadies his breath.) You said you'd heal me first. You needn't. I want to see the stars. They only come out when the sun goes down."}, "goto": "q1_yes", "requires": ["bargain_for_iren", "iren_in_party"]}, {"text": {"ko": "[설득] 증거는 없어요. 그래도 내 말로 답할게요.", "en": "[Persuasion] I have no proof. I'll answer in my own words anyway."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 20}, "success": "q1_yes", "fail": "q1_no"}, {"text": {"ko": "(대답하지 못한다)", "en": "(You have no answer)"}, "goto": "q1_no"}]},
+  {"id": "q1_yes", "text": {"ko": "(그의 손끝이 흔들린다. 해가 아주 조금 내려앉았다가 멈춘다.) …그 답은 들어 본 적이 없다. 다음이다.", "en": "(His fingertips waver. The sun sinks by the smallest measure, and stops.) …I have never heard that answer. The next."}, "effects": [{"type": "set_flag", "flag": "king_q1"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "q2"}]},
+  {"id": "q1_no", "text": {"ko": "모르는구나. 괜찮다. 나도 몰라서 묻는 거다. 다음이다.", "en": "You don't know. That's all right. I ask because I don't know either. The next."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "q2"}]},
+  {"id": "q2", "text": {"ko": "너희가 '해방'이라 부르는 건 15년 미뤄 둔 장례다. 한꺼번에 온다. 누가 그 값을 치르느냐.", "en": "What you call freedom is fifteen years of funerals, put off, arriving all at once. Who pays for that?"}, "options": [{"text": {"ko": "(판결문을 편다. 하스트의 인장이 찍혀 있다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 태우지 못한 건 당신이에요. 옳은 줄 알았으니까.", "en": "(Unfold the verdict, with Hast's seal on it.) \"A king may not call his people's endings a tax.\" You could have had it burned. You knew it was right."}, "goto": "q2_yes", "requires": ["lg_verdict", "lg_verdict_sealed", "!lg_sold"]}, {"text": {"ko": "(로엔의 판결문을 편다) 「왕은 백성의 끝을 세금이라 부를 수 없다.」 판사는 아직 기다려요. 당신이 읽기를.", "en": "(Unfold Roen's verdict.) \"A king may not call his people's endings a tax.\" The judge is still waiting. For you to read it."}, "goto": "q2_yes", "requires": ["lg_verdict", "!lg_verdict_sealed", "!lg_sold"]}, {"text": {"ko": "쉼터에서 깨어난 사람들이 치렀어요. 아파도 살고 싶어 했어요. 물어봤거든요.", "en": "The ones who woke in the sanctuary paid it. It hurt, and they still wanted to live. I know because I asked."}, "goto": "q2_yes", "requires": ["house_kept_freed"]}, {"text": {"ko": "이렌이 당신 대신 물었어요. 몇이 원했냐고. 셋이었어요.", "en": "Iren asked them in your place. How many wanted this. It was three."}, "goto": "q2_yes", "requires": ["iren_withdrew"]}, {"text": {"ko": "(페넬의 장부를 편다) 여기 다 적혀 있어요. 값은 벌써 치렀어요. 한 번도 갚은 적 없는 사람들이요.", "en": "(Open Fenel's ledger.) It's all written here. It has been paid already. By people who never owed anything."}, "goto": "q2_yes", "requires": ["fenel_ledger_given"]}, {"text": {"ko": "우리는 네 사람 중 아무도 안 줬어요. 당신은 넷을 묶었고요. 그 셈부터 다시 해요.", "en": "We gave you none of ours. You bound four of yours. Start the sum again from there."}, "goto": "q2_yes", "requires": ["anchors_left"]}, {"text": {"ko": "[브루나] (브루나가 뜨거운 손을 든다) 내가 치러요. 이름마다 하나씩. 원래 그러라고 있는 손이에요.", "en": "[Bruna] (Bruna raises a burning hand.) I'll pay it. One name at a time. That's what this hand was always for."}, "goto": "q2_yes", "requires": ["bruna_mantle_taken", "bruna_in_party"]}, {"text": {"ko": "[설득] 증거는 없어요. 그래도 내 말로 답할게요.", "en": "[Persuasion] I have no proof. I'll answer in my own words anyway."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 20}, "success": "q2_yes", "fail": "q2_no"}, {"text": {"ko": "(대답하지 못한다)", "en": "(You have no answer)"}, "goto": "q2_no"}]},
+  {"id": "q2_yes", "text": {"ko": "(그가 처음으로 해가 아니라 당신을 본다.) …내가 물어본 적이 없다는 말이구나. 마지막이다.", "en": "(For the first time he looks at you and not the sun.) …You are saying I never asked. The last one, then."}, "effects": [{"type": "set_flag", "flag": "king_q2"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "q3"}]},
+  {"id": "q2_no", "text": {"ko": "너희가 치르지 않는다. 그 아이들이 치른다. 늘 그랬지. 마지막이다.", "en": "You won't be the ones paying. The children will. It was ever so. The last one, then."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "q3"}]},
+  {"id": "q3", "text": {"ko": "너도 끝을 나눠 주며 여기까지 왔다. (당신의 손을 본다) 너는 무엇이 다르냐.", "en": "You came all this way handing out endings of your own. (He looks at your hands.) What makes you different?"}, "options": [{"text": {"ko": "(손을 편다) 세 번 다 뿌리쳤어요. 내 손은 당신 것이 아니에요.", "en": "(Open your hand.) I refused you all three times. This hand was never yours."}, "goto": "q3_ash", "requires": ["mark_refused_1", "mark_refused_2", "mark_refused_3"]}, {"text": {"ko": "(광장에서 글 읽는 소리가 올라온다) 들려요? 하스트 판사예요. 하나만 물어 달랬어요. 물었느냐고. 나는 물었어요.", "en": "(A voice is reading aloud, far down in the square.) Can you hear? That's Judge Hast. I was told to put one question to you. Did you ask them? I did."}, "goto": "q3_yes", "requires": ["lg_judge_free", "lg_home"]}, {"text": {"ko": "당신한테 온 편지가 여섯 통 있어요. 부치지 못했대요. 나는 읽었어요. 당신도 읽어야 해요.", "en": "There are six letters addressed to you. They were never sent. I read them. You should too."}, "goto": "q3_yes", "requires": ["tl_roen_letters"]}, {"text": {"ko": "(이름의 책을 편다. 줄이 모두 그어져 있다) 내가 끝낸 이름은 다 여기 있어요. 하나씩 소리 내 읽었어요.", "en": "(Open your own book of names. Every line is struck through.) Everyone I ended is in here. I read each of them aloud."}, "goto": "q3_yes", "requires": ["names:read"]}, {"text": {"ko": "이름의 책을 읽었어요. 마지막 장이 비어 있었죠. 나는 거기 쓸 이름을 하나도 가져오지 않았어요.", "en": "I read the Book of Names. The last page was blank. I haven't brought you a single name to put on it."}, "goto": "q3_yes", "requires": ["names:none", "read_book_of_names"]}, {"text": {"ko": "[설득] 증거는 없어요. 그래도 내 말로 답할게요.", "en": "[Persuasion] I have no proof. I'll answer in my own words anyway."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 20}, "success": "q3_yes", "fail": "q3_no"}, {"text": {"ko": "(대답하지 못한다)", "en": "(You have no answer)"}, "goto": "q3_no"}]},
+  {"id": "q3_ash", "text": {"ko": "(낙인이 재가 되어 손등에서 떨어진다. 그가 그 재를 눈으로 좇는다. 오래.) …그래. 남의 손으로는 안 되는구나. 140년 동안 내 손으로도 못 한 걸.", "en": "(The mark falls from the back of your hand as ash. He follows it down with his eyes, for a long time.) …So. It cannot be done with another's hand. Nor with mine, in a hundred and forty years."}, "effects": [{"type": "set_flag", "flag": "king_q3"}, {"type": "set_flag", "flag": "mark_ash_fallen"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "weigh"}]},
+  {"id": "q3_yes", "text": {"ko": "(긴 침묵. 바람이 이름처럼 들린다.) …그렇구나.", "en": "(A long silence. The wind sounds like names.) …I see."}, "effects": [{"type": "set_flag", "flag": "king_q3"}], "options": [{"text": {"ko": "…", "en": "…"}, "goto": "weigh"}]},
+  {"id": "q3_no", "text": {"ko": "다르지 않구나. 우리는 다르지 않아. (웃지 않는다)", "en": "No different, then. We are no different. (He isn't smiling.)"}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "weigh"}]},
+  {"id": "weigh", "text": {"ko": "(종이 한 번 운다. 그가 세 물음을 손가락으로 되짚는다.)", "en": "(The bell sounds once. He counts the three questions back on his fingers.)"}, "options": [{"text": {"ko": "(그의 손이 내려오기를 기다린다)", "en": "(Wait for his hand to come down)"}, "goto": "yield", "requires": ["king_q1|king_q2", "king_q2|king_q3", "king_q1|king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["king_q1", "!king_q2", "!king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["!king_q1", "king_q2", "!king_q3"]}, {"text": {"ko": "(하나는 닿았다. 칼을 뽑는다)", "en": "(One of them reached him. Draw your sword)"}, "goto": "shaken", "requires": ["!king_q1", "!king_q2", "king_q3"]}, {"text": {"ko": "(답이 되지 못했다. 칼을 뽑는다)", "en": "(None of it was an answer. Draw your sword)"}, "goto": "fight", "requires": ["!king_q1", "!king_q2", "!king_q3"]}], "pose": "point"},
+  {"id": "shaken", "text": {"ko": "(그가 한숨을 쉰다. 해를 쥔 손 하나가 이미 조금 풀려 있다.) 하나는 맞았다. 하나로는 모자라. …와라. (빛이 그의 손에서 칼처럼 늘어난다. 아까보다 짧다.)", "en": "(He sighs. One of the hands that holds the sun has already loosened.) You were right about one. One isn't enough. …Come, then. (Light draws out of his hand like a blade. It's shorter than it was.)"}, "effects": [{"type": "weaken", "hp": 0.75}, {"type": "set_flag", "flag": "vesperon_fight"}, {"type": "result_flags", "flags": ["act3_vesperon_fell"], "on": "defeat"}, {"type": "hostile"}], "end": true}
   ]
 }

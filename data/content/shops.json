@@ -4,6 +4,7 @@
   "shops": [
     {
       "id": "camp_quartermaster",
+      "fence": true,
       "name": {
         "ko": "캠프 보급관",
         "en": "Camp Quartermaster"
@@ -97,11 +98,51 @@
         {
           "item": "spell_scroll_bless",
           "count": 1
+        },
+        {
+          "item": "dagger",
+          "count": 1
+        },
+        {
+          "item": "mace",
+          "count": 1
+        },
+        {
+          "item": "shortsword",
+          "count": 1
+        },
+        {
+          "item": "longsword",
+          "count": 1
+        },
+        {
+          "item": "handaxe",
+          "count": 2
+        },
+        {
+          "item": "shortbow",
+          "count": 1
+        },
+        {
+          "item": "light_crossbow",
+          "count": 1
+        },
+        {
+          "item": "leather_armor",
+          "count": 1
+        },
+        {
+          "item": "chain_shirt",
+          "count": 1
+        },
+        {
+          "item": "shield",
+          "count": 1
         }
       ],
       "gold": 500,
       "magic": {
-        "count": 8,
+        "count": 3,
         "rarity_by_level": {
           "1": [
             "common",
@@ -119,10 +160,15 @@
             "very_rare"
           ]
         }
+      },
+      "trait": {
+        "ko": "어디서나 문을 연다. 대신 별난 물건은 많지 않다.",
+        "en": "Open anywhere. Just don't expect anything too strange."
       }
     },
     {
       "id": "shop_mill",
+      "community": "mill",
       "name": {
         "ko": "물방앗간 보급",
         "en": "Mill Supplies"
@@ -161,11 +207,36 @@
         {
           "item": "antidote",
           "count": 1
+        },
+        {
+          "item": "carrot",
+          "count": 4
+        },
+        {
+          "item": "tea",
+          "count": 3
+        }
+      ],
+      "keepers": [
+        "halda"
+      ],
+      "trait": {
+        "ko": "음식과 약초. 셈은 느리지만 틀리지 않는다.",
+        "en": "Food and herbs. She's slow with sums, and never wrong."
+      },
+      "special": [
+        {
+          "item": "gloves_of_the_mending_shield"
+        },
+        {
+          "item": "ring_of_the_guarded_will",
+          "trust": 60
         }
       ]
     },
     {
       "id": "shop_house",
+      "community": "house",
       "name": {
         "ko": "저녁의 집 물품",
         "en": "House of Evening Provisions"
@@ -207,7 +278,7 @@
         }
       ],
       "magic": {
-        "count": 6,
+        "count": 4,
         "rarity_by_level": {
           "1": [
             "common",
@@ -224,9 +295,197 @@
             "rare",
             "very_rare"
           ]
+        },
+        "slots": [
+          "amulet",
+          "head",
+          "ring"
+        ]
+      },
+      "keepers": [
+        "orel"
+      ],
+      "trait": {
+        "ko": "잠과 독과 성물.",
+        "en": "Sleep, poison and relics."
+      },
+      "special": [
+        {
+          "item": "gravebone_crown"
+        },
+        {
+          "item": "dulled_band_of_thought",
+          "trust": 60
         }
-      }
+      ]
     },
-    {"id": "shop_calledan", "name": {"ko": "느린 해 여관 물건", "en": "The Slow Sun Stores"}, "source": "original", "gold": 1600, "stock": [{"item": "potion_of_greater_healing", "count": 4}, {"item": "potion_of_superior_healing", "count": 3}, {"item": "supply_pack", "count": 2}, {"item": "honeyed_ham", "count": 4}, {"item": "white_bread", "count": 6}, {"item": "oil_flask", "count": 4}, {"item": "spell_scroll_revivify", "count": 2}, {"item": "spell_scroll_daylight", "count": 2}, {"item": "spell_scroll_greater_restoration", "count": 1}, {"item": "elixir_of_heroism", "count": 1}, {"item": "arrow_of_undead_slaying", "count": 4}, {"item": "thieves_tools", "count": 2}], "magic": {"count": 10, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"], "9": ["uncommon", "rare", "very_rare"]}}}
+    {
+      "id": "shop_calledan",
+      "community": "calledan",
+      "name": {
+        "ko": "느린 해 여관 물건",
+        "en": "The Slow Sun Stores"
+      },
+      "source": "original",
+      "gold": 1600,
+      "stock": [
+        {
+          "item": "potion_of_greater_healing",
+          "count": 4
+        },
+        {
+          "item": "potion_of_superior_healing",
+          "count": 3
+        },
+        {
+          "item": "supply_pack",
+          "count": 2
+        },
+        {
+          "item": "honeyed_ham",
+          "count": 4
+        },
+        {
+          "item": "white_bread",
+          "count": 6
+        },
+        {
+          "item": "oil_flask",
+          "count": 4
+        },
+        {
+          "item": "spell_scroll_revivify",
+          "count": 2
+        },
+        {
+          "item": "spell_scroll_daylight",
+          "count": 2
+        },
+        {
+          "item": "spell_scroll_greater_restoration",
+          "count": 1
+        },
+        {
+          "item": "elixir_of_heroism",
+          "count": 1
+        },
+        {
+          "item": "arrow_of_undead_slaying",
+          "count": 4
+        },
+        {
+          "item": "thieves_tools",
+          "count": 2
+        }
+      ],
+      "magic": {
+        "count": 6,
+        "rarity_by_level": {
+          "1": [
+            "common",
+            "uncommon"
+          ],
+          "5": [
+            "uncommon",
+            "rare"
+          ],
+          "9": [
+            "uncommon",
+            "rare",
+            "very_rare"
+          ]
+        },
+        "slots": [
+          "weapon",
+          "armor",
+          "cloak"
+        ]
+      },
+      "trait": {
+        "ko": "도시 장비와 두루마리.",
+        "en": "City arms and scrolls."
+      },
+      "special": [
+        {
+          "item": "spellbinders_shield"
+        },
+        {
+          "item": "mantle_of_the_zealous_knight",
+          "trust": 60
+        }
+      ]
+    },
+    {
+      "id": "shop_fence",
+      "community": "calledan",
+      "fence": true,
+      "name": {
+        "ko": "이름 없는 가게",
+        "en": "The Shop With No Name"
+      },
+      "source": "original",
+      "gold": 900,
+      "stock": [
+        {
+          "item": "thieves_tools",
+          "count": 4
+        },
+        {
+          "item": "trap_disarm_kit",
+          "count": 2
+        },
+        {
+          "item": "potion_of_invisibility",
+          "count": 2
+        },
+        {
+          "item": "smokepowder_bomb",
+          "count": 2
+        },
+        {
+          "item": "dark_elf_poison",
+          "count": 2
+        },
+        {
+          "item": "potion_of_greater_healing",
+          "count": 2
+        }
+      ],
+      "magic": {
+        "count": 4,
+        "slots": [
+          "hands",
+          "feet",
+          "cloak",
+          "ring"
+        ],
+        "rarity_by_level": {
+          "1": [
+            "common",
+            "uncommon"
+          ],
+          "9": [
+            "rare",
+            "very_rare"
+          ]
+        }
+      },
+      "keepers": [
+        "fence_ruka"
+      ],
+      "trait": {
+        "ko": "훔친 물건을 반값에 산다. 얼굴은 외우지 않는다.",
+        "en": "Buys stolen goods at half price. Never remembers a face."
+      },
+      "special": [
+        {
+          "item": "ring_of_the_vanishing_thief"
+        },
+        {
+          "item": "cowl_of_the_silent_knife",
+          "trust": 60
+        }
+      ]
+    }
   ]
 }

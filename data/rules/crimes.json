@@ -1,0 +1,49 @@
+{
+ "schema": "crime_v1",
+ "note_ko": "무게는 수배 단계에 더해지고(상한 4) 종이 한 번 울리면 1 낮아진다. 벌금 = max(fine, 물건값 × fine_mult).",
+ "crimes": [
+  {
+   "id": "trespass",
+   "name": {
+    "ko": "침입",
+    "en": "Trespassing"
+   },
+   "weight": 1,
+   "fine": 10,
+   "source": "original"
+  },
+  {
+   "id": "theft",
+   "name": {
+    "ko": "절도",
+    "en": "Theft"
+   },
+   "weight": 2,
+   "fine": 10,
+   "fine_mult": 2,
+   "source": "original"
+  },
+  {
+   "id": "pickpocket",
+   "name": {
+    "ko": "소매치기",
+    "en": "Pickpocketing"
+   },
+   "weight": 1,
+   "fine": 10,
+   "fine_mult": 2,
+   "source": "original"
+  },
+  {
+   "id": "vandalism",
+   "name": {
+    "ko": "파손",
+    "en": "Vandalism"
+   },
+   "weight": 1,
+   "fine": 10,
+   "fine_mult": 1,
+   "source": "original"
+  }
+ ]
+}

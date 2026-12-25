@@ -1,0 +1,28 @@
+{
+  "schema": "dialogue_v1",
+  "id": "dead_courier_talk",
+  "note_ko": "언덕길 전령",
+  "speaker": {"ko": "엎어진 전령", "en": "The Fallen Courier"},
+  "attitude": "indifferent",
+  "on_spot": {"map": "ember_road", "examine": "dead_courier", "requires": ["corpse", "!dead_courier_talk_done"]},
+  "start": "ask",
+  "nodes": [
+    {"id": "ask", "text": {"ko": "(재가 입에서 흘러나온다.) …전달. 사항.", "en": "(Ash runs from the mouth.) …Message. To deliver."}, "options": [
+      {"text": {"ko": "누구에게 가는 편지였지?", "en": "Who was the letter for?"}, "requires": ["!dead_courier_talk_q0"], "goto": "a0"},
+      {"text": {"ko": "누가 불을 질렀지?", "en": "Who set the fire?"}, "requires": ["!dead_courier_talk_q1"], "goto": "a1"},
+      {"text": {"ko": "전할 말이 더 있나?", "en": "Is there anything else to pass on?"}, "requires": ["!dead_courier_talk_q2"], "goto": "a2"},
+      {"text": {"ko": "이제 쉬세요.", "en": "Rest now."}, "goto": "rest"}
+    ]},
+    {"id": "a0", "text": {"ko": "바르탄 영주. 오드릭. 저녁의 집에서. '올해는 열로 모자랍니다.'", "en": "The lord of Vartan. Odric. From the House of Evening. 'Ten will not be enough this year.'"}, "effects": [{"type": "set_flag", "flag": "dead_courier_talk_q0"}, {"type": "xp", "add": 40}], "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
+    ]},
+    {"id": "a1", "text": {"ko": "재를 두른 자들. 숲을 태웠다. 숨을 데를 없앴다. 나는 숨어 있었다.", "en": "The ones who wear ash. They burned the woods. So there'd be nowhere to hide. I was hiding."}, "effects": [{"type": "set_flag", "flag": "dead_courier_talk_q1"}], "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
+    ]},
+    {"id": "a2", "text": {"ko": "집에. 늦는다고. …많이 늦는다고.", "en": "Home. Tell them I'll be late. …Very late."}, "effects": [{"type": "set_flag", "flag": "dead_courier_talk_q2"}], "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "ask"}
+    ]},
+    {"id": "rest", "text": {"ko": "(손가락이 가방 끈에서 풀린다.)", "en": "(The fingers let go of the satchel strap.)"}, "effects": [{"type": "set_flag", "flag": "dead_courier_talk_done"}], "end": true}
+  ],
+  "source": "original"
+}

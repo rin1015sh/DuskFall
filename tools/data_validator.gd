@@ -94,9 +94,82 @@ func run() -> bool:
 	_check_caps()
 	_check_magic_items()
 	_check_names()
+	_check_talk_tokens()
+	_check_deeds()
 	_check_scripts()
 	_check_banned_names()
 	return errors.is_empty()
+
+
+# ---------- 3-3. 대화 조건의 말머리 토큰(class:cleric 등 — talk_tokens.gd) ----------
+
+func _check_talk_tokens() -> void:
+	var TalkTokens: Variant = load("res://scripts/rules/talk_tokens.gd")
+	var exists := func(kind: String, id: String) -> bool:
+		return entries.get(kind, {}).has(id) or (kind == "item" and (entries.get("weapon", {}).has(id) or entries.get("armor", {}).has(id)))
+	for bid: String in entries.get("banter", {}):
+		for t: String in entries["banter"][bid]["entry"].get("when", []):
+			for k: String in t.trim_prefix("!").split("|"):
+				if TalkTokens.is_token(k) and TalkTokens.problem(k, exists) != "":
+					errors.append("잡담 '%s': 조건 '%s' — %s" % [bid, k, TalkTokens.problem(k, exists)])
+	for vid: String in entries.get("vow", {}):
+		if not entries.get("condition", {}).has(str(entries["vow"][vid]["entry"]["condition"])):
+			errors.append("약속 '%s': 없는 상태 '%s'" % [vid, entries["vow"][vid]["entry"]["condition"]])
+	for rid: String in entries.get("recipe", {}):
+		for item: String in [rid] + entries["recipe"][rid]["entry"]["needs"].keys():
+			if not exists.call("item", item):
+				errors.append("제조법 '%s': 없는 아이템 '%s'" % [rid, item])
+	for did: String in entries.get("dialogue", {}):
+		var reqs: Array = []
+		_requires_in(entries["dialogue"][did]["entry"], reqs)
+		for t: String in reqs:
+			for k: String in t.trim_prefix("!").split("|"):
+				if TalkTokens.is_token(k) and TalkTokens.problem(k, exists) != "":
+					errors.append("대화 '%s': 조건 '%s' — %s" % [did, k, TalkTokens.problem(k, exists)])
+
+
+## 공동체·사건·품(deeds.gd·law.gd·pickpocket.gd)이 가리키는 것이 있는지
+func _check_deeds() -> void:
+	var coms: Dictionary = entries.get("community", {})
+	var item_ok := func(id: String) -> bool: return id == "gold" or ["item", "weapon", "armor"].any(func(k: String) -> bool: return entries.get(k, {}).has(id))
+	for id: String in coms:
+		for n: String in coms[id]["entry"].get("neighbors", []):
+			if not coms.has(n):
+				errors.append("공동체 '%s': 이웃 '%s'이(가) 없다" % [id, n])
+	for id: String in entries.get("deed", {}):
+		for c: String in entries["deed"][id]["entry"].get("standing", {}):
+			if not coms.has(c):
+				errors.append("사건 '%s': 공동체 '%s'이(가) 없다" % [id, c])
+	for id: String in entries.get("pocket", {}):
+		for r: Dictionary in entries["pocket"][id]["entry"]["items"]:
+			if not item_ok.call(str(r["item"])):
+				errors.append("품 '%s': 아이템 '%s'이(가) 없다" % [id, r["item"]])
+	for id: String in entries.get("loot_table", {}):
+		var t: Dictionary = entries["loot_table"][id]["entry"]
+		for r: Dictionary in t.get("rolls", []) + ([t] if t.has("item") else []):
+			if not item_ok.call(str(r["item"])):
+				errors.append("전리품 '%s': 아이템 '%s'이(가) 없다" % [id, r["item"]])
+			elif t.has("rolls") and str(entries.get("item", {}).get(r["item"], {}).get("entry", {}).get("category", "")) == "magic":
+				errors.append("전리품 '%s': 표에는 마법 장비를 넣지 않는다('%s')" % [id, r["item"]])
+	for id: String in entries.get("shop", {}):
+		for sp: Dictionary in entries["shop"][id]["entry"].get("special", []):
+			if not item_ok.call(str(sp["item"])):
+				errors.append("상점 '%s': 고유 물건 '%s'이(가) 없다" % [id, sp["item"]])
+		var c := str(entries["shop"][id]["entry"].get("community", ""))
+		if c != "" and not coms.has(c):
+			errors.append("상점 '%s': 공동체 '%s'이(가) 없다" % [id, c])
+
+
+func _requires_in(v: Variant, out: Array) -> void:
+	if v is Array:
+		for x: Variant in v:
+			_requires_in(x, out)
+	elif v is Dictionary:
+		for k: String in v:
+			if k == "requires" and v[k] is Array:
+				out.append_array(v[k])
+			else:
+				_requires_in(v[k], out)
 
 
 # ---------- 3-4. 화면 텍스트: 이름은 ko·en 둘 다(CLAUDE.md 작업 규칙) ----------

@@ -305,7 +305,7 @@
    "facing": [0, 1],
    "when": ["!leonic_recruited"]
   },
-  {"id": "ida", "cell": [58, 104], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "dialogue": "tis_ida", "faction": "refugees", "facing": [1, 0]},
+  {"id": "ida", "story_id": "ida", "cell": [58, 104], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "dialogue": "tis_ida", "faction": "refugees", "facing": [1, 0]},
   {
    "id": "tis",
    "cell": [59, 105],
@@ -315,8 +315,8 @@
    "facing": [-1, 0],
    "when": ["tis_fled_toll", "!tis_recruited", "!dead_tis"]
   },
-  {"id": "bors", "cell": [49, 101], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "dialogue": "torvan_bors", "faction": "refugees", "facing": [0, -1], "when": ["!torvan_captain_killed"]},
-  {"id": "mio_mother", "cell": [62, 87], "monster": "commoner", "team": "neutral", "name": {"ko": "미오의 어머니", "en": "Mio's Mother"}, "dialogue": "bruna_mio", "faction": "refugees", "facing": [0, 1]},
+  {"id": "bors", "story_id": "bors", "cell": [49, 101], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "dialogue": "torvan_bors", "faction": "refugees", "facing": [0, -1], "when": ["!torvan_captain_killed"]},
+  {"id": "mio_mother", "cell": [62, 87], "monster": "commoner", "team": "neutral", "name": {"ko": "미오의 어머니", "en": "Mio's Mother"}, "dialogue": "bruna_mio", "faction": "refugees", "facing": [0, 1], "story_id": "mio_mother"},
   {
    "id": "torvan",
    "cell": [86, 105],
@@ -400,17 +400,7 @@
    "facing": [0, 1],
    "when": ["goblins_sold"]
   },
-  {
-   "id": "odric",
-   "cell": [108, 94],
-   "monster": "odric_vartan",
-   "team": "neutral",
-   "dialogue": "tithe_night",
-   "faction": "vartan",
-   "facing": [-1, 0],
-   "when": ["!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"],
-   "retreat": {"at_hp": 0.25, "with_faction": true, "set": ["odric_yielded", "act1_refugees_saved"], "line": {"ko": "…그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다.", "en": "...Enough. Take them. One year. After that, they're yours to answer for."}}
-  },
+  {"id": "odric", "cell": [108, 94], "monster": "odric_vartan", "team": "neutral", "dialogue": "tithe_night", "faction": "vartan", "facing": [-1, 0], "when": ["!act1_refugees_saved", "!act1_refugees_given", "!act1_odric_blackmailed"], "retreat": {"at_hp": 0.25, "with_faction": true, "set": ["odric_yielded", "act1_refugees_saved"], "line": {"ko": "…그만. 데려가라. 일 년이다. 일 년 뒤엔 너희 몫이다.", "en": "...Enough. Take them. One year. After that, they're yours to answer for."}}, "story_id": "odric"},
   {
    "id": "iren",
    "cell": [110, 97],
@@ -590,7 +580,7 @@
   },
   {"id": "amber_wraith_0", "cell": [139, 45], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 1]},
   {"id": "amber_wraith_1", "cell": [141, 51], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 1]},
-  {"id": "amber_wraith_2", "cell": [135, 53], "monster": "amber_wraith", "faction": "amber_dead", "facing": [-1, 1]}
+  {"id": "amber_wraith_2", "cell": [135, 53], "monster": "ghoul", "faction": "amber_dead", "facing": [-1, 1], "name": {"ko": "돌아오지 못한 말몰이", "en": "The Drover Who Never Came Back"}}
  ],
  "waypoints": [
   {"id": "march_road", "cell": [10, 128], "name": {"ko": "영지 들머리", "en": "March Road"}},

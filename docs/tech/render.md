@@ -225,3 +225,8 @@
 - **하늘·물안개** void_sky(절벽 끝 아래 하늘), 폭포·안개.
 - **땅 빛깔**(맵 art): `limewash` {재질: [r, g, b, 덮는 정도]} 재질 물들이기, `meadow_look` "wheat"(금빛 이삭)·"ash"(탄 땅 — 풀이 드물다), `surface_tint` {표면: [r, g, b]} 표면 빛깔(얼음 규칙을 쓰는 녹은 유리 흙), `surround` {biome, wall·low·far·floor}로 둘레 나무까지 바꾼다.
 - **구역 빛 대본** `art.moods` [{zone | rect | when, exposure, tint, shadow}] — 서 있는 자리의 빛으로 천천히 옮겨 간다. 티끌 종류 `ember`(떠오르는 불씨).
+
+## 인물 돋보이기 (2026-12-25)
+
+- `actor_focus`: 캐릭터 한 칸쯤 안쪽 배경의 튀는 밝은 점만 이웃 평균으로 가라앉힌다. `actor_lift`: 어두운 자리에서 인형만 조금 올린다. 인물 외곽선은 없다(기존 결정).
+- 큰 볼거리 march_mesh의 `curtain`은 `flip`이면 너머가 서쪽이다(먹힌 바르탄).
