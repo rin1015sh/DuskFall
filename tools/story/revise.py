@@ -16,7 +16,7 @@ import glob, json, os, re, sys
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 _dec = json.JSONDecoder()
-TAGS = ("b", "red", "gold", "shout", "shake", "tremble", "whisper", "slow", "wave", "drop", "fade")  # scenes/ui/talk_text.gd TAGS와 같게
+TAGS = ("b", "red", "gold", "shout", "shake", "tremble", "whisper", "slow", "wave", "drop", "fade", "letter")  # scenes/ui/talk_text.gd TAGS와 같게
 TAG = re.compile(r"\[(/?)([a-z]+)\]")
 NAMED = re.compile(r"(?:^|(?<=[.?!…」]) ?)([^.?!…「」:]{1,24}): ?(?=「)")
 
@@ -100,9 +100,11 @@ def plain(t):
 def sentences(ko):
     """화면이 자르는 쪽과 같게: (말인가, 문장)"""
     out = []
+    letters = {plain(x).strip("「」 ") for x in re.findall(r"\[letter\](.*?)\[/letter\]", ko)}
     for part in re.findall(r"「[^」]*」|[^「]+", NAMED.sub(" ", plain(ko))):
         said = part[0] == "「"
-        for x in re.split(r"(?<=[.?!]) | / ", part.strip("「」 ")):
+        body = part.strip("「」 ")
+        for x in re.split(r" / " if body in letters else r"(?<=[.?!]) | / ", body):
             if not x.strip(): continue
             if out and out[-1][0] == said and len(out[-1][1]) <= 6: out[-1] = (said, out[-1][1] + " " + x.strip())
             else: out.append((said, x.strip()))

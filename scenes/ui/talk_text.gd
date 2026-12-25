@@ -2,7 +2,7 @@ extends RefCounted
 ## 대화·서술 글의 모양. 데이터는 `서술 「말」 서술`(영어는 서술 "말") 한 가지로 쓰고, 화면은 그것을 **한 문장짜리 쪽**으로 잘라 차례로 보여 준다(2026-12-25).
 ##   말의 임자가 대화 상대가 아니면 `이름: 「말」` — 이름은 글에서 빠지고 쪽의 이름표가 된다.
 ## 연출 표식(성우가 없는 대신 글자가 연기한다 — 쓰는 법은 docs/story/VOICE_GUIDE.md 0.5):
-##   [b]굵게 [red]피·위협 [gold]해·낙인 [shout]고함(크게·거칠게 흔들림·창이 튐) [shake]분노의 떨림 [tremble]두려움의 잔떨림
+##   [b]굵게 [red]피·위협 [gold]해·낙인 [shout]고함(굵게·거칠게 흔들림·창이 튐) [shake]분노의 떨림 [tremble]두려움의 잔떨림
 ##   [whisper]속삭임(작고 흐리게) [slow]또박또박 [wave]꿈·노래의 일렁임 [drop]한 글자씩 내리꽂힘 [fade]꺼져 가는 목소리
 ## 글만 다룬다 — 규칙도 노드도 모른다.
 
@@ -17,14 +17,15 @@ const TAGS := {
 	"b": ["[b]", "[/b]"],
 	"red": ["[color=#e5503f]", "[/color]"],
 	"gold": ["[color=#f2c35c]", "[/color]"],
-	"shout": ["[font_size=27][b][jolt level=3.2]", "[/jolt][/b][/font_size]"],
+	"shout": ["[b][jolt level=2.6]", "[/jolt][/b]"],
 	"shake": ["[b][jolt level=1.8]", "[/jolt][/b]"],
 	"tremble": ["[shiver level=1.0]", "[/shiver]"],
-	"whisper": ["[font_size=15][color=#a89f8fcc]", "[/color][/font_size]"],
+	"whisper": ["[font_size=12][color=#a89f8fcc]", "[/color][/font_size]"],
 	"slow": ["", ""],
 	"wave": ["[sway level=2.6]", "[/sway]"],
 	"drop": ["[b][slam]", "[/slam][/b]"],
 	"fade": ["[dying]", "[/dying]"],
+	"letter": ["", ""],  # 편지·문서: 문장이 아니라 문단(" / ")마다 넘긴다
 }
 const CPS := 32.0            # 1초에 나오는 글자(보통)
 const PAUSE := {",": 0.10, ".": 0.20, "?": 0.22, "!": 0.16, "…": 0.30, "—": 0.24}
@@ -77,7 +78,8 @@ static func parts(text: String) -> Array:
 
 
 ## 한 문장씩 자른 쪽들: [{"speech", "who"(이름표 — "" = 대화 상대), "text"(맨 글), "bb", "beats": [글자마다 걸리는 초], "shout"}]
-static func pages(text: String) -> Array:
+## papers = 말이 모두 적힌 글이다(조사 결과) — 「」 안은 문단째
+static func pages(text: String, papers := false) -> Array:
 	var raw: Array = []  # [{"speech", "who", "cells"}]
 	var cur: Array = []
 	var speech := false
@@ -99,7 +101,7 @@ static func pages(text: String) -> Array:
 			part += 1
 		elif not c["quote"]:
 			cur.append(c)
-			if _ends(all, i):
+			if _ends(all, i) and not (papers and speech):
 				_push(raw, speech, who if speech else "", cur, part)
 				cur = []
 	_push(raw, speech, who if speech else "", cur, part)
@@ -140,7 +142,7 @@ static func _take_name(cs: Array) -> String:
 
 ## 여기서 문장이 끝나는가: 마침표·물음표·느낌표 뒤가 빈칸이나 끝. 말줄임표는 머뭇거림이라 자르지 않는다.
 static func _ends(all: Array, i: int) -> bool:
-	if not str(all[i]["ch"]) in [".", "?", "!"]:
+	if not str(all[i]["ch"]) in [".", "?", "!"] or "letter" in all[i]["tags"]:
 		return false
 	if i + 1 >= all.size():
 		return true

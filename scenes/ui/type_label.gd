@@ -20,12 +20,19 @@ var born: Array = []  # 글자마다 나온 시각(초)
 var clock := 0.0
 var _debt := 0.0
 var _shown := 0
+var _from := 0  # 지금 줄이 시작하는 글자 번호
 var _voice: Node
-var size_px := 19
 
 
-func _init(px := 19) -> void:
-	size_px = px
+func _init(px := 14) -> void:
+	_fonts()
+	add_theme_font_override("normal_font", load(S.FONT_BODY))
+	add_theme_font_override("bold_font", _bold)
+	add_theme_font_override("italics_font", _tale)  # 서술 줄은 [i]로 감싼다
+	add_theme_font_override("bold_italics_font", _tale_bold)
+	for k: String in ["normal", "bold", "italics", "bold_italics"]:
+		add_theme_font_size_override(k + "_font_size", px)
+	add_theme_constant_override("line_separation", 5)
 	bbcode_enabled = true
 	fit_content = true
 	scroll_active = false
@@ -52,24 +59,27 @@ static func _fonts() -> void:
 	_tale_bold.variation_embolden = 0.9
 
 
-func play(p: Dictionary, speaker := "") -> void:
-	_fonts()
+## 쪽을 튼다. keep = 앞 글을 남기고 그 아래 새 줄로 잇는다(대화창). lead = 줄 앞에 바로 보이는 꾸민 글(끼어든 사람 이름 등)
+func play(p: Dictionary, speaker := "", keep := false, lead := "") -> void:
 	page = p
 	var tale: bool = not p["speech"]
-	add_theme_font_override("normal_font", _tale if tale else load(S.FONT_BODY))
-	add_theme_font_override("bold_font", _tale_bold if tale else _bold)
-	for k: String in ["normal_font_size", "bold_font_size"]:
-		add_theme_font_size_override(k, size_px + (1 if tale else 0))
-	add_theme_constant_override("line_separation", 5)
-	clear()
-	append_text(p["bb"])
-	born = []
-	born.resize(p["beats"].size())
-	born.fill(-1.0)
-	clock = 0.0
+	if keep:
+		finish()
+		append_text("\n")
+	else:
+		clear()
+		born = []
+		clock = 0.0
+	if lead != "":
+		append_text(lead)
+	_from = get_total_character_count()
+	append_text("[i]%s[/i]" % p["bb"] if tale else str(p["bb"]))
+	born.resize(_from + p["beats"].size())
+	for i in range(_from, born.size()):
+		born[i] = -1.0
 	_debt = 0.0
-	_shown = 0
-	visible_characters = 0
+	_shown = _from
+	visible_characters = _from
 	typing = true
 	if _voice != null:
 		_voice.who("" if tale else speaker)
@@ -101,9 +111,9 @@ func _process(delta: float) -> void:
 		return
 	_debt += minf(delta, 0.1) * Settings.type_rate()
 	while _shown < born.size() and _debt > 0.0:
-		_debt -= float(page["beats"][_shown])
+		_debt -= float(page["beats"][_shown - _from])
 		born[_shown] = clock
-		if _voice != null and str(page["text"][_shown]).strip_edges() != "":
+		if _voice != null and str(page["text"][_shown - _from]).strip_edges() != "":
 			_voice.tick(_shown)
 		_shown += 1
 	visible_characters = _shown

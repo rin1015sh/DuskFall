@@ -1,6 +1,7 @@
 extends "res://tests/test_case.gd"
 ## 이야기 글이 플레이어에게 보이는가(2026-12-25 내러티브 개편): 서술·말 가르기, 나레이터 상자, 전투로 넘어가는 말, 판정 글.
 
+const TypeLabel := preload("res://scenes/ui/type_label.gd")
 const TalkText := preload("res://scenes/ui/talk_text.gd")
 const Narration := preload("res://scenes/ui/narration_box.gd")
 const DeviceText := preload("res://scenes/ui/device_text.gd")
@@ -139,6 +140,28 @@ func test_pages_hold_one_sentence() -> void:
 	var en := TalkText.pages("He waits... then nods. \"What? No.\" Odric: \"Come in.\"")
 	assert_eq(en.map(func(x: Dictionary) -> String: return x["text"]), ["He waits... then nods.", "What? No.", "Come in."])
 	assert_eq(en[2]["who"], "Odric")
+
+
+## 편지는 문단(" / ")째, 조사 결과의 적힌 글은 「」째 넘긴다
+func test_letters_turn_by_paragraph() -> void:
+	var p := TalkText.pages("봉투를 엽니다. 「[letter]잘 지내니. 나는 잘 있다. / 봄에 보자. — 엄마[/letter]」 글씨가 흐립니다.")
+	assert_eq(p.map(func(x: Dictionary) -> String: return x["text"]), ["봉투를 엽니다.", "잘 지내니. 나는 잘 있다.", "봄에 보자. — 엄마", "글씨가 흐립니다."])
+	assert_eq(TalkText.pages("종이가 있습니다. 「오늘. 내일. 모레까지.」", true).size(), 2)
+
+
+## 대화창: 앞 줄을 남기고 새 줄만 타자로 나온다. 글자 번호와 박자가 어긋나지 않는다
+func test_lines_stack_up() -> void:
+	var l := TypeLabel.new()
+	Engine.get_main_loop().root.add_child(l)
+	var p := TalkText.pages("문이 [b]열립니다.[/b] 「[shout]누구야![/shout]」")
+	l.play(p[0])
+	l.play(p[1], "문지기", true, "[color=#ffffff]문지기:[/color] ")
+	assert_eq(l.get_total_character_count(), l.born.size(), "글자 수 = 박자 수")
+	assert_eq(l.get_parsed_text(), "문이 열립니다.\n문지기: 누구야!")
+	assert_true(l.typing and l.visible_characters == l.born.size() - 4, "앞 줄과 이름은 보이고 새 줄은 아직")
+	l.finish()
+	assert_false(l.typing)
+	l.free()
 
 
 ## 연출 표식: 문장을 넘어가도 이어지고, 맨 글에는 남지 않는다

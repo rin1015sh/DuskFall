@@ -65,3 +65,18 @@ func test_spent_trap_untouched_and_doorway_blocked() -> void:
 	assert_true(r["ok"], "레버는 당겨진다")
 	assert_true(Doors.is_open(g.object_at(DOOR)), "문간에 누가 있으면 문은 닫히지 않는다")
 	assert_true(str(r["notes"]).contains("문간"))
+
+
+## 전투에서 언 사람도 탐험 시간이 한 번(6초) 가면 풀려 장치를 다룬다(호박 평원 왕실 등잔 — 2026-12-25)
+func test_frozen_thaws_and_pulls() -> void:
+	var w := _world()
+	var p := make_creature({"team": "party"})
+	w["grid"].place(p, Vector2i(1, 0))
+	p.apply_condition("wet")
+	p.apply_condition("chilled")
+	assert_true(p.has_condition("frozen"))
+	assert_eq(Levers.why_not(w, LEVER, p), "행동할 수 없다", "언 동안에는 못 다룬다")
+	var tm: Node = own(load("res://scripts/rules/turn_manager.gd").new())
+	tm.world = w
+	tm.tick()
+	assert_eq(Levers.why_not(w, LEVER, p), "", "6초 뒤에는 다룬다")

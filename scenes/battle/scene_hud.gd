@@ -321,7 +321,7 @@ func _build_ui() -> void:
 	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dh.add_child(dv)
 	s.dlg_text = TypeLabel.new()
-	s.dlg_text.custom_minimum_size = Vector2(520, 66)
+	s.dlg_text.custom_minimum_size = Vector2(520, 44)
 	dv.add_child(s.dlg_text)
 	s.dialog_ui.pages = DialogPages.new(s)
 	s.dialog_ui.pages.setup(dv)

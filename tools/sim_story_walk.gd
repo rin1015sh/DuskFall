@@ -644,9 +644,20 @@ func _sort_bags() -> void:
 		I.update_load(p)
 
 
+## 실제 화면은 6초마다 시간이 가서 얼거나 넘어진 사람이 풀린다. 여기서는 시간이 안 가므로 앞사람이 못 움직이면 풀릴 때까지 틱을 준다
+func _thaw() -> void:
+	for _i in 10:
+		if not leader().is_incapacitated() or w["turns"].in_combat:
+			return
+		ex.tick()
+		_drain()
+	bug("[이상] 앞사람 %s가 1분이 지나도 못 움직인다: %s" % [leader().label(), leader().conditions.map(func(x: Dictionary) -> String: return "%s %d턴" % [x["id"], int(x["turns_left"])])])
+
+
 func _do(a: Dictionary) -> void:
 	var c: Vector2i = a["cell"]
 	var I: Variant = R["interact"]
+	_thaw()
 	match str(a["kind"]):
 		"talk":
 			var n: Node = a["who"]

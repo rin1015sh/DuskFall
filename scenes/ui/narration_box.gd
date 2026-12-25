@@ -64,7 +64,7 @@ func hear(text: Dictionary, title: Dictionary) -> void:
 func tell(text: String, title := "") -> void:
 	if text.strip_edges() == "" or queue.any(func(r: Dictionary) -> bool: return r["text"] == text and r["title"] == title):
 		return
-	queue.append({"title": title, "text": text, "pages": TalkText.pages(text)})
+	queue.append({"title": title, "text": text, "pages": TalkText.pages(text, true)})
 	if queue.size() == 1:
 		_show(0)
 

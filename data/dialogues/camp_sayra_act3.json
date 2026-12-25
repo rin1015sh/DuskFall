@@ -102,8 +102,8 @@
     {
       "id": "letter",
       "text": {
-        "ko": "당신은 편지를 받아 읽습니다. 마로크의 편지: 「사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크」",
-        "en": "You take the letter and read it. Marok's letter: \"Sayra. At the top, if anyone reaches for the sun — whoever it is, even the one with the wick — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok\""
+        "ko": "당신은 편지를 받아 읽습니다. 마로크의 편지: 「[letter]사이라. 꼭대기에서 누군가 해에 손을 뻗으면 — 그게 누구든, 심지를 지닌 그 아이라도 — [red]쏘아라.[/red] 해를 잡는 손이 없어야 해가 진다. 너만 할 수 있다. 미안하다. — 마로크[/letter]」",
+        "en": "You take the letter and read it. Marok's letter: \"[letter]Sayra. At the top, if anyone reaches for the sun — whoever it is, even the one with the wick — [red]shoot.[/red] The sun sets only if no hand catches it. Only you can do it. I'm sorry. — Marok[/letter]\""
       },
       "options": [
         {

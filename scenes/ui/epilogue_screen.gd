@@ -134,7 +134,7 @@ func _build_panel(root: Control) -> void:
 	row.add_child(col)
 	who_name = S.title("", 24)
 	col.add_child(who_name)
-	text = TypeLabel.new(21)
+	text = TypeLabel.new(20)
 	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	col.add_child(text)

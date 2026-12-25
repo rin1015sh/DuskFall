@@ -172,7 +172,7 @@ const OPTIONS_MAX := 330.0
 func _fit_options() -> void:
 	await s.get_tree().process_frame  # 지운 단추가 빠지고 글 높이가 정해진 뒤
 	var sc: ScrollContainer = s.dlg_options.get_parent()
-	var room := clampf(s.get_viewport().get_visible_rect().size.y - 90.0 - s.dlg_text.get_combined_minimum_size().y - 60.0, 120.0, OPTIONS_MAX)
+	var room := clampf(s.get_viewport().get_visible_rect().size.y - 90.0 - pages.roll.custom_minimum_size.y - 60.0, 120.0, OPTIONS_MAX)
 	sc.custom_minimum_size.y = minf(s.dlg_options.get_combined_minimum_size().y, room)
 	sc.scroll_vertical = 0
 	s.dlg_panel.reset_size()
