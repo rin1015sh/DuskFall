@@ -1,0 +1,44 @@
+{
+  "schema": "dialogue_v1",
+  "id": "tower_captain",
+  "note_ko": "잿개울 고원 탑의 산적 두목 하르트 벤. 옛 국경 수비대 하사. 말로 끝내면 싸움에서 나올 검을 제 손으로 준다(두 번 주지 않는다).",
+  "speaker": {"ko": "두목 하르트 벤", "en": "Captain Hart Venn"},
+  "attitude": "hostile",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "(탑 그늘에서 사내 하나가 칼날을 갈고 있다. 일어서지는 않는다.) 다리에서 막혔어야 할 사람들이군. 막은 놈들이 졸았거나, 너희가 말을 잘하거나.", "en": "(A man sits in the tower's shade, honing a blade. He doesn't get up.) You should've been stopped at the bridge. Either my lads were asleep, or you talk well."}, "options": [
+      {"text": {"ko": "당신이 불렀다고 둘러댔는데.", "en": "We told them you sent for us."}, "requires": ["tower_bluff"], "goto": "bluffed"},
+      {"text": {"ko": "(옛 순찰 노래의 첫 줄을 흥얼거린다) 일곱째 순찰, 해 기우는 쪽을…", "en": "(Hum the first line of the old patrol song) Seventh patrol, toward the sinking sun…"}, "requires": ["captain_was_guard|class:bard|background:soldier"], "goto": "song"},
+      {"text": {"ko": "왜 하필 이 탑이에요?", "en": "Why this tower, of all places?"}, "goto": "why"},
+      {"text": {"ko": "[위협] 부하가 둘 남았네. 셈해 봐.", "en": "[Intimidation] You've two men left. Do the sums."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 15}, "success": "leave_cold", "fail": "fight"},
+      {"text": {"ko": "칼 다 갈았으면 일어나.", "en": "If that blade's sharp enough, stand up."}, "goto": "fight"}
+    ]},
+    {"id": "bluffed", "text": {"ko": "내가? (처음으로 웃는다) 그 말에 비켜섰다고. 석 달 가르쳤는데. …배짱은 마음에 든다. 앉아. 칼은 손 닿는 데 둬도 돼. 나도 그럴 거니까.", "en": "I did? (He laughs for the first time.) And they stepped aside for that. Three months I've trained them. …I like the nerve. Sit. Keep your blade in reach. I'll do the same."}, "options": [
+      {"text": {"ko": "왜 하필 이 탑이에요?", "en": "Why this tower, of all places?"}, "goto": "why"},
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "why", "text": {"ko": "여기가 내 초소였다. 스무 해. 저 석상 보이나? 머리는 내가 떼었어. 해가 멈춘 이듬해에 봉급이 끊겼고, 그다음 해엔 명령이 끊겼다. 아무도 해산하라고 하지 않았지. 그냥 다들 잊었어.", "en": "This was my post. Twenty years. See that statue? I took the head off. The year after the sun stopped, the pay stopped. The year after that, the orders. Nobody ever told us to stand down. They just forgot."}, "options": [
+      {"text": {"ko": "해산하십시오. 그 말을 아무도 안 했다면 내가 하겠습니다.", "en": "Stand down, then. If nobody ever said it, I will."}, "requires": ["class:fighter|class:paladin|background:soldier|background:noble"], "goto": "stand_down"},
+      {"text": {"ko": "[역사] 규정에는 있어요. 삼 년 동안 명령이 없으면, 초소의 마지막 하사가 스스로 해산을 명한다.", "en": "[History] It's in the regulations. Three years without orders, and the last sergeant at the post may dismiss it himself."}, "check": {"ability": "int", "skill": "history", "dc": 13}, "success": "stand_down", "fail": "no_rule"},
+      {"text": {"ko": "다리에서 받은 돈으로 뭘 하려고요?", "en": "What's the toll money for?"}, "goto": "money"},
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "no_rule", "text": {"ko": "그런 규정 없어. 규정집은 내가 다 외웠다. (칼을 다시 갈기 시작한다) 그래도 지어낸 놈은 네가 처음이군.", "en": "There's no such rule. I know the book by heart. (He goes back to the blade.) You're the first to make one up, though."}, "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "money", "text": {"ko": "밀린 봉급. 여섯 사람분. 셋은 죽었으니까 그 집에 보내야지. …계산은 정확해. 이자는 안 붙였어.", "en": "Back pay. Six men's worth. Three are dead, so it goes to their families. …The figures are right. I didn't add interest."}, "options": [
+      {"text": {"ko": "(금화 60닢을 내려놓는다) 이걸로 끝내요.", "en": "(Set down 60 gold) Let this be the end of it."}, "goto": "paid", "cost_gold": 60},
+      {"text": {"ko": "[통찰] 이미 다 찼죠? 그런데 못 떠나는 거잖아요.", "en": "[Insight] You've already got it all, haven't you? You just can't leave."}, "check": {"ability": "wis", "skill": "insight", "dc": 14}, "success": "stand_down", "fail": "fight"},
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "song", "text": {"ko": "(칼 가는 소리가 멎는다. 그가 둘째 줄을 받는다. 목이 쉬었다. 탑 위의 부하가 셋째 줄을 부른다. 음은 하나도 안 맞는다.) …저녁이 오면 문을 닫고. 종이 울리면. (끝줄은 아무도 부르지 않는다.)", "en": "(The honing stops. He takes the second line, hoarse. A man up in the tower sings the third. Not one of them is in tune.) …When evening comes, close the gate. When the bell rings. (Nobody sings the last line.)"}, "options": [
+      {"text": {"ko": "종이 울리면 문을 열어라.", "en": "When the bell rings, open it."}, "goto": "stand_down"},
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "stand_down", "text": {"ko": "(그가 일어선다. 옷깃을 여민다. 단추가 두 개 없다.) 일곱째 초소, 해산. (아무도 움직이지 않는다. 그가 한 번 더, 조금 작게 말한다.) 해산이라니까, 이놈들아. (검을 칼집째 당신에게 내민다.) 관물이다. 반납할 데가 없으니 네가 받아.", "en": "(He stands. Straightens his collar. Two buttons are missing.) Seventh post, dismissed. (No one moves. He says it again, a little quieter.) I said dismissed, you louts. (He holds the sword out to you, scabbard and all.) Crown property. Nowhere left to return it, so you take it."}, "effects": [{"type": "set_flag", "flag": "tower_stood_down"}, {"type": "give_item", "item": "longsword_plus_1", "count": 1}, {"type": "pacify"}], "end": true},
+    {"id": "paid", "text": {"ko": "(세지 않는다. 자루 하나에 넣고 묶는다.) 여섯 집에 열 닢씩. 됐군. 탑은 비울 테니 석상이나 잘 봐 줘. 머리는 우물에 있다.", "en": "(He doesn't count it. He puts it in a sack and ties the neck.) Ten apiece, six houses. That does it. The tower's yours. Look after the statue. The head's down the well."}, "effects": [{"type": "gold", "add": -60}, {"type": "set_flag", "flag": "tower_paid_off"}, {"type": "xp", "add": 50}, {"type": "pacify"}], "end": true},
+    {"id": "leave_cold", "text": {"ko": "(그가 부하들을 본다. 한 사람은 열아홉쯤 되었다.) …셈은 됐다. 너희 이겼어. 이 녀석들 등은 찌르지 마라. (그들이 북쪽 비탈로 내려간다. 아무도 뒤돌아보지 않는다.)", "en": "(He looks at his men. One of them is about nineteen.) …Sums are done. You win. Don't stab these lads in the back. (They go down the northern slope. None of them looks behind.)"}, "effects": [{"type": "set_flag", "flag": "tower_driven_off"}, {"type": "pacify"}], "end": true},
+    {"id": "fight", "text": {"ko": "그래. 말은 다 했다. (숫돌을 내려놓는다. 아주 조심스럽게.)", "en": "Right. That's all the talking. (He sets the whetstone down, very carefully.)"}, "effects": [{"type": "hostile"}], "end": true}
+  ],
+  "source": "original"
+}

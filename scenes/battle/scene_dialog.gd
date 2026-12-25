@@ -8,6 +8,7 @@ const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
+const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
 const AfterTalk := preload("res://scripts/rules/after_talk.gd")
 const Figures := preload("res://scripts/rules/figures.gd")
@@ -77,6 +78,7 @@ func _show_dialogue() -> void:
 	var me: Node = s.dlg.speaker
 	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null
 	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
+	_draw_speakers()
 	s.dlg_text.clear()
 	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
 	for l: Dictionary in s.dlg.extra_lines:
@@ -98,11 +100,41 @@ func _show_dialogue() -> void:
 			elif o["kind"] == "save":
 				tag = "  [%s DC %d]" % [o["ability"].to_upper(), o["dc"]]
 			b.text = "%d. %s%s" % [n, UiText.name_of(o["text"]), tag]
+			if o.has("tag"):  # 내가 누구라서 할 수 있는 말(talk_tokens.gd)
+				b.text = "%d. [%s] %s%s" % [n, UiText.name_of(o["tag"]), UiText.name_of(o["text"]), tag]
+				for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+					b.add_theme_color_override(k, S.GOLD)
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.pressed.connect(_choose_option.bind(o["index"]))
 			s.dlg_options.add_child(b)
 			n += 1
 	s.dlg_use_insp.text = UiText.t("use_inspiration") % int(s.world.get("inspiration", 0))
+
+
+## 말하는 사람 바꾸기: 곁의 파티원 초상 줄(누르면 그 사람이 말한다 — 선택지가 달라진다)
+func _draw_speakers() -> void:
+	var row: Node = s.dlg_me.get_parent()
+	for ch in row.get_children():
+		if ch is TextureButton:
+			ch.queue_free()
+	if s.dlg.finished:
+		return
+	for c: Node in s.dlg.speakers():
+		if c == s.dlg.speaker:
+			continue
+		var b := TextureButton.new()
+		b.texture_normal = S.face_tex(c)
+		b.custom_minimum_size = Vector2(44, 44)
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		b.modulate = Color(1, 1, 1, 0.72)
+		b.tooltip_text = UiText.t("dlg_switch") % c.label()
+		S.crisp(b)
+		b.pressed.connect(func() -> void:
+			if s.dlg.switch_speaker(c):
+				s.selected = c
+				_show_dialogue())
+		row.add_child(b)
 
 
 func _choose_option(index: int) -> void:
@@ -210,11 +242,7 @@ func _open_shop(shop_id: String, pick := "") -> void:  # pick: 캡처용(--shop=
 
 
 func _skill_name(skill: String) -> String:
-	var ko := {"sleight_of_hand": "손재주", "persuasion": "설득", "intimidation": "위협", "deception": "기만", "insight": "통찰",
-		"investigation": "조사", "arcana": "비전", "history": "역사", "perception": "지각", "survival": "생존", "athletics": "운동",
-		"acrobatics": "곡예", "stealth": "은신", "religion": "종교", "medicine": "의학", "nature": "자연", "performance": "공연",
-		"animal_handling": "동물 조련"}
-	return ko.get(skill, skill) if UiText.lang == "ko" else skill.capitalize()
+	return TalkTokens.SKILLS.get(skill, skill) if UiText.lang == "ko" else skill.capitalize()
 
 
 ## 판정 창을 띄운다: DC·보너스·성공 확률을 먼저 보여 주고(굴리기), 실패하면 영감 재굴림·전술적 판단을 고른다.

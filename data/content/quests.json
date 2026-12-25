@@ -176,6 +176,9 @@
         {"id": "tis_fled", "when": {"flag": "tis_fled_toll"}, "text": {"ko": "티스는 다리 밑으로 사라졌다.", "en": "Tis vanished under the bridge."}},
         {"id": "bluff", "when": {"flag": "tower_bluff"}, "text": {"ko": "두목이 보냈다고 둘러댔다 — 감시탑의 두목은 속지 않을지도.", "en": "Claimed the captain sent us — the captain at the tower may not be fooled."}},
         {"id": "toll_cleared", "when": {"zone_cleared": "toll"}, "text": {"ko": "통행소의 산적을 쓰러뜨렸다.", "en": "Defeated the toll bandits."}},
+        {"id": "tower_dismissed", "when": {"flag": "tower_stood_down"}, "text": {"ko": "탑의 산적은 옛 수비대였다. 스무 해 만에 해산을 명했다.", "en": "The men in the tower were the old guard. After twenty years, they were dismissed."}},
+        {"id": "tower_paid", "when": {"flag": "tower_paid_off"}, "text": {"ko": "탑의 두목에게 밀린 봉급을 채워 주었다.", "en": "Made up the captain's back pay."}},
+        {"id": "tower_ran", "when": {"flag": "tower_driven_off"}, "text": {"ko": "탑의 산적들이 북쪽 비탈로 물러났다.", "en": "The tower bandits withdrew down the northern slope."}},
         {"id": "tower", "when": {"zone_cleared": "tower"}, "text": {"ko": "감시탑 고원의 산적 두목을 처리했다.", "en": "Dealt with the bandit captain on the tower plateau."}, "completes": true}
       ],
       "source": "original"
@@ -202,9 +205,11 @@
       "desc": {"ko": "불탄 농가에 늑대가 들끓고, 숲 한쪽은 거미줄로 덮였다. 짐승들이 동쪽에서 밀려왔다.", "en": "Wolves prowl the burned farm, and part of the woods is webbed over. The beasts were pushed here from the east."},
       "start": [{"map": "ashbrook_vale"}],
       "steps": [
-        {"id": "farm", "when": {"zone_cleared": "farm"}, "text": {"ko": "불탄 농가의 늑대를 몰아냈다.", "en": "Drove the wolves from the burned farm."}},
+        {"id": "farm_spared", "when": {"flag": "vale_wolves_spared"}, "text": {"ko": "농가의 늑대는 새끼를 데리고 북쪽 강가로 갔다.", "en": "The farm wolves took their pups to the northern river."}},
+        {"id": "farm", "when": {"zone_cleared": "farm"}, "text": {"ko": "불탄 농가가 조용해졌다.", "en": "The burned farm is quiet."}},
         {"id": "dusk_wolf", "when": {"tag": "saw_dusk_wolf"}, "text": {"ko": "숲의 늑대 한 마리, 털끝이 호박빛으로 굳어 있었다. 그림자가 몸보다 길었다.", "en": "One wolf in the woods had amber-stiff fur, and a shadow longer than its body."}},
-        {"id": "grove", "when": {"zone_cleared": "grove"}, "text": {"ko": "숲의 거미 둥지를 정리했다.", "en": "Cleared the spider nests in the woods."}, "completes": true}
+        {"id": "grove_spared", "when": {"flag": "grove_spiders_spared"}, "text": {"ko": "숲의 거미와 길 하나를 나눠 쓰기로 했다.", "en": "Agreed with the spiders to share the woods, one path ours."}},
+        {"id": "grove", "when": {"zone_cleared": "grove"}, "text": {"ko": "숲길이 다시 열렸다.", "en": "The woodland path is open again."}, "completes": true}
       ],
       "source": "original"
     },

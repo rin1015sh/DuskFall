@@ -12,11 +12,13 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Goals := preload("res://scripts/rules/goals.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
+const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
 
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
 ## 캠프 대기 동료와의 대화 첫 노드에 엔진이 덧붙이는 '파티 교대' 선택지 번호(companion_talk.gd)
 const SWAP_INDEX := 1000
 const BASE_DC := 15
+const SPEAKER_REACH := 12
 
 var world: Dictionary
 var data: Dictionary
@@ -87,7 +89,12 @@ func options() -> Array:
 			row["kind"] = "save"
 			row["dc"] = int(o["save"]["dc"])
 			row["ability"] = o["save"]["ability"]
+		var tag := TalkTokens.label(world, speaker, o.get("requires", []))
+		if not tag.is_empty():
+			row["tag"] = tag
 		out.append(row)
+	# 내가 누구라서 할 수 있는 말을 앞에(번호는 데이터 순서 그대로 — 저장된 실패 기록이 밀리지 않게)
+	out = out.filter(func(r: Dictionary) -> bool: return r.has("tag")) + out.filter(func(r: Dictionary) -> bool: return not r.has("tag"))
 	if _can_swap():
 		out.append({"index": SWAP_INDEX, "kind": "swap", "text": {
 			"ko": "(파티 교대) 같이 가자. %s은(는) 캠프에서 쉰다." % speaker.label(),
@@ -97,6 +104,23 @@ func options() -> Array:
 
 func _open(o: Dictionary) -> bool:
 	return _has_all(o.get("requires", [])) and Interact.count(world, "gold", speaker) >= int(o.get("cost_gold", 0))
+
+
+## 말하는 사람 바꾸기(대화 창의 초상을 누름): 곁에 있는 산 파티원. 캠프 동료와의 대화(교대가 걸린 자리)에서는 안 된다.
+func speakers() -> Array:
+	if npc != null and npc in world.get("roster", []) + world.get("party", []):
+		return [speaker]
+	var g: Node = world["grid"]
+	return world.get("party", []).filter(func(c: Node) -> bool:
+		return c == speaker or (is_instance_valid(c) and not c.dead and c.hp > 0 and g.has_creature(c) \
+			and g.distance_between(c, speaker) <= SPEAKER_REACH))
+
+
+func switch_speaker(c: Node) -> bool:
+	if finished or not c in speakers():
+		return false
+	speaker = c
+	return true
 
 
 ## 실패한 판정은 그 상대에게 다시 할 수 없다(2026-12-24 사용자 결정 — BG3처럼 한 번뿐. 룰북 5단계)
@@ -309,18 +333,19 @@ static func pacify(w: Dictionary, fac: String, who: Node = null) -> void:
 
 
 func _has_all(tags: Array) -> bool:
-	return requires_met(world, tags)
+	return requires_met(world, tags, speaker)
 
 
 ## requires 판정(선택지·긴 휴식 대화 공용). '!x' = x가 없어야. 'a|b' = 둘 중 하나라도.
+## 'class:cleric' 같은 말머리 토큰은 말하는 사람(who)을 본다(talk_tokens.gd).
 ## '<이름>_in_party' = 그 이름의 생물이 파티에 살아 있음(동료 동행 선택지).
-static func requires_met(w: Dictionary, tags: Array) -> bool:
+static func requires_met(w: Dictionary, tags: Array, who: Node = null) -> bool:
 	for t: String in tags:
 		var neg := t.begins_with("!")
 		var body := t.substr(1) if neg else t
 		var any := false
 		for k: String in body.split("|"):
-			any = any or _has_one(w, k)
+			any = any or (TalkTokens.met(w, who, k) if TalkTokens.is_token(k) else _has_one(w, k))
 		if neg == any:
 			return false
 	return true

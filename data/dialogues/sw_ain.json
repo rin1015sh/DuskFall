@@ -1,24 +1,56 @@
 {
- "schema": "dialogue_v1",
- "id": "sw_ain",
- "note_ko": "되풀이가 풀린 뒤 깨어난 항해사. 신호·내려오기·이세른.",
- "speaker": {"ko": "항해사 아인", "en": "Ain the Navigator"},
- "attitude": "indifferent",
- "start": "greet",
- "starts": [{"requires": ["sw_line_lit"], "node": "hold"}],
- "after": [{"who": "leonic", "text": {"ko": "「남을 위해 키를 꺾은 손이다. 내 아버지가 저런 손을 가졌으면 좋았을 텐데.」", "en": "\"Those hands turned the helm for strangers. I wish my father had had hands like that.\""}, "requires": ["sw_line_lit|sw_ain_ashore"]}],
- "nodes": [
-  {"id": "greet", "text": {"ko": "키를 잡은 사람이 천천히 손가락을 편다. 스무 해 동안 쥐고 있던 손가락이다. 「…돌렸나요. 마을 쪽이었어요. 돌렸는데.」", "en": "The figure at the helm slowly uncurls fingers that have been clenched for twenty years. \"...Did I turn it? We were heading for the village. I turned the helm.\""}, "options": [{"text": {"ko": "「돌렸습니다. 마을은 무사해요.」", "en": "\"You did. The village is safe.\""}, "goto": "safe"}, {"text": {"ko": "「스무 해가 지났습니다.」", "en": "\"It's been twenty years.\""}, "goto": "years"}]},
-  {"id": "safe", "text": {"ko": "아인이 웃는다. 그러다 갑판을 본다. 아무도 없다. 웃음이 천천히 내려온다. 「다들 어디 있죠?」", "en": "Ain smiles, and then looks at the deck. There is no one there. The smile slowly fades. \"Where is everyone?\""}, "options": [{"text": {"ko": "「떨어졌습니다. 이번에는 끝까지요.」", "en": "\"They fell. This time, all the way.\""}, "goto": "crew"}]},
-  {"id": "years", "text": {"ko": "「스무 해.」 아인은 그 말을 별자리 이름처럼 되풀이한다. 「그럼 베크도, 리사도, 이렌도. 다 스무 살을 더 먹었겠네요. 아니면.」 말을 맺지 않는다.", "en": "\"Twenty years.\" Ain repeats it like the name of a constellation. \"Then Beck and Lisa and Iren are all twenty years older. Or else.\" The sentence goes unfinished."}, "options": [{"text": {"ko": "「북쪽 굴에 돌무더기 여덟이 있습니다.」", "en": "\"There are eight cairns in the cave to the north.\""}, "requires": ["sw_survivors"], "goto": "crew"}, {"text": {"ko": "「선장님은 마지막까지 배에 있었습니다.」", "en": "\"The captain stayed with the ship to the end.\""}, "goto": "crew"}]},
-  {"id": "crew", "text": {"ko": "아인은 키에 이마를 댄다. 오래. 「…우리는 하늘이 비틀려서 온 거예요. 누가 해를 잡아당기고 있었어요. 막으려고 왔는데 별판이 해가 움직인다고 믿었죠.」 고개를 든다. 「해는 지금 어떤가요?」", "en": "Ain rests a forehead against the helm for a long time. \"...We came because the sky was bending. Someone was pulling at the sun. We came to stop it, but the star table took it for granted that the sun moves.\" Ain looks up. \"How is the sun now?\""}, "options": [{"text": {"ko": "「멈췄습니다. 열다섯 해째.」", "en": "\"Stopped. Fifteen years now.\""}, "goto": "choice"}, {"text": {"ko": "(이렌) 「아인. 나야. 못 데리러 가서 미안하다.」", "en": "(Iren) \"Ain. It's me. I'm sorry I never came back for you.\""}, "requires": ["iren_in_party"], "goto": "iren"}]},
-  {"id": "iren", "text": {"ko": "아인이 이렌의 얼굴에 손을 댄다. 「늙었네. 하사.」 이렌이 웃는다. 소리 없이. 「대위였어. 마지막엔.」 「거짓말.」 「응. 거짓말이야.」 두 사람은 한참 그대로 있다.", "en": "Ain touches Iren's face. \"You got old, Sergeant.\" Iren laughs without a sound. \"I made captain, in the end.\" \"Liar.\" \"Yes. I'm lying.\" They stay like that for a while."}, "options": [{"text": {"ko": "기다린다.", "en": "Wait."}, "goto": "choice", "effects": [{"type": "set_flag", "flag": "sw_iren_met_ain"}, {"type": "xp", "add": 80}]}]},
-  {"id": "choice", "text": {"ko": "「심장은 한 번 더 쓸 수 있어요. 별계에 줄을 던질 수 있죠. 그 줄은 비틀린 하늘을 반대쪽에서 당겨요. 해를 쥔 손이 힘을 잃을 거예요. 대신 누가 키를 잡고 있어야 해요. 끝날 때까지.」 아인은 자기 손을 본다. 「저는 잡는 건 잘해요.」", "en": "\"The heart has one more use in it. I can cast a line to the astral. It would pull on the bent sky from the other side, and whoever is holding the sun would lose their grip a little. But someone has to hold the helm until it's over.\" Ain looks down at both hands. \"I'm good at holding on.\""}, "options": [{"text": {"ko": "「줄을 던져 주세요. 우리가 끝내겠습니다.」", "en": "\"Cast the line. We'll finish it.\""}, "requires": ["!sw_heart_broken"], "goto": "signal"}, {"text": {"ko": "「충분히 했습니다. 내려오세요.」", "en": "\"You've done enough. Come down.\""}, "goto": "ashore"}, {"text": {"ko": "(이세른) 「별판의 기록을 내게 주오. 같은 가정이 틀린 사람이오.」", "en": "(Isern) \"Give me the star table's records. I made the same wrong assumption.\""}, "requires": ["isern_in_party", "!sw_heart_broken"], "goto": "isern"}, {"text": {"ko": "「심장실의 파수가 길을 막고 있어요.」", "en": "\"The warden in the heart room is in the way.\""}, "requires": ["!sw_warden_down", "!sw_warden_stood", "!sw_watchword"], "goto": "word"}]},
-  {"id": "word", "text": {"ko": "「아, 그 애. 암호가 있어요. '하늘이 부르면, 우리가 간다.' 배 이름이 '대답하는 이'거든요.」 아인이 덧붙인다. 「상냥하게 말해 주세요. 스무 해를 혼자 서 있었으니까.」", "en": "\"Oh, that one. There's a watchword. 'When the sky calls, we go.' The ship is called the Answerer, you see.\" Ain adds, \"Say it kindly. It's been standing there alone for twenty years.\""}, "options": [{"text": {"ko": "「그러죠.」", "en": "\"I will.\""}, "goto": "choice", "effects": [{"type": "set_flag", "flag": "sw_watchword"}]}]},
-  {"id": "signal", "text": {"ko": "아인이 키를 돌린다. 배 밑에서 심장이 한 번 크게 뛴다. 빛 한 가닥이 하늘로 올라간다. 멈춘 해 옆을 지나, 보이지 않는 곳까지. 「걸렸어요.」 손등에 힘줄이 선다. 「가세요. 저는 여기 있을게요.」 그녀가 외투를 벗어 던져 준다. 「키를 잡을 땐 거추장스러워서요.」", "en": "Ain turns the helm. Beneath the ship the heart gives one great beat, and a thread of light climbs the sky, past the stopped sun and on out of sight. \"It's caught.\" The tendons stand out on Ain's hands. \"Go. I'll be here.\" A coat comes flying toward you. \"It gets in the way at the helm.\""}, "options": [{"text": {"ko": "외투를 받아 든다.", "en": "Catch the coat."}, "effects": [{"type": "set_flag", "flag": "sw_line_lit"}, {"type": "give_item", "item": "navigators_coat"}, {"type": "give_item", "item": "star_compass"}, {"type": "xp", "add": 200}, {"type": "end"}]}]},
-  {"id": "ashore", "text": {"ko": "아인은 키에서 손을 떼지 못한다. 한 손가락씩 떼어 주어야 한다. 열 번째 손가락이 떨어지자 빛이 꺼진다. 배가 그냥 부서진 배가 된다. 「…가볍네요.」 자기 손을 들여다보며 말한다.", "en": "Ain can't let go of the helm. You have to loosen the fingers one at a time. When the tenth comes free, the light goes out, and the ship is only a broken ship. \"...They're so light,\" Ain says, looking at those hands."}, "options": [{"text": {"ko": "같이 사다리를 내려간다.", "en": "Go down the ladder together."}, "effects": [{"type": "set_flag", "flag": "sw_signal_off"}, {"type": "set_flag", "flag": "sw_ain_ashore"}, {"type": "give_item", "item": "star_compass"}, {"type": "xp", "add": 200}, {"type": "end"}]}]},
-  {"id": "isern", "text": {"ko": "아인이 이세른을 오래 본다. 「그쪽 식에도 사람이 죽었군요.」 「일곱이오.」 이세른이 대답한다. 「아직은.」 아인이 별판에서 얇은 결정판을 뽑아 건넨다. 「그럼 이번에는 해가 안 움직인다고 놓고 푸세요.」 배의 빛이 천천히 꺼진다.", "en": "Ain looks at Isern for a long time. \"People died of your equation, too.\" \"Seven,\" Isern answers. \"So far.\" Ain draws a thin crystal plate from the star table and holds it out. \"Then this time, solve it for a sun that doesn't move.\" The ship's light slowly goes out."}, "options": [{"text": {"ko": "이세른이 두 손으로 받는다.", "en": "Isern takes it in both hands."}, "effects": [{"type": "set_flag", "flag": "sw_to_isern"}, {"type": "set_flag", "flag": "sw_signal_off"}, {"type": "set_flag", "flag": "sw_ain_ashore"}, {"type": "give_item", "item": "starheart_shard"}, {"type": "give_item", "item": "star_compass"}, {"type": "xp", "add": 200}, {"type": "end"}]}]},
-  {"id": "hold", "text": {"ko": "「아직 잡고 있어요.」 아인은 뒤를 돌아보지 않는다. 빛 한 가닥이 손 사이에서 떨린다. 「얼른 다녀오세요. 팔이 저리네요.」", "en": "\"Still holding.\" Ain doesn't look round. The thread of light trembles between two hands. \"Hurry back. My arms are going numb.\""}, "options": [{"text": {"ko": "「금방 끝내겠습니다.」", "en": "\"It won't be long.\""}, "effects": [{"type": "end"}]}]}
- ],
- "source": "original"
+  "schema": "dialogue_v1",
+  "id": "sw_ain",
+  "note_ko": "되풀이가 풀린 뒤 깨어난 항해사. 신호·내려오기·이세른.",
+  "speaker": {"ko": "항해사 아인", "en": "Ain the Navigator"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "starts": [{"requires": ["sw_line_lit"], "node": "hold"}],
+  "after": [{"who": "leonic", "text": {"ko": "「남을 위해 키를 꺾은 손이다. 내 아버지가 저런 손을 가졌으면 좋았을 텐데.」", "en": "\"Those hands turned the helm for strangers. I wish my father had had hands like that.\""}, "requires": ["sw_line_lit|sw_ain_ashore"]}],
+  "nodes": [
+    {"id": "greet", "text": {"ko": "키를 잡은 사람이 천천히 손가락을 편다. 스무 해 동안 쥐고 있던 손가락이다. 「…돌렸나요. 마을 쪽이었어요. 돌렸는데.」", "en": "The figure at the helm slowly uncurls fingers that have been clenched for twenty years. \"...Did I turn it? We were heading for the village. I turned the helm.\""}, "options": [
+      {"text": {"ko": "「돌렸습니다. 마을은 무사해요.」", "en": "\"You did. The village is safe.\""}, "goto": "safe"},
+      {"text": {"ko": "「스무 해가 지났습니다.」", "en": "\"It's been twenty years.\""}, "goto": "years"}
+    ]},
+    {"id": "safe", "text": {"ko": "아인이 웃는다. 그러다 갑판을 본다. 아무도 없다. 웃음이 천천히 내려온다. 「다들 어디 있죠?」", "en": "Ain smiles, and then looks at the deck. There is no one there. The smile slowly fades. \"Where is everyone?\""}, "options": [
+      {"text": {"ko": "「떨어졌습니다. 이번에는 끝까지요.」", "en": "\"They fell. This time, all the way.\""}, "goto": "crew"}
+    ]},
+    {"id": "years", "text": {"ko": "「스무 해.」 아인은 그 말을 별자리 이름처럼 되풀이한다. 「그럼 베크도, 리사도, 이렌도. 다 스무 살을 더 먹었겠네요. 아니면.」 말을 맺지 않는다.", "en": "\"Twenty years.\" Ain repeats it like the name of a constellation. \"Then Beck and Lisa and Iren are all twenty years older. Or else.\" The sentence goes unfinished."}, "options": [
+      {"text": {"ko": "「북쪽 굴에 돌무더기 여덟이 있습니다.」", "en": "\"There are eight cairns in the cave to the north.\""}, "requires": ["sw_survivors"], "goto": "crew"},
+      {"text": {"ko": "「선장님은 마지막까지 배에 있었습니다.」", "en": "\"The captain stayed with the ship to the end.\""}, "goto": "crew"},
+      {"text": {"ko": "「별판이 열다섯 해 앞을 기준으로 틀어져 있습니다. 당신 계산은 맞았어요. 하늘이 틀렸습니다.」", "en": "'Your chart is off by exactly fifteen years of sky. Your sums were right. The sky was wrong.'"}, "requires": ["class:wizard|background:sage|species:astran", "!tl_chart_said"], "goto": "tl_chart"}
+    ]},
+    {"id": "crew", "text": {"ko": "아인은 키에 이마를 댄다. 오래. 「…우리는 하늘이 비틀려서 온 거예요. 누가 해를 잡아당기고 있었어요. 막으려고 왔는데 별판이 해가 움직인다고 믿었죠.」 고개를 든다. 「해는 지금 어떤가요?」", "en": "Ain rests a forehead against the helm for a long time. \"...We came because the sky was bending. Someone was pulling at the sun. We came to stop it, but the star table took it for granted that the sun moves.\" Ain looks up. \"How is the sun now?\""}, "options": [
+      {"text": {"ko": "「멈췄습니다. 열다섯 해째.」", "en": "\"Stopped. Fifteen years now.\""}, "goto": "choice"},
+      {"text": {"ko": "(이렌) 「아인. 나야. 못 데리러 가서 미안하다.」", "en": "(Iren) \"Ain. It's me. I'm sorry I never came back for you.\""}, "requires": ["iren_in_party"], "goto": "iren"}
+    ]},
+    {"id": "iren", "text": {"ko": "아인이 이렌의 얼굴에 손을 댄다. 「늙었네. 하사.」 이렌이 웃는다. 소리 없이. 「대위였어. 마지막엔.」 「거짓말.」 「응. 거짓말이야.」 두 사람은 한참 그대로 있다.", "en": "Ain touches Iren's face. \"You got old, Sergeant.\" Iren laughs without a sound. \"I made captain, in the end.\" \"Liar.\" \"Yes. I'm lying.\" They stay like that for a while."}, "options": [
+      {"text": {"ko": "기다린다.", "en": "Wait."}, "goto": "choice", "effects": [{"type": "set_flag", "flag": "sw_iren_met_ain"}, {"type": "xp", "add": 80}]}
+    ]},
+    {"id": "choice", "text": {"ko": "「심장은 한 번 더 쓸 수 있어요. 별계에 줄을 던질 수 있죠. 그 줄은 비틀린 하늘을 반대쪽에서 당겨요. 해를 쥔 손이 힘을 잃을 거예요. 대신 누가 키를 잡고 있어야 해요. 끝날 때까지.」 아인은 자기 손을 본다. 「저는 잡는 건 잘해요.」", "en": "\"The heart has one more use in it. I can cast a line to the astral. It would pull on the bent sky from the other side, and whoever is holding the sun would lose their grip a little. But someone has to hold the helm until it's over.\" Ain looks down at both hands. \"I'm good at holding on.\""}, "options": [
+      {"text": {"ko": "「줄을 던져 주세요. 우리가 끝내겠습니다.」", "en": "\"Cast the line. We'll finish it.\""}, "requires": ["!sw_heart_broken"], "goto": "signal"},
+      {"text": {"ko": "「충분히 했습니다. 내려오세요.」", "en": "\"You've done enough. Come down.\""}, "goto": "ashore"},
+      {"text": {"ko": "(이세른) 「별판의 기록을 내게 주오. 같은 가정이 틀린 사람이오.」", "en": "(Isern) \"Give me the star table's records. I made the same wrong assumption.\""}, "requires": ["isern_in_party", "!sw_heart_broken"], "goto": "isern"},
+      {"text": {"ko": "「심장실의 파수가 길을 막고 있어요.」", "en": "\"The warden in the heart room is in the way.\""}, "requires": ["!sw_warden_down", "!sw_warden_stood", "!sw_watchword"], "goto": "word"}
+    ]},
+    {"id": "word", "text": {"ko": "「아, 그 애. 암호가 있어요. '하늘이 부르면, 우리가 간다.' 배 이름이 '대답하는 이'거든요.」 아인이 덧붙인다. 「상냥하게 말해 주세요. 스무 해를 혼자 서 있었으니까.」", "en": "\"Oh, that one. There's a watchword. 'When the sky calls, we go.' The ship is called the Answerer, you see.\" Ain adds, \"Say it kindly. It's been standing there alone for twenty years.\""}, "options": [
+      {"text": {"ko": "「그러죠.」", "en": "\"I will.\""}, "goto": "choice", "effects": [{"type": "set_flag", "flag": "sw_watchword"}]}
+    ]},
+    {"id": "signal", "text": {"ko": "아인이 키를 돌린다. 배 밑에서 심장이 한 번 크게 뛴다. 빛 한 가닥이 하늘로 올라간다. 멈춘 해 옆을 지나, 보이지 않는 곳까지. 「걸렸어요.」 손등에 힘줄이 선다. 「가세요. 저는 여기 있을게요.」 그녀가 외투를 벗어 던져 준다. 「키를 잡을 땐 거추장스러워서요.」", "en": "Ain turns the helm. Beneath the ship the heart gives one great beat, and a thread of light climbs the sky, past the stopped sun and on out of sight. \"It's caught.\" The tendons stand out on Ain's hands. \"Go. I'll be here.\" A coat comes flying toward you. \"It gets in the way at the helm.\""}, "options": [
+      {"text": {"ko": "외투를 받아 든다.", "en": "Catch the coat."}, "effects": [{"type": "set_flag", "flag": "sw_line_lit"}, {"type": "give_item", "item": "navigators_coat"}, {"type": "give_item", "item": "star_compass"}, {"type": "xp", "add": 200}, {"type": "end"}]}
+    ]},
+    {"id": "ashore", "text": {"ko": "아인은 키에서 손을 떼지 못한다. 한 손가락씩 떼어 주어야 한다. 열 번째 손가락이 떨어지자 빛이 꺼진다. 배가 그냥 부서진 배가 된다. 「…가볍네요.」 자기 손을 들여다보며 말한다.", "en": "Ain can't let go of the helm. You have to loosen the fingers one at a time. When the tenth comes free, the light goes out, and the ship is only a broken ship. \"...They're so light,\" Ain says, looking at those hands."}, "options": [
+      {"text": {"ko": "같이 사다리를 내려간다.", "en": "Go down the ladder together."}, "effects": [{"type": "set_flag", "flag": "sw_signal_off"}, {"type": "set_flag", "flag": "sw_ain_ashore"}, {"type": "give_item", "item": "star_compass"}, {"type": "xp", "add": 200}, {"type": "end"}]}
+    ]},
+    {"id": "isern", "text": {"ko": "아인이 이세른을 오래 본다. 「그쪽 식에도 사람이 죽었군요.」 「일곱이오.」 이세른이 대답한다. 「아직은.」 아인이 별판에서 얇은 결정판을 뽑아 건넨다. 「그럼 이번에는 해가 안 움직인다고 놓고 푸세요.」 배의 빛이 천천히 꺼진다.", "en": "Ain looks at Isern for a long time. \"People died of your equation, too.\" \"Seven,\" Isern answers. \"So far.\" Ain draws a thin crystal plate from the star table and holds it out. \"Then this time, solve it for a sun that doesn't move.\" The ship's light slowly goes out."}, "options": [
+      {"text": {"ko": "이세른이 두 손으로 받는다.", "en": "Isern takes it in both hands."}, "effects": [{"type": "set_flag", "flag": "sw_to_isern"}, {"type": "set_flag", "flag": "sw_signal_off"}, {"type": "set_flag", "flag": "sw_ain_ashore"}, {"type": "give_item", "item": "starheart_shard"}, {"type": "give_item", "item": "star_compass"}, {"type": "xp", "add": 200}, {"type": "end"}]}
+    ]},
+    {"id": "hold", "text": {"ko": "「아직 잡고 있어요.」 아인은 뒤를 돌아보지 않는다. 빛 한 가닥이 손 사이에서 떨린다. 「얼른 다녀오세요. 팔이 저리네요.」", "en": "\"Still holding.\" Ain doesn't look round. The thread of light trembles between two hands. \"Hurry back. My arms are going numb.\""}, "options": [
+      {"text": {"ko": "「금방 끝내겠습니다.」", "en": "\"It won't be long.\""}, "effects": [{"type": "end"}]}
+    ]},
+    {"id": "tl_chart", "text": {"ko": "아인이 별판을 손끝으로 더듬는다. 한 칸, 한 칸. 「…맞았다고요.」 어깨가 내려간다. 스무 해 만에. 「나는 내가 틀려서 다들 죽은 줄 알았어요.」", "en": "Ain traces the chart with a fingertip, notch by notch. 'Right,' and the shoulders come down for the first time in twenty years. 'I thought they all died because I got it wrong.'"}, "effects": [{"type": "set_flag", "flag": "tl_chart_said"}, {"type": "xp", "add": 60}], "options": [
+      {"text": {"ko": "…", "en": "…"}, "goto": "crew"}
+    ]}
+  ],
+  "source": "original"
 }

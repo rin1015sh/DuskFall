@@ -86,7 +86,7 @@
   {"id": "hollow_boss", "cell": [30, 41], "monster": "goblin_boss", "facing": [1, 1], "faction": "hollow_goblins", "dialogue": "greyear_hollow"},
   {"id": "hollow_goblin_a", "cell": [27, 45], "monster": "goblin_warrior", "facing": [1, 1], "faction": "hollow_goblins"},
   {"id": "hollow_lookout", "cell": [26, 31], "monster": "goblin_warrior", "facing": [0, 1], "faction": "hollow_goblins"},
-  {"id": "tower_captain", "cell": [82, 21], "monster": "bandit_captain", "facing": [0, 1], "faction": "tower_bandits"},
+  {"id": "tower_captain", "cell": [82, 21], "monster": "bandit_captain", "facing": [0, 1], "faction": "tower_bandits", "dialogue": "tower_captain"},
   {"id": "tower_bandit_a", "cell": [76, 23], "monster": "bandit", "facing": [0, 1], "faction": "tower_bandits", "patrol": [[76, 23], [72, 19], [79, 17], [84, 25]]},
   {"id": "grove_spider_a", "cell": [138, 53], "monster": "giant_spider", "facing": [-1, 1], "faction": "grove_spiders"},
   {"id": "grove_spider_b", "cell": [146, 59], "monster": "giant_spider", "facing": [-1, 0], "faction": "grove_spiders"},

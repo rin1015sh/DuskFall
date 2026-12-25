@@ -2,6 +2,7 @@ extends RefCounted
 ## 탐험 중 칸 행동(살펴보기·열기·함정·도약·다가가기)과 WASD 걷기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const Doors := preload("res://scripts/rules/doors.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
@@ -88,6 +89,7 @@ func _loot_kind(cell: Vector2i) -> String:
 func _explore_action(cell: Vector2i) -> Dictionary:
 	var g: Node = s.world["grid"]
 	var target: Node = g.creature_at(cell)
+	TalkSpots.refresh(s.world)
 	if target != null and target != s.selected:
 		var cid := CompanionTalk.talk_id(s.world, s.selected, target)
 		if cid != "":
@@ -120,6 +122,9 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 	var t := _trap_at(cell)
 	if not t.is_empty():
 		return {"kind": "disarm", "trap": t}
+	var spot := TalkSpots.at_cell(s.world, cell, s.selected)
+	if spot != "":
+		return {"kind": "speak", "dialogue": spot}  # 죽은 자에게 묻는다(talk_spots.gd)
 	var e := _examine_at(cell)
 	if not e.is_empty():
 		return {"kind": "examine", "examine": e}
@@ -173,6 +178,8 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 				lines.append(UiText.t("surprise_hint"))
 		"talk":
 			lines.append(UiText.t("talk") % a["creature"].label())
+		"speak":
+			lines.append(UiText.t("talk") % UiText.name_of(RulesDB.get_entry("dialogue", a["dialogue"])["speaker"]))
 		"swap":
 			lines.append(UiText.t("swap") % [s.selected.label(), a["creature"].label()])
 		"lock":
@@ -302,6 +309,9 @@ func _explore_execute(cell: Vector2i) -> void:
 		"talk":
 			if _approach(cell):
 				s.dialog_ui._open_dialogue(a.get("dialogue", a["creature"].get_meta("dialogue", "")), a["creature"])
+		"speak":
+			if _approach(cell):
+				s.dialog_ui._open_dialogue(a["dialogue"], null)
 		"swap":
 			var other: Node = a["creature"]
 			if Progression.swap(s.world, s.selected, other):

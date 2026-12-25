@@ -101,6 +101,7 @@ const TEXT := {
 	"start_fight": {"ko": "공격 — 전투 시작", "en": "Attack — starts combat"},
 	"surprise_hint": {"ko": "숨어 있으면 알아채지 못한 적은 기습", "en": "Unaware foes are surprised"},
 	"talk": {"ko": "대화: %s", "en": "Talk: %s"},
+	"dlg_switch": {"ko": "%s에게 말을 맡긴다", "en": "Let %s speak"},
 	"pick_lock": {"ko": "자물쇠 따기 DC %d · 성공 %d%% (도둑 도구 %d)", "en": "Pick lock DC %d · %d%% (tools %d)"},
 	"loot": {"ko": "열기", "en": "Open"},
 	"door_open": {"ko": "문 열기", "en": "Open door"},

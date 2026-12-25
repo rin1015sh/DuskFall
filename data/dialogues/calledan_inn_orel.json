@@ -1,158 +1,35 @@
 {
- "schema": "dialogue_v1",
- "id": "calledan_inn_orel",
- "note_ko": "[3-S02] 칼레단 여관 거점 — 오렐 수사(악 루트). 상점 shop_calledan, 들판 소식.",
- "speaker": {
-  "ko": "오렐 수사",
-  "en": "Brother Orel"
- },
- "attitude": "friendly",
- "start": "greet",
- "source": "original",
- "nodes": [
-  {
-   "id": "greet",
-   "text": {
-    "ko": "어서 오십시오. 원장님이 이 여관을 비워 두라 하셨습니다. 왕의 손님들이 묵으실 거라고요. 침상은 데워 두었습니다. 식지 않으니까요.",
-    "en": "Welcome. The abbess told us to keep this inn for the King's guests. The beds are warm. They do not cool."
-   },
-   "options": [
-    {
-     "text": {
-      "ko": "물건 좀 볼게요.",
-      "en": "Let me see your goods."
-     },
-     "goto": "shop"
-    },
-    {
-     "text": {
-      "ko": "고요골 소식은 없어요?",
-      "en": "Any word from Stillvale?"
-     },
-     "requires": [
-      "tis_mother_exposed"
-     ],
-     "goto": "still"
-    },
-    {
-     "text": {
-      "ko": "바르탄 영지는요?",
-      "en": "What of the Vartan estate?"
-     },
-     "requires": [
-      "leonic_pact_broken"
-     ],
-     "goto": "vartan"
-    },
-    {
-     "text": {
-      "ko": "농가 고블린들은 잘 있어요?",
-      "en": "How are the farm goblins?"
-     },
-     "requires": [
-      "goblins_resettled"
-     ],
-     "goto": "gob"
-    },
-    {
-     "text": {
-      "ko": "(쓰러진 동료를 깨워 달라고 한다 — 금화 200닢)",
-      "en": "(Ask him to wake the fallen: 200 gold)"
-     },
-     "goto": "revived",
-     "cost_gold": 200,
-     "effects": [
-      {
-       "type": "camp_revive"
-      }
-     ]
-    },
-    {
-     "text": {
-      "ko": "가 볼게요.",
-      "en": "I'm off."
-     },
-     "goto": "bye"
-    }
-   ]
-  },
-  {
-   "id": "shop",
-   "text": {
-    "ko": "천천히 고르십시오. 이 도시는 기다리는 법을 압니다.",
-    "en": "Take your time. This city knows how to wait."
-   },
-   "effects": [
-    {
-     "type": "open_shop",
-     "shop": "shop_calledan"
-    }
-   ],
-   "end": true
-  },
-  {
-   "id": "revived",
-   "text": {
-    "ko": "돌아오셨군요. 꼭대기에서 다시 뵙겠습니다.",
-    "en": "You are back. We shall meet again at the top."
-   },
-   "end": true
-  },
-  {
-   "id": "still",
-   "text": {
-    "ko": "고요골이 불탔대요. 재망토가 그랬다고도 하고, 저녁의 집이 스스로 불을 냈다고도 하고. 살아 나온 사람은 몇 없대요.",
-    "en": "Stillvale burned, they say. Some say the Ashcloaks did it, some say the House set it themselves. Only a few got out."
-   },
-   "options": [
-    {
-     "text": {
-      "ko": "…",
-      "en": "..."
-     },
-     "goto": "greet"
-    }
-   ]
-  },
-  {
-   "id": "vartan",
-   "text": {
-    "ko": "바르탄 영지가 반쯤 먹혔대요. 영주가 사람들 데리고 경계 안으로 들어왔다는데, 왕한테 뭘 바치러 간 거래요.",
-    "en": "Half the Vartan estate is swallowed. The lord's come inside the border with some people, to make an offering to the King, they say."
-   },
-   "options": [
-    {
-     "text": {
-      "ko": "…",
-      "en": "..."
-     },
-     "goto": "greet"
-    }
-   ]
-  },
-  {
-   "id": "gob",
-   "text": {
-    "ko": "농가 고블린들이 버섯을 보냈어요. '할매가 그랬다, 먹고 이겨라'래요.",
-    "en": "The farm goblins sent mushrooms. 'Gran says eat and win,' they said."
-   },
-   "options": [
-    {
-     "text": {
-      "ko": "…",
-      "en": "..."
-     },
-     "goto": "greet"
-    }
-   ]
-  },
-  {
-   "id": "bye",
-   "text": {
-    "ko": "저녁이 함께하길.",
-    "en": "May the evening keep you."
-   },
-   "end": true
-  }
- ]
+  "schema": "dialogue_v1",
+  "id": "calledan_inn_orel",
+  "note_ko": "[3-S02] 칼레단 여관 거점 — 오렐 수사(악 루트). 상점 shop_calledan, 들판 소식.",
+  "speaker": {"ko": "오렐 수사", "en": "Brother Orel"},
+  "attitude": "friendly",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "어서 오십시오. 원장님이 이 여관을 비워 두라 하셨습니다. 왕의 손님들이 묵으실 거라고요. 침상은 데워 두었습니다. 식지 않으니까요.", "en": "Welcome. The abbess told us to keep this inn for the King's guests. The beds are warm. They do not cool."}, "options": [
+      {"text": {"ko": "물건 좀 볼게요.", "en": "Let me see your goods."}, "goto": "shop"},
+      {"text": {"ko": "고요골 소식은 없어요?", "en": "Any word from Stillvale?"}, "requires": ["tis_mother_exposed"], "goto": "still"},
+      {"text": {"ko": "바르탄 영지는요?", "en": "What of the Vartan estate?"}, "requires": ["leonic_pact_broken"], "goto": "vartan"},
+      {"text": {"ko": "농가 고블린들은 잘 있어요?", "en": "How are the farm goblins?"}, "requires": ["goblins_resettled"], "goto": "gob"},
+      {"text": {"ko": "(쓰러진 동료를 깨워 달라고 한다 — 금화 200닢)", "en": "(Ask him to wake the fallen: 200 gold)"}, "goto": "revived", "cost_gold": 200, "effects": [{"type": "camp_revive"}]},
+      {"text": {"ko": "가 볼게요.", "en": "I'm off."}, "goto": "bye"},
+      {"text": {"ko": "문지방에 재를 뿌려 뒀네요. 누가 밤에 나가는지 보려고.", "en": "There's ash on the doorsills. To see who goes out at night."}, "requires": ["class:rogue|background:criminal|prof:perception", "!tl_ash_said"], "goto": "tl_ash"}
+    ]},
+    {"id": "shop", "text": {"ko": "천천히 고르십시오. 이 도시는 기다리는 법을 압니다.", "en": "Take your time. This city knows how to wait."}, "effects": [{"type": "open_shop", "shop": "shop_calledan"}], "end": true},
+    {"id": "revived", "text": {"ko": "돌아오셨군요. 꼭대기에서 다시 뵙겠습니다.", "en": "You are back. We shall meet again at the top."}, "end": true},
+    {"id": "still", "text": {"ko": "고요골이 불탔대요. 재망토가 그랬다고도 하고, 저녁의 집이 스스로 불을 냈다고도 하고. 살아 나온 사람은 몇 없대요.", "en": "Stillvale burned, they say. Some say the Ashcloaks did it, some say the House set it themselves. Only a few got out."}, "options": [
+      {"text": {"ko": "…", "en": "..."}, "goto": "greet"}
+    ]},
+    {"id": "vartan", "text": {"ko": "바르탄 영지가 반쯤 먹혔대요. 영주가 사람들 데리고 경계 안으로 들어왔다는데, 왕한테 뭘 바치러 간 거래요.", "en": "Half the Vartan estate is swallowed. The lord's come inside the border with some people, to make an offering to the King, they say."}, "options": [
+      {"text": {"ko": "…", "en": "..."}, "goto": "greet"}
+    ]},
+    {"id": "gob", "text": {"ko": "농가 고블린들이 버섯을 보냈어요. '할매가 그랬다, 먹고 이겨라'래요.", "en": "The farm goblins sent mushrooms. 'Gran says eat and win,' they said."}, "options": [
+      {"text": {"ko": "…", "en": "..."}, "goto": "greet"}
+    ]},
+    {"id": "bye", "text": {"ko": "저녁이 함께하길.", "en": "May the evening keep you."}, "end": true},
+    {"id": "tl_ash", "text": {"ko": "(오렐의 손이 멎는다. 잠깐.) …벌레가 들어서요. (빗자루를 가져온다. 쓸지는 않는다.) 원장님께는 벌레가 없다고 말씀드리겠습니다. 오늘 밤은요.", "en": "(Orel's hands stop. Only for a moment.) …For the insects. (He fetches a broom. He doesn't use it.) I'll tell the abbess there were no insects. Tonight, at least."}, "effects": [{"type": "set_flag", "flag": "tl_ash_said"}, {"type": "set_flag", "flag": "orel_watching"}], "options": [
+      {"text": {"ko": "…", "en": "…"}, "goto": "greet"}
+    ]}
+  ],
+  "source": "original"
 }

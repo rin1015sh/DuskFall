@@ -4,6 +4,7 @@ extends RefCounted
 ##   판정은 성공·실패를 정해 두고 굴린다(주사위 강제) — 갈래를 보려는 것이지 운을 보려는 것이 아니다.
 
 var sim: RefCounted
+var _who: Node = null  # 지금 말하는 사람(말머리 토큰 조건)
 var cross := false  # 막을 넘어도 되는가(맵을 다 본 뒤에만)
 
 
@@ -16,6 +17,7 @@ func talk(id: String, npc: Variant, speaker: Node, why: String) -> void:
 			if p != npc and not p.dead:
 				speaker = p
 				break
+	_who = speaker
 	var D: Variant = sim.R["dialogue"]
 	var data: Dictionary = sim._db().get_entry("dialogue", id)
 	_force_autos(data, D.start_node(w, data), [])
@@ -82,7 +84,7 @@ func _nodes(d: RefCounted) -> Dictionary:
 
 func _open(o: Dictionary) -> bool:
 	var w: Dictionary = sim.w
-	return sim.R["dialogue"].requires_met(w, o.get("requires", [])) and sim.R["interact"].count(w, "gold") >= int(o.get("cost_gold", 0))
+	return sim.R["dialogue"].requires_met(w, o.get("requires", []), _who) and sim.R["interact"].count(w, "gold") >= int(o.get("cost_gold", 0))
 
 
 func _outs(o: Dictionary) -> Array:

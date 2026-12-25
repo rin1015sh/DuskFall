@@ -2,579 +2,84 @@
   "schema": "dialogue_v1",
   "id": "abbess_serei",
   "note_ko": "[2-04]·[2-05] 저녁의 집 본원 원장 세레이 담. 치료의 정체(진실 7·반전 1)와 지하 쉼터 — B2-1(해방·보호·차지). 원장실에서 시작(greet) → '쉼터를 보고 싶어요'면 함께 내려감(serei_went_down — 쉼터 스폰으로 바뀜, 다음 대화는 shelter에서). 쉼터 명부(shelter_ledger_taken)면 [위협] DC 15. 등불이 먼저 깨졌으면 lamp_broken.",
-  "speaker": {
-    "ko": "원장 세레이 담",
-    "en": "Abbess Serei Dahm"
-  },
+  "speaker": {"ko": "원장 세레이 담", "en": "Abbess Serei Dahm"},
   "attitude": "friendly",
   "start": "greet",
-  "starts": [
-    {
-      "requires": [
-        "house_kept_freed|house_protected|house_seized"
-      ],
-      "node": "after"
-    },
-    {
-      "requires": [
-        "evening_lamp_broken"
-      ],
-      "node": "lamp_broken"
-    },
-    {
-      "requires": [
-        "serei_went_down"
-      ],
-      "node": "shelter"
-    }
-  ],
-  "source": "original",
+  "starts": [{"requires": ["house_kept_freed|house_protected|house_seized"], "node": "after"}, {"requires": ["evening_lamp_broken"], "node": "lamp_broken"}, {"requires": ["serei_went_down"], "node": "shelter"}],
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "오셨군요, 축복받은 분들. 오렐 수사가 편지를 보냈어요. (당신의 반원을 보고 미소 짓는다) 오래 걸으셨지요. 이제 쉬셔도 돼요.",
-        "en": "You've come, blessed ones. Brother Orel wrote ahead. (She smiles at your half-circle.) You've walked a long way. You may rest now."
-      },
-      "auto": [
-        {
-          "ability": "wis",
-          "skill": "insight",
-          "dc": 15,
-          "tag": "serei_believes",
-          "line": {
-            "ko": "(통찰) 그녀는 거짓말을 하지 않는다. 진심으로 믿는다 — 그게 더 무섭다.",
-            "en": "(Insight) She isn't lying. She truly believes — which is worse."
-          }
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "치료를 받으러 왔어요.",
-            "en": "I've come for the cure."
-          },
-          "requires": [
-            "house_cure_offered"
-          ],
-          "goto": "cure"
-        },
-        {
-          "text": {
-            "ko": "이렌 경을 데려왔어요.",
-            "en": "I've brought Sir Iren back."
-          },
-          "requires": [
-            "iren_recruited"
-          ],
-          "goto": "iren"
-        },
-        {
-          "text": {
-            "ko": "올루네 사제였다고 들었어요.",
-            "en": "I hear you were a priest of Olune."
-          },
-          "goto": "priest"
-        },
-        {
-          "text": {
-            "ko": "[브루나] 그 목소리, 나도 들었어요.",
-            "en": "[Bruna] I heard that voice too."
-          },
-          "requires": [
-            "bruna_in_party"
-          ],
-          "goto": "bruna"
-        },
-        {
-          "text": {
-            "ko": "쉼터를 보고 싶어요.",
-            "en": "I'd like to see the sanctuary."
-          },
-          "goto": "go_down"
-        },
-        {
-          "text": {
-            "ko": "[통찰] 진심으로 믿는군요.",
-            "en": "[Insight] You truly believe it."
-          },
-          "requires": [
-            "serei_believes"
-          ],
-          "goto": "believes"
-        },
-        {
-          "text": {
-            "ko": "나중에.",
-            "en": "Later."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "believes",
-      "text": {
-        "ko": "믿죠. 믿지 않으면 이 일을 할 수 없으니까요. 사람을 쉬게 하는 일은요. (미소) 당신은 무엇을 믿고 여기까지 걸어왔어요?",
-        "en": "Of course. You can't do this work without belief. The work of letting people rest. (A smile.) And what did you believe in, to walk all this way?"
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "cure",
-      "text": {
-        "ko": "표식을 쉬게 하는 거예요. 지하 쉼터에서 잠시 눈을 감으시면, 왕께서 부르실 때까지 아프지 않게 기다리실 수 있어요.",
-        "en": "We let the mark rest. Close your eyes a while in the sanctuary below, and you can wait without pain until the King calls."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "왕께서 부르신다?",
-            "en": "The King calls?"
-          },
-          "goto": "called"
-        },
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "called",
-      "text": {
-        "ko": "반쪽 해를 지닌 분들은 왕의 손님이에요. 마지막 저녁, 왕께서 지는 해를 붙잡으실 때 그 손이 되어 주실 분들. (아무렇지 않게) 영광이죠.",
-        "en": "Those who bear the half-sun are the King's guests. On the last evening, when the King catches the setting sun, they'll be his hands. (As if it were nothing.) An honour."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "house_truth_seen"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "쉼터를 보여 주세요.",
-            "en": "Show me the sanctuary."
-          },
-          "goto": "go_down"
-        },
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "iren",
-      "text": {
-        "ko": "이렌! (그를 안는다) 숨은 괜찮니? 밖에 오래 있었구나. 얼굴이 맑아졌네. …좋은 일은 아니야, 그건.",
-        "en": "Iren! (She embraces him.) How's your breathing? You were outside a long time. Your face has cleared. ...That's not a good thing."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "priest",
-      "text": {
-        "ko": "스무 해요. 종을 닦던 손이죠. 어느 날 기도에 대답이 왔어요. 올루네는 아니었지만 — 다정했어요. 그거면 됐죠. 신이 누구냐보다 대답이 오느냐가 중요하잖아요?",
-        "en": "Twenty years. These hands polished bells. One day a prayer was answered. Not by Olune — but kindly. That was enough. Isn't whether an answer comes more important than who the god is?"
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "bruna",
-      "text": {
-        "ko": "알아요, 얼굴만 봐도. 우린 같은 사람한테 대답을 받았네요, 형제님. (브루나의 손을 잡는다) 무서워하지 말아요. 처음엔 다 그래요.",
-        "en": "I know. I can see it in your face. We were answered by the same one, brother. (She takes Bruna's hand.) Don't be afraid. Everyone is, at first."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "serei_met_bruna"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "(다른 걸 묻는다)",
-            "en": "(Ask something else)"
-          },
-          "goto": "greet"
-        }
-      ]
-    },
-    {
-      "id": "shelter",
-      "text": {
-        "ko": "(지하. 사람들이 줄지어 서 있다. 굳어서. 앞줄로 갈수록 빛이 바래 반쯤 비쳐 보인다.) 다들 평온하죠? 아무도 아프지 않아요.",
-        "en": "(Below. People stand in rows. Stiffened. The nearer rows are faded, half translucent.) Peaceful, aren't they? No one is in pain."
-      },
-      "auto": [
-        {
-          "ability": "wis",
-          "skill": "insight",
-          "dc": 12,
-          "tag": "shelter_fading",
-          "line": {
-            "ko": "(통찰) 맨 앞줄은 투명하다. 쉬는 게 아니라 닳고 있다.",
-            "en": "(Insight) The front row is transparent. They aren't resting — they're wearing away."
-          }
-        }
-      ],
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "house_truth_seen"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "[통찰] 앞줄 사람들, 닳고 있어요.",
-            "en": "[Insight] The front rows are wearing away."
-          },
-          "requires": [
-            "shelter_fading"
-          ],
-          "goto": "fading"
-        },
-        {
-          "text": {
-            "ko": "(바르탄에서 온 줄을 본다)",
-            "en": "(Look at the rows from Vartan)"
-          },
-          "requires": [
-            "act1_refugees_given"
-          ],
-          "goto": "given_line"
-        },
-        {
-          "text": {
-            "ko": "(줄 끝의 작은 형체들을 본다)",
-            "en": "(Look at the small figures at the end of the row)"
-          },
-          "requires": [
-            "goblins_sold"
-          ],
-          "goto": "goblins_line"
-        },
-        {
-          "text": {
-            "ko": "[설득] 이 사람들을 놓아주세요.",
-            "en": "[Persuasion] Let these people go."
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 18
-          },
-          "success": "freed_peace",
-          "fail": "refuse"
-        },
-        {
-          "text": {
-            "ko": "(저녁 등불을 깬다)",
-            "en": "(Smash the evening lamp)"
-          },
-          "goto": "freed_fight",
-          "requires": [
-            "!evening_lamp_broken"
-          ]
-        },
-        {
-          "text": {
-            "ko": "그대로 두세요. 대신 왕께 가는 길을 열어 주세요.",
-            "en": "Leave them. In return, open the way to the King."
-          },
-          "goto": "protected"
-        },
-        {
-          "text": {
-            "ko": "[위협] 이제 이 집은 우리가 쓴다.",
-            "en": "[Intimidation] This house is ours now."
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "intimidation",
-            "dc": 18
-          },
-          "success": "seized",
-          "fail": "seize_fight"
-        },
-        {
-          "text": {
-            "ko": "[위협] (쉼터 명부를 펼친다) '수도로 보낼 것.' 왕께 보낼 손님 명단이군요.",
-            "en": "[Intimidation] (Open the sanctuary ledger.) 'Send to the capital.' A guest list for the King."
-          },
-          "requires": [
-            "shelter_ledger_taken"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "intimidation",
-            "dc": 15
-          },
-          "success": "seized",
-          "fail": "seize_fight"
-        },
-        {
-          "text": {
-            "ko": "생각해 볼게요.",
-            "en": "I'll think about it."
-          },
-          "goto": "leave"
-        }
-      ]
-    },
-    {
-      "id": "fading",
-      "text": {
-        "ko": "기다리는 거예요. 왕께서 해를 잡으시면 이분들 남은 시간이 그 손이 되고, 왕께서 다 돌려주실 거예요. 다. (잠깐 멈춘다) 그렇게 말씀하셨어요.",
-        "en": "They're waiting. When the King catches the sun, their remaining time becomes his hand, and he'll give it all back. All of it. (A pause.) That's what he said."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "shelter"
-        }
-      ]
-    },
-    {
-      "id": "given_line",
-      "text": {
-        "ko": "(일흔 명. 헌납의 밤 당신을 보던 그 얼굴이 그대로 굳어 있다. 줄 한가운데 자리 하나가 비어 있거나 — 하스킨이 서 있다.)",
-        "en": "(Seventy. The face that looked at you on the night of the tithe is here, stiff. In the middle of the row there's either an empty place — or Haskin.)"
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "shelter"
-        }
-      ]
-    },
-    {
-      "id": "goblins_line",
-      "text": {
-        "ko": "(니브 할매. 새끼들. 손목에 사슬 자국. 바르탄이 올해 헌납에 그들을 섞었다.)",
-        "en": "(Gran Niv. The little ones. Chain marks on their wrists. Vartan mixed them into this year's tithe.)"
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "found_greyears_frozen"
-        }
-      ],
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "shelter"
-        }
-      ]
-    },
-    {
-      "id": "refuse",
-      "text": {
-        "ko": "왕께서 돌려주실 거예요. 그분은 약속을 어기지 않으세요.",
-        "en": "The King will return them. He never breaks a promise."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "shelter"
-        }
-      ]
-    },
-    {
-      "id": "freed_peace",
-      "text": {
-        "ko": "(세레이가 오래 줄을 본다. 앞줄의 투명한 얼굴들을.) …돌려주실 거라고 믿었어요. 믿어야 했어요. 안 믿으면 내가 이 사람들한테 한 게— (그녀가 천장의 저녁 등불을 손으로 감싸 끈다. 줄 끝에서부터 사람들이 숨을 몰아쉰다.)",
-        "en": "(Serei looks at the rows a long time. At the transparent faces in front.) ...I believed he'd give them back. I had to. If I didn't, then what I did to them — (She cups the evening lamp on the ceiling and snuffs it. From the back of the rows, people gasp for breath.)"
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "house_kept_freed"
-        },
-        {
-          "type": "pacify"
-        },
-        {
-          "type": "xp",
-          "add": 400
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "freed_fight",
-      "text": {
-        "ko": "(등불이 깨진다. 사람들이 숨을 몰아쉰다. 세레이가 비명을 지른다.) 무슨 짓을 — 이분들이 아파요! 수사들!",
-        "en": "(The lamp shatters. People gasp. Serei screams.) What have you — they're in pain! Brothers!"
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "evening_lamp_broken"
-        },
-        {
-          "type": "result_flags",
-          "flags": [
-            "house_kept_freed"
-          ],
-          "on": "defeat"
-        },
-        {
-          "type": "hostile"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "protected",
-      "text": {
-        "ko": "물론이죠. 해시계탑 문은 우리 사제들이 열어요. 마지막 저녁에 오시면 돼요. 왕의 손님으로.",
-        "en": "Of course. Our priests open the Gnomon's door. Come on the last evening. As the King's guests."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "house_protected"
-        },
-        {
-          "type": "pacify"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "seized",
-      "text": {
-        "ko": "(세레이가 뒤로 물러선다. 수사들이 서로를 본다.) …저녁은 누구의 것도 아니에요. 그래도 — 좋아요. 당신들 말을 듣겠어요. 왕께서 원하시는 것도 결국 같으니까.",
-        "en": "(Serei steps back. The friars exchange looks.) ...The evening belongs to no one. Still — very well. We'll follow your word. In the end, the King wants the same thing."
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "house_seized"
-        },
-        {
-          "type": "pacify"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "seize_fight",
-      "text": {
-        "ko": "수사들. 이 사람들을 쉬게 해 드리세요.",
-        "en": "Brothers. Help these people rest."
-      },
-      "effects": [
-        {
-          "type": "result_flags",
-          "flags": [
-            "house_seized"
-          ],
-          "on": "defeat"
-        },
-        {
-          "type": "hostile"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "leave",
-      "text": {
-        "ko": "저녁은 기다려요.",
-        "en": "The evening waits."
-      },
-      "end": true
-    },
-    {
-      "id": "go_down",
-      "text": {
-        "ko": "(세레이가 촛대를 든다.) 따라오세요. 계단이 가팔라요 — 아래는 늘 저녁이니까. (그녀가 먼저 쉼터 계단으로 내려간다.)",
-        "en": "(Serei lifts a candlestick.) Follow me. The stairs are steep — it's always evening down there. (She goes ahead, down the sanctuary stairs.)"
-      },
-      "effects": [
-        {
-          "type": "set_flag",
-          "flag": "serei_went_down"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "lamp_broken",
-      "text": {
-        "ko": "(깨진 등불 아래. 앞줄 사람들이 무릎을 꿇고 숨을 몰아쉰다. 세레이가 당신을 본다 — 처음으로 웃지 않는다.) 당신이었군요. 이분들이 아파요. …수사들.",
-        "en": "(Beneath the broken lamp. The front rows have fallen to their knees, gasping. Serei looks at you — not smiling, for the first time.) It was you. They're in pain. ...Brothers."
-      },
-      "effects": [
-        {
-          "type": "result_flags",
-          "flags": [
-            "house_kept_freed"
-          ],
-          "on": "defeat"
-        },
-        {
-          "type": "hostile"
-        }
-      ],
-      "end": true
-    },
-    {
-      "id": "after",
-      "text": {
-        "ko": "저녁은 기다려요. 당신이 정한 대로요.",
-        "en": "The evening waits. As you decided."
-      },
-      "end": true
-    }
-  ]
+    {"id": "greet", "text": {"ko": "오셨군요, 축복받은 분들. 오렐 수사가 편지를 보냈어요. (당신의 반원을 보고 미소 짓는다) 오래 걸으셨지요. 이제 쉬셔도 돼요.", "en": "You've come, blessed ones. Brother Orel wrote ahead. (She smiles at your half-circle.) You've walked a long way. You may rest now."}, "auto": [{"ability": "wis", "skill": "insight", "dc": 15, "tag": "serei_believes", "line": {"ko": "(통찰) 그녀는 거짓말을 하지 않는다. 진심으로 믿는다 — 그게 더 무섭다.", "en": "(Insight) She isn't lying. She truly believes — which is worse."}}], "options": [
+      {"text": {"ko": "치료를 받으러 왔어요.", "en": "I've come for the cure."}, "requires": ["house_cure_offered"], "goto": "cure"},
+      {"text": {"ko": "이렌 경을 데려왔어요.", "en": "I've brought Sir Iren back."}, "requires": ["iren_recruited"], "goto": "iren"},
+      {"text": {"ko": "올루네 사제였다고 들었어요.", "en": "I hear you were a priest of Olune."}, "goto": "priest"},
+      {"text": {"ko": "[브루나] 그 목소리, 나도 들었어요.", "en": "[Bruna] I heard that voice too."}, "requires": ["bruna_in_party"], "goto": "bruna"},
+      {"text": {"ko": "쉼터를 보고 싶어요.", "en": "I'd like to see the sanctuary."}, "goto": "go_down"},
+      {"text": {"ko": "[통찰] 진심으로 믿는군요.", "en": "[Insight] You truly believe it."}, "requires": ["serei_believes"], "goto": "believes"},
+      {"text": {"ko": "나중에.", "en": "Later."}, "goto": "leave"},
+      {"text": {"ko": "종을 닦던 손이라면 저녁 기도의 마지막 구절도 아시겠네요.", "en": "If you polished the bell, you must know the last line of the evening prayer."}, "requires": ["class:cleric|background:acolyte|prof:religion", "!tl_prayer_said"], "goto": "tl_prayer"}
+    ]},
+    {"id": "believes", "text": {"ko": "믿죠. 믿지 않으면 이 일을 할 수 없으니까요. 사람을 쉬게 하는 일은요. (미소) 당신은 무엇을 믿고 여기까지 걸어왔어요?", "en": "Of course. You can't do this work without belief. The work of letting people rest. (A smile.) And what did you believe in, to walk all this way?"}, "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "cure", "text": {"ko": "표식을 쉬게 하는 거예요. 지하 쉼터에서 잠시 눈을 감으시면, 왕께서 부르실 때까지 아프지 않게 기다리실 수 있어요.", "en": "We let the mark rest. Close your eyes a while in the sanctuary below, and you can wait without pain until the King calls."}, "options": [
+      {"text": {"ko": "왕께서 부르신다?", "en": "The King calls?"}, "goto": "called"},
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "called", "text": {"ko": "반쪽 해를 지닌 분들은 왕의 손님이에요. 마지막 저녁, 왕께서 지는 해를 붙잡으실 때 그 손이 되어 주실 분들. (아무렇지 않게) 영광이죠.", "en": "Those who bear the half-sun are the King's guests. On the last evening, when the King catches the setting sun, they'll be his hands. (As if it were nothing.) An honour."}, "effects": [{"type": "set_flag", "flag": "house_truth_seen"}], "options": [
+      {"text": {"ko": "쉼터를 보여 주세요.", "en": "Show me the sanctuary."}, "goto": "go_down"},
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "iren", "text": {"ko": "이렌! (그를 안는다) 숨은 괜찮니? 밖에 오래 있었구나. 얼굴이 맑아졌네. …좋은 일은 아니야, 그건.", "en": "Iren! (She embraces him.) How's your breathing? You were outside a long time. Your face has cleared. ...That's not a good thing."}, "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "priest", "text": {"ko": "스무 해요. 종을 닦던 손이죠. 어느 날 기도에 대답이 왔어요. 올루네는 아니었지만 — 다정했어요. 그거면 됐죠. 신이 누구냐보다 대답이 오느냐가 중요하잖아요?", "en": "Twenty years. These hands polished bells. One day a prayer was answered. Not by Olune — but kindly. That was enough. Isn't whether an answer comes more important than who the god is?"}, "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "bruna", "text": {"ko": "알아요, 얼굴만 봐도. 우린 같은 사람한테 대답을 받았네요, 형제님. (브루나의 손을 잡는다) 무서워하지 말아요. 처음엔 다 그래요.", "en": "I know. I can see it in your face. We were answered by the same one, brother. (She takes Bruna's hand.) Don't be afraid. Everyone is, at first."}, "effects": [{"type": "set_flag", "flag": "serei_met_bruna"}], "options": [
+      {"text": {"ko": "(다른 걸 묻는다)", "en": "(Ask something else)"}, "goto": "greet"}
+    ]},
+    {"id": "shelter", "text": {"ko": "(지하. 사람들이 줄지어 서 있다. 굳어서. 앞줄로 갈수록 빛이 바래 반쯤 비쳐 보인다.) 다들 평온하죠? 아무도 아프지 않아요.", "en": "(Below. People stand in rows. Stiffened. The nearer rows are faded, half translucent.) Peaceful, aren't they? No one is in pain."}, "auto": [{"ability": "wis", "skill": "insight", "dc": 12, "tag": "shelter_fading", "line": {"ko": "(통찰) 맨 앞줄은 투명하다. 쉬는 게 아니라 닳고 있다.", "en": "(Insight) The front row is transparent. They aren't resting — they're wearing away."}}], "effects": [{"type": "set_flag", "flag": "house_truth_seen"}], "options": [
+      {"text": {"ko": "[통찰] 앞줄 사람들, 닳고 있어요.", "en": "[Insight] The front rows are wearing away."}, "requires": ["shelter_fading"], "goto": "fading"},
+      {"text": {"ko": "(바르탄에서 온 줄을 본다)", "en": "(Look at the rows from Vartan)"}, "requires": ["act1_refugees_given"], "goto": "given_line"},
+      {"text": {"ko": "(줄 끝의 작은 형체들을 본다)", "en": "(Look at the small figures at the end of the row)"}, "requires": ["goblins_sold"], "goto": "goblins_line"},
+      {"text": {"ko": "[설득] 이 사람들을 놓아주세요.", "en": "[Persuasion] Let these people go."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 18}, "success": "freed_peace", "fail": "refuse"},
+      {"text": {"ko": "(저녁 등불을 깬다)", "en": "(Smash the evening lamp)"}, "goto": "freed_fight", "requires": ["!evening_lamp_broken"]},
+      {"text": {"ko": "그대로 두세요. 대신 왕께 가는 길을 열어 주세요.", "en": "Leave them. In return, open the way to the King."}, "goto": "protected"},
+      {"text": {"ko": "[위협] 이제 이 집은 우리가 쓴다.", "en": "[Intimidation] This house is ours now."}, "check": {"ability": "cha", "skill": "intimidation", "dc": 18}, "success": "seized", "fail": "seize_fight"},
+      {"text": {"ko": "[위협] (쉼터 명부를 펼친다) '수도로 보낼 것.' 왕께 보낼 손님 명단이군요.", "en": "[Intimidation] (Open the sanctuary ledger.) 'Send to the capital.' A guest list for the King."}, "requires": ["shelter_ledger_taken"], "check": {"ability": "cha", "skill": "intimidation", "dc": 15}, "success": "seized", "fail": "seize_fight"},
+      {"text": {"ko": "생각해 볼게요.", "en": "I'll think about it."}, "goto": "leave"},
+      {"text": {"ko": "[종교] '닫아 주소서.' 마지막 말은 그거예요. 문을 연 채로 두면 아무도 못 쉬어요.", "en": "[Religion] 'Close the door.' That's the last word. No one can rest with the door left open."}, "requires": ["serei_forgot_prayer", "!tl_breath_said"], "check": {"ability": "int", "skill": "religion", "dc": 13}, "success": "tl_breath", "fail": "refuse"},
+      {"text": {"ko": "숨이 들어가기만 하고 안 나오네요. 이건 쉬는 게 아니에요. 참는 거예요.", "en": "The breath goes in and doesn't come out. This isn't rest. It's holding on."}, "requires": ["class:monk", "!tl_monk_said"], "goto": "tl_monk"}
+    ]},
+    {"id": "fading", "text": {"ko": "기다리는 거예요. 왕께서 해를 잡으시면 이분들 남은 시간이 그 손이 되고, 왕께서 다 돌려주실 거예요. 다. (잠깐 멈춘다) 그렇게 말씀하셨어요.", "en": "They're waiting. When the King catches the sun, their remaining time becomes his hand, and he'll give it all back. All of it. (A pause.) That's what he said."}, "options": [
+      {"text": {"ko": "…", "en": "..."}, "goto": "shelter"}
+    ]},
+    {"id": "given_line", "text": {"ko": "(일흔 명. 헌납의 밤 당신을 보던 그 얼굴이 그대로 굳어 있다. 줄 한가운데 자리 하나가 비어 있거나 — 하스킨이 서 있다.)", "en": "(Seventy. The face that looked at you on the night of the tithe is here, stiff. In the middle of the row there's either an empty place — or Haskin.)"}, "options": [
+      {"text": {"ko": "…", "en": "..."}, "goto": "shelter"}
+    ]},
+    {"id": "goblins_line", "text": {"ko": "(니브 할매. 새끼들. 손목에 사슬 자국. 바르탄이 올해 헌납에 그들을 섞었다.)", "en": "(Gran Niv. The little ones. Chain marks on their wrists. Vartan mixed them into this year's tithe.)"}, "effects": [{"type": "set_flag", "flag": "found_greyears_frozen"}], "options": [
+      {"text": {"ko": "…", "en": "..."}, "goto": "shelter"}
+    ]},
+    {"id": "refuse", "text": {"ko": "왕께서 돌려주실 거예요. 그분은 약속을 어기지 않으세요.", "en": "The King will return them. He never breaks a promise."}, "options": [
+      {"text": {"ko": "…", "en": "..."}, "goto": "shelter"}
+    ]},
+    {"id": "freed_peace", "text": {"ko": "(세레이가 오래 줄을 본다. 앞줄의 투명한 얼굴들을.) …돌려주실 거라고 믿었어요. 믿어야 했어요. 안 믿으면 내가 이 사람들한테 한 게— (그녀가 천장의 저녁 등불을 손으로 감싸 끈다. 줄 끝에서부터 사람들이 숨을 몰아쉰다.)", "en": "(Serei looks at the rows a long time. At the transparent faces in front.) ...I believed he'd give them back. I had to. If I didn't, then what I did to them — (She cups the evening lamp on the ceiling and snuffs it. From the back of the rows, people gasp for breath.)"}, "effects": [{"type": "set_flag", "flag": "house_kept_freed"}, {"type": "pacify"}, {"type": "xp", "add": 400}], "end": true},
+    {"id": "freed_fight", "text": {"ko": "(등불이 깨진다. 사람들이 숨을 몰아쉰다. 세레이가 비명을 지른다.) 무슨 짓을 — 이분들이 아파요! 수사들!", "en": "(The lamp shatters. People gasp. Serei screams.) What have you — they're in pain! Brothers!"}, "effects": [{"type": "set_flag", "flag": "evening_lamp_broken"}, {"type": "result_flags", "flags": ["house_kept_freed"], "on": "defeat"}, {"type": "hostile"}], "end": true},
+    {"id": "protected", "text": {"ko": "물론이죠. 해시계탑 문은 우리 사제들이 열어요. 마지막 저녁에 오시면 돼요. 왕의 손님으로.", "en": "Of course. Our priests open the Gnomon's door. Come on the last evening. As the King's guests."}, "effects": [{"type": "set_flag", "flag": "house_protected"}, {"type": "pacify"}], "end": true},
+    {"id": "seized", "text": {"ko": "(세레이가 뒤로 물러선다. 수사들이 서로를 본다.) …저녁은 누구의 것도 아니에요. 그래도 — 좋아요. 당신들 말을 듣겠어요. 왕께서 원하시는 것도 결국 같으니까.", "en": "(Serei steps back. The friars exchange looks.) ...The evening belongs to no one. Still — very well. We'll follow your word. In the end, the King wants the same thing."}, "effects": [{"type": "set_flag", "flag": "house_seized"}, {"type": "pacify"}], "end": true},
+    {"id": "seize_fight", "text": {"ko": "수사들. 이 사람들을 쉬게 해 드리세요.", "en": "Brothers. Help these people rest."}, "effects": [{"type": "result_flags", "flags": ["house_seized"], "on": "defeat"}, {"type": "hostile"}], "end": true},
+    {"id": "leave", "text": {"ko": "저녁은 기다려요.", "en": "The evening waits."}, "end": true},
+    {"id": "go_down", "text": {"ko": "(세레이가 촛대를 든다.) 따라오세요. 계단이 가팔라요 — 아래는 늘 저녁이니까. (그녀가 먼저 쉼터 계단으로 내려간다.)", "en": "(Serei lifts a candlestick.) Follow me. The stairs are steep — it's always evening down there. (She goes ahead, down the sanctuary stairs.)"}, "effects": [{"type": "set_flag", "flag": "serei_went_down"}], "end": true},
+    {"id": "lamp_broken", "text": {"ko": "(깨진 등불 아래. 앞줄 사람들이 무릎을 꿇고 숨을 몰아쉰다. 세레이가 당신을 본다 — 처음으로 웃지 않는다.) 당신이었군요. 이분들이 아파요. …수사들.", "en": "(Beneath the broken lamp. The front rows have fallen to their knees, gasping. Serei looks at you — not smiling, for the first time.) It was you. They're in pain. ...Brothers."}, "effects": [{"type": "result_flags", "flags": ["house_kept_freed"], "on": "defeat"}, {"type": "hostile"}], "end": true},
+    {"id": "after", "text": {"ko": "저녁은 기다려요. 당신이 정한 대로요.", "en": "The evening waits. As you decided."}, "end": true},
+    {"id": "tl_prayer", "text": {"ko": "올루네여, 오늘의 문을… (입술이 멎는다. 웃음은 그대로인데 눈이 흔들린다.) …이상하네요. 스무 해를 외웠는데. (작게) 마지막 말이 뭐였죠?", "en": "Olune, close today's… (Her lips stop. The smile stays, but her eyes waver.) …How strange. I said it for twenty years. (Quietly) What was the last word?"}, "effects": [{"type": "set_flag", "flag": "tl_prayer_said"}, {"type": "set_flag", "flag": "serei_forgot_prayer"}], "options": [
+      {"text": {"ko": "…", "en": "…"}, "goto": "greet"}
+    ]},
+    {"id": "tl_breath", "text": {"ko": "(세레이가 그 말을 입속에서 굴린다. 촛대가 기운다. 촛농이 손등에 떨어지는데 모른다.) 닫아 주소서. …그래요. 그거였어요. 나는 열어만 두고 있었네요.", "en": "(Serei turns the words over in her mouth. The candlestick tilts. Wax drips on her hand and she doesn't notice.) Close the door. …Yes. That was it. All I ever did was hold it open."}, "effects": [{"type": "set_flag", "flag": "tl_breath_said"}], "options": [
+      {"text": {"ko": "…", "en": "…"}, "goto": "freed_peace"}
+    ]},
+    {"id": "tl_monk", "text": {"ko": "(세레이가 맨 앞줄 노인의 입가에 손을 대 본다. 한참. 손을 뗀다.) …따뜻하지 않아요. 예전엔 따뜻했는데.", "en": "(Serei holds a hand to the lips of an old man in the front row. A long time. She takes it away.) …It isn't warm. It used to be warm."}, "effects": [{"type": "set_flag", "flag": "tl_monk_said"}, {"type": "set_flag", "flag": "shelter_fading"}], "options": [
+      {"text": {"ko": "…", "en": "…"}, "goto": "shelter"}
+    ]}
+  ],
+  "source": "original"
 }

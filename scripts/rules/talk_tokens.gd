@@ -1,0 +1,89 @@
+extends RefCounted
+## 대화 조건의 말머리 토큰(룰북 5단계, 2026-12-25): "말하는 사람이 누구인가"를 묻는 조건.
+##   class:cleric · subclass:… · species:dwarf(혈통 id도) · background:sage · cap:<능력 태그> · prof:religion(숙련 기술)
+##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품) · level:5(그 레벨 이상)
+## 말하는 사람(who)을 모르는 자리(시작 노드·구역 대화·맵 조건)에서는 살아 있는 파티원 중 한 명이라도 맞으면 된다.
+## 선택지 앞 꼬리표는 label이 만든다(글에 적지 않는다).
+
+const Interact := preload("res://scripts/rules/interact.gd")
+const HEADS := {"class": "class", "species": "species", "background": "background", "item": "item", "spell": "spell"}
+const SKILLS := {"sleight_of_hand": "손재주", "persuasion": "설득", "intimidation": "위협", "deception": "기만", "insight": "통찰",
+	"investigation": "조사", "arcana": "비전", "history": "역사", "perception": "지각", "survival": "생존", "athletics": "운동",
+	"acrobatics": "곡예", "stealth": "은신", "religion": "종교", "medicine": "의학", "nature": "자연", "performance": "공연",
+	"animal_handling": "동물 조련"}
+## 주문이 켜는 표시(dialogue_tags)의 꼬리표
+const TAG_NAMES := {"thoughts": {"ko": "생각 읽기", "en": "Read Thoughts"}, "animals": {"ko": "짐승의 말", "en": "Beast Speech"},
+	"corpse": {"ko": "죽은 자의 말", "en": "Speak with Dead"}, "charmed": {"ko": "매혹", "en": "Charm"},
+	"suggested": {"ko": "암시", "en": "Suggestion"}, "disguised": {"ko": "변장", "en": "Disguise"},
+	"ancient_text": {"ko": "언어 이해", "en": "Comprehend"}}
+
+
+static func is_token(k: String) -> bool:
+	return ":" in k
+
+
+static func met(w: Dictionary, who: Variant, k: String) -> bool:
+	var head := k.get_slice(":", 0)
+	var v := k.substr(head.length() + 1)
+	if head == "item":
+		return Interact.count(w, v) > 0
+	if who is Node and is_instance_valid(who):
+		return _of(who, head, v)
+	return w.get("party", []).any(func(c: Variant) -> bool: return is_instance_valid(c) and not c.dead and _of(c, head, v))
+
+
+static func _of(c: Node, head: String, v: String) -> bool:
+	match head:
+		"class":
+			return c.class_id == v or c.class_levels.has(v)
+		"subclass":
+			return c.subclass_id == v or v in c.subclass_ids.values()
+		"species":
+			return c.species_id == v or c.lineage_id == v
+		"background":
+			return c.background_id == v
+		"cap":
+			return c.has_cap(v)
+		"prof":
+			return float(c.skill_bonuses.get(v, 0)) > 0.0
+		"spell":
+			return v in c.spells or v in c.prepared
+		"level":
+			return c.level >= int(v)
+	return false
+
+
+## 선택지 꼬리표 {"ko", "en"}. 조건 중 지금 맞는 첫 말머리·주문 표시. 없으면 {}
+static func label(w: Dictionary, who: Node, requires: Array) -> Dictionary:
+	for t: String in requires:
+		if t.begins_with("!"):
+			continue
+		for k: String in t.split("|"):
+			if TAG_NAMES.has(k) and w.get("dialogue_tags", {}).has(k):
+				return TAG_NAMES[k]
+			if is_token(k) and met(w, who, k):
+				return _name(k, who)
+	return {}
+
+
+static func _name(k: String, who: Node) -> Dictionary:
+	var head := k.get_slice(":", 0)
+	var v := k.substr(head.length() + 1)
+	if head == "prof":
+		return {"ko": SKILLS.get(v, v), "en": v.capitalize()}
+	if HEADS.has(head):
+		return RulesDB.get_entry(HEADS[head], v).get("name", {"ko": v, "en": v.capitalize()})
+	return {"ko": who.label(), "en": who.label()} if head in ["cap", "subclass"] else {}
+
+
+## 데이터 검증용: 모르는 토큰이면 까닭, 맞으면 ""
+static func problem(k: String, exists: Callable) -> String:
+	var head := k.get_slice(":", 0)
+	var v := k.substr(head.length() + 1)
+	if HEADS.has(head):
+		return "" if exists.call(HEADS[head], v) else "%s '%s'이(가) 없다" % [head, v]
+	if head == "prof":
+		return "" if SKILLS.has(v) else "기술 '%s'이(가) 없다" % v
+	if head == "level":
+		return "" if v.is_valid_int() else "level은 숫자"
+	return "" if head in ["cap", "subclass"] else "모르는 말머리 '%s'" % head

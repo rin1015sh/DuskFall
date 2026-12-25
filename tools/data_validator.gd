@@ -94,9 +94,37 @@ func run() -> bool:
 	_check_caps()
 	_check_magic_items()
 	_check_names()
+	_check_talk_tokens()
 	_check_scripts()
 	_check_banned_names()
 	return errors.is_empty()
+
+
+# ---------- 3-3. 대화 조건의 말머리 토큰(class:cleric 등 — talk_tokens.gd) ----------
+
+func _check_talk_tokens() -> void:
+	var TalkTokens: Variant = load("res://scripts/rules/talk_tokens.gd")
+	var exists := func(kind: String, id: String) -> bool:
+		return entries.get(kind, {}).has(id) or (kind == "item" and (entries.get("weapon", {}).has(id) or entries.get("armor", {}).has(id)))
+	for did: String in entries.get("dialogue", {}):
+		var reqs: Array = []
+		_requires_in(entries["dialogue"][did]["entry"], reqs)
+		for t: String in reqs:
+			for k: String in t.trim_prefix("!").split("|"):
+				if TalkTokens.is_token(k) and TalkTokens.problem(k, exists) != "":
+					errors.append("대화 '%s': 조건 '%s' — %s" % [did, k, TalkTokens.problem(k, exists)])
+
+
+func _requires_in(v: Variant, out: Array) -> void:
+	if v is Array:
+		for x: Variant in v:
+			_requires_in(x, out)
+	elif v is Dictionary:
+		for k: String in v:
+			if k == "requires" and v[k] is Array:
+				out.append_array(v[k])
+			else:
+				_requires_in(v[k], out)
 
 
 # ---------- 3-4. 화면 텍스트: 이름은 ko·en 둘 다(CLAUDE.md 작업 규칙) ----------

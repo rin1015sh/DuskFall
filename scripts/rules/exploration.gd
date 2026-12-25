@@ -3,6 +3,7 @@ extends Node
 ## 원뿔 판정(들어갈 때·틱마다), 함정 자동 지각·발동, 발견·적대 행동이면 전투 시작(전투 구역, 기습).
 ## world["explore"] = 이 노드. 실시간에서는 반응이 발동하지 않는다(적대 행동은 전투를 시작한다).
 
+const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const MapReveal := preload("res://scripts/rules/map_reveal.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 const Stealth := preload("res://scripts/rules/stealth.gd")
@@ -355,6 +356,7 @@ func _observe(observer: Node, target: Node, reroll: bool = false) -> void:
 
 
 func _talker_of(o: Node) -> Node:
+	TalkSpots.refresh(world)
 	for c: Node in world["grid"].creatures():
 		if c.dead or not c.has_meta("dialogue") or c.get_meta("dialogue_done", false):
 			continue
