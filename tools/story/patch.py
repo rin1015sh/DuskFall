@@ -50,7 +50,8 @@ def _save(p, new):
     for key in new:
         if new[key] == old.get(key):
             continue
-        assert isinstance(new[key], list), (p, key)
+        if not isinstance(new[key], list):  # 배열이 아닌 값(on_spot 등): 통째로 다시 쓴다
+            return json.dumps(new, ensure_ascii=False, indent=1) + "\n"
         if key not in old:
             i = text.rindex("}")
             text = text[:i].rstrip() + ",\n \"%s\": [\n ]\n}" % key + text[i + 1:]

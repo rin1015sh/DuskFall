@@ -321,6 +321,11 @@ func _apply(effects: Array) -> void:
 				world["pending_travel"] = {"to": str(e["to"]), "spawn": str(e.get("spawn", "return"))}  # 막 넘기(2026-12-18) — 맵 이동 칸과 같은 길
 			"law":
 				Law.act(world, str(e["do"]), npc)
+			"brand":
+				world["deal_by"] = str(npc.name) if npc != null and not npc.is_hostile_to(speaker) and RulesDB.has_entry("regard", str(npc.name)) else str(e.get("by", ""))
+				load("res://scripts/rules/brand.gd").deal(world, str(e["op"]))
+			"names_rite":
+				load("res://scripts/rules/names_book.gd").rite(world)
 			"trust":
 				load("res://scripts/rules/shop.gd").add_trust(world, str(e["shop"]), speaker, int(e["add"]))
 			"pocket":

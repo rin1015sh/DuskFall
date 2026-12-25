@@ -312,7 +312,7 @@
   {"id": "cliff_gob_b", "cell": [38, 11], "monster": "goblin_warrior", "facing": [-1, 0], "faction": "cliff_raiders"},
   {"id": "cliff_gob_c", "cell": [33, 17], "monster": "goblin_warrior", "facing": [-1, 0], "faction": "cliff_raiders"},
   {"id": "cliff_gob_d", "cell": [37, 18], "monster": "goblin_warrior", "facing": [-1, -1], "faction": "cliff_raiders"},
-  {"id": "hamon", "cell": [4, 25], "team": "neutral", "facing": [1, 0], "monster": "bandit", "dialogue": "dying_merchant"}
+  {"id": "hamon", "cell": [4, 25], "team": "neutral", "facing": [1, 0], "monster": "bandit", "dialogue": "dying_merchant", "story_id": "hamon"}
  ],
  "waypoints": [
   {"id": "watch_yard", "cell": [5, 6], "name": {"ko": "감시초소 마당", "en": "Watch Yard"}},

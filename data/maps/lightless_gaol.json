@@ -402,7 +402,8 @@
    "facing": [-1, 0],
    "when": ["lg_gate_up", "!lg_dealt", "!lg_held", "!lg_fled", "lg_free_pavel", "!lg_pavel_turned"],
    "light": {"bright": 2, "dim": 2}
-  }
+  },
+  {"id": "fenel_vault", "story_id": "fenel", "cell": [199, 5], "monster": "priest", "team": "neutral", "faction": "house_debt", "facing": [0, 1], "name": {"ko": "수금 수사 페넬", "en": "Fenel the Collector"}, "dialogue": "fenel_vault", "when": ["!fenel_vault_done", "!lg_gate_up", "!dead_fenel|spared_fenel"]}
  ],
  "figures": [
   {

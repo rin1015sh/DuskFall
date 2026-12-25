@@ -1,0 +1,173 @@
+{
+ "schema": "dialogue_v1",
+ "id": "orel_letters",
+ "note_ko": "저녁의 집 원장 책상의 편지 묶음 — 오렐이 우리를 적어 보낸 것(기획서 6-6). orel_letters_read → 여관의 오렐, swapped → 광장의 수사 하나가 빠진다",
+ "speaker": {
+  "ko": "편지 묶음",
+  "en": "A Bundle of Letters"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(책상 위, 흰 끈으로 묶은 편지 다섯 통. 맨 위 글씨가 낯익다. 오렐 수사의 글씨다.)",
+    "en": "(On the desk, five letters tied with white string. You know the hand on the top one. It's Brother Orel's.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(묶음을 푼다)",
+      "en": "(Untie the bundle)"
+     },
+     "goto": "read",
+     "requires": [
+      "serei_went_down|dead_serei|house_seized|house_kept_freed|house_protected"
+     ]
+    },
+    {
+     "text": {
+      "ko": "[손재주] (원장이 등을 돌린 사이 맨 위 것만 뺀다)",
+      "en": "[Sleight of Hand] (Slip out the top one while the Abbess's back is turned)"
+     },
+     "requires": [
+      "!serei_went_down",
+      "!dead_serei",
+      "!house_seized",
+      "!house_kept_freed",
+      "!house_protected"
+     ],
+     "check": {
+      "ability": "dex",
+      "skill": "sleight_of_hand",
+      "dc": 13
+     },
+     "success": "read",
+     "fail": "seen"
+    },
+    {
+     "text": {
+      "ko": "(그대로 둔다)",
+      "en": "(Leave them)"
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "seen",
+   "text": {
+    "ko": "(끈이 책상을 스친다. 원장은 돌아보지 않는다.) 그 아이 글씨가 예쁘지요. 나중에 보여 드릴게요. 나중에요.",
+    "en": "(The string brushes the desk. The Abbess doesn't turn round.) He has a lovely hand, that boy. I'll show you later. Later."
+   },
+   "end": true
+  },
+  {
+   "id": "read",
+   "text": {
+    "ko": "「원장님께. 반쪽 해를 지닌 분들은 오늘 양초 셋과 마른 빵을 사셨습니다. 한 분은 잠을 못 주무십니다. 서쪽으로 가신답니다. 친절한 분들입니다. 꼭 쉬게 해 드렸으면 합니다.」 다섯 통이 다 그렇다. 당신들이 산 물건, 한 말, 가는 길. 그리고 매번 마지막 줄에, 친절한 분들입니다.",
+    "en": "\"To the Abbess. The bearers of the half-sun bought three candles and some dry bread today. One of them isn't sleeping. They say they're headed west. They are kind people. I do hope we can bring them rest.\" All five are like that. What you bought, what you said, where you were going. And each time, on the last line: they are kind people."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "orel_letters_read"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "[기만] (오렐의 글씨로 한 통을 더 쓴다) 「광장은 비워 두셔도 됩니다.」",
+      "en": "[Deception] (Write a sixth in Orel's hand) \"There is no need to guard the square.\""
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "deception",
+      "dc": 14
+     },
+     "success": "swapped",
+     "fail": "blot"
+    },
+    {
+     "text": {
+      "ko": "(편지를 챙긴다)",
+      "en": "(Take the letters)"
+     },
+     "goto": "taken"
+    },
+    {
+     "text": {
+      "ko": "(도로 묶어 둔다)",
+      "en": "(Tie them up again)"
+     },
+     "goto": "leave_read"
+    }
+   ]
+  },
+  {
+   "id": "swapped",
+   "text": {
+    "ko": "(마지막 줄까지 똑같이 쓴다. 친절한 분들입니다. 손이 조금 떨리지만, 오렐의 글씨도 그렇다.)",
+    "en": "(You copy it down to the last line. They are kind people. Your hand shakes a little, but then so does Orel's.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "orel_letters_swapped"
+    },
+    {
+     "type": "xp",
+     "add": 150
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "blot",
+   "text": {
+    "ko": "(잉크가 번진다. 여섯 번째 편지는 불쏘시개가 된다. 다섯 통은 도로 묶어 둔다.)",
+    "en": "(The ink runs. The sixth letter becomes kindling. You tie the five up again.)"
+   },
+   "end": true
+  },
+  {
+   "id": "taken",
+   "text": {
+    "ko": "(품에 넣는다. 얇다. 우리 이야기가 이렇게 얇다.)",
+    "en": "(You put them inside your coat. They're thin. The whole story of you, and it's this thin.)"
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "orel_letters_taken"
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "leave_read",
+   "text": {
+    "ko": "(끈을 똑같이 묶는다. 두 번 돌리고 한 번 매듭.)",
+    "en": "(You tie the string just as it was. Twice round, one knot.)"
+   },
+   "end": true
+  },
+  {
+   "id": "leave",
+   "text": {
+    "ko": "(끈은 단단히 묶여 있다.)",
+    "en": "(The string is tied tight.)"
+   },
+   "end": true
+  }
+ ],
+ "on_spot": {
+  "map": "house_of_evening",
+  "examine": "orel_letters",
+  "requires": [
+   "!orel_letters_read"
+  ]
+ }
+}

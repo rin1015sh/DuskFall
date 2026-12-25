@@ -73,6 +73,7 @@ func show_for(world: Dictionary) -> void:
 		sp.custom_minimum_size = Vector2(0, 8)
 		body.add_child(sp)
 	_news(world)
+	_names(world)
 	visible = true
 
 
@@ -91,3 +92,26 @@ func _news(world: Dictionary) -> void:
 		l.add_theme_font_size_override("font_size", 14)
 		l.add_theme_color_override("font_color", S.TEXT if int(list[i]["bell"]) == int(list[-1]["bell"]) else S.TEXT_DIM)
 		body.add_child(l)
+
+
+## 이름의 책(names_book.gd) — 읽어 준 이름은 흐리게
+func _names(world: Dictionary) -> void:
+	var all: Array = load("res://scripts/rules/names_book.gd").written(world)
+	if all.is_empty():
+		return
+	body.add_child(HSeparator.new())
+	body.add_child(S.title(UiText.t("names_title"), 17))
+	for n: Dictionary in all:
+		var l := Label.new()
+		l.text = "%s%s — %s" % ["— " if n["read"] else "", UiText.name_of(n["name"]), UiText.name_of(n["text"])]
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 14)
+		l.add_theme_color_override("font_color", S.TEXT_DIM if n["read"] else S.TEXT)
+		body.add_child(l)
+	if all.any(func(n: Dictionary) -> bool: return not n["read"]):
+		var h := Label.new()
+		h.text = UiText.t("names_hint")
+		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		h.add_theme_font_size_override("font_size", 13)
+		h.add_theme_color_override("font_color", S.TEXT_DIM)
+		body.add_child(h)

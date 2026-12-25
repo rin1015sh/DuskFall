@@ -2,7 +2,7 @@ extends RefCounted
 ## 대화 조건의 말머리 토큰(룰북 5단계, 2026-12-25): "말하는 사람이 누구인가"를 묻는 조건.
 ##   class:cleric · subclass:… · species:dwarf(혈통 id도) · background:sage · cap:<능력 태그> · prof:religion(숙련 기술)
 ##   마음과 소문(deeds.gd·law.gd): regard:tis_deceit(그 동료가 그 표식을 세 번 이상 봤다) · fond:tis · sour:tis(기운 마음 ±3)
-##   kin:<공동체>(이웃 이상) · shunned:<공동체>(꺼림 이하) · knows:theft(지금 말하는 상대가 기억) · law:<추궁 상태> · wanted:any(어디서든 쫓기는 중)
+##   kin:<공동체>(이웃 이상) · shunned:<공동체>(꺼림 이하) · knows:theft(지금 말하는 상대가 기억) · law:<추궁 상태> · wanted:any(어디서든 쫓기는 중) · names:read(이름의 책을 다 읽어 줬다)
 ##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품) · level:5(그 레벨 이상)
 ## 말하는 사람(who)을 모르는 자리(시작 노드·구역 대화·맵 조건)에서는 살아 있는 파티원 중 한 명이라도 맞으면 된다.
 ## 선택지 앞 꼬리표는 label이 만든다(글에 적지 않는다).
@@ -45,6 +45,8 @@ static func met(w: Dictionary, who: Variant, k: String) -> bool:
 			return Deeds.remembers(w, str(w.get("talking_to", "")), v)
 		"wanted":  # wanted:any = 어디서든 쫓기는 중, wanted:<공동체>
 			return w.get("wanted", {}).keys().any(func(c: String) -> bool: return (v == "any" or c == v) and not w["wanted"][c].is_empty())
+		"names":  # 이름의 책(names_book.gd): names:none · unread · read
+			return load("res://scripts/rules/names_book.gd").met(w, v)
 		"law":
 			return load("res://scripts/rules/law.gd").met(w, v)
 	if who is Node and is_instance_valid(who):
@@ -112,6 +114,8 @@ static func problem(k: String, exists: Callable) -> String:
 		return "" if exists.call("regard", v.get_slice("_", 0)) and Deeds.MARKS.has(v.get_slice("_", 1)) else "동료·표식 '%s'" % v
 	if head in ["kin", "shunned"]:
 		return "" if exists.call("community", v) else "공동체 '%s'이(가) 없다" % v
+	if head == "names":
+		return "" if v in ["none", "unread", "read"] else "이름의 책 상태 '%s'이(가) 없다" % v
 	if head == "wanted":
 		return "" if v == "any" or exists.call("community", v) else "공동체 '%s'이(가) 없다" % v
 	return "" if head in ["cap", "subclass", "knows", "law"] else "모르는 말머리 '%s'" % head

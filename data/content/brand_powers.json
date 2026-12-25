@@ -1,0 +1,24 @@
+{
+ "schema": "brand_power_v1",
+ "note_ko": "낙인의 힘(brand.gd): 깃발 flag가 켜지면 플레이어의 명세 brand에 들어가 기능처럼 듣는다. 나머지 키는 클래스 기능과 같다",
+ "brand_powers": [
+  {"id": "held_breath", "flag": "mark_spread_1", "name": {"ko": "멈춘 숨", "en": "Held Breath"},
+   "desc": {"ko": "긴 휴식마다 한 번, 쓰러질 피해를 받아도 HP 1로 버틴다. 정원의 노인이 그 싸움을 안다.", "en": "Once per long rest, damage that would drop you leaves you at 1 HP. The old man in the garden hears of it."},
+   "hook": "on_hp_zero", "script": "held_breath", "resource": "held_breath", "resources": [{"id": "held_breath", "max": 1, "recharge": "long"}],
+   "glyph": "heart", "icon": "statuses/dread_veil.webp", "notes_ko": "자체 수치. 즉사할 피해는 막지 못한다.", "source": "original"},
+  {"id": "evening_walk", "flag": "mark_spread_2", "name": {"ko": "저녁 걸음", "en": "Evening Walk"},
+   "desc": {"ko": "보너스 행동. 짧은 휴식마다 한 번, 6칸 안의 밝지 않은 빈 칸으로 순간 이동한다.", "en": "Bonus action. Once per short rest, teleport to an empty tile within 6 that isn't brightly lit."},
+   "kind": "bonus_action", "target": "cell", "explore": true, "script": "evening_walk", "resource": "evening_walk", "resources": [{"id": "evening_walk", "max": 1, "recharge": "short"}],
+   "glyph": "run", "icon": "statuses/haste.webp", "notes_ko": "자체 수치. 도착 칸만 밝지 않으면 된다.", "source": "original"},
+  {"id": "amber_gaze", "flag": "mark_spread_3", "name": {"ko": "호박 시선", "en": "Amber Gaze"},
+   "desc": {"ko": "보너스 행동. 긴 휴식마다 한 번, 12칸 안 적의 다음 한 턴을 빼앗는다(지혜 내성).", "en": "Bonus action. Once per long rest, take the next turn from a foe within 12 tiles (WIS save)."},
+   "kind": "bonus_action", "target": "enemy", "script": "amber_gaze", "resource": "amber_gaze", "resources": [{"id": "amber_gaze", "max": 1, "recharge": "long"}],
+   "glyph": "eye", "icon": "statuses/fear.webp", "notes_ko": "자체 수치. DC = 8 + 숙련 + 지능·지혜·매력 중 높은 것.", "source": "original"},
+  {"id": "clear_eyes", "flag": "mark_refused_1", "unless": ["mark_spread_1", "mark_spread_2", "mark_spread_3"], "name": {"ko": "맑은 눈", "en": "Clear Eyes"},
+   "desc": {"ko": "정원의 손을 뿌리친 사람의 눈. 매혹과 공포에 버티는 내성 굴림이 유리하다. 한 번이라도 손을 잡으면 흐려진다.", "en": "The eyes of someone who shook off the hand in the garden. Advantage on saves against being Charmed or Frightened. Take the hand even once and they cloud."},
+   "grants": {"save_advantage_vs": ["charmed", "frightened"]}, "notes_ko": "자체 수치.", "source": "original"},
+  {"id": "lent_eye", "name": {"ko": "맡긴 눈", "en": "The Lent Eye"},
+   "desc": {"ko": "점등인에게 눈 하나를 맡겼다. 어둠 속을 보지 못하고 지각 판정에 −2. 돌려받으면 사라진다.", "en": "The Lamplighter is holding one of your eyes. No darkvision, −2 to Perception checks, until it's given back."},
+   "notes_ko": "점등인의 거래(brand.gd lend). 자체 수치.", "source": "original"}
+ ]
+}

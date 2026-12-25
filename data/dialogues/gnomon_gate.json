@@ -18,144 +18,8 @@
   ],
   "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "(정문 앞. 점등인이 가장 큰 등 아래 서 있다. 그 곁에 오드릭 바르탄이 저녁의 집 수사 둘과 함께 — 영지가 경계에 삼켜지는 중이라, 왕에게 마지막 헌납을 하러 왔다. 사슬에 묶인 바르탄 사람들 열.) 왔구나, 반쪽 해들. 이 문은 해 질 녘에만 열린다. 해는 지지 않지.",
-        "en": "(Before the gate. The Lamplighter stands under the largest lamp. Beside him, Odric Vartan with two House friars — his land is being swallowed, so he's come to make one last tithe to the King. Ten Vartan folk in chains.) So you've come, half-suns. This door opens only at dusk. And the sun doesn't set."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "(아직이다. 성벽 아래로 물러나 마지막 밤을 보낸다)",
-            "en": "(Not yet. Fall back beneath the wall and spend one last night.)"
-          },
-          "requires": [
-            "!last_night_seen"
-          ],
-          "goto": "not_yet"
-        },
-        {
-          "text": {
-            "ko": "[레오닉] (레오닉이 앞으로 나선다)",
-            "en": "[Leonic] (Leonic steps forward)"
-          },
-          "requires": [
-            "leonic_in_party"
-          ],
-          "goto": "leonic"
-        },
-        {
-          "text": {
-            "ko": "(수사들이 문을 연다 — 저녁의 집과 왔다)",
-            "en": "(The friars open the door — you came with the House)"
-          },
-          "requires": [
-            "act3_with_house"
-          ],
-          "goto": "house_door"
-        },
-        {
-          "text": {
-            "ko": "[설득] 카일렌 모르. 궁정 점등관. 해 질 녘마다 등을 켜던 사람.",
-            "en": "[Persuasion] Kailen Mor. Court lamplighter. The man who lit the lamps every dusk."
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 20
-          },
-          "success": "lamp_down",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "[설득] (계약은 깨졌다) 레오닉의 눈은 이제 당신 것이 아니에요.",
-            "en": "[Persuasion] (The pact is broken) Leonic's eyes aren't yours anymore."
-          },
-          "requires": [
-            "leonic_pact_broken"
-          ],
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 18
-          },
-          "success": "lamp_down",
-          "fail": "fight"
-        },
-        {
-          "text": {
-            "ko": "(하수로로 돌아간다 — 회색귀 지도)",
-            "en": "(Take the sewers — Greyear map)"
-          },
-          "requires": [
-            "greyear_tunnel_map"
-          ],
-          "goto": "tunnel"
-        },
-        {
-          "text": {
-            "ko": "(꺼진 등을 본다 — 서른에서 서른여섯까지)",
-            "en": "(Look at the dark lamps, numbered thirty to thirty-six)"
-          },
-          "goto": "lamps"
-        },
-        {
-          "text": {
-            "ko": "비켜라.",
-            "en": "Stand aside."
-          },
-          "goto": "fight"
-        }
-      ]
-    },
-    {
-      "id": "leonic",
-      "text": {
-        "ko": "(오드릭) 레오닉. 네가 계약을 깼다지. 영지가 삼켜지고 있다. 이천 명이. (레오닉이 모자를 쥔다.)",
-        "en": "(Odric) Leonic. They say you broke the pact. The estate is being swallowed. Two thousand people. (Leonic grips her hat.)"
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "[설득] (오드릭에게) 레오닉이 영지를 맡게 하세요.",
-            "en": "[Persuasion] (To Odric) Let Leonic take the estate."
-          },
-          "check": {
-            "ability": "cha",
-            "skill": "persuasion",
-            "dc": 16
-          },
-          "success": "opened",
-          "fail": "odric_refuses"
-        },
-        {
-          "text": {
-            "ko": "레오닉, 네 아버지 방식대로 해.",
-            "en": "Leonic, do it your father's way."
-          },
-          "requires": [
-            "leonic_dark"
-          ],
-          "goto": "kept"
-        },
-        {
-          "text": {
-            "ko": "레오닉, 마지막 등불을 꺼.",
-            "en": "Leonic, put out the last lamp."
-          },
-          "goto": "lamp_out"
-        },
-        {
-          "text": {
-            "ko": "…",
-            "en": "..."
-          },
-          "goto": "greet"
-        }
-      ]
-    },
+    {"id": "greet", "text": {"ko": "(정문 앞. 점등인이 가장 큰 등 아래 서 있다. 그 곁에 오드릭 바르탄이 저녁의 집 수사 둘과 함께 — 영지가 경계에 삼켜지는 중이라, 왕에게 마지막 헌납을 하러 왔다. 사슬에 묶인 바르탄 사람들 열.) 왔구나, 반쪽 해들. 이 문은 해 질 녘에만 열린다. 해는 지지 않지.", "en": "(Before the gate. The Lamplighter stands under the largest lamp. Beside him, Odric Vartan with two House friars — his land is being swallowed, so he's come to make one last tithe to the King. Ten Vartan folk in chains.) So you've come, half-suns. This door opens only at dusk. And the sun doesn't set."}, "options": [{"text": {"ko": "(아직이다. 성벽 아래로 물러나 마지막 밤을 보낸다)", "en": "(Not yet. Fall back beneath the wall and spend one last night.)"}, "requires": ["!last_night_seen"], "goto": "not_yet"}, {"text": {"ko": "[레오닉] (레오닉이 앞으로 나선다)", "en": "[Leonic] (Leonic steps forward)"}, "requires": ["leonic_in_party"], "goto": "leonic"}, {"text": {"ko": "이 문을 여는 값은 얼마예요?", "en": "What's the price of opening this gate?"}, "goto": "price"}, {"text": {"ko": "(수사들이 문을 연다 — 저녁의 집과 왔다)", "en": "(The friars open the door — you came with the House)"}, "requires": ["act3_with_house"], "goto": "house_door"}, {"text": {"ko": "[설득] 카일렌 모르. 궁정 점등관. 해 질 녘마다 등을 켜던 사람.", "en": "[Persuasion] Kailen Mor. Court lamplighter. The man who lit the lamps every dusk."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 20}, "success": "lamp_down", "fail": "fight"}, {"text": {"ko": "[설득] (계약은 깨졌다) 레오닉의 눈은 이제 당신 것이 아니에요.", "en": "[Persuasion] (The pact is broken) Leonic's eyes aren't yours anymore."}, "requires": ["leonic_pact_broken"], "check": {"ability": "cha", "skill": "persuasion", "dc": 18}, "success": "lamp_down", "fail": "fight"}, {"text": {"ko": "(하수로로 돌아간다 — 회색귀 지도)", "en": "(Take the sewers — Greyear map)"}, "requires": ["greyear_tunnel_map"], "goto": "tunnel"}, {"text": {"ko": "(꺼진 등을 본다 — 서른에서 서른여섯까지)", "en": "(Look at the dark lamps, numbered thirty to thirty-six)"}, "goto": "lamps"}, {"text": {"ko": "비켜라.", "en": "Stand aside."}, "goto": "fight"}]},
+    {"id": "leonic", "text": {"ko": "(오드릭) 레오닉. 네가 계약을 깼다지. 영지가 삼켜지고 있다. 이천 명이. (레오닉이 모자를 쥔다.)", "en": "(Odric) Leonic. They say you broke the pact. The estate is being swallowed. Two thousand people. (Leonic grips her hat.)"}, "options": [{"text": {"ko": "[설득] (오드릭에게) 레오닉이 영지를 맡게 하세요.", "en": "[Persuasion] (To Odric) Let Leonic take the estate."}, "check": {"ability": "cha", "skill": "persuasion", "dc": 16}, "success": "opened", "fail": "odric_refuses"}, {"text": {"ko": "[설득] (오드릭에게) 세지 않고 기다린다고 했죠. 레오닉한테 넘기고 기다려요.", "en": "[Persuasion] (To Odric) You said you'd leave them uncounted. Then hand it to Leonic, and wait."}, "requires": ["odric_waits|odric_shaken"], "check": {"ability": "cha", "skill": "persuasion", "dc": 12}, "success": "opened", "fail": "odric_refuses"}, {"text": {"ko": "레오닉, 네 아버지 방식대로 해.", "en": "Leonic, do it your father's way."}, "requires": ["leonic_dark"], "goto": "kept"}, {"text": {"ko": "레오닉, 마지막 등불을 꺼.", "en": "Leonic, put out the last lamp."}, "goto": "lamp_out"}, {"text": {"ko": "…", "en": "..."}, "goto": "greet"}]},
     {
       "id": "odric_refuses",
       "text": {
@@ -341,7 +205,9 @@
         "en": "(The lamplighter stands aside, watching the dead lamp.) ...The gate is open."
       },
       "end": true
-    }
+    },
+  {"id": "price", "text": {"ko": "하룻밤. (값부터 말한다.) 너희가 아껴 둔 쉼을 내게 다오. 짧은 쉼은 지금, 다음 긴 밤은 반만. 문은 열어 주마. 싸울 것 없이. 위에서 후회하겠지만, 그건 문값에 안 들어간다.", "en": "One night. (He names it first.) Give me the rest you've been saving. The short ones now, and half of your next long night. I'll open the gate. No quarrel. You'll be sorry at the top, but that isn't part of the price."}, "options": [{"text": {"ko": "(하룻밤을 내준다)", "en": "(Give him the night)"}, "goto": "night_paid"}, {"text": {"ko": "그건 못 줘요.", "en": "That I can't give."}, "goto": "greet"}]},
+  {"id": "night_paid", "text": {"ko": "(하품이 나온다. 네 사람 모두, 한꺼번에. 등불이 조금 밝아진다.) …열다섯 해 만에 졸리는구나. 올라가라. 눈 감지 말고.", "en": "(A yawn takes you. All of you at once. The lamp burns a little brighter.) …Fifteen years, and I'm sleepy. Go on up. Don't shut your eyes."}, "effects": [{"type": "set_flag", "flag": "gate_open"}, {"type": "set_flag", "flag": "gate_night_paid"}, {"type": "brand", "op": "owe_rest"}, {"type": "pacify"}], "end": true}
   ],
   "on_enter": {
     "map": "calledan",

@@ -173,29 +173,30 @@ func test_three_fates_of_the_verdict_reach_the_king() -> void:
 	s["flags"]["lg_drain_known"] = true
 	pull(s, "storm_winch")
 	assert_true(who(s, "chase_0") == null)
-	assert_eq(_king({}), [], "판결문이 없으면 새 말도 없다")
-	assert_eq(_king({"lg_verdict": true}), [14])
-	assert_eq(_king({"lg_verdict": true, "lg_verdict_sealed": true}), [12])
-	assert_eq(_king({"lg_judge_free": true, "lg_home": true}), [12])
-	assert_eq(_king({"lg_verdict": true, "lg_sold": true}), [])
+	assert_eq(_king({}), 0, "판결문이 없으면 새 말도 없다")
+	assert_eq(_king({"lg_verdict": true}), 1)
+	assert_eq(_king({"lg_verdict": true, "lg_verdict_sealed": true}), 1)
+	assert_eq(_king({"lg_judge_free": true, "lg_home": true}), 1)
+	assert_eq(_king({"lg_verdict": true, "lg_sold": true}), 0)
 	assert_true(who(built("calledan", {"lg_home": true, "lg_judge_free": true}), "lg_face_roen") != null)
 
 
-## 왕 앞(vesperon_last talk)에서 이 지역 깃발로 열리는 선택지의 난이도들. 원래 말은 그대로 있어야 한다.
-func _king(flags: Dictionary) -> Array:
+## 왕의 세 물음(vesperon_last q1~q3)에서 이 지역 깃발로 열리는 증거의 수. 증거는 굴림 없이 그 물음을 받아친다.
+func _king(flags: Dictionary) -> int:
 	var w := built("gnomon", flags)
 	var d: RefCounted = Dialogue.start(w, "vesperon_last", w["party"][0], null)
-	d.node_id = "talk"
-	var out: Array = []
-	var plain := 0
-	for row: Dictionary in d.options():
-		var o: Dictionary = d.node()["options"][row["index"]]
-		if o.get("requires", []).any(func(t: String) -> bool: return t.trim_prefix("!").begins_with("lg_")):
-			assert_eq([o["success"], o["fail"]], ["yield", "fight"])
-			out.append(int(o["check"]["dc"]))
-		else:
-			plain += 1
-	assert_true(plain >= 3, "원래 있던 말")
+	var out := 0
+	for q: String in ["q1", "q2", "q3"]:
+		d.node_id = q
+		var plain := 0
+		for row: Dictionary in d.options():
+			var o: Dictionary = d.node()["options"][row["index"]]
+			if o.get("requires", []).any(func(t: String) -> bool: return t.trim_prefix("!").begins_with("lg_")):
+				assert_eq(str(o["goto"]), q + "_yes")
+				out += 1
+			else:
+				plain += 1
+		assert_true(plain >= 2, "증거가 없어도 답할 말이 있다")
 	return out
 
 

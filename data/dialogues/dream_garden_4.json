@@ -17,29 +17,7 @@
   "start": "greet",
   "source": "original",
   "nodes": [
-    {
-      "id": "greet",
-      "text": {
-        "ko": "(정원. 꽃잎이 모두 떨어져 바닥에 쌓여 있다. 노인이 그 위에 앉아 있다. 금관을 벗어 무릎에 두었다.) 이게 마지막 꿈이다. 다음엔 탑 꼭대기에서 보자. …마지막 선물이 있다.",
-        "en": "(The garden. Every petal has fallen and lies piled on the ground. The old man sits among them, his circlet on his knee.) This is the last dream. Next time, we meet at the top of the tower. ...I have one last gift."
-      },
-      "options": [
-        {
-          "text": {
-            "ko": "무슨 선물이에요?",
-            "en": "What gift?"
-          },
-          "goto": "gift"
-        },
-        {
-          "text": {
-            "ko": "꽃잎이 다 떨어졌군.",
-            "en": "All the petals have fallen."
-          },
-          "goto": "petals"
-        }
-      ]
-    },
+    {"id": "greet", "text": {"ko": "(정원. 꽃잎이 모두 떨어져 바닥에 쌓여 있다. 노인이 그 위에 앉아 있다. 금관을 벗어 무릎에 두었다.) 이게 마지막 꿈이다. 다음엔 탑 꼭대기에서 보자. …마지막 선물이 있다.", "en": "(The garden. Every petal has fallen and lies piled on the ground. The old man sits among them, his circlet on his knee.) This is the last dream. Next time, we meet at the top of the tower. ...I have one last gift."}, "options": [{"text": {"ko": "무슨 선물이에요?", "en": "What gift?"}, "goto": "gift"}, {"text": {"ko": "꽃잎이 다 떨어졌군.", "en": "All the petals have fallen."}, "goto": "petals"}, {"text": {"ko": "(손등이 이제 밤에도 빛난다)", "en": "(The back of your hand glows even with your eyes shut.)"}, "goto": "tint", "requires": ["brand_tinted"]}]},
     {
       "id": "petals",
       "text": {
@@ -112,6 +90,7 @@
         }
       ],
       "end": true
-    }
+    },
+  {"id": "tint", "text": {"ko": "보기 좋구나. (당신의 손을 자기 손 옆에 나란히 둔다. 색이 같다.) 봐라. 이제 누가 누구 손인지 모르겠지.", "en": "It suits you. (He lays your hand beside his. They're the same colour.) Look. You couldn't say now which is whose."}, "options": [{"text": {"ko": "…", "en": "…"}, "goto": "greet"}]}
   ]
 }

@@ -14,12 +14,12 @@ const SAVE_DIR := "user://saves"
 const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
 	"goals_done", "xp", "options", "map_id", "traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "trespass", "markers", "visited_maps", "quest_zones",
 	"map_states", "shop_stock", "shop_gold", "shop_attitude", "shop_magic", "shop_roll", "return_to", "at_camp", "explored", "waypoints_found", "gone", "counters", "collapses", "arena", "boss", "waves_done",
-	"deeds", "deeds_seen", "regard", "standing", "wanted", "stolen", "memory", "bell", "shop_buyback", "news", "heard"]
+	"deeds", "deeds_seen", "regard", "standing", "wanted", "stolen", "memory", "bell", "shop_buyback", "news", "heard", "brand_uses", "rest_owed", "names_read"]
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",
 	"spells", "spellbook", "prepared", "prep_swaps", "prep_base", "known_reactions", "inventory", "equipment", "reaction_settings", "options"]
 ## 생물 메타 중 저장하는 것(대화를 이미 했는지, 경험치를 이미 줬는지, 레벨 업 명세)
 const CREATURE_METAS := ["dialogue_done", "xp_given", "spec", "beast_form", "wild_shape_hp", "spell_favorites", "leader", "dialogue", "result_flags",
-	"stayed", "hp_max_lost", "spent_innate", "portent_values", "omen", "pockets_filled", "pick_caught", "pick_notice", "pocket_note", "loot_rolled", "wares_dropped", "spared"]
+	"stayed", "hp_max_lost", "spent_innate", "portent_values", "omen", "pockets_filled", "pick_caught", "pick_notice", "pocket_note", "loot_rolled", "wares_dropped", "spared", "brand_pending"]
 ## 저장 칸: 빠른 저장(quick)·자동 저장(auto)·직접 저장 1~3
 const SLOTS := ["quick", "auto", "slot1", "slot2", "slot3"]
 

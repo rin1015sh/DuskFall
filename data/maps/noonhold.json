@@ -178,19 +178,7 @@
    "story_id": "edwin_sorel",
    "when": ["nh_mirrors_dark", "!dead_edwin_sorel"]
   },
-  {
-   "id": "gav",
-   "cell": [38, 50],
-   "monster": "noon_warden",
-   "team": "neutral",
-   "faction": "noon_gate",
-   "facing": [0, 1],
-   "dialogue": "nh_gav",
-   "name": {"ko": "문지기 수사 가브", "en": "Brother Gav, Keeper of the Stair"},
-   "look": {"skin": "#a87850", "hair": "#2e241c", "hair_style": "hair_short", "tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a", "armor": "chain_shirt", "weapon": "spear"},
-   "when": ["!nh_mirrors_dark", "!nh_mirror_broken"],
-   "death_flags": ["nh_gate_open"]
-  },
+  {"id": "gav", "cell": [38, 50], "monster": "noon_warden", "team": "neutral", "faction": "noon_gate", "facing": [0, 1], "dialogue": "nh_gav", "name": {"ko": "문지기 수사 가브", "en": "Brother Gav, Keeper of the Stair"}, "look": {"skin": "#a87850", "hair": "#2e241c", "hair_style": "hair_short", "tunic": "#d8c48a", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a", "armor": "chain_shirt", "weapon": "spear"}, "when": ["!nh_mirrors_dark", "!nh_mirror_broken"], "death_flags": ["nh_gate_open"], "story_id": "gav"},
   {
    "id": "gate_warden_0",
    "cell": [35, 50],

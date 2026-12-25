@@ -337,8 +337,16 @@
             "pocket",
             "regard",
             "standing",
-            "trust"
+            "trust",
+            "brand",
+            "names_rite"
           ]
+        },
+        "op": {
+          "type": "string"
+        },
+        "by": {
+          "type": "string"
         },
         "flag": {
           "type": "string"

@@ -1612,7 +1612,8 @@
    "success": {
     "text": {"ko": "짐마다 같은 쪽지: '본원에서 쉬면 낫는다.' 그중 하나는 이미 식었다 — 차례를 기다리다.", "en": "The same note in every bundle: 'Rest at the mother house and be healed.' One of them has gone cold — waiting their turn."}
    }
-  }
+  },
+  {"id": "orel_letters", "cell": [114, 62], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "원장의 책상", "en": "The Abbess's Desk"}, "success": {"text": {"ko": "편지 묶음은 이제 없다. 끈만 남았다.", "en": "The bundle of letters is gone. Only the string is left."}}, "fail": {"text": {"ko": "편지 묶음은 이제 없다. 끈만 남았다.", "en": "The bundle of letters is gone. Only the string is left."}}}
  ],
  "discoveries": [
   {"zone": "pilgrim_field", "size": "small", "name": {"ko": "순례자 들", "en": "Pilgrims' Field"}},

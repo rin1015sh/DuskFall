@@ -1,0 +1,238 @@
+{
+ "schema": "dialogue_v1",
+ "id": "fenel_last",
+ "note_ko": "칼레단의 페넬(기획서 6-6 세 번째) — 장부의 마지막 줄. fenel_ledger_given → 왕의 둘째 물음, fenel_named → 결말 한 장",
+ "speaker": {
+  "ko": "수금 수사 페넬",
+  "en": "Fenel the Collector"
+ },
+ "attitude": "friendly",
+ "start": "greet",
+ "source": "original",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(길바닥에 장부 여덟 권을 펴 놓고 앉아 있다. 바람이 불 때마다 손으로 한 장씩 누른다) 밟지 마세요. 그쪽은 열두 해 전이에요.",
+    "en": "(They're sitting in the road with eight ledgers open around them, holding down a page whenever the wind blows.) Don't step there. That's twelve years ago."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "들판에서 쓰러뜨렸었죠. 멀쩡하네요.",
+      "en": "We put you on the ground, back in the fields. You look well."
+     },
+     "goto": "spared",
+     "requires": [
+      "spared_fenel"
+     ]
+    },
+    {
+     "text": {
+      "ko": "찾았어요?",
+      "en": "Did you find it?"
+     },
+     "goto": "line"
+    },
+    {
+     "text": {
+      "ko": "장부를 왕에게 보여 주고 싶어요.",
+      "en": "I want to show those to the King."
+     },
+     "goto": "king"
+    },
+    {
+     "text": {
+      "ko": "(발을 조심해서 지나간다)",
+      "en": "(Step round them carefully)"
+     },
+     "goto": "leave"
+    }
+   ]
+  },
+  {
+   "id": "spared",
+   "text": {
+    "ko": "네. 갈비뼈 둘. 끝내지 않으셨더라고요. 그런 건 어느 칸에 적어야 하는지 몰라서 비워 뒀어요. 빈칸은 싫은데, 그 칸은 그렇게 싫지 않네요.",
+    "en": "Yes. Two ribs. And you stopped there. I didn't know which column that belongs in, so I left it blank. I can't stand a blank. I don't mind that one so much."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "…"
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "line",
+   "text": {
+    "ko": "(가장 얇은 장부를 편다. 마지막 장) 찾았어요. 「여자 하나와 아이 하나. 헌납. 여자는 쉼터 첫 줄. 아이는 문 앞에 둘 것.」 …저도 누가 갚은 거였어요. 평생 남의 빚을 받으러 다녔는데.",
+    "en": "(They open the thinnest of the ledgers to the last page.) I found it. \"One woman, one child. Tithe. The woman to the first row. Leave the child at the door.\" …Someone paid me over. All my life I've gone round collecting what other people owed."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "그 줄에 이름을 적어요. 당신 손으로.",
+      "en": "Write a name on that line. In your own hand."
+     },
+     "goto": "named"
+    },
+    {
+     "text": {
+      "ko": "그 여자, 첫 줄에 있던 사람들은 깨어났어요.",
+      "en": "That first row. Those people woke up."
+     },
+     "goto": "woke",
+     "requires": [
+      "house_kept_freed"
+     ]
+    },
+    {
+     "text": {
+      "ko": "그럼 그 빚은 받을 사람이 없네요.",
+      "en": "Then there's no one left to collect it."
+     },
+     "goto": "void"
+    }
+   ]
+  },
+  {
+   "id": "woke",
+   "text": {
+    "ko": "(펜을 떨어뜨린다. 줍지 않는다) …깨어났다고요. 첫 줄이. (장부 여덟 권을 그대로 두고 일어선다. 바람이 십이 년 치를 넘긴다) 저, 가 봐야 해요. 셈은 — 셈은 나중에요.",
+    "en": "(The pen drops. They don't pick it up.) …Woke up. The first row. (They stand up, leaving all eight where they lie. The wind turns over twelve years.) I have to go. The sum — the sum can wait."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "fenel_named"
+    },
+    {
+     "type": "set_flag",
+     "flag": "fenel_mother_woke"
+    },
+    {
+     "type": "set_flag",
+     "flag": "fenel_ledger_given"
+    },
+    {
+     "type": "set_flag",
+     "flag": "fenel_closed"
+    },
+    {
+     "type": "xp",
+     "add": 300
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "named",
+   "text": {
+    "ko": "(오래 걸린다. 두 글자인데도) …페넬. 원장님이 지어 준 거지만, 지금은 제가 적었으니까 제 거예요. (장부를 내민다) 가져가세요. 다 맞춘 장부는 저한테 쓸모가 없어요.",
+    "en": "(It takes a long while, for so short a name.) …Fenel. The Abbess chose it. But I'm the one who wrote it down just now, so it's mine. (They hold the ledger out.) Take it. A ledger that balances is no use to me."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "fenel_named"
+    },
+    {
+     "type": "set_flag",
+     "flag": "fenel_ledger_given"
+    },
+    {
+     "type": "set_flag",
+     "flag": "fenel_closed"
+    },
+    {
+     "type": "xp",
+     "add": 250
+    }
+   ],
+   "end": true
+  },
+  {
+   "id": "void",
+   "text": {
+    "ko": "받을 사람이 없는 빚. (그 말을 장부 귀퉁이에 적는다) 그런 항목은 없어요. 만들어야겠네요.",
+    "en": "A debt with no one to collect it. (They write that in the corner of the page.) There's no heading for that. I'll have to make one."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "…"
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "king",
+   "text": {
+    "ko": "왕께요? 이건 저녁의 집 자산이에요. …셈이 틀렸다는 걸 보여 주러 가는 거예요, 맞다는 걸 보여 주러 가는 거예요?",
+    "en": "To the King? These are the property of the House. …Are you going to show him the sum is wrong, or that it's right?"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "맞아요. 전부 맞아요. 그게 문제예요.",
+      "en": "It's right. Every line of it. That's what's wrong."
+     },
+     "goto": "king_yes"
+    },
+    {
+     "text": {
+      "ko": "숫자가 아니라 이름이라는 걸요.",
+      "en": "That they aren't numbers. They're names."
+     },
+     "goto": "king_yes",
+     "requires": [
+      "fenel_shared|fenel_beaten|fenel_seeks_self"
+     ]
+    },
+    {
+     "text": {
+      "ko": "다시 생각해 볼게요.",
+      "en": "Let me think about it."
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "king_yes",
+   "text": {
+    "ko": "(한참 만에 가장 두꺼운 것을 민다) …보여 드리세요. 한 장도 안 빠졌어요. 빠진 게 없다는 게 이렇게 무거울 줄은 몰랐네요.",
+    "en": "(It's a while before they push the thickest one across to you.) …Show him, then. Not a page missing. I never knew nothing missing could weigh this much."
+   },
+   "effects": [
+    {
+     "type": "set_flag",
+     "flag": "fenel_ledger_given"
+    }
+   ],
+   "options": [
+    {
+     "text": {
+      "ko": "…",
+      "en": "…"
+     },
+     "goto": "greet"
+    }
+   ]
+  },
+  {
+   "id": "leave",
+   "text": {
+    "ko": "(등 뒤에서 종이 누르는 소리가 난다. 탁. 탁.)",
+    "en": "(Behind you, the sound of a hand on paper. Pat. Pat.)"
+   },
+   "end": true
+  }
+ ]
+}

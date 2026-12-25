@@ -22,6 +22,8 @@ const TEXT := {
 	"toggle_hp": {"ko": "HP 보기 (H)", "en": "Show HP (H)"},
 	"dlg_speaking": {"ko": "%s의 대답", "en": "%s replies"},
 	"journal": {"ko": "일지", "en": "Journal"},
+	"names_title": {"ko": "이름의 책", "en": "The Book of Names"},
+	"names_hint": {"ko": "아직 소리 내 읽지 않은 이름이 있다. 캠프에서 브루나에게 부탁할 수 있다.", "en": "Some names haven't been read aloud. In camp, you can ask Bruna."},
 	"news_title": {"ko": "떠도는 소식", "en": "Word on the Road"},
 	"dlg_weighs": {"ko": "이 뒤로는 해가 더 내려앉는다", "en": "The sun will sink further after this"},
 	"bell_rings": {"ko": "멀리서 종이 운다", "en": "Far off, a bell is ringing"},
