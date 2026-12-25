@@ -57,6 +57,17 @@
         },
         {
           "text": {
+            "ko": "(손을 뻗었지만 닿지 않는다. 해가 지게 둔다)",
+            "en": "(Your hand can't reach it. Let the sun set)"
+          },
+          "requires": [
+            "act3_claimed_seat",
+            "!mark_spread_3"
+          ],
+          "goto": "free_fell"
+        },
+        {
+          "text": {
             "ko": "(왕과 함께 당긴다)",
             "en": "(Pull with the King)"
           },

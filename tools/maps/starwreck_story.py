@@ -84,7 +84,7 @@ talk("sw_captain",("선장 오르마","Captain Ormah"),"hostile",[
  N("fight","「침입자다! 갑판을 지켜라!」 스무 해 동안 십만 번도 더 떨어진 이들이 칼을 뽑는다.","\"Boarders! Hold the deck!\" Sailors who have fallen a hundred thousand times draw their blades.",fx="hostile:sw_crew end"),
  N("wait","「별판. 종. 돛. 심장.」 선장이 난간을 붙잡고 중얼거린다. 「이번에는 기다린다.」","\"Star table. Bell. Sail. Heart.\" The captain grips the rail, murmuring. \"This time I'll wait.\"",[O("움직인다.","Get moving.",fx="end")])],
  starts=[("sw_aboard","wait")],note="되풀이하는 갑판. 순서(당직 수칙)를 알면 판정 없이 지나간다.",on_enter={"map":R,"zone":"ship_deck","npc":"echo_0","requires":["!sw_loop_broken","!sw_aboard"]},
- after=[("maren","「자기 계산이 틀린 걸 매 시간 다시 보는 거네. …그거 진짜 싫다.」","\"So she has to watch her own mistake every hour. ...I'd hate that. I'd really hate that.\"","sw_aboard"),("sayra","「피오라는 애, 외웠대. 진짜로. 아무도 안 물어봤을 뿐이지.」","\"That kid Pio really did learn it. Nobody asked, that's all.\"","sw_aboard sw_order_known")])
+ after=[("isern","「자기 계산이 틀린 걸 매 시간 다시 보는 거네. …그거 진짜 싫다.」","\"So she has to watch her own mistake every hour. ...I'd hate that. I'd really hate that.\"","sw_aboard"),("sayra","「피오라는 애, 외웠대. 진짜로. 아무도 안 물어봤을 뿐이지.」","\"That kid Pio really did learn it. Nobody asked, that's all.\"","sw_aboard sw_order_known")])
 talk("sw_warden",("별심장 파수","Warden of the Starheart"),"hostile",[
  N("greet","쇠로 된 거인이 푸른 구슬 앞에 서 있다. 가슴에서 녹슨 목소리가 나온다. 「심장실. 승무원만. 암호.」","An iron giant stands before the blue orb. A rusted voice grinds out of its chest. \"Heart room. Crew only. Watchword.\"",[
   O("「하늘이 부르면, 우리가 간다.」","\"When the sky calls, we go.\"","stand",req="sw_watchword"),
@@ -124,7 +124,7 @@ talk("sw_ain",("항해사 아인","Ain the Navigator"),"indifferent",[
   O("이세른이 두 손으로 받는다.","Isern takes it in both hands.",fx="flag:sw_to_isern flag:sw_signal_off flag:sw_ain_ashore give:starheart_shard give:star_compass xp:200 end")]),
  N("hold","「아직 잡고 있어요.」 아인은 뒤를 돌아보지 않는다. 빛 한 가닥이 손 사이에서 떨린다. 「얼른 다녀오세요. 팔이 저리네요.」","\"Still holding.\" Ain doesn't look round. The thread of light trembles between two hands. \"Hurry back. My arms are going numb.\"",[O("「금방 끝내겠습니다.」","\"It won't be long.\"",fx="end")])],
  starts=[("sw_line_lit","hold")],note="되풀이가 풀린 뒤 깨어난 항해사. 신호·내려오기·이세른.",
- after=[("teothras","「남을 위해 키를 꺾은 손이다. 내 아버지가 저런 손을 가졌으면 좋았을 텐데.」","\"Those hands turned the helm for strangers. I wish my father had had hands like that.\"","sw_line_lit|sw_ain_ashore")])
+ after=[("leonic","「남을 위해 키를 꺾은 손이다. 내 아버지가 저런 손을 가졌으면 좋았을 텐데.」","\"Those hands turned the helm for strangers. I wish my father had had hands like that.\"","sw_line_lit|sw_ain_ashore")])
 talk("sw_ain_camp",("항해사 아인","Ain the Navigator"),"friendly",[
  N("greet","아인이 불가에서 그릇을 두 손으로 감싸고 있다. 유그가 무어라 투덜거리며 더 퍼 준다. 「여기 하늘은 안 움직이네요. 항해사한테는 쉬운 하늘이에요. 재미는 없고요.」","Ain sits by the fire with both hands wrapped around a bowl. Yug grumbles and ladles in more. \"The sky here doesn't move. For a navigator it's an easy one. Dull, though.\"",[
   O("「이제 어디로 가시겠습니까?」","\"Where will you go now?\"","where"),O("이렌의 쪽지를 건넨다.","Hand over Iren's note.","note",req="sw_survivors !sw_note_given",fx="take:kols_letter flag:sw_note_given"),O("「쉬세요.」","\"Rest well.\"",fx="end")]),
@@ -148,7 +148,8 @@ book(R,"quests",[
   ("iren","flag sw_iren_met_ain","이렌과 아인이 스무 해 만에 만났다.","Iren and Ain met again after twenty years."),
   ("line","flag sw_line_lit","아인이 하늘에 별빛 닻줄을 걸었다. 해를 쥔 손이 약해질 것이다.","Ain has cast a line of starlight into the sky. It will loosen the grip on the sun.",1),
   ("isern","flag sw_to_isern","별판의 기록을 이세른이 맡았다. 아인은 배에서 내려왔다.","Isern took the star table's records. Ain has come ashore.",1),
-  ("ashore","flag sw_ain_ashore & !flag sw_to_isern","아인이 키를 놓고 배에서 내려왔다.","Ain let go of the helm and came ashore.",1)])],"별배 서브퀘스트 둘")
+  ("ashore","flag sw_ain_ashore & !flag sw_to_isern","아인이 키를 놓고 배에서 내려왔다.","Ain let go of the helm and came ashore.",1),
+  ("dead_ain","flag dead_ain","아인이 죽었다. 별판을 읽을 수 있던 마지막 사람이었다.","Ain is dead, the last who could read the star table.","fail")])],"별배 서브퀘스트 둘")
 book(R,"encounters",[{"id":"sw_heart","map":R,"zone":"heart_hold","source":"original","spoils":[{"on":"heart_warden","item":"star_iron_blade"},{"on":"heart_warden","item":"star_iron_bow"}],"waves":[
   {"round":3,"min":"hard","caller":"heart_warden","sign":T("벽 속에서 유리 긁는 소리가 난다","Something scratches at the glass inside the walls"),"text":T("별벌레가 빛을 따라 나온다","Star mites crawl out toward the light"),"foes":[{"monster":"star_mite","cell":[27,20]},{"monster":"star_mite","cell":[28,22]}]}]},
  {"id":"sw_deck","map":R,"zone":"ship_deck","source":"original","waves":[{"round":2,"min":"hard","caller":"echo_0","sign":T("난간 너머에서 손이 올라온다","A hand reaches up over the rail"),"text":T("떨어졌던 선원 둘이 다시 갑판에 선다","Two sailors who fell stand on the deck again"),"foes":[{"monster":"echo_sailor","cell":[158,28]},{"monster":"echo_gunner","cell":[162,29]}]}]}],"별배 조우 보탬 — 별쇠 무기·증원")

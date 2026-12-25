@@ -253,7 +253,8 @@ book(R6,"quests",[
   ("yol_free","flag nh_yol_free","욜이 마음을 돌렸다. 처마로 내려갔다.","Yol changed his mind and went down to the eaves."),
   ("reunited","flag nh_hesta_reunited","헤스타가 욜의 손을 잡았다. 표식 있는 손을.","Hesta took Yol's hand, the one with the mark.",1),
   ("told_truth","flag nh_hesta_truth","욜은 정오에 들었다. 헤스타에게 사실대로 말했다.","Yol entered noon. We told Hesta the truth.",1),
-  ("lied","flag nh_hesta_lie","욜은 정오에 들었다. 헤스타에게는 나아서 동쪽으로 갔다고 했다.","Yol entered noon. We told Hesta he was cured and had gone east.",1)]),
+  ("lied","flag nh_hesta_lie","욜은 정오에 들었다. 헤스타에게는 나아서 동쪽으로 갔다고 했다.","Yol entered noon. We told Hesta he was cured and had gone east.",1),
+  ("dead_hesta","flag dead_hesta_harn","헤스타가 죽었다. 욜의 소식을 기다릴 사람이 없다.","Hesta is dead. There is no one left waiting for word of Yol.","fail")]),
  quest("sq_wyvern",("벼랑의 그림자","The Shadow on the Cliff"),("푸른 와이번이 열흘째 계단을 뒤진다.","For ten days a blue wyvern has been searching the stairs."),["flag nh_gert_met","tag nh_blood_seen","tag nh_egg_stolen","flag nh_bait_known","flag nh_has_egg","flag nh_wyvern_slain"],[
   ("trail","tag nh_blood_seen","벼랑길에 염소를 끌고 간 자국과 부러진 활이 있다.","There are drag marks and a broken bow on the cliff path."),
   ("bait","flag nh_bait_known","게르트가 미끼 말뚝과 괴어 놓은 바위 둘을 알려 주었다.","Gert told us about the bait stake and the two boulders chocked above it."),

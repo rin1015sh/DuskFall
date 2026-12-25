@@ -11203,6 +11203,7 @@
     },
     {
       "id": "robe_of_keen_focus",
+      "unique": true,
       "name": {
         "ko": "예리한 집중의 로브",
         "en": "Robe of Keen Focus"
@@ -11774,6 +11775,7 @@
     },
     {
       "id": "gauntlets_of_creeping_shade",
+      "unique": true,
       "name": {
         "ko": "스며드는 그늘의 건틀릿",
         "en": "Gauntlets of Creeping Shade"
@@ -11907,6 +11909,7 @@
     },
     {
       "id": "gloves_of_the_bramble_archer",
+      "unique": true,
       "name": {
         "ko": "가시덤불 사수의 장갑",
         "en": "Gloves of the Bramble Archer"
@@ -12687,6 +12690,7 @@
     },
     {
       "id": "forgotten_masterwork_gauntlets",
+      "unique": true,
       "name": {
         "ko": "잊힌 명장의 건틀릿",
         "en": "Forgotten Masterwork Gauntlets"
@@ -12928,6 +12932,7 @@
     },
     {
       "id": "sidestep_shoes",
+      "unique": true,
       "name": {
         "ko": "비켜 딛는 신",
         "en": "Sidestep Shoes"
@@ -12950,6 +12955,7 @@
     },
     {
       "id": "boots_of_the_folded_step",
+      "unique": true,
       "name": {
         "ko": "접힌 걸음 장화",
         "en": "Boots of the Folded Step"
@@ -14443,6 +14449,7 @@
     },
     {
       "id": "keen_scholars_cap",
+      "unique": true,
       "name": {
         "ko": "예리한 학자의 모자",
         "en": "Keen Scholar's Cap"
@@ -14570,6 +14577,7 @@
     },
     {
       "id": "hood_of_spellweaving",
+      "unique": true,
       "name": {
         "ko": "주문 엮기 두건",
         "en": "Hood of Spellweaving"
@@ -15491,6 +15499,7 @@
     },
     {
       "id": "striders_band",
+      "unique": true,
       "name": {
         "ko": "성큼걸음 반지",
         "en": "Strider's Band"
@@ -15765,6 +15774,7 @@
     },
     {
       "id": "flickering_ring",
+      "unique": true,
       "name": {
         "ko": "깜박이는 반지",
         "en": "Flickering Ring"
@@ -15951,6 +15961,7 @@
     },
     {
       "id": "vowkeeper_ring",
+      "unique": true,
       "name": {
         "ko": "맹세지기 반지",
         "en": "Vowkeeper Ring"
@@ -16024,6 +16035,7 @@
     },
     {
       "id": "wayfarers_ring",
+      "unique": true,
       "name": {
         "ko": "나그네의 반지",
         "en": "Wayfarer's Ring"
@@ -16067,6 +16079,7 @@
     },
     {
       "id": "scholars_band",
+      "unique": true,
       "name": {
         "ko": "학자의 띠",
         "en": "Scholar's Band"
@@ -16424,6 +16437,7 @@
     },
     {
       "id": "pendant_of_quiet_counsel",
+      "unique": true,
       "name": {
         "ko": "조용한 조언의 펜던트",
         "en": "Pendant of Quiet Counsel"
@@ -16472,6 +16486,7 @@
     },
     {
       "id": "amulet_of_mending_words",
+      "unique": true,
       "name": {
         "ko": "치유의 단어 목걸이",
         "en": "Amulet of Mending Words"
@@ -21779,6 +21794,7 @@
     },
     {
       "id": "ashrider_longbow",
+      "unique": true,
       "name": {
         "ko": "재기수의 장궁",
         "en": "Ashrider Longbow"
@@ -22627,6 +22643,7 @@
     },
     {
       "id": "lament_staff",
+      "unique": true,
       "name": {
         "ko": "비탄의 지팡이",
         "en": "Staff of Lament"
@@ -22887,6 +22904,7 @@
     },
     {
       "id": "spirit_caller_staff",
+      "unique": true,
       "name": {
         "ko": "영혼 부름 지팡이",
         "en": "Spirit-Caller Staff"
@@ -24877,6 +24895,7 @@
     },
     {
       "id": "olunes_little_bell",
+      "unique": true,
       "name": {
         "ko": "올루네의 작은 종",
         "en": "Olune's Little Bell"

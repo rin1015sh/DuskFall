@@ -168,12 +168,12 @@ LOOKS=dict(havel=HAVEL,siena=SIENA,pavel=PAVEL,miro=MIRO,dorna=DORNA,vera=VERA)
 CELL={"havel":A(G,0,[2,2]),"siena":A(G,0,[8,2]),"pavel":A(G,0,[18,2]),"miro":A(G,0,[23,3]),"dorna":A(G,1,[3,5]),"vera":A(G,-1,[8,12])}
 WAIT={"siena":[51,11],"pavel":[54,12],"miro":[52,12],"dorna":[51,13],"vera":[54,10]}
 for k,c in CELL.items():
-    r.npc(k,c,"lg_"+k,NAMES[k],LOOKS[k],faction="lg_prisoners",when=["!lg_free_"+k]+(["!lg_riot"] if k in("siena","pavel") else [])+(["lg_water_dry"] if k=="vera" else []))
-    if k in WAIT: r.npc(k+"_wait",WAIT[k],"lg_waiting",NAMES[k],LOOKS[k],faction="lg_prisoners",f=(0,1),when=["lg_free_"+k,"!lg_gate_up"])
+    r.npc(k,c,"lg_"+k,NAMES[k],LOOKS[k],story="lg_"+k,faction="lg_prisoners",when=["!lg_free_"+k]+(["!lg_riot"] if k in("siena","pavel") else [])+(["lg_water_dry"] if k=="vera" else []))
+    if k in WAIT: r.npc(k+"_wait",WAIT[k],"lg_waiting",NAMES[k],LOOKS[k],story="lg_"+k,faction="lg_prisoners",f=(0,1),when=["lg_free_"+k,"!lg_gate_up"])
 r.npc("havel_wait",[53,14],"lg_waiting",NAMES["havel"],{**HAVEL,"weapon":"longsword"},"ashcloak_veteran",story="lg_havel",faction="lg_freed_fighter",when=["lg_free_havel","!lg_held","!lg_fled"])
 for k in("siena","pavel"): r.fig(k+"_lost",{"siena":A(G,0,[7,7]),"pavel":A(G,0,[17,8])}[k],LOOKS[k],(0,1),("death",1.0),when=["lg_riot","!lg_free_"+k])
-r.npc("roen",hast(20,7),"lg_roen",("판사 로엔 하스트","Judge Roen Hast"),ROEN,faction="lg_judge",when=["!lg_judge_free"])
-r.npc("roen_wait",[52,10],"lg_waiting",("판사 로엔 하스트","Judge Roen Hast"),ROEN,faction="lg_judge",when=["lg_judge_free","!lg_gate_up"])
+r.npc("roen",hast(20,7),"lg_roen",("판사 로엔 하스트","Judge Roen Hast"),ROEN,story="lg_roen",faction="lg_judge",when=["!lg_judge_free"])
+r.npc("roen_wait",[52,10],"lg_waiting",("판사 로엔 하스트","Judge Roen Hast"),ROEN,story="lg_roen",faction="lg_judge",when=["lg_judge_free","!lg_gate_up"])
 r.npc("taul",A(G,-1,[3,21]),"lg_taul",("형리 타울","Taul the Headsman"),None,"lg_taul",story="lg_taul",faction="lg_taul",f=(0,-1),when=["!lg_taul_oath","!lg_taul_wild","!lg_taul_ended"])
 r.npc("taul_ally",[54,15],"lg_taul_oath",("형리 타울","Taul the Headsman"),None,"lg_taul",story="lg_taul",faction="lg_taul",when=["lg_taul_oath","!lg_held","!lg_fled"])
 r.foe("taul_wild",[61,20],"lg_taul","lg_pursuit",(-1,0),story_id="lg_taul",death_flags=["lg_taul_down"],when=["lg_taul_wild","lg_gate_up","!lg_held","!lg_fled","!dead_lg_taul"])

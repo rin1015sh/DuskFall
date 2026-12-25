@@ -305,7 +305,7 @@
    "facing": [0, 1],
    "when": ["!leonic_recruited"]
   },
-  {"id": "ida", "cell": [58, 104], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "dialogue": "tis_ida", "faction": "refugees", "facing": [1, 0]},
+  {"id": "ida", "story_id": "ida", "cell": [58, 104], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "dialogue": "tis_ida", "faction": "refugees", "facing": [1, 0]},
   {
    "id": "tis",
    "cell": [59, 105],
@@ -315,7 +315,7 @@
    "facing": [-1, 0],
    "when": ["tis_fled_toll", "!tis_recruited", "!dead_tis"]
   },
-  {"id": "bors", "cell": [49, 101], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "dialogue": "torvan_bors", "faction": "refugees", "facing": [0, -1], "when": ["!torvan_captain_killed"]},
+  {"id": "bors", "story_id": "bors", "cell": [49, 101], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "dialogue": "torvan_bors", "faction": "refugees", "facing": [0, -1], "when": ["!torvan_captain_killed"]},
   {"id": "mio_mother", "cell": [62, 87], "monster": "commoner", "team": "neutral", "name": {"ko": "미오의 어머니", "en": "Mio's Mother"}, "dialogue": "bruna_mio", "faction": "refugees", "facing": [0, 1]},
   {
    "id": "torvan",

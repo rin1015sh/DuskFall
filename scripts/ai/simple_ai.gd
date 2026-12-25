@@ -32,7 +32,7 @@ static func _take_turn(world: Dictionary, c: Node) -> void:
 		monster_turn(world, c)
 		return
 	var grid: Node = world["grid"]
-	if c.has_condition("restrained") and c.condition_instance("restrained").get("params", {}).has("escape_dc"):
+	if Tactics.should_escape(world, c):
 		Combat.escape(world, c)
 	if c.has_condition("prone"):
 		Combat.stand_up(c)
@@ -283,7 +283,7 @@ static func monster_turn(world: Dictionary, m: Node) -> void:
 	var grid: Node = world["grid"]
 	if m.has_condition("prone"):
 		Combat.stand_up(m)
-	if m.has_condition("restrained") and m.condition_instance("restrained").get("params", {}).has("escape_dc"):
+	if Tactics.should_escape(world, m):
 		Combat.escape(world, m)
 		return
 	Tactics.pre_turn(world, m)

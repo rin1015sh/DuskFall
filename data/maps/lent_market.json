@@ -72,7 +72,8 @@
    "dialogue": "lm_yus",
    "name": {"ko": "유스", "en": "Yus"},
    "look": {"skin": "#b88860", "hair": "#3a2a1e", "tunic": "#5a6a7a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["lm_dariya_free", "!lm_sand_burned", "!lm_dariya_lost"]
+   "story_id": "yus",
+   "when": ["lm_dariya_free", "!lm_sand_burned", "!lm_dariya_lost", "!dead_yus"]
   },
   {
    "id": "orven",
@@ -154,7 +155,8 @@
    "dialogue": "lm_pim",
    "name": {"ko": "심부름꾼 핌", "en": "Pim the Runner"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["db_pim_leaves"]
+   "story_id": "pim",
+   "when": ["db_pim_leaves", "!dead_pim"]
   },
   {
    "id": "folk_0",

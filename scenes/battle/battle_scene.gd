@@ -357,7 +357,7 @@ func _ready() -> void:
 	if args.has("camp"):
 		flow._go_camp()
 	if args.has("shop"):
-		dialog_ui._open_shop(args["shop"])
+		dialog_ui._open_shop(args["shop"], str(args.get("pick", "")))
 	if args.has("roll"):
 		dialog_ui._visible_roll(selected, "dex", "sleight_of_hand", 15, dialog_ui._skill_name("sleight_of_hand"), func(_r: Dictionary) -> void: pass)
 		if args["roll"] == "fail":

@@ -98,9 +98,10 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.set_meta("art", art)
 		if info.get("ambush", false):
 			c.sneaking = true  # 매복: 숨어서 기다린다(먼저 발견하면 알아채지 못한 파티원 기습 — Stealth.ambush_surprised)
-		if info.has("when"):
-			held[sid] = {"c": c, "cell": loaded["spawns"][sid], "when": info["when"]}
-			if not StorySpawns.wanted(story, info["when"]):
+		var when: Array = StorySpawns.when_of(story, info)
+		if not when.is_empty():
+			held[sid] = {"c": c, "cell": loaded["spawns"][sid], "when": when}
+			if not StorySpawns.wanted(story, when):
 				held_off.append(c)  # 플래그가 맞으면 나타난다(StorySpawns.sync)
 				continue
 		grid.place(c, loaded["spawns"][sid], int(c.get_meta("cells", 1)))

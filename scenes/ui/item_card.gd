@@ -18,6 +18,7 @@ const ARMOR_CAT := {"light": {"ko": "경갑", "en": "Light Armour"}, "medium": {
 	"heavy": {"ko": "중갑", "en": "Heavy Armour"}, "shield": {"ko": "방패", "en": "Shield"}}
 
 var item := ""
+var show_hint := true  # 소지품 창의 "한 번 더 누르면" 안내(상점 창은 끔)
 var _preview: Control  # 장착 전후 모습(글이 길어 화면을 넘으면 카드 오른쪽으로 — fit)
 var _row: HBoxContainer
 
@@ -136,7 +137,8 @@ func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node =
 		pv.add_child(preview)
 		v.add_child(pv)
 		_preview = pv
-	v.add_child(_small(UiText.t("ic_hint"), S.TEXT_DIM))
+	if show_hint:
+		v.add_child(_small(UiText.t("ic_hint"), S.TEXT_DIM))
 
 
 ## 카드가 max_h보다 길면 겉모습 칸을 아래에서 카드 오른쪽으로 옮겨 세로로 쌓는다(글 높이가 정해진 다음 프레임에 부른다)

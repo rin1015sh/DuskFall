@@ -70,6 +70,8 @@ static func _collect(v: Variant, out: Dictionary) -> void:
 		for k: String in v:
 			if k in ["flag", "tag"] and v[k] is String:
 				out[v[k]] = true
+			elif k == "story_id":
+				out["dead_" + str(v[k])] = true  # 이야기 인물이 죽으면(battle_results.gd)
 			elif k in ["set", "unlock", "death_flags", "flags"] and v[k] is Array:
 				for x: Variant in v[k]:
 					if x is String:

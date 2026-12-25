@@ -6,7 +6,7 @@
  "attitude": "indifferent",
  "start": "greet",
  "starts": [{"requires": ["sw_line_lit"], "node": "hold"}],
- "after": [{"who": "teothras", "text": {"ko": "「남을 위해 키를 꺾은 손이다. 내 아버지가 저런 손을 가졌으면 좋았을 텐데.」", "en": "\"Those hands turned the helm for strangers. I wish my father had had hands like that.\""}, "requires": ["sw_line_lit|sw_ain_ashore"]}],
+ "after": [{"who": "leonic", "text": {"ko": "「남을 위해 키를 꺾은 손이다. 내 아버지가 저런 손을 가졌으면 좋았을 텐데.」", "en": "\"Those hands turned the helm for strangers. I wish my father had had hands like that.\""}, "requires": ["sw_line_lit|sw_ain_ashore"]}],
  "nodes": [
   {"id": "greet", "text": {"ko": "키를 잡은 사람이 천천히 손가락을 편다. 스무 해 동안 쥐고 있던 손가락이다. 「…돌렸나요. 마을 쪽이었어요. 돌렸는데.」", "en": "The figure at the helm slowly uncurls fingers that have been clenched for twenty years. \"...Did I turn it? We were heading for the village. I turned the helm.\""}, "options": [{"text": {"ko": "「돌렸습니다. 마을은 무사해요.」", "en": "\"You did. The village is safe.\""}, "goto": "safe"}, {"text": {"ko": "「스무 해가 지났습니다.」", "en": "\"It's been twenty years.\""}, "goto": "years"}]},
   {"id": "safe", "text": {"ko": "아인이 웃는다. 그러다 갑판을 본다. 아무도 없다. 웃음이 천천히 내려온다. 「다들 어디 있죠?」", "en": "Ain smiles, and then looks at the deck. There is no one there. The smile slowly fades. \"Where is everyone?\""}, "options": [{"text": {"ko": "「떨어졌습니다. 이번에는 끝까지요.」", "en": "\"They fell. This time, all the way.\""}, "goto": "crew"}]},

@@ -45,7 +45,8 @@
    "dialogue": "nh_gert",
    "name": {"ko": "사냥꾼 게르트", "en": "Gert the Hunter"},
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a34", "hair_style": "hair_short", "outfit_parts": ["glove_left"], "accent": "#5a3a26"},
-   "when": ["!nh_mirrors_bright"]
+   "story_id": "nh_gert",
+   "when": ["!nh_mirrors_bright", "!dead_nh_gert"]
   },
   {
    "id": "gert_back",
@@ -57,7 +58,8 @@
    "dialogue": "nh_gert",
    "name": {"ko": "사냥꾼 게르트", "en": "Gert the Hunter"},
    "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#4a4a34", "hair_style": "hair_short", "outfit_parts": ["glove_left"], "accent": "#5a3a26"},
-   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken"]
+   "story_id": "nh_gert",
+   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken", "!dead_nh_gert"]
   },
   {
    "id": "nona",
@@ -69,7 +71,8 @@
    "dialogue": "nh_nona",
    "name": {"ko": "처마지기 노나", "en": "Nona of the Eaves"},
    "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#8a6a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c8a03a"},
-   "when": ["!nh_mirrors_bright"]
+   "story_id": "nh_nona",
+   "when": ["!nh_mirrors_bright", "!dead_nh_nona"]
   },
   {
    "id": "nona_back",
@@ -81,7 +84,8 @@
    "dialogue": "nh_nona",
    "name": {"ko": "처마지기 노나", "en": "Nona of the Eaves"},
    "look": {"skin": "#d0a888", "hair": "#c8c0b0", "tunic": "#8a6a3a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c8a03a"},
-   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken"]
+   "story_id": "nh_nona",
+   "when": ["nh_mirrors_bright", "nh_mirrors_dark|nh_mirror_broken", "!dead_nh_nona"]
   },
   {
    "id": "yol_eaves",
@@ -93,7 +97,8 @@
    "dialogue": "nh_yol",
    "name": {"ko": "욜 하른", "en": "Yol Harn"},
    "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#5a6a7a", "hair_style": "hair_short"},
-   "when": ["nh_yol_free"]
+   "story_id": "yol_harn",
+   "when": ["nh_yol_free", "!dead_yol_harn"]
   },
   {
    "id": "yuni_eaves",
@@ -105,7 +110,8 @@
    "dialogue": "nh_yuni",
    "name": {"ko": "견습 수사 유니", "en": "Yuni the Novice"},
    "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
-   "when": ["nh_yuni_free"]
+   "story_id": "nh_yuni",
+   "when": ["nh_yuni_free", "!dead_nh_yuni"]
   },
   {
    "id": "yuni_cell",
@@ -117,7 +123,8 @@
    "dialogue": "nh_yuni",
    "name": {"ko": "견습 수사 유니", "en": "Yuni the Novice"},
    "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["stole"], "accent": "#f0e0a8", "accent2": "#a8742a"},
-   "when": ["!nh_yuni_free"]
+   "story_id": "nh_yuni",
+   "when": ["!nh_yuni_free", "!dead_nh_yuni"]
   },
   {
    "id": "yol_cell",
@@ -129,7 +136,8 @@
    "dialogue": "nh_yol",
    "name": {"ko": "욜 하른", "en": "Yol Harn"},
    "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#5a6a7a", "hair_style": "hair_short"},
-   "when": ["!nh_yol_free", "!nh_yol_burned"]
+   "story_id": "yol_harn",
+   "when": ["!nh_yol_free", "!nh_yol_burned", "!dead_yol_harn"]
   },
   {
    "id": "edwin",

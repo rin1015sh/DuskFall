@@ -112,7 +112,8 @@ static func cond_met(world: Dictionary, cond: Dictionary) -> bool:
 	return false
 
 
-## 일지: [{id, name, desc, done, steps: [{id, text}]}] — 시작된 것만, 진행 중 먼저.
+## 일지: [{id, name, desc, done, failed, steps: [{id, text}]}] — 시작된 것만, 진행 중 먼저.
+## failed = 끝내 못 한 일(단계 fails — 부탁한 사람이 죽었다 등, 2026-12-25). 이미 끝낸 일이면 실패 단계는 적지 않는다.
 static func journal(world: Dictionary) -> Array:
 	var out: Array = []
 	for q: Dictionary in RulesDB.entries("quest"):
@@ -121,12 +122,20 @@ static func journal(world: Dictionary) -> Array:
 			started = started or cond_met(world, cond)
 		if not started:
 			continue
+		var met: Array = q.get("steps", []).filter(func(st: Dictionary) -> bool: return cond_met(world, st["when"]))
+		var done := met.any(func(st: Dictionary) -> bool: return bool(st.get("completes", false)))
 		var steps: Array = []
-		var done := false
-		for st: Dictionary in q.get("steps", []):
-			if cond_met(world, st["when"]):
-				steps.append({"id": st["id"], "text": st["text"]})
-				done = done or bool(st.get("completes", false))
-		out.append({"id": q["id"], "name": q["name"], "desc": q.get("desc", {"ko": "", "en": ""}), "done": done, "steps": steps})
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (not a["done"]) and b["done"])
+		var failed := false
+		for st: Dictionary in met:
+			if bool(st.get("fails", false)):
+				if done:
+					continue
+				failed = true
+			steps.append({"id": st["id"], "text": st["text"]})
+		out.append({"id": q["id"], "name": q["name"], "desc": q.get("desc", {"ko": "", "en": ""}), "done": done, "failed": failed, "steps": steps})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _over(a) < _over(b))
 	return out
+
+
+static func _over(q: Dictionary) -> int:
+	return 1 if q["done"] else (2 if q["failed"] else 0)

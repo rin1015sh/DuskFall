@@ -570,10 +570,10 @@
   {"id": "wizard", "cell": [9, 71]},
   {"id": "border_entry", "cell": [8, 70]},
   {"id": "house_entry", "cell": [8, 42]},
-  {"id": "halda", "cell": [32, 108], "monster": "commoner", "team": "neutral", "name": {"ko": "할다", "en": "Halda"}, "dialogue": "halda_mill", "faction": "refugees", "facing": [0, 1], "when": ["act1_refugees_saved"]},
+  {"id": "halda", "story_id": "halda", "cell": [32, 108], "monster": "commoner", "team": "neutral", "name": {"ko": "할다", "en": "Halda"}, "dialogue": "halda_mill", "faction": "refugees", "facing": [0, 1], "when": ["act1_refugees_saved"]},
   {"id": "ose", "cell": [36, 119], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "치유사 오세", "en": "Ose the Healer"}, "dialogue": "ose_healer", "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved"]},
-  {"id": "ida", "cell": [16, 116], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "faction": "refugees", "facing": [1, 0], "when": ["act1_refugees_saved"]},
-  {"id": "bors", "cell": [40, 120], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved", "torvan_captain_spared"]},
+  {"id": "ida", "story_id": "ida", "cell": [16, 116], "monster": "commoner", "team": "neutral", "name": {"ko": "과부 이다", "en": "Ida the Widow"}, "faction": "refugees", "facing": [1, 0], "when": ["act1_refugees_saved"]},
+  {"id": "bors", "story_id": "bors", "cell": [40, 120], "monster": "commoner", "team": "neutral", "name": {"ko": "보르스 데일", "en": "Bors Dale"}, "faction": "refugees", "facing": [-1, 0], "when": ["act1_refugees_saved", "torvan_captain_spared"]},
   {"id": "mill_refugee_0", "cell": [38, 114], "monster": "commoner", "team": "neutral", "name": {"ko": "피난민", "en": "Refugee"}, "faction": "refugees", "when": ["act1_refugees_saved"]},
   {"id": "mill_refugee_1", "cell": [12, 110], "monster": "commoner", "team": "neutral", "name": {"ko": "피난민", "en": "Refugee"}, "faction": "refugees", "when": ["act1_refugees_saved"]},
   {"id": "per_neighbor", "cell": [33, 122], "monster": "commoner", "team": "neutral", "name": {"ko": "이웃 마타", "en": "Mata the Neighbor"}, "dialogue": "per_arrives", "faction": "refugees", "when": ["met_rowena", "!per_in_camp"]},
@@ -649,7 +649,7 @@
   {"id": "greyear_warren_entry", "cell": [6, 18]},
   {"id": "starwreck_entry", "cell": [108, 4]},
   {"id": "lent_market_entry", "cell": [51, 135]},
-  {"id": "yuni_mill", "cell": [41, 110], "monster": "commoner", "team": "neutral", "faction": "mill", "facing": [0, 1], "dialogue": "nh_yuni_mill", "name": {"ko": "치유사 유니", "en": "Yuni the Healer"}, "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["shawl"], "accent": "#8a9a8a", "accent2": "#a8742a"}, "when": ["nh_yuni_free"]}
+  {"id": "yuni_mill", "story_id": "nh_yuni", "cell": [41, 110], "monster": "commoner", "team": "neutral", "faction": "mill", "facing": [0, 1], "dialogue": "nh_yuni_mill", "name": {"ko": "치유사 유니", "en": "Yuni the Healer"}, "look": {"skin": "#d8b090", "hair": "#3a2a1e", "hair_style": "hair_messy", "tunic": "#c8b478", "outfit_parts": ["shawl"], "accent": "#8a9a8a", "accent2": "#a8742a"}, "when": ["nh_yuni_free", "!dead_nh_yuni"]}
  ],
  "waypoints": [
   {"id": "border_inside", "cell": [10, 72], "name": {"ko": "경계 안쪽", "en": "Inside the Border"}},

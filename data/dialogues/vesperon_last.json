@@ -70,7 +70,8 @@
             "en": "[Wick] I'll catch the sun."
           },
           "requires": [
-            "knows_wick"
+            "knows_wick",
+            "mark_spread_3"
           ],
           "goto": "claim"
         },

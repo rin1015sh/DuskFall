@@ -197,13 +197,13 @@ func open_first_loot(what: String) -> void:
 # ---------- 상점 창(scenes/ui/shop_window.gd) ----------
 
 
-func _open_shop(shop_id: String) -> void:
+func _open_shop(shop_id: String, pick := "") -> void:  # pick: 캡처용(--shop=<상점> --pick=<물건>)
 	if s.shop_panel == null:
 		s.shop_panel = ShopWindow.new()
 		s.shop_panel.notify_result.connect(s._notify)
 		s.shop_panel.closed.connect(s._refresh)
 		s.ui.get_child(0).add_child(s.shop_panel)
-	s.shop_panel.open(s.world, shop_id, s.selected)
+	s.shop_panel.open(s.world, shop_id, s.selected, pick)
 
 
 # ---------- 판정 창(보이는 굴림 — 2단계, BG3 주사위 창 참고) ----------

@@ -81,6 +81,8 @@ static func _refresh_magic(world: Dictionary, shop_id: String) -> void:
 	for e: Dictionary in RulesDB.entries("item"):
 		if str(e.get("category", "")) != "magic" or float(e.get("price_gp", 0)) <= 0.0 or not str(e.get("rarity", "")) in rar:
 			continue
+		if e.get("unique", false):
+			continue  # 정해진 곳에서만 얻는 보상(2026-12-25, 기획서 A5) — 캠프에서 사면 모험의 값이 없어진다
 		(pool_top if str(e["rarity"]) == top else pool_rest).append(str(e["id"]))
 	pool_top.sort()
 	pool_rest.sort()
@@ -129,9 +131,14 @@ static func price_mod(world: Dictionary, shop_id: String, c: Node = null) -> flo
 	var p := BASE_MOD
 	if c != null:
 		p -= 0.1 * float(c.ability_mod("cha") + Resolver._skill_bonus(c, "persuasion"))
-		p -= 0.005 * clampf(float(world.get("shop_attitude", {}).get(shop_id, {}).get(String(c.name), 0)), 0.0, 100.0)
+		p -= 0.005 * attitude(world, shop_id, c)
 	p -= float(preload("res://scripts/rules/difficulty.gd").of(world)["shop"])
 	return maxf(1.0, p)
+
+
+## 이 상인이 그 캐릭터를 얼마나 믿나(0~100)
+static func attitude(world: Dictionary, shop_id: String, c: Node) -> int:
+	return clampi(int(world.get("shop_attitude", {}).get(shop_id, {}).get(String(c.name), 0)), 0, 100)
 
 
 static func buy_price(shop_id: String, item: String, world: Dictionary = {}, c: Node = null) -> int:

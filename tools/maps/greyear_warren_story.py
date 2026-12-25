@@ -36,7 +36,7 @@ talk("gw_grushak",("회색귀 두목 그루샥","Grushak of the Greyears"),"frie
   O("「찾으러 온 거구나.」","\"So you came for them.\"","way",fx="flag:gw_know_kids")]),
  N("way","「큰 입구는 안 좋다. 버섯이 걸어 다닌다. 원래 안 걸었다. 뒷길 있다. 남쪽 바위 뒤. 내가 밀면 열린다. 우물방으로 바로 간다.」","\"The big mouth's no good. The mushrooms walk now. They didn't use to. There's a back way, south, behind a rock. I push, it opens. Goes straight to the well room.\"",[
   O("「앞장서 줘.」","\"Lead the way.\"",fx="flag:gw_shortcut_open flag:gw_grushak_guides flag:gw_know_kids end"),
-  O("「우리는 정면으로 갈게. 너는 우물방에서 기다려.」","\"We'll take the front. You wait at the well.\"",fx="flag:gw_shortcut_open flag:gw_grushak_guides flag:gw_know_kids end")]),
+  O("「우리는 정면으로 갈게. 너는 우물방에서 기다려.」","\"We'll take the front. You wait at the well.\"",fx="flag:gw_grushak_guides flag:gw_know_kids end")]),
  N("stay","「안 간다. 할매한테 전할 말 받아 왔다. 타브 할배한테. 외웠다. 잊어버리면 할매가 나를 저주한다. 다정하게.」","\"No. Gran gave me words to carry to old Tav. I learned them by heart. If I forget, she'll curse me. Kindly.\"",[
   O("「그럼 같이 가자.」","\"Then come with us.\"","way")])],note="1막에서 회색귀를 정착시켰을 때만. 지름길을 열어 준다.")
 talk("gw_grushak_well",("회색귀 두목 그루샥","Grushak of the Greyears"),"friendly",[
@@ -117,7 +117,8 @@ if any(x["id"]=="sq_greyear_warren" for x in q["quests"]):  # 옛 일지(맵 없
     json.loads(t); open("data/content/quests.json","w").write(t)
 book(R,"quests",[
  quest("sq_greyear_warren",("회색귀의 옛 굴","The Old Greyear Warren"),("니브 할매가 말한 해 지는 쪽의 버섯굴. 경계 안에 있다.","The mushroom warren Gran Niv spoke of, toward the sunset. It lies inside the border."),["map greyear_warren","tag gw_prints"],[
-  ("resettled","flag gw_grushak_guides","정착한 회색귀의 두목 그루샥이 지름길을 열어 주었다.","Grushak of the resettled Greyears opened the shortcut for us."),
+  ("resettled","flag gw_grushak_guides & flag gw_shortcut_open","정착한 회색귀의 두목 그루샥이 지름길을 열어 주었다.","Grushak of the resettled Greyears opened the shortcut for us."),
+  ("grushak_waits","flag gw_grushak_guides & !flag gw_shortcut_open","그루샥은 뒷길로 먼저 가서 우물방에서 기다린다. 우리는 큰 입구로 들어간다.","Grushak went ahead by the back way and waits at the well. We take the big mouth."),
   ("starved","tag gw_starved","굴 입구 스무 걸음 앞에 회색귀 셋이 굶어 쓰러져 있었다. 우리가 내쫓은 이들이다.","Three Greyears lay starved twenty paces from home. We had driven them out."),
   ("frozen","flag found_greyears_frozen","니브 할매의 무리는 저녁의 집 쉼터에 굳어 있었다.","Gran Niv's band stood frozen in the House's sanctuary."),
   ("brother","tag gw_brother_seen","우물가에 니브의 동생 타브가 두레박을 든 채 굳어 있다.","Niv's brother Tav stands frozen at the well, bucket in hand."),

@@ -32,7 +32,8 @@
    "dialogue": "lg_havel",
    "name": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"},
    "look": {"skin": "#b88860", "hair": "#4a4440", "tunic": "#5a5450", "outfit_parts": ["glove_left"], "accent": "#8a4a2a"},
-   "when": ["!lg_free_havel"]
+   "story_id": "lg_havel",
+   "when": ["!lg_free_havel", "!dead_lg_havel"]
   },
   {
    "id": "siena",
@@ -44,7 +45,8 @@
    "dialogue": "lg_siena",
    "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"},
    "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["!lg_free_siena", "!lg_riot"]
+   "story_id": "lg_siena",
+   "when": ["!lg_free_siena", "!lg_riot", "!dead_lg_siena"]
   },
   {
    "id": "siena_wait",
@@ -56,7 +58,8 @@
    "dialogue": "lg_waiting",
    "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"},
    "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["lg_free_siena", "!lg_gate_up"]
+   "story_id": "lg_siena",
+   "when": ["lg_free_siena", "!lg_gate_up", "!dead_lg_siena"]
   },
   {
    "id": "pavel",
@@ -68,7 +71,8 @@
    "dialogue": "lg_pavel",
    "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"},
    "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"},
-   "when": ["!lg_free_pavel", "!lg_riot"]
+   "story_id": "lg_pavel",
+   "when": ["!lg_free_pavel", "!lg_riot", "!dead_lg_pavel"]
   },
   {
    "id": "pavel_wait",
@@ -80,7 +84,8 @@
    "dialogue": "lg_waiting",
    "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"},
    "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"},
-   "when": ["lg_free_pavel", "!lg_gate_up"]
+   "story_id": "lg_pavel",
+   "when": ["lg_free_pavel", "!lg_gate_up", "!dead_lg_pavel"]
   },
   {
    "id": "miro",
@@ -92,7 +97,8 @@
    "dialogue": "lg_miro",
    "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"},
    "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"},
-   "when": ["!lg_free_miro"]
+   "story_id": "lg_miro",
+   "when": ["!lg_free_miro", "!dead_lg_miro"]
   },
   {
    "id": "miro_wait",
@@ -104,7 +110,8 @@
    "dialogue": "lg_waiting",
    "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"},
    "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"},
-   "when": ["lg_free_miro", "!lg_gate_up"]
+   "story_id": "lg_miro",
+   "when": ["lg_free_miro", "!lg_gate_up", "!dead_lg_miro"]
   },
   {
    "id": "dorna",
@@ -116,7 +123,8 @@
    "dialogue": "lg_dorna",
    "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"},
    "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"},
-   "when": ["!lg_free_dorna"]
+   "story_id": "lg_dorna",
+   "when": ["!lg_free_dorna", "!dead_lg_dorna"]
   },
   {
    "id": "dorna_wait",
@@ -128,7 +136,8 @@
    "dialogue": "lg_waiting",
    "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"},
    "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"},
-   "when": ["lg_free_dorna", "!lg_gate_up"]
+   "story_id": "lg_dorna",
+   "when": ["lg_free_dorna", "!lg_gate_up", "!dead_lg_dorna"]
   },
   {
    "id": "vera",
@@ -140,7 +149,8 @@
    "dialogue": "lg_vera",
    "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"},
    "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"},
-   "when": ["!lg_free_vera", "lg_water_dry"]
+   "story_id": "lg_vera",
+   "when": ["!lg_free_vera", "lg_water_dry", "!dead_lg_vera"]
   },
   {
    "id": "vera_wait",
@@ -152,7 +162,8 @@
    "dialogue": "lg_waiting",
    "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"},
    "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"},
-   "when": ["lg_free_vera", "!lg_gate_up"]
+   "story_id": "lg_vera",
+   "when": ["lg_free_vera", "!lg_gate_up", "!dead_lg_vera"]
   },
   {
    "id": "havel_wait",
@@ -177,7 +188,8 @@
    "dialogue": "lg_roen",
    "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"},
    "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"},
-   "when": ["!lg_judge_free"]
+   "story_id": "lg_roen",
+   "when": ["!lg_judge_free", "!dead_lg_roen"]
   },
   {
    "id": "roen_wait",
@@ -189,7 +201,8 @@
    "dialogue": "lg_waiting",
    "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"},
    "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"},
-   "when": ["lg_judge_free", "!lg_gate_up"]
+   "story_id": "lg_roen",
+   "when": ["lg_judge_free", "!lg_gate_up", "!dead_lg_roen"]
   },
   {
    "id": "taul",

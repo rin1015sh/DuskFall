@@ -7,6 +7,7 @@ extends RefCounted
 ##   5. 물약: 파티원은 HP 30% 이하이고 물약이 있으면 보너스 행동으로 마신다.
 
 const Combat := preload("res://scripts/rules/combat.gd")
+const Resolver := preload("res://scripts/rules/resolver.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Spellcasting := preload("res://scripts/rules/spellcasting.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -175,7 +176,7 @@ static func _allies_engaged(grid: Node, c: Node, o: Node) -> int:
 ## 턴 앞부분에 한 번: 쓸 만한 수가 있으면 쓰고 true
 static func pre_turn(world: Dictionary, c: Node) -> bool:
 	var used := false
-	if c.team == "party" and _drink(world, c):
+	if _drink(world, c):
 		used = true
 	if _shove_hazard(world, c):
 		used = true
@@ -186,6 +187,32 @@ static func pre_turn(world: Dictionary, c: Node) -> bool:
 	return used
 
 
+## 속박을 풀려고 행동을 쓸 만한가(2026-12-25, 기획서 A13). 전에는 가망이 없어도(힘 −2에 DC 17) 매 턴 몸부림만 쳤다 —
+## 속박 주문 하나가 우두머리를 전투 내내 세워 두었다. 풀 확률이 35%가 안 되고 닿는 적이 있으면 그 적을 친다.
+const ESCAPE_MIN := 0.35
+
+
+static func should_escape(world: Dictionary, c: Node) -> bool:
+	if not c.has_condition("restrained"):
+		return false
+	var params: Dictionary = c.condition_instance("restrained").get("params", {})
+	if not params.has("escape_dc"):
+		return false
+	var bonus := maxi(c.ability_mod("str") + int(c.skill_bonuses.get("athletics", 0)), c.ability_mod("dex") + int(c.skill_bonuses.get("acrobatics", 0)))
+	if clampf((21.0 + bonus - float(params["escape_dc"])) / 20.0, 0.0, 1.0) >= ESCAPE_MIN:
+		return true
+	return _foe_in_reach(world, c) == null
+
+
+static func _foe_in_reach(world: Dictionary, c: Node) -> Node:
+	var grid: Node = world["grid"]
+	for o: Node in grid.creatures():
+		if not o.dead and not o.is_down() and c.is_hostile_to(o) and grid.distance_between(c, o) <= Combat.reach_of(c) and Resolver.can_attack(c, o) == "":
+			return o
+	return null
+
+
+## 물약은 편을 가리지 않는다(2026-12-25, 기획서 B9): 적도 제 가방에 물약이 있으면 마신다. 머리가 나쁜 짐승은 가방이 없다.
 static func _drink(world: Dictionary, c: Node) -> bool:
 	if float(c.hp) / maxf(c.hp_max, 1) > 0.3 or int(c.turn.get("bonus", 0)) <= 0:
 		return false

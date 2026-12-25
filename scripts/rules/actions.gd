@@ -9,6 +9,7 @@ extends RefCounted
 ## 탐험 중 적대 행동은 먼저 처리하고 전투를 시작한다(숨은 채 하면 알아채지 못한 적은 기습 — 5단계).
 
 const NoteText := preload("res://scripts/rules/note_text.gd")
+const HostileWatch := preload("res://scripts/rules/hostile_watch.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Resolver := preload("res://scripts/rules/resolver.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
@@ -497,7 +498,7 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	if why != "":
 		return {"ok": false, "reason": why}
 	var t: Node = grid.creature_at(cell)
-	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.get_slice(":", 0) in ["throw_weapon", "shoot_arrow"] or key.begins_with("wa_"))
+	var hostile: bool = t != null and c.is_hostile_to(t) and (key in ["attack", "ranged_attack", "offhand_attack", "shove", "throw", "sneak_melee", "sneak_ranged"] or key.get_slice(":", 0) in ["throw_weapon", "shoot_arrow"] or key.begins_with("wa_") or HostileWatch.aimed(c, key, def_of(key), t))
 	if key.begins_with("spell:"):
 		var hit_foe: Node = spell_hostile_target(world, c, RulesDB.get_entry("spell", key.trim_prefix("spell:")), cell)
 		hostile = hit_foe != null
@@ -506,10 +507,17 @@ static func execute(world: Dictionary, c: Node, key: String, cell: Vector2i, exp
 	# 탐험 중 숨은 채 하는 적대 행동: 알아채지 못한 적에게는 숨은 상태의 공격(유리 — 5단계 은신 공격)
 	if explore and hostile and c.sneaking and t != null and t.awareness.get(c, {}).get("state", "") != "alerted":
 		c.apply_condition("invisible", -1, "hide", {"stealth_total": int(c.get_meta("stealth_total", 10))})
-	var r: Dictionary = _run(world, c, key, cell, t)
-	r["hostile"] = hostile
 	# 수동 턴제(적 없는 턴제)에서의 적대 행동도 진짜 전투를 시작한다(2026-12-05, B16)
 	var manual: bool = world.get("turns") != null and world["turns"].mode == "manual"
+	var snap: Dictionary = HostileWatch.before(world, c) if (explore or manual) and not hostile else {}
+	var r: Dictionary = _run(world, c, key, cell, t)
+	if not r.get("ok", true):
+		hostile = false  # 못 한 행동(너무 멀다 등)은 싸움을 걸지 않는다
+	var hurt: Node = HostileWatch.harmed(snap)  # 빈칸에 던졌어도 옆의 적이 다쳤으면 적대 행동이다
+	if hurt != null:
+		hostile = true
+		t = hurt
+	r["hostile"] = hostile
 	if (explore or manual) and hostile and world.get("explore") != null and t != null:
 		world["explore"].hostile_action(c, t)
 	return r
@@ -603,6 +611,9 @@ static func _run(world: Dictionary, c: Node, key: String, cell: Vector2i, t: Nod
 				if world.get("surfaces") != null and not obj.get("contents", {}).is_empty():
 					grid.place_object(grid.cell_of(t), obj)
 					world["surfaces"].break_object(grid.cell_of(t))  # 기름통 등은 맞은 자리에서 깨진다
+				for item: String in obj.get("loot", {}):  # 상자 속 물건은 떨어진 자리에 남는다(2026-12-25, 기획서 E2 — 던지면 사라졌다)
+					for _i in int(obj["loot"][item]):
+						Combat.drop_item(grid, grid.cell_of(t), item)
 			return r
 		"dash":
 			return Combat.dash(c)

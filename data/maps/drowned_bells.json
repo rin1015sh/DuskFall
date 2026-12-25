@@ -60,7 +60,8 @@
    "dialogue": "db_pim",
    "name": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["!db_hagen_done"]
+   "story_id": "pim",
+   "when": ["!db_hagen_done", "!dead_pim"]
   },
   {
    "id": "pim_pit",
@@ -72,7 +73,8 @@
    "dialogue": "db_pim_bell",
    "name": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["db_hagen_done", "!db_bell_right", "!db_bell_broken", "!db_bell_sold"]
+   "story_id": "pim",
+   "when": ["db_hagen_done", "!db_bell_right", "!db_bell_broken", "!db_bell_sold", "!dead_pim"]
   },
   {
    "id": "pim_after",
@@ -84,7 +86,8 @@
    "dialogue": "db_pim_after",
    "name": {"ko": "뱃사공 핌", "en": "Pim the Ferrier"},
    "look": {"skin": "#d0a888", "hair": "#6a3a1e", "tunic": "#4a7a72", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
-   "when": ["db_bell_right|db_bell_broken"]
+   "story_id": "pim",
+   "when": ["db_bell_right|db_bell_broken", "!dead_pim"]
   },
   {
    "id": "folk_0",

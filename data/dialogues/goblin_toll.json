@@ -222,6 +222,10 @@
           "flag": "goblins_fed_watch"
         },
         {
+          "type": "pacify",
+          "faction": "cave_goblins"
+        },
+        {
           "type": "pacify"
         }
       ],
@@ -241,6 +245,10 @@
         {
           "type": "set_flag",
           "flag": "goblins_fed_watch"
+        },
+        {
+          "type": "pacify",
+          "faction": "cave_goblins"
         },
         {
           "type": "pacify"
@@ -272,13 +280,17 @@
     {
       "id": "flee",
       "text": {
-        "ko": "고블린들이 슬금슬금 물러난다.",
-        "en": "The goblins slink away."
+        "ko": "고블린들이 슬금슬금 물러난다. 하나가 동굴 쪽 바위 턱을 힐끔 올려다보다가 그루샥에게 발등을 밟힌다.",
+        "en": "The goblins slink away. One glances up at the ledge above the cave, and Grushak stamps on its foot."
       },
       "effects": [
         {
           "type": "set_flag",
           "flag": "goblin_toll_passed"
+        },
+        {
+          "type": "set_flag",
+          "flag": "knows_cave_ledge"
         },
         {
           "type": "pacify"

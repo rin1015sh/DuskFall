@@ -215,7 +215,8 @@ book(R1,"quests",[
   ("letter","tag db_letter","하겐은 오다에게 우리가 올라올 때까지 수문을 붙들어 달라고 썼다. 뒷면의 답은 「미안해요」였다.","Hagen asked Oda to hold the gate until they came up. The answer on the back was \"I'm sorry.\""),
   ("confessed","flag db_oda_confessed","오다가 제 손으로 공고문을 고쳐 썼다.","Oda rewrote the notice in their own hand.",1),
   ("exposed","flag db_oda_exposed","마을에 알렸다. 오다는 보퉁이 하나를 들고 떠났다.","We told the village. Oda left with a single bundle.",1),
-  ("covered","flag db_oda_covered","덮어 두었다. 종골은 여전히 도둑을 미워한다.","We buried it. Bellhollow still hates its thief.",1)]),
+  ("covered","flag db_oda_covered","덮어 두었다. 종골은 여전히 도둑을 미워한다.","We buried it. Bellhollow still hates its thief.",1),
+  ("dead_oda","flag dead_oda_belm","오다가 죽었다. 그날 밤 수문을 닫은 손이 누구였는지 제 입으로 말할 사람은 이제 없다.","Oda is dead. No one is left who could say, in their own words, whose hand closed the gate that night.","fail")]),
  quest("sq_salvage",("건져 올린 몫","The Salvagers' Share"),("수문 감개의 손잡이를 남쪽 물가의 인양꾼들이 가져갔다.","The salvagers on the south shore took the crank of the sluice winch."),["flag db_salvage_known","tag db_notice","flag db_lasko_met","flag db_handle","tag db_handle","flag db_salvage_fight"],[
   ("dunn","tag db_notice","마을은 바엘 둔이 수문을 망가뜨렸다고 한다. 라스코 둔은 그의 아들이다.","The village blames Bael Dunn for the gate. Lasko Dunn is his child."),
   ("handle","flag db_handle | tag db_handle","수문 손잡이를 손에 넣었다.","We have the crank."),
