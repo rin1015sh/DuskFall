@@ -136,6 +136,7 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	for c: Node in party + others + held_off:
 		by_id[str(c.name)] = c
 	load("res://scripts/rules/encounters.gd").stock(map_id, by_id)  # 전리품(encounters.json)
+	load("res://scripts/rules/loot.gd").stock(map_id, by_id, grid)  # 정체·고장 표와 이름 있는 물건(loot_tables.json)
 	world["area_level"] = int(loaded.get("area_level", 1))
 	world["discoveries"] = loaded.get("discoveries", [])
 	world["map_id"] = map_id

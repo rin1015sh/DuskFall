@@ -39,6 +39,7 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
+        "flavor": {"$comment": "이야기 한 줄(카드·툴팁 맨 아래) — 어디서 온 물건인가", "type": "object", "required": ["ko", "en"]},
         "unique": {
           "$comment": "정해진 곳(맵·대화·적)에서만 얻는 보상 — 상점 무작위 진열 후보에서 빠진다(shop.gd, 2026-12-25). tools/item_sources.py --mark가 단다",
           "type": "boolean"
@@ -71,7 +72,8 @@
             "magic",
             "misc",
             "currency",
-            "gear"
+            "gear",
+            "material"
           ]
         },
         "rarity": {

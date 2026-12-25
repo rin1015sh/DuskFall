@@ -4,6 +4,7 @@ extends RefCounted
 
 const V := preload("res://scenes/battle/view3d.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const ItemReveal := preload("res://scenes/ui/item_reveal.gd")
 const PickWindow := preload("res://scenes/ui/pickpocket_window.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
@@ -19,6 +20,7 @@ const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
 
 var s: BattleScene
 var pick_win: Control  # 소매치기 창
+var reveal_win: Control  # 귀한 물건 창
 
 
 func _init(scene: BattleScene) -> void:
@@ -214,6 +216,16 @@ func _open_loot(cell: Vector2i, corpse: Node) -> void:
 	else:
 		Sfx.play("chest_open")
 		s.loot_win.open_object(s, cell)
+
+
+## 귀한 물건을 얻은 순간(item_reveal.gd) — 탐험 중에만
+func reveal(c: Object, item: String) -> void:
+	if not s.exploring or not ItemReveal.worthy(item):
+		return
+	if reveal_win == null:
+		reveal_win = ItemReveal.new()
+		s.ui.get_child(0).add_child(reveal_win)
+	reveal_win.add(item, c)
 
 
 ## 소매치기 창(pickpocket_window.gd)

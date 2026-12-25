@@ -161,15 +161,15 @@ func test_party_wiped_outside_combat() -> void:
 func test_sold_item_can_be_bought_back() -> void:
 	# 감사 E4: 원래 재고에 없던 물건을 팔면 상점 목록에 안 보여 되살 수 없었다
 	var buyer := make_creature({"team": "party"})
-	buyer.inventory = {"gold": 100, "longsword": 1}
+	buyer.inventory = {"gold": 100, "greatclub": 1}
 	var w := {"party": [buyer]}
-	assert_true(Shop.sell(w, "camp_quartermaster", "longsword")["ok"])
-	var rows: Array = Shop.stock(w, "camp_quartermaster").filter(func(r: Dictionary) -> bool: return r["item"] == "longsword")
-	assert_eq(rows.size(), 1, "판 장검이 목록에 보인다")
+	assert_true(Shop.sell(w, "camp_quartermaster", "greatclub")["ok"])
+	var rows: Array = Shop.stock(w, "camp_quartermaster").filter(func(r: Dictionary) -> bool: return r["item"] == "greatclub")
+	assert_eq(rows.size(), 1, "판 곤봉이 목록에 보인다")
 	assert_eq(int(rows[0]["count"]), 1)
 	buyer.inventory["gold"] = 100
-	assert_true(Shop.buy(w, "camp_quartermaster", "longsword")["ok"], "되산다")
-	assert_eq(int(buyer.inventory.get("longsword", 0)), 1)
+	assert_true(Shop.buy(w, "camp_quartermaster", "greatclub")["ok"], "되산다")
+	assert_eq(int(buyer.inventory.get("greatclub", 0)), 1)
 
 
 ## 2026-12-13 사용자 결정: 상점 마법 물품은 진행(파티 레벨)에 따라 높은 등급이 열린다 — 1~4 일반·고급, 5 희귀, 9 매우 희귀, 전설 없음
@@ -185,7 +185,7 @@ func test_shop_magic_by_progress() -> void:
 		return out
 	var rows: Array = Shop.stock(w, "camp_quartermaster")
 	var magic: Array = w["shop_magic"]["camp_quartermaster"]["items"]
-	assert_eq(magic.size(), 8, "마법 물품 8칸")
+	assert_eq(magic.size(), 3, "보급관은 마법 물품 3칸")
 	for r: String in rar.call(rows):
 		assert_true(r in ["common", "uncommon"], "1레벨은 일반·고급만: " + r)
 	assert_false(rows.any(func(r: Dictionary) -> bool: return r.get("sold_back", false)), "진열품은 되사기 표시가 아니다")
@@ -203,7 +203,10 @@ func test_shop_magic_by_progress() -> void:
 	var before: Array = w["shop_magic"]["camp_quartermaster"]["items"].duplicate()
 	Shop.restock(w)
 	Shop.stock(w, "camp_quartermaster")
-	assert_true(w["shop_magic"]["camp_quartermaster"]["items"] != before, "긴 휴식에 새로 고른다")
+	assert_eq(w["shop_magic"]["camp_quartermaster"]["items"], before, "긴 휴식으로는 바뀌지 않는다")
+	w["bell"] = 2
+	Shop.stock(w, "camp_quartermaster")
+	assert_true(w["shop_magic"]["camp_quartermaster"]["items"] != before, "종이 울리면 새로 고른다")
 	while Prog.level_for(int(w["xp"])) < 9:
 		w["xp"] = int(w["xp"]) + 500
 	assert_true("very_rare" in rar.call(Shop.stock(w, "camp_quartermaster")), "9레벨: 매우 희귀")

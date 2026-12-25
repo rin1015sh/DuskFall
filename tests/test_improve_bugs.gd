@@ -129,8 +129,10 @@ func test_shops_never_roll_unique_rewards() -> void:
 		if not shop.has("magic"):
 			continue
 		for roll in 25:
-			var w := {"xp": 100000, "shop_roll": roll}
+			var w := {"xp": 100000, "bell": roll + 1}
 			for row: Dictionary in Shop.stock(w, shop["id"], hero):
+				if row.get("special", false):
+					continue  # 그 상점의 고유 물건은 그곳에서만 산다
 				assert_false(RulesDB.get_entry("item", row["item"]).get("unique", false), "%s가 %s를 판다" % [shop["id"], row["item"]])
 
 

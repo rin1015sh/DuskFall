@@ -942,8 +942,9 @@ func _mode_range() -> int:
 
 
 ## 얻은 아이템 → 오른쪽 알림 + 소리(같은 프레임에 여럿이면 한 번 — 금화·희귀 구별).
-func _on_item_gained(_c: Object, item: String, n: int) -> void:
+func _on_item_gained(c: Object, item: String, n: int) -> void:
 	notify.item(item, n)
+	dialog_ui.reveal(c, item)
 	if _gained.is_empty():
 		call_deferred("_flush_gained")
 	_gained.append(item)

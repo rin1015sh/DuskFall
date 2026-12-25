@@ -90,6 +90,9 @@ func _fill() -> void:
 	v.add_theme_constant_override("separation", 8)
 	add_child(v)
 	v.add_child(_head())
+	var trait_txt: Dictionary = RulesDB.get_entry("shop", shop_id).get("trait", {})
+	if not trait_txt.is_empty():
+		v.add_child(_info(UiText.name_of(trait_txt)))
 	v.add_child(_tab_row())
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 14)
@@ -118,6 +121,15 @@ func _head() -> Control:
 	mod.mouse_filter = Control.MOUSE_FILTER_STOP
 	head.add_child(mod)
 	head.add_child(_info(UiText.t("shop_trust") % Shop.attitude(world, shop_id, trader)))
+	var cost := Shop.trust_price(world) * 5
+	var gift := Button.new()
+	gift.text = UiText.t("shop_gift") % cost
+	gift.tooltip_text = UiText.t("shop_trust_tip")
+	gift.disabled = Shop.attitude(world, shop_id, trader) >= 100 or Interact.count(world, "gold", trader) < cost
+	gift.pressed.connect(func() -> void:
+		notify_result.emit(Shop.gift(world, shop_id, trader))
+		_fill())
+	head.add_child(gift)
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(gap)
@@ -219,6 +231,8 @@ func _row(side: String, row: Dictionary) -> Control:
 	nm.clip_text = true
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	h.add_child(nm)
+	if row.get("special", false):
+		h.add_child(_tag("◆", S.GOLD))
 	if row.get("sold_back", false):
 		h.add_child(_tag(UiText.t("shop_sold_back"), S.TEXT_DIM))
 	var poor := side == "buy" and Interact.count(world, "gold", trader) < int(row["price"])
@@ -264,6 +278,10 @@ func _middle(theirs: Array, ours: Array) -> Control:
 	var why := ""
 	if picked_side == "buy" and Interact.count(world, "gold", trader) < int(row["price"]):
 		why = UiText.t("shop_no_gold")
+	elif Shop.closed_to(world, shop_id, trader) != "":
+		why = Shop.closed_to(world, shop_id, trader)
+	elif picked_side == "sell" and Shop.refuses(world, shop_id, picked) != "":
+		why = Shop.refuses(world, shop_id, picked)
 	elif picked_side == "sell":
 		var mg := Shop.merchant_gold(world, shop_id)
 		if mg >= 0 and mg < int(row["price"]):

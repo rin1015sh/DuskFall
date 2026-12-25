@@ -319,6 +319,8 @@ func _apply(effects: Array) -> void:
 				world["pending_travel"] = {"to": str(e["to"]), "spawn": str(e.get("spawn", "return"))}  # 막 넘기(2026-12-18) — 맵 이동 칸과 같은 길
 			"law":
 				Law.act(world, str(e["do"]), npc)
+			"trust":
+				load("res://scripts/rules/shop.gd").add_trust(world, str(e["shop"]), speaker, int(e["add"]))
 			"pocket":
 				load("res://scripts/rules/pickpocket.gd").act(world, str(e["do"]), npc)
 			"regard":

@@ -131,6 +131,11 @@ func show_item(id: String, count: int = 1, effect_lines: Array = [], who: Node =
 		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sl.custom_minimum_size = Vector2(356, 0)
 		v.add_child(sl)
+	if e.has("flavor"):  # 어디서 온 물건인가(items.json flavor)
+		var fl := _small(UiText.name_of(e["flavor"]), Color(0.78, 0.70, 0.55))
+		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		fl.custom_minimum_size = Vector2(356, 0)
+		v.add_child(fl)
 	if preview != null:
 		var pv := VBoxContainer.new()
 		pv.add_child(HSeparator.new())

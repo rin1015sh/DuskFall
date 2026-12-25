@@ -6,6 +6,9 @@ extends RefCounted
 ##   스폰 story_id → 죽으면 flags dead_<id>. 스폰 death_flags → 죽으면 그 깃발(story_id가 없어도)(파티는 빼고 — 동료는 캠프에서 되살아난다).
 ##   불리는 곳: 탐험 틱(Exploration.record_story_deaths), 전투 끝(TurnManager.end_combat), 물러남(Retreat).
 
+const Loot := preload("res://scripts/rules/loot.gd")
+
+
 static func mark(world: Dictionary, c: Node, on: String, flags: Array) -> void:
 	if c == null or not is_instance_valid(c):
 		return
@@ -22,6 +25,7 @@ static func record_deaths(world: Dictionary) -> void:
 	for o: Node in world["grid"].creatures():
 		if not o.dead or o.team == "party":
 			continue
+		Loot.drop_wares(world, o)  # 상점 주인
 		if o.has_meta("story_id"):
 			keys.append("dead_" + str(o.get_meta("story_id")))
 		keys.append_array(o.get_meta("death_flags", []))  # 이야기 이름이 없는 적도(2026-12-24 — 와이번·살로메를 쓰러뜨려도 기록되지 않았다)

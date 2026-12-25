@@ -1,0 +1,1041 @@
+{
+ "schema": "loot_table_v1",
+ "note_ko": "시체에서 나오는 것(loot.gd): tables는 정체(monsters·types)와 고장(regions)이 맞는 표를 모두 굴린다. 마법 장비는 표에 넣지 않는다(검사가 막는다) — placed가 정해진 이(on)·상자(at)에 한 번만 둔다. 굴림은 맵·이름으로 정한 시드라 불러와도 같다.",
+ "tables": [
+  {
+   "id": "bandits",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 1,
+     "min": 2,
+     "max": 9
+    },
+    {
+     "item": "torn_bounty",
+     "chance": 0.35
+    },
+    {
+     "item": "pawned_ring",
+     "chance": 0.25
+    },
+    {
+     "item": "potion_of_healing",
+     "chance": 0.2
+    },
+    {
+     "item": "thieves_tools",
+     "chance": 0.08
+    }
+   ],
+   "monsters": [
+    "bandit",
+    "bandit_captain",
+    "broker_trick",
+    "salvage_diver",
+    "lasko_dunn"
+   ]
+  },
+  {
+   "id": "captains",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "potion_of_healing",
+     "chance": 0.4
+    }
+   ],
+   "monsters": [
+    "bandit_captain",
+    "goblin_boss",
+    "ashcloak_veteran",
+    "hourglass_guard",
+    "sand_weigher"
+   ]
+  },
+  {
+   "id": "soldiers",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 1,
+     "min": 3,
+     "max": 12
+    },
+    {
+     "item": "soldier_buckle",
+     "chance": 0.6
+    },
+    {
+     "item": "knight_signet",
+     "chance": 0.2
+    },
+    {
+     "item": "oil_flask",
+     "chance": 0.15
+    }
+   ],
+   "monsters": [
+    "vartan_guard",
+    "ashcloak_knight",
+    "ashcloak_veteran",
+    "hobgoblin_warrior",
+    "sayra_bell",
+    "marok_els"
+   ]
+  },
+  {
+   "id": "vartan_pay",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "vartan_scrip",
+     "chance": 0.6
+    }
+   ],
+   "monsters": [
+    "vartan_guard",
+    "odric_vartan"
+   ]
+  },
+  {
+   "id": "clergy",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 0.7,
+     "min": 2,
+     "max": 8
+    },
+    {
+     "item": "prayer_tag",
+     "chance": 0.6
+    },
+    {
+     "item": "evening_incense",
+     "chance": 0.35
+    },
+    {
+     "item": "holy_water",
+     "chance": 0.12
+    }
+   ],
+   "monsters": [
+    "priest",
+    "priest_acolyte",
+    "noon_acolyte",
+    "noon_warden",
+    "abbot_harun",
+    "serei_dahm",
+    "cultist",
+    "cultist_fanatic"
+   ]
+  },
+  {
+   "id": "mages",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 0.8,
+     "min": 4,
+     "max": 14
+    },
+    {
+     "item": "loose_pages",
+     "chance": 0.6
+    },
+    {
+     "item": "star_ink",
+     "chance": 0.5
+    },
+    {
+     "item": "spell_scroll_magic_missile",
+     "chance": 0.12
+    },
+    {
+     "item": "spell_scroll_shield",
+     "chance": 0.12
+    }
+   ],
+   "monsters": [
+    "dusk_mage",
+    "court_mage",
+    "osrel"
+   ]
+  },
+  {
+   "id": "guild",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 1,
+     "min": 5,
+     "max": 16
+    },
+    {
+     "item": "pawned_ring",
+     "chance": 0.5
+    },
+    {
+     "item": "lost_hour",
+     "chance": 0.2
+    }
+   ],
+   "monsters": [
+    "hourglass_guard",
+    "sand_weigher",
+    "debtor_blade",
+    "pit_houndmaster",
+    "salome_vayne",
+    "hadan_slowblade"
+   ]
+  },
+  {
+   "id": "poor",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 0.7,
+     "min": 1,
+     "max": 4
+    },
+    {
+     "item": "red_apple",
+     "chance": 0.2
+    }
+   ],
+   "monsters": [
+    "commoner"
+   ]
+  },
+  {
+   "id": "goblins",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 0.6,
+     "min": 1,
+     "max": 4
+    },
+    {
+     "item": "goblin_trinket",
+     "chance": 0.6
+    },
+    {
+     "item": "beast_fang",
+     "chance": 0.25
+    },
+    {
+     "item": "white_bread",
+     "chance": 0.1
+    }
+   ],
+   "monsters": [
+    "goblin_minion",
+    "goblin_warrior",
+    "goblin_boss",
+    "kobold_warrior"
+   ]
+  },
+  {
+   "id": "wolves",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "wolf_pelt",
+     "chance": 0.7
+    },
+    {
+     "item": "beast_fang",
+     "chance": 0.4
+    }
+   ],
+   "monsters": [
+    "wolf",
+    "dire_wolf",
+    "worg",
+    "companion_wolf"
+   ]
+  },
+  {
+   "id": "spiders",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "spider_silk",
+     "chance": 0.7
+    },
+    {
+     "item": "venom_gland",
+     "chance": 0.4
+    }
+   ],
+   "monsters": [
+    "giant_spider"
+   ]
+  },
+  {
+   "id": "beasts",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "wolf_pelt",
+     "chance": 0.5
+    },
+    {
+     "item": "beast_fang",
+     "chance": 0.7
+    },
+    {
+     "item": "raw_steak",
+     "chance": 0.4
+    }
+   ],
+   "monsters": [
+    "brown_bear",
+    "cave_aurochs",
+    "giant_badger",
+    "panther",
+    "saber_toothed_tiger",
+    "crested_saurian",
+    "owlbear"
+   ]
+  },
+  {
+   "id": "dragons",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "wyvern_plume",
+     "chance": 1
+    },
+    {
+     "item": "venom_gland",
+     "chance": 0.7
+    },
+    {
+     "item": "beast_fang",
+     "chance": 1,
+     "min": 2,
+     "max": 3
+    }
+   ],
+   "monsters": [
+    "wyvern",
+    "noonhold_wyvern",
+    "young_white_dragon",
+    "young_green_dragon",
+    "young_red_dragon"
+   ]
+  },
+  {
+   "id": "undead",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "grave_silver",
+     "chance": 0.5,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "item": "shroud_scrap",
+     "chance": 0.45
+    }
+   ],
+   "types": [
+    "undead"
+   ]
+  },
+  {
+   "id": "shades",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "dusk_shard",
+     "chance": 0.35
+    }
+   ],
+   "monsters": [
+    "long_shadow",
+    "deep_shadow",
+    "amber_wraith",
+    "warren_shade",
+    "dusk_hound"
+   ]
+  },
+  {
+   "id": "gaolers",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gaol_tally",
+     "chance": 0.5
+    },
+    {
+     "item": "gold",
+     "chance": 0.6,
+     "min": 2,
+     "max": 8
+    }
+   ],
+   "monsters": [
+    "lg_turnkey",
+    "lg_chainman",
+    "lg_drowned_convict",
+    "lg_bask"
+   ]
+  },
+  {
+   "id": "elementals",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "ember_core",
+     "chance": 1
+    }
+   ],
+   "monsters": [
+    "fire_elemental"
+   ]
+  },
+  {
+   "id": "water",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "water_core",
+     "chance": 1
+    }
+   ],
+   "monsters": [
+    "water_elemental"
+   ]
+  },
+  {
+   "id": "earth",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "earth_core",
+     "chance": 1
+    }
+   ],
+   "monsters": [
+    "earth_elemental"
+   ]
+  },
+  {
+   "id": "constructs",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "construct_plate",
+     "chance": 0.6
+    },
+    {
+     "item": "clear_spring",
+     "chance": 0.45
+    }
+   ],
+   "types": [
+    "construct"
+   ]
+  },
+  {
+   "id": "fungi",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "spore_cap",
+     "chance": 0.75,
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "types": [
+    "plant"
+   ]
+  },
+  {
+   "id": "hounds",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "star_iron_crumb",
+     "chance": 0.4
+    }
+   ],
+   "monsters": [
+    "glass_hound",
+    "star_mite"
+   ]
+  },
+  {
+   "id": "ogres",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gold",
+     "chance": 1,
+     "min": 4,
+     "max": 15
+    },
+    {
+     "item": "beast_fang",
+     "chance": 0.6
+    },
+    {
+     "item": "bone_whistle",
+     "chance": 0.3
+    }
+   ],
+   "monsters": [
+    "ogre",
+    "troll",
+    "gnoll_warrior",
+    "bugbear_warrior"
+   ]
+  },
+  {
+   "id": "region_hills",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "bone_whistle",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "fallen_watch",
+    "ashbrook_vale",
+    "ember_road",
+    "hill_path"
+   ]
+  },
+  {
+   "id": "region_march",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "soldier_buckle",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "vartan_march"
+   ]
+  },
+  {
+   "id": "region_amber",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "amber_petal",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "amber_fields",
+    "amber_garden",
+    "seventh_gate",
+    "olune_sanctum",
+    "house_of_evening"
+   ]
+  },
+  {
+   "id": "region_bells",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "bell_chip",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "drowned_bells"
+   ]
+  },
+  {
+   "id": "region_noon",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "noon_glass",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "noonhold"
+   ]
+  },
+  {
+   "id": "region_stars",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "star_iron_crumb",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "starwreck",
+    "old_observatory"
+   ]
+  },
+  {
+   "id": "region_lent",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "lost_hour",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "lent_market"
+   ]
+  },
+  {
+   "id": "region_gaol",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "gaol_tally",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "lightless_gaol"
+   ]
+  },
+  {
+   "id": "region_warren",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "spore_cap",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "greyear_warren"
+   ]
+  },
+  {
+   "id": "region_king",
+   "source": "original",
+   "rolls": [
+    {
+     "item": "sundial_splinter",
+     "chance": 0.15
+    }
+   ],
+   "regions": [
+    "calledan",
+    "gnomon"
+   ]
+  }
+ ],
+ "placed": [
+  {
+   "id": "p_starwreck_heart_warden_dawnstar_longbow",
+   "map": "starwreck",
+   "item": "dawnstar_longbow",
+   "source": "original",
+   "on": "heart_warden"
+  },
+  {
+   "id": "p_gnomon_king_golem_walking_bastion",
+   "map": "gnomon",
+   "item": "walking_bastion",
+   "source": "original",
+   "on": "king_golem"
+  },
+  {
+   "id": "p_gnomon_king_chest_prismatic_archstaff",
+   "map": "gnomon",
+   "item": "prismatic_archstaff",
+   "source": "original",
+   "at": "king_chest"
+  },
+  {
+   "id": "p_gnomon_chapel_crate_dawnblood_mace",
+   "map": "gnomon",
+   "item": "dawnblood_mace",
+   "source": "original",
+   "at": "chapel_crate"
+  },
+  {
+   "id": "p_olune_sanctum_chapel_chest_moonlit_night_spear",
+   "map": "olune_sanctum",
+   "item": "moonlit_night_spear",
+   "source": "original",
+   "at": "chapel_chest"
+  },
+  {
+   "id": "p_lightless_gaol_bask_helm_of_the_old_hero",
+   "map": "lightless_gaol",
+   "item": "helm_of_the_old_hero",
+   "source": "original",
+   "on": "bask"
+  },
+  {
+   "id": "p_lightless_gaol_bask_chase_helm_of_the_old_hero",
+   "map": "lightless_gaol",
+   "item": "helm_of_the_old_hero",
+   "source": "original",
+   "on": "bask_chase"
+  },
+  {
+   "id": "p_lent_market_hadan_gallant_rapier",
+   "map": "lent_market",
+   "item": "gallant_rapier",
+   "source": "original",
+   "on": "hadan"
+  },
+  {
+   "id": "p_old_observatory_dome_chest_eventide_shadow_spear",
+   "map": "old_observatory",
+   "item": "eventide_shadow_spear",
+   "source": "original",
+   "at": "dome_chest"
+  },
+  {
+   "id": "p_fallen_watch_raider_chest_lookouts_shield",
+   "map": "fallen_watch",
+   "item": "lookouts_shield",
+   "source": "original",
+   "at": "raider_chest"
+  },
+  {
+   "id": "p_ashbrook_vale_den_egg_cache_gloves_of_quiet_fingers",
+   "map": "ashbrook_vale",
+   "item": "gloves_of_quiet_fingers",
+   "source": "original",
+   "at": "den_egg_cache"
+  },
+  {
+   "id": "p_ashbrook_vale_overlook_cache_clear_eye_ring",
+   "map": "ashbrook_vale",
+   "item": "clear_eye_ring",
+   "source": "original",
+   "at": "overlook_cache"
+  },
+  {
+   "id": "p_ashbrook_vale_undercroft_cache_rallying_warboard",
+   "map": "ashbrook_vale",
+   "item": "rallying_warboard",
+   "source": "original",
+   "at": "undercroft_cache"
+  },
+  {
+   "id": "p_ember_road_den_alpha_grovewarden_amulet",
+   "map": "ember_road",
+   "item": "grovewarden_amulet",
+   "source": "original",
+   "on": "den_alpha"
+  },
+  {
+   "id": "p_ember_road_gorge_strongbox_leapers_ring",
+   "map": "ember_road",
+   "item": "leapers_ring",
+   "source": "original",
+   "at": "gorge_strongbox"
+  },
+  {
+   "id": "p_ember_road_ledge_lookout_kit_gloves_of_the_steady_draw",
+   "map": "ember_road",
+   "item": "gloves_of_the_steady_draw",
+   "source": "original",
+   "at": "ledge_lookout_kit"
+  },
+  {
+   "id": "p_vartan_march_gallery_chest_helm_of_free_will",
+   "map": "vartan_march",
+   "item": "helm_of_free_will",
+   "source": "original",
+   "at": "gallery_chest"
+  },
+  {
+   "id": "p_vartan_march_watch_locker_warding_loop_ring",
+   "map": "vartan_march",
+   "item": "warding_loop_ring",
+   "source": "original",
+   "at": "watch_locker"
+  },
+  {
+   "id": "p_vartan_march_odric_hagglers_ring",
+   "map": "vartan_march",
+   "item": "hagglers_ring",
+   "source": "original",
+   "on": "odric"
+  },
+  {
+   "id": "p_drowned_bells_hagen_rote_boots_of_the_acid_wader",
+   "map": "drowned_bells",
+   "item": "boots_of_the_acid_wader",
+   "source": "original",
+   "on": "hagen_rote"
+  },
+  {
+   "id": "p_drowned_bells_quarry_chest_rimeshard_amulet",
+   "map": "drowned_bells",
+   "item": "rimeshard_amulet",
+   "source": "original",
+   "at": "quarry_chest"
+  },
+  {
+   "id": "p_drowned_bells_lasko_corsairs_scimitar",
+   "map": "drowned_bells",
+   "item": "corsairs_scimitar",
+   "source": "original",
+   "on": "lasko"
+  },
+  {
+   "id": "p_noonhold_abbot_harun_stern_judges_mask",
+   "map": "noonhold",
+   "item": "stern_judges_mask",
+   "source": "original",
+   "on": "abbot_harun"
+  },
+  {
+   "id": "p_noonhold_wyvern_mother_boots_of_drifting_descent",
+   "map": "noonhold",
+   "item": "boots_of_drifting_descent",
+   "source": "original",
+   "on": "wyvern_mother"
+  },
+  {
+   "id": "p_noonhold_ledge_chest_gloves_of_pale_glow",
+   "map": "noonhold",
+   "item": "gloves_of_pale_glow",
+   "source": "original",
+   "at": "ledge_chest"
+  },
+  {
+   "id": "p_amber_fields_fenel_ring_of_false_luster",
+   "map": "amber_fields",
+   "item": "ring_of_false_luster",
+   "source": "original",
+   "on": "fenel"
+  },
+  {
+   "id": "p_amber_fields_field_wyvern_ring_of_the_wavering_form",
+   "map": "amber_fields",
+   "item": "ring_of_the_wavering_form",
+   "source": "original",
+   "on": "field_wyvern"
+  },
+  {
+   "id": "p_amber_fields_river_chest_gloves_of_the_wandering_minstrel",
+   "map": "amber_fields",
+   "item": "gloves_of_the_wandering_minstrel",
+   "source": "original",
+   "at": "river_chest"
+  },
+  {
+   "id": "p_amber_fields_ashcloak_chest_greaves_of_the_long_march",
+   "map": "amber_fields",
+   "item": "greaves_of_the_long_march",
+   "source": "original",
+   "at": "ashcloak_chest"
+  },
+  {
+   "id": "p_house_of_evening_abbess_chest_amulet_of_silent_echoes",
+   "map": "house_of_evening",
+   "item": "amulet_of_silent_echoes",
+   "source": "original",
+   "at": "abbess_chest"
+  },
+  {
+   "id": "p_house_of_evening_dorm_cellar_box_velvet_whisper_amulet",
+   "map": "house_of_evening",
+   "item": "velvet_whisper_amulet",
+   "source": "original",
+   "at": "dorm_cellar_box"
+  },
+  {
+   "id": "p_lent_market_salome_sift_gamblers_ring",
+   "map": "lent_market",
+   "item": "gamblers_ring",
+   "source": "original",
+   "on": "salome_sift"
+  },
+  {
+   "id": "p_lent_market_houndmaster_beasthunter_glaive",
+   "map": "lent_market",
+   "item": "beasthunter_glaive",
+   "source": "original",
+   "on": "houndmaster"
+  },
+  {
+   "id": "p_lent_market_sift_chest_ring_of_keen_insight",
+   "map": "lent_market",
+   "item": "ring_of_keen_insight",
+   "source": "original",
+   "at": "sift_chest"
+  },
+  {
+   "id": "p_lent_market_roof_chest_tumblers_slippers",
+   "map": "lent_market",
+   "item": "tumblers_slippers",
+   "source": "original",
+   "at": "roof_chest"
+  },
+  {
+   "id": "p_old_observatory_calc_office_chest_gloves_of_the_spellblade",
+   "map": "old_observatory",
+   "item": "gloves_of_the_spellblade",
+   "source": "original",
+   "at": "calc_office_chest"
+  },
+  {
+   "id": "p_old_observatory_ring_chest_mindreaders_pendant",
+   "map": "old_observatory",
+   "item": "mindreaders_pendant",
+   "source": "original",
+   "at": "ring_chest"
+  },
+  {
+   "id": "p_greyear_warren_mother_cap_mycelial_leather",
+   "map": "greyear_warren",
+   "item": "mycelial_leather",
+   "source": "original",
+   "on": "mother_cap"
+  },
+  {
+   "id": "p_greyear_warren_gallery_chest_thornbark_shield",
+   "map": "greyear_warren",
+   "item": "thornbark_shield",
+   "source": "original",
+   "at": "gallery_chest"
+  },
+  {
+   "id": "p_greyear_warren_terrace_chest_briar_scimitar",
+   "map": "greyear_warren",
+   "item": "briar_scimitar",
+   "source": "original",
+   "at": "terrace_chest"
+  },
+  {
+   "id": "p_seventh_gate_kas_chest_frostveil_shield",
+   "map": "seventh_gate",
+   "item": "frostveil_shield",
+   "source": "original",
+   "at": "kas_chest"
+  },
+  {
+   "id": "p_seventh_gate_wall_chest_boots_of_the_vital_current",
+   "map": "seventh_gate",
+   "item": "boots_of_the_vital_current",
+   "source": "original",
+   "at": "wall_chest"
+  },
+  {
+   "id": "p_olune_sanctum_bell_keeper_dirge_warhammer",
+   "map": "olune_sanctum",
+   "item": "dirge_warhammer",
+   "source": "original",
+   "on": "bell_keeper"
+  },
+  {
+   "id": "p_olune_sanctum_crypt_chest_pious_pendant",
+   "map": "olune_sanctum",
+   "item": "pious_pendant",
+   "source": "original",
+   "at": "crypt_chest"
+  },
+  {
+   "id": "p_olune_sanctum_ringer_chest_songweaver_amulet",
+   "map": "olune_sanctum",
+   "item": "songweaver_amulet",
+   "source": "original",
+   "at": "ringer_chest"
+  },
+  {
+   "id": "p_amber_garden_last_room_box_diadem_of_majesty",
+   "map": "amber_garden",
+   "item": "diadem_of_majesty",
+   "source": "original",
+   "at": "last_room_box"
+  },
+  {
+   "id": "p_amber_garden_arbor_chest_wildgrowth_hat",
+   "map": "amber_garden",
+   "item": "wildgrowth_hat",
+   "source": "original",
+   "at": "arbor_chest"
+  },
+  {
+   "id": "p_starwreck_echo_4_cinderpact_rapier",
+   "map": "starwreck",
+   "item": "cinderpact_rapier",
+   "source": "original",
+   "on": "echo_4"
+  },
+  {
+   "id": "p_starwreck_bridge_pack_helm_of_battle_focus",
+   "map": "starwreck",
+   "item": "helm_of_battle_focus",
+   "source": "original",
+   "at": "bridge_pack"
+  },
+  {
+   "id": "p_lightless_gaol_drain_chest_shade_cloaked_leather",
+   "map": "lightless_gaol",
+   "item": "shade_cloaked_leather",
+   "source": "original",
+   "at": "drain_chest"
+  },
+  {
+   "id": "p_lightless_gaol_upper_a_gauntlet_of_the_iron_decree",
+   "map": "lightless_gaol",
+   "item": "gauntlet_of_the_iron_decree",
+   "source": "original",
+   "on": "upper_a"
+  },
+  {
+   "id": "p_calledan_alley_chest_silver_tongue_hat",
+   "map": "calledan",
+   "item": "silver_tongue_hat",
+   "source": "original",
+   "at": "alley_chest"
+  },
+  {
+   "id": "p_calledan_garden_chest_robe_of_woven_arcana",
+   "map": "calledan",
+   "item": "robe_of_woven_arcana",
+   "source": "original",
+   "at": "garden_chest"
+  },
+  {
+   "id": "p_calledan_block_mage_0_spellthread_cloak",
+   "map": "calledan",
+   "item": "spellthread_cloak",
+   "source": "original",
+   "on": "block_mage_0"
+  },
+  {
+   "id": "p_gnomon_guard_crate_adamantine_splint_mail",
+   "map": "gnomon",
+   "item": "adamantine_splint_mail",
+   "source": "original",
+   "at": "guard_crate"
+  },
+  {
+   "id": "p_gnomon_gal_crate_hands_of_returning_breath",
+   "map": "gnomon",
+   "item": "hands_of_returning_breath",
+   "source": "original",
+   "at": "gal_crate"
+  }
+ ]
+}

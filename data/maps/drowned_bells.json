@@ -38,18 +38,7 @@
    "story_id": "oda_belm",
    "when": ["!db_oda_left", "!dead_oda_belm"]
   },
-  {
-   "id": "renna",
-   "cell": [48, 18],
-   "monster": "commoner",
-   "team": "neutral",
-   "faction": "stilts",
-   "facing": [0, 1],
-   "dialogue": "db_renna",
-   "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"},
-   "look": {"skin": "#b88860", "hair": "#8a8074", "tunic": "#7a4a4a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#b8864a"},
-   "when": ["!db_bell_sold"]
-  },
+  {"id": "renna", "cell": [48, 18], "monster": "commoner", "team": "neutral", "faction": "stilts", "facing": [0, 1], "dialogue": "db_renna", "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"}, "look": {"skin": "#b88860", "hair": "#8a8074", "tunic": "#7a4a4a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#b8864a"}, "when": ["!db_bell_sold"], "death_flags": ["dead_renna"]},
   {
    "id": "pim",
    "cell": [24, 25],

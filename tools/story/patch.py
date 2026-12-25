@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""대화·맵에 덧붙이는 것(2026-12-25). 지역 생성기(tools/maps/*_story.py)가 다시 쓰는 파일에도 다시 얹을 수 있게 따로 둔다.
+  python3 tools/story/patch.py            patches/*.py를 모두 얹는다(여러 번 돌려도 같다)
+patches/<묶음>.py가 쓰는 말:
+  T(ko, en)                              글
+  O(ko, en, goto=…, requires=[…], …)     선택지
+  N(id, ko, en, options=[…], effects=[…])  노드(선택지가 없으면 끝)
+  opt(대화, 노드, 선택지, at=None)        기존 노드에 선택지를 더한다(같은 글이 있으면 갈아 끼운다). at = 끼울 자리
+  node(대화, 노드)                       노드를 더한다(같은 id면 갈아 끼운다)
+  dialogue(id, 머리말, 말하는 이, 노드…)  새 대화 파일
+  spawn(맵, 항목) · spawn_set(맵, 스폰 id, {…}) · thing(맵, "examines"|"objects"|…, 항목)   맵에 놓기(id가 같으면 갈아 끼운다)
+"""
+import glob, json, os, runpy
+
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+_open = {}
+
+
+def _spans(text, key):
+    """맨 바깥 객체의 key 배열에 든 항목들의 [시작, 끝)과 배열 끝 자리. 없으면 None"""
+    dec = json.JSONDecoder(); i = text.index("{") + 1
+    ws = " \t\r\n,"
+    while True:
+        while text[i] in ws:
+            i += 1
+        if text[i] == "}":
+            return None
+        k, i = dec.raw_decode(text, i)
+        while text[i] in ws + ":":
+            i += 1
+        if k != key or text[i] != "[":
+            _, i = dec.raw_decode(text, i)
+            continue
+        out = []; i += 1
+        while True:
+            while text[i] in ws:
+                i += 1
+            if text[i] == "]":
+                return out, i
+            _, e = dec.raw_decode(text, i)
+            out.append((i, e)); i = e
+
+
+def _save(p, new):
+    """바뀐 항목만 다시 쓴다(손으로 맞춘 줄 모양을 지킨다)."""
+    if not os.path.exists(p):
+        return json.dumps(new, ensure_ascii=False, indent=1) + "\n"
+    text = open(p, encoding="utf-8").read(); old = json.loads(text)
+    for key in new:
+        if new[key] == old.get(key):
+            continue
+        assert isinstance(new[key], list), (p, key)
+        if key not in old:
+            i = text.rindex("}")
+            text = text[:i].rstrip() + ",\n \"%s\": [\n ]\n}" % key + text[i + 1:]
+            old[key] = []
+        spans, end = _spans(text, key)
+        prev = {}
+        for (x, y) in spans:
+            item = json.loads(text[x:y]); prev[item.get("id", item.get("cell") and str(item["cell"]))] = (x, y, item)
+        cuts, tail = [], []
+        for item in new[key]:
+            hit = prev.get(item.get("id"))
+            one = json.dumps(item, ensure_ascii=False)
+            if hit is None:
+                tail.append(one)
+            elif hit[2] != item:
+                cuts.append((hit[0], hit[1], one))
+        if tail:
+            at = spans[-1][1] if spans else text.rindex("[", 0, end) + 1
+            pad = "\n  "
+            cuts.append((at, at, ("," if spans else "") + pad + ("," + pad).join(tail) + ("" if spans else "\n ")))
+        for x, y, one in sorted(cuts, reverse=True):
+            text = text[:x] + one + text[y:]
+    assert json.loads(text) == new, p
+    return text
+
+
+def load(p):
+    if p not in _open:
+        _open[p] = json.load(open(p, encoding="utf-8"))
+    return _open[p]
+
+
+def dlg(did):
+    return load("data/dialogues/%s.json" % did)
+
+
+def T(ko, en):
+    return {"ko": ko, "en": en}
+
+
+def O(ko, en, goto=None, **k):
+    o = {"text": T(ko, en)}
+    if goto:
+        o["goto"] = goto
+    o.update(k)
+    return o
+
+
+def N(id, ko, en, options=None, effects=None, **k):
+    n = {"id": id, "text": T(ko, en)}
+    if effects:
+        n["effects"] = effects
+    if options:
+        n["options"] = options
+    else:
+        n["end"] = True
+    n.update(k)
+    return n
+
+
+def flag(f):
+    return {"type": "set_flag", "flag": f}
+
+
+def put(lst, item, key="id"):
+    for i, x in enumerate(lst):
+        if x.get(key) == item[key]:
+            lst[i] = item
+            return
+    lst.append(item)
+
+
+def opt(did, nid, o, at=None):
+    n = next(x for x in dlg(did)["nodes"] if x["id"] == nid)
+    if "options" not in n:
+        raise SystemExit("%s/%s: 선택지가 없는 노드" % (did, nid))
+    for i, x in enumerate(n["options"]):
+        if x["text"] == o["text"]:
+            n["options"][i] = o
+            return
+    n["options"].insert(len(n["options"]) if at is None else at, o)
+
+
+def node(did, n):
+    put(dlg(did)["nodes"], n)
+
+
+def dialogue(id, note, speaker, *nodes, attitude="friendly", start=None, **head):
+    p = "data/dialogues/%s.json" % id
+    d = {"schema": "dialogue_v1", "id": id, "note_ko": note, "speaker": speaker, "attitude": attitude, "start": start or nodes[0]["id"], "source": "original"}
+    d.update(head)
+    d["nodes"] = list(nodes)
+    _open[p] = d
+
+
+def gmap(m):
+    return load("data/maps/%s.json" % m)
+
+
+def spawn(m, s):
+    put(gmap(m)["spawns"], s)
+
+
+def spawn_set(m, sid, vals):
+    next(x for x in gmap(m)["spawns"] if x["id"] == sid).update(vals)
+
+
+def thing(m, kind, item):
+    put(gmap(m).setdefault(kind, []), item)
+
+
+def main():
+    env = {k: v for k, v in globals().items() if not k.startswith("_") and k != "main"}
+    n = 0
+    for f in sorted(glob.glob("tools/story/patches/*.py")):
+        runpy.run_path(f, init_globals=env); n += 1
+    for p, j in _open.items():
+        out = _save(p, j)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(out)
+    print("묶음 %d개를 파일 %d개에 얹었다" % (n, len(_open)))
+
+
+if __name__ == "__main__":
+    main()

@@ -560,6 +560,8 @@ func _tooltip(item: String) -> String:
 	lines.append_array(_effect_lines(item).map(func(l: String) -> String: return ItemEffectText.Glossary.plain(l)))
 	var gp := float(e.get("price_gp", 0))
 	lines.append(UiText.t("tip_weight") % [float(e.get("weight_kg", 0.0)), ("%d" % int(gp)) if gp == floorf(gp) else ("%.1f" % gp)])  # 0.5gp가 0으로 보이지 않게(감사 P3)
+	if e.has("flavor"):
+		lines.append(UiText.name_of(e["flavor"]))
 	return "\n".join(lines)
 
 

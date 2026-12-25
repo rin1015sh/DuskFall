@@ -117,6 +117,7 @@ static func _spawn(world: Dictionary, monster: String, at: Vector2i, id: String,
 		world["summons"] = []
 	world["summons"].append(m)  # 맵을 치울 때 같이 치운다
 	Difficulty.apply_to(world, m)
+	load("res://scripts/rules/loot.gd").roll(str(world.get("map_id", "")), m)
 	return m
 
 

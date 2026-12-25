@@ -132,7 +132,17 @@ func _check_deeds() -> void:
 		for r: Dictionary in entries["pocket"][id]["entry"]["items"]:
 			if not item_ok.call(str(r["item"])):
 				errors.append("품 '%s': 아이템 '%s'이(가) 없다" % [id, r["item"]])
+	for id: String in entries.get("loot_table", {}):
+		var t: Dictionary = entries["loot_table"][id]["entry"]
+		for r: Dictionary in t.get("rolls", []) + ([t] if t.has("item") else []):
+			if not item_ok.call(str(r["item"])):
+				errors.append("전리품 '%s': 아이템 '%s'이(가) 없다" % [id, r["item"]])
+			elif t.has("rolls") and str(entries.get("item", {}).get(r["item"], {}).get("entry", {}).get("category", "")) == "magic":
+				errors.append("전리품 '%s': 표에는 마법 장비를 넣지 않는다('%s')" % [id, r["item"]])
 	for id: String in entries.get("shop", {}):
+		for sp: Dictionary in entries["shop"][id]["entry"].get("special", []):
+			if not item_ok.call(str(sp["item"])):
+				errors.append("상점 '%s': 고유 물건 '%s'이(가) 없다" % [id, sp["item"]])
 		var c := str(entries["shop"][id]["entry"].get("community", ""))
 		if c != "" and not coms.has(c):
 			errors.append("상점 '%s': 공동체 '%s'이(가) 없다" % [id, c])

@@ -276,6 +276,8 @@ static func paint(e: Dictionary) -> Image:
 		gear(im, id)
 	elif id == "dawn_shard":
 		sun_shard(im)
+	elif cat == "material" and load("res://scenes/ui/icon_material.gd").paint(load("res://scenes/ui/icon_paint.gd"), im, id):
+		pass  # 재료(icon_material.gd)
 	else:
 		Food.sack(im, Color("#7a6248"))
 	outline(im)
