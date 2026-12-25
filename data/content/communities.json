@@ -1,0 +1,238 @@
+{
+ "schema": "community_v1",
+ "note_ko": "소문과 법이 닿는 무리. law none = 추궁 없이 바로 덤빈다. 여기 없는 세력(간수·호위병 등)도 바로 덤빈다. 소문은 종이 울릴 때 neighbors로 번진다(bells.gd).",
+ "communities": [
+  {
+   "id": "mill",
+   "name": {
+    "ko": "물방앗간 사람들",
+    "en": "The Mill Folk"
+   },
+   "factions": [
+    "refugees",
+    "mill",
+    "mill_folk",
+    "bound_refugees"
+   ],
+   "neighbors": [
+    "ember",
+    "guild"
+   ],
+   "law": "fine",
+   "bribe": false,
+   "blurb": {
+    "ko": "피난민과 농부. 서로의 이름을 안다.",
+    "en": "Refugees and farmers. They know each other by name."
+   },
+   "source": "original"
+  },
+  {
+   "id": "house",
+   "name": {
+    "ko": "저녁의 집",
+    "en": "The House of Evening"
+   },
+   "factions": [
+    "house",
+    "house_lay",
+    "house_square"
+   ],
+   "neighbors": [
+    "calledan"
+   ],
+   "law": "fine",
+   "bribe": false,
+   "blurb": {
+    "ko": "재우는 사람들. 벌금은 등잔 기름으로 간다.",
+    "en": "Those who put others to sleep. Fines go to lamp oil."
+   },
+   "source": "original"
+  },
+  {
+   "id": "pilgrims",
+   "name": {
+    "ko": "순례자들",
+    "en": "The Pilgrims"
+   },
+   "factions": [
+    "pilgrims"
+   ],
+   "neighbors": [
+    "house"
+   ],
+   "law": "fine",
+   "bribe": false,
+   "blurb": {
+    "ko": "집에 자리를 얻으러 온 사람들.",
+    "en": "People come to beg a bed of the House."
+   },
+   "source": "original"
+  },
+  {
+   "id": "ember",
+   "name": {
+    "ko": "잿빛 망토",
+    "en": "The Ashcloaks"
+   },
+   "factions": [
+    "ashcloak"
+   ],
+   "neighbors": [
+    "mill"
+   ],
+   "law": "fine",
+   "bribe": false,
+   "blurb": {
+    "ko": "진영의 규율이 법이다.",
+    "en": "Camp discipline is the law."
+   },
+   "source": "original"
+  },
+  {
+   "id": "manor",
+   "name": {
+    "ko": "바르탄 저택",
+    "en": "Vartan Manor"
+   },
+   "factions": [
+    "vartan_manor"
+   ],
+   "neighbors": [
+    "calledan"
+   ],
+   "law": "fine",
+   "bribe": true,
+   "blurb": {
+    "ko": "녹봉이 밀린 경비들.",
+    "en": "Guards whose pay is late."
+   },
+   "source": "original"
+  },
+  {
+   "id": "calledan",
+   "name": {
+    "ko": "칼레단 사람들",
+    "en": "The Folk of Calledan"
+   },
+   "factions": [
+    "calledan_folk"
+   ],
+   "neighbors": [
+    "house",
+    "guild"
+   ],
+   "law": "fine",
+   "bribe": true,
+   "blurb": {
+    "ko": "멈춘 해 아래의 도시.",
+    "en": "The city under the stopped sun."
+   },
+   "source": "original"
+  },
+  {
+   "id": "guild",
+   "name": {
+    "ko": "하루장터",
+    "en": "The Lent Market"
+   },
+   "factions": [
+    "lm_guild",
+    "lm_folk",
+    "lm_debtors",
+    "lm_pit"
+   ],
+   "neighbors": [
+    "calledan",
+    "stilts"
+   ],
+   "law": "fine",
+   "bribe": true,
+   "blurb": {
+    "ko": "모든 것에 값이 있다. 죄에도.",
+    "en": "Everything has a price here. Crimes too."
+   },
+   "source": "original"
+  },
+  {
+   "id": "stilts",
+   "name": {
+    "ko": "물말뚝 마을",
+    "en": "The Stilt Village"
+   },
+   "factions": [
+    "stilts"
+   ],
+   "neighbors": [
+    "guild"
+   ],
+   "law": "fine",
+   "bribe": false,
+   "blurb": {
+    "ko": "물에 잠긴 종 위에 사는 사람들.",
+    "en": "They live above the drowned bells."
+   },
+   "source": "original"
+  },
+  {
+   "id": "eaves",
+   "name": {
+    "ko": "처마 밑",
+    "en": "The Eaves"
+   },
+   "factions": [
+    "eaves"
+   ],
+   "neighbors": [
+    "guild"
+   ],
+   "law": "fine",
+   "bribe": false,
+   "blurb": {
+    "ko": "정오의 요새가 받아 주지 않은 사람들.",
+    "en": "Those Noonhold turned away."
+   },
+   "source": "original"
+  },
+  {
+   "id": "starwreck",
+   "name": {
+    "ko": "별난파 해변",
+    "en": "Starwreck Shore"
+   },
+   "factions": [
+    "folk"
+   ],
+   "neighbors": [
+    "stilts"
+   ],
+   "law": "fine",
+   "bribe": false,
+   "blurb": {
+    "ko": "배를 뜯어 지은 집들.",
+    "en": "Homes built from broken ships."
+   },
+   "source": "original"
+  },
+  {
+   "id": "greyears",
+   "name": {
+    "ko": "회색귀",
+    "en": "The Greyears"
+   },
+   "factions": [
+    "greyears",
+    "settled_goblins"
+   ],
+   "neighbors": [
+    "mill"
+   ],
+   "law": "none",
+   "bribe": false,
+   "blurb": {
+    "ko": "굶어 본 고블린들. 벌금이라는 말이 없다.",
+    "en": "Goblins who've known hunger. They have no word for a fine."
+   },
+   "source": "original"
+  }
+ ]
+}

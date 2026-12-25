@@ -294,7 +294,7 @@ func _build_ui() -> void:
 	root.add_child(s.info_panel)
 	s.dlg_panel = PanelContainer.new()
 	s.dlg_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	s.dlg_panel.position = Vector2(-340, -330)
+	s.dlg_panel.position = Vector2(-340, -330)  # 글이 정해지면 scene_dialog._fit_options가 아래에 붙인다
 	s.dlg_panel.custom_minimum_size = Vector2(680, 230)
 	var dsb := S.panel(18, S.BRONZE, S.BG_DEEP, 2)
 	dsb.set_content_margin_all(16)
@@ -336,7 +336,11 @@ func _build_ui() -> void:
 	s.dlg_me_name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sp_row.add_child(s.dlg_me_name)
 	s.dlg_options = VBoxContainer.new()
-	dv.add_child(s.dlg_options)
+	s.dlg_options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var osc := ScrollContainer.new()  # 선택지가 길면 여기만 굴러간다(scene_dialog._fit_options)
+	osc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	osc.add_child(s.dlg_options)
+	dv.add_child(osc)
 	s.dlg_use_insp = CheckBox.new()
 	s.dlg_use_insp.visible = false  # 영감 재굴림은 판정 창에서 고른다
 	dv.add_child(s.dlg_use_insp)

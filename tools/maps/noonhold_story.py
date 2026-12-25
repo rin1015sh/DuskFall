@@ -36,7 +36,7 @@ book(R6,"items",[
  item("noon_salve",("정오의 연고","Noon Salve"),"potion","uncommon",28,"mine_moss_salve","3d4+3 회복, 중독·실명·겁먹음을 푼다. 수사들이 덴 데 바르던 것.",0.1,"glass",effects=[{"type":"heal","dice":"3d4+3"},{"type":"remove_condition","ids":["poisoned","blinded","frightened"]}],drink_cost="bonus_action",feed_cost="action",throwable=True),
  item("ash_glass_beads",("재 유리구슬","Ash-Glass Beads"),"gear","uncommon",26,"quartz_ring","던지기: 반경 1칸, 건강 DC 13 실패 시 광휘 1d8과 실명 1턴. 반지가 녹아 굳은 유리다.",0.1,"glass",use={"throw":{"radius":1,"save":"con","dc":13,"fail":[{"type":"damage","dice":"1d8","damage_type":"radiant"},{"type":"apply_condition","id":"blinded","turns":1}]}}),
 ],"한낮 수도원(월드 확장 R6) 아이템 — tools/maps/noonhold_story.py가 굽는다. 값·수치는 같은 희귀도의 기존 마법 물품에 맞춤.")
-book(R6,"shops",[{"id":"shop_eaves","name":T("처마 밑 보따리","The Bundle Under the Eaves"),"source":"original","stock":[{"item":i,"count":n} for i,n in(("potion_of_healing",3),("noon_salve",1),("white_bread",4),("supply_pack",1),("antidote",2),("ash_glass_beads",1),("oil_flask",2))],"gold":280,"magic":{"count":3,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}],"순례자 처마 가게")
+book(R6,"shops",[{"id":"shop_eaves","community":"eaves","name":T("처마 밑 보따리","The Bundle Under the Eaves"),"source":"original","stock":[{"item":i,"count":n} for i,n in(("potion_of_healing",3),("noon_salve",1),("white_bread",4),("supply_pack",1),("antidote",2),("ash_glass_beads",1),("oil_flask",2))],"gold":280,"magic":{"count":3,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}],"순례자 처마 가게")
 DONE="nh_mirrors_dark|nh_mirror_broken"
 # ── 대화 ──
 talk("nh_hesta",("헤스타 하른","Hesta Harn"),"friendly",[

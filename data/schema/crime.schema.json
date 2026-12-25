@@ -1,0 +1,62 @@
+{
+ "$comment": "죄의 무게와 벌금(law.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "crimes"
+ ],
+ "properties": {
+  "schema": {
+   "const": "crime_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "crimes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "weight",
+     "fine",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "name": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "weight": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+     },
+     "fine": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "fine_mult": {
+      "type": "number"
+     },
+     "source": {
+      "enum": [
+       "original",
+       "SRD 5.2.1"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

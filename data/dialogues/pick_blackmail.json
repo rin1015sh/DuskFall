@@ -1,0 +1,127 @@
+{
+ "schema": "dialogue_v1",
+ "id": "pick_blackmail",
+ "note_ko": "소매치기가 걸렸을 때: 눈감는 값을 부르는 사람(temper blackmail).",
+ "speaker": {
+  "ko": "손목을 잡은 사람",
+  "en": "The One Holding Your Wrist"
+ },
+ "attitude": "hostile",
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(손목을 잡는다. 목소리는 오히려 낮다) 쉿. 소리 지르면 저도 귀찮아져요. 금화 서른닢이면 저는 그냥 손이 따뜻했던 걸로 할게요.",
+    "en": "(A hand closes on your wrist. The voice drops, if anything.) Shh. If I shout, it's a bother for me as well. Thirty gold, and I'll remember it as a warm hand."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(금화 30닢을 쥐여 준다)",
+      "en": "(Hand over 30 gold)"
+     },
+     "goto": "ok",
+     "cost_gold": 30,
+     "effects": [
+      {
+       "type": "gold",
+       "add": -30
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "[위협] 그 손목, 놓는 게 좋을 거예요.",
+      "en": "[Intimidation] You'll want to let go of that wrist."
+     },
+     "check": {
+      "ability": "cha",
+      "skill": "intimidation",
+      "dc": 15
+     },
+     "success": "scared",
+     "fail": "shout"
+    },
+    {
+     "text": {
+      "ko": "소리 질러 봐요.",
+      "en": "Go on, shout."
+     },
+     "goto": "shout"
+    }
+   ]
+  },
+  {
+   "id": "ok",
+   "text": {
+    "ko": "(손목을 놓고 소매까지 매만져 준다) 좋은 하루 보내세요. 아, 저쪽 큰 모자 쓴 사람은 안 돼요. 제 사촌이에요.",
+    "en": "(They let go, and even straighten your cuff.) Have a pleasant day. Oh, and not the one in the big hat. That's my cousin."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scared",
+   "text": {
+    "ko": "(손을 놓는다) …농담이었어요. 여기서는 다들 이런 농담을 해요.",
+    "en": "(They let go.) …I was joking. Everyone here jokes like that."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "regard",
+       "marks": [
+        "cruelty"
+       ]
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shout",
+   "text": {
+    "ko": "도둑이야! (너무 큰 소리라 저도 놀란 얼굴이다)",
+    "en": "Thief! (It comes out so loud that even they look startled.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "pocket",
+       "do": "report"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

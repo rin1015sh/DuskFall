@@ -132,7 +132,7 @@ talk("sw_ain_camp",("항해사 아인","Ain the Navigator"),"friendly",[
   O("「곧 보게 될 겁니다.」","\"You'll see one soon.\"",fx="end")]),
  N("note","아인은 쪽지를 두 번 읽는다. 접는다. 다시 펴서 한 번 더 읽는다. 「글씨는 여전히 못 쓰네.」 그러고는 외투를 벗어 당신 어깨에 걸쳐 준다. 「심부름 값이에요. 저는 이제 불이 있으니까요.」","Ain reads the note twice, folds it, then unfolds it and reads it again. \"That handwriting never got any better.\" Then the coat comes off and settles around your shoulders. \"For the delivery. I've got a fire now.\"",[
   O("「고맙습니다.」","\"Thank you.\"",fx="give:navigators_coat xp:80 end")])],note="내려온 아인. 이렌의 쪽지 → 외투.")
-book(R,"shops",[{"id":"madi_glass","name":T("마디의 유리 자루","Madi's Sacks"),"source":"original","stock":[{"item":"potion_of_greater_healing","count":3},{"item":"star_powder","count":4},{"item":"supply_pack","count":2},{"item":"oil_flask","count":3},{"item":"thieves_tools","count":1}],"gold":520,"magic":{"count":4,"rarity_by_level":{"1":["uncommon"],"7":["uncommon","rare"]}}}],"별배 야영지 가게")
+book(R,"shops",[{"id":"madi_glass","community":"starwreck","name":T("마디의 유리 자루","Madi's Sacks"),"source":"original","stock":[{"item":"potion_of_greater_healing","count":3},{"item":"star_powder","count":4},{"item":"supply_pack","count":2},{"item":"oil_flask","count":3},{"item":"thieves_tools","count":1}],"gold":520,"magic":{"count":4,"rarity_by_level":{"1":["uncommon"],"7":["uncommon","rare"]}}}],"별배 야영지 가게")
 book(R,"quests",[
  quest("sq_long_fall",("스무 해째 추락","Twenty Years Falling"),("북쪽 벼랑 너머에서 별배 한 척이 한 시간마다 떨어진다. 스무 해째 같은 추락이다.","Beyond the northern cliffs a star-ship falls once an hour. It has been the same fall for twenty years."),["map starwreck","tag sw_fall_seen"],[
   ("yug","flag sw_asked_by_yug","시계지기 유그가 그 비명을 멈춰 달라고 했다.","Yug the timekeeper asked us to stop the screaming."),

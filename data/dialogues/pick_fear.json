@@ -1,0 +1,142 @@
+{
+ "schema": "dialogue_v1",
+ "id": "pick_fear",
+ "note_ko": "소매치기가 걸렸을 때: 겁먹고 내미는 사람(temper fear).",
+ "speaker": {
+  "ko": "손목을 잡은 사람",
+  "en": "The One Holding Your Wrist"
+ },
+ "attitude": "indifferent",
+ "start": "greet",
+ "nodes": [
+  {
+   "id": "greet",
+   "text": {
+    "ko": "(손목을 잡을 생각도 못 한다. 뒤로 물러서다 넘어질 뻔한다) 가져가요. 이게 다예요. 정말로 이게 다예요.",
+    "en": "(They don't even think to grab your wrist. They nearly fall, backing away.) Take it. That's all there is. Really, that's all."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(돌아선다) 못 본 걸로 해 줘요.",
+      "en": "(Turn away) Pretend you never saw me."
+     },
+     "goto": "leave_it",
+     "effects": [
+      {
+       "type": "regard",
+       "marks": [
+        "mercy"
+       ]
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "(내민 것을 받는다)",
+      "en": "(Take what's offered)"
+     },
+     "goto": "take",
+     "effects": [
+      {
+       "type": "regard",
+       "marks": [
+        "cruelty",
+        "greed"
+       ]
+      }
+     ]
+    },
+    {
+     "text": {
+      "ko": "(금화 10닢을 되레 쥐여 준다)",
+      "en": "(Press 10 gold into their hand instead)"
+     },
+     "goto": "give",
+     "cost_gold": 10,
+     "effects": [
+      {
+       "type": "gold",
+       "add": -10
+      },
+      {
+       "type": "regard",
+       "marks": [
+        "mercy"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leave_it",
+   "text": {
+    "ko": "…네. (주머니를 두 손으로 덮고 선다) 네, 아무것도 못 봤어요.",
+    "en": "…Yes. (They stand with both hands over the pocket.) Yes. I saw nothing."
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "take",
+   "text": {
+    "ko": "(세지도 않고 건넨다. 그리고 서둘러 걸어간다. 뛰지 않으려고 애쓰는 걸음이다)",
+    "en": "(They hand it over without counting, then walk off quickly, trying hard not to run.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "pocket",
+       "do": "give"
+      },
+      {
+       "type": "pocket",
+       "do": "leave"
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "give",
+   "text": {
+    "ko": "…왜요? (한참 뒤에 묻는다. 손바닥을 접지도 못한 채)",
+    "en": "…Why? (It takes them a while to ask. Their palm is still open.)"
+   },
+   "options": [
+    {
+     "text": {
+      "ko": "(자리를 뜬다)",
+      "en": "(Leave)"
+     },
+     "effects": [
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "original"
+}

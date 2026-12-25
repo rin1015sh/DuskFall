@@ -1,0 +1,77 @@
+{
+ "$comment": "이야기 깃발로 정해지는 일: 동료가 보는 표식과 공동체의 마음(deeds.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "deeds"
+ ],
+ "properties": {
+  "schema": {
+   "const": "deed_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "deeds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "flag",
+     "marks",
+     "text",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "flag": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "marks": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "mercy",
+        "cruelty",
+        "honesty",
+        "deceit",
+        "greed",
+        "sacrifice",
+        "freedom",
+        "order"
+       ]
+      }
+     },
+     "standing": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer",
+       "minimum": -3,
+       "maximum": 3
+      }
+     },
+     "text": {
+      "type": "object",
+      "required": [
+       "ko",
+       "en"
+      ]
+     },
+     "source": {
+      "enum": [
+       "original",
+       "SRD 5.2.1"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "$comment": "동료가 좋게(1)·언짢게(-1) 보는 표식(deeds.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "companions"
+ ],
+ "properties": {
+  "schema": {
+   "const": "regard_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "companions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "likes",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "likes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "mercy": {
+        "enum": [
+         -1,
+         1
+        ]
+       },
+       "cruelty": {
+        "enum": [
+         -1,
+         1
+        ]
+       },
+       "honesty": {
+        "enum": [
+         -1,
+         1
+        ]
+       },
+       "deceit": {
+        "enum": [
+         -1,
+         1
+        ]
+       },
+       "greed": {
+        "enum": [
+         -1,
+         1
+        ]
+       },
+       "sacrifice": {
+        "enum": [
+         -1,
+         1
+        ]
+       },
+       "freedom": {
+        "enum": [
+         -1,
+         1
+        ]
+       },
+       "order": {
+        "enum": [
+         -1,
+         1
+        ]
+       }
+      }
+     },
+     "source": {
+      "enum": [
+       "original",
+       "SRD 5.2.1"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "schema": "regard_v1",
+ "note_ko": "동료가 어떤 일을 마음에 두는가. 합산 점수가 아니라 표식마다 따로 센다(기획서 6-1).",
+ "companions": [
+  {
+   "id": "torvan",
+   "likes": {
+    "mercy": 1,
+    "honesty": 1,
+    "sacrifice": 1,
+    "cruelty": -1,
+    "deceit": -1
+   },
+   "source": "original"
+  },
+  {
+   "id": "tis",
+   "likes": {
+    "deceit": 1,
+    "freedom": 1,
+    "mercy": 1,
+    "order": -1,
+    "cruelty": -1
+   },
+   "source": "original"
+  },
+  {
+   "id": "isern",
+   "likes": {
+    "honesty": 1,
+    "order": 1,
+    "freedom": 1,
+    "deceit": -1
+   },
+   "source": "original"
+  },
+  {
+   "id": "bruna",
+   "likes": {
+    "mercy": 1,
+    "sacrifice": 1,
+    "cruelty": -1,
+    "greed": -1
+   },
+   "source": "original"
+  },
+  {
+   "id": "leonic",
+   "likes": {
+    "order": 1,
+    "honesty": 1,
+    "sacrifice": 1,
+    "greed": -1,
+    "deceit": -1
+   },
+   "source": "original"
+  },
+  {
+   "id": "iren",
+   "likes": {
+    "mercy": 1,
+    "order": 1,
+    "cruelty": -1,
+    "greed": -1
+   },
+   "source": "original"
+  },
+  {
+   "id": "sayra",
+   "likes": {
+    "freedom": 1,
+    "honesty": 1,
+    "sacrifice": 1,
+    "order": -1,
+    "greed": -1
+   },
+   "source": "original"
+  },
+  {
+   "id": "orso",
+   "likes": {
+    "freedom": 1,
+    "mercy": 1,
+    "honesty": 1,
+    "cruelty": -1,
+    "order": -1
+   },
+   "source": "original"
+  }
+ ]
+}

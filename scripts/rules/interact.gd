@@ -324,8 +324,10 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 				witness = o
 				break
 	var picked: Array = [only] if only != "" else obj["loot"].keys()
+	var stolen := {}
 	for item: String in picked:
 		if obj["loot"].has(item):
+			stolen[item] = int(obj["loot"][item])
 			gain(world, item, int(obj["loot"][item]), c)  # 가져간 캐릭터에게
 			obj["loot"].erase(item)
 	update_load(c)
@@ -334,19 +336,29 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 	load("res://scripts/rules/plates.gd").update(world)  # 압력판 위 물건을 주우면 올라온다
 	if witness != null:
 		Dice.log_text("%s가 절도를 목격했다" % witness.label())
-		if load("res://scripts/rules/item_traits.gd").disguised(c):
-			# 변장한 도둑은 누구인지 모른다(2026-12-25, 기획서 A6 — 변장 주문 설명대로). 소리는 지르지만 추궁도 적대도 없다
-			EventBus.on_bark.emit(witness, {"ko": "도둑이야! 저건 누구지? 처음 보는 얼굴인데.", "en": "Thief! Who was that? I've never seen that face."})
-			return {"ok": true, "stolen": true, "witness": witness, "unknown": true}
-		if str(obj.get("owner_dialogue", "")) == "":
-			Resolver.provoke(c, witness)  # 대화가 없는 소유물(B11): 목격한 무리가 적대로 돌아선다(BG3 — 들킨 절도)
-		else:
+		var worth := 0
+		for item: String in stolen:
+			worth += int(stolen[item]) if item == "gold" else roundi(float(load("res://scripts/rules/shop.gd").entry(item).get("price_gp", 1)) * int(stolen[item]))
+		if str(obj.get("owner_dialogue", "")) != "" and not load("res://scripts/rules/item_traits.gd").disguised(c):
 			world["pending_dialogue"] = {"id": obj["owner_dialogue"], "npc": witness, "reason": "theft"}
+		else:
+			var got: String = load("res://scripts/rules/law.gd").caught(world, c, witness, "theft", worth, stolen)  # 추궁·적대·누군지 모름(law.gd)
+			if got != "hostile":
+				_mark_stolen(world, owner, stolen)
+			if got == "unknown":
+				return {"ok": true, "stolen": true, "witness": witness, "unknown": true}
 		return {"ok": true, "stolen": true, "witness": witness}
 	if owner != "":
+		_mark_stolen(world, owner, stolen)
 		load("res://scripts/rules/item_traits.gd").fire("steal", c)
 		Goals.complete(world, "steal_unseen")
 	return {"ok": true, "stolen": owner != ""}
+
+
+static func _mark_stolen(world: Dictionary, faction: String, items: Dictionary) -> void:
+	var com := str(load("res://scripts/rules/deeds.gd").community_of(faction).get("id", ""))
+	for item: String in items:
+		load("res://scripts/rules/law.gd").mark_stolen(world, com, item, int(items[item]))
 
 
 # ---------- 시체 ----------

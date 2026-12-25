@@ -1,10 +1,13 @@
 extends RefCounted
 ## 대화 조건의 말머리 토큰(룰북 5단계, 2026-12-25): "말하는 사람이 누구인가"를 묻는 조건.
 ##   class:cleric · subclass:… · species:dwarf(혈통 id도) · background:sage · cap:<능력 태그> · prof:religion(숙련 기술)
+##   마음과 소문(deeds.gd·law.gd): regard:tis_deceit(그 동료가 그 표식을 세 번 이상 봤다) · fond:tis · sour:tis(기운 마음 ±3)
+##   kin:<공동체>(이웃 이상) · shunned:<공동체>(꺼림 이하) · knows:theft(지금 말하는 상대가 기억) · law:<추궁 상태>
 ##   spell:speak_with_dead(쓸 수 있는 주문) · item:tithe_ledger(파티 소지품) · level:5(그 레벨 이상)
 ## 말하는 사람(who)을 모르는 자리(시작 노드·구역 대화·맵 조건)에서는 살아 있는 파티원 중 한 명이라도 맞으면 된다.
 ## 선택지 앞 꼬리표는 label이 만든다(글에 적지 않는다).
 
+const Deeds := preload("res://scripts/rules/deeds.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
 const HEADS := {"class": "class", "species": "species", "background": "background", "item": "item", "spell": "spell"}
 const SKILLS := {"sleight_of_hand": "손재주", "persuasion": "설득", "intimidation": "위협", "deception": "기만", "insight": "통찰",
@@ -25,8 +28,23 @@ static func is_token(k: String) -> bool:
 static func met(w: Dictionary, who: Variant, k: String) -> bool:
 	var head := k.get_slice(":", 0)
 	var v := k.substr(head.length() + 1)
-	if head == "item":
-		return Interact.count(w, v) > 0
+	match head:
+		"item":
+			return Interact.count(w, v) > 0
+		"regard":
+			return Deeds.seen_count(w, v.get_slice("_", 0), v.get_slice("_", 1)) >= Deeds.STEADY
+		"fond":
+			return Deeds.leaning(w, v) >= Deeds.STEADY
+		"sour":
+			return Deeds.leaning(w, v) <= -Deeds.STEADY
+		"kin":
+			return Deeds.step(w, v) > 0
+		"shunned":
+			return Deeds.step(w, v) < 0
+		"knows":
+			return Deeds.remembers(w, str(w.get("talking_to", "")), v)
+		"law":
+			return load("res://scripts/rules/law.gd").met(w, v)
 	if who is Node and is_instance_valid(who):
 		return _of(who, head, v)
 	return w.get("party", []).any(func(c: Variant) -> bool: return is_instance_valid(c) and not c.dead and _of(c, head, v))
@@ -86,4 +104,10 @@ static func problem(k: String, exists: Callable) -> String:
 		return "" if SKILLS.has(v) else "기술 '%s'이(가) 없다" % v
 	if head == "level":
 		return "" if v.is_valid_int() else "level은 숫자"
-	return "" if head in ["cap", "subclass"] else "모르는 말머리 '%s'" % head
+	if head in ["fond", "sour"]:
+		return "" if exists.call("regard", v) else "동료 '%s'이(가) regard.json에 없다" % v
+	if head == "regard":
+		return "" if exists.call("regard", v.get_slice("_", 0)) and Deeds.MARKS.has(v.get_slice("_", 1)) else "동료·표식 '%s'" % v
+	if head in ["kin", "shunned"]:
+		return "" if exists.call("community", v) else "공동체 '%s'이(가) 없다" % v
+	return "" if head in ["cap", "subclass", "knows", "law"] else "모르는 말머리 '%s'" % head

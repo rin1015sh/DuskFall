@@ -266,7 +266,8 @@
             "skill": {
               "type": "string"
             },
-            "dc": {
+            "dc_law": {"$comment": "추궁을 말로 넘기는 난이도(law.gd dc)", "type": "boolean"},
+              "dc": {
               "type": "integer"
             }
           }
@@ -331,7 +332,11 @@
             "leave_camp",
             "leave_party",
             "result_flags",
-            "travel"
+            "travel",
+            "law",
+            "pocket",
+            "regard",
+            "standing"
           ]
         },
         "flag": {
@@ -346,6 +351,10 @@
         "add": {
           "type": "integer"
         },
+        "do": {"$comment": "law(law.gd act): return·pay·bribe·let_go·harsher·jail·flee / pocket(pickpocket.gd act): give·report·leave", "enum": ["return", "pay", "bribe", "let_go", "harsher", "jail", "flee", "give", "report", "leave"]},
+        "marks": {"$comment": "regard: 곁의 동료가 보는 표식", "type": "array", "items": {"enum": ["mercy", "cruelty", "honesty", "deceit", "greed", "sacrifice", "freedom", "order"]}},
+        "community": {"$comment": "standing: 마음이 바뀌는 공동체", "type": "string"},
+        "why": {"$comment": "standing: 까닭 한 줄", "type": "object"},
         "goal": {
           "type": "string"
         },

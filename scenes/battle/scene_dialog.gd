@@ -4,6 +4,7 @@ extends RefCounted
 
 const V := preload("res://scenes/battle/view3d.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
+const PickWindow := preload("res://scenes/ui/pickpocket_window.gd")
 const LootWindow := preload("res://scenes/ui/loot_window.gd")
 const ExamineWindow := preload("res://scenes/ui/examine_window.gd")
 const Interact := preload("res://scripts/rules/interact.gd")
@@ -17,6 +18,7 @@ const S := preload("res://scenes/ui/ui_style.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
 
 var s: BattleScene
+var pick_win: Control  # 소매치기 창
 
 
 func _init(scene: BattleScene) -> void:
@@ -80,7 +82,7 @@ func _show_dialogue() -> void:
 	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
 	_draw_speakers()
 	s.dlg_text.clear()
-	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
+	s.dlg_text.append_text("[font_size=19][color=#c7a35f]%s[/color][/font_size]\n%s\n" % [who.label() if s.world.has("law_case") and s.dlg.data["id"] == "law_confront" and who != null else UiText.name_of(s.dlg.data["speaker"]), UiText.name_of(s.dlg.text())])
 	for l: Dictionary in s.dlg.extra_lines:
 		s.dlg_text.append_text("[color=#9ad]%s[/color]\n" % UiText.name_of(l))
 	for ch in s.dlg_options.get_children():
@@ -109,6 +111,21 @@ func _show_dialogue() -> void:
 			s.dlg_options.add_child(b)
 			n += 1
 	s.dlg_use_insp.text = UiText.t("use_inspiration") % int(s.world.get("inspiration", 0))
+	_fit_options.call_deferred()
+
+
+## 선택지 줄 높이를 화면에 맞춘다: 다 들어가면 그대로, 넘치면 그 안에서 굴린다.
+const OPTIONS_MAX := 330.0
+
+func _fit_options() -> void:
+	await s.get_tree().process_frame  # 지운 단추가 빠지고 글 높이가 정해진 뒤
+	var sc: ScrollContainer = s.dlg_options.get_parent()
+	var room := clampf(s.get_viewport().get_visible_rect().size.y - 90.0 - s.dlg_text.get_combined_minimum_size().y - 60.0, 120.0, OPTIONS_MAX)
+	sc.custom_minimum_size.y = minf(s.dlg_options.get_combined_minimum_size().y, room)
+	sc.scroll_vertical = 0
+	s.dlg_panel.reset_size()
+	var full: Vector2 = (s.dlg_panel.get_parent() as Control).size
+	s.dlg_panel.position = Vector2((full.x - s.dlg_panel.size.x) / 2.0, full.y - s.dlg_panel.size.y - 14.0)
 
 
 ## 말하는 사람 바꾸기: 곁의 파티원 초상 줄(누르면 그 사람이 말한다 — 선택지가 달라진다)
@@ -191,22 +208,48 @@ func _open_loot(cell: Vector2i, corpse: Node) -> void:
 	if s.loot_win == null:
 		s.loot_win = LootWindow.new()
 		s.ui.get_child(0).add_child(s.loot_win)
-		s.loot_win.taken.connect(func(r: Dictionary) -> void:
-			if not r.get("ok", true) or r.has("item"):
-				s._notify(r)
-			var pd: Dictionary = s.world.get("pending_dialogue", {})
-			if not pd.is_empty():
-				s.world.erase("pending_dialogue")
-				s.loot_win.close()
-				if pd["id"] != "":
-					_open_dialogue(pd["id"], pd["npc"])
-			s.map_view.refresh()
-			s._refresh())
+		s.loot_win.taken.connect(_on_taken.bind(s.loot_win))
 	if corpse != null:
 		s.loot_win.open_corpse(s, corpse)
 	else:
 		Sfx.play("chest_open")
 		s.loot_win.open_object(s, cell)
+
+
+## 소매치기 창(pickpocket_window.gd)
+func open_pick(c: Node, t: Node) -> void:
+	if pick_win == null:
+		pick_win = PickWindow.new()
+		s.ui.get_child(0).add_child(pick_win)
+		pick_win.taken.connect(_on_taken.bind(pick_win))
+	pick_win.open_target(s, c, t)
+
+
+## 캡처용(--steal=<인물>[,law]): 그 인물의 품을 연다 / 그 인물이 추궁한다
+func open_steal(what: String) -> void:
+	for o: Node in s.world["grid"].creatures():
+		if o.name == what.get_slice(",", 0):
+			if what.ends_with(",law"):
+				load("res://scripts/rules/law.gd").caught(s.world, s.selected, o, "theft", 40, {"potion_of_healing": 1})
+			else:
+				open_pick(s.selected, o)
+
+
+## 물건을 꺼낸 뒤: 알림, 들켰으면 창을 닫고 추궁(주인 대화)을 연다
+func _on_taken(r: Dictionary, win: Control) -> void:
+	if not r.get("ok", true) or r.has("item"):
+		s._notify(r)
+	if r.has("text"):
+		s.notify.push("pick_note", UiText.name_of(r["text"]), 0, S.GOLD_SOFT)
+	var pd: Dictionary = s.world.get("pending_dialogue", {})
+	if not pd.is_empty():
+		s.world.erase("pending_dialogue")
+		win.close()
+		if pd["id"] != "":
+			_open_dialogue(pd["id"], pd["npc"])
+	s.map_view.refresh()
+	s._refresh()
+	s._check_combat()
 
 
 ## 캡처용(--loot=): 고른 캐릭터에게 가장 가까운 상자를 연다. 아이템 id를 적으면 그 물건을 담아서

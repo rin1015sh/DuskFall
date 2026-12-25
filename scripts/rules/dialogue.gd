@@ -13,6 +13,8 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 const Goals := preload("res://scripts/rules/goals.gd")
 const Progression := preload("res://scripts/rules/progression.gd")
 const TalkTokens := preload("res://scripts/rules/talk_tokens.gd")
+const Law := preload("res://scripts/rules/law.gd")
+const Deeds := preload("res://scripts/rules/deeds.gd")
 
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
 ## 캠프 대기 동료와의 대화 첫 노드에 엔진이 덧붙이는 '파티 교대' 선택지 번호(companion_talk.gd)
@@ -45,6 +47,7 @@ static func start(w: Dictionary, id: String, who: Node, with_npc: Node = null) -
 	s.data = d
 	s.speaker = who
 	s.npc = with_npc
+	w["talking_to"] = str(with_npc.name) if with_npc != null else ""  # 그 사람이 기억하는 일(knows:)
 	s.first_node = start_node(w, d)
 	s._enter(s.first_node)
 	return s
@@ -67,7 +70,7 @@ func node() -> Dictionary:
 
 
 func text() -> Dictionary:
-	return node().get("text", {"ko": "", "en": ""})
+	return Law.fill(world, node().get("text", {"ko": "", "en": ""}))
 
 
 ## 지금 고를 수 있는 선택지: [{"index", "text", "kind": "goto|check|save", "dc", "chance"}]
@@ -78,7 +81,7 @@ func options() -> Array:
 	var fresh: Array = open.filter(func(i: int) -> bool: return not _failed(i))
 	for i: int in (fresh if not fresh.is_empty() else open):  # 남는 말이 없으면 막지 않는다
 		var o: Dictionary = opts[i]
-		var row := {"index": i, "text": o["text"], "kind": "goto"}
+		var row := {"index": i, "text": Law.fill(world, o["text"]), "kind": "goto"}
 		if o.has("check"):
 			var ck: Dictionary = o["check"]
 			row["kind"] = "check"
@@ -150,6 +153,8 @@ func option_check(index: int) -> Dictionary:
 
 
 func dc_of(ck: Dictionary) -> int:
+	if ck.get("dc_law", false):
+		return Law.dc(world)  # 추궁을 말로 넘기기
 	if ck.has("dc"):
 		return int(ck["dc"])
 	return BASE_DC + int(ATTITUDE_DC.get(data.get("attitude", "indifferent"), 0))
@@ -312,6 +317,14 @@ func _apply(effects: Array) -> void:
 				PartyLeave.leave(world, who, bool(e.get("stay", false)))
 			"travel":
 				world["pending_travel"] = {"to": str(e["to"]), "spawn": str(e.get("spawn", "return"))}  # 막 넘기(2026-12-18) — 맵 이동 칸과 같은 길
+			"law":
+				Law.act(world, str(e["do"]), npc)
+			"pocket":
+				load("res://scripts/rules/pickpocket.gd").act(world, str(e["do"]), npc)
+			"regard":
+				Deeds.mark(world, e["marks"])
+			"standing":
+				Deeds.shift(world, str(e["community"]), int(e["add"]), e.get("why", {}))
 			"xp":
 				Progression.award(world, int(e["add"]), "대화")
 			"end":

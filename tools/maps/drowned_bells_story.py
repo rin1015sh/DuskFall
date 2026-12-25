@@ -36,7 +36,7 @@ book(R1,"items",[
  item("dam_keepers_boots",("둑지기 장화","Dam-Keeper's Boots"),"magic","uncommon",70,"troll_hide_boots","운동 +2, 근력 내성 +1. 촌장의 비밀을 덮어 준 값.",0.9,"leather",slot="feet",equip={"skill_bonus":{"athletics":2},"modifiers":[M("saving_throw_flat",1,ability="str")]}),
  item("bell_dust",("종 가루","Bell Dust"),"gear","uncommon",30,"mine_powder_pouch","던지기: 반경 1칸, 건강 DC 13 실패 시 천둥 2d8. 종 구덩이의 청동 가루 — 부딪치면 운다.",0.2,use={"throw":{"radius":1,"save":"con","dc":13,"fail":[{"type":"damage","dice":"2d8","damage_type":"thunder"}]}}),
 ],"종골(월드 확장 R1) 아이템 — tools/maps/drowned_bells_story.py가 굽는다. 값·수치는 같은 희귀도의 기존 마법 물품에 맞춤.")
-book(R1,"shops",[{"id":"shop_stilts","name":T("레나의 베틀 가게","Renna's Loom"),"source":"original","stock":[{"item":i,"count":n} for i,n in(("potion_of_healing",3),("white_bread",4),("supply_pack",1),("bell_dust",2),("thieves_tools",1),("holy_water",1),("oil_flask",2))],"gold":260,"magic":{"count":3,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}],"종골 말뚝마을 가게")
+book(R1,"shops",[{"id":"shop_stilts","community":"stilts","name":T("레나의 베틀 가게","Renna's Loom"),"source":"original","stock":[{"item":i,"count":n} for i,n in(("potion_of_healing",3),("white_bread",4),("supply_pack",1),("bell_dust",2),("thieves_tools",1),("holy_water",1),("oil_flask",2))],"gold":260,"magic":{"count":3,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}],"종골 말뚝마을 가게")
 # ── 대화 ──
 talk("db_arrive",("종골 말뚝마을","Bellhollow"),"indifferent",[
  N("start","물 위에 말뚝을 박고 지은 마을이다. 사람들은 문을 닫고 등불을 켰다. 해는 기운 채 그대로인데, 다들 밤인 것처럼 군다.","A village on stilts above the water. The doors are shut and the lamps are lit. The sun hangs low where it always hangs, yet everyone behaves as if it were night.",

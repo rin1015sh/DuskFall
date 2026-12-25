@@ -2,6 +2,7 @@ extends RefCounted
 ## 탐험 중 칸 행동(살펴보기·열기·함정·도약·다가가기)과 WASD 걷기.
 ## battle_scene.gd에서 떼어 냄(2026-12-12) — 씬 상태는 s(BattleScene)에 있다.
 
+const Pickpocket := preload("res://scripts/rules/pickpocket.gd")
 const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const Doors := preload("res://scripts/rules/doors.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
@@ -94,6 +95,8 @@ func _explore_action(cell: Vector2i) -> Dictionary:
 		var cid := CompanionTalk.talk_id(s.world, s.selected, target)
 		if cid != "":
 			return {"kind": "talk", "creature": target, "dialogue": cid}  # 캠프의 동료 — 대기 동료는 대화 안에서 교대
+		if Pickpocket.problem(s.world, s.selected, target) == "":
+			return {"kind": "pick", "creature": target}  # 숨어서 다가간다 — 말을 걸려면 은신을 끈다
 		if s.world.get("at_camp", false) and target in s.world.get("roster", []):
 			return {"kind": "swap", "creature": target}
 		if target.has_meta("dialogue") and not target.dead and target.team != "party" and not target.get_meta("dialogue_done", false):
@@ -178,6 +181,9 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 				lines.append(UiText.t("surprise_hint"))
 		"talk":
 			lines.append(UiText.t("talk") % a["creature"].label())
+		"pick":
+			lines.append(UiText.t("pick_title") % a["creature"].label())
+			lines.append(UiText.t("pick_hint"))
 		"speak":
 			lines.append(UiText.t("talk") % UiText.name_of(RulesDB.get_entry("dialogue", a["dialogue"])["speaker"]))
 		"swap":
@@ -198,6 +204,9 @@ func _explore_preview(cell: Vector2i) -> Dictionary:
 			lines.append(UiText.t("loot"))
 			if a["obj"].get("owner", "") != "":
 				lines.append(UiText.t("owned"))
+				var eyes := Pickpocket.owner_watchers(s.world, s.selected, str(a["obj"]["owner"]))
+				if not eyes.is_empty():
+					lines.append(UiText.t("pick_watched") % ", ".join(eyes.map(func(o: Node) -> String: return o.label())))
 		"disarm":
 			var t: Dictionary = a["trap"]
 			var pv := Interact.preview_check(s.selected, "dex", "sleight_of_hand", int(t["dc_disarm"]))
@@ -309,6 +318,9 @@ func _explore_execute(cell: Vector2i) -> void:
 		"talk":
 			if _approach(cell):
 				s.dialog_ui._open_dialogue(a.get("dialogue", a["creature"].get_meta("dialogue", "")), a["creature"])
+		"pick":
+			if _approach(cell):
+				s.dialog_ui.open_pick(s.selected, a["creature"])
 		"speak":
 			if _approach(cell):
 				s.dialog_ui._open_dialogue(a["dialogue"], null)

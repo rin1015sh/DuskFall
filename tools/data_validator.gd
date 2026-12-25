@@ -95,6 +95,7 @@ func run() -> bool:
 	_check_magic_items()
 	_check_names()
 	_check_talk_tokens()
+	_check_deeds()
 	_check_scripts()
 	_check_banned_names()
 	return errors.is_empty()
@@ -113,6 +114,28 @@ func _check_talk_tokens() -> void:
 			for k: String in t.trim_prefix("!").split("|"):
 				if TalkTokens.is_token(k) and TalkTokens.problem(k, exists) != "":
 					errors.append("대화 '%s': 조건 '%s' — %s" % [did, k, TalkTokens.problem(k, exists)])
+
+
+## 공동체·사건·품(deeds.gd·law.gd·pickpocket.gd)이 가리키는 것이 있는지
+func _check_deeds() -> void:
+	var coms: Dictionary = entries.get("community", {})
+	var item_ok := func(id: String) -> bool: return id == "gold" or ["item", "weapon", "armor"].any(func(k: String) -> bool: return entries.get(k, {}).has(id))
+	for id: String in coms:
+		for n: String in coms[id]["entry"].get("neighbors", []):
+			if not coms.has(n):
+				errors.append("공동체 '%s': 이웃 '%s'이(가) 없다" % [id, n])
+	for id: String in entries.get("deed", {}):
+		for c: String in entries["deed"][id]["entry"].get("standing", {}):
+			if not coms.has(c):
+				errors.append("사건 '%s': 공동체 '%s'이(가) 없다" % [id, c])
+	for id: String in entries.get("pocket", {}):
+		for r: Dictionary in entries["pocket"][id]["entry"]["items"]:
+			if not item_ok.call(str(r["item"])):
+				errors.append("품 '%s': 아이템 '%s'이(가) 없다" % [id, r["item"]])
+	for id: String in entries.get("shop", {}):
+		var c := str(entries["shop"][id]["entry"].get("community", ""))
+		if c != "" and not coms.has(c):
+			errors.append("상점 '%s': 공동체 '%s'이(가) 없다" % [id, c])
 
 
 func _requires_in(v: Variant, out: Array) -> void:

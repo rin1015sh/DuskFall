@@ -54,7 +54,7 @@ book(R4,"items",[
  item("slowblade_boots",("느린 칼의 장화","Slowblade Boots"),"magic","rare",300,"wyvern_boots","어려운 지형(느린 시간 자리 포함)에서 느려지지 않는다, 이니셔티브 +1. 모래 투기장 상품 셋 중 하나.",0.9,"leather",slot="feet",equip={"grants":{"caps":["ignore_difficult_terrain"]},"modifiers":[M("initiative",1)]}),
  item("houndmasters_hood",("개 부리는 이의 두건","Houndmaster's Hood"),"magic","rare",280,"wyvern_hood","지각 +2, 겁먹음·매혹 내성 유리. 모래 투기장 상품 셋 중 하나.",0.3,"leather",slot="head",equip={"skill_bonus":{"perception":2},"grants":{"save_advantage_vs":["frightened","charmed"]}}),
 ],"하루장터(월드 확장 R4) 아이템 — tools/maps/lent_market_story.py가 굽는다. 값·수치는 같은 희귀도의 기존 마법 물품에 맞춤.")
-def shop(id,ko,en,stock,gold,n): return {"id":id,"name":T(ko,en),"source":"original","stock":[{"item":i,"count":c} for i,c in stock],"gold":gold,"magic":{"count":n,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}
+def shop(id,ko,en,stock,gold,n): return {"id":id,"community":"guild",**({"fence":True} if id=="shop_lent_folk" else {}),"name":T(ko,en),"source":"original","stock":[{"item":i,"count":c} for i,c in stock],"gold":gold,"magic":{"count":n,"rarity_by_level":{"1":["common","uncommon"],"5":["uncommon","rare"]}}}
 BASE=[("potion_of_healing",4),("potion_of_greater_healing",3),("supply_pack",2),("white_bread",4),("thieves_tools",2)]
 book(R4,"shops",[shop("shop_lent_guild","조합 가게","The Guild Stall",BASE+[("hourglass_sand",2),("potion_of_speed",1)],420,4),
  shop("shop_lent_partner","조합 가게(지분 가진 이)","The Guild Stall, Partner's Shelf",BASE+[("hourglass_sand",6),("potion_of_speed",3),("elixir_of_heroism",2),("lent_day",1)],900,7),

@@ -3,7 +3,7 @@
   "note_ko": "상점. 값은 BG3 거래 공식(2026-12-13): 가격 배율 P = max(1, 2.5 − 설득 × 0.1 − 난이도(보통 0·어려움 −0.5) − 태도 × 0.005), 사는 값 = price_gp × P × price_mult(기본 1, 올림), 파는 값 = price_gp ÷ P(내림, 최소 1). 보급품은 재고를 제한한다(9단계 악용 2). gold = 상인 금화(긴 휴식마다 다시 참, 없으면 무한). magic = 진행에 따라 여는 마법 물품(파티 레벨 → 열린 등급, count개를 단계가 바뀌거나 긴 휴식마다 다시 고름 — 전설은 상점에 없음, 2026-12-13).",
   "shops": [
     {
-      "id": "camp_quartermaster",
+      "id": "camp_quartermaster", "fence": true,
       "name": {
         "ko": "캠프 보급관",
         "en": "Camp Quartermaster"
@@ -122,7 +122,7 @@
       }
     },
     {
-      "id": "shop_mill",
+      "id": "shop_mill", "community": "mill",
       "name": {
         "ko": "물방앗간 보급",
         "en": "Mill Supplies"
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "id": "shop_house",
+      "id": "shop_house", "community": "house",
       "name": {
         "ko": "저녁의 집 물품",
         "en": "House of Evening Provisions"
@@ -227,6 +227,6 @@
         }
       }
     },
-    {"id": "shop_calledan", "name": {"ko": "느린 해 여관 물건", "en": "The Slow Sun Stores"}, "source": "original", "gold": 1600, "stock": [{"item": "potion_of_greater_healing", "count": 4}, {"item": "potion_of_superior_healing", "count": 3}, {"item": "supply_pack", "count": 2}, {"item": "honeyed_ham", "count": 4}, {"item": "white_bread", "count": 6}, {"item": "oil_flask", "count": 4}, {"item": "spell_scroll_revivify", "count": 2}, {"item": "spell_scroll_daylight", "count": 2}, {"item": "spell_scroll_greater_restoration", "count": 1}, {"item": "elixir_of_heroism", "count": 1}, {"item": "arrow_of_undead_slaying", "count": 4}, {"item": "thieves_tools", "count": 2}], "magic": {"count": 10, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"], "9": ["uncommon", "rare", "very_rare"]}}}
+    {"id": "shop_calledan", "community": "calledan", "name": {"ko": "느린 해 여관 물건", "en": "The Slow Sun Stores"}, "source": "original", "gold": 1600, "stock": [{"item": "potion_of_greater_healing", "count": 4}, {"item": "potion_of_superior_healing", "count": 3}, {"item": "supply_pack", "count": 2}, {"item": "honeyed_ham", "count": 4}, {"item": "white_bread", "count": 6}, {"item": "oil_flask", "count": 4}, {"item": "spell_scroll_revivify", "count": 2}, {"item": "spell_scroll_daylight", "count": 2}, {"item": "spell_scroll_greater_restoration", "count": 1}, {"item": "elixir_of_heroism", "count": 1}, {"item": "arrow_of_undead_slaying", "count": 4}, {"item": "thieves_tools", "count": 2}], "magic": {"count": 10, "rarity_by_level": {"1": ["common", "uncommon"], "5": ["uncommon", "rare"], "9": ["uncommon", "rare", "very_rare"]}}}
   ]
 }

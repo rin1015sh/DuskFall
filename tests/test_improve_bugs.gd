@@ -141,11 +141,11 @@ func test_disguised_thief_is_not_recognised() -> void:
 		var w := make_world(["......"])
 		var g: Node = w["grid"]
 		var thief := make_creature({"team": "party"})
-		var guard := make_creature({"team": "neutral", "faction": "mill"})
+		var guard := make_creature({"team": "neutral", "faction": "greyears"})
 		guard.facing = Vector2i(-1, 0)
 		g.place(thief, Vector2i(1, 0))
 		g.place(guard, Vector2i(4, 0))
-		g.place_object(Vector2i(0, 0), {"id": "jar", "material": "wood", "loot": {"gold": 5}, "owner": "mill"})
+		g.place_object(Vector2i(0, 0), {"id": "jar", "material": "wood", "loot": {"gold": 5}, "owner": "greyears"})  # 벌금을 모르는 무리 — 바로 덤빈다
 		if disguised:
 			thief.set_meta("disguised", true)
 		var r: Dictionary = Interact.take_loot(w, thief, Vector2i(0, 0))

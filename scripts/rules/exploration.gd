@@ -14,6 +14,8 @@ const Plates := preload("res://scripts/rules/plates.gd")
 const Secrets := preload("res://scripts/rules/secrets.gd")
 const ZoneTalk := preload("res://scripts/rules/zone_talk.gd")
 const Trespass := preload("res://scripts/rules/trespass.gd")
+const Law := preload("res://scripts/rules/law.gd")
+const Pickpocket := preload("res://scripts/rules/pickpocket.gd")
 
 var world: Dictionary = {}
 ## 활성 파티(최대 4)
@@ -481,12 +483,15 @@ func _tick_rest() -> void:
 				_observe(o, p, true)
 	for p: Node in party:
 		_check_trespass(p, true)
+	Pickpocket.tick(world)
 
 
 ## 무단 침입(trespass.gd): 경고 뒤에도 보이면 주인 세력이 적대 → 전투
 func _check_trespass(c: Node, on_tick: bool) -> void:
 	if in_combat() or world.has("pending_dialogue"):
 		return
+	if Law.watch(world, c, on_tick):
+		return  # 수배된 사람을 알아봤다 — 추궁 대화가 열린다
 	var r := Trespass.check(world, c, on_tick)
 	if r.has("hostile"):
 		_request_combat(r["hostile"], [], "무단 침입", [c])

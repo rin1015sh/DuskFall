@@ -13,7 +13,10 @@ const Resolver := preload("res://scripts/rules/resolver.gd")
 
 const Progression := preload("res://scripts/rules/progression.gd")
 
+const Deeds := preload("res://scripts/rules/deeds.gd")
+const Law := preload("res://scripts/rules/law.gd")
 const BASE_MOD := 2.5
+const FENCE_CUT := 0.5  # 장물아비는 반값
 
 
 ## 아이템·무기·갑옷 데이터 어느 것이든(2026-12-11: 전에는 item 표만 봐서 무기·갑옷이 1gp였다)
@@ -133,7 +136,28 @@ static func price_mod(world: Dictionary, shop_id: String, c: Node = null) -> flo
 		p -= 0.1 * float(c.ability_mod("cha") + Resolver._skill_bonus(c, "persuasion"))
 		p -= 0.005 * attitude(world, shop_id, c)
 	p -= float(preload("res://scripts/rules/difficulty.gd").of(world)["shop"])
+	p *= 1.0 - 0.05 * signi(Deeds.step(world, community(shop_id)))  # 이웃이면 5% 싸게, 꺼리면 5% 비싸게
 	return maxf(1.0, p)
+
+
+static func community(shop_id: String) -> String:
+	return str(RulesDB.get_entry("shop", shop_id).get("community", ""))
+
+
+## 이 상인이 이 물건을 안 사는 까닭("" = 산다). 훔친 곳의 상인은 알아본다. 장물아비(fence)는 묻지 않는다.
+static func refuses(world: Dictionary, shop_id: String, item: String) -> String:
+	if Law.is_stolen_from(world, community(shop_id), item) and not RulesDB.get_entry("shop", shop_id).get("fence", false):
+		return "이 물건은 이 동네에서 없어진 물건이다"
+	return ""
+
+
+## 이 상인이 거래를 받지 않는 까닭("" = 받는다)
+static func closed_to(world: Dictionary, shop_id: String, c: Node) -> String:
+	if c != null and Law.wanted(world, community(shop_id), str(c.name)):
+		return "수배된 사람과는 거래하지 않는다"
+	if Deeds.step(world, community(shop_id)) <= -2:
+		return "이 동네는 당신에게 물건을 팔지 않는다"
+	return ""
 
 
 ## 이 상인이 그 캐릭터를 얼마나 믿나(0~100)
@@ -151,12 +175,16 @@ static func buy_price(shop_id: String, item: String, world: Dictionary = {}, c: 
 
 
 static func sell_price(shop_id: String, item: String, world: Dictionary = {}, c: Node = null) -> int:
-	return maxi(1, floori(float(entry(item).get("price_gp", 1)) / price_mod(world, shop_id, c) + 0.0001))
+	var hot: bool = world.get("stolen", {}).values().any(func(d: Dictionary) -> bool: return int(d.get(item, 0)) > 0)
+	var cut := FENCE_CUT if hot and RulesDB.get_entry("shop", shop_id).get("fence", false) else 1.0
+	return maxi(1, floori(float(entry(item).get("price_gp", 1)) / price_mod(world, shop_id, c) * cut + 0.0001))
 
 
 ## 사고팔기는 거래하는 캐릭터(c, 없으면 고른 캐릭터)의 금화·소지품으로(BG3식 캐릭터별 금화).
 static func buy(world: Dictionary, shop_id: String, item: String, c: Node = null) -> Dictionary:
 	c = c if c != null else Interact.receiver(world)
+	if closed_to(world, shop_id, c) != "":
+		return {"ok": false, "reason": closed_to(world, shop_id, c)}
 	stock(world, shop_id)
 	var left := int(world["shop_stock"][shop_id].get(item, 0))
 	if left <= 0:
@@ -175,6 +203,9 @@ static func sell(world: Dictionary, shop_id: String, item: String, c: Node = nul
 	c = c if c != null else Interact.receiver(world)
 	if not sellable(item) or Interact.count(world, item, c) <= 0:
 		return {"ok": false, "reason": "팔 물건이 없다"}
+	for why: String in [closed_to(world, shop_id, c), refuses(world, shop_id, item)]:
+		if why != "":
+			return {"ok": false, "reason": why}
 	var price := sell_price(shop_id, item, world, c)
 	var has := merchant_gold(world, shop_id)
 	if has >= 0 and has < price:

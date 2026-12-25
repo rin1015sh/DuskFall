@@ -41,8 +41,10 @@ static func check(world: Dictionary, c: Node, tick: bool = false) -> Dictionary:
 		if tick:
 			st["left"] = int(st.get("left", 0)) - 1
 		if int(st.get("left", 0)) <= 0:
-			Resolver.provoke(c, watcher)
 			Dice.log_text("%s: 무단 침입 — 경고를 듣지 않았다" % watcher.label())
+			st["left"] = int(pz.get("grace", GRACE)) * 3  # 추궁을 넘긴 뒤 나갈 틈
+			if load("res://scripts/rules/law.gd").caught(world, c, watcher, "trespass") != "hostile":
+				return {"law": watcher}
 			return {"hostile": watcher}
 	return {}
 

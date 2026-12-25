@@ -1,0 +1,113 @@
+{
+ "$comment": "품에 든 것과 걸렸을 때의 태도(pickpocket.gd)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "pockets"
+ ],
+ "properties": {
+  "schema": {
+   "const": "pocket_v1"
+  },
+  "note_ko": {
+   "type": "string"
+  },
+  "pockets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "temper",
+     "items",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "who": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "factions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "monsters": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "temper": {
+      "enum": [
+       "report",
+       "blackmail",
+       "recruit",
+       "fear",
+       "violent"
+      ]
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "item"
+       ],
+       "properties": {
+        "item": {
+         "type": "string"
+        },
+        "min": {
+         "type": "integer"
+        },
+        "max": {
+         "type": "integer"
+        },
+        "chance": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "item",
+       "text"
+      ],
+      "properties": {
+       "item": {
+        "type": "string"
+       },
+       "text": {
+        "type": "object",
+        "required": [
+         "ko",
+         "en"
+        ]
+       }
+      }
+     },
+     "source": {
+      "enum": [
+       "original",
+       "SRD 5.2.1"
+      ]
+     }
+    }
+   }
+  }
+ }
+}
