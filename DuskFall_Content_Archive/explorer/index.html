@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuskFall 콘텐츠 탐색기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#/">DuskFall 콘텐츠 탐색기</a>
+  <label class="search"><span class="vh">전체 검색</span><input id="q" type="search" placeholder="이름, 대사, 깃발, id 검색" autocomplete="off"></label>
+  <span id="src" class="muted"></span>
+</header>
+<nav id="tabs" aria-label="콘텐츠 종류"></nav>
+<div id="body">
+  <aside id="list" aria-label="목록"></aside>
+  <main id="main" tabindex="-1"><p class="muted" id="loading">데이터를 읽는 중입니다.</p></main>
+</div>
+<script src="data/manifest.js"></script>
+<script src="graph.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+# 사당의 무덤 (shrine_graves)
+
+> 잿개울 길가 사당의 피난민 무덤에서 죽은 이들이 밤마다 일어선다.
+
+| 항목 | 내용 |
+|---|---|
+| 영어 이름 | Graves of the Shrine |
+| 영어 설명 | Every night the dead rise from the refugee graves at the Ashbrook shrine. |
+| 갈래 | 1막 퀘스트 |
+| 상태 | **부분 구현** — 채울 수 없는 단계: laid |
+| 시작하게 하는 인물 | [브루나 오스케](../03_NPC_Database/bruna.md) |
+| 관련 인물 | [브루나 오스케](../03_NPC_Database/bruna.md) |
+| 맵 | [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md), [바르탄 영지](../02_World_and_Maps/vartan_march.md) |
+| 끝나는 단계 | `song`, `laid` |
+| 실패 단계 | 없음(일지가 실패로 바뀌지 않는다) |
+| 포기·무시 | 포기 단추는 없다. 하지 않으면 일지에 진행 중으로 남고 게임은 계속된다(`scripts/rules/quests.gd:122`). |
+| 시간·사건에 따른 변화 | 직접 걸린 종 조건 없음 |
+| 완료 확인 | 줄거리 시뮬레이션 alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk에서 완료 깃발이 켜짐 |
+| 원본 | `data/content/quests.json:216` |
+
+일지는 저장된 진행 번호가 아니라 깃발에서 그때그때 만들어진다. 그래서 단계에는 순서가 없고, 조건이 맞는 단계가 모두 적힌다. 완료 표시가 있는 단계가 하나라도 맞으면 끝난 일이 된다.
+
+## 흐름도
+
+초록은 완료, 빨강은 실패, 노랑은 켜는 곳이 없는 조건이다. 점선은 앞 단계의 깃발이 있어야 열리는 길이다.
+
+```mermaid
+flowchart TD
+  classDef done fill:#d8efd8,stroke:#3a7a3a,color:#111;
+  classDef fail fill:#f3d6d2,stroke:#a03a30,color:#111;
+  classDef src fill:#eef1f6,stroke:#66728a,color:#111;
+  classDef bad fill:#fff2b8,stroke:#b08a00,stroke-dasharray:4 3,color:#111;
+  classDef next fill:#e8def5,stroke:#6a4a9a,color:#111;
+  Q(["퀘스트 시작<br/>사당의 무덤"])
+  p1["브루나 오스케<br/>대화 recruit_bruna/mark<br/>치유사를 찾고 있어요. 이 손등의 낙인 때문…"]:::src
+  p2["잿개울 골짜기 살펴보기 장례 기록장  shrine_regist…"]:::src
+  p3["브루나 오스케<br/>대화 recruit_bruna/fight_prep<br/>같이 막을게요."]:::src
+  p4["브루나 오스케<br/>대화 recruit_bruna/song_fail<br/>(노래를 따라 부른다)<br/>판정 종교(지능) DC 13 실패"]:::src
+  s_song(["완료<br/>브루나와 함께 장례 노래를 불렀다. 무덤이 조용히 가라앉았다."]):::done
+  p5["브루나 오스케<br/>대화 recruit_bruna/song_success<br/>(노래를 따라 부른다)<br/>판정 종교(지능) DC 13 성공"]:::src
+  s_fight["브루나와 함께 일어선 죽은 이들을 막기로 했다."]
+  s_laid(["완료<br/>일어선 이들을 다시 눕혔다."]):::done
+  b_zone_cleared_shrine["켜는 곳 없음 zone_cleared:shrine"]:::bad
+  Q -.-> p5
+  b_zone_cleared_shrine --> s_laid
+  p1 --> Q
+  p2 --> Q
+  p3 --> Q
+  p3 --> s_fight
+  p4 --> Q
+  p4 --> s_fight
+  p5 --> s_song
+```
+
+## 시작 조건
+
+**`knows_dusk_handprint`**
+
+- 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 · `data/dialogues/recruit_bruna.json:121`
+- [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:937`
+
+**`bruna_fight_together`**
+
+- 대화 [recruit_bruna/fight_prep](../04_Dialogue_Database/recruit_bruna.md#node-fight_prep) 「같이 막을게요.」 · `data/dialogues/recruit_bruna.json:257`
+- 대화 [recruit_bruna/song_fail](../04_Dialogue_Database/recruit_bruna.md#node-song_fail) 「(노래를 따라 부른다)」 (조건 `knows_olune`; 종교(지능) DC 13 실패) · `data/dialogues/recruit_bruna.json:331`
+
+## 단계와 풀이 길
+
+### song — 완료
+
+일지 글: 브루나와 함께 장례 노래를 불렀다. 무덤이 조용히 가라앉았다.
+
+영어: Sang the funeral song with Bruna. The graves settled quietly.
+
+조건: 깃발 `bruna_song_sung`
+
+- 대화 [recruit_bruna/song_success](../04_Dialogue_Database/recruit_bruna.md#node-song_success) 「(노래를 따라 부른다)」 (조건 `knows_olune`; 종교(지능) DC 13 성공) → [`bruna_song_sung`](../10_World_State_and_Flags/flags_abc.md#bruna_song_sung) · `data/dialogues/recruit_bruna.json:306`
+- 같은 자리에서 받는 것(어느 길이냐에 따라 다름): 경험치 +100(맵별 배율 적용); 동료 영입: 브루나 오스케
+- 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+### fight
+
+일지 글: 브루나와 함께 일어선 죽은 이들을 막기로 했다.
+
+영어: Agreed to hold the risen dead with Bruna.
+
+조건: 깃발 `bruna_fight_together`
+
+- 대화 [recruit_bruna/fight_prep](../04_Dialogue_Database/recruit_bruna.md#node-fight_prep) 「같이 막을게요.」 → [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) · `data/dialogues/recruit_bruna.json:257`
+- 대화 [recruit_bruna/song_fail](../04_Dialogue_Database/recruit_bruna.md#node-song_fail) 「(노래를 따라 부른다)」 (조건 `knows_olune`; 종교(지능) DC 13 실패) → [`bruna_fight_together`](../10_World_State_and_Flags/flags_abc.md#bruna_fight_together) · `data/dialogues/recruit_bruna.json:331`
+- 시뮬레이션에서 켜짐: solo
+
+### laid — 완료
+
+일지 글: 일어선 이들을 다시 눕혔다.
+
+영어: Laid the risen to rest again.
+
+조건: 구역 정리 `shrine` · ⚠ **연결 누락**
+
+- `zone_cleared:shrine`: 켜는 곳이 없다
+
+## 결과가 바꾸는 것
+
+**`bruna_song_sung`** (단계 song)
+
+- 대화 [cloister_song/greet](../04_Dialogue_Database/cloister_song.md#node-greet) 선택지 1 — 선택지 조건
+- 대화 [cloister_song/greet](../04_Dialogue_Database/cloister_song.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+**`bruna_fight_together`** (단계 fight)
+
+- 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 4 — 선택지 조건

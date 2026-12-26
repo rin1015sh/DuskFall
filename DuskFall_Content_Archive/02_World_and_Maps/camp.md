@@ -1,0 +1,98 @@
+# 캠프 (camp)
+
+| 항목 | 내용 |
+|---|---|
+| 영어 이름 | Camp |
+| 상태 | **구현 완료** |
+| 위치 | 공용 |
+| 크기 | 12×9칸(층·굴 자리 포함) |
+| 권장 레벨 | — |
+| 빛 | dim |
+| 실행 확인 | 줄거리 시뮬레이션이 들르지 않음(맵 짓기는 엔진에서 확인) |
+| 원본 | `data/maps/camp.json` |
+| 기획 메모(원본 note_ko) | 긴 휴식 장소(룰북 7단계 캠프: 별도 장면). 들어오면 긴 휴식, 쉬는 동료와 교체, 캠프지기(부활 200gp·보급관 상점). 아래 출구로 떠난다. |
+
+## 배치도
+
+![캠프 배치도](images/camp.png)
+
+밝을수록 높은 땅이다. 테두리 색은 장소마다 다르다. 바깥 오른쪽에 따로 떨어진 칸은 층·지하·굴이다.
+
+## 이어진 맵
+
+| 나가는 곳 | 도착 | 도착 자리 | 조건 | 원본 |
+|---|---|---|---|---|
+| 캠프 떠나기 [5, 8] | [무너진 초소](../02_World_and_Maps/fallen_watch.md) | `return` | 조건 없음(항상) | `data/maps/camp.json:179` |
+
+도착 자리가 `return`인 길은 떠나온 맵의 떠나온 자리로 돌아간다(여기 적힌 맵은 적힌 곳이 없을 때의 기본값 — scripts/rules/travel.gd:41).
+
+들어오는 맵 이동이 없다. 긴 휴식(캠프로) 때 들어온다.
+
+## 안의 장소
+
+### 그 밖의 자리
+
+`_outside` · 나머지
+
+- 사람: [리네](../03_NPC_Database/rine.md) (`torvan_daughter_woken` 그리고 꺼짐(`torvan_left`)); [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md); [사이라 벨](../03_NPC_Database/sayra.md) (`act1_refugees_saved` 그리고 `ashcloak_truce`)
+
+## 등장 인물
+
+| 인물 | 자리 | 칸 | 세력 | 등장 조건 | 대화 | 원본 |
+|---|---|---|---|---|---|---|
+| [리네](../03_NPC_Database/rine.md) | 구역 밖 | 7,6 | — | `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) | [rine_camp](../04_Dialogue_Database/rine_camp.md) | `121` |
+| [캠프지기 우르사](../03_NPC_Database/camp__camp_keeper.md) | 구역 밖 | 8,5 | — | 항상 | [camp_keeper](../04_Dialogue_Database/camp_keeper.md) | `132` |
+| [사이라 벨](../03_NPC_Database/sayra.md) | 구역 밖 | 3,5 | — | `act1_refugees_saved` 그리고 `ashcloak_truce` | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | `146` |
+
+## 적
+
+없다.
+
+## 살펴보기
+
+없다.
+
+## 물체·장치·상자
+
+없다.
+
+## 숨은 것과 함정
+
+없다.
+
+## 상태 변화
+
+깃발에 따라 나타나거나 사라지는 인물:
+
+| 깃발 | 바뀌는 인물 |
+|---|---|
+| [`act1_refugees_saved`](../10_World_State_and_Flags/flags_abc.md#act1_refugees_saved) | 나타남: 사이라 벨 |
+| [`ashcloak_truce`](../10_World_State_and_Flags/flags_abc.md#ashcloak_truce) | 나타남: 사이라 벨 |
+| [`torvan_daughter_woken`](../10_World_State_and_Flags/flags_stuv.md#torvan_daughter_woken) | 나타남: 리네 |
+| [`torvan_left`](../10_World_State_and_Flags/flags_stuv.md#torvan_left) | 사라짐: 리네 |
+
+
+처음 들어올 때와 다시 올 때: 맵을 떠나면 상태를 저장하고(`scripts/rules/travel.gd:18`), 돌아오면 쓰러뜨린 적·연 상자·해체한 함정·부서진 물체가 그대로다. 깃발 조건이 있는 인물은 돌아올 때 그때의 깃발로 다시 정해진다. story_id가 있는 인물은 죽으면 다른 맵에서도 나오지 않는다.
+
+## 여기서 일어나는 일
+
+| 종류 | 이름 | 언제 |
+|---|---|---|
+| 대화 | [camp_keeper](../04_Dialogue_Database/camp_keeper.md) | 의 산적 두목에게 말 걸기(칸 8,5) |
+| 대화 | [recruit_sayra](../04_Dialogue_Database/recruit_sayra.md) | 의 사이라 벨에게 말 걸기(칸 3,5) — `act1_refugees_saved` 그리고 `ashcloak_truce` |
+| 대화 | [rine_camp](../04_Dialogue_Database/rine_camp.md) | 의 리네에게 말 걸기(칸 7,6) — `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+
+## 관련 퀘스트
+
+| 퀘스트 | 여기서 진행되는 단계 |
+|---|---|
+| [놓은 손](../05_Quest_Database/cq_sayra.md) | 퀘스트 단계 joined, 퀘스트 시작 |
+
+## 찾을 수 있는 아이템
+
+| 아이템 | 어디서 |
+|---|---|
+| [경쇠뇌](../07_Item_and_Equipment_Database/basic_weapons_armor.md#light_crossbow) | 시체 — 산적 두목 `camp_keeper` |
+| [곤봉](../07_Item_and_Equipment_Database/basic_weapons_armor.md#club) | 품·시체 — 리네 `rine` — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [금화](../07_Item_and_Equipment_Database/item_currency.md#gold) | 시체 — 산적 두목 `camp_keeper` ×9<br>품·시체 — 리네 `rine` ×11 — 조건: `torvan_daughter_woken` 그리고 꺼짐(`torvan_left`) |
+| [시미터](../07_Item_and_Equipment_Database/basic_weapons_armor.md#scimitar) | 시체 — 산적 두목 `camp_keeper` |

@@ -1,0 +1,123 @@
+﻿id,name_ko,name_en,level,cr,category,hp,ac,speed,type,size,placed,maps,phases,omens,status,source
+abbot_harun,원장 하룬 벨,"Harun Vell, the Abbot",6,4,miniboss,62,15,6,humanoid,medium,1,noonhold,1,2,구현 완료,data/monsters/abbot_harun.json:1
+adult_black_dragon,성룡 흑룡,Adult Black Dragon,12,14,boss,195,19,8,dragon,huge,0,,0,0,사용되지 않음,data/monsters/adult_black_dragon.json:1
+adult_blue_dragon,성룡 청룡,Adult Blue Dragon,12,16,boss,212,19,8,dragon,huge,0,,0,0,사용되지 않음,data/monsters/adult_blue_dragon.json:1
+adult_green_dragon,성룡 녹룡,Adult Green Dragon,12,15,boss,207,19,8,dragon,huge,0,,0,0,사용되지 않음,data/monsters/adult_green_dragon.json:1
+adult_red_dragon,성룡 적룡,Adult Red Dragon,12,17,boss,256,19,8,dragon,huge,0,,0,0,사용되지 않음,data/monsters/adult_red_dragon.json:1
+adult_white_dragon,성룡 백룡,Adult White Dragon,12,13,boss,200,18,8,dragon,huge,0,,0,0,사용되지 않음,data/monsters/adult_white_dragon.json:1
+amber_wraith,호박 망령,Amber Wraith,4,2,elite,45,12,6,undead,medium,68,amber_fields calledan gnomon olune_sanctum seventh_gate vartan_march vartan_swallowed,0,0,구현 완료,data/monsters/amber_wraith.json:1
+ash_pilgrim,재가 된 순례자,Ash Pilgrim,3,1,combatant,26,11,5,undead,medium,7,noonhold,0,0,구현 완료,data/monsters/ash_pilgrim.json:1
+ashcloak_knight,재망토 기사,Ashcloak Knight,2,0.5,combatant,18,13,6,humanoid,medium,5,ember_road,0,0,구현 완료,data/monsters/ashcloak_knight.json:1
+ashcloak_veteran,재망토 고참 기사,Ashcloak Veteran,4,2,combatant,45,16,6,humanoid,medium,38,amber_fields calledan lightless_gaol,0,0,구현 완료,data/monsters/ashcloak_veteran.json:1
+balor,발로르,Balor,12,19,boss,287,19,8,fiend,huge,0,,0,0,사용되지 않음,data/monsters/balor.json:1
+bandit,산적,Bandit,1,0.125,combatant,11,12,6,humanoid,medium,9,ashbrook_vale fallen_watch,0,0,구현 완료,data/monsters/bandit.json:1
+bandit_captain,산적 두목,Bandit Captain,4,2,elite,52,15,6,humanoid,medium,4,ashbrook_vale camp lent_market,0,0,구현 완료,data/monsters/bandit_captain.json:1
+bell_crier,종 울리는 망자,The Knell-Ringer,3,1,elite,27,12,6,undead,medium,6,amber_fields calledan drowned_bells,0,0,구현 완료,data/monsters/bell_crier.json:1
+bell_keeper,종 지기,Bell Keeper,8,5,miniboss,112,15,6,undead,medium,1,olune_sanctum,1,2,구현 완료,data/monsters/bell_keeper.json:1
+broker_trick,거간꾼 트릭,Trick the Broker,5,3,elite,78,16,6,humanoid,medium,1,lent_market,1,2,구현 완료,data/monsters/broker_trick.json:1
+brown_bear,갈색 곰,Brown Bear,3,1,combatant,22,11,8,beast,large,0,,0,0,구현 완료,data/monsters/brown_bear.json:1
+bugbear_warrior,버그베어 전사,Bugbear Warrior,3,1,combatant,33,14,6,fey,medium,0,,0,0,사용되지 않음,data/monsters/bugbear_warrior.json:1
+cap_walker,버섯 걸음이,Cap Walker,5,3,combatant,62,13,5,plant,medium,9,greyear_warren,0,0,구현 완료,data/monsters/cap_walker.json:1
+cat,고양이,Cat,1,0,zero,2,12,8,beast,small,0,,0,0,구현 완료,data/monsters/cat.json:1
+cave_aurochs,동굴 들소,Cave Aurochs,3,1,zero,23,11,8,beast,large,0,,0,0,구현 완료,data/monsters/cave_aurochs.json:1
+chimera,키메라,Chimera,8,6,combatant,114,14,6,monstrosity,large,0,,0,0,사용되지 않음,data/monsters/chimera.json:1
+commoner,평민,Commoner,1,0,civilian,4,10,6,humanoid,medium,128,amber_fields calledan camp drowned_bells ember_road gnomon house_of_evening lent_market lightless_gaol noonhold seventh_gate starwreck vartan_march vartan_swallowed,0,0,구현 완료,data/monsters/commoner.json:1
+companion_bear,곰 동료,Bear Companion,2,0.5,zero,19,11,8,beast,medium,0,,0,0,구현 완료,data/monsters/companion_bear.json:1
+companion_boar,멧돼지 동료,Boar Companion,2,0.5,zero,11,11,8,beast,medium,0,,0,0,구현 완료,data/monsters/companion_boar.json:1
+companion_dire_raven,큰까마귀 동료,Dire Raven Companion,2,0.5,zero,13,16,2,beast,small,0,,0,0,구현 완료,data/monsters/companion_dire_raven.json:1
+companion_wolf,늑대 동료,Wolf Companion,2,0.5,zero,11,13,8,beast,medium,0,,0,0,구현 완료,data/monsters/companion_wolf.json:1
+companion_wolf_spider,늑대거미 동료,Wolf Spider Companion,2,0.5,zero,10,14,8,beast,medium,0,,0,0,구현 완료,data/monsters/companion_wolf_spider.json:1
+court_mage,궁정 마법사,Court Mage,9,6,combatant,78,14,6,humanoid,medium,4,gnomon,0,0,구현 완료,data/monsters/court_mage.json:1
+crested_saurian,볏 도마뱀,Crested Saurian,4,2,zero,74,13,12,beast,large,0,,0,0,구현 완료,data/monsters/crested_saurian.json:1
+cultist,광신도,Cultist,1,0.125,combatant,9,12,6,humanoid,medium,0,,0,0,사용되지 않음,data/monsters/cultist.json:1
+cultist_fanatic,광신도 지도자,Cultist Fanatic,4,2,combatant,44,13,6,humanoid,medium,1,noonhold,0,0,구현 완료,data/monsters/cultist_fanatic.json:1
+dariya_blade,다리야,Dariya,7,4,elite,78,16,6,humanoid,medium,2,calledan,0,0,구현 완료,data/monsters/dariya_blade.json:1
+debtor_blade,일어선 빚꾼,Risen Debtor,3,1,combatant,32,13,6,humanoid,medium,5,calledan lent_market,0,0,구현 완료,data/monsters/debtor_blade.json:1
+deep_shadow,깊은 그림자,Deep Shadow,6,4,combatant,60,14,7,undead,medium,18,amber_fields calledan gnomon seventh_gate vartan_swallowed,0,0,구현 완료,data/monsters/deep_shadow.json:1
+dire_wolf,다이어 울프,Dire Wolf,3,1,zero,18,14,10,beast,large,2,ember_road,0,0,구현 완료,data/monsters/dire_wolf.json:1
+drowned_villager,물에 묻힌 사람,The Drowned,2,0.5,combatant,19,10,5,undead,medium,13,drowned_bells,0,0,구현 완료,data/monsters/drowned_villager.json:1
+dusk_hound,황혼 사냥개,Dusk Hound,5,3,combatant,58,15,10,fiend,medium,10,amber_fields vartan_swallowed,0,0,구현 완료,data/monsters/dusk_hound.json:1
+dusk_mage,황혼 물든 마법사,Dusk-Stained Mage,5,3,combatant,55,13,6,humanoid,medium,27,amber_fields calledan old_observatory,0,0,구현 완료,data/monsters/dusk_mage.json:1
+earth_elemental,흙 정령,Earth Elemental,7,5,combatant,147,17,6,elemental,large,0,,0,0,구현 완료,data/monsters/earth_elemental.json:1
+echo_captain,선장 오르마,Captain Ormah,7,5,combatant,88,16,6,undead,medium,1,starwreck,1,2,구현 완료,data/monsters/echo_captain.json:1
+echo_gunner,되풀이하는 포수,Looping Gunner,5,3,combatant,44,14,6,undead,medium,3,starwreck,0,0,구현 완료,data/monsters/echo_gunner.json:1
+echo_sailor,되풀이하는 선원,Looping Sailor,5,3,combatant,52,15,6,undead,medium,3,starwreck,0,0,구현 완료,data/monsters/echo_sailor.json:1
+fire_elemental,불 정령,Fire Elemental,7,5,combatant,93,13,10,elemental,large,0,,0,0,구현 완료,data/monsters/fire_elemental.json:1
+fire_giant,불의 거인,Fire Giant,10,9,combatant,162,18,6,giant,huge,0,,0,0,사용되지 않음,data/monsters/fire_giant.json:1
+frost_giant,서리 거인,Frost Giant,9,8,combatant,149,15,8,giant,huge,0,,0,0,사용되지 않음,data/monsters/frost_giant.json:1
+garden_keeper,정원 수호자,Garden Keeper,8,4,combatant,50,14,5,construct,medium,6,amber_garden,0,0,구현 완료,data/monsters/garden_keeper.json:1
+ghoul,구울,Ghoul,3,1,combatant,22,12,6,undead,medium,2,seventh_gate vartan_march,0,0,구현 완료,data/monsters/ghoul.json:1
+giant_badger,거대 오소리,Giant Badger,1,0.25,zero,13,13,6,beast,medium,0,,0,0,구현 완료,data/monsters/giant_badger.json:1
+giant_spider,거대 거미,Giant Spider,3,1,combatant,26,14,6,beast,large,9,ashbrook_vale calledan,0,0,구현 완료,data/monsters/giant_spider.json:1
+glass_hound,유리 사냥개,Glass Hound,3,1,combatant,22,13,10,construct,medium,10,lent_market,0,0,구현 완료,data/monsters/glass_hound.json:1
+gnoll_warrior,놀 전사,Gnoll Warrior,2,0.5,combatant,27,15,6,fiend,medium,0,,0,0,사용되지 않음,data/monsters/gnoll_warrior.json:1
+goblin_boss,고블린 두목,Goblin Boss,3,1,elite,21,17,6,fey,small,5,ashbrook_vale fallen_watch greyear_warren hill_path,0,0,구현 완료,data/monsters/goblin_boss.json:1
+goblin_minion,고블린 졸개,Goblin Minion,1,0.125,pack,7,12,6,fey,small,8,amber_fields forest_ford greyear_warren vartan_march,0,0,구현 완료,data/monsters/goblin_minion.json:1
+goblin_warrior,고블린 전사,Goblin Warrior,1,0.25,combatant,10,15,6,fey,small,27,ashbrook_vale fallen_watch forest_ford hill_path sunken_ruin,0,0,구현 완료,data/monsters/goblin_warrior.json:1
+hadan_slowblade,느린 칼 하단,Hadan Slowblade,7,5,miniboss,120,17,6,humanoid,medium,1,lent_market,1,2,구현 완료,data/monsters/hadan_slowblade.json:1
+hagen_rote,물에 묻힌 종장이 하겐,"Hagen Rote, the Drowned Bellfounder",5,3,miniboss,58,14,5,undead,medium,1,drowned_bells,1,1,구현 완료,data/monsters/hagen_rote.json:1
+heart_warden,별심장 파수,Warden of the Starheart,10,8,miniboss,190,17,5,construct,large,1,starwreck,2,2,구현 완료,data/monsters/heart_warden.json:1
+high_priest_bruna,저녁의 대사제 브루나,"Bruna, High Priest of Evening",12,10,boss,120,17,6,humanoid,medium,1,gnomon,2,2,구현 완료,data/monsters/high_priest_bruna.json:1
+hobgoblin_warrior,홉고블린 전사,Hobgoblin Warrior,2,0.5,combatant,11,18,6,fey,medium,0,,0,0,사용되지 않음,data/monsters/hobgoblin_warrior.json:1
+horned_devil,뿔 악마,Horned Devil,11,11,combatant,199,18,6,fiend,large,0,,0,0,사용되지 않음,data/monsters/horned_devil.json:1
+hound_of_ill_omen,불길한 징조의 사냥개,Hound of Ill Omen,3,1,zero,22,14,10,monstrosity,large,0,,0,0,구현 완료,data/monsters/hound_of_ill_omen.json:1
+hourglass_guard,모래시계 조합 경비,Hourglass Guard,3,1,combatant,30,15,6,humanoid,medium,18,lent_market,0,0,구현 완료,data/monsters/hourglass_guard.json:1
+ice_devil,얼음 악마,Ice Devil,12,14,combatant,228,18,8,fiend,large,0,,0,0,사용되지 않음,data/monsters/ice_devil.json:1
+iren_foe,이렌 콜,Sir Iren Kol,11,8,boss,120,18,6,humanoid,medium,1,gnomon,1,2,구현 완료,data/monsters/iren_foe.json:1
+iron_golem,강철 골렘,Iron Golem,12,16,combatant,252,20,6,construct,large,0,,0,0,사용되지 않음,data/monsters/iron_golem.json:1
+king_golem,왕의 시종 골렘,The King's Steward Golem,10,7,combatant,130,17,6,construct,large,1,gnomon,1,2,구현 완료,data/monsters/king_golem.json:1
+kobold_warrior,코볼트 전사,Kobold Warrior,1,0.125,combatant,7,14,6,dragon,small,0,,0,0,사용되지 않음,data/monsters/kobold_warrior.json:1
+lamplighter,점등인 카일렌 모르,"Kailen Mor, the Lamplighter",12,9,boss,138,16,6,undead,medium,1,calledan,1,2,구현 완료,data/monsters/lamplighter.json:1
+lasko_dunn,인양꾼 라스코 둔,Lasko Dunn,4,2,elite,42,14,6,humanoid,medium,1,drowned_bells,1,2,구현 완료,data/monsters/lasko_dunn.json:1
+lg_bask,간수장 바스크,Warden Bask,10,8,boss,128,17,6,undead,medium,2,lightless_gaol,1,2,구현 완료,data/monsters/lg_bask.json:1
+lg_chainman,사슬잡이 간수,Chain-Warder,7,5,elite,90,15,6,undead,medium,4,lightless_gaol,0,0,구현 완료,data/monsters/lg_chainman.json:1
+lg_drowned_convict,물 밑의 죄수,Drowned Convict,6,4,combatant,58,14,7,undead,medium,5,lightless_gaol,0,0,구현 완료,data/monsters/lg_drowned_convict.json:1
+lg_taul,형리 타울,Taul the Headsman,8,5,miniboss,112,14,6,humanoid,medium,3,lightless_gaol,1,2,구현 완료,data/monsters/lg_taul.json:1
+lg_turnkey,등불 간수,Lamplit Turnkey,6,4,combatant,76,15,6,undead,medium,19,lightless_gaol,0,0,구현 완료,data/monsters/lg_turnkey.json:1
+long_shadow,늘어진 그림자,Long Shadow,2,0.5,combatant,16,12,7,undead,medium,26,amber_fields calledan ember_road house_of_evening seventh_gate,0,0,구현 완료,data/monsters/long_shadow.json:1
+marok_els,마로크 엘스,Marok Els,9,7,miniboss,98,18,6,humanoid,medium,2,amber_fields calledan,1,2,구현 완료,data/monsters/marok_els.json:1
+mother_cap,어미버섯,The Mother Cap,9,7,miniboss,150,14,0,plant,large,1,greyear_warren,2,2,구현 완료,data/monsters/mother_cap.json:1
+noon_acolyte,한낮의 수사,Brother of the Noon,2,0.5,combatant,17,12,6,humanoid,medium,4,noonhold,0,0,구현 완료,data/monsters/noon_acolyte.json:1
+noon_warden,한낮의 파수 수사,Noon Warden,3,1,combatant,24,14,6,humanoid,medium,7,noonhold,0,0,구현 완료,data/monsters/noon_warden.json:1
+noonhold_wyvern,벼랑의 푸른 어미,The Blue Mother of the Cliff,6,5,miniboss,126,14,6,dragon,large,2,noonhold,1,2,구현 완료,data/monsters/noonhold_wyvern.json:1
+odric_vartan,오드릭 바르탄,Odric Vartan,4,2,elite,58,16,6,humanoid,medium,2,calledan vartan_march,0,1,구현 완료,data/monsters/odric_vartan.json:1
+ogre,오우거,Ogre,4,2,combatant,68,11,8,giant,large,2,fallen_watch,0,0,구현 완료,data/monsters/ogre.json:1
+osrel,부원장 오스렐,Vice-Director Osrel,8,6,miniboss,72,15,6,humanoid,medium,2,calledan old_observatory,2,2,구현 완료,data/monsters/osrel.json:1
+otherworldly_steed,이계의 탈것,Otherworldly Steed,1,0,zero,25,12,12,celestial,large,0,,0,0,구현 완료,data/monsters/otherworldly_steed.json:1
+owl,올빼미,Owl,1,0,pack,1,11,1,beast,tiny,0,,0,0,구현 완료,data/monsters/owl.json:1
+owlbear,아울베어,Owlbear,5,3,combatant,59,13,8,monstrosity,large,0,,0,0,구현 완료,data/monsters/owlbear.json:1
+panther,표범,Panther,1,0.25,zero,45,13,10,beast,medium,0,,0,0,구현 완료,data/monsters/panther.json:1
+pit_fiend,구덩이 악마,Pit Fiend,12,20,boss,337,21,6,fiend,large,0,,0,0,사용되지 않음,data/monsters/pit_fiend.json:1
+pit_houndmaster,개 부리는 이 오슬로,Oslo the Houndmaster,4,2,elite,70,15,6,humanoid,medium,1,lent_market,1,1,구현 완료,data/monsters/pit_houndmaster.json:1
+priest,사제,Priest,4,2,combatant,38,13,6,humanoid,medium,20,amber_fields calledan gnomon house_of_evening lightless_gaol,0,0,구현 완료,data/monsters/priest.json:1
+priest_acolyte,사제 시종,Priest Acolyte,1,0.25,combatant,11,13,6,humanoid,medium,27,amber_fields calledan house_of_evening vartan_march,0,0,구현 완료,data/monsters/priest_acolyte.json:1
+remorhaz,레모라즈,Remorhaz,11,11,combatant,195,17,8,monstrosity,huge,0,,0,0,사용되지 않음,data/monsters/remorhaz.json:1
+saber_toothed_tiger,검치호랑이,Saber-Toothed Tiger,4,2,combatant,52,13,8,beast,large,0,,0,0,구현 완료,data/monsters/saber_toothed_tiger.json:1
+salome_vayne,조합장 살로메 바인,Guildmaster Salome Vayne,7,5,miniboss,76,15,6,humanoid,medium,2,lent_market,1,2,구현 완료,data/monsters/salome_vayne.json:1
+salvage_diver,인양꾼 잠수꾼,Salvage Diver,2,0.5,combatant,18,13,6,humanoid,medium,4,drowned_bells,0,0,구현 완료,data/monsters/salvage_diver.json:1
+sand_golem,저울 골렘,Scale Golem,6,5,elite,130,16,6,construct,large,2,lent_market,1,2,구현 완료,data/monsters/sand_golem.json:1
+sand_weigher,모래 재는 이,Sand Weigher,4,2,elite,36,13,6,humanoid,medium,5,lent_market,0,0,구현 완료,data/monsters/sand_weigher.json:1
+sayra_bell,재망토 부관 사이라,Ashcloak Lieutenant Sayra,4,2,elite,45,15,6,humanoid,medium,1,ember_road,0,1,구현 완료,data/monsters/sayra_bell.json:1
+sayra_foe,사이라 벨,Sayra Bell,11,8,boss,95,17,6,humanoid,medium,1,gnomon,1,2,구현 완료,data/monsters/sayra_foe.json:1
+serei_dahm,원장 세레이 담,Abbess Serei Dahm,7,5,miniboss,82,15,6,humanoid,medium,5,calledan house_of_evening olune_sanctum,1,2,구현 완료,data/monsters/serei_dahm.json:1
+skeleton,해골,Skeleton,1,0.25,combatant,13,14,6,undead,medium,0,,0,0,구현 완료,data/monsters/skeleton.json:1
+spore_piper,홀씨 피리꾼,Spore Piper,5,3,combatant,48,13,6,plant,medium,2,greyear_warren,0,0,구현 완료,data/monsters/spore_piper.json:1
+star_mite,별벌레,Star Mite,3,1,combatant,22,14,7,monstrosity,small,7,starwreck,0,0,구현 완료,data/monsters/star_mite.json:1
+star_sentry,별쇠 파수병,Star-Iron Sentry,6,4,combatant,70,17,5,construct,medium,2,starwreck,0,0,구현 완료,data/monsters/star_sentry.json:1
+stone_giant,바위 거인,Stone Giant,9,7,combatant,126,17,8,giant,huge,0,,0,0,사용되지 않음,data/monsters/stone_giant.json:1
+stone_golem,돌 골렘,Stone Golem,10,10,combatant,220,18,6,construct,large,0,,0,0,사용되지 않음,data/monsters/stone_golem.json:1
+storm_giant,폭풍 거인,Storm Giant,12,13,combatant,230,16,10,giant,huge,0,,0,0,사용되지 않음,data/monsters/storm_giant.json:1
+training_dummy,허수아비,Training Dummy,1,0,zero,999,10,0,construct,medium,5,sandbox,0,0,사용되지 않음,data/monsters/training_dummy.json:1
+troll,트롤,Troll,7,5,combatant,94,15,6,giant,large,0,,0,0,사용되지 않음,data/monsters/troll.json:1
+vartan_guard,영지 경비,Estate Guard,1,0.25,combatant,16,14,6,humanoid,medium,19,amber_fields vartan_march,0,0,구현 완료,data/monsters/vartan_guard.json:1
+vesperon,베스페론,Vesperon,12,12,boss,210,17,6,undead,medium,1,gnomon,0,0,구현 완료,data/monsters/vesperon.json:1
+warren_shade,굴에 돌아온 망령,The Homecome Shade,4,2,elite,45,12,6,undead,small,4,greyear_warren,0,0,구현 완료,data/monsters/warren_shade.json:1
+water_elemental,물 정령,Water Elemental,7,5,combatant,114,14,6,elemental,large,0,,0,0,구현 완료,data/monsters/water_elemental.json:1
+wight,와이트,Wight,5,3,combatant,82,14,6,undead,medium,1,vartan_swallowed,0,0,구현 완료,data/monsters/wight.json:1
+wolf,늑대,Wolf,1,0.25,pack,11,12,8,beast,medium,9,ashbrook_vale ember_road,0,0,구현 완료,data/monsters/wolf.json:1
+worg,워그,Worg,2,0.5,combatant,26,13,10,fey,large,0,,0,0,사용되지 않음,data/monsters/worg.json:1
+wyvern,와이번,Wyvern,8,6,combatant,127,14,6,dragon,large,1,amber_fields,0,0,구현 완료,data/monsters/wyvern.json:1
+young_green_dragon,젊은 녹룡,Young Green Dragon,9,8,miniboss,136,18,8,dragon,large,0,,0,0,사용되지 않음,data/monsters/young_green_dragon.json:1
+young_red_dragon,젊은 적룡,Young Red Dragon,10,10,miniboss,178,18,8,dragon,large,0,,0,0,사용되지 않음,data/monsters/young_red_dragon.json:1
+young_white_dragon,젊은 백룡,Young White Dragon,8,6,miniboss,123,17,8,dragon,large,0,,0,0,사용되지 않음,data/monsters/young_white_dragon.json:1
+zombie,좀비,Zombie,1,0.25,combatant,15,8,4,undead,medium,0,,0,0,구현 완료,data/monsters/zombie.json:1

@@ -1,0 +1,1986 @@
+[
+ {
+  "fight": false,
+  "id": "DB-001",
+  "ok": true,
+  "path": [
+   "greet",
+   "leonic",
+   "leonic_defy"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_saved\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [\"leonic\"], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"leonic\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-002",
+  "ok": true,
+  "path": [
+   "greet",
+   "want",
+   "decide",
+   "stand_down"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_saved\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"want\", \"roll\": 0}, {\"i\": 0, \"node\": \"decide\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "DB-003",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-004",
+  "ok": true,
+  "path": [
+   "greet",
+   "help",
+   "given"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_given\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"help\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-005",
+  "ok": true,
+  "path": [
+   "greet",
+   "want",
+   "decide",
+   "blackmail"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_odric_blackmailed\"], \"flags\": [\"tithe_ledger_found\"], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"want\", \"roll\": 0}, {\"i\": 1, \"node\": \"decide\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-006",
+  "ok": true,
+  "path": [
+   "greet",
+   "resettle"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [\"goblins_resettled\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-007",
+  "ok": true,
+  "path": [
+   "greet",
+   "sold_offer",
+   "sold"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [\"goblins_sold\"], \"flags\": [\"vartan_recruiter_met\"], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"sold_offer\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-008",
+  "ok": true,
+  "path": [
+   "greet",
+   "scatter"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [\"goblins_scattered\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "DB-009",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-010",
+  "ok": true,
+  "path": [
+   "greet",
+   "mera",
+   "truce"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_ambush\", \"etc\": false, \"expect\": [\"ashcloak_truce\"], \"flags\": [\"kiln_message\"], \"map\": \"ember_road\", \"npc\": \"sayra\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"mera\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-011",
+  "ok": true,
+  "path": [
+   "greet",
+   "withdraw"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_ambush\", \"etc\": false, \"expect\": [\"ashcloak_fled\"], \"flags\": [], \"map\": \"ember_road\", \"npc\": \"sayra\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "DB-012",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_ambush\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ember_road\", \"npc\": \"sayra\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-013",
+  "ok": true,
+  "path": [
+   "shelter",
+   "freed_peace"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [\"house_kept_freed\"], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"shelter\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "DB-014",
+  "ok": true,
+  "path": [
+   "shelter",
+   "freed_fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"shelter\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "DB-015",
+  "ok": true,
+  "path": [
+   "lamp_broken"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [], \"flags\": [\"evening_lamp_broken\"], \"map\": \"house_of_evening\", \"npc\": \"serei\", \"recruit\": [], \"steps\": []}"
+ },
+ {
+  "fight": false,
+  "id": "DB-016",
+  "ok": true,
+  "path": [
+   "shelter",
+   "protected"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [\"house_protected\"], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"shelter\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-017",
+  "ok": true,
+  "path": [
+   "shelter",
+   "seized"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [\"house_seized\"], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"shelter\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "DB-018",
+  "ok": true,
+  "path": [
+   "shelter",
+   "seize_fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"shelter\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-019",
+  "ok": true,
+  "path": [
+   "greet",
+   "cut"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"seventh_anchor\", \"etc\": false, \"expect\": [\"seventh_anchor_cut\"], \"flags\": [], \"map\": \"seventh_gate\", \"npc\": \"kas\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-020",
+  "ok": true,
+  "path": [
+   "greet",
+   "kept"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"seventh_anchor\", \"etc\": false, \"expect\": [\"seventh_anchor_kept\"], \"flags\": [], \"map\": \"seventh_gate\", \"npc\": \"kas\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-021",
+  "ok": true,
+  "path": [
+   "greet",
+   "voice",
+   "released"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"olune_last\", \"etc\": false, \"expect\": [\"bruna_goddess_released\"], \"flags\": [], \"map\": \"olune_sanctum\", \"npc\": \"\", \"recruit\": [\"bruna\"], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"voice\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-022",
+  "ok": true,
+  "path": [
+   "greet",
+   "voice",
+   "mantle"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"olune_last\", \"etc\": false, \"expect\": [\"bruna_mantle_taken\"], \"flags\": [], \"map\": \"olune_sanctum\", \"npc\": \"\", \"recruit\": [\"bruna\"], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"voice\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-023",
+  "ok": true,
+  "path": [
+   "greet",
+   "voice",
+   "embraced"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"olune_last\", \"etc\": false, \"expect\": [\"bruna_voice_embraced\"], \"flags\": [\"bruna_voice_answered\"], \"map\": \"olune_sanctum\", \"npc\": \"\", \"recruit\": [\"bruna\"], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 2, \"node\": \"voice\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-024",
+  "ok": true,
+  "path": [
+   "greet",
+   "voice",
+   "o_released"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"olune_last\", \"etc\": false, \"expect\": [\"olune_released\"], \"flags\": [], \"map\": \"olune_sanctum\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 4, \"node\": \"voice\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-025",
+  "ok": true,
+  "path": [
+   "greet",
+   "voice",
+   "o_given"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"olune_last\", \"etc\": false, \"expect\": [\"olune_given_to_king\"], \"flags\": [], \"map\": \"olune_sanctum\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 5, \"node\": \"voice\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-026",
+  "ok": true,
+  "path": [
+   "ask",
+   "why1",
+   "why2",
+   "why3",
+   "heard"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [\"vesperon_heard_out\"], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"ask\", \"roll\": 0}, {\"i\": 0, \"node\": \"why1\", \"roll\": 0}, {\"i\": 0, \"node\": \"why2\", \"roll\": 0}, {\"i\": 0, \"node\": \"why3\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "DB-027",
+  "ok": true,
+  "path": [
+   "ask",
+   "defied"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [\"vesperon_defied\"], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"ask\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-028",
+  "ok": true,
+  "path": [
+   "ask",
+   "b_torvan"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [\"vesperon_bargained\"], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [\"torvan\"], \"steps\": [{\"i\": 2, \"node\": \"ask\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-029",
+  "ok": true,
+  "path": [
+   "ask",
+   "b_isern"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [\"vesperon_bargained\"], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 3, \"node\": \"ask\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-030",
+  "ok": true,
+  "path": [
+   "ask",
+   "b_iren"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [\"vesperon_bargained\"], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [\"iren\"], \"steps\": [{\"i\": 4, \"node\": \"ask\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-031",
+  "ok": true,
+  "path": [
+   "greet",
+   "mark",
+   "accept"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"dream_garden_1\", \"etc\": false, \"expect\": [\"mark_spread_1\"], \"flags\": [], \"map\": \"camp\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"mark\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-032",
+  "ok": true,
+  "path": [
+   "greet",
+   "mark",
+   "refuse"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"dream_garden_1\", \"etc\": false, \"expect\": [\"mark_refused_1\"], \"flags\": [], \"map\": \"camp\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"mark\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-033",
+  "ok": true,
+  "path": [
+   "greet",
+   "gift",
+   "accept"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"dream_garden_3\", \"etc\": false, \"expect\": [\"mark_spread_2\"], \"flags\": [\"act2_started\", \"house_truth_seen\"], \"map\": \"camp\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"gift\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-034",
+  "ok": true,
+  "path": [
+   "greet",
+   "gift",
+   "refuse"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"dream_garden_3\", \"etc\": false, \"expect\": [\"mark_refused_2\"], \"flags\": [\"act2_started\", \"house_truth_seen\"], \"map\": \"camp\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"gift\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-035",
+  "ok": true,
+  "path": [
+   "greet",
+   "gift",
+   "accept"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"dream_garden_4\", \"etc\": false, \"expect\": [\"mark_spread_3\"], \"flags\": [\"act3_started\"], \"map\": \"camp\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"gift\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-036",
+  "ok": true,
+  "path": [
+   "greet",
+   "gift",
+   "refuse"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"dream_garden_4\", \"etc\": false, \"expect\": [\"mark_refused_3\"], \"flags\": [\"act3_started\"], \"map\": \"camp\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"gift\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-037",
+  "ok": true,
+  "path": [
+   "greet",
+   "ashcloak"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_with_ashcloak\"], \"flags\": [\"ashcloak_allied\"], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-038",
+  "ok": true,
+  "path": [
+   "greet",
+   "ashcloak_cut"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_with_ashcloak\"], \"flags\": [\"ashcloak_allied\", \"seventh_anchor_cut\"], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-039",
+  "ok": true,
+  "path": [
+   "greet",
+   "ashcloak_heir"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_with_ashcloak\"], \"flags\": [\"ashcloak_allied\", \"dead_marok\"], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-040",
+  "ok": true,
+  "path": [
+   "greet",
+   "house"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_with_house\"], \"flags\": [\"house_protected\"], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-041",
+  "ok": true,
+  "path": [
+   "greet",
+   "house_seized"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_with_house\"], \"flags\": [\"house_seized\"], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-042",
+  "ok": true,
+  "path": [
+   "greet",
+   "house_heir"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_with_house\"], \"flags\": [\"house_protected\", \"dead_serei\"], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-043",
+  "ok": true,
+  "path": [
+   "greet",
+   "osrel"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_alone\"], \"flags\": [\"isern_memory_restored\"], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-044",
+  "ok": true,
+  "path": [
+   "greet",
+   "alone"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"calledan_factions\", \"etc\": false, \"expect\": [\"act3_alone\"], \"flags\": [], \"map\": \"calledan\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-045",
+  "ok": true,
+  "path": [
+   "greet",
+   "iren"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"spare_anchor\", \"etc\": false, \"expect\": [\"anchors_given\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [\"iren\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-046",
+  "ok": true,
+  "path": [
+   "greet",
+   "isern"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"spare_anchor\", \"etc\": false, \"expect\": [\"anchors_given\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-047",
+  "ok": true,
+  "path": [
+   "greet",
+   "none"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"spare_anchor\", \"etc\": false, \"expect\": [\"anchors_left\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-048",
+  "ok": true,
+  "path": [
+   "greet",
+   "isern",
+   "reversed"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"isern_maren\", \"etc\": false, \"expect\": [\"isern_reversed_calc\"], \"flags\": [\"isern_memory_restored\"], \"map\": \"gnomon\", \"npc\": \"maren\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"isern\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-049",
+  "ok": true,
+  "path": [
+   "greet",
+   "isern",
+   "heir"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"isern_maren\", \"etc\": false, \"expect\": [\"isern_took_heir\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"maren\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 2, \"node\": \"isern\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-050",
+  "ok": true,
+  "path": [
+   "greet",
+   "isern",
+   "fled"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"isern_maren\", \"etc\": false, \"expect\": [\"isern_fled_with_maren\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"maren\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 4, \"node\": \"isern\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-051",
+  "ok": true,
+  "path": [
+   "greet",
+   "free_fell"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"act3_sun_set_free\"], \"flags\": [\"act3_vesperon_fell\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-052",
+  "ok": true,
+  "path": [
+   "greet",
+   "free_yielded"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"act3_sun_set_free\"], \"flags\": [\"act3_vesperon_fell\", \"act3_vesperon_yielded\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-053",
+  "ok": true,
+  "path": [
+   "greet",
+   "vesperon"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"act3_vesperon_caught_sun\"], \"flags\": [\"act3_vesperon_fell\", \"act3_sided_with_vesperon\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-054",
+  "ok": true,
+  "path": [
+   "greet",
+   "player"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"act3_player_caught_sun\"], \"flags\": [\"act3_vesperon_fell\", \"act3_claimed_seat\", \"mark_spread_3\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-055",
+  "ok": true,
+  "path": [
+   "greet",
+   "rewritten"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"act3_rite_rewritten\"], \"flags\": [\"act3_vesperon_fell\", \"bruna_mantle_taken\", \"isern_reversed_calc\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-056",
+  "ok": true,
+  "path": [
+   "greet",
+   "shatter"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"act3_gnomon_shattered\"], \"flags\": [\"act3_vesperon_fell\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-057",
+  "ok": true,
+  "path": [
+   "greet",
+   "free_fell"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"world_sun_set\"], \"flags\": [\"act3_vesperon_fell\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-058",
+  "ok": true,
+  "path": [
+   "greet",
+   "free_yielded"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"world_sun_set\"], \"flags\": [\"act3_vesperon_fell\", \"act3_vesperon_yielded\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-059",
+  "ok": true,
+  "path": [
+   "greet",
+   "player",
+   "keep"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"world_sun_set\"], \"flags\": [\"act3_vesperon_fell\", \"act3_claimed_seat\", \"mark_spread_3\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"player\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-060",
+  "ok": true,
+  "path": [
+   "greet",
+   "rewritten"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"world_sun_set\"], \"flags\": [\"act3_vesperon_fell\", \"bruna_mantle_taken\", \"isern_reversed_calc\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-061",
+  "ok": true,
+  "path": [
+   "greet",
+   "shatter"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"world_sun_set\"], \"flags\": [\"act3_vesperon_fell\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-062",
+  "ok": true,
+  "path": [
+   "greet",
+   "away"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gnomon_threshold\", \"etc\": false, \"expect\": [\"world_endless\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-063",
+  "ok": true,
+  "path": [
+   "greet",
+   "player",
+   "erase"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"world_endless\"], \"flags\": [\"act3_vesperon_fell\", \"act3_claimed_seat\", \"mark_spread_3\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"player\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "DB-064",
+  "ok": true,
+  "path": [
+   "greet",
+   "vesperon"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"last_bell\", \"etc\": false, \"expect\": [\"world_endless\"], \"flags\": [\"act3_vesperon_fell\", \"act3_sided_with_vesperon\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-001",
+  "ok": true,
+  "path": [
+   "shelter",
+   "freed_fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [\"evening_lamp_broken\"], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"shelter\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-002",
+  "ok": true,
+  "path": [
+   "shelter",
+   "seize_fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"shelter\", \"roll\": 1}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-003",
+  "ok": true,
+  "path": [
+   "lamp_broken"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [], \"flags\": [\"evening_lamp_broken\"], \"map\": \"house_of_evening\", \"npc\": \"serei\", \"recruit\": [], \"steps\": []}"
+ },
+ {
+  "fight": false,
+  "id": "HP-004",
+  "ok": true,
+  "path": [
+   "shelter",
+   "freed_peace"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [\"house_kept_freed\"], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"shelter\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-005",
+  "ok": true,
+  "path": [
+   "shelter",
+   "protected"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [\"house_protected\"], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"shelter\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-006",
+  "ok": true,
+  "path": [
+   "shelter",
+   "seized"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"abbess_serei\", \"etc\": false, \"expect\": [\"house_seized\"], \"flags\": [\"serei_went_down\"], \"map\": \"house_of_evening\", \"npc\": \"serei_below\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"shelter\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-007",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_ambush\", \"etc\": false, \"expect\": [\"knows_vesperon_name\"], \"flags\": [], \"map\": \"ember_road\", \"npc\": \"sayra\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-008",
+  "ok": true,
+  "path": [
+   "greet",
+   "mera",
+   "truce"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_ambush\", \"etc\": false, \"expect\": [\"ashcloak_truce\"], \"flags\": [\"kiln_message\"], \"map\": \"ember_road\", \"npc\": \"sayra\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"mera\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-009",
+  "ok": true,
+  "path": [
+   "greet",
+   "withdraw"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_ambush\", \"etc\": false, \"expect\": [\"ashcloak_fled\", \"knows_vesperon_name\"], \"flags\": [], \"map\": \"ember_road\", \"npc\": \"sayra\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-010",
+  "ok": true,
+  "path": [
+   "greet",
+   "spread"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_hunt\", \"etc\": false, \"expect\": [], \"flags\": [\"ashcloak_fled\", \"mark_spread_2\"], \"map\": \"amber_fields\", \"npc\": \"hunt_scout_0\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-011",
+  "ok": true,
+  "path": [
+   "greet",
+   "vengeance"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_hunt\", \"etc\": false, \"expect\": [], \"flags\": [\"ashcloak_fled\", \"ashcloak_slain\"], \"map\": \"amber_fields\", \"npc\": \"hunt_scout_0\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-012",
+  "ok": true,
+  "path": [
+   "greet",
+   "pass"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"ashcloak_hunt\", \"etc\": false, \"expect\": [], \"flags\": [\"ashcloak_fled\"], \"map\": \"amber_fields\", \"npc\": \"hunt_scout_0\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-013",
+  "ok": true,
+  "path": [
+   "greet",
+   "angry"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bandit_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"toll_boss\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-014",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bandit_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"toll_boss\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-015",
+  "ok": true,
+  "path": [
+   "greet",
+   "let_pass"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bandit_toll\", \"etc\": false, \"expect\": [\"bandit_toll_passed\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"toll_boss\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-016",
+  "ok": true,
+  "path": [
+   "greet",
+   "scared_pass"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bandit_toll\", \"etc\": false, \"expect\": [\"bandit_toll_passed\", \"tower_bluff\"], \"flags\": [\"fears_captain\"], \"map\": \"ashbrook_vale\", \"npc\": \"toll_boss\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-017",
+  "ok": true,
+  "path": [
+   "greet",
+   "flee"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bandit_toll\", \"etc\": false, \"expect\": [\"bandit_toll_passed\"], \"flags\": [\"fears_captain\"], \"map\": \"ashbrook_vale\", \"npc\": \"toll_boss\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-018",
+  "ok": true,
+  "path": [
+   "greet",
+   "paid"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bandit_toll\", \"etc\": false, \"expect\": [\"bandit_toll_passed\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"toll_boss\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-019",
+  "ok": true,
+  "path": [
+   "greet",
+   "bite"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_den_alpha\", \"etc\": false, \"expect\": [], \"flags\": [\"animals\"], \"map\": \"ember_road\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-020",
+  "ok": true,
+  "path": [
+   "greet",
+   "told"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_den_alpha\", \"etc\": false, \"expect\": [\"den_wolves_spared\"], \"flags\": [\"animals\", \"den_pup_known\"], \"map\": \"ember_road\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-021",
+  "ok": true,
+  "path": [
+   "greet",
+   "heart"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_den_alpha\", \"etc\": false, \"expect\": [\"den_wolves_spared\", \"den_pup_promise\"], \"flags\": [\"animals\"], \"map\": \"ember_road\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-022",
+  "ok": true,
+  "path": [
+   "greet",
+   "pup",
+   "wait"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_den_alpha\", \"etc\": false, \"expect\": [\"den_wolves_spared\", \"den_pup_promise\"], \"flags\": [\"animals\"], \"map\": \"ember_road\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"pup\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-023",
+  "ok": true,
+  "path": [
+   "greet",
+   "let"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_den_alpha\", \"etc\": false, \"expect\": [\"den_wolves_spared\"], \"flags\": [\"animals\"], \"map\": \"ember_road\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-024",
+  "ok": true,
+  "path": [
+   "greet",
+   "bite"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_farm_wolves\", \"etc\": false, \"expect\": [], \"flags\": [\"animals\"], \"map\": \"ashbrook_vale\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-025",
+  "ok": true,
+  "path": [
+   "greet",
+   "trust"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_farm_wolves\", \"etc\": false, \"expect\": [\"vale_wolves_spared\"], \"flags\": [\"animals\"], \"map\": \"ashbrook_vale\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-026",
+  "ok": true,
+  "path": [
+   "greet",
+   "speech",
+   "leave"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_farm_wolves\", \"etc\": false, \"expect\": [\"vale_wolves_spared\", \"den_pup_known\"], \"flags\": [\"animals\"], \"map\": \"ashbrook_vale\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"speech\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-027",
+  "ok": true,
+  "path": [
+   "greet",
+   "fed"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_farm_wolves\", \"etc\": true, \"expect\": [\"vale_wolves_spared\"], \"flags\": [\"animals\"], \"map\": \"ashbrook_vale\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-028",
+  "ok": true,
+  "path": [
+   "greet",
+   "hungry"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_grove_spiders\", \"etc\": false, \"expect\": [], \"flags\": [\"animals\"], \"map\": \"ashbrook_vale\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-029",
+  "ok": true,
+  "path": [
+   "greet",
+   "deal"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_grove_spiders\", \"etc\": false, \"expect\": [\"grove_spiders_spared\"], \"flags\": [\"animals\"], \"map\": \"ashbrook_vale\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-030",
+  "ok": true,
+  "path": [
+   "greet",
+   "paid"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"beast_grove_spiders\", \"etc\": true, \"expect\": [\"grove_spiders_spared\"], \"flags\": [\"animals\"], \"map\": \"ashbrook_vale\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-031",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bruna_high_priest\", \"etc\": false, \"expect\": [], \"flags\": [\"bruna_voice_embraced\", \"bruna_told_brewery\"], \"map\": \"gnomon\", \"npc\": \"high_priest_bruna\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-032",
+  "ok": true,
+  "path": [
+   "greet",
+   "brewery"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"bruna_high_priest\", \"etc\": false, \"expect\": [\"bruna_put_down_bell\"], \"flags\": [\"bruna_voice_embraced\", \"bruna_told_brewery\"], \"map\": \"gnomon\", \"npc\": \"high_priest_bruna\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-033",
+  "ok": true,
+  "path": [
+   "greet",
+   "rage"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"db_hagen\", \"etc\": false, \"expect\": [], \"flags\": [\"db_letter\"], \"map\": \"drowned_bells\", \"npc\": \"hagen_rote\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-034",
+  "ok": true,
+  "path": [
+   "greet",
+   "peace",
+   "peace"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"db_hagen\", \"etc\": false, \"expect\": [\"db_hagen_rests\", \"db_hagen_done\"], \"flags\": [\"db_oda_confessed\"], \"map\": \"drowned_bells\", \"npc\": \"hagen_rote\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"peace\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-035",
+  "ok": true,
+  "path": [
+   "again",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"db_lasko\", \"etc\": false, \"expect\": [\"db_salvage_fight\"], \"flags\": [\"db_lasko_met\"], \"map\": \"drowned_bells\", \"npc\": \"lasko\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"again\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-036",
+  "ok": true,
+  "path": [
+   "greet",
+   "nodeal"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"db_lasko\", \"etc\": false, \"expect\": [\"db_lasko_met\"], \"flags\": [], \"map\": \"drowned_bells\", \"npc\": \"lasko\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-037",
+  "ok": true,
+  "path": [
+   "after",
+   "father2"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"db_lasko\", \"etc\": false, \"expect\": [\"db_lasko_cleared\"], \"flags\": [\"db_handle\", \"db_ledger\"], \"map\": \"drowned_bells\", \"npc\": \"lasko\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"after\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-038",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"debt_collector\", \"etc\": false, \"expect\": [], \"flags\": [\"act1_odric_blackmailed\"], \"map\": \"amber_fields\", \"npc\": \"fenel\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-039",
+  "ok": true,
+  "path": [
+   "greet",
+   "odric"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"debt_collector\", \"etc\": false, \"expect\": [\"debt_shifted_to_odric\"], \"flags\": [\"act1_odric_blackmailed\"], \"map\": \"amber_fields\", \"npc\": \"fenel\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-040",
+  "ok": true,
+  "path": [
+   "greet",
+   "forged"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"debt_collector\", \"etc\": false, \"expect\": [\"debt_forged\"], \"flags\": [\"act1_odric_blackmailed\"], \"map\": \"amber_fields\", \"npc\": \"fenel\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-041",
+  "ok": true,
+  "path": [
+   "greet",
+   "give_orso"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"debt_collector\", \"etc\": false, \"expect\": [\"orso_given_to_house\"], \"flags\": [\"act1_odric_blackmailed\"], \"map\": \"amber_fields\", \"npc\": \"fenel\", \"recruit\": [\"orso\"], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-042",
+  "ok": true,
+  "path": [
+   "ask",
+   "defied"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [\"vesperon_defied\", \"garden_awake\", \"knows_vesperon_goal\"], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"ask\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-043",
+  "ok": true,
+  "path": [
+   "ask",
+   "leave_be"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"ask\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-044",
+  "ok": true,
+  "path": [
+   "ask",
+   "why1",
+   "why2",
+   "why3",
+   "heard"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"garden_vesperon\", \"etc\": false, \"expect\": [\"vesperon_heard_out\"], \"flags\": [\"vesperon_met\"], \"map\": \"amber_garden\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"ask\", \"roll\": 0}, {\"i\": 0, \"node\": \"why1\", \"roll\": 0}, {\"i\": 0, \"node\": \"why2\", \"roll\": 0}, {\"i\": 0, \"node\": \"why3\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-045",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gnomon_gate\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"calledan\", \"npc\": \"lamplighter\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-046",
+  "ok": true,
+  "path": [
+   "greet",
+   "leonic",
+   "kept"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gnomon_gate\", \"etc\": false, \"expect\": [\"gate_open\", \"leonic_kept_tithe\"], \"flags\": [\"leonic_dark\"], \"map\": \"calledan\", \"npc\": \"lamplighter\", \"recruit\": [\"leonic\"], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 3, \"node\": \"leonic\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-047",
+  "ok": true,
+  "path": [
+   "greet",
+   "house_door"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gnomon_gate\", \"etc\": false, \"expect\": [\"gate_open\"], \"flags\": [\"act3_with_house\"], \"map\": \"calledan\", \"npc\": \"lamplighter\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-048",
+  "ok": true,
+  "path": [
+   "greet",
+   "lamp_down"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gnomon_gate\", \"etc\": false, \"expect\": [\"gate_open\", \"lamplighter_yielded\"], \"flags\": [], \"map\": \"calledan\", \"npc\": \"lamplighter\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-049",
+  "ok": true,
+  "path": [
+   "greet",
+   "price",
+   "night_paid"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gnomon_gate\", \"etc\": false, \"expect\": [\"gate_open\", \"gate_night_paid\"], \"flags\": [], \"map\": \"calledan\", \"npc\": \"lamplighter\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"price\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-050",
+  "ok": true,
+  "path": [
+   "greet",
+   "angry"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-051",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-052",
+  "ok": true,
+  "path": [
+   "greet",
+   "hungry",
+   "deal"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"goblins_fed_watch\"], \"flags\": [\"goblin_starving\"], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"hungry\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-053",
+  "ok": true,
+  "path": [
+   "greet",
+   "hungry",
+   "fed"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"goblins_fed_watch\"], \"flags\": [\"goblin_starving\"], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"hungry\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-054",
+  "ok": true,
+  "path": [
+   "greet",
+   "let_pass"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-055",
+  "ok": true,
+  "path": [
+   "greet",
+   "flee"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\", \"knows_cave_ledge\"], \"flags\": [\"goblin_bluffing\"], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-056",
+  "ok": true,
+  "path": [
+   "greet",
+   "paid"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": false, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "id": "HP-057",
+  "ok": false,
+  "path": [
+   "greet"
+  ],
+  "why": "greet의 10번 말이 안 보임",
+  "key": "{\"dialogue\": \"goblin_toll\", \"etc\": true, \"expect\": [\"goblin_toll_passed\"], \"flags\": [], \"map\": \"fallen_watch\", \"npc\": \"camp_boss\", \"recruit\": [], \"steps\": [{\"i\": 9, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"tl_short\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-058",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-059",
+  "ok": true,
+  "path": [
+   "greet",
+   "resettle"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [\"goblins_resettled\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-060",
+  "ok": true,
+  "path": [
+   "greet",
+   "sold_offer",
+   "sold"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [\"goblins_sold\"], \"flags\": [\"vartan_recruiter_met\"], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 6, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"sold_offer\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-061",
+  "ok": true,
+  "path": [
+   "greet",
+   "scatter"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"greyear_hollow\", \"etc\": false, \"expect\": [\"goblins_scattered\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"hollow_boss\", \"recruit\": [], \"steps\": [{\"i\": 7, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-062",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gw_mother\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"greyear_warren\", \"npc\": \"mother_cap\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-063",
+  "ok": true,
+  "path": [
+   "greet",
+   "why",
+   "sleep",
+   "sleep"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gw_mother\", \"etc\": false, \"expect\": [\"gw_mother_asleep\"], \"flags\": [], \"map\": \"greyear_warren\", \"npc\": \"mother_cap\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 2, \"node\": \"why\", \"roll\": 20}, {\"i\": 0, \"node\": \"sleep\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-064",
+  "ok": true,
+  "path": [
+   "greet",
+   "why",
+   "spare",
+   "spare"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"gw_mother\", \"etc\": false, \"expect\": [\"gw_mother_spared\"], \"flags\": [], \"map\": \"greyear_warren\", \"npc\": \"mother_cap\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"why\", \"roll\": 0}, {\"i\": 0, \"node\": \"spare\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-065",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"iren_last\", \"etc\": false, \"expect\": [\"iren_fought_last\"], \"flags\": [\"act3_vesperon_fell\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [\"iren\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-066",
+  "ok": true,
+  "path": [
+   "greet",
+   "end"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"iren_last\", \"etc\": false, \"expect\": [\"iren_chose_end\"], \"flags\": [\"act3_vesperon_fell\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [\"iren\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-067",
+  "ok": true,
+  "path": [
+   "greet",
+   "begged"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"iren_last\", \"etc\": false, \"expect\": [\"iren_begged_player\"], \"flags\": [\"act3_vesperon_fell\", \"act3_claimed_seat\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [\"iren\"], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-068",
+  "ok": true,
+  "path": [
+   "greet",
+   "blocked"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"iren_shelter_guard\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"house_of_evening\", \"npc\": \"iren_guard\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-069",
+  "ok": true,
+  "path": [
+   "greet",
+   "stood_aside"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"iren_shelter_guard\", \"etc\": false, \"expect\": [\"iren_withdrew\"], \"flags\": [], \"map\": \"house_of_evening\", \"npc\": \"iren_guard\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-070",
+  "ok": true,
+  "path": [
+   "greet",
+   "leave"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"iren_shelter_guard\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"house_of_evening\", \"npc\": \"iren_guard\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-071",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"law_confront\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"camp\", \"npc\": \"\", \"recruit\": [], \"steps\": [{\"i\": 8, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"fight\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-072",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lg_bask\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"lightless_gaol\", \"npc\": \"bask\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-073",
+  "ok": true,
+  "path": [
+   "greet",
+   "page",
+   "turn",
+   "turn"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lg_bask\", \"etc\": false, \"expect\": [\"lg_dealt\", \"lg_bask_turned\", \"lg_key_seven\"], \"flags\": [\"lg_half\", \"lg_royal_order\"], \"map\": \"lightless_gaol\", \"npc\": \"bask\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"page\", \"roll\": 20}, {\"i\": 0, \"node\": \"turn\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-074",
+  "ok": true,
+  "path": [
+   "greet",
+   "terms",
+   "sell",
+   "sell"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lg_bask\", \"etc\": false, \"expect\": [\"lg_dealt\", \"lg_sold\"], \"flags\": [\"lg_half\"], \"map\": \"lightless_gaol\", \"npc\": \"bask\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"terms\", \"roll\": 0}, {\"i\": 0, \"node\": \"sell\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-075",
+  "ok": true,
+  "path": [
+   "greet",
+   "terms",
+   "sell_full",
+   "sell_full"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lg_bask\", \"etc\": false, \"expect\": [\"lg_dealt\", \"lg_sold\"], \"flags\": [\"lg_verdict\"], \"map\": \"lightless_gaol\", \"npc\": \"bask\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}, {\"i\": 1, \"node\": \"terms\", \"roll\": 0}, {\"i\": 0, \"node\": \"sell_full\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-076",
+  "ok": true,
+  "path": [
+   "greet",
+   "caught"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lg_turnkey\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"lightless_gaol\", \"npc\": \"yard_a\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-077",
+  "ok": true,
+  "path": [
+   "greet",
+   "orders",
+   "greet2",
+   "notyet"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lg_turnkey\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"lightless_gaol\", \"npc\": \"yard_a\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"orders\", \"roll\": 0}, {\"i\": 0, \"node\": \"greet2\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-078",
+  "ok": true,
+  "path": [
+   "ring",
+   "keep",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lm_trick\", \"etc\": false, \"expect\": [\"lm_heist_kept\"], \"flags\": [\"lm_first_hour\"], \"map\": \"lent_market\", \"npc\": \"trick\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"ring\", \"roll\": 0}, {\"i\": 0, \"node\": \"keep\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-079",
+  "ok": true,
+  "path": [
+   "again",
+   "bye"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"lm_trick\", \"etc\": false, \"expect\": [], \"flags\": [\"lm_heist_known\"], \"map\": \"lent_market\", \"npc\": \"trick\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"again\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-080",
+  "ok": true,
+  "path": [
+   "greet",
+   "vengeance",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"marok_camp\", \"etc\": false, \"expect\": [], \"flags\": [\"ashcloak_slain\"], \"map\": \"amber_fields\", \"npc\": \"marok\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"vengeance\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-081",
+  "ok": true,
+  "path": [
+   "greet",
+   "leave"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"marok_camp\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"amber_fields\", \"npc\": \"marok\", \"recruit\": [], \"steps\": [{\"i\": 8, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-082",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"nh_gav\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"noonhold\", \"npc\": \"gav\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-083",
+  "ok": true,
+  "path": [
+   "greet",
+   "stay"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"nh_gav\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"noonhold\", \"npc\": \"gav\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-084",
+  "ok": true,
+  "path": [
+   "greet",
+   "rage"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"nh_harun\", \"etc\": false, \"expect\": [], \"flags\": [\"nh_altar_hands\", \"nh_register\"], \"map\": \"noonhold\", \"npc\": \"abbot_harun\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-085",
+  "ok": true,
+  "path": [
+   "greet",
+   "yield",
+   "yield"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"nh_harun\", \"etc\": false, \"expect\": [\"nh_harun_down\", \"nh_harun_yielded\", \"nh_brand_truth\"], \"flags\": [\"nh_altar_hands\", \"nh_register\"], \"map\": \"noonhold\", \"npc\": \"abbot_harun\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}, {\"i\": 0, \"node\": \"yield\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-086",
+  "ok": true,
+  "path": [
+   "greet",
+   "refuse"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"osrel\", \"etc\": false, \"expect\": [], \"flags\": [\"isern_memory_restored\"], \"map\": \"old_observatory\", \"npc\": \"osrel\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-087",
+  "ok": true,
+  "path": [
+   "greet",
+   "yield"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"osrel\", \"etc\": false, \"expect\": [\"osrel_withdrew\"], \"flags\": [\"isern_memory_restored\"], \"map\": \"old_observatory\", \"npc\": \"osrel\", \"recruit\": [\"isern\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-088",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sayra_last\", \"etc\": false, \"expect\": [\"sayra_fought_last\"], \"flags\": [\"act3_claimed_seat\", \"sayra_took_oath\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [\"sayra\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-089",
+  "ok": true,
+  "path": [
+   "greet",
+   "lower"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sayra_last\", \"etc\": false, \"expect\": [\"sayra_lowered_bow\"], \"flags\": [\"act3_claimed_seat\", \"sayra_took_oath\"], \"map\": \"gnomon\", \"npc\": \"\", \"recruit\": [\"sayra\"], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-090",
+  "ok": true,
+  "path": [
+   "greet",
+   "dead",
+   "dead"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sw_captain\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"starwreck\", \"npc\": \"echo_0\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"dead\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-091",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sw_captain\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"starwreck\", \"npc\": \"echo_0\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-092",
+  "ok": true,
+  "path": [
+   "greet",
+   "watch",
+   "watch"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sw_captain\", \"etc\": false, \"expect\": [\"sw_aboard\"], \"flags\": [\"sw_order_known\"], \"map\": \"starwreck\", \"npc\": \"echo_0\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"watch\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-093",
+  "ok": true,
+  "path": [
+   "greet",
+   "orders",
+   "orders"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sw_captain\", \"etc\": false, \"expect\": [\"sw_aboard\"], \"flags\": [], \"map\": \"starwreck\", \"npc\": \"echo_0\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 20}, {\"i\": 0, \"node\": \"orders\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-094",
+  "ok": true,
+  "path": [
+   "greet",
+   "again",
+   "again"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sw_captain\", \"etc\": false, \"expect\": [\"sw_aboard\"], \"flags\": [], \"map\": \"starwreck\", \"npc\": \"echo_0\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 20}, {\"i\": 0, \"node\": \"again\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-095",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sw_warden\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"starwreck\", \"npc\": \"heart_warden\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-096",
+  "ok": true,
+  "path": [
+   "greet",
+   "stand",
+   "stand"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"sw_warden\", \"etc\": false, \"expect\": [\"sw_warden_stood\"], \"flags\": [\"sw_watchword\"], \"map\": \"starwreck\", \"npc\": \"heart_warden\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"stand\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-097",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-098",
+  "ok": true,
+  "path": [
+   "greet",
+   "leonic",
+   "leonic_defy"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_saved\", \"leonic_defied_father\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [\"leonic\"], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"leonic\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-099",
+  "ok": true,
+  "path": [
+   "greet",
+   "help",
+   "given"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_given\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 4, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"help\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-100",
+  "ok": true,
+  "path": [
+   "greet",
+   "want",
+   "decide",
+   "stand_down"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_refugees_saved\"], \"flags\": [], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"want\", \"roll\": 0}, {\"i\": 0, \"node\": \"decide\", \"roll\": 20}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-101",
+  "ok": true,
+  "path": [
+   "greet",
+   "want",
+   "decide",
+   "blackmail"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tithe_night\", \"etc\": false, \"expect\": [\"act1_odric_blackmailed\"], \"flags\": [\"tithe_ledger_found\"], \"map\": \"vartan_march\", \"npc\": \"odric\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"want\", \"roll\": 0}, {\"i\": 1, \"node\": \"decide\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-102",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tower_captain\", \"etc\": false, \"expect\": [], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"tower_captain\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 1}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-103",
+  "ok": true,
+  "path": [
+   "greet",
+   "song",
+   "stand_down"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tower_captain\", \"etc\": false, \"expect\": [\"tower_stood_down\"], \"flags\": [\"captain_was_guard\"], \"map\": \"ashbrook_vale\", \"npc\": \"tower_captain\", \"recruit\": [], \"steps\": [{\"i\": 1, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"song\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-104",
+  "ok": true,
+  "path": [
+   "greet",
+   "why",
+   "money",
+   "paid"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tower_captain\", \"etc\": false, \"expect\": [\"tower_paid_off\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"tower_captain\", \"recruit\": [], \"steps\": [{\"i\": 2, \"node\": \"greet\", \"roll\": 0}, {\"i\": 2, \"node\": \"why\", \"roll\": 0}, {\"i\": 0, \"node\": \"money\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-105",
+  "ok": true,
+  "path": [
+   "greet",
+   "leave_cold"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"tower_captain\", \"etc\": false, \"expect\": [\"tower_driven_off\"], \"flags\": [], \"map\": \"ashbrook_vale\", \"npc\": \"tower_captain\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 20}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-106",
+  "ok": true,
+  "path": [
+   "greet",
+   "fight"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"vesperon_last\", \"etc\": false, \"expect\": [\"vesperon_fight\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"vesperon\", \"recruit\": [], \"steps\": [{\"i\": 5, \"node\": \"greet\", \"roll\": 0}]}"
+ },
+ {
+  "fight": true,
+  "id": "HP-107",
+  "ok": true,
+  "path": [
+   "greet",
+   "talk",
+   "q1",
+   "q1_yes",
+   "q2",
+   "q2_no",
+   "q3",
+   "q3_no",
+   "weigh",
+   "shaken"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"vesperon_last\", \"etc\": false, \"expect\": [\"vesperon_fight\"], \"flags\": [\"vesperon_heard_out\", \"torvan_daughter_woken\", \"king_q1\"], \"map\": \"gnomon\", \"npc\": \"vesperon\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"talk\", \"roll\": 0}, {\"i\": 0, \"node\": \"q1\", \"roll\": 0}, {\"i\": 0, \"node\": \"q1_yes\", \"roll\": 0}, {\"i\": 7, \"node\": \"q2\", \"roll\": 1}, {\"i\": 0, \"node\": \"q2_no\", \"roll\": 0}, {\"i\": 5, \"node\": \"q3\", \"roll\": 1}, {\"i\": 0, \"node\": \"q3_no\", \"roll\": 0}, {\"i\": 1, \"node\": \"weigh\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-108",
+  "ok": true,
+  "path": [
+   "greet",
+   "talk",
+   "q1",
+   "q1_yes",
+   "q2",
+   "q2_yes",
+   "q3",
+   "q3_ash",
+   "weigh",
+   "yield"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"vesperon_last\", \"etc\": false, \"expect\": [\"act3_vesperon_yielded\"], \"flags\": [\"vesperon_heard_out\", \"torvan_daughter_woken\", \"lg_verdict\", \"lg_verdict_sealed\", \"mark_refused_1\", \"mark_refused_2\", \"mark_refused_3\", \"king_q1\", \"king_q2\"], \"map\": \"gnomon\", \"npc\": \"vesperon\", \"recruit\": [], \"steps\": [{\"i\": 0, \"node\": \"greet\", \"roll\": 0}, {\"i\": 0, \"node\": \"talk\", \"roll\": 0}, {\"i\": 0, \"node\": \"q1\", \"roll\": 0}, {\"i\": 0, \"node\": \"q1_yes\", \"roll\": 0}, {\"i\": 0, \"node\": \"q2\", \"roll\": 0}, {\"i\": 0, \"node\": \"q2_yes\", \"roll\": 0}, {\"i\": 0, \"node\": \"q3\", \"roll\": 0}, {\"i\": 0, \"node\": \"q3_ash\", \"roll\": 0}, {\"i\": 0, \"node\": \"weigh\", \"roll\": 0}]}"
+ },
+ {
+  "fight": false,
+  "id": "HP-109",
+  "ok": true,
+  "path": [
+   "greet",
+   "sided"
+  ],
+  "why": "",
+  "key": "{\"dialogue\": \"vesperon_last\", \"etc\": false, \"expect\": [\"act3_sided_with_vesperon\"], \"flags\": [], \"map\": \"gnomon\", \"npc\": \"vesperon\", \"recruit\": [], \"steps\": [{\"i\": 3, \"node\": \"greet\", \"roll\": 0}]}"
+ }
+]

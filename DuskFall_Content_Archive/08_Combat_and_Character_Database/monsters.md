@@ -1,0 +1,1973 @@
+# 몬스터와 적
+
+122종. 배치 수는 엔진이 지은 맵 기준이다. 수치는 보통 난이도 값이고, 난이도가 적 HP와 명중을 바꾼다([규칙과 성장](systems.md)).
+
+| 몬스터 | 레벨 | 분류 | HP | AC | 배치 | 상태 |
+|---|---|---|---|---|---|---|
+| [원장 하룬 벨](#abbot_harun) | 6 | miniboss | 62 | 15 | 1 | 구현 완료 |
+| [성룡 흑룡](#adult_black_dragon) | 12 | boss | 195 | 19 | 0 | 사용되지 않음 |
+| [성룡 청룡](#adult_blue_dragon) | 12 | boss | 212 | 19 | 0 | 사용되지 않음 |
+| [성룡 녹룡](#adult_green_dragon) | 12 | boss | 207 | 19 | 0 | 사용되지 않음 |
+| [성룡 적룡](#adult_red_dragon) | 12 | boss | 256 | 19 | 0 | 사용되지 않음 |
+| [성룡 백룡](#adult_white_dragon) | 12 | boss | 200 | 18 | 0 | 사용되지 않음 |
+| [호박 망령](#amber_wraith) | 4 | elite | 45 | 12 | 68 | 구현 완료 |
+| [재가 된 순례자](#ash_pilgrim) | 3 | combatant | 26 | 11 | 7 | 구현 완료 |
+| [재망토 기사](#ashcloak_knight) | 2 | combatant | 18 | 13 | 5 | 구현 완료 |
+| [재망토 고참 기사](#ashcloak_veteran) | 4 | combatant | 45 | 16 | 38 | 구현 완료 |
+| [발로르](#balor) | 12 | boss | 287 | 19 | 0 | 사용되지 않음 |
+| [산적](#bandit) | 1 | combatant | 11 | 12 | 9 | 구현 완료 |
+| [산적 두목](#bandit_captain) | 4 | elite | 52 | 15 | 4 | 구현 완료 |
+| [종 울리는 망자](#bell_crier) | 3 | elite | 27 | 12 | 6 | 구현 완료 |
+| [종 지기](#bell_keeper) | 8 | miniboss | 112 | 15 | 1 | 구현 완료 |
+| [거간꾼 트릭](#broker_trick) | 5 | elite | 78 | 16 | 1 | 구현 완료 |
+| [갈색 곰](#brown_bear) | 3 | combatant | 22 | 11 | 0 | 구현 완료 |
+| [버그베어 전사](#bugbear_warrior) | 3 | combatant | 33 | 14 | 0 | 사용되지 않음 |
+| [버섯 걸음이](#cap_walker) | 5 | combatant | 62 | 13 | 9 | 구현 완료 |
+| [고양이](#cat) | 1 | zero | 2 | 12 | 0 | 구현 완료 |
+| [동굴 들소](#cave_aurochs) | 3 | zero | 23 | 11 | 0 | 구현 완료 |
+| [키메라](#chimera) | 8 | combatant | 114 | 14 | 0 | 사용되지 않음 |
+| [평민](#commoner) | 1 | civilian | 4 | 10 | 128 | 구현 완료 |
+| [곰 동료](#companion_bear) | 2 | zero | 19 | 11 | 0 | 구현 완료 |
+| [멧돼지 동료](#companion_boar) | 2 | zero | 11 | 11 | 0 | 구현 완료 |
+| [큰까마귀 동료](#companion_dire_raven) | 2 | zero | 13 | 16 | 0 | 구현 완료 |
+| [늑대 동료](#companion_wolf) | 2 | zero | 11 | 13 | 0 | 구현 완료 |
+| [늑대거미 동료](#companion_wolf_spider) | 2 | zero | 10 | 14 | 0 | 구현 완료 |
+| [궁정 마법사](#court_mage) | 9 | combatant | 78 | 14 | 4 | 구현 완료 |
+| [볏 도마뱀](#crested_saurian) | 4 | zero | 74 | 13 | 0 | 구현 완료 |
+| [광신도](#cultist) | 1 | combatant | 9 | 12 | 0 | 사용되지 않음 |
+| [광신도 지도자](#cultist_fanatic) | 4 | combatant | 44 | 13 | 1 | 구현 완료 |
+| [다리야](#dariya_blade) | 7 | elite | 78 | 16 | 2 | 구현 완료 |
+| [일어선 빚꾼](#debtor_blade) | 3 | combatant | 32 | 13 | 5 | 구현 완료 |
+| [깊은 그림자](#deep_shadow) | 6 | combatant | 60 | 14 | 18 | 구현 완료 |
+| [다이어 울프](#dire_wolf) | 3 | zero | 18 | 14 | 2 | 구현 완료 |
+| [물에 묻힌 사람](#drowned_villager) | 2 | combatant | 19 | 10 | 13 | 구현 완료 |
+| [황혼 사냥개](#dusk_hound) | 5 | combatant | 58 | 15 | 10 | 구현 완료 |
+| [황혼 물든 마법사](#dusk_mage) | 5 | combatant | 55 | 13 | 27 | 구현 완료 |
+| [흙 정령](#earth_elemental) | 7 | combatant | 147 | 17 | 0 | 구현 완료 |
+| [선장 오르마](#echo_captain) | 7 | combatant | 88 | 16 | 1 | 구현 완료 |
+| [되풀이하는 포수](#echo_gunner) | 5 | combatant | 44 | 14 | 3 | 구현 완료 |
+| [되풀이하는 선원](#echo_sailor) | 5 | combatant | 52 | 15 | 3 | 구현 완료 |
+| [불 정령](#fire_elemental) | 7 | combatant | 93 | 13 | 0 | 구현 완료 |
+| [불의 거인](#fire_giant) | 10 | combatant | 162 | 18 | 0 | 사용되지 않음 |
+| [서리 거인](#frost_giant) | 9 | combatant | 149 | 15 | 0 | 사용되지 않음 |
+| [정원 수호자](#garden_keeper) | 8 | combatant | 50 | 14 | 6 | 구현 완료 |
+| [구울](#ghoul) | 3 | combatant | 22 | 12 | 2 | 구현 완료 |
+| [거대 오소리](#giant_badger) | 1 | zero | 13 | 13 | 0 | 구현 완료 |
+| [거대 거미](#giant_spider) | 3 | combatant | 26 | 14 | 9 | 구현 완료 |
+| [유리 사냥개](#glass_hound) | 3 | combatant | 22 | 13 | 10 | 구현 완료 |
+| [놀 전사](#gnoll_warrior) | 2 | combatant | 27 | 15 | 0 | 사용되지 않음 |
+| [고블린 두목](#goblin_boss) | 3 | elite | 21 | 17 | 4 | 구현 완료 |
+| [고블린 졸개](#goblin_minion) | 1 | pack | 7 | 12 | 6 | 구현 완료 |
+| [고블린 전사](#goblin_warrior) | 1 | combatant | 10 | 15 | 18 | 구현 완료 |
+| [느린 칼 하단](#hadan_slowblade) | 7 | miniboss | 120 | 17 | 1 | 구현 완료 |
+| [물에 묻힌 종장이 하겐](#hagen_rote) | 5 | miniboss | 58 | 14 | 1 | 구현 완료 |
+| [별심장 파수](#heart_warden) | 10 | miniboss | 190 | 17 | 1 | 구현 완료 |
+| [저녁의 대사제 브루나](#high_priest_bruna) | 12 | boss | 120 | 17 | 1 | 구현 완료 |
+| [홉고블린 전사](#hobgoblin_warrior) | 2 | combatant | 11 | 18 | 0 | 사용되지 않음 |
+| [뿔 악마](#horned_devil) | 11 | combatant | 199 | 18 | 0 | 사용되지 않음 |
+| [불길한 징조의 사냥개](#hound_of_ill_omen) | 3 | zero | 22 | 14 | 0 | 구현 완료 |
+| [모래시계 조합 경비](#hourglass_guard) | 3 | combatant | 30 | 15 | 18 | 구현 완료 |
+| [얼음 악마](#ice_devil) | 12 | combatant | 228 | 18 | 0 | 사용되지 않음 |
+| [이렌 콜](#iren_foe) | 11 | boss | 120 | 18 | 1 | 구현 완료 |
+| [강철 골렘](#iron_golem) | 12 | combatant | 252 | 20 | 0 | 사용되지 않음 |
+| [왕의 시종 골렘](#king_golem) | 10 | combatant | 130 | 17 | 1 | 구현 완료 |
+| [코볼트 전사](#kobold_warrior) | 1 | combatant | 7 | 14 | 0 | 사용되지 않음 |
+| [점등인 카일렌 모르](#lamplighter) | 12 | boss | 138 | 16 | 1 | 구현 완료 |
+| [인양꾼 라스코 둔](#lasko_dunn) | 4 | elite | 42 | 14 | 1 | 구현 완료 |
+| [간수장 바스크](#lg_bask) | 10 | boss | 128 | 17 | 2 | 구현 완료 |
+| [사슬잡이 간수](#lg_chainman) | 7 | elite | 90 | 15 | 4 | 구현 완료 |
+| [물 밑의 죄수](#lg_drowned_convict) | 6 | combatant | 58 | 14 | 5 | 구현 완료 |
+| [형리 타울](#lg_taul) | 8 | miniboss | 112 | 14 | 3 | 구현 완료 |
+| [등불 간수](#lg_turnkey) | 6 | combatant | 76 | 15 | 19 | 구현 완료 |
+| [늘어진 그림자](#long_shadow) | 2 | combatant | 16 | 12 | 26 | 구현 완료 |
+| [마로크 엘스](#marok_els) | 9 | miniboss | 98 | 18 | 2 | 구현 완료 |
+| [어미버섯](#mother_cap) | 9 | miniboss | 150 | 14 | 1 | 구현 완료 |
+| [한낮의 수사](#noon_acolyte) | 2 | combatant | 17 | 12 | 4 | 구현 완료 |
+| [한낮의 파수 수사](#noon_warden) | 3 | combatant | 24 | 14 | 7 | 구현 완료 |
+| [벼랑의 푸른 어미](#noonhold_wyvern) | 6 | miniboss | 126 | 14 | 2 | 구현 완료 |
+| [오드릭 바르탄](#odric_vartan) | 4 | elite | 58 | 16 | 2 | 구현 완료 |
+| [오우거](#ogre) | 4 | combatant | 68 | 11 | 2 | 구현 완료 |
+| [부원장 오스렐](#osrel) | 8 | miniboss | 72 | 15 | 2 | 구현 완료 |
+| [이계의 탈것](#otherworldly_steed) | 1 | zero | 25 | 12 | 0 | 구현 완료 |
+| [올빼미](#owl) | 1 | pack | 1 | 11 | 0 | 구현 완료 |
+| [아울베어](#owlbear) | 5 | combatant | 59 | 13 | 0 | 구현 완료 |
+| [표범](#panther) | 1 | zero | 45 | 13 | 0 | 구현 완료 |
+| [구덩이 악마](#pit_fiend) | 12 | boss | 337 | 21 | 0 | 사용되지 않음 |
+| [개 부리는 이 오슬로](#pit_houndmaster) | 4 | elite | 70 | 15 | 1 | 구현 완료 |
+| [사제](#priest) | 4 | combatant | 38 | 13 | 20 | 구현 완료 |
+| [사제 시종](#priest_acolyte) | 1 | combatant | 11 | 13 | 27 | 구현 완료 |
+| [레모라즈](#remorhaz) | 11 | combatant | 195 | 17 | 0 | 사용되지 않음 |
+| [검치호랑이](#saber_toothed_tiger) | 4 | combatant | 52 | 13 | 0 | 구현 완료 |
+| [조합장 살로메 바인](#salome_vayne) | 7 | miniboss | 76 | 15 | 2 | 구현 완료 |
+| [인양꾼 잠수꾼](#salvage_diver) | 2 | combatant | 18 | 13 | 4 | 구현 완료 |
+| [저울 골렘](#sand_golem) | 6 | elite | 130 | 16 | 2 | 구현 완료 |
+| [모래 재는 이](#sand_weigher) | 4 | elite | 36 | 13 | 5 | 구현 완료 |
+| [재망토 부관 사이라](#sayra_bell) | 4 | elite | 45 | 15 | 1 | 구현 완료 |
+| [사이라 벨](#sayra_foe) | 11 | boss | 95 | 17 | 1 | 구현 완료 |
+| [원장 세레이 담](#serei_dahm) | 7 | miniboss | 82 | 15 | 5 | 구현 완료 |
+| [해골](#skeleton) | 1 | combatant | 13 | 14 | 0 | 구현 완료 |
+| [홀씨 피리꾼](#spore_piper) | 5 | combatant | 48 | 13 | 2 | 구현 완료 |
+| [별벌레](#star_mite) | 3 | combatant | 22 | 14 | 7 | 구현 완료 |
+| [별쇠 파수병](#star_sentry) | 6 | combatant | 70 | 17 | 2 | 구현 완료 |
+| [바위 거인](#stone_giant) | 9 | combatant | 126 | 17 | 0 | 사용되지 않음 |
+| [돌 골렘](#stone_golem) | 10 | combatant | 220 | 18 | 0 | 사용되지 않음 |
+| [폭풍 거인](#storm_giant) | 12 | combatant | 230 | 16 | 0 | 사용되지 않음 |
+| [허수아비](#training_dummy) | 1 | zero | 999 | 10 | 0 | 사용되지 않음 |
+| [트롤](#troll) | 7 | combatant | 94 | 15 | 0 | 사용되지 않음 |
+| [영지 경비](#vartan_guard) | 1 | combatant | 16 | 14 | 19 | 구현 완료 |
+| [베스페론](#vesperon) | 12 | boss | 210 | 17 | 1 | 구현 완료 |
+| [굴에 돌아온 망령](#warren_shade) | 4 | elite | 45 | 12 | 4 | 구현 완료 |
+| [물 정령](#water_elemental) | 7 | combatant | 114 | 14 | 0 | 구현 완료 |
+| [와이트](#wight) | 5 | combatant | 82 | 14 | 1 | 구현 완료 |
+| [늑대](#wolf) | 1 | pack | 11 | 12 | 9 | 구현 완료 |
+| [워그](#worg) | 2 | combatant | 26 | 13 | 0 | 사용되지 않음 |
+| [와이번](#wyvern) | 8 | combatant | 127 | 14 | 1 | 구현 완료 |
+| [젊은 녹룡](#young_green_dragon) | 9 | miniboss | 136 | 18 | 0 | 사용되지 않음 |
+| [젊은 적룡](#young_red_dragon) | 10 | miniboss | 178 | 18 | 0 | 사용되지 않음 |
+| [젊은 백룡](#young_white_dragon) | 8 | miniboss | 123 | 17 | 0 | 사용되지 않음 |
+| [좀비](#zombie) | 1 | combatant | 15 | 8 | 0 | 구현 완료 |
+
+## abbot_harun
+
+**원장 하룬 벨** (Harun Vell, the Abbot) · 보통 인간형 · 레벨 6 · 도전 지수 4 · 경험치 분류 miniboss · `data/monsters/abbot_harun.json:1` · 구현 완료
+
+- HP 62 · AC 15 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 15}
+- 능력치 근력 16 민첩 11 건강 15 지능 13 지혜 17 매력 16 · 내성 근력 +3 민첩 +0 건강 +4 지능 +1 지혜 +5 매력 +5
+- 기술: 의학 +7, 감지 +5, 종교 +5
+- 행동: **정오의 철퇴** — 근접 공격 명중 +6, 사거리 1칸, 1d6+3 타격 + 2d6 광휘
+- 행동: **달군 빛** — 원거리 공격 명중 +6, 사거리 12칸, 1d6 화염 + 2d6 광휘
+- 행동: **정오의 빛줄기** — `{"type": "save", "ability": "dex", "dc": 13, "range_tiles": 10, "area": {"shape": "line", "length_tiles": 10, "width_tiles": 1}, "fail": [{"type": "damage", "dice": "4d6", "damage_type": "radiant"}, {"type": "apply_condition", "id": "blinded", "turns": 1}], "success": [{"type": "damage", "dice": "4d6", "damage_type": "radiant", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["noon_mace", "noon_brand"]}`
+- 전설 행동: `{"count": 1, "actions": ["noon_mace", "noon_brand"]}`
+- **단계 「하룬 — 그림자를 거둔다」**: HP 50% — 「정오에는 그림자가 없다. 너희 것도 내놔라.」 `{"cleanse": true}`
+- **예고 공격 「정오의 표식」**: 해가 네 머리 위에 섰다. — 민첩 DC 12, [{"dice": "1d8", "damage_type": "radiant"}], 반경 1, 4라운드마다
+- **예고 공격 「흰 시간」**: 내 곁에 서라. 아니면 타라. — 건강 DC 12, [{"dice": "2d6", "damage_type": "radiant"}], 반경 4, 4라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 보스(한낮 수도원, 4레벨 넷). 정오의 빛줄기는 직선 민첩 내성에 실명. 벽의 거울을 하나 돌릴 때마다 철퇴와 달군 빛의 광휘 주사위가 하나씩 준다. 전설적 행동 1.
+- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×1(중립)
+
+## adult_black_dragon
+
+**성룡 흑룡** (Adult Black Dragon) · 거대 용 · 레벨 12 · 도전 지수 14 · 경험치 분류 boss · `data/monsters/adult_black_dragon.json:1` · 사용되지 않음
+
+- HP 195 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 23 민첩 14 건강 21 지능 14 지혜 13 매력 19 · 내성 근력 +6 민첩 +7 건강 +5 지능 +2 지혜 +6 매력 +4
+- 기술: 감지 +11, 은신 +7
+- 면역: 산성
+- 행동: **할퀴기** — 근접 공격 명중 +11, 사거리 2칸, 2d6+6 참격 + 1d8 산성
+- 행동: **산성 숨결** — `{"type": "save", "ability": "dex", "dc": 18, "range_tiles": 12, "recharge": "5-6", "area": {"shape": "line", "length_tiles": 12}, "fail": [{"type": "damage", "dice": "12d8", "damage_type": "acid"}], "success": [{"type": "damage", "dice": "12d8", "damage_type": "acid", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 3}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 전설적 저항 3회. 주문 시전·전설적 행동·비행·수영은 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## adult_blue_dragon
+
+**성룡 청룡** (Adult Blue Dragon) · 거대 용 · 레벨 12 · 도전 지수 16 · 경험치 분류 boss · `data/monsters/adult_blue_dragon.json:1` · 사용되지 않음
+
+- HP 212 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 25 민첩 10 건강 23 지능 16 지혜 15 매력 20 · 내성 근력 +7 민첩 +5 건강 +6 지능 +3 지혜 +7 매력 +5
+- 기술: 감지 +12, 은신 +5
+- 면역: 번개
+- 행동: **할퀴기** — 근접 공격 명중 +12, 사거리 2칸, 2d8+7 참격 + 1d10 번개
+- 행동: **번개 숨결** — `{"type": "save", "ability": "dex", "dc": 19, "range_tiles": 12, "recharge": "5-6", "area": {"shape": "line", "length_tiles": 18}, "fail": [{"type": "damage", "dice": "11d10", "damage_type": "lightning"}], "success": [{"type": "damage", "dice": "11d10", "damage_type": "lightning", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 3}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 전설적 저항 3회. 주문 시전·전설적 행동·비행·굴착은 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## adult_green_dragon
+
+**성룡 녹룡** (Adult Green Dragon) · 거대 용 · 레벨 12 · 도전 지수 15 · 경험치 분류 boss · `data/monsters/adult_green_dragon.json:1` · 사용되지 않음
+
+- HP 207 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 23 민첩 12 건강 21 지능 18 지혜 15 매력 18 · 내성 근력 +6 민첩 +6 건강 +5 지능 +4 지혜 +7 매력 +4
+- 기술: 감지 +12, 은신 +6
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **할퀴기** — 근접 공격 명중 +11, 사거리 2칸, 2d8+6 참격 + 2d6 독
+- 행동: **독 숨결** — `{"type": "save", "ability": "con", "dc": 18, "range_tiles": 12, "recharge": "5-6", "area": {"shape": "cone", "length_tiles": 12}, "fail": [{"type": "damage", "dice": "16d6", "damage_type": "poison"}], "success": [{"type": "damage", "dice": "16d6", "damage_type": "poison", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 3}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 전설적 저항 3회. 주문 시전·전설적 행동·비행·수영은 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## adult_red_dragon
+
+**성룡 적룡** (Adult Red Dragon) · 거대 용 · 레벨 12 · 도전 지수 17 · 경험치 분류 boss · `data/monsters/adult_red_dragon.json:1` · 사용되지 않음
+
+- HP 256 · AC 19 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 27 민첩 10 건강 25 지능 16 지혜 13 매력 23 · 내성 근력 +8 민첩 +6 건강 +7 지능 +3 지혜 +7 매력 +6
+- 기술: 감지 +13, 은신 +6
+- 면역: 화염
+- 행동: **할퀴기** — 근접 공격 명중 +14, 사거리 2칸, 1d10+8 참격 + 2d4 화염
+- 행동: **화염 숨결** — `{"type": "save", "ability": "dex", "dc": 21, "range_tiles": 12, "recharge": "5-6", "area": {"shape": "cone", "length_tiles": 12}, "fail": [{"type": "damage", "dice": "17d6", "damage_type": "fire"}], "success": [{"type": "damage", "dice": "17d6", "damage_type": "fire", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 3}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 전설적 저항 3회. 주문 시전·전설적 행동·비행·등반은 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## adult_white_dragon
+
+**성룡 백룡** (Adult White Dragon) · 거대 용 · 레벨 12 · 도전 지수 13 · 경험치 분류 boss · `data/monsters/adult_white_dragon.json:1` · 사용되지 않음
+
+- HP 200 · AC 18 · 이동 8칸 · 무게 4000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 22 민첩 10 건강 22 지능 8 지혜 12 매력 12 · 내성 근력 +6 민첩 +5 건강 +6 지능 -1 지혜 +6 매력 +1
+- 기술: 감지 +11, 은신 +5
+- 면역: 냉기
+- 행동: **할퀴기** — 근접 공격 명중 +11, 사거리 2칸, 2d6+6 참격 + 1d8 냉기
+- 행동: **냉기 숨결** — `{"type": "save", "ability": "con", "dc": 19, "range_tiles": 12, "recharge": "5-6", "area": {"shape": "cone", "length_tiles": 12}, "fail": [{"type": "damage", "dice": "12d8", "damage_type": "cold"}], "success": [{"type": "damage", "dice": "12d8", "damage_type": "cold", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 3}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 전설적 저항 3회. 전설적 행동·비행·굴착·수영·얼음 걷기는 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## amber_wraith
+
+**호박 망령** (Amber Wraith) · 보통 언데드 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/amber_wraith.json:1` · 구현 완료
+
+- HP 45 · AC 12 · 이동 6칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 15 민첩 14 건강 16 지능 6 지혜 10 매력 8 · 내성 근력 +2 민첩 +2 건강 +5 지능 -2 지혜 +2 매력 -1
+- 저항: 냉기, 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **호박 손길** — 근접 공격 명중 +4, 사거리 1칸, 2d6+2 사령
+- 연속 공격 `{"count": 2, "actions": ["amber_touch", "amber_touch"]}`
+- 특성: 빛에 묶임 — `{}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 자체 몬스터(황혼낙하 — 경계의 호박빛에 갇힌 망령). 바탕 SRD 좀비, CR 2(SRD 구울·그림자 사이). 빛에 묶임: 밝은 칸에서 턴을 시작하면 굳는다 — 등잔을 켜 잡는다.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×16, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×10, [해시계탑](../02_World_and_Maps/gnomon.md) ×8, [올루네 사원](../02_World_and_Maps/olune_sanctum.md) ×16, [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×8, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×5, [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×5 · 보스 단계가 부름: `bell_keeper`
+
+## ash_pilgrim
+
+**재가 된 순례자** (Ash Pilgrim) · 보통 언데드 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/ash_pilgrim.json:1` · 구현 완료
+
+- HP 26 · AC 11 · 이동 5칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 13 민첩 6 건강 16 지능 3 지혜 6 매력 5 · 내성 근력 +1 민첩 -2 건강 +3 지능 -4 지혜 +0 매력 -3
+- 취약: 광휘
+- 면역: 화염, 독
+- 상태 면역: 중독
+- 행동: **불씨 움켜쥠** — 근접 공격 명중 +4, 사거리 1칸, 1d8+2 타격 + 1d4 화염
+- 행동: **재 토하기** — `{"type": "save", "ability": "con", "dc": 12, "range_tiles": 2, "area": {"shape": "cone", "length_tiles": 2}, "fail": [{"type": "damage", "dice": "2d4", "damage_type": "fire"}, {"type": "apply_condition", "id": "blinded", "turns": 1}], "success": [{"type": "damage", "dice": "2d4", "damage_type": "fire", "scale": 0.5}], "recharge": "6"}`
+- 특성: 빛 민감 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(한낮 수도원). 바탕 SRD 좀비 — CR 1. 손이 하나 없다. 화염 면역, 광휘 취약, 빛 속에서는 불리하다(빛 민감 — 거울로 빛을 들이면 약해진다).
+- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×7
+
+## ashcloak_knight
+
+**재망토 기사** (Ashcloak Knight) · 보통 인간형 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/ashcloak_knight.json:1` · 구현 완료
+
+- HP 18 · AC 13 · 이동 6칸 · 무게 75kg · 시야 8칸
+- 능력치 근력 13 민첩 14 건강 12 지능 10 지혜 11 매력 10 · 내성 근력 +1 민첩 +2 건강 +1 지능 +0 지혜 +0 매력 +0
+- 기술: 감지 +2, 운동 +3
+- 행동: **장검** — 근접 공격 명중 +3, 사거리 1칸, 1d8+1 참격
+- 행동: **장궁** — 원거리 공격 명중 +4, 사거리 12칸, 1d8+1 관통
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 몬스터(황혼낙하 1막판). 바탕 SRD 산적(Bandit) + 활 — CR 1/2(SRD 홉고블린·오크 수준: HP 18·AC 13·+4). 2막판(CR 3~5)은 따로. 높은 곳에서 활, 붙으면 장검. 1막 매복 밸런스(2026-12-18 시뮬): CR 1 넷이면 승률 70%·14라운드라 낮춤.
+- 나오는 곳: [언덕길](../02_World_and_Maps/ember_road.md) ×5 · 보스 단계가 부름: `marok_els`
+
+## ashcloak_veteran
+
+**재망토 고참 기사** (Ashcloak Veteran) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/ashcloak_veteran.json:1` · 구현 완료
+
+- HP 45 · AC 16 · 이동 6칸 · 무게 75kg · 시야 8칸
+- 능력치 근력 16 민첩 13 건강 14 지능 10 지혜 11 매력 10 · 내성 근력 +3 민첩 +1 건강 +2 지능 +0 지혜 +0 매력 +0
+- 기술: 운동 +5, 감지 +2
+- 행동: **대검** — 근접 공격 명중 +5, 사거리 1칸, 2d6+2 참격
+- 행동: **장궁** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통 + 1d6 화염
+- 연속 공격 `{"count": 2, "actions": ["greatsword", "longbow"]}`
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 몬스터(황혼낙하 2막 재망토 기사). 바탕 SRD 노련한 전사(Warrior Veteran) — 장궁 화살에 재(화염 1d6). 시뮬(2026-12-18)로 CR 3(HP 65·AC 17) → CR 2(HP 45·AC 16·대검 2d6+2): 다섯이 6레벨 파티를 58%로 이겨서. 1막판 ashcloak_knight의 2막판.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×14(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×9, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×7(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×7, [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×1(중립)
+
+## balor
+
+**발로르** (Balor) · 거대 악마 · 레벨 12 · 도전 지수 19 · 경험치 분류 boss · `data/monsters/balor.json:1` · 사용되지 않음
+
+- HP 287 · AC 19 · 이동 8칸 · 무게 8000kg · 시야 8칸
+- 능력치 근력 26 민첩 15 건강 22 지능 20 지혜 16 매력 22 · 내성 근력 +8 민첩 +2 건강 +12 지능 +5 지혜 +9 매력 +6
+- 기술: 감지 +9
+- 저항: 냉기, 번개
+- 면역: 화염, 독
+- 상태 면역: 매혹, 공포, 중독
+- 행동: **불꽃 채찍** — 근접 공격 명중 +14, 사거리 6칸, 3d6+8 역장 + 5d6 화염 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "huge"}]}`
+- 행동: **번개 칼날** — 근접 공격 명중 +14, 사거리 2칸, 3d8+8 역장 + 4d10 번개 `{"on_hit": [{"type": "apply_condition", "id": "reactionless", "turns": 1}]}`
+- 연속 공격 `{"count": 2, "actions": ["flame_whip", "lightning_blade"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 3}`
+- 특성: 마법 저항 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 불꽃 채찍: 넘어뜨림(끌어오기 생략), 번개 칼날: 다음 발로르 턴까지 반응 불가. 죽음의 폭발·불꽃 오라·순간 이동·비행은 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## bandit
+
+**산적** (Bandit) · 보통 인간형 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/bandit.json:1` · 구현 완료
+
+- HP 11 · AC 12 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 11 민첩 12 건강 12 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
+- 행동: **시미터** — 근접 공격 명중 +3, 사거리 1칸, 1d6+1 참격
+- 행동: **경쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통
+- 행동 방식: `{"style": "skirmisher"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×7, [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×1(중립)
+
+## bandit_captain
+
+**산적 두목** (Bandit Captain) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/bandit_captain.json:1` · 구현 완료
+
+- HP 52 · AC 15 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **시미터** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 참격
+- 행동: **경쇠뇌** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
+- 연속 공격 `{"count": 2, "actions": ["scimitar", "light_crossbow"]}`
+- 행동 방식: `{"style": "skirmisher"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1, [캠프](../02_World_and_Maps/camp.md) ×1(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×2(중립)
+
+## bell_crier
+
+**종 울리는 망자** (The Knell-Ringer) · 보통 언데드 · 레벨 3 · 도전 지수 1 · 경험치 분류 elite · `data/monsters/bell_crier.json:1` · 구현 완료
+
+- HP 27 · AC 12 · 이동 6칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 15 민첩 14 건강 16 지능 6 지혜 10 매력 8 · 내성 근력 +2 민첩 +2 건강 +5 지능 -2 지혜 +2 매력 -1
+- 저항: 냉기
+- 취약: 번개
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **손종 내리치기** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 타격
+- 행동: **조종** — 원거리 공격 명중 +4, 사거리 9칸, 1d8+2 천둥
+- 행동: **멎지 않는 울림** — `{"type": "save", "ability": "wis", "dc": 12, "range_tiles": 9, "area": {"shape": "sphere", "radius_tiles": 2}, "fail": [{"type": "damage", "dice": "1d8", "damage_type": "thunder"}, {"type": "apply_condition", "id": "frightened", "turns": 1}], "success": [{"type": "damage", "dice": "1d8", "damage_type": "thunder", "scale": 0.5}], "recharge": "5-6"}`
+- 행동 방식: `{"style": "skirmisher", "role": "caster"}`
+- 원본 메모: 자체(종골). 바탕 호박 망령 — CR 1로 낮춤. 울음은 범위 내성(지혜 12 — 겁먹음). 뒤에서 울려 앞줄을 묶는다.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×2, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1, [종골](../02_World_and_Maps/drowned_bells.md) ×3
+
+## bell_keeper
+
+**종 지기** (Bell Keeper) · 보통 언데드 · 레벨 8 · 도전 지수 5 · 경험치 분류 miniboss · `data/monsters/bell_keeper.json:1` · 구현 완료
+
+- HP 112 · AC 15 · 이동 6칸 · 무게 95kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 18 민첩 14 건강 17 지능 10 지혜 13 매력 15 · 내성 근력 +4 민첩 +2 건강 +6 지능 +0 지혜 +4 매력 +2
+- 기술: 감지 +4
+- 저항: 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **종추 휘두르기** — 근접 공격 명중 +7, 사거리 1칸, 2d8+4 타격 + 1d8 사령
+- 행동: **생명 흡수** — `{"type": "save", "ability": "con", "dc": 14, "range_tiles": 1, "targets": 1, "fail": [{"type": "damage", "dice": "2d8+4", "damage_type": "necrotic", "reduce_hp_max": true}], "replaces_attack": true}`
+- 행동: **기울어진 종소리** — `{"type": "save", "ability": "con", "dc": 14, "range_tiles": 3, "recharge": "5-6", "area": {"shape": "sphere", "radius_tiles": 3}, "fail": [{"type": "damage", "dice": "6d8", "damage_type": "thunder"}], "success": [{"type": "damage", "dice": "6d8", "damage_type": "thunder", "scale": 0.5}]}`
+- 연속 공격 `{"count": 2, "actions": ["clapper_swing", "life_drain"]}`
+- 특성: 햇빛 민감 — `{}`
+- **단계 「종 지기 — 죽은 이들을 부르는 종」**: HP 50% — 「일곱 번 울리면 다 일어난다. 이게 여섯 번째야.」 `{"minions": [{"monster": "amber_wraith", "count": 1}], "ward": true}`
+- **예고 공격 「큰 종 흔들기」**: 종이 뒤로 한껏 젖혀집니다 — 근력 DC 14, [{"dice": "4d8", "damage_type": "thunder"}], 반경 2, 3라운드마다
+- **예고 공격 「일곱 번째 종소리」**: 일곱 번째다. — 건강 DC 14, [{"dice": "6d8", "damage_type": "thunder"}], 반경 4, 3라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 몬스터(황혼낙하 — 올루네 사원 종탑). 종 일곱 가운데 하나를 쳐서 깨운 존재. 바탕 SRD 와이트(CR 3)를 힘 18·HP 112로 키우고 종추(큰망치)와 재충전 종소리(천둥 6d8)를 더함 — 7~8레벨 4인 선택 전투용(사용자 확인 2026-12-24). 햇빛 민감은 와이트 그대로.
+- 나오는 곳: [올루네 사원](../02_World_and_Maps/olune_sanctum.md) ×1
+
+## broker_trick
+
+**거간꾼 트릭** (Trick the Broker) · 보통 인간형 · 레벨 5 · 도전 지수 3 · 경험치 분류 elite · `data/monsters/broker_trick.json:1` · 구현 완료
+
+- HP 78 · AC 16 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **빠른 칼** — 근접 공격 명중 +6, 사거리 1칸, 1d6+4 관통
+- 행동: **던지는 칼** — 원거리 공격 명중 +6, 사거리 6칸, 1d4+4 관통
+- 연속 공격 `{"count": 3, "actions": ["quick_knife", "thrown_knife"]}`
+- **단계 「트릭 — 연막」**: HP 60% — 「흥정은 끝났고, 난 저쪽이야!」 `{"cover": {"id": "fog", "radius": 2, "turns": 3}, "blink": "far", "conditions": [{"id": "invisible", "turns": 1}], "cleanse": true}`
+- **예고 공격 「불량품 던지기」**: 이건 공짜야. 받아! — 민첩 DC 13, [{"dice": "3d6", "damage_type": "fire"}], 반경 1, 3라운드마다
+- **예고 공격 「재고 정리」**: 남은 거 다 가져가! — 민첩 DC 13, [{"dice": "3d6", "damage_type": "acid"}], 반경 1, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체(하루장터). CR 3 — 단검 셋. 반지를 두고 다툴 때만 싸운다.
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×1(중립)
+
+## brown_bear
+
+**갈색 곰** (Brown Bear) · 큼 짐승 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/brown_bear.json:1` · 구현 완료
+
+- HP 22 · AC 11 · 이동 8칸 · 무게 350kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 17 민첩 12 건강 15 지능 2 지혜 13 매력 7 · 내성 근력 +3 민첩 +1 건강 +2 지능 -4 지혜 +1 매력 -2
+- 기술: 감지 +3
+- 행동: **물기** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 관통
+- 행동: **할퀴기** — 근접 공격 명중 +5, 사거리 1칸, 1d4+3 참격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "large"}]}`
+- 연속 공격 `{"count": 2, "actions": ["bite", "claw"]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 등반 속도 30피트는 등반 칸 규칙(climber)이 아니라 생략. 달 회합 야생 형상 형태.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## bugbear_warrior
+
+**버그베어 전사** (Bugbear Warrior) · 보통 요정 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/bugbear_warrior.json:1` · 사용되지 않음
+
+- HP 33 · AC 14 · 이동 6칸 · 무게 120kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 15 민첩 14 건강 13 지능 8 지혜 11 매력 9 · 내성 근력 +2 민첩 +2 건강 +1 지능 -1 지혜 +0 매력 -1
+- 기술: 은신 +4, 생존 +2
+- 행동: **움켜쥐기** — 근접 공격 명중 +4, 사거리 2칸, 2d6+2 타격 `{"on_hit": [{"type": "apply_condition", "id": "restrained", "max_size": "medium", "escape_dc": 12}]}`
+- 행동: **경량 망치** — both 공격 명중 +4, 사거리 4칸, 3d4+2 타격
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: 붙잡힘 → 속박(룰북 2단계 결정 2, 6단계). 속박된 대상에게 경량 망치 유리.
+- 나오는 곳: 배치 없음
+
+## cap_walker
+
+**버섯 걸음이** (Cap Walker) · 보통 식물 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/cap_walker.json:1` · 구현 완료
+
+- HP 62 · AC 13 · 이동 5칸 · 무게 300kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 19 민첩 8 건강 16 지능 5 지혜 7 매력 7 · 내성 근력 +4 민첩 -1 건강 +3 지능 -3 지혜 -2 매력 -2
+- 취약: 화염
+- 면역: 독
+- 상태 면역: 중독, 실명
+- 행동: **버섯 주먹** — 근접 공격 명중 +6, 사거리 1칸, 2d6+4 타격 + 1d6 독
+- 연속 공격 `{"count": 2, "actions": ["cap_fist"]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 자체(옛 굴). 식물 — 화염 취약. CR 3, 어깨로 밀치고 때릴 때마다 홀씨 독.
+- 나오는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×9
+
+## cat
+
+**고양이** (Cat) · 작음 짐승 · 레벨 1 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/cat.json:1` · 구현 완료
+
+- HP 2 · AC 12 · 이동 8칸 · 무게 4kg · 시야 8칸 · {"darkvision_tiles": 8}
+- 능력치 근력 3 민첩 15 건강 10 지능 3 지혜 12 매력 7 · 내성 근력 -4 민첩 +2 건강 +0 지능 -4 지혜 +1 매력 -2
+- 행동: **할퀴기** — 근접 공격 명중 +4, 사거리 1칸, 1 참격
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: SRD 고양이(BG3 야생 형상 고양이 HP 2 — 정찰용). 그림 체형은 작음.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## cave_aurochs
+
+**동굴 들소** (Cave Aurochs) · 큼 짐승 · 레벨 3 · 도전 지수 1 · 경험치 분류 zero · `data/monsters/cave_aurochs.json:1` · 구현 완료
+
+- HP 23 · AC 11 · 이동 8칸 · 무게 400kg · 시야 8칸 · {"darkvision_tiles": 8}
+- 능력치 근력 18 민첩 10 건강 16 지능 2 지혜 10 매력 4 · 내성 근력 +4 민첩 +0 건강 +3 지능 -4 지혜 +0 매력 -3
+- 행동: **들이받기** — 근접 공격 명중 +6, 사거리 1칸, 2d6+4 관통 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "medium"}]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 자체 몬스터: BG3 지하 들소 야생 형상 구조(HP 23, 들이받기). 수치는 SRD 거대 엘크·멧돼지 기준.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## chimera
+
+**키메라** (Chimera) · 큼 괴수 · 레벨 8 · 도전 지수 6 · 경험치 분류 combatant · `data/monsters/chimera.json:1` · 사용되지 않음
+
+- HP 114 · AC 14 · 이동 6칸 · 무게 500kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 19 민첩 11 건강 19 지능 3 지혜 14 매력 10 · 내성 근력 +4 민첩 +0 건강 +4 지능 -4 지혜 +2 매력 +0
+- 기술: 감지 +8
+- 행동: **들이받기** — 근접 공격 명중 +7, 사거리 1칸, 1d12+4 타격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "medium"}]}`
+- 행동: **물기** — 근접 공격 명중 +7, 사거리 1칸, 2d6+4 관통 `{"extra_if_advantage": [{"dice": "2d6", "damage_type": "piercing"}]}`
+- 행동: **발톱** — 근접 공격 명중 +7, 사거리 1칸, 1d6+4 참격
+- 행동: **화염 숨결** — `{"type": "save", "ability": "dex", "dc": 15, "range_tiles": 3, "recharge": "5-6", "area": {"shape": "cone", "length_tiles": 3}, "fail": [{"type": "damage", "dice": "7d8", "damage_type": "fire"}], "success": [{"type": "damage", "dice": "7d8", "damage_type": "fire", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["ram", "bite", "claw"]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 비행 생략. 물기는 유리하면 4d6+4(extra_if_advantage). 화염 숨결은 손톱 대신이 아니라 따로(재충전 5~6 → 3턴).
+- 나오는 곳: 배치 없음
+
+## commoner
+
+**평민** (Commoner) · 보통 인간형 · 레벨 1 · 도전 지수 0 · 경험치 분류 civilian · `data/monsters/commoner.json:1` · 구현 완료
+
+- HP 4 · AC 10 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 10 민첩 10 건강 10 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +0 건강 +0 지능 +0 지혜 +0 매력 +0
+- 행동: **곤봉** — 근접 공격 명중 +2, 사거리 1칸, 1d4 타격
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: SRD 평민(Commoner). 피란민·마을 사람 — 대개 중립 배경 인물로 둔다.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×16(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×17(중립), [캠프](../02_World_and_Maps/camp.md) ×1(중립), [종골](../02_World_and_Maps/drowned_bells.md) ×7(중립), [언덕길](../02_World_and_Maps/ember_road.md) ×2(중립), [해시계탑](../02_World_and_Maps/gnomon.md) ×1(중립), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×10(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×14(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×13(중립), [한낮 수도원](../02_World_and_Maps/noonhold.md) ×14(중립), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×5(중립), [별배 무덤](../02_World_and_Maps/starwreck.md) ×4(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×23(중립), [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×1(중립)
+
+## companion_bear
+
+**곰 동료** (Bear Companion) · 보통 짐승 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 zero · `data/monsters/companion_bear.json:1` · 구현 완료
+
+- HP 19 · AC 11 · 이동 8칸 · 무게 200kg · 시야 8칸
+- 능력치 근력 15 민첩 10 건강 14 지능 2 지혜 12 매력 7 · 내성 근력 +2 민첩 +0 건강 +2 지능 -4 지혜 +1 매력 -2
+- 행동: **발톱** — 근접 공격 명중 +4, 사거리 1칸, 2d4+2 참격
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/rangers_companion.gd`
+
+## companion_boar
+
+**멧돼지 동료** (Boar Companion) · 보통 짐승 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 zero · `data/monsters/companion_boar.json:1` · 구현 완료
+
+- HP 11 · AC 11 · 이동 8칸 · 무게 100kg · 시야 8칸
+- 능력치 근력 13 민첩 11 건강 12 지능 2 지혜 9 매력 5 · 내성 근력 +1 민첩 +0 건강 +1 지능 -4 지혜 -1 매력 -3
+- 행동: **엄니** — 근접 공격 명중 +3, 사거리 1칸, 1d6+1 참격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "medium"}]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/rangers_companion.gd`
+
+## companion_dire_raven
+
+**큰까마귀 동료** (Dire Raven Companion) · 작음 짐승 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 zero · `data/monsters/companion_dire_raven.json:1` · 구현 완료
+
+- HP 13 · AC 16 · 이동 2칸 · 무게 5kg · 시야 8칸
+- 능력치 근력 8 민첩 16 건강 12 지능 4 지혜 13 매력 8 · 내성 근력 -1 민첩 +3 건강 +1 지능 -3 지혜 +1 매력 -1
+- 행동: **부리** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 관통 `{"on_hit": [{"type": "apply_condition", "id": "blinded", "max_size": "medium", "turns": 1}]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/rangers_companion.gd`
+
+## companion_wolf
+
+**늑대 동료** (Wolf Companion) · 보통 짐승 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 zero · `data/monsters/companion_wolf.json:1` · 구현 완료
+
+- HP 11 · AC 13 · 이동 8칸 · 무게 40kg · 시야 8칸
+- 능력치 근력 12 민첩 15 건강 12 지능 3 지혜 12 매력 6 · 내성 근력 +1 민첩 +2 건강 +1 지능 -4 지혜 +1 매력 -2
+- 행동: **물기** — 근접 공격 명중 +4, 사거리 1칸, 2d4+2 관통 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "medium"}]}`
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/rangers_companion.gd`
+
+## companion_wolf_spider
+
+**늑대거미 동료** (Wolf Spider Companion) · 보통 짐승 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 zero · `data/monsters/companion_wolf_spider.json:1` · 구현 완료
+
+- HP 10 · AC 14 · 이동 8칸 · 무게 30kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 12 민첩 16 건강 12 지능 3 지혜 12 매력 4 · 내성 근력 +1 민첩 +3 건강 +1 지능 -4 지혜 +1 매력 -3
+- 행동: **독 물기** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 관통 `{"on_hit": [{"type": "apply_condition", "id": "poisoned", "turns": 2}]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 야수 조련사 동료(BG3 수치 — 레벨에 따라 rangers_companion이 HP·AC·숙련을 올린다).
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/rangers_companion.gd`
+
+## court_mage
+
+**궁정 마법사** (Court Mage) · 보통 인간형 · 레벨 9 · 도전 지수 6 · 경험치 분류 combatant · `data/monsters/court_mage.json:1` · 구현 완료
+
+- HP 78 · AC 14 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 9 민첩 14 건강 13 지능 18 지혜 13 매력 11 · 내성 근력 -1 민첩 +2 건강 +1 지능 +7 지혜 +4 매력 +0
+- 기술: 비전학 +7, 역사 +7
+- 행동: **황혼 창** — 원거리 공격 명중 +7, 사거리 12칸, 3d8 사령
+- 행동: **식은 손** — 근접 공격 명중 +7, 사거리 1칸, 3d8 사령
+- 연속 공격 `{"count": 2, "actions": ["dusk_lance", "cold_touch"]}`
+- 주문: `{"ability": "int", "dc": 15, "attack": 7, "at_will": ["light"], "uses": [{"id": "fireball", "per_day": 1, "spells": ["fireball"]}, {"id": "slow", "per_day": 1, "spells": ["slow"]}, {"id": "misty_step", "per_day": 2, "spells": ["misty_step"], "cost": "bonus_action"}]}`
+- 행동 방식: `{"role": "caster"}`
+- 원본 메모: 자체 몬스터(황혼낙하 3막 — 해시계탑 회랑을 지키는 왕궁 마법사). 황혼 물든 마법사의 윗급, SRD 마법사(CR 6) 체급.
+- 나오는 곳: [해시계탑](../02_World_and_Maps/gnomon.md) ×4
+
+## crested_saurian
+
+**볏 도마뱀** (Crested Saurian) · 큼 짐승 · 레벨 4 · 도전 지수 2 · 경험치 분류 zero · `data/monsters/crested_saurian.json:1` · 구현 완료
+
+- HP 74 · AC 13 · 이동 12칸 · 무게 500kg · 시야 8칸
+- 능력치 근력 19 민첩 13 건강 17 지능 2 지혜 12 매력 5 · 내성 근력 +4 민첩 +1 건강 +3 지능 -4 지혜 +1 매력 -3
+- 행동: **물기** — 근접 공격 명중 +6, 사거리 1칸, 2d10+4 관통
+- 행동: **산성 침** — 근접 공격 명중 +6, 사거리 1칸, 2d6 산성
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 자체 몬스터: BG3 딜로포사우루스 야생 형상 구조(HP 74, 산성 침). 수치는 SRD 알로사우루스 기준.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## cultist
+
+**광신도** (Cultist) · 보통 인간형 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/cultist.json:1` · 사용되지 않음
+
+- HP 9 · AC 12 · 이동 6칸 · 무게 65kg · 시야 8칸
+- 능력치 근력 11 민첩 12 건강 10 지능 10 지혜 11 매력 10 · 내성 근력 +0 민첩 +1 건강 +0 지능 +0 지혜 +2 매력 +0
+- 기술: 기만 +2, 종교 +2
+- 행동: **의식 낫** — 근접 공격 명중 +3, 사거리 1칸, 1d4+1 참격 + 1 사령
+- 행동 방식: `{"style": "melee"}`
+- 나오는 곳: 배치 없음
+
+## cultist_fanatic
+
+**광신도 지도자** (Cultist Fanatic) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/cultist_fanatic.json:1` · 구현 완료
+
+- HP 44 · AC 13 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 11 민첩 14 건강 12 지능 10 지혜 14 매력 13 · 내성 근력 +0 민첩 +2 건강 +1 지능 +0 지혜 +4 매력 +1
+- 기술: 기만 +3, 설득 +3, 종교 +2
+- 행동: **계약의 칼** — 근접 공격 명중 +4, 사거리 1칸, 1d8+2 참격 + 2d6 사령
+- 주문: `{"ability": "wis", "dc": 12, "attack": 4, "at_will": ["light", "thaumaturgy"], "uses": [{"id": "hold_person", "per_day": 1, "spells": ["hold_person"]}, {"id": "command", "per_day": 2, "spells": ["command"]}, {"id": "spiritual_weapon", "per_day": 2, "spells": ["spiritual_weapon"], "cost": "bonus_action"}]}`
+- 행동 방식: `{"role": "caster"}`
+- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×1
+
+## dariya_blade
+
+**다리야** (Dariya) · 보통 인간형 · 레벨 7 · 도전 지수 4 · 경험치 분류 elite · `data/monsters/dariya_blade.json:1` · 구현 완료
+
+- HP 78 · AC 16 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **추수 창** — 근접 공격 명중 +7, 사거리 1칸, 1d8+5 관통
+- 행동: **돌팔매** — 원거리 공격 명중 +7, 사거리 8칸, 1d6+5 타격
+- 연속 공격 `{"count": 3, "actions": ["reaping_spear", "sling"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(3막 칼레단에서 빚을 갚으러 온 아군). CR 4 — 빌린 하루를 한 번에 쓴다.
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2(중립)
+
+## debtor_blade
+
+**일어선 빚꾼** (Risen Debtor) · 보통 인간형 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/debtor_blade.json:1` · 구현 완료
+
+- HP 32 · AC 13 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **묶은 창** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 관통
+- 행동: **돌팔매** — 원거리 공격 명중 +5, 사거리 8칸, 1d6+3 타격
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(하루장터 아군). CR 1 — 도리깨 자루에 칼을 묶은 창.
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×3(중립)
+
+## deep_shadow
+
+**깊은 그림자** (Deep Shadow) · 보통 언데드 · 레벨 6 · 도전 지수 4 · 경험치 분류 combatant · `data/monsters/deep_shadow.json:1` · 구현 완료
+
+- HP 60 · AC 14 · 이동 7칸 · 무게 20kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 10 민첩 18 건강 14 지능 8 지혜 12 매력 8 · 내성 근력 +0 민첩 +4 건강 +2 지능 -1 지혜 +1 매력 -1
+- 기술: 은신 +8
+- 저항: 사령, 냉기
+- 면역: 독
+- 상태 면역: 중독, 공포
+- 행동: **차가운 손** — 근접 공격 명중 +6, 사거리 1칸, 2d6+4 사령
+- 연속 공격 `{"count": 2, "actions": ["grasp"]}`
+- 보너스 행동: **그늘에 녹기** — `{"kind": "bonus_action", "options": ["hide"]}`
+- 특성: 빛 민감 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 몬스터(황혼낙하 3막 — 15년 동안 빛이 안 든 자리에서 짙어진 그림자). 늘어진 그림자를 CR 4로 키움(HP 60·AC 14·두 번 공격 +6 2d6+4 사령) — 9~10레벨 무리(사용자 확인 2026-12-24). 어둠에 숨기·빛 민감은 그대로.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×14, [해시계탑](../02_World_and_Maps/gnomon.md) ×1, [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×1, [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×1
+
+## dire_wolf
+
+**다이어 울프** (Dire Wolf) · 큼 짐승 · 레벨 3 · 도전 지수 1 · 경험치 분류 zero · `data/monsters/dire_wolf.json:1` · 구현 완료
+
+- HP 18 · AC 14 · 이동 10칸 · 무게 120kg · 시야 8칸 · {"darkvision_tiles": 8}
+- 능력치 근력 17 민첩 15 건강 15 지능 3 지혜 12 매력 7 · 내성 근력 +3 민첩 +2 건강 +2 지능 -4 지혜 +1 매력 -2
+- 행동: **물기** — 근접 공격 명중 +5, 사거리 1칸, 1d10+3 관통 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "large"}]}`
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: SRD 다이어 울프, HP는 BG3 야생 형상 늑대 18.
+- 나오는 곳: [언덕길](../02_World_and_Maps/ember_road.md) ×2 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## drowned_villager
+
+**물에 묻힌 사람** (The Drowned) · 보통 언데드 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/drowned_villager.json:1` · 구현 완료
+
+- HP 19 · AC 10 · 이동 5칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 13 민첩 6 건강 16 지능 3 지혜 6 매력 5 · 내성 근력 +1 민첩 -2 건강 +3 지능 -4 지혜 +0 매력 -3
+- 저항: 냉기
+- 취약: 번개
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **찬 손** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 타격 + 1d4 냉기 `{"on_hit": [{"type": "apply_condition", "id": "wet"}]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(종골). 바탕 SRD 좀비 — CR 1/2로 올림. 젖어 있어 번개에 약하고, 때리면 상대도 젖는다(전기·냉기 연쇄).
+- 나오는 곳: [종골](../02_World_and_Maps/drowned_bells.md) ×13
+
+## dusk_hound
+
+**황혼 사냥개** (Dusk Hound) · 보통 악마 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/dusk_hound.json:1` · 구현 완료
+
+- HP 58 · AC 15 · 이동 10칸 · 무게 120kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 17 민첩 12 건강 14 지능 6 지혜 13 매력 6 · 내성 근력 +3 민첩 +1 건강 +2 지능 -2 지혜 +1 매력 -2
+- 기술: 감지 +5
+- 면역: 사령
+- 행동: **물기** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 관통 + 1d6 사령
+- 연속 공격 `{"count": 2, "actions": ["bite"]}`
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: 자체 몬스터(황혼낙하 2막 — 해시계탑 종소리에 몰려오는 사냥개). 바탕 SRD 지옥 사냥개(CR 3 — HP 58·AC 15·물기 2회·숨결), 불 대신 사령.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×7, [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×3
+
+## dusk_mage
+
+**황혼 물든 마법사** (Dusk-Stained Mage) · 보통 인간형 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/dusk_mage.json:1` · 구현 완료
+
+- HP 55 · AC 13 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 9 민첩 14 건강 12 지능 16 지혜 12 매력 11 · 내성 근력 -1 민첩 +2 건강 +1 지능 +5 지혜 +3 매력 +0
+- 기술: 비전학 +5, 역사 +5
+- 행동: **황혼 파열** — 원거리 공격 명중 +5, 사거리 12칸, 2d10 사령
+- 행동: **식은 손** — 근접 공격 명중 +5, 사거리 1칸, 2d10 사령
+- 연속 공격 `{"count": 2, "actions": ["dusk_burst", "cold_touch"]}`
+- 주문: `{"ability": "int", "dc": 13, "attack": 5, "at_will": ["light"], "uses": [{"id": "slow", "per_day": 1, "spells": ["slow"]}, {"id": "hold_person", "per_day": 1, "spells": ["hold_person"]}, {"id": "misty_step", "per_day": 2, "spells": ["misty_step"], "cost": "bonus_action"}]}`
+- 행동 방식: `{"role": "caster"}`
+- 원본 메모: 자체 몬스터(황혼낙하 2막 — 같은 주문을 끝없이 되풀이하는 마법사). SRD 사제(CR 2)와 마법사(CR 6) 사이.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×3, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×5(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×11, [옛 천문관](../02_World_and_Maps/old_observatory.md) ×8
+
+## earth_elemental
+
+**흙 정령** (Earth Elemental) · 큼 원소 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/earth_elemental.json:1` · 구현 완료
+
+- HP 147 · AC 17 · 이동 6칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 12, "tremorsense_tiles": 12}
+- 능력치 근력 20 민첩 8 건강 20 지능 5 지혜 10 매력 5 · 내성 근력 +5 민첩 -1 건강 +5 지능 -3 지혜 +0 매력 -3
+- 취약: 천둥
+- 면역: 독
+- 상태 면역: 마비, 석화, 중독, 의식 불명
+- 행동: **후려치기** — 근접 공격 명중 +8, 사거리 2칸, 2d8+5 타격
+- 행동: **바위 던지기** — 원거리 공격 명중 +8, 사거리 12칸, 1d6+5 타격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "large"}]}`
+- 연속 공격 `{"count": 2, "actions": ["slam", "rock_launch"]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 땅 미끄러지기(굴착)·공성 괴물은 장치가 없어 생략. 탈진 면역은 탈진이 없어 생략. 달 회합 10레벨 형태.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## echo_captain
+
+**선장 오르마** (Captain Ormah) · 보통 언데드 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/echo_captain.json:1` · 구현 완료
+
+- HP 88 · AC 16 · 이동 6칸 · 무게 80kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 저항: 사령, 정신
+- 상태 면역: 중독, exhaustion
+- 행동: **지휘검** — 근접 공격 명중 +7, 사거리 1칸, 1d10+4 참격 + 2d6 광휘
+- 행동: **마지막 구령** — `{"type": "save", "ability": "wis", "dc": 14, "range_tiles": 6, "area": {"shape": "sphere", "radius_tiles": 3}, "fail": [{"type": "damage", "dice": "3d6", "damage_type": "psychic"}, {"type": "apply_condition", "id": "frightened", "turns": 1}], "success": [{"type": "damage", "dice": "3d6", "damage_type": "psychic", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["command_blade"]}`
+- **단계 「오르마 — 다시 처음부터」**: HP 50% — 「닻부터. 아니, 돛부터. 아니, 다시.」 `{"cleanse": true, "temp_hp": 15, "blink": "far"}`
+- **예고 공격 「뱃전 포격」**: 좌현, 쏴! 아까도 쐈던가? — 민첩 DC 14, [{"dice": "4d6", "damage_type": "fire"}], 반경 1, 3라운드마다
+- **예고 공격 「같은 구령」**: 좌현, 쏴! 우현, 쏴! — 민첩 DC 14, [{"dice": "4d6", "damage_type": "fire"}], 반경 1, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee", "role": "support"}`
+- 원본 메모: 자체(별배). 되풀이 속의 선장. 순서를 틀린 것을 매 시간 다시 겪는다. CR 5, 마지막 구령(지혜 14, 겁먹음).
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×1
+
+## echo_gunner
+
+**되풀이하는 포수** (Looping Gunner) · 보통 언데드 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/echo_gunner.json:1` · 구현 완료
+
+- HP 44 · AC 14 · 이동 6칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 11 민첩 12 건강 12 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
+- 저항: 사령, 정신
+- 상태 면역: 중독, exhaustion
+- 행동: **별빛 탄** — 원거리 공격 명중 +6, 사거리 12칸, 2d8+3 광휘
+- 행동: **개머리판** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 타격
+- 행동 방식: `{"style": "skirmisher", "role": "skirmisher"}`
+- 원본 메모: 자체(별배). 뒤에서 별빛 포를 쏜다. CR 3.
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×3
+
+## echo_sailor
+
+**되풀이하는 선원** (Looping Sailor) · 보통 언데드 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/echo_sailor.json:1` · 구현 완료
+
+- HP 52 · AC 15 · 이동 6칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 11 민첩 12 건강 12 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
+- 저항: 사령, 정신
+- 상태 면역: 중독, exhaustion
+- 행동: **별빛 칼** — 근접 공격 명중 +6, 사거리 1칸, 1d8+4 참격 + 1d8 광휘
+- 연속 공격 `{"count": 2, "actions": ["star_cutlass"]}`
+- 행동 방식: `{"style": "melee", "role": "skirmisher"}`
+- 원본 메모: 자체(별배). 마지막 한 시간을 되풀이하는 아스트란 선원. CR 3, 별빛 칼.
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×3
+
+## fire_elemental
+
+**불 정령** (Fire Elemental) · 큼 원소 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/fire_elemental.json:1` · 구현 완료
+
+- HP 93 · AC 13 · 이동 10칸 · 무게 50kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 10 민첩 17 건강 16 지능 6 지혜 10 매력 7 · 내성 근력 +0 민첩 +3 건강 +3 지능 -2 지혜 +0 매력 -2
+- 저항: 타격, 관통, 참격
+- 면역: 화염, 독
+- 상태 면역: 마비, 석화, 중독, 넘어짐, 속박, 의식 불명
+- 행동: **불사르기** — 근접 공격 명중 +6, 사거리 1칸, 2d6+3 화염 `{"on_hit": [{"type": "apply_condition", "id": "burning"}]}`
+- 연속 공격 `{"count": 2, "actions": ["burn"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 불의 오라·불의 몸·빛·물 약점은 1차 생략(불사르기는 연소). 달 회합 10레벨 형태.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## fire_giant
+
+**불의 거인** (Fire Giant) · 거대 거인 · 레벨 10 · 도전 지수 9 · 경험치 분류 combatant · `data/monsters/fire_giant.json:1` · 사용되지 않음
+
+- HP 162 · AC 18 · 이동 6칸 · 무게 4000kg · 시야 8칸
+- 능력치 근력 25 민첩 9 건강 23 지능 10 지혜 14 매력 13 · 내성 근력 +7 민첩 +3 건강 +10 지능 +0 지혜 +2 매력 +5
+- 기술: 운동 +11, 감지 +6
+- 면역: 화염
+- 행동: **불꽃 검** — 근접 공격 명중 +11, 사거리 2칸, 4d6+7 참격 + 3d6 화염
+- 행동: **망치 던지기** — 원거리 공격 명중 +11, 사거리 12칸, 3d10+7 타격 + 1d8 화염 `{"on_hit": [{"type": "push", "tiles": 3}, {"type": "advantage", "roll": "attack", "side": "self", "value": "disadvantage", "consume": "attack"}]}`
+- 연속 공격 `{"count": 2, "actions": ["flame_sword", "hammer_throw"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 망치 던지기: 3칸 밀고 다음 공격 불리. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## frost_giant
+
+**서리 거인** (Frost Giant) · 거대 거인 · 레벨 9 · 도전 지수 8 · 경험치 분류 combatant · `data/monsters/frost_giant.json:1` · 사용되지 않음
+
+- HP 149 · AC 15 · 이동 8칸 · 무게 3500kg · 시야 8칸
+- 능력치 근력 23 민첩 9 건강 21 지능 9 지혜 10 매력 12 · 내성 근력 +6 민첩 -1 건강 +8 지능 -1 지혜 +3 매력 +4
+- 기술: 운동 +9, 감지 +3
+- 면역: 냉기
+- 행동: **서리 도끼** — 근접 공격 명중 +9, 사거리 2칸, 2d12+6 참격 + 2d8 냉기
+- 행동: **대궁** — 원거리 공격 명중 +9, 사거리 12칸, 2d10+6 관통 + 2d6 냉기
+- 연속 공격 `{"count": 2, "actions": ["frost_axe", "great_bow"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 대궁 속도 감소·함성(보너스 행동 임시 HP)은 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## garden_keeper
+
+**정원 수호자** (Garden Keeper) · 보통 구조체 · 레벨 8 · 도전 지수 4 · 경험치 분류 combatant · `data/monsters/garden_keeper.json:1` · 구현 완료
+
+- HP 50 · AC 14 · 이동 5칸 · 무게 320kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 18 민첩 9 건강 16 지능 3 지혜 11 매력 1 · 내성 근력 +4 민첩 -1 건강 +3 지능 -4 지혜 +0 매력 -5
+- 면역: 독, 정신
+- 상태 면역: 매혹, 공포, 마비, 석화, 중독
+- 행동: **돌손 강타** — 근접 공격 명중 +5, 사거리 1칸, 1d6+4 타격
+- 연속 공격 `{"count": 2, "actions": ["stone_hand"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 몬스터(황혼낙하 — 호박 정원의 석상, 2026-12-24). 바탕 SRD 돌 골렘을 사람 크기 CR 4로 낮춤(역장 화살·마법 저항·밀치기 면역 없음). 여섯이 둥글게 에워싸므로 한 기는 약하게(처음 승인 수치 HP 60·AC 15·+6·1d8+4는 의자 앞에서 둘러싸이면 승률 56%). 정원 구역을 떠나지 않는다(맵 escapes).
+- 나오는 곳: [호박 정원](../02_World_and_Maps/amber_garden.md) ×6
+
+## ghoul
+
+**구울** (Ghoul) · 보통 언데드 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/ghoul.json:1` · 구현 완료
+
+- HP 22 · AC 12 · 이동 6칸 · 무게 60kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 13 민첩 15 건강 10 지능 7 지혜 10 매력 6 · 내성 근력 +1 민첩 +2 건강 +0 지능 -2 지혜 +0 매력 -2
+- 면역: 독
+- 상태 면역: 매혹, 중독
+- 행동: **물기** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 관통 + 1d6 사령
+- 행동: **할퀴기** — 근접 공격 명중 +4, 사거리 1칸, 1d4+2 참격 `{"on_hit": [{"type": "apply_condition", "id": "paralyzed", "turns": 1, "save": {"ability": "con", "dc": 10}, "exclude": {"creature_type": ["undead"], "species": ["elf"]}}]}`
+- 연속 공격 `{"count": 2, "actions": ["bite"]}`
+- 행동 방식: `{"style": "melee"}`
+- 나오는 곳: [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×1, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×1
+
+## giant_badger
+
+**거대 오소리** (Giant Badger) · 보통 짐승 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 zero · `data/monsters/giant_badger.json:1` · 구현 완료
+
+- HP 13 · AC 13 · 이동 6칸 · 무게 40kg · 시야 8칸 · {"darkvision_tiles": 8}
+- 능력치 근력 13 민첩 10 건강 17 지능 2 지혜 12 매력 5 · 내성 근력 +1 민첩 +0 건강 +3 지능 -4 지혜 +1 매력 -3
+- 행동: **물기** — 근접 공격 명중 +3, 사거리 1칸, 2d4+1 관통
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: SRD 거대 오소리, HP는 BG3 야생 형상 13.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## giant_spider
+
+**거대 거미** (Giant Spider) · 큼 짐승 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/giant_spider.json:1` · 구현 완료
+
+- HP 26 · AC 14 · 이동 6칸 · 무게 150kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 14 민첩 16 건강 12 지능 2 지혜 11 매력 4 · 내성 근력 +2 민첩 +3 건강 +1 지능 -4 지혜 +0 매력 -3
+- 기술: 감지 +2, 은신 +4
+- 행동: **물기** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 관통 + 2d6 독
+- 행동: **거미줄** — `{"type": "save", "ability": "dex", "dc": 13, "range_tiles": 12, "targets": 1, "recharge": "5-6", "fail": [{"type": "apply_condition", "id": "restrained", "escape_dc": 12}]}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: 거미줄 속박: 원문은 거미줄(AC 10, HP 5)을 부숴야 풀림 → 1차는 근력 판정 DC 12로 빠져나오기(속박 풀기 행동).
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×5 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## glass_hound
+
+**유리 사냥개** (Glass Hound) · 보통 구조체 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/glass_hound.json:1` · 구현 완료
+
+- HP 22 · AC 13 · 이동 10칸 · 무게 120kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 17 민첩 12 건강 14 지능 6 지혜 13 매력 6 · 내성 근력 +3 민첩 +1 건강 +2 지능 -2 지혜 +1 매력 -2
+- 기술: 감지 +5
+- 취약: 천둥
+- 면역: 독
+- 상태 면역: 매혹, 공포, 마비, 석화, 중독
+- 행동: **유리 이빨** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 관통 + 1d4 참격
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: 자체(하루장터). 바탕 황혼 사냥개 — CR 1로 낮춤. 모래를 구워 만든 개. 천둥 취약, 무리 전술.
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×10 · 보스 단계가 부름: `pit_houndmaster`
+
+## gnoll_warrior
+
+**놀 전사** (Gnoll Warrior) · 보통 악마 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/gnoll_warrior.json:1` · 사용되지 않음
+
+- HP 27 · AC 15 · 이동 6칸 · 무게 90kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 14 민첩 12 건강 11 지능 6 지혜 10 매력 7 · 내성 근력 +2 민첩 +1 건강 +0 지능 -2 지혜 +0 매력 -2
+- 행동: **찢기** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 관통
+- 행동: **뼈 활** — 원거리 공격 명중 +3, 사거리 12칸, 1d10+1 관통
+- 행동 방식: `{"style": "melee", "role": "skirmisher"}`
+- 원본 메모: 광폭(Rampage, 1/일)은 1차 제외 — 보너스 행동 이동+공격 연쇄는 AI 작업에서.
+- 나오는 곳: 배치 없음
+
+## goblin_boss
+
+**고블린 두목** (Goblin Boss) · 작음 요정 · 레벨 3 · 도전 지수 1 · 경험치 분류 elite · `data/monsters/goblin_boss.json:1` · 구현 완료
+
+- HP 21 · AC 17 · 이동 6칸 · 무게 25kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 10 민첩 15 건강 10 지능 10 지혜 8 매력 10 · 내성 근력 +0 민첩 +2 건강 +0 지능 +0 지혜 -1 매력 +0
+- 기술: 은신 +4
+- 행동: **시미터** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 참격 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "slashing"}]}`
+- 행동: **단궁** — 원거리 공격 명중 +4, 사거리 12칸, 1d6+2 관통 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "piercing"}]}`
+- 연속 공격 `{"count": 2, "actions": ["scimitar", "shortbow"]}`
+- 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
+- 행동 방식: `{"style": "skirmisher"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×1, [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×1, [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×2(중립), [바위 언덕길](../02_World_and_Maps/hill_path.md) ×1
+
+## goblin_minion
+
+**고블린 졸개** (Goblin Minion) · 작음 요정 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 pack · `data/monsters/goblin_minion.json:1` · 구현 완료
+
+- HP 7 · AC 12 · 이동 6칸 · 무게 20kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 8 민첩 15 건강 10 지능 10 지혜 8 매력 8 · 내성 근력 -1 민첩 +2 건강 +0 지능 +0 지혜 -1 매력 -1
+- 기술: 은신 +4
+- 행동: **단검** — both 공격 명중 +4, 사거리 4칸, 1d4+2 관통
+- 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
+- 행동 방식: `{"style": "skirmisher"}`
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1(중립), [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×2(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×3(중립)
+
+## goblin_warrior
+
+**고블린 전사** (Goblin Warrior) · 작음 요정 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/goblin_warrior.json:1` · 구현 완료
+
+- HP 10 · AC 15 · 이동 6칸 · 무게 20kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 8 민첩 15 건강 10 지능 10 지혜 8 매력 8 · 내성 근력 -1 민첩 +2 건강 +0 지능 +0 지혜 -1 매력 -1
+- 기술: 은신 +4
+- 행동: **시미터** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 참격 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "slashing"}]}`
+- 행동: **단궁** — 원거리 공격 명중 +4, 사거리 12칸, 1d6+2 관통 `{"extra_if_advantage": [{"dice": "1d4", "damage_type": "piercing"}]}`
+- 보너스 행동: **날렵한 탈출** — `{"kind": "bonus_action", "options": ["disengage", "hide"]}`
+- 행동 방식: `{"style": "skirmisher"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×3(중립), [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4, [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×11, [숲 여울](../02_World_and_Maps/forest_ford.md) ×2, [바위 언덕길](../02_World_and_Maps/hill_path.md) ×4, [가라앉은 성소 협곡](../02_World_and_Maps/sunken_ruin.md) ×3
+
+## hadan_slowblade
+
+**느린 칼 하단** (Hadan Slowblade) · 보통 인간형 · 레벨 7 · 도전 지수 5 · 경험치 분류 miniboss · `data/monsters/hadan_slowblade.json:1` · 구현 완료
+
+- HP 120 · AC 17 · 이동 6칸 · 무게 75kg · 시야 8칸
+- 능력치 근력 18 민첩 16 건강 16 지능 11 지혜 15 매력 12 · 내성 근력 +4 민첩 +6 건강 +3 지능 +0 지혜 +5 매력 +1
+- 기술: 운동 +5, 감지 +2
+- 행동: **늦게 오는 칼** — 근접 공격 명중 +8, 사거리 1칸, 2d6+5 참격 `{"on_hit": [{"type": "apply_condition", "id": "slowed", "turns": 1, "save": {"ability": "con", "dc": 13}}]}`
+- 연속 공격 `{"count": 2, "actions": ["late_cut"]}`
+- 특성: 제 시간의 발 — `{}`
+- 전설 행동: `{"count": 2, "actions": ["late_cut"]}`
+- **단계 「하단 — 칼을 두 손으로 옮긴다」**: HP 50% — 「이제 몸이 풀리네.」 `{"cleanse": true, "conditions": [{"id": "oathless", "turns": 10}]}`
+- **예고 공격 「늦게 오는 칼」**: 벤 건 아까야. 아직 안 왔을 뿐이지. — 민첩 DC 14, [{"dice": "4d6", "damage_type": "slashing"}], 반경 1, 2라운드마다
+- **예고 공격 「한 바퀴」**: 모래판을 통째로 벤다. — 민첩 DC 14, [{"dice": "4d8", "damage_type": "slashing"}], 반경 3, 3라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 우두머리(하루장터 투기장 셋째 판). CR 5 — 등이 꺼진 모래 위에서도 느려지지 않는다(어려운 지형 무시). HP 1/4이면 칼을 거둔다.
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×1
+
+## hagen_rote
+
+**물에 묻힌 종장이 하겐** (Hagen Rote, the Drowned Bellfounder) · 보통 언데드 · 레벨 5 · 도전 지수 3 · 경험치 분류 miniboss · `data/monsters/hagen_rote.json:1` · 구현 완료
+
+- HP 58 · AC 14 · 이동 5칸 · 무게 85kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 18 민첩 8 건강 18 지능 11 지혜 12 매력 10 · 내성 근력 +6 민첩 -1 건강 +6 지능 +0 지혜 +3 매력 +0
+- 기술: 감지 +7
+- 저항: 냉기
+- 취약: 번개
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **종장이의 망치** — 근접 공격 명중 +6, 사거리 1칸, 1d8+4 타격 + 1d4 천둥 `{"on_hit": [{"type": "apply_condition", "id": "wet"}]}`
+- 행동: **큰 종의 울림** — `{"type": "save", "ability": "con", "dc": 13, "range_tiles": 3, "area": {"shape": "sphere", "radius_tiles": 3}, "fail": [{"type": "damage", "dice": "2d6", "damage_type": "thunder"}, {"type": "push", "tiles": 1}], "success": [{"type": "damage", "dice": "2d6", "damage_type": "thunder", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["founders_hammer"]}`
+- 전설 행동: `{"count": 1, "actions": ["founders_hammer"]}`
+- **단계 「하겐 — 우물이 끓는다」**: HP 50% — 「이 종은 아직 덜 식었어.」 `{"cover": {"id": "steam", "radius": 2, "turns": 2}, "cleanse": true}`
+- **예고 공격 「쇳물 붓기」**: 거푸집, 비워. — 민첩 DC 12, [{"dice": "3d6", "damage_type": "fire"}], 반경 1, 3라운드마다
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 보스(종골, 3레벨 넷). 조율종 셋이 약점 — 망자 둘을 재우고 망치 피해 주사위를 하나 뺀다. 번개 취약, 우물 바닥은 젖어 있다. 큰 울림은 재충전 5-6.
+- 나오는 곳: [종골](../02_World_and_Maps/drowned_bells.md) ×1
+
+## heart_warden
+
+**별심장 파수** (Warden of the Starheart) · 큼 구조체 · 레벨 10 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/heart_warden.json:1` · 구현 완료
+
+- HP 190 · AC 17 · 이동 5칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 21 민첩 10 건강 20 지능 10 지혜 14 매력 8 · 내성 근력 +8 민첩 +0 건강 +8 지능 +0 지혜 +5 매력 -1
+- 취약: 번개
+- 면역: 독, 정신
+- 상태 면역: 중독, 매혹, 공포, exhaustion, 마비, 석화
+- 행동: **별쇠 주먹** — 근접 공격 명중 +8, 사거리 2칸, 2d8+5 타격 + 2d8 광휘
+- 행동: **별빛 줄기** — 원거리 공격 명중 +7, 사거리 12칸, 2d6+3 광휘 + 1d8 역장
+- 행동: **별 터짐** — `{"type": "save", "ability": "con", "dc": 15, "range_tiles": 0, "area": {"shape": "sphere", "radius_tiles": 3}, "fail": [{"type": "damage", "dice": "5d8", "damage_type": "radiant"}, {"type": "apply_condition", "id": "blinded", "turns": 1}], "success": [{"type": "damage", "dice": "5d8", "damage_type": "radiant", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["warden_slam", "star_ray"]}`
+- 전설 행동: `{"count": 1, "actions": ["star_ray"]}`
+- **단계 「별심장이 파수병을 깨운다 — 파수병이 서 있는 동안 빛이 몸을 감싼다」**: HP 60% — `{"minions": [{"monster": "star_sentry", "count": 1}], "ward": true, "cleanse": true}`
+- **단계 「별심장이 벌어진다」**: HP 30% — `{}`
+- **예고 공격 「별빛 두 줄기」**: 가슴의 별이 두 줄로 갈라져 겨눕니다 — 민첩 DC 15, [{"dice": "4d8", "damage_type": "radiant"}], 반경 0, 3라운드마다
+- **예고 공격 「별심장 오그라들기」**: 빛이 한 점으로 빨려 듭니다. 멀리 떨어져야 합니다 — 건강 DC 15, [{"dice": "6d8", "damage_type": "radiant"}], 반경 4, 2라운드마다 · 단계 2부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 우두머리(별배, 8레벨 넷). 기둥 둘을 끄면 주먹(별빛 줄)과 별빛 줄기의 주사위가 준다. 번개 취약. 별 터짐 건강 15(재충전 5-6), 전설 1.
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×1
+
+## high_priest_bruna
+
+**저녁의 대사제 브루나** (Bruna, High Priest of Evening) · 보통 인간형 · 레벨 12 · 도전 지수 10 · 경험치 분류 boss · `data/monsters/high_priest_bruna.json:1` · 구현 완료
+
+- HP 120 · AC 17 · 이동 6칸 · 무게 60kg · 시야 8칸 · {"passive_perception": 17}
+- 능력치 근력 14 민첩 10 건강 15 지능 11 지혜 20 매력 16 · 내성 근력 +2 민첩 +0 건강 +6 지능 +0 지혜 +9 매력 +3
+- 기술: 통찰 +9, 종교 +4, 감지 +9
+- 행동: **소리 없는 종** — 근접 공격 명중 +8, 사거리 1칸, 1d8+4 타격 + 3d8 광휘
+- 행동: **저녁의 불꽃** — 원거리 공격 명중 +9, 사거리 12칸, 4d8 광휘
+- 연속 공격 `{"count": 2, "actions": ["muffled_bell", "evening_flame"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 2}`
+- 주문: `{"ability": "wis", "dc": 17, "attack": 9, "at_will": ["light", "thaumaturgy"], "uses": [{"id": "spirit_guardians", "per_day": 1, "spells": ["spirit_guardians"]}, {"id": "evening_lullaby", "per_day": 2, "spells": ["hold_person"], "name": {"ko": "저녁의 자장가", "en": "Evening Lullaby"}}, {"id": "divine_aid", "per_day": 3, "spells": ["mass_healing_word", "healing_word"], "cost": "bonus_action", "name": {"ko": "신성한 도움", "en": "Divine Aid"}}]}`
+- 전설 행동: `{"count": 2, "actions": ["evening_flame", "muffled_bell"]}`
+- **단계 「저녁 기도 — 시종들의 기도가 브루나를 지킨다」**: HP 65% — 「무릎 꿇으세요. 저녁이 오고 있어요.」 `{"minions": [{"monster": "priest_acolyte", "count": 2}], "ward": true, "cleanse": true}`
+- **단계 「브루나 — 저녁이 입을 연다」**: HP 30% — 「들려요? 저한테 노래하고 있어요.」 `{"temp_hp": 15}`
+- **예고 공격 「저녁 기둥」**: 빛이 내릴 자리를 비워 두세요. — 민첩 DC 17, [{"dice": "4d8", "damage_type": "radiant"}], 반경 1, 3라운드마다
+- **예고 공격 「마지막 저녁 기도」**: 가까이 온 이만 살려 드릴게요. — 지혜 DC 17, [{"dice": "6d8", "damage_type": "radiant"}], 반경 6, 2라운드마다 · 단계 2부터
+- 행동 방식: `{"role": "support"}`
+- 원본 메모: 자체 인물(황혼낙하 3막 — 저녁의 목소리를 받아들인 브루나, bruna_voice_embraced 갈래). 클레릭 10레벨 상당, 세레이 담을 윗급으로.
+- 나오는 곳: [해시계탑](../02_World_and_Maps/gnomon.md) ×1(중립)
+
+## hobgoblin_warrior
+
+**홉고블린 전사** (Hobgoblin Warrior) · 보통 요정 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/hobgoblin_warrior.json:1` · 사용되지 않음
+
+- HP 11 · AC 18 · 이동 6칸 · 무게 80kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 13 민첩 12 건강 12 지능 10 지혜 10 매력 9 · 내성 근력 +1 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 -1
+- 행동: **장검** — 근접 공격 명중 +3, 사거리 1칸, 2d10+1 참격
+- 행동: **장궁** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통 + 3d4 독
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "melee", "role": "defender"}`
+- 나오는 곳: 배치 없음
+
+## horned_devil
+
+**뿔 악마** (Horned Devil) · 큼 악마 · 레벨 11 · 도전 지수 11 · 경험치 분류 combatant · `data/monsters/horned_devil.json:1` · 사용되지 않음
+
+- HP 199 · AC 18 · 이동 6칸 · 무게 600kg · 시야 8칸 · {"darkvision_tiles": 30}
+- 능력치 근력 22 민첩 17 건강 21 지능 12 지혜 16 매력 18 · 내성 근력 +10 민첩 +7 건강 +5 지능 +1 지혜 +7 매력 +8
+- 저항: 냉기
+- 면역: 화염, 독
+- 상태 면역: 중독
+- 행동: **작열하는 갈퀴** — 근접 공격 명중 +10, 사거리 2칸, 2d8+6 관통 + 2d8 화염
+- 행동: **불꽃 던지기** — 원거리 공격 명중 +8, 사거리 12칸, 5d8+4 화염
+- 행동: **지옥의 꼬리** — `{"type": "save", "ability": "dex", "dc": 17, "range_tiles": 2, "targets": 1, "replaces_attack": true, "fail": [{"type": "damage", "dice": "1d8+6", "damage_type": "necrotic"}, {"type": "apply_condition", "id": "infernal_wound", "turns": 10}]}`
+- 연속 공격 `{"count": 3, "actions": ["searing_fork", "hurl_flame", "infernal_tail"]}`
+- 특성: 마법 저항 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 비행·악마의 부활(지옥에서 되살아남)은 1차 생략. 지옥의 상처: 턴 시작마다 3d6(회복으로 닫는 규칙은 생략, 10턴). 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## hound_of_ill_omen
+
+**불길한 징조의 사냥개** (Hound of Ill Omen) · 큼 괴수 · 레벨 3 · 도전 지수 1 · 경험치 분류 zero · `data/monsters/hound_of_ill_omen.json:1` · 구현 완료
+
+- HP 22 · AC 14 · 이동 10칸 · 무게 120kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 17 민첩 15 건강 15 지능 3 지혜 12 매력 7 · 내성 근력 +3 민첩 +2 건강 +2 지능 -4 지혜 +1 매력 -2
+- 기술: 감지 +3, 은신 +2
+- 행동: **물기** — 근접 공격 명중 +5, 사거리 1칸, 1d10+3 관통 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "large"}]}`
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: 그림자 마법 소서러가 부르는 사냥개 — SRD 다이어 울프 수치(그림자 몬스트로시티로).
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/hound_of_ill_omen.gd`, `data/classes/sorcerer.json`
+
+## hourglass_guard
+
+**모래시계 조합 경비** (Hourglass Guard) · 보통 인간형 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/hourglass_guard.json:1` · 구현 완료
+
+- HP 30 · AC 15 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **미늘창** — 근접 공격 명중 +5, 사거리 2칸, 1d10+3 참격
+- 행동: **경쇠뇌** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(하루장터). 바탕 SRD 산적 두목 — CR 1로 낮춤. 미늘창으로 두 칸 밖을 친다.
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×6(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×12 · 보스 단계가 부름: `salome_vayne`
+
+## ice_devil
+
+**얼음 악마** (Ice Devil) · 큼 악마 · 레벨 12 · 도전 지수 14 · 경험치 분류 combatant · `data/monsters/ice_devil.json:1` · 사용되지 않음
+
+- HP 228 · AC 18 · 이동 8칸 · 무게 500kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 21 민첩 14 건강 18 지능 18 지혜 15 매력 18 · 내성 근력 +5 민첩 +7 건강 +9 지능 +4 지혜 +7 매력 +9
+- 기술: 감지 +7
+- 면역: 냉기, 화염, 독
+- 상태 면역: 중독
+- 행동: **얼음 창** — both 공격 명중 +10, 사거리 6칸, 2d8+5 관통 + 3d6 냉기 `{"on_hit": [{"type": "apply_condition", "id": "dazed", "turns": 1}]}`
+- 행동: **꼬리** — 근접 공격 명중 +10, 사거리 2칸, 3d6+5 타격 + 4d8 냉기
+- 연속 공격 `{"count": 3, "actions": ["ice_spear", "tail"]}`
+- 특성: 마법 저항 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 얼음 창 명중: 다음 턴 하나만(현혹 — 이동·보너스 행동 막음). 빗나가도 주는 냉기·얼음 벽은 1차 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## iren_foe
+
+**이렌 콜** (Sir Iren Kol) · 보통 인간형 · 레벨 11 · 도전 지수 8 · 경험치 분류 boss · `data/monsters/iren_foe.json:1` · 구현 완료
+
+- HP 120 · AC 18 · 이동 6칸 · 무게 75kg · 시야 8칸
+- 능력치 근력 18 민첩 10 건강 16 지능 10 지혜 12 매력 18 · 내성 근력 +4 민첩 +0 건강 +3 지능 +0 지혜 +5 매력 +8
+- 기술: 통찰 +5, 종교 +4
+- 상태 면역: 공포
+- 행동: **대검 — 성스러운 강타** — 근접 공격 명중 +8, 사거리 1칸, 2d6+4 참격 + 2d8 광휘
+- 연속 공격 `{"count": 2, "actions": ["greatsword"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 1}`
+- 전설 행동: `{"count": 2, "actions": ["greatsword"], "move": true}`
+- **단계 「이렌 — 맹세를 버린다」**: HP 50% — 「왕께 드린 맹세였다. 이제 나한테 남은 건 이 칼뿐이야.」 `{"cleanse": true, "temp_hp": 20, "conditions": [{"id": "oathless", "turns": 10}]}`
+- **예고 공격 「해 떨어지듯 내려찍기」**: 거기 계세요. 제가 갈게요. — 민첩 DC 16, [{"dice": "4d8", "damage_type": "radiant"}, {"dice": "2d6", "damage_type": "slashing"}], 반경 2, 3라운드마다
+- **예고 공격 「맹세 가르기」**: 이 줄은 밟지 마세요. 부탁이에요. — 민첩 DC 16, [{"dice": "6d6", "damage_type": "radiant"}], 반경 1, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 인물(황혼낙하 3막 — 꼭대기에서 돌아선 이렌, iren_fought_last). 팔라딘 11레벨 상당.
+- 나오는 곳: [해시계탑](../02_World_and_Maps/gnomon.md) ×1
+
+## iron_golem
+
+**강철 골렘** (Iron Golem) · 큼 구조체 · 레벨 12 · 도전 지수 16 · 경험치 분류 combatant · `data/monsters/iron_golem.json:1` · 사용되지 않음
+
+- HP 252 · AC 20 · 이동 6칸 · 무게 2500kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 24 민첩 9 건강 20 지능 3 지혜 11 매력 1 · 내성 근력 +7 민첩 -1 건강 +5 지능 -4 지혜 +0 매력 -5
+- 면역: 화염, 독, 정신
+- 상태 면역: 매혹, 공포, 마비, 석화, 중독
+- 행동: **칼날 팔** — 근접 공격 명중 +12, 사거리 2칸, 3d8+7 참격 + 3d6 화염
+- 행동: **불꽃 화살** — 원거리 공격 명중 +10, 사거리 12칸, 8d8 화염
+- 행동: **독 숨결** — `{"type": "save", "ability": "con", "dc": 18, "range_tiles": 12, "recharge": "6", "area": {"shape": "cone", "length_tiles": 12}, "fail": [{"type": "damage", "dice": "10d10", "damage_type": "poison"}], "success": [{"type": "damage", "dice": "10d10", "damage_type": "poison", "scale": 0.5}]}`
+- 연속 공격 `{"count": 2, "actions": ["bladed_arm", "fiery_bolt"]}`
+- 특성: 마법 저항 — `{}`
+- 특성: 화염 흡수 — `{}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 화염 흡수: 화염 피해만큼 회복. 마법 저항. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## king_golem
+
+**왕의 시종 골렘** (The King's Steward Golem) · 큼 구조체 · 레벨 10 · 도전 지수 7 · 경험치 분류 combatant · `data/monsters/king_golem.json:1` · 구현 완료
+
+- HP 130 · AC 17 · 이동 6칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 22 민첩 9 건강 20 지능 3 지혜 11 매력 1 · 내성 근력 +6 민첩 -1 건강 +5 지능 -4 지혜 +0 매력 -5
+- 면역: 독, 정신
+- 상태 면역: 매혹, 공포, 마비, 석화, 중독
+- 행동: **쇠 팔** — 근접 공격 명중 +8, 사거리 2칸, 2d8+5 타격
+- 연속 공격 `{"count": 2, "actions": ["iron_arm"]}`
+- 특성: 마법 저항 — `{}`
+- **단계 「골렘 — 왕명을 되뇐다」**: HP 50% — 「명, 받들, 겠, 습니다.」 `{"cleanse": true, "temp_hp": 25}`
+- **예고 공격 「시종의 뜀뛰기」**: 손님, 자리를, 치우겠, 습니다. — 근력 DC 16, [{"dice": "5d8", "damage_type": "bludgeoning"}], 반경 2, 3라운드마다
+- **예고 공격 「바닥 울리기」**: 두 팔이 천장까지 올라갑니다 — 근력 DC 16, [{"dice": "6d8", "damage_type": "thunder"}], 반경 3, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 자체 몬스터(황혼낙하 3막 — 왕의 시중을 들던 쇠 골렘). 강철 골렘(CR 16)은 이 조우에 너무 세서 돌 골렘을 바탕으로 낮춤. '왕명' 패(kings_order)를 보이면 싸우지 않는다.
+- 나오는 곳: [해시계탑](../02_World_and_Maps/gnomon.md) ×1
+
+## kobold_warrior
+
+**코볼트 전사** (Kobold Warrior) · 작음 용 · 레벨 1 · 도전 지수 0.125 · 경험치 분류 combatant · `data/monsters/kobold_warrior.json:1` · 사용되지 않음
+
+- HP 7 · AC 14 · 이동 6칸 · 무게 15kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 7 민첩 15 건강 9 지능 8 지혜 7 매력 8 · 내성 근력 -2 민첩 +2 건강 -1 지능 -1 지혜 -2 매력 -1
+- 행동: **단검** — both 공격 명중 +4, 사거리 4칸, 1d4+2 관통
+- 특성: 무리 전술 — `{}`
+- 특성: 햇빛 민감 — `{}`
+- 행동 방식: `{"style": "melee", "role": "skirmisher"}`
+- 나오는 곳: 배치 없음
+
+## lamplighter
+
+**점등인 카일렌 모르** (Kailen Mor, the Lamplighter) · 보통 언데드 · 레벨 12 · 도전 지수 9 · 경험치 분류 boss · `data/monsters/lamplighter.json:1` · 구현 완료
+
+- HP 138 · AC 16 · 이동 6칸 · 무게 85kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 18 민첩 12 건강 18 지능 14 지혜 16 매력 16 · 내성 근력 +8 민첩 +1 건강 +8 지능 +2 지혜 +7 매력 +3
+- 기술: 감지 +7
+- 저항: 광휘, 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **등대 휘두르기** — 근접 공격 명중 +8, 사거리 2칸, 2d8+4 타격 + 2d6 광휘
+- 행동: **등불 터뜨리기** — `{"type": "save", "ability": "con", "dc": 16, "range_tiles": 3, "recharge": "5-6", "area": {"shape": "sphere", "radius_tiles": 3}, "fail": [{"type": "damage", "dice": "8d6", "damage_type": "radiant"}], "success": [{"type": "damage", "dice": "8d6", "damage_type": "radiant", "scale": 0.5}]}`
+- 연속 공격 `{"count": 2, "actions": ["lamp_pole"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 1}`
+- 전설 행동: `{"count": 2, "actions": ["lamp_pole"]}`
+- **단계 「카일렌 — 서른일곱 번째 등」**: HP 55% — 「하나만 더 켜면 다 켜집니다. 여러분이 그 하나예요.」 `{"cleanse": true, "cover": {"id": "fire", "radius": 1, "turns": 2}}`
+- **예고 공격 「한 줄 켜기」**: 이 줄부터 켜겠습니다. — 민첩 DC 16, [{"dice": "5d6", "damage_type": "fire"}], 반경 1, 3라운드마다
+- **예고 공격 「모두 켜기」**: 눈부시면 말씀하세요. — 건강 DC 16, [{"dice": "4d8", "damage_type": "radiant"}], 반경 1, 3라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 몬스터(황혼낙하 3막 — 궁의 등 서른일곱 개를 켜던 점등관). 바탕 종 지기(CR 5)를 HP 138·AC 16·두 번 공격 +8·사거리 2칸·등불 터뜨리기(반지름 3칸 8d6 광휘, 재충전 5-6)로 키움 — 9~10레벨 4인 보스(사용자 확인 2026-12-24). 각본의 '사람을 등불로 굳히기'는 뺌.
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립)
+
+## lasko_dunn
+
+**인양꾼 라스코 둔** (Lasko Dunn) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/lasko_dunn.json:1` · 구현 완료
+
+- HP 42 · AC 14 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **갈고리창** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 관통 `{"on_hit": [{"type": "apply_condition", "id": "prone", "save": {"ability": "str", "dc": 12}}]}`
+- 행동: **경쇠뇌** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
+- 연속 공격 `{"count": 2, "actions": ["trident", "light_crossbow"]}`
+- **단계 「라스코 — 통발을 끊는다」**: HP 50% — 「내 물건에 손대지 말랬지!」 `{"blink": "far", "cleanse": true}`
+- **예고 공격 「추 달린 그물」**: 그물 올려! — 민첩 DC 12, [{"dice": "1d6", "damage_type": "bludgeoning"}], 반경 1, 4라운드마다
+- **예고 공격 「기름통 걷어차기」**: 이거나 먹어라! — 민첩 DC 12, [{"dice": "1d6", "damage_type": "acid"}], 반경 1, 3라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체(종골). 바탕 SRD 산적 두목 — 같은 CR 2. 갈고리로 넘어뜨린다(근력 12).
+- 나오는 곳: [종골](../02_World_and_Maps/drowned_bells.md) ×1(중립)
+
+## lg_bask
+
+**간수장 바스크** (Warden Bask) · 보통 언데드 · 레벨 10 · 도전 지수 8 · 경험치 분류 boss · `data/monsters/lg_bask.json:1` · 구현 완료
+
+- HP 128 · AC 17 · 이동 6칸 · 무게 85kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 18 민첩 12 건강 18 지능 14 지혜 16 매력 16 · 내성 근력 +8 민첩 +1 건강 +8 지능 +2 지혜 +7 매력 +3
+- 기술: 감지 +7
+- 저항: 광휘, 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **큰 등 내리치기** — 근접 공격 명중 +9, 사거리 1칸, 2d8+5 타격 + 1d8 광휘
+- 행동: **간수장의 갈고리** — 원거리 공격 명중 +9, 사거리 6칸, 2d6+5 관통
+- 행동: **등불 터뜨리기** — `{"type": "save", "ability": "con", "dc": 16, "range_tiles": 4, "area": {"shape": "sphere", "radius_tiles": 2}, "fail": [{"type": "damage", "dice": "6d6", "damage_type": "radiant"}, {"type": "apply_condition", "id": "blinded", "turns": 1}], "success": [{"type": "damage", "dice": "6d6", "damage_type": "radiant", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["great_lamp", "warden_hook"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 1}`
+- 전설 행동: `{"count": 1, "actions": ["great_lamp"]}`
+- **단계 「바스크 — 등을 끈다」**: HP 50% — 「불을 끄면 여기선 내가 제일 잘 봐.」 `{"cleanse": true, "cover": {"id": "magical_darkness", "radius": 2, "turns": 2}, "conditions": [{"id": "lamp_oiled", "turns": 10}]}`
+- **예고 공격 「쓸고 가는 등불」**: 숨은 놈, 다 보여. — 건강 DC 16, [{"dice": "5d6", "damage_type": "radiant"}], 반경 1, 3라운드마다
+- **예고 공격 「등 기름 끼얹기」**: 타기 전에 비켜 보든가. — 민첩 DC 16, [{"dice": "4d6", "damage_type": "fire"}], 반경 1, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 보스(빛 없는 옥, 9레벨 넷). 바탕 점등인 카일렌 모르(같은 이가 등불을 맡겼다) — 큰 등으로 후려치고, 등을 터뜨려 눈멀게 한다(건강 15). 암시야 없음.
+- 나오는 곳: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×1(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×1
+
+## lg_chainman
+
+**사슬잡이 간수** (Chain-Warder) · 보통 언데드 · 레벨 7 · 도전 지수 5 · 경험치 분류 elite · `data/monsters/lg_chainman.json:1` · 구현 완료
+
+- HP 90 · AC 15 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 15 민첩 14 건강 16 지능 10 지혜 13 매력 15 · 내성 근력 +2 민첩 +2 건강 +3 지능 +0 지혜 +1 매력 +2
+- 기술: 감지 +2, 은신 +2
+- 저항: 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **옥 사슬** — 근접 공격 명중 +7, 사거리 3칸, 1d10+4 타격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "save": {"ability": "str", "dc": 14}}]}`
+- 행동: **사슬 던지기** — 원거리 공격 명중 +6, 사거리 6칸, 1d8+4 타격
+- 연속 공격 `{"count": 2, "actions": ["gaol_chain", "chain_cast"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(빛 없는 옥). 바탕 SRD 와이트 — 암시야 없음. 사슬은 3칸까지 닿고 근력 14에 실패하면 넘어뜨린다. 앞줄 뒤에서 후려 도망을 막는다.
+- 나오는 곳: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×2(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×2
+
+## lg_drowned_convict
+
+**물 밑의 죄수** (Drowned Convict) · 보통 언데드 · 레벨 6 · 도전 지수 4 · 경험치 분류 combatant · `data/monsters/lg_drowned_convict.json:1` · 구현 완료
+
+- HP 58 · AC 14 · 이동 7칸 · 무게 20kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 10 민첩 18 건강 14 지능 8 지혜 12 매력 8 · 내성 근력 +0 민첩 +4 건강 +2 지능 -1 지혜 +1 매력 -1
+- 기술: 은신 +8
+- 저항: 사령, 냉기
+- 취약: 번개
+- 면역: 독
+- 상태 면역: 중독, 공포
+- 행동: **끌어당기는 손** — 근접 공격 명중 +6, 사거리 1칸, 1d8+4 타격 + 1d6 냉기 `{"on_hit": [{"type": "apply_condition", "id": "wet"}]}`
+- 연속 공격 `{"count": 2, "actions": ["drag_under"]}`
+- 보너스 행동: **그늘에 녹기** — `{"kind": "bonus_action", "options": ["hide"]}`
+- 특성: 빛 민감 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(빛 없는 옥 물 감옥). 바탕 깊은 그림자 — 물에서 오래 식어 냉기, 번개에 약하다. 빛 민감 그대로: 여기서는 등불이 무기다.
+- 나오는 곳: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×5
+
+## lg_taul
+
+**형리 타울** (Taul the Headsman) · 보통 인간형 · 레벨 8 · 도전 지수 5 · 경험치 분류 miniboss · `data/monsters/lg_taul.json:1` · 구현 완료
+
+- HP 112 · AC 14 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 20 민첩 12 건강 18 지능 10 지혜 14 매력 10 · 내성 근력 +8 민첩 +1 건강 +7 지능 +0 지혜 +2 매력 +0
+- 행동: **형리의 도끼** — 근접 공격 명중 +8, 사거리 1칸, 1d12+5 참격
+- 행동: **손도끼 던지기** — 원거리 공격 명중 +7, 사거리 6칸, 1d6+5 참격
+- 연속 공격 `{"count": 2, "actions": ["headsmans_axe", "thrown_hatchet"]}`
+- **단계 「타울 — 두건을 벗는다」**: HP 50% — 「얼굴 보고 하는 건 오랜만이군.」 `{"cleanse": true, "conditions": [{"id": "oathless", "turns": 10}]}`
+- **예고 공격 「내려치는 자리」**: 거기 무릎 꿇어. 금방 끝나. — 민첩 DC 15, [{"dice": "4d12", "damage_type": "slashing"}], 반경 0, 3라운드마다
+- **예고 공격 「도끼 돌리기」**: 다 같이 서 있으면 편하지. — 민첩 DC 15, [{"dice": "4d8", "damage_type": "slashing"}], 반경 2, 3라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(빛 없는 옥). 왕의 마지막 형리 — 사람이다. 맹세를 받아 풀면 배수로에서 함께 싸우고, 그냥 풀면 하던 일을 마치러 온다.
+- 나오는 곳: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×2(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×1
+
+## lg_turnkey
+
+**등불 간수** (Lamplit Turnkey) · 보통 언데드 · 레벨 6 · 도전 지수 4 · 경험치 분류 combatant · `data/monsters/lg_turnkey.json:1` · 구현 완료
+
+- HP 76 · AC 15 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 15 민첩 14 건강 16 지능 10 지혜 13 매력 15 · 내성 근력 +2 민첩 +2 건강 +3 지능 +0 지혜 +1 매력 +2
+- 기술: 감지 +2, 은신 +2
+- 저항: 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **간수의 철퇴** — 근접 공격 명중 +7, 사거리 1칸, 2d6+4 타격 + 1d6 광휘
+- 행동: **불티 뿌리기** — 원거리 공격 명중 +6, 사거리 8칸, 2d6+2 화염
+- 연속 공격 `{"count": 2, "actions": ["turnkey_mace", "lamp_throw"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체(빛 없는 옥, 3막 9레벨). 바탕 SRD 와이트 — 암시야를 뺐다(등불이 닿는 곳만 본다). 철퇴 + 등불 광휘. 밤의 반만 들어온 옥에서 굳다 만 몸.
+- 나오는 곳: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×7(중립), [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×12
+
+## long_shadow
+
+**늘어진 그림자** (Long Shadow) · 보통 언데드 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/long_shadow.json:1` · 구현 완료
+
+- HP 16 · AC 12 · 이동 7칸 · 무게 20kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 8 민첩 15 건강 12 지능 6 지혜 10 매력 6 · 내성 근력 -1 민첩 +2 건강 +1 지능 -2 지혜 +0 매력 -2
+- 기술: 은신 +6
+- 저항: 사령, 냉기
+- 면역: 독
+- 상태 면역: 중독, 공포
+- 행동: **차가운 손** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 사령
+- 보너스 행동: **그늘에 녹기** — `{"kind": "bonus_action", "options": ["hide"]}`
+- 특성: 빛 민감 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 몬스터(황혼낙하 — 황혼에 몸보다 길게 늘어진 그림자). 바탕 SRD 구울(Ghoul)을 CR 1/2로 낮춤(HP 16·마비 없음) + 은신(어둠 속 숨기). 밝은 빛 아래 공격 불리(light_sensitivity) — 횃불·빛 주문이 해법.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×6, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×4(중립), [언덕길](../02_World_and_Maps/ember_road.md) ×7, [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×3(중립), [일곱째 관문](../02_World_and_Maps/seventh_gate.md) ×6
+
+## marok_els
+
+**마로크 엘스** (Marok Els) · 보통 인간형 · 레벨 9 · 도전 지수 7 · 경험치 분류 miniboss · `data/monsters/marok_els.json:1` · 구현 완료
+
+- HP 98 · AC 18 · 이동 6칸 · 무게 75kg · 시야 8칸
+- 능력치 근력 18 민첩 11 건강 16 지능 12 지혜 14 매력 16 · 내성 근력 +4 민첩 +0 건강 +6 지능 +1 지혜 +5 매력 +6
+- 기술: 운동 +7, 위협 +6, 감지 +5
+- 상태 면역: 공포
+- 행동: **재의 대검** — 근접 공격 명중 +7, 사거리 1칸, 2d6+4 참격 + 1d8 광휘
+- 행동: **중쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 2d10 관통 + 1d8 광휘
+- 연속 공격 `{"count": 2, "actions": ["greatsword", "heavy_crossbow"]}`
+- **단계 「마로크 — 재망토를 부른다」**: HP 50% — 「재망토! 내 뒤로 서라. 아직 안 끝났다.」 `{"cleanse": true, "minions": [{"monster": "ashcloak_knight", "count": 1}]}`
+- **예고 공격 「단장의 돌진」**: 비켜라. 두 번 말하지 않는다. — 근력 DC 15, [{"dice": "3d8", "damage_type": "radiant"}], 반경 1, 3라운드마다
+- **예고 공격 「재빛 일제 사격」**: 쏴라! — 민첩 DC 15, [{"dice": "3d8", "damage_type": "piercing"}], 반경 1, 3라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 인물(황혼낙하 — 재망토 단장 마로크 엘스, 61세 인간 팔라딘). 바탕 SRD 기사(Knight) — 대검 + 광휘 1d8, CR 7 체급(HP 98·AC 18). 2막 야영지 대화 실패 시 보스. 시뮬(2026-12-18)로 공격 3회 → 2회.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립)
+
+## mother_cap
+
+**어미버섯** (The Mother Cap) · 큼 식물 · 레벨 9 · 도전 지수 7 · 경험치 분류 miniboss · `data/monsters/mother_cap.json:1` · 구현 완료
+
+- HP 150 · AC 14 · 이동 0칸 · 무게 300kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 20 민첩 6 건강 18 지능 14 지혜 16 매력 14 · 내성 근력 +8 민첩 -2 건강 +7 지능 +2 지혜 +6 매력 +2
+- 취약: 화염
+- 면역: 독
+- 상태 면역: 중독, 실명
+- 행동: **갓 내리치기** — 근접 공격 명중 +8, 사거리 3칸, 2d8+5 타격 + 1d8 독
+- 행동: **꿈의 가시** — 원거리 공격 명중 +7, 사거리 12칸, 3d8 정신
+- 행동: **꿈 홀씨** — `{"type": "save", "ability": "wis", "dc": 14, "range_tiles": 12, "area": {"shape": "sphere", "radius_tiles": 3}, "fail": [{"type": "damage", "dice": "3d8", "damage_type": "psychic"}, {"type": "apply_condition", "id": "slowed", "turns": 1}], "success": [{"type": "damage", "dice": "3d8", "damage_type": "psychic", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["cap_slam", "dream_lance"]}`
+- 전설 행동: `{"count": 1, "actions": ["dream_lance"]}`
+- **단계 「어미버섯이 새끼를 부른다 — 살아 있는 동안 굳은살이 피해를 막는다」**: HP 60% — `{"minions": [{"monster": "spore_piper", "count": 1}], "ward": true}`
+- **단계 「갓이 찢어진다」**: HP 25% — `{"cover": {"id": "stinking_cloud", "radius": 2, "turns": 3}}`
+- **예고 공격 「깊은 숨」**: 갓이 부풀어 오릅니다. 밑동에 바짝 붙거나 멀리 물러나야 합니다 — 건강 DC 14, [{"dice": "4d8", "damage_type": "psychic"}], 반경 5, 3라운드마다
+- **예고 공격 「뿌리 솟기」**: 발밑의 흙이 들썩입니다 — 민첩 DC 14, [{"dice": "3d8", "damage_type": "piercing"}], 반경 1, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 우두머리(옛 굴, 7레벨 넷). 제자리에서 움직이지 않는다. 큰 뿌리 둘을 끊으면 내리치기 주사위가 준다. 가스 찬 버섯·불에 약하다. 꿈 홀씨는 지혜 14(재충전 5-6), 전설 1.
+- 나오는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×1
+
+## noon_acolyte
+
+**한낮의 수사** (Brother of the Noon) · 보통 인간형 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/noon_acolyte.json:1` · 구현 완료
+
+- HP 17 · AC 12 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 14 민첩 10 건강 12 지능 10 지혜 14 매력 11 · 내성 근력 +2 민첩 +0 건강 +1 지능 +0 지혜 +2 매력 +0
+- 기술: 의학 +4, 종교 +2
+- 행동: **철퇴** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 타격
+- 행동: **손거울** — 원거리 공격 명중 +4, 사거리 10칸, 2d6 광휘
+- 주문: `{"ability": "wis", "at_will": ["light", "thaumaturgy"], "uses": [{"id": "divine_aid", "per_day": 1, "spells": ["bless", "healing_word", "sanctuary"], "cost": "bonus_action", "name": {"ko": "신성한 도움", "en": "Divine Aid"}}]}`
+- 행동 방식: `{"role": "support"}`
+- 원본 메모: 자체(한낮 수도원). 바탕 SRD 사제 시종 — CR 1/2. 손거울로 광휘를 쏘고 동료를 북돋운다.
+- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×4(중립)
+
+## noon_warden
+
+**한낮의 파수 수사** (Noon Warden) · 보통 인간형 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/noon_warden.json:1` · 구현 완료
+
+- HP 24 · AC 14 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 15 민첩 11 건강 14 지능 10 지혜 13 매력 10 · 내성 근력 +2 민첩 +0 건강 +2 지능 +0 지혜 +1 매력 +0
+- 기술: 의학 +4, 종교 +2
+- 행동: **해받이 창** — 근접 공격 명중 +4, 사거리 2칸, 1d8+2 관통 + 1d4 광휘
+- 행동 방식: `{"style": "melee", "role": "defender"}`
+- 원본 메모: 자체(한낮 수도원). 바탕 SRD 사제 시종 — CR 1로 올린 창잡이. 창끝의 빛은 광휘.
+- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×7(중립)
+
+## noonhold_wyvern
+
+**벼랑의 푸른 어미** (The Blue Mother of the Cliff) · 큼 용 · 레벨 6 · 도전 지수 5 · 경험치 분류 miniboss · `data/monsters/noonhold_wyvern.json:1` · 구현 완료
+
+- HP 126 · AC 14 · 이동 6칸 · 무게 450kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 18 민첩 12 건강 15 지능 5 지혜 13 매력 7 · 내성 근력 +4 민첩 +1 건강 +2 지능 -3 지혜 +1 매력 -2
+- 기술: 감지 +4
+- 행동: **물기** — 근접 공격 명중 +7, 사거리 1칸, 2d8+4 관통
+- 행동: **독침** — 근접 공격 명중 +7, 사거리 2칸, 1d8+4 관통 + 4d6 독
+- 행동: **벼랑 날갯짓** — `{"type": "save", "ability": "str", "dc": 14, "range_tiles": 4, "area": {"shape": "cone", "length_tiles": 4}, "fail": [{"type": "damage", "dice": "3d6", "damage_type": "bludgeoning"}, {"type": "push", "tiles": 2}], "success": [{"type": "damage", "dice": "3d6", "damage_type": "bludgeoning", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["bite", "sting"]}`
+- 전설 행동: `{"count": 1, "actions": ["sting"]}`
+- **단계 「어미가 날아오른다」**: HP 50% — `{"blink": "far", "cleanse": true}`
+- **예고 공격 「내리꽂기」**: 그림자가 머리 위를 맴돕니다 — 민첩 DC 14, [{"dice": "2d8", "damage_type": "slashing"}], 반경 1, 4라운드마다
+- **예고 공격 「독 뿌리기」**: 꼬리 끝에서 독이 흐릅니다 — 건강 DC 14, [{"dice": "2d6", "damage_type": "poison"}], 반경 1, 4라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 우두머리(한낮 수도원, 4레벨 넷). 바탕 SRD 와이번 — CR 5로 낮춤. 전설적 행동 1. 날갯짓은 두 칸 밀친다(근력 14): 낭떠러지를 등지지 말 것. 배의 상처 때문에 알을 잃은 뒤로 더 사납다. 비행은 생략.
+- 나오는 곳: [한낮 수도원](../02_World_and_Maps/noonhold.md) ×2
+
+## odric_vartan
+
+**오드릭 바르탄** (Odric Vartan) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/odric_vartan.json:1` · 구현 완료
+
+- HP 58 · AC 16 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 위협 +4, 기만 +4
+- 행동: **장검** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 참격
+- 행동: **경쇠뇌** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
+- 연속 공격 `{"count": 2, "actions": ["longsword", "light_crossbow"]}`
+- **예고 공격 「일제 사격 명령」**: 저기다. 셋에 쏜다. — 민첩 DC 12, [{"dice": "2d6", "damage_type": "piercing"}], 반경 1, 3라운드마다
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 인물(황혼낙하 — 오드릭 바르탄, 영주). 바탕 SRD 산적 두목(Bandit Captain) CR 2 — 장검·흉갑(AC 16, HP 58). 헌납의 밤 지휘관, 맵 retreat로 HP 절반에 물러난다.
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×1(중립)
+
+## ogre
+
+**오우거** (Ogre) · 큼 거인 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/ogre.json:1` · 구현 완료
+
+- HP 68 · AC 11 · 이동 8칸 · 무게 300kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 19 민첩 8 건강 16 지능 5 지혜 7 매력 7 · 내성 근력 +4 민첩 -1 건강 +3 지능 -3 지혜 -2 매력 -2
+- 행동: **대형 곤봉** — 근접 공격 명중 +6, 사거리 1칸, 2d8+4 타격
+- 행동: **투창** — both 공격 명중 +6, 사거리 6칸, 2d6+4 관통
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 나오는 곳: [무너진 초소](../02_World_and_Maps/fallen_watch.md) ×2
+
+## osrel
+
+**부원장 오스렐** (Vice-Director Osrel) · 보통 인간형 · 레벨 8 · 도전 지수 6 · 경험치 분류 miniboss · `data/monsters/osrel.json:1` · 구현 완료
+
+- HP 72 · AC 15 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 9 민첩 14 건강 11 지능 17 지혜 12 매력 11 · 내성 근력 -1 민첩 +2 건강 +0 지능 +6 지혜 +4 매력 +0
+- 기술: 비전학 +6, 역사 +6, 감지 +4
+- 행동: **비전 파열** — 원거리 공격 명중 +6, 사거리 12칸, 3d8+3 역장
+- 행동: **비전 파열** — 근접 공격 명중 +6, 사거리 1칸, 3d8+3 역장
+- 연속 공격 `{"count": 2, "actions": ["arcane_burst", "arcane_burst_melee"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 1}`
+- 주문: `{"ability": "int", "dc": 14, "attack": 6, "at_will": ["light"], "uses": [{"id": "fireball", "per_day": 1, "spells": ["fireball"]}, {"id": "slow", "per_day": 1, "spells": ["slow"]}, {"id": "misty_step", "per_day": 3, "spells": ["misty_step"], "cost": "bonus_action"}]}`
+- 전설 행동: `{"count": 1, "actions": ["arcane_burst", "arcane_burst_melee"]}`
+- **단계 「오스렐 — 자리를 바꾼다」**: HP 60% — 「계산은 이미 끝났습니다. 여러분 자리도 정해 두었고요.」 `{"cleanse": true, "cover": {"id": "fog", "radius": 2, "turns": 2}, "blink": "far"}`
+- **단계 「오스렐 — 마지막 수식」**: HP 30% — 「한 줄만, 한 줄만 더 쓰면 돼!」 `{"blink": "far"}`
+- **예고 공격 「별자리 못 박기」**: 거기, 그리고 거기. — 민첩 DC 15, [{"dice": "3d8", "damage_type": "radiant"}], 반경 1, 3라운드마다
+- **예고 공격 「느린 궤도」**: 시간은 원을 그립니다. — 민첩 DC 15, [{"dice": "3d8", "damage_type": "force"}], 반경 2, 2라운드마다 · 단계 2부터
+- 행동 방식: `{"role": "caster"}`
+- 원본 메모: 황혼 물든 천문원의 부원장. 바탕 SRD 5.2 마법사(Mage, CR 6) — 비전 파열 연속 공격 3회를 2회로, 콘 오브 콜드 대신 느려짐·화염구 하루 1회(사용자 확인 2026-12-23).
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립), [옛 천문관](../02_World_and_Maps/old_observatory.md) ×1
+
+## otherworldly_steed
+
+**이계의 탈것** (Otherworldly Steed) · 큼 천상 · 레벨 1 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/otherworldly_steed.json:1` · 구현 완료
+
+- HP 25 · AC 12 · 이동 12칸 · 무게 450kg · 시야 8칸 · {"darkvision_tiles": 0}
+- 능력치 근력 18 민첩 12 건강 14 지능 6 지혜 12 매력 8 · 내성 근력 +4 민첩 +1 건강 +2 지능 -2 지혜 +1 매력 -1
+- 행동: **이계의 강타** — 근접 공격 명중 +5, 사거리 1칸, 1d8+2 광휘
+- 특성: 생명의 유대 — 1차 생략(시전자 회복 공유).
+- 행동 방식: `{"style": "melee", "role": "defender"}`
+- 원본 메모: 탈것 찾기 소환(천상체 형태 고정). AC = 10 + 주문 레벨, HP = 5 + 10 × 주문 레벨, 강타 명중 = 시전자 주문 공격 보너스, 피해 1d8 + 주문 레벨(소환 때 정함). 올라타기 없음(BG3식 동료).
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
+
+## owl
+
+**올빼미** (Owl) · 아주 작음 짐승 · 레벨 1 · 도전 지수 0 · 경험치 분류 pack · `data/monsters/owl.json:1` · 구현 완료
+
+- HP 1 · AC 11 · 이동 1칸 · 무게 1kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 3 민첩 13 건강 8 지능 2 지혜 12 매력 7 · 내성 근력 -4 민첩 +1 건강 -1 지능 -4 지혜 +1 매력 -2
+- 행동: **발톱** — 근접 공격 명중 +3, 사거리 1칸, 1 참격
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 사역마(Find Familiar) 형태. 비행 속도 60피트 = 12칸(비행 상태로 처리), 스쳐 날기(기회 공격 없음)는 비행 상태로 대체.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/wild_companion.gd`, `scripts/rules/effects/summon.gd`
+
+## owlbear
+
+**아울베어** (Owlbear) · 큼 괴수 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/owlbear.json:1` · 구현 완료
+
+- HP 59 · AC 13 · 이동 8칸 · 무게 400kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 20 민첩 12 건강 17 지능 3 지혜 12 매력 7 · 내성 근력 +5 민첩 +1 건강 +3 지능 -4 지혜 +1 매력 -2
+- 기술: 감지 +4
+- 행동: **찢기** — 근접 공격 명중 +7, 사거리 1칸, 2d8+5 참격
+- 연속 공격 `{"count": 2, "actions": ["rend"]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## panther
+
+**표범** (Panther) · 보통 짐승 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 zero · `data/monsters/panther.json:1` · 구현 완료
+
+- HP 45 · AC 13 · 이동 10칸 · 무게 60kg · 시야 8칸 · {"darkvision_tiles": 8}
+- 능력치 근력 14 민첩 16 건강 10 지능 3 지혜 14 매력 7 · 내성 근력 +2 민첩 +3 건강 +0 지능 -4 지혜 +2 매력 -2
+- 행동: **발톱** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 참격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "medium"}]}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 원본 메모: SRD 표범, HP는 BG3 야생 형상 45.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## pit_fiend
+
+**구덩이 악마** (Pit Fiend) · 큼 악마 · 레벨 12 · 도전 지수 20 · 경험치 분류 boss · `data/monsters/pit_fiend.json:1` · 사용되지 않음
+
+- HP 337 · AC 21 · 이동 6칸 · 무게 3000kg · 시야 8칸
+- 능력치 근력 26 민첩 14 건강 24 지능 22 지혜 18 매력 24 · 내성 근력 +8 민첩 +8 건강 +7 지능 +6 지혜 +10 매력 +7
+- 기술: 감지 +10
+- 저항: 냉기
+- 면역: 화염, 독
+- 상태 면역: 중독
+- 행동: **물기** — 근접 공격 명중 +14, 사거리 2칸, 3d6+8 관통 `{"on_hit": [{"type": "apply_condition", "id": "pit_fiend_poison", "turns": 10, "save": {"ability": "con", "dc": 21}}]}`
+- 행동: **악마의 발톱** — 근접 공격 명중 +14, 사거리 2칸, 4d8+8 사령
+- 행동: **불꽃 철퇴** — 근접 공격 명중 +14, 사거리 2칸, 4d6+8 역장 + 6d6 화염
+- 행동: **지옥불** — `{"type": "save", "ability": "dex", "dc": 21, "range_tiles": 12, "recharge": "5-6", "area": {"shape": "sphere", "radius_tiles": 4}, "fail": [{"type": "damage", "dice": "10d6", "damage_type": "fire"}], "success": [{"type": "damage", "dice": "10d6", "damage_type": "fire", "scale": 0.5}]}`
+- 연속 공격 `{"count": 4, "actions": ["bite", "devilish_claw", "fiery_mace"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 4}`
+- 특성: 마법 저항 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 지옥불: 5레벨 화염구 한 번(원문 두 번·재충전 4~6 → 5~6). 공포 오라·비행은 1차 생략. 물기 독: 턴 시작 6d6(회복 불가는 생략). 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## pit_houndmaster
+
+**개 부리는 이 오슬로** (Oslo the Houndmaster) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/pit_houndmaster.json:1` · 구현 완료
+
+- HP 70 · AC 15 · 이동 6칸 · 무게 80kg · 시야 8칸
+- 능력치 근력 15 민첩 16 건강 14 지능 14 지혜 11 매력 14 · 내성 근력 +4 민첩 +5 건강 +2 지능 +2 지혜 +2 매력 +2
+- 기술: 운동 +2, 기만 +2
+- 행동: **투기장 채찍** — 근접 공격 명중 +5, 사거리 3칸, 1d6+3 참격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "save": {"ability": "str", "dc": 13}}]}`
+- 연속 공격 `{"count": 2, "actions": ["pit_whip"]}`
+- **단계 「오슬로 — 휘파람」**: HP 50% — 「하나 더 있었지. 이리 와!」 `{"minions": [{"monster": "glass_hound", "count": 1}]}`
+- **예고 공격 「고기 던지기」**: 저기다! 저 놈이 저녁밥이야! — 민첩 DC 13, [{"dice": "2d6", "damage_type": "slashing"}], 반경 1, 3라운드마다
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체(하루장터 투기장 첫 판). CR 2 — 채찍(세 칸)으로 묶어 개에게 넘긴다(근력 13, 넘어짐).
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×1
+
+## priest
+
+**사제** (Priest) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/priest.json:1` · 구현 완료
+
+- HP 38 · AC 13 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 15}
+- 능력치 근력 16 민첩 10 건강 12 지능 13 지혜 16 매력 13 · 내성 근력 +3 민첩 +0 건강 +1 지능 +1 지혜 +3 매력 +1
+- 기술: 의학 +7, 감지 +5, 종교 +5
+- 행동: **철퇴** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 타격 + 2d4 광휘
+- 행동: **광휘의 불꽃** — 원거리 공격 명중 +5, 사거리 12칸, 2d10 광휘
+- 연속 공격 `{"count": 2, "actions": ["mace", "radiant_flame"]}`
+- 주문: `{"ability": "wis", "at_will": ["light", "thaumaturgy"], "uses": [{"id": "spirit_guardians", "per_day": 1, "spells": ["spirit_guardians"]}, {"id": "divine_aid", "per_day": 3, "spells": ["bless", "healing_word", "lesser_restoration"], "cost": "bonus_action", "name": {"ko": "신성한 도움", "en": "Divine Aid"}}]}`
+- 행동 방식: `{"role": "support"}`
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×1, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×5(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×3, [해시계탑](../02_World_and_Maps/gnomon.md) ×3(중립), [해시계탑](../02_World_and_Maps/gnomon.md) ×1, [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×4(중립), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×1, [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) ×1(중립)
+
+## priest_acolyte
+
+**사제 시종** (Priest Acolyte) · 보통 인간형 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/priest_acolyte.json:1` · 구현 완료
+
+- HP 11 · AC 13 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 14 민첩 10 건강 12 지능 10 지혜 14 매력 11 · 내성 근력 +2 민첩 +0 건강 +1 지능 +0 지혜 +2 매력 +0
+- 기술: 의학 +4, 종교 +2
+- 행동: **철퇴** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 타격 + 1d4 광휘
+- 행동: **광휘의 불꽃** — 원거리 공격 명중 +4, 사거리 12칸, 2d6 광휘
+- 주문: `{"ability": "wis", "at_will": ["light", "thaumaturgy"], "uses": [{"id": "divine_aid", "per_day": 1, "spells": ["bless", "healing_word", "sanctuary"], "cost": "bonus_action", "name": {"ko": "신성한 도움", "en": "Divine Aid"}}]}`
+- 행동 방식: `{"role": "support"}`
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×6(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×4, [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×2, [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×6(중립), [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×3, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×3(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×1 · 보스 단계가 부름: `high_priest_bruna`, `serei_dahm`
+
+## remorhaz
+
+**레모라즈** (Remorhaz) · 거대 괴수 · 레벨 11 · 도전 지수 11 · 경험치 분류 combatant · `data/monsters/remorhaz.json:1` · 사용되지 않음
+
+- HP 195 · AC 17 · 이동 8칸 · 무게 5000kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 24 민첩 13 건강 21 지능 4 지혜 10 매력 5 · 내성 근력 +7 민첩 +1 건강 +5 지능 -3 지혜 +0 매력 -3
+- 면역: 냉기, 화염
+- 행동: **물기** — 근접 공격 명중 +11, 사거리 2칸, 2d10+7 관통 + 4d6 화염 `{"on_hit": [{"type": "apply_condition", "id": "restrained", "escape_dc": 17, "max_size": "large"}]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 열기 오라(턴 끝 1칸 3d10 화염)·삼키기·굴착은 1차 생략. 붙잡기는 속박(탈출 DC 17). 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## saber_toothed_tiger
+
+**검치호랑이** (Saber-Toothed Tiger) · 큼 짐승 · 레벨 4 · 도전 지수 2 · 경험치 분류 combatant · `data/monsters/saber_toothed_tiger.json:1` · 구현 완료
+
+- HP 52 · AC 13 · 이동 8칸 · 무게 300kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 18 민첩 17 건강 15 지능 3 지혜 12 매력 8 · 내성 근력 +6 민첩 +5 건강 +2 지능 -4 지혜 +1 매력 -1
+- 기술: 감지 +5, 은신 +7
+- 행동: **찢기** — 근접 공격 명중 +6, 사거리 1칸, 2d6+4 참격
+- 연속 공격 `{"count": 2, "actions": ["rend"]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 도움닫기 도약(25피트)은 도약 규칙으로 생략. 달 회합 야생 형상 형태.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## salome_vayne
+
+**조합장 살로메 바인** (Guildmaster Salome Vayne) · 보통 인간형 · 레벨 7 · 도전 지수 5 · 경험치 분류 miniboss · `data/monsters/salome_vayne.json:1` · 구현 완료
+
+- HP 76 · AC 15 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 9 민첩 14 건강 14 지능 17 지혜 14 매력 18 · 내성 근력 -1 민첩 +2 건강 +5 지능 +6 지혜 +5 매력 +4
+- 기술: 비전학 +5, 역사 +5
+- 행동: **모래 바늘** — 원거리 공격 명중 +7, 사거리 12칸, 2d10+3 사령
+- 행동: **셈 지팡이** — 근접 공격 명중 +7, 사거리 1칸, 1d8+4 타격 + 1d8 사령
+- 행동: **큰 체질** — `{"type": "save", "ability": "con", "dc": 14, "range_tiles": 9, "area": {"shape": "sphere", "radius_tiles": 3}, "fail": [{"type": "damage", "dice": "3d8", "damage_type": "necrotic"}, {"type": "apply_condition", "id": "slowed", "turns": 1}], "success": [{"type": "damage", "dice": "3d8", "damage_type": "necrotic", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["sand_needle", "cane"]}`
+- 주문: `{"ability": "cha", "dc": 14, "attack": 7, "at_will": ["light"], "uses": [{"id": "hold_person", "per_day": 1, "spells": ["hold_person"]}, {"id": "misty_step", "per_day": 2, "spells": ["misty_step"], "cost": "bonus_action"}]}`
+- 전설 행동: `{"count": 1, "actions": ["sand_needle"]}`
+- **단계 「살로메 — 빌린 시간을 거둔다: 조합원이 서 있는 동안 상처가 미뤄진다」**: HP 35% — 「내 상처는 저 사람 장부에 달아 두렴.」 `{"minions": [{"monster": "hourglass_guard", "count": 1}], "ward": true}`
+- **예고 공격 「만기일」**: 발밑을 보렴. 기한이 다 됐어. — 건강 DC 13, [{"dice": "2d6", "damage_type": "necrotic"}], 반경 1, 3라운드마다
+- **예고 공격 「멈춘 한 시간」**: 한 시간만 빌려 갈게. — 지혜 DC 14, [{"dice": "1d8", "damage_type": "necrotic"}], 반경 2, 4라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "skirmisher", "role": "caster"}`
+- 원본 메모: 자체 우두머리(하루장터). CR 5 — 시간을 덜어 낸다: 모래 바늘 둘, 체질(건강 14·반경 3·느려짐), 붙들기 1회. 한 번에 라운드당 전설 1회. HP 1/5이면 물러나겠다고 말한다(베면 죽는다).
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×2
+
+## salvage_diver
+
+**인양꾼 잠수꾼** (Salvage Diver) · 보통 인간형 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/salvage_diver.json:1` · 구현 완료
+
+- HP 18 · AC 13 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 11 민첩 12 건강 12 지능 10 지혜 10 매력 10 · 내성 근력 +0 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
+- 행동: **갈고리 작살** — 근접 공격 명중 +4, 사거리 2칸, 1d6+2 관통
+- 행동: **경쇠뇌** — 원거리 공격 명중 +4, 사거리 12칸, 1d8+2 관통
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체(종골). 바탕 SRD 산적 — CR 1/2. 갈고리 작살로 끌어당겨 넘어뜨린다(근력 11).
+- 나오는 곳: [종골](../02_World_and_Maps/drowned_bells.md) ×4(중립)
+
+## sand_golem
+
+**저울 골렘** (Scale Golem) · 큼 구조체 · 레벨 6 · 도전 지수 5 · 경험치 분류 elite · `data/monsters/sand_golem.json:1` · 구현 완료
+
+- HP 130 · AC 16 · 이동 6칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 22 민첩 9 건강 20 지능 3 지혜 11 매력 1 · 내성 근력 +6 민첩 -1 건강 +5 지능 -4 지혜 +0 매력 -5
+- 취약: 천둥
+- 면역: 독
+- 상태 면역: 매혹, 공포, 마비, 석화, 중독
+- 행동: **저울 팔** — 근접 공격 명중 +7, 사거리 2칸, 2d6+4 타격
+- 행동: **쏟아지는 모래** — `{"type": "save", "ability": "dex", "dc": 14, "range_tiles": 0, "area": {"shape": "cone", "length_tiles": 3}, "fail": [{"type": "damage", "dice": "3d6", "damage_type": "necrotic"}, {"type": "apply_condition", "id": "slowed", "turns": 1}], "success": [{"type": "damage", "dice": "3d6", "damage_type": "necrotic", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["scale_arm"]}`
+- **단계 「유리 몸에 금이 간다」**: HP 50% — `{"temp_hp": 15, "cover": {"id": "fog", "radius": 2, "turns": 2}}`
+- **예고 공격 「모래시계 뒤집기」**: 몸통이 천천히 뒤집힙니다 — 근력 DC 14, [{"dice": "4d6", "damage_type": "necrotic"}], 반경 3, 3라운드마다
+- **예고 공격 「유리 비」**: 깨진 유리가 떠오릅니다 — 민첩 DC 14, [{"dice": "5d6", "damage_type": "slashing"}], 반경 1, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 자체(하루장터 금고·투기장 둘째 판). 바탕 왕의 골렘 — CR 5로 낮춤(HP 130·AC 16). 모래가 든 유리 몸 — 천둥 취약, 쏟아지는 모래(민첩 14, 원뿔 3, 1턴 느려짐, 재충전 5-6).
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×2
+
+## sand_weigher
+
+**모래 재는 이** (Sand Weigher) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/sand_weigher.json:1` · 구현 완료
+
+- HP 36 · AC 13 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"passive_perception": 12}
+- 능력치 근력 9 민첩 14 건강 12 지능 16 지혜 12 매력 11 · 내성 근력 -1 민첩 +2 건강 +1 지능 +5 지혜 +3 매력 +0
+- 기술: 비전학 +5, 역사 +5
+- 행동: **모래 바늘** — 원거리 공격 명중 +5, 사거리 12칸, 2d8+3 사령
+- 행동: **지팡이** — 근접 공격 명중 +4, 사거리 1칸, 1d8+2 타격
+- 행동: **덜어 내기** — `{"type": "save", "ability": "con", "dc": 13, "range_tiles": 9, "area": {"shape": "sphere", "radius_tiles": 2}, "fail": [{"type": "damage", "dice": "2d8", "damage_type": "necrotic"}, {"type": "apply_condition", "id": "slowed", "turns": 1}], "success": [{"type": "damage", "dice": "2d8", "damage_type": "necrotic", "scale": 0.5}], "recharge": "5-6"}`
+- 행동 방식: `{"style": "skirmisher", "role": "caster"}`
+- 원본 메모: 자체(하루장터). 바탕 황혼 마법사 — CR 2로 낮추고 주문 대신 '덜어 내기'(건강 13, 반경 2, 1턴 느려짐, 재충전 5-6).
+- 나오는 곳: [하루장터](../02_World_and_Maps/lent_market.md) ×1(중립), [하루장터](../02_World_and_Maps/lent_market.md) ×4
+
+## sayra_bell
+
+**재망토 부관 사이라** (Ashcloak Lieutenant Sayra) · 보통 인간형 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/sayra_bell.json:1` · 구현 완료
+
+- HP 45 · AC 15 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 12 민첩 17 건강 14 지능 12 지혜 14 매력 13 · 내성 근력 +3 민첩 +5 건강 +2 지능 +1 지혜 +2 매력 +1
+- 기술: 감지 +4, 은신 +5, 운동 +3
+- 행동: **소검** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 관통
+- 행동: **장궁** — 원거리 공격 명중 +5, 사거리 12칸, 1d8+3 관통
+- 연속 공격 `{"count": 2, "actions": ["longbow", "shortsword"]}`
+- **예고 공격 「표적 화살」**: 움직이지 마. 빗나가면 아파. — 민첩 DC 12, [{"dice": "2d6", "damage_type": "piercing"}], 반경 1, 3라운드마다
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 인물(황혼낙하 — 사이라 벨, 하프엘프 파이터). 바탕 SRD 산적 두목(Bandit Captain) CR 2 — 활 쪽으로 돌림(다중 공격 활 2). 1막 매복 지휘관, 맵 retreat로 HP 절반에 물러난다.
+- 나오는 곳: [언덕길](../02_World_and_Maps/ember_road.md) ×1
+
+## sayra_foe
+
+**사이라 벨** (Sayra Bell) · 보통 인간형 · 레벨 11 · 도전 지수 8 · 경험치 분류 boss · `data/monsters/sayra_foe.json:1` · 구현 완료
+
+- HP 95 · AC 17 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 12 민첩 20 건강 14 지능 12 지혜 16 매력 13 · 내성 근력 +5 민첩 +9 건강 +2 지능 +1 지혜 +3 매력 +1
+- 기술: 감지 +7, 은신 +9, 운동 +5
+- 행동: **소검** — 근접 공격 명중 +9, 사거리 1칸, 1d6+5 관통 + 1d8 관통
+- 행동: **장궁** — 원거리 공격 명중 +9, 사거리 12칸, 1d8+5 관통 + 1d8 관통
+- 연속 공격 `{"count": 3, "actions": ["longbow", "shortsword"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 1}`
+- 전설 행동: `{"count": 2, "actions": ["longbow", "shortsword"]}`
+- **단계 「사이라 — 안개로 숨는다」**: HP 50% — 「가까이 오지 마. 활이 먼저 울어.」 `{"cleanse": true, "cover": {"id": "fog", "radius": 2, "turns": 3}, "blink": "far", "conditions": [{"id": "invisible", "turns": 1}]}`
+- **예고 공격 「하늘로 쏜 화살」**: 올려다보지 마. — 민첩 DC 16, [{"dice": "4d6", "damage_type": "piercing"}], 반경 1, 3라운드마다
+- **예고 공격 「발을 묶는 화살비」**: 발밑을 봐. 늦었겠지만. — 민첩 DC 16, [{"dice": "4d6", "damage_type": "piercing"}], 반경 1, 3라운드마다 · 단계 1부터
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 인물(황혼낙하 3막 — 꼭대기에서 활을 겨눈 사이라, sayra_fought_last). 레인저 11레벨 상당. 1막 매복의 sayra_bell과 같은 사람.
+- 나오는 곳: [해시계탑](../02_World_and_Maps/gnomon.md) ×1
+
+## serei_dahm
+
+**원장 세레이 담** (Abbess Serei Dahm) · 보통 인간형 · 레벨 7 · 도전 지수 5 · 경험치 분류 miniboss · `data/monsters/serei_dahm.json:1` · 구현 완료
+
+- HP 82 · AC 15 · 이동 6칸 · 무게 60kg · 시야 8칸 · {"passive_perception": 17}
+- 능력치 근력 12 민첩 10 건강 14 지능 13 지혜 18 매력 15 · 내성 근력 +1 민첩 +0 건강 +5 지능 +1 지혜 +7 매력 +2
+- 기술: 통찰 +7, 의학 +7, 설득 +5, 종교 +4, 감지 +7
+- 행동: **종지기 철퇴** — 근접 공격 명중 +5, 사거리 1칸, 1d6+1 타격 + 2d6 광휘
+- 행동: **저녁의 불꽃** — 원거리 공격 명중 +7, 사거리 12칸, 2d10 광휘
+- 연속 공격 `{"count": 2, "actions": ["mace", "evening_flame"]}`
+- 주문: `{"ability": "wis", "at_will": ["light", "thaumaturgy"], "uses": [{"id": "evening_lullaby", "per_day": 2, "spells": ["sleep", "hold_person"], "name": {"ko": "저녁의 자장가", "en": "Evening Lullaby"}}, {"id": "spirit_guardians", "per_day": 1, "spells": ["spirit_guardians"]}, {"id": "divine_aid", "per_day": 3, "spells": ["healing_word", "mass_healing_word", "bless"], "cost": "bonus_action", "name": {"ko": "신성한 도움", "en": "Divine Aid"}}]}`
+- **단계 「세레이 — 저녁의 품: 시종이 기도하는 동안 상처가 닫힌다」**: HP 50% — 「다들 피곤하잖아요. 이제 누우세요.」 `{"minions": [{"monster": "priest_acolyte", "count": 1}], "ward": true, "cleanse": true}`
+- **예고 공격 「촛불 고리」**: 촛불 안쪽으로 들어오세요. 바깥은 추워요. — 지혜 DC 14, [{"dice": "4d8", "damage_type": "radiant"}], 반경 5, 3라운드마다
+- **예고 공격 「부드러운 빛」**: 눈 감으세요. — 건강 DC 14, [{"dice": "3d8", "damage_type": "radiant"}], 반경 1, 2라운드마다 · 단계 1부터
+- 행동 방식: `{"role": "support"}`
+- 원본 메모: 자체 인물(황혼낙하 2막 — 저녁의 집 원장, 옛 올루네 사제). 바탕 SRD 사제(Priest)를 CR 5 체급으로(HP 82·AC 15·숙련 +3). 치유(신성한 도움)·수면 주문(저녁의 자장가: 수면·인간형 포박) — 스토리보드 [2-05]. 쉼터 전투 he_shelter.
+- 나오는 곳: [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1(중립), [왕도 칼레단](../02_World_and_Maps/calledan.md) ×1, [저녁의 집 본원](../02_World_and_Maps/house_of_evening.md) ×2(중립), [올루네 사원](../02_World_and_Maps/olune_sanctum.md) ×1(중립)
+
+## skeleton
+
+**해골** (Skeleton) · 보통 언데드 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/skeleton.json:1` · 구현 완료
+
+- HP 13 · AC 14 · 이동 6칸 · 무게 30kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 10 민첩 16 건강 15 지능 6 지혜 8 매력 5 · 내성 근력 +0 민첩 +3 건강 +2 지능 -2 지혜 -1 매력 -3
+- 취약: 타격
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **소검** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 관통
+- 행동: **단궁** — 원거리 공격 명중 +5, 사거리 12칸, 1d6+3 관통
+- 행동 방식: `{"style": "melee", "role": "defender"}`
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`
+
+## spore_piper
+
+**홀씨 피리꾼** (Spore Piper) · 보통 식물 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/spore_piper.json:1` · 구현 완료
+
+- HP 48 · AC 13 · 이동 6칸 · 무게 65kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 9 민첩 14 건강 12 지능 16 지혜 12 매력 11 · 내성 근력 -1 민첩 +2 건강 +1 지능 +5 지혜 +3 매력 +0
+- 기술: 비전학 +5, 역사 +5
+- 취약: 화염
+- 면역: 독
+- 상태 면역: 중독, 실명
+- 행동: **홀씨 침** — 원거리 공격 명중 +6, 사거리 12칸, 2d8+3 독
+- 행동: **줄기 후려치기** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 타격
+- 행동: **홀씨 숨** — `{"type": "save", "ability": "con", "dc": 14, "range_tiles": 10, "area": {"shape": "sphere", "radius_tiles": 2}, "fail": [{"type": "damage", "dice": "3d6", "damage_type": "poison"}, {"type": "apply_condition", "id": "poisoned", "turns": 1}], "success": [{"type": "damage", "dice": "3d6", "damage_type": "poison", "scale": 0.5}], "recharge": "5-6"}`
+- 행동 방식: `{"style": "skirmisher", "role": "caster"}`
+- 원본 메모: 자체(옛 굴). 식물 — 화염 취약. CR 3, 뒤에서 홀씨를 뿜어 중독시킨다(건강 14).
+- 나오는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×2 · 보스 단계가 부름: `mother_cap`
+
+## star_mite
+
+**별벌레** (Star Mite) · 작음 괴수 · 레벨 3 · 도전 지수 1 · 경험치 분류 combatant · `data/monsters/star_mite.json:1` · 구현 완료
+
+- HP 22 · AC 14 · 이동 7칸 · 무게 150kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 14 민첩 16 건강 12 지능 2 지혜 11 매력 4 · 내성 근력 +2 민첩 +3 건강 +1 지능 -4 지혜 +0 매력 -3
+- 기술: 감지 +2, 은신 +4
+- 저항: 광휘
+- 행동: **빛 물기** — 근접 공격 명중 +5, 사거리 1칸, 1d6+3 관통 + 1d6 광휘
+- 행동 방식: `{"style": "melee", "role": "skirmisher"}`
+- 원본 메모: 자체(별배). 별심장에서 새는 빛을 갉아 먹고 유리 껍질이 자란 벌레. CR 1, 약하지만 여럿. 물리면 빛이 튄다.
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×7
+
+## star_sentry
+
+**별쇠 파수병** (Star-Iron Sentry) · 보통 구조체 · 레벨 6 · 도전 지수 4 · 경험치 분류 combatant · `data/monsters/star_sentry.json:1` · 구현 완료
+
+- HP 70 · AC 17 · 이동 5칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 22 민첩 9 건강 20 지능 3 지혜 11 매력 1 · 내성 근력 +6 민첩 -1 건강 +5 지능 -4 지혜 +0 매력 -5
+- 취약: 번개
+- 면역: 독, 정신
+- 상태 면역: 중독, 매혹, 공포, exhaustion, 마비, 석화
+- 행동: **쇠 손바닥** — 근접 공격 명중 +7, 사거리 1칸, 2d6+4 타격
+- 행동: **별빛 창** — `{"type": "save", "ability": "dex", "dc": 14, "range_tiles": 8, "area": {"shape": "line", "length_tiles": 8, "width_tiles": 1}, "fail": [{"type": "damage", "dice": "5d6", "damage_type": "radiant"}], "success": [{"type": "damage", "dice": "5d6", "damage_type": "radiant", "scale": 0.5}], "recharge": "5-6"}`
+- 연속 공격 `{"count": 2, "actions": ["iron_palm"]}`
+- 행동 방식: `{"style": "melee", "role": "defender"}`
+- 원본 메모: 자체(별배). 추락 뒤에도 배를 지키는 자동 인형. 번개 취약. CR 4, 한 줄 별빛(민첩 14, 재충전 5-6).
+- 나오는 곳: [별배 무덤](../02_World_and_Maps/starwreck.md) ×2 · 보스 단계가 부름: `heart_warden`
+
+## stone_giant
+
+**바위 거인** (Stone Giant) · 거대 거인 · 레벨 9 · 도전 지수 7 · 경험치 분류 combatant · `data/monsters/stone_giant.json:1` · 사용되지 않음
+
+- HP 126 · AC 17 · 이동 8칸 · 무게 3000kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 23 민첩 15 건강 20 지능 10 지혜 12 매력 9 · 내성 근력 +6 민첩 +5 건강 +8 지능 +0 지혜 +4 매력 -1
+- 기술: 운동 +12, 감지 +4, 은신 +5
+- 행동: **돌 곤봉** — 근접 공격 명중 +9, 사거리 3칸, 3d10+6 타격
+- 행동: **바위** — 원거리 공격 명중 +9, 사거리 12칸, 2d8+6 타격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "large"}]}`
+- 연속 공격 `{"count": 2, "actions": ["stone_club", "boulder"]}`
+- 행동 방식: `{"style": "melee"}`
+- 나오는 곳: 배치 없음
+
+## stone_golem
+
+**돌 골렘** (Stone Golem) · 큼 구조체 · 레벨 10 · 도전 지수 10 · 경험치 분류 combatant · `data/monsters/stone_golem.json:1` · 사용되지 않음
+
+- HP 220 · AC 18 · 이동 6칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 22 민첩 9 건강 20 지능 3 지혜 11 매력 1 · 내성 근력 +6 민첩 -1 건강 +5 지능 -4 지혜 +0 매력 -5
+- 면역: 독, 정신
+- 상태 면역: 매혹, 공포, 마비, 석화, 중독
+- 행동: **강타** — 근접 공격 명중 +10, 사거리 1칸, 2d8+6 타격 + 2d8 역장
+- 행동: **역장 화살** — 원거리 공격 명중 +9, 사거리 12칸, 4d10 역장
+- 연속 공격 `{"count": 2, "actions": ["slam", "force_bolt"]}`
+- 특성: 마법 저항 — `{}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 마법 저항: 주문 내성 유리. 감속 주문(보너스 행동)은 1차 생략.
+- 나오는 곳: 배치 없음
+
+## storm_giant
+
+**폭풍 거인** (Storm Giant) · 거대 거인 · 레벨 12 · 도전 지수 13 · 경험치 분류 combatant · `data/monsters/storm_giant.json:1` · 사용되지 않음
+
+- HP 230 · AC 16 · 이동 10칸 · 무게 6000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 29 민첩 14 건강 20 지능 16 지혜 20 매력 18 · 내성 근력 +14 민첩 +2 건강 +10 지능 +3 지혜 +10 매력 +9
+- 기술: 운동 +14, 감지 +10
+- 저항: 냉기
+- 면역: 번개, 천둥
+- 행동: **폭풍 검** — 근접 공격 명중 +14, 사거리 2칸, 4d6+9 참격 + 3d8 번개
+- 행동: **벼락** — 원거리 공격 명중 +14, 사거리 12칸, 2d12+9 번개 `{"on_hit": [{"type": "apply_condition", "id": "blinded", "turns": 1}]}`
+- 행동: **번개 폭풍** — `{"type": "save", "ability": "dex", "dc": 18, "range_tiles": 12, "recharge": "5-6", "area": {"shape": "sphere", "radius_tiles": 2}, "fail": [{"type": "damage", "dice": "10d10", "damage_type": "lightning"}], "success": [{"type": "damage", "dice": "10d10", "damage_type": "lightning", "scale": 0.5}]}`
+- 연속 공격 `{"count": 2, "actions": ["storm_sword", "thunderbolt"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 번개 폭풍: 100칸 안 반지름 2칸 원기둥. 비행·수영·주문 시전은 1차 생략. 벼락 귀먹음은 없는 상태. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## training_dummy
+
+**허수아비** (Training Dummy) · 보통 구조체 · 레벨 1 · 도전 지수 0 · 경험치 분류 zero · `data/monsters/training_dummy.json:1` · 사용되지 않음
+
+- HP 999 · AC 10 · 이동 0칸 · 무게 40kg · 시야 0칸
+- 능력치 근력 10 민첩 10 건강 10 지능 1 지혜 10 매력 1 · 내성 근력 +0 민첩 +0 건강 +0 지능 -5 지혜 +0 매력 -5
+- 나오는 곳: [테스트 공간](../02_World_and_Maps/sandbox.md) ×5
+
+## troll
+
+**트롤** (Troll) · 큼 거인 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/troll.json:1` · 사용되지 않음
+
+- HP 94 · AC 15 · 이동 6칸 · 무게 250kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 18 민첩 13 건강 20 지능 7 지혜 9 매력 7 · 내성 근력 +4 민첩 +1 건강 +5 지능 -2 지혜 -1 매력 -2
+- 기술: 감지 +4
+- 행동: **찢기** — 근접 공격 명중 +7, 사거리 2칸, 2d6+4 참격
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 보너스 행동: **돌진** — `{"kind": "bonus_action", "move": "half_toward_enemy"}`
+- 특성: 재생 — `{"hook": "on_hp_zero", "script": "regeneration", "amount": 15, "stopped_by": ["acid", "fire"]}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 끔찍한 사지(Loathsome Limbs)는 1차 제외(탈진 삭제 — 룰북 4단계).
+- 나오는 곳: 배치 없음
+
+## vartan_guard
+
+**영지 경비** (Estate Guard) · 보통 인간형 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/vartan_guard.json:1` · 구현 완료
+
+- HP 16 · AC 14 · 이동 6칸 · 무게 70kg · 시야 8칸
+- 능력치 근력 13 민첩 12 건강 12 지능 10 지혜 11 매력 10 · 내성 근력 +1 민첩 +1 건강 +1 지능 +0 지혜 +0 매력 +0
+- 기술: 감지 +2
+- 행동: **창** — 근접 공격 명중 +3, 사거리 1칸, 1d6+1 관통
+- 행동: **경쇠뇌** — 원거리 공격 명중 +3, 사거리 12칸, 1d8+1 관통
+- 행동 방식: `{"style": "skirmisher"}`
+- 원본 메모: 자체 몬스터(황혼낙하 1막 바르탄 영지 경비). 바탕 SRD 산적(Bandit) + 사슬 셔츠(AC 14)·창 — CR 1/4(SRD 경비 Guard 수준). 영지 무단 침입 보초.
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×2(중립), [호박 평원](../02_World_and_Maps/amber_fields.md) ×3, [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×10(중립), [바르탄 영지](../02_World_and_Maps/vartan_march.md) ×4
+
+## vesperon
+
+**베스페론** (Vesperon) · 보통 언데드 · 레벨 12 · 도전 지수 12 · 경험치 분류 boss · `data/monsters/vesperon.json:1` · 구현 완료
+
+- HP 210 · AC 17 · 이동 6칸 · 무게 85kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 12 민첩 14 건강 16 지능 20 지혜 17 매력 20 · 내성 근력 +1 민첩 +2 건강 +3 지능 +9 지혜 +7 매력 +5
+- 기술: 비전학 +9, 역사 +9, 통찰 +7, 설득 +9
+- 저항: 광휘, 사령
+- 면역: 독
+- 상태 면역: 매혹, 공포
+- 행동: **해의 칼** — 근접 공격 명중 +9, 사거리 2칸, 2d8+5 광휘 + 4d6 화염
+- 행동: **해의 살** — 원거리 공격 명중 +9, 사거리 12칸, 4d8 광휘
+- 행동: **이름 부르기** — `{"type": "save", "ability": "wis", "dc": 17, "range_tiles": 12, "targets": 1, "recharge": "5-6", "fail": [{"type": "damage", "dice": "4d8", "damage_type": "psychic"}, {"type": "apply_condition", "id": "stunned", "turns": 1}], "success": [{"type": "damage", "dice": "4d8", "damage_type": "psychic", "scale": 0.5}]}`
+- 연속 공격 `{"count": 2, "actions": ["sun_blade", "sun_ray"]}`
+- 특성: 전설적 저항 — `{"hook": "on_save_failed", "script": "legendary_resistance", "uses": 3}`
+- 주문: `{"ability": "int", "dc": 17, "attack": 9, "at_will": ["light"], "uses": [{"id": "time_stop", "per_day": 1, "spells": ["slow"], "name": {"ko": "저녁을 붙들기", "en": "Holding the Evening"}}, {"id": "misty_step", "per_day": 3, "spells": ["misty_step"], "cost": "bonus_action"}]}`
+- 전설 행동: `{"count": 3, "actions": ["sun_ray", "sun_blade"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 자체 인물(황혼낙하 — 영원한 황혼을 붙든 왕). 3막 마지막 싸움 top_vesperon. 해의 칼(거울을 돌릴 때마다 불 주사위 하나씩 준다)·이름 부르기(한 사람을 한 턴 굳힘)·저녁을 붙들기(감속).
+- 나오는 곳: [해시계탑](../02_World_and_Maps/gnomon.md) ×1(중립)
+
+## warren_shade
+
+**굴에 돌아온 망령** (The Homecome Shade) · 작음 언데드 · 레벨 4 · 도전 지수 2 · 경험치 분류 elite · `data/monsters/warren_shade.json:1` · 구현 완료
+
+- HP 45 · AC 12 · 이동 6칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 15 민첩 14 건강 16 지능 6 지혜 10 매력 8 · 내성 근력 +2 민첩 +2 건강 +5 지능 -2 지혜 +2 매력 -1
+- 저항: 냉기, 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **호박 손길** — 근접 공격 명중 +4, 사거리 1칸, 2d6+2 사령
+- 연속 공격 `{"count": 2, "actions": ["amber_touch", "amber_touch"]}`
+- 특성: 빛에 묶임 — `{}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 원본 메모: 자체(옛 굴). 바탕 호박 망령 그대로, 고블린 크기. 1막에서 죽거나 쫓겨난 회색귀가 집에 돌아온 것 — 정착시켰으면 나오지 않는다.
+- 나오는 곳: [회색귀 옛 굴](../02_World_and_Maps/greyear_warren.md) ×4
+
+## water_elemental
+
+**물 정령** (Water Elemental) · 큼 원소 · 레벨 7 · 도전 지수 5 · 경험치 분류 combatant · `data/monsters/water_elemental.json:1` · 구현 완료
+
+- HP 114 · AC 14 · 이동 6칸 · 무게 500kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 18 민첩 14 건강 18 지능 5 지혜 10 매력 8 · 내성 근력 +4 민첩 +2 건강 +4 지능 -3 지혜 +0 매력 -1
+- 저항: 산성, 화염
+- 면역: 독
+- 상태 면역: 마비, 석화, 중독, 넘어짐, 속박, 의식 불명
+- 행동: **후려치기** — 근접 공격 명중 +7, 사거리 1칸, 2d8+4 타격 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "medium"}]}`
+- 연속 공격 `{"count": 2, "actions": ["slam"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 휘감기(재충전 4~6)·얼어붙음·물의 몸은 1차 생략. 달 회합 10레벨 형태.
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `data/classes/druid.json`
+
+## wight
+
+**와이트** (Wight) · 보통 언데드 · 레벨 5 · 도전 지수 3 · 경험치 분류 combatant · `data/monsters/wight.json:1` · 구현 완료
+
+- HP 82 · AC 14 · 이동 6칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 15 민첩 14 건강 16 지능 10 지혜 13 매력 15 · 내성 근력 +2 민첩 +2 건강 +3 지능 +0 지혜 +1 매력 +2
+- 기술: 감지 +2, 은신 +2
+- 저항: 사령
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **사령의 검** — 근접 공격 명중 +4, 사거리 1칸, 1d8+2 참격 + 1d8 사령
+- 행동: **사령의 활** — 원거리 공격 명중 +4, 사거리 12칸, 1d8+2 관통 + 1d8 사령
+- 행동: **생명 흡수** — `{"type": "save", "ability": "con", "dc": 13, "range_tiles": 1, "targets": 1, "fail": [{"type": "damage", "dice": "1d8+2", "damage_type": "necrotic", "reduce_hp_max": true}], "replaces_attack": true}`
+- 연속 공격 `{"count": 2, "actions": ["necrotic_sword", "necrotic_bow", "life_drain"]}`
+- 특성: 햇빛 민감 — `{}`
+- 행동 방식: `{"style": "melee"}`
+- 나오는 곳: [바르탄, 먹힌 뒤](../02_World_and_Maps/vartan_swallowed.md) ×1
+
+## wolf
+
+**늑대** (Wolf) · 보통 짐승 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 pack · `data/monsters/wolf.json:1` · 구현 완료
+
+- HP 11 · AC 12 · 이동 8칸 · 무게 40kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 14 민첩 15 건강 12 지능 3 지혜 12 매력 6 · 내성 근력 +2 민첩 +2 건강 +1 지능 -4 지혜 +1 매력 -2
+- 기술: 감지 +3, 은신 +2
+- 행동: **물기** — 근접 공격 명중 +4, 사거리 1칸, 1d6+2 관통 `{"on_hit": [{"type": "apply_condition", "id": "prone", "max_size": "medium"}]}`
+- 특성: 무리 전술 — `{}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 나오는 곳: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) ×4, [언덕길](../02_World_and_Maps/ember_road.md) ×5 · 주문·기능·코드가 만듦: `scripts/rules/effects/rangers_companion.gd`, `data/classes/barbarian.json`, `data/classes/ranger.json`
+
+## worg
+
+**워그** (Worg) · 큼 요정 · 레벨 2 · 도전 지수 0.5 · 경험치 분류 combatant · `data/monsters/worg.json:1` · 사용되지 않음
+
+- HP 26 · AC 13 · 이동 10칸 · 무게 150kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 16 민첩 13 건강 13 지능 7 지혜 11 매력 8 · 내성 근력 +3 민첩 +1 건강 +1 지능 -2 지혜 +0 매력 -1
+- 기술: 감지 +4
+- 행동: **물기** — 근접 공격 명중 +5, 사거리 1칸, 1d8+3 관통 `{"on_hit": [{"type": "advantage", "roll": "attack", "side": "against", "value": "advantage", "consume": "attacked", "until": "start_of_attacker_next_turn"}]}`
+- 행동 방식: `{"style": "melee", "role": "assassin"}`
+- 나오는 곳: 배치 없음
+
+## wyvern
+
+**와이번** (Wyvern) · 큼 용 · 레벨 8 · 도전 지수 6 · 경험치 분류 combatant · `data/monsters/wyvern.json:1` · 구현 완료
+
+- HP 127 · AC 14 · 이동 6칸 · 무게 450kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 19 민첩 10 건강 16 지능 5 지혜 12 매력 6 · 내성 근력 +4 민첩 +0 건강 +3 지능 -3 지혜 +1 매력 -2
+- 기술: 감지 +4
+- 행동: **물기** — 근접 공격 명중 +7, 사거리 1칸, 2d8+4 관통
+- 행동: **독침** — 근접 공격 명중 +7, 사거리 2칸, 2d6+4 관통 + 7d6 독 `{"on_hit": [{"type": "apply_condition", "id": "poisoned", "turns": 1}]}`
+- 연속 공격 `{"count": 2, "actions": ["bite", "sting"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 비행(80피트)은 1차 생략. 중독은 다음 와이번 턴 시작까지(1턴).
+- 나오는 곳: [호박 평원](../02_World_and_Maps/amber_fields.md) ×1
+
+## young_green_dragon
+
+**젊은 녹룡** (Young Green Dragon) · 큼 용 · 레벨 9 · 도전 지수 8 · 경험치 분류 miniboss · `data/monsters/young_green_dragon.json:1` · 사용되지 않음
+
+- HP 136 · AC 18 · 이동 8칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 19 민첩 12 건강 17 지능 16 지혜 13 매력 15 · 내성 근력 +4 민첩 +4 건강 +3 지능 +3 지혜 +4 매력 +2
+- 기술: 감지 +7, 은신 +4
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **할퀴기** — 근접 공격 명중 +7, 사거리 2칸, 2d6+4 참격 + 2d6 독
+- 행동: **독 숨결** — `{"type": "save", "ability": "con", "dc": 14, "range_tiles": 6, "recharge": "5-6", "area": {"shape": "cone", "length_tiles": 6}, "fail": [{"type": "damage", "dice": "12d6", "damage_type": "poison"}], "success": [{"type": "damage", "dice": "12d6", "damage_type": "poison", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 비행·수영 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## young_red_dragon
+
+**젊은 적룡** (Young Red Dragon) · 큼 용 · 레벨 10 · 도전 지수 10 · 경험치 분류 miniboss · `data/monsters/young_red_dragon.json:1` · 사용되지 않음
+
+- HP 178 · AC 18 · 이동 8칸 · 무게 1000kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 23 민첩 10 건강 21 지능 14 지혜 11 매력 19 · 내성 근력 +6 민첩 +4 건강 +5 지능 +2 지혜 +4 매력 +4
+- 기술: 감지 +8, 은신 +4
+- 면역: 화염
+- 행동: **할퀴기** — 근접 공격 명중 +10, 사거리 2칸, 2d6+6 참격 + 1d6 화염
+- 행동: **화염 숨결** — `{"type": "save", "ability": "dex", "dc": 17, "range_tiles": 6, "recharge": "5-6", "area": {"shape": "cone", "length_tiles": 6}, "fail": [{"type": "damage", "dice": "16d6", "damage_type": "fire"}], "success": [{"type": "damage", "dice": "16d6", "damage_type": "fire", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 비행·등반 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## young_white_dragon
+
+**젊은 백룡** (Young White Dragon) · 큼 용 · 레벨 8 · 도전 지수 6 · 경험치 분류 miniboss · `data/monsters/young_white_dragon.json:1` · 사용되지 않음
+
+- HP 123 · AC 17 · 이동 8칸 · 무게 900kg · 시야 8칸 · {"darkvision_tiles": 24}
+- 능력치 근력 18 민첩 10 건강 18 지능 6 지혜 11 매력 12 · 내성 근력 +4 민첩 +3 건강 +4 지능 -2 지혜 +3 매력 +1
+- 기술: 감지 +6, 은신 +3
+- 면역: 냉기
+- 행동: **할퀴기** — 근접 공격 명중 +7, 사거리 2칸, 2d4+4 참격 + 1d4 냉기
+- 행동: **냉기 숨결** — `{"type": "save", "ability": "con", "dc": 15, "range_tiles": 6, "recharge": "5-6", "area": {"shape": "cone", "length_tiles": 6}, "fail": [{"type": "damage", "dice": "9d8", "damage_type": "cold"}], "success": [{"type": "damage", "dice": "9d8", "damage_type": "cold", "scale": 0.5}]}`
+- 연속 공격 `{"count": 3, "actions": ["rend"]}`
+- 행동 방식: `{"style": "melee"}`
+- 원본 메모: 비행·굴착·수영·얼음 걷기 생략. 그림은 임시.
+- 나오는 곳: 배치 없음
+
+## zombie
+
+**좀비** (Zombie) · 보통 언데드 · 레벨 1 · 도전 지수 0.25 · 경험치 분류 combatant · `data/monsters/zombie.json:1` · 구현 완료
+
+- HP 15 · AC 8 · 이동 4칸 · 무게 70kg · 시야 8칸 · {"darkvision_tiles": 12}
+- 능력치 근력 13 민첩 6 건강 16 지능 3 지혜 6 매력 5 · 내성 근력 +1 민첩 -2 건강 +3 지능 -4 지혜 +0 매력 -3
+- 면역: 독
+- 상태 면역: 중독
+- 행동: **후려치기** — 근접 공격 명중 +3, 사거리 1칸, 1d8+1 타격
+- 특성: 언데드의 끈기 — `{"hook": "on_hp_zero", "script": "undead_fortitude"}`
+- 행동 방식: `{"style": "melee", "role": "brute"}`
+- 나오는 곳: 배치 없음 · 주문·기능·코드가 만듦: `scripts/rules/effects/summon.gd`

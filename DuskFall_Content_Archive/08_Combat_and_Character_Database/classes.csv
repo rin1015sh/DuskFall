@@ -1,0 +1,13 @@
+﻿id,name_ko,name_en,hit_die,features,subclass_count,subclasses,source
+barbarian,바바리안,Barbarian,12,9,4,berserker wildheart wild_magic giant,data/classes/barbarian.json:1
+bard,바드,Bard,8,8,4,lore valour swords glamour,data/classes/bard.json:1
+cleric,클레릭,Cleric,8,4,8,life light knowledge nature tempest trickery war death,data/classes/cleric.json:1
+druid,드루이드,Druid,8,4,4,land moon spores stars,data/classes/druid.json:1
+fighter,파이터,Fighter,10,6,4,champion battle_master arcane_archer eldritch_knight,data/classes/fighter.json:1
+monk,몽크,Monk,8,18,4,open_hand shadow four_elements drunken_master,data/classes/monk.json:1
+paladin,팔라딘,Paladin,10,11,5,devotion ancients vengeance crown oathbreaker,data/classes/paladin.json:1
+ranger,레인저,Ranger,10,10,4,hunter beast_master gloom_stalker swarmkeeper,data/classes/ranger.json:1
+rogue,로그,Rogue,8,7,4,thief arcane_trickster assassin swashbuckler,data/classes/rogue.json:1
+sorcerer,소서러,Sorcerer,6,5,4,draconic wild_magic storm shadow_magic,data/classes/sorcerer.json:1
+warlock,워락,Warlock,8,10,4,fiend archfey great_old_one hexblade,data/classes/warlock.json:1
+wizard,위저드,Wizard,6,2,9,abjurer conjurer diviner enchanter evoker illusionist necromancer transmuter bladesinger,data/classes/wizard.json:1

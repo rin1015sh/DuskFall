@@ -1,0 +1,2607 @@
+# 깃발 — KLMN
+
+230개
+
+## kiln_message
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [kiln_couple/why](../04_Dialogue_Database/kiln_couple.md#node-why) 「우리한테 왜 알려 줘요? 그 애들도 손님인데.」 (통찰(지혜) DC 12 성공) · `data/dialogues/kiln_couple.json:151`
+- 바꿈: 대화 [ashcloak_ambush/greet](../04_Dialogue_Database/ashcloak_ambush.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_truce)
+- 바꿈: 대화 [kiln_couple/rocks](../04_Dialogue_Database/kiln_couple.md#node-rocks) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+## kiln_porridge
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, king, leave, seat, solo, talk, x_rite, x_walk
+
+- 켬: 대화 [kiln_couple/eaten](../04_Dialogue_Database/kiln_couple.md#node-eaten) 「(먹는다)」 · `data/dialogues/kiln_couple.json:230`
+- 바꿈: 대화 [kiln_couple](../04_Dialogue_Database/kiln_couple.md) — 시작 노드 갈림(after_truce)(꺼져 있어야 함)
+
+## king_q1
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, solo, talk
+
+- 켬: 대화 [vesperon_last/q1_yes](../04_Dialogue_Database/vesperon_last.md#node-q1_yes) 「리네가 자라고 싶대요. 다섯 살은 이제 그만하고 싶다고요. 끝이 없는 데서는 아이가 안 자라요.」 (조건 `vesperon_heard_out` 그리고 `torvan_daughter_woken`) · `data/dialogues/vesperon_last.json:162`
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+
+## king_q2
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, solo, talk
+
+- 켬: 대화 [vesperon_last/q2_yes](../04_Dialogue_Database/vesperon_last.md#node-q2_yes) 「(하스트의 인장이 찍힌 판결문을 편다) 왕은 백성의 끝을 세금이라 부를 수 없다. 여기 그렇게 적혀 있어요. 태우라고 할 수도 있었는데 못 했죠. 옳은 줄 아니까.」 (조건 `vesperon_heard_out` 그리고 `torvan_daughter_woken` 그리고 `lg_verdict` 그리고 `lg_verdict_sealed` 그리고 꺼짐(`lg_sold`)) · `data/dialogues/vesperon_last.json:165`
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+
+## king_q3
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, talk
+
+- 켬: 대화 [vesperon_last/q3_ash](../04_Dialogue_Database/vesperon_last.md#node-q3_ash) 「(손을 펴 보인다) 당신이 내민 손, 세 번 다 뿌리쳤어요. 이 손은 한 번도 당신 것이었던 적이 없어요.」 (조건 `vesperon_heard_out` 그리고 `torvan_daughter_woken` 그리고 `lg_verdict` 그리고 `lg_verdict_sealed` 그리고 꺼짐(`lg_sold`) 그리고 `mark_refused_1` 그리고 `mark_refused_2` 그리고 `mark_refused_3`) · `data/dialogues/vesperon_last.json:168`
+- 켬: 대화 [vesperon_last/q3_yes](../04_Dialogue_Database/vesperon_last.md#node-q3_yes) 「(광장에서 글 읽는 소리가 올라온다) 들려요? 하스트 판사예요. 당신한테 하나만 물어 달랬어요. 그 사람들에게 물었느냐고. 나는 물었어요.」 (조건 `vesperon_heard_out` 그리고 `torvan_daughter_woken` 그리고 `lg_verdict` 그리고 `lg_verdict_sealed` 그리고 꺼짐(`lg_sold`) 그리고 `lg_judge_free` 그리고 `lg_home`) · `data/dialogues/vesperon_last.json:169`
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/weigh](../04_Dialogue_Database/vesperon_last.md#node-weigh) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+
+## kings_order
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [해시계탑](../02_World_and_Maps/gnomon.md) 살펴보기 굳은 시종장 `chamberlain_ex` (살펴보기 성공) · `data/maps/gnomon.json:342`
+- 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md)의 왕의 시종 골렘(`king_golem`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md) 장면 인물 `golem_rest` — 굳은 사람·장면 인물 등장 조건
+
+## knows_cave_chest
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, seat, side, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [dead_caravan/a2](../04_Dialogue_Database/dead_caravan.md#node-a2) 「어디 숨겨 둔 게 있어요?」 (조건 꺼짐(`dead_caravan_q2`)) · `data/dialogues/dead_caravan.json:22`
+- 켬: 대화 [goblin_toll/hungry](../04_Dialogue_Database/goblin_toll.md#node-hungry) 「너희, 며칠 굶었지?」 (조건 `goblin_starving`) · `data/dialogues/goblin_toll.json:29`
+- 켬: 대화 [goblin_toll/secret](../04_Dialogue_Database/goblin_toll.md#node-secret) 「(속마음 읽기) 네가 정말 원하는 게 뭐지?」 (조건 `thoughts`) · `data/dialogues/goblin_toll.json:38`
+- 바꿈: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 맵 변화 `knows_cave_chest` — 맵 변화: mark
+- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 chest
+
+## knows_cave_ledge
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [goblin_toll/flee](../04_Dialogue_Database/goblin_toll.md#node-flee) 「덤불에 숨은 놈까지 다 해도 몇 안 되잖아. 비켜.」 (조건 `goblin_bluffing`; 위협(매력) DC 12 성공) · `data/dialogues/goblin_toll.json:37`
+- 바꿈: [무너진 초소](../02_World_and_Maps/fallen_watch.md) 맵 변화 `knows_cave_ledge` — 맵 변화: mark
+- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [무너진 감시탑의 고블린](../05_Quest_Database/fallen_watch_goblins.md) — 퀘스트 단계 ledge
+
+## knows_cut_hastens
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [seventh_anchor/father](../04_Dialogue_Database/seventh_anchor.md#node-father) 「마로크가 보냈어요. 당신을 끊어 달라고.」 (조건 (`marok_asked_cut` 또는 `knows_marok_order`)) · `data/dialogues/seventh_anchor.json:57`
+- 켬: 대화 [seventh_anchor/cut](../04_Dialogue_Database/seventh_anchor.md#node-cut) 「끊을게요. 전할 말 있어요?」 · `data/dialogues/seventh_anchor.json:99`
+- 켬: 대화 [seventh_anchor/kept](../04_Dialogue_Database/seventh_anchor.md#node-kept) 「아직은 못 끊어요. 더 버텨 줘요.」 · `data/dialogues/seventh_anchor.json:121`
+- 켬: [일곱째 관문](../02_World_and_Maps/seventh_gate.md)의 [카스 엘스](../03_NPC_Database/kas.md)(`kas`) (조건 꺼짐(`seventh_anchor_cut`); `kas` 죽음(death_flags)) · `data/maps/seventh_gate.json:392`
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 hastens
+- 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 hastens
+
+## knows_dusk_handprint
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_bruna/mark](../04_Dialogue_Database/recruit_bruna.md#node-mark) 「치유사를 찾고 있어요. 이 손등의 낙인 때문에.」 · `data/dialogues/recruit_bruna.json:121`
+- 켬: [잿개울 골짜기](../02_World_and_Maps/ashbrook_vale.md) 살펴보기 장례 기록장 `shrine_register` (살펴보기 성공) · `data/maps/ashbrook_vale.json:937`
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 handprint
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 handprint_record
+- 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 met (완료)
+- 바꿈: 퀘스트 [잿개울의 치유사](../05_Quest_Database/mq_healer.md) — 퀘스트 단계 met_record (완료)
+- 바꿈: 퀘스트 [사당의 무덤](../05_Quest_Database/shrine_graves.md) — 퀘스트 시작
+
+## knows_marok_order
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [torvan_bors/order](../04_Dialogue_Database/torvan_bors.md#node-order) 「그날 명령, 누가 내렸어요?」 (조건 [동행: torvan]) · `data/dialogues/torvan_bors.json:84`
+- 바꿈: 대화 [marok_camp/greet](../04_Dialogue_Database/marok_camp.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [seventh_anchor/greet](../04_Dialogue_Database/seventh_anchor.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [seventh_anchor/greet](../04_Dialogue_Database/seventh_anchor.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [일곱째 관문](../05_Quest_Database/cq_torvan.md) — 퀘스트 단계 order
+
+## knows_olune
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) · `data/dialogues/recruit_bruna.json:20`
+- 바꿈: 대화 [recruit_bruna/greet](../04_Dialogue_Database/recruit_bruna.md#node-greet) 선택지 3 — 선택지 조건
+
+## knows_relic_trade
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_orso/relics](../04_Dialogue_Database/recruit_orso.md#node-relics) 「뭘 했길래 갇혔어?」 · `data/dialogues/recruit_orso.json:102`
+- 바꿈: 퀘스트 [입장료](../05_Quest_Database/cq_orso.md) — 퀘스트 단계 trade
+
+## knows_seven_anchors
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite
+
+- 켬: 대화 [marok_camp/anchors](../04_Dialogue_Database/marok_camp.md#node-anchors) 「닻이 뭐예요?」 · `data/dialogues/marok_camp.json:42`
+- 켬: 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) 「일곱째 관문에도 닻이 있어요?」 · `data/dialogues/marok_camp.json:46`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster` (조건 꺼짐([동행: isern]); 살펴보기 성공) · `data/maps/old_observatory.json:221`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 성공) · `data/maps/old_observatory.json:238`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 일곱 닻 명부 `anchor_roster_isern` (조건 [동행: isern]; 살펴보기 실패) · `data/maps/old_observatory.json:238`
+- 바꿈: 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 anchors
+- 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 list
+- 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 list_read
+
+## knows_seven_bells
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [lamplighter_bells/greet](../04_Dialogue_Database/lamplighter_bells.md#node-greet) · `data/dialogues/lamplighter_bells.json:17`
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 bells
+- 바꿈: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 단계 bells
+
+## knows_sunset_cost
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, seat, solo, talk
+
+- 켬: 대화 [olune_last/cost](../04_Dialogue_Database/olune_last.md#node-cost) 「이대로 해가 지면 어떻게 돼요?」 · `data/dialogues/olune_last.json:32`
+- 켬: 대화 [vesperon_last/talk](../04_Dialogue_Database/vesperon_last.md#node-talk) 「정원에서 당신 말을 끝까지 들었어요. 이번엔 당신 차례예요.」 (조건 `vesperon_heard_out`) · `data/dialogues/vesperon_last.json:103`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc` (조건 꺼짐(`isern_memory_restored`); 살펴보기 성공) · `data/maps/old_observatory.json:390`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 성공) · `data/maps/old_observatory.json:407`
+- 켬: [옛 천문관](../02_World_and_Maps/old_observatory.md) 살펴보기 오스렐의 계산 `osrel_calc_isern` (조건 `isern_memory_restored`; 살펴보기 실패) · `data/maps/old_observatory.json:407`
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 cost
+
+## knows_teven_why
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
+
+- 켬: 대화 [first_anchor/why](../04_Dialogue_Database/first_anchor.md#node-why) 「장의사는 아니에요. 왜 이 자리에 자원했어요?」 · `data/dialogues/first_anchor.json:50`
+- 바꿈: 퀘스트 [서쪽 망루의 닻](../05_Quest_Database/sq_first_anchor.md) — 퀘스트 단계 why
+- 바꿈: 종 `bell_4` — 종소식 조건
+
+## knows_vesperon_goal
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [garden_vesperon/why2](../04_Dialogue_Database/garden_vesperon.md#node-why2) 「(말없이 다음 말을 기다린다)」 · `data/dialogues/garden_vesperon.json:259`
+- 켬: 대화 [garden_vesperon/defied](../04_Dialogue_Database/garden_vesperon.md#node-defied) 「더 들을 것 없어요. 여기서 당신을 막을 거예요.」 · `data/dialogues/garden_vesperon.json:494`
+- 켬: 대화 [olune_last/voice](../04_Dialogue_Database/olune_last.md#node-voice) 「사제들한테 대답한 목소리, 당신은 아니죠. 누구예요?」 · `data/dialogues/olune_last.json:24`
+- 바꿈: 대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 대화 뒤 한마디 조건(isern)
+- 바꿈: 대화 [garden_vesperon](../04_Dialogue_Database/garden_vesperon.md) — 대화 뒤 한마디 조건(bruna)
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 goal
+
+## knows_vesperon_name
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [ashcloak_ambush/why](../04_Dialogue_Database/ashcloak_ambush.md#node-why) 「왜 우릴 죽이려는 거예요? 우린 이게 뭔지도 몰라요.」 · `data/dialogues/ashcloak_ambush.json:72`
+- 켬: 대화 [ashcloak_ambush/withdraw](../04_Dialogue_Database/ashcloak_ambush.md#node-withdraw) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 성공) · `data/dialogues/ashcloak_ambush.json:248`
+- 켬: 대화 [ashcloak_ambush/fight](../04_Dialogue_Database/ashcloak_ambush.md#node-fight) 「활 내려. 다섯으로는 우리 못 막아.」 (위협(매력) DC 16 실패) · `data/dialogues/ashcloak_ambush.json:272`
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 재망토 가방 `ashcloak_orders` (살펴보기 성공) · `data/maps/ember_road.json:496`
+- 바꿈: 대화 [camp_torvan_act1/greet](../04_Dialogue_Database/camp_torvan_act1.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 name
+- 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 단계 ambush
+
+## knows_wick
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [lamplighter_bells/wick](../04_Dialogue_Database/lamplighter_bells.md#node-wick) 「내 손의 이 점, 뭔지 알아요?」 · `data/dialogues/lamplighter_bells.json:89`
+- 켬: 대화 [lamplighter_bells/leave](../04_Dialogue_Database/lamplighter_bells.md#node-leave) 「할 말 다 했으면 비켜 줘요. 칼레단으로 갈 거니까.」 · `data/dialogues/lamplighter_bells.json:111`
+- 바꿈: 대화 [calledan_threshold/greet](../04_Dialogue_Database/calledan_threshold.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [calledan_threshold/greet](../04_Dialogue_Database/calledan_threshold.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/greet](../04_Dialogue_Database/vesperon_last.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 퀘스트 [반해 낙인](../05_Quest_Database/mq_halfsun.md) — 퀘스트 단계 wick
+- 바꿈: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 단계 wick
+
+## lamplighter_remembers
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1661`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1662`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1663`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1664`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1665`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1666`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` (장치 작동(gate_lamps 7개 모두)) · `data/maps/calledan.json:1667`
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_1` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_2` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_3` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_4` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_5` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_6` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_7` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_a` — 장치 작동 무리 진정 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_b` — 장치 작동 무리 진정 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_c` — 장치 작동 무리 진정 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_d` — 장치 작동 무리 진정 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_e` — 장치 작동 무리 진정 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_f` — 장치 작동 무리 진정 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 물체·장치 `gate_lamp_g` — 장치 작동 무리 진정 조건
+- 바꿈: 컷신 `calledan_gate`([왕도 칼레단](../02_World_and_Maps/calledan.md)) — 컷신 조건(꺼져 있어야 함)
+
+## lamplighter_yielded
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, king, leave, min, seat, side, solo, talk, x_rite, x_walk
+
+- 켬: 대화 [gnomon_gate/lamp_down](../04_Dialogue_Database/gnomon_gate.md#node-lamp_down) 「카일렌 모르. 궁정 점등관. 해 질 녘마다 궁의 등을 켜던 사람. 그게 당신이죠.」 (설득(매력) DC 20 성공) · `data/dialogues/gnomon_gate.json:122`
+- 바꿈: 퀘스트 [해시계탑](../05_Quest_Database/mq_gnomon.md) — 퀘스트 단계 lamp
+
+## last_night_seen
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [camp_last_night/sleep](../04_Dialogue_Database/camp_last_night.md#node-sleep) 「(불을 끄고 눕는다)」 · `data/dialogues/camp_last_night.json:37`
+- 바꿈: 대화 [camp_last_night](../04_Dialogue_Database/camp_last_night.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 바꿈: 대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [tis_last_night](../04_Dialogue_Database/tis_last_night.md) — 캠프 대화 조건
+- 바꿈: 대화 [torvan_gate](../04_Dialogue_Database/torvan_gate.md) — 캠프 대화 조건
+- 바꿈: 퀘스트 [일곱 번의 종](../05_Quest_Database/mq_seven_bells.md) — 퀘스트 단계 sixth
+- 바꿈: 종 `bell_6` — 종이 울리는 조건
+
+## leonic_dark
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [camp_leonic_act1/dark](../04_Dialogue_Database/camp_leonic_act1.md#node-dark) 「잘한 거예요. 셈할 줄 아는 게 죄는 아니에요.」 (조건 `leonic_stood_by_father`) · `data/dialogues/camp_leonic_act1.json:169`
+- 바꿈: 대화 [gnomon_gate/leonic](../04_Dialogue_Database/gnomon_gate.md#node-leonic) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [lamplighter_bill/leonic](../04_Dialogue_Database/lamplighter_bill.md#node-leonic) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [lamplighter_bill/insist](../04_Dialogue_Database/lamplighter_bill.md#node-insist) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 dark
+- 바꿈: 동료끼리의 말 `banter_bad_customer` — 동료끼리의 말
+
+## leonic_debt_taken
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lamplighter_bells/debt](../04_Dialogue_Database/lamplighter_bells.md#node-debt) 「[레오닉] 레오닉이 진 빚은 내가 질게요. 그 사람 눈은 돌려줘요.」 (조건 `leonic_paid_with_ally` 그리고 `eye_lent` 그리고 꺼짐(`leonic_debt_taken`)) · `data/dialogues/lamplighter_bells.json:121`
+- 바꿈: 대화 [lamplighter_bells/deal](../04_Dialogue_Database/lamplighter_bells.md#node-deal) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+
+## leonic_defied_father
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tithe_night/leonic_defy](../04_Dialogue_Database/tithe_night.md#node-leonic_defy) 「레오닉, 당신이 막아요. 당신 땅이기도 하잖아요.」 (조건 [동행: leonic]; 설득(매력) DC 12 성공) · `data/dialogues/tithe_night.json:31`
+- 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 defied
+- 바꿈: 사건 장부 `d_leonic_defied_father` — 사건 장부
+- 바꿈: 동료끼리의 말 `banter_hat_off` — 동료끼리의 말
+
+## leonic_doubts_father
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [camp_leonic_act1/doubts](../04_Dialogue_Database/camp_leonic_act1.md#node-doubts) 「도리 말고요. 당신은 뭘 원했어요?」 (조건 `leonic_stood_by_father`; 설득(매력) DC 13 성공) · `data/dialogues/camp_leonic_act1.json:131`
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 doubts
+
+## leonic_hat_off
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [camp_leonic_act1/defied](../04_Dialogue_Database/camp_leonic_act1.md#node-defied) 「아버지한테 그렇게 맞서고 나서, 괜찮아요?」 (조건 `leonic_defied_father`) · `data/dialogues/camp_leonic_act1.json:80`
+- 바꿈: 대화 [lamplighter_bill/leonic](../04_Dialogue_Database/lamplighter_bill.md#node-leonic) 선택지 3 — 선택지 조건
+
+## leonic_kept_tithe
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gnomon_gate/kept](../04_Dialogue_Database/gnomon_gate.md#node-kept) 「레오닉, 아버지가 하던 대로 해요. 이번엔 당신이 고르고요.」 (조건 [동행: leonic] 그리고 `leonic_dark`) · `data/dialogues/gnomon_gate.json:67`
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 son (완료)
+- 바꿈: 에필로그 `leonic/leonic_5` — 에필로그 장면
+- 바꿈: 에필로그 `leonic/leonic_6` — 에필로그 장면
+
+## leonic_lamp_out
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt
+
+- 켬: 대화 [gnomon_gate/lamp_out](../04_Dialogue_Database/gnomon_gate.md#node-lamp_out) 「레오닉, 저 등이 당신을 묶은 불이죠. 꺼요. 당신 손으로.」 (조건 [동행: leonic]) · `data/dialogues/gnomon_gate.json:75`
+- 바꿈: 대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 lamp_out (완료)
+- 바꿈: 에필로그 `leonic/leonic_1` — 에필로그 장면
+- 바꿈: 에필로그 `leonic/leonic_2` — 에필로그 장면
+
+## leonic_opened_land
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [gnomon_gate/opened](../04_Dialogue_Database/gnomon_gate.md#node-opened) 「(오드릭에게) 영지는 레오닉한테 맡기세요. 이천 명을 살릴 셈이 있대요.」 (조건 [동행: leonic]; 설득(매력) DC 16 성공) · `data/dialogues/gnomon_gate.json:52`
+- 바꿈: 대화 [calledan_odric](../04_Dialogue_Database/calledan_odric.md) — 시작 노드 갈림(greet)
+- 바꿈: 대화 [calledan_odric/greet](../04_Dialogue_Database/calledan_odric.md#node-greet) — 조건부 대사
+- 바꿈: 대화 [calledan_odric/greet](../04_Dialogue_Database/calledan_odric.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) — 조건부 대사
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_1` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_2` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_3` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_4` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_5` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_6` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 장면 인물 `vartan_bound_7` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 lord (완료)
+- 바꿈: 에필로그 `leonic/leonic_3` — 에필로그 장면
+- 바꿈: 에필로그 `leonic/leonic_4` — 에필로그 장면
+
+## leonic_pact_broken
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt
+
+- 켬: 대화 [lamplighter_bill/broken](../04_Dialogue_Database/lamplighter_bill.md#node-broken) 「계약을 깨요, 레오닉. 뒷일은 같이 감당해요.」 (조건 [동행: leonic]) · `data/dialogues/lamplighter_bill.json:171`
+- 바꿈: 대화 [calledan_inn_halda/greet](../04_Dialogue_Database/calledan_inn_halda.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [calledan_inn_merchant/greet](../04_Dialogue_Database/calledan_inn_merchant.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [calledan_inn_orel/greet](../04_Dialogue_Database/calledan_inn_orel.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사
+- 바꿈: 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사
+- 바꿈: 대화 [gnomon_gate/greet](../04_Dialogue_Database/gnomon_gate.md#node-greet) 선택지 7 — 선택지 조건
+- 바꿈: 대화 [lamplighter_bells/leonic](../04_Dialogue_Database/lamplighter_bells.md#node-leonic) — 조건부 대사
+- 바꿈: 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 broken
+
+## leonic_pact_glimpsed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_leonic/shadow](../04_Dialogue_Database/recruit_leonic.md#node-shadow) 「그림자가 늦게 움직이네요. 당신 것만.」 (조건 `leonic_shadow_lag`) · `data/dialogues/recruit_leonic.json:95`
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 shadow
+
+## leonic_pact_mentioned
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [camp_leonic_act1/ledger](../04_Dialogue_Database/camp_leonic_act1.md#node-ledger) 「장부에 이런 줄이 있었어요. '레오닉에게는 말하지 말 것.'」 (조건 `tithe_ledger_found`) · `data/dialogues/camp_leonic_act1.json:191`
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 pact
+
+## leonic_pact_renegotiated
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lamplighter_bill/reneg](../04_Dialogue_Database/lamplighter_bill.md#node-reneg) 「눈이라고만 했지, 누구 눈인지는 안 정했죠. 다른 걸 내밀어 봐요, 레오닉.」 (조건 [동행: leonic]; 기만(매력) DC 17 성공) · `data/dialogues/lamplighter_bill.json:189`
+- 바꿈: 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사
+- 바꿈: 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사
+- 바꿈: 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 renegotiated
+
+## leonic_paid_with_ally
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lamplighter_bill/paid](../04_Dialogue_Database/lamplighter_bill.md#node-paid) 「값을 치러요, 레오닉. 누구 눈을 줄지는 당신이 고르고요.」 (조건 [동행: leonic] 그리고 `leonic_dark`) · `data/dialogues/lamplighter_bill.json:196`
+- 바꿈: 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) — 조건부 대사
+- 바꿈: 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [camp_leonic_act2/greet](../04_Dialogue_Database/camp_leonic_act2.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [camp_leonic_act3/hat](../04_Dialogue_Database/camp_leonic_act3.md#node-hat) — 조건부 대사
+- 바꿈: 대화 [lamplighter_bells/deal](../04_Dialogue_Database/lamplighter_bells.md#node-deal) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lamplighter_bill](../04_Dialogue_Database/lamplighter_bill.md) — 긴 휴식 장면 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 paid
+
+## leonic_read_letter
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [leonic_mother_letter/fold](../04_Dialogue_Database/leonic_mother_letter.md#node-fold) 「…」 · `data/dialogues/leonic_mother_letter.json:106`
+- 바꿈: 대화 [leonic_mother_letter](../04_Dialogue_Database/leonic_mother_letter.md) — 자리 대화 조건(꺼져 있어야 함)
+
+## leonic_recruited
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [recruit_leonic/join](../04_Dialogue_Database/recruit_leonic.md#node-join) 「같이 다닐래요? 손등 얘기할 사람도 필요하잖아요.」 · `data/dialogues/recruit_leonic.json:126`
+- 바꿈: [바르탄 영지](../02_World_and_Maps/vartan_march.md)의 [레오닉 바르탄](../03_NPC_Database/leonic.md)(`leonic`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 시작
+- 바꿈: 에필로그 `leonic` — 에필로그 묶음 leonic
+
+## leonic_shadow_lag
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) · `data/dialogues/recruit_leonic.json:20`
+- 바꿈: 대화 [recruit_leonic/greet](../04_Dialogue_Database/recruit_leonic.md#node-greet) 선택지 2 — 선택지 조건
+
+## leonic_stood_by_father
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [tithe_night/leonic_stays](../04_Dialogue_Database/tithe_night.md#node-leonic_stays) 「레오닉, 아버지 말씀대로 해요. 이천 명이 걸렸어요.」 (조건 [동행: leonic]) · `data/dialogues/tithe_night.json:32`
+- 바꿈: 대화 [camp_leonic_act1/greet](../04_Dialogue_Database/camp_leonic_act1.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [등불 값](../05_Quest_Database/cq_leonic.md) — 퀘스트 단계 stood
+- 바꿈: 사건 장부 `d_leonic_stood_by_father` — 사건 장부
+- 바꿈: 동료끼리의 말 `banter_bad_customer` — 동료끼리의 말
+
+## leonic_walked_out
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [clash_leonic_isern/goes](../04_Dialogue_Database/clash_leonic_isern.md#node-goes) 「하나만 더 달라져 봐요. 남아요.」 (조건 [동료 반감 −3 이하: leonic]; 설득(매력) DC 16 실패) · `data/dialogues/clash_leonic_isern.json:288`
+- 바꿈: 에필로그 `leonic/leonic_walked` — 에필로그 장면
+
+## lg_answered
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:12`
+- 바꾸는 것 없음
+
+## lg_bask_turned
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_bask/turn](../04_Dialogue_Database/lg_bask.md#node-turn) 선택지 1 「손, 물에 담가. …고마워.」 (조건 `lg_half` 그리고 `lg_royal_order`; 설득(매력) DC 14 성공) · `data/dialogues/lg_bask.json:35`
+- 바꿈: 대화 [lg_bask](../04_Dialogue_Database/lg_bask.md) — 시작 노드 갈림(dark)
+- 바꿈: 대화 [lg_bask](../04_Dialogue_Database/lg_bask.md) — 대화 뒤 한마디 조건(torvan)
+
+## lg_crack
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 벼랑 턱의 그을음 없는 돌 `ledge_soot` (살펴보기 성공) · `data/maps/lightless_gaol.json:533`
+- 바꾸는 것 없음
+
+## lg_dealt
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_bask/turn](../04_Dialogue_Database/lg_bask.md#node-turn) 선택지 1 「손, 물에 담가. …고마워.」 (조건 `lg_half` 그리고 `lg_royal_order`; 설득(매력) DC 14 성공) · `data/dialogues/lg_bask.json:35`
+- 켬: 대화 [lg_bask/sell](../04_Dialogue_Database/lg_bask.md#node-sell) 선택지 1 「(돈을 챙긴다)」 (조건 `lg_half` 그리고 꺼짐(`lg_verdict`) 그리고 꺼짐(`lg_judge_free`)) · `data/dialogues/lg_bask.json:38`
+- 켬: 대화 [lg_bask/sell_full](../04_Dialogue_Database/lg_bask.md#node-sell_full) 선택지 1 「(돈을 챙긴다)」 (조건 `lg_verdict` 그리고 꺼짐(`lg_judge_free`)) · `data/dialogues/lg_bask.json:41`
+- 바꿈: 대화 [lg_bask](../04_Dialogue_Database/lg_bask.md) — 시작 노드 갈림(quiet)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [간수장 바스크](../03_NPC_Database/lg_bask.md)(`bask_chase`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 사슬잡이 간수(`chase_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_dealt` — 맵 변화: unlock
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `gaol_yard` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `gate_hall` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `first_gaol` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `guard_post` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `gaol_upper` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `warden_office` — 출입 허락 조건
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 bask
+
+## lg_drain_known
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [dead_gaol_eight/a1](../04_Dialogue_Database/dead_gaol_eight.md#node-a1) 「이 물길은 어디로 나가요?」 (조건 꺼짐(`dead_gaol_eight_q1`)) · `data/dialogues/dead_gaol_eight.json:19`
+- 켬: 대화 [lg_miro/way](../04_Dialogue_Database/lg_miro.md#node-way) 선택지 1 「이번엔 우리가 남아서 돌릴게.」 · `data/dialogues/lg_miro.json:13`
+- 켬: 대화 [lg_waiting/plan](../04_Dialogue_Database/lg_waiting.md#node-plan) 선택지 1 「(감개 쪽을 본다)」 · `data/dialogues/lg_waiting.json:10`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 수문 앞의 뼈 `gate_dead` (살펴보기 성공) · `data/maps/lightless_gaol.json:549`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `storm_winch` — 장치 사용 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_drain_known` — 맵 변화: mark
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 gate
+
+## lg_fled
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 빠져나가기 `storm_drain` (전투 구역을 빠져나감) · `data/maps/lightless_gaol.json:799`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(vera)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`lg_face_vera`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_ally`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_wild`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [간수장 바스크](../03_NPC_Database/lg_bask.md)(`bask_chase`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 사슬잡이 간수(`chase_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+
+## lg_free_dorna
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동) · `data/maps/lightless_gaol.json:1484`
+- 바꿈: 대화 [lg_roen/ask](../04_Dialogue_Database/lg_roen.md#node-ask) 선택지 1 — 선택지 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`lg_face_dorna`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna_wait`) — 인물·적 등장 조건
+
+## lg_free_havel
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동) · `data/maps/lightless_gaol.json:1198`
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`lg_face_havel`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 아군 참전 `storm_drain` — 아군 참전 조건
+
+## lg_free_miro
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동) · `data/maps/lightless_gaol.json:1267`
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`lg_face_miro`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`) — 인물·적 등장 조건
+
+## lg_free_pavel
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동) · `data/maps/lightless_gaol.json:1244`
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`lg_face_pavel`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_0`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_1`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 장면 인물 `pavel_lost` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+
+## lg_free_siena
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동) · `data/maps/lightless_gaol.json:1221`
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`lg_face_siena`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 장면 인물 `siena_lost` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+
+## lg_free_vera
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동) · `data/maps/lightless_gaol.json:1869`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(vera)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`lg_face_vera`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera_wait`) — 인물·적 등장 조건
+
+## lg_gate_up
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `storm_winch` (조건 (`lg_saved_1` 또는 `lg_drain_known`); 장치 작동) · `data/maps/lightless_gaol.json:459`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 이어지는 장면 조건
+- 바꿈: 대화 [lg_descend](../04_Dialogue_Database/lg_descend.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lg_well](../04_Dialogue_Database/lg_well.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`miro_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`dorna_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_wild`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md)(`yard_a`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__yard_a.md)(`yard_b`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [사슬잡이 간수](../03_NPC_Database/lightless_gaol__yard_c.md)(`yard_c`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)(`block_a`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)(`block_b`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)(`post_a`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [사슬잡이 간수](../03_NPC_Database/lightless_gaol__post_b.md)(`post_b`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md)(`upper_a`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md)(`upper_b`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [간수장 바스크](../03_NPC_Database/lg_bask.md)(`bask`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`riot_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`riot_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`riot_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 사슬잡이 간수(`riot_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [간수장 바스크](../03_NPC_Database/lg_bask.md)(`bask_chase`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_0`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_1`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 사슬잡이 간수(`chase_2`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_3`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_0`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_1`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [수금 수사 페넬](../03_NPC_Database/fenel.md)(`fenel_vault`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 이동 → 왕도 칼레단 — 맵 이동 칸 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_gate_up` — 맵 변화: mark
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_gate_up` — 맵 변화: unlock
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 버티기 전투 `storm_drain` — 버티기 전투 조건
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 run
+
+## lg_half
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 성공) · `data/maps/lightless_gaol.json:1522`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 심문실 화로 `ash_brazier` (살펴보기 실패) · `data/maps/lightless_gaol.json:1522`
+- 바꿈: 대화 [lg_bask/greet](../04_Dialogue_Database/lg_bask.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lg_roen/rest](../04_Dialogue_Database/lg_roen.md#node-rest) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lg_roen/write](../04_Dialogue_Database/lg_roen.md#node-write) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lg_roen/decline](../04_Dialogue_Database/lg_roen.md#node-decline) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lg_roen/again](../04_Dialogue_Database/lg_roen.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 half
+
+## lg_held
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 버티기 전투 `storm_drain` (조건 `lg_gate_up`; 4라운드 버팀 또는 전멸) · `data/maps/lightless_gaol.json:789`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`havel_wait`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_ally`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_wild`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [간수장 바스크](../03_NPC_Database/lg_bask.md)(`bask_chase`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 사슬잡이 간수(`chase_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`chase_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+
+## lg_home
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_after/six2](../04_Dialogue_Database/lg_after.md#node-six2) 선택지 1 「(받는다) 광장에서 봐요.」 · `data/dialogues/lg_after.json:13`
+- 켬: 대화 [lg_after/vera](../04_Dialogue_Database/lg_after.md#node-vera) 선택지 1 「(반지를 쥔다)」 · `data/dialogues/lg_after.json:14`
+- 켬: 대화 [lg_after/three](../04_Dialogue_Database/lg_after.md#node-three) 선택지 1 「(받는다) 광장에서 봐요.」 · `data/dialogues/lg_after.json:15`
+- 켬: 대화 [lg_after/one](../04_Dialogue_Database/lg_after.md#node-one) 선택지 1 「잊지 말아요. 나한테도 알려 주고요.」 · `data/dialogues/lg_after.json:16`
+- 켬: 대화 [lg_after/none](../04_Dialogue_Database/lg_after.md#node-none) 선택지 1 「(걷는다)」 · `data/dialogues/lg_after.json:17`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 이어지는 장면 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/q3](../04_Dialogue_Database/vesperon_last.md#node-q3) 선택지 2 — 선택지 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [재망토 하벨](../03_NPC_Database/lg_havel.md)(`lg_face_havel`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`lg_face_siena`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [심부름꾼 미로](../03_NPC_Database/lg_miro.md)(`lg_face_miro`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [서기 도르나](../03_NPC_Database/lg_dorna.md)(`lg_face_dorna`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`lg_face_vera`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`lg_face_pavel`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`lg_face_roen`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_six (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_vera (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_three (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_one (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_none (완료)
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 end_written (완료)
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 end_walks (완료)
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_loose (완료)
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_oath (완료)
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_left (완료)
+- 바꿈: 에필로그 `byroads/lg_home` — 에필로그 장면
+- 바꿈: 사건 장부 `d_lg_home` — 사건 장부
+
+## lg_home_six
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_after/six2](../04_Dialogue_Database/lg_after.md#node-six2) 선택지 1 「(받는다) 광장에서 봐요.」 · `data/dialogues/lg_after.json:13`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 대화 뒤 한마디 조건(bruna)
+
+## lg_judge_free
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side
+
+- 켬: 대화 [lg_roen/come](../04_Dialogue_Database/lg_roen.md#node-come) 선택지 1 「배수로에서 봬요.」 (조건 (`lg_free_dorna` 또는 `lg_met_dorna`)) · `data/dialogues/lg_roen.json:50`
+- 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lg_taul/why](../04_Dialogue_Database/lg_taul.md#node-why) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lg_taul/want](../04_Dialogue_Database/lg_taul.md#node-want) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lg_taul/again](../04_Dialogue_Database/lg_taul.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/q3](../04_Dialogue_Database/vesperon_last.md#node-q3) 선택지 2 — 선택지 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`lg_face_roen`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [판사 로엔 하스트](../03_NPC_Database/lg_roen.md)(`roen_wait`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 walks
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 end_walks (완료)
+
+## lg_judge_known
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_dorna/greet](../04_Dialogue_Database/lg_dorna.md#node-greet) 선택지 2 「여덟 부요? 판결문 말이에요?」 · `data/dialogues/lg_dorna.json:10`
+- 켬: 대화 [lg_dorna/free](../04_Dialogue_Database/lg_dorna.md#node-free) 선택지 1 「그 판결문이 뭔데요?」 · `data/dialogues/lg_dorna.json:11`
+- 켬: 대화 [lg_roen/trial](../04_Dialogue_Database/lg_roen.md#node-trial) 「왕을 재판하셨다면서요.」 · `data/dialogues/lg_roen.json:16`
+- 켬: 대화 [lg_roen/come](../04_Dialogue_Database/lg_roen.md#node-come) 선택지 1 「배수로에서 봬요.」 (조건 (`lg_free_dorna` 또는 `lg_met_dorna`)) · `data/dialogues/lg_roen.json:50`
+- 켬: 대화 [lg_roen/bye](../04_Dialogue_Database/lg_roen.md#node-bye) 「조금 더 찾아볼게요.」 · `data/dialogues/lg_roen.json:63`
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 half
+
+## lg_key_seven
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_bask/turn](../04_Dialogue_Database/lg_bask.md#node-turn) 선택지 1 「손, 물에 담가. …고마워.」 (조건 `lg_half` 그리고 `lg_royal_order`; 설득(매력) DC 14 성공) · `data/dialogues/lg_bask.json:35`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 성공) · `data/maps/lightless_gaol.json:1544`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_7` — 장치 사용 조건
+
+## lg_knock
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [lg_well/answer](../04_Dialogue_Database/lg_well.md#node-answer) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:12`
+- 켬: 대화 [lg_well/listen](../04_Dialogue_Database/lg_well.md#node-listen) 선택지 1 「(밧줄을 살핀다)」 · `data/dialogues/lg_well.json:13`
+- 켬: [왕도 칼레단](../02_World_and_Maps/calledan.md) 살펴보기 탑 마당의 마른 우물 `gaol_well_look` (살펴보기 성공) · `data/maps/calledan.json:1695`
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 listen
+
+## lg_knock_marks
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 우물 벽의 자국 `well_rope` (살펴보기 성공) · `data/maps/lightless_gaol.json:517`
+- 바꾸는 것 없음
+
+## lg_lamp_origin
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_turnkey/orders](../04_Dialogue_Database/lg_turnkey.md#node-orders) 선택지 1 「점등인이군.」 · `data/dialogues/lg_turnkey.json:10`
+- 바꾸는 것 없음
+
+## lg_last_words
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 성공) · `data/maps/lightless_gaol.json:1915`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 문에 새긴 글 `last_door_words` (살펴보기 실패) · `data/maps/lightless_gaol.json:1915`
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 door
+
+## lg_met_dorna
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_dorna/mold](../04_Dialogue_Database/lg_dorna.md#node-mold) 선택지 1 「(밀랍 본을 받는다)」 · `data/dialogues/lg_dorna.json:13`
+- 바꿈: 대화 [lg_dorna](../04_Dialogue_Database/lg_dorna.md) — 시작 노드 갈림(again)
+- 바꿈: 대화 [lg_roen/ask](../04_Dialogue_Database/lg_roen.md#node-ask) 선택지 1 — 선택지 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` — 장치 사용 조건
+
+## lg_met_havel
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_havel/fight](../04_Dialogue_Database/lg_havel.md#node-fight) 선택지 1 「배수로에서 만나요. 족쇄부터 풀게요.」 · `data/dialogues/lg_havel.json:13`
+- 바꿈: 대화 [lg_havel](../04_Dialogue_Database/lg_havel.md) — 시작 노드 갈림(again)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` — 장치 사용 조건
+
+## lg_met_miro
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_miro/way](../04_Dialogue_Database/lg_miro.md#node-way) 선택지 1 「이번엔 우리가 남아서 돌릴게.」 · `data/dialogues/lg_miro.json:13`
+- 바꿈: 대화 [lg_miro](../04_Dialogue_Database/lg_miro.md) — 시작 노드 갈림(again)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` — 장치 사용 조건
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 six
+
+## lg_met_pavel
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_pavel/turned](../04_Dialogue_Database/lg_pavel.md#node-turned) 선택지 1 「발목 이리 줘요. 족쇄부터 풀게요.」 · `data/dialogues/lg_pavel.json:13`
+- 켬: 대화 [lg_pavel/go](../04_Dialogue_Database/lg_pavel.md#node-go) 선택지 1 「(족쇄를 살핀다)」 · `data/dialogues/lg_pavel.json:16`
+- 바꿈: 대화 [lg_pavel](../04_Dialogue_Database/lg_pavel.md) — 시작 노드 갈림(again)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` — 장치 사용 조건
+
+## lg_met_roen
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_roen/bye](../04_Dialogue_Database/lg_roen.md#node-bye) 「조금 더 찾아볼게요.」 · `data/dialogues/lg_roen.json:63`
+- 바꿈: 대화 [lg_roen](../04_Dialogue_Database/lg_roen.md) — 시작 노드 갈림(again)
+
+## lg_met_siena
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_siena/walk](../04_Dialogue_Database/lg_siena.md#node-walk) 선택지 1 「조용히 나갈 거예요. 배수로에서 봐요.」 · `data/dialogues/lg_siena.json:12`
+- 바꿈: 대화 [lg_siena](../04_Dialogue_Database/lg_siena.md) — 시작 노드 갈림(again)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` — 장치 사용 조건
+
+## lg_met_taul
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_taul/oath](../04_Dialogue_Database/lg_taul.md#node-oath) 선택지 1 「거기서 봐요.」 (조건 (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)) · `data/dialogues/lg_taul.json:16`
+- 켬: 대화 [lg_taul/wild](../04_Dialogue_Database/lg_taul.md#node-wild) 선택지 1 「(빈 방을 본다)」 · `data/dialogues/lg_taul.json:17`
+- 켬: 대화 [lg_taul/ended](../04_Dialogue_Database/lg_taul.md#node-ended) 선택지 1 「(두건을 챙긴다)」 · `data/dialogues/lg_taul.json:18`
+- 켬: 대화 [lg_taul/left](../04_Dialogue_Database/lg_taul.md#node-left) 선택지 1 「(문을 닫는다)」 · `data/dialogues/lg_taul.json:19`
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 door
+
+## lg_met_vera
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_vera/go](../04_Dialogue_Database/lg_vera.md#node-go) 선택지 1 「아무도 안 남아요. 베라도요.」 · `data/dialogues/lg_vera.json:13`
+- 바꿈: 대화 [lg_vera](../04_Dialogue_Database/lg_vera.md) — 시작 노드 갈림(again)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` — 장치 사용 조건
+
+## lg_pass
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side
+
+- 켬: 대화 [lg_turnkey/relief](../04_Dialogue_Database/lg_turnkey.md#node-relief) 선택지 1 「(표찰을 단다)」 (조건 꺼짐(`lg_pass`); 기만(매력) DC 16 성공) · `data/dialogues/lg_turnkey.json:15`
+- 바꿈: 대화 [lg_bask/greet](../04_Dialogue_Database/lg_bask.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lg_turnkey/greet](../04_Dialogue_Database/lg_turnkey.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lg_turnkey/greet2](../04_Dialogue_Database/lg_turnkey.md#node-greet2) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lg_turnkey/hand](../04_Dialogue_Database/lg_turnkey.md#node-hand) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `gaol_yard` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `gate_hall` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `first_gaol` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `guard_post` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `gaol_upper` — 출입 허락 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 출입 제한 구역 `warden_office` — 출입 허락 조건
+
+## lg_pavel_ink
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_miro/why](../04_Dialogue_Database/lg_miro.md#node-why) 선택지 1 「빵장수면, 파벨?」 · `data/dialogues/lg_miro.json:12`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) · `data/maps/lightless_gaol.json:1330`
+- 바꿈: 대화 [lg_pavel/greet](../04_Dialogue_Database/lg_pavel.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lg_pavel/again](../04_Dialogue_Database/lg_pavel.md#node-again) 선택지 2 — 선택지 조건
+
+## lg_pavel_known
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_pavel/turned](../04_Dialogue_Database/lg_pavel.md#node-turned) 선택지 1 「발목 이리 줘요. 족쇄부터 풀게요.」 · `data/dialogues/lg_pavel.json:13`
+- 켬: 대화 [lg_pavel/leave](../04_Dialogue_Database/lg_pavel.md#node-leave) 「그럼 계속 여기 있어. 나머지 다섯은 우리가 데려갈 테니까.」 (조건 꺼짐(`lg_pavel_known`); 통찰(지혜) DC 15 성공) · `data/dialogues/lg_pavel.json:15`
+- 바꿈: 대화 [lg_pavel/again](../04_Dialogue_Database/lg_pavel.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lg_pavel/again](../04_Dialogue_Database/lg_pavel.md#node-again) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+## lg_pavel_left
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_pavel/leave](../04_Dialogue_Database/lg_pavel.md#node-leave) 「그럼 계속 여기 있어. 나머지 다섯은 우리가 데려갈 테니까.」 (조건 꺼짐(`lg_pavel_known`); 통찰(지혜) DC 15 성공) · `data/dialogues/lg_pavel.json:15`
+- 바꿈: 대화 [lg_pavel](../04_Dialogue_Database/lg_pavel.md) — 시작 노드 갈림(left)
+
+## lg_pavel_turned
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_pavel/turned](../04_Dialogue_Database/lg_pavel.md#node-turned) 선택지 1 「발목 이리 줘요. 족쇄부터 풀게요.」 · `data/dialogues/lg_pavel.json:13`
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`lg_face_pavel`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`betray_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+
+## lg_pipe_open
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 지름길 `202.0,22.0-51.0,38.0` (빗장·밧줄을 풂(b쪽 끝에서)) · `data/maps/lightless_gaol.json:667`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 지름길 `202.0,22.0-51.0,38.0` — 지름길 열림
+
+## lg_register
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 성공) · `data/maps/lightless_gaol.json:1330`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 죄수 명부 `gaol_register` (살펴보기 실패) · `data/maps/lightless_gaol.json:1330`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_register` — 맵 변화: mark
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 six
+
+## lg_riot
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `master_bar` (장치 작동) · `data/maps/lightless_gaol.json:1291`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [노래꾼 시에나](../03_NPC_Database/lg_siena.md)(`siena`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [빵장수 파벨](../03_NPC_Database/lg_pavel.md)(`pavel`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)(`block_a`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)(`block_b`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__block_a.md)(`post_a`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [사슬잡이 간수](../03_NPC_Database/lightless_gaol__post_b.md)(`post_b`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등불 간수](../03_NPC_Database/lightless_gaol__upper_a.md)(`upper_a`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`riot_0`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`riot_1`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 등불 간수(`riot_2`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 사슬잡이 간수(`riot_3`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 장면 인물 `siena_lost` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 장면 인물 `pavel_lost` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 riot
+
+## lg_roen_stay
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
+
+- 켬: 대화 [lg_roen/stays](../04_Dialogue_Database/lg_roen.md#node-stays) 선택지 1 「(고개를 숙인다)」 (조건 `lg_half`) · `data/dialogues/lg_roen.json:38`
+- 바꿈: 대화 [lg_roen](../04_Dialogue_Database/lg_roen.md) — 시작 노드 갈림(waiting)
+- 바꿈: 대화 [lg_taul/why](../04_Dialogue_Database/lg_taul.md#node-why) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lg_taul/want](../04_Dialogue_Database/lg_taul.md#node-want) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lg_taul/again](../04_Dialogue_Database/lg_taul.md#node-again) 선택지 1 — 선택지 조건
+
+## lg_royal_order
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 성공) · `data/maps/lightless_gaol.json:1544`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 간수장의 서랍 `warden_desk` (살펴보기 실패) · `data/maps/lightless_gaol.json:1544`
+- 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lg_bask/page](../04_Dialogue_Database/lg_bask.md#node-page) 선택지 1 — 선택지 조건
+
+## lg_rule
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_descend/watch](../04_Dialogue_Database/lg_descend.md#node-watch) 선택지 1 「(불을 낮춘다)」 · `data/dialogues/lg_descend.json:12`
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 rule
+
+## lg_saved_1
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1198`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1221`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1244`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1267`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1484`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 1개 모두)) · `data/maps/lightless_gaol.json:1869`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(one)
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(none)(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `storm_winch` — 장치 사용 조건
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 gate
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_one (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_none (완료)(꺼져 있어야 함)
+
+## lg_saved_3
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1198`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1221`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1244`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1267`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1484`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 3개 모두)) · `data/maps/lightless_gaol.json:1869`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(vera)
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(three)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_three (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_one (완료)(꺼져 있어야 함)
+- 바꿈: 에필로그 `byroads/lg_home` — 에필로그 장면
+
+## lg_saved_6
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_havel` (조건 `lg_met_havel`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1198`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_siena` (조건 `lg_met_siena` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1221`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_pavel` (조건 `lg_met_pavel` 그리고 꺼짐(`lg_riot`); 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1244`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_miro` (조건 `lg_met_miro`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1267`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_dorna` (조건 `lg_met_dorna`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1484`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `shackle_vera` (조건 `lg_met_vera`; 장치 작동(lg_saved 6개 모두)) · `data/maps/lightless_gaol.json:1869`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 시작 노드 갈림(six)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_six (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_three (완료)(꺼져 있어야 함)
+
+## lg_seal
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 압수품 선반 `seal_press` (살펴보기 성공) · `data/maps/lightless_gaol.json:1896`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 압수품 선반 `seal_press` (살펴보기 실패) · `data/maps/lightless_gaol.json:1896`
+- 바꿈: 대화 [lg_roen/write](../04_Dialogue_Database/lg_roen.md#node-write) 선택지 1 — 선택지 조건
+
+## lg_slow_time
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 빈 감방의 벽 `cell_tally` (살펴보기 성공) · `data/maps/lightless_gaol.json:1349`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 살펴보기 빈 감방의 벽 `cell_tally` (살펴보기 실패) · `data/maps/lightless_gaol.json:1349`
+- 바꾸는 것 없음
+
+## lg_sold
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_bask/sell](../04_Dialogue_Database/lg_bask.md#node-sell) 선택지 1 「(돈을 챙긴다)」 (조건 `lg_half` 그리고 꺼짐(`lg_verdict`) 그리고 꺼짐(`lg_judge_free`)) · `data/dialogues/lg_bask.json:38`
+- 켬: 대화 [lg_bask/sell_full](../04_Dialogue_Database/lg_bask.md#node-sell_full) 선택지 1 「(돈을 챙긴다)」 (조건 `lg_verdict` 그리고 꺼짐(`lg_judge_free`)) · `data/dialogues/lg_bask.json:41`
+- 바꿈: 대화 [lg_bask](../04_Dialogue_Database/lg_bask.md) — 대화 뒤 한마디 조건(tis)
+- 바꿈: 대화 [lg_roen](../04_Dialogue_Database/lg_roen.md) — 시작 노드 갈림(sold)
+- 바꿈: 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 written(꺼져 있어야 함)
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 end_sold (완료)
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 end_written (완료)(꺼져 있어야 함)
+- 바꿈: 사건 장부 `d_lg_sold` — 사건 장부
+
+## lg_taul_down
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_wild`) (조건 `lg_taul_wild` 그리고 `lg_gate_up` 그리고 꺼짐(`lg_held`) 그리고 꺼짐(`lg_fled`) 그리고 꺼짐(`dead_lg_taul`); `taul_wild` 죽음(death_flags)) · `data/maps/lightless_gaol.json:232`
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_wild (완료)
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_loose (완료)(꺼져 있어야 함)
+
+## lg_taul_ended
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_taul/ended](../04_Dialogue_Database/lg_taul.md#node-ended) 선택지 1 「(두건을 챙긴다)」 · `data/dialogues/lg_taul.json:18`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_done (완료)
+
+## lg_taul_left
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_taul/left](../04_Dialogue_Database/lg_taul.md#node-left) 선택지 1 「(문을 닫는다)」 · `data/dialogues/lg_taul.json:19`
+- 바꿈: 대화 [lg_taul](../04_Dialogue_Database/lg_taul.md) — 시작 노드 갈림(again)
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_left (완료)
+
+## lg_taul_oath
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_taul/oath](../04_Dialogue_Database/lg_taul.md#node-oath) 선택지 1 「거기서 봐요.」 (조건 (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)) · `data/dialogues/lg_taul.json:16`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_ally`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 아군 참전 `storm_drain` — 아군 참전 조건
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 oath
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_oath (완료)
+
+## lg_taul_wild
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_taul/wild](../04_Dialogue_Database/lg_taul.md#node-wild) 선택지 1 「(빈 방을 본다)」 · `data/dialogues/lg_taul.json:17`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [형리 타울](../03_NPC_Database/lg_taul.md)(`taul_wild`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 wild
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_wild (완료)
+- 바꿈: 퀘스트 [마지막 형](../05_Quest_Database/sq_last_sentence.md) — 퀘스트 단계 end_loose (완료)
+
+## lg_taul_wire
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_taul/oath](../04_Dialogue_Database/lg_taul.md#node-oath) 선택지 1 「거기서 봐요.」 (조건 (`lg_verdict` 또는 `lg_judge_free` 또는 `lg_roen_stay`)) · `data/dialogues/lg_taul.json:16`
+- 켬: 대화 [lg_taul/wild](../04_Dialogue_Database/lg_taul.md#node-wild) 선택지 1 「(빈 방을 본다)」 · `data/dialogues/lg_taul.json:17`
+- 켬: 대화 [lg_taul/ended](../04_Dialogue_Database/lg_taul.md#node-ended) 선택지 1 「(두건을 챙긴다)」 · `data/dialogues/lg_taul.json:18`
+- 켬: 대화 [lg_taul/left](../04_Dialogue_Database/lg_taul.md#node-left) 선택지 1 「(문을 닫는다)」 · `data/dialogues/lg_taul.json:19`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_9` — 장치 사용 조건
+
+## lg_vault_open
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_1` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1678`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_2` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1696`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_3` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1714`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_4` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1732`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_5` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1750`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_6` (장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1768`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_7` (조건 `lg_key_seven`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1786`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_8` (조건 `lg_wax_mold`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1804`
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_9` (조건 `lg_taul_wire`; 장치 작동(lg_nine 9개 모두)) · `data/maps/lightless_gaol.json:1822`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 맵 변화 `lg_vault_open` — 맵 변화: unlock
+
+## lg_vera_stayed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lg_after/vera](../04_Dialogue_Database/lg_after.md#node-vera) 선택지 1 「(반지를 쥔다)」 · `data/dialogues/lg_after.json:14`
+- 바꿈: 대화 [lg_after](../04_Dialogue_Database/lg_after.md) — 대화 뒤 한마디 조건(torvan)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_six (완료)(꺼져 있어야 함)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_vera (완료)
+- 바꿈: 퀘스트 [등불 없는 탈출](../05_Quest_Database/sq_gaolbreak.md) — 퀘스트 단계 home_three (완료)(꺼져 있어야 함)
+
+## lg_verdict
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
+
+- 켬: 대화 [lg_roen/stays](../04_Dialogue_Database/lg_roen.md#node-stays) 선택지 1 「(고개를 숙인다)」 (조건 `lg_half`) · `data/dialogues/lg_roen.json:38`
+- 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lg_bask/terms](../04_Dialogue_Database/lg_bask.md#node-terms) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lg_taul/why](../04_Dialogue_Database/lg_taul.md#node-why) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lg_taul/want](../04_Dialogue_Database/lg_taul.md#node-want) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lg_taul/again](../04_Dialogue_Database/lg_taul.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 written
+- 바꿈: 퀘스트 [왕을 재판한 사람](../05_Quest_Database/sq_judge.md) — 퀘스트 단계 end_written (완료)
+
+## lg_verdict_sealed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
+
+- 켬: 대화 [lg_roen/seal](../04_Dialogue_Database/lg_roen.md#node-seal) 선택지 1 「(봉인된 판결문을 받는다) 이제 같이 가요.」 (조건 `lg_half` 그리고 `lg_seal`) · `data/dialogues/lg_roen.json:35`
+- 바꿈: 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/q2](../04_Dialogue_Database/vesperon_last.md#node-q2) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+## lg_water_dry
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `water_valve` (장치 작동) · `data/maps/lightless_gaol.json:1852`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 [등지기 베라](../03_NPC_Database/lg_vera.md)(`vera`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 물 밑의 죄수(`water_0`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 물 밑의 죄수(`water_1`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 물 밑의 죄수(`water_2`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md)의 물 밑의 죄수(`water_3`) — 인물·적 등장 조건
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물 `lg_cells` — 물이 빠지는 조건
+
+## lg_wax_mold
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lg_dorna/mold](../04_Dialogue_Database/lg_dorna.md#node-mold) 선택지 1 「(밀랍 본을 받는다)」 · `data/dialogues/lg_dorna.json:13`
+- 바꿈: [빛 없는 옥](../02_World_and_Maps/lightless_gaol.md) 물체·장치 `nine_8` — 장치 사용 조건
+
+## lm_after_done
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_after/fought](../04_Dialogue_Database/lm_after.md#node-fought) 선택지 1 「(지팡이를 집어 든다)」 · `data/dialogues/lm_after.json:12`
+- 켬: 대화 [lm_after/burned](../04_Dialogue_Database/lm_after.md#node-burned) 선택지 1 「(살로메의 지팡이를 주워 든다)」 · `data/dialogues/lm_after.json:13`
+- 켬: 대화 [lm_after/quiet](../04_Dialogue_Database/lm_after.md#node-quiet) 선택지 1 「(함께 등을 센다)」 · `data/dialogues/lm_after.json:14`
+- 바꾸는 것 없음
+
+## lm_alarm
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1523`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1549`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동 — 순서 틀림) · `data/maps/lent_market.json:1575`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`vault_golem`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`vault_glass_0`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`vault_glass_1`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 alarm
+
+## lm_bern_told
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_bern/told](../04_Dialogue_Database/lm_bern.md#node-told) 「(손톱을 보인다) 이런 걸 옮기시죠.」 (조건 `lm_nail`) · `data/dialogues/lm_bern.json:13`
+- 바꿈: 대화 [lm_bern](../04_Dialogue_Database/lm_bern.md) — 시작 노드 갈림(again)
+- 바꿈: 대화 [lm_dariya/debt](../04_Dialogue_Database/lm_dariya.md#node-debt) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` — 장치 사용 조건
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 bern
+
+## lm_bern_witness
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_bern/witness](../04_Dialogue_Database/lm_bern.md#node-witness) 선택지 1 「고마워요.」 (조건 꺼짐(`lm_bern_witness`) 그리고 꺼짐(`lm_share`); 설득(매력) DC 13 성공) · `data/dialogues/lm_bern.json:14`
+- 바꿈: 대화 [lm_bern/again](../04_Dialogue_Database/lm_bern.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_rally_talk/start](../04_Dialogue_Database/lm_rally_talk.md#node-start) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 witness
+
+## lm_bout1
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `gong_one` (조건 `lm_pit_one`; 장치 작동) · `data/maps/lent_market.json:583`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 개 부리는 이 오슬로(`houndmaster`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_0`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_1`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_2`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_3`) — 인물·적 등장 조건
+
+## lm_bout1_won
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 개 부리는 이 오슬로(`houndmaster`) (조건 `lm_bout1` 그리고 꺼짐(`lm_bout1_won`); `houndmaster` 죽음(death_flags)) · `data/maps/lent_market.json:253`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 개 부리는 이 오슬로(`houndmaster`) (조건 `lm_bout1` 그리고 꺼짐(`lm_bout1_won`); `houndmaster` 물러남(HP 0%)) · `data/maps/lent_market.json:253`
+- 바꿈: 대화 [lm_berge](../04_Dialogue_Database/lm_berge.md) — 시작 노드 갈림(two)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 개 부리는 이 오슬로(`houndmaster`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_hound_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+
+## lm_bout2
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `gong_two` (조건 `lm_pit_two`; 장치 작동) · `data/maps/lent_market.json:601`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`bout_golem`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_0`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_1`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_2`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_3`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 버티기 전투 `arena` — 버티기 전투 조건
+
+## lm_bout2_won
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 버티기 전투 `arena` (조건 `lm_bout2`; 4라운드 버팀 또는 전멸) · `data/maps/lent_market.json:923`
+- 바꿈: 대화 [lm_berge](../04_Dialogue_Database/lm_berge.md) — 시작 노드 갈림(three)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`bout_golem`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`bout_glass_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+
+## lm_bout3
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `gong_three` (조건 `lm_pit_three`; 장치 작동) · `data/maps/lent_market.json:619`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 느린 칼 하단(`hadan`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`bout_second_0`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`bout_second_1`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`bout_second_2`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 맵 변화 `lm_bout3` — 맵 변화: break
+
+## lm_bout3_won
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 느린 칼 하단(`hadan`) (조건 `lm_bout3` 그리고 꺼짐(`lm_bout3_won`); `hadan` 죽음(death_flags)) · `data/maps/lent_market.json:272`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 느린 칼 하단(`hadan`) (조건 `lm_bout3` 그리고 꺼짐(`lm_bout3_won`); `hadan` 물러남(HP 25%)) · `data/maps/lent_market.json:272`
+- 바꿈: 대화 [lm_berge](../04_Dialogue_Database/lm_berge.md) — 시작 노드 갈림(prize)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 느린 칼 하단(`hadan`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`bout_second_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`bout_second_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`bout_second_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+
+## lm_crowd_won
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_rally_talk/crowd](../04_Dialogue_Database/lm_rally_talk.md#node-crowd) 「체질장에 상이 열두 개 있어요. 셋은 비어 있고요. 다음은 누구 자리일까요?」 (조건 `lm_sift_seen`; 설득(매력) DC 12 성공) · `data/dialogues/lm_rally_talk.json:12`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)(`riser_0`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)(`riser_1`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [일어선 빚꾼](../03_NPC_Database/lent_market__riser_0.md)(`riser_2`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 아군 참전 `plaza` — 아군 참전 조건
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 crowd
+
+## lm_dariya_free
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_berge/debt](../04_Dialogue_Database/lm_berge.md#node-debt) 선택지 1 「관중석이 다 들었어요. 딴말하기 없기예요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`lm_market_freed`)) · `data/dialogues/lm_berge.json:18`
+- 켬: 대화 [lm_dariya/burn](../04_Dialogue_Database/lm_dariya.md#node-burn) 「(빚 장부를 건넨다)」 (조건 `lm_ledger` 그리고 꺼짐(`lm_dariya_free`)) · `data/dialogues/lm_dariya.json:17`
+- 켬: 대화 [lm_dariya/void](../04_Dialogue_Database/lm_dariya.md#node-void) · `data/dialogues/lm_dariya.json:18`
+- 켬: 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:41`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:44`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
+- 바꿈: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(thanks)
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(still)
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(later)
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 대화 뒤 한마디 조건(tis)(꺼져 있어야 함)
+- 바꿈: 대화 [lm_dariya/again](../04_Dialogue_Database/lm_dariya.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_square`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_gate`) — 인물·적 등장 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `gate_square` — 아군 참전 조건
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `square` — 아군 참전 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [유스](../03_NPC_Database/yus.md)(`yus_well`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `yus_slow` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `yus_still` — 굳은 사람·장면 인물 등장 조건
+
+## lm_dariya_loophole
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 1 「(받아들인다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:44`
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 loophole (완료)
+
+## lm_dariya_lost
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/sold](../04_Dialogue_Database/lm_salome.md#node-sold) 선택지 1 「(금화를 챙긴다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:48`
+- 바꿈: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_orven](../04_Dialogue_Database/lm_orven.md) — 시작 노드 갈림(lost)
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_square`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_square`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya_gate`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md)의 [장터에서 온 빚꾼](../03_NPC_Database/calledan__lm_debtor_square.md)(`lm_debtor_gate`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `gate_square` — 아군 참전 조건(꺼져 있어야 함)
+- 바꿈: [왕도 칼레단](../02_World_and_Maps/calledan.md) 아군 참전 `square` — 아군 참전 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [다리야](../03_NPC_Database/dariya.md)(`dariya`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [유스](../03_NPC_Database/yus.md)(`yus_well`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `yus_slow` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `yus_still` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `dariya_taken` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 lost (완료)
+- 바꿈: 사건 장부 `d_lm_dariya_lost` — 사건 장부
+
+## lm_dariya_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_dariya/debt](../04_Dialogue_Database/lm_dariya.md#node-debt) 「무슨 일이 있었어요?」 · `data/dialogues/lm_dariya.json:13`
+- 켬: 대화 [lm_dariya/bye](../04_Dialogue_Database/lm_dariya.md#node-bye) 「금방 올게요.」 · `data/dialogues/lm_dariya.json:22`
+- 바꿈: 대화 [lm_arrive](../04_Dialogue_Database/lm_arrive.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(again)
+- 바꿈: 대화 [lm_orven/later](../04_Dialogue_Database/lm_orven.md#node-later) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 1 — 선택지 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 맵 변화 `lm_dariya_met` — 맵 변화: mark
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 met
+
+## lm_dariya_paid
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/paid](../04_Dialogue_Database/lm_salome.md#node-paid) 선택지 1 「(등을 받아 다리야에게 보낸다)」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`)) · `data/dialogues/lm_salome.json:41`
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 paid (완료)
+- 바꿈: 사건 장부 `d_lm_dariya_paid` — 사건 장부
+
+## lm_dariya_stands
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_dariya_calledan/stand](../04_Dialogue_Database/lm_dariya_calledan.md#node-stand) 선택지 1 「이자는 안 받을게요.」 · `data/dialogues/lm_dariya_calledan.json:15`
+- 바꿈: 대화 [lm_dariya_calledan](../04_Dialogue_Database/lm_dariya_calledan.md) — 시작 노드 갈림(after)
+
+## lm_dariya_stolen
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_dariya/burn](../04_Dialogue_Database/lm_dariya.md#node-burn) 「(빚 장부를 건넨다)」 (조건 `lm_ledger` 그리고 꺼짐(`lm_dariya_free`)) · `data/dialogues/lm_dariya.json:17`
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 stolen (완료)
+- 바꿈: 사건 장부 `d_lm_dariya_stolen` — 사건 장부
+
+## lm_dariya_voided
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_dariya/void](../04_Dialogue_Database/lm_dariya.md#node-void) · `data/dialogues/lm_dariya.json:18`
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 voided (완료)
+
+## lm_dariya_won
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_berge/debt](../04_Dialogue_Database/lm_berge.md#node-debt) 선택지 1 「관중석이 다 들었어요. 딴말하기 없기예요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`lm_market_freed`)) · `data/dialogues/lm_berge.json:18`
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 won (완료)
+- 바꿈: 사건 장부 `d_lm_dariya_won` — 사건 장부
+
+## lm_day_repaid
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_dariya/thanks](../04_Dialogue_Database/lm_dariya.md#node-thanks) 선택지 1 「(받는다)」 · `data/dialogues/lm_dariya.json:19`
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(thanks)(꺼져 있어야 함)
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 대화 뒤 한마디 조건(leonic)
+
+## lm_first_hour
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `first_hour_stand` (장치 작동) · `data/maps/lent_market.json:1612`
+- 바꿈: 대화 [lm_ring_talk](../04_Dialogue_Database/lm_ring_talk.md) — 이어지는 장면 조건
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) — 시작 노드 갈림(ring)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 ring
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 kept (완료)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 gone (완료)
+
+## lm_gloves_given
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_bern/gloves](../04_Dialogue_Database/lm_bern.md#node-gloves) 선택지 1 「(장갑을 받는다)」 · `data/dialogues/lm_bern.json:18`
+- 바꿈: 대화 [lm_bern](../04_Dialogue_Database/lm_bern.md) — 시작 노드 갈림(done)
+- 바꿈: 대화 [lm_bern](../04_Dialogue_Database/lm_bern.md) — 대화 뒤 한마디 조건(bruna)
+
+## lm_golem_down
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`vault_golem`) (조건 `lm_alarm` 그리고 꺼짐(`lm_golem_down`); `vault_golem` 죽음(death_flags)) · `data/maps/lent_market.json:249`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 저울 골렘(`vault_golem`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`vault_glass_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 유리 사냥개(`vault_glass_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 golem
+
+## lm_half_price
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/half](../04_Dialogue_Database/lm_salome.md#node-half) 「삼백은 아무도 못 갚아요. 못 받을 삼백보다 받을 백오십이 낫죠.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`); 설득(매력) DC 15 성공) · `data/dialogues/lm_salome.json:32`
+- 바꾸는 것 없음
+
+## lm_hall_pass
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:51`
+- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:54`
+- 켬: 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:67`
+- 켬: 대화 [lm_vello/pass](../04_Dialogue_Database/lm_vello.md#node-pass) 선택지 1 「(통행패를 챙긴다)」 (조건 꺼짐(`lm_hall_pass`); 기만(매력) DC 14 성공) · `data/dialogues/lm_vello.json:11`
+- 바꿈: 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_vello/greet](../04_Dialogue_Database/lm_vello.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_upper` — 출입 허락 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `vault_front` — 출입 허락 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_vault` — 출입 허락 조건
+
+## lm_heard_road
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [호박 평원](../02_World_and_Maps/amber_fields.md) 살펴보기 모래가 묻은 이정표 `lent_market_sign` (살펴보기 성공) · `data/maps/amber_fields.json:2353`
+- 바꾸는 것 없음
+
+## lm_heist_gift
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_trick/gift](../04_Dialogue_Database/lm_trick.md#node-gift) 선택지 1 「(받는다)」 (통찰(지혜) DC 13 성공) · `data/dialogues/lm_trick.json:19`
+- 바꾸는 것 없음
+
+## lm_heist_kept
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_trick/backed](../04_Dialogue_Database/lm_trick.md#node-backed) 선택지 1 「(골목을 떠난다)」 (위협(매력) DC 15 성공) · `data/dialogues/lm_trick.json:21`
+- 켬: 대화 [lm_trick/fight](../04_Dialogue_Database/lm_trick.md#node-fight) 「조합이 이 골목을 알면 곤란할 텐데. 칼 내려.」 (위협(매력) DC 15 실패) · `data/dialogues/lm_trick.json:22`
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) — 시작 노드 갈림(kept)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 kept (완료)
+- 바꿈: 사건 장부 `d_lm_heist_kept` — 사건 장부
+
+## lm_heist_known
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_trick/offer](../04_Dialogue_Database/lm_trick.md#node-offer) 선택지 1 「할게요.」 · `data/dialogues/lm_trick.json:12`
+- 켬: 대화 [lm_trick/filed](../04_Dialogue_Database/lm_trick.md#node-filed) 선택지 1 「…금고 일, 할게요.」 · `data/dialogues/lm_trick.json:13`
+- 켬: 대화 [lm_vello/up](../04_Dialogue_Database/lm_vello.md#node-up) 선택지 1 「뭘요? 저 아무것도 못 들었는데요.」 · `data/dialogues/lm_vello.json:10`
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) — 시작 노드 갈림(again)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 ways
+
+## lm_heist_returned
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_trick/given](../04_Dialogue_Database/lm_trick.md#node-given) 선택지 1 「(골목을 떠난다)」 · `data/dialogues/lm_trick.json:18`
+- 켬: 대화 [lm_trick/gift](../04_Dialogue_Database/lm_trick.md#node-gift) 선택지 1 「(받는다)」 (통찰(지혜) DC 13 성공) · `data/dialogues/lm_trick.json:19`
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) — 대화 뒤 한마디 조건(tis)
+- 바꿈: 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) — 대화 뒤 한마디 조건(bruna)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)(`trick_knife_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)(`trick_knife_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 returned (완료)
+- 바꿈: 사건 장부 `d_lm_heist_returned` — 사건 장부
+
+## lm_heist_sold
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:51`
+- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:54`
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/partner](../04_Dialogue_Database/lm_salome.md#node-partner) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_trick](../04_Dialogue_Database/lm_trick.md) — 시작 노드 갈림(ring)(꺼져 있어야 함)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 sold (완료)
+- 바꿈: 사건 장부 `d_lm_heist_sold` — 사건 장부
+
+## lm_ledger
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 성공) · `data/maps/lent_market.json:1643`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빚 장부 `debt_ledger` (살펴보기 실패) · `data/maps/lent_market.json:1643`
+- 바꿈: 대화 [lm_dariya/again](../04_Dialogue_Database/lm_dariya.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lm_rally_talk/crowd](../04_Dialogue_Database/lm_rally_talk.md#node-crowd) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 ledger
+
+## lm_loophole
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 빌린 하루의 계약서 `lent_contract` (살펴보기 성공) · `data/maps/lent_market.json:1437`
+- 바꿈: 대화 [lm_rally_talk/crowd](../04_Dialogue_Database/lm_rally_talk.md#node-crowd) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lm_salome/debt](../04_Dialogue_Database/lm_salome.md#node-debt) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 loop
+
+## lm_market_freed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_rally_talk/peace](../04_Dialogue_Database/lm_rally_talk.md#node-peace) 선택지 1 「(보낸다)」 (조건 `lm_sift_seen` 그리고 `lm_loophole`; 설득(매력) DC 12 성공) · `data/dialogues/lm_rally_talk.json:15`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) · `data/maps/lent_market.json:285`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) · `data/maps/lent_market.json:285`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) · `data/maps/lent_market.json:306`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) · `data/maps/lent_market.json:306`
+- 바꿈: 대화 [lm_after](../04_Dialogue_Database/lm_after.md) — 이어지는 장면 조건
+- 바꿈: 대화 [lm_arrive](../04_Dialogue_Database/lm_arrive.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_bern](../04_Dialogue_Database/lm_bern.md) — 시작 노드 갈림(gloves)
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(void)
+- 바꿈: 대화 [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) — 시작 노드 갈림(freed)
+- 바꿈: 대화 [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) — 시작 노드 갈림(freed)
+- 바꿈: 대화 [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) — 시작 노드 갈림(freed)
+- 바꿈: 대화 [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) — 시작 노드 갈림(freed)
+- 바꿈: 대화 [lm_orven/later](../04_Dialogue_Database/lm_orven.md#node-later) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(freed)
+- 바꿈: 대화 [lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md) — 이어지는 장면 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_riser](../04_Dialogue_Database/lm_riser.md) — 시작 노드 갈림(b)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)(`folk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)(`folk_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [짐꾼](../03_NPC_Database/lent_market__folk_2.md)(`folk_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)(`folk_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md)(`stall_guild`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [빚꾼 장사꾼](../03_NPC_Database/lent_market__stall_folk.md)(`stall_folk`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)(`hall_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래 재는 이](../03_NPC_Database/lent_market__hall_guard_1.md)(`hall_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)(`hall_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)(`hall_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`rise_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_4`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`sift_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_0` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_1` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_2` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_3` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_4` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_5` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_6` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `sifted_7` — 굳은 사람·장면 인물 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `returned_0` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `returned_1` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `returned_2` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `returned_3` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `returned_4` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `returned_5` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_upper` — 출입 허락 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `vault_front` — 출입 허락 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_vault` — 출입 허락 조건
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 gone (완료)
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 exposed (완료)
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 burned (완료)
+- 바꿈: 에필로그 `byroads/lm_free` — 에필로그 장면
+- 바꿈: 종 `bell_6` — 종소식 조건
+- 바꿈: 종 `bell_6` — 종소식 조건(꺼져 있어야 함)
+- 바꿈: 사건 장부 `d_lm_market_freed` — 사건 장부
+- 바꿈: 마을 사람 말 `gossip_lent_market_12` — 마을 사람 말(꺼져 있어야 함)
+- 바꿈: 마을 사람 말 `gossip_lent_market_13` — 마을 사람 말
+
+## lm_nail
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 깨진 모래등 `broken_lamp` (살펴보기 성공) · `data/maps/lent_market.json:722`
+- 바꿈: 대화 [lm_bern/greet](../04_Dialogue_Database/lm_bern.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [lm_dariya/debt](../04_Dialogue_Database/lm_dariya.md#node-debt) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lm_rally_talk/start](../04_Dialogue_Database/lm_rally_talk.md#node-start) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` — 장치 사용 조건
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 nail
+
+## lm_orven_fed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_orven/greet](../04_Dialogue_Database/lm_orven.md#node-greet) 선택지 2 「(그릇을 받는다)」 · `data/dialogues/lm_orven.json:10`
+- 바꿈: 대화 [lm_orven](../04_Dialogue_Database/lm_orven.md) — 시작 노드 갈림(later)
+
+## lm_pim_told
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_pim/cart](../04_Dialogue_Database/lm_pim.md#node-cart) 선택지 1 「잘 셌어.」 · `data/dialogues/lm_pim.json:13`
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 carts
+
+## lm_pit_champion
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 1 「(유리 곡도를 고른다)」 · `data/dialogues/lm_berge.json:17`
+- 켬: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 2 「(느린 칼의 장화를 고른다)」 · `data/dialogues/lm_berge.json:17`
+- 켬: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 3 「(개 부리는 이의 두건을 고른다)」 · `data/dialogues/lm_berge.json:17`
+- 켬: 대화 [lm_berge/debt](../04_Dialogue_Database/lm_berge.md#node-debt) 선택지 1 「관중석이 다 들었어요. 딴말하기 없기예요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`lm_market_freed`)) · `data/dialogues/lm_berge.json:18`
+- 바꿈: 대화 [lm_berge](../04_Dialogue_Database/lm_berge.md) — 시작 노드 갈림(champ)
+
+## lm_pit_one
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_berge/one](../04_Dialogue_Database/lm_berge.md#node-one) 「첫 판, 지금 할게요.」 · `data/dialogues/lm_berge.json:12`
+- 바꿈: 대화 [lm_berge](../04_Dialogue_Database/lm_berge.md) — 시작 노드 갈림(wait1)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `gong_one` — 장치 사용 조건
+
+## lm_pit_three
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_berge/three](../04_Dialogue_Database/lm_berge.md#node-three) 선택지 1 「깨요. 하나도 남기지 말고.」 · `data/dialogues/lm_berge.json:16`
+- 바꿈: 대화 [lm_berge](../04_Dialogue_Database/lm_berge.md) — 시작 노드 갈림(three)(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `gong_three` — 장치 사용 조건
+
+## lm_pit_two
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_berge/two](../04_Dialogue_Database/lm_berge.md#node-two) 선택지 1 「서 있기만 하면 된다 이거죠. 할게요.」 · `data/dialogues/lm_berge.json:15`
+- 바꿈: 대화 [lm_berge](../04_Dialogue_Database/lm_berge.md) — 시작 노드 갈림(two)(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `gong_two` — 장치 사용 조건
+
+## lm_prize_blade
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 1 「(유리 곡도를 고른다)」 · `data/dialogues/lm_berge.json:17`
+- 바꾸는 것 없음
+
+## lm_prize_boots
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 2 「(느린 칼의 장화를 고른다)」 · `data/dialogues/lm_berge.json:17`
+- 바꾸는 것 없음
+
+## lm_prize_debt
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_berge/debt](../04_Dialogue_Database/lm_berge.md#node-debt) 선택지 1 「관중석이 다 들었어요. 딴말하기 없기예요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 꺼짐(`lm_market_freed`)) · `data/dialogues/lm_berge.json:18`
+- 바꾸는 것 없음
+
+## lm_prize_hood
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_berge/prize](../04_Dialogue_Database/lm_berge.md#node-prize) 선택지 3 「(개 부리는 이의 두건을 고른다)」 · `data/dialogues/lm_berge.json:17`
+- 바꾸는 것 없음
+
+## lm_rally
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_sand_burned`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:643`
+- 바꿈: 대화 [lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md) — 이어지는 장면 조건
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 시작
+
+## lm_rally_lost
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_rally_talk/back_off](../04_Dialogue_Database/lm_rally_talk.md#node-back_off) 「(종에서 손을 떼고 물러난다)」 (조건 `lm_sift_seen`; 설득(매력) DC 12 실패) · `data/dialogues/lm_rally_talk.json:14`
+- 바꾸는 것 없음
+
+## lm_roof_known
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_pim/cart](../04_Dialogue_Database/lm_pim.md#node-cart) 선택지 1 「잘 셌어.」 · `data/dialogues/lm_pim.json:13`
+- 켬: 대화 [lm_trick/offer](../04_Dialogue_Database/lm_trick.md#node-offer) 선택지 1 「할게요.」 · `data/dialogues/lm_trick.json:12`
+- 켬: 대화 [lm_trick/filed](../04_Dialogue_Database/lm_trick.md#node-filed) 선택지 1 「…금고 일, 할게요.」 · `data/dialogues/lm_trick.json:13`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 벽의 신발 자국 `roof_scuffs` (살펴보기 성공) · `data/maps/lent_market.json:756`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 맵 변화 `lm_roof_known` — 맵 변화: mark
+
+## lm_salome_dead
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 죽음(death_flags)) · `data/maps/lent_market.json:285`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 죽음(death_flags)) · `data/maps/lent_market.json:306`
+- 바꾸는 것 없음
+
+## lm_salome_fled
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) (조건 `lm_uprising` 그리고 꺼짐(`lm_market_freed`); `salome_plaza` 물러남(HP 20%)) · `data/maps/lent_market.json:285`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) (조건 `lm_sand_burned` 그리고 꺼짐(`lm_market_freed`); `salome_sift` 물러남(HP 20%)) · `data/maps/lent_market.json:306`
+- 바꾸는 것 없음
+
+## lm_salome_left
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_rally_talk/peace](../04_Dialogue_Database/lm_rally_talk.md#node-peace) 선택지 1 「(보낸다)」 (조건 `lm_sift_seen` 그리고 `lm_loophole`; 설득(매력) DC 12 성공) · `data/dialogues/lm_rally_talk.json:15`
+- 바꿈: 대화 [lm_after](../04_Dialogue_Database/lm_after.md) — 시작 노드 갈림(quiet)
+
+## lm_salome_warned
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/loophole](../04_Dialogue_Database/lm_salome.md#node-loophole) 선택지 2 「조용히 있겠다고는 안 했어요.」 (조건 `lm_dariya_met` 그리고 꺼짐(`lm_dariya_free`) 그리고 꺼짐(`lm_dariya_lost`) 그리고 `lm_loophole`) · `data/dialogues/lm_salome.json:45`
+- 켬: 대화 [lm_salome/warned](../04_Dialogue_Database/lm_salome.md#node-warned) 선택지 1 「(돌아선다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:70`
+- 바꾸는 것 없음
+
+## lm_sand_burned
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_share`); 장치 작동) · `data/maps/lent_market.json:661`
+- 바꿈: 대화 [lm_after](../04_Dialogue_Database/lm_after.md) — 시작 노드 갈림(burned)
+- 바꿈: 대화 [lm_after](../04_Dialogue_Database/lm_after.md) — 대화 뒤 한마디 조건(iren)(꺼져 있어야 함)
+- 바꿈: 대화 [lm_after](../04_Dialogue_Database/lm_after.md) — 대화 뒤 한마디 조건(orso)
+- 바꿈: 대화 [lm_arrive](../04_Dialogue_Database/lm_arrive.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_dariya](../04_Dialogue_Database/lm_dariya.md) — 시작 노드 갈림(still)
+- 바꿈: 대화 [lm_dariya_calledan/greet](../04_Dialogue_Database/lm_dariya_calledan.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_dariya_calledan/greet](../04_Dialogue_Database/lm_dariya_calledan.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) — 시작 노드 갈림(dark)
+- 바꿈: 대화 [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) — 시작 노드 갈림(dark)
+- 바꿈: 대화 [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) — 시작 노드 갈림(dark)
+- 바꿈: 대화 [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) — 시작 노드 갈림(dark)
+- 바꿈: 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(dark)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [저울지기 벨로](../03_NPC_Database/vello.md)(`vello`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [유스](../03_NPC_Database/yus.md)(`yus_well`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md)(`stall_guild`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)(`hall_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래 재는 이](../03_NPC_Database/lent_market__hall_guard_1.md)(`hall_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)(`hall_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__hall_guard_0.md)(`hall_guard_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_sift`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_0`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_1`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`sift_guard_2`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`sift_guard_3`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 장면 인물 `yus_still` — 굳은 사람·장면 인물 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 맵 변화 `lm_sand_burned` — 맵 변화: break, link
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 화면 `mood6` — 빛과 색이 바뀜
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 exposed (완료)(꺼져 있어야 함)
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 burned (완료)
+
+## lm_seen_carry
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_arrive/carry](../04_Dialogue_Database/lm_arrive.md#node-carry) 선택지 1 「(여인숙을 눈여겨봐 둔다)」 · `data/dialogues/lm_arrive.json:12`
+- 켬: 대화 [lm_orven/news](../04_Dialogue_Database/lm_orven.md#node-news) 선택지 1 「제가 들여다볼게요.」 (조건 꺼짐(`lm_market_freed`) 그리고 꺼짐(`lm_dariya_met`)) · `data/dialogues/lm_orven.json:11`
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [빌린 하루](../05_Quest_Database/sq_borrowed_day.md) — 퀘스트 단계 carry
+
+## lm_share
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/share](../04_Dialogue_Database/lm_salome.md#node-share) 선택지 1 「(인장을 목에 건다)」 (조건 (`lm_nail` 또는 `lm_sift_seen` 또는 `lm_bern_told`) 그리고 꺼짐(`lm_share`)) · `data/dialogues/lm_salome.json:67`
+- 바꿈: 대화 [lm_bern](../04_Dialogue_Database/lm_bern.md) — 시작 노드 갈림(signed)
+- 바꿈: 대화 [lm_bern/again](../04_Dialogue_Database/lm_bern.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_folk_0](../04_Dialogue_Database/lm_folk_0.md) — 시작 노드 갈림(share)
+- 바꿈: 대화 [lm_folk_1](../04_Dialogue_Database/lm_folk_1.md) — 시작 노드 갈림(share)
+- 바꿈: 대화 [lm_folk_2](../04_Dialogue_Database/lm_folk_2.md) — 시작 노드 갈림(share)
+- 바꿈: 대화 [lm_folk_3](../04_Dialogue_Database/lm_folk_3.md) — 시작 노드 갈림(share)
+- 바꿈: 대화 [lm_guard](../04_Dialogue_Database/lm_guard.md) — 시작 노드 갈림(p)
+- 바꿈: 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 시작 노드 갈림(seal)
+- 바꿈: 대화 [lm_pim](../04_Dialogue_Database/lm_pim.md) — 대화 뒤 한마디 조건(iren)(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome](../04_Dialogue_Database/lm_salome.md) — 시작 노드 갈림(partner)
+- 바꿈: 대화 [lm_salome](../04_Dialogue_Database/lm_salome.md) — 대화 뒤 한마디 조건(torvan)
+- 바꿈: 대화 [lm_salome](../04_Dialogue_Database/lm_salome.md) — 대화 뒤 한마디 조건(tis)(꺼져 있어야 함)
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_stall](../04_Dialogue_Database/lm_stall.md) — 시작 노드 갈림(p)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `sift_furnace` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_upper` — 출입 허락 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `vault_front` — 출입 허락 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 출입 제한 구역 `hall_vault` — 출입 허락 조건
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 share (완료)
+
+## lm_sift_known
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [lm_bern/told](../04_Dialogue_Database/lm_bern.md#node-told) 「(손톱을 보인다) 이런 걸 옮기시죠.」 (조건 `lm_nail`) · `data/dialogues/lm_bern.json:13`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 맵 변화 `lm_sift_known` — 맵 변화: mark, unlock
+
+## lm_sift_seen
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 성공) · `data/maps/lent_market.json:740`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 살펴보기 체질하는 상 `sift_tables` (살펴보기 실패) · `data/maps/lent_market.json:740`
+- 바꿈: 대화 [lm_bern/greet](../04_Dialogue_Database/lm_bern.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lm_dariya/debt](../04_Dialogue_Database/lm_dariya.md#node-debt) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [lm_rally_talk/start](../04_Dialogue_Database/lm_rally_talk.md#node-start) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [lm_salome/greet](../04_Dialogue_Database/lm_salome.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `market_bell` — 장치 사용 조건
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [모래의 출처](../05_Quest_Database/sq_sand_source.md) — 퀘스트 단계 seen
+
+## lm_trick_gone
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_salome/inform](../04_Dialogue_Database/lm_salome.md#node-inform) 선택지 1 「(받는다)」 (조건 `lm_heist_known` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_kept`) 그리고 꺼짐(`lm_heist_sold`) 그리고 꺼짐(`lm_first_hour`)) · `data/dialogues/lm_salome.json:51`
+- 켬: 대화 [lm_salome/giveback](../04_Dialogue_Database/lm_salome.md#node-giveback) 선택지 1 「(받는다)」 (조건 `lm_first_hour` 그리고 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_heist_sold`)) · `data/dialogues/lm_salome.json:54`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) (조건 꺼짐(`lm_heist_returned`) 그리고 꺼짐(`lm_trick_gone`); `trick` 죽음(death_flags)) · `data/maps/lent_market.json:57`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [거간꾼 트릭](../03_NPC_Database/trick.md)(`trick`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)(`trick_knife_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [트릭의 칼잡이](../03_NPC_Database/lent_market__trick_knife_0.md)(`trick_knife_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 gone (완료)
+
+## lm_uprising
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_rally_talk/fight](../04_Dialogue_Database/lm_rally_talk.md#node-fight) 「거기, 창 든 놈들. 너희 품삯은 누구였는데?」 (조건 `lm_sift_seen`; 설득(매력) DC 12 성공; 위협(매력) DC 16 실패) · `data/dialogues/lm_rally_talk.json:16`
+- 바꿈: 대화 [lm_arrive](../04_Dialogue_Database/lm_arrive.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [lm_rally_talk](../04_Dialogue_Database/lm_rally_talk.md) — 이어지는 장면 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [조합장 살로메 바인](../03_NPC_Database/salome.md)(`salome`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [밀을 파는 사람](../03_NPC_Database/lent_market__folk_0.md)(`folk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [하루를 사는 노인](../03_NPC_Database/lent_market__folk_1.md)(`folk_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [짐꾼](../03_NPC_Database/lent_market__folk_2.md)(`folk_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [줄 선 여행자](../03_NPC_Database/lent_market__folk_3.md)(`folk_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [조합 가게 점원](../03_NPC_Database/lent_market__stall_guild.md)(`stall_guild`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 [모래시계 조합 경비](../03_NPC_Database/lent_market__gate_guard_0.md)(`gate_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 조합장 살로메 바인(`salome_plaza`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_0`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_1`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래 재는 이(`rise_guard_2`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_3`) — 인물·적 등장 조건
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md)의 모래시계 조합 경비(`rise_guard_4`) — 인물·적 등장 조건
+
+## lm_vault_open
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 2.0/3.0번째)) · `data/maps/lent_market.json:1523`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 3.0/3.0번째)) · `data/maps/lent_market.json:1549`
+- 켬: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` (조건 꺼짐(`lm_vault_open`); 장치 작동(순서 1.0/3.0번째)) · `data/maps/lent_market.json:1575`
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_black` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_red` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 물체·장치 `glass_white` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [하루장터](../02_World_and_Maps/lent_market.md) 맵 변화 `lm_vault_open` — 맵 변화: unlock
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [시간 금고](../05_Quest_Database/sq_vault.md) — 퀘스트 단계 open
+
+## lm_yus_promise
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lm_dariya/still](../04_Dialogue_Database/lm_dariya.md#node-still) 선택지 1 「꼭 지게 할게요. 물 식기 전에요.」 · `data/dialogues/lm_dariya.json:21`
+- 바꾸는 것 없음
+
+## maren_freed
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: leave, x_rite
+
+- 켬: 대화 [isern_maren/reversed](../04_Dialogue_Database/isern_maren.md#node-reversed) 「계산을 뒤집어요, 이세른.」 (조건 [동행: isern] 그리고 `isern_memory_restored`) · `data/dialogues/isern_maren.json:173`
+- 켬: 대화 [isern_maren/fled](../04_Dialogue_Database/isern_maren.md#node-fled) 「계산은 두고, 마렌을 데리고 가요.」 (조건 [동행: isern]) · `data/dialogues/isern_maren.json:215`
+- 바꿈: [해시계탑](../02_World_and_Maps/gnomon.md)의 [마렌](../03_NPC_Database/maren.md)(`maren`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 maren_freed
+
+## maren_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [isern_maren/greet](../04_Dialogue_Database/isern_maren.md#node-greet) · `data/dialogues/isern_maren.json:38`
+- 바꿈: 퀘스트 [부치지 못한 편지](../05_Quest_Database/cq_isern.md) — 퀘스트 단계 maren_met
+
+## mark_ash_fallen
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [vesperon_last/q3_ash](../04_Dialogue_Database/vesperon_last.md#node-q3_ash) 「(손을 펴 보인다) 당신이 내민 손, 세 번 다 뿌리쳤어요. 이 손은 한 번도 당신 것이었던 적이 없어요.」 (조건 `vesperon_heard_out` 그리고 `torvan_daughter_woken` 그리고 `lg_verdict` 그리고 `lg_verdict_sealed` 그리고 꺼짐(`lg_sold`) 그리고 `mark_refused_1` 그리고 `mark_refused_2` 그리고 `mark_refused_3`) · `data/dialogues/vesperon_last.json:168`
+- 바꿈: 퀘스트 [해시계탑](../05_Quest_Database/mq_gnomon.md) — 퀘스트 단계 ash
+- 바꿈: 에필로그 `last/ash` — 에필로그 장면
+
+## mark_refused_1
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
+
+- 켬: 대화 [dream_garden_1/refuse](../04_Dialogue_Database/dream_garden_1.md#node-refuse) 「(손을 뺀다) 내 것도 아닌 힘은 됐어요.」 · `data/dialogues/dream_garden_1.json:181`
+- 바꿈: 대화 [ashcloak_ambush/decide](../04_Dialogue_Database/ashcloak_ambush.md#node-decide) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/q3](../04_Dialogue_Database/vesperon_last.md#node-q3) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [정원의 노인](../05_Quest_Database/mq_dream_garden.md) — 퀘스트 단계 refused
+- 바꿈: 낙인의 힘 `clear_eyes` — 낙인의 힘 획득
+
+## mark_refused_2
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
+
+- 켬: 대화 [dream_garden_3/refuse](../04_Dialogue_Database/dream_garden_3.md#node-refuse) 「(손을 잡지 않는다) 내 발로 걸을게요.」 · `data/dialogues/dream_garden_3.json:98`
+- 바꿈: 대화 [vesperon_last/q3](../04_Dialogue_Database/vesperon_last.md#node-q3) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [정원의 노인](../05_Quest_Database/mq_dream_garden.md) — 퀘스트 단계 refused2
+
+## mark_refused_3
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_rite
+
+- 켬: 대화 [dream_garden_4/refuse](../04_Dialogue_Database/dream_garden_4.md#node-refuse) 「(손을 잡지 않는다) 그런 건 쥐고 싶지 않아요.」 · `data/dialogues/dream_garden_4.json:87`
+- 바꿈: 대화 [vesperon_last/q3](../04_Dialogue_Database/vesperon_last.md#node-q3) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [정원의 노인](../05_Quest_Database/mq_dream_garden.md) — 퀘스트 단계 refused3 (완료)
+
+## mark_spread_1
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_walk
+
+- 켬: 대화 [dream_garden_1/accept](../04_Dialogue_Database/dream_garden_1.md#node-accept) 「(손을 잡는다) 어떻게 쓰는 건지 알려 주세요.」 · `data/dialogues/dream_garden_1.json:163`
+- 바꿈: 퀘스트 [정원의 노인](../05_Quest_Database/mq_dream_garden.md) — 퀘스트 단계 accepted
+- 바꿈: 낙인의 힘 `held_breath` — 낙인의 힘 획득
+
+## mark_spread_2
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_walk
+
+- 켬: 대화 [dream_garden_3/accept](../04_Dialogue_Database/dream_garden_3.md#node-accept) 「(손을 잡는다)」 · `data/dialogues/dream_garden_3.json:84`
+- 바꿈: 대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [ashcloak_hunt/greet](../04_Dialogue_Database/ashcloak_hunt.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [정원의 노인](../05_Quest_Database/mq_dream_garden.md) — 퀘스트 단계 spread2
+- 바꿈: 낙인의 힘 `evening_walk` — 낙인의 힘 획득
+
+## mark_spread_3
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, min, min_fight, seat, side, side_fight, solo, talk, x_erase, x_walk
+
+- 켬: 대화 [dream_garden_4/accept](../04_Dialogue_Database/dream_garden_4.md#node-accept) 「(손을 잡는다)」 · `data/dialogues/dream_garden_4.json:73`
+- 바꿈: 대화 [camp_sayra_act3/greet](../04_Dialogue_Database/camp_sayra_act3.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [last_bell/greet](../04_Dialogue_Database/last_bell.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [vesperon_last/greet](../04_Dialogue_Database/vesperon_last.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [vesperon_last/claim](../04_Dialogue_Database/vesperon_last.md#node-claim) — 조건부 대사
+- 바꿈: 퀘스트 [정원의 노인](../05_Quest_Database/mq_dream_garden.md) — 퀘스트 단계 spread3 (완료)
+- 바꿈: 에필로그 `tis/tis_2` — 에필로그 장면
+- 바꿈: 낙인의 힘 `amber_gaze` — 낙인의 힘 획득
+
+## marok_asked_cut
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite
+
+- 켬: 대화 [marok_camp/son](../04_Dialogue_Database/marok_camp.md#node-son) 「일곱째 관문에도 닻이 있어요?」 · `data/dialogues/marok_camp.json:46`
+- 바꿈: 대화 [seventh_anchor/greet](../04_Dialogue_Database/seventh_anchor.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [seventh_anchor/greet](../04_Dialogue_Database/seventh_anchor.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 단계 asked
+- 바꿈: 퀘스트 [일곱 닻](../05_Quest_Database/mq_seven_anchors.md) — 퀘스트 단계 marok
+
+## marok_forgave
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [marok_camp/forgave](../04_Dialogue_Database/marok_camp.md#node-forgave) 「사이라가 먼저 겨눴어요. 그래도, 미안해요.」 (조건 `ashcloak_slain`; 설득(매력) DC 20 성공) · `data/dialogues/marok_camp.json:38`
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/rr_ashcloak_0.md)(`rr_ashcloak_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1)(`rr_ashcloak_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1)(`rr_ashcloak_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1)(`rr_ashcloak_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1)(`rr_ashcloak_4`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [재망토 복수조](../03_NPC_Database/_groups.md#amber_fieldsrr_ashcloak_1)(`rr_ashcloak_5`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [황혼 사냥개](../03_NPC_Database/rr_hound_late_0.md)(`rr_hound_late_0`) — 인물·적 등장 조건
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 황혼 사냥개(`rr_hound_late_1`) — 인물·적 등장 조건
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 황혼 사냥개(`rr_hound_late_2`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [재 망토](../05_Quest_Database/mq_ashcloak.md) — 퀘스트 단계 forgave
+
+## met_iren
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, dead, fight, king, leave, seat, solo, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [house_outpost/iren](../04_Dialogue_Database/house_outpost.md#node-iren) 「입구의 기사는 누구예요?」 (조건 `saw_iren_pause`) · `data/dialogues/house_outpost.json:198`
+- 바꿈: 퀘스트 [저녁의 집](../05_Quest_Database/mq_house_of_evening.md) — 퀘스트 단계 iren
+
+## met_rowena
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+
+- 켬: 대화 [tis_rowena/tis](../04_Dialogue_Database/tis_rowena.md#node-tis) 「[티스] (티스가 앞으로 나선다)」 (조건 [동행: tis]) · `data/dialogues/tis_rowena.json:89`
+- 바꿈: 대화 [camp_tis_act2/greet](../04_Dialogue_Database/camp_tis_act2.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [dream_garden_3](../04_Dialogue_Database/dream_garden_3.md) — 긴 휴식 장면 조건
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [이웃 마타](../03_NPC_Database/per_neighbor.md)(`per_neighbor`) — 인물·적 등장 조건
+
+## mio_keeps_bell
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite, x_walk
+
+- 켬: 대화 [af_mio/keeper](../04_Dialogue_Database/af_mio.md#node-keeper) 「미오가 하면 되겠네요. 끝까지 손을 안 떼니까.」 (조건 `mio_met` 그리고 꺼짐(`mio_keeps_bell`)) · `data/dialogues/af_mio.json:105`
+- 바꿈: 대화 [af_mio/greet](../04_Dialogue_Database/af_mio.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 에필로그 `bruna/bruna_mio` — 에필로그 장면
+
+## mio_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, x_rite, x_walk
+
+- 켬: 대화 [af_mio/bruna](../04_Dialogue_Database/af_mio.md#node-bruna) 「[브루나] (브루나가 이마에 손등을 댄다)」 (조건 [동행: bruna] 그리고 꺼짐(`mio_met`)) · `data/dialogues/af_mio.json:74`
+- 바꿈: 대화 [af_mio/greet](../04_Dialogue_Database/af_mio.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [af_mio/greet](../04_Dialogue_Database/af_mio.md#node-greet) 선택지 3 — 선택지 조건
+
+## mio_mother_keeps_bell
+
+이야기 깃발 · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [af_mio/grown](../04_Dialogue_Database/af_mio.md#node-grown) 「아이한테는 너무 무거운 일이에요. 어른이 하세요.」 (조건 `mio_met` 그리고 꺼짐(`mio_keeps_bell`)) · `data/dialogues/af_mio.json:119`
+- 바꾸는 것 없음
+
+## name_erased
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [lamplighter_bells/name_yes](../04_Dialogue_Database/lamplighter_bells.md#node-name_yes) 「지워요. 대신 그 사람을 돌려줘요.」 (조건 `read_book_of_names` 그리고 꺼짐(`name_erased`)) · `data/dialogues/lamplighter_bells.json:123`
+- 바꿈: 대화 [lamplighter_bells/deal](../04_Dialogue_Database/lamplighter_bells.md#node-deal) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+
+## nh_admitted
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_gav/mark](../04_Dialogue_Database/nh_gav.md#node-mark) 선택지 2 「(안으로 든다)」 · `data/dialogues/nh_gav.json:12`
+- 켬: 대화 [nh_gav/cured](../04_Dialogue_Database/nh_gav.md#node-cured) 선택지 1 「(안으로 든다)」 · `data/dialogues/nh_gav.json:13`
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건
+
+## nh_altar_hands
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 정오의 단 `noon_altar` (살펴보기 성공) · `data/maps/noonhold.json:1419`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 정오의 단 `noon_altar` (살펴보기 실패) · `data/maps/noonhold.json:1419`
+- 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 2 — 선택지 조건
+
+## nh_ash_seen
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 협곡에 쌓인 재 `gorge_ash` (살펴보기 성공) · `data/maps/noonhold.json:627`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 협곡에 쌓인 재 `gorge_ash` (살펴보기 실패) · `data/maps/noonhold.json:627`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 재 더미 `ash_heap` (살펴보기 성공) · `data/maps/noonhold.json:1531`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 재 더미 `ash_heap` (살펴보기 실패) · `data/maps/noonhold.json:1531`
+- 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 ash
+
+## nh_bait_known
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_gert/how](../04_Dialogue_Database/nh_gert.md#node-how) 선택지 1 「염소 좀 빌릴게요.」 · `data/dialogues/nh_gert.json:14`
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` — 장치 사용 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_bait_known` — 맵 변화: mark
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 bait
+
+## nh_bait_set
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` (조건 `nh_bait_known` 그리고 꺼짐(`nh_wyvern_slain`) 그리고 꺼짐(`nh_wyvern_left`); 장치 작동) · `data/maps/noonhold.json:534`
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 lured
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 slain_nest (완료)(꺼져 있어야 함)
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 slain_bait (완료)
+
+## nh_blood_seen
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 성공) · `data/maps/noonhold.json:643`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 피 묻은 벼랑길 `blood_steps` (살펴보기 실패) · `data/maps/noonhold.json:643`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 성공) · `data/maps/noonhold.json:659`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 부러진 활 `broken_bow` (살펴보기 실패) · `data/maps/noonhold.json:659`
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 trail
+
+## nh_brand_truth
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_edwin/free](../04_Dialogue_Database/nh_edwin.md#node-free) 선택지 1 「정오의 방에서 봬요.」 · `data/dialogues/nh_edwin.json:12`
+- 켬: 대화 [nh_harun/yield](../04_Dialogue_Database/nh_harun.md#node-yield) 선택지 1 「(일으켜 세워 데리고 나간다)」 (조건 `nh_altar_hands` 그리고 `nh_register`; 설득(매력) DC 14 성공) · `data/dialogues/nh_harun.json:34`
+- 켬: 대화 [nh_monk/told](../04_Dialogue_Database/nh_monk.md#node-told) 선택지 1 「문을 열어 주세요. 아직 갇힌 사람이 있어요.」 (조건 `nh_register` 그리고 `nh_ash_seen`; 설득(매력) DC 12 성공) · `data/dialogues/nh_monk.json:13`
+- 켬: 대화 [nh_yuni/noon](../04_Dialogue_Database/nh_yuni.md#node-noon) 선택지 1 「나가자. 문은 열려 있어.」 · `data/dialogues/nh_yuni.json:13`
+- 켬: 대화 [nh_yuni/noon](../04_Dialogue_Database/nh_yuni.md#node-noon) 선택지 2 「조금만 더 숨어 있어. 다시 올게.」 · `data/dialogues/nh_yuni.json:13`
+- 바꿈: 대화 [nh_yuni](../04_Dialogue_Database/nh_yuni.md) — 대화 뒤 한마디 조건(isern)
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 truth
+
+## nh_edwin_free
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_edwin/free](../04_Dialogue_Database/nh_edwin.md#node-free) 선택지 1 「정오의 방에서 봬요.」 · `data/dialogues/nh_edwin.json:12`
+- 바꿈: 대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 2 — 선택지 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) — 인물·적 등장 조건
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 edwin
+
+## nh_egg_known
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_gert/egg](../04_Dialogue_Database/nh_gert.md#node-egg) 선택지 1 「알은 우리가 찾아서 돌려줄게요.」 (조건 `nh_egg_stolen` 그리고 꺼짐(`nh_egg_known`)) · `data/dialogues/nh_gert.json:13`
+- 바꿈: 대화 [nh_gert/again](../04_Dialogue_Database/nh_gert.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_wyvern/greet](../04_Dialogue_Database/nh_wyvern.md#node-greet) 선택지 2 — 선택지 조건
+
+## nh_egg_stolen
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 성공) · `data/maps/noonhold.json:675`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 빈 둥지 `nest_scrape` (살펴보기 실패) · `data/maps/noonhold.json:675`
+- 바꿈: 대화 [nh_gert/before](../04_Dialogue_Database/nh_gert.md#node-before) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [nh_gert/again](../04_Dialogue_Database/nh_gert.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 stolen
+
+## nh_gate_open
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_gav/mark](../04_Dialogue_Database/nh_gav.md#node-mark) 선택지 2 「(안으로 든다)」 · `data/dialogues/nh_gav.json:12`
+- 켬: 대화 [nh_gav/cured](../04_Dialogue_Database/nh_gav.md#node-cured) 선택지 1 「(안으로 든다)」 · `data/dialogues/nh_gav.json:13`
+- 켬: 대화 [nh_gav/pass](../04_Dialogue_Database/nh_gav.md#node-pass) 선택지 1 「(지나간다)」 (설득(매력) DC 13 성공) · `data/dialogues/nh_gav.json:15`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)(`gav`) (조건 꺼짐(`nh_mirrors_dark`) 그리고 꺼짐(`nh_mirror_broken`); `gav` 죽음(death_flags)) · `data/maps/noonhold.json:181`
+- 바꿈: 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_gav](../04_Dialogue_Database/nh_gav.md) — 시작 노드 갈림(again)
+
+## nh_gert_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_gert/bye](../04_Dialogue_Database/nh_gert.md#node-bye) 「다녀올게요.」 · `data/dialogues/nh_gert.json:19`
+- 바꿈: 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md) — 시작 노드 갈림(again)
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
+
+## nh_gert_paid
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_gert/slain](../04_Dialogue_Database/nh_gert.md#node-slain) 선택지 1 「(망토를 받는다)」 · `data/dialogues/nh_gert.json:15`
+- 켬: 대화 [nh_gert/left](../04_Dialogue_Database/nh_gert.md#node-left) 선택지 1 「(짐을 받는다)」 · `data/dialogues/nh_gert.json:16`
+- 바꿈: 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md) — 시작 노드 갈림(calm)
+
+## nh_harun_down
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_harun/yield](../04_Dialogue_Database/nh_harun.md#node-yield) 선택지 1 「(일으켜 세워 데리고 나간다)」 (조건 `nh_altar_hands` 그리고 `nh_register`; 설득(매력) DC 14 성공) · `data/dialogues/nh_harun.json:34`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:259`
+- 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 대화 뒤 한마디 조건(iren)
+- 바꿈: 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` — 장치 사용 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_harun_down` — 맵 변화: unlock
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 choose
+
+## nh_harun_kept
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_harun/deal_yol](../04_Dialogue_Database/nh_harun.md#node-deal_yol) 선택지 1 「(값을 받는다)」 (조건 꺼짐(`nh_yol_free`) 그리고 `nh_yol_met`) · `data/dialogues/nh_harun.json:37`
+- 켬: 대화 [nh_harun/deal](../04_Dialogue_Database/nh_harun.md#node-deal) 선택지 1 「(서랍을 비운다)」 (조건 `nh_yol_free`) · `data/dialogues/nh_harun.json:40`
+- 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 시작 노드 갈림(after)
+- 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 대화 뒤 한마디 조건(torvan)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 bright (완료)
+- 바꿈: 에필로그 `byroads/nh_bright` — 에필로그 장면
+- 바꿈: 사건 장부 `d_nh_harun_kept` — 사건 장부
+
+## nh_harun_slain
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side_fight
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [원장 하룬 벨](../03_NPC_Database/harun_vell.md)(`abbot_harun`) (조건 꺼짐(`nh_harun_down`) 그리고 꺼짐(`dead_harun_vell`); `abbot_harun` 죽음(death_flags)) · `data/maps/noonhold.json:259`
+- 바꿈: 대화 [nh_edwin_after](../04_Dialogue_Database/nh_edwin_after.md) — 시작 노드 갈림(b)
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 slain
+
+## nh_harun_yielded
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side
+
+- 켬: 대화 [nh_harun/yield](../04_Dialogue_Database/nh_harun.md#node-yield) 선택지 1 「(일으켜 세워 데리고 나간다)」 (조건 `nh_altar_hands` 그리고 `nh_register`; 설득(매력) DC 14 성공) · `data/dialogues/nh_harun.json:34`
+- 바꿈: 대화 [nh_harun](../04_Dialogue_Database/nh_harun.md) — 대화 뒤 한마디 조건(leonic)
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 yielded
+
+## nh_has_egg
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `egg_cradle` (장치 작동) · `data/maps/noonhold.json:1253`
+- 바꿈: 대화 [nh_wyvern/greet](../04_Dialogue_Database/nh_wyvern.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [nh_wyvern/greet](../04_Dialogue_Database/nh_wyvern.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 egg
+
+## nh_heard_road
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [언덕길](../02_World_and_Maps/ember_road.md) 살펴보기 해를 새긴 이정표 `noon_milestone` (살펴보기 성공) · `data/maps/ember_road.json:507`
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+
+## nh_hesta_lie
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_hesta/lie](../04_Dialogue_Database/nh_hesta.md#node-lie) 선택지 1 「(보낸다)」 (기만(매력) DC 13 성공) · `data/dialogues/nh_hesta.json:44`
+- 바꿈: 대화 [nh_hesta](../04_Dialogue_Database/nh_hesta.md) — 대화 뒤 한마디 조건(tis)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [헤스타 하른](../03_NPC_Database/hesta_harn.md)(`hesta`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 lied (완료)
+- 바꿈: 사건 장부 `d_nh_hesta_lie` — 사건 장부
+
+## nh_hesta_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_hesta/greet](../04_Dialogue_Database/nh_hesta.md#node-greet) 선택지 3 「찾아볼게요.」 · `data/dialogues/nh_hesta.json:14`
+- 켬: 대화 [nh_hesta/down](../04_Dialogue_Database/nh_hesta.md#node-down) 선택지 1 「안 되죠. 가서 볼게요.」 · `data/dialogues/nh_hesta.json:18`
+- 켬: 대화 [nh_hesta/mark](../04_Dialogue_Database/nh_hesta.md#node-mark) 선택지 1 「욜 하른이라고 했죠. 찾아볼게요.」 · `data/dialogues/nh_hesta.json:21`
+- 켬: 대화 [nh_hesta/bye](../04_Dialogue_Database/nh_hesta.md#node-bye) 「아직 찾는 중이에요.」 · `data/dialogues/nh_hesta.json:52`
+- 바꿈: 대화 [nh_hesta](../04_Dialogue_Database/nh_hesta.md) — 시작 노드 갈림(again)
+- 바꿈: 대화 [nh_hesta](../04_Dialogue_Database/nh_hesta.md) — 대화 뒤 한마디 조건(sayra)
+- 바꿈: 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_hesta_met` — 맵 변화: mark
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 yol
+
+## nh_hesta_reunited
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_hesta/home](../04_Dialogue_Database/nh_hesta.md#node-home) 선택지 1 「(샌들을 받는다)」 · `data/dialogues/nh_hesta.json:31`
+- 바꿈: 대화 [nh_hesta](../04_Dialogue_Database/nh_hesta.md) — 시작 노드 갈림(after)
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 reunited (완료)
+
+## nh_hesta_truth
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_hesta/truth](../04_Dialogue_Database/nh_hesta.md#node-truth) 선택지 1 「(곁에 앉아 있는다)」 · `data/dialogues/nh_hesta.json:38`
+- 바꿈: 대화 [nh_hesta](../04_Dialogue_Database/nh_hesta.md) — 시작 노드 갈림(after_truth)
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 told_truth (완료)
+- 바꿈: 사건 장부 `d_nh_hesta_truth` — 사건 장부
+
+## nh_mirror_broken
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_edwin_noon/smash](../04_Dialogue_Database/nh_edwin_noon.md#node-smash) 선택지 1 「(조각 하나를 집는다)」 · `data/dialogues/nh_edwin_noon.json:12`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` (조건 `nh_harun_down` 그리고 `dead_edwin_sorel` 그리고 꺼짐(`nh_mirrors_dark`); 장치 작동) · `data/maps/noonhold.json:1399`
+- 바꿈: 대화 [nh_monk](../04_Dialogue_Database/nh_monk.md) — 시작 노드 갈림(dusk)
+- 바꿈: 대화 [nh_nona](../04_Dialogue_Database/nh_nona.md) — 시작 노드 갈림(dark)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert_back`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona_back`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)(`gav`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)(`gate_warden_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)(`gate_warden_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)(`gate_warden_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__gate_warden_3.md)(`gate_warden_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md)(`nave_monk_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__nave_monk_0.md)(`nave_monk_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md)(`dorm_monk`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)(`dusk_monk_0`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)(`dusk_monk_1`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 화면 `mood1` — 빛과 색이 바뀜(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 화면 `mood2` — 빛과 색이 바뀜
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 choose(꺼져 있어야 함)
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 broken (완료)
+- 바꿈: 에필로그 `byroads/nh_bright` — 에필로그 장면(꺼져 있어야 함)
+
+## nh_mirrors_aligned
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_rooster` (장치 작동(순서 1.0/7.0번째)) · `data/maps/noonhold.json:330`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_dew` (장치 작동(순서 2.0/7.0번째)) · `data/maps/noonhold.json:356`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_plough` (장치 작동(순서 3.0/7.0번째)) · `data/maps/noonhold.json:382`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_well` (장치 작동(순서 4.0/7.0번째)) · `data/maps/noonhold.json:408`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_roof` (장치 작동(순서 5.0/7.0번째)) · `data/maps/noonhold.json:434`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_shade` (장치 작동(순서 6.0/7.0번째)) · `data/maps/noonhold.json:460`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `mirror_bell` (장치 작동(순서 7.0/7.0번째)) · `data/maps/noonhold.json:486`
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_mirrors_aligned` — 맵 변화: unlock
+
+## nh_mirrors_bright
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_harun/deal_yol](../04_Dialogue_Database/nh_harun.md#node-deal_yol) 선택지 1 「(값을 받는다)」 (조건 꺼짐(`nh_yol_free`) 그리고 `nh_yol_met`) · `data/dialogues/nh_harun.json:37`
+- 켬: 대화 [nh_harun/deal](../04_Dialogue_Database/nh_harun.md#node-deal) 선택지 1 「(서랍을 비운다)」 (조건 `nh_yol_free`) · `data/dialogues/nh_harun.json:40`
+- 바꿈: 대화 [nh_monk](../04_Dialogue_Database/nh_monk.md) — 시작 노드 갈림(bright)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert_back`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona_back`) — 인물·적 등장 조건
+
+## nh_mirrors_dark
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_edwin_noon/cover](../04_Dialogue_Database/nh_edwin_noon.md#node-cover) 선택지 1 「(받아 든다)」 · `data/dialogues/nh_edwin_noon.json:11`
+- 바꿈: 대화 [nh_edwin_noon](../04_Dialogue_Database/nh_edwin_noon.md) — 대화 뒤 한마디 조건(bruna)
+- 바꿈: 대화 [nh_monk](../04_Dialogue_Database/nh_monk.md) — 시작 노드 갈림(dusk)
+- 바꿈: 대화 [nh_nona](../04_Dialogue_Database/nh_nona.md) — 시작 노드 갈림(bell)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [사냥꾼 게르트](../03_NPC_Database/nh_gert.md)(`gert_back`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [처마지기 노나](../03_NPC_Database/nh_nona.md)(`nona_back`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_noon`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [옛 원장 에드빈](../03_NPC_Database/edwin_sorel.md)(`edwin_court`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [문지기 수사 가브](../03_NPC_Database/gav.md)(`gav`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)(`gate_warden_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)(`gate_warden_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/noonhold__gate_warden_0.md)(`gate_warden_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/noonhold__gate_warden_3.md)(`gate_warden_3`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)(`dusk_monk_0`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [저녁을 보는 수사](../03_NPC_Database/noonhold__dusk_monk_0.md)(`dusk_monk_1`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `noon_great_mirror` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 화면 `mood1` — 빛과 색이 바뀜(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 화면 `mood2` — 빛과 색이 바뀜
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 choose(꺼져 있어야 함)
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 dark (완료)
+- 바꿈: 에필로그 `byroads/nh_dark` — 에필로그 장면
+- 바꿈: 에필로그 `byroads/nh_bright` — 에필로그 장면(꺼져 있어야 함)
+- 바꿈: 마을 사람 말 `gossip_noonhold_14` — 마을 사람 말(꺼져 있어야 함)
+- 바꿈: 마을 사람 말 `gossip_noonhold_15` — 마을 사람 말
+
+## nh_monks_told
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_monk/told](../04_Dialogue_Database/nh_monk.md#node-told) 선택지 1 「문을 열어 주세요. 아직 갇힌 사람이 있어요.」 (조건 `nh_register` 그리고 `nh_ash_seen`; 설득(매력) DC 12 성공) · `data/dialogues/nh_monk.json:13`
+- 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [nh_monk](../04_Dialogue_Database/nh_monk.md) — 시작 노드 갈림(after)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [숙사 지기 수사](../03_NPC_Database/noonhold__dorm_monk.md)(`dorm_monk`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_0`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 파수 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_0)(`abbot_guard_1`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [한낮의 수사](../03_NPC_Database/_groups.md#noonholdabbot_guard_2)(`abbot_guard_2`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 맵 변화 `nh_monks_told` — 맵 변화: unlock
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 출입 제한 구역 `noon_dorm` — 출입 허락 조건
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 told
+
+## nh_old_sermon
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 강론대의 두루마리 `nave_sermon` (살펴보기 성공) · `data/maps/noonhold.json:1172`
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [두 원장](../05_Quest_Database/sq_two_abbots.md) — 퀘스트 단계 sermon
+
+## nh_register
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 순례 명부 `pilgrim_register` (살펴보기 성공) · `data/maps/noonhold.json:1273`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 순례 명부 `pilgrim_register` (살펴보기 실패) · `data/maps/noonhold.json:1273`
+- 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [nh_harun/count](../04_Dialogue_Database/nh_harun.md#node-count) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 1 — 선택지 조건
+- 바꿈: 대화 [nh_monk/greet](../04_Dialogue_Database/nh_monk.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 대화 [nh_yol/greet](../04_Dialogue_Database/nh_yol.md#node-greet) 선택지 2 — 선택지 조건
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 register
+
+## nh_shoes
+
+대화 태그(살펴보기·자동 판정·주문) · **켜지지만 읽는 곳 없음** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 신발 선반 `shoe_shelf` (살펴보기 성공) · `data/maps/noonhold.json:1295`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 신발 선반 `shoe_shelf` (살펴보기 실패) · `data/maps/noonhold.json:1295`
+- 바꾸는 것 없음
+
+## nh_shoes_stair
+
+대화 태그(살펴보기·자동 판정·주문) · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 계단에 놓인 신발 `stair_shoes` (살펴보기 성공) · `data/maps/noonhold.json:591`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md) 살펴보기 계단에 놓인 신발 `stair_shoes` (살펴보기 실패) · `data/maps/noonhold.json:591`
+- 바꿈: 대화 [nh_gav/greet](../04_Dialogue_Database/nh_gav.md#node-greet) 선택지 3 — 선택지 조건
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 shoes
+
+## nh_wyvern_left
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_wyvern/calm](../04_Dialogue_Database/nh_wyvern.md#node-calm) 선택지 1 「(앞니를 집는다)」 (조건 `nh_has_egg`; 동물 조련(지혜) DC 11 성공) · `data/dialogues/nh_wyvern.json:13`
+- 바꿈: 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md) — 시작 노드 갈림(left)
+- 바꿈: 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md) — 대화 뒤 한마디 조건(orso)
+- 바꿈: 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md) — 대화 뒤 한마디 조건(orso)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 left (완료)
+
+## nh_wyvern_slain
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [벼랑의 푸른 어미](../03_NPC_Database/noonhold__wyvern_mother.md)(`wyvern_mother`) (조건 꺼짐(`nh_bait_set`) 그리고 꺼짐(`nh_wyvern_left`); `wyvern_mother` 죽음(death_flags)) · `data/maps/noonhold.json:306`
+- 켬: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 벼랑의 푸른 어미(`wyvern_baited`) (조건 `nh_bait_set` 그리고 꺼짐(`nh_wyvern_left`); `wyvern_baited` 죽음(death_flags)) · `data/maps/noonhold.json:315`
+- 바꿈: 대화 [nh_gert](../04_Dialogue_Database/nh_gert.md) — 시작 노드 갈림(slain)
+- 바꿈: 대화 [nh_wyvern](../04_Dialogue_Database/nh_wyvern.md) — 구역 진입 대화 조건(꺼져 있어야 함)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md) 물체·장치 `bait_stake` — 장치 사용 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 slain_nest (완료)
+- 바꿈: 퀘스트 [벼랑의 그림자](../05_Quest_Database/sq_wyvern.md) — 퀘스트 단계 slain_bait (완료)
+
+## nh_yol_burned
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_harun/deal_yol](../04_Dialogue_Database/nh_harun.md#node-deal_yol) 선택지 1 「(값을 받는다)」 (조건 꺼짐(`nh_yol_free`) 그리고 `nh_yol_met`) · `data/dialogues/nh_harun.json:37`
+- 바꿈: 대화 [nh_hesta](../04_Dialogue_Database/nh_hesta.md) — 시작 노드 갈림(ash)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_cell`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 사건 장부 `d_nh_yol_burned` — 사건 장부
+
+## nh_yol_free
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_yol/hesta](../04_Dialogue_Database/nh_yol.md#node-hesta) 선택지 1 「많이요. 지하에 재 버리는 구멍이 있어요. 그리로 나가요.」 (조건 `nh_hesta_met`) · `data/dialogues/nh_yol.json:11`
+- 켬: 대화 [nh_yol/proof](../04_Dialogue_Database/nh_yol.md#node-proof) 선택지 1 「지하에 재 버리는 구멍이 있어요. 그리로 나가면 돼요.」 (조건 `nh_register` 그리고 `nh_ash_seen`) · `data/dialogues/nh_yol.json:12`
+- 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 5 — 선택지 조건
+- 바꿈: 대화 [nh_hesta](../04_Dialogue_Database/nh_hesta.md) — 시작 노드 갈림(home)
+- 바꿈: 대화 [nh_hesta/again](../04_Dialogue_Database/nh_hesta.md#node-again) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_yol](../04_Dialogue_Database/nh_yol.md) — 시작 노드 갈림(home)
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_eaves`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [욜 하른](../03_NPC_Database/yol_harn.md)(`yol_cell`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 yol_free
+- 바꿈: 사건 장부 `d_nh_yol_free` — 사건 장부
+
+## nh_yol_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_yol/hesta](../04_Dialogue_Database/nh_yol.md#node-hesta) 선택지 1 「많이요. 지하에 재 버리는 구멍이 있어요. 그리로 나가요.」 (조건 `nh_hesta_met`) · `data/dialogues/nh_yol.json:11`
+- 켬: 대화 [nh_yol/proof](../04_Dialogue_Database/nh_yol.md#node-proof) 선택지 1 「지하에 재 버리는 구멍이 있어요. 그리로 나가면 돼요.」 (조건 `nh_register` 그리고 `nh_ash_seen`) · `data/dialogues/nh_yol.json:12`
+- 켬: 대화 [nh_yol/no](../04_Dialogue_Database/nh_yol.md#node-no) 「거기서 나온 사람은 하나도 없어요. 같이 내려가요.」 (설득(매력) DC 13 실패) · `data/dialogues/nh_yol.json:13`
+- 켬: 대화 [nh_yol/leave](../04_Dialogue_Database/nh_yol.md#node-leave) 「타고 싶으면 타세요. 안 말려요.」 · `data/dialogues/nh_yol.json:14`
+- 바꿈: 대화 [nh_harun/greet](../04_Dialogue_Database/nh_harun.md#node-greet) 선택지 4 — 선택지 조건
+- 바꿈: 대화 [nh_hesta/again](../04_Dialogue_Database/nh_hesta.md#node-again) 선택지 1 — 선택지 조건
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+
+## nh_yuni_free
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_yuni/free](../04_Dialogue_Database/nh_yuni.md#node-free) 선택지 1 「처마에서 보자.」 · `data/dialogues/nh_yuni.json:16`
+- 바꿈: 대화 [nh_yuni](../04_Dialogue_Database/nh_yuni.md) — 시작 노드 갈림(eaves)
+- 바꿈: 대화 [nh_yuni](../04_Dialogue_Database/nh_yuni.md) — 대화 뒤 한마디 조건(bruna)
+- 바꿈: [호박 평원](../02_World_and_Maps/amber_fields.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_mill`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_eaves`) — 인물·적 등장 조건
+- 바꿈: [한낮 수도원](../02_World_and_Maps/noonhold.md)의 [치유사 유니](../03_NPC_Database/nh_yuni.md)(`yuni_cell`) — 인물·적 등장 조건(꺼져 있어야 함)
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 단계 yuni
+
+## nh_yuni_met
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_yuni/wait](../04_Dialogue_Database/nh_yuni.md#node-wait) 「아직이야. 조금만 더 기다려.」 · `data/dialogues/nh_yuni.json:15`
+- 켬: 대화 [nh_yuni/free](../04_Dialogue_Database/nh_yuni.md#node-free) 선택지 1 「처마에서 보자.」 · `data/dialogues/nh_yuni.json:16`
+- 바꿈: 대화 [nh_yuni](../04_Dialogue_Database/nh_yuni.md) — 시작 노드 갈림(again)
+- 바꿈: 퀘스트 [사라진 순례자](../05_Quest_Database/sq_pilgrims.md) — 퀘스트 시작
+
+## nh_yuni_mill_gift
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [nh_yuni_mill/salve](../04_Dialogue_Database/nh_yuni_mill.md#node-salve) 선택지 1 「(받는다)」 (조건 꺼짐(`nh_yuni_mill_gift`)) · `data/dialogues/nh_yuni_mill.json:12`
+- 바꿈: 대화 [nh_yuni_mill/greet](../04_Dialogue_Database/nh_yuni_mill.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+- 바꿈: 대화 [nh_yuni_mill/help](../04_Dialogue_Database/nh_yuni_mill.md#node-help) 선택지 1 — 선택지 조건(꺼져 있어야 함)
+
+## nh_yuni_salve
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: side, side_fight
+
+- 켬: 대화 [nh_yuni/eaves](../04_Dialogue_Database/nh_yuni.md#node-eaves) 선택지 1 「(연고를 받는다)」 · `data/dialogues/nh_yuni.json:17`
+- 바꿈: 대화 [nh_yuni](../04_Dialogue_Database/nh_yuni.md) — 시작 노드 갈림(eaves2)
+
+## night_bruna
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, dead, x_rite
+
+- 켬: 대화 [camp_last_night/bruna_1](../04_Dialogue_Database/camp_last_night.md#node-bruna_1) 「내일은 우리 장례 치르지 말아요.」 (조건 [동행: bruna] 그리고 꺼짐(`night_bruna`)) · `data/dialogues/camp_last_night.json:53`
+- 켬: 대화 [camp_last_night/bruna_2](../04_Dialogue_Database/camp_last_night.md#node-bruna_2) 「술은 뭐가 제일 좋아요?」 (조건 [동행: bruna] 그리고 꺼짐(`night_bruna`)) · `data/dialogues/camp_last_night.json:54`
+- 켬: 대화 [camp_last_night/bruna_3](../04_Dialogue_Database/camp_last_night.md#node-bruna_3) 「기도는 했어요?」 (조건 [동행: bruna] 그리고 꺼짐(`night_bruna`)) · `data/dialogues/camp_last_night.json:55`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 4 — 선택지 조건(꺼져 있어야 함)
+
+## night_iren
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜지지 않음
+
+- 켬: 대화 [camp_last_night/iren_1](../04_Dialogue_Database/camp_last_night.md#node-iren_1) 「끝이 와도 내가 손을 잡고 있을게요.」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`)) · `data/dialogues/camp_last_night.json:59`
+- 켬: 대화 [camp_last_night/iren_2](../04_Dialogue_Database/camp_last_night.md#node-iren_2) 「숨은 쉬고 있어요?」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`)) · `data/dialogues/camp_last_night.json:60`
+- 켬: 대화 [camp_last_night/iren_3](../04_Dialogue_Database/camp_last_night.md#node-iren_3) 「경계 밖에서 먹은 것 중에 뭐가 제일 맛있었어요?」 (조건 [동행: iren] 그리고 꺼짐(`night_iren`)) · `data/dialogues/camp_last_night.json:61`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 6 — 선택지 조건(꺼져 있어야 함)
+
+## night_isern
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: fight, king, seat, talk, x_erase, x_rite, x_walk
+
+- 켬: 대화 [camp_last_night/isern_1](../04_Dialogue_Database/camp_last_night.md#node-isern_1) 「쓰러지면 내가 깨울게요.」 (조건 [동행: isern] 그리고 꺼짐(`night_isern`)) · `data/dialogues/camp_last_night.json:50`
+- 켬: 대화 [camp_last_night/isern_2](../04_Dialogue_Database/camp_last_night.md#node-isern_2) 「계산은 끝났어요?」 (조건 [동행: isern] 그리고 꺼짐(`night_isern`)) · `data/dialogues/camp_last_night.json:51`
+- 켬: 대화 [camp_last_night/isern_3](../04_Dialogue_Database/camp_last_night.md#node-isern_3) 「편지는 썼어요?」 (조건 [동행: isern] 그리고 꺼짐(`night_isern`)) · `data/dialogues/camp_last_night.json:52`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 3 — 선택지 조건(꺼져 있어야 함)
+
+## night_leonic
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt
+
+- 켬: 대화 [camp_last_night/leonic_1](../04_Dialogue_Database/camp_last_night.md#node-leonic_1) 「내일은 내가 옆에 설게요.」 (조건 [동행: leonic] 그리고 꺼짐(`night_leonic`)) · `data/dialogues/camp_last_night.json:56`
+- 켬: 대화 [camp_last_night/leonic_2](../04_Dialogue_Database/camp_last_night.md#node-leonic_2) 「오늘은 모자 벗고 얘기해요.」 (조건 [동행: leonic] 그리고 꺼짐(`night_leonic`)) · `data/dialogues/camp_last_night.json:57`
+- 켬: 대화 [camp_last_night/leonic_3](../04_Dialogue_Database/camp_last_night.md#node-leonic_3) 「칭찬 하나 할게요. 여기까지 잘 왔어요.」 (조건 [동행: leonic] 그리고 꺼짐(`night_leonic`)) · `data/dialogues/camp_last_night.json:58`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 5 — 선택지 조건(꺼져 있어야 함)
+
+## night_orso
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black
+
+- 켬: 대화 [camp_last_night/orso_1](../04_Dialogue_Database/camp_last_night.md#node-orso_1) 「거래하자. 내가 치면 너도 치는 걸로.」 (조건 [동행: orso] 그리고 꺼짐(`night_orso`)) · `data/dialogues/camp_last_night.json:65`
+- 켬: 대화 [camp_last_night/orso_2](../04_Dialogue_Database/camp_last_night.md#node-orso_2) 「내일 부를 노래는 있어?」 (조건 [동행: orso] 그리고 꺼짐(`night_orso`)) · `data/dialogues/camp_last_night.json:66`
+- 켬: 대화 [camp_last_night/orso_3](../04_Dialogue_Database/camp_last_night.md#node-orso_3) 「그 줄, 왜 안 고쳐?」 (조건 [동행: orso] 그리고 꺼짐(`night_orso`)) · `data/dialogues/camp_last_night.json:67`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 8 — 선택지 조건(꺼져 있어야 함)
+
+## night_sayra
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: x_walk
+
+- 켬: 대화 [camp_last_night/sayra_1](../04_Dialogue_Database/camp_last_night.md#node-sayra_1) 「활 말고, 손을 빌려줘.」 (조건 [동행: sayra] 그리고 꺼짐(`night_sayra`)) · `data/dialogues/camp_last_night.json:62`
+- 켬: 대화 [camp_last_night/sayra_2](../04_Dialogue_Database/camp_last_night.md#node-sayra_2) 「보초는 내가 설게.」 (조건 [동행: sayra] 그리고 꺼짐(`night_sayra`)) · `data/dialogues/camp_last_night.json:63`
+- 켬: 대화 [camp_last_night/sayra_3](../04_Dialogue_Database/camp_last_night.md#node-sayra_3) 「장갑은 왜 자꾸 고쳐 껴?」 (조건 [동행: sayra] 그리고 꺼짐(`night_sayra`)) · `data/dialogues/camp_last_night.json:64`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 7 — 선택지 조건(꺼져 있어야 함)
+
+## night_tis
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: alt, black, x_erase
+
+- 켬: 대화 [camp_last_night/tis_1](../04_Dialogue_Database/camp_last_night.md#node-tis_1) 「그 왕, 우리 둘이 속이자.」 (조건 [동행: tis] 그리고 꺼짐(`night_tis`)) · `data/dialogues/camp_last_night.json:47`
+- 켬: 대화 [camp_last_night/tis_2](../04_Dialogue_Database/camp_last_night.md#node-tis_2) 「지금 누구 목소리가 제일 듣고 싶어?」 (조건 [동행: tis] 그리고 꺼짐(`night_tis`)) · `data/dialogues/camp_last_night.json:48`
+- 켬: 대화 [camp_last_night/tis_3](../04_Dialogue_Database/camp_last_night.md#node-tis_3) 「내일은 거짓말 하지 마. 하나만 빼고.」 (조건 [동행: tis] 그리고 꺼짐(`night_tis`)) · `data/dialogues/camp_last_night.json:49`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 2 — 선택지 조건(꺼져 있어야 함)
+
+## night_torvan
+
+이야기 깃발 · **구현 완료** · 시뮬레이션에서 켜짐: black, fight, king, seat, talk, x_erase, x_rite
+
+- 켬: 대화 [camp_last_night/torvan_1](../04_Dialogue_Database/camp_last_night.md#node-torvan_1) 「내일 문이 닫히면, 이번엔 같이 잡아요.」 (조건 [동행: torvan] 그리고 꺼짐(`night_torvan`)) · `data/dialogues/camp_last_night.json:44`
+- 켬: 대화 [camp_last_night/torvan_2](../04_Dialogue_Database/camp_last_night.md#node-torvan_2) 「나무 말은 다 깎았어요?」 (조건 [동행: torvan] 그리고 꺼짐(`night_torvan`)) · `data/dialogues/camp_last_night.json:45`
+- 켬: 대화 [camp_last_night/torvan_3](../04_Dialogue_Database/camp_last_night.md#node-torvan_3) 「무서워요?」 (조건 [동행: torvan] 그리고 꺼짐(`night_torvan`)) · `data/dialogues/camp_last_night.json:46`
+- 바꿈: 대화 [camp_last_night/greet](../04_Dialogue_Database/camp_last_night.md#node-greet) 선택지 1 — 선택지 조건(꺼져 있어야 함)

@@ -1,0 +1,14 @@
+[
+{"name":"숯굽는 숲","note":"새 공간. 기획서 7-2","source":"docs/ROADMAP.md:55","status":"미구현"},
+{"name":"이름의 서고","note":"새 공간. 기획서 7-2","source":"docs/ROADMAP.md:55","status":"미구현"},
+{"name":"등불 없는 길","note":"새 공간. 기획서 7-2","source":"docs/ROADMAP.md:55","status":"미구현"},
+{"name":"얼어붙은 여울","note":"새 공간. 기획서 7-2","source":"docs/ROADMAP.md:55","status":"미구현"},
+{"name":"숨은 공간과 작은 이야기","note":"기획서 7-1, 7-3","source":"docs/ROADMAP.md:55","status":"미구현"},
+{"name":"안 나오는 몬스터 더 섞기","note":"시체 5종과 짐승 3종만 넣었다고 적혀 있다","source":"docs/ROADMAP.md:55","status":"미구현"},
+{"name":"동료마다 다른 관계 대사","note":"관계의 동료별 짧은 대사","source":"docs/ROADMAP.md:55","status":"미구현"},
+{"name":"하인 대화 `manor_servant`와 캠프 밤 습격 `camp_night`","note":"바르탄 영지. 문서에 아직이라고 적혀 있고 대화 파일도 없다","source":"docs/story/engine_needs.md:89","status":"미구현"},
+{"name":"배경 음악","note":"자산과 라이선스를 고르기를 기다림. 자리와 이름은 `data/rules/audio.json`","source":"docs/ROADMAP.md:54","status":"미구현"},
+{"name":"장면 일러스트 16장","note":"글과 그림 지시는 `data/content/plates.json`에 있고 그림만 없다","source":"docs/ROADMAP.md:54","status":"미구현"},
+{"name":"새 지역 환경음","note":"여섯 지역","source":"docs/ROADMAP.md:57","status":"미구현"},
+{"name":"클래스 기능 8개","note":"데이터에 이름만 있고 메모에 보류라고 적혀 있다","source":"../08_Combat_and_Character_Database/README.md","status":"미구현"}
+]

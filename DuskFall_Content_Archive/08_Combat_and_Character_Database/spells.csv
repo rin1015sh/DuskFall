@@ -1,0 +1,310 @@
+﻿id,name_ko,name_en,level,school,classes,granted_by,cast,range,area,duration,effect,script,game_status,status,source
+acid_arrow,산성 화살,Acid Arrow,2,evocation,wizard,[],action,12칸,,즉시,명중 굴림 / 명중: 피해 4d4 산성,,included,구현 완료,data/content/spells.json:6
+acid_splash,산성 거품,Acid Splash,0,evocation,wizard sorcerer,"[""elf_high"", ""half_elf_high""]",action,12칸,원 1칸,즉시,민첩 내성 / 실패: 피해 1d6 산성,,included,구현 완료,data/content/spells.json:64
+aid,지원,Aid,2,abjuration,cleric ranger paladin bard druid,[],action,자신,둘레 6칸,긴 휴식까지,"apply: modify stat=hp_max, add=5; heal dice=5",,included,구현 완료,data/content/spells.json:133
+alarm,경보,Alarm,1,abjuration,wizard,[],explore,6칸,정사각 4칸,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:201
+alter_self,자기 변형,Alter Self,2,transmutation,wizard sorcerer,[],action,자신,,긴 휴식까지 · 집중,,,candidate_exclusion,사용되지 않음,data/content/spells.json:242
+animate_dead,망자 조종,Animate Dead,3,necromancy,cleric wizard,[],action,2칸,,즉시,스크립트 `scripts/rules/effects/summon.gd`,summon,included,구현 완료,data/content/spells.json:280
+arcane_lock,비전 자물쇠,Arcane Lock,2,abjuration,wizard,[],action,접촉,,"{""type"": ""permanent""}",스크립트 `scripts/rules/effects/lock.gd`,lock,included,구현 완료,data/content/spells.json:330
+arcanist_s_magic_aura,비전술사의 마법 오라,Arcanist's Magic Aura,2,illusion,wizard,[],action,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:372
+augury,점복,Augury,2,divination,cleric wizard druid,[],explore,자신,,즉시,apply: dialogue_unlock tag=omen,,excluded_not_bg3,사용되지 않음,data/content/spells.json:409
+bane,액운,Bane,1,enchantment,cleric bard warlock,[],action,6칸,,10턴 · 집중,"매력 내성 / 실패: modify stat=attack_roll, add=-1d4; modify stat=saving_throw, add=-1d4",,included,구현 완료,data/content/spells.json:459
+beacon_of_hope,희망의 등불,Beacon of Hope,3,abjuration,cleric,[],action,자신,,10턴 · 집중,스크립트 `scripts/rules/effects/beacon.gd`,beacon,included,구현 완료,data/content/spells.json:527
+bestow_curse,저주 부여,Bestow Curse,3,necromancy,cleric wizard bard,[],action,접촉,,10턴 · 집중,지혜 내성 / 실패: 피해 1d8 사령 / 스크립트 `scripts/rules/effects/curse_choice.gd`,curse_choice,included,구현 완료,data/content/spells.json:569
+bless,축복,Bless,1,enchantment,cleric paladin,[],action,6칸,,10턴 · 집중,"apply: modify stat=attack_roll, add=1d4; modify stat=saving_throw, add=1d4",,included,구현 완료,data/content/spells.json:660
+blindness_deafness,실명/난청,Blindness/Deafness,2,transmutation,cleric wizard bard sorcerer,[],action,12칸,,10턴,건강 내성 / 실패: apply_condition id=blinded,,included,구현 완료,data/content/spells.json:726
+blink,점멸,Blink,3,transmutation,wizard sorcerer,[],action,자신,,10턴,스크립트 `scripts/rules/effects/blink.gd`,blink,included,구현 완료,data/content/spells.json:790
+blur,잔상,Blur,2,illusion,wizard sorcerer,[],action,자신,,10턴 · 집중,"apply: advantage roll=attack, side=against, value=disadvantage",,included,구현 완료,data/content/spells.json:834
+burning_hands,불타는 손길길,Burning Hands,1,evocation,wizard sorcerer,"[""tiefling_arcane""]",action,자신,원뿔 3칸,즉시,민첩 내성 / 실패: 피해 3d6 화염 / 성공: 피해 3d6 화염 ×0.5,,included,구현 완료,data/content/spells.json:885
+calm_emotions,평정심,Calm Emotions,2,enchantment,cleric bard,[],action,12칸,원 4칸,10턴 · 집중,매력 내성 / 스크립트 `scripts/rules/effects/calm.gd`,calm,included,구현 완료,data/content/spells.json:964
+charm_person,인간형 매혹,Charm Person,1,enchantment,wizard bard sorcerer warlock druid,[],action,12칸,,10턴,지혜 내성 / 실패: apply_condition id=charmed / 스크립트 `scripts/rules/effects/charm.gd`,charm,included,구현 완료,data/content/spells.json:1019
+chill_touch,냉기의 손길,Chill Touch,0,necromancy,wizard sorcerer warlock,"[""elf_high"", ""half_elf_high""]",action,12칸,,즉시,"명중 굴림 / 명중: 피해 1d8 사령; apply_condition id=bone_chilled, turns=1",,included,구현 완료,data/content/spells.json:1085
+chromatic_orb,오색 보주,Chromatic Orb,1,evocation,wizard sorcerer,[],action,12칸,,즉시,명중 굴림 / 스크립트 `scripts/rules/effects/damage_type_choice.gd`,damage_type_choice,included,구현 완료,data/content/spells.json:1155
+clairvoyance,천리안,Clairvoyance,3,divination,cleric wizard bard sorcerer,[],explore,map,,100턴 · 집중,,,candidate_exclusion,사용되지 않음,data/content/spells.json:1256
+color_spray,색채 분사,Color Spray,1,illusion,wizard bard sorcerer,[],action,자신,원뿔 3칸,1턴,스크립트 `scripts/rules/effects/hp_pool.gd`,hp_pool,included,구현 완료,data/content/spells.json:1297
+command,명령,Command,1,enchantment,cleric paladin bard,[],action,12칸,,즉시,지혜 내성 / 실패: apply_condition id=prone / 스크립트 `scripts/rules/effects/command_choice.gd`,command_choice,included,구현 완료,data/content/spells.json:1357
+comprehend_languages,언어 이해,Comprehend Languages,1,divination,wizard bard sorcerer warlock,[],action,자신,,긴 휴식까지,apply: dialogue_unlock tag=ancient_text,,excluded_not_bg3,사용되지 않음,data/content/spells.json:1440
+continual_flame,영속의 불꽃,Continual Flame,2,evocation,cleric wizard druid,[],action,접촉,,"{""type"": ""permanent""}","apply: light bright_tiles=4, dim_tiles=4, permanent=True",,excluded_not_bg3,사용되지 않음,data/content/spells.json:1491
+counterspell,주문 방해,Counterspell,3,abjuration,wizard sorcerer warlock,[],reaction,12칸,,즉시,스크립트 `scripts/rules/effects/counterspell.gd`,counterspell,included,구현 완료,data/content/spells.json:1543
+create_food_and_water,음식과 물 창조,Create Food and Water,3,conjuration,cleric,[],action,6칸,,즉시,"apply: resource id=camp_supplies, add=40",,excluded_not_bg3,사용되지 않음,data/content/spells.json:1590
+create_or_destroy_water,물 생성 또는 제거,Create or Destroy Water,1,transmutation,cleric druid,[],action,6칸,원 2칸,즉시,"apply: create_surface id=water, alt=remove_water_or_fire",,included,구현 완료,data/content/spells.json:1640
+cure_wounds,상처 치료,Cure Wounds,1,abjuration,cleric ranger paladin bard druid,[],action,접촉,,즉시,"apply: heal dice=1d8, add=spell_mod",,included,구현 완료,data/content/spells.json:1700
+dancing_lights,춤추는 빛,Dancing Lights,0,illusion,wizard bard sorcerer,"[""drow"", ""elf_high"", ""half_elf_drow"", ""half_elf_high""]",action,12칸,,10턴 · 집중,"apply: light count=4, dim_tiles=2",,included,구현 완료,data/content/spells.json:1758
+darkness,어둠,Darkness,2,evocation,wizard sorcerer warlock,"[""tiefling_infernal"", ""drow"", ""half_elf_drow""]",action,12칸,원 3칸,10턴 · 집중,apply: create_cloud id=magical_darkness,,included,구현 완료,data/content/spells.json:1816
+darkvision,암시야,Darkvision,2,transmutation,wizard ranger sorcerer druid,[],action,접촉,,긴 휴식까지,"apply: modify stat=darkvision_tiles, set=30",,included,구현 완료,data/content/spells.json:1876
+daylight,햇빛,Daylight,3,evocation,cleric ranger sorcerer druid,[],action,12칸,원 12칸,긴 휴식까지,"apply: light bright_tiles=12, dim_tiles=12, dispels=magical_darkness",,included,구현 완료,data/content/spells.json:1928
+detect_evil_and_good,선악 감지,Detect Evil and Good,1,divination,cleric paladin,[],action,접촉,,100턴,스크립트 `scripts/rules/effects/reveal.gd`,reveal,excluded_not_bg3,사용되지 않음,data/content/spells.json:1986
+detect_magic,마법 감지,Detect Magic,1,divination,cleric wizard ranger paladin bard sorcerer warlock druid,"[""elf_high""]",action,자신,,100턴 · 집중,스크립트 `scripts/rules/effects/reveal.gd`,reveal,excluded_not_bg3,사용되지 않음,data/content/spells.json:2030
+detect_poison_and_disease,독과 질병 감지,Detect Poison and Disease,1,divination,cleric ranger paladin druid,[],action,자신,,100턴 · 집중,스크립트 `scripts/rules/effects/reveal.gd`,reveal,excluded_not_bg3,사용되지 않음,data/content/spells.json:2082
+detect_thoughts,생각 탐지,Detect Thoughts,2,divination,wizard bard sorcerer,[],action,자신,,긴 휴식까지 · 집중,지혜 내성 / apply: dialogue_unlock tag=thoughts,,included,구현 완료,data/content/spells.json:2128
+disguise_self,변장,Disguise Self,1,illusion,wizard bard sorcerer,[],action,자신,,긴 휴식까지,스크립트 `scripts/rules/effects/disguise.gd`,disguise,included,구현 완료,data/content/spells.json:2183
+dispel_magic,마법 해제,Dispel Magic,3,abjuration,cleric wizard ranger bard sorcerer warlock druid,[],action,12칸,,즉시,스크립트 `scripts/rules/effects/dispel.gd`,dispel,excluded_not_bg3,사용되지 않음,data/content/spells.json:2227
+dragon_s_breath,용의 숨결,Dragon's Breath,2,transmutation,wizard sorcerer,[],bonus_action,접촉,원뿔 3칸,10턴 · 집중,민첩 내성 / 스크립트 `scripts/rules/effects/damage_type_choice.gd`,damage_type_choice,excluded_not_bg3,사용되지 않음,data/content/spells.json:2281
+druidcraft,드루이드 기예,Druidcraft,0,transmutation,druid,"[""elf_wood""]",action,6칸,정사각 1칸,즉시,스크립트 `scripts/rules/effects/cosmetic.gd`,cosmetic,excluded_not_bg3,사용되지 않음,data/content/spells.json:2339
+elementalism,원소술,Elementalism,0,transmutation,wizard sorcerer,[],action,6칸,정사각 1칸,즉시,스크립트 `scripts/rules/effects/elementalism.gd`,elementalism,excluded_not_bg3,사용되지 않음,data/content/spells.json:2387
+enhance_ability,능력 강화,Enhance Ability,2,transmutation,cleric wizard ranger bard sorcerer druid,[],action,접촉,,긴 휴식까지 · 집중,"apply: advantage roll=ability_check, ability=chosen, value=advantage",,included,구현 완료,data/content/spells.json:2434
+enlarge_reduce,확대/축소,Enlarge/Reduce,2,transmutation,wizard bard sorcerer druid,"[""dwarf_gray""]",action,6칸,,10턴 · 집중,건강 내성 / 스크립트 `scripts/rules/effects/size_change.gd`,size_change,included,구현 완료,data/content/spells.json:2541
+expeditious_retreat,신속 후퇴,Expeditious Retreat,1,transmutation,wizard sorcerer warlock,[],bonus_action,자신,,긴 휴식까지 · 집중,"apply: grant_action action=dash, cost=bonus_action",,included,구현 완료,data/content/spells.json:2622
+faerie_fire,요정불,Faerie Fire,1,evocation,bard druid,"[""drow"", ""half_elf_drow""]",action,12칸,원 4칸,10턴 · 집중,민첩 내성 / 실패: apply_condition id=outlined,,included,구현 완료,data/content/spells.json:2673
+false_life,거짓 목숨,False Life,1,necromancy,wizard sorcerer,[],action,자신,,긴 휴식까지,apply: temp_hp dice=7,,included,구현 완료,data/content/spells.json:2736
+fear,공포,Fear,3,illusion,wizard bard sorcerer warlock,[],action,자신,원뿔 6칸,10턴 · 집중,지혜 내성 / 실패: apply_condition id=frightened / 스크립트 `scripts/rules/effects/fear_drop.gd`,fear_drop,included,구현 완료,data/content/spells.json:2791
+feather_fall,깃털 낙하,Feather Fall,1,transmutation,wizard bard sorcerer,[],bonus_action,자신,둘레 6칸,10턴,"apply: modify stat=fall_damage, set=0",,included,구현 완료,data/content/spells.json:2853
+find_familiar,소환수 찾기,Find Familiar,1,conjuration,wizard,[],action,12칸,,즉시,스크립트 `scripts/rules/effects/summon.gd`,summon,included,구현 완료,data/content/spells.json:2910
+find_traps,함정 찾기,Find Traps,2,divination,cleric ranger druid,[],action,12칸,,즉시,스크립트 `scripts/rules/effects/reveal.gd`,reveal,excluded_not_bg3,사용되지 않음,data/content/spells.json:2953
+fire_bolt,화염살,Fire Bolt,0,evocation,wizard sorcerer,"[""tiefling_infernal"", ""elf_high"", ""half_elf_high""]",action,12칸,,즉시,명중 굴림 / 명중: 피해 1d10 화염,,included,구현 완료,data/content/spells.json:2998
+fireball,화염구,Fireball,3,evocation,wizard sorcerer,[],action,12칸,원 2칸,즉시,민첩 내성 / 실패: 피해 8d6 화염 / 성공: 피해 8d6 화염 ×0.5,,included,구현 완료,data/content/spells.json:3067
+flaming_sphere,화염 구체,Flaming Sphere,2,conjuration,wizard sorcerer druid,[],action,12칸,,10턴 · 집중,민첩 내성 / 실패: 피해 2d6 화염 / 성공: 피해 2d6 화염 ×0.5 / 스크립트 `scripts/rules/effects/summon.gd`,summon,included,구현 완료,data/content/spells.json:3149
+floating_disk,떠다니는 원반,Floating Disk,1,conjuration,wizard,[],action,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:3221
+fly,비행,Fly,3,transmutation,wizard sorcerer warlock,[],action,접촉,,10턴 · 집중,스크립트 `scripts/rules/effects/fly.gd`,fly,included,구현 완료,data/content/spells.json:3259
+fog_cloud,안개 구름,Fog Cloud,1,conjuration,wizard ranger sorcerer druid,[],action,12칸,원 3칸,10턴 · 집중,apply: create_cloud id=fog,,included,구현 완료,data/content/spells.json:3309
+gaseous_form,기체 형태,Gaseous Form,3,transmutation,wizard sorcerer warlock,[],action,접촉,,긴 휴식까지 · 집중,건강 내성,,candidate_exclusion,사용되지 않음,data/content/spells.json:3371
+gentle_repose,평온한 안식,Gentle Repose,2,necromancy,cleric wizard paladin,[],action,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:3421
+glyph_of_warding,결계 문양,Glyph of Warding,3,abjuration,cleric wizard bard,[],action,6칸,원 2칸,"{""type"": ""permanent""}",민첩 내성 / 스크립트 `scripts/rules/effects/place_trap.gd`,place_trap,included,구현 완료,data/content/spells.json:3460
+grease,기름칠,Grease,1,conjuration,wizard sorcerer,[],action,12칸,원 2칸,10턴,민첩 내성 / 실패: apply_condition id=prone / apply: create_surface id=grease,,included,구현 완료,data/content/spells.json:3520
+guidance,인도,Guidance,0,divination,cleric druid,[],action,접촉,,10턴 · 집중,"apply: modify stat=ability_check, add=1d4",,included,구현 완료,data/content/spells.json:3587
+guiding_bolt,유도 화살,Guiding Bolt,1,evocation,cleric,[],action,12칸,,1턴,"명중 굴림 / 명중: 피해 4d6 광휘; advantage roll=attack, side=against, value=advantage, consume=attacked, until=end_of_caster_next_turn",,included,구현 완료,data/content/spells.json:3638
+gust_of_wind,돌풍,Gust of Wind,2,evocation,wizard ranger sorcerer druid,[],action,자신,,즉시,근력 내성 / 실패: push tiles=3 / 스크립트 `scripts/rules/effects/gust.gd`,gust,included,구현 완료,data/content/spells.json:3706
+haste,가속,Haste,3,transmutation,wizard sorcerer,[],action,6칸,,10턴 · 집중,민첩 내성 / 스크립트 `scripts/rules/effects/haste.gd`,haste,included,구현 완료,data/content/spells.json:3764
+healing_word,치유의 단어,Healing Word,1,abjuration,cleric bard druid,[],bonus_action,12칸,,즉시,"apply: heal dice=1d4, add=spell_mod",,included,구현 완료,data/content/spells.json:3816
+hellish_rebuke,지옥의 질책,Hellish Rebuke,1,evocation,warlock,"[""tiefling_infernal""]",reaction,12칸,,즉시,민첩 내성 / 실패: 피해 2d10 화염 / 성공: 피해 2d10 화염 ×0.5,,included,구현 완료,data/content/spells.json:3873
+hideous_laughter,끔찍한 웃음,Hideous Laughter,1,enchantment,wizard bard warlock,[],action,12칸,,10턴 · 집중,지혜 내성 / 실패: apply_condition id=prone; apply_condition id=incapacitated / 스크립트 `scripts/rules/effects/laughter.gd`,laughter,included,구현 완료,data/content/spells.json:3945
+hold_person,인간형 포박,Hold Person,2,enchantment,cleric wizard bard sorcerer warlock druid,[],action,12칸,,10턴 · 집중,지혜 내성 / 실패: apply_condition id=paralyzed,,included,구현 완료,data/content/spells.json:4015
+hypnotic_pattern,최면 문양,Hypnotic Pattern,3,illusion,wizard bard sorcerer warlock,[],action,12칸,원 6칸,2턴 · 집중,지혜 내성 / 실패: apply_condition id=charmed; apply_condition id=incapacitated / 스크립트 `scripts/rules/effects/hypnotic.gd`,hypnotic,included,구현 완료,data/content/spells.json:4083
+ice_knife,얼음 칼,Ice Knife,1,conjuration,wizard sorcerer druid,[],action,12칸,,즉시,명중 굴림 / 명중: 피해 1d10 관통 / 스크립트 `scripts/rules/effects/ice_knife.gd`,ice_knife,included,구현 완료,data/content/spells.json:4151
+identify,감정,Identify,1,divination,wizard bard,[],explore,접촉,,즉시,,,candidate_exclusion,사용되지 않음,data/content/spells.json:4220
+illusory_script,환영 문자,Illusory Script,1,illusion,wizard bard warlock,[],explore,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:4258
+inflict_wounds,상처 유발,Inflict Wounds,1,necromancy,cleric,[],action,접촉,,즉시,명중 굴림 / 명중: 피해 3d10 사령,,included,구현 완료,data/content/spells.json:4297
+invisibility,투명화,Invisibility,2,illusion,wizard bard sorcerer warlock,"[""dwarf_gray""]",action,접촉,,10턴 · 집중,apply: apply_condition id=invisible / 스크립트 `scripts/rules/effects/invisibility.gd`,invisibility,included,구현 완료,data/content/spells.json:4354
+jump,도약,Jump,1,transmutation,wizard ranger sorcerer druid,"[""astran""]",bonus_action,접촉,,10턴,"apply: modify stat=jump_tiles, set=6",,included,구현 완료,data/content/spells.json:4415
+knock,노크,Knock,2,transmutation,wizard bard sorcerer,[],action,12칸,,즉시,스크립트 `scripts/rules/effects/unlock.gd`,unlock,included,구현 완료,data/content/spells.json:4475
+lesser_restoration,하급 회복,Lesser Restoration,2,abjuration,cleric ranger paladin bard druid,[],action,접촉,,즉시,스크립트 `scripts/rules/effects/cleanse.gd`,cleanse,included,구현 완료,data/content/spells.json:4520
+levitate,공중 부양,Levitate,2,transmutation,wizard sorcerer,[],action,12칸,,100턴 · 집중,건강 내성 / 스크립트 `scripts/rules/effects/levitate.gd`,levitate,excluded_not_bg3,사용되지 않음,data/content/spells.json:4565
+light,빛,Light,0,evocation,cleric wizard bard sorcerer,"[""elf_high"", ""half_elf_high""]",action,접촉,,긴 휴식까지,"apply: light bright_tiles=4, dim_tiles=4",,included,구현 완료,data/content/spells.json:4616
+lightning_bolt,번개 줄기,Lightning Bolt,3,evocation,wizard sorcerer,[],action,자신,선 20칸,즉시,민첩 내성 / 실패: 피해 8d6 번개 / 성공: 피해 8d6 번개 ×0.5,,included,구현 완료,data/content/spells.json:4671
+locate_object,물체 찾기,Locate Object,2,divination,cleric wizard ranger paladin bard druid,[],action,자신,,100턴 · 집중,스크립트 `scripts/rules/effects/reveal.gd`,reveal,excluded_not_bg3,사용되지 않음,data/content/spells.json:4749
+longstrider,활보,Longstrider,1,transmutation,wizard ranger bard druid,"[""elf_wood""]",action,접촉,,긴 휴식까지,"apply: modify stat=speed_tiles, add=2",,included,구현 완료,data/content/spells.json:4797
+mage_armor,마법사 갑옷,Mage Armor,1,abjuration,wizard sorcerer,[],action,접촉,,긴 휴식까지,"apply: modify stat=ac_base, set=13+dex, requires=no_armor",,included,구현 완료,data/content/spells.json:4856
+mage_hand,마법사의 손,Mage Hand,0,conjuration,wizard bard sorcerer warlock,"[""astran"", ""elf_high"", ""half_elf_high"", ""tiefling_arcane""]",action,12칸,,10턴,스크립트 `scripts/rules/effects/summon.gd`,summon,included,구현 완료,data/content/spells.json:4907
+magic_circle,마법진,Magic Circle,3,abjuration,cleric wizard warlock,[],explore,2칸,,긴 휴식까지,매력 내성,,candidate_exclusion,사용되지 않음,data/content/spells.json:4959
+magic_missile,마력탄,Magic Missile,1,evocation,wizard sorcerer,[],action,12칸,,즉시,apply: 피해 1d4+1 역장 / 스크립트 `scripts/rules/effects/split_darts.gd`,split_darts,included,구현 완료,data/content/spells.json:5010
+magic_mouth,마법 입,Magic Mouth,2,illusion,wizard bard,[],explore,6칸,,"{""type"": ""permanent""}",,,excluded_v1,사용되지 않음,data/content/spells.json:5068
+magic_weapon,마법 무기,Magic Weapon,2,transmutation,wizard ranger paladin sorcerer,[],action,접촉,,긴 휴식까지 · 집중,"apply: modify stat=weapon_attack_and_damage, add=1",,included,구현 완료,data/content/spells.json:5107
+major_image,상급 환영,Major Image,3,illusion,wizard bard sorcerer warlock,[],action,12칸,정사각 4칸,100턴 · 집중,스크립트 `scripts/rules/effects/lure.gd`,lure,excluded_not_bg3,사용되지 않음,data/content/spells.json:5165
+mass_healing_word,다중 치유의 단어,Mass Healing Word,3,abjuration,cleric bard,[],bonus_action,자신,둘레 12칸,즉시,"apply: heal dice=1d4, add=spell_mod",,included,구현 완료,data/content/spells.json:5221
+meld_into_stone,바위 융합,Meld into Stone,3,transmutation,cleric ranger druid,[],action,접촉,,긴 휴식까지,apply: 피해 6d6 역장; apply_condition id=prone,,excluded_v1,사용되지 않음,data/content/spells.json:5280
+mending,수선,Mending,0,transmutation,cleric wizard bard sorcerer druid,"[""gnome_rock""]",explore,접촉,,즉시,스크립트 `scripts/rules/effects/repair.gd`,repair,excluded_not_bg3,사용되지 않음,data/content/spells.json:5331
+message,전언,Message,0,transmutation,wizard bard sorcerer druid,[],action,12칸,,1턴,,,excluded_v1,사용되지 않음,data/content/spells.json:5379
+mind_spike,정신 가시,Mind Spike,2,divination,wizard warlock,[],action,12칸,,긴 휴식까지 · 집중,지혜 내성 / 실패: 피해 2d8 정신 / 성공: 피해 2d8 정신 ×0.5 / 스크립트 `scripts/rules/effects/track.gd`,track,excluded_not_bg3,사용되지 않음,data/content/spells.json:5421
+minor_illusion,하급 환영,Minor Illusion,0,illusion,wizard bard sorcerer warlock,"[""gnome_forest"", ""elf_high"", ""half_elf_high""]",action,12칸,정사각 1칸,10턴,스크립트 `scripts/rules/effects/lure.gd`,lure,included,구현 완료,data/content/spells.json:5491
+mirror_image,거울 분신,Mirror Image,2,illusion,wizard bard sorcerer warlock,[],action,자신,,10턴,apply: apply_condition id=blinded / 스크립트 `scripts/rules/effects/mirror_image.gd`,mirror_image,included,구현 완료,data/content/spells.json:5545
+misty_step,안개 걸음,Misty Step,2,conjuration,wizard sorcerer warlock,"[""elf_high"", ""astran""]",bonus_action,자신,,즉시,apply: teleport tiles=6,,included,구현 완료,data/content/spells.json:5597
+nondetection,탐지 방지,Nondetection,3,abjuration,wizard ranger bard,[],action,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:5650
+pass_without_trace,신출귀몰,Pass without Trace,2,abjuration,ranger druid,"[""elf_wood""]",action,자신,둘레 6칸,긴 휴식까지 · 집중,"apply: modify stat=stealth, add=10, scope=allies_in_area",,included,구현 완료,data/content/spells.json:5689
+phantom_steed,환영 군마,Phantom Steed,3,illusion,wizard,[],explore,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:5746
+poison_spray,독 분사,Poison Spray,0,necromancy,wizard sorcerer warlock druid,"[""elf_high"", ""half_elf_high""]",action,2칸,,즉시,건강 내성 / 실패: 피해 1d12 독,,included,구현 완료,data/content/spells.json:5784
+prayer_of_healing,치유의 기도,Prayer of Healing,2,abjuration,cleric paladin,[],action,자신,둘레 6칸,즉시,"apply: heal dice=2d8, add=spell_mod",,included,구현 완료,data/content/spells.json:5852
+prestidigitation,요술,Prestidigitation,0,transmutation,wizard bard sorcerer warlock,"[""elf_high"", ""gnome_rock""]",action,2칸,,긴 휴식까지,스크립트 `scripts/rules/effects/light_toggle.gd`,light_toggle,excluded_not_bg3,사용되지 않음,data/content/spells.json:5912
+protection_from_energy,에너지 보호,Protection from Energy,3,abjuration,cleric wizard ranger sorcerer druid,[],action,접촉,,긴 휴식까지 · 집중,"apply: modify stat=resistance, damage_type=chosen",,included,구현 완료,data/content/spells.json:5961
+protection_from_evil_and_good,선악 보호,Protection from Evil and Good,1,abjuration,cleric wizard paladin warlock druid,[],action,접촉,,긴 휴식까지 · 집중,스크립트 `scripts/rules/effects/protection_from_types.gd`,protection_from_types,included,구현 완료,data/content/spells.json:6053
+protection_from_poison,독 보호,Protection from Poison,2,abjuration,cleric ranger paladin druid,[],action,접촉,,긴 휴식까지,"apply: remove_condition id=poisoned; modify stat=resistance, damage_type=poison",,included,구현 완료,data/content/spells.json:6099
+purify_food_and_drink,음식 정화,Purify Food and Drink,1,transmutation,cleric paladin druid,[],action,2칸,원 1칸,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:6154
+ray_of_enfeeblement,약화 광선,Ray of Enfeeblement,2,necromancy,wizard warlock,[],action,12칸,,10턴 · 집중,건강 내성 / 스크립트 `scripts/rules/effects/enfeeble.gd`,enfeeble,included,구현 완료,data/content/spells.json:6198
+ray_of_frost,서리 광선,Ray of Frost,0,evocation,wizard sorcerer,"[""elf_high"", ""half_elf_high""]",action,12칸,,즉시,"명중 굴림 / 명중: 피해 1d8 냉기; modify stat=speed_tiles, add=-2, until=start_of_caster_next_turn; apply_condition id=chilled",,included,구현 완료,data/content/spells.json:6249
+ray_of_sickness,독 광선,Ray of Sickness,1,necromancy,wizard sorcerer,[],action,12칸,,즉시,명중 굴림 / 명중: 피해 2d8 독; apply_condition id=poisoned,,included,구현 완료,data/content/spells.json:6322
+remove_curse,저주 해제,Remove Curse,3,abjuration,cleric wizard warlock,[],action,접촉,,즉시,스크립트 `scripts/rules/effects/cleanse.gd`,cleanse,included,구현 완료,data/content/spells.json:6385
+resistance,저항,Resistance,0,abjuration,cleric druid,[],action,접촉,,10턴 · 집중,"apply: modify stat=saving_throw, add=1d4",,included,구현 완료,data/content/spells.json:6428
+revivify,생환,Revivify,3,necromancy,cleric ranger druid,[],action,6칸,,즉시,스크립트 `scripts/rules/effects/revive.gd`,revive,included,구현 완료,data/content/spells.json:6479
+rope_trick,밧줄 속임수,Rope Trick,2,transmutation,wizard,[],action,접촉,,긴 휴식까지,,,candidate_exclusion,사용되지 않음,data/content/spells.json:6524
+sacred_flame,신성한 불길,Sacred Flame,0,evocation,cleric,[],action,12칸,,즉시,민첩 내성 / 실패: 피해 1d8 광휘,,included,구현 완료,data/content/spells.json:6561
+sanctuary,성역,Sanctuary,1,abjuration,cleric,[],bonus_action,12칸,,10턴,지혜 내성 / 스크립트 `scripts/rules/effects/sanctuary.gd`,sanctuary,included,구현 완료,data/content/spells.json:6622
+scorching_ray,작열 광선,Scorching Ray,2,evocation,wizard sorcerer,"[""tiefling_arcane""]",action,12칸,,즉시,명중 굴림 / 명중: 피해 2d6 화염 / 스크립트 `scripts/rules/effects/split_rays.gd`,split_rays,included,구현 완료,data/content/spells.json:6672
+see_invisibility,투명체 감지,See Invisibility,2,divination,wizard bard sorcerer,[],action,자신,,긴 휴식까지,"apply: modify stat=sees_invisible, set=True",,included,구현 완료,data/content/spells.json:6735
+sending,전송,Sending,3,divination,cleric wizard bard,[],action,unlimited,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:6786
+shatter,파쇄,Shatter,2,evocation,wizard bard sorcerer,[],action,12칸,원 2칸,즉시,건강 내성 / 실패: 피해 3d8 천둥 / 성공: 피해 3d8 천둥 ×0.5,,included,구현 완료,data/content/spells.json:6825
+shield,방어막,Shield,1,abjuration,wizard sorcerer,[],reaction,자신,,1턴,"apply: modify stat=ac, add=5, until=start_of_next_turn",,included,구현 완료,data/content/spells.json:6899
+shield_of_faith,신앙의 방패,Shield of Faith,1,abjuration,cleric paladin,[],bonus_action,12칸,,긴 휴식까지 · 집중,"apply: modify stat=ac, add=2",,included,구현 완료,data/content/spells.json:6953
+shocking_grasp,전격의 손아귀,Shocking Grasp,0,evocation,wizard sorcerer,"[""elf_high"", ""half_elf_high""]",action,접촉,,즉시,명중 굴림 / 명중: 피해 1d8 번개,,included,구현 완료,data/content/spells.json:7004
+silence,침묵,Silence,2,illusion,cleric ranger bard,[],action,12칸,원 4칸,100턴 · 집중,스크립트 `scripts/rules/effects/zone_silence.gd`,zone_silence,included,구현 완료,data/content/spells.json:7066
+silent_image,소리 없는 환영,Silent Image,1,illusion,wizard bard sorcerer,[],action,12칸,정사각 3칸,100턴 · 집중,스크립트 `scripts/rules/effects/lure.gd`,lure,excluded_not_bg3,사용되지 않음,data/content/spells.json:7118
+sleep,수면,Sleep,1,enchantment,wizard bard sorcerer,[],action,12칸,,2턴,스크립트 `scripts/rules/effects/hp_pool.gd`,hp_pool,included,구현 완료,data/content/spells.json:7167
+sleet_storm,진눈깨비 폭풍,Sleet Storm,3,conjuration,wizard sorcerer druid,[],action,12칸,원기둥 6칸,10턴 · 집중,민첩 내성 / 실패: apply_condition id=prone / apply: create_surface id=ice; create_cloud id=sleet,,included,구현 완료,data/content/spells.json:7229
+slow,둔화,Slow,3,transmutation,wizard bard sorcerer,[],action,12칸,,10턴 · 집중,지혜 내성 / 스크립트 `scripts/rules/effects/slow.gd`,slow,included,구현 완료,data/content/spells.json:7301
+spare_the_dying,빈사 안정,Spare the Dying,0,necromancy,cleric druid,[],action,3칸,,즉시,스크립트 `scripts/rules/effects/revive_at_range.gd`,revive_at_range,excluded_not_bg3,사용되지 않음,data/content/spells.json:7358
+speak_with_animals,동물과 대화,Speak with Animals,1,divination,ranger bard warlock druid,"[""gnome_forest""]",action,자신,,긴 휴식까지,apply: dialogue_unlock tag=animals,,included,구현 완료,data/content/spells.json:7402
+speak_with_dead,망자와 대화,Speak with Dead,3,necromancy,cleric wizard bard,[],action,6칸,,긴 휴식까지,apply: dialogue_unlock tag=corpse,,included,구현 완료,data/content/spells.json:7455
+spider_climb,거미 등반,Spider Climb,2,transmutation,wizard sorcerer warlock,[],action,접촉,,긴 휴식까지 · 집중,스크립트 `scripts/rules/effects/climb_walls.gd`,climb_walls,excluded_not_bg3,사용되지 않음,data/content/spells.json:7506
+spirit_guardians,영혼 수호자,Spirit Guardians,3,conjuration,cleric,[],action,자신,둘레 2칸,10턴 · 집중,지혜 내성 / 실패: 피해 3d8 광휘 / 성공: 피해 3d8 광휘 ×0.5 / 스크립트 `scripts/rules/effects/aura_emanation.gd`,aura_emanation,included,구현 완료,data/content/spells.json:7555
+spiritual_weapon,영적 무기,Spiritual Weapon,2,evocation,cleric,[],bonus_action,12칸,,10턴,명중 굴림 / 스크립트 `scripts/rules/effects/summon.gd`,summon,included,구현 완료,data/content/spells.json:7628
+stinking_cloud,악취 구름,Stinking Cloud,3,conjuration,wizard bard sorcerer,[],action,12칸,원 4칸,10턴 · 집중,건강 내성 / 실패: apply_condition id=poisoned / apply: create_cloud id=stinking_cloud,,included,구현 완료,data/content/spells.json:7683
+suggestion,암시,Suggestion,2,enchantment,wizard bard sorcerer warlock,[],action,6칸,,긴 휴식까지 · 집중,지혜 내성 / 실패: apply_condition id=charmed / 스크립트 `scripts/rules/effects/suggestion.gd`,suggestion,excluded_not_bg3,사용되지 않음,data/content/spells.json:7751
+thaumaturgy,기적술,Thaumaturgy,0,transmutation,cleric,"[""tiefling"", ""tiefling_warlord""]",action,6칸,,10턴,"apply: advantage roll=ability_check, side=self, value=advantage, context=dialogue / 스크립트 `scripts/rules/effects/cosmetic_plus.gd`",cosmetic_plus,included,구현 완료,data/content/spells.json:7810
+thunderwave,천둥파,Thunderwave,1,evocation,wizard bard sorcerer druid,[],action,자신,정사각 3칸,즉시,건강 내성 / 실패: 피해 2d8 천둥; push tiles=5 / 성공: 피해 2d8 천둥 ×0.5,,included,구현 완료,data/content/spells.json:7870
+tiny_hut,작은 오두막,Tiny Hut,3,evocation,wizard bard,[],explore,자신,둘레 2칸,긴 휴식까지,스크립트 `scripts/rules/effects/camp_anywhere.gd`,camp_anywhere,excluded_not_bg3,사용되지 않음,data/content/spells.json:7947
+tongues,방언,Tongues,3,divination,cleric wizard bard sorcerer warlock,[],action,접촉,,긴 휴식까지,apply: dialogue_unlock tag=any_creature,,excluded_not_bg3,사용되지 않음,data/content/spells.json:7994
+true_strike,진실의 일격,True Strike,0,divination,wizard bard sorcerer warlock,"[""elf_high"", ""half_elf_high""]",action,12칸,,2턴 · 집중,스크립트 `scripts/rules/effects/true_strike.gd`,true_strike,included,구현 완료,data/content/spells.json:8046
+unseen_servant,보이지 않는 하인,Unseen Servant,1,conjuration,wizard bard warlock,[],action,12칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:8096
+vampiric_touch,흡혈의 손길,Vampiric Touch,3,necromancy,wizard sorcerer warlock,[],action,자신,,10턴 · 집중,명중 굴림 / 명중: 피해 3d6 사령 / 스크립트 `scripts/rules/effects/drain.gd`,drain,included,구현 완료,data/content/spells.json:8136
+warding_bond,수호의 결속,Warding Bond,2,abjuration,cleric paladin,[],action,접촉,,긴 휴식까지,스크립트 `scripts/rules/effects/warding_bond.gd`,warding_bond,included,구현 완료,data/content/spells.json:8197
+water_breathing,수중 호흡,Water Breathing,3,transmutation,wizard ranger sorcerer druid,[],action,6칸,,긴 휴식까지,스크립트 `scripts/rules/effects/water_breathing.gd`,water_breathing,excluded_not_bg3,사용되지 않음,data/content/spells.json:8240
+water_walk,수면 보행,Water Walk,3,transmutation,cleric ranger sorcerer druid,[],action,6칸,,긴 휴식까지,스크립트 `scripts/rules/effects/water_walk.gd`,water_walk,excluded_not_bg3,사용되지 않음,data/content/spells.json:8286
+web,거미줄,Web,2,conjuration,wizard sorcerer,[],action,12칸,원 2칸,10턴 · 집중,"민첩 내성 / 실패: apply_condition id=restrained, escape=True / apply: create_surface id=web",,included,구현 완료,data/content/spells.json:8332
+zone_of_truth,진실의 지대,Zone of Truth,2,enchantment,cleric paladin bard,[],action,12칸,원 3칸,100턴,매력 내성 / apply: dialogue_unlock tag=truth,,excluded_not_bg3,사용되지 않음,data/content/spells.json:8399
+hunters_mark,사냥꾼의 표식,Hunter's Mark,1,divination,ranger,[],bonus_action,12칸,,긴 휴식까지 · 집중,apply: apply_condition id=hunters_marked,,included,구현 완료,data/content/spells.json:8460
+ensnaring_strike,속박의 일격,Ensnaring Strike,1,conjuration,ranger,[],attack,12칸,,10턴 · 집중,apply: apply_condition id=ensnaring_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:8513
+entangle,휘감기,Entangle,1,conjuration,ranger druid,[],action,12칸,원 2칸,10턴 · 집중,"근력 내성 / 실패: apply_condition id=restrained, escape=True / apply: create_surface id=vines",,included,구현 완료,data/content/spells.json:8567
+goodberry,맛있는 열매,Goodberry,1,conjuration,ranger druid,[],action,자신,,긴 휴식까지,스크립트 `scripts/rules/effects/goodberry.gd`,goodberry,included,구현 완료,data/content/spells.json:8635
+barkskin,나무껍질 피부,Barkskin,2,transmutation,ranger druid,[],action,접촉,,긴 휴식까지 · 집중,apply: apply_condition id=barkskin,,included,구현 완료,data/content/spells.json:8683
+spike_growth,가시밭,Spike Growth,2,transmutation,ranger druid,[],action,12칸,원 4칸,100턴 · 집중,apply: create_surface id=thorns,,included,구현 완료,data/content/spells.json:8736
+divine_smite,신성한 강타,Divine Smite,1,evocation,paladin,[],attack,접촉,,10턴,apply: apply_condition id=divine_smite_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:8791
+searing_smite,작열의 강타,Searing Smite,1,evocation,paladin,"[""tiefling_warlord""]",attack,접촉,,10턴 · 집중,apply: apply_condition id=searing_smite_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:8844
+shining_smite,빛나는 강타,Shining Smite,2,transmutation,paladin,"[""tiefling_warlord""]",attack,접촉,,10턴 · 집중,apply: apply_condition id=shining_smite_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,excluded_not_bg3,사용되지 않음,data/content/spells.json:8899
+divine_favor,신의 은총,Divine Favor,1,transmutation,paladin,[],bonus_action,자신,,3턴 · 집중,apply: apply_condition id=divine_favor,,included,구현 완료,data/content/spells.json:8954
+heroism,영웅심,Heroism,1,enchantment,paladin bard,[],action,접촉,,10턴 · 집중,apply: apply_condition id=heroism,,included,구현 완료,data/content/spells.json:9006
+vicious_mockery,신랄한 조롱,Vicious Mockery,0,enchantment,bard,[],action,12칸,,즉시,"지혜 내성 / 실패: 피해 1d4 정신; apply_condition id=mocked, turns=1",,included,구현 완료,data/content/spells.json:9060
+dissonant_whispers,불협화음의 속삭임,Dissonant Whispers,1,enchantment,bard,[],action,12칸,,즉시,지혜 내성 / 실패: 피해 3d6 정신 / 성공: 피해 3d6 정신 ×0.5,,included,구현 완료,data/content/spells.json:9127
+starry_wisp,별빛 반짝임,Starry Wisp,0,evocation,bard druid,[],action,12칸,,즉시,명중 굴림 / 명중: 피해 1d8 광휘,,excluded_not_bg3,사용되지 않음,data/content/spells.json:9195
+eldritch_blast,섬뜩한 파동,Eldritch Blast,0,evocation,warlock,[],action,12칸,,즉시,명중 굴림 / 명중: 피해 1d10 역장 / 스크립트 `scripts/rules/effects/eldritch_blast.gd`,eldritch_blast,included,구현 완료,data/content/spells.json:9256
+hex,주술,Hex,1,enchantment,warlock,[],bonus_action,12칸,,긴 휴식까지 · 집중,apply: apply_condition id=hexed,,included,구현 완료,data/content/spells.json:9311
+produce_flame,불꽃 생성,Produce Flame,0,conjuration,druid,"[""tiefling_infernal""]",action,12칸,,즉시,명중 굴림 / 명중: 피해 1d8 화염,,included,구현 완료,data/content/spells.json:9364
+find_steed,탈것 찾기,Find Steed,2,conjuration,paladin,[],action,6칸,,긴 휴식까지,스크립트 `scripts/rules/effects/summon.gd`,summon,excluded_not_bg3,사용되지 않음,data/content/spells.json:9426
+aura_of_life,생명의 오라,Aura of Life,4,abjuration,cleric paladin,[],action,자신,둘레 6칸,100턴 · 집중,"apply: modify stat=resistance, damage_type=necrotic",,excluded_not_bg3,사용되지 않음,data/content/spells.json:9472
+banishment,추방,Banishment,4,abjuration,cleric paladin sorcerer warlock wizard,[],action,12칸,,2턴 · 집중,매력 내성 / 실패: apply_condition id=banished,,included,구현 완료,data/content/spells.json:9528
+black_tentacles,검은 촉수,Black Tentacles,4,conjuration,wizard,[],action,12칸,원 4칸,10턴 · 집중,"근력 내성 / 실패: 피해 3d6 타격; apply_condition id=restrained, escape=True / apply: create_surface id=vines",,included,구현 완료,data/content/spells.json:9594
+blight,역병,Blight,4,necromancy,druid sorcerer warlock wizard,[],action,6칸,,즉시,건강 내성 / 실패: 피해 8d8 사령 / 성공: 피해 8d8 사령 ×0.5,,included,구현 완료,data/content/spells.json:9666
+charm_monster,괴물 매혹,Charm Monster,4,enchantment,bard druid sorcerer warlock wizard,[],action,6칸,,긴 휴식까지,지혜 내성 / 실패: apply_condition id=charmed / 스크립트 `scripts/rules/effects/charm.gd`,charm,excluded_not_bg3,사용되지 않음,data/content/spells.json:9738
+death_ward,죽음 방비,Death Ward,4,abjuration,cleric paladin,[],action,접촉,,긴 휴식까지,apply: apply_condition id=death_warded,,included,구현 완료,data/content/spells.json:9804
+dimension_door,차원문,Dimension Door,4,conjuration,bard sorcerer warlock wizard,[],action,12칸,,즉시,"apply: teleport tiles=100, no_los=True",,included,구현 완료,data/content/spells.json:9854
+fire_shield,화염 방패,Fire Shield,4,evocation,druid sorcerer wizard,[],action,자신,,100턴,스크립트 `scripts/rules/effects/fire_shield.gd`,fire_shield,included,구현 완료,data/content/spells.json:9908
+freedom_of_movement,자유 이동,Freedom of Movement,4,abjuration,bard cleric druid ranger,[],action,접촉,,긴 휴식까지,apply: apply_condition id=free_movement,,included,구현 완료,data/content/spells.json:9972
+greater_invisibility,상급 투명,Greater Invisibility,4,illusion,bard sorcerer wizard,[],action,접촉,,10턴 · 집중,apply: apply_condition id=invisible,,included,구현 완료,data/content/spells.json:10029
+ice_storm,얼음 폭풍,Ice Storm,4,evocation,druid sorcerer wizard,[],action,12칸,원기둥 4칸,즉시,민첩 내성 / 실패: 피해 2d8 타격; 피해 4d6 냉기; apply_condition id=chilled / 성공: 피해 2d8 타격 ×0.5; 피해 4d6 냉기 ×0.5,,included,구현 완료,data/content/spells.json:10081
+phantasmal_killer,환영 살해자,Phantasmal Killer,4,illusion,bard wizard,[],action,12칸,,10턴 · 집중,지혜 내성 / 실패: 피해 4d10 정신; apply_condition id=nightmare / 성공: 피해 4d10 정신 ×0.5,,included,구현 완료,data/content/spells.json:10176
+stoneskin,바위 피부,Stoneskin,4,transmutation,druid ranger sorcerer wizard,[],action,접촉,,긴 휴식까지 · 집중,apply: modify stat=damage_resistance,,included,구현 완료,data/content/spells.json:10252
+vitriolic_sphere,산성 구체,Vitriolic Sphere,4,evocation,sorcerer wizard,[],action,12칸,원 4칸,즉시,"민첩 내성 / 실패: 피해 10d4 산성; apply_condition id=acid_burn, turns=1 / 성공: 피해 10d4 산성 ×0.5",,excluded_not_bg3,사용되지 않음,data/content/spells.json:10309
+wall_of_fire,화염 벽,Wall of Fire,4,evocation,druid sorcerer wizard,[],action,12칸,원기둥 2칸,10턴 · 집중,민첩 내성 / 실패: 피해 5d8 화염 / 성공: 피해 5d8 화염 ×0.5 / apply: create_surface id=fire,,included,구현 완료,data/content/spells.json:10393
+conjure_woodland_beings,숲 정령 소환,Conjure Woodland Beings,4,conjuration,druid ranger,[],action,자신,둘레 2칸,100턴 · 집중,지혜 내성 / 실패: 피해 5d8 역장 / 성공: 피해 5d8 역장 ×0.5 / 스크립트 `scripts/rules/effects/aura_emanation.gd`,aura_emanation,included,구현 완료,data/content/spells.json:10480
+cloudkill,죽음 구름,Cloudkill,5,conjuration,sorcerer wizard,[],action,12칸,원 4칸,10턴 · 집중,건강 내성 / 실패: 피해 5d8 독 / 성공: 피해 5d8 독 ×0.5 / apply: create_cloud id=fog / 스크립트 `scripts/rules/effects/aura_emanation.gd`,aura_emanation,included,구현 완료,data/content/spells.json:10554
+cone_of_cold,냉기 분사,Cone of Cold,5,evocation,druid sorcerer wizard,[],action,자신,원뿔 6칸,즉시,건강 내성 / 실패: 피해 8d8 냉기; apply_condition id=chilled / 성공: 피해 8d8 냉기 ×0.5,,included,구현 완료,data/content/spells.json:10635
+contagion,감염,Contagion,5,necromancy,cleric druid,[],action,접촉,,즉시,스크립트 `scripts/rules/effects/contagion.gd`,contagion,included,구현 완료,data/content/spells.json:10716
+dispel_evil_and_good,선악 해제,Dispel Evil and Good,5,abjuration,cleric paladin,[],action,자신,,10턴 · 집중,"apply: advantage roll=attack, side=against, value=disadvantage",,included,구현 완료,data/content/spells.json:10807
+flame_strike,화염 일격,Flame Strike,5,evocation,cleric,[],action,12칸,원기둥 2칸,즉시,민첩 내성 / 실패: 피해 5d6 화염; 피해 5d6 광휘 / 성공: 피해 5d6 화염 ×0.5; 피해 5d6 광휘 ×0.5,,included,구현 완료,data/content/spells.json:10866
+greater_restoration,상급 회복,Greater Restoration,5,abjuration,bard cleric druid paladin ranger,[],action,접촉,,즉시,스크립트 `scripts/rules/effects/cleanse.gd`,cleanse,included,구현 완료,data/content/spells.json:10954
+hold_monster,괴물 포박,Hold Monster,5,enchantment,bard sorcerer warlock wizard,[],action,12칸,,10턴 · 집중,지혜 내성 / 실패: apply_condition id=paralyzed,,included,구현 완료,data/content/spells.json:11001
+insect_plague,곤충 떼,Insect Plague,5,conjuration,cleric druid sorcerer,[],action,12칸,원 4칸,10턴 · 집중,건강 내성 / 실패: 피해 4d10 관통 / 성공: 피해 4d10 관통 ×0.5 / 스크립트 `scripts/rules/effects/aura_emanation.gd`,aura_emanation,included,구현 완료,data/content/spells.json:11067
+mass_cure_wounds,다중 상처 치료,Mass Cure Wounds,5,abjuration,bard cleric druid,[],action,12칸,원 6칸,즉시,"apply: heal dice=3d8, add=spell_mod",,included,구현 완료,data/content/spells.json:11143
+raise_dead,죽은 자 되살리기,Raise Dead,5,necromancy,bard cleric paladin,[],explore,접촉,,즉시,스크립트 `scripts/rules/effects/revive.gd`,revive,excluded_not_bg3,사용되지 않음,data/content/spells.json:11206
+arcane_eye,비전의 눈,Arcane Eye,4,divination,wizard,[],action,6칸,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11250
+compulsion,강압,Compulsion,4,enchantment,bard,[],action,6칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11288
+confusion,혼란,Confusion,4,enchantment,bard druid sorcerer wizard,[],action,12칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11327
+conjure_minor_elementals,하급 정령 소환,Conjure Minor Elementals,4,conjuration,druid wizard,[],action,자신,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11369
+control_water,물 조종,Control Water,4,transmutation,cleric druid wizard,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11408
+divination,예언,Divination,4,divination,cleric druid wizard,[],action,자신,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:11449
+dominate_beast,야수 지배,Dominate Beast,4,enchantment,druid ranger sorcerer,[],action,12칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11488
+fabricate,제작,Fabricate,4,transmutation,wizard,[],explore,12칸,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:11529
+faithful_hound,충직한 사냥개,Faithful Hound,4,conjuration,wizard,[],action,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:11567
+giant_insect,거대 곤충,Giant Insect,4,conjuration,druid,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11605
+guardian_of_faith,믿음의 수호자,Guardian of Faith,4,conjuration,cleric,[],action,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:11644
+hallucinatory_terrain,환각 지형,Hallucinatory Terrain,4,illusion,bard druid warlock wizard,[],explore,12칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:11682
+locate_creature,생물 위치 파악,Locate Creature,4,divination,bard cleric druid paladin ranger wizard,[],action,자신,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11723
+polymorph,변신,Polymorph,4,transmutation,bard druid sorcerer wizard,[],action,12칸,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11765
+private_sanctum,개인 성소,Private Sanctum,4,abjuration,wizard,[],explore,12칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:11806
+resilient_sphere,탄력 구체,Resilient Sphere,4,abjuration,wizard,[],action,6칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11844
+secret_chest,비밀 상자,Secret Chest,4,conjuration,wizard,[],action,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:11883
+stone_shape,돌 빚기,Stone Shape,4,transmutation,cleric druid wizard,[],action,접촉,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:11920
+animate_objects,물체 생명 부여,Animate Objects,5,transmutation,bard sorcerer wizard,[],action,12칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:11959
+antilife_shell,반생명 보호막,Antilife Shell,5,abjuration,druid,[],action,자신,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12000
+arcane_hand,비전의 손,Arcane Hand,5,evocation,sorcerer wizard,[],action,12칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12037
+awaken,각성,Awaken,5,transmutation,bard druid,[],explore,접촉,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:12077
+commune,교감,Commune,5,divination,cleric,[],explore,자신,,10턴,,,excluded_v1,사용되지 않음,data/content/spells.json:12115
+commune_with_nature,자연과의 교감,Commune with Nature,5,divination,druid ranger,[],explore,자신,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:12153
+conjure_elemental,정령 소환,Conjure Elemental,5,conjuration,druid wizard,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12191
+contact_other_plane,다른 세계와 접촉,Contact Other Plane,5,divination,warlock wizard,[],explore,자신,,10턴,,,excluded_v1,사용되지 않음,data/content/spells.json:12231
+creation,창조,Creation,5,illusion,sorcerer wizard,[],explore,6칸,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:12270
+dominate_person,인간형 지배,Dominate Person,5,enchantment,bard sorcerer wizard,[],action,12칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12309
+dream,꿈,Dream,5,illusion,bard warlock wizard,[],explore,자신,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:12350
+geas,속박의 명령,Geas,5,enchantment,bard cleric druid paladin wizard,[],explore,12칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:12389
+hallow,축성,Hallow,5,abjuration,cleric,[],explore,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:12431
+legend_lore,전설 지식,Legend Lore,5,divination,bard cleric wizard,[],explore,자신,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:12468
+mislead,속임수 분신,Mislead,5,illusion,bard warlock wizard,[],action,자신,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12507
+modify_memory,기억 조작,Modify Memory,5,enchantment,bard wizard,[],action,6칸,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12546
+passwall,벽 통과,Passwall,5,transmutation,wizard,[],action,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:12586
+planar_binding,이차원인 속박,Planar Binding,5,abjuration,bard cleric druid warlock wizard,[],explore,12칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:12624
+reincarnate,환생,Reincarnate,5,necromancy,druid,[],explore,접촉,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:12666
+scrying,원격 투시,Scrying,5,divination,bard cleric druid warlock wizard,[],explore,자신,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12703
+seeming,외견,Seeming,5,illusion,bard sorcerer wizard,[],action,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:12745
+summon_dragon,용 소환,Summon Dragon,5,conjuration,wizard,[],action,12칸,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12785
+telekinesis,염력,Telekinesis,5,transmutation,sorcerer wizard,[],action,12칸,,10턴 · 집중,스크립트 `scripts/rules/effects/telekinesis.gd`,telekinesis,included,구현 완료,data/content/spells.json:12823
+telepathic_bond,정신 유대,Telepathic Bond,5,divination,bard wizard,[],action,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:12872
+teleportation_circle,순간 이동진,Teleportation Circle,5,conjuration,bard sorcerer warlock wizard,[],explore,2칸,,1턴,,,excluded_v1,사용되지 않음,data/content/spells.json:12911
+tree_stride,나무 건너기,Tree Stride,5,conjuration,druid ranger,[],action,자신,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12953
+wall_of_force,역장 벽,Wall of Force,5,evocation,wizard,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:12992
+wall_of_stone,바위의 벽,Wall of Stone,5,evocation,druid sorcerer wizard,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:13031
+chain_lightning,연쇄 번개,Chain Lightning,6,evocation,sorcerer wizard,[],action,12칸,,즉시,민첩 내성 / 실패: 피해 10d8 번개 / 성공: 피해 10d8 번개 ×0.5 / 스크립트 `scripts/rules/effects/chain.gd`,chain,included,구현 완료,data/content/spells.json:13072
+circle_of_death,죽음의 원,Circle of Death,6,necromancy,sorcerer warlock wizard,[],action,12칸,원 6칸,즉시,건강 내성 / 실패: 피해 8d6 사령 / 성공: 피해 8d6 사령 ×0.5,,included,구현 완료,data/content/spells.json:13138
+disintegrate,분해,Disintegrate,6,transmutation,sorcerer wizard,[],action,6칸,,즉시,민첩 내성 / 실패: 피해 10d6+40 역장,,included,구현 완료,data/content/spells.json:13211
+flesh_to_stone,육신 석화,Flesh to Stone,6,transmutation,druid sorcerer wizard,[],action,12칸,,10턴 · 집중,건강 내성 / 실패: apply_condition id=restrained,,included,구현 완료,data/content/spells.json:13274
+freezing_sphere,얼어붙는 구체,Freezing Sphere,6,evocation,sorcerer wizard,[],action,12칸,원 12칸,즉시,건강 내성 / 실패: 피해 10d6 냉기 / 성공: 피해 10d6 냉기 ×0.5,,included,구현 완료,data/content/spells.json:13334
+harm,해악,Harm,6,necromancy,cleric,[],action,12칸,,즉시,건강 내성 / 실패: 피해 14d6 사령 / 성공: 피해 14d6 사령 ×0.5,,included,구현 완료,data/content/spells.json:13413
+heal,치유,Heal,6,abjuration,cleric druid,[],action,12칸,,즉시,apply: heal dice=70; remove_condition id=blinded; remove_condition id=poisoned,,included,구현 완료,data/content/spells.json:13477
+heroes_feast,영웅의 연회,Heroes' Feast,6,conjuration,bard cleric druid,[],action,자신,둘레 12칸,즉시,"apply: modify stat=hp_max, add=11; heal dice=11; apply_condition id=feasted",,included,구현 완료,data/content/spells.json:13536
+irresistible_dance,참을 수 없는 춤,Irresistible Dance,6,enchantment,bard wizard,[],action,6칸,,10턴 · 집중,지혜 내성 / 실패: apply_condition id=dancing,,included,구현 완료,data/content/spells.json:13601
+sunbeam,햇살,Sunbeam,6,evocation,cleric druid sorcerer wizard,[],action,자신,선 12칸,즉시,"건강 내성 / 실패: 피해 6d8 광휘; apply_condition id=blinded, turns=1 / 성공: 피해 6d8 광휘 ×0.5",,included,구현 완료,data/content/spells.json:13660
+blade_barrier,검 방벽,Blade Barrier,6,evocation,cleric,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:13734
+conjure_fey,요정 소환,Conjure Fey,6,conjuration,druid,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:13773
+contingency,비상 대책,Contingency,6,abjuration,wizard,[],explore,자신,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:13812
+create_undead,언데드 생성,Create Undead,6,necromancy,cleric warlock wizard,[],explore,2칸,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:13849
+eyebite,깨무는 눈길,Eyebite,6,necromancy,bard sorcerer warlock wizard,[],action,자신,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:13889
+find_the_path,길 찾기,Find the Path,6,divination,bard cleric druid,[],explore,자신,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:13930
+forbiddance,금지,Forbiddance,6,abjuration,cleric,[],explore,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:13969
+globe_of_invulnerability,무적의 구체,Globe of Invulnerability,6,abjuration,sorcerer wizard,[],action,자신,,10턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:14006
+guards_and_wards,경비와 결계,Guards and Wards,6,abjuration,bard wizard,[],explore,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:14045
+instant_summons,즉시 소환,Instant Summons,6,conjuration,wizard,[],explore,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:14083
+magic_jar,영혼 단지,Magic Jar,6,necromancy,wizard,[],explore,자신,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:14120
+mass_suggestion,집단 암시,Mass Suggestion,6,enchantment,bard sorcerer wizard,[],action,12칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:14157
+move_earth,땅 옮기기,Move Earth,6,transmutation,druid sorcerer wizard,[],action,12칸,,긴 휴식까지 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:14197
+planar_ally,이차원인 아군,Planar Ally,6,conjuration,cleric,[],explore,12칸,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:14237
+programmed_illusion,예약된 환영,Programmed Illusion,6,illusion,bard wizard,[],action,12칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:14275
+transport_via_plants,식물 통로,Transport via Plants,6,conjuration,druid,[],action,2칸,,10턴,,,excluded_v1,사용되지 않음,data/content/spells.json:14314
+true_seeing,진시야,True Seeing,6,divination,bard cleric sorcerer warlock wizard,[],action,접촉,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:14353
+wall_of_ice,얼음의 벽,Wall of Ice,6,evocation,wizard,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:14394
+wall_of_thorns,가시의 벽,Wall of Thorns,6,conjuration,druid,[],action,12칸,,100턴 · 집중,,,excluded_v1,사용되지 않음,data/content/spells.json:14433
+wind_walk,바람 걸음,Wind Walk,6,transmutation,druid,[],explore,6칸,,긴 휴식까지,,,excluded_v1,사용되지 않음,data/content/spells.json:14472
+word_of_recall,귀환의 말,Word of Recall,6,conjuration,cleric,[],action,1칸,,즉시,,,excluded_v1,사용되지 않음,data/content/spells.json:14510
+parry_veil,칼날 장막,Parry Veil,0,abjuration,bard cleric sorcerer warlock wizard,[],action,자신,,2턴,apply: modify stat=damage_resistance,,included,구현 완료,data/content/spells.json:14548
+winning_smile,호감의 미소,Winning Smile,0,enchantment,bard sorcerer warlock wizard,[],action,자신,,10턴 · 집중,"apply: advantage roll=ability_check, side=self, value=advantage",,included,구현 완료,data/content/spells.json:14606
+shillelagh,마법 곤봉,Shillelagh,0,transmutation,druid,[],bonus_action,자신,,10턴,스크립트 `scripts/rules/effects/shillelagh.gd`,shillelagh,included,구현 완료,data/content/spells.json:14663
+bramble_lash,가시덩굴 채찍,Bramble Lash,0,transmutation,druid,[],action,6칸,,즉시,스크립트 `scripts/rules/effects/bramble_lash.gd`,bramble_lash,included,구현 완료,data/content/spells.json:14706
+death_knell,조종,Death Knell,0,necromancy,cleric warlock wizard,[],action,12칸,,즉시,지혜 내성 / 스크립트 `scripts/rules/effects/death_knell.gd`,death_knell,included,구현 완료,data/content/spells.json:14755
+thunder_edge,우레 칼날,Thunder Edge,0,evocation,sorcerer warlock wizard,[],action,접촉,,1턴,스크립트 `scripts/rules/effects/thunder_edge.gd`,thunder_edge,included,구현 완료,data/content/spells.json:14806
+ember_edge,잉걸 칼날,Ember Edge,0,evocation,sorcerer warlock wizard,[],action,접촉,,즉시,스크립트 `scripts/rules/effects/ember_edge.gd`,ember_edge,included,구현 완료,data/content/spells.json:14851
+storm_tether,번개 올가미,Storm Tether,0,evocation,sorcerer warlock wizard,[],action,3칸,,즉시,근력 내성 / 스크립트 `scripts/rules/effects/storm_tether.gd`,storm_tether,included,구현 완료,data/content/spells.json:14895
+rime_mantle,서리 갑주,Rime Mantle,1,abjuration,warlock,[],action,자신,,긴 휴식까지,스크립트 `scripts/rules/effects/rime_mantle.gd`,rime_mantle,included,구현 완료,data/content/spells.json:14946
+umbral_grasp,그늘의 손아귀,Umbral Grasp,1,conjuration,warlock,[],action,자신,둘레 2칸,즉시,"근력 내성 / 실패: 피해 2d6 사령; apply_condition id=reactionless, turns=1 / 성공: 피해 2d6 사령 ×0.5",,included,구현 완료,data/content/spells.json:14994
+binding_challenge,결투 강요,Binding Challenge,1,enchantment,paladin,[],bonus_action,6칸,,3턴 · 집중,지혜 내성 / 실패: apply_condition id=challenged_duel,,included,구현 완료,data/content/spells.json:15070
+thorn_volley,가시 세례,Thorn Volley,1,conjuration,ranger,[],action,12칸,,즉시,민첩 내성 / 스크립트 `scripts/rules/effects/thorn_volley.gd`,thorn_volley,included,구현 완료,data/content/spells.json:15126
+thunderclap_strike,천둥 일격,Thunderclap Strike,1,evocation,paladin,[],attack,접촉,,1턴,apply: apply_condition id=thunderclap_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:15180
+arc_tether,번개 사슬,Arc Tether,1,evocation,sorcerer warlock wizard,[],action,12칸,,10턴 · 집중,명중 굴림 / 스크립트 `scripts/rules/effects/arc_tether.gd`,arc_tether,included,구현 완료,data/content/spells.json:15230
+wrath_strike,분노 일격,Wrath Strike,1,evocation,paladin,[],attack,접촉,,10턴 · 집중,apply: apply_condition id=wrath_strike_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:15290
+radiant_brand,광휘 낙인,Radiant Brand,2,evocation,paladin,[],attack,접촉,,10턴 · 집중,apply: apply_condition id=radiant_brand_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:15340
+whirling_blades,칼날 회오리,Whirling Blades,2,conjuration,bard sorcerer warlock wizard,[],action,12칸,원 1칸,10턴 · 집중,apply: 피해 4d4 참격 / 스크립트 `scripts/rules/effects/aura_emanation.gd`,aura_emanation,included,구현 완료,data/content/spells.json:15390
+maddening_crown,광기의 관,Maddening Crown,2,enchantment,bard sorcerer warlock wizard,[],action,12칸,,3턴 · 집중,지혜 내성 / 실패: apply_condition id=maddened,,included,구현 완료,data/content/spells.json:15454
+enthrall,미혹,Enthrall,2,enchantment,bard warlock,[],action,4칸,,10턴,지혜 내성 / 실패: apply_condition id=enthralled,,included,구현 완료,data/content/spells.json:15514
+flame_blade,화염 검,Flame Blade,2,evocation,druid,[],bonus_action,자신,,10턴,스크립트 `scripts/rules/effects/conjure_weapon.gd`,conjure_weapon,included,구현 완료,data/content/spells.json:15571
+heat_metal,금속 가열,Heat Metal,2,transmutation,bard druid,[],action,12칸,,10턴 · 집중,건강 내성 / 스크립트 `scripts/rules/effects/heat_metal.gd`,heat_metal,included,구현 완료,data/content/spells.json:15620
+moonbeam,달빛 광선,Moonbeam,2,evocation,druid,[],action,12칸,원 1칸,10턴 · 집중,건강 내성 / 실패: 피해 2d10 광휘 / 성공: 피해 2d10 광휘 ×0.5 / 스크립트 `scripts/rules/effects/aura_emanation.gd`,aura_emanation,included,구현 완료,data/content/spells.json:15680
+phantasmal_force,환영력,Phantasmal Force,2,illusion,bard sorcerer wizard,[],action,12칸,,10턴 · 집중,지능 내성 / 실패: apply_condition id=phantasm,,included,구현 완료,data/content/spells.json:15754
+gloom_blade,그늘 칼날,Gloom Blade,2,illusion,sorcerer warlock wizard,[],bonus_action,자신,,10턴,스크립트 `scripts/rules/effects/conjure_weapon.gd`,conjure_weapon,included,구현 완료,data/content/spells.json:15812
+glare_strike,섬광 일격,Glare Strike,3,evocation,paladin,[],attack,접촉,,10턴,apply: apply_condition id=glare_strike_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:15863
+call_lightning,낙뢰 소환,Call Lightning,3,conjuration,druid,[],action,12칸,원 1칸,10턴 · 집중,민첩 내성 / 실패: 피해 3d10 번개 / 성공: 피해 3d10 번개 ×0.5 / 스크립트 `scripts/rules/effects/call_lightning.gd`,call_lightning,included,구현 완료,data/content/spells.json:15913
+steel_barrage,강철 세례,Steel Barrage,3,conjuration,ranger,[],action,자신,원뿔 6칸,즉시,민첩 내성 / 스크립트 `scripts/rules/effects/steel_barrage.gd`,steel_barrage,included,구현 완료,data/content/spells.json:15991
+zealots_mantle,열성의 망토,Zealot's Mantle,3,evocation,paladin,[],action,자신,둘레 6칸,10턴 · 집중,apply: apply_condition id=zealous,,included,구현 완료,data/content/spells.json:16042
+elemental_edge,원소 무기화,Elemental Edge,3,transmutation,paladin,[],action,12칸,,10턴 · 집중,스크립트 `scripts/rules/effects/elemental_edge.gd`,elemental_edge,included,구현 완료,data/content/spells.json:16096
+deathly_repose,죽은 듯한 잠,Deathly Repose,3,necromancy,bard cleric druid wizard,[],action,접촉,,10턴,apply: apply_condition id=feigning_death,,included,구현 완료,data/content/spells.json:16186
+void_hunger,허공의 굶주림,Void Hunger,3,conjuration,warlock,[],action,12칸,원 4칸,10턴 · 집중,민첩 내성 / 실패: 피해 2d6 산성 / apply: create_cloud id=magical_darkness; 피해 2d6 냉기 / 스크립트 `scripts/rules/effects/aura_emanation.gd`,aura_emanation,included,구현 완료,data/content/spells.json:16238
+storm_arrow,폭풍 화살,Storm Arrow,3,transmutation,ranger,[],action,12칸,,즉시,명중 굴림 / 스크립트 `scripts/rules/effects/storm_arrow.gd`,storm_arrow,included,구현 완료,data/content/spells.json:16311
+plant_growth,식물 성장,Plant Growth,3,transmutation,bard druid ranger,[],action,12칸,원 4칸,10턴,apply: create_surface id=overgrowth,,included,구현 완료,data/content/spells.json:16365
+strangling_vine,휘감는 덩굴,Strangling Vine,4,conjuration,druid,[],bonus_action,6칸,,10턴 · 집중,민첩 내성 / 스크립트 `scripts/rules/effects/strangling_vine.gd`,strangling_vine,included,구현 완료,data/content/spells.json:16421
+mind_jolt_strike,정신 충격 일격,Mind-Jolt Strike,4,enchantment,paladin,[],attack,접촉,,1턴 · 집중,apply: apply_condition id=mind_jolt_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:16475
+exile_strike,추방 일격,Exile Strike,5,abjuration,paladin,[],attack,접촉,,2턴 · 집중,apply: apply_condition id=exile_strike_ready / 스크립트 `scripts/rules/effects/smite_attack.gd`,smite_attack,included,구현 완료,data/content/spells.json:16525
+sundering_wave,분쇄의 파동,Sundering Wave,5,evocation,paladin,[],action,자신,둘레 6칸,즉시,건강 내성 / 실패: 피해 5d6 천둥; 피해 5d6 광휘; apply_condition id=prone / 성공: 피해 5d6 천둥 ×0.5; 피해 5d6 광휘 ×0.5,,included,구현 완료,data/content/spells.json:16575
+twin_gate,쌍둥이 관문,Twin Gate,6,conjuration,sorcerer warlock wizard,[],action,12칸,,10턴 · 집중,스크립트 `scripts/rules/effects/twin_gate.gd`,twin_gate,included,구현 완료,data/content/spells.json:16657
