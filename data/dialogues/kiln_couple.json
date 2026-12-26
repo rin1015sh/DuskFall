@@ -233,7 +233,7 @@
     },
     {
      "type": "give_item",
-     "item": "stew_pot",
+     "item": "gruel",
      "count": 1
     }
    ],

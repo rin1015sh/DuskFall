@@ -608,7 +608,7 @@
   {"id": "stillvale_3", "cell": [86, 120], "monster": "commoner", "team": "neutral", "name": {"ko": "고요골 사람", "en": "Stillvale Villager"}, "faction": "house", "facing": [0, 1]},
   {"id": "stillvale_4", "cell": [72, 124], "monster": "commoner", "team": "neutral", "name": {"ko": "고요골 사람", "en": "Stillvale Villager"}, "faction": "house", "facing": [0, 1]},
   {"id": "stillvale_5", "cell": [96, 124], "monster": "commoner", "team": "neutral", "name": {"ko": "고요골 사람", "en": "Stillvale Villager"}, "faction": "house", "facing": [0, 1]},
-  {"id": "fenel", "cell": [48, 90], "monster": "priest", "team": "neutral", "name": {"ko": "수금 수사 페넬", "en": "Fenel the Collector"}, "dialogue": "debt_collector", "faction": "house_debt", "facing": [-1, 0], "when": ["act1_odric_blackmailed"]},
+  {"id": "fenel", "story_id": "fenel", "cell": [48, 90], "monster": "priest", "team": "neutral", "name": {"ko": "수금 수사 페넬", "en": "Fenel the Collector"}, "dialogue": "debt_collector", "faction": "house_debt", "facing": [-1, 0], "when": ["act1_odric_blackmailed"]},
   {"id": "debt_0", "cell": [50, 88], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house_debt", "facing": [-1, 0], "when": ["act1_odric_blackmailed"]},
   {"id": "debt_1", "cell": [50, 93], "monster": "priest_acolyte", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house_debt", "facing": [-1, 0], "when": ["act1_odric_blackmailed"]},
   {"id": "debt_2", "cell": [46, 87], "monster": "vartan_guard", "team": "neutral", "name": {"ko": "저녁의 집 경비", "en": "House Warden"}, "faction": "house_debt", "facing": [-1, 0], "when": ["act1_odric_blackmailed"]},

@@ -61,7 +61,7 @@ dialogue("kiln_couple", "언덕길 숯쟁이 부부(기획서 7-1) — 재망토
     N("leave", "(뒤에서 여자가 사발을 헹군다. 일곱 개를 다)", "(Behind you, the woman rinses the bowls. All seven.)", end=True),
     N("after_truce", "(사발이 여덟 개로 늘었다. 여자가 하나를 채운다) 다 먹고 갔어요, 죽. 활 든 애가 세 그릇. 그 말 전한 사람도 먹으라고, 한 그릇 남겨 뒀어요.",
         "(There are eight bowls now. The woman fills one.) They finished the porridge. The one with the bow had three. She made them leave a bowl for whoever passed on the message.", [O("(먹는다)", "(Eat)", "eaten")]),
-    N("eaten", "짜죠? 걔가 울면서 먹어서 그래요.", "Salty, isn't it? She was crying in it.", end=True, effects=[flag("kiln_porridge"), {"type": "give_item", "item": "stew_pot", "count": 1}]),
+    N("eaten", "짜죠? 걔가 울면서 먹어서 그래요.", "Salty, isn't it? She was crying in it.", end=True, effects=[flag("kiln_porridge"), {"type": "give_item", "item": "gruel", "count": 1}]),
     N("after_slain", "(사발이 두 개다. 나머지 다섯은 씻어서 엎어 놓았다. 여자가 당신 신발의 피를 보고 고개를 돌린다. 그래도 물은 있다) …마시고 가요.",
         "(There are two bowls. The other five have been washed and turned over. She sees the blood on your boots and looks away. There's still water.) ...Drink, and go.", end=True),
     starts=[{"requires": ["ashcloak_truce", "kiln_message", "!kiln_porridge"], "node": "after_truce"}, {"requires": ["ashcloak_slain"], "node": "after_slain"}])

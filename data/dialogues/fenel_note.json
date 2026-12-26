@@ -75,7 +75,7 @@
   "examine": "fenel_note",
   "requires": [
    "!fenel_trail_1",
-   "!dead_fenel|spared_fenel"
+   "spared_fenel|!dead_fenel"
   ]
  }
 }

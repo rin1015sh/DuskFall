@@ -185,4 +185,4 @@ dialogue("fenel_note", "하루장터 금고 앞, 수금 수사 페넬이 한발 
         O("(뒷면을 본다)", "(Turn it over)", "back"), O("(내려놓는다)", "(Put it down)", "leave")], effects=[flag("fenel_trail_1")]),
     N("back", "(뒷면에 작은 글씨.) 「예순하나 중에 페넬은 없음.」 (줄이 두 번 그어져 있다.)", "(In small writing on the back:) \"No Fenel among the sixty-one.\" (It's underlined twice.)", [O("(내려놓는다)", "(Put it down)", "leave")], effects=[flag("fenel_seeks_self")]),
     N("leave", "(먼지에 당신 손자국이 하나 더 남는다.)", "(Now there's a handprint of yours in the dust too.)", end=True))
-dlg("fenel_note")["on_spot"] = {"map": "lent_market", "examine": "fenel_note", "requires": ["!fenel_trail_1", "!dead_fenel|spared_fenel"]}
+dlg("fenel_note")["on_spot"] = {"map": "lent_market", "examine": "fenel_note", "requires": ["!fenel_trail_1", "spared_fenel|!dead_fenel"]}

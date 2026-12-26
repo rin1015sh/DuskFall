@@ -157,7 +157,7 @@ r.npc("bern",[67,59],"lm_bern",("체질꾼 베른","Bern the Sifter"),BERN,facti
 r.npc("berge",[26,52],"lm_berge",("투기장 주인 베르게","Berge, Master of the Pit"),look("#8a6040","#2e241c","#7a3a2a","hair_short",["tabard"],"#c8a040"),faction="lm_pit")
 r.npc("pim_runner",[40,32],"lm_pim",("심부름꾼 핌","Pim the Runner"),PIM,story="pim",faction="lm_folk",when=["db_pim_leaves"])
 for i,(c,l,n) in enumerate((((34,40),look("#c09070","#4a3020","#8a5a3a"),("밀을 파는 사람","Grain-Seller")),((22,35),look("#d8b090","#8a8074","#6a5a48"),("하루를 사는 노인","Old Man Buying a Day")),((47,46),look("#a87850","#2e241c","#5a7a4a"),("짐꾼","Porter")),((30,22),look("#e0b898","#a07040","#7a4a6a"),("줄 선 여행자","Traveler in Line")))):
-    r.npc("folk_%d"%i,list(c),"lm_folk_%d"%i,n,l,faction="lm_folk",when=["!lm_uprising|lm_market_freed"])
+    r.npc("folk_%d"%i,list(c),"lm_folk_%d"%i,n,l,faction="lm_folk",when=["lm_market_freed|!lm_uprising"])
 r.npc("stall_guild",[40,41],"lm_stall",("조합 가게 점원","Guild Stallkeeper"),look("#d0a888","#3a2a1e","#4a4a6a",None,["stole"],"#c8a040"),faction="lm_guild",when=UP+["!lm_sand_burned","!lm_uprising"])
 r.npc("stall_folk",[40,41],"lm_stall_folk",("빚꾼 장사꾼","Debtor Stallkeeper"),look("#b88860","#6a3a1e","#8a5a3a","hair_braid",["shawl"],"#c88a3a"),faction="lm_folk",when=["lm_market_freed"])
 # 조합 경비: 광장(말만), 회관 위아래(들키면 싸움)

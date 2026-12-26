@@ -32,7 +32,7 @@ static func when_of(story: Dictionary, info: Dictionary) -> Array:
 	var when: Array = (info.get("when", []) as Array).duplicate()
 	if info.has("story_id"):
 		var alive := "!dead_" + str(info["story_id"])
-		if not when.any(func(t: String) -> bool: return t == alive or t.begins_with(alive + "|")) and (not when.is_empty() or story.get("flags", {}).has(alive.substr(1))):
+		if not when.any(func(t: String) -> bool: return alive in t.split("|")) and (not when.is_empty() or story.get("flags", {}).has(alive.substr(1))):
 			when.append(alive)
 	return when
 

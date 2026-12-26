@@ -211,7 +211,10 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 	# 판정·내성 선택지의 효과는 성공했을 때만(영감 목표 '달성' — 5단계)
 	var passed: bool = res.get("check", res.get("save", {"success": true}))["success"]
 	if passed:
-		_apply(o.get("effects", []))
+		# 선택지 보상도 한 번만(하루장터 핌 — 말을 걸 때마다 경험치). 물건을 내주고 받는 값은 거래라 그대로
+		var fx: Array = o.get("effects", [])
+		var trade := fx.any(func(e: Dictionary) -> bool: return e["type"] == "take_item")
+		_apply(fx if trade else _first_time(fx, "_o%d" % index))
 	elif o.has("check"):
 		if not world.has("flags"):
 			world["flags"] = {}
@@ -252,12 +255,12 @@ func _enter(id: String) -> void:
 
 ## 노드 보상(경험치·받는 금화·물건)은 상대마다 노드 하나에 한 번(2026-12-24 — 중립 인물에게 다시 말을 걸어 같은 보상을
 ## 끝없이 받을 수 있었다). 이미 받은 노드로 다시 오면 보상만 빼고 나머지 효과는 그대로.
-func _first_time(effects: Array) -> Array:
+func _first_time(effects: Array, tail: String = "") -> Array:
 	if not effects.any(_is_reward):
 		return effects
 	if not world.has("flags"):
 		world["flags"] = {}
-	var key := "got_%s_%s%s" % [data["id"], node_id, "_" + str(npc.name) if npc != null else ""]
+	var key := "got_%s_%s%s%s" % [data["id"], node_id, tail, "_" + str(npc.name) if npc != null else ""]
 	if world["flags"].has(key):
 		return effects.filter(func(e: Dictionary) -> bool: return not _is_reward(e))
 	world["flags"][key] = true
@@ -383,6 +386,7 @@ func _has_all(tags: Array) -> bool:
 
 
 ## requires 판정(선택지·긴 휴식 대화 공용). '!x' = x가 없어야. 'a|b' = 둘 중 하나라도.
+## 맨 앞 '!'는 항목 전체에 걸린다('!a|b' = 둘 다 없음). 둘째부터의 '!'는 그 이름에만('a|!b' = a가 있거나 b가 없거나).
 ## 'class:cleric' 같은 말머리 토큰은 말하는 사람(who)을 본다(talk_tokens.gd).
 ## '<이름>_in_party' = 그 이름의 생물이 파티에 살아 있음(동료 동행 선택지).
 static func requires_met(w: Dictionary, tags: Array, who: Node = null) -> bool:
@@ -391,7 +395,8 @@ static func requires_met(w: Dictionary, tags: Array, who: Node = null) -> bool:
 		var body := t.substr(1) if neg else t
 		var any := false
 		for k: String in body.split("|"):
-			any = any or (TalkTokens.met(w, who, k) if TalkTokens.is_token(k) else _has_one(w, k))
+			var f := k.trim_prefix("!")
+			any = any or (TalkTokens.met(w, who, f) if TalkTokens.is_token(f) else _has_one(w, f)) != k.begins_with("!")
 		if neg == any:
 			return false
 	return true

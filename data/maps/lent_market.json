@@ -114,7 +114,7 @@
    "dialogue": "lm_folk_0",
    "name": {"ko": "밀을 파는 사람", "en": "Grain-Seller"},
    "look": {"skin": "#c09070", "hair": "#4a3020", "tunic": "#8a5a3a"},
-   "when": ["!lm_uprising|lm_market_freed"]
+   "when": ["lm_market_freed|!lm_uprising"]
   },
   {
    "id": "folk_1",
@@ -126,7 +126,7 @@
    "dialogue": "lm_folk_1",
    "name": {"ko": "하루를 사는 노인", "en": "Old Man Buying a Day"},
    "look": {"skin": "#d8b090", "hair": "#8a8074", "tunic": "#6a5a48"},
-   "when": ["!lm_uprising|lm_market_freed"]
+   "when": ["lm_market_freed|!lm_uprising"]
   },
   {
    "id": "folk_2",
@@ -138,7 +138,7 @@
    "dialogue": "lm_folk_2",
    "name": {"ko": "짐꾼", "en": "Porter"},
    "look": {"skin": "#a87850", "hair": "#2e241c", "tunic": "#5a7a4a"},
-   "when": ["!lm_uprising|lm_market_freed"]
+   "when": ["lm_market_freed|!lm_uprising"]
   },
   {
    "id": "folk_3",
@@ -150,7 +150,7 @@
    "dialogue": "lm_folk_3",
    "name": {"ko": "줄 선 여행자", "en": "Traveler in Line"},
    "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#7a4a6a"},
-   "when": ["!lm_uprising|lm_market_freed"]
+   "when": ["lm_market_freed|!lm_uprising"]
   },
   {
    "id": "stall_guild",

@@ -25036,6 +25036,21 @@
       "icon": "oak_staff"
     },
     {
+      "id": "raider_key",
+      "name": {
+        "ko": "약탈자 상자의 열쇠",
+        "en": "Raider's Chest Key"
+      },
+      "category": "misc",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 1,
+      "material": "metal",
+      "notes_ko": "무너진 초소 절벽의 잠긴 상자(raider_chest) 열쇠. 절벽 위 오우거가 목에 걸고 있다.",
+      "source": "original",
+      "icon": "crypt_key"
+    },
+    {
       "id": "dawn_shard",
       "name": {
         "ko": "새벽 조각",

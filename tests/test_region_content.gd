@@ -84,7 +84,7 @@ func test_no_condition_waits_for_a_flag_nobody_sets() -> void:
 	var auto := RegEx.create_from_string("^(dead|seen|cut|failed|got|bell|spared)_|_in_party$")
 	var ask := func(where: String, tags: Array) -> void:
 		for t: String in tags:
-			for f: String in t.trim_prefix("!").split("|"):
+			for f: String in Array(t.split("|")).map(func(x: String) -> String: return x.trim_prefix("!")):
 				if ":" in f:
 					continue  # 말머리 토큰(talk_tokens.gd) — 데이터 검증이 본다
 				assert_true(made.has(f) or auto.search(f) != null, "%s: '%s'를 켜는 곳이 없다" % [where, f])

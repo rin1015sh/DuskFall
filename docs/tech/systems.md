@@ -17,7 +17,7 @@
 
 - 반응 '묻기'(2026-12-05): 엔진이 동기식이라 적 턴을 리허설(scripts/rules/rehearsal.gd — 상태 찍기·연출 끄기·되돌리기)로 미리 돌려 첫 질문을 찾고 팝업(scenes/ui/reaction_prompt.gd)으로 물은 뒤 같은 난수로 다시 돌린다(scene_flow._ai_turn, 시험 `--ask_answer=yes --ask=all`). 몬스터 역할은 데이터 ai.role(scripts/ai/tactics.gd role_score — 난이도 hard면 옛 ai.style도, `--difficulty=hard`) 붙어 있는 적이 있으면(tactics.pinned_by — 떠나면 기회 공격할 적, 이탈했으면 없음) 닿지 않는 목표마다 점수 +OA_WEIGHT(4)×수(지능 4 이하 절반) — 탱커를 두고 시전자에게 가다 기회 공격 맞던 것(감사 P1).
 - 세계 플래그·퀘스트(2026-12-05): 맵 flag_effects(mark·unlock·break — break는 2026-12-19, 플래그로 물체를 부숨: SurfaceSystem.break_object라 부서짐 연결도 돎)·퀘스트 일지 data/content/quests.json → scripts/rules/quests.gd(apply_flags는 대화 set_flag·맵 진입·불러오기 뒤), 일지 창 scenes/ui/journal_window.gd(J), 미니맵 금빛 표시.
-  이야기 상태(2026-12-15): 대화 requires는 Dialogue.requires_met 하나(`!x` 없어야·`a|b` 하나라도·`<이름>_in_party` 그 스폰 id의 동료가 파티에 살아 있음).
+  이야기 상태(2026-12-15): 대화 requires는 Dialogue.requires_met 하나(`!x` 없어야·`a|b` 하나라도·`a|!b` a가 있거나 b가 없거나·`<이름>_in_party` 그 스폰 id의 동료가 파티에 살아 있음).
   긴 휴식 장면: 대화 데이터 `on_long_rest {requires, priority}` → Rest.rest_dialogue가 조건 맞는 것 중 priority 최대를 world.pending_dialogue로(npc 없음). 한 번만 보이게 하려면 대화가 플래그를 켜고 requires에 `!그 플래그`.
   스폰 `story_id`(+`death_flags`) → 죽으면 flags `dead_<id>`(exploration.record_story_deaths — 탐험 틱마다, 파티 제외). 퀘스트 조건 `not`, `flag`는 대화 태그도 인정. 지정표 docs/story/engine_needs.md.
   동료에게 말 걸기(2026-12-15): 캠프(at_camp)에서 영입 동료를 누르면 CompanionTalk.talk_id — 대화 데이터 `companion_talk {who(스폰 id), requires, priority}` 중 맞는 것 priority 최대.
@@ -139,7 +139,9 @@
 
 - 빠져나가기(scripts/rules/zone_escape.gd): 맵 `escapes [{zone, faction, set, clear}]`. 파티가 걸을 때마다·턴 끝마다 `check` — 살아 있는 파티(쓰러진 이 포함) 모두 구역 밖이면 `end_combat("fled")`, `set`·`clear` 플래그, `Quests.apply_flags`. AI는 `leash`(그 세력은 구역 안 칸에서만 멈춤)·`out_of_leash`(구역 밖 상대는 맨 뒤로)로 구역을 지킨다. 화면은 scene_turns의 `fled` 갈래(배너 → 바로 탐험).
 - 깨어나는 석상: 석상은 `figures`, 싸우는 몸은 같은 칸의 조건부 스폰. 둘의 `when`을 `garden_awake`로 갈라 둔다. `apply_flags`는 figures를 먼저 맞춘다(칸이 비어야 스폰이 그 자리에 선다).
-- 조건 문법의 `!`는 항목 전체에 걸린다: `!a|b` = 둘 다 없음.
+- 조건 문법의 맨 앞 `!`는 항목 전체에 걸린다: `!a|b` = 둘 다 없음. 둘째부터의 `!`는 그 이름에만(2026-12-26): `a|!b` = a가 있거나 b가 없거나.
+  예) 살려 준 사람은 다음 자리에도 나온다 `spared_x|!dead_x`, 봉기 중에만 비켜 있다 `freed|!uprising`.
+- 대화 보상(경험치·금화·물건)은 노드든 선택지든 상대마다 한 번(`got_<대화>_<노드>[_o<번호>]_<상대>`). `take_item`이 든 선택지는 거래라 되풀이된다.
 - 대화 효과 `hostile {faction}`: 대화 상대가 생물이 아닐 때(`speaker_figure`) 그 세력을 적으로 돌리고 전투를 연다.
 - 대화 `after [{who, requires, text}]`(scripts/rules/after_talk.gd): 대화가 닫힌 뒤 파티에 있는 동료의 한마디. 한 번씩만(`bark_<대화>_<이름>`).
 - 이동 칸 `when`(exploration.gd). 시험 tests/test_amber_garden.gd.

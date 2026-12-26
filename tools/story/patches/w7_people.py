@@ -3,7 +3,7 @@ E_ = lambda to, ko="…", en="…": O(ko, en, to)
 
 # ── 페넬 둘째: 빛 없는 옥의 증거 보관실 ──
 spawn("lightless_gaol", {"id": "fenel_vault", "story_id": "fenel", "cell": [199, 5], "monster": "priest", "team": "neutral", "faction": "house_debt", "facing": [0, 1],
-    "name": T("수금 수사 페넬", "Fenel the Collector"), "dialogue": "fenel_vault", "when": ["!fenel_vault_done", "!lg_gate_up", "!dead_fenel|spared_fenel"]})
+    "name": T("수금 수사 페넬", "Fenel the Collector"), "dialogue": "fenel_vault", "when": ["!fenel_vault_done", "!lg_gate_up", "spared_fenel|!dead_fenel"]})
 dialogue("fenel_vault", "빛 없는 옥 증거 보관실의 페넬(기획서 6-6 두 번째) — 압수 장부에서 자기 이름을 찾는다. fenel_shared(정보 교환) · fenel_beaten(앞지르기) · fenel_left", T("수금 수사 페넬", "Fenel the Collector"),
     N("greet", "(선반 앞에 사람이 하나 있다. 장부를 무릎에 펴고 손가락으로 줄을 훑는다. 고개를 들지 않는다) 자물쇠 아홉 중 일곱은 제가 열었어요. 나머지 둘을 열어 주셔서 감사해요. 수고비는 달아 두죠.",
         "(Someone's already at the shelves, a ledger open on their knees, one finger going down the lines. They don't look up.) I opened seven of the nine locks. Thank you for doing the other two. I'll put your labour on account.", [
@@ -34,7 +34,7 @@ dialogue("fenel_vault", "빛 없는 옥 증거 보관실의 페넬(기획서 6-6
 
 # ── 페넬 셋째: 칼레단 ──
 spawn("calledan", {"id": "fenel_last", "story_id": "fenel", "cell": [66, 75], "monster": "priest", "team": "neutral", "faction": "house_debt", "facing": [1, 0],
-    "name": T("수금 수사 페넬", "Fenel the Collector"), "dialogue": "fenel_last", "when": ["fenel_trail_1|fenel_vault_done|debt_shifted_to_odric|debt_forged|orso_given_to_house|spared_fenel", "!fenel_closed", "!dead_fenel|spared_fenel"]})
+    "name": T("수금 수사 페넬", "Fenel the Collector"), "dialogue": "fenel_last", "when": ["fenel_trail_1|fenel_vault_done|debt_shifted_to_odric|debt_forged|orso_given_to_house|spared_fenel", "!fenel_closed", "spared_fenel|!dead_fenel"]})
 dialogue("fenel_last", "칼레단의 페넬(기획서 6-6 세 번째) — 장부의 마지막 줄. fenel_ledger_given → 왕의 둘째 물음, fenel_named → 결말 한 장", T("수금 수사 페넬", "Fenel the Collector"),
     N("greet", "(길바닥에 장부 여덟 권을 펴 놓고 앉아 있다. 바람이 불 때마다 손으로 한 장씩 누른다) 밟지 마세요. 그쪽은 열두 해 전이에요.",
         "(They're sitting in the road with eight ledgers open around them, holding down a page whenever the wind blows.) Don't step there. That's twelve years ago.", [

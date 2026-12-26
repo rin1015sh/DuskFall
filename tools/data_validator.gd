@@ -109,7 +109,7 @@ func _check_talk_tokens() -> void:
 		return entries.get(kind, {}).has(id) or (kind == "item" and (entries.get("weapon", {}).has(id) or entries.get("armor", {}).has(id)))
 	for bid: String in entries.get("banter", {}):
 		for t: String in entries["banter"][bid]["entry"].get("when", []):
-			for k: String in t.trim_prefix("!").split("|"):
+			for k: String in Array(t.split("|")).map(func(x: String) -> String: return x.trim_prefix("!")):
 				if TalkTokens.is_token(k) and TalkTokens.problem(k, exists) != "":
 					errors.append("잡담 '%s': 조건 '%s' — %s" % [bid, k, TalkTokens.problem(k, exists)])
 	for vid: String in entries.get("vow", {}):
@@ -123,7 +123,7 @@ func _check_talk_tokens() -> void:
 		var reqs: Array = []
 		_requires_in(entries["dialogue"][did]["entry"], reqs)
 		for t: String in reqs:
-			for k: String in t.trim_prefix("!").split("|"):
+			for k: String in Array(t.split("|")).map(func(x: String) -> String: return x.trim_prefix("!")):
 				if TalkTokens.is_token(k) and TalkTokens.problem(k, exists) != "":
 					errors.append("대화 '%s': 조건 '%s' — %s" % [did, k, TalkTokens.problem(k, exists)])
 

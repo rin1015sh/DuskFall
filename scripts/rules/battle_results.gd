@@ -32,6 +32,8 @@ static func record_deaths(world: Dictionary) -> void:
 				keys.append("spared_" + str(o.get_meta("story_id")))
 				if not world.get("flags", {}).has(keys[-1]):
 					load("res://scripts/rules/deeds.gd").mark(world, ["mercy"])
+			else:
+				world.get("flags", {}).erase("spared_" + str(o.get_meta("story_id")))  # 살려 준 이를 다음 자리에서 죽였다
 		keys.append_array(o.get_meta("death_flags", []))  # 이야기 이름이 없는 적도(2026-12-24 — 와이번·살로메를 쓰러뜨려도 기록되지 않았다)
 		keys.append_array(_take(o, ["death", "defeat"]))
 	_set_flags(world, keys)

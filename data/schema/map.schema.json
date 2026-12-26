@@ -575,7 +575,7 @@
               "once": {
                 "type": "boolean"
               },
-              "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+              "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
               "check": {
                 "type": "object",
                 "additionalProperties": false,
@@ -967,7 +967,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"
+              "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"
             }
           },
           "look": {
@@ -1646,7 +1646,7 @@
         "properties": {
           "zone": {"type": "string"},
           "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
-          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}}
+          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}}
         }
       }
     },
@@ -1661,7 +1661,7 @@
           "zone": {"type": "string"},
           "rounds": {"type": "integer", "minimum": 2, "maximum": 10},
           "faction": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
-          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+          "when": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
           "set": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
           "sign": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}},
           "text": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}
@@ -1786,7 +1786,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"
+              "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"
             }
           },
           "spawn": {

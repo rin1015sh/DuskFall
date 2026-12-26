@@ -162,7 +162,7 @@ func test_every_class_has_something_only_it_can_say() -> void:
 		for n: Dictionary in d["nodes"]:
 			for o: Dictionary in n.get("options", []):
 				for t: String in o.get("requires", []):
-					for k: String in t.trim_prefix("!").split("|"):
+					for k: String in Array(t.split("|")).map(func(x: String) -> String: return x.trim_prefix("!")):
 						seen[k] = true
 	for c: String in RulesDB.ids("class"):
 		assert_true(seen.has("class:" + c), "%s만의 말이 없다" % c)
