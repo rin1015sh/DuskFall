@@ -219,3 +219,4 @@
 - **낙인** `brand.gd`(힘·물듦·거래, 데이터 brand_powers.json) · **이름의 책** `names_book.gd`(+ name_lines.json) · **따라가는 퀘스트** `quest_track.gd`.
 - **동료** 잡담 `banter.gd` + banters.json(화면은 on_gossip → town_life.gd) · 약속 `vows.gd` + vows.json(turn_manager가 전투 시작에 부른다) · 갈등은 대화 데이터 `companion_talk`(w9_clash.py의 `clash()` 하나로 한 쌍). 대화 노드 `says`(조건이 맞는 첫 글을 text 대신), 조건 `most:<동료>_<표식>`. 깃발 `wait_*`는 긴 휴식에 지워진다.
 - **연금술** `alchemy.gd` + recipes.json(id = 만들어지는 아이템), 창은 `scenes/ui/craft_window.gd`(소지품 창 [재료 섞기], 캡처 `--sheet=1 --craft=1`).
+- 사당의 싸움(2026-12-26): 맵 `zone_rewards`에 `when`(이 조건이 맞을 때만 정리를 본다)·`set`(정리하면 켤 깃발). 대화 효과 `hostile`의 `faction`이 말 상대의 세력과 다르면 그 세력만 덤빈다. 맵 `allies`로 함께 싸운 영입 대상(companion)은 쓰러져도 싸움 뒤 1 HP로 일어난다(allies.gd).

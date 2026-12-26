@@ -561,7 +561,8 @@ func check_zone_rewards() -> void:
 		world["zones_cleared"] = {}
 	var grid: Node = world["grid"]
 	for z: String in rewards:
-		if world["zones_cleared"].has(z):
+		var mk: Dictionary = world.get("zone_marks", {}).get(z, {})
+		if world["zones_cleared"].has(z) or not load("res://scripts/rules/dialogue.gd").requires_met(world, mk.get("when", [])):
 			continue
 		var hostile := false
 		var any := false
@@ -587,6 +588,7 @@ func check_zone_rewards() -> void:
 			var xp: int = P.Levels.quest_step_xp(str(rewards[z]), int(world.get("area_level", 1)))
 			if xp > 0:
 				P.award(world, xp, "구역 정리: " + z)
+			load("res://scripts/rules/battle_results.gd")._set_flags(world, mk.get("set", []))
 
 
 # ---------- 전투 시작 ----------

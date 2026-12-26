@@ -1,0 +1,157 @@
+{
+  "schema": "dialogue_v1",
+  "id": "recruit_bruna_camp",
+  "note_ko": "[1-14] 사당에서 영입하지 않은 브루나가 피난민 캠프의 장례 천막에 있음. 재영입 — 사당의 무덤 이야기는 여기서 하지 않는다.",
+  "speaker": {
+    "ko": "브루나 오스케",
+    "en": "Bruna Oske"
+  },
+  "attitude": "indifferent",
+  "start": "greet",
+  "source": "original",
+  "nodes": [
+    {
+      "id": "greet",
+      "text": {
+        "ko": "브루나가 천막 앞에 누운 사람의 얼굴을 젖은 천으로 닦고 있습니다. 「[tired]잠깐만요. 이분 귀 뒤까지만 닦고. …사당은 비웠어요. 올 사람들이 다 여기서 멈추길래, 내가 이리로 왔죠.[/tired]」",
+        "en": "Bruna is washing the face of someone laid out in front of the tent with a wet cloth. \"[tired]One moment. Just behind the ears. ...I shut up the shrine. Everyone who'd have come to me was stopping here instead, so I came to them.[/tired]\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "치유사를 찾고 있어요. 이 손등의 낙인 때문에.",
+            "en": "I'm looking for a healer. Because of this mark."
+          },
+          "goto": "mark",
+          "requires": [
+            "!knows_dusk_handprint"
+          ]
+        },
+        {
+          "text": {
+            "ko": "발 쪽을 들게요. 어디로 모셔요?",
+            "en": "I'll take the feet. Where to?"
+          },
+          "goto": "carry"
+        },
+        {
+          "text": {
+            "ko": "바쁘신 것 같네요. 다음에 올게요.",
+            "en": "You're busy. Another time."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "text": {
+        "ko": "브루나가 천을 내려놓고 당신 손을 뒤집어 봅니다. 「[sad]…[gold]저녁 손자국[/gold]이네. 죽은 사람 몸에는 가끔 묻어 와요. 산 사람 건 처음 보고. 난 못 고쳐요. 미안해요.[/sad] 저기 흰 천막, 저녁의 집 사람들은 뭐든 고친다던데. 난 거기서 걸어 나온 사람을 못 봤지만.」",
+        "en": "Bruna sets the cloth down and turns your hand over. \"[sad]...[gold]An evening handprint.[/gold] They come in on the dead sometimes. Never seen it on the living. I can't fix it. Sorry.[/sad] The House of Evening, in the white tents there, they say they can fix anything. I've not seen anyone walk back out, mind.\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "knows_dusk_handprint"
+        },
+        {
+          "type": "set_flag",
+          "flag": "heard_house_rumor"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "발 쪽을 들게요. 어디로 모셔요?",
+            "en": "I'll take the feet. Where to?"
+          },
+          "goto": "carry"
+        },
+        {
+          "text": {
+            "ko": "(인사하고 물러난다)",
+            "en": "(Say goodbye)"
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "text": {
+        "ko": "둘이서 사람을 옮기고, 흙을 덮고, 다음 사람을 옮깁니다. 넷째쯤에서 브루나가 노래를 부르기 시작합니다. 목이 쉬어서 자꾸 끊깁니다. 「[whisper]올루네의 노래는요, 원래 둘이 불러야 장례가 되거든요.[/whisper]」",
+        "en": "The two of you carry one, cover them with earth, then carry the next. Around the fourth, Bruna starts to sing, the voice worn so raw it keeps breaking off. \"[whisper]Olune's song wants two voices, see. Or it isn't a funeral.[/whisper]\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "(끊기는 자리를 이어 부른다)",
+            "en": "(Pick up the song where it breaks)"
+          },
+          "goto": "sung"
+        },
+        {
+          "text": {
+            "ko": "(말없이 흙을 덮는다)",
+            "en": "(Keep shovelling)"
+          },
+          "goto": "sung"
+        }
+      ]
+    },
+    {
+      "id": "sung",
+      "text": {
+        "ko": "마지막 흙을 덮고 나서야 브루나가 허리를 폅니다. 「[sad]…고마워요. 이름을 다 못 물어봤네, 오늘은.[/sad] 저기, 어디로 가는지는 모르겠는데요. 가는 길에도 묻을 사람은 있을 거잖아요. [whisper]같이 가도 돼요?[/whisper]」",
+        "en": "Only when the last of the earth is down does Bruna straighten up. \"[sad]...Thank you. I didn't get all their names, today.[/sad] Look, I don't know where you're going. But there'll be people to bury along the way, won't there. [whisper]Can I come?[/whisper]\""
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_camp_funeral"
+        }
+      ],
+      "options": [
+        {
+          "text": {
+            "ko": "같이 가요. 삽은 제가 들게요.",
+            "en": "Come with us. I'll carry the shovel."
+          },
+          "goto": "join"
+        },
+        {
+          "text": {
+            "ko": "여기 사람들이 더 급해 보여요.",
+            "en": "These people need you more."
+          },
+          "goto": "leave"
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "text": {
+        "ko": "「[smile]삽은 내 거예요. 대신 다른 거 드세요. 무거운 거 많아요.[/smile]」 브루나는 천막 안에 대고 누군가에게 인사를 하고, 한참 만에 짐을 메고 나옵니다.",
+        "en": "\"[smile]The shovel's mine. You can take something else. There's plenty of heavy things.[/smile]\" Bruna says goodbye to someone inside the tent, and it's a good while before he comes out with his pack."
+      },
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "bruna_recruited"
+        },
+        {
+          "type": "recruit"
+        }
+      ],
+      "end": true
+    },
+    {
+      "id": "leave",
+      "text": {
+        "ko": "「조심히 가요. 발밑도 보고.」",
+        "en": "\"Go carefully. Watch your feet.\""
+      },
+      "end": true
+    }
+  ]
+}

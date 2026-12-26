@@ -59,7 +59,8 @@
             "en": "You serve Olune, don't you? That song. I'll sing it with you."
           },
           "requires": [
-            "knows_olune"
+            "knows_olune",
+            "!bruna_fight_together"
           ],
           "goto": "song_offer"
         },
@@ -69,7 +70,7 @@
             "en": "They're all down. You can put the shovel away now."
           },
           "requires": [
-            "bruna_fight_together"
+            "bruna_graves_laid"
           ],
           "goto": "after_fight"
         },
@@ -78,7 +79,10 @@
             "ko": "손이 모자라 보이는데, 도울 일 있어요?",
             "en": "You look short of hands. Anything we can do?"
           },
-          "goto": "help"
+          "goto": "help",
+          "requires": [
+            "!bruna_fight_together"
+          ]
         },
         {
           "text": {
@@ -168,7 +172,10 @@
             "ko": "거긴 나중에요. 당신은 오늘 밤이 급해 보여요.",
             "en": "That can wait. It's tonight you look worried about."
           },
-          "goto": "help"
+          "goto": "help",
+          "requires": [
+            "!bruna_fight_together"
+          ]
         }
       ]
     },
@@ -200,7 +207,10 @@
             "ko": "안 누워 있다니, 오늘 밤도 일어나요?",
             "en": "Don't stay down? You mean they'll rise tonight?"
           },
-          "goto": "help"
+          "goto": "help",
+          "requires": [
+            "!bruna_fight_together"
+          ]
         },
         {
           "text": {
@@ -226,7 +236,11 @@
           "goto": "fight_prep"
         },
         {
-          "fail_reply": {"ko": "브루나가 고개를 끄덕이고 첫 줄을 부르기 시작합니다. 그런데 목이 다 쉬어서 소리가 갈라지고, 흙 아래에서 손 하나가 불쑥 올라옵니다. 「[surprise]아이고, 형씨, 누워. 누우라니까! …안 눕네. 묻을 때 불러 준 노래라, 이제 안 속나 봐. [shout]칼 들어요![/shout][/surprise]」", "en": "Bruna nods and starts on the first line. But his throat is worn raw and his voice cracks, and a hand pushes up through the dirt. \"[surprise]Oh, come on, friend, lie down. Lie down, I said! ...He's not lying down. It's the one I buried them with, see. I don't think they're falling for it any more. [shout]Weapons up![/shout][/surprise]\""}, "text": {
+          "fail_reply": {
+            "ko": "브루나가 고개를 끄덕이고 첫 줄을 부르기 시작합니다. 그런데 목이 다 쉬어서 소리가 갈라지고, 흙 아래에서 손 하나가 불쑥 올라옵니다. 「[surprise]아이고, 형씨, 누워. 누우라니까! …안 눕네. 묻을 때 불러 준 노래라, 이제 안 속나 봐. [shout]칼 들어요![/shout][/surprise]」",
+            "en": "Bruna nods and starts on the first line. But his throat is worn raw and his voice cracks, and a hand pushes up through the dirt. \"[surprise]Oh, come on, friend, lie down. Lie down, I said! ...He's not lying down. It's the one I buried them with, see. I don't think they're falling for it any more. [shout]Weapons up![/shout][/surprise]\""
+          },
+          "text": {
             "ko": "장례 노래를 다시 불러 주면 누워 있지 않을까요?",
             "en": "If we sang them the funeral song again, would they stay down?"
           },
@@ -250,13 +264,17 @@
     {
       "id": "fight_prep",
       "text": {
-        "ko": "「고마워요, 진짜로. 무덤 사이에 서지 말고 길 쪽에서 받아요, 발목 잡히니까. 기름 등잔은 내 거니까 깨도 돼요. 저 사람들도 불은 싫어하거든요.」",
-        "en": "\"Thank you, really. Don't stand in among the graves, they go for the ankles. Take them from the road. The oil lamps are mine, smash them all you like. They don't care for fire either.\""
+        "ko": "「고마워요, 진짜로. 무덤 사이에 서지 말고 길 쪽에서 받아요, 발목 잡히니까. 기름 등잔은 내 거니까 깨도 돼요. 저 사람들도 불은 싫어하거든요. …아이고, 양반은 못 되네. 저기, 벌써 흙이.」",
+        "en": "\"Thank you, really. Don't stand in among the graves, they go for the ankles. Take them from the road. The oil lamps are mine, smash them all you like. They don't care for fire either. ...Oh, speak of the devil. Look, the dirt's moving already.\""
       },
       "effects": [
         {
           "type": "set_flag",
           "flag": "bruna_fight_together"
+        },
+        {
+          "type": "hostile",
+          "faction": "restless_dead"
         }
       ],
       "end": true
@@ -331,9 +349,54 @@
         {
           "type": "set_flag",
           "flag": "bruna_fight_together"
+        },
+        {
+          "type": "hostile",
+          "faction": "restless_dead"
         }
       ],
       "end": true
+    },
+    {
+      "id": "still_up",
+      "text": {
+        "ko": "「[shout]아직이에요![/shout] 저기 아직 서 있잖아요. 얘기는 다 눕히고 해요, 다 눕히고.」",
+        "en": "\"[shout]Not yet![/shout] There's still some standing, look. We'll talk when they're down. When they're all down.\""
+      },
+      "end": true
+    },
+    {
+      "id": "laid",
+      "text": {
+        "ko": "브루나가 삽자루에 기대서 무덤을 하나씩 손가락으로 짚어 셉니다. 「[tired]…넷, 다섯, 여섯. 여섯 맞죠? 눈이 침침해서 자꾸 하나가 남아.[/tired]」",
+        "en": "Bruna leans on the shovel and counts the graves off with one finger. \"[tired]...Four, five, six. It is six, isn't it? My eyes are going. I keep getting one left over.[/tired]\""
+      },
+      "options": [
+        {
+          "text": {
+            "ko": "여섯 맞아요. 이제 삽 내려놔도 돼요.",
+            "en": "It's six. You can put the shovel down now."
+          },
+          "goto": "after_fight"
+        },
+        {
+          "text": {
+            "ko": "치유사를 찾고 있었어요. 이 손등의 낙인 때문에.",
+            "en": "I came looking for a healer. Because of this mark."
+          },
+          "requires": [
+            "!knows_dusk_handprint"
+          ],
+          "goto": "mark"
+        },
+        {
+          "text": {
+            "ko": "다시 세 보세요. 우린 갈게요.",
+            "en": "Count them again. We're off."
+          },
+          "goto": "leave"
+        }
+      ]
     },
     {
       "id": "after_fight",
@@ -375,6 +438,20 @@
         "en": "\"Go careful. After sunset... oh, right, it doesn't. Go careful anyway. Mind your feet.\""
       },
       "end": true
+    }
+  ],
+  "starts": [
+    {
+      "requires": [
+        "bruna_graves_laid"
+      ],
+      "node": "laid"
+    },
+    {
+      "requires": [
+        "bruna_fight_together"
+      ],
+      "node": "still_up"
     }
   ]
 }

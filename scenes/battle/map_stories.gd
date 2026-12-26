@@ -18,6 +18,8 @@ const SCENES := {
 	"family_fled": [["abandoned_things", "bundle", 0.0, 0.0], ["item_cloth", "rag", 0.7, 0.35], ["abandoned_things", "boot", -0.6, 0.45], ["abandoned_things", "bucket", -0.9, -0.3], ["footprints", "dust", 1.5, 0.1], ["footprints", "dust", 2.4, 0.2]],
 	"night_watch": [["bedroll", "used", -0.7, 0.0], ["cooking_pot", "cold", 0.5, 0.25], ["ash_pile", "", 0.5, 0.45], ["bottle_shards", "brown", 1.0, -0.2], ["straw_scatter", "a", -0.2, 0.5]],
 	"wayside_grave": [["moss_patch", "", 0.0, 0.35], ["planted_sword", "b", 0.0, -0.1], ["offerings", "flowers", -0.45, 0.4], ["candles", "stubs", 0.5, 0.45]],
+	"refugee_grave": [["headstone", "leaning", 0.0, -0.45], ["road_patch", "dirt", 0.0, 0.2], ["offerings", "flowers", 0.4, -0.1]],
+	"opened_grave": [["open_grave", "b", 0.0, 0.1], ["headstone", "leaning", 0.0, -0.65]],
 	"tithe_taken": [["sack", "open", 0.0, 0.0], ["abandoned_things", "coins", 0.55, 0.35], ["papers", "a", -0.7, 0.35], ["papers", "b", -0.3, 0.75], ["drag_marks", "b", 1.4, 0.2]],
 	"burnt_out": [["scorch", "blast", 0.0, 0.1], ["debris_wood", "splinters", 0.5, 0.0], ["ash_pile", "", -0.4, 0.3], ["debris_wood", "planks", -0.8, -0.4], ["scorch", "a", 1.3, 0.5]],
 	"quiet_prayer": [["offerings", "candles", 0.0, 0.0], ["offerings", "cloth", -0.6, 0.25], ["wax_drips", "", 0.1, 0.4], ["offerings", "flowers", 0.6, 0.2]],

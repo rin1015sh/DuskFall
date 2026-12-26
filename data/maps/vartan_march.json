@@ -330,7 +330,7 @@
    "id": "bruna",
    "cell": [52, 95],
    "team": "neutral",
-   "dialogue": "recruit_bruna",
+   "dialogue": "recruit_bruna_camp",
    "companion": {"class": "cleric", "build": {"species": "human", "species_skill": "perception"}, "name": {"ko": "브루나 오스케", "en": "Bruna Oske"}},
    "facing": [0, 1],
    "when": ["!bruna_recruited", "!dead_bruna"]

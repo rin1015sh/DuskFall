@@ -1696,7 +1696,7 @@
           "zone": {
             "type": "string"
           },
-          "step": {
+          "when": {"$comment": "이 조건이 맞을 때만 정리를 본다(사당 — 죽은 이들이 일어난 뒤)", "type": "array", "items": {"type": "string"}}, "set": {"$comment": "정리하면 켤 세계 플래그", "type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}, "step": {
             "enum": [
               "combat_close_booster",
               "combat_close_major",

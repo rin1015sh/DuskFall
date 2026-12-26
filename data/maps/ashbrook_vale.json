@@ -92,7 +92,13 @@
   {"id": "grove_spider_b", "cell": [146, 59], "monster": "giant_spider", "facing": [-1, 0], "faction": "grove_spiders"},
   {"id": "brek", "cell": [44, 88], "team": "neutral", "facing": [0, 1], "monster": "bandit", "faction": "vartan", "dialogue": "vartan_recruiter"},
   {"id": "tis", "cell": [76, 75], "team": "neutral", "facing": [0, -1], "dialogue": "recruit_tis", "story_id": "tis", "when": ["!tis_fled_toll"], "companion": {"class": "rogue", "build": {"background": "charlatan", "skills": ["acrobatics", "perception", "investigation", "stealth"]}, "name": {"ko": "티스 마르로우", "en": "Tis Marlowe"}}},
-  {"id": "bruna", "cell": [64, 112], "team": "neutral", "facing": [0, 1], "dialogue": "recruit_bruna", "story_id": "bruna", "companion": {"class": "cleric", "build": {"species": "human", "species_skill": "perception"}, "name": {"ko": "브루나 오스케", "en": "Bruna Oske"}}},
+  {"id": "bruna", "cell": [64, 112], "team": "neutral", "facing": [0, 1], "dialogue": "recruit_bruna", "story_id": "bruna", "faction": "olune_shrine", "companion": {"class": "cleric", "build": {"species": "human", "species_skill": "perception"}, "name": {"ko": "브루나 오스케", "en": "Bruna Oske"}}},
+  {"id": "shrine_dead_a", "cell": [75, 105], "monster": "zombie", "facing": [-1, 0], "faction": "restless_dead", "name": {"ko": "일어선 피난민", "en": "Risen Refugee"}, "when": ["bruna_fight_together", "!bruna_recruited"]},
+  {"id": "shrine_dead_b", "cell": [78, 104], "monster": "skeleton", "facing": [-1, 0], "faction": "restless_dead", "name": {"ko": "일어선 피난민", "en": "Risen Refugee"}, "when": ["bruna_fight_together", "!bruna_recruited"]},
+  {"id": "shrine_dead_c", "cell": [81, 106], "monster": "zombie", "facing": [-1, 0], "faction": "restless_dead", "name": {"ko": "일어선 피난민", "en": "Risen Refugee"}, "when": ["bruna_fight_together", "!bruna_recruited"]},
+  {"id": "shrine_dead_d", "cell": [75, 114], "monster": "zombie", "facing": [-1, 0], "faction": "restless_dead", "name": {"ko": "일어선 피난민", "en": "Risen Refugee"}, "when": ["bruna_fight_together", "!bruna_recruited"]},
+  {"id": "shrine_dead_e", "cell": [78, 115], "monster": "skeleton", "facing": [-1, 0], "faction": "restless_dead", "name": {"ko": "일어선 피난민", "en": "Risen Refugee"}, "when": ["bruna_fight_together", "!bruna_recruited"]},
+  {"id": "shrine_dead_f", "cell": [81, 113], "monster": "zombie", "facing": [-1, 0], "faction": "restless_dead", "name": {"ko": "일어선 피난민", "en": "Risen Refugee"}, "when": ["bruna_fight_together", "!bruna_recruited"]},
   {"id": "drowned_bells_entry", "cell": [5, 86]}
  ],
  "transitions": [
@@ -123,6 +129,18 @@
   "ruin_walls": "rock",
   "ruin_walls_built": ["stone", "wood"],
   "stories": [
+   {"scene": "refugee_grave", "at": [75, 105], "when": ["!bruna_fight_together"]},
+   {"scene": "opened_grave", "at": [75, 105], "when": ["bruna_fight_together"]},
+   {"scene": "refugee_grave", "at": [78, 104], "when": ["!bruna_fight_together"]},
+   {"scene": "opened_grave", "at": [78, 104], "when": ["bruna_fight_together"]},
+   {"scene": "refugee_grave", "at": [81, 106], "when": ["!bruna_fight_together"]},
+   {"scene": "opened_grave", "at": [81, 106], "when": ["bruna_fight_together"]},
+   {"scene": "refugee_grave", "at": [75, 114], "when": ["!bruna_fight_together"]},
+   {"scene": "opened_grave", "at": [75, 114], "when": ["bruna_fight_together"]},
+   {"scene": "refugee_grave", "at": [78, 115], "when": ["!bruna_fight_together"]},
+   {"scene": "opened_grave", "at": [78, 115], "when": ["bruna_fight_together"]},
+   {"scene": "refugee_grave", "at": [81, 113], "when": ["!bruna_fight_together"]},
+   {"scene": "opened_grave", "at": [81, 113], "when": ["bruna_fight_together"]},
    {"scene": "family_fled", "at": [40, 100]},
    {"scene": "scavenged", "at": [50, 60]},
    {"scene": "last_stand", "at": [78, 60]},
@@ -687,9 +705,13 @@
   {"id": "toll", "points": [[58, 56], [92, 56], [92, 84], [58, 84]]},
   {"id": "hollow", "points": [[8, 26], [40, 24], [50, 34], [50, 60], [16, 60], [6, 44]]},
   {"id": "tower", "points": [[62, 4], [104, 4], [108, 34], [90, 40], [66, 38]]},
-  {"id": "grove", "points": [[124, 44], [152, 40], [156, 64], [140, 70], [122, 62]]}
+  {"id": "grove", "points": [[124, 44], [152, 40], [156, 64], [140, 70], [122, 62]]},
+  {"id": "shrine", "points": [[58, 100], [88, 100], [88, 120], [58, 120]]}
  ],
  "objects": [
+  {"cell": [77, 107], "id": "shrine_lamp_a", "material": "glass", "hp": 2, "ac": 13, "weight_kg": 2, "art": "lantern.lit", "contents": {"surface": "fire", "radius": 1}},
+  {"cell": [77, 112], "id": "shrine_lamp_b", "material": "glass", "hp": 2, "ac": 13, "weight_kg": 2, "art": "lantern.lit", "contents": {"surface": "fire", "radius": 1}},
+  {"cell": [73, 109], "id": "shrine_lamp_c", "material": "glass", "hp": 2, "ac": 13, "weight_kg": 2, "art": "lantern.lit", "contents": {"surface": "fire", "radius": 1}},
   {"cell": [20, 104], "id": "farm_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"honeyed_ham": 2}},
   {"cell": [34, 112], "id": "oil_barrel", "material": "wood", "hp": 4, "ac": 15, "weight_kg": 60, "art": "barrel.intact", "contents": {"surface": "oil", "radius": 1}},
   {
@@ -859,6 +881,9 @@
   {"cell": [223, 56], "id": "cellar_shelf", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"honeyed_ham": 3, "potion_of_healing": 1}}
  ],
  "light_sources": [
+  {"id": "shrine_glow_a", "cell": [77, 107], "bright": 2, "dim": 3},
+  {"id": "shrine_glow_b", "cell": [77, 112], "bright": 2, "dim": 3},
+  {"id": "shrine_glow_c", "cell": [73, 109], "bright": 2, "dim": 3},
   {"id": "toll_fire", "cell": [79, 70], "bright": 2, "dim": 3},
   {"id": "toll_torch_w", "cell": [69, 75], "bright": 1, "dim": 2},
   {"id": "toll_torch_e", "cell": [77, 75], "bright": 1, "dim": 2},
@@ -950,15 +975,18 @@
   {"zone": "toll", "size": "small", "name": {"ko": "다리 통행소", "en": "Bridge Tollpost"}},
   {"zone": "hollow", "size": "medium", "name": {"ko": "고블린 움푹 땅", "en": "Goblin Hollow"}},
   {"zone": "tower", "size": "big", "name": {"ko": "무너진 감시탑", "en": "Fallen Watchtower"}},
-  {"zone": "grove", "size": "medium", "name": {"ko": "거미 숲", "en": "Spider Grove"}}
+  {"zone": "grove", "size": "medium", "name": {"ko": "거미 숲", "en": "Spider Grove"}},
+  {"zone": "shrine", "size": "small", "name": {"ko": "길가 사당", "en": "Wayside Shrine"}}
  ],
  "zone_rewards": [
   {"zone": "farm", "step": "combat_close_major"},
   {"zone": "toll", "step": "combat_close_major"},
   {"zone": "hollow", "step": "combat_close_major"},
   {"zone": "tower", "step": "combat_close_major"},
-  {"zone": "grove", "step": "combat_close_major"}
+  {"zone": "grove", "step": "combat_close_major"},
+  {"zone": "shrine", "step": "combat_close_major", "when": ["bruna_fight_together"], "set": ["bruna_graves_laid"]}
  ],
+ "allies": [{"zone": "shrine", "faction": "olune_shrine", "when": ["bruna_fight_together"]}],
  "area_level": 2,
  "flags": [
   {"cell": [22, 111], "flags": ["impassable"]},

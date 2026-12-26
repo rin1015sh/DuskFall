@@ -217,11 +217,12 @@
       "id": "shrine_graves",
       "name": {"ko": "사당의 무덤", "en": "Graves of the Shrine"},
       "desc": {"ko": "잿개울 길가 사당의 피난민 무덤에서 죽은 이들이 밤마다 일어선다.", "en": "Every night the dead rise from the refugee graves at the Ashbrook shrine."},
-      "start": [{"flag": "knows_dusk_handprint"}, {"flag": "bruna_fight_together"}],
+      "start": [{"flag": "knows_dusk_handprint"}, {"flag": "bruna_fight_together"}, {"flag": "bruna_song_sung"}],
       "steps": [
         {"id": "song", "when": {"flag": "bruna_song_sung"}, "text": {"ko": "브루나와 함께 장례 노래를 불렀다. 무덤이 조용히 가라앉았다.", "en": "Sang the funeral song with Bruna. The graves settled quietly."}, "completes": true},
         {"id": "fight", "when": {"flag": "bruna_fight_together"}, "text": {"ko": "브루나와 함께 일어선 죽은 이들을 막기로 했다.", "en": "Agreed to hold the risen dead with Bruna."}},
-        {"id": "laid", "when": {"all": [{"flag": "bruna_fight_together"}, {"flag": "bruna_recruited"}, {"not": {"flag": "bruna_song_sung"}}]}, "text": {"ko": "일어선 이들을 다시 눕혔다.", "en": "Laid the risen to rest again."}, "completes": true}
+        {"id": "laid", "when": {"any": [{"flag": "bruna_graves_laid"}, {"all": [{"flag": "bruna_fight_together"}, {"flag": "bruna_recruited"}, {"not": {"flag": "bruna_song_sung"}}]}]}, "text": {"ko": "일어선 이들을 다시 눕혔다.", "en": "Laid the risen to rest again."}, "completes": true},
+        {"id": "moved", "when": {"flag": "bruna_camp_funeral"}, "text": {"ko": "브루나는 사당을 떠나 피난민 캠프에서 죽은 이들을 돌보고 있었다. 그 일을 거들었다.", "en": "Bruna had left the shrine to tend the dead at the refugee camp. Helped with the work."}, "completes": true}
       ],
       "source": "original"
     },

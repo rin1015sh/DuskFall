@@ -91,9 +91,12 @@ static func load_into(grid: Node, surfaces: Node, map: Dictionary) -> Dictionary
 	var secrets: Array = map.get("secrets", []).duplicate(true)
 	preload("res://scripts/rules/secrets.gd").hide_all(grid, secrets)  # 숨은 통로: 찾기 전엔 벽
 	var rewards := {}
+	var marks := {}  # 구역 → {when: 정리를 볼 조건, set: 정리하면 켤 깃발}
 	for r: Dictionary in map.get("zone_rewards", []):
+		if r.has("when") or r.has("set"):
+			marks[r["zone"]] = {"when": r.get("when", []), "set": r.get("set", [])}
 		rewards[r["zone"]] = str(r["step"])  # BG3 퀘스트 단계 종류(경험치는 구역 레벨로 — Levels.quest_step_xp)
-	return {"spawns": spawns, "spawn_info": info, "zone_rewards": rewards, "traps": traps, "plates": plates, "secrets": secrets, "examines": map.get("examines", []).duplicate(true),
+	return {"spawns": spawns, "spawn_info": info, "zone_rewards": rewards, "zone_marks": marks, "traps": traps, "plates": plates, "secrets": secrets, "examines": map.get("examines", []).duplicate(true),
 		"area_level": int(map.get("area_level", 1)), "discoveries": map.get("discoveries", []).duplicate(true)}
 
 
