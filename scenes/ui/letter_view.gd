@@ -1,7 +1,7 @@
 extends Control
 ## 편지 창(2026-12-26): 편지·공문·쪽지를 양피지에 한 번에 펼친다. 대화창(dialog_pages.gd)과 나레이터 상자(narration_box.gd)가 함께 쓴다.
 ## 글은 데이터의 [letter] 표식(talk_text.gd) — " / "가 문단, 문단 끝의 " — 이름"은 오른쪽 서명. 그림은 tools/art/letter_paper.py.
-## 닫기: × · 양피지 바깥 누르기 · Space·Enter·Esc. 길면 종이 안에서 굴린다.
+## 닫기: 화면 오른쪽 위 × · 양피지 바깥 누르기 · Space·Enter·Esc. 길면 종이 안에서 굴린다.
 
 signal closed
 
@@ -47,7 +47,8 @@ func _ready() -> void:
 	close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.custom_minimum_size = Vector2(44, 44)
 	close_btn.pressed.connect(close)
-	paper.add_child(close_btn)
+	close_btn.add_theme_font_size_override("font_size", 22)
+	add_child(close_btn)  # 편지지 위가 아니라 화면 오른쪽 위
 	hint = Label.new()
 	hint.text = UiText.t("letter_close")
 	hint.add_theme_font_size_override("font_size", 13)
@@ -105,7 +106,7 @@ func _fit() -> void:
 	paper.position = ((room - paper.size) / 2.0 - Vector2(0, 12)).round()
 	roll.position = Vector2(PAD.x, PAD.y)
 	roll.size = Vector2(WIDTH - PAD.x - PAD.z, h - PAD.y - PAD.w)
-	close_btn.position = Vector2(WIDTH - 82, 54)
+	close_btn.position = Vector2(room.x - 44 - 24, 24)
 	hint.size.x = room.x
 	hint.position = Vector2(0, paper.position.y + h + 2)
 

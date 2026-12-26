@@ -78,7 +78,7 @@ func current() -> String:
 
 ## 넘기기: 나오는 중이면 마저, 아니면 다음 문장, 다 읽었으면 다음 글(없으면 닫힘)
 func next() -> void:
-	if queue.is_empty():
+	if queue.is_empty() or letter != null and letter.visible:  # 편지를 펼친 동안은 넘기지 않는다
 		return
 	if body.typing:
 		body.finish()
