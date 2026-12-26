@@ -395,7 +395,7 @@
      "#.....#.......#.....#",
      "#####################"
     ],
-    "zones": [{"id": "crypt", "rect": [1, 1, 19, 15]}],
+    "zones": [{"id": "trial_stair", "rect": [6, 1, 8, 5]}, {"id": "crypt", "rect": [1, 1, 19, 15]}],
     "props": [
      ["sarcophagus", "open", 2, 1],
      ["sarcophagus", "ajar", 2, 3],
@@ -410,7 +410,7 @@
      ["sarcophagus", "open", 16, 8],
      ["bones", "scatter_a", 9, 9, "walk"],
      ["candlestick", "lit", 10, 7],
-     ["statue_robed", "weeping", 9, 1],
+     ["statue_robed", "weeping", 9, 1], ["stairs_down", "stone", 9, 2, "walk"],
      ["storage_jar", "group", 1, 15],
      ["storage_jar", "crock", 5, 12],
      ["rubble", "small", 4, 14, "walk"],
@@ -812,77 +812,14 @@
   {"id": "cleric", "cell": [40, 76]},
   {"id": "wizard", "cell": [41, 76]},
   {"id": "amber_entry", "cell": [40, 75]},
-  {
-   "id": "court_priest_0",
-   "cell": [35, 38],
-   "monster": "amber_wraith",
-   "faction": "os_cloister",
-   "facing": [0, -1],
-   "name": {"ko": "일어선 사제", "en": "Risen Priest"},
-   "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"},
-   "when": ["!os_priests_rest"]
-  },
-  {
-   "id": "court_priest_1",
-   "cell": [38, 39],
-   "monster": "amber_wraith",
-   "faction": "os_cloister",
-   "facing": [0, -1],
-   "name": {"ko": "일어선 사제", "en": "Risen Priest"},
-   "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"},
-   "when": ["!os_priests_rest"]
-  },
-  {
-   "id": "court_priest_2",
-   "cell": [43, 39],
-   "monster": "amber_wraith",
-   "faction": "os_cloister",
-   "facing": [0, -1],
-   "name": {"ko": "일어선 사제", "en": "Risen Priest"},
-   "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"},
-   "when": ["!os_priests_rest"]
-  },
-  {
-   "id": "court_priest_3",
-   "cell": [34, 41],
-   "monster": "amber_wraith",
-   "faction": "os_cloister",
-   "facing": [0, -1],
-   "name": {"ko": "일어선 사제", "en": "Risen Priest"},
-   "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"},
-   "when": ["!os_priests_rest"]
-  },
-  {
-   "id": "court_priest_4",
-   "cell": [38, 42],
-   "monster": "amber_wraith",
-   "faction": "os_cloister",
-   "facing": [0, -1],
-   "name": {"ko": "일어선 사제", "en": "Risen Priest"},
-   "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"},
-   "when": ["!os_priests_rest"]
-  },
-  {
-   "id": "court_priest_5",
-   "cell": [43, 42],
-   "monster": "amber_wraith",
-   "faction": "os_cloister",
-   "facing": [0, -1],
-   "name": {"ko": "일어선 사제", "en": "Risen Priest"},
-   "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"},
-   "when": ["!os_priests_rest"]
-  },
-  {
-   "id": "serei",
-   "cell": [43, 28],
-   "monster": "serei_dahm",
-   "team": "neutral",
-   "dialogue": "serei_olune",
-   "faction": "house",
-   "story_id": "serei",
-   "facing": [-1, -1],
-   "when": ["serei_met_bruna", "!dead_serei"]
-  }
+  {"id": "court_priest_0", "cell": [35, 38], "monster": "amber_wraith", "faction": "os_cloister", "facing": [0, -1], "name": {"ko": "일어선 사제", "en": "Risen Priest"}, "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"}, "when": ["!os_priests_rest"]},
+  {"id": "court_priest_1", "cell": [38, 39], "monster": "amber_wraith", "faction": "os_cloister", "facing": [0, -1], "name": {"ko": "일어선 사제", "en": "Risen Priest"}, "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"}, "when": ["!os_priests_rest"]},
+  {"id": "court_priest_2", "cell": [43, 39], "monster": "amber_wraith", "faction": "os_cloister", "facing": [0, -1], "name": {"ko": "일어선 사제", "en": "Risen Priest"}, "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"}, "when": ["!os_priests_rest"]},
+  {"id": "court_priest_3", "cell": [34, 41], "monster": "amber_wraith", "faction": "os_cloister", "facing": [0, -1], "name": {"ko": "일어선 사제", "en": "Risen Priest"}, "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"}, "when": ["!os_priests_rest"]},
+  {"id": "court_priest_4", "cell": [38, 42], "monster": "amber_wraith", "faction": "os_cloister", "facing": [0, -1], "name": {"ko": "일어선 사제", "en": "Risen Priest"}, "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"}, "when": ["!os_priests_rest"]},
+  {"id": "court_priest_5", "cell": [43, 42], "monster": "amber_wraith", "faction": "os_cloister", "facing": [0, -1], "name": {"ko": "일어선 사제", "en": "Risen Priest"}, "look": {"tunic": "#7d6a4a", "outfit_parts": ["stole"], "accent": "#c8a868", "accent2": "#8a5a2a"}, "when": ["!os_priests_rest"]},
+  {"id": "serei", "cell": [43, 28], "monster": "serei_dahm", "team": "neutral", "dialogue": "serei_olune", "faction": "house", "story_id": "serei", "facing": [-1, -1], "when": ["serei_met_bruna", "!dead_serei"]},
+  {"id": "trial_entry", "cell": [133, 5]}
  ],
  "figures": [
   {
@@ -954,7 +891,8 @@
  "transitions": [
   {"cell": [39, 78], "to": "amber_fields", "spawn": "temple_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
   {"cell": [40, 78], "to": "amber_fields", "spawn": "temple_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
-  {"cell": [41, 78], "to": "amber_fields", "spawn": "temple_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
+  {"cell": [41, 78], "to": "amber_fields", "spawn": "temple_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}},
+  {"cell": [133, 3], "to": "sunless_trial", "spawn": "crypt_entry", "name": {"ko": "우는 석상 뒤 계단으로 내려가기", "en": "Down the stair behind the weeping statue"}}
  ],
  "objects": [
   {

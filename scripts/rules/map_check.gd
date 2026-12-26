@@ -80,6 +80,8 @@ static func _open_story_doors(grid: Node, map: Dictionary) -> Dictionary:
 		for e: Dictionary in fe.get("effects", []):
 			if str(e.get("type", "")) in ["unlock", "break"]:  # break = 이야기로 치워지는 돌더미(칼레단 서쪽 망루)
 				ids[str(e.get("object", ""))] = str(e["type"])
+			elif e.get("link", {}).has("door"):  # 깃발이 여는 문(해 없는 시험)
+				ids[str(grid.object_at(Vector2i(int(e["link"]["door"][0]), int(e["link"]["door"][1]))).get("id", ""))] = "unlock"
 	var keys := {}  # 이 맵의 물체 안에 열쇠가 있는 문은 열리는 문이다(초소 지하 감방의 압수품 창고)
 	for o: Dictionary in map.get("objects", []):
 		for item: String in o.get("loot", {}):

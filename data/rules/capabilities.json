@@ -1758,6 +1758,14 @@
       "source": "original"
     },
     {
+      "id": "mirrored",
+      "name": {
+        "ko": "거울에 비친 몸",
+        "en": "mirrored"
+      },
+      "note_ko": "Resolver.apply_damage·trials.gd — 입은 피해를 때린 이에게 돌려준다",
+      "source": "original"
+    }, {
       "id": "thought_shield",
       "name": {
         "ko": "생각의 방패",

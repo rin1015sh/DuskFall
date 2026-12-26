@@ -258,3 +258,10 @@
 - `bonds.gd`: 곁에 있는 동료(`present`), 연인(`in_love`), 긴 휴식 장면의 상대(`seats`). 깃발 `spark_`·`love_`·`true_`·`ended_`<동료>. 대화 조건 `here:`·`love:<동료>|any|two`, 효과 `love_only`.
 - 긴 휴식 장면 `on_long_rest`에 `who`를 적으면 그 동료가 상대가 되고, 같은 priority면 호감도가 높은 사람부터(rest.gd).
 - 글: `bond_<동료>_1~3`, `bond_two`, `night_tithe`·`night_border`·`night_anchor`, `camp_last_night`의 `<동료>_love`, 캠프 대화의 `close`, 에필로그 단 `love_<동료>`. 시험 tests/test_bonds.gd.
+
+## 시험의 방 (2026-12-26 — trials.gd, 맵 `trials`)
+
+- `{"kind": "lamp", id, path, cps, r, start, back, out: [깃발], text}`: 시각 `world.trial_clock`에서 자리를 셈한다(상태 없음 — 저장은 시각 하나). `out` 깃발이 하나라도 서면 꺼진다. 턴제에서는 라운드마다 6초씩 흐른다.
+- `{"kind": "veil", id, cells, path, back, dice, out, text}`: 디딘 칸은 깃발 `veil_<id>_<x>_<y>`. 길 찾기는 아직 드러나지 않은 칸에 큰 벌점을 주어 저절로 드러난 길로만 간다.
+- 그림: `map_movers`의 `follow: 등불 id`, 그물은 `scenes/battle/trial_mesh.gd`. 새 custom 그물은 test_trials의 `test_every_custom_mover_builds`가 모두 한 번 만들어 본다(읽히지 않는 그물 파일은 화면에서 조용히 사라진다).
+- 맵 `sunless_trial`(올루네 사원 납골당 아래), 도구 `tools/maps/sunless_trial.py`. 시험 tests/test_trials.gd — 등불 복도를 실제 걸음으로 지날 수 있는지도 잰다.

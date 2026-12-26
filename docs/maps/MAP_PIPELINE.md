@@ -98,6 +98,7 @@
 | 2026-12-19 | **잿개울 골짜기 시범 개편(D)**: 244×140(본 지역 160×140 = world_rect, x 204↑ = 층 구역). 옛 높이 region을 지우고 자연 지형 층으로 — 북쪽 산줄기 12~15·북동 봉우리 16, 감시탑 대지 10(절벽 3면 + 동쪽 돌무더기 비탈), 고블린 분지 2(서쪽 좁은 협곡 = 몰래 길), 동쪽 고원 7(거미 숲), 남동 바위 봉우리 9(갈지자 오르막), 남쪽 강둑 고지 5(협곡 남벽), 통행소 서쪽 벼랑 7, 고개 양쪽 등성이·바위 봉우리 10~12(한 단 낮은 어깨 바위를 붙여 상자꼴을 깸). 다층 칸 둘 — 거미 굴(동굴, 고원 북동 입구)·농가 지하실(뚜껑문). 강은 river `height`로 물높이를 한 단계에 고름(골짜기 높이를 따라가면 물이 계단처럼 보임), 절벽 그림 cliff_warm | 사용자 시범 맵. 첫 캡처: 물 계단·키트 동굴 절벽 무늬(규칙적 띠)·작은 바위 봉우리가 네모 상자·마당 장식에 섞인 바닥 타일(ground_ash 8×8칸)이 네모 판으로 보임 → 고침. 시야는 높이로 막지 않음(rules/changes/4_environment.md) |
 | 2026-12-13 | 자연 지형 계산은 미리 구워 게임에 넣는다(data/terrain_cache — tools/bake_terrain.gd, 높이·벽을 바꾸면 다시) | 첫 로딩 13 → 7초. 사용자가 셋(C#·GDExtension·미리 굽기) 중 고르기를 맡김 — 웹·아이패드 대상이라 C#·GDExtension은 위험 |
 | 2026-12-23 | 저녁의 집 정문(82,118) 양옆 빈 칸을 담으로 막음 | 사용자 결정 — 잠긴 문을 옆으로 돌아 들어갈 수 있었음 |
+| 2026-12-26 | 지하 맵의 바깥 바위는 방 바닥보다 1만 높게 | 3이 높으면 남쪽 방의 아래 네 줄이 바위에 가린다(해 없는 시험) |
 
 | 2026-12-20 | 나머지 맵 벽 재설계: 모든 맵 ruin_walls rock(도형 맵은 ruin_walls_built stone·wood), 들 담 wall 층 out 1 + dress_maps ENCLOSE(탑·버팀벽·돌무더기), 문 자리 바깥 줄 flags remove. 저녁의 집 담 바깥 좁은 턱은 못 가는 칸이 됨(쓰임 없음) | 사용자: 나머지 맵도. 전후 docs/art/samples/ruin_lab/game_walls_all.png |
 | 2026-12-20 | fallen_watch 벽 재설계 시범: art.ruin_walls rock·바위 띠 들쭉날쭉(걸어 닿는 칸은 안 바꿈 — 검증 고립 0)·동굴 바닥 ground_rock·고원 감시초소 터(dress_maps.py fallen()) | 사용자: 1칸 벽 인위적. 전후 docs/art/samples/ruin_lab/game_walls_pilot.png |
@@ -143,3 +144,4 @@
 | lent_market | 170×84 | 도형 층 + 도면 | 2막 하루장터(월드 확장) — 장마당·골목·지붕길·모래 투기장·회관(층·금고)·체질장, → amber_fields. 생성기 tools/maps/lent_market.py |
 | lightless_gaol | 140×50 | 도형 층 + 도면 | 3막 빛 없는 옥(월드 확장) — 우물 들머리·앞마당·옥 두 층·물 감옥·배수로, → calledan(우물·배수로). 생성기 tools/maps/lightless_gaol.py |
 | vartan_swallowed | 160×140 + 도면 | 도형 층 + 도면 | 2막 끝 먹힌 바르탄 — vartan_march의 지형·집 그대로, 사람·빛·물건만 바꿈(직접 고치지 않는다). 생성기 tools/story/vartan_swallowed.py(1막 지도를 고치면 다시 돌리고 bake_terrain), → amber_fields(다섯째 종 뒤) |
+| sunless_trial | 48×42 | 도형 층 + 도면 | 2막 해 없는 시험(퍼즐 스테이지) — 올루네 사원 납골당 아래. 등불 복도·별길·압력판·거울·제단, `trials.gd` |

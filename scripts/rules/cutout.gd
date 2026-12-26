@@ -15,6 +15,8 @@ const TUNICS := ["#7a3b2e", "#2f4a6b", "#4b5e34", "#5a3e6b", "#6b5a2e", "#3a5a5a
 static func enabled_for(c: Node) -> bool:
 	if c == null:
 		return false
+	if c.has_meta("look_of") and is_instance_valid(c.get_meta("look_of")):
+		return enabled_for(c.get_meta("look_of"))
 	var art: Dictionary = c.get_meta("art", {})
 	if c.has_meta("monster"):
 		return art.get("doll") is Dictionary and bool(art.get("cutout", true))
@@ -110,6 +112,8 @@ static func material_color(mat_id: String) -> String:
 
 ## 생물의 모습 한 벌. key는 같은 모습이면 같다(그림 다시 만들기 판단용).
 static func look(c: Node) -> Dictionary:
+	if c.has_meta("look_of") and is_instance_valid(c.get_meta("look_of")):
+		return look(c.get_meta("look_of"))  # 거울 속의 나(story_spawns.gd)
 	if c.has_meta("monster"):
 		return monster_look(c)
 	return look_with(c, c.equipment)

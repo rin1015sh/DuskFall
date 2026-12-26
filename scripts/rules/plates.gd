@@ -53,6 +53,7 @@ static func update(world: Dictionary) -> Array[String]:
 		Dice.log_text(msg)
 		out.append(msg)
 	out.append_array(load("res://scripts/rules/contraptions.gd").update(world))  # 무게로 무너지는 바닥(2026-12-19)
+	out.append_array(load("res://scripts/rules/trials.gd").update(world))  # 보이지 않는 다리에 놓인 물건(2026-12-26)
 	return out
 
 

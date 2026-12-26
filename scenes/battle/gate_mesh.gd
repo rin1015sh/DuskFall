@@ -33,7 +33,7 @@ func span(d: Dictionary) -> void:
 		var a: Vector3 = at.call(float(i) / n)
 		var b: Vector3 = at.call(float(i + 1) / n)
 		var ax := (b - a).normalized()
-		var flat := ax.cross(Vector3.UP).normalized()
+		var flat := ax.cross(Vector3.UP if absf(ax.y) < 0.95 else Vector3.RIGHT).normalized()  # 곧게 드리운 사슬(추)도 그려지게
 		_ring_link((a + b) * 0.5, ax, flat if i % 2 == 0 else flat.cross(ax).normalized(), sz, DARK if i % 2 == 0 else EDGE)
 
 

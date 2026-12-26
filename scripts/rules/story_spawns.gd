@@ -121,6 +121,8 @@ static func sync(world: Dictionary) -> int:
 			var cell := _free_near(grid, e["cell"])
 			if cell.x < 0:
 				continue
+			if c.has_cap("mirrored"):
+				_mirror(world, c)
 			grid.place(c, cell, int(c.get_meta("cells", 1)))
 			n += 1
 		elif not want and on and not c.dead:
@@ -128,6 +130,13 @@ static func sync(world: Dictionary) -> int:
 			grid.remove(c)
 			n += 1
 	return n + walk_posts(world)
+
+
+## 거울 속의 나: 앞장선 사람의 모습과 이름으로 선다(trials.gd)
+static func _mirror(world: Dictionary, c: Node) -> void:
+	var ps: Array = world.get("party", []).filter(func(p: Node) -> bool: return is_instance_valid(p) and not p.dead)
+	if not ps.is_empty():
+		c.set_meta("look_of", ps[0])
 
 
 ## 불러오기·다시 온 맵: 저장에는 있는데 새로 지은 맵에는 없는 이를 제자리에 놓는다(2026-12-24).

@@ -1,0 +1,15 @@
+{
+  "schema": "dialogue_v1",
+  "id": "trial_stair",
+  "note_ko": "납골당 — 해 없는 시험으로 내려가는 계단 앞.",
+  "on_enter": {"map": "olune_sanctum", "zone": "trial_stair", "requires": ["!tl_told"], "priority": 10},
+  "speaker": {"ko": "우는 석상", "en": "The Weeping Statue"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "석상의 눈물은 진짜 물입니다. 뒤로 돌아가 보니 벽이 갈라져 있고, 좁은 계단이 아래로 이어집니다. 첫 단에 이렇게 적혀 있습니다. 「해를 두고 오라.」", "en": "The statue's tears are real water. Behind it the wall has split open, and a narrow stair leads down. Words are cut into the first step. \"Leave the sun behind.\""}, "options": [{"text": {"ko": "(글자를 손으로 짚어 본다)", "en": "(Trace the words with your hand)"}, "requires": ["!tl_told"], "goto": "read"}, {"text": {"ko": "(나중에 온다)", "en": "(Come back later)"}, "goto": "leave"}]},
+    {"id": "read", "text": {"ko": "글자가 닳은 것은 발이 아니라 손 때문입니다. 내려가기 전에 모두가 여기를 한 번씩 만졌습니다. [slow]돌아온 사람도 한 번 더 만졌고요.[/slow]", "en": "It was hands that wore these letters smooth, not feet. Everyone touched them once before going down. [slow]Those who came back touched them again.[/slow]"}, "effects": [{"type": "set_flag", "flag": "tl_told"}], "end": true},
+    {"id": "leave", "text": {"ko": "물방울이 떨어지는 소리가 계단 아래로 길게 이어집니다.", "en": "You can hear the drops falling, a long way down the stair."}, "end": true}
+  ],
+  "source": "original"
+}

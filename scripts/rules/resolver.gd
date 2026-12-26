@@ -615,6 +615,8 @@ static func apply_damage(target: Node, parts: Array, opts: Dictionary = {}) -> D
 	var psrc: Variant = opts.get("attacker")
 	if target.has_cap("thought_shield") and int(out["by_type"].get("psychic", 0)) > 0 and psrc is Node and psrc != target and not opts.get("reflected", false):
 		apply_damage(psrc, [{"amount": int(out["by_type"]["psychic"]), "damage_type": "psychic"}], {"attacker": target, "reflected": true})  # 생각의 방패(고대의 지배자 10레벨, BG3)
+	if total > 0 and target.has_cap("mirrored") and psrc is Node and psrc != target and not opts.get("reflected", false):
+		apply_damage(psrc, [{"amount": total, "damage_type": str(out["by_type"].keys()[0])}], {"attacker": target, "reflected": true, "in_combat": true})  # 거울 속의 나(trials.gd)
 	var tsrc: Variant = opts.get("attacker")
 	if tsrc is Node and tsrc != target and tsrc.has_cap("thunderbolt_strike") and (int(out["by_type"].get("lightning", 0)) > 0 or int(out["by_type"].get("thunder", 0)) > 0) \
 			and ["tiny", "small", "medium", "large"].has(str(target.size)):

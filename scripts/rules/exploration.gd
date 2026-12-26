@@ -12,6 +12,7 @@ const Interact := preload("res://scripts/rules/interact.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Physics := preload("res://scripts/rules/physics.gd")
 const Plates := preload("res://scripts/rules/plates.gd")
+const Trials := preload("res://scripts/rules/trials.gd")
 const Secrets := preload("res://scripts/rules/secrets.gd")
 const Banter := preload("res://scripts/rules/banter.gd")
 const StorySpawns := preload("res://scripts/rules/story_spawns.gd")
@@ -114,6 +115,9 @@ func move_to(c: Node, to: Vector2i) -> int:
 		steps += 1
 		if c == leader or linked.get(c, false):
 			_follow(c, trail)
+		if world.has("trial_back"):
+			Trials.settle(self)
+			break
 	return steps
 
 
@@ -126,7 +130,7 @@ func _ours(o: Node) -> bool:
 ## (2026-12-24 — 중립 인물을 뚫고 가는 길을 골라 그 앞에서 멈춰 섰다). 돌아갈 길이 없으면 그 앞까지.
 func _route(c: Node, to: Vector2i, allies: Array) -> Dictionary:
 	var grid: Node = world["grid"]
-	var p: Dictionary = grid.find_path(c, to, -1, allies)
+	var p: Dictionary = grid.find_path(c, to, -1, allies, Trials.penalty(world))
 	for n: Vector2i in p.get("path", []):
 		var o := _blocker(c, n)
 		if o != null and not _ours(o):
@@ -293,6 +297,7 @@ func _on_enter_tile(c: Object, cell: Vector2i) -> void:
 				world["pending_travel"] = {"to": tr["to"], "spawn": tr["spawn"]}  # 화면이 맵을 바꾼다
 	if c in party:
 		Interact.on_party_enter(world, c)
+		Trials.step(self, c, cell)  # 보이지 않는 다리(「해 없는 시험」)
 		Plates.on_party_enter(world, c)  # 숨은 압력판·숨은 통로 자동 지각(함정과 같은 규칙)
 		Secrets.on_party_enter(world, c)
 		_check_discovery(cell)
@@ -807,6 +812,7 @@ func advance(delta: float) -> void:
 	_update_trail()
 	_update_followers()
 	_update_patrols(delta)
+	Trials.advance(self, delta)  # 움직이는 등불
 	Daily.advance(self, delta)
 	Banter.advance(self, delta)
 	for c: Node in walks.keys():

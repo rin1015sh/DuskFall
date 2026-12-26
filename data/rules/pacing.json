@@ -20,6 +20,7 @@
     {"id": "lent_market", "level": 6, "floor": 6, "xp_rate": 0.6, "source": "original"},
     {"id": "lightless_gaol", "level": 9, "floor": 8, "xp_rate": 0.8, "source": "original"},
   {"id": "vartan_swallowed", "level": 8, "floor": 7, "xp_rate": 0.7, "source": "original"},
-    {"id": "tithe_cells", "level": 1, "floor": 1, "xp_rate": 3.0, "source": "original"}
+    {"id": "tithe_cells", "level": 1, "floor": 1, "xp_rate": 3.0, "source": "original"},
+    {"id": "sunless_trial", "level": 8, "floor": 8, "xp_rate": 1.0, "source": "original"}
   ]
 }

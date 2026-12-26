@@ -3,12 +3,14 @@ extends Node3D
 ##   pendulum 진자 {len, r, amp(도), sec} · gear 톱니 {r, teeth, rpm, face, col} · chain 오르내리는 사슬 {len, speed, sz} · bell 종 {r, h, amp} · orrery 하늘 모형 {r, rpm}
 ##   lantern 떠 있는 등 {n, w, h, sz, col, still} · banner 천 {w, len, col, wind} · wheel 물레 {r, rpm} · shaft 빛기둥 {top, lean, w0, w1, col[4]} · isle 떠 있는 땅 {r, col, bob}
 ##   scaffold 비계 {w, d, tiers} · halo 후광 {r, col[4]} · numbers 떠도는 숫자 {n, w, h} · custom {file, fn} 그물 파일의 함수 하나(goddess_mesh 등 큰 볼거리)
+## "follow": 시험의 방 등불 id(trials.gd) — 그 등불 자리를 따라간다
 ## "facade": 집 id = 그 집 바깥벽에 걸린 것(안을 볼 때 감춘다)
 ## 규칙은 모른다. 카메라 둘레 것만 초당 12번 움직인다. 컷신이 tell(id, 값)로 속도·모습을 바꾼다("speed" 0 = 멈춤, "show", "amount").
 
 const V := preload("res://scenes/battle/view3d.gd")
 const Meshes := preload("res://scenes/battle/mover_meshes.gd")
 const Dialogue := preload("res://scripts/rules/dialogue.gd")
+const Trials := preload("res://scripts/rules/trials.gd")
 const BODY := preload("res://scenes/battle/mover.gdshader")
 const GLOW := preload("res://scenes/battle/mover_glow.gdshader")
 const FPS := 12.0
@@ -54,7 +56,19 @@ func _process(delta: float) -> void:
 		if e["d"].has("facade"):
 			r.visible = _facade_seen(str(e["d"]["facade"]))
 		e["t"] += dt * float(e["speed"])
+		if e["d"].has("follow"):
+			_follow(e)
 		_animate(e)
+
+
+## 시험의 방 등불(trials.gd)을 따라 움직인다: "follow": 등불 id
+func _follow(e: Dictionary) -> void:
+	var t: Dictionary = Trials.find(world, str(e["d"]["follow"]))
+	if not t.is_empty():
+		var at := Trials.lamp_at(world, t)
+		var c := V.pos(Vector2i.ZERO, 0.0)
+		e["root"].position.x = at.x + c.x
+		e["root"].position.z = at.y + c.z
 
 
 ## 바깥벽에 걸린 것: 지붕을 걷었거나 그 집 위층을 볼 때는 감춘다
