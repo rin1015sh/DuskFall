@@ -231,3 +231,12 @@ func test_cloth_follows_the_legs() -> void:
 	for i in 8:
 		most = maxf(most, front.call("walk", i / 8.0))
 	assert_true(most > still + 1.5, "걸으면 자락이 앞으로 벌어진다: %.2f → %.2f" % [still, most])
+
+
+## 없앤 양갈래 땋기: 고를 수 없고, 옛 저장 파일의 인물은 쪽머리가 된다(2026-12-26)
+func test_removed_hair_falls_back() -> void:
+	var App: GDScript = load("res://scripts/rules/appearance.gd")
+	assert_false("hair_twin_braids" in App.hair_style_ids("human"))
+	var lk: Dictionary = load("res://scripts/rules/cutout.gd").look_for("human", {"body": "body_f", "hair_style": "hair_twin_braids"}, "")
+	assert_eq(lk["hair_style"], "hair_bun")
+	assert_false((lk["hair_parts"] as Array).is_empty())

@@ -396,11 +396,15 @@ func person(lk: Dictionary, seed: int, m: Dictionary, sk: String) -> void:
 		var front := "hood_fringe" if hood and hair not in ["hair_none", "hair_shaved"] else (hair + "_front" if not hood else "")
 		cast(front, 1, 2)
 		lay(front)
-	head_gear(lk)
+	var under := hs in HATS  # 챙 넓은 모자는 귀를 덮는다(챙이 귀에 끊겨 보이지 않게)
+	if not under:
+		head_gear(lk)
 	if point and hs in LOW_EARS:
 		lay("ear_point")
 	if big:
 		lay("ear_big")
+	if under:
+		head_gear(lk)
 	if horn != "":
 		lay(horn)
 	if not hood and not great:

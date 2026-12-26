@@ -450,31 +450,6 @@
       ]
     },
     {
-      "id": "hair_twin_braids",
-      "name": {
-        "ko": "양갈래 땋기",
-        "en": "Twin Braids"
-      },
-      "portrait": "twin_braids",
-      "parts": [
-        {
-          "part": "crown"
-        },
-        {
-          "part": "back",
-          "len": 0.9
-        },
-        {
-          "part": "braid",
-          "at": "front_sides",
-          "len": 2.0
-        },
-        {
-          "part": "bangs"
-        }
-      ]
-    },
-    {
       "id": "hair_twin_tails",
       "name": {
         "ko": "양갈래",
@@ -1413,7 +1388,7 @@
       "id": "app_dwarf",
       "hair_style": [
         "hair_swept",
-        "hair_twin_braids"
+        "hair_bun"
       ],
       "hair_color": "#8a3e1e",
       "eye_color": "#5a3a22",

@@ -3,6 +3,7 @@ extends RefCounted
 ## 명세 spec.appearance = {body, skin, hair_style, hair_color, eye_style, eye_color, beard, horn_color}.
 ## Cutout.look이 종족 모습(cutout_looks species) 위에 덮어쓰고, 인형(doll_rig)·도트 초상(pixel_portrait)·생성 화면이 같은 값을 읽는다.
 
+const GONE := {"hair_twin_braids": "hair_bun"}  # 없앤 머리 모양 → 대신할 것(옛 저장 파일)
 const KEYS := ["body", "skin", "hair_style", "hair_color", "eye_style", "eye_color", "beard", "horn_color"]
 
 
@@ -148,10 +149,10 @@ static func apply_to_look(lk: Dictionary, app: Dictionary) -> void:
 		lk["outfit"] = o
 	for k: String in ["skin", "eye_color", "horn_color", "hair_style", "eye_style", "beard"]:  # 체형(body)은 body_mul로만 — 모습의 body는 몬스터 몸 종류(네발·거미…)다
 		if app.has(k):
-			lk[k] = str(app[k])
+			lk[k] = str(GONE.get(app[k], app[k]))
 	if app.has("hair_color"):
 		lk["hair"] = str(app["hair_color"])
-	var hs := entry(str(app.get("hair_style", "")))
+	var hs := entry(str(lk.get("hair_style", "")) if app.has("hair_style") else "")
 	if not hs.is_empty():
 		lk["hair_parts"] = hs["parts"]
 		lk["hair_portrait"] = str(hs.get("portrait", "short"))
@@ -179,7 +180,7 @@ static func person(spawn_id: String) -> Dictionary:
 
 ## 사람 모습 몬스터가 여럿일 때 서로 다르게: 머리 모양·눈·수염·체형을 이름으로 정한다(같은 이름은 늘 같은 얼굴 — 저장할 것이 없다)
 const VARY_HAIR := {"body_m": ["hair_short", "hair_messy", "hair_swept", "hair_shaved", "hair_topknot", "hair_curly", "hair_ponytail"],
-	"body_f": ["hair_bob", "hair_long", "hair_braid", "hair_bun", "hair_ponytail", "hair_wavy", "hair_twin_braids"]}
+	"body_f": ["hair_bob", "hair_long", "hair_braid", "hair_bun", "hair_ponytail", "hair_wavy", "hair_twin_buns"]}
 const VARY_BEARD := ["beard_none", "beard_none", "beard_stubble", "beard_short", "beard_mustache", "beard_goatee", "beard_full", "beard_chops"]
 const VARY_EYES := ["eye_round", "eye_almond", "eye_narrow", "eye_sleepy", "eye_sharp"]
 
