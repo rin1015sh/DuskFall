@@ -25046,7 +25046,7 @@
       "weight_kg": 0.1,
       "price_gp": 1,
       "material": "metal",
-      "notes_ko": "초소 지하 감방(tithe_cells) — 플레이어 감방과 압수품 창고의 열쇠. 졸린 간수 등 뒤 열쇠판에 걸려 있다.",
+      "notes_ko": "초소 지하 감방(tithe_cells) — 플레이어 감방과 압수품 창고의 열쇠. 졸린 간수의 허리춤에 있다(pockets.json tc_gaoler).",
       "source": "original",
       "icon": "crypt_key"
     },

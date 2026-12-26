@@ -15,6 +15,7 @@
           "seen": {"$comment": "이 카드를 먼저 읽었어야", "type": "string"},
           "requires": {"type": "array", "items": {"type": "string"}},
           "combat": {"type": "boolean"}, "my_turn": {"type": "boolean"}, "round": {"type": "integer"},
+          "did": {"$comment": "겪은 일(tutor.gd did)", "enum": ["roll", "save", "steal", "short_rest", "long_rest", "favor"]},
           "hurt": {"type": "boolean"}, "down": {"type": "boolean"}, "level_ready": {"type": "boolean"}}},
         "source": {"const": "original"}}}}
   }

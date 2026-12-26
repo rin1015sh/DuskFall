@@ -132,6 +132,9 @@ func _go_camp() -> void:
 	if s.world.get("at_camp", false):
 		_rest("camp")  # 캠프 안에서 긴 휴식(보급품이 모자라면 부분 휴식)
 		return
+	if Rest.bunk(s.world, s.selected):
+		_rest("camp")  # 침상이 있는 방: 캠프로 가지 않고 여기서 잔다
+		return
 	var why := Travel.can_go_camp(s.world, s.selected)
 	if why != "":
 		s._notify({"ok": false, "reason": why})

@@ -35,6 +35,12 @@ static func on_event(fx: Node, ctx: Dictionary) -> void:
 				_drop_land(scene.map_view, ctx["cells"])
 			for c: Vector2i in (ctx["cells"] as Array).slice(0, 60).filter(func(q: Vector2i) -> bool: return (q.x * 3 + q.y * 5) % 4 == 0):
 				fx._play("hit_thunder", _ground(scene.map_view, c), {"scale": 0.6, "delay": 0.1 * ((c.x + c.y) % 5)})
+		"cave_in":  # 천장이 내려앉는다(cave_in.gd): 칸마다 먼지와 돌, 크게 흔들림
+			fx.shake(0.45)
+			Sfx.play("thunder")
+			for c: Vector2i in ctx["cells"]:
+				if (c.x + c.y) % 2 == 0:
+					fx._play("hit_thunder", _ground(scene.map_view, c), {"scale": 0.8, "delay": 0.05 * ((c.x * 3 + c.y) % 6)})
 		"collapse":
 			_collapse(fx, scene.map_view, ctx)
 

@@ -291,6 +291,9 @@
   }
  ],
  "spawns": [
+  {"id": "hada", "cell": [68, 95], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [0, 1], "name": {"ko": "하다", "en": "Hada"}, "look": {"skin": "#a87850", "hair": "#2e241c", "tunic": "#5a5048", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#8a4a30", "weapon": "club"}, "dialogue": "hada_march", "when": ["tc_rebels_free"]},
+  {"id": "obin", "cell": [71, 95], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "오빈", "en": "Obin"}, "look": {"skin": "#d8b090", "hair": "#c8c0b0", "tunic": "#6a5a6a", "outfit_parts": ["scarf"], "accent": "#7a7a4a", "weapon": "club"}, "when": ["tc_rebels_free"]},
+  {"id": "jent", "cell": [69, 93], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "젠트", "en": "Jent"}, "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#7a6a50", "weapon": "club"}, "when": ["tc_rebels_free"]},
   {"id": "fighter", "cell": [6, 132]},
   {"id": "rogue", "cell": [7, 132]},
   {"id": "cleric", "cell": [6, 133]},

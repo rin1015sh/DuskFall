@@ -19,6 +19,15 @@ const RESPEC_GP := 100
 const INSPIRATION_MAX := 4
 
 
+## 그 자리에서 하룻밤 쉴 수 있는 방(맵 "bunks": 구역 id 목록 — 감방 의무실). 캠프로 가지 않고 여기서 긴 휴식.
+static func bunk(world: Dictionary, c: Node) -> bool:
+	var g: Node = world["grid"]
+	if c == null or not g.has_creature(c):
+		return false
+	var here: PackedStringArray = g.zones(g.cell_of(c))
+	return RulesDB.get_entry("map", str(world.get("map_id", ""))).get("bunks", []).any(func(z: String) -> bool: return here.has(z))
+
+
 ## 휴식할 수 없는 이유("" = 가능): 전투 중, 적이 의심 단계 이상.
 static func blocked_reason(world: Dictionary, party: Array) -> String:
 	if world.get("turns") != null and world["turns"].in_combat:
@@ -83,6 +92,7 @@ static func short_rest(world: Dictionary, party: Array) -> Dictionary:
 				sp["current"] = mini(int(sp["max"]), int(sp["current"]) + c.level / 2)
 				c.spend_resource("sorcerous_restoration")
 	EventBus.on_short_rest.emit()
+	load("res://scripts/rules/tutor.gd").did(world, "short_rest")
 	Dice.log_text("짧은 휴식(남은 %d회)" % world["short_rests_left"])
 	return {"ok": true}
 
@@ -241,6 +251,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 			if str(RulesDB.get_entry("item", item).get("expires", "")) == "long_rest":
 				inv.erase(item)
 	EventBus.on_long_rest.emit()
+	load("res://scripts/rules/tutor.gd").did(world, "long_rest")
 	Dice.log_text("긴 휴식%s" % ("" if full else "(부분)"))
 	var rd := rest_dialogue(world)
 	if rd != "" and not world.has("pending_dialogue"):

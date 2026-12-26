@@ -91,6 +91,7 @@ static func update(world: Dictionary) -> void:
 static func refresh(world: Dictionary) -> void:
 	var cells := warned_cells(world)
 	cells.merge(load("res://scripts/rules/boss.gd").omen_cells(world))
+	cells.merge(load("res://scripts/rules/cave_in.gd").omen_cells(world))
 	if not cells.is_empty():
 		world["grid"].set_meta("warned", cells)
 	elif world["grid"].has_meta("warned"):

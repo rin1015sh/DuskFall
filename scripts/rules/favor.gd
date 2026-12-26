@@ -40,6 +40,7 @@ static func add(world: Dictionary, who: String, by: int, c: Variant = null, quie
 		world.get_or_add("favor_said", {})["sore_" + who] = true  # 새로 언짢은 일이 있었다(따지러 올 까닭 — due)
 	if now != was and not quiet and c is Node and is_instance_valid(c):
 		EventBus.on_regard.emit(c, now - was)
+		load("res://scripts/rules/tutor.gd").did(world, "favor")
 	return now - was
 
 

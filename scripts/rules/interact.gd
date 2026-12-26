@@ -473,7 +473,9 @@ static func visible_check(world: Dictionary, c: Node, ability: String, skill: St
 	var assist := 0
 	for dice: String in opts.get("assist", []):
 		assist += Dice.roll(dice, "보조 주사위")["total"]
-	var r := Resolver.ability_check(c, ability, dc, {"skill": skill, "bonus": assist, "visible": true})
+	var r := Resolver.ability_check(c, ability, dc, {"skill": skill, "bonus": assist, "visible": true,
+		"advantage": opts.get("advantage", []), "disadvantage": opts.get("disadvantage", [])})
+	load("res://scripts/rules/tutor.gd").did(world, "roll")
 	r["assist"] = assist
 	r["skill"] = skill
 	if not r["success"] and opts.get("inspiration", false):
@@ -504,7 +506,7 @@ static func reroll(world: Dictionary, c: Node, r: Dictionary, kind: String) -> D
 			world["inspiration"] = int(world["inspiration"]) - 1
 			Dice.log_text("영감으로 다시 굴림")
 			var again := Resolver.ability_check(c, r["ability"], int(r["dc"]), {"skill": r.get("skill", ""),
-				"bonus": int(r.get("assist", 0)), "visible": true})
+				"bonus": int(r.get("assist", 0)), "visible": true, "advantage": r.get("advantage", []), "disadvantage": r.get("disadvantage", [])})
 			again["assist"] = r.get("assist", 0)
 			again["skill"] = r.get("skill", "")
 			again["rerolled"] = true
@@ -526,7 +528,9 @@ static func reroll(world: Dictionary, c: Node, r: Dictionary, kind: String) -> D
 
 
 ## 보이는 굴림 미리보기: 성공 확률(자연 20·1 반영)과 보너스.
-static func preview_check(c: Node, ability: String, skill: String, dc: int, assist_avg: float = 0.0) -> Dictionary:
+static func preview_check(c: Node, ability: String, skill: String, dc: int, assist_avg: float = 0.0, mode: int = 0) -> Dictionary:
 	var bonus: float = c.ability_mod(ability) + c.check_flat(ability) + int(c.skill_bonuses.get(skill, 0)) + assist_avg + Resolver.avg_bonus_dice(c, "ability_check")
 	var p := clampf((21.0 - (dc - bonus)) / 20.0, 0.05, 0.95)
+	if mode != 0:  # 유리 = 둘 중 하나만 되면, 불리 = 둘 다 되어야
+		p = 1.0 - (1.0 - p) * (1.0 - p) if mode > 0 else p * p
 	return {"dc": dc, "bonus": bonus, "chance": p}

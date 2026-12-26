@@ -84,6 +84,10 @@ static func _open_story_doors(grid: Node, map: Dictionary) -> Dictionary:
 	for o: Dictionary in map.get("objects", []):
 		for item: String in o.get("loot", {}):
 			keys[item] = true
+	for p: Dictionary in RulesDB.entries_ro("pocket"):  # 이 맵 사람의 품에 든 열쇠도(조는 간수 — pickpocket.gd)
+		if map.get("spawns", []).any(func(sp: Dictionary) -> bool: return str(sp["id"]) in p.get("who", [])):
+			for row: Dictionary in p.get("items", []):
+				keys[str(row.get("item", ""))] = true
 	for o: Dictionary in map.get("objects", []):
 		if keys.has(str(o.get("lock", {}).get("key", ""))) and not ids.has(str(o.get("id", ""))):
 			ids[str(o.get("id", ""))] = "unlock"

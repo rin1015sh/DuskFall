@@ -125,7 +125,7 @@ func test_all_rooms_reachable() -> void:
 			var queue: Array[Vector2i] = [start]
 			while not queue.is_empty():
 				var c: Vector2i = queue.pop_back()
-				var next: Array = g.DIRS_8.map(func(d: Vector2i) -> Vector2i: return c + d).filter(func(n: Vector2i) -> bool: return cells.has(n) and g.can_step(c, n))
+				var next: Array = g.DIRS_8.map(func(d: Vector2i) -> Vector2i: return c + d).filter(func(n: Vector2i) -> bool: return cells.has(n) and (g.can_step(c, n) or g.has_flag(n, "climb") and g.can_step(n, c)))  # 도로 기어오를 수 있는 구덩이(감방 긴 복도)는 뛰어내린다
 				if link.has(c):
 					next.append(link[c])
 				for n: Vector2i in next:

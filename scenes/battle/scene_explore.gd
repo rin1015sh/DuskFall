@@ -6,6 +6,7 @@ const Pickpocket := preload("res://scripts/rules/pickpocket.gd")
 const TalkSpots := preload("res://scripts/rules/talk_spots.gd")
 const Doors := preload("res://scripts/rules/doors.gd")
 const Levers := preload("res://scripts/rules/levers.gd")
+const CheckHelp := preload("res://scripts/rules/check_help.gd")
 const FloorLinks := preload("res://scripts/rules/floor_links.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const DeviceText := preload("res://scenes/ui/device_text.gd")
@@ -422,7 +423,7 @@ func use_device(cell: Vector2i) -> void:
 			var done := Levers.attempt(s.world, cell, who, {"result": res})
 			if not done.get("success", true):
 				done["tell"] = DeviceText.lever_fail(obj["lever"])
-			_device_done(true, done))
+			_device_done(true, done), CheckHelp.of(s.world, ck, who))
 		return
 	_device_done(lever, Levers.pull(s.world, cell, s.selected) if lever else Doors.toggle(s.world["grid"], cell, s.selected))
 
@@ -436,7 +437,7 @@ func lever_text(obj: Dictionary) -> String:
 	if not Levers.needs_check(obj):
 		return lever_name(obj)
 	var ck: Dictionary = obj["lever"]["check"]
-	var pv := Interact.preview_check(s.selected, str(ck["ability"]), str(ck["skill"]), int(ck["dc"]))
+	var pv := Interact.preview_check(s.selected, str(ck["ability"]), str(ck["skill"]), int(ck["dc"]), 0.0, CheckHelp.mode(CheckHelp.of(s.world, ck, s.selected)))
 	return UiText.t("lever_check_fight" if s.world["turns"].in_combat else "lever_check") % [lever_name(obj), int(ck["dc"]), roundi(pv["chance"] * 100)]
 
 

@@ -92,6 +92,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 			c.set_meta("patrol", info["patrol"])
 		if info.has("retreat"):
 			c.set_meta("retreat", info["retreat"])  # 죽지 않고 물러남(retreat.gd)
+		if info.get("downs", false):
+			c.is_player_character = true  # 이름 있는 이웃: 0 HP면 죽지 않고 쓰러진다 — 도와 일으킬 수 있고, 싸움이 끝나면 일어난다(allies.gd)
 		if info.has("name"):
 			c.display_name = info["name"].duplicate()  # 화면 이름(몬스터 이름 대신 — 2026-12-18)
 		if info.has("look") and c.has_meta("art"):  # 몬스터 인형 겉모습만 덮는다(수치 그대로 — 마을 사람마다 다른 옷, 2026-12-23)

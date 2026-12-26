@@ -19,6 +19,8 @@ const Figures := preload("res://scripts/rules/figures.gd")
 const ShopWindow := preload("res://scenes/ui/shop_window.gd")
 const S := preload("res://scenes/ui/ui_style.gd")
 const DiceRoll := preload("res://scenes/ui/dice_roll.gd")
+const RollMath := preload("res://scenes/ui/roll_math.gd")
+const CheckHelp := preload("res://scripts/rules/check_help.gd")
 
 var s: BattleScene
 var pick_win: Control  # 소매치기 창
@@ -201,7 +203,7 @@ func _choose_option(index: int) -> void:
 	if not ck.is_empty():
 		# 보이는 굴림: 판정 창에서 굴리고(실패하면 영감·전술적 판단) 그 결과로 고른다
 		_visible_roll(s.dlg.speaker, ck["ability"], ck["skill"], int(ck["dc"]), _skill_name(ck["skill"]), func(res: Dictionary) -> void:
-			_finish_choice(index, {"result": res}))
+			_finish_choice(index, {"result": res}), ck["help"])
 		return
 	_finish_choice(index, {})
 
@@ -340,8 +342,9 @@ func _skill_name(skill: String) -> String:
 
 ## 판정 창을 띄운다: DC·보너스·성공 확률을 먼저 보여 주고(굴리기), 실패하면 영감 재굴림·전술적 판단을 고른다.
 ## 끝나면 cb(결과)를 부른다.
-func _visible_roll(c: Node, ability: String, skill: String, dc: int, title: String, cb: Callable) -> void:
-	s._roll_ctx = {"c": c, "ability": ability, "skill": skill, "dc": dc, "title": title, "cb": cb, "result": {}}
+## help = 거드는 것·막는 것(check_help.gd of): 주사위 둘을 함께 굴려 보인다
+func _visible_roll(c: Node, ability: String, skill: String, dc: int, title: String, cb: Callable, help: Dictionary = {}) -> void:
+	s._roll_ctx = {"c": c, "ability": ability, "skill": skill, "dc": dc, "title": title, "cb": cb, "result": {}, "help": help}
 	_draw_roll()
 
 
@@ -370,21 +373,41 @@ func _draw_roll() -> void:
 	var t := S.title(UiText.t("roll_title") % sk if s._roll_ctx["title"] in [sk, ""] else "%s — %s" % [sk, s._roll_ctx["title"]], 20)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var pv := Interact.preview_check(c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"])
+	var help: Dictionary = s._roll_ctx.get("help", {})
+	var pv := Interact.preview_check(c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"], 0.0, CheckHelp.mode(help))
 	var info := Label.new()
 	info.text = "%s · %s  —  DC %d · %+d · %d%%" % [c.label(), _skill_name(s._roll_ctx["skill"]), s._roll_ctx["dc"], int(pv["bonus"]), roundi(pv["chance"] * 100)]
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info.add_theme_color_override("font_color", S.TEXT_DIM)
 	v.add_child(info)
 	var res: Dictionary = s._roll_ctx["result"]
+	var mode := int(res.get("mode", 0)) if not res.is_empty() else CheckHelp.mode(help)
+	if mode != 0:
+		var hl := Label.new()
+		hl.text = UiText.t("roll_adv" if mode > 0 else "roll_dis")
+		for w: Dictionary in help.get("why", []):
+			hl.text += "\n" + ("▲ " if w["good"] else "▼ ") + UiText.name_of(w["text"])
+		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hl.add_theme_color_override("font_color", S.GOLD_SOFT if mode > 0 else S.WARN)
+		v.add_child(hl)
 	# 주사위 연출(2026-12-05): 굴리면 d20이 구르다 실제 값에 멈추고, 그다음 합계·결과·다시 굴리기 단추
 	var dice := DiceRoll.new()
-	dice.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(dice)
+	var tray := HBoxContainer.new()
+	tray.alignment = BoxContainer.ALIGNMENT_CENTER
+	tray.add_theme_constant_override("separation", 14)
+	v.add_child(tray)
+	tray.add_child(dice)
 	var rolling: bool = s._roll_ctx.get("rolling", false) and not res.is_empty()
 	if not res.is_empty():
 		dice.instant = not rolling or (s.args.has("shot") and s.args.get("roll", "") != "anim")
 		dice.roll(int(res["natural"]), res["success"])
+		if mode != 0 and res.get("rolls", []).size() == 2:  # 함께 굴린 나머지 하나 — 버려지는 눈이라 흐리게
+			var other := DiceRoll.new()
+			other.instant = dice.instant
+			tray.add_child(other)
+			var pair: Array = res["rolls"]
+			other.roll(int(pair[1] if int(pair[0]) == int(res["natural"]) else pair[0]), false)
+			other.modulate.a = 1.0 if rolling and not dice.instant else 0.4
 	if rolling and not dice.instant:
 		dice.finished.connect(func() -> void:
 			s._roll_ctx["rolling"] = false
@@ -392,13 +415,14 @@ func _draw_roll() -> void:
 				if not s._roll_ctx.is_empty():
 					_draw_roll()))
 		return
-	var big := S.title("d20" if res.is_empty() else str(int(res["total"])), 44 if res.is_empty() else 34)
-	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if not res.is_empty():
-		big.add_theme_color_override("font_color", S.HP_ALLY.lightened(0.3) if res["success"] else S.HP.lightened(0.3))
-	v.add_child(big)
 	if res.is_empty():
-		dice.visible = false  # 굴리기 전에는 'd20' 글자만
+		tray.visible = false  # 굴리기 전에는 셈 조각의 'd20'만
+	else:
+		var big := S.title(UiText.t("success") if res["success"] else UiText.t("failure"), 30)
+		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		big.add_theme_color_override("font_color", S.HP_ALLY.lightened(0.3) if res["success"] else S.HP.lightened(0.3))
+		v.add_child(big)
+	v.add_child(RollMath.make(c, s._roll_ctx["ability"], s._roll_ctx["skill"], int(s._roll_ctx["dc"]), int(pv["bonus"]), res))
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 6)
@@ -407,18 +431,11 @@ func _draw_roll() -> void:
 		var go := Button.new()
 		go.text = UiText.t("roll_go")
 		go.pressed.connect(func() -> void:
-			s._roll_ctx["result"] = Interact.visible_check(s.world, c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"])
+			s._roll_ctx["result"] = Interact.visible_check(s.world, c, s._roll_ctx["ability"], s._roll_ctx["skill"], s._roll_ctx["dc"], help)
 			s._roll_ctx["rolling"] = true
 			_draw_roll())
 		row.add_child(go)
 		return
-	var detail := Label.new()
-	detail.text = "d20 %d %+d%s = %d  →  %s" % [int(res["natural"]), int(res["bonus"]),
-		(" %+d" % int(res["tactical_roll"])) if res.has("tactical_roll") else "", int(res["total"]),
-		UiText.t("success") if res["success"] else UiText.t("failure")]
-	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(detail)
-	v.move_child(detail, 4)
 	for opt: String in Interact.reroll_options(s.world, c, res):
 		var b := Button.new()
 		b.text = UiText.t("roll_inspiration") % int(s.world.get("inspiration", 0)) if opt == "inspiration" else UiText.t("roll_tactical") % c.resource(c.cap_resource("check_boost_d10"))

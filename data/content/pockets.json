@@ -3,6 +3,31 @@
  "note_ko": "품에 든 것. 맞는 줄은 인물(who) > 세력(factions) > 몬스터(monsters) 순서로 하나만. 이야기에 꼭 필요한 물건은 넣지 않는다.",
  "pockets": [
   {
+   "id": "tc_gaoler",
+   "temper": "violent",
+   "who": [
+    "gaoler"
+   ],
+   "items": [
+    {
+     "item": "tc_ring",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "item": "gold",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "item": "malty_beer",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "source": "original"
+  },
+  {
    "id": "folk",
    "temper": "report",
    "monsters": [

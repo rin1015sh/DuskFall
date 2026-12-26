@@ -58,7 +58,8 @@ static func attempt(world: Dictionary, c: Vector2i, by: Node, opts: Dictionary =
 	var ck: Dictionary = world["grid"].object_at(c)["lever"]["check"]
 	if _fighting(world):
 		by.turn["action"] = int(by.turn.get("action", 0)) - 1
-	var r: Dictionary = load("res://scripts/rules/interact.gd").visible_check(world, by, str(ck["ability"]), str(ck["skill"]), int(ck["dc"]), opts)
+	var r: Dictionary = load("res://scripts/rules/interact.gd").visible_check(world, by, str(ck["ability"]), str(ck["skill"]), int(ck["dc"]),
+		load("res://scripts/rules/check_help.gd").of(world, ck, by).merged(opts, true))
 	if not r["success"]:
 		return {"ok": true, "success": false, "result": r, "notes": []}
 	var out := pull(world, c, by)

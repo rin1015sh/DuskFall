@@ -6,6 +6,7 @@ extends Node
 
 const Boss := preload("res://scripts/rules/boss.gd")
 const Arena := preload("res://scripts/rules/arena.gd")
+const CaveIn := preload("res://scripts/rules/cave_in.gd")
 const Legendary := preload("res://scripts/rules/legendary.gd")
 const Encounters := preload("res://scripts/rules/encounters.gd")
 const Retreat := preload("res://scripts/rules/retreat.gd")
@@ -176,6 +177,7 @@ func start_combat(zone_id: String, surprised: Array = [], extra: Array = []) -> 
 	EventBus.on_combat_start.emit()
 	for c: Node in order:
 		load("res://scripts/rules/item_traits.gd").fire("combat_start", c)
+	CaveIn.round_start(world)
 	Arena.round_start(world)
 	EventBus.on_round_start.emit()
 	group_index = 0
@@ -229,6 +231,7 @@ func end_combat(outcome: String = "victory") -> void:
 		c.remove_condition("surprised")
 	if world.has("grid"):
 		HoldOut.finish(world, outcome)
+		CaveIn.finish(world, outcome)
 		load("res://scripts/rules/allies.gd").leave(world)
 		load("res://scripts/rules/battle_results.gd").record_deaths(world)  # 이야기 인물 사망·전투 결과 플래그(H9)
 		Arena.refresh(world)  # 예고 칸 지우기
@@ -457,6 +460,7 @@ func _end_round() -> void:
 	_sort_order()
 	if mode == "combat" and check_end():
 		return
+	CaveIn.round_start(world)  # 내려앉는 천장(감방 복도)
 	Arena.round_start(world)  # 도는 그림자·무너지는 고리(보스 싸움터)
 	if mode == "combat" and check_end():
 		return

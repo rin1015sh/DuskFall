@@ -66,6 +66,9 @@ func _init(host) -> void:
 			b["eave_y"] = float(o[-1][0]) + float(o[-1][1]) if not o.is_empty() else INF
 			if int(d["storey"]) == 0:
 				houses[String(d["house"])] = i
+		var rock := {}
+		for q: Array in d.get("rock", []):  # 파지 않은 바위(house_plans.gd)
+			rock[Vector2i(q[0], q[1])] = true
 		for y in range(rc.position.y, rc.end.y):
 			for x in range(rc.position.x, rc.end.x):
 				var c := Vector2i(x, y)
@@ -74,7 +77,7 @@ func _init(host) -> void:
 				if grid.has_flag(c, "wall"):
 					owner[c] = i
 					_wall_vis[c] = _wall_y(b, c)
-				else:
+				elif not rock.has(c):
 					room[c] = i
 		if d.has("shape"):
 			Shape.prepare(self, b)

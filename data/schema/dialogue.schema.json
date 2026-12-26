@@ -289,6 +289,7 @@
             "skill": {
               "type": "string"
             },
+"adv": {"$comment": "거드는 것(check_help.gd): 조건이 맞으면 유리 — why가 판정 창에 보인다", "type": "array", "items": {"type": "object", "required": ["why"], "additionalProperties": false, "properties": {"requires": {"type": "array", "items": {"type": "string"}}, "why": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}}}}, "dis": {"$comment": "막는 것(check_help.gd): 조건이 맞으면 불리 — why가 판정 창에 보인다", "type": "array", "items": {"type": "object", "required": ["why"], "additionalProperties": false, "properties": {"requires": {"type": "array", "items": {"type": "string"}}, "why": {"type": "object", "required": ["ko", "en"], "additionalProperties": false, "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}}}},
             "dc_law": {"$comment": "추궁을 말로 넘기는 난이도(law.gd dc)", "type": "boolean"},
               "dc": {
               "type": "integer"

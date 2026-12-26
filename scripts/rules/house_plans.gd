@@ -131,6 +131,8 @@ static func _open_house(m: Dictionary, art: Dictionary, h: Dictionary) -> void:
 		for key: String in ["shape", "well"]:  # 둥근·여덟모·꺾인 꼴, 뚫린 가운데(building_shape.gd)
 			if s.has(key) or key == "shape" and h.has(key):
 				b[key] = s.get(key, h.get(key))
+		if bool(s.get("rock", false)):  # 빈칸 " " = 파지 않은 바위(지하 감방): 방도 다락도 아니다 — map_buildings.gd
+			b["rock"] = cells_of(s, " ").map(func(q: Vector2i) -> Array: return [at.x + q.x, at.y + q.y])
 		if k == 0:
 			b["outer"] = outer
 			b["roof"] = h.get("roof", {"type": "ew"})

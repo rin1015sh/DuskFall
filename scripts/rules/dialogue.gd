@@ -17,6 +17,7 @@ const Bells := preload("res://scripts/rules/bells.gd")
 const Law := preload("res://scripts/rules/law.gd")
 const Deeds := preload("res://scripts/rules/deeds.gd")
 const Favor := preload("res://scripts/rules/favor.gd")
+const CheckHelp := preload("res://scripts/rules/check_help.gd")
 
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
 ## 캠프 대기 동료와의 대화 첫 노드에 엔진이 덧붙이는 '파티 교대' 선택지 번호(companion_talk.gd)
@@ -97,7 +98,9 @@ func options() -> Array:
 			row["kind"] = "check"
 			row["dc"] = dc_of(ck)
 			row["skill"] = ck.get("skill", "")
-			row["chance"] = Interact.preview_check(speaker, ck["ability"], ck.get("skill", ""), row["dc"])["chance"]
+			var help := CheckHelp.of(world, ck, speaker)
+			row["mode"] = CheckHelp.mode(help)
+			row["chance"] = Interact.preview_check(speaker, ck["ability"], ck.get("skill", ""), row["dc"], 0.0, row["mode"])["chance"]
 		elif o.has("save"):
 			row["kind"] = "save"
 			row["dc"] = int(o["save"]["dc"])
@@ -173,7 +176,7 @@ func option_check(index: int) -> Dictionary:
 	if not o.has("check"):
 		return {}
 	var ck: Dictionary = o["check"]
-	return {"ability": ck["ability"], "skill": ck.get("skill", ""), "dc": dc_of(ck)}
+	return {"ability": ck["ability"], "skill": ck.get("skill", ""), "dc": dc_of(ck), "help": CheckHelp.of(world, ck, speaker)}
 
 
 func dc_of(ck: Dictionary) -> int:
@@ -204,7 +207,7 @@ func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 	var next: String = o.get("goto", "")
 	if o.has("check"):
 		var ck: Dictionary = o["check"]
-		var r: Dictionary = Interact.visible_check(world, speaker, ck["ability"], ck.get("skill", ""), dc_of(ck), opts)
+		var r: Dictionary = Interact.visible_check(world, speaker, ck["ability"], ck.get("skill", ""), dc_of(ck), CheckHelp.of(world, ck, speaker).merged(opts, true))
 		res["check"] = r
 		next = o["success"] if r["success"] else o["fail"]
 	elif o.has("save"):

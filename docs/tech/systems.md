@@ -239,3 +239,11 @@
 - 대화·스폰 조건 `warm:<id>`(마음 2 이상)·`cool:<id>`(0 미만). `fond:`·`sour:`(±3)는 그대로.
 - **볼일을 보러 옮겨 가기** 맵 스폰 `posts [{cell, when, facing, dialogue}]`(`story_spawns.gd`): 조건이 맞는 마지막 자리로 간다. 보는 앞에서 사라지지 않게 파티가 두 자리에서 모두 8칸 넘게 떨어졌을 때 옮긴다(깃발이 바뀔 때와 걸을 때 본다). 불러오면 자리와 대화를 조건으로 다시 정한다.
 - **없어진 맵의 저장** `save_migrate.gd` `GONE`: 그 맵에 서 있던 저장은 새 맵에서 열리고, 다녀온 저장은 흔적만 지운다. 맵을 또 뺄 일이 있으면 한 줄.
+
+## 감방 튜토리얼의 장치 (2026-12-26 — 결정 rules/changes/2·4·7)
+- 맵은 `tools/maps/tithe_cells.py`가 만든다. 방 차례 = 배우는 차례. 도면의 빈칸 + 층 `rock: true` = 파지 않은 바위(다락으로 그리지 않는다).
+- **판정 거들기** `check_help.gd`: `check.adv`/`dis` `[{requires, why}]`(대화·레버). 판정 창의 셈은 `scenes/ui/roll_math.gd`.
+- **내려앉는 천장** `cave_in.gd`: 맵 `cave_ins`. 상태 `world["cave_in"]`(저장). 달아나기는 `escapes`(zone_escape.gd)와 짝.
+- **침상 방** 맵 `bunks`(Rest.bunk) · **쓰러지는 이웃** 스폰 `downs` · 봉기는 `allies`에 깃발 `tc_revolt`.
+- **배움 카드** `tutor.gd`: `when.did`(roll·save·steal·short_rest·long_rest·favor)는 그 일을 처음 한 뒤에 뜬다. 감방에서는 카드를 끌 수 없다.
+- 조는 간수: 중립 + `private_zones`(한 번 고함 → 적대). 열쇠는 `pockets.json`의 `tc_gaoler`.

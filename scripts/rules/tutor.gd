@@ -40,6 +40,12 @@ static func mark(world: Dictionary, id: String) -> void:
 	world["tutor"]["seen"][id] = true
 
 
+## 겪은 일을 적는다(카드의 when.did): roll 판정 · save 내성 · steal 소매치기 · short_rest · long_rest · favor · ally_down
+static func did(world: Dictionary, what: String) -> void:
+	if world.has("tutor"):
+		world["tutor"].get_or_add("did", {})[what] = true
+
+
 ## 읽은 카드(일지)
 static func learned(world: Dictionary) -> Array:
 	var seen: Dictionary = world.get("tutor", {}).get("seen", {})
@@ -54,6 +60,8 @@ static func met(world: Dictionary, w: Dictionary) -> bool:
 		return false
 	if w.has("seen") and not world["tutor"]["seen"].has(w["seen"]):
 		return false
+	if w.has("did") and not world["tutor"].get("did", {}).has(w["did"]):
+		return false
 	if w.has("zone") and not party.any(func(c: Node) -> bool: return world["grid"].has_creature(c) and world["grid"].zones(world["grid"].cell_of(c)).has(w["zone"])):
 		return false
 	if not Dialogue.requires_met(world, w.get("requires", [])):
@@ -64,7 +72,8 @@ static func met(world: Dictionary, w: Dictionary) -> bool:
 		return false
 	if w.get("hurt", false) and not party.any(func(c: Node) -> bool: return c.hp * 2 <= c.hp_max):
 		return false
-	if w.get("down", false) and not party.any(func(c: Node) -> bool: return c.is_down()):
+	if w.get("down", false) and not party.any(func(c: Node) -> bool: return c.is_down()) \
+			and not world["grid"].creatures().any(func(c: Node) -> bool: return c.has_meta("ally") and c.is_down()):
 		return false
 	if w.get("level_ready", false):
 		var P: Variant = load("res://scripts/rules/progression.gd")

@@ -81,6 +81,7 @@ func open(t: Dictionary) -> void:
 	off.pressed.connect(func() -> void:
 		Tutor.set_on(scene.world, false)
 		close())
+	off.visible = str(scene.world.get("map_id", "")) != "tithe_cells"  # 감방은 배우는 곳 — 끄기는 나온 뒤에만
 	row.add_child(off)
 	var ok := _button("tutor_ok", true)
 	ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL

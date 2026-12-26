@@ -121,6 +121,7 @@ static func attempt(world: Dictionary, c: Node, t: Node, item: String) -> Dictio
 	if distracted(world, c, t):
 		opts["advantage"] = ["눈길을 끄는 동료"]
 	var r := Resolver.ability_check(c, "dex", dc(t, item, n), opts)
+	load("res://scripts/rules/tutor.gd").did(world, "steal")
 	var worth := n if item == "gold" else roundi(float(Shop.entry(item).get("price_gp", 1)))
 	var out := {"ok": true, "success": r["success"], "check": r, "item": item, "count": n, "outcome": ""}
 	if r["success"]:

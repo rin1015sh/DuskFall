@@ -99,13 +99,118 @@ func test_catching_her_hand_keeps_your_gold() -> void:
 	assert_false(flag(w, "tc_tis_gold"))
 
 
-## 기름 창고(2026-12-26): 혼자면 몽둥이 든 둘뿐, 티스와 함께면 쇠뇌잡이까지 셋
+## 혼자면 셋, 티스와 함께면 넷 — 죄수 셋이 거든다
 func test_oil_store_is_lighter_alone() -> void:
 	for with_tis: bool in [false, true]:
 		var b := _new_game("wizard", "tithe_cells", {"tc_tis_joined": true} if with_tis else {})
 		var foes: Array = b["grid"].creatures().filter(func(c: Node) -> bool: return c.faction == "tc_oil").map(func(c: Node) -> String: return str(c.name))
 		foes.sort()
-		assert_eq(foes, ["carter", "foreman", "lookout"] if with_tis else ["carter", "foreman"])
+		assert_eq(foes, ["carter", "collector_b", "foreman", "lookout"] if with_tis else ["carter", "foreman", "lookout"])
+
+
+# ---------- 열 장면(2026-12-26) ----------
+
+const Pickpocket := preload("res://scripts/rules/pickpocket.gd")
+const CheckHelp := preload("res://scripts/rules/check_help.gd")
+const CaveIn := preload("res://scripts/rules/cave_in.gd")
+const Rest := preload("res://scripts/rules/rest.gd")
+
+
+func test_gaoler_can_be_talked_round_and_leaves_the_keys() -> void:
+	var w := _new_game()
+	var g := who(w, "gaoler")
+	assert_eq(g.team, "neutral", "아직 적이 아니다")
+	talk(w, "tc_gaoler", "gaoler", ["fooled"])
+	assert_eq(int(w["party"][0].inventory.get("tc_ring", 0)), 1, "열쇠를 던져 준다")
+	w = _new_game()
+	talk(w, "tc_gaoler", "gaoler", ["asleep"])
+	assert_true(flag(w, "tc_gaoler_ok"), "도로 잠든다")
+	w = _new_game()
+	talk(w, "tc_gaoler", "gaoler", ["unsure", "fight"])
+	assert_eq(who(w, "gaoler").team, "enemy")
+
+
+func test_gaoler_carries_the_ring() -> void:
+	var w := _new_game()
+	var pocket: Dictionary = RulesDB.entries_ro("pocket").filter(func(p: Dictionary) -> bool: return "gaoler" in p.get("who", []))[0]
+	assert_true(pocket["items"].any(func(i: Dictionary) -> bool: return str(i.get("item", "")) == "tc_ring"))
+	assert_true(who(w, "gaoler") != null)
+
+
+func test_a_hint_gives_advantage_on_the_bars() -> void:
+	var w := _new_game()
+	var ck: Dictionary = w["grid"].object_at(cell(w, "loose_bar"))["lever"]["check"]
+	assert_eq(CheckHelp.mode(CheckHelp.of(w, ck, w["party"][0])), 0)
+	talk(w, "tc_tis", "tis", ["hint"])
+	var h := CheckHelp.of(w, ck, w["party"][0])
+	assert_eq(CheckHelp.mode(h), 1)
+	assert_true(str(h["why"][0]["text"]["ko"]) != "", "까닭을 보여 준다")
+
+
+func _in_hall(w: Dictionary, at := Vector2i(34, 17)) -> void:
+	w["grid"].move_creature(w["party"][0], at) if w["grid"].has_method("move_creature") else w["grid"].place(w["party"][0], at)
+	who(w, "chaser_a").team = "enemy"
+	w["turns"].start_combat("long_hall")
+
+
+func test_the_hall_falls_a_strip_a_round() -> void:
+	var w := _new_game()
+	_in_hall(w)
+	var first := CaveIn.omen_cells(w)
+	assert_true(first.size() >= 12, "첫 라운드는 예고만")
+	assert_eq(int(w.get("cave_in", {}).get("long_hall_roof", 0)), 0)
+	w["turns"].round_number = 2
+	CaveIn.round_start(w)
+	for c: Vector2i in first:
+		assert_true(w["grid"].has_flag(c, "difficult"), str(c))
+	assert_true(CaveIn.omen_cells(w).keys()[0].x > first.keys()[0].x, "다음 줄로")
+	assert_eq(int(w["cave_in"]["long_hall_roof"]), 1)
+
+
+func test_reaching_the_far_end_ends_the_fight() -> void:
+	const ZoneEscape := preload("res://scripts/rules/zone_escape.gd")
+	var w := _new_game()
+	_in_hall(w)
+	assert_false(ZoneEscape.check(w), "아직 안이다")
+	w["grid"].place(w["party"][0], Vector2i(54, 16))
+	assert_true(ZoneEscape.check(w))
+	assert_eq(w["turns"].mode == "combat", false)
+	assert_true(flag(w, "tc_hall_out"))
+	assert_true(who(w, "chaser_a") == null or who(w, "chaser_a").dead or not who(w, "chaser_a").team == "enemy", "쫓던 이들은 돌아간다")
+
+
+func test_beds_give_a_full_night_without_the_camp() -> void:
+	var w := _new_game()
+	var c: Node = w["party"][0]
+	assert_false(Rest.bunk(w, c), "감방에서는 아니다")
+	w["grid"].place(c, Vector2i(52, 8))
+	assert_true(Rest.bunk(w, c))
+
+
+func test_prisoners_fight_beside_you_and_do_not_die() -> void:
+	const Allies := preload("res://scripts/rules/allies.gd")
+	var w := _new_game()
+	assert_true(who(w, "hada").is_player_character, "쓰러질 뿐이다")
+	talk(w, "tc_revolt", "hada", ["oil", "together"])
+	assert_true(flag(w, "tc_revolt") and flag(w, "tc_plan_oil"))
+	w["grid"].place(w["party"][0], Vector2i(48, 23))
+	w["turns"].start_combat("oil_store")
+	for id: String in ["hada", "obin", "jent"]:
+		assert_eq(who(w, id).team, "party", id)
+	var h := who(w, "hada")
+	h.hp = 1
+	preload("res://scripts/rules/resolver.gd").apply_damage(h, [{"amount": 5, "damage_type": "fire"}], {"in_combat": true})
+	assert_false(h.dead, "0이 되어도 죽지 않는다")
+	assert_true(h.is_down())
+
+
+func test_revolt_talk_follows_the_story() -> void:
+	var w := _new_game()
+	assert_eq(Dialogue.start(w, "tc_revolt", w["party"][0], who(w, "hada")).node_id, "greet")
+	w["flags"]["tc_oil_won"] = true
+	talk(w, "tc_revolt", "hada", ["west"])
+	assert_eq(Dialogue.start(w, "tc_revolt", w["party"][0], who(w, "hada")).node_id, "bye")
+	assert_eq(Dialogue.start(w, "tc_odile", w["party"][0], who(w, "odile")).node_id, "after")
 
 
 func test_prisoners_can_always_be_saved() -> void:
@@ -186,3 +291,13 @@ func test_every_card_can_come_up() -> void:
 		assert_true(not w.has("zone") or w["zone"] in zones, str(t["id"]))
 		assert_true(not w.has("seen") or RulesDB.has_entry("tutorial", str(w["seen"])), str(t["id"]))
 		assert_true(Icons.ACTIONS.has(t["icon"]), "%s 아이콘 %s" % [t["id"], t["icon"]])
+
+
+func test_hada_remembers_you_on_the_hill() -> void:
+	assert_true(who(built("vartan_march"), "hada") == null, "구하지 않았으면 없다")
+	var w := built("vartan_march", {"tc_rebels_free": true, "tc_rebels_ledger": true})
+	assert_eq(Dialogue.start(w, "hada_march", w["party"][0], who(w, "hada")).node_id, "ledger")
+	assert_eq(Dialogue.start(w, "hada_march", w["party"][0], who(w, "hada")).node_id, "again", "두 번째는 다르다")
+	var n := int(w["party"][0].inventory.get("potion_of_healing", 0))
+	talk(w, "hada_march", "hada", ["seal", "keep"])
+	assert_eq(int(w["party"][0].inventory.get("potion_of_healing", 0)), n, "돌려주면 그대로")

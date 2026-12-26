@@ -957,6 +957,7 @@ static func ability_check(creature: Node, ability: String, dc: int, opts: Dictio
 		ResolverFeats._tides(creature, res)
 		res["mode"] = mode_of(res["advantage"], res["disadvantage"])
 		var d := ResolverFeats.luck(creature, Dice.d20(res["mode"], "%s %s 판정" % [creature.label(), ability]))
+		res["rolls"] = d["rolls"]  # 유리·불리면 둘(판정 창이 함께 보여 준다)
 		res["natural"] = d["natural"]
 		res["total"] = ResolverFeats._reliable(creature, res["skill"], d["natural"]) + res["bonus"] + roll_bonus_dice(creature, "ability_check")
 		res["success"] = d["natural"] == 20 or (d["natural"] != 1 and res["total"] >= dc)
