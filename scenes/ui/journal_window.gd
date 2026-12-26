@@ -7,6 +7,7 @@ const UiText := preload("res://scenes/ui/ui_text.gd")
 const Quests := preload("res://scripts/rules/quests.gd")
 const Track := preload("res://scripts/rules/quest_track.gd")
 const Deeds := preload("res://scripts/rules/deeds.gd")
+const Tutor := preload("res://scripts/rules/tutor.gd")
 const GROUPS := ["main", "companion", "place", "over"]
 const TOUCH := 44.0  # 손가락 크기
 
@@ -86,7 +87,7 @@ func show_for(world: Dictionary) -> void:
 	_world = world
 	Track.refresh(world)
 	var list := Quests.journal(world)
-	if picked == "" or not (picked in ["news", "names", "people"] or list.any(func(q: Dictionary) -> bool: return q["id"] == picked)):
+	if picked == "" or not (picked in ["news", "names", "people", "learned"] or list.any(func(q: Dictionary) -> bool: return q["id"] == picked)):
 		var tr := str(world.get("tracked", ""))
 		picked = tr if list.any(func(q: Dictionary) -> bool: return q["id"] == tr) else str(list[0]["id"]) if not list.is_empty() else "people"
 	_fill_side(list)
@@ -127,6 +128,8 @@ func _fill_side(list: Array) -> void:
 		extra.push_front(["news", "news_title"])
 	if not load("res://scripts/rules/names_book.gd").met(_world, "none"):
 		extra.append(["names", "names_title"])
+	if not Tutor.learned(_world).is_empty():
+		extra.append(["learned", "tutor_title"])
 	for e: Array in extra:
 		var b := _row(UiText.t(e[1]), S.GOLD_SOFT, picked == e[0])
 		b.pressed.connect(_pick.bind(str(e[0])))
@@ -156,6 +159,9 @@ func _fill_body(list: Array) -> void:
 			return
 		"people":
 			_people(_world)
+			return
+		"learned":
+			_learned(_world)
 			return
 	for q: Dictionary in list:
 		if q["id"] == picked:
@@ -222,6 +228,19 @@ func _names(world: Dictionary) -> void:
 		_line("%s%s — %s" % ["— " if n["read"] else "", UiText.name_of(n["name"]), UiText.name_of(n["text"])], S.TEXT_DIM if n["read"] else S.TEXT)
 	if all.any(func(n: Dictionary) -> bool: return not n["read"]):
 		_line(UiText.t("names_hint"), S.TEXT_DIM, 13)
+
+
+## 배운 것(배움 카드 — tutor.gd): 읽은 카드를 다시, 새 설명 켜고 끄기
+func _learned(world: Dictionary) -> void:
+	body.add_child(S.title(UiText.t("tutor_title"), 20))
+	var b := _row(UiText.t("tutor_on" if Tutor.is_on(world) else "tutor_off"), S.GOLD_SOFT, true)
+	b.pressed.connect(func() -> void:
+		Tutor.set_on(world, not Tutor.is_on(world))
+		_pick("learned"))
+	body.add_child(b)
+	for t: Dictionary in Tutor.learned(world):
+		body.add_child(S.title(UiText.name_of(t["name"]), 16))
+		body.add_child(load("res://scenes/ui/tutor_card.gd").body_of(t, 0))
 
 
 ## 사람들: 동료가 나를 어떻게 보는지(문장), 만나 본 고장이 나를 어떻게 부르는지(한 낱말과 까닭)

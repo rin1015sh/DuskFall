@@ -14,6 +14,7 @@ const StorySpawns := preload("res://scripts/rules/story_spawns.gd")
 
 
 ## opts: {"level": 시작 레벨, "monster_for": Callable(spawn id) -> 몬스터 ID(시험용 덮어쓰기),
+##        "solo": 주인공만(새 게임),
 ##        "story": 이야기 상태(StorySpawns.story_of — 스폰 when을 판정, 없으면 빈 플래그)}
 static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 	var level := int(opts.get("level", 1))
@@ -45,6 +46,9 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 		spawn_cells[sid] = loaded["spawns"][sid]
 		if sid in opts.get("skip", []) or sid.ends_with("_entry") or sid == "return":
 			continue  # 이미 있는 파티·동료(맵 이동), 들어오는 자리 표시
+		if opts.get("solo", false) and leader_sid != "" and sid != leader_sid and str(loaded["spawn_info"].get(sid, {}).get("monster", "")) == "" \
+				and not loaded["spawn_info"].get(sid, {}).has("companion"):
+			continue  # 새 게임은 주인공 혼자 — 동료는 이야기에서 만난다
 		if StorySpawns.is_gone(opts.get("story", {}), map_id, sid):
 			continue  # 떠난 동료·물러난 적(story_spawns.mark_gone)
 		var info: Dictionary = loaded["spawn_info"].get(sid, {})
@@ -156,6 +160,8 @@ static func build(map_id: String, opts: Dictionary = {}) -> Dictionary:
 		# 클래스 시작 장비 중 들고 다니는 것(BG3 — 바바리안 손도끼 2·팔라딘 투창 2: 던지는 근접 무기는 원거리 칸이 아니라 소지품)
 		for it: String in RulesDB.get_entry("class", str(party[i].class_id)).get("starting_equipment", {}).get("pack", []):
 			inv[it] = int(inv.get(it, 0)) + 1
+	if RulesDB.get_entry("map", map_id).has("confiscate"):
+		load("res://scripts/rules/confiscate.gd").seize(world.merged({"party": party}), str(RulesDB.get_entry("map", map_id)["confiscate"]))
 	world["inspiration"] = 0
 	world["xp"] = int(Progression_xp(level))
 	world["party"] = party

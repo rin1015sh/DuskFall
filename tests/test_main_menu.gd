@@ -38,7 +38,11 @@ func test_new_game_starts_prologue_with_difficulty() -> void:
 	m.difficulty = "hard"
 	m.start_new()
 	assert_eq(got.size(), 1)
-	assert_eq(got[0]["map"], "fallen_watch")
+	assert_eq(got[0]["map"], "tithe_cells")
+	assert_true(got[0]["tutorial"])
+	m.start_new(m.SKIP_MAP)
+	assert_eq(got[1]["map"], "fallen_watch")
+	assert_false(got[1]["tutorial"], "건너뛰면 배움 카드도 없다")
 	assert_eq(got[0]["difficulty"], "hard")
 	assert_true(got[0].get("new_game", false))
 	m.queue_free()

@@ -193,6 +193,8 @@ func _ready() -> void:
 			snap = pick.get("snap", {})
 			if pick.has("difficulty"):
 				args["difficulty"] = pick["difficulty"]
+			if pick.has("new_game"):
+				args["tutorial"] = "1" if pick.get("tutorial", false) else "0"
 		else:
 			map_id = "fallen_watch"
 	if not snap.is_empty():
@@ -209,7 +211,9 @@ func _ready() -> void:
 		loading = preload("res://scenes/ui/screen_fade.gd").loading_layer(self)
 		for i in 2:
 			await get_tree().process_frame
-	var b := SaveGame.rebuild(snap) if not snap.is_empty() else Roster.build(map_id, int(args.get("level", "1")), str(args.get("monster", "goblin_warrior")), leader)  # --monster=<id>: test_arena 고블린 자리
+	var b := SaveGame.rebuild(snap) if not snap.is_empty() else Roster.build(map_id, int(args.get("level", "1")), str(args.get("monster", "goblin_warrior")), leader, picked or args.has("tutorial"))  # --monster=<id>: test_arena 고블린 자리
+	if snap.is_empty() and args.has("tutorial"):
+		preload("res://scripts/rules/tutor.gd").begin(b["world"], str(args["tutorial"]) != "0")  # 배움 카드
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.near = 1.0

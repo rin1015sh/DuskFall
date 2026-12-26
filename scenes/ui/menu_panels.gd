@@ -103,14 +103,23 @@ static func new_game(menu: Control) -> Control:
 	var go := Button.new()
 	go.text = UiText.t("menu_begin")
 	go.custom_minimum_size = Vector2(260, 54)
-	go.size_flags_horizontal = Control.SIZE_SHRINK_END
 	go.add_theme_font_override("font", S.title_font())
 	go.add_theme_font_size_override("font_size", 22)
 	style_button(go)
 	go.add_theme_stylebox_override("normal", S.pill(true))
 	go.set_meta("sfx", "ui_confirm")
 	go.pressed.connect(func() -> void: menu.start_new())
-	body.add_child(go)
+	var foot := HBoxContainer.new()
+	foot.alignment = BoxContainer.ALIGNMENT_END
+	foot.add_theme_constant_override("separation", 10)
+	var skip := Button.new()
+	skip.text = UiText.t("menu_skip_tutorial")
+	skip.custom_minimum_size = Vector2(200, 54)
+	style_button(skip)
+	skip.pressed.connect(func() -> void: menu.start_new(menu.SKIP_MAP))
+	foot.add_child(skip)
+	foot.add_child(go)
+	body.add_child(foot)
 	return fr[0]
 
 

@@ -9,7 +9,8 @@ const Interact := preload("res://scripts/rules/interact.gd")
 
 
 ## 결과: 떠났으면 true.
-static func leave(world: Dictionary, c: Node, stay: bool = false) -> bool:
+## again = 잠깐 함께한 사람(감옥의 티스): 다른 맵에서 다시 만난다. 제 장비는 그대로 갖고, 맡아 둔 것만 돌려준다.
+static func leave(world: Dictionary, c: Node, stay: bool = false, again: bool = false) -> bool:
 	if c == null or not is_instance_valid(c):
 		return false
 	var party: Array = world.get("party", [])
@@ -20,8 +21,8 @@ static func leave(world: Dictionary, c: Node, stay: bool = false) -> bool:
 		return false
 	party.erase(c)
 	roster.erase(c)
-	load("res://scripts/rules/story_spawns.gd").mark_gone(world, c, true)  # 영입한 맵에 다시 가도 없다
-	_hand_over(world, c, stay)  # 먼저: 장비를 벗기면 명세로 다시 만들어진다(팀도 명세 값으로)
+	load("res://scripts/rules/story_spawns.gd").mark_gone(world, c, not again)  # 영입한 맵에 다시 가도 없다
+	_hand_over(world, c, stay, again)  # 먼저: 장비를 벗기면 명세로 다시 만들어진다(팀도 명세 값으로)
 	if c.has_meta("spec"):
 		var spec: Dictionary = c.get_meta("spec")
 		spec["team"] = "neutral"
@@ -56,11 +57,14 @@ static func find(world: Dictionary, who: String) -> Node:
 	return null
 
 
-static func _hand_over(world: Dictionary, c: Node, stay: bool) -> void:
+static func _hand_over(world: Dictionary, c: Node, stay: bool, again: bool = false) -> void:
 	if not stay and c.has_meta("spec"):
 		var E: Variant = load("res://scripts/rules/equipment.gd")
+		var own: Array = []
+		if again:
+			own = load("res://scripts/rules/character_builder.gd").build(load("res://scripts/rules/character_builder.gd").default_spec(c.class_id, 1))["creature"].equipment.values()
 		for slot: String in c.equipment.keys():
-			if str(c.equipment[slot]) != "":
+			if str(c.equipment[slot]) != "" and not str(c.equipment[slot]) in own:
 				E.unequip(world, c, slot)
 	for item: String in c.inventory.keys():
 		var n := int(c.inventory[item])

@@ -9,6 +9,11 @@
 
 | 이름 | 종류 | 뜻 | 켜는 곳 | 읽는 곳 |
 | --- | --- | --- | --- | --- |
+| `tc_prisoner` | 플래그 | 감방에서 깨어남(튜토리얼로 시작) | 컷신 `cells_wake` | 컷신 `watch_arrive`·`watch_from_below`<br>`dying_merchant` 선택지<br>배움 카드 |
+| `tc_tis_joined` | 플래그 | 티스와 잠깐 함께 나감(영입 아님) | `tc_tis` | `recruit_tis` 시작<br>기름 창고의 조장(spawn when) |
+| `tc_tis_gold`·`tc_tis_caught`·`tc_tis_asked` | 플래그 | 티스가 금화를 가져감 / 손을 붙잡힘 / 함께 가자는 말을 들음 | `tc_tis_exit` | `recruit_tis` 선택지(2단계에서 더 씀) |
+| `tc_freed_corin`·`tc_left_corin`·`tc_braced`·`tc_tis_helped` | 플래그 | 갇힌 부녀를 꺼냄 / 두고 감 / 등으로 받침 / 티스가 도움 | `tc_trapped` | `tc_tis_exit` 시작, deeds, 퀘스트 `mq_cells` |
+| `bruna_graves_laid`·`bruna_camp_funeral` | 플래그 | 사당의 죽은 이들을 다 눕힘 / 캠프에서 장례 | 조우 `ab_shrine`·`recruit_bruna_camp` | `recruit_bruna`, 퀘스트 `shrine_graves` |
 | `goblin_toll_passed` | 플래그 | 공터 고블린과 말로 길을 틈(기존) | `goblin_toll` | 퀘스트 `fallen_watch_goblins` |
 | `knows_cave_chest` | 플래그 | 동굴 잠긴 식량 상자를 앎(기존) — 맵 flag_effects mark | `goblin_toll` | 퀘스트 `fallen_watch_goblins` |
 | `knows_cave_ledge` | 플래그 | 동굴 바위 턱의 숨은 고블린(기존) | 기존 대화·조사(현행 유지) | 퀘스트 `fallen_watch_goblins`<br>fallen_watch flag_effects |

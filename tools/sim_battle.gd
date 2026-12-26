@@ -371,6 +371,16 @@ func run_once(enc: Dictionary, swap: String = "") -> Dictionary:
 		spawns[str(f.name)] = grid.cell_of(f)
 		grid.remove(f)
 		f.free()
+	if enc.has("party"):  # 정해진 사람만(감방 — 주인공 혼자 또는 티스와 둘). 장비는 되찾은 뒤
+		var CB: Variant = load("res://scripts/rules/character_builder.gd")
+		for old2: Node in b["party"]:
+			grid.remove(old2)
+			old2.free()
+		b["party"].clear()
+		for cls2: String in enc["party"]:
+			b["party"].append(CB.build(CB.default_spec(cls2, enc["level"]))["creature"])
+			b["party"][-1].name = cls2
+		w["party"] = b["party"]
 	if enc.has("flags"):  # 깃발이 서야 열리는 싸움터(물 빠진 마을 — 월드 확장 지역)
 		w["flags"] = {}
 		for f2: String in enc["flags"]:

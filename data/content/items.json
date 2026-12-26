@@ -25036,6 +25036,21 @@
       "icon": "oak_staff"
     },
     {
+      "id": "tc_ring",
+      "name": {
+        "ko": "간수의 열쇠 꾸러미",
+        "en": "Gaoler's Key Ring"
+      },
+      "category": "misc",
+      "rarity": "common",
+      "weight_kg": 0.1,
+      "price_gp": 1,
+      "material": "metal",
+      "notes_ko": "초소 지하 감방(tithe_cells) — 플레이어 감방과 압수품 창고의 열쇠. 졸린 간수 등 뒤 열쇠판에 걸려 있다.",
+      "source": "original",
+      "icon": "crypt_key"
+    },
+    {
       "id": "raider_key",
       "name": {
         "ko": "약탈자 상자의 열쇠",

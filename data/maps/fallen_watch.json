@@ -293,7 +293,8 @@
   }
  ],
  "spawns": [
-  {"id": "ashbrook_entry", "cell": [42, 26]},
+  {"id": "cells_entry", "cell": [5, 9]},
+    {"id": "ashbrook_entry", "cell": [42, 26]},
   {"id": "fighter", "cell": [6, 6], "light": {"bright": 4, "dim": 4}},
   {"id": "rogue", "cell": [5, 7]},
   {"id": "torvan", "cell": [43, 7], "team": "neutral", "facing": [-1, 0], "dialogue": "recruit_torvan", "story_id": "torvan", "companion": {"class": "fighter", "name": {"ko": "토르방 하르크", "en": "Torvan Hark"}}},

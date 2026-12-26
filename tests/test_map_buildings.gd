@@ -7,7 +7,7 @@ const Style := preload("res://scenes/battle/building_styles.gd")
 const TerrainRuin := preload("res://scenes/battle/terrain_ruin.gd")
 const MapAir := preload("res://scenes/battle/map_air.gd")
 
-const MAPS := ["amber_fields", "vartan_march", "house_of_evening", "ashbrook_vale", "fallen_watch", "sunken_ruin", "ember_road", "camp"]
+const MAPS := ["amber_fields", "vartan_march", "house_of_evening", "ashbrook_vale", "fallen_watch", "tithe_cells", "sunken_ruin", "ember_road", "camp"]
 const ROWS := ["..........", ".#######..", ".#.....#..", ".#.....#..", ".#.....#..", ".###.###..", "..........", ".........."]
 
 

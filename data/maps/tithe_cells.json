@@ -1,0 +1,469 @@
+{
+ "schema": "map_v2",
+ "id": "tithe_cells",
+ "name": {"ko": "초소 지하 감방", "en": "The Cells Below the Watch"},
+ "note_ko": "튜토리얼(2026-12-26). 바르탄의 수금꾼들이 경계로 넘길 사람을 모아 두는 지하 감방 — 플레이어는 까닭을 모른다(첫 시간에는 바르탄 이름을 말하지 않는다). 감방 → 복도(등 돌린 간수) → 압수품 창고 → 초소 → 기름 창고 → 무너진 통로 → 계단 → fallen_watch. 깃발 tc_*.",
+ "area_level": 1,
+ "size": [48, 30],
+ "seed": 1701,
+ "light": "dim",
+ "spawns": [
+  {"id": "fighter", "cell": [4, 4], "facing": [0, 1]},
+  {"id": "tithe_cells_entry", "cell": [5, 4]},
+  {
+   "id": "tis",
+   "cell": [9, 4],
+   "team": "neutral",
+   "facing": [-1, 0],
+   "dialogue": "tc_tis",
+   "story_id": "tis",
+   "companion": {"class": "rogue", "build": {"background": "charlatan", "skills": ["acrobatics", "perception", "investigation", "stealth"]}, "name": {"ko": "티스 마르로우", "en": "Tis Marlowe"}}
+  },
+  {
+   "id": "gaoler",
+   "cell": [20, 8],
+   "monster": "tithe_collector",
+   "faction": "tc_gaol",
+   "facing": [1, 0],
+   "name": {"ko": "졸린 간수", "en": "Drowsy Gaoler"},
+   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a", "head": {"shape": "hood", "color": "#4a4238"}}
+  },
+  {
+   "id": "collector_a",
+   "cell": [32, 7],
+   "monster": "tithe_collector",
+   "faction": "tc_guard",
+   "facing": [0, 1],
+   "name": {"ko": "수금꾼", "en": "Collector"},
+   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a"}
+  },
+  {
+   "id": "collector_b",
+   "cell": [35, 10],
+   "monster": "tithe_collector",
+   "faction": "tc_guard",
+   "facing": [0, -1],
+   "name": {"ko": "수금꾼", "en": "Collector"},
+   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a", "hair": "#8a5a2a"}
+  },
+  {
+   "id": "carter",
+   "cell": [30, 18],
+   "monster": "tithe_collector",
+   "faction": "tc_oil",
+   "facing": [1, 0],
+   "name": {"ko": "짐꾼", "en": "Carter"},
+   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a", "hair": "#2a2420"}
+  },
+  {
+   "id": "lookout",
+   "cell": [42, 18],
+   "monster": "bandit",
+   "faction": "tc_oil",
+   "facing": [-1, 0],
+   "name": {"ko": "다락의 쇠뇌잡이", "en": "Loft Crossbowman"},
+   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a"}
+  },
+  {
+   "id": "foreman",
+   "cell": [36, 18],
+   "monster": "tithe_collector",
+   "faction": "tc_oil",
+   "facing": [0, -1],
+   "name": {"ko": "수금꾼 조장", "en": "Head Collector"},
+   "look": {"tunic": "#6a5a3a", "armor": "leather", "outfit_parts": ["scarf"], "accent": "#b8903a", "head": {"shape": "hood", "color": "#7a3a2a"}},
+   "when": ["tc_tis_joined"]
+  },
+  {
+   "id": "corin",
+   "cell": [9, 21],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "tc_prisoners",
+   "facing": [0, 1],
+   "dialogue": "tc_trapped",
+   "name": {"ko": "들보에 깔린 남자", "en": "The Man Under the Beam"},
+   "look": {"skin": "#c8a080", "hair": "#4a3020", "tunic": "#7a6a50", "outfit_parts": ["shawl"], "accent": "#8a7a5a"},
+   "story_id": "tc_corin",
+   "when": ["!tc_freed_corin", "!dead_tc_corin"]
+  },
+  {
+   "id": "bessa",
+   "cell": [10, 21],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "tc_prisoners",
+   "facing": [-1, 0],
+   "dialogue": "tc_trapped",
+   "name": {"ko": "돌을 파내는 아이", "en": "The Child Digging"},
+   "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#6a5a6a", "hair_style": "hair_braid", "outfit_parts": ["scarf"], "accent": "#a84038"},
+   "when": ["!tc_freed_corin"]
+  }
+ ],
+ "transitions": [
+  {"cell": [3, 24], "to": "fallen_watch", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}},
+  {"cell": [4, 24], "to": "fallen_watch", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}},
+  {"cell": [5, 24], "to": "fallen_watch", "spawn": "cells_entry", "name": {"ko": "계단을 올라 밖으로", "en": "Up the stairs and out"}}
+ ],
+ "discoveries": [
+  {"zone": "belongings", "size": "small", "name": {"ko": "압수품 창고", "en": "The Confiscation Room"}},
+  {"zone": "guardroom", "size": "small", "name": {"ko": "수금꾼의 방", "en": "The Collectors' Room"}},
+  {"zone": "ledger_room", "size": "small", "name": {"ko": "장부방", "en": "The Ledger Room"}},
+  {"zone": "oil_store", "size": "small", "name": {"ko": "기름 창고", "en": "The Oil Store"}},
+  {"zone": "fallen_way", "size": "small", "name": {"ko": "무너진 통로", "en": "The Fallen Passage"}}
+ ],
+ "zone_rewards": [{"zone": "guardroom", "step": "combat_close_major"}, {"zone": "oil_store", "step": "combat_close_main"}],
+ "flag_effects": [{"flag": "tc_cell_open", "effects": [{"type": "unlock", "object": "cell_a"}, {"type": "mark", "object": "cell_a", "text": {"ko": "열린 감방 문", "en": "The open cell door"}}]}],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "air": {"motes": [["dust", 2]], "density": 0.8, "haze": 0.08, "mist_col": [0.6, 0.52, 0.42], "mist": [0.8, 1.2, 0.15, 0.03]},
+  "moods": [
+   {"exposure": 1.06, "tint": [1.06, 0.98, 0.88], "shadow": [0.66, 0.7, 0.86]},
+   {"zone": "oil_store", "exposure": 1.04, "tint": [1.12, 0.98, 0.82], "shadow": [0.7, 0.66, 0.76]},
+   {"zone": "fallen_way", "exposure": 1.0, "tint": [0.94, 0.98, 1.06], "shadow": [0.62, 0.7, 0.88]}
+  ],
+  "surround": {"biome": "cave"},
+  "props": []
+ },
+ "layers": [
+  {"type": "fill", "material": "stone", "floor": "ground_rock", "height": 2},
+  {"type": "region", "note_ko": "감방 터", "points": [[1, 1], [47, 1], [47, 29], [1, 29]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [47, 0], [47, 29], [0, 29], [0, 0]], "material": "stone"}
+ ],
+ "houses": [
+  {
+   "id": "cells",
+   "note_ko": "초소 지하 — 감방 셋·복도·압수품 창고·초소·장부방·기름 창고·무너진 통로",
+   "at": [1, 1],
+   "base": 2,
+   "style": "dungeon",
+   "material": "stone",
+   "roof": {"type": "flat", "key": "slate", "rise": 0.2},
+   "storeys": [
+    {
+     "rows": [
+      "##############################################",
+      "#.....#.....#.....#########...........#......#",
+      "#...........#.....#########...........#......#",
+      "#...........#.....#########...........#......#",
+      "#.....#.....#.....#########...........#......#",
+      "#..d..#..d..#..d..########............#......#",
+      "#........................#............d......#",
+      "#........................d............#......#",
+      "#........................#............########",
+      "#####d####################............########",
+      "#.........################............########",
+      "#.........################............########",
+      "#.........################............########",
+      "################################d#############",
+      "#..................#..................1222222#",
+      "#..................#..................1222222#",
+      "#..................#...................222222#",
+      "#..................#...................222222#",
+      "#..................#...................222222#",
+      "#..................d...................222222#",
+      "#..................#..................1222222#",
+      "#..................#..................1222222#",
+      "##########....################################",
+      "#..................###########################",
+      "#..................###########################",
+      "#..................###########################",
+      "#..................###########################",
+      "##############################################"
+     ],
+     "level": 3,
+     "wall_h": 2.0,
+     "floor": "paver",
+     "name": {"ko": "초소 지하 감방", "en": "The Cells Below the Watch"},
+     "props": [
+      ["bars", "panel", 1, 5],
+      ["bars", "panel", 4, 5],
+      ["bars", "panel", 5, 5],
+      ["bars", "panel", 7, 5],
+      ["bars", "panel", 8, 5],
+      ["bars", "rusty", 10, 5],
+      ["bars", "panel", 11, 5],
+      ["bars", "rusty", 13, 5],
+      ["bars", "panel", 14, 5],
+      ["bars", "bent", 16, 5],
+      ["bars", "panel", 17, 5],
+      ["bars", "post", 6, 2],
+      ["bars", "post", 6, 3],
+      ["straw_pile", "a", 1, 1, "walk"],
+      ["water_bucket", "empty", 5, 1],
+      ["straw_scatter", "b", 3, 3, "walk"],
+      ["straw_pile", "b", 11, 1, "walk"],
+      ["blanket", "folded", 10, 2, "walk"],
+      ["skeleton_chained", "base", 15, 1],
+      ["straw_scatter", "dung", 14, 3, "walk"],
+      ["water_bucket", "toppled", 17, 4, "walk"],
+      ["drag_marks", "a", 12, 7, "walk"],
+      ["puddle", "small", 8, 8, "walk"],
+      ["mud_stain", "wet", 15, 7, "walk"],
+      ["barrel", "water", 24, 8],
+      ["cobweb", "corner_l", 1, 6, "walk"],
+      ["crate", "stack", 2, 10],
+      ["sack", "pile", 3, 10],
+      ["sack", "full", 9, 12],
+      ["weapon_rack", "half", 9, 10],
+      ["long_table", "empty", 29, 4],
+      ["bench", "base", 29, 3],
+      ["bench", "base", 29, 5],
+      ["bunk_bed", "made", 27, 1],
+      ["bunk_bed", "messy", 30, 1],
+      ["key_rack", "few", 34, 1],
+      ["barrel", "stack", 37, 12],
+      ["crate", "broken", 27, 12],
+      ["weapon_rack", "empty", 37, 1],
+      ["straw_scatter", "a", 33, 9, "walk"],
+      ["desk", "cluttered", 41, 2],
+      ["chair", "s", 41, 1],
+      ["bookshelf", "half", 44, 1],
+      ["sack", "pile", 44, 5],
+      ["sack", "slumped", 43, 5],
+      ["sack", "open", 40, 5, "walk"],
+      ["papers", "stack", 43, 2, "walk"],
+      ["keg_rack", "full", 22, 14],
+      ["keg_rack", "full", 26, 14],
+      ["barrel", "stack", 20, 14],
+      ["barrel", "stack", 44, 14],
+      ["crate", "stack", 44, 21],
+      ["cart", "broken", 22, 21],
+      ["mine_support", "sagging", 36, 21],
+      ["rope_coil", "stack", 43, 21],
+      ["puddle", "medium", 25, 18, "walk"],
+      ["ground_crack", "a", 30, 17, "walk"],
+      ["ceiling_block", "bloody", 4, 15],
+      ["ceiling_block", "dust", 6, 16],
+      ["ceiling_block", "fallen", 3, 17],
+      ["ceiling_block", "bloody", 8, 17],
+      ["collapsed_timber", "rafters", 4, 19],
+      ["ceiling_block", "dust", 2, 20],
+      ["ceiling_block", "fallen", 15, 20],
+      ["debris_wood", "planks", 11, 16, "walk"],
+      ["debris_wood", "splinters", 13, 19, "walk"],
+      ["fallen_plaster", "lath", 10, 18, "walk"],
+      ["fallen_plaster", "lath", 6, 20, "walk"],
+      ["mine_support", "sagging", 12, 14],
+      ["mine_support", "collapsed", 7, 19],
+      ["ground_crack", "wide", 10, 21, "walk"],
+      ["ground_crack", "c", 14, 17, "walk"],
+      ["rubble", "large", 1, 15],
+      ["rubble", "brick_large", 17, 14],
+      ["stairs_up", "worn", 3, 23, "walk"],
+      ["ceiling_block", "bloody", 7, 23],
+      ["fallen_plaster", "lath", 8, 25, "walk"],
+      ["barrel", "broken", 17, 23],
+      ["cobweb", "corner_r", 18, 14, "walk"],
+      ["torch_stand", "fallen", 15, 24, "walk"]
+     ],
+     "zones": [
+      {"id": "cell_row", "rect": [1, 1, 24, 8]},
+      {"id": "belongings", "rect": [1, 10, 9, 3]},
+      {"id": "guardroom", "rect": [26, 1, 12, 12]},
+      {"id": "ledger_room", "rect": [39, 1, 6, 7]},
+      {"id": "oil_store", "rect": [20, 14, 25, 8]},
+      {"id": "fallen_way", "rect": [1, 14, 18, 8]},
+      {"id": "way_out", "rect": [1, 23, 18, 4]}
+     ],
+     "light_sources": [
+      {"id": "glow_corr", "cell": [21, 6], "bright": 4, "dim": 5},
+      {"id": "glow_cell", "cell": [9, 7], "bright": 3, "dim": 5},
+      {"id": "glow_store", "cell": [4, 11], "bright": 3, "dim": 4},
+      {"id": "glow_guard", "cell": [32, 6], "bright": 6, "dim": 5},
+      {"id": "glow_ledger", "cell": [42, 3], "bright": 4, "dim": 3},
+      {"id": "glow_oil_a", "cell": [31, 16], "bright": 4, "dim": 4},
+      {"id": "glow_oil_b", "cell": [41, 18], "bright": 4, "dim": 4},
+      {"id": "glow_way", "cell": [12, 15], "bright": 3, "dim": 5},
+      {"id": "day_way", "cell": [3, 24], "bright": 4, "dim": 6}
+     ],
+     "objects": [
+      {
+       "id": "cell_a",
+       "cell": [3, 5],
+       "material": "metal",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.iron_barred",
+       "door": {"open": false, "art_closed": "locked_door.iron_barred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_barred"},
+       "lock": {"dc": 10, "key": "tc_ring", "locked": true}
+      },
+      {
+       "id": "cell_b",
+       "cell": [9, 5],
+       "material": "metal",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.iron_unbarred",
+       "door": {"open": false, "art_closed": "locked_door.iron_unbarred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_unbarred"}
+      },
+      {
+       "id": "cell_c",
+       "cell": [15, 5],
+       "material": "metal",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.iron_unbarred",
+       "door": {"open": false, "art_closed": "locked_door.iron_unbarred", "art_open": "locked_door.open", "art_locked": "locked_door.iron_unbarred"}
+      },
+      {
+       "id": "belongings_door",
+       "cell": [5, 9],
+       "material": "wood",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.wood_chained",
+       "door": {"open": false, "art_closed": "locked_door.wood_chained", "art_open": "locked_door.open", "art_locked": "locked_door.wood_chained"},
+       "lock": {"dc": 10, "key": "tc_ring", "locked": true}
+      },
+      {
+       "id": "guard_door",
+       "cell": [25, 7],
+       "material": "wood",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.wood_unlocked",
+       "door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_unlocked"}
+      },
+      {
+       "id": "ledger_door",
+       "cell": [38, 6],
+       "material": "wood",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.wood_unlocked",
+       "door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_unlocked"}
+      },
+      {
+       "id": "oil_door",
+       "cell": [32, 13],
+       "material": "wood",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.wood_unlocked",
+       "door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_unlocked"}
+      },
+      {
+       "id": "way_door",
+       "cell": [19, 19],
+       "material": "wood",
+       "hp": 18,
+       "ac": 15,
+       "blocks_movement": true,
+       "art": "locked_door.wood_unlocked",
+       "door": {"open": false, "art_closed": "locked_door.wood_unlocked", "art_open": "locked_door.open", "art_locked": "locked_door.wood_unlocked"}
+      },
+      {
+       "id": "loose_bar",
+       "cell": [2, 5],
+       "material": "metal",
+       "hp": 30,
+       "ac": 19,
+       "blocks_movement": true,
+       "art": "bars.rusty",
+       "lever": {
+        "on": false,
+        "verb": {"ko": "녹슨 창살을 힘으로 휘기", "en": "Bend the rusted bars"},
+        "art_off": "bars.rusty",
+        "art_on": "bars.bent",
+        "links": [{"flag": "tc_cell_open", "do": "on", "note": {"ko": "창살이 휘면서 문의 걸쇠까지 빠집니다", "en": "The bars bend, and the latch comes out with them"}}],
+        "once": true,
+        "check": {"ability": "str", "skill": "athletics", "dc": 10}
+       }
+      },
+      {"id": "key_hook", "cell": [17, 6], "material": "wood", "hp": 6, "ac": 12, "blocks_movement": true, "art": "key_rack.few", "loot": {"tc_ring": 1}},
+      {"id": "belongings_chest", "cell": [7, 10], "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.closed", "art_open": "chest.open", "loot": {"potion_of_healing": 1}},
+      {"cell": [36, 11], "id": "guard_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 2, "potion_of_healing": 1, "gold": 12}},
+      {"cell": [43, 14], "id": "oil_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_healing": 1, "oil_flask": 2}},
+      {"id": "oil_a", "cell": [33, 17], "material": "wood", "hp": 4, "ac": 12, "weight_kg": 60, "blocks_movement": true, "art": "barrel.intact", "contents": {"surface": "oil", "radius": 1}},
+      {"id": "oil_b", "cell": [36, 19], "material": "wood", "hp": 4, "ac": 12, "weight_kg": 60, "blocks_movement": true, "art": "barrel.intact", "contents": {"surface": "oil", "radius": 1}},
+      {"id": "oil_c", "cell": [27, 20], "material": "wood", "hp": 4, "ac": 12, "weight_kg": 60, "blocks_movement": true, "art": "barrel.intact", "contents": {"surface": "oil", "radius": 1}},
+      {"id": "lamp_oil_a", "cell": [34, 16], "material": "glass", "hp": 3, "ac": 12, "blocks_movement": true, "art": "lantern.lit", "contents": {"surface": "fire", "radius": 1}},
+      {"id": "lamp_oil_b", "cell": [28, 19], "material": "glass", "hp": 3, "ac": 12, "blocks_movement": true, "art": "lantern.lit", "contents": {"surface": "fire", "radius": 1}},
+      {"cell": [37, 21], "id": "loft_steps", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 9}}
+     ],
+     "examines": [
+      {
+       "id": "cell_tally",
+       "cell": [14, 2],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 10,
+       "name": {"ko": "옆 감방의 벽", "en": "The Next Cell's Wall"},
+       "success": {
+        "text": {
+         "ko": "벽에 숫자가 새겨져 있습니다. 열넷까지 있고, 옆마다 다른 사람의 글씨로 이름이 붙어 있습니다. 끌려가기 전에 저마다 제 이름을 남긴 모양입니다. 열다섯째부터는 아직 비어 있습니다.",
+         "en": "Numbers are cut into the wall, one to fourteen, and beside each is a name in a different hand. They must have each left their own before they were taken. From fifteen on, the wall is still blank."
+        },
+        "unlock": ["tc_names"]
+       },
+       "fail": {
+        "text": {"ko": "벽에 숫자와 이름이 빼곡합니다. 너무 어두워서 다 읽을 수는 없지만, 글씨가 전부 다릅니다.", "en": "The wall is crowded with numbers and names. It's too dark to read them all, but no two are in the same hand."},
+        "unlock": ["tc_names"]
+       }
+      },
+      {
+       "id": "sack_ledger",
+       "cell": [41, 3],
+       "ability": "int",
+       "skill": "investigation",
+       "dc": 12,
+       "name": {"ko": "펼쳐진 장부", "en": "The Open Ledger"},
+       "success": {
+        "text": {
+         "ko": "「밀가루 열일곱 자루. 북쪽 길, 밤에만. 자루가 말을 하거든 재갈을 물릴 것.」 자루마다 키와 나이가 적혀 있습니다. 열일곱째 자루는 당신입니다. 맨 밑에는 밀 이삭 셋을 묶은 도장이 찍혀 있습니다.",
+         "en": "\"Seventeen sacks of flour. North road, by night only. If a sack talks, gag it.\" Beside each sack is a height and an age. The seventeenth sack is you. At the bottom is a seal: three ears of wheat, bound together."
+        },
+        "unlock": ["tc_ledger"]
+       },
+       "fail": {
+        "text": {
+         "ko": "「밀가루 열일곱 자루. 북쪽 길, 밤에만.」 그런데 자루마다 키와 나이가 적혀 있습니다. 맨 밑에는 밀 이삭 도장이 있습니다.",
+         "en": "\"Seventeen sacks of flour. North road, by night only.\" But every sack has a height and an age. At the bottom is a seal with ears of wheat."
+        },
+        "unlock": ["tc_ledger"]
+       }
+      },
+      {
+       "id": "oil_look",
+       "cell": [33, 14],
+       "ability": "wis",
+       "skill": "perception",
+       "dc": 10,
+       "name": {"ko": "기름 냄새", "en": "The Smell of Oil"},
+       "success": {
+        "text": {
+         "ko": "통 셋이 새고 있고, 바로 옆 바닥에 등잔이 놓여 있습니다. 저 등잔이 깨지면 이 방 한가운데가 불바다가 됩니다. 누가 그 옆에 서 있을 때면 더 좋겠습니다.",
+         "en": "Three barrels are leaking, and someone has left lamps on the floor right beside them. Break a lamp, and the middle of this room goes up. Best done when somebody is standing there."
+        },
+        "unlock": ["tc_oil"]
+       },
+       "fail": {"text": {"ko": "기름 냄새가 코를 찌릅니다. 불은 조심하는 편이 좋겠습니다.", "en": "The whole room reeks of oil. Best be careful with fire."}}
+      }
+     ],
+     "flags": [{"rect": [0, 0, 46, 28], "flags": ["no_camp"]}]
+    }
+   ]
+  }
+ ],
+ "confiscate": "belongings_chest",
+ "source": "original"
+}

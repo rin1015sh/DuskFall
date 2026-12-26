@@ -2,7 +2,9 @@
  "schema": "deed_v1",
  "note_ko": "큰 선택이 남기는 것. 깃발이 켜질 때 한 번 헤아린다. 새 선택에는 여기 한 줄을 더한다.",
  "deeds": [
-  {
+  {"id": "d_tc_freed", "flag": "tc_freed_corin", "marks": ["mercy", "freedom"], "text": {"ko": "무너지는 감옥에서 코린과 베사를 꺼냈다.", "en": "Pulled Corin and Bessa out of the falling cells."}, "source": "original"},
+    {"id": "d_tc_braced", "flag": "tc_braced", "marks": ["sacrifice"], "text": {"ko": "모르는 사람을 위해 들보를 등으로 받쳤다.", "en": "Took the weight of a beam for strangers."}, "source": "original"},
+    {
    "id": "d_goblins_resettled",
    "flag": "goblins_resettled",
    "marks": [

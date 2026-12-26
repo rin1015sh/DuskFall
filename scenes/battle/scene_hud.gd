@@ -351,6 +351,10 @@ func _build_ui() -> void:
 	root.add_child(narration)
 	root.add_child(s.dialog_ui.pages.letter)  # 양피지는 대화창·나레이터 상자 위에
 	EventBus.on_narrate.connect(narration.hear)
+	var tutor: Control = preload("res://scenes/ui/tutor_card.gd").new()  # 배움 카드
+	tutor.name = "tutor_card"
+	tutor.set("scene", s)
+	root.add_child(tutor)
 	s.notify = NotifyFeed.new()
 	root.add_child(s.notify)
 	s.defeat_win = DefeatScreen.new()

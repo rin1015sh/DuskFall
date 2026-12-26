@@ -1,0 +1,21 @@
+{
+  "$comment": "배움 카드(2026-12-26, scripts/rules/tutor.gd): 그 상황이 처음 왔을 때 한 번 보이는 짧은 설명",
+  "type": "object", "additionalProperties": false, "required": ["schema", "tutorials"],
+  "$defs": {"text": {"type": "object", "additionalProperties": false, "required": ["ko", "en"], "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}},
+  "properties": {
+    "schema": {"const": "tutorial_v1"}, "note_ko": {"type": "string"},
+    "tutorials": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "order", "when", "name", "text", "source"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "order": {"$comment": "여럿이 한꺼번에 맞으면 작은 것부터", "type": "integer"},
+        "name": {"$ref": "#/$defs/text"}, "text": {"$ref": "#/$defs/text"},
+        "icon": {"$comment": "행동 아이콘 열쇠(scenes/ui/action_icons.gd)", "type": "string"},
+        "when": {"$comment": "적힌 것이 모두 맞아야 한다", "type": "object", "additionalProperties": false, "properties": {
+          "map": {"type": "string"}, "zone": {"type": "string"},
+          "seen": {"$comment": "이 카드를 먼저 읽었어야", "type": "string"},
+          "requires": {"type": "array", "items": {"type": "string"}},
+          "combat": {"type": "boolean"}, "my_turn": {"type": "boolean"}, "round": {"type": "integer"},
+          "hurt": {"type": "boolean"}, "down": {"type": "boolean"}, "level_ready": {"type": "boolean"}}},
+        "source": {"const": "original"}}}}
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "monster_v1",
+  "id": "tithe_collector",
+  "name": {
+    "ko": "수금꾼",
+    "en": "Collector"
+  },
+  "size": "medium",
+  "creature_type": "humanoid",
+  "cr": 0,
+  "xp": 10,
+  "level": 1,
+  "xp_category": "combatant",
+  "proficiency_bonus": 2,
+  "ac": 11,
+  "hp": 8,
+  "speed_tiles": 6,
+  "abilities": {
+    "str": 11,
+    "dex": 11,
+    "con": 12,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+  },
+  "saves": {
+    "str": 0,
+    "dex": 0,
+    "con": 1,
+    "int": 0,
+    "wis": 0,
+    "cha": 0
+  },
+  "actions": [
+    {
+      "id": "cudgel",
+      "name": {
+        "ko": "몽둥이",
+        "en": "Cudgel"
+      },
+      "type": "attack",
+      "kind": "melee",
+      "bonus": 2,
+      "reach_tiles": 1,
+      "damage": [
+        {
+          "dice": "1d4+1",
+          "damage_type": "bludgeoning"
+        }
+      ]
+    }
+  ],
+  "weight_kg": 70,
+  "weight_note_ko": "사람 — 보통 체구.",
+  "sight_cone_tiles": 8,
+  "art": {
+    "image": "res://assets/actors/monsters/raider_cutthroat.webp",
+    "doll": {
+      "skin": "#c09070",
+      "hair": "#3a2a1e",
+      "tunic": "#5a4a3a",
+      "armor": "leather_armor",
+      "weapon": "club"
+    }
+  },
+  "source": "original",
+  "ai": {
+    "style": "skirmisher"
+  }
+}

@@ -325,6 +325,9 @@ func _apply(effects: Array) -> void:
 				var fac := str(e.get("faction", npc.faction if npc != null else ""))
 				if npc != null or fac != "":
 					pacify(world, fac, null if e.has("faction") else npc)
+			"hurt":
+				# 말하는 사람이 다친다(무너진 들보를 등으로 받친다). 이것으로 쓰러지지는 않는다
+				speaker.hp = maxi(1, speaker.hp - int(Dice.roll(str(e["dice"]))["total"]))
 			"weaken":
 				# 말로 힘을 깎는다(레오닉이 등불을 끈다 — 점등인 HP 절반, 2026-12-24)
 				if npc != null and not npc.dead:
@@ -343,7 +346,7 @@ func _apply(effects: Array) -> void:
 			"leave_party":
 				var PartyLeave: Variant = load("res://scripts/rules/party_leave.gd")
 				var who: Node = PartyLeave.find(world, str(e["who"])) if e.has("who") else npc
-				PartyLeave.leave(world, who, bool(e.get("stay", false)))
+				PartyLeave.leave(world, who, bool(e.get("stay", false)), bool(e.get("again", false)))
 			"travel":
 				world["pending_travel"] = {"to": str(e["to"]), "spawn": str(e.get("spawn", "return"))}  # 막 넘기(2026-12-18) — 맵 이동 칸과 같은 길
 			"law":

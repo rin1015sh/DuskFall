@@ -1,0 +1,16 @@
+{
+ "schema": "cutscene_v1",
+ "id": "cells_wake",
+ "map": "tithe_cells",
+ "on": {"arrive": true},
+ "set": ["tc_prisoner"],
+ "steps": [
+  {"cam": [4, 4], "zoom": 1.5, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 1.0, "text": {"ko": "당신은 길에서 붙잡혔습니다. 자루를 쓰고, 마차에 실리고, 계단을 내려왔습니다. 까닭은 아무도 말해 주지 않았습니다.", "en": "You were taken on the road. There was a sack over your head, then a cart, then stairs going down. Nobody told you why."}},
+  {"fade": 0, "fade_sec": 1.2, "wait": 1.2},
+  {"shake": 0.6, "sfx": "thunder", "wait": 1.6, "light": {"exposure": 1.4, "tint": [1.3, 0.95, 0.6]}, "light_sec": 0.1, "text": {"ko": "사흘째 밤, 땅 밑까지 [wave]꿀렁했습니다.[/wave] 땅이 흔들린 것이 아니었습니다. 흔들린 것은 [b]하늘[/b]이었습니다.", "en": "On the third night, everything gave a [wave]lurch,[/wave] even down here. It wasn't the ground that had moved. It was the [b]sky.[/b]"}},
+  {"light": {"exposure": 1.0, "tint": [1.06, 0.98, 0.88]}, "light_sec": 1.6, "wait": 1.2, "text": {"ko": "그리고 당신의 손등에 [gold]잿빛 반쪽 해[/gold]가 떠올랐습니다. 아프지는 않습니다.", "en": "And on the back of your hand, [gold]half a grey sun[/gold] came up. It doesn't hurt."}},
+  {"cam": [10, 5], "zoom": 1.0, "sec": 2.0, "title": {"ko": "초소 지하 감방", "en": "The Cells Below the Watch"}, "sub": {"ko": "해가 흔들린 밤", "en": "The night the sky lurched"}},
+  {"cam": [4, 4], "zoom": 1.0, "sec": 1.4}
+ ],
+ "source": "original"
+}

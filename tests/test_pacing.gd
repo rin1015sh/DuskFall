@@ -33,7 +33,7 @@ func test_arrival_fills_only_what_is_missing_once() -> void:
 
 func test_curve_only_rises_and_covers_story_maps() -> void:
 	var last := 0
-	for id: String in ["fallen_watch", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "old_observatory",
+	for id: String in ["tithe_cells", "fallen_watch", "ashbrook_vale", "ember_road", "vartan_march", "amber_fields", "house_of_evening", "old_observatory",
 			"seventh_gate", "olune_sanctum", "amber_garden", "calledan", "gnomon"]:
 		var p := RulesDB.get_entry("pacing", id)
 		assert_true(not p.is_empty(), id)

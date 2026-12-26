@@ -12,7 +12,8 @@ const SaveGame := preload("res://scripts/rules/save_game.gd")
 const SaveWindow := preload("res://scenes/ui/save_window.gd")
 const TitleArt := preload("res://scenes/ui/title_art.gd")
 const Panels := preload("res://scenes/ui/menu_panels.gd")
-const START_MAP := "fallen_watch"  # 새 게임 = 프롤로그 무너진 초소(이야기 1막 첫 맵)
+const START_MAP := "tithe_cells"  # 새 게임 = 초소 지하 감방(튜토리얼, 2026-12-26)
+const SKIP_MAP := "fallen_watch"  # 튜토리얼 건너뛰기 = 무너진 초소
 const DESCEND_SEC := 3.4  # 그림 600도트(폭포를 따라 내려감)
 
 var difficulty := "normal"
@@ -238,7 +239,7 @@ func _close_panel() -> void:
 
 ## 패널이 부른다: 새 게임 시작
 func start_new(map_id: String = START_MAP) -> void:
-	chosen.emit({"map": map_id, "difficulty": difficulty, "new_game": true})
+	chosen.emit({"map": map_id, "difficulty": difficulty, "new_game": true, "tutorial": map_id == START_MAP})
 
 
 ## 언어를 바꾼 뒤 글자 다시

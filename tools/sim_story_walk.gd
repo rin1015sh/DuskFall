@@ -87,7 +87,8 @@ func leader() -> Node:
 # ---------- 큰 흐름 ----------
 
 func run(order: Array) -> String:
-	_adopt(R["world_builder"].build("fallen_watch"), "fallen_watch")
+	# 새 게임과 같이 주인공 혼자 감방에서(2026-12-26)
+	_adopt(R["world_builder"].build(order[0], {"level": 1, "solo": true, "leader_spec": load("res://scripts/rules/character_builder.gd").default_spec(str(policy.get("class", "fighter")), 1)}), order[0])
 	for i in order.size():
 		var map: String = order[i]
 		if str(w["map_id"]) != map:
@@ -740,7 +741,7 @@ func _go_zone(z: String) -> void:
 
 func _minimal(map: String) -> void:
 	match map:
-		"fallen_watch", "ashbrook_vale", "ember_road", "vartan_march":
+		"tithe_cells", "fallen_watch", "ashbrook_vale", "ember_road", "vartan_march":
 			for c: Node in w["grid"].creatures():
 				if c.team == "neutral" and c.has_meta("companion_seen") == false and str(c.get_meta("dialogue", "")).begins_with("recruit_") and w["party"].size() < 4:
 					var at := _stand(w["grid"].cell_of(c), true)
@@ -813,6 +814,8 @@ func _report_stuck(to: String) -> void:
 
 ## 캠프: 동료마다 말을 걸고, 긴 휴식을 두 번(보급품이 모자라면 부분 휴식)해 이어지는 꿈·야영 대화를 본다
 func _camp() -> void:
+	if str(w["map_id"]) == "tithe_cells":
+		return  # 감방에서는 야영하지 않는다(맵 전체 no_camp)
 	var why: String = R["travel"].can_go_camp(w, leader())
 	if why != "":
 		# 캠프를 못 치는 자리(no_camp)면 가까운 다른 자리로

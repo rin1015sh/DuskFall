@@ -31,6 +31,7 @@
    ],
    "monsters": [
     "bandit",
+    "tithe_collector",
     "bandit_captain",
     "broker_trick",
     "salvage_diver",

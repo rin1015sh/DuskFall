@@ -332,6 +332,8 @@ static func take_loot(world: Dictionary, c: Node, cell: Vector2i, only: String =
 			stolen[item] = int(obj["loot"][item])
 			gain(world, item, int(obj["loot"][item]), c)  # 가져간 캐릭터에게
 			obj["loot"].erase(item)
+	if obj.has("seized"):
+		load("res://scripts/rules/confiscate.gd").give_back(world, c, obj)
 	update_load(c)
 	if obj.get("dropped", false) and obj["loot"].is_empty():
 		grid.remove_object(cell)  # 다 주운 떨어진 무더기는 없어진다

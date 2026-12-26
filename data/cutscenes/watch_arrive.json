@@ -3,6 +3,7 @@
  "id": "watch_arrive",
  "map": "fallen_watch",
  "on": {"arrive": true},
+ "requires": ["!tc_prisoner"],
  "steps": [
   {"cam": [8, 8], "zoom": 1.0, "cut": true, "fade": 1, "fade_sec": 0.0, "wait": 1.0, "text": {"ko": "그날 밤, 하늘이 한 번 [wave]꿀렁했습니다.[/wave]", "en": "That night, the sky gave a single [wave]lurch.[/wave]"}},
   {"wait": 2.6, "sfx": "far_bell"},

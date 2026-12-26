@@ -349,6 +349,7 @@
             "xp",
             "pacify",
             "weaken",
+            "hurt",
             "open_shop",
             "open_respec",
             "camp_revive",
@@ -422,6 +423,14 @@
         },
         "spawn": {
           "$comment": "travel: 들어갈 맵의 스폰 id(<x>_entry) 또는 wp:<길잡이 지점>",
+          "type": "string"
+        },
+        "again": {
+          "$comment": "leave_party: 다른 맵에서 다시 만난다(잠깐 함께한 사람)",
+          "type": "boolean"
+        },
+        "dice": {
+          "$comment": "hurt: 말하는 사람이 받는 피해",
           "type": "string"
         },
         "stay": {

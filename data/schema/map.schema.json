@@ -1683,6 +1683,10 @@
         }
       }
     },
+    "confiscate": {
+      "$comment": "새로 만든 파티의 장비·소지품이 든 물체 id(scripts/rules/confiscate.gd)",
+      "type": "string"
+    },
     "zone_rewards": {
       "type": "array",
       "items": {

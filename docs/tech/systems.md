@@ -220,3 +220,10 @@
 - **동료** 잡담 `banter.gd` + banters.json(화면은 on_gossip → town_life.gd) · 약속 `vows.gd` + vows.json(turn_manager가 전투 시작에 부른다) · 갈등은 대화 데이터 `companion_talk`(w9_clash.py의 `clash()` 하나로 한 쌍). 대화 노드 `says`(조건이 맞는 첫 글을 text 대신), 조건 `most:<동료>_<표식>`. 깃발 `wait_*`는 긴 휴식에 지워진다.
 - **연금술** `alchemy.gd` + recipes.json(id = 만들어지는 아이템), 창은 `scenes/ui/craft_window.gd`(소지품 창 [재료 섞기], 캡처 `--sheet=1 --craft=1`).
 - 사당의 싸움(2026-12-26): 맵 `zone_rewards`에 `when`(이 조건이 맞을 때만 정리를 본다)·`set`(정리하면 켤 깃발). 대화 효과 `hostile`의 `faction`이 말 상대의 세력과 다르면 그 세력만 덤빈다. 맵 `allies`로 함께 싸운 영입 대상(companion)은 쓰러져도 싸움 뒤 1 HP로 일어난다(allies.gd).
+
+## 감옥에서 시작 (2026-12-26)
+
+- 새 게임은 `WorldBuilder` 옵션 `solo` — 주인공 자리 말고 기본 파티 자리를 비운다.
+- 빼앗긴 짐 `scripts/rules/confiscate.gd`: 맵 `confiscate: "<물체 id>"`면 파티의 장비·소지품을 그 상자에 넣고(`seized`에 입었던 칸), 꺼내면 주인이 저절로 다시 입는다.
+- 잠깐 함께하는 사람: 대화 효과 `leave_party`에 `"again": true` — 이 맵에서만 사라진 것으로 적어 다른 맵에서 다시 만난다. 제 장비는 그대로 갖고 간다.
+- 대화 효과 `hurt {dice}`: 말하는 사람이 다친다. HP 1 밑으로는 내려가지 않는다.
