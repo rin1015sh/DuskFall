@@ -68,7 +68,9 @@
   {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[130, 17], [131, 17], [131, 19], [130, 19]], "flags": ["impassable"], "remove": true},
   {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[46, 12], [49, 12], [49, 14], [46, 14]], "flags": ["impassable"], "remove": true},
   {"type": "flags", "note_ko": "[불씨] 굴 입구 치움", "points": [[156, 14], [157, 14], [157, 16], [156, 16]], "flags": ["impassable"], "remove": true},
-  {"type": "path", "note_ko": "[천 계단] 수도원 가는 옛 돌길", "points": [[61, 19], [58.5, 15], [57, 9], [57, 0.5]], "width": 2.2, "material": "stone", "floor": "floor_cobble"}
+  {"type": "path", "note_ko": "[천 계단] 수도원 가는 옛 돌길", "points": [[61, 19], [58.5, 15], [57, 9], [57, 0.5]], "width": 2.2, "material": "stone", "floor": "floor_cobble"},
+  {"type": "flags", "note_ko": "[숯굽는 숲] 길 치움", "points": [[24, 1], [29, 1], [31, 14], [31, 36], [27, 36], [27, 14]], "flags": ["impassable"], "remove": true},
+  {"type": "path", "note_ko": "[숯굽는 숲] 북쪽으로 가는 숯쟁이 길", "points": [[26, 1], [28, 12], [29, 24], [29, 34]], "width": 2.2, "material": "earth", "floor": "floor_dirt"}
  ],
  "spawns": [
   {"id": "rund", "cell": [18, 68], "monster": "commoner", "team": "neutral", "faction": "courier", "facing": [0, 1], "name": {"ko": "다친 전령", "en": "An Injured Courier"}, "dialogue": "sq_rund", "look": {"skin": "#d8b090", "hair": "#5a3a24", "tunic": "#3e5a7a", "weapon": ""}},
@@ -94,14 +96,16 @@
   {"id": "den_wolf_c", "cell": [11, 33], "monster": "wolf", "faction": "den_wolves"},
   {"id": "noonhold_entry", "cell": [57, 4]},
   {"id": "kiln_man", "cell": [24, 64], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [-1, 0], "name": {"ko": "숯쟁이 도반", "en": "Dovan the Charcoal Burner"}, "dialogue": "kiln_couple", "look": {"skin": "#c89068", "hair": "#4a4038", "tunic": "#3a3430", "weapon": ""}},
-  {"id": "kiln_wife", "cell": [22, 65], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [1, 0], "name": {"ko": "숯쟁이 메라", "en": "Mera the Charcoal Burner"}, "dialogue": "kiln_couple", "look": {"skin": "#d8a078", "hair": "#6a4a30", "tunic": "#5a4638", "weapon": ""}}
+  {"id": "kiln_wife", "cell": [22, 65], "monster": "commoner", "team": "neutral", "faction": "kiln", "facing": [1, 0], "name": {"ko": "숯쟁이 메라", "en": "Mera the Charcoal Burner"}, "dialogue": "kiln_couple", "look": {"skin": "#d8a078", "hair": "#6a4a30", "tunic": "#5a4638", "weapon": ""}},
+  {"id": "charcoal_entry", "cell": [26, 4]}
  ],
  "waypoints": [
   {"id": "hill_foot", "cell": [8, 72], "name": {"ko": "언덕길 들머리", "en": "Hill Road Foot"}},
   {"id": "pass_south", "cell": [26, 57], "name": {"ko": "협로 남쪽", "en": "Below the Pass"}},
   {"id": "wreck_lane", "cell": [56, 24], "name": {"ko": "불탄 마차 앞", "en": "By the Burned Wagons"}},
   {"id": "march_gate", "cell": [72, 11], "name": {"ko": "바르탄 쪽 고갯마루", "en": "Crest toward Vartan"}},
-  {"id": "thousand_steps", "cell": [57, 7], "name": {"ko": "천 계단 어귀", "en": "The Thousand Steps"}}
+  {"id": "thousand_steps", "cell": [57, 7], "name": {"ko": "천 계단 어귀", "en": "The Thousand Steps"}},
+  {"id": "charcoal_track", "cell": [28, 10], "name": {"ko": "숯쟁이 길 어귀", "en": "The Burners' Track"}}
  ],
  "transitions": [
   {"cell": [2, 76], "to": "ashbrook_vale", "spawn": "ember_road_entry", "name": {"ko": "잿개울 골짜기로", "en": "To Ashbrook Vale"}},
@@ -111,7 +115,10 @@
   {"cell": [78, 8], "to": "vartan_march", "spawn": "ember_road_entry", "name": {"ko": "바르탄 영지로", "en": "To the Vartan March"}},
   {"cell": [56, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
   {"cell": [57, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
-  {"cell": [58, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}}
+  {"cell": [58, 1], "to": "noonhold", "spawn": "ember_entry", "name": {"ko": "천 계단으로", "en": "To the Thousand Steps"}},
+  {"cell": [25, 1], "to": "charcoal_wood", "spawn": "ember_entry", "name": {"ko": "숯굽는 숲으로", "en": "To Charcoal Wood"}},
+  {"cell": [26, 1], "to": "charcoal_wood", "spawn": "ember_entry", "name": {"ko": "숯굽는 숲으로", "en": "To Charcoal Wood"}},
+  {"cell": [27, 1], "to": "charcoal_wood", "spawn": "ember_entry", "name": {"ko": "숯굽는 숲으로", "en": "To Charcoal Wood"}}
  ],
  "source": "original",
  "art": {
@@ -505,7 +512,8 @@
   {"id": "den_bones", "cell": [19, 30], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "갉힌 뼈", "en": "Gnawed Bones"}, "fail": {"text": {"ko": "뼈가 수북이 쌓였고 이빨 자국이 깊은데, 무엇의 뼈인지는 가려내지 못하겠습니다. 굴 안쪽에서 가느다란 숨소리가 들립니다.", "en": "The bones are piled high and deeply gnawed, but you can't make out what they belonged to. From further inside you hear small, thin breathing."}}, "success": {"text": {"ko": "사람 뼈인가 했는데 소와 사슴의 뼈입니다. 이 늑대들은 사람을 피해 온 겁니다. 굴 안쪽에는 새끼들이 있습니다.", "en": "You feared these were human, but they're cattle and deer. The wolves have been keeping away from people. There are pups further in."}}},
   {"id": "burrow_marks", "cell": [147, 11], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "한 방향으로 난 발자국", "en": "Tracks Running One Way"}, "success": {"text": {"ko": "늑대 발자국이 모두 서쪽으로만 나 있으니, 사냥하러 다닌 길이 아니라 달아난 길입니다. 불이 산을 타던 밤, 늑대들은 새끼를 물고 이 굴로 빠져나온 겁니다.", "en": "Every one of these wolf tracks points west, so this was no hunting trail. They were running away. The night the fire climbed the mountain, they carried their pups out through here."}}, "fail": {"text": {"ko": "발자국이 서로 밟고 밟혀 있는 것을 보니 여러 마리가 한꺼번에 지나갔습니다. 무엇이 그렇게 급했는지는 흙만 봐서는 모르겠군요.", "en": "The tracks trample over one another, so a good many animals came through all at once. You can't tell from the dirt what they were in such a hurry about."}}},
   {"id": "hanging_wagon", "cell": [68, 32], "ability": "int", "skill": "investigation", "dc": 10, "name": {"ko": "벼랑에 걸린 마차", "en": "The Wagon on the Edge"}, "success": {"text": {"ko": "밧줄 두 가닥이 십오 년째 마차를 붙들고 있습니다. 짐칸에는 이름표가 달린 신발이 가지런히 놓여 있네요. 아이 것이 넷이고, 어른 것이 하나입니다.", "en": "Two ropes have been holding this wagon for fifteen years. In the bed, shoes with name tags are set out in a neat row. Four of them are a child's size, and one is a grown-up's."}}, "fail": {"text": {"ko": "마차가 벼랑 밖으로 반쯤 나가 있습니다. 당신이 다가설 때마다 밧줄이 삐걱거려서, 짐칸은 들여다보지 못했습니다.", "en": "The wagon hangs halfway out over the edge. The ropes groan every time you step closer, so you never get near enough to look into the bed."}}},
-  {"id": "noon_milestone", "cell": [59, 12], "ability": "int", "skill": "religion", "dc": 9, "name": {"ko": "해를 새긴 이정표", "en": "A Milestone Carved with a Sun"}, "success": {"text": {"ko": "이정표에 「한낮 수도원 — 천 계단. 브란의 집에는 저녁이 없다.」라고 적혀 있고, 밑에 새로 판 글이 있습니다. 「손등에 표식 든 이는 올라오라. 정오가 태워 준다.」 그 밑에는 누가 숯으로 서툴게 써 놓았습니다. 「내려온 사람 못 봄.」", "en": "The milestone reads \"Noonhold. A thousand steps. In Bran's house there is no evening.\" Fresh letters have been cut below that. \"You who bear the mark on your hand, come up. Noon will burn it away.\" And under those, someone has scrawled in charcoal. \"Never seen one come down.\""}, "unlock": ["nh_heard_road"]}, "fail": {"text": {"ko": "해를 새긴 이정표에 「한낮 수도원 — 천 계단」이라고 적혀 있습니다. 그 밑은 끌 자국과 숯 글씨가 겹쳐서 둘 다 알아볼 수가 없습니다.", "en": "The milestone is carved with a sun, and it reads \"Noonhold. A thousand steps.\" Below that, chisel marks and charcoal run over each other, and you can't read either one."}}}
+  {"id": "noon_milestone", "cell": [59, 12], "ability": "int", "skill": "religion", "dc": 9, "name": {"ko": "해를 새긴 이정표", "en": "A Milestone Carved with a Sun"}, "success": {"text": {"ko": "이정표에 「한낮 수도원 — 천 계단. 브란의 집에는 저녁이 없다.」라고 적혀 있고, 밑에 새로 판 글이 있습니다. 「손등에 표식 든 이는 올라오라. 정오가 태워 준다.」 그 밑에는 누가 숯으로 서툴게 써 놓았습니다. 「내려온 사람 못 봄.」", "en": "The milestone reads \"Noonhold. A thousand steps. In Bran's house there is no evening.\" Fresh letters have been cut below that. \"You who bear the mark on your hand, come up. Noon will burn it away.\" And under those, someone has scrawled in charcoal. \"Never seen one come down.\""}, "unlock": ["nh_heard_road"]}, "fail": {"text": {"ko": "해를 새긴 이정표에 「한낮 수도원 — 천 계단」이라고 적혀 있습니다. 그 밑은 끌 자국과 숯 글씨가 겹쳐서 둘 다 알아볼 수가 없습니다.", "en": "The milestone is carved with a sun, and it reads \"Noonhold. A thousand steps.\" Below that, chisel marks and charcoal run over each other, and you can't read either one."}}},
+  {"id": "charcoal_track_sign", "cell": [29, 30], "ability": "wis", "skill": "survival", "dc": 9, "name": {"ko": "숯 부스러기가 떨어진 길", "en": "A Trail of Charcoal Crumbs"}, "success": {"text": {"ko": "북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 숯을 실은 썰매가 여러 번 [b]북쪽으로[/b] 갔습니다. 돌아온 자국에는 숯이 없는데도 더 깊습니다. 빈 썰매가 아니라 사람을 태우고 온 것입니다.", "en": "Crumbs of charcoal lie along the track that runs north. A loaded sled has gone [b]north[/b] many times. There's no charcoal on the return trail, yet the ruts are deeper. The sled wasn't empty. It was carrying people."}, "unlock": ["cw_sled_seen"]}, "fail": {"text": {"ko": "북쪽으로 난 길에 숯 부스러기가 떨어져 있습니다. 저 너머 나무들 위로 연기 네 줄기가 보입니다. 하나는 아주 가늡니다.", "en": "Crumbs of charcoal lie along the track that runs north. Beyond the trees you can see smoke rising in several columns. One is very thin."}}}
  ],
  "discoveries": [
   {"zone": "ambush", "size": "medium", "name": {"ko": "바위 협로", "en": "The Rock Pass"}},

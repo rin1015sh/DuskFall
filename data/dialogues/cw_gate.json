@@ -1,0 +1,21 @@
+{
+  "schema": "dialogue_v1",
+  "id": "cw_gate",
+  "note_ko": "숯굽는 숲 진영 문 — 들여보내는 까닭을 말해야 한다.",
+  "starts": [{"requires": ["cw_deal"], "node": "deal"}, {"requires": ["cw_let_in"], "node": "inside"}],
+  "speaker": {"ko": "문지기 우그", "en": "Ugg the Gatekeeper"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "말뚝 문 앞에서 버그베어가 앞발을 내밉니다. 「[stern]멈춰.[/stern] 암호.」 한참 있다가 덧붙입니다. 「…암호가 뭔지는 나도 몰라. 오늘은 아무도 안 알려 줬어.」", "en": "A bugbear sticks out a paw in front of the gate. \"[stern]Halt.[/stern] Password.\" After a long pause he adds, \"...I don't know what the password is, either. Nobody told me today.\""}, "options": [{"text": {"ko": "숯을 사러 왔어. 대장하고 이야기하고 싶은데.", "en": "I'm here to buy charcoal. I want to talk to your captain."}, "goto": "buy"}, {"text": {"ko": "북쪽 겨울 이야기를 하러 왔어.", "en": "I came to talk about the winter up north."}, "requires": ["cw_mittens"], "goto": "winter"}, {"text": {"ko": "그럼 암호는 '암호'네.", "en": "Then the password must be 'password.'"}, "favor": {"tis": 1, "orso": 1}, "goto": "pw"}, {"text": {"ko": "비켜.", "en": "Move."}, "goto": "move"}, {"text": {"ko": "(돌아간다)", "en": "(Turn back)"}, "goto": "leave"}]},
+    {"id": "buy", "text": {"ko": "「사는 거야? 뺏는 거 말고?」 우그가 뒤를 보고 외칩니다. 「대장! [shout]손님이래![/shout]」 안에서 짧은 대답이 옵니다. 우그가 옆으로 비킵니다. 「무기는 칼집에. 안 그러면 내가 혼나.」", "en": "\"You mean buy? Not steal?\" Ugg turns and shouts, \"Captain! [shout]Customers!\"[/shout] A short answer comes from inside, and he steps aside. \"Keep your weapons put away. If you don't, I'm the one who gets yelled at.\""}, "effects": [{"type": "set_flag", "flag": "cw_let_in"}], "end": true},
+    {"id": "winter", "text": {"ko": "우그의 귀가 천천히 내려갑니다. 「[slow]…아는구나.[/slow] 들어가. 대장은 불 옆에 있어.」", "en": "Ugg's ears slowly go down. \"[slow]...So you know.[/slow] Go on in. The captain's by the fire.\""}, "effects": [{"type": "set_flag", "flag": "cw_let_in"}], "end": true},
+    {"id": "pw", "text": {"ko": "우그가 아주 오래 생각합니다. 「[surprise]맞는 것 같은데.[/surprise]」 문이 열립니다.", "en": "Ugg thinks about this for a very long time. \"[surprise]That sounds right.\"[/surprise] The gate opens."}, "effects": [{"type": "set_flag", "flag": "cw_let_in"}], "end": true},
+    {"id": "move", "text": {"ko": "「싫어.」 우그가 망치를 듭니다. 「할 거야? 진짜로?」", "en": "\"No.\" Ugg lifts his hammer. \"You want to do this? Really?\""}, "options": [{"text": {"ko": "(무기를 뽑는다)", "en": "(Draw your weapon)"}, "goto": "war"}, {"text": {"ko": "…아니.", "en": "...No."}, "goto": "leave"}]},
+    {"id": "war", "text": {"ko": "「[shout]적이다! 암호 틀린 적![/shout]」", "en": "\"[shout]Enemies! Enemies who don't know the password!\"[/shout]"}, "effects": [{"type": "hostile"}], "end": true},
+    {"id": "inside", "text": {"ko": "「대장은 불 옆에 있어. 웃기지 마. 나도 해 봤는데 안 웃어.」", "en": "\"Captain's by the fire. Don't try to make him laugh. I've tried. He won't.\""}, "end": true},
+    {"id": "deal", "text": {"ko": "「[grin]이제 암호 있어. '이틀 굽고 하루 쉬고.'[/grin] 외우기 쉽지.」", "en": "\"[grin]We've got a password now. It's 'two days on, one day off.'[/grin] Easy to remember.\""}, "end": true},
+    {"id": "leave", "text": {"ko": "「응. 가. [tired]나도 가고 싶다.[/tired]」", "en": "\"Right. Off you go. [tired]Wish I could.\"[/tired]"}, "end": true}
+  ],
+  "source": "original"
+}

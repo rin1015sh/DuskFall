@@ -1,0 +1,902 @@
+{
+ "schema": "map_v2",
+ "id": "charcoal_wood",
+ "name": {"ko": "숯굽는 숲", "en": "Charcoal Wood"},
+ "note_ko": "1막 곁 지역(60×54, 3~4레벨) — 남쪽 숲길(2) → 숯마당(2, 가마 넷) → 서북 말뚝 울타리 진영(3, 홉고블린 부대) · 동북 통나무 비탈(6, 오우거) · 동쪽 늑대 웅덩이(1, 워그) · 서쪽 도랑(0, 진영 뒤와 숯광으로 이어지는 몰래 길). 숯광(굴)에 갇힌 가족.",
+ "area_level": 4,
+ "size": [132, 54],
+ "seed": 3126,
+ "light": "bright",
+ "zones": [
+  {"id": "coal_cellar", "points": [[104, 2], [130, 2], [130, 18], [104, 18]]},
+  {"id": "kiln_yard", "points": [[17, 24], [44, 24], [44, 40], [17, 40]]},
+  {"id": "war_camp", "points": [[9, 6], [28, 6], [28, 22], [9, 22]]},
+  {"id": "log_slope", "points": [[35, 4], [58, 4], [58, 21], [35, 21]]},
+  {"id": "worg_hollow", "points": [[43, 29], [57, 28], [58, 40], [52, 44], [43, 42]]},
+  {"id": "west_ditch", "points": [[2, 8], [10, 8], [10, 48], [2, 48]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [29, 49]},
+  {"id": "rogue", "cell": [30, 49]},
+  {"id": "cleric", "cell": [29, 50]},
+  {"id": "wizard", "cell": [30, 50]},
+  {"id": "ember_entry", "cell": [29, 49]},
+  {
+   "id": "mago",
+   "cell": [30, 30],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "cw_burners",
+   "facing": [0, 1],
+   "dialogue": "cw_mago",
+   "name": {"ko": "숯막 주인 마고", "en": "Mago of the Kilns"},
+   "look": {
+    "skin": "#b88868",
+    "hair": "#8a8278",
+    "tunic": "#4a3a34",
+    "hair_style": "hair_bun",
+    "outfit_parts": ["apron", "rolled_sleeves", "belt"],
+    "accent": "#3a302a",
+    "accent2": "#2a2422",
+    "weapon": "handaxe",
+    "body_type": "body_f"
+   },
+   "story_id": "cw_mago",
+   "when": ["!dead_cw_mago"]
+  },
+  {
+   "id": "benno",
+   "cell": [24, 32],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "cw_burners",
+   "facing": [0, -1],
+   "dialogue": "cw_benno",
+   "name": {"ko": "숯쟁이 벤노", "en": "Benno the Burner"},
+   "look": {
+    "skin": "#c09070",
+    "hair": "#5a3a24",
+    "tunic": "#5a4a3a",
+    "hair_style": "hair_short_curly",
+    "outfit_parts": ["rolled_sleeves", "suspenders"],
+    "accent": "#3a302a",
+    "weapon": "",
+    "body_type": "body_m"
+   }
+  },
+  {
+   "id": "rud",
+   "cell": [111, 9],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "cw_burners",
+   "facing": [1, 0],
+   "dialogue": "cw_rud",
+   "name": {"ko": "마고의 남편 루드", "en": "Rud, Mago's Husband"},
+   "look": {"skin": "#b08060", "hair": "#4a4038", "tunic": "#6a5a48", "hair_style": "hair_short", "outfit_parts": ["scarf"], "accent": "#7a4a3a", "weapon": "", "beard": "beard_full", "body_type": "body_m"},
+   "story_id": "rud",
+   "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_rud"]
+  },
+  {
+   "id": "rud_yard",
+   "cell": [32, 31],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "cw_burners",
+   "facing": [-1, 0],
+   "dialogue": "cw_rud",
+   "name": {"ko": "마고의 남편 루드", "en": "Rud, Mago's Husband"},
+   "look": {"skin": "#b08060", "hair": "#4a4038", "tunic": "#6a5a48", "hair_style": "hair_short", "outfit_parts": ["scarf"], "accent": "#7a4a3a", "weapon": "", "beard": "beard_full", "body_type": "body_m"},
+   "story_id": "rud",
+   "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain", "!dead_rud"]
+  },
+  {
+   "id": "tobi",
+   "cell": [39, 31],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "cw_burners",
+   "facing": [0, 1],
+   "dialogue": "cw_tobi",
+   "name": {"ko": "가마 속의 아이 토비", "en": "Tobi, the Boy in the Kiln"},
+   "look": {"skin": "#c09070", "hair": "#3a2a1e", "tunic": "#3e5a7a", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
+   "when": ["cw_kiln_cold", "!cw_tobi_home"]
+  },
+  {
+   "id": "tobi_home",
+   "cell": [29, 31],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "cw_burners",
+   "facing": [1, 0],
+   "dialogue": "cw_tobi",
+   "name": {"ko": "토비", "en": "Tobi"},
+   "look": {"skin": "#c09070", "hair": "#3a2a1e", "tunic": "#3e5a7a", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
+   "when": ["cw_tobi_home"]
+  },
+  {
+   "id": "cw_captain",
+   "cell": [15, 13],
+   "monster": "karak_blackhand",
+   "team": "neutral",
+   "faction": "cw_band",
+   "facing": [0, 1],
+   "dialogue": "cw_captain",
+   "name": {"ko": "카락 검은손", "en": "Karak Blackhand"},
+   "story_id": "cw_captain",
+   "when": ["!cw_drove", "!dead_cw_captain"]
+  },
+  {
+   "id": "cw_gate",
+   "cell": [19, 22],
+   "monster": "bugbear_warrior",
+   "team": "neutral",
+   "faction": "cw_band",
+   "facing": [0, 1],
+   "dialogue": "cw_gate",
+   "name": {"ko": "문지기 우그", "en": "Ugg the Gatekeeper"},
+   "when": ["!cw_drove"]
+  },
+  {
+   "id": "cw_guard_a",
+   "cell": [18, 12],
+   "monster": "hobgoblin_warrior",
+   "team": "neutral",
+   "faction": "cw_band",
+   "facing": [-1, 0],
+   "dialogue": "cw_guard",
+   "name": {"ko": "숯을 세는 병사", "en": "Soldier Counting Coal"},
+   "when": ["!cw_drove"]
+  },
+  {
+   "id": "cw_guard_b",
+   "cell": [22, 14],
+   "monster": "hobgoblin_warrior",
+   "team": "neutral",
+   "faction": "cw_band",
+   "facing": [0, 1],
+   "dialogue": "cw_guard",
+   "name": {"ko": "진영을 지키는 병사", "en": "Camp Soldier"},
+   "when": ["!cw_drove", "!cw_ogre_rampage"]
+  },
+  {
+   "id": "cw_yard_guard",
+   "cell": [36, 33],
+   "monster": "hobgoblin_warrior",
+   "team": "neutral",
+   "faction": "cw_band",
+   "facing": [-1, 0],
+   "dialogue": "cw_guard",
+   "name": {"ko": "숯마당 병사", "en": "Yard Soldier"},
+   "when": ["!cw_deal", "!cw_drove"]
+  },
+  {
+   "id": "cw_jailer",
+   "cell": [121, 11],
+   "monster": "bugbear_warrior",
+   "team": "neutral",
+   "faction": "cw_band",
+   "facing": [1, 0],
+   "dialogue": "cw_jailer",
+   "name": {"ko": "조는 간수 보름", "en": "Borm, the Dozing Jailer"},
+   "when": ["!cw_deal", "!cw_drove", "!cw_free"]
+  },
+  {
+   "id": "cw_ogre",
+   "cell": [44, 12],
+   "monster": "ogre",
+   "team": "neutral",
+   "faction": "cw_ogre",
+   "facing": [0, 1],
+   "dialogue": "cw_ogre",
+   "name": {"ko": "통나무 끄는 오우거", "en": "The Log-Hauling Ogre"},
+   "when": ["!cw_ogre_gone", "!cw_ogre_ally"]
+  },
+  {
+   "id": "cw_ogre_friend",
+   "cell": [34, 35],
+   "monster": "ogre",
+   "team": "neutral",
+   "faction": "cw_burners",
+   "facing": [-1, 0],
+   "dialogue": "cw_ogre",
+   "name": {"ko": "뭉치", "en": "Lump"},
+   "when": ["cw_ogre_ally"]
+  },
+  {"id": "cw_worg_0", "cell": [48, 33], "monster": "worg", "faction": "cw_worgs", "facing": [0, 1]},
+  {"id": "cw_worg_1", "cell": [52, 36], "monster": "worg", "faction": "cw_worgs", "facing": [0, 1]},
+  {"id": "cw_worg_2", "cell": [49, 39], "monster": "worg", "faction": "cw_worgs", "facing": [0, 1]},
+  {
+   "id": "cw_goblin_sew",
+   "cell": [21, 9],
+   "monster": "goblin_minion",
+   "team": "neutral",
+   "faction": "cw_band",
+   "facing": [0, 1],
+   "dialogue": "cw_sewer",
+   "name": {"ko": "바느질하는 고블린 니트", "en": "Nit, a Goblin with a Needle"},
+   "when": ["!cw_drove"]
+  }
+ ],
+ "figures": [
+  {
+   "id": "held_0",
+   "cell": [109, 12],
+   "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.82,
+   "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
+  },
+  {
+   "id": "held_1",
+   "cell": [113, 12],
+   "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#5a7a4a", "hair_style": "hair_short_curly", "body_mul": {"head_r": 1.1}, "weapon": ""},
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.82,
+   "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
+  },
+  {
+   "id": "held_2",
+   "cell": [115, 8],
+   "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"},
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
+  },
+  {
+   "id": "held_3",
+   "cell": [112, 6],
+   "look": {"skin": "#d8b090", "hair": "#2e241c", "tunic": "#b8564a"},
+   "facing": [1, 0],
+   "pose": ["idle", 0.0],
+   "when": ["!cw_free", "!cw_deal", "!cw_drove", "!dead_cw_captain"]
+  },
+  {
+   "id": "back_0",
+   "cell": [33, 33],
+   "look": {"skin": "#d8b090", "hair": "#6a3a1e", "tunic": "#a84038", "hair_style": "hair_bob", "body_mul": {"head_r": 1.1}, "weapon": ""},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.82,
+   "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]
+  },
+  {
+   "id": "back_1",
+   "cell": [34, 32],
+   "look": {"skin": "#c8a080", "hair": "#c8c0b0", "tunic": "#5a7a4a", "hair_style": "hair_short_curly", "body_mul": {"head_r": 1.1}, "weapon": ""},
+   "facing": [-1, 0],
+   "pose": ["idle", 0.0],
+   "size": 0.82,
+   "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]
+  },
+  {"id": "back_2", "cell": [26, 34], "look": {"skin": "#c8a080", "hair": "#5a3a24", "tunic": "#6a5a9a"}, "facing": [-1, 0], "pose": ["idle", 0.0], "when": ["cw_free|cw_deal|cw_drove|dead_cw_captain"]}
+ ],
+ "waypoints": [{"id": "charcoal_yard", "cell": [30, 37], "name": {"ko": "숯마당", "en": "The Kiln Yard"}}, {"id": "charcoal_path", "cell": [29, 46], "name": {"ko": "숲길 들머리", "en": "The Forest Path"}}],
+ "transitions": [
+  {"cell": [29, 52], "to": "ember_road", "spawn": "charcoal_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}},
+  {"cell": [30, 52], "to": "ember_road", "spawn": "charcoal_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}},
+  {"cell": [31, 52], "to": "ember_road", "spawn": "charcoal_entry", "name": {"ko": "언덕길로", "en": "To the Hill Road"}}
+ ],
+ "objects": [
+  {
+   "id": "kiln_a",
+   "cell": [21, 29],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "mound.a",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "가마 헐기", "en": "Break open the kiln"},
+    "art_off": "mound.a",
+    "art_on": "mound.ruin",
+    "links": [{"surface": "fire", "cell": [21, 30], "radius": 1, "note": {"ko": "바람이 들어가자 가마가 통째로 불길을 토한다", "en": "Air rushes in, and the whole kiln belches fire"}}, {"flag": "cw_kiln_burst", "do": "on"}],
+    "once": true
+   }
+  },
+  {
+   "id": "kiln_b",
+   "cell": [27, 26],
+   "material": "earth",
+   "hp": 30,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "mound.b",
+   "art_open": "mound.ruin",
+   "loot": {"lump_of_coal": 2, "gold": 35, "potion_of_healing": 2}
+  },
+  {
+   "id": "kiln_c",
+   "cell": [34, 26],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "mound.a",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "가마 헐기", "en": "Break open the kiln"},
+    "art_off": "mound.a",
+    "art_on": "mound.ruin",
+    "links": [{"surface": "fire", "cell": [34, 27], "radius": 1, "note": {"ko": "덜 익은 숯이 확 타오른다", "en": "The half-made charcoal bursts into flame"}}, {"flag": "cw_kiln_burst", "do": "on"}],
+    "once": true
+   }
+  },
+  {
+   "id": "kiln_d",
+   "cell": [39, 30],
+   "material": "metal",
+   "hp": 30,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "mound.b",
+   "lever": {
+    "on": false,
+    "verb": {"ko": "가마 들여다보기", "en": "Look inside the kiln"},
+    "art_off": "mound.b",
+    "art_on": "mound.b",
+    "links": [{"flag": "cw_kiln_cold", "do": "on", "note": {"ko": "식은 가마 안에서 까만 얼굴 하나가 당신을 올려다본다", "en": "A sooty face looks up at you from inside the cold kiln"}}],
+    "once": true
+   }
+  },
+  {"id": "coal_sled", "cell": [23, 17], "material": "wood", "hp": 18, "ac": 13, "blocks_movement": true, "art": "cart.sacks"},
+  {
+   "cell": [12, 16],
+   "id": "captain_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 55, "oil_of_bane": 1, "elixir_of_viciousness": 1, "arrow_of_humanoid_slaying": 1}
+  },
+  {"cell": [24, 9], "id": "camp_stores", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 2, "gold": 8}},
+  {"cell": [53, 11], "id": "slope_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 1, "oil_flask": 2}},
+  {"cell": [4, 40], "id": "ditch_bag", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"gold": 14, "antidote": 1}},
+  {
+   "id": "log_roll_a",
+   "cell": [41, 17],
+   "material": "wood",
+   "hp": 30,
+   "ac": 12,
+   "weight_kg": 400,
+   "art": "log.a",
+   "roll": {"dir": [0, 1], "max": 16, "damage": "3d6", "damage_type": "bludgeoning", "save": "dex", "dc": 12}
+  },
+  {
+   "id": "log_roll_b",
+   "cell": [44, 17],
+   "material": "wood",
+   "hp": 30,
+   "ac": 12,
+   "weight_kg": 400,
+   "art": "log.a",
+   "roll": {"dir": [0, 1], "max": 16, "damage": "3d6", "damage_type": "bludgeoning", "save": "dex", "dc": 12}
+  },
+  {"id": "log_peg_a", "cell": [42, 17], "material": "wood", "hp": 5, "ac": 11, "blocks_movement": false, "art": "wood_post.braced", "on_break": [{"roll": "log_roll_a"}]},
+  {"id": "log_peg_b", "cell": [45, 17], "material": "wood", "hp": 5, "ac": 11, "blocks_movement": false, "art": "wood_post.braced", "on_break": [{"roll": "log_roll_b"}]}
+ ],
+ "examines": [
+  {
+   "id": "smoke_white",
+   "cell": [21, 31],
+   "ability": "int",
+   "skill": "nature",
+   "dc": 10,
+   "name": {"ko": "흰 연기가 오르는 가마", "en": "The Kiln with White Smoke"},
+   "success": {
+    "text": {
+     "ko": "연기가 희고 축축합니다. 나무에서 아직 물이 빠지는 중입니다. 지금 헐면 바람이 들어가 통째로 타오를 것입니다.",
+     "en": "The smoke is white and damp. The wood inside is still sweating out its water. Break the kiln open now and the air will set the whole thing ablaze."
+    }
+   },
+   "fail": {"text": {"ko": "가마에서 흰 연기가 뭉게뭉게 오릅니다. 가까이 가면 얼굴이 축축해집니다.", "en": "White smoke billows from the kiln. Standing close leaves your face damp."}}
+  },
+  {
+   "id": "smoke_blue",
+   "cell": [27, 28],
+   "ability": "int",
+   "skill": "nature",
+   "dc": 10,
+   "name": {"ko": "푸른 연기가 오르는 가마", "en": "The Kiln with Blue Smoke"},
+   "success": {
+    "text": {
+     "ko": "연기가 가늘고 푸릅니다. 다 익은 가마입니다. 숯쟁이라면 오늘 안에 헐 것입니다. 옆면의 흙은 한 번 파냈다가 다시 덮은 자리입니다.",
+     "en": "The smoke is thin and blue. This kiln is done, and a burner would open it before the day is out. On one side, the earth has been dug up once and packed back."
+    }
+   },
+   "fail": {"text": {"ko": "가느다란 푸른 연기 한 줄이 곧게 올라갑니다. 다른 가마보다 조용합니다.", "en": "A single thin line of blue smoke rises straight up. This kiln is quieter than the others."}}
+  },
+  {
+   "id": "smoke_yellow",
+   "cell": [34, 28],
+   "ability": "int",
+   "skill": "nature",
+   "dc": 10,
+   "name": {"ko": "누런 연기가 오르는 가마", "en": "The Kiln with Yellow Smoke"},
+   "success": {
+    "text": {
+     "ko": "연기가 누렇고 맵습니다. 반쯤 익은 가마입니다. 하루는 더 두어야 합니다. 급하게 헐었다가 눈썹을 잃은 숯쟁이 이야기는 어디에나 있습니다.",
+     "en": "The smoke is yellow and bites at your eyes. This kiln is half done and needs another day. Every village has a story about a burner who couldn't wait and lost his eyebrows."
+    }
+   },
+   "fail": {"text": {"ko": "누런 연기가 낮게 깔립니다. 눈이 맵습니다.", "en": "Yellow smoke hangs low over the ground. It stings your eyes."}}
+  },
+  {
+   "id": "smoke_none",
+   "cell": [39, 32],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 11,
+   "name": {"ko": "연기가 없는 가마", "en": "The Kiln with No Smoke"},
+   "success": {
+    "text": {"ko": "이 가마만 식어 있습니다. 바람구멍에 귀를 대자 [whisper]작은 코골이 소리[/whisper]가 납니다.", "en": "This is the only cold kiln. You put your ear to the vent and hear [whisper]someone snoring, very quietly.[/whisper]"}
+   },
+   "fail": {"text": {"ko": "이 가마만 식어 있습니다. 바람구멍 둘레의 흙에 작은 손자국이 찍혀 있습니다.", "en": "This is the only cold kiln. There are small handprints in the earth around the vent."}}
+  },
+  {
+   "id": "sled_mittens",
+   "cell": [22, 18],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 11,
+   "name": {"ko": "숯을 실은 썰매", "en": "The Sled of Charcoal"},
+   "success": {
+    "text": {
+     "ko": "숯 자루 사이마다 털실 벙어리장갑이 끼어 있습니다. 손가락 네 개짜리, 어른 손바닥 반만 한 장갑입니다. [slow]마흔 켤레쯤 됩니다.[/slow] 전쟁에 쓸 물건은 아닙니다.",
+     "en": "Wool mittens are tucked between the sacks. They're made for four-fingered hands, and each is half the size of your palm. [slow]There must be forty pairs.[/slow] These aren't supplies for a war."
+    },
+    "unlock": ["cw_mittens"]
+   },
+   "fail": {"text": {"ko": "숯 자루가 높이 쌓여 있습니다. 썰매 날이 넓습니다. 눈밭을 멀리 갈 썰매입니다.", "en": "The sacks are piled high. The sled has broad runners, the kind made for a long way over snow."}}
+  },
+  {
+   "id": "worg_tracks",
+   "cell": [42, 42],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 11,
+   "name": {"ko": "진흙의 큰 발자국", "en": "Big Tracks in the Mud"},
+   "success": {
+    "text": {
+     "ko": "늑대보다 두 배는 큰 발자국 셋이 웅덩이를 돕니다. 사람 신발 자국 하나가 웅덩이로 들어갔는데, 나온 자국은 없습니다. 바람은 웅덩이에서 이쪽으로 붑니다. 지금은 냄새를 들키지 않을 것입니다.",
+     "en": "Three sets of tracks, twice the size of a wolf's, circle the hollow. One pair of boots went in and never came out. The wind is blowing from the hollow toward you, so they won't have your scent yet."
+    }
+   },
+   "fail": {"text": {"ko": "늑대 발자국인데, 너무 큽니다.", "en": "They look like wolf tracks, except that they're far too big."}}
+  },
+  {
+   "id": "ditch_dirt",
+   "cell": [6, 28],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 12,
+   "name": {"ko": "새로 덮은 흙", "en": "Freshly Packed Dirt"},
+   "success": {
+    "text": {
+     "ko": "도랑 벽에 흙을 새로 덮은 자리가 있습니다. 안쪽에서 바람이 새어 나옵니다. 숯 냄새와, [whisper]사람들이 숨죽인 소리[/whisper]가 섞여 있습니다.",
+     "en": "There's a patch of fresh dirt on the wall of the ditch, with air seeping out from behind it. You can smell charcoal, and you can hear [whisper]people trying to be quiet.[/whisper]"
+    }
+   },
+   "fail": {"text": {"ko": "도랑 벽의 흙이 한 군데만 젖지 않았습니다.", "en": "One patch of dirt on the wall of the ditch is still dry."}}
+  }
+ ],
+ "light_sources": [
+  {"id": "cw_fire", "cell": [16, 14], "bright": 4, "dim": 6},
+  {"id": "cw_kiln_a", "cell": [21, 30], "bright": 2, "dim": 4},
+  {"id": "cw_kiln_b", "cell": [27, 27], "bright": 2, "dim": 4},
+  {"id": "cw_kiln_c", "cell": [34, 27], "bright": 2, "dim": 4},
+  {"id": "cw_cellar", "cell": [120, 13], "bright": 2, "dim": 5},
+  {"id": "cw_cellar_hatch", "cell": [126, 9], "bright": 2, "dim": 4},
+  {"id": "cw_cellar_hole", "cell": [108, 10], "bright": 1, "dim": 3}
+ ],
+ "flags": [
+  {"cell": [9, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [10, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [11, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [12, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [13, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [14, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [15, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [16, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [17, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [18, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [19, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [20, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [21, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [22, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [23, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [24, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [25, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [26, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 6], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [10, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [11, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [12, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [13, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [14, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [15, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [20, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [21, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [22, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [23, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [24, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [25, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [26, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 20], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 7], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 8], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 9], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 10], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 11], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 13], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 14], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 15], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 16], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 17], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 18], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [9, 19], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 7], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 8], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 9], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 10], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 11], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 12], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 13], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 14], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 15], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 16], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 17], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 18], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [27, 19], "flags": ["impassable", "blocks_sight"]},
+  {"cell": [3, 18], "flags": ["impassable"]},
+  {"cell": [5, 33], "flags": ["impassable"]},
+  {"cell": [12, 8], "flags": ["impassable"]},
+  {"cell": [13, 8], "flags": ["impassable"]},
+  {"cell": [14, 18], "flags": ["impassable"]},
+  {"cell": [16, 14], "flags": ["impassable"]},
+  {"cell": [19, 8], "flags": ["impassable"]},
+  {"cell": [19, 34], "flags": ["impassable"]},
+  {"cell": [20, 8], "flags": ["impassable"]},
+  {"cell": [21, 17], "flags": ["impassable"]},
+  {"cell": [22, 35], "flags": ["impassable"]},
+  {"cell": [23, 11], "flags": ["impassable"]},
+  {"cell": [24, 11], "flags": ["impassable"]},
+  {"cell": [26, 30], "flags": ["impassable"]},
+  {"cell": [31, 25], "flags": ["impassable"]},
+  {"cell": [32, 47], "flags": ["impassable"]},
+  {"cell": [33, 30], "flags": ["impassable"]},
+  {"cell": [36, 37], "flags": ["impassable"]},
+  {"cell": [37, 14], "flags": ["impassable"]},
+  {"cell": [37, 37], "flags": ["impassable"]},
+  {"cell": [39, 10], "flags": ["impassable"]},
+  {"cell": [42, 14], "flags": ["impassable"]},
+  {"cell": [46, 7], "flags": ["impassable"]},
+  {"cell": [46, 41], "flags": ["impassable"]},
+  {"cell": [49, 9], "flags": ["impassable"]},
+  {"cell": [51, 16], "flags": ["impassable"]},
+  {"cell": [54, 33], "flags": ["impassable"]},
+  {"cell": [56, 42], "flags": ["impassable"]},
+  {"cell": [117, 5], "flags": ["impassable"]},
+  {"cell": [118, 6], "flags": ["impassable"]},
+  {"cell": [120, 13], "flags": ["impassable"]},
+  {"cell": [123, 8], "flags": ["impassable"]},
+  {"cell": [124, 13], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "coal_cellar", "size": "small", "name": {"ko": "숯광", "en": "The Coal Cellar"}},
+  {"zone": "kiln_yard", "size": "medium", "name": {"ko": "숯마당", "en": "The Kiln Yard"}},
+  {"zone": "war_camp", "size": "medium", "name": {"ko": "말뚝 진영", "en": "The Stake Camp"}},
+  {"zone": "log_slope", "size": "small", "name": {"ko": "통나무 비탈", "en": "The Log Slope"}},
+  {"zone": "worg_hollow", "size": "small", "name": {"ko": "늑대 웅덩이", "en": "The Worg Hollow"}}
+ ],
+ "zone_rewards": [{"zone": "kiln_yard", "step": "combat_close_booster"}, {"zone": "war_camp", "step": "combat_close_main"}, {"zone": "worg_hollow", "step": "combat_close_booster"}],
+ "links": [
+  {
+   "a": [7, 12],
+   "b": [11, 12],
+   "kind": "rope",
+   "name": {"ko": "울타리 틈으로 기어들기", "en": "Crawl through the gap in the stakes"},
+   "name_b": {"ko": "울타리 틈으로 빠져나가기", "en": "Slip out through the gap in the stakes"}
+  },
+  {
+   "a": [4, 26],
+   "b": [108, 10],
+   "kind": "cave",
+   "name": {"ko": "흙에 가려진 구멍으로", "en": "Into the hole behind the dirt"},
+   "name_b": {"ko": "도랑으로", "en": "Out to the ditch"},
+   "art_a": "wall_hole.a",
+   "art_b": "stairs_up.worn"
+  },
+  {
+   "a": [13, 9],
+   "b": [126, 9],
+   "kind": "cave",
+   "name": {"ko": "숯광 뚜껑을 열고 내려가기", "en": "Down through the cellar hatch"},
+   "name_b": {"ko": "진영으로", "en": "Up to the camp"},
+   "art_a": "pit_trap.empty",
+   "art_b": "ladder.wall"
+  }
+ ],
+ "movers": [
+  {"kind": "banner", "cell": [15.5, 19.9], "y": 3.4, "w": 0.8, "len": 1.6, "col": "#5a2a22", "wind": 0.6},
+  {"kind": "banner", "cell": [20.5, 19.9], "y": 3.4, "w": 0.8, "len": 1.6, "col": "#5a2a22", "wind": 0.6}
+ ],
+ "private_zones": [
+  {
+   "zone": "war_camp",
+   "faction": "cw_band",
+   "allow": ["cw_let_in|cw_deal|cw_drove"],
+   "warn": {"ko": "거기 서. 대장이 부르지 않은 사람은 울타리 안에 못 들어간다.", "en": "Stop there. Nobody comes inside the stakes unless the captain sends for them."}
+  }
+ ],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "surround": {"biome": "forest"},
+  "air": {
+   "smokes": [[21, 29, [0.95, 0.95, 0.92, 0.62], 1.25], [27, 26, [0.34, 0.56, 1.0, 0.8], 0.7], [34, 26, [0.86, 0.68, 0.24, 0.6], 1.1]],
+   "motes": [["dust", 2], ["firefly", 1]],
+   "density": 0.8,
+   "haze": 0.14,
+   "mist_col": [0.46, 0.42, 0.42],
+   "mist": [0.9, 1.4, 0.2, 0.02]
+  },
+  "moods": [
+   {"exposure": 0.96, "tint": [1.06, 0.95, 0.86], "shadow": [0.76, 0.64, 0.68]},
+   {"zone": "kiln_yard", "exposure": 0.98, "tint": [1.14, 0.92, 0.78], "shadow": [0.78, 0.56, 0.54]},
+   {"zone": "worg_hollow", "exposure": 0.88, "tint": [0.94, 0.96, 0.96], "shadow": [0.52, 0.56, 0.68]},
+   {"zone": "coal_cellar", "exposure": 0.92, "tint": [1.02, 0.92, 0.88], "shadow": [0.5, 0.46, 0.54]}
+  ],
+  "caves": [[104, 2, 26, 16]],
+  "props": [
+   {"id": "firewood", "v": "pile", "at": [19, 34]},
+   {"id": "firewood", "v": "cord", "at": [31, 25]},
+   {"id": "firewood", "v": "block", "at": [26, 30]},
+   {"id": "coal_pile", "v": "shovel", "at": [33, 30]},
+   {"id": "coal_pile", "v": "pile", "at": [22, 35]},
+   {"id": "cart", "v": "empty", "at": [36, 37]},
+   {"id": "tent", "v": "hide", "at": [12, 8]},
+   {"id": "tent", "v": "hide", "at": [19, 8]},
+   {"id": "tent", "v": "hide", "at": [23, 11]},
+   {"id": "firepit", "v": "lit", "at": [16, 14]},
+   {"id": "weapon_rack", "v": "half", "at": [21, 17]},
+   {"id": "flag_pole", "v": "tattered", "at": [14, 18]},
+   {"id": "log", "v": "a", "at": [39, 10]},
+   {"id": "log", "v": "a", "at": [46, 7]},
+   {"id": "log", "v": "hollow", "at": [37, 14]},
+   {"id": "firewood", "v": "pile", "at": [49, 9]},
+   {"id": "stump", "v": "axe", "at": [42, 14]},
+   {"id": "stump", "v": "a", "at": [51, 16]},
+   {"id": "giant_bone", "v": "rib_single", "at": [54, 33]},
+   {"id": "rock", "v": "large_b", "at": [46, 41]},
+   {"id": "rock", "v": "medium_a", "at": [56, 42]},
+   {"id": "boulder_mossy", "v": "a", "at": [3, 18]},
+   {"id": "log", "v": "mossy", "at": [5, 33]},
+   {"id": "signpost", "v": "leaning", "at": [32, 47]},
+   {"id": "coal_pile", "v": "bin", "at": [118, 6]},
+   {"id": "coal_pile", "v": "pile", "at": [124, 13]},
+   {"id": "mine_support", "v": "intact", "at": [117, 5]},
+   {"id": "crate", "v": "open", "at": [123, 8]},
+   {"id": "firepit", "v": "embers", "at": [120, 13]},
+   {"id": "palisade", "v": "straight_b", "at": [10, 6]},
+   {"id": "palisade", "v": "straight_a", "at": [12, 6]},
+   {"id": "palisade", "v": "straight_a", "at": [14, 6]},
+   {"id": "palisade", "v": "straight_b", "at": [16, 6]},
+   {"id": "palisade", "v": "straight_a", "at": [18, 6]},
+   {"id": "palisade", "v": "straight_a", "at": [20, 6]},
+   {"id": "palisade", "v": "straight_b", "at": [22, 6]},
+   {"id": "palisade", "v": "straight_a", "at": [24, 6]},
+   {"id": "palisade", "v": "straight_a", "at": [26, 6]},
+   {"id": "palisade", "v": "straight_b", "at": [10, 20]},
+   {"id": "palisade", "v": "straight_a", "at": [12, 20]},
+   {"id": "palisade", "v": "straight_a", "at": [14, 20]},
+   {"id": "palisade", "v": "straight_b", "at": [20, 20]},
+   {"id": "palisade", "v": "straight_a", "at": [22, 20]},
+   {"id": "palisade", "v": "straight_a", "at": [24, 20]},
+   {"id": "palisade", "v": "broken", "at": [9, 13]},
+   {"id": "palisade", "v": "spiked", "at": [9, 8]},
+   {"id": "palisade", "v": "spiked", "at": [9, 10]},
+   {"id": "palisade", "v": "spiked", "at": [9, 15]},
+   {"id": "palisade", "v": "spiked", "at": [9, 17]},
+   {"id": "palisade", "v": "spiked", "at": [9, 19]},
+   {"id": "palisade", "v": "spiked", "at": [27, 8]},
+   {"id": "palisade", "v": "spiked", "at": [27, 10]},
+   {"id": "palisade", "v": "spiked", "at": [27, 12]},
+   {"id": "palisade", "v": "spiked", "at": [27, 14]},
+   {"id": "palisade", "v": "spiked", "at": [27, 16]},
+   {"id": "palisade", "v": "spiked", "at": [27, 18]},
+   {"id": "palisade", "v": "spiked", "at": [27, 19]},
+   {"id": "drag_marks", "v": "a", "at": [42, 15]},
+   {"id": "drag_marks", "v": "b", "at": [42, 20]},
+   {"id": "bedroll", "v": "out", "at": [22, 12]},
+   {"id": "blanket", "v": "crumpled", "at": [20, 10]},
+   {"id": "bones", "v": "crossed", "at": [50, 35]},
+   {"id": "abandoned_things", "v": "satchel", "at": [47, 38]},
+   {"id": "footprints", "v": "dust", "at": [24, 28]},
+   {"id": "dishes", "v": "bowls", "at": [31, 32]},
+   {"id": "bedroll", "v": "used", "at": [110, 10]},
+   {"id": "straw_pile", "v": "a", "at": [112, 11]},
+   {"id": "straw_pile", "v": "b", "at": [114, 13]},
+   {"id": "dishes", "v": "dirty", "at": [113, 9]},
+   {"id": "bedroll", "v": "out", "at": [122, 12]},
+   {"id": "dust", "v": "a", "at": [117, 10]}
+  ]
+ },
+ "world_rect": [0, 0, 60, 54],
+ "floors": [{"id": "coal_cellar", "rect": [104, 2, 26, 16], "kind": "cave", "name": {"ko": "숯광", "en": "The Coal Cellar"}, "dark": true}],
+ "layers": [
+  {"type": "fill", "material": "grass", "floor": "ground_forest", "height": 2},
+  {"type": "region", "note_ko": "통나무 비탈 위", "points": [[34, 3], [56, 3], [57, 19], [47, 21], [36, 19]], "height": 6, "wobble": 0.9, "material": "grass", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "진영 언덕", "points": [[9, 6], [27, 6], [28, 20], [20, 22], [9, 20]], "height": 3, "wobble": 0.6, "material": "earth", "floor": "ground_hardpan", "edge": "slope", "run": 1},
+  {
+   "type": "region",
+   "note_ko": "늑대 웅덩이",
+   "points": [[44, 30], [55, 29], [57, 38], [52, 43], [44, 40]],
+   "height": 1,
+   "wobble": 0.9,
+   "material": "earth",
+   "floor": "ground_mud",
+   "edge": "slope",
+   "run": 1
+  },
+  {
+   "type": "region",
+   "note_ko": "서쪽 도랑",
+   "points": [[2, 8], [7, 8], [7, 20], [8, 30], [7, 42], [10, 46], [3, 47], [2, 30]],
+   "height": 0,
+   "wobble": 0.7,
+   "material": "earth",
+   "floor": "ground_mud",
+   "edge": "cliff"
+  },
+  {
+   "type": "region",
+   "note_ko": "숯마당",
+   "points": [[18, 25], [30, 23], [42, 25], [43, 34], [35, 39], [22, 38], [17, 32]],
+   "height": 2,
+   "wobble": 1.2,
+   "material": "earth",
+   "floor": "ground_ash",
+   "edge": "none"
+  },
+  {"type": "region", "note_ko": "통나무 굴리는 비탈 5", "points": [[40, 18], [47, 18], [47, 20], [40, 20]], "height": 5, "wobble": 0, "material": "earth", "floor": "floor_dirt", "edge": "none"},
+  {"type": "region", "note_ko": "통나무 굴리는 비탈 4", "points": [[40, 20], [47, 20], [47, 22], [40, 22]], "height": 4, "wobble": 0, "material": "earth", "floor": "floor_dirt", "edge": "none"},
+  {"type": "region", "note_ko": "통나무 굴리는 비탈 3", "points": [[40, 22], [47, 22], [47, 24], [40, 24]], "height": 3, "wobble": 0, "material": "earth", "floor": "floor_dirt", "edge": "none"},
+  {"type": "region", "note_ko": "비탈 오름길 5", "points": [[53, 19], [57, 19], [57, 21], [53, 21]], "height": 5, "wobble": 0, "material": "earth", "floor": "floor_dirt", "edge": "none"},
+  {"type": "region", "note_ko": "비탈 오름길 4", "points": [[53, 21], [57, 21], [57, 23], [53, 23]], "height": 4, "wobble": 0, "material": "earth", "floor": "floor_dirt", "edge": "none"},
+  {"type": "region", "note_ko": "비탈 오름길 3", "points": [[53, 23], [57, 23], [57, 25], [53, 25]], "height": 3, "wobble": 0, "material": "earth", "floor": "floor_dirt", "edge": "none"},
+  {"type": "wall", "note_ko": "맵 테두리", "points": [[0, 0], [59, 0], [59, 53], [0, 53], [0, 0]], "material": "earth"},
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 솔숲 서",
+   "points": [[11, 41], [25, 43], [25, 51], [11, 51]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.24,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "남쪽 솔숲 동",
+   "points": [[34, 43], [57, 45], [57, 51], [34, 51]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.24,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "동쪽 가장자리",
+   "points": [[44, 24], [50, 25], [50, 28], [44, 28]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.16,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "비탈 위 숲",
+   "points": [[36, 4], [56, 4], [56, 8], [36, 8]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.26,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "진영과 비탈 사이",
+   "points": [[29, 4], [33, 4], [33, 20], [30, 20]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.26,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "도랑과 마당 사이",
+   "points": [[10, 23], [15, 24], [15, 38], [10, 38]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.2,
+   "min_gap": 3,
+   "block": true
+  },
+  {"type": "path", "note_ko": "숲길: 남쪽 → 숯마당", "points": [[30, 52], [29, 45], [31, 40], [30, 34]], "width": 2.4, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "숯마당 → 진영 문", "points": [[28, 30], [21, 26], [18, 21], [18, 17]], "width": 2.2, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "숯마당 → 비탈", "points": [[36, 31], [46, 28], [55, 26], [55, 25]], "width": 2.0, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "비탈 꼭대기", "points": [[55, 18], [50, 13]], "width": 2.0, "material": "earth", "floor": "floor_dirt", "grade": false},
+  {"type": "path", "note_ko": "숲길 → 늑대 웅덩이", "points": [[32, 42], [42, 41], [47, 37]], "width": 1.6, "material": "earth", "floor": "ground_mud"},
+  {"type": "path", "note_ko": "숲길 → 도랑", "points": [[28, 47], [16, 40], [11, 44], [7, 44]], "width": 1.6, "material": "earth", "floor": "ground_mud"},
+  {"type": "flags", "note_ko": "북쪽 숲", "points": [[0, 0], [60, 0], [60, 3], [0, 3]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "동쪽 숲", "points": [[58, 3], [60, 3], [60, 52], [58, 52]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "서쪽 숲", "points": [[0, 3], [2, 3], [2, 53], [0, 53]], "flags": ["impassable"]},
+  {
+   "type": "scatter",
+   "note_ko": "잿더미·부스러기",
+   "props": [["ash_pile", 3, "ash"], ["debris_wood", 3, "splinters"], ["scorch", 2, "b"], ["gravel", 2, "sparse"]],
+   "density": 0.08,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": [],
+   "points": [[18, 25], [42, 25], [42, 38], [18, 38]]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "숲 바닥",
+   "props": [["grass_tall", 4, "dry"], ["weeds", 3, "fern"], ["fallen_leaves", 3, "autumn"], ["mushroom", 1, "cluster_a"], ["roots", 1, "a"]],
+   "density": 0.09,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_dirt", "ground_ash", "ground_hardpan"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "늑대 먹이",
+   "props": [["bones", 3, "scatter_a"], ["bones", 2, "ribcage"], ["drag_marks", 2, "a"]],
+   "density": 0.1,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": [],
+   "points": [[45, 31], [55, 31], [54, 41], [46, 40]]
+  },
+  {"type": "flags", "note_ko": "[coal_cellar] 층 구역 띠(본 지역 밖)", "points": [[60, 0], [132, 0], [132, 54], [60, 54]], "flags": ["wall"]},
+  {"type": "flags", "note_ko": "[coal_cellar] 굴 자리", "points": [[104, 2], [130, 2], [130, 18], [104, 18]], "flags": ["wall"], "remove": true},
+  {"type": "region", "note_ko": "[coal_cellar] 굴 바위 덩이", "points": [[104, 2], [130, 2], [130, 18], [104, 18]], "height": 5, "wobble": 0, "edge": "none", "material": "stone", "floor": "ground_rock"},
+  {"type": "flags", "note_ko": "[coal_cellar] 굴 바위", "points": [[104, 2], [130, 2], [130, 18], [104, 18]], "flags": ["impassable", "blocks_sight"]},
+  {
+   "type": "region",
+   "note_ko": "[coal_cellar] 굴 방",
+   "points": [[106, 10], [109, 5], [116, 4], [121, 7], [127, 7], [128, 12], [122, 15], [114, 15], [108, 14]],
+   "height": 2,
+   "wobble": 0,
+   "edge": "none",
+   "material": "stone",
+   "floor": "ground_hardpan"
+  },
+  {
+   "type": "flags",
+   "note_ko": "[coal_cellar] 굴 방",
+   "points": [[106, 10], [109, 5], [116, 4], [121, 7], [127, 7], [128, 12], [122, 15], [114, 15], [108, 14]],
+   "flags": ["impassable", "blocks_sight"],
+   "remove": true
+  },
+  {"type": "light", "note_ko": "[coal_cellar] 굴 어둠", "points": [[104, 2], [130, 2], [130, 18], [104, 18]], "light": "dark"}
+ ],
+ "source": "original"
+}

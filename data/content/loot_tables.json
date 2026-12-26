@@ -1692,6 +1692,7 @@
    "item": "vowkeeper_ring",
    "source": "original",
    "at": "vs_cradle_box"
-  }
+  },
+  {"id": "p_charcoal_wood_cw_captain_kiln_battleaxe", "map": "charcoal_wood", "item": "kiln_battleaxe", "source": "original", "on": "cw_captain"}
  ]
 }

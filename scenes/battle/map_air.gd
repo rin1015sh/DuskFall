@@ -2,6 +2,7 @@ extends RefCounted
 ## 공기(2026-12-22 그래픽 전면 개선 B·D): 떠다니는 티끌·낙엽·불씨·굴뚝 연기, 맵마다 다른 낮은 안개.
 ## 맵 `art.air`: {"motes": [[종류, 무게]...], "density": 1.0, "mist": [윗높이, 두께, 세기, 흐름], "mist_col": [r, g, b], "haze": 0~}
 ##   종류: dust(햇빛 먼지) pollen(꽃가루) leaf(낙엽) ash(재 — 천천히 내림) amber(호박빛 티끌 — 멈춘 땅, 거의 안 움직임) firefly(반딧불) petal(공중에 멈춘 꽃잎 — 호박 정원)
+##   smokes: [[x, y, [r, g, b, 진하기], 굵기]…] — 맵이 정한 연기 기둥(숯가마). 흔들림 없이 곧고 높이 오른다
 ## 없으면 맵 빛·바닥으로 기본값(바깥 밝음 = 먼지 조금, 어둠 = 재 조금). 규칙과 무관한 그림 — 눈길을 뺏지 않게 화면에 60개쯤, 1~2도트, 옅게.
 ## 자리는 카메라 둘레 창 안에서 시간의 함수로 정해진다(노드 하나, MultiMesh 하나).
 
@@ -194,6 +195,16 @@ func update(delta: float, focus: Vector3) -> void:
 			var sz := roundf(lerpf(4.0, 13.0, u)) * DOT
 			var a2 := 0.26 * sin(minf(1.0, u * 1.25) * PI * 0.8 + 0.25)
 			n = _put(n, p + Vector3(u * u * 1.5 + sin(t * 0.9 + i * 2.0) * 0.08, u * 2.1, 0.0), sz, sz * 0.8, Color(0.62, 0.62, 0.62, a2))
+	for s: Array in cfg.get("smokes", []):
+		var p := Vector3(float(s[0]) + 0.5, 0.0, float(s[1]) + 0.5)
+		if absf(p.x - focus.x) > 16.0 or absf(p.z - focus.z) > 14.0:
+			continue
+		p.y = float(mv.grid.height(Vector2i(int(s[0]), int(s[1])))) + 0.75
+		var c: Array = s[2]
+		for i in PUFFS + 3:
+			var u := fposmod(t * 0.1 + float(i) / (PUFFS + 3), 1.0)
+			var sz := roundf(lerpf(5.0, 20.0, u) * float(s[3])) * DOT
+			n = _put(n, p + Vector3(u * u * 0.7 + sin(t * 0.7 + i * 2.0) * 0.07, u * 3.4, 0.0), sz, sz * 0.8, Color(c[0], c[1], c[2], float(c[3]) * (1.0 - u * 0.85)))
 	_mm.visible_instance_count = n
 
 

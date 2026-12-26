@@ -145,3 +145,5 @@
 | lightless_gaol | 140×50 | 도형 층 + 도면 | 3막 빛 없는 옥(월드 확장) — 우물 들머리·앞마당·옥 두 층·물 감옥·배수로, → calledan(우물·배수로). 생성기 tools/maps/lightless_gaol.py |
 | vartan_swallowed | 160×140 + 도면 | 도형 층 + 도면 | 2막 끝 먹힌 바르탄 — vartan_march의 지형·집 그대로, 사람·빛·물건만 바꿈(직접 고치지 않는다). 생성기 tools/story/vartan_swallowed.py(1막 지도를 고치면 다시 돌리고 bake_terrain), → amber_fields(다섯째 종 뒤) |
 | sunless_trial | 48×42 | 도형 층 + 도면 | 2막 해 없는 시험(퍼즐 스테이지) — 올루네 사원 납골당 아래. 등불 복도·별길·압력판·거울·제단, `trials.gd` |
+
+| charcoal_wood | 60×54 | 도형 층 + 굴 | 1막 숯굽는 숲(4레벨) — 숯마당·말뚝 진영·숯광·도랑·통나무 비탈·늑대 웅덩이, → ember_road(북쪽 샛길). 생성기 tools/maps/charcoal_wood.py(대화·퀘스트·몬스터 JSON은 이미 있으면 그대로 둔다) |

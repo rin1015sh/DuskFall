@@ -1,0 +1,17 @@
+{
+  "schema": "dialogue_v1",
+  "id": "cw_guard",
+  "note_ko": "숯굽는 숲 — 병사들의 짧은 말.",
+  "starts": [{"requires": ["cw_deal"], "node": "deal"}],
+  "speaker": {"ko": "홉고블린 병사", "en": "Hobgoblin Soldier"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "병사가 언 손가락에 입김을 붑니다. 「[stern]숯만 봐. 나 말고.[/stern]」", "en": "The soldier blows on his frozen fingers. \"[stern]Look at the charcoal, not at me.\"[/stern]"}, "options": [{"text": {"ko": "손가락이 왜 그래?", "en": "What happened to your fingers?"}, "goto": "fingers"}, {"text": {"ko": "(지나간다)", "en": "(Move along)"}, "goto": "leave"}]},
+    {"id": "fingers", "text": {"ko": "장갑 낀 손에 손가락이 셋뿐입니다. 「둘은 여울에 두고 왔어. [slow]얼음이 달라고 해서.[/slow]」", "en": "There are only three fingers in the glove. \"I left two at the ford. [slow]The ice wanted them.\"[/slow]"}, "options": [{"text": {"ko": "어느 여울?", "en": "What ford?"}, "goto": "ford"}, {"text": {"ko": "(지나간다)", "en": "(Move along)"}, "goto": "leave"}]},
+    {"id": "ford", "text": {"ko": "「해가 안 지는 땅 북쪽. 거기는 [b]겨울이 멈췄어.[/b] 스무 해째 같은 눈이 내려.」 병사가 다시 숯마당을 봅니다. 「말 많이 했다. 가.」", "en": "\"North of the place where the sun won't set. [b]Winter got stuck there.[/b] The same snow's been falling for twenty years.\" He turns back to the kiln yard. \"That's enough talk. Go.\""}, "effects": [{"type": "set_flag", "flag": "cw_ford_heard"}], "end": true},
+    {"id": "deal", "text": {"ko": "「대장이 웃었어.」 병사가 주위를 둘러보고 말합니다. 「[whisper]소문내지 마.[/whisper]」", "en": "\"The captain smiled.\" The soldier looks around before he says it. \"[whisper]Don't spread it around.\"[/whisper]"}, "end": true},
+    {"id": "leave", "text": {"ko": "입김이 한 번 더 하얗게 오릅니다.", "en": "He blows on his fingers again, and his breath rises white."}, "end": true}
+  ],
+  "source": "original"
+}

@@ -152,7 +152,7 @@
   넓은 풀·흙·바위 바닥의 큰 얼룩은 terrain_ruin._varied(좁은 길은 그대로), 끄기 `art.ground_vary: false`.
 - 바위 봉우리(ruin_crags.gd): 바위로 그리는 벽(art.ruin_walls "rock") 칸 안에만 spire·slab·tor. 맵 `art.crags`(false 또는 밀도 배율). 32칸 덩어리로 나눠 화면 밖은 안 그림.
   같은 파일이 `ruin_build`의 waterwheel(멈춘 물레)도 만든다.
-- 공기(map_air.gd): 맵 `art.air` — 안개 색·짙기, 티끌(dust·pollen·leaf·ash·amber·firefly), 불씨, 굴뚝 연기. 안개는 매끄럽게(단계로 끊으면 물 위에 경계선이 생긴다).
+- 공기(map_air.gd): 맵 `art.air` — 안개 색·짙기, 티끌(dust·pollen·leaf·ash·amber·firefly), 불씨, 굴뚝 연기. `smokes` [[x, y, [r, g, b, 진하기], 굵기]…] = 맵이 정한 색 연기 기둥(숯가마 — 색이 단서일 때). 안개는 매끄럽게(단계로 끊으면 물 위에 경계선이 생긴다).
 - 광원 색: map_view.LIGHT_COLORS(소품 이름 → 색).
 - 이야기 흔적(map_stories.gd): 맵 `art.stories` [{scene, at, when}] — SCENES 묶음, when은 대화 requires와 같은 깃발 식(1초마다 확인).
   전투 흔적(핏자국·그을음·부러진 무기)은 한 칸 두 겹·모두 60개까지, 그 맵을 떠나면 사라진다(저장 안 함).

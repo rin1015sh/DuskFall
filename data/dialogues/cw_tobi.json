@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "cw_tobi",
+  "note_ko": "숯굽는 숲 — 한 달째 식은 가마에 숨어 있는 아이.",
+  "starts": [{"requires": ["cw_tobi_home"], "node": "home"}],
+  "speaker": {"ko": "가마 속의 아이 토비", "en": "Tobi, the Boy in the Kiln"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "새까만 얼굴에서 눈만 하얗습니다. 아이가 빵 껍질을 방패처럼 들고 있습니다. 「벤노 형이야? …[fear]아니네.[/fear]」", "en": "In the sooty face, only the eyes are white. The boy is holding up a crust of bread like a shield. \"Benno? ...[fear]You're not Benno.\"[/fear]"}, "effects": [{"type": "set_flag", "flag": "cw_tobi_met"}], "options": [{"text": {"ko": "벤노가 빵 말고 다른 것도 전해 달래. 이제 나와도 된다고.", "en": "Benno sent something besides bread this time. He says you can come out."}, "requires": ["cw_tobi_known"], "goto": "out"}, {"text": {"ko": "(가마 앞에 앉아 그냥 기다린다)", "en": "(Sit down in front of the kiln and wait)"}, "check": {"ability": "wis", "skill": "insight", "dc": 11}, "success": "wait", "fail": "deep"}, {"text": {"ko": "고블린은 다 갔어.", "en": "The goblins are all gone."}, "requires": ["cw_drove|dead_cw_captain"], "goto": "out"}, {"text": {"ko": "거기 있으면 안 돼. 얼른 나와.", "en": "You can't stay in there. Come out, quick."}, "goto": "deep"}, {"text": {"ko": "(그냥 둔다)", "en": "(Leave him be)"}, "goto": "stay"}]},
+    {"id": "wait", "text": {"ko": "한참 뒤에 빵 껍질이 조금 내려갑니다. 「안 물어봐? 왜 숨었냐고.」 「…」 「다들 물어봐. [whisper]나만 안 잡혔거든. 그래서 못 나가겠어.[/whisper]」", "en": "After a long while, the crust comes down a little. \"Aren't you going to ask why I'm hiding?\" You wait. \"Everybody would ask. [whisper]I'm the only one who didn't get caught. That's why I can't come out.\"[/whisper]"}, "options": [{"text": {"ko": "안 잡힌 사람이 하나는 있어야 했어.", "en": "Somebody had to not get caught."}, "favor": {"iren": 1}, "goto": "out"}, {"text": {"ko": "다들 널 찾고 있어. 화난 사람은 없어.", "en": "Everyone's been looking for you. Nobody's angry."}, "goto": "out"}]},
+    {"id": "out", "text": {"ko": "아이가 기어 나와 햇빛에 눈을 찡그립니다. 노을인데도 그렇습니다. 「[grin]나 한 달 동안 여기서 자랐어. 봐, 머리가 닿아.[/grin]」 그러고는 마고가 있는 쪽으로 뛰어갑니다.", "en": "The boy crawls out and squints at the light, though it's only dusk. \"[grin]I grew in there. Look, my head touches the top now.\"[/grin] Then he takes off running toward Mago."}, "effects": [{"type": "set_flag", "flag": "cw_tobi_home"}, {"type": "xp", "add": 40}, {"type": "favor", "who": "iren", "add": 3}, {"type": "favor", "who": "bruna", "add": 3}], "end": true},
+    {"id": "deep", "text": {"ko": "아이가 더 안쪽으로 들어갑니다. 빵 껍질만 남았습니다.", "en": "The boy backs farther into the dark. Only the crust is left."}, "end": true},
+    {"id": "stay", "text": {"ko": "등 뒤에서 가마 문이 [whisper]아주 조용히[/whisper] 닫힙니다.", "en": "Behind you, the kiln door closes, [whisper]very quietly.[/whisper]"}, "end": true},
+    {"id": "home", "text": {"ko": "「나 이제 연기 볼 줄 알아. 저건 [b]파란색.[/b] 저건… [slow]비밀이야.[/slow]」", "en": "\"I can read smoke now. That one's [b]blue.[/b] That one's... [slow]a secret.\"[/slow]"}, "end": true}
+  ],
+  "source": "original"
+}

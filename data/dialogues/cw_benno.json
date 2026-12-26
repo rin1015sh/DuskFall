@@ -1,0 +1,19 @@
+{
+  "schema": "dialogue_v1",
+  "id": "cw_benno",
+  "note_ko": "숯굽는 숲 — 겁 많은 젊은 숯쟁이. 가마 연기 읽는 법을 알려 주고, 토비 이야기를 한다.",
+  "starts": [{"requires": ["cw_tobi_home"], "node": "after"}],
+  "speaker": {"ko": "숯쟁이 벤노", "en": "Benno the Burner"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "젊은 숯쟁이가 장작을 세고 있습니다. 같은 장작을 세 번째 세는 중입니다. 「마흔둘, 마흔셋… 아, [fear]저한테 말 걸지 마세요.[/fear] 저는 연기만 봐요. 연기 보는 사람이에요.」", "en": "A young burner is counting firewood. It's the third time he's counted the same pile. \"Forty-two, forty-three... oh. [fear]Please don't talk to me.[/fear] I just watch the smoke. I'm the one who watches the smoke.\""}, "options": [{"text": {"ko": "연기를 보면 뭘 알 수 있는데요?", "en": "What does the smoke tell you?"}, "goto": "smoke"}, {"text": {"ko": "뭘 그렇게 무서워해요?", "en": "What are you so scared of?"}, "goto": "tobi"}, {"text": {"ko": "(마저 세게 둔다)", "en": "(Let him finish counting)"}, "goto": "bye"}]},
+    {"id": "smoke", "text": {"ko": "벤노의 얼굴이 환해집니다. 「[b]흰색[/b]은 물. 아직 멀었어요. [b]누런색[/b]은 반. 열면 불나요. [b]푸른색[/b]이면 다 된 거예요. 그때 열면 숯이 쨍그랑 해요. [smile]되게 예쁜 소리예요.[/smile]」", "en": "Benno's face lights up. \"[b]White[/b] is water. It's nowhere near ready. [b]Yellow[/b] is halfway, and if you open it, it'll catch fire. [b]Blue[/b] means it's done. If you open it then, the charcoal rings. [smile]It's a really pretty sound.\"[/smile]"}, "effects": [{"type": "set_flag", "flag": "cw_smoke_known"}], "options": [{"text": {"ko": "연기가 안 나는 가마도 있던데요.", "en": "One of the kilns isn't smoking at all."}, "goto": "tobi"}, {"text": {"ko": "고마워요.", "en": "Thanks."}, "goto": "bye"}]},
+    {"id": "tobi", "text": {"ko": "벤노가 장작을 떨어뜨립니다. 「[whisper]동쪽 끝 식은 가마에 토비가 있어요.[/whisper] 고블린들이 왔을 때 숨었는데, 그 뒤로 한 번도 안 나왔어요. 제가 밤마다 빵을 넣어 줘요. [tremble]마고 아줌마한테는 말 못 했어요. 토비가 못 나오겠대서.[/tremble]」", "en": "Benno drops the log he's holding. \"[whisper]Tobi's in the cold kiln, at the east end.[/whisper] He hid there when the goblins came, and he hasn't been out since. I put bread in for him at night. [tremble]I haven't told Mago. He says he can't come out.\"[/tremble]"}, "effects": [{"type": "set_flag", "flag": "cw_tobi_known"}], "options": [{"text": {"ko": "제가 이야기해 볼게요.", "en": "I'll talk to him."}, "goto": "bye2"}, {"text": {"ko": "혼자서 한 달을 숨겨 준 거예요?", "en": "You've kept him hidden for a month, all on your own?"}, "goto": "brave"}]},
+    {"id": "brave", "text": {"ko": "「숨겨 준 거 아니에요. 저도 무서워서 말 못 한 거예요.」 벤노가 장작을 다시 줍습니다. 「…빵은, 근데, 제 거였어요.」", "en": "\"I wasn't hiding him. I was too scared to tell anyone.\" Benno picks up the log. \"...It was my bread, though.\""}, "options": [{"text": {"ko": "그건 용감한 거예요.", "en": "That's brave, you know."}, "favor": {"iren": 1, "bruna": 1}, "goto": "bye2"}]},
+    {"id": "bye2", "text": {"ko": "「[tremble]조용히 부르세요. 크게 부르면 더 들어가요.[/tremble]」", "en": "\"[tremble]Call him quietly. If you're loud, he goes in deeper.\"[/tremble]"}, "end": true},
+    {"id": "bye", "text": {"ko": "「마흔넷, 마흔… 아. [tired]처음부터.[/tired]」", "en": "\"Forty-four, forty... oh. [tired]From the top, then.\"[/tired]"}, "end": true},
+    {"id": "after", "text": {"ko": "「토비가 제 이불을 다 가져가요.」 벤노가 투덜거립니다. [smile]하나도 안 싫은 얼굴입니다.[/smile]", "en": "\"Tobi takes the whole blanket,\" Benno grumbles. [smile]He doesn't look unhappy about it at all.[/smile]"}, "end": true}
+  ],
+  "source": "original"
+}

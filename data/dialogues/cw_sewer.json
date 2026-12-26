@@ -1,0 +1,15 @@
+{
+  "schema": "dialogue_v1",
+  "id": "cw_sewer",
+  "note_ko": "숯굽는 숲 진영 — 벙어리장갑을 뜨는 고블린. 카락의 사정을 먼저 알려 준다.",
+  "speaker": {"ko": "바느질하는 고블린 니트", "en": "Nit, a Goblin with a Needle"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "작은 고블린이 상자 뒤에 앉아 바늘을 부지런히 움직입니다. 무릎 위에 벙어리장갑이 쌓여 있습니다. 「서른여덟. 두 켤레만 더. [stern]밟지 마![/stern]」", "en": "A small goblin sits behind a crate, her needle flying. There's a heap of mittens in her lap. \"Thirty-eight. Just two more pairs. [stern]Don't step on them!\"[/stern]"}, "options": [{"text": {"ko": "누구 건데?", "en": "Who are they for?"}, "goto": "who"}, {"text": {"ko": "(조심히 지나간다)", "en": "(Step around them)"}, "goto": "leave"}]},
+    {"id": "who", "text": {"ko": "「여울에 있는 애들.」 바늘이 멈추지 않습니다. 「마흔하나야. 근데 마흔 켤레만 떠. [slow]대장이 하나는 자기가 뜬대.[/slow] 엄청 못 떠. 엄지가 두 개야.」", "en": "\"The little ones up at the ford.\" The needle doesn't stop. \"There are forty-one of them, but I'm only making forty pairs. [slow]The captain says he's knitting the last pair himself.[/slow] He's terrible at it. His has two thumbs.\""}, "effects": [{"type": "set_flag", "flag": "cw_mittens"}], "options": [{"text": {"ko": "왜 마흔하나인데?", "en": "Why forty-one?"}, "goto": "count"}, {"text": {"ko": "다 뜨면 좋겠네.", "en": "I hope you finish."}, "favor": {"iren": 1}, "goto": "leave"}]},
+    {"id": "count", "text": {"ko": "「[drop]지난주에는 마흔셋이었어.[/drop]」 니트가 실을 이로 끊습니다. 「그러니까 말 시키지 마.」", "en": "\"[drop]Last week it was forty-three.\"[/drop] Nit bites off the thread. \"So stop talking to me.\""}, "end": true},
+    {"id": "leave", "text": {"ko": "바늘 끝이 불빛에 반짝, 반짝합니다.", "en": "The tip of the needle flashes in the firelight, again and again."}, "end": true}
+  ],
+  "source": "original"
+}

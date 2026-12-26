@@ -22,6 +22,9 @@ def arrive(name, title, sub, start, looks, light=None, sfx=None):
         last.update({"light": light, "light_sec": 1.5})
     steps += [last, {"cam": "party", "zoom": 1.0, "sec": 1.6}]
     d = {"schema": "cutscene_v1", "id": name + "_arrive", "map": name, "on": {"arrive": True}, "steps": steps, "source": "original"}
+    import os
+    if os.path.exists("data/cutscenes/%s_arrive.json" % name):  # JSON이 원본(나중에 고친 글이 사라지지 않게 — 2026-12-26)
+        return
     with open("data/cutscenes/%s_arrive.json" % name, "w") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
         f.write("\n")
@@ -51,3 +54,7 @@ arrive("lightless_gaol", T("빛 없는 옥", "The Lightless Gaol"), T("등불을
     ([10, 43], 3.2, T("우물 바닥은 말라 있다. 벽에 손톱으로 그은 줄이 스무 개.", "The bottom of the well is dry. Twenty lines are scratched into the wall, with a fingernail.")),
     ([20, 38], 3.8, T("저 앞에서 등불 하나가 흔들리며 지나간다. 등불 밖에는 아무것도 보이지 않는다.", "Ahead, a single lamp swings past. Outside its light there is nothing at all."))],
     light={"exposure": 0.86, "tint": [0.86, 0.94, 1.1]})
+arrive("charcoal_wood", T("숯굽는 숲", "Charcoal Wood"), T("추운 쪽이 불을 피운다", "The Cold Ones Tend the Fire"), [30, 48], [
+    ([29, 46], 3.0, T("나무 타는 냄새가 난다. 숲은 타고 있지 않다.", "You smell burning wood. The forest isn't on fire.")),
+    ([28, 29], 3.8, T("흙무더기 넷이 숨을 쉰다. 하나는 희게, 하나는 누렇게, 하나는 푸르게. 하나는 숨을 쉬지 않는다.", "Four mounds of earth are breathing. One breathes white, one yellow, one blue. One isn't breathing at all.")),
+    ([18, 16], 3.2, T("울타리 너머에서 투구 쓴 자가 숯 자루를 센다. 조심스럽게, 달걀을 세듯이.", "Beyond the stakes, someone in a helmet is counting sacks of charcoal, as carefully as if they were eggs."))])

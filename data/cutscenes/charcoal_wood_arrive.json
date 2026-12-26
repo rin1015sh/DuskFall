@@ -1,0 +1,81 @@
+{
+ "schema": "cutscene_v1",
+ "id": "charcoal_wood_arrive",
+ "map": "charcoal_wood",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    30,
+    48
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    29,
+    46
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "나무 타는 냄새가 난다. 숲은 타고 있지 않다.",
+    "en": "You smell burning wood. The forest isn't on fire."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    28,
+    29
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "흙무더기 넷이 숨을 쉰다. 하나는 희게, 하나는 누렇게, 하나는 푸르게. 하나는 숨을 쉬지 않는다.",
+    "en": "Four mounds of earth are breathing. One breathes white, one yellow, one blue. One isn't breathing at all."
+   }
+  },
+  {
+   "cam": [
+    18,
+    16
+   ],
+   "zoom": 0.5,
+   "sec": 3.2,
+   "text": {
+    "ko": "울타리 너머에서 투구 쓴 자가 숯 자루를 센다. 조심스럽게, 달걀을 세듯이.",
+    "en": "Beyond the stakes, someone in a helmet is counting sacks of charcoal, as carefully as if they were eggs."
+   }
+  },
+  {
+   "cam": [
+    18,
+    16
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "숯굽는 숲",
+    "en": "Charcoal Wood"
+   },
+   "sub": {
+    "ko": "추운 쪽이 불을 피운다",
+    "en": "The Cold Ones Tend the Fire"
+   }
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

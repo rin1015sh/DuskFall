@@ -1,0 +1,20 @@
+{
+  "schema": "dialogue_v1",
+  "id": "cw_rud",
+  "note_ko": "숯굽는 숲 숯광 — 갇힌 사람들. 도랑 구멍으로 빼낼 수 있다(간수를 재우거나 조용히).",
+  "starts": [{"requires": ["cw_free|cw_deal|cw_drove|dead_cw_captain"], "node": "yard"}],
+  "speaker": {"ko": "마고의 남편 루드", "en": "Rud, Mago's Husband"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "수염에 숯가루가 앉은 남자가 아이들 앞을 막아섭니다. 당신이 고블린이 아닌 것을 보고 천천히 앉습니다. 「[whisper]목소리 낮춰요. 저쪽에 하나 자요.[/whisper] 자는 척일 수도 있고.」", "en": "A man with coal dust in his beard steps in front of the children. When he sees you're not a goblin, he slowly sits back down. \"[whisper]Keep your voice down. There's one asleep over there.[/whisper] Or he's pretending.\""}, "effects": [{"type": "set_flag", "flag": "cw_rud_met"}], "options": [{"text": {"ko": "도랑으로 나가는 구멍이 있어요. 지금 가요.", "en": "There's a hole that leads to the ditch. We're leaving now."}, "goto": "how"}, {"text": {"ko": "마고가 보냈어요.", "en": "Mago sent me."}, "goto": "mago"}, {"text": {"ko": "다친 사람은요?", "en": "Is anyone hurt?"}, "goto": "hurt"}]},
+    {"id": "mago", "text": {"ko": "「[tremble]마고 괜찮아요?[/tremble] 밥은 먹고 있대요?」 루드가 웃는 것 같기도 하고 아닌 것 같기도 한 소리를 냅니다. 「저 사람 화나면 밥을 안 먹는데.」", "en": "\"[tremble]Is she all right?[/tremble] Is she eating?\" Rud makes a sound that might be a laugh. \"When that woman's angry, she won't eat.\""}, "options": [{"text": {"ko": "밥은 맛있다던데요.", "en": "She says the food's good."}, "goto": "how"}, {"text": {"ko": "직접 물어봐요. 나가서.", "en": "Ask her yourself. Outside."}, "goto": "how"}]},
+    {"id": "hurt", "text": {"ko": "「다치진 않았어요. 이상하죠. 대장이 하루에 한 번 와서 [slow]애들 손을 봐요.[/slow] 텄는지, 얼었는지. 기름도 주고 갔어요.」", "en": "\"Nobody's hurt. It's strange. Their captain comes down once a day and [slow]looks at the children's hands,[/slow] to see if they're chapped or frostbitten. He left us some grease for them.\""}, "effects": [{"type": "set_flag", "flag": "cw_hands"}], "options": [{"text": {"ko": "일단 나가요.", "en": "Let's get you out first."}, "goto": "how"}]},
+    {"id": "how", "text": {"ko": "「구멍은 우리도 알아요. 근데 애들이 기어가면 흙이 쏟아져서 소리가 나요. [b]저놈이 깨면 끝이에요.[/b]」", "en": "\"We know about the hole. But when the children crawl through, the dirt comes down, and it's noisy. [b]If that one wakes up, we're done.\"[/b]"}, "options": [{"text": {"ko": "(흙을 천으로 받치며 한 명씩 내보낸다)", "en": "(Hold a cloth under the dirt and send them out one at a time)"}, "check": {"ability": "dex", "skill": "stealth", "dc": 13, "adv": [{"requires": ["cw_jailer_asleep"], "why": {"ko": "간수가 깊이 잠들었다", "en": "The jailer is fast asleep"}}]}, "success": "out", "fail": "wake"}, {"text": {"ko": "간수는 이제 신경 쓰지 않아도 돼요.", "en": "You don't need to worry about the jailer."}, "requires": ["cw_jailer_gone"], "goto": "out"}, {"text": {"ko": "먼저 저놈부터 어떻게 해 볼게요.", "en": "Let me deal with him first."}, "goto": "wait"}]},
+    {"id": "wait", "text": {"ko": "「빨리요. 막내가 재채기를 참고 있어요.」", "en": "\"Be quick. The little one's holding in a sneeze.\""}, "end": true},
+    {"id": "wake", "text": {"ko": "흙덩이 하나가 [drop]쿵[/drop] 떨어집니다. 그림자 속에서 버그베어가 벌떡 일어납니다. 「[shout]어? 누구야![/shout]」", "en": "A clod of dirt comes down with a [drop]thud.[/drop] In the shadows, the bugbear jumps to his feet. \"[shout]Huh? Who's there?\"[/shout]"}, "effects": [{"type": "hostile", "faction": "cw_band"}], "end": true},
+    {"id": "out", "text": {"ko": "한 명, 또 한 명. 마지막으로 루드가 구멍 앞에서 돌아봅니다. 벽에 숯으로 그은 줄이 서른한 개 있습니다. 루드가 손바닥으로 그 줄을 [slow]전부 문질러 지우고[/slow] 나갑니다.", "en": "One goes, and then another. Rud is the last. He stops at the hole and looks back. There are thirty-one charcoal lines on the wall. He [slow]wipes them all away[/slow] with his palm, and then he's gone."}, "effects": [{"type": "set_flag", "flag": "cw_free"}, {"type": "xp", "add": 75}, {"type": "favor", "who": "bruna", "add": 5}, {"type": "favor", "who": "tis", "add": 3}, {"type": "favor", "who": "iren", "add": 3}], "end": true},
+    {"id": "yard", "text": {"ko": "루드가 마고 옆에서 장작을 패고 있습니다. 두 사람은 한마디도 하지 않는데, 도끼질과 삽질이 [slow]같은 박자입니다.[/slow]", "en": "Rud is splitting wood next to Mago. Neither of them says a word, but his axe and her shovel [slow]are keeping the same time.[/slow]"}, "end": true}
+  ],
+  "source": "original"
+}

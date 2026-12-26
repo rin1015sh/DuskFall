@@ -1,0 +1,19 @@
+{
+  "schema": "dialogue_v1",
+  "id": "cw_jailer",
+  "note_ko": "숯굽는 숲 숯광 — 조는 버그베어. 재우거나, 매수하거나, 겁주거나.",
+  "starts": [{"requires": ["cw_jailer_asleep"], "node": "again"}],
+  "speaker": {"ko": "조는 간수 보름", "en": "Borm, the Dozing Jailer"},
+  "attitude": "indifferent",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "버그베어가 벽에 기대 꾸벅꾸벅 졸고 있습니다. 무릎 위에 [slow]뜨다 만 목도리[/slow]가 있습니다. 당신의 발소리에 한쪽 눈이 반쯤 열립니다. 「…교대야?」", "en": "A bugbear is dozing against the wall, with [slow]a half-finished scarf[/slow] in his lap. At the sound of your step, one eye opens halfway. \"...My shift over?\""}, "options": [{"text": {"ko": "그래, 교대. 올라가서 자.", "en": "Yeah, it's over. Go on up and sleep."}, "marks": ["deceit"], "check": {"ability": "cha", "skill": "deception", "dc": 12}, "success": "up", "fail": "no"}, {"text": {"ko": "(자장가처럼 낮게 흥얼거린다)", "en": "(Hum low, like a lullaby)"}, "check": {"ability": "cha", "skill": "performance", "dc": 10}, "success": "sleep", "fail": "no"}, {"text": {"ko": "(금화 열 닢을 쥐여 준다) 아무도 못 본 거야.", "en": "(Press ten gold into his hand) You didn't see anybody."}, "cost_gold": 10, "goto": "paid", "effects": [{"type": "gold", "add": -10}]}, {"text": {"ko": "(물러난다)", "en": "(Back away)"}, "goto": "back"}]},
+    {"id": "up", "text": {"ko": "「[tired]으응… 고마워.[/tired] 추워, 여기.」 버그베어가 목도리를 끌며 뚜껑 쪽으로 올라갑니다. 한 번도 돌아보지 않습니다.", "en": "\"[tired]Mm. Thanks.[/tired] It's cold down here.\" The bugbear drags his scarf up toward the hatch without once looking back."}, "effects": [{"type": "set_flag", "flag": "cw_jailer_gone"}, {"type": "set_flag", "flag": "cw_jailer_asleep"}], "end": true},
+    {"id": "sleep", "text": {"ko": "눈이 다시 감깁니다. 코 고는 소리가 [slow]동굴만큼 깊어집니다.[/slow]", "en": "The eye closes again. His snores grow [slow]as deep as the cave.[/slow]"}, "effects": [{"type": "set_flag", "flag": "cw_jailer_asleep"}], "end": true},
+    {"id": "paid", "text": {"ko": "버그베어가 금화를 깨물어 보고, 아주 큰 소리로 말합니다. 「[grin]나 잔다! 엄청 깊이![/grin]」", "en": "The bugbear bites a coin, then says, very loudly, \"[grin]I'm asleep! Really, really asleep!\"[/grin]"}, "effects": [{"type": "set_flag", "flag": "cw_jailer_asleep"}, {"type": "set_flag", "flag": "cw_jailer_gone"}], "end": true},
+    {"id": "no", "text": {"ko": "두 눈이 다 열립니다. 「…너 털이 없네.」 [slow]생각하는 데 시간이 조금 걸립니다.[/slow] 「[shout]침입자다![/shout]」", "en": "Both eyes open. \"...You've got no fur.\" [slow]It takes him a moment.[/slow] \"[shout]Intruder!\"[/shout]"}, "effects": [{"type": "hostile"}], "end": true},
+    {"id": "back", "text": {"ko": "「교대 아니면 말 걸지 마…」 눈이 다시 스르르 감깁니다.", "en": "\"If it's not my shift, don't wake me...\" His eye slides shut again."}, "end": true},
+    {"id": "again", "text": {"ko": "버그베어가 목도리를 덮고 자고 있습니다. 진짜로 자는지는 알 수 없습니다.", "en": "The bugbear is asleep under his scarf. Whether he's really asleep, you can't tell."}, "end": true}
+  ],
+  "source": "original"
+}

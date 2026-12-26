@@ -1,0 +1,9 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "숯굽는 숲 조우 보탬",
+ "encounters": [
+  {"id": "cw_camp", "map": "charcoal_wood", "zone": "war_camp", "source": "original", "waves": [{"round": 3, "min": "hard", "caller": "cw_captain", "sign": {"ko": "카락이 뿔나팔을 붑니다. 카락을 쓰러뜨리지 않으면 정찰병이 돌아옵니다", "en": "Karak blows a horn. Unless Karak falls, the scouts will come back"}, "text": {"ko": "정찰 나갔던 병사가 문으로 뛰어듭니다", "en": "A scout runs in through the gate"}, "foes": [{"monster": "hobgoblin_warrior", "cell": [18, 19]}]}]},
+  {"id": "cw_yard", "map": "charcoal_wood", "zone": "kiln_yard", "source": "original"},
+  {"id": "cw_hollow", "map": "charcoal_wood", "zone": "worg_hollow", "source": "original"}
+ ]
+}

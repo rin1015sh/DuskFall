@@ -150,3 +150,14 @@ def book(region, kind, rows, note):
     ids = [r["id"] for r in rows]; assert len(ids) == len(set(ids)), ids
     t = '{\n "schema": "%s_v1",\n "note_ko": %s,\n "%s": [\n' % (s, J(note), kind) + ",\n".join("  " + J(r) for r in rows) + "\n ]\n}\n"
     json.loads(t); put_new(p, t)
+
+
+def placed(region, on=None, at=None):
+    """이름 있는 물건 하나씩(loot_tables.json placed): on = {스폰 id: 아이템}, at = {상자 id: 아이템}. 다시 돌려도 하나만."""
+    p = "data/content/loot_tables.json"; t = open(p).read()
+    for key, rows in (("on", on or {}), ("at", at or {})):
+        for who, it in rows.items():
+            i = "p_%s_%s_%s" % (region, who, it)
+            if '"id": "%s"' % i in t: continue
+            e = t.rindex("]"); t = t[:e].rstrip() + ",\n  " + json.dumps({"id": i, "map": region, "item": it, "source": "original", key: who}, ensure_ascii=False) + "\n ]" + t[e + 1:]
+    json.loads(t); open(p, "w").write(t)
