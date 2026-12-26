@@ -134,6 +134,7 @@ static func quad(r: Node3D) -> void:
 				_sp(r, neck, hm if (i + row) % 2 == 0 else up, Vector3(sin(a) * rad * 0.75, nl * (0.95 - row * 0.42), cos(a) * rad * 0.75), Vector3(sin(a) * 0.75, -1, cos(a) * 0.75), rr * 0.42, nl * 0.5 + rr * 0.75)
 	var head: Node3D = r._jr("head", neck, Vector3(0, nl, 0), Vector3(-tilt - 8.0, 0, 0))
 	_head(r, head, cs, sk)
+	_side_heads(r, neck, nl, nr, tilt, cs, sk)
 	# 등: 가시·억센 털·볏
 	if _in(r, "scutes"):
 		for i in 7:
@@ -210,6 +211,27 @@ static func _tail(r: Node3D, body: Node3D, at: Vector3, m: Material, hm: Materia
 			_sp(r, t2, horn, Vector3(0, b, 0), Vector3(0, 1, 0), tr * (1.7 if kind == "spade" else 0.8), tr * 3.4)
 			if kind == "spade":
 				_b(r, t2, horn, Vector3(0, b, 0), Vector3(tr * 1.7, tr * 0.9, tr * 0.6))
+
+
+## 곁머리(키메라 2026-12-26): 모습 데이터 anatomy.side_heads [{"skull", "skin", "skin2", "horn_color"?, "eye_color"?, "side": -1|1, "size"?}] — 같은 목 밑동에서 양옆으로 갈라진 목과 머리
+static func _side_heads(r: Node3D, neck: Node3D, nl: float, nr: float, tilt: float, cs: Array, sk: int) -> void:
+	var keep: Dictionary = r.look
+	for d: Dictionary in _an(r).get("side_heads", []):
+		var sx := float(d["side"])
+		var c2 := [Color(str(d["skin"])), Color(str(d.get("skin2", d["skin"]))), cs[2]]
+		var out := Vector3(sx * nl * 0.95, nl * 0.8, -nr * 0.4)
+		_seg(r, neck, r._mat(c2[0], 0, sk), Vector3(sx * nr * 0.5, 0, 0), out, nr * 1.05, nr * 0.75)
+		var hd: Node3D = r._jr("head_l" if sx < 0.0 else "head_r", neck, out, Vector3(-tilt - 4.0, sx * 24.0, 0))
+		hd.scale = Vector3.ONE * float(d.get("size", 0.85))
+		var look := keep.duplicate()
+		look["anatomy"] = (keep["anatomy"] as Dictionary).duplicate()
+		look["anatomy"]["skull"] = d["skull"]
+		for k: String in ["horn_color", "eye_color"]:
+			if d.has(k):
+				look[k] = d[k]
+		r.look = look
+		_head(r, hd, c2, sk)
+	r.look = keep
 
 
 ## 종류별 머리. head 관절 = 머리 가운데. MH 도우미는 바닥 기준(가운데가 hr)이라 받침 노드를 hr만큼 내린다.

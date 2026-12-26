@@ -1,0 +1,10 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "거인의 돌계단 조우 보탬",
+ "encounters": [
+  {"id": "gs_quarry", "map": "giant_stair", "zone": "quarry", "source": "original"},
+  {"id": "gs_nest", "map": "giant_stair", "zone": "nest", "source": "original"},
+  {"id": "gs_work", "map": "giant_stair", "zone": "stair_four", "source": "original"},
+  {"id": "gs_top", "map": "giant_stair", "zone": "stair_top", "source": "original"}
+ ]
+}

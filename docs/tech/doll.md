@@ -106,3 +106,5 @@
 
 - 대화 몸짓 여덟: 대화 노드 `pose`가 말하는 사람의 인형에 잠깐 얹힌다. 장치·자물쇠·상자·시체를 만질 때도 저마다 동작이 있다.
 - 마을 사람의 일감 동작 `chore_*`는 `tools/base_motions.py`가 만든다(때 맞춰 부르는 쪽은 scenes/battle/town_life.gd, 데이터 chores.json).
+
+- **곁머리(2026-12-26)**: 네발 몸 모습 데이터 `anatomy.side_heads` [{skull, skin, skin2, horn_color, eye_color, side: -1|1, size}] = 같은 목 밑동에서 갈라진 머리를 더 단다(키메라 — 사자 가운데, 염소 왼쪽, 용 오른쪽). beast_body.gd `_side_heads`.

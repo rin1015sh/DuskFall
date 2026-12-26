@@ -27,6 +27,8 @@ const SCENES := {
 	"scavenged": [["bones", "ribcage", 0.0, 0.0], ["skull", "side", 0.6, 0.3], ["broken_armor", "pieces", -0.7, 0.3], ["backpack", "opened", -0.2, -0.6]],
 	"stopped_dusk": [["abandoned_things", "satchel", 0.0, 0.0], ["footprints", "dust", -0.9, 0.1], ["footprints", "dust", -1.8, 0.0], ["dust", "", 0.5, 0.3]],
 	"still_petals": [],
+	"fallen_step": [["rubble", "scatter", -0.4, 0.3], ["rubble", "small", 0.0, 0.0], ["rubble", "small_b", 0.8, 0.3], ["rock", "small_a", -0.8, -0.3], ["rock", "small_b", 0.4, -0.4]],
+	"sat_together": [["offerings", "flowers", -1.4, 0.6], ["footprints", "dust", -2.2, 1.6], ["footprints", "dust", -2.4, 2.6]],
 	"settled_in": [["bedroll", "rolled", -0.7, -0.1], ["cooking_pot", "stew", 0.4, 0.1], ["item_cloth", "folded", -0.1, 0.5], ["sack", "full", 1.0, -0.3]],
 }
 

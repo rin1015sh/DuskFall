@@ -159,7 +159,7 @@
       "wing_color": "#6a4a32",
       "horn_color": "#d8cbb0",
       "anatomy": {
-        "skull": "lion",
+        "skull": "lion", "side_heads": [{"skull": "bovine", "skin": "#d8d0c0", "skin2": "#f0e8d8", "horn_color": "#6a5a44", "eye_color": "#d8b040", "side": -1}, {"skull": "dragon", "skin": "#a03a28", "skin2": "#d88a50", "horn_color": "#3a2a24", "eye_color": "#f0c030", "side": 1}],
         "feet": "claw",
         "tail": "tuft",
         "body": [

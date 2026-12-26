@@ -62,3 +62,7 @@ arrive("frozen_ford", T("얼어붙은 여울", "The Frozen Ford"), T("새벽이 
     ([31, 52], 3.0, T("눈송이가 떨어지다 말고 떠 있다. 손으로 밀면 밀린다.", "The snowflakes have stopped halfway down. Push one with your finger and it moves.")),
     ([33, 34], 3.8, T("강이 통째로 얼었다. 그 가운데에 나룻배가 한 척. 뱃사공이 손을 흔든다. 계속, 흔든다.", "The whole river is frozen. There's a ferry in the middle of it, and a ferryman, waving. He never stops. He never moves.")),
     ([38, 18], 3.4, T("건너편 둑에 언덕이 하나 앉아 있다. 언덕이 숨을 쉰다.", "On the far bank there sits a hill. The hill is breathing."))])
+arrive("giant_stair", T("거인의 돌계단", "The Giant's Stair"), T("해까지 사천백 년", "Four Thousand Years from the Sun"), [30, 74], [
+    ([30, 66], 3.2, T("계단이다. 한 단이 집채만 하다. 그 옆구리에 누가 사람이 디딜 만한 계단을 따로 파 놓았다.", "It's a stair, and every step is as tall as a house. Someone has cut smaller steps into the side, just the right size for people.")),
+    ([30, 40], 3.4, T("위로 갈수록 돌빛이 새것이다. 망치 소리가 난다. 한 번, 그리고 먼지를 부는 숨 한 번.", "The stone gets newer the higher you look. You can hear a hammer. One tap, then one breath to blow away the dust.")),
+    ([30, 18], 3.8, T("계단은 멈춘 해를 향해 똑바로 올라가다가, 세 단이 모자란 자리에서 끊겨 있다.", "It climbs straight toward the stopped sun. Then it breaks off, three steps short of the top."))])

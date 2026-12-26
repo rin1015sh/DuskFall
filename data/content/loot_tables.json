@@ -1696,6 +1696,9 @@
   {"id": "p_charcoal_wood_cw_captain_kiln_battleaxe", "map": "charcoal_wood", "item": "kiln_battleaxe", "source": "original", "on": "cw_captain"},
   {"id": "p_frozen_ford_iskil_rimeshard_amulet", "map": "frozen_ford", "item": "rimeshard_amulet", "source": "original", "on": "iskil"},
   {"id": "p_frozen_ford_hoard_chest_frostfern_robe", "map": "frozen_ford", "item": "frostfern_robe", "source": "original", "at": "hoard_chest"},
-  {"id": "p_frozen_ford_ff_hruna_titanfeller_greatsword", "map": "frozen_ford", "item": "titanfeller_greatsword", "source": "original", "on": "ff_hruna"}
+  {"id": "p_frozen_ford_ff_hruna_titanfeller_greatsword", "map": "frozen_ford", "item": "titanfeller_greatsword", "source": "original", "on": "ff_hruna"},
+  {"id": "p_giant_stair_vesna_stormcaller_trident", "map": "giant_stair", "item": "stormcaller_trident", "source": "original", "on": "vesna"},
+  {"id": "p_giant_stair_borun_returning_stonehammer", "map": "giant_stair", "item": "returning_stonehammer", "source": "original", "on": "borun"},
+  {"id": "p_giant_stair_nest_hoard_gauntlets_of_titan_grip", "map": "giant_stair", "item": "gauntlets_of_titan_grip", "source": "original", "at": "nest_hoard"}
  ]
 }

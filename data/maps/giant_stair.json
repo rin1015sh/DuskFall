@@ -1,0 +1,528 @@
+{
+ "schema": "map_v2",
+ "id": "giant_stair",
+ "name": {"ko": "거인의 돌계단", "en": "The Giant's Stair"},
+ "note_ko": "2막 곁 지역(60×78, 10레벨) — 남쪽 들머리(2)와 채석장(서) → 거인의 단 넷(4·6·8·10, 사람 계단이 좌우로 엇갈림) → 무너진 세 단(11·12·13, 깃발 gs_laid 전에는 못 지나감) → 꼭대기(14). 동쪽 벼랑의 줄(gs_rope)로 먼저 올라가 볼 수 있다.",
+ "area_level": 10,
+ "size": [60, 78],
+ "seed": 5219,
+ "light": "bright",
+ "zones": [
+  {"id": "stair_foot", "points": [[16, 63], [45, 63], [45, 78], [16, 78]]},
+  {"id": "quarry", "points": [[3, 57], [16, 57], [16, 75], [3, 75]]},
+  {"id": "nest", "points": [[16, 45], [45, 45], [45, 54], [16, 54]]},
+  {"id": "stair_three", "points": [[16, 36], [45, 36], [45, 45], [16, 45]]},
+  {"id": "stair_four", "points": [[16, 21], [45, 21], [45, 36], [16, 36]]},
+  {"id": "stair_top", "points": [[18, 8], [43, 8], [43, 21], [18, 21]]}
+ ],
+ "spawns": [
+  {"id": "fighter", "cell": [30, 74]},
+  {"id": "rogue", "cell": [31, 74]},
+  {"id": "cleric", "cell": [30, 75]},
+  {"id": "wizard", "cell": [31, 75]},
+  {"id": "amber_entry", "cell": [30, 74]},
+  {"id": "top_entry", "cell": [38, 17]},
+  {
+   "id": "wida",
+   "cell": [33, 71],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "gs_folk",
+   "facing": [-1, 0],
+   "dialogue": "gs_wida",
+   "name": {"ko": "측량사 위다", "en": "Wida the Surveyor"},
+   "look": {
+    "skin": "#b07a58",
+    "hair": "#5a4030",
+    "tunic": "#6a6a4a",
+    "hair_style": "hair_bun",
+    "outfit_parts": ["belt", "rolled_sleeves", "satchel"],
+    "accent": "#c09a4a",
+    "accent2": "#3a3630",
+    "weapon": "",
+    "body_type": "body_f"
+   },
+   "story_id": "gs_wida",
+   "when": ["!dead_gs_wida"]
+  },
+  {
+   "id": "borun",
+   "cell": [31, 31],
+   "monster": "stone_giant",
+   "team": "neutral",
+   "faction": "gs_giants",
+   "facing": [0, 1],
+   "dialogue": "gs_borun",
+   "name": {"ko": "보룬", "en": "Borun"},
+   "story_id": "gs_borun",
+   "when": ["!gs_met", "!dead_gs_borun"]
+  },
+  {
+   "id": "borun_top",
+   "cell": [27, 13],
+   "monster": "stone_giant",
+   "team": "neutral",
+   "faction": "gs_giants",
+   "facing": [1, 0],
+   "dialogue": "gs_borun",
+   "name": {"ko": "보룬", "en": "Borun"},
+   "story_id": "gs_borun",
+   "when": ["gs_met", "!dead_gs_borun"]
+  },
+  {
+   "id": "vesna",
+   "cell": [31, 12],
+   "monster": "storm_giant",
+   "team": "neutral",
+   "faction": "gs_giants",
+   "facing": [0, 1],
+   "dialogue": "gs_vesna",
+   "name": {"ko": "베스나", "en": "Vesna"},
+   "look": {
+    "skin": "#7a9aa8",
+    "hair": "#d8e0e8",
+    "hair_style": "hair_long",
+    "tunic": "#2e4a5a",
+    "armor": "breastplate",
+    "weapon": "",
+    "body_mul": {"head_r": 0.85, "shoulder": 1.05, "leg": 1.08},
+    "anatomy": {"skull": "giant", "weight": "heavy"},
+    "body_type": "body_f"
+   },
+   "story_id": "gs_vesna",
+   "when": ["!dead_gs_vesna"]
+  },
+  {
+   "id": "one_more",
+   "cell": [23, 40],
+   "monster": "stone_golem",
+   "team": "neutral",
+   "faction": "gs_giants",
+   "facing": [0, 1],
+   "dialogue": "gs_golem",
+   "name": {"ko": "하나 더", "en": "One More"},
+   "story_id": "gs_golem",
+   "when": ["!gs_laid", "!dead_gs_golem"]
+  },
+  {
+   "id": "one_more_top",
+   "cell": [37, 30],
+   "monster": "stone_golem",
+   "team": "neutral",
+   "faction": "gs_giants",
+   "facing": [0, 1],
+   "dialogue": "gs_golem",
+   "name": {"ko": "하나 더", "en": "One More"},
+   "story_id": "gs_golem",
+   "when": ["gs_laid", "!dead_gs_golem"]
+  },
+  {
+   "id": "three_mouths",
+   "cell": [29, 49],
+   "monster": "three_mouths",
+   "team": "neutral",
+   "faction": "gs_nest",
+   "facing": [0, 1],
+   "dialogue": "gs_chimera",
+   "name": {"ko": "세 입", "en": "Threemouth"},
+   "story_id": "gs_three",
+   "when": ["!dead_gs_three"],
+   "death_flags": ["gs_rope"]
+  },
+  {"id": "gs_half_0", "cell": [9, 62], "monster": "half_carved", "faction": "gs_quarry", "facing": [1, 0]},
+  {"id": "gs_half_1", "cell": [7, 67], "monster": "half_carved", "faction": "gs_quarry", "facing": [1, 0]},
+  {"id": "gs_half_2", "cell": [11, 69], "monster": "half_carved", "faction": "gs_quarry", "facing": [1, 0]}
+ ],
+ "waypoints": [{"id": "stair_foot", "cell": [27, 69], "name": {"ko": "계단 발치", "en": "The Foot of the Stair"}}, {"id": "stair_work", "cell": [36, 32], "name": {"ko": "거인의 일터", "en": "Where the Giant Works"}}],
+ "transitions": [
+  {"cell": [29, 77], "to": "amber_fields", "spawn": "stair_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}},
+  {"cell": [30, 77], "to": "amber_fields", "spawn": "stair_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}},
+  {"cell": [31, 77], "to": "amber_fields", "spawn": "stair_entry", "name": {"ko": "멈춘 들판으로", "en": "To the Amber Fields"}}
+ ],
+ "objects": [
+  {"cell": [34, 69], "id": "wida_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"supply_pack": 2, "gold": 25}},
+  {
+   "cell": [31, 46],
+   "id": "nest_hoard",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 20, "key": "", "locked": true},
+   "loot": {"gold": 380, "potion_of_superior_healing": 1, "serpent_fang_toxin": 1, "spell_scroll_chain_lightning": 1}
+  },
+  {
+   "cell": [5, 71],
+   "id": "quarry_box",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {"gold": 70, "potion_of_greater_healing": 2, "arrow_of_arcane_interference": 2}
+  },
+  {
+   "cell": [22, 10],
+   "id": "top_bundle",
+   "material": "wood",
+   "hp": 8,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "crate.intact",
+   "loot": {"gold": 120, "spell_scroll_sunbeam": 1, "potion_of_superior_healing": 1}
+  }
+ ],
+ "examines": [
+  {
+   "id": "step_marks",
+   "cell": [24, 65],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 12,
+   "name": {"ko": "단에 새긴 끌 자국", "en": "Chisel Marks on the Step"},
+   "success": {
+    "text": {
+     "ko": "단마다 거인의 손으로 같은 글을 새겼습니다. 「[b]아래부터. 빈자리부터.[/b] 급하면 무너진다.」 글씨 옆에는 해를 그린 동그라미가 있고, 동그라미 옆에 작은 사람 모양이 하나 앉아 있습니다. 거인치고 작은 것입니다.",
+     "en": "The same words are carved into every step in a giant's hand: \"[b]From the bottom. Fill the gaps first.[/b] Hurry, and it falls.\" Beside them is a circle for the sun, and beside the circle, a small seated figure. Small for a giant, that is."
+    },
+    "unlock": ["gs_order"]
+   },
+   "fail": {"text": {"ko": "단마다 거인의 손으로 글을 새겼습니다. 해를 그린 동그라미가 옆에 있습니다.", "en": "Every step has words carved into it in a giant's hand, with a circle for the sun."}}
+  },
+  {
+   "id": "grave_step",
+   "cell": [30, 40],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 12,
+   "name": {"ko": "이름이 있는 단", "en": "A Step with Names in It"},
+   "success": {
+    "text": {
+     "ko": "이 단의 돌에는 글씨가 있습니다. [slow]이름과 두 개의 날짜.[/slow] 스무 개쯤 되는 묘비가 반듯하게 맞물려 있습니다. 골렘은 '돌을 가져와라'는 말을 들었고, 이것도 돌입니다.",
+     "en": "The stones in this step have writing on them. [slow]A name and two dates.[/slow] There must be twenty headstones here, fitted together as neatly as tiles. The golem was told to fetch stone. These are stone."
+    },
+    "unlock": ["gs_graves"]
+   },
+   "fail": {"text": {"ko": "다른 단보다 돌이 작고 얇습니다. 어디선가 가져온 돌입니다.", "en": "The stones in this step are smaller and thinner than the others. They came from somewhere else."}}
+  },
+  {
+   "id": "pushed_steps",
+   "cell": [30, 28],
+   "ability": "wis",
+   "skill": "survival",
+   "dc": 14,
+   "name": {"ko": "떨어진 세 단", "en": "The Three Fallen Steps"},
+   "success": {
+    "text": {
+     "ko": "바람에 무너진 돌은 옆으로 흩어집니다. 이 돌들은 모두 [b]앞으로[/b] 떨어졌습니다. 가장 큰 조각에 손자국이 둘 남아 있습니다. 젖은 손이 짚었고, 그 물기가 [slow]아직 따끔거립니다.[/slow]",
+     "en": "Stones brought down by wind scatter to the side. These all fell [b]forward.[/b] There are two handprints on the biggest piece. The hands were wet, and the water [slow]still stings a little[/slow] when you touch it."
+    },
+    "unlock": ["gs_pushed"]
+   },
+   "fail": {
+    "text": {"ko": "맨 위의 세 단이 무너져 있습니다. 돌은 새것인데 깨진 자리는 오래된 것도, 어제 것도 있습니다.", "en": "The top three steps have come down. The stones are new, but some of the breaks are years old, and some look like yesterday's."}
+   }
+  },
+  {
+   "id": "sun_shadow",
+   "cell": [30, 9],
+   "ability": "int",
+   "skill": "history",
+   "dc": 13,
+   "name": {"ko": "해의 발치", "en": "The Foot of the Sun"},
+   "success": {
+    "text": {
+     "ko": "여기서도 해는 똑같이 멉니다. 그 대신 다른 것이 보입니다. 해에서 가늘고 검은 금 하나가 [slow]곧게[/slow] 내려와 칼레단의 가장 높은 지붕에 닿아 있습니다. 바늘 같습니다. 해를 붙든 것은 [b]하늘에 있지 않습니다.[/b]",
+     "en": "The sun is just as far away from here. But you can see something else. A thin black line comes down from it, [slow]perfectly straight,[/slow] and touches the highest roof in Calledan. It looks like a needle. Whatever is holding the sun, [b]it isn't in the sky.[/b]"
+    },
+    "unlock": ["gs_needle"]
+   },
+   "fail": {"text": {"ko": "여기서도 해는 똑같이 멉니다. 이만큼 올라왔는데, 한 뼘도 가까워지지 않았습니다.", "en": "The sun is just as far away from here. You climbed all this way, and it isn't an inch closer."}}
+  },
+  {
+   "id": "wida_sums",
+   "cell": [35, 70],
+   "ability": "int",
+   "skill": "investigation",
+   "dc": 11,
+   "name": {"ko": "위다의 셈", "en": "Wida's Sums"},
+   "success": {
+    "text": {
+     "ko": "계단의 높이, 하루에 쌓는 단, 하루에 무너지는 단. 종이 수십 장에 같은 셈이 되풀이됩니다. 답은 늘 같습니다. 「사천백 년.」 마지막 장에는 숫자가 없습니다. 「[slow]뭐라고 말하지.[/slow]」",
+     "en": "The height of the stair, the steps laid in a day, the steps lost in a day. The same sum fills dozens of pages, and the answer never changes: \"Four thousand one hundred years.\" There are no numbers on the last page. It just says, \"[slow]How do I tell him?\"[/slow]"
+    },
+    "unlock": ["gs_sums"]
+   },
+   "fail": {"text": {"ko": "계단을 재고 또 잰 종이들입니다. 답에 밑줄이 여러 번 그어져 있습니다.", "en": "Page after page of measurements of the stair. The answer has been underlined again and again."}}
+  }
+ ],
+ "light_sources": [
+  {"id": "gs_fire", "cell": [31, 69], "bright": 3, "dim": 5},
+  {"id": "gs_nest", "cell": [31, 47], "bright": 2, "dim": 4},
+  {"id": "gs_work", "cell": [33, 33], "bright": 3, "dim": 6},
+  {"id": "gs_top", "cell": [30, 10], "bright": 6, "dim": 10}
+ ],
+ "flags": [
+  {"cell": [5, 65], "flags": ["impassable"]},
+  {"cell": [6, 60], "flags": ["impassable"]},
+  {"cell": [8, 71], "flags": ["impassable"]},
+  {"cell": [10, 60], "flags": ["impassable"]},
+  {"cell": [10, 66], "flags": ["impassable"]},
+  {"cell": [12, 64], "flags": ["impassable"]},
+  {"cell": [12, 72], "flags": ["impassable"]},
+  {"cell": [13, 61], "flags": ["impassable"]},
+  {"cell": [13, 72], "flags": ["impassable"]},
+  {"cell": [18, 29], "flags": ["impassable"]},
+  {"cell": [18, 31], "flags": ["impassable"]},
+  {"cell": [18, 41], "flags": ["impassable"]},
+  {"cell": [19, 27], "flags": ["impassable"]},
+  {"cell": [20, 18], "flags": ["impassable"]},
+  {"cell": [21, 14], "flags": ["impassable"]},
+  {"cell": [21, 33], "flags": ["impassable"]},
+  {"cell": [22, 24], "flags": ["impassable"]},
+  {"cell": [22, 47], "flags": ["impassable"]},
+  {"cell": [22, 56], "flags": ["impassable"]},
+  {"cell": [24, 22], "flags": ["impassable"]},
+  {"cell": [24, 51], "flags": ["impassable"]},
+  {"cell": [26, 47], "flags": ["impassable"]},
+  {"cell": [26, 60], "flags": ["impassable"]},
+  {"cell": [27, 72], "flags": ["impassable"]},
+  {"cell": [31, 69], "flags": ["impassable"]},
+  {"cell": [35, 48], "flags": ["impassable"]},
+  {"cell": [35, 71], "flags": ["impassable"]},
+  {"cell": [36, 26], "flags": ["impassable"]},
+  {"cell": [36, 34], "flags": ["impassable"]},
+  {"cell": [36, 42], "flags": ["impassable"]},
+  {"cell": [36, 57], "flags": ["impassable"]},
+  {"cell": [36, 68], "flags": ["impassable"]},
+  {"cell": [37, 68], "flags": ["impassable"]},
+  {"cell": [38, 24], "flags": ["impassable"]},
+  {"cell": [38, 42], "flags": ["impassable"]},
+  {"cell": [38, 46], "flags": ["impassable"]},
+  {"cell": [40, 10], "flags": ["impassable"]},
+  {"cell": [40, 28], "flags": ["impassable"]},
+  {"cell": [42, 60], "flags": ["impassable"]},
+  {"cell": [43, 40], "flags": ["impassable"]}
+ ],
+ "discoveries": [
+  {"zone": "stair_foot", "size": "small", "name": {"ko": "계단 발치", "en": "The Foot of the Stair"}},
+  {"zone": "quarry", "size": "small", "name": {"ko": "깎다 만 채석장", "en": "The Unfinished Quarry"}},
+  {"zone": "nest", "size": "medium", "name": {"ko": "세 입의 둥지", "en": "Threemouth's Nest"}},
+  {"zone": "stair_four", "size": "medium", "name": {"ko": "거인의 일터", "en": "Where the Giant Works"}},
+  {"zone": "stair_top", "size": "big", "name": {"ko": "마지막 단", "en": "The Last Step"}}
+ ],
+ "zone_rewards": [
+  {"zone": "quarry", "step": "combat_close_booster"},
+  {"zone": "nest", "step": "combat_close_main"},
+  {"zone": "stair_four", "step": "combat_close_booster"},
+  {"zone": "stair_top", "step": "combat_close_main"}
+ ],
+ "links": [
+  {
+   "a": [42, 22],
+   "b": [40, 18],
+   "kind": "rope",
+   "name": {"ko": "줄을 잡고 꼭대기로 오르기", "en": "Climb the line to the top"},
+   "name_b": {"ko": "줄을 타고 내려가기", "en": "Climb down the line"},
+   "art_a": "ladder.wall",
+   "art_b": "ladder.hatch",
+   "bar": {
+    "flag": "gs_rope",
+    "end": "a",
+    "text": {"ko": "벼랑에 쇠못만 박혀 있다. 튼튼한 줄이 있어야 오른다.", "en": "There are iron spikes in the cliff, but nothing to hold on to. You'd need a good strong line."},
+    "open": {"ko": "줄이 걸려 있다", "en": "A line is hanging here"}
+   }
+  }
+ ],
+ "floods": [{"id": "last_three", "dry": ["gs_laid"], "points": [[26, 21], [35, 21], [35, 27], [26, 27]], "surface": "none"}],
+ "movers": [{"kind": "scaffold", "cell": [19.5, 24], "w": 3, "d": 2, "tiers": [1.6, 3.2]}, {"kind": "banner", "cell": [16.6, 34.5], "w": 0.7, "len": 2.0, "col": "#8a5a3a", "y": 4}],
+ "art": {
+  "look": "ink",
+  "terrain": "ruin",
+  "ruin_walls": "rock",
+  "ruin_walls_built": ["stone", "wood"],
+  "wall": "stone",
+  "wall_top": "a",
+  "cliff": "cave",
+  "cliff_rock": "cave",
+  "climb_art": "ladder",
+  "buildings": [],
+  "water": {"col": "#5f8069", "deep": "#2a4540", "k": 0.8, "lift": 0.7},
+  "ruin_prop_gain": 0.85,
+  "air": {"motes": [["dust", 3]], "density": 0.9, "haze": 0.22, "mist": [1.0, 1.5, 0.25, 0.02]},
+  "moods": [{"zone": "stair_top", "exposure": 1.1, "tint": [1.2, 1.0, 0.8], "shadow": [0.78, 0.6, 0.62]}, {"zone": "stair_four", "exposure": 1.04, "tint": [1.12, 0.99, 0.86], "shadow": [0.7, 0.58, 0.64]}],
+  "stories": [
+   {"scene": "fallen_step", "at": [28, 26], "flip": 0, "when": ["!gs_laid"], "note_ko": "밀려 떨어진 단"},
+   {"scene": "fallen_step", "at": [31, 25], "flip": 1, "when": ["!gs_laid"], "note_ko": "밀려 떨어진 단"},
+   {"scene": "fallen_step", "at": [29, 23], "flip": 1, "when": ["!gs_laid"], "note_ko": "밀려 떨어진 단"},
+   {"scene": "fallen_step", "at": [32, 22], "flip": 0, "when": ["!gs_laid"], "note_ko": "밀려 떨어진 단"},
+   {"scene": "fallen_step", "at": [27, 21], "flip": 0, "when": ["!gs_laid"], "note_ko": "밀려 떨어진 단"},
+   {"scene": "sat_together", "at": [31, 13], "when": ["gs_met"], "note_ko": "둘이 앉은 자리"}
+  ],
+  "props": [
+   {"id": "tent", "v": "hide", "at": [36, 68]},
+   {"id": "desk", "v": "cluttered", "at": [35, 71]},
+   {"id": "signpost", "v": "leaning", "at": [27, 72]},
+   {"id": "firepit", "v": "embers", "at": [31, 69]},
+   {"id": "statue", "v": "ruined", "at": [6, 60]},
+   {"id": "rock", "v": "slab_a", "at": [10, 60]},
+   {"id": "rock", "v": "slab_b", "at": [12, 64]},
+   {"id": "rock", "v": "large_a", "at": [5, 65]},
+   {"id": "rock", "v": "large_b", "at": [8, 71]},
+   {"id": "cart", "v": "broken", "at": [12, 72]},
+   {"id": "winch", "v": "idle", "at": [13, 61]},
+   {"id": "statue", "v": "broken", "at": [10, 66]},
+   {"id": "rock", "v": "large_a", "at": [22, 56]},
+   {"id": "pillar", "v": "broken", "at": [36, 57]},
+   {"id": "pillar", "v": "stump", "at": [26, 60]},
+   {"id": "rock", "v": "slab_a", "at": [42, 60]},
+   {"id": "straw_pile", "v": "b", "at": [26, 47]},
+   {"id": "bones", "v": "ribcage", "at": [35, 48]},
+   {"id": "giant_bone", "v": "rib_arch", "at": [22, 47]},
+   {"id": "rock", "v": "large_b", "at": [38, 46]},
+   {"id": "bones", "v": "pile", "at": [24, 51]},
+   {"id": "headstone", "v": "broken", "at": [36, 42]},
+   {"id": "headstone", "v": "leaning", "at": [38, 42]},
+   {"id": "pillar", "v": "cracked", "at": [18, 41]},
+   {"id": "pillar", "v": "broken", "at": [43, 40]},
+   {"id": "winch", "v": "turned", "at": [21, 33]},
+   {"id": "rock", "v": "slab_a", "at": [18, 31]},
+   {"id": "rock", "v": "slab_b", "at": [18, 29]},
+   {"id": "rock", "v": "slab_a", "at": [19, 27]},
+   {"id": "rock", "v": "large_a", "at": [40, 28]},
+   {"id": "rubble", "v": "large", "at": [38, 24]},
+   {"id": "rubble", "v": "large_b", "at": [22, 24]},
+   {"id": "anvil", "v": "hammer", "at": [36, 34]},
+   {"id": "rubble", "v": "large", "at": [24, 22]},
+   {"id": "rubble", "v": "brick_large", "at": [36, 26]},
+   {"id": "pillar", "v": "stump", "at": [20, 18]},
+   {"id": "rock", "v": "large_b", "at": [40, 10]},
+   {"id": "statue", "v": "mossy", "at": [21, 14]},
+   {"id": "bones", "v": "scatter_a", "at": [31, 51]},
+   {"id": "coin_piles", "v": "heap", "at": [32, 47]},
+   {"id": "coin_piles", "v": "silver", "at": [30, 47]},
+   {"id": "scrolls", "v": "open", "at": [36, 70]},
+   {"id": "blanket", "v": "folded", "at": [37, 69]},
+   {"id": "weeds", "v": "dead_bush", "at": [20, 50]},
+   {"id": "rubble", "v": "small", "at": [28, 30]},
+   {"id": "rubble", "v": "scatter", "at": [32, 29]},
+   {"id": "rubble", "v": "small_b", "at": [25, 30]},
+   {"id": "scorch", "v": "a", "at": [35, 16]},
+   {"id": "scorch", "v": "blast", "at": [26, 18]},
+   {"id": "puddle", "v": "medium", "at": [29, 17]},
+   {"id": "offerings", "v": "flowers", "at": [31, 40]}
+  ]
+ },
+ "layers": [
+  {"type": "fill", "material": "grass", "floor": "ground_grass", "height": 2},
+  {"type": "region", "note_ko": "채석장", "points": [[3, 59], [13, 58], [14.5, 66], [13, 73], [4, 73]], "height": 1, "wobble": 0.8, "material": "stone", "floor": "ground_rock", "edge": "slope", "run": 1},
+  {
+   "type": "region",
+   "note_ko": "채석장 벼랑",
+   "points": [[0, 53], [12, 52], [14, 57], [9, 59], [3, 60], [3, 74], [0, 77]],
+   "height": 6,
+   "wobble": 0.7,
+   "material": "stone",
+   "floor": "ground_rock",
+   "edge": "cliff"
+  },
+  {"type": "region", "note_ko": "동쪽 바위", "points": [[47, 56], [59, 54], [59, 66], [52, 64], [48, 61]], "height": 5, "wobble": 0.8, "material": "stone", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "첫째 단", "points": [[16, 54], [45, 54], [45, 63], [16, 63]], "height": 4, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "둘째 단", "points": [[16, 45], [45, 45], [45, 54], [16, 54]], "height": 6, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "셋째 단", "points": [[16, 36], [45, 36], [45, 45], [16, 45]], "height": 8, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "넷째 단", "points": [[16, 21], [45, 21], [45, 36], [16, 36]], "height": 10, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "무너진 모서리 0", "points": [[15, 55], [18, 56.5], [17.4, 59.5], [15, 61]], "height": 2, "wobble": 0.6, "material": "stone", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "무너진 모서리 1", "points": [[42.8, 57.5], [46, 57], [46, 63], [41.6, 63.2]], "height": 2, "wobble": 0.6, "material": "stone", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "무너진 모서리 2", "points": [[15, 47.5], [17.6, 48], [18, 51], [15, 52]], "height": 2, "wobble": 0.6, "material": "stone", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "무너진 모서리 3", "points": [[43, 39], [46, 38], [46, 43], [43.4, 42.6]], "height": 2, "wobble": 0.6, "material": "stone", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "무너진 모서리 4", "points": [[15, 24], [17, 25], [16.6, 28], [15, 29]], "height": 2, "wobble": 0.6, "material": "stone", "floor": "ground_grass", "edge": "cliff"},
+  {"type": "region", "note_ko": "풀 덮인 단 0", "points": [[21, 57], [31, 56], [34, 59], [27, 61.5], [20, 61]], "height": 4, "wobble": 1.2, "material": "stone", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "풀 덮인 단 1", "points": [[36, 58], [41, 55], [41, 60]], "height": 4, "wobble": 1.2, "material": "stone", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "풀 덮인 단 2", "points": [[19, 38], [25, 37], [23, 41]], "height": 8, "wobble": 1.2, "material": "stone", "floor": "ground_grass", "edge": "none"},
+  {"type": "region", "note_ko": "둥지 흙", "points": [[23, 46], [35, 45.6], [37, 50], [31, 53], [23, 52]], "height": 6, "wobble": 1.1, "material": "stone", "floor": "floor_dirt", "edge": "none"},
+  {"type": "region", "note_ko": "묘비로 된 단", "points": [[27, 37.5], [37, 37.5], [37, 42], [27, 42]], "height": 8, "wobble": 0.3, "material": "stone", "floor": "floor_brick", "edge": "none"},
+  {"type": "region", "note_ko": "돌가루 쌓인 일터", "points": [[19, 28], [36, 29], [38, 33], [21, 34]], "height": 10, "wobble": 1.3, "material": "stone", "floor": "ground_rock", "edge": "none"},
+  {"type": "region", "note_ko": "꼭대기", "points": [[18, 8], [43, 8], [43, 21], [18, 21]], "height": 14, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "무너지는 세 단 11", "points": [[26, 25], [35, 25], [35, 27], [26, 27]], "height": 11, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "무너지는 세 단 12", "points": [[26, 23], [35, 23], [35, 25], [26, 25]], "height": 12, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "무너지는 세 단 13", "points": [[26, 21], [35, 21], [35, 23], [26, 23]], "height": 13, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "사람 계단 3", "points": [[18, 63], [21, 63], [21, 64], [18, 64]], "height": 3, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "사람 계단 5", "points": [[40, 54], [43, 54], [43, 55], [40, 55]], "height": 5, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "사람 계단 7", "points": [[18, 45], [21, 45], [21, 46], [18, 46]], "height": 7, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "region", "note_ko": "사람 계단 9", "points": [[40, 36], [43, 36], [43, 37], [40, 37]], "height": 9, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
+  {"type": "path", "note_ko": "들머리 길", "points": [[30, 77], [30, 71], [24, 67], [19.5, 64.5]], "width": 2.6, "material": "earth", "floor": "floor_dirt"},
+  {"type": "path", "note_ko": "채석장 길", "points": [[26, 69], [18, 68], [12, 66]], "width": 2.2, "material": "earth", "floor": "floor_dirt"},
+  {
+   "type": "scatter",
+   "note_ko": "동쪽 숲",
+   "points": [[40, 66], [57, 67], [57, 76], [36, 76]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.24,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "서남 숲",
+   "points": [[4, 74], [24, 74], [24, 77], [4, 77]],
+   "props": [["tree_broadleaf", 3, "autumn"], ["tree_pine", 3, "a"], ["tree_broadleaf", 1, "bare"], ["tree_pine", 1, "b"]],
+   "density": 0.2,
+   "min_gap": 3,
+   "block": true
+  },
+  {"type": "flags", "note_ko": "계단 서쪽", "points": [[0, 0], [16, 0], [16, 58], [0, 58]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "계단 동쪽", "points": [[45, 0], [60, 0], [60, 56], [45, 56]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "꼭대기 북쪽", "points": [[0, 0], [60, 0], [60, 8], [0, 8]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "꼭대기 좌우", "points": [[15, 8], [18, 8], [18, 21], [15, 21]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "꼭대기 좌우 동", "points": [[43, 8], [46, 8], [46, 21], [43, 21]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "무너진 모서리", "points": [[15, 55], [18, 56.5], [17.4, 59.5], [15, 61]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "무너진 모서리", "points": [[42.8, 57.5], [46, 57], [46, 63], [41.6, 63.2]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "무너진 모서리", "points": [[15, 47.5], [17.6, 48], [18, 51], [15, 52]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "무너진 모서리", "points": [[43, 39], [46, 38], [46, 43], [43.4, 42.6]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "무너진 모서리", "points": [[15, 24], [17, 25], [16.6, 28], [15, 29]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "가장자리", "points": [[0, 53], [3, 53], [3, 78], [0, 78]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "가장자리 동", "points": [[57, 56], [60, 56], [60, 78], [57, 78]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "채석장 벼랑 위", "points": [[0, 53], [12, 52], [14, 57], [9, 59], [3, 60], [3, 74], [0, 77]], "flags": ["impassable"]},
+  {"type": "flags", "note_ko": "동쪽 바위 위", "points": [[47, 56], [59, 54], [59, 66], [52, 64], [48, 61]], "flags": ["impassable"]},
+  {
+   "type": "scatter",
+   "note_ko": "서쪽 비탈 숲",
+   "points": [[1, 2], [13, 2], [13, 50], [1, 50]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.3,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "동쪽 비탈 숲",
+   "points": [[47, 2], [58, 2], [58, 52], [47, 52]],
+   "props": [["tree_pine", 4, "a"], ["tree_pine", 2, "b"], ["tree_pine", 1, "dead"]],
+   "density": 0.3,
+   "min_gap": 3,
+   "block": true
+  },
+  {
+   "type": "scatter",
+   "note_ko": "깨진 돌",
+   "props": [["rock", 4, "small_a"], ["rock", 4, "small_b"], ["rubble", 3, "small"], ["rubble", 2, "scatter"], ["weeds", 2, "dead_bush"]],
+   "density": 0.05,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": ["floor_dirt"]
+  },
+  {
+   "type": "scatter",
+   "note_ko": "채석장 돌가루",
+   "props": [["rubble", 4, "scatter"], ["rock", 3, "small_b"], ["ground_crack", 2, "b"]],
+   "density": 0.1,
+   "min_gap": 1,
+   "block": false,
+   "avoid_floors": [],
+   "points": [[4, 60], [13, 59], [13, 72], [4, 72]]
+  }
+ ],
+ "source": "original"
+}

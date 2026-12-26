@@ -196,7 +196,9 @@
   {"type": "path", "note_ko": "[하루장터 길] 고요골 서쪽 샛길", "points": [[61, 97], [56.5, 103], [52, 112], [50, 124], [51, 132], [51.5, 139.5]], "width": 2.4, "material": "earth", "floor": "floor_dirt", "surface": ""},
   {"type": "flags", "note_ko": "[하루장터 길] 남쪽 테두리(길이 지운 자리)", "points": [[50, 139], [54, 139], [54, 140], [50, 140]], "flags": ["impassable"]},
   {"type": "flags", "note_ko": "[얼어붙은 여울] 길 치움", "points": [[128, 1], [133, 1], [134, 20], [141, 34], [136, 36], [129, 20]], "flags": ["impassable"], "remove": true},
-  {"type": "path", "note_ko": "[얼어붙은 여울] 북쪽 눈길", "points": [[130.5, 1], [131, 12], [134, 22], [139, 33]], "width": 2.2, "material": "earth", "floor": "floor_dirt"}
+  {"type": "path", "note_ko": "[얼어붙은 여울] 북쪽 눈길", "points": [[130.5, 1], [131, 12], [134, 22], [139, 33]], "width": 2.2, "material": "earth", "floor": "floor_dirt"},
+  {"type": "flags", "note_ko": "[거인의 돌계단] 길 치움", "points": [[77, 124], [83, 124], [83, 139], [77, 139]], "flags": ["impassable"], "remove": true},
+  {"type": "path", "note_ko": "[거인의 돌계단] 남쪽 길", "points": [[79, 124], [79.5, 130], [80.5, 139]], "width": 2.2, "material": "earth", "floor": "floor_dirt"}
  ],
  "spawns": [
   {"id": "lis_mill", "cell": [30, 111], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "로완의 누이 리스", "en": "Lis, Rowan's Sister"}, "dialogue": "sq_rowan", "look": {"skin": "#d8b090", "hair": "#6a4a2a", "tunic": "#7a5a4a", "weapon": ""}, "when": ["act1_refugees_saved", "wl_saved"]},
@@ -292,7 +294,8 @@
   {"id": "mio_mother", "cell": [22, 114], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [1, 0], "name": {"ko": "미오의 어머니", "en": "Mio's Mother"}, "dialogue": "af_mio", "when": ["bell_3", "act1_refugees_saved", "bruna_voice_answered|bruna_voice_refused"], "story_id": "mio_mother"},
   {"id": "mio", "cell": [23, 114], "monster": "goblin_minion", "team": "neutral", "faction": "refugees", "facing": [-1, 0], "name": {"ko": "미오", "en": "Mio"}, "dialogue": "af_mio", "when": ["bell_3", "act1_refugees_saved", "bruna_voice_answered|bruna_voice_refused"], "look": {"skin": "#d8a880", "hair": "#4a3020", "hair_style": "hair_short", "tunic": "#8a6a4a", "extras": [], "anatomy": {"skull": "human", "hands": "human", "feet": "bare"}}, "story_id": "mio"},
   {"id": "vartan_after_entry", "cell": [8, 70]},
-  {"id": "frozen_entry", "cell": [130, 5]}
+  {"id": "frozen_entry", "cell": [130, 5]},
+  {"id": "stair_entry", "cell": [80, 134]}
  ],
  "waypoints": [
   {"id": "border_inside", "cell": [10, 72], "name": {"ko": "경계 안쪽", "en": "Inside the Border"}},
@@ -307,7 +310,8 @@
   {"id": "warren_path", "cell": [13, 26], "name": {"ko": "옛 굴 가는 숲길", "en": "The Warren Path"}},
   {"id": "starwreck_path", "cell": [107, 14], "name": {"ko": "별배 가는 골짜기길", "en": "The Starwreck Path"}},
   {"id": "lent_market_path", "cell": [51, 128], "name": {"ko": "하루장터 가는 길", "en": "The Lent Market Path"}},
-  {"id": "frozen_path", "cell": [132, 14], "name": {"ko": "눈 내리는 길목", "en": "The Snowbound Track"}}
+  {"id": "frozen_path", "cell": [132, 14], "name": {"ko": "눈 내리는 길목", "en": "The Snowbound Track"}},
+  {"id": "stair_path", "cell": [79, 130], "name": {"ko": "돌 끄는 길", "en": "The Stone-Drag Road"}}
  ],
  "flag_effects": [{"flag": "dream3_seen", "effects": [{"type": "mark", "cell": [156, 95], "text": {"ko": "꽃잎이 떠 있는 곳", "en": "Where the petals hang"}}]}],
  "transitions": [
@@ -341,7 +345,10 @@
   {"cell": [3, 71], "to": "vartan_swallowed", "spawn": "amber_entry", "when": ["bell_5"], "name": {"ko": "먹힌 바르탄으로", "en": "Into Swallowed Vartan"}},
   {"cell": [129, 1], "to": "frozen_ford", "spawn": "amber_entry", "name": {"ko": "얼어붙은 여울로", "en": "To the Frozen Ford"}},
   {"cell": [130, 1], "to": "frozen_ford", "spawn": "amber_entry", "name": {"ko": "얼어붙은 여울로", "en": "To the Frozen Ford"}},
-  {"cell": [131, 1], "to": "frozen_ford", "spawn": "amber_entry", "name": {"ko": "얼어붙은 여울로", "en": "To the Frozen Ford"}}
+  {"cell": [131, 1], "to": "frozen_ford", "spawn": "amber_entry", "name": {"ko": "얼어붙은 여울로", "en": "To the Frozen Ford"}},
+  {"cell": [79, 138], "to": "giant_stair", "spawn": "amber_entry", "name": {"ko": "거인의 돌계단으로", "en": "To the Giant's Stair"}},
+  {"cell": [80, 138], "to": "giant_stair", "spawn": "amber_entry", "name": {"ko": "거인의 돌계단으로", "en": "To the Giant's Stair"}},
+  {"cell": [81, 138], "to": "giant_stair", "spawn": "amber_entry", "name": {"ko": "거인의 돌계단으로", "en": "To the Giant's Stair"}}
  ],
  "source": "original",
  "houses": [
@@ -1706,7 +1713,8 @@
   {"id": "far_fall", "cell": [106, 20], "ability": "wis", "skill": "perception", "dc": 9, "name": {"ko": "북쪽의 불빛", "en": "The Light to the North"}, "success": {"text": {"ko": "북쪽 하늘에서 불빛 하나가 떨어집니다. 그런데 잠시 뒤, 똑같은 불빛이 똑같은 자리에서 [slow]또 떨어집니다.[/slow]", "en": "A light falls from the sky to the north. Then, a little later, the very same light falls from the very same place, [slow]all over again.[/slow]"}, "unlock": ["sw_fall_seen"]}, "fail": {"text": {"ko": "북쪽 하늘에서 뭔가 번쩍했는데, 당신이 고개를 돌렸을 때는 벌써 사라지고 없습니다. 한 박자 늦게 그쪽에서 소리가 옵니다.", "en": "Something flashes in the sky to the north, but by the time you turn your head it's gone. A moment later, the sound reaches you from that way."}}},
   {"id": "lent_market_sign", "cell": [54, 110], "ability": "int", "skill": "investigation", "dc": 9, "name": {"ko": "모래가 묻은 이정표", "en": "A Sand-Dusted Signpost"}, "success": {"text": {"ko": "이정표에 「하루 팝니다. 남쪽으로 반나절.」이라고 적혀 있습니다. 밑동에 흘린 호박빛 모래에 발을 대자, 저리던 다리가 가벼워집니다. 고요골에서 온 수레바퀴 자국이 남쪽으로 이어지는데, 갈 때 난 자국이 더 깊습니다.", "en": "The signpost reads \"Days for sale. Half a day south.\" A little amber sand has spilled at the foot of it, and when you touch it with your boot, the ache goes out of your leg. Cart ruts run from Stillvale to the south, and they're deeper going than coming back."}, "unlock": ["lm_heard_road"]}, "fail": {"text": {"ko": "「하루 팝니다」까지는 읽히는데, 아랫줄은 모래가 엉겨 뭉개졌습니다. 멀쩡한 것은 남쪽을 가리키는 화살표뿐입니다.", "en": "You can still read \"Days for sale,\" but the line beneath it is caked with sand. The only thing left whole is the arrow, and it points south."}}},
   {"id": "border_gone", "cell": [5, 67], "ability": "wis", "skill": "perception", "dc": 8, "requires": ["bell_5"], "name": {"ko": "경계가 서 있던 자리", "en": "Where the Border Stood"}, "success": {"text": {"ko": "빛의 벽은 사라지고 땅에 불에 그은 듯한 금만 남았습니다. 금 너머 바르탄의 들도 이제 이쪽과 같은 빛깔입니다. 멀리 언덕 위에 [gold]노란 등불[/gold] 하나가 보이는데, 이 풍경에서 흔들리는 것은 그것뿐입니다.", "en": "The wall of light is gone, and all that's left is a line on the ground that looks scorched. Beyond it, the fields of Vartan are the same colour as these. Far off on the hill you can see [gold]a yellow lamp[/gold], and it's the only thing in all of this that moves."}}, "fail": {"text": {"ko": "벽이 섰던 자리가 휑합니다. 이제 한 걸음이면 저쪽입니다. 멀리서 뭔가 움직인 것 같은데, 다시 보면 보이지 않습니다.", "en": "There's nothing where the wall used to stand, and one step would take you across. You thought something moved, far off. When you look again, you can't find it."}}},
-  {"id": "frozen_track", "cell": [135, 24], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "녹지 않은 눈", "en": "Snow That Hasn't Melted"}, "success": {"text": {"ko": "여기부터 북쪽으로만 눈이 쌓여 있습니다. 숯 부스러기가 떨어진 썰매 자국이 [b]북쪽으로[/b] 나 있고, 그 옆을 네 발가락짜리 작은 발자국들이 나란히 갔습니다. 노래라도 불렀는지 발걸음이 모두 맞습니다.", "en": "The snow starts here and covers everything to the north. A sled has gone [b]that way,[/b] shedding crumbs of charcoal, with a crowd of small four-toed footprints beside it. They're all in step. Maybe they were singing."}, "unlock": ["ff_track_seen"]}, "fail": {"text": {"ko": "여기부터 북쪽으로만 눈이 쌓여 있습니다. 선을 그은 것처럼 뚜렷합니다. 눈송이 몇 개는 떨어지다 말고 떠 있습니다.", "en": "The snow starts here and covers everything to the north, as sharply as if someone had drawn a line. A few flakes are hanging in the air, not quite fallen."}}}
+  {"id": "frozen_track", "cell": [135, 24], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "녹지 않은 눈", "en": "Snow That Hasn't Melted"}, "success": {"text": {"ko": "여기부터 북쪽으로만 눈이 쌓여 있습니다. 숯 부스러기가 떨어진 썰매 자국이 [b]북쪽으로[/b] 나 있고, 그 옆을 네 발가락짜리 작은 발자국들이 나란히 갔습니다. 노래라도 불렀는지 발걸음이 모두 맞습니다.", "en": "The snow starts here and covers everything to the north. A sled has gone [b]that way,[/b] shedding crumbs of charcoal, with a crowd of small four-toed footprints beside it. They're all in step. Maybe they were singing."}, "unlock": ["ff_track_seen"]}, "fail": {"text": {"ko": "여기부터 북쪽으로만 눈이 쌓여 있습니다. 선을 그은 것처럼 뚜렷합니다. 눈송이 몇 개는 떨어지다 말고 떠 있습니다.", "en": "The snow starts here and covers everything to the north, as sharply as if someone had drawn a line. A few flakes are hanging in the air, not quite fallen."}}},
+  {"id": "drag_road", "cell": [81, 127], "ability": "wis", "skill": "survival", "dc": 12, "name": {"ko": "파인 길", "en": "The Rutted Road"}, "success": {"text": {"ko": "무거운 돌을 끌고 간 자국이 남쪽으로 나 있습니다. 발자국은 네모나고, 보폭이 [slow]한 치도 다르지 않습니다.[/slow] 같은 길을 수천 번 오간 자국입니다. 고요골의 묘지에서 빈자리가 난 것도 이 길가입니다.", "en": "Something heavy was dragged south along here. The footprints are square, and [slow]no two strides differ by so much as an inch.[/slow] It has walked this road thousands of times. The empty places in Stillvale's graveyard are along it, too."}, "unlock": ["gs_track_seen"]}, "fail": {"text": {"ko": "무거운 돌을 끌고 간 자국이 남쪽으로 나 있습니다. 그 끝에, 하늘 쪽으로 올라가다 만 무언가가 보입니다.", "en": "Something heavy was dragged south along here. In the distance you can see something that starts to climb into the sky, and stops."}}}
  ],
  "discoveries": [
   {"zone": "entry", "size": "medium", "name": {"ko": "저녁 안으로", "en": "Into the Evening"}},

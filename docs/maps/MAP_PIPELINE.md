@@ -149,3 +149,5 @@
 | charcoal_wood | 60×54 | 도형 층 + 굴 | 1막 숯굽는 숲(4레벨) — 숯마당·말뚝 진영·숯광·도랑·통나무 비탈·늑대 웅덩이, → ember_road(북쪽 샛길). 생성기 tools/maps/charcoal_wood.py(대화·퀘스트·몬스터 JSON은 이미 있으면 그대로 둔다) |
 
 | frozen_ford | 66×60 | 도형 층 + 굴 | 2막 얼어붙은 여울(9레벨) — 나루터·얼어붙은 강(ff_thaw면 깊은 물)·여울목·화로 셋·용 바위·얼음 밑 굴, → amber_fields(북쪽 눈길). 생성기 tools/maps/frozen_ford.py |
+
+| giant_stair | 60×78 | 도형 층 | 2막 거인의 돌계단(10레벨) — 채석장·단 넷(4·6·8·10)·무너진 세 단(gs_laid 전에는 막힘)·꼭대기(14)·벼랑 줄(gs_rope), → amber_fields(고요골 남쪽 길). 생성기 tools/maps/giant_stair.py |

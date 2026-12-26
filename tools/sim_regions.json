@@ -93,5 +93,9 @@
  "ff_dragon": {"note": "얼어붙은 여울 용 바위 — 이스킬", "level": 9, "map": "frozen_ford", "zone": "dragon_rock", "party_at": [[14, 14], [13, 14], [14, 15], [13, 15]], "foes": [["iskil", "iskil"]]},
  "ff_ice": {"note": "얼어붙은 여울 강 — 서리 망령 셋", "level": 8, "map": "frozen_ford", "zone": "ice_field", "party_at": [[24, 32], [24, 33], [25, 32], [25, 33]], "foes": [["rime_shade", "ff_shade_0"], ["rime_shade", "ff_shade_1"], ["rime_shade", "ff_shade_2"]]},
  "ff_worm": {"note": "얼음 밑 굴 — 레모라즈", "level": 9, "map": "frozen_ford", "zone": "worm_den", "party_at": [[126, 12], [126, 13], [125, 12], [125, 13]], "foes": [["remorhaz", "ff_worm"]]},
- "ff_giant": {"note": "북쪽 둑 — 흐루나", "level": 9, "map": "frozen_ford", "zone": "giant_bank", "party_at": [[32, 17], [32, 18], [31, 17], [31, 18]], "foes": [["frost_giant", "ff_hruna"]]}
+ "ff_giant": {"note": "북쪽 둑 — 흐루나", "level": 9, "map": "frozen_ford", "zone": "giant_bank", "party_at": [[32, 17], [32, 18], [31, 17], [31, 18]], "foes": [["frost_giant", "ff_hruna"]]},
+ "gs_quarry": {"note": "거인의 돌계단 채석장 — 깎다 만 것 셋", "level": 10, "map": "giant_stair", "zone": "quarry", "party_at": [[17, 68], [17, 69], [18, 68], [18, 69]], "foes": [["half_carved", "gs_half_0"], ["half_carved", "gs_half_1"], ["half_carved", "gs_half_2"]]},
+ "gs_nest": {"note": "거인의 돌계단 둥지 — 세 입", "level": 10, "map": "giant_stair", "zone": "nest", "party_at": [[40, 51], [40, 52], [41, 51], [41, 52]], "foes": [["three_mouths", "three_mouths"]]},
+ "gs_work": {"note": "거인의 일터 — 보룬", "level": 10, "map": "giant_stair", "zone": "stair_four", "party_at": [[38, 33], [38, 34], [39, 33], [39, 34]], "foes": [["stone_giant", "borun"]]},
+ "gs_top": {"note": "마지막 단 — 베스나", "level": 10, "map": "giant_stair", "zone": "stair_top", "party_at": [[38, 17], [38, 18], [39, 17], [39, 18]], "foes": [["storm_giant", "vesna"]]}
 }}
