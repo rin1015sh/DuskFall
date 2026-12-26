@@ -20,6 +20,14 @@
   {"id": "rooftops", "points": [[61, 46], [75, 46], [75, 51], [61, 51]]}
  ],
  "spawns": [
+  {"id": "felik_market", "cell": [28, 23], "monster": "commoner", "team": "neutral", "faction": "farmer", "facing": [0, 1], "name": {"ko": "펠릭", "en": "Felik"}, "dialogue": "sq_felik_market", "look": {"skin": "#c89a78", "hair": "#6a5a48", "tunic": "#7a6238", "weapon": ""}, "when": ["bt_met"]},
+  {"id": "bean_market", "cell": [46, 34], "monster": "mastiff", "team": "neutral", "faction": "red_door", "facing": [-1, 0], "name": {"ko": "콩이", "en": "Bean"}, "dialogue": "sq_bean", "look": {"skin": "#c89a4a", "skin2": "#ecd8a8", "hair": "#8a6428"}, "when": ["!wn_mother_left"]},
+  {"id": "winny_market", "cell": [44, 34], "monster": "commoner", "team": "neutral", "faction": "red_door", "facing": [-1, 0], "name": {"ko": "위니", "en": "Winny"}, "dialogue": "sq_winny_market", "look": {"skin": "#e0b898", "hair": "#a05a2a", "tunic": "#c86a4a", "weapon": "", "template": "small", "body_mul": {"head_r": 1.16}}, "when": ["wn_done"]},
+  {"id": "mariel_market", "cell": [45, 33], "monster": "commoner", "team": "neutral", "faction": "red_door", "facing": [-1, 0], "name": {"ko": "마리엘", "en": "Mariel"}, "dialogue": "sq_winny_market", "look": {"skin": "#d8a888", "hair": "#8a4a26", "tunic": "#5a6a4a", "weapon": ""}, "when": ["!wn_mother_left"]},
+  {"id": "peco", "cell": [29, 46], "monster": "commoner", "team": "neutral", "faction": "lm_small", "facing": [0, 1], "name": {"ko": "돌 놓는 페코", "en": "Peco the Stone Player"}, "dialogue": "sq_peco", "look": {"skin": "#c8a080", "hair": "#d8d4c8", "tunic": "#4a5a4a", "weapon": ""}},
+  {"id": "vasco", "cell": [48, 38], "monster": "commoner", "team": "neutral", "faction": "lm_guild", "facing": [0, 1], "name": {"ko": "감독 바스코", "en": "Vasco the Foreman"}, "dialogue": "sq_vasco", "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a3a2a", "weapon": ""}, "when": ["!lm_market_freed", "!lm_sand_burned", "!lm_uprising"]},
+  {"id": "duncan", "cell": [33, 38], "monster": "commoner", "team": "neutral", "faction": "lm_small", "facing": [0, 1], "name": {"ko": "느린 일꾼", "en": "A Slow Laborer"}, "dialogue": "sq_duncan", "look": {"skin": "#c89a78", "hair": "#6a3a1e", "tunic": "#7a6a4a", "weapon": ""}},
+  {"id": "odette", "cell": [23, 38], "monster": "commoner", "team": "neutral", "faction": "lm_small", "facing": [1, 0], "name": {"ko": "오데트", "en": "Odette"}, "dialogue": "sq_odette", "look": {"skin": "#e0c8b4", "hair": "#e8e4dc", "tunic": "#5a4a6a", "weapon": ""}},
   {"id": "fighter", "cell": [42, 3]},
   {"id": "rogue", "cell": [43, 3]},
   {"id": "cleric", "cell": [42, 4]},
@@ -414,6 +422,8 @@
   {"cell": [43, 1], "to": "amber_fields", "spawn": "lent_market_entry", "name": {"ko": "호박 평원으로", "en": "To the Amber Fields"}}
  ],
  "objects": [
+  {"id": "peco_board", "cell": [29, 47], "material": "wood", "hp": 6, "ac": 12, "blocks_movement": true, "art": "barrel.intact"},
+  {"id": "vasco_desk", "cell": [49, 38], "material": "wood", "hp": 10, "ac": 14, "blocks_movement": true, "art": "desk.cluttered", "owner": "lm_guild", "loot": {"foreman_ledger": 1, "gold": 12}},
   {
    "id": "lamp_plaza_a",
    "cell": [33, 35],

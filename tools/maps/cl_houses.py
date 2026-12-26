@@ -12,7 +12,7 @@ inn={"id":"slow_sun_inn","note_ko":"여관 '느린 해' — 거점. 1층 술청�
 "objects":[crate("inn_stores",[13,4],{"honeyed_ham":3,"white_bread":4,"supply_pack":1})],
 "examines":[ex("inn_ledger",[4,6],"int","history",8,T("숙박부","The Guest Book"),
   T("마지막 장. 큰 해넘이제 전날 방이 모두 찼다. 손님마다 적어 낸 이름 옆에 '내일 부를 이름' 칸이 있다. 어머니, 남편, 막내, 이름 모를 병사. 마지막 줄은 주인의 글씨다. 「올해는 나도 하나 적는다.」 그 뒤는 비어 있다.",
-    "The last page. Every room taken on the eve of the Great Sunset rite. Beside each guest's name is a column: 'Name to call tomorrow.' Mother. Husband. My youngest. A soldier whose name I never knew. The last line is the innkeeper's hand: \"This year I have one of my own.\" The rest is blank."))],
+    "The last page. Every room taken on the eve of the Great Sunset rite. Beside each guest's name is a column: 'Name to call tomorrow.' Mother. Husband. My youngest. A soldier whose name I never knew. The last line is the innkeeper's hand: \"This year I have one of my own.\" The rest is blank."),None,["lc_book"])],
 "spawns":[{"id":"inn_halda","cell":[4,8],"monster":"commoner","team":"neutral","name":T("할다","Halda"),"dialogue":"calledan_inn_halda","faction":"calledan_folk","facing":[1,0],"when":["act1_refugees_saved"]},
  {"id":"inn_orel","cell":[4,8],"monster":"priest_acolyte","team":"neutral","name":T("오렐 수사","Brother Orel"),"dialogue":"calledan_inn_orel","faction":"calledan_folk","story_id":"orel","facing":[1,0],"when":["!act1_refugees_saved","!dead_orel"]},
  {"id":"inn_keeper_other","cell":[4,8],"monster":"commoner","team":"neutral","name":T("늦게 온 상인","The Late Merchant"),"dialogue":"calledan_inn_merchant","faction":"calledan_folk","facing":[1,0],"when":["!act1_refugees_saved","dead_orel"]},

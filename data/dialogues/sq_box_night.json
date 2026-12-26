@@ -1,0 +1,16 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sq_box_night",
+  "note_ko": "야영 — 상자에서 소리가 난다(오데트에게 건네기 전 첫 긴 휴식).",
+  "on_long_rest": {"requires": ["item:sealed_box", "!bx_night"], "priority": 35},
+  "speaker": {"ko": "봉한 상자", "en": "The Sealed Box"},
+  "attitude": "indifferent",
+  "start": "sound",
+  "nodes": [
+    {"id": "sound", "text": {"ko": "당신은 새소리에 잠이 깹니다. 이 땅에는 아침이 오지 않은 지 오래인데, 분명 [slow]아침에 우는 새[/slow]입니다. 소리는 배낭 속 봉한 상자에서 나고 있습니다.", "en": "Birdsong wakes you. Morning hasn't come to this land in a long time, but there's no mistaking it. Those are [slow]morning birds.[/slow] The sound is coming from the sealed box in your pack."}, "effects": [{"type": "set_flag", "flag": "bx_night"}], "options": [{"text": {"ko": "(상자를 연다)", "en": "(Open the box)"}, "marks": ["greed", "freedom"], "goto": "open"}, {"text": {"ko": "(귀를 대고 듣기만 한다)", "en": "(Just put your ear to it and listen)"}, "goto": "listen"}, {"text": {"ko": "(옷으로 싸서 배낭 깊이 넣는다)", "en": "(Wrap it in clothes and bury it in your pack)"}, "marks": ["order"], "goto": "wrap"}]},
+    {"id": "open", "text": {"ko": "봉인이 뜯기는 순간 빛이 쏟아집니다. 노을빛이 아니라 [gold]흰 아침 빛[/gold]입니다. 풀잎에 이슬이 맺히고, 누군가의 부엌에서 빵 굽는 냄새가 납니다. 새들이 상자에서 날아올라 숲으로 흩어집니다. 다들 일어나 앉아서 아무 말도 하지 않습니다. [slow]아침은 차 한 잔 마실 동안 머물다 갑니다.[/slow] 상자 바닥에는 쪽지 한 장이 남아 있습니다. 「[letter]페렌에게. 우리가 못 산 아침 가운데 하나. / O.[/letter]」", "en": "The moment the seal breaks, light pours out. It isn't the light of dusk. It's [gold]white morning light.[/gold] Dew beads on the grass, and you can smell bread baking in somebody's kitchen. Birds fly up out of the box and scatter into the woods. Everyone sits up, and nobody says a word. [slow]The morning stays about as long as it takes to drink a cup of tea.[/slow] A note is left at the bottom of the box. \"[letter]For Feren. One of the mornings we never got to have. / O.[/letter]\""}, "effects": [{"type": "take_item", "item": "sealed_box", "count": 1}, {"type": "give_item", "item": "empty_box", "count": 1}, {"type": "set_flag", "flag": "bx_opened"}, {"type": "xp", "add": 60}], "end": true},
+    {"id": "listen", "text": {"ko": "당신은 상자를 베고 눕습니다. 새소리 사이로 문 여는 소리가 나고, 누군가 '일어났어?' 하고 묻습니다. 대답은 들리지 않습니다. 당신은 그 대답을 기다리다 다시 잠이 듭니다.", "en": "You lie down with your head on the box. Between the birds you hear a door open, and someone asks, 'Are you awake?' There's no answer. You fall asleep again waiting for one."}, "effects": [{"type": "set_flag", "flag": "bx_heard"}], "end": true},
+    {"id": "wrap", "text": {"ko": "옷 세 벌로 싸고 나서야 소리가 잦아듭니다. 맨 바깥의 옷에서는 아침까지, 아니 다음에 눈을 뜰 때까지 희미하게 빵 냄새가 납니다.", "en": "It takes three layers of clothing to quiet it. Until morning, or rather until you next open your eyes, the outermost shirt smells faintly of bread."}, "end": true}
+  ],
+  "source": "original"
+}

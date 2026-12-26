@@ -71,6 +71,7 @@
   {"type": "path", "note_ko": "[천 계단] 수도원 가는 옛 돌길", "points": [[61, 19], [58.5, 15], [57, 9], [57, 0.5]], "width": 2.2, "material": "stone", "floor": "floor_cobble"}
  ],
  "spawns": [
+  {"id": "rund", "cell": [18, 68], "monster": "commoner", "team": "neutral", "faction": "courier", "facing": [0, 1], "name": {"ko": "다친 전령", "en": "An Injured Courier"}, "dialogue": "sq_rund", "look": {"skin": "#d8b090", "hair": "#5a3a24", "tunic": "#3e5a7a", "weapon": ""}},
   {"id": "fighter", "cell": [5, 75]},
   {"id": "rogue", "cell": [6, 75]},
   {"id": "cleric", "cell": [5, 76]},

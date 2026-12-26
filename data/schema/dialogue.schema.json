@@ -24,6 +24,7 @@
       "additionalProperties": false,
       "properties": {
         "requires": {"type": "array", "items": {"type": "string", "pattern": "^!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?(\\|!?[a-z][a-z0-9_]*(:[a-z0-9_]+)?)*$"}},
+        "who": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
         "priority": {"type": "integer"}
       }
     },
@@ -354,6 +355,7 @@
             "weaken",
             "hurt",
             "open_shop",
+            "play_table",
             "open_respec",
             "camp_revive",
             "leave_camp",
@@ -364,12 +366,14 @@
             "pocket",
             "regard",
             "favor",
+            "love_only",
             "standing",
             "trust",
             "brand",
             "names_rite"
           ]
         },
+        "table": {"$comment": "play_table: data/content/tables.json", "type": "string"},
         "op": {
           "type": "string"
         },

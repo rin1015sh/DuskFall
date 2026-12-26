@@ -13,6 +13,7 @@ const Stealth := preload("res://scripts/rules/stealth.gd")
 const SHORT_RESTS := 2
 const LONG_REST_SUPPLIES := 40  # 보통 난이도 값 — 실제로는 난이도마다(Difficulty.supplies, 룰북 7단계 40·80)
 const Difficulty := preload("res://scripts/rules/difficulty.gd")
+const Bonds := preload("res://scripts/rules/bonds.gd")
 const SHORT_REST_TURNS := 600  # 1시간 = 600턴: 100턴 이하 지속 효과가 모두 끝난다
 const REVIVE_GP := 200
 const RESPEC_GP := 100
@@ -232,6 +233,7 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 	for c: Node in party if full else []:
 		if not c.dead and c.has_cap("long_rest_inspiration"):
 			add_inspiration(world, 1)
+	load("res://scripts/rules/table_games.gd").new_day(world)
 	for f: Callable in world.get("on_long_rest", []):
 		if f.is_valid():
 			f.call()
@@ -255,11 +257,13 @@ static func long_rest(world: Dictionary, party: Array, opts: Dictionary = {}) ->
 	Dice.log_text("긴 휴식%s" % ("" if full else "(부분)"))
 	var rd := rest_dialogue(world)
 	if rd != "" and not world.has("pending_dialogue"):
-		world["pending_dialogue"] = {"id": rd, "npc": null, "reason": "long_rest"}  # 꿈·야영 장면(2026-12-15)
+		var seats: Dictionary = Bonds.seats(world, RulesDB.get_entry("dialogue", rd))
+		world["pending_dialogue"] = {"id": rd, "npc": seats["npc"], "reason": "long_rest", "speaker": seats["speaker"]}  # 꿈·야영 장면(2026-12-15)
 	return {"ok": true, "partial": not full}
 
 
 ## 긴 휴식 뒤 시작할 대화 id(없으면 ""). 대화 데이터의 on_long_rest.requires를 모두 만족하는 것 중 priority가 가장 큰 것.
+## who가 있으면 그 동료가 곁에 있어야 하고, 같은 priority면 호감도가 높은 사람부터(bonds.gd).
 static func rest_dialogue(world: Dictionary) -> String:
 	var Dialogue: Variant = load("res://scripts/rules/dialogue.gd")
 	var best := ""
@@ -268,7 +272,11 @@ static func rest_dialogue(world: Dictionary) -> String:
 		if not d.has("on_long_rest"):
 			continue
 		var r: Dictionary = d["on_long_rest"]
-		var p := int(r.get("priority", 0))
+		var p := int(r.get("priority", 0)) * 1000
+		if r.has("who"):
+			if Bonds.present(world, str(r["who"])) == null:
+				continue
+			p += Bonds.Favor.value(world, str(r["who"]))
 		if p > best_p and Dialogue.requires_met(world, r.get("requires", [])):
 			best = str(d["id"])
 			best_p = p

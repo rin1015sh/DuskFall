@@ -41,7 +41,7 @@ func busy() -> bool:
 	if scene.dlg != null or scene.cut.playing:
 		return true
 	# 창은 처음 열 때 만들어지는 것도 있다(일지)
-	return [scene.dialog_ui.pages.letter, scene.examine_win, scene.loot_win, scene.save_win, scene.shop_panel, scene.map_win, scene.journal, scene.spellbook, scene.sheet] \
+	return [scene.dialog_ui.pages.letter, scene.examine_win, scene.loot_win, scene.save_win, scene.shop_panel, scene.dialog_ui.get("table_win"), scene.map_win, scene.journal, scene.spellbook, scene.sheet] \
 		.any(func(w: Variant) -> bool: return w != null and w.visible)
 
 

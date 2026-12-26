@@ -1,0 +1,99 @@
+{
+ "schema": "monster_v1",
+ "id": "mastiff",
+ "name": {
+  "ko": "개",
+  "en": "Dog"
+ },
+ "size": "medium",
+ "creature_type": "beast",
+ "cr": 0.125,
+ "xp": 25,
+ "level": 1,
+ "xp_category": "zero",
+ "proficiency_bonus": 2,
+ "ac": 12,
+ "hp": 5,
+ "speed_tiles": 8,
+ "abilities": {
+  "str": 13,
+  "dex": 14,
+  "con": 12,
+  "int": 3,
+  "wis": 12,
+  "cha": 7
+ },
+ "saves": {
+  "str": 1,
+  "dex": 2,
+  "con": 1,
+  "int": -4,
+  "wis": 1,
+  "cha": -2
+ },
+ "actions": [
+  {
+   "id": "bite",
+   "name": {
+    "ko": "물기",
+    "en": "Bite"
+   },
+   "type": "attack",
+   "kind": "melee",
+   "bonus": 3,
+   "reach_tiles": 1,
+   "damage": [
+    {
+     "dice": "1d6+1",
+     "damage_type": "piercing"
+    }
+   ],
+   "on_hit": [
+    {
+     "type": "apply_condition",
+     "id": "prone",
+     "max_size": "medium"
+    }
+   ]
+  }
+ ],
+ "weight_kg": 35,
+ "weight_note_ko": "SRD에 무게가 없어 크기·종류로 추정(밀치기·던지기 한계용).",
+ "sight_cone_tiles": 8,
+ "senses": {
+  "darkvision_tiles": 12
+ },
+ "skills": {
+  "perception": 5
+ },
+ "art": {
+  "image": "res://assets/actors/monsters/frost_wolf.webp",
+  "doll": {
+   "body": "quad",
+   "skin": "#b88a4a",
+   "skin2": "#e0c898",
+   "hair": "#7a5a2a",
+   "extras": [
+    "ears_floppy"
+   ],
+   "shape": {
+    "len": 15,
+    "girth": 4.0,
+    "leg": 9,
+    "head_r": 4.2,
+    "snout": 3.4,
+    "tail": 9,
+    "tail_tilt": -40
+   },
+   "skin_kind": "fur",
+   "anatomy": {
+    "skull": "canine"
+   }
+  }
+ },
+ "ai": {
+  "style": "melee"
+ },
+ "source": "SRD 5.2.1",
+ "notes_ko": "SRD 마스티프. 마을 개."
+}

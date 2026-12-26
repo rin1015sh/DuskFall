@@ -247,3 +247,9 @@
 - **침상 방** 맵 `bunks`(Rest.bunk) · **쓰러지는 이웃** 스폰 `downs` · 봉기는 `allies`에 깃발 `tc_revolt`.
 - **배움 카드** `tutor.gd`: `when.did`(roll·save·steal·short_rest·long_rest·favor)는 그 일을 처음 한 뒤에 뜬다. 감방에서는 카드를 끌 수 없다.
 - 조는 간수: 중립 + `private_zones`(한 번 고함 → 적대). 열쇠는 `pockets.json`의 `tc_gaoler`.
+
+## 내기 놀이와 작은 퀘스트 (2026-12-26 — 결정 rules/changes/5)
+- **놀이** `table_games.gd`(판은 사전 하나, 화면 없이 시험), 창 `scenes/ui/table_window.gd`, 상대 `data/content/tables.json`(스키마 table). 상태 `world["tables"]`(저장·맵 이동에 따라감, 긴 휴식에 `new_day`).
+- 여는 길: 대화 데이터 `table: <id>`면 '한 판 둘래?'가 저절로 붙고(Dialogue.TABLE_INDEX), 노드 효과 `play_table`로도 연다 → `world["pending_ui"]`. 캠프 동료는 `camp_<이름>`.
+- 판돈 `stakes[{gold, prize, flag, requires}]`. 물건을 따면 `flag`가 켜져 퀘스트로 이어진다.
+- **작은 퀘스트** 대화는 `data/dialogues/sq_*`, 자리는 `tools/maps/small_quests.py`(네 맵, 다시 돌려도 같다). 깃발 머리말: wn(빨간 문)·bt(장화)·bx·rw(상자)·dn(품삯)·lc(마지막 잔). 시험 tests/test_small_quests.gd.

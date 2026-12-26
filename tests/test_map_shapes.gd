@@ -233,7 +233,7 @@ func test_ashbrook_vale_region() -> void:
 	var g: Node = own(GridWorldScript.new())
 	var s := make_surfaces(g)
 	MapLoader.load_into(g, s, map)
-	assert_eq(g.size, Vector2i(244, 140), "본 지역 160×140 + 떼어 둔 층 구역")
+	assert_eq(g.size, Vector2i(254, 140), "본 지역 160×140 + 떼어 둔 층 구역 + 빨간 문 집")
 	assert_eq(Array(map["world_rect"]).map(func(v: Variant) -> int: return int(v)), [0, 0, 160, 140])
 	var r: Dictionary = MapCheck.run(g, map)
 	assert_eq(r["unreached"], [], "닿지 않는 곳 없음")

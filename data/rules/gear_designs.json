@@ -536,6 +536,7 @@
     {"id": "boots_of_the_unbound_stride", "parts": {"base": "ankle", "deco": "wing+gem", "tk": "metal"}, "colors": {"main": "#a8805a", "c2": "cream", "trim": "silver", "gem": "aqua"}},
     {"id": "boots_of_the_mind_wind", "parts": {"base": "tall", "mk": "cloth", "deco": "flame", "ck": "cloth"}, "colors": {"main": "#6a7ca4", "c2": "#a0b8d8", "trim": "silver"}},
     {"id": "boots_of_drifting_descent", "parts": {"base": "boots", "deco": "wing", "ck": "cloth"}, "colors": {"main": "#8a9cac", "c2": "white", "trim": "silver"}},
+    {"id": "left_boot", "parts": {"base": "tall", "deco": "patch+buckle", "ck": "leather"}, "colors": {"main": "#6a4a2c", "c2": "#3e2c1c", "trim": "brass"}},
     {"id": "boots_of_the_haughty_stride", "parts": {"base": "tall", "deco": "heel+cuff", "ck": "leather"}, "colors": {"main": "#7a2436", "c2": "black", "trim": "brass"}},
     {"id": "hurling_shoes", "parts": {"base": "shoes", "deco": "laces+toe", "ck": "cloth"}, "colors": {"main": "#6a4a2e", "c2": "cream", "trim": "iron"}},
     {"id": "boots_of_the_veiled_step", "parts": {"base": "wraps", "mk": "cloth"}, "colors": {"main": "#55536a", "c2": "#3e3c52", "trim": "black"}},

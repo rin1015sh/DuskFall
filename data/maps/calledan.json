@@ -126,8 +126,6 @@
   {"type": "path", "note_ko": "정문 광장 오르는 계단", "points": [[105, 68], [111, 68], [116, 68]], "width": 7, "material": "stone", "floor": "floor_flag"},
   {"type": "path", "note_ko": "정문 광장 가운데 길", "points": [[115, 68], [126, 67], [133.5, 65], [133.5, 58]], "width": 4, "material": "stone", "floor": "floor_flag"},
   {"type": "region", "note_ko": "성문 옆 옷감집 터", "points": [[38, 100], [50, 100], [50, 110], [38, 110]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
-  {"type": "wall", "note_ko": "성문 옆 옷감집", "points": [[44, 109], [49, 109], [49, 100], [38, 100], [38, 109], [42, 109]], "material": "stone"},
-  {"type": "flags", "note_ko": "성문 옆 옷감집 안(닫힘)", "points": [[39, 101], [49, 101], [49, 109], [39, 109]], "flags": ["impassable"]},
   {"type": "region", "note_ko": "성문 남서 집 터", "points": [[8, 119], [19, 119], [19, 128], [8, 128]], "height": 2, "wobble": 0, "material": "stone", "floor": "floor_flag", "edge": "none"},
   {"type": "wall", "note_ko": "성문 남서 집", "points": [[14, 127], [18, 127], [18, 119], [8, 119], [8, 127], [12, 127]], "material": "stone"},
   {"type": "flags", "note_ko": "성문 남서 집 안(닫힘)", "points": [[9, 120], [18, 120], [18, 127], [9, 127]], "flags": ["impassable"]},
@@ -384,6 +382,7 @@
   }
  ],
  "houses": [
+  {"id": "last_cup", "note_ko": "술집 '마지막 잔' — 해가 멈춘 날 덧문을 닫아 둔 곳(작은 퀘스트 '마지막 손님')", "at": [38, 100], "base": 2, "style": "manor", "material": "wood", "lit": true, "roof": {"type": "ew", "key": "tile", "rise": 0.55, "chimneys": [[40.0, 103.0]], "dormers": [42.4, 46.2]}, "storeys": [{"level": 4, "wall_h": 4.0, "name": {"ko": "술집 '마지막 잔'", "en": "The Last Cup"}, "rows": ["############", "#....#.....#", "#....d.....#", "#....#.....#", "#..........#", "#..........#", "#..........#", "#..........#", "#..........#", "#####.######"], "zones": [{"id": "last_cup", "rect": [1, 1, 10, 8]}], "props": [["inn_bar", "taps", 7, 3], ["inn_bar", "mugs", 8, 3], ["inn_bar", "straight", 9, 3], ["keg_rack", "full", 7, 1], ["inn_keg", "tapped", 10, 1], ["goods_shelf", "empty", 9, 1], ["bed", "made", 1, 1], ["dresser", "closed", 3, 1], ["round_table", "candle", 2, 5], ["chair", "e", 1, 5], ["tavern_table", "candle", 6, 6], ["round_table", "candle", 2, 8], ["tavern_table", "candle", 9, 7], ["barrel", "stack", 10, 3], ["pennant_row", "bright", 3, 4, "walk"], ["carpet", "red", 5, 8, "walk"], ["candlestick", "lit", 10, 5], ["coat_pegs", "hats", 6, 1, "walk"]], "light_sources": [{"id": "lc_bar_candle", "cell": [8, 4], "bright": 2, "dim": 3}, {"id": "lc_table_a", "cell": [2, 5], "bright": 1, "dim": 3}, {"id": "lc_table_b", "cell": [6, 6], "bright": 1, "dim": 3}, {"id": "lc_table_c", "cell": [9, 7], "bright": 1, "dim": 3}], "examines": [{"id": "lc_shutters", "cell": [3, 7], "ability": "int", "skill": "investigation", "dc": 8, "name": {"ko": "닫힌 덧문", "en": "Closed Shutters"}, "success": {"text": {"ko": "덧문 틈마다 천 조각이 끼워져 있습니다. 열다섯 해 동안 누군가 틈을 하나씩 막은 모양입니다. 맨 아래 틈에는 [b]빨간 페인트[/b]가 묻은 헝겊이 들어 있습니다.", "en": "A scrap of cloth has been wedged into every gap in the shutters. Over fifteen years, somebody has been stopping them up one by one. The rag in the lowest gap has [b]red paint[/b] on it."}}, "fail": {"text": {"ko": "덧문 틈마다 천 조각이 끼워져 있습니다. 빛이 한 줄기도 들어오지 않습니다.", "en": "A scrap of cloth has been wedged into every gap in the shutters. Not one ray of light gets in."}}}, {"id": "lc_sign", "cell": [5, 5], "ability": "wis", "skill": "perception", "dc": 8, "name": {"ko": "마르지 않은 간판", "en": "The Sign That Won't Dry"}, "success": {"text": {"ko": "간판에는 기울어진 잔 하나와 '마지막 잔'이라는 글자가 그려져 있습니다. 손을 대 보면 아직도 칠이 묻어납니다. 뒷면에는 작은 빨간 문이 연습 삼아 그려져 있습니다.", "en": "The sign shows a tilted cup and the words 'The Last Cup.' The paint still comes off on your finger. On the back there's a small red door, painted as if for practice."}}, "fail": {"text": {"ko": "기울어진 잔이 그려진 간판입니다. 손을 대 보면 아직도 칠이 묻어납니다.", "en": "It's a sign with a tilted cup on it. The paint still comes off on your finger."}}}], "spawns": [{"id": "lc_selma", "cell": [8, 2], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, 1], "name": {"ko": "눈먼 셀마", "en": "Blind Selma"}, "dialogue": "sq_selma", "look": {"skin": "#c8a080", "hair": "#b8b0a4", "tunic": "#6a3a4a", "weapon": ""}}, {"id": "lc_haslow", "cell": [3, 5], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [-1, 0], "name": {"ko": "하슬로", "en": "Haslow"}, "dialogue": "sq_haslow", "look": {"skin": "#d8b090", "hair": "#a8a09a", "tunic": "#4a5a6a", "weapon": "", "accent": "#a8281c"}}, {"id": "lc_feren", "cell": [6, 7], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, 1], "name": {"ko": "페렌", "en": "Feren"}, "dialogue": "sq_feren", "look": {"skin": "#d0a080", "hair": "#2a1e16", "tunic": "#2e4a6a", "weapon": ""}}, {"id": "lc_corbin", "cell": [2, 7], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, 1], "name": {"ko": "코빈", "en": "Corbin"}, "dialogue": "sq_corbin", "look": {"skin": "#c89a78", "hair": "#6a3a1e", "tunic": "#7a5a2a", "weapon": ""}}, {"id": "lc_gatekeeper", "cell": [10, 7], "monster": "vartan_guard", "team": "neutral", "faction": "calledan_folk", "facing": [-1, 0], "name": {"ko": "이름 없는 문지기", "en": "The Nameless Gatekeeper"}, "dialogue": "sq_gatekeeper", "look": {"skin": "#d8b090", "hair": "#4a3020"}}]}]},
   {
    "id": "slow_sun_inn",
    "note_ko": "여관 '느린 해' — 거점. 1층 술청·부엌·창고, 2층 객실",
@@ -451,7 +450,7 @@
        "skill": "history",
        "dc": 8,
        "name": {"ko": "숙박부", "en": "The Guest Book"},
-       "success": {
+       "success": {"unlock": ["lc_book"], 
         "text": {
          "ko": "숙박부 마지막 장을 보니 큰 해넘이제 전날 방이 모두 찼습니다. 손님마다 이름 옆의 '내일 부를 이름' 칸에 어머니, 남편, 막내, 이름 모를 병사를 적어 냈습니다. 마지막 줄은 주인이 쓴 「올해는 나도 하나 적는다.」이고, 그 뒤는 비어 있습니다.",
          "en": "On the last page of the ledger, every room was taken on the eve of the Great Sunset rite. Beside each guest's name is a column headed 'Name to call tomorrow', and they've filled it in with a mother, a husband, a youngest child, a soldier whose name nobody knew. The last line is the innkeeper's, \"This year I have one of my own,\" and after that it's blank."
@@ -467,7 +466,8 @@
      ],
      "spawns": [
       {
-       "id": "inn_halda", "story_id": "halda",
+       "id": "inn_halda",
+       "story_id": "halda",
        "cell": [4, 8],
        "monster": "commoner",
        "team": "neutral",
@@ -633,7 +633,12 @@
          "en": "The watch log says \"Three lamps after sunset. One before dawn,\" in the same hand, for year after year. Then the last line is different. \"[letter]Court mage Teven went up. Has not come down. The hour for lighting the lamps has not come.[/letter]\""
         }
        },
-       "fail": {"text": {"ko": "몇 해 내내 등불을 켠 시각만 같은 글씨로 적혀 있습니다. 맨 끝 장은 앞장에 들러붙어서 넘어가지 않습니다.", "en": "It's nothing but the hours the lamps were lit, year after year, all in the same hand. The very last page has stuck to the one before it, and it won't turn."}}
+       "fail": {
+        "text": {
+         "ko": "몇 해 내내 등불을 켠 시각만 같은 글씨로 적혀 있습니다. 맨 끝 장은 앞장에 들러붙어서 넘어가지 않습니다.",
+         "en": "It's nothing but the hours the lamps were lit, year after year, all in the same hand. The very last page has stuck to the one before it, and it won't turn."
+        }
+       }
       }
      ]
     },
@@ -772,7 +777,12 @@
          "en": "It's a letter from Teven to the King, and he never sent it. \"[letter]Majesty. On her day I'll come by with wine, for an excuse. If you mean to weep, do it in front of me. Do it elsewhere and you'll frighten the courtiers.[/letter]\" The creases are worn, so he must have opened it and folded it again many times."
         }
        },
-       "fail": {"text": {"ko": "왕에게 써 놓고 부치지 않은 편지입니다. 하도 여러 번 폈다 접어서 글씨가 접힌 자리마다 닳아 버렸습니다.", "en": "It's a letter to the King that was never sent. It has been opened and folded so many times that the writing has worn away along the creases."}}
+       "fail": {
+        "text": {
+         "ko": "왕에게 써 놓고 부치지 않은 편지입니다. 하도 여러 번 폈다 접어서 글씨가 접힌 자리마다 닳아 버렸습니다.",
+         "en": "It's a letter to the King that was never sent. It has been opened and folded so many times that the writing has worn away along the creases."
+        }
+       }
       }
      ]
     },
@@ -938,7 +948,12 @@
          "en": "The court mages checked Isern's calculation seven times on this sheet, and all seven times they wrote 'Correct'. There's something small beside the last signature. \"It is correct. That is the trouble. —Osrel\""
         }
        },
-       "fail": {"text": {"ko": "누군가의 계산을 여러 사람이 돌아가며 검산한 종이입니다. 하나같이 '맞음'이라고만 적었는데, 이렇게까지 거듭 확인한 까닭은 모르겠습니다.", "en": "Someone's calculation has been checked here by one person after another. Every one of them wrote 'Correct', but nothing tells you why they needed to be so sure."}}
+       "fail": {
+        "text": {
+         "ko": "누군가의 계산을 여러 사람이 돌아가며 검산한 종이입니다. 하나같이 '맞음'이라고만 적었는데, 이렇게까지 거듭 확인한 까닭은 모르겠습니다.",
+         "en": "Someone's calculation has been checked here by one person after another. Every one of them wrote 'Correct', but nothing tells you why they needed to be so sure."
+        }
+       }
       }
      ]
     },
@@ -1107,7 +1122,12 @@
         },
         "unlock": ["sewer_way_found"]
        },
-       "fail": {"text": {"ko": "벽 한 면이 도시의 물길 도면인데, 손가락으로 따라가다 번번이 놓칩니다. 차라리 내려가서 물이 흐르는 쪽을 보는 편이 빠르겠습니다.", "en": "One whole wall is a plan of the city's waterways, but every time you follow a line with your finger, you lose it. It might be quicker to go down there and see which way the water runs."}}
+       "fail": {
+        "text": {
+         "ko": "벽 한 면이 도시의 물길 도면인데, 손가락으로 따라가다 번번이 놓칩니다. 차라리 내려가서 물이 흐르는 쪽을 보는 편이 빠르겠습니다.",
+         "en": "One whole wall is a plan of the city's waterways, but every time you follow a line with your finger, you lose it. It might be quicker to go down there and see which way the water runs."
+        }
+       }
       }
      ]
     }
@@ -1191,8 +1211,18 @@
       "skill": "survival",
       "dc": 12,
       "name": {"ko": "벽의 발톱 자국", "en": "Claw Marks on the Wall"},
-      "success": {"text": {"ko": "벽 낮은 데에 발톱으로 그은 고블린의 길 표시가 있습니다. 화살 하나와 버섯 하나가 그려져 있군요. 「이쪽, 먹지 마.」라는 뜻입니다.", "en": "Low on the wall there's a goblin way-sign, scratched with a claw. It shows one arrow and one mushroom. That means \"This way. Don't eat.\""}},
-      "fail": {"text": {"ko": "벽 낮은 데에 긁힌 자국이 있습니다. 쥐가 냈다기엔 줄이 너무 곧고, 사람이 손댈 만한 높이도 아닙니다.", "en": "There are scratches low on the wall. The lines are too straight for rats, and it's not a height that a person would reach for."}}
+      "success": {
+       "text": {
+        "ko": "벽 낮은 데에 발톱으로 그은 고블린의 길 표시가 있습니다. 화살 하나와 버섯 하나가 그려져 있군요. 「이쪽, 먹지 마.」라는 뜻입니다.",
+        "en": "Low on the wall there's a goblin way-sign, scratched with a claw. It shows one arrow and one mushroom. That means \"This way. Don't eat.\""
+       }
+      },
+      "fail": {
+       "text": {
+        "ko": "벽 낮은 데에 긁힌 자국이 있습니다. 쥐가 냈다기엔 줄이 너무 곧고, 사람이 손댈 만한 높이도 아닙니다.",
+        "en": "There are scratches low on the wall. The lines are too straight for rats, and it's not a height that a person would reach for."
+       }
+      }
      }
     ],
     "spawns": [
@@ -1255,7 +1285,12 @@
         "en": "Whoever made the paper sun ate and slept in here, and the sketches are still pinned to the wall. In the first one the sun is smiling with its eyes open, and in the last one they're shut. There's a note in the corner. \"Says a sleepy sun is prettier. The Queen does.\""
        }
       },
-      "fail": {"text": {"ko": "수레 속에 누가 먹고 자던 자리가 있습니다. 벽에 해 그림이 여러 장 붙어 있는데, 다 비슷하면서도 어딘가 조금씩 다릅니다.", "en": "Someone used to eat and sleep inside this float. There are drawings of the sun all over the wall, and they're nearly alike, but no two are quite the same."}}
+      "fail": {
+       "text": {
+        "ko": "수레 속에 누가 먹고 자던 자리가 있습니다. 벽에 해 그림이 여러 장 붙어 있는데, 다 비슷하면서도 어딘가 조금씩 다릅니다.",
+        "en": "Someone used to eat and sleep inside this float. There are drawings of the sun all over the wall, and they're nearly alike, but no two are quite the same."
+       }
+      }
      }
     ]
    }
@@ -1402,7 +1437,12 @@
          "en": "The whole festival lies stopped beneath your feet. From up here you can see that nobody is looking at the Gnomon. They're all turned to the gilded float at the end of the street, where a paper sun faces them with its eyes shut."
         }
        },
-       "fail": {"text": {"ko": "거리가 끝까지 내려다보입니다. 도시가 통째로 숨을 참고 있는 것 같습니다. 그런데 사람들의 고개가 묘하게 가지런하네요.", "en": "You can see all the way down the street. It's as if the whole city were holding its breath. The heads are tilted in a strangely even way, though."}}
+       "fail": {
+        "text": {
+         "ko": "거리가 끝까지 내려다보입니다. 도시가 통째로 숨을 참고 있는 것 같습니다. 그런데 사람들의 고개가 묘하게 가지런하네요.",
+         "en": "You can see all the way down the street. It's as if the whole city were holding its breath. The heads are tilted in a strangely even way, though."
+        }
+       }
       }
      ]
     }
@@ -1435,67 +1475,553 @@
   {"id": "fest_wraith_3", "cell": [28, 83], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_4", "cell": [25, 89], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
   {"id": "fest_wraith_5", "cell": [28, 95], "monster": "amber_wraith", "faction": "ca_festival", "facing": [1, 0]},
-  {"id": "marok_square", "cell": [63, 70], "monster": "marok_els", "team": "neutral", "faction": "ashcloak_square", "facing": [1, 0], "when": ["ashcloak_allied", "!dead_marok", "!act3_with_ashcloak", "!square_blocked"], "story_id": "marok"},
-  {"id": "square_knight_0", "cell": [62, 68], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_square", "facing": [1, 0], "when": ["!act3_with_ashcloak", "!square_blocked"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
-  {"id": "square_knight_1", "cell": [62, 72], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_square", "facing": [1, 0], "when": ["!act3_with_ashcloak", "!square_blocked"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
-  {"id": "square_knight_2", "cell": [64, 73], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_square", "facing": [1, 0], "when": ["!act3_with_ashcloak", "!square_blocked"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
-  {"id": "serei_square", "cell": [88, 68], "monster": "serei_dahm", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "when": ["house_protected|house_seized", "!dead_serei", "!act3_with_house", "!square_blocked"], "story_id": "serei"},
-  {"id": "square_brother_0", "cell": [89, 66], "monster": "priest", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "when": ["!act3_with_house", "!square_blocked"], "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}},
-  {"id": "square_brother_1", "cell": [89, 70], "monster": "priest", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "when": ["!act3_with_house", "!square_blocked", "!orel_letters_swapped"], "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}},
+  {
+   "id": "marok_square",
+   "cell": [63, 70],
+   "monster": "marok_els",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["ashcloak_allied", "!dead_marok", "!act3_with_ashcloak", "!square_blocked"],
+   "story_id": "marok"
+  },
+  {
+   "id": "square_knight_0",
+   "cell": [62, 68],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["!act3_with_ashcloak", "!square_blocked"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "square_knight_1",
+   "cell": [62, 72],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["!act3_with_ashcloak", "!square_blocked"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "square_knight_2",
+   "cell": [64, 73],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_square",
+   "facing": [1, 0],
+   "when": ["!act3_with_ashcloak", "!square_blocked"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "serei_square",
+   "cell": [88, 68],
+   "monster": "serei_dahm",
+   "team": "neutral",
+   "faction": "house_square",
+   "facing": [-1, 0],
+   "when": ["house_protected|house_seized", "!dead_serei", "!act3_with_house", "!square_blocked"],
+   "story_id": "serei"
+  },
+  {
+   "id": "square_brother_0",
+   "cell": [89, 66],
+   "monster": "priest",
+   "team": "neutral",
+   "faction": "house_square",
+   "facing": [-1, 0],
+   "when": ["!act3_with_house", "!square_blocked"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
+  {
+   "id": "square_brother_1",
+   "cell": [89, 70],
+   "monster": "priest",
+   "team": "neutral",
+   "faction": "house_square",
+   "facing": [-1, 0],
+   "when": ["!act3_with_house", "!square_blocked", "!orel_letters_swapped"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
   {"id": "osrel_square", "cell": [76, 75], "monster": "osrel", "team": "neutral", "faction": "mage_square", "facing": [0, -1], "when": ["!dead_osrel", "!square_blocked"], "story_id": "osrel"},
-  {"id": "square_mage_0", "cell": [72, 77], "monster": "dusk_mage", "team": "neutral", "faction": "mage_square", "facing": [1, -1], "when": ["!square_blocked"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}},
-  {"id": "square_mage_1", "cell": [80, 76], "monster": "dusk_mage", "team": "neutral", "faction": "mage_square", "facing": [-1, -1], "when": ["!square_blocked"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}},
-  {"id": "block_knight_0", "cell": [68, 66], "monster": "ashcloak_veteran", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "ashcloak_slain"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
-  {"id": "block_knight_1", "cell": [82, 66], "monster": "ashcloak_veteran", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "ashcloak_slain"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
-  {"id": "block_knight_2", "cell": [70, 72], "monster": "ashcloak_veteran", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "ashcloak_slain"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
-  {"id": "block_knight_3", "cell": [80, 72], "monster": "ashcloak_veteran", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "ashcloak_slain"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}},
-  {"id": "block_serei", "cell": [75, 70], "monster": "serei_dahm", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed", "!dead_serei"], "story_id": "serei"},
-  {"id": "block_priest_0", "cell": [70, 69], "monster": "priest", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed"], "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}},
-  {"id": "block_priest_1", "cell": [81, 69], "monster": "priest", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed"], "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}},
-  {"id": "block_mage_0", "cell": [69, 68], "monster": "dusk_mage", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}},
-  {"id": "block_mage_1", "cell": [82, 68], "monster": "dusk_mage", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}},
-  {"id": "block_mage_2", "cell": [75, 73], "monster": "dusk_mage", "faction": "square_foes", "facing": [0, 1], "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}},
+  {
+   "id": "square_mage_0",
+   "cell": [72, 77],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_square",
+   "facing": [1, -1],
+   "when": ["!square_blocked"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "square_mage_1",
+   "cell": [80, 76],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_square",
+   "facing": [-1, -1],
+   "when": ["!square_blocked"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "block_knight_0",
+   "cell": [68, 66],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_knight_1",
+   "cell": [82, 66],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_knight_2",
+   "cell": [70, 72],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_knight_3",
+   "cell": [80, 72],
+   "monster": "ashcloak_veteran",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "ashcloak_slain"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}
+  },
+  {
+   "id": "block_serei",
+   "cell": [75, 70],
+   "monster": "serei_dahm",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed", "!dead_serei"],
+   "story_id": "serei"
+  },
+  {
+   "id": "block_priest_0",
+   "cell": [70, 69],
+   "monster": "priest",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
+  {
+   "id": "block_priest_1",
+   "cell": [81, 69],
+   "monster": "priest",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "house_kept_freed"],
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}
+  },
+  {
+   "id": "block_mage_0",
+   "cell": [69, 68],
+   "monster": "dusk_mage",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "block_mage_1",
+   "cell": [82, 68],
+   "monster": "dusk_mage",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
+  {
+   "id": "block_mage_2",
+   "cell": [75, 73],
+   "monster": "dusk_mage",
+   "faction": "square_foes",
+   "facing": [0, 1],
+   "when": ["square_blocked", "!square_passed", "!ashcloak_slain", "!house_kept_freed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}
+  },
   {"id": "obs_mage_0", "cell": [105, 28], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
   {"id": "obs_mage_1", "cell": [118, 28], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
   {"id": "obs_mage_2", "cell": [111, 33], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
   {"id": "obs_mage_3", "cell": [105, 37], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
   {"id": "obs_mage_4", "cell": [120, 37], "monster": "dusk_mage", "faction": "ca_observatory", "facing": [0, 1], "when": ["!observatory_calmed"]},
-  {"id": "calm_mage_0", "cell": [107, 30], "monster": "dusk_mage", "team": "neutral", "faction": "mage_calm", "facing": [1, 0], "when": ["observatory_calmed"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}, "dialogue": "calledan_calm_mage"},
-  {"id": "calm_mage_1", "cell": [117, 31], "monster": "dusk_mage", "team": "neutral", "faction": "mage_calm", "facing": [-1, 0], "when": ["observatory_calmed"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}, "dialogue": "calledan_calm_mage"},
-  {"id": "calm_mage_2", "cell": [110, 38], "monster": "dusk_mage", "team": "neutral", "faction": "mage_calm", "facing": [1, 1], "when": ["observatory_calmed"], "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"}, "dialogue": "calledan_calm_mage"},
-  {"id": "lamplighter", "cell": [133, 64], "monster": "lamplighter", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "dialogue": "gnomon_gate", "story_id": "lamplighter", "death_flags": ["gate_open"], "light": {"bright": 2, "dim": 3}},
+  {
+   "id": "calm_mage_0",
+   "cell": [107, 30],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_calm",
+   "facing": [1, 0],
+   "when": ["observatory_calmed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"},
+   "dialogue": "calledan_calm_mage"
+  },
+  {
+   "id": "calm_mage_1",
+   "cell": [117, 31],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_calm",
+   "facing": [-1, 0],
+   "when": ["observatory_calmed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"},
+   "dialogue": "calledan_calm_mage"
+  },
+  {
+   "id": "calm_mage_2",
+   "cell": [110, 38],
+   "monster": "dusk_mage",
+   "team": "neutral",
+   "faction": "mage_calm",
+   "facing": [1, 1],
+   "when": ["observatory_calmed"],
+   "name": {"ko": "황혼 물든 마법사", "en": "Dusk-Stained Mage"},
+   "dialogue": "calledan_calm_mage"
+  },
+  {
+   "id": "lamplighter",
+   "cell": [133, 64],
+   "monster": "lamplighter",
+   "team": "neutral",
+   "faction": "gate_lamp",
+   "facing": [-1, 0],
+   "dialogue": "gnomon_gate",
+   "story_id": "lamplighter",
+   "death_flags": ["gate_open"],
+   "light": {"bright": 2, "dim": 3}
+  },
   {"id": "gate_shade_0", "cell": [125, 69], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
   {"id": "gate_shade_1", "cell": [127, 74], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
   {"id": "gate_shade_2", "cell": [138, 74], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
   {"id": "gate_shade_3", "cell": [141, 69], "monster": "long_shadow", "team": "neutral", "faction": "gate_lamp", "facing": [-1, 0], "when": ["!gate_open"]},
-  {"id": "odric", "cell": [139, 63], "monster": "odric_vartan", "team": "neutral", "faction": "vartan_gate", "facing": [-1, 0], "when": ["!dead_odric"], "dialogue": "calledan_odric", "story_id": "odric"},
-  {"id": "gate_brother_0", "cell": [138, 60], "monster": "priest", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house_gate", "facing": [-1, 1], "when": ["!act3_with_house"]},
-  {"id": "gate_brother_1", "cell": [140, 60], "monster": "priest", "team": "neutral", "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"}, "faction": "house_gate", "facing": [-1, 1], "when": ["!act3_with_house"]},
-  {"id": "gate_knight_0", "cell": [122, 64], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_ally", "facing": [1, 0], "when": ["act3_with_ashcloak"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}, "dialogue": "calledan_ally_knight"},
-  {"id": "gate_knight_1", "cell": [122, 68], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_ally", "facing": [1, 0], "when": ["act3_with_ashcloak"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}, "dialogue": "calledan_ally_knight"},
-  {"id": "gate_knight_2", "cell": [121, 66], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_ally", "facing": [1, 0], "when": ["act3_with_ashcloak"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}, "dialogue": "calledan_ally_knight"},
-  {"id": "gate_knight_3", "cell": [120, 69], "monster": "ashcloak_veteran", "team": "neutral", "faction": "ashcloak_ally", "facing": [1, 0], "when": ["act3_with_ashcloak"], "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"}, "dialogue": "calledan_ally_knight"},
-  {"id": "procession_0", "cell": [26, 122], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, -1], "when": ["house_kept_freed"], "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"}, "dialogue": "calledan_awakened", "look": {"skin": "#d8b090", "hair": "#8a8074", "tunic": "#8a8478", "weapon": ""}},
-  {"id": "procession_1", "cell": [27, 124], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, -1], "when": ["house_kept_freed"], "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"}, "dialogue": "calledan_awakened", "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#8a8478", "weapon": ""}},
-  {"id": "procession_2", "cell": [25, 120], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, -1], "when": ["house_kept_freed"], "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"}, "dialogue": "calledan_awakened", "look": {"skin": "#b88860", "hair": "#c8c0b0", "tunic": "#8a8478", "weapon": ""}},
-  {"id": "dariya_square", "cell": [70, 77], "monster": "dariya_blade", "team": "neutral", "faction": "lm_debtors", "facing": [1, 0], "dialogue": "lm_dariya_calledan", "name": {"ko": "다리야", "en": "Dariya"}, "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "square_blocked", "!square_passed"], "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a4a5a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c88a3a"}, "story_id": "dariya"},
-  {"id": "lm_debtor_square", "cell": [78, 78], "monster": "debtor_blade", "team": "neutral", "faction": "lm_debtors", "facing": [1, 0], "dialogue": "lm_dariya_calledan", "name": {"ko": "장터에서 온 빚꾼", "en": "Debtor from the Market"}, "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "square_blocked", "!square_passed"]},
-  {"id": "dariya_gate", "cell": [119, 72], "monster": "dariya_blade", "team": "neutral", "faction": "lm_debtors", "facing": [1, 0], "dialogue": "lm_dariya_calledan", "name": {"ko": "다리야", "en": "Dariya"}, "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "act3_with_ashcloak|act3_with_house|act3_alone|square_passed"], "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a4a5a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c88a3a"}, "story_id": "dariya"},
-  {"id": "lm_debtor_gate", "cell": [118, 74], "monster": "debtor_blade", "team": "neutral", "faction": "lm_debtors", "facing": [1, 0], "dialogue": "lm_dariya_calledan", "name": {"ko": "장터에서 온 빚꾼", "en": "Debtor from the Market"}, "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "act3_with_ashcloak|act3_with_house|act3_alone|square_passed"]},
+  {
+   "id": "odric",
+   "cell": [139, 63],
+   "monster": "odric_vartan",
+   "team": "neutral",
+   "faction": "vartan_gate",
+   "facing": [-1, 0],
+   "when": ["!dead_odric"],
+   "dialogue": "calledan_odric",
+   "story_id": "odric"
+  },
+  {
+   "id": "gate_brother_0",
+   "cell": [138, 60],
+   "monster": "priest",
+   "team": "neutral",
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"},
+   "faction": "house_gate",
+   "facing": [-1, 1],
+   "when": ["!act3_with_house"]
+  },
+  {
+   "id": "gate_brother_1",
+   "cell": [140, 60],
+   "monster": "priest",
+   "team": "neutral",
+   "name": {"ko": "저녁의 집 수사", "en": "Brother of the House"},
+   "faction": "house_gate",
+   "facing": [-1, 1],
+   "when": ["!act3_with_house"]
+  },
+  {
+   "id": "gate_knight_0",
+   "cell": [122, 64],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "gate_knight_1",
+   "cell": [122, 68],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "gate_knight_2",
+   "cell": [121, 66],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "gate_knight_3",
+   "cell": [120, 69],
+   "monster": "ashcloak_veteran",
+   "team": "neutral",
+   "faction": "ashcloak_ally",
+   "facing": [1, 0],
+   "when": ["act3_with_ashcloak"],
+   "name": {"ko": "재망토 기사", "en": "Ashcloak Knight"},
+   "dialogue": "calledan_ally_knight"
+  },
+  {
+   "id": "procession_0",
+   "cell": [26, 122],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "calledan_folk",
+   "facing": [0, -1],
+   "when": ["house_kept_freed"],
+   "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"},
+   "dialogue": "calledan_awakened",
+   "look": {"skin": "#d8b090", "hair": "#8a8074", "tunic": "#8a8478", "weapon": ""}
+  },
+  {
+   "id": "procession_1",
+   "cell": [27, 124],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "calledan_folk",
+   "facing": [0, -1],
+   "when": ["house_kept_freed"],
+   "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"},
+   "dialogue": "calledan_awakened",
+   "look": {"skin": "#c8a080", "hair": "#6a3a1e", "tunic": "#8a8478", "weapon": ""}
+  },
+  {
+   "id": "procession_2",
+   "cell": [25, 120],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "calledan_folk",
+   "facing": [0, -1],
+   "when": ["house_kept_freed"],
+   "name": {"ko": "쉼터에서 깨어난 이", "en": "One Awakened from the Hospice"},
+   "dialogue": "calledan_awakened",
+   "look": {"skin": "#b88860", "hair": "#c8c0b0", "tunic": "#8a8478", "weapon": ""}
+  },
+  {
+   "id": "dariya_square",
+   "cell": [70, 77],
+   "monster": "dariya_blade",
+   "team": "neutral",
+   "faction": "lm_debtors",
+   "facing": [1, 0],
+   "dialogue": "lm_dariya_calledan",
+   "name": {"ko": "다리야", "en": "Dariya"},
+   "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "square_blocked", "!square_passed"],
+   "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a4a5a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c88a3a"},
+   "story_id": "dariya"
+  },
+  {
+   "id": "lm_debtor_square",
+   "cell": [78, 78],
+   "monster": "debtor_blade",
+   "team": "neutral",
+   "faction": "lm_debtors",
+   "facing": [1, 0],
+   "dialogue": "lm_dariya_calledan",
+   "name": {"ko": "장터에서 온 빚꾼", "en": "Debtor from the Market"},
+   "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "square_blocked", "!square_passed"]
+  },
+  {
+   "id": "dariya_gate",
+   "cell": [119, 72],
+   "monster": "dariya_blade",
+   "team": "neutral",
+   "faction": "lm_debtors",
+   "facing": [1, 0],
+   "dialogue": "lm_dariya_calledan",
+   "name": {"ko": "다리야", "en": "Dariya"},
+   "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "act3_with_ashcloak|act3_with_house|act3_alone|square_passed"],
+   "look": {"skin": "#b88860", "hair": "#2e241c", "tunic": "#6a4a5a", "hair_style": "hair_braid", "outfit_parts": ["shawl"], "accent": "#c88a3a"},
+   "story_id": "dariya"
+  },
+  {
+   "id": "lm_debtor_gate",
+   "cell": [118, 74],
+   "monster": "debtor_blade",
+   "team": "neutral",
+   "faction": "lm_debtors",
+   "facing": [1, 0],
+   "dialogue": "lm_dariya_calledan",
+   "name": {"ko": "장터에서 온 빚꾼", "en": "Debtor from the Market"},
+   "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya", "act3_with_ashcloak|act3_with_house|act3_alone|square_passed"]
+  },
   {"id": "lightless_gaol_entry", "cell": [14, 55]},
   {"id": "lightless_drain_entry", "cell": [20, 55]},
-  {"id": "lg_face_havel", "story_id": "lg_havel", "cell": [67, 79], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_havel", "name": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"}, "look": {"skin": "#b88860", "hair": "#4a4440", "tunic": "#5a5450", "outfit_parts": ["glove_left"], "accent": "#8a4a2a"}, "when": ["lg_home", "lg_free_havel", "!dead_lg_havel"]},
-  {"id": "lg_face_siena", "story_id": "lg_siena", "cell": [72, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_siena", "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"}, "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"}, "when": ["lg_home", "lg_free_siena"]},
-  {"id": "lg_face_miro", "story_id": "lg_miro", "cell": [62, 78], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_miro", "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"}, "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"}, "when": ["lg_home", "lg_free_miro"]},
-  {"id": "lg_face_dorna", "story_id": "lg_dorna", "cell": [87, 80], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_dorna", "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"}, "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"}, "when": ["lg_home", "lg_free_dorna"]},
-  {"id": "lg_face_vera", "story_id": "lg_vera", "cell": [84, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_vera", "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"}, "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"}, "when": ["lg_home", "lg_free_vera", "!lg_fled"]},
-  {"id": "lg_face_pavel", "story_id": "lg_pavel", "cell": [90, 78], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_pavel", "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"}, "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"}, "when": ["lg_home", "lg_free_pavel", "lg_pavel_turned"]},
-  {"id": "lg_face_roen", "story_id": "lg_roen", "cell": [76, 81], "monster": "commoner", "team": "neutral", "faction": "lg_faces", "facing": [0, -1], "dialogue": "lg_face_roen", "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"}, "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"}, "when": ["lg_home", "lg_judge_free"]},
-  {"id": "fence_ruka", "cell": [51, 72], "monster": "commoner", "team": "neutral", "faction": "calledan_folk", "facing": [0, 1], "dialogue": "calledan_fence", "name": {"ko": "루카", "en": "Ruka"}, "death_flags": ["dead_ruka"], "look": {"skin": "#a87850", "hair": "#1e1a1c", "tunic": "#3a3440", "hair_style": "hair_short", "outfit_parts": ["shawl"], "accent": "#8a6a3a"}, "story_id": "fence_ruka"},
-  {"id": "halda", "story_id": "halda", "cell": [58, 78], "monster": "commoner", "team": "neutral", "faction": "refugees", "facing": [1, 0], "name": {"ko": "할다", "en": "Halda"}, "dialogue": "calledan_halda", "when": ["bell_5", "act1_refugees_saved", "!dead_halda"]},
-  {"id": "fenel_last", "story_id": "fenel", "cell": [66, 75], "monster": "priest", "team": "neutral", "faction": "house_debt", "facing": [1, 0], "name": {"ko": "수금 수사 페넬", "en": "Fenel the Collector"}, "dialogue": "fenel_last", "when": ["fenel_trail_1|fenel_vault_done|debt_shifted_to_odric|debt_forged|orso_given_to_house|spared_fenel", "!fenel_closed", "spared_fenel|!dead_fenel"]},
-  {"id": "renna_asks", "story_id": "renna", "cell": [66, 80], "monster": "commoner", "team": "neutral", "faction": "folk", "facing": [1, 0], "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"}, "dialogue": "calledan_renna", "when": ["db_oda_covered", "!renna_answered", "!dead_renna"]},
-  {"id": "house_asks", "cell": [92, 74], "monster": "priest_acolyte", "team": "neutral", "faction": "house_square", "facing": [-1, 0], "name": {"ko": "젊은 수사", "en": "A Young Brother"}, "dialogue": "calledan_house_asks", "when": ["house_seized", "!house_orders_given", "!square_blocked"]}
+  {
+   "id": "lg_face_havel",
+   "story_id": "lg_havel",
+   "cell": [67, 79],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_faces",
+   "facing": [0, -1],
+   "dialogue": "lg_face_havel",
+   "name": {"ko": "재망토 하벨", "en": "Havel of the Ashcloaks"},
+   "look": {"skin": "#b88860", "hair": "#4a4440", "tunic": "#5a5450", "outfit_parts": ["glove_left"], "accent": "#8a4a2a"},
+   "when": ["lg_home", "lg_free_havel", "!dead_lg_havel"]
+  },
+  {
+   "id": "lg_face_siena",
+   "story_id": "lg_siena",
+   "cell": [72, 81],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_faces",
+   "facing": [0, -1],
+   "dialogue": "lg_face_siena",
+   "name": {"ko": "노래꾼 시에나", "en": "Siena the Singer"},
+   "look": {"skin": "#e0b898", "hair": "#a07040", "tunic": "#5a4a6a", "hair_style": "hair_long", "outfit_parts": ["scarf"], "accent": "#c8a03a"},
+   "when": ["lg_home", "lg_free_siena"]
+  },
+  {
+   "id": "lg_face_miro",
+   "story_id": "lg_miro",
+   "cell": [62, 78],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_faces",
+   "facing": [0, -1],
+   "dialogue": "lg_face_miro",
+   "name": {"ko": "심부름꾼 미로", "en": "Miro the Runner"},
+   "look": {"skin": "#c8a080", "hair": "#2e241c", "tunic": "#4a5a6a", "hair_style": "hair_messy", "outfit_parts": ["scarf"], "accent": "#a84038"},
+   "when": ["lg_home", "lg_free_miro"]
+  },
+  {
+   "id": "lg_face_dorna",
+   "story_id": "lg_dorna",
+   "cell": [87, 80],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_faces",
+   "facing": [0, -1],
+   "dialogue": "lg_face_dorna",
+   "name": {"ko": "서기 도르나", "en": "Dorna the Clerk"},
+   "look": {"skin": "#a87850", "hair": "#3a2a1e", "tunic": "#3e4a5a", "hair_style": "hair_bun", "outfit_parts": ["shawl"], "accent": "#9a8a6a"},
+   "when": ["lg_home", "lg_free_dorna"]
+  },
+  {
+   "id": "lg_face_vera",
+   "story_id": "lg_vera",
+   "cell": [84, 81],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_faces",
+   "facing": [0, -1],
+   "dialogue": "lg_face_vera",
+   "name": {"ko": "등지기 베라", "en": "Vera the Lamp-Keeper"},
+   "look": {"skin": "#8a6040", "hair": "#c8c0b0", "tunic": "#3a3a44", "hair_style": "hair_braid", "outfit_parts": ["glove_left"], "accent": "#6a7a8a"},
+   "when": ["lg_home", "lg_free_vera", "!lg_fled"]
+  },
+  {
+   "id": "lg_face_pavel",
+   "story_id": "lg_pavel",
+   "cell": [90, 78],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_faces",
+   "facing": [0, -1],
+   "dialogue": "lg_face_pavel",
+   "name": {"ko": "빵장수 파벨", "en": "Pavel the Baker"},
+   "look": {"skin": "#d0a888", "hair": "#8a8074", "tunic": "#8a7a5a", "outfit_parts": ["shawl"], "accent": "#c8b890"},
+   "when": ["lg_home", "lg_free_pavel", "lg_pavel_turned"]
+  },
+  {
+   "id": "lg_face_roen",
+   "story_id": "lg_roen",
+   "cell": [76, 81],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "lg_faces",
+   "facing": [0, -1],
+   "dialogue": "lg_face_roen",
+   "name": {"ko": "판사 로엔 하스트", "en": "Judge Roen Hast"},
+   "look": {"skin": "#c09070", "hair": "#e0dcd0", "tunic": "#2a2430", "hair_style": "hair_long", "outfit_parts": ["stole"], "accent": "#a8864a"},
+   "when": ["lg_home", "lg_judge_free"]
+  },
+  {
+   "id": "fence_ruka",
+   "cell": [51, 72],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "calledan_folk",
+   "facing": [0, 1],
+   "dialogue": "calledan_fence",
+   "name": {"ko": "루카", "en": "Ruka"},
+   "death_flags": ["dead_ruka"],
+   "look": {"skin": "#a87850", "hair": "#1e1a1c", "tunic": "#3a3440", "hair_style": "hair_short", "outfit_parts": ["shawl"], "accent": "#8a6a3a"},
+   "story_id": "fence_ruka"
+  },
+  {
+   "id": "halda",
+   "story_id": "halda",
+   "cell": [58, 78],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "refugees",
+   "facing": [1, 0],
+   "name": {"ko": "할다", "en": "Halda"},
+   "dialogue": "calledan_halda",
+   "when": ["bell_5", "act1_refugees_saved", "!dead_halda"]
+  },
+  {
+   "id": "fenel_last",
+   "story_id": "fenel",
+   "cell": [66, 75],
+   "monster": "priest",
+   "team": "neutral",
+   "faction": "house_debt",
+   "facing": [1, 0],
+   "name": {"ko": "수금 수사 페넬", "en": "Fenel the Collector"},
+   "dialogue": "fenel_last",
+   "when": ["fenel_trail_1|fenel_vault_done|debt_shifted_to_odric|debt_forged|orso_given_to_house|spared_fenel", "!fenel_closed", "spared_fenel|!dead_fenel"]
+  },
+  {
+   "id": "renna_asks",
+   "story_id": "renna",
+   "cell": [66, 80],
+   "monster": "commoner",
+   "team": "neutral",
+   "faction": "folk",
+   "facing": [1, 0],
+   "name": {"ko": "베 짜는 레나", "en": "Renna the Weaver"},
+   "dialogue": "calledan_renna",
+   "when": ["db_oda_covered", "!renna_answered", "!dead_renna"]
+  },
+  {
+   "id": "house_asks",
+   "cell": [92, 74],
+   "monster": "priest_acolyte",
+   "team": "neutral",
+   "faction": "house_square",
+   "facing": [-1, 0],
+   "name": {"ko": "젊은 수사", "en": "A Young Brother"},
+   "dialogue": "calledan_house_asks",
+   "when": ["house_seized", "!house_orders_given", "!square_blocked"]
+  }
  ],
  "figures": [
   {"id": "feast_0", "cell": [33, 64], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
@@ -1631,7 +2157,8 @@
    "when": ["!leonic_opened_land", "!lamplighter_remembers"]
   }
  ],
- "allies": [{"zone": "gate_square", "faction": "ashcloak_ally", "when": ["act3_with_ashcloak"]},
+ "allies": [
+  {"zone": "gate_square", "faction": "ashcloak_ally", "when": ["act3_with_ashcloak"]},
   {"zone": "gate_square", "faction": "lm_debtors", "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya"]},
   {"zone": "square", "faction": "lm_debtors", "when": ["lm_dariya_free", "!lm_dariya_lost", "!dead_dariya"]}
  ],
@@ -1654,45 +2181,638 @@
   {"cell": [13, 52], "to": "lightless_gaol", "spawn": "well_entry", "name": {"ko": "마른 우물 속으로", "en": "Down the Dry Well"}}
  ],
  "objects": [
-  {"id": "fest_torch_a", "cell": [30, 66], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "torch_stand.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10}, "art_off": "torch_stand.unlit", "art_on": "torch_stand.lit", "links": [{"light": "fest_torch_a"}]}},
-  {"id": "fest_torch_b", "cell": [27, 75], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "torch_stand.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10}, "art_off": "torch_stand.unlit", "art_on": "torch_stand.lit", "links": [{"light": "fest_torch_b"}]}},
-  {"id": "fest_torch_c", "cell": [30, 84], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "torch_stand.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10}, "art_off": "torch_stand.unlit", "art_on": "torch_stand.lit", "links": [{"light": "fest_torch_c"}]}},
-  {"id": "fest_torch_d", "cell": [27, 93], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "torch_stand.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10}, "art_off": "torch_stand.unlit", "art_on": "torch_stand.lit", "links": [{"light": "fest_torch_d"}]}},
-  {"id": "gate_lamp_a", "cell": [118, 63], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "gate_lamp_a"}, {"vanish": "long_shadow"}, {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"}, {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}}, {"count": "gate_lamps", "need": 7, "flag": "gate_open"}, {"flag": "ca_lit_a", "do": "on"}]}},
-  {"id": "gate_lamp_b", "cell": [117, 74], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "gate_lamp_b"}, {"vanish": "long_shadow"}, {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"}, {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}}, {"count": "gate_lamps", "need": 7, "flag": "gate_open"}, {"flag": "ca_lit_b", "do": "on"}]}},
-  {"id": "gate_lamp_c", "cell": [119, 85], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "gate_lamp_c"}, {"vanish": "long_shadow"}, {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"}, {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}}, {"count": "gate_lamps", "need": 7, "flag": "gate_open"}, {"flag": "ca_lit_c", "do": "on"}]}},
-  {"id": "gate_lamp_d", "cell": [128, 88], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "gate_lamp_d"}, {"vanish": "long_shadow"}, {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"}, {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}}, {"count": "gate_lamps", "need": 7, "flag": "gate_open"}, {"flag": "ca_lit_d", "do": "on"}]}},
-  {"id": "gate_lamp_e", "cell": [139, 88], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "gate_lamp_e"}, {"vanish": "long_shadow"}, {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"}, {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}}, {"count": "gate_lamps", "need": 7, "flag": "gate_open"}, {"flag": "ca_lit_e", "do": "on"}]}},
-  {"id": "gate_lamp_f", "cell": [148, 82], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "gate_lamp_f"}, {"vanish": "long_shadow"}, {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"}, {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}}, {"count": "gate_lamps", "need": 7, "flag": "gate_open"}, {"flag": "ca_lit_f", "do": "on"}]}},
-  {"id": "gate_lamp_g", "cell": [148, 66], "material": "metal", "hp": 20, "ac": 19, "blocks_movement": true, "art": "street_lamp.unlit", "lever": {"on": false, "once": true, "verb": {"ko": "등 켜기", "en": "Light the lamp"}, "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12}, "art_off": "street_lamp.unlit", "art_on": "street_lamp.lit", "links": [{"light": "gate_lamp_g"}, {"vanish": "long_shadow"}, {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"}, {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}}, {"count": "gate_lamps", "need": 7, "flag": "gate_open"}, {"flag": "ca_lit_g", "do": "on"}]}},
-  {"id": "obs_board_a", "cell": [106, 29], "material": "wood", "hp": 12, "ac": 12, "blocks_movement": true, "art": "lectern.open", "lever": {"on": false, "once": true, "requires": ["isern_in_party", "isern_memory_restored"], "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"}, "check": {"ability": "int", "skill": "arcana", "dc": 16}, "art_off": "lectern.open", "art_on": "lectern.closed", "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]}},
-  {"id": "obs_board_b", "cell": [119, 29], "material": "wood", "hp": 12, "ac": 12, "blocks_movement": true, "art": "lectern.open", "lever": {"on": false, "once": true, "requires": ["isern_in_party", "isern_memory_restored"], "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"}, "check": {"ability": "int", "skill": "arcana", "dc": 16}, "art_off": "lectern.open", "art_on": "lectern.closed", "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]}},
-  {"id": "obs_board_c", "cell": [112, 36], "material": "wood", "hp": 12, "ac": 12, "blocks_movement": true, "art": "lectern.open", "lever": {"on": false, "once": true, "requires": ["isern_in_party", "isern_memory_restored"], "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"}, "check": {"ability": "int", "skill": "arcana", "dc": 16}, "art_off": "lectern.open", "art_on": "lectern.closed", "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]}},
-  {"id": "obs_board_d", "cell": [107, 39], "material": "wood", "hp": 12, "ac": 12, "blocks_movement": true, "art": "lectern.open", "lever": {"on": false, "once": true, "requires": ["isern_in_party", "isern_memory_restored"], "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"}, "check": {"ability": "int", "skill": "arcana", "dc": 16}, "art_off": "lectern.open", "art_on": "lectern.closed", "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]}},
-  {"id": "obs_board_e", "cell": [118, 39], "material": "wood", "hp": 12, "ac": 12, "blocks_movement": true, "art": "lectern.open", "lever": {"on": false, "once": true, "requires": ["isern_in_party", "isern_memory_restored"], "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"}, "check": {"ability": "int", "skill": "arcana", "dc": 16}, "art_off": "lectern.open", "art_on": "lectern.closed", "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]}},
+  {
+   "id": "fest_torch_a",
+   "cell": [30, 66],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_a"}]
+   }
+  },
+  {
+   "id": "fest_torch_b",
+   "cell": [27, 75],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_b"}]
+   }
+  },
+  {
+   "id": "fest_torch_c",
+   "cell": [30, 84],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_c"}]
+   }
+  },
+  {
+   "id": "fest_torch_d",
+   "cell": [27, 93],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "torch_stand.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "축제 횃불 켜기", "en": "Light the festival torch"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 10},
+    "art_off": "torch_stand.unlit",
+    "art_on": "torch_stand.lit",
+    "links": [{"light": "fest_torch_d"}]
+   }
+  },
+  {
+   "id": "gate_lamp_a",
+   "cell": [118, 63],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_a"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"},
+     {"flag": "ca_lit_a", "do": "on"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_b",
+   "cell": [117, 74],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_b"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"},
+     {"flag": "ca_lit_b", "do": "on"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_c",
+   "cell": [119, 85],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_c"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"},
+     {"flag": "ca_lit_c", "do": "on"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_d",
+   "cell": [128, 88],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_d"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"},
+     {"flag": "ca_lit_d", "do": "on"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_e",
+   "cell": [139, 88],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_e"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"},
+     {"flag": "ca_lit_e", "do": "on"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_f",
+   "cell": [148, 82],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_f"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"},
+     {"flag": "ca_lit_f", "do": "on"}
+    ]
+   }
+  },
+  {
+   "id": "gate_lamp_g",
+   "cell": [148, 66],
+   "material": "metal",
+   "hp": 20,
+   "ac": 19,
+   "blocks_movement": true,
+   "art": "street_lamp.unlit",
+   "lever": {
+    "on": false,
+    "once": true,
+    "verb": {"ko": "등 켜기", "en": "Light the lamp"},
+    "check": {"ability": "dex", "skill": "sleight_of_hand", "dc": 12},
+    "art_off": "street_lamp.unlit",
+    "art_on": "street_lamp.lit",
+    "links": [
+     {"light": "gate_lamp_g"},
+     {"vanish": "long_shadow"},
+     {"count": "gate_lamps", "need": 7, "flag": "lamplighter_remembers"},
+     {"pacify": "gate_lamp", "if": "lamplighter_remembers", "note": {"ko": "점등인이 등을 내려놓았습니다", "en": "The Lamplighter lowers his lamp"}},
+     {"count": "gate_lamps", "need": 7, "flag": "gate_open"},
+     {"flag": "ca_lit_g", "do": "on"}
+    ]
+   }
+  },
+  {
+   "id": "obs_board_a",
+   "cell": [106, 29],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_b",
+   "cell": [119, 29],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_c",
+   "cell": [112, 36],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_d",
+   "cell": [107, 39],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
+  {
+   "id": "obs_board_e",
+   "cell": [118, 39],
+   "material": "wood",
+   "hp": 12,
+   "ac": 12,
+   "blocks_movement": true,
+   "art": "lectern.open",
+   "lever": {
+    "on": false,
+    "once": true,
+    "requires": ["isern_in_party", "isern_memory_restored"],
+    "verb": {"ko": "틀린 주문 고쳐 주기", "en": "Correct the broken spell"},
+    "check": {"ability": "int", "skill": "arcana", "dc": 16},
+    "art_off": "lectern.open",
+    "art_on": "lectern.closed",
+    "links": [{"vanish": "dusk_mage", "note": {"ko": "같은 주문을 멈추고 돌아섰습니다", "en": "stops repeating the spell and turns away"}}]
+   }
+  },
   {"cell": [21, 122], "id": "gate_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"white_bread": 4, "red_apple": 5, "gold": 14}},
   {"cell": [52, 83], "id": "alley_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_greater_healing": 1, "oil_flask": 2, "gold": 38}},
-  {"cell": [52, 70], "id": "alley_chest", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 15, "key": "", "locked": true}, "loot": {"gold": 165, "arrow_of_many_targets": 4, "potion_of_superior_healing": 1}},
-  {"cell": [104, 125], "id": "garden_chest", "material": "wood", "hp": 12, "ac": 15, "blocks_movement": true, "art": "chest.locked", "art_open": "chest.open", "lock": {"dc": 15, "key": "", "locked": true}, "loot": {"gold": 150, "spell_scroll_revivify": 1, "elixir_of_heroism": 1}},
+  {
+   "cell": [52, 70],
+   "id": "alley_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 165, "arrow_of_many_targets": 4, "potion_of_superior_healing": 1}
+  },
+  {
+   "cell": [104, 125],
+   "id": "garden_chest",
+   "material": "wood",
+   "hp": 12,
+   "ac": 15,
+   "blocks_movement": true,
+   "art": "chest.locked",
+   "art_open": "chest.open",
+   "lock": {"dc": 15, "key": "", "locked": true},
+   "loot": {"gold": 150, "spell_scroll_revivify": 1, "elixir_of_heroism": 1}
+  },
   {"cell": [151, 90], "id": "gate_plaza_crate", "material": "wood", "hp": 8, "ac": 15, "blocks_movement": true, "art": "crate.intact", "loot": {"potion_of_superior_healing": 2, "gold": 80}},
   {"cell": [16, 49], "id": "tower_rubble", "material": "stone", "hp": 120, "ac": 17, "blocks_movement": true, "art": "rubble.large"},
   {"id": "gaol_well", "cell": [12, 51], "material": "stone", "hp": 60, "ac": 17, "blocks_movement": true, "art": "well.plain"}
  ],
  "examines": [
-  {"id": "flower_girl_ex", "cell": [30, 104], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "꽃 파는 소녀", "en": "The Flower Girl"}, "success": {"text": {"ko": "열일곱쯤 된 소녀의 바구니에 흰 꽃이 가득합니다. 올루네의 꽃입니다. 장례 축제에서는 죽은 이의 이름을 부르며 이 꽃을 던지지요.", "en": "She's a girl of about seventeen, and her basket is full of white flowers. These are Olune's flowers. At the funeral feast, people throw them while they call out the names of the dead."}}, "fail": {"text": {"ko": "소녀가 흰 꽃이 가득한 바구니를 들고 있습니다. 누군가에게 건네려던 것인지, 꽃 한 송이가 아직 손끝을 떠나지 못했습니다.", "en": "The girl is holding a basket full of white flowers. She may have been handing one to somebody, because it hasn't quite left her fingers."}}},
-  {"id": "drunk_ex", "cell": [35, 88], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "잔을 든 남자", "en": "The Man with the Cup"}, "success": {"text": {"ko": "남자가 잔을 들어 올렸고, 술은 넘치다 멈췄습니다. 입은 누군가의 이름을 외치는 모양입니다. 웃는 얼굴인데 눈가가 젖어 있습니다.", "en": "The man has his cup raised, and the wine has stopped in the middle of spilling. His mouth is shaped around somebody's name. He's laughing, and his eyes are wet."}}, "fail": {"text": {"ko": "남자가 잔을 높이 들고 있습니다. 건배를 하는 것 같은데, 마주 잔을 든 사람이 보이지 않습니다.", "en": "The man is holding his cup up high. It looks like a toast, but you can't see anyone raising a cup back to him."}}},
-  {"id": "father_ex", "cell": [36, 75], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "아이를 데려온 아버지", "en": "The Father and Child"}, "success": {"text": {"ko": "아이는 동쪽을 가리키고 있고, 그 손끝에는 해시계탑 아래 발코니가 있습니다. 왕이 이름을 읽던 자리입니다. 아버지는 아이가 아니라 그 발코니를 보고 있군요.", "en": "The child is pointing east, and when you follow the finger you find the balcony below the Gnomon. That's where the King read the names. The father isn't looking at the child. He's looking at that balcony."}}, "fail": {"text": {"ko": "아이가 탑 쪽을 가리키고, 아버지는 막 고개를 끄덕이려던 참입니다. 그런데 아버지의 눈은 딴 데 가 있습니다.", "en": "The child is pointing toward the tower, and the father was just about to nod. His eyes, though, are somewhere else."}}},
-  {"id": "old_woman_ex", "cell": [31, 87], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "늙은 여인", "en": "The Old Woman"}, "success": {"text": {"ko": "늙은 여인이 손에 쪽지를 쥐고 있습니다. 「올해는 내 이름도 읽히겠지. 그 양반 목소리로 듣고 싶었는데.」", "en": "The old woman is holding a note. \"This year my name will be read too. I'd have liked to hear it in his voice.\""}}, "fail": {"text": {"ko": "늙은 여인이 쪽지를 꼭 쥐고 있습니다. 당신이 고개를 숙여 보아도 글씨는 손가락에 가려 보이지 않습니다.", "en": "The old woman is clutching a note. You bend your head to read it, but her fingers are covering the writing."}}},
-  {"id": "orso_mother_ex", "cell": [35, 70], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "흰 꽃을 든 하프오크 여인", "en": "The Half-Orc Woman with a White Flower"}, "requires": ["!orso_in_party"], "success": {"text": {"ko": "늙은 하프오크 여인이 막 흰 꽃을 던지려 하고 있습니다. 다른 손에는 쪽지가 있습니다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」", "en": "An old half-orc woman is just about to throw a white flower. There's a note in her other hand. \"Orso. When the names are read this year, I'll come by the tavern.\""}}, "fail": {"text": {"ko": "늙은 하프오크 여인이 흰 꽃을 들고 있습니다. 다른 손은 소매에 반쯤 가렸는데, 거기서 종이 귀퉁이가 조금 나와 있습니다.", "en": "An old half-orc woman is holding a white flower. Her sleeve half hides her other hand, and the corner of a piece of paper is sticking out of it."}}},
-  {"id": "shut_gate", "cell": [30, 130], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "닫힌 성문", "en": "The Closed Gate"}, "success": {"text": {"ko": "당신의 등 뒤에서 성문이 닫혔고, 바깥 들판의 바람 소리도 끊겼습니다. 문틈으로 드는 빛은 움직이지 않습니다.", "en": "The gate has closed behind you, and the sound of the wind in the fields has gone with it. The light coming through the gap doesn't move."}}, "fail": {"text": {"ko": "성문이 닫혀 있습니다. 당신이 들어올 때는 분명 열려 있었는데, 문 닫히는 소리를 들은 사람이 없습니다.", "en": "The gate is shut. It was certainly open when you came in, but nobody heard it close."}}},
-  {"id": "feast_board", "cell": [34, 113], "ability": "int", "skill": "history", "dc": 8, "name": {"ko": "축제 알림판", "en": "The Feast Notices"}, "success": {"text": {"ko": "알림판에 축제 안내가 붙어 있습니다. 「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새로 쓴 글씨입니다. 「올해는 종이 울리지 않을 수 있음.」", "en": "The board gives notice of the feast. \"The Great Sunset. The names begin at the seventh evening bell. One flower to each. The Crown pays for the wine. Do not mock those who weep.\" The line at the bottom was written more recently. \"This year the bell may not ring.\""}}, "fail": {"text": {"ko": "축제 알림판에서 술과 꽃 이야기가 먼저 눈에 들어옵니다. 맨 아래 줄은 잉크 빛이 다른데, 하필 꽃잎이 붙어 글자를 가렸습니다.", "en": "It's the festival board, and the parts about wine and flowers catch your eye first. The bottom line is in a different ink, but a petal has stuck right across it."}}},
-  {"id": "fountain_ex", "cell": [77, 67], "ability": "wis", "skill": "perception", "dc": 8, "name": {"ko": "멈춘 분수", "en": "The Stopped Fountain"}, "success": {"text": {"ko": "분수의 물줄기가 공중에 멈춰 있고, 물방울 하나하나에 해가 들어 있습니다. 바닥에 가득한 것은 동전이 아니라 접은 종이입니다. 펴 보면 모두 이름입니다.", "en": "The jets of the fountain hang in the air, and there's a small sun in every drop. The basin is full, but not of coins. They're folded papers, and every one of them has a name on it."}}, "fail": {"text": {"ko": "분수가 뿜던 모습 그대로 멎어 있고, 물방울마다 눈이 부십니다. 바닥에 뭔가 가득한데, 동전치고는 색이 너무 허옇습니다.", "en": "The fountain has stopped in full flow, and every drop is dazzling. There's something piled in the basin, and it's too pale to be coins."}}},
-  {"id": "balcony_ex", "cell": [76, 49], "ability": "int", "skill": "history", "dc": 10, "name": {"ko": "이름의 발코니", "en": "The Balcony of Names"}, "success": {"text": {"ko": "왕이 140년 동안 이름을 읽던 자리입니다. 난간 가운데가 손 모양으로 닳았는데, 오른손 자리가 더 깊습니다. 왼손에는 늘 책을 들고 있었기 때문이겠지요.", "en": "The King stood here and read the names for a hundred and forty years. The middle of the rail is worn to the shape of hands, and the right one is deeper. His left must always have been holding the book."}}, "fail": {"text": {"ko": "왕이 이름을 읽던 발코니입니다. 난간 가운데가 움푹 닳아 있는데, 왜 거기만 그런지는 모르겠습니다.", "en": "This is the balcony where the King read the names. The rail is worn down in the middle, though you can't say why only there."}}},
-  {"id": "sun_dial_ex", "cell": [126, 67], "ability": "int", "skill": "arcana", "dc": 12, "name": {"ko": "해시계탑 그림자", "en": "The Shadow of the Gnomon"}, "success": {"text": {"ko": "바닥에 눈금이 열두 개 있고, 탑 그림자는 마지막 눈금 바로 앞에서 멈춰 있습니다. 그 자리의 돌은 검고 차갑습니다. 15년 동안 한 번도 해를 보지 못한 돌입니다.", "en": "Twelve marks are set into the paving, and the tower's shadow stops just short of the last one. The stone there is black and cold to the touch. It hasn't seen the sun once in fifteen years."}}, "fail": {"text": {"ko": "바닥에 시각을 나타내는 눈금이 있습니다. 탑 그림자는 마지막 눈금 바로 앞에 멈춰서 더 나아가지 않습니다.", "en": "There are hour marks set into the paving. The tower's shadow has stopped just short of the last one, and it doesn't go any further."}}},
-  {"id": "queen_stone", "cell": [125, 122], "ability": "wis", "skill": "insight", "dc": 8, "name": {"ko": "왕비의 뜰", "en": "The Queen's Garden"}, "success": {"text": {"ko": "흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 해마다 하나씩 그은 금이 백서른아홉 개입니다. 그 옆에 [slow]하나를 더 긋다 만 자국[/slow]이 있네요.", "en": "In the middle of the white flowers is a low stone that says \"Lisea.\" Beneath the name there's one notch for each year, a hundred and thirty-nine of them. Beside the last, [slow]someone began one more and never finished it.[/slow]"}}, "fail": {"text": {"ko": "흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 잔금이 줄지어 있는데, 장식은 아닌 것 같습니다.", "en": "In the middle of the white flowers is a low stone that says \"Lisea.\" Fine scratches run in rows beneath the name, and they don't look like ornament."}}},
-  {"id": "tower_shut", "cell": [16, 50], "ability": "wis", "skill": "perception", "dc": 5, "name": {"ko": "무너진 망루", "en": "The Fallen Watchtower"}, "requires": ["seventh_anchor_cut"], "success": {"text": {"ko": "망루 꼭대기에 빛이 없는 것을 보니 첫째 닻은 이미 무너졌습니다. 안쪽 계단이 내려앉으면서 문도 돌에 막혀 버렸습니다.", "en": "There's no light at the top of the tower, so the first anchor has already failed. The stair inside came down with it, and now stone is blocking the door."}}, "fail": {"text": {"ko": "망루 문이 열리지 않습니다. 당신이 밀면 안에서 돌 구르는 소리가 납니다. 올려다보니 꼭대기가 전보다 어둡군요.", "en": "The tower door won't open. When you push on it, you hear stones shifting inside. You look up, and the top seems darker than it was before."}}},
-  {"id": "great_lamp_ex", "cell": [136, 63], "ability": "wis", "skill": "insight", "dc": 12, "name": {"ko": "가장 큰 등", "en": "The Greatest Lamp"}, "success": {"text": {"ko": "받침에 「서른일곱」이라고 새겨져 있고, 광장의 다른 등에도 서른부터 서른여섯까지 번호가 있습니다. 다른 등의 심지는 새것 그대로입니다. 켜진 것은 이 등뿐이고, 나머지는 켤 사람을 기다리는 중입니다.", "en": "\"Thirty-seven\" is cut into the base, and the other lamps in the plaza are numbered too, from thirty to thirty-six. Their wicks are new and have never been lit. This is the only one burning, and the rest are waiting for someone to light them."}}, "fail": {"text": {"ko": "이 등의 받침에는 「서른일곱」이라고 새겨져 있습니다. 광장의 다른 등은 모두 꺼져 있는데, 왜 이것만 켜 두었는지는 모르겠습니다.", "en": "\"Thirty-seven\" is cut into the base of this lamp. Every other lamp in the plaza is dark, and you can't tell why this one was left burning."}}},
-  {"id": "gaol_well_look", "cell": [11, 51], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "탑 마당의 마른 우물", "en": "The Dry Well in the Tower Yard"}, "success": {"text": {"ko": "두레박은 없고 새 밧줄만 매여 있는데, 매듭을 우물 안쪽에서 지었습니다. 귀를 대자 멀리서 두드리는 소리가 [b]세 번, 쉬고, 세 번[/b] 납니다. 물소리는 아닙니다.", "en": "There's no bucket, only a new rope, and the knot was tied from inside the well. You put your ear to it and hear knocking, far down, [b]three knocks, a pause, three more[/b]. That isn't water."}, "unlock": ["lg_knock"]}, "fail": {"text": {"ko": "두레박도 없이 밧줄만 걸린 마른 우물입니다. 당신이 귀를 기울이자 뭔가 들리다가 맙니다. 바람은 아니었던 것 같습니다.", "en": "It's a dry well with a rope and no bucket. You lean in to listen, and there's a sound, and then there isn't. You don't think it was the wind."}}}
+  {
+   "id": "flower_girl_ex",
+   "cell": [30, 104],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "꽃 파는 소녀", "en": "The Flower Girl"},
+   "success": {
+    "text": {
+     "ko": "열일곱쯤 된 소녀의 바구니에 흰 꽃이 가득합니다. 올루네의 꽃입니다. 장례 축제에서는 죽은 이의 이름을 부르며 이 꽃을 던지지요.",
+     "en": "She's a girl of about seventeen, and her basket is full of white flowers. These are Olune's flowers. At the funeral feast, people throw them while they call out the names of the dead."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "소녀가 흰 꽃이 가득한 바구니를 들고 있습니다. 누군가에게 건네려던 것인지, 꽃 한 송이가 아직 손끝을 떠나지 못했습니다.",
+     "en": "The girl is holding a basket full of white flowers. She may have been handing one to somebody, because it hasn't quite left her fingers."
+    }
+   }
+  },
+  {
+   "id": "drunk_ex",
+   "cell": [35, 88],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "잔을 든 남자", "en": "The Man with the Cup"},
+   "success": {
+    "text": {
+     "ko": "남자가 잔을 들어 올렸고, 술은 넘치다 멈췄습니다. 입은 누군가의 이름을 외치는 모양입니다. 웃는 얼굴인데 눈가가 젖어 있습니다.",
+     "en": "The man has his cup raised, and the wine has stopped in the middle of spilling. His mouth is shaped around somebody's name. He's laughing, and his eyes are wet."
+    }
+   },
+   "fail": {"text": {"ko": "남자가 잔을 높이 들고 있습니다. 건배를 하는 것 같은데, 마주 잔을 든 사람이 보이지 않습니다.", "en": "The man is holding his cup up high. It looks like a toast, but you can't see anyone raising a cup back to him."}}
+  },
+  {
+   "id": "father_ex",
+   "cell": [36, 75],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "아이를 데려온 아버지", "en": "The Father and Child"},
+   "success": {
+    "text": {
+     "ko": "아이는 동쪽을 가리키고 있고, 그 손끝에는 해시계탑 아래 발코니가 있습니다. 왕이 이름을 읽던 자리입니다. 아버지는 아이가 아니라 그 발코니를 보고 있군요.",
+     "en": "The child is pointing east, and when you follow the finger you find the balcony below the Gnomon. That's where the King read the names. The father isn't looking at the child. He's looking at that balcony."
+    }
+   },
+   "fail": {
+    "text": {"ko": "아이가 탑 쪽을 가리키고, 아버지는 막 고개를 끄덕이려던 참입니다. 그런데 아버지의 눈은 딴 데 가 있습니다.", "en": "The child is pointing toward the tower, and the father was just about to nod. His eyes, though, are somewhere else."}
+   }
+  },
+  {
+   "id": "old_woman_ex",
+   "cell": [31, 87],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "늙은 여인", "en": "The Old Woman"},
+   "success": {
+    "text": {"ko": "늙은 여인이 손에 쪽지를 쥐고 있습니다. 「올해는 내 이름도 읽히겠지. 그 양반 목소리로 듣고 싶었는데.」", "en": "The old woman is holding a note. \"This year my name will be read too. I'd have liked to hear it in his voice.\""}
+   },
+   "fail": {"text": {"ko": "늙은 여인이 쪽지를 꼭 쥐고 있습니다. 당신이 고개를 숙여 보아도 글씨는 손가락에 가려 보이지 않습니다.", "en": "The old woman is clutching a note. You bend your head to read it, but her fingers are covering the writing."}}
+  },
+  {
+   "id": "orso_mother_ex",
+   "cell": [35, 70],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "흰 꽃을 든 하프오크 여인", "en": "The Half-Orc Woman with a White Flower"},
+   "requires": ["!orso_in_party"],
+   "success": {
+    "text": {
+     "ko": "늙은 하프오크 여인이 막 흰 꽃을 던지려 하고 있습니다. 다른 손에는 쪽지가 있습니다. 「오르소. 올해 이름 읽기 끝나면 술집에 가 볼게.」",
+     "en": "An old half-orc woman is just about to throw a white flower. There's a note in her other hand. \"Orso. When the names are read this year, I'll come by the tavern.\""
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "늙은 하프오크 여인이 흰 꽃을 들고 있습니다. 다른 손은 소매에 반쯤 가렸는데, 거기서 종이 귀퉁이가 조금 나와 있습니다.",
+     "en": "An old half-orc woman is holding a white flower. Her sleeve half hides her other hand, and the corner of a piece of paper is sticking out of it."
+    }
+   }
+  },
+  {
+   "id": "shut_gate",
+   "cell": [30, 130],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "닫힌 성문", "en": "The Closed Gate"},
+   "success": {
+    "text": {
+     "ko": "당신의 등 뒤에서 성문이 닫혔고, 바깥 들판의 바람 소리도 끊겼습니다. 문틈으로 드는 빛은 움직이지 않습니다.",
+     "en": "The gate has closed behind you, and the sound of the wind in the fields has gone with it. The light coming through the gap doesn't move."
+    }
+   },
+   "fail": {"text": {"ko": "성문이 닫혀 있습니다. 당신이 들어올 때는 분명 열려 있었는데, 문 닫히는 소리를 들은 사람이 없습니다.", "en": "The gate is shut. It was certainly open when you came in, but nobody heard it close."}}
+  },
+  {
+   "id": "feast_board",
+   "cell": [34, 113],
+   "ability": "int",
+   "skill": "history",
+   "dc": 8,
+   "name": {"ko": "축제 알림판", "en": "The Feast Notices"},
+   "success": {
+    "text": {
+     "ko": "알림판에 축제 안내가 붙어 있습니다. 「큰 해넘이제. 저녁 종 일곱 번에 이름 읽기 시작. 꽃은 한 사람에 한 송이. 술은 왕실이 낸다. 우는 이를 놀리지 말 것.」 맨 아래 한 줄은 새로 쓴 글씨입니다. 「올해는 종이 울리지 않을 수 있음.」",
+     "en": "The board gives notice of the feast. \"The Great Sunset. The names begin at the seventh evening bell. One flower to each. The Crown pays for the wine. Do not mock those who weep.\" The line at the bottom was written more recently. \"This year the bell may not ring.\""
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "축제 알림판에서 술과 꽃 이야기가 먼저 눈에 들어옵니다. 맨 아래 줄은 잉크 빛이 다른데, 하필 꽃잎이 붙어 글자를 가렸습니다.",
+     "en": "It's the festival board, and the parts about wine and flowers catch your eye first. The bottom line is in a different ink, but a petal has stuck right across it."
+    }
+   }
+  },
+  {
+   "id": "fountain_ex",
+   "cell": [77, 67],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 8,
+   "name": {"ko": "멈춘 분수", "en": "The Stopped Fountain"},
+   "success": {
+    "text": {
+     "ko": "분수의 물줄기가 공중에 멈춰 있고, 물방울 하나하나에 해가 들어 있습니다. 바닥에 가득한 것은 동전이 아니라 접은 종이입니다. 펴 보면 모두 이름입니다.",
+     "en": "The jets of the fountain hang in the air, and there's a small sun in every drop. The basin is full, but not of coins. They're folded papers, and every one of them has a name on it."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "분수가 뿜던 모습 그대로 멎어 있고, 물방울마다 눈이 부십니다. 바닥에 뭔가 가득한데, 동전치고는 색이 너무 허옇습니다.",
+     "en": "The fountain has stopped in full flow, and every drop is dazzling. There's something piled in the basin, and it's too pale to be coins."
+    }
+   }
+  },
+  {
+   "id": "balcony_ex",
+   "cell": [76, 49],
+   "ability": "int",
+   "skill": "history",
+   "dc": 10,
+   "name": {"ko": "이름의 발코니", "en": "The Balcony of Names"},
+   "success": {
+    "text": {
+     "ko": "왕이 140년 동안 이름을 읽던 자리입니다. 난간 가운데가 손 모양으로 닳았는데, 오른손 자리가 더 깊습니다. 왼손에는 늘 책을 들고 있었기 때문이겠지요.",
+     "en": "The King stood here and read the names for a hundred and forty years. The middle of the rail is worn to the shape of hands, and the right one is deeper. His left must always have been holding the book."
+    }
+   },
+   "fail": {
+    "text": {"ko": "왕이 이름을 읽던 발코니입니다. 난간 가운데가 움푹 닳아 있는데, 왜 거기만 그런지는 모르겠습니다.", "en": "This is the balcony where the King read the names. The rail is worn down in the middle, though you can't say why only there."}
+   }
+  },
+  {
+   "id": "sun_dial_ex",
+   "cell": [126, 67],
+   "ability": "int",
+   "skill": "arcana",
+   "dc": 12,
+   "name": {"ko": "해시계탑 그림자", "en": "The Shadow of the Gnomon"},
+   "success": {
+    "text": {
+     "ko": "바닥에 눈금이 열두 개 있고, 탑 그림자는 마지막 눈금 바로 앞에서 멈춰 있습니다. 그 자리의 돌은 검고 차갑습니다. 15년 동안 한 번도 해를 보지 못한 돌입니다.",
+     "en": "Twelve marks are set into the paving, and the tower's shadow stops just short of the last one. The stone there is black and cold to the touch. It hasn't seen the sun once in fifteen years."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "바닥에 시각을 나타내는 눈금이 있습니다. 탑 그림자는 마지막 눈금 바로 앞에 멈춰서 더 나아가지 않습니다.",
+     "en": "There are hour marks set into the paving. The tower's shadow has stopped just short of the last one, and it doesn't go any further."
+    }
+   }
+  },
+  {
+   "id": "queen_stone",
+   "cell": [125, 122],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 8,
+   "name": {"ko": "왕비의 뜰", "en": "The Queen's Garden"},
+   "success": {
+    "text": {
+     "ko": "흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 해마다 하나씩 그은 금이 백서른아홉 개입니다. 그 옆에 [slow]하나를 더 긋다 만 자국[/slow]이 있네요.",
+     "en": "In the middle of the white flowers is a low stone that says \"Lisea.\" Beneath the name there's one notch for each year, a hundred and thirty-nine of them. Beside the last, [slow]someone began one more and never finished it.[/slow]"
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "흰 꽃밭 한가운데 「리세아」라고 새긴 낮은 비석이 있습니다. 이름 아래로 잔금이 줄지어 있는데, 장식은 아닌 것 같습니다.",
+     "en": "In the middle of the white flowers is a low stone that says \"Lisea.\" Fine scratches run in rows beneath the name, and they don't look like ornament."
+    }
+   }
+  },
+  {
+   "id": "tower_shut",
+   "cell": [16, 50],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 5,
+   "name": {"ko": "무너진 망루", "en": "The Fallen Watchtower"},
+   "requires": ["seventh_anchor_cut"],
+   "success": {
+    "text": {
+     "ko": "망루 꼭대기에 빛이 없는 것을 보니 첫째 닻은 이미 무너졌습니다. 안쪽 계단이 내려앉으면서 문도 돌에 막혀 버렸습니다.",
+     "en": "There's no light at the top of the tower, so the first anchor has already failed. The stair inside came down with it, and now stone is blocking the door."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "망루 문이 열리지 않습니다. 당신이 밀면 안에서 돌 구르는 소리가 납니다. 올려다보니 꼭대기가 전보다 어둡군요.",
+     "en": "The tower door won't open. When you push on it, you hear stones shifting inside. You look up, and the top seems darker than it was before."
+    }
+   }
+  },
+  {
+   "id": "great_lamp_ex",
+   "cell": [136, 63],
+   "ability": "wis",
+   "skill": "insight",
+   "dc": 12,
+   "name": {"ko": "가장 큰 등", "en": "The Greatest Lamp"},
+   "success": {
+    "text": {
+     "ko": "받침에 「서른일곱」이라고 새겨져 있고, 광장의 다른 등에도 서른부터 서른여섯까지 번호가 있습니다. 다른 등의 심지는 새것 그대로입니다. 켜진 것은 이 등뿐이고, 나머지는 켤 사람을 기다리는 중입니다.",
+     "en": "\"Thirty-seven\" is cut into the base, and the other lamps in the plaza are numbered too, from thirty to thirty-six. Their wicks are new and have never been lit. This is the only one burning, and the rest are waiting for someone to light them."
+    }
+   },
+   "fail": {
+    "text": {
+     "ko": "이 등의 받침에는 「서른일곱」이라고 새겨져 있습니다. 광장의 다른 등은 모두 꺼져 있는데, 왜 이것만 켜 두었는지는 모르겠습니다.",
+     "en": "\"Thirty-seven\" is cut into the base of this lamp. Every other lamp in the plaza is dark, and you can't tell why this one was left burning."
+    }
+   }
+  },
+  {
+   "id": "gaol_well_look",
+   "cell": [11, 51],
+   "ability": "wis",
+   "skill": "perception",
+   "dc": 12,
+   "name": {"ko": "탑 마당의 마른 우물", "en": "The Dry Well in the Tower Yard"},
+   "success": {
+    "text": {
+     "ko": "두레박은 없고 새 밧줄만 매여 있는데, 매듭을 우물 안쪽에서 지었습니다. 귀를 대자 멀리서 두드리는 소리가 [b]세 번, 쉬고, 세 번[/b] 납니다. 물소리는 아닙니다.",
+     "en": "There's no bucket, only a new rope, and the knot was tied from inside the well. You put your ear to it and hear knocking, far down, [b]three knocks, a pause, three more[/b]. That isn't water."
+    },
+    "unlock": ["lg_knock"]
+   },
+   "fail": {
+    "text": {
+     "ko": "두레박도 없이 밧줄만 걸린 마른 우물입니다. 당신이 귀를 기울이자 뭔가 들리다가 맙니다. 바람은 아니었던 것 같습니다.",
+     "en": "It's a dry well with a rope and no bucket. You lean in to listen, and there's a sound, and then there isn't. You don't think it was the wind."
+    }
+   }
+  }
  ],
  "light_sources": [
   {"id": "fest_torch_a", "cell": [30, 66], "bright": 4, "dim": 3, "off": true},
@@ -1823,7 +2943,6 @@
   {"cell": [56, 95], "flags": ["impassable"]},
   {"cell": [8, 50], "flags": ["impassable"]},
   {"cell": [8, 60], "flags": ["impassable"]},
-  {"cell": [43, 109], "flags": ["impassable"]},
   {"cell": [13, 127], "flags": ["impassable"]},
   {"cell": [46, 127], "flags": ["impassable"]},
   {"cell": [15, 74], "flags": ["impassable"]},
@@ -1876,6 +2995,7 @@
   {"cell": [35, 60], "flags": ["impassable"]}
  ],
  "discoveries": [
+  {"zone": "last_cup", "size": "small", "name": {"ko": "술집 '마지막 잔'", "en": "The Last Cup"}},
   {"zone": "gate_yard", "size": "medium", "name": {"ko": "칼레단 성문 마당", "en": "Calledan Gate Yard"}},
   {"zone": "festival_street", "size": "medium", "name": {"ko": "축제 거리", "en": "The Festival Street"}},
   {"zone": "square", "size": "medium", "name": {"ko": "축제 광장", "en": "The Festival Square"}},
@@ -1906,18 +3026,6 @@
   "cliff_rock": "cave",
   "climb_art": "ladder",
   "buildings": [
-   {
-    "note_ko": "성문 옆 옷감집",
-    "rect": [38, 100, 49, 109],
-    "style": "manor",
-    "house": "closed_1",
-    "storey": 0,
-    "base": 2,
-    "outer": [[2, 4], [6, 3], [9, 2.2]],
-    "closed": true,
-    "lit": true,
-    "roof": {"type": "ew", "key": "tile", "rise": 0.55, "chimneys": [[40.0, 103.0]], "dormers": [42.4, 46.2]}
-   },
    {
     "note_ko": "성문 남서 집",
     "rect": [8, 119, 18, 127],
@@ -2197,7 +3305,22 @@
   ],
   "water": {"col": "#5f8f9a", "deep": "#1c3440", "k": 0.82, "lift": 0.72},
   "air": {"motes": [["petal", 3], ["amber", 3]], "density": 1.1, "haze": 0.1, "mist_col": [0.95, 0.68, 0.34], "mist": [0.8, 1.0, 0.12, 0.0]},
-  "moods": [{"when": ["bell_6"], "exposure": 0.93, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]}, {"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"}, {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]}, {"rect": [92, 8, 62, 35], "exposure": 0.95, "tint": [1.0, 0.94, 1.12], "shadow": [0.86, 0.8, 1.12]}, {"rect": [56, 106, 98, 25], "exposure": 0.94, "tint": [0.92, 1.0, 1.06], "shadow": [0.8, 0.94, 1.1]}, {"rect": [113, 57, 41, 37], "exposure": 0.8, "tint": [0.82, 0.92, 1.14], "shadow": [0.66, 0.78, 1.16]}, {"rect": [113, 57, 17, 17], "when": ["ca_lit_a"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 66, 17, 17], "when": ["ca_lit_b"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 77, 17, 17], "when": ["ca_lit_c"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [120, 80, 17, 17], "when": ["ca_lit_d"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [131, 80, 17, 17], "when": ["ca_lit_e"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [140, 74, 17, 17], "when": ["ca_lit_f"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [140, 58, 17, 17], "when": ["ca_lit_g"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]}, {"rect": [113, 57, 41, 37], "when": ["gate_open"], "exposure": 1.06, "tint": [1.14, 1.02, 0.84], "shadow": [0.98, 0.9, 0.92]}],
+  "moods": [
+   {"when": ["bell_6"], "exposure": 0.93, "tint": [1.12, 0.92, 0.76], "shadow": [0.86, 0.8, 0.99]},
+   {"when": ["act3_alone|act3_with_ashcloak|act3_with_house"], "exposure": 0.95, "sfx": "far_bell"},
+   {"rect": [19, 58, 22, 73], "exposure": 1.02, "tint": [1.12, 1.0, 0.84], "shadow": [0.94, 0.86, 0.94]},
+   {"rect": [92, 8, 62, 35], "exposure": 0.95, "tint": [1.0, 0.94, 1.12], "shadow": [0.86, 0.8, 1.12]},
+   {"rect": [56, 106, 98, 25], "exposure": 0.94, "tint": [0.92, 1.0, 1.06], "shadow": [0.8, 0.94, 1.1]},
+   {"rect": [113, 57, 41, 37], "exposure": 0.8, "tint": [0.82, 0.92, 1.14], "shadow": [0.66, 0.78, 1.16]},
+   {"rect": [113, 57, 17, 17], "when": ["ca_lit_a"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
+   {"rect": [113, 66, 17, 17], "when": ["ca_lit_b"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
+   {"rect": [113, 77, 17, 17], "when": ["ca_lit_c"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
+   {"rect": [120, 80, 17, 17], "when": ["ca_lit_d"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
+   {"rect": [131, 80, 17, 17], "when": ["ca_lit_e"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
+   {"rect": [140, 74, 17, 17], "when": ["ca_lit_f"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
+   {"rect": [140, 58, 17, 17], "when": ["ca_lit_g"], "exposure": 1.04, "tint": [1.18, 1.02, 0.8], "shadow": [0.96, 0.88, 0.92]},
+   {"rect": [113, 57, 41, 37], "when": ["gate_open"], "exposure": 1.06, "tint": [1.14, 1.02, 0.84], "shadow": [0.98, 0.9, 0.92]}
+  ],
   "clean_walls": [[4, 129, 155, 134], [4, 33, 59, 36], [57, 6, 155, 9], [4, 33, 7, 133], [153, 6, 156, 133], [60, 44, 90, 50], [112, 42, 154, 60]],
   "stories": [
    {"scene": "stopped_dusk", "at": [47, 56]},
@@ -2439,8 +3562,29 @@
   {"kind": "lantern", "cell": [97, 84], "y": 2.6, "n": 4, "w": 5, "h": 2.0, "sz": 0.75, "still": true}
  ],
  "traps": [
-  {"id": "festival_powder", "cell": [26, 80], "dc_find": 15, "dc_disarm": 15, "save": {"ability": "dex", "dc": 15}, "half_on_save": true, "radius": 2, "art": "flame_nozzle.idle", "art_spent": "flame_nozzle.scorched", "effects": [{"type": "damage", "dice": "5d6", "damage_type": "fire"}]},
-  {"id": "quarter_ward", "cell": [111, 30], "dc_find": 16, "dc_disarm": 16, "save": {"ability": "wis", "dc": 15}, "half_on_save": true, "radius": 2, "art": "rune_trap.armed", "art_spent": "rune_trap.spent", "effects": [{"type": "damage", "dice": "5d6", "damage_type": "force"}]}
- 
+  {
+   "id": "festival_powder",
+   "cell": [26, 80],
+   "dc_find": 15,
+   "dc_disarm": 15,
+   "save": {"ability": "dex", "dc": 15},
+   "half_on_save": true,
+   "radius": 2,
+   "art": "flame_nozzle.idle",
+   "art_spent": "flame_nozzle.scorched",
+   "effects": [{"type": "damage", "dice": "5d6", "damage_type": "fire"}]
+  },
+  {
+   "id": "quarter_ward",
+   "cell": [111, 30],
+   "dc_find": 16,
+   "dc_disarm": 16,
+   "save": {"ability": "wis", "dc": 15},
+   "half_on_save": true,
+   "radius": 2,
+   "art": "rune_trap.armed",
+   "art_spent": "rune_trap.spent",
+   "effects": [{"type": "damage", "dice": "5d6", "damage_type": "force"}]
+  }
  ]
 }

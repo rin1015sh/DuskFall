@@ -147,3 +147,16 @@ func bones(d: Dictionary) -> void:
 			bar(m, m - Vector3(0, 0.34, 0), 0.03, BONE)
 			box(m - Vector3(0, 0.36, 0), Vector3(0.055, 0.04, 0.04), BONE)
 		prev = p
+
+
+## 빨간 문(위니의 집) — 널 세 장을 덧칠한 문짝이 반쯤 열려 있다
+func red_door(_d: Dictionary) -> void:
+	var red := Color(0.62, 0.13, 0.1)
+	for i in 4:
+		box(Vector3(-0.34 + i * 0.225, 0.95, 0.0), Vector3(0.1, 0.92, 0.045), red * [1.0, 0.86, 1.08, 0.92][i])
+	for y: float in [0.45, 1.45]:
+		box(Vector3(0.0, y, 0.06), Vector3(0.42, 0.05, 0.02), IRON)
+	box(Vector3(0.3, 0.95, 0.09), Vector3(0.04, 0.09, 0.03), BRASS)
+	for s: float in [-1.0, 1.0]:
+		box(Vector3(s * 0.52, 0.98, -0.02), Vector3(0.07, 1.0, 0.09), red * 0.72)
+	box(Vector3(0.0, 1.98, -0.02), Vector3(0.6, 0.08, 0.1), red * 0.72)

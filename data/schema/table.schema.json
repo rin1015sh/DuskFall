@@ -1,0 +1,26 @@
+{
+  "$comment": "내기 놀이 상대(2026-12-26, scripts/rules/table_games.gd): 누구와 무슨 놀이를 얼마에",
+  "type": "object", "additionalProperties": false, "required": ["schema", "tables"],
+  "$defs": {"text": {"type": "object", "additionalProperties": false, "required": ["ko", "en"], "properties": {"ko": {"type": "string"}, "en": {"type": "string"}}}},
+  "properties": {
+    "schema": {"const": "table_v1"}, "note_ko": {"type": "string"},
+    "tables": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "game", "foe", "skill", "insight", "stakes", "lines", "source"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "game": {"$comment": "stones 세 돌 잇기 · high_eye 높은 눈", "enum": ["stones", "high_eye"]},
+        "foe": {"$ref": "#/$defs/text"},
+        "who": {"$comment": "이 동료와 캠프에서 두는 판(돈 없이)", "type": "string"},
+        "skill": {"$comment": "1 서툶 ~ 5 고수", "type": "integer", "minimum": 1, "maximum": 5},
+        "habit": {"$comment": "버릇: hasty 막기보다 제 줄부터 · timid 일찍 접는다 · bold 끝까지 간다 · corner 귀를 좋아한다", "enum": ["hasty", "timid", "bold", "corner"]},
+        "insight": {"$comment": "손장난을 알아보는 난이도", "type": "integer"},
+        "cap": {"$comment": "하루(긴 휴식까지)에 이 상대에게서 딸 수 있는 금화", "type": "integer"},
+        "stakes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {
+          "gold": {"$comment": "거는 금화(이기면 같은 만큼 딴다)", "type": "integer", "minimum": 0},
+          "prize": {"$comment": "이기면 받는 물건(한 번)", "type": "string"},
+          "name": {"$ref": "#/$defs/text"},
+          "flag": {"$comment": "이기면 켜지는 깃발(한 번 — 소문·열쇠·빚)", "type": "string"},
+          "requires": {"type": "array", "items": {"type": "string"}}}}},
+        "lines": {"$comment": "start·win(상대가 이김)·lose(상대가 짐)·draw·caught·raise·fold", "type": "object", "additionalProperties": {"$ref": "#/$defs/text"}},
+        "source": {"const": "original"}}}}
+  }
+}

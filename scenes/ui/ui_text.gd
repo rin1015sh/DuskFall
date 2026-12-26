@@ -286,6 +286,7 @@ const TEXT := {
 	"tab_passives": {"ko": "상시 발동", "en": "Passives"},
 	"roll_title": {"ko": "%s 판정", "en": "%s Check"},
 	"roll_accept": {"ko": "받아들이기", "en": "Accept"},
+	"dlg_sit": {"ko": "자리에 앉는다", "en": "Sit down"},
 	"roll_die": {"ko": "주사위", "en": "Die"}, "roll_prof": {"ko": "숙련", "en": "Skill"}, "roll_extra": {"ko": "도움", "en": "Other"},
 	"roll_total": {"ko": "합계", "en": "Total"}, "roll_need": {"ko": "난이도", "en": "Need"},
 	"roll_adv": {"ko": "유리 — 둘 중 높은 눈", "en": "Advantage — keep the higher"}, "roll_dis": {"ko": "불리 — 둘 중 낮은 눈", "en": "Disadvantage — keep the lower"},

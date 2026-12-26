@@ -25118,6 +25118,14 @@
       "notes_ko": "재수 없는 소매치기의 장갑이 훔칠 때마다 남기는 숯. 쓸모는 없다.",
       "source": "original",
       "icon": "lump_of_coal"
-    }
+    },
+    {"id": "farm_ring", "name": {"ko": "농가 안주인의 은반지", "en": "The Farmwife's Silver Ring"}, "category": "misc", "rarity": "common", "weight_kg": 0.02, "price_gp": 25, "material": "metal", "flavor": {"ko": "안쪽에 사과 한 알이 새겨져 있다.", "en": "There's an apple engraved on the inside."}, "icon": "pawned_ring", "source": "original"},
+    {"id": "wage_day", "name": {"ko": "이름이 적힌 하루", "en": "A Day with a Name on It"}, "category": "misc", "rarity": "common", "weight_kg": 0.2, "price_gp": 0, "material": "glass", "flavor": {"ko": "모래 한 병. 종이에 '둔칸, 하루'라고 적혀 있다.", "en": "A bottle of sand. The label reads 'Duncan, one day.'"}, "icon": "hourglass_sand", "source": "original"},
+    {"id": "magpie_chick", "name": {"ko": "까치 새끼", "en": "Magpie Chick"}, "category": "misc", "rarity": "common", "weight_kg": 0.1, "price_gp": 0, "material": "cloth", "flavor": {"ko": "꽉 쥐면 안 된다. 숨 쉬게.", "en": "Don't squeeze. He has to breathe."}, "icon": "speckled_egg", "source": "original"},
+    {"id": "foreman_ledger", "name": {"ko": "감독의 품삯 장부", "en": "The Foreman's Wage Ledger"}, "category": "misc", "rarity": "common", "weight_kg": 0.8, "price_gp": 2, "material": "cloth", "flavor": {"ko": "받았다는 서명 마흔 개가 전부 같은 글씨다.", "en": "Forty signatures for wages received, all in the same hand."}, "icon": "dog_eared_book", "source": "original"},
+    {"id": "left_boot", "name": {"ko": "왼짝 장화", "en": "Left Boot"}, "category": "magic", "rarity": "common", "weight_kg": 0.7, "price_gp": 8, "material": "cloth", "flavor": {"ko": "한 짝뿐이라 걸을 때마다 몸이 기운다. 까치가 좋아한 놋쇠 버클이 달려 있다.", "en": "There's only the one, so you list with every step. It has the brass buckle the magpies like."}, "icon": "boots_of_the_haughty_stride", "source": "original", "slot": "feet", "unique": true, "equip": {"modifiers": [{"type": "modify", "stat": "jump_tiles", "add": 1}], "skill_bonus": {"stealth": -1, "performance": 1}}, "notes_ko": "작은 퀘스트 '왼짝 장화'. 도약 +1칸, 은신 -1, 공연 +1(절뚝이는 걸음이 우습다)."},
+    {"id": "sealed_box", "name": {"ko": "봉한 상자", "en": "Sealed Box"}, "category": "misc", "rarity": "common", "weight_kg": 1.2, "price_gp": 0, "material": "wood", "flavor": {"ko": "뚜껑에 '열어 보지 마시오'라고 적혀 있다. 밤에 귀를 대면 새소리가 난다.", "en": "'DO NOT OPEN,' says the lid. Put your ear to it at night and you'll hear birds."}, "icon": "lost_hour", "source": "original"},
+    {"id": "empty_box", "name": {"ko": "빈 상자", "en": "Empty Box"}, "category": "misc", "rarity": "common", "weight_kg": 0.6, "price_gp": 0, "material": "wood", "flavor": {"ko": "바닥에서 아직 빵 냄새가 난다.", "en": "The bottom still smells of bread."}, "icon": "lost_hour", "source": "original"},
+    {"id": "odette_ring", "name": {"ko": "오데트의 가느다란 반지", "en": "Odette's Thin Ring"}, "category": "misc", "rarity": "common", "weight_kg": 0.02, "price_gp": 0, "material": "metal", "flavor": {"ko": "열다섯 해를 끼고 있어서 닳았다.", "en": "Worn thin by fifteen years on the same finger."}, "icon": "pawned_ring", "source": "original"}
   ]
 }

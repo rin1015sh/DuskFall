@@ -50,7 +50,7 @@
 | --- | --- |
 | 위에서 본 미리보기(몇 초) | `godot --headless --path . -s res://tools/map_preview.gd -- --map=<id> --out=<png> --px=6` (초안 `--file=<json>`) |
 | 걸어서 닿는지·2×2 길 | 데이터 검증 `godot --headless --path . -s res://tools/validate_data.gd` (경고) — scripts/rules/map_check.gd |
-| 맵별 개편 도구(2026-12-24 — 다시 돌려도 같다) | `python3 tools/maps/<파일>.py` — isles(호박 정원)·olune_flood·calledan_city·evening_cliff·observatory_dome·seventh_wall·vartan_palace·amber_waves·ember_ridge·vale_first_dusk. 공용 base.py, 좌표 옮기기 mapshift.py |
+| 맵별 개편 도구(2026-12-24 — 다시 돌려도 같다) | `python3 tools/maps/<파일>.py` — small_quests(작은 퀘스트의 사람·집)·isles(호박 정원)·olune_flood·calledan_city·evening_cliff·observatory_dome·seventh_wall·vartan_palace·amber_waves·ember_ridge·vale_first_dusk. 공용 base.py, 좌표 옮기기 mapshift.py |
 | 컷신·무너짐 캡처 | `--cutscene=<id> --cut_step=<n>`, 무너진 뒤 모습 `--collapse=<id>` |
 | 길이 몇 개인지(외길 찾기 — 2026-12-24) | `godot --headless --path . -s res://tools/map_routes.gd -- --map=<id>` 시작 → 구역마다 서로 떨어진 길 수와 길이. 숨은 문·레버로 여는 길은 세지 않는다 |
 | 칸 값 찍어 보기 | map_shapes.bake 결과를 작은 스크립트로(다리·여울 칸 확인 등). 높이·벽·막힘·물체·소품 글자표: `godot --headless --path . -s res://tools/map_cells.gd -- --map=<id> --rect=x0,y0,x1,y1`(`--out=<txt>` 맵 전체) |

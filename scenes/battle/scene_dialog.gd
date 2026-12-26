@@ -321,6 +321,15 @@ func open_first_loot(what: String) -> void:
 	_open_loot(at, null)
 
 
+# ---------- 내기 놀이(scenes/ui/table_window.gd) ----------
+
+var table_win: Control
+func _open_table(id: String) -> void:
+	table_win = load("res://scenes/ui/table_window.gd").open(s, s.world, id, s.selected, func() -> void:
+		table_win = null
+		s._refresh())
+
+
 # ---------- 상점 창(scenes/ui/shop_window.gd) ----------
 
 
@@ -464,7 +473,7 @@ func _leave_word() -> String:
 	if s.dlg.outcome == "hostile":
 		return "dlg_fight"
 	var ui: Dictionary = s.world.get("pending_ui", {})
-	return "dlg_trade" if ui.has("shop") else "close"
+	return "dlg_trade" if ui.has("shop") else "dlg_sit" if ui.has("table") else "close"
 
 
 func _close_dialogue() -> void:

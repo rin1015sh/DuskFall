@@ -456,6 +456,8 @@ func _check_combat() -> void:
 		world.erase("pending_ui")
 		if pu.has("shop"):
 			dialog_ui._open_shop(pu["shop"])
+		elif pu.has("table"):
+			dialog_ui._open_table(str(pu["table"]))
 		elif pu.has("respec") and is_instance_valid(pu["respec"]):
 			RespecFlow.open(self, world, pu["respec"], _refresh)
 	if epilogue_win != null or cut.playing:
@@ -1163,7 +1165,7 @@ static func _tex_sig(t: Texture2D) -> Variant:
 
 ## Esc = 맨 위 창부터 하나 닫기(검토 2026-12-06 P1-7). 닫은 창이 있으면 true. 반응 묻기 팝업은 답해야 해서 닫지 않는다.
 func close_top_window() -> bool:
-	for w: Variant in [examine_win, loot_win, dialog_ui.pick_win, save_win, shop_panel, map_win, journal, spellbook, sheet]:
+	for w: Variant in [examine_win, loot_win, dialog_ui.pick_win, dialog_ui.table_win, save_win, shop_panel, map_win, journal, spellbook, sheet]:
 		if w != null and w.visible:
 			if w.has_method("close"):
 				w.close()

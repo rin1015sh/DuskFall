@@ -1,0 +1,16 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sq_felik_market",
+  "note_ko": "왼짝 장화의 뒷일(하루장터).",
+  "starts": [{"requires": ["bt_after"], "node": "again"}, {"requires": ["bt_buried"], "node": "buried"}, {"requires": ["bt_let|bt_fooled"], "node": "let"}],
+  "speaker": {"ko": "펠릭", "en": "Felik"},
+  "attitude": "indifferent",
+  "start": "bare",
+  "nodes": [
+    {"id": "buried", "text": {"ko": "「[smile]아, 당신들![/smile]」 농부는 두 발에 장화를 신고 짐수레를 밀고 있습니다. 「그 집 사람들 다 묻었소. 여섯 명. 이름은 문설주에 적혀 있더군. 애들 키 잰 자국 옆에.」 그가 주머니에서 말린 사과를 한 줌 꺼내 줍니다. 「[slow]리스가 좋아했소.[/slow]」", "en": "\"[smile]Ah, it's you![/smile]\" The farmer is pushing a cart, with boots on both feet. \"I buried the people from that house. All six. Their names were on the doorpost, next to the marks where they measured the children.\" He takes a handful of dried apples from his pocket and gives them to you. \"[slow]Lis used to like these.[/slow]\""}, "effects": [{"type": "give_item", "item": "red_apple", "count": 3}, {"type": "set_flag", "flag": "bt_after"}], "end": true},
+    {"id": "let", "text": {"ko": "농부가 당신을 알아보고 걸음을 멈춥니다. 두 발 다 장화를 신었지만 여전히 절뚝입니다. 「…반지는 팔았소. 열흘치 밀가루가 되더군. [slow]맛은 없었소.[/slow]」", "en": "The farmer recognizes you and stops. He has boots on both feet, but he's still limping. \"...I sold the ring. It came to ten days' flour. [slow]It didn't taste of much.[/slow]\""}, "effects": [{"type": "set_flag", "flag": "bt_after"}], "end": true},
+    {"id": "bare", "text": {"ko": "농부는 이제 두 발 다 맨발입니다. 발에는 천을 감았습니다. 「하나 남은 건 팔았소. 산 사람이 있더라고. [grin]다리가 하나인 양반이.[/grin]」 그러고는 당신의 발을 봅니다. 「…그거 편하오?」", "en": "Both of the farmer's feet are bare now, and wrapped in rags. \"I sold the one I had left. Turns out there was a buyer. [grin]A fellow with one leg.[/grin]\" Then he looks at your feet. \"...Is it comfortable?\""}, "effects": [{"type": "set_flag", "flag": "bt_after"}], "end": true},
+    {"id": "again", "text": {"ko": "농부가 수레 너머로 손을 듭니다. 발은 좀 어떠냐고 묻자, 걷고 있다고 대답합니다.", "en": "The farmer raises a hand from behind his cart. When you ask about his feet, he says they're still walking."}, "end": true}
+  ],
+  "source": "original"
+}

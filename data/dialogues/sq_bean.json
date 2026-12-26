@@ -1,0 +1,18 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sq_bean",
+  "note_ko": "빨간 문 집의 개. 달래면 wn_dog(아이에게 '개를 따라가자'가 열린다). 짐승의 말이면 엄마가 간 곳까지.",
+  "starts": [{"requires": ["wn_dog"], "node": "glad"}],
+  "speaker": {"ko": "콩이", "en": "Bean"},
+  "attitude": "friendly",
+  "start": "bark",
+  "nodes": [
+    {"id": "bark", "text": {"ko": "누런 개 한 마리가 말뚝에 묶인 채 당신을 향해 짖습니다. 줄이 팽팽합니다. 그런데 꼬리는 흔들고 있군요. 아무래도 무서워서 짖는 것 같습니다.", "en": "A yellow dog is barking at you from the end of its rope. It's wagging its tail the whole time. It seems to be barking because it's frightened."}, "options": [{"text": {"ko": "(쪼그려 앉아 손등을 내민다)", "en": "(Crouch and hold out the back of your hand)"}, "check": {"ability": "wis", "skill": "animal_handling", "dc": 10}, "success": "calm", "fail": "snap"}, {"text": {"ko": "너, 누굴 기다리는 거야?", "en": "Who are you waiting for?"}, "requires": ["spell:speak_with_animals"], "goto": "talk"}, {"text": {"ko": "(먹을 것을 하나 던져 준다)", "en": "(Toss it something to eat)"}, "requires": ["item:dried_beef_sausage"], "goto": "calm", "effects": [{"type": "take_item", "item": "dried_beef_sausage", "count": 1}]}, {"text": {"ko": "(그냥 둔다)", "en": "(Leave it alone)"}, "goto": "leave"}]},
+    {"id": "calm", "text": {"ko": "개가 당신의 손 냄새를 맡더니 갑자기 조용해집니다. 목에 건 나무 조각에 삐뚤빼뚤한 글씨가 새겨져 있습니다. '콩이. 위니 거.' 개는 남쪽 큰길을 보며 낑낑댑니다.", "en": "The dog sniffs your hand and suddenly goes quiet. Some crooked letters are carved into the piece of wood on its collar. 'BEAN. WINNY'S.' The dog looks toward the main road to the south and whines."}, "effects": [{"type": "set_flag", "flag": "wn_dog"}], "end": true},
+    {"id": "snap", "text": {"ko": "개가 당신의 소매를 덥석 물었다가, 스스로도 놀란 듯 놓습니다. 다치지는 않았습니다. 목에 건 나무 조각이 흔들립니다. '콩이'라고 적혀 있습니다. 어쨌든 이름은 알았군요.", "en": "The dog snaps at your sleeve, then lets go as if it had startled itself. You aren't hurt. The piece of wood on its collar swings back and forth. It says 'BEAN.' You've learned its name, at least."}, "effects": [{"type": "set_flag", "flag": "wn_dog"}], "end": true},
+    {"id": "talk", "text": {"ko": "「[surprise]말한다! 사람이 말한다![/surprise] 작은 사람, 큰길로 갔다. 큰 사람, 작은 사람 찾으러 갔다. [b]탄 집[/b] 쪽. 늑대 냄새. 큰 사람, [b]땅 밑으로[/b] 숨었다. 콩이는 묶여 있다. [sad]콩이는 착한 개다. 근데 묶여 있다.[/sad]」", "en": "\"[surprise]Talks! The person talks![/surprise] Small one went to big road. Big one went to find small one. To the [b]burned house.[/b] Smell of wolves. Big one hid [b]under the ground.[/b] Bean is tied. [sad]Bean is a good dog. But Bean is tied.[/sad]\""}, "effects": [{"type": "set_flag", "flag": "wn_dog"}, {"type": "set_flag", "flag": "wn_clue"}], "end": true},
+    {"id": "glad", "text": {"ko": "콩이가 짖지 않고 온몸으로 꼬리를 흔듭니다. 줄 끝까지 달려와 당신의 무릎에 앞발을 올려놓는군요.", "en": "Bean doesn't bark this time. Its whole body wags along with its tail. It runs to the end of the rope and puts its front paws on your knee."}, "options": [{"text": {"ko": "너, 누굴 기다리는 거야?", "en": "Who are you waiting for?"}, "requires": ["spell:speak_with_animals"], "goto": "talk"}, {"text": {"ko": "(귀 뒤를 긁어 준다)", "en": "(Scratch it behind the ears)"}, "goto": "leave"}]},
+    {"id": "leave", "text": {"ko": "개는 당신이 멀어질 때까지 지켜보다가, 다시 큰길 쪽으로 돌아앉습니다.", "en": "The dog watches you until you're some distance away, then sits down again facing the main road."}, "end": true}
+  ],
+  "source": "original"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sq_peco",
+  "note_ko": "하루장터의 세 돌 잇기 상대(market_stones).",
+  "speaker": {"ko": "돌 놓는 페코", "en": "Peco the Stone Player"},
+  "attitude": "friendly",
+  "start": "greet",
+  "nodes": [
+    {"id": "greet", "text": {"ko": "노인이 물통을 엎어 놓고 그 위에 분필로 아홉 칸을 그렸습니다. 흰 돌 셋, 검은 돌 셋. 「[grin]앉아, 앉아.[/grin] 하루를 걸면 조합이 잡아가니까, 돈만 받아.」", "en": "An old man has turned a bucket upside down and chalked nine squares on it. Three white stones, three black. \"[grin]Sit, sit.[/grin] The guild will have me if I play for days, so it's money only.\""}, "options": [{"text": {"ko": "한 판 둬요.", "en": "Let's play."}, "goto": "play"}, {"text": {"ko": "어떻게 하는 놀이예요?", "en": "How do you play?"}, "goto": "rule"}, {"text": {"ko": "다음에요.", "en": "Another time."}, "goto": "bye"}]},
+    {"id": "rule", "text": {"ko": "「돌 셋을 번갈아 놓아. 한 줄이 되면 이겨. 다 놓고도 줄이 안 나오면? [b]한 칸씩 밀어.[/b] 그래서 비기는 법이 없지. 첫 돌은 가운데 못 놔. 그건 어머니가 정한 거야. 안 그러면 내가 맨날 이겼거든.」", "en": "\"We take turns putting down three stones. Three in a line wins. All down and still no line? [b]You slide them, one square at a time.[/b] So there's no such thing as a draw. The first stone can't go in the middle. That was my mother's rule. I'd have won every time.\""}, "options": [{"text": {"ko": "한 판 둬요.", "en": "Let's play."}, "goto": "play"}, {"text": {"ko": "다음에요.", "en": "Another time."}, "goto": "bye"}]},
+    {"id": "play", "text": {"ko": "노인이 손바닥으로 판을 쓱 문지릅니다.", "en": "The old man wipes the board with his palm."}, "effects": [{"type": "play_table", "table": "market_stones"}], "end": true},
+    {"id": "bye", "text": {"ko": "「돌은 어디 안 가.」 노인이 돌 하나를 딱 소리 나게 내려놓습니다. 혼자서도 둘 수 있는 모양입니다.", "en": "\"The stones aren't going anywhere.\" The old man sets one down with a click. Apparently, he can play by himself, too."}, "end": true}
+  ],
+  "source": "original"
+}

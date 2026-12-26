@@ -12,7 +12,7 @@ const VERSION := 2
 const SAVE_DIR := "user://saves"
 ## 세계에서 그대로 저장하는 값(맵 이동이 들고 가는 값 travel.gd CARRY를 모두 포함해야 한다 — test_save_web)
 const WORLD_KEYS := ["stash", "inspiration", "short_rests_left", "party_resources", "dialogue_tags", "flags",
-	"goals_done", "xp", "options", "map_id", "traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "trespass", "cave_in", "markers", "visited_maps", "quest_zones",
+	"goals_done", "xp", "options", "map_id", "traps", "plates", "secrets", "examines", "zones_cleared", "discovered", "trespass", "cave_in", "tables", "markers", "visited_maps", "quest_zones",
 	"map_states", "shop_stock", "shop_gold", "shop_attitude", "shop_magic", "shop_roll", "return_to", "at_camp", "explored", "waypoints_found", "gone", "counters", "collapses", "arena", "boss", "waves_done",
 	"deeds", "deeds_seen", "regard", "favor", "favor_said", "standing", "wanted", "stolen", "memory", "bell", "shop_buyback", "news", "heard", "brand_uses", "rest_owed", "names_read", "tracked", "brewed", "tutor"]
 const CREATURE_KEYS := ["hp", "hp_max", "temp_hp", "dead", "stable", "death_saves", "team", "sneaking", "level", "faction",

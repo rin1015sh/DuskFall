@@ -22,6 +22,7 @@ const CheckHelp := preload("res://scripts/rules/check_help.gd")
 const ATTITUDE_DC := {"friendly": -5, "indifferent": 0, "hostile": 5}
 ## 캠프 대기 동료와의 대화 첫 노드에 엔진이 덧붙이는 '파티 교대' 선택지 번호(companion_talk.gd)
 const SWAP_INDEX := 1000
+const TABLE_INDEX := 1001  # 캠프에서 동료와 내기 놀이(table_games.gd)
 const BASE_DC := 15
 const SPEAKER_REACH := 12
 
@@ -116,6 +117,8 @@ func options() -> Array:
 		out.append(row)
 	# 내가 누구라서 할 수 있는 말을 앞에(번호는 데이터 순서 그대로 — 저장된 실패 기록이 밀리지 않게)
 	out = out.filter(func(r: Dictionary) -> bool: return r.has("tag")) + out.filter(func(r: Dictionary) -> bool: return not r.has("tag"))
+	if _table() != "":
+		out.append({"index": TABLE_INDEX, "kind": "goto", "text": {"ko": "한 판 둘래?", "en": "Fancy a game?"}})
 	if _can_swap():
 		out.append({"index": SWAP_INDEX, "kind": "swap", "text": {
 			"ko": "(파티 교대) 같이 가자. %s은(는) 캠프에서 쉰다." % speaker.label(),
@@ -162,6 +165,13 @@ func _failed(i: int) -> bool:
 	return world.get("flags", {}).has(_fail_key(i))
 
 
+## 캠프에서 말을 건 동료와 첫 노드에서: 그 동료의 놀이판 id("" = 없음)
+func _table() -> String:
+	if npc == null or node_id != first_node or not world.get("at_camp", false) or not data.has("companion_talk"):
+		return ""
+	return load("res://scripts/rules/table_games.gd").of_companion(str(npc.name))
+
+
 ## 캠프 대기 동료와 첫 노드에서만: 말하는 사람과 자리를 바꾼다(Progression.swap).
 func _can_swap() -> bool:
 	return npc != null and node_id == first_node and world.get("at_camp", false) \
@@ -170,7 +180,7 @@ func _can_swap() -> bool:
 
 ## 선택지의 능력 판정({ability, skill, dc}, 없으면 빈 사전) — 화면이 판정 창을 먼저 띄울 때 쓴다.
 func option_check(index: int) -> Dictionary:
-	if index == SWAP_INDEX:
+	if index in [SWAP_INDEX, TABLE_INDEX]:
 		return {}
 	var o: Dictionary = node()["options"][index]
 	if not o.has("check"):
@@ -191,6 +201,10 @@ func dc_of(ck: Dictionary) -> int:
 func choose(index: int, opts: Dictionary = {}) -> Dictionary:
 	if finished:
 		return {"ok": false}
+	if index == TABLE_INDEX and _table() != "":
+		world["pending_ui"] = {"table": _table()}
+		finished = true
+		return {"ok": true}
 	if index == SWAP_INDEX:
 		if not _can_swap() or not Progression.swap(world, speaker, npc):
 			return {"ok": false, "reason": "고를 수 없다"}
@@ -318,6 +332,8 @@ func _apply(effects: Array) -> void:
 						world["explore"].hostile_action(speaker, npc)
 			"open_shop":
 				world["pending_ui"] = {"shop": e["shop"]}
+			"play_table":
+				world["pending_ui"] = {"table": str(e["table"])}  # 내기 놀이(table_window.gd)
 			"open_respec":
 				world["pending_ui"] = {"respec": speaker}  # 말하는 사람이 다시 고른다(화면 — respec_flow.gd)
 			"camp_revive":
@@ -371,6 +387,8 @@ func _apply(effects: Array) -> void:
 				Deeds.mark(world, e["marks"], false, false, str(e.get("who", "")), Favor.WORD)
 			"favor":  # 한 사람의 호감도를 바로(따지는 자리의 대답, 동료 이야기의 고비)
 				Favor.add(world, str(e["who"]), int(e["add"]), load("res://scripts/rules/party_leave.gd").find(world, str(e["who"])))
+			"love_only":  # 이 사람만 남긴다(bonds.gd)
+				load("res://scripts/rules/bonds.gd").keep_only(world, str(e.get("who", "")))
 			"standing":
 				Deeds.shift(world, str(e["community"]), int(e["add"]), e.get("why", {}))
 			"xp":

@@ -1,0 +1,16 @@
+{
+  "schema": "dialogue_v1",
+  "id": "sq_mariel",
+  "note_ko": "농가 지하실에 숨은 위니의 어머니.",
+  "speaker": {"ko": "마리엘", "en": "Mariel"},
+  "attitude": "friendly",
+  "start": "hide",
+  "starts": [{"requires": ["wn_done"], "node": "thanks"}],
+  "nodes": [
+    {"id": "hide", "text": {"ko": "선반 뒤에서 식칼이 먼저 나옵니다. 칼을 쥔 여자의 두 손이 떨리고 있습니다. 「[tremble]가까이 오지 마. 위에 늑대가… 당신들, 사람이야?[/tremble]」", "en": "The kitchen knife comes out from behind the shelf first. The woman holding it is shaking. \"[tremble]Stay back. There are wolves up there... Are you people?[/tremble]\""}, "options": [{"text": {"ko": "위니가 집에서 기다려요. 콩이랑 같이요.", "en": "Winny's at home, waiting for you. Bean's with her."}, "requires": ["wn_home"], "goto": "told"}, {"text": {"ko": "위니를 찾았어요. 다리 옆에 앉아 있었어요.", "en": "We found Winny. She was sitting by the bridge."}, "requires": ["!wn_home"], "goto": "told"}, {"text": {"ko": "칼 내려놔요. 해치지 않아요.", "en": "Put the knife down. We won't hurt you."}, "goto": "calm"}]},
+    {"id": "calm", "text": {"ko": "여자가 칼을 내리지만 놓지는 않습니다. 「딸을 찾아야 돼요. 여섯 살이에요. 신발을 늘 바꿔 신어요. [shake]내가 뛰라고 했어요.[/shake]」", "en": "The woman lowers the knife but doesn't let go of it. \"I have to find my daughter. She's six. She always puts her shoes on the wrong feet. [shake]I'm the one who told her to run.[/shake]\""}, "options": [{"text": {"ko": "위니라면 찾았어요. 무사해요.", "en": "If you mean Winny, we found her. She's safe."}, "goto": "told"}]},
+    {"id": "told", "text": {"ko": "칼이 바닥에 떨어집니다. 여자는 두 손으로 입을 막고 한 번 크게 숨을 들이쉽니다. 「[slow]…신발은요. 또 바꿔 신었던가요.[/slow]」 대답을 듣기도 전에 여자는 이미 사다리를 오르고 있습니다.", "en": "The knife drops to the floor. The woman covers her mouth with both hands and takes one long breath. \"[slow]...Her shoes. Were they on the wrong feet?[/slow]\" She's already climbing the ladder before you can answer."}, "effects": [{"type": "set_flag", "flag": "wn_mother"}], "end": true},
+    {"id": "thanks", "text": {"ko": "마리엘이 문의 빨간 칠을 손톱으로 긁어 보고 있습니다. 「한 겹 더 발라야겠어요. [smile]멀리서도 보이게.[/smile] 우리도 곧 하루장터로 갈 거예요. 거기서 보면 꼭 아는 척해요.」", "en": "Mariel is testing the red paint on the door with her thumbnail. \"It needs another coat. [smile]So it can be seen from far away.[/smile] We'll be leaving for Lent Market soon ourselves. If you see us there, come and say hello.\""}, "end": true}
+  ],
+  "source": "original"
+}

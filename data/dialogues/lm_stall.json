@@ -1,13 +1,15 @@
 {
- "schema": "dialogue_v1",
- "id": "lm_stall",
- "speaker": {"ko": "조합 가게 점원", "en": "Guild Stallkeeper"},
- "attitude": "friendly",
- "start": "a",
- "starts": [{"requires": ["lm_share"], "node": "p"}],
- "nodes": [
-  {"id": "a", "text": {"ko": "「모래는 한 사람에 두 줌까지예요. 빵은 얼마든지.」", "en": "\"Two handfuls of sand to a customer. Bread, as much as you like.\""}, "options": [{"text": {"ko": "물건 좀 볼게요.", "en": "Let me see the goods."}, "effects": [{"type": "open_shop", "shop": "shop_lent_guild"}, {"type": "end"}]}, {"text": {"ko": "됐어요.", "en": "No, thank you."}, "effects": [{"type": "end"}]}]},
-  {"id": "p", "text": {"ko": "「인장 가지신 분은 안쪽 선반도 보여 드려요. 병에 든 하루도 있고요. [whisper]어디 하루인지는 묻지 마시고.[/whisper]」", "en": "\"For the seal, there's the shelf in back. I've even a bottled day. [whisper]Don't ask whose.[/whisper]\""}, "options": [{"text": {"ko": "안쪽 선반, 보여 줘요.", "en": "Show me the shelf in back."}, "effects": [{"type": "open_shop", "shop": "shop_lent_partner"}, {"type": "end"}]}, {"text": {"ko": "…됐어요. 안 볼래요.", "en": "...No. I'd rather not see it."}, "effects": [{"type": "end"}]}]}
- ],
- "source": "original"
+  "schema": "dialogue_v1",
+  "id": "lm_stall",
+  "speaker": {"ko": "조합 가게 점원", "en": "Guild Stallkeeper"},
+  "attitude": "friendly",
+  "start": "a",
+  "starts": [{"requires": ["lm_share"], "node": "p"}],
+  "nodes": [
+    {"id": "a", "text": {"ko": "「모래는 한 사람에 두 줌까지예요. 빵은 얼마든지.」", "en": "\"Two handfuls of sand to a customer. Bread, as much as you like.\""}, "options": [{"text": {"ko": "물건 좀 볼게요.", "en": "Let me see the goods."}, "effects": [{"type": "open_shop", "shop": "shop_lent_guild"}, {"type": "end"}]}, {"text": {"ko": "이 상자, 얼마 쳐줘요?", "en": "What will you give me for this box?"}, "requires": ["item:sealed_box"], "goto": "morning"}, {"text": {"ko": "됐어요.", "en": "No, thank you."}, "effects": [{"type": "end"}]}]},
+    {"id": "p", "text": {"ko": "「인장 가지신 분은 안쪽 선반도 보여 드려요. 병에 든 하루도 있고요. [whisper]어디 하루인지는 묻지 마시고.[/whisper]」", "en": "\"For the seal, there's the shelf in back. I've even a bottled day. [whisper]Don't ask whose.[/whisper]\""}, "options": [{"text": {"ko": "안쪽 선반, 보여 줘요.", "en": "Show me the shelf in back."}, "effects": [{"type": "open_shop", "shop": "shop_lent_partner"}, {"type": "end"}]}, {"text": {"ko": "이 상자, 얼마 쳐줘요?", "en": "What will you give me for this box?"}, "requires": ["item:sealed_box"], "goto": "morning"}, {"text": {"ko": "…됐어요. 안 볼래요.", "en": "...No. I'd rather not see it."}, "effects": [{"type": "end"}]}]},
+    {"id": "morning", "text": {"ko": "점원이 상자에 귀를 대 보고는 문부터 닫습니다. 「[whisper]이거 아침이잖아요.[/whisper] 어디서 났는지는 안 물을게요. 금화 백오십. 두 번은 안 불러요.」", "en": "The stallkeeper puts an ear to the box, then closes the shutter before saying anything. \"[whisper]This is a morning.[/whisper] I won't ask where you got it. A hundred and fifty gold. I won't make the offer twice.\""}, "options": [{"text": {"ko": "팔게요.", "en": "Sold."}, "marks": ["greed"], "goto": "morning_sold", "effects": [{"type": "take_item", "item": "sealed_box", "count": 1}, {"type": "gold", "add": 150}, {"type": "set_flag", "flag": "bx_sold"}]}, {"text": {"ko": "안 팔아요.", "en": "It's not for sale."}, "effects": [{"type": "end"}]}]},
+    {"id": "morning_sold", "text": {"ko": "상자는 안쪽 선반으로 들어갑니다. 천을 덮기 전에 새소리가 한 번 들립니다.", "en": "The box goes onto the back shelf. You hear one bird before the cloth comes down over it."}, "end": true}
+  ],
+  "source": "original"
 }

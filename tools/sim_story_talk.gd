@@ -142,7 +142,7 @@ func _pick(id: String, d: RefCounted, opts: Array, seen: Dictionary) -> Dictiona
 
 
 func _shop(o: Dictionary) -> bool:
-	return o.get("effects", []).any(func(e: Dictionary) -> bool: return str(e["type"]) in ["open_shop", "camp_revive", "open_respec"])
+	return o.get("effects", []).any(func(e: Dictionary) -> bool: return str(e["type"]) in ["open_shop", "play_table", "camp_revive", "open_respec"])
 
 
 func score_opt(o: Dictionary) -> float:
