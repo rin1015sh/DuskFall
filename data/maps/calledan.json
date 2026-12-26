@@ -885,6 +885,7 @@
       ["bookshelf_tall", "full_b", 13, 1],
       ["bookshelf_tall", "full", 14, 1],
       ["scrolls", "case", 15, 4],
+      ["stairs_down", "stone", 1, 3, "walk"],
       ["books", "tall", 13, 4],
       ["stained_glass", "pair", 8, 1, "walk"],
       ["scrolls", "open", 6, 7, "walk"],
@@ -2021,7 +2022,8 @@
    "name": {"ko": "젊은 수사", "en": "A Young Brother"},
    "dialogue": "calledan_house_asks",
    "when": ["house_seized", "!house_orders_given", "!square_blocked"]
-  }
+  },
+  {"id": "library_entry", "cell": [106, 15]}
  ],
  "figures": [
   {"id": "feast_0", "cell": [33, 64], "look": {"skin": "#a87850", "hair": "#8a8074", "tunic": "#8a5a3a"}, "facing": [0, -1], "pose": ["cast_point", 0.3]},
@@ -2178,7 +2180,8 @@
   {"cell": [230, 133], "to": "gnomon", "spawn": "sewer_entry", "when": ["greyear_tunnel_map|sewer_way_found"], "name": {"ko": "해시계탑 지하로", "en": "Beneath the Gnomon"}},
   {"cell": [230, 134], "to": "gnomon", "spawn": "sewer_entry", "when": ["greyear_tunnel_map|sewer_way_found"], "name": {"ko": "해시계탑 지하로", "en": "Beneath the Gnomon"}},
   {"cell": [12, 52], "to": "lightless_gaol", "spawn": "well_entry", "name": {"ko": "마른 우물 속으로", "en": "Down the Dry Well"}},
-  {"cell": [13, 52], "to": "lightless_gaol", "spawn": "well_entry", "name": {"ko": "마른 우물 속으로", "en": "Down the Dry Well"}}
+  {"cell": [13, 52], "to": "lightless_gaol", "spawn": "well_entry", "name": {"ko": "마른 우물 속으로", "en": "Down the Dry Well"}},
+  {"cell": [105, 15], "to": "name_library", "spawn": "archive_entry", "name": {"ko": "서고 아래로 내려가기", "en": "Down below the archive"}}
  ],
  "objects": [
   {
@@ -2812,7 +2815,8 @@
      "en": "It's a dry well with a rope and no bucket. You lean in to listen, and there's a sound, and then there isn't. You don't think it was the wind."
     }
    }
-  }
+  },
+  {"id": "library_stair_look", "cell": [107, 14], "ability": "wis", "skill": "perception", "dc": 12, "name": {"ko": "열린 지하 계단", "en": "The Open Cellar Stair"}, "success": {"text": {"ko": "계단에 발자국이 많습니다. 내려간 것은 [b]수백 쌍[/b], 올라온 것도 수백 쌍입니다. 그런데 올라온 발자국은 하나같이 계단 맨 위에서 [slow]한참 서성였습니다.[/slow] 어디로 가야 하는지 잊은 사람들처럼.", "en": "The steps are covered in footprints. [b]Hundreds of people[/b] went down, and hundreds came back up. But at the top of the stairs, every one of them [slow]stood and paced for a long time,[/slow] as if they'd forgotten where they were going."}, "unlock": ["nl_track_seen"]}, "fail": {"text": {"ko": "계단에 발자국이 많습니다. 아래에서 책장 넘기는 소리와, 동전 세는 소리가 납니다.", "en": "The steps are covered in footprints. From below come the sound of turning pages and the sound of someone counting coins."}}}
  ],
  "light_sources": [
   {"id": "fest_torch_a", "cell": [30, 66], "bright": 4, "dim": 3, "off": true},

@@ -66,3 +66,7 @@ arrive("giant_stair", T("거인의 돌계단", "The Giant's Stair"), T("해까�
     ([30, 66], 3.2, T("계단이다. 한 단이 집채만 하다. 그 옆구리에 누가 사람이 디딜 만한 계단을 따로 파 놓았다.", "It's a stair, and every step is as tall as a house. Someone has cut smaller steps into the side, just the right size for people.")),
     ([30, 40], 3.4, T("위로 갈수록 돌빛이 새것이다. 망치 소리가 난다. 한 번, 그리고 먼지를 부는 숨 한 번.", "The stone gets newer the higher you look. You can hear a hammer. One tap, then one breath to blow away the dust.")),
     ([30, 18], 3.8, T("계단은 멈춘 해를 향해 똑바로 올라가다가, 세 단이 모자란 자리에서 끊겨 있다.", "It climbs straight toward the stopped sun. Then it breaks off, three steps short of the top."))])
+arrive("name_library", T("이름의 서고", "The Library of Names"), T("번호표를 뽑아 주십시오", "Please Take a Number"), [23, 37], [
+    ([23, 36], 3.0, T("왕립 서고 아래에 서고가 하나 더 있다. 책장 넘기는 소리와 동전 세는 소리가 난다.", "Beneath the Royal Archive there's another library. You can hear pages turning, and someone counting coins.")),
+    ([23, 23], 3.4, T("쇠로 된 사서가 발소리도 없이 책을 꽂는다. 벽에 글이 붙어 있다. 정숙.", "An iron librarian is shelving books without a sound. There's a sign on the wall. Silence.")),
+    ([6, 24], 3.8, T("긴 의자마다 사람들이 앉아 있다. 이름을 부르면 일어날 텐데, 아무도 부르지 않는다. 부를 이름이 없다.", "People are sitting on every bench. They'd get up if someone called their names. But no one can. They don't have any."))])

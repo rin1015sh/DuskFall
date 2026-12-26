@@ -1,0 +1,81 @@
+{
+ "schema": "cutscene_v1",
+ "id": "name_library_arrive",
+ "map": "name_library",
+ "on": {
+  "arrive": true
+ },
+ "steps": [
+  {
+   "cam": [
+    23,
+    37
+   ],
+   "zoom": 1.0,
+   "cut": true,
+   "fade": 1,
+   "fade_sec": 0.0,
+   "wait": 0.3
+  },
+  {
+   "cam": [
+    23,
+    36
+   ],
+   "zoom": 1.0,
+   "sec": 3.0,
+   "text": {
+    "ko": "왕립 서고 아래에 서고가 하나 더 있다. 책장 넘기는 소리와 동전 세는 소리가 난다.",
+    "en": "Beneath the Royal Archive there's another library. You can hear pages turning, and someone counting coins."
+   },
+   "fade": 0,
+   "fade_sec": 1.2
+  },
+  {
+   "cam": [
+    23,
+    23
+   ],
+   "zoom": 0.5,
+   "sec": 3.4,
+   "text": {
+    "ko": "쇠로 된 사서가 발소리도 없이 책을 꽂는다. 벽에 글이 붙어 있다. 정숙.",
+    "en": "An iron librarian is shelving books without a sound. There's a sign on the wall. Silence."
+   }
+  },
+  {
+   "cam": [
+    6,
+    24
+   ],
+   "zoom": 0.5,
+   "sec": 3.8,
+   "text": {
+    "ko": "긴 의자마다 사람들이 앉아 있다. 이름을 부르면 일어날 텐데, 아무도 부르지 않는다. 부를 이름이 없다.",
+    "en": "People are sitting on every bench. They'd get up if someone called their names. But no one can. They don't have any."
+   }
+  },
+  {
+   "cam": [
+    6,
+    24
+   ],
+   "zoom": 0.5,
+   "sec": 2.6,
+   "title": {
+    "ko": "이름의 서고",
+    "en": "The Library of Names"
+   },
+   "sub": {
+    "ko": "번호표를 뽑아 주십시오",
+    "en": "Please Take a Number"
+   }
+  },
+  {
+   "cam": "party",
+   "zoom": 1.0,
+   "sec": 1.6
+  }
+ ],
+ "source": "original"
+}

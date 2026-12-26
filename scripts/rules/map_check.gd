@@ -76,6 +76,10 @@ static func run(grid: Node, map: Dictionary) -> Dictionary:
 ## 돌려주는 값 = 되돌릴 물체 {칸: 물체}.
 static func _open_story_doors(grid: Node, map: Dictionary) -> Dictionary:
 	var ids := {}
+	for o: Dictionary in map.get("objects", []):  # 지레가 여는 문(이름의 서고 2026-12-26)
+		for l: Dictionary in o.get("lever", {}).get("links", []):
+			if l.has("door") and str(l.get("do", "toggle")) != "close":
+				ids[str(grid.object_at(Vector2i(int(l["door"][0]), int(l["door"][1]))).get("id", ""))] = "unlock"
 	for fe: Dictionary in map.get("flag_effects", []):
 		for e: Dictionary in fe.get("effects", []):
 			if str(e.get("type", "")) in ["unlock", "break"]:  # break = 이야기로 치워지는 돌더미(칼레단 서쪽 망루)

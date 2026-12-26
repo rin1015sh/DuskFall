@@ -151,3 +151,5 @@
 | frozen_ford | 66×60 | 도형 층 + 굴 | 2막 얼어붙은 여울(9레벨) — 나루터·얼어붙은 강(ff_thaw면 깊은 물)·여울목·화로 셋·용 바위·얼음 밑 굴, → amber_fields(북쪽 눈길). 생성기 tools/maps/frozen_ford.py |
 
 | giant_stair | 60×78 | 도형 층 | 2막 거인의 돌계단(10레벨) — 채석장·단 넷(4·6·8·10)·무너진 세 단(gs_laid 전에는 막힘)·꼭대기(14)·벼랑 줄(gs_rope), → amber_fields(고요골 남쪽 길). 생성기 tools/maps/giant_stair.py |
+
+| name_library | 48×42 | 도형 층 + 집 | 3막 이름의 서고(11레벨) — 대출대·열람실(사서 골렘)·기다리는 방·되돌아온 책·이름 대부계(벨리크)·감사관의 방·이름장(자물쇠 25 또는 대부계 지레), → calledan(왕립 서고 1층 서쪽 방 계단). 생성기 tools/maps/name_library.py |

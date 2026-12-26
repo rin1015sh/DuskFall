@@ -151,7 +151,7 @@
    "art": "chest.locked",
    "art_open": "chest.open",
    "lock": {"dc": 20, "key": "", "locked": true},
-   "loot": {"gold": 380, "potion_of_superior_healing": 1, "serpent_fang_toxin": 1, "spell_scroll_chain_lightning": 1}
+   "loot": {"gold": 380, "owlbear_egg": 1, "potion_of_superior_healing": 1, "serpent_fang_toxin": 1, "spell_scroll_chain_lightning": 1}
   },
   {
    "cell": [5, 71],

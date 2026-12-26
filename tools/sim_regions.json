@@ -97,5 +97,9 @@
  "gs_quarry": {"note": "거인의 돌계단 채석장 — 깎다 만 것 셋", "level": 10, "map": "giant_stair", "zone": "quarry", "party_at": [[17, 68], [17, 69], [18, 68], [18, 69]], "foes": [["half_carved", "gs_half_0"], ["half_carved", "gs_half_1"], ["half_carved", "gs_half_2"]]},
  "gs_nest": {"note": "거인의 돌계단 둥지 — 세 입", "level": 10, "map": "giant_stair", "zone": "nest", "party_at": [[40, 51], [40, 52], [41, 51], [41, 52]], "foes": [["three_mouths", "three_mouths"]]},
  "gs_work": {"note": "거인의 일터 — 보룬", "level": 10, "map": "giant_stair", "zone": "stair_four", "party_at": [[38, 33], [38, 34], [39, 33], [39, 34]], "foes": [["stone_giant", "borun"]]},
- "gs_top": {"note": "마지막 단 — 베스나", "level": 10, "map": "giant_stair", "zone": "stair_top", "party_at": [[38, 17], [38, 18], [39, 17], [39, 18]], "foes": [["storm_giant", "vesna"]]}
+ "gs_top": {"note": "마지막 단 — 베스나", "level": 10, "map": "giant_stair", "zone": "stair_top", "party_at": [[38, 17], [38, 18], [39, 17], [39, 18]], "foes": [["storm_giant", "vesna"]]},
+ "nl_office": {"note": "이름 대부계 — 벨리크", "level": 11, "map": "name_library", "zone": "nl_office", "party_at": [[23, 12], [24, 12], [23, 13], [24, 13]], "foes": [["belic", "nl_belic"]]},
+ "nl_stacks": {"note": "되돌아온 책 — 못 갚은 것 셋", "level": 11, "map": "name_library", "zone": "nl_stacks", "party_at": [[37, 24], [37, 25], [38, 25], [38, 26]], "foes": [["unpaid", "nl_unpaid_0"], ["unpaid", "nl_unpaid_1"], ["unpaid", "nl_unpaid_2"]]},
+ "nl_audit": {"note": "감사관 시세라", "level": 11, "map": "name_library", "zone": "nl_audit", "party_at": [[36, 8], [36, 9], [37, 10], [38, 11]], "foes": [["ice_devil", "nl_sissera"]]},
+ "nl_reading": {"note": "사서 골렘", "level": 11, "map": "name_library", "zone": "nl_reading", "party_at": [[21, 21], [23, 21], [24, 21], [26, 21]], "foes": [["iron_golem", "nl_golem"]]}
 }}

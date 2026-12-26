@@ -1699,6 +1699,8 @@
   {"id": "p_frozen_ford_ff_hruna_titanfeller_greatsword", "map": "frozen_ford", "item": "titanfeller_greatsword", "source": "original", "on": "ff_hruna"},
   {"id": "p_giant_stair_vesna_stormcaller_trident", "map": "giant_stair", "item": "stormcaller_trident", "source": "original", "on": "vesna"},
   {"id": "p_giant_stair_borun_returning_stonehammer", "map": "giant_stair", "item": "returning_stonehammer", "source": "original", "on": "borun"},
-  {"id": "p_giant_stair_nest_hoard_gauntlets_of_titan_grip", "map": "giant_stair", "item": "gauntlets_of_titan_grip", "source": "original", "at": "nest_hoard"}
+  {"id": "p_giant_stair_nest_hoard_gauntlets_of_titan_grip", "map": "giant_stair", "item": "gauntlets_of_titan_grip", "source": "original", "at": "nest_hoard"},
+  {"id": "p_name_library_nl_belic_hellforged_plate", "map": "name_library", "item": "hellforged_plate", "source": "original", "on": "nl_belic"},
+  {"id": "p_name_library_nl_golem_spell_scroll_heroes_feast", "map": "name_library", "item": "spell_scroll_heroes_feast", "source": "original", "on": "nl_golem"}
  ]
 }

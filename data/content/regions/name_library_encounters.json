@@ -1,0 +1,10 @@
+{
+ "schema": "encounter_v1",
+ "note_ko": "이름의 서고 조우 보탬",
+ "encounters": [
+  {"id": "nl_office", "map": "name_library", "zone": "nl_office", "source": "original", "waves": [{"round": 2, "min": "normal", "caller": "nl_belic", "sign": {"ko": "보관함이 안쪽에서 덜컹거립니다", "en": "The deposit boxes rattle from the inside"}, "text": {"ko": "못 갚은 것들이 보관함에서 기어 나옵니다", "en": "The Unpaid come crawling out of the deposit boxes"}, "foes": [{"monster": "unpaid", "cell": [16, 6]}, {"monster": "unpaid", "cell": [31, 7]}]}]},
+  {"id": "nl_stacks", "map": "name_library", "zone": "nl_stacks", "source": "original"},
+  {"id": "nl_audit", "map": "name_library", "zone": "nl_audit", "source": "original"},
+  {"id": "nl_reading", "map": "name_library", "zone": "nl_reading", "source": "original"}
+ ]
+}

@@ -178,9 +178,10 @@ func test_ashcloaks_fight_beside_you() -> void:
 
 func test_ways_into_the_tower() -> void:
 	var trs: Array = RulesDB.get_entry("map", MAP)["transitions"]
-	# 탑과 마당 우물 아래 옥뿐이고, 옥은 칼레단으로만 돌아온다(도시 밖으로 새는 길이 아니다)
-	assert_true(trs.all(func(t: Dictionary) -> bool: return t["to"] in ["gnomon", "lightless_gaol"]), "성문으로는 못 나간다")
+	# 탑과 마당 우물 아래 옥·왕립 서고 아래뿐이고, 둘 다 칼레단으로만 돌아온다(도시 밖으로 새는 길이 아니다)
+	assert_true(trs.all(func(t: Dictionary) -> bool: return t["to"] in ["gnomon", "lightless_gaol", "name_library"]), "성문으로는 못 나간다")
 	assert_true(RulesDB.get_entry("map", "lightless_gaol")["transitions"].all(func(t: Dictionary) -> bool: return t["to"] == MAP), "옥에서는 칼레단으로만 나온다")
+	assert_true(RulesDB.get_entry("map", "name_library")["transitions"].all(func(t: Dictionary) -> bool: return t["to"] in [MAP, "memory_arena"]), "서고에서도 칼레단으로만 나온다(책 속은 막다른 곳)")
 	for node: String in ["kept", "house_door", "lamp_down"]:
 		var w := _built()
 		_talk(w, "gnomon_gate", _by_id(w, "lamplighter"), [node])

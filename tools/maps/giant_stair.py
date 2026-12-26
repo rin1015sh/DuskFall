@@ -54,7 +54,7 @@ r.add("floods",{"id":"last_three","dry":["gs_laid"],"points":R(26,21,34,26),"sur
 r.link([42,22],[40,18],"rope",("줄을 잡고 꼭대기로 오르기","Climb the line to the top"),("줄을 타고 내려가기","Climb down the line"),art_a="ladder.wall",art_b="ladder.hatch",
  bar={"flag":"gs_rope","end":"a","text":T("벼랑에 쇠못만 박혀 있다. 튼튼한 줄이 있어야 오른다.","There are iron spikes in the cliff, but nothing to hold on to. You'd need a good strong line."),"open":T("줄이 걸려 있다","A line is hanging here")})
 r.add("objects",crate("wida_crate",[34,69],{"supply_pack":2,"gold":25}),
- chest("nest_hoard",[31,46],20,{"gold":380,"potion_of_superior_healing":1,"serpent_fang_toxin":1,"spell_scroll_chain_lightning":1}),
+ chest("nest_hoard",[31,46],20,{"gold":380,"owlbear_egg":1,"potion_of_superior_healing":1,"serpent_fang_toxin":1,"spell_scroll_chain_lightning":1}),
  crate("quarry_box",[5,71],{"gold":70,"potion_of_greater_healing":2,"arrow_of_arcane_interference":2}),
  crate("top_bundle",[22,10],{"gold":120,"spell_scroll_sunbeam":1,"potion_of_superior_healing":1}))
 r.add("examines",
