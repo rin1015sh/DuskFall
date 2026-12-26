@@ -3,6 +3,7 @@ extends RefCounted
 ##   말의 임자가 대화 상대가 아니면 `이름: 「말」` — 이름은 글에서 빠지고 쪽의 이름표가 된다.
 ## 연출 표식(성우가 없는 대신 글자가 연기한다 — 쓰는 법은 docs/story/VOICE_GUIDE.md 0.5):
 ##   [b]굵게 [red]피·위협 [gold]해·낙인 [shout]고함(굵게·거칠게 흔들림·창이 튐) [shake]분노의 떨림 [tremble]두려움의 잔떨림
+##   표정: [smile]·[grin]·[proud]·[stern]·[angry]·[wary]·[sad]·[tired]·[fear]·[surprise] — 글자는 그대로, 그 말을 하는 초상의 얼굴만 바뀐다
 ##   [whisper]속삭임(작고 흐리게) [slow]또박또박 [wave]꿈·노래의 일렁임 [drop]한 글자씩 내리꽂힘 [fade]꺼져 가는 목소리
 ## 글만 다룬다 — 규칙도 노드도 모른다.
 
@@ -25,8 +26,19 @@ const TAGS := {
 	"wave": ["[sway level=2.6]", "[/sway]"],
 	"drop": ["[b][slam]", "[/slam][/b]"],
 	"fade": ["[dying]", "[/dying]"],
-	"letter": ["", ""],  # 편지·문서: 문장이 아니라 문단(" / ")마다 넘긴다
+	"letter": ["", ""],  # 편지·문서: 양피지(letter_view.gd)에 펼친다. 문단은 " / "
+	"del": ["[s]", "[/s]"],  # 줄을 그어 지운 글
+	"smile": ["", ""], "grin": ["", ""], "proud": ["", ""], "stern": ["", ""], "angry": ["", ""], "wary": ["", ""],
+	"sad": ["", ""], "tired": ["", ""], "fear": ["", ""], "surprise": ["", ""],
 }
+const MOODS := ["smile", "grin", "proud", "stern", "angry", "wary", "sad", "tired", "fear", "surprise"]  # pixel_portrait.gd MOODS
+const TONE_MOOD := {"shout": "angry", "shake": "angry", "tremble": "fear", "fade": "sad"}  # 표정을 적지 않으면 어조가 얼굴이 된다
+const INK := {  # 양피지 위의 글씨(움직이는 표식은 쓰지 않는다)
+	"b": ["[b]", "[/b]"], "drop": ["[b]", "[/b]"], "shout": ["[b]", "[/b]"], "del": ["[s]", "[/s]"],
+	"red": ["[color=#982a1c]", "[/color]"], "gold": ["[b][color=#7a4308]", "[/color][/b]"],
+}
+const LINES := 4             # 한 차례의 문장이 이보다 많으면 줄을 나누지 않고 이어 쓴다
+const TURN_GAP := 0.25       # 한 차례 안에서 문장 사이의 쉼
 const CPS := 32.0            # 1초에 나오는 글자(보통)
 const PAUSE := {",": 0.10, ".": 0.20, "?": 0.22, "!": 0.16, "…": 0.30, "—": 0.24}
 const SHORT := 6             # 이보다 짧은 토막("네." "…됐다.")은 다음 문장에 붙인다
@@ -116,6 +128,35 @@ static func pages(text: String, papers := false) -> Array:
 	return raw.map(func(r: Dictionary) -> Dictionary: return _page(r))
 
 
+## 말하는 사람마다 묶은 차례(대화창): 이어진 같은 사람의 문장을 한 쪽으로. 편지는 따로 {"letter": true, "papers": [쪽]}
+static func turns(ps: Array) -> Array:
+	var out: Array = []
+	for p: Dictionary in ps:
+		var o: Dictionary = out[-1][0] if not out.is_empty() else {}
+		if not o.is_empty() and o["speech"] == p["speech"] and o["who"] == p["who"] and o.get("letter", false) == p.get("letter", false) and o.get("insight", false) == p.get("insight", false):
+			out[-1].append(p)
+		else:
+			out.append([p])
+	return out.map(func(g: Array) -> Dictionary: return _turn(g))
+
+
+static func _turn(g: Array) -> Dictionary:
+	var t: Dictionary = g[0].duplicate()
+	if t.get("letter", false):
+		t["papers"] = g
+		return t
+	var gap := "\n" if g.size() <= LINES else " "
+	t["beats"] = g[0]["beats"].duplicate()
+	for p: Dictionary in g.slice(1):
+		t["text"] += gap + str(p["text"])
+		t["bb"] += gap + str(p["bb"])
+		t["beats"][-1] += TURN_GAP
+		t["beats"] += [0.0] + p["beats"]
+		t["shout"] = t["shout"] or p["shout"]
+		t["mood"] = p["mood"] if p["mood"] != "" else t["mood"]
+	return t
+
+
 static func _push(raw: Array, speech: bool, who: String, cs: Array, part: int) -> void:
 	var a := 0
 	var b := cs.size()
@@ -157,17 +198,17 @@ static func _ends(all: Array, i: int) -> bool:
 
 
 static func _page(r: Dictionary) -> Dictionary:
-	var bb := ""
 	var beats: Array = []
 	var text := ""
+	var mood := ""
 	var last: Array = []
 	var cs: Array = r["cells"]
 	for i in cs.size():
 		var c: Dictionary = cs[i]
-		if c["tags"] != last:
-			bb += _shut(last) + _open(c["tags"])
-			last = c["tags"]
-		bb += "[lb]" if c["ch"] == "[" else str(c["ch"])
+		last = c["tags"]
+		for k: String in last:
+			if k in MOODS or mood == "" and TONE_MOOD.has(k):
+				mood = k if k in MOODS else TONE_MOOD[k]
 		text += c["ch"]
 		var sec := 1.0 / CPS
 		if "slow" in last or "drop" in last or "fade" in last:
@@ -179,19 +220,43 @@ static func _page(r: Dictionary) -> Dictionary:
 		if i < cs.size() - 1:
 			sec += float(PAUSE.get(c["ch"], 0.0))
 		beats.append(sec)
-	bb += _shut(last)
-	return {"speech": r["speech"], "who": r["who"], "text": text, "beats": beats, "shout": cs.any(func(c: Dictionary) -> bool: return "shout" in c["tags"]),
-		"bb": "[color=#%s]%s[/color]" % [(SPEECH if r["speech"] else NARRATION).to_html(false), bb]}
+	var out := {"speech": r["speech"], "who": r["who"], "text": text, "beats": beats, "mood": mood, "shout": cs.any(func(c: Dictionary) -> bool: return "shout" in c["tags"]),
+		"bb": "[color=#%s]%s[/color]" % [(SPEECH if r["speech"] else NARRATION).to_html(false), _bb(cs, TAGS)]}
+	if "letter" in cs[0]["tags"]:
+		var cut := _sign_at(text)
+		out["letter"] = true
+		out["ink"] = _bb(cs.slice(0, cut), INK)
+		out["sign"] = _bb(cs.slice(cut + 3), INK) if cut < cs.size() else ""
+	return out
 
 
-static func _open(tags: Array) -> String:
-	return "".join(tags.map(func(t: String) -> String: return TAGS[t][0]))
+## 편지 문단 끝의 서명 " — 이름"이 시작하는 자리(없으면 글 끝)
+static func _sign_at(text: String) -> int:
+	var i := text.rfind(" — ")
+	if i < 1 or not text[i - 1] in [".", "?", "!", "…"] or text.length() - i > 60 or text.substr(i + 3).contains(". "):
+		return text.length()
+	return i
 
 
-static func _shut(tags: Array) -> String:
+static func _bb(cs: Array, table: Dictionary) -> String:
+	var bb := ""
+	var last: Array = []
+	for c: Dictionary in cs:
+		if c["tags"] != last:
+			bb += _shut(last, table) + _open(c["tags"], table)
+			last = c["tags"]
+		bb += "[lb]" if c["ch"] == "[" else str(c["ch"])
+	return bb + _shut(last, table)
+
+
+static func _open(tags: Array, table: Dictionary) -> String:
+	return "".join(tags.map(func(t: String) -> String: return table.get(t, ["", ""])[0]))
+
+
+static func _shut(tags: Array, table: Dictionary) -> String:
 	var t := tags.duplicate()
 	t.reverse()
-	return "".join(t.map(func(k: String) -> String: return TAGS[k][1]))
+	return "".join(t.map(func(k: String) -> String: return table.get(k, ["", ""])[1]))
 
 
 static func skill_name(skill: String) -> String:

@@ -228,6 +228,8 @@ const TEXT := {
 	"opt_text_speed": {"ko": "글자 빠르기 (끝 = 한꺼번에)", "en": "Text Speed (max = instant)"},
 	"opt_voice": {"ko": "글자 소리", "en": "Text Sounds"},
 	"talk_next": {"ko": "▼ 다음 (Space · 누르기)", "en": "▼ Next (Space · tap)"},
+	"letter_close": {"ko": "닫기 (Space · 바깥 누르기)", "en": "Close (Space · tap outside)"},
+	"letter_again": {"ko": "편지 다시 펼치기", "en": "Read the letter again"},
 	"talk_skip": {"ko": "건너뛰기 ▶▶", "en": "Skip ▶▶"},
 	"opt_shake": {"ko": "화면·글자 흔들림", "en": "Screen & Text Shake"},
 	"opt_volume": {"ko": "소리 크기", "en": "Volume"},

@@ -227,8 +227,8 @@
        "requires": ["!isern_in_party"],
        "success": {
         "text": {
-         "ko": "왕의 인장이 찍힌 명부에서 별 이름을 걷어 내자 사람 이름이 남습니다. 「왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.」",
-         "en": "The roster bears the royal seal. You set the star names aside, and what's left is people. \"The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.\""
+         "ko": "왕의 인장이 찍힌 명부에서 별 이름을 걷어 내자 사람 이름이 남습니다. 「[letter]왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.[/letter]」",
+         "en": "The roster bears the royal seal. You set the star names aside, and what's left is people. \"[letter]The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.[/letter]\""
         },
         "unlock": ["knows_seven_anchors"]
        },
@@ -244,8 +244,8 @@
        "requires": ["isern_in_party"],
        "success": {
         "text": {
-         "ko": "이세른이 별 이름을 걷어 내며 명부를 읽어 줍니다. 「왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.」 셋째 줄을 짚은 손가락이 떨어질 줄을 모릅니다.",
-         "en": "Isern sets the star names aside and reads you the roster. \"The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.\" Her finger is on the third line, and it stays there."
+         "ko": "이세른이 별 이름을 걷어 내며 명부를 읽어 줍니다. 「[letter]왕명에 의한 일곱 닻. 해의 길 일곱 점에 각 한 사람. / 첫째 — 궁정 마법사 테반 루크(서쪽 망루) / 둘째 — 기사 카스 엘스(일곱째 관문 탑) / 셋째 — 음유시인 마렌(해시계탑 중층) ※ 수석 천문학자의 반려. 왕께서 직접 지명. / 넷째~일곱째 — (칼레단 안. 이름 지워짐) / 닻은 깨어 있으되 늙지 않는다. 해가 지는 날까지.[/letter]」 셋째 줄을 짚은 손가락이 떨어질 줄을 모릅니다.",
+         "en": "Isern sets the star names aside and reads you the roster. \"[letter]The seven anchors by royal command. One person at each of the seven points on the sun's path. / First — court mage Teven Luk (western watchtower) / Second — Sir Kas Els (Seventh Gate tower) / Third — Maren the minstrel (Gnomon, middle floors) ※ Companion of the chief astronomer. Named by the King himself. / Fourth to seventh — (within Calledan; names erased) / The anchors remain awake but do not age. Until the day the sun sets.[/letter]\" Her finger is on the third line, and it stays there."
         },
         "unlock": ["knows_seven_anchors"]
        },
@@ -821,8 +821,8 @@
    "name": {"ko": "버려진 천막", "en": "The Abandoned Tent"},
    "success": {
     "text": {
-     "ko": "천문원 학생이 쓰던 천막입니다. 두고 간 공책의 마지막 장에 이렇게 적혀 있습니다. 「부원장님이 문을 잠갔다. 안에서 다들 같은 식을 쓰고 있다. 나는 셈이 느려서 살았다.」",
-     "en": "This tent belonged to a student of the observatory. There's a notebook left behind, and this is on its last page. \"The Vice-Director locked the door. Inside, everyone is writing the same equation. I was slow at sums. That's what saved me.\""
+     "ko": "천문원 학생이 쓰던 천막입니다. 두고 간 공책의 마지막 장에 이렇게 적혀 있습니다. 「[letter]부원장님이 문을 잠갔다. 안에서 다들 같은 식을 쓰고 있다. 나는 셈이 느려서 살았다.[/letter]」",
+     "en": "This tent belonged to a student of the observatory. There's a notebook left behind, and this is on its last page. \"[letter]The Vice-Director locked the door. Inside, everyone is writing the same equation. I was slow at sums. That's what saved me.[/letter]\""
     }
    },
    "fail": {"text": {"ko": "천문원 학생이 쓰던 천막입니다. 급히 떠난 흔적 말고는 알아낼 것이 없습니다.", "en": "This tent belonged to a student of the observatory. They left in a hurry, and that's all you can tell."}}

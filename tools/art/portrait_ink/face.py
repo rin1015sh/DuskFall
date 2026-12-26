@@ -69,12 +69,12 @@ def head(b):
     p.tone(m,np.clip(f,1,5),r)
     # 이마 위쪽은 머리뼈와 이어지게 먹선을 넣지 않는다
     q=np.zeros_like(M); q[1:]|=~M[:-1]; q[:-1]|=~M[1:]; q[:,1:]|=~M[:,:-1]; q[:,:-1]|=~M[:,1:]
-    p.put(M&q&((PY>52)&((PX<70)|(PY>84))),r[0]); nose(p,b['nose']); return p
+    p.put(M&q&((PY>52)&((PX<70)|(PY>84))),r[0]); nose(p,b['nose'],fem); return p
 K1={'#':(FIX,0),'w':(FIX,2),'s':(FIX,3),'W':(FIX,1),'0':(EYE,0),'1':(EYE,1),'2':(EYE,2),'3':(EYE,3),'a':(SKIN,0),'b':(SKIN,1),'c':(SKIN,2),'d':(SKIN,3),'e':(SKIN,4),'f':(SKIN,5),'U':(LIP,0),'L':(LIP,1),'H':(LIP,2),'p':(LIP,3),'i':(FIX,4),'t':(FIX,5),'g':(FIX,6)}
-def nose(p,k):
-    """콧등 빛 한 줄 → 코끝 밝은 덩이 → 콧구멍 그늘. 큰 코(k 1.3↑)는 넓고 낮다"""
-    if k<.8: q=["...e..","...e..","..ee..","..ee..",".cffe.",".cfee.","..ebbc","...cc."]; x,y=36,49
-    elif k<1.3: q=["...ee..","...ee..","..eee..","..eee..",".cfeec.",".cffeec",".ceeebc","..bbab.","...cc.."]; x,y=35,49
+def nose(p,k,fem=False):
+    """콧등 빛 한 줄 → 코끝 밝은 덩이 → 콧구멍 그늘. 큰 코(k 1.3↑)는 넓고 낮다. 여성은 코끝을 내리고 입을 올려(mouth) 인중을 3도트로 — 길면 얼굴이 늘어져 보인다(2026-12-26)"""
+    if k<.8: q=["...e..","...e..","...e..","...e..","..ee..","..ee..",".cffe.",".cfee.","..ebbc","...cc."]; x,y=36,49
+    elif k<1.3: q=["...ee..","...ee..","..eee..","..eee..",".cfeec.",".cffeec",".ceeebc","..bbab.","...cc.."]; x,y=35,49+(1 if fem else 0)
     else: q=["...eee..","...eee..","..eeee..",".cfeeec.","cffeeeec","cfeeeebc","ceeeebbc",".bbabab.","..cccc.."]; x,y=34,50
     dots(p,x,y,q,K1)
 # 눈: lid 윗눈꺼풀 내려옴 · low 아래 올라옴 · lash 속눈썹 · tilt 눈꼬리 올림(도트) · big 눈동자 크기
@@ -152,7 +152,7 @@ MOUTHS={
  'clench':(["bbbbbbbbbbb","btgttgttgtb",".bbbbbbbbb.","....ccc...."],["bbUUUUUUbb","btgttgttgb",".bbLLLLbb.","....cc...."]),
  'open':(["..bbbbbb...",".bttttttb..",".biiiiiib..",".biiiiiib..","..bLLLLb...","...cccc...."],["..UUUUUU..",".bttttttb.",".biiiiiib.",".biiiiiib.","..LLLLLL..","...cccc..."])}
 def mouth(k,fem,big=0.):
-    p=Pic(); q=MOUTHS[k][1 if fem else 0]; y={'snarl':62,'smirk':62,'open':62}.get(k,63)
+    p=Pic(); q=MOUTHS[k][1 if fem else 0]; y={'snarl':62,'smirk':62,'open':62}.get(k,63)-(1 if fem else 0)
     if big: q=[row[0]*2+row[1:-1]+row[-1]*2 for row in q]
     dots(p,36-(2 if big else 0)+(1 if fem else 0),y,q,K1); return p
 def tusks():

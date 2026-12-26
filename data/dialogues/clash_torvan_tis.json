@@ -38,8 +38,8 @@
   {
    "id": "greet",
    "text": {
-    "ko": "토르방이 솥을 쾅 소리가 나게 내려놓습니다. 아무래도 단단히 화가 난 것 같습니다. 토르방: 「어제 그 사람한테 한 말. [b]거짓말[/b]이었지.」 티스는 대수롭지 않다는 듯 동전을 튕깁니다. 티스: 「그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?」 토르방은 웃지 않습니다. 토르방: 「나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.」",
-    "en": "Torvan bangs the pot down hard. He's properly angry, by the look of it. Torvan: \"What we told that man yesterday. It was a [b]lie.[/b]\" Tis flips her coin as if it were nothing much. Tis: \"And nobody died of it, mister. I'd call that a profit, wouldn't you?\" Torvan doesn't smile. Torvan: \"That's the kind of thing they told me while I was shutting a gate. Fifteen years ago.\""
+    "ko": "토르방이 솥을 쾅 소리가 나게 내려놓습니다. 아무래도 단단히 화가 난 것 같습니다. 토르방: 「[angry]어제 그 사람한테 한 말. [b]거짓말[/b]이었지.[/angry]」 티스는 대수롭지 않다는 듯 동전을 튕깁니다. 티스: 「[grin]그 거짓말 덕에 아무도 안 죽었잖아요, 아저씨. 남는 장사 아니에요?[/grin]」 토르방은 웃지 않습니다. 토르방: 「[stern]나도 그런 말 들으면서 문을 닫았다. 열다섯 해 전에.[/stern]」",
+    "en": "Torvan bangs the pot down hard. He's properly angry, by the look of it. Torvan: \"[angry]What we told that man yesterday. It was a [b]lie.[/b][/angry]\" Tis flips her coin as if it were nothing much. Tis: \"[grin]And nobody died of it, mister. I'd call that a profit, wouldn't you?[/grin]\" Torvan doesn't smile. Torvan: \"[stern]That's the kind of thing they told me while I was shutting a gate. Fifteen years ago.[/stern]\""
    },
    "options": [
     {
@@ -131,8 +131,8 @@
   {
    "id": "calmed",
    "text": {
-    "ko": "먼저 그릇을 내민 쪽은 티스입니다. 티스: 「…아저씨 거짓말 못 하는 거, 그거 재능이에요. 비싼 재능. 부러워서 그래요, 됐죠?」 토르방이 말없이 그 그릇에 국을 떠 줍니다. 토르방: 「…네 거짓말도 쓸 데가 있더라. 세 번에 한 번쯤.」",
-    "en": "It's Tis who holds out her bowl first. Tis: \"...Not being able to lie, mister, that's a gift. An expensive one. I'm jealous, all right?\" Without a word, Torvan ladles some stew into it. Torvan: \"...Yours have their uses. One time in three.\""
+    "ko": "먼저 그릇을 내민 쪽은 티스입니다. 티스: 「[smile]…아저씨 거짓말 못 하는 거, 그거 재능이에요. 비싼 재능. 부러워서 그래요, 됐죠?[/smile]」 토르방이 말없이 그 그릇에 국을 떠 줍니다. 토르방: 「…네 거짓말도 쓸 데가 있더라. 세 번에 한 번쯤.」",
+    "en": "It's Tis who holds out her bowl first. Tis: \"[smile]...Not being able to lie, mister, that's a gift. An expensive one. I'm jealous, all right?[/smile]\" Without a word, Torvan ladles some stew into it. Torvan: \"...Yours have their uses. One time in three.\""
    },
    "effects": [
     {

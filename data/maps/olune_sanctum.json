@@ -595,8 +595,8 @@
        "name": {"ko": "종지기의 수첩", "en": "The Ringer's Notebook"},
        "success": {
         "text": {
-         "ko": "종지기의 수첩에는 종이 울리지 않는 날들이 적혀 있습니다. 「종이 안 울린 지 사흘. 줄을 당기면 기울기만 한다.」 「스무날. 정원 쪽이 시끄럽다.」 「헤아릴 수 없음. 나라도 쳐야겠다. 줄이 안 되면 손으로, [shake]손이 안 되면 종추로.[/shake]」 뒤에는 아무것도 없습니다. 마지막 글씨는 어찌나 힘을 주었는지 종이가 찢어졌습니다.",
-         "en": "The bell-ringer kept a notebook of the days the bells wouldn't ring. \"Three days since the bells last rang. Pull the rope and they only tilt.\" \"Twenty days. It is noisy out in the garden.\" \"Lost count. Someone has to ring them. If the rope won't do it, my hands. [shake]If my hands won't, the clapper.[/shake]\" There's nothing after that. The last words were pressed so hard that they tore the page."
+         "ko": "종지기의 수첩에는 종이 울리지 않는 날들이 적혀 있습니다. 「종이 안 울린 지 사흘. 줄을 당기면 기울기만 한다.」 「스무날. 정원 쪽이 시끄럽다.」 「[letter]헤아릴 수 없음. 나라도 쳐야겠다. 줄이 안 되면 손으로, [shake]손이 안 되면 종추로.[/shake][/letter]」 뒤에는 아무것도 없습니다. 마지막 글씨는 어찌나 힘을 주었는지 종이가 찢어졌습니다.",
+         "en": "The bell-ringer kept a notebook of the days the bells wouldn't ring. \"Three days since the bells last rang. Pull the rope and they only tilt.\" \"Twenty days. It is noisy out in the garden.\" \"[letter]Lost count. Someone has to ring them. If the rope won't do it, my hands. [shake]If my hands won't, the clapper.[/shake][/letter]\" There's nothing after that. The last words were pressed so hard that they tore the page."
         }
        },
        "fail": {"text": {"ko": "수첩에는 종이 울리지 않는다는 말만 되풀이됩니다. 뒤로 갈수록 글씨가 거칠어지는 것이, 어지간히 속이 탔던 모양입니다.", "en": "The notebook says the same thing again and again: the bells won't ring. The writing grows rougher toward the end. Whoever it was must have been beside themselves."}}

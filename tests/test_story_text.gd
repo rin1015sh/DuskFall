@@ -146,21 +146,24 @@ func test_pages_hold_one_sentence() -> void:
 func test_letters_turn_by_paragraph() -> void:
 	var p := TalkText.pages("봉투를 엽니다. 「[letter]잘 지내니. 나는 잘 있다. / 봄에 보자. — 엄마[/letter]」 글씨가 흐립니다.")
 	assert_eq(p.map(func(x: Dictionary) -> String: return x["text"]), ["봉투를 엽니다.", "잘 지내니. 나는 잘 있다.", "봄에 보자. — 엄마", "글씨가 흐립니다."])
+	assert_true(p[2]["ink"] == "봄에 보자." and p[2]["sign"] == "엄마", "끝의 — 이름은 서명")
+	assert_eq(TalkText.pages("「[letter]첫째 — 테반(서쪽)[/letter]」")[0]["sign"], "", "글 가운데 줄표는 서명이 아니다")
 	assert_eq(TalkText.pages("종이가 있습니다. 「오늘. 내일. 모레까지.」", true).size(), 2)
 
 
-## 대화창: 앞 줄을 남기고 새 줄만 타자로 나온다. 글자 번호와 박자가 어긋나지 않는다
-func test_lines_stack_up() -> void:
+## 대화창은 말하는 사람마다 한 차례. 글자 번호와 박자가 어긋나지 않고, 편지는 한 장으로 묶인다
+func test_turns_by_speaker() -> void:
+	var p := TalkText.turns(TalkText.pages("문이 [b]열립니다.[/b] 바람이 붑니다. 문지기: 「누구냐. [shout]서라![/shout]」 「[letter]하나다. / 둘이다.[/letter]」 끝입니다."))
+	assert_eq(p.map(func(x: Dictionary) -> bool: return x["speech"]), [false, true, true, false])
+	assert_eq(p[0]["text"], "문이 열립니다.\n바람이 붑니다.")
+	assert_true(p[1]["shout"] and p[1]["who"] == "문지기" and p[1]["mood"] == "angry", "어조가 얼굴이 된다")
+	assert_eq(p[2]["papers"].size(), 2)
+	assert_eq(TalkText.turns(TalkText.pages("가: 「[grin]좋네요. [shout]와![/shout][/grin]」"))[0]["mood"], "grin", "적은 표정이 어조보다 먼저")
 	var l := TypeLabel.new()
 	Engine.get_main_loop().root.add_child(l)
-	var p := TalkText.pages("문이 [b]열립니다.[/b] 「[shout]누구야![/shout]」")
 	l.play(p[0])
-	l.play(p[1], "문지기", true, "[color=#ffffff]문지기:[/color] ")
-	assert_eq(l.get_total_character_count(), l.born.size(), "글자 수 = 박자 수")
-	assert_eq(l.get_parsed_text(), "문이 열립니다.\n문지기: 누구야!")
-	assert_true(l.typing and l.visible_characters == l.born.size() - 4, "앞 줄과 이름은 보이고 새 줄은 아직")
+	assert_eq(l.get_total_character_count(), p[0]["beats"].size(), "글자 수 = 박자 수")
 	l.finish()
-	assert_false(l.typing)
 	l.free()
 
 

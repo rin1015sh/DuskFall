@@ -190,8 +190,8 @@
        "name": {"ko": "관문 폐쇄 명령", "en": "The Order to Close the Gate"},
        "success": {
         "text": {
-         "ko": "왕명을 적은 문서입니다. 「관문은 해가 지는 순간 닫는다. 안에 누가 있든 다시 열지 않는다. — 왕명. 전달: 왕실 기사 마로크 엘스.」 그 아래에 다른 사람이 작은 글씨로 덧붙였습니다. 「아버지, 저는 위에 있겠습니다. 문은 누가 닫든, 위는 제가 봅니다. — 카스」",
-         "en": "This is a royal order. \"The gate closes the moment the sun goes down. Whoever is within, it does not open again. By the King's command. Delivered by royal knight Marok Els.\" Someone else has added a few lines underneath, in small writing. \"Father, I'll be up top. Whoever shuts the gate, I'll keep watch above. — Kas\""
+         "ko": "왕명을 적은 문서입니다. 「[letter]관문은 해가 지는 순간 닫는다. 안에 누가 있든 다시 열지 않는다. — 왕명. 전달: 왕실 기사 마로크 엘스.[/letter]」 그 아래에 다른 사람이 작은 글씨로 덧붙였습니다. 「아버지, 저는 위에 있겠습니다. 문은 누가 닫든, 위는 제가 봅니다. — 카스」",
+         "en": "This is a royal order. \"[letter]The gate closes the moment the sun goes down. Whoever is within, it does not open again. By the King's command. Delivered by royal knight Marok Els.[/letter]\" Someone else has added a few lines underneath, in small writing. \"Father, I'll be up top. Whoever shuts the gate, I'll keep watch above. — Kas\""
         }
        },
        "fail": {
@@ -328,8 +328,8 @@
        "name": {"ko": "카스의 책상", "en": "Kas's Desk"},
        "success": {
         "text": {
-         "ko": "책상 위에 쓰다 만 편지가 있습니다. 「아버지께. 자원한 건 접니다. 왕명이어서가 아니라, 누군가 하나는 문 닫는 쪽 말고 해를 드는 쪽에 있어야 할 것 같아서요. [fade]내일 저녁은 집에서—[/fade]」 편지는 거기서 끊겼습니다.",
-         "en": "There's an unfinished letter on the desk. \"Father. I volunteered. Not because the King commanded it. I felt one of us should be holding up the sun instead of shutting the gate. [fade]Tomorrow I'll have supper at ho—[/fade]\" The letter stops there."
+         "ko": "책상 위에 쓰다 만 편지가 있습니다. 「[letter]아버지께. 자원한 건 접니다. 왕명이어서가 아니라, 누군가 하나는 문 닫는 쪽 말고 해를 드는 쪽에 있어야 할 것 같아서요. [fade]내일 저녁은 집에서—[/fade][/letter]」 편지는 거기서 끊겼습니다.",
+         "en": "There's an unfinished letter on the desk. \"[letter]Father. I volunteered. Not because the King commanded it. I felt one of us should be holding up the sun instead of shutting the gate. [fade]Tomorrow I'll have supper at ho—[/fade][/letter]\" The letter stops there."
         }
        },
        "fail": {"text": {"ko": "쓰다 만 편지인데, 15년이 지났는데도 잉크가 젖어 있습니다. 번질까 봐 손대지 못하고 첫마디만 읽었습니다. 「아버지께.」", "en": "It's an unfinished letter, and after fifteen years the ink is still wet. You don't dare touch it in case it smears, so you read only the first word. \"Father.\""}}
@@ -675,8 +675,8 @@
        "name": {"ko": "사슬지기의 장부", "en": "The Chain-Keeper's Ledger"},
        "success": {
         "text": {
-         "ko": "사슬지기는 추 두 개와 사슬 넷을 날마다 해 질 녘에 한 번씩 감았습니다. 마지막 줄은 열다섯 해 전 가을에 쓴 것입니다. 「탑 쪽 사슬이 저절로 당겨진다. 추를 더 달았다. 위에서 뭔가가 끌어올리는 것 같다.」",
-         "en": "The chain-keeper had two weights and four chains, and wound them once a day at sundown. The last line was written in autumn, fifteen years ago. \"The tower chain is pulling itself tight. Hung more weight. It feels as if something up there is hauling.\""
+         "ko": "사슬지기는 추 두 개와 사슬 넷을 날마다 해 질 녘에 한 번씩 감았습니다. 마지막 줄은 열다섯 해 전 가을에 쓴 것입니다. 「[letter]탑 쪽 사슬이 저절로 당겨진다. 추를 더 달았다. 위에서 뭔가가 끌어올리는 것 같다.[/letter]」",
+         "en": "The chain-keeper had two weights and four chains, and wound them once a day at sundown. The last line was written in autumn, fifteen years ago. \"[letter]The tower chain is pulling itself tight. Hung more weight. It feels as if something up there is hauling.[/letter]\""
         }
        },
        "fail": {"text": {"ko": "사슬과 추를 감은 기록입니다. 끝으로 갈수록 글씨가 커지고 줄이 비뚤어지는데, 정작 마지막 장은 녹물이 먹어 읽을 수 없습니다.", "en": "It's a record of winding the chains and weights. Toward the end the writing gets bigger and the lines start to slope. And the last page, of course, is the one the rust has soaked."}}

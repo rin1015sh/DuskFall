@@ -16,7 +16,8 @@ import glob, json, os, re, sys
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 _dec = json.JSONDecoder()
-TAGS = ("b", "red", "gold", "shout", "shake", "tremble", "whisper", "slow", "wave", "drop", "fade", "letter")  # scenes/ui/talk_text.gd TAGS와 같게
+TAGS = ("b", "red", "gold", "shout", "shake", "tremble", "whisper", "slow", "wave", "drop", "fade", "letter", "del",
+        "smile", "grin", "proud", "stern", "angry", "wary", "sad", "tired", "fear", "surprise")  # scenes/ui/talk_text.gd TAGS와 같게
 TAG = re.compile(r"\[(/?)([a-z]+)\]")
 NAMED = re.compile(r"(?:^|(?<=[.?!…」]) ?)([^.?!…「」:]{1,24}): ?(?=「)")
 

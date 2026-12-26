@@ -523,8 +523,8 @@
        "name": {"ko": "탑지기의 수첩", "en": "The Watchman's Notebook"},
        "success": {
         "text": {
-         "ko": "탑지기의 수첩에서 마지막 장이 펼쳐집니다. 「해가 한 번 꿀렁하더니 땅이 따라 꿀렁했다. 탑이 운다. 내려가야 하는데 [tremble]계단이 벽이 되었다.[/tremble]」",
-         "en": "The tower keeper's notebook falls open at the last page. \"The sun lurched, and the ground lurched after it. The tower is groaning. I should go down, but [tremble]the stairs have become a wall.[/tremble]\""
+         "ko": "탑지기의 수첩에서 마지막 장이 펼쳐집니다. 「[letter]해가 한 번 꿀렁하더니 땅이 따라 꿀렁했다. 탑이 운다. 내려가야 하는데 [tremble]계단이 벽이 되었다.[/tremble][/letter]」",
+         "en": "The tower keeper's notebook falls open at the last page. \"[letter]The sun lurched, and the ground lurched after it. The tower is groaning. I should go down, but [tremble]the stairs have become a wall.[/tremble][/letter]\""
         }
        },
        "fail": {"text": {"ko": "탑지기의 수첩은 물에 젖어 글씨가 다 번졌습니다. 알아볼 수 있는 것은 '해'라는 글자뿐입니다.", "en": "The tower keeper's notebook got wet, and all the ink has run. The only word you can make out is 'sun'."}}

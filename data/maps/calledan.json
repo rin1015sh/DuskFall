@@ -629,8 +629,8 @@
        "name": {"ko": "망루 일지", "en": "The Watch Log"},
        "success": {
         "text": {
-         "ko": "망루 일지에는 「해 진 뒤 등불 셋. 해 뜨기 전 등불 하나.」가 같은 글씨로 몇 해나 이어집니다. 그러다 마지막 줄만 다릅니다. 「궁정 마법사 테반 님이 올라가심. 내려오지 않으심. 등불을 켤 시각이 오지 않음.」",
-         "en": "The watch log says \"Three lamps after sunset. One before dawn,\" in the same hand, for year after year. Then the last line is different. \"Court mage Teven went up. Has not come down. The hour for lighting the lamps has not come.\""
+         "ko": "망루 일지에는 「해 진 뒤 등불 셋. 해 뜨기 전 등불 하나.」가 같은 글씨로 몇 해나 이어집니다. 그러다 마지막 줄만 다릅니다. 「[letter]궁정 마법사 테반 님이 올라가심. 내려오지 않으심. 등불을 켤 시각이 오지 않음.[/letter]」",
+         "en": "The watch log says \"Three lamps after sunset. One before dawn,\" in the same hand, for year after year. Then the last line is different. \"[letter]Court mage Teven went up. Has not come down. The hour for lighting the lamps has not come.[/letter]\""
         }
        },
        "fail": {"text": {"ko": "몇 해 내내 등불을 켠 시각만 같은 글씨로 적혀 있습니다. 맨 끝 장은 앞장에 들러붙어서 넘어가지 않습니다.", "en": "It's nothing but the hours the lamps were lit, year after year, all in the same hand. The very last page has stuck to the one before it, and it won't turn."}}
@@ -768,8 +768,8 @@
        "name": {"ko": "보내지 않은 편지", "en": "An Unsent Letter"},
        "success": {
         "text": {
-         "ko": "테반이 왕에게 쓰고 보내지 않은 편지입니다. 「폐하. 기일에 술을 가져다드린다는 핑계로 찾아뵙겠습니다. 우실 거면 제 앞에서 우십시오. 다른 데서 우시면 신하들이 겁을 먹습니다.」 접힌 자국이 닳은 것을 보니 여러 번 폈다 접은 모양입니다.",
-         "en": "It's a letter from Teven to the King, and he never sent it. \"Majesty. On her day I'll come by with wine, for an excuse. If you mean to weep, do it in front of me. Do it elsewhere and you'll frighten the courtiers.\" The creases are worn, so he must have opened it and folded it again many times."
+         "ko": "테반이 왕에게 쓰고 보내지 않은 편지입니다. 「[letter]폐하. 기일에 술을 가져다드린다는 핑계로 찾아뵙겠습니다. 우실 거면 제 앞에서 우십시오. 다른 데서 우시면 신하들이 겁을 먹습니다.[/letter]」 접힌 자국이 닳은 것을 보니 여러 번 폈다 접은 모양입니다.",
+         "en": "It's a letter from Teven to the King, and he never sent it. \"[letter]Majesty. On her day I'll come by with wine, for an excuse. If you mean to weep, do it in front of me. Do it elsewhere and you'll frighten the courtiers.[/letter]\" The creases are worn, so he must have opened it and folded it again many times."
         }
        },
        "fail": {"text": {"ko": "왕에게 써 놓고 부치지 않은 편지입니다. 하도 여러 번 폈다 접어서 글씨가 접힌 자리마다 닳아 버렸습니다.", "en": "It's a letter to the King that was never sent. It has been opened and folded so many times that the writing has worn away along the creases."}}
@@ -913,8 +913,8 @@
        "name": {"ko": "이름의 책", "en": "The Book of Names"},
        "success": {
         "text": {
-         "ko": "왕이 140년 동안 큰 해넘이제에 읽은 이름들입니다. 마지막 장은 「…올해의 이름.」에서 비어 있고, 여백에 왕의 글씨가 있습니다. 「올해는 아무도 쓰지 않는다. 내년에도. 그다음 해에도. 이 책은 여기서 끝난다. 끝나는 것은 이 책뿐이다.」 앞쪽에는 한 쪽에 큰 글씨로 「리세아」라고만 적혀 있고, 그 아래 작게 「세금」이라고 쓰여 있습니다.",
-         "en": "These are the names the King read aloud at the Great Sunset rite for a hundred and forty years. The last page stops at \"...This year's names,\" and in the margin is the King's own hand. \"No one is written this year. Nor next year. Nor the year after. This book ends here. The only thing that ends is this book.\" Further back, one whole page holds only \"Lisea\" in large letters, and beneath it, very small, \"taxes.\""
+         "ko": "왕이 140년 동안 큰 해넘이제에 읽은 이름들입니다. 마지막 장은 「…올해의 이름.」에서 비어 있고, 여백에 왕의 글씨가 있습니다. 「[letter]올해는 아무도 쓰지 않는다. 내년에도. 그다음 해에도. 이 책은 여기서 끝난다. 끝나는 것은 이 책뿐이다.[/letter]」 앞쪽에는 한 쪽에 큰 글씨로 「리세아」라고만 적혀 있고, 그 아래 작게 「세금」이라고 쓰여 있습니다.",
+         "en": "These are the names the King read aloud at the Great Sunset rite for a hundred and forty years. The last page stops at \"...This year's names,\" and in the margin is the King's own hand. \"[letter]No one is written this year. Nor next year. Nor the year after. This book ends here. The only thing that ends is this book.[/letter]\" Further back, one whole page holds only \"Lisea\" in large letters, and beneath it, very small, \"taxes.\""
         },
         "unlock": ["read_book_of_names"]
        },
@@ -1015,8 +1015,8 @@
        "name": {"ko": "사서의 쪽지", "en": "The Librarian's Note"},
        "success": {
         "text": {
-         "ko": "사서가 남긴 쪽지입니다. 「책은 왕께서 직접 가져다 두고 가셨다. 울지 않으셨다. 이제 울지 않으실 거라고, 웃으며 말씀하셨다. 나는 그게 더 무서웠다.」",
-         "en": "The librarian left this note. \"The King brought the book back himself. He did not weep. He told me, smiling, that he would not weep again. That frightened me more.\""
+         "ko": "사서가 남긴 쪽지입니다. 「[letter]책은 왕께서 직접 가져다 두고 가셨다. 울지 않으셨다. 이제 울지 않으실 거라고, 웃으며 말씀하셨다. 나는 그게 더 무서웠다.[/letter]」",
+         "en": "The librarian left this note. \"[letter]The King brought the book back himself. He did not weep. He told me, smiling, that he would not weep again. That frightened me more.[/letter]\""
         }
        },
        "fail": {

@@ -6,7 +6,6 @@ const ActorView := preload("res://scenes/battle/actor_view.gd")
 const ActionInfo := preload("res://scenes/ui/action_info.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const NotifyFeed := preload("res://scenes/ui/notify_feed.gd")
-const TypeLabel := preload("res://scenes/ui/type_label.gd")
 const DialogPages := preload("res://scenes/battle/dialog_pages.gd")
 const NarrationBox := preload("res://scenes/ui/narration_box.gd")
 const InitiativeIntro := preload("res://scenes/ui/initiative_intro.gd")
@@ -298,33 +297,15 @@ func _build_ui() -> void:
 	root.add_child(s.info_panel)
 	s.dlg_panel = PanelContainer.new()
 	s.dlg_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	s.dlg_panel.position = Vector2(-340, -330)  # 글이 정해지면 scene_dialog._fit_options가 아래에 붙인다
-	s.dlg_panel.custom_minimum_size = Vector2(680, 230)
+	s.dlg_panel.position = Vector2(-380, -330)  # 글이 정해지면 scene_dialog._fit_options가 아래에 붙인다
+	s.dlg_panel.custom_minimum_size = Vector2(760, 110)
 	var dsb := S.panel(18, S.BRONZE, S.BG_DEEP, 2)
 	dsb.set_content_margin_all(16)
 	s.dlg_panel.add_theme_stylebox_override("panel", dsb)
-	# 화자 초상(2026-12-05): 왼쪽 상대(NPC) 초상, 선택지 위에 말하는 파티원 작은 초상
-	var dh := HBoxContainer.new()
-	dh.add_theme_constant_override("separation", 14)
-	s.dlg_panel.add_child(dh)
-	var pf := PanelContainer.new()
-	pf.add_theme_stylebox_override("panel", S.slot(S.GOLD, false))
-	pf.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	dh.add_child(pf)
-	s.dlg_portrait = TextureRect.new()
-	s.dlg_portrait.custom_minimum_size = Vector2(104, 104)
-	s.dlg_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	s.dlg_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	S.crisp(s.dlg_portrait)
-	pf.add_child(s.dlg_portrait)
 	var dv := VBoxContainer.new()
-	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	dh.add_child(dv)
-	s.dlg_text = TypeLabel.new()
-	s.dlg_text.custom_minimum_size = Vector2(520, 44)
-	dv.add_child(s.dlg_text)
+	s.dlg_panel.add_child(dv)
 	s.dialog_ui.pages = DialogPages.new(s)
-	s.dialog_ui.pages.setup(dv)
+	s.dialog_ui.pages.setup(dv, root)  # 글 자리·튀어나온 초상·이름판·위쪽 서술·편지(dialog_pages.gd)
 	s.dlg_panel.add_child(s.dialog_ui.pages)
 	s.dialog_ui.pages.opened.connect(s.dialog_ui._draw_options)
 	var sp_row := HBoxContainer.new()
@@ -366,7 +347,9 @@ func _build_ui() -> void:
 	root.add_child(s.spellbook)
 	narration = NarrationBox.new()
 	narration.hold = s.dlg_panel
+	narration.letter = s.dialog_ui.pages.letter
 	root.add_child(narration)
+	root.add_child(s.dialog_ui.pages.letter)  # 양피지는 대화창·나레이터 상자 위에
 	EventBus.on_narrate.connect(narration.hear)
 	s.notify = NotifyFeed.new()
 	root.add_child(s.notify)

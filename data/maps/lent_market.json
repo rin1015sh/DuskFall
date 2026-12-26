@@ -1442,8 +1442,8 @@
        "name": {"ko": "빌린 하루의 계약서", "en": "The Contract of the Lent Day"},
        "success": {
         "text": {
-         "ko": "계약서에는 갚는 날이 이렇게 정해져 있습니다. 「빌린 하루는 [gold]그 하루가 저물 때[/gold] 갚는다. 갚지 못하면 하루에 하루를 더한다.」 그런데 이 땅에서는 열다섯 해 동안 하루도 저문 적이 없습니다. 그러니 갚을 날이 온 적도, 이자가 붙은 적도 없는 겁니다.",
-         "en": "The contract sets the day of repayment like this. \"A lent day is repaid [gold]when that day ends[/gold]. If it is not repaid, one day is added for each day.\" But in this land, no day has ended for fifteen years. So the debt has never come due, and not one day of interest was ever owed."
+         "ko": "계약서에는 갚는 날이 이렇게 정해져 있습니다. 「[letter]빌린 하루는 [gold]그 하루가 저물 때[/gold] 갚는다. 갚지 못하면 하루에 하루를 더한다.[/letter]」 그런데 이 땅에서는 열다섯 해 동안 하루도 저문 적이 없습니다. 그러니 갚을 날이 온 적도, 이자가 붙은 적도 없는 겁니다.",
+         "en": "The contract sets the day of repayment like this. \"[letter]A lent day is repaid [gold]when that day ends[/gold]. If it is not repaid, one day is added for each day.[/letter]\" But in this land, no day has ended for fifteen years. So the debt has never come due, and not one day of interest was ever owed."
         },
         "unlock": ["lm_loophole"]
        },

@@ -1409,8 +1409,8 @@
    "name": {"ko": "영주의 장부", "en": "The Lord's Ledgers"},
    "success": {
     "text": {
-     "ko": "한 권만 책등이 유난히 닳아 있어 펼쳐 보니, 영주가 [red]사람[/red]을 센 장부입니다. 「바르탄 영지 — 올해의 헌납. 4년째: 72명. 경계 멈춤 확인. 저녁의 집 담 수사에게 인계. 5년째: 68명. 그중 아이 셋 — 수사가 아이는 받지 않겠다 함. 다른 마을로 보냄. … 11년째: 70명 예정. 잿개울 피난민으로 채울 것. 레오닉에게는 말하지 말 것. 그 애는 이걸로 경계가 멈춘 줄 안다. 그렇게 두는 게 낫다.」",
-     "en": "One ledger has a spine far more worn than the rest. You open it, and find the lord has been counting [red]people[/red]. \"Vartan Estate — This Year's Tithe. Year 4: 72. Border halt confirmed. Handed to Sister Dahm of the House. Year 5: 68. Three children among them — the Sister refused children. Sent to another village. ... Year 11: 70 planned. Fill from the Ashbrook refugees. Do not tell Leonic. The girl thinks she's the reason the border stopped. Better to leave it so.\""
+     "ko": "한 권만 책등이 유난히 닳아 있어 펼쳐 보니, 영주가 [red]사람[/red]을 센 장부입니다. 「[letter]바르탄 영지 — 올해의 헌납. 4년째: 72명. 경계 멈춤 확인. 저녁의 집 담 수사에게 인계. 5년째: 68명. 그중 아이 셋 — 수사가 아이는 받지 않겠다 함. 다른 마을로 보냄. … 11년째: 70명 예정. 잿개울 피난민으로 채울 것. 레오닉에게는 말하지 말 것. 그 애는 이걸로 경계가 멈춘 줄 안다. 그렇게 두는 게 낫다.[/letter]」",
+     "en": "One ledger has a spine far more worn than the rest. You open it, and find the lord has been counting [red]people[/red]. \"[letter]Vartan Estate — This Year's Tithe. Year 4: 72. Border halt confirmed. Handed to Sister Dahm of the House. Year 5: 68. Three children among them — the Sister refused children. Sent to another village. ... Year 11: 70 planned. Fill from the Ashbrook refugees. Do not tell Leonic. The girl thinks she's the reason the border stopped. Better to leave it so.[/letter]\""
     },
     "unlock": ["tithe_ledger_found"]
    },
@@ -1442,8 +1442,8 @@
    "name": {"ko": "초소 일지", "en": "The Post's Logbook"},
    "success": {
     "text": {
-     "ko": "초소 일지에는 경비병이 그날 본 일이 적혀 있습니다. 「경계가 오늘 아침 이백 걸음 왔다. 대장은 영주님이 막으실 거라 했다. 점심때 멈췄다. 저녁에 동쪽 천막 사람들이 안 보였다. 대장은 묻지 말라 했다.」",
-     "en": "One of the guards wrote down what they saw that day. \"The border came two hundred paces this morning. The captain said the Lord would stop it. It stopped at noon. By evening the people from the east tents were gone. The captain said not to ask.\""
+     "ko": "초소 일지에는 경비병이 그날 본 일이 적혀 있습니다. 「[letter]경계가 오늘 아침 이백 걸음 왔다. 대장은 영주님이 막으실 거라 했다. 점심때 멈췄다. 저녁에 동쪽 천막 사람들이 안 보였다. 대장은 묻지 말라 했다.[/letter]」",
+     "en": "One of the guards wrote down what they saw that day. \"[letter]The border came two hundred paces this morning. The captain said the Lord would stop it. It stopped at noon. By evening the people from the east tents were gone. The captain said not to ask.[/letter]\""
     }
    },
    "fail": {"text": {"ko": "일지의 마지막 장이 호박빛으로 굳어 넘어가지 않습니다. '…묻지 말라'라는 말만 읽힙니다.", "en": "The last page of the log has hardened amber and won't turn. All you can read is '...not to ask'."}}

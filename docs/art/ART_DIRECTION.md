@@ -121,6 +121,7 @@
 | --- | --- | --- | --- |
 | 키트 그림 도트 변환 | assets/dungeon_kit/*.webp → assets/pixel_kit | `python3 tools/pixelize_kit.py [시트]` 후 `godot --headless --path . --import` (가는 풀잎 BLADE_LIFT·어두운 나무 TREE_LIFT·나무 잎 다시 찍기 LEAF_C는 그림별 처리) | 키트 원본을 고치거나 더할 때 |
 | 얼굴 초상(사람·몬스터 전부) | tools/art/portrait_ink/*.py → assets/portrait/parts.png·parts.json(부품 653개, 96×112도트 기준) | `python3 tools/art/portrait_ink/bake.py` 후 `godot --headless --path . --import`. 확인 `godot --headless --path . -s res://tools/portrait_sheet.gd -- --out=<png> --rows=people,class,species,hair,beard,mood,monster --ids=all`, 장비 `--rows=gear --ids=<갑옷·목걸이>` | 머리·수염·눈·갑옷 무늬·모자·몬스터 머리를 더하거나 고칠 때(docs/tech/doll.md 초상) |
+| 편지 양피지 | tools/art/letter_paper.py → assets/ui/letter/paper.webp(700×860) | `python3 tools/art/letter_paper.py` 후 `--import` | 편지 배경을 고칠 때(위아래 말린 자리는 letter_view.gd patch_margin과 맞춘다) |
 | 바닥 장식(풀·꽃·돌멩이·잎·폐허 윗돌) | 코드로 그림 → assets/pixel_decor | `python3 tools/make_decor.py` | 바닥 그림 색이 바뀌거나 장식 추가 |
 | 벽 갓돌(윗면 판석·앞 턱 띠, 돌·이끼, 솟은 벽 윗면 어둠) | 코드로 그림 → assets/pixel_decor/wall_cap.png | `python3 tools/make_wall_cap.py` 뒤 `godot --headless --path . --import` | 벽 윗면 색·판석 모양을 바꿀 때 |
 | 몬스터 도트 | assets/monsters(원화) → assets/pixel_actors | `python3 tools/pixelize_actors.py` | 몬스터 그림 추가·교체 |
@@ -285,6 +286,7 @@
 | 2026-12-25 | 주문 아이콘 오른쪽 위에 범위 모양(원·나를 둘러싼 원·원뿔·선·네모)을 덧그린다. 하나를 겨누는 주문에는 없다 | 같은 문양을 쓰는 주문이 최대 9개라 막대에서 구별되지 않았다. 문양을 309개 새로 그리는 것보다 고를 때 필요한 정보를 준다 |
 | 2026-12-25 | 대화할 때 말하는 이가 필드에서 몸짓을 한다(여덟 가지, 노드의 pose). 장치·자물쇠·상자·시체·살펴보기는 저마다 다른 손짓 | 대화 노드 1,360개에 초상만 있고 몸은 가만히 서 있었다 |
 | 2026-12-25 | 장면 일러스트는 640×480 도트 한 장, 이야기의 큰 순간 16자리에만(data/content/plates.json — 자리·무엇을 그릴지). 원화는 사용자가 만들고 `tools/art/make_illust.py`가 게임 색으로 바꾼다. 그림이 없으면 아무 일도 없다 | 기획서 8-5·8-6. 외톨이 점 기준은 처음 0.3%로 적었으나 풍경 원화에서 닿을 수 없어(지금 타이틀 그림이 8%, 새 도구는 1.9%) 2%로 고쳤다 |
+| 2026-12-26 | 여성 초상의 인중은 3도트(코끝을 2도트 내리고 입을 1도트 올림 — tools/art/portrait_ink/face.py nose·mouth). 전에는 6도트 | 사용자 지적: 인중이 길어 얼굴이 늘어져 보임 |
 
 ## 5. 할 일 (아트)
 

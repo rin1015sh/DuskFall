@@ -17,6 +17,8 @@ var more: Label
 var queue: Array = []  # [{"title", "text", "pages"}]
 var at := 0
 var hold: Control  # 이 창이 떠 있는 동안 기다린다(대화창)
+var letter: Control  # 양피지 창(letter_view.gd — 대화창과 함께 쓴다)
+var _wait := false
 var _since := 0.0
 
 
@@ -94,6 +96,16 @@ func _show(i: int) -> void:
 	at = i
 	var row: Dictionary = queue[0]
 	var p: Dictionary = row["pages"][i]
+	if p.get("letter", false) and letter != null:  # 쪽지·장부는 이어진 문단을 한 장에 펼치고, 닫으면 다음 글로
+		if hold != null and hold.visible:
+			_wait = true  # 대화가 끝난 뒤에 펼친다
+			return
+		var last := i
+		while last + 1 < row["pages"].size() and row["pages"][last + 1].get("letter", false):
+			last += 1
+		letter.closed.connect(func() -> void: at = last; next(), CONNECT_ONE_SHOT)
+		letter.open(row["pages"].slice(i, last + 1), p["who"])
+		return
 	head.text = p["who"] if p["who"] != "" else row["title"]
 	head.visible = head.text != ""
 	box.visible = not _held()
@@ -103,14 +115,18 @@ func _show(i: int) -> void:
 
 
 func _held() -> bool:
-	return hold != null and hold.visible
+	return hold != null and hold.visible or letter != null and letter.visible
 
 
 func _process(delta: float) -> void:
 	if queue.is_empty():
 		return
-	box.visible = not _held()  # 대화창이 떠 있으면 접어 두었다가 닫힌 뒤에 보인다
+	box.visible = not _held() and not _wait  # 대화창이 떠 있으면 접어 두었다가 닫힌 뒤에 보인다
 	body.set_process(box.visible)
+	if _wait and not _held():
+		_wait = false
+		_show(at)
+		return
 	_since += delta
 	more.modulate.a = 0.0 if body.typing else 0.55 + 0.45 * sin(_since * 5.0)
 

@@ -72,16 +72,6 @@ func _show_dialogue() -> void:
 	s.dlg_panel.visible = true
 	s.hotbar.visible = false
 	var who: Node = s.dlg.npc
-	var fig := _speaker_figure()
-	if fig.has("look"):
-		var doll := Node.new()  # 겉모습 계산용(생물 아님 — map_figures와 같음)
-		doll.set_meta("monster", "figure")
-		doll.set_meta("art", {"doll": fig["look"]})
-		s.dlg_portrait.texture = S.framed_tex(doll, Vector2(86, 86), 4.0)
-		doll.free()
-	else:
-		s.dlg_portrait.texture = S.framed_tex(who, Vector2(86, 86), 4.0) if who != null and is_instance_valid(who) else null
-	s.dlg_portrait.get_parent().visible = s.dlg_portrait.texture != null
 	var me: Node = s.dlg.speaker
 	s.dlg_me.texture = S.face_tex(me) if me != null and is_instance_valid(me) else null
 	s.dlg_me_name.text = UiText.t("dlg_speaking") % me.label() if me != null and is_instance_valid(me) else ""
@@ -172,7 +162,7 @@ const OPTIONS_MAX := 330.0
 func _fit_options() -> void:
 	await s.get_tree().process_frame  # 지운 단추가 빠지고 글 높이가 정해진 뒤
 	var sc: ScrollContainer = s.dlg_options.get_parent()
-	var room := clampf(s.get_viewport().get_visible_rect().size.y - 90.0 - pages.roll.custom_minimum_size.y - 60.0, 120.0, OPTIONS_MAX)
+	var room := clampf(s.get_viewport().get_visible_rect().size.y - 90.0 - pages.roll.custom_minimum_size.y - 60.0 - pages.RISE, 120.0, OPTIONS_MAX)
 	sc.custom_minimum_size.y = minf(s.dlg_options.get_combined_minimum_size().y, room)
 	sc.scroll_vertical = 0
 	s.dlg_panel.reset_size()

@@ -795,8 +795,8 @@
        "name": {"ko": "항해 일지", "en": "The Ship's Log"},
        "success": {
         "text": {
-         "ko": "항해 일지의 마지막 쪽입니다. 「하늘이 비틀렸다. 별판이 거짓말을 한다. 아인이 맞추겠다고 했으나 기다리지 못했다. 종도 없이 돛을 접었고, 갑판에서 셋이 날아갔다. 순서가 틀렸다. [shake]모두 내 탓이다.[/shake] 선장 오르마.」 같은 글을 스무 번쯤 겹쳐 적어 놓았습니다. 선장은 그 순간을 놓아주지 못한 모양입니다.",
-         "en": "This is the last page of the ship's log. \"The sky has bent, and the star table lies. Ain asked for time to set it. I did not wait. We furled without ringing the bell and lost three from the deck. The order was wrong, and [shake]the fault is mine.[/shake] Ormah, Captain.\" The same words have been written over themselves some twenty times. The captain couldn't let that moment go, it seems."
+         "ko": "항해 일지의 마지막 쪽입니다. 「[letter]하늘이 비틀렸다. 별판이 거짓말을 한다. 아인이 맞추겠다고 했으나 기다리지 못했다. 종도 없이 돛을 접었고, 갑판에서 셋이 날아갔다. 순서가 틀렸다. [shake]모두 내 탓이다.[/shake] 선장 오르마.[/letter]」 같은 글을 스무 번쯤 겹쳐 적어 놓았습니다. 선장은 그 순간을 놓아주지 못한 모양입니다.",
+         "en": "This is the last page of the ship's log. \"[letter]The sky has bent, and the star table lies. Ain asked for time to set it. I did not wait. We furled without ringing the bell and lost three from the deck. The order was wrong, and [shake]the fault is mine.[/shake] Ormah, Captain.[/letter]\" The same words have been written over themselves some twenty times. The captain couldn't let that moment go, it seems."
         },
         "unlock": ["sw_log_read"]
        },

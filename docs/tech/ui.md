@@ -103,9 +103,12 @@
 - 기술 이름(`[설득]`)은 데이터에 적지 않는다 — 화면이 `skill`을 보고 붙인다. 숨은 판정으로 알아챈 덕에 열린 선택지는 `Dialogue.options`가 `noticed`를 달아 주고 화면이 `[통찰]`처럼 앞에 붙인다. 남의 이름 꼬리표(`[토르방]`)는 그 동료가 나선다는 뜻으로만 쓴다.
 - 대화가 전투나 상점으로 이어져도 도착한 노드의 글을 먼저 보여 주고, 창을 닫을 때 전투·상점을 연다(`Dialogue.choose`의 `entered`).
 - **나레이터 상자** `scenes/ui/narration_box.gd`: 조사·자물쇠·함정·레버의 결과를 아래 가운데에 한 문장씩. 누를 때까지 머문다. 게임은 멈추지 않고 대화창이 떠 있으면 기다린다. 부르는 길은 `EventBus.on_narrate(text, title)` 또는 `hud.narration.tell`.
-- **한 문장씩 넘기기** `scenes/battle/dialog_pages.gd`(대화) — 글은 `TalkText.pages`가 문장마다, 서술과 말이 바뀔 때마다 쪽으로 가르고, 대화창은 앞 줄을 남긴 채 한 줄씩 쌓는다(230px를 넘으면 글 자리만 굴러감). `이름: 「말」`의 이름은 줄 앞 이름표·초상이 된다. 편지(`[letter]`)와 조사 글의 「」는 ` / `로 나눈 문단째.
-  누르기·Space·Enter·→ = 쓰는 중이면 마저 쓰고, 다 썼으면 다음 줄. [건너뛰기] = 남은 줄을 한꺼번에, 숫자키 1~9 = 선택. 선택지는 마지막 줄 뒤에만 나오고 잠깐(GUARD) 누름을 안 받는다. 이미 읽은 글로 돌아오면 바로 선택지. 나레이터 상자·컷신 자막(scene_cutscene)·에필로그는 한 문장씩 갈아 끼운다.
-- **타자** `scenes/ui/type_label.gd`: `play(쪽, 말하는 이, keep = 이어 쌓기, lead = 줄 앞 글)`·`finish()`. 크기는 어디서나 그 자리의 보통 크기(대화·나레이터 14). 서술은 송명체, 말은 본문 글꼴. 문장부호에서 쉰다. 글자 소리는 `scenes/audio/talk_voice.gd`(코드로 만든 소리 — 말하는 이마다 높이가 다름).
+- **대화창** `scenes/battle/dialog_pages.gd`(2026-12-26, 사용자가 고른 모양): 초상(150×175)이 창 위로 튀어나오고 이름판이 붙는다. **서술은 화면 위 가운데 띠**(`caption`), **말은 아래 창** — 자리로 가른다. 서술이 나오는 동안 아래 초상과 하던 말은 어둡다.
+  글은 `TalkText.pages`가 문장으로 자른 것을 `TalkText.turns`가 **말하는 사람마다 한 차례**로 묶는다(네 문장까지는 문장마다 줄을 바꾸고, 넘으면 이어 쓴다. 말이 230px를 넘으면 그 안에서 굴림). 크기 16.
+  초상은 `이름: 「말」`의 이름으로 파티·맵의 생물을 찾는다(`_find` — "토르방"도 "토르방 하르크"로). 못 찾으면 초상 없이 이름판만. 표정은 말에 단 표식(`[grin]`…, TalkText.MOODS) → 어조(TONE_MOOD) → 노드 `pose`(POSE_MOOD) → 평소 얼굴.
+- **편지 창** `scenes/ui/letter_view.gd`: `[letter]` 글을 양피지(`assets/ui/letter/paper.webp`, 굽기 `tools/art/letter_paper.py`)에 전문을 펼친다. 대화창과 나레이터 상자가 하나를 함께 쓴다. ` / ` = 문단, 문단 끝 `. — 이름` = 오른쪽 서명, `[del]` = 줄 그은 글. ×·바깥 누르기·Space·Esc로 닫고, 대화에서는 [편지 다시 펼치기]로 또 본다. 건너뛰면 펼치지 않는다.
+  누르기·Space·Enter·→ = 쓰는 중이면 마저 쓰고, 다 썼으면 다음 차례. [건너뛰기] = 선택지까지 한꺼번에, 숫자키 1~9 = 선택. 선택지는 마지막 차례 뒤에만 나오고 잠깐(GUARD) 누름을 안 받는다. 이미 읽은 글로 돌아오면 바로 선택지. 나레이터 상자·컷신 자막(scene_cutscene)·에필로그는 한 문장씩 갈아 끼운다.
+- **타자** `scenes/ui/type_label.gd`: `play(쪽, 말하는 이, keep = 이어 쌓기, lead = 줄 앞 글)`·`finish()`. 크기는 어디서나 그 자리의 보통 크기(대화 16·나레이터 14). 서술은 송명체, 말은 본문 글꼴. 문장부호에서 쉰다. 글자 소리는 `scenes/audio/talk_voice.gd`(코드로 만든 소리 — 말하는 이마다 높이가 다름).
 - **글자의 연기** `scenes/ui/talk_fx.gd`(RichTextEffect): 표식 `[shout] [shake] [tremble] [whisper] [slow] [drop] [fade] [wave] [red] [gold] [b]`. 쓰는 법은 지침 0.2-1, 새 표식은 `TalkText.TAGS` + `tools/story/revise.py` TAGS. 화면이 아닌 곳(기록)은 `TalkText.plain`.
 - 설정: 글자 속도(0이면 한꺼번에)·글자 소리·화면·글자 흔들림(0이면 안 떨림). 캡처 `--dialogue=<물체·사람 이름> --page=<n>`.
 - 장치 글 `scenes/ui/device_text.gd`: 레버·자물쇠·함정의 성공·실패 글. 새 장치의 판정 글은 여기에 더한다.

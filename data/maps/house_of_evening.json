@@ -1452,8 +1452,8 @@
    "name": {"ko": "쉼터 명부", "en": "The Sanctuary Ledger"},
    "success": {
     "text": {
-     "ko": "기도문 사이에 끼워 둔 글을 차례대로 맞추자 쉼터의 명부가 됩니다. 「반쪽 해를 지닌 자: 쉼터에 두지 말 것. 수도로 보낼 것. 왕께서 부르시는 날까지 정원에서 쉬게 할 것.\n줄 1 (10년 전): 이렌 콜 — 첫 손님. 아스트란. 이름표만 둠. 그 아이는 밖을 돌며 데려오는 일을 한다.\n줄 6 (올해): 바르탄 헌납 일흔 + α. 그중 고블린 열둘 — 영주가 섞어 보냄. 받을지 원장님께 여쭐 것. → 받으라 하심. '저녁은 고블린도 쉬게 한다.'」 당신은 명부를 챙깁니다. 원장 앞에 펼쳐 보일 수 있겠습니다.",
-     "en": "You put the pages tucked between the prayers back in order, and they make a register. \"Bearers of the half-sun: do not keep in the sanctuary. Send to the capital. Let them rest in the garden until the King calls.\nRow 1 (ten years ago): Iren Kol — first guest. Astran. Name tag only. He travels outside, bringing others in.\nRow 6 (this year): Vartan tithe, seventy plus. Twelve goblins among them — the lord mixed them in. Ask the Abbess whether to accept. → She said yes. 'The evening lets goblins rest too.'\" You take the ledger with you. You could open it in front of the Abbess."
+     "ko": "기도문 사이에 끼워 둔 글을 차례대로 맞추자 쉼터의 명부가 됩니다. 「[letter]반쪽 해를 지닌 자: 쉼터에 두지 말 것. 수도로 보낼 것. 왕께서 부르시는 날까지 정원에서 쉬게 할 것.\n줄 1 (10년 전): 이렌 콜 — 첫 손님. 아스트란. 이름표만 둠. 그 아이는 밖을 돌며 데려오는 일을 한다.\n줄 6 (올해): 바르탄 헌납 일흔 + α. 그중 고블린 열둘 — 영주가 섞어 보냄. 받을지 원장님께 여쭐 것. → 받으라 하심. '저녁은 고블린도 쉬게 한다.'[/letter]」 당신은 명부를 챙깁니다. 원장 앞에 펼쳐 보일 수 있겠습니다.",
+     "en": "You put the pages tucked between the prayers back in order, and they make a register. \"[letter]Bearers of the half-sun: do not keep in the sanctuary. Send to the capital. Let them rest in the garden until the King calls.\nRow 1 (ten years ago): Iren Kol — first guest. Astran. Name tag only. He travels outside, bringing others in.\nRow 6 (this year): Vartan tithe, seventy plus. Twelve goblins among them — the lord mixed them in. Ask the Abbess whether to accept. → She said yes. 'The evening lets goblins rest too.'[/letter]\" You take the ledger with you. You could open it in front of the Abbess."
     },
     "unlock": ["shelter_ledger_taken"]
    },

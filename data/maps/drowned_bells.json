@@ -320,8 +320,8 @@
    "name": {"ko": "마을 공고문", "en": "The Village Notice"},
    "success": {
     "text": {
-     "ko": "마을 공고문이 붙어 있습니다. 「수문을 망가뜨린 도둑 바엘 둔을 마을에서 내쫓았다. 열다섯 해가 지나도 우리는 잊지 않는다. 촌장 오다 벨름.」 '둔'이라면 남쪽 물가 인양꾼들의 깃발에도 있던 이름입니다.",
-     "en": "There's a village notice posted here. \"Bael Dunn, the thief who broke the gate, was driven from this village. Fifteen years on, we have not forgotten. Oda Belm, Elder.\" Dunn is also the name on the salvagers' flag, down on the southern shore."
+     "ko": "마을 공고문이 붙어 있습니다. 「[letter]수문을 망가뜨린 도둑 바엘 둔을 마을에서 내쫓았다. 열다섯 해가 지나도 우리는 잊지 않는다. 촌장 오다 벨름.[/letter]」 '둔'이라면 남쪽 물가 인양꾼들의 깃발에도 있던 이름입니다.",
+     "en": "There's a village notice posted here. \"[letter]Bael Dunn, the thief who broke the gate, was driven from this village. Fifteen years on, we have not forgotten. Oda Belm, Elder.[/letter]\" Dunn is also the name on the salvagers' flag, down on the southern shore."
     },
     "unlock": ["db_notice"]
    },
@@ -1156,8 +1156,8 @@
        "name": {"ko": "책상 위의 편지", "en": "The Letter on the Desk"},
        "success": {
         "text": {
-         "ko": "책상 위에 봉투도 없는 편지가 놓여 있습니다. 「오다, 종이 멎지 않소. 소리가 닿은 아이들이 문간에서 느려지고 있소. 장정 쉰하나를 데리고 내려가 추를 떼겠소. 우리가 올라올 때까지 수문을 붙들어 주시오. 하겐.」 뒷면에는 다른 글씨로 답장이 한 줄 적혀 있습니다. 「[whisper]미안해요.[/whisper]」",
-         "en": "There's a letter on the desk, without an envelope. \"Oda, the bell will not stop. The children it touches are slowing in their doorways. I am taking fifty-one men down to pull the clapper. Hold the gate until we come up. Hagen.\" On the back, in another hand, is a one-line answer. \"[whisper]I'm sorry.[/whisper]\""
+         "ko": "책상 위에 봉투도 없는 편지가 놓여 있습니다. 「[letter]오다, 종이 멎지 않소. 소리가 닿은 아이들이 문간에서 느려지고 있소. 장정 쉰하나를 데리고 내려가 추를 떼겠소. 우리가 올라올 때까지 수문을 붙들어 주시오. 하겐.[/letter]」 뒷면에는 다른 글씨로 답장이 한 줄 적혀 있습니다. 「[whisper]미안해요.[/whisper]」",
+         "en": "There's a letter on the desk, without an envelope. \"[letter]Oda, the bell will not stop. The children it touches are slowing in their doorways. I am taking fifty-one men down to pull the clapper. Hold the gate until we come up. Hagen.[/letter]\" On the back, in another hand, is a one-line answer. \"[whisper]I'm sorry.[/whisper]\""
         },
         "unlock": ["db_letter"]
        },
