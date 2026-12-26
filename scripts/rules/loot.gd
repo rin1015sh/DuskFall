@@ -41,7 +41,15 @@ static func roll(map_id: String, c: Node) -> void:
 			continue
 		for r: Dictionary in t["rolls"]:
 			if rng.randf() < float(r["chance"]):
-				_add(c.inventory, str(r["item"]), rng.randi_range(int(r.get("min", 1)), int(r.get("max", r.get("min", 1)))))
+				_add(c.inventory, item_of(r, rng), rng.randi_range(int(r.get("min", 1)), int(r.get("max", r.get("min", 1)))))
+
+
+## 줄이 가리키는 물건: item 그대로, pick이면 그 묶음(bag)에서 하나(품 — pickpocket.gd도 같이 쓴다)
+static func item_of(row: Dictionary, rng: RandomNumberGenerator) -> String:
+	if not row.has("pick"):
+		return str(row["item"])
+	var bag: Array = RulesDB.get_entry("loot_table", str(row["pick"]))["bag"]
+	return str(bag[rng.randi_range(0, bag.size() - 1)])
 
 
 static func fits(t: Dictionary, monster: String, type: String, map_id: String) -> bool:

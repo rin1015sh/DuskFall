@@ -577,6 +577,294 @@
    },
    "icon": "dog_eared_book",
    "source": "original"
+  },
+  {
+   "id": "candle_stub",
+   "name": {
+    "ko": "타다 남은 초",
+    "en": "Candle Stub"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 1,
+   "material": "cloth",
+   "flavor": {
+    "ko": "심지가 아직 손톱만큼 남았다.",
+    "en": "There's still a fingernail of wick left."
+   },
+   "icon": "candle_stub",
+   "source": "original"
+  },
+  {
+   "id": "broken_blade",
+   "name": {
+    "ko": "부러진 칼날",
+    "en": "Broken Blade"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.6,
+   "price_gp": 2,
+   "material": "metal",
+   "flavor": {
+    "ko": "누가 갈아 보려다 그만둔 자국이 있다.",
+    "en": "Someone started sharpening it, then thought better of it."
+   },
+   "icon": "broken_blade",
+   "source": "original"
+  },
+  {
+   "id": "rusty_nails",
+   "name": {
+    "ko": "녹슨 못 한 줌",
+    "en": "Handful of Rusty Nails"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.2,
+   "price_gp": 1,
+   "material": "metal",
+   "flavor": {
+    "ko": "굽은 것을 하나하나 펴 두었다.",
+    "en": "Each bent one has been hammered straight again."
+   },
+   "icon": "rusty_nails",
+   "source": "original"
+  },
+  {
+   "id": "twine",
+   "name": {
+    "ko": "노끈 타래",
+    "en": "Coil of Twine"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 1,
+   "material": "cloth",
+   "flavor": {
+    "ko": "매듭이 열두 개. 무엇을 센 걸까.",
+    "en": "Twelve knots in it. Someone was counting something."
+   },
+   "icon": "twine",
+   "source": "original"
+  },
+  {
+   "id": "whetstone",
+   "name": {
+    "ko": "숫돌",
+    "en": "Whetstone"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.5,
+   "price_gp": 2,
+   "material": "stone",
+   "flavor": {
+    "ko": "가운데가 우묵하게 닳았다.",
+    "en": "Worn hollow in the middle."
+   },
+   "icon": "whetstone",
+   "source": "original"
+  },
+  {
+   "id": "ink_pot",
+   "name": {
+    "ko": "마른 잉크병",
+    "en": "Dried Ink Pot"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.2,
+   "price_gp": 2,
+   "material": "glass",
+   "flavor": {
+    "ko": "물을 부으면 한 줄쯤은 더 쓰겠다.",
+    "en": "Add water and you might get one more line out of it."
+   },
+   "icon": "ink_pot",
+   "source": "original"
+  },
+  {
+   "id": "iron_scrap",
+   "name": {
+    "ko": "쇳조각",
+    "en": "Iron Scrap"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.4,
+   "price_gp": 1,
+   "material": "metal",
+   "flavor": {
+    "ko": "대장간에서는 이런 것도 받는다.",
+    "en": "A smith will still take it."
+   },
+   "icon": "iron_scrap",
+   "source": "original"
+  },
+  {
+   "id": "leather_belt",
+   "name": {
+    "ko": "낡은 허리띠",
+    "en": "Worn Belt"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.3,
+   "price_gp": 2,
+   "material": "cloth",
+   "flavor": {
+    "ko": "구멍을 새로 뚫은 자리가 셋이다.",
+    "en": "Three new holes punched in it, each tighter than the last."
+   },
+   "icon": "leather_belt",
+   "source": "original"
+  },
+  {
+   "id": "rusty_buckle",
+   "name": {
+    "ko": "녹슨 고리쇠",
+    "en": "Rusty Buckle"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 1,
+   "material": "metal",
+   "flavor": {
+    "ko": "짝은 어디선가 잃어버렸다.",
+    "en": "Its other half is lost somewhere."
+   },
+   "icon": "rusty_buckle",
+   "source": "original"
+  },
+  {
+   "id": "dog_eared_book",
+   "name": {
+    "ko": "귀 접힌 책",
+    "en": "Dog-Eared Book"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.5,
+   "price_gp": 4,
+   "material": "cloth",
+   "flavor": {
+    "ko": "접힌 쪽마다 같은 이름에 줄이 그어져 있다.",
+    "en": "The same name is underlined on every folded page."
+   },
+   "icon": "dog_eared_book",
+   "source": "original"
+  },
+  {
+   "id": "clipped_coin",
+   "name": {
+    "ko": "가장자리를 깎은 은화",
+    "en": "Clipped Silver"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.02,
+   "price_gp": 2,
+   "material": "metal",
+   "flavor": {
+    "ko": "깎아 낸 은이 더 비쌌을 것이다.",
+    "en": "The silver they shaved off was probably worth more."
+   },
+   "icon": "clipped_coin",
+   "source": "original"
+  },
+  {
+   "id": "torch_stub",
+   "name": {
+    "ko": "횃불 밑동",
+    "en": "Torch Stub"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.4,
+   "price_gp": 1,
+   "material": "wood",
+   "flavor": {
+    "ko": "손잡이 쪽에 이를 악문 자국이 있다.",
+    "en": "There are tooth marks near the grip."
+   },
+   "icon": "torch_stub",
+   "source": "original"
+  },
+  {
+   "id": "bandage",
+   "name": {
+    "ko": "깨끗한 붕대",
+    "en": "Clean Bandage"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.1,
+   "price_gp": 2,
+   "material": "cloth",
+   "flavor": {
+    "ko": "한 번 빨아서 다시 말아 둔 것이다.",
+    "en": "Washed once and rolled up again."
+   },
+   "icon": "bandage",
+   "source": "original"
+  },
+  {
+   "id": "incense_stick",
+   "name": {
+    "ko": "향 몇 자루",
+    "en": "Incense Sticks"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.05,
+   "price_gp": 2,
+   "material": "wood",
+   "flavor": {
+    "ko": "누굴 위해 피우려던 것인지는 모른다.",
+    "en": "No telling who it was meant for."
+   },
+   "icon": "incense_stick",
+   "source": "original"
+  },
+  {
+   "id": "rusted_trap_key",
+   "name": {
+    "ko": "어디 것인지 모를 열쇠",
+    "en": "Key to Nothing"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.05,
+   "price_gp": 1,
+   "material": "metal",
+   "flavor": {
+    "ko": "맞는 자물쇠를 못 찾고도 버리지 못했다.",
+    "en": "They never found the lock, and never threw it away."
+   },
+   "icon": "rusted_trap_key",
+   "source": "original"
+  },
+  {
+   "id": "stale_crust",
+   "name": {
+    "ko": "주머니 속 빵 껍질",
+    "en": "Pocket Crust"
+   },
+   "category": "misc",
+   "rarity": "common",
+   "weight_kg": 0.05,
+   "price_gp": 1,
+   "material": "grass",
+   "flavor": {
+    "ko": "먼지를 털면 아직 먹을 수는 있다.",
+    "en": "Dust it off and it's still food, technically."
+   },
+   "icon": "stale_crust",
+   "source": "original"
   }
  ]
 }

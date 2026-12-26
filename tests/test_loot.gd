@@ -68,3 +68,30 @@ func test_corpse_drops_gear() -> void:
 	assert_eq(str(foe.equipment["melee_main"]), "", "시체에서 빠졌다")
 	Interact.take_from_corpse(w, a, foe)
 	assert_true(Interact.corpse_contents(foe).is_empty(), "전부")
+
+
+## 묶음(2026-12-26): 사람을 뒤지면 대개 무언가 나오고, 묶음의 물건은 모두 있는 아이템이며 마법 장비가 아니다
+func test_loot_bags() -> void:
+	var MonsterFactory := preload("res://scripts/rules/monster_factory.gd")
+	var Loot := preload("res://scripts/rules/loot.gd")
+	for t: Dictionary in RulesDB.entries_ro("loot_table"):
+		for i: String in t.get("bag", []):
+			var cat := str(RulesDB.get_entry("item", i).get("category", ""))
+			assert_true(cat != "" and cat != "magic", "%s: %s" % [t["id"], i])
+	for row: Array in [["bandit", "enemy"], ["commoner", "neutral"]]:
+		var some := 0
+		var gold := 0
+		for n in 60:
+			var c: Node = own(MonsterFactory.spawn(row[0]))
+			c.name = "loot_%s_%d" % row_name(row, n)
+			c.team = row[1]
+			var before: Dictionary = c.inventory.duplicate()
+			Loot.roll("nowhere", c)
+			gold += int(c.inventory.get("gold", 0))
+			some += int(c.inventory.keys().any(func(i: String) -> bool: return i != "gold" and not before.has(i)))
+		assert_true(some >= 42, "%s: 열에 일곱은 금화 말고도 무언가 있다(%d/60)" % [row[0], some])
+		assert_true(gold >= 300, "%s: 금화도 있다(%d)" % [row[0], gold])
+
+
+func row_name(row: Array, n: int) -> Array:
+	return [row[0], n]

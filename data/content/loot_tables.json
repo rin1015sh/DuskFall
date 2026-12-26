@@ -1,7 +1,505 @@
 {
  "schema": "loot_table_v1",
- "note_ko": "시체에서 나오는 것(loot.gd): tables는 정체(monsters·types)와 고장(regions)이 맞는 표를 모두 굴린다. 마법 장비는 표에 넣지 않는다(검사가 막는다) — placed가 정해진 이(on)·상자(at)에 한 번만 둔다. 굴림은 맵·이름으로 정한 시드라 불러와도 같다.",
+ "note_ko": "시체에서 나오는 것(loot.gd): tables는 정체(monsters·types)와 고장(regions)이 맞는 표를 모두 굴린다. 마법 장비는 표에 넣지 않는다(검사가 막는다) — placed가 정해진 이(on)·상자(at)에 한 번만 둔다. 굴림은 맵·이름으로 정한 시드라 불러와도 같다. 묶음(bag, 2026-12-26): 줄에 item 대신 pick을 쓰면 그 묶음에서 하나를 고르게 뽑는다(품 pockets.json도 같다).",
  "tables": [
+  {
+   "id": "bag_junk",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "candle_stub",
+    "broken_blade",
+    "rusty_nails",
+    "twine",
+    "whetstone",
+    "ink_pot",
+    "iron_scrap",
+    "leather_belt",
+    "rusty_buckle",
+    "dog_eared_book",
+    "clipped_coin",
+    "torch_stub",
+    "bandage",
+    "incense_stick",
+    "rusted_trap_key",
+    "stale_crust"
+   ]
+  },
+  {
+   "id": "bag_kit",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "whetstone",
+    "rusty_nails",
+    "twine",
+    "iron_scrap",
+    "torch_stub",
+    "rusty_buckle",
+    "leather_belt",
+    "broken_blade",
+    "bandage"
+   ]
+  },
+  {
+   "id": "bag_snack",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "bagel",
+    "baguette",
+    "blue_cheese_wheel",
+    "bloodless_pig_meat",
+    "chopped_up_pig",
+    "everything_soup",
+    "frites",
+    "fruit_porridge",
+    "honeycomb",
+    "leg_of_mutton",
+    "mashed_potatoes",
+    "mushroom_soup",
+    "onion_soup",
+    "pork_loin",
+    "potato_porridge",
+    "potato_wedges",
+    "puff_pastry_braid",
+    "pumpkin_soup",
+    "roughly_cut_ham",
+    "sourdough_bread",
+    "split_pea_soup",
+    "sunflower_seed_bun",
+    "sunmelon_half",
+    "suspicious_meat",
+    "vegetable_soup",
+    "hard_cheese_wheel",
+    "white_bread",
+    "boiled_potato",
+    "fish",
+    "fish_fillet",
+    "headless_fish",
+    "pigs_head",
+    "banana",
+    "homemade_cookies",
+    "biscuit",
+    "butter_bun",
+    "carrot",
+    "speckled_egg",
+    "chicken_egg",
+    "cinnamon_roll",
+    "dried_beef_sausage",
+    "dried_pork_sausage",
+    "dried_rope_sausage",
+    "dried_sausage_links",
+    "fire_spiced_chicken_sausages",
+    "fried_rat_skewer",
+    "onion",
+    "orange",
+    "pear",
+    "potato",
+    "red_apple",
+    "spicy_pork_sausage",
+    "spicy_sausage_links",
+    "spilled_mashed_potatoes",
+    "succulent_pear",
+    "sweet_potato",
+    "tomato",
+    "turnip",
+    "blue_cheese_wedge",
+    "bluecap",
+    "mountain_cheese_wedge",
+    "garlic",
+    "glowcap_mushroom",
+    "green_grapes",
+    "horseradish",
+    "kiwi",
+    "lemon",
+    "moulded_cheese_wedge",
+    "purple_grapes",
+    "red_pepper",
+    "sunmelon_piece",
+    "walnut",
+    "hard_cheese_wedge",
+    "white_mushroom",
+    "fish_head",
+    "gruel",
+    "half_eaten_apple",
+    "odd_leftovers",
+    "raspberry",
+    "spoiled_treacle_tart",
+    "stale_bread",
+    "blushcap_mushroom",
+    "pale_mint"
+   ]
+  },
+  {
+   "id": "bag_drink",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "coffee",
+    "milk",
+    "milk_bowl",
+    "mixed_coffee",
+    "tea",
+    "dessert_wine",
+    "hoard_red",
+    "staff_brandy",
+    "carafe_of_wine",
+    "noble_rot_wine",
+    "frost_ale",
+    "island_zinfandel",
+    "young_zinfandel",
+    "cellar_zinfandel",
+    "portal_sherry",
+    "stag_tonic",
+    "sweet_court_wine",
+    "desert_sup",
+    "pink_fortune_wine",
+    "wine",
+    "elven_red",
+    "dusk_wine",
+    "gnomish_blush",
+    "brass_scrangle",
+    "jungle_fireswill",
+    "table_wine",
+    "marsh_wine",
+    "river_ale",
+    "malty_beer",
+    "monastery_firewine",
+    "cheap_zinfandel",
+    "mug_of_beer",
+    "pitcher_of_beer",
+    "plum_fizz",
+    "rolling_deck_rum",
+    "rose_firewine",
+    "starburst_shandy",
+    "whalebone_spiced_rum"
+   ]
+  },
+  {
+   "id": "bag_meal",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "haggis",
+    "saffron_rice_stew",
+    "gravy_fries",
+    "roast_beef_joint",
+    "salmon_pie",
+    "harbor_mash",
+    "harbor_seafood_stew",
+    "hearty_dinner",
+    "flatbread_pie",
+    "roast_pork",
+    "roast_turkey",
+    "seafood_bouillabaisse",
+    "sunlit_paella",
+    "black_pudding_platter",
+    "carnival_squash",
+    "pumpkin",
+    "large_fish",
+    "fragrant_fungus_stew",
+    "grilled_cormorant",
+    "grilled_hamster",
+    "honeyed_ham",
+    "crab_claws",
+    "crab_rolls",
+    "pork_shoulder",
+    "potato_scone_platter",
+    "raw_steak",
+    "sunmelon",
+    "chevon",
+    "grilled_pork_belly",
+    "grilled_pork_leg",
+    "grilled_ox_ribs",
+    "grilled_steak",
+    "berry_tart",
+    "cabbage",
+    "coastal_seafood_soup",
+    "courgette",
+    "head_of_lettuce",
+    "murky_stew",
+    "northern_stew",
+    "spicy_shrimp_soup",
+    "stout_stew",
+    "treacle_tart",
+    "vegetable_broth",
+    "bluejay",
+    "bunch_of_horseradish",
+    "whole_chicken",
+    "salami",
+    "dry_white_wine",
+    "amber_ale",
+    "harbor_red_wine",
+    "barrel_aged_brandy",
+    "old_reserve_wine",
+    "noon_liqueur",
+    "ice_wine",
+    "sailors_whiskey",
+    "vintage_zinfandel",
+    "dragon_blush_wine"
+   ]
+  },
+  {
+   "id": "bag_reagent",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "amber_petal",
+    "spore_cap",
+    "evening_incense",
+    "star_ink",
+    "venom_gland",
+    "spider_silk",
+    "clear_spring"
+   ]
+  },
+  {
+   "id": "bag_scroll_1",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "spell_scroll_magic_missile",
+    "spell_scroll_cure_wounds",
+    "spell_scroll_bane",
+    "spell_scroll_bless",
+    "spell_scroll_burning_hands",
+    "spell_scroll_charm_person",
+    "spell_scroll_chromatic_orb",
+    "spell_scroll_color_spray",
+    "spell_scroll_command",
+    "spell_scroll_create_or_destroy_water",
+    "spell_scroll_disguise_self",
+    "spell_scroll_expeditious_retreat",
+    "spell_scroll_faerie_fire",
+    "spell_scroll_false_life",
+    "spell_scroll_feather_fall",
+    "spell_scroll_find_familiar",
+    "spell_scroll_fog_cloud",
+    "spell_scroll_grease",
+    "spell_scroll_guiding_bolt",
+    "spell_scroll_healing_word",
+    "spell_scroll_hellish_rebuke",
+    "spell_scroll_hideous_laughter",
+    "spell_scroll_ice_knife",
+    "spell_scroll_inflict_wounds",
+    "spell_scroll_jump",
+    "spell_scroll_longstrider",
+    "spell_scroll_mage_armor",
+    "spell_scroll_protection_from_evil_and_good",
+    "spell_scroll_ray_of_sickness",
+    "spell_scroll_sanctuary",
+    "spell_scroll_shield",
+    "spell_scroll_shield_of_faith",
+    "spell_scroll_sleep",
+    "spell_scroll_speak_with_animals",
+    "spell_scroll_thunderwave",
+    "spell_scroll_hunters_mark",
+    "spell_scroll_ensnaring_strike",
+    "spell_scroll_entangle",
+    "spell_scroll_goodberry",
+    "spell_scroll_divine_smite",
+    "spell_scroll_searing_smite",
+    "spell_scroll_divine_favor",
+    "spell_scroll_heroism",
+    "spell_scroll_dissonant_whispers",
+    "spell_scroll_hex",
+    "spell_scroll_rime_mantle",
+    "spell_scroll_umbral_grasp",
+    "spell_scroll_binding_challenge",
+    "spell_scroll_thorn_volley",
+    "spell_scroll_thunderclap_strike",
+    "spell_scroll_arc_tether",
+    "spell_scroll_wrath_strike"
+   ]
+  },
+  {
+   "id": "bag_scroll_2",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "spell_scroll_acid_arrow",
+    "spell_scroll_aid",
+    "spell_scroll_animate_dead",
+    "spell_scroll_arcane_lock",
+    "spell_scroll_beacon_of_hope",
+    "spell_scroll_bestow_curse",
+    "spell_scroll_blindness_deafness",
+    "spell_scroll_blink",
+    "spell_scroll_blur",
+    "spell_scroll_calm_emotions",
+    "spell_scroll_counterspell",
+    "spell_scroll_darkness",
+    "spell_scroll_darkvision",
+    "spell_scroll_daylight",
+    "spell_scroll_detect_thoughts",
+    "spell_scroll_enhance_ability",
+    "spell_scroll_enlarge_reduce",
+    "spell_scroll_fear",
+    "spell_scroll_fireball",
+    "spell_scroll_flaming_sphere",
+    "spell_scroll_fly",
+    "spell_scroll_glyph_of_warding",
+    "spell_scroll_gust_of_wind",
+    "spell_scroll_haste",
+    "spell_scroll_hold_person",
+    "spell_scroll_hypnotic_pattern",
+    "spell_scroll_invisibility",
+    "spell_scroll_knock",
+    "spell_scroll_lesser_restoration",
+    "spell_scroll_lightning_bolt",
+    "spell_scroll_magic_weapon",
+    "spell_scroll_mass_healing_word",
+    "spell_scroll_mirror_image",
+    "spell_scroll_misty_step",
+    "spell_scroll_pass_without_trace",
+    "spell_scroll_prayer_of_healing",
+    "spell_scroll_protection_from_energy",
+    "spell_scroll_protection_from_poison",
+    "spell_scroll_ray_of_enfeeblement",
+    "spell_scroll_remove_curse",
+    "spell_scroll_revivify",
+    "spell_scroll_scorching_ray",
+    "spell_scroll_see_invisibility",
+    "spell_scroll_shatter",
+    "spell_scroll_silence",
+    "spell_scroll_sleet_storm",
+    "spell_scroll_slow",
+    "spell_scroll_speak_with_dead",
+    "spell_scroll_spirit_guardians",
+    "spell_scroll_spiritual_weapon",
+    "spell_scroll_stinking_cloud",
+    "spell_scroll_vampiric_touch",
+    "spell_scroll_warding_bond",
+    "spell_scroll_web",
+    "spell_scroll_barkskin",
+    "spell_scroll_spike_growth",
+    "spell_scroll_radiant_brand",
+    "spell_scroll_whirling_blades",
+    "spell_scroll_maddening_crown",
+    "spell_scroll_enthrall",
+    "spell_scroll_flame_blade",
+    "spell_scroll_heat_metal",
+    "spell_scroll_moonbeam",
+    "spell_scroll_phantasmal_force",
+    "spell_scroll_gloom_blade",
+    "spell_scroll_glare_strike",
+    "spell_scroll_call_lightning",
+    "spell_scroll_steel_barrage",
+    "spell_scroll_zealots_mantle",
+    "spell_scroll_elemental_edge",
+    "spell_scroll_deathly_repose",
+    "spell_scroll_void_hunger",
+    "spell_scroll_storm_arrow",
+    "spell_scroll_plant_growth"
+   ]
+  },
+  {
+   "id": "bag_scroll_3",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "spell_scroll_banishment",
+    "spell_scroll_black_tentacles",
+    "spell_scroll_blight",
+    "spell_scroll_death_ward",
+    "spell_scroll_dimension_door",
+    "spell_scroll_fire_shield",
+    "spell_scroll_freedom_of_movement",
+    "spell_scroll_greater_invisibility",
+    "spell_scroll_ice_storm",
+    "spell_scroll_phantasmal_killer",
+    "spell_scroll_stoneskin",
+    "spell_scroll_wall_of_fire",
+    "spell_scroll_conjure_woodland_beings",
+    "spell_scroll_cloudkill",
+    "spell_scroll_cone_of_cold",
+    "spell_scroll_contagion",
+    "spell_scroll_dispel_evil_and_good",
+    "spell_scroll_flame_strike",
+    "spell_scroll_greater_restoration",
+    "spell_scroll_hold_monster",
+    "spell_scroll_insect_plague",
+    "spell_scroll_mass_cure_wounds",
+    "spell_scroll_strangling_vine",
+    "spell_scroll_mind_jolt_strike",
+    "spell_scroll_exile_strike",
+    "spell_scroll_sundering_wave"
+   ]
+  },
+  {
+   "id": "bag_vial",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "potion_of_healing",
+    "potion_of_greater_healing",
+    "antidote",
+    "basilisk_oil",
+    "remedial_potion",
+    "potion_of_feather_fall",
+    "potion_of_flying",
+    "potion_of_glorious_vaulting",
+    "potion_of_sleep",
+    "elixir_of_acid_resistance",
+    "elixir_of_cold_resistance",
+    "elixir_of_fire_resistance",
+    "elixir_of_lightning_resistance",
+    "elixir_of_necrotic_resistance",
+    "elixir_of_poison_resistance",
+    "elixir_of_radiant_resistance",
+    "elixir_of_hill_giant_strength",
+    "elixir_of_barkskin",
+    "elixir_of_heroism",
+    "elixir_of_guileful_movement",
+    "elixir_of_vigilance"
+   ]
+  },
+  {
+   "id": "bag_arrow",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "arrow_of_acid",
+    "arrow_of_fire",
+    "arrow_of_ice",
+    "arrow_of_lightning",
+    "arrow_of_darkness",
+    "arrow_of_roaring_thunder",
+    "arrow_of_sorrow",
+    "arrow_of_piercing",
+    "barbed_arrow",
+    "arrow_of_beast_slaying",
+    "arrow_of_construct_slaying",
+    "arrow_of_elemental_slaying",
+    "arrow_of_fiend_slaying",
+    "arrow_of_monstrosity_slaying",
+    "arrow_of_undead_slaying"
+   ]
+  },
+  {
+   "id": "bag_trick",
+   "source": "original",
+   "rolls": [],
+   "bag": [
+    "acid_vial",
+    "alchemists_fire",
+    "holy_water",
+    "oil_flask",
+    "flashblinder",
+    "grease_bottle",
+    "ochre_jelly_slime",
+    "smokepowder_bomb",
+    "spiked_bulb",
+    "web_grenade",
+    "poisonous_slime_bomb",
+    "basic_poison",
+    "dark_elf_poison",
+    "simple_toxin",
+    "oil_of_accuracy",
+    "diluted_oil_of_sharpness"
+   ]
+  },
   {
    "id": "bandits",
    "source": "original",
@@ -9,8 +507,8 @@
     {
      "item": "gold",
      "chance": 1,
-     "min": 2,
-     "max": 9
+     "min": 4,
+     "max": 18
     },
     {
      "item": "torn_bounty",
@@ -27,6 +525,22 @@
     {
      "item": "thieves_tools",
      "chance": 0.08
+    },
+    {
+     "pick": "bag_snack",
+     "chance": 0.4
+    },
+    {
+     "pick": "bag_drink",
+     "chance": 0.25
+    },
+    {
+     "pick": "bag_trick",
+     "chance": 0.12
+    },
+    {
+     "pick": "bag_arrow",
+     "chance": 0.12
     }
    ],
    "monsters": [
@@ -45,6 +559,18 @@
     {
      "item": "potion_of_healing",
      "chance": 0.4
+    },
+    {
+     "pick": "bag_meal",
+     "chance": 0.5
+    },
+    {
+     "pick": "bag_vial",
+     "chance": 0.35
+    },
+    {
+     "pick": "bag_scroll_3",
+     "chance": 0.1
     }
    ],
    "monsters": [
@@ -62,8 +588,8 @@
     {
      "item": "gold",
      "chance": 1,
-     "min": 3,
-     "max": 12
+     "min": 6,
+     "max": 22
     },
     {
      "item": "soldier_buckle",
@@ -76,6 +602,18 @@
     {
      "item": "oil_flask",
      "chance": 0.15
+    },
+    {
+     "pick": "bag_snack",
+     "chance": 0.5
+    },
+    {
+     "pick": "bag_kit",
+     "chance": 0.35
+    },
+    {
+     "pick": "bag_arrow",
+     "chance": 0.12
     }
    ],
    "monsters": [
@@ -107,9 +645,9 @@
    "rolls": [
     {
      "item": "gold",
-     "chance": 0.7,
-     "min": 2,
-     "max": 8
+     "chance": 0.85,
+     "min": 4,
+     "max": 14
     },
     {
      "item": "prayer_tag",
@@ -121,6 +659,18 @@
     },
     {
      "item": "holy_water",
+     "chance": 0.12
+    },
+    {
+     "pick": "bag_snack",
+     "chance": 0.35
+    },
+    {
+     "pick": "bag_reagent",
+     "chance": 0.3
+    },
+    {
+     "pick": "bag_scroll_1",
      "chance": 0.12
     }
    ],
@@ -141,9 +691,9 @@
    "rolls": [
     {
      "item": "gold",
-     "chance": 0.8,
-     "min": 4,
-     "max": 14
+     "chance": 0.9,
+     "min": 8,
+     "max": 26
     },
     {
      "item": "loose_pages",
@@ -160,6 +710,24 @@
     {
      "item": "spell_scroll_shield",
      "chance": 0.12
+    },
+    {
+     "pick": "bag_reagent",
+     "chance": 0.6,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "pick": "bag_scroll_1",
+     "chance": 0.35
+    },
+    {
+     "pick": "bag_scroll_2",
+     "chance": 0.15
+    },
+    {
+     "pick": "bag_scroll_3",
+     "chance": 0.05
     }
    ],
    "monsters": [
@@ -175,8 +743,8 @@
     {
      "item": "gold",
      "chance": 1,
-     "min": 5,
-     "max": 16
+     "min": 10,
+     "max": 32
     },
     {
      "item": "pawned_ring",
@@ -184,6 +752,18 @@
     },
     {
      "item": "lost_hour",
+     "chance": 0.2
+    },
+    {
+     "pick": "bag_drink",
+     "chance": 0.35
+    },
+    {
+     "pick": "bag_trick",
+     "chance": 0.25
+    },
+    {
+     "pick": "bag_vial",
      "chance": 0.2
     }
    ],
@@ -202,13 +782,21 @@
    "rolls": [
     {
      "item": "gold",
-     "chance": 0.7,
+     "chance": 0.85,
      "min": 1,
-     "max": 4
+     "max": 6
     },
     {
      "item": "red_apple",
      "chance": 0.2
+    },
+    {
+     "pick": "bag_junk",
+     "chance": 0.6
+    },
+    {
+     "pick": "bag_snack",
+     "chance": 0.3
     }
    ],
    "monsters": [
@@ -221,9 +809,9 @@
    "rolls": [
     {
      "item": "gold",
-     "chance": 0.6,
-     "min": 1,
-     "max": 4
+     "chance": 0.8,
+     "min": 2,
+     "max": 9
     },
     {
      "item": "goblin_trinket",
@@ -236,6 +824,14 @@
     {
      "item": "white_bread",
      "chance": 0.1
+    },
+    {
+     "pick": "bag_junk",
+     "chance": 0.4
+    },
+    {
+     "pick": "bag_snack",
+     "chance": 0.3
     }
    ],
    "monsters": [
@@ -326,6 +922,10 @@
      "chance": 1,
      "min": 2,
      "max": 3
+    },
+    {
+     "pick": "bag_scroll_3",
+     "chance": 0.5
     }
    ],
    "monsters": [
@@ -349,6 +949,10 @@
     {
      "item": "shroud_scrap",
      "chance": 0.45
+    },
+    {
+     "pick": "bag_junk",
+     "chance": 0.25
     }
    ],
    "types": [
@@ -362,6 +966,10 @@
     {
      "item": "dusk_shard",
      "chance": 0.35
+    },
+    {
+     "pick": "bag_reagent",
+     "chance": 0.15
     }
    ],
    "monsters": [
@@ -382,9 +990,17 @@
     },
     {
      "item": "gold",
-     "chance": 0.6,
-     "min": 2,
-     "max": 8
+     "chance": 0.8,
+     "min": 4,
+     "max": 16
+    },
+    {
+     "pick": "bag_drink",
+     "chance": 0.3
+    },
+    {
+     "pick": "bag_snack",
+     "chance": 0.3
     }
    ],
    "monsters": [
@@ -486,8 +1102,8 @@
     {
      "item": "gold",
      "chance": 1,
-     "min": 4,
-     "max": 15
+     "min": 8,
+     "max": 28
     },
     {
      "item": "beast_fang",
@@ -495,6 +1111,14 @@
     },
     {
      "item": "bone_whistle",
+     "chance": 0.3
+    },
+    {
+     "pick": "bag_meal",
+     "chance": 0.45
+    },
+    {
+     "pick": "bag_junk",
      "chance": 0.3
     }
    ],
@@ -641,6 +1265,31 @@
    "regions": [
     "calledan",
     "gnomon"
+   ]
+  },
+  {
+   "id": "humanoids",
+   "source": "original",
+   "rolls": [
+    {
+     "pick": "bag_junk",
+     "chance": 0.55
+    },
+    {
+     "pick": "bag_snack",
+     "chance": 0.2
+    },
+    {
+     "pick": "bag_reagent",
+     "chance": 0.12
+    },
+    {
+     "item": "supply_pack",
+     "chance": 0.05
+    }
+   ],
+   "types": [
+    "humanoid"
    ]
   }
  ],
@@ -1037,6 +1686,12 @@
    "source": "original",
    "at": "gal_crate"
   },
-  {"id": "p_vartan_swallowed_vs_cradle_box_vowkeeper_ring", "map": "vartan_swallowed", "item": "vowkeeper_ring", "source": "original", "at": "vs_cradle_box"}
+  {
+   "id": "p_vartan_swallowed_vs_cradle_box_vowkeeper_ring",
+   "map": "vartan_swallowed",
+   "item": "vowkeeper_ring",
+   "source": "original",
+   "at": "vs_cradle_box"
+  }
  ]
 }

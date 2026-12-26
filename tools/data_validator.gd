@@ -140,13 +140,24 @@ func _check_deeds() -> void:
 		for c: String in entries["deed"][id]["entry"].get("standing", {}):
 			if not coms.has(c):
 				errors.append("사건 '%s': 공동체 '%s'이(가) 없다" % [id, c])
+	var bags: Dictionary = entries.get("loot_table", {})
 	for id: String in entries.get("pocket", {}):
 		for r: Dictionary in entries["pocket"][id]["entry"]["items"]:
+			if r.has("pick") != r.has("item") and (not r.has("pick") or bags.get(r["pick"], {}).get("entry", {}).has("bag")):
+				if r.has("pick"):
+					continue
+			else:
+				errors.append("품 '%s': item과 pick(있는 묶음) 가운데 하나만" % id)
+				continue
 			if not item_ok.call(str(r["item"])):
 				errors.append("품 '%s': 아이템 '%s'이(가) 없다" % [id, r["item"]])
 	for id: String in entries.get("loot_table", {}):
 		var t: Dictionary = entries["loot_table"][id]["entry"]
-		for r: Dictionary in t.get("rolls", []) + ([t] if t.has("item") else []):
+		for r: Dictionary in t.get("rolls", []) + ([t] if t.has("item") else []) + t.get("bag", []).map(func(i: String) -> Dictionary: return {"item": i}):
+			if r.has("pick") and not r.has("item"):
+				if not bags.get(r["pick"], {}).get("entry", {}).has("bag"):
+					errors.append("전리품 '%s': 묶음 '%s'이(가) 없다" % [id, r["pick"]])
+				continue
 			if not item_ok.call(str(r["item"])):
 				errors.append("전리품 '%s': 아이템 '%s'이(가) 없다" % [id, r["item"]])
 			elif t.has("rolls") and str(entries.get("item", {}).get(r["item"], {}).get("entry", {}).get("category", "")) == "magic":

@@ -39,9 +39,10 @@ static func pockets(t: Node) -> Dictionary:
 		t.set_meta("pockets_filled", true)
 		for row: Dictionary in p.get("items", []):
 			var rng := RandomNumberGenerator.new()
-			rng.seed = hash("%s|%s" % [t.name, row["item"]])
+			rng.seed = hash("%s|%s" % [t.name, row.get("item", row.get("pick", ""))])
 			if rng.randf() < float(row.get("chance", 1.0)):
-				t.inventory[row["item"]] = int(t.inventory.get(row["item"], 0)) + rng.randi_range(int(row.get("min", 1)), int(row.get("max", row.get("min", 1))))
+				var item: String = load("res://scripts/rules/loot.gd").item_of(row, rng)
+				t.inventory[item] = int(t.inventory.get(item, 0)) + rng.randi_range(int(row.get("min", 1)), int(row.get("max", row.get("min", 1))))
 	return t.inventory
 
 

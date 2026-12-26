@@ -58,7 +58,6 @@
        "type": "object",
        "additionalProperties": false,
        "required": [
-        "item",
         "chance"
        ],
        "properties": {
@@ -75,8 +74,18 @@
         },
         "max": {
          "type": "integer"
+        },
+        "pick": {
+         "$comment": "묶음 이름 — item 대신(loot.gd)",
+         "type": "string"
         }
        }
+      }
+     },
+     "bag": {
+      "type": "array",
+      "items": {
+       "type": "string"
       }
      }
     }

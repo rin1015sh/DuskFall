@@ -276,11 +276,31 @@ static func paint(e: Dictionary) -> Image:
 		gear(im, id)
 	elif id == "dawn_shard":
 		sun_shard(im)
+	elif cat == "misc" and ResourceLoader.exists("res://assets/items/%s.webp" % id):
+		im = _shrunk("res://assets/items/%s.webp" % id)  # 잡동사니(2026-12-26): 있던 그림을 줄여 쓴다
 	elif cat == "material" and load("res://scenes/ui/icon_material.gd").paint(load("res://scenes/ui/icon_paint.gd"), im, id):
 		pass  # 재료(icon_material.gd)
 	else:
 		Food.sack(im, Color("#7a6248"))
 	outline(im)
+	return im
+
+
+## 큰 그림 → 32칸(테두리 한 칸 남김). 반투명 가장자리는 버린다.
+static func _shrunk(path: String) -> Image:
+	var src: Image = (load(path) as Texture2D).get_image()
+	if src.is_compressed():
+		src.decompress()
+	src.convert(Image.FORMAT_RGBA8)
+	src = src.get_region(src.get_used_rect())
+	var k := float(N - 4) / maxi(src.get_width(), src.get_height())
+	src.resize(maxi(1, roundi(src.get_width() * k)), maxi(1, roundi(src.get_height() * k)), Image.INTERPOLATE_LANCZOS)
+	for y in src.get_height():
+		for x in src.get_width():
+			var c := src.get_pixel(x, y)
+			src.set_pixel(x, y, Color(c, 1.0) if c.a > 0.5 else Color(0, 0, 0, 0))
+	var im := blank()
+	im.blit_rect(src, Rect2i(Vector2i.ZERO, src.get_size()), (Vector2i(N, N) - src.get_size()) / 2)
 	return im
 
 

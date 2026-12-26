@@ -61,9 +61,6 @@
       "items": {
        "type": "object",
        "additionalProperties": false,
-       "required": [
-        "item"
-       ],
        "properties": {
         "item": {
          "type": "string"
@@ -76,6 +73,10 @@
         },
         "chance": {
          "type": "number"
+        },
+        "pick": {
+         "$comment": "묶음 이름 — item 대신(loot.gd)",
+         "type": "string"
         }
        }
       }
