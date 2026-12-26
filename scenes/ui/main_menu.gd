@@ -12,8 +12,8 @@ const SaveGame := preload("res://scripts/rules/save_game.gd")
 const SaveWindow := preload("res://scenes/ui/save_window.gd")
 const TitleArt := preload("res://scenes/ui/title_art.gd")
 const Panels := preload("res://scenes/ui/menu_panels.gd")
+const DifficultyScreen := preload("res://scenes/ui/difficulty_screen.gd")
 const START_MAP := "tithe_cells"  # 새 게임 = 초소 지하 감방(튜토리얼, 2026-12-26)
-const SKIP_MAP := "ashbrook_vale"  # 튜토리얼 건너뛰기 = 골짜기 남쪽 길
 const DESCEND_SEC := 3.4  # 그림 600도트(폭포를 따라 내려감)
 
 var difficulty := "normal"
@@ -92,7 +92,7 @@ func _ready() -> void:
 	band.offset_bottom = 14
 	hint.add_child(band)
 	menu_box = VBoxContainer.new()
-	menu_box.add_theme_constant_override("separation", 10)
+	menu_box.add_theme_constant_override("separation", 2)
 	menu_box.modulate.a = 0.0
 	add_child(menu_box)
 	panel_host = Control.new()
@@ -136,7 +136,7 @@ func skip_to_menu() -> void:
 	shade.modulate.a = 1.0
 	_layout()
 	match str(cap.get("title_panel", "")):  # 캡처: --title_panel=new|options|credits|dev
-		"new": _open_panel(Panels.new_game(self))
+		"new": _open_panel(DifficultyScreen.new().setup(self))
 		"options": _open_panel(Panels.options(self))
 		"credits": _open_panel(Panels.credits(self))
 		"dev": _open_panel(Panels.dev_maps(self))
@@ -144,7 +144,7 @@ func skip_to_menu() -> void:
 
 func _layout() -> void:
 	var vs := get_viewport_rect().size
-	var lw := clampf(vs.x * 0.3, 300.0, 520.0)
+	var lw := clampf(vs.x * 0.24, 260.0, 420.0)
 	var lh := lw * 92.0 / 250.0
 	if state == "intro" or state == "moving" and logo.modulate.a < 0.99:
 		logo.size = Vector2(lw * 0.92, lh * 0.92)  # 나무 끝과 해시계탑 고리 사이 하늘
@@ -155,7 +155,7 @@ func _layout() -> void:
 	hint.size = Vector2(vs.x, 40)
 	hint.position = Vector2(0, vs.y * 0.88)
 	menu_box.position = Vector2(vs.x * 0.07, logo.position.y + lh + vs.y * 0.05) if state == "menu" else Vector2(vs.x * 0.07, vs.y * 0.42)
-	menu_box.size = Vector2(minf(340.0, vs.x * 0.4), 0)
+	menu_box.size = Vector2(190, 0)
 
 
 func _gui_input(ev: InputEvent) -> void:
@@ -199,27 +199,28 @@ func _build_menu() -> void:
 	for c in menu_box.get_children():
 		c.queue_free()
 	var latest := SaveGame.latest()
-	var cont := _menu_button("menu_continue", func() -> void: _pick_snap(SaveGame.read(latest)), latest == "")
-	if latest != "":
+	if latest != "":  # 저장이 없으면 이어하기·불러오기는 아예 보이지 않는다(2026-12-26)
+		var cont := _menu_button("menu_continue", func() -> void: _pick_snap(SaveGame.read(latest)))
 		cont.tooltip_text = SaveWindow.describe(SaveGame.list_slots()[latest])
 		cont.grab_focus.call_deferred()
-	_menu_button("menu_new", func() -> void: _open_panel(Panels.new_game(self)))
-	_menu_button("menu_load", func() -> void: _save_win.open(false), SaveGame.list_slots().is_empty())
+	_menu_button("menu_new", func() -> void: _open_panel(DifficultyScreen.new().setup(self)))
+	if latest != "":
+		_menu_button("menu_load", func() -> void: _save_win.open(false))
 	_menu_button("menu_options", func() -> void: _open_panel(Panels.options(self)))
 	_menu_button("menu_credits", func() -> void: _open_panel(Panels.credits(self)))
 	if not OS.has_feature("web"):
 		_menu_button("menu_quit", func() -> void: get_tree().quit())
 
 
-func _menu_button(key: String, cb: Callable, disabled: bool = false) -> Button:
+func _menu_button(key: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = UiText.t(key)
-	b.custom_minimum_size = Vector2(300, 48)
-	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b.disabled = disabled
+	b.custom_minimum_size = Vector2(190, 42)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", S.title_font())
-	b.add_theme_font_size_override("font_size", 21)
-	Panels.style_button(b)
+	b.add_theme_font_size_override("font_size", 19)
+	Panels.style_line(b)
 	b.pressed.connect(cb)
 	menu_box.add_child(b)
 	return b
@@ -238,6 +239,7 @@ func _close_panel() -> void:
 
 
 ## 패널이 부른다: 새 게임 시작
+## (개발용 맵 고르기만 map_id를 준다. 새 게임은 늘 감방 튜토리얼부터 — 2026-12-26 사용자 결정)
 func start_new(map_id: String = START_MAP) -> void:
 	chosen.emit({"map": map_id, "difficulty": difficulty, "new_game": true, "tutorial": map_id == START_MAP})
 

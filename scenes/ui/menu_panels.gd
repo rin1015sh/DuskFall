@@ -1,10 +1,10 @@
 extends RefCounted
-## 메인 메뉴 오른쪽 패널(2026-12-20): 새 게임(난이도)·설정(언어·소리·화면·개발 맵)·제작진. main_menu.gd가 부른다.
+## 메인 메뉴 오른쪽 패널(2026-12-20): 설정(언어·소리·화면·개발 맵)·제작진. main_menu.gd가 부른다.
+## 새 게임(난이도)은 화면을 다 쓰는 difficulty_screen.gd(2026-12-26).
 
 const S := preload("res://scenes/ui/ui_style.gd")
 const UiText := preload("res://scenes/ui/ui_text.gd")
 const Settings := preload("res://scenes/ui/game_settings.gd")
-const DIFFS := ["story", "normal", "hard"]
 
 
 static func style_button(b: Button) -> void:
@@ -18,6 +18,26 @@ static func style_button(b: Button) -> void:
 	b.add_theme_color_override("font_focus_color", Color(1.0, 0.9, 0.62))
 	b.add_theme_color_override("font_pressed_color", S.GOLD)
 	b.add_theme_color_override("font_disabled_color", Color(S.TEXT_DIM, 0.45))
+
+
+## 틀 없는 메뉴 줄(2026-12-26): 평소엔 글만, 고르면 왼쪽에 금 막대와 옅은 빛. 손가락으로 누를 높이는 그대로 둔다.
+static func style_line(b: Button) -> void:
+	var off := StyleBoxEmpty.new()
+	off.content_margin_left = 16
+	var on := StyleBoxFlat.new()
+	on.bg_color = Color(S.GOLD, 0.10)
+	on.border_color = S.GOLD
+	on.border_width_left = 2
+	on.content_margin_left = 22
+	for st: String in ["normal", "disabled"]:
+		b.add_theme_stylebox_override(st, off)
+	for st: String in ["hover", "focus", "pressed"]:
+		b.add_theme_stylebox_override(st, on)
+	b.add_theme_color_override("font_color", Color(S.TEXT, 0.88))
+	for st: String in ["font_hover_color", "font_focus_color", "font_pressed_color"]:
+		b.add_theme_color_override(st, Color(1.0, 0.9, 0.62))
+	b.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.03, 0.85))
+	b.add_theme_constant_override("outline_size", 5)
 
 
 static func _plate(active: bool) -> StyleBox:
@@ -64,63 +84,6 @@ static func _label(text: String, size: int = 16, col: Color = S.TEXT) -> Label:
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", col)
 	return l
-
-
-# ── 새 게임: 난이도 → 시작 ─────────────────────────
-static func new_game(menu: Control) -> Control:
-	var fr := _frame(menu, "menu_new")
-	var body: VBoxContainer = fr[1]
-	body.add_child(_label(UiText.t("diff_pick"), 17, S.GOLD_SOFT))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	body.add_child(row)
-	var desc := _label("", 16)
-	desc.custom_minimum_size = Vector2(0, 96)
-	var btns: Array = []
-	for d: String in DIFFS:
-		var b := Button.new()
-		b.text = UiText.t("diff_" + d)
-		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(170, 52)
-		b.add_theme_font_override("font", S.title_font())
-		b.add_theme_font_size_override("font_size", 20)
-		style_button(b)
-		b.add_theme_stylebox_override("pressed", S.pill(true))
-		b.button_pressed = menu.difficulty == d
-		b.pressed.connect(func() -> void:
-			menu.difficulty = d
-			desc.text = UiText.t("diff_" + d + "_desc")
-			for o: Button in btns:
-				o.button_pressed = o == b)
-		row.add_child(b)
-		btns.append(b)
-	desc.text = UiText.t("diff_" + str(menu.difficulty) + "_desc")
-	body.add_child(desc)
-	body.add_child(_label(UiText.t("new_game_flow"), 14, S.TEXT_DIM))
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_child(spacer)
-	var go := Button.new()
-	go.text = UiText.t("menu_begin")
-	go.custom_minimum_size = Vector2(260, 54)
-	go.add_theme_font_override("font", S.title_font())
-	go.add_theme_font_size_override("font_size", 22)
-	style_button(go)
-	go.add_theme_stylebox_override("normal", S.pill(true))
-	go.set_meta("sfx", "ui_confirm")
-	go.pressed.connect(func() -> void: menu.start_new())
-	var foot := HBoxContainer.new()
-	foot.alignment = BoxContainer.ALIGNMENT_END
-	foot.add_theme_constant_override("separation", 10)
-	var skip := Button.new()
-	skip.text = UiText.t("menu_skip_tutorial")
-	skip.custom_minimum_size = Vector2(200, 54)
-	style_button(skip)
-	skip.pressed.connect(func() -> void: menu.start_new(menu.SKIP_MAP))
-	foot.add_child(skip)
-	foot.add_child(go)
-	body.add_child(foot)
-	return fr[0]
 
 
 # ── 설정: 언어·소리·화면·개발 ───────────────────────

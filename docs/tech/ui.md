@@ -10,7 +10,7 @@
   이름 문자열(call_deferred)·다른 파일이 부르는 함수는 씬에 둔다. 고친 뒤 `tools/scene_smoke.gd` 해시로 전후 비교.
 - 메인 메뉴(2026-12-20, 옛 title_screen 대신): scenes/ui/main_menu.gd — 맵 인자·저장 없이 켜면 battle_scene._ready가 CanvasLayer 100에 띄우고 chosen을 기다린다.
   처음 = 밝은 위 화면(칼레단·해시계탑) + 로고 + '아무 곳이나 누르세요' → 누르거나 키 = 그림이 2.8초 동안 아래 닻의 방으로 내려가고(art.pan 0 → 1) 왼쪽에 단추:
-  이어하기(가장 최근 저장)·새 게임(난이도 카드 → '모험 시작' = tithe_cells(배움 카드 켬), '튜토리얼 건너뛰기' = ashbrook_vale(끔), 그 뒤 캐릭터 생성은 battle_scene)·불러오기(저장 창)·설정·제작진·나가기(웹 없음). 패널은 scenes/ui/menu_panels.gd(오른쪽 큰 틀, 단추 모양 style_button).
+  이어하기(가장 최근 저장)·새 게임(화면을 덮는 난이도 화면 scenes/ui/difficulty_screen.gd — 세 폭 가운데 하나를 고르면 늘 tithe_cells에서 배움 카드와 함께 시작, 건너뛰기 없음 2026-12-26)·불러오기(저장 창)·설정·제작진·나가기(웹 없음). 단추는 틀 없는 글(menu_panels.style_line — 저장이 없으면 이어하기·불러오기는 숨김). 난이도 그림은 assets/title/diff_story·diff_normal·diff_hard.png(세로)를 넣으면 저절로 쓰고, 없으면 key_art를 잘라 물들인다. 패널은 scenes/ui/menu_panels.gd(오른쪽 큰 틀, 단추 모양 style_button).
   설정 = 언어·소리 크기·전체 화면(scenes/ui/game_settings.gd — user://settings.cfg, battle_scene이 시작 때 apply, --lang 인자가 앞선다) + 개발용 '맵 골라 들어가기'(캠프 빼고 전부). 제작진 = SRD 저작자 표시(spells.json attribution 그대로)·글꼴·엔진.
   그림 scenes/ui/title_art.gd: 640×360 SubViewport(가장 가까운 점 확대, 화면을 덮게)로 사용자 일러스트를 도트로 옮긴 한 장 assets/title/key_art.png(640×960)을 본다 — pan 0 = 위 0~360, 1 = 아래 600~960(layout.json drop), 3.4초.
   움직임: 그림 셰이더 BASE_SHADER가 anim_mask.png를 읽음(R 폭포 밝은 띠가 아래로·G 가로 1~2도트 흔들림 — 나무 잎·들풀·깃발·B 밝은 물 반짝임 — 바다·웅덩이, 밝기 변화는 몇 단계로 끊음) + 해 빛살(RAYS_SHADER)·해/등불/횃불/닻 빛(더하기 맥박·깜박임)·새 떼·떨어지는 잎·폭포 물보라·빛줄기 먼지·닻과 횃불 불티·왼쪽 안개(FOG_SHADER).
